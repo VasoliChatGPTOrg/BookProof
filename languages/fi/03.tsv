@@ -94,7 +94,7 @@
 694	{0} · Esikatselu näyttää viimeisimmän kelvollisen XHTML:n. Korjaa lähdekoodin virheet, niin voit jatkaa muokkausta Taitossa.
 695	Alkuperäinen, vain luku · {0}. Valitse teksti ja kopioi se: {1} tai pikavalikko. Kirjan sisältöä ei voi muokata tässä.
 696	Valitse kappale
-697	Aktiivinen asiakirja.
+697	Aktiivinen asiakirja. 
 698	{0} · {1}
 699	Sulje {0}
 700	Sulje asiakirja
@@ -109,7 +109,7 @@
 709	Siirrä välilehti vasemmalle
 710	Siirrä välilehti oikealle
 711	{0} siirrettiin välilehden paikkaan {1} · luonnokset säilyivät
-712	Kiinnitetty.
+712	Kiinnitetty. 
 713	Vain luku. Valitse ja kopioi tekstiä.
 714	Näytä resursseissa
 715	Jaa alas
@@ -139,7 +139,7 @@
 739	Resurssin raja, {0}: {1}
 740	revisio
 741	 · Lähdeasiakirja
-742	Aktiivinen näkymä.
+742	Aktiivinen näkymä. 
 743	 (aktiivinen)
 744	Näytä nykyinen resurssi lähdekoodina.
 745	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan skriptejä ei suoriteta Taitossa.

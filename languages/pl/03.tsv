@@ -94,7 +94,7 @@
 694	{0} · Podgląd pokazuje ostatni prawidłowy XHTML. Napraw błędy w kodzie, aby wrócić do edycji wizualnej.
 695	Oryginał tylko do odczytu · {0}. Zaznacz tekst, aby skopiować go za pomocą {1} lub menu kontekstowego. Treści książki nie można tu edytować.
 696	Zaznacz akapit
-697	Aktywny dokument.
+697	Aktywny dokument. 
 698	{0} · {1}
 699	Zamknij {0}
 700	Zamknij dokument
@@ -109,7 +109,7 @@
 709	Przenieś kartę w lewo
 710	Przenieś kartę w prawo
 711	Przeniesiono {0} na kartę {1} · szkice zachowano
-712	Przypięty.
+712	Przypięty. 
 713	Tylko do odczytu. Tekst można zaznaczać i kopiować.
 714	Pokaż w zasobach
 715	Podziel w dół
@@ -139,7 +139,7 @@
 739	{0}, granica zasobu: {1}
 740	wersja poprawiona
 741	 · Dokument źródłowy
-742	Aktywny widok.
+742	Aktywny widok. 
 743	 (aktywny)
 744	Pokaż bieżący zasób jako kod źródłowy.
 745	Wyświetl podgląd książki z obsługiwaną typografią i kolorami. Pełny kod XHTML i CSS zobaczysz w widoku kodu lub podzielonym. Skrypty książki nie działają w widoku wizualnym.

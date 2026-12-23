@@ -94,7 +94,7 @@
 694	{0} · Az előnézet az utolsó érvényes XHTML-t mutatja. A Tervező nézetben való szerkesztés folytatásához javítsa a forrás hibáit.
 695	Írásvédett eredeti · {0}. Jelölje ki a szöveget, és másolja ezzel: {1}, vagy a helyi menüvel. A könyv tartalma itt nem szerkeszthető.
 696	Bekezdés kijelölése
-697	Aktív dokumentum.
+697	Aktív dokumentum. 
 698	{0} · {1}
 699	{0} bezárása
 700	Dokumentum bezárása
@@ -109,7 +109,7 @@
 709	Lap mozgatása balra
 710	Lap mozgatása jobbra
 711	{0} áthelyezve a(z) {1}. lapra · a piszkozatok megmaradtak
-712	Rögzítve.
+712	Rögzítve. 
 713	Írásvédett. Kijelölheti és másolhatja a szöveget.
 714	Megjelenítés az Erőforrásokban
 715	Osztás lefelé
@@ -139,7 +139,7 @@
 739	{0}, erőforráshatár: {1}
 740	revízió
 741	 · Forrásdokumentum
-742	Aktív nézet.
+742	Aktív nézet. 
 743	 (aktív)
 744	Az aktuális erőforrás megjelenítése forráskódként.
 745	A könyv előnézete a támogatott tipográfiával és színekkel. A teljes XHTML-hez és CSS-hez nyissa meg a Kód vagy az Osztott nézetet. A könyv szkriptjei a Tervező nézetben nem futnak.

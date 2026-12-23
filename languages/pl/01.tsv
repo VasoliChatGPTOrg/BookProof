@@ -112,8 +112,8 @@
 112	średnia pewność
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Proponuje naprawy tekstu OCR we wszystkich dokumentach treści wersji poprawionej. Każda reguła jest wyłączona, dopóki jej nie włączysz, i proponuje zmianę tylko tam, gdzie przemawiają za nią przesłanki. Przypisy, linki i znaczące puste znaczniki są zachowywane. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców. Przejrzyj każdą propozycję wraz z przesłankami, a następnie zastosuj zaakceptowane jako jeden krok, który można cofnąć. Oryginał nigdy nie jest zmieniany.
 119	Zapis ASCII (stratny)
@@ -144,7 +144,7 @@
 144	podział strony przed
 145	od strony prawej
 146	od strony lewej
-147	 /
+147	 / 
 148	Dopasowanie {0}: {1} w {2}, wiersz {3}, kolumna {4}, element <{5}>, kotwica #{6}. Kod źródłowy jest pokazany w obecnej postaci; książka nie jest zmieniana.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Wyświetl podgląd ustawień, aby zobaczyć, co do nich pasuje. Podgląd niczego nie zmienia.
@@ -168,7 +168,7 @@
 168	{0} (opiera się na odrzuconej zmianie)
 169	{0} (nowa)
 170	{0}. {1} · {2}: „{3}” → „{4}”
-171	;
+171	; 
 172	Dokumenty zmieniane przez plan
 173	Proponowane zmiany
 174	Po wcześniejszym odrzuceniu nie są już proponowane: {0}

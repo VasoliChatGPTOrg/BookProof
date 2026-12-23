@@ -262,7 +262,7 @@
 562	Lähdekoodi on muuttunut. Mitään ei korvattu; esikatsele uudelleen: {0}
 563	Lähdekoodi on muuttunut haun jälkeen. Etsi uudelleen: {0}
 564	Tämä näkyvän tekstin osuma sisältää luodun erottimen tai tekstirajan, jota ei tueta tai joka on osittainen. Valitse kokonaista tekstiä yhdestä tiedostosta ja yritä uudelleen.
-565	Aktiivinen lähde.
+565	Aktiivinen lähde. 
 566	{0} · {1} · {2} · {3}
 567	Pystysuorat pisteviivat merkitsevät sisältöä, jolla ei ole vastinetta. Vaakasuorat pisteviivat merkitsevät tilaa, joka on lisätty vastaavien tekstien kohdistamiseksi.
 568	Kirjan kuva
@@ -274,7 +274,7 @@
 574	Kappaleen teksti
 575	Suoria muotoiluja: {0}
 576	Asiakirjanäkymän viivain CSS-pikseleinä
-577	Käyttöön ottamaton luonnos.
+577	Käyttöön ottamaton luonnos. 
 578	Napsauta kohtaa, johon haluat kirjoittaa, tai muokkaa valittua tekstiä painamalla F2.
 579	Valitse tämä kuva ja muuta sitten sen lähdettä ja saavutettavaa kuvausta kuvan lisäys- tai muokkauskomennolla.
 580	{0} · paksuus {1} · leveys {2} · {3} · glyfejä {4:N0}
@@ -282,7 +282,7 @@
 582	kalteva
 583	pysty
 584	{0} × {1} pikseliä
-585	Virheellinen käyttöön ottamaton luonnos.
+585	Virheellinen käyttöön ottamaton luonnos. 
 586	Tämäntyyppistä resurssia ei voi esikatsella.
 587	Avaa Koodissa
 588	Valitse ja kopioi tekstiä. Tätä lähdettä ei voi muuttaa.

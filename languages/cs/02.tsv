@@ -262,7 +262,7 @@
 562	Zdroj se změnil. Nic nebylo nahrazeno; zobrazte náhled znovu: {0}
 563	Zdroj se od hledání změnil. Spusťte příkaz Najít znovu: {0}
 564	Tato shoda ve vykresleném textu zahrnuje vygenerovaný oddělovač nebo nepodporovanou či neúplnou hranici textu. Vyberte celý text v rámci jednoho souboru a zkuste to znovu.
-565	Aktivní zdroj.
+565	Aktivní zdroj. 
 566	{0} · {1} · {2} · {3}
 567	Svislé tečkované čáry označují obsah bez protějšku. Vodorovné tečkované čáry označují místo přidané k zarovnání odpovídajícího textu.
 568	Obrázek knihy
@@ -274,7 +274,7 @@
 574	Text odstavce
 575	Rozsahy s přímým formátováním: {0}
 576	Pravítko zobrazení dokumentu v pixelech CSS
-577	Nepoužitý koncept.
+577	Nepoužitý koncept. 
 578	Klikněte na místo, kde chcete psát, nebo upravte vybraný text klávesou F2.
 579	Vyberte tento obrázek a příkazem Vložit nebo upravit obrázek změňte jeho zdroj a popis pro přístupnost.
 580	{0} · tloušťka {1} · šířka {2} · {3} · glyfy: {4:N0}
@@ -282,7 +282,7 @@
 582	skloněné
 583	vzpřímené
 584	{0} × {1} px
-585	Neplatný nepoužitý koncept.
+585	Neplatný nepoužitý koncept. 
 586	Pro tento druh prostředku není náhled k dispozici.
 587	Otevřít v zobrazení Kód
 588	Text můžete vybírat a kopírovat. Tento zdroj nelze změnit.

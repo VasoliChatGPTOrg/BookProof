@@ -94,7 +94,7 @@
 694	{0} · Náhled zobrazuje poslední platné XHTML. Chcete-li pokračovat v úpravách v zobrazení Návrh, opravte chyby zdroje.
 695	Originál jen pro čtení · {0}. Vybraný text zkopírujete pomocí {1} nebo z místní nabídky. Obsah knihy zde nelze upravovat.
 696	Vybrat odstavec
-697	Aktivní dokument.
+697	Aktivní dokument. 
 698	{0} · {1}
 699	Zavřít {0}
 700	Zavřít dokument
@@ -109,7 +109,7 @@
 709	Přesunout kartu vlevo
 710	Přesunout kartu vpravo
 711	Dokument {0} přesunut na kartu {1} · koncepty zachovány
-712	Připnuto.
+712	Připnuto. 
 713	Jen pro čtení. Text můžete vybírat a kopírovat.
 714	Zobrazit v Prostředcích
 715	Rozdělit dolů
@@ -139,7 +139,7 @@
 739	Hranice prostředku, {0}: {1}
 740	revize
 741	 · Zdrojový dokument
-742	Aktivní zobrazení.
+742	Aktivní zobrazení. 
 743	 (aktivní)
 744	Zobrazí aktuální prostředek jako zdrojový kód.
 745	Zobrazí náhled knihy s podporovanou typografií a barvami. Úplné XHTML a CSS najdete v zobrazení Kód nebo Rozdělení. Skripty knihy se v zobrazení Návrh nespouštějí.

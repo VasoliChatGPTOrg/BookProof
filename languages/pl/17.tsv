@@ -1,300 +1,300 @@
-5101	Język zaznaczonego elementu…
-5102	Otwórz plik EPUB, aby rozpocząć
-5103	Znak BookProof nie ma ścieżki wektorowej.
-5104	Znak BookProof musi używać swojego kanonicznego pola widoku o boku 24 jednostek.
-5105	W tej kompilacji brakuje serbskiego katalogu interfejsu.
-5106	{0} · {1}\n\nTen dokument ma niezastosowany szkic. Polecenie „Zapisz projekt” obejmuje wszystkie otwarte szkice. Polecenie „Porzuć” dotyczy tylko tego szkicu. Zamknięcie nigdy nie usuwa zasobu z pliku EPUB.
-5107	Ta uwaga opisuje zatwierdzoną treść, a jej źródło ma oczekujący szkic. Zastosuj lub porzuć ten szkic i uruchom walidację albo skorzystaj z bieżącej diagnostyki składni kodu.
-5108	Nieobsłużony obiekt niebędący typem Exception: {0}
-5109	UTF-8
-5110	UTF-8 po zastosowaniu
-5111	Zmieniono profil walidacji · używają go walidacja i eksport · zapisz projekt, aby go zachować
-5112	Walidacja: {0}
-5113	Poczekaj na zakończenie bieżącej operacji narzędzia lub dokumentu.
-5114	XHTML
-5115	Schowek systemowy jest niedostępny.
-5116	To polecenie jest niedostępne dla wybranego źródła.
-5117	Zamień…
-5118	Nie można zdekodować obrazu.
-5119	Znaki pomocnicze tylko w widoku: · spacja, → tabulator, ° spacja nierozdzielająca, ¬ miękki łącznik, ↵ podział wiersza, ¶ koniec akapitu. Kopiowanie i eksport zachowują pierwotny tekst.
-5120	{0} · {1} · {2}:{3}
-5121	{0} · {1}
-5122	Język interfejsu: {0} · otwarty obszar roboczy już go używa · język książki bez zmian
-5123	Zmień tag
-5124	Czcionka tekstu
-5125	Otwieranie…
-5126	Anulowano · obszar roboczy nie ma nowych wyników do następnego odświeżenia
-5127	Porównywanie i układanie tekstu…
-5128	Walidacja w toku…
-5129	Renderowanie strony PDF…
-5130	Wyszukiwanie…
-5131	działanie interfejsu
-5132	Szukaj wszędzie (dwukrotnie Shift); tylko polecenia: {0}
-5133	Rysuje własne znaczniki stron drukowanych książki (doc-pagebreak) z ich etykietami. BookProof nigdy nie wymyśla podziałów stron: w książce bez znaczników nie pokazuje żadnych.
-5134	System macOS objął kwarantanną tę niepodpisaną kopię BookProof. Jeśli ufasz jej źródłu, czy zezwolić na otwieranie tylko tej kopii? [y/N]
-5135	Uruchom BookProof.sh w Terminalu, aby sprawdzić tę pobraną kopię i zezwolić na nią przed otwarciem.
-5136	Anulowano uruchamianie BookProof.
-5137	System macOS nie mógł zezwolić na tę kopię BookProof. Sprawdź, czy masz prawo modyfikować jej folder, a potem ponownie uruchom BookProof.sh.
-5138	Pakiet BookProof nie przeszedł kontroli integralności plików. Sprawdź szczegóły powyżej, a potem pobierz i rozpakuj nową kopię z oficjalnego wydania w serwisie GitHub.
-5139	Motyw aplikacji
-5140	Kategoria
-5141	{0} {1}
-5142	Uwagi walidacji według kategorii: {0}
-5143	Pokaż problemy walidacji ze wszystkich kategorii
-5144	Pokaż tylko problemy walidacji z kategorii {0}
-5145	Anulowano walidację · zachowano ostatni pełny wynik
-5146	Szkice ({0})
-5147	Minimalizuj okno
-5148	Maksymalizuj lub przywróć okno
-5149	Zamknij okno
-5150	Język: {0}
-5151	Wstążka
-5152	Brak zaznaczonego tekstu
-5153	Podkreśla tekst sformatowany bezpośrednio, atrybutem style lub wygenerowaną klasą formatowania, w odróżnieniu od tekstu, który tylko dziedziczy nazwane style. Oznaczenia nigdy nie trafiają do książki.
-5154	Oznacza tekst, którym różnią się porównywane książki. Wyłączenie oznaczeń zachowuje porównanie, jego filtry i wybraną zmianę; oznaczenia nigdy nie trafiają do książki.
-5155	Usunąć z projektu: {0}?
-5156	Aktualizacja rekordów z Zotero
-5157	Wysokość wiersza
-5158	Wybierz oryginał książki lub plik PDF, z którym chcesz porównać wersję poprawioną
-5159	Edycja
-5160	Porównanie
-5161	Czytanie
-5162	Druk / Skład
-5163	Struktura
-5164	Przegląd / Korekta
-5165	Publikowanie
-5166	Style / Typografia
-5167	Literatura / Badania
-5168	Dostępność
-5169	Automatyzacja
-5170	Projektant obszarów
-5171	Obszar roboczy {0}
-5172	Obszar roboczy {0} jest już otwarty.
-5173	Panel wyszukiwania pokazuje miejsca, w których wersja poprawiona wymienia {0}. Liczba miejsc: {1}.
-5174	Nieprawidłowa lub zduplikowana kategoria wyszukiwania {0}.
-5175	Nieprawidłowa lub zduplikowana rejestracja menu aplikacji dla {0}.
-5176	Nieprawidłowa lub zduplikowana rejestracja wstążki dla {0}.
-5177	Brakuje rejestracji obszaru roboczego dla {0} albo jest ona zduplikowana lub nieprawidłowa.
-5178	Obszar roboczy o nazwie {0} lub o tej samej tożsamości jest już zachowany. Zamienić go czy zachować oba, dodając numer do nazwy?
-5179	Zamień
-5180	Zachowaj oba
-5181	Proponuj nazwy XHTML, atrybuty, klasy, ID i linki podczas wpisywania tagu. Nic nie jest wstawiane, dopóki nie wybierzesz sugestii; {0}+spacja zawsze wywołuje sugestie.
-5182	Pierwsze uruchomienie w systemie macOS: uruchom BookProof.sh w Terminalu. Ta kompilacja nie ma podpisu Apple Developer ID i nie jest notaryzowana. System macOS może opisać niepodpisaną pobraną aplikację jako uszkodzoną. Program uruchamiający sprawdza wszystkie pliki aplikacji z pakietu, a potem pyta przed usunięciem kwarantanny tylko z tej aplikacji BookProof.app. Zezwalaj tylko na pobrane pliki, których źródłu ufasz. Po zezwoleniu aplikację BookProof.app można otwierać normalnie.
-5183	Profil
-5184	Ustawienia strony
-5185	Oprawa
-5186	Kolumny
-5187	Podgląd
-5188	Ustawienia
-5189	Czcionki
-5190	Wyrównanie
-5191	Odstępy
-5192	Przepływ tekstu
-5193	CSS i style
-5194	Tekst
-5195	Heurystyki
-5196	Struktura
-5197	Przekształcenia
-5198	Przegląd
-5199	Okładka
-5200	Spis treści i indeks
-5201	Żywa pagina
-5202	Wynik
-5203	Arkusz i oprawa
-5204	Zakres wydruku
-5205	Inspekcja wstępna
-5206	Drukuj
-5207	Wybierz zastępczy obraz okładki
-5208	Podgląd wydruku
-5209	To wydanie programu nie zawiera narzędzi do literatury.
-5210	To wydanie programu nie zawiera obsługi Zotero.
-5211	Nieprawidłowa lub zduplikowana rejestracja panelu dla {0}.
-5212	Ten panel nie jest zainstalowany w tym wydaniu programu.
-5213	Porównanie wydań
-5214	Importuj bibliotekę bibliograficzną
-5215	Lokalizatory odwołań
-5216	Wykorzystane źródła
-5217	Odśwież cytowania i bibliografię
-5218	Współrzędne źródłowe
-5219	Połączenie z Zotero
-5220	Połączenie z web API Zotero
-5221	Katalog interfejsu {0} nie ma tekstu w języku {1}
-5222	EPUB 2 wymaga, aby spine wskazywał element NCX w manifeście.
-5223	Plik NCX w EPUB 2 musi zawierać mapę nawigacji z co najmniej jednym wpisem.
-5224	EPUB 2 nie obsługuje tych elementów XHTML: {0}.
-5225	EPUB 3 wymaga dokładnie jednego elementu manifestu z właściwością nav.
-5226	Dokument nawigacyjny EPUB 3 musi zawierać element nawigacji toc.
-5227	Te reguły EPUB wymagają prawidłowego pakietu OPF.
-5228	Wybrane reguły wymagają pakietu w wersji {0}. Znaleziono: {1}.
-5229	Importowane arkusze stylów wymagają osobnego przeglądu; zagnieżdżone zasoby nie są pobierane.
-5230	Adres URL w CSS wskazuje miejsce poza książką.
-5231	{0}: sprawdź reguły content i counter niezależnie od porównania tekstowego.
-5232	Metadane: {0}
-5233	Zmienione
-5234	Brak linku zwrotnego do tego odwołania.
-5235	Brak href
-5236	(brak ID)
-5237	Nie można utworzyć linku do strony przez ID.
-5238	Dodaj aria-label lub title do znacznika strony.
-5239	PRZYPIS W ORYGINALE\n{0}\n\nPRZYPIS W WERSJI POPRAWIONEJ\n{1}
-5240	Metadane pakietu
-5241	{0} · sprawdź położenie znacznika
-5242	{0}: znaczniki: {1}. Rozróżniane według dokumentu i ID.
-5243	Uszkodzone odwołanie do przypisu
-5244	Uszkodzony link wewnętrzny
-5245	CSS ukrywa treść
-5246	Import CSS
-5247	Analiza składni CSS
-5248	Zduplikowane ID
-5249	Zgodność treści EPUB
-5250	Nawigacja EPUB
-5251	Wersja pakietu EPUB
-5252	Obsługa zdarzenia
-5253	Wykonywalny adres URL
-5254	Zewnętrzny zasób CSS
-5255	Zasób zewnętrzny
-5256	Dodano przypis
-5257	Zmieniono kontekst kotwicy przypisu
-5258	Treść przypisów
-5259	Zmieniono etykietę przypisu
-5260	Przeniesiono przypis
-5261	Przeniesiono przypis do tekstu głównego
-5262	Przeniesiono przypis poza tekst główny
-5263	Odwołania do przypisów
-5264	Usunięto przypis
-5265	Zmieniono tekst przypisu
-5266	Treść wygenerowana przez CSS
-5267	Ukryta treść
-5268	Import
-5269	Styl wbudowany w element
-5270	Brak linku zwrotnego przypisu
-5271	Brak arkusza stylów
-5272	Zmieniono kontekst strony
-5273	Brak ID strony
-5274	Zmieniono etykietę strony
-5275	Brak etykiety strony
-5276	Cel listy stron nie jest znacznikiem strony
-5277	Dodano znacznik strony
-5278	Usunięto znacznik strony
-5279	Powtórzona etykieta strony
-5280	Niedozwolony atrybut
-5281	Niedozwolona klasa
-5282	Niedozwolona właściwość CSS
-5283	Niedozwolony element
-5284	Niedozwolone metadane
-5285	Przypis bez odwołania
-5286	PRZED\n{0}\n\nPO\n{1}
-5287	Cała książka
-5288	Nieprawidłowy profil.
-5289	Aktywny profil walidacji nie dopuszcza skopiowanego formatowania znaków.
-5290	{0} i jeszcze {1}
-5291	Aktywny profil walidacji nie dopuszcza {0}. Edytuj szkice lub jawnie zmień profil; szkice zostały zachowane.
-5292	Zastosowanie tych szkiców spowodowałoby problemy: {0}. Popraw szkice; zostały zachowane, a książka jest niezmieniona.
-5293	W profilu walidacji brakuje {0}.
-5294	Skopiowane formatowanie znaków zawiera nieobsługiwany element.
-5295	Każdy wiersz zamienników musi mieć dokładnie trzy kolumny rozdzielone tabulatorami.
-5296	Wyraz {0} ma sprzeczne zamienniki dla {1}.
-5297	Aby dodać pismo odręczne, rysuj na akapicie.
-5298	Wpisz prawidłowy język, jeden wyraz źródłowy i nadający się do użycia zamiennik.
-5299	Wyrazy łączone z następnym nie mogą być puste ani zawierać białych znaków.
-5300	Wpisz niepuste hasło zawierające litery.
-5301	Ustawienia poprawek typograficznych są nieprawidłowe.
-5302	Wpisz niepusty dosłowny wzorzec i prawidłowy zamiennik w postaci stary => nowy.
-5303	Ta uwaga nie proponuje takiego zamiennika.
-5304	Najpierw zaznacz tekst, do którego chcesz dodać adnotację.
-5305	Przed wyświetleniem podglądu wybierz co najmniej jedną konkretną poprawkę.
-5306	Wybierz prawidłowy tag języka dla poprawek cudzysłowów, łączenia wyrazów lub OCR.
-5307	Systemowy magazyn poświadczeń odrzucił żądanie lub nie mógł go wykonać.
-5308	Systemowy magazyn poświadczeń nie odpowiedział na czas.
-5309	Nazwa poświadczenia składa się z 1 do 64 liter ASCII, cyfr, łączników, podkreśleń lub kropek.
-5310	Ten system nie ma bezpiecznego magazynu poświadczeń, więc sekret nie został zachowany.
-5311	Biblioteka bibliograficzna odpowiedziała w postaci, której BookProof nie odczytuje.
-5312	Biblioteka bibliograficzna w aplikacji komputerowej jest odczytywana tylko z tego komputera.
-5313	Aplikacja biblioteki bibliograficznej nie odpowiada na tym komputerze.
-5314	Moja biblioteka
-5315	To źródło nie udostępnia takiej biblioteki bibliograficznej.
-5316	Klucz API Zotero nie pozwala na odczyt żadnej biblioteki.
-5317	Klucz API Zotero składa się wyłącznie z liter i cyfr.
-5318	Zotero odrzuciło klucz API. Nie zostanie wysłany ponownie, dopóki nie połączysz się za pomocą prawidłowego klucza.
-5319	Zotero poprosiło BookProof o odczekanie przed kolejnym zapytaniem. Spróbuj ponownie za kilka minut.
-5320	Nie można nawiązać połączenia z web API Zotero. Sprawdź połączenie z internetem.
-5321	Połącz
-5322	Rozłącz
-5323	Sprawdź ponownie
-5324	Wyszukiwanie Zotero na tym komputerze…
-5325	Zotero działa i można odczytać jego bibliotekę.
-5326	Zotero nie jest uruchomione na tym komputerze.
-5327	Uruchom Zotero 7 lub nowsze, a potem sprawdź ponownie.
-5328	Zotero działa, ale nie pozwala innym aplikacjom odczytywać swojej biblioteki.
-5329	W Zotero otwórz ustawienia, wybierz kartę „Zaawansowane” i włącz opcję „Allow other applications on this computer to communicate with Zotero”, a potem sprawdź ponownie.
-5330	Ta wersja Zotero odpowiada w sposób, którego BookProof nie odczytuje.
-5331	Zaktualizuj Zotero lub BookProof, a potem sprawdź ponownie.
-5332	Pod adresem, na którym nasłuchuje Zotero, odpowiedział inny program.
-5333	Zamknij program używający portu 23119 lub uruchom ponownie Zotero, a potem sprawdź ponownie.
-5334	BookProof tylko odczytuje dane z Zotero na tym komputerze i nigdy nie zmienia biblioteki. Po rozłączeniu wszystkie rekordy i cytowania z projektu zostają zachowane.
-5335	Połączono z Zotero.
-5336	Rozłączono z Zotero; zapisane cytowania są niezmienione.
-5337	Z Zotero Desktop można się połączyć tylko w aplikacji komputerowej.
-5338	Biblioteka
-5339	Kolekcja
-5340	Wszystkie elementy
-5341	Szukaj tytułu, twórcy, roku lub identyfikatora
-5342	Wczytaj więcej
-5343	Dodaj do projektu
-5344	Dodaj do projektu: {0}
-5345	Pokazywane rekordy: {0} z {1}.
-5346	Zotero nie odpowiada. Pokazywane rekordy odczytane wcześniej: {0} z {1}.
-5347	Zotero nie odpowiada i nie pasuje żaden rekord odczytany wcześniej.
-5348	Nie pasuje żaden rekord.
-5349	{0} · w projekcie
-5350	Najpierw połącz się z Zotero.
-5351	Zotero nie odpowiada, a jego biblioteki nie zostały jeszcze odczytane. Sprawdź połączenie.
-5352	Rekordy dodane do projektu: {0}; obecne już wcześniej: {1}, zmienione w Zotero i pozostawione do aktualizacji z Zotero: {2}.
-5353	Zotero Desktop
-5354	Zotero (web)
-5355	{0} ({1})
-5356	Zotero odrzuciło klucz. Pokazywane rekordy odczytane wcześniej: {0} z {1}.
-5357	Zotero poprosiło BookProof o odczekanie. Pokazywane rekordy odczytane wcześniej: {0} z {1}.
-5358	Nie można teraz odczytać danych z Zotero i nie pasuje żaden rekord odczytany wcześniej.
-5359	Utwórz na stronie zotero.org/settings/keys klucz z prawem odczytu własnej biblioteki i grup, z których cytujesz, a potem wklej go tutaj. Prawo zapisu nie jest potrzebne.
-5360	Klucz API Zotero
-5361	Klucz API Zotero składa się wyłącznie z liter i cyfr.
-5362	Sprawdzanie w Zotero, co można odczytać za pomocą tego klucza…
-5363	Połączono z web API Zotero jako {0}.
-5364	Zotero odrzuciło ten klucz: jest błędny, unieważniony lub nie pozwala na odczyt żadnej biblioteki. Nie zostanie wysłany ponownie; połącz się za pomocą prawidłowego klucza.
-5365	Zotero poprosiło BookProof o odczekanie przed kolejnym zapytaniem. Rekordy odczytane wcześniej są nadal dostępne; odśwież za kilka minut.
-5366	Nie można nawiązać połączenia z web API Zotero. Rekordy odczytane wcześniej są nadal dostępne; odśwież po przywróceniu połączenia.
-5367	Web API Zotero odpowiedziało w sposób, którego BookProof nie odczytuje.
-5368	Brak połączenia z web API Zotero.
-5369	Zapamiętaj klucz na tym urządzeniu
-5370	To urządzenie nie udostępnia BookProof bezpiecznego magazynu poświadczeń, więc klucz nie zostanie zapamiętany: jest przechowywany tylko do zamknięcia BookProof i nigdy nie jest zapisywany na dysku.
-5371	Zapamiętany klucz jest przechowywany w bezpiecznym magazynie poświadczeń tego systemu (Credential Manager, Keychain lub Secret Service) do czasu rozłączenia i jest wysyłany do Zotero tylko podczas odświeżania. W przeciwnym razie klucz jest przechowywany tylko do zamknięcia BookProof.
-5372	W tej sesji żadna usługa Secret Service (np. GNOME Keyring lub KWallet) nie odpowiada przez secret-tool, więc klucz nie zostanie zapamiętany: jest przechowywany tylko do zamknięcia BookProof i nigdy nie jest zapisywany na dysku.
-5373	BookProof tylko odczytuje biblioteki Zotero. Nigdy nie wysyła tekstu książki i nigdy nie zmienia biblioteki. Rozłączenie usuwa klucz, a wszystkie rekordy i cytowania z projektu zostają zachowane.
-5374	Klucz web API Zotero jest zapamiętany na tym urządzeniu. Odśwież, aby się za jego pomocą połączyć.
-5375	Klucz jest zapamiętany na tym urządzeniu do czasu rozłączenia.
-5376	Systemowy magazyn poświadczeń odmówił przechowania klucza, więc klucz nie zostanie zapamiętany i będzie działać tylko do zamknięcia BookProof.
-5377	Systemowy magazyn poświadczeń odmówił podania zapamiętanego klucza, więc nic nie wysłano do Zotero. Zezwól na dostęp i odśwież ponownie albo połącz się za pomocą klucza.
-5378	Rozłączono z web API Zotero, ale systemowy magazyn poświadczeń odmówił usunięcia klucza. BookProof nie użyje go ponownie; usuń tam wpis „{0}”.
-5379	Rozłączono z web API Zotero i usunięto klucz; zapisane cytowania są niezmienione.
-5380	Nie zapisano żadnego klucza web API Zotero. Połącz się za pomocą klucza.
-5381	Najpierw połącz się z web API Zotero.
-5382	Z web API Zotero można się połączyć tylko w aplikacji komputerowej.
-5383	Projekt nie ma rekordów odczytanych z Zotero.
-5384	Zmienione w Zotero: {0}; niezmienione: {1}; nieobecne już w swojej bibliotece: {2}; nieodczytane: {3}. Polecenie „Aktualizuj” zastępuje tylko zmienione rekordy, w jednym kroku, który można cofnąć, a pozostałe zachowuje w zapisanej postaci.
-5385	Rekordy projektu
-5386	Aktualizuj
-5387	Aktualizuj: {0}
-5388	zmienione w Zotero: {0}
-5389	niezmieniony
-5390	nie ma go już w bibliotece Zotero; zapisany rekord pozostaje
-5391	nieodczytany, ponieważ nie można było odczytać jego biblioteki; zapisany rekord pozostaje
-5392	Rekordy zaktualizowane z Zotero: {0}; nieobecne już w Zotero: {1}, nieodczytane: {2}, jedne i drugie zachowane w zapisanej postaci. Polecenie „Odśwież” ponownie tworzy cytowania.
-5393	typ
-5394	tytuł
-5395	data
-5396	wydanie
-5397	język
-5398	publikacja nadrzędna
-5399	twórcy
-5400	wersja
+4801	Brak lokalnych uzupełnień XHTML w tym miejscu kodu
+4802	Odczytywanie celu języka…
+4803	Atrybuty w kodzie są już sformatowane
+4804	 z {0}; pisz dalej, aby zawęzić
+4805	Kontekst kodu uległ zmianie; ponownie poproś o uzupełnienie.
+4806	Kod źródłowy lub kontekst zmienił się, gdy podgląd czyszczenia był otwarty; wygeneruj nowy podgląd.
+4807	Kod źródłowy lub zaznaczenie uległo zmianie; ponów polecenie struktury dla bieżącego zaznaczenia.
+4808	Kod źródłowy, profil lub zaznaczenie uległo zmianie; edycja języka nie została zastosowana.
+4809	Struktura kodu jest niezmieniona
+4810	Zaktualizowano strukturę kodu w aktywnym szkicu · {0} cofa tę edycję
+4811	Sformatowano atrybuty tagów w kodzie · białe znaki w tekście zachowano · {0} cofa tę edycję
+4812	Język celu jest niezmieniony.
+4813	Aktywny profil walidacji nie dopuszcza {0}. Aby to dodać, jawnie zmień profil.
+4814	Podgląd czyszczenia nie odpowiada temu szkicowi.
+4815	Zaznaczony akapit nie ma dokładnego miejsca w kodzie źródłowym.
+4816	Zaznaczona treść jest niezmieniona.
+4817	Szkic do edycji
+4818	Źródło tylko do odczytu. Tekst można zaznaczać i kopiować; treści książki nie można tutaj edytować. 
+4819	Kod źródłowy {0} · {1} · {2}
+4820	{0} · {1} · wiersz kodu {2} · nawigacja po mapie kodu
+4821	Zatwierdzony kod źródłowy
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnostyka składni kodu
+4825	Błędy i ostrzeżenia w kodzie · wybierz pozycję, aby otworzyć dokładny zakres. Etykiety „szkic” i „zatwierdzony” wskazują sprawdzony tekst; kontrole profilu są osobne.
+4826	Szkice
+4827	Edytuj HTML
+4828	Edytor kodu
+4829	Preferencje widoku kodu i podzielonego…
+4830	Brakuje koloru składni kodu: {0}
+4831	Adresy URL z sekwencjami ucieczki CSS wymagają przejścia do zasobu w panelu „Książka”.
+4832	Umieść kursor w pełnym odwołaniu CSS url(...) lub w odwołaniu @import ujętym w cudzysłów.
+4833	Umieść kursor w pełnej wartości atrybutu href, src, poster lub data.
+4834	Umieść kursor w pełnej wartości odwołania do zasobu lokalnego.
+4835	Atrybut odwołania jest zduplikowany; użyj jednoznacznego odwołania.
+4836	Wyszukiwanie sparowanego tagu lub nawiasu…
+4837	Ustalanie celu lokalnego odwołania…
+4838	Kod źródłowy lub kursor zmienił się; ponów polecenie „Przejdź do wiersza” w bieżącym edytorze.
+4839	{0} · {1} · kod źródłowy {2}:{3}
+4840	Indeksowanie nawiasów CSS osiągnęło limit obszarów. Podaj dokładny wiersz i kolumnę kodu.
+4841	Umieść kursor przy sparowanym ograniczniku CSS.
+4842	Sparowany nawias CSS
+4843	Kod źródłowy lub kursor zmienił się; nie wykonano przejścia do pary.
+4844	Tag samozamykający · brak osobnego tagu zamykającego
+4845	Sparowany tag XML · {0}
+4846	Kod źródłowy lub kursor zmienił się; nie wykonano przejścia do odwołania.
+4847	{0} · {1} · metadane zasobu tylko do odczytu
+4848	Docelowe źródło ma nieprawidłowy szkic. Popraw go przed przejściem do fragmentu.
+4849	Kod źródłowy lub cel zmienił się; nie wykonano przejścia do odwołania.
+4850	{0} · {1}{2} · otwarto lokalne odwołanie
+4851	Najpierw zaznacz zakres kodu do przekształcenia.
+4852	Wiersze, które po sformatowaniu nadal mają więcej kolumn niż {1}: {0}.
+4853	Formatowanie granicy wiersza kodu.
+4854	Zmieniono atrybuty oraz wszystkie odwołania do ID o zmienionej nazwie. Można to cofnąć.
+4855	Zaznaczenie zmieniło się przed zastosowaniem atrybutów.
+4856	Nie można było zmienić atrybutów: {0}
+4857	Atrybuty niezmienione.
+4858	Zastosowano język do zaznaczonego zakresu.
+4859	Książka uległa zmianie. Aby nawigować, otwórz wykaz języków ponownie.
+4860	Nie można otworzyć diagnostyki kodu: {0}
+4861	Diagnostyka kodu jest nieaktualna; wybierz bieżący błąd.
+4862	{0} · {1} · błąd w kodzie {2}:{3}
+4863	Nawigacja w kodzie niedostępna: {0}
+4864	Wstawiono podział akapitu.
+4865	Połączono akapity.
+4866	Wstawiono podział wiersza.
+4867	Zmieniono zaznaczone bloki.
+4868	Edytuj atrybuty zaznaczonego elementu
+4869	Brak diagnostyki kodu w {0}.
+4870	Uzupełniaj nazwy XHTML, klasy, ID, linki i zasoby
+4871	Włącz zwijanie dla tego zasobu XML/CSS w preferencjach widoku kodu i podzielonego.
+4872	Znajdź w bieżącym surowym kodzie
+4873	Przed zmianą języka popraw aktywny szkic XHTML.
+4874	Przed zmianą struktury popraw nieprawidłowy szkic źródła.
+4875	Przed przekształceniem popraw nieprawidłowy szkic źródła.
+4876	Formatuj kod
+4877	Formatuj atrybuty XHTML bez zmiany tekstu
+4878	Przejdź do pasującego tagu XML lub nawiasu CSS
+4879	Przejdź do wiersza i kolumny kodu
+4880	Dopasowywanie tagów wymaga kodu XML lub XHTML.
+4881	Otwórz lokalne odwołanie z kodu
+4882	Otwórz kod arkusza stylów
+4883	Wyświetl podgląd przekształceń czyszczenia HTML
+4884	Zmień nazwę otaczającego tagu w kodzie
+4885	Zamień w bieżącym surowym kodzie
+4886	Najpierw zaznacz akapit wersji poprawionej w widoku wizualnym lub w widoku kodu.
+4887	Zaznacz akapit wersji poprawionej w widoku wizualnym lub umieść kursor w elemencie w widoku kodu.
+4888	Najpierw wybierz edytowalny zasób XHTML wersji poprawionej.
+4889	Najpierw wybierz edytowalny dokument XHTML wersji poprawionej w widoku kodu lub podzielonym.
+4890	Ustaw język bieżącego dokumentu HTML
+4891	Ustaw język zaznaczonego elementu XHTML
+4892	Zwijanie kodu jest odświeżane; za chwilę spróbuj ponownie.
+4893	Ta wersja poprawiona nie ma zasobu arkusza stylów.
+4894	Ten kod nie ma pełnych wielowierszowych obszarów, które można zwinąć.
+4895	To źródło jest tylko do odczytu. Przeszukaj je poleceniem „Znajdź”; zamiana wymaga edytowalnego dokumentu XHTML wersji poprawionej.
+4896	Przełącz zwinięcie bieżącego miejsca kodu
+4897	Usuń z kodu otaczający element wewnątrzwierszowy
+4898	Najpierw otwórz tekstowy zasób książki w widoku kodu lub podzielonym.
+4899	Otocz zaznaczenie w kodzie tagiem wewnątrzwierszowym
+4900	Kod źródłowy lub zaznaczenie zmieniło się, gdy opcje wklejania były otwarte. Nowsze edycje zostały zachowane.
+4901	Dodano zawartość schowka do szkicu wersji poprawionej.
+4902	Zaznacz akapit XHTML w widoku wizualnym, kodu lub podzielonym.
+4903	Sprawdź kod
+4904	Zakres operacji na kodzie
+4905	Uzupełniaj podczas pisania
+4906	Uzupełnienia są proponowane podczas wpisywania tagów i atrybutów.
+4907	Uzupełnienia są proponowane tylko na żądanie.
+4908	Przełącz formatowanie znaków
+4909	Zaznacz obsługiwany tekst główny XHTML bez przecinania kodu znaczników.
+4910	Zaznaczenie dzieli odwołanie znakowe XML. Zaznacz cały znak.
+4911	Wpisz poprawnie zbudowany tag języka BCP 47, np. sr-Latn, sr-Cyrl lub en-GB. Aby ustawienie języka było puste, wybierz dziedziczenie lub język nieznany.
+4912	Maksymalna liczba znaków w tagu języka: {0}.
+4913	Normalizuj wygenerowane klasy formatowania
+4914	Usuń tag zamykający
+4915	Usuń tag otwierający
+4916	Najpierw zaznacz tekst do sformatowania.
+4917	Zaznaczenie dzieli znak Unicode.
+4918	Zaznaczenie w kodzie jest nieaktualne.
+4919	To źródło deklaruje bazowy adres URI. Do jego zasobów przechodź z panelu „Książka”; program nie zgaduje, dokąd prowadzą ścieżki względne.
+4920	Brakuje pliku StarDict {0}.
+4921	Plik StarDict {0} jest większy niż obsługiwane {1} MB.
+4922	Plik StarDict {0} jest uszkodzony.
+4923	Wybierz plik .ifo słownika StarDict.
+4924	{0} nie jest plikiem informacyjnym słownika StarDict.
+4925	Wersja StarDict „{0}” nie jest obsługiwana.
+4926	Nie można ustalić ścieżki eksportu: {0}
+4927	Plik jest uszkodzony: długość {0} nie zgadza się z podaną w archiwum.
+4928	Styl wymaga jednej prawidłowej nazwy klasy.
+4929	Ta klasa należy już do innego nazwanego stylu.
+4930	Tekst główny
+4931	Nie można zastosować {0} w {1}: o zaznaczonej treści decyduje deklaracja w {2} ({3}). Dostosuj tę regułę lub wybierz inną wartość.
+4932	Formatowanie bezpośrednie wymaga edytowalnej wersji poprawionej EPUB.
+4933	Nie można ustalić żądanej wartości {0} w {1} w obsługiwanym modelu CSS. Nic nie zostało zmienione.
+4934	Wygenerowany arkusz formatowania bezpośredniego „{0}” został zmieniony poza poleceniami formatowania. Jego istniejący kod CSS został zachowany.
+4935	Wygenerowany arkusz formatowania bezpośredniego „{0}” jest uszkodzony. Przed dalszym formatowaniem bezpośrednim napraw go w widoku kodu lub przywróć.
+4936	Dołącz arkusz formatowania bezpośredniego za innymi stylami w sekcji head książki.
+4937	Przed zastosowaniem stylu akapitu popraw szkic XHTML.
+4938	Nagłówek {0}
+4939	Wersja poprawiona zmieniła się podczas importowania obrazu. Bieżąca książka i szkice zostały zachowane.
+4940	Nazwane style mogą zmieniać tylko wersję poprawioną EPUB.
+4941	{0} wymaga sekcji head XHTML dla linku do arkusza stylów.
+4942	Pominięto przekształcenia, przy których nie można było zachować obliczonego wyglądu.
+4943	Scal równoważne sąsiednie wygenerowane elementy span
+4944	Usuń zbędny wygenerowany element span
+4945	Zachowano nieużywane reguły, ponieważ skrypty lub nieczytelny XML mogą odwoływać się do wygenerowanych klas.
+4946	Pominięto: kod znaczników, selektory autora, reguły warunkowe lub nieobsługiwany CSS nie pozwalają niezawodnie potwierdzić zgodności wyglądu.
+4947	Użyj wspólnej wygenerowanej klasy bazowej z wizualnym pogrubieniem lub kursywą
+4948	Umieść kursor w tekście głównym, aby wstawić obraz, lub zaznacz istniejący obraz, aby edytować jego atrybuty.
+4949	Cytat
+4950	Zaznacz akapit XHTML.
+4951	Wybierz co najmniej jedną obsługiwaną właściwość formatowania bezpośredniego z wartością.
+4952	Inny styl ma już nazwę {0}.
+4953	Styl musi mieć stałe ID i nazwę. Maksymalna liczba znaków w nazwie: {0}.
+4954	Obsługiwany model CSS nie potwierdził, że po usunięciu lokalnych nadpisań wygląd będzie taki sam. Nie zatwierdzono żadnych zmian.
+4955	Zaznaczona treść lub nazwany styl zmienił się podczas przygotowywania aktualizacji. Wyświetl podgląd ponownie dla bieżącego zaznaczenia.
+4956	Podtytuł
+4957	Dokument zmienił się podczas stosowania stylu. Szkice zostały zachowane; zaznacz akapit i spróbuj ponownie.
+4958	Wygenerowany arkusz nazwanych stylów został zmieniony poza edytorem stylów; przed edycją stylów zachowaj go i przejrzyj w kodzie źródłowym: {0}
+4959	Nazwany styl już nie istnieje.
+4960	Katalog nazwanych stylów jest uszkodzony: {0}
+4961	Zaznaczenie akapitu jest nieaktualne; zaznacz go ponownie.
+4962	Tekst zmienił się przed zastosowaniem formatowania znaków. Zaznacz go ponownie.
+4963	Nieobsługiwany tag stylu akapitu.
+4964	Nieobsługiwana wartość {0}: {1}
+4965	Szkic aktywnego źródła jest nieprawidłowy; popraw go przed wyrównaniem z widoku kodu.
+4966	Synchronizacja zablokowana: podąża za nawigacją
+4967	Synchronizacja ręczna: zachowuje niezależne pozycje
+4968	Brak miejsca semantycznego w aktywnym dokumencie. Zaznacz tekst lub przewiń do akapitu.
+4969	Przed synchronizacją otwórz dokument w każdym wybranym źródle książki.
+4970	Wyrównano wybrane źródła · powiązanie z PDF korzysta z kotwic stron
+4971	Aby synchronizować, pokaż i wczytaj co najmniej dwa wybrane źródła.
+4972	PDF + oryginał + wersja poprawiona
+4973	Oryginał + wersja poprawiona
+4974	Grupa synchronizacji: oryginał + wersja poprawiona
+4975	Grupa synchronizacji: PDF + oryginał
+4976	Grupa synchronizacji: PDF + oryginał + wersja poprawiona
+4977	Grupa synchronizacji: PDF + wersja poprawiona
+4978	Zablokowana – podąża za nawigacją
+4979	Ręczna – wyrównuje na żądanie
+4980	PDF: wymagana kalibracja stron
+4981	PDF: brak znacznika strony w źródle
+4982	Oryginał: brak jednoznacznej kotwicy tekstu lub strony
+4983	Wersja poprawiona: brak jednoznacznej kotwicy tekstu lub strony
+4984	Synchronizuj teraz z aktywnego źródła
+4985	PDF + oryginał
+4986	PDF + wersja poprawiona
+4987	Przygotowywanie synchronizacji tych książek…
+4988	PDF: tekst żadnej strony skanu nie pasuje do tego fragmentu
+4989	Płynne przewijanie zsynchronizowane
+4990	Synchronizuj przewijanie
+4991	Synchronizacja
+4992	Synchronizacja nie powiodła się: {0}
+4993	Aktywne okienko jest poza widoczną grupą synchronizacji.
+4994	Zastosuj przejrzaną poprawkę typograficzną
+4995	Zapis ASCII
+4996	Zapis stratny: ASCII pomija znaki diakrytyczne lub litery, których nie da się z niego odtworzyć.
+4997	Pozostawiono bez zmian: wyraz ma litery bez odpowiednika w ASCII.
+4998	Kanoniczna normalizacja Unicode
+4999	{0} · {1} na {2}
+5000	Rozwiń ligaturę prezentacyjną
+5001	Połącz prawdopodobne złamanie wiersza z OCR
+5002	Aby wstawić ten znak, umieść pojedynczy kursor w tekście głównym XHTML.
+5003	Prosta interpunkcja
+5004	Pozostawiono bez zmian: cudzysłowy języka tego tekstu nie są znane. Zadeklaruj język lub wybierz prostą interpunkcję.
+5005	Pozostawiono bez zmian: ten cudzysłów nie ma pary albo może zarówno otwierać, jak i zamykać cytat.
+5006	Usuń miękki łącznik
+5007	Wybierz konkretny rodzaj cudzysłowów dla tego języka.
+5008	Zaznacz tekst autora lub wybierz bieżący zasób HTML jako zakres poprawek.
+5009	Transliteracja serbska
+5010	Zmiana wielkości liter
+5011	Nie można zmienić tekstu, ponieważ dokument XHTML jest niepoprawnie zbudowany w wierszu {0}, kolumnie {1}. Nic nie zostało zmienione.
+5012	Pozostawiono bez zmian: zmiana wymagałaby przeniesienia kodu znaczników wewnątrz tego tekstu.
+5013	Sprawdź ten wyraz: przedrostek może się kończyć wewnątrz lj, nj lub dž, które odczytano jako jedną literę.
+5014	Pozostawiono bez zmian: wyraz ma znaki spoza alfabetu serbskiego, np. wyraz obcy, wzór lub nazwa z cyframi.
+5015	Sprawdź ten wyraz: może to być liczba rzymska, która pozostaje zapisana literami łacińskimi.
+5016	Podgląd przekracza limit poprawek. Zaznacz mniejszy zakres.
+5017	Łącznik użyty jako myślnik
+5018	Prosty apostrof
+5019	Prosty cudzysłów
+5020	Trzy kropki
+5021	Wybierz spację nierozdzielającą lub miękki łącznik.
+5022	Normalizuj białe znaki
+5023	Brakuje dołączonej licencji.
+5024	Wygląd: {0} · przetwarzanie lokalne
+5025	BookProof
+5026	Dostępne w widoku wizualnym lub podzielonym; kod źródłowy jest ciągły.
+5027	Książka
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Dołączone książki nie dały oczekiwanych różnic redakcyjnych.
+5032	Nie udało się przejść do zmiany: {0}
+5033	 · wybrano sprawdzone źródło
+5034	Widok surowego kodu. Zmiany semantyczne są nazwane w panelu „Zmiany”; wizualne oznaczenia różnic są w widoku wizualnym i podzielonym.
+5035	W ciągłym układzie edytora arkusze nie mają numerów.
+5036	Nie można otworzyć zasobu: {0}
+5037	Demo
+5038	Nie można wczytać wersji demonstracyjnej: {0}
+5039	Wczytano wersję demonstracyjną · przetwarzanie lokalne
+5040	Widok wizualny i podzielony są dostępne dla dokumentów HTML/XHTML. Ten zasób używa widoku kodu.
+5041	W widoku wizualnym usunięty tekst oryginału jest przekreślony, a wstawiony tekst wersji poprawionej podkreślony. Kolor jest dodatkową wskazówką. Panel „Zmiany” podaje też, czy tekst dodano, usunięto, czy zmieniono.
+5042	Porzuć
+5043	Porzuć ten szkic
+5044	Wyświetlaj ciemny papier dokumentu bez zmiany kolorów książki i skanu PDF.
+5045	{0} · {1}
+5046	Dokumenty
+5047	To edytowane okienko pokazuje swój szkic lub ostatni prawidłowy podgląd bez oznaczeń zatwierdzonych różnic. Porównanie i panel „Zmiany” korzystają z zatwierdzonych źródeł.
+5048	Do edycji · wspólny szkic
+5049	Czcionki
+5050	Pomoc
+5051	KOD ŹRÓDŁOWY HTML
+5052	Obrazy
+5053	Inspektor
+5054	Ukryto inspektora · można go ponownie pokazać poleceniem „Panele” lub „Szukaj poleceń”
+5055	Język interfejsu: {0} · zacznie działać po ponownym uruchomieniu BookProof · język książki bez zmian
+5056	Nieprawidłowa konfiguracja Studio. Wymiary okna, opóźnienia operacji oraz limity renderowania i pamięci podręcznej PDF muszą być prawidłowymi wartościami dodatnimi; czasy odczekania mogą wynosić zero.
+5057	Język…
+5058	Licencje i informacje o składnikach innych firm
+5059	Jasny papier dokumentu
+5060	Połączony podgląd · do edycji
+5061	Brakuje dołączonego zasobu: {0}
+5062	Weryfikacja natywnej obsługi PDF, obrazów i czcionek nie powiodła się.
+5063	Weryfikacja natywnego renderowania SVG nie powiodła się.
+5064	Weryfikacja natywnego kształtowania tekstu nie powiodła się.
+5065	Brak PDF
+5066	Edytor EPUB
+5067	Otwórz arkusz stylów
+5068	Otwarto {0}
+5069	Oryginalny PDF
+5070	PDF
+5071	Dopasowanie PDF
+5072	Powiększenie PDF
+5073	package.opf
+5074	PDF · {0} · Tylko do odczytu · Strona PDF {1} z {2} · {3}
+5075	Trójstronny z PDF
+5076	BookProof · Podgląd projektu interfejsu
+5077	Zapisano migawkę projektu; nowsze zmiany pozostają niezapisane
+5078	Oryginał tylko do odczytu
+5079	Nie można było zapisać wersji odzyskiwania: {0}
+5080	Nie można było przywrócić wersji odzyskiwania: {0}
+5081	Arkusz edytora {0}/{1}
+5082	Wyrenderowany arkusz edytora: {0} z {1}; ten podział na strony dotyczy tylko widoku.
+5083	Zamień bez zapisywania
+5084	Zamień źródłowy PDF
+5085	Zmień rozmiar widocznych źródeł bez zastępowania ich edytorów.
+5086	 · otwarto zasób; nie podano dokładnego zakresu
+5087	POPRAWIONY EPUB
+5088	Zapisz jako
+5089	Zapisz projekt i zamknij
+5090	Zapisać bieżący projekt przed kontynuowaniem? Zapis obejmuje wszystkie szkice źródeł. Polecenie „Porzuć” odrzuca wszystkie niezastosowane szkice źródeł w otwartych i nieaktywnych plikach. Polecenie „Anuluj” zachowuje bieżącą sesję.
+5091	Zapisać bieżący projekt przed zamianą pliku PDF? Zamiana bez zapisywania zachowuje wszystkie szkice książki, ale resetuje kalibrację i weryfikację PDF dla nowego skanu.
+5092	Dziel książkę na strony drukowane według jej własnych znaczników stron; książka bez znaczników pozostaje jednym arkuszem
+5093	Pokaż opcjonalną linijkę
+5094	 · zwijanie/dopasowywanie niedostępne
+5095	Wyrównano szerokość kolumn źródeł
+5096	 · limit obszarów: {0}
+5097	Zaktualizowano zwijanie kodu · tekst książki i historia szkicu bez zmian{0}
+5098	{0} · {1} · Kod źródłowy {2}:{3}
+5099	\nMaksymalna liczba indeksowanych obszarów zwijania oraz par tagów i nawiasów: {0}.
+5100	 · osiągnięto limit obszarów zwijania/podświetlania

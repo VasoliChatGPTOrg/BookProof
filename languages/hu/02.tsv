@@ -262,7 +262,7 @@
 562	A forrás módosult. Semmi sem lett lecserélve; készítsen új előnézetet: {0}
 563	A forrás a keresés óta módosult. Futtassa újra a keresést: {0}
 564	Ez a megjelenített egyezés generált elválasztót vagy nem támogatott, illetve részleges szöveghatárt tartalmaz. Jelöljön ki teljes szöveget egy fájlon belül, és próbálja újra.
-565	Aktív forrás.
+565	Aktív forrás. 
 566	{0} · {1} · {2} · {3}
 567	A függőleges pontozott vonalak a pár nélküli tartalmat jelölik. A vízszintes pontozott vonalak az egyező szövegek igazításához beszúrt helyet jelölik.
 568	Kép a könyvben
@@ -274,7 +274,7 @@
 574	A bekezdés szövege
 575	{0} közvetlen formázású tartomány
 576	Dokumentumnézet vonalzója CSS-képpontban
-577	Nem alkalmazott piszkozat.
+577	Nem alkalmazott piszkozat. 
 578	Kattintson oda, ahová gépelni szeretne, vagy nyomja le az F2 billentyűt a kijelölt szöveg szerkesztéséhez.
 579	Jelölje ki ezt a képet, majd a Kép beszúrása vagy szerkesztése paranccsal módosítsa a forrását és az akadálymentes leírását.
 580	{0} · vastagság: {1} · szélesség: {2} · {3} · {4:N0} karakterjel
@@ -282,7 +282,7 @@
 582	döntött
 583	álló
 584	{0} × {1} képpont
-585	Érvénytelen, nem alkalmazott piszkozat.
+585	Érvénytelen, nem alkalmazott piszkozat. 
 586	Ehhez az erőforrástípushoz nincs előnézet.
 587	Megnyitás a Kód nézetben
 588	Kijelölheti és másolhatja a szöveget. Ez a forrás nem módosítható.

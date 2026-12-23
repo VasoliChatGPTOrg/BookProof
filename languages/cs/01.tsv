@@ -112,8 +112,8 @@
 112	střední spolehlivost
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Navrhuje opravy textu OCR ve všech obsahových dokumentech revize. Každé pravidlo je vypnuté, dokud je nezapnete, a změnu navrhuje jen tam, kde pro ni svědčí doklady. Poznámky, odkazy a významné prázdné značky zůstávají zachovány. Náhled čte kopie revize a jejích platných konceptů. Zkontrolujte každou navrženou změnu i s doklady a přijaté změny použijte jako jeden krok, který lze vrátit příkazem Zpět. Originál se nikdy nemění.
 119	Přepis do ASCII (ztrátový)
@@ -144,7 +144,7 @@
 144	konec stránky před
 145	začíná na pravé stránce
 146	začíná na levé stránce
-147	 /
+147	 / 
 148	Shoda {0}: {1} v dokumentu {2}, řádek {3}, sloupec {4}, prvek <{5}>, kotva #{6}. Zdroj je zobrazen v původní podobě; kniha se nemění.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Zobrazte náhled nastavení, abyste viděli, čemu odpovídá. Náhled nic nezmění.
@@ -168,7 +168,7 @@
 168	{0} (navazuje na odmítnutou změnu)
 169	{0} (nová)
 170	{0}. {1} · {2}: „{3}“ → „{4}“
-171	;
+171	; 
 172	Dokumenty, které plán mění
 173	Navržené změny
 174	Po dřívějším odmítnutí se již nenavrhuje: {0}

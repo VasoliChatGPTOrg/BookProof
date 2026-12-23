@@ -262,7 +262,7 @@
 562	Kod źródłowy się zmienił. Niczego nie zamieniono; wyświetl podgląd ponownie: {0}
 563	Kod źródłowy zmienił się od czasu wyszukiwania. Uruchom wyszukiwanie ponownie: {0}
 564	To dopasowanie w wyświetlanym tekście obejmuje wygenerowany separator albo nieobsługiwaną lub niepełną granicę tekstu. Zaznacz pełny tekst w obrębie jednego pliku i spróbuj ponownie.
-565	Aktywne źródło.
+565	Aktywne źródło. 
 566	{0} · {1} · {2} · {3}
 567	Pionowe linie kropkowane oznaczają treść bez odpowiednika. Poziome linie kropkowane oznaczają miejsce dodane w celu wyrównania pasującego tekstu.
 568	Obraz w książce
@@ -274,7 +274,7 @@
 574	Tekst akapitu
 575	Zakresy formatowania bezpośredniego: {0}
 576	Linijka widoku dokumentu w pikselach CSS
-577	Niezastosowany szkic.
+577	Niezastosowany szkic. 
 578	Kliknij miejsce, w którym chcesz pisać, lub naciśnij klawisz F2, aby edytować zaznaczony tekst.
 579	Zaznacz ten obraz, a następnie użyj polecenia wstawiania lub edycji obrazu, aby zmienić jego źródło i opis dla czytników ekranu.
 580	{0} · grubość {1} · szerokość {2} · {3} · glify: {4:N0}
@@ -282,7 +282,7 @@
 582	pochyła
 583	prosta
 584	{0} × {1} pikseli
-585	Nieprawidłowy niezastosowany szkic.
+585	Nieprawidłowy niezastosowany szkic. 
 586	Brak podglądu dla tego rodzaju zasobu.
 587	Otwórz w widoku kodu
 588	Tekst można zaznaczać i kopiować. Tego źródła nie można zmieniać.

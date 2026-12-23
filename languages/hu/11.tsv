@@ -1,300 +1,300 @@
-3301	Előző fejezet
-3302	Előző címsor
-3303	Előző képernyő
-3304	Fejezetek
-3305	Tiszta képernyő
-3306	Rajzolás
-3307	Folyamat
-3308	Kiemelés
-3309	Margók
-3310	Navigáció
-3311	Olvasás
-3312	Átnézés
-3313	Forrásoldalak
-3314	Szövegjelölések
-3315	Aláhúzás
-3316	Keskenyebb jegyzetmargó
-3317	Szélesebb jegyzetmargó
-3318	Könyvjelző hozzáadásához nyisson meg egy szöveges erőforrást.
-3319	Ez a könyv első fejezete.
-3320	Ez a könyv utolsó fejezete.
-3321	Először nyissa meg egy dokumentum olvasási nézetét.
-3322	Jelöljön ki egy könyvjelzőt.
-3323	Jelöljön ki egy széljegyzetet.
-3324	Először jelölje ki a széljegyzetelendő szöveget.
-3325	A könyvben nincs későbbi forrásoldal.
-3326	A könyvben nincs korábbi forrásoldal.
-3327	Ennek a könyvnek nincs oldallistája, és nincsenek oldaljelölői.
-3328	{0} oldalnak azonos a címkéje: {1}
-3329	Forrásoldal: {0} · {1} / {2}
-3330	A forrásoldalak módosultak; válassza ki újra az oldalt.
-3331	Irodalomjegyzék
-3332	Címsor
-3333	Egyetlen visszavonható szerkesztésként beszúrja a hivatkozott és a kifejezetten felvett forrástételeket {0} stílusban a kurzorhoz itt: {1}.
-3334	{0} bejegyzés · {1} összekapcsolt hivatkozás
-3335	{0} összekapcsolt hivatkozás kimarad, mert a szövege már nincs a könyv olvasási sorrendjében (spine).
-3336	Bejegyzések
-3337	… és további {0} bejegyzés.
-3338	Irodalomjegyzék beszúrása
-3339	Beszúrva a piszkozatba a(z) {0} bejegyzéses irodalomjegyzék.
-3340	A dokumentum vagy a kurzor módosult, amíg az irodalomjegyzék párbeszédpanelje nyitva volt, ezért semmi sem lett beszúrva.
-3341	Egyetlen visszavonható változásként beszúrja a hivatkozott és a kifejezetten felvett forrástételeket {0} stílusban, az utolsó blokk után itt: {1}.
-3342	Egyetlen visszavonható változásként beszúrja a hivatkozott és a kifejezetten felvett forrástételeket {0} stílusban, új dokumentumban ez után: {1}.
-3343	Beszúrva a(z) {0} bejegyzéses irodalomjegyzék ide: {1}.
-3344	Címsorszint
-3345	{0}. szintű címsor
-3346	Elhelyezés
-3347	A kurzornál
-3348	A könyv végén
-3349	Saját dokumentumban
-3350	Ezek a beállítások a projekttel együtt mentődnek. A Hivatkozások frissítése paranccsal alkalmazhatja a módosításokat a meglévő, létrehozott irodalomjegyzékre, és ugyanabban a lépésben frissítheti a hivatkozásait.
-3351	Ezeknek a forrástételeknek a felvétele hivatkozás nélkül is
-3352	Először kapcsoljon össze egy hivatkozást, vagy jelöljön ki forrástételeket az Irodalomjegyzék beállításaiban.
-3353	Helyezze a kurzort a könyv olvasási sorrendjének egyik fejezetébe, vagy válasszon másik elhelyezést az Irodalomjegyzék beállításaiban.
-3354	Hivatkozásformátum: {0}. {1} Ezt a projekt stílusa ({2}) határozza meg; a módosításához válasszon másik stílust a Hivatkozási stílus alatt.
-3355	A hivatkozások lábjegyzetbe kerülnek.
-3356	A hivatkozások a szövegben maradnak.
-3357	{0}: ez a stílus nem határoz meg irodalomjegyzéket, ezért az Irodalomjegyzék beszúrása nem használható, amíg ez a projekt stílusa.
-3358	Elhelyezés: {0}
-3359	Beállítások használata
-3360	Az irodalomjegyzék beállításai mentve a projektben. A könyv változatlan, amíg az Irodalomjegyzék beszúrása vagy a Frissítés nem használja őket.
-3361	Stílusok keresése
-3362	Hivatkozási stílusok
-3363	Egyetlen stílus sem felel meg a keresésnek.
-3364	CSL-fájl importálása…
-3365	A stílusfájl nem használható: {0}
-3366	{0} (importált)
-3367	{0} · a projekt stílusa
-3368	Hivatkozások nyelve
-3369	A stílus alapértéke
-3370	Angol (Egyesült Államok)
-3371	Szerb (latin)
-3372	Szerb (cirill)
-3373	{0} · {1} · frissítve: {2}
-3374	Beépített stílus
-3375	Helyi fájlból importálva, a projektben megőrizve
-3376	szerző–dátum
-3377	szerző
-3378	numerikus
-3379	címke
-3380	jegyzetek
-3381	nincs megadva hivatkozásformátum
-3382	A beépített stílus módosult, mióta a projekt kiválasztotta (mentett verzió: {0}). Az ismételt használatával a jelenlegi verzió mentődik.
-3383	Az előnézet a stílus minden használt részét megjeleníti.
-3384	Az előnézet által nem megjelenített elemek: {0}:
-3385	Válasszon stílust a hivatkozások és az irodalomjegyzék előnézetéhez.
-3386	Hivatkozások a könyvben (az első {0}, összesen: {1})
-3387	A könyvben még nincs összekapcsolt hivatkozás; az irodalomjegyzék a könyvtár első forrástételeit mutatja.
-3388	A projektben nincs előnézetben megjeleníthető forrástétel.
-3389	Ez a stílus nem határoz meg irodalomjegyzéket.
-3390	Az előnézet nem készült el: {0}
-3391	Stílus használata
-3392	A projekt hivatkozási stílusa mostantól: {0}. A hivatkozások szövege a könyvben változatlan.
-3393	Újra elkészíti a BookProof által létrehozott hivatkozásokat és a létrehozott irodalomjegyzéket {0} ({1}) stílusban, a könyv jelenlegi olvasási sorrendjében, hogy a számuk, a helyük és az évszám utáni betűjelük kövesse a könyvet. Az összekapcsolt hivatkozásszövegek és az Ön által szerkesztett létrehozott hivatkozások változatlanok maradnak. Semmi sem módosul, amíg nem alkalmazza a frissítést, amely egyetlen visszavonható szerkesztés.
-3394	Változások: {0}; dokumentumok: {1}.
-3395	A létrehozott hivatkozások és az irodalomjegyzék már megfelelnek a projekt stílusának és a könyv olvasási sorrendjének.
-3396	{0}. hivatkozás · {1}#{2}
-3397	{0}. irodalomjegyzék-bejegyzés · {1}#{2}
-3398	Az irodalomjegyzék nyelve · {0}#{1}
-3399	Az irodalomjegyzék címsora · {0}#{1}
-3400	{0}. hivatkozás jegyzetszáma · {1}#{2}
-3401	{0}. hivatkozás lábjegyzetbe kerül · {1}#{2}
-3402	{0}. hivatkozás a lábjegyzetéből a szövegbe kerül · {1}#{2}
-3403	Előtte: {0}
-3404	Utána: {0}
-3405	(nincs)
-3406	Változatlanul megtartva
-3407	Minden létrehozott hivatkozás és az irodalomjegyzék is frissíthető.
-3408	Az összekapcsolt szöveg itt: {0}#{1} „{2}” marad; a stílus szerint: „{3}”.
-3409	A létrehozott hivatkozás itt: {0}#{1} erre lett szerkesztve: „{2}”, és így marad; a stílus szerint: „{3}”.
-3410	A létrehozott hivatkozás itt: {0}#{1} összekapcsolt hivatkozásszövegen belül áll, és „{2}” marad; a stílus szerint: „{3}”.
-3411	A stílus nem ad szöveget ehhez: {0}#{1}, ezért változatlan marad.
-3412	A létrehozott irodalomjegyzék itt: {0}#{1} a létrehozott bejegyzéseken kívül más tartalmat is magában foglal, ezért változatlan marad.
-3413	A létrehozott irodalomjegyzék itt: {0}#{1} nem egyszerű szöveges címsorral kezdődik, ezért a „{2}” címsor változatlan marad a mentett „{3}” helyett.
-3414	A létrehozott hivatkozás lábjegyzete itt: {0}#{1} a(z) „{2}” hivatkozáson kívül mást is tartalmaz, ezért változatlan marad; a stílus szerint a szövegben: „{3}”.
-3415	Frissítés alkalmazása
-3416	Frissített hivatkozások és irodalomjegyzék-bejegyzések: {0}; dokumentumok: {1}.
-3417	A frissítés a Revíziót módosítja. Jelöljön ki egy revíziós dokumentumot; az Eredeti és a PDF írásvédett.
-3418	Az irodalmi könyvtár importálása az asztali alkalmazásban érhető el.
-3419	Helyi könyvtár
-3420	Projektkönyvtár
-3421	Cél kiválasztása
-3422	Importálás célja
-3423	Forrástételek: {0} · Importálandó: {1} · Ismétlődő: {2} · Ütköző: {3} · Érvénytelen: {4}. Csak az új forrástételek lesznek importálva.
-3424	Importált forrástételek: {0}.
-3425	A helyi könyvtár módosult, amíg az importálás nyitva volt. Indítsa újra az importálást a jelenlegi forrástételek megtekintéséhez.
-3426	A helyi irodalmi könyvtár nem olvasható.
-3427	Először importáljon irodalmi könyvtárat a projektbe.
-3428	„{0}” összekapcsolva {1} forrástétellel, a szövege változatlan.
-3429	Forrástétel keresése
-3430	Forrástételek
-3431	Nincs helymegjelölés
-3432	Helymegjelölés
-3433	Helymegjelölés értéke
-3434	Oldal
-3435	Fejezet
-3436	Szakasz
-3437	Bekezdés
-3438	Kötet
-3439	Kapcsolás
-3440	Hivatkozásszöveg: „{0}”, itt: {1}. A szöveg nem íródik át.
-3441	{0}. kiadás
-3442	Ebben a projektben nincs összekapcsolt hivatkozás.
-3443	Leválasztás
-3444	Hivatkozások a kijelölésnél
-3445	Hivatkozások ebben a dokumentumban
-3446	A könyv összes hivatkozása
-3447	Leválasztás
-3448	Csak a könyvtár forrástételeire mutató kapcsolatok törlődnek. A hivatkozások szövege, az irodalomjegyzék, a jegyzetek, az azonosítók és a forrástételek változatlanok maradnak.
-3449	Eltávolítandó hivatkozáskapcsolatok: {0}.
-3450	Eltávolított hivatkozáskapcsolatok: {0}; a szöveg változatlan.
-3451	Hivatkozott forrástételek, sorrendben
-3452	Előtag
-3453	Utótag
-3454	Szerző elhagyása
-3455	Feljebb
-3456	Lejjebb
-3457	Eltávolítás
-3458	Hozzáadás
-3459	A kijelölésnél nem egyetlen összekapcsolt hivatkozás áll. Jelölje ki, vagy kapcsolja össze a szöveget a Meglévő összekapcsolása paranccsal.
-3460	„{0}” frissítve, most {1} forrástételre hivatkozik; a szöveg változatlan.
-3461	A kurzornál itt: {0}. A hivatkozás a szövege nyelvén készül: „{1}”.
-3462	Kijelölt szöveg: „{0}”
-3463	Kijelölt szöveg
-3464	Megtartás, és a hivatkozás hozzáadása a kurzornál
-3465	Csere a hivatkozásra
-3466	A hivatkozás megjelenítéséhez adjon hozzá egy forrástételt.
-3467	Beszúrás
-3468	A kurzor, a piszkozat vagy a könyvtár módosult a hivatkozás összeállítása közben. Semmi sem lett beszúrva; adja hozzá újra.
-3469	A kijelölés, a piszkozat vagy a könyvtár módosult. Az összekapcsoláshoz jelölje ki újra a hivatkozást.
-3470	Beszúrva a(z) „{0}” hivatkozás ide: {1}.
-3471	A projekt saját könyvtárának forrástételei. Semmi sem töltődik be online könyvtárból. A dupla kattintás ahhoz a helyhez ugrik, amely a forrástételre hivatkozik.
-3472	Forrástételek: {0} · hivatkozott: {1} · nem hivatkozott: {2} · hivatkozások: {3} · nem található helyek: {4}
-3473	Források
-3474	A forrásra hivatkozó helyek
-3475	{0}. {1} — „{2}”
-3476	{0} · {1} {2}
-3477	{0} — „{1}” — {2}
-3478	a hivatkozott szöveg már nincs a könyvben
-3479	a hivatkozott szöveg már nem különböztethető meg a közeli azonos szövegtől
-3480	a hivatkozott szöveg módosult
-3481	Ugrás a hivatkozáshoz
-3482	Megnyitva a hivatkozás itt: {0}.
-3483	A hivatkozás nem található a jelenlegi szövegben. Ellenőrizze a forrást és a függőben lévő szerkesztéseket.
-3484	A revízióban nincs hivatkozás erre a forrásra.
-3485	Keresés a forrásokban
-3486	Innen: {0}, könyvtár: {1}
-3487	Hivatkozások: {0}
-3488	Nem hivatkozott
-3489	A projekt forrásainak olvasása…
-3490	Egyetlen forrás sem felel meg a keresésnek.
-3491	Hivatkozás erre a forrásra…
-3492	Hivatkozás szerkesztése…
-3493	Eltávolítja a hivatkozás és a forrása közötti kapcsolatot. A könyv szövege változatlan marad.
-3494	Irodalomjegyzék
-3495	A létrehozott irodalomjegyzék itt van: {0}.
-3496	A könyvben nincs létrehozott irodalomjegyzék.
-3497	Ugrás az irodalomjegyzékhez
-3498	Megnyitva az irodalomjegyzék itt: {0}.
-3499	Rögzítse a hivatkozási jelölőket a szkennelt kép szövegrétegéből, vesse össze mindegyiket a szkennelt oldalával, majd hagyja jóvá vagy javítsa ki. A megfigyelt és a kikövetkeztetett címkék az ellenőrzésükig megerősítetlenek maradnak; magát a szkennelt képet a program csak olvassa.
-3500	Hivatkozási séma
-3501	Először adjon meg sémát a szkennelt képhez: egy nevet és a számok előtt nyomtatott előtagot (A, B), vagy hagyja el az előtagot, ha a kiadás nyomtatott oldalszámairól van szó.
-3502	Séma neve
-3503	Jelölő előtagja
-3504	Séma megadása
-3505	Importálás szkennelt képből
-3506	Ellenőrzés
-3507	Címke javítása
-3508	Hozzáadás ezen a szkennelt oldalon
-3509	Címke
-3510	Megjelenítés a képen és a szövegben
-3511	Koordináták
-3512	Kijelölt koordináta
-3513	{0} koordináta: {1} megfigyelt, {2} kikövetkeztetett, {3} ellenőrzött, {4} eredetmegjelölés nélkül · {5} bizonytalan · {6} nincs elhelyezve
-3514	megfigyelt
-3515	kikövetkeztetett
-3516	ellenőrzött
-3517	eredetmegjelölés nélkül
-3518	{0}. PDF-oldal
-3519	nyomtatva: {0}
-3520	nincs leolvasott nyomtatott oldalszám
-3521	nincs szkennelt oldal
-3522	másik szkennelésből
-3523	leolvasva: „{0}”
-3524	más leolvasás: {0}
-3525	ismétlődő címke
-3526	{0}: „{1}”
-3527	nincs elhelyezve a szövegben
-3528	a helye elveszett a szövegben
-3529	Importálva innen: {0}: {1} hozzáadva, {2} már rögzítve volt, {3} egyezik a meglévő helyekkel, {4} ütközik velük, {5} nincs elhelyezve.
-3530	E séma címkéi nem különböztethetők meg a közönséges számoktól a szkennelt képen; adja hozzá őket a szkennelt oldalukon.
-3531	A szkennelt képnek nincs szövegrétege, amelyből a jelölők kiolvashatók lennének; adja hozzá a címkéket a szkennelt oldalukon.
-3532	{0}: a szkennelt kép alapján ellenőrizve.
-3533	{0}: javítva és ellenőrizve.
-3534	{0}: hozzáadva a(z) {1}. PDF-oldalon.
-3535	Séma megadva: {0}.
-3536	„{0}” nem ennek a sémának a címkéje.
-3537	{0}: megjelenítve a(z) {1}. PDF-oldalon.
-3538	A könyv, a szkennelt kép vagy a hivatkozási rendszerek módosultak; semmi sem jelent meg.
-3539	Keressen kanonikus hivatkozást, például A51, B75, 514a vagy A51–53, a projekt hivatkozási sémáiban. A helymegjelölések kizárólag a szövegből származnak: az újratördelés, a betűtípusok, a nagyítás, az olvasási nézet és a nyomtatási profil nem módosítja őket, és nem azonosak sem a könyv forrásoldal-jelölőivel, sem a létrehozott nyomtatási oldalszámokkal. Másolja a kijelölt idézetet a helymegjelölésével, vagy exportáljon olyan EPUB-másolatot, amely egy séma hivatkozásait mutatja.
-3540	Séma
-3541	Minden séma
-3542	Helymegjelölés
-3543	Keresés
-3544	Eredmények
-3545	Megjelenítés a szövegben
-3546	Idézet
-3547	Idézet másolása
-3548	A kurzornál érvényes hivatkozások megjelenítése az állapotsoron
-3549	Az állapotsorra vonatkozó választás nem maradt meg: a projekt a BookProof újabb verziójából származó hivatkozásnézet-beállításokat tartalmaz.
-3550	Hivatkozási címkék megjelenítése a szöveg mellett a Kód és a Tervező nézetben
-3551	A szöveg melletti címkék megjelenítésére vonatkozó választás nem maradt meg: a projekt a BookProof újabb verziójából származó hivatkozásnézet-beállításokat tartalmaz.
-3552	A séma kiírása az EPUB oldallistájaként is (csak egyetlen forráskiadás oldalszámozása)
-3553	EPUB exportálása hivatkozásokkal…
-3554	Egyik kiválasztott hivatkozási séma sem értelmezi címkeként vagy tartományként: „{0}”.
-3555	{0} található, {1} nem egyértelmű, {2} hiányos, {3} nincs elhelyezve, {4} hiányzik.
-3556	{0} · {1} · megtalálva itt: „{2}”, {3}
-3557	{0} · {1} · nem egyértelmű: {2} itt: „{3}”, {4}
-3558	{0} · {1} · hiányos tartomány: {2} itt: „{3}”, {4}
-3559	{0} · {1} · ismert, de nincs elhelyezve a szövegben ({2})
-3560	{0} · {1} · egyetlen koordinátának sincs ilyen címkéje
-3561	A kijelölésnél: {0}
-3562	Egyetlen hivatkozási koordináta sem foglalja magában a kijelölést.
-3563	Először adjon meg hivatkozási sémát a Forráskoordináták alatt.
-3564	A könyv vagy a hivatkozási rendszerei módosultak, amíg a helymegjelölések nyitva voltak. Nyissa meg őket újra.
-3565	Megjelenítve: {0}, itt: {1}.
-3566	„{0}” ({1})
-3567	A helymegjelöléssel ellátott idézéshez jelöljön ki szöveget a revízióban, mielőtt megnyitja a helymegjelöléseket.
-3568	{0}: ismétlődik vagy bizonytalan a sémájában; hivatkozás előtt ellenőrizze.
-3569	{0}: ennek egyetlen koordinátája sem foglalja magában a kijelölést.
-3570	Egyik kiválasztott sémában sincs a kijelölést magában foglaló koordináta, ezért nincs másolható helymegjelölés.
-3571	Másolva: {0}
-3572	EPUB-másolat exportálva; hivatkozási jelölők: {0} (séma: {1}), közülük az oldallistában: {2}. A projekt és a revíziója változatlan.
-3573	{0} jelölő már szerepelt a könyvben; ezek megmaradtak, és nem íródtak ki újra.
-3574	{0} koordináta kimaradt, mert nincs helye a szövegben; {1} ismétlődő vagy bizonytalan címkének nincs oldalszemantikája; {2} jelölő az eleme elején áll.
-3575	A könyvben már van oldallista vagy vannak oldaljelölők, amelyek megmaradtak; a hivatkozások csak olvasható jelölők.
-3576	{0}: a műre nézve kanonikus, nem egyetlen kiadás oldalszámozása, ezért nem készült oldallista.
-3577	A könyvnek nincs navigációs dokumentuma, ezért nem készült oldallista.
-3578	Hasonlítson össze egy kanonikus hivatkozást, például 1094a1 vagy A19, a revízióban, az eredetiben és a szkennelt képen. Egy séma azonos címkéi közvetlenül egyeznek; másik séma csak az Ön által megerősített megfeleltetésekkel érhető el, hasonló szöveg alapján soha. A hiányzó, ismétlődő, bizonytalan, egy-több és ütköző egyezéseket a program felsorolja, nem találgat. Egy egyezés megjelenítése csak a forrása ablaktábláját mozdítja el.
-3579	Összehasonlítandó források
-3580	Szkennelt kép
-3581	Összehasonlítás
-3582	Válasszon legalább egy összehasonlítandó forrást.
-3583	{0} pontos, {1} nem egyértelmű, {2} hiányos, {3} nincs elhelyezve, {4} hiányzik, {5} ütközik.
-3584	Egy helymegjelölés többnek is megfelel itt: {0}; válassza ki a helyet.
-3585	„{0}” nem a kiválasztott séma helymegjelölése.
-3586	Rögzítve: {0} megfelelője {1}. A Visszavonás eltávolítja.
-3587	Megfeleltetés eltávolítva: {0} = {1}. A Visszavonás visszaállítja.
-3588	{0} ({1})
-3589	azonos címke
-3590	megerősített megfeleltetés: {0}
-3591	nincs megadott alap
-3592	(többet vagy kevesebbet fed le, mint az összehasonlított helymegjelölés)
-3593	itt: „{0}”, {1}
-3594	a szkennelt oldalakon: {0}–{1}
-3595	a(z) {0}. szkennelt oldalon
-3596	pontos: {0}
-3597	ütközik az összehasonlított helymegjelöléssel, megtalálva: {0}
-3598	nem egyértelmű: {0} hely, egyik sincs kiválasztva
-3599	hiányos: a tartomány egyik határa nincs elhelyezve
-3600	ismert, de nincs elhelyezve ebben a forrásban
+3001	A projekt ismétlődő archívumbejegyzést tartalmaz: {0}
+3002	A projekt nem kanonikus archívumbeli elérési utat tartalmaz: {0}
+3003	A projekt kicsomagolva meghaladja a méretkorlátot.
+3004	A projektmanifest ismétlődő mezőt tartalmaz: {0}
+3005	A projektmanifest nem kompatibilis vagy hibás itt: {0}. A projekt nem nyílt meg, és nem módosult.
+3006	A projekt oldalleképezése üres (null) kalibrációs horgonyt tartalmaz. A projekt nem nyílt meg, és nem módosult.
+3007	A projekt átnézési állapota hiányzik vagy érvénytelen (Options, Profile, Mapping vagy Reviewed). A projekt nem nyílt meg, és nem módosult.
+3008	A projekt validálási profilja érvénytelen: {0} A projekt nem nyílt meg, és nem módosult.
+3009	A projekt verziója hiányzik vagy érvénytelen. A BookProof az 1-es és a 2-es projektverziót támogatja.
+3010	A projekt {0} verziója nem támogatott. Ez a BookProof az 1-es és a 2-es verziót támogatja. Nyissa meg kompatibilis BookProof-verzióval; a fájl és a jelenlegi munkaterület változatlan.
+3011	A forrás az előnézet óta módosult. A szerkesztések alkalmazása előtt nyisson meg új előnézetet.
+3012	Az eredeti írásvédett.
+3013	A projektmanifestnek JSON-objektumnak kell lennie.
+3014	A revízió módosult a piszkozatok alkalmazása közben; próbálja újra a jelenlegi könyvvel.
+3015	A revíziónak EPUB-nak kell lennie.
+3016	A munkamenet módosult az előzmények visszaállítása közben. A jelenlegi munkája megmaradt.
+3017	Nem támogatott dokkolási beállítások; a biztonságos alapértékek visszaállítva. Mentsen kompatibilitási másolatot.
+3018	Nem támogatott mentett munkaterület-elrendezés; az elrendezés biztonságos alapértékei visszaállítva.
+3019	A munkaterület-beállítások verziója nem támogatott; az alapértelmezett nézetek visszaállítva.
+3020	A munkaterület-beállítások nem állíthatók vissza teljesen. Mentsen kompatibilitási másolatot más fájlnévvel; az eredeti projektnek változatlanul kell maradnia.
+3021	Automatikus javítás bekapcsolása a beírt szavakhoz
+3022	Javítás beírt írásjel előtt is
+3023	Soronként egy szabályt adjon meg: a nyelvet, a forrásszót és a cserét tabulátorral válassza el.
+3024	Ezek a beállítások erre a projektre és a saját cserelistájára érvényesek.
+3025	Kis- és nagybetűk megőrzése szó egyezésekor
+3026	Beépített OCR-diagnosztika
+3027	A nyelvhelyességi szolgáltató nem érhető el ehhez: {0}.
+3028	Ismeretlen nevek vagy kifejezések szerkesztése előtt nézze át az egyes javaslatokat a szövegkörnyezetükben.
+3029	Nincsenek vegyes írásrendszerű szavak.
+3030	Ebben a hatókörben nincs OCR-hibajelölt.
+3031	Nincsenek mentett vagy ideiglenes mellőzések.
+3032	{0} · {1} · {2} · {3}
+3033	Nézze át ezeket a lehetséges OCR-hibákat a forrás szövegkörnyezetében.
+3034	Az OCR-ellenőrzések futtatásához kapcsolja be az OCR-szolgáltatót a nyelvi ellenőrzés beállításaiban.
+3035	Lehetséges OCR-sortörés
+3036	Lehetséges hasonló alakú karakter másik írásrendszerből
+3037	Lehetséges megkettőzött szöveg
+3038	A nyelvi ellenőrzés futtatásakor végzett vizsgálatok
+3039	Az ellenőrzés alapértelmezett hatóköre
+3040	Ez a szótár már tartalmazza a kifejezést a kiválasztott nyelven.
+3041	Exportálandó bejegyzések: {0}.
+3042	Ebben a szótárban nincs exportálható bejegyzés.
+3043	Ismétlődések a fájlban: {0}. Meglévő bejegyzések: {1}. Új bejegyzések: {2}.
+3044	Nyelv: {0} · {1} · {2} bejegyzés
+3045	Új bejegyzés
+3046	Bejegyzés eltávolítása
+3047	A szótár hatóköre
+3048	Kifejezés
+3049	Bejegyzés mentése
+3050	Jelöljön ki egy mellőzést a forrása megkereséséhez vagy az eltávolításához.
+3051	{0} · Projektbejegyzések: {1} · Saját bejegyzések: {2}
+3052	Jelölje ki a projekt automatikus nyelvi ellenőrzésébe bevonandó nyelvi címkéket.
+3053	Megjelenítési ligatúrák
+3054	OCR-szolgáltató
+3055	A helyesírás és a nyelvhelyesség ellenőrzése kimarad, ha a szolgáltatójuk nem érhető el.
+3056	A szolgáltatók szótárai írásvédettek.
+3057	Kikapcsolva
+3058	{0} · {1}\n{2} → {3}
+3059	Minden nyelv
+3060	Válassza ki, mely diagnosztikai szabályok fussanak ebben a projektben minden nyelvhez vagy egy adott nyelvhez.
+3061	{0} diagnosztikai jelölt.
+3062	A kijelölt hatókör ellenőrzése
+3063	Ezek a beállítások a projekttel együtt mentődnek.
+3064	Összes mellőzés eltávolítása
+3065	Kijelölt mellőzés eltávolítása
+3066	Lehetséges ismétlődő szövegrészek ({0})
+3067	Észrevétel elvetése
+3068	{0} · Első pozíció: {1} · Ismétlés pozíciója: {2}
+3069	Ugrás az első előfordulásra
+3070	Ugrás az ismétlődő szövegrészre
+3071	Nincs több ismétlődési észrevétel
+3072	Automatikus javítás beállításai
+3073	Automatikus javítás cserelistái
+3074	Ellenőrzés
+3075	Ligatúrák javítása a hatókörben
+3076	Nyelvhelyesség
+3077	Szótárak kezelése
+3078	Mellőzési lista kezelése
+3079	Nyelvek kezelése
+3080	Vegyes ábécék
+3081	OCR-ellenőrzések
+3082	OCR-hibák
+3083	Saját szótár
+3084	Projektszótár
+3085	Nyelvi ellenőrzés beállításai
+3086	Nyelvi ellenőrzés szabályai
+3087	Ismétlődő szöveg
+3088	Minden egyező észrevétel cseréje
+3089	Helyesírás
+3090	{0} · Írásrendszerek: {1} · Javaslat: {2} · Forráspozíció: {3}
+3091	Nincs megbízható csere
+3092	Nincs helyesírási szótár ehhez: {0}. Helyezzen el egy .bookproofdict fájlt ehhez a nyelvhez itt: {1}.
+3093	Szótárak
+3094	Tipográfia
+3095	Észrevételek szűrése
+3096	Csak azokat az észrevételeket jeleníti meg, amelyek szövege, indoklása, fájlja vagy javaslata tartalmazza ezt a szöveget; az előző és a következő a szűrt listát követi.
+3097	Ehhez az észrevételhez nincs automatikus csere.
+3098	{0} ({1})
+3099	{0} · {1}. karakter
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Nyelv: {2}\n{3}\nJavaslat: {4}
+3103	{0}. sor, {1}. oszlop
+3104	{0} · egyetlen könyv nyelvi ellenőrzése szótárak és szabályok alapján; nincs szükség összehasonlító könyvre.
+3105	Futtassa az Ellenőrzés parancsot, hogy megjelenjenek a jelenlegi revízió nyelvi problémái.
+3106	Elfogadva
+3107	Mellőzve
+3108	Javaslatok
+3109	Válassza ki a kijelölt észrevételre és a vele egyezőkre alkalmazandó cserét.
+3110	Nincs kijelölt nyelvi javaslat
+3111	Nyelvi problémák panelje
+3112	Megoldatlan
+3113	A saját szótár módosult. A szerkesztések mentése előtt nyissa meg újra.
+3114	Problémák
+3115	Alkalmazott nyelvi cserék: {0}.
+3116	Minden felsorolt javaslat elfogadása
+3117	Csere a nyelvi javaslatra
+3118	Forrás szövegkörnyezete
+3119	Kijelölt szöveg
+3120	Az importált cserelistának UTF-8 kódolásúnak kell lennie.
+3121	Eltávolítja az összes felsorolt mellőzést?
+3122	Eltávolítja ezt a mellőzést? {0}
+3123	Ehhez a mellőzéshez nem található jelenlegi hely a forrásban.
+3124	Szótár exportálva ide: {0}.
+3125	Importált szótárbejegyzések: {0}.
+3126	A kifejezés bekerült a szótárba.
+3127	Az eltávolított észrevételek a következő ellenőrzéskor ismét megjelenhetnek.
+3128	{0} · {1} · {2} · {3}
+3129	Munkamenet · {0} · {1}, hely: {2}
+3130	Beírt szó javítása
+3131	Olyan célfájlt válasszon, amely .bookproofdict kiterjesztésre végződik.
+3132	Alany és állítmány egyeztetése itt: „{0}”. Javasolt ige: „{1}”.
+3133	Válasszon támogatott BookProof-szótárfájlt.
+3134	A szótár célfájlja nem lehet a projekt vagy valamelyik bemenete.
+3135	A szótárfájl üres vagy meghaladja a méretkorlátot.
+3136	{0} → {1}
+3137	Egyetlen kifejezést jelöljön ki egyetlen nyelven belül.
+3138	„{0}” nem szerepel a telepített helyesírási szótárban.
+3139	Dupla szóköz
+3140	{0}: „{1}” → „{2}”
+3141	Hiányzó nem törhető szóköz írásjel előtt
+3142	Szóköz írásjel előtt
+3143	Egyetlen nyelvi észrevétel sem felel meg ennek a szűrőnek.
+3144	Ez az előfordulás mellőzve ebben a munkamenetben.
+3145	Mellőzi a(z) „{0}” egyező észrevételeit? Nyelv: {1}, hatókör: {2}
+3146	A mellőzési szabály mentve ebbe a projektbe.
+3147	A módosított forrás élő ellenőrzése
+3148	Tartomány kizárása az ellenőrzésekből
+3149	Ez a tartomány ki van zárva a nyelvi ellenőrzésből ebben a projektben.
+3150	Ez a tartomány ismét az örökölt nyelvi ellenőrzést követi.
+3151	Örökölt nyelvi ellenőrzés visszaállítása
+3152	Kijelölés kizárása a nyelvi ellenőrzésből
+3153	Az élő ellenőrzés szünetel, mert a piszkozat érvénytelen.
+3154	Várakozás ellenőrizhető, érvényes revíziós szövegre.
+3155	Ez az észrevétel már el van fogadva vagy mellőzve van.
+3156	Az eredeti és a PDF írásvédett. A javításhoz vagy a mellőzéshez ugorjon az észrevételhez a revízióban.
+3157	Összes mellőzése
+3158	Mellőzés egyszer
+3159	Először jelöljön ki egy nyelvi észrevételt.
+3160	Élő ellenőrzés
+3161	Előző probléma
+3162	Következő probléma
+3163	Tipográfiai ellenőrzések
+3164	Navigálás a nyelvi problémák között
+3165	Tartalomjegyzék
+3166	Borító
+3167	Szerző
+3168	Piszkozatok
+3169	Azonosító
+3170	Revízió
+3171	Cím
+3172	érvénytelen piszkozatok: {0}; javítsa ki vagy vesse el őket
+3173	szerepel a navigációs dokumentumban
+3174	hiányzik
+3175	minden változás alkalmazva
+3176	módosított piszkozatok: {0}; az exportálás alkalmazza őket
+3177	az eredmények a véglegesített revízióra vonatkoznak, nem a módosított piszkozatokra: {0}
+3178	az exportálást akadályozó hibák: {0}
+3179	naprakész, hibák és figyelmeztetések nélkül
+3180	hibák: {0}; a profil engedélyezi az exportálást
+3181	sikertelen: {0}
+3182	még nem futott le
+3183	elavult; futtassa újra
+3184	naprakész, figyelmeztetések: {0}
+3185	Figyelmet igényel
+3186	Exportot akadályoz
+3187	Kész
+3188	Az exportálás lehetséges. Figyelmet igénylő tételek: {0}.
+3189	Az exportálás nem lehetséges. Akadályozó tételek: {0}.
+3190	Közzétételi ellenőrzések
+3191	Közzétételi készültség
+3192	Mi van meg a revízióban, és mi kell még az exportálásához. Az akadályozó tételek megállítják az EPUB exportálását; a többit érdemes megnézni a közzététel előtt. Itt semmi sem módosul.
+3193	A kiadvány készen áll az exportálásra.
+3194	{0} · {1}: {2}
+3195	Kijelölt rendezése
+3196	Kiadványpanel
+3197	{0} · {1} · {2} fejezet. A véglegesített revízió alapján; {3} piszkozat függőben. {4}
+3198	Közzétételi készültség: {0}
+3199	Kiadvány
+3200	Közzététel
+3201	Nyomdai ellenőrzés
+3202	EPUBCheck
+3203	Nyomtatás / PDF
+3204	Exportálás
+3205	Szín
+3206	Kék
+3207	Zöld
+3208	Rózsaszín
+3209	Sárga
+3210	Széljegyzetelt szöveg: „{0}”
+3211	Jegyzet
+3212	Könyvjelző neve
+3213	Kilépés a tiszta képernyőből
+3214	Olvasási eszközök
+3215	Ugrás a forrásoldalra
+3216	#RRGGBB alakú színt és {0} és {1} közötti szélességet adjon meg.
+3217	A szín és a szélesség mentése nem sikerült.
+3218	Borostyánsárga tinta
+3219	Kék tinta
+3220	Szín #RRGGBB alakban
+3221	Zöld tinta
+3222	Piros tinta
+3223	Eszköz
+3224	Szabadkézi rajz ({0})
+3225	Filctoll
+3226	kép
+3227	Megnyitva a szabadkézi rajz itt: „{0}”.
+3228	Toll
+3229	Ceruza
+3230	Eltávolítva a szabadkézi rajz innen: „{0}”; a Visszavonás visszahozza.
+3231	Szöveg a rajz alatt
+3232	Toll és filctoll beállításai
+3233	Vonalvastagság
+3234	Könyvjelző átnevezése
+3235	A könyvjelző megtartja a helyét itt: {0}. Az üres név a megjelölt szöveget állítja vissza.
+3236	Jegyzet hozzáadása
+3237	Szabadkézi rajz
+3238	Oldalcímke
+3239	Forrásoldalak
+3240	A könyvnek nincs oldallistája; az oldalak az oldaljelölőiből származnak.
+3241	Az oldalak a könyv oldallistájából származnak.
+3242	Az oldallista {0} bejegyzése sehová sem vezet, ezért nem szerepel itt.
+3243	Könyvjelzők szűrése
+3244	Könyvjelzők
+3245	Széljegyzet hozzáadva ehhez: „{0}”; a könyv változatlan.
+3246	A széljegyzetelt szöveg többször is előfordul; a legközelebbi előfordulás van kijelölve.
+3247	Frissítve a széljegyzet itt: „{0}”.
+3248	Keresés a széljegyzetekben
+3249	Megnyitva a széljegyzet itt: „{0}”.
+3250	Eltávolítva a széljegyzet innen: „{0}”.
+3251	A széljegyzetelt „{0}” szöveg már nincs meg itt: {1}.
+3252	Könyvjelző hozzáadva: {0}
+3253	több egyezés
+3254	Több hely is megfelel a(z) „{0}” könyvjelzőnek itt: {1}; a legközelebbi van kijelölve, a könyvjelző változatlan.
+3255	{0}, innen: {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	a szöveg hiányzik
+3259	áthelyezve
+3260	Könyvjelző eltávolítva: {0}
+3261	Könyvjelző átnevezve: {0}
+3262	A(z) „{0}” könyvjelzővel megjelölt szöveg már nincs meg itt: {1}.
+3263	{0}%
+3264	Olvasási előrehaladás: a könyv {0}%-a · {1}
+3265	Olvasási előrehaladás: nyisson meg egy dokumentumot az olvasási sorrendből
+3266	Könyvjelző hozzáadása
+3267	Széljegyzetek
+3268	Széljegyzet szerkesztése
+3269	Ugrás a széljegyzethez
+3270	Ugrás a könyvjelzőhöz
+3271	Széljegyzet eltávolítása
+3272	Könyvjelző eltávolítása
+3273	Széljegyzetek megjelenítése
+3274	A munkaterület ismét látható.
+3275	Tiszta képernyő: a menüszalaghoz vigye az egérmutatót a felső szélre; az Escape visszaállítja a munkaterületet.
+3276	Jegyzetek mindkét margón
+3277	Jegyzetek a bal margón
+3278	Nincs jegyzetmargó
+3279	Jegyzetek a jobb margón
+3280	Jegyzetmargók
+3281	Jegyzetmargó szélessége
+3282	Hasábok
+3283	Automatikus hasábok
+3284	{0} hasáb
+3285	Egy hasáb
+3286	Hasábtörés a forrásoldalaknál
+3287	Először válasszon több hasábot vagy automatikus hasábokat.
+3288	Vissza a tartalomjegyzékben
+3289	Előre a tartalomjegyzékben
+3290	Tollvonások törlése
+3291	Rajzolás filctollal
+3292	Rajzolás tollal
+3293	Rajzolás ceruzával
+3294	Következő forrásoldal
+3295	Előző forrásoldal
+3296	A könyv eleje
+3297	A könyv vége
+3298	Következő fejezet
+3299	Következő címsor
+3300	Következő képernyő
