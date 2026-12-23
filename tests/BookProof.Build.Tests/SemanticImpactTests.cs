@@ -67,6 +67,7 @@ public sealed class SemanticImpactTests
         Assert.False( Accepts( [ regex ], analyzer ) );
         Assert.False( Accepts( [ catalog, "RegexGenerator.g.cs" ], analyzer ) );
         Assert.False( Accepts( [ catalog, regex, "Other.g.cs" ], analyzer ) );
+        return;
 
         bool Accepts( string[] outputs, params string[] providers ) =>
             CompilerIndex.CatalogOutputs( project, generated, [ "Localization/BookModelErrors.resx" ], outputs, providers );
