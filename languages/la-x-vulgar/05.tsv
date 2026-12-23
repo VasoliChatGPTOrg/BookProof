@@ -1,0 +1,300 @@
+1201	Observationes de validatione
+1202	Minutas non validatas, esclusas de illa relatione
+1203	Nulla observatione de validatione.
+1204	Validatu {0:u} · Versione de proiectu probata {1} · Esportatu de versione {2}
+1205	Illos resultatos confirmatos de validatione sunt veclos.
+1206	Errores: {0} · Monitos: {1}
+1207	Relatione de validatione de BookProof
+1208	Validare EPUB
+1209	Emendare profilu de validatione…
+1210	Aperire illu problema precedente de illa lista
+1211	Aperire illu problema sequente de illa lista
+1212	Nullu problema de validatione in illa lista. Curre Validatione aut elige altra gravitate aut categoria.
+1213	Nulla observatione de accessu in illa lista. Curre illu examine de accessu aut muta illos cribros.
+1214	Mostrare problemas de validatione de cata gravitate
+1215	Mostrare solu errores de validatione
+1216	Mostrare solu monitos de validatione
+1217	Mostrare solu consilios de validatione
+1218	Currere EPUBCheck
+1219	EPUBCheck non est inclusu in ista versione. Illas probas internas de BookProof non sunt EPUBCheck et numquam dant suu resultatu; curre EPUBCheck separatamente ante de publicare.
+1220	Annullare illa validatione que curret
+1221	Nulla validatione curret.
+1222	Applicare formatura in linea copiata
+1223	Grassu
+1224	Temas de libru
+1225	Tollere formatura directa in linea
+1226	Copiare formatura in linea
+1227	Primu copia formatura in linea de unu cursore aut de una selectione in testu.
+1228	Facere istilu con nome
+1229	Cancellare istilu
+1230	Insertare ispatiu non rumpente
+1231	Insertare lineola asconsa
+1232	Italicu
+1233	Mutare istilu con nome
+1234	Ispatiu non rumpente insertatu in illa minuta.
+1235	Meliorare istilos
+1236	Grande / pittinnu
+1237	Lineola longa
+1238	Generes de lineola…
+1239	letteras pittinnas
+1240	Parios de virgulettas…
+1241	Como in sententia
+1242	Caractere ispeciale
+1243	Letteras in bassu
+1244	Letteras in altu
+1245	LETTERAS GRANDES
+1246	Primu selige unu paragrafu de revisione que se potet iscribere.
+1247	Primu selige illu testu de formare.
+1248	Lineola asconsa insertata in illa minuta.
+1249	Linea per mediu
+1250	Correctiones de tipografia
+1251	Sublineare
+1252	Renovare istilu de selectione
+1253	Applicare istilu: {0}
+1254	Applicare melioratione
+1255	Applicare proprietate: {0}
+1256	Applicare ad paragrafos selectos
+1257	Applicare correctiones revisas
+1258	Ligare illas parabolas electas con illa sequente per unu ispatiu non rumpente
+1259	Campos vacuos ereditant de illu libru. Declarationes in linea et reglas !important potent vincere unu istilu con nome.
+1260	Nome de aspectu
+1261	Vinu
+1262	Incaustu classicu
+1263	Silva
+1264	Unu colore
+1265	Oceanu
+1266	Cancellaria
+1267	Petra de arena
+1268	Petra cinerea
+1269	Illu libru aut suas minutas fuerunt mutatos dum illu dialogu de istilos erat apertu. Aperi illu de novo per videre illos istilos presentes.
+1270	Percurrere temas…
+1271	Mutare…
+1272	{0}   {1} ({2})
+1273	Tipu applicatu ad illu testu selectu in illa revisione.
+1274	Illu tipu non se potet applicare: {0}
+1275	Caractere insertatu
+1276	Istilos de caractere
+1277	Eligere unu colore: {0}
+1278	Eligere una familia de tipu
+1279	Plicare mostra
+1280	Nigru
+1281	Venetu oscuru
+1282	Virde oscuru
+1283	Russu oscuru
+1284	Cinereu
+1285	Formatura in linea copiata applicata ad illu testu selectu de illa minuta.
+1286	Facere unu istilu
+1287	Facere aspectu de libru
+1288	Facere unu istilu de illa selectione
+1289	Lineola longa (em)
+1290	Lineola media (en)
+1291	Lineola de numeros
+1292	Barra iacente
+1293	Lineola
+1294	Lineola-menus
+1295	Segnu menus
+1296	Lineola non rumpente
+1297	Lineola asconsa
+1298	Decoratione
+1299	Minuere {0}
+1300	Cancellare {0}
+1301	Formatura directa applicata ad illos paragrafos selectos.
+1302	Paragrafos selectos: {0}. Se mutant solu illas proprietates segnatas. Illas non segnatas et illos istilos comunes con nome conservant suos valores. Iscribe longuras CSS con unitates ubi abet opus.
+1303	Illa selectione de paragrafos aut sua fonte fuit mutata dum illu dialogu erat apertu. Aperi de novo illa formatura de paragrafu pro illa selectione presente.
+1304	Duplicare {0}…
+1305	Lineola longa (—)
+1306	Lineola media (–)
+1307	Virgulettas curvas anglicas
+1308	Illos istilos que ia sunt conservant sua tessera semantica. Fac unu istilu novu per eligere altra tessera.
+1309	Familia de tipu
+1310	Mesura (em, pt, px, %)
+1311	Passa de super per previdere · Pulsa per applicare
+1312	Virgulettas acutas
+1313	Rubrica
+1314	Lumine
+1315	Venetu
+1316	Virde
+1317	Sine lumine
+1318	Rosa
+1319	Galbinu
+1320	{0}\n\nID: {1}\nClasse: {2}
+1321	Crescere {0}
+1322	Formatura directa in linea tollita in illa minuta activa.
+1323	Formatura in linea copiata. Selige illu testu de meta et elige Applicare formatura in linea copiata.
+1324	Formatura in linea renovata in illa minuta comune. Disfacere est paratu; applica per confirmare.
+1325	 · elementu {0}
+1326	Iscribe unu puntu de codice Unicode que XHTML potet conservare.
+1327	[invisibile]
+1328	Adunare lineas que OCR abet probabilemente ruptas
+1329	Conservare tessera presente
+1330	Retractu sinistru
+1331	Ispatiu inter lineas mutatu in illos paragrafos selectos · Disfacere illu restaurat
+1332	Dupplu
+1333	Simplice
+1334	Virgulettas bassas/altas
+1335	Ordinare istilos
+1336	Mistu
+1337	{0} — mistu: {1}
+1338	Mutare {0}…
+1339	Mutare istilu
+1340	Illu istilu con nome non usatu fuit cancellatu. Disfacere est paratu.
+1341	{0} renovatu de illa selectione. Illa formatura locale independente se conservat. Disfacere est paratu.
+1342	 · nulla classe con nome
+1343	Nullu paragrafu selectu.
+1344	Illu libru non abet istilos de usatore non usatos.
+1345	Parabolas de ligare, separatas con virgulas
+1346	NFC · Componere caracteres
+1347	NFD · Discomponere caracteres
+1348	Normalizare diacriticos discompostos (NFC)
+1349	Includere ispatios non rumpentes
+1350	Conservare ispatios non rumpentes
+1351	Substitutiones exactas, si illas voles, una per linea: old => new. Illas reglas currunt in ordine et distinguunt letteras grandes et pittinnas. Illa normalizatione de diacriticos numquam divinat accentos mancantes.
+1352	Substitutiones OCR exactas
+1353	Depost
+1354	Melioratione de istilos applicata. Cartas: {0}. Disfacere est paratu.
+1355	Ante
+1356	Mundatura prudente
+1357	Adunare formatura generata
+1358	Totu EPUB
+1359	Previde illa mundatura de istilos generatos in illu ambitu electu. Istilos de autore, semantica et testu se conservant. Casos dubiosos se saltant. Illu modu de refactione proponet istilos con nome et semper demandat permissu.
+1360	Modu de melioratione
+1361	Illa previsione de melioratione se parat…
+1362	Revide illas mutationes exactas propositas in illa fonte. Annullare laxat illa revisione como est. Applicare confirmat totu in unu colpu; Disfacere restaurat illa revisione precedente.
+1363	Consilios de refactione
+1364	Selige una forma de paragrafu repetita et approba suu nome novu de istilu. Illa previsione mostrat suu CSS comune et illas mutationes XHTML exactas. Illu CSS importatu remanet integru. Applicare facet unu solu passu, que Disfacere tollet.
+1365	Ambitu
+1366	Nome pro illu istilu approbatu
+1367	Proprietates tollitas: {0} · Span tollitos: {1} · Span adunatos: {2} · Reglas non usatas tollitas: {3} · Formas adunatas: {4} · Saltatos: {5}
+1368	Illos paragrafos selectos ora comintiant una pagina nova in lectores con paginas; Disfacere tollet illa ruptura.
+1369	Paragrafos selectos aliniatos con una classe CSS reusabile · Disfacere illos restaurat
+1370	Illa mutatione de paragrafu non se potet applicare: {0}
+1371	Istilu de paragrafu applicatu · CSS reusabile · Disfacere est paratu
+1372	Istilos de paragrafu
+1373	Tessera de paragrafu
+1374	Tessera de illos paragrafos selectos mutata · Disfacere illa restaurat
+1375	Illa previsione de correctiones se parat…
+1376	Previdere correctiones
+1377	Ereditatu de {0}: {1}
+1378	Declaratu in istu ipsu elementu (attributu «style»): {0}. Vincet illos istilos de illu elementu.
+1379	Declaratu de {0} in {1}, linea {2}: {3}
+1380	{0} … {1}   {2}
+1381	Virgulettas insertatas.
+1382	Usu de virgulettas
+1383	Anglicas dupplas
+1384	Anglicas simplices
+1385	Virgulettas acutas
+1386	Bassas-altas (Europa de mediu)
+1387	Bassas-altas (serbicas, germanicas)
+1388	Virgulettas acutas reversas
+1389	Virgulettas acutas simplices
+1390	Directas dupplas
+1391	Directas simplices
+1392	Sequire usu de illa lingua
+1393	Tollere lineolas de divisione
+1394	Tollere lineolas asconsas
+1395	Tollere
+1396	Renominare aspectu
+1397	Illu aspectu conservat sua identitate, suos istilos et suu istatu applicatu; illa tabla de colores de illu libru non se mutat.
+1398	Renominare aspectu «{0}»
+1399	Renominare {0}
+1400	Renominare
+1401	Illu nome novu mutat solu como BookProof mostrat illu istilu. Suu selectore {0} et cata sua referentia in illu libru remanent como sunt.
+1402	Cambiare virgulettas directas
+1403	Aspectu de libru
+1404	Aspectos de libru
+1405	Facere istilu de selectione
+1406	Solitu
+1407	Esportare biblioteca de istilos
+1408	Importare biblioteca de istilos
+1409	Adunare istilos similes
+1410	Altros istilos
+1411	Altros aspectos de libru
+1412	Russu
+1413	Tollere istilos non usatos
+1414	Cambiare istilu
+1415	Retractu destru
+1416	Salvare aspectu presente como tema…
+1417	Salvare istilu
+1418	Istilu salvatu: {0} · {1} · CSS reusabile
+1419	Selige unu paragrafu in Figura aut pone illu cursore de Codice intus in unu.
+1420	Primu selige unu paragrafu in illa fonte activa.
+1421	{0} · paragrafu {1}{2}{3}
+1422	{0} · paragrafos selectos: {1}
+1423	Testu selectu
+1424	[lineola asconsa]
+1425	Ispatiu depost
+1426	Ispatiu ante
+1427	Istilu {0} factu con selectore {1}; applica illu de illa mostra.
+1428	Proprietates que istu istilu declarat: {0}. Ereditatas de illu libru: {1}.
+1429	Illu istilu novu {0} comintiat de {1}. Segna illas proprietates locales que debet definire; illos paragrafos selectos et illos altros istilos remanent como sunt.
+1430	{0}, variante
+1431	Importare
+1432	Adiungere
+1433	{0} — pugnat con {1}
+1434	Adiungere como copia
+1435	Cata definitione se validat ante que se mutat alicuna re. Illas definitiones que pugnant comintiant como copias con una classe nova, et illos istilos que ia sunt remanent; Cambiare conservat illa classe que ia est et suas referentias. Illa importatione est unu passu de Disfacere.
+1436	Cambiare illa definitione que ia est
+1437	Saltare
+1438	Casos de {0}
+1439	Classes
+1440	Effectu in illu primu usu
+1441	Illu libru non abet classes.
+1442	Tropare casos…
+1443	Vadere ad primu usu
+1444	Cata classe de illu libru: de ubi venit, illas reglas que illa nominant, quantas vices est usata et que facet in suu primu usu.
+1445	Mutare definitione…
+1446	Nulla folia de istilos de illu libru definit ista classe.
+1447	Illu catalogu de istilos non abet istilu pro ista classe: se emendat in sua folia de istilos.
+1448	Nullu elementu portat ista classe: non abet effectu de mostrare.
+1449	Aperire regla
+1450	{0} apertu de illu inventariu de classes.
+1451	{0} abet unu errore aut fuit mutatu depost illa lectura de classes: nulla re fuit aperta.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Lectura de illas classes de illu libru…
+1454	{0} · usos: {1} · documentos: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · intus in {3}
+1457	Reglas que nominant illa classe
+1458	Esportare
+1459	Illas definitiones segnatas se iscribunt con suos selectores, unitates et valores CSS in una biblioteca con versione, que altros libros potent importare. Illu libru non se mutat.
+1460	Definitiones de istilu esportatas ad {1}: {0}.
+1461	Adunare
+1462	Istilos que definiunt illa ipsa tessera con illas ipsas proprietates comintiant segnatos. Rubricas, citatos et altros officios remanent separatos si tu non illos segnas.
+1463	Istilos de adunare con illu
+1464	Referentias que vadunt ad illu istilu que remanet: {0}; definitiones que exeunt de illu catalogu: {1}.
+1465	Istilu que remanet
+1466	Nome
+1467	Aduc non usatu in istu libru.
+1468	CSS de libru
+1469	Istilu de programma
+1470	Formatura directa
+1471	Istilu con nome
+1472	Non definitu
+1473	{0} ¶
+1474	Previsione de istilu
+1475	Istilu renominatu ad {0}; suu selectore {1} non fuit mutatu.
+1476	Referentias de {1} cambiatas con {2}: {0}; Disfacere illas restaurat.
+1477	Cambiare
+1478	Documentu presente ({0})
+1479	Se mutat solu illa classe de illu istilu electu in cata elementu concordante. Altras classes, istilos in linea et valores locales remanent, et illu cambiu est unu passu de Disfacere.
+1480	Elementos concordantes
+1481	Conservatu: {0} · paragrafu {1} · <{2}> {3} (illu istilu novu abet opus de altra tessera)
+1482	Cambiare istilu
+1483	Referentias de cambiare: {0}; conservatas: {1}.
+1484	Con istilu
+1485	{0} (illu istilu presente usat {1})
+1486	Renova illu istilu comune {0} ({1}) de illos paragrafos selectos: {2}. Elementos que illu usant in totu illu libru: {3}. Vadunt in illu istilu solu illas proprietates locales segnatas; campos mistos abent opus de unu valore esplicitu. Valores locales independentes remanent. Annullare laxat illu libru como est.
+1487	Illu libru fuit mutatu dum illu usu de istilu erat apertu; aperi Usu de istilu de novo.
+1488	{0} · paragrafos que illu usant: {1}
+1489	Contat cata elementu de illu libru confirmatu qui portat illa classe de cata istilu, con usos in linea et elementos con plus de una classe. Unu paragrafu sine classe de istilu usat illu istilu solitu de sua tessera.
+1490	Istu istilu non est usatu in illu libru.
+1491	{0} — usos: {1}
+1492	Usu de istilu apertu in {0}, paragrafu {1}.
+1493	{0} · paragrafu {1} · <{2}> {3}
+1494	Elementos que illu usant in istu libru: {0}; salvare illos mutat totos.
+1495	Definitiones de istilu importatas de {1}: {0}; Disfacere illas tollet.
+1496	Istilos adunatos in {1}: {0}; referentias motas: {2}. Disfacere totu restaurat.
+1497	Illu iudiciu de gustu\nUnu istilu con nome conservat tuu libru uniforme.
+1498	{0} → {1} · {2}
+1499	Illas mutationes currunt solu depost Previsione et Applicare. Elige una lingua pro virgulettas, ligatura de parabolas et reglas OCR; altras linguas segnatas remanent integras. Testu sine lingua usat illa lingua electa. Anglicu, serbicu, germanicu et francicu abent suu usu solitu de virgulettas. Codice, referentias et tesseras sunt protectos.
+1500	Tessera de lingua

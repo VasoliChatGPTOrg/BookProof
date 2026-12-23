@@ -29,7 +29,7 @@
 3929	Choisissez un fichier .json de destination pour le rapport d’examen de la comparaison.
 3930	Le chemin du rapport d’examen de la comparaison doit différer de ceux de l’Original, de la Révision, du PDF et du projet.
 3931	La comparaison a changé pendant le choix de la destination ; exportez de nouveau le rapport d’examen.
-3932	Rapport d’examen exporté — différences : {0} (non résolues : {1}, examinées : {2}, passées : {3}, restaurées : {4}).
+3932	Rapport d’examen exporté — différences : {0} (non résolues : {1}, examinées : {2}, ignorées : {3}, restaurées : {4}).
 3933	Fichiers source différents : {0}.
 3934	Les sources XHTML et CSS sont identiques.
 3935	Modification 1 sur 24 · correction d’OCR

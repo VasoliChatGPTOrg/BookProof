@@ -3929,7 +3929,7 @@ ReviewText.StatusReviewedOfTotal	Examinées : {0} / {1}
 ReviewText.ChooseComparisonReviewReportDestination	Choisissez un fichier .json de destination pour le rapport d’examen de la comparaison.
 ReviewText.TheComparisonReviewReportMustUseADifferentPath	Le chemin du rapport d’examen de la comparaison doit différer de ceux de l’Original, de la Révision, du PDF et du projet.
 ReviewText.ReviewReportComparisonChanged	La comparaison a changé pendant le choix de la destination ; exportez de nouveau le rapport d’examen.
-ReviewText.ReviewReportExported	Rapport d’examen exporté — différences : {0} (non résolues : {1}, examinées : {2}, passées : {3}, restaurées : {4}).
+ReviewText.ReviewReportExported	Rapport d’examen exporté — différences : {0} (non résolues : {1}, examinées : {2}, ignorées : {3}, restaurées : {4}).
 ReviewText.SourceFilesDiffer	Fichiers source différents : {0}.
 ReviewText.TheSourcesAreIdentical	Les sources XHTML et CSS sont identiques.
 ReviewText.Change1Of24OCRCorrection	Modification 1 sur 24 · correction d’OCR

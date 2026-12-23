@@ -1,0 +1,300 @@
+1501	Previsione de correctione
+1502	Correctiones propositas: {0}
+1503	Illa previsione de correctione non concordat con illa minuta presente de illa fonte.
+1504	Illas correctiones non se potent previdere: {0}
+1505	Previde con illas ordinationes presentes ante de applicare.
+1506	Ambitu de correctione
+1507	Puntu de lista
+1508	Puntu de codice Unicode
+1509	Segnu de iure de autore
+1510	Puntos suspensos
+1511	Omega greca grande
+1512	Segnu de paragrafu
+1513	Sagitta destra
+1514	Circare simbolos
+1515	Segnu de sectione
+1516	Segnu de marca
+1517	{0} ({1})
+1518	Istos istilos de usatore non sunt nominatos in nullu XHTML, SVG in linea aut folia de istilos incorporata de illu libru. Se tollunt solu illos segnatos, in unu passu que Disfacere tollet.
+1519	Istilos non usatos tollitos: {0}; Disfacere illos restaurat.
+1520	Illas referentias in {0} non se potent legere et potent aduc usare istos istilos. Se conservant si tu non illos segnas.
+1521	Renovare cata paragrafu con istu istilu. Esportare usat una classe CSS reusabile.
+1522	Renovare istilu con nome
+1523	Renovare {0} de illa selectione
+1524	Applicare ad libru
+1525	Temas de libru paratos
+1526	Accentu
+1527	Rubricas
+1528	Iscribe unu colore esadecimale de sex numeros pro cata officiu.
+1529	Ligames
+1530	Fundu de pagina
+1531	Testu de corpu
+1532	Colores de libru {0} applicatos; aspectos applicatos depost illos conservant.
+1533	Aspectu {0} esportatu ad {1}.
+1534	«{0}» ia est usatu: illu aspectu se importat como «{1}».
+1535	Illa carta non portat tabla de colores.
+1536	Tabla de colores: {0}
+1537	Illu aspectu «{0}» essere abet salvatu como definitione nova. Istilos: {1}. Illos istilos applicatos de illu libru non se mutant.
+1538	Aspectu {0} importatu.
+1539	Aspectu renominatu ad {0}.
+1540	Nome de tabla de colores
+1541	Previsione de colores de libru
+1542	Tema de libru applicatu ad illos istilos con nome de illu EPUB. Formatura locale et CSS de autore importatu fuerunt conservatos. Disfacere est paratu.
+1543	Illu tema de libru salvatu fuit tollitu. Illa formatura presente de illu testu non fuit mutata; Disfacere est paratu.
+1544	Nome pro unu gruppu de istilos salvatu
+1545	Definitiones de istilu in istu gruppu: {0}. Applicare renovat istas definitiones comunes in totu illu libru; valores locales et CSS importatu remanent.
+1546	Illu gruppu presente de istilos con nome fuit salvatu in istu EPUB. Disfacere est paratu.
+1547	Istos temas mutant illas definitiones de istilos con nome de illu EPUB solu quando applicas unu. Salvare prendet illos istilos proprios presentes; cancellare unu gruppu salvatu laxat integru illu CSS applicatu. Aspectu de programma et preferentias de lectura sunt separatos.
+1548	Illa tabla de colores propria de illu libru fuit tollita; illos colores sequunt illu aspectu applicatu.
+1549	Tabla de colores propria
+1550	Cancellare tema salvatu
+1551	Tipu de corpu
+1552	Testu de corpu: {0}
+1553	Dispositione de pagina
+1554	Colore de papiru
+1555	Partes de illu aspectu
+1556	Elige una parte de illu libru et pone suos valores proprios. Unu campu vacuu laxat illa proprietate ad illu libru; salvare conservat illu aspectu sine applicare illu.
+1557	Retractu de prima linea
+1558	Paragrafu de exemplu
+1559	Capitlu I
+1560	1. Nota de pede
+1561	Unu citatu
+1562	CSS generatu
+1563	Importare aspectu
+1564	Ereditare
+1565	Copia de {0}
+1566	Tema de libru salvatu
+1567	Istilu novu
+1568	Illos istilos originales de illu libru fuerunt restauratos; illas emendationes de testu factas depost se conservant.
+1569	Previdere aspectu de libru
+1570	Salvare et applicare
+1571	Salvare istilos presentes como tema novu
+1572	Colore de testu
+1573	Pesu
+1574	Academicu
+1575	Una tabla de colores con istu nome ia est.
+1576	Unu tema de libru salvatu ia abet istu nome. Elige altru nome aut cancella tu illu gruppu salvatu ante.
+1577	Unu aspectu de programma ia usat istu nome.
+1578	Illos temas de libru de programma non se potent cancellare et non se potet iscribere super illos. Salva illos istilos presentes como tema novu.
+1579	Elige una meta .bpdesign pro illu aspectu de libru.
+1580	Classicu
+1581	Illu registru de aspectu originale {0} est corruptu.
+1582	Illu catalogu de tablas de colores {0} est corruptu.
+1583	Illu catalogu de temas de libru salvatos est corruptu: {0}.
+1584	Unu tema de libru abet opus de una identitate valida, ad menus unu istilu et unu nome non plus longu de istu numeru de caracteres: {0}.
+1585	Illu tema de libru continet definitiones de istilos con nome non validas aut repetitas.
+1586	Letterariu
+1587	Minimu
+1588	Modernu
+1589	{0} ({1})
+1590	Tecnicu
+1591	Illu libru fuit mutatu ante que suos colores erant applicatos; elige illos colores de novo.
+1592	Illa carta de aspectu de libru non se potet legere.
+1593	Illa carta de aspectu de libru debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+1594	Illa tabla de colores de illu aspectu abet opus de unu nome et de quinque colores esadecimales.
+1595	Nullu aspectu fuit applicatu depost que illu libru fuit apertu in BookProof: non abet aspectu originale de restaurare.
+1596	Illu libru ia usat illos colores de suu aspectu.
+1597	Cartas de aspectu de libru de versione {0} non sunt sustentas.
+1598	Elige unu istilu de cambiu con altra classe.
+1599	Elige una meta .bpstyles pro illa biblioteca de istilos.
+1600	Elige ad menus unu istilu de adunare, altru de illu istilu que remanet.
+1601	{0} ({1})
+1602	Nullu elementu in illu ambitu electu potet prendere illu istilu de cambiu.
+1603	Elige ad menus unu istilu de importare.
+1604	{0} non se potet importare in istu modu; adiunge una copia aut salta illu.
+1605	Applica aut iecta illas minutas de {0} ante de cambiare illu istilu ibi.
+1606	Illa biblioteca de istilos non se potet legere: abet opus de definitiones con unu solu identificatore cata una et con CSS sustentu.
+1607	Illa biblioteca de istilos debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+1608	Istu BookProof leget bibliotecas de istilos de versione 1, non de versione {0}.
+1609	Illa selectione non abet mutationes locales generatas de portare in illu istilu. Primu applica formatura locale.
+1610	Illu istilu con nome non potet determinare {0} in {1}, per que una regla de autore plus forte illu vincet. Nulla mutatione fuit confirmata.
+1611	Elige solu proprietates que illa previsione de formatura locale offeret.
+1612	Selige paragrafos que totos usant illu istilu con nome de meta ante de renovare illu.
+1613	{0} est una classe de illas folias de istilos de illu libru; renomina illa classe in illa fonte.
+1614	Se potent cancellare solu istilos non usatos factos in BookProof. Duplica unu istilu importatu per abere una copia separata.
+1615	Istu istilu aduc est usatu in illu libru. Applica altru istilu ad illos paragrafos ante de cancellare illu.
+1616	Illu usu de istilos non se potet verificare dum programmas aut XML que non se potet legere illos potent nominare.
+1617	{0}: {1}
+1618	{0} ereditatu de {1}
+1619	{0} declaratu
+1620	Formatura de paragrafu
+1621	Importare aspectu de libru
+1622	Istilos
+1623	Facere istilu
+1624	Mesura de tipu
+1625	Istilu de tipu
+1626	Emendare tema
+1627	Tema novu
+1628	Folia de istilos
+1629	Caracteres ispeciales…
+1630	Tollere formatura
+1631	Colores
+1632	Adaptare colores
+1633	Usare colores de aspectu
+1634	Caracteres similes
+1635	Cirillicu → Latinu
+1636	Tollere lineolas
+1637	Latinu → Cirillicu
+1638	Ligaturas
+1639	Virgulettas
+1640	Trasletterare
+1641	Normalizatione Unicode
+1642	Mundare ispatios
+1643	applicatu: {0} {{ {1} }} · {2}:{3}
+1644	victu: {0} {{ {1} }} · {2}:{3}
+1645	{0}, computatu {1}, declaratu {2} {3}
+1646	Aperire illa regla: {0}
+1647	Mutare istilu…
+1648	Applicare colores
+1649	Applicare colores de libru
+1650	Minuere mesura de tipu
+1651	Crescere mesura de tipu
+1652	Capitales pittinnas
+1653	Facere istilu de una forma de paragrafu repetita et approbata
+1654	Paragrafos concordantes: {0}
+1655	Istilu melioratu
+1656	In istu ambitu nulla forma de paragrafu repetita potet devenire istilu sine periclu.
+1657	Elige unu ambitu et unu modu de melioratione validos.
+1658	Selige una forma offerta et approba unu nome pro suu istilu novu.
+1659	Selige testu intus in unu solu elementu, aut pone illu cursore in testu de corpu, per adiungere virgulettas.
+1660	Rubrica {0}
+1661	Propriu
+1662	Adaptare colores de libru
+1663	Esportare aspectu de libru
+1664	Renominare aspectu de libru
+1665	Restaurare aspectu originale de libru
+1666	Ruptura de pagina
+1667	Illu numeru de ista lista passat illu tractu sustentu de numeros integros. Revide sua numeratione in Codice.
+1668	Abet opus de unu ID de modulu.
+1669	Illu modulu «{0}» est registratu duas vices.
+1670	Circulu de dependentias inter modulos: {0}.
+1671	Illu modulu «{0}» abet unu ID de dependentia vacuu aut repetitu.
+1672	Illu modulu «{0}» abet unu ID de capacitate vacuu aut repetitu.
+1673	Illu modulu «{0}» abet opus de illu modulu disactivatu «{1}».
+1674	Registra cata participante pro «{0}» con unu ambitu separatu pro cata vista de documentu.
+1675	Illu modulu «{0}» abet opus de illu modulu mancante «{1}».
+1676	Commandos sine esecutore: {0}
+1677	Commandu duplicatu: {0}
+1678	Locos pendentes de commandos que ia sunt factos aut non sunt plus positos: {0}
+1679	Unu commandu de contentu debet abere unu identificatore.
+1680	Illu commandu de contentu «{0}» debet abere una definitione in illu catalogu de commandos.
+1681	Illu commandu de contentu «{0}» debet declarare una capacitate de fonte sustenta.
+1682	Ad illu commandu de contentu «{0}» mancat unu esecutore pro una capacitate de fonte necessaria.
+1683	Illos prefixos de commandu «{0}» et «{1}» sunt unu super altru.
+1684	Unu commandu debet abere unu identificatore.
+1685	Definitiones de commandu repetunt unu ID aut una via curta: {0}
+1686	Unu modulu ponet illu commandu «{0}» in «{1}», magis illu commandu aut illu locu est incognitu.
+1687	Illu commandu «{0}» est positu plus de una vice in «{1}» de modulos.
+1688	Elige una capacitate de documentu pro illu commandu.
+1689	Plus de unu esecutore prendet illa capacitate de documentu «{0}» pro istu commandu.
+1690	Cata testu
+1691	Istructura de libru
+1692	Regex .NET
+1693	Tropare
+1694	Tropare…
+1695	Documentu presente
+1696	 · massa {0}, testu {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Optiones de tropare
+1699	Testu exactu conservat illos caracteres Unicode como sunt. Parabola integra contat como caracteres de parabola letteras, segnos et numeros Unicode et illa linea bassa. Regex usat illas concordantias .NET UTF-16 independentes de cultura, con ancoras pro cata linea, sine puntu qui passat illa fine de linea, et con unu limite de {0} ms. Accentos non se tollunt et testu non se normalizat. Mutationes usat suu cribru de citatos, que non distinguet grande et pittinnu.
+1700	fonte cruda con minutas · aperit Codice
+1701	Fonte cruda
+1702	testu mostratu de proba de fontes et minutas validas · aperit illu emendatore activu (illu tractu de Codice potet includere tesseras)
+1703	Testu mostratu
+1704	Resultatos de tropare
+1705	{0} · {1}resultatos: {2} · {3}
+1706	EPUB de revisione
+1707	{0} · {1} · {2} · Unicode, sine normalizatione
+1708	 · {0}
+1709	 · materias saltatas: {0}
+1710	 · concordantias que passant limites de carta aut de testu generatu, aut sine locu securu in fonte: {0}
+1711	 · materias que non se potent legere: {0}
+1712	Grande = pittinnu
+1713	Exactu
+1714	Grande ≠ pittinnu
+1715	Resultatu sequente
+1716	Previdere cambiu
+1717	Previdere totos cambios
+1718	Resultatu precedente
+1719	Fonte cruda circat in tesseras, attributos et caracteres exactos de illa fonte. Testu mostratu circat in illu testu visibile de proba, sine testu asconsu, tesseras, programmas, pittacios de pagina et de referentia; vadere ad illa fonte potet includere tesseras inter illu testu.
+1720	Espressione regulare (.NET)
+1721	Cambiare…
+1722	Illu cambiu est testu exactu. Substitutiones de captura aut de contestu Regex non sunt sustentas. Unu cambiu in testu mostratu conservat illa istructura in linea et proteget illu testu insertatu; illa fonte cruda debet remanere XHTML validu.
+1723	Ferramentos de cambiu
+1724	Fonte de revisione
+1725	Actiones
+1726	Totos
+1727	Cartas
+1728	Representatione de circatura
+1729	Meta de circatura
+1730	Selige una meta de circatura et iscribe testu.
+1731	Disfacere cambiu
+1732	Unicode · accentos conservatos, sine normalizatione
+1733	Parabola integra
+1734	Colomna
+1735	Vadere ad linea
+1736	Vadere ad linea de fonte
+1737	Linea
+1738	Colomna de fonte
+1739	Linea de fonte
+1740	Totas notas
+1741	Auxiliare · 
+1742	Libru {0} {1}{2}
+1743	De rubricas — illu libru non abet tabla de contentu
+1744	{0} (meta mancante)
+1745	Nulla rubrica concordante.
+1746	Estendere totu
+1747	Plicare totu
+1748	Estendere {0}
+1749	Plicare {0}
+1750	Mostrare capitlu presente
+1751	Vadere ad capitlu aut sectione
+1752	Revisione que se potet emendare
+1753	{0} · {1} · {2} · {3} · bytes confirmatos: {4:N0}
+1754	Cribrare contentu
+1755	Tipos
+1756	Vadere ad referentia
+1757	Vadere ad nota
+1758	Imagines
+1759	Non abet locu precedente in illa istoria de contentu.
+1760	Non abet locu sequente in illa istoria de contentu.
+1761	Non abet rubrica precedente in istu libru.
+1762	Non abet rubrica sequente in istu libru.
+1763	Illa nota non est in illu libru
+1764	Illa referentia non abet identificatore
+1765	Nulla referentia ducet ad ista nota
+1766	Nota sine referentia
+1767	minutas non applicatas non sunt in illa lista
+1768	Notas mostratas
+1769	Notas mostratas: {0} de {1} · con problemas: {2}
+1770	Con problemas
+1771	Altru
+1772	Sarcina et navigatione
+1773	Pittaciu EPUB impressu: {0}. Istu non est una folia de emendatore aut unu numeru de pagina de PDF.\n{1} · linea de fonte {2}
+1774	, solu lectura
+1775	 · Solu lectura
+1776	{0} ({1})
+1777	Notas de fine
+1778	Notas
+1779	Materias
+1780	Circare notas
+1781	{0} · {1} · {2} · linea de fonte {3} · {4}
+1782	{0}\n{1} · linea de fonte {2}
+1783	Istilos
+1784	Testu
+1785	Citatu de mutatione confirmata
+1786	Mutationes · primu aperi unu originale et una revisione per comparare.
+1787	Mutationes · cribru {0} · resultatos: {1} · citatos de comparatione confirmata
+1788	Documentu presente · {0} · {1}
+1789	{0} · iscribe testu. Circatura {1} · {2}
+1790	Fonte cruda
+1791	Testu mostratu de proba
+1792	EPUB de revisione
+1793	Illos resultatos fuerunt mutatos; curre Tropare de novo.
+1794	Circatura… · in ista machina
+1795	{0} · {1} · concordantia in testu mostratu · {2} · fonte {3}:{4}
+1796	{0} · {1} · concordantia in fonte {2}:{3}
+1797	Illu libru fuit mutatu depost illa circatura in testu mostratu. Curre Tropare de novo.
+1798	Illa fonte fuit mutata depost ista circatura. Curre Tropare de novo.
+1799	Enter curret illu commandu selectu · Esc cludet
+1800	Commandos concordantes
