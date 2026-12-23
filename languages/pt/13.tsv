@@ -19,7 +19,7 @@
 3619	O perfil de validação ativo não permite a marcação de nota necessária para uma citação em estilo de notas: os elementos a, aside, p e span com os atributos id, href, epub:type, role e xmlns:epub.
 3620	O livro já contém a bibliografia gerada em {0}, e cada livro contém só uma. Edite-a ou remova-a antes de gerar outra.
 3621	Este documento já contém a bibliografia gerada, e cada livro contém só uma. Edite-a ou remova-a antes de gerar outra.
-3622	A bibliografia fica entre blocos ou no limite de um parágrafo, não dentro de um título, lista, tabela ou elemento em linha.
+3622	A bibliografia fica entre blocos ou no limite de um parágrafo, não dentro de um título, lista, tabela ou elemento inline.
 3623	O livro não tem citações resolvidas nem registros incluídos explicitamente. Vincule uma citação ou selecione registros nas configurações da bibliografia.
 3624	O estilo produz uma entrada vazia para cada registro citado, por isso nenhuma bibliografia foi inserida. Complete os metadados dos registros ou escolha outro estilo.
 3625	Posicione o cursor no lugar da bibliografia em vez de selecionar texto.
@@ -182,7 +182,7 @@
 3782	Conferência pendente
 3783	Removido
 3784	Conferida
-3785	Pulada
+3785	Ignorada
 3786	Tipo de alteração
 3787	Diferença observada
 3788	Sugestão — exige conferência
@@ -220,7 +220,7 @@
 3820	− 
 3821	Restauradas para o texto do Original: {0}; não há mais diferença
 3822	Restauradas
-3823	Trechos visíveis: {0}; novas decisões: {1}; já conferidos: {2}; arquivos: {3}; trechos excluídos do lote: {4}.
+3823	Trechos visíveis: {0}; novas decisões: {1}; já conferidos: {2}; arquivos: {3}; trechos deixados de fora: {4}.
 3824	Rascunhos de código-fonte pendentes não incluídos: {0}. Desfazer segue a política do histórico compartilhado de rascunhos e Revisão.
 3825	{0} · trechos visíveis: {1} · novas decisões: {2}
 3826	Arquivos deste lote
@@ -236,7 +236,7 @@
 3836	Conferidas: {0} de {1}
 3837	Pesquisar alterações…
 3838	Lado a lado
-3839	Puladas
+3839	Ignoradas
 3840	Alteração {0} de {1} · arquivo {2} de {3}
 3841	Compara linha por linha o código-fonte XHTML e CSS aplicado, separadamente da comparação do texto. Os arquivos são pareados pelo caminho, e documentos com nomes diferentes seguem a ordem de leitura. Os números de linha pertencem a cada lado.
 3842	{0} · alterações: {1}
@@ -259,7 +259,7 @@
 3859	As diferenças de texto agora comparam {0}; o conteúdo aplicado e os rascunhos foram mantidos.
 3860	caracteres
 3861	palavras
-3862	Excluído
+3862	Não incluído
 3863	Notas de rodapé/de fim
 3864	Agrupar alterações por arquivo
 3865	Ignorar hifens opcionais
@@ -267,7 +267,7 @@
 3867	Ignorar espaços em branco
 3868	Comparar o texto semântico sem os espaços em branco. Limites de palavras, maiúsculas e minúsculas, pontuação e números continuam significativos. O texto do livro e os espaços exportados não mudam.
 3869	Incluir texto oculto
-3870	Incluir texto oculto por regras de visibilidade de CSS e HTML compatíveis. Scripts e código de estilo continuam excluídos; recursos nunca são executados nem baixados.
+3870	Incluir texto oculto por regras de visibilidade de CSS e HTML compatíveis. Scripts e código de estilo continuam de fora; recursos nunca são executados nem baixados.
 3871	Incluído
 3872	Opções · Todo o texto
 3873	Opções · Notas

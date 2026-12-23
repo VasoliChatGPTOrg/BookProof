@@ -10,7 +10,7 @@
 4210	O imagine importată nu poate depăși limita de resursă de 64 MiB.
 4211	Alegeți o imagine PNG, JPEG, GIF sau WebP.
 4212	Plasați cursorul într-un paragraf sau într-un titlu din corpul textului. Tabelul nou se inserează după acel bloc.
-4213	Selectați un singur link existent pentru a-l edita sau selectați conținut de frază fără linkuri. Linkurile imbricate sau suprapuse nu sunt acceptate.
+4213	Selectați un singur link existent pentru a-l edita sau selectați conținut de tip frază fără linkuri. Linkurile imbricate sau suprapuse nu sunt acceptate.
 4214	Plasați un singur cursor în corpul textului sau selectați un marcator de pagină existent.
 4215	Revizia sau ciornele ei s-au modificat în timpul pregătirii marcatorului de pagină. Reîncercați cu sursa curentă.
 4216	ID-ul marcatorului trebuie să fie unic în documentul său XHTML.
@@ -162,7 +162,7 @@
 4362	Proiect salvat
 4363	Proiectul are modificări nesalvate.
 4364	Recuperare lucrări nesalvate
-4365	BookProof s-a încheiat fără a închide această lucrare. Alegeți o versiune pentru a o deschide ca lucrare nesalvată; restaurarea nu salvează proiectul, iar „Salvare” îl scrie numai atunci când hotărâți.
+4365	BookProof s-a oprit fără a închide această lucrare. Alegeți o versiune pentru a o deschide ca lucrare nesalvată; restaurarea nu salvează proiectul, iar „Salvare” îl scrie numai atunci când hotărâți.
 4366	{0:g} · {1} · ciorne: {2} · nevalide: {3}
 4367	Versiuni de recuperare
 4368	Refacere
@@ -262,7 +262,7 @@
 4462	Fișiere recente
 4463	Proiecte recente
 4464	{0} panou: {1}
-4465	 Istoric aplicat păstrat: instantanee: {0}, {1} MiB; instantanee mai vechi eliminate: {2}. Se păstrează cel puțin un instantaneu, chiar dacă depășește dimensiunea.
+4465	 Instantanee păstrate din istoricul aplicat: {0}, {1} MiB; instantanee mai vechi eliminate: {2}. Se păstrează cel puțin un instantaneu, chiar dacă depășește dimensiunea maximă.
 4466	reface ultima tranzacție aplicată a cărții.
 4467	Refacere editare în ciorna documentului
 4468	reface editarea ciornei resursei active · un singur istoric comun pentru Cod și Proiectare.
@@ -278,7 +278,7 @@
 4478	Se exportă…
 4479	Ultima încercare nu a reușit: {0} Reîncercați când sunteți gata.
 4480	Ciorne în așteptare în proiect: {0}, dintre care cu erori de sintaxă: {1}. Deschideți „Ciorne în așteptare” pentru a le examina sau a naviga la ele. „Aplicare” confirmă modificările sursei; „Salvare” scrie proiectul.
-4481	{0}: proiect
+4481	{0} proiect
 4482	Salvează proiectul portabil și aplică ciornele valide. Exportul este o acțiune separată.
 4483	Proiectul nu are modificări de conținut în așteptare.
 4484	Reîncercare export

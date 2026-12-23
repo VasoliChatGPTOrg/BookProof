@@ -12,7 +12,7 @@
 1812	{0}, origem: {1}. {2}
 1813	Ref. {0}
 1814	Referências canônicas neste ponto (independentes das páginas de origem e de impressão): {0}
-1815	{0} · p. do EPUB em determinação
+1815	{0} · determinando a p. do EPUB
 1816	Posição no EPUB indisponível · Código inválido
 1817	Posição no EPUB desconhecida
 1818	A posição se refere à última prévia Visual válida; o rascunho do Código é inválido.
@@ -79,7 +79,7 @@
 1879	Deslocamento alternativo
 1880	Incluir o PDF no grupo de sincronização
 1881	Nenhum PDF carregado.
-1882	Nenhuma página de origem selecionada
+1882	Nenhuma página da edição selecionada
 1883	Prévia opcional, somente leitura, da página física atual do PDF. Expanda para uma referência compacta ou use a comparação de 3 vias para ver a coluna de origem completa.
 1884	Marca do EPUB original para calibração do PDF
 1885	PDF de origem
@@ -116,7 +116,7 @@
 1916	Ampliar o PDF
 1917	Reduzir o PDF
 1918	Limpar verificação com o PDF
-1919	Remover a verificação manual com a página {0} do PDF.
+1919	Remove a verificação manual com a página {0} do PDF.
 1920	Registra explicitamente sua comparação manual desta alteração aplicada com a página digitalizada visível. Isso não aceita a alteração.
 1921	Ajustar página
 1922	Retângulo de referência manual do PDF definido · nenhuma verificação registrada
@@ -145,7 +145,7 @@
 1945	Deslocamento alternativo para rótulos numéricos do EPUB
 1946	Marca do Original ausente ou ambígua · {0}
 1947	Nenhuma âncora explícita. Os rótulos numéricos usam o deslocamento alternativo.
-1948	Não há marca de página de origem neste local ou alteração. Escolha uma marca do EPUB original.
+1948	Não há marca de página da edição neste local ou alteração. Escolha uma marca do EPUB original.
 1949	Falha ao renderizar o PDF: {0}
 1950	Do local atual no Original / alteração selecionada
 1951	EPUB p. {0} → PDF {1} · {2}{3}
@@ -188,7 +188,7 @@
 1988	Renderizar esta página do PDF novamente
 1989	Redefinir âncoras de página do PDF
 1990	Selecione primeiro uma alteração aplicada.
-1991	Selecione primeiro uma marca de página do Original ou uma alteração com página de origem conhecida.
+1991	Selecione primeiro uma marca de página do Original ou uma alteração com página da edição conhecida.
 1992	Selecione primeiro uma marca de página inequívoca do Original.
 1993	Definir retângulo de referência do PDF
 1994	Mostre primeiro o PDF original na comparação de três vias.
@@ -251,7 +251,7 @@
 2051	Um único parágrafo vazio entre textos pode marcar uma quebra de cena.
 2052	O parágrafo vazio tem formatação própria ({0}) e pode ser um espaçador intencional.
 2053	O parágrafo começa com caracteres de espaço (quantidade: {0}) cuja largura é de {1}.
-2054	Há blocos de menos para comparar os comprimentos de linha.
+2054	Não há blocos suficientes para comparar os comprimentos de linha.
 2055	O primeiro bloco termina com dois-pontos, que também podem introduzir um novo bloco.
 2056	Pôr {0} em itálico sem as marcas
 2057	Unir parágrafos divididos pelo OCR: {0}

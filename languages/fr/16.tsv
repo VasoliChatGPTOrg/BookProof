@@ -65,8 +65,8 @@
 4565	Attendez la fin de la modification du document.
 4566	Actualiser le plan
 4567	Source retirée du projet : {0} ; enregistrez pour conserver ce changement.
-4568	L’Original quitte le projet avec son calibrage des pages ; la comparaison et ses décisions d’examen ne s’appliquent plus. La Révision et le fichier de l’Original sur le disque restent inchangés.
-4569	La Révision quitte le projet avec son historique de modifications ; la comparaison et ses décisions d’examen ne s’appliquent plus. L’Original et le fichier EPUB sur le disque restent inchangés ; exportez ou enregistrez d’abord pour garder les modifications.
+4568	L’Original est retiré du projet avec son calibrage des pages ; la comparaison et ses décisions d’examen ne s’appliquent plus. La Révision et le fichier de l’Original sur le disque restent inchangés.
+4569	La Révision est retirée du projet avec son historique de modifications ; la comparaison et ses décisions d’examen ne s’appliquent plus. L’Original et le fichier EPUB sur le disque restent inchangés ; exportez ou enregistrez d’abord pour garder les modifications.
 4570	Brouillons non appliqués de la Révision qui seront abandonnés : {0}.
 4571	Attendez la fin de l’écriture du fichier avant de remplacer un livre.
 4572	Modification d’un EPUB · traitement local
@@ -79,7 +79,7 @@
 4579	Graphite
 4580	Clair chaud
 4581	Thème du système
-4582	Activer ou désactiver le papier du document sombre
+4582	Activer ou désactiver le papier sombre du document
 4583	Langue de l’interface : Système
 4584	Langue de l’interface : English
 4585	Langue de l’interface : Srpski (latinica)
@@ -179,7 +179,7 @@
 4679	Appliquer les attributs
 4680	Appliquer la langue à la cible
 4681	Appliquer à la cible
-4682	Modifiez, supprimez ou ajoutez les attributs autorisés par le profil actif. Un ID modifié est mis à jour dans tous les liens et références qui le visent ; un ID encore utilisé ne peut pas être supprimé, et les ID restent uniques. L’application valide les brouillons en attente avec cette modification en une seule étape, qu’Annuler inverse.
+4682	Modifiez, supprimez ou ajoutez les attributs autorisés par le profil actif. Un ID modifié est mis à jour dans tous les liens et références qui le visent ; un ID encore utilisé ne peut pas être supprimé, et les ID restent uniques. L’application valide les brouillons en attente avec cette modification en une seule étape, qu’Annuler défait.
 4683	Attributs de <{0}>
 4684	Balise de langue BCP 47
 4685	Choisissez un réglage de langue.
@@ -225,7 +225,7 @@
 4725	Serbe (cyrillique)
 4726	Serbe (latin)
 4727	Définir lang et xml:lang sur cette cible. La casse de la balise de langue est normalisée.
-4728	Laisser vides les deux attributs de langue, ce qui marque explicitement la langue de cette cible comme inconnue.
+4728	Vider les deux attributs de langue, ce qui marque explicitement la langue de cette cible comme inconnue.
 4729	{0}{1} · source {2}:{3}
 4730	Examinez les modifications avant de les appliquer. La prose des documents avec styles d’auteur et les autres contenus sensibles aux espaces restent intacts.
 4731	Options de mise en forme de la source
@@ -271,7 +271,7 @@
 4771	Mode de collage
 4772	Texte brut
 4773	Aperçu du texte du presse-papiers
-4774	Texte brut utilise le style du paragraphe. Mise en forme prise en charge garde l’emphase sémantique et les liens externes sûrs. Adopter le style de la cible conserve le style en ligne actuel. Les scripts, événements, objets incorporés, ID du presse-papiers et CSS importés sont supprimés. Collez dans un seul paragraphe ; les repères de page, liens de note et ID existants restent protégés.
+4774	« Texte brut » utilise le style du paragraphe. « Mise en forme prise en charge » garde l’emphase sémantique et les liens externes sûrs. « Adopter le style de la cible » conserve le style en ligne actuel. Les scripts, événements, objets incorporés, ID du presse-papiers et CSS importés sont supprimés. Collez dans un seul paragraphe ; les repères de page, liens de note et ID existants restent protégés.
 4775	Mise en forme prise en charge
 4776	Renommer l’élément
 4777	Renommez l’élément qui contient la sélection source. Les balises en ligne peuvent devenir d’autres balises en ligne prises en charge ; les paragraphes et les titres peuvent devenir d’autres balises de paragraphe ou de titre. Les ID et tous les attributs sont conservés. La correspondance CSS et la sémantique peuvent changer.

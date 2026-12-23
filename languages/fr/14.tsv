@@ -4,7 +4,7 @@
 3904	En attente
 3905	Modification visible précédente ({0})
 3906	Copie le texte de l’Original dans la Révision (Original → Révision) ; l’Original ne change jamais.
-3907	Rétablir l’Original
+3907	Restaurer l’Original
 3908	Examiné
 3909	Lier le défilement de Code et de Visuel
 3910	Lier les zones visibles à l’intérieur de cette source. Changer cette préférence conserve les deux positions.
@@ -29,7 +29,7 @@
 3929	Choisissez un fichier .json de destination pour le rapport d’examen de la comparaison.
 3930	Le chemin du rapport d’examen de la comparaison doit différer de ceux de l’Original, de la Révision, du PDF et du projet.
 3931	La comparaison a changé pendant le choix de la destination ; exportez de nouveau le rapport d’examen.
-3932	Rapport d’examen exporté – différences : {0} (non résolues : {1}, examinées : {2}, passées : {3}, restaurées : {4}).
+3932	Rapport d’examen exporté — différences : {0} (non résolues : {1}, examinées : {2}, passées : {3}, restaurées : {4}).
 3933	Fichiers source différents : {0}.
 3934	Les sources XHTML et CSS sont identiques.
 3935	Modification 1 sur 24 · correction d’OCR
@@ -42,7 +42,7 @@
 3942	Dernière modification visible
 3943	Aucune modification ne répond aux filtres actuels.
 3944	Ouvrez un Original et une Révision pour comparer leur contenu.
-3945	Rétablir le texte de l’Original pour la modification sélectionnée
+3945	Restaurer le texte de l’Original pour la modification sélectionnée
 3946	Sélectionnez d’abord une modification visible.
 3947	Activer ou désactiver le groupement des modifications par fichier
 3948	Ignorer ou non les traits d’union conditionnels dans la comparaison
@@ -55,7 +55,7 @@
 3955	Accepter les segments visibles du fichier sélectionné…
 3956	Accepter la file des modifications visibles…
 3957	Sélectionnez une modification visible dotée d’un fichier source avant l’aperçu de cette portée.
-3958	Appliquez la correction en attente ou rétablissez son texte de la Révision avant d’accepter un lot.
+3958	Appliquez la correction en attente ou restaurez son texte de la Révision avant d’accepter un lot.
 3959	La comparaison ou la portée du lot a changé. Rouvrez l’aperçu du lot.
 3960	Unité de texte
 3961	Confirmer la modification
@@ -67,7 +67,7 @@
 3967	Rapport d’examen de la comparaison
 3968	Modification {0} passée ; elle reste non examinée et les livres sont inchangés.
 3969	La modification sélectionnée n’a aucune décision à effacer.
-3970	La modification {0} est de nouveau non résolue ; les livres gardent toutes leurs corrections.
+3970	La modification {0} est de nouveau non résolue ; les livres conservent toutes les modifications apportées.
 3971	Sélectionnez une ou plusieurs modifications dans la liste ; Ctrl ou Maj étend la sélection.
 3972	Ouvrez les deux livres et attendez la fin de la comparaison avant d’exporter le rapport d’examen.
 3973	Typographie uniforme
@@ -88,7 +88,7 @@
 3988	Appliquer les brouillons
 3989	Nettoyer le HTML
 3990	Continu
-3991	Papier du document sombre
+3991	Papier sombre du document
 3992	Abandonner le brouillon
 3993	EPUB entier
 3994	Note de bas de page
@@ -212,7 +212,7 @@
 4112	Choisir une image de ce livre
 4113	Première ligne : {0}
 4114	Utiliser la première ligne comme en-têtes de colonnes
-4115	{0} lignes × {1} colonnes
+4115	Lignes : {0} × colonnes : {1}
 4116	Le texte sélectionné est lié à la cible choisie par une référence interne relative ; le texte lui-même ne change pas.
 4117	Cible
 4118	{0} — {1}
@@ -227,7 +227,7 @@
 4127	{0} : {1} → {2} (liens de retour : {3})
 4128	Appels numérotés dans l’ordre de lecture : {0} ; libellés modifiés : {1}.
 4129	Libellé de l’appel
-4130	Appel : {0} · Note : {1} · Références entrantes : {2}
+4130	Appel : {0} · Note : {1} · Appels vers cette note : {2}
 4131	Texte alternatif (vide pour une image décorative)
 4132	Description (title)
 4133	Choisissez une image existante ou importez un fichier PNG, JPEG, GIF ou WebP. Définissez le texte alternatif, des dimensions facultatives et une description (title). Les images déjà déclarées utilisent le brouillon partagé et l’historique d’annulation.
@@ -245,7 +245,7 @@
 4145	Insérer ou modifier une image
 4146	Insérer ou modifier un repère de page
 4147	Insérer ou modifier un tableau
-4148	Le livre n’a ni titre, ni figure, ni tableau, ni ancre doté d’un ID unique.
+4148	Le livre n’a ni titre, ni figure, ni tableau, ni ancre ayant un ID unique.
 4149	Insérez un repère sémantique vide sans ajouter d’espaces ni de texte visible. Modifiez son libellé imprimé et son ID XML unique. Les liens XML locaux renommés sont mis à jour ensemble ; les brouillons valides forment une étape d’annulation distincte.
 4150	ID du repère (nom XML)
 4151	Libellé de la page imprimée
@@ -268,7 +268,7 @@
 4168	Placez le curseur dans un paragraphe ou un titre. Un nouveau tableau XHTML sémantique est inséré après ce bloc.
 4169	Opération sur le tableau
 4170	Lignes
-4171	Tableau – lignes : {0}, colonnes : {1} ; la cellule sélectionnée commence à la ligne {2}, colonne {3}.
+4171	Tableau — lignes : {0}, colonnes : {1} ; la cellule sélectionnée commence à la ligne {2}, colonne {3}.
 4172	Activer ou désactiver la colonne d’en-tête du tableau
 4173	Activer ou désactiver la ligne d’en-tête du tableau
 4174	Cibles ID existantes dans les brouillons actuels
@@ -282,8 +282,8 @@
 4182	Le contexte de la note de bas de page a changé pendant que l’éditeur était ouvert. Vos modifications plus récentes ont été conservées.
 4183	Appel, corps et liens de retour de la note de bas de page mis à jour.
 4184	« {0} » ajouté à l’index dans {1}.
-4185	Index régénéré dans {1} – entrées : {0}.
-4186	L’index dans {1} contiendra {0} entrées. Occurrences marquées ajoutées : {2} ; localisateurs sans occurrence supprimés : {3}.
+4185	Index régénéré dans {1} — entrées : {0}.
+4186	Entrées que contiendra l’index dans {1} : {0}. Occurrences marquées ajoutées : {2} ; localisateurs sans occurrence supprimés : {3}.
 4187	{0}  ({1})
 4188	Atteindre l’endroit
 4189	Cette entrée ne renvoie à aucun endroit marqué. Elle est conservée telle qu’elle est écrite.

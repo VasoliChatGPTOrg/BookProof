@@ -85,14 +85,14 @@
 4885	Înlocuire în sursa brută curentă
 4886	Selectați mai întâi un paragraf al reviziei în Proiectare sau Cod.
 4887	Selectați un paragraf al reviziei în Proiectare sau plasați cursorul din Cod într-un element.
-4888	Selectați mai întâi o resursă XHTML a reviziei care poate fi scrisă.
-4889	Selectați mai întâi în Cod sau Scindat XHTML al reviziei care poate fi scris.
+4888	Selectați mai întâi o resursă XHTML editabilă a reviziei.
+4889	Selectați mai întâi cod XHTML editabil al reviziei, în Cod sau Scindat.
 4890	Setare limbă a documentului HTML curent
 4891	Setare limbă a elementului XHTML selectat
 4892	Plierea sursei se reîmprospătează; reîncercați în scurt timp.
 4893	Această revizie nu are nicio resursă foaie de stil.
 4894	Această sursă nu are regiuni complete pe mai multe linii care să poată fi pliate.
-4895	Această sursă este doar în citire. Folosiți Găsire pentru a o examina; înlocuirea necesită XHTML al reviziei care poate fi scris.
+4895	Această sursă este doar în citire. Folosiți Găsire pentru a o examina; înlocuirea necesită cod XHTML editabil al reviziei.
 4896	Comutare pliere sursă curentă
 4897	Desfacere element inline conținător din sursă
 4898	Folosiți mai întâi Cod sau Scindat într-o resursă text a cărții.
@@ -163,7 +163,7 @@
 4963	Tag de stil de paragraf neacceptat.
 4964	Valoare neacceptată pentru {0}: {1}
 4965	Ciorna sursei active este nevalidă; remediați-o înainte de a alinia din Cod.
-4966	Sincronizare blocată: urmează navigarea
+4966	Sincronizare permanentă: urmează navigarea
 4967	Sincronizare manuală: păstrează poziții independente
 4968	Nicio poziție semantică în documentul activ. Selectați text sau derulați până la un paragraf.
 4969	Deschideți un document în fiecare carte sursă selectată înainte de a sincroniza.
@@ -175,7 +175,7 @@
 4975	Grup de sincronizare: PDF + Original
 4976	Grup de sincronizare: PDF + Original + Revizie
 4977	Grup de sincronizare: PDF + Revizie
-4978	Blocată — urmează navigarea
+4978	Permanentă — urmează navigarea
 4979	Manuală — aliniere la cerere
 4980	PDF: este necesară calibrarea paginilor
 4981	PDF: niciun marcator de pagină în sursă
@@ -198,7 +198,7 @@
 4998	Normalizare Unicode canonică
 4999	{0} · {1} în {2}
 5000	Descompunere ligatură de prezentare
-5001	Unire despărțire probabilă de rând OCR
+5001	Unire rând întrerupt probabil de OCR
 5002	Plasați un singur cursor în corpul de text XHTML pentru a insera acest caracter.
 5003	Punctuație simplă
 5004	Lăsat cum este scris: ghilimelele limbii acestui text nu sunt cunoscute. Declarați limba sau alegeți punctuația simplă.
@@ -251,7 +251,7 @@
 5051	SURSĂ HTML
 5052	Imagini
 5053	Inspector
-5054	Inspectorul este ascuns · Panouri sau Căutare comenzi îl poate afișa din nou
+5054	Inspectorul este ascuns · „Panouri” sau „Căutare comenzi” îl pot afișa din nou
 5055	Limba interfeței: {0} · se aplică la următoarea pornire a BookProof · limba cărții este neschimbată
 5056	Configurație Studio nevalidă. Dimensiunile ferestrei, întârzierile operațiilor și limitele de redare și de cache PDF trebuie să fie valori pozitive valide; intervalele de temporizare pot fi zero.
 5057	Limbă…
@@ -292,7 +292,7 @@
 5092	Împarte cartea în paginile tipărite, la propriii marcatori de pagină; o carte fără marcatori rămâne o singură coală
 5093	Afișare riglă opțională
 5094	 · pliere/potrivire indisponibilă
-5095	Coloanele surselor au fost echilibrate
+5095	Coloanele sursă au fost echilibrate
 5096	 · limită de regiuni: {0}
 5097	Plierea sursei a fost actualizată · textul cărții și istoricul ciornei sunt neschimbate{0}
 5098	{0} · {1} · Sursă {2}:{3}

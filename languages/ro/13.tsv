@@ -11,7 +11,7 @@
 3611	Afișare în fiecare sursă
 3612	Alegeți mai întâi un rând al comparației.
 3613	Proiectul s-a modificat cât timp comparația edițiilor era deschisă. Deschideți-o din nou.
-3614	{0} s-a modificat după comparație și a rămas neschimbat.
+3614	{0} s-a modificat după comparație și a fost lăsat așa cum este.
 3615	{0} nu este afișat; afișați panoul respectiv pentru a vedea potrivirea.
 3616	{0} are acolo o ciornă în așteptare; mai întâi aplicați-o sau renunțați la ea.
 3617	Se afișează {0} în {1}.
@@ -34,7 +34,7 @@
 3634	Cartea sau citările ei s-au modificat după previzualizarea reîmprospătării. Reîmprospătați din nou pentru a verifica modificările curente.
 3635	Stilul de citare nu redă niciun text pentru aceste înregistrări. Alegeți alte înregistrări sau adăugați-le metadatele.
 3636	Poate fi înlocuită numai o selecție din interiorul unui singur paragraf, care conține elemente inline întregi, fără ID-uri și fără text de citare. Adăugați în schimb citarea la cursor.
-3637	Stilul de citare al proiectului, „{0}”, nu este disponibil în acest BookProof. Alegeți alt stil; textul citărilor din carte este neschimbat.
+3637	Stilul de citare al proiectului, „{0}”, nu este disponibil în această versiune BookProof. Alegeți alt stil; textul citărilor din carte este neschimbat.
 3638	Stilul de citare importat al proiectului, „{0}”, nu poate fi citit: {1} Alegeți alt stil; textul citărilor din carte este neschimbat.
 3639	Dezambiguizarea citărilor depășește limita de redări ale citărilor: {0}.
 3640	Stilul de citare sau setul regional are prea multe elemente (limita: {0}) sau prea multe niveluri de imbricare (limita: {1}).
@@ -61,7 +61,7 @@
 3661	Numărul maxim de elemente citate care pot fi redate odată este depășit: {0}.
 3662	Numărul maxim de elemente bibliografice care pot fi redate odată este depășit: {0}.
 3663	{0} s-a adăugat la „{1}”, pe pagina PDF {2}.
-3664	Importate din marcatorii cărții: adăugate: {0}, deja înregistrate: {1}, concordante cu locurile existente: {2}, în conflict cu ele: {3}, neplasate: {4}, care nu sunt etichete ale schemei: {5}.
+3664	S-au importat marcatorii cărții. Adăugate: {0}, deja înregistrate: {1}, concordante cu locurile existente: {2}, în conflict cu ele: {3}, neplasate: {4}, care nu sunt etichete ale schemei: {5}.
 3665	Intervale adăugate fără sfârșit, deoarece acesta nu a putut fi ancorat: {0}.
 3666	Marcatori de referință care indică alte scheme: {0} ({1}).
 3667	Acest text nu este încărcat.
@@ -118,7 +118,7 @@
 3718	Sistemele de referință s-au modificat. Redeschideți-le și încercați din nou.
 3719	Selectați textul citării în interiorul unui singur paragraf, fără a împărți un tag.
 3720	Selectați textul de citat într-un document al reviziei din ordinea de citire, fără a împărți un tag.
-3721	Sistemele de referință ale proiectului folosesc versiunea de format {0}; acest BookProof citește versiunea {1}. Deschideți proiectul într-un BookProof mai nou.
+3721	Sistemele de referință ale proiectului folosesc versiunea de format {0}; această versiune BookProof citește versiunea {1}. Deschideți proiectul într-o versiune BookProof mai nouă.
 3722	O paralelă leagă pasaje din două opere diferite. Pentru două scheme ale aceleiași opere, confirmați în schimb o corespondență.
 3723	Lotul de revizuire aprobat s-a modificat. Previzualizați din nou domeniul lui curent.
 3724	Selectați un fișier sursă pentru acest lot de revizuire.
@@ -141,7 +141,7 @@
 3741	Stil
 3742	Text
 3743	Modificat
-3744	Textul potrivit are taguri de bloc diferite. Rolul semantic s-a schimbat; intenția autorului trebuie verificată.
+3744	Textul corespondent are taguri de bloc diferite. Rolul semantic s-a schimbat; intenția autorului trebuie verificată.
 3745	Sursa CSS încorporată diferă în aceeași resursă. Efectul vizual calculat poate fi echivalent.
 3746	O notă de subsol din Revizie nu are pereche în notele sau în textul principal al Originalului. Asocierea automată trebuie verificată.
 3747	O notă de subsol din Original nu are pereche în notele sau în textul principal al Reviziei. Asocierea automată trebuie verificată.
@@ -151,17 +151,17 @@
 3751	Referința la o notă de subsol asociată se află în alt text.
 3752	Referința la o notă de subsol asociată are alt număr sau altă etichetă.
 3753	Textul unei note de subsol asociate diferă.
-3754	Tagurile semantice, limba, rolurile sau destinațiile linkurilor diferă în textul potrivit. Corespondența și importanța lor trebuie verificate.
-3755	Întinderea formatării aldine, cursive, ca exponent sau ca indice diferă în text potrivit identic.
+3754	Tagurile semantice, limba, rolurile sau destinațiile linkurilor diferă în textul corespondent. Corespondența și importanța lor trebuie verificate.
+3755	Întinderea formatării aldine, cursive, ca exponent sau ca indice diferă în text corespondent identic.
 3756	Revizia are un sfârșit de pagină tipărită fără corespondent în Original. Potrivirea automată trebuie verificată.
 3757	Un sfârșit de pagină tipărită din Original nu are corespondent în Revizie. Potrivirea automată trebuie verificată.
 3758	Un sfârșit de pagină tipărită cu corespondent se află în alt text: a fost mutat.
 3759	Un sfârșit de pagină tipărită cu corespondent are altă etichetă de pagină.
-3760	S-au îmbinat paragrafe: textul potrivit trece peste o limită de paragraf din original în interiorul unui singur paragraf din revizie. O simplă limită între resurse nu se ia în considerare.
-3761	Un paragraf a fost scindat: textul potrivit trece peste o limită de paragraf din revizie în interiorul unui singur paragraf din original. O simplă limită între resurse nu se ia în considerare.
-3762	În acest fragment de text diferă doar punctuația. Aceasta nu arată care versiune este corectă.
+3760	S-au îmbinat paragrafe: textul corespondent trece peste o limită de paragraf din original în interiorul unui singur paragraf din revizie. O simplă limită între resurse nu se ia în considerare.
+3761	Un paragraf a fost scindat: textul corespondent trece peste o limită de paragraf din revizie în interiorul unui singur paragraf din original. O simplă limită între resurse nu se ia în considerare.
+3762	În acest fragment de text diferă doar punctuația. Acest lucru nu arată care versiune este corectă.
 3763	Auditul notelor sau al metadatelor a găsit o diferență. Potrivirea automată și importanța ei trebuie verificate.
-3764	Clasele sau declarațiile de stil inline diferă în textul potrivit. Efectul lor vizual calculat poate fi echivalent.
+3764	Clasele sau declarațiile de stil inline diferă în textul corespondent. Efectul lor vizual calculat poate fi echivalent.
 3765	Textul sursei CSS diferă. Efectul lui vizual calculat poate fi echivalent.
 3766	Textul diferă. Cauza și corectitudinea trebuie verificate.
 3767	Unele cuvinte apar doar într-una dintre cărți. O posibilă omisiune este o sugestie automată; poate fi și o adăugare sau o ștergere intenționată.
@@ -174,7 +174,7 @@
 3774	Ansamblul modificărilor. {0}
 3775	Alegeți un semn pentru a localiza o modificare.
 3776	Nicio modificare vizibilă în vederea de ansamblu.
-3777	Sus: Original. Jos: Revizie. Semnele pline acoperă textul modificat; semnele goale sunt ancore de inserare sau de ștergere. Contururile leagă modificarea selectată. Semnele în diagonală sunt revizuite. Faceți clic pe o pistă pentru a selecta cea mai apropiată modificare vizibilă. Tastele săgeți se deplasează în ordinea comparației; Home/End sar la prima/ultima modificare; Enter revine la modificarea selectată. Semnele dese se pot suprapune; tastatura trece prin fiecare modificare vizibilă. Ciornele în așteptare sunt excluse.
+3777	Sus: Original. Jos: Revizie. Semnele pline acoperă textul modificat; semnele goale sunt ancore de inserare sau de ștergere. Contururile leagă modificarea selectată. Semnele în diagonală sunt revizuite. Faceți clic pe o pistă pentru a selecta cea mai apropiată modificare vizibilă. Tastele săgeată parcurg modificările în ordinea comparației; Home/End sar la prima/ultima modificare; Enter revine la modificarea selectată. Semnele dese se pot suprapune; tastatura trece prin fiecare modificare vizibilă. Ciornele în așteptare sunt excluse.
 3778	{0} / {1} · {2}
 3779	Modificarea {0} din {1}: {2}; {3}.\nOriginal: {4}\nRevizie: {5}
 3780	 · pagina {0}

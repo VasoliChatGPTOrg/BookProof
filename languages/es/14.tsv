@@ -29,7 +29,7 @@
 3929	Elija un destino .json para el informe de revisión de la comparación.
 3930	El informe de revisión de la comparación debe usar una ruta distinta de las del Original, la Revisión, el PDF y el proyecto.
 3931	La comparación cambió mientras se elegía el destino; exporte de nuevo el informe de revisión.
-3932	Informe de revisión exportado. Diferencias: {0} (sin resolver: {1}, revisadas: {2}, omitidas: {3}, restauradas: {4}).
+3932	Informe de cambios exportado. Diferencias: {0} (sin resolver: {1}, revisadas: {2}, omitidas: {3}, restauradas: {4}).
 3933	Archivos de código fuente que difieren: {0}.
 3934	Los códigos fuente XHTML y CSS son idénticos.
 3935	Cambio 1 de 24 · Corrección de OCR

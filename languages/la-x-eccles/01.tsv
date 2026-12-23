@@ -12,7 +12,7 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Selector
 14	Mutationes propositæ: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quibus folium stilorum prævalet: {3}.
-15	Regulæ eo ordine exsequuntur quo in elencho stant. Quæque regula mutat attributum style eorum elementorum, quæ selector ejus eligit in documentis contenti Recognitionis; nullum folium stilorum recensetur, et nihil oneratur aut exsecutioni datur. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
+15	Regulæ eo ordine peraguntur quo in elencho stant. Quæque regula mutat attributum style eorum elementorum, quæ selector ejus eligit in documentis contenti Recognitionis; nullum folium stilorum recensetur, et nihil oneratur aut exsecutioni mandatur. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
 16	Norma validationis activa stilos in elementis scriptos non permittit, ideo «Applica» recusabitur; prius eos in norma validationis permitte.
 17	attributum style
 18	non declaratum
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selector vel XPath
 25	Mutationes propositæ: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quæ nexum rumperent: {3}.
-26	Regulæ eo ordine exsequuntur quo in elencho stant. Quæque regula elementa eligit in corpore documentorum contenti Recognitionis, per selectorem CSS vel per expressionem XPath, quæ a linea obliqua incipit (nomina elementorum præfixum h: accipiunt), et ea alio nomine appellat, involvit, evolvit vel amovet, aut unum attributum mutat. Selectores documenta legunt qualia sunt antequam ulla regula exsequitur. Scripta, ministri eventuum, contenta inserta et remissiones ad loca remota recusantur, et mutatio quæ nexum rumperet accipi non potest. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
+26	Regulæ eo ordine peraguntur quo in elencho stant. Quæque regula elementa eligit in corpore documentorum contenti Recognitionis, per selectorem CSS vel per expressionem XPath, quæ a linea obliqua incipit (nomina elementorum præfixum h: accipiunt), et ea alio nomine appellat, involvit, evolvit vel amovet, aut unum attributum mutat. Selectores documenta legunt qualia sunt antequam ulla regula peragitur. Scripta, ministri eventuum, contenta inserta et remissiones ad loca remota recusantur, et mutatio quæ nexum rumperet accipi non potest. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
 27	(amotum)
 28	Destinatio
 29	Move elementa, quæ selector fontis eligit, ante vel post vel intra unum elementum, quod selector destinationis in eodem documento eligit. Accipitur selector CSS vel expressio XPath quæ a / vel ( incipit. Experimentum nihil mutat; ID cum elementis suis moventur, ita ut nexus valere pergant.
@@ -65,8 +65,8 @@
 65	{0} {1}
 66	Experimentum recusatum est: {0}
 67	Exsequere experimentum, ut videas mutationes quas regulæ facerent. Nihil mutatur antequam eas applicas.
-68	Regulæ in exemplaribus Recognitionis exsequuntur…
-69	Sola regula «{0}» exsecuta est; «Applica» solas ejus mutationes acceptas scribit.
+68	Regulæ in exemplaribus Recognitionis peraguntur…
+69	Sola regula «{0}» peracta est; «Applica» solas ejus mutationes acceptas scribit.
 70	Experire regulam selectam
 71	Regulæ post experimentum mutatæ sunt. Iterum illud exsequere, ut mutationes harum regularum videas.
 72	Mutationes propositæ: {0}. Concordantiæ: {1}. Documenta mutata: {2}. Concordantiæ vacuæ omissæ: {3}.
@@ -92,14 +92,14 @@
 92	{0}. {1}
 93	{0} · mutationes: {1}, concordantiæ: {2}
 94	{0} (inactiva)
-95	{0} (exsequi non potest)
+95	{0} (peragi non potest)
 96	Ambitus
 97	Omnia documenta contenti
 98	Documenta electa
 99	Verba integra tantum
 100	Exporta regulas
 101	Regulæ exportatæ: {0}; destinatio: {1}.
-102	Regulæ eo ordine quo in elencho stant per textum documentorum contenti Recognitionis exsequuntur, numquam per notationem. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
+102	Regulæ eo ordine quo in elencho stant in textu documentorum contenti Recognitionis peraguntur, numquam in notatione. Experimentum nihil mutat; «Applica» mutationes acceptas uno actu scribit, quem «Revoca» rescindit. Originale numquam mutatur.
 103	Importa regulas
 104	Regulæ importatæ: {0}; origo: {1}. Iterum exsequere experimentum.
 105	Regulæ non sunt exportatæ: {0}
@@ -156,7 +156,7 @@
 156	Regula interruptionis ({0})
 157	Prima imago, ab impressione exclusa: {0}
 158	Hic lectio incipit
-159	regula superior, {0}
+159	linea superior, {0}
 160	Initia capitum: {0}. Interruptiones paginæ: {1}. Articuli indicis capitum per gradus: {2}. Documenta non lecta: {3}.
 161	Documenta non lecta
 162	Adde gradum CSS
@@ -172,7 +172,7 @@
 172	Documenta quæ propositum mutat
 173	Mutationes propositæ
 174	Jam non proponuntur propter priorem rejectionem: {0}
-175	Propositum iterum exsecutum est. Mutationes scriptæ: {0}, rejectæ: {1}, jam non propositæ: {2}.
+175	Propositum iterum peractum est. Mutationes scriptæ: {0}, rejectæ: {1}, jam non propositæ: {2}.
 176	Lineæ mutatæ documenti electi
 177	Experire propositum
 178	Experimentum omissum est; nihil mutatum est.
@@ -180,7 +180,7 @@
 180	Propositum mutatum est; fac experimentum antequam illud applicas.
 181	Gradus {0} ex {1}: {2}
 182	Experimentum incipit…
-183	Experimentum: gradus exsecuti {0}, mutationes {1}, documenta {2}. Nihil adhuc applicatum est.
+183	Experimentum: gradus peracti {0}, mutationes {1}, documenta {2}. Nihil adhuc applicatum est.
 184	Recense regulas
 185	Exporta propositum
 186	Importa propositum
@@ -188,19 +188,19 @@
 188	Amove gradum
 189	{0}. {1}: mutationes {2}, documenta {3}
 190	{0}. {1}: recusatus — {2}
-191	{0}. {1}: non exsecutus
+191	{0}. {1}: non peractus
 192	Experimentum per gradus
-193	Gradus {0} in omnibus documentis contenti exsequitur.
+193	Gradus {0} in omnibus documentis contenti peragitur.
 194	Regulæ gradus {0} servatæ sunt; iterum exsequere propositum.
-195	Gradus {0} nunc ut gradus {1} exsequitur.
+195	Gradus {0} nunc ut gradus {1} peragitur.
 196	Gradus {0} inactivus factus est.
-197	Gradus {0} iterum exsequitur.
+197	Gradus {0} iterum peragitur.
 198	Gradus {0} e proposito amotus est.
 199	Quid quisque gradus fecerit; gradus electi applicantur
 200	{0}. {1} · {2} · regulæ: {3}
 201	{0}. {1} · {2} · regulæ: {3} · inactivus
-202	Documenta in quibus gradus electus exsequitur (si nullum eligitur: omnia documenta contenti)
-203	Gradus {0} in documentis electis exsequitur. Numerus eorum: {1}.
+202	Documenta in quibus gradus electus peragitur (si nullum eligitur: omnia documenta contenti)
+203	Gradus {0} in documentis electis peragitur. Numerus eorum: {1}.
 204	Gradus propositi
 205	Activa vel inactiva
 206	Mutationes acceptæ omnia documenta relinquunt sicut erant; ideo nihil scriptum est.
@@ -223,7 +223,7 @@
 223	Propositum automationis nondum gradus habet.
 224	Experimentum propositi agitur.
 225	Prius fac experimentum propositi.
-226	Elige saltem unum gradum qui exsecutus est.
+226	Elige saltem unum gradum qui peractus est.
 227	ID {0} jam in hoc documento adhibetur.
 228	Nomen ancoræ debet esse ID validum XML: littera vel lineola subscripta, quam sequuntur litteræ, cifræ, hyphen, puncta vel lineolæ subscriptæ.
 229	Elige elementum internum non vacuum et admissum, quod evolvatur.

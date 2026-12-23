@@ -128,7 +128,7 @@
 1928	Verificatione PDF tollita
 1929	 {0}.
 1930	Nullu PDF carricatu. Aperi illas imagines de fonte pro una referentia solu pro lectura.
-1931	Previsione PDF solu pro lectura · pagina fisica {0} de {1}. {2}.
+1931	Previsione PDF solu pro lectura · pagina fisica {0} de {1}. {2}. 
 1932	Nullu rectanglu de referentia.
 1933	Rectanglu manuale de referentia; nulla verificatione registrata.
 1934	{0} · pagina PDF {1} de {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Illu rectanglu con lineas ruptas mostrat ubi fuit lectu illu pittaciu de referentia mostratu.
 1939	Rectanglu manuale de referentia. Istu non segnat nulla mutatione como verificata.
 1940	Illu testu intus in illu PDF non se potet legere; illas imagines se movent in pare solu con illos segnos de pagina aiustatos.
-1941	Pagina PDF {0}, solu pro lectura.
+1941	Pagina PDF {0}, solu pro lectura. 
 1942	Illu PDF fuit mutatu aut illu rectanglu non est validu. Selige de novo illa regione de referentia.
 1943	Verificare mutatione selecta contra PDF
 1944	Ancoras esplicitas: {0}. Selige una fila per mutare aut tollere illa.
@@ -297,4 +297,4 @@
 2097	Ista versione de BookProof non sustenet reglas de mutatione de genere «{0}».
 2098	Cartas de reglas de mutatione de versione {0} non sunt sustentas.
 2099	«{0}» non est XHTML bene formatu et in illu nulla re fuit circata. Linea {1}, colomna {2}: {3}
-2100	Illa espressione XPath «{0}» fuit arrestata in «{1}»: abet cursu plus de {2} ms in unu documentu. Restringe illa ante que illa essita illa usat.
+2100	Illa espressione XPath «{0}» fuit arrestata in «{1}»: abet cursu plus de {2} ms in unu documentu. Restringe illa ante que illu exitu illa usat.

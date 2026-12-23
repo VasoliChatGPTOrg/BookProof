@@ -12,8 +12,8 @@
 4512	Această ediție nu include acel spațiu de lucru.
 4513	Proiectul s-a modificat cât timp confirmarea era deschisă. Repetați operația.
 4514	Aspect automat al panourilor
-4515	S-a restaurat aspectul automat al panourilor · folosiți Panouri sau Căutare comenzi pentru a afișa un instrument
-4516	Echilibrare coloane surse
+4515	S-a restaurat aspectul automat al panourilor · folosiți „Panouri” sau „Căutare comenzi” pentru a afișa un instrument
+4516	Echilibrare coloane sursă
 4517	Panou explorator carte
 4518	Structura cărții a fost reîmprospătată din ciornele curente
 4519	Panou modificări
@@ -36,18 +36,18 @@
 4536	Deschideți un EPUB pentru a folosi aspectul Editare.
 4537	Deschideți originalul, revizia și PDF-ul pentru aspectul PDF în trei.
 4538	Panou aliniere PDF
-4539	Refacere în ciorna activă sau a tranzacției aplicate
+4539	Refacere în ciorna activă sau în tranzacția aplicată
 4540	Reîmprospătare structură carte
 4541	Resetare aspect curent al spațiului de lucru la valorile implicite
-4542	Redimensionare coloane surse de la tastatură
+4542	Redimensionare coloane sursă de la tastatură
 4543	Eliminare sursă EPUB curentă
 4544	Eliminare sursă OCR originală
 4545	Salvare aspect curent al spațiului de lucru în acest proiect
-4546	Afișați mai întâi cel puțin două coloane surse.
+4546	Afișați mai întâi cel puțin două coloane sursă.
 4547	Resursa activă nu are nicio ciornă la care să se renunțe.
 4548	Comparație PDF în trei
-4549	Comparație în doi
-4550	Anulare în ciorna activă sau a tranzacției aplicate
+4549	Comparație între două surse
+4550	Anulare în ciorna activă sau în tranzacția aplicată
 4551	Panou validare
 4552	S-a restaurat aspectul implicit {0} · sloturile salvate s-au păstrat
 4553	 (implicit)
@@ -84,7 +84,7 @@
 4584	Limba interfeței: English
 4585	Limba interfeței: Srpski (latinica)
 4586	Limba interfeței: Српски (ћирилица)
-4587	{0} editarea ciornei {1} · istoric comun Cod/Proiectare · cartea aplicată este neschimbată
+4587	{0} editarea ciornei {1} · istoric comun Cod/Proiectare · conținutul aplicat al cărții este neschimbat
 4588	S-a refăcut
 4589	S-a anulat
 4590	Restrângere panglică
@@ -128,7 +128,7 @@
 4628	Link întrerupt
 4629	Tagul exact din sursă nu poate fi localizat; curățarea a fost revocată.
 4630	Alegeți un element XHTML sau documentul XHTML curent.
-4631	Alegeți Tag, Moștenire sau Limbă necunoscută.
+4631	Alegeți „Etichetă de limbă”, „Moștenire” sau „Limbă necunoscută”.
 4632	Curățarea ar modifica conținutul text; sursa s-a păstrat.
 4633	Verificare CSS
 4634	ID-ul „{0}” este deja folosit în acest document.
@@ -154,8 +154,8 @@
 4654	Valoare {0}
 4655	Clasă din profilul activ, din carte sau din foaia de stil
 4656	Tag de închidere
-4657	Regulă at
-4658	Regulă at CSS; completați explicit preludiul și blocul
+4657	Regulă @
+4658	Regulă CSS @; completați explicit preludiul și blocul
 4659	Element permis de profilul activ
 4660	ID folosit în carte
 4661	Proprietate CSS
@@ -246,7 +246,7 @@
 4746	Pliere
 4747	Salt la tagul XML pereche
 4748	 · doar în citire
-4749	Selectare sursă resursă
+4749	Selectare sursă a resursei
 4750	Plierea și potrivirea în sursă sunt indisponibile: {0}
 4751	Atribute…
 4752	Previzualizare Curățare HTML…
@@ -277,7 +277,7 @@
 4777	Redenumiți elementul care conține selecția din sursă. Tagurile inline pot deveni alte taguri inline acceptate; paragrafele și titlurile pot deveni alte taguri de paragraf sau de titlu. ID-urile și toate atributele se păstrează. Potrivirea CSS și semantica se pot schimba.
 4778	Redenumire element sursă
 4779	Încadrare selecție
-4780	Încadrați conținut de frază întreg din interiorul elementului body XHTML. Textul și marcajul existent se păstrează. Noul tag semantic poate schimba stilul.
+4780	Încadrați conținut complet de tip frază din interiorul elementului body XHTML. Textul și marcajul existent se păstrează. Noul tag semantic poate schimba stilul.
 4781	Încadrare selecție din sursă
 4782	Tag XHTML
 4783	După

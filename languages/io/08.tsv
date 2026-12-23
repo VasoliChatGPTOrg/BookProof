@@ -1,0 +1,300 @@
+2101	La XPath-expresuro “{0}” kalkulas nombro, texto o verajo-valoro vice selektar elementi.
+2102	“{0}” ne esas valida XPath 1.0-expresuro.
+2103	XPath-expresuro povas havar maxime {0} signi.
+2104	La XPath-expresuro “{0}” advokas “{1}”, qua ne esas funciono di XPath 1.0.
+2105	La XPath-expresuro “{0}” koincidas kun plu kam {1} elementi en un dokumento o {2} en la libro. Limitizez ol ante ke la produkturo uzas ol.
+2106	La XPath-expresuro “{0}” probas plu kam {1} diferanta reguloza expresuri. Limitizez ol ante ke la produkturo uzas ol.
+2107	La XPath-expresuro “{0}” transmisas “{1}” kun la flagi “{2}” a re:test, quo ne esas reguloza expresuro kun la flagi g ed i.
+2108	La XPath-expresuro “{0}” haltis: la reguloza expresuro “{1}” duris plu longe kam {2} ms en un texto.
+2109	La XPath-expresuro “{0}” uzas la prefixo “{1}”, qua ne esas definita. La definita prefixi esas {2}.
+2110	La XPath-expresuro “{0}” selektas texto, atributi od altra nodi qui ne esas elementi.
+2111	La XPath-expresuro “{0}” uzas la variablo “{1}”; la strukturo-detekto havas nula variabli.
+2112	Elektez .zip-arkivo por la imprimo-diagnozo.
+2113	Elektez .pdf-arkivo por la imprimuro.
+2114	Elektez .bpprint-arkivo por la imprimo-profilo.
+2115	Elektez .txt-arkivo por la imprimo-raporto.
+2116	La remplasanta kovrilo-imajo “{0}” ne existas. La imprimuro uzas la propra kovrilo dil libro.
+2117	La remplasanta kovrilo-imajo “{0}” ne nomesas per absoluta voyo. La imprimuro uzas la propra kovrilo dil libro.
+2118	La remplasanta kovrilo-imajo “{0}” ne esas imajo PNG, JPEG, GIF o WebP. La imprimuro uzas la propra kovrilo dil libro.
+2119	La remplasanta kovrilo-imajo “{0}” esas plu granda kam {1} MB. La imprimuro uzas la propra kovrilo dil libro.
+2120	La remplasanta kovrilo-imajo “{0}” ne povas lektesar. La imprimuro uzas la propra kovrilo dil libro.
+2121	Imprimo-diagnozo di BookProof kun la texto dil libro.\nLa persono qua konservis ca arkivi elektis inkluzar la texto dil libro: la trovaji, la raporto e la retenita stadii kontenas to quon la libro dicas. Partigez oli nur ube la libro darfas partigesar.\n
+2122	Imprimo-diagnozo di BookProof sen la texto dil libro.\nCa arkivi kontenas la imprimo-ajusti, la kontroli dil skribita PDF, lua tipari, pagino-buxi ed imaji, e la speci dil trovaji. Libera texto en ajusti, la expliki di trovaji, dokumento-voyi e la texto ed atributo-valori dil retenita stadii esas omisita o remplasita per lia longeso en krampi.\n
+2123	La tiparo-familio “{0}” ne esas instalita e la libro ne furnisas ol. La imprimuro uzas rezerva tiparo.
+2124	La licenco dil tiparo “{0}” ne permisas inkluzo (OS/2 fsType {1}).
+2125	La licenco dil tiparo “{0}” permisas nur la inkluzo dil tota tiparo (OS/2 fsType {1}), e la PDF inkluzas tipari nur kom subensembli.
+2126	La licenco dil tiparo “{0}” permisas nur la inkluzo di bitmapi (OS/2 fsType {1}), e la PDF inkluzas konturi.
+2127	La arkivo ne esas OPF-pako-dokumento.
+2128	La OPF-arkivo indikas nula metadonaji quin imprimuro uzas.
+2129	Nur-imprima CSS, lineo {0}: @import ne uzesas, pro ke nur-imprima CSS charjas nula altra stilfolio.
+2130	La nur-imprima CSS havas bloko, signaro, komento o parentezo qua ne klozesas; nulo ek ol uzesas.
+2131	Nur-imprima CSS, lineo {0}: “{1}” ne uzesas, pro ke nur-imprima CSS nomas nula rezurso.
+2132	Nur-imprima CSS, lineo {0}: {1} ne uzesas. Nur-imprima CSS aceptas stilo-reguli, @media, @supports e @page.
+2133	Nur-imprima CSS, lineo {0}: “{1}” ne uzesas, pro ke ol povus exekutar skripto o celas sua valoro dop eskapo-signo.
+2134	La nur-imprima CSS esas plu longa kam {0} signi; nulo ek ol uzesas.
+2135	Pagino-mapo, lineo {0}: “{1}” ne esas alineo; skribez center, outside od inside.
+2136	Pagino-mapo, lineo {0}: “{1}” ne esas la etiketo di unesma pagino: skribez none, nombro til {2} o Romana nombro til {3}, segunvole pos prefixo; prefixo avan Romana nombro finas per altra signo kam litero.
+2137	Pagino-mapo, lineo {0}: “{1}” ne esas pagino-intervalo: fizikala pagini kontesas de 1 til {2}, ed intervalo ne povas finar ante komencar.
+2138	Pagino-mapo, lineo {0}: la pagini {1} ja numerizesas da antea lineo; ca intervalo ne aplikesas.
+2139	Pagino-mapo, lineo {0}: “{1}” ne esas pagino-intervalo, varianto di paginokapo o paginopedo od alineo; ol ne aplikesas.
+2140	Pagino-mapo, lineo {0}: “{1}” repetas to quon antea lineo indikas; ol ne aplikesas.
+2141	La pagino-mapo kontenas plu kam {0} indiki; la indiki pos oli ne aplikesas.
+2142	La profilo indikas PDF/UA-1, ma la arkivo ne asertas ol.
+2143	{0} × {1} mm
+2144	La arkivo asertas {0}, ma kontredicas ol: {1}
+2145	La profilo indikas {0}, ma la arkivo asertas {1}.
+2146	La arkivo asertas {0}. La aserto venas de la imprimo-motoro e kontrolesas hike nur pri la postuli supre listigita; nula nedependanta validigilo, exemple veraPDF, kontrolis ca arkivo.
+2147	Figuri sen alternativa texto en la balizizita arkivo: {0}; la imaji dil libro bezonas alternativa texto qua deskriptas oli.
+2148	La tiparo {0} ne esas inkluzita en la arkivo; lektilo od imprimilo remplasas ol per propra tiparo.
+2149	Tipari en la arkivo: {0}, inkluzita {1}, kom subensembli {2}: {3}.
+2150	Rubriki qui saltas nivelo en la balizizita arkivo: {0}.
+2151	Imajo sur la pagino {0} imprimesas ye {1} ppi ({2} × {3} px sur {4} × {5} mm), min kam la {6} ppi quin la profilo indikas: la imajo dil libro havas tro poka pixeli.
+2152	Imajo-pozi en la arkivo: {0}; la maxim basa rezolvo esas {1} ppi; imaji desegnita plu mikra kam lia pixeli rispecimenigesas a {2}.
+2153	nulo: oli retenesas quale la libro havas oli
+2154	ol ne demandas ke lektili montrez lua titolo.
+2155	ne omna tiparo esas inkluzita.
+2156	ol indikas nula linguo.
+2157	ol ne dicas ke lua kontenajo esas markizita.
+2158	ol indikas nula produkto-intenco.
+2159	ol havas nula struktur-arboro.
+2160	ol havas nula XMP-metadonaji.
+2161	La profilo indikas bordo-ecedo di {0} mm, ma la arkivo havas nula ecedo-buxo: lua pagini finas ye la trancho.
+2162	nula
+2163	nula konformeso
+2164	La profilo demandas balizizita PDF, ma la arkivo havas nula struktur-arboro.
+2165	Pagini en la arkivo: {0}; medio-buxo {1}, trancho-buxo {2}, ecedo-buxo {3}.
+2166	La pagino {0} dil arkivo esas {1}; la profilo indikas {2} × {3} mm.
+2167	Tabeli sen kapo-celulo en la balizizita arkivo: {0}.
+2168	La arkivo esas balizizita: struktur-elementi: {0} ({1}).
+2169	La inkluzita kovrilo bezonas valida arkivo-nomo e suportata imajo di maxime 1 MiB.
+2170	La publikigo-dato “{0}” ne esas dato quale 2026-05-01. La PDF indikas nula publikigo-dato.
+2171	La selektita pagini ne esas indikita. Nomez oli en la personala pagino-intervalo, exemple 5-9, 12 o 20-, od elektez omna pagini.
+2172	“{0}” en la personala pagino-intervalo nomas nula pagini. Indikez pagino-numeri ed intervali, exemple 5-9, 12 o 20-.
+2173	La personala pagino-intervalo “{0}” nomas nula pagino di ca imprimuro. Lua lasta pagino esas {1}.
+2174	La personala pagino-intervalo “{0}” iras trans la lasta pagino, {1}. La produkturo finas per ta pagino.
+2175	La evaluo “{0}” ne esas nombro di steli de 0 til {1}. La PDF indikas nula evaluo.
+2176	La profilo omisas la kovrilo, do la remplasanta kovrilo-imajo ne imprimesas.
+2177	La libro havas propra kovrilo-pagino e la profilo preferas ol, do la remplasanta kovrilo-imajo ne imprimesas. Desaktivigez “Preferar kovrilo-imajo dil fonto” por imprimar la remplaso.
+2178	La profilo genitas titolo-pagino vice la kovrilo, do la remplasanta kovrilo-imajo ne imprimesas.
+2179	Nekonocata imprimo-ajusto: {0}
+2180	La imprimo-ajusto “{0}” ne aceptas la valoro {1}.
+2181	“{0}” en la listo di forigenda CSS-propraji ne esas proprajo-nomo; ol ignoresas.
+2182	Deskripto
+2183	ISBN
+2184	Linguo
+2185	Publikigo-dato
+2186	Editero
+2187	Serio
+2188	Personala paper-formato bezonas lateri de {0} mm til {1} mm.
+2189	La imprimo-diagnozo devas konservesar en arkivo diferanta de apertita libro o fonto.
+2190	La imprimuro havas nula pagini skribenda.
+2191	La skribita PDF ne povas rilektesar por kontrolar lua kontenajo.
+2192	La PDF devas konservesar en arkivo diferanta de apertita libro o fonto.
+2193	La arkivo ne esas imprimo-profilo di BookProof.
+2194	La arkivo dil imprimo-profilo esas plu granda kam {0} signi.
+2195	La imprimo-profilo devas konservesar en arkivo diferanta de apertita libro o fonto.
+2196	Imprimo-profilo bezonas nomo de maxime {0} signi.
+2197	La transformo-reguli dil imprimo-profilo ne esas valida.
+2198	La imprimo-raporto devas konservesar en arkivo diferanta de apertita libro o fonto.
+2199	Ne plu kam {0} imprimo-profili povas retenesar.
+2200	Arkivi di imprimo-profili kun la versiono {0} ne esas suportata.
+2201	Singla personala marjino devas esar inter 0 e {0} mikrometri.
+2202	Ca komputero havas nula imprimo-servo.
+2203	La imprimilo ne aceptis la imprimuro: {0}
+2204	Ol ne respondas.
+2205	La navigilo ne montris la imprimuro. Permisez a ca pagino apertar langeti, od uzez Exportacar PDF ed imprimez la arkivo.
+2206	{0} · {1} × {2} px ye {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, nula fixa skreno
+2208	{0} ({1})
+2209	Movar
+2210	Anke nomata {0}.
+2211	La lateri di vua propra formato povas esar longa de {0:0.###} til {1:0.###} {2}.
+2212	Nula paper-formato koincidas kun “{0}”. Lua dimensioni povas tipesar infre.
+2213	Serchar A5, JIS, ANSI, kuverto, dimensioni…
+2214	{0} · katalogo
+2215	Personala {0}
+2216	Arkitekturala (ARCH)
+2217	Libro-formati
+2218	Kanada (CAN/CGSB)
+2219	Karti
+2220	Chinia (GB/T 148)
+2221	Kuverti (serio C, DL)
+2222	ISO, serio A
+2223	ISO, serio B
+2224	Netranchita ISO-papero (RA, SRA)
+2225	Japonia (JIS, serio B)
+2226	Nord-Amerika
+2227	Fotografuri
+2228	Suedia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	komercala konvenciono
+2232	kuverto
+2233	historiala
+2234	netranchita
+2235	Personala dimensioni…
+2236	Plusa paper-formati…
+2237	Uzar formato
+2238	×
+2239	Personala alteso
+2240	Personala larjeso
+2241	Preferata papero
+2242	Paper-formato
+2243	Serchar papero segun nomo, normo o grandeso
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Komercala konvenciono, ne normo: imprimeri povas tranchar ol a kelke diferanta dimensioni.
+2247	Vua propra dimensioni.
+2248	{0}, retroprenita normo. {1} ankore specigas la formato.
+2249	{0}, valida normo.
+2250	{0}, retroprenita normo.
+2251	Kuverto, ne pagino di libro.
+2252	Netranchita papero, qua tranchesas a plu mikra formato pos la imprimo.
+2253	Adjuntita por la imprimuro
+2254	Preparita produkturo
+2255	Fonto
+2256	Komparar en la laboreyo
+2257	chanjita bloki: {0}
+2258	Selektar chanjo montras lua pagino. Enter o dufoya kliko apertas lua fonto en la EPUB.
+2259	Chanjo
+2260	Omisita del imprimuro
+2261	Nula bloko dil libro chanjesis por la imprimuro. Tipografio e pagino-ajusti montresas sur la pagini.
+2262	Nur en la imprimuro; la EPUB restas quale ol esas
+2263	p. {0}
+2264	La chanji listigesos kande la tota imprimuro esos preparita.
+2265	{0}. Fonto: {1} Preparita produkturo: {2}
+2266	[neruptebla spaci: {0}]
+2267	Strukturo
+2268	Stilo
+2269	Bloki dil libro chanjita por la imprimuro: {0}. La EPUB restas quale ol esas.
+2270	Texto
+2271	Preparo-chanji
+2272	2 pagini
+2273	Reala grandeso
+2274	Omna pagini
+2275	ASCII (kun perdo)
+2276	Ye la fonto
+2277	Komenco
+2278	Ye la bindo-bordo
+2279	Libro-titolo
+2280	Broshuro
+2281	Amba
+2282	Infre sur la pagino
+2283	Centro
+2284	Chapitro-titolo
+2285	cicero
+2286	cm
+2287	Kontinua
+2288	Nuna pagino
+2289	Personala
+2290	Deklarita / automatala
+2291	Detaloza
+2292	aparato-px
+2293	didot
+2294	Fino
+2295	Fino dil libro
+2296	Fino dil chapitro
+2297	Adaptar al folio
+2298	Koaktar XPath-reguli
+2299	Genitar de rubriki
+2300	Genitita titolo-pagino
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Justigita
+2305	Horizontala
+2306	Sinistra
+2307	Longa bordo
+2308	Manuala
+2309	mm
+2310	N-pagina krado
+2311	Nula
+2312	Normala
+2313	Neaktiva
+2314	Omisar
+2315	Pagino-rupto
+2316	Pagino-numero
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Rikomencar po chapitro
+2323	Simpla puntizado
+2324	Vertikala
+2325	Retenar
+2326	pt
+2327	Rekto
+2328	Dextra
+2329	Streko
+2330	Selekto
+2331	Sucedanta
+2332	Serbiana Cirila → Latina
+2333	Kurta bordo
+2334	Kayero 16
+2335	Kayero 32
+2336	Personala kayero
+2337	Tipografiala puntizado
+2338	Quale en la libro
+2339	Fonto / existanta
+2340	Supre
+2341	Detalega sequo
+2342	Uzar existanta
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Reala grandeso
+2350	Adjuntar transformo-regulo
+2351	Detaloza PDF-ajusti
+2352	Imprimo-alineo: centro
+2353	Imprimo-alineo: justigita
+2354	Imprimo-alineo: sinistra
+2355	Imprimo-alineo: dextra
+2356	Omna transformo-reguli
+2357	Bindo-bordo
+2358	Bordo-ecedo ed imprimilo-marjini
+2359	Dividar longa vorti
+2360	Kolumno-interspaco
+2361	Kolumni
+2362	Ante e pos
+2363	Komparar preparo-chanji
+2364	Imprimita kontenajo
+2365	Konverto-raporto
+2366	Kopii
+2367	Imprimo-kovrilo
+2368	Kovrilo-modo
+2369	Trancho-marki
+2370	Imprimo-CSS
+2371	Forigar streketi ye lineo-fini
+2372	Detektar chapitri
+2373	Detektar rubriki
+2374	Konverto-diagnozo
+2375	Imprimar
+2376	Dulatera
+2377	Exportacar PDF
+2378	Forigar falsa marjini
+2379	Filtrar stili
+2380	Unesma imajo ed alternativa texto
+2381	Imprimo-indento dil unesma lineo
+2382	Adaptar pagino
+2383	Imprimo-tiparo
+2384	Grandigar imprimo-tiparo
+2385	Tiparo-skalo, familii ed inkluzo
+2386	Mikrigar imprimo-tiparo
+2387	Grandeso dil imprimo-tiparo
+2388	Kuranta paginopedo
+2389	Imprimo-pednoti
+2390	Bindo-marjino
+2391	Kuranta titolo
+2392	Heuristika traktado
+2393	Aktivigar heuristika traktado
+2394	Vorto-divido
+2395	Impozo
+2396	Imprimita indexo
+2397	Enira signo-kodo
+2398	Inspektar preparo-chanji
+2399	Inspektilo dil imprimo-ajusti
+2400	Retenar kune

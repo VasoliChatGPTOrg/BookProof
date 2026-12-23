@@ -139,11 +139,11 @@
 4939	A Revisão mudou durante a importação de uma imagem. Seu livro e seus rascunhos atuais foram mantidos.
 4940	Estilos nomeados só podem alterar o EPUB da Revisão.
 4941	{0} precisa de um head XHTML para o link da folha de estilo.
-4942	Transformações cuja aparência calculada não podia ser preservada foram puladas.
+4942	Transformações cuja aparência calculada não podia ser preservada foram ignoradas.
 4943	Mesclar elementos span gerados, adjacentes e equivalentes
 4944	Remover um elemento span gerado redundante
 4945	Regras não usadas foram mantidas porque scripts ou XML ilegível podem fazer referência a classes geradas.
-4946	Pulada: a marcação do código-fonte, os seletores do autor, as regras condicionais ou o CSS incompatível impedem comprovar a aparência com segurança.
+4946	Ignorada: a marcação do código-fonte, os seletores do autor, as regras condicionais ou o CSS incompatível impedem comprovar a aparência com segurança.
 4947	Compartilhar uma base gerada com marcação visual de negrito ou itálico
 4948	Posicione o cursor no corpo do texto para inserir uma imagem ou selecione uma imagem existente para editar os atributos dela.
 4949	Citação em bloco

@@ -46,7 +46,7 @@
 2146	O arquivo declara {0}. A declaração é do mecanismo de impressão e foi verificada aqui somente quanto aos requisitos listados acima; nenhum validador independente, como o veraPDF, verificou este arquivo.
 2147	Figuras sem texto alternativo no arquivo com tags: {0}. As imagens do livro precisam de um texto alternativo que as descreva.
 2148	A fonte {0} não está incorporada ao arquivo; um visualizador ou uma impressora a substitui por uma fonte própria.
-2149	Fontes no arquivo: {0}, incorporadas: {1}, como subconjuntos: {2}: {3}.
+2149	Fontes no arquivo: {0} (incorporadas: {1}; como subconjuntos: {2}): {3}.
 2150	Títulos que pulam um nível no arquivo com tags: {0}.
 2151	Uma imagem na página {0} é impressa a {1} ppi ({2} × {3} px em {4} × {5} mm), abaixo dos {6} ppi que o perfil indica: a imagem do livro tem poucos pixels.
 2152	Imagens posicionadas no arquivo: {0}; a menor resolução é de {1} ppi; imagens desenhadas em tamanho menor que o de seus pixels são reamostradas para {2}.
@@ -96,7 +96,7 @@
 2196	Um perfil de impressão precisa de um nome. Número máximo de caracteres: {0}.
 2197	As regras de transformação do perfil de impressão não são válidas.
 2198	O relatório de impressão deve ser salvo em um arquivo diferente dos livros e origens abertos.
-2199	Número máximo de perfis de impressão que podem ser mantidos: {0}.
+2199	Número máximo de perfis de impressão que podem ser guardados: {0}.
 2200	Não há suporte a arquivos de perfil de impressão da versão {0}.
 2201	Cada margem personalizada deve estar entre 0 e {0} micrômetros.
 2202	Este computador não tem serviço de impressão.
@@ -143,7 +143,7 @@
 2243	Localizar papel por nome, norma ou tamanho
 2244	{0:0.###} × {1:0.###} {2}
 2245	{0}, {1}
-2246	Uma convenção do setor, não uma norma: as gráficas podem cortar com dimensões um pouco diferentes.
+2246	Uma convenção do setor, não uma norma: as gráficas podem cortar o papel em dimensões um pouco diferentes.
 2247	Suas próprias dimensões.
 2248	{0}, uma norma cancelada. {1} ainda especifica o tamanho.
 2249	{0}, uma norma vigente.
@@ -180,7 +180,7 @@
 2280	Livreto
 2281	Ambos
 2282	Pé da página
-2283	Centralizar
+2283	Centro
 2284	Título do capítulo
 2285	cícero
 2286	cm
@@ -249,8 +249,8 @@
 2349	Tamanho real
 2350	Adicionar regra de transformação
 2351	Configurações avançadas do PDF
-2352	Alinhamento da impressão: centralizar
-2353	Alinhamento da impressão: justificar
+2352	Alinhamento da impressão: centralizado
+2353	Alinhamento da impressão: justificado
 2354	Alinhamento da impressão: esquerda
 2355	Alinhamento da impressão: direita
 2356	Todas as regras de transformação

@@ -25,7 +25,7 @@
 625	Columnæ recessus · Tab / Shift+Tab schema mutant
 626	Justifica
 627	Æquali latitudine
-628	Examen neutrum
+628	Examen neutrale
 629	Tabula linearum hujus subsidii, si vis. Preme vel adhibe claves sagittarum, ut per lineas fontis eas sine mutatione textus.
 630	Altitudo chartæ
 631	Latitudo chartæ
@@ -142,7 +142,7 @@
 742	Conspectus activus. 
 743	 (activus)
 744	Ostende subsidium præsens ut codicem fontis.
-745	Prævide librum cum typographia et coloribus admissis. Aperi Codicem vel Divisionem, ut totum XHTML et CSS videas. Scripta libri in Forma non exsequuntur.
+745	Prævide librum cum typographia et coloribus admissis. Aperi Codicem vel Divisionem, ut totum XHTML et CSS videas. Scripta libri in Forma inertia manent.
 746	 Prius selige subsidium HTML.
 747	Ostende Codicem et Formam conjunctos pro HTML præsenti.
 748	Conspectus: {0}{1}
@@ -224,7 +224,7 @@
 824	Signum paginæ
 825	Agglutina ut textum simplicem
 826	Agglutina aliter…
-827	Penicillus formæ
+827	Penicillus
 828	Minue recessum
 829	Auge recessum
 830	Ante…
@@ -239,7 +239,7 @@
 839	Definitiones
 840	Conjunge similes
 841	Substitue
-842	Amove inutiles
+842	Amove non adhibitos
 843	Usus stilorum
 844	Optimizatio
 845	Bibliotheca

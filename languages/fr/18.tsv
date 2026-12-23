@@ -139,7 +139,7 @@
 5239	NOTE DE L’ORIGINAL\n{0}\n\nNOTE DE LA RÉVISION\n{1}
 5240	Métadonnées du paquet
 5241	{0} · vérifiez la position du repère
-5242	{0} – repères : {1}. Distingués par le document et l’ID.
+5242	{0} — repères : {1}. Distingués par le document et l’ID.
 5243	Appel de note rompu
 5244	Lien interne rompu
 5245	Contenu masqué par CSS
@@ -165,7 +165,7 @@
 5265	Texte de note modifié
 5266	Contenu CSS généré
 5267	Contenu masqué
-5268	Importer
+5268	Import
 5269	Style en ligne
 5270	Lien de retour de note manquant
 5271	Feuille de style manquante
@@ -231,7 +231,7 @@
 5331	Mettez à jour Zotero ou BookProof, puis vérifiez de nouveau.
 5332	Un autre programme a répondu là où Zotero est à l’écoute.
 5333	Fermez le programme qui utilise le port 23119 ou redémarrez Zotero, puis vérifiez de nouveau.
-5334	BookProof lit seulement Zotero sur cet ordinateur et ne modifie jamais votre bibliothèque. La déconnexion conserve toutes les notices et citations déjà présentes dans un projet.
+5334	BookProof ne fait que lire les données de Zotero sur cet ordinateur et ne modifie jamais votre bibliothèque. La déconnexion conserve toutes les notices et citations déjà présentes dans un projet.
 5335	Zotero est connecté.
 5336	Zotero est déconnecté ; les citations enregistrées sont inchangées.
 5337	Zotero Desktop ne peut être connecté que dans l’application de bureau.
@@ -259,7 +259,7 @@
 5359	Créez sur zotero.org/settings/keys une clé autorisée à lire votre bibliothèque et les groupes que vous citez, puis collez-la ici. L’accès en écriture n’est pas nécessaire.
 5360	Clé API Zotero
 5361	Une clé API Zotero ne se compose que de lettres et de chiffres.
-5362	Demande à Zotero de ce que cette clé peut lire…
+5362	Vérification auprès de Zotero de ce que cette clé peut lire…
 5363	L’API web de Zotero est connectée sous le nom {0}.
 5364	Zotero a refusé cette clé : elle est erronée, révoquée ou ne peut lire aucune bibliothèque. Elle ne sera plus envoyée ; connectez-vous avec une clé valide.
 5365	Zotero a demandé à BookProof d’attendre avant une nouvelle demande. Les notices lues auparavant restent disponibles ; actualisez dans quelques minutes.
@@ -270,7 +270,7 @@
 5370	Cet appareil n’offre à BookProof aucun stockage sécurisé des identifiants ; la clé ne sera donc pas mémorisée : elle n’est gardée que jusqu’à la fermeture de BookProof et n’est jamais écrite sur le disque.
 5371	Une clé mémorisée est conservée dans le stockage sécurisé des identifiants de ce système (Credential Manager, Keychain ou Secret Service) jusqu’à la déconnexion, et n’est envoyée à Zotero que lorsque vous actualisez. Sinon, la clé n’est gardée que jusqu’à la fermeture de BookProof.
 5372	Aucun Secret Service (comme GNOME Keyring ou KWallet) ne répond par secret-tool dans cette session ; la clé ne sera donc pas mémorisée : elle n’est gardée que jusqu’à la fermeture de BookProof et n’est jamais écrite sur le disque.
-5373	BookProof lit seulement vos bibliothèques Zotero. Il n’envoie jamais le texte du livre et ne modifie jamais votre bibliothèque. La déconnexion supprime la clé et conserve toutes les notices et citations déjà présentes dans un projet.
+5373	BookProof ne fait que lire vos bibliothèques Zotero. Il n’envoie jamais le texte du livre et ne modifie jamais votre bibliothèque. La déconnexion supprime la clé et conserve toutes les notices et citations déjà présentes dans un projet.
 5374	Une clé de l’API web de Zotero est mémorisée sur cet appareil. Actualisez pour vous connecter avec elle.
 5375	La clé est mémorisée sur cet appareil jusqu’à la déconnexion.
 5376	Le stockage d’identifiants du système a refusé de conserver la clé ; elle ne sera donc pas mémorisée et ne servira que jusqu’à la fermeture de BookProof.
@@ -285,7 +285,7 @@
 5385	Notices du projet
 5386	Mettre à jour
 5387	Mettre à jour ({0})
-5388	modifié dans Zotero : {0}
+5388	modifications dans Zotero : {0}
 5389	inchangée
 5390	absente désormais de sa bibliothèque Zotero ; la notice enregistrée reste
 5391	non lue, car sa bibliothèque était illisible ; la notice enregistrée reste

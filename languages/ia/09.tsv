@@ -1,0 +1,300 @@
+2401	Mantener con le sequente
+2402	Altor de linea del impression
+2403	Guidas de margine
+2404	Margines
+2405	Marcar ligamines PDF
+2406	Metadatos substitutive
+2407	Pagina de metadatos
+2408	Pagina imprimite sequente
+2409	Normalisar le texto del libro
+2410	Orientation
+2411	Regulas de salto de pagina
+2412	Numeration de paginas
+2413	Displaciamentos de pagina
+2414	Intervallo de paginas
+2415	Configuration avantiate del pagina
+2416	Dimension del papiro
+2417	Parametros de paragrapho del impression
+2418	Formato PDF
+2419	Optiones PDF
+2420	Controlo preliminar
+2421	Pagina imprimite precedente
+2422	Calibration del imprimitor
+2423	Profilo de impression
+2424	Duplicar profilo de impression
+2425	Exportar profilo de impression
+2426	Nove profilo de impression
+2427	Salvar profilo de impression
+2428	Normalisation del punctuation
+2429	Reinitialisar optiones de conversion
+2430	Modellos de capite e pede
+2431	Saltos de capitulo e section
+2432	Orientation del folio
+2433	Parametros del folio
+2434	Dimension del folio
+2435	Conservar stilos del fonte
+2436	Spatio post in le impression
+2437	Spatio ante in le impression
+2438	Detection del contento
+2439	Placiamento del contento
+2440	Transliteration
+2441	Reunir lineas
+2442	Paginas opposite
+2443	Paginas logic
+2444	Plure paginas
+2445	Previsualisation del folio
+2446	Un sol pagina
+2447	Controlo de lineas vidua e orphano
+2448	Post: Revision
+2449	Ante: {0}
+2450	Paginas differente: {0} de {1}
+2451	Non in iste impression
+2452	nulle pagina differe
+2453	le paginas monstrate differe
+2454	le paginas monstrate es equal
+2455	{0}, differente
+2456	Copertura incorporate · {0}
+2457	Previsualisation del copertura substitutive
+2458	{0} × {1} px, {2}
+2459	Adder regula
+2460	Bordo
+2461	Comparar cambiamentos
+2462	Contento
+2463	Copertura
+2464	CSS
+2465	Remover divisiones
+2466	Capitulos
+2467	Titulos
+2468	Indentar
+2469	Typo
+2470	Optiones de typo
+2471	Dimension
+2472	Pede de pagina
+2473	Capite de pagina
+2474	Heuristicas
+2475	Activar
+2476	HTML
+2477	Division de parolas
+2478	Inspector
+2479	Con sequente
+2480	Altor de linea
+2481	Metadatos
+2482	Saltos
+2483	Displaciamentos
+2484	Dimension
+2485	Punctuation
+2486	Modellos
+2487	Sectiones
+2488	Orientation
+2489	Stilos del fonte
+2490	Texto
+2491	Detection
+2492	Placiamento
+2493	Transliterar
+2494	Reunir
+2495	Libro · compacte
+2496	Libro · generose
+2497	Sin margines
+2498	Basso
+2499	Nonas classic
+2500	Personalisate
+2501	Margines personalisate…
+2502	Le margines personalisate ha un largor maxime de {0:0.###} {1}. Elige un altere predefinition pro modificar su bordos.
+2503	Alto {0:0.###} · dextre {1:0.###} · basso {2:0.###} · sinistre {3:0.###} {4}
+2504	{0:0.###} {1} a cata latere
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Alto {0}/{4} · exterior {1}/{4} · basso {2}/{4} · interior {3}/{4} del pagina
+2507	Alto {0:0.###} · exterior {1:0.###} · basso {2:0.###} · interior {3:0.###} {4}
+2508	Interior
+2509	Sinistre
+2510	{0} · {1}
+2511	{0} mm
+2512	In speculo sur paginas opposite
+2513	Libro in speculo
+2514	Moderate
+2515	Stricte
+2516	Normal
+2517	Alto / dextre o exterior / basso / sinistre o interior. Conventiones nominate, non normas de papiro: le prime sex es illos del galeria de margines de Word.
+2518	Office 2003
+2519	Exterior
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} del pagina
+2521	Margines predefinite
+2522	Dextre
+2523	These · ligate
+2524	Alto
+2525	Large
+2526	In speculo
+2527	Exportate a {1}: paginas {0}.
+2528	Exportate a {1}: folios {0}.
+2529	Le PDF non ha essite scribite: {0}
+2530	Bloca le output: {0}
+2531	Blocos del libro cambiate pro le impression: {0} (texto {1}, structura {2}, stilo {3}).
+2532	Nihil impedi iste impression.
+2533	Constatationes del controlo preliminar
+2534	Lo que le impression de iste revision contine con le profilo actual, e lo que non poteva esser imprimite como le libro e le profilo lo indica. Nihil es cambiate.
+2535	Includer le texto del libro in le diagnostico
+2536	Nota: {0}
+2537	Exportar PDF scribe le paginas del libro.
+2538	Exportar PDF scribe le lateres de folio imponite.
+2539	Paginas scribite: {0} ({1} de {2}).
+2540	Salvar diagnostico…
+2541	Salvar reporto…
+2542	Folios scribite: {0} ({1} de {2}).
+2543	Profilo {0}. Paginas: {1}; folios: {2} (lateres de folio: {3}).
+2544	Controlo preliminar del impression
+2545	Advertimento: {0}
+2546	Le dimension real suppone que le schermo reporta correctemente su densitate.
+2547	verso
+2548	Le disposition ha constatationes: {0}.
+2549	Folios plicate require ambe lateres, ma le profilo imprime un sol latere.
+2550	recto
+2551	Le impression non ha paginas.
+2552	Le margines del imprimitor lassa nulle area imprimibile super le folio.
+2553	Le margines e displaciamentos del imprimitor e le marcas de talia lassa nulle spatio pro le paginas super iste folio. Elige un folio plus grande o margines plus parve.
+2554	Le margines lassa nulle area pro le texto.
+2555	Le displaciamentos del imprimitor move le paginas e lor bordo perdite in le margine del imprimitor: con le displaciamentos le paginas require {0} × {1} mm, ma le area imprimibile es {2} × {3} mm. Reduce le displaciamentos o le margines del imprimitor, o adapta le paginas al folio; al dimension real nihil es scalate.
+2556	Pagina {0} de {1}
+2557	Un pagina con su bordo perdite excede le area imprimibile del folio.
+2558	Le folio non pote portar iste paginas a lor proprie dimension: le paginas de un latere require {0} × {1} mm con lor bordo perdite, ma le area imprimibile del folio es {2} × {3} mm. Elige un folio plus grande, minus paginas per latere, margines del imprimitor plus parve o minus bordo perdite, o adapta le paginas al folio; al dimension real nihil es scalate.
+2559	Preparation del previsualisation del impression…
+2560	{0} %
+2561	Le lateres de folio non pote esser monstrate: le paginas de un latere require {0} × {1} mm con lor bordo perdite, ma le folio imprime {2} × {3} mm.
+2562	Folio {0} de {1}, {2}
+2563	Un quaterno con iste numero de paginas non pote esser facite de folios plicate integre de quatro paginas: {0}. Elige un multiplo de quatro.
+2564	Le texto entra in le bordo que le imprimitor non pote imprimer, si le paginas es imprimite super papiro de lor proprie dimension. Elige margines plus large o un folio plus grande.
+2565	Le displaciamento impar/par move le area de texto ultra le bordo del pagina.
+2566	Paginas del impression
+2567	Previsualisation partial · Preparation del libro complete…
+2568	{0}, non in le output
+2569	actualisation…
+2570	output: paginas {0}
+2571	output: folios {0}
+2572	output: iste pagina
+2573	output: iste folio
+2574	Profilo del libro
+2575	Importar metadatos ab un file OPF…
+2576	Metadatos de impression importate ab {0}: {1}.
+2577	Le impression non pote usar le valor de: {0}.
+2578	Alineamento
+2579	Completar alt mancante ab le metadatos del imagine
+2580	Displaciamento horizontal del verso
+2581	Calibration del imprimitor pro le verso: imprime un folio de test, mesura quanto le verso se distantia del recto e scribe le distantia opposite. Valores positive move a dextra e a basso, como le verso es imprimite.
+2582	Displaciamento vertical del verso
+2583	Bordo de ligatura
+2584	Inserer un linea blanc inter paragraphos
+2585	Altor del linea blanc
+2586	Remover paragraphos vacue redundante
+2587	Bordo perdite
+2588	Inserer saltos ante (XPath)
+2589	Percurrer…
+2590	Eliger un file pro {0}
+2591	Separator de capitulos
+2592	Deteger capitulos (XPath)
+2593	Spatio inter columnas
+2594	Columnas
+2595	In le impression: un linea blanc de {0} em inter paragraphos
+2596	In le impression: le proprie altor de linea del libro, {0} × le dimension del typo
+2597	In le impression: distantia exacte inter lineas de {0} pt
+2598	In le impression: altor de linea {0} × le dimension del typo, elevate al minimo
+2599	In le impression: nulle spatio inter paragraphos
+2600	In le impression: altor de linea {0} × le dimension del typo
+2601	Declarationes abbreviate del libro que conserva lor color, perque le impression non los divide: {0}
+2602	Altores de linea del libro non comparate con le minimo, perque illos non es relative al dimension del typo: {0}
+2603	Altores de linea del proprie regulas e stilos del libro elevate al minimo: {0}; le libro los conserva
+2604	In le impression: le spatio ante e post cata paragrapho
+2605	Attributos style del libro que le impression omitte: {0}; le libro los conserva
+2606	Non usate in le impression durante que {0} es active
+2607	Copias
+2608	Conservar le proportiones del copertura
+2609	Adapta le imagine substitutive al area de texto con su proportiones; si inactive, le imagine plena le area. Le pagina de copertura proprie del libro es imprimite con le stilo del libro.
+2610	Imagine de copertura substitutive
+2611	Un file PNG, JPEG, GIF o WebP in iste computator, usate solmente in le impression: le profilo conserva su percurso, e le imagine es copiate ni in le projecto ni in le EPUB. Copertura del libro in le spatio de labor Publication cambia le proprie copertura del libro.
+2612	Copertura
+2613	Displaciamento per folio
+2614	Marcas de talia e plica
+2615	Marcar ligamines in le previsualisation
+2616	Conservar etapes intermedie del conversion
+2617	PDF non comprimite
+2618	Reparar tractos de union OCR al fin de linea
+2619	Uni parolas dividite per un tracto de union al fin de un linea.
+2620	Deteger titulos sin formatation
+2621	Usar margines @page del documento
+2622	Le proprie margines @page del libro ha prioritate; le margines del profilo es le reserva.
+2623	Recto verso
+2624	Incorporar omne typos referite
+2625	Incorporar le familia de typos specificate
+2626	Le incorporation depende del licentia del typo.
+2627	Codification de characteres del fonte
+2628	Usate quando un fonte es importate; le texto de un EPUB aperte nunquam es decodificate de novo.
+2629	Reimplaciar indentationes de entitates con CSS
+2630	Altor de linea exacte (0 = automatic)
+2631	Expander formas abbreviate CSS in le output intermedie
+2632	CSS supplementari (solmente impression)
+2633	Se applica solmente al output imprimite; le folios de stilo del libro non es cambiate.
+2634	Remover false margines repetite
+2635	Familia generic predefinite
+2636	Filtrar colores
+2637	Filtrar elementos flottante
+2638	Filtrar declarationes de typo
+2639	Filtrar margines
+2640	Filtrar spatio interior
+2641	Typo del texto principal
+2642	Ligaturas del typo
+2643	Pede de pagina predefinite
+2644	Distantia del pede
+2645	Modello de pede de pagina
+2646	Numeration del notas al pede
+2647	Notas al pede
+2648	Titulo del notas
+2649	Displaciamento horizontal del recto
+2650	Calibration del imprimitor: move le recto de cata folio como illo es imprimite, pro compensar le loco ubi le imprimitor lo pone. Valores positive move a dextra e a basso.
+2651	Displaciamento vertical del recto
+2652	Paginas preliminar in numeros roman
+2653	Paginas in largor
+2654	Usate per le grillia de N paginas: quante paginas sta un juxta le altere super cata latere de un folio.
+2655	Paginas in altor
+2656	Usate per le grillia de N paginas: quante filas de paginas sta super cata latere de un folio.
+2657	Margine de ligatura
+2658	Position del margine de ligatura
+2659	In alto adde le margine de ligatura al margine superior de cata pagina, pro un libro o bloco ligate al bordo superior.
+2660	Margine non imprimibile del imprimitor
+2661	Capite de pagina predefinite
+2662	Distantia del capite
+2663	Modello de capite de pagina
+2664	Activar tractamento heuristic
+2665	Division de parolas secundo le lingua
+2666	Imposition
+2667	Indentation del prime linea
+2668	Titulo del indice
+2669	Le titulo de un indice imprimite que non ha su proprie section de indice in le libro e sta post le ultime documento. Un indice in le section del libro conserva le titulo de ille section. Si non definite, le titulo es le parola pro indice in le lingua del output. Vacue imprime nulle titulo.
+2670	{0} ab le CSS del libro
+2671	predefinite: {0}
+2672	{0} ab le apparato de output
+2673	Profilo del apparato de entrata
+2674	Como le unitates relative al apparato in le fonte es interpretate.
+2675	Recognoscer patronos de italic
+2676	Conservar ligaturas Unicode
+2677	Mantener titulos con le paragrapho sequente
+2678	Mantener paragraphos integre
+2679	Interlinea
+2680	Linearisar tabellas de disposition
+2681	Tabellas de datos nunquam es applattate sin un decision explicite.
+2682	Divider parolas longe
+2683	Margine predefinite
+2684	Le predefinitiones es conventiones, non normas de papiro. Modificar un bordo rende le margines personalisate. Le margine de ligatura es addite al bordo interior, o al superior ubi su position lo dice.
+2685	Autor substitutive
+2686	Si vacue, usa le metadatos del libro.
+2687	Clave de ordination del autor substitutive
+2688	Si vacue, usa le metadatos del libro.
+2689	Description substitutive
+2690	Si vacue, usa le metadatos del libro.
+2691	ISBN substitutive
+2692	Si vacue, usa le metadatos del libro.
+2693	Lingua substitutive
+2694	Si vacue, usa le metadatos del libro. Indica le lingua del PDF e del pagina de titulo generate; le texto del libro es disponite e dividite in su proprie lingua.
+2695	Inserer pagina de metadatos
+2696	Productor substitutive
+2697	Si vacue, usa le metadatos del libro.
+2698	Data de publication substitutive
+2699	Si vacue, usa le metadatos del libro. Un data como 2026-05-01, 2026-05 o 2026, que le PDF indica como su data de creation.
+2700	Casa editorial substitutive

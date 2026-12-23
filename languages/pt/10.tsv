@@ -1,16 +1,16 @@
-2701	Vazio, usa os metadados do livro.
+2701	Se vazio, usa os metadados do livro.
 2702	Substituição da classificação
-2703	Vazio, usa a classificação do Calibre do livro. Estrelas de 0 a 5, como 4.5.
+2703	Se vazio, usa a classificação do Calibre do livro. Estrelas de 0 a 5, como 4.5.
 2704	Substituição da série
-2705	Vazio, usa os metadados do livro.
+2705	Se vazio, usa os metadados do livro.
 2706	Substituição do número na série
-2707	Vazio, usa os metadados do livro.
+2707	Se vazio, usa os metadados do livro.
 2708	Substituição das tags
-2709	Vazio, usa os metadados do livro.
+2709	Se vazio, usa os metadados do livro.
 2710	Substituição do título
-2711	Vazio, usa os metadados do livro.
+2711	Se vazio, usa os metadados do livro.
 2712	Substituição da ordenação do título
-2713	Vazio, usa os metadados do livro.
+2713	Se vazio, usa os metadados do livro.
 2714	Altura mínima da linha
 2715	Família monoespaçada
 2716	Tamanho da monoespaçada
@@ -62,7 +62,7 @@
 2762	Escala de tamanhos de fonte
 2763	Tamanhos aos quais correspondem os níveis lógicos de fonte.
 2764	Páginas iniciais sem número
-2765	Preservar estilos embutidos de origem
+2765	Preservar estilos inline de origem
 2766	regra @page
 2767	regra para p
 2768	regra para html ou body
@@ -70,7 +70,7 @@
 2770	Antes do parágrafo
 2771	Local inicial de leitura (XPath)
 2772	Alterado de {0}
-2773	Exclui {0}, que também está ativado: a impressão não aplica nenhum dos dois
+2773	Incompatível com {0}, que também está ativado: a impressão não aplica nenhum dos dois
 2774	Explicitamente vazio ou zero no perfil; substitui {0}
 2775	Do CSS do livro ({1}): {0}
 2776	Do dispositivo de saída: {0}
@@ -86,17 +86,17 @@
 2786	Do CSS do livro: {0}, porque “{1}” está ativado. O valor {2} do perfil não se aplica.
 2787	Do dispositivo de saída: {0}, porque “{1}” está ativado. O valor {2} do perfil não se aplica.
 2788	{0}: {1}. Armazenado no perfil de impressão; a impressão da Revisão o usa.
-2789	Criar subconjuntos das fontes incorporadas
+2789	Subconjuntos de fontes incorporadas
 2790	Incluir capítulos detectados
 2791	Permitir rótulos repetidos com destinos distintos
-2792	Excluir títulos (regex)
+2792	Deixar títulos de fora (regex)
 2793	XPath do nível 1
 2794	XPath do nível 2
 2795	XPath do nível 3
 2796	Máximo de links alternativos do sumário
 2797	Origem do sumário
 2798	Sumário para impressão
-2799	Limite de links alternativos
+2799	Limiar de links alternativos
 2800	Título do sumário
 2801	Transliteração
 2802	Unidades de exibição
@@ -123,14 +123,14 @@
 2823	Normalização do texto
 2824	Regras de transformação
 2825	Alterar {0}
-2826	{0} ({1}): o valor {2} não é aceito; por isso, o campo herda
+2826	{0} ({1}): o valor {2} não é aceito; por isso, o campo usa o valor herdado
 2827	{0}: configuração sem suporte, mantida inalterada
 2828	Estes campos não têm efeito aqui e são gravados sem alteração na exportação. Selecione um valor recusado para mostrar o campo; Enter leva até ele.
 2829	Ocorrências do perfil ({0})
 2830	Grupo de configurações de impressão
-2831	Manter esta categoria quando outra faixa de impressão for aberta
+2831	Manter esta categoria quando outra faixa de opções de impressão for aberta
 2832	Somente configurações alteradas
-2833	Nenhum livro está aberto; por isso, as configurações herdam apenas do dispositivo e dos padrões.
+2833	Nenhum livro está aberto; por isso, as configurações herdam valores apenas do dispositivo e dos padrões.
 2834	Nenhuma configuração de impressão corresponde.
 2835	As páginas do livro seguem da direita para a esquerda; por isso, ele é encadernado na borda direita, a menos que o perfil defina a borda.
 2836	Refazer alteração da configuração de impressão
@@ -152,13 +152,13 @@
 2852	Preparação
 2853	Saída da impressão
 2854	Tipografia
-2855	A normalização do texto, as heurísticas e a detecção de estrutura voltam a herdar.
-2856	O projeto usa o perfil de impressão mantido “{0}”.
+2855	A normalização do texto, as heurísticas e a detecção de estrutura voltam a usar valores herdados.
+2856	O projeto usa o perfil de impressão guardado “{0}”.
 2857	Não foi possível armazenar o perfil de impressão.
 2858	O perfil de impressão “{0}” é uma cópia do anterior.
-2859	O perfil de impressão “{0}” é mantido com suas predefinições.
+2859	O perfil de impressão “{0}” foi guardado com suas predefinições.
 2860	Perfil de impressão
-2861	Novo perfil de impressão “{0}”: todas as configurações herdam.
+2861	Novo perfil de impressão “{0}”: todas as configurações usam valores herdados.
 2862	{0} não foi alterado: {1}
 2863	{0} está no inspetor de configurações de impressão.
 2864	Usar perfil “{0}”
@@ -239,9 +239,9 @@
 2939	A referência de nota “{0}” em {1} não corresponde a nenhuma nota do livro impresso; o link não leva a lugar nenhum.
 2940	A referência de nota “{0}” em {1} leva a um ID repetido em elementos do documento (total: {2}); a impressão a vincula ao primeiro deles.
 2941	O idioma de saída do perfil não é uma tag de idioma como “sr-Latn”. O idioma do livro é usado.
-2942	O perfil ativa tanto “nenhum espaçamento entre parágrafos” quanto “linha em branco entre parágrafos”. Uma opção exclui a outra; por isso, nenhuma se aplica.
+2942	O perfil ativa tanto “nenhum espaçamento entre parágrafos” quanto “linha em branco entre parágrafos”. As duas opções são incompatíveis; por isso, nenhuma se aplica.
 2943	A impressão não aplica a configuração “{0}” como o perfil a define: esta versão não oferece suporte a isso.
-2944	As regras CSS do perfil de impressão exigem que os estilos embutidos sejam mantidos.
+2944	As regras CSS do perfil de impressão exigem que os estilos inline sejam mantidos.
 2945	As heurísticas não conseguiram ler {0}; o documento é impresso como está.
 2946	Os recuos digitados permanecem como estão na impressão, porque não foi possível definir o recuo CSS: {0}
 2947	Propostas heurísticas sem força suficiente para serem aplicadas à impressão automaticamente: {0}. Confira-as com Processamento heurístico.

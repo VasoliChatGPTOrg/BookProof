@@ -144,20 +144,20 @@
 3144	Este caso foi ignorado nesta sessão.
 3145	Ignorar as ocorrências correspondentes a “{0}” em {1}, no escopo {2}?
 3146	A regra para ignorar foi salva neste projeto.
-3147	Verificação em tempo real do código-fonte alterado
-3148	Excluir este intervalo das verificações
-3149	Este intervalo está excluído da revisão de texto neste projeto.
+3147	Verificação contínua do código-fonte alterado
+3148	Deixar este intervalo fora das verificações
+3149	Este intervalo foi deixado de fora da revisão de texto neste projeto.
 3150	Este intervalo volta a seguir a revisão de texto herdada.
 3151	Restaurar revisão de texto herdada
-3152	Excluir seleção da revisão de texto
-3153	A verificação em tempo real está em pausa porque o rascunho é inválido.
+3152	Deixar seleção fora da revisão de texto
+3153	A verificação contínua está em pausa porque o rascunho é inválido.
 3154	Aguardando texto válido da Revisão para verificar.
 3155	Esta ocorrência já foi aceita ou ignorada.
 3156	O Original e o PDF são somente leitura. Vá para a ocorrência na Revisão para corrigi-la ou ignorá-la.
 3157	Ignorar todas
 3158	Ignorar uma vez
 3159	Selecione primeiro uma ocorrência da revisão de texto.
-3160	Verificação em tempo real
+3160	Verificação contínua
 3161	Ocorrência anterior
 3162	Próxima ocorrência
 3163	Verificações de tipografia
@@ -292,7 +292,7 @@
 3292	Desenhar com caneta
 3293	Desenhar com lápis
 3294	Próxima página da edição
-3295	Página da edição anterior
+3295	Página anterior da edição
 3296	Início do livro
 3297	Fim do livro
 3298	Próximo capítulo

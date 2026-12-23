@@ -2,7 +2,7 @@
 4202	Le profil de validation actif n’autorise pas les éléments ou attributs de tableau demandés par cette commande.
 4203	Le profil de validation actif n’autorise pas cet élément de légende.
 4204	Cette figure ou ce tableau a plusieurs légendes. Corrigez son XHTML avant de modifier la légende.
-4205	Choisissez une ressource image de ce livre chargé.
+4205	Choisissez une ressource image du livre chargé.
 4206	Le presse-papiers ne contient ni tableau ni texte séparé par des tabulations.
 4207	Le tableau copié a des cellules fusionnées ; copiez un tableau sans fusion de lignes ni de colonnes.
 4208	Modifier les métadonnées du repère de page
@@ -71,7 +71,7 @@
 4271	Diminuer le retrait des éléments
 4272	Note de fin
 4273	Séparation thématique
-4274	Incrémenter la page imprimée
+4274	Auto-incrémenter la page imprimée
 4275	Repère depuis la page PDF
 4276	Zoom de la source active
 4277	Le contenu du livre est traité localement
@@ -134,7 +134,7 @@
 4334	Transaction appliquée à la Révision
 4335	disponible
 4336	indisponible
-4337	Transactions de la Révision – à annuler : {0}, à rétablir : {1} · {2:0.0} Mio conservés · anciens points supprimés : {3}.
+4337	Transactions de la Révision — à annuler : {0}, à rétablir : {1} · mémoire conservée : {2:0.0} Mio · anciens points supprimés : {3}.
 4338	brouillon sans erreur de syntaxe
 4339	Nom de la disposition
 4340	La disposition conserve les panneaux, les tailles et les vues des sources. Elle est enregistrée avec vos préférences et utilisable dans tous les projets.
@@ -230,7 +230,7 @@
 4430	⇧
 4431	Maj+
 4432	Zoom {0} · {1}
-4433	Sélectionnez un livre ou un PDF pour le zoom.
+4433	Sélectionnez un livre ou un PDF pour régler le zoom.
 4434	Ouverture annulée, car la session a changé ou l’écriture d’un fichier a commencé.
 4435	Le projet a changé pendant la confirmation du remplacement du PDF. Ouvrez-le de nouveau.
 4436	La Révision doit être un EPUB. La session actuelle n’a pas été modifiée.
@@ -262,7 +262,7 @@
 4462	Fichiers récents
 4463	Projets récents
 4464	{0} le panneau {1}
-4465	 Historique appliqué conservé – instantanés : {0}, {1} Mio ; anciens instantanés supprimés : {2}. Au moins un instantané est conservé, même s’il dépasse la limite de taille.
+4465	 Historique appliqué conservé — instantanés : {0}, {1} Mio ; anciens instantanés supprimés : {2}. Au moins un instantané est conservé, même s’il dépasse la limite de taille.
 4466	rétablir la dernière transaction appliquée au livre.
 4467	Rétablir la modification du brouillon
 4468	rétablir la modification du brouillon de la ressource active · un seul historique partagé par Code et Visuel.
@@ -276,7 +276,7 @@
 4476	Enregistrez une copie de compatibilité sous un autre nom de fichier. Les paramètres du projet d’origine sont protégés contre l’écrasement.
 4477	Appliquer les brouillons valides, valider et exporter une copie EPUB examinée distincte. Le projet n’est pas enregistré.
 4478	Exportation…
-4479	Échec de la dernière tentative : {0} Réessayez quand vous êtes prêt.
+4479	Échec de la dernière tentative : {0} Réessayez quand vous le souhaitez.
 4480	Brouillons en attente dans le projet : {0}, dont {1} avec erreurs de syntaxe. Ouvrez Brouillons en attente pour les inspecter ou les parcourir. Appliquer confirme les modifications des sources ; Enregistrer écrit le projet.
 4481	Projet : {0}
 4482	Enregistrer le projet portable en appliquant les brouillons valides. L’exportation est une action distincte.

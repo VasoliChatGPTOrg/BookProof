@@ -3,13 +3,13 @@
 2703	Vide, hérite de la note Calibre du livre. Étoiles de 0 à 5, par exemple 4.5.
 2704	Série de remplacement
 2705	Vide, hérite des métadonnées du livre.
-2706	Numéro de série de remplacement
+2706	Rang de remplacement dans la série
 2707	Vide, hérite des métadonnées du livre.
 2708	Étiquettes de remplacement
 2709	Vide, hérite des métadonnées du livre.
 2710	Titre de remplacement
 2711	Vide, hérite des métadonnées du livre.
-2712	Tri du titre de remplacement
+2712	Tri de remplacement pour le titre
 2713	Vide, hérite des métadonnées du livre.
 2714	Hauteur de ligne minimale
 2715	Famille à chasse fixe
@@ -25,7 +25,7 @@
 2725	Autres propriétés CSS à supprimer
 2726	Profil de l’appareil de sortie
 2727	Plan de numérotation avancé
-2728	Une instruction par ligne ou entre points-virgules ; # commence un commentaire. Numérotation par page physique : 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variantes : first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Alignement en miroir : align = outside, inside ou center. Les modèles acceptent aussi {{physical}} et {{historical}}. Rien n’est exécuté dans ce plan.
+2728	Une instruction par ligne ou entre points-virgules ; # commence un commentaire. Numérotation par page physique : 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variantes : first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Alignement en miroir : align = outside, inside ou center. Les modèles acceptent aussi {{physical}} et {{historical}}. Rien n’est exécuté dans ce plan.
 2729	Format rogné
 2730	Compresser la sortie
 2731	Conformité de la sortie
@@ -36,7 +36,7 @@
 2736	Balisage intermédiaire lisible
 2737	PDF balisé
 2738	Préférer la couverture source
-2739	Activé, l’image de remplacement n’est imprimée que pour un livre sans page de couverture ; désactivé, elle prend la place de la page de couverture du livre.
+2739	Activé, l’image de remplacement n’est imprimée que pour un livre sans page de couverture ; désactivé, elle prend la place de la page de couverture du livre.
 2740	Conserver les tailles de police source
 2741	Générer un index imprimé
 2742	Utiliser les dimensions de l’appareil de sortie
@@ -45,7 +45,7 @@
 2745	Plage de pages
 2746	Plage de pages personnalisée
 2747	Les pages d’une sélection telles que l’aperçu les compte, à partir de 1. 5-9, 12 écrit les pages 5 à 9 et la page 12, 20- écrit la page 20 et tout ce qui suit, et -4 écrit les quatre premières pages.
-2748	Ce qu’écrit Exporter en PDF : toutes les pages, la page affichée dans l’aperçu ou les pages de la plage personnalisée. La mise en page et les numéros de page restent ceux de l’impression entière. Sur feuilles, la sortie comprend chaque feuille qui porte l’une des pages, avec ses deux faces.
+2748	Ce qu’écrit Exporter en PDF : toutes les pages, la page affichée dans l’aperçu ou les pages de la plage personnalisée. La mise en page et les numéros de page restent ceux de l’impression entière. Sur feuilles, la sortie comprend chaque feuille qui porte l’une des pages, avec ses deux faces.
 2749	Supprimer la première image
 2750	Réparer la suite des niveaux de titre
 2751	Famille sans empattement
@@ -57,7 +57,7 @@
 2757	Taille des pages sur la feuille
 2758	Ajuster à la feuille agrandit ou réduit les pages de façon uniforme pour remplir la zone imprimable. La vue des feuilles et le contrôle en amont indiquent l’échelle. En taille réelle, rien n’est mis à l’échelle.
 2759	Pages par cahier
-2760	Utilisé par le cahier personnalisé : un multiple de quatre, car chaque feuille pliée porte quatre pages.
+2760	Utilisé par le cahier personnalisé : un multiple de quatre, car chaque feuille pliée porte quatre pages.
 2761	Taille de base
 2762	Échelle des tailles de police
 2763	Tailles auxquelles correspondent les échelons logiques de police.
@@ -70,23 +70,23 @@
 2770	Espace avant le paragraphe
 2771	Emplacement initial de lecture (XPath)
 2772	Modifié par rapport à {0}
-2773	Exclut {0}, également activé : l’impression n’applique ni l’un ni l’autre
-2774	Explicitement vide ou nul dans le profil ; remplace {0}
-2775	D’après le CSS du livre ({1}) : {0}
-2776	D’après l’appareil de sortie : {0}
-2777	D’après le sens des pages du livre : {0}
+2773	Exclut {0}, également activé : l’impression n’applique ni l’un ni l’autre
+2774	Explicitement vide ou nul dans le profil ; remplace {0}
+2775	D’après le CSS du livre ({1}) : {0}
+2776	D’après l’appareil de sortie : {0}
+2777	D’après le sens des pages du livre : {0}
 2778	Hérité (par défaut {0})
-2779	Change seulement l’affichage des valeurs dans l’interface ; l’impression ne l’utilise pas
-2780	Défini dans le profil ; remplace {0} du CSS du livre
-2781	Défini dans le profil ; remplace {0} issu du sens des pages du livre
+2779	Change seulement l’affichage des valeurs dans l’interface ; l’impression ne l’utilise pas
+2780	Défini dans le profil ; remplace {0} du CSS du livre
+2781	Défini dans le profil ; remplace {0} issu du sens des pages du livre
 2782	La valeur {0} du profil n’est pas acceptée et reste sans effet. {1}
 2783	Défini dans le profil
 2784	Prend effet seulement tant que {0} est activé
-2785	Prend effet seulement tant que {0} vaut « {1} »
-2786	D’après le CSS du livre : {0}, car « {1} » est activé. La valeur {2} du profil ne s’applique pas.
-2787	D’après l’appareil de sortie : {0}, car « {1} » est activé. La valeur {2} du profil ne s’applique pas.
-2788	{0} : {1}. Enregistré dans le profil d’impression ; l’impression de la Révision l’utilise.
-2789	Réduire les polices incorporées en sous-ensembles
+2785	Prend effet seulement tant que {0} vaut « {1} »
+2786	D’après le CSS du livre : {0}, car « {1} » est activé. La valeur {2} du profil ne s’applique pas.
+2787	D’après l’appareil de sortie : {0}, car « {1} » est activé. La valeur {2} du profil ne s’applique pas.
+2788	{0} : {1}. Enregistré dans le profil d’impression ; l’impression de la Révision l’utilise.
+2789	Polices en sous-ensembles
 2790	Inclure les chapitres détectés
 2791	Autoriser les libellés en double, cibles distinctes
 2792	Exclure des titres (regex)
@@ -106,7 +106,7 @@
 2806	Minimum de lignes veuves
 2807	Le CSS du livre n’indique aucun de ces paramètres d’impression.
 2808	Le CSS du livre indique {0}. Un paramètre que le profil ne définit pas en hérite.
-2809	Les feuilles de style de plus de {1} caractères ne sont pas prises en compte : {0}.
+2809	Les feuilles de style de plus de {1} caractères ne sont pas prises en compte : {0}.
 2810	Sommaire et index
 2811	Couverture et métadonnées
 2812	CSS et styles
@@ -123,69 +123,69 @@
 2823	Normalisation du texte
 2824	Règles de transformation
 2825	Modifier {0}
-2826	{0} ({1}) : la valeur {2} n’est pas acceptée, le champ hérite donc
-2827	{0} : paramètre non pris en charge, conservé tel quel
-2828	Ces champs sont sans effet ici et sont réécrits tels quels à l’exportation. Sélectionnez une valeur refusée pour afficher son champ ; Entrée y accède.
+2826	{0} ({1}) : la valeur {2} n’est pas acceptée, le champ garde donc la valeur héritée
+2827	{0} : paramètre non pris en charge, conservé tel quel
+2828	Ces champs sont sans effet ici et sont réécrits tels quels à l’exportation. Sélectionnez une valeur refusée pour afficher son champ ; Entrée y accède.
 2829	Constats du profil ({0})
 2830	Groupe des paramètres d’impression
 2831	Garder cette catégorie à l’ouverture d’un autre ruban d’impression
 2832	Paramètres modifiés seulement
-2833	Aucun livre n’est ouvert ; les paramètres héritent donc seulement de l’appareil et des valeurs par défaut.
+2833	Aucun livre n’est ouvert ; les paramètres héritent donc seulement de l’appareil et des valeurs par défaut.
 2834	Aucun paramètre d’impression ne correspond.
-2835	Les pages du livre se suivent de droite à gauche ; il est donc relié sur son bord droit, sauf si le profil définit le bord.
+2835	Les pages du livre se suivent de droite à gauche ; il est donc relié sur son bord droit, sauf si le profil définit le bord.
 2836	Rétablir la modification du paramètre d’impression
-2837	Rétablir la modification du paramètre d’impression : {0}
+2837	Rétablir la modification du paramètre d’impression : {0}
 2838	Réinitialiser la catégorie
 2839	Réinitialiser {0}
 2840	Réinitialiser le groupe
-2841	Règles de transformation enregistrées dans le profil : {0}. Elles se modifient avec les commandes de règles Texte, CSS et HTML (issues #454–#456).
+2841	Règles de transformation enregistrées dans le profil : {0}. Elles se modifient avec les commandes de règles Texte, CSS et HTML (issues #454–#456).
 2842	Rechercher un paramètre d’impression
-2843	Enregistré dans le profil d’impression « {0} ». L’impression de la Révision est mise en page avec ces paramètres, sauf ceux dont le champ indique que l’impression ne les applique pas encore.
+2843	Enregistré dans le profil d’impression « {0} ». L’impression de la Révision est mise en page avec ces paramètres, sauf ceux dont le champ indique que l’impression ne les applique pas encore.
 2844	Annuler la modification du paramètre d’impression
-2845	Annuler la modification du paramètre d’impression : {0}
-2846	{0} : non pris en charge, conservé tel quel
-2847	Emplacements sans page : {0}.
-2848	Les pages sont imprimées à {0} % de leur taille pour tenir sur la feuille.
+2845	Annuler la modification du paramètre d’impression : {0}
+2846	{0} : non pris en charge, conservé tel quel
+2847	Emplacements sans page : {0}.
+2848	Les pages sont imprimées à {0} % de leur taille pour tenir sur la feuille.
 2849	Le dernier cahier contient {0} pages sur {1}.
 2850	Parties du livre
 2851	Mise en page
 2852	Préparation
 2853	Sortie
 2854	Typographie
-2855	La normalisation du texte, les heuristiques et la détection de la structure héritent de nouveau.
-2856	Le projet utilise le profil d’impression conservé « {0} ».
+2855	La normalisation du texte, les heuristiques et la détection de la structure reprennent les valeurs héritées.
+2856	Le projet utilise le profil d’impression conservé « {0} ».
 2857	Impossible d’enregistrer le profil d’impression.
-2858	Le profil d’impression « {0} » est une copie du précédent.
-2859	Le profil d’impression « {0} » est conservé avec vos préréglages.
+2858	Le profil d’impression « {0} » est une copie du précédent.
+2859	Le profil d’impression « {0} » est conservé avec vos préréglages.
 2860	Profil d’impression
-2861	Nouveau profil d’impression « {0} » : tous les paramètres héritent.
-2862	{0} n’a pas été modifié : {1}
+2861	Nouveau profil d’impression « {0} » : tous les paramètres sont hérités.
+2862	Le paramètre {0} n’a pas été modifié : {1}
 2863	{0} se trouve dans l’inspecteur des paramètres d’impression.
-2864	Utiliser le profil « {0} »
-2865	Avant : Original
-2866	Avant : profil avant « {0} »
-2867	Impossible de créer l’impression à comparer : {0}
+2864	Utiliser le profil « {0} »
+2865	Avant : Original
+2866	Avant : profil avant « {0} »
+2867	Impossible de créer l’impression à comparer : {0}
 2868	{0} a besoin de l’Original, ou d’un paramètre d’impression modifié dans ce projet, pour comparer l’impression.
-2869	Il n’y a rien à quoi comparer l’impression : le projet n’a ni Original ni profil antérieur.
+2869	Il n’y a rien à quoi comparer l’impression : le projet n’a ni Original ni profil antérieur.
 2870	Diagnostics d’impression enregistrés dans {0}.
-2871	Les diagnostics d’impression n’ont pas été enregistrés : {0}
+2871	Les diagnostics d’impression n’ont pas été enregistrés : {0}
 2872	Mise en page de l’impression…
 2873	Le livre, les brouillons, le profil d’impression ou la vue d’impression ont changé. Réessayez.
-2874	Avertissements du contrôle en amont : {0}.
-2875	PDF exporté vers {1}, pages : {0}.
-2876	PDF exporté vers {1}, faces de feuille : {0}.
-2877	Impossible de créer l’aperçu avant impression : {0}
-2878	L’impression nécessite l’application de bureau ; cette version n’a pas de moteur d’impression.
+2874	Avertissements du contrôle en amont : {0}.
+2875	PDF exporté vers {1}, pages : {0}.
+2876	PDF exporté vers {1}, faces de feuille : {0}.
+2877	Impossible de créer l’aperçu avant impression : {0}
+2878	L’impression nécessite l’application de bureau ; cette version n’a pas de moteur d’impression.
 2879	Rapport d’impression enregistré dans {0}.
-2880	Le rapport d’impression n’a pas été enregistré : {0}
-2881	{0} : incorporé au profil d’impression.
+2880	Le rapport d’impression n’a pas été enregistré : {0}
+2881	{0} : incorporé au profil d’impression.
 2882	Impossible d’incorporer la couverture. {0}
-2883	Incorporer une couverture depuis un fichier…
-2884	Profil d’impression « {0} » exporté vers {1}.
+2883	Incorporer une couverture…
+2884	Profil d’impression « {0} » exporté vers {1}.
 2885	Importer un fichier de profil…
-2886	Profil d’impression « {0} » importé de {1}.
-2887	Impossible d’importer {0} : {1}
-2888	L’impression applique les paramètres PDF et de diagnostic indiqués par le profil : {0}.
+2886	Profil d’impression « {0} » importé de {1}.
+2887	Impossible d’importer {0} : {1}
+2888	L’impression applique les paramètres PDF et de diagnostic indiqués par le profil : {0}.
 2889	Imprimante
 2890	Faces du papier
 2891	Papier
@@ -202,73 +202,73 @@
 2902	Les pages, {0}, sont plus grandes que le papier et perdent leurs bords en taille réelle.
 2903	Les pages, {0}, sont plus petites que le papier et sont imprimées en son milieu.
 2904	Cette imprimante laisse {0} {2} vierges le long des bords, plus que les {1} {2} prévus par le profil.
-2905	Cette imprimante ne retourne pas elle-même le papier ; elle imprime donc sur une seule face.
+2905	Cette imprimante ne retourne pas elle-même le papier ; elle imprime donc sur une seule face.
 2906	L’impression précédente est encore en cours d’envoi à l’imprimante.
-2907	Non imprimé : {0}
+2907	Non imprimé : {0}
 2908	L’impression a été envoyée à {0}.
 2909	L’impression a été transmise à la boîte de dialogue d’impression de cet appareil.
 2910	Mise en page de l’impression…
 2911	Envoi de l’impression…
 2912	La mise en page de l’impression a été arrêtée. Elle reprendra à la prochaine modification du livre ou du profil.
-2913	Aucune police n’a de glyphe pour « {0} » (U+{1}) ; la page affiche une case vide à sa place.
-2914	Le profil indique PDF/UA-1, qui exige la langue du texte, mais ni le livre ni le profil n’en indiquent une ; le fichier est balisé mais ne déclare pas PDF/UA-1.
+2913	Aucune police n’a de glyphe pour « {0} » (U+{1}) ; la page affiche une case vide à sa place.
+2914	Le profil indique PDF/UA-1, qui exige la langue du texte, mais ni le livre ni le profil n’en indiquent une ; le fichier est balisé mais ne déclare pas PDF/UA-1.
 2915	{0} L’impression n’utilise pas ce fichier de police du livre et compose son texte dans une police de remplacement.
-2916	Impossible d’utiliser le fichier de police « {0} » du livre : il est endommagé, chiffré ou d’un type que BookProof ne prend pas en charge. L’impression compose son texte dans une police de remplacement.
-2917	Le fichier de police « {0} » du livre n’indique aucun droit d’incorporation lisible par BookProof. L’impression l’utilise sans confirmer que sa licence autorise l’incorporation.
-2918	L’entrée de sommaire « {0} » ne mène à aucun endroit du livre imprimé ; elle n’a pas de page.
-2919	Le filtre de sommaire « {0} » n’est pas une expression régulière utilisable ; aucune entrée n’a été omise.
-2920	Les numéros de page du sommaire imprimé ne se sont pas stabilisés : les pages indiquées par certaines entrées peuvent différer de celles où elles mènent.
-2921	{0} est déjà du texte Unicode ; l’encodage d’entrée {1} ne lui est pas appliqué.
-2922	Impossible de lire {0} en {1} ; l’impression suit l’encodage que le fichier déclare.
+2916	Impossible d’utiliser le fichier de police « {0} » du livre : il est endommagé, chiffré ou d’un type que BookProof ne prend pas en charge. L’impression compose son texte dans une police de remplacement.
+2917	Le fichier de police « {0} » du livre n’indique aucun droit d’incorporation lisible par BookProof. L’impression l’utilise sans confirmer que sa licence autorise l’incorporation.
+2918	L’entrée de sommaire « {0} » ne mène à aucun endroit du livre imprimé ; elle n’a pas de page.
+2919	Le filtre de sommaire « {0} » n’est pas une expression régulière utilisable ; aucune entrée n’a été omise.
+2920	Les numéros de page du sommaire imprimé ne se sont pas stabilisés : les pages indiquées par certaines entrées peuvent différer de celles où elles mènent.
+2921	{0} est déjà du texte Unicode ; l’encodage d’entrée {1} ne lui est pas appliqué.
+2922	Impossible de lire {0} en {1} ; l’impression suit l’encodage que le fichier déclare.
 2923	Le profil désactive l’incorporation des polices ou leur réduction en sous-ensembles. Le PDF incorpore quand même des sous-ensembles des polices qu’il utilise.
 2924	L’échelle des tailles de police doit énumérer {0} tailles en points, de la plus petite à la plus grande. L’échelle par défaut est utilisée.
-2925	La note de bas de page « {0} » de {1} est plus haute que le bas de page, que l’impression ne peut pas diviser ; elle manque donc à l’impression. Placez les notes à la fin du chapitre, à la fin du livre ou à leur source.
-2926	La note de bas de page « {0} » de {1} est imprimée à la page PDF {2}. Son premier appel est à la page PDF {3}.
+2925	La note de bas de page « {0} » de {1} est plus haute que le bas de page, que l’impression ne peut pas diviser ; elle manque donc à l’impression. Placez les notes à la fin du chapitre, à la fin du livre ou à leur place d’origine.
+2926	La note de bas de page « {0} » de {1} est imprimée à la page PDF {2}. Son premier appel est à la page PDF {3}.
 2927	La césure est activée, mais une partie du texte n’a pas de langue déclarée. Ces mots ne sont coupés que là où le texte contient des traits d’union conditionnels.
 2928	La césure automatique n’a trouvé aucun point de coupure dans les mots testés pour la langue {0}.
-2929	L’index contient le terme « {0} » dans plusieurs entrées ({1}) ; l’index imprimé réunit leurs pages sous une seule entrée.
-2930	L’index imprimé est activé, mais le livre ne marque aucun terme d’index ; aucun index n’est imprimé.
-2931	L’entrée d’index « {0} » désigne un endroit absent du livre imprimé ; elle n’y a pas de page.
-2932	L’entrée d’index « {0} » renvoie de nouveau à {1}, déjà indiqué par un localisateur précédent ; l’index imprimé ne mentionne cette page qu’une fois.
-2933	L’entrée d’index « {0} » renvoie à {1}, où le livre ne marque aucun terme d’index ; l’index imprimé omet cette page.
-2934	Les numéros de page de l’index imprimé ne se sont pas stabilisés : les pages indiquées par certaines entrées peuvent différer de celles de leurs termes.
-2935	Le livre n’a pas de section d’index ; l’index imprimé occupe un document à part après le dernier, sous le titre d’index du profil.
+2929	L’index contient le terme « {0} » dans plusieurs entrées ({1}) ; l’index imprimé réunit leurs pages sous une seule entrée.
+2930	L’index imprimé est activé, mais le livre ne marque aucun terme d’index ; aucun index n’est imprimé.
+2931	L’entrée d’index « {0} » désigne un endroit absent du livre imprimé ; elle n’y a pas de page.
+2932	L’entrée d’index « {0} » renvoie de nouveau à {1}, déjà indiqué par un localisateur précédent ; l’index imprimé ne mentionne cette page qu’une fois.
+2933	L’entrée d’index « {0} » renvoie à {1}, où le livre ne marque aucun terme d’index ; l’index imprimé omet cette page.
+2934	Les numéros de page de l’index imprimé ne se sont pas stabilisés : les pages indiquées par certaines entrées peuvent différer de celles de leurs termes.
+2935	Le livre n’a pas de section d’index ; l’index imprimé occupe un document à part après le dernier, sous le titre d’index du profil.
 2936	{0} L’impression compose du texte dans cette police installée, et le moteur ne peut pas exclure du PDF une police qu’il utilise. Choisissez une autre police avant de diffuser le PDF.
-2937	Un PDF n’indique des métadonnées XMP qu’avec une date de publication ; ces champs de sortie ne sont donc pas écrits dans le PDF : {0}.
-2938	PDF/A n’autorise que les schémas de métadonnées qu’il déclare ; ces champs de sortie ne sont donc pas écrits dans le PDF : {0}.
-2939	L’appel de note « {0}  » de {1} ne mène à aucune note du livre imprimé ; son lien ne mène nulle part.
-2940	L’appel de note « {0} » de {1} mène à un ID présent sur plusieurs éléments de son document ({2}) ; l’impression le lie au premier.
-2941	La langue de sortie du profil n’est pas une balise de langue telle que « sr-Latn ». La langue du livre est utilisée.
-2942	Le profil active à la fois « aucun espacement des paragraphes » et « ligne vide entre les paragraphes ». Ces options s’excluent ; aucune ne s’applique donc.
-2943	L’impression n’applique pas le paramètre « {0} » comme le profil l’indique : cette version ne le permet pas.
+2937	Un PDF n’indique des métadonnées XMP qu’avec une date de publication ; ces champs de sortie ne sont donc pas écrits dans le PDF : {0}.
+2938	PDF/A n’autorise que les schémas de métadonnées qu’il déclare ; ces champs de sortie ne sont donc pas écrits dans le PDF : {0}.
+2939	L’appel de note « {0} » de {1} ne mène à aucune note du livre imprimé ; son lien ne mène nulle part.
+2940	L’appel de note « {0} » de {1} mène à un ID présent sur plusieurs éléments de son document ({2}) ; l’impression le lie au premier.
+2941	La langue de sortie du profil n’est pas une balise de langue telle que « sr-Latn ». La langue du livre est utilisée.
+2942	Le profil active à la fois « aucun espacement des paragraphes » et « ligne vide entre les paragraphes ». Ces options s’excluent ; aucune ne s’applique donc.
+2943	L’impression n’applique pas le paramètre « {0} » comme le profil l’indique : cette version ne le permet pas.
 2944	Les règles CSS du profil d’impression exigent de conserver les styles en ligne.
-2945	Les heuristiques n’ont pas pu lire {0} ; l’impression le reprend tel quel.
-2946	Les retraits saisis restent tels quels à l’impression, car leur retrait CSS n’a pas pu être défini : {0}
-2947	Propositions heuristiques trop peu sûres pour être appliquées à l’impression sans contrôle : {0} ; examinez-les avec Traitement heuristique.
+2945	Les heuristiques n’ont pas pu lire {0} ; l’impression le reprend tel quel.
+2946	Les retraits saisis restent tels quels à l’impression, car leur retrait CSS n’a pas pu être défini : {0}
+2947	Propositions heuristiques trop peu sûres pour être appliquées à l’impression sans contrôle : {0} ; examinez-les avec Traitement heuristique.
 2948	Seules les règles de texte du profil d’impression prennent en charge les expressions régulières.
 2949	Règle d’impression {0}
 2950	La règle d’impression {0} n’a pas été appliquée. {1}
-2951	L’en-tête ou le pied de page ne tient pas : la marge n’a pas assez de place à cette distance, ou son texte est plus large que la zone de texte.
-2952	L’en-tête ou le pied de page contient « {0} », qui n’est pas une variable ; il est imprimé tel quel.
-2953	Déclarations raccourcies conservées telles quelles dans {1} : {0}, car leur valeur ne peut pas être décomposée avec certitude.
-2954	Hauteurs de ligne de {1} impossibles à comparer à la hauteur minimale et conservées telles quelles : {0}.
-2955	Déclarations raccourcies de {1} qui gardent leur couleur : {0}, car le filtre des couleurs ne retire pas les couleurs des raccourcis qu’il ne développe pas.
+2951	L’en-tête ou le pied de page ne tient pas : la marge n’a pas assez de place à cette distance, ou son texte est plus large que la zone de texte.
+2952	L’en-tête ou le pied de page contient « {0} », qui n’est pas une variable ; il est imprimé tel quel.
+2953	Déclarations raccourcies conservées telles quelles dans {1}, car leur valeur ne peut pas être décomposée avec certitude : {0}.
+2954	Hauteurs de ligne de {1} impossibles à comparer à la hauteur minimale et conservées telles quelles : {0}.
+2955	Déclarations raccourcies de {1} qui gardent leur couleur, car le filtre des couleurs ne retire pas les couleurs des raccourcis qu’il ne développe pas : {0}.
 2956	{0}, lignes {1}
-2957	{0} n’est pas lié aux mêmes feuilles de style que le premier document ; dans la mise en page imprimée, chaque feuille de style s’applique à tout le livre.
+2957	{0} n’est pas lié aux mêmes feuilles de style que le premier document ; dans la mise en page imprimée, chaque feuille de style s’applique à tout le livre.
 2958	La mise en page imprimée ne peut pas dessiner l’image {0}.
-2959	La mise en page imprimée ne peut pas charger {0} ; ce qui y fait référence est imprimé sans cette ressource.
-2960	Impossible de décoder {0} avec l’encodage déclaré ; ce document n’est pas imprimé.
-2961	{1} contient des éléments que l’impression ne peut pas composer comme le livre le prévoit : <{0}>, {2}×. Comparez les pages imprimées avec le livre.
+2959	La mise en page imprimée ne peut pas charger {0} ; ce qui y fait référence est imprimé sans cette ressource.
+2960	Impossible de décoder {0} avec l’encodage déclaré ; ce document n’est pas imprimé.
+2961	{1} contient des éléments que l’impression ne peut pas composer comme le livre le prévoit : <{0}>, {2}×. Comparez les pages imprimées avec le livre.
 2962	Une formule de {0} est plus large que sa page, qui la coupe.
-2963	Le texte « {0} » est coupé par le cadre qui le contient.
+2963	Le texte « {0} » est coupé par le cadre qui le contient.
 2964	La mise en page imprimée n’applique pas les attributs {1} de l’élément racine ou body de {0}.
-2965	L’ordre de lecture mentionne {0}, que le livre ne contient pas ; ce document n’est pas imprimé.
-2966	Le préréglage de marges « {0} » est inconnu ; les pages utilisent les marges « {1} ».
-2967	Le décalage impair/pair déplace le texte de {0:0.#} pt au-delà de la coupe ; cette marge s’imprime comme nulle.
+2965	L’ordre de lecture mentionne {0}, que le livre ne contient pas ; ce document n’est pas imprimé.
+2966	Le préréglage de marges « {0} » est inconnu ; les pages utilisent les marges « {1} ».
+2967	Le décalage impair/pair déplace le texte de {0:0.#} pt au-delà de la coupe ; cette marge s’imprime comme nulle.
 2968	Sommaire
 2969	Index
 2970	Notes
-2971	L’expression de début de lecture « {0} » ne sélectionne aucun élément ; le PDF s’ouvre à sa première page.
+2971	L’expression de début de lecture « {0} » ne sélectionne aucun élément ; le PDF s’ouvre à sa première page.
 2972	L’identité de l’ancre de calibrage est ambiguë.
 2973	Note de bas de page {0}
 2974	Un libellé imprimé non numérique nécessite un calibrage.
@@ -277,20 +277,20 @@
 2977	L’identité du repère source est ambiguë.
 2978	Le repère source est manquant.
 2979	Note sans appel {0}
-2980	Une pièce jointe conservée du projet est en conflit avec une entrée actuelle : {0}
-2981	Les annotations ont changé entre-temps ; réessayez.
+2980	Une pièce jointe conservée du projet est en conflit avec une entrée actuelle : {0}
+2981	Les annotations ont changé entre-temps ; réessayez.
 2982	Appliquez ou abandonnez les brouillons avant de remplacer un livre.
 2983	Appliquez ou abandonnez les brouillons de {0} avant d’utiliser Annuler ou Rétablir sur des modifications appliquées.
 2984	Le tampon appartient à une autre session.
 2985	Enregistrez une copie de compatibilité sous un autre nom de fichier. Le projet d’origine est protégé contre l’écrasement.
 2986	Corrigez les brouillons source non valides avant de modifier ce contenu.
-2987	Conflit de brouillon dans {0} ; rechargez ou abandonnez le brouillon.
+2987	Conflit de brouillon dans {0} ; rechargez ou abandonnez le brouillon.
 2988	L’historique du brouillon ne correspond plus à la source.
-2989	{0} a un brouillon non valide. Corrigez-le ou abandonnez-le avant de modifier la Révision ; les brouillons valides sont appliqués avec la modification.
-2990	L’encre a changé entre-temps ; réessayez.
+2989	{0} a un brouillon non valide. Corrigez-le ou abandonnez-le avant de modifier la Révision ; les brouillons valides sont appliqués avec la modification.
+2990	L’encre a changé entre-temps ; réessayez.
 2991	Manifeste du projet non valide.
-2992	Paramètres de l’espace de travail non valides ; les vues par défaut ont été restaurées.
-2993	Livre manquant : {0}
+2992	Paramètres de l’espace de travail non valides ; les vues par défaut ont été restaurées.
+2993	Livre manquant : {0}
 2994	Il n’y a aucun livre à retirer de ce côté.
 2995	Ce n’est pas un projet BookProof.
 2996	Ouvrez d’abord un livre.

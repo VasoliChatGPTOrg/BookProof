@@ -11,7 +11,7 @@
 3911	Sincronizare
 3912	{0} · {1}. {2}
 3913	„Sincronizare acum” aliniază după panoul activ. Panourile excluse rămân independente.
-3914	Blocată
+3914	Permanentă
 3915	Manuală
 3916	Sincronizare acum
 3917	Aliniază sursele selectate după panoul activ.
@@ -23,8 +23,8 @@
 3923	Pozițiile rămân independente până la „Sincronizare acum”.
 3924	Sincronizare {0} · {1}
 3925	Grup de sincronizare: {0} · panourile excluse rămân independente
-3926	Panourile sincronizate alunecă lin până la pasajul panoului conducător.
-3927	Panourile sincronizate afișează imediat pasajul panoului conducător.
+3926	Panourile sincronizate alunecă lin până la pasajul panoului principal.
+3927	Panourile sincronizate afișează imediat pasajul panoului principal.
 3928	Revizuite: {0} / {1}
 3929	Alegeți o destinație .json pentru raportul de revizuire a comparației.
 3930	Raportul de revizuire a comparației trebuie să folosească altă cale decât originalul, revizia, fișierul PDF sau proiectul de intrare.
@@ -33,7 +33,7 @@
 3933	Fișiere sursă care diferă: {0}.
 3934	Sursele XHTML și CSS sunt identice.
 3935	Modificarea 1 din 24 · Corecție OCR
-3936	Schimbare între ele a panourilor de text
+3936	Interschimbare panouri de text
 3937	Aplicare corecție și trecere la următoarea
 3938	Comparare note de subsol și de final
 3939	Comparare text principal
@@ -97,7 +97,7 @@
 3997	Link
 3998	Prezentare
 3999	Corectură
-4000	Redimensionare coloane surse…
+4000	Redimensionare coloane sursă…
 4001	Riglă
 4002	Dimensiune
 4003	Structură
@@ -196,7 +196,7 @@
 4096	Setări bibliografie
 4097	Stil de citare
 4098	Editare citare
-4099	Legare existentă
+4099	Legare text existent
 4100	Dezlegare citări
 4101	Bibliotecă Zotero
 4102	Adăugare la index
@@ -212,7 +212,7 @@
 4112	Alegeți o imagine din această carte
 4113	Primul rând: {0}
 4114	Utilizare prim rând ca antete de coloană
-4115	Rânduri: {0} × coloane: {1}
+4115	Rânduri × coloane: {0} × {1}
 4116	Textul selectat se leagă de destinația aleasă printr-o referință internă relativă; textul în sine nu se modifică.
 4117	Destinație
 4118	{0} — {1}
@@ -227,7 +227,7 @@
 4127	{0}: {1} → {2} (linkuri de revenire: {3})
 4128	Referințe numerotate în ordinea de citire: {0}; etichete care se modifică: {1}.
 4129	Etichetă referință
-4130	Referință: {0} · Notă: {1} · Referințe de intrare: {2}
+4130	Referință: {0} · Notă: {1} · Referințe la notă: {2}
 4131	Text alternativ (gol pentru o imagine decorativă)
 4132	Descriere (title)
 4133	Alegeți o imagine existentă sau importați un fișier PNG, JPEG, GIF sau WebP. Stabiliți textul alternativ, dimensiunile opționale și o descriere title. Imaginile existente înregistrate folosesc ciorna și istoricul de anulare comune.
@@ -246,7 +246,7 @@
 4146	Inserare sau editare marcator de pagină
 4147	Inserare sau editare tabel
 4148	Cartea nu are titluri, figuri, tabele sau ancore cu ID unic.
-4149	Inserează un marcator semantic gol, fără a adăuga spații sau text vizibil. Editați-i eticheta tipărită și ID-ul XML unic. Linkurile XML locale redenumite se actualizează împreună; ciornele valide formează un pas de anulare separat.
+4149	Inserați un marcator semantic gol, fără a adăuga spații sau text vizibil. Editați-i eticheta tipărită și ID-ul XML unic. Linkurile XML locale redenumite se actualizează împreună; ciornele valide formează un pas de anulare separat.
 4150	ID marcator (nume XML)
 4151	Etichetă de pagină tipărită
 4152	Profilul de validare activ nu permite elementele sau atributele necesare pentru această notă de subsol.
@@ -268,7 +268,7 @@
 4168	Plasați cursorul într-un paragraf sau într-un titlu. După acesta se inserează un tabel XHTML semantic nou.
 4169	Operație de tabel
 4170	Rânduri
-4171	Tabel cu rânduri: {0} și coloane: {1}; celula selectată începe la rândul {2}, coloana {3}.
+4171	Tabel. Rânduri: {0}; coloane: {1}. Celula selectată începe la rândul {2}, coloana {3}.
 4172	Comutare coloană antet a tabelului
 4173	Comutare rând antet al tabelului
 4174	Destinații ID existente în ciornele curente
@@ -282,10 +282,10 @@
 4182	Contextul notei de subsol s-a modificat cât timp editorul era deschis. Editările mai noi s-au păstrat.
 4183	S-au actualizat referința, conținutul și linkurile de revenire ale notei de subsol.
 4184	„{0}” s-a adăugat la indexul din {1}.
-4185	Index regenerat. Intrări: {0}, în {1}.
+4185	S-a regenerat indexul din {1}. Intrări: {0}.
 4186	Indexul din {1} va conține intrări: {0}. Apariții marcate care se adaugă: {2}; localizatori fără apariție care se elimină: {3}.
 4187	{0}  ({1})
-4188	Salt la loc
+4188	Salt la locație
 4189	Această intrare nu indică niciun loc marcat. Se păstrează așa cum este scrisă.
 4190	Index
 4191	Acest loc nu poate fi găsit în ciorna curentă a documentului {0}. Corectați sau aplicați ciorna.

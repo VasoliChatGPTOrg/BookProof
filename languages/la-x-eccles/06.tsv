@@ -16,7 +16,7 @@
 1516	Signum notæ mercatoriæ
 1517	{0} ({1})
 1518	Ad hos stilos usoris nec XHTML nec SVG insertum nec folium stilorum internum libri remittit. Soli stili signati amoventur, uno actu quem «Revoca» rescindit.
-1519	Stili inutiles amoti: {0}; «Revoca» eos restituit.
+1519	Stili non adhibiti, qui amoti sunt: {0}; «Revoca» eos restituit.
 1520	Remissiones in {0} legi non potuerunt et his stilis adhuc uti possunt. Servantur nisi eos signaveris.
 1521	Renova omnes paragraphos quæ hoc stilo utuntur. Exportatio classem CSS iterum adhibendam scribit.
 1522	Renova stilum nominatum
@@ -95,11 +95,11 @@
 1595	Nullus ornatus applicatus est ex quo liber in BookProof apertus est; ideo nullus ornatus originalis est, qui restituatur.
 1596	Liber coloribus ornatus sui jam utitur.
 1597	Fasciculi ornatus libri versionis {0} non admittuntur.
-1598	Elige stilum substituendum cum alia classe.
+1598	Elige pro substitutione stilum cum alia classe.
 1599	Elige destinationem .bpstyles pro bibliotheca stilorum.
 1600	Elige saltem unum stilum conjungendum, præter stilum remanentem.
 1601	{0} ({1})
-1602	Nullum elementum in ambitu electo stilum substituendum accipere potest.
+1602	Nullum elementum in ambitu electo stilum novum accipere potest.
 1603	Elige saltem unum stilum importandum.
 1604	{0} hoc modo importari non potest; adde exemplar vel omitte.
 1605	Applica vel abjice schemata documenti {0} antequam stilum ibi substituas.
@@ -111,7 +111,7 @@
 1611	Elige solas proprietates, quas prævisio conformationis localis offert.
 1612	Selige paragraphos quæ omnes stilo nominato destinationis utuntur, antequam eum renoves.
 1613	{0} est classis foliorum stilorum ipsius libri; muta potius nomen classis in fonte.
-1614	Soli stili inutiles in BookProof creati deleri possunt. Duplica stilum importatum, ut exemplar separatum administres.
+1614	Soli stili in BookProof creati et non adhibiti deleri possunt. Duplica stilum importatum, ut exemplar separatum administres.
 1615	Hic stilus adhuc in libro adhibetur. Applica alium stilum illis paragraphis antequam eum deleas.
 1616	Usus stili probari non potest, dum scripta vel XML illegibile ad eum remittere possunt.
 1617	{0}: {1}
@@ -136,8 +136,8 @@
 1636	Tolle hyphen
 1637	Latinæ → Cyrillicæ
 1638	Ligaturæ
-1639	Citationis signa
-1640	Translittera
+1639	Signa citationis
+1640	Translitera
 1641	Normalizatio Unicode
 1642	Purgatio spatiorum
 1643	applicatum: {0} {{ {1} }} · {2}:{3}

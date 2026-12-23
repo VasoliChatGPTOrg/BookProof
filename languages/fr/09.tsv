@@ -45,9 +45,9 @@
 2445	Aperçu de la feuille
 2446	Page unique
 2447	Contrôle des veuves et orphelines
-2448	Après : Révision
-2449	Avant : {0}
-2450	Pages différentes : {0} sur {1}
+2448	Après : Révision
+2449	Avant : {0}
+2450	Pages différentes : {0} sur {1}
 2451	Absent de cette impression
 2452	aucune page ne diffère
 2453	les pages affichées diffèrent
@@ -97,7 +97,7 @@
 2497	Sans bordure
 2498	Bas
 2499	Neuvièmes classiques
-2500	Personnalisé
+2500	Personnalisées
 2501	Marges personnalisées…
 2502	Les marges personnalisées font au plus {0:0.###} {1} de large. Choisissez un autre préréglage pour modifier ses bords.
 2503	Haut {0:0.###} · droite {1:0.###} · bas {2:0.###} · gauche {3:0.###} {4}
@@ -113,8 +113,8 @@
 2513	Livre en vis-à-vis
 2514	Modérées
 2515	Étroites
-2516	Normal
-2517	Haut / droite ou extérieur / bas / gauche ou intérieur. Ce sont des usages nommés, pas des normes de papier : les six premiers sont ceux de la galerie de marges de Word.
+2516	Normales
+2517	Haut / droite ou extérieur / bas / gauche ou intérieur. Ce sont des usages nommés, pas des normes de papier : les six premiers sont ceux de la galerie de marges de Word.
 2518	Office 2003
 2519	Extérieur
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} de la page
@@ -124,41 +124,41 @@
 2524	Haut
 2525	Larges
 2526	En vis-à-vis
-2527	Exporté vers {1} : pages {0}.
-2528	Exporté vers {1} : feuilles {0}.
-2529	Le PDF n’a pas été écrit : {0}
-2530	Bloque la sortie : {0}
-2531	Blocs du livre modifiés pour l’impression : {0} (texte {1}, structure {2}, style {3}).
+2527	Exporté vers {1} : pages {0}.
+2528	Exporté vers {1} : feuilles {0}.
+2529	Le PDF n’a pas été écrit : {0}
+2530	Bloque la sortie : {0}
+2531	Blocs du livre modifiés pour l’impression : {0} (texte {1}, structure {2}, style {3}).
 2532	Rien ne s’oppose à cette impression.
 2533	Constats du contrôle en amont
 2534	Ce que contient l’impression de cette Révision avec le profil actuel, et ce qui n’a pas pu être imprimé comme le livre et le profil l’indiquent. Rien n’est modifié.
 2535	Inclure le texte du livre dans les diagnostics
-2536	Note : {0}
+2536	Note : {0}
 2537	Exporter en PDF écrit les pages du livre.
 2538	Exporter en PDF écrit les faces de feuille imposées.
-2539	Pages écrites : {0} ({1} sur {2}).
+2539	Pages écrites : {0} ({1} sur {2}).
 2540	Enregistrer les diagnostics…
 2541	Enregistrer le rapport…
-2542	Feuilles écrites : {0} ({1} sur {2}).
-2543	Profil {0} : pages : {1}, feuilles : {2} (faces : {3}).
-2544	Contrôle avant impression
-2545	Avertissement : {0}
+2542	Feuilles écrites : {0} ({1} sur {2}).
+2543	Profil {0} : pages : {1}, feuilles : {2} (faces : {3}).
+2544	Contrôle en amont
+2545	Avertissement : {0}
 2546	La taille réelle suppose que l’écran indique correctement sa densité.
 2547	verso
-2548	La mise en page comporte des constats : {0}.
+2548	La mise en page comporte des constats : {0}.
 2549	Les feuilles pliées ont besoin des deux faces, mais le profil n’imprime qu’une face.
 2550	recto
 2551	L’impression ne contient aucune page.
 2552	Les marges de l’imprimante ne laissent aucune zone imprimable sur la feuille.
 2553	Les marges de l’imprimante, ses décalages et les traits de coupe ne laissent pas de place aux pages sur cette feuille. Choisissez une feuille plus grande ou des marges plus petites.
 2554	Les marges ne laissent aucune place au texte.
-2555	Les décalages de l’imprimante poussent les pages et leur fond perdu dans la marge de l’imprimante : avec les décalages, les pages demandent {0} × {1} mm, mais la zone imprimable est de {2} × {3} mm. Réduisez les décalages ou les marges de l’imprimante, ou ajustez les pages à la feuille ; en taille réelle, rien n’est mis à l’échelle.
+2555	Les décalages de l’imprimante poussent les pages et leur fond perdu dans la marge de l’imprimante : avec les décalages, les pages demandent {0} × {1} mm, mais la zone imprimable est de {2} × {3} mm. Réduisez les décalages ou les marges de l’imprimante, ou ajustez les pages à la feuille ; en taille réelle, rien n’est mis à l’échelle.
 2556	Page {0} sur {1}
 2557	Une page avec son fond perdu dépasse la zone imprimable de la feuille.
-2558	La feuille ne peut pas porter ces pages à leur taille : les pages d’une face demandent {0} × {1} mm avec leur fond perdu, mais la zone imprimable de la feuille est de {2} × {3} mm. Choisissez une feuille plus grande, moins de pages par face, des marges d’imprimante plus petites ou moins de fond perdu, ou ajustez les pages à la feuille ; en taille réelle, rien n’est mis à l’échelle.
+2558	La feuille ne peut pas porter ces pages à leur taille : les pages d’une face demandent {0} × {1} mm avec leur fond perdu, mais la zone imprimable de la feuille est de {2} × {3} mm. Choisissez une feuille plus grande, moins de pages par face, des marges d’imprimante plus petites ou moins de fond perdu, ou ajustez les pages à la feuille ; en taille réelle, rien n’est mis à l’échelle.
 2559	Préparation de l’aperçu avant impression…
-2560	{0} %
-2561	Impossible d’afficher les faces de feuille : les pages d’une face demandent {0} × {1} mm avec leur fond perdu, mais la feuille imprime {2} × {3} mm.
+2560	{0} %
+2561	Impossible d’afficher les faces de feuille : les pages d’une face demandent {0} × {1} mm avec leur fond perdu, mais la feuille imprime {2} × {3} mm.
 2562	Feuille {0} sur {1}, {2}
 2563	Un cahier de {0} pages ne peut pas être formé de feuilles pliées entières de quatre pages chacune. Choisissez un multiple de quatre.
 2564	Le texte atteint le bord que l’imprimante ne peut pas imprimer, si les pages sont imprimées sur un papier à leur format. Choisissez des marges plus larges ou une feuille plus grande.
@@ -167,18 +167,18 @@
 2567	Aperçu partiel · Préparation du livre entier…
 2568	{0}, hors de la sortie
 2569	mise à jour…
-2570	sortie : pages {0}
-2571	sortie : feuilles {0}
-2572	sortie : cette page
-2573	sortie : cette feuille
+2570	sortie : pages {0}
+2571	sortie : feuilles {0}
+2572	sortie : cette page
+2573	sortie : cette feuille
 2574	Profil du livre
 2575	Importer les métadonnées d’un fichier OPF…
-2576	Métadonnées d’impression importées de {0} : {1}.
-2577	L’impression ne peut pas utiliser la valeur de : {0}.
+2576	Métadonnées d’impression importées de {0} : {1}.
+2577	L’impression ne peut pas utiliser la valeur de : {0}.
 2578	Alignement
 2579	Compléter le texte alternatif d’après les métadonnées de l’image
 2580	Décalage horizontal du verso
-2581	Calibrage de l’imprimante pour le verso : imprimez une feuille d’essai, mesurez l’écart entre le verso et le recto, puis saisissez la distance opposée. Les valeurs positives déplacent vers la droite et vers le bas, dans le sens d’impression du verso.
+2581	Calibrage de l’imprimante pour le verso : imprimez une feuille d’essai, mesurez l’écart entre le verso et le recto, puis saisissez la distance opposée. Les valeurs positives déplacent vers la droite et vers le bas, dans le sens d’impression du verso.
 2582	Décalage vertical du verso
 2583	Bord de reliure
 2584	Insérer une ligne vide entre les paragraphes
@@ -192,23 +192,23 @@
 2592	Détecter les chapitres (XPath)
 2593	Espace entre colonnes
 2594	Colonnes
-2595	À l’impression : une ligne vide de {0} em entre les paragraphes
-2596	À l’impression : la hauteur de ligne du livre, {0} × la taille de police
-2597	À l’impression : lignes espacées d’exactement {0} pt
-2598	À l’impression : hauteur de ligne {0} × la taille de police, relevée au minimum
-2599	À l’impression : aucun espace entre les paragraphes
-2600	À l’impression : hauteur de ligne {0} × la taille de police
-2601	Déclarations raccourcies du livre qui gardent leur couleur, car l’impression ne les décompose pas : {0}
-2602	Hauteurs de ligne du livre non comparées au minimum, car elles ne sont pas relatives à la taille de police : {0}
-2603	Hauteurs de ligne des règles et styles du livre relevées au minimum : {0} ; le livre les conserve
-2604	À l’impression : l’espace avant et après chaque paragraphe
-2605	Attributs style du livre omis à l’impression : {0} ; le livre les conserve
+2595	À l’impression : une ligne vide de {0} em entre les paragraphes
+2596	À l’impression : la hauteur de ligne du livre, {0} × la taille de police
+2597	À l’impression : lignes espacées d’exactement {0} pt
+2598	À l’impression : hauteur de ligne {0} × la taille de police, relevée au minimum
+2599	À l’impression : aucun espace entre les paragraphes
+2600	À l’impression : hauteur de ligne {0} × la taille de police
+2601	Déclarations raccourcies du livre qui gardent leur couleur, car l’impression ne les décompose pas : {0}
+2602	Hauteurs de ligne du livre non comparées au minimum, car elles ne sont pas relatives à la taille de police : {0}
+2603	Hauteurs de ligne des règles et styles du livre relevées au minimum : {0} ; le livre les conserve
+2604	À l’impression : l’espace avant et après chaque paragraphe
+2605	Attributs style du livre omis à l’impression : {0} ; le livre les conserve
 2606	Sans effet à l’impression tant que {0} est activé
 2607	Copies
 2608	Conserver les proportions de la couverture
-2609	Ajuste l’image de remplacement à la zone de texte en gardant ses proportions ; désactivé, l’image remplit la zone. La page de couverture du livre s’imprime selon le style du livre.
+2609	Ajuste l’image de remplacement à la zone de texte en gardant ses proportions ; désactivé, l’image remplit la zone. La page de couverture du livre s’imprime selon le style du livre.
 2610	Image de couverture de remplacement
-2611	Un fichier PNG, JPEG, GIF ou WebP de cet ordinateur, utilisé seulement à l’impression : le profil garde son chemin, et l’image n’est copiée ni dans le projet ni dans l’EPUB. Couverture du livre, dans l’espace de travail Publication, change la couverture du livre lui-même.
+2611	Un fichier PNG, JPEG, GIF ou WebP de cet ordinateur, utilisé seulement à l’impression : le profil garde son chemin, et l’image n’est copiée ni dans le projet ni dans l’EPUB. Couverture du livre, dans l’espace de travail Publication, change la couverture du livre lui-même.
 2612	Couverture
 2613	Chasse par feuille
 2614	Traits de coupe et de pliage
@@ -219,18 +219,18 @@
 2619	Réunit les mots coupés par un trait d’union en fin de ligne.
 2620	Détecter les titres sans mise en forme
 2621	Utiliser les marges @page du document
-2622	Les marges @page du livre l’emportent ; celles du profil servent de repli.
+2622	Les marges @page du livre l’emportent ; celles du profil servent de repli.
 2623	Recto verso
 2624	Incorporer toutes les polices référencées
 2625	Incorporer la famille de polices indiquée
 2626	L’incorporation dépend de la licence de la police.
 2627	Encodage des caractères de la source
-2628	Utilisé à l’importation d’une source ; le texte d’un EPUB ouvert n’est jamais décodé de nouveau.
+2628	Utilisé à l’importation d’une source ; le texte d’un EPUB ouvert n’est jamais décodé de nouveau.
 2629	Remplacer les retraits par entités par du CSS
 2630	Hauteur de ligne exacte (0 = automatique)
 2631	Développer les raccourcis CSS dans la sortie intermédiaire
 2632	CSS supplémentaire (impression seulement)
-2633	S’applique seulement à la sortie imprimée ; les feuilles de style du livre ne sont pas modifiées.
+2633	S’applique seulement à la sortie imprimée ; les feuilles de style du livre ne sont pas modifiées.
 2634	Supprimer les fausses marges répétées
 2635	Famille générique par défaut
 2636	Filtrer les couleurs
@@ -247,16 +247,16 @@
 2647	Notes de bas de page
 2648	Titre des notes
 2649	Décalage horizontal du recto
-2650	Calibrage de l’imprimante : déplace le recto de chaque feuille à l’impression pour compenser la position où l’imprimante le place. Les valeurs positives déplacent vers la droite et vers le bas.
+2650	Calibrage de l’imprimante : déplace le recto de chaque feuille à l’impression pour compenser la position où l’imprimante le place. Les valeurs positives déplacent vers la droite et vers le bas.
 2651	Décalage vertical du recto
 2652	Pages liminaires en chiffres romains
 2653	Pages en largeur
-2654	Utilisé par l’imposition N par face : nombre de pages côte à côte sur chaque face d’une feuille.
+2654	Utilisé par l’imposition N par face : nombre de pages côte à côte sur chaque face d’une feuille.
 2655	Pages en hauteur
-2656	Utilisé par l’imposition N par face : nombre de rangées de pages sur chaque face d’une feuille.
+2656	Utilisé par l’imposition N par face : nombre de rangées de pages sur chaque face d’une feuille.
 2657	Marge de reliure
 2658	Position de la marge de reliure
-2659	En haut ajoute la marge de reliure à la marge supérieure de chaque page, pour un livre ou un bloc relié par le bord supérieur.
+2659	« En haut » ajoute la marge de reliure à la marge supérieure de chaque page, pour un livre ou un bloc relié par le bord supérieur.
 2660	Marge non imprimable de l’imprimante
 2661	Préréglage de l’en-tête
 2662	Distance de l’en-tête
@@ -284,14 +284,14 @@
 2684	Les préréglages sont des usages, pas des normes de papier. Modifier un bord rend les marges personnalisées. La marge de reliure s’ajoute au bord intérieur, ou au bord supérieur si sa position l’indique.
 2685	Auteur de remplacement
 2686	Vide, hérite des métadonnées du livre.
-2687	Tri de l’auteur de remplacement
+2687	Tri de remplacement pour l’auteur
 2688	Vide, hérite des métadonnées du livre.
 2689	Description de remplacement
 2690	Vide, hérite des métadonnées du livre.
 2691	ISBN de remplacement
 2692	Vide, hérite des métadonnées du livre.
 2693	Langue de remplacement
-2694	Vide, hérite des métadonnées du livre. Indique la langue du PDF et de la page de titre générée ; le texte du livre est mis en page et coupé dans sa propre langue.
+2694	Vide, hérite des métadonnées du livre. Indique la langue du PDF et de la page de titre générée ; le texte du livre est mis en page et coupé dans sa propre langue.
 2695	Insérer une page de métadonnées
 2696	Producteur de remplacement
 2697	Vide, hérite des métadonnées du livre.

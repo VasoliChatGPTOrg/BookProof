@@ -286,7 +286,7 @@
 4786	Antes · {0}
 4787	Correspondências: {0} · arquivos: {1} · Antes / Depois · texto de substituição literal (sem substituição por expressão regular)\nAs alterações continuam como rascunhos de código-fonte. Desfazer substituição restaura o lote inteiro; Aplicar rascunhos o leva à Revisão.
 4788	Prévia da substituição
-4789	Substituir tudo exige resultados completos, sem truncamento, recursos pulados nem correspondências entre arquivos ou não mapeadas. Restrinja a pesquisa e tente novamente.
+4789	Substituir tudo exige resultados completos, sem truncamento, recursos ignorados nem correspondências entre arquivos ou não mapeadas. Restrinja a pesquisa e tente novamente.
 4790	Correspondências substituídas: {0}; arquivos com rascunho da Revisão: {1} · Desfazer substituição restaura o lote
 4791	Lote de substituições desfeito · outros rascunhos mantidos
 4792	Execute Localizar na sessão atual antes de substituir.

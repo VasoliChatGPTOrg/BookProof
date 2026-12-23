@@ -22,25 +22,25 @@
 3322	Sélectionnez un signet.
 3323	Sélectionnez une annotation.
 3324	Sélectionnez d’abord le texte à annoter.
-3325	Aucune page source ne suit dans le livre.
-3326	Aucune page source ne précède dans le livre.
+3325	Aucune page source après cet endroit dans le livre.
+3326	Aucune page source avant cet endroit dans le livre.
 3327	Ce livre n’a ni liste des pages ni repères de page.
-3328	Pages portant le libellé {1} : {0}
+3328	Pages portant le libellé {1} : {0}
 3329	Page source {0} · {1} sur {2}
-3330	Les pages source ont changé ; choisissez de nouveau la page.
+3330	Les pages source ont changé ; choisissez de nouveau la page.
 3331	Bibliographie
 3332	Titre
 3333	Insère les notices citées et celles incluses explicitement, mises en forme selon {0}, au curseur dans {1}, en une seule modification annulable.
-3334	Entrées : {0} · citations liées : {1}
-3335	Citations liées omises, car leur texte n’est plus dans l’ordre de lecture (spine) du livre : {0}.
+3334	Entrées : {0} · citations liées : {1}
+3335	Citations liées omises, car leur texte n’est plus dans l’ordre de lecture (spine) du livre : {0}.
 3336	Entrées
-3337	… et d’autres entrées : {0}.
+3337	… et d’autres entrées : {0}.
 3338	Insérer la bibliographie
-3339	Bibliographie insérée dans le brouillon, entrées : {0}.
-3340	Le document ou le curseur a changé pendant que la boîte de dialogue Bibliographie était ouverte ; rien n’a été inséré.
+3339	Bibliographie insérée dans le brouillon, entrées : {0}.
+3340	Le document ou le curseur a changé pendant que la boîte de dialogue Bibliographie était ouverte ; rien n’a été inséré.
 3341	Insère les notices citées et celles incluses explicitement, mises en forme selon {0}, après le dernier bloc de {1}, en une seule modification annulable.
 3342	Insère les notices citées et celles incluses explicitement, mises en forme selon {0}, dans un nouveau document après {1}, en une seule modification annulable.
-3343	Bibliographie insérée dans {1}, entrées : {0}.
+3343	Bibliographie insérée dans {1}, entrées : {0}.
 3344	Niveau de titre
 3345	Titre {0}
 3346	Emplacement
@@ -51,18 +51,18 @@
 3351	Inclure aussi ces notices lorsqu’elles ne sont pas citées
 3352	Liez d’abord une citation ou sélectionnez des notices dans les paramètres de la bibliographie.
 3353	Placez le curseur dans un chapitre de l’ordre de lecture du livre, ou choisissez un autre emplacement dans les paramètres de la bibliographie.
-3354	Format de citation : {0}. {1} Le style {2} du projet en décide ; choisissez un autre style sous Style de citation pour le changer.
+3354	Format de citation : {0}. {1} Le style {2} du projet en décide ; choisissez un autre style sous Style de citation pour le changer.
 3355	Les citations vont dans des notes de bas de page.
 3356	Les citations restent dans le texte.
-3357	{0} ne définit aucune bibliographie ; Insérer la bibliographie est donc refusé tant que c’est le style du projet.
-3358	Emplacement : {0}
+3357	{0} ne définit aucune bibliographie ; Insérer la bibliographie est donc refusé tant que c’est le style du projet.
+3358	Emplacement : {0}
 3359	Utiliser les paramètres
 3360	Les paramètres de la bibliographie sont enregistrés dans le projet. Le livre reste inchangé jusqu’à ce que Insérer la bibliographie ou Actualiser les utilise.
 3361	Rechercher des styles
 3362	Styles de citation
 3363	Aucun style ne correspond à la recherche.
 3364	Importer un fichier CSL…
-3365	Impossible d’utiliser le fichier de style : {0}
+3365	Impossible d’utiliser le fichier de style : {0}
 3366	{0} (importé)
 3367	{0} · style du projet
 3368	Langue des citations
@@ -70,7 +70,7 @@
 3370	Anglais (États-Unis)
 3371	Serbe (latin)
 3372	Serbe (cyrillique)
-3373	{0} · {1} · mis à jour {2}
+3373	{0} · {1} · mis à jour : {2}
 3374	Style fourni
 3375	Importé d’un fichier local et conservé dans le projet
 3376	auteur-date
@@ -79,19 +79,19 @@
 3379	étiquette
 3380	notes
 3381	format de citation non indiqué
-3382	Le style fourni a changé depuis que le projet l’a choisi (version enregistrée : {0}). L’utiliser de nouveau enregistre la version actuelle.
+3382	Le style fourni a changé depuis que le projet l’a choisi (version enregistrée : {0}). L’utiliser de nouveau enregistre la version actuelle.
 3383	L’aperçu met en forme toutes les parties du style qu’il utilise.
-3384	Éléments que l’aperçu ne met pas en forme ({0}) :
+3384	Éléments que l’aperçu ne met pas en forme ({0}) :
 3385	Choisissez un style pour afficher l’aperçu des citations et de la bibliographie.
-3386	Citations dans le livre (premières : {0} sur {1})
-3387	Le livre n’a encore aucune citation liée ; la bibliographie montre les premières notices de la bibliothèque.
+3386	Citations dans le livre (premières : {0} sur {1})
+3387	Le livre n’a encore aucune citation liée ; la bibliographie montre les premières notices de la bibliothèque.
 3388	Le projet n’a aucune référence à afficher en aperçu.
 3389	Ce style ne définit aucune bibliographie.
-3390	Impossible de créer l’aperçu : {0}
+3390	Impossible de créer l’aperçu : {0}
 3391	Utiliser le style
 3392	Le style de citation du projet est désormais {0}. Le texte des citations dans le livre est inchangé.
 3393	Met de nouveau en forme les citations générées par BookProof et la bibliographie générée selon {0} ({1}), dans l’ordre de lecture actuel du livre, afin que leurs numéros, positions et suffixes d’année suivent le livre. Le texte des citations liées et les citations générées que vous avez modifiées restent tels quels. Rien ne change tant que vous n’appliquez pas l’actualisation, qui est une seule modification annulable.
-3394	Modifications : {0} ; documents : {1}.
+3394	Modifications : {0} ; documents : {1}.
 3395	Les citations et la bibliographie générées correspondent déjà au style du projet et à l’ordre de lecture du livre.
 3396	Citation {0} · {1}#{2}
 3397	Entrée de bibliographie {0} · {1}#{2}
@@ -100,32 +100,32 @@
 3400	Numéro de note de la citation {0} · {1}#{2}
 3401	La citation {0} passe dans une note de bas de page · {1}#{2}
 3402	La citation {0} passe de sa note de bas de page au texte · {1}#{2}
-3403	Avant : {0}
-3404	Après : {0}
+3403	Avant : {0}
+3404	Après : {0}
 3405	(aucun)
 3406	Conservé tel quel
 3407	Toutes les citations générées et la bibliographie peuvent être actualisées.
-3408	Le texte lié à {0}#{1} reste « {2} » ; le style donne « {3} ».
-3409	La citation générée à {0}#{1} a été modifiée en « {2} » et reste ainsi ; le style donne « {3} ».
-3410	La citation générée à {0}#{1} se trouve dans le texte d’une citation liée et reste « {2} » ; le style donne « {3} ».
+3408	Le texte lié à {0}#{1} reste « {2} » ; le style donne « {3} ».
+3409	La citation générée à {0}#{1} a été modifiée en « {2} » et reste ainsi ; le style donne « {3} ».
+3410	La citation générée à {0}#{1} se trouve dans le texte d’une citation liée et reste « {2} » ; le style donne « {3} ».
 3411	Le style ne donne aucun texte pour {0}#{1}, qui reste tel quel.
 3412	La bibliographie générée à {0}#{1} contient autre chose que ses entrées générées et reste telle quelle.
-3413	La bibliographie générée à {0}#{1} ne commence pas par un titre en texte simple ; son titre « {2} » reste donc tel quel au lieu du titre enregistré « {3} ».
-3414	La note de bas de page de la citation générée à {0}#{1} contient plus que la citation « {2} » et reste telle quelle ; le style donne « {3} » dans le texte.
+3413	La bibliographie générée à {0}#{1} ne commence pas par un titre en texte simple ; son titre « {2} » reste donc tel quel au lieu du titre enregistré « {3} ».
+3414	La note de bas de page de la citation générée à {0}#{1} contient plus que la citation « {2} » et reste telle quelle ; le style donne « {3} » dans le texte.
 3415	Appliquer l’actualisation
-3416	Citations et entrées de bibliographie actualisées : {0} ; documents : {1}.
-3417	L’actualisation modifie la Révision. Sélectionnez un document de la Révision ; l’Original et le PDF sont en lecture seule.
+3416	Citations et entrées de bibliographie actualisées : {0} ; documents : {1}.
+3417	L’actualisation modifie la Révision. Sélectionnez un document de la Révision ; l’Original et le PDF sont en lecture seule.
 3418	L’importation d’une bibliothèque bibliographique est disponible dans l’application de bureau.
 3419	Bibliothèque locale
 3420	Bibliothèque du projet
 3421	Choisir une destination
 3422	Destination de l’importation
-3423	Notices : {0} · À importer : {1} · Doublons : {2} · Conflits : {3} · Non valides : {4}. Seules les nouvelles notices seront importées.
-3424	Notices bibliographiques importées : {0}.
+3423	Notices : {0} · À importer : {1} · Doublons : {2} · Conflits : {3} · Non valides : {4}. Seules les nouvelles notices seront importées.
+3424	Notices bibliographiques importées : {0}.
 3425	La bibliothèque locale a changé pendant que l’importation était ouverte. Relancez l’importation pour voir les notices actuelles.
 3426	Impossible de lire la bibliothèque bibliographique locale.
 3427	Importez d’abord une bibliothèque bibliographique dans le projet.
-3428	« {0} » lié sans modification du texte, notices : {1}.
+3428	« {0} » lié sans modification du texte, notices : {1}.
 3429	Rechercher une notice
 3430	Notices bibliographiques
 3431	Aucun localisateur
@@ -137,7 +137,7 @@
 3437	Paragraphe
 3438	Volume
 3439	Lier
-3440	Texte de citation « {0} » dans {1}. Le texte n’est pas réécrit.
+3440	Texte de citation « {0} » dans {1}. Le texte n’est pas réécrit.
 3441	édition {0}
 3442	Aucune citation n’est liée dans ce projet.
 3443	Délier
@@ -146,8 +146,8 @@
 3446	Toutes les citations du livre
 3447	Délier
 3448	Seuls les liens vers les notices de la bibliothèque sont supprimés. Le texte des citations, la bibliographie, les notes, les ID et les notices restent tels quels.
-3449	Liens de citation à supprimer : {0}.
-3450	Liens de citation supprimés : {0} ; le texte est inchangé.
+3449	Liens de citation à supprimer : {0}.
+3450	Liens de citation supprimés : {0} ; le texte est inchangé.
 3451	Notices citées, dans l’ordre
 3452	Préfixe
 3453	Suffixe
@@ -156,25 +156,25 @@
 3456	Descendre
 3457	Supprimer
 3458	Ajouter
-3459	La sélection ne contient pas une citation liée unique. Sélectionnez-la, ou liez le texte avec Lier l’existant.
-3460	« {0} » mis à jour, notices citées : {1} ; le texte est inchangé.
-3461	Au curseur dans {0}. La citation est mise en forme dans la langue « {1} » de son texte.
-3462	Texte sélectionné : « {0} »
+3459	La sélection ne contient pas une citation liée unique. Sélectionnez-la, ou liez le texte avec Lier l’existante.
+3460	« {0} » mis à jour, notices citées : {1} ; le texte est inchangé.
+3461	Au curseur dans {0}. La citation est mise en forme dans la langue « {1} » de son texte.
+3462	Texte sélectionné : « {0} »
 3463	Texte sélectionné
 3464	Le garder et ajouter la citation au curseur
 3465	Le remplacer par la citation
 3466	Ajoutez une notice pour voir la citation.
 3467	Insérer
-3468	Le curseur, le brouillon ou la bibliothèque a changé pendant la composition de la citation. Rien n’a été inséré ; ajoutez-la de nouveau.
+3468	Le curseur, le brouillon ou la bibliothèque a changé pendant la composition de la citation. Rien n’a été inséré ; ajoutez-la de nouveau.
 3469	La sélection, le brouillon ou la bibliothèque a changé. Sélectionnez de nouveau la citation pour la lier.
-3470	Citation « {0} » insérée dans {1}.
+3470	Citation « {0} » insérée dans {1}.
 3471	Les notices de la bibliothèque propre à ce projet. Rien n’est lu dans une bibliothèque en ligne. Un double-clic mène à l’endroit qui cite la notice.
-3472	Notices : {0} · citées : {1} · non citées : {2} · citations : {3} · endroits introuvables : {4}
+3472	Notices : {0} · citées : {1} · non citées : {2} · citations : {3} · endroits introuvables : {4}
 3473	Sources
 3474	Endroits qui citent la source
-3475	{0}. {1} — « {2} »
+3475	{0}. {1} — « {2} »
 3476	{0} · {1} {2}
-3477	{0} — « {1} » — {2}
+3477	{0} — « {1} » — {2}
 3478	le texte cité n’est plus dans le livre
 3479	le texte cité ne se distingue plus du même texte à proximité
 3480	le texte cité a été modifié
@@ -184,7 +184,7 @@
 3484	Cette source n’est pas citée dans la Révision.
 3485	Rechercher dans les sources
 3486	De {0}, bibliothèque {1}
-3487	Citations : {0}
+3487	Citations : {0}
 3488	Non citée
 3489	Lecture des sources du projet…
 3490	Aucune source ne correspond à la recherche.
@@ -196,13 +196,13 @@
 3496	Le livre n’a pas de bibliographie générée.
 3497	Aller à la bibliographie
 3498	Bibliographie ouverte dans {0}.
-3499	Relevez les repères de référence dans la couche de texte du scan, comparez chacun avec sa page numérisée, puis vérifiez-le ou corrigez-le. Les libellés observés et déduits restent non confirmés jusqu’à votre vérification ; le scan lui-même est seulement lu.
+3499	Relevez les repères de référence dans la couche de texte du scan, comparez chacun avec sa page numérisée, puis vérifiez-le ou corrigez-le. Les libellés observés et déduits restent non confirmés jusqu’à votre vérification ; le scan lui-même est seulement lu.
 3500	Système de référence
-3501	Définissez d’abord un système pour le scan : un nom et le préfixe imprimé avant ses numéros (A, B), ou aucun préfixe pour les numéros de page imprimés de l’édition.
+3501	Définissez d’abord un système pour le scan : un nom et le préfixe imprimé avant ses numéros (A, B), ou aucun préfixe pour les numéros de page imprimés de l’édition.
 3502	Nom du système
 3503	Préfixe des repères
 3504	Définir le système
-3505	Importer du scan
+3505	Importer depuis le scan
 3506	Vérifier
 3507	Corriger le libellé
 3508	Ajouter sur cette page du scan
@@ -210,7 +210,7 @@
 3510	Afficher dans le scan et le texte
 3511	Coordonnées
 3512	Coordonnée sélectionnée
-3513	Coordonnées : {0} ; observées : {1}, déduites : {2}, vérifiées : {3}, sans provenance : {4} · incertaines : {5} · non placées : {6}
+3513	Coordonnées : {0} ; observées : {1}, déduites : {2}, vérifiées : {3}, sans provenance : {4} · incertaines : {5} · non placées : {6}
 3514	observée
 3515	déduite
 3516	vérifiée
@@ -220,23 +220,23 @@
 3520	aucune page imprimée lue
 3521	aucune page de scan
 3522	d’un autre scan
-3523	lu comme « {0} »
+3523	lu comme « {0} »
 3524	lu aussi comme {0}
 3525	libellé répété
-3526	{0} : « {1} »
+3526	{0} : « {1} »
 3527	non placée dans le texte
 3528	emplacement perdu dans le texte
-3529	Importation de {0} : ajoutées : {1}, déjà relevées : {2}, conformes aux emplacements existants : {3}, en conflit avec eux : {4}, non placées : {5}.
-3530	Les libellés de ce système ne se distinguent pas des nombres ordinaires du scan ; ajoutez-les sur leur page de scan.
-3531	Le scan n’a pas de couche de texte où lire les repères ; ajoutez les libellés sur leur page de scan.
+3529	Importation de {0} : ajoutées : {1}, déjà relevées : {2}, conformes aux emplacements existants : {3}, en conflit avec eux : {4}, non placées : {5}.
+3530	Les libellés de ce système ne se distinguent pas des nombres ordinaires du scan ; ajoutez-les sur leur page de scan.
+3531	Le scan n’a pas de couche de texte où lire les repères ; ajoutez les libellés sur leur page de scan.
 3532	Coordonnée {0} vérifiée avec le scan.
 3533	Coordonnée {0} corrigée et vérifiée.
 3534	Coordonnée {0} ajoutée à la page PDF {1}.
 3535	Le système {0} est défini.
-3536	« {0} » n’est pas un libellé de ce système.
+3536	« {0} » n’est pas un libellé de ce système.
 3537	Coordonnée {0} affichée à la page PDF {1}.
-3538	Le livre, le scan ou les systèmes de référence ont changé ; rien n’a été affiché.
-3539	Recherchez une référence canonique telle que A51, B75, 514a ou A51–53 dans les systèmes de référence de ce projet. Les localisateurs viennent du texte seul : la redistribution du texte, les polices, le zoom, la vue de lecture et le profil d’impression ne les changent pas, et ce ne sont ni les repères de page source du livre ni des numéros de page générés à l’impression. Copiez la citation sélectionnée avec son localisateur, ou exportez une copie EPUB qui montre les références d’un système.
+3538	Le livre, le scan ou les systèmes de référence ont changé ; rien n’a été affiché.
+3539	Recherchez une référence canonique telle que A51, B75, 514a ou A51–53 dans les systèmes de référence de ce projet. Les localisateurs viennent du texte seul : la redistribution du texte, les polices, le zoom, la vue de lecture et le profil d’impression ne les changent pas, et ce ne sont ni les repères de page source du livre ni des numéros de page générés à l’impression. Copiez l’extrait sélectionné avec son localisateur, ou exportez une copie EPUB qui montre les références d’un système.
 3540	Système
 3541	Tous les systèmes
 3542	Localisateur
@@ -246,55 +246,55 @@
 3546	Extrait
 3547	Copier l’extrait
 3548	Afficher les références au curseur dans la barre d’état
-3549	Le choix pour la barre d’état n’a pas été conservé : ce projet contient des paramètres d’affichage des références issus d’une version plus récente de BookProof.
+3549	Le choix pour la barre d’état n’a pas été conservé : ce projet contient des paramètres d’affichage des références issus d’une version plus récente de BookProof.
 3550	Afficher les libellés de référence à côté du texte en vues Code et Visuel
-3551	Le choix d’afficher les libellés à côté du texte n’a pas été conservé : ce projet contient des paramètres d’affichage des références issus d’une version plus récente de BookProof.
+3551	Le choix d’afficher les libellés à côté du texte n’a pas été conservé : ce projet contient des paramètres d’affichage des références issus d’une version plus récente de BookProof.
 3552	Écrire aussi le système comme liste des pages de l’EPUB (pagination d’une seule édition source)
 3553	Exporter l’EPUB avec les références…
-3554	Aucun système de référence choisi ne lit « {0} » comme un libellé ou une plage.
-3555	Trouvés : {0}, ambigus : {1}, incomplets : {2}, non placés : {3}, manquants : {4}.
-3556	{0} · {1} · trouvé à « {2} » dans {3}
-3557	{0} · {1} · ambigu : {2} à « {3} » dans {4}
-3558	{0} · {1} · plage incomplète : {2} à « {3} » dans {4}
+3554	Aucun système de référence choisi ne lit « {0} » comme un libellé ou une plage.
+3555	Trouvés : {0}, ambigus : {1}, incomplets : {2}, non placés : {3}, manquants : {4}.
+3556	{0} · {1} · trouvé à « {2} » dans {3}
+3557	{0} · {1} · ambigu : {2} à « {3} » dans {4}
+3558	{0} · {1} · plage incomplète : {2} à « {3} » dans {4}
 3559	{0} · {1} · connu, mais non placé dans le texte ({2})
 3560	{0} · {1} · aucune coordonnée ne porte ce libellé
-3561	À la sélection : {0}
+3561	À la sélection : {0}
 3562	Aucune coordonnée de référence ne contient la sélection.
 3563	Définissez d’abord un système de référence dans Coordonnées source.
 3564	Le livre ou ses systèmes de référence ont changé pendant que les localisateurs de référence étaient ouverts. Ouvrez-les de nouveau.
 3565	Affichage de {0} dans {1}.
-3566	« {0} » ({1})
+3566	« {0} » ({1})
 3567	Sélectionnez du texte dans la Révision avant d’ouvrir les localisateurs de référence pour le citer avec son localisateur.
-3568	{0} est répété ou incertain dans son système ; vérifiez-le avant de citer.
+3568	{0} est répété ou incertain dans son système ; vérifiez-le avant de citer.
 3569	Aucune coordonnée de {0} ne contient la sélection.
-3570	Aucun système choisi n’a de coordonnée qui contient la sélection ; il n’y a donc pas de localisateur à copier.
-3571	Copié : {0}
-3572	Copie EPUB exportée ; repères de référence de {1} : {0}, dont dans la liste des pages : {2}. Le projet et sa Révision sont inchangés.
-3573	Repères déjà présents dans le livre, conservés et non réécrits : {0}.
-3574	Coordonnées omises, sans emplacement dans le texte : {0} ; libellés répétés ou incertains, sans sémantique de page : {1} ; repères placés au début de leur élément : {2}.
-3575	Le livre a déjà une liste des pages ou des repères de page, qui ont été conservés ; les références sont seulement des repères lisibles.
-3576	{0} est canonique pour l’œuvre et non la pagination d’une seule édition ; aucune liste des pages n’a donc été écrite.
-3577	Le livre n’a pas de document de navigation ; aucune liste des pages n’a donc été écrite.
-3578	Comparez une référence canonique telle que 1094a1 ou A19 dans la Révision, l’Original et le scan. Les libellés identiques d’un même système correspondent directement ; un autre système n’est atteint que par les correspondances que vous avez confirmées, jamais par un texte semblable. Les correspondances manquantes, répétées, incertaines, multiples ou contradictoires sont énumérées, pas devinées. Afficher une correspondance ne déplace que le volet de sa source.
+3570	Aucun système choisi n’a de coordonnée qui contient la sélection ; il n’y a donc pas de localisateur à copier.
+3571	Copié : {0}
+3572	Copie EPUB exportée ; repères de référence de {1} : {0}, dont dans la liste des pages : {2}. Le projet et sa Révision sont inchangés.
+3573	Repères déjà présents dans le livre, conservés et non réécrits : {0}.
+3574	Coordonnées omises, sans emplacement dans le texte : {0} ; libellés répétés ou incertains, sans sémantique de page : {1} ; repères placés au début de leur élément : {2}.
+3575	Le livre a déjà une liste des pages ou des repères de page, qui ont été conservés ; les références sont seulement des repères lisibles.
+3576	{0} est canonique pour l’œuvre et non la pagination d’une seule édition ; aucune liste des pages n’a donc été écrite.
+3577	Le livre n’a pas de document de navigation ; aucune liste des pages n’a donc été écrite.
+3578	Comparez une référence canonique telle que 1094a1 ou A19 dans la Révision, l’Original et le scan. Les libellés identiques d’un même système correspondent directement ; un autre système n’est atteint que par les correspondances que vous avez confirmées, jamais par un texte semblable. Les correspondances manquantes, répétées, incertaines, multiples ou contradictoires sont énumérées, pas devinées. Afficher une correspondance ne déplace que le volet de sa source.
 3579	Sources à comparer
 3580	Scan
 3581	Comparer
 3582	Choisissez au moins une source à comparer.
-3583	Exacts : {0}, ambigus : {1}, incomplets : {2}, non placés : {3}, manquants : {4}, contradictoires : {5}.
-3584	Un localisateur correspond à plusieurs dans : {0} ; choisissez l’endroit.
-3585	« {0} » n’est pas un localisateur du système choisi.
-3586	Enregistré : {0} correspond à {1}. Utilisez Annuler pour supprimer cette correspondance.
+3583	Exacts : {0}, ambigus : {1}, incomplets : {2}, non placés : {3}, manquants : {4}, contradictoires : {5}.
+3584	Un localisateur correspond à plusieurs dans : {0} ; choisissez l’endroit.
+3585	« {0} » n’est pas un localisateur du système choisi.
+3586	Enregistré : {0} correspond à {1}. Utilisez Annuler pour supprimer cette correspondance.
 3587	Correspondance {0} = {1} supprimée. Utilisez Annuler pour la rétablir.
 3588	{0} ({1})
 3589	même libellé
-3590	correspondance confirmée : {0}
+3590	correspondance confirmée : {0}
 3591	aucune base indiquée
 3592	(couvre plus ou moins que le localisateur comparé)
-3593	à « {0} » dans {1}
+3593	à « {0} » dans {1}
 3594	aux pages de scan {0}–{1}
 3595	à la page de scan {0}
 3596	exact {0}
 3597	en contradiction avec le localisateur comparé, trouvé {0}
-3598	ambigu, endroits : {0}, aucun choisi
-3599	incomplet : une limite de la plage n’est pas placée
+3598	ambigu, endroits : {0}, aucun choisi
+3599	incomplet : une limite de la plage n’est pas placée
 3600	connu, mais non placé dans cette source

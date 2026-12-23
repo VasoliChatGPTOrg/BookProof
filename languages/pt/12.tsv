@@ -22,8 +22,8 @@
 3322	Selecione um marcador.
 3323	Selecione uma anotação.
 3324	Selecione primeiro o texto a anotar.
-3325	Não há página da edição posterior no livro.
-3326	Não há página da edição anterior no livro.
+3325	Não há página posterior da edição no livro.
+3326	Não há página anterior da edição no livro.
 3327	Este livro não tem lista de páginas nem marcas de página.
 3328	Páginas com o rótulo {1}: {0}
 3329	Página da edição {0} · {1} de {2}
@@ -216,9 +216,9 @@
 3516	verificada
 3517	sem proveniência
 3518	Página do PDF {0}
-3519	impresso {0}
+3519	impressa {0}
 3520	nenhuma página impressa lida
-3521	nenhuma página digitalizada
+3521	sem página digitalizada
 3522	de outra digitalização
 3523	lido como “{0}”
 3524	também lido como {0}
@@ -236,7 +236,7 @@
 3536	“{0}” não é um rótulo deste esquema.
 3537	{0} é mostrada na página {1} do PDF.
 3538	O livro, a digitalização ou os sistemas de referência mudaram; nada foi mostrado.
-3539	Localize uma referência canônica, como A51, B75, 514a ou A51–53, nos esquemas de referência deste projeto. Os localizadores vêm somente do texto: refluxo, fontes, zoom, a exibição de leitura e o perfil de impressão não os alteram, e eles não são as marcas de página de origem do livro nem os números de página gerados na impressão. Copie a citação selecionada com o localizador ou exporte uma cópia do EPUB que mostre as referências de um esquema.
+3539	Localize uma referência canônica, como A51, B75, 514a ou A51–53, nos esquemas de referência deste projeto. Os localizadores vêm somente do texto: refluxo, fontes, zoom, a exibição de leitura e o perfil de impressão não os alteram, e eles não são as marcas de página da edição no livro nem os números de página gerados na impressão. Copie o trecho selecionado com o localizador ou exporte uma cópia do EPUB que mostre as referências de um esquema.
 3540	Esquema
 3541	Todos os esquemas
 3542	Localizador
@@ -253,9 +253,9 @@
 3553	Exportar EPUB com referências…
 3554	Nenhum esquema de referência escolhido lê “{0}” como rótulo ou intervalo.
 3555	Encontradas: {0}; ambíguas: {1}; incompletas: {2}; não posicionadas: {3}; ausentes: {4}.
-3556	{0} · {1} · encontrada em “{2}” em {3}
-3557	{0} · {1} · ambígua: {2} em “{3}” em {4}
-3558	{0} · {1} · intervalo incompleto: {2} em “{3}” em {4}
+3556	{0} · {1} · encontrada em “{2}”, em {3}
+3557	{0} · {1} · ambígua: {2} em “{3}”, em {4}
+3558	{0} · {1} · intervalo incompleto: {2} em “{3}”, em {4}
 3559	{0} · {1} · conhecida, mas não posicionada no texto ({2})
 3560	{0} · {1} · nenhuma coordenada tem este rótulo
 3561	Na seleção: {0}
@@ -290,7 +290,7 @@
 3590	correspondência confirmada: {0}
 3591	nenhuma base indicada
 3592	(abrange mais ou menos que o localizador comparado)
-3593	em “{0}” em {1}
+3593	em “{0}”, em {1}
 3594	nas páginas digitalizadas {0}–{1}
 3595	na página digitalizada {0}
 3596	exata {0}

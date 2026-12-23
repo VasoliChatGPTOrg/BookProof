@@ -51,7 +51,7 @@
 4851	Sélectionnez d’abord la plage source à transformer.
 4852	Lignes dépassant encore {1} colonnes après la mise en forme : {0}.
 4853	Mettre en forme la limite de ligne source.
-4854	Attributs modifiés, ainsi que toutes les références à un ID renommé. Annuler inverse la modification.
+4854	Attributs modifiés, ainsi que toutes les références à un ID renommé. Annuler défait la modification.
 4855	La sélection a changé avant l’application des attributs.
 4856	Les attributs n’ont pas pu être modifiés : {0}
 4857	Attributs inchangés.
@@ -108,7 +108,7 @@
 4908	Activer ou désactiver la mise en forme en ligne
 4909	Sélectionnez un texte du corps XHTML pris en charge, sans couper le balisage.
 4910	La sélection coupe une référence de caractère XML. Sélectionnez le caractère entier.
-4911	Saisissez une balise de langue BCP 47 bien formée, par exemple sr-Latn, sr-Cyrl ou en-GB. Utilisez Hériter ou Inconnue pour un réglage de langue vide.
+4911	Saisissez une balise de langue BCP 47 bien formée, par exemple sr-Latn, sr-Cyrl ou en-GB. Utilisez Hériter ou Langue inconnue pour un réglage de langue vide.
 4912	Les balises de langue sont limitées à {0} caractères.
 4913	Normaliser les classes de mise en forme générées
 4914	Supprimer la balise fermante
@@ -133,7 +133,7 @@
 4933	La valeur demandée pour {0} dans {1} ne peut pas être résolue avec le modèle CSS pris en charge. Rien n’a été modifié.
 4934	La feuille de style générée « {0} » pour la mise en forme directe a été modifiée hors des commandes de mise en forme. Son CSS existant a été conservé.
 4935	La feuille de style générée « {0} » pour la mise en forme directe est endommagée. Réparez-la en vue Code ou restaurez-la avant d’appliquer d’autres mises en forme directes.
-4936	Liez la feuille de style de mise en forme directe après les autres styles de l’en-tête du livre.
+4936	Liez la feuille de style de mise en forme directe après les autres styles de l’élément head du livre.
 4937	Corrigez le brouillon XHTML avant d’appliquer un style de paragraphe.
 4938	Titre {0}
 4939	La Révision a changé pendant l’import d’une image. Votre livre et vos brouillons actuels ont été conservés.
@@ -198,7 +198,7 @@
 4998	Normalisation Unicode canonique
 4999	{0} · {1} vers {2}
 5000	Décomposer la ligature de présentation
-5001	Joindre une coupure de ligne probable d’OCR
+5001	Réunir une ligne probablement coupée par l’OCR
 5002	Placez un seul curseur dans le corps du texte XHTML pour insérer ce caractère.
 5003	Ponctuation simple
 5004	Laissé tel quel : les guillemets de la langue de ce texte ne sont pas connus. Déclarez la langue ou choisissez la ponctuation simple.
@@ -256,7 +256,7 @@
 5056	Configuration de Studio non valide. Les dimensions de la fenêtre, les délais des opérations et les limites de rendu et de cache PDF doivent être des valeurs positives valides ; les temporisations peuvent être nulles.
 5057	Langue…
 5058	Licences et mentions de tiers
-5059	Papier du document clair
+5059	Papier clair du document
 5060	Aperçu lié · modifiable
 5061	Ressource fournie manquante : {0}
 5062	Échec de la vérification native des PDF, images et polices.
@@ -265,7 +265,7 @@
 5065	Aucun PDF
 5066	Éditeur EPUB
 5067	Ouvrir la feuille de style
-5068	Ouverture effectuée : {0}
+5068	Ouvert : {0}
 5069	PDF Original
 5070	PDF
 5071	Alignement PDF

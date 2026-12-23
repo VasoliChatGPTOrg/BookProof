@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Mutatione visibile sequente ({0})
+3903	Nulla mutatione selecta
+3904	Pendente
+3905	Mutatione visibile precedente ({0})
+3906	Copiat illu testu de illu Originale in illa Revisione (Originale → Revisione); illu Originale numquam se mutat.
+3907	Restaurare originale
+3908	Revisu
+3909	Movere Codice et Figura insembla
+3910	Move insembla illos quadros de ista fonte. Si mutas ista preferentia, ambas illas positiones sunt conservatas.
+3911	In pare
+3912	{0} · {1}. {2}
+3913	Mettere in pare sequet illu quadru activu. Illos quadros esclusos remanent liberos.
+3914	Ligatu
+3915	Ad manu
+3916	Mettere in pare
+3917	Mette in pare illas fontes selectas con illu quadru activu.
+3918	Optiones de motu pare
+3919	A=A
+3920	Mutationes: {0} · labore in ista machina
+3921	Illa mutatione selecta non abet plus una sola ancora in illu Originale. Selige una mutatione presente.
+3922	Illas altras fontes sequunt sole quando navigas in una fonte selecta.
+3923	Illas positiones remanent liberas usque ad Mettere in pare.
+3924	Motu pare: {0} · {1}
+3925	Gruppu de motu pare: {0} · illos quadros esclusos remanent liberos
+3926	Illos quadros in pare currunt lene ad illu passu de illu quadru que ducet.
+3927	Illos quadros in pare mostrant ad subitu illu passu de illu quadru que ducet.
+3928	Revisas: {0} / {1}
+3929	Elige una meta .json pro illa relatione de revisione de illa comparatione.
+3930	Illa relatione de revisione de illa comparatione debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+3931	Illa comparatione fuit mutata dum tu eligis illa meta; esporta de novo illa relatione de revisione.
+3932	Relatione de revisione esportata. Differentias: {0} (non resolutas {1}, revisas {2}, saltatas {3}, restauratas {4}).
+3933	Cartas de fonte que differunt: {0}.
+3934	Illas fontes XHTML et CSS sunt pares.
+3935	Mutatione 1 de 24 · Correctione OCR
+3936	Cambiare locos de quadros de testu
+3937	Applicare correctione et vadere ad illa sequente
+3938	Comparare notas de pede et de fine
+3939	Comparare testu principale
+3940	Comparare testu principale et notas de pede
+3941	Prima mutatione visibile
+3942	Ultima mutatione visibile
+3943	Nulla mutatione concordat con illos cribros presentes.
+3944	Aperi unu originale et una revisione per comparare illu contentu.
+3945	Restaurare testu originale de mutatione selecta
+3946	Primu selige una mutatione visibile.
+3947	Activare aut disactivare mutationes per carta
+3948	Ignorare aut contare lineolas asconsas in comparatione
+3949	Ignorare aut contare ispatios in comparatione
+3950	Includere aut escludere testu asconsu in comparatione
+3951	Segnare revisu aut non revisu
+3952	Comparare fontes XHTML et CSS
+3953	Aperi unu Originale et una Revisione per comparare suas fontes.
+3954	Acceptare Revisione pro mutatione selecta
+3955	Acceptare pecias visibiles in carta selecta…
+3956	Acceptare coda visibile de Mutationes…
+3957	Selige una mutatione visibile con una carta de fonte ante de previdere istu ambitu.
+3958	Applica illa correctione pendente aut restaura suu testu de Revisione ante de acceptare unu cumulu.
+3959	Illa comparatione aut illu ambitu de illu cumulu fuit mutatu. Aperi de novo illa previsione de illu cumulu.
+3960	Unitate de testu
+3961	Confirmare mutatione
+3962	Emendare ad manu
+3963	Saltare mutatione
+3964	Segnare non resolutu
+3965	Mutationes selectas
+3966	Revidere mutationes selectas
+3967	Relatione de revisione de comparatione
+3968	Mutatione {0} saltata; illa remanet non revisa et illos libros non sunt mutatos.
+3969	Illa mutatione selecta non abet decisione de tollere.
+3970	Mutatione {0} est de novo non resoluta; illos libros conservant cata emendatione.
+3971	Selige una aut plus mutationes in illa lista Mutationes; Ctrl aut Shift adiunget ad illa selectione.
+3972	Aperi ambos illos libros et laxa finire illa comparatione ante de esportare illa relatione de revisione.
+3973	Tipografia equale
+3974	Aperi Comparare per usare tipografia equale in ambos illos quadros de Figura.
+3975	Elige una carta .bpworkspace pro illa officina.
+3976	{0} ({1})
+3977	Illa carta de illa officina non se potet legere.
+3978	Illa carta de illa officina abet plus de {0} caracteres.
+3979	Illa carta de illa officina debet usare una via altra de illas fontes apertas.
+3980	Numeru maximu de officinas proprias que se potent conservare: {0}.
+3981	Cartas de officina de illa versione {0} non sunt admissas.
+3982	Illa officina nominat {0} plus de una vice.
+3983	Illa causa "{0}" de illa officina non est valida.
+3984	Illa officina non mostrat nulla isceda de illa fascia.
+3985	Illa officina se aperit con illa isceda "{0}", que illa non mostrat.
+3986	Illa dispositione de illa officina non pertinet ad suu genere de labore.
+3987	Una officina, una isceda de illa fascia aut unu gruppu debet abere unu nome de {0} caracteres aut menus.
+3988	Applicare minutas
+3989	Mundare HTML
+3990	Continuu
+3991	Papiru oscuru de documentu
+3992	Iectare minuta
+3993	EPUB integru
+3994	Nota de pede
+3995	HTML
+3996	Imagine
+3997	Ligame
+3998	Presentatione
+3999	Proba de lingua
+4000	Mutare mesura de colomnas…
+4001	Regla de mesura
+4002	Mesura
+4003	Istructura
+4004	Tabla
+4005	Profilu
+4006	Articlu de contentu
+4007	Referentias
+4008	Ligame de rete
+4009	Emendare CSS
+4010	Libru integru
+4011	Ambitu de fonte
+4012	Applicare selectas
+4013	Applicare totas
+4014	Emendare contentu
+4015	Ordine de ispina
+4016	Lingua de libru
+4017	Coperta
+4018	Identificatores
+4019	Sarcina
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Esportare relatione
+4024	Ambitu de proba
+4025	Probas
+4026	Lingua de selectione
+4027	Adiungere parabola
+4028	Ignorare
+4029	Listas de cambios…
+4030	Autocorrectione
+4031	Corrigere errores OCR
+4032	Normalizare tipografia
+4033	Munditia
+4034	Optiones…
+4035	Munditia de testu
+4036	Problema precedente
+4037	Problema sequente
+4038	Observationes
+4039	Problemas
+4040	Gravitate
+4041	Profilos
+4042	EPUBCheck
+4043	Totos illos problemas
+4044	OCR
+4045	Cribru de problemas
+4046	In paginas
+4047	Limites de massas
+4048	Formatura directa
+4049	Differentias OCR
+4050	Panellu de circare
+4051	Circare
+4052	Plus panellos
+4053	Emendare
+4054	Emendare fonte
+4055	Lectura de probas
+4056	Comparatione plena
+4057	Dispositione parata
+4058	Insertare fila
+4059	Cancellare fila
+4060	Insertare colomna
+4061	Cancellare colomna
+4062	Filas et colomnas
+4063	Proprietates de cella
+4064	Cellas
+4065	Fila de testa
+4066	Proprietates de tabla
+4067	Cambiare imagine
+4068	Testu alternu
+4069	Dispositione
+4070	Vadere ad referentia
+4071	Renumerare
+4072	Emendare referentia
+4073	Emendare ligame
+4074	Aperire meta
+4075	Applicare minuta
+4076	Tropare in fonte
+4077	Citationes
+4078	Relegere
+4079	Iscriptiones et indice
+4080	Segnare articlu de indice
+4081	Zotero
+4082	Iungere
+4083	Renovare registros
+4084	API de rete
+4085	Relegere API de rete Zotero
+4086	Disiungere API de rete Zotero
+4087	Comintiare comparatione
+4088	Dispositiones de officina
+4089	{0} · presente
+4090	Comparatione ad tres
+4091	Officinas
+4092	{0} · presente
+4093	Officina: {0}. Dispositione: {1}.
+4094	Adiungere citatione
+4095	Bibliografia
+4096	Ordinationes de bibliografia
+4097	Istilu de citatione
+4098	Emendare citatione
+4099	Ligare presente
+4100	Disligare citationes
+4101	Biblioteca Zotero
+4102	Adiungere ad indice
+4103	Adiungere colomna depost
+4104	Adiungere colomna ante
+4105	Adiungere fila susu
+4106	Adiungere fila iosu
+4107	Illa ancora se facet meta de ligame in {0}. Suu ID debet essere unu solu in istu documentu; illu testu vicinu et illos altros ID non se mutant.
+4108	ID de ancora
+4109	Applicare nota de pede
+4110	Applicare imagine
+4111	Applicare segnu de pagina
+4112	Elige una imagine in istu libru
+4113	Prima fila: {0}
+4114	Usare prima fila como testas de colomnas
+4115	Filas: {0} × colomnas: {1}
+4116	Illu testu selectu ducet ad illa meta electa con una referentia interna relativa; illu testu ipsu non se mutat.
+4117	Meta
+4118	{0} — {1}
+4119	Cancellare colomna de tabla
+4120	Cancellare fila de tabla
+4121	Emendare iscriptione de figura
+4122	Emendare iscriptione de tabla
+4123	Pittaciu de ligame de tornu
+4124	Testu de nota de pede
+4125	Crea aut emenda insembla illa referentia de illa nota, suu corpu et illos ligames de tornu. Illas minutas validas pendentes se applicant ante, in unu passu de Disfacere ad parte. Illa formatura in linea et illos ID presentes sunt conservatos.
+4126	Illos numeros sequunt illu ordine de lectura de illa ispina; una nota con plus referentias conservat unu numeru et suos ligames de tornu illu mostrant. Tolle illu segnu de una fila per conservare suu pittaciu. Segnos sine cifras numquam se mutant.
+4127	{0}: {1} → {2} (ligames de tornu: {3})
+4128	Referentias con numeru in ordine de lectura: {0}; pittacios que se mutant: {1}.
+4129	Pittaciu de referentia
+4130	Referentia: {0} · Nota: {1} · Referentias que venent: {2}
+4131	Testu alternu (vacuu pro una imagine de ornamentu)
+4132	Descriptione (titlu)
+4133	Elige una imagine presente aut importa una carta PNG, JPEG, GIF aut WebP. Da testu alternu, mesuras si voles, et una descriptione de titlu. Illas imagines ia registratas usant illa minuta commune et illa istoria de Disfacere.
+4134	Altura in puntos de tela (vacuu = automatica)
+4135	Importare aut registrare una imagine renovat illu manifestu EPUB et applicat illas minutas validas pendentes in unu puntu de Disfacere ad parte. Minutas non validas arrestant illa importatione et remanent integras.
+4136	Largura in puntos de tela (vacuu = automatica)
+4137	Importare carta de imagine
+4138	Illu indice in {0} continet ia istu vocablu. Locos citatos: {1}; istu locu se adiunget como illu sequente.
+4139	Unu articlu novu pro istu vocablu se adiunget ad illu indice in {0}.
+4140	Vocablu de indice
+4141	Insertare
+4142	Insertare tabla
+4143	Insertare referentia
+4144	Insertare aut emendare nota de pede
+4145	Insertare aut emendare imagine
+4146	Insertare aut emendare segnu de pagina
+4147	Insertare aut emendare tabla
+4148	Illu libru non abet rubricas, figuras, tablas aut ancoras con unu ID solu suu.
+4149	Inserta unu segnu vacuu con sensu, sine adiungere ispatios aut testu visibile. Emenda suu pittaciu impressu et suu ID XML, que debet essere unu solu. Illos ligames XML locales ad unu segnu renominatu se renovant insembla; illas minutas validas facent unu passu de Disfacere ad parte.
+4150	ID de segnu (nome XML)
+4151	Pittaciu de pagina impressa
+4152	Illu profilu activu de validatione non permittet illos elementos aut attributos que ista nota de pede volet.
+4153	Illu profilu activu de validatione non permittet elementos de imagine con attributos de fonte et de testu alternu.
+4154	Illu profilu activu non permittet illos elementos aut attributos que istu segnu de pagina volet.
+4155	Renumerare
+4156	Ancora
+4157	Referentia interna
+4158	Aliniatura de imagine
+4159	Articlu de indice
+4160	Adunare cellas
+4161	Renumerare notas de pede
+4162	Dividere cella
+4163	Tabla de memoria de copias
+4164	Iscriptione
+4165	Colomnas
+4166	Filas, colomnas, testas et iscriptiones usant illa istoria commune de Disfacere de illas minutas. Contentu de cellas adunatas, gruppos de filas et ligames de testas sunt conservatos ubi cellas remanent. Cancellare una fila aut una colomna tollet illas cellas que solu illa abet. Istructuras non admissas remanent in Codice.
+4167	Usare prima fila como testas de colomnas
+4168	Pone illu cursore in unu paragrafu aut una rubrica. Una tabla XHTML nova con sensu se insertat depost illu.
+4169	Operatione de tabla
+4170	Filas
+4171	Tabla con filas: {0}, colomnas: {1}; illa cella selecta comintiat in fila {2}, colomna {3}.
+4172	Activare aut disactivare colomna de testa
+4173	Activare aut disactivare fila de testa
+4174	Metas ID in illas minutas presentes
+4175	Insertare aut emendare ligame
+4176	Elige unu ID presente aut iscribe una referentia locale de illu libru aut una URL http, https, mailto aut tel. Illas metas internas se probant con illas minutas presentes. Illas mutationes usant illa minuta commune et illa istoria de Disfacere.
+4177	Referentia de ligame
+4178	#id-presente, capitlu.xhtml#id-presente aut https://example.com
+4179	Illu profilu activu de validatione non permittet ligames novos aut mutatos. Potes tollere unu ligame presente et conservare suu testu et illos attributos de illu autore.
+4180	Tollere ligame
+4181	Nota de fine insertata; suu corpu est in {0}.
+4182	Illu contestu de illa nota de pede fuit mutatu dum illu emendatore era apertu. Tuas emendationes plus novas fuerunt conservatas.
+4183	Referentia, corpu et ligames de tornu de illa nota de pede renovatos.
+4184	«{0}» adiuntu ad illu indice in {1}.
+4185	Indice generatu de novo. Articlos in {1}: {0}.
+4186	Articlos que illu indice in {1} abere abet: {0}. Locos segnatos que se adiungunt: {2}; locos citatos sine segnu in illu testu que se tollent: {3}.
+4187	{0}  ({1})
+4188	Vadere ad locu
+4189	Istu articlu non ducet ad nullu locu segnatu. Illu est conservatu como est iscriptu.
+4190	Indice
+4191	Istu locu non se potet tropare in illa minuta presente de {0}. Corrige aut applica illa minuta.
+4192	Locos segnatos
+4193	Illu indice se leget…
+4194	Illu indice in {1} est renovatu. Articlos: {0}.
+4195	Articlos de indice
+4196	Illu libru non abet vocablos segnatos pro illu indice. Primu segna vocablos con Segnare articlu de indice.
+4197	Tollere illa referentia {0}? Est illa ultima referentia ad sua nota, et per istu illu corpu de illa nota in {1} se cancellat et: «{2}». Disfacere restaurat ambos.
+4198	Tollere illa referentia {0} et suu ligame de tornu? Illu corpu de illa nota remanet pro illas altras referentias: {1}.
+4199	Insertare indice
+4200	Illu profilu activu de validatione non permittet illu elementu de imagine aut illos attributos que voles.

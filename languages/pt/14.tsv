@@ -10,7 +10,7 @@
 3910	Vincula as áreas visíveis dentro desta origem. Alterar esta preferência mantém as duas posições.
 3911	Sincronizar
 3912	{0} · {1}. {2}
-3913	Sincronizar agora alinha a partir do painel ativo. Os painéis excluídos continuam independentes.
+3913	Sincronizar agora alinha a partir do painel ativo. Os painéis deixados de fora continuam independentes.
 3914	Travada
 3915	Manual
 3916	Sincronizar agora
@@ -22,14 +22,14 @@
 3922	A navegação em uma origem selecionada é acompanhada automaticamente.
 3923	As posições ficam independentes até você usar Sincronizar agora.
 3924	Sincronização {0} · {1}
-3925	Grupo de sincronização: {0} · painéis excluídos continuam independentes
+3925	Grupo de sincronização: {0} · painéis deixados de fora continuam independentes
 3926	Os painéis sincronizados deslizam até a passagem do painel que você move.
 3927	Os painéis sincronizados mostram de imediato a passagem do painel que você move.
 3928	Conferidas: {0} / {1}
 3929	Escolha um destino .json para o relatório de conferência da comparação.
 3930	O relatório de conferência da comparação deve usar um caminho diferente do Original, da Revisão, do PDF e do projeto de entrada.
 3931	A comparação mudou durante a escolha do destino; exporte novamente o relatório de conferência.
-3932	Relatório de conferência exportado. Diferenças: {0} (não resolvidas: {1}, conferidas: {2}, puladas: {3}, restauradas: {4}).
+3932	Relatório de conferência exportado. Diferenças: {0} (não resolvidas: {1}, conferidas: {2}, ignoradas: {3}, restauradas: {4}).
 3933	Arquivos de código-fonte com diferenças: {0}.
 3934	O código-fonte XHTML e CSS é idêntico.
 3935	Alteração 1 de 24 · Correção de OCR
@@ -65,7 +65,7 @@
 3965	Alterações selecionadas
 3966	Conferir alterações selecionadas
 3967	Relatório de conferência da comparação
-3968	Alteração {0} pulada; ela continua não conferida e os livros não mudaram.
+3968	Alteração {0} ignorada; ela continua não conferida e os livros não mudaram.
 3969	A alteração selecionada não tem decisão para limpar.
 3970	A alteração {0} voltou a ficar não resolvida; os livros mantêm todas as edições.
 3971	Selecione uma ou mais alterações na lista Alterações; Ctrl ou Shift amplia a seleção.

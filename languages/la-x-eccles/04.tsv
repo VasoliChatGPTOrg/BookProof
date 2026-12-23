@@ -27,10 +27,10 @@
 927	Metadata involucri mutata sunt antequam mutatio applicata est. Iterum aperi «Metadata».
 928	Documentum involucri nullum elementum metadata habet.
 929	Substitutio limitem subsidii 64 MiB excedere non debet.
-930	Fasciculus substituendus est {0}, sed {1} est {2}. Elige fasciculum ejusdem formati, ut remissiones et articulus inventarii recta maneant.
-931	Fasciculus substituendus eosdem octetos habet quos {0}; nihil mutatum est.
-932	Elige ad substituendum imaginem PNG, JPEG, GIF vel WebP aut typum TrueType, OpenType, WOFF vel WOFF2.
-933	Recognitio mutata est antequam {0} substitutum est. Iterum elige fasciculum substituendum.
+930	Fasciculus novus est {0}, sed {1} est {2}. Elige fasciculum ejusdem formati, ut remissiones et articulus inventarii recta maneant.
+931	Fasciculus novus eosdem octetos habet quos {0}; nihil mutatum est.
+932	Elige pro substitutione imaginem PNG, JPEG, GIF vel WebP aut typum TrueType, OpenType, WOFF vel WOFF2.
+933	Recognitio mutata est antequam {0} substitutum est. Iterum elige fasciculum novum.
 934	Adde articulum
 935	Adde paginam
 936	Applica
@@ -158,11 +158,11 @@
 1058	Subsidium substitui non potuit: {0}
 1059	{0} · {1} · metadata subsidii in Inspectore
 1060	{0} substitutum est. Octeti novi: {1:N0}; semita, remissiones et articulus inventarii non sunt mutata. «Revoca» octetos priores restituit.
-1061	Selige in Libro imaginem vel typum Recognitionis, ut substituas.
+1061	Selige in Libro imaginem vel typum Recognitionis, quæ substituas.
 1062	Adde documentum
 1063	Inveni remissiones
-1064	Move ante in ordine lectionis
-1065	Move post in ordine lectionis
+1064	Move ad locum priorem in ordine lectionis
+1065	Move ad locum posteriorem in ordine lectionis
 1066	Amove fasciculum
 1067	Muta nomen fasciculi
 1068	Additum: {0}. «Revoca» illud iterum amovet.
@@ -181,8 +181,8 @@
 1081	Adde documentum post selectum
 1082	Muta nomen fasciculi selecti
 1083	Amove fasciculum selectum
-1084	Move documentum selectum ante
-1085	Move documentum selectum post
+1084	Move documentum selectum ad locum priorem
+1085	Move documentum selectum ad locum posteriorem
 1086	Aperi Recognitionem EPUB, ut fasciculos ejus addas, amoveas, alio nomine appelles vel ordinem eorum mutes.
 1087	Prius selige in Libro fasciculum Recognitionis.
 1088	Interruptio sectionis
@@ -227,7 +227,7 @@
 1127	Categoria
 1128	Gravitas
 1129	Status
-1130	 · Examina interna BookProof · EPUBCheck non exsecutum
+1130	 · Examina interna BookProof · EPUBCheck non peractum
 1131	In XHTML libri nulla reperta accessibilitatis sunt.
 1132	Nulla Recognitio validata est.
 1133	Nulla Recognitio validata

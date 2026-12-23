@@ -79,7 +79,7 @@
 5179	Înlocuire
 5180	Păstrare ambele
 5181	Oferă nume, atribute, clase, ID-uri și linkuri XHTML în timpul tastării unui tag. Nu se inserează nimic până nu alegeți o sugestie; {0}+Spațiu cere oricând sugestii.
-5182	Prima lansare pe macOS: rulați BookProof.sh în Terminal. Această versiune nu are semnătură Apple Developer ID și nu este legalizată de Apple. macOS poate descrie o aplicație descărcată nesemnată ca fiind deteriorată. Lansatorul verifică toate fișierele împachetate ale aplicației, apoi întreabă înainte de a elimina carantina numai pentru acest BookProof.app. Aprobați numai o descărcare în a cărei sursă aveți încredere. După aprobare, BookProof.app se poate deschide normal.
+5182	Prima lansare pe macOS: rulați BookProof.sh în Terminal. Această versiune nu are semnătură Apple Developer ID și nu este notarizată de Apple. macOS poate descrie o aplicație descărcată nesemnată ca fiind deteriorată. Lansatorul verifică toate fișierele împachetate ale aplicației, apoi întreabă înainte de a elimina carantina numai pentru acest BookProof.app. Aprobați numai o descărcare în a cărei sursă aveți încredere. După aprobare, BookProof.app se poate deschide normal.
 5183	Profil
 5184	Inițializare pagină
 5185	Legare

@@ -1,0 +1,300 @@
+2101	Expressio XPath «{0}» numerum, textum vel valorem veritatis computat et elementa non seligit.
+2102	«{0}» non est expressio XPath 1.0 valida.
+2103	Expressio XPath non plures characteres habere potest quam {0}.
+2104	Expressio XPath «{0}» functionem «{1}» vocat, quæ in XPath 1.0 non est.
+2105	Expressio XPath «{0}» pluribus elementis congruit quam {1} in uno documento vel {2} in libro. Coarta eam antequam in producto adhibeatur.
+2106	Expressio XPath «{0}» plures expressiones regulares diversas probat quam {1}. Coarta eam antequam in producto adhibeatur.
+2107	Expressio XPath «{0}» tradit «{1}» cum vexillis «{2}» functioni re:test, sed hæc non est expressio regularis cum vexillis g et i.
+2108	Expressio XPath «{0}» substitit: expressio regularis «{1}» in uno textu ultra {2} ms duravit.
+2109	Expressio XPath «{0}» præfixo «{1}» utitur, quod definitum non est. Præfixa definita sunt {2}.
+2110	Expressio XPath «{0}» textum, attributa vel alios nodos seligit, qui elementa non sunt.
+2111	Expressio XPath «{0}» variabili «{1}» utitur; detectio structuræ variabiles non habet.
+2112	Elige fasciculum .zip pro diagnosticis impressionis.
+2113	Elige fasciculum .pdf pro impressione.
+2114	Elige fasciculum .bpprint pro norma imprimendi.
+2115	Elige fasciculum .txt pro relatione impressionis.
+2116	Imago tegumenti substituta «{0}» non exsistit. Impressio proprium tegumentum libri adhibet.
+2117	Imago tegumenti substituta «{0}» semita absoluta nominata non est. Impressio proprium tegumentum libri adhibet.
+2118	Imago tegumenti substituta «{0}» non est imago PNG, JPEG, GIF vel WebP. Impressio proprium tegumentum libri adhibet.
+2119	Imago tegumenti substituta «{0}» major est quam {1} MB. Impressio proprium tegumentum libri adhibet.
+2120	Imago tegumenti substituta «{0}» legi non potest. Impressio proprium tegumentum libri adhibet.
+2121	Diagnostica impressionis BookProof cum textu libri.\nQui hos fasciculos servavit, textum libri includere voluit: reperta, relatio et gradus retenti continent quæ liber dicit. Communica eos solum ubi librum communicare licet.\n
+2122	Diagnostica impressionis BookProof sine textu libri.\nHi fasciculi continent statuta impressionis, examina PDF scripti, typos ejus, areas paginarum et imagines, et genera repertorum. Statuta textu libero scripta, explicationes repertorum, semitæ documentorum, et textus et valores attributorum in gradibus retentis omissa sunt vel longitudine sua inter uncos substituta.\n
+2123	Familia typorum «{0}» installata non est, nec liber eam præbet. Impressio typum subsidiarium adhibet.
+2124	Licentia typi «{0}» incorporationem non permittit (OS/2 fsType {1}).
+2125	Licentia typi «{0}» solum totum typum incorporari permittit (OS/2 fsType {1}), sed PDF solum partes typorum incorporat.
+2126	Licentia typi «{0}» solum imagines punctorum incorporari permittit (OS/2 fsType {1}), sed PDF lineamenta incorporat.
+2127	Fasciculus non est documentum involucri OPF.
+2128	Fasciculus OPF nulla metadata continet, quibus impressio utitur.
+2129	CSS solius impressionis, linea {0}: @import non adhibetur, quia CSS solius impressionis nullum aliud folium stilorum aperit.
+2130	CSS solius impressionis segmentum, seriem characterum, commentarium vel parenthesim habet, quæ non clauditur; nihil ex eo adhibetur.
+2131	CSS solius impressionis, linea {0}: «{1}» non adhibetur, quia CSS solius impressionis nullum subsidium nominat.
+2132	CSS solius impressionis, linea {0}: {1} non adhibetur. CSS solius impressionis regulas stilorum, @media, @supports et @page accipit.
+2133	CSS solius impressionis, linea {0}: «{1}» non adhibetur, quia scriptum exsequi posset vel valorem suum signo effugii abscondit.
+2134	CSS solius impressionis limitem characterum excedit: {0}; nihil ex eo adhibetur.
+2135	Tabula paginarum, linea {0}: «{1}» non est collineatio; scribe center, outside vel inside.
+2136	Tabula paginarum, linea {0}: «{1}» non est pittacium primæ paginæ: scribe none, numerum usque ad {2} vel numerum Romanum usque ad {3}, si vis post præfixum; præfixum ante numerum Romanum in alium characterem quam litteram desinit.
+2137	Tabula paginarum, linea {0}: «{1}» non est intervallum paginarum: paginæ physicæ ab 1 ad {2} numerantur, et intervallum finiri non potest antequam incipit.
+2138	Tabula paginarum, linea {0}: paginæ {1} jam a priore linea numeratæ sunt; hoc intervallum non applicatur.
+2139	Tabula paginarum, linea {0}: «{1}» nec intervallum paginarum est, nec varietas tituli superioris vel inferioris, nec collineatio; non applicatur.
+2140	Tabula paginarum, linea {0}: «{1}» iterum statuit quod prior linea statuit; non applicatur.
+2141	Tabula paginarum plura statuta habet quam {0}; quæ sequuntur non applicantur.
+2142	Norma PDF/UA-1 statuit, sed fasciculus id de se non profitetur.
+2143	{0} × {1} mm
+2144	Fasciculus {0} profitetur, sed ei contradicit: {1}
+2145	Norma {0} statuit, sed fasciculus {1} profitetur.
+2146	Fasciculus {0} profitetur. Hæc professio machinæ imprimendi est, et hic solum quoad requisita supra enumerata examinata est; nullus validator independens, ut veraPDF, hunc fasciculum examinavit.
+2147	Figuræ sine textu alternativo in fasciculo indiciis instructo: {0}; imagines libri textum alternativum habere debent, qui eas describat.
+2148	Typus {0} in fasciculo incorporatus non est; lectorium vel impressorium eum typo suo substituit.
+2149	Typi in fasciculo: {0}, incorporati {1}, per partes {2}: {3}.
+2150	Inscriptiones fasciculi indiciis instructi, quæ gradum omittunt: {0}.
+2151	Imago in pagina {0} cum {1} ppi imprimitur ({2} × {3} px in {4} × {5} mm), infra {6} ppi quæ norma statuit: imago libri nimis pauca puncta habet.
+2152	Imagines in fasciculo positæ: {0}; minima resolutio est {1} ppi; imagines minores quam puncta sua depictæ ad hanc resolutionem rediguntur: {2}.
+2153	nihil: servantur ut in libro sunt
+2154	non petit ut lectoria titulum ejus ostendant.
+2155	non omnes typi incorporati sunt.
+2156	nullam linguam declarat.
+2157	non dicit quod contentum ejus indiciis signatum est.
+2158	nullum propositum producendi (output intent) declarat.
+2159	nullam arborem structuræ habet.
+2160	nulla metadata XMP habet.
+2161	Norma excessum {0} mm statuit, sed fasciculus nullam aream BleedBox habet: paginæ ejus in linea resecandi finiuntur.
+2162	nulla
+2163	nulla conformitas
+2164	Norma PDF indiciis instructum petit, sed fasciculus nullam arborem structuræ habet.
+2165	Paginæ in fasciculo: {0}; MediaBox {1}, TrimBox {2}, BleedBox {3}.
+2166	Pagina {0} fasciculi est {1}; norma {2} × {3} mm statuit.
+2167	Tabulæ fasciculi indiciis instructi, quæ nullam cellam tituli habent: {0}.
+2168	Fasciculus indiciis instructus est; elementa structuræ: {0} ({1}).
+2169	Tegumentum incorporatum nomen fasciculi validum et imaginem admissam, non majorem quam 1 MiB, habere debet.
+2170	Dies publicationis «{0}» non est dies qualis 2026-05-01. PDF nullum diem publicationis declarat.
+2171	Paginæ selectæ definitæ non sunt. Nomina eas in intervallo paginarum proprio, ut 5-9, 12 vel 20-, vel elige omnes paginas.
+2172	«{0}» in intervallo paginarum proprio nullas paginas nominat. Scribe numeros et intervalla paginarum, ut 5-9, 12 vel 20-.
+2173	Intervallum paginarum proprium «{0}» nullam paginam hujus impressionis nominat. Ultima pagina ejus est {1}.
+2174	Intervallum paginarum proprium «{0}» ultimam paginam, {1}, excedit. Productum in illa pagina finitur.
+2175	Æstimatio «{0}» non est numerus stellarum a 0 ad {1}. PDF nullam æstimationem declarat.
+2176	Norma tegumentum omittit; ideo imago tegumenti substituta non imprimitur.
+2177	Liber propriam paginam tegumenti habet et norma eam præfert; ideo imago tegumenti substituta non imprimitur. Exstingue «Præfer imaginem tegumenti fontis», ut substituta imprimatur.
+2178	Norma paginam tituli loco tegumenti generat; ideo imago tegumenti substituta non imprimitur.
+2179	Statutum impressionis ignotum: {0}
+2180	Statutum impressionis «{0}» valorem {1} non accipit.
+2181	«{0}» in elencho proprietatum CSS amovendarum non est nomen proprietatis; neglegitur.
+2182	Descriptio
+2183	ISBN
+2184	Lingua
+2185	Dies publicationis
+2186	Domus editoria
+2187	Series
+2188	Magnitudo chartæ propria latera a {0} mm ad {1} mm habere debet.
+2189	Diagnostica impressionis in alium fasciculum servari debent quam librum vel fontem apertum.
+2190	Impressio nullas paginas scribendas habet.
+2191	PDF scriptum iterum legi non potest, ut contentum ejus examinetur.
+2192	PDF in alium fasciculum servari debet quam librum vel fontem apertum.
+2193	Fasciculus non est norma imprimendi BookProof.
+2194	Fasciculus normæ imprimendi limitem characterum excedit: {0}.
+2195	Norma imprimendi in alium fasciculum servari debet quam librum vel fontem apertum.
+2196	Norma imprimendi nomen habere debet; numerus maximus characterum: {0}.
+2197	Regulæ transformandi in norma imprimendi validæ non sunt.
+2198	Relatio impressionis in alium fasciculum servari debet quam librum vel fontem apertum.
+2199	Numerus maximus normarum imprimendi quæ servari possunt: {0}.
+2200	Fasciculi normarum imprimendi versionis {0} non admittuntur.
+2201	Quisque margo proprius inter 0 et {0} micrometra esse debet.
+2202	Hoc computatrum nullum ministerium imprimendi habet.
+2203	Impressorium hanc impressionem non accepit: {0}
+2204	Non respondet.
+2205	Navigatrum impressionem non ostendit. Permitte ut hæc pagina schedas aperiat, vel adhibe «Exporta PDF» et fasciculum imprime.
+2206	{0} · {1} × {2} px, {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, sine quadro visifico fixo
+2208	{0} ({1})
+2209	Move
+2210	Etiam vocatur {0}.
+2211	Latera magnitudinis propriæ a {0:0.###} ad {1:0.###} {2} longa esse possunt.
+2212	Nulla magnitudo chartæ cum «{0}» congruit. Mensuræ ejus infra scribi possunt.
+2213	Quære A5, JIS, ANSI, involucrum, mensuras…
+2214	{0} · catalogus
+2215	Propria {0}
+2216	Architectonica (ARCH)
+2217	Magnitudines librorum
+2218	Canada (CAN/CGSB)
+2219	Chartulæ
+2220	Sinæ (GB/T 148)
+2221	Involucra (series C, DL)
+2222	Series ISO A
+2223	Series ISO B
+2224	Charta ISO non resecta (RA, SRA)
+2225	Japonia (series JIS B)
+2226	America Septentrionalis
+2227	Imagines photographicæ
+2228	Suecia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	consuetudo artis
+2232	involucrum
+2233	historica
+2234	non resecta
+2235	Mensuræ propriæ…
+2236	Plures magnitudines chartæ…
+2237	Adhibe magnitudinem
+2238	×
+2239	Altitudo propria
+2240	Latitudo propria
+2241	Charta prædilecta
+2242	Forma chartæ
+2243	Inveni chartam per nomen, normam vel magnitudinem
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Consuetudo artis, non norma publica: typographi eam mensuris paulo diversis resecare possunt.
+2247	Mensuræ tuæ propriæ.
+2248	{0}, norma abrogata. {1} hanc magnitudinem adhuc definit.
+2249	{0}, norma vigens.
+2250	{0}, norma abrogata.
+2251	Involucrum, non pagina libri.
+2252	Charta non resecta, quæ post impressionem ad minorem magnitudinem resecatur.
+2253	Pro impressione additum
+2254	Impressio parata
+2255	Fons
+2256	Confer in spatio operis
+2257	segmenta mutata: {0}
+2258	Mutatio selecta paginam suam ostendit. Enter vel bis premere fontem ejus in EPUB aperit.
+2259	Mutatio
+2260	Ab impressione omissum
+2261	Nullum segmentum libri pro impressione mutatum est. Typographia et statuta paginæ in ipsis paginis apparent.
+2262	Solum in impressione; EPUB manet ut est
+2263	p. {0}
+2264	Mutationes enumerantur cum tota impressio parata est.
+2265	{0}. Fons: {1} Impressio parata: {2}
+2266	[spatia indivisibilia: {0}]
+2267	Structura
+2268	Stilus
+2269	Segmenta libri pro impressione mutata: {0}. EPUB manet ut est.
+2270	Textus
+2271	Mutationes præparationis
+2272	Binæ paginæ
+2273	Magnitudo vera
+2274	Omnes paginæ
+2275	ASCII (cum jactura)
+2276	Apud fontem
+2277	Initium
+2278	In latere ligaturæ
+2279	Titulus libri
+2280	Libellus
+2281	Utrumque
+2282	In ima pagina
+2283	In medio
+2284	Titulus capitis
+2285	cicero
+2286	cm
+2287	Continuum
+2288	Pagina præsens
+2289	Proprium
+2290	Declaratum / automaticum
+2291	Singillatim
+2292	px instrumenti
+2293	didot
+2294	Finis
+2295	In fine libri
+2296	In fine capitis
+2297	Apta folio
+2298	Impone regulas XPath
+2299	Genera ex inscriptionibus
+2300	Pagina tituli generata
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Utrimque æquatum
+2305	Transversa
+2306	Sinistrum
+2307	Latus longum
+2308	Manuale
+2309	mm
+2310	Plures in folio
+2311	Nullum
+2312	Normale
+2313	Exstinctum
+2314	Omitte
+2315	Interruptio paginæ
+2316	Numerus paginæ
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Denuo in quoque capite
+2323	Interpunctio simplex
+2324	Recta
+2325	Serva
+2326	pt
+2327	Recto
+2328	Dextrum
+2329	Linea
+2330	Selectio
+2331	Ex ordine
+2332	Serbica Cyrillica → Latina
+2333	Latus breve
+2334	Quaternus 16
+2335	Quaternus 32
+2336	Quaternus proprius
+2337	Interpunctio typographica
+2338	Ut in libro
+2339	Fons / exsistens
+2340	In summo
+2341	Vestigia
+2342	Adhibe exsistentem
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Magnitudo vera
+2350	Adde regulam transformandi
+2351	Statuta PDF ulteriora
+2352	Collineatio impressionis: in medio
+2353	Collineatio impressionis: utrimque æquata
+2354	Collineatio impressionis: ad sinistram
+2355	Collineatio impressionis: ad dexteram
+2356	Omnes regulæ transformandi
+2357	Latus ligaturæ
+2358	Excessus et margines impressorii
+2359	Divide verba longa
+2360	Spatium inter columnas
+2361	Columnæ
+2362	Antea et postea
+2363	Confer mutationes præparationis
+2364	Index capitum impressus
+2365	Relatio conversionis
+2366	Exemplaria
+2367	Tegumentum impressionis
+2368	Modus tegumenti
+2369	Signa resecandi
+2370	CSS impressionis
+2371	Amove hyphen in fine linearum
+2372	Detege capita
+2373	Detege inscriptiones
+2374	Diagnostica conversionis
+2375	Imprime
+2376	Utrimque
+2377	Exporta PDF
+2378	Amove margines falsos
+2379	Filtra stilos
+2380	Prima imago et textus alternativus
+2381	Recessus primæ lineæ impressionis
+2382	Apta paginæ
+2383	Typus impressionis
+2384	Auge magnitudinem typi impressionis
+2385	Scala, familiæ et incorporatio typorum
+2386	Minue magnitudinem typi impressionis
+2387	Magnitudo typi impressionis
+2388	Titulus currens inferior
+2389	Notæ in calce impressionis
+2390	Margo ligaturæ
+2391	Titulus currens
+2392	Processus heuristicus
+2393	Accende processum heuristicum
+2394	Divisio verborum
+2395	Impositio paginarum
+2396	Index rerum impressus
+2397	Codificatio initialis
+2398	Inspice mutationes præparationis
+2399	Inspector statutorum impressionis
+2400	Tene simul

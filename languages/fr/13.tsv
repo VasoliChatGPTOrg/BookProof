@@ -33,7 +33,7 @@
 3633	Le livre n’a ni citation dans son ordre de lecture ni bibliographie générée ; il n’y a donc rien à actualiser. Ajoutez ou liez d’abord des citations.
 3634	Le livre ou ses citations ont changé après l’aperçu de l’actualisation. Actualisez de nouveau pour examiner les modifications actuelles.
 3635	Le style de citation ne produit aucun texte pour ces notices. Choisissez d’autres notices ou complétez leurs métadonnées.
-3636	Seule peut être remplacée une sélection située dans un seul paragraphe, qui contient des éléments en ligne entiers sans ID et aucun texte de citation. Ajoutez plutôt la citation au curseur.
+3636	Seule peut être remplacée une sélection située dans un seul paragraphe, qui contient des éléments en ligne entiers sans ID et aucun texte de citation. Ajoutez plutôt la citation à l’emplacement du curseur.
 3637	Le style de citation « {0} » du projet n’est pas disponible dans cette version de BookProof. Choisissez un autre style ; le texte des citations du livre reste inchangé.
 3638	Le style de citation importé « {0} » du projet est illisible : {1} Choisissez un autre style ; le texte des citations du livre reste inchangé.
 3639	La désambiguïsation des citations demande un nombre de rendus supérieur à {0}.
@@ -61,14 +61,14 @@
 3661	Impossible de rendre plus de {0} éléments cités à la fois.
 3662	Impossible de rendre plus de {0} éléments bibliographiques à la fois.
 3663	{0} est ajouté à « {1} », page PDF {2}.
-3664	Import depuis les repères du livre – ajoutés : {0} ; déjà relevés : {1} ; conformes aux emplacements existants : {2} ; en conflit avec eux : {3} ; non placés : {4} ; étrangers aux libellés du schéma : {5}.
+3664	Import depuis les repères du livre — ajoutés : {0} ; déjà relevés : {1} ; conformes aux emplacements existants : {2} ; en conflit avec eux : {3} ; non placés : {4} ; étrangers aux libellés du schéma : {5}.
 3665	Plages ajoutées sans leur fin, qui n’a pas pu être ancrée : {0}.
 3666	Repères de référence qui désignent d’autres schémas : {0} ({1}).
 3667	Ce texte n’est pas chargé.
 3668	Placez le curseur dans le texte d’un document de l’ordre de lecture, hors d’une balise.
 3669	Aucun texte ne suit le curseur dans ce document.
 3670	Le texte qui suit le curseur n’est dans aucun élément doté d’un ID ; donnez d’abord un ID au paragraphe.
-3671	L’ID de l’élément au curseur est répété ; l’emplacement ne peut donc pas être ancré.
+3671	L’ID de l’élément où se trouve le curseur est répété ; l’emplacement ne peut donc pas être ancré.
 3672	Libellés au même endroit
 3673	Confirmer la paire sélectionnée
 3674	Aucun autre libellé à cet endroit
@@ -174,7 +174,7 @@
 3774	Vue d’ensemble des modifications. {0}
 3775	Choisissez une marque pour localiser une modification.
 3776	Aucune modification visible dans la vue d’ensemble.
-3777	En haut : Original. En bas : Révision. Les marques pleines couvrent le texte modifié ; les marques creuses sont des ancres d’insertion ou de suppression. Des contours relient la modification sélectionnée. Les marques diagonales sont examinées. Cliquez sur une piste pour sélectionner la modification visible la plus proche. Les touches fléchées suivent l’ordre de la comparaison ; Origine/Fin vont à la première/dernière modification ; Entrée revient à la modification sélectionnée. Des marques serrées peuvent se chevaucher ; le clavier parcourt toutes les modifications visibles. Les brouillons en attente sont exclus.
+3777	En haut : Original. En bas : Révision. Les marques pleines couvrent le texte modifié ; les marques creuses sont des ancres d’insertion ou de suppression. Des contours relient la modification sélectionnée. Les marques diagonales indiquent les modifications examinées. Cliquez sur une piste pour sélectionner la modification visible la plus proche. Les touches fléchées suivent l’ordre de la comparaison ; Origine/Fin vont à la première/dernière modification ; Entrée revient à la modification sélectionnée. Des marques serrées peuvent se chevaucher ; le clavier parcourt toutes les modifications visibles. Les brouillons en attente sont exclus.
 3778	{0} / {1} · {2}
 3779	Modification {0} sur {1} : {2} ; {3}.\nOriginal : {4}\nRévision : {5}
 3780	 · page {0}
@@ -185,7 +185,7 @@
 3785	Passé
 3786	Type de modification
 3787	Différence observée
-3788	Suggestion – à examiner
+3788	Suggestion — à examiner
 3789	Types de modification et indices
 3790	Vue d’ensemble en lecture seule des indices du contenu appliqué. Les mots peut-être manquants sont à examiner. Les différences de mise en forme en ligne et de source CSS ne prouvent pas une erreur visuelle. Les indices de paragraphe ne tiennent pas compte des limites de fichiers. Le texte et la structure suivent la portée de comparaison choisie ; les constats sur les pages, les notes et les métadonnées sont aussi inclus. Les brouillons en attente sont exclus.
 3791	Observations : {0} · portée du texte : {1}
@@ -218,13 +218,13 @@
 3818	Modification précédente
 3819	Fichier précédent
 3820	− 
-3821	Rétablies selon le texte de l’Original et désormais sans différence : {0}
-3822	Restauré
+3821	Modifications restaurées d’après le texte de l’Original, désormais sans différence : {0}
+3822	Restaurées
 3823	Segments visibles : {0} ; nouvelles décisions : {1} ; déjà examinés : {2} ; fichiers : {3} ; segments exclus : {4}.
 3824	Brouillons source en attente exclus : {0}. Annuler suit la règle commune d’historique des brouillons et de la Révision.
 3825	{0} · segments visibles : {1} · nouvelles décisions : {2}
 3826	Fichiers de ce lot
-3827	Seuls sont inclus les segments des fichiers listés qui répondent aux filtres actuels des modifications. Cette portée ne dépend pas de la zone visible de l’éditeur. Accepter conserve le texte de la Révision et consigne les décisions sans copier de contenu source. Le lot entier forme une seule étape d’annulation appliquée ; Annuler ne rétablit que ses décisions et conserve les décisions ultérieures prises hors du lot.
+3827	Seuls sont inclus les segments des fichiers listés qui répondent aux filtres actuels des modifications. Cette portée ne dépend pas de la zone visible de l’éditeur. Accepter conserve le texte de la Révision et consigne les décisions sans copier de contenu source. Le lot entier forme une seule étape d’annulation appliquée ; Annuler ne supprime que ses décisions et conserve les décisions ultérieures prises hors du lot.
 3828	Portée : seulement les modifications sélectionnées dans la liste des modifications que les filtres actuels affichent.
 3829	Portée : segments visibles ancrés dans {0}. La Révision est conservée.
 3830	Aperçu des décisions par lot pour la Révision
@@ -277,9 +277,9 @@
 3877	Ouvrez un Original et une Révision pour inspecter les types de modification.
 3878	La correction a été appliquée à la Révision.
 3879	La correction est identique à la Révision ; le livre reste inchangé.
-3880	Le texte du segment de l’Original a été rétabli dans la Révision.
+3880	Le texte du segment de l’Original a été restauré dans la Révision.
 3881	Traitement de l’action d’examen choisie…
-3882	Décisions consignées pour la Révision : {0} ; déjà examinées : {1}. Un seul Annuler rétablit les décisions du lot.
+3882	Décisions consignées pour la Révision : {0} ; déjà examinées : {1}. Un seul Annuler supprime les décisions du lot.
 3883	Les segments de l’aperçu sont déjà examinés. Aucune étape d’annulation n’a été ajoutée.
 3884	Filtre d’examen : {0} ; recherche : {1} ; portée du texte : {2}.
 3885	aucune

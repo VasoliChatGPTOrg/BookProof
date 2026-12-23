@@ -38,7 +38,7 @@
 1238	Genera lineolarum…
 1239	minusculæ
 1240	Paria signorum citationis…
-1241	Majuscula in initio sententiæ
+1241	Ut in sententia
 1242	Character specialis
 1243	Subscriptum
 1244	Superscriptum
@@ -137,18 +137,18 @@
 1337	{0} — mixtum: {1}
 1338	Muta {0}…
 1339	Muta stilum
-1340	Stilus nominatus inutilis deletus est. «Revoca» præsto est.
+1340	Stilus nominatus non adhibitus deletus est. «Revoca» præsto est.
 1341	{0} ex selectione renovatum est. Conformatio localis independens retinetur. «Revoca» præsto est.
 1342	 · sine classe nominata
 1343	Nulla paragraphus selecta est.
-1344	Liber nullos stilos usoris inutiles habet.
+1344	Liber nullos stilos usoris non adhibitos habet.
 1345	Verba conjungenda, commatibus separata
 1346	NFC · Compone characteres
 1347	NFD · Resolve characteres
 1348	Normaliza signa diacritica resoluta (NFC)
 1349	Include spatia indivisibilia
 1350	Serva spatia indivisibilia
-1351	Substitutiones ad litteram, si vis, una in quaque linea: old => new. Regulæ ordine exsequuntur et majusculas exacte discernunt. Normalizatio diacriticorum accentus deficientes numquam conjicit.
+1351	Substitutiones ad litteram, si vis, una in quaque linea: old => new. Regulæ ex ordine peraguntur et majusculas exacte discernunt. Normalizatio diacriticorum accentus deficientes numquam conjicit.
 1352	Substitutiones OCR ad litteram
 1353	Postea
 1354	Optimizatio stilorum applicata est. Fasciculi: {0}. «Revoca» præsto est.
@@ -164,7 +164,7 @@
 1364	Selige formulam paragraphorum repetitam et approba nomen novi stili ejus. Prævisio CSS commune et exactas mutationes XHTML ostendit. CSS importatum integrum manet. Applicatio unam transactionem creat, quæ rescindi potest.
 1365	Ambitus
 1366	Nomen stili approbati
-1367	Proprietates amotæ: {0} · Elementa span amota: {1} · Elementa span conjuncta: {2} · Regulæ inutiles amotæ: {3} · Formulæ consolidatæ: {4} · Omissa: {5}
+1367	Proprietates amotæ: {0} · Elementa span amota: {1} · Elementa span conjuncta: {2} · Regulæ non adhibitæ amotæ: {3} · Formulæ consolidatæ: {4} · Omissa: {5}
 1368	Paragraphi selectæ nunc novam paginam incipiunt in lectoriis quæ paginas adhibent; «Revoca» interruptionem amovet.
 1369	Paragraphi selectæ per classem CSS iterum adhibendam collineatæ sunt · «Revoca» eas restituit
 1370	Mutatio paragraphi applicari non potuit: {0}
@@ -210,7 +210,7 @@
 1410	Plures stili
 1411	Plures ornatus libri
 1412	Ruber
-1413	Amove stilos inutiles
+1413	Amove stilos non adhibitos
 1414	Substitue stilum
 1415	Recessus dexter
 1416	Serva ornatum præsentem ut thema…
@@ -278,7 +278,7 @@
 1478	Documentum præsens ({0})
 1479	Sola classis stili electi in quoque elemento congruente mutatur. Ceteræ classes, stili in elementis et valores locales manent, et substitutio unus actus est, quem «Revoca» rescindit.
 1480	Elementa congruentia
-1481	Servatum: {0} · paragraphus {1} · <{2}> {3} (stilus substituendus aliud indicium requirit)
+1481	Servatum: {0} · paragraphus {1} · <{2}> {3} (stilus novus aliud indicium requirit)
 1482	Substitue stilum
 1483	Remissiones substituendæ: {0}; servandæ: {1}.
 1484	Per stilum

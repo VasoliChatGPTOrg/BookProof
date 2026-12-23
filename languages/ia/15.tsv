@@ -1,0 +1,300 @@
+4201	Le profilo de validation active non permitte elementos de ancora e attributos href.
+4202	Le profilo de validation active non permitte le elementos o attributos de tabella que iste commando require.
+4203	Le profilo de validation active non permitte iste elemento de legenda.
+4204	Iste figura o tabella ha plure legendas. Corrige su XHTML ante modificar le legenda.
+4205	Elige un ressource de imagine in iste libro cargate.
+4206	Le area de transferentia non contine un tabella o texto separate per tabulationes.
+4207	Le tabella copiate ha cellulas fusionate; copia un tabella sin cellulas extendite super plure filas o columnas.
+4208	Modificar metadatos del marcator de pagina
+4209	Le dimensiones del imagine debe esser numeros integre positive de pixels, o vacue pro dimension automatic.
+4210	Un imagine importate non debe exceder le limite de ressource de 64 MiB.
+4211	Elige un imagine PNG, JPEG, GIF o WebP.
+4212	Placia le cursor in un paragrapho del corpore o in un titulo. Le nove tabella es inserite post ille bloco.
+4213	Selige un sol ligamine existente pro modificar lo, o selige contento in linea sin ligamine. Ligamines imbricate e superponite non es supportate.
+4214	Placia un sol cursor in le texto del corpore o selige un marcator de pagina existente.
+4215	Le Revision o su schizzos ha cambiate durante le preparation del marcator de pagina. Retenta con le fonte actual.
+4216	Le ID del marcator debe esser unic in su documento XHTML.
+4217	Scribe un nomine XML valide pro le ID del marcator, sin spatios.
+4218	Scribe le etiquetta del pagina imprimite.
+4219	Le profilo de validation active non permitte iste modification del marcator de pagina.
+4220	Selige un figura o tabella pro modificar su legenda.
+4221	Selige le texto a ligar, o placia le cursor intra un ligamine existente.
+4222	Placia le cursor in un cellula extendite super plure filas o columnas pro divider lo.
+4223	Placia primo le cursor intra un cellula de tabella.
+4224	Selige texto trans duo o plus cellulas de un sol tabella pro fusionar los.
+4225	Elige dimensiones positive del tabella intra le limites supportate de filas, columnas e cellulas, con un cursor de insertion sin selection.
+4226	Le cellulas seligite differe in genere de capite, ambito o referentias de capite; le tabella non ha cambiate.
+4227	Le fusion require un rectangulo de cellulas integre intra un sol gruppo de filas; le tabella non ha cambiate.
+4228	Un tabella debe conservar al minus un fila e un columna.
+4229	Iste tabella ha un structura de filas, columnas o cellulas extendite incomplete o non supportate. Modifica lo in Codice ante usar commandos de tabella.
+4230	Le libro non ha un figura con legenda.
+4231	Actualisar imagine in le fonte
+4232	Actualisar ligamine in le fonte
+4233	Le fonte, le selection, le schizzos de destination o le profilo ha cambiate. Reaperi le editor de ligamines pro le contento actual.
+4234	Ligamine actualisate in le schizzo active. Disfacer restaura le marcation precedente.
+4235	Le fonte, le selection, le ressources o le profilo de validation ha cambiate. Reaperi le editor de imagines pro le contento actual.
+4236	Imagine e manifesto actualisate in un sol transaction. Disfacer restaura le precedente puncto de controlo del fonte.
+4237	Attributos del imagine actualisate in le schizzo active. Disfacer restaura le marcation precedente.
+4238	Tabella actualisate in le schizzo active. Disfacer restaura su contento e structura precedente.
+4239	Le fonte, le selection o le profilo de validation ha cambiate. Reaperi le editor de tabellas pro le contento actual.
+4240	Alineamento del imagine applicate.
+4241	Referentia cruciate a {0} addite al schizzo.
+4242	Legenda applicate.
+4243	Le libro non ha un figura con legenda, dunque il ha nihil a listar.
+4244	Figuras con legenda que essera listate in ordine de lectura: {0}.
+4245	Figuras con legenda que essera listate in ordine de lectura: {0}. Sin identificator unic e listate sin ligamine: {1}.
+4246	{0}. {1}  ({2})
+4247	Lista de figuras generate. Figuras: {0}.
+4248	Le contexto del marcator de pagina ha cambiate durante que le editor esseva aperte. Vostre modificationes plus recente ha essite preservate.
+4249	Marcator de pagina actualisate; texto e spatiamento de parolas preservate.
+4250	Le fonte o le cursor ha cambiate durante le nomination del ancora; nihil ha essite inserite.
+4251	Ancora {0} inserite in le schizzo; ligamines pote ora diriger se a illo.
+4252	Referentia al nota al pede removite.
+4253	Notas al pede renumerate. Documentos: {0}.
+4254	Remover nota al pede
+4255	Deler le tabella seligite, con su filas e legenda?
+4256	Structura del lista actualisate in le schizzo commun. Disfacer es disponibile; applica pro confirmar.
+4257	Aperi le PDF scannate e calibra su paginas ante usar un pagina PDF pro un marcator.
+4258	Le pagina PDF {0} non ha un etiquetta imprimite calibrate; calibra lo ante inserer un marcator ab illo.
+4259	Plure etiquettas imprimite corresponde al pagina PDF {0}; elige le etiquetta in le editor de marcatores.
+4260	Remover le imagine seligite de iste documento? Le file de imagine restara in le libro.
+4261	Deler tabella
+4262	Inserer legenda
+4263	Lista de figuras
+4264	Remover imagine
+4265	Imagine seligite removite
+4266	Tabella seligite delite
+4267	Separation thematic inserite in le schizzo; Disfacer lo remove con omne division de paragrapho.
+4268	Lista con punctos
+4269	Lista numerate
+4270	Indentar articulos del lista
+4271	Reducer indentation del lista
+4272	Nota final
+4273	Separation thematic
+4274	Avantiar pagina imprimite
+4275	Usar pagina PDF pro marcator
+4276	Zoom del fonte active
+4277	Le contento del libro es processate localmente
+4278	Previsualisation calculate
+4279	Cascada
+4280	Attachar a basso
+4281	Attachar a sinistra
+4282	Attachar a dextra
+4283	Le instrumentos attachate require contento de controlo.
+4284	Trahe pro mover iste scheda; trahe foras del spatio de labor pro distachar lo.
+4285	Distachar in fenestra separate
+4286	Celar pannello
+4287	Celar pannello (reaperir ab Vista)
+4288	DOM
+4289	Articulo de stato {0} invalide o duplicate.
+4290	Processamento local
+4291	Mover, distachar o celar pannello
+4292	Nulle cambiamento seligite.
+4293	Optiones ▾
+4294	Optiones del pannello {0}
+4295	CSS de autor calculate pro le selection, ante le cambiamentos de typo e zoom pro le lectura. Mixte significa que le paragraphos seligite ha valores differente.
+4296	Fixar pannello
+4297	Imprimer
+4298	Lectura, modification, comparation, validation e rendition de PDF processa le contento del libro localmente.
+4299	Reinitialisar zoom
+4300	✓ Salvate
+4301	Selige un paragrapho
+4302	Selige un paragrapho pro inspectar su structura.
+4303	Selige un paragrapho pro inspectar lo o dar le un stilo.
+4304	Semantica
+4305	Previsualisation del designo · sin actiones de libro · processamento local
+4306	Schizzos: {0}
+4307	Problemas: {0}
+4308	Aggrandir
+4309	Reducer
+4310	Adder gruppo
+4311	Adder scheda
+4312	Applicar omne schizzos de fonte
+4313	Commandos
+4314	Dimension del commando
+4315	Solmente icone
+4316	Grande
+4317	Parve
+4318	Personalisar spatio de labor e banda
+4319	Decider plus tarde
+4320	Abandonar omne versiones
+4321	Un marca de schizzo significa que modificationes del fonte non es ancora applicate. Applicar confirma omne schizzo pendente del Revision, con CSS e schedas inactive, post le validation. Salvar scribe le projecto; Exportar scribe un copia del Revision. Applicar un schizzo non salva le projecto.
+4322	Aperir fontes del Revision
+4323	errores de syntaxe
+4324	nulle errores de syntaxe
+4325	Duplicar
+4326	Chronologia
+4327	nulle schizzo pendente
+4328	{0} · {1} · Disfacer: {2} · Refacer: {3}
+4329	Schizzo active del fonte: {0}
+4330	Nulle passo del chronologia disponibile.
+4331	schizzo con errores de syntaxe
+4332	Le chronologia applicate es blocate per schizzos non resolvite.
+4333	Codice e Designo ha un chronologia de schizzo commun pro le fonte active. Le transactiones applicate del Revision ha un sol chronologia limitate de Disfacer/Refacer pro correctiones, reimplaciamentos e modificationes structural. Resolve omne schizzo pendente ante percurrer le chronologia applicate.
+4334	Transaction applicate del Revision
+4335	disponibile
+4336	non disponibile
+4337	Transactiones del Revision: {0} Disfacer, {1} Refacer · conservate: {2:0.0} MiB · plus ancian punctos de controlo removite: {3}.
+4338	schizzo sin errores de syntaxe
+4339	Nomine del disposition
+4340	Le disposition conserva pannellos, dimensiones e vistas de fonte. Illo es salvate con vostre preferentias e pote esser usate in omne projecto.
+4341	Un disposition salvate ha iste nomine. Salvar lo reimplacia.
+4342	Isto es le nomine de un disposition integrate. Elige un altere nomine.
+4343	Un altere disposition salvate ha iste nomine.
+4344	Le nomine es troppo longe.
+4345	Renominar, copiar o deler vostre dispositiones salvate. Dispositiones integrate non pote esser cambiate.
+4346	Gerer dispositiones
+4347	Gerer spatios de labor
+4348	Renominar, copiar o deler vostre proprie spatios de labor. Spatios de labor integrate non pote esser cambiate.
+4349	Mover plus ante
+4350	Mover plus retro
+4351	Nove gruppo
+4352	Nove scheda
+4353	Nulle schizzos pendente. Cambiamentos applicate del projecto pote ancora requirer Salvar.
+4354	Il non ha ancora dispositiones salvate. Usa Salvar disposition actual pro adder un.
+4355	Vos non ha ancora proprie spatios de labor. Usa Personalisar spatio de labor e banda pro crear un.
+4356	Nulle errores de syntaxe trovate. Iste schizzo debe ancora esser applicate, e le profilo de validation active debe permitter lo.
+4357	Aperir schizzo seligite
+4358	{0} · {1} · {2}:{3}
+4359	Schizzos pendente: {0} · con errores de syntaxe: {1}
+4360	Schizzos pendente
+4361	Placiar in gruppo seligite
+4362	Projecto salvate
+4363	Le projecto ha cambiamentos non salvate.
+4364	Recuperar labor non salvate
+4365	BookProof ha finite sin clauder iste labor. Elige un version pro aperir lo como labor non salvate; restaurar non salva le projecto, e Salvar lo scribe solmente quando vos lo elige.
+4366	{0:g} · {1} · schizzos: {2} · invalide: {3}
+4367	Versiones de recuperation
+4368	Refacer
+4369	Renominar disposition “{0}”
+4370	Restaurar version seligite
+4371	Applicar schizzos seligite
+4372	Deler
+4373	Salvar disposition actual
+4374	Cercar commandos…
+4375	Selige le schizzos de fonte valide a applicar. Le schizzos non seligite restara pendente.
+4376	Disfacer
+4377	Commando incognite: {0}
+4378	Projecto non salvate
+4379	Nomine del scheda o gruppo
+4380	Nomine del spatio de labor
+4381	Un altere spatio de labor conservate jam ha iste nomine.
+4382	Se aperi con
+4383	Proprie schedas, gruppos e commandos
+4384	Proprie schedas
+4385	Schedas integrate
+4386	Ubi le scheda es monstrate
+4387	In le capite
+4388	Sub Altere schedas
+4389	Celate
+4390	Comenciar vacue
+4391	Reinitialisar schedas
+4392	Reinitialisar schedas monstra de novo le schedas del spatio de labor integrate. Comenciar vacue remove omne schedas. Ambes remove anque vostre proprie schedas, e Disfacer los restaura.
+4393	Previsualisation del banda del scheda seligite
+4394	Version del {0:g} recuperate · non salvate · Salvar scribe le projecto quando vos lo elige
+4395	Versiones de recuperation abandonate
+4396	Spatio de labor {0} aperite. Commandos incognite hic, monstrate como disactivate: {1}.
+4397	Le spatio de labor non poteva esser salvate con le preferentias.
+4398	Le importation de {0} ha essite cancellate; le spatios de labor conservate non ha cambiate.
+4399	{0} non ha essite importate: {1}
+4400	Spatio de labor {0} importate de {1}. Aperi lo ab le selector de spatios de labor.
+4401	Spatio de labor {0} importate. Commandos incognite hic, que resta non resolvite in le definition: {1} ({2}).
+4402	Le spatio de labor {0} es conservate e aperte. Schizzos, chronologia e positiones de lectura non ha cambiate.
+4403	Le disposition salvate in {1} ha essite importate como spatio de labor {0}.
+4404	Spatio de labor {0} aperite. Schizzos, chronologia e positiones de lectura non ha cambiate.
+4405	Distachar
+4406	Celar
+4407	Pannello {0} · {1}
+4408	Optiones del pannello
+4409	Fixar
+4410	Monstrar
+4411	Disfixar
+4412	Le exportation EPUB ha fallite: {0}
+4413	Exportation blocate: resolve le errores de validation o cambia explicitemente le profilo.
+4414	Salvar le projecto ha fallite: {0}
+4415	Le exportation del dictionario ha fallite.
+4416	Le exportation del reporto ha fallite: {0}
+4417	EPUB examinate exportate · salvar le projecto es separate
+4418	Instantaneo del EPUB examinate exportate; cambiamentos plus recente resta non salvate
+4419	Le bibliotheca de stilos non ha essite scribite; le destination e le libro non ha cambiate.
+4420	Le validation ha fallite: {0}
+4421	Attende le fin del scriptura del file actual ante exportar.
+4422	Attende le fin del exportation EPUB ante salvar un projecto.
+4423	Attende le fin del exportation del reporto ante salvar un projecto.
+4424	Alt+
+4425	{0} o {1}
+4426	Ctrl+
+4427	 in Libro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom de {0} · {1}
+4433	Selige un libro o PDF pro usar zoom.
+4434	Apertura cancellate proque le session actual ha cambiate o le scriptura de un file ha comenciate.
+4435	Le projecto ha cambiate durante le confirmation del reimplaciamento del PDF. Aperi de novo.
+4436	Le revision debe esser un EPUB. Le session actual non ha cambiate.
+4437	Attende le fin del scriptura del file ante aperir un altere projecto.
+4438	Clauder projecto
+4439	Preferentias del vista de documento…
+4440	Lingua del interfacie
+4441	Application
+4442	Salvar e exportar
+4443	Fontes
+4444	Nove projecto
+4445	Aperir EPUB
+4446	Aperir libro original
+4447	Aperir PDF original
+4448	Aperir projecto
+4449	Projecto
+4450	Proprietates del projecto
+4451	Reverter al projecto salvate
+4452	Salvar projecto
+4453	Salvar projecto como…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Parametros
+4457	{0}: {1}
+4458	Systema
+4459	Thema
+4460	Projecto BookProof
+4461	Nulle articulos recente
+4462	Files recente
+4463	Projectos recente
+4464	{0} pannello {1}
+4465	 Chronologia applicate conservate: {0} instantaneos, {1} MiB; plus ancian instantaneos removite: {2}. Al minus un instantaneo es conservate, mesmo si illo excede le limite.
+4466	refacer le ultime transaction applicate del libro.
+4467	Refacer modification del schizzo del documento
+4468	refacer le modification del schizzo del ressource active · un chronologia commun a Codice e Designo.
+4469	Refacer transaction applicate del Revision
+4470	Le original es de sol lectura; illo non ha un chronologia de schizzo modificabile.
+4471	disfacer le ultime transaction applicate del libro.
+4472	Disfacer modification del schizzo del documento
+4473	disfacer le modification del schizzo del ressource active · un chronologia commun a Codice e Designo.
+4474	Disfacer transaction applicate del Revision
+4475	Copia de compatibilitate
+4476	Salvar un copia de compatibilitate con un altere nomine de file. Le parametros del projecto original es protegite contra le superscription.
+4477	Applicar schizzos valide, validar, e exportar un copia EPUB examinate separate. Isto non salva le projecto.
+4478	Exportation…
+4479	Le ultime tentativa ha fallite: {0} Retenta quando preste.
+4480	Schizzos pendente in le projecto: {0}; con errores de syntaxe: {1}. Aperi Schizzos pendente pro inspectar los o navigar a illos. Applicar confirma cambiamentos del fonte; Salvar scribe le projecto.
+4481	{0} projecto
+4482	Salvar le projecto portabile e applicar le schizzos valide. Exportar es un action separate.
+4483	Le projecto non ha cambiamentos de contento pendente.
+4484	Retentar exportation
+4485	Retentar salvar
+4486	Salvar ha fallite
+4487	Salvamento…
+4488	● Non salvate
+4489	Apparentia
+4490	Applica o abandona le schizzos de iste libro ante remover lo.
+4491	applicar.
+4492	exportar.
+4493	salvar.
+4494	Documento
+4495	Trovar in EPUB
+4496	Corrige o abandona le schizzo invalide in {0} ante {1}
+4497	Nulle error blocante de fonte o de validation es disponibile.
+4498	Aperi un libro o un PDF fonte ante salvar un projecto.
+4499	Aperi un revision e executa Validation ante exportar su reporto.
+4500	Pannellos

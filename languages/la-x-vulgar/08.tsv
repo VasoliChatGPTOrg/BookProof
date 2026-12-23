@@ -1,0 +1,300 @@
+2101	Illa espressione XPath «{0}» dat unu numeru, unu testu aut unu valore de veru et falsu, non elementos.
+2102	«{0}» non est una espressione XPath 1.0 valida.
+2103	Una espressione XPath potet abere ad plus {0} caracteres.
+2104	Illa espressione XPath «{0}» clamat «{1}», que non est una functione de XPath 1.0.
+2105	Illa espressione XPath «{0}» concordat con plus de {1} elementos in unu documentu aut de {2} in illu libru. Restringe illa ante que illu exitu illa usat.
+2106	Illa espressione XPath «{0}» probat plus de {1} espressiones regulares differentes. Restringe illa ante que illu exitu illa usat.
+2107	Illa espressione XPath «{0}» dat ad re:test «{1}» con illos segnos «{2}», que non est una espressione regulare con illos segnos g et i.
+2108	Illa espressione XPath «{0}» fuit arrestata: illa espressione regulare «{1}» abet cursu plus de {2} ms super unu solu testu.
+2109	Illa espressione XPath «{0}» usat illu prefixu «{1}», que non est definitu. Illos prefixos definitos sunt {2}.
+2110	Illa espressione XPath «{0}» eliget testu, attributos aut altros nodos qui non sunt elementos.
+2111	Illa espressione XPath «{0}» usat illa variabile «{1}»; pro tropare istructura non abet variabiles.
+2112	Elige una carta .zip pro illa diagnostica de impressione.
+2113	Elige una carta .pdf pro illa impressione.
+2114	Elige una carta .bpprint pro illu profilu de impressione.
+2115	Elige una carta .txt pro illa relatione de impressione.
+2116	Illa imagine de coperta de cambiu «{0}» non se tropat. Illa impressione usat illa coperta propria de illu libru.
+2117	Illa imagine de coperta de cambiu «{0}» non est nominata con una via absoluta. Illa impressione usat illa coperta propria de illu libru.
+2118	Illa imagine de coperta de cambiu «{0}» non est una imagine PNG, JPEG, GIF aut WebP. Illa impressione usat illa coperta propria de illu libru.
+2119	Illa imagine de coperta de cambiu «{0}» est plus grande de {1} MB. Illa impressione usat illa coperta propria de illu libru.
+2120	Illa imagine de coperta de cambiu «{0}» non se potet legere. Illa impressione usat illa coperta propria de illu libru.
+2121	Diagnostica de impressione de BookProof con illu testu de illu libru.\nIlla persona qui abet salvatu istas cartas abet electu de includere illu testu de illu libru: illas observationes, illa relatione et illos grados conservatos continent illu que illu libru dicet. Da illas ad altros solu ubi illu libru se potet dare.\n
+2122	Diagnostica de impressione de BookProof sine illu testu de illu libru.\nIstas cartas continent illas ordinationes de impressione, illas probas de illu PDF iscriptu, suos tipos, cassas de pagina et imagines, et illos generes de illas observationes. Ordinationes de testu liberu, illas espositiones de illas observationes, illas vias de documentos et illos testos et valores de attributos de illos grados conservatos sunt laxatos foras aut cambiatos con sua longura inter parenteses.\n
+2123	Illa familia de tipos «{0}» non est installata et illu libru non illa dat. Illa impressione usat unu tipu de reserva.
+2124	Illa licentia de illu tipu «{0}» non permittet de incorporare illu (OS/2 fsType {1}).
+2125	Illa licentia de illu tipu «{0}» permittet de incorporare solu illu tipu integru (OS/2 fsType {1}), et illu PDF incorporat illos tipos solu in parte.
+2126	Illa licentia de illu tipu «{0}» permittet de incorporare solu imagines de puntos (OS/2 fsType {1}), et illu PDF incorporat contornos.
+2127	Illa carta non est unu documentu de sarcina OPF.
+2128	Illa carta OPF non dat notitias que una impressione usat.
+2129	CSS solu pro impressione, linea {0}: @import non est usatu, per que istu CSS non carricat altra folia de istilos.
+2130	Illu CSS solu pro impressione abet una massa, una serie de testu, unu commentariu aut una parentese non clausa; nulla sua parte est usata.
+2131	CSS solu pro impressione, linea {0}: «{1}» non est usatu, per que istu CSS non nominat materias.
+2132	CSS solu pro impressione, linea {0}: {1} non est usatu. Istu CSS prendet reglas de istilu, @media, @supports et @page.
+2133	CSS solu pro impressione, linea {0}: «{1}» non est usatu, per que potet facere currere unu programma aut ascondet suu valore depost unu escape.
+2134	Illu CSS solu pro impressione est plus longu de {0} caracteres; nulla sua parte est usata.
+2135	Tabla de paginas, linea {0}: «{1}» non est una aliniatura; iscribe center, outside aut inside.
+2136	Tabla de paginas, linea {0}: «{1}» non est illu pittaciu de una prima pagina: iscribe none, unu numeru usque ad {2} aut unu numeru romanu usque ad {3}, si voles depost unu prefixu; unu prefixu ante unu numeru romanu non finit con una lettera.
+2137	Tabla de paginas, linea {0}: «{1}» non est unu tractu de paginas: illas paginas fisicas se contant de 1 ad {2}, et unu tractu non potet finire ante de comintiare.
+2138	Tabla de paginas, linea {0}: illas paginas {1} ia abent numeros de una linea precedente; istu tractu non est applicatu.
+2139	Tabla de paginas, linea {0}: «{1}» non est unu tractu de paginas, una forma de testa aut de pede, aut una aliniatura; non est applicatu.
+2140	Tabla de paginas, linea {0}: «{1}» dicet de novo illu que ia dicet una linea precedente; non est applicatu.
+2141	Illa tabla de paginas continet plus de {0} declarationes; illas declarationes sequentes non sunt applicatas.
+2142	Illu profilu dicet PDF/UA-1, sed illa carta non illu declarat.
+2143	{0} × {1} mm
+2144	Illa carta declarat {0}, sed contradicet: {1}
+2145	Illu profilu dicet {0}, sed illa carta declarat {1}.
+2146	Illa carta declarat {0}. Illa declaratione venet de illu motore de impressione et fuit probata ic solu pro illas conditiones iscriptas susu; nullu validatore independente como veraPDF abet probatu ista carta.
+2147	Figuras sine testu alternu in illa carta con tesseras: {0}; illas imagines de illu libru abent opus de unu testu alternu qui illas describet.
+2148	Illu tipu {0} non est incorporatu in illa carta; unu visore aut unu impressore illu cambiat con unu tipu suu.
+2149	Tipos in illa carta: {0}, incorporatos {1}, in parte {2}: {3}.
+2150	Rubricas que saltant unu gradu in illa carta con tesseras: {0}.
+2151	Una imagine in illa pagina {0} se impremet con {1} ppi ({2} × {3} px in {4} × {5} mm), menus de illos {6} ppi que dicet illu profilu: illa imagine de illu libru abet nimis paucos puntos.
+2152	Locos de imagine in illa carta: {0}; illa densitate plus bassa est {1} ppi; imagines mostratas plus pittinnas de suos puntos se reducent ad {2}.
+2153	nulla re: remanent como sunt in illu libru
+2154	non rogat illos visores de mostrare suu titlu.
+2155	non totos illos tipos sunt incorporatos.
+2156	non dicet nulla lingua.
+2157	non dicet que suu contentu est segnatu.
+2158	non dicet pro que exitu est facta.
+2159	non abet arbore de istructura.
+2160	non abet notitias XMP.
+2161	Illu profilu dicet unu estra taliu de {0} mm, sed illa carta non abet cassa de estra taliu: suas paginas finiunt ad illu taliu.
+2162	nulla
+2163	nulla conformitate
+2164	Illu profilu demandat unu PDF con tesseras, sed illa carta non abet arbore de istructura.
+2165	Paginas in illa carta: {0}; cassa de folia {1}, cassa de taliu {2}, cassa de estra taliu {3}.
+2166	Illa pagina {0} de illa carta est {1}; illu profilu dicet {2} × {3} mm.
+2167	Tablas sine cella de testa in illa carta con tesseras: {0}.
+2168	Illa carta abet tesseras: elementos de istructura {0} ({1}).
+2169	Illa coperta incorporata abet opus de unu nome de carta validu et de una imagine sustenta de ad plus 1 MiB.
+2170	Illa data de publicatione «{0}» non est una data como 2026-05-01. Illu PDF non dicet nulla data de publicatione.
+2171	Illas paginas electas non sunt dictas. Nomina illas in illu tractu propriu de paginas, como 5-9, 12 aut 20-, aut elige totas illas paginas.
+2172	«{0}» in illu tractu propriu de paginas non nominat nulla pagina. Iscribe numeros et tractos de paginas, como 5-9, 12 aut 20-.
+2173	Illu tractu propriu de paginas «{0}» non nominat nulla pagina de ista impressione. Sua ultima pagina est {1}.
+2174	Illu tractu propriu de paginas «{0}» passat illa ultima pagina, {1}. Illu exitu finit con ista pagina.
+2175	Illu iudiciu «{0}» non est unu numeru de istellas de 0 ad {1}. Illu PDF non dicet nullu iudiciu.
+2176	Illu profilu laxat foras illa coperta; per istu illa imagine de coperta de cambiu non est impressa.
+2177	Illu libru abet sua pagina de coperta et illu profilu illa preferet; per istu illa imagine de coperta de cambiu non est impressa. Disactiva «Preferire imagine de coperta de fonte» per impremere illu cambiu.
+2178	Illu profilu facet una pagina de titlu in locu de illa coperta; per istu illa imagine de coperta de cambiu non est impressa.
+2179	Ordinatione de impressione incognita: {0}
+2180	Illa ordinatione de impressione «{0}» non acceptat illu valore {1}.
+2181	«{0}» in illa lista de proprietates CSS de tollere non est unu nome de proprietate; est ignoratu.
+2182	Descriptione
+2183	ISBN
+2184	Lingua
+2185	Data de publicatione
+2186	Editore
+2187	Serie
+2188	Una mesura propria de papiru abet opus de latos de {0} mm ad {1} mm.
+2189	Illa diagnostica de impressione debet essere salvata in una carta altra de unu libru apertu aut de una fonte.
+2190	Illa impressione non abet paginas de iscribere.
+2191	Illu PDF iscriptu non se potet relegere per probare que continet.
+2192	Illu PDF debet essere salvatu in una carta altra de unu libru apertu aut de una fonte.
+2193	Illa carta non est unu profilu de impressione de BookProof.
+2194	Illa carta de illu profilu de impressione est plus grande de {0} caracteres.
+2195	Illu profilu de impressione debet essere salvatu in una carta altra de unu libru apertu aut de una fonte.
+2196	Unu profilu de impressione abet opus de unu nome con ad plus {0} caracteres.
+2197	Illas reglas de mutatione de illu profilu de impressione non sunt validas.
+2198	Illa relatione de impressione debet essere salvata in una carta altra de unu libru apertu aut de una fonte.
+2199	Non se potent conservare plus de {0} profilos de impressione.
+2200	Cartas de profilu de impressione de versione {0} non sunt sustentas.
+2201	Cata margine propria debet essere inter 0 et {0} micrometros.
+2202	Istu computatore non abet servitiu de impressores.
+2203	Illu impressore non abet acceptatu illa impressione: {0}
+2204	Non respondet.
+2205	Illu navigatore non abet mostratu illa impressione. Permitte ad ista pagina de aperire iscedas, aut usa Esportare PDF et impreme illa carta.
+2206	{0} · {1} × {2} px con {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, sine tela fixa
+2208	{0} ({1})
+2209	Movere
+2210	Dictu et {0}.
+2211	Illos latos de tua mesura potent essere longos de {0:0.###} ad {1:0.###} {2}.
+2212	Nulla mesura de papiru concordat con «{0}». Suas mesuras se potent iscribere iosu.
+2213	Circare A5, JIS, ANSI, bustas, mesuras…
+2214	{0} · catalogu
+2215	{0} propriu
+2216	Arcitectura (ARCH)
+2217	Mesuras de libru taliatu
+2218	Canada (CAN/CGSB)
+2219	Cartellas
+2220	Cina (GB/T 148)
+2221	Bustas (serie C, DL)
+2222	Serie A de ISO
+2223	Serie B de ISO
+2224	Folias ISO non taliatas (RA, SRA)
+2225	Iaponia (serie B de JIS)
+2226	America de Norte
+2227	Fotografias
+2228	Suetia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	usu de artifices
+2232	busta
+2233	istoricu
+2234	non taliatu
+2235	Mesuras proprias…
+2236	Altras mesuras de papiru…
+2237	Usare mesura
+2238	×
+2239	Altura propria
+2240	Largura propria
+2241	Papiru preferitu
+2242	Formatu de papiru
+2243	Tropare papiru per nome, norma aut mesura
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Unu usu de artifices, non una norma: illos impressores illu potent taliare con mesuras pocu differentes.
+2247	Tuas mesuras proprias.
+2248	{0}, una norma retracta. {1} aduc definit ista mesura.
+2249	{0}, una norma valente.
+2250	{0}, una norma retracta.
+2251	Una busta, non una pagina de libru.
+2252	Folia non taliata; se taliat ad mesura plus pittinna depost illa impressione.
+2253	Adiuntu pro illa impressione
+2254	Exitu preparatu
+2255	Fonte
+2256	Comparare in illa officina
+2257	massas mutatas: {0}
+2258	Seligere una mutatione mostrat sua pagina. Enter aut duos pulsos aperiunt sua fonte in illu EPUB.
+2259	Mutatione
+2260	Laxatu foras de illa impressione
+2261	Nulla massa de illu libru fuit mutata pro illa impressione. Tipografia et ordinationes de pagina se vident in illas paginas.
+2262	Solu in illa impressione; illu EPUB remanet como est
+2263	p. {0}
+2264	Illas mutationes se mostrant quando tota illa impressione est preparata.
+2265	{0}. Fonte: {1} Exitu preparatu: {2}
+2266	[ispatios non rumpentes: {0}]
+2267	Istructura
+2268	Istilu
+2269	Massas de illu libru mutatas pro illa impressione: {0}. Illu EPUB remanet como est.
+2270	Testu
+2271	Mutationes de preparatione
+2272	2 in folia
+2273	Mesura vera
+2274	Totas paginas
+2275	ASCII (con perdita)
+2276	Ad fonte
+2277	Initiu
+2278	Ad limbu de ligatura
+2279	Titlu de libru
+2280	Libellu
+2281	Ambos
+2282	Pede de pagina
+2283	Centru
+2284	Titlu de capitlu
+2285	cicero
+2286	cm
+2287	Continuu
+2288	Pagina presente
+2289	Propriu
+2290	Declaratu / automaticu
+2291	Detaliatu
+2292	px de machina
+2293	didot
+2294	Fine
+2295	Fine de libru
+2296	Fine de capitlu
+2297	Capere in folia
+2298	Solu reglas XPath
+2299	Facere de rubricas
+2300	Pagina de titlu facta
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Ad ambos latos
+2305	Iacente
+2306	Sinistra
+2307	Latu longu
+2308	Manuale
+2309	mm
+2310	Reticlu de paginas
+2311	Nullu
+2312	Normale
+2313	Non activu
+2314	Laxare foras
+2315	Ruptura de pagina
+2316	Numeru de pagina
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	De novo in cata capitlu
+2323	Puntuatione simplice
+2324	Erectu
+2325	Conservare
+2326	pt
+2327	Pag. destra
+2328	Destra
+2329	Regla
+2330	Selectione
+2331	In serie
+2332	Serbicu: cirillicu → latinu
+2333	Latu curtu
+2334	Quaternu de 16
+2335	Quaternu de 32
+2336	Quaternu propriu
+2337	Puntuatione docta
+2338	Como in illu libru
+2339	Fonte / presente
+2340	Susu
+2341	Totu
+2342	Usare presente
+2343	UTF-16
+2344	UTF-8
+2345	Pag. sinistra
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Mesura vera
+2350	Adiungere regla de mutatione
+2351	Ordinationes PDF avantiatas
+2352	Aliniatura de impressione: centru
+2353	Aliniatura de impressione: ad ambos latos
+2354	Aliniatura de impressione: sinistra
+2355	Aliniatura de impressione: destra
+2356	Totas reglas de mutatione
+2357	Limbu de ligatura
+2358	Estra taliu et margines de impressore
+2359	Rumpere parabolas longas
+2360	Ispatiu inter colomnas
+2361	Colomnas
+2362	Ante et depost
+2363	Comparare mutationes de preparatione
+2364	Contentu impressu
+2365	Relatione de conversione
+2366	Copias
+2367	Coperta de impressione
+2368	Modu de coperta
+2369	Segnos de taliu
+2370	CSS de impressione
+2371	Tollere lineolas de fine de linea
+2372	Tropare capitlos
+2373	Tropare rubricas
+2374	Diagnostica de conversione
+2375	Impremere
+2376	Duas facies
+2377	Esportare PDF
+2378	Tollere margines falsas
+2379	Cribrare istilos
+2380	Prima imagine et testu alternu
+2381	Retractu de prima linea in impressione
+2382	Capere pagina
+2383	Tipu de impressione
+2384	Facere tipu de impressione plus grande
+2385	Iscala, familias et incorporatione de tipos
+2386	Facere tipu de impressione plus pittinnu
+2387	Mesura de tipu de impressione
+2388	Pede de pagina
+2389	Notas de pede in impressione
+2390	Margine de ligatura
+2391	Testa de pagina
+2392	Labore euristicu
+2393	Activare labore euristicu
+2394	Divisione de parabolas
+2395	Impositione
+2396	Indice impressu
+2397	Codificatione de intrata
+2398	Examinare mutationes de preparatione
+2399	Inspectore de ordinationes de impressione
+2400	Tenere iuntu
