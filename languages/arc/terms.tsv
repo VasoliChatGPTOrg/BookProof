@@ -1,0 +1,296 @@
+Original	עתיקא
+Revision	תקינא
+Draft	גלמא
+Comparison	שויה
+Changes	שנויא
+Correction	תקונא
+Reviewed	מעין
+Synchronization	מהך כחדה
+Code	עקרא
+Design	בנינא
+Split	פלג
+Workspace	אתר עבידתא
+Panels	כתליא
+Inspector	בחונא
+Recovery versions	נסחי התבתא
+Annotations	פשרי קרויא
+Highlight	צבע
+Bookmarks	רשמי דכרון
+Ink	דיותא
+OCR	OCR
+Scan	צלם דפא
+Source coordinates	אתרי מבועא
+Rules	דתיא
+Dry run	נסיון
+Accept	קבל
+Reject	דחי
+Soft hyphen	קו מסתר
+Contents	ראשי פרקיא
+Index	רשימת מליא
+Manifest	רשימת מגלתא
+Reading order (spine)	סדר מקרא (שדרתא)
+Page list	רשימת דפיא
+Page marker	רשם דפא
+Page break	פסק דפא
+Metadata	מנדע ספרא
+Resources	נכסיא
+Anchor	סכתא
+Footnote	פשר רגלא
+Endnote	פשר סופא
+Caption	כתבתא
+Heading	ראשא
+Styles	צורתא
+Theme	זיוא
+Proofing	בחינת לשנא
+Spelling	כתב מליא
+Grammar	דת לשנא
+Dictionary	ספר מליא
+Suggestion	עטתא
+Validation	בחינתא
+Findings	משכחיא
+Problems	שחיתתא
+Citations	שהדותא
+Bibliography	רשימת ספריא
+References	דכרוני ספריא
+Locator	אתרא בספרא
+Citation style	צורת שהדותא
+edition	מפקא
+Print profile	צרור חתמא
+Preflight	בחינת חתמא
+Imposition	סדר יריעתא
+Signature 16	כרך 16
+Bleed	יתיר גזרא
+Crop marks	רשמי גזרא
+Gutter	שפת אסרא
+Creep per sheet	מעדא ליריעה
+Running header	ראש דפא
+Duplex	תרין סטרין
+Booklet	ספר זעיר
+Hyphenation	פלוג מליא
+Minimum widow lines	שטין ארמלן, זעירא
+Minimum orphan lines	שטין יתמן, זעירא
+PDF outline / bookmarks	ראש מלין / רשמי דכרון די PDF
+Transliteration	חלוף אתיא
+Accessibility	פתיח לכל אנש
+Image without alternative text	צלם בלא כתב חלפה
+Text with too little contrast	כתב ופרש גונוהי זעיר
+Language	לשנא
+Open	פתח
+Save	נטר
+Save as	נטר בשם אחרן
+Close	סגר
+Cancel	בטל
+Apply	הקים
+OK	טב
+Yes	יציבא
+No	לא
+Insert	שים
+Delete	מחק
+Remove	העדי
+Replace	החלף
+Edit	השני
+Add	הוסף
+Undo	הפך
+Redo	עבד תנינות
+Copy	פרשגן
+Cut	גזר
+Paste	הדבק
+Find	השכח
+Search	בקר
+Filter	סנן
+Select	בחר
+Choose	בחר
+Show	החוי
+Hide	הסתר
+Move up	הסק
+Move down	החת
+Rename	השני שמא
+Discard	רמי
+Restore	התב
+Reset	התב לקדמין
+Refresh	חדת
+Update	חדת
+Import	הנעל
+Export	הנפק
+Preview	חזוא קדמיא
+Print	חתם
+Publish	הכרז
+Run	עבד
+Stop	כלי
+Continue	אזל להלא
+Retry	נסי תנינות
+Browse	בעי
+New	חדת
+Duplicate	כפל
+Merge	חבר
+Undock	פרש
+Zoom	רבותא
+Settings	תקנתא
+Preferences	צבותא
+Options	בחירתא
+Default	קים
+Custom	כרעותך
+Automatic	מן נפשה
+None	לא איתי
+All	כלא
+Current	די כען
+Previous	די קדם
+Next	די בתר
+First	קדמיא
+Last	אחריא
+File	מגלתא
+Folder	גנזא
+Path	ארחא
+Document	נשתונא
+Book	ספרא
+Project	עבידתא
+Edition	מפקא
+Chapter	פרקא
+Section	פלגתא
+Page	דפא
+Paragraph	פסקתא
+Sentence	מאמרא
+Word	מלתא
+Character	אתא
+Line	שטתא
+Column	עמודא
+Row	נדבכא
+Cell	תונא
+Table	לוחא
+List	רשימתא
+Image	צלמא
+Cover	כסויא
+Link	קטרא
+Target	אתר מטא
+Label	שם כתיב
+Note	פשרא
+Marker	רשמא
+Selection	בחירא
+Caret	רשם אתרא
+Range	תחומא
+Block	אבנא
+Element	הדמא
+Attribute	לויא
+Property	קנינא
+Value	דמיא
+Class	זנא
+Tag	תוא
+Selector	מבחרא
+Style sheet	ספר צורתא
+Source	מבועא
+Text	כתבא
+Font	זן אתיא
+Size	משחתא
+Spacing	רוחא
+Margin	שפתא
+Indent	הרחקתא
+Alignment	סדר שטיא
+Colour	גונא
+Border	סיגא
+Layout	סדרא
+Panel	כתלא
+Tab	תרעא
+Window	כותא
+Dialog	כות שאלתא
+Ribbon	פתילא
+Toolbar	שטת מאניא
+Status bar	שטת עבידתא
+Button	כפתורא
+Field	חקלא
+Shortcut	ארח קריבה
+Command	טעמא
+View	חזוא
+Theme	זיוא
+Light	נהיר
+Dark	חשוך
+High contrast	פרש גונין רב
+Error	שלותא
+Warning	זהירותא
+Message	פתגמא
+Valid	כשיר
+Invalid	לא כשיר
+Unsaved	לא נטיר
+Saved	נטיר
+Applied	מהקם
+Pending	לא גמיר
+Missing	חסיר
+Empty	ריק
+Unknown	לא ידיע
+Available	משתכח
+Unavailable	לא משתכח
+Read only	למקרא בלחוד
+Printer	מאן חתמא
+Paper	נירא
+Sheet	יריעתא
+Header	ראש דפא
+Footer	רגל דפא
+Outline	ראש מלין
+Profile	צרורא
+Reader	קרויא
+Editor	מתקנא
+Author	כתובא
+Title	שמא
+Publisher	מהכרזא
+Year	שנתא
+Language	לשנא
+Library	בית ספריא
+Collection	כנישתא
+Record	דכרונא
+Item	מנדעמא
+Identifier	שם יחיד
+API key	מפתח API
+Account	חשבנא
+Password	מלת רזא
+Rule	דתא
+Pattern	דמותא
+Regular expression	דמו מסדר
+Match	שוה
+Replacement	חלפא
+History	דכרניא
+Version	נסחא
+Backup	פרשגן נטיר
+Report	הודעתא
+Result	סופא
+Quotation marks	אתי ממללא
+Dash	קוא
+Superscript	כתב עלי
+Subscript	כתב תחתי
+Bold	תקיף
+Italic	רכין
+Underline	קו תחתי
+! Commands	Imperative, singular masculine, like the orders of the Elephantine letters and Ezra 5:15: פתח, נטר, הקים, החוי, השכח. Never the infinitive on a button. Dialog titles that name an action also take the imperative
+! Address	Singular: אנת, ־ך (ספרך). Prohibition: אל + imperfect (אל תסגר). Prayer: no "please"
+! Orthography	Ezra and Daniel without points: די (not זי, not ד־), דנה / דא / אלה (after the noun), דך / אלך, הוא, היא, המו, איתי, לא איתי, הן, הן לא, כען, תנה (here), תמה (there), כדי (when), כל קבל די (because), בתר, מן קדמת (before), בלא (without), אף (also), עוד (still), בלחוד (only), תנינות (again), אחרן / אחרה / אחרנין. Plural in ין / ן, emphatic יא / תא. Causative with ה: החוי, יהחוא, מהחוא. The verb to be in the imperfect is להוה, plural להון (Ezra), not יהוה
+! State	Nouns as captions, titles and definite things stand in the emphatic state (ספרא, דפא). Before {0}, after a numeral, after לא איתי and כל = every: absolute (דף {0}, לא איתי גלמין). Chains: construct + noun (רשם דפא) or די
+! Numbers	The noun in the emphatic plural before the number with a colon: דפיא: {0}, שנויא: {0}. X of Y: {0} מן {1}
+! Quotation marks	״…״ ; comma , ; colon : ; full stop . ; ellipsis …
+! Foreign words	EPUB, HTML, CSS, PDF, OCR, Zotero stay in Latin letters without ending; prefixes take a maqqef: ב־EPUB, ל־PDF, מן HTML. Construct with די: מגלת EPUB, ספר EPUB
+! Passive	States by the passive participle: פתיח, נטיר, כתיב, עביד, לא נטיר; events by the perfect: נטרת (you), אתנטר → התנטר
+! Could not X	לא יכל BookProof ל + infinitive (למפתח, למקרא, למנטר, למכתב, להנפקה, להנעלה, לחתמה → למחתם); Cannot: לא יכל
+! Plurals	שנוין/שנוייא is written שנוין, emphatic שנויא; גלמין גלמיא; נשתונין נשתוניא; מגלן מגלתא; נכסין נכסיא; דפין דפיא; מלין מליא; שטין שטיא; אתין אתיא; קטרין קטריא; צלמין צלמיא; פשרין פשריא; דתין דתיא; שלון שלותא; זהירון זהירותא; עטן עטתא; שחיתן שחיתתא; כוין כויא; צורן צורתא; פסקן פסקתא; שהדון שהדותא
+! Gender	Feminine: מגלה, מלה, שטה, רשימה, פסקה, פלגה, דת, שלו, זהירו, עטה, שחיתה, צורה, שהדו, כוה, עבידה, יריעה, בחינה, משחה, רוח
+! Check	בחן (verb), בחינתא (noun). Search is בקר, find is השכח, review is עין / עיון
+! Change	השני (verb, also Edit), שנויא (noun)
+! Difference	פרשא, פרשין, פרשיא
+! Ignore, skip, leave	שבק
+! Move	היבל (carry), go to: אזל ל
+! Turn on / off	הדלק is not used: פתח / סגר for functions, or להוה / לא להוה
+! Reading, place, name	מקרא, אתרא, שמא
+! Tools	מאניא
+! Compare	שוי
+! Location, position	אתרא
+! Information, data	מנדעא
+! Format, formatting	צורתא
+! Internet, online	רשתא, ברשתא
+! Computer	חשובא
+! Program	BookProof by its name, another program: מאן עבידה, מאני עבידה
+! Settings verb: turn into	עבד ל
+! Number, count	מנינא
+! Space (character)	רוחא
+! Key (keyboard)	מפתחא
+! Click, press	דחק
+! Drag	נגד
+! Type	כתב
+! Screen reader	קרוי מסכא
+! Screen	מסכא
+! Left, right, top, bottom	שמאלא, ימינא, עלא, תחתא; adjectives עלי, תחתי

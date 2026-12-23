@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Değişen {0} satır daha gösterilmiyor.
+5	Aşamada kullan
+6	Kabul edildi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Reddedildi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}. Etkin {4}, önce: {5}; sonra: {6}.
+9	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}. Etkin {4}, önce: {5}; sonra: {6}. Stil sayfasındaki important işaretli bir bildirim yeni bildirimi geçersiz kılıyor.
+10	{0} ({1})
+11	Stil işlemleri
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Seçici
+14	Önerilen değişiklikler: {0}. Seçilen öğeler: {1}. Değişen belgeler: {2}. Stil sayfasının geçersiz kıldığı değişiklikler: {3}.
+15	Kurallar listedeki sırayla çalışır. Her kural, Revizyonun içerik belgelerinde seçicisinin seçtiği öğelerin style özniteliğini değiştirir; hiçbir stil sayfası düzenlenmez, hiçbir şey yüklenmez veya yürütülmez. Deneme çalıştırması hiçbir şeyi değiştirmez; Uygula, kabul edilen değişiklikleri Geri al ile geri alınabilen tek adımda yazar. Orijinal hiçbir zaman değiştirilmez.
+16	Etkin doğrulama profili satır içi stillere izin vermediği için Uygula reddedilecek; önce doğrulama profilinde bunlara izin verin.
+17	style özniteliği
+18	bildirilmemiş
+19	Kabul edildi · {0}. {1} · {2} · {3}: {4} → {5}
+20	Kabul edilemez · {0}. {1} · {2} · {3}: {5} içindeki bir bağlantı “{4}” hedefini gösteriyor
+21	Reddedildi · {0}. {1} · {2} · {3}: {4} → {5}
+22	İşlem
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Seçici veya XPath
+25	Önerilen değişiklikler: {0}. Seçilen öğeler: {1}. Değişen belgeler: {2}. Bir bağlantıyı bozacak değişiklikler: {3}.
+26	Kurallar listedeki sırayla çalışır. Her kural, Revizyonun içerik belgelerinin gövdesinde bir CSS seçicisiyle veya eğik çizgiyle başlayan bir XPath ifadesiyle (öğe adları h: önekini alır) öğeleri seçer; onları yeniden adlandırır, sarar, sarmalarını kaldırır, siler veya bir özniteliğini değiştirir. Seçiciler belgeleri herhangi bir kural çalışmadan önceki hâliyle okur. Betikler, olay işleyicileri, gömülü içerik ve uzak başvurular reddedilir; bir bağlantıyı bozacak değişiklik kabul edilemez. Deneme çalıştırması hiçbir şeyi değiştirmez; Uygula, kabul edilen değişiklikleri Geri al ile geri alınabilen tek adımda yazar. Orijinal hiçbir zaman değiştirilmez.
+27	(kaldırıldı)
+28	Hedef
+29	Kaynak seçicinin seçtiği öğeleri, hedef seçicinin aynı belgede seçtiği tek öğenin önüne, arkasına veya içine taşıyın. CSS seçicisi veya / ya da ( ile başlayan bir XPath ifadesi kabul edilir. Deneme çalıştırması hiçbir şeyi değiştirmez; kimlikler öğeleriyle birlikte taşınır, böylece bağlantılar çalışmaya devam eder.
+30	{0}: {1} taşınamaz: {2}
+31	{0}: {1} → {2}; taşınan kimlikler: {3}
+32	Taşımanın aldığı ve eklediği satırlar
+33	yok
+34	Neyin taşınacağını görmek için Önizleme’yi çalıştırın.
+35	Taşınacak öğeler seçicisi kitapta hiçbir şey seçmiyor.
+36	Konum
+37	Hedeften sonra
+38	Hedeften önce
+39	Hedefin başında
+40	Hedefin sonunda
+41	Planlanan taşımalar
+42	{1} belgede {0} öğe taşınıyor.
+43	hedef birden çok öğe seçiyor
+44	hedef, taşınan bir öğenin içinde
+45	hedef bu belgede yok
+46	hedef bu öğeleri orada kabul etmiyor
+47	Bir belge taşımayı reddediyor; hiçbir şey yazılamaz.
+48	Taşınacak öğeler
+49	Kabul et
+50	Tümünü kabul et
+51	Kabul edilen: {0} / {1}.
+52	Kabul edilenleri uygula
+53	Kabul edildi · {0}. {1} · {2}: “{3}” → “{4}”
+54	Reddedildi · {0}. {1} · {2}: “{3}” → “{4}”
+55	kabul edildi
+56	reddedildi
+57	Önerilen değişiklikler
+58	Kabul edilen değişikliklerle kaynak
+59	Önceki kaynak
+60	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}.
+61	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}. Bu değişiklik, {4} numaralı değişikliklerin yazdığı metni okur; bu yüzden yalnızca onlarla birlikte kabul edilir ve özgün metinlerinin bulunduğu yerde gösterilir.
+62	Kaynağını önceki ve sonraki hâliyle karşılaştırmak için bir değişiklik seçin.
+63	Yazıldığı gibi kaynak
+64	Deneme çalıştırması
+65	{0} {1}
+66	Deneme çalıştırması reddedildi: {0}
+67	Kuralların yapacağı değişiklikleri listelemek için deneme çalıştırması yapın. Siz uygulayana kadar hiçbir şey değişmez.
+68	Kurallar Revizyonun kopyaları üzerinde çalıştırılıyor…
+69	Yalnızca “{0}” çalıştı; Uygula yalnızca onun kabul edilen değişikliklerini yazar.
+70	Seçili kuralı dene
+71	Kurallar deneme çalıştırmasından sonra değişti. Bu kuralların değişikliklerini listelemek için yeniden çalıştırın.
+72	Önerilen değişiklikler: {0}. Eşleşmeler: {1}. Değişen belgeler: {2}. Atlanan boş eşleşmeler: {3}.
+73	↵
+74	Reddet
+75	Tümünü reddet
+76	Kural ekle
+77	Kural {0}
+78	Kuralın okuduğu belgeler
+79	Kural açık
+80	Eşleşme
+81	Kurallar
+82	Birebir metin
+83	Büyük/küçük harf eşleştir
+84	Aşağı taşı
+85	Yukarı taşı
+86	Ad
+87	Henüz kural yok. Başlamak için bir kural ekleyin.
+88	Bul
+89	Düzenli ifade
+90	Kuralı kaldır
+91	Şununla değiştir
+92	{0}. {1}
+93	{0} · değişiklikler: {1}, eşleşmeler: {2}
+94	{0} (kapalı)
+95	{0} (çalıştırılamaz)
+96	Kapsam
+97	Tüm içerik belgeleri
+98	Seçilen belgeler
+99	Yalnızca tam sözcükler
+100	Kuralları dışa aktar
+101	{0} kural şuraya dışa aktarıldı: {1}.
+102	Kurallar listedeki sırayla, Revizyonun içerik belgelerinin metni üzerinde çalışır; işaretlemesine hiç dokunmaz. Deneme çalıştırması hiçbir şeyi değiştirmez; Uygula, kabul edilen değişiklikleri Geri al ile geri alınabilen tek adımda yazar. Orijinal hiçbir zaman değiştirilmez.
+103	Kuralları içe aktar
+104	{0} kural şuradan içe aktarıldı: {1}; deneme çalıştırmasını yeniden yapın.
+105	Kurallar dışa aktarılamadı: {0}
+106	Kurallar içe aktarılamadı: {0}
+107	⇥
+108	{0}. Kanıt: {1}
+109	{0} · {1}
+110	yüksek güven
+111	düşük güven
+112	orta güven
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Revizyonun tüm içerik belgelerinde OCR metni için onarımlar önerir. Her kural, siz açana kadar kapalıdır ve yalnızca kanıtların desteklediği yerde değişiklik önerir. Notlar, bağlantılar ve anlam taşıyan boş işaretler korunur. Önizleme, Revizyonun ve geçerli taslaklarının kopyalarını okur. Her öneriyi kanıtıyla birlikte inceleyin, ardından kabul edilenleri Geri al ile geri alınabilen tek adımda uygulayın. Orijinal hiçbir zaman değiştirilmez.
+119	ASCII yazımı (kayıplı)
+120	İşaretli harfleri ASCII ile yazar; örneğin đ yerine dj, ß yerine ss. Her değişiklik bilgi kaybettirir ve bir uyarı taşır; Kiril harfli bir sözcük gibi ASCII yazımı olmayan sözcükler olduğu gibi bırakılır.
+121	{0} ⚠
+122	Sırpça Kirilden Latine
+123	Revizyonun tüm içerik belgelerindeki yazar metnini normalleştirir; işaretlemeye, özniteliklere, yorumlara, koda ve adreslere hiç dokunmaz. Önizleme, Revizyonun ve geçerli taslaklarının kopyalarını okur; her değişikliği inceleyin ve kabul edilenleri Geri al ile geri alınabilen tek adımda uygulayın. Orijinal hiçbir zaman değiştirilmez.
+124	Normalleştirme
+125	Sırpça Latinden Kirile
+126	Belgelenmiş kurallara kuşkusuz uyuyor.
+127	Başka bir şey kabul etmeyen sistemler için tüm tırnak işaretlerini, üç noktaları ve çizgileri ASCII ile yazar.
+128	Düz noktalama
+129	Dili Sırpça olan metnin tam sözcüklerini dönüştürür. Başka dildeki metinler, yabancı sözcükler, Roma rakamları, kod ve adresler olduğu gibi kalır; belirsiz bir lj, nj veya dž ya da Roma rakamı olabilecek bir sözcük uyarıyla dönüştürülür.
+130	Tırnak işaretlerini, kesme işaretlerini, çizgileri ve üç noktaları her metnin dilindeki yazımıyla yazar: Sırpçada „…“, İngilizcede “…”. Dili belirtilmemiş metin kitabın dilini izler; eşi olmayan işaret olduğu gibi bırakılır.
+131	Akıllı noktalama
+132	Dil bildirmeyen metni de dönüştür
+133	{2} içindeki {0} numaralı değişiklik ({1}): {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Olduğu gibi bırakılanlar
+137	Önizleme
+138	Değişiklikleri listelemek için önizleyin. Kabul edilenleri uygulayana kadar hiçbir şey değişmez.
+139	Revizyonun kopyaları okunuyor…
+140	Seçenekler önizlemeden sonra değişti. Bu seçeneklerin değişikliklerini listelemek için yeniden önizleyin.
+141	Önerilen değişiklikler: {0}. Değişen belgeler: {1}. Olduğu gibi bırakılan yerler: {2}.
+142	Ayarları sakla
+143	sayfa sonu yok
+144	önce sayfa sonu
+145	sağ sayfada başlar
+146	sol sayfada başlar
+147	 /
+148	Eşleşme {0}: {1}, {2}, satır {3}, sütun {4}, <{5}> öğesi, #{6} çapası. Kaynak yazıldığı gibi gösterilir; kitap değiştirilmez.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Ayarların neyle eşleştiğini görmek için önizleyin. Önizleme hiçbir şeyi değiştirmez.
+151	Ayarlar önizlemeden sonra değişti. Bu ayarların neyle eşleştiğini görmek için yeniden önizleyin.
+152	Yazdırma çıktısının, Revizyonun tüm spine belgelerinde bölüm başlarını, sayfa sonlarını, okuma başlangıcını, ilk resmi ve içindekiler girdilerini nerede bulduğunu önizler. Önizleme, Revizyonun ve geçerli taslaklarının kopyalarını okur ve her eşleşmeyi belgesi, satırı, sütunu ve öğesiyle listeler. Kitapta hiçbir şey değişmez: Ayarları sakla, bu ayarları yazdırma profilinde denetçideki Geri al ile geri alınabilen tek adımda tutar. Orijinal hiçbir zaman değiştirilmez.
+153	Yapı algılama
+154	Bölüm başı ({0})
+155	İçindekiler düzeyi {0}
+156	Sayfa sonu kuralı ({0})
+157	İlk resim, yazdırma dışında: {0}
+158	Okuma burada başlar
+159	üstte çizgi, {0}
+160	Bölüm başları: {0}. Sayfa sonları: {1}. Düzeye göre içindekiler girdileri: {2}. Okunmayan belgeler: {3}.
+161	Okunmayan belgeler
+162	CSS aşaması ekle
+163	HTML aşaması ekle
+164	Taşıma aşaması ekle
+165	Metin aşaması ekle
+166	Planın {0} aşaması {1} belgeye tek adımda uygulandı.
+167	Seçilen aşamaları uygula
+168	{0} (reddedilen bir değişikliğe dayanıyor)
+169	{0} (yeni)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Planın değiştirdiği belgeler
+173	Önerilen değişiklikler
+174	Önceki bir retten sonra artık önerilmeyenler: {0}
+175	Plan yeniden çalıştırıldı: {0} değişiklik yazılıyor, {1} değişiklik reddedildi, {2} değişiklik artık önerilmiyor.
+176	Seçilen belgenin değişen satırları
+177	Planı dene
+178	Deneme çalıştırması iptal edildi; hiçbir şey değişmedi.
+179	Plan uygulanamaz: {0}
+180	Plan değişti; uygulamadan önce deneme olarak çalıştırın.
+181	Aşama {0} / {1}: {2}
+182	Deneme çalıştırması başlatılıyor…
+183	Deneme çalıştırması: {0} aşama çalıştı, {2} belgede {1} değişiklik. Henüz hiçbir şey uygulanmadı.
+184	Kuralları düzenle
+185	Planı dışa aktar
+186	Planı içe aktar
+187	Taşıma
+188	Aşamayı kaldır
+189	{0}. {1}: değişiklikler {2}, belgeler {3}
+190	{0}. {1}: reddedildi — {2}
+191	{0}. {1}: çalışmadı
+192	Aşamalara göre deneme
+193	Aşama {0} tüm içerik belgelerinde çalışır.
+194	Aşama {0} için kurallar korundu; planı yeniden çalıştırın.
+195	Aşama {0} artık aşama {1} olarak çalışıyor.
+196	Aşama {0} kapatıldı.
+197	Aşama {0} yeniden çalışıyor.
+198	Aşama {0} plandan kaldırıldı.
+199	Her aşamanın yaptıkları; seçilen aşamalar uygulanır
+200	{0}. {1} · {2} · kurallar: {3}
+201	{0}. {1} · {2} · kurallar: {3} · kapalı
+202	Seçilen aşamanın çalıştığı belgeler (seçim yoksa: tüm içerik belgeleri)
+203	Aşama {0} seçilen {1} belgede çalışır.
+204	Planın aşamaları
+205	Aç veya kapat
+206	Kabul edilen değişiklikler tüm belgeleri olduğu gibi bıraktığı için hiçbir şey yazılmadı.
+207	Kabul edilen CSS değişiklikleri ({0}) Revizyonun belgelerine ({1}) tek adımda uygulandı; Geri al bunu geri alır.
+208	Kabul edilen sezgisel öneriler ({0}) Revizyonun belgelerine ({1}) tek adımda uygulandı; Geri al bunu geri alır.
+209	Kabul edilen HTML değişiklikleri ({0}) Revizyonun belgelerine ({1}) tek adımda uygulandı; Geri al bunu geri alır.
+210	{1} belgede {0} öğe taşındı.
+211	Kabul edilen normalleştirme değişiklikleri ({0}) Revizyonun belgelerine ({1}) tek adımda uygulandı; Geri al bunu geri alır.
+212	Yapı incelemesi açıkken proje değiştiği için ayarları saklanmadı.
+213	Yapı ayarları yazdırma profilinde saklandı; denetçideki Geri al bunu geri alır. Kitap değiştirilmedi.
+214	Yazdırma profili bu yapı ayarlarını zaten içerdiği için hiçbir şey saklanmadı.
+215	Kabul edilen dönüştürme değişiklikleri ({0}) Revizyonun belgelerine ({1}) tek adımda uygulandı; Geri al bunu geri alır.
+216	Otomasyon planı
+217	{0} aşama şuraya dışa aktarıldı: {1}.
+218	{0} aşama şuradan içe aktarıldı: {1}.
+219	{0} içe aktarılamadı: {1}
+220	Otomasyon
+221	Plan
+222	Çalıştır
+223	Otomasyon planında henüz aşama yok.
+224	Planın deneme çalıştırması sürüyor.
+225	Önce planı deneme olarak çalıştırın.
+226	Çalışmış olan en az bir aşama seçin.
+227	{0} kimliği bu belgede zaten kullanılıyor.
+228	Çapa adı geçerli bir XML kimliği olmalıdır: bir harf veya alt çizgi, ardından harfler, rakamlar, tireler, noktalar veya alt çizgiler.
+229	Sarmasını kaldırmak için boş olmayan, desteklenen bir satır içi öğe seçin.
+230	Desteklenen bir satır içi sarmalayıcı seçin.
+231	Düz metin, desteklenen biçimlendirme veya hedef stille eşleştirme seçeneğini seçin.
+232	Panodaki metin, XHTML’de saklanamayan karakterler içeriyor.
+233	Pano içeriği yapıştırma sınırını aşıyor. Daha küçük bir seçimi yapıştırın.
+234	Panoda yapıştırılabilecek desteklenen bir metin yok.
+235	Panodaki işaretleme çok derin iç içe geçmiş. Bunun yerine düz metin yapıştırın.
+236	Seçili bloklar, yapıları veya kimlikleri kaybolmadan birlikte düzenlenemez.
+237	Bu seçim Tasarım görünümünde bölünemez ve buraya satır sonu eklenemez.
+238	Bu bloklar, yapıları veya öznitelikleri kaybolmadan birleştirilemez.
+239	İlk öğenin girintilenebilmesi için önünde bir liste öğesi bulunması gerekir.
+240	Parça hedefi, bir XML dosyasında var olan bir kimliği göstermelidir.
+241	Bağlantılar, kitabın yerel dosyalarını veya açıkça yazılmış http, https, mailto ve tel adreslerini kullanabilir. Yürütülebilir ve diğer URL şemaları engellenir.
+242	Başında, sonunda boşluk ve içinde denetim karakteri olmayan bir bağlantı başvurusu girin.
+243	Bu listede liste öğesi olmayan alt öğeler var. Yapısını Kod görünümünde inceleyin.
+244	Girintiyi azaltmak için iç içe listenin üst öğesindeki son içerik olması gerekir. Sondaki içeriği Kod görünümünde inceleyin.
+245	Çapa eklemek için imleci bir paragraf veya başlık metnine yerleştirin.
+246	İmleci bir XHTML öğesinin içine yerleştirin veya içeriğini seçin.
+247	İmleci bir XML öğesinin veya etiketinin içine yerleştirin.
+248	İmleci, seçim yapmadan, konu ayracının geleceği yere yerleştirin.
+249	Etkin doğrulama profili yapıştırılan yapıya izin vermiyor.
+250	Kapanış etiketini yeniden adlandır
+251	Açılış etiketini yeniden adlandır
+252	Desteklenen satır içi etiketler arasında veya paragraf ve başlık etiketleri arasında yeniden adlandırın. Yapısal kapsayıcılar ve yabancı öğeler kaynakta elle düzenlenmelidir.
+253	Özniteliklerini düzenlemek için imleci belge gövdesindeki bir öğeye yerleştirin.
+254	Bitişik paragrafları veya aynı XHTML listesindeki öğeleri seçin.
+255	Girintisini artırmak veya azaltmak için liste öğelerini seçin.
+256	Önce sarılacak kaynak içeriği seçin.
+257	{0} iki kez listelenmiş.
+258	{0} geçerli bir öznitelik adı veya değeri değil.
+259	Öğe, öznitelikleri uygulanmadan önce değişti. Öznitelikler’i yeniden açın.
+260	{0} kimliği bu belgede zaten kullanılıyor.
+261	{0} geçerli bir kimlik değil; kimlik, boşluk ve iki nokta içermeyen bir XML adıdır.
+262	{0} için hâlâ {1} bağlantı veya kimlik başvurusu var; bunları değiştirin ya da kimliği yeniden adlandırın.
+263	Konu ayracı paragraf metnine veya gövdenin ya da bir kısmın blokları arasına konur; başlıkların, listelerin, tabloların veya satır içi biçimlendirmenin içine konmaz.
+264	Bu öğe blok veya desteklenmeyen içerik barındırıyor; kaynakta elle yeniden adlandırın.
+265	Yalnızca uyumlu bir üst öğe içindeki desteklenen satır içi içeriğin sarmasını kaldırın.
+266	Sarmayı kaldırmak kimlik, dil, sınıf veya başvuru gibi öznitelikleri siler. Önce bunları kaynakta elle düzenleyin.
+267	XHTML gövdesinde yalnızca eksiksiz satır içi içeriği sarın; blok veya desteklenmeyen öğeler kaynakta elle düzenlenmelidir.
+268	EPUB içerik belgesinin kökü, XHTML ad alanında bir html öğesi olmalıdır.
+269	Bir XML etiketi tamamlanmamış.
+270	Seçili kaynak satırı içinde bir sütun seçin.
+271	Mevcut kaynak içinde bir satır seçin.
+272	Bir EPUB, HTML veya XHTML dosyası seçin.
+273	İncelenmiş kopya için bir .epub hedefi seçin.
+274	CSS söz dizimi
+275	Belge 64 MiB sınırını aşıyor.
+276	EPUB içinde yinelenen dosya: {0}
+277	Yinelenen kitap dosyası: {0}
+278	EPUB, açılmış boyut sınırını aşıyor.
+279	EPUB’un spine listesinde okunabilir XHTML belgesi yok.
+280	EPUB’da META-INF/container.xml eksik.
+281	EPUB paket dosyası eksik.
+282	EPUB paket yolu eksik.
+283	EPUB kaynağının kökü, XHTML ad alanında bir html öğesi olmalıdır.
+284	EPUB dışa aktarmak için bir revizyon EPUB’u gerekir.
+285	Dışa aktarma, ayrı bir incelenmiş kopya oluşturmalıdır. Orijinal, revizyon, PDF veya proje girdisinden farklı bir yol seçin.
+286	Dosya 512 MiB girdi sınırını aşıyor.
+287	Geçersiz mutlak EPUB yolu.
+288	Geçersiz CSS söz dizimi.
+289	Satır {0}, sütun {1}: {2}
+290	{0}: {1}
+291	Eksik spine belgesi: {0}
+292	Yalnızca HTML/XHTML içerik belgeleri düzenlenebilir.
+293	Burada yalnızca bu yüklü kitabın dosyalarına yapılan başvurular açılabilir.
+294	Başvuru hedefi bu yüklü kitabın bir dosyası değil: {0}
+295	Bu dosya, Revizyon EPUB’unun manifestine kaydedilemez.
+296	Dosya içeriği başlatılmalıdır.
+297	Manifestte bu dosya için çelişen kayıtlar var. Düzenlemeden önce bunları Kod görünümünde çözün.
+298	Dosya artık yok: {0}
+299	Dosya yolu kitabın dışına çıkıyor.
+300	Bir HTML/XHTML içerik belgesi seçin.

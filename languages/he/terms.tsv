@@ -1,0 +1,287 @@
+Original	נוסח מקורי
+Revision	נוסח מתוקן
+Draft	טיוטה
+Comparison	השוואה
+Changes	שינויים
+Correction	תיקון
+Reviewed	נבדק
+Synchronization	סנכרון
+Code	קוד
+Design	עיצוב
+Split	מפוצל
+Workspace	סביבת עבודה
+Panels	חלוניות
+Inspector	מפקח
+Recovery versions	גרסאות שחזור
+Annotations	ביאורים
+Highlight	הדגשה
+Bookmarks	סימניות
+Ink	דיו
+OCR	OCR
+Scan	סריקה
+Source coordinates	קואורדינטות במקור
+Rules	כללים
+Dry run	הרצת ניסיון
+Accept	קבלה
+Reject	דחייה
+Soft hyphen	מקף רך
+Contents	תוכן עניינים
+Index	מפתח
+Manifest	מניפסט
+Reading order (spine)	סדר קריאה (שדרה)
+Page list	רשימת עמודים
+Page marker	סמן עמוד
+Page break	מעבר עמוד
+Metadata	מטא-נתונים
+Resources	משאבים
+Anchor	עוגן
+Footnote	הערת שוליים
+Endnote	הערת סיום
+Caption	כיתוב
+Heading	כותרת
+Styles	סגנונות
+Theme	ערכת נושא
+Proofing	הגהה
+Spelling	איות
+Grammar	דקדוק
+Dictionary	מילון
+Suggestion	הצעה
+Validation	אימות
+Findings	ממצאים
+Problems	בעיות
+Citations	ציטוטים
+Bibliography	ביבליוגרפיה
+References	מקורות מצוטטים
+Locator	מיקום במקור
+Citation style	סגנון ציטוט
+edition	מהדורה
+Print profile	פרופיל הדפסה
+Preflight	בדיקת קדם-דפוס
+Imposition	אימפוזיציה
+Signature 16	קונטרס 16
+Bleed	גלישה
+Crop marks	סימני חיתוך
+Gutter	שולי כריכה
+Creep per sheet	זחילה לגיליון
+Running header	כותרת רצה
+Duplex	הדפסה דו-צדדית
+Booklet	חוברת
+Hyphenation	מיקוף
+Minimum widow lines	מינימום שורות אלמנות
+Minimum orphan lines	מינימום שורות יתומות
+PDF outline / bookmarks	מתאר PDF / סימניות
+Transliteration	תעתיק
+Accessibility	נגישות
+Image without alternative text	תמונה ללא טקסט חלופי
+Text with too little contrast	טקסט בניגודיות נמוכה מדי
+Language	שפה
+Open	פתיחה
+Save	שמירה
+Save as	שמירה בשם
+Close	סגירה
+Cancel	ביטול
+Apply	החלה
+OK	אישור
+Yes	כן
+No	לא
+Insert	הוספה
+Delete	מחיקה
+Remove	הסרה
+Replace	החלפה
+Edit	עריכה
+Add	הוספה
+Undo	ביטול פעולה
+Redo	ביצוע מחדש
+Copy	העתקה
+Cut	גזירה
+Paste	הדבקה
+Find	חיפוש
+Search	חיפוש
+Filter	סינון
+Select	בחירה
+Choose	בחירה
+Show	הצגה
+Hide	הסתרה
+Move up	העברה למעלה
+Move down	העברה למטה
+Rename	שינוי שם
+Discard	מחיקה
+Restore	שחזור
+Reset	איפוס
+Refresh	רענון
+Update	עדכון
+Import	ייבוא
+Export	ייצוא
+Preview	תצוגה מקדימה
+Print	הדפסה
+Publish	פרסום
+Run	הרצה
+Stop	עצירה
+Continue	המשך
+Retry	ניסיון חוזר
+Browse	עיון
+New	חדש
+Duplicate	שכפול
+Merge	מיזוג
+Undock	ביטול עגינה
+Zoom	זום
+Settings	הגדרות
+Preferences	העדפות
+Options	אפשרויות
+Default	ברירת מחדל
+Custom	מותאם אישית
+Automatic	אוטומטי
+None	ללא
+All	הכול
+Current	נוכחי
+Previous	הקודם
+Next	הבא
+First	הראשון
+Last	האחרון
+File	קובץ
+Folder	תיקייה
+Path	נתיב
+Document	מסמך
+Book	ספר
+Project	פרויקט
+Edition	מהדורה
+Chapter	פרק
+Section	מקטע
+Page	עמוד
+Paragraph	פסקה
+Sentence	משפט
+Word	מילה
+Character	תו
+Line	שורה
+Column	עמודה
+Row	שורה
+Cell	תא
+Table	טבלה
+List	רשימה
+Image	תמונה
+Cover	כריכה
+Link	קישור
+Target	יעד
+Label	תווית
+Note	הערה
+Marker	סמן
+Selection	בחירה
+Caret	סמן הטקסט
+Range	טווח
+Block	בלוק
+Element	אלמנט
+Attribute	תכונה
+Property	מאפיין
+Value	ערך
+Class	מחלקה
+Tag	תגית
+Selector	סלקטור
+Style sheet	גיליון סגנונות
+Source	קוד מקור
+Text	טקסט
+Font	גופן
+Size	גודל
+Spacing	ריווח
+Margin	שוליים
+Indent	כניסה
+Alignment	יישור
+Colour	צבע
+Border	גבול
+Layout	פריסה
+Panel	חלונית
+Tab	כרטיסייה
+Window	חלון
+Dialog	תיבת דו-שיח
+Ribbon	רצועת הכלים
+Toolbar	סרגל כלים
+Status bar	שורת המצב
+Button	לחצן
+Field	שדה
+Shortcut	קיצור מקשים
+Command	פקודה
+View	תצוגה
+Theme	ערכת נושא
+Light	בהיר
+Dark	כהה
+High contrast	ניגודיות גבוהה
+Error	שגיאה
+Warning	אזהרה
+Message	הודעה
+Valid	תקין
+Invalid	לא תקין
+Unsaved	לא נשמר
+Saved	נשמר
+Applied	הוחל
+Pending	ממתין
+Missing	חסר
+Empty	ריק
+Unknown	לא ידוע
+Available	זמין
+Unavailable	לא זמין
+Read only	לקריאה בלבד
+Printer	מדפסת
+Paper	נייר
+Sheet	גיליון
+Header	כותרת עליונה
+Footer	כותרת תחתונה
+Outline	מתאר
+Profile	פרופיל
+Reader	קורא
+Editor	עורך
+Author	מחבר
+Title	כותר
+Publisher	הוצאה לאור
+Year	שנה
+Language	שפה
+Library	ספרייה
+Collection	אוסף
+Record	רשומה
+Item	פריט
+Identifier	מזהה
+API key	מפתח API
+Account	חשבון
+Password	סיסמה
+Rule	כלל
+Pattern	תבנית
+Regular expression	ביטוי רגולרי
+Match	התאמה
+Replacement	תחליף
+History	היסטוריה
+Version	גרסה
+Backup	גיבוי
+Report	דוח
+Result	תוצאה
+Quotation marks	מירכאות
+Dash	קו מפריד
+Superscript	כתב עילי
+Subscript	כתב תחתי
+Bold	מודגש
+Italic	נטוי
+Underline	קו תחתון
+! Commands and buttons	Verbal nouns, no definite article where possible: שמירה, פתיחת קובץ, הוספת טבלה. Never the imperative (שמור)
+! Address	Impersonal and gender-neutral: "יש לבחור…", "אפשר…", "כדי …". Never אתה/את, never בחר/בחרי
+! Reports of what happened	Passive or noun form: "הסגנון נשמר", "הטיוטה הוחלה", "לא ניתן לפתוח את הקובץ"
+! Quotation marks	Straight double marks "…". Keep curly or low marks only where the entry shows them as examples of typography
+! Abbreviations	Avoid gershayim; write דוח, לדוגמה, וכדומה
+! Numbers	Noun, colon, number: "טיוטות: {0}", "שינויים: {0}". In a sentence put the count in parentheses: "הוחלו שינויים ({0})"
+! Prefix letters	Hyphen before Latin letters, digits and arguments: ב-EPUB, של {0}, ל-{1}, ה-CSS. Foreign words take no Hebrew endings: קובצי EPUB
+! Original / Revision	In a sentence with the article: הנוסח המקורי, הנוסח המתוקן. Before a format: EPUB מקורי, EPUB מתוקן
+! Source	HTML text = קוד מקור (הקוד). A cited work, or a book in the comparison = מקור
+! Code / Design / Split in a sentence	תצוגת הקוד, תצוגת העיצוב, התצוגה המפוצלת
+! Formatting	Caption: עיצוב טקסט. Direct formatting: עיצוב ישיר. Paragraph formatting: עיצוב פסקה
+! Book design	עיצוב הספר. Book theme: ערכת נושא לספר. Palette: לוח צבעים
+! Spine	שדרה, in a sentence: השדרה
+! Undo in a sentence	"ביטול פעולה" in quotation marks: אפשר לבטל באמצעות "ביטול פעולה"
+! Apply / Discard a draft	החלת הטיוטה / מחיקת הטיוטה. Unapplied draft: טיוטה שלא הוחלה. Pending draft: טיוטה ממתינה
+! Committed	שהוחל: הנוסח המתוקן שהוחל
+! Stale	לא עדכני
+! Step / Stage	A step that Undo reverses = צעד. A stage of the automation plan = שלב
+! References	Records of cited works = מקורות מצוטטים. Links and mentions inside files = הפניות
+! Citation / Quotation	Citation = ציטוט. A quoted passage = מובאה
+! Heading / Title / Header	כותרת / כותר / כותרת עליונה. Title of a dialog or a document window: כותר only for works and documents
+! Alternative text	טקסט חלופי. The text that replaces found text: טקסט להחלפה, never טקסט חלופי
+! Scope	תחום
+! Audit	ביקורת
+! Pane, panel	חלונית
+! Snapshot	תמונת מצב
+! Hyphen / Dash / Minus	מקף / קו מפריד / מינוס

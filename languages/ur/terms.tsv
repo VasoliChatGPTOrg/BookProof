@@ -1,0 +1,277 @@
+Original	اصل
+Revision	نظرثانی شدہ
+Draft	مسودہ
+Comparison	موازنہ
+Changes	تبدیلیاں
+Correction	تصحیح
+Reviewed	جائزہ شدہ
+Synchronization	ہم آہنگی
+Code	کوڈ
+Design	ڈیزائن
+Split	منقسم
+Workspace	ورک اسپیس
+Panels	پینل
+Inspector	انسپکٹر
+Recovery versions	بحالی کے ورژن
+Annotations	تشریحات
+Highlight	ہائی لائٹ
+Bookmarks	بک مارکس
+Ink	سیاہی
+OCR	OCR
+Scan	اسکین
+Source coordinates	ماخذ کوآرڈینیٹس
+Rules	قواعد
+Dry run	آزمائشی اجرا
+Accept	قبول کریں
+Reject	مسترد کریں
+Soft hyphen	نرم ہائفن
+Contents	مندرجات
+Index	اشاریہ
+Manifest	مینی فیسٹ
+Reading order (spine)	مطالعے کی ترتیب (spine)
+Page list	صفحات کی فہرست
+Page marker	صفحے کا نشان
+Page break	صفحہ بریک
+Metadata	میٹا ڈیٹا
+Resources	وسائل
+Anchor	اینکر
+Footnote	فٹ نوٹ
+Endnote	اینڈ نوٹ
+Caption	کیپشن
+Heading	سرخی
+Styles	اسٹائلز
+Theme	تھیم
+Proofing	پروف ریڈنگ
+Spelling	املا
+Grammar	گرامر
+Dictionary	لغت
+Suggestion	تجویز
+Validation	توثیق
+Findings	نشاندہیاں
+Problems	مسائل
+Citations	حوالے
+Bibliography	کتابیات
+References	مآخذ
+Locator	مقامِ حوالہ
+Citation style	حوالے کا اسٹائل
+edition	ایڈیشن
+Print profile	پرنٹ پروفائل
+Preflight	قبل از طباعت جانچ
+Imposition	امپوزیشن
+Signature 16	16 صفحات کا جز
+Bleed	زائد کنارہ
+Crop marks	کٹائی کے نشان
+Gutter	جلد بندی کا حاشیہ
+Creep per sheet	فی شیٹ کھسکاؤ
+Running header	صفحات کا ہیڈر
+Duplex	دو طرفہ
+Booklet	کتابچہ
+Hyphenation	ہائفن بندی
+Minimum widow lines	صفحے کے شروع میں کم از کم سطریں
+Minimum orphan lines	صفحے کے آخر میں کم از کم سطریں
+PDF outline / bookmarks	PDF آؤٹ لائن / بک مارکس
+Transliteration	نقل حرفی
+Accessibility	ایکسیسبیلٹی
+Image without alternative text	متبادل متن کے بغیر تصویر
+Text with too little contrast	بہت کم کنٹراسٹ والا متن
+Language	زبان
+Open	کھولیں
+Save	محفوظ کریں
+Save as	بطور محفوظ کریں
+Close	بند کریں
+Cancel	منسوخ کریں
+Apply	لاگو کریں
+OK	ٹھیک ہے
+Yes	ہاں
+No	نہیں
+Insert	داخل کریں
+Delete	حذف کریں
+Remove	ہٹائیں
+Replace	تبدیل کریں
+Edit	ترمیم کریں
+Add	شامل کریں
+Undo	کالعدم کریں
+Redo	دوبارہ کریں
+Copy	کاپی کریں
+Cut	کٹ کریں
+Paste	پیسٹ کریں
+Find	ڈھونڈیں
+Search	تلاش کریں
+Filter	فلٹر
+Select	منتخب کریں
+Choose	چنیں
+Show	دکھائیں
+Hide	چھپائیں
+Move up	اوپر لے جائیں
+Move down	نیچے لے جائیں
+Rename	نام بدلیں
+Discard	ترک کریں
+Restore	بحال کریں
+Reset	ری سیٹ کریں
+Refresh	ریفریش کریں
+Update	اپ ڈیٹ کریں
+Import	درآمد کریں
+Export	برآمد کریں
+Preview	پیش منظر
+Print	پرنٹ کریں
+Publish	شائع کریں
+Run	چلائیں
+Stop	روکیں
+Continue	جاری رکھیں
+Retry	دوبارہ کوشش کریں
+Browse	براؤز کریں
+New	نیا
+Duplicate	نقل بنائیں
+Merge	ضم کریں
+Undock	الگ کریں
+Zoom	زوم
+Settings	ترتیبات
+Preferences	ترجیحات
+Options	اختیارات
+Default	ڈیفالٹ
+Custom	حسبِ منشا
+Automatic	خودکار
+None	کوئی نہیں
+All	تمام
+Current	موجودہ
+Previous	پچھلا
+Next	اگلا
+First	پہلا
+Last	آخری
+File	فائل
+Folder	فولڈر
+Path	پاتھ
+Document	دستاویز
+Book	کتاب
+Project	پروجیکٹ
+Edition	ایڈیشن
+Chapter	باب
+Section	سیکشن
+Page	صفحہ
+Paragraph	پیراگراف
+Sentence	جملہ
+Word	لفظ
+Character	حرف
+Line	سطر
+Column	کالم
+Row	قطار
+Cell	سیل
+Table	جدول
+List	فہرست
+Image	تصویر
+Cover	سرورق
+Link	لنک
+Target	ہدف
+Label	لیبل
+Note	نوٹ
+Marker	نشان
+Selection	انتخاب
+Caret	کرسر
+Range	رینج
+Block	بلاک
+Element	عنصر
+Attribute	ایٹریبیوٹ
+Property	خاصیت
+Value	قدر
+Class	کلاس
+Tag	ٹیگ
+Selector	سلیکٹر
+Style sheet	اسٹائل شیٹ
+Source	سورس
+Text	متن
+Font	فونٹ
+Size	سائز
+Spacing	فاصلہ
+Margin	حاشیہ
+Indent	انڈینٹ
+Alignment	سیدھ
+Colour	رنگ
+Border	بارڈر
+Layout	لے آؤٹ
+Panel	پینل
+Tab	ٹیب
+Window	ونڈو
+Dialog	ڈائیلاگ
+Ribbon	ربن
+Toolbar	ٹول بار
+Status bar	اسٹیٹس بار
+Button	بٹن
+Field	فیلڈ
+Shortcut	شارٹ کٹ
+Command	کمانڈ
+View	منظر
+Theme	تھیم
+Light	ہلکی
+Dark	گہری
+High contrast	زیادہ کنٹراسٹ
+Error	خرابی
+Warning	انتباہ
+Message	پیغام
+Valid	درست
+Invalid	غلط
+Unsaved	غیر محفوظ
+Saved	محفوظ شدہ
+Applied	لاگو شدہ
+Pending	زیرِ التوا
+Missing	غائب
+Empty	خالی
+Unknown	نامعلوم
+Available	دستیاب
+Unavailable	غیر دستیاب
+Read only	صرف پڑھنے کے لیے
+Printer	پرنٹر
+Paper	کاغذ
+Sheet	شیٹ
+Header	ہیڈر
+Footer	فوٹر
+Outline	آؤٹ لائن
+Profile	پروفائل
+Reader	ریڈر
+Editor	ایڈیٹر
+Author	مصنف
+Title	عنوان
+Publisher	ناشر
+Year	سال
+Language	زبان
+Library	لائبریری
+Collection	مجموعہ
+Record	ریکارڈ
+Item	آئٹم
+Identifier	شناخت کنندہ
+API key	API کلید
+Account	اکاؤنٹ
+Password	پاس ورڈ
+Rule	قاعدہ
+Pattern	پیٹرن
+Regular expression	ریگولر ایکسپریشن
+Match	مماثلت
+Replacement	متبادل
+History	سرگزشت
+Version	ورژن
+Backup	بیک اپ
+Report	رپورٹ
+Result	نتیجہ
+Quotation marks	واوین
+Dash	ڈیش
+Superscript	سپر اسکرپٹ
+Subscript	سب اسکرپٹ
+Bold	جلی
+Italic	ترچھا
+Underline	خط کشیدہ
+! Commands and buttons	Polite imperative with آپ: محفوظ کریں، کھولیں، ہٹائیں. Very short ribbon captions may use the bare noun (تلاش، ترمیم، پرنٹ، برآمد، درآمد).
+! Address	آپ, polite imperative (کریں); never تم. Prohibition with نہ or مت is avoided: use نہ کریں. No «براہِ کرم» in every message.
+! Quotation marks	“…” as in Urdu software; inner ‘…’.
+! Punctuation	Full stop ۔ comma ، semicolon ؛ question mark ؟ colon : without a space before it, ellipsis … . Use the Urdu letters ی ہ ک ے, never the Arabic ي ه ك.
+! Digits	Western digits 0–9.
+! Number and noun	Noun first, colon, then number: مسودے: {0}. Plural or neutral noun before the colon. Avoid verbs that agree with a number.
+! Original and Revision	Alone as captions اصل and نظرثانی شدہ; in sentences اصل متن and نظرثانی شدہ متن (EPUB file: نظرثانی شدہ EPUB).
+! Source	HTML/CSS source = سورس; a cited work = ماخذ (plural مآخذ, the same word as References).
+! Citation and reference	A citation in the text = حوالہ, plural حوالے; a reference record = ماخذ, plural مآخذ.
+! Findings	A single finding = نشاندہی, plural نشاندہیاں; result of an operation = نتیجہ, plural نتائج.
+! Rules and grammar	قواعد is always “rules”; grammar is گرامر.
+! Resource	A file in the book = وسیلہ, plural وسائل.
+! Margin and note	حاشیہ is always the margin of a page; footnote is فٹ نوٹ, a note is نوٹ.
+! Committed	Committed text or draft = لاگو شدہ; stale = پرانا / پرانے; snapshot = اسنیپ شاٹ; pane = پین; preset = پری سیٹ; glyph = گلف.
+! Foreign words	Names and formats stay in Latin letters without an ending: EPUB میں، CSS کا، HTML کو. Loanwords take Urdu plurals before postpositions (فائلوں، پینلز میں → پینلوں میں), and stay unchanged or take ز in captions (بک مارکس، اسٹائلز).
+! Arrows between old and new values	The text runs from right to left, so “→” between an old and a new value becomes “←”: {0} ← {1}.
+! Frequent phrases	Undo reverses it = “کالعدم کریں” سے اسے واپس لیا جا سکتا ہے; stage = مرحلہ; plan = منصوبہ; scope = دائرہ کار; destination = منزل; severity = شدت; category = زمرہ; status = حیثیت; location = مقام; rendered text = رینڈر شدہ متن; raw source = خام سورس; inline = ان لائن; navigation document = نیویگیشن دستاویز; validation profile = توثیق کا پروفائل; nonbreaking space = نان بریکنگ اسپیس; palette = پیلیٹ; match case = حروف کا کیس ملائیں; to override = پر حاوی ہونا; go to = یہاں جائیں.

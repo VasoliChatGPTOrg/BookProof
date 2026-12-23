@@ -1,0 +1,278 @@
+Original	Orijinal
+Revision	Revizyon
+Draft	Taslak
+Comparison	Karşılaştırma
+Changes	Değişiklikler
+Correction	Düzeltme
+Reviewed	İncelendi
+Synchronization	Eşitleme
+Code	Kod
+Design	Tasarım
+Split	Bölünmüş
+Workspace	Çalışma alanı
+Panels	Paneller
+Inspector	Denetçi
+Recovery versions	Kurtarma sürümleri
+Annotations	Ek açıklamalar
+Highlight	Vurgu
+Bookmarks	Yer işaretleri
+Ink	Mürekkep
+OCR	OCR
+Scan	Tarama
+Source coordinates	Kaynak koordinatları
+Rules	Kurallar
+Dry run	Deneme çalıştırması
+Accept	Kabul et
+Reject	Reddet
+Soft hyphen	Yumuşak tire
+Contents	İçindekiler
+Index	Dizin
+Manifest	Manifest
+Reading order (spine)	Okuma sırası (spine)
+Page list	Sayfa listesi
+Page marker	Sayfa işareti
+Page break	Sayfa sonu
+Metadata	Meta veriler
+Resources	Kitap dosyaları
+Anchor	Çapa
+Footnote	Dipnot
+Endnote	Son not
+Caption	Açıklama yazısı
+Heading	Başlık
+Styles	Stiller
+Theme	Tema
+Proofing	Dil denetimi
+Spelling	Yazım
+Grammar	Dil bilgisi
+Dictionary	Sözlük
+Suggestion	Öneri
+Validation	Doğrulama
+Findings	Bulgular
+Problems	Sorunlar
+Citations	Atıflar
+Bibliography	Kaynakça
+References	Başvurular
+Locator	Yer belirteci
+Citation style	Atıf stili
+edition	baskı
+Print profile	Yazdırma profili
+Preflight	Baskı ön denetimi
+Imposition	Montaj
+Signature 16	16 sayfalık forma
+Bleed	Taşma payı
+Crop marks	Kesim işaretleri
+Gutter	Cilt payı
+Creep per sheet	Yaprak başına kayma
+Running header	Sayfa üst başlığı
+Duplex	Çift taraflı
+Booklet	Kitapçık
+Hyphenation	Heceleme
+Minimum widow lines	Sayfa başında en az satır
+Minimum orphan lines	Sayfa sonunda en az satır
+PDF outline / bookmarks	PDF ana hattı / yer işaretleri
+Transliteration	Harf çevirisi
+Accessibility	Erişilebilirlik
+Image without alternative text	Alternatif metni olmayan resim
+Text with too little contrast	Kontrastı çok düşük metin
+Language	Dil
+Open	Aç
+Save	Kaydet
+Save as	Farklı kaydet
+Close	Kapat
+Cancel	İptal
+Apply	Uygula
+OK	Tamam
+Yes	Evet
+No	Hayır
+Insert	Ekle
+Delete	Sil
+Remove	Kaldır
+Replace	Değiştir
+Edit	Düzenle
+Add	Ekle
+Undo	Geri al
+Redo	Yinele
+Copy	Kopyala
+Cut	Kes
+Paste	Yapıştır
+Find	Bul
+Search	Ara
+Filter	Filtre
+Select	Seç
+Choose	Seç
+Show	Göster
+Hide	Gizle
+Move up	Yukarı taşı
+Move down	Aşağı taşı
+Rename	Yeniden adlandır
+Discard	At
+Restore	Geri yükle
+Reset	Sıfırla
+Refresh	Yenile
+Update	Güncelle
+Import	İçe aktar
+Export	Dışa aktar
+Preview	Önizleme
+Print	Yazdır
+Publish	Yayımla
+Run	Çalıştır
+Stop	Durdur
+Continue	Devam et
+Retry	Yeniden dene
+Browse	Gözat
+New	Yeni
+Duplicate	Çoğalt
+Merge	Birleştir
+Undock	Ayır
+Zoom	Yakınlaştırma
+Settings	Ayarlar
+Preferences	Tercihler
+Options	Seçenekler
+Default	Varsayılan
+Custom	Özel
+Automatic	Otomatik
+None	Yok
+All	Tümü
+Current	Mevcut
+Previous	Önceki
+Next	Sonraki
+First	İlk
+Last	Son
+File	Dosya
+Folder	Klasör
+Path	Yol
+Document	Belge
+Book	Kitap
+Project	Proje
+Edition	Baskı
+Chapter	Bölüm
+Section	Kısım
+Page	Sayfa
+Paragraph	Paragraf
+Sentence	Cümle
+Word	Sözcük
+Character	Karakter
+Line	Satır
+Column	Sütun
+Row	Satır
+Cell	Hücre
+Table	Tablo
+List	Liste
+Image	Resim
+Cover	Kapak
+Link	Bağlantı
+Target	Hedef
+Label	Etiket
+Note	Not
+Marker	İşaret
+Selection	Seçim
+Caret	İmleç
+Range	Aralık
+Block	Blok
+Element	Öğe
+Attribute	Öznitelik
+Property	Özellik
+Value	Değer
+Class	Sınıf
+Tag	Etiket
+Selector	Seçici
+Style sheet	Stil sayfası
+Source	Kaynak
+Text	Metin
+Font	Yazı tipi
+Size	Boyut
+Spacing	Aralık
+Margin	Kenar boşluğu
+Indent	Girinti
+Alignment	Hizalama
+Colour	Renk
+Border	Kenarlık
+Layout	Düzen
+Panel	Panel
+Tab	Sekme
+Window	Pencere
+Dialog	İletişim kutusu
+Ribbon	Şerit
+Toolbar	Araç çubuğu
+Status bar	Durum çubuğu
+Button	Düğme
+Field	Alan
+Shortcut	Kısayol
+Command	Komut
+View	Görünüm
+Theme	Tema
+Light	Açık
+Dark	Koyu
+High contrast	Yüksek kontrast
+Error	Hata
+Warning	Uyarı
+Message	İleti
+Valid	Geçerli
+Invalid	Geçersiz
+Unsaved	Kaydedilmedi
+Saved	Kaydedildi
+Applied	Uygulandı
+Pending	Bekliyor
+Missing	Eksik
+Empty	Boş
+Unknown	Bilinmiyor
+Available	Kullanılabilir
+Unavailable	Kullanılamıyor
+Read only	Salt okunur
+Printer	Yazıcı
+Paper	Kâğıt
+Sheet	Yaprak
+Header	Üst bilgi
+Footer	Alt bilgi
+Outline	Ana hat
+Profile	Profil
+Reader	Okuyucu
+Editor	Düzenleyici
+Author	Yazar
+Title	Başlık
+Publisher	Yayıncı
+Year	Yıl
+Language	Dil
+Library	Kitaplık
+Collection	Koleksiyon
+Record	Kayıt
+Item	Öğe
+Identifier	Tanımlayıcı
+API key	API anahtarı
+Account	Hesap
+Password	Parola
+Rule	Kural
+Pattern	Desen
+Regular expression	Düzenli ifade
+Match	Eşleşme
+Replacement	Yeni metin
+History	Geçmiş
+Version	Sürüm
+Backup	Yedek
+Report	Rapor
+Result	Sonuç
+Quotation marks	Tırnak işaretleri
+Dash	Çizgi
+Superscript	Üst simge
+Subscript	Alt simge
+Bold	Kalın
+Italic	İtalik
+Underline	Altı çizili
+! Commands	Bare imperative: Kaydet, Aç, İçe aktar, Seçili dosyayı yeniden adlandır. The same form in long command titles. Sentence case, not Every Word In Capitals.
+! Address	siz in sentences: seçin, yeniden deneyin, açın. No lütfen.
+! Quotation marks	“…”, inside them ‘…’. Straight '…' and "…" of English messages also become “…”. Titles and names keep no marks where English has none.
+! Apostrophe	’ (U+2019) before endings: BookProof’un, EPUB’u.
+! Endings of foreign words	EPUB’u, EPUB’a, EPUB’da, EPUB’un; HTML’i, HTML’de; XHTML’i; XML’de; CSS’yi, CSS’si; PDF’yi, PDF’de; OCR’yi; BookProof’ta, BookProof’un. Better still a Turkish noun after the name: EPUB dosyası, CSS kuralı.
+! Endings of arguments	Never join an ending to {0}. Put a noun after it: {0} dosyası, {0} belgesinde, “{0}” kuralı; or a colon: Kapak: {0}.
+! Numbers	The noun after a number is singular, so {0} belge, {0} hata is right for every number. In rows and summaries also Hatalar: {0}. No ending on the number itself.
+! Current and valid	Current is mevcut, valid is geçerli, existing is var olan, because geçerli would mean both. A result that is still true is güncel, a stale one güncel değil.
+! Resource and source	Resource (a file inside the book) is kitap dosyası, short dosya; source (HTML text, or one side) is kaynak, kaynak kodu where it could be misunderstood. Never kaynak for resource.
+! Split	The view is Bölünmüş (Bölünmüş görünüm); the command to split something is Böl.
+! Review	The noun is İnceleme, the command İncele. Audit and check are denetim, denetle; validation is always doğrulama, doğrula.
+! Committed, apply, discard	Committed content is uygulanmış içerik; apply is uygula; discard is at (Taslağı at).
+! Pane, panel, workspace	Pane is bölme, panel is panel, workspace is çalışma alanı.
+! Print	The act on the program is yazdırma, yazdır; baskı is only an edition or the printer’s trade.
+! Citation, quotation, reference	Citation is atıf, quotation alıntı, reference (record or pointer) başvuru, cited work kaynak.
+! Contents	Table of contents and Contents are İçindekiler; the content of a file is içerik.
+! Hyphen and dash	Hyphen is tire, dash is çizgi (en dash orta çizgi, em dash uzun çizgi).
+! Other words	stage aşama, plan plan, scope kapsam, entry girdi, proposed önerilen, override geçersiz kıl, declaration bildirim, definition tanım, caret imleç, pointer işaretçi, clipboard pano, rendered text görüntülenen metin, raw source ham kaynak, literal birebir, whitespace boşluklar, nonbreaking space bölünmez boşluk, screen reader ekran okuyucu, stylesheet stil sayfası, folder klasör, spine spine (okuma sırası).

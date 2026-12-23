@@ -1,0 +1,300 @@
+1201	Doğrulama bulguları
+1202	Rapora alınmayan doğrulanmamış taslaklar
+1203	Doğrulama bulgusu yok.
+1204	Doğrulama zamanı: {0:u} · Denetlenen proje sürümü {1} · Dışa aktarılan sürüm {2}
+1205	Uygulanmış içeriğin doğrulama sonuçları güncel değil.
+1206	Hatalar: {0} · Uyarılar: {1}
+1207	BookProof doğrulama raporu
+1208	EPUB’u doğrula
+1209	Doğrulama profilini düzenle…
+1210	Listedeki önceki doğrulama sorununu aç
+1211	Listedeki sonraki doğrulama sorununu aç
+1212	Listelenen doğrulama sorunu yok. Doğrulama’yı çalıştırın veya başka bir önem derecesi ya da kategori seçin.
+1213	Listelenen erişilebilirlik bulgusu yok. Erişilebilirlik denetimini çalıştırın veya filtreleri değiştirin.
+1214	Tüm önem derecelerindeki doğrulama sorunlarını listele
+1215	Yalnızca doğrulama hatalarını listele
+1216	Yalnızca doğrulama uyarılarını listele
+1217	Yalnızca doğrulama önerilerini listele
+1218	EPUBCheck’i çalıştır
+1219	EPUBCheck bu derlemede yer almıyor. BookProof iç denetimleri EPUBCheck değildir ve hiçbir zaman onun sonucunu bildirmez; yayımlamadan önce EPUBCheck’i ayrıca çalıştırın.
+1220	Süren doğrulamayı iptal et
+1221	Süren doğrulama yok.
+1222	Kopyalanan satır içi biçimlendirmeyi uygula
+1223	Kalın
+1224	Kitap temaları
+1225	Doğrudan satır içi biçimlendirmeyi temizle
+1226	Satır içi biçimlendirmeyi kopyala
+1227	Önce bir metin imlecinden veya seçimden satır içi biçimlendirme kopyalayın.
+1228	Adlandırılmış stil oluştur
+1229	Stili sil
+1230	Bölünmez boşluk ekle
+1231	Yumuşak tire ekle
+1232	İtalik
+1233	Adlandırılmış stili değiştir
+1234	Taslağa bölünmez boşluk eklendi.
+1235	Stilleri iyileştir
+1236	Harf durumunu değiştir
+1237	Çizgi
+1238	Çizgi çeşitleri…
+1239	küçük harf
+1240	Tırnak işareti çiftleri…
+1241	Cümle düzeni
+1242	Özel karakter
+1243	Alt simge
+1244	Üst simge
+1245	BÜYÜK HARF
+1246	Önce yazılabilir bir revizyon paragrafı seçin.
+1247	Önce biçimlendirilecek metni seçin.
+1248	Taslağa yumuşak tire eklendi.
+1249	Üstü çizili
+1250	Tipografi düzeltmeleri
+1251	Altı çizili
+1252	Stili seçimden güncelle
+1253	Stili uygula: {0}
+1254	İyileştirmeyi uygula
+1255	Özelliği uygula: {0}
+1256	Seçili paragraflara uygula
+1257	İncelenen düzeltmeleri uygula
+1258	Belirlenen sözcükleri sonraki sözcüğe bölünmez boşlukla bağla
+1259	Boş alanlar değeri kitaptan devralır. Var olan satır içi bildirimler ve !important kuralları adlandırılmış bir stili geçersiz kılabilir.
+1260	Tasarım adı
+1261	Bordo
+1262	Klasik mürekkep
+1263	Orman
+1264	Tek renkli
+1265	Okyanus
+1266	Ofis
+1267	Kum taşı
+1268	Arduvaz
+1269	Stil iletişim kutusu açıkken kitap veya taslakları değişti. Mevcut stilleri incelemek için iletişim kutusunu yeniden açın.
+1270	Temalara gözat…
+1271	Değiştir…
+1272	{0}   {1} ({2})
+1273	Yazı tipi, revizyondaki seçili metne uygulandı.
+1274	Yazı tipi uygulanamadı: {0}
+1275	Karakter eklendi
+1276	Karakter stilleri
+1277	Renk seç: {0}
+1278	Yazı tipi ailesi seç
+1279	Galeriyi daralt
+1280	Siyah
+1281	Koyu mavi
+1282	Koyu yeşil
+1283	Koyu kırmızı
+1284	Gri
+1285	Kopyalanan satır içi biçimlendirme, seçili taslak metnine uygulandı.
+1286	Stil oluştur
+1287	Kitap tasarımı oluştur
+1288	Seçimden stil oluştur
+1289	Uzun çizgi
+1290	Orta çizgi
+1291	Rakam çizgisi
+1292	Yatay çubuk
+1293	Tire
+1294	Tire-eksi
+1295	Eksi işareti
+1296	Bölünmez tire
+1297	Yumuşak tire
+1298	Süsleme
+1299	Azalt: {0}
+1300	Sil: {0}
+1301	Doğrudan biçimlendirme seçili paragraflara uygulandı.
+1302	{0} paragraf seçili. Yalnızca işaretli özellikler değişir. İşaretsiz özellikler ve paylaşılan adlandırılmış stiller var olan değerlerini korur. Gereken yerlerde CSS uzunluklarını birimleriyle girin.
+1303	İletişim kutusu açıkken paragraf seçimi veya kaynağı değişti. Mevcut seçim için paragraf biçimlendirmeyi yeniden açın.
+1304	Çoğalt: {0}…
+1305	Uzun çizgi (—)
+1306	Orta çizgi (–)
+1307	İngilizce kıvrık tırnaklar
+1308	Var olan stiller anlamsal etiketlerini korur. Farklı bir etiket seçmek için yeni bir stil oluşturun.
+1309	Yazı tipi ailesi
+1310	Boyut (em, pt, px, %)
+1311	Önizlemek için üzerine gelin · Uygulamak için tıklayın
+1312	Açılı tırnaklar
+1313	Başlık
+1314	Vurgu
+1315	Mavi
+1316	Yeşil
+1317	Vurgu yok
+1318	Pembe
+1319	Sarı
+1320	{0}\n\nKimlik: {1}\nSınıf: {2}
+1321	Artır: {0}
+1322	Etkin taslakta doğrudan satır içi biçimlendirme temizlendi.
+1323	Satır içi biçimlendirme kopyalandı. Hedef metni seçin ve Kopyalanan satır içi biçimlendirmeyi uygula komutunu verin.
+1324	Paylaşılan taslakta satır içi biçimlendirme güncellendi. Geri al kullanılabilir; kitaba geçirmek için uygulayın.
+1325	 · öğe {0}
+1326	XHTML’in saklayabileceği bir Unicode kod noktası girin.
+1327	[görünmez]
+1328	Olası OCR satır bölünmelerini birleştir
+1329	Var olan etiketi koru
+1330	Sol girinti
+1331	Seçili paragrafların satır aralığı değiştirildi · Geri al eski aralığı geri yükler
+1332	Çift
+1333	Tek
+1334	Alt/üst tırnaklar
+1335	Stilleri yönet
+1336	Karışık
+1337	{0} — karışık: {1}
+1338	Değiştir: {0}…
+1339	Stili değiştir
+1340	Kullanılmayan adlandırılmış stil silindi. Geri al kullanılabilir.
+1341	{0} seçimden güncellendi. Bağımsız yerel biçimlendirme korundu. Geri al kullanılabilir.
+1342	 · adlandırılmış sınıf yok
+1343	Paragraf seçilmedi.
+1344	Kitapta kullanılmayan kullanıcı stili yok.
+1345	Bağlanacak sözcükler, virgülle ayrılmış
+1346	NFC · Karakterleri birleştir
+1347	NFD · Karakterleri ayrıştır
+1348	Ayrıştırılmış harf işaretlerini normalleştir (NFC)
+1349	Bölünmez boşlukları dahil et
+1350	Bölünmez boşlukları koru
+1351	İsteğe bağlı birebir yer değiştirmeler, her satırda bir tane: eski => yeni. Kurallar sırayla çalışır ve büyük/küçük harfi tam olarak eşleştirir. Harf işaretlerini normalleştirme, eksik işaretleri hiçbir zaman tahmin etmez.
+1352	Birebir OCR yer değiştirmeleri
+1353	Sonra
+1354	Stil iyileştirmesi {0} dosyaya uygulandı. Geri al kullanılabilir.
+1355	Önce
+1356	Temkinli temizlik
+1357	Üretilen biçimlendirmeyi bir araya topla
+1358	Tüm EPUB
+1359	Seçilen kapsamda üretilen stillerin temizliğini önizleyin. Yazarın stilleri, anlam yapısı ve metin korunur. Belirsiz durumlar atlanır. Yeniden düzenleme kipi adlandırılmış stiller önerir ve her zaman onay ister.
+1360	İyileştirme kipi
+1361	Stil iyileştirme önizlemesi hazırlanıyor…
+1362	Önerilen kaynak değişikliklerini tam olarak inceleyin. İptal, revizyonu değiştirmez. Uygula tümünü tek seferde işler; Geri al önceki revizyonu geri yükler.
+1363	Yeniden düzenleme önerileri
+1364	Yinelenen bir paragraf deseni seçin ve yeni stil adını onaylayın. Önizleme, paylaşılan CSS’sini ve XHTML değişikliklerini tam olarak gösterir. İçe aktarılan CSS olduğu gibi kalır. Uygulama, geri alınabilir tek bir işlem oluşturur.
+1365	Kapsam
+1366	Onaylanan stilin adı
+1367	Kaldırılan özellikler: {0} · Kaldırılan span öğeleri: {1} · Birleştirilen span öğeleri: {2} · Kaldırılan kullanılmayan kurallar: {3} · Bir araya toplanan desenler: {4} · Atlanan: {5}
+1368	Seçili paragraflar artık sayfalı okuyucularda yeni sayfada başlar; Geri al sayfa sonunu kaldırır.
+1369	Seçili paragraflar yeniden kullanılabilir bir CSS sınıfıyla hizalandı · Geri al eski durumu geri yükler
+1370	Paragraf değişikliği uygulanamadı: {0}
+1371	Paragraf stili uygulandı · yeniden kullanılabilir CSS · Geri al kullanılabilir
+1372	Paragraf stilleri
+1373	Paragraf etiketi
+1374	Seçili paragrafların etiketi değiştirildi · Geri al eski etiketi geri yükler
+1375	Düzeltme önizlemesi hazırlanıyor…
+1376	Düzeltmeleri önizle
+1377	{0} öğesinden devralındı: {1}
+1378	Doğrudan bu öğede ayarlandı (style özniteliği): {0}. Öğenin stillerini geçersiz kılar.
+1379	{1}, satır {2}: {0} kuralıyla ayarlandı: {3}
+1380	{0} … {1}   {2}
+1381	Tırnak işaretleri eklendi.
+1382	Tırnak kuralı
+1383	İngilizce çift
+1384	İngilizce tek
+1385	Açılı tırnaklar
+1386	Alt-üst (Orta Avrupa)
+1387	Alt-üst (Sırpça, Almanca)
+1388	Ters açılı tırnaklar
+1389	Tek açılı tırnaklar
+1390	Düz çift
+1391	Düz tek
+1392	Dilin kuralını kullan
+1393	İsteğe bağlı tireleri kaldır
+1394	Yumuşak tireleri kaldır
+1395	Kaldır
+1396	Tasarımı yeniden adlandır
+1397	Tasarım kimliğini, stillerini ve uygulanma durumunu korur; kitabın renk paleti değişmez.
+1398	“{0}” tasarımını yeniden adlandır
+1399	Yeniden adlandır: {0}
+1400	Yeniden adlandır
+1401	Yeni ad yalnızca BookProof’un stili nasıl gösterdiğini değiştirir. {0} seçicisi ve kitapta ona yapılan tüm başvurular aynı kalır.
+1402	Düz tırnakları değiştir
+1403	Kitap tasarımı
+1404	Kitap tasarımları
+1405	Seçimden stil oluştur
+1406	Varsayılan
+1407	Stil kitaplığını dışa aktar
+1408	Stil kitaplığını içe aktar
+1409	Benzer stilleri birleştir
+1410	Diğer stiller
+1411	Diğer kitap tasarımları
+1412	Kırmızı
+1413	Kullanılmayan stilleri kaldır
+1414	Stili başkasıyla değiştir
+1415	Sağ girinti
+1416	Mevcut tasarımı tema olarak kaydet…
+1417	Stili kaydet
+1418	Stil kaydedildi: {0} · {1} · yeniden kullanılabilir CSS
+1419	Tasarım’da bir paragraf seçin veya Kod imlecini bir paragrafın içine yerleştirin.
+1420	Önce etkin kaynakta bir paragraf seçin.
+1421	{0} · paragraf {1}{2}{3}
+1422	{0} · {1} paragraf seçili
+1423	Seçili metin
+1424	[yumuşak tire]
+1425	Sonraki boşluk
+1426	Önceki boşluk
+1427	{0} stili, {1} seçicisiyle oluşturuldu; galeriden uygulayın.
+1428	Bu stil {0} özellik bildiriyor. Kitaptan devralınan: {1}.
+1429	Yeni {0} stili, {1} stilinden başlar. Tanımlaması gereken yerel özellikleri işaretleyin; seçili paragraflar ve diğer stiller değişmez.
+1430	{0} çeşidi
+1431	İçe aktar
+1432	Ekle
+1433	{0} — çakıştığı stil: {1}
+1434	Kopya olarak ekle
+1435	Hiçbir şey değişmeden önce her tanım doğrulanır. Çakışan tanımlar yeni bir sınıfla kopya olarak başlar, böylece var olan stiller kalır; Değiştir, var olan sınıfı ve başvurularını korur. İçe aktarma tek bir Geri al adımıdır.
+1436	Var olan tanımı değiştir
+1437	Atla
+1438	{0} örnekleri
+1439	Sınıflar
+1440	İlk kullanımdaki etkisi
+1441	Kitapta sınıf yok.
+1442	Örnekleri bul…
+1443	İlk kullanıma git
+1444	Kitabın tüm sınıfları: nereden geldikleri, onları anan kurallar, ne sıklıkla kullanıldıkları ve ilk kullanımlarında ne yaptıkları.
+1445	Tanımı değiştir…
+1446	Kitabın hiçbir stil sayfası bu sınıfı tanımlamıyor.
+1447	Stil kataloğunda bu sınıf için stil yok; bu yüzden stil sayfasında düzenlenir.
+1448	Hiçbir öğe bu sınıfı taşımadığı için gösterilecek bir etkisi yok.
+1449	Kuralı aç
+1450	{0} sınıf dökümünden açıldı.
+1451	{0} hatalı ya da sınıflar okunduktan sonra değişmiş; bu yüzden hiçbir şey açılmadı.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Kitabın sınıfları okunuyor…
+1454	{0} · kullanımlar: {1} · belgeler: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · {3} içinde
+1457	Sınıfı anan kurallar
+1458	Dışa aktar
+1459	İşaretli tanımlar; seçicileri, birimleri ve CSS değerleriyle birlikte, diğer kitapların içe aktarabileceği sürümlü bir kitaplığa yazılır. Kitap değişmez.
+1460	{0} stil tanımı şuraya dışa aktarıldı: {1}.
+1461	Birleştir
+1462	Aynı etiketi aynı özelliklerle tanımlayan stiller başlangıçta işaretlidir. Başlıklar, alıntılar ve diğer roller, siz işaretlemedikçe ayrı kalır.
+1463	Onunla birleştirilecek stiller
+1464	{0} başvuru, kalan stile taşınır; {1} tanım katalogdan çıkar.
+1465	Kalan stil
+1466	Ad
+1467	Bu kitapta henüz kullanılmıyor.
+1468	Kitap CSS’si
+1469	Yerleşik stil
+1470	Doğrudan biçimlendirme
+1471	Adlandırılmış stil
+1472	Tanımlanmamış
+1473	{0} ¶
+1474	Stil önizlemesi
+1475	Stilin yeni adı: {0}; {1} seçicisi değişmedi.
+1476	{0} başvuruda {1} yerine {2} kondu; Geri al bunları geri yükler.
+1477	Değiştir
+1478	Mevcut belge ({0})
+1479	Eşleşen her öğede yalnızca seçilen stilin sınıfı değişir. Diğer sınıflar, satır içi stiller ve yerel geçersiz kılmalar kalır; değiştirme tek bir Geri al adımıdır.
+1480	Eşleşen öğeler
+1481	Korundu: {0} · paragraf {1} · <{2}> {3} (yeni stil başka bir etiket gerektiriyor)
+1482	Değiştirilecek stil
+1483	{0} başvuru değiştirilecek; {1} başvuru korunacak.
+1484	Yeni stil
+1485	{0} (mevcut stildeki değer: {1})
+1486	Paylaşılan {0} ({1}) stilini seçili {2} paragraftan güncelleyin. Kitap genelinde {3} öğede kullanılıyor. Yalnızca işaretli yerel özellikler stile aktarılır; karışık alanlar açık bir değer gerektirir. Bağımsız yerel geçersiz kılmalar kalır. İptal, kitabı değiştirmez.
+1487	Stil kullanımı açıkken kitap değişti; Stil kullanımı’nı yeniden açın.
+1488	{0} stilini {1} paragraf kullanıyor
+1489	Uygulanmış kitapta her stilin sınıfını taşıyan tüm öğeleri sayar; satır içi kullanımlar ve birden çok sınıflı öğeler de dahildir. Stil sınıfı olmayan paragraf, etiketinin varsayılan stilini kullanır.
+1490	Bu stil kitapta kullanılmıyor.
+1491	{0} — {1} kullanım
+1492	Stil kullanımı açıldı: {0}, paragraf {1}.
+1493	{0} · paragraf {1} · <{2}> {3}
+1494	Bu kitapta {0} öğede kullanılıyor; kaydetmek hepsini değiştirir.
+1495	{0} stil tanımı şuradan içe aktarıldı: {1}; Geri al bunları kaldırır.
+1496	{0} stil {1} stilinde birleştirildi; {2} başvuru taşındı, Geri al bunları geri yükler.
+1497	Beğeni yargısı\nAdlandırılmış stil, kitabınızı tutarlı kılar.
+1498	{0} → {1} · {2}
+1499	Değişiklikler yalnızca Önizleme ve Uygula’dan sonra çalışır. Tırnaklar, sözcük bağlama ve OCR kuralları için bir dil seçin; başka dille etiketlenmiş metinler olduğu gibi kalır. Etiketsiz metin seçilen dili kullanır. İngilizce, Sırpça, Almanca ve Fransızcanın varsayılan tırnak kuralları vardır. Kod, başvurular ve işaretleme korunur.
+1500	Dil etiketi

@@ -1,0 +1,300 @@
+3001	Projede yinelenen bir arşiv girdisi var: {0}
+3002	Projede standart biçimde olmayan bir arşiv yolu var: {0}
+3003	Proje, açılmış boyut sınırını aşıyor.
+3004	Proje manifestinde yinelenen bir alan var: {0}
+3005	Proje manifesti {0} konumunda uyumsuz veya hatalı biçimlendirilmiş. Proje açılmadı ve değiştirilmedi.
+3006	Proje sayfa eşlemesinde boş (null) bir kalibrasyon çapası var. Proje açılmadı ve değiştirilmedi.
+3007	Projenin inceleme durumu eksik veya geçersiz (Options, Profile, Mapping veya Reviewed). Proje açılmadı ve değiştirilmedi.
+3008	Projenin doğrulama profili geçersiz: {0} Proje açılmadı ve değiştirilmedi.
+3009	Proje sürümü eksik veya geçersiz. BookProof, proje sürümü 1 ve 2’yi destekler.
+3010	Proje sürümü {0} desteklenmiyor. Bu BookProof, sürüm 1 ve 2’yi destekler. Projeyi uyumlu bir BookProof sürümüyle açın; dosya ve mevcut çalışma alanı değişmedi.
+3011	Kaynak, önizlemeden sonra değişti. Düzenlemeleri uygulamadan önce yeni bir önizleme açın.
+3012	Orijinal salt okunurdur.
+3013	Proje manifesti bir JSON nesnesi olmalıdır.
+3014	Taslaklar uygulanırken revizyon değişti; mevcut kitapla yeniden deneyin.
+3015	Revizyon bir EPUB olmalıdır.
+3016	Geçmiş geri yüklenirken oturum değişti. Mevcut çalışmanız korundu.
+3017	Yerleştirme ayarları desteklenmiyor; güvenli araç varsayılanları geri yüklendi. Uyumluluk kopyası kaydedin.
+3018	Kaydedilmiş çalışma alanı düzeni desteklenmiyor; bu düzen için güvenli varsayılanlar geri yüklendi.
+3019	Çalışma alanı ayarlarının sürümü desteklenmiyor; varsayılan görünümler geri yüklendi.
+3020	Çalışma alanı ayarları tam olarak geri yüklenemedi. Farklı bir dosya adıyla uyumluluk kopyası kaydedin; orijinal proje değişmeden kalmalıdır.
+3021	Yazılan sözcükler için otomatik düzeltmeyi etkinleştir
+3022	Yazılan noktalama işaretinden önce de düzelt
+3023	Her satıra bir kural girin: sekmelerle ayrılmış dil, kaynak sözcük ve yeni metin.
+3024	Bu ayarlar, bu projeye ve onun açıkça belirtilen değiştirme listesine uygulanır.
+3025	Sözcük eşleştirirken büyük/küçük harfi koru
+3026	Yerleşik OCR tanılaması
+3027	{0} için dil bilgisi sağlayıcısı kullanılamıyor.
+3028	Bilmediğiniz adları veya terimleri düzenlemeden önce her öneriyi bağlamında inceleyin.
+3029	Karışık alfabeli sözcük bulunamadı.
+3030	Bu kapsamda olası OCR hatası bulunamadı.
+3031	Kaydedilmiş veya geçici dil denetimi yoksayması yok.
+3032	{0} · {1} · {2} · {3}
+3033	Bu olası OCR hatalarını kaynak bağlamlarında inceleyin.
+3034	OCR denetimlerini çalıştırmak için Dil denetimi seçeneklerinde OCR sağlayıcısını etkinleştirin.
+3035	Olası OCR satır sonu
+3036	Olası karışık alfabeli benzer karakter
+3037	Olası yinelenen metin
+3038	Dil denetimi çalıştırmasına dahil denetimler
+3039	Varsayılan denetim kapsamı
+3040	Bu sözlükte seçili dil için bu terim zaten var.
+3041	Dışa aktarılacak girdiler: {0}.
+3042	Bu sözlükte dışa aktarılacak girdi yok.
+3043	Dosyadaki yinelenenler: {0}. Var olan girdiler: {1}. Yeni girdiler: {2}.
+3044	Dil {0} · {1} · {2} girdi
+3045	Yeni girdi
+3046	Girdiyi kaldır
+3047	Sözlük kapsamı
+3048	Terim
+3049	Girdiyi kaydet
+3050	Kaynağını bulmak veya kaldırmak için bir yoksayma seçin.
+3051	{0} · Proje girdileri: {1} · Kişisel girdiler: {2}
+3052	Bu projede otomatik dil denetimine katılacak dil etiketlerini seçin.
+3053	Sunum biçimi bitişik harfleri
+3054	OCR sağlayıcısı
+3055	Sağlayıcıları kullanılamıyorsa yazım ve dil bilgisi denetimi atlanır.
+3056	Sağlayıcı sözlükleri salt okunurdur.
+3057	Devre dışı
+3058	{0} · {1}\n{2} → {3}
+3059	Tüm diller
+3060	Bu projede tüm diller veya belirli bir dil için hangi tanılama kurallarının çalışacağını seçin.
+3061	{0} olası bulgu.
+3062	Seçili kapsam denetleniyor
+3063	Bu tercihler projeyle birlikte kaydedilir.
+3064	Tüm yoksaymaları kaldır
+3065	Seçili yoksaymayı kaldır
+3066	Olası yinelenen bölümler ({0})
+3067	Bulguyu kapat
+3068	{0} · İlk konum {1} · Yinelenen konum {2}
+3069	İlk geçtiği yere git
+3070	Yinelenen bölüme git
+3071	Başka yinelenme bulgusu yok
+3072	Otomatik düzeltme seçenekleri
+3073	Otomatik düzeltme listeleri
+3074	Denetle
+3075	Kapsamdaki bitişik harfleri temizle
+3076	Dil bilgisi
+3077	Sözlükleri yönet
+3078	Yoksayma listesini yönet
+3079	Dilleri yönet
+3080	Karışık alfabeler
+3081	OCR denetimleri
+3082	OCR hataları
+3083	Kişisel sözlük
+3084	Proje sözlüğü
+3085	Dil denetimi seçenekleri
+3086	Dil denetimi kuralları
+3087	Yinelenen metin
+3088	Eşleşen tüm bulguları değiştir
+3089	Yazım
+3090	{0} · Alfabeler {1} · Öneri {2} · Kaynak konumu {3}
+3091	Güvenilir öneri yok
+3092	{0} için yazım sözlüğü yok. Bu dilin .bookproofdict dosyasını {1} klasörüne koyun.
+3093	Sözlükler
+3094	Tipografi
+3095	Bulguları filtrele
+3096	Yalnızca metni, kanıtı, dosyası veya önerisi bu metni içeren bulguları gösterir; önceki ve sonraki, filtrelenmiş listeyi izler.
+3097	Bu bulgu için otomatik yeni metin yok.
+3098	{0} ({1})
+3099	{0} · karakter {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Dil {2}\n{3}\nÖneri: {4}
+3103	satır {0}, sütun {1}
+3104	{0} · sözlüklere ve kurallara göre tek kitap dil denetimi; başvuru kitabı gerekmez.
+3105	Mevcut revizyonun dil denetimi sorunlarını listelemek için Denetle komutunu çalıştırın.
+3106	Kabul edildi
+3107	Yoksayıldı
+3108	Öneriler
+3109	Seçili bulguya ve onunla eşleşen bulgulara uygulanacak yeni metni seçin.
+3110	Dil denetimi önerisi seçilmedi
+3111	Dil denetimi sorunları paneli
+3112	Çözülmemiş
+3113	Kişisel sözlük değişti. Düzenlemeleri kaydetmeden önce sözlüğü yeniden açın.
+3114	Sorunlar
+3115	Uygulanan dil denetimi değişiklikleri: {0}.
+3116	Listelenen tüm önerileri kabul et
+3117	Dil denetimi önerisiyle değiştir
+3118	Kaynak bağlamı
+3119	Seçili metin
+3120	İçe aktarılan değiştirme listesi UTF-8 olmalıdır.
+3121	Listelenen tüm dil denetimi yoksaymaları kaldırılsın mı?
+3122	Bu dil denetimi yoksayması kaldırılsın mı? {0}
+3123	Bu yoksayma için mevcut bir kaynak konumu bulunamadı.
+3124	Sözlük {0} dosyasına aktarıldı.
+3125	İçe aktarılan sözlük girdileri: {0}.
+3126	Terim sözlüğe eklendi.
+3127	Kaldırılan yoksaymaların bulguları sonraki denetimde yeniden görünebilir.
+3128	{0} · {1} · {2} · {3}
+3129	Oturum · {0} · {1}, konum {2}
+3130	Yazılan sözcüğü düzelt
+3131	.bookproofdict ile biten bir hedef seçin.
+3132	“{0}” içinde özne–yüklem uyumu. Önerilen yüklem: “{1}”.
+3133	Desteklenen bir BookProof sözlük dosyası seçin.
+3134	Projeden ve girdilerinden farklı bir sözlük hedefi seçin.
+3135	Sözlük dosyası boş veya boyut sınırını aşıyor.
+3136	{0} → {1}
+3137	Tek bir dilde tek bir terim seçin.
+3138	“{0}” yüklü yazım sözlüğünde yok.
+3139	Çift boşluk
+3140	{0}: “{1}” → “{2}”
+3141	Noktalamadan önce bölünmez boşluk eksik
+3142	Noktalamadan önce boşluk
+3143	Bu filtreyle eşleşen dil denetimi bulgusu yok.
+3144	Bu geçiş, bu oturum için yoksayıldı.
+3145	{2} kapsamında, {1} dilinde “{0}” ile eşleşen bulgular yoksayılsın mı?
+3146	Yoksayma kuralı bu projeye kaydedildi.
+3147	Değişen kaynağın canlı denetimi
+3148	Bu aralığı denetimlerin dışında tut
+3149	Bu aralık, bu projede dil denetiminin dışında tutuluyor.
+3150	Bu aralık, devralınan dil denetimini yeniden izliyor.
+3151	Devralınan dil denetimini geri yükle
+3152	Seçimi dil denetiminin dışında tut
+3153	Taslak geçersiz olduğu için canlı denetim duraklatıldı.
+3154	Denetlenecek geçerli revizyon metni bekleniyor.
+3155	Bu bulgu zaten kabul edildi veya yoksayıldı.
+3156	Orijinal ve PDF salt okunurdur. Bulguyu düzeltmek veya yoksaymak için revizyondaki yerine gidin.
+3157	Tümünü yoksay
+3158	Bir kez yoksay
+3159	Önce bir dil denetimi bulgusu seçin.
+3160	Canlı denetim
+3161	Önceki sorun
+3162	Sonraki sorun
+3163	Tipografi denetimleri
+3164	Dil denetimi sorunlarında gezin
+3165	İçindekiler
+3166	Kapak
+3167	Yazar
+3168	Taslaklar
+3169	Tanımlayıcı
+3170	Revizyon
+3171	Başlık
+3172	geçersiz taslaklar: {0}; düzeltin veya atın
+3173	gezinti belgesinde listeleniyor
+3174	eksik
+3175	tüm değişiklikler uygulandı
+3176	değiştirilmiş taslaklar: {0}; dışa aktarma bunları uygular
+3177	sonuçlar değiştirilmiş taslaklara değil, uygulanmış revizyona ait: {0}
+3178	dışa aktarmayı engelleyen hatalar: {0}
+3179	güncel, hata veya uyarı yok
+3180	hatalar: {0}; profil dışa aktarmaya izin veriyor
+3181	başarısız oldu: {0}
+3182	henüz çalıştırılmadı
+3183	güncel değil; yeniden çalıştırın
+3184	güncel, uyarılar: {0}
+3185	Dikkat
+3186	Dışa aktarmayı engelliyor
+3187	Hazır
+3188	Dışa aktarılabilir. Dikkat gerektiren öğeler: {0}.
+3189	Dışa aktarma engellendi. Engelleyen öğeler: {0}.
+3190	Yayın denetimleri
+3191	Yayına hazırlık durumu
+3192	Revizyonda bulunanlar ve dışa aktarmak için eksik kalanlar. Engelleyen öğeler EPUB dışa aktarımını durdurur; diğerlerine yayımlamadan önce göz atmak iyi olur. Burada hiçbir şey değiştirilmez.
+3193	Yayın dışa aktarılmaya hazır.
+3194	{0} · {1}: {2}
+3195	Seçileni gider
+3196	Yayın paneli
+3197	{0} · {1} · {2} bölüm. Uygulanmış revizyondan gösteriliyor; {3} taslak bekliyor. {4}
+3198	Yayına hazırlık durumu: {0}
+3199	Yayın
+3200	Yayımlama
+3201	Baskı ön denetimi
+3202	EPUBCheck
+3203	Yazdır / PDF
+3204	Dışa aktar
+3205	Renk
+3206	Mavi
+3207	Yeşil
+3208	Pembe
+3209	Sarı
+3210	Ek açıklamalı metin: “{0}”
+3211	Not
+3212	Yer işareti adı
+3213	Sade ekrandan çık
+3214	Okuma araçları
+3215	Kaynak sayfaya git
+3216	#RRGGBB biçiminde bir renk ve {0} ile {1} arasında bir genişlik girin.
+3217	Renk ve genişlik kaydedilemedi.
+3218	Kehribar mürekkep
+3219	Mavi mürekkep
+3220	#RRGGBB biçiminde renk
+3221	Yeşil mürekkep
+3222	Kırmızı mürekkep
+3223	Araç
+3224	Mürekkep ({0})
+3225	İşaret kalemi
+3226	resim
+3227	“{0}” üzerindeki mürekkep açıldı.
+3228	Dolma kalem
+3229	Kurşun kalem
+3230	“{0}” üzerindeki mürekkep kaldırıldı; Geri al onu geri getirir.
+3231	Mürekkebin altındaki metin
+3232	Dolma kalem ve işaret kalemi ayarları
+3233	Çizgi genişliği
+3234	Yer işaretini yeniden adlandır
+3235	Yer işareti {0} içindeki yerini korur. Ad boş bırakılırsa işaretlenen metne dönülür.
+3236	Not ekle
+3237	Mürekkep
+3238	Sayfa etiketi
+3239	Kaynak sayfalar
+3240	Kitapta sayfa listesi yok; sayfalar, sayfa işaretlerinden alınıyor.
+3241	Sayfalar, kitabın sayfa listesinden alınıyor.
+3242	Sayfa listesindeki {0} girdi hiçbir yere gitmiyor ve listelenmiyor.
+3243	Yer işaretlerini filtrele
+3244	Yer işaretleri
+3245	“{0}” metnine ek açıklama eklendi; kitap değişmedi.
+3246	Ek açıklamalı metin birkaç kez geçiyor; en yakın olanı seçildi.
+3247	“{0}” üzerindeki ek açıklama güncellendi.
+3248	Ek açıklamalarda ara
+3249	“{0}” üzerindeki ek açıklama açıldı.
+3250	“{0}” üzerindeki ek açıklama kaldırıldı.
+3251	Ek açıklamalı “{0}” metni artık {1} içinde yok.
+3252	Yer işareti eklendi: {0}
+3253	birden çok eşleşme
+3254	{1} içinde birden çok yer “{0}” ile eşleşiyor; en yakını seçildi, yer işareti değişmedi.
+3255	{0}, kaynak: {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	metin eksik
+3259	taşındı
+3260	Yer işareti kaldırıldı: {0}
+3261	Yer işareti yeniden adlandırıldı: {0}
+3262	“{0}” yer işaretinin metni artık {1} içinde yok.
+3263	%{0}
+3264	Okuma ilerlemesi: kitabın %{0} kadarı · {1}
+3265	Okuma ilerlemesi: okuma sırasındaki bir belgeyi açın
+3266	Yer işareti ekle
+3267	Ek açıklamalar
+3268	Ek açıklamayı düzenle
+3269	Ek açıklamaya git
+3270	Yer işaretine git
+3271	Ek açıklamayı kaldır
+3272	Yer işaretini kaldır
+3273	Ek açıklamaları göster
+3274	Çalışma alanı yeniden gösteriliyor.
+3275	Sade ekran: şerit için işaretçiyi üst kenara götürün; Escape çalışma alanını geri getirir.
+3276	Notlar iki kenar boşluğunda
+3277	Notlar sol kenar boşluğunda
+3278	Not kenar boşluğu yok
+3279	Notlar sağ kenar boşluğunda
+3280	Not kenar boşlukları
+3281	Not kenar boşluğu genişliği
+3282	Sütunlar
+3283	Otomatik sütunlar
+3284	{0} sütun
+3285	Bir sütun
+3286	Sütunları kaynak sayfalarda böl
+3287	Önce birden çok sütun veya otomatik sütunlar seçin.
+3288	İçindekilerde geri
+3289	İçindekilerde ileri
+3290	Mürekkep çizgilerini sil
+3291	İşaret kalemiyle çiz
+3292	Dolma kalemle çiz
+3293	Kurşun kalemle çiz
+3294	Sonraki kaynak sayfa
+3295	Önceki kaynak sayfa
+3296	Kitabın başı
+3297	Kitabın sonu
+3298	Sonraki bölüm
+3299	Sonraki başlık
+3300	Sonraki ekran

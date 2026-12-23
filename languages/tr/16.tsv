@@ -1,0 +1,300 @@
+4501	Ekran
+4502	Sayfa işaretleri
+4503	Değiştirilmiş taslak yok.
+4504	Doğrulama hataları dışa aktarmayı engelledi. Uygulanmış revizyonu incelemek için Doğrulama’yı açın.
+4505	Doğrulama başarısız oldu. Profili/girişi düzelttikten sonra Doğrulama’yı çalıştırın: {0}
+4506	Görünüm
+4507	Mevcut dosya yazma işleminin bitmesini bekleyin.
+4508	EPUB dışa aktarımının bitmesini bekleyin.
+4509	Projenin kaydedilmesini bekleyin.
+4510	Rapor dışa aktarımının bitmesini bekleyin.
+4511	Stil kitaplığı dışa aktarımının bitmesini bekleyin.
+4512	Bu sürümde o çalışma alanı bulunmuyor.
+4513	Onay penceresi açıkken proje değişti. İşlemi yineleyin.
+4514	Otomatik panel düzeni
+4515	Otomatik panel düzeni geri yüklendi · bir aracı göstermek için Paneller’i veya Komutlarda ara’yı kullanın
+4516	Kaynak sütunlarını dengele
+4517	Kitap gezgini paneli
+4518	Kitap ana hattı mevcut taslaklardan yenilendi
+4519	Değişiklikler paneli
+4520	Şeridi daralt veya genişlet
+4521	Karşılaştırma modu
+4522	Düzeltme paneli
+4523	Etkin taslağı at
+4524	Çalışma alanı araçlarını yerleştir, yüzdür, sabitle veya gizle
+4525	Düzenleme modu
+4526	EPUB’da bul paneli
+4527	Kaydetmeyi veya dışa aktarmayı engelleyen hataya git
+4528	Denetçi’yi gizle
+4529	Denetçi paneli
+4530	Kayıtlı Karşılaştır çalışma alanı düzenini yükle
+4531	Kayıtlı Düzenle çalışma alanı düzenini yükle
+4532	Kayıtlı 3 yönlü PDF çalışma alanı düzenini yükle
+4533	Yinelenecek etkin taslak düzenlemesi yok; uygulanmış bir işlemi yinelemeden önce taslakları uygulayın veya atın.
+4534	Geri alınacak etkin taslak düzenlemesi yok; uygulanmış bir işlemi geri almadan önce taslakları uygulayın veya atın.
+4535	Çalışma alanı düzenini kullanmadan veya kaydetmeden önce bir kitap kaynağı açın.
+4536	Düzenle düzenini kullanmak için bir EPUB açın.
+4537	3 yönlü PDF düzeni için orijinal, revizyon ve PDF kaynaklarını açın.
+4538	PDF hizalama paneli
+4539	Etkin taslağı veya uygulanmış işlemi yinele
+4540	Kitap ana hattını yenile
+4541	Mevcut çalışma alanı düzenini varsayılana sıfırla
+4542	Kaynak sütunlarını klavyeyle boyutlandır
+4543	Mevcut EPUB kaynağını kaldır
+4544	Orijinal OCR kaynağını kaldır
+4545	Mevcut çalışma alanı düzenini bu projeye kaydet
+4546	Önce en az iki kaynak sütununu gösterin.
+4547	Etkin dosyada atılacak taslak yok.
+4548	Üç yönlü PDF karşılaştırması
+4549	İki yönlü karşılaştırma
+4550	Etkin taslağı veya uygulanmış işlemi geri al
+4551	Doğrulama paneli
+4552	{0} varsayılan düzeni geri yüklendi · kayıtlı düzenler korundu
+4553	 (varsayılan)
+4554	{0}{1} düzeni yüklendi · taslaklar ve okuma konumları korundu
+4555	{0} düzeni bu projede saklandı · kalıcı olması için Projeyi kaydet’i kullanın
+4556	“{0}” düzeni yüklendi; taslaklar ve okuma konumları korundu
+4557	 (kayıtlı)
+4558	Düzenler tercihlerinize yazılamadı; hiçbir şey değişmedi
+4559	“{0}” düzeni artık kayıtlı değil
+4560	“{0}” düzeni tercihlerinizle birlikte kaydedildi
+4561	Kayıtlı düzenler güncellendi: {0}
+4562	Kendi çalışma alanlarınız güncellendi: {0}
+4563	Kapatmadan önce dosya yazma işlemi tamamlanıyor…
+4564	Dosya yazma işlemi sürüyor. Yeni düzenlemeler kaydedilmedi.
+4565	Belge değişikliğinin bitmesini bekleyin.
+4566	Ana hattı yenile
+4567	Projeden kaldırıldı: {0}; değişikliği korumak için kaydedin.
+4568	Orijinal, sayfa kalibrasyonuyla birlikte projeden çıkar; karşılaştırma ve inceleme kararları artık geçerli olmaz. Revizyon ve diskteki orijinal dosya değişmez.
+4569	Revizyon, düzenleme geçmişiyle birlikte projeden çıkar; karşılaştırma ve inceleme kararları artık geçerli olmaz. Orijinal ve diskteki EPUB dosyası değişmez; düzenlemeleri korumak için önce dışa aktarın veya kaydedin.
+4570	Uygulanmamış {0} revizyon taslağı atılır.
+4571	Bir kitabı değiştirmeden önce dosya yazma işleminin bitmesini bekleyin.
+4572	EPUB düzenleniyor · yerel işleme
+4573	Uygulama menüsü
+4574	Önce bir proje kaydedin veya açın.
+4575	Genel bakış açıkken geçmiş değişti. Adım seçmeden önce yeniden açın.
+4576	Kurtarma sürümü hasarlı ve geri yüklenemiyor.
+4577	Açık tema
+4578	Koyu tema
+4579	Grafit
+4580	Sıcak açık
+4581	Sistem teması
+4582	Koyu belge kâğıdını aç/kapat
+4583	Arayüz dili: Sistem
+4584	Arayüz dili: English
+4585	Arayüz dili: Srpski (latinica)
+4586	Arayüz dili: Српски (ћирилица)
+4587	{0}: {1} taslak düzenlemesi · ortak Kod/Tasarım geçmişi · uygulanmış kitap değişmedi
+4588	Yinelendi
+4589	Geri alındı
+4590	Şeridi daralt
+4591	{0} ({1})
+4592	Şeridi genişlet
+4593	{0} tamamlanamadı: {1}
+4594	Beklenmeyen bir hata şu işlemi kesintiye uğrattı: {0}. Tanılama raporu şuraya kaydedildi: {1}.
+4595	Beklenmeyen bir hata şu işlemi kesintiye uğrattı: {0}. Tanılama raporu kaydedilemedi.
+4596	Düzeni sıfırla
+4597	Düzenleri yönet…
+4598	Çalışma alanlarını yönet…
+4599	Mevcut düzeni kaydet…
+4600	Çalışma alanını içe aktar…
+4601	Çalışma alanını dışa aktar…
+4602	Çalışma alanını ve şeridi özelleştir…
+4603	Liste açıkken taslaklar değişti. Eylem seçmeden önce yeniden açın.
+4604	Çalışan işlemleri iptal et
+4605	Çalışan işlemler iptal edildi · çalışma alanı gösterdiği sonuçları koruyor
+4606	{0} (+{1})
+4607	BookProof lisansları ve bildirimleri
+4608	Çalışma alanım
+4609	{0} çalışma alanı {1} dosyasına aktarıldı.
+4610	O çalışma alanı artık saklanmıyor.
+4611	Karşılaştır
+4612	Kopyala
+4613	Kes
+4614	EPUB
+4615	Düzenle
+4616	Dosya
+4617	Tümünü seç
+4618	Kaynak
+4619	Çalışma alanı
+4620	Arayüz dilini seç…
+4621	Kendi adıyla veya İngilizce adıyla ara
+4622	Sistem ({0})
+4623	{0} · arayüzü kendi çevirisiyle değil, {1} dilinde gösterir
+4624	{0} · bu cihazda bu yazı sistemi için yazı tipi yok
+4625	Bu adda kullanılabilir bir dil yok.
+4626	Değişiklik hemen uygulanır. Kitap, kitabın dili ve taslaklarınız olduğu gibi kalır.
+4627	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya bölümü gösteriyor.
+4628	Kırık bağlantı
+4629	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.
+4630	Bir XHTML öğesini veya mevcut XHTML belgesini seçin.
+4631	Etiket, Devral veya Bilinmeyen dil seçeneğini belirleyin.
+4632	Temizleme metin içeriğini değiştirecekti; kaynak korundu.
+4633	CSS denetimi
+4634	“{0}” ID’si bu belgede zaten kullanılıyor.
+4635	Yinelenen ID
+4636	CSS güvenli biçimde düzenlenemedi. Kaynak korundu.
+4637	Biçimlendirme XML içeriğini değiştirecekti; kaynak korundu.
+4638	Dili devral
+4639	Dil düzenleme için tek bir XHTML belge kökü gerekir.
+4640	{0}, kaynak konumu {1}
+4641	Desteklenen tek bir paragraf içinde metin seçin. Var olan sayfa işaretlerini, not bağlantılarını ve ID taşıyan bütün öğeleri değiştirilecek aralığın dışında bırakın.
+4642	Boş sınıf özniteliğini kaldır (öznitelik seçicileri değişebilir)
+4643	Yinelenen sınıf adlarını kaldır (tam değer seçicileri değişebilir)
+4644	{0} etiketini {1} olarak yeniden adlandır (anlamsal vurgu; CSS seçicileri değişebilir)
+4645	Dili ayarla
+4646	Etiket özniteliklerini biçimlendir
+4647	Etkin profil bu öğede iki dil özniteliğine birden izin vermiyor. Devral, var olan dil özniteliklerini kaldırabilir.
+4648	Belge dili hedefi güncel değil.
+4649	Dil hedefi artık kullanılamıyor.
+4650	Kaynak değişti. Mevcut hedef için dil iletişim kutusunu yeniden açın.
+4651	Bilinmeyen CSS özelliği: “{0}”.
+4652	Etkin profilin izin verdiği öznitelik; değerini kendiniz girin
+4653	Öznitelik adı
+4654	{0} değeri
+4655	Etkin profildeki, kitaptaki veya stil sayfasındaki sınıf
+4656	Kapanış etiketi
+4657	At kuralı
+4658	CSS at kuralı; koşulunu ve bloğunu kendiniz tamamlayın
+4659	Etkin profilin izin verdiği öğe
+4660	Kitapta kullanılan ID
+4661	CSS özelliği
+4662	CSS özelliği veya özel özellik; değerini kendiniz girin
+4663	Yerel dosya
+4664	Seçici
+4665	Bu özelliğin kabul ettiği anahtar sözcük
+4666	Özel özellik
+4667	Kitabın stil sayfalarında bildirilen özel özellik
+4668	XHTML etiket adı; etiketin kalan söz dizimini kendiniz tamamlayın
+4669	Öğe adı
+4670	Mevcut dosyadaki ID
+4671	Yerel EPUB dosyası veya bölüm hedefi
+4672	Mevcut dosyada kullanılmayan ID
+4673	Bu biçimin öğe için tanımladığı öznitelik; değerini kendiniz girin
+4674	Bu biçimin burada izin verdiği öğe; etiketin kalan söz dizimini kendiniz tamamlayın
+4675	Bu biçimin öznitelik için tanımladığı değer
+4676	CSS bloğu
+4677	Öznitelik ekle
+4678	Bu dosyada bu hedefe ve alt öğelerine uygulanır. EPUB paketinin dili ve diğer dosyalar değişmez.
+4679	Öznitelikleri uygula
+4680	Dili hedefe uygula
+4681	Hedefe uygula
+4682	Etkin profilin izin verdiği öznitelikleri değiştirin, kaldırın veya ekleyin. Değişen bir ID, ona giden her bağlantıda ve ID başvurusunda güncellenir; hâlâ kullanılan bir ID kaldırılamaz ve ID’ler benzersiz kalır. Uygulama, bekleyen taslakları bu değişiklikle birlikte Geri al’ın geri çevireceği tek adım olarak uygular.
+4683	<{0}> öznitelikleri
+4684	BCP 47 dil etiketi
+4685	Bir dil ayarı seçin.
+4686	HTML’i temizle · taslağı değiştirmeden önce inceleyin
+4687	b/i etiketlerini anlamsal strong/em yap
+4688	Mevcut HTML belgesinin dili
+4689	Mevcut HTML dosyası
+4690	Mevcut XHTML kaynağı
+4691	Dil önermek için yeterli kanıt yok.
+4692	{0} ({1}) · {2}
+4693	Dili belirlemek için daha uzun bir pasaj seçin.
+4694	Seçim birden fazla yazı sistemi içeriyor.
+4695	Orta güven
+4696	Yüksek güven
+4697	Öğe öznitelikleri
+4698	 #{0}
+4699	Öğe dili
+4700	<{0}> öğesi
+4701	Var olan lang ve xml:lang birbirini tutmuyor; bir etiket uygulamak ikisini de seçilen değere ayarlar.
+4702	Üst öğeden devral
+4703	Devralınan XHTML dili: {0}
+4704	İçerik dilleri
+4705	{0} · {1} metin aralığı
+4706	Öğede bildirilmiş
+4707	İçerik birden çok dil kullanıyor.
+4708	EPUB paketi meta verileri · {0}
+4709	{0} · Kaynak konumu {1} · Uzunluk {2} · {3}
+4710	Dil ayarı
+4711	Dil etiketi
+4712	Dil doğrulama hatası
+4713	Değer
+4714	bildirilmemiş
+4715	HTML temizlemeyi önizle
+4716	{0} önerilen düzenleme · metin düğümleri değişmez · hiçbir öğe kaldırılmaz veya yeri değişmez. Sınıf öznitelikleri ve vurgu etiketleri CSS eşleşmesini, erişilebilirlik anlamını ve görünüşü değiştirebilir. Aşağıdaki tam kaynağı inceleyin. Uygulanmış EPUB, Taslakları uygula komutuna kadar değişmez.
+4717	Önerilen XHTML kaynağı
+4718	Kaldır
+4719	Boş sınıf özniteliklerini kaldır
+4720	{0} özniteliğini kaldır
+4721	Yinelenen sınıf adlarını kaldır
+4722	Bu hedefin dil özniteliklerini kaldır ve devraldığı dili kullan.
+4723	Kitap dilleri
+4724	Dili algıla
+4725	Sırpça (Kiril)
+4726	Sırpça (Latin)
+4727	Bu hedefte hem lang hem xml:lang ayarla. Dil etiketinin büyük/küçük harfleri normalleştirilir.
+4728	İki dil özniteliğini de boş yaparak bu hedefin dilini açıkça bilinmiyor olarak işaretle.
+4729	{0}{1} · kaynak {2}:{3}
+4730	Uygulamadan önce değişiklikleri inceleyin. Yazar stilleri olan belgelerdeki düz yazı ve boşluğa duyarlı diğer içerik olduğu gibi kalır.
+4731	Kaynak biçimlendirme seçenekleri
+4732	Uzun kaynak satırlarını böl
+4733	Sekmelerle girintile
+4734	Sütun olarak tercih edilen satır genişliği
+4735	{0} ({1} düzenleme)
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Etkin profil burada dil özniteliklerine izin vermiyor. Devral onları kaldırabilir.
+4738	bilinmiyor
+4739	Bilinmeyen dil (boş öznitelikler)
+4740	Önizlemeyi taslak olarak kullan
+4741	Birlikte gelen kaynak dil bilgisi dosyası eksik: {0}
+4742	Bir kaynak satırını seçmek için tıklayın. Yukarı/Aşağı, Page Up/Page Down, Home ve End satırlar arasında gezinir. Harita, basılı sayfa veya PDF haritası değildir.
+4743	Kaynak katlarını daralt
+4744	Seçili kaynağı kopyala
+4745	Kaynak katlarını genişlet
+4746	Katlama
+4747	Eşleşen XML etiketine git
+4748	 · salt okunur
+4749	Dosya kaynağını seç
+4750	Kaynak katlama/eşleştirme kullanılamıyor: {0}
+4751	Öznitelikler…
+4752	HTML temizlemeyi önizle…
+4753	XHTML’i tamamla…
+4754	Mevcut HTML belgesinin dili…
+4755	Öğe dili…
+4756	Mevcut kaynakta bul…
+4757	{0} · {1}: {2}
+4758	Kaynak özniteliklerini biçimlendir
+4759	Satıra ve sütuna git…
+4760	Eşleşen CSS ayracına git
+4761	Yerel başvuruyu aç
+4762	{0} · {1} · kaynağa genel bakış · {2} satır · imleç satırı {3}
+4763	Kapsayan öğeyi yeniden adlandır…
+4764	Mevcut kaynakta değiştir…
+4765	Mevcut katı aç/kapat
+4766	Kapsayan satır içi öğeyi çöz
+4767	Seçimi sar…
+4768	 · satır {0} üzerinde söz dizimi hatası
+4769	Yapıştır
+4770	Hedef stile uydur
+4771	Yapıştırma modu
+4772	Düz metin
+4773	Pano metni önizlemesi
+4774	Düz metin, paragrafın stilini kullanır. Desteklenen biçimlendirme, anlamsal vurguyu ve güvenli dış bağlantıları korur. Hedefe uydurma, mevcut satır içi stili korur. Betikler, olaylar, gömülü nesneler, panodaki ID’ler ve içe aktarılan CSS kaldırılır. Tek bir paragrafa yapıştırın; var olan sayfa işaretleri, not bağlantıları ve ID’ler korunur.
+4775	Desteklenen biçimlendirme
+4776	Öğeyi yeniden adlandır
+4777	Kaynak seçimini içeren öğeyi yeniden adlandırın. Satır içi etiketler desteklenen diğer satır içi etiketlere, paragraflar ve başlıklar diğer paragraf/başlık etiketlerine dönüşebilir. ID’ler ve tüm öznitelikler korunur. CSS eşleşmesi ve anlam değişebilir.
+4778	Kaynak öğeyi yeniden adlandır
+4779	Seçimi sar
+4780	XHTML gövdesindeki bütün satır içi içeriği sarın. Metin ve var olan işaretleme korunur. Yeni anlamsal etiket stili değiştirebilir.
+4781	Kaynak seçimini sar
+4782	XHTML etiketi
+4783	Sonra
+4784	Sonra · {0}
+4785	Önce
+4786	Önce · {0}
+4787	{0} eşleşme · {1} dosya · Önce / Sonra · birebir yeni metin (düzenli ifade yerleştirmesi yok)\nDeğişiklikler kaynak taslağı olarak kalır. Değiştirmeyi geri al tüm toplu değişikliği geri yükler; Taslakları uygula onu kalıcı yapar.
+4788	Değiştirmeyi önizle
+4789	Tümünü değiştir; kesilme, atlanan dosya ya da dosyalar arası/eşlenmemiş eşleşme olmayan tam sonuçlar gerektirir. Aramayı daraltıp yeniden deneyin.
+4790	{1} revizyon taslak dosyasında {0} eşleşme değiştirildi · Değiştirmeyi geri al toplu değişikliği geri yükler
+4791	Toplu değiştirme geri alındı · diğer taslaklar korundu
+4792	Değiştirmeden önce mevcut oturumda Bul’u çalıştırın.
+4793	{0} temizleme düzenlemesi etkin taslağa yerleştirildi · {1} bu düzenlemeyi geri alır
+4794	Yerel XHTML önerileri toplanıyor…
+4795	Mevcut HTML belgesi
+4796	Dil düzenlemesi iptal edildi.
+4797	Dil hedefi değişti; mevcut hedefi seçip yeniden deneyin.
+4798	{0} dili etkin taslakta güncellendi · Geri al eskisini geri yükler
+4799	{0} · {1} yerel öneri{2} · Enter/Tab ekler, Escape iptal eder
+4800	Temizleme değişikliği seçilmedi

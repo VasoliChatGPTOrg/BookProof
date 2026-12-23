@@ -1,0 +1,291 @@
+Original	ܨܚܚܐ ܩܕܡܝܐ
+Revision	ܨܚܚܐ ܡܬܪܨܐ
+Draft	ܪܘܫܡܐ
+Comparison	ܦܘܚܡܐ
+Changes	ܫܘܚܠܦ̈ܐ
+Correction	ܬܘܪܨܐ
+Reviewed	ܒܩܐ
+Synchronization	ܐܘܝܘܬ ܙܘܥܐ
+Code	ܩܘܕܐ
+Design	ܐܣܟܡܐ
+Split	ܦܠܝܓܐ
+Workspace	ܒܝܬ ܥܒܕܐ
+Panels	ܠܘ̈ܚܐ
+Inspector	ܒܨܘܝܐ
+Recovery versions	ܨܚ̈ܚܐ ܕܦܘܪܩܢܐ
+Annotations	ܢܘܗܪ̈ܐ
+Highlight	ܨܒܘܥ
+Bookmarks	ܢܝܫ̈ܐ ܕܟܬܒܐ
+Ink	ܕܝܘܬܐ
+OCR	OCR
+Scan	ܨܘܪܬ ܕܦܐ
+Source coordinates	ܕܘܟ̈ܝܬܐ ܕܡܒܘܥܐ
+Rules	ܩܢܘ̈ܢܐ
+Dry run	ܢܣܝܢܐ
+Accept	ܩܒܠ
+Reject	ܐܣܠܐ
+Soft hyphen	ܡܚܝܕܢܐ ܟܣܝܐ
+Contents	ܩܛܠܘܓܐ ܕܩܦ̈ܠܐܐ
+Index	ܡܚܘܝܢܐ
+Manifest	ܩܛܠܘܓܐ ܕܛܘܡ̈ܣܐ
+Reading order (spine)	ܛܟܣܐ ܕܩܪܝܢܐ (ܫܕܪܬܐ)
+Page list	ܩܛܠܘܓܐ ܕܕ̈ܦܐ
+Page marker	ܢܝܫܐ ܕܕܦܐ
+Page break	ܦܣܩܐ ܕܕܦܐ
+Metadata	ܝܕܥܬܐ ܕܟܬܒܐ
+Resources	ܦܘܪ̈ܣܐ
+Anchor	ܐܘܩܝܢܐ
+Footnote	ܥܘܗܕܢܐ ܬܚܬܝܐ
+Endnote	ܥܘܗܕܢܐ ܐܚܪܝܐ
+Caption	ܡܘܕܥܢܐ
+Heading	ܪܝܫܐ
+Styles	ܙܢܝ̈ܐ
+Theme	ܠܒܘܫܐ
+Proofing	ܒܘܚܢܐ ܕܠܫܢܐ
+Spelling	ܐܘܪܬܘܓܪܦܝܐ
+Grammar	ܬܘܪܨ ܡܡܠܠܐ
+Dictionary	ܠܟܣܝܩܘܢ
+Suggestion	ܡܠܘܟܘܬܐ
+Validation	ܫܘܪܪܐ
+Findings	ܫܟܚ̈ܬܐ
+Problems	ܥܣܩ̈ܘܬܐ
+Citations	ܣܗܕ̈ܘܬܐ
+Bibliography	ܩܛܠܘܓܐ ܕܟܬ̈ܒܐ
+References	ܕܘܟܪ̈ܢܐ
+Locator	ܡܚܘܝܢܐ ܕܕܘܟܬܐ
+Citation style	ܙܢܐ ܕܣܗܕ̈ܘܬܐ
+edition	ܡܦܩܬܐ
+Print profile	ܛܘܦܣܐ ܕܛܒܥܐ
+Preflight	ܒܘܚܢܐ ܕܩܕܡ ܛܒܥܐ
+Imposition	ܣܝܡܐ ܕܕ̈ܦܐ
+Signature 16	ܟܘܪܣܐ 16
+Bleed	ܝܬܝܪܘܬܐ ܕܓܙܪܐ
+Crop marks	ܢܝܫ̈ܐ ܕܓܙܪܐ
+Gutter	ܪܘܚܬܐ ܓܘܝܬܐ
+Creep per sheet	ܫܘܢܝܐ ܕܟܠ ܛܪܦܐ
+Running header	ܟܘܢܝܐ ܥܠܝܐ
+Duplex	ܥܠ ܬܪܝܢ ܓܒ̈ܝܢ
+Booklet	ܟܬܒܘܢܐ
+Hyphenation	ܦܘܠܓܐ ܕܡ̈ܠܐ
+Minimum widow lines	ܒܨܝܪܘܬ ܣܪ̈ܛܐ ܐܪ̈ܡܠܐ
+Minimum orphan lines	ܒܨܝܪܘܬ ܣܪ̈ܛܐ ܝܬ̈ܡܐ
+PDF outline / bookmarks	ܬܚܘܝܬܐ ܕܪ̈ܝܫܐ / ܢܝܫ̈ܐ ܕ-PDF
+Transliteration	ܫܘܚܠܦܐ ܕܐܬܘ̈ܬܐ
+Accessibility	ܡܬܩܪܒܢܘܬܐ
+Image without alternative text	ܨܘܪܬܐ ܕܠܐ ܟܬܝܒܬܐ ܚܠܝܦܬܐ
+Text with too little contrast	ܟܬܝܒܬܐ ܕܙܥܘܪ ܦܘܪܫܢܐ ܕܓܘܢ̈ܝܗ
+Language	ܠܫܢܐ
+Open	ܦܬܚ
+Save	ܢܛܪ
+Save as	ܢܛܪ ܐܝܟ
+Close	ܐܚܘܕ
+Cancel	ܒܛܠ
+Apply	ܫܡܠܐ
+OK	ܛܒ
+Yes	ܐܝܢ
+No	ܠܐ
+Insert	ܣܝܡ
+Delete	ܥܛܝ
+Remove	ܐܪܝܡ
+Replace	ܚܠܦ
+Edit	ܬܩܢ
+Add	ܐܘܣܦ
+Undo	ܐܗܦܟ
+Redo	ܬܢܝ
+Copy	ܐܥܬܩ
+Cut	ܓܙܘܪ
+Paste	ܐܕܒܩ
+Find	ܐܫܟܚ
+Search	ܒܥܝ
+Filter	ܨܠܠ
+Select	ܓܒܝ
+Choose	ܓܒܝ
+Show	ܚܘܐ
+Hide	ܛܫܐ
+Move up	ܫܢܐ ܠܥܠ
+Move down	ܫܢܐ ܠܬܚܬ
+Rename	ܫܚܠܦ ܫܡܐ
+Discard	ܫܕܝ
+Restore	ܐܦܢܐ
+Reset	ܐܦܢܐ ܠܫܘܪܝܐ
+Refresh	ܚܕܬ
+Update	ܚܕܬ
+Import	ܐܥܠ
+Export	ܐܦܩ
+Preview	ܚܙܬܐ ܩܕܡܝܬܐ
+Print	ܛܒܥ
+Publish	ܐܟܪܙ
+Run	ܐܪܗܛ
+Stop	ܟܠܝ
+Continue	ܪܕܝ
+Retry	ܬܘܒ ܢܣܐ
+Browse	ܟܪܘܟ
+New	ܚܕܬܐ
+Duplicate	ܐܥܦ
+Merge	ܚܝܕ
+Undock	ܦܪܘܫ
+Zoom	ܝܘܪܒܐ
+Settings	ܩܘܝ̈ܡܐ
+Preferences	ܨܒܝ̈ܢܐ
+Options	ܓܘܒ̈ܝܐ
+Default	ܥܝܕܝܐ
+Custom	ܕܝܠܢܝܐ
+Automatic	ܐܘܛܘܡܛܝܐ
+None	ܠܐ ܡܕܡ
+All	ܟܠ
+Current	ܗܫܝܐ
+Previous	ܕܩܕܡ
+Next	ܕܒܬܪ
+First	ܩܕܡܝܐ
+Last	ܐܚܪܝܐ
+File	ܛܘܡܣܐ
+Folder	ܬܝܩܐ
+Path	ܐܘܪܚܐ
+Document	ܫܛܪܐ
+Book	ܟܬܒܐ
+Project	ܦܘܠܚܢܐ
+Edition	ܡܦܩܬܐ
+Chapter	ܩܦܠܐܘܢ
+Section	ܦܣܘܩܐ
+Page	ܕܦܐ
+Paragraph	ܦܪܓܪܦܐ
+Sentence	ܦܬܓܡܐ
+Word	ܡܠܬܐ
+Character	ܐܬܘܬܐ
+Line	ܣܪܛܐ
+Column	ܥܡܘܕܐ
+Row	ܣܕܪܐ
+Cell	ܩܠܝܬܐ
+Table	ܛܒܠܝܬܐ
+List	ܩܛܠܘܓܐ
+Image	ܨܘܪܬܐ
+Cover	ܬܟܣܝܬܐ
+Link	ܐܣܘܪܐ
+Target	ܣܟܐ
+Label	ܦܬܩܐ
+Note	ܥܘܗܕܢܐ
+Marker	ܢܝܫܐ
+Selection	ܓܒܝܬܐ
+Caret	ܩܢܝܐ
+Range	ܬܚܘܡܐ
+Block	ܓܘܫܡܐ
+Element	ܐܣܛܘܟܣܐ
+Attribute	ܫܘܡܗܐ
+Property	ܕܝܠܝܬܐ
+Value	ܛܝܡܐ
+Class	ܓܢܣܐ
+Tag	ܬܓܐ
+Selector	ܓܒܘܝܐ
+Style sheet	ܛܪܦܐ ܕܙܢܝ̈ܐ
+Source	ܡܒܘܥܐ
+Text	ܟܬܝܒܬܐ
+Font	ܟܪܩܛܝܪܐ
+Size	ܡܫܘܚܬܐ
+Spacing	ܪܘܚܬܐ
+Margin	ܟܢܦܐ
+Indent	ܡܥܠܬܐ
+Alignment	ܫܘܝܘܬܐ
+Colour	ܓܘܢܐ
+Border	ܣܝܓܐ
+Layout	ܛܘܟܣܐ
+Panel	ܠܘܚܐ
+Tab	ܐܕܢܐ
+Window	ܟܘܬܐ
+Dialog	ܕܝܐܠܘܓܘܣ
+Ribbon	ܙܘܢܪܐ
+Toolbar	ܙܘܢܪܐ ܕܡܐܢ̈ܐ
+Status bar	ܙܘܢܪܐ ܕܐܝܟܢܝܘܬܐ
+Button	ܡܟܒܫܐ
+Field	ܚܩܠܐ
+Shortcut	ܐܘܪܚܐ ܟܪܝܬܐ
+Command	ܦܘܩܕܢܐ
+View	ܚܙܬܐ
+Theme	ܠܒܘܫܐ
+Light	ܢܗܝܪܐ
+Dark	ܚܫܘܟܐ
+High contrast	ܦܘܪܫܢܐ ܪܒܐ
+Error	ܦܘܕܐ
+Warning	ܙܘܗܪܐ
+Message	ܡܘܕܥܢܘܬܐ
+Valid	ܫܪܝܪ
+Invalid	ܠܐ ܫܪܝܪ
+Unsaved	ܠܐ ܢܛܝܪ
+Saved	ܢܛܝܪ
+Applied	ܡܫܡܠܝ
+Pending	ܡܩܘܐ
+Missing	ܚܣܝܪ
+Empty	ܣܦܝܩ
+Unknown	ܠܐ ܝܕܝܥ
+Available	ܥܬܝܕ
+Unavailable	ܠܐ ܥܬܝܕ
+Read only	ܠܩܪܝܢܐ ܒܠܚܘܕ
+Printer	ܛܒܘܥܐ
+Paper	ܟܪܛܝܣܐ
+Sheet	ܛܪܦܐ
+Header	ܪܝܫ ܕܦܐ
+Footer	ܣܘܦ ܕܦܐ
+Outline	ܬܚܘܝܬܐ ܕܪ̈ܝܫܐ
+Profile	ܛܘܦܣܐ
+Reader	ܩܪܘܝܐ
+Editor	ܡܬܩܢܢܐ
+Author	ܡܟܬܒܢܐ
+Title	ܟܘܢܝܐ
+Publisher	ܡܦܩܢܐ
+Year	ܫܢܬܐ
+Language	ܠܫܢܐ
+Library	ܒܝܬ ܟܬ̈ܒܐ
+Collection	ܟܘܢܫܐ
+Record	ܡܟܬܒܢܘܬܐ
+Item	ܡܢܬܐ
+Identifier	ܡܫܘܕܥܢܐ
+API key	ܩܠܝܕܐ ܕ-API
+Account	ܚܘܫܒܢܐ
+Password	ܡܠܬܐ ܕܐܪܙܐ
+Rule	ܩܢܘܢܐ
+Pattern	ܕܡܘܬܐ
+Regular expression	ܕܡܘܬܐ ܩܢܘܢܝܬܐ
+Match	ܠܚܡܘܬܐ
+Replacement	ܚܘܠܦܐ
+History	ܬܫܥܝܬܐ
+Version	ܨܚܚܐ
+Backup	ܨܚܚܐ ܕܢܛܘܪܬܐ
+Report	ܬܘܢܝܐ
+Result	ܦܐܪܐ
+Quotation marks	ܢܝܫ̈ܐ ܕܡܐܡܪܐ
+Dash	ܣܪܛܐ ܐܪܝܟܐ
+Superscript	ܐܬܘܬܐ ܥܠܝܬܐ
+Subscript	ܐܬܘܬܐ ܬܚܬܝܬܐ
+Bold	ܥܒܝܐ
+Italic	ܨܠܝܐ
+Underline	ܣܪܛܐ ܬܚܬܝܐ
+! commands	Imperative, masculine singular, without object suffix: ܦܬܚ، ܢܛܪ، ܓܒܝ. The object follows without ܠ. Help sentences that say what a command does have the active participle (ܡܚܘܐ، ܫܢܐ).
+! address	Masculine singular: ܐܢܬ, ܕܝܠܟ, ܨܒܐ ܐܢܬ. In conditions: ܐܢ ܨܒܐ ܐܢܬ.
+! punctuation	Full stop . colon : Arabic comma ، Arabic semicolon ؛ Arabic question mark ؟ ellipsis … quotation marks “…”
+! vowels and plural	No vowel signs. Syame (U+0308) stand on every plural noun and emphatic plural adjective, and on feminine plural participles; on ܪ where the word has one, else on a letter near the end. Masculine participles in ܝܢ have none.
+! number	The noun stands in the plural before the number with a colon: ܫܘܚܠܦ̈ܐ: {0}
+! foreign words	EPUB, HTML, CSS, PDF, ID stay in Latin letters and follow the noun (ܟܬܒܐ EPUB, ܛܘܡܣܐ PDF). A prefix before Latin letters or before an argument takes a hyphen: ܕ-EPUB, ܕ-{0}. Before arguments prefer whole words: ܒܓܘ {0} (in), ܠܘܬ {0} (to), ܡܢ {0} (from).
+! not possible	Cannot: ܠܐ ܡܨܝܐ ܕ + imperfect. Could not: ܠܐ ܐܬܡܨܝ ܠ + infinitive. Must: ܙܕܩ ܕ + imperfect.
+! gender	Feminine: ܕܘܟܬܐ, ܟܬܝܒܬܐ, ܨܘܪܬܐ, ܡܠܬܐ, ܐܬܘܬܐ, ܐܕܢܐ, ܟܘܬܐ, ܚܙܬܐ, ܓܒܝܬܐ, ܡܢܬܐ. Masculine: ܫܛܪܐ, ܛܘܡܣܐ, ܟܬܒܐ, ܕܦܐ, ܠܘܚܐ, ܣܪܛܐ, ܩܛܠܘܓܐ, ܪܘܫܡܐ, ܐܣܛܘܟܣܐ, ܐܣܘܪܐ.
+! spine	In running text: ܛܟܣܐ ܕܩܪܝܢܐ
+! selection	Selected, chosen: ܓܒܐ (abs.), ܕܐܬܓܒܝ, pl. ܕܐܬܓܒܝܘ
+! accepted, rejected	ܡܩܒܠ, ܡܣܠܝ; proposed changes ܫܘܚܠܦ̈ܐ ܕܡܬܩܪܒܝܢ
+! highlight (noun)	ܨܘܒܥܐ, pl. ܨܘܒ̈ܥܐ
+! ink stroke	ܣܘܪܛܐ, pl. ܣܘܪ̈ܛܐ; pen ܩܠܡܐ; eraser ܡܥܛܝܢܐ
+! review (noun, verb)	ܒܘܩܝܐ; ܒܩܝ
+! validation profile	ܛܘܦܣܐ ܕܫܘܪܪܐ
+! side (Original or Revision)	ܓܒܐ
+! pane	ܠܘܚܐ
+! clipboard	ܐܘܨܪܐ ܙܒܢܝܐ
+! formatting	ܨܘܒܬܐ
+! typography	ܛܘܦܘܓܪܦܝܐ
+! automation, plan, stage	ܐܘܛܘܡܛܝܘܬܐ, ܡܚܫܒܬܐ, ܕܪܓܐ; as one step: ܒܚܕܐ ܦܣܝܥܬܐ
+! normalization, punctuation	ܫܘܘܝܐ, ܢܘܩ̈ܙܐ
+! supported, unsupported	ܡܬܩܒܠܢܐ, ܠܐ ܡܬܩܒܠܢܐ
+! navigation document	ܫܛܪܐ ܕܕܘܒܪܐ
+! content document	ܫܛܪܐ ܕܟܬܒܐ
+! scroll (noun, verb)	ܥܘܓܠܐ, ܥܓܠ
+! wrap, unwrap (element)	ܥܛܘܦ, ܫܠܘܚ
+! indent, outdent (commands)	ܐܥܠ ܠܓܘ, ܐܦܩ ܠܒܪ
+! browser, program, disk, archive	ܟܪܘܟܐ, ܦܪܘܓܪܡܐ, ܕܝܣܩܘܣ, ܐܪܟܝܘܢ
+! on, off	ܕܠܝܩ, ܕܥܝܟ
+! again	ܡܢ ܕܪܝܫ

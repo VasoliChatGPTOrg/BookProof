@@ -1,0 +1,300 @@
+5101	Seçili öğenin dili…
+5102	Başlamak için bir EPUB açın
+5103	BookProof simgesinin vektör yolu yok.
+5104	BookProof simgesi, standart 24 birimlik görünüm kutusunu kullanmalı.
+5105	Bu derlemede Sırpça arayüz kataloğu eksik.
+5106	{0} · {1}\n\nBu belgenin uygulanmamış bir taslağı var. Projeyi kaydet tüm açık taslakları içerir. At yalnızca bu taslağı etkiler. Kapatmak dosyayı EPUB’dan hiçbir zaman kaldırmaz.
+5107	Bu bulgu uygulanmış içeriği gösteriyor; kaynağında bekleyen bir taslak var. O taslağı uygulayıp veya atıp Doğrulama’yı çalıştırın ya da mevcut kaynağın söz dizimi tanılamasını kullanın.
+5108	İşlenmeyen, Exception olmayan nesne: {0}
+5109	UTF-8
+5110	Uygulandığında UTF-8
+5111	Doğrulama profili değişti · doğrulama ve dışa aktarma onu kullanır · saklamak için projeyi kaydedin
+5112	Doğrulama: {0}
+5113	Mevcut araç veya belge işleminin bitmesini bekleyin.
+5114	XHTML
+5115	Sistem panosu kullanılamıyor.
+5116	Bu komut seçili kaynak için kullanılamıyor.
+5117	Değiştir…
+5118	Resmin kodu çözülemiyor.
+5119	Yalnızca görünüm için kılavuzlar: · boşluk, → sekme, ° bölünmez boşluk, ¬ yumuşak tire, ↵ satır sonu, ¶ paragraf sonu. Kopyalama ve dışa aktarma orijinal metni korur.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Arayüz dili: {0} · açık çalışma alanı artık onu kullanıyor · kitap dili değişmedi
+5123	Etiketi değiştir
+5124	Metin yazı tipi
+5125	Açılıyor…
+5126	İptal edildi · bir sonraki yenilemeye kadar çalışma alanında yeni sonuç yok
+5127	Karşılaştırılıyor ve düzenleniyor…
+5128	Doğrulanıyor…
+5129	PDF sayfası görüntüleniyor…
+5130	Aranıyor…
+5131	arayüz eylemi
+5132	Her yerde ara (iki kez Shift); yalnızca komutlar: {0}
+5133	Kitabın kendi basılı sayfa işaretlerini (doc-pagebreak) sayfa etiketleriyle birlikte çizer. BookProof hiçbir zaman sayfa sonu uydurmaz: işareti olmayan kitapta sayfa sonu gösterilmez.
+5134	macOS, BookProof’un bu imzasız kopyasını karantinaya aldı. Kaynağına güveniyorsanız yalnızca bu kopyanın açılmasına izin verilsin mi? [y/N]
+5135	İndirilen bu kopyayı açmadan önce incelemek ve izin vermek için BookProof.sh dosyasını Terminal’de çalıştırın.
+5136	BookProof’un başlatılması iptal edildi.
+5137	macOS, BookProof’un bu kopyasına izin veremedi. Klasörünü değiştirebildiğinizi denetleyin, sonra BookProof.sh dosyasını yeniden çalıştırın.
+5138	BookProof paketi dosya bütünlüğü denetiminden geçemedi. Yukarıdaki ayrıntılara bakın, sonra resmî GitHub sürümünden yeni bir kopya indirip çıkarın.
+5139	Uygulama teması
+5140	Kategori
+5141	{0} {1}
+5142	Kategoriye göre doğrulama bulguları: {0}
+5143	Tüm kategorilerdeki doğrulama sorunlarını listele
+5144	Yalnızca şu kategorideki doğrulama sorunlarını listele: {0}
+5145	Doğrulama iptal edildi · tamamlanan son sonuç korundu
+5146	Taslaklar ({0})
+5147	Pencereyi simge durumuna küçült
+5148	Pencereyi büyüt veya geri getir
+5149	Pencereyi kapat
+5150	Dil: {0}
+5151	Şerit
+5152	Seçili metin yok
+5153	Yalnızca adlandırılmış stilleri devralan metin dışında, bir stil özniteliği veya oluşturulan bir biçimlendirme sınıfıyla doğrudan biçimlendirilmiş metnin altını çizer. İşaretler hiçbir zaman kitaba girmez.
+5154	Karşılaştırılan kitaplar arasında farklı olan metni işaretler. İşaretleri kapatmak karşılaştırmayı, filtrelerini ve seçili değişikliği korur; işaretler hiçbir zaman kitaba girmez.
+5155	{0} projeden kaldırılsın mı?
+5156	Kayıtları Zotero’dan güncelle
+5157	Satır yüksekliği
+5158	Revizyonun karşılaştırılacağı orijinal kitabı veya PDF’yi seçin
+5159	Düzenle
+5160	Karşılaştır
+5161	Okuma
+5162	Yazdırma / Dizgi
+5163	Yapı
+5164	İnceleme / Dil denetimi
+5165	Yayımlama
+5166	Stiller / Tipografi
+5167	Başvurular / Araştırma
+5168	Erişilebilirlik
+5169	Otomasyon
+5170	Çalışma alanı tasarımcısı
+5171	{0} çalışma alanı
+5172	{0} çalışma alanı zaten açık.
+5173	Bul, revizyonun {0} dosyasını andığı {1} yeri listeliyor.
+5174	Geçersiz veya yinelenen arama kategorisi: {0}.
+5175	Geçersiz veya yinelenen uygulama menüsü kaydı: {0}.
+5176	Geçersiz veya yinelenen şerit kaydı: {0}.
+5177	{0} için çalışma alanı kaydı eksik, yinelenmiş veya geçersiz.
+5178	{0} adında veya aynı kimlikte bir çalışma alanı zaten saklanıyor. Değiştirilsin mi, yoksa numaralı bir adla ikisi de mi saklansın?
+5179	Değiştir
+5180	İkisini de sakla
+5181	Bir etiket yazılırken XHTML adları, öznitelikleri, sınıfları, ID’leri ve bağlantıları öner. Siz bir öneri seçene kadar hiçbir şey eklenmez; {0}+Boşluk her zaman öneri ister.
+5182	macOS’ta ilk başlatma: BookProof.sh dosyasını Terminal’de çalıştırın. Bu derlemede Apple Developer ID imzası yok ve Apple tarafından onaylanmamış. macOS, indirilen imzasız bir uygulamayı hasarlı olarak tanımlayabilir. Başlatıcı, paketteki tüm uygulama dosyalarını denetler, sonra yalnızca bu BookProof.app için karantinayı kaldırmadan önce sorar. Yalnızca kaynağına güvendiğiniz bir indirmeyi onaylayın. Onaydan sonra BookProof.app normal şekilde açılabilir.
+5183	Profil
+5184	Sayfa yapısı
+5185	Ciltleme
+5186	Sütunlar
+5187	Önizleme
+5188	Ayarlar
+5189	Yazı tipleri
+5190	Hizalama
+5191	Aralık
+5192	Metin akışı
+5193	CSS ve stiller
+5194	Metin
+5195	Sezgisel kurallar
+5196	Yapı
+5197	Dönüştürme
+5198	İnceleme
+5199	Kapak
+5200	İçindekiler ve dizin
+5201	Üst ve alt bilgiler
+5202	Çıktı
+5203	Yaprak ve ciltleme
+5204	Çıktı aralığı
+5205	Baskı ön denetimi
+5206	Yazdır
+5207	Yerine geçecek kapak resmini seç
+5208	Baskı önizleme
+5209	Bu sürümde başvuru araçları bulunmuyor.
+5210	Bu sürümde Zotero bulunmuyor.
+5211	Geçersiz veya yinelenen panel kaydı: {0}.
+5212	Bu panel bu sürümde yüklü değil.
+5213	Baskıları karşılaştır
+5214	Bibliyografik kitaplığı içe aktar
+5215	Başvuru yer belirteçleri
+5216	Kullanılan kaynaklar
+5217	Atıfları ve kaynakçayı yenile
+5218	Kaynak koordinatları
+5219	Zotero bağlantısı
+5220	Zotero web API bağlantısı
+5221	{0} arayüz kataloğunda şu dilde metin yok: {1}
+5222	EPUB 2, spine’ın manifestteki bir NCX öğesini göstermesini gerektirir.
+5223	EPUB 2 NCX dosyası, en az bir girdisi olan bir gezinme haritası içermeli.
+5224	EPUB 2 şu XHTML öğelerini desteklemiyor: {0}.
+5225	EPUB 3, nav özelliği olan tam bir manifest öğesi gerektirir.
+5226	EPUB 3 gezinme belgesi, toc türünde bir gezinme öğesi içermeli.
+5227	Bu EPUB kuralları için geçerli bir OPF paketi gerekir.
+5228	Seçili kurallar {0} paket sürümünü gerektiriyor. Bulunan: {1}.
+5229	İçe aktarılan stil sayfaları ayrıca incelenmeli; iç içe dosyalar alınmaz.
+5230	Bir CSS URL’si kitabın dışını gösteriyor.
+5231	{0}: content/counter kurallarını sözcüksel farktan ayrı olarak inceleyin.
+5232	Meta veri: {0}
+5233	Değişti
+5234	Bu göndermeye geri bağlantı yok.
+5235	Eksik href
+5236	(ID yok)
+5237	Sayfaya ID ile bağlantı verilemez.
+5238	Sayfa işaretine aria-label veya title ekleyin.
+5239	ORİJİNAL NOT\n{0}\n\nREVİZYON NOTU\n{1}
+5240	Paket meta verileri
+5241	{0} · işaretin yerini doğrulayın
+5242	{0}: {1} işaret. Belge ve ID ile ayırt edilir.
+5243	Kırık dipnot göndermesi
+5244	Kırık iç bağlantı
+5245	CSS içeriği gizliyor
+5246	CSS içe aktarma
+5247	CSS ayrıştırma
+5248	Yinelenen ID
+5249	EPUB içerik uyumluluğu
+5250	EPUB gezinmesi
+5251	EPUB paket sürümü
+5252	Olay işleyicisi
+5253	Çalıştırılabilir URL
+5254	Dış CSS dosyası
+5255	Dış dosya
+5256	Dipnot eklendi
+5257	Dipnot çapasının bağlamı değişti
+5258	Dipnot gövdeleri
+5259	Dipnot etiketi değişti
+5260	Dipnot taşındı
+5261	Dipnot metin akışına taşındı
+5262	Dipnot metin akışından çıkarıldı
+5263	Dipnot göndermeleri
+5264	Dipnot kaldırıldı
+5265	Dipnot metni değişti
+5266	Oluşturulan CSS içeriği
+5267	Gizli içerik
+5268	İçe aktar
+5269	Satır içi stil
+5270	Eksik dipnot geri bağlantısı
+5271	Eksik stil sayfası
+5272	Sayfa bağlamı değişti
+5273	Sayfa ID’si eksik
+5274	Sayfa etiketi değişti
+5275	Sayfa etiketi eksik
+5276	Sayfa listesinin hedefi sayfa işareti değil
+5277	Sayfa işareti eklendi
+5278	Sayfa işareti kaldırıldı
+5279	Yinelenen sayfa etiketi
+5280	Onaylanmamış öznitelik
+5281	Onaylanmamış sınıf
+5282	Onaylanmamış CSS özelliği
+5283	Onaylanmamış öğe
+5284	Onaylanmamış meta veri
+5285	Göndermesi olmayan dipnot
+5286	ÖNCE\n{0}\n\nSONRA\n{1}
+5287	Tüm kitap
+5288	Geçersiz profil.
+5289	Etkin doğrulama profili, kopyalanan satır içi biçimlere izin vermiyor.
+5290	{0} ve {1} tane daha
+5291	Etkin doğrulama profili şunlara izin vermiyor: {0}. Taslakları düzenleyin veya profili açıkça değiştirin; taslaklar korundu.
+5292	Bu taslakları uygulamak şu sorunlara yol açar: {0}. Taslakları düzeltin; taslaklar korundu ve kitap değişmedi.
+5293	Doğrulama profilinde eksik: {0}.
+5294	Kopyalanan satır içi biçimlendirme desteklenmeyen bir biçim içeriyor.
+5295	Her değiştirme satırında sekmeyle ayrılmış tam üç sütun olmalı.
+5296	{0} sözcüğü için {1} dilinde çakışan yeni metinler var.
+5297	Mürekkep eklemek için bir paragrafın üzerine çizin.
+5298	Geçerli bir dil, tek bir kaynak sözcük ve kullanılabilir bir yeni metin girin.
+5299	Bağlayıcı sözcükler boş olmamalı ve boşluk içermemeli.
+5300	Harf içeren, boş olmayan bir terim girin.
+5301	Tipografi düzeltme ayarları geçersiz.
+5302	eski => yeni biçiminde boş olmayan birebir bir desen ve geçerli bir yeni metin girin.
+5303	Bulgu bu yeni metni önermiyor.
+5304	Önce ek açıklama yapılacak metni seçin.
+5305	Önizlemeden önce açıkça en az bir düzeltme seçin.
+5306	Tırnak, sözcük bağlama veya OCR düzeltmeleri için geçerli bir dil etiketi seçin.
+5307	Sistemin kimlik bilgisi deposu isteği reddetti veya yerine getiremedi.
+5308	Sistemin kimlik bilgisi deposu zamanında yanıt vermedi.
+5309	Kimlik bilgisi adı 1 ile 64 arasında ASCII harfi, rakam, tire, alt çizgi veya noktadan oluşur.
+5310	Bu sistem güvenli kimlik bilgisi deposu sunmuyor, bu yüzden gizli bilgi saklanmadı.
+5311	Başvuru kitaplığı, BookProof’un okumadığı bir biçimde yanıt verdi.
+5312	Masaüstü başvuru kitaplığı yalnızca bu bilgisayardan okunur.
+5313	Başvuru kitaplığı uygulaması bu bilgisayarda yanıt vermiyor.
+5314	Kitaplığım
+5315	Bu sağlayıcı o başvuru kitaplığını sunmuyor.
+5316	Zotero API anahtarının hiçbir kitaplığı okuma izni yok.
+5317	Zotero API anahtarı yalnızca harf ve rakamlardan oluşur.
+5318	Zotero API anahtarını reddetti. Geçerli bir anahtarla bağlanana kadar yeniden gönderilmez.
+5319	Zotero, BookProof’tan yeniden sormadan önce beklemesini istedi. Birkaç dakika sonra yeniden deneyin.
+5320	Zotero web API’sine ulaşılamıyor. İnternet bağlantısını denetleyin.
+5321	Bağlan
+5322	Bağlantıyı kes
+5323	Yeniden denetle
+5324	Bu bilgisayarda Zotero aranıyor…
+5325	Zotero çalışıyor ve kitaplığı okunabiliyor.
+5326	Zotero bu bilgisayarda çalışmıyor.
+5327	Zotero 7 veya sonrasını başlatın, sonra yeniden denetleyin.
+5328	Zotero çalışıyor ama diğer uygulamaların kitaplığını okumasına izin vermiyor.
+5329	Zotero’da Ayarlar’ı açın, Gelişmiş’i seçin ve “Bu bilgisayardaki diğer uygulamaların Zotero ile iletişim kurmasına izin ver” seçeneğini açın, sonra yeniden denetleyin.
+5330	Zotero’nun bu sürümü, BookProof’un okumadığı bir biçimde yanıt veriyor.
+5331	Zotero’yu veya BookProof’u güncelleyin, sonra yeniden denetleyin.
+5332	Zotero’nun dinlediği yerde başka bir şey yanıt verdi.
+5333	23119 numaralı bağlantı noktasını kullanan programı kapatın veya Zotero’yu yeniden başlatın, sonra yeniden denetleyin.
+5334	BookProof bu bilgisayardaki Zotero’dan yalnızca okur ve kitaplığınızı hiçbir zaman değiştirmez. Bağlantıyı kesmek, projede bulunan tüm kayıtları ve atıfları korur.
+5335	Zotero bağlı.
+5336	Zotero bağlantısı kesildi; kayıtlı atıflar değişmedi.
+5337	Zotero Desktop yalnızca masaüstü uygulamasında bağlanabilir.
+5338	Kitaplık
+5339	Koleksiyon
+5340	Tüm öğeler
+5341	Başlık, oluşturan, yıl veya tanımlayıcı ara
+5342	Daha fazla yükle
+5343	Projeye ekle
+5344	Projeye ekle ({0})
+5345	Gösterilen kayıtlar: {0} / {1}.
+5346	Zotero yanıt vermiyor. Daha önce okunan kayıtlardan gösterilen: {0} / {1}.
+5347	Zotero yanıt vermiyor ve daha önce okunan hiçbir kayıt eşleşmiyor.
+5348	Eşleşen kayıt yok.
+5349	{0} · projede
+5350	Önce Zotero’ya bağlanın.
+5351	Zotero yanıt vermiyor ve kitaplıkları henüz okunmadı. Bağlantıyı denetleyin.
+5352	Projeye {0} kayıt eklendi; zaten projede olan: {1}, Zotero’da değişen ve Zotero’dan güncelle’ye bırakılan: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero anahtarı reddetti. Daha önce okunan kayıtlardan gösterilen: {0} / {1}.
+5357	Zotero, BookProof’tan beklemesini istedi. Daha önce okunan kayıtlardan gösterilen: {0} / {1}.
+5358	Zotero şu anda okunamıyor ve daha önce okunan hiçbir kayıt eşleşmiyor.
+5359	zotero.org/settings/keys adresinde, kitaplığınızı ve atıf yaptığınız grupları okuyabilen bir anahtar oluşturup buraya yapıştırın. Yazma izni gerekmez.
+5360	Zotero API anahtarı
+5361	Zotero API anahtarı yalnızca harf ve rakamlardan oluşur.
+5362	Bu anahtarın neleri okuyabildiği Zotero’ya soruluyor…
+5363	Zotero web API’si {0} olarak bağlı.
+5364	Zotero bu anahtarı reddetti: anahtar yanlış, iptal edilmiş veya hiçbir kitaplığı okuma izni yok. Yeniden gönderilmez; geçerli bir anahtarla bağlanın.
+5365	Zotero, BookProof’tan yeniden sormadan önce beklemesini istedi. Daha önce okunan kayıtlar kullanılabilir; birkaç dakika sonra yenileyin.
+5366	Zotero web API’sine ulaşılamıyor. Daha önce okunan kayıtlar kullanılabilir; bağlantı geri gelince yenileyin.
+5367	Zotero web API’si, BookProof’un okumadığı bir biçimde yanıt verdi.
+5368	Zotero web API’si bağlı değil.
+5369	Anahtarı bu cihazda hatırla
+5370	Bu cihaz BookProof’a güvenli kimlik bilgisi deposu sunmuyor, bu yüzden anahtar hatırlanmayacak: yalnızca BookProof kapanana kadar tutulur ve diske hiçbir zaman yazılmaz.
+5371	Hatırlanan anahtar, bağlantıyı kesene kadar bu sistemin güvenli kimlik bilgisi deposunda (Credential Manager, Keychain veya Secret Service) saklanır ve Zotero’ya yalnızca siz yenilediğinizde gönderilir. Aksi hâlde anahtar yalnızca BookProof kapanana kadar tutulur.
+5372	Bu oturumda secret-tool üzerinden hiçbir Secret Service (GNOME Keyring veya KWallet gibi) yanıt vermiyor, bu yüzden anahtar hatırlanmayacak: yalnızca BookProof kapanana kadar tutulur ve diske hiçbir zaman yazılmaz.
+5373	BookProof Zotero kitaplıklarınızı yalnızca okur. Kitap metnini hiçbir zaman göndermez ve kitaplığınızı hiçbir zaman değiştirmez. Bağlantıyı kesmek anahtarı kaldırır, projede bulunan tüm kayıtları ve atıfları korur.
+5374	Bu cihazda bir Zotero web API anahtarı hatırlanıyor. Onunla bağlanmak için yenileyin.
+5375	Anahtar, bağlantıyı kesene kadar bu cihazda hatırlanır.
+5376	Sistemin kimlik bilgisi deposu anahtarı saklamayı reddetti; anahtar hatırlanmayacak ve yalnızca BookProof kapanana kadar geçerli olacak.
+5377	Sistemin kimlik bilgisi deposu hatırlanan anahtarı vermeyi reddetti, bu yüzden Zotero’ya hiçbir şey gönderilmedi. Erişime izin verip yeniden yenileyin veya bir anahtarla bağlanın.
+5378	Zotero web API bağlantısı kesildi, ancak sistemin kimlik bilgisi deposu anahtarı kaldırmayı reddetti. BookProof onu bir daha kullanmayacak; oradaki “{0}” girdisini kaldırın.
+5379	Zotero web API bağlantısı kesildi ve anahtarı kaldırıldı; kayıtlı atıflar değişmedi.
+5380	Saklanan Zotero web API anahtarı yok. Bir anahtarla bağlanın.
+5381	Önce Zotero web API’sine bağlanın.
+5382	Zotero web API’si yalnızca masaüstü uygulamasında bağlanabilir.
+5383	Projede Zotero’dan okunmuş kayıt yok.
+5384	Zotero’da değişen: {0}; değişmeyen: {1}; artık kitaplığında olmayan: {2}; okunmayan: {3}. Güncelle, yalnızca değişen kayıtları tek bir Geri al adımı olarak değiştirir ve diğerlerini kaydedildiği gibi korur.
+5385	Proje kayıtları
+5386	Güncelle
+5387	Güncelle ({0})
+5388	Zotero’da değişti: {0}
+5389	değişmedi
+5390	artık Zotero kitaplığında değil; kaydedilen kayıt kalır
+5391	kitaplığı okunamadığı için okunmadı; kaydedilen kayıt kalır
+5392	Zotero’dan güncellenen kayıtlar: {0}; artık orada olmayan: {1}, okunmayan: {2}, ikisi de kaydedildiği gibi korundu. Yenile, atıfları yeniden oluşturur.
+5393	tür
+5394	başlık
+5395	tarih
+5396	baskı
+5397	dil
+5398	içeren yayın
+5399	oluşturanlar
+5400	sürüm

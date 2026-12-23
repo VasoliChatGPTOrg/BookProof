@@ -1,0 +1,300 @@
+2701	Boş bırakılırsa kitabın meta verileri devralınır.
+2702	Derecelendirmeyi geçersiz kıl
+2703	Boş bırakılırsa kitabın Calibre derecelendirmesi devralınır. 0 ile 5 arasında yıldız, örneğin 4.5.
+2704	Diziyi geçersiz kıl
+2705	Boş bırakılırsa kitabın meta verileri devralınır.
+2706	Dizi sırasını geçersiz kıl
+2707	Boş bırakılırsa kitabın meta verileri devralınır.
+2708	Etiketleri geçersiz kıl
+2709	Boş bırakılırsa kitabın meta verileri devralınır.
+2710	Başlığı geçersiz kıl
+2711	Boş bırakılırsa kitabın meta verileri devralınır.
+2712	Başlık sıralama adını geçersiz kıl
+2713	Boş bırakılırsa kitabın meta verileri devralınır.
+2714	En az satır yüksekliği
+2715	Eş aralıklı yazı tipi ailesi
+2716	Eş aralıklı yazı boyutu
+2717	Paragraf aralığını kaldır
+2718	Yazdırılan ilk numara
+2719	Tek/çift kaydırması
+2720	Pozitif değerler tek sayfaları sağa, çift sayfaları sola kaydırır.
+2721	kapalı
+2722	açık
+2723	Yönlendirme
+2724	Sayfa sonunda en az satır
+2725	Kaldırılacak ek CSS özellikleri
+2726	Çıktı aygıtı profili
+2727	Gelişmiş sayfa numarası haritası
+2728	Her satıra veya noktalı virgüller arasına bir ifade yazılır; # açıklama başlatır. Fiziksel sayfaya göre numaralandırma: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Çeşitler: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Yansıtma: align = outside, inside veya center. Şablonlarda {{physical}} ve {{historical}} de kullanılabilir. Haritadaki hiçbir şey çalıştırılmaz.
+2729	Kesim boyutu
+2730	Çıktıyı sıkıştır
+2731	Çıktı uyumluluğu
+2732	Resim hedef DPI değeri (0 = orijinal)
+2733	Yeniden örneklenen resimlerin JPEG kalitesi
+2734	Köprüleri koru
+2735	PDF ana hattı / yer işaretleri
+2736	Okunabilir ara işaretleme
+2737	Etiketli PDF
+2738	Kaynak kapak resmini tercih et
+2739	Açıkken yedek resim yalnızca kendi kapak sayfası olmayan kitaplarda yazdırılır; kapalıyken kitabın kapak sayfasının yerini alır.
+2740	Kaynak yazı tipi boyutlarını koru
+2741	Yazdırılan dizin oluştur
+2742	Çıktı aygıtının ölçülerini kullan
+2743	Kâğıda yazdırmak için değil, bir aygıt için hazırlanan PDF içindir.
+2744	Noktalama
+2745	Sayfa aralığı
+2746	Özel sayfa aralığı
+2747	Seçilecek sayfalar, önizlemedeki gibi 1’den başlayarak sayılır. 5-9, 12 ifadesi 5 ile 9 arasındaki sayfaları ve sayfa 12’yi; 20- ifadesi sayfa 20’yi ve sonrasını; -4 ifadesi ilk dört sayfayı yazar.
+2748	PDF’yi dışa aktar komutunun yazacağı sayfalar: tüm sayfalar, önizlemede gösterilen sayfa veya özel sayfa aralığında belirtilenler. Düzen ve sayfa numaraları çıktının tamamındaki gibi kalır. Yapraklarda çıktı, bu sayfalardan birini taşıyan her yaprağı iki yüzüyle içerir.
+2749	İlk resmi kaldır
+2750	Sıralı başlık düzeylerini onar
+2751	Tırnaksız yazı tipi ailesi
+2752	Sahne aralarını normalleştir
+2753	Sahne arasının yeni metni
+2754	Tırnaklı yazı tipi ailesi
+2755	Yaprak yönü
+2756	Fiziksel yaprak
+2757	Yapraktaki sayfa boyutu
+2758	Yaprağa sığdır, sayfaları yazıcının yazdırabildiği alanı dolduracak biçimde eşit oranda büyütür veya küçültür. Ölçek, yaprak görünümünde ve ön denetimde belirtilir. Gerçek boyutta hiçbir şey ölçeklenmez.
+2759	Forma başına sayfa
+2760	Özel formada kullanılır: her katlanmış yaprak dört sayfa taşıdığından dördün katı olmalıdır.
+2761	Temel boyut
+2762	Yazı tipi boyutu ölçeği
+2763	Mantıksal yazı tipi adımlarının karşılık geldiği boyutlar.
+2764	Numarasız açılış sayfaları
+2765	Kaynağın satır içi stillerini koru
+2766	@page kuralı
+2767	p kuralı
+2768	html veya body kuralı
+2769	Paragraftan sonra
+2770	Paragraftan önce
+2771	İlk okuma konumu (XPath)
+2772	Önceki değer: {0}
+2773	Kendisi gibi açık olan {0} ayarıyla bağdaşmıyor: yazdırmada ikisi de uygulanmaz
+2774	Profilde açıkça boş veya sıfır; {0} değerinin yerini alır
+2775	Kitabın CSS’sinden ({1}): {0}
+2776	Çıktı aygıtından: {0}
+2777	Kitabın sayfa yönünden: {0}
+2778	Devralındı (varsayılan {0})
+2779	Yalnızca değerlerin arayüzde nasıl gösterildiğini değiştirir; yazdırmada kullanılmaz
+2780	Profilde ayarlandı; kitabın CSS’sindeki {0} değerinin yerini alır
+2781	Profilde ayarlandı; kitabın sayfa yönünden gelen {0} değerinin yerini alır
+2782	Profildeki {0} değeri kabul edilmiyor ve etkisi yok. {1}
+2783	Profilde ayarlandı
+2784	Yalnızca {0} ayarı açıkken etkili olur
+2785	Yalnızca {0} ayarı “{1}” olduğunda etkili olur
+2786	Kitabın CSS’sinden: {0}, çünkü “{1}” açık. Profildeki {2} değeri uygulanmaz.
+2787	Çıktı aygıtından: {0}, çünkü “{1}” açık. Profildeki {2} değeri uygulanmaz.
+2788	{0}: {1}. Yazdırma profilinde saklandı; revizyon yazdırılırken kullanılır.
+2789	Gömülü yazı tiplerini alt kümele
+2790	Algılanan bölümleri ekle
+2791	Yinelenen etiketlere izin ver, farklı hedefler
+2792	Başlıkları dışla (düzenli ifade)
+2793	Düzey 1 XPath
+2794	Düzey 2 XPath
+2795	Düzey 3 XPath
+2796	En fazla yedek içindekiler bağlantısı
+2797	İçindekiler kaynağı
+2798	Yazdırılabilir içindekiler
+2799	Yedek bağlantı eşiği
+2800	İçindekiler başlığı
+2801	Harf çevirisi
+2802	Görüntüleme birimi
+2803	Bölünmüş satırları birleştir
+2804	Satır birleştirme katsayısı
+2805	Günlük düzeyi
+2806	Sayfa başında en az satır
+2807	Kitabın CSS’si bu yazdırma ayarlarından hiçbirini belirtmiyor.
+2808	Kitabın CSS’sinde belirtilenler: {0}. Profilde ayarlanmayan ayarlar bunları devralır.
+2809	{1} karakterden uzun stil sayfaları dikkate alınmaz: {0}.
+2810	İçindekiler ve dizin
+2811	Kapak ve meta veriler
+2812	CSS ve stiller
+2813	Tanılama
+2814	Yazı tipleri
+2815	Sezgisel işleme
+2816	Yazdırma ayarları kategorisi
+2817	Sayfa yapısı
+2818	Paragraflar
+2819	PDF ayarları
+2820	Üst ve alt bilgiler
+2821	Yaprak ve cilt
+2822	Yapı algılama
+2823	Metni normalleştirme
+2824	Dönüştürme kuralları
+2825	{0} ayarını değiştir
+2826	{0} ({1}): {2} değeri kabul edilmiyor, bu nedenle alan devralıyor
+2827	{0}: ayar desteklenmiyor, değiştirilmeden korunuyor
+2828	Bu alanların burada etkisi yoktur ve dışa aktarırken değiştirilmeden geri yazılırlar. Alanını göstermek için reddedilen bir değeri seçin; Enter o alana gider.
+2829	Profil bulguları ({0})
+2830	Yazdırma ayarları grubu
+2831	Başka bir yazdırma şeridi açılınca bu kategoriyi koru
+2832	Yalnızca değiştirilen ayarlar
+2833	Açık kitap yok; bu nedenle ayarlar yalnızca aygıttan ve varsayılanlardan devralınıyor.
+2834	Eşleşen yazdırma ayarı yok.
+2835	Kitabın sayfaları sağdan sola ilerliyor; bu nedenle profil kenarı belirlemedikçe kitap sağ kenarından ciltlenir.
+2836	Yazdırma ayarı değişikliğini yinele
+2837	Yazdırma ayarı değişikliğini yinele: {0}
+2838	Kategoriyi sıfırla
+2839	{0} ayarını sıfırla
+2840	Grubu sıfırla
+2841	Profilde {0} dönüştürme kuralı saklanıyor. Bunlar Metin, CSS ve HTML kuralı komutlarıyla düzenlenir (sorun kayıtları #454–#456).
+2842	Yazdırma ayarı bul
+2843	“{0}” yazdırma profilinde saklandı. Alanında henüz uygulanmadığı belirtilenler dışında, revizyonun çıktısı bu ayarlarla düzenlenir.
+2844	Yazdırma ayarı değişikliğini geri al
+2845	Yazdırma ayarı değişikliğini geri al: {0}
+2846	{0}: desteklenmiyor, değiştirilmeden korunuyor
+2847	Sayfa bulunmayan konumlar: {0}.
+2848	Sayfalar, yaprağa sığmaları için boyutlarının %{0} oranında yazdırılır.
+2849	Son formadaki sayfalar: {0} / {1}.
+2850	Kitap bölümleri
+2851	Sayfa düzeni
+2852	Hazırlık
+2853	Yazdırma çıktısı
+2854	Tipografi
+2855	Metni normalleştirme, sezgisel işleme ve yapı algılama yeniden devralıyor.
+2856	Proje, saklanan “{0}” yazdırma profilini kullanıyor.
+2857	Yazdırma profili saklanamadı.
+2858	“{0}” yazdırma profili, öncekinin bir kopyasıdır.
+2859	“{0}” yazdırma profili ön ayarlarınızla birlikte saklandı.
+2860	Yazdırma profili
+2861	Yeni yazdırma profili “{0}”: tüm ayarlar devralınıyor.
+2862	{0} değiştirilmedi: {1}
+2863	{0}, yazdırma ayarları denetçisinde.
+2864	“{0}” profilini kullan
+2865	Önce: Orijinal
+2866	Önce: “{0}” öncesindeki profil
+2867	Karşılaştırılacak çıktı oluşturulamadı: {0}
+2868	{0} için, çıktının karşılaştırılacağı Orijinal veya bu projede değiştirilmiş bir yazdırma ayarı gerekir.
+2869	Çıktının karşılaştırılacağı bir şey yok: projede ne Orijinal ne de daha önceki bir profil var.
+2870	Yazdırma tanılamaları {0} dosyasına kaydedildi.
+2871	Yazdırma tanılamaları kaydedilmedi: {0}
+2872	Çıktı düzenleniyor…
+2873	Kitap, taslaklar, yazdırma profili veya yazdırma görünümü değişti. Yeniden deneyin.
+2874	Baskı ön denetimi {0} uyarı listeliyor.
+2875	{0} sayfalık PDF {1} dosyasına aktarıldı.
+2876	{0} yaprak yüzünden oluşan PDF {1} dosyasına aktarıldı.
+2877	Yazdırma önizlemesi oluşturulamadı: {0}
+2878	Yazdırmak için masaüstü uygulaması gerekir; bu derlemede yazdırma motoru yok.
+2879	Yazdırma raporu {0} dosyasına kaydedildi.
+2880	Yazdırma raporu kaydedilmedi: {0}
+2881	{0} yazdırma profiline gömüldü.
+2882	Kapak gömülemedi. {0}
+2883	Dosyadan kapak göm…
+2884	“{0}” yazdırma profili {1} dosyasına aktarıldı.
+2885	Profil dosyasını içe aktar…
+2886	“{0}” yazdırma profili {1} dosyasından içe aktarıldı.
+2887	{0} içe aktarılamadı: {1}
+2888	Yazdırmada, profilde belirtilen PDF ve tanılama ayarları uygulanır: {0}.
+2889	Yazıcı
+2890	Kâğıdın yüzleri
+2891	Kâğıt
+2892	Ölçekleme
+2893	Kâğıda sığdır
+2894	Yazdır
+2895	Burada kullanılabilir yazıcı yok. PDF’yi dışa aktar, aynı çıktıyı herhangi bir programla yazdırılabilecek bir dosyaya kaydeder.
+2896	Yazıcının sundukları soruluyor…
+2897	Tek yüz
+2898	İki yüz, uzun kenardan çevrilir
+2899	İki yüz, kısa kenardan çevrilir
+2900	Sayfalar gibi, {0}
+2901	Yazıcıdaki kâğıt
+2902	Sayfalar ({0}) kâğıttan büyük ve gerçek boyutta kenarları kesilir.
+2903	Sayfalar ({0}) kâğıttan küçük ve kâğıdın ortasına yazdırılır.
+2904	Bu yazıcı kenarlarda {0} {2} boşluk bırakıyor; bu, profilin öngördüğü {1} {2} değerinden fazla.
+2905	Bu yazıcı kâğıdı kendisi çevirmediği için tek yüze yazdırır.
+2906	Önceki çıktı hâlâ yazıcıya gönderiliyor.
+2907	Yazdırılmadı: {0}
+2908	Çıktı {0} yazıcısına gönderildi.
+2909	Çıktı, bu aygıtın yazdırma iletişim kutusuna aktarıldı.
+2910	Çıktı düzenleniyor…
+2911	Çıktı gönderiliyor…
+2912	Çıktının düzenlenmesi durduruldu. Kitapta veya profilde yapılan bir sonraki değişiklikle yeniden başlar.
+2913	Hiçbir yazı tipinde “{0}” (U+{1}) için glif yok; sayfada yerine boş bir kutu gösterilir.
+2914	Profil, metnin dilini gerektiren PDF/UA-1 belirtiyor; ancak ne kitapta ne de profilde dil var. Dosya etiketli, ama PDF/UA-1 uyumluluğu bildirmiyor.
+2915	{0} Yazdırmada kitabın bu yazı tipi dosyası kullanılmaz, metni yedek yazı tipiyle dizilir.
+2916	Kitabın “{0}” yazı tipi dosyası kullanılamıyor: bozuk, şifreli veya BookProof’un desteklemediği türde. Metni yedek yazı tipiyle dizilir.
+2917	Kitabın “{0}” yazı tipi dosyasında BookProof’un okuyabildiği gömme hakkı bilgisi yok. Yazdırmada, lisansının gömmeye izin verdiği doğrulanmadan kullanılır.
+2918	“{0}” içindekiler girdisi, yazdırılan kitapta hiçbir yere gitmiyor; sayfası yok.
+2919	“{0}” içindekiler filtresi kullanılabilir bir düzenli ifade değil; hiçbir girdi dışarıda bırakılmadı.
+2920	Yazdırılan içindekilerin sayfa etiketleri kesinleşmedi: bazı girdilerde yazan sayfalar, gittikleri sayfalardan farklı olabilir.
+2921	{0} zaten Unicode metin; {1} girdi kodlaması uygulanmaz.
+2922	{0}, {1} olarak okunamıyor; kendi bildirdiği kodlamayla yazdırılır.
+2923	Profil, yazı tipi gömmeyi veya alt kümelemeyi kapatıyor. PDF yine de kullandığı yazı tiplerinin alt kümelerini gömer.
+2924	Yazı tipi boyutu ölçeğinde, küçükten büyüğe punto olarak {0} boyut bulunmalıdır. Varsayılan ölçek kullanılıyor.
+2925	{1} içindeki “{0}” dipnotu, sayfanın dipnot alanından uzun; yazdırmada bölünemediği için çıktıda yer almıyor. Dipnotları bölümün sonuna, kitabın sonuna veya kaynak yerine koyun.
+2926	{1} içindeki “{0}” dipnotu PDF sayfası {2} üzerinde yazdırıldı. İlk başvurusu PDF sayfası {3} üzerinde.
+2927	Heceleme açık, ancak metnin bir bölümünün dili bildirilmemiş. Bu sözcükler yalnızca metinde yumuşak tire bulunan yerlerden bölünür.
+2928	Otomatik heceleme, {0} dili için örneklenen sözcüklerde bölme noktası bulamadı.
+2929	Dizinde “{0}” terimi {1} girdide geçiyor; yazdırılan dizin sayfalarını tek girdide birleştirir.
+2930	Yazdırılan dizin açık, ancak kitapta işaretlenmiş dizin terimi yok; dizin yazdırılmaz.
+2931	“{0}” dizin girdisi, yazdırılan kitapta bulunmayan bir yeri gösteriyor; orada sayfası yok.
+2932	“{0}” dizin girdisi, daha önceki bir yer belirtecinin gösterdiği {1} yerini yeniden gösteriyor; yazdırılan dizinde o sayfa bir kez yer alır.
+2933	“{0}” dizin girdisi, kitapta dizin terimi işaretlenmemiş olan {1} yerini gösteriyor; yazdırılan dizinde o sayfa yer almaz.
+2934	Yazdırılan dizinin sayfa etiketleri kesinleşmedi: bazı girdilerde yazan sayfalar, terimlerinin sayfalarından farklı olabilir.
+2935	Kitapta dizin kısmı yok; yazdırılan dizin, son belgeden sonra kendi belgesinde, profildeki dizin başlığıyla yer alır.
+2936	{0} Yazdırmada metin bu yüklü yazı tipiyle diziliyor ve motor, kullandığı bir yazı tipini PDF’nin dışında bırakamıyor. PDF’yi dağıtmadan önce başka bir yazı tipi seçin.
+2937	PDF’de XMP meta verileri yalnızca yayın tarihi varsa belirtilir; bu nedenle şu çıktı alanları PDF’ye yazılmaz: {0}.
+2938	PDF/A yalnızca bildirdiği meta veri şemalarına izin verir; bu nedenle şu çıktı alanları PDF’ye yazılmaz: {0}.
+2939	{1} içindeki “{0}” not başvurusu, yazdırılan kitapta hiçbir nota gitmiyor; bağlantısının hedefi yok.
+2940	{1} içindeki “{0}” not başvurusu, belgesinde {2} öğenin taşıdığı bir kimliğe gidiyor; çıktıda bunların ilkine bağlanır.
+2941	Profilin çıktı dili “sr-Latn” gibi bir dil etiketi değil. Kitabın dili kullanılıyor.
+2942	Profilde hem “paragraf aralığını kaldır” hem de “paragraflar arasına boş satır ekle” açık. Birbirlerini dışladıkları için ikisi de uygulanmaz.
+2943	“{0}” ayarı yazdırmada profilde belirtildiği gibi uygulanmıyor: bu sürüm bunu yapamıyor.
+2944	Yazdırma profilindeki CSS kuralları için satır içi stillerin korunması gerekir.
+2945	Sezgisel işleme {0} belgesini okuyamadı; belge olduğu gibi yazdırılır.
+2946	CSS girintileri ayarlanamadığından yazılmış girintiler çıktıda olduğu gibi kalır: {0}
+2947	{0} sezgisel öneri, yazdırmada gözetimsiz uygulanacak kadar güçlü değil; bunları Sezgisel işleme ile inceleyin.
+2948	Yazdırma profilinde yalnızca metin kuralları düzenli ifadeleri destekler.
+2949	Yazdırma kuralı {0}
+2950	Yazdırma kuralı {0} uygulanmadı. {1}
+2951	Üst veya alt bilgi sığmıyor: belirtilen uzaklıkta kenar boşluğunda yer yok ya da metni metin alanından geniş.
+2952	Üst veya alt bilgideki “{0}” bir belirteç değil; olduğu gibi yazdırılır.
+2953	{1} içindeki {0} kısa yazım bildirimi, değeri kesin olarak bölünemediği için olduğu gibi bırakıldı.
+2954	{1} içindeki {0} satır yüksekliği, en az satır yüksekliğiyle karşılaştırılamadığı için olduğu gibi bırakıldı.
+2955	{1} içindeki {0} kısa yazım bildirimi rengini koruyor, çünkü renk filtresi genişletmediği kısa yazımlardan renkleri çıkarmaz.
+2956	{0}, satırlar {1}
+2957	{0} belgesi, ilk belgeyle aynı stil sayfalarına bağlı değil; yazdırma düzeninde her stil sayfası kitabın tamamına uygulanır.
+2958	Yazdırma düzeni {0} resmini çizemiyor.
+2959	Yazdırma düzeni {0} dosyasını yükleyemiyor; ona başvuran içerik o olmadan yazdırılır.
+2960	{0}, bildirdiği kodlamayla çözülemiyor; yazdırılmaz.
+2961	{1} içinde, kitabın öngördüğü gibi yazdırılamayan içerik var: <{0}>, {2}×. Yazdırılan sayfaları kitapla karşılaştırın.
+2962	{0} içindeki bir formül sayfasından geniş ve sayfa kenarında kesiliyor.
+2963	“{0}” metni, içinde bulunduğu kutu tarafından kesiliyor.
+2964	Yazdırma düzeni, {0} belgesinin kök veya body öğesindeki {1} özniteliklerini uygulamıyor.
+2965	Okuma sırasında listelenen {0} kitapta yok; yazdırılmaz.
+2966	“{0}” kenar boşluğu ön ayarı bilinmiyor; sayfalarda “{1}” kenar boşlukları kullanılıyor.
+2967	Tek/çift kaydırması, metni kesim çizgisinin {0:0.#} pt ötesine taşıyor; o kenar boşluğu sıfır olarak yazdırılır.
+2968	İçindekiler
+2969	Dizin
+2970	Notlar
+2971	“{0}” okuma başlangıcı ifadesi hiçbir öğe seçmiyor; PDF ilk sayfasında açılır.
+2972	Kalibrasyon çapasının kimliği belirsiz.
+2973	Dipnot {0}
+2974	Sayısal olmayan basılı etiket için kalibrasyon gerekir.
+2975	Eşleme, pozitif bir fiziksel PDF sırası vermiyor.
+2976	Yansıtma geçişi için bir belge gerekir.
+2977	Kaynak işaretinin kimliği belirsiz.
+2978	Kaynak işareti eksik.
+2979	Başvurusu olmayan not {0}
+2980	Korunan bir proje eki, mevcut bir girdiyle çakışıyor: {0}
+2981	Ek açıklamalar bu arada değişti; yeniden deneyin.
+2982	Bir kitabı değiştirmeden önce taslakları uygulayın veya atın.
+2983	Uygulanmış değişiklikleri geri almadan veya yinelemeden önce {0} belgesinin taslaklarını uygulayın veya atın.
+2984	Arabellek başka bir oturuma ait.
+2985	Farklı bir dosya adıyla uyumluluk kopyası kaydedin. Orijinal projenin üzerine yazılması engellendi.
+2986	Bu içeriği düzenlemeden önce geçersiz kaynak taslaklarını düzeltin.
+2987	{0} belgesinde taslak çakışması var; taslağı yeniden yükleyin veya atın.
+2988	Taslak geçmişi artık kaynakla eşleşmiyor.
+2989	{0} belgesinin geçersiz bir taslağı var. Revizyon değişmeden önce taslağı düzeltin veya atın; geçerli taslaklar değişiklikle birlikte uygulanır.
+2990	Mürekkep bu arada değişti; yeniden deneyin.
+2991	Proje manifesti geçersiz.
+2992	Çalışma alanı ayarları geçersiz; varsayılan görünümler geri yüklendi.
+2993	Eksik kitap: {0}
+2994	O tarafta kaldırılacak kitap yok.
+2995	Bu bir BookProof projesi değil.
+2996	Önce bir kitap açın.
+2997	Önce bir revizyon EPUB’u açın.
+2998	Önce bir revizyon açın.
+2999	Revizyon, taslaklar veya profil değişti. Optimizasyonu yeniden önizleyin.
+3000	Projenin karşılaştırma kapsamı desteklenmiyor. Proje açılmadı ve değiştirilmedi.

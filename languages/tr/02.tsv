@@ -1,0 +1,300 @@
+301	Parça kimliği mevcut hedef kaynakta belirsiz: {0}
+302	Parça kimliği mevcut hedef kaynakta yok: {0}
+303	Bu dosya salt okunur: {0}
+304	Kaynak, BookProof’un okuyamadığı “{0}” kodlamasını bildiriyor. Dosyayı UTF-8 olarak kaydedin veya desteklenen bir kodlama bildirin. Hiçbir şey içe aktarılmadı.
+305	Başında ve sonunda boşluk olmayan açık bir yerel başvuru kullanın.
+306	XHTML kökü
+307	XHTML söz dizimi
+308	XML söz dizimi
+309	{0} Satır {1}, konum {2}.
+310	Satır {1}, konum {2}: “{0}” başlangıç etiketi, “{3}” bitiş etiketiyle eşleşmiyor.
+311	Dosya beklenmedik biçimde sona erdi. Şu öğeler kapatılmamış: {0}.
+312	{0} ayrıştırılırken dosya beklenmedik biçimde sona erdi.
+313	“{0}” beklenmeyen bir belirteç. Beklenen belirteç “{1}” veya “{2}”.
+314	“{0}” beklenmeyen bir belirteç. Beklenen belirteç “{1}”.
+315	“{0}” beklenmeyen bir belirteç. Boşluk bekleniyor.
+316	“{0}” (onaltılık değeri {1}) geçersiz bir öznitelik karakteri.
+317	“{0}” (onaltılık değeri {1}) geçersiz bir karakter.
+318	Ad “{0}” karakteriyle (onaltılık değeri {1}) başlayamaz.
+319	“{0}” karakteri (onaltılık değeri {1}) bir adda bulunamaz.
+320	Karakter verilerinde “]]>” kullanılamaz.
+321	“{0}” yinelenen bir öznitelik adı.
+322	“{0}” bildirilmemiş bir önek.
+323	Bildirilmemiş “{0}” varlığına başvuru.
+324	EntityName ayrıştırılırken bir hata oluştu.
+325	Onaltılık sayısal varlık başvurusunun söz dizimi geçersiz.
+326	Ondalık sayısal varlık başvurusunun söz dizimi geçersiz.
+327	Birden çok kök öğe var.
+328	Kök öğe eksik.
+329	Kök düzeyindeki veriler geçersiz.
+330	Beklenmeyen bitiş etiketi.
+331	Kapatılmamış bir sabit dize var.
+332	XML yorumu “--” içeremez ve son karakteri “-” olamaz.
+333	Beklenmeyen XML bildirimi. XML bildirimi belgedeki ilk düğüm olmalıdır ve önünde hiçbir boşluk karakteri bulunamaz.
+334	Güvenlik nedeniyle bu XML belgesinde DTD yasaktır. DTD işlemeyi etkinleştirmek için XmlReaderSettings üzerindeki DtdProcessing özelliğini Parse olarak ayarlayın ve ayarları XmlReader.Create yöntemine geçirin.
+335	Belirtilen kodlamada geçersiz karakter.
+336	Geçersiz ad alanı bildirimi.
+337	Sürüm numarası “{0}” geçersiz.
+338	“{0}” dosyası başka bir işlem tarafından kullanıldığı için bu işlem dosyaya erişemiyor.
+339	“{0}” dosyası bulunamadı.
+340	“{0}” yolunun bir bölümü bulunamadı.
+341	“{0}” yoluna erişim reddedildi.
+342	“{0}” dosyası zaten var.
+343	“{0}” yolu veya yolun bir bileşeni çok uzun.
+344	Salt okunur dosya sistemi: “{0}”
+345	Diskte “{0}” için yeterli yer yok.
+346	Diskte yeterli yer yok.
+347	Akışın sonundan ötesi okunamıyor.
+348	Yerel dosya üst bilgisi bozuk.
+349	Merkezi dizin sonu kaydı bulunamadı.
+350	Çıkarılan verilerin CRC32 sağlama toplamı, arşivde beklenen değerle eşleşmiyor.
+351	Arşiv girdisi desteklenmeyen bir yöntemle sıkıştırılmış.
+352	Geçersiz desen “{0}”, konum {1}. {2}
+353	Yeterli sayıda ) yok.
+354	Çok fazla ) var.
+355	“{0}” niceleyicisinin önünde bir şey yok.
+356	İç içe niceleyici “{0}”.
+357	Sonlandırılmamış [] kümesi.
+358	[x-y] aralığı ters sırada.
+359	\\{0} sınıfı karakter aralığına konamaz.
+360	Geçersiz {{x,y}}: x > y.
+361	Niceleyici ve yakalama grubu numaraları en çok Int32.MaxValue olabilir.
+362	Desenin sonunda geçersiz \\.
+363	Tanınmayan kaçış dizisi \\{0}.
+364	Eksik veya geçersiz onaltılık basamaklar.
+365	Bilinmeyen özellik “{0}”.
+366	Tanımlanmamış grup numarasına başvuru: {0}.
+367	Tanımlanmamış grup adına başvuru: “{0}”.
+368	Geçersiz grup adı: Grup adları bir sözcük karakteriyle başlamalıdır.
+369	Tanınmayan gruplandırma yapısı.
+370	Düzenli ifade motoru, bir deseni girdi dizesiyle eşleştirmeye çalışırken zaman aşımına uğradı. Bunun çok büyük girdiler ya da iç içe niceleyicilerin, geri başvuruların ve başka etkenlerin yol açtığı aşırı geri izleme gibi birçok nedeni olabilir.
+371	{1} dizinindeki {0} baytları, belirtilen kod sayfasından Unicode’a çevrilemiyor.
+372	Sistemin bildirdiği: {0}
+373	Merkezi dizin bozuk.
+374	Merkezi dizin sonu kaydında beklenen girdi sayısı, merkezi dizindeki girdi sayısıyla uyuşmuyor.
+375	Merkezi dizinin konumu bir Int64 değerine sığmıyor.
+376	Bölünmüş veya çok parçalı arşivler desteklenmiyor.
+377	Şifrelenmiş girdiler için parola gerekiyor.
+378	Karşılaştırma
+379	Düzenleyiciye dön
+380	2 yönlü
+381	3 yönlü
+382	Kaynaklar
+383	Toplu inceleme
+384	Dosya seç…
+385	Kaynak özellikleri
+386	Kaynağı kaldır
+387	Orijinal OCR
+388	Mevcut EPUB
+389	Taranmış PDF
+390	Stil karşılaştırması
+391	HTML yapısı
+392	Fark seçenekleri
+393	İlk değişiklik
+394	Son değişiklik
+395	Tüm değişiklikler
+396	Onaylandı
+397	Geri yüklendi
+398	Atlandı
+399	Değişiklik durumu
+400	Biçimlendirme
+401	Türler
+402	Görünen değişiklikler
+403	İnceleme raporu
+404	Toplu
+405	Satır satır okuma
+406	Görünen başvuru kaynakları
+407	Orijinal başvurusunu göster
+408	Taranmış PDF başvurusunu göster
+409	En az bir başvuru kaynağını görünür tutun.
+410	Orijinal görünümde değil. Bağlı kalır ve karşılaştırma değişmez.
+411	Orijinal yeniden görünümde.
+412	Taranmış PDF görünümde değil. Hizalamasıyla birlikte bağlı kalır.
+413	Taranmış PDF görünümde.
+414	Göstermeden önce bir orijinal bağlayın.
+415	Göstermeden önce taranmış bir PDF bağlayın.
+416	Görünen başvuru kaynaklarını seçmek için Karşılaştır çalışma alanını açın.
+417	İptal
+418	Düzen değeri sonlu bir pozitif sayı olmalıdır: {0}
+419	Kapat
+420	Devralındı
+421	Önizleme
+422	Kaydet
+423	Git
+424	Seçili stilin kullanımları
+425	İçe aktar…
+426	{0} · {1}
+427	Uygula
+428	[bölünmez boşluk]
+429	Uygulanacak değişiklikleri seçin
+430	Kaynak konumu {0}: {1} · {2} → {3}
+431	Mevcut HTML
+432	Ekle
+433	Dil
+434	Belirtilmemiş
+435	Mevcut kısım
+436	Tüm kitap
+437	Dışa aktar…
+438	{0} önerilen değişiklik
+439	Seçim
+440	Ortala
+441	Sola hizala
+442	Sağa hizala
+443	Taslaklara uygula
+444	EPUB dışa aktar
+445	Önce bir revizyon EPUB’u açın.
+446	Yeniden adlandır
+447	Doğrulama
+448	Hizalama
+449	Etkilenen dosyalar
+450	Hata
+451	Uyarı
+452	italik
+453	Seçeneklerle yapıştır
+454	Orijinal
+455	Revizyon
+456	Taslak
+457	Düzenlenebilir
+458	Salt okunur
+459	Dipnotlar
+460	{0} · {1} · {2} · {3}
+461	Metin
+462	{0} · {1} · {2}
+463	Geçersiz taslaklar hariç ({0})
+464	Seçenekler
+465	Değişiklikler
+466	Öğeleri taşı
+467	CSS dönüştürme kuralları
+468	HTML dönüştürme kuralları
+469	Metin dönüştürme kuralları
+470	CSS
+471	Öğe
+472	Biçimlendirme
+473	Paragraf
+474	Stil
+475	Tipografi
+476	Diğer gruplar
+477	Sonraki galeri öğeleri
+478	Önceki galeri öğeleri
+479	Sütun cinsinden girinti boyutu
+480	Sol kenar boşluğu
+481	Satır aralığı
+482	Sağ kenar boşluğu
+483	{0} {1}
+484	Kapalı
+485	Açık
+486	{0} · {1}
+487	EPUB s. {0}
+488	İnceleme
+489	Her HTML dosyasının kendi düzenleyicisi ve taslağı vardır. Seçim, yazma, yapıştırma ve paragraf düzenlemeleri o dosyada kalır. EPUB dosyalarını birleştirmek veya bölmek ayrı bir yapı komutu gerektirir ve burada kullanılamaz.
+490	Diğer sekmeler
+491	Koyu
+492	Açık
+493	İçindekiler
+494	kitap seçilmedi
+495	Genişliğe sığdır
+496	Revizyon taslağına uygulanan düzeltmeler: {0}.
+497	Düzeltmeler açıkken kaynak, seçim veya profil değişti. Daha yeni düzenlemeleriniz korundu.
+498	Belgede karşılık gelen nesneyi seçin.
+499	Mevcut XHTML
+500	Açık
+501	Kapalı
+502	Uygulanmamış düzenlemeler dahil değildir.
+503	Tıklanan sözcüğü sözlükte ara
+504	Aramak için bir sözcüğe tıklayın veya metni düzenlemek için F2 tuşuna basın.
+505	Tıklayınca
+506	Sözlük dili
+507	Otomatik
+508	Sözcüğü sözlükte ara
+509	Sözcüğü, dili için içe aktarılan sözlüklerde arar. Yalnızca bu dosyalar okunur; sözcük, siz Vikisözlük’te aç düğmesine basmadıkça wiktionary.org adresine gönderilmez. Bir sözlükte bulunmayan sözcük yanlış demek değildir. Eklediğiniz sözlüğe Dil alanındaki dil atanır.
+510	Sözcük
+511	Ara
+512	Maddeler
+513	İçe aktarılan sözlükler
+514	Sözlük ekle…
+515	Sözlüğü kaldır
+516	“{1}” için bulunan maddeler: {0}.
+517	Bu dilin içe aktarılan hiçbir sözlüğünde “{0}” yok. Bu, sözcüğün yanlış olduğu anlamına gelmez.
+518	Arama tüm sözlükleri denetleyemedi.
+519	Bu dil için içe aktarılmış sözlük yok ({0}). Sözcük aramak için bir StarDict sözlüğü ekleyin.
+520	dil ayarlanmadı
+521	Aramayı açmadan önce bir sözcük yazın veya imleci bir sözcüğe yerleştirin.
+522	{0} — {1} ({2})\n{3}
+523	tam
+524	farklı büyük/küçük harf
+525	sözcük biçimi
+526	diğer yazı
+527	{0} · {1} · madde başları: {2}
+528	{0} — okunamıyor: {1}
+529	“{0}” sözlüğü eklendi (madde başları: {1}).
+530	{0} sözlük listesinden kaldırıldı; dosyalarına dokunulmadı.
+531	Seçili sözlük değişti. Güncellenen listeyi inceleyip yeniden deneyin.
+532	Sözlük listesi kaydedilemedi.
+533	StarDict sözlüğü içe aktar (.ifo)
+534	Sözlük eklenmedi: {0}
+535	Vikisözlük’te aç
+536	Sözcüğün wiktionary.org sayfasını tarayıcınızda açar. Sözcük yalnızca bu düğmeye bastığınızda gönderilir.
+537	Sözcüğün {0} üzerindeki sayfası tarayıcıda açıldı.
+538	{0} için tarayıcı açılamadı; hiçbir şey gönderilmedi.
+539	Sözcüğü metnin yanında ara
+540	Vurgula
+541	Sözcüğü ara
+542	Sözlük ayarları
+543	Not ekle
+544	{0} · {1}
+545	Yalnızca içe aktarılan sözlükler okunur. Sözcük yalnızca Vikisözlük’ü açtığınızda gönderilir.
+546	Sözlük
+547	XHTML işaretlemesini korumak için bu paragrafı Kod görünümünde düzenleyin.
+548	Seçili paragraf artık yok.
+549	Bir değiştirme XHTML dosya sınırlarını aşamaz. Her dosyada ayrı ayrı değiştirin.
+550	EPUB sayfası {0}
+551	 · #{0}
+552	Önce düzenlenebilir bir revizyon EPUB’u açın.
+553	Çakışan veya geçersiz değiştirme aralıkları: {0}
+554	Çakışan görüntülenen metin aralıkları: {0}
+555	Yeni metinde düzenli ifade yakalama/bağlam yer değiştirmeleri desteklenmez. $1, ${{name}}, $&, $$ veya benzeri yer değiştirme söz dizimi içermeyen birebir bir metin kullanın.
+556	Görüntülenen metinde arama
+557	Değiştirme bir Unicode karakterini bölemez. Düzenli ifadeyi tam karakterlerle eşleşecek biçimde ayarlayın.
+558	Değiştirme yalnızca düzenlenebilir revizyon içeriğinde kullanılabilir.
+559	Önce revizyondan bir arama sonucu seçin.
+560	Görüntülenen metin aralığı güvenle eşlenemiyor. Bul’u yeniden çalıştırın.
+561	Revizyon değişti. Değiştirmeyi yeniden önizleyin.
+562	Kaynak değişti. Hiçbir şey değiştirilmedi; yeniden önizleyin: {0}
+563	Kaynak aramadan sonra değişti. Bul’u yeniden çalıştırın: {0}
+564	Görüntülenen metindeki bu eşleşme, üretilmiş bir ayırıcı veya desteklenmeyen ya da kısmi bir metin sınırı içeriyor. Tek dosya içinde tam metin seçip yeniden deneyin.
+565	Etkin kaynak.
+566	{0} · {1} · {2} · {3}
+567	Dikey noktalı çizgiler karşılığı olmayan içeriği gösterir. Yatay noktalı çizgiler, eşleşen metni hizalamak için eklenen boşluğu gösterir.
+568	Kitap resmi
+569	{0} için resim başvurusunu Kod görünümünde görün.
+570	Bu sayfada mürekkebin üzerine gelebileceği metin veya resim yok.
+571	Sayfadaki mürekkep
+572	{0} görüntülenemiyor.
+573	İçeriğini görmek için <{0}> öğesini Kod görünümünde açın.
+574	Paragrafın metni
+575	{0} doğrudan biçimlendirme aralığı
+576	CSS pikseli cinsinden belge görünümü cetveli
+577	Uygulanmamış taslak.
+578	Yazmak istediğiniz yere tıklayın veya seçili metni düzenlemek için F2 tuşuna basın.
+579	Bu resmi seçin, ardından kaynağını ve erişilebilir açıklamasını değiştirmek için Resim ekle veya düzenle komutunu kullanın.
+580	{0} · kalınlık {1} · genişlik {2} · {3} · {4:N0} glif
+581	AaBbCc 0123 ÇçĞğİıÖöŞşÜü
+582	eğik
+583	dik
+584	{0} × {1} piksel
+585	Geçersiz uygulanmamış taslak.
+586	Bu tür dosya için önizleme yok.
+587	Kod’da aç
+588	Metni seçip kopyalayın. Bu kaynak değiştirilemez.
+589	{0} ve {1} kaynak sütunlarını yeniden boyutlandır
+590	Kod ve Tasarım bölmelerini yeniden boyutlandır
+591	Belgenin iki görünümünü yeniden boyutlandır
+592	Yeniden boyutlandırmak için sürükleyin veya Sol/Sağ ok tuşlarını kullanın. Home tuşu veya çift tıklama bölmeleri dengeler.
+593	Yeniden boyutlandırmak için sürükleyin veya Yukarı/Aşağı ok tuşlarını kullanın. Home tuşu veya çift tıklama bölmeleri dengeler.
+594	Yeniden boyutlandırmak için sürükleyin veya Sol/Sağ ok tuşlarını kullanın. Home tuşu veya çift tıklama tüm kaynak sütunlarını dengeler.
+595	{0} · {1}
+596	Önizleme yok: bu baytlar okunabilir bir yazı tipi değil.
+597	Önizleme yok: bu baytlar okunabilir bir resim değil.
+598	Düzenlemeler revizyon taslağını değiştirir. Uygula, Kaydet ve Dışa aktar hiçbir zaman orijinal kaynağın üzerine yazmaz.
+599	Geçersiz taslak
+600	Geçersiz kaynak

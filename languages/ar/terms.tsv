@@ -1,0 +1,285 @@
+Original	الأصل
+Revision	النسخة المنقحة
+Draft	مسودة
+Comparison	مقارنة
+Changes	التغييرات
+Correction	تصحيح
+Reviewed	تمت مراجعته
+Synchronization	المزامنة
+Code	الشيفرة
+Design	التصميم
+Split	مقسّم
+Workspace	مساحة العمل
+Panels	اللوحات
+Inspector	المفتش
+Recovery versions	نسخ الاسترداد
+Annotations	التعليقات التوضيحية
+Highlight	تمييز
+Bookmarks	الإشارات المرجعية
+Ink	الحبر
+OCR	OCR
+Scan	الصورة الممسوحة
+Source coordinates	إحداثيات المصدر
+Rules	القواعد
+Dry run	تشغيل تجريبي
+Accept	قبول
+Reject	رفض
+Soft hyphen	واصلة اختيارية
+Contents	المحتويات
+Index	الفهرس
+Manifest	البيان
+Reading order (spine)	ترتيب القراءة (spine)
+Page list	قائمة الصفحات
+Page marker	علامة الصفحة
+Page break	فاصل صفحات
+Metadata	البيانات الوصفية
+Resources	الموارد
+Anchor	مرساة
+Footnote	حاشية سفلية
+Endnote	حاشية ختامية
+Caption	تسمية توضيحية
+Heading	عنوان
+Styles	الأنماط
+Theme	النسق
+Proofing	التدقيق اللغوي
+Spelling	الإملاء
+Grammar	النحو
+Dictionary	القاموس
+Suggestion	اقتراح
+Validation	التحقق من الصحة
+Findings	نتائج الفحص
+Problems	المشكلات
+Citations	الاستشهادات
+Bibliography	قائمة المراجع
+References	المراجع
+Locator	محدد الموضع
+Citation style	نمط الاستشهاد
+edition	الطبعة
+Print profile	ملف تعريف الطباعة
+Preflight	الفحص قبل الطباعة
+Imposition	توزيع الصفحات
+Signature 16	ملزمة 16
+Bleed	زيادة القص
+Crop marks	علامات القص
+Gutter	هامش التجليد
+Creep per sheet	الزحف لكل ورقة
+Running header	الرأس المتكرر
+Duplex	الطباعة على الوجهين
+Booklet	كتيّب
+Hyphenation	تقسيم الكلمات
+Minimum widow lines	أدنى عدد للأسطر المنفردة أعلى الصفحة
+Minimum orphan lines	أدنى عدد للأسطر المنفردة أسفل الصفحة
+PDF outline / bookmarks	مخطط PDF / الإشارات المرجعية
+Transliteration	النقل الحرفي
+Accessibility	إمكانية الوصول
+Image without alternative text	صورة بلا نص بديل
+Text with too little contrast	نص بتباين منخفض جدًا
+Language	اللغة
+Open	فتح
+Save	حفظ
+Save as	حفظ باسم
+Close	إغلاق
+Cancel	إلغاء
+Apply	تطبيق
+OK	موافق
+Yes	نعم
+No	لا
+Insert	إدراج
+Delete	حذف
+Remove	إزالة
+Replace	استبدال
+Edit	تحرير
+Add	إضافة
+Undo	تراجع
+Redo	إعادة
+Copy	نسخ
+Cut	قص
+Paste	لصق
+Find	بحث
+Search	بحث
+Filter	تصفية
+Select	تحديد
+Choose	اختيار
+Show	إظهار
+Hide	إخفاء
+Move up	نقل لأعلى
+Move down	نقل لأسفل
+Rename	إعادة تسمية
+Discard	تجاهل
+Restore	استعادة
+Reset	إعادة تعيين
+Refresh	تحديث
+Update	تحديث
+Import	استيراد
+Export	تصدير
+Preview	معاينة
+Print	طباعة
+Publish	نشر
+Run	تشغيل
+Stop	إيقاف
+Continue	متابعة
+Retry	إعادة المحاولة
+Browse	استعراض
+New	جديد
+Duplicate	تكرار
+Merge	دمج
+Undock	إلغاء الإرساء
+Zoom	تكبير/تصغير
+Settings	الإعدادات
+Preferences	التفضيلات
+Options	الخيارات
+Default	افتراضي
+Custom	مخصص
+Automatic	تلقائي
+None	بلا
+All	الكل
+Current	الحالي
+Previous	السابق
+Next	التالي
+First	الأول
+Last	الأخير
+File	ملف
+Folder	مجلد
+Path	المسار
+Document	مستند
+Book	كتاب
+Project	مشروع
+Edition	الطبعة
+Chapter	فصل
+Section	قسم
+Page	صفحة
+Paragraph	فقرة
+Sentence	جملة
+Word	كلمة
+Character	حرف
+Line	سطر
+Column	عمود
+Row	صف
+Cell	خلية
+Table	جدول
+List	قائمة
+Image	صورة
+Cover	الغلاف
+Link	رابط
+Target	الهدف
+Label	التسمية
+Note	ملاحظة
+Marker	علامة
+Selection	التحديد
+Caret	المؤشر
+Range	نطاق
+Block	كتلة
+Element	عنصر
+Attribute	سمة
+Property	خاصية
+Value	قيمة
+Class	صنف
+Tag	وسم
+Selector	محدِّد
+Style sheet	ورقة أنماط
+Source	المصدر
+Text	نص
+Font	الخط
+Size	الحجم
+Spacing	التباعد
+Margin	هامش
+Indent	مسافة بادئة
+Alignment	المحاذاة
+Colour	لون
+Border	حد
+Layout	التخطيط
+Panel	لوحة
+Tab	علامة تبويب
+Window	نافذة
+Dialog	مربع حوار
+Ribbon	الشريط
+Toolbar	شريط الأدوات
+Status bar	شريط الحالة
+Button	زر
+Field	حقل
+Shortcut	اختصار
+Command	أمر
+View	عرض
+Theme	النسق
+Light	فاتح
+Dark	داكن
+High contrast	تباين عالٍ
+Error	خطأ
+Warning	تحذير
+Message	رسالة
+Valid	صالح
+Invalid	غير صالح
+Unsaved	غير محفوظ
+Saved	محفوظ
+Applied	مطبَّق
+Pending	معلّق
+Missing	مفقود
+Empty	فارغ
+Unknown	غير معروف
+Available	متاح
+Unavailable	غير متاح
+Read only	للقراءة فقط
+Printer	الطابعة
+Paper	الورق
+Sheet	ورقة
+Header	رأس الصفحة
+Footer	تذييل الصفحة
+Outline	مخطط
+Profile	ملف تعريف
+Reader	قارئ
+Editor	محرر
+Author	المؤلف
+Title	العنوان
+Publisher	الناشر
+Year	السنة
+Language	اللغة
+Library	المكتبة
+Collection	مجموعة
+Record	سجل
+Item	عنصر
+Identifier	المعرّف
+API key	مفتاح API
+Account	حساب
+Password	كلمة المرور
+Rule	قاعدة
+Pattern	نمط البحث
+Regular expression	تعبير نمطي
+Match	تطابق
+Replacement	البديل
+History	السجل
+Version	الإصدار
+Backup	نسخة احتياطية
+Report	تقرير
+Result	نتيجة
+Quotation marks	علامات الاقتباس
+Dash	شرطة
+Superscript	نص مرتفع
+Subscript	نص منخفض
+Bold	غامق
+Italic	مائل
+Underline	تسطير
+! Commands and buttons	verbal nouns without the article: حفظ، فتح، إعادة تسمية المستند. Never an imperative on a button
+! Names of panels, views and fields	with the article where the terms have it: المشكلات، المفتش، التصميم. The article is dropped in a genitive: مسودة الكتاب
+! Address	the reader is addressed in the masculine singular imperative inside sentences: اختر، حدد، افتح. Click = انقر، press = اضغط
+! Status messages	«تم» with a verbal noun (تم حفظ {0}) or the passive; failure: تعذّر with a verbal noun (تعذّر فتح {0})
+! Quotation marks	«…» for texts, names and names of commands; no space inside
+! Punctuation	، ؛ ؟ and … in the Arabic form; no space before them; the separator · stays
+! Numbers	noun in the plural, colon, number: التغييرات: {0}. Never a number directly before a counted noun
+! Arrows	from before to after is written ← because the line runs from right to left: {0} ← {1}
+! Foreign words	EPUB, HTML, CSS, PDF, OCR, XPath stay in Latin letters without the Arabic article; put a noun before them: ملف EPUB، قواعد CSS، نص OCR
+! Revision	النسخة المنقحة; revision EPUB = ملف EPUB المنقح; original EPUB = ملف EPUB الأصلي; scanned PDF = ملف PDF الممسوح
+! Split view in a sentence	العرض المقسّم; to split (command) = تقسيم
+! Rendered text	النص المعروض; raw source = المصدر الخام; literal = حرفي
+! Committed (content, version, bytes)	المطبَّق; stale = قديم; captured = ملتقَط; snapshot = لقطة
+! Reference inside code or files (href, ID)	إحالة، إحالات; reference in the citation sense = مرجع، مراجع
+! Category	فئة; Class of CSS = صنف، أصناف; severity = الخطورة; status = الحالة; scope = النطاق
+! List item	عنصر قائمة; container = حاوية; parent = العنصر الأب
+! Override	تجاوز، يتجاوز; inherit = وراثة، موروث; declaration = تصريح
+! Audit	تدقيق (تدقيق إمكانية الوصول); check = فحص; review = مراجعة
+! Automation	الأتمتة; stage = مرحلة; plan = خطة; transform = تحويل
+! Float, redock, pin	تعويم، إعادة الإرساء، تثبيت; pane = جزء، أجزاء
+! Navigation document	مستند التنقل; table of contents = جدول المحتويات; page label = تسمية الصفحة; spine alone = ترتيب القراءة
+! Vowel marks	only where a word would be misread; tanwin as جدًا، تنوين on the letter before alif
+! Typography	التيبوغرافيا; typography corrections = تصحيحات تيبوغرافية (never الطباعة, which is printing)
+! Nonbreaking space	مسافة غير منقسمة; whitespace = المسافات البيضاء; formatting marks = علامات التنسيق
+! Direct formatting	التنسيق المباشر; named style = نمط مسمى; inline = سطري; palette = لوحة ألوان

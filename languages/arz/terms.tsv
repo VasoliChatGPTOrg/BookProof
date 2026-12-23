@@ -1,0 +1,276 @@
+Original	الأصل
+Revision	النسخة المتعدلة
+Draft	مسودة
+Comparison	المقارنة
+Changes	التغييرات
+Correction	التصحيح
+Reviewed	اتراجع عليه
+Synchronization	المزامنة
+Code	الكود
+Design	التصميم
+Split	مقسوم
+Workspace	مساحة الشغل
+Panels	اللوحات
+Inspector	الفاحص
+Recovery versions	نسخ الاسترجاع
+Annotations	التعليقات
+Highlight	تظليل
+Bookmarks	علامات القراية
+Ink	الحبر
+OCR	OCR
+Scan	صورة السكانر
+Source coordinates	إحداثيات المصدر
+Rules	القواعد
+Dry run	تجربة
+Accept	اقبل
+Reject	ارفض
+Soft hyphen	شرطة مخفية
+Contents	المحتويات
+Index	الفهرس
+Manifest	المانيفست
+Reading order (spine)	ترتيب القراية (spine)
+Page list	قايمة الصفحات
+Page marker	علامة صفحة
+Page break	فاصل صفحات
+Metadata	البيانات الوصفية
+Resources	الموارد
+Anchor	مرساة
+Footnote	حاشية
+Endnote	حاشية ختامية
+Caption	التسمية التوضيحية
+Heading	عنوان
+Styles	الستايلات
+Theme	الثيم
+Proofing	التدقيق
+Spelling	الإملا
+Grammar	النحو
+Dictionary	القاموس
+Suggestion	اقتراح
+Validation	التحقق
+Findings	نتايج الفحص
+Problems	المشاكل
+Citations	الاستشهادات
+Bibliography	قايمة المراجع
+References	المراجع
+Locator	المكان في المصدر
+Citation style	ستايل الاستشهاد
+edition	الطبعة
+Print profile	بروفايل الطباعة
+Preflight	فحص قبل الطباعة
+Imposition	توزيع الصفحات على الفرخ
+Signature 16	ملزمة 16
+Bleed	زيادة القص
+Crop marks	علامات القص
+Gutter	هامش التجليد
+Creep per sheet	الزحف لكل فرخ
+Running header	راس الصفحة المتكرر
+Duplex	طباعة على الوشين
+Booklet	كتيب
+Hyphenation	تقسيم الكلمات
+Minimum widow lines	أقل عدد سطور لوحدها فوق
+Minimum orphan lines	أقل عدد سطور لوحدها تحت
+PDF outline / bookmarks	مخطط PDF / علامات القراية
+Transliteration	نقل الحروف
+Accessibility	سهولة الوصول
+Image without alternative text	صورة من غير نص بديل
+Text with too little contrast	نص تباينه قليل
+Language	اللغة
+Open	افتح
+Save	احفظ
+Save as	احفظ باسم
+Close	اقفل
+Cancel	الغي
+Apply	طبّق
+OK	تمام
+Yes	أيوه
+No	لأ
+Insert	حط
+Delete	امسح
+Remove	شيل
+Replace	بدّل
+Edit	عدّل
+Add	ضيف
+Undo	اتراجع
+Redo	اعمل تاني
+Copy	انسخ
+Cut	قص
+Paste	الزق
+Find	دوّر
+Search	دوّر
+Filter	فلتر
+Select	حدد
+Choose	اختار
+Show	اعرض
+Hide	اخفي
+Move up	طلّع لفوق
+Move down	نزّل لتحت
+Rename	غيّر الاسم
+Discard	ارمي
+Restore	رجّع
+Reset	رجّع الافتراضي
+Refresh	جدّد
+Update	حدّث
+Import	استورد
+Export	صدّر
+Preview	معاينة
+Print	اطبع
+Publish	انشر
+Run	شغّل
+Stop	وقّف
+Continue	كمّل
+Retry	حاول تاني
+Browse	اتصفح
+New	جديد
+Duplicate	كرر
+Merge	ادمج
+Undock	افصل
+Zoom	الزوم
+Settings	الإعدادات
+Preferences	التفضيلات
+Options	الاختيارات
+Default	الافتراضي
+Custom	مخصص
+Automatic	أوتوماتيك
+None	مفيش
+All	الكل
+Current	الحالي
+Previous	اللي قبله
+Next	اللي بعده
+First	الأول
+Last	الأخير
+File	ملف
+Folder	فولدر
+Path	المسار
+Document	مستند
+Book	كتاب
+Project	مشروع
+Edition	الطبعة
+Chapter	فصل
+Section	قسم
+Page	صفحة
+Paragraph	فقرة
+Sentence	جملة
+Word	كلمة
+Character	حرف
+Line	سطر
+Column	عمود
+Row	صف
+Cell	خلية
+Table	جدول
+List	قايمة
+Image	صورة
+Cover	الغلاف
+Link	لينك
+Target	الهدف
+Label	التسمية
+Note	ملاحظة
+Marker	علامة
+Selection	التحديد
+Caret	المؤشر
+Range	المدى
+Block	بلوك
+Element	عنصر
+Attribute	سمة
+Property	خاصية
+Value	قيمة
+Class	كلاس
+Tag	تاج
+Selector	سيليكتور
+Style sheet	ملف ستايلات
+Source	المصدر
+Text	النص
+Font	الخط
+Size	الحجم
+Spacing	المسافات
+Margin	هامش
+Indent	الإزاحة
+Alignment	المحاذاة
+Colour	اللون
+Border	الحدود
+Layout	التوضيب
+Panel	لوحة
+Tab	تاب
+Window	شباك
+Dialog	شباك الحوار
+Ribbon	الشريط
+Toolbar	شريط الأدوات
+Status bar	شريط الحالة
+Button	زرار
+Field	خانة
+Shortcut	اختصار
+Command	أمر
+View	العرض
+Theme	الثيم
+Light	فاتح
+Dark	غامق
+High contrast	تباين عالي
+Error	خطأ
+Warning	تحذير
+Message	رسالة
+Valid	سليم
+Invalid	مش سليم
+Unsaved	مش محفوظ
+Saved	اتحفظ
+Applied	اتطبق
+Pending	مستني
+Missing	ناقص
+Empty	فاضي
+Unknown	مش معروف
+Available	متاح
+Unavailable	مش متاح
+Read only	للقراية بس
+Printer	الطابعة
+Paper	الورق
+Sheet	فرخ
+Header	راس الصفحة
+Footer	ديل الصفحة
+Outline	المخطط
+Profile	بروفايل
+Reader	القارئ
+Editor	المحرر
+Author	المؤلف
+Title	العنوان
+Publisher	الناشر
+Year	السنة
+Language	اللغة
+Library	المكتبة
+Collection	مجموعة
+Record	سجل
+Item	بند
+Identifier	المعرّف
+API key	مفتاح API
+Account	الحساب
+Password	الباسورد
+Rule	قاعدة
+Pattern	نمط
+Regular expression	تعبير نمطي
+Match	مطابقة
+Replacement	البديل
+History	التاريخ
+Version	إصدار
+Backup	نسخة احتياطية
+Report	تقرير
+Result	نتيجة
+Quotation marks	علامات التنصيص
+Dash	شرطة
+Superscript	مرفوع
+Subscript	نازل
+Bold	عريض
+Italic	مايل
+Underline	تحته خط
+! language	عامية مصرية طول الوقت: مش، مفيش، ما…ش، ده/دي/دول، اللي، علشان، لسه، دلوقتي، بتاع، من غير، زي، تاني، كمان، بس، لو، لحد. ممنوع: لم، لن، الذي، التي، هذا، هذه، سوف، ليس، لكي، حيث، يتم، تم
+! commands	أمر للمفرد المذكر: احفظ، افتح، شيل، ضيف، دوّر. مش مصدر (حفظ، فتح). الاستثناء: Preview لوحدها = معاينة، وفي الجملة: عاين
+! address	إنت للمفرد المذكر: اختار، تقدر، عايز. من غير “من فضلك” ومن غير “حضرتك”
+! tenses	المضارع بالـ بـ (بيفتح، بتتغير)، المستقبل بالـ هـ لازقة (هيتغير)، المبني للمجهول بـ اتـ (اتحفظ، بيتحفظ)
+! negation	الماضي: ما اتحفظش، ما اتغيرتش (ما لوحدها والـ ش لازقة). المضارع: مش بيتغير أو ما بيتغيرش. ماينفعش وماقدرش ومفيش كلمة واحدة
+! failure	couldn't / could not = ماقدرناش أو “ما اتـ…ش”. cannot = ماينفعش أو مش ممكن
+! spelling	الياء في آخر الكلمة بنقطتين (اللي، دي، تاني، في). الهمزة المخففة: قايمة، نتايج، زيادة، القراية. أكتر، تاني، تالت بالتاء
+! quotation marks	“…” حوالين الأسماء والنصوص، وكمان حوالين أسماء الأوامر جوه الجملة: “طبّق”، “اتراجع”، “احفظ”. مكان ' ' الإنجليزي برضه “…”
+! punctuation	، ؛ ؟ عربي، والنقطتين من غير مسافة قبلها، و… للحذف
+! numbers	الاسم قبل الرقم بنقطتين: المسودات: {0}. ما يتكتبش {0} مسودات
+! foreign words	EPUB وXHTML وCSS بحروفها، و“الـ” قبلها بمسافة: الـ EPUB، بالـ CSS. الأحسن اسم عربي قبلها: كتاب EPUB، ملف PDF
+! plurals	مسودات، موارد، ستايلات، تاجات، كلاسات، لينكات، سيليكتورات، بلوكات، تابات، شبابيك، بروفايلات، ثيمات، فراخ (sheets)، سمات (attributes)، خصائص (properties)، بنود (items)
+! Undo in sentences	Undo reverses it = و“اتراجع” بيرجّعها
+! reference	في الكود (link/ID reference) = إشارة/إشارات. في الاستشهاد = مرجع/مراجع
+! results	Results = النتايج. Findings = نتايج الفحص، والواحدة: نتيجة فحص
+! more terms	stage = مرحلة؛ plan = خطة؛ scope = النطاق؛ destination = الوجهة؛ package = الحزمة؛ navigation document = مستند التنقل؛ content document = مستند محتوى؛ committed = معتمد؛ stale = قديم؛ pane = جزء؛ media type = نوع الوسائط؛ audit = فحص؛ entry (contents) = بند؛ definition = تعريف؛ heading level = مستوى العنوان؛ workspace Edit = التعديل، Compare = المقارنة؛ scanned PDF = PDF السكانر؛ clipboard = الحافظة؛ formatting = التنسيق؛ symbol = رمز؛ gallery = المعرض؛ snapshot = لقطة

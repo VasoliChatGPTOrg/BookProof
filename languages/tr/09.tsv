@@ -1,0 +1,300 @@
+2401	Sonrakiyle birlikte tut
+2402	Yazdırma satır yüksekliği
+2403	Kenar boşluğu kılavuzları
+2404	Kenar boşlukları
+2405	PDF bağlantılarını işaretle
+2406	Meta verileri geçersiz kılma
+2407	Meta veri sayfası
+2408	Sonraki yazdırılan sayfa
+2409	Kitap metnini normalleştir
+2410	Yönlendirme
+2411	Sayfa sonu kuralları
+2412	Sayfa numaralandırma
+2413	Sayfa kaydırmaları
+2414	Sayfa aralığı
+2415	Gelişmiş sayfa yapısı
+2416	Kâğıt boyutu
+2417	Yazdırma paragraf ayarları
+2418	PDF biçimi
+2419	PDF seçenekleri
+2420	Baskı ön denetimi
+2421	Önceki yazdırılan sayfa
+2422	Yazıcı kalibrasyonu
+2423	Yazdırma profili
+2424	Yazdırma profilini çoğalt
+2425	Yazdırma profilini dışa aktar
+2426	Yeni yazdırma profili
+2427	Yazdırma profilini kaydet
+2428	Noktalamayı normalleştirme
+2429	Dönüştürme seçeneklerini sıfırla
+2430	Üst ve alt bilgi şablonları
+2431	Bölüm ve kısım sonları
+2432	Yaprak yönü
+2433	Yaprak ayarları
+2434	Yaprak boyutu
+2435	Kaynak stillerini koru
+2436	Yazdırmada sonraki aralık
+2437	Yazdırmada önceki aralık
+2438	İçindekileri algılama
+2439	İçindekilerin yeri
+2440	Harf çevirisi
+2441	Satırları birleştir
+2442	Karşılıklı sayfalar
+2443	Mantıksal sayfalar
+2444	Birden çok sayfa
+2445	Yaprak önizlemesi
+2446	Tek sayfa
+2447	Tek kalan satır denetimi
+2448	Sonra: Revizyon
+2449	Önce: {0}
+2450	Farklı sayfalar: {0} / {1}
+2451	Bu çıktıda yok
+2452	farklı sayfa yok
+2453	gösterilen sayfalar farklı
+2454	gösterilen sayfalar aynı
+2455	{0}, farklı
+2456	Gömülü kapak · {0}
+2457	Yedek kapak önizlemesi
+2458	{0} × {1} px, {2}
+2459	Kural ekle
+2460	Kenar
+2461	Değişiklikleri karşılaştır
+2462	İçindekiler
+2463	Kapak
+2464	CSS
+2465	Tireleri kaldır
+2466	Bölümler
+2467	Başlıklar
+2468	Girinti
+2469	Yazı tipi
+2470	Yazı tipi seçenekleri
+2471	Boyut
+2472	Alt bilgi
+2473	Üst bilgi
+2474	Sezgisel işleme
+2475	Etkinleştir
+2476	HTML
+2477	Heceleme
+2478	Denetçi
+2479	Sonrakiyle tut
+2480	Satır yüksekliği
+2481	Meta veriler
+2482	Sonlar
+2483	Kaydırmalar
+2484	Boyut
+2485	Noktalama
+2486	Şablonlar
+2487	Kısımlar
+2488	Yönlendirme
+2489	Kaynak stilleri
+2490	Metin
+2491	Algılama
+2492	Yerleşim
+2493	Harf çevir
+2494	Birleştir
+2495	Kitap · dar
+2496	Kitap · geniş
+2497	Kenar boşluksuz
+2498	Alt
+2499	Klasik dokuzda birler
+2500	Özel
+2501	Özel kenar boşlukları…
+2502	Özel kenar boşlukları en fazla {0:0.###} {1} genişliğinde olabilir. Kenarları düzenlemek için başka bir ön ayar seçin.
+2503	Üst {0:0.###} · sağ {1:0.###} · alt {2:0.###} · sol {3:0.###} {4}
+2504	Her kenarda {0:0.###} {1}
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Sayfaya oranla üst {0}/{4} · dış {1}/{4} · alt {2}/{4} · iç {3}/{4}
+2507	Üst {0:0.###} · dış {1:0.###} · alt {2:0.###} · iç {3:0.###} {4}
+2508	İç
+2509	Sol
+2510	{0} · {1}
+2511	{0} mm
+2512	Karşılıklı sayfalarda yansıt
+2513	Yansıtılmış kitap
+2514	Orta
+2515	Dar
+2516	Normal
+2517	Üst / sağ veya dış / alt / sol veya iç. Bunlar kâğıt standartları değil, adlandırılmış geleneklerdir: ilk altısı Word’ün kenar boşluğu galerisindendir.
+2518	Office 2003
+2519	Dış
+2520	Sayfaya oranla {0}/{4} / {1}/{4} / {2}/{4} / {3}/{4}
+2521	Kenar boşluğu ön ayarları
+2522	Sağ
+2523	Tez · ciltli
+2524	Üst
+2525	Geniş
+2526	Yansıtılmış
+2527	{1} dosyasına aktarıldı: {0} sayfaları.
+2528	{1} dosyasına aktarıldı: {0} yaprakları.
+2529	PDF yazılmadı: {0}
+2530	Çıktıyı engelliyor: {0}
+2531	Kitabın yazdırma için değiştirilen blokları: {0} (metin {1}, yapı {2}, stil {3}).
+2532	Yazdırmaya engel bir şey yok.
+2533	Ön denetim bulguları
+2534	Bu revizyonun mevcut profille hazırlanan çıktısının içeriği ve kitapta ve profilde belirtildiği gibi yazdırılamayanlar. Hiçbir şey değiştirilmez.
+2535	Kitabın metnini tanılamalara ekle
+2536	Not: {0}
+2537	PDF’yi dışa aktar, kitabın sayfalarını yazar.
+2538	PDF’yi dışa aktar, montajı yapılmış yaprak yüzlerini yazar.
+2539	Yazılan sayfalar: {0} ({1} / {2}).
+2540	Tanılamaları kaydet…
+2541	Raporu kaydet…
+2542	Yazılan yapraklar: {0} ({1} / {2}).
+2543	Profil {0}: {2} yaprakta {1} sayfa ({3} yaprak yüzü).
+2544	Baskı ön denetimi
+2545	Uyarı: {0}
+2546	Gerçek boyut, ekranın piksel yoğunluğunu doğru bildirdiğini varsayar.
+2547	arka
+2548	Düzende bulgular var: {0}.
+2549	Katlanan yapraklar için iki yüz de gerekir, ancak profil yalnızca bir yüze yazdırıyor.
+2550	ön
+2551	Çıktıda sayfa yok.
+2552	Yazıcı kenar boşlukları yaprakta yazdırılabilir alan bırakmıyor.
+2553	Yazıcı kenar boşlukları, yazıcı kaydırmaları ve kesim işaretleri bu yaprakta sayfalara yer bırakmıyor. Daha büyük bir yaprak veya daha küçük kenar boşlukları seçin.
+2554	Kenar boşlukları metne yer bırakmıyor.
+2555	Yazıcı kaydırmaları, sayfaları ve taşma paylarını yaprağın yazıcı kenar boşluğuna taşıyor: kaydırmalarla birlikte sayfalara {0} × {1} mm gerekir, ancak yazdırılabilir alan {2} × {3} mm. Kaydırmaları veya yazıcı kenar boşluklarını azaltın ya da sayfaları yaprağa sığdırın; gerçek boyutta hiçbir şey ölçeklenmez.
+2556	Sayfa {0} / {1}
+2557	Bir sayfa, taşma payıyla birlikte yaprağın yazdırılabilir alanının dışına çıkıyor.
+2558	Bu sayfalar kendi boyutlarında yaprağa sığmıyor: bir yüzdeki sayfalara taşma paylarıyla {0} × {1} mm gerekir, ancak yaprağın yazdırılabilir alanı {2} × {3} mm. Daha büyük bir yaprak, yüz başına daha az sayfa, daha küçük yazıcı kenar boşlukları veya daha az taşma payı seçin ya da sayfaları yaprağa sığdırın; gerçek boyutta hiçbir şey ölçeklenmez.
+2559	Yazdırma önizlemesi hazırlanıyor…
+2560	%{0}
+2561	Yaprak yüzleri gösterilemiyor: bir yüzdeki sayfalara taşma paylarıyla {0} × {1} mm gerekir, ancak yaprakta yazdırılabilen alan {2} × {3} mm.
+2562	Yaprak {0} / {1}, {2}
+2563	{0} sayfalık bir forma, her biri dört sayfalı tam katlanmış yapraklardan oluşamaz. Dördün katı olan bir sayı seçin.
+2564	Sayfalar kendi boyutlarındaki kâğıda yazdırılırsa metin, yazıcının yazdıramadığı kenara taşar. Daha geniş kenar boşlukları veya daha büyük bir yaprak seçin.
+2565	Tek/çift kaydırması, metin alanını sayfa kenarının dışına taşıyor.
+2566	Çıktının sayfaları
+2567	Kısmi önizleme · Kitabın tamamı hazırlanıyor…
+2568	{0}, çıktıda yok
+2569	güncelleniyor…
+2570	çıktı: {0} sayfaları
+2571	çıktı: {0} yaprakları
+2572	çıktı: bu sayfa
+2573	çıktı: bu yaprak
+2574	Kitap profili
+2575	OPF dosyasından meta verileri içe aktar…
+2576	Yazdırma meta verileri {0} dosyasından içe aktarıldı: {1}.
+2577	Yazdırmada değeri kullanılamayan alanlar: {0}.
+2578	Hizalama
+2579	Eksik alternatif metni resim meta verilerinden doldur
+2580	Arka yüz yatay kaydırma
+2581	Arka yüz için yazıcı kalibrasyonu: bir deneme yaprağı yazdırın, arka yüzün ön yüze göre ne kadar kaydığını ölçün ve ters yöndeki uzaklığı girin. Pozitif değerler, arka yüz yazdırılırken sağa ve aşağı kaydırır.
+2582	Arka yüz dikey kaydırma
+2583	Cilt kenarı
+2584	Paragraflar arasına boş satır ekle
+2585	Boş satır yüksekliği
+2586	Gereksiz boş paragrafları kaldır
+2587	Taşma payı
+2588	Şunlardan önce sayfa sonu ekle (XPath)
+2589	Gözat…
+2590	{0} için dosya seç
+2591	Bölüm ayırıcısı
+2592	Bölümleri algıla (XPath)
+2593	Sütun aralığı
+2594	Sütunlar
+2595	Çıktıda: paragraflar arasında {0} em boş satır
+2596	Çıktıda: kitabın kendi satır yüksekliği, yazı tipi boyutunun {0} katı
+2597	Çıktıda: satırlar arası tam {0} pt
+2598	Çıktıda: satır yüksekliği yazı tipi boyutunun {0} katı, en az değere yükseltildi
+2599	Çıktıda: paragraflar arasında aralık yok
+2600	Çıktıda: satır yüksekliği yazı tipi boyutunun {0} katı
+2601	Yazdırmada bölünmediği için rengini koruyan kitap kısa yazım bildirimleri: {0}
+2602	Yazı tipi boyutuna göre belirtilmediği için en az değerle karşılaştırılmayan kitap satır yükseklikleri: {0}
+2603	Kitabın kendi kurallarında ve stillerinde en az değere yükseltilen satır yükseklikleri: {0}; kitap bunları korur
+2604	Çıktıda: her paragraftan önceki ve sonraki aralık
+2605	Yazdırmada dışarıda bırakılan kitap style öznitelikleri: {0}; kitap bunları korur
+2606	{0} ayarı açıkken yazdırmada kullanılmaz
+2607	Kopya sayısı
+2608	Kapağın en boy oranını koru
+2609	Yedek resmi oranlarını koruyarak metin alanına sığdırır; kapalıyken resim alanı doldurur. Kitabın kendi kapak sayfası, kitabın stiliyle yazdırılır.
+2610	Yedek kapak resmi
+2611	Bu bilgisayardaki bir PNG, JPEG, GIF veya WebP dosyası; yalnızca yazdırmada kullanılır: profil yolunu saklar, resim ne projeye ne de EPUB’a kopyalanır. Yayımlama çalışma alanındaki Kitap kapağı, kitabın kendi kapağını değiştirir.
+2612	Kapak
+2613	Yaprak başına kayma
+2614	Kesim ve katlama işaretleri
+2615	Bağlantıları önizlemede işaretle
+2616	Ara dönüştürme aşamalarını sakla
+2617	Sıkıştırılmamış PDF
+2618	OCR satır sonu tirelerini onar
+2619	Satır sonunda tireyle bölünen sözcükleri birleştirir.
+2620	Biçimlendirilmemiş başlıkları algıla
+2621	Belgenin @page kenar boşluklarını kullan
+2622	Kitabın kendi @page kenar boşlukları önceliklidir; profildekiler yedektir.
+2623	Çift taraflı
+2624	Başvurulan tüm yazı tiplerini göm
+2625	Belirtilen yazı tipi ailesini göm
+2626	Gömme, yazı tipinin lisansına bağlıdır.
+2627	Kaynak karakter kodlaması
+2628	Bir kaynak içe aktarılırken kullanılır; açık bir EPUB’un metninin kodlaması yeniden çözülmez.
+2629	Varlık girintilerini CSS ile değiştir
+2630	Tam satır yüksekliği (0 = otomatik)
+2631	Ara çıktıda CSS kısa yazımını genişlet
+2632	Ek CSS (yalnızca yazdırma)
+2633	Yalnızca yazdırılan çıktıya uygulanır; kitabın stil sayfaları değişmez.
+2634	Yinelenen sahte kenar boşluklarını kaldır
+2635	Varsayılan genel aile
+2636	Renkleri filtrele
+2637	Kayan öğeleri (float) filtrele
+2638	Yazı tipi bildirimlerini filtrele
+2639	Kenar boşluklarını filtrele
+2640	İç boşlukları (padding) filtrele
+2641	Gövde yazı tipi
+2642	Yazı tipinin bitişik harfleri
+2643	Alt bilgi ön ayarı
+2644	Alt bilgi uzaklığı
+2645	Alt bilgi şablonu
+2646	Dipnot numaralandırma
+2647	Dipnotlar
+2648	Notlar başlığı
+2649	Ön yüz yatay kaydırma
+2650	Yazıcı kalibrasyonu: yazıcının yerleştirme hatasını gidermek için her yaprağın ön yüzünü yazdırılırken kaydırır. Pozitif değerler sağa ve aşağı kaydırır.
+2651	Ön yüz dikey kaydırma
+2652	Ön sayfalarda Romen rakamı
+2653	Yatayda sayfa
+2654	Çoklu sayfa montajında kullanılır: yaprağın her yüzünde yan yana kaç sayfa bulunacağını belirtir.
+2655	Dikeyde sayfa
+2656	Çoklu sayfa montajında kullanılır: yaprağın her yüzünde kaç sayfa satırı bulunacağını belirtir.
+2657	Cilt payı
+2658	Cilt payının yeri
+2659	Üstte seçeneği, üst kenarından ciltlenen kitap veya bloklar için cilt payını her sayfanın üst kenar boşluğuna ekler.
+2660	Yazıcının yazdıramadığı kenar
+2661	Üst bilgi ön ayarı
+2662	Üst bilgi uzaklığı
+2663	Üst bilgi şablonu
+2664	Sezgisel işlemeyi etkinleştir
+2665	Dile duyarlı heceleme
+2666	Montaj
+2667	İlk satır girintisi
+2668	Dizin başlığı
+2669	Kitapta kendi dizin kısmı bulunmayan ve son belgeden sonra gelen yazdırılan dizinin başlığı. Kitabın dizin kısmındaki dizin, o kısmın başlığını korur. Ayarlanmazsa başlık, çıktı dilindeki dizin sözcüğüdür. Boş bırakılırsa başlık yazdırılmaz.
+2670	kitabın CSS’sinden {0}
+2671	varsayılan {0}
+2672	çıktı aygıtından {0}
+2673	Girdi aygıtı profili
+2674	Kaynaktaki aygıta bağlı birimlerin nasıl yorumlanacağı.
+2675	İtalik desenlerini tanı
+2676	Unicode bitişik harflerini koru
+2677	Başlıkları sonraki paragrafla birlikte tut
+2678	Paragrafları birlikte tut
+2679	Satır aralığı
+2680	Düzen tablolarını düz metne dönüştür
+2681	Veri tabloları açıkça seçilmedikçe asla düzleştirilmez.
+2682	Uzun sözcükleri böl
+2683	Kenar boşluğu ön ayarı
+2684	Ön ayarlar kâğıt standartları değil, geleneklerdir. Bir kenarı düzenlediğinizde kenar boşlukları özel olur. Cilt payı iç kenara veya yeri böyle belirtilmişse üst kenara eklenir.
+2685	Yazarı geçersiz kıl
+2686	Boş bırakılırsa kitabın meta verileri devralınır.
+2687	Yazar sıralama adını geçersiz kıl
+2688	Boş bırakılırsa kitabın meta verileri devralınır.
+2689	Açıklamayı geçersiz kıl
+2690	Boş bırakılırsa kitabın meta verileri devralınır.
+2691	ISBN’yi geçersiz kıl
+2692	Boş bırakılırsa kitabın meta verileri devralınır.
+2693	Dili geçersiz kıl
+2694	Boş bırakılırsa kitabın meta verileri devralınır. PDF’nin ve oluşturulan başlık sayfasının dilini belirtir; kitabın metni kendi dilinde düzenlenir ve hecelenir.
+2695	Meta veri sayfası ekle
+2696	Üreticiyi geçersiz kıl
+2697	Boş bırakılırsa kitabın meta verileri devralınır.
+2698	Yayın tarihini geçersiz kıl
+2699	Boş bırakılırsa kitabın meta verileri devralınır. PDF’de oluşturma tarihi olarak belirtilen 2026-05-01, 2026-05 veya 2026 gibi bir tarih.
+2700	Yayıncıyı geçersiz kıl

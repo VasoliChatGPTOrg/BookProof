@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Sonraki görünür değişiklik ({0})
+3903	Seçili değişiklik yok
+3904	Bekliyor
+3905	Önceki görünür değişiklik ({0})
+3906	Orijinal metni revizyona kopyalar (orijinal → revizyon); orijinal hiçbir zaman değişmez.
+3907	Orijinali geri yükle
+3908	İncelendi
+3909	Kod ve Tasarım kaydırmasını bağla
+3910	Bu kaynağın içindeki görünümleri birbirine bağla. Bu tercihi değiştirmek iki konumu da korur.
+3911	Eşitle
+3912	{0} · {1}. {2}
+3913	Şimdi eşitle, etkin bölmeye göre hizalar. Kapsam dışı bölmeler bağımsız kalır.
+3914	Kilitli
+3915	Elle
+3916	Şimdi eşitle
+3917	Seçili kaynakları etkin bölmeye göre hizala.
+3918	Eşitleme seçenekleri
+3919	A=A
+3920	{0} değişiklik · yerel işleme
+3921	Seçili değişikliğin artık orijinalde benzersiz bir çapası yok. Güncel bir değişiklik seçin.
+3922	Seçili bir kaynaktaki gezinme otomatik olarak izlenir.
+3923	Şimdi eşitle komutuna kadar konumlar bağımsız kalır.
+3924	{0} eşitleme · {1}
+3925	Eşitleme grubu: {0} · kapsam dışı bölmeler bağımsız kalır
+3926	Eşitlenen bölmeler, öncü bölmenin pasajına yumuşakça kayar.
+3927	Eşitlenen bölmeler, öncü bölmenin pasajını hemen gösterir.
+3928	{0} / {1} incelendi
+3929	Karşılaştırma inceleme raporu için bir .json hedefi seçin.
+3930	Karşılaştırma inceleme raporu orijinal, revizyon, PDF veya proje girişinden farklı bir yol kullanmalı.
+3931	Hedef seçilirken karşılaştırma değişti; inceleme raporunu yeniden dışa aktarın.
+3932	İnceleme raporu dışa aktarıldı: {0} fark ({1} çözülmedi, {2} incelendi, {3} atlandı, {4} geri yüklendi).
+3933	{0} kaynak dosyası farklı.
+3934	XHTML ve CSS kaynakları aynı.
+3935	Değişiklik 1 / 24 · OCR düzeltmesi
+3936	Metin bölmelerinin yerini değiştir
+3937	Düzeltmeyi uygula ve ilerle
+3938	Dipnotları ve son notları karşılaştır
+3939	Ana metni karşılaştır
+3940	Ana metni ve dipnotları karşılaştır
+3941	İlk görünür değişiklik
+3942	Son görünür değişiklik
+3943	Mevcut filtrelere uyan değişiklik yok.
+3944	İçeriği karşılaştırmak için orijinali ve revizyonu açın.
+3945	Seçili değişiklik için orijinal metni geri yükle
+3946	Önce görünür bir değişiklik seçin.
+3947	Değişiklikleri dosyaya göre gruplamayı aç/kapat
+3948	Karşılaştırmada yumuşak tireleri yoksaymayı aç/kapat
+3949	Karşılaştırmada boşlukları yoksaymayı aç/kapat
+3950	Karşılaştırmaya gizli metni dahil etmeyi aç/kapat
+3951	İncelendi durumunu değiştir
+3952	XHTML ve CSS kaynaklarını karşılaştır
+3953	Kaynaklarını karşılaştırmak için orijinali ve revizyonu açın.
+3954	Seçili değişiklik için revizyonu kabul et
+3955	Seçili dosyadaki görünür parçaları kabul et…
+3956	Görünür Değişiklikler kuyruğunu kabul et…
+3957	Bu kapsamı önizlemeden önce kaynak dosyası olan görünür bir değişiklik seçin.
+3958	Toplu kabulden önce bekleyen düzeltmeyi uygulayın veya revizyon metnini geri yükleyin.
+3959	Karşılaştırma veya toplu inceleme kapsamı değişti. Toplu önizlemeyi yeniden açın.
+3960	Metin ayrıntı düzeyi
+3961	Değişikliği onayla
+3962	Elle düzenle
+3963	Değişikliği atla
+3964	Çözülmedi olarak işaretle
+3965	Seçili değişiklikler
+3966	Seçili değişiklikleri incele
+3967	Karşılaştırma inceleme raporu
+3968	Değişiklik {0} atlandı; incelenmemiş olarak kalıyor ve kitaplar değişmedi.
+3969	Seçili değişikliğin silinecek bir kararı yok.
+3970	Değişiklik {0} yeniden çözülmedi durumunda; kitaplar tüm düzenlemeleri koruyor.
+3971	Değişiklikler listesinde bir veya daha fazla değişiklik seçin; Ctrl veya Shift seçime ekler.
+3972	İnceleme raporunu dışa aktarmadan önce iki kitabı da açın ve karşılaştırmanın bitmesini bekleyin.
+3973	Tekdüze tipografi
+3974	İki Tasarım bölmesinde tekdüze tipografi kullanmak için Karşılaştır’ı açın.
+3975	Çalışma alanı için bir .bpworkspace dosyası seçin.
+3976	{0} ({1})
+3977	Çalışma alanı dosyası okunamıyor.
+3978	Çalışma alanı dosyası {0} karakterden büyük.
+3979	Çalışma alanı dosyası, açık kaynaklardan farklı bir yol kullanmalı.
+3980	En fazla {0} özel çalışma alanı saklanabilir.
+3981	{0} sürümündeki çalışma alanı dosyaları desteklenmiyor.
+3982	Çalışma alanı {0} öğesini birden fazla kez içeriyor.
+3983	“{0}” çalışma alanı girdisi geçerli değil.
+3984	Çalışma alanı hiçbir şerit sekmesi göstermiyor.
+3985	Çalışma alanı, göstermediği “{0}” sekmesiyle açılıyor.
+3986	Çalışma alanının düzeni, onun çalışma türüne ait değil.
+3987	Bir çalışma alanı, şerit sekmesi veya grup için en fazla {0} karakterlik bir ad gerekir.
+3988	Taslakları uygula
+3989	HTML’i temizle
+3990	Sürekli
+3991	Koyu belge kâğıdı
+3992	Taslağı at
+3993	Tüm EPUB
+3994	Dipnot
+3995	HTML
+3996	Resim
+3997	Bağlantı
+3998	Sunum
+3999	Dil denetimi
+4000	Kaynak sütunlarını boyutlandır…
+4001	Cetvel
+4002	Boyut
+4003	Yapı
+4004	Tablo
+4005	Profil
+4006	İçindekiler girdisi
+4007	Başvurular
+4008	Köprü
+4009	CSS’yi düzenle
+4010	Tüm kitap
+4011	Kaynak kapsamı
+4012	Seçilenleri uygula
+4013	Tümünü uygula
+4014	İçindekileri düzenle
+4015	Okuma sırası
+4016	Kitap dili
+4017	Kapak
+4018	Tanımlayıcılar
+4019	Paket
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Raporu dışa aktar
+4024	Denetim kapsamı
+4025	Denetimler
+4026	Seçim dili
+4027	Sözcük ekle
+4028	Yoksay
+4029	Değiştirme listeleri…
+4030	Otomatik düzeltme
+4031	OCR hatalarını düzelt
+4032	Tipografiyi normalleştir
+4033	Temizleme
+4034	Seçenekler…
+4035	Metin temizleme
+4036	Önceki sorun
+4037	Sonraki sorun
+4038	Bulgular
+4039	Sorunlar
+4040	Önem derecesi
+4041	Profiller
+4042	EPUBCheck
+4043	Tüm sorunlar
+4044	OCR
+4045	Sorun filtresi
+4046	Sayfalı
+4047	Blok sınırları
+4048	Doğrudan biçimlendirme
+4049	OCR farkları
+4050	Arama paneli
+4051	Ara
+4052	Diğer paneller
+4053	Düzenleme
+4054	Kaynak düzenleme
+4055	Metin düzeltme
+4056	Tam karşılaştırma
+4057	Hazır düzen
+4058	Satır ekle
+4059	Satırı sil
+4060	Sütun ekle
+4061	Sütunu sil
+4062	Satır ve sütunlar
+4063	Hücre özellikleri
+4064	Hücreler
+4065	Başlık satırı
+4066	Tablo özellikleri
+4067	Resmi değiştir
+4068	Alternatif metin
+4069	Düzen
+4070	Göndermeye git
+4071	Yeniden numarala
+4072	Göndermeyi düzenle
+4073	Bağlantıyı düzenle
+4074	Hedefi aç
+4075	Taslağı uygula
+4076	Kaynakta bul
+4077	Atıflar
+4078	Yenile
+4079	Açıklamalar ve dizin
+4080	Dizin girdisi işaretle
+4081	Zotero
+4082	Bağlan
+4083	Kayıtları güncelle
+4084	Web API
+4085	Zotero web API’sini yenile
+4086	Zotero web API bağlantısını kes
+4087	Karşılaştırmayı başlat
+4088	Çalışma alanı düzenleri
+4089	{0} · mevcut
+4090	Üç yönlü karşılaştırma
+4091	Çalışma alanları
+4092	{0} · mevcut
+4093	Çalışma alanı: {0}. Düzen: {1}.
+4094	Atıf ekle
+4095	Kaynakça
+4096	Kaynakça ayarları
+4097	Atıf stili
+4098	Atfı düzenle
+4099	Var olanı bağla
+4100	Atıf bağını kaldır
+4101	Zotero kitaplığı
+4102	Dizine ekle
+4103	Sonrasına sütun ekle
+4104	Öncesine sütun ekle
+4105	Üste satır ekle
+4106	Alta satır ekle
+4107	Çapa, {0} içinde bir bağlantı hedefi olur. ID’si bu belgede benzersiz olmalı; çevredeki metin ve ID’ler değişmez.
+4108	Çapa ID’si
+4109	Dipnotu uygula
+4110	Resmi uygula
+4111	Sayfa işaretini uygula
+4112	Bu kitaptan bir resim seç
+4113	İlk satır: {0}
+4114	İlk satırı sütun başlıkları olarak kullan
+4115	{0} satır × {1} sütun
+4116	Seçili metin, göreli bir iç başvuruyla seçilen hedefe bağlanır; metnin kendisi değişmez.
+4117	Hedef
+4118	{0} — {1}
+4119	Tablo sütununu sil
+4120	Tablo satırını sil
+4121	Şekil açıklama yazısını düzenle
+4122	Tablo açıklama yazısını düzenle
+4123	Geri bağlantı etiketi
+4124	Dipnot metni
+4125	Not göndermesini, gövdesini ve karşılıklı geri bağlantıları birlikte oluşturun veya düzenleyin. Bekleyen geçerli taslaklar önce ayrı bir Geri al adımı olarak uygulanır. Var olan satır içi biçimlendirme ve ID’ler korunur.
+4126	Numaralar okuma sırasını (spine) izler; birden çok gönderme alan bir not tek numara taşır ve geri bağlantıları bunu gösterir. Etiketini korumak için satırın işaretini kaldırın. Rakam içermeyen simgeler hiçbir zaman değişmez.
+4127	{0}: {1} → {2} ({3} geri bağlantı)
+4128	Okuma sırasında {0} numaralı gönderme; {1} etiket değişecek.
+4129	Gönderme etiketi
+4130	Gönderme: {0} · Not: {1} · Gelen göndermeler: {2}
+4131	Alternatif metin (süs amaçlı resim için boş)
+4132	Açıklama (title)
+4133	Var olan bir resmi seçin veya bir PNG, JPEG, GIF ya da WebP dosyasını içe aktarın. Alternatif metni, isteğe bağlı boyutları ve açıklamayı ayarlayın. Kayıtlı resimler ortak taslağı ve Geri al geçmişini kullanır.
+4134	Piksel olarak yükseklik (otomatik için boş)
+4135	Bir resmi içe aktarmak veya kaydetmek EPUB manifestini günceller ve bekleyen geçerli taslakları ayrı bir Geri al noktası olarak uygular. Geçersiz taslaklar içe aktarmayı engeller ve olduğu gibi kalır.
+4136	Piksel olarak genişlik (otomatik için boş)
+4137	Resim dosyasını içe aktar
+4138	{0} içindeki dizin bu terimi zaten {1} yer belirteciyle listeliyor; bu geçiş sıradaki yer belirteci olur.
+4139	{0} içindeki dizine bu terim için yeni bir girdi eklenir.
+4140	Dizin terimi
+4141	Ekle
+4142	Tablo ekle
+4143	Başvuru ekle
+4144	Dipnot ekle veya düzenle
+4145	Resim ekle veya düzenle
+4146	Sayfa işareti ekle veya düzenle
+4147	Tablo ekle veya düzenle
+4148	Kitapta benzersiz ID’si olan başlık, şekil, tablo veya çapa yok.
+4149	Boşluk veya görünür metin eklemeden boş bir anlamsal işaret ekleyin. Basılı etiketini ve benzersiz XML ID’sini düzenleyin. Yeniden adlandırılan yerel XML bağlantıları birlikte güncellenir; geçerli taslaklar ayrı bir Geri al adımı oluşturur.
+4150	İşaret ID’si (XML adı)
+4151	Basılı sayfa etiketi
+4152	Etkin doğrulama profili bu dipnot için gereken öğelere veya özniteliklere izin vermiyor.
+4153	Etkin doğrulama profili, kaynak ve alternatif metin öznitelikleri olan resim öğelerine izin vermiyor.
+4154	Etkin profil bu sayfa işareti için gereken öğelere veya özniteliklere izin vermiyor.
+4155	Yeniden numarala
+4156	Çapa
+4157	Çapraz başvuru
+4158	Resim hizalama
+4159	Dizin girdisi
+4160	Hücreleri birleştir
+4161	Dipnotları numarala
+4162	Hücreyi böl
+4163	Panodan tablo
+4164	Açıklama yazısı
+4165	Sütunlar
+4166	Satırlar, sütunlar, başlıklar ve açıklama yazıları ortak taslağın Geri al geçmişini kullanır. Hücreler kaldığı sürece birleştirilmiş hücre içeriği, satır grupları ve başlık ilişkileri korunur. Bir satırı veya sütunu silmek, yalnızca ona ait hücreleri kaldırır. Desteklenmeyen yapılar Kod görünümünde kullanılabilir.
+4167	İlk satırı sütun başlıkları olarak kullan
+4168	İmleci bir paragrafa veya başlığa koyun. Yeni bir anlamsal XHTML tablosu onun arkasına eklenir.
+4169	Tablo işlemi
+4170	Satırlar
+4171	{0} satırlı, {1} sütunlu tablo; seçili hücrenin başlangıcı: satır {2}, sütun {3}.
+4172	Tablo başlık sütununu aç/kapat
+4173	Tablo başlık satırını aç/kapat
+4174	Mevcut taslaklardaki var olan ID hedefleri
+4175	Bağlantı ekle veya düzenle
+4176	Var olan bir ID seçin ya da yerel bir kitap başvurusu veya http, https, mailto ya da tel URL’si girin. İç hedefler mevcut taslaklara göre doğrulanır. Değişiklikler ortak taslağı ve Geri al geçmişini kullanır.
+4177	Bağlantı başvurusu
+4178	#var-olan-id, bolum.xhtml#var-olan-id veya https://example.com
+4179	Etkin doğrulama profili yeni veya değiştirilmiş bağlantılara izin vermiyor. Var olan bir bağlantıyı, metnini ve yazar özniteliklerini koruyarak kaldırabilirsiniz.
+4180	Bağlantıyı kaldır
+4181	Son not eklendi; gövdesi {0} içinde.
+4182	Düzenleyici açıkken dipnotun bağlamı değişti. Daha yeni düzenlemeleriniz korundu.
+4183	Dipnot göndermesi, gövdesi ve geri bağlantıları güncellendi.
+4184	“{0}”, {1} içindeki dizine eklendi.
+4185	Dizin yeniden oluşturuldu: {1} içinde {0} girdi.
+4186	{1} içindeki dizinde {0} girdi olacak. İşaretli {2} geçiş ekleniyor, geçişi olmayan {3} yer belirteci kaldırılıyor.
+4187	{0}  ({1})
+4188	Yere git
+4189	Bu girdi işaretli bir yeri göstermiyor. Yazıldığı gibi korunuyor.
+4190	Dizin
+4191	Bu yer, {0} belgesinin mevcut taslağında bulunamıyor. Taslağı düzeltin veya uygulayın.
+4192	İşaretli yerler
+4193	Dizin okunuyor…
+4194	{1} içindeki dizin güncel ve {0} girdi içeriyor.
+4195	Dizin girdileri
+4196	Kitapta işaretli dizin terimi yok. Önce Dizin girdisi işaretle ile terimleri işaretleyin.
+4197	{0} göndermesi kaldırılsın mı? Notunun son göndermesi olduğu için {1} içindeki not gövdesi de silinir: “{2}”. Geri al ikisini de geri yükler.
+4198	{0} göndermesi ve geri bağlantısı kaldırılsın mı? Not gövdesi diğer {1} göndermesi için kalır.
+4199	Dizin ekle
+4200	Etkin doğrulama profili, istenen resim öğesine veya özniteliklerine izin vermiyor.

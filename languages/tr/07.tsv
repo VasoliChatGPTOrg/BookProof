@@ -1,0 +1,300 @@
+1801	Eşleşen komut yok
+1802	Komut, panel veya stil ara…
+1803	Arama kategorileri
+1804	Komut ara
+1805	Her yerde ara
+1806	Enter seçili sonucu açar · kategori şeridi sonuçları daraltır · Esc kapatır
+1807	Eşleşen sonuç yok
+1808	Metin, komut, başlık, dosya ve değişiklik ara…
+1809	Arama sonuçları
+1810	Aranıyor…
+1811	Bu fiziksel sayfaya birden fazla orijinal EPUB işareti karşılık geliyor; tek bir kaynak konumu gösterilemiyor.
+1812	{0} kaynağı: {1}. {2}
+1813	Bşv. {0}
+1814	Buradaki kanonik başvurular (kaynak ve yazdırma sayfalarından bağımsız): {0}
+1815	{0} · EPUB sayfası belirleniyor
+1816	EPUB konumu kullanılamıyor · Kod geçersiz
+1817	EPUB konumu bilinmiyor
+1818	Konum, son geçerli Tasarım önizlemesine aittir; Kod taslağı geçersiz.
+1819	Seçili fiziksel PDF sayfası: {0} / {1}; El ile modunda bağımsız kalabilir.
+1820	Bu fiziksel sayfaya karşılık gelen orijinal EPUB işareti yok.
+1821	Bu konumda basılı EPUB sayfa işareti yok.
+1822	Kitap konumu yok.
+1823	Bir başvuru PDF’si açın.
+1824	Orijinal EPUB’daki basılı sayfa etiketi: {0}; kaynak: {1}; işaret: {2}
+1825	Orijinal kaynak: {0}; desteklenen paragraf/blok: {1}.
+1826	¶{0}
+1827	Paragraf bilinmiyor
+1828	EPUB sayfası belirsiz
+1829	PDF yüklenmedi
+1830	EPUB sayfası eşlenmedi
+1831	PDF sayfası {0}/{1}
+1832	Fiziksel PDF sırası: {0} / {1}. {2}
+1833	Konum bulunamadı: {0}
+1834	Konum kullanılamıyor
+1835	bilinmiyor
+1836	Basılı EPUB sayfa etiketi: {0}; işaret: {1}.
+1837	Okuma {0}
+1838	Metin seçin veya desteklenen bir paragrafa gidin.
+1839	Kaynak taslağı geçersiz. Basılı sayfa konumları son geçerli önizlemeden tahmin edilmez.
+1840	Bu kitapta daha sonra not başvurusu yok.
+1841	Bu kitapta daha önce not başvurusu yok.
+1842	Not başvurusu {0} / {1}
+1843	notu kitapta yok
+1844	Sonraki not
+1845	Önceki not
+1846	Notları göster
+1847	Kitabın içindekiler listesi
+1848	Bir başlığa gitmeden önce geçersiz kaynak taslağını düzeltin veya atın. Ana hat, son geçerli önizlemeyi gösterir.
+1849	Bu başlık mevcut taslakta değişmiş veya belirsiz. Kitap ana hattı yenilendi; mevcut başlığı yeniden seçin.
+1850	Değişiklik artık Değişiklikler listesinde değil; yeniden arayın.
+1851	Bu sonuç artık kullanılamıyor; yeniden arayın.
+1852	Arama başarısız oldu: {0}
+1853	Mevcut belge · önce orijinal veya revizyon kitap kaynağını seçin. PDF’de metin aranamaz.
+1854	Bu sürümde Bul özelliği yok.
+1855	Revizyon EPUB’u · {0}
+1856	{0}: {1}
+1857	Kaynak taslağı geçersiz; görüntülenen metinde arama yapılamıyor.
+1858	Görüntülenen metinde arama için HTML/XHTML içeriği gerekir.
+1859	Revizyon EPUB’u · önce bir revizyon açın.
+1860	Bu görünümde geri alınacak değiştirme yok.
+1861	{0} · {1} · satır {2}
+1862	yüklü kitaplar
+1863	Etkin doğrulama profili bu dipnot yapısına izin vermiyor.
+1864	Etkin doğrulama profili, dizin girdisi için gereken öğelere izin vermiyor.
+1865	Dipnot eklemek için imleci paragraf metninin içine, var olan bağlantıların dışına yerleştirin.
+1866	Dipnot hazırlanırken Revizyon veya taslakları değişti. Mevcut kaynakla yeniden deneyin.
+1867	Bu nota giden başvuru yok. Önce Kod görünümünde geçerli bir not başvurusu ekleyin.
+1868	Geçerli bir not başvurusu, dipnot gövdesi veya karşılıklı geri bağlantı seçin.
+1869	Dipnot bağlantısı, yerel bir XHTML dosyasındaki benzersiz bir kimliği hedeflemelidir.
+1870	Başvuru etiketini, dipnot metnini ve geri bağlantı etiketini girin.
+1871	Revizyonda yeniden numaralandırılacak numaralı not başvurusu yok.
+1872	Dizine eklenecek terimi seçin.
+1873	Kitapta işaretlenmiş dizin terimi yok.
+1874	Görüntüleyiciye bağlı PDF yok.
+1875	PDF görüntüsü için bellek ayrılamıyor.
+1876	PDF sayfasının görüntüsü çözülemiyor.
+1877	Hiçbir belgeyi hareket ettirmeden basılı bir EPUB işareti seçin. Ayarla / güncelle, işareti mevcut fiziksel PDF sayfasına bağlar.
+1878	Var olan PDF kalibrasyon çapaları
+1879	Yedek kaydırma
+1880	PDF’yi eşitleme grubuna ekle
+1881	PDF yüklenmedi.
+1882	Kaynak sayfa seçilmedi
+1883	Mevcut fiziksel PDF sayfasının isteğe bağlı, salt okunur önizlemesi. Küçük bir başvuru için genişletin veya tam kaynak sütunu için üçlü görünümü kullanın.
+1884	PDF kalibrasyonu için orijinal EPUB işareti
+1885	PDF kaynağı
+1886	PDF kaynağı önizlemesi
+1887	Fiziksel PDF sayfası
+1888	Ayarlamak veya kaldırmak için var olan bir çapayı seçin. Seçim, belge konumlarını değiştirmez.
+1889	Taranan sayfanın sol üst köşesinden ölçülen yüzdeleri girin. Bu el ile belirlenen bir başvurudur; OCR veya metinlerin aynı olduğunun kanıtı değildir.
+1890	PDF başvuru bölgesi
+1891	Başvuru dikdörtgeni · PDF sayfası {0}
+1892	Yükseklik
+1893	{0} (%)
+1894	{0}, PDF görüntüsünün yüzdesi olarak
+1895	Genişlik
+1896	X
+1897	Y
+1898	Başvuru dikdörtgenini ayarla
+1899	Tamamı sayfanın içinde olan, boş olmayan bir dikdörtgen kullanın.
+1900	Başvuru dikdörtgenini temizle
+1901	Sürekli PDF görünümü
+1902	PDF sayfasını sığdır
+1903	Sonraki PDF sayfası
+1904	PDF yüklenmedi
+1905	Üç kaynağı karşılaştırmak için taranmış orijinal PDF’yi açın.
+1906	PDF sayfası
+1907	PDF sayfaları kesintisiz tek sütunda gösteriliyor.
+1908	Gece renkleri (yalnızca görüntü)
+1909	/ {0}
+1910	PDF sayfası {0} görüntülenemedi. Yeniden denemek için “Bu PDF sayfasını yeniden görüntüle” komutunu kullanın.\n{1}
+1911	PDF’de her seferinde tek sayfa gösteriliyor.
+1912	Önceki PDF sayfası
+1913	PDF sayfası {0} görüntüleniyor…
+1914	Sayfayı yeniden dene
+1915	Başvuru dikdörtgenini ayarla…
+1916	PDF’yi yakınlaştır
+1917	PDF’yi uzaklaştır
+1918	PDF onayını temizle
+1919	PDF sayfası {0} ile yapılan el ile onayı kaldırın.
+1920	Uygulanmış bu değişikliği görünen tarama sayfasıyla el ile karşılaştırdığınızı açıkça kaydedin. Bu işlem revizyonu kabul etmez.
+1921	Sayfayı sığdır
+1922	PDF başvuru dikdörtgeni el ile ayarlandı · inceleme onayı kaydedilmedi
+1923	{0} numaralı değişiklik için el ile PDF onayı kaydedildi · fiziksel PDF sayfası {1}
+1924	Koordinatlara dayalı başvuru bölgesi yok.
+1925	Önce bir PDF açın.
+1926	PDF gece renkleri · yalnızca görüntü · orijinal PDF değişmedi
+1927	PDF’nin orijinal renkleri geri yüklendi · orijinal PDF değişmedi
+1928	PDF onayı temizlendi
+1929	 {0}.
+1930	PDF yüklenmedi. Salt okunur başvuru için kaynak taramayı açın.
+1931	Salt okunur PDF önizlemesi · fiziksel sayfa {0} / {1}. {2}.
+1932	Başvuru dikdörtgeni yok.
+1933	El ile ayarlanan başvuru dikdörtgeni; inceleme onayı kaydedilmedi.
+1934	{0} · PDF sayfası {1} / {2} · {3}
+1935	PDF önizlemesi yok.
+1936	Gece renkleri (yalnızca görüntü; taramanın orijinal renklerini görmek için kapatın)
+1937	Taramanın orijinal renkleri
+1938	 Kesikli dikdörtgen, gösterilen başvuru etiketinin okunduğu yeri belirtir.
+1939	El ile ayarlanan başvuru dikdörtgeni. Hiçbir değişikliği onaylanmış saymaz.
+1940	PDF’nin metin katmanı okunamadı; tarama yalnızca kalibre edilmiş sayfa işaretlerine göre eşitlenir.
+1941	Salt okunur PDF sayfası {0}.
+1942	PDF değişti veya dikdörtgen geçersiz. Başvuru bölgesini yeniden seçin.
+1943	Seçili değişikliği PDF ile onayla
+1944	{0} açık çapa. Ayarlamak veya kaldırmak için bir satır seçin.
+1945	Sayısal EPUB etiketleri için yedek kaydırma
+1946	Orijinal işaret eksik veya belirsiz · {0}
+1947	Açık çapa yok. Sayısal etiketler yedek kaydırmayı kullanır.
+1948	Bu konumda veya değişiklikte kaynak sayfa işareti yok. Bir orijinal EPUB işareti seçin.
+1949	PDF görüntülenemedi: {0}
+1950	Orijinaldeki mevcut konumdan / seçili değişiklikten
+1951	EPUB s. {0} → PDF {1} · {2}{3}
+1952	 · belirsiz işaret
+1953	 · eksik işaret
+1954	 · PDF dışında
+1955	Bu açık kalibrasyonu kaldırın; yedek eşleme uygulanabilir.
+1956	Tüm açık kalibrasyonları kaldırın; sayısal yedek kaydırma korunur.
+1957	Seçili EPUB işaretini mevcut fiziksel PDF sayfasına bağlayın.
+1958	Dayanak: EPUB s. {0} · {1} → PDF {2}.
+1959	Doğrudan kalibre edilmiş çapa.
+1960	→ kalibrasyon gerekli
+1961	Kalibre edilmiş çapaya göre sayısal etiket farkı.
+1962	Sayısal EPUB etiketi + yedek kaydırma {0:+0;-0;0}.
+1963	Kalibre edilmiş çapadan sonra işaret sırasıyla devam eder; basılı etiketler sayısal değil.
+1964	 · yüklü PDF’nin dışında
+1965	→ Fiziksel PDF sayfası {0}
+1966	Kesin bir geçerli eşleme yok.
+1967	EPUB s. {0} · {1}
+1968	Eksik işaret · {0}
+1969	Kalibrasyon için fiziksel PDF sayfası
+1970	PDF, {0} MiB sınırını aşıyor.
+1971	PDF’de okunabilir sayfa yok.
+1972	PDF aç
+1973	PDF değiştirildi · kalibrasyon yeni tarama için sıfırlandı
+1974	Taranmış PDF projeden kaldırıldı; değişikliği korumak için kaydedin.
+1975	Çapayı kaldır
+1976	Tarama, sayfa kalibrasyonu, dikdörtgenler ve onaylar projeden çıkar; karşılaştırma yeniden iki kitapla yapılır. Kitapların ikisi de diskteki PDF dosyası da değişmez.
+1977	Çapaları sıfırla
+1978	Çapayı ayarla / güncelle
+1979	Seçili değişikliği onayla
+1980	Kaynak PDF’yi değiştirmeden önce dosyanın yazılmasını bekleyin.
+1981	PDF onayını kaydetmeden önce revizyon taslaklarını uygulayın veya atın.
+1982	PDF sayfa çapasını kalibre et
+1983	PDF başvuru dikdörtgenini temizle
+1984	PDF’yi genişliğe sığdır
+1985	Sıfırlanacak açık çapa yok.
+1986	Önce orijinal bir PDF açın.
+1987	PDF sayfa çapasını kaldır
+1988	Bu PDF sayfasını yeniden görüntüle
+1989	PDF sayfa çapalarını sıfırla
+1990	Önce uygulanmış bir değişiklik seçin.
+1991	Önce orijinal bir sayfa işareti veya kaynak sayfası bilinen bir değişiklik seçin.
+1992	Önce belirsiz olmayan bir orijinal sayfa işareti seçin.
+1993	PDF başvuru dikdörtgenini ayarla
+1994	Önce orijinal PDF’yi üçlü karşılaştırmada gösterin.
+1995	Önce seçili değişikliğin fiziksel PDF sayfasını gösterin veya sayfa çapasını kalibre edin.
+1996	Başvuru dikdörtgenini ayarlamak veya temizlemek için PDF’yi tek sayfa görünümüne geçirin.
+1997	Bu işaretin açık çapası yok.
+1998	Seçili değişikliğin PDF ile el ile onayını aç/kapat
+1999	PDF gece renklerini aç/kapat (yalnızca görüntü)
+2000	Seçili PDF sayfasının görüntülenmesini bekleyin.
+2001	Taranmış PDF’yi kaldır
+2002	“{0}” aşaması {1} içinde taşınamıyor; seçicilerini ve konumunu denetleyin.
+2003	Bir otomasyon planında en fazla {0} aşama olabilir.
+2004	“{0}” aşaması “{1}” ile sınırlı, ancak bu, kitabın bir içerik belgesi değil.
+2005	Otomasyon planı için bir .bpautomation dosyası seçin.
+2006	Kurallar için bir .bprules dosyası seçin.
+2007	{0} numaralı stil değişikliği, kabul edilmemiş {1} numaralı değişikliğe dayanıyor.
+2008	“{0}” kuralında stil işlemi yok.
+2009	“{0}” kuralında seçici yok.
+2010	“{0}” kuralında “{1}” üzerinde çalıştırılamayan bir işlem var: özellik adı geçersiz ya da değer boş, dengesiz, uzak veya çalıştırılabilir.
+2011	“{0}” kuralında okunamayan bir seçici var: {1}
+2012	“{0}” kuralı bir sözde öğe seçiyor; bunun değiştirilecek style özniteliği yoktur.
+2013	Belge, doğru biçimlendirilmiş XHTML değil; bu nedenle sezgisel kurallarla okunmadı ve olduğu gibi kaldı.
+2014	{0} işareti kısa; normal metin de olabilir.
+2015	Yıldız işaretleri notlar ve süslemeler için de kullanılır.
+2016	İşaret, iki metin paragrafının arasında.
+2017	Bu belgede komşu paragrafların {0:P0} kadarı boş paragraflarla ayrılıyor.
+2018	Bloğun ardından gövde metni geliyor.
+2019	Blok büyük harflerle yazılmış.
+2020	{0}, genellikle tiresini koruyan bir önek.
+2021	Boş paragraf, bulunduğu kısmın başında veya sonunda.
+2022	Bu türden işaretlenmiş başlık henüz yok; bu nedenle düzey: {0}.
+2023	Sonraki blok bir rakamla başlıyor ({0}); bu, bir liste veya yeni bir cümle de olabilir.
+2024	Paragrafta metin veya başka içerik yok.
+2025	Blok bir başlık adı içeriyor: {0}.
+2026	Kitapta bu tür başlıklar zaten {0} düzeyini kullanıyor.
+2027	Blokta yalnızca bir bölüm numarası var ({0}).
+2028	Tireli {0} biçimi kitabın başka yerlerinde geçiyor (geçiş sayısı: {1}).
+2029	Tireli {0} biçimi kitabın başka yerinde geçmiyor.
+2030	Paragrafta satır sonları var; boşluklarla hizalanmış şiir olabilir.
+2031	Blok, önceki metinden ayrı duruyor.
+2032	{0} sözcükleri iki düz metin italik işareti arasında.
+2033	Birleşik {0} sözcüğü kitabın başka yerlerinde geçiyor (geçiş sayısı: {1}).
+2034	Birleşik {0} sözcüğü kitabın başka yerinde geçmiyor.
+2035	Satır, {0} içindeki tireyle bitiyor.
+2036	İlk blok, ortanca blok uzunluğunun {0:P0} kadarına ulaşıyor; satır birleştirme katsayısı {1:P0}.
+2037	Sonraki blok cümleyi sürdürüyor ({0}).
+2038	Tek başına bir Arap rakamı, OCR’nin metinde bıraktığı bir sayfa numarası da olabilir.
+2039	İşaret, iki metin paragrafının arasında değil.
+2040	Blok, cümlesi henüz bitmemiş bir metinden sonra geliyor.
+2041	İlk blok, cümlesi kapanmadan bitiyor ({0}).
+2042	Boş paragraf, başka bir boş paragrafın yanında.
+2043	Belgede {1} paragraf aynı biçimde {0} girintili.
+2044	Kitapta {1} ifade aynı biçimde {0} ile işaretlenmiş.
+2045	Paragrafta yalnızca {0} sahne arası işareti var.
+2046	İlk blok, ortanca blok uzunluğunun yalnızca {0:P0} kadarına ulaşıyor; bu, {1:P0} olan satır birleştirme katsayısının altında.
+2047	Yalnızca bu paragraf {0} girintili; bu, bilinçli bir hizalama olabilir.
+2048	Yalnızca bu ifade {0} ile işaretlenmiş; bu, metnin kendi karakteri olabilir.
+2049	Bağlı olduğu başlık, kendi numaralandırması olabilecek başka bir belgede.
+2050	{0} düzeyindeki başlık, {1} düzeyindeki bir başlığın altında ve bir düzey atlıyor.
+2051	Metinler arasındaki tek bir boş paragraf sahne arası olabilir.
+2052	Boş paragrafın kendi biçimlendirmesi var ({0}); bilinçli bir boşluk olabilir.
+2053	Paragraf, {1} genişliğinde {0} boşluk karakteriyle başlıyor.
+2054	Satır uzunluklarını karşılaştırmak için yeterli blok yok.
+2055	İlk blok iki noktayla bitiyor; bu, yeni bir bloğa da giriş olabilir.
+2056	{0} metnini işaretleri olmadan italik yap
+2057	OCR’nin böldüğü paragrafları birleştir: {0}
+2058	Bölünmüş {0} sözcüğünü birleştir
+2059	{0} içindeki tireyi koru ve bölünen parçaları birleştir
+2060	{0} metnini {1} düzeyinde başlık olarak işaretle
+2061	Kabul edilen sezgisel öneriler çakışıyor. Sezgisel işlemeyi yeniden çalıştırın.
+2062	Boş bir paragrafı kaldır
+2063	{0} metnini {1} düzeyinde başlık yap
+2064	Yazılmış girintiyi {0} CSS girintisiyle değiştir
+2065	{0} sahne arasını değiştir
+2066	Sahne arasının yeni metninde en fazla {0} karakter olabilir ve denetim karakteri bulunamaz.
+2067	Taşıma yazılamıyor: bir belge buna izin vermiyor veya taşınacak bir şey yok.
+2068	{0} numaralı değişiklik, {2} içindeki bir bağlantının gösterdiği “{1}” hedefini kaldırır. Önce bağlantıyı değiştirin veya bu değişikliği dışarıda bırakın.
+2069	{0} numaralı değişiklik, önce {1} numaralı değişikliğin değiştirdiği bir öğeyi değiştiriyor; {1} numaralı değişikliği de kabul edin.
+2070	“{0}” kuralında çalıştırılabilecek işlem yok. Bir öğe adı veya “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” ya da “unset NAME” yazın; betikler, olay işleyicileri, gömülü içerik ve uzak başvurular reddedilir.
+2071	Kabul edilen değişikliklerden sonra {0} dosyası doğru biçimlendirilmiş olmaz: {1}
+2072	{0} gezinti dosyası okunamıyor. HTML kurallarını uygulamadan önce onu onarın.
+2073	Öğe dönüştürmeleri {0} gezinti belgesini değiştiremez.
+2074	{0} hazırlanamadı: {1}
+2075	Otomasyon planı dosyası okunamıyor.
+2076	Otomasyon planı, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2077	Dosya, BookProof dönüştürme kuralları dosyası değil.
+2078	Dönüştürme kuralları dosyası {0} karakterden büyük.
+2079	Kurallar, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2080	{0} numaralı değişiklik, {1} numaralı değişikliğin yazdığı metni okuyor. {1} numaralı değişikliği de kabul edin veya {0} numaralı değişikliği dışarıda bırakın.
+2081	Her belgenin kendi yolu olmalıdır.
+2082	Her dönüştürme kuralının, en fazla {0} harf, rakam, tire veya alt çizgiden oluşan kendi kimliği olmalıdır.
+2083	Şu kimliğe sahip kural yok: {0}
+2084	“{0}” kuralının düzenli ifadesi {1}. karakter yakınında geçersiz.
+2085	“{0}” kuralı yalnızca listelenen dosyalara uygulanır, ancak listesi boş.
+2086	Dönüştürme kuralının en fazla {0} karakterlik bir adı olmalıdır.
+2087	“{0}” kuralında bulunacak metin yok.
+2088	“{0}” kuralının yeni metninde, XHTML metninde bulunamayacak bir karakter var.
+2089	“{0}” kuralının listesindeki {1}, kuralın değiştirebileceği XHTML içerik belgelerinden biri değil.
+2090	“{0}” kuralı ya her içerik belgesine uygulanmalı ya da birbirinden farklı dosya yolları listelemelidir.
+2091	“{0}” kuralı, {1} içindeki bir Unicode karakterini böler. Deseni tam karakterlerle eşleşecek biçimde düzeltin.
+2092	“{0}” kuralının deseni ve yeni metni ayrı ayrı en fazla {1} karakter olabilir.
+2093	“{0}” kuralı {1} üzerinde çok uzun sürdü ve durduruldu. Düzenli ifadesini basitleştirin.
+2094	“{0}” kuralı {1} sınırından fazla eşleşme buluyor. Desenini veya kapsamını daraltın.
+2095	“{0}” kuralının yeni metninde, doldurulamayan “{1}” kullanılıyor. Desendeki bir grup için $1 veya ${{name}}, eşleşmenin tamamı için $0, dolar işareti için $$ kullanın.
+2096	Otomasyon planı dosyasının sürümü {0}; bu uygulama bu sürümü okumaz.
+2097	Bu BookProof sürümü “{0}” dönüştürme kurallarını desteklemiyor.
+2098	{0} sürümündeki dönüştürme kuralları dosyaları desteklenmiyor.
+2099	“{0}” doğru biçimlendirilmiş XHTML değil; içinde arama yapılmadı. Satır {1}, sütun {2}: {3}
+2100	“{0}” XPath ifadesi “{1}” belgesinde durdu: tek belgede {2} ms süresini aştı. Çıktıda kullanılmadan önce ifadeyi daraltın.

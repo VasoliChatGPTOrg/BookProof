@@ -1,0 +1,300 @@
+4201	Etkin doğrulama profili, a öğelerine ve href özniteliklerine izin vermiyor.
+4202	Etkin doğrulama profili, bu komutun gerektirdiği tablo öğelerine veya özniteliklerine izin vermiyor.
+4203	Etkin doğrulama profili bu açıklama yazısı öğesine izin vermiyor.
+4204	Bu şeklin veya tablonun birden çok açıklama yazısı var. Açıklama yazısını düzenlemeden önce XHTML’ini düzeltin.
+4205	Bu yüklü kitaptan bir resim dosyası seçin.
+4206	Panoda tablo veya sekmeyle ayrılmış metin yok.
+4207	Kopyalanan tabloda birleştirilmiş hücreler var; satıra veya sütuna yayılan hücresi olmayan bir tablo kopyalayın.
+4208	Sayfa işareti meta verilerini düzenle
+4209	Resim boyutları pozitif tam piksel sayısı olmalı veya otomatik boyut için boş bırakılmalı.
+4210	İçe aktarılan resim 64 MiB dosya sınırını aşmamalı.
+4211	Bir PNG, JPEG, GIF veya WebP resmi seçin.
+4212	İmleci bir gövde paragrafına veya başlığa koyun. Yeni tablo o bloğun arkasına eklenir.
+4213	Düzenlemek için var olan tek bir bağlantıyı seçin veya bağlantısız satır içi içerik seçin. İç içe ve üst üste binen bağlantılar desteklenmez.
+4214	İmleci seçim yapmadan gövde metnine koyun veya var olan bir sayfa işaretini seçin.
+4215	Sayfa işareti hazırlanırken revizyon veya taslakları değişti. Mevcut kaynakla yeniden deneyin.
+4216	İşaret ID’si, XHTML belgesi içinde benzersiz olmalı.
+4217	İşaret ID’si için boşluk içermeyen geçerli bir XML adı girin.
+4218	Basılı sayfa etiketini girin.
+4219	Etkin doğrulama profili bu sayfa işareti düzenlemesine izin vermiyor.
+4220	Açıklama yazısını düzenlemek için bir şekil veya tablo seçin.
+4221	Bağlantı verilecek metni seçin veya imleci var olan bir bağlantının içine koyun.
+4222	Bölmek için imleci birden çok satıra veya sütuna yayılan bir hücreye koyun.
+4223	Önce imleci bir tablo hücresinin içine koyun.
+4224	Birleştirmek için bir tablonun iki veya daha fazla hücresini kapsayan metni seçin.
+4225	Desteklenen satır, sütun ve hücre sınırları içinde pozitif tablo boyutları belirtin; ekleme yerinde seçim olmamalı.
+4226	Seçili hücrelerin başlık türü, kapsamı veya başlık başvuruları farklı; tablo değiştirilmedi.
+4227	Birleştirme için tek bir satır grubu içinde bütün hücrelerden oluşan bir dikdörtgen gerekir; tablo değiştirilmedi.
+4228	Bir tabloda en az bir satır ve bir sütun kalmalı.
+4229	Bu tablonun satır, sütun veya yayılma yapısı desteklenmiyor ya da eksik. Tablo komutlarını kullanmadan önce Kod görünümünde düzenleyin.
+4230	Kitapta açıklama yazısı olan şekil yok.
+4231	Kaynak resmi güncelle
+4232	Kaynak bağlantıyı güncelle
+4233	Kaynak, seçim, hedef taslaklar veya profil değişti. Mevcut içerik için bağlantı düzenleyicisini yeniden açın.
+4234	Bağlantı etkin taslakta güncellendi. Geri al önceki işaretlemeyi geri yükler.
+4235	Kaynak, seçim, kitap dosyaları veya doğrulama profili değişti. Mevcut içerik için resim düzenleyicisini yeniden açın.
+4236	Resim ve manifest tek bir işlemde güncellendi. Geri al önceki kaynak durumunu geri yükler.
+4237	Resim öznitelikleri etkin taslakta güncellendi. Geri al önceki işaretlemeyi geri yükler.
+4238	Tablo etkin taslakta güncellendi. Geri al önceki içeriğini ve yapısını geri yükler.
+4239	Kaynak, seçim veya doğrulama profili değişti. Mevcut içerik için tablo düzenleyicisini yeniden açın.
+4240	Resim hizalaması uygulandı.
+4241	{0} hedefine çapraz başvuru taslağa eklendi.
+4242	Açıklama yazısı uygulandı.
+4243	Kitapta açıklama yazısı olan şekil yok, bu yüzden listelenecek bir şey yok.
+4244	Açıklama yazısı olan {0} şekil okuma sırasında listelenecek.
+4245	Açıklama yazısı olan {0} şekil okuma sırasında listelenecek. {1} şeklin benzersiz tanımlayıcısı yok ve bağlantısız listelenecek.
+4246	{0}. {1}  ({2})
+4247	{0} şekillik liste oluşturuldu.
+4248	Düzenleyici açıkken sayfa işaretinin bağlamı değişti. Daha yeni düzenlemeleriniz korundu.
+4249	Sayfa işareti güncellendi; metin ve sözcük aralıkları korundu.
+4250	Çapaya ad verilirken kaynak veya imleç değişti; hiçbir şey eklenmedi.
+4251	{0} çapası taslağa eklendi; bağlantılar artık onu hedefleyebilir.
+4252	Dipnot göndermesi kaldırıldı.
+4253	{0} belgede dipnotlar yeniden numaralandı.
+4254	Dipnotu kaldır
+4255	Seçili tablo, satırları ve açıklama yazısıyla birlikte silinsin mi?
+4256	Liste yapısı ortak taslakta güncellendi. Geri al kullanılabilir; kalıcı olması için uygulayın.
+4257	Bir işaret için PDF sayfası kullanmadan önce taranmış PDF’yi açın ve sayfalarını kalibre edin.
+4258	PDF sayfası {0} için kalibre edilmiş basılı etiket yok; bu sayfadan işaret eklemeden önce kalibre edin.
+4259	PDF sayfası {0} ile birden çok basılı etiket eşleniyor; etiketi işaret düzenleyicisinde seçin.
+4260	Seçili resim bu belgeden kaldırılsın mı? Resim dosyası kitapta kalacak.
+4261	Tabloyu sil
+4262	Açıklama yazısı ekle
+4263	Şekiller listesi
+4264	Resmi kaldır
+4265	Seçili resim kaldırıldı
+4266	Seçili tablo silindi
+4267	Taslağa tematik ayırıcı eklendi; Geri al onu ve varsa paragraf bölünmesini kaldırır.
+4268	Madde işaretli liste
+4269	Numaralı liste
+4270	Liste öğelerini girintile
+4271	Liste girintisini azalt
+4272	Son not
+4273	Tematik ayırıcı
+4274	Basılı sayfayı otomatik artır
+4275	İşaret için PDF sayfasını kullan
+4276	Etkin kaynağın yakınlaştırması
+4277	Kitap içeriği yerel olarak işlenir
+4278	Hesaplanan önizleme
+4279	Basamaklama
+4280	Alta yerleştir
+4281	Sola yerleştir
+4282	Sağa yerleştir
+4283	Yerleştirilen araçlar denetim içeriği gerektirir.
+4284	Bu sekmeyi taşımak için sürükleyin; ayrı pencere yapmak için çalışma alanının dışına sürükleyin.
+4285	Ayrı pencerede yüzdür
+4286	Paneli gizle
+4287	Paneli gizle (Görünüm’den yeniden açılır)
+4288	DOM
+4289	Geçersiz veya yinelenen durum öğesi: {0}.
+4290	Yerel işleme
+4291	Paneli taşı, yüzdür veya gizle
+4292	Seçili değişiklik yok.
+4293	Seçenekler ▾
+4294	Panel seçenekleri: {0}
+4295	Okuma yazı tipi ve yakınlaştırma ayarları uygulanmadan önce, seçim için hesaplanan yazar CSS’si. Karışık, seçili paragrafların farklı değerleri olduğu anlamına gelir.
+4296	Paneli sabitle
+4297	Yazdır
+4298	Okuma, düzenleme, karşılaştırma, doğrulama ve PDF görüntüleme kitap içeriğini yerel olarak işler.
+4299	Yakınlaştırmayı sıfırla
+4300	✓ Kaydedildi
+4301	Bir paragraf seçin
+4302	Yapısını incelemek için bir paragraf seçin.
+4303	İncelemek veya stil vermek için bir paragraf seçin.
+4304	Anlamsal yapı
+4305	Tasarım önizlemesi · kitap eylemi yok · yerel işleme
+4306	{0} taslak
+4307	{0} sorun
+4308	Yakınlaştır
+4309	Uzaklaştır
+4310	Grup ekle
+4311	Sekme ekle
+4312	Tüm kaynak taslaklarını uygula
+4313	Komutlar
+4314	Komut boyutu
+4315	Yalnızca simge
+4316	Büyük
+4317	Küçük
+4318	Çalışma alanını ve şeridi özelleştir
+4319	Sonra karar ver
+4320	Tüm sürümleri at
+4321	Taslak işareti, kaynak düzenlemelerinin henüz uygulanmadığını gösterir. Uygula, CSS ve etkin olmayan sekmeler dahil bekleyen her revizyon taslağını doğrulamadan sonra uygular. Kaydet projeyi yazar; Dışa aktar revizyonun bir kopyasını yazar. Bir taslağı uygulamak projeyi kaydetmez.
+4322	Revizyon kaynaklarını aç
+4323	söz dizimi hataları
+4324	söz dizimi hatası yok
+4325	Çoğalt
+4326	Geçmiş
+4327	bekleyen taslak yok
+4328	{0} · {1} · Geri al: {2} · Yinele: {3}
+4329	Etkin kaynak taslağı: {0}
+4330	Kullanılabilir geçmiş adımı yok.
+4331	söz dizimi hataları olan taslak
+4332	Çözülmemiş taslaklar uygulanmış geçmişi engelliyor.
+4333	Kod ve Tasarım, etkin kaynağın taslak geçmişini paylaşır. Uygulanmış revizyon işlemleri; düzeltmeler, değiştirmeler ve yapısal düzenlemeler için sınırlı tek bir Geri al/Yinele geçmişini paylaşır. Uygulanmış geçmişte ilerlemeden önce bekleyen tüm taslakları çözün.
+4334	Uygulanmış revizyon işlemi
+4335	kullanılabilir
+4336	kullanılamıyor
+4337	Revizyon işlemleri: {0} Geri al, {1} Yinele · {2:0.0} MiB saklanıyor · {3} eski kayıt noktası silindi.
+4338	söz dizimi hatası olmayan taslak
+4339	Düzen adı
+4340	Düzen; panelleri, boyutları ve kaynak görünümlerini saklar. Tercihlerinizle birlikte kaydedilir ve her projede kullanılabilir.
+4341	Bu adda kaydedilmiş bir düzen var. Kaydetmek onun yerine geçer.
+4342	Bu, yerleşik bir düzenin adı. Başka bir ad seçin.
+4343	Kaydedilmiş başka bir düzen bu adı taşıyor.
+4344	Ad çok uzun.
+4345	Kaydettiğiniz düzenleri yeniden adlandırın, kopyalayın veya silin. Yerleşik düzenler değiştirilemez.
+4346	Düzenleri yönet
+4347	Çalışma alanlarını yönet
+4348	Kendi çalışma alanlarınızı yeniden adlandırın, kopyalayın veya silin. Yerleşik çalışma alanları değiştirilemez.
+4349	Öne taşı
+4350	Arkaya taşı
+4351	Yeni grup
+4352	Yeni sekme
+4353	Bekleyen taslak yok. Uygulanmış proje değişikliklerinin yine de kaydedilmesi gerekebilir.
+4354	Henüz kaydedilmiş düzen yok. Eklemek için Mevcut düzeni kaydet’i kullanın.
+4355	Henüz kendi çalışma alanınız yok. Oluşturmak için Çalışma alanını ve şeridi özelleştir’i kullanın.
+4356	Söz dizimi hatası bulunmadı. Bu taslağın yine de uygulanması ve etkin doğrulama profilinin buna izin vermesi gerekir.
+4357	Seçili taslağı aç
+4358	{0} · {1} · {2}:{3}
+4359	{0} bekleyen taslak · {1} söz dizimi hatalı
+4360	Bekleyen taslaklar
+4361	Seçili gruba yerleştir
+4362	Proje kaydedildi
+4363	Projede kaydedilmemiş değişiklikler var.
+4364	Kaydedilmemiş çalışmayı kurtar
+4365	BookProof bu çalışmayı kapatmadan sona erdi. Kaydedilmemiş çalışma olarak açmak için bir sürüm seçin; geri yükleme projeyi kaydetmez ve Kaydet onu yalnızca siz istediğinizde yazar.
+4366	{0:g} · {1} · {2} taslak · {3} geçersiz
+4367	Kurtarma sürümleri
+4368	Yinele
+4369	“{0}” düzenini yeniden adlandır
+4370	Seçili sürümü geri yükle
+4371	Seçili taslakları uygula
+4372	Sil
+4373	Mevcut düzeni kaydet
+4374	Komutlarda ara…
+4375	Uygulanacak geçerli kaynak taslaklarını seçin. Seçilmeyen taslaklar bekler durumda kalır.
+4376	Geri al
+4377	Bilinmeyen komut: {0}
+4378	Kaydedilmemiş proje
+4379	Sekme veya grup adı
+4380	Çalışma alanı adı
+4381	Saklanan başka bir çalışma alanı zaten bu adı taşıyor.
+4382	Açılış sekmesi
+4383	Kendi sekmeleri, grupları ve komutları
+4384	Kendi sekmeleri
+4385	Yerleşik sekmeler
+4386	Sekmenin gösterildiği yer
+4387	Üst çubukta
+4388	Diğer sekmeler altında
+4389	Gizli
+4390	Boş başla
+4391	Sekmeleri sıfırla
+4392	Sekmeleri sıfırla, yerleşik çalışma alanının sekmelerini yeniden gösterir. Boş başla tüm sekmeleri kaldırır. İkisi de kendi sekmelerinizi kaldırır; Geri al onları geri getirir.
+4393	Seçili sekmenin şerit önizlemesi
+4394	{0:g} tarihli sürüm kurtarıldı · kaydedilmedi · Kaydet, projeyi istediğinizde yazar
+4395	Kurtarma sürümleri atıldı
+4396	{0} çalışma alanı açıldı. Komutlarından {1} tanesi burada bilinmiyor ve devre dışı gösteriliyor.
+4397	Çalışma alanı tercihlerle birlikte saklanamadı.
+4398	{0} için içe aktarma iptal edildi; saklanan çalışma alanları değişmedi.
+4399	{0} içe aktarılmadı: {1}
+4400	{0} çalışma alanı {1} dosyasından içe aktarıldı. Çalışma alanı seçicisinden açın.
+4401	{0} çalışma alanı içe aktarıldı. {1} komut burada bilinmiyor ve tanımda çözülmemiş olarak kalıyor: {2}.
+4402	{0} çalışma alanı saklandı ve açık. Taslaklar, geçmiş ve okuma konumları değişmedi.
+4403	{1} içindeki kayıtlı düzen, {0} çalışma alanı olarak içe aktarıldı.
+4404	{0} çalışma alanı açıldı. Taslaklar, geçmiş ve okuma konumları değişmedi.
+4405	Yüzdür
+4406	Gizle
+4407	{0} paneli · {1}
+4408	Panel seçenekleri
+4409	Sabitle
+4410	Göster
+4411	Sabitlemeyi kaldır
+4412	EPUB dışa aktarılamadı: {0}
+4413	Dışa aktarma engellendi: doğrulama hatalarını giderin veya profili açıkça değiştirin.
+4414	Proje kaydedilemedi: {0}
+4415	Sözlük dışa aktarılamadı.
+4416	Rapor dışa aktarılamadı: {0}
+4417	İncelenmiş EPUB dışa aktarıldı · proje ayrıca kaydedilir
+4418	İncelenmiş EPUB anlık görüntüsü dışa aktarıldı; daha yeni değişiklikler kaydedilmedi
+4419	Stil kitaplığı yazılamadı; hedef ve kitap değişmedi.
+4420	Doğrulama başarısız: {0}
+4421	Dışa aktarmadan önce mevcut dosya yazma işleminin bitmesini bekleyin.
+4422	Projeyi kaydetmeden önce EPUB dışa aktarımının bitmesini bekleyin.
+4423	Projeyi kaydetmeden önce rapor dışa aktarımının bitmesini bekleyin.
+4424	Alt+
+4425	{0} veya {1}
+4426	Ctrl+
+4427	 (Kitap’ta)
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	{0} yakınlaştırması · {1}
+4433	Yakınlaştırmak için bir kitap veya PDF seçin.
+4434	Mevcut oturum değiştiği veya bir dosya yazma işlemi başladığı için girişin açılması iptal edildi.
+4435	PDF değişimi onaylanırken proje değişti. Yeniden açın.
+4436	Revizyon bir EPUB olmalı. Mevcut oturum değiştirilmedi.
+4437	Başka bir proje açmadan önce dosya yazma işleminin bitmesini bekleyin.
+4438	Projeyi kapat
+4439	Belge görünümü tercihleri…
+4440	Arayüz dili
+4441	Uygulama
+4442	Kaydet ve dışa aktar
+4443	Kaynaklar
+4444	Yeni proje
+4445	EPUB aç
+4446	Orijinal kitabı aç
+4447	Orijinal PDF’yi aç
+4448	Proje aç
+4449	Proje
+4450	Proje özellikleri
+4451	Kayıtlı projeye dön
+4452	Projeyi kaydet
+4453	Projeyi farklı kaydet…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Ayarlar
+4457	{0}: {1}
+4458	Sistem
+4459	Tema
+4460	BookProof projesi
+4461	Son kullanılan öğe yok
+4462	Son dosyalar
+4463	Son projeler
+4464	{1} paneli: {0}
+4465	 Saklanan uygulanmış geçmiş: {0} anlık görüntü, {1} MiB; {2} eski anlık görüntü silindi. Boyutu sınırı aşsa bile en az bir anlık görüntü saklanır.
+4466	uygulanmış son kitap işlemini yinele.
+4467	Belge taslağı düzenlemesini yinele
+4468	etkin dosyanın taslak düzenlemesini yinele · Kod ve Tasarım tek geçmişi paylaşır.
+4469	Uygulanmış revizyon işlemini yinele
+4470	Orijinal salt okunurdur; düzenlenebilir taslak geçmişi yok.
+4471	uygulanmış son kitap işlemini geri al.
+4472	Belge taslağı düzenlemesini geri al
+4473	etkin dosyanın taslak düzenlemesini geri al · Kod ve Tasarım tek geçmişi paylaşır.
+4474	Uygulanmış revizyon işlemini geri al
+4475	Uyumluluk kopyası
+4476	Farklı bir dosya adıyla uyumluluk kopyası kaydet. Orijinal proje ayarlarının üzerine yazılması engellenir.
+4477	Geçerli taslakları uygula, doğrula ve incelenmiş ayrı bir EPUB kopyasını dışa aktar. Bu işlem projeyi kaydetmez.
+4478	Dışa aktarılıyor…
+4479	Son deneme başarısız oldu: {0} Hazır olduğunuzda yeniden deneyin.
+4480	Projede {0} bekleyen taslak var, söz dizimi hatalı olan: {1}. İncelemek veya aralarında gezinmek için Bekleyen taslaklar’ı açın. Uygula kaynak değişikliklerini onaylar; Kaydet projeyi yazar.
+4481	Proje: {0}
+4482	Geçerli taslakları uygulayarak taşınabilir projeyi kaydet. Dışa aktarma ayrı bir eylemdir.
+4483	Projede bekleyen içerik değişikliği yok.
+4484	Dışa aktarmayı yeniden dene
+4485	Kaydetmeyi yeniden dene
+4486	Kaydedilemedi
+4487	Kaydediliyor…
+4488	● Kaydedilmedi
+4489	Görünüş
+4490	Kaldırmadan önce bu kitabın taslaklarını uygulayın veya atın.
+4491	uygulayın.
+4492	dışa aktarın.
+4493	kaydedin.
+4494	Belge
+4495	EPUB’da bul
+4496	{0} dosyasındaki geçersiz taslağı düzeltin veya atın, sonra {1}
+4497	Engelleyen bir kaynak veya doğrulama hatası yok.
+4498	Proje kaydetmeden önce bir kitap veya kaynak PDF açın.
+4499	Raporunu dışa aktarmadan önce bir revizyon açın ve Doğrulama’yı çalıştırın.
+4500	Paneller

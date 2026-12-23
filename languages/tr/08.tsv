@@ -1,0 +1,300 @@
+2101	“{0}” XPath ifadesi öğe seçmek yerine bir sayı, metin veya doğruluk değeri hesaplıyor.
+2102	“{0}” geçerli bir XPath 1.0 ifadesi değil.
+2103	XPath ifadesi en fazla {0} karakter olabilir.
+2104	“{0}” XPath ifadesi, XPath 1.0 işlevi olmayan “{1}” işlevini çağırıyor.
+2105	“{0}” XPath ifadesi tek belgede {1} veya kitapta {2} sınırından fazla öğeyle eşleşiyor. Çıktıda kullanılmadan önce ifadeyi daraltın.
+2106	“{0}” XPath ifadesi {1} sınırından fazla farklı düzenli ifade sınıyor. Çıktıda kullanılmadan önce ifadeyi daraltın.
+2107	“{0}” XPath ifadesi, re:test işlevine “{2}” bayraklarıyla “{1}” değerini veriyor; bu, g ve i bayraklarını kullanan bir düzenli ifade değil.
+2108	“{0}” XPath ifadesi durdu: “{1}” düzenli ifadesi tek bir metinde {2} ms süresini aştı.
+2109	“{0}” XPath ifadesi, tanımlı olmayan “{1}” önekini kullanıyor. Tanımlı önekler: {2}.
+2110	“{0}” XPath ifadesi metin, öznitelik veya öğe olmayan başka düğümler seçiyor.
+2111	“{0}” XPath ifadesi “{1}” değişkenini kullanıyor; yapı algılamada değişken yoktur.
+2112	Yazdırma tanılamaları için bir .zip dosyası seçin.
+2113	Yazdırma çıktısı için bir .pdf dosyası seçin.
+2114	Yazdırma profili için bir .bpprint dosyası seçin.
+2115	Yazdırma raporu için bir .txt dosyası seçin.
+2116	“{0}” yedek kapak resmi bulunamadı. Çıktıda kitabın kendi kapağı kullanılır.
+2117	“{0}” yedek kapak resmi mutlak yolla belirtilmemiş. Çıktıda kitabın kendi kapağı kullanılır.
+2118	“{0}” yedek kapak resmi PNG, JPEG, GIF veya WebP değil. Çıktıda kitabın kendi kapağı kullanılır.
+2119	“{0}” yedek kapak resmi {1} MB’tan büyük. Çıktıda kitabın kendi kapağı kullanılır.
+2120	“{0}” yedek kapak resmi okunamıyor. Çıktıda kitabın kendi kapağı kullanılır.
+2121	Kitap metnini içeren BookProof yazdırma tanılamaları.\nBu dosyaları kaydeden kişi kitabın metnini eklemeyi seçti: bulgular, rapor ve saklanan aşamalar kitapta yazanları içerir. Dosyaları yalnızca kitabın paylaşılabileceği yerlerde paylaşın.\n
+2122	Kitap metnini içermeyen BookProof yazdırma tanılamaları.\nBu dosyalar yazdırma ayarlarını, yazılan PDF’nin denetimlerini, yazı tiplerini, sayfa kutularını ve resimlerini, ayrıca bulguların türlerini içerir. Serbest metin ayarları, bulguların açıklamaları, belge yolları ve saklanan aşamaların metin ve öznitelik değerleri çıkarılmış veya köşeli ayraç içindeki uzunluklarıyla değiştirilmiştir.\n
+2123	“{0}” yazı tipi ailesi yüklü değil ve kitapta da yok. Çıktıda yedek yazı tipi kullanılır.
+2124	“{0}” yazı tipinin lisansı gömmeye izin vermiyor (OS/2 fsType {1}).
+2125	“{0}” yazı tipinin lisansı yalnızca yazı tipinin tamamının gömülmesine izin veriyor (OS/2 fsType {1}); PDF ise yazı tiplerini yalnızca alt küme olarak gömer.
+2126	“{0}” yazı tipinin lisansı yalnızca bit eşlemlerin gömülmesine izin veriyor (OS/2 fsType {1}); PDF ise ana hatları gömer.
+2127	Dosya bir OPF paket belgesi değil.
+2128	OPF dosyasında yazdırmada kullanılan meta veri yok.
+2129	Yalnızca yazdırma CSS’si, satır {0}: @import kullanılmaz, çünkü yalnızca yazdırma CSS’si başka stil sayfası yüklemez.
+2130	Yalnızca yazdırma CSS’sinde kapanmayan bir blok, dize, açıklama veya ayraç var; hiçbir bölümü kullanılmaz.
+2131	Yalnızca yazdırma CSS’si, satır {0}: “{1}” kullanılmaz, çünkü yalnızca yazdırma CSS’si dosya belirtemez.
+2132	Yalnızca yazdırma CSS’si, satır {0}: {1} kullanılmaz. Yalnızca yazdırma CSS’si stil kurallarını, @media, @supports ve @page kurallarını kabul eder.
+2133	Yalnızca yazdırma CSS’si, satır {0}: “{1}” kullanılmaz, çünkü betik çalıştırabilir veya değerini bir kaçış dizisiyle gizliyor.
+2134	Yalnızca yazdırma CSS’si {0} karakterden uzun; hiçbir bölümü kullanılmaz.
+2135	Sayfa haritası, satır {0}: “{1}” bir hizalama değil; center, outside veya inside yazın.
+2136	Sayfa haritası, satır {0}: “{1}” bir ilk sayfa etiketi değil: none, en fazla {2} olan bir sayı veya en fazla {3} olan bir Romen rakamı yazın; başına önek koyabilirsiniz. Romen rakamından önceki önek harfle bitemez.
+2137	Sayfa haritası, satır {0}: “{1}” bir sayfa aralığı değil: fiziksel sayfalar 1 ile {2} arasında sayılır ve bir aralık başlangıcından önce bitemez.
+2138	Sayfa haritası, satır {0}: {1} sayfaları daha önceki bir satırda numaralandırılmış; bu aralık uygulanmaz.
+2139	Sayfa haritası, satır {0}: “{1}” bir sayfa aralığı, üst veya alt bilgi çeşidi ya da hizalama değil; uygulanmaz.
+2140	Sayfa haritası, satır {0}: “{1}” önceki bir satırda belirtileni yineliyor; uygulanmaz.
+2141	Sayfa haritasında {0} sınırından fazla ifade var; sınırdan sonraki ifadeler uygulanmaz.
+2142	Profil PDF/UA-1 belirtiyor, ancak dosya bu uyumluluğu bildirmiyor.
+2143	{0} × {1} mm
+2144	Dosya {0} uyumluluğu bildiriyor, ancak bununla çelişiyor: {1}
+2145	Profil {0} belirtiyor, ancak dosya {1} bildiriyor.
+2146	Dosya {0} uyumluluğu bildiriyor. Bu bildirim yazdırma motoruna aittir ve burada yalnızca yukarıdaki gerekler için denetlendi; veraPDF gibi bağımsız bir doğrulayıcı bu dosyayı denetlemedi.
+2147	Etiketli dosyada alternatif metni olmayan şekiller: {0}; kitaptaki resimlere onları betimleyen bir alternatif metin gerekir.
+2148	{0} yazı tipi dosyaya gömülü değil; görüntüleyici veya yazıcı onun yerine kendi yazı tipini kullanır.
+2149	Dosyadaki yazı tipleri: {0}, gömülü: {1}, alt küme olarak: {2}: {3}.
+2150	Etiketli dosyada düzey atlayan başlıklar: {0}.
+2151	Sayfa {0} üzerindeki bir resim {1} ppi ile yazdırılıyor ({4} × {5} mm alanda {2} × {3} px); bu, profilde belirtilen {6} ppi değerinin altında: kitaptaki resmin piksel sayısı yetersiz.
+2152	Dosyadaki resim yerleşimleri: {0}; en düşük çözünürlük {1} ppi; piksellerinden küçük çizilen resimlerin yeniden örnekleme hedefi: {2}.
+2153	yok, resimler kitaptaki gibi bırakılır
+2154	görüntüleyicilerden başlığını göstermelerini istemiyor.
+2155	yazı tiplerinin tümü gömülü değil.
+2156	dil belirtmiyor.
+2157	içeriğinin işaretli olduğunu belirtmiyor.
+2158	çıktı amacı belirtmiyor.
+2159	yapı ağacı yok.
+2160	XMP meta verileri yok.
+2161	Profil {0} mm taşma payı belirtiyor, ancak dosyada taşma kutusu yok: sayfaları kesim çizgisinde bitiyor.
+2162	yok
+2163	uyumluluk yok
+2164	Profil etiketli PDF istiyor, ancak dosyada yapı ağacı yok.
+2165	Dosyadaki sayfalar: {0}; ortam kutusu {1}, kesim kutusu {2}, taşma kutusu {3}.
+2166	Dosyanın {0}. sayfasının boyutu {1}; profil {2} × {3} mm belirtiyor.
+2167	Etiketli dosyada başlık hücresi olmayan tablolar: {0}.
+2168	Dosya etiketli: {0} yapı öğesi ({1}).
+2169	Gömülü kapak için geçerli bir dosya adı ve en fazla 1 MiB boyutunda desteklenen bir resim gerekir.
+2170	“{0}” yayın tarihi 2026-05-01 gibi bir tarih değil. PDF’de yayın tarihi belirtilmez.
+2171	Seçilen sayfalar belirtilmemiş. Bunları özel sayfa aralığına 5-9, 12 veya 20- gibi yazın ya da tüm sayfaları seçin.
+2172	Özel sayfa aralığındaki “{0}” sayfa belirtmiyor. 5-9, 12 veya 20- gibi sayfa numaraları ve aralıklar yazın.
+2173	“{0}” özel sayfa aralığı bu çıktının hiçbir sayfasını göstermiyor. Son sayfası: {1}.
+2174	“{0}” özel sayfa aralığı son sayfayı ({1}) aşıyor. Çıktı o sayfayla biter.
+2175	“{0}” derecelendirmesi 0 ile {1} arasında bir yıldız sayısı değil. PDF’de derecelendirme belirtilmez.
+2176	Profil kapağı dışarıda bıraktığı için yedek kapak resmi yazdırılmaz.
+2177	Kitabın kendi kapak sayfası var ve profil onu tercih ediyor; bu nedenle yedek kapak resmi yazdırılmaz. Yedek resmi yazdırmak için “Kaynak kapak resmini tercih et” ayarını kapatın.
+2178	Profil, kapağın yerine başlık sayfası oluşturduğu için yedek kapak resmi yazdırılmaz.
+2179	Bilinmeyen yazdırma ayarı: {0}
+2180	“{0}” yazdırma ayarı {1} değerini kabul etmiyor.
+2181	Kaldırılacak CSS özellikleri listesindeki “{0}” bir özellik adı değil; yoksayılır.
+2182	Açıklama
+2183	ISBN
+2184	Dil
+2185	Yayın tarihi
+2186	Yayıncı
+2187	Dizi
+2188	Özel kâğıt boyutunun kenarları {0} mm ile {1} mm arasında olmalıdır.
+2189	Yazdırma tanılamaları, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2190	Çıktıda yazılacak sayfa yok.
+2191	Yazılan PDF, içeriğini denetlemek için yeniden okunamıyor.
+2192	PDF, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2193	Dosya, BookProof yazdırma profili değil.
+2194	Yazdırma profili dosyası {0} karakterden büyük.
+2195	Yazdırma profili, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2196	Yazdırma profilinin en fazla {0} karakterlik bir adı olmalıdır.
+2197	Yazdırma profilinin dönüştürme kuralları geçerli değil.
+2198	Yazdırma raporu, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
+2199	En fazla {0} yazdırma profili saklanabilir.
+2200	{0} sürümündeki yazdırma profili dosyaları desteklenmiyor.
+2201	Her özel kenar boşluğu 0 ile {0} mikrometre arasında olmalıdır.
+2202	Bu bilgisayarda yazıcı hizmeti yok.
+2203	Yazıcı, yazdırma işini kabul etmedi: {0}
+2204	Yanıt vermiyor.
+2205	Tarayıcı çıktıyı göstermedi. Bu sayfanın sekme açmasına izin verin veya PDF’yi dışa aktar komutunu kullanıp dosyayı yazdırın.
+2206	{0} · {1} × {2} px, {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, sabit ekran yok
+2208	{0} ({1})
+2209	Taşı
+2210	Diğer adları: {0}.
+2211	Kendi boyutunuzun kenarları {0:0.###}–{1:0.###} {2} uzunluğunda olabilir.
+2212	“{0}” ile eşleşen kâğıt boyutu yok. Ölçüleri aşağıya yazabilirsiniz.
+2213	A5, JIS, ANSI, zarf, ölçü ara…
+2214	{0} · katalog
+2215	Özel {0}
+2216	Mimari (ARCH)
+2217	Kitap kesim boyutları
+2218	Kanada (CAN/CGSB)
+2219	Kartlar
+2220	Çin (GB/T 148)
+2221	Zarflar (C serisi, DL)
+2222	ISO A serisi
+2223	ISO B serisi
+2224	ISO kesilmemiş kâğıt (RA, SRA)
+2225	Japonya (JIS B serisi)
+2226	Kuzey Amerika
+2227	Fotoğraf boyutları
+2228	İsveç (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	sektör geleneği
+2232	zarf
+2233	tarihî
+2234	kesilmemiş
+2235	Özel ölçüler…
+2236	Diğer kâğıt boyutları…
+2237	Boyutu kullan
+2238	×
+2239	Özel yükseklik
+2240	Özel genişlik
+2241	Sık kullanılan kâğıt
+2242	Kâğıt biçimi
+2243	Kâğıdı ada, standarda veya boyuta göre bul
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Standart değil, sektör geleneği: matbaalar biraz farklı ölçülerde kesebilir.
+2247	Kendi ölçüleriniz.
+2248	{0}, yürürlükten kaldırılmış bir standart. {1} bu boyutu hâlâ tanımlıyor.
+2249	{0}, yürürlükteki bir standart.
+2250	{0}, yürürlükten kaldırılmış bir standart.
+2251	Kitap sayfası değil, zarf.
+2252	Kesilmemiş kâğıt; yazdırıldıktan sonra daha küçük boyuta kesilir.
+2253	Yazdırma için eklendi
+2254	Hazırlanan çıktı
+2255	Kaynak
+2256	Çalışma alanında karşılaştır
+2257	değişen bloklar: {0}
+2258	Bir değişikliği seçtiğinizde sayfası gösterilir. Enter veya çift tıklama, EPUB’daki kaynağını açar.
+2259	Değişiklik
+2260	Yazdırma dışında bırakıldı
+2261	Yazdırma için kitabın hiçbir bloğu değiştirilmedi. Tipografi ve sayfa ayarları sayfalarda görünür.
+2262	Yalnızca çıktıda; EPUB olduğu gibi kalır
+2263	s. {0}
+2264	Değişiklikler, çıktının tamamı hazırlanınca listelenir.
+2265	{0}. Kaynak: {1} Hazırlanan çıktı: {2}
+2266	[bölünmez boşluklar: {0}]
+2267	Yapı
+2268	Stil
+2269	Kitabın yazdırma için değiştirilen blokları: {0}. EPUB olduğu gibi kalır.
+2270	Metin
+2271	Hazırlık değişiklikleri
+2272	Yan yana 2 sayfa
+2273	Gerçek boyut
+2274	Tüm sayfalar
+2275	ASCII (kayıplı)
+2276	Kaynak yerinde
+2277	Başlangıç
+2278	Cilt kenarında
+2279	Kitap başlığı
+2280	Kitapçık
+2281	Her ikisi
+2282	Sayfanın altı
+2283	Ortala
+2284	Bölüm başlığı
+2285	cicero
+2286	cm
+2287	Sürekli
+2288	Mevcut sayfa
+2289	Özel
+2290	Bildirilen / otomatik
+2291	Ayrıntılı
+2292	aygıt px
+2293	didot
+2294	Son
+2295	Kitabın sonu
+2296	Bölümün sonu
+2297	Yaprağa sığdır
+2298	XPath kurallarını zorla
+2299	Başlıklardan oluştur
+2300	Oluşturulan başlık sayfası
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	İki yana yasla
+2305	Yatay
+2306	Sol
+2307	Uzun kenar
+2308	El ile
+2309	mm
+2310	Çoklu sayfa ızgarası
+2311	Yok
+2312	Normal
+2313	Kapalı
+2314	Çıkar
+2315	Sayfa sonu
+2316	Sayfa numarası
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Her bölümde yeniden başlat
+2323	Düz noktalama
+2324	Dikey
+2325	Koru
+2326	pt
+2327	Ön yüz
+2328	Sağ
+2329	Kural
+2330	Seçim
+2331	Sıralı
+2332	Sırp Kirili → Latin
+2333	Kısa kenar
+2334	16 sayfalık forma
+2335	32 sayfalık forma
+2336	Özel forma
+2337	Akıllı noktalama
+2338	Kitaptaki gibi
+2339	Kaynak / var olan
+2340	Üstte
+2341	İzleme
+2342	Var olanı kullan
+2343	UTF-16
+2344	UTF-8
+2345	Arka yüz
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Gerçek boyut
+2350	Dönüştürme kuralı ekle
+2351	Gelişmiş PDF ayarları
+2352	Yazdırma hizalaması: ortala
+2353	Yazdırma hizalaması: iki yana yasla
+2354	Yazdırma hizalaması: sola
+2355	Yazdırma hizalaması: sağa
+2356	Tüm dönüştürme kuralları
+2357	Cilt kenarı
+2358	Taşma payı ve yazıcı kenar boşlukları
+2359	Uzun sözcükleri böl
+2360	Sütun aralığı
+2361	Sütunlar
+2362	Öncesi ve sonrası
+2363	Hazırlık değişikliklerini karşılaştır
+2364	Yazdırılan içindekiler
+2365	Dönüştürme raporu
+2366	Kopya sayısı
+2367	Yazdırma kapağı
+2368	Kapak modu
+2369	Kesim işaretleri
+2370	Yazdırma CSS’si
+2371	Satır sonu tirelerini kaldır
+2372	Bölümleri algıla
+2373	Başlıkları algıla
+2374	Dönüştürme tanılamaları
+2375	Yazdır
+2376	Çift taraflı
+2377	PDF’yi dışa aktar
+2378	Sahte kenar boşluklarını kaldır
+2379	Stilleri filtrele
+2380	İlk resim ve alternatif metin
+2381	Yazdırmada ilk satır girintisi
+2382	Sayfayı sığdır
+2383	Yazdırma yazı tipi
+2384	Yazdırma yazı tipini büyüt
+2385	Yazı tipi ölçeği, aileler ve gömme
+2386	Yazdırma yazı tipini küçült
+2387	Yazdırma yazı tipi boyutu
+2388	Sayfa alt başlığı
+2389	Dipnotları yazdır
+2390	Cilt payı
+2391	Sayfa üst başlığı
+2392	Sezgisel işleme
+2393	Sezgisel işlemeyi etkinleştir
+2394	Heceleme
+2395	Montaj
+2396	Yazdırılan dizin
+2397	Girdi kodlaması
+2398	Hazırlık değişikliklerini incele
+2399	Yazdırma ayarları denetçisi
+2400	Birlikte tut

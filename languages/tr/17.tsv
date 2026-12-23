@@ -1,0 +1,300 @@
+4801	Bu kaynak bağlamında yerel XHTML tamamlaması yok
+4802	Dil hedefi okunuyor…
+4803	Kaynak öznitelikleri zaten biçimlendirilmiş
+4804	 / {0}; daraltmak için yazmaya devam edin
+4805	Kaynak bağlamı değişti; tamamlamayı yeniden isteyin.
+4806	Temizleme önizlemesi açıkken kaynak/bağlam değişti; yeni bir önizleme oluşturun.
+4807	Kaynak veya seçim değişti; yapısal komutu mevcut seçimle yeniden deneyin.
+4808	Kaynak, profil veya seçim değişti; dil düzenlemesi uygulanmadı.
+4809	Kaynak yapısı değişmedi
+4810	Kaynak yapısı etkin taslakta güncellendi · {0} bu düzenlemeyi geri alır
+4811	Kaynak etiketi öznitelikleri biçimlendirildi · metindeki boşluklar korundu · {0} bu düzenlemeyi geri alır
+4812	Hedefin dili değişmedi.
+4813	Etkin doğrulama profili şunlara izin vermiyor: {0}. Eklemek için profili açıkça değiştirin.
+4814	Temizleme önizlemesi bu taslakla eşleşmiyor.
+4815	Seçili paragrafın kaynakta tam bir hedefi yok.
+4816	Seçili içerik değişmedi.
+4817	Düzenlenebilir taslak
+4818	Salt okunur kaynak. Metni seçip kopyalayın; kitap içeriği burada düzenlenemez.
+4819	{0} kaynak kodu · {1} · {2}
+4820	{0} · {1} · kaynak satırı {2} · genel bakış gezinmesi
+4821	Uygulanmış kaynak
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Kaynak söz dizimi tanılaması
+4825	Kaynak hataları ve uyarıları · tam aralığı açmak için seçin. Taslak/uygulanmış etiketleri denetlenen metni belirtir; profil denetimleri ayrıdır.
+4826	Taslaklar
+4827	HTML’i düzenle
+4828	Kaynak düzenleyici
+4829	Kod ve Bölünmüş görünüm tercihleri…
+4830	Eksik kaynak söz dizimi rengi: {0}
+4831	CSS kaçışlı URL’ler için Kitap’ta dosyaya açıkça gitmek gerekir.
+4832	İmleci tam bir CSS url(...) veya tırnaklı @import başvurusunun içine koyun.
+4833	İmleci tam bir href, src, poster veya data öznitelik değerinin içine koyun.
+4834	İmleci tam bir yerel dosya başvurusu değerinin içine koyun.
+4835	Başvuru özniteliği yineleniyor; tek anlamlı bir başvuru kullanın.
+4836	Eşleşen kaynak etiketi veya ayracı aranıyor…
+4837	Yerel kaynak başvurusu çözümleniyor…
+4838	Kaynak veya imleç değişti; Satıra git’i mevcut düzenleyiciden yeniden deneyin.
+4839	{0} · {1} · kaynak {2}:{3}
+4840	CSS ayraçlarının dizinlenmesi bölge sınırına ulaştı. Açık kaynak koordinatları kullanın.
+4841	İmleci eşi olan bir CSS ayırıcısının üzerine koyun.
+4842	Eşleşen CSS ayracı
+4843	Kaynak veya imleç değişti; eşleşen kaynağa gidilmedi.
+4844	Kendini kapatan etiket · ayrı kapanış etiketi yok
+4845	Eşleşen XML etiketi · {0}
+4846	Kaynak veya imleç değişti; başvuruya gidilmedi.
+4847	{0} · {1} · salt okunur dosya meta verileri
+4848	Hedef kaynakta geçersiz bir taslak var. Bir bölüme gitmeden önce onu düzeltin.
+4849	Kaynak veya hedef değişti; başvuruya gidilmedi.
+4850	{0} · {1}{2} · yerel başvuru açıldı
+4851	Önce dönüştürülecek kaynak aralığını seçin.
+4852	Biçimlendirmeden sonra hâlâ {1} sütundan uzun olan satırlar: {0}.
+4853	Kaynak satır sınırını biçimlendir.
+4854	Öznitelikler, yeniden adlandırılan ID’nin tüm başvurularıyla birlikte değişti. Geri al değişikliği geri çevirir.
+4855	Öznitelikler uygulanmadan önce seçim değişti.
+4856	Öznitelikler değiştirilemedi: {0}
+4857	Öznitelikler değişmedi.
+4858	Dil seçili aralığa uygulandı.
+4859	Kitap değişti. Gezinmek için dil dökümünü yeniden açın.
+4860	Kaynak tanılaması açılamadı: {0}
+4861	Kaynak tanılaması güncel değil; mevcut hatayı seçin.
+4862	{0} · {1} · kaynak hatası {2}:{3}
+4863	Kaynakta gezinme kullanılamıyor: {0}
+4864	Paragraf sonu eklendi.
+4865	Paragraflar birleştirildi.
+4866	Satır sonu eklendi.
+4867	Seçili bloklar düzenlendi.
+4868	Seçili öğenin özniteliklerini düzenle
+4869	{0} içinde kaynak tanılaması yok.
+4870	XHTML adlarını, sınıflarını, ID’lerini, bağlantılarını ve dosyalarını tamamla
+4871	Bu XML/CSS dosyası için Kod ve Bölünmüş görünüm tercihlerinde katlamayı etkinleştirin.
+4872	Mevcut ham kaynakta bul
+4873	Dilini değiştirmeden önce etkin XHTML taslağını düzeltin.
+4874	Yapıyı değiştirmeden önce geçersiz kaynak taslağını düzeltin.
+4875	Dönüştürmeden önce geçersiz kaynak taslağını düzeltin.
+4876	Kaynağı biçimlendir
+4877	Metni değiştirmeden XHTML özniteliklerini biçimlendir
+4878	Eşleşen XML etiketine veya CSS ayracına git
+4879	Kaynak satırına ve sütununa git
+4880	Etiket eşleştirme için XML veya XHTML kaynağı gerekir.
+4881	Yerel kaynak başvurusunu aç
+4882	Stil sayfası kaynağını aç
+4883	HTML temizleme dönüşümlerini önizle
+4884	Kapsayan kaynak etiketini yeniden adlandır
+4885	Mevcut ham kaynakta değiştir
+4886	Önce Tasarım veya Kod görünümünde bir revizyon paragrafı seçin.
+4887	Tasarım görünümünde bir revizyon paragrafı seçin veya Kod imlecini bir öğeye koyun.
+4888	Önce yazılabilir bir revizyon XHTML dosyası seçin.
+4889	Önce Kod veya Bölünmüş görünümde yazılabilir revizyon XHTML’i seçin.
+4890	Mevcut HTML belgesinin dilini ayarla
+4891	Seçili XHTML öğesinin dilini ayarla
+4892	Kaynak katlaması yenileniyor; kısa süre sonra yeniden deneyin.
+4893	Bu revizyonda stil sayfası dosyası yok.
+4894	Bu kaynakta katlanabilir, çok satırlı tam bölge yok.
+4895	Bu kaynak salt okunur. İncelemek için Bul’u kullanın; değiştirme için yazılabilir revizyon XHTML’i gerekir.
+4896	Mevcut kaynak katlamasını aç/kapat
+4897	Kapsayan satır içi kaynak öğeyi çöz
+4898	Önce metin içeren bir kitap dosyasında Kod veya Bölünmüş görünümü kullanın.
+4899	Kaynak seçimini satır içi etiketle sar
+4900	Yapıştırma seçenekleri açıkken kaynak veya seçim değişti. Daha yeni düzenlemeleriniz korundu.
+4901	Pano içeriği revizyon taslağına eklendi.
+4902	Tasarım, Kod veya Bölünmüş görünümde bir XHTML paragrafı seçin.
+4903	Kaynağı doğrula
+4904	Kaynak işlemi kapsamı
+4905	Yazarken tamamla
+4906	Etiketler ve öznitelikler yazılırken tamamlama önerilir.
+4907	Tamamlama yalnızca istendiğinde önerilir.
+4908	Satır içi biçimlendirmeyi aç/kapat
+4909	İşaretlemeyi kesmeden, desteklenen XHTML gövde metnini seçin.
+4910	Seçim bir XML karakter başvurusunu bölüyor. Karakterin tamamını seçin.
+4911	sr-Latn, sr-Cyrl veya en-GB gibi doğru biçimlendirilmiş bir BCP 47 dil etiketi girin. Boş dil ayarı için Devral veya Bilinmeyen’i kullanın.
+4912	Dil etiketleri en fazla {0} karakter olabilir.
+4913	Oluşturulan biçimlendirme sınıflarını normalleştir
+4914	Kapanış etiketini kaldır
+4915	Açılış etiketini kaldır
+4916	Önce biçimlendirilecek metni seçin.
+4917	Seçim bir Unicode karakterini bölüyor.
+4918	Kaynak seçimi güncel değil.
+4919	Bu kaynak bir temel URI bildiriyor. Dosyalarına gitmek için Kitap’ı kullanın; göreli çözümleme varsayılmaz.
+4920	{0} StarDict dosyası eksik.
+4921	{0} StarDict dosyası, desteklenen {1} MB boyutundan büyük.
+4922	{0} StarDict dosyası hasarlı.
+4923	Bir StarDict sözlüğünün .ifo dosyasını seçin.
+4924	{0}, StarDict sözlük bilgi dosyası değil.
+4925	StarDict “{0}” sürümü desteklenmiyor.
+4926	Dışa aktarma yolu çözümlenemiyor: {0}
+4927	Dosya hasarlı: {0} uzunluğu arşivde belirtilenle aynı değil.
+4928	Bir stil için geçerli tek bir sınıf adı gerekir.
+4929	Bu sınıf zaten başka bir adlandırılmış stile ait.
+4930	Gövde metni
+4931	{0}, {1} içinde uygulanamıyor: {2} içindeki bildirim ({3}) seçili içeriği belirliyor. O kuralı ayarlayın veya başka bir değer seçin.
+4932	Doğrudan biçimlendirme için düzenlenebilir bir revizyon EPUB’u gerekir.
+4933	{1} içinde {0} için istenen değer, desteklenen CSS modelinde çözümlenemiyor. Hiçbir şey değiştirilmedi.
+4934	Oluşturulan “{0}” doğrudan biçimlendirme stil sayfası, biçimlendirme komutları dışında değiştirildi. Var olan CSS’si korundu.
+4935	Oluşturulan “{0}” doğrudan biçimlendirme stil sayfası hasarlı. Yeniden doğrudan biçimlendirme uygulamadan önce onu Kod görünümünde onarın veya geri yükleyin.
+4936	Doğrudan biçimlendirme stil sayfasını kitabın head içindeki diğer stillerinden sonra bağla.
+4937	Paragraf stili uygulamadan önce XHTML taslağını düzeltin.
+4938	Başlık {0}
+4939	Resim içe aktarılırken revizyon değişti. Mevcut kitabınız ve taslaklarınız korundu.
+4940	Adlandırılmış stiller yalnızca revizyon EPUB’unu değiştirebilir.
+4941	{0} belgesinde stil sayfası bağlantısı için XHTML head öğesi gerekir.
+4942	Hesaplanan görünüşü korunamayan dönüşümler atlandı.
+4943	Bitişik ve eşdeğer oluşturulmuş span öğelerini birleştir
+4944	Gereksiz oluşturulmuş span öğesini kaldır
+4945	Betikler veya okunamayan XML, oluşturulan sınıflara başvurabileceği için kullanılmayan kurallar korundu.
+4946	Atlandı: kaynak işaretlemesi, yazar seçicileri, koşullu kurallar veya desteklenmeyen CSS, görünüşün aynı kaldığının güvenle gösterilmesini engelliyor.
+4947	Oluşturulan temeli görsel kalın veya italik işaretlemeyle paylaş
+4948	Resim eklemek için imleci gövde metnine koyun veya özniteliklerini düzenlemek için var olan bir resmi seçin.
+4949	Alıntı
+4950	Bir XHTML paragrafı seçin.
+4951	Değeri olan en az bir desteklenen doğrudan biçimlendirme özelliği seçin.
+4952	{0} adında başka bir stil zaten var.
+4953	Bir stil için en fazla {0} karakterlik bir ad ve kalıcı bir ID gerekir.
+4954	Desteklenen CSS modeli, yerel geçersiz kılmaları temizlerken görünüşün eşdeğer kalacağını belirleyemedi. Hiçbir değişiklik uygulanmadı.
+4955	Güncelleme hazırlanırken seçili içerik veya adlandırılmış stil değişti. Mevcut seçimi yeniden önizleyin.
+4956	Alt başlık
+4957	Stil uygulanırken belge değişti. Taslaklarınız korundu; paragrafı seçip yeniden deneyin.
+4958	Oluşturulan adlandırılmış stil sayfası, stil düzenleyicisi dışında değiştirildi; stilleri düzenlemeden önce onu koruyun ve kaynakta inceleyin: {0}
+4959	Adlandırılmış stil artık yok.
+4960	Adlandırılmış stiller kataloğu hasarlı: {0}
+4961	Paragraf seçimi güncel değil; yeniden seçin.
+4962	Karakter biçimlendirmesi uygulanmadan önce metin değişti. Yeniden seçin.
+4963	Desteklenmeyen paragraf stili etiketi.
+4964	Desteklenmeyen {0} değeri: {1}
+4965	Etkin kaynak taslağı geçersiz; Kod görünümünden hizalamadan önce düzeltin.
+4966	Kilitli eşitleme: gezinmeyi izle
+4967	Elle eşitleme: bağımsız konumları koru
+4968	Etkin belgede anlamsal bir konum yok. Metin seçin veya bir paragrafa kaydırın.
+4969	Eşitlemeden önce seçili her kitap kaynağında bir belge açın.
+4970	Seçili kaynaklar hizalandı · PDF bağlantısı sayfa çapalarını kullanıyor
+4971	Eşitlemek için en az iki seçili kaynağı gösterin ve yükleyin.
+4972	PDF + Orijinal + Revizyon
+4973	Orijinal + Revizyon
+4974	Eşitleme grubu: Orijinal + Revizyon
+4975	Eşitleme grubu: PDF + Orijinal
+4976	Eşitleme grubu: PDF + Orijinal + Revizyon
+4977	Eşitleme grubu: PDF + Revizyon
+4978	Kilitli — gezinmeyi izle
+4979	Elle — istendiğinde hizala
+4980	PDF: sayfa kalibrasyonu gerekiyor
+4981	PDF: kaynakta sayfa işareti yok
+4982	Orijinal: tek anlamlı metin/sayfa çapası yok
+4983	Revizyon: tek anlamlı metin/sayfa çapası yok
+4984	Etkin kaynağa göre şimdi eşitle
+4985	PDF + Orijinal
+4986	PDF + Revizyon
+4987	Bu kitaplar için eşitleme hazırlanıyor…
+4988	PDF: taramanın metninde bu pasajla eşleşen sayfa yok
+4989	Yumuşak eşitlenmiş kaydırma
+4990	Kaydırmayı eşitle
+4991	Eşitleme
+4992	Eşitleme başarısız: {0}
+4993	Etkin bölme, görünür eşitleme grubunun dışında.
+4994	İncelenmiş tipografi düzeltmesini uygula
+4995	ASCII yazımı
+4996	Kayıplı: ASCII yazımı, kendisinden geri getirilemeyecek işaretleri veya harfleri düşürür.
+4997	Yazıldığı gibi bırakıldı: sözcükte ASCII yazımı olmayan harfler var.
+4998	Kurallı Unicode normalleştirmesi
+4999	{0} · {1} → {2}
+5000	Sunum bitişik harfini aç
+5001	OCR’nin böldüğü olası satırı birleştir
+5002	Bu karakteri eklemek için imleci seçim yapmadan XHTML gövde metnine koyun.
+5003	Düz noktalama
+5004	Yazıldığı gibi bırakıldı: bu metnin dilindeki tırnak işaretleri bilinmiyor. Dili bildirin veya düz noktalamayı seçin.
+5005	Yazıldığı gibi bırakıldı: bu tırnak işaretinin eşi yok veya alıntıyı hem açıyor hem kapatıyor olabilir.
+5006	İsteğe bağlı tireyi kaldır
+5007	Bu dil için açıkça bir tırnak kuralı seçin.
+5008	Düzeltme kapsamı olarak yazar metnini seçin veya mevcut HTML dosyasını belirleyin.
+5009	Sırpça harf çevirisi
+5010	Büyük/küçük harf değişikliği
+5011	XHTML satır {0}, sütun {1} yerinde doğru biçimlendirilmediği için metin değiştirilemiyor. Hiçbir şey değiştirilmedi.
+5012	Yazıldığı gibi bırakıldı: değişiklik bu metnin içindeki işaretlemeyi taşımak zorunda kalırdı.
+5013	Bu sözcüğü denetleyin: tek harf olarak okunan lj, nj veya dž içinde bir ön ek bitiyor olabilir.
+5014	Yazıldığı gibi bırakıldı: sözcükte Sırp alfabesi dışında karakterler var; örneğin yabancı bir sözcük, formül veya rakam içeren bir ad.
+5015	Bu sözcüğü denetleyin: Latin harfleriyle kalan bir Roma rakamı olabilir.
+5016	Önizleme düzeltme sınırını aşıyor. Daha küçük bir aralık seçin.
+5017	Çizgi yerine kullanılan tire
+5018	Düz kesme işareti
+5019	Düz tırnak işareti
+5020	Üç nokta
+5021	Bölünmez boşluk veya isteğe bağlı yumuşak tire seçin.
+5022	Boşlukları normalleştir
+5023	Birlikte gelen bir lisans eksik.
+5024	Görünüş: {0} · yerel işleme
+5025	BookProof
+5026	Tasarım veya Bölünmüş görünümde kullanılabilir; kaynak kodu süreklidir.
+5027	Kitap
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Birlikte gelen kitaplar beklenen editoryal farkları üretmedi.
+5032	Değişikliğe gidilemedi: {0}
+5033	 · denetlenen kaynak seçili
+5034	Ham kaynak görünümü. Anlamsal değişiklikler Değişiklikler’de belirtilir; görsel fark işaretleri için Tasarım veya Bölünmüş görünümü kullanın.
+5035	Sürekli düzenleyici akışında görüntülenen yaprak numarası yoktur.
+5036	Dosya açılamadı: {0}
+5037	Demo
+5038	Demo yüklenemedi: {0}
+5039	Demo yüklendi · yerel işleme
+5040	Tasarım ve Bölünmüş görünüm HTML/XHTML belgelerinde kullanılabilir. Bu dosya Kod görünümünü kullanır.
+5041	Tasarım görünümünde kaldırılan orijinal metnin üstü, eklenen revizyon metninin altı çizilir. Renk ek bir ipucudur. Değişiklikler de metni Eklendi, Kaldırıldı veya Değişti olarak belirtir.
+5042	At
+5043	Bu taslağı at
+5044	Kitap renklerini veya PDF taramasını değiştirmeden koyu belge kâğıdı göster.
+5045	{0} · {1}
+5046	Belgeler
+5047	Düzenlenen bu bölme, taslağını veya son geçerli önizlemesini uygulanmış fark işaretleri olmadan gösterir. Karşılaştırma ve Değişiklikler uygulanmış kaynakları kullanır.
+5048	Düzenlenebilir · ortak taslak
+5049	Yazı tipleri
+5050	Yardım
+5051	HTML KAYNAĞI
+5052	Resimler
+5053	Denetçi
+5054	Denetçi gizlendi · Paneller veya Komutlarda ara ile yeniden gösterilebilir
+5055	Arayüz dili: {0} · BookProof yeniden başladığında uygulanır · kitap dili değişmedi
+5056	Geçersiz Studio yapılandırması. Pencere boyutları, işlem gecikmeleri ve PDF görüntüleme/önbellek sınırları geçerli pozitif değerler olmalı; geciktirme süreleri sıfır olabilir.
+5057	Dil…
+5058	Lisanslar ve üçüncü taraf bildirimleri
+5059	Açık belge kâğıdı
+5060	Bağlı önizleme · düzenlenebilir
+5061	Birlikte gelen dosya eksik: {0}
+5062	Platformun PDF/resim/yazı tipi doğrulaması başarısız.
+5063	Platformun SVG görüntüleme doğrulaması başarısız.
+5064	Platformun metin şekillendirme doğrulaması başarısız.
+5065	PDF yok
+5066	EPUB düzenleyicisi
+5067	Stil sayfasını aç
+5068	Açıldı: {0}
+5069	Orijinal PDF
+5070	PDF
+5071	PDF hizalama
+5072	PDF yakınlaştırması
+5073	package.opf
+5074	PDF · {0} · Salt okunur · PDF sayfası {1} / {2} · {3}
+5075	3 yönlü PDF
+5076	BookProof · Tasarım önizlemesi
+5077	Proje anlık görüntüsü kaydedildi; daha yeni değişiklikler kaydedilmedi
+5078	Salt okunur orijinal
+5079	Kurtarma sürümü yazılamadı: {0}
+5080	Kurtarma sürümü geri yüklenemedi: {0}
+5081	Düzenleyici yaprağı {0}/{1}
+5082	Görüntülenen düzenleyici yaprağı: {0} / {1}; bu sayfalama yalnızca görünüm içindir.
+5083	Kaydetmeden değiştir
+5084	Kaynak PDF’yi değiştir
+5085	Görünür kaynakları, düzenleyicilerini değiştirmeden boyutlandır.
+5086	 · dosya açıldı; tam aralık bildirilmedi
+5087	REVİZE EPUB
+5088	Farklı kaydet
+5089	Projeyi kaydet, sonra kapat
+5090	Devam etmeden önce mevcut proje kaydedilsin mi? Kaydet tüm kaynak taslaklarını içerir. At, açık ve etkin olmayan dosyalardaki uygulanmamış tüm kaynak taslaklarını atar. İptal mevcut oturumu korur.
+5091	PDF’yi değiştirmeden önce mevcut proje kaydedilsin mi? Kaydetmeden değiştir, tüm kitap taslaklarını korur ama yeni tarama için kalibrasyonu ve PDF doğrulamasını sıfırlar.
+5092	Kitabı kendi sayfa işaretlerinden basılı sayfalarına böl; işareti olmayan kitap tek yaprak kalır
+5093	İsteğe bağlı cetveli göster
+5094	 · katlama/eşleştirme kullanılamıyor
+5095	Kaynak sütunları dengelendi
+5096	 · en fazla {0} bölge
+5097	Kaynak katlaması güncellendi · kitap metni ve taslak geçmişi değişmedi{0}
+5098	{0} · {1} · Kaynak {2}:{3}
+5099	\nEn fazla {0} katlama bölgesi ve etiket/ayraç çifti dizinlenir.
+5100	 · katlama/vurgu bölgesi sınırına ulaşıldı

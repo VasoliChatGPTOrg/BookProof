@@ -1,0 +1,300 @@
+601	Salt okunur · Geçersiz kaynak
+602	{0} — bu kitapta
+603	{0} — genel CSS ailesi
+604	{0} — yüklü değil
+605	Yalnızca etkin kitap kaynağı. Görünüm pikselleri okuma geometrisini belirler; basılı sayfa etiketlerini veya dışa aktarılan CSS’yi belirlemez.
+606	Görünümü uygula
+607	Kitap yazı tipi
+608	EPUB tipografisi
+609	Alt kenar boşluğu
+610	Ortala
+611	Kod, Tasarım’ın üstünde
+612	Kod ve Bölünmüş görünüm tercihleri
+613	Kod, Tasarım’ın yanında
+614	Kod yazı boyutu
+615	Kod yazı boyutu · etkin dosya
+616	Kod ölçeği (%) · belge yakınlaştırmasıyla çarpılır
+617	Kod ölçeği yüzdesi
+618	CSS rengi (#RRGGBB)
+619	Belge görünümü tercihleri
+620	Her kenar boşluğu, kâğıdın ilgili boyutunun en çok %30’u olabilir.
+621	XML/CSS katlamayı etkinleştir
+622	Kitabın CSS’sini izle
+623	Yazı tipi
+624	Eşleşen XML etiketlerini / CSS ayraçlarını vurgula
+625	Girinti sütunları · Tab / Shift+Tab taslağı düzenler
+626	İki yana yasla
+627	Eş aralıklı
+628	Yansız denetim
+629	Bu dosya için isteğe bağlı satır haritası. Metni değiştirmeden kaynak satırlarında gezinmek için tıklayın veya ok tuşlarını kullanın.
+630	Kâğıt yüksekliği
+631	Kâğıt genişliği
+632	Tipografi
+633	Okuma yazı tipi
+634	Okuma kenar boşlukları
+635	Eş aralıklı
+636	Okuyucu; metnin boyutunu, aralığını ve genişliğini kitabın tek bir baytını değiştirmeden seçer.
+637	1 Dipnot, gövde metninden daha küçük dizilir.
+638	İkinci paragraf, paragraflar arasındaki boşluğu ve seçilen genişlik ile hizalamada satırların nasıl bölündüğünü gösterir.
+639	Bir sayfanın ölçüsü
+640	Sans serif
+641	Sepya
+642	Serif
+643	Okuma ayarları
+644	Okuma yakınlaştırması (%)
+645	Kâğıdı bölme genişliğine göre yeniden akıt
+646	Yeniden akıtma, metni bölmenin içinde kaydırır. Sabit kâğıt genişliği yatay kaydırmaya olanak verir. Kod ve PDF kendi düzenlerini korur.
+647	Kâğıdı ve yakınlaştırmayı sıfırla
+648	Okuma stili
+649	Sans
+650	Serif
+651	Girinti kılavuzlarını göster
+652	Kaynağa genel bakışı göster
+653	Kaynağa genel bakışı göster (satır haritası)
+654	Bölünmüş düzen
+655	Bölünmüş düzen · etkin kitap kaynağı
+656	Üst kenar boşluğu
+657	En büyük metin genişliği (px)
+658	Her iki Tasarım bölmesinde aynı yazı tipini, yakınlaştırmayı ve sütun genişliğini kullanın. Noktalı kenarlar karşılığı olmayan içeriği gösterir. Boşluklar bir sonraki güvenilir eşleşmeyi hizalar. Kitap stilleri ve PDF kendi ayarlarını korur.
+659	Yazı tipi boyutu (pt)
+660	Tek biçimli tipografi ayarları
+661	Birimler
+662	Girintilerken boşluk kullan
+663	Görünüm pikselleri
+664	{0} görünüm tercihi
+665	Kaynak satırlarını kaydır
+666	Yakınlaştırma
+667	Bu seçim tek bir XHTML dosyasının içinde kalmalıdır.
+668	Çizim açık: Tasarım görünümünde sayfanın herhangi bir yerine çizin. Metni her zamanki gibi seçmek için aracı yeniden seçin.
+669	Silgi açık: bir çizgiyi tümüyle silmek için Tasarım görünümünde tıklayın veya birkaçının üzerinden sürükleyin. Durdurmak için silgiyi yeniden seçin.
+670	Çizim kapalı; işaretçi metin seçer.
+671	Burada silinecek mürekkep çizgisi yok.
+672	Bir mürekkep çizgisi eklendi; kitap değişmedi.
+673	Bir mürekkep çizgisi silindi.
+674	İkinci görünümü kapat
+675	İkinci görünüm kapatıldı.
+676	{0} aynı taslağın ikinci görünümünde gösteriliyor.
+677	Bölünmüş belge yok.
+678	İkinci görünüm
+679	Kod
+680	Tasarım
+681	İkinci görünüm: {0}
+682	İkinci görünüm: {0} {1}, aynı taslak
+683	Bölmek için açık bir kitap belgesi seçin.
+684	Önizleme yükleniyor…
+685	Önizleme: {0}
+686	Seçili değişiklik bulundu · yalnızca etkin bölme
+687	Seçili değişiklik bulundu · Kilitli grup
+688	Revizyon taslakları korundu; uygulanmış değişiklikleri bulmadan önce taslakları uygulayın veya atın
+689	{0}: görünür metin çapası yok
+690	PDF: bu değişiklik için çözümlenmiş sayfa çapası yok
+691	{0}: seçim bu kaynak aralığının ötesinde sürüyor
+692	Seçili metni kopyala
+693	Belge başka bir görünümde değişti; düzenlemeden önce bu paragrafı yeniden açın.
+694	{0} · Önizleme, son geçerli XHTML’i gösteriyor. Tasarım düzenlemesini sürdürmek için kaynak hatalarını düzeltin.
+695	Salt okunur orijinal · {0}. {1} veya bağlam menüsüyle kopyalamak için metin seçin. Kitap içeriği burada düzenlenemez.
+696	Paragraf seç
+697	Etkin belge.
+698	{0} · {1}
+699	Kapat: {0}
+700	Belgeyi kapat
+701	{0} belgesini kapat: {1}
+702	Belge kapatma iptal edildi.
+703	Belge kapatılamadı: {0}
+704	Diğerlerini kapat
+705	{0} kapatıldı · EPUB dosyası korundu
+706	Ayrı pencere
+707	Geçersiz uygulanmamış taslak. Uygula, Kaydet veya Dışa aktar komutundan önce kaynağı düzeltin.
+708	Düzenleyiciyi büyüt
+709	Sekmeyi sola taşı
+710	Sekmeyi sağa taşı
+711	{0} şu sekmeye taşındı: {1} · taslaklar korundu
+712	Sabitlendi.
+713	Salt okunur. Metni seçip kopyalayın.
+714	Kitap dosyalarında göster
+715	Aşağıya böl
+716	Sağa böl
+717	{0} sekmelerinin başına sabitlendi
+718	{0} artık sabit değil
+719	Kapatma sorusu açıkken belge değişti. Kapatma iptal edildi.
+720	Proje tam olarak kaydedilemedi. Belge açık kalıyor.
+721	Uygulanmamış taslak. Uygula kitabı günceller; Kaydet projeyi de saklar.
+722	Sekmenin sabitlemesini kaldır
+723	Süren belge veya dosya işleminin bitmesini bekleyin.
+724	Düzenlenebilir. Uygulanmamış taslak yok.
+725	Tasarım, son geçerli XHTML’i gösteriyor · geçersiz Kod: {0}
+726	Geçersiz taslak korunuyor. Tasarım onun yerini alamaz; Kod’u düzeltin veya taslağı açıkça atın.
+727	Tasarım önizlemesi güncelleniyor…
+728	 · Yardımcı HTML · spine dışında
+729	 · Bölüm sınırı
+730	Belge seçin
+731	MEVCUT EPUB
+732	Mevcut EPUB
+733	Açık belge yok. Kitap panelinden bir dosya seçin.
+734	{0} yüklenmedi
+735	Aç: {0}
+736	ORİJİNAL EPUB
+737	ORİJİNAL OCR
+738	orijinal
+739	{0} dosya sınırı: {1}
+740	revizyon
+741	 · Kaynak belge
+742	Etkin görünüm.
+743	 (etkin)
+744	Mevcut dosyayı kaynak kodu olarak göster.
+745	Kitabı desteklenen tipografi ve renklerle önizleyin. Tam XHTML ve CSS için Kod veya Bölünmüş görünümü açın. Kitabın betikleri Tasarım görünümünde çalışmaz.
+746	 Önce bir HTML dosyası seçin.
+747	Mevcut HTML için birbirine bağlı Kod ve Tasarım’ı göster.
+748	{0} görünümü{1}
+749	{0}{1} Görünüm değişiklikleri taslakları korur.{2}
+750	{0}: HTML kaynağı kullanılamıyor ({1})
+751	{0}: en yakın eşleşen metin sınırı
+752	{0}: geçersiz Kod taslağı korundu
+753	Blok sınırlarını göstermek için Tasarım veya Bölünmüş görünüme geçin.
+754	Mevcut belge sekmesini kapat
+755	Kod ve Bölünmüş görünüm tercihleri güncellendi
+756	Kod görünümü: HTML XML CSS
+757	Karşılaştır, XHTML dosya sınırlarını aşarak kitapların tamamını okur. Yalnızca mevcut HTML dosyasını görmek için Düzenle’ye geçin.
+758	Sürekli düzen
+759	Mevcut HTML dosyası
+760	Tasarım görünümü · XHTML önizlemesi
+761	Doğrudan biçimlendirmeyi göstermek için Tasarım veya Bölünmüş görünüme geçin.
+762	Belgenin kâğıdı ve yakınlaştırması sıfırlandı
+763	Belge görünümü tercihleri güncellendi · EPUB içeriği değişmedi
+764	Tüm EPUB görünümü
+765	Biçimlendirme işaretleri
+766	Biçimlendirme işaretleri gizlendi; kitap içeriği değişmedi.
+767	Biçimlendirme işaretleri gösteriliyor; kitap içeriği değişmedi.
+768	Mevcut belge sekmesini sola taşı
+769	Mevcut belge sekmesini sağa taşı
+770	Sekmeler yalnızca sabitlenmemiş konumlar arasında taşınabilir.
+771	Sonraki belge sekmesi
+772	OCR fark işaretleri karşılaştırmayı gösterir; Karşılaştır’a geçin.
+773	OCR fark işaretlerini göstermek için Tasarım veya Bölünmüş görünüme geçin.
+774	Sekme değiştirmek için başka bir belge açın.
+775	Sayfa sonlarını gizle
+776	Sayfa sonları düz çizgiyle
+777	Sayfa sonları zikzak çizgiyle
+778	Sayfalar
+779	Sayfalar, Tasarım veya Bölünmüş görünümde kullanılabilir. Kod, kesintisiz kaynak satırları kullanır.
+780	Sekmeyi sabitle
+781	Önceki belge sekmesi
+782	Belgenin kâğıdını ve yakınlaştırmasını sıfırla
+783	Önce bir kitap kaynağı seçin.
+784	Önce metin içeren bir kitap dosyası seçin.
+785	Düzenleyicisini veya belge görünüşünü değiştirmek için bir EPUB kaynağı seçin. PDF’nin kendi sayfa denetimleri vardır.
+786	Önce bir HTML/XHTML kitap belgesi seçin.
+787	Önce bir HTML/XHTML kitap kaynağı seçin.
+788	Kapatmak için açık bir kitap belgesi seçin.
+789	Sırasını değiştirmek için açık bir kitap belgesi seçin.
+790	Sözcük kaydırma
+791	Bölünmüş görünüm: Kod ve Tasarım
+792	Cetvel, Tasarım veya Bölünmüş görünümde kullanılabilir.
+793	Belge cetvelini aç veya kapat
+794	Bir kitap kaynağında Tasarım veya Bölünmüş görünümü kullanın.
+795	Boşluklar
+796	Boşluklar gizlendi; kitap içeriği değişmedi.
+797	Boşluklar gösteriliyor; kitap içeriği değişmedi.
+798	Önizleme kitabının verileri eksik.
+799	──── {0} · Bölüm sınırı ────
+800	{0} kendi penceresinde gösteriliyor.
+801	{0} yeniden belge bölmesinde.
+802	{0} kendi penceresinde gösteriliyor. Geri yerleştir onu buraya döndürür.
+803	Kendi penceresinde belge yok.
+804	Geri yerleştir
+805	Belgeyi bölmeye döndürmek için belge sekmelerinin üzerine sürükleyin
+806	Ayrı pencereye almak için açık bir kitap belgesi seçin.
+807	{0} · {1}{2} · konum seçildi
+808	Bu öğenin görünür bir Tasarım bloğu yok. Kaynağını incelemek için Kod’u kullanın.
+809	Kod ve Tasarım’ın bağlı kaydırmasını aç veya kapat
+810	Bu kaynakta Kod ve Tasarım kaydırması bağlandı
+811	Bu kaynakta Kod ve Tasarım bağımsız kaydırılıyor
+812	Kod ve Tasarım alanlarını bağlamak için bir kitap kaynağında Bölünmüş görünümü kullanın.
+813	Kod
+814	Tasarım
+815	Belge seçilmedi
+816	Bölünmüş
+817	Kopyalamak veya kesmek için Kod veya Tasarım’da metin seçin.
+818	Metin kesmek için paragrafı düzenlemeye açın veya Kod’u kullanın.
+819	Seçili metin kesilip panoya alındı.
+820	Seçili metin panoya kopyalandı.
+821	Pano
+822	İçerik
+823	Giriş
+824	Sayfa işareti
+825	Düz metin yapıştır
+826	Özel yapıştır…
+827	Biçim boyacısı
+828	Girintiyi azalt
+829	Girintiyi artır
+830	Önce…
+831	Sonra…
+832	Paragraf aralığı
+833	Blok özellikleri
+834	Seçimden güncelle
+835	Etkin stil
+836	Stil galerisi
+837	Değiştir
+838	Örnekleri bul
+839	Tanımlar
+840	Benzerleri birleştir
+841	Değiştir
+842	Kullanılmayanı kaldır
+843	Stil kullanımı
+844	İyileştirme
+845	Kitaplık
+846	Kitap teması galerisi
+847	Temayı uygula
+848	Tema özellikleri
+849	Tema tanımları
+850	Temayı içe aktar
+851	Temayı dışa aktar
+852	Tablo ekle…
+853	Panodan
+854	Unicode…
+855	Simge
+856	İşaret ekle
+857	Otomatik artır
+858	PDF sayfasını kullan…
+859	Bağlantılar
+860	Stil eylemleri
+861	Sınıf dökümü
+862	{0} bu kitapta zaten var.
+863	Yeni belgenin uzantısı .xhtml olmalıdır.
+864	Kaynakça bölümüne bağlantı verilebilmesi için NCX bir gezinti haritası içermelidir.
+865	Kapak, bu kitaptaki bir JPEG, PNG, GIF, WebP veya SVG resmi olmalıdır.
+866	Yeni belge için bir başlık girin.
+867	Harf, rakam, tire, alt çizgi ve nokta kullanarak klasörsüz bir dosya adı girin.
+868	Basılı sayfa etiketini girin.
+869	Girdi için bir etiket girin.
+870	Girdinin bağlanacağı belgeyi veya parçayı seçin.
+871	Dosyanın türünü koruması için {0} uzantısını koruyun.
+872	Dosyalarını eklemek, yeniden adlandırmak, kaldırmak veya sıralamak için bir EPUB revizyonu açın.
+873	Paket meta verilerini düzenlemek için bir EPUB revizyonu açın.
+874	Sayfa listesi eklemek için bir gezinti belgesi ve var olan sayfalaması bulunmayan bir kitap gerekir.
+875	{0} sayfası uygulanamaz: {1}
+876	{0} sayfası birden çok kez listelenmiş.
+877	{1} içindeki #{0} bir sayfa işareti değil.
+878	{0} birden çok sayfanın hedefi.
+879	Kısım sonu, gövdenin en üst düzey blokları arasına ya da bunlardan birinin başına veya sonuna, iki yanında içerik olacak biçimde konur.
+880	Başka bir belgeye taşımak için imleci bir paragrafa, başlığa veya başka bir bloğa yerleştirin ya da birkaçını seçin.
+881	Girdi {0} ({1}): {2}
+882	Girdi, kendinden önceki girdiden birden fazla düzey daha derinde.
+883	{1} içinde {0} kimlikli bir öğe yok.
+884	{0}: “{1}” başlığının bağlanılacak bir kimliği yok
+885	{0} bir içerik belgesi değil.
+886	{0} spine içinde olmadığı için okuyucular okuma sırasında ona ulaşamaz.
+887	{0} spine içinde daha ileri taşınamaz.
+888	{0} belgesinin içeriğini sesli okuyan bir medya katmanı var; bu yüzden içeriği, bu katmanın bulunmadığı bir belgeye taşınamaz.
+889	{0} belgesinde içerik alabilecek bir gövde yok.
+890	{0} spine içinde değil.
+891	{0} okuma sırasındaki ilk belge.
+892	{0} okuma sırasındaki son belge.
+893	{0}, {2} içeriğinin aynı görünmesi ve çalışması için gereken {1} dosyasını kullanmıyor. Önce onu oraya ekleyin.
+894	{0} belgesinde en az bir blok kalmalıdır. Hepsini taşımak için belgeleri birleştirin.
+895	{0} öneki {1} içinde başka bir anlama geldiği için bu içerik oraya taşınamaz.
+896	{0} EPUB kapsayıcısına ait; yeniden adlandırılamaz ve kaldırılamaz.
+897	{0} için hâlâ {1} başvuru var, örneğin {2} içinde. Önce bu başvuruları değiştirin veya kaldırın.
+898	İşlem uygulanmadan önce kitabın dosyaları değişti. Yeniden deneyin.
+899	{0}, EPUB 3 kitabı için gerekli olan gezinti belgesidir.
+900	Gezinti belgesinde girdi listesi içeren bir toc nav yok.

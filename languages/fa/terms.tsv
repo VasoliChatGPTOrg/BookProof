@@ -1,0 +1,273 @@
+Original	متن اصلی
+Revision	متن ویراسته
+Draft	پیش‌نویس
+Comparison	مقایسه
+Changes	تغییرات
+Correction	تصحیح
+Reviewed	بازبینی‌شده
+Synchronization	همگام‌سازی
+Code	کد
+Design	طراحی
+Split	دوبخشی
+Workspace	فضای کار
+Panels	پنل‌ها
+Inspector	بازرس
+Recovery versions	نسخه‌های بازیابی
+Annotations	حاشیه‌نویسی‌ها
+Highlight	برجسته‌سازی
+Bookmarks	نشانک‌ها
+Ink	جوهر
+OCR	OCR
+Scan	اسکن
+Source coordinates	مختصات مأخذ
+Rules	قاعده‌ها
+Dry run	اجرای آزمایشی
+Accept	پذیرش
+Reject	رد
+Soft hyphen	خط پیوند نرم
+Contents	فهرست مطالب
+Index	نمایه
+Manifest	مانیفست
+Reading order (spine)	ترتیب خواندن (spine)
+Page list	فهرست صفحه‌ها
+Page marker	نشانگر صفحه
+Page break	شکست صفحه
+Metadata	فراداده
+Resources	منابع
+Anchor	لنگر
+Footnote	پانویس
+Endnote	پی‌نوشت
+Caption	شرح
+Heading	سرعنوان
+Styles	سبک‌ها
+Theme	پوسته
+Proofing	نمونه‌خوانی
+Spelling	املا
+Grammar	دستور زبان
+Dictionary	واژه‌نامه
+Suggestion	پیشنهاد
+Validation	اعتبارسنجی
+Findings	یافته‌ها
+Problems	مشکلات
+Citations	استنادها
+Bibliography	کتاب‌نامه
+References	مراجع
+Locator	محل استناد
+Citation style	سبک استناد
+edition	ویراست
+Print profile	پروفایل چاپ
+Preflight	بررسی پیش از چاپ
+Imposition	فرم‌بندی
+Signature 16	فرم 16 صفحه‌ای
+Bleed	اضافهٔ برش
+Crop marks	علائم برش
+Gutter	حاشیهٔ عطف
+Creep per sheet	خزش در هر برگ
+Running header	سرصفحهٔ مکرر
+Duplex	دورو
+Booklet	کتابچه
+Hyphenation	واژه‌شکنی
+Minimum widow lines	حداقل سطرهای بیوه
+Minimum orphan lines	حداقل سطرهای یتیم
+PDF outline / bookmarks	طرح کلی / نشانک‌های PDF
+Transliteration	نویسه‌گردانی
+Accessibility	دسترس‌پذیری
+Image without alternative text	تصویر بدون متن جایگزین
+Text with too little contrast	متن با کنتراست بسیار کم
+Language	زبان
+Open	باز کردن
+Save	ذخیره
+Save as	ذخیره با نام
+Close	بستن
+Cancel	لغو
+Apply	اعمال
+OK	تأیید
+Yes	بله
+No	خیر
+Insert	درج
+Delete	حذف
+Remove	برداشتن
+Replace	جایگزینی
+Edit	ویرایش
+Add	افزودن
+Undo	واگرد
+Redo	ازنو
+Copy	کپی
+Cut	برش
+Paste	چسباندن
+Find	یافتن
+Search	جستجو
+Filter	فیلتر
+Select	انتخاب
+Choose	انتخاب
+Show	نمایش
+Hide	پنهان کردن
+Move up	انتقال به بالا
+Move down	انتقال به پایین
+Rename	تغییر نام
+Discard	دور انداختن
+Restore	بازیابی
+Reset	بازنشانی
+Refresh	تازه‌سازی
+Update	به‌روزرسانی
+Import	وارد کردن
+Export	صادر کردن
+Preview	پیش‌نمایش
+Print	چاپ
+Publish	انتشار
+Run	اجرا
+Stop	توقف
+Continue	ادامه
+Retry	تلاش مجدد
+Browse	مرور
+New	جدید
+Duplicate	تکثیر
+Merge	ادغام
+Undock	جدا کردن
+Zoom	بزرگ‌نمایی
+Settings	تنظیمات
+Preferences	ترجیحات
+Options	گزینه‌ها
+Default	پیش‌فرض
+Custom	سفارشی
+Automatic	خودکار
+None	هیچ‌کدام
+All	همه
+Current	فعلی
+Previous	قبلی
+Next	بعدی
+First	اولین
+Last	آخرین
+File	فایل
+Folder	پوشه
+Path	مسیر
+Document	سند
+Book	کتاب
+Project	پروژه
+Edition	ویراست
+Chapter	فصل
+Section	بخش
+Page	صفحه
+Paragraph	پاراگراف
+Sentence	جمله
+Word	واژه
+Character	نویسه
+Line	سطر
+Column	ستون
+Row	ردیف
+Cell	سلول
+Table	جدول
+List	فهرست
+Image	تصویر
+Cover	جلد
+Link	پیوند
+Target	مقصد
+Label	برچسب
+Note	یادداشت
+Marker	نشانگر
+Selection	انتخاب
+Caret	مکان‌نما
+Range	محدوده
+Block	بلوک
+Element	عنصر
+Attribute	صفت
+Property	ویژگی
+Value	مقدار
+Class	کلاس
+Tag	تگ
+Selector	انتخابگر
+Style sheet	شیوه‌نامه
+Source	کد منبع
+Text	متن
+Font	قلم
+Size	اندازه
+Spacing	فاصله‌گذاری
+Margin	حاشیه
+Indent	تورفتگی
+Alignment	تراز
+Colour	رنگ
+Border	کادر
+Layout	چیدمان
+Panel	پنل
+Tab	زبانه
+Window	پنجره
+Dialog	کادر گفتگو
+Ribbon	نوار ابزار اصلی
+Toolbar	نوار ابزار
+Status bar	نوار وضعیت
+Button	دکمه
+Field	فیلد
+Shortcut	میان‌بر
+Command	فرمان
+View	نما
+Theme	پوسته
+Light	روشن
+Dark	تیره
+High contrast	کنتراست بالا
+Error	خطا
+Warning	هشدار
+Message	پیام
+Valid	معتبر
+Invalid	نامعتبر
+Unsaved	ذخیره‌نشده
+Saved	ذخیره شد
+Applied	اعمال شد
+Pending	در انتظار
+Missing	یافت نشد
+Empty	خالی
+Unknown	نامشخص
+Available	در دسترس
+Unavailable	خارج از دسترس
+Read only	فقط‌خواندنی
+Printer	چاپگر
+Paper	کاغذ
+Sheet	برگ
+Header	سرصفحه
+Footer	پاصفحه
+Outline	طرح کلی
+Profile	پروفایل
+Reader	خواننده
+Editor	ویرایشگر
+Author	نویسنده
+Title	عنوان
+Publisher	ناشر
+Year	سال
+Language	زبان
+Library	کتابخانه
+Collection	مجموعه
+Record	رکورد
+Item	مورد
+Identifier	شناسه
+API key	کلید API
+Account	حساب
+Password	گذرواژه
+Rule	قاعده
+Pattern	الگو
+Regular expression	عبارت باقاعده
+Match	تطابق
+Replacement	جایگزین
+History	تاریخچه
+Version	نسخه
+Backup	پشتیبان
+Report	گزارش
+Result	نتیجه
+Quotation marks	علامت نقل قول
+Dash	خط تیره
+Superscript	بالانویس
+Subscript	زیرنویس
+Bold	پررنگ
+Italic	کج
+Underline	زیرخط
+! Commands	Captions of commands and buttons are verbal nouns or infinitives, without «کردن» where the noun alone is clear: ذخیره، اعمال، حذف، درج، باز کردن، بستن. Never the imperative
+! Address	Sentences that tell the reader what to do use the polite plural imperative: انتخاب کنید، دوباره تلاش کنید. Do not write «شما» or «لطفاً»
+! Quotation marks	« » without inner spaces. Comma ، semicolon ؛ question mark ؟ ellipsis … Between list items write « · » as in English
+! Numbers	The noun stands before the number with a colon: پیش‌نویس‌ها: {0}. Inside a sentence the singular after the number is right for every number: {0} سند. Literal digits are Latin (16), as the program inserts Latin digits
+! Orthography	Zero-width non-joiner in می‌شود، سندها → plural «ها» after a joining letter is written with it: فایل‌ها، کتاب‌ها. Ezafe after a silent he is هٔ: نسخهٔ فعلی. Letters ی and ک are the Persian ones
+! Foreign words	EPUB, HTML, CSS, PDF stay in Latin letters and take no endings directly; put a Persian noun before them: فایل‌های EPUB، قاعده‌های CSS
+! Original, Revision	Alone: متن اصلی، متن ویراسته. Beside a noun only the adjective: EPUB اصلی، سند ویراسته
+! Source, Resource	Resource (a file in the book) is منبع، plural منابع. Source (HTML text) is کد منبع. A cited source is مأخذ، plural مأخذها. References are مراجع
+! Hyphen	Hyphen is خط پیوند, dash is خط تیره
+! Edition	ویراست for edition, ویرایش only for editing, نسخه for version
+! Side, Pane	Side (one of the two books) is سمت; a side of the paper is روی برگ. Pane is قاب, panel is پنل
+! Match	The search hit is مورد یافت‌شده in sentences where «تطابق» is unclear; to match is «مطابقت داشتن»
+! Further words	Review بازبینی · Typography حروف‌نگاری · Normalization نرمال‌سازی · committed (applied to the book) ثبت‌شده · Stage مرحله · Plan (automation) برنامه · Book design (look of the book) طرح کتاب · Table of contents فهرست مطالب · inline درون‌خطی · Match case تطبیق بزرگی و کوچکی حروف · reader (device or program) کتاب‌خوان · Rendered text متن نمایشی · Raw source کد منبع خام · Undo reverses it «واگرد» آن را برمی‌گرداند · to attach پیوست کردن · alignment of texts هم‌ترازی

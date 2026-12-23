@@ -1,0 +1,300 @@
+1501	Düzeltme önizlemesi
+1502	Önerilen düzeltmeler: {0}
+1503	Düzeltme önizlemesi, mevcut kaynak taslağıyla eşleşmiyor.
+1504	Düzeltmeler önizlenemiyor: {0}
+1505	Uygulamadan önce mevcut ayarları önizleyin.
+1506	Düzeltme kapsamı
+1507	Madde işareti
+1508	Unicode kod noktası
+1509	Telif hakkı işareti
+1510	Üç nokta
+1511	Yunanca büyük omega
+1512	Paragraf işareti
+1513	Sağ ok
+1514	Simge ara
+1515	Bölüm işareti
+1516	Ticari marka işareti
+1517	{0} ({1})
+1518	Bu kullanıcı stillerine kitabın hiçbir XHTML dosyasında, satır içi SVG’sinde veya gömülü stil sayfasında başvurulmuyor. Yalnızca işaretli stiller, Geri al ile geri alınabilen tek adımda kaldırılır.
+1519	Kullanılmayan {0} stil kaldırıldı; Geri al bunları geri yükler.
+1520	{0} içindeki başvurular okunamadı ve bu stilleri hâlâ kullanıyor olabilir. Siz işaretlemedikçe korunurlar.
+1521	Bu stili kullanan tüm paragrafları güncelleyin. Dışa aktarma, yeniden kullanılabilir bir CSS sınıfı kullanır.
+1522	Adlandırılmış stili güncelle
+1523	{0} stilini seçimle eşleşecek biçimde güncelle
+1524	Kitaba uygula
+1525	Kullanılabilir kitap temaları
+1526	Vurgu rengi
+1527	Başlıklar
+1528	Her rol için altı basamaklı onaltılık bir renk girin.
+1529	Bağlantılar
+1530	Sayfa arka planı
+1531	Gövde metni
+1532	{0} kitap renkleri uygulandı; sonradan uygulanan tasarımlar bunları korur.
+1533	{0} tasarımı şuraya dışa aktarıldı: {1}.
+1534	“{0}” zaten kullanıldığı için tasarım “{1}” adıyla içe aktarılıyor.
+1535	Dosyada palet yok.
+1536	Palet: {0}
+1537	“{0}” tasarımı {1} stille yeni bir tanım olarak kaydedilecek; kitabın uygulanmış stilleri değişmez.
+1538	{0} tasarımı içe aktarıldı.
+1539	Tasarımın yeni adı: {0}.
+1540	Palet adı
+1541	Kitap rengi önizlemesi
+1542	Kitap teması EPUB’un adlandırılmış stillerine uygulandı. Yerel biçimlendirme ve yazarın içe aktarılan CSS’si korundu. Geri al kullanılabilir.
+1543	Kaydedilmiş kitap teması kaldırıldı. Mevcut metin biçimlendirmesi değişmedi; Geri al kullanılabilir.
+1544	Kaydedilecek stil kümesinin adı
+1545	Bu kümedeki stil tanımları: {0}. Uygulama, bu paylaşılan tanımları kitabın tamamında günceller; yerel geçersiz kılmalar ve içe aktarılan CSS kalır.
+1546	Mevcut adlandırılmış stil kümesi bu EPUB’a kaydedildi. Geri al kullanılabilir.
+1547	Bu temalar, EPUB’un adlandırılmış stil tanımlarını yalnızca bir tema uyguladığınızda değiştirir. Kaydet, kitabın mevcut stillerini yakalar; kaydedilmiş bir kümeyi silmek uygulanmış CSS’ye dokunmaz. Uygulamanın görünüşü ve okuma tercihleri bunlardan ayrıdır.
+1548	Kitabın kendi paleti kaldırıldı; renkler uygulanan tasarımı izler.
+1549	Özel palet
+1550	Kaydedilmiş temayı sil
+1551	Gövde yazı tipi
+1552	Gövde metni: {0}
+1553	Sayfa düzeni
+1554	Kâğıt rengi
+1555	Tasarımın parçaları
+1556	Kitabın bir parçasını seçin ve kendi değerlerini ayarlayın. Boş alan, özelliği kitaba bırakır; kaydetmek tasarımı uygulamadan saklar.
+1557	İlk satır girintisi
+1558	Örnek paragraf
+1559	Bölüm I
+1560	1. Dipnot
+1561	Bir alıntı
+1562	Üretilen CSS
+1563	Tasarımı içe aktar
+1564	Devral
+1565	{0} kopyası
+1566	Kaydedilmiş kitap teması
+1567	Yeni stil
+1568	Kitabın özgün stilleri geri yüklendi; o zamandan beri yapılan metin düzenlemeleri korunuyor.
+1569	Kitap tasarımını önizle
+1570	Kaydet ve uygula
+1571	Mevcut stilleri yeni tema olarak kaydet
+1572	Metin rengi
+1573	Kalınlık
+1574	Akademik
+1575	Bu adda bir palet zaten var.
+1576	Kaydedilmiş bir kitap teması bu adı zaten taşıyor. Başka bir ad seçin veya önceki kaydedilmiş kümeyi açıkça silin.
+1577	Yerleşik bir tasarım bu adı zaten kullanıyor.
+1578	Yerleşik kitap temaları silinemez ve üzerlerine yazılamaz. Bunun yerine mevcut stilleri yeni bir tema olarak kaydedin.
+1579	Kitap tasarımı için bir .bpdesign hedefi seçin.
+1580	Klasik
+1581	Özgün tasarım kaydı {0} hasarlı.
+1582	Palet kataloğu {0} hasarlı.
+1583	Kaydedilmiş kitap temalarının kataloğu hasarlı: {0}.
+1584	Kitap teması için geçerli bir kimlik, en az bir stil ve en çok {0} karakterlik bir ad gerekir.
+1585	Kitap teması geçersiz veya yinelenen adlandırılmış stil tanımları içeriyor.
+1586	Edebî
+1587	Yalın
+1588	Modern
+1589	{0} ({1})
+1590	Teknik
+1591	Renkleri uygulanmadan önce kitap değişti; renkleri yeniden seçin.
+1592	Kitap tasarımı dosyası okunamıyor.
+1593	Kitap tasarımı dosyası; orijinal, revizyon, PDF veya proje girdisinden farklı bir yol kullanmalıdır.
+1594	Tasarımın paleti için bir ad ve beş onaltılık renk gerekir.
+1595	Kitap BookProof’ta açıldığından beri tasarım uygulanmadı; bu yüzden geri yüklenecek özgün tasarım yok.
+1596	Kitap zaten tasarımının renklerini kullanıyor.
+1597	Sürüm {0} kitap tasarımı dosyaları desteklenmiyor.
+1598	Yeni stil olarak başka bir sınıfı olan bir stil seçin.
+1599	Stil kitaplığı için bir .bpstyles hedefi seçin.
+1600	Kalan stil dışında, birleştirilecek en az bir stil seçin.
+1601	{0} ({1})
+1602	Seçilen kapsamda yeni stili alabilecek öğe yok.
+1603	İçe aktarılacak en az bir stil seçin.
+1604	{0} bu yolla içe aktarılamaz; bir kopya ekleyin veya atlayın.
+1605	Stili orada değiştirmeden önce şu belgelerin taslaklarını uygulayın veya atın: {0}.
+1606	Stil kitaplığı okunamıyor: desteklenen CSS içeren, benzersiz kimlikli tanımlar gerekir.
+1607	Stil kitaplığı; orijinal, revizyon, PDF veya proje girdisinden farklı bir yol kullanmalıdır.
+1608	Bu BookProof, stil kitaplığının 1. sürümünü okur; şu sürümü okumaz: {0}.
+1609	Seçimde stile aktarılacak üretilmiş yerel stil değişikliği yok. Önce yerel biçimlendirme uygulayın.
+1610	Daha güçlü bir yazar kuralı geçerli olduğu için adlandırılmış stil, {1} içinde {0} özelliğini belirleyemiyor. Hiçbir değişiklik işlenmedi.
+1611	Yalnızca yerel biçimlendirme önizlemesinin sunduğu özellikleri seçin.
+1612	Güncellemeden önce tümü hedef adlandırılmış stili kullanan paragraflar seçin.
+1613	{0}, kitabın kendi stil sayfalarındaki bir sınıf; sınıfı kaynakta yeniden adlandırın.
+1614	Yalnızca BookProof’ta oluşturulmuş, kullanılmayan stiller silinebilir. Ayrı bir kopyayı yönetmek için içe aktarılan stili çoğaltın.
+1615	Bu stil kitapta hâlâ kullanılıyor. Silmeden önce o paragraflara başka bir stil uygulayın.
+1616	Betikler veya okunamayan XML bu stile başvuruyor olabileceği için stil kullanımı doğrulanamıyor.
+1617	{0}: {1}
+1618	devralınan {0}, kaynağı {1}
+1619	belirtilen {0}
+1620	Paragraf biçimlendirme
+1621	Kitap tasarımını içe aktar
+1622	Stiller
+1623	Stil oluştur
+1624	Yazı tipi boyutu
+1625	Yazı tipi stili
+1626	Temayı düzenle
+1627	Yeni tema
+1628	Stil sayfası
+1629	Özel karakterler…
+1630	Biçimlendirmeyi temizle
+1631	Renkler
+1632	Renkleri özelleştir
+1633	Tasarım renklerini kullan
+1634	Karıştırılabilen karakterler
+1635	Kiril → Latin
+1636	Tireleri birleştir
+1637	Latin → Kiril
+1638	Bitişik harfler
+1639	Tırnaklar
+1640	Harf çevirisi yap
+1641	Unicode normalleştirme
+1642	Boşluk temizliği
+1643	uygulandı: {0} {{ {1} }} · {2}:{3}
+1644	geçersiz kılındı: {0} {{ {1} }} · {2}:{3}
+1645	{0}, hesaplanan {1}, belirtilen {2} {3}
+1646	Kuralı aç: {0}
+1647	Stili değiştir…
+1648	Renkleri uygula
+1649	Kitap renklerini uygula
+1650	Yazı tipini küçült
+1651	Yazı tipini büyüt
+1652	Küçük büyük harfler
+1653	Onaylanan yinelenen paragraf desenini stile dönüştür
+1654	{0} eşleşen paragraf
+1655	İyileştirilmiş stil
+1656	Bu kapsamda güvenle stile dönüştürülebilecek yinelenen paragraf deseni yok.
+1657	Geçerli bir iyileştirme kapsamı ve kipi seçin.
+1658	Sunulan bir desen seçin ve yeni stilinin adını onaylayın.
+1659	Tırnak işareti eklemek için tek bir öğenin içinde metin seçin veya imleci gövde metnine yerleştirin.
+1660	Başlık {0}
+1661	Özel
+1662	Kitap renklerini özelleştir
+1663	Kitap tasarımını dışa aktar
+1664	Kitap tasarımını yeniden adlandır
+1665	Kitabın özgün tasarımını geri yükle
+1666	Sayfa sonu
+1667	Bu listenin sayacı desteklenen tam sayı aralığını aşıyor. Numaralandırmasını Kod görünümünde inceleyin.
+1668	Modül kimliği gerekli.
+1669	“{0}” modülü iki kez kayıtlı.
+1670	Modül bağımlılık döngüsü: {0}.
+1671	“{0}” modülünde boş veya yinelenen bir bağımlılık kimliği var.
+1672	“{0}” modülünde boş veya yinelenen bir yetenek kimliği var.
+1673	“{0}” modülü, devre dışı olan “{1}” modülünü gerektiriyor.
+1674	“{0}” için her katılımcıyı belge görünümü başına ayrı bir kapsamla kaydedin.
+1675	“{0}” modülü, eksik olan “{1}” modülünü gerektiriyor.
+1676	İşleyicisi olmayan komutlar: {0}
+1677	Yinelenen komut: {0}
+1678	Bekleyen komut yerleşimleri uygulanmış veya artık yerleştirilmiyor: {0}
+1679	İçerik komutunun bir tanımlayıcısı olmalıdır.
+1680	“{0}” içerik komutunun komut kataloğunda bir tanımı olmalıdır.
+1681	“{0}” içerik komutu desteklenen bir kaynak yeteneği bildirmelidir.
+1682	“{0}” içerik komutunda gerekli bir kaynak yeteneği için işleyici eksik.
+1683	“{0}” ve “{1}” komut önekleri çakışıyor.
+1684	Komutun bir tanımlayıcısı olmalıdır.
+1685	Komut tanımları bir kimliği veya kısayolu yineliyor: {0}
+1686	Bir modül “{0}” komutunu “{1}” yüzeyine yerleştiriyor, ancak komut veya yüzey bilinmiyor.
+1687	Modüller “{0}” komutunu “{1}” yüzeyine birden çok kez yerleştiriyor.
+1688	Komut için bir belge yeteneği seçin.
+1689	Bu komut için “{0}” belge yeteneğini birden çok işleyici üstleniyor.
+1690	Herhangi bir metin
+1691	Kitap yapısı
+1692	.NET düzenli ifadesi
+1693	Bul
+1694	Bul…
+1695	Mevcut belge
+1696	 · blok {0}, metin {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Bulma seçenekleri
+1699	Birebir eşleştirme Unicode karakterlerini tam olarak korur. Tam sözcük; Unicode harflerini, işaretlerini, sayılarını ve alt çizgiyi sözcük karakteri sayar. Düzenli ifade; çok satırlı çapalarla, örtük tek satır noktası olmadan ve {0} ms zaman aşımıyla, kültürden bağımsız .NET UTF-16 eşleştirmesi kullanır. Harf işaretleri atılmaz, normalleştirme yapılmaz. Değişiklikler, büyük/küçük harfe duyarsız kendi alıntı filtresini kullanır.
+1700	taslaklar dahil ham kaynak · Kod’u açar
+1701	Ham kaynak
+1702	geçerli kaynaklardan/taslaklardan görüntülenen denetim metni · etkin düzenleyiciyi açar (Kod aralığı işaretleme içerebilir)
+1703	Görüntülenen metin
+1704	Arama sonuçları
+1705	{0} · {1}{2} sonuç · {3}
+1706	Revizyon EPUB’u
+1707	{0} · {1} · {2} · Unicode, normalleştirme yok
+1708	 · {0}
+1709	 · {0} atlanan dosya
+1710	 · {0} eşleşme dosya sınırlarını veya üretilen sınırları aşıyor ya da güvenilir kaynak aralığından yoksun
+1711	 · {0} okunamayan dosya
+1712	Büyük/küçük harf yok say
+1713	Birebir
+1714	Büyük/küçük harf eşleştir
+1715	Sonraki sonuç
+1716	Değiştirmeyi önizle
+1717	Tümünü değiştirmeyi önizle
+1718	Önceki sonuç
+1719	Ham kaynak; etiketlerde, özniteliklerde ve kaynak karakterlerinin aynısında arar. Görüntülenen metin, okunan görünür metinde arar; gizli metni, etiketleri, betikleri, sayfa ve başvuru etiketlerini dışarıda bırakır. Kaynakta gezinme, aradaki işaretlemeyi içerebilir.
+1720	Düzenli ifade (.NET)
+1721	Değiştir…
+1722	Yeni metin birebir metindir. Düzenli ifade yakalama/bağlam yer değiştirmeleri desteklenmez. Görüntülenen metinde değiştirme, satır içi yapıyı korur ve eklenen metindeki özel karakterleri kaçışlı yazar; ham kaynak geçerli XHTML olarak kalmalıdır.
+1723	Değiştirme araçları
+1724	Revizyon kaynağı
+1725	Eylemler
+1726	Tümü
+1727	Dosyalar
+1728	Arama gösterimi
+1729	Arama hedefi
+1730	Bir arama hedefi seçin ve metin girin.
+1731	Değiştirmeyi geri al
+1732	Unicode · harf işaretleri atılmaz, normalleştirme yapılmaz
+1733	Tam sözcük
+1734	Sütun
+1735	Satıra git
+1736	Kaynak satırına git
+1737	Satır
+1738	Kaynak sütunu
+1739	Kaynak satırı
+1740	Tüm notlar
+1741	Yardımcı ·
+1742	{0} kitap {1}{2}
+1743	Başlıklardan — kitapta içindekiler listesi yok
+1744	{0} (hedef eksik)
+1745	Eşleşen başlık yok.
+1746	Tümünü genişlet
+1747	Tümünü daralt
+1748	Genişlet: {0}
+1749	Daralt: {0}
+1750	Mevcut bölümü göster
+1751	Bölüme veya kısma git
+1752	Düzenlenebilir revizyon
+1753	{0} · {1} · {2} · {3} · {4:N0} uygulanmış bayt
+1754	İçindekileri filtrele
+1755	Yazı tipleri
+1756	Başvuruya git
+1757	Nota git
+1758	Resimler
+1759	İçindekiler geçmişinde daha önceki bir yer yok.
+1760	İçindekiler geçmişinde daha sonraki bir yer yok.
+1761	Bu kitapta daha önceki bir başlık yok.
+1762	Bu kitapta daha sonraki bir başlık yok.
+1763	Not kitapta yok
+1764	Başvurunun tanımlayıcısı yok
+1765	Bu nota giden başvuru yok
+1766	Başvurusu olmayan not
+1767	uygulanmamış taslaklar listelenmez
+1768	Gösterilen notlar
+1769	Gösterilen notlar: {0} / {1} · {2} sorunlu
+1770	Sorunlu olanlar
+1771	Diğer
+1772	Paket ve gezinti
+1773	Basılı EPUB etiketi: {0}. Bu, düzenleyicideki bir yaprak veya PDF’nin fiziksel sayfa numarası değildir.\n{1} · kaynak satırı {2}
+1774	, salt okunur
+1775	 · Salt okunur
+1776	{0} ({1})
+1777	Son notlar
+1778	Notlar
+1779	Kitap dosyaları
+1780	Notlarda ara
+1781	{0} · {1} · {2} · kaynak satırı {3} · {4}
+1782	{0}\n{1} · kaynak satırı {2}
+1783	Stiller
+1784	Metin
+1785	Uygulanmış değişiklikten alıntı
+1786	Değişiklikler · önce karşılaştırmak için bir orijinal ve bir revizyon açın.
+1787	Değişiklikler · {0} filtresi · {1} sonuç · uygulanmış karşılaştırmadan alıntılar
+1788	Mevcut belge · {0} · {1}
+1789	{0} · metin girin. {1} araması · {2}
+1790	Ham kaynak
+1791	Görüntülenen denetim metni
+1792	Revizyon EPUB’u
+1793	Arama sonuçları değişti; Bul’u yeniden çalıştırın.
+1794	Aranıyor… · yerel işlem
+1795	{0} · {1} · görüntülenen metin eşleşmesi · {2} · kaynak {3}:{4}
+1796	{0} · {1} · kaynak eşleşmesi {2}:{3}
+1797	Görüntülenen metin aramasından sonra kitap değişti. Bul’u yeniden çalıştırın.
+1798	Bu aramadan sonra kaynak değişti. Bul’u yeniden çalıştırın.
+1799	Enter seçili komutu çalıştırır · Esc kapatır
+1800	Eşleşen komutlar

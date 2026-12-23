@@ -1,0 +1,300 @@
+3601	bu kaynakta eşleşme yok
+3602	{0} · {1} · {2}: {3}
+3603	Denklik
+3604	Seçili satırdaki karşılaştırılan yer belirtecinin, eserin başka bir şemasındaki yer belirteciyle aynı pasajı gösterdiğini, denetlediğiniz dayanakla birlikte onaylayın. Başka bir eserin şemasındaki yer belirteci paralel olarak kaydedilir ve ayrı listelenir.
+3605	Karşılık gelen şema
+3606	Karşılık gelen yer belirteci
+3607	Dayanak (konkordans, baskı, sayfa)
+3608	Denkliği onayla
+3609	Denkliği kaldır
+3610	Kendi bölmesinde göster
+3611	Her kaynakta göster
+3612	Önce karşılaştırmanın bir satırını seçin.
+3613	Baskı karşılaştırması açıkken proje değişti. Karşılaştırmayı yeniden açın.
+3614	{0} karşılaştırmadan sonra değişti ve olduğu gibi bırakıldı.
+3615	{0} gösterilmiyor; eşleşmeyi görmek için bölmesini gösterin.
+3616	{0} kaynağında bu yerde bekleyen bir taslak var; önce taslağı uygulayın veya atın.
+3617	Gösterilen yer: {0}, kaynak: {1}.
+3618	Etkin doğrulama profili, bir atıf için gereken span öğesine ve ID özniteliğine izin vermiyor.
+3619	Etkin doğrulama profili, not stilindeki bir atıf için gereken not işaretlemesine izin vermiyor: a, aside, p ve span öğeleri ile id, href, epub:type, role ve xmlns:epub öznitelikleri.
+3620	Kitapta oluşturulmuş kaynakça zaten var: {0}. Bir kitapta tek kaynakça bulunur. Yenisini oluşturmadan önce onu düzenleyin veya kaldırın.
+3621	Bu belgede oluşturulmuş kaynakça zaten var ve bir kitapta tek kaynakça bulunur. Yenisini oluşturmadan önce onu düzenleyin veya kaldırın.
+3622	Kaynakça blokların arasına veya bir paragraf sınırına eklenir; başlık, liste, tablo veya satır içi öğe içine eklenmez.
+3623	Kitapta çözümlenmiş atıf veya açıkça eklenmiş kayıt yok. Bir atıf bağlayın veya Kaynakça ayarlarında kayıt seçin.
+3624	Stil, atıf yapılan her kaydı boş girdi olarak görüntülüyor; bu yüzden kaynakça eklenmedi. Kayıtların meta verilerini tamamlayın veya başka bir stil seçin.
+3625	Metin seçmek yerine imleci kaynakçanın geleceği yere koyun.
+3626	Bu belge XHTML’i ad alanı ön ekiyle yazıyor; kaynakça yalnızca varsayılan XHTML ad alanını kullanan bir belgeye eklenebilir.
+3627	Kitabın okuma sırasında (spine) kaynakçayı içerebilecek düzenlenebilir bir belge yok.
+3628	“{0}” atıf stili kaynakça tanımlamıyor. Kaynakçası olan bir stil seçin.
+3629	Atıf eklemek için imleci bir paragrafın veya başka bir metin bloğunun metnine, etiket ya da bağlantı dışında bir yere koyun.
+3630	İmleç başka bir atfın metni içinde. İmleci o atıftan önceye veya sonraya koyun.
+3631	Bu belge kitabın okuma sırasında (spine) değil; buradaki bir atıf numaralandırılmaz ve kaynakçada listelenmez. Atfı okuma sırasındaki bir belgeye ekleyin.
+3632	Atıfları yenilemeden önce {0} taslağını uygulayın veya atın; yenileme o belgeyi yeniden yazar.
+3633	Kitabın okuma sırasında atıf ve oluşturulmuş kaynakça yok, bu yüzden yenilenecek bir şey yok. Önce atıf ekleyin veya bağlayın.
+3634	Yenileme önizlendikten sonra kitap veya atıfları değişti. Mevcut değişiklikleri incelemek için yeniden yenileyin.
+3635	Atıf stili bu kayıtlar için metin üretmiyor. Başka kayıtlar seçin veya meta verilerini ekleyin.
+3636	Yalnızca tek bir paragraf içindeki, ID’si olmayan bütün satır içi öğeleri kapsayan ve atıf metni içermeyen bir seçim değiştirilebilir. Bunun yerine atfı imlecin yerine ekleyin.
+3637	Projenin “{0}” atıf stili bu BookProof’ta yok. Başka bir stil seçin; kitaptaki atıf metni değişmedi.
+3638	Projenin içe aktarılan “{0}” atıf stili okunamıyor: {1} Başka bir stil seçin; kitaptaki atıf metni değişmedi.
+3639	Atıfları birbirinden ayırt etmek için {0} sınırından fazla atıf görüntülemesi gerekiyor.
+3640	Atıf stilinde veya yerel ayarında {0} sınırından fazla öğe var ya da öğeler {1} düzeyden daha derine iniyor.
+3641	Bibliyografik veriler “{0}” öğe ID’sini birden fazla kez içeriyor.
+3642	Meta verileri eksik olduğu için “{0}” bu stille boş görüntüleniyor.
+3643	Dille eşleşen atıf yerel ayarı yok: {0}.
+3644	Hiçbir atıf yerel ayarı “{0}” terimini tanımlamıyor; bu terim için metin üretilmiyor.
+3645	Bir atıf, bibliyografik verilerde bulunmayan “{0}” öğesini gösteriyor; öğe atlandı.
+3646	Satır {1}: “{0}” stil özniteliği desteklenmiyor ve etkisi yok.
+3647	Satır {1}: “{0}” stil öğesi desteklenmiyor ve metin üretmiyor.
+3648	Satır {1}: “{0}” stil ayarı desteklenmiyor; varsayılan geçerli.
+3649	{0} atıf bulgusu daha var, listelenmedi.
+3650	Bibliyografik veriler geçerli CSL JSON değil veya bir öğenin ID’si yok.
+3651	Bibliyografik veriler {0} bayttan büyük.
+3652	Atıf yerel ayarı, doğru biçimlendirilmiş bir CSL yerel ayar dosyası değil.
+3653	Atıf yerel ayarı {0} karakterden büyük.
+3654	Atıf stili, bir atıf veya girdi için {0} sınırından fazla görüntüleme adımı gerektiriyor.
+3655	Bu, bağımlı bir atıf stili. Üst stilini ({0}) yükleyip onu seçin.
+3656	Atıf stili makroları özyinelemeli olarak veya {0} düzeyden daha derin çağırıyor.
+3657	Atıf stili, doğru biçimlendirilmiş bir CSL 1.0 stili değil.
+3658	Atıf stili {0} karakterden büyük.
+3659	Atıf stili, tanımlamadığı “{0}” makrosunu çağırıyor.
+3660	CSL “{0}” sürümü desteklenmiyor; bir CSL 1.0 stili seçin.
+3661	Aynı anda en fazla {0} atıf öğesi görüntülenebilir.
+3662	Aynı anda en fazla {0} bibliyografik öğe görüntülenebilir.
+3663	{0}, PDF sayfası {2} üzerinde “{1}” yerine eklendi.
+3664	Kitabın işaretlerinden içe aktarıldı. Eklenen: {0}, zaten kayıtlı: {1}, var olan yerlerle uyuşan: {2}, onlarla çakışan: {3}, yerleştirilemeyen: {4}, şemanın etiketi olmayan: {5}.
+3665	{0} aralık, çapa bağlanamayan bitiş yeri olmadan eklendi.
+3666	{0} başvuru işareti başka şemaları gösteriyor ({1}).
+3667	Bu metin yüklü değil.
+3668	İmleci okuma sırasındaki bir belgenin metnine koyun, etiket içine değil.
+3669	Bu belgede imleçten sonra metin yok.
+3670	İmleçten sonraki metin, ID’si olan bir öğe içinde değil; önce paragrafa bir ID verin.
+3671	İmlecin bulunduğu öğenin ID’si yineleniyor, bu yüzden yere çapa bağlanamıyor.
+3672	Aynı yerdeki etiketler
+3673	Seçili çifti onayla
+3674	Bu yerde başka etiket yok
+3675	Eserler arası paraleli onayla
+3676	Paraleli kaldır
+3677	Kaydedildi: {0}, başka bir eserdeki {1} ile paralel. Geri al bunu kaldırır.
+3678	{0} ile {1} arasındaki paralel kaldırıldı. Geri al bunu geri yükler.
+3679	{0} · {1} için {2} içindeki paralel pasaj: {3}
+3680	{0} = {1} (aynı yer)
+3681	Bu etiketler artık aynı yerde değil veya denklik zaten kayıtlı.
+3682	İki etiket de metinde aynı yerde duruyor.
+3683	tarama sayfasındaki dikdörtgen kaydedildi
+3684	OCR, metin katmanı olmayan {0} sayfayı okudu; okunamayan: {1}.
+3685	Tesseract OCR yüklü değil, bu yüzden metin katmanı olmayan sayfalar okunamıyor.
+3686	Metin katmanı olmayan sayfalar için OCR dilleri (deu+lat gibi Tesseract kodları)
+3687	“{0}”, deu+lat gibi bir Tesseract dil kodu listesi değil; hiçbir şey içe aktarılmadı.
+3688	Tesseract’ta şu OCR dilleri için eğitilmiş veri yok: {0}. Verileri yükleyin veya OCR dillerini değiştirin ya da silin; hiçbir şey içe aktarılmadı.
+3689	OCR dili belirtilmedi, bu yüzden metin katmanı olmayan sayfalar okunmadı.
+3690	İmlecin yerine ekle
+3691	Revizyonun işaretlerini içe aktar
+3692	Orijinalin işaretlerini içe aktar
+3693	İmleci Kod veya Tasarım görünümünde bir belgenin metnine koyun, sonra kaynak koordinatlarını yeniden açın.
+3694	orijinalde
+3695	En fazla {0} karakterlik bir kaynakça başlığı girin.
+3696	Kaynakça başlığı, XHTML’de geçersiz olan karakterler içeremez.
+3697	Projenin bibliyografik kitaplığından en az bir kayıt seçin.
+3698	Bu metin zaten aynı kayıtlara bağlı.
+3699	Seçili atıf aralığı artık revizyonla eşleşmiyor. Yeniden seçin.
+3700	Atfın çapasını değiştirmeden önce belgesindeki düzenlemeleri uygulayın veya atın.
+3701	Atıf kitaplığı değişti. Kitaplığı yeniden açıp tekrar deneyin.
+3702	Atıf kitaplığı geçersiz veya desteklenmeyen kayıtlar ya da çapalar içeriyor.
+3703	Başvuru sistemleri geçersiz veya desteklenmeyen eserler, kaynaklar, şemalar, etiketler ya da koordinatlar içeriyor.
+3704	Projenin başvuru sistemleri şu yerde bozuk: {0}.
+3705	Bir başvuru koordinatının metni artık revizyonla eşleşmiyor. Yeniden seçin.
+3706	Bir başvuru koordinatının çapasını değiştirmeden önce belgesindeki düzenlemeleri uygulayın veya atın.
+3707	Karşılaştırmak için farklı tanıklar seçin: en az bir, en fazla {0}.
+3708	Bu denklik zaten kayıtlı.
+3709	Denklik, tek bir eserin baskılarını birbirine bağlar. Aynı eserin bir şemasından yer belirteci seçin.
+3710	Denklik, iki farklı şemanın yer belirteçlerini birbirine bağlar. Tek bir şemanın etiketleri eşit olduklarında zaten aynı pasajı gösterir.
+3711	Bir BibTeX (.bib), RIS (.ris) veya CSL JSON (.json) dosyası seçin.
+3712	Kaynakça bozuk veriler içeriyor veya UTF-8 ile kodlanmamış.
+3713	Etiket bu başvuru şemasında yazılamaz.
+3714	Seçili belgede bekleyen bir taslak var. Yer belirtecinin alıntılanan metni göstermesi için alıntıdan önce taslağı uygulayın veya atın.
+3715	Şema tanımlanamıyor: adı düz metin olmalı ve ön eki etiketlerini okunabilir bırakmalı.
+3716	Başvuru şeması artık tanımlı değil. Kaynak koordinatlarını yeniden açıp tekrar deneyin.
+3717	Başvuru şeması bu projede artık tanımlı değil.
+3718	Başvuru sistemleri değişti. Yeniden açıp tekrar deneyin.
+3719	Atıf metnini tek bir paragraf içinde, bir etiketi bölmeden seçin.
+3720	Alıntılanacak metni, okuma sırasındaki bir revizyon belgesinde, bir etiketi bölmeden seçin.
+3721	Projenin başvuru sistemleri {0} biçim sürümünü kullanıyor; bu BookProof {1} sürümünü okuyor. Projeyi daha yeni bir BookProof ile açın.
+3722	Paralel, iki farklı eserin pasajlarını birbirine bağlar. Tek bir eserin iki şeması için bunun yerine denklik onaylayın.
+3723	Onaylanan toplu inceleme değişti. Mevcut kapsamını yeniden önizleyin.
+3724	Bu toplu inceleme için bir kaynak dosyası seçin.
+3725	Bir değişikliği incelemeden önce orijinali ve revizyonu açın.
+3726	Fark düzeltilirken oturum değişti. Mevcut çalışmanız korundu; yeniden karşılaştırın.
+3727	Bu değişiklik XHTML belge sınırlarını aşıyor. Etkilenen belgeleri ayrı ayrı düzenleyin.
+3728	Bu değişiklik güncel değil; yeniden karşılaştırın.
+3729	Bu değişiklik yalnızca oluşturulan blok ayırıcılarını etkiliyor. Bunun yerine çevredeki metni düzenleyin.
+3730	Bu revizyon kararlarını kabul et
+3731	+
+3732	Tüm türler
+3733	Tümü
+3734	Eklendi
+3735	Dipnotlar
+3736	Olası eksik sözcükler
+3737	Basılı sayfa sonları
+3738	Paragraf yapısı
+3739	Noktalama
+3740	Anlamsal yapı
+3741	Stil
+3742	Metin
+3743	Değişti
+3744	Eşleşen metnin blok etiketleri farklı. Anlamsal rol değişti; yazarın amacı yine de incelenmeli.
+3745	Aynı kitap dosyasındaki gömülü CSS kaynağı farklı. Hesaplanan görsel etkisi eşdeğer olabilir.
+3746	Revizyondaki bir dipnotun, orijinalin notlarında veya metin akışında karşılığı yok. Otomatik eşleme incelenmeli.
+3747	Orijinaldeki bir dipnotun, revizyonun notlarında veya metin akışında karşılığı yok. Otomatik eşleme incelenmeli.
+3748	Bir dipnot kendi dosyası içinde veya başka bir dosyaya taşındı; karşılığı metninden ve göndermesinden bulundu, içindeki metin değişiklikleri burada gösteriliyor. Otomatik eşleme incelenmeli.
+3749	Orijinaldeki bir dipnot, revizyonda metin akışı içinde yer alıyor. Otomatik eşleme incelenmeli.
+3750	Orijinalin metin akışındaki bir bölüm, revizyonda dipnot olmuş. Otomatik eşleme incelenmeli.
+3751	Eşlenen bir dipnotun göndermesi farklı bir metinde yer alıyor.
+3752	Eşlenen bir dipnotun göndermesi farklı bir numara veya etiket taşıyor.
+3753	Eşlenen bir dipnotun metni farklı.
+3754	Eşleşen metinde anlamsal etiketler, dil, roller veya bağlantı hedefleri farklı. Denklikleri ve önemleri incelenmeli.
+3755	Aynı olan eşleşmiş metinde kalın, italik, üst simge veya alt simge kapsamı farklı.
+3756	Revizyondaki bir basılı sayfa sonunun orijinalde eşleşmesi yok. Otomatik eşleme incelenmeli.
+3757	Orijinaldeki bir basılı sayfa sonunun revizyonda eşleşmesi yok. Otomatik eşleme incelenmeli.
+3758	Eşleşen bir basılı sayfa sonu farklı bir metinde yer alıyor: sayfa sonu taşınmış.
+3759	Eşleşen bir basılı sayfa sonunun sayfa etiketi farklı.
+3760	Paragraflar birleştirilmiş: eşleşen metin, tek bir revizyon paragrafı içinde orijinaldeki bir paragraf sonunu aşıyor. Yalnızca dosya sınırı olan yerler sayılmaz.
+3761	Bir paragraf bölünmüş: eşleşen metin, tek bir orijinal paragraf içinde revizyondaki bir paragraf sonunu aşıyor. Yalnızca dosya sınırı olan yerler sayılmaz.
+3762	Bu metin parçasında yalnızca noktalama farklı. Bu, hangi biçimin doğru olduğunu göstermez.
+3763	Not veya meta veri denetimi bir fark buldu. Otomatik eşleme ve farkın önemi incelenmeli.
+3764	Eşleşen metinde sınıflar veya satır içi stil bildirimleri farklı. Hesaplanan görsel etkileri eşdeğer olabilir.
+3765	CSS kaynak metni farklı. Hesaplanan görsel etkisi eşdeğer olabilir.
+3766	Metin farklı. Nedeni ve doğruluğu incelenmeli.
+3767	Sözcükler yalnızca bir tarafta var. Olası atlama otomatik bir öneridir; bilinçli bir ekleme veya silme de olabilir.
+3768	{0} · {1}
+3769	{0} · {1} değişiklik
+3770	{0} · {1} değişiklik
+3771	 · satır {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Orijinal: {0}\nRevizyon: {1}
+3774	Değişikliklere genel bakış. {0}
+3775	Bir değişikliğin yerini bulmak için bir işaret seçin.
+3776	Genel bakışta görünür değişiklik yok.
+3777	Üstte: Orijinal. Altta: Revizyon. Dolu işaretler değişen metni kapsar; içi boş işaretler ekleme veya silme çapalarıdır. Dış çizgiler seçili değişikliği birleştirir. Çapraz çizgili işaretler incelenmiştir. En yakın görünür değişikliği seçmek için bir şeride tıklayın. Ok tuşları karşılaştırma sırasında ilerler; Home/End ilk/son değişikliğe gider; Enter seçili değişikliğe döner. Sık işaretler üst üste binebilir; klavye her görünür değişikliğe uğrar. Bekleyen taslaklar kapsam dışıdır.
+3778	{0} / {1} · {2}
+3779	Değişiklik {0} / {1}: {2}; {3}.\nOrijinal: {4}\nRevizyon: {5}
+3780	 · sayfa {0}
+3781	{0} · {1} ¶ {2}
+3782	İnceleme bekliyor
+3783	Kaldırıldı
+3784	İncelendi
+3785	Atlandı
+3786	Değişiklik türü
+3787	Gözlenen fark
+3788	Öneri — inceleme gerekiyor
+3789	Değişiklik türleri ve kanıtlar
+3790	Uygulanmış içerikteki kanıtların salt okunur özeti. Olası eksik sözcükler incelenmeli. Satır içi biçimlendirme ve CSS kaynağı değişiklikleri görsel bir hata olduğunu göstermez. Paragraf kanıtları dosya sınırlarını dikkate almaz. Metin ve yapı, seçili karşılaştırma kapsamına uyar; sayfa, not ve meta veri bulguları da dahildir. Bekleyen taslaklar kapsam dışıdır.
+3791	{0} gözlem · metin kapsamı: {1}
+3792	Bilinmeyen dosya
+3793	Karşılaştırma, uygulanmış mevcut kaynakları gösterir.
+3794	Karşılaştırma uygulanmış kaynakları gösterir; revizyon taslakları bekliyor ve karşılaştırılmadı.
+3795	 · uygulanmış / taslaklar bekliyor
+3796	Uygulanmış kaynak değişti. Karşılaştırma yenilendiğinde güncellenecek.
+3797	 · güncel değil
+3798	Satır içi
+3799	24 değişiklik
+3800	8 / 24 incelendi
+3801	8 incelendi
+3802	Ana metin
+3803	Ana metin + dipnotlar
+3804	Sonraki değişiklik
+3805	Sonraki dosya
+3806	Metin çapası yok
+3807	Bu türde gözlem yok.
+3808	Orijinaldeki göndermeyi aç
+3809	Orijinal kaynağı aç
+3810	Revizyondaki göndermeyi aç
+3811	Revizyon kaynağını aç
+3812	Bekliyor
+3813	İtalik stil
+3814	Eksik sözcük
+3815	OCR düzeltmesi
+3816	Paragraf sonu
+3817	Noktalama
+3818	Önceki değişiklik
+3819	Önceki dosya
+3820	−
+3821	{0} değişiklik orijinal metne geri yüklendi; artık fark yok
+3822	Geri yüklendi
+3823	Görünür parçalar: {0}; yeni kararlar: {1}; zaten incelenmiş: {2}; dosyalar: {3}; kapsam dışı parçalar: {4}.
+3824	Kapsam dışı bırakılan bekleyen kaynak taslakları: {0}. Geri al, ortak taslak/revizyon geçmişi kurallarına uyar.
+3825	{0} · görünür parçalar: {1} · yeni kararlar: {2}
+3826	Bu toplu incelemedeki dosyalar
+3827	Yalnızca listelenen dosyalarda mevcut Değişiklikler filtrelerine uyan parçalar dahildir. Bu kapsam, düzenleyicide görünen alandan bağımsızdır. Kabul et, revizyon metnini korur ve kaynak içeriği kopyalamadan kararları kaydeder. Toplu incelemenin tamamı tek bir uygulanmış Geri al adımıdır; Geri al yalnızca onun kararlarını geri yükler ve dışındaki sonraki kararları korur.
+3828	Kapsam: yalnızca Değişiklikler listesinde seçilen ve mevcut filtrelerin gösterdiği değişiklikler.
+3829	Kapsam: {0} dosyasına bağlı görünür parçalar. Revizyon korunur.
+3830	Toplu revizyon kararlarını önizle
+3831	Kapsam: listelenen dosyalarda mevcut filtrelere uyan Değişiklikler kuyruğu.
+3832	Tüm kitabı inceleme
+3833	İnceleme filtresi
+3834	İncelendi
+3835	{0} incelendi
+3836	{0} / {1} incelendi
+3837	Değişikliklerde ara…
+3838	Yan yana
+3839	Atlandı
+3840	Değişiklik {0} / {1} · dosya {2} / {3}
+3841	Uygulanmış XHTML ve CSS kaynaklarını, metin karşılaştırmasından ayrı olarak satır satır karşılaştırır. Dosyalar yola göre eşlenir, adları farklı belgeler okuma sırasını izler. Satır numaraları her tarafın kendisine aittir.
+3842	{0} · {1} değişiklik
+3843	Değişen dosya
+3844	Bu dosyada değişen satır yok.
+3845	Kaynak karşılaştırması
+3846	{0} (yalnızca revizyonda)
+3847	{0} → {1}
+3848	{0} (yalnızca orijinalde)
+3849	{0} / {1} değişiklik{2}
+3850	Değişiklik {0} · {1} · {2}
+3851	Düzeltme
+3852	Uygulanmış değişiklik türleri çözümleniyor…
+3853	Karşılaştırma değişti. Gezinmeden önce değişiklik türlerini yeniden açın.
+3854	Karşılaştırma içeriği: {0} · uygulanmış kaynaklar
+3855	Karşılaştırma seçenekleri
+3856	Karşılaştırma içeriği: {0}. Boşlukları yoksay: {1}. Yumuşak tireleri yoksay: {2}. Gizli metin: {3}. Uygulanmış kaynaklar; bekleyen taslaklar karşılaştırılmaz. Mevcut HTML / Tüm EPUB yalnızca belge görünümünü belirler.
+3857	Karşılaştırma seçenekleri güncellendi · uygulanmış kaynaklar · taslaklar korundu
+3858	 · Özel
+3859	Metin farkları artık şu birimlerle karşılaştırılıyor: {0}; uygulanmış kaynaklar ve taslaklar korundu.
+3860	karakterler
+3861	sözcükler
+3862	Dahil değil
+3863	Dipnotlar/son notlar
+3864	Değişiklikleri dosyaya göre grupla
+3865	Yumuşak tireleri yoksay
+3866	Metin karşılaştırılırken U+00AD isteğe bağlı tireleri yoksay. Normal tireler önemini korur. Kaynaktaki yumuşak tireler korunur.
+3867	Boşlukları yoksay
+3868	Anlamsal metin birimlerini boşluklar olmadan karşılaştır. Sözcük sınırları, büyük/küçük harf, noktalama ve sayılar önemini korur. Kitap metni ve dışa aktarılan boşluklar değişmez.
+3869	Gizli metni dahil et
+3870	Desteklenen CSS ve HTML görünürlük kurallarının gizlediği metni dahil et. Betikler ve stil kodu dahil edilmez; kitap dosyaları hiçbir zaman çalıştırılmaz veya internetten alınmaz.
+3871	Dahil
+3872	Seçenekler · Tüm metin
+3873	Seçenekler · Notlar
+3874	Anlamsal metin
+3875	Kaynak farkı
+3876	Metin içeriği
+3877	Değişiklik türlerini incelemek için orijinali ve revizyonu açın.
+3878	Düzeltme revizyona uygulandı.
+3879	Düzeltme revizyonla aynı; kitap değişmedi.
+3880	Parçanın orijinal metni revizyona geri yüklendi.
+3881	Seçili inceleme eylemi işleniyor…
+3882	Kaydedilen revizyon kararları: {0}; zaten incelenmiş: {1}. Tek bir Geri al, toplu kararları geri yükler.
+3883	Önizlenen parçalar zaten incelendi. Yeni Geri al adımı eklenmedi.
+3884	İnceleme filtresi: {0}; arama: {1}; metin kapsamı: {2}.
+3885	yok
+3886	Karşılaştırma içeriği: {0}. Mevcut kuyruk {1} değişiklik gösteriyor. Bu toplu inceleme, kuyruk filtrelerinin gizlediği değişiklikleri de kapsar.
+3887	Revizyon korundu; inceleme kararı kaydedildi.
+3888	Bu revizyon değişikliği zaten incelendi.
+3889	PDF sayfası {0} ile elle doğrulandı · {1:yyyy-MM-dd HH:mm} UTC
+3890	Önceki PDF doğrulaması bu değişiklik/bağlam için güncel değil. Taramayı denetledikten sonra yeniden doğrulayın.
+3891	{0}: {1}
+3892	Uygulanmış karşılaştırma · revizyon taslaklarının yeri bulunmadı
+3893	Değişiklik {0} · {1} · Uygulanmış
+3894	Revizyon metnini korur ve değişikliği incelendi olarak işaretler; hiçbir yönde kopyalama yapılmaz.
+3895	Uygula ve ilerle
+3896	Düzeltilmiş metni revizyona yazar ve sonraki değişikliği seçer (düzeltme → revizyon); orijinal hiçbir zaman değişmez.
+3897	{0} / {1}
+3898	Değişiklik {0} / {1} · {2} · {3} · {4}
+3899	Bekliyor olarak işaretle
+3900	İncelendi olarak işaretle

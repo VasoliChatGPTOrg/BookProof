@@ -1,0 +1,280 @@
+Original	اصل
+Revision	سودھ
+Draft	کھرڑا
+Comparison	مقابلہ
+Changes	تبدیلیاں
+Correction	درستی
+Reviewed	پرکھیا ہویا
+Synchronization	سِنک
+Code	کوڈ
+Design	ڈیزائن
+Split	ونڈیا منظر
+Workspace	کم دی تھاں
+Panels	پینل
+Inspector	انسپکٹر
+Recovery versions	بحالی ورژن
+Annotations	ٹپنیاں
+Highlight	ہائی لائٹ
+Bookmarks	بُک مارک
+Ink	سیاہی
+OCR	OCR
+Scan	سکین
+Source coordinates	ماخذ دے تھاں پتے
+Rules	قاعدے
+Dry run	آزمائش
+Accept	منظور کرو
+Reject	رد کرو
+Soft hyphen	نرم ہائفن
+Contents	فہرست
+Index	اشاریہ
+Manifest	مینی فیسٹ
+Reading order (spine)	پڑھن دی ترتیب (سپائن)
+Page list	صفحیاں دی لسٹ
+Page marker	صفحے دا نشان
+Page break	صفحہ بریک
+Metadata	میٹا ڈیٹا
+Resources	وسیلے
+Anchor	اینکر
+Footnote	فٹ نوٹ
+Endnote	اینڈ نوٹ
+Caption	کیپشن
+Heading	سرخی
+Styles	سٹائل
+Theme	تھیم
+Proofing	پروف ریڈنگ
+Spelling	املا
+Grammar	گرامر
+Dictionary	لغت
+Suggestion	صلاح
+Validation	جانچ
+Findings	لبھتاں
+Problems	مسئلے
+Citations	حوالے
+Bibliography	کتابیات
+References	ماخذ
+Locator	ماخذ وچ تھاں
+Citation style	حوالے دا سٹائل
+edition	اڈیشن
+Print profile	چھپائی پروفائل
+Preflight	چھپائی توں پہلاں پڑتال
+Imposition	شیٹ اُتے صفحیاں دی ترتیب
+Signature 16	16 صفحیاں دا جز
+Bleed	کٹائی دا وادھا
+Crop marks	کٹائی دے نشان
+Gutter	جلد دا حاشیہ
+Creep per sheet	فی شیٹ کھسکاؤ
+Running header	چلدا ہیڈر
+Duplex	دو پاسی چھپائی
+Booklet	کتابچہ
+Hyphenation	لفظ توڑنا
+Minimum widow lines	صفحے دے اُتے گھٹ توں گھٹ چھیکڑلیاں سطراں
+Minimum orphan lines	صفحے دے تھلے گھٹ توں گھٹ پہلیاں سطراں
+PDF outline / bookmarks	PDF خاکہ / بُک مارک
+Transliteration	لپی بدلنا
+Accessibility	پہنچ
+Image without alternative text	متبادل متن توں بغیر تصویر
+Text with too little contrast	بہت گھٹ کنٹراسٹ والا متن
+Language	زبان
+Open	کھولو
+Save	محفوظ کرو
+Save as	نویں ناں نال محفوظ کرو
+Close	بند کرو
+Cancel	منسوخ کرو
+Apply	لاگو کرو
+OK	ٹھیک اے
+Yes	ہاں
+No	نہیں
+Insert	پاؤ
+Delete	مٹاؤ
+Remove	ہٹاؤ
+Replace	بدلو
+Edit	سودھو
+Add	جوڑو
+Undo	واپس کرو
+Redo	مُڑ کرو
+Copy	کاپی کرو
+Cut	کٹو
+Paste	پیسٹ کرو
+Find	لبھو
+Search	کھوجو
+Filter	فلٹر
+Select	چُنو
+Choose	چُنو
+Show	وکھاؤ
+Hide	لکاؤ
+Move up	اُتے کرو
+Move down	تھلے کرو
+Rename	ناں بدلو
+Discard	سُٹ دیو
+Restore	بحال کرو
+Reset	ری سیٹ کرو
+Refresh	تازہ کرو
+Update	اپ ڈیٹ کرو
+Import	امپورٹ کرو
+Export	ایکسپورٹ کرو
+Preview	جھلک
+Print	چھاپو
+Publish	شائع کرو
+Run	چلاؤ
+Stop	روکو
+Continue	جاری رکھو
+Retry	مُڑ کوشش کرو
+Browse	براؤز کرو
+New	نواں
+Duplicate	نقل بناؤ
+Merge	رلاؤ
+Undock	وکھ کرو
+Zoom	زوم
+Settings	سیٹنگاں
+Preferences	ترجیحاں
+Options	آپشناں
+Default	ڈیفالٹ
+Custom	اپنی مرضی دا
+Automatic	خودکار
+None	کوئی نہیں
+All	سارے
+Current	موجودہ
+Previous	پچھلا
+Next	اگلا
+First	پہلا
+Last	چھیکڑلا
+File	فائل
+Folder	فولڈر
+Path	پاتھ
+Document	دستاویز
+Book	کتاب
+Project	پراجیکٹ
+Edition	اڈیشن
+Chapter	باب
+Section	حصہ
+Page	صفحہ
+Paragraph	پیرا
+Sentence	فقرہ
+Word	لفظ
+Character	اکھر
+Line	سطر
+Column	کالم
+Row	قطار
+Cell	سیل
+Table	ٹیبل
+List	لسٹ
+Image	تصویر
+Cover	سرورق
+Link	لنک
+Target	منزل
+Label	لیبل
+Note	نوٹ
+Marker	نشان
+Selection	چون
+Caret	کرسر
+Range	رینج
+Block	بلاک
+Element	ایلیمنٹ
+Attribute	وصف
+Property	خاصیت
+Value	قدر
+Class	کلاس
+Tag	ٹیگ
+Selector	سلیکٹر
+Style sheet	سٹائل شیٹ
+Source	سورس
+Text	متن
+Font	فونٹ
+Size	سائز
+Spacing	وِتھ
+Margin	حاشیہ
+Indent	اندرلی وِتھ
+Alignment	سیدھ
+Colour	رنگ
+Border	بارڈر
+Layout	لے آؤٹ
+Panel	پینل
+Tab	ٹیب
+Window	ونڈو
+Dialog	ڈائیلاگ
+Ribbon	ربن
+Toolbar	ٹول بار
+Status bar	سٹیٹس بار
+Button	بٹن
+Field	خانہ
+Shortcut	شارٹ کٹ
+Command	کمانڈ
+View	منظر
+Theme	تھیم
+Light	ہلکا
+Dark	گوڑھا
+High contrast	تیز کنٹراسٹ
+Error	غلطی
+Warning	خبرداری
+Message	سنیہا
+Valid	درست
+Invalid	نادرست
+Unsaved	محفوظ نہیں ہویا
+Saved	محفوظ ہویا
+Applied	لاگو ہویا
+Pending	باقی
+Missing	غائب
+Empty	خالی
+Unknown	نامعلوم
+Available	دستیاب
+Unavailable	دستیاب نہیں
+Read only	صرف پڑھن لئی
+Printer	پرنٹر
+Paper	کاغذ
+Sheet	شیٹ
+Header	ہیڈر
+Footer	فوٹر
+Outline	خاکہ
+Profile	پروفائل
+Reader	ریڈر
+Editor	ایڈیٹر
+Author	لکھاری
+Title	عنوان
+Publisher	پبلشر
+Year	ورھا
+Language	زبان
+Library	لائبریری
+Collection	مجموعہ
+Record	ریکارڈ
+Item	آئٹم
+Identifier	پچھان
+API key	API چابی
+Account	کھاتہ
+Password	پاس ورڈ
+Rule	قاعدہ
+Pattern	پیٹرن
+Regular expression	ریگولر ایکسپریشن
+Match	میل
+Replacement	بدل
+History	پچھلا ریکارڈ
+Version	ورژن
+Backup	بیک اپ
+Report	رپورٹ
+Result	نتیجہ
+Quotation marks	واوین
+Dash	ڈیش
+Superscript	اُتلی لکھت
+Subscript	تھلڑی لکھت
+Bold	موٹا
+Italic	ترچھا
+Underline	تھلے لیک
+! commands	Plural imperative in -و / -ؤ: کھولو، محفوظ کرو، ہٹاؤ، مٹاؤ. The same form in help sentences. Never the Urdu کریں، کھولیں
+! address	Polite plural تسیں, normally left out: “کرسر پیرے وچ رکھو۔” Your = تہاڈا
+! not Urdu	دا دی دے دیاں (never کا کی کے), نوں (never کو), وچ (never میں), توں (never سے), اُتے for on, تے for and, نال, لئی, تیکر, جے, جدوں, جیہڑا, ایہ / ایس / ایہناں, اوہ / اوس / اوہناں, ایہدا / اوہدا
+! to be	اے (is), نیں (are), سی / سن (was / were), ہووے, ہووے گا, ہون گے. نے is only the ergative. “Is not” is only نہیں, never نہیں ہے
+! verb forms	Past passive کیتا گیا / کیتی گئی / کیتے گئے; present کیتا جاندا اے; ability کیتا جا سکدا اے / نہیں کیتا جا سکدا; future کرے گا / کرن گے; purpose کرن لئی; before doing کرن توں پہلاں
+! gender	Feminine: سودھ، فائل (فائلاں)، دستاویز (دستاویزاں)، سطر (سطراں)، کلاس (کلاساں)، خاصیت (خاصیتاں)، قدر (قدراں)، کمانڈ (کمانڈاں)، سٹائل شیٹ (شیٹاں)، تصویر (تصویراں)، فہرست، لسٹ، جھلک، آزمائش، جانچ، پڑتال، لبھت، پروفائل، تھیم، لغت، سپائن، رینج، سرخی، چون. Masculine: اصل، کھرڑا (کھرڑے)، پیرا (پیرے)، وسیلہ (وسیلے)، قاعدہ (قاعدے)، مینی فیسٹ، سٹائل، ٹیگ، لنک، وصف، اکھر، سورس، فولڈر، پراجیکٹ، میل، منظر، ورژن
+! quotation marks	“…”; the name of a command inside a sentence stands in them: “واپس کرو” نال پلٹیا جا سکدا اے
+! punctuation	۔ ، ؛ ؟ and … ; Latin digits as in English; · → — stay
+! numbers	Noun, colon, number: تبدیلیاں: {0}. Page {0} is صفحہ {0}
+! foreign names	EPUB, HTML, CSS, XML, PDF, ID, URL stay Latin, without endings; the postposition stands apart: EPUB دا، ID توں بغیر
+! edit and revision	سودھنا = to edit, سودھ = the Revision (the book), درستی = Correction, سودھن جوگا = editable
+! change and replace	تبدیل کرو / تبدیلی = change; بدلو / بدل = replace / replacement
+! split	Never the imperative ونڈو for “split”, it reads as “window”: ونڈ کرو, ونڈ دتا گیا
+! review and check	پرکھ / پرکھو = review; جانچ / جانچو = validation / validate; پڑتال = audit, check; آزمائش = dry run
+! source	سورس = HTML text or compared text; ماخذ = cited work; وسیلہ = Resource, a file of the book
+! contents and list	فہرست = Contents, table of contents; لسٹ = any other list
+! committed	لاگو ہوئی سودھ = committed revision; لاگو نہ ہویا کھرڑا = unapplied draft
+! content document	مواد دی دستاویز
+! left and right	کھبے، سجے
+! draft words	discard a draft = کھرڑا سُٹ دیو; drafts retained = کھرڑے سانبھے ہوئے نیں

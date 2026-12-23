@@ -1,0 +1,328 @@
+Original	הקדמוני
+Revision	המשנה
+Draft	גלם
+Comparison	מערכה
+Changes	חליפות
+Correction	כתב ישר
+Reviewed	נפקד
+Synchronization	לכת יחדו
+Code	שרש
+Design	מחשבת
+Split	חצוי
+Workspace	מקום מלאכה
+Panels	צלעות
+Inspector	פקיד
+Recovery versions	דורות פליטה
+Annotations	זכרנות קורא
+Highlight	זהר
+Bookmarks	ציונים
+Ink	דיו
+OCR	OCR
+Scan	צלם הדלת
+Source coordinates	מקומות המקור
+Rules	חקים
+Dry run	מסה
+Accept	קבל
+Reject	מאס
+Soft hyphen	קו נסתר
+Contents	ראשי הפרשות
+Index	מפקד המלים
+Manifest	פקודים
+Reading order (spine)	סדר הקריאה (spine)
+Page list	מפקד הדלתות
+Page marker	תו הדלת
+Page break	דלת חדשה
+Metadata	תולדות הספר
+Resources	אוצרות
+Anchor	יתד
+Footnote	זכרון תחתון
+Endnote	זכרון אחרון
+Caption	כתבת
+Heading	כותרת
+Styles	תבניות
+Theme	לבוש
+Proofing	בחן הלשון
+Spelling	כתב המלים
+Grammar	משפט הלשון
+Dictionary	ספר המלים
+Suggestion	עצה
+Validation	בחן
+Findings	נמצאות
+Problems	מכשלים
+Citations	עדות
+Bibliography	ספר העדים
+References	עדים
+Locator	מקום בעד
+Citation style	משפט העדות
+edition	פתשגן
+Print profile	סדר החקיקה
+Preflight	בחן טרם החקיקה
+Imposition	סדור הדלתות
+Signature 16	כפל 16
+Bleed	עדף
+Crop marks	תוי הכרת
+Gutter	חיק
+Creep per sheet	נטות לכל גליון
+Running header	ראש הדלת
+Duplex	פנים ואחור
+Booklet	מגלה כפולה
+Hyphenation	בתר המלים
+Minimum widow lines	שורות אלמנה למעט
+Minimum orphan lines	שורות יתום למעט
+PDF outline / bookmarks	ראשי הדברים / ציונים ב־PDF
+Transliteration	כתב בכתב אחר
+Accessibility	מסלה לכל
+Image without alternative text	צלם אשר אין דברים תחתיו
+Text with too little contrast	דברים אשר הבדלם מעט
+Language	לשון
+Open	פתח
+Save	שמור
+Save as	שמור בשם
+Close	סגור
+Cancel	הפר
+Apply	הקם
+OK	טוב
+Yes	כן
+No	לא
+Insert	שים
+Delete	מחה
+Remove	הסר
+Replace	המר
+Edit	תקן
+Add	הוסף
+Undo	השב אחור
+Redo	שנה
+Copy	העתק
+Cut	כרות
+Paste	הדבק
+Find	מצא
+Search	בקש
+Filter	מצרף
+Select	בחר
+Choose	בחר
+Show	הראה
+Hide	הסתר
+Move up	העלה
+Move down	הורד
+Rename	הסב שם
+Discard	השלך
+Restore	השב
+Reset	השב כבראשונה
+Refresh	חדש המראה
+Update	חדש
+Import	הבא
+Export	הוצא
+Preview	מחזה
+Print	חקוק
+Publish	השמע
+Run	עשה
+Stop	חדל
+Continue	הלאה
+Retry	נסה שנית
+Browse	תור
+New	חדש
+Duplicate	כפול
+Merge	חבר
+Undock	נתק
+Zoom	גדל המראה
+Settings	סדרים
+Preferences	חפצים
+Options	מבחר
+Default	כמשפט
+Custom	כרצונך
+Automatic	לא ביד
+None	אין
+All	הכל
+Current	הזה
+Previous	לפניו
+Next	אחריו
+First	ראשון
+Last	אחרון
+File	כתב
+Folder	ילקוט
+Path	ארח
+Document	מגלה
+Book	ספר
+Project	מלאכה
+Edition	פתשגן
+Chapter	פרשה
+Section	חלק
+Page	דלת
+Paragraph	פסקה
+Sentence	מאמר
+Word	מלה
+Character	אות
+Line	שורה
+Column	עמוד
+Row	טור
+Cell	תא
+Table	לוח
+List	מפקד
+Image	צלם
+Cover	מכסה
+Link	נתיב
+Target	מטרה
+Label	מכתב
+Note	זכרון
+Marker	תו
+Selection	הנבחר
+Caret	חרט
+Range	גבול
+Block	גוש
+Element	יסוד
+Attribute	תאר
+Property	מדה
+Value	ערך
+Class	מחלקת
+Tag	חותם
+Selector	בורר
+Style sheet	גליון תבניות
+Source	מקור
+Text	דברים
+Font	צורת אות
+Size	גדל
+Spacing	רוח
+Margin	שול
+Indent	מבוא
+Alignment	מישור
+Colour	צבע
+Border	מסגרת
+Layout	תכונה
+Panel	צלע
+Tab	כנף
+Window	חלון
+Dialog	שיח
+Ribbon	פתיל
+Toolbar	שורת הכלים
+Status bar	שורת המעמד
+Button	כפתור
+Field	חלקה
+Shortcut	דרך קצרה
+Command	מצוה
+View	מראה
+Theme	לבוש
+Light	אור
+Dark	חשך
+High contrast	הבדל רב
+Error	שגיאה
+Warning	תוכחת
+Message	שמועה
+Valid	נכון
+Invalid	מעות
+Unsaved	לא נשמר
+Saved	נשמר
+Applied	הוקם
+Pending	מחכה
+Missing	חסר
+Empty	ריק
+Unknown	לא נודע
+Available	נמצא
+Unavailable	איננו
+Read only	אך לקרוא
+Printer	כלי החקיקה
+Paper	גמא
+Sheet	גליון
+Header	ראש הדלת
+Footer	רגל הדלת
+Outline	ראשי הדברים
+Profile	סדר
+Reader	קורא
+Editor	סופר
+Author	כותב
+Title	שם הספר
+Publisher	משמיע
+Year	שנה
+Language	לשון
+Library	בית הספרים
+Collection	אספה
+Record	זכר
+Item	פרט
+Identifier	שם מבדיל
+API key	מפתח API
+Account	נחלה
+Password	שבלת
+Rule	חק
+Pattern	דמות
+Regular expression	דמות כחק
+Match	דומה
+Replacement	תמורה
+History	דברי הימים
+Version	דור
+Backup	משמרת
+Report	אגרת
+Result	פרי
+Quotation marks	תוי הדבור
+Dash	קו
+Superscript	כתב עליון
+Subscript	כתב תחתון
+Bold	עבה
+Italic	נטוי
+Underline	קו מתחת
+!commands	Imperative, masculine singular, plene where it helps the reader (שמור, חקוק, בקש). After "to": infinitive with ל. A command never is a noun
+!address	The reader is "you", masculine singular (בחר, אשר תבחר, ספרך). No נא except in questions of courtesy
+!tense	Done: consecutive or perfect passive (הוקם, נשמר). Not possible: "לא יוכל ל…"; failed: "לא יכל ל…". Must: imperfect (יהי, יהיה). Forbidden: "אל" with the jussive or "לא" with the imperfect. No של, ניתן, אפשר, בוצע, צריך, כדי, ש־ as a prefix: write אשר
+!quotation marks	Straight double marks "…"; an apostrophe is not used. Ellipsis …
+!numbers	Noun, colon, number: "גלמים: {0}". Never a number before a counted noun, unless "פרשה {0}"
+!foreign words	EPUB, PDF, HTML, CSS stay in Latin letters; a prefix is joined with a maqaf: ב־EPUB, ל־{0}. The same before an argument
+!negation	אין / איננו with nouns and participles, לא with finite verbs, בלא "without"
+!stage, plan, automation	מעלה (f., pl. מעלות), מזמה (f.), מלאכה לא ביד
+!screen, key, click, press	מסך, מפתח, גע ב…, לחץ
+!to print, printed	לחקוק, חקוק (Isa 30:8, Job 19:23); printing חקיקה
+!to compare, to review, to check	ערוך זה מול זה; פקוד; בחן
+!gender	f.: דלת, מגלה, מלאכה, צלע, כנף, לשון, פרשה, מעלה, פסקה, אות, חליפה, חלקה. m.: כתב, ספר, גלם, חק, נתיב, צלם, זכרון, אוצר, מקום, גליון
+!stage (of the plan)	מעלה
+!level	מדרגה
+!plan	מזמה
+!package	צרור
+!navigation document	מגלת הנתיבות
+!committed revision	המשנה אשר הוקמה
+!stale	נושן
+!evidence	מופת
+!clipboard	אמתחת
+!module	קרש
+!dependency	משענת
+!capability	כח
+!handler (program)	עושה
+!disk	בית האוצר
+!the system	המכונה
+!byte	גרה
+!pixel, point	נקדה
+!reference (in a file)	אזכרה
+!entry (of a list)	פרט
+!formatting	הדר
+!typography	מעשה האותות
+!markup	חותמות
+!script (program code)	כתב פעל
+!gallery	אתיק
+!palette	לוח הצבעים
+!pane	צלע
+!ruler	קנה המדה
+!side (Original or Revision)	צד
+!skip	פסח
+!on / off	פועל / שובת
+!operation	מעשה
+!optimize	זקק
+!clean up	טהר
+!rendered text	הדברים הנראים
+!raw source	המקור כאשר הוא
+!literal	ככתבו
+!case (letters)	אותות גדלות וקטנות
+!severity	כבד
+!category	מין
+!details	פרטים
+!position	מקום
+!destination	מקום חפצך
+!pin	תקע
+!float	הצף
+!scroll	גלל
+!drag	משוך
+!arrow keys	מפתחות החצים
+!click	גע ב
+!whitespace, space	רוח (f.)
+!nothing was changed	לא שנה דבר
+!again	שנית
+!as one step	כמעשה אחד
+!Undo reverses it	המצוה "השב אחור" תשיבנו
+!Serbian, English, German, French	לשון סרביה, לשון אנגליה, לשון אשכנז, לשון צרפת
+!Latin script, Cyrillic script	כתב רומי, כתב קירילי
+!arrow between old and new	← (old at the right)

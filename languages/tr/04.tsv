@@ -1,0 +1,300 @@
+901	{0} spine içindeki tek belge.
+902	Paket belgesinde {0} öğesi yok.
+903	Sayfa listesi uygulanmadan önce gezinti belgesi değişti; sayfa listesini yeniden açın.
+904	page-list gezintisinde düzenlenecek sıralı bir liste yok.
+905	İçindekiler uygulanmadan önce gezinti belgesi değişti. İçindekiler’i yeniden açın.
+906	Bu EPUB’da düzenlenecek bir EPUB 3 gezinti belgesi yok.
+907	Bir tanımlayıcı girin; EPUB için gereklidir.
+908	Bir başlık girin; EPUB için gereklidir.
+909	“{0}” geçerli bir XML kimliği değil.
+910	{0} kimliği birden çok öğede kullanılıyor.
+911	{0} uygulanamaz: {1}
+912	“{0}” bir medya türü değil.
+913	Yalnızca bir XHTML öğesi gezinti belgesi olabilir.
+914	Yalnızca bir öğe gezinti belgesi olabilir.
+915	{0} için düzenlenebilecek tek bir değer yok; değiştirilmeden korunuyor.
+916	{0} boş olamaz; BookProof var olan meta verileri kaldırmaz, korur.
+917	{0}, XML’in barındıramayacağı karakterler içeriyor.
+918	Yalnızca PNG, JPEG, GIF ve WebP resimleri ile TrueType, OpenType, WOFF ve WOFF2 yazı tipleri değiştirilebilir; {0} dosyasının türü: {1}.
+919	{0} dosyasında “{1}” kimlikli bir öğe yok.
+920	{0} dosyası kitapta yok.
+921	Manifest bu dosyayı listelemiyor.
+922	{0} spine öğesi okunabilir bir XHTML belgesi değil.
+923	Spine, manifestin listelemediği “{0}” öğesini içeriyor.
+924	Spine, {0} öğesini birden çok kez listeliyor.
+925	Etkin doğrulama profili {0} meta verisine izin vermiyor.
+926	Manifest düzenlemesi uygulanmadan önce paket değişti; manifesti yeniden açın.
+927	Düzenleme uygulanmadan önce paket meta verileri değişti. Meta veriler’i yeniden açın.
+928	Paket belgesinde metadata öğesi yok.
+929	Yeni dosya, 64 MiB kitap dosyası sınırını aşamaz.
+930	Yeni dosyanın biçimi {0}, ancak {1} dosyasının biçimi {2}. Başvuruların ve manifest girdisinin doğru kalması için aynı biçimde bir dosya seçin.
+931	Yeni dosyanın baytları {0} ile aynı; hiçbir şey değiştirilmedi.
+932	Yeni dosya olarak bir PNG, JPEG, GIF veya WebP resmi ya da bir TrueType, OpenType, WOFF veya WOFF2 yazı tipi seçin.
+933	{0} değiştirilmeden önce revizyon değişti. Yeni dosyayı yeniden seçin.
+934	Girdi ekle
+935	Sayfa ekle
+936	Uygula
+937	Manifesti uygula
+938	Meta verileri uygula
+939	Sayfa listesini uygula
+940	İçindekileri uygula
+941	İçerik, bağlantılarıyla birlikte {0} belgesine taşındı. Geri al onu eski yerine döndürür.
+942	Seçilen resim EPUB kapak özelliğini alır; metindeki diğer kullanımları ve baytları değişmez.
+943	Kapak resmi
+944	Kitapta kapak resmi belirtilmemiş.
+945	Kitabın meta verileri
+946	Sayfa işaretlerinden oluştur
+947	Etiket
+948	Girdi {0}: {1}
+949	Hedef
+950	(etiket yok)
+951	{0}, düzey {1}, {2}. {3}
+952	{0} · okuma sırasında önceki girdiden önce
+953	{0}
+954	{0} · spine {1}
+955	Mevcut kapak: {0}
+956	Başlık
+957	{0} içeriği {1} belgesinin sonuna eklendi; ona giden tüm bağlantılar da güncellendi. Geri al bunları yeniden ayırır.
+958	İçindekileri düzenle
+959	Dosya adı
+960	Harf, rakam, tire, alt çizgi ve nokta kullanın. Yeniden adlandırılan dosya klasöründe kalır, uzantısını korur ve ona giden tüm bağlantılar aynı adımda güncellenir.
+961	Resim dosyası içe aktar…
+962	Girintiyi artır
+963	Kimlikleri, medya türlerini ve özellikleri düzenleyin. Değişen kimlik, spine içinde ve diğer paket başvurularında da değiştirilir; href değerini değiştirmek için dosyayı yeniden adlandırın.
+964	Kimlik
+965	Medya türü
+966	Özellikler
+967	{0} öğe; {1} öğe sorunlu.
+968	Seçili belgeyi sonrakiyle birleştir
+969	Sonraki belgeyle birleştir
+970	Yazar
+971	Değişen değerler, Geri al ile geri alınabilen tek adımda pakete yazılır. Diğer tüm meta veri öğeleri, öznitelikleri ve ayrıntıları korunur, hiçbir şey kaldırılmaz.
+972	Tanımlayıcı
+973	Değiştirilmeden korunan: {0}
+974	Dil (BCP 47)
+975	Başlık
+976	Sonraki belgeye taşı
+977	Önceki belgeye taşı
+978	Aşağı taşı
+979	Yukarı taşı
+980	Seçili blokları sonraki belgeye taşı
+981	Seçili blokları önceki belgeye taşı
+982	Diğer meta veriler
+983	Girintiyi azalt
+984	Her satır basılı bir sayfayı bir kez adlandırır ve okuma sırasındaki sayfa işaretine bağlanır. İçindekiler ve spine sırası değişmez.
+985	Sayfa etiketi
+986	{0} sayfa; {1} sayfa sorunlu.
+987	Sayfa işareti bağlantısı
+988	Kaldır
+989	Kaldır
+990	Kitap kapağı
+991	İçindekiler üret
+992	Manifest
+993	Sayfa listesi
+994	Bu bloktan önce böl
+995	{0} belgesini seçilen bloktan önce bölüp yeni belge oluştur
+996	Belgenin blokları
+997	bozuk bağlantılar: {0}
+998	{0} taslağında bir hata var. Son geçerli metni gösteriliyor.
+999	Paketin taslağı okunamadığı için uygulanmış yapı gösteriliyor: {0}
+1000	dil {0}
+1001	{1} içinde {0}
+1002	Dosyanın bağlantıları
+1003	Sonraki sorun
+1004	Bloklarını görmek için bir belge seçin.
+1005	Kitapta içindekiler listesi yok.
+1006	Bu dosyayı başka bir dosyaya bağlayan bağlantı yok.
+1007	doğrusal okuma sırasının dışında
+1008	{0} açıldı.
+1009	Yapıya genel bakış
+1010	İçindekiler
+1011	Manifesti düzenle
+1012	Revizyonda yapı düğümü yok.
+1013	Git
+1014	Dosyalar (manifest)
+1015	{0} — sorun: {1}
+1016	Okuma sırası (spine)
+1017	{0}. {1}
+1018	İçindekiler girdileri: {0}; okuma sırasındaki belgeler: {1}; dosyalar: {2}; sorunlar: {3}.
+1019	Yapı
+1020	{0} okunduktan sonra değiştiği için hiçbir şey açılmadı.
+1021	Kitabın yapısı okunuyor…
+1022	başlık “{0}”
+1023	Kullanan: {0} ({1})
+1024	Kullandığı: {0} ({1})
+1025	İçindekiler
+1026	Her girdi bir spine belgesine veya onun başlıklarından birine bağlanır. Bir girdi, önceki girdiden en çok bir düzey daha derinde olabilir; okuma sırasında önceki girdiden önce gelen girdiler işaretlenir. Yalnızca toc listesi, Geri al ile geri alınabilen tek adımda yeniden yazılır.
+1027	Başlıkları dahil et
+1028	Girdiler, spine sırasındaki başlıklardan alınır ve incelenmek üzere içindekiler düzenleyicisinde açılır. Var olan girdilerin etiketleri ve elle eklenmiş geçerli girdiler kalır; siz uygulayana kadar hiçbir şey yazılmaz.
+1029	Başlıklar 1–{0}
+1030	Kapak olarak kullan
+1031	›
+1032	{0} öğe daha
+1033	Seç: {0}
+1034	İçindekileri düzenlemeden önce gezinti belgesinin taslağını uygulayın veya atın.
+1035	Kapak ayarlandı: {0}.
+1036	Kapak seçilirken revizyon değişti; yeniden seçin.
+1037	Kapak değiştirilemedi.
+1038	Manifest güncellendi: {0} öğe değişti.
+1039	Manifest değiştirilemedi.
+1040	Manifest değişmedi.
+1041	Meta veriler
+1042	Meta veriler değişti. Geri al değişikliği geri alır, Kaydet projede tutar.
+1043	Meta veriler değiştirilemedi: {0}
+1044	Meta veriler değişmedi.
+1045	İçindekilerini düzenlemek için gezinti belgesi olan bir EPUB revizyonu açın.
+1046	Sayfa listesi {0} sayfayla uygulandı.
+1047	Sayfa listesi değiştirilemedi.
+1048	Sayfa listesi değişmedi.
+1049	İçindekiler değişti. Geri al değişikliği geri alır, Kaydet projede tutar.
+1050	İçindekiler değiştirilemedi: {0}
+1051	İçindekiler değişmedi.
+1052	{0} Kimliği olmadığı için atlanan başlıklar: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} uygulanmış bayt\n\n{6}
+1054	Yalnızca PNG, JPEG, GIF ve WebP resimleri ile TrueType, OpenType, WOFF ve WOFF2 yazı tipleri değiştirilebilir.
+1055	Orijinalin dosyaları salt okunurdur.
+1056	Değiştir: {0}
+1057	Değiştir; bu yolu, başvurularını ve manifest girdisini korur. Geri al önceki baytları geri yükler.
+1058	Dosya değiştirilemedi: {0}
+1059	{0} · {1} · dosyanın meta verileri Denetçi’de
+1060	{0} dosyası {1:N0} baytla değiştirildi; yolu, başvuruları ve manifest girdisi aynı. Geri al önceki baytları geri yükler.
+1061	Değiştirmek için Kitap panelinde revizyonun bir resmini veya yazı tipini seçin.
+1062	Belge ekle
+1063	Başvuruları bul
+1064	Okuma sırasında öne taşı
+1065	Okuma sırasında sona doğru taşı
+1066	Dosyayı kaldır
+1067	Dosyayı yeniden adlandır
+1068	{0} eklendi. Geri al onu yeniden kaldırır.
+1069	{0} okuma sırasında taşındı. Geri al onu eski yerine döndürür.
+1070	Dosya işlemi uygulanmadı: {0}
+1071	{0} manifest girdisiyle birlikte kaldırıldı. Geri al onu geri yükler.
+1072	{0} dosyasının yeni adı: {1}; ona giden tüm bağlantılar güncellendi. Geri al eski adı geri yükler.
+1073	Yeni belge
+1074	{0} belgesini imleçte bölüp yeni belge oluştur
+1075	{0} bölündü; kalanı, okuma sırasında hemen ardından gelen {1} belgesinde sürüyor ve taşınan kimliklere giden bağlantılar onu izliyor.
+1076	Yeni belge adlandırılırken kaynak veya imleç değişti; hiçbir şey bölünmedi.
+1077	Seçili resmi veya yazı tipini değiştir
+1078	Paket meta verilerini düzenlemek için bir EPUB revizyonu açın.
+1079	Meta verileri düzenlemeden önce paket belgesinin taslağını uygulayın veya atın.
+1080	Kitabın meta verilerini düzenle
+1081	Seçili belgeden sonra belge ekle
+1082	Seçili dosyayı yeniden adlandır
+1083	Seçili dosyayı kaldır
+1084	Seçili belgeyi öne taşı
+1085	Seçili belgeyi sona doğru taşı
+1086	Dosyalarını eklemek, yeniden adlandırmak, kaldırmak veya sıralamak için bir EPUB revizyonu açın.
+1087	Önce Kitap panelinde revizyonun bir dosyasını seçin.
+1088	Kısım sonu
+1089	Seçili dosyaya yapılan başvuruları bul
+1090	Bulgular neyin nerede eksik olduğunu belirtir; hiçbir açıklama uydurulmaz. Kontrast, kitabın belirttiği renkler için denetlenir; rengi olmayan metin siyah, sayfa beyaz sayılır. Resimlerin üzerindeki ve saydam renklerdeki metni gözle denetleyin.
+1091	Erişilebilirlik denetimi: {0} hata, {1} uyarı.
+1092	Aynı düzeyde yinelenen başlık
+1093	Boş başlık
+1094	{0} · {1} · {2} · {3}
+1095	Alternatif metni olmayan resim
+1096	Metni olmayan bağlantı
+1097	Kontrastı çok düşük metin
+1098	Paket, kitabın dilini bildirmiyor
+1099	Belge dil bildirmiyor
+1100	Başlık bir düzey atlıyor
+1101	Başlığı veya etiketi olmayan SVG
+1102	Başlık hücresi olmayan tablo
+1103	Tüm kategoriler
+1104	Tüm önem dereceleri
+1105	Satır içi style özniteliklerine izin ver
+1106	Doğrulanmış üretilen stil sınıflarına izin ver
+1107	Öznitelikler
+1108	Sınıflar
+1109	CSS özellikleri
+1110	Öğeler
+1111	Meta veriler
+1112	Meta veri özellikleri
+1113	Profili uygula
+1114	Doğrulama hata bildirdiği sürece dışa aktarmayı engelle
+1115	Uygulanmış revizyon
+1116	Uygulanmış revizyon + orijinalin anlamsal denetimi
+1117	Ayrıntılar
+1118	Taslak çözümlemesi başarısız oldu. {0}
+1119	Taslak önizlemesi · {0} değişiklik · {1} hata · {2} uyarı
+1120	Taslak önizlemesi · {0} hata · {1} uyarı
+1121	Hata
+1122	Hatalar
+1123	Doğrulama sorunlarını kategoriye göre filtrele
+1124	Doğrulama sorunlarını önem derecesine göre filtrele
+1125	Güncel
+1126	Güncel değil
+1127	Kategori
+1128	Önem
+1129	Durum
+1130	 · BookProof iç denetimleri · EPUBCheck çalıştırılmadı
+1131	Kitabın XHTML’inde erişilebilirlik bulgusu yok.
+1132	Doğrulanmış revizyon yok.
+1133	Doğrulanmış revizyon yok
+1134	Doğrulamak için bir revizyon açın.
+1135	Seçili sorunun kaynağını aç
+1136	Kaynağı aç
+1137	{1} alanındaki “{0}” boşluk içeriyor; her satıra bir ad yazın.
+1138	Revizyon henüz doğrulanmadı.
+1139	Erişilebilirlik denetimi
+1140	Sorunlarda ara
+1141	Tabloyu bulgu metnine, kurala, önem derecesine, kategoriye, duruma veya kaynak konumuna göre filtreleyin.
+1142	Öneri
+1143	Öneriler
+1144	{0}. Uygulanmış içeriği doğrulamak ve Doğrulama’yı açmak için etkinleştirin. Bekleyen taslaklar korunur ve bu denetime dahil edilmez.
+1145	{0} · kitabın tamamına ilişkin bulgu
+1146	{0} · proje sürümü {1} · {2} hata · {3} uyarı
+1147	{0} hata · {1} uyarı
+1148	Taslaklar doğrulanmadı · uygulanmış içeriğin son denetimi: {0}
+1149	Taslaklar doğrulanmadı
+1150	Doğrulama başarısız oldu
+1151	Doğrulama başarısız oldu · sonuçlar kullanılamıyor · {0}
+1152	Doğrulama başarısız oldu · sonuçlar kullanılamıyor
+1153	CSS
+1154	Bağlantılar ve kimlikler
+1155	İşaretleme
+1156	Notlar
+1157	Orijinal denetimi
+1158	Diğer
+1159	Paket
+1160	Sayfalar
+1161	 · Taslaklar doğrulanmadı ({0} bekleyen, {1} geçersiz)
+1162	Doğrulama: revizyon yok
+1163	Doğrulama bekliyor
+1164	 · Taslaklar doğrulanmadı ({0} bekleyen)
+1165	{0} hata · {1} uyarı · {2} öneri
+1166	Doğrulama sorunları
+1167	Uygulanmış içerikteki hatalar, uyarılar ve öneriler. Denetlenen kaynağı açmak için Enter tuşuna basın veya çift tıklayın. Bekleyen taslaklar korunur.
+1168	Doğrulama profili
+1169	Doğrulama ve Dışa aktarma, revizyonu bu profile göre denetler. Uygulanan değişiklik bu projeye yazılır ve onunla birlikte kaydedilir; her satıra bir ad yazın.
+1170	Kural: {0}
+1171	Doğrulama güncel değil
+1172	 · Sonuçlar güncel değil; Doğrulama’yı çalıştırın
+1173	Sonuçlar güncel değil · Doğrulama’yı çalıştırın
+1174	BookProof’un ürettiği, değiştirilmemiş adlandırılmış stil ve doğrudan biçimlendirme stil sayfalarındaki sınıflara izin verir. Bildirimleri bu profilin izin verdiği CSS özelliklerini kullanmalıdır. Sınıf öneki tek başına onay sayılmaz.
+1175	Uyarı
+1176	Uyarılar
+1177	Kitap denetimden sonra değişti; yeniden çalıştırın.
+1178	Doğrulama sorunu açılamadı: {0}
+1179	Bu, tek bir kaynak konumu olmayan, kitabın tamamına ilişkin bir bulgudur. Kuralını ve ayrıntılarını inceleyin.
+1180	Doğrulama sorunu güncel değil; Doğrulama’yı çalıştırıp güncel bulguyu seçin.
+1181	Doğrulama kaynağı değişti; bu bulguya gitmeden önce Doğrulama’yı çalıştırın.
+1182	Kullanılabilir doğrulama anlık görüntüsü yok. Önce Doğrulama’yı çalıştırın.
+1183	 · taslaklar hariç
+1184	 · güncel olmayan uygulanmış sonuçlar belirtildi
+1185	Doğrulama raporu HTML olarak dışa aktarıldı
+1186	JSON doğrulama raporu dışa aktarıldı · {0} · yakalanan proje sürümü {1}{2}{3}
+1187	Hedef seçilirken doğrulama kaynağı veya sonucu değişti. Raporu yeniden dışa aktarın.
+1188	Doğrulama raporu metin olarak dışa aktarıldı
+1189	{0} {1}. Hiçbir dosya yazılmadı.
+1190	{0} {1}. Hiçbir dosya yazılmadı; tüm taslaklar beklemede kalıyor.
+1191	{0} Kitabın tamamına ilişkin seçili doğrulama sorununu inceleyin. Hiçbir dosya yazılmadı.
+1192	Hatası açılırken taslak değişti. Mevcut kaynakla Kaydet veya Dışa aktar’ı yeniden deneyin.
+1193	HTML doğrulama raporunu dışa aktar
+1194	Metin doğrulama raporunu dışa aktar
+1195	Yakalanan doğrulama anlık görüntüsünü JSON olarak dışa aktarın; kapsam, sürüm, konumlar, güncellik durumu ve hariç tutulan taslaklar açıkça belirtilir. Bu işlem taslakları uygulamaz ve projeyi kaydetmez.
+1196	Rapor dışa aktarılamadı: {0} Hazır olduğunuzda yeniden deneyin.
+1197	JSON doğrulama raporunu dışa aktar
+1198	Doğrulama raporu için bir JSON, HTML veya metin hedefi seçin.
+1199	Rapor; orijinal, revizyon, PDF veya proje girdisinden farklı bir yol kullanmalıdır.
+1200	Önem|Kural|Konum|İleti|Ayrıntılar
