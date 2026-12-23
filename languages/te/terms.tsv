@@ -283,3 +283,21 @@ Underline	అండర్‌లైన్
 !floating window	ప్రత్యేక విండో
 !redock	తిరిగి డాక్ చేయి
 !glyph	గ్లిఫ్
+!duplicate (adjective)	రెండుసార్లు ఉంది / పునరావృత; never నకిలీ (= fake; only in fake margins). The command is నకలు చేయి
+!one step (that Undo reverses)	ఒకే చర్య; దశ is only a stage of a plan or a step of the history (చర్యరద్దు దశ)
+!committed	వర్తింపజేసిన
+!heuristics	హ్యూరిస్టిక్‌లు; before a noun హ్యూరిస్టిక్
+!plain (text, punctuation)	సాదా
+!backlink	బ్యాక్‌లింక్
+!content	కంటెంట్
+!group	సమూహం; the verb is సమూహపరచు
+!verify	నిర్ధారించు, noun నిర్ధారణ (ధ్రువీకరించు is only validate)
+!entry (of a list, index, dictionary)	ఎంట్రీ; నమోదు is registration, నమోదు చేయి is to enter
+!literal	యథాతథ
+!rendered text	రెండర్ చేసిన టెక్స్ట్
+!regex	రెగెక్స్
+!active	సక్రియ
+!skip	దాటవేయి
+!valid (before a noun)	చెల్లుబాటయ్యే
+!Unicode	Unicode, in Latin letters
+!what the program has done	చొప్పించింది, తీసివేసింది, or intransitive; not చొప్పించాం

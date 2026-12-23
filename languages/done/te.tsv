@@ -358,17 +358,17 @@ BookModelErrors.PatternOpenSet	[] సెట్ మూసివేసి లే�
 BookModelErrors.PatternReversedRange	[x-y] పరిధి తారుమారు క్రమంలో ఉంది.
 BookModelErrors.PatternClassInRange	అక్షరాల పరిధిలో \\{0} క్లాస్‌ను చేర్చడం కుదరదు.
 BookModelErrors.PatternReversedCount	x > y ఉన్న {{x,y}} చెల్లదు.
-BookModelErrors.PatternCountTooLarge	పరిమాణ సూచకాలు, క్యాప్చర్ గ్రూప్ సంఖ్యలు Int32.MaxValue కంటే తక్కువ లేదా సమానంగా ఉండాలి.
+BookModelErrors.PatternCountTooLarge	పరిమాణ సూచకాలు, క్యాప్చర్ సమూహ సంఖ్యలు Int32.MaxValue కంటే తక్కువ లేదా సమానంగా ఉండాలి.
 BookModelErrors.PatternEndsWithEscape	నమూనా చివర \\ ఉండకూడదు.
 BookModelErrors.PatternUnknownEscape	గుర్తించని ఎస్కేప్ సీక్వెన్స్ \\{0}.
 BookModelErrors.PatternInvalidHexadecimal	హెక్సాడెసిమల్ అంకెలు తగినన్ని లేవు లేదా చెల్లవు.
 BookModelErrors.PatternUnknownProperty	తెలియని లక్షణం “{0}”.
-BookModelErrors.PatternUnknownGroupNumber	నిర్వచించని గ్రూప్ సంఖ్య {0}కి రిఫరెన్స్ ఉంది.
-BookModelErrors.PatternUnknownGroupName	నిర్వచించని గ్రూప్ పేరు “{0}”కి రిఫరెన్స్ ఉంది.
-BookModelErrors.PatternInvalidGroupName	చెల్లని గ్రూప్ పేరు: గ్రూప్ పేర్లు పద అక్షరంతో మొదలవ్వాలి.
-BookModelErrors.PatternUnknownGroup	గుర్తించని గ్రూపింగ్ నిర్మాణం.
-BookModelErrors.PatternTimedOut	నమూనాను ఇన్‌పుట్ స్ట్రింగ్‌తో సరిపోల్చుతుండగా Regex ఇంజిన్ సమయం మించింది. చాలా పెద్ద ఇన్‌పుట్‌లు లేదా ఒకదానిలో ఒకటి ఉన్న పరిమాణ సూచకాలు, బ్యాక్-రిఫరెన్స్‌లు, ఇతర అంశాల వల్ల జరిగే అధిక బ్యాక్‌ట్రాకింగ్ వంటి అనేక కారణాల వల్ల ఇలా జరగవచ్చు.
-BookModelErrors.BytesNotReadable	పేర్కొన్న కోడ్ పేజీ నుండి సూచిక {1} వద్ద ఉన్న బైట్‌లు {0}ను యూనికోడ్‌లోకి మార్చడం కుదరలేదు.
+BookModelErrors.PatternUnknownGroupNumber	నిర్వచించని సమూహ సంఖ్య {0}కి రిఫరెన్స్ ఉంది.
+BookModelErrors.PatternUnknownGroupName	నిర్వచించని సమూహం పేరు “{0}”కి రిఫరెన్స్ ఉంది.
+BookModelErrors.PatternInvalidGroupName	చెల్లని సమూహం పేరు: సమూహాల పేర్లు పద అక్షరంతో మొదలవ్వాలి.
+BookModelErrors.PatternUnknownGroup	గుర్తించని సమూహ నిర్మాణం.
+BookModelErrors.PatternTimedOut	నమూనాను ఇన్‌పుట్ స్ట్రింగ్‌తో సరిపోల్చుతుండగా రెగెక్స్ ఇంజిన్ సమయం మించింది. చాలా పెద్ద ఇన్‌పుట్‌లు లేదా ఒకదానిలో ఒకటి ఉన్న పరిమాణ సూచకాలు, బ్యాక్-రిఫరెన్స్‌లు, ఇతర అంశాల వల్ల జరిగే అధిక బ్యాక్‌ట్రాకింగ్ వంటి అనేక కారణాల వల్ల ఇలా జరగవచ్చు.
+BookModelErrors.BytesNotReadable	పేర్కొన్న కోడ్ పేజీ నుండి సూచిక {1} వద్ద ఉన్న బైట్‌లు {0}ను Unicodeలోకి మార్చడం కుదరలేదు.
 BookModelErrors.SystemReason	సిస్టమ్ తెలిపినది: {0}
 BookModelErrors.ArchiveDirectoryDamaged	Central Directory పాడైంది.
 BookModelErrors.ArchiveCountMismatch	End Of Central Directoryలో ఉండాల్సిన ఎంట్రీల సంఖ్య, Central Directoryలోని ఎంట్రీల సంఖ్యతో సరిపోలడం లేదు.
@@ -1103,7 +1103,7 @@ FindingsText.AccessibilityTableWithoutHeaders	హెడర్ సెల్‌ల
 FindingsText.AllCategories	అన్ని వర్గాలు
 FindingsText.AllSeverities	అన్ని తీవ్రతలు
 FindingsText.AllowInlineStyleAttributes	ఇన్‌లైన్ style ఆట్రిబ్యూట్‌లను అనుమతించు
-FindingsText.AllowVerifiedGeneratedStyles	ధ్రువీకరించిన జనరేటెడ్ శైలి క్లాస్‌లను అనుమతించు
+FindingsText.AllowVerifiedGeneratedStyles	నిర్ధారించిన జనరేటెడ్ శైలి క్లాస్‌లను అనుమతించు
 FindingsText.AllowedAttributes	ఆట్రిబ్యూట్‌లు
 FindingsText.AllowedClasses	క్లాస్‌లు
 FindingsText.AllowedCssProperties	CSS లక్షణాలు
@@ -1321,7 +1321,7 @@ FormattingText.IDClass	{0}\n\nID: {1}\nక్లాస్: {2}
 FormattingText.IncreaseValue	{0}ను పెంచు
 FormattingText.InlineFormattingCleared	సక్రియ డ్రాఫ్ట్‌లో నేరు ఇన్‌లైన్ ఫార్మాటింగ్ తొలగిపోయింది.
 FormattingText.InlineFormattingCopied	ఇన్‌లైన్ ఫార్మాటింగ్ కాపీ అయింది. ఏ టెక్స్ట్‌కు కావాలో దాన్ని ఎంచుకుని, కాపీ చేసిన ఇన్‌లైన్ ఫార్మాటింగ్‌ను వర్తింపజేయి నొక్కండి.
-FormattingText.InlineFormattingUpdatedDraft	ఉమ్మడి డ్రాఫ్ట్‌లో ఇన్‌లైన్ ఫార్మాటింగ్ అప్‌డేట్ అయింది. చర్యరద్దు అందుబాటులో ఉంది; ఖరారు చేయడానికి వర్తింపజేయండి.
+FormattingText.InlineFormattingUpdatedDraft	ఉమ్మడి డ్రాఫ్ట్‌లో ఇన్‌లైన్ ఫార్మాటింగ్ అప్‌డేట్ అయింది. చర్యరద్దు అందుబాటులో ఉంది; సవరణ ప్రతిలో చేర్చడానికి వర్తింపజేయండి.
 FormattingText.InspectedElementSuffix	 · ఎలిమెంట్ {0}
 FormattingText.InvalidUnicodeCodePoint	XHTMLలో నిల్వ చేయగల Unicode కోడ్ పాయింట్‌ను నమోదు చేయండి.
 FormattingText.InvisibleCharacter	[కనిపించదు]
@@ -1854,20 +1854,20 @@ NavigationText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst	ప్ర�
 NavigationText.FindNotIncluded	ఈ ఎడిషన్‌లో కనుగొను సౌకర్యం లేదు.
 NavigationText.FindRevisionTarget	సవరణ ప్రతి EPUB · {0}
 NavigationText.FindSkippedResource	{0}: {1}
-NavigationText.RenderedSearchInvalidDraft	మూల డ్రాఫ్ట్ చెల్లదు; లేఅవుట్ టెక్స్ట్‌లో వెతకడం అందుబాటులో లేదు.
-NavigationText.RenderedSearchRequiresContent	లేఅవుట్ టెక్స్ట్‌లో వెతకడానికి HTML/XHTML కంటెంట్ అవసరం.
+NavigationText.RenderedSearchInvalidDraft	మూల డ్రాఫ్ట్ చెల్లదు; రెండర్ చేసిన టెక్స్ట్‌లో వెతకడం అందుబాటులో లేదు.
+NavigationText.RenderedSearchRequiresContent	రెండర్ చేసిన టెక్స్ట్‌లో వెతకడానికి HTML/XHTML కంటెంట్ అవసరం.
 NavigationText.RevisionEPUBOpenARevisionFirst	సవరణ ప్రతి EPUB · ముందుగా సవరణ ప్రతిని తెరవండి.
 NavigationText.NoReplacementToUndo	ఈ వీక్షణలో చర్యరద్దు చేయడానికి భర్తీ ఏదీ లేదు.
 NavigationText.SearchStructureDetail	{0} · {1} · పంక్తి {2}
 NavigationText.SearchLoadedBooks	లోడ్ అయిన పుస్తకాలు
 NotesErrors.ActiveProfileDisallowsFootnote	సక్రియ ధ్రువీకరణ ప్రొఫైల్ ఈ ఫుట్‌నోట్ నిర్మాణాన్ని అనుమతించదు.
-NotesErrors.ActiveProfileDisallowsIndexEntries	పదసూచిక నమోదుకు అవసరమైన ఎలిమెంట్‌లను సక్రియ ధ్రువీకరణ ప్రొఫైల్ అనుమతించదు.
+NotesErrors.ActiveProfileDisallowsIndexEntries	పదసూచిక ఎంట్రీకి అవసరమైన ఎలిమెంట్‌లను సక్రియ ధ్రువీకరణ ప్రొఫైల్ అనుమతించదు.
 NotesErrors.FootnoteCaretRequired	ఫుట్‌నోట్‌ను చొప్పించడానికి, ఇప్పటికే ఉన్న లింక్ వెలుపల, పేరా టెక్స్ట్ లోపల ఒకే కర్సర్‌ను ఉంచండి.
 NotesErrors.FootnoteContextChanged	ఫుట్‌నోట్ సిద్ధమవుతుండగా సవరణ ప్రతి లేదా దాని డ్రాఫ్ట్‌లు మారాయి. ప్రస్తుత మూలంతో మళ్లీ ప్రయత్నించండి.
-NotesErrors.FootnoteReferenceRequired	ఈ గమనికను సూచించే రిఫరెన్స్ లేదు. ముందుగా కోడ్‌లో చెల్లుబాటు అయ్యే గమనిక రిఫరెన్స్‌ను జోడించండి.
-NotesErrors.FootnoteTargetInvalid	చెల్లుబాటు అయ్యే గమనిక రిఫరెన్స్, ఫుట్‌నోట్ టెక్స్ట్ లేదా దానికి సంబంధించిన తిరుగు లింక్‌ను ఎంచుకోండి.
+NotesErrors.FootnoteReferenceRequired	ఈ గమనికను సూచించే రిఫరెన్స్ లేదు. ముందుగా కోడ్‌లో చెల్లుబాటయ్యే గమనిక రిఫరెన్స్‌ను జోడించండి.
+NotesErrors.FootnoteTargetInvalid	చెల్లుబాటయ్యే గమనిక రిఫరెన్స్, ఫుట్‌నోట్ టెక్స్ట్ లేదా పరస్పర బ్యాక్‌లింక్‌ను ఎంచుకోండి.
 NotesErrors.FootnoteTargetRequiresContentId	ఫుట్‌నోట్ లింక్ స్థానిక XHTML వనరులోని ప్రత్యేక IDకి దారితీయాలి.
-NotesErrors.FootnoteTextRequired	రిఫరెన్స్ లేబుల్, ఫుట్‌నోట్ టెక్స్ట్, తిరుగు లింక్ లేబుల్‌ను నమోదు చేయండి.
+NotesErrors.FootnoteTextRequired	రిఫరెన్స్ లేబుల్, ఫుట్‌నోట్ టెక్స్ట్, బ్యాక్‌లింక్ లేబుల్‌ను నమోదు చేయండి.
 NotesErrors.NoNumberedFootnotes	మళ్లీ సంఖ్యలు ఇవ్వడానికి సవరణ ప్రతిలో సంఖ్యలున్న గమనిక రిఫరెన్స్‌లు లేవు.
 NotesErrors.SelectAnIndexTerm	పదసూచికలో చేర్చాల్సిన పదాన్ని ఎంచుకోండి.
 NotesErrors.TheBookHasNoIndexTerms	పుస్తకంలో గుర్తించిన పదసూచిక పదం లేదు.
@@ -2099,7 +2099,7 @@ PreparationText.UnsupportedTransformRulesVersion	వెర్షన్ {0} మ�
 PreparationText.XPathDocumentNotReadable	“{0}” సరైన నిర్మాణం గల XHTML కాదు కాబట్టి దానిలో వెతకలేదు. పంక్తి {1}, నిలువు వరుస {2}: {3}
 PreparationText.XPathEvaluationTimedOut	XPath ఎక్స్‌ప్రెషన్ “{0}” “{1}”లో ఆగిపోయింది: ఒక పత్రంలో {2} ms కంటే ఎక్కువసేపు నడిచింది. అవుట్‌పుట్‌లో ఉపయోగించే ముందు దాని పరిధిని తగ్గించండి.
 PreparationText.XPathExpressionNotNodeSet	XPath ఎక్స్‌ప్రెషన్ “{0}” ఎలిమెంట్‌లను ఎంచుకోవడానికి బదులు సంఖ్యను, టెక్స్ట్‌ను లేదా సత్య విలువను లెక్కిస్తుంది.
-PreparationText.XPathExpressionNotValid	“{0}” చెల్లుబాటు అయ్యే XPath 1.0 ఎక్స్‌ప్రెషన్ కాదు.
+PreparationText.XPathExpressionNotValid	“{0}” చెల్లుబాటయ్యే XPath 1.0 ఎక్స్‌ప్రెషన్ కాదు.
 PreparationText.XPathExpressionTooLong	XPath ఎక్స్‌ప్రెషన్‌లో గరిష్ఠ అక్షరాల సంఖ్య: {0}.
 PreparationText.XPathFunctionNotSupported	XPath ఎక్స్‌ప్రెషన్ “{0}” “{1}”ను పిలుస్తుంది, కానీ అది XPath 1.0 ఫంక్షన్ కాదు.
 PreparationText.XPathMatchLimitReached	XPath ఎక్స్‌ప్రెషన్ “{0}” సరిపోలికలు పరిమితిని మించాయి: ఒక పత్రంలో {1} లేదా పుస్తకంలో {2} ఎలిమెంట్‌లు. అవుట్‌పుట్‌లో ఉపయోగించే ముందు దాని పరిధిని తగ్గించండి.
@@ -2166,7 +2166,7 @@ PrintModelText.PrintPdfPageBoxes	ఫైల్‌లోని పేజీలు:
 PrintModelText.PrintPdfPageSizeDiffers	ఫైల్‌లోని పేజీ {0} పరిమాణం {1}; ప్రొఫైల్ {2} × {3} mm అని పేర్కొంటుంది.
 PrintModelText.PrintPdfTablesWithoutHeaders	ట్యాగ్ చేసిన ఫైల్‌లో హెడర్ సెల్ లేని పట్టికలు: {0}.
 PrintModelText.PrintPdfTagged	ఫైల్‌కు ట్యాగ్‌లు ఉన్నాయి: నిర్మాణ ఎలిమెంట్‌లు: {0} ({1}).
-PrintModelText.PrintProfileEmbeddedCoverNotValid	పొందుపరిచిన కవర్‌కు చెల్లుబాటు అయ్యే ఫైల్ పేరు, గరిష్ఠంగా 1 MiB ఉన్న మద్దతు గల చిత్రం అవసరం.
+PrintModelText.PrintProfileEmbeddedCoverNotValid	పొందుపరిచిన కవర్‌కు చెల్లుబాటయ్యే ఫైల్ పేరు, గరిష్ఠంగా 1 MiB ఉన్న మద్దతు గల చిత్రం అవసరం.
 PrintModelText.PrintPublicationDateNotValid	ప్రచురణ తేదీ “{0}” 2026-05-01 వంటి తేదీ కాదు. PDFలో ప్రచురణ తేదీ ఉండదు.
 PrintModelText.PrintRangeEmpty	ఎంచుకున్న పేజీలను పేర్కొనలేదు. వాటిని అనుకూల పేజీ పరిధిలో 5-9, 12 లేదా 20- లాగా రాయండి, లేదా అన్ని పేజీలను ఎంచుకోండి.
 PrintModelText.PrintRangeNotReadable	అనుకూల పేజీ పరిధిలోని “{0}” ఏ పేజీలనూ సూచించదు. పేజీ సంఖ్యలను, పరిధులను 5-9, 12 లేదా 20- లాగా రాయండి.
@@ -2789,7 +2789,7 @@ PrintSetupText.PrintSettingStored	{0}: {1}. ప్రింట్ ప్రొ�
 PrintSetupText.PrintSettingSubsetFonts	పొందుపరిచిన ఫాంట్‌ల ఉపసమితి మాత్రమే
 PrintSetupText.PrintSettingTocAutoChapters	గుర్తించిన అధ్యాయాలను చేర్చు
 PrintSetupText.PrintSettingTocDuplicate	వేర్వేరు గమ్యాలతో ఒకే లేబుల్‌ను అనుమతించు
-PrintSetupText.PrintSettingTocFilter	శీర్షికలను మినహాయించు (regex)
+PrintSetupText.PrintSettingTocFilter	శీర్షికలను మినహాయించు (రెగెక్స్)
 PrintSetupText.PrintSettingTocLevel1	స్థాయి 1 XPath
 PrintSetupText.PrintSettingTocLevel2	స్థాయి 2 XPath
 PrintSetupText.PrintSettingTocLevel3	స్థాయి 3 XPath
@@ -2906,7 +2906,7 @@ PrintSetupText.PrintJobNeedsHand	ఈ ప్రింటర్ కాగితా
 PrintSetupText.PrintJobBusy	మునుపటి ప్రింట్ ఇంకా ప్రింటర్‌కు వెళ్తోంది.
 PrintSetupText.PrintJobNotPrinted	ప్రింట్ కాలేదు: {0}
 PrintSetupText.PrintJobSent	ప్రింట్‌ను {0}కు పంపాం.
-PrintSetupText.PrintJobHandedOver	ప్రింట్‌ను ఈ పరికరం ప్రింట్ డైలాగ్‌కు అందించాం.
+PrintSetupText.PrintJobHandedOver	ప్రింట్‌ను ఈ పరికరం ప్రింట్ డైలాగ్‌కు అందించింది.
 PrintSetupText.PrintWorkLayingOut	ప్రింట్ లేఅవుట్ సిద్ధమవుతోంది…
 PrintSetupText.PrintWorkPrinting	ప్రింట్‌ను పంపుతోంది…
 PrintSetupText.PrintPreviewStopped	ప్రింట్ లేఅవుట్ ఆగిపోయింది. పుస్తకం లేదా ప్రొఫైల్‌లో తదుపరి మార్పుతో అది మళ్లీ మొదలవుతుంది.
@@ -2915,9 +2915,9 @@ PrintText.PrintAccessibilityNeedsLanguage	ప్రొఫైల్ PDF/UA-1న�
 PrintText.PrintBookFontNotEmbedded	{0} ప్రింట్ పుస్తకంలోని ఈ ఫాంట్ ఫైల్‌ను ఉపయోగించదు; దాని టెక్స్ట్‌ను ఫాల్‌బ్యాక్ ఫాంట్‌లో అమరుస్తుంది.
 PrintText.PrintBookFontNotLoaded	పుస్తకంలోని ఫాంట్ ఫైల్ “{0}”ను ఉపయోగించడం సాధ్యం కాదు: అది పాడైంది, ఎన్‌క్రిప్ట్ అయింది లేదా BookProof మద్దతు లేని రకానిది. ప్రింట్ దాని టెక్స్ట్‌ను ఫాల్‌బ్యాక్ ఫాంట్‌లో అమరుస్తుంది.
 PrintText.PrintBookFontRightsUnknown	పుస్తకంలోని ఫాంట్ ఫైల్ “{0}” BookProof చదవగల పొందుపరిచే హక్కులను పేర్కొనలేదు. లైసెన్స్ పొందుపరచడాన్ని అనుమతిస్తుందో లేదో నిర్ధారించకుండానే ప్రింట్ దాన్ని ఉపయోగిస్తుంది.
-PrintText.PrintContentsEntryLeadsNowhere	విషయసూచిక నమోదు “{0}” ముద్రిత పుస్తకంలో ఏ స్థానానికీ దారితీయదు; దానికి పేజీ లేదు.
-PrintText.PrintContentsFilterNotValid	విషయసూచిక ఫిల్టర్ “{0}” ఉపయోగించగల రెగ్యులర్ ఎక్స్‌ప్రెషన్ కాదు; ఏ నమోదునూ మినహాయించలేదు.
-PrintText.PrintContentsPageLabelsUnsettled	ముద్రిత విషయసూచిక పేజీ లేబుల్‌లు స్థిరపడలేదు: కొన్ని నమోదులు తెలిపే పేజీలు, అవి దారితీసే పేజీలకు భిన్నంగా ఉండవచ్చు.
+PrintText.PrintContentsEntryLeadsNowhere	విషయసూచిక ఎంట్రీ “{0}” ముద్రిత పుస్తకంలో ఏ స్థానానికీ దారితీయదు; దానికి పేజీ లేదు.
+PrintText.PrintContentsFilterNotValid	విషయసూచిక ఫిల్టర్ “{0}” ఉపయోగించగల రెగ్యులర్ ఎక్స్‌ప్రెషన్ కాదు; ఏ ఎంట్రీనీ మినహాయించలేదు.
+PrintText.PrintContentsPageLabelsUnsettled	ముద్రిత విషయసూచిక పేజీ లేబుల్‌లు స్థిరపడలేదు: కొన్ని ఎంట్రీలు తెలిపే పేజీలు, అవి దారితీసే పేజీలకు భిన్నంగా ఉండవచ్చు.
 PrintText.PrintEncodingKeptUnicode	{0} ఇప్పటికే Unicode టెక్స్ట్; ఇన్‌పుట్ ఎన్‌కోడింగ్ {1} దానికి వర్తించదు.
 PrintText.PrintEncodingNotDecodable	{0}ను {1}గా చదవడం సాధ్యం కాదు; అది స్వయంగా ప్రకటించిన విధంగానే ప్రింట్ అవుతుంది.
 PrintText.PrintFontEmbeddingNotAdjustable	ప్రొఫైల్ ఫాంట్‌లను పొందుపరచడాన్ని లేదా ఉపసమితులను ఆఫ్ చేస్తుంది. అయినా PDF తాను వాడే ఫాంట్‌ల ఉపసమితులను పొందుపరుస్తుంది.
@@ -2926,12 +2926,12 @@ PrintText.PrintFootnoteNotPrinted	{1}లోని ఫుట్‌నోట్ �
 PrintText.PrintFootnoteOnDifferentPage	{1}లోని ఫుట్‌నోట్ “{0}” PDF పేజీ {2}లో ప్రింట్ అయింది. దాని మొదటి రిఫరెన్స్ PDF పేజీ {3}లో ఉంది.
 PrintText.PrintHyphenationNeedsTheBookLanguage	హైఫనేషన్ ఆన్‌లో ఉంది, కానీ కొంత టెక్స్ట్‌కు భాష ప్రకటించలేదు. ఆ పదాలు టెక్స్ట్‌లో సాఫ్ట్ హైఫన్‌లు ఉన్న చోట మాత్రమే విడిపోతాయి.
 PrintText.PrintHyphenationPatternsMissing	నమూనా పదాల్లో భాష {0} కోసం ఆటోమేటిక్ హైఫనేషన్‌కు విభజన స్థానాలు దొరకలేదు.
-PrintText.PrintIndexEntryDuplicated	పదసూచికలో “{0}” పదానికి ఉన్న నమోదులు: {1}; ముద్రిత పదసూచిక వాటి పేజీలను ఒకే నమోదు కింద కలుపుతుంది.
+PrintText.PrintIndexEntryDuplicated	పదసూచికలో “{0}” పదానికి ఉన్న ఎంట్రీలు: {1}; ముద్రిత పదసూచిక వాటి పేజీలను ఒకే ఎంట్రీ కింద కలుపుతుంది.
 PrintText.PrintIndexHasNoTerms	ముద్రిత పదసూచిక ఆన్‌లో ఉంది, కానీ పుస్తకంలో పదసూచిక పదాలేవీ గుర్తించలేదు; పదసూచిక ప్రింట్ కాదు.
-PrintText.PrintIndexLocatorLeadsNowhere	పదసూచిక నమోదు “{0}” ముద్రిత పుస్తకంలో లేని స్థానాన్ని పేర్కొంటుంది; అక్కడ దానికి పేజీ లేదు.
-PrintText.PrintIndexLocatorRepeated	పదసూచిక నమోదు “{0}” మళ్లీ {1}ను సూచిస్తుంది; ముందున్న స్థాన సూచిక ఇప్పటికే దాన్ని పేర్కొంది. ముద్రిత పదసూచిక ఆ పేజీని ఒకసారే తెలుపుతుంది.
-PrintText.PrintIndexLocatorUnresolved	పదసూచిక నమోదు “{0}” {1}ను సూచిస్తుంది, కానీ పుస్తకం అక్కడ పదసూచిక పదాన్ని గుర్తించలేదు; ముద్రిత పదసూచిక ఆ పేజీని వదిలేస్తుంది.
-PrintText.PrintIndexPageLabelsUnsettled	ముద్రిత పదసూచిక పేజీ లేబుల్‌లు స్థిరపడలేదు: కొన్ని నమోదులు తెలిపే పేజీలు, వాటి పదాలు ఉన్న పేజీలకు భిన్నంగా ఉండవచ్చు.
+PrintText.PrintIndexLocatorLeadsNowhere	పదసూచిక ఎంట్రీ “{0}” ముద్రిత పుస్తకంలో లేని స్థానాన్ని పేర్కొంటుంది; అక్కడ దానికి పేజీ లేదు.
+PrintText.PrintIndexLocatorRepeated	పదసూచిక ఎంట్రీ “{0}” మళ్లీ {1}ను సూచిస్తుంది; ముందున్న స్థాన సూచిక ఇప్పటికే దాన్ని పేర్కొంది. ముద్రిత పదసూచిక ఆ పేజీని ఒకసారే తెలుపుతుంది.
+PrintText.PrintIndexLocatorUnresolved	పదసూచిక ఎంట్రీ “{0}” {1}ను సూచిస్తుంది, కానీ పుస్తకం అక్కడ పదసూచిక పదాన్ని గుర్తించలేదు; ముద్రిత పదసూచిక ఆ పేజీని వదిలేస్తుంది.
+PrintText.PrintIndexPageLabelsUnsettled	ముద్రిత పదసూచిక పేజీ లేబుల్‌లు స్థిరపడలేదు: కొన్ని ఎంట్రీలు తెలిపే పేజీలు, వాటి పదాలు ఉన్న పేజీలకు భిన్నంగా ఉండవచ్చు.
 PrintText.PrintIndexSectionMissing	పుస్తకంలో పదసూచిక విభాగం లేదు; ముద్రిత పదసూచిక చివరి పత్రం తర్వాత సొంత పత్రంలో, ప్రొఫైల్‌లోని పదసూచిక హెడ్డింగ్ కింద ఉంటుంది.
 PrintText.PrintInstalledFontAgainstLicense	{0} ప్రింట్ ఇన్‌స్టాల్ చేసిన ఈ ఫాంట్‌లో టెక్స్ట్‌ను అమరుస్తుంది; తాను వాడే ఫాంట్‌ను PDF నుండి మినహాయించడం ఇంజిన్‌కు సాధ్యం కాదు. PDFను పంపిణీ చేసే ముందు మరో ఫాంట్‌ను ఎంచుకోండి.
 PrintText.PrintMetadataNeedsPublicationDate	ప్రచురణ తేదీ ఉంటేనే PDF XMP మెటాడేటాను పేర్కొంటుంది, కాబట్టి ఈ అవుట్‌పుట్ ఫీల్డ్‌లు PDFలో ఉండవు: {0}.
@@ -2977,7 +2977,7 @@ ProjectionErrors.ProjectionTraversalRequiresADocument	ప్రొజెక్�
 ProjectionErrors.SourceMarkerAmbiguous	మూల మార్కర్ గుర్తింపు అస్పష్టంగా ఉంది.
 ProjectionErrors.SourceMarkerMissing	మూల మార్కర్ లేదు.
 ProjectionErrors.UnreferencedNoteLabel	రిఫరెన్స్ లేని గమనిక {0}
-ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	ప్రాజెక్ట్‌లో నిలిపి ఉంచిన జోడింపు ప్రస్తుత నమోదుతో విభేదిస్తోంది: {0}
+ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	ప్రాజెక్ట్‌లో నిలిపి ఉంచిన జోడింపు ప్రస్తుత ఎంట్రీతో విభేదిస్తోంది: {0}
 ProjectsErrors.AnnotationsChanged	ఈలోగా వ్యాఖ్యలు మారాయి; మళ్లీ ప్రయత్నించండి.
 ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	పుస్తకాన్ని భర్తీ చేసే ముందు డ్రాఫ్ట్‌లను వర్తింపజేయండి లేదా విస్మరించండి.
 ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	వర్తింపజేసిన మార్పులకు చర్యరద్దు లేదా మళ్లీ చేయి వాడే ముందు {0} డ్రాఫ్ట్‌లను వర్తింపజేయండి లేదా విస్మరించండి.
@@ -2986,10 +2986,10 @@ ProjectsErrors.CompatibilityCopyRequired	వేరే ఫైల్ పేరు�
 ProjectsErrors.ContentRequiresValidDrafts	ఈ కంటెంట్‌ను సవరించే ముందు చెల్లని మూల డ్రాఫ్ట్‌లను సరిచేయండి.
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	{0}లో డ్రాఫ్ట్ వైరుధ్యం; డ్రాఫ్ట్‌ను మళ్లీ లోడ్ చేయండి లేదా విస్మరించండి.
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	డ్రాఫ్ట్ చరిత్ర ఇప్పుడు మూలంతో సరిపోలడం లేదు.
-ProjectsErrors.FixOrDiscardTheInvalidDraftOf	{0}లో చెల్లని డ్రాఫ్ట్ ఉంది. సవరణ ప్రతి మారే ముందు దాన్ని సరిచేయండి లేదా విస్మరించండి; చెల్లే డ్రాఫ్ట్‌లు మార్పుతో పాటు వర్తిస్తాయి.
+ProjectsErrors.FixOrDiscardTheInvalidDraftOf	{0}లో చెల్లని డ్రాఫ్ట్ ఉంది. సవరణ ప్రతి మారే ముందు దాన్ని సరిచేయండి లేదా విస్మరించండి; చెల్లుబాటయ్యే డ్రాఫ్ట్‌లు మార్పుతో పాటు వర్తిస్తాయి.
 ProjectsErrors.InkChanged	ఈలోగా ఇంక్ మారింది; మళ్లీ ప్రయత్నించండి.
 ProjectsErrors.InvalidProjectManifest	చెల్లని ప్రాజెక్ట్ మ్యానిఫెస్ట్.
-ProjectsErrors.InvalidWorkspaceSettings	చెల్లని వర్క్‌స్పేస్ సెట్టింగ్‌లు; డిఫాల్ట్ వీక్షణలను పునరుద్ధరించాం.
+ProjectsErrors.InvalidWorkspaceSettings	చెల్లని వర్క్‌స్పేస్ సెట్టింగ్‌లు; డిఫాల్ట్ వీక్షణలను పునరుద్ధరించింది.
 ProjectsErrors.MissingBook	పుస్తకం లేదు: {0}
 ProjectsErrors.NoBookToRemove	ఆ వైపు తీసివేయడానికి పుస్తకం లేదు.
 ProjectsErrors.NotABookProofProject	ఇది BookProof ప్రాజెక్ట్ కాదు.
@@ -2998,7 +2998,7 @@ ProjectsErrors.OpenARevisionEPUBFirst	ముందుగా EPUB సవరణ �
 ProjectsErrors.OpenARevisionFirst	ముందుగా సవరణ ప్రతిని తెరవండి.
 ProjectsErrors.OptimizationTargetChanged	సవరణ ప్రతి, డ్రాఫ్ట్‌లు లేదా ప్రొఫైల్ మారింది. ఆప్టిమైజేషన్ ప్రివ్యూను మళ్లీ చూడండి.
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	ప్రాజెక్ట్ పోలిక పరిధికి మద్దతు లేదు. ప్రాజెక్ట్‌ను తెరవలేదు, మార్చలేదు.
-ProjectsErrors.ProjectContainsADuplicateArchiveEntry	ప్రాజెక్ట్‌లో ఆర్కైవ్ నమోదు రెండుసార్లు ఉంది: {0}
+ProjectsErrors.ProjectContainsADuplicateArchiveEntry	ప్రాజెక్ట్‌లో ఆర్కైవ్ ఎంట్రీ రెండుసార్లు ఉంది: {0}
 ProjectsErrors.ProjectContainsANoncanonicalArchivePath	ప్రాజెక్ట్‌లో ప్రామాణికం కాని ఆర్కైవ్ పాత్ ఉంది: {0}
 ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	విస్తరించిన ప్రాజెక్ట్ పరిమాణం పరిమితిని మించింది.
 ProjectsErrors.ProjectManifestContainsADuplicateField	ప్రాజెక్ట్ మ్యానిఫెస్ట్‌లో ఫీల్డ్ రెండుసార్లు ఉంది: {0}
@@ -3014,9 +3014,9 @@ ProjectsErrors.TheProjectManifestMustBeAJSONObject	ప్రాజెక్ట�
 ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe	డ్రాఫ్ట్‌లను వర్తింపజేస్తుండగా సవరణ ప్రతి మారింది; ప్రస్తుత పుస్తకంతో మళ్లీ ప్రయత్నించండి.
 ProjectsErrors.TheRevisionMustBeAnEPUB	సవరణ ప్రతి తప్పనిసరిగా EPUB అయి ఉండాలి.
 ProjectsErrors.TheSessionChangedWhileRestoringHistoryYourCurrentWork	చరిత్రను పునరుద్ధరిస్తుండగా సెషన్ మారింది. మీ ప్రస్తుత పని భద్రంగా ఉంది.
-ProjectsErrors.UnsupportedDockingSettings	డాకింగ్ సెట్టింగ్‌లకు మద్దతు లేదు; సాధనాల సురక్షిత డిఫాల్ట్‌లను పునరుద్ధరించాం. అనుకూలత కాపీని సేవ్ చేయండి.
-ProjectsErrors.UnsupportedSavedLayout	సేవ్ చేసిన వర్క్‌స్పేస్ లేఅవుట్‌కు మద్దతు లేదు; ఆ లేఅవుట్‌కు సురక్షితమైన డిఫాల్ట్‌లను పునరుద్ధరించాం.
-ProjectsErrors.UnsupportedWorkspaceSettings	వర్క్‌స్పేస్ సెట్టింగ్‌ల వెర్షన్‌కు మద్దతు లేదు; డిఫాల్ట్ వీక్షణలను పునరుద్ధరించాం.
+ProjectsErrors.UnsupportedDockingSettings	డాకింగ్ సెట్టింగ్‌లకు మద్దతు లేదు; సాధనాల సురక్షిత డిఫాల్ట్‌లను పునరుద్ధరించింది. అనుకూలత కాపీని సేవ్ చేయండి.
+ProjectsErrors.UnsupportedSavedLayout	సేవ్ చేసిన వర్క్‌స్పేస్ లేఅవుట్‌కు మద్దతు లేదు; ఆ లేఅవుట్‌కు సురక్షితమైన డిఫాల్ట్‌లను పునరుద్ధరించింది.
+ProjectsErrors.UnsupportedWorkspaceSettings	వర్క్‌స్పేస్ సెట్టింగ్‌ల వెర్షన్‌కు మద్దతు లేదు; డిఫాల్ట్ వీక్షణలను పునరుద్ధరించింది.
 ProjectsErrors.WorkspaceSettingsCouldNotBeFullyRestoredSaveA	వర్క్‌స్పేస్ సెట్టింగ్‌లను పూర్తిగా పునరుద్ధరించడం సాధ్యం కాలేదు. వేరే ఫైల్ పేరుతో అనుకూలత కాపీని సేవ్ చేయండి; అసలు ప్రాజెక్ట్ మారకుండా ఉండాలి.
 ProofingText.AutocorrectEnabled	టైప్ చేసిన పదాలకు స్వీయ దిద్దుబాటును ప్రారంభించు
 ProofingText.AutocorrectIncludePunctuation	టైప్ చేసిన విరామ చిహ్నానికి ముందున్న పదాన్ని కూడా దిద్దు
@@ -3038,17 +3038,17 @@ ProofingText.PossibleOcrRepetition	సంభావ్య పునరావృ�
 ProofingText.ProofingChecksInRun	ప్రూఫింగ్ అమలులో చేరిన తనిఖీలు
 ProofingText.ProofingDefaultScope	డిఫాల్ట్ తనిఖీ పరిధి
 ProofingText.ProofingDictionaryDuplicate	ఎంచుకున్న భాషకు ఈ నిఘంటువులో ఆ పదం ఇప్పటికే ఉంది.
-ProofingText.ProofingDictionaryExportCount	ఎగుమతి చేయాల్సిన నమోదులు: {0}.
-ProofingText.ProofingDictionaryExportEmpty	ఈ నిఘంటువులో ఎగుమతి చేయడానికి నమోదులు లేవు.
-ProofingText.ProofingDictionaryImportDuplicates	ఫైల్‌లో నకళ్లు: {0}. ఇప్పటికే ఉన్న నమోదులు: {1}. కొత్త నమోదులు: {2}.
-ProofingText.ProofingDictionaryImportSummary	భాష {0} · {1} · నమోదులు: {2}
-ProofingText.ProofingDictionaryNew	కొత్త నమోదు
-ProofingText.ProofingDictionaryRemove	నమోదును తీసివేయి
+ProofingText.ProofingDictionaryExportCount	ఎగుమతి చేయాల్సిన ఎంట్రీలు: {0}.
+ProofingText.ProofingDictionaryExportEmpty	ఈ నిఘంటువులో ఎగుమతి చేయడానికి ఎంట్రీలు లేవు.
+ProofingText.ProofingDictionaryImportDuplicates	ఫైల్‌లో నకళ్లు: {0}. ఇప్పటికే ఉన్న ఎంట్రీలు: {1}. కొత్త ఎంట్రీలు: {2}.
+ProofingText.ProofingDictionaryImportSummary	భాష {0} · {1} · ఎంట్రీలు: {2}
+ProofingText.ProofingDictionaryNew	కొత్త ఎంట్రీ
+ProofingText.ProofingDictionaryRemove	ఎంట్రీని తీసివేయి
 ProofingText.ProofingDictionaryScope	నిఘంటువు పరిధి
 ProofingText.ProofingDictionaryTerm	పదం
-ProofingText.ProofingDictionaryUpdate	నమోదును సేవ్ చేయి
+ProofingText.ProofingDictionaryUpdate	ఎంట్రీని సేవ్ చేయి
 ProofingText.ProofingIgnoreListHelp	విస్మరణ మూలాన్ని కనుగొనడానికి లేదా దాన్ని తీసివేయడానికి ఒకదాన్ని ఎంచుకోండి.
-ProofingText.ProofingLanguageDictionaryCounts	{0} · ప్రాజెక్ట్ నమోదులు: {1} · వ్యక్తిగత నమోదులు: {2}
+ProofingText.ProofingLanguageDictionaryCounts	{0} · ప్రాజెక్ట్ ఎంట్రీలు: {1} · వ్యక్తిగత ఎంట్రీలు: {2}
 ProofingText.ProofingLanguagesHelp	ఈ ప్రాజెక్ట్‌కు ఆటోమేటిక్ ప్రూఫింగ్‌లో చేర్చాల్సిన భాషా ట్యాగ్‌లను ఎంచుకోండి.
 ProofingText.ProofingLigatureRule	ప్రదర్శన లిగేచర్‌లు
 ProofingText.ProofingOcrProvider	OCR ప్రొవైడర్
@@ -3122,7 +3122,7 @@ ProofingText.ConfirmRemoveAllProofingIgnores	జాబితాలోని ప�
 ProofingText.ConfirmRemoveOneProofingIgnore	ఈ ప్రూఫింగ్ విస్మరణను తీసివేయాలా? {0}
 ProofingText.IgnoredProofingSourceUnavailable	ఈ విస్మరణకు ప్రస్తుత మూల స్థానం కనిపించలేదు.
 ProofingText.ProofingDictionaryExported	నిఘంటువు {0}కు ఎగుమతి అయింది.
-ProofingText.ProofingDictionaryImported	దిగుమతి అయిన నిఘంటువు నమోదులు: {0}.
+ProofingText.ProofingDictionaryImported	దిగుమతి అయిన నిఘంటువు ఎంట్రీలు: {0}.
 ProofingText.ProofingDictionaryTermAdded	పదం నిఘంటువులో చేరింది.
 ProofingText.ProofingIgnoresRemoved	విస్మరణ తీసివేసిన అంశాలు తదుపరి తనిఖీలో మళ్లీ కనిపించవచ్చు.
 ProofingText.ProofingSavedIgnore	{0} · {1} · {2} · {3}
@@ -3141,7 +3141,7 @@ ProofingText.TypographyFinding	{0}: “{1}” → “{2}”
 ProofingText.TypographyMissingHardSpace	విరామ చిహ్నానికి ముందు విడదీయని ఖాళీ లేదు
 ProofingText.TypographySpaceBeforePunctuation	విరామ చిహ్నానికి ముందు ఖాళీ
 ProofingText.ProofingFilterEmpty	ఈ ఫిల్టర్‌కు సరిపోలే ప్రూఫింగ్ అంశాలు లేవు.
-ProofingText.ProofingOccurrenceIgnored	ఈ సెషన్‌కు ఈ ఒక్క చోటును విస్మరించాం.
+ProofingText.ProofingOccurrenceIgnored	ఈ సెషన్‌కు ఈ ఒక్క చోటును విస్మరించింది.
 ProofingText.ProofingIgnoreAllConfirmation	{2} పరిధిలో, {1}లో “{0}”కు సరిపోలే అంశాలను విస్మరించాలా?
 ProofingText.ProofingIgnoreRuleSaved	విస్మరణ నియమం ఈ ప్రాజెక్ట్‌లో సేవ్ అయింది.
 ProofingText.LiveProofingChangedSource	మారిన మూలం ప్రత్యక్ష తనిఖీ
@@ -3151,7 +3151,7 @@ ProofingText.ProofingRangeRestored	ఈ పరిధికి మళ్లీ వ
 ProofingText.ProofingRestoreRange	వారసత్వ ప్రూఫింగ్‌ను పునరుద్ధరించు
 ProofingText.RibbonExcludeSelectionFromProofing	ఎంపికను ప్రూఫింగ్ నుండి మినహాయించు
 ProofingText.LiveProofingInvalidDraft	డ్రాఫ్ట్ చెల్లదు కాబట్టి ప్రత్యక్ష తనిఖీ నిలిచింది.
-ProofingText.LiveProofingWaiting	తనిఖీకి చెల్లే సవరణ ప్రతి టెక్స్ట్ కోసం వేచి ఉంది.
+ProofingText.LiveProofingWaiting	తనిఖీకి చెల్లుబాటయ్యే సవరణ ప్రతి టెక్స్ట్ కోసం వేచి ఉంది.
 ProofingText.ProofingFindingResolved	కనుగొన్న ఈ అంశాన్ని ఇప్పటికే ఆమోదించారు లేదా విస్మరించారు.
 ProofingText.ProofingReadOnlyPane	అసలు ప్రతి, PDF చదవడానికి మాత్రమే. కనుగొన్న అంశాన్ని దిద్దడానికి లేదా విస్మరించడానికి సవరణ ప్రతిలో దాని వద్దకు వెళ్లండి.
 ProofingText.RibbonIgnoreAll	అన్నీ విస్మరించు
@@ -3227,7 +3227,7 @@ ReadingText.InkOnPicture	చిత్రం
 ReadingText.InkOpened	“{0}”పై ఉన్న ఇంక్‌ను తెరిచాం.
 ReadingText.InkPen	పెన్
 ReadingText.InkPencil	పెన్సిల్
-ReadingText.InkRemoved	“{0}”పై ఉన్న ఇంక్‌ను తీసివేశాం; చర్యరద్దుతో అది తిరిగి వస్తుంది.
+ReadingText.InkRemoved	“{0}”పై ఉన్న ఇంక్‌ను తీసివేసింది; చర్యరద్దుతో అది తిరిగి వస్తుంది.
 ReadingText.InkSampleText	ఇంక్ కింద ఉన్న టెక్స్ట్
 ReadingText.InkSettings	పెన్, మార్కర్ సెట్టింగ్‌లు
 ReadingText.InkWidth	గీత వెడల్పు
@@ -3239,17 +3239,17 @@ ReadingText.SourcePageLabel	పేజీ లేబుల్
 ReadingText.SourcePages	మూల పేజీలు
 ReadingText.SourcePagesFromMarkers	పుస్తకంలో పేజీ జాబితా లేదు; పేజీలు దాని పేజీ మార్కర్‌ల నుండి వస్తాయి.
 ReadingText.SourcePagesFromPageList	పేజీలు పుస్తకంలోని పేజీ జాబితా నుండి వస్తాయి.
-ReadingText.SourcePagesUnresolved	ఎక్కడికీ దారితీయని, జాబితాలో చూపని పేజీ జాబితా నమోదులు: {0}.
+ReadingText.SourcePagesUnresolved	ఎక్కడికీ దారితీయని, జాబితాలో చూపని పేజీ జాబితా ఎంట్రీలు: {0}.
 ReadingText.FilterBookmarks	బుక్‌మార్క్‌లను ఫిల్టర్ చేయి
 ReadingText.RibbonBookmarks	బుక్‌మార్క్‌లు
-ReadingText.AnnotationAdded	“{0}”కు వ్యాఖ్య జోడించాం; పుస్తకం మారలేదు.
+ReadingText.AnnotationAdded	“{0}”కు వ్యాఖ్య జోడించింది; పుస్తకం మారలేదు.
 ReadingText.AnnotationAmbiguous	వ్యాఖ్య ఉన్న టెక్స్ట్ చాలా చోట్ల ఉంది; అతి దగ్గరిదాన్ని ఎంచుకున్నాం.
 ReadingText.AnnotationEdited	“{0}”పై ఉన్న వ్యాఖ్య అప్‌డేట్ అయింది.
 ReadingText.AnnotationFilter	వ్యాఖ్యలను వెతుకు
 ReadingText.AnnotationOpened	“{0}”పై ఉన్న వ్యాఖ్యను తెరిచాం.
-ReadingText.AnnotationRemoved	“{0}”పై ఉన్న వ్యాఖ్యను తీసివేశాం.
+ReadingText.AnnotationRemoved	“{0}”పై ఉన్న వ్యాఖ్యను తీసివేసింది.
 ReadingText.AnnotationTextMissing	వ్యాఖ్య ఉన్న టెక్స్ట్ “{0}” ఇప్పుడు {1}లో లేదు.
-ReadingText.BookmarkAdded	బుక్‌మార్క్ జోడించాం: {0}
+ReadingText.BookmarkAdded	బుక్‌మార్క్ జోడించింది: {0}
 ReadingText.BookmarkAmbiguous	పలు సరిపోలికలు
 ReadingText.BookmarkAmbiguousTarget	{1}లో పలు చోట్లు “{0}”తో సరిపోలాయి; అతి దగ్గరిదాన్ని ఎంచుకున్నాం, బుక్‌మార్క్ మారలేదు.
 ReadingText.BookmarkFromBook	{0}, {1} నుండి
@@ -3257,7 +3257,7 @@ ReadingText.BookmarkListDetail	{0} — {1} · {2}
 ReadingText.BookmarkListEntry	{0} — {1}
 ReadingText.BookmarkMissing	టెక్స్ట్ లేదు
 ReadingText.BookmarkMoved	స్థానం మారింది
-ReadingText.BookmarkRemoved	బుక్‌మార్క్ తీసివేశాం: {0}
+ReadingText.BookmarkRemoved	బుక్‌మార్క్ తీసివేసింది: {0}
 ReadingText.BookmarkRenamed	బుక్‌మార్క్ పేరు మారింది: {0}
 ReadingText.BookmarkTargetMissing	“{0}” బుక్‌మార్క్ చేసిన టెక్స్ట్ ఇప్పుడు {1}లో లేదు.
 ReadingText.ProgressPercent	{0}%
@@ -3331,23 +3331,23 @@ ReadingText.SourcePagesChanged	మూల పేజీలు మారాయి; 
 ReferenceUiText.BibliographyDefaultHeading	గ్రంథసూచి
 ReferenceUiText.BibliographyHeading	హెడ్డింగ్
 ReferenceUiText.BibliographyIntro	ఉదహరించిన రికార్డ్‌లను, ప్రత్యేకంగా చేర్చిన రికార్డ్‌లను {0} శైలిలో, {1}లోని కర్సర్ వద్ద, చర్యరద్దు చేయగల ఒకే సవరణగా చొప్పిస్తుంది.
-ReferenceUiText.BibliographySummary	నమోదులు: {0} · లింక్ చేసిన అనులేఖనాలు: {1}
+ReferenceUiText.BibliographySummary	ఎంట్రీలు: {0} · లింక్ చేసిన అనులేఖనాలు: {1}
 ReferenceUiText.CitationsLeftOut	టెక్స్ట్ ఇప్పుడు పుస్తక పఠన క్రమం (స్పైన్)లో లేనందున వదిలేసిన లింక్ చేసిన అనులేఖనాలు: {0}.
-ReferenceUiText.BibliographyEntries	నమోదులు
-ReferenceUiText.BibliographyMoreEntries	… మరిన్ని నమోదులు: {0}.
+ReferenceUiText.BibliographyEntries	ఎంట్రీలు
+ReferenceUiText.BibliographyMoreEntries	… మరిన్ని ఎంట్రీలు: {0}.
 ReferenceUiText.BibliographyInsert	గ్రంథసూచిని చొప్పించు
-ReferenceUiText.BibliographyInserted	గ్రంథసూచిని డ్రాఫ్ట్‌లో చొప్పించాం. నమోదులు: {0}.
+ReferenceUiText.BibliographyInserted	గ్రంథసూచిని డ్రాఫ్ట్‌లో చొప్పించింది. ఎంట్రీలు: {0}.
 ReferenceUiText.BibliographyContextChanged	గ్రంథసూచి డైలాగ్ తెరిచి ఉండగా పత్రం లేదా కర్సర్ మారింది, కాబట్టి ఏదీ చొప్పించలేదు.
 ReferenceUiText.BibliographyIntroEndOfBook	ఉదహరించిన రికార్డ్‌లను, ప్రత్యేకంగా చేర్చిన రికార్డ్‌లను {0} శైలిలో, {1}లోని చివరి బ్లాక్ తర్వాత, చర్యరద్దు చేయగల ఒకే మార్పుగా చొప్పిస్తుంది.
 ReferenceUiText.BibliographyIntroOwnDocument	ఉదహరించిన రికార్డ్‌లను, ప్రత్యేకంగా చేర్చిన రికార్డ్‌లను {0} శైలిలో, {1} తర్వాత కొత్త పత్రంలో, చర్యరద్దు చేయగల ఒకే మార్పుగా చొప్పిస్తుంది.
-ReferenceUiText.BibliographyPlaced	గ్రంథసూచిని {1}లో చొప్పించాం. నమోదులు: {0}.
+ReferenceUiText.BibliographyPlaced	గ్రంథసూచిని {1}లో చొప్పించింది. ఎంట్రీలు: {0}.
 ReferenceUiText.BibliographyHeadingLevel	హెడ్డింగ్ స్థాయి
 ReferenceUiText.BibliographyHeadingLevelOption	హెడ్డింగ్ {0}
 ReferenceUiText.BibliographyPlacement	స్థానం
 ReferenceUiText.BibliographyPlacementCaret	కర్సర్ వద్ద
 ReferenceUiText.BibliographyPlacementEndOfBook	పుస్తకం చివర
 ReferenceUiText.BibliographyPlacementOwnDocument	సొంత పత్రంలో
-ReferenceUiText.BibliographySettingsIntro	ఈ సెట్టింగ్‌లు ప్రాజెక్ట్‌తో పాటు సేవ్ అవుతాయి. ఇప్పటికే రూపొందించిన గ్రంథసూచికి మార్పులను వర్తింపజేసి, అదే దశలో దాని అనులేఖనాలను అప్‌డేట్ చేయడానికి అనులేఖనాలను రిఫ్రెష్ చేయి ఉపయోగించండి.
+ReferenceUiText.BibliographySettingsIntro	ఈ సెట్టింగ్‌లు ప్రాజెక్ట్‌తో పాటు సేవ్ అవుతాయి. ఇప్పటికే రూపొందించిన గ్రంథసూచికి మార్పులను వర్తింపజేసి, అదే చర్యలో దాని అనులేఖనాలను అప్‌డేట్ చేయడానికి అనులేఖనాలను రిఫ్రెష్ చేయి ఉపయోగించండి.
 ReferenceUiText.BibliographyAdditionalItems	ఉదహరించకపోయినా ఈ రికార్డ్‌లను చేర్చు
 ReferenceUiText.BibliographyNeedsRecords	ముందుగా ఒక అనులేఖనాన్ని లింక్ చేయండి లేదా గ్రంథసూచి సెట్టింగ్‌లలో రికార్డ్‌లను ఎంచుకోండి.
 ReferenceUiText.BibliographyNeedsReadingOrder	కర్సర్‌ను పుస్తక పఠన క్రమంలోని అధ్యాయంలో ఉంచండి లేదా గ్రంథసూచి సెట్టింగ్‌లలో వేరే స్థానాన్ని ఎంచుకోండి.
@@ -3394,7 +3394,7 @@ ReferenceUiText.RefreshCitationsIntro	BookProof రూపొందించి�
 ReferenceUiText.RefreshCitationsSummary	మార్పులు: {0}; పత్రాలు: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	రూపొందించిన అనులేఖనాలు, గ్రంథసూచి ఇప్పటికే ప్రాజెక్ట్ శైలికి, పుస్తక పఠన క్రమానికి సరిపోతున్నాయి.
 ReferenceUiText.RefreshCitationsCitationLocation	అనులేఖనం {0} · {1}#{2}
-ReferenceUiText.RefreshCitationsEntryLocation	గ్రంథసూచి నమోదు {0} · {1}#{2}
+ReferenceUiText.RefreshCitationsEntryLocation	గ్రంథసూచి ఎంట్రీ {0} · {1}#{2}
 ReferenceUiText.RefreshCitationsLanguageLocation	గ్రంథసూచి భాష · {0}#{1}
 ReferenceUiText.RefreshCitationsHeadingLocation	గ్రంథసూచి హెడ్డింగ్ · {0}#{1}
 ReferenceUiText.RefreshCitationsNoteNumberLocation	అనులేఖనం {0} గమనిక సంఖ్య · {1}#{2}
@@ -3409,11 +3409,11 @@ ReferenceUiText.RefreshCitationsKeptLinked	{0}#{1} వద్ద లింక్ 
 ReferenceUiText.RefreshCitationsKeptEdited	{0}#{1} వద్ద రూపొందించిన అనులేఖనాన్ని “{2}”గా సవరించారు, అది అలాగే ఉంటుంది; శైలి ప్రకారం “{3}”.
 ReferenceUiText.RefreshCitationsKeptInsideLinked	{0}#{1} వద్ద రూపొందించిన అనులేఖనం లింక్ చేసిన అనులేఖన టెక్స్ట్ లోపల ఉంది, అది “{2}”గానే ఉంటుంది; శైలి ప్రకారం “{3}”.
 ReferenceUiText.RefreshCitationsKeptEmpty	{0}#{1} కోసం శైలి ఏ టెక్స్ట్‌నూ ఇవ్వదు; అది రాసినట్లే ఉంటుంది.
-ReferenceUiText.RefreshCitationsKeptBibliography	{0}#{1} వద్ద రూపొందించిన గ్రంథసూచిలో రూపొందించిన నమోదులతో పాటు ఇతర కంటెంట్ ఉంది; అది రాసినట్లే ఉంటుంది.
+ReferenceUiText.RefreshCitationsKeptBibliography	{0}#{1} వద్ద రూపొందించిన గ్రంథసూచిలో రూపొందించిన ఎంట్రీలతో పాటు ఇతర కంటెంట్ ఉంది; అది రాసినట్లే ఉంటుంది.
 ReferenceUiText.RefreshCitationsKeptHeading	{0}#{1} వద్ద రూపొందించిన గ్రంథసూచి సాదా టెక్స్ట్ హెడ్డింగ్‌తో మొదలవదు, కాబట్టి సేవ్ చేసిన “{3}”కు బదులు దాని హెడ్డింగ్ “{2}” రాసినట్లే ఉంటుంది.
 ReferenceUiText.RefreshCitationsKeptNote	{0}#{1} వద్ద రూపొందించిన అనులేఖనం ఫుట్‌నోట్‌లో అనులేఖనం “{2}” కంటే ఎక్కువ ఉంది, అది రాసినట్లే ఉంటుంది; శైలి ప్రకారం టెక్స్ట్‌లో “{3}” వస్తుంది.
 ReferenceUiText.RefreshCitationsApply	రిఫ్రెష్‌ను వర్తింపజేయి
-ReferenceUiText.RefreshCitationsApplied	రిఫ్రెష్ అయిన అనులేఖనాలు, గ్రంథసూచి నమోదులు: {0}; పత్రాలు: {1}.
+ReferenceUiText.RefreshCitationsApplied	రిఫ్రెష్ అయిన అనులేఖనాలు, గ్రంథసూచి ఎంట్రీలు: {0}; పత్రాలు: {1}.
 ReferenceUiText.RefreshCitationsRevisionOnly	రిఫ్రెష్ సవరణ ప్రతిని మారుస్తుంది. సవరణ ప్రతిలోని పత్రాన్ని ఎంచుకోండి; అసలు ప్రతి, PDF చదవడానికి మాత్రమే.
 ReferenceUiText.ReferenceImportDesktopOnly	గ్రంథసూచి లైబ్రరీ దిగుమతి డెస్క్‌టాప్ యాప్‌లో అందుబాటులో ఉంది.
 ReferenceUiText.ReferenceImportLocal	స్థానిక లైబ్రరీ
@@ -3425,7 +3425,7 @@ ReferenceUiText.ReferenceImportCompleted	దిగుమతి అయిన గ�
 ReferenceUiText.LocalReferenceLibraryChanged	దిగుమతి తెరిచి ఉండగా స్థానిక లైబ్రరీ మారింది. ప్రస్తుత రికార్డ్‌లను చూడటానికి దిగుమతిని మళ్లీ ప్రారంభించండి.
 ReferenceUiText.LocalReferenceLibraryInvalid	స్థానిక గ్రంథసూచి లైబ్రరీని చదవడం సాధ్యం కాలేదు.
 ReferenceUiText.ImportABibliographicLibraryFirst	ముందుగా ప్రాజెక్ట్‌లోకి గ్రంథసూచి లైబ్రరీని దిగుమతి చేయండి.
-ReferenceUiText.CitationLinked	టెక్స్ట్‌ను మార్చకుండా “{0}”ను లింక్ చేశాం. రికార్డ్‌లు: {1}.
+ReferenceUiText.CitationLinked	టెక్స్ట్‌ను మార్చకుండా “{0}”ను లింక్ చేసింది. రికార్డ్‌లు: {1}.
 ReferenceUiText.CitationLinkFilter	రికార్డ్‌ను కనుగొను
 ReferenceUiText.CitationLinkRecords	గ్రంథసూచి రికార్డ్‌లు
 ReferenceUiText.CitationLocatorNone	స్థాన సూచిక లేదు
@@ -3467,7 +3467,7 @@ ReferenceUiText.CitationPreviewEmpty	అనులేఖనాన్ని చూ
 ReferenceUiText.InsertCitation	చొప్పించు
 ReferenceUiText.CitationInsertionContextChanged	అనులేఖనాన్ని కూర్చుతుండగా కర్సర్, డ్రాఫ్ట్ లేదా లైబ్రరీ మారింది. ఏదీ చొప్పించలేదు; దాన్ని మళ్లీ జోడించండి.
 ReferenceUiText.CitationLinkContextChanged	ఎంపిక, డ్రాఫ్ట్ లేదా లైబ్రరీ మారింది. లింక్ చేయడానికి అనులేఖనాన్ని మళ్లీ ఎంచుకోండి.
-ReferenceUiText.CitationInserted	{1}లో అనులేఖనం “{0}” చొప్పించాం.
+ReferenceUiText.CitationInserted	{1}లో అనులేఖనం “{0}” చొప్పించింది.
 ReferenceUiText.ReferenceUsageHelp	ఈ ప్రాజెక్ట్ సొంత లైబ్రరీలోని రికార్డ్‌లు. ఆన్‌లైన్ లైబ్రరీ నుండి ఏదీ చదవదు. డబుల్ క్లిక్ చేస్తే రికార్డ్‌ను ఉదహరించిన చోటుకు వెళ్తుంది.
 ReferenceUiText.ReferenceUsageSummary	రికార్డ్‌లు: {0} · ఉదహరించినవి: {1} · ఉదహరించనివి: {2} · అనులేఖనాలు: {3} · కనిపించని చోట్లు: {4}
 ReferenceUiText.ReferenceUsageSources	మూలాలు
@@ -3496,24 +3496,24 @@ ReferenceUiText.ReferenceUsageBibliographyIn	రూపొందించిన �
 ReferenceUiText.ReferenceUsageNoBibliography	పుస్తకంలో రూపొందించిన గ్రంథసూచి లేదు.
 ReferenceUiText.ReferenceUsageGoToBibliography	గ్రంథసూచికి వెళ్లు
 ReferenceUiText.ReferenceUsageBibliographyOpened	{0}లో గ్రంథసూచిని తెరిచాం.
-ReferenceUiText.SourceCoordinatesHelp	స్కాన్ టెక్స్ట్ లేయర్ నుండి రిఫరెన్స్ మార్కర్‌లను సేకరించి, ఒక్కోదాన్ని దాని స్కాన్ పేజీతో పోల్చి, ఆపై సరిచూడండి లేదా దిద్దండి. గమనించిన, ఊహించిన లేబుల్‌లు మీరు సరిచూసే వరకు నిర్ధారణ కానివిగానే ఉంటాయి; స్కాన్‌ను చదవడం మాత్రమే జరుగుతుంది.
+ReferenceUiText.SourceCoordinatesHelp	స్కాన్ టెక్స్ట్ లేయర్ నుండి రిఫరెన్స్ మార్కర్‌లను సేకరించి, ఒక్కోదాన్ని దాని స్కాన్ పేజీతో పోల్చి, ఆపై నిర్ధారించండి లేదా దిద్దండి. గమనించిన, ఊహించిన లేబుల్‌లు మీరు నిర్ధారించే వరకు నిర్ధారణ కానివిగానే ఉంటాయి; స్కాన్‌ను చదవడం మాత్రమే జరుగుతుంది.
 ReferenceUiText.SourceCoordinatesScheme	రిఫరెన్స్ స్కీమ్
 ReferenceUiText.SourceCoordinatesNoScheme	ముందుగా స్కాన్ కోసం ఒక స్కీమ్‌ను నిర్వచించండి: పేరు, దాని సంఖ్యలకు ముందు ముద్రించిన ఉపసర్గ (A, B); ఎడిషన్ ముద్రిత పేజీ సంఖ్యలకైతే ఉపసర్గ అవసరం లేదు.
 ReferenceUiText.SourceCoordinatesSchemeName	స్కీమ్ పేరు
 ReferenceUiText.SourceCoordinatesSchemePrefix	మార్కర్ ఉపసర్గ
 ReferenceUiText.SourceCoordinatesDefine	స్కీమ్‌ను నిర్వచించు
 ReferenceUiText.SourceCoordinatesImport	స్కాన్ నుండి దిగుమతి చేయి
-ReferenceUiText.SourceCoordinatesVerify	సరిచూడు
+ReferenceUiText.SourceCoordinatesVerify	నిర్ధారించు
 ReferenceUiText.SourceCoordinatesCorrect	లేబుల్‌ను దిద్దు
 ReferenceUiText.SourceCoordinatesAssign	ఈ స్కాన్ పేజీలో జోడించు
 ReferenceUiText.SourceCoordinatesLabel	లేబుల్
 ReferenceUiText.SourceCoordinatesShow	స్కాన్, టెక్స్ట్‌లో చూపు
-ReferenceUiText.SourceCoordinatesList	నిర్దేశాంకాలు
-ReferenceUiText.SourceCoordinatesSelected	ఎంచుకున్న నిర్దేశాంకం
-ReferenceUiText.SourceCoordinatesSummary	నిర్దేశాంకాలు: {0} · గమనించినవి: {1}, ఊహించినవి: {2}, సరిచూసినవి: {3}, మూలాధారం లేనివి: {4} · అనిశ్చితం: {5} · స్థానం లేనివి: {6}
+ReferenceUiText.SourceCoordinatesList	నిర్దేసిందికాలు
+ReferenceUiText.SourceCoordinatesSelected	ఎంచుకున్న నిర్దేసిందికం
+ReferenceUiText.SourceCoordinatesSummary	నిర్దేసిందికాలు: {0} · గమనించినవి: {1}, ఊహించినవి: {2}, నిర్ధారించినవి: {3}, మూలాధారం లేనివి: {4} · అనిశ్చితం: {5} · స్థానం లేనివి: {6}
 ReferenceUiText.SourceCoordinatesObserved	గమనించినది
 ReferenceUiText.SourceCoordinatesInferred	ఊహించినది
-ReferenceUiText.SourceCoordinatesVerifiedState	సరిచూసినది
+ReferenceUiText.SourceCoordinatesVerifiedState	నిర్ధారించినది
 ReferenceUiText.SourceCoordinatesUnrecorded	మూలాధారం లేదు
 ReferenceUiText.SourceCoordinatesPdfPage	PDF పేజీ {0}
 ReferenceUiText.SourceCoordinatesPrinted	ముద్రితం {0}
@@ -3529,10 +3529,10 @@ ReferenceUiText.SourceCoordinatesLost	టెక్స్ట్‌లో స్�
 ReferenceUiText.SourceCoordinatesImported	{0} నుండి దిగుమతి అయింది. జోడించినవి: {1}, ఇప్పటికే సేకరించినవి: {2}, ఉన్న స్థానాలతో సరిపోలినవి: {3}, వాటితో విభేదించేవి: {4}, స్థానం లేనివి: {5}.
 ReferenceUiText.SourceCoordinatesUnsupported	ఈ స్కీమ్ లేబుల్‌లను స్కాన్‌లోని సాధారణ సంఖ్యల నుండి వేరు చేయడం సాధ్యం కాదు; వాటిని వాటి స్కాన్ పేజీలో జోడించండి.
 ReferenceUiText.SourceCoordinatesNoText	మార్కర్‌లను చదవడానికి స్కాన్‌లో టెక్స్ట్ లేయర్ లేదు; లేబుల్‌లను వాటి స్కాన్ పేజీలో జోడించండి.
-ReferenceUiText.SourceCoordinatesVerifiedStatus	{0}ను స్కాన్‌తో సరిచూశారు.
-ReferenceUiText.SourceCoordinatesCorrected	{0}ను దిద్ది, సరిచూశారు.
-ReferenceUiText.SourceCoordinatesAssigned	{0}ను PDF పేజీ {1}లో జోడించాం.
-ReferenceUiText.SourceCoordinatesDefined	స్కీమ్ {0} నిర్వచించాం.
+ReferenceUiText.SourceCoordinatesVerifiedStatus	{0}ను స్కాన్‌తో నిర్ధారించారు.
+ReferenceUiText.SourceCoordinatesCorrected	{0}ను దిద్ది, నిర్ధారించారు.
+ReferenceUiText.SourceCoordinatesAssigned	{0}ను PDF పేజీ {1}లో జోడించింది.
+ReferenceUiText.SourceCoordinatesDefined	స్కీమ్ {0} నిర్వచించింది.
 ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}” ఈ స్కీమ్‌కు చెందిన లేబుల్ కాదు.
 ReferenceUiText.SourceCoordinatesShown	{0} PDF పేజీ {1}లో కనిపిస్తోంది.
 ReferenceUiText.SourceCoordinatesContextChanged	పుస్తకం, స్కాన్ లేదా రిఫరెన్స్ వ్యవస్థలు మారాయి; ఏదీ చూపలేదు.
@@ -3557,21 +3557,21 @@ ReferenceUiText.ReferenceLocatorFound	{0} · {1} · {3}లో “{2}” వద�
 ReferenceUiText.ReferenceLocatorAmbiguousPlace	{0} · {1} · అస్పష్టం: {4}లో “{3}” వద్ద {2}
 ReferenceUiText.ReferenceLocatorIncompletePlace	{0} · {1} · అసంపూర్ణ పరిధి: {4}లో “{3}” వద్ద {2}
 ReferenceUiText.ReferenceLocatorUnresolved	{0} · {1} · తెలిసినదే, కానీ టెక్స్ట్‌లో స్థానం లేదు ({2})
-ReferenceUiText.ReferenceLocatorMissing	{0} · {1} · ఈ లేబుల్ ఉన్న నిర్దేశాంకం లేదు
+ReferenceUiText.ReferenceLocatorMissing	{0} · {1} · ఈ లేబుల్ ఉన్న నిర్దేసిందికం లేదు
 ReferenceUiText.ReferenceLocatorAtSelection	ఎంపిక వద్ద: {0}
-ReferenceUiText.ReferenceLocatorAtNothing	ఎంపిక ఏ రిఫరెన్స్ నిర్దేశాంకంలోనూ లేదు.
-ReferenceUiText.ReferenceLocatorsNoSchemes	ముందుగా మూల నిర్దేశాంకాలలో ఒక రిఫరెన్స్ స్కీమ్‌ను నిర్వచించండి.
+ReferenceUiText.ReferenceLocatorAtNothing	ఎంపిక ఏ రిఫరెన్స్ నిర్దేసిందికంలోనూ లేదు.
+ReferenceUiText.ReferenceLocatorsNoSchemes	ముందుగా మూల నిర్దేసిందికాలలో ఒక రిఫరెన్స్ స్కీమ్‌ను నిర్వచించండి.
 ReferenceUiText.ReferenceLocatorsContextChanged	రిఫరెన్స్ స్థాన సూచికలు తెరిచి ఉండగా పుస్తకం లేదా దాని రిఫరెన్స్ వ్యవస్థలు మారాయి. వాటిని మళ్లీ తెరవండి.
 ReferenceUiText.ReferenceLocatorShown	{1}లో {0} కనిపిస్తోంది.
 ReferenceUiText.ReferenceQuotationFormat	“{0}” ({1})
 ReferenceUiText.ReferenceQuotationNoSelection	టెక్స్ట్‌ను దాని స్థాన సూచికతో ఉల్లేఖించడానికి, రిఫరెన్స్ స్థాన సూచికలను తెరిచే ముందు సవరణ ప్రతిలో టెక్స్ట్‌ను ఎంచుకోండి.
 ReferenceUiText.ReferenceQuotationAmbiguous	{0} దాని స్కీమ్‌లో పునరావృతమైంది లేదా అనిశ్చితంగా ఉంది; ఉదహరించే ముందు తనిఖీ చేయండి.
-ReferenceUiText.ReferenceQuotationUncovered	ఎంపిక {0} నిర్దేశాంకాలలో దేనిలోనూ లేదు.
-ReferenceUiText.ReferenceQuotationNoLocator	ఎంచుకున్న ఏ స్కీమ్‌లోనూ ఎంపికను కలిగి ఉన్న నిర్దేశాంకం లేదు, కాబట్టి కాపీ చేయడానికి స్థాన సూచిక లేదు.
+ReferenceUiText.ReferenceQuotationUncovered	ఎంపిక {0} నిర్దేసిందికాలలో దేనిలోనూ లేదు.
+ReferenceUiText.ReferenceQuotationNoLocator	ఎంచుకున్న ఏ స్కీమ్‌లోనూ ఎంపికను కలిగి ఉన్న నిర్దేసిందికం లేదు, కాబట్టి కాపీ చేయడానికి స్థాన సూచిక లేదు.
 ReferenceUiText.ReferenceQuotationCopied	{0} కాపీ అయింది
 ReferenceUiText.ReferenceExportDone	EPUB కాపీ ఎగుమతి అయింది. {1} రిఫరెన్స్ మార్కర్‌లు: {0}, వాటిలో పేజీ జాబితాలో ఉన్నవి: {2}. ప్రాజెక్ట్, దాని సవరణ ప్రతి మారలేదు.
 ReferenceUiText.ReferenceExportCarried	పుస్తకంలో ఇప్పటికే ఉన్నందున అలాగే ఉంచి, మళ్లీ రాయని మార్కర్‌లు: {0}.
-ReferenceUiText.ReferenceExportLeftOut	టెక్స్ట్‌లో స్థానం లేక వదిలేసిన నిర్దేశాంకాలు: {0}; పేజీ అర్థం లేని పునరావృత లేదా అనిశ్చిత లేబుల్‌లు: {1}; తమ ఎలిమెంట్ ప్రారంభంలో ఉన్న మార్కర్‌లు: {2}.
+ReferenceUiText.ReferenceExportLeftOut	టెక్స్ట్‌లో స్థానం లేక వదిలేసిన నిర్దేసిందికాలు: {0}; పేజీ అర్థం లేని పునరావృత లేదా అనిశ్చిత లేబుల్‌లు: {1}; తమ ఎలిమెంట్ ప్రారంభంలో ఉన్న మార్కర్‌లు: {2}.
 ReferenceUiText.ReferenceExportExistingPagination	పుస్తకంలో ఇప్పటికే పేజీ జాబితా లేదా పేజీ మార్కర్‌లు ఉన్నాయి, వాటిని అలాగే ఉంచాం; రిఫరెన్స్‌లు చదవగలిగే మార్కర్‌లు మాత్రమే.
 ReferenceUiText.ReferenceExportCanonical	{0} ఒక ఎడిషన్ పేజీ సంఖ్యలకు కాకుండా మొత్తం రచనకు ప్రామాణికం, కాబట్టి పేజీ జాబితా రాయలేదు.
 ReferenceUiText.ReferenceExportNoNavigation	పుస్తకంలో నావిగేషన్ పత్రం లేదు, కాబట్టి పేజీ జాబితా రాయలేదు.
@@ -3584,7 +3584,7 @@ ReferenceUiText.EditionComparisonSummary	కచ్చితమైనవి: {0},
 ReferenceUiText.EditionComparisonOneToMany	వీటిలో ఒక స్థాన సూచికకు పలు అనురూపాలు ఉన్నాయి: {0}; స్థానాన్ని ఎంచుకోండి.
 ReferenceUiText.EditionComparisonUnreadable	“{0}” ఎంచుకున్న స్కీమ్‌కు చెందిన స్థాన సూచిక కాదు.
 ReferenceUiText.EditionComparisonConfirmedStatus	నమోదైంది: {0}కు అనురూపం {1}. చర్యరద్దుతో దీన్ని తీసివేయవచ్చు.
-ReferenceUiText.EditionComparisonRemovedStatus	అనురూపత {0} = {1} తీసివేశాం. చర్యరద్దుతో దీన్ని పునరుద్ధరించవచ్చు.
+ReferenceUiText.EditionComparisonRemovedStatus	అనురూపత {0} = {1} తీసివేసింది. చర్యరద్దుతో దీన్ని పునరుద్ధరించవచ్చు.
 ReferenceUiText.EditionComparisonLocator	{0} ({1})
 ReferenceUiText.EditionComparisonSameLabel	అదే లేబుల్
 ReferenceUiText.EditionComparisonByCorrespondence	నిర్ధారించిన అనురూపత: {0}
@@ -3611,7 +3611,7 @@ ReferenceUiText.EditionComparisonShow	దాని పేన్‌లో చూ�
 ReferenceUiText.EditionComparisonShowAll	ప్రతి మూలంలో చూపు
 ReferenceUiText.EditionComparisonChooseRow	ముందుగా పోలికలోని ఒక అడ్డు వరుసను ఎంచుకోండి.
 ReferenceUiText.EditionComparisonContextChanged	ఎడిషన్‌ల పోలిక తెరిచి ఉండగా ప్రాజెక్ట్ మారింది. పోలికను మళ్లీ తెరవండి.
-ReferenceUiText.EditionComparisonSourceChanged	పోలిక తర్వాత {0} మారింది, కాబట్టి దాన్ని ఉన్నది ఉన్నట్లే వదిలేశాం.
+ReferenceUiText.EditionComparisonSourceChanged	పోలిక తర్వాత {0} మారింది, కాబట్టి దాన్ని ఉన్నది ఉన్నట్లే వదిలేసింది.
 ReferenceUiText.EditionComparisonSourceHidden	{0} కనిపించడం లేదు; సరిపోలికను చూడటానికి దాని పేన్‌ను చూపండి.
 ReferenceUiText.EditionComparisonSourceDraft	{0}లో ఆ చోట పెండింగ్ డ్రాఫ్ట్ ఉంది; ముందుగా దాన్ని వర్తింపజేయండి లేదా విస్మరించండి.
 ReferenceUiText.EditionComparisonShown	{1}లో {0} కనిపిస్తోంది.
@@ -3621,7 +3621,7 @@ ReferenceUiText.BibliographyAlreadyGenerated	రూపొందించిన �
 ReferenceUiText.BibliographyAlreadyInDocument	రూపొందించిన గ్రంథసూచి ఇప్పటికే ఈ పత్రంలో ఉంది, ఒక పుస్తకంలో ఒకటే ఉండగలదు. మరొకటి రూపొందించే ముందు దాన్ని సవరించండి లేదా తీసివేయండి.
 ReferenceUiText.BibliographyBelongsBetweenBlocks	గ్రంథసూచిని బ్లాక్‌ల మధ్య లేదా పేరా సరిహద్దు వద్ద ఉంచాలి; హెడ్డింగ్, జాబితా, పట్టిక లేదా ఇన్‌లైన్ ఎలిమెంట్ లోపల కాదు.
 ReferenceUiText.BibliographyHasNoCitations	పుస్తకంలో రికార్డ్‌కు లింక్ అయిన అనులేఖనాలు గానీ, ప్రత్యేకంగా చేర్చిన రికార్డ్‌లు గానీ లేవు. ఒక అనులేఖనాన్ని లింక్ చేయండి లేదా గ్రంథసూచి సెట్టింగ్‌లలో రికార్డ్‌లను ఎంచుకోండి.
-ReferenceUiText.BibliographyIsEmpty	ఈ శైలిలో ఉదహరించిన ప్రతి రికార్డ్ ఖాళీ నమోదుగా వస్తోంది, కాబట్టి గ్రంథసూచిని చొప్పించలేదు. రికార్డ్‌ల మెటాడేటాను పూర్తి చేయండి లేదా మరో శైలిని ఎంచుకోండి.
+ReferenceUiText.BibliographyIsEmpty	ఈ శైలిలో ఉదహరించిన ప్రతి రికార్డ్ ఖాళీ ఎంట్రీగా వస్తోంది, కాబట్టి గ్రంథసూచిని చొప్పించలేదు. రికార్డ్‌ల మెటాడేటాను పూర్తి చేయండి లేదా మరో శైలిని ఎంచుకోండి.
 ReferenceUiText.BibliographyNeedsCaret	టెక్స్ట్‌ను ఎంచుకోకుండా, గ్రంథసూచి రావలసిన చోట కర్సర్‌ను ఉంచండి.
 ReferenceUiText.BibliographyNeedsDefaultNamespace	ఈ పత్రం XHTMLను నేమ్‌స్పేస్ ప్రిఫిక్స్‌తో రాస్తుంది; డిఫాల్ట్ XHTML నేమ్‌స్పేస్ వాడే పత్రంలో మాత్రమే గ్రంథసూచిని చొప్పించవచ్చు.
 ReferenceUiText.BibliographyNeedsEditableDocument	గ్రంథసూచిని ఉంచడానికి స్పైన్‌లో సవరించగల పత్రం ఏదీ పుస్తకంలో లేదు.
@@ -3642,7 +3642,7 @@ ReferenceUiText.CslDuplicateItem	గ్రంథసూచి డేటాలో 
 ReferenceUiText.CslFindingEmptyOutput	“{0}” మెటాడేటా లేనందున ఈ శైలిలో ఖాళీగా వస్తుంది.
 ReferenceUiText.CslFindingLocaleFallback	ఈ భాషకు సరిపోలే అనులేఖన లొకేల్ లేదు: {0}.
 ReferenceUiText.CslFindingMissingTerm	“{0}” అనే పదాన్ని ఏ అనులేఖన లొకేల్ నిర్వచించలేదు; దాని స్థానంలో ఏమీ రాదు.
-ReferenceUiText.CslFindingUnresolvedItem	ఒక అనులేఖనం పేర్కొన్న “{0}” గ్రంథసూచి డేటాలో లేదు; దాన్ని వదిలేశాం.
+ReferenceUiText.CslFindingUnresolvedItem	ఒక అనులేఖనం పేర్కొన్న “{0}” గ్రంథసూచి డేటాలో లేదు; దాన్ని వదిలేసింది.
 ReferenceUiText.CslFindingUnsupportedAttribute	పంక్తి {1}: శైలి ఆట్రిబ్యూట్ “{0}”కు మద్దతు లేదు, దాని ప్రభావం ఉండదు.
 ReferenceUiText.CslFindingUnsupportedElement	పంక్తి {1}: శైలి ఎలిమెంట్ “{0}”కు మద్దతు లేదు, దాని నుండి ఏమీ రాదు.
 ReferenceUiText.CslFindingUnsupportedValue	పంక్తి {1}: శైలి సెట్టింగ్ “{0}”కు మద్దతు లేదు; డిఫాల్ట్ వర్తిస్తుంది.
@@ -3651,7 +3651,7 @@ ReferenceUiText.CslItemsMalformed	గ్రంథసూచి డేటా చ�
 ReferenceUiText.CslItemsTooLarge	గ్రంథసూచి డేటా {0} బైట్‌ల కంటే పెద్దది.
 ReferenceUiText.CslLocaleMalformed	అనులేఖన లొకేల్ సరిగా రూపొందిన CSL లొకేల్ ఫైల్ కాదు.
 ReferenceUiText.CslLocaleTooLarge	అనులేఖన లొకేల్ {0} అక్షరాల కంటే పెద్దది.
-ReferenceUiText.CslRenderBudgetExceeded	ఒక అనులేఖనానికి లేదా నమోదుకు అనులేఖన శైలికి అవసరమైన రెండరింగ్ దశలు ఈ పరిమితిని మించాయి: {0}.
+ReferenceUiText.CslRenderBudgetExceeded	ఒక అనులేఖనానికి లేదా ఎంట్రీకి అనులేఖన శైలికి అవసరమైన రెండరింగ్ దశలు ఈ పరిమితిని మించాయి: {0}.
 ReferenceUiText.CslStyleDependent	ఇది మరో శైలిపై ఆధారపడిన అనులేఖన శైలి. దాని మాతృ శైలిని ({0}) ఇన్‌స్టాల్ చేసి, దాన్ని ఎంచుకోండి.
 ReferenceUiText.CslStyleMacroDepth	అనులేఖన శైలి మ్యాక్రోలను పునరావృతంగా లేదా ఈ లోతు పరిమితిని మించి పిలుస్తోంది: {0}.
 ReferenceUiText.CslStyleMalformed	అనులేఖన శైలి సరిగా రూపొందిన CSL 1.0 శైలి కాదు.
@@ -3675,7 +3675,7 @@ ReferenceUiText.EditionComparisonNoColocated	ఈ స్థానంలో మర
 ReferenceUiText.EditionComparisonConfirmParallel	రచనల సమాంతరాన్ని నిర్ధారించు
 ReferenceUiText.EditionComparisonRemoveParallel	సమాంతరాన్ని తీసివేయి
 ReferenceUiText.EditionComparisonParallelStatus	నమోదైంది: {0} మరో రచనలోని {1}కు సమాంతరంగా ఉంది. చర్యరద్దుతో దీన్ని తీసివేయవచ్చు.
-ReferenceUiText.EditionComparisonParallelRemovedStatus	{0}, {1} మధ్య సమాంతరాన్ని తీసివేశాం. చర్యరద్దుతో దీన్ని పునరుద్ధరించవచ్చు.
+ReferenceUiText.EditionComparisonParallelRemovedStatus	{0}, {1} మధ్య సమాంతరాన్ని తీసివేసింది. చర్యరద్దుతో దీన్ని పునరుద్ధరించవచ్చు.
 ReferenceUiText.EditionComparisonParallelRow	{0} · {2}లో {1}కు సమాంతర భాగం: {3}
 ReferenceUiText.EditionComparisonColocatedPair	{0} = {1} (ఒకే స్థానం)
 ReferenceUiText.EditionComparisonNotColocated	ఈ లేబుల్‌లు ఇప్పుడు ఒకే స్థానంలో లేవు లేదా ఈ అనురూపత ఇప్పటికే నమోదైంది.
@@ -3690,7 +3690,7 @@ ReferenceUiText.SourceCoordinatesOcrNoLanguages	OCR భాషలు ఇవ్వ
 ReferenceUiText.SourceCoordinatesAssignAtCaret	కర్సర్ వద్ద జోడించు
 ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	సవరణ ప్రతి మార్కర్‌లను దిగుమతి చేయి
 ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	అసలు ప్రతి మార్కర్‌లను దిగుమతి చేయి
-ReferenceUiText.SourceCoordinatesNoCaret	కోడ్ లేదా డిజైన్‌లో పత్రం టెక్స్ట్‌లో కర్సర్‌ను ఉంచి, మూల నిర్దేశాంకాలను మళ్లీ తెరవండి.
+ReferenceUiText.SourceCoordinatesNoCaret	కోడ్ లేదా డిజైన్‌లో పత్రం టెక్స్ట్‌లో కర్సర్‌ను ఉంచి, మూల నిర్దేసిందికాలను మళ్లీ తెరవండి.
 ReferenceUiText.SourceCoordinatesOriginalSide	అసలు ప్రతిలో
 ReferencesErrors.BibliographyHeadingInvalid	గ్రంథసూచి హెడ్డింగ్‌ను నమోదు చేయండి; గరిష్ఠ అక్షరాలు: {0}.
 ReferencesErrors.BibliographyHeadingInvalidCharacters	XHTMLలో చెల్లని అక్షరాలు గ్రంథసూచి హెడ్డింగ్‌లో ఉండకూడదు.
@@ -3700,10 +3700,10 @@ ReferencesErrors.CitationAnchorChanged	ఎంచుకున్న అనుల�
 ReferencesErrors.CitationAnchorDraftPending	అనులేఖనం యాంకర్‌ను మార్చే ముందు దాని పత్రంలోని సవరణలను వర్తింపజేయండి లేదా విస్మరించండి.
 ReferencesErrors.CitationLibraryChanged	అనులేఖన లైబ్రరీ మారింది. దాన్ని మళ్లీ తెరిచి, మళ్లీ ప్రయత్నించండి.
 ReferencesErrors.InvalidCitationLibrary	అనులేఖన లైబ్రరీలో చెల్లని లేదా మద్దతు లేని రికార్డ్‌లు లేదా యాంకర్‌లు ఉన్నాయి.
-ReferencesErrors.InvalidReferenceSystems	రిఫరెన్స్ వ్యవస్థలలో చెల్లని లేదా మద్దతు లేని రచనలు, మూలాలు, స్కీమ్‌లు, లేబుల్‌లు లేదా నిర్దేశాంకాలు ఉన్నాయి.
+ReferencesErrors.InvalidReferenceSystems	రిఫరెన్స్ వ్యవస్థలలో చెల్లని లేదా మద్దతు లేని రచనలు, మూలాలు, స్కీమ్‌లు, లేబుల్‌లు లేదా నిర్దేసిందికాలు ఉన్నాయి.
 ReferencesErrors.MalformedReferenceSystems	ప్రాజెక్ట్ రిఫరెన్స్ వ్యవస్థల నిర్మాణం {0} వద్ద తప్పుగా ఉంది.
-ReferencesErrors.ReferenceAnchorChanged	ఒక రిఫరెన్స్ నిర్దేశాంకం టెక్స్ట్ ఇప్పుడు సవరణ ప్రతితో సరిపోలడం లేదు. దాన్ని మళ్లీ ఎంచుకోండి.
-ReferencesErrors.ReferenceAnchorDraftPending	రిఫరెన్స్ నిర్దేశాంకం యాంకర్‌ను మార్చే ముందు దాని పత్రంలోని సవరణలను వర్తింపజేయండి లేదా విస్మరించండి.
+ReferencesErrors.ReferenceAnchorChanged	ఒక రిఫరెన్స్ నిర్దేసిందికం టెక్స్ట్ ఇప్పుడు సవరణ ప్రతితో సరిపోలడం లేదు. దాన్ని మళ్లీ ఎంచుకోండి.
+ReferencesErrors.ReferenceAnchorDraftPending	రిఫరెన్స్ నిర్దేసిందికం యాంకర్‌ను మార్చే ముందు దాని పత్రంలోని సవరణలను వర్తింపజేయండి లేదా విస్మరించండి.
 ReferencesErrors.ReferenceComparisonWitnessCount	పోల్చాల్సిన వేర్వేరు పాఠ ప్రతుల సంఖ్య 1 నుండి {0} వరకు ఉండాలి.
 ReferencesErrors.ReferenceCorrespondenceExists	ఈ అనురూపత ఇప్పటికే నమోదైంది.
 ReferencesErrors.ReferenceCorrespondenceOtherWork	అనురూపత ఒకే రచన ఎడిషన్‌లను కలుపుతుంది. అదే రచనకు చెందిన స్కీమ్‌లోని స్థాన సూచికను ఎంచుకోండి.
@@ -3713,7 +3713,7 @@ ReferencesErrors.ReferenceImportMalformed	గ్రంథసూచిలో త�
 ReferencesErrors.ReferenceLabelNotInScheme	ఈ లేబుల్‌ను ఈ రిఫరెన్స్ స్కీమ్‌లో రాయలేం.
 ReferencesErrors.ReferenceQuotationDraftPending	ఎంచుకున్న పత్రంలో పెండింగ్ డ్రాఫ్ట్ ఉంది. ఉల్లేఖించే ముందు దాన్ని వర్తింపజేయండి లేదా విస్మరించండి; అప్పుడే స్థాన సూచిక ఉల్లేఖించిన టెక్స్ట్‌ను సరిగా సూచిస్తుంది.
 ReferencesErrors.ReferenceSchemeNotDefinable	ఈ స్కీమ్‌ను నిర్వచించలేం: దాని పేరు సాదా టెక్స్ట్‌గా ఉండాలి, దాని ప్రిఫిక్స్ లేబుల్‌లను చదవగలిగేలా ఉంచాలి.
-ReferencesErrors.ReferenceSchemeNotFound	ఈ రిఫరెన్స్ స్కీమ్ ఇప్పుడు నిర్వచనంలో లేదు. మూల నిర్దేశాంకాలను మళ్లీ తెరిచి, మళ్లీ ప్రయత్నించండి.
+ReferencesErrors.ReferenceSchemeNotFound	ఈ రిఫరెన్స్ స్కీమ్ ఇప్పుడు నిర్వచనంలో లేదు. మూల నిర్దేసిందికాలను మళ్లీ తెరిచి, మళ్లీ ప్రయత్నించండి.
 ReferencesErrors.ReferenceSchemeUnavailable	ఈ రిఫరెన్స్ స్కీమ్ ఇప్పుడు ఈ ప్రాజెక్ట్‌లో నిర్వచనంలో లేదు.
 ReferencesErrors.ReferenceSystemsChanged	రిఫరెన్స్ వ్యవస్థలు మారాయి. వాటిని మళ్లీ తెరిచి, మళ్లీ ప్రయత్నించండి.
 ReferencesErrors.SelectExistingCitationText	ట్యాగ్‌ను విడదీయకుండా, ఒకే పేరా లోపలి అనులేఖన టెక్స్ట్‌ను ఎంచుకోండి.
@@ -3861,7 +3861,7 @@ ReviewText.DiffGranularityCharacters	అక్షరాలు
 ReviewText.DiffGranularityWords	పదాలు
 ReviewText.Excluded	మినహాయించినది
 ReviewText.FootnotesAndEndnotes	ఫుట్‌నోట్‌లు/ఎండ్‌నోట్‌లు
-ReviewText.GroupChangesByFile	మార్పులను ఫైల్ వారీగా చూపు
+ReviewText.GroupChangesByFile	మార్పులను ఫైల్ వారీగా సమూహపరచు
 ReviewText.IgnoreSoftHyphens	సాఫ్ట్ హైఫన్‌లను పట్టించుకోవద్దు
 ReviewText.IgnoreSoftHyphensHelp	టెక్స్ట్‌ను పోల్చేటప్పుడు U+00AD ఐచ్ఛిక హైఫన్‌లను పట్టించుకోవద్దు. సాధారణ హైఫన్‌లను లెక్కిస్తుంది. మూలంలోని సాఫ్ట్ హైఫన్‌లు అలాగే ఉంటాయి.
 ReviewText.IgnoreWhitespace	ఖాళీ స్థలాన్ని పట్టించుకోవద్దు
@@ -3877,7 +3877,7 @@ ReviewText.TextContent	టెక్స్ట్ కంటెంట్
 ReviewText.ChangeTypesUnavailable	మార్పు రకాలను పరిశీలించడానికి అసలు ప్రతిని, సవరణ ప్రతిని తెరవండి.
 ReviewText.CorrectionApplied	దిద్దుబాటు సవరణ ప్రతికి వర్తించింది.
 ReviewText.CorrectionUnchanged	దిద్దుబాటు సవరణ ప్రతిలాగే ఉంది; పుస్తకం మారలేదు.
-ReviewText.OriginalTextRestored	అసలు ప్రతిలోని ఈ భాగం టెక్స్ట్‌ను సవరణ ప్రతిలో పునరుద్ధరించాం.
+ReviewText.OriginalTextRestored	అసలు ప్రతిలోని ఈ భాగం టెక్స్ట్‌ను సవరణ ప్రతిలో పునరుద్ధరించింది.
 ReviewText.ProcessingReviewAction	ఎంచుకున్న సమీక్ష చర్యను ప్రాసెస్ చేస్తోంది…
 ReviewText.ReviewBatchAccepted	నమోదైన సవరణ ప్రతి నిర్ణయాలు: {0}; ఇప్పటికే సమీక్షించినవి: {1}. ఒక్క చర్యరద్దుతో బ్యాచ్ నిర్ణయాలన్నిటినీ వెనక్కి తీసుకోవచ్చు.
 ReviewText.ReviewBatchAlreadyReviewed	ప్రివ్యూలోని మార్పు భాగాలను ఇప్పటికే సమీక్షించారు. కొత్త చర్యరద్దు దశ చేరలేదు.
@@ -3980,7 +3980,7 @@ RibbonContractsErrors.TheWorkspaceFileMustUseADifferentPath	వర్క్‌�
 RibbonContractsErrors.TooManyCustomWorkspaces	అనుకూల వర్క్‌స్పేస్‌ల పరిమితి చేరుకుంది. ఉంచగల గరిష్ఠ సంఖ్య: {0}.
 RibbonContractsErrors.UnsupportedWorkspaceVersion	వర్క్‌స్పేస్ ఫైల్‌ల వెర్షన్ {0}కు మద్దతు లేదు.
 RibbonContractsErrors.WorkspaceDuplicateEntry	వర్క్‌స్పేస్‌లో {0} ఒకటి కంటే ఎక్కువసార్లు ఉంది.
-RibbonContractsErrors.WorkspaceEntryIsInvalid	వర్క్‌స్పేస్ నమోదు “{0}” చెల్లదు.
+RibbonContractsErrors.WorkspaceEntryIsInvalid	వర్క్‌స్పేస్ ఎంట్రీ “{0}” చెల్లదు.
 RibbonContractsErrors.WorkspaceHasNoTabs	వర్క్‌స్పేస్ ఏ రిబ్బన్ ట్యాబ్‌నూ చూపడం లేదు.
 RibbonContractsErrors.WorkspaceInitialTabNotOffered	వర్క్‌స్పేస్ తాను చూపని “{0}” ట్యాబ్‌తో తెరుచుకుంటోంది.
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	వర్క్‌స్పేస్ లేఅవుట్ దాని పని రకానికి చెందినది కాదు.
@@ -4003,7 +4003,7 @@ RibbonText.Size	పరిమాణం
 RibbonText.Structure	నిర్మాణం
 RibbonText.Table	పట్టిక
 RibbonText.ValidationProfileCommand	ప్రొఫైల్
-RibbonText.RibbonTocEntry	విషయసూచిక నమోదు
+RibbonText.RibbonTocEntry	విషయసూచిక ఎంట్రీ
 RibbonText.RibbonReferences	రిఫరెన్స్‌లు
 RibbonText.RibbonHyperlink	హైపర్‌లింక్
 RibbonText.RibbonEditCss	CSS సవరించు
@@ -4077,7 +4077,7 @@ RibbonText.RibbonFindInSource	మూలంలో కనుగొను
 RibbonText.RibbonCitations	అనులేఖనాలు
 RibbonText.RibbonRefreshCitations	రిఫ్రెష్ చేయి
 RibbonText.RibbonCaptionsAndIndex	క్యాప్షన్‌లు, పదసూచిక
-RibbonText.RibbonMarkIndexEntry	పదసూచిక నమోదు గుర్తించు
+RibbonText.RibbonMarkIndexEntry	పదసూచిక ఎంట్రీ గుర్తించు
 RibbonText.RibbonZotero	Zotero
 RibbonText.RibbonConnectZotero	కనెక్ట్ చేయి
 RibbonText.RibbonUpdateZoteroRecords	రికార్డ్‌లు అప్‌డేట్ చేయి
@@ -4136,7 +4136,7 @@ RichContentText.ImageImportCheckpointHelp	చిత్రాన్ని ది�
 RichContentText.ImageWidthPixels	వెడల్పు పిక్సెల్‌లలో (ఆటోమేటిక్‌కు ఖాళీ)
 RichContentText.ImportImageFile	చిత్రం ఫైల్‌ను దిగుమతి చేయి
 RichContentText.IndexEntryExisting	{0}లోని పదసూచికలో ఈ పదం ఇప్పటికే ఉంది, స్థాన సూచికలు: {1}; ఈ ప్రస్తావన తదుపరిదిగా చేరుతుంది.
-RichContentText.IndexEntryNew	{0}లోని పదసూచికకు ఈ పదం కొత్త నమోదుగా చేరుతుంది.
+RichContentText.IndexEntryNew	{0}లోని పదసూచికకు ఈ పదం కొత్త ఎంట్రీగా చేరుతుంది.
 RichContentText.IndexTerm	పదసూచిక పదం
 RichContentText.InsertAnchorAction	చొప్పించు
 RichContentText.InsertClipboardTable	పట్టిక చొప్పించు
@@ -4156,7 +4156,7 @@ RichContentText.RenumberFootnotesAction	మళ్లీ సంఖ్యలివ
 RichContentText.RibbonAnchor	యాంకర్
 RichContentText.RibbonCrossReference	క్రాస్-రిఫరెన్స్
 RichContentText.RibbonImageAlignment	చిత్రం సమలేఖనం
-RichContentText.RibbonIndexEntry	పదసూచిక నమోదు
+RichContentText.RibbonIndexEntry	పదసూచిక ఎంట్రీ
 RichContentText.RibbonMergeCells	సెల్‌లు విలీనం చేయి
 RichContentText.RibbonRenumberFootnotes	ఫుట్‌నోట్‌లకు మళ్లీ సంఖ్యలివ్వు
 RichContentText.RibbonSplitCell	సెల్ విభజించు
@@ -4182,18 +4182,18 @@ RichContentText.EndnoteInserted	ఎండ్‌నోట్ చేరింద�
 RichContentText.FootnoteEditContextChanged	ఎడిటర్ తెరిచి ఉండగా ఫుట్‌నోట్ సందర్భం మారింది. మీ కొత్త సవరణలు అలాగే ఉన్నాయి.
 RichContentText.FootnoteUpdated	ఫుట్‌నోట్ రిఫరెన్స్, టెక్స్ట్, బ్యాక్‌లింక్‌లు అప్‌డేట్ అయ్యాయి.
 RichContentText.IndexEntryAdded	“{0}” {1}లోని పదసూచికకు చేరింది.
-RichContentText.IndexGenerated	పదసూచికను మళ్లీ రూపొందించాం. {1}లోని నమోదులు: {0}.
-RichContentText.IndexPreview	{1}లోని పదసూచికలో ఉండబోయే నమోదులు: {0}. చేరే గుర్తించిన ప్రస్తావనలు: {2}; ప్రస్తావన లేనందున తీసివేసే స్థాన సూచికలు: {3}.
+RichContentText.IndexGenerated	పదసూచికను మళ్లీ రూపొందించింది. {1}లోని ఎంట్రీలు: {0}.
+RichContentText.IndexPreview	{1}లోని పదసూచికలో ఉండబోయే ఎంట్రీలు: {0}. చేరే గుర్తించిన ప్రస్తావనలు: {2}; ప్రస్తావన లేనందున తీసివేసే స్థాన సూచికలు: {3}.
 RichContentText.IndexPreviewLine	{0}  ({1})
 RichContentText.IndexGoTo	స్థానానికి వెళ్లు
-RichContentText.IndexNoPlaces	ఈ నమోదు గుర్తించిన ఏ స్థానాన్నీ సూచించడం లేదు. అది రాసినట్లే ఉంటుంది.
+RichContentText.IndexNoPlaces	ఈ ఎంట్రీ గుర్తించిన ఏ స్థానాన్నీ సూచించడం లేదు. అది రాసినట్లే ఉంటుంది.
 RichContentText.IndexPane	పదసూచిక
 RichContentText.IndexPlaceMissing	{0} ప్రస్తుత డ్రాఫ్ట్‌లో ఈ స్థానం కనిపించలేదు. డ్రాఫ్ట్‌ను సరిచేయండి లేదా వర్తింపజేయండి.
 RichContentText.IndexPlaces	గుర్తించిన స్థానాలు
 RichContentText.IndexReading	పదసూచికను చదువుతోంది…
-RichContentText.IndexSummary	{1}లోని పదసూచిక తాజాగా ఉంది. నమోదులు: {0}.
-RichContentText.IndexTerms	పదసూచిక నమోదులు
-RichContentText.NoIndexTerms	పుస్తకంలో గుర్తించిన పదసూచిక పదాలు లేవు. ముందుగా పదసూచిక నమోదు గుర్తించు ఆదేశంతో పదాలను గుర్తించండి.
+RichContentText.IndexSummary	{1}లోని పదసూచిక తాజాగా ఉంది. ఎంట్రీలు: {0}.
+RichContentText.IndexTerms	పదసూచిక ఎంట్రీలు
+RichContentText.NoIndexTerms	పుస్తకంలో గుర్తించిన పదసూచిక పదాలు లేవు. ముందుగా పదసూచిక ఎంట్రీ గుర్తించు ఆదేశంతో పదాలను గుర్తించండి.
 RichContentText.RemoveFootnoteAndBody	రిఫరెన్స్ {0} తీసివేయాలా? ఇది ఆ గమనికకు చివరి రిఫరెన్స్, కాబట్టి {1}లోని గమనిక టెక్స్ట్ కూడా తొలగిపోతుంది: “{2}”. చర్యరద్దుతో రెండింటినీ పునరుద్ధరించవచ్చు.
 RichContentText.RemoveFootnoteReferenceOnly	రిఫరెన్స్ {0}ను, దాని బ్యాక్‌లింక్‌ను తీసివేయాలా? గమనిక టెక్స్ట్ మిగతా రిఫరెన్స్‌ల కోసం ఉంటుంది. మిగతా రిఫరెన్స్‌లు: {1}.
 RichContentText.RibbonInsertIndex	పదసూచిక చొప్పించు
@@ -4244,12 +4244,12 @@ RichContentText.NoCaptionedFigures	పుస్తకంలో క్యాప�
 RichContentText.FigureListPreview	పఠన క్రమంలో జాబితాలో చేరే క్యాప్షన్ ఉన్న బొమ్మలు: {0}.
 RichContentText.FigureListPreviewUnlinked	పఠన క్రమంలో జాబితాలో చేరే క్యాప్షన్ ఉన్న బొమ్మలు: {0}. ప్రత్యేక ఐడెంటిఫైయర్ లేనందున లింక్ లేకుండా చేరేవి: {1}.
 RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
-RichContentText.FigureListGenerated	బొమ్మల జాబితాను రూపొందించాం. బొమ్మలు: {0}.
+RichContentText.FigureListGenerated	బొమ్మల జాబితాను రూపొందించింది. బొమ్మలు: {0}.
 RichContentText.PageMarkerEditContextChanged	ఎడిటర్ తెరిచి ఉండగా పేజీ మార్కర్ సందర్భం మారింది. మీ కొత్త సవరణలు అలాగే ఉన్నాయి.
 RichContentText.PageMarkerUpdated	పేజీ మార్కర్ అప్‌డేట్ అయింది; టెక్స్ట్, పదాల అంతరం అలాగే ఉన్నాయి.
 RichContentText.AnchorTargetChanged	యాంకర్‌కు పేరు పెడుతుండగా మూలం లేదా కర్సర్ మారింది; ఏదీ చొప్పించలేదు.
 RichContentText.AnchorInserted	యాంకర్ {0} డ్రాఫ్ట్‌లో చేరింది; ఇప్పుడు లింక్‌లు దాన్ని గమ్యంగా వాడవచ్చు.
-RichContentText.FootnoteRemoved	ఫుట్‌నోట్ రిఫరెన్స్‌ను తీసివేశాం.
+RichContentText.FootnoteRemoved	ఫుట్‌నోట్ రిఫరెన్స్‌ను తీసివేసింది.
 RichContentText.FootnotesRenumbered	ఫుట్‌నోట్‌లకు మళ్లీ సంఖ్యలిచ్చాం. పత్రాలు: {0}.
 RichContentText.RibbonRemoveFootnote	ఫుట్‌నోట్ తీసివేయి
 RichContentText.DeleteSelectedTableConfirmation	ఎంచుకున్న పట్టికను దాని అడ్డు వరుసలు, క్యాప్షన్‌తో సహా తొలగించాలా?
@@ -4262,8 +4262,8 @@ RichContentText.RibbonDeleteTable	పట్టిక తొలగించు
 RichContentText.RibbonInsertCaption	క్యాప్షన్ చొప్పించు
 RichContentText.RibbonListOfFigures	బొమ్మల జాబితా
 RichContentText.RibbonRemoveImage	చిత్రం తీసివేయి
-RichContentText.SelectedImageRemoved	ఎంచుకున్న చిత్రాన్ని తీసివేశాం
-RichContentText.SelectedTableDeleted	ఎంచుకున్న పట్టికను తొలగించాం
+RichContentText.SelectedImageRemoved	ఎంచుకున్న చిత్రాన్ని తీసివేసింది
+RichContentText.SelectedTableDeleted	ఎంచుకున్న పట్టికను తొలగించింది
 RichContentText.ThematicBreakInserted	డ్రాఫ్ట్‌లో విషయ విరామం చేరింది; చర్యరద్దు దాన్ని, దానివల్ల జరిగిన పేరా విభజనను తీసివేస్తుంది.
 RichContentText.BulletedList	బుల్లెట్ జాబితా
 RichContentText.NumberedList	సంఖ్యల జాబితా
@@ -4392,7 +4392,7 @@ ShellText.ResetWorkspaceTabs	ట్యాబ్‌లు రీసెట్ చ�
 ShellText.WorkspaceTabsHelp	ట్యాబ్‌లు రీసెట్ చేయి అంతర్నిర్మిత వర్క్‌స్పేస్ ట్యాబ్‌లను మళ్లీ చూపుతుంది. ఖాళీగా ప్రారంభించు ప్రతి ట్యాబ్‌నూ తీసివేస్తుంది. రెండూ మీ సొంత ట్యాబ్‌లను కూడా తీసివేస్తాయి, చర్యరద్దుతో వాటిని తిరిగి పొందవచ్చు.
 ShellText.WorkspaceRibbonPreview	ఎంచుకున్న ట్యాబ్ రిబ్బన్ ప్రివ్యూ
 ShellText.RecoveredVersionNotSaved	{0:g} నాటి వెర్షన్‌ను తిరిగి పొందాం · సేవ్ కాలేదు · మీరు సేవ్ చేయి ఎంచుకున్నప్పుడు ప్రాజెక్ట్ సేవ్ అవుతుంది
-ShellText.RecoveryVersionsDiscarded	రికవరీ వెర్షన్‌లను విస్మరించాం
+ShellText.RecoveryVersionsDiscarded	రికవరీ వెర్షన్‌లను విస్మరించింది
 ShellText.CustomWorkspaceOpenedUnresolved	వర్క్‌స్పేస్ {0} తెరుచుకుంది. ఇక్కడ తెలియని, నిలిపివేసినట్లు కనిపించే ఆదేశాలు: {1}.
 ShellText.WorkspaceCouldNotBeStored	వర్క్‌స్పేస్‌ను ప్రాధాన్యతలతో నిల్వ చేయలేకపోయాం.
 ShellText.WorkspaceImportCancelled	{0} దిగుమతి రద్దయింది; మీరు ఉంచిన వర్క్‌స్పేస్‌లు మారలేదు.
@@ -4512,7 +4512,7 @@ ShellText.WaitForTheStyleLibraryExportToFinish	శైలి లైబ్రర�
 ShellText.WorkspaceNotIncluded	ఈ ఎడిషన్‌లో ఆ వర్క్‌స్పేస్ లేదు.
 ShellText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe	నిర్ధారణ తెరిచి ఉండగా ప్రాజెక్ట్ మారింది. చర్యను మళ్లీ చేయండి.
 ShellText.AutomaticPanelLayout	ఆటోమేటిక్ ప్యానెల్ లేఅవుట్
-ShellText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	ఆటోమేటిక్ ప్యానెల్ లేఅవుట్‌ను పునరుద్ధరించాం · ఏదైనా సాధనాన్ని చూపడానికి ప్యానెల్‌లు లేదా ఆదేశాల వెతుకులాటను ఉపయోగించండి
+ShellText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	ఆటోమేటిక్ ప్యానెల్ లేఅవుట్‌ను పునరుద్ధరించింది · ఏదైనా సాధనాన్ని చూపడానికి ప్యానెల్‌లు లేదా ఆదేశాల వెతుకులాటను ఉపయోగించండి
 ShellText.BalanceSourceColumns	మూలాల నిలువు వరుసలను సమం చేయి
 ShellText.BookExplorerPanel	పుస్తక ఎక్స్‌ప్లోరర్ ప్యానెల్
 ShellText.BookOutlineRefreshedFromCurrentDrafts	ప్రస్తుత డ్రాఫ్ట్‌ల నుండి పుస్తక రూపురేఖ రిఫ్రెష్ అయింది
@@ -4549,7 +4549,7 @@ ShellText.ThreeWayPDFComparison	PDFతో మూడు వైపుల పోల
 ShellText.TwoWayComparison	రెండు వైపుల పోలిక
 ShellText.UndoActiveDraftOrCommittedTransaction	సక్రియ డ్రాఫ్ట్ లేదా వర్తింపజేసిన చర్యను రద్దు చేయి
 ShellText.ValidationPanel	ధ్రువీకరణ ప్యానెల్
-ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0} డిఫాల్ట్ లేఅవుట్‌ను పునరుద్ధరించాం · సేవ్ చేసిన లేఅవుట్‌లు అలాగే ఉన్నాయి
+ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0} డిఫాల్ట్ లేఅవుట్‌ను పునరుద్ధరించింది · సేవ్ చేసిన లేఅవుట్‌లు అలాగే ఉన్నాయి
 ShellText.DefaultLayoutSuffix	 డిఫాల్ట్
 ShellText.LayoutLoadedDraftsAndReadingPositionsRetained	{0}{1} లేఅవుట్ లోడ్ అయింది · డ్రాఫ్ట్‌లు, పఠన స్థానాలు అలాగే ఉన్నాయి
 ShellText.LayoutStoredInThisProjectSaveProjectToPersist	{0} లేఅవుట్ ఈ ప్రాజెక్ట్‌లో చేరింది · శాశ్వతంగా ఉంచడానికి ప్రాజెక్ట్‌ను సేవ్ చేయండి
@@ -4679,7 +4679,7 @@ SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	ఈ ఫైల్‌
 SourceEditingText.ApplyAttributes	ఆట్రిబ్యూట్‌లను వర్తింపజేయి
 SourceEditingText.ApplyLanguageToTarget	గమ్యానికి భాషను వర్తింపజేయి
 SourceEditingText.ApplyToTarget	గమ్యానికి వర్తింపజేయి
-SourceEditingText.AttributesExplanation	సక్రియ ప్రొఫైల్ అనుమతించే ఆట్రిబ్యూట్‌లను మార్చండి, తీసివేయండి లేదా జోడించండి. ID మారితే, దాన్ని సూచించే ప్రతి లింక్‌లోనూ ID రిఫరెన్స్‌లోనూ అది అప్‌డేట్ అవుతుంది; ఉపయోగంలో ఉన్న IDను తీసివేయలేరు, IDలు ఎప్పుడూ ప్రత్యేకంగా ఉంటాయి. వర్తింపజేసినప్పుడు పెండింగ్ డ్రాఫ్ట్‌లు ఈ మార్పుతో కలిసి ఒకే దశగా సవరణ ప్రతికి వర్తిస్తాయి; చర్యరద్దుతో దాన్ని వెనక్కి తీసుకోవచ్చు.
+SourceEditingText.AttributesExplanation	సక్రియ ప్రొఫైల్ అనుమతించే ఆట్రిబ్యూట్‌లను మార్చండి, తీసివేయండి లేదా జోడించండి. ID మారితే, దాన్ని సూచించే ప్రతి లింక్‌లోనూ ID రిఫరెన్స్‌లోనూ అది అప్‌డేట్ అవుతుంది; ఉపయోగంలో ఉన్న IDను తీసివేయలేరు, IDలు ఎప్పుడూ ప్రత్యేకంగా ఉంటాయి. వర్తింపజేసినప్పుడు పెండింగ్ డ్రాఫ్ట్‌లు ఈ మార్పుతో కలిసి ఒకే చర్యగా సవరణ ప్రతికి వర్తిస్తాయి; చర్యరద్దుతో దాన్ని వెనక్కి తీసుకోవచ్చు.
 SourceEditingText.AttributesOfElement	<{0}> ఆట్రిబ్యూట్‌లు
 SourceEditingText.BCP47LanguageTag	BCP 47 భాష ట్యాగ్
 SourceEditingText.ChooseALanguageSetting	భాష సెట్టింగ్‌ను ఎంచుకోండి.
@@ -4784,7 +4784,7 @@ SourceEditingText.After	తర్వాత
 SourceEditingText.After2	తర్వాత · {0}
 SourceEditingText.Before	ముందు
 SourceEditingText.Before2	ముందు · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	సరిపోలికలు: {0} · ఫైల్‌లు: {1} · ముందు / తర్వాత · భర్తీ టెక్స్ట్ ఉన్నది ఉన్నట్లుగా (రెగ్యులర్ ఎక్స్‌ప్రెషన్ భర్తీ లేదు)\nమార్పులు మూల డ్రాఫ్ట్‌లుగానే ఉంటాయి. భర్తీని రద్దు చేస్తే ఈ మొత్తం బ్యాచ్ మునుపటి స్థితికి వస్తుంది; డ్రాఫ్ట్‌లను వర్తింపజేస్తే అది సవరణ ప్రతికి వర్తిస్తుంది.
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	సరిపోలికలు: {0} · ఫైల్‌లు: {1} · ముందు / తర్వాత · యథాతథ భర్తీ టెక్స్ట్ (రెగెక్స్ ప్రతిక్షేపణ లేదు)\nమార్పులు మూల డ్రాఫ్ట్‌లుగానే ఉంటాయి. భర్తీని రద్దు చేస్తే ఈ మొత్తం బ్యాచ్ మునుపటి స్థితికి వస్తుంది; డ్రాఫ్ట్‌లను వర్తింపజేస్తే అది సవరణ ప్రతికి వర్తిస్తుంది.
 SourceEditingText.PreviewReplacement	భర్తీ ప్రివ్యూ చూపు
 SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	అన్నీ భర్తీ చేయడానికి పూర్తి ఫలితాలు కావాలి: కుదించిన ఫలితాలు, దాటవేసిన వనరులు, ఫైల్‌ల మధ్య విస్తరించిన లేదా స్థానం తెలియని సరిపోలికలు ఉండకూడదు. వెతుకులాటను కుదించి మళ్లీ ప్రయత్నించండి.
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	భర్తీ చేసిన సరిపోలికలు: {0} · సవరణ ప్రతి డ్రాఫ్ట్ ఫైల్‌లు: {1} · భర్తీని రద్దు చేస్తే ఈ బ్యాచ్ మునుపటి స్థితికి వస్తుంది
@@ -4914,7 +4914,7 @@ SourceModelErrors.OptimizationNormalizeClasses	రూపొందించిన
 SourceModelErrors.RemoveClosingTag	ముగింపు ట్యాగ్‌ను తీసివేయి
 SourceModelErrors.RemoveOpeningTag	ప్రారంభ ట్యాగ్‌ను తీసివేయి
 SourceModelErrors.SelectTextForInlineFormatting	ముందుగా ఫార్మాట్ చేయాల్సిన టెక్స్ట్‌ను ఎంచుకోండి.
-SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	ఎంపిక ఒక యూనికోడ్ అక్షరాన్ని మధ్యలో తెంచుతోంది.
+SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	ఎంపిక ఒక Unicode అక్షరాన్ని మధ్యలో తెంచుతోంది.
 SourceModelErrors.TheSourceSelectionIsOutOfDate	మూలంలోని ఎంపిక పాతబడింది.
 SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	ఈ మూలం బేస్ URIని ప్రకటించింది. దాని వనరులకు వెళ్లడానికి పుస్తకం ప్యానెల్‌ను ఉపయోగించండి; సాపేక్ష చిరునామాలను ప్రోగ్రామ్ ఊహించదు.
 StarDictText.StarDictFileMissing	StarDict ఫైల్ {0} లేదు.
@@ -4995,7 +4995,7 @@ TypographyErrors.ApplyTypographyCorrection	సమీక్షించిన ట
 TypographyErrors.AsciiFoldingChange	ASCII స్పెల్లింగ్
 TypographyErrors.AsciiFoldingLossy	నష్టం ఉంటుంది: ASCII స్పెల్లింగ్‌లో కొన్ని గుర్తులు లేదా అక్షరాలు పోతాయి, వాటిని దాని నుండి తిరిగి పొందలేరు.
 TypographyErrors.AsciiFoldingNoSpelling	ఉన్నట్లే వదిలేసింది: ఈ పదంలో ASCII స్పెల్లింగ్ లేని అక్షరాలు ఉన్నాయి.
-TypographyErrors.CanonicalNormalizationChange	కానానికల్ యూనికోడ్ సాధారణీకరణ
+TypographyErrors.CanonicalNormalizationChange	కానానికల్ Unicode సాధారణీకరణ
 TypographyErrors.ConfusableScriptChange	{0} · {1} → {2}
 TypographyErrors.ExpandPresentationLigature	ప్రదర్శన లిగేచర్‌ను విడదీయి
 TypographyErrors.JoinOcrLineWrap	OCR విడగొట్టినట్లున్న పంక్తులను కలుపు
@@ -5299,7 +5299,7 @@ WorkspaceModelErrors.InvalidAutocorrectRule	చెల్లుబాటయ్య
 WorkspaceModelErrors.InvalidNonbreakingWord	తర్వాతి పదంతో కలిపి ఉంచే పదాలు ఖాళీగా ఉండకూడదు, వాటిలో ఖాళీ స్థలం ఉండకూడదు.
 WorkspaceModelErrors.InvalidProofingTerm	అక్షరాలు ఉన్న పదాన్ని నమోదు చేయండి; ఖాళీగా ఉండకూడదు.
 WorkspaceModelErrors.InvalidTypographyOptions	టైపోగ్రఫీ దిద్దుబాటు సెట్టింగ్‌లు చెల్లవు.
-WorkspaceModelErrors.InvalidTypographySubstitution	ఖాళీగా లేని సాధారణ నమూనాను, చెల్లుబాటయ్యే భర్తీని ఈ రూపంలో నమోదు చేయండి: పాతది => కొత్తది.
+WorkspaceModelErrors.InvalidTypographySubstitution	ఖాళీగా లేని యథాతథ నమూనాను, చెల్లుబాటయ్యే భర్తీని ఈ రూపంలో నమోదు చేయండి: old => new.
 WorkspaceModelErrors.ProofingReplacementNotOffered	కనుగొన్న అంశం ఈ భర్తీని సూచించడం లేదు.
 WorkspaceModelErrors.SelectTextToAnnotate	ముందుగా వ్యాఖ్య జోడించాల్సిన టెక్స్ట్‌ను ఎంచుకోండి.
 WorkspaceModelErrors.SelectTypographyCorrections	ప్రివ్యూ చూసే ముందు కనీసం ఒక దిద్దుబాటును ఎంచుకోండి.

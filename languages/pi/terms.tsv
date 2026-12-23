@@ -1,0 +1,300 @@
+Original	Mūlaṃ
+Revision	Sodhitaṃ
+Draft	Pubbalekho
+Comparison	Saṃsandanaṃ
+Changes	Vikārā
+Correction	Sodhanaṃ
+Reviewed	Upaparikkhitaṃ
+Synchronization	Sahagamanaṃ
+Code	Saṅketo
+Design	Racanā
+Split	Vibhattaṃ
+Workspace	Kammaṭṭhānaṃ
+Panels	Phalakāni
+Inspector	Guṇadassako
+Recovery versions	Paṭilābhavārā
+Annotations	Anuvaṇṇanā
+Highlight	Vaṇṇalepo
+Bookmarks	Paṇṇasaññā
+Ink	Masi
+OCR	OCR
+Scan	Piṭṭhacchāyā
+Source coordinates	Pabhavaṭṭhānāni
+Rules	Vidhī
+Dry run	Vīmaṃsā
+Accept	Sampaṭiccha
+Reject	Paṭikkhipa
+Soft hyphen	Gūḷhasandhirekhā
+Contents	Mātikā
+Index	Anukkamaṇikā
+Manifest	Paṇṇāvali
+Reading order (spine)	Paṭhanakkamo (spine)
+Page list	Piṭṭhāvali
+Page marker	Piṭṭhasaññāṇaṃ
+Page break	Piṭṭhacchedo
+Metadata	Nidānaṃ
+Resources	Upakaraṇāni
+Anchor	Khīlo
+Footnote	Adhoṭippanī
+Endnote	Antaṭippanī
+Caption	Nāmapanti
+Heading	Sīsaṃ
+Styles	Rītiyo
+Theme	Veso
+Proofing	Bhāsāsodhanaṃ
+Spelling	Akkharayojanā
+Grammar	Byākaraṇaṃ
+Dictionary	Nighaṇḍu
+Suggestion	Upadeso
+Validation	Yuttiparikkhā
+Findings	Upaladdhiyo
+Problems	Palibodhā
+Citations	Uddharaṇāni
+Bibliography	Ganthāvali
+References	Nissayā
+Locator	Ṭhānaniddeso
+Citation style	Uddharaṇarīti
+edition	muddanavāro
+Print profile	Muddanavidhānaṃ
+Preflight	Pubbaparikkhā
+Imposition	Piṭṭhāropanaṃ
+Signature 16	Puṭo 16
+Bleed	Bahimuddanaṃ
+Crop marks	Chedasaññāṇāni
+Gutter	Bandhanantaraṃ
+Creep per sheet	Patte patte calanaṃ
+Running header	Anugāminī uparipanti
+Duplex	Ubhatopassaṃ
+Booklet	Potthikā
+Hyphenation	Padacchedo
+Minimum widow lines	Appatamā vidhavāpantiyo
+Minimum orphan lines	Appatamā anāthapantiyo
+PDF outline / bookmarks	PDF-mātikā / paṇṇasaññā
+Transliteration	Lipiparivattanaṃ
+Accessibility	Sugamatā
+Image without alternative text	Paṭinidhipāṭhena vinā rūpaṃ
+Text with too little contrast	Atimandavaṇṇantaro pāṭho
+Language	Bhāsā
+Open	Vivara
+Save	Rakkha
+Save as	Nāmantarena rakkha
+Close	Pidaha
+Cancel	Nisedhehi
+Apply	Yojehi
+OK	Sādhu
+Yes	Āma
+No	No
+Insert	Pakkhipa
+Delete	Lopehi
+Remove	Apanehi
+Replace	Ādisa
+Edit	Sampādehi
+Add	Āropehi
+Undo	Nivattehi
+Redo	Puna karohi
+Copy	Paṭilikha
+Cut	Chinda
+Paste	Allīyāpehi
+Find	Gavesa
+Search	Pariyesa
+Filter	Parissāvanaṃ
+Select	Uccina
+Choose	Uccina
+Show	Dassehi
+Hide	Paṭicchādehi
+Move up	Uddhaṃ nehi
+Move down	Adho nehi
+Rename	Nāmaṃ parivattehi
+Discard	Chaḍḍehi
+Restore	Puna ṭhapehi
+Reset	Ādito ṭhapehi
+Refresh	Puna dassehi
+Update	Navīkarohi
+Import	Ānehi
+Export	Nīhara
+Preview	Pubbadassanaṃ
+Print	Muddehi
+Publish	Pakāsehi
+Run	Pavattehi
+Stop	Nivārehi
+Continue	Paraṃ gaccha
+Retry	Puna ghaṭehi
+Browse	Olokehi
+New	Navaṃ
+Duplicate	Paṭirūpaṃ karohi
+Merge	Ekīkarohi
+Undock	Visuṃ karohi
+Zoom	Vaḍḍhanaṃ
+Settings	Vavatthā
+Preferences	Ruciyo
+Options	Vikappā
+Default	Pākatikaṃ
+Custom	Yathāruci
+Automatic	Sayaṃpavattaṃ
+None	Natthi
+All	Sabbaṃ
+Current	Vattamānaṃ
+Previous	Purimaṃ
+Next	Anantaraṃ
+First	Paṭhamaṃ
+Last	Pacchimaṃ
+File	Paṇṇaṃ
+Folder	Peḷā
+Path	Maggo
+Document	Lekho
+Book	Potthako
+Project	Kammanto
+Edition	Muddanavāro
+Chapter	Paricchedo
+Section	Vaggo
+Page	Piṭṭhaṃ
+Paragraph	Khaṇḍikā
+Sentence	Vākyaṃ
+Word	Padaṃ
+Character	Akkharaṃ
+Line	Panti
+Column	Thambho
+Row	Rāji
+Cell	Koṭṭhako
+Table	Koṭṭhakāvali
+List	Āvali
+Image	Rūpaṃ
+Cover	Chadanaṃ
+Link	Sambandho
+Target	Lakkhaṃ
+Label	Vohāro
+Note	Ṭippanī
+Marker	Saññāṇaṃ
+Selection	Uccinitaṃ
+Caret	Lekhasūci
+Range	Padeso
+Block	Piṇḍo
+Element	Aṅgaṃ
+Attribute	Visesanaṃ
+Property	Guṇo
+Value	Aggho
+Class	Gaṇo
+Tag	Lañchanaṃ
+Selector	Uccinako
+Style sheet	Rītipattaṃ
+Source	Pabhavo
+Text	Pāṭho
+Font	Muddakkharaṃ
+Size	Parimāṇaṃ
+Spacing	Antaraṃ
+Margin	Pariyanto
+Indent	Antopaveso
+Alignment	Samīkaraṇaṃ
+Colour	Vaṇṇo
+Border	Sīmā
+Layout	Sanniveso
+Panel	Phalakaṃ
+Tab	Kaṇṇikā
+Window	Vātapānaṃ
+Dialog	Sallāpo
+Ribbon	Paṭṭikā
+Toolbar	Parikkhārapaṭṭikā
+Status bar	Avatthāpaṭṭikā
+Button	Gaṇṭhikā
+Field	Khettaṃ
+Shortcut	Ujumaggo
+Command	Āṇā
+View	Dassanaṃ
+Theme	Veso
+Light	Āloko
+Dark	Andhakāro
+High contrast	Adhikavaṇṇantaraṃ
+Error	Doso
+Warning	Ovādo
+Message	Sāsanaṃ
+Valid	Yuttaṃ
+Invalid	Ayuttaṃ
+Unsaved	Arakkhitaṃ
+Saved	Rakkhitaṃ
+Applied	Yojitaṃ
+Pending	Aniṭṭhitaṃ
+Missing	Avijjamānaṃ
+Empty	Suññaṃ
+Unknown	Aviññātaṃ
+Available	Labbhaṃ
+Unavailable	Alabbhaṃ
+Read only	Paṭhanamattaṃ
+Printer	Muddanayantaṃ
+Paper	Lekhapattaṃ
+Sheet	Pattaṃ
+Header	Uparipanti
+Footer	Heṭṭhāpanti
+Outline	Saṅkhepo
+Profile	Vidhānaṃ
+Reader	Pāṭhako
+Editor	Sampādako
+Author	Ganthakāro
+Title	Abhidhānaṃ
+Publisher	Pakāsako
+Year	Vassaṃ
+Language	Bhāsā
+Library	Potthakālayo
+Collection	Saṅgaho
+Record	Nibandhanaṃ
+Item	Vatthu
+Identifier	Lakkhaṇaṃ
+API key	API-kuñcikā
+Account	Nāmalekho
+Password	Guyhapadaṃ
+Rule	Vidhi
+Pattern	Ākāro
+Regular expression	Niyatākāro
+Match	Anurūpaṃ
+Replacement	Ādeso
+History	Itihāso
+Version	Vāro
+Backup	Rakkhāpaṭilipi
+Report	Ārocanaṃ
+Result	Phalaṃ
+Quotation marks	Uddharaṇasaññā
+Dash	Rekhā
+Superscript	Uparilikhitaṃ
+Subscript	Heṭṭhālikhitaṃ
+Bold	Thūlaṃ
+Italic	Poṇaṃ
+Underline	Heṭṭhārekhā
+! Commands	Imperative, second person singular, object in the accusative before it: “Potthakaṃ vivara”. The same form addresses the reader in sentences. Where a command is also a plain name (Preview, Dry run, Comparison) the noun stands. No tumhe, no optative for commands
+! Buttons named in a sentence	In “…” as they are written on the button: “Yojehi”, “Nivattehi”, “Rakkha”, “Nīhara”
+! Quotation marks	“…”; no space before : ; ? !; ellipsis …; capital only at the beginning of a text
+! Numbers	The noun in the nominative plural before the number with a colon: “Vikārā: {0}”, “Dosā: {0} · ovādā: {1}”. In a sentence the number in brackets after the noun or after a colon
+! Foreign words	EPUB, HTML, CSS, XML, PDF, ID, OCR never take an ending. A hyphen joins them to a Pali noun, which is inflected: “EPUB-potthake”, “CSS-vidhī”, “PDF-paṇṇaṃ”, “ID-nāmaṃ”. File names and {0} stand in apposition: “{0} iti paṇṇaṃ”
+! Gender	Vowel endings agree: potthako, lekho, vikāro, pabhavo, pāṭho, vidhi, doso m.; mūlaṃ, sodhitaṃ, paṇṇaṃ, piṭṭhaṃ, aṅgaṃ, rūpaṃ n.; khaṇḍikā, rīti, panti, mātikā, racanā, ṭippanī f. Participles alone (state of something unnamed) are neuter: Rakkhitaṃ
+! Cannot, could not	Infinitive with na sakkā: “Paṇṇaṃ vivarituṃ na sakkā”. Must: gerundive (kātabbaṃ)
+! Source	Pabhavo for the code of a document, for a book as a side and for a cited work. Mūlaṃ is only the Original
+! Reference	Niddeso where something in the book points to a file or ID; Nissayo only for records of cited works
+! Undo as one step	ekena kammena … “Nivattehi” paṭinivatteti
+! content document	pāṭhalekho
+! inline / nested / embedded	pantigata / antogata / antoṭhapita
+! space / nonbreaking space / whitespace	antaraṃ / abhejjantaraṃ / suññantaraṃ
+! wrap / unwrap (element)	veṭheti / nibbeṭheti
+! hyphen	sandhirekhā
+! level / stage	bhūmi / pabbaṃ
+! plan / automation	kammakkamo / sayaṃpavatti
+! pane / group / gallery	khaṇḍo / samūho / sālā
+! name, term for a sign or mark	nāmaṃ, saññāṇaṃ (saññā in compounds)
+! package / navigation document	bhaṇḍikā / maggadesakalekho
+! declared, declaration / definition	paññatta, paññatti / nibbacanaṃ
+! inherited / overridden	dāyāgata / abhibhūta
+! named style / direct formatting / formatting	sanāmā rīti / ujukaṃ saṇṭhapanaṃ / saṇṭhapanaṃ
+! typography	akkharasanniveso
+! book theme, book design (look of the book)	potthakaveso
+! palette	vaṇṇāvali
+! clipboard	paṭilipiphalakaṃ
+! byte / pixel	aṭṭhakaṃ / rūpakaṇo
+! committed / applied	patiṭṭhāpita / yojita
+! stale / snapshot	purāṇa / khaṇalekho
+! severity / category / status / details	garutā / jāti / avatthā / visesā
+! audit, check	parikkhā
+! supported, allowed / unsupported	anuññāta / ananuññāta
+! click / press / drag / scroll	phusa / pīḷehi / kaḍḍha / vaṭṭanaṃ
+! script (writing) / script (program)	lipi / yantalekho
+! browser / system / disk / archive	jāladassakaṃ / yantavidhānaṃ / cakkaṃ / koso
+! width / height	vitthāro / ubbedho
+! float, own window / dock again / pin	visuṃ karohi / paccānehi / thirīkarohi
+! tool	parikkhāro
+! Languages in running text	Serbikā, Aṅgalikā, Jammanikā, Pharansikā, Yonakā (Greek), Romakā; scripts Kirillikā, Lātinikā
