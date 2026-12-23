@@ -57,7 +57,7 @@ internal static class WordForms
     };
 
     private static IEnumerable<string> Serbian( string word ) =>
-        word.StartsWith( Superlative, StringComparison.Ordinal ) ? SerbianForms( word ).Concat( SerbianForms( word[ Superlative.Length.. ] ) ) : SerbianForms( word );
+        word.StartsWith( Superlative, StringComparison.Ordinal ) ? SerbianForms( word ).Concat( SerbianForms( word[ Superlative.Length .. ] ) ) : SerbianForms( word );
 
     private static ImmutableArray<( string Written, string Listed )> Endings( params ( string Written, string Listed )[] groups ) =>
     [
@@ -68,21 +68,21 @@ internal static class WordForms
 
     private static IEnumerable<string> Propose( string word, ImmutableArray<( string Written, string Listed )> endings, Func<string, string, IEnumerable<string>> spell ) => endings
         .Where( ending => word.Length > ending.Written.Length && word.EndsWith( ending.Written, StringComparison.Ordinal ) )
-        .SelectMany( ending => spell( word[ ..^ending.Written.Length ], ending.Listed ) )
+        .SelectMany( ending => spell( word[ .. ^ ending.Written.Length ], ending.Listed ) )
         .Where( form => form.Length > 1 && form != word )
         .Distinct( StringComparer.Ordinal );
 
     /// <summary>English doubles a consonant before an ending: stopped – stop.</summary>
     private static IEnumerable<string> EnglishStem( string stem, string ending ) =>
-        ending.Length == 0 && stem.Length > 2 && stem[ ^1 ] == stem[ ^2 ] ? [ stem, stem[ ..^1 ] ] : [ stem + ending ];
+        ending.Length == 0 && stem.Length > 2 && stem[ ^ 1 ] == stem[ ^ 2 ] ? [ stem, stem[ .. ^ 1 ] ] : [ stem + ending ];
 
     private static IEnumerable<string> SerbianForms( string word )
     {
         var forms = Propose( word, SerbianEndings, SerbianStem );
         // The plural of the second case opens a cluster: devojaka – devojka, stakala – staklo.
-        if ( !word.EndsWith( 'a' ) || LastLetter( word[ ..^1 ] ) is var last && ( last < 2 || word[ last - 1 ] != 'a' ) )
+        if ( !word.EndsWith( 'a' ) || LastLetter( word[ .. ^ 1 ] ) is var last && ( last < 2 || word[ last - 1 ] != 'a' ) )
             return forms;
-        var closed = word[ ..( last - 1 ) ] + word[ last..^1 ];
+        var closed = word[ .. ( last - 1 ) ] + word[ last .. ^ 1 ];
         return forms.Concat( [ closed + 'a', closed + 'o' ] );
     }
 
@@ -95,8 +95,8 @@ internal static class WordForms
         if ( stem.Length < 2 )
             return [];
         var stems = Softened
-            .Where( pair => stem[ ^1 ] == pair[ 0 ] )
-            .Select( pair => stem[ ..^1 ] + pair[ 1 ] )
+            .Where( pair => stem[ ^ 1 ] == pair[ 0 ] )
+            .Select( pair => stem[ .. ^ 1 ] + pair[ 1 ] )
             .Prepend( stem );
         return ending.Length > 0 ? stems.Select( hard => hard + ending ) : stems.SelectMany( Closed );
     }
@@ -108,12 +108,13 @@ internal static class WordForms
     private static IEnumerable<string> Closed( string stem )
     {
         var last = LastLetter( stem );
-        foreach ( var form in new[] { stem, stem[ ..last ] + 'a' + stem[ last.. ] } )
+        string[] forms = [ stem, stem[ .. last ] + 'a' + stem[ last .. ] ];
+        foreach ( var form in forms )
         {
             yield return form;
             if ( form is [ .., var before, 'l' ] )
             {
-                yield return form[ ..^1 ] + ( before == 'o' ? "" : "o" );
+                yield return form[ .. ^ 1 ] + ( before == 'o' ? "" : "o" );
             }
         }
     }

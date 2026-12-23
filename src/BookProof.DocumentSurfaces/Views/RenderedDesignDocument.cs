@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using IPointer = Avalonia.Input.IPointer;
 
 namespace Vipl.BookProof.DocumentSurfaces;
 

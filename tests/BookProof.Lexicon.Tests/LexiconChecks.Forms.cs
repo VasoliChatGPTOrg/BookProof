@@ -11,25 +11,66 @@ public sealed partial class LexiconChecks
     private static readonly ( string Headword, string Forms )[] SerbianWords =
     [
         // Nouns, with a second plural stem, a vowel that comes and goes, softened consonants and an "l" that is "o" at the end of a word.
-        ( "grad", "grada gradu gradom grade gradovi gradova gradove gradovima" ), ( "muž", "muža mužem muževi muževima" ), ( "pas", "psa psu psi pasa" ),
-        ( "momak", "momka momče momci momke momaka momcima" ), ( "orao", "orla orlu orlovi" ), ( "sto", "stola stolu stolovi" ), ( "posao", "posla poslom poslovi" ),
-        ( "stvar", "stvari stvarima" ), ( "misao", "misli mislima" ), ( "reka", "reke reci reku reko rekom rekama" ), ( "knjiga", "knjizi knjigu knjigama" ),
-        ( "svrha", "svrsi svrhe" ), ( "devojka", "devojci devojaka devojkama" ), ( "zemlja", "zemlji zemalja zemljama" ), ( "selo", "sela selu selom selima" ),
-        ( "staklo", "stakla stakala staklima" ), ( "polje", "polja poljem poljima" ), ( "ime", "imena imenom imenima" ), ( "dete", "deteta detetom" ),
+        ( "grad", "grada gradu gradom grade gradovi gradova gradove gradovima" ),
+        ( "muž", "muža mužem muževi muževima" ),
+        ( "pas", "psa psu psi pasa" ),
+        ( "momak", "momka momče momci momke momaka momcima" ),
+        ( "orao", "orla orlu orlovi" ),
+        ( "sto", "stola stolu stolovi" ),
+        ( "posao", "posla poslom poslovi" ),
+        ( "stvar", "stvari stvarima" ),
+        ( "misao", "misli mislima" ),
+        ( "reka", "reke reci reku reko rekom rekama" ),
+        ( "knjiga", "knjizi knjigu knjigama" ),
+        ( "svrha", "svrsi svrhe" ),
+        ( "devojka", "devojci devojaka devojkama" ),
+        ( "zemlja", "zemlji zemalja zemljama" ),
+        ( "selo", "sela selu selom selima" ),
+        ( "staklo", "stakla stakala staklima" ),
+        ( "polje", "polja poljem poljima" ),
+        ( "ime", "imena imenom imenima" ),
+        ( "dete", "deteta detetom" ),
         // Adjectives with their degrees.
-        ( "dobar", "dobra dobrog dobrom dobri dobrih" ), ( "beo", "bela belog belih" ), ( "topao", "topla toplog toplim" ), ( "srpski", "srpska srpskog srpskom srpske" ),
-        ( "nov", "nova novog noviji novijem najnoviji" ), ( "lep", "lepa lepoj lepši najlepši" ), ( "mlad", "mladi mlađi najmlađi" ), ( "brz", "brže brži" ), ( "tih", "tiha tiši" ),
+        ( "dobar", "dobra dobrog dobrom dobri dobrih" ),
+        ( "beo", "bela belog belih" ),
+        ( "topao", "topla toplog toplim" ),
+        ( "srpski", "srpska srpskog srpskom srpske" ),
+        ( "nov", "nova novog noviji novijem najnoviji" ),
+        ( "lep", "lepa lepoj lepši najlepši" ),
+        ( "mlad", "mladi mlađi najmlađi" ),
+        ( "brz", "brže brži" ),
+        ( "tih", "tiha tiši" ),
         // Verbs.
-        ( "čitati", "čitam čita čitaju čitao čitala čitaj čitan čitajući" ), ( "raditi", "radim radiš rade radio radila radeći" ), ( "videti", "vidim vidi video videla videvši" ),
-        ( "nositi", "nosim nošena" ), ( "kupovati", "kupujem kupuje kupovao kupujući" ), ( "pokazivati", "pokazujem pokazuju" ), ( "pisati", "pišem piše pisao pišući" ),
-        ( "plakati", "plačem plače" ), ( "kazati", "kažem kažu" ), ( "tresti", "tresem tresla tresući" ), ( "piti", "pijem pije pio pila" ), ( "krenuti", "krenem krenuo krenula" )
+        ( "čitati", "čitam čita čitaju čitao čitala čitaj čitan čitajući" ),
+        ( "raditi", "radim radiš rade radio radila radeći" ),
+        ( "videti", "vidim vidi video videla videvši" ),
+        ( "nositi", "nosim nošena" ),
+        ( "kupovati", "kupujem kupuje kupovao kupujući" ),
+        ( "pokazivati", "pokazujem pokazuju" ),
+        ( "pisati", "pišem piše pisao pišući" ),
+        ( "plakati", "plačem plače" ),
+        ( "kazati", "kažem kažu" ),
+        ( "tresti", "tresem tresla tresući" ),
+        ( "piti", "pijem pije pio pila" ),
+        ( "krenuti", "krenem krenuo krenula" )
     ];
 
     private static readonly ( string Headword, string Forms )[] EnglishWords =
     [
-        ( "river", "rivers river's river’s" ), ( "house", "houses housed housing" ), ( "box", "boxes" ), ( "story", "stories" ), ( "wolf", "wolves" ), ( "knife", "knives" ),
-        ( "stop", "stops stopped stopping" ), ( "like", "likes liked liking" ), ( "try", "tries tried trying" ), ( "lie", "lies lied lying" ), ( "happy", "happier happiest" ),
-        ( "big", "bigger biggest" ), ( "large", "larger largest" ), ( "read", "reads reading" )
+        ( "river", "rivers river's river’s" ),
+        ( "house", "houses housed housing" ),
+        ( "box", "boxes" ),
+        ( "story", "stories" ),
+        ( "wolf", "wolves" ),
+        ( "knife", "knives" ),
+        ( "stop", "stops stopped stopping" ),
+        ( "like", "likes liked liking" ),
+        ( "try", "tries tried trying" ),
+        ( "lie", "lies lied lying" ),
+        ( "happy", "happier happiest" ),
+        ( "big", "bigger biggest" ),
+        ( "large", "larger largest" ),
+        ( "read", "reads reading" )
     ];
 
     [ Fact( DisplayName = "A dictionary that lists no forms answers the regular forms of its Serbian headwords, whatever script either of them is in" ) ]
@@ -58,10 +99,8 @@ public sealed partial class LexiconChecks
         Assert.Equal( [ ( "kosa", LexicalMatchKind.Transliterated ) ], Answers( serbian, "коса", "sr" ) );
         // Two headwords can have the same form.
         Assert.Equal( [ ( "kos", LexicalMatchKind.Inflected ), ( "kosa", LexicalMatchKind.Inflected ) ], Answers( serbian, "kosom", "sr" ).Order() );
-        foreach ( var missing in new[] { "su", "la", "a", "gora", "najbolji", new string( 'a', 70_000 ) } )
-        {
-            Assert.Empty( Answers( serbian, missing, "sr" ) );
-        }
+        string[] missing = [ "su", "la", "a", "gora", "najbolji", new( 'a', 70_000 ) ];
+        Assert.All( missing, word => Assert.Empty( Answers( serbian, word, "sr" ) ) );
         var german = await LoadHeadwords( folder, "german", "de", [ "Haus", "reka" ] );
         Assert.Empty( Answers( german, "Hauses", "de" ) );
         Assert.Empty( Answers( german, "rekama", "de" ) );

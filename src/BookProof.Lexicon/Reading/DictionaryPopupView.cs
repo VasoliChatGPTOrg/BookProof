@@ -105,11 +105,10 @@ public sealed class DictionaryPopupView : DialogView
         SizeChanged += ( _, _ ) => ShowAnswer();
         Opened += ( _, _ ) =>
         {
-            if ( request.TakesFocus )
-            {
-                _word.Focus();
-                _word.SelectAll();
-            }
+            if ( !request.TakesFocus )
+                return;
+            _word.Focus();
+            _word.SelectAll();
         };
     }
 

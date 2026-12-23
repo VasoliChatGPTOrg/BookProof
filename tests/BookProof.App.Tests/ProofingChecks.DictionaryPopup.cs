@@ -3,7 +3,6 @@ using Avalonia.LogicalTree;
 using AvaloniaEdit.Rendering;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
-using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -70,7 +69,8 @@ public sealed partial class ProofingChecks
         RenderFrame( studio );
         var word = DesignTextPoint( studio, DesignParagraphWithId( studio, "a" ).Display, "bank" );
         var popup = studio.BesideText.View!;
-        Assert.True( popup.TranslatePoint( default, studio ) is { } corner && corner.Y > word.Y && corner.Y < word.Y + 60 && Math.Abs( corner.X - word.X ) < 30, "The dictionary does not stand under the word" );
+        Assert.True( popup.TranslatePoint( default, studio ) is { } corner && corner.Y > word.Y && corner.Y < word.Y + 60 && Math.Abs( corner.X - word.X ) < 30,
+            "The dictionary does not stand under the word" );
         Assert.False( popup.IsKeyboardFocusWithin, "A click took the focus from the text" );
         // The Serbian word has its own language and script.
         Assert.Equal( "реч", ClickWord( studio, "реч", "b" ) );
@@ -236,7 +236,7 @@ public sealed partial class ProofingChecks
         double Place()
         {
             var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
-            return Math.Round( -DesignParagraphWithId( studio, "a" ).TranslatePoint( default, scroll )!.Value.Y );
+            return Math.Round( - DesignParagraphWithId( studio, "a" ).TranslatePoint( default, scroll )!.Value.Y );
         }
     }
 

@@ -324,16 +324,17 @@ public static partial class LexicalLookup
         if ( !written.IsEmpty )
             return written;
         var spoken = Primary( dictionary.Info.Language ?? language );
-        var other = InOtherScript( word );
+        string[] other = [ .. InOtherScript( word ) ];
         var transliterated = other.SelectMany( spelling => dictionary.Find( spelling, cancellationToken ) ).ToImmutableArray();
         if ( !transliterated.IsEmpty )
             return As( LexicalMatchKind.Transliterated, transliterated );
-        return As( LexicalMatchKind.Inflected, other
+        var headwords = other
             .Prepend( word )
             .SelectMany( spelling => WordForms.Proposals( spelling, spoken ) )
             .SelectMany( form => InOtherScript( form ).Prepend( form ) )
             .SelectMany( form => dictionary.Find( form, cancellationToken ) )
-            .Where( match => match.Kind is LexicalMatchKind.Exact or LexicalMatchKind.CaseFolded ) );
+            .Where( match => match.Kind is LexicalMatchKind.Exact or LexicalMatchKind.CaseFolded );
+        return As( LexicalMatchKind.Inflected, headwords );
 
         IEnumerable<string> InOtherScript( string text ) => spoken == Serbian && otherSerbianScript( text ) is { } spelled ? [ spelled ] : [];
 

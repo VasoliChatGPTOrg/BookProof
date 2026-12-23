@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
@@ -76,7 +76,7 @@ public sealed class AnchoredViewTests
                 {
                     Content = "Line " + number,
                     Height = LineHeight,
-                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                    HorizontalAlignment = HorizontalAlignment.Stretch
                 };
                 line.Click += ( _, _ ) => Presses ++;
                 Lines.Add( line );
@@ -173,7 +173,8 @@ public sealed class AnchoredViewTests
         note = reader.Show( new( "keyboard" ), 4 );
         Assert.True( reader.Place( note ).Top > reader.Place( reader.Lines[ 4 ] ).Top, "Not under its place: " + reader.Place( note ) );
         reader.Resize( 260 );
-        Assert.True( reader.Place( note ).Bottom <= reader.Place( reader.Lines[ 4 ] ).Top + 10 && reader.Place( note ).Top >= 0, "Not beside the keyboard: " + reader.Place( note ) );
+        Assert.True( reader.Place( note ).Bottom <= reader.Place( reader.Lines[ 4 ] ).Top + 10 && reader.Place( note ).Top >= 0,
+            "Not beside the keyboard: " + reader.Place( note ) );
     }
 
     // The approved V17 picture keeps the popup 8 pixels from every edge of the window.
@@ -184,7 +185,8 @@ public sealed class AnchoredViewTests
     {
         using Reader reader = new();
         var ( word, frame ) = reader.Show( new( "edge" ), 3, at );
-        Assert.True( right is null ? Math.Abs( frame.Left - Gap ) < 1 : Math.Abs( frame.Right - right.Value ) < 1, $"{frame} at {word}" );
+        Assert.True( right is null ? Math.Abs( frame.Left - Gap ) < 1 : Math.Abs( frame.Right - right.Value ) < 1,
+            $"{frame} at {word}" );
         Assert.Equal( word.Bottom + Gap, frame.Top, 1.0 );
     }
 

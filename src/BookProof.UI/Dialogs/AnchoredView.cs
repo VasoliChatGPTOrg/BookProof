@@ -1,9 +1,7 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
-using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.UI.Dialogs;
 
@@ -77,7 +75,7 @@ public sealed class AnchoredView
 
     public void Close() => _popup.IsOpen = false;
 
-    private InputElement? FocusedElement => TopLevel.GetTopLevel( _owner )?.FocusManager?.GetFocusedElement() as InputElement;
+    private InputElement? FocusedElement => TopLevel.GetTopLevel( _owner )?.FocusManager.GetFocusedElement() as InputElement;
 
     private void Close( object? result ) => Close();
 
@@ -102,7 +100,8 @@ public sealed class AnchoredView
         {
             var after = free.Right >= free.Left;
             // The layer reaches under the keyboard, so the view takes its place from the top of the room that is left.
-            Stand( after ? PlacementMode.RightEdgeAlignedTop : PlacementMode.LeftEdgeAlignedTop, new( after ? gap : -gap, room.Top - place.Top ),
+            Stand( after ? PlacementMode.RightEdgeAlignedTop : PlacementMode.LeftEdgeAlignedTop,
+                new( after ? gap : - gap, room.Top - place.Top ),
                 new( Math.Max( free.Left, free.Right ), room.Height ) );
             return;
         }
@@ -111,7 +110,8 @@ public sealed class AnchoredView
         // The gap stays at the edges of the window too; the layer itself moves a view only as far as the edge.
         var width = double.IsNaN( view.Width ) ? 0 : Math.Min( view.Width + frame.Left + frame.Right, room.Width );
         var left = Math.Max( room.Left, Math.Min( place.Left, room.Right - width ) );
-        Stand( under ? PlacementMode.BottomEdgeAlignedLeft : PlacementMode.TopEdgeAlignedLeft, new( left - place.Left, under ? gap : -gap ),
+        Stand( under ? PlacementMode.BottomEdgeAlignedLeft : PlacementMode.TopEdgeAlignedLeft,
+            new( left - place.Left, under ? gap : - gap ),
             new( room.Width, under ? free.Bottom : free.Top ) );
         return;
 

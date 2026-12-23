@@ -50,7 +50,8 @@ public sealed class DictionaryModule : IBookProofModule, IStudioCommandModule, I
     }
 
     /// <summary>The Dictionary group of the Reading page as the approved V17 picture arranges it.</summary>
-    private static RibbonGroupContent RibbonGroup( DictionaryLanguageChoice languages ) => new( DictionaryUiText.DictionaryPopupTitle, 3,
+    private static RibbonGroupContent RibbonGroup( DictionaryLanguageChoice languages ) => new( DictionaryUiText.DictionaryPopupTitle,
+        3,
         new RibbonColumn(
             new RibbonRow( new RibbonButton( DictionaryPopupCommand.CommandId, DictionaryUiText.DictionaryPopupLabel, "book", RibbonCommandSize.Small ),
                 new RibbonCheckBox( DictionaryClickChoice.CommandId, DictionaryUiText.DictionaryClickLabel ) ),

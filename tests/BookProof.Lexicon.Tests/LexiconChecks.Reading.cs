@@ -49,7 +49,7 @@ public sealed partial class LexiconChecks
         private readonly List<string> _log = [];
 
         /// <summary>The annotations of the Reading module, which an edition can leave out.</summary>
-        internal string[] Annotations { get; init; } = [ "annotate-highlight", "annotate-note" ];
+        internal string[] Annotations { get; set; } = [ "annotate-highlight", "annotate-note" ];
 
         internal TaskCompletionSource<bool> Browser { get; } = new();
 
@@ -124,9 +124,10 @@ public sealed partial class LexiconChecks
             return Browser.Task;
         }
 
-        public Task<T> ShowAsync<T>( DialogView view ) => throw new InvalidOperationException();
+        /// <summary>The text stays in sight while a reader looks a word up, so nothing opens a dialog.</summary>
+        public Task<T> ShowAsync<T>( DialogView view ) => throw new InvalidOperationException( "A look-up opened the dialog " + view );
 
-        public Task<string?> PickAsync( string title, string[] patterns ) => throw new InvalidOperationException();
+        public Task<string?> PickAsync( string title, string[] patterns ) => throw new InvalidOperationException( "A look-up asked for a file: " + title );
 
         public void Dispose()
         {
@@ -138,7 +139,11 @@ public sealed partial class LexiconChecks
     /// <summary>An English dictionary with homographs and forms, a second one for the same language, and a Serbian one in the Latin script.</summary>
     private static LexicalDictionarySource[] WriteReadersDictionaries( string folder ) =>
     [
-        new( WriteStarDict( folder, "english", [ ( "Bank", Text( "a proper name" ) ), ( "bank", Text( "an institution that keeps money" ) ), ( "bank", Text( "the land beside a river" ) ) ], forms: [ ( "banks", 2 ) ] ), "en-GB" ),
+        new( WriteStarDict( folder,
+            "english",
+            [ ( "Bank", Text( "a proper name" ) ), ( "bank", Text( "an institution that keeps money" ) ), ( "bank", Text( "the land beside a river" ) ) ],
+            forms: [ ( "banks", 2 ) ] ),
+            "en-GB" ),
         new( WriteStarDict( folder, "science", [ ( "bank", Text( "a row of similar devices" ) ) ] ), "en" ),
         new( WriteStarDict( folder, "srpski", [ ( "reč", Text( "jedinica jezika" ) ) ] ), "sr-Latn" )
     ];
@@ -287,7 +292,8 @@ public sealed partial class LexiconChecks
             Answer( "bank", "english", DictionaryUiText.DictionaryLookupMatchExact, "the land beside a river" ),
             Answer( "bank", "science", DictionaryUiText.DictionaryLookupMatchExact, "a row of similar devices" ),
             Answer( "Bank", "english", DictionaryUiText.DictionaryLookupMatchCase, "a proper name" )
-        ], Answers( popup ) );
+        ],
+            Answers( popup ) );
         Assert.StartsWith( Phrase( DictionaryUiText.DictionaryLookupFound, 4, "bank" ) + Environment.NewLine + missing, popup.Text( "Status" ), StringComparison.Ordinal );
         Assert.True( reader.Shows( "Manage" ) );
 
@@ -338,11 +344,13 @@ public sealed partial class LexiconChecks
         using ReadingWindow reader = new( folder, new LexicalDictionarySource( WriteStarDict( folder, "english", [ ( "bank", Text( lines ) ) ] ), "en" ) );
         var popup = await reader.OpenAsync( "bank" );
         var ( page, articles, online ) = ( popup.Find<ScrollViewer>( "Page" ), popup.Find<StackPanel>( "Articles" ), popup.Find<Button>( "Online" ) );
-        Assert.True( articles.Bounds.Height > page.Bounds.Height && InSight( online ) && InSight( popup.Find<Button>( "Close" ) ), $"{articles.Bounds} in {page.Bounds}" );
+        Assert.True( articles.Bounds.Height > page.Bounds.Height && InSight( online ) && InSight( popup.Find<Button>( "Close" ) ),
+            $"{articles.Bounds} in {page.Bounds}" );
 
         reader.View.MaxHeight = 150;
         reader.View.UpdateLayout();
-        Assert.True( InSight( popup.Find<TextBox>( "Word" ) ) && InSight( Headword() ) && !InSight( online ), $"{page.Offset} of {page.Extent} in {page.Viewport}" );
+        Assert.True( InSight( popup.Find<TextBox>( "Word" ) ) && InSight( Headword() ) && !InSight( online ),
+            $"{page.Offset} of {page.Extent} in {page.Viewport}" );
         online.BringIntoView();
         reader.View.UpdateLayout();
         Assert.True( InSight( online ) && !InSight( Headword() ) );
@@ -362,10 +370,8 @@ public sealed partial class LexiconChecks
     public async Task PopupPrivacy() => await InLexiconFolder( async folder =>
     {
         UseModuleStyles();
-        using ReadingWindow reader = new( folder, WriteReadersDictionaries( folder ) )
-        {
-            Annotations = []
-        };
+        using ReadingWindow reader = new( folder, WriteReadersDictionaries( folder ) );
+        reader.Annotations = [];
         var popup = await reader.OpenAsync( "bank" );
         Assert.False( reader.Shows( "Highlight" ) || reader.Shows( "Note" ) );
         Assert.Equal( DictionaryUiText.DictionaryLookupOnlineHelp, ToolTip.GetTip( popup.Find<Button>( "Online" ) ) );

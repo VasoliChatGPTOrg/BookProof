@@ -46,12 +46,17 @@ public static class DictionaryLookup
 
     /// <summary>The word at a selection and the language of its place, or of the selection when it has no word.</summary>
     internal static Task<( LexicalWord? Word, string? Language )> ReadPlaceAsync( string source, int anchor, int active,
-        Func<string, int, int, CancellationToken, string?> languageAt, CancellationToken cancellationToken ) => Task.Run( () =>
+        Func<string, int, int, CancellationToken, string?> languageAt, CancellationToken cancellationToken )
     {
-        var word = LexicalLookup.LocateWord( source, anchor, active, cancellationToken );
-        cancellationToken.ThrowIfCancellationRequested();
-        return ( word, languageAt( source, word?.Start ?? anchor, word?.Start ?? active, cancellationToken ) );
-    }, cancellationToken );
+        return Task.Run( Read, cancellationToken );
+
+        ( LexicalWord? Word, string? Language ) Read()
+        {
+            var word = LexicalLookup.LocateWord( source, anchor, active, cancellationToken );
+            cancellationToken.ThrowIfCancellationRequested();
+            return ( word, languageAt( source, word?.Start ?? anchor, word?.Start ?? active, cancellationToken ) );
+        }
+    }
 
     public static async Task RunAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string word, string? language, CancellationToken cancellationToken )
     {

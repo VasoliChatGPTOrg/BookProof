@@ -1,5 +1,6 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using IPointer = Avalonia.Input.IPointer;
 
 namespace Vipl.BookProof.DocumentSurfaces;
 

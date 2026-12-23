@@ -1,6 +1,5 @@
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
-using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.App.Tests;
 

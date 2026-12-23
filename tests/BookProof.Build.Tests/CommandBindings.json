@@ -140,6 +140,8 @@
   "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs": [
     "RegisterRibbonChoices -> ReviewActions.RegisterFilters(_commandRouter)",
     "RegisterRibbonChoices -> _proofingScopes.Register(_commandRouter)",
+    "RegisterRibbonChoices -> foreach choice in _runtime.ChoiceCommands _commandRouter.Register(choice.Id)",
+    "RegisterRibbonChoices -> foreach choice in _runtime.ChoiceCommands _commandRouter.RegisterPrefix(choice.Id)",
     "RegisterRibbonCommands -> Activation.Register(_commandRouter)",
     "RegisterRibbonCommands -> DesignCommands.Register(_commandRouter)",
     "RegisterRibbonCommands -> RegisterAutomationCommands()",
