@@ -39,6 +39,17 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Limits.** Some content is lost without a finding (`iframe`, `canvas`, parts of MathML, `epub:switch`), and the anchor of
   a cell in a table without a `tbody` names one. The page lists them; the correction belongs to the owner of the print code.
 - **Not verified.** Windows, macOS and a real printer.
+## 2026-12-23 — Structure, Review and Publishing open for their purpose (#420)
+
+- **Assignment.** Runner Opus-3. The audit found the commands and panels of the three workspaces on main (#463, #464, #470, #600, #602).
+- **New.** Review opens with Contents, the annotations and, in front, the proofing findings. Publishing opens with the
+  Publication pane. The annotations pane has *Add note*, so a comment starts where the comments are listed.
+- **Corrected.** On an upright phone the caption of the active ribbon tab pushed *Collapse ribbon* over the edge
+  ("Publishing", 390 DIP). `RibbonTabHeader` now limits the caption wherever the document title is hidden.
+- **Check.** `PurposeWorkspacesShareOneSession` takes one session through the three workspaces with a valid and an invalid
+  draft, up to the exported book and back by Undo. `PurposeWorkspaces` shows Review and Publishing on a phone and a tablet.
+- **Limits.** Where a window has no room beside the text, the Publication pane waits behind its command (#467). The
+  mock-up's own Structure tab stays covered by the EPUB ribbon and the Structure pane. Real devices were not used.
 
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 
