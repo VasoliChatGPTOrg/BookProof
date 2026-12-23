@@ -45,15 +45,7 @@ public sealed partial class WorkspaceState
     /// <summary>Follows a renamed resource in the open documents, the active and reading resources, its view state and bookmarks.</summary>
     public void RenameResource( BookSide side, string from, string to )
     {
-        if ( OpenDocuments.GetValueOrDefault( side ) is { } open && open.IndexOf( from ) is var index and >= 0 )
-        {
-            open[ index ] = to;
-        }
-        if ( PinnedDocuments.GetValueOrDefault( side ) is { } pins && pins.IndexOf( from ) is var pin and >= 0 )
-        {
-            pins[ pin ] = to;
-        }
-
+        ShowInstead( side, from, to );
         if ( SplitOf( side, from ) is { } split )
         {
             DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
@@ -70,6 +62,55 @@ public sealed partial class WorkspaceState
             };
         }
 
+        if ( Documents.Remove( ViewKey( side, from ), out var view ) )
+        {
+            Documents[ ViewKey( side, to ) ] = view;
+        }
+
+        FollowMarks( side, MovedContent.Rename( from, to ) );
+    }
+
+    /// <summary>
+    /// Follows content that an edit took to another resource (#463). The reader's marks go along with it. When nothing is left where it was,
+    /// the document that has the content now is shown instead of the one that is gone, in its own view.
+    /// </summary>
+    public void Follow( BookSide side, MovedContent content, bool gone )
+    {
+        var ( from, to ) = ( content.Move.From.Path, content.Move.To.Path );
+        if ( content.Move.Renames )
+        {
+            RenameResource( side, from, to );
+            return;
+        }
+
+        FollowMarks( side, content );
+        if ( !gone )
+            return;
+        ShowInstead( side, from, to );
+        Unsplit( side, from );
+        if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == from )
+        {
+            FloatingDocument = null;
+        }
+    }
+
+    /// <summary>Puts a document in the place of another one among the open, pinned, active and reading resources.</summary>
+    private void ShowInstead( BookSide side, string from, string to )
+    {
+        foreach ( var documents in new[] { OpenDocuments, PinnedDocuments } )
+        {
+            if ( documents.GetValueOrDefault( side ) is not { } paths || paths.IndexOf( from ) is not ( >= 0 and var index ) )
+                continue;
+            if ( paths.Contains( to, StringComparer.Ordinal ) )
+            {
+                paths.RemoveAt( index );
+            }
+            else
+            {
+                paths[ index ] = to;
+            }
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == from )
@@ -82,15 +123,17 @@ public sealed partial class WorkspaceState
         {
             ActivePath = to;
         }
+    }
 
-        if ( Documents.Remove( ViewKey( side, from ), out var view ) )
+    private void FollowMarks( BookSide side, MovedContent content )
+    {
+        for ( var index = 0; index < Bookmarks.Count; index ++ )
         {
-            Documents[ ViewKey( side, to ) ] = view;
+            Bookmarks[ index ] = content.Follow( side, Bookmarks[ index ] );
         }
 
-        BookmarkStorage.Rename( Bookmarks, side, from, to );
-        Annotations = ReadingAnnotations.Rename( Annotations, side, from, to );
-        Ink = ReadingInk.Rename( Ink, side, from, to );
+        Annotations = [ .. Annotations.Select( annotation => content.Follow( side, annotation ) ) ];
+        Ink = [ .. Ink.Select( stroke => content.Follow( side, stroke ) ) ];
     }
 
     private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";
