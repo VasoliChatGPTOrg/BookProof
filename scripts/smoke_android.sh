@@ -149,7 +149,7 @@ if grep -q '^BookProof smoke failed: ' "$output/workflow.txt"; then
     grep '^BookProof smoke failed: ' "$output/workflow.txt" >&2
     exit 1
 fi
-for step in demo edit export reopen scan; do
+for step in demo edit reason export reopen scan; do
     if ! grep -q "^BookProof smoke passed: $step: " "$output/workflow.txt"; then
         printf 'The workflow did not report the step %s. See workflow.log.\n' "$step" >&2
         exit 1

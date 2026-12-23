@@ -84,7 +84,7 @@ case "$*" in
       printf 'I mono-stdout: BookProof smoke failed: edit: no paragraph\n'
       exit 0
     fi
-    for step in edit export reopen scan; do
+    for step in edit reason export reopen scan; do
       [[ $BOOKPROOF_SMOKE_TEST == 'workflow-incomplete' && $step == scan ]] || printf 'I mono-stdout: BookProof smoke passed: %s: done\n' "$step"
     done
     printf 'I mono-stdout: BookProof smoke completed.\n' ;;
@@ -158,7 +158,7 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.match(read('launch.log'), /Status: ok/);
   assert.ok(read('demo.log').includes('BookProof demo loaded.'));
   // #575, acceptance 1: the packaged application edits, exports and reopens the demo and opens a scan.
-  assert.equal(read('workflow.txt').match(/^BookProof smoke passed: (demo|edit|export|reopen|scan): /gm).length, 5);
+  assert.equal(read('workflow.txt').match(/^BookProof smoke passed: (demo|edit|reason|export|reopen|scan): /gm).length, 6);
   assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
   assert.match(read('logcat.txt'), /application logs/);
   assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));

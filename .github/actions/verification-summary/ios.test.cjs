@@ -43,7 +43,7 @@ test('the application must match both PID and exact bundle', () => {
 });
 
 // The report of src/BookProof.SingleView/Startup/PackagedWorkflow.cs.
-const WORKFLOW = ['demo', 'edit', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
+const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
 function fixture(t, failure) {

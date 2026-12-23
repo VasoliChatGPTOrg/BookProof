@@ -13,7 +13,7 @@ internal sealed partial class SingleViewSuite
         view.Close();
 
         Assert.True( run.Result, string.Join( Environment.NewLine, lines ) );
-        string[] steps = [ "demo", "edit", "export", "reopen", "scan" ];
+        string[] steps = [ "demo", "edit", "reason", "export", "reopen", "scan" ];
         Assert.Equal( steps, lines.SkipLast( 1 ).Select( line => line.Split( ": " )[ 1 ] ) );
         Assert.All( lines.SkipLast( 1 ), line => Assert.StartsWith( "BookProof smoke passed: ", line, StringComparison.Ordinal ) );
         Assert.Equal( Workflow.Completed, lines[ ^ 1 ] );

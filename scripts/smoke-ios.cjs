@@ -45,7 +45,7 @@ function running(services, bundle, pid) {
 }
 
 const WORKFLOW_MS = 240000;
-const STEPS = ['demo', 'edit', 'export', 'reopen', 'scan'];
+const STEPS = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'];
 
 /** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedWorkflow.cs. */
 function report(text) {

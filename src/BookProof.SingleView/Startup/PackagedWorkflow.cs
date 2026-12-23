@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia.Input;
 using Avalonia.Media.Imaging;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -23,6 +24,7 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
     private const string Passed = "BookProof smoke passed: ";
     private const string Chapter = "book.xhtml";
     private const string Typed = "Typed in the packaged application. ";
+    private const string UnclosedTag = "unclosed";
     private const string ScanName = "bookproof-smoke.pdf";
 
     private static readonly TimeSpan RenderLimit = TimeSpan.FromSeconds( 60 );
@@ -57,6 +59,7 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
         {
             await OpenDemoAsync();
             var chapter = await EditAsync();
+            await ReadReasonAsync( chapter );
             var path = await ExportAsync( chapter );
             await ReopenAsync( path, chapter );
             await OpenScanAsync();
@@ -79,7 +82,7 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
         Pass( $"{workspace.Session.Project.After!.Documents.Count} documents" );
     }
 
-    /// <summary>Types at the start of the first paragraph through the text input event that a keyboard raises, and returns the chapter to expect.</summary>
+    /// <summary>Types at the start of the first paragraph and returns the chapter to expect.</summary>
     private async Task<string> EditAsync()
     {
         _step = "edit";
@@ -88,22 +91,50 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
         var editor = workspace.Views[ BookSide.Revision ].Editors[ Chapter ];
         var before = editor.Text;
         var paragraph = before.IndexOf( "<p", StringComparison.Ordinal );
-        var start = paragraph < 0 ? -1 : before.IndexOf( '>', paragraph ) + 1;
+        var start = paragraph < 0 ? - 1 : before.IndexOf( '>', paragraph ) + 1;
         Require( start > 0, "The chapter has no paragraph." );
-        editor.CaretOffset = start;
-        editor.TextArea.Focus();
-        editor.TextArea.RaiseEvent( new TextInputEventArgs
-        {
-            RoutedEvent = InputElement.TextInputEvent,
-            Source = editor.TextArea,
-            Text = Typed
-        } );
-        await workspace.WhenIdleAsync();
+        await TypeAsync( editor, start, Typed );
         var expected = before.Insert( start, Typed );
         Require( editor.Text == expected, "The typed text did not reach the editor." );
         Require( workspace.Session.HasDrafts, "The typed text did not reach the book." );
         Pass( $"{Typed.Length} characters typed" );
         return expected;
+    }
+
+    /// <summary>
+    /// Issues #575 and #521: the reason a wrong tag gives is a sentence that names the tag. A trimmed Android build replaced the messages of
+    /// .NET by their keys (UseSystemResourceKeys), which lose the name. Only the packaged application proves this: the desktop build of
+    /// the single view keeps the messages and passes either way.
+    /// </summary>
+    private async Task ReadReasonAsync( string chapter )
+    {
+        _step = "reason";
+        var editor = workspace.Views[ BookSide.Revision ].Editors[ Chapter ];
+        var buffer = workspace.Session.Open( BookSide.Revision, Chapter );
+        var start = chapter.IndexOf( Typed, StringComparison.Ordinal );
+        const string tag = "<" + UnclosedTag + ">";
+        await TypeAsync( editor, start, tag );
+        var reason = buffer.Error ?? "";
+        Require( reason.Contains( UnclosedTag, StringComparison.Ordinal ) && !reason.Contains( "Xml_", StringComparison.Ordinal ),
+            "The reason does not name the unclosed tag: " + reason );
+        editor.Document.Remove( start, editor.Text.Length - chapter.Length );
+        await workspace.WhenIdleAsync();
+        Require( editor.Text == chapter && buffer.Error is null, "The chapter is not valid again without the tag: " + buffer.Error );
+        Pass( reason.ReplaceLineEndings( " " ) );
+    }
+
+    /// <summary>Raises the text input event that a keyboard raises.</summary>
+    private async Task TypeAsync( TextEditor editor, int offset, string text )
+    {
+        editor.CaretOffset = offset;
+        editor.TextArea.Focus();
+        editor.TextArea.RaiseEvent( new TextInputEventArgs
+        {
+            RoutedEvent = InputElement.TextInputEvent,
+            Source = editor.TextArea,
+            Text = text
+        } );
+        await workspace.WhenIdleAsync();
     }
 
     private async Task<string> ExportAsync( string chapter )

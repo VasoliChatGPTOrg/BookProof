@@ -243,7 +243,7 @@ Both must pass. Document pickers, restart persistence and signed device builds r
 
 Both platforms start the application with an explicit smoke argument, which opens the demo and then runs
 `src/BookProof.SingleView/Startup/PackagedWorkflow.cs` inside the installed application. It types into the chapter through the
-editor's text input event, exports an EPUB, reads it back, opens it in the workspace, opens a scan and checks that the
+editor's text input event, checks that the reason for an unclosed tag names the tag, exports an EPUB, reads it back, opens it in the workspace, opens a scan and checks that the
 rendered page has ink. It uses the bundled samples and its own files in the application's temporary folder. No
 ordinary start reaches it. Each step writes `BookProof smoke passed: <step>: …`. The last line is
 `BookProof smoke completed.` or `BookProof smoke failed: <step>: <reason>`. The jobs keep it as `workflow.txt`, the iOS jobs with
