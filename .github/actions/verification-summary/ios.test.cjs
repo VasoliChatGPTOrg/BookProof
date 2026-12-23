@@ -42,9 +42,17 @@ test('the application must match both PID and exact bundle', () => {
   assert.ok(!running(services, 'dev.book', '78'));
 });
 
+// The report of src/BookProof.SingleView/Startup/PackagedWorkflow.cs.
+const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
+  + 'BookProof smoke completed.\n';
+
 function fixture(t, failure) {
   const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
-  t.after(() => rmSync(output, {recursive: true, force: true}));
+  const data = mkdtempSync(join(tmpdir(), 'ios-data-'));
+  mkdirSync(join(data, 'tmp'));
+  // A report of an earlier run must be removed before the launch.
+  writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
+  t.after(() => { for (const path of [output, data]) rmSync(path, {recursive: true, force: true}); });
   const calls = [];
   let now = 0;
   function run(...args) {
@@ -52,8 +60,15 @@ function fixture(t, failure) {
     if (args[0] === failure && args.includes('ready')) {
       throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
     }
+    if (args.at(-1) === 'data') return data + '\n';
     if (args[0] === 'get_app_container') return failure === 'missing-bundle' ? '' : '/device/BookProof.app\n';
-    if (args[0] === 'launch') return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
+    if (args[0] === 'launch') {
+      const log = failure === 'workflow-failed' ? 'BookProof smoke passed: demo: 3 documents\nBookProof smoke failed: edit: no paragraph\n'
+        : failure === 'workflow-incomplete' ? WORKFLOW.replace(/.*scan: .*\n/, '') : failure === 'workflow-silent' ? null : WORKFLOW;
+      if (log) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), log);
+      if (log) writeFileSync(join(data, 'tmp/bookproof-smoke.epub'), failure === 'workflow-book' ? 'text' : 'PK fixture');
+      return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
+    }
     if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
     return 'logs';
@@ -61,15 +76,17 @@ function fixture(t, failure) {
   return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => { now += ms; })};
 }
 
+// #575, acceptance 2: "with the same workflow". The smoke start opens the demo as before and then edits, exports and reopens it.
 test('launch demo, keep evidence and preserve an already running simulator', async t => {
   const {start, output, calls} = fixture(t);
   await start();
   assert.deepEqual(calls[1], ['install', 'ready', target.app]);
   assert.deepEqual(calls[2], ['get_app_container', 'ready', target.bundle, 'app']);
-  assert.deepEqual(calls[3], ['launch', '--terminate-running-process', 'ready', target.bundle, '--demo']);
+  assert.deepEqual(calls[3], ['get_app_container', 'ready', target.bundle, 'data']);
+  assert.deepEqual(calls[4], ['launch', '--terminate-running-process', 'ready', target.bundle, '--smoke']);
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 11);
   assert.ok(!calls.some(call => call[0] === 'shutdown'));
-  for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log']) assert.ok(existsSync(join(output, 'attempt-1', file)));
+  for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log', 'workflow.txt', 'exported.epub']) assert.ok(existsSync(join(output, 'attempt-1', file)));
 });
 
 // #575, run 2390. A failed install lookup must not be mistaken for a successful launch.
@@ -90,6 +107,21 @@ for (const failure of ['install', 'bootstatus', 'get_app_container']) {
     assert.equal(existsSync(join(output, 'attempt-1/simulator.log')), failure !== 'bootstatus');
     assert.ok(existsSync(join(output, 'attempt-2/demo.png')));
     assert.deepEqual(calls.at(-1), ['shutdown', 'old']);
+  });
+}
+
+// #575, acceptance 2. A failed step names its reason, and a silent, partial or earlier report is no success.
+for (const [failure, message] of [
+  ['workflow-failed', /failed: edit: no paragraph/], ['workflow-incomplete', /did not report scan/],
+  ['workflow-silent', /did not finish/], ['workflow-book', /no archive/]
+]) {
+  test('reject the document workflow after ' + failure, async t => {
+    const {start, output, calls} = fixture(t, failure);
+    await assert.rejects(start(), message);
+    assert.match(readFileSync(join(output, 'failure.txt'), 'utf8'), message);
+    assert.ok(existsSync(join(output, 'attempt-1/workflow.txt')));
+    assert.ok(!existsSync(join(output, 'attempt-1/demo.png')));
+    assert.equal(calls.filter(call => call[0] === 'launch').length, 1);
   });
 }
 

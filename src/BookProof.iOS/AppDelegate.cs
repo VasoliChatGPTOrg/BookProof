@@ -17,7 +17,8 @@ internal static class Program
 {
     private static void Main( string[] args )
     {
-        BookProofApp.StartupArguments = args.Contains( "--demo" ) ? [ "--demo" ] : [];
+        // The smoke check edits, exports and reopens the demo, so it always starts with it (#575).
+        BookProofApp.StartupArguments = args.Contains( "--smoke" ) ? [ "--demo", "--smoke" ] : args.Contains( "--demo" ) ? [ "--demo" ] : [];
         UIApplication.Main( args, null, typeof( AppDelegate ) );
     }
 }

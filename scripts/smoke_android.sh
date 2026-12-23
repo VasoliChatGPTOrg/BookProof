@@ -17,6 +17,7 @@ port=5554
 boot_timeout=180
 startup_checks=10
 demo_checks=30
+workflow_checks=180
 export ANDROID_SERIAL="emulator-$port"
 if [[ -n ${ANDROID_HOME:-} ]]; then
     export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
@@ -92,7 +93,7 @@ if [[ $activity != "$package/"* ]]; then
 fi
 
 launch="$output/launch.log"
-if ! timeout 40 adb shell am start -W -n "$activity" --ez "$package.demo" true >"$launch" 2>&1; then
+if ! timeout 40 adb shell am start -W -n "$activity" --ez "$package.smoke" true >"$launch" 2>&1; then
     printf 'The Android activity failed to start. See launch.log.\n' >&2
     exit 1
 fi
@@ -130,6 +131,36 @@ if (( check == demo_checks )); then
     exit 1
 fi
 
+# #575, acceptance 1. The application edits, exports and reopens the demo and opens a scan by itself. It reports each
+# step, and a failure with its reason (PackagedWorkflow.cs). The log is read for this process only, so it is of this run.
+for ((check = 0; check < workflow_checks; check++)); do
+    if timeout 5 adb logcat -d --pid="$app_pid" >"$output/workflow.log" 2>&1 &&
+        grep -Eq 'BookProof smoke (completed\.|failed: )' "$output/workflow.log"; then
+        break
+    fi
+    if [[ $(adb shell pidof -s "$package" | tr -d '\r') != "$app_pid" ]]; then
+        printf 'BookProof exited during the edit, export and scan workflow. See workflow.log and logcat.txt.\n' >&2
+        exit 1
+    fi
+    sleep 1
+done
+grep -Eo 'BookProof smoke .*' "$output/workflow.log" | tr -d '\r' >"$output/workflow.txt" || true
+if grep -q '^BookProof smoke failed: ' "$output/workflow.txt"; then
+    grep '^BookProof smoke failed: ' "$output/workflow.txt" >&2
+    exit 1
+fi
+for step in demo edit reason export reopen scan; do
+    if ! grep -q "^BookProof smoke passed: $step: " "$output/workflow.txt"; then
+        printf 'The workflow did not report the step %s. See workflow.log.\n' "$step" >&2
+        exit 1
+    fi
+done
+if ! grep -Fxq 'BookProof smoke completed.' "$output/workflow.txt"; then
+    printf 'The workflow did not finish. See workflow.log.\n' >&2
+    exit 1
+fi
+cat "$output/workflow.txt"
+
 adb shell dumpsys activity activities >"$output/activities.txt"
 if ! awk -v activity="$activity" '
     /mResumedActivity|topResumedActivity/ && (index($0, " " activity " ") || index($0, " " activity "}")) { found = 1 }
@@ -156,4 +187,4 @@ if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.l
     exit 1
 fi
 mv -- "$screenshot" "$output/workspace.png"
-printf 'PASS Android 12 AOSP startup (PID %s)\n' "$app_pid"
+printf 'PASS Android 12 AOSP startup and document workflow (PID %s)\n' "$app_pid"
