@@ -36,7 +36,7 @@ public sealed class SemanticImpactTests
     [ Fact ]
     public void CatalogEvidenceRequiresTheExactGeneratedFileSet()
     {
-        var project = Path.Combine( Repository.Root, "src", "BookProof.PortableStorage" );
+        var project = Path.GetFullPath( Path.Combine( Repository.Root, "src", "BookProof.PortableStorage" ) );
         var generated = Path.Combine( project, "obj", "generated" );
         var output = Path.Combine( generated, "BookProof.Generators", "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator", "StorageErrors.g.cs" );
         const string catalog = "Localization/StorageErrors.resx";

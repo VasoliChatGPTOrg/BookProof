@@ -20,10 +20,10 @@ public sealed partial class EpubNavigationSuite
         {
             After = book
         } );
-        Assert.True( await session.RenameResourceAsync( "b.xhtml", "chapter-two.xhtml", ct: TestContext.Current.CancellationToken ) == "chapter-two.xhtml" && !session.Project.After!.Resources.ContainsKey( "b.xhtml" ) && Spine().SequenceEqual( new[] { "a.xhtml", "chapter-two.xhtml" } ) && Source( "nav.xhtml" ).Contains( "<a href=\"chapter-two.xhtml\">Second chapter</a>", StringComparison.Ordinal ) && Source( "a.xhtml" ).Contains( "href='chapter-two.xhtml#section'", StringComparison.Ordinal ) && Source( "package.opf" ).Contains( "href='chapter-two.xhtml'", StringComparison.Ordinal ) && TableOfContents.Rows( session.Project.After!, TableOfContents.Read( session.Project.After! ), TableOfContents.Read( session.Project.After! ).Entries ).All( row => row.Problem is null ),
+        Assert.True( await session.RenameResourceAsync( "b.xhtml", "chapter-two.xhtml", ct: TestContext.Current.CancellationToken ) == "chapter-two.xhtml" && !session.Project.After!.Resources.ContainsKey( "b.xhtml" ) && Spine().SequenceEqual( new[] { "a.xhtml", "chapter-two.xhtml" } ) && Source( session, "nav.xhtml" ).Contains( "<a href=\"chapter-two.xhtml\">Second chapter</a>", StringComparison.Ordinal ) && Source( session, "a.xhtml" ).Contains( "href='chapter-two.xhtml#section'", StringComparison.Ordinal ) && Source( session, "package.opf" ).Contains( "href='chapter-two.xhtml'", StringComparison.Ordinal ) && TableOfContents.Rows( session.Project.After!, TableOfContents.Read( session.Project.After! ), TableOfContents.Read( session.Project.After! ).Entries ).All( row => row.Problem is null ),
             "Renaming a document did not move it and every link, the manifest and the table of contents with it" );
         await session.RenameResourceAsync( "pic.png", "picture.png", ct: TestContext.Current.CancellationToken );
-        Assert.True( Source( "style.css" ).Contains( "url(\"picture.png\")", StringComparison.Ordinal ) && Source( "style.css" ).StartsWith( "@import 'base.css';", StringComparison.Ordinal ), "Renaming an image did not rewrite its CSS URL" );
+        Assert.True( Source( session, "style.css" ).Contains( "url(\"picture.png\")", StringComparison.Ordinal ) && Source( session, "style.css" ).StartsWith( "@import 'base.css';", StringComparison.Ordinal ), "Renaming an image did not rewrite its CSS URL" );
         foreach ( var ( operation, message ) in new ( Func<Task>, string )[]
         {
             ( () => session.RenameResourceAsync( "chapter-two.xhtml", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.AFileWithThatNameExists, "a.xhtml" ) ),
@@ -46,10 +46,10 @@ public sealed partial class EpubNavigationSuite
         }
 
         await session.RemoveResourceAsync( "extra.xhtml", ct: TestContext.Current.CancellationToken );
-        Assert.True( !session.Project.After!.Resources.ContainsKey( "extra.xhtml" ) && !Source( "package.opf" ).Contains( "extra.xhtml", StringComparison.Ordinal ), "An unreferenced file was not removed with its manifest item" );
+        Assert.True( !session.Project.After!.Resources.ContainsKey( "extra.xhtml" ) && !Source( session, "package.opf" ).Contains( "extra.xhtml", StringComparison.Ordinal ), "An unreferenced file was not removed with its manifest item" );
         await session.MoveInSpineAsync( "chapter-two.xhtml", - 1, ct: TestContext.Current.CancellationToken );
         Assert.True( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "a.xhtml" } ), "The spine was not reordered" );
-        Assert.True( await session.AddDocumentAsync( "appendix.xhtml", "Appendix & notes", "a.xhtml", ct: TestContext.Current.CancellationToken ) == "appendix.xhtml" && Spine().SequenceEqual( new[] { "chapter-two.xhtml", "a.xhtml", "appendix.xhtml" } ) && Source( "appendix.xhtml" ).Contains( "<h1>Appendix &amp; notes</h1>", StringComparison.Ordinal ) && Source( "appendix.xhtml" ).Contains( "href=\"style.css\"", StringComparison.Ordinal ),
+        Assert.True( await session.AddDocumentAsync( "appendix.xhtml", "Appendix & notes", "a.xhtml", ct: TestContext.Current.CancellationToken ) == "appendix.xhtml" && Spine().SequenceEqual( new[] { "chapter-two.xhtml", "a.xhtml", "appendix.xhtml" } ) && Source( session, "appendix.xhtml" ).Contains( "<h1>Appendix &amp; notes</h1>", StringComparison.Ordinal ) && Source( session, "appendix.xhtml" ).Contains( "href=\"style.css\"", StringComparison.Ordinal ),
             "A new document was not added after the selected one with its title and stylesheet" );
         for ( var step = 0; step < 5; step ++ )
         {
@@ -60,7 +60,6 @@ public sealed partial class EpubNavigationSuite
         Assert.True( restored.Count == original.Count && original.All( pair => restored.TryGetValue( pair.Key, out var bytes ) && bytes.AsSpan().SequenceEqual( pair.Value ) ),
             "Undo did not restore every file byte for byte" );
         return;
-        string Source( string path ) => session.Project.After!.GetResourceSource( path );
         string[] Spine() => [ .. session.Project.After!.Documents.Select( document => document.Path ) ];
         async Task<string?> FileOperationRefusal( Func<Task> operation )
         {
