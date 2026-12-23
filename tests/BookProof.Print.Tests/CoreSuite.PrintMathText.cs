@@ -1,3 +1,4 @@
+using Vipl.BookProof.Print;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -24,11 +25,17 @@ public sealed partial class CoreSuite
     [ InlineData( "<msqrt>" + TallMath + "</msqrt>", "√123456" ) ]
     public async Task StretchedSigns( string formula, string expected )
     {
-        const string stylesheet = $"@font-face {{ font-family: 'Probni math'; src: url({PrintTestFontFile}) }} math {{ font-family: 'Probni math' }}";
-        var book = await PrintFontBook( stylesheet, MathStart + formula + MathEnd, PrintTestFont( "StixTwoMath-Regular.ttf" ) );
-        var output = await PrintOnA6( book, PrintProfileStating( ( "header", "none" ), ( "footer", "none" ) ) );
+        var output = await PrintMeasuredMath( MathStart + formula + MathEnd );
         Assert.Contains( output.Layout.Fonts, font => font.Face.Contains( "STIX Two Math", StringComparison.Ordinal ) );
         Assert.Equal( ( "Formula:" + expected ).Order(), PdfText( output ).Where( sign => sign != '\u200B' && !char.IsWhiteSpace( sign ) ).Order() );
         Assert.Empty( output.Layout.Findings );
+    }
+
+    /// <summary>The A6 print of a formula and the text around it in the math font the book brings, so that its width is the same on every machine.</summary>
+    private static async Task<PrintOutput> PrintMeasuredMath( string body )
+    {
+        const string stylesheet = $"@font-face {{ font-family: 'Probni math'; src: url({PrintTestFontFile}) }} body, math {{ font-family: 'Probni math'; font-size: 10pt }}";
+        var book = await PrintFontBook( stylesheet, body, PrintTestFont( "StixTwoMath-Regular.ttf" ) );
+        return await PrintOnA6( book, PrintProfileStating( ( "header", "none" ), ( "footer", "none" ) ) );
     }
 }

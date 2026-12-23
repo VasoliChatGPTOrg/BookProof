@@ -1,0 +1,29 @@
+using Xunit;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed partial class WorkflowTests
+{
+    // #518 and #675. Run 2378 paired a newer iOS workload with an older Xcode. Run 2501 verified this set.
+    [ Theory ]
+    [ InlineData( "android", "android" ) ]
+    [ InlineData( "browser", "wasm-tools" ) ]
+    [ InlineData( "ios", "ios" ) ]
+    public void PlatformWorkloadsUseTheVerifiedSet( string job, string workload )
+    {
+        Assert.Equal( "11.0.101.2", Field( Workflow[ "env" ], "BOOKPROOF_WORKLOAD_VERSION" ) );
+        Assert.Contains( $"dotnet workload install {workload} --version \"$BOOKPROOF_WORKLOAD_VERSION\"", Commands( Jobs[ job ] ) );
+    }
+
+    // #518. Both simulator families must launch with the developer tools that built the app.
+    [ Fact ]
+    public void SimulatorUsesTheMatchingXcode()
+    {
+        Assert.Equal( "27.3", Field( Workflow[ "env" ], "BOOKPROOF_XCODE" ) );
+        var ios = Jobs[ "ios" ];
+        Assert.Contains( "\"$xcode\" != \"$BOOKPROOF_XCODE\"", Commands( ios ) );
+        Assert.Equal( "${{ steps.xcode.outputs.developer }}", Field( ios[ "outputs" ], "developer" ) );
+        Assert.Contains( Steps( Jobs[ "ios-smoke" ] ), step => Field( step, "name" )?.StartsWith( "Launch the demo", StringComparison.Ordinal ) == true
+            && Field( step[ "env" ], "DEVELOPER_DIR" ) == "${{ needs.ios.outputs.developer }}" );
+    }
+}

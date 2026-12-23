@@ -58,15 +58,19 @@ public sealed partial class CoreSuite
 
     // Issue #417 ("overflow"; "never drop unsupported content silently"): the engine reports words the page cuts off, but
     // not the signs of a formula. A formula that is wider than its page is found by its laid-out width; one that fits is not.
+    // In server run 2589 the row with 11 digits was reported: with a font whose digits are wider, such as DejaVu Serif, it does
+    // leave the page. The book brings the font now, so 13 digits are the last inside the page and 14 the first past its edge.
     [ Theory( DisplayName = "A formula that runs past the edge of its page is reported with its document, and one that fits is not" ) ]
     [ InlineData( 28, "", true ) ]
     [ InlineData( 28, " aria-hidden='true'", true ) ]
+    [ InlineData( 14, "", true ) ]
+    [ InlineData( 13, "", false ) ]
     [ InlineData( 11, "", false ) ]
     [ InlineData( 3, "", false ) ]
     public async Task WideFormula( int digits, string attributes, bool cut )
     {
         var number = $"<mn>{new string( '7', digits )}</mn>";
-        var findings = ( await PrintCapability( $"{MathStart.Replace( "<math", "<math" + attributes, StringComparison.Ordinal )}<mrow>{number}<mo>+</mo>{number}<mo>+</mo>{number}</mrow>{MathEnd}" ) ).Layout.Findings;
+        var findings = ( await PrintMeasuredMath( $"{MathStart.Replace( "<math", "<math" + attributes, StringComparison.Ordinal )}<mrow>{number}<mo>+</mo>{number}<mo>+</mo>{number}</mrow>{MathEnd}" ) ).Layout.Findings;
         Assert.Equal( cut ? [ ( PrintFindingKind.ContentCutOff, PrintStyleChapter ) ] : [], findings.Select( finding => ( finding.Kind, finding.DocumentPath ) ) );
     }
 
