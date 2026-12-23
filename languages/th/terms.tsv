@@ -277,3 +277,8 @@ Underline	ขีดเส้นใต้
 ! Reader as a program	โปรแกรมอ่าน; a person = ผู้อ่าน. Screen reader = โปรแกรมอ่านหน้าจอ.
 ! Stage, plan	ขั้นตอน, แผน. Fragment = แฟรกเมนต์. Namespace = เนมสเปซ. Inline = อินไลน์. Wrap / unwrap an element = ครอบ / เลิกครอบ. Thematic break = เส้นคั่นเนื้อหา.
 ! Undo in sentences	…ซึ่งเลิกทำได้ด้วย “เลิกทำ”; names of buttons inside a sentence stand in “…”.
+! Typography	การจัดตัวอักษร; ตัวพิมพ์ only for upper and lower case. Typography corrections = การแก้ไขการจัดตัวอักษร.
+! Cleanup	การล้างส่วนเกิน (never การล้างข้อมูล, which means erasing data).
+! Override	CSS: มีผลเหนือ, overridden = ถูกลบล้าง, local override = การกำหนดเฉพาะที่; print metadata: แทนค่า.
+! Page label	ป้ายชื่อหน้า; printed page label = ป้ายชื่อหน้าฉบับพิมพ์.
+! Committed, preset	ที่นำไปใช้แล้ว; สำเร็จรูป (alone: ค่าสำเร็จรูป).

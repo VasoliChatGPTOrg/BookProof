@@ -602,7 +602,7 @@ DocumentSurfacesText.ReadOnlyInvalidSource	อ่านอย่างเดี�
 DocumentSurfacesText.BookFontChoice	{0} — ในหนังสือเล่มนี้
 DocumentSurfacesText.GenericFontChoice	{0} — ตระกูลทั่วไปของ CSS
 DocumentSurfacesText.MissingFontChoice	{0} — ไม่ได้ติดตั้ง
-DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	เฉพาะแหล่งข้อมูลหนังสือที่ใช้งานอยู่ พิกเซลของมุมมองกำหนดเค้าโครงการอ่าน ไม่ใช่เลขหน้าฉบับพิมพ์หรือ CSS ที่ส่งออก
+DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	เฉพาะแหล่งข้อมูลหนังสือที่ใช้งานอยู่ พิกเซลของมุมมองกำหนดเค้าโครงการอ่าน ไม่ใช่ป้ายชื่อหน้าฉบับพิมพ์หรือ CSS ที่ส่งออก
 DocumentSurfacesText.ApplyView	นำมุมมองไปใช้
 DocumentSurfacesText.BookFont	ฟอนต์ของหนังสือ
 DocumentSurfacesText.BookTypography	การจัดตัวอักษรของ EPUB
@@ -865,7 +865,7 @@ EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	NCX ต้องมีแ
 EpubNavigationErrors.CoverMediaTypeNotSupported	ปกต้องเป็นรูปภาพ JPEG, PNG, GIF, WebP หรือ SVG ในหนังสือเล่มนี้
 EpubNavigationErrors.EnterADocumentTitle	ป้อนชื่อเรื่องของเอกสารใหม่
 EpubNavigationErrors.EnterAFileName	ป้อนชื่อไฟล์โดยไม่มีโฟลเดอร์ ใช้ตัวอักษร ตัวเลข ยัติภังค์ ขีดล่าง และจุด
-EpubNavigationErrors.EnterAPageListLabel	ป้อนเลขหน้าของฉบับพิมพ์
+EpubNavigationErrors.EnterAPageListLabel	ป้อนป้ายชื่อหน้าฉบับพิมพ์
 EpubNavigationErrors.EnterATableOfContentsLabel	ป้อนป้ายชื่อของรายการ
 EpubNavigationErrors.EnterATableOfContentsTarget	เลือกเอกสารหรือแฟรกเมนต์ที่รายการลิงก์ไป
 EpubNavigationErrors.KeepTheFileExtension	คงนามสกุล {0} ไว้เพื่อไม่ให้ชนิดไฟล์เปลี่ยน
@@ -1770,7 +1770,7 @@ NavigationText.NotesSummary	แสดงหมายเหตุ {0} จาก {
 NavigationText.NotesWithProblems	มีปัญหา
 NavigationText.OtherResources	อื่น ๆ
 NavigationText.PackageAndNavigation	แพ็กเกจและการนำทาง
-NavigationText.PrintedEPUBLabelThisIsNotAnEditorSheet	ป้ายชื่อหน้าของฉบับพิมพ์ใน EPUB: {0} นี่ไม่ใช่แผ่นของตัวแก้ไขหรือลำดับหน้าจริงของ PDF\n{1} · บรรทัดในซอร์ส {2}
+NavigationText.PrintedEPUBLabelThisIsNotAnEditorSheet	ป้ายชื่อหน้าฉบับพิมพ์ใน EPUB: {0} นี่ไม่ใช่แผ่นของตัวแก้ไขหรือลำดับหน้าจริงของ PDF\n{1} · บรรทัดในซอร์ส {2}
 NavigationText.ReadOnlyCommaSuffix	, อ่านอย่างเดียว
 NavigationText.ReadOnlySuffix	 · อ่านอย่างเดียว
 NavigationText.ResourceGroupCount	{0} ({1})
@@ -1784,7 +1784,7 @@ NavigationText.StyleResources	สไตล์
 NavigationText.TextResources	ข้อความ
 NavigationText.FindChangeExcerptRepresentation	ข้อความตัดตอนจากการเปลี่ยนแปลงที่นำไปใช้แล้ว
 NavigationText.FindChangesNeedComparison	การเปลี่ยนแปลง · เปิดต้นฉบับและฉบับแก้ไขเพื่อเปรียบเทียบก่อน
-NavigationText.FindChangesStatus	การเปลี่ยนแปลง · ตัวกรอง {0} · ผลลัพธ์ {1} รายการ · ข้อความตัดตอนจากการเปรียบเทียบที่นำไปใช้แล้ว
+NavigationText.FindChangesStatus	การเปลี่ยนแปลง · ตัวกรอง {0} · ผลลัพธ์ {1} รายการ · ข้อความตัดตอนจากการเปรียบเทียบซอร์สที่นำไปใช้แล้ว
 NavigationText.FindCurrentDocumentTarget	เอกสารปัจจุบัน · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · ป้อนข้อความ ค้นหาใน{1} · {2}
 NavigationText.FindRawRepresentation	ซอร์สดิบ
@@ -1821,7 +1821,7 @@ NavigationText.MissingOriginalPrintedPage	ไม่มีเครื่อง�
 NavigationText.MissingPrintedPageAtPosition	ไม่มีเครื่องหมายหน้าฉบับพิมพ์ของ EPUB ที่ตำแหน่งนี้
 NavigationText.NoBookPosition	ไม่มีตำแหน่งในหนังสือ
 NavigationText.OpenAPDFReference	เปิด PDF อ้างอิง
-NavigationText.OriginalPrintedPageDetail	ป้ายหน้าฉบับพิมพ์ใน EPUB ต้นฉบับ: {0} แหล่งข้อมูล: {1} เครื่องหมาย: {2}
+NavigationText.OriginalPrintedPageDetail	ป้ายชื่อหน้าฉบับพิมพ์ใน EPUB ต้นฉบับ: {0} แหล่งข้อมูล: {1} เครื่องหมาย: {2}
 NavigationText.OriginalSourcePositionDetail	แหล่งข้อมูลต้นฉบับ: {0} ย่อหน้า/บล็อกที่รองรับ: {1}
 NavigationText.ParagraphNumber	¶{0}
 NavigationText.ParagraphPositionUnknown	ไม่ทราบย่อหน้า
@@ -1833,7 +1833,7 @@ NavigationText.PhysicalPdfIndexDetail	ลำดับหน้าจริงข
 NavigationText.PositionLookupFailed	ค้นหาตำแหน่งไม่สำเร็จ: {0}
 NavigationText.PositionUnavailable	ไม่มีข้อมูลตำแหน่ง
 NavigationText.PrintedLabelUnknown	ไม่ทราบ
-NavigationText.PrintedPageAtPosition	ป้ายหน้าฉบับพิมพ์ของ EPUB: {0} เครื่องหมาย: {1}
+NavigationText.PrintedPageAtPosition	ป้ายชื่อหน้าฉบับพิมพ์ของ EPUB: {0} เครื่องหมาย: {1}
 NavigationText.ReadingPosition	กำลังอ่าน {0}
 NavigationText.SelectTextOrNavigateToASupportedParagraph	เลือกข้อความหรือไปยังย่อหน้าที่รองรับ
 NavigationText.TheSourceDraftIsInvalidPrintedPagePositionsAre	ฉบับร่างของซอร์สไม่ถูกต้อง จะไม่มีการคาดเดาตำแหน่งหน้าฉบับพิมพ์จากตัวอย่างที่ถูกต้องล่าสุด
@@ -1942,9 +1942,9 @@ PdfEvidenceText.ReadOnlyPdfPageHelp	หน้า PDF {0} แบบอ่าน�
 PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect	PDF เปลี่ยนไปหรือกรอบไม่ถูกต้อง เลือกบริเวณอ้างอิงอีกครั้ง
 PdfEvidenceText.VerifyAgainstPdfCaption	ยืนยันการเปลี่ยนแปลงที่เลือกกับ PDF
 PdfEvidenceText.ExplicitAnchorsSelectARowToAdjustOrRemove	จุดยึดที่กำหนดไว้ {0} จุด เลือกแถวเพื่อปรับหรือเอาออก
-PdfEvidenceText.FallbackOffsetForNumericEPUBLabels	ระยะเลื่อนสำรองสำหรับป้ายหน้า EPUB ที่เป็นตัวเลข
+PdfEvidenceText.FallbackOffsetForNumericEPUBLabels	ระยะเลื่อนสำรองสำหรับป้ายชื่อหน้า EPUB ที่เป็นตัวเลข
 PdfEvidenceText.MissingOrAmbiguousOriginalMarker	เครื่องหมายในต้นฉบับขาดหายไปหรือกำกวม · {0}
-PdfEvidenceText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	ไม่มีจุดยึดที่กำหนดไว้ ป้ายหน้าที่เป็นตัวเลขใช้ระยะเลื่อนสำรอง
+PdfEvidenceText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	ไม่มีจุดยึดที่กำหนดไว้ ป้ายชื่อหน้าที่เป็นตัวเลขใช้ระยะเลื่อนสำรอง
 PdfEvidenceText.NoSourcePageMarkerAtThisLocationChangeChoose	ไม่มีเครื่องหมายหน้าของแหล่งข้อมูลที่ตำแหน่งหรือการเปลี่ยนแปลงนี้ เลือกเครื่องหมายใน EPUB ต้นฉบับ
 PdfEvidenceText.PDFRenderingFailedMessage	แสดงผล PDF ไม่สำเร็จ: {0}
 PdfEvidenceText.PdfAnchorFollowSelection	จากตำแหน่งปัจจุบันในต้นฉบับ/การเปลี่ยนแปลงที่เลือก
@@ -1959,8 +1959,8 @@ PdfEvidenceText.PdfMappingBasedOnAnchor	อิงตามหน้า EPUB {0} 
 PdfEvidenceText.PdfMappingExplicit	จุดยึดที่ปรับเทียบโดยตรง
 PdfEvidenceText.PdfMappingNeedsCalibration	→ ต้องปรับเทียบ
 PdfEvidenceText.PdfMappingNumeric	ผลต่างของป้ายตัวเลขจากจุดยึดที่ปรับเทียบแล้ว
-PdfEvidenceText.PdfMappingOffset	ป้ายหน้า EPUB แบบตัวเลข + ระยะเลื่อนสำรอง {0:+0;-0;0}
-PdfEvidenceText.PdfMappingOrdinal	นับต่อตามลำดับเครื่องหมายจากจุดยึดที่ปรับเทียบแล้ว ป้ายหน้าฉบับพิมพ์ไม่ใช่ตัวเลข
+PdfEvidenceText.PdfMappingOffset	ป้ายชื่อหน้า EPUB แบบตัวเลข + ระยะเลื่อนสำรอง {0:+0;-0;0}
+PdfEvidenceText.PdfMappingOrdinal	นับต่อตามลำดับเครื่องหมายจากจุดยึดที่ปรับเทียบแล้ว ป้ายชื่อหน้าฉบับพิมพ์ไม่ใช่ตัวเลข
 PdfEvidenceText.PdfMappingOutOfRange	 · อยู่นอก PDF ที่โหลดไว้
 PdfEvidenceText.PdfMappingPhysicalPage	→ หน้าจริงของ PDF {0}
 PdfEvidenceText.PdfMappingUnresolved	ไม่มีการจับคู่ที่มีผลและชัดเจนเพียงรายการเดียว
@@ -2000,9 +2000,9 @@ PdfEvidenceText.TogglePDFNightColorsDisplayOnly	สลับสีกลาง�
 PdfEvidenceText.WaitForTheSelectedPDFPageToRenderSuccessfully	รอให้หน้า PDF ที่เลือกแสดงผลสำเร็จ
 PdfEvidenceText.RibbonRemoveScannedPdf	เอา PDF สแกนออก
 PreparationText.AutomationMoveStageRefused	การย้ายของขั้นตอน “{0}” ถูกปฏิเสธใน {1} ตรวจสอบซีเล็กเตอร์และตำแหน่งของขั้นตอนนี้
-PreparationText.AutomationPlanHasTooManyStages	แผนอัตโนมัติมีได้ไม่เกิน {0} ขั้นตอน
+PreparationText.AutomationPlanHasTooManyStages	แผนการทำงานอัตโนมัติมีได้ไม่เกิน {0} ขั้นตอน
 PreparationText.AutomationStageScopeIsNoDocument	ขั้นตอน “{0}” จำกัดไว้ที่ “{1}” ซึ่งไม่ใช่เอกสารเนื้อหาของหนังสือ
-PreparationText.ChooseAutomationPlanDestination	เลือกไฟล์ .bpautomation สำหรับแผนอัตโนมัติ
+PreparationText.ChooseAutomationPlanDestination	เลือกไฟล์ .bpautomation สำหรับแผนการทำงานอัตโนมัติ
 PreparationText.ChooseTransformRulesDestination	เลือกไฟล์ .bprules สำหรับกฎ
 PreparationText.CssRuleChangeNeedsEarlierChange	การเปลี่ยนแปลงสไตล์ {0} ต่อยอดจากการเปลี่ยนแปลง {1} ซึ่งยังไม่ได้ยอมรับ
 PreparationText.CssRuleNeedsOperation	กฎ “{0}” ไม่มีการดำเนินการกับสไตล์
@@ -2072,8 +2072,8 @@ PreparationText.HtmlRuleResultNotWellFormed	การเปลี่ยนแป
 PreparationText.HtmlTransformNavigationCannotBeRead	ไม่สามารถอ่านทรัพยากรการนำทาง {0} ได้ ซ่อมแซมก่อนนำกฎ HTML ไปใช้
 PreparationText.HtmlTransformNavigationDocumentReadOnly	การแปลงองค์ประกอบไม่สามารถเปลี่ยนเอกสารการนำทาง {0} ได้
 PreparationText.PreparationDocumentRefused	ไม่สามารถเตรียม {0} ได้: {1}
-PreparationText.TheAutomationPlanFileCannotBeRead	ไม่สามารถอ่านไฟล์แผนอัตโนมัติได้
-PreparationText.TheAutomationPlanFileMustUseADifferentPath	ต้องบันทึกแผนอัตโนมัติเป็นไฟล์อื่นที่ไม่ใช่หนังสือหรือแหล่งข้อมูลที่เปิดอยู่
+PreparationText.TheAutomationPlanFileCannotBeRead	ไม่สามารถอ่านไฟล์แผนการทำงานอัตโนมัติได้
+PreparationText.TheAutomationPlanFileMustUseADifferentPath	ต้องบันทึกแผนการทำงานอัตโนมัติเป็นไฟล์อื่นที่ไม่ใช่หนังสือหรือแหล่งข้อมูลที่เปิดอยู่
 PreparationText.TheTransformRulesFileCannotBeRead	ไฟล์นี้ไม่ใช่ไฟล์กฎการแปลงของ BookProof
 PreparationText.TheTransformRulesFileIsTooLarge	ไฟล์กฎการแปลงมีขนาดใหญ่กว่า {0} อักขระ
 PreparationText.TheTransformRulesFileMustUseADifferentPath	ต้องบันทึกกฎเป็นไฟล์อื่นที่ไม่ใช่หนังสือหรือแหล่งข้อมูลที่เปิดอยู่
@@ -2093,7 +2093,7 @@ PreparationText.TransformRuleTextTooLong	รูปแบบและข้อค
 PreparationText.TransformRuleTimedOut	กฎ “{0}” ใช้เวลากับ {1} นานเกินไปจึงถูกหยุด ปรับนิพจน์ทั่วไปของกฎให้ง่ายขึ้น
 PreparationText.TransformRuleTooManyMatches	กฎ “{0}” มีรายการที่ตรงกันเกิน {1} รายการ จำกัดรูปแบบหรือขอบเขตให้แคบลง
 PreparationText.TransformRuleUnsupportedSubstitution	ข้อความแทนที่ของกฎ “{0}” ใช้ “{1}” ซึ่งกฎไม่สามารถเติมค่าได้ ใช้ $1 หรือ ${{name}} สำหรับกลุ่มในรูปแบบ $0 สำหรับข้อความที่ตรงกันทั้งหมด และ $$ สำหรับเครื่องหมายดอลลาร์
-PreparationText.UnsupportedAutomationPlanVersion	ไฟล์แผนอัตโนมัติเป็นเวอร์ชัน {0} ซึ่งโปรแกรมนี้อ่านไม่ได้
+PreparationText.UnsupportedAutomationPlanVersion	ไฟล์แผนการทำงานอัตโนมัติเป็นเวอร์ชัน {0} ซึ่งโปรแกรมนี้อ่านไม่ได้
 PreparationText.UnsupportedTransformRuleKind	BookProof เวอร์ชันนี้ไม่รองรับกฎการแปลงประเภท “{0}”
 PreparationText.UnsupportedTransformRulesVersion	ไม่รองรับไฟล์กฎการแปลงเวอร์ชัน {0}
 PreparationText.XPathDocumentNotReadable	“{0}” ไม่ใช่ XHTML ที่มีรูปแบบถูกต้อง จึงไม่ได้ค้นหา บรรทัด {1} คอลัมน์ {2}: {3}
@@ -2258,7 +2258,7 @@ PrintSetupText.PrintChangesCount	บล็อกที่เปลี่ยน: 
 PrintSetupText.PrintChangesHelp	การเลือกการเปลี่ยนแปลงจะแสดงหน้าของรายการนั้น กด Enter หรือดับเบิลคลิกเพื่อเปิดซอร์สใน EPUB
 PrintSetupText.PrintChangesKind	การเปลี่ยนแปลง
 PrintSetupText.PrintChangesLeftOut	ไม่รวมในงานพิมพ์
-PrintSetupText.PrintChangesNone	ไม่มีบล็อกใดของหนังสือถูกเปลี่ยนสำหรับงานพิมพ์ การตั้งค่าตัวพิมพ์และหน้าแสดงอยู่บนหน้า
+PrintSetupText.PrintChangesNone	ไม่มีบล็อกใดของหนังสือถูกเปลี่ยนสำหรับงานพิมพ์ การตั้งค่าการจัดตัวอักษรและหน้าแสดงอยู่บนหน้า
 PrintSetupText.PrintChangesOutputOnly	เฉพาะในงานพิมพ์ EPUB คงอยู่ตามเดิม
 PrintSetupText.PrintChangesPage	หน้า {0}
 PrintSetupText.PrintChangesPartial	รายการการเปลี่ยนแปลงจะแสดงเมื่อเตรียมงานพิมพ์ครบทั้งหมด
@@ -2320,7 +2320,7 @@ PrintSetupText.PrintChoicePdfA2b	PDF/A-2b
 PrintSetupText.PrintChoicePdfA2u	PDF/A-2u
 PrintSetupText.PrintChoicePdfUa1	PDF/UA-1
 PrintSetupText.PrintChoicePerChapter	เริ่มใหม่ทุกบท
-PrintSetupText.PrintChoicePlainPunctuation	เครื่องหมายวรรคตอนธรรมดา
+PrintSetupText.PrintChoicePlainPunctuation	เครื่องหมายวรรคตอนแบบธรรมดา
 PrintSetupText.PrintChoicePortrait	แนวตั้ง
 PrintSetupText.PrintChoicePreserve	คงไว้
 PrintSetupText.PrintChoicePt	pt
@@ -2482,7 +2482,7 @@ PrintSetupText.PrintLabelMetadataOverrides	ข้อมูลเมตา
 PrintSetupText.PrintLabelPageBreakRules	ตัวแบ่ง
 PrintSetupText.PrintLabelPageOffsets	ระยะเลื่อน
 PrintSetupText.PrintLabelPaper	ขนาด
-PrintSetupText.PrintLabelPunctuation	วรรคตอน
+PrintSetupText.PrintLabelPunctuation	เครื่องหมายวรรคตอน
 PrintSetupText.PrintLabelRunningTemplates	เทมเพลต
 PrintSetupText.PrintLabelSections	ส่วน
 PrintSetupText.PrintLabelSheetOrientation	การวางแนว
@@ -2817,7 +2817,7 @@ PrintSetupText.PrintSettingsCategoryLabel	หมวดหมู่การต�
 PrintSetupText.PrintSettingsCategoryPageSetup	ตั้งค่าหน้ากระดาษ
 PrintSetupText.PrintSettingsCategoryParagraphs	ย่อหน้า
 PrintSetupText.PrintSettingsCategoryPdfSettings	การตั้งค่า PDF
-PrintSetupText.PrintSettingsCategoryRunningMatter	ข้อความประจำหน้า
+PrintSetupText.PrintSettingsCategoryRunningMatter	หัวและท้ายกระดาษ
 PrintSetupText.PrintSettingsCategorySheetAndBinding	แผ่นและการเข้าเล่ม
 PrintSetupText.PrintSettingsCategoryStructureDetection	การตรวจหาโครงสร้าง
 PrintSetupText.PrintSettingsCategoryTextNormalization	การปรับข้อความให้เป็นมาตรฐาน
@@ -2851,7 +2851,7 @@ PrintSetupText.PrintTabBookMatter	ส่วนประกอบหนังส�
 PrintSetupText.PrintTabPageLayout	เค้าโครงหน้า
 PrintSetupText.PrintTabPreparation	การเตรียมการ
 PrintSetupText.PrintTabPrintOutput	เอาต์พุตการพิมพ์
-PrintSetupText.PrintTabTypesetting	การจัดตัวพิมพ์
+PrintSetupText.PrintTabTypesetting	การจัดตัวอักษร
 PrintSetupText.PrintPreparationReset	การปรับข้อความให้เป็นมาตรฐาน ฮิวริสติก และการตรวจหาโครงสร้างกลับไปใช้ค่าที่สืบทอดมาแล้ว
 PrintSetupText.PrintProfileApplied	โครงการใช้โปรไฟล์การพิมพ์ที่เก็บไว้ “{0}”
 PrintSetupText.PrintProfileCouldNotBeStored	ไม่สามารถเก็บโปรไฟล์การพิมพ์ได้
@@ -2994,7 +2994,7 @@ ProjectsErrors.MissingBook	หนังสือขาดหายไป: {0}
 ProjectsErrors.NoBookToRemove	ไม่มีหนังสือในฝั่งนั้นให้เอาออก
 ProjectsErrors.NotABookProofProject	ไม่ใช่โครงการ BookProof
 ProjectsErrors.OpenABookFirst	เปิดหนังสือก่อน
-ProjectsErrors.OpenARevisionEPUBFirst	เปิดไฟล์ EPUB ฉบับแก้ไขก่อน
+ProjectsErrors.OpenARevisionEPUBFirst	เปิด EPUB ฉบับแก้ไขก่อน
 ProjectsErrors.OpenARevisionFirst	เปิดฉบับแก้ไขก่อน
 ProjectsErrors.OptimizationTargetChanged	ฉบับแก้ไข ฉบับร่าง หรือโปรไฟล์เปลี่ยนไปแล้ว แสดงตัวอย่างการปรับให้เหมาะสมอีกครั้ง
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	ไม่รองรับขอบเขตการเปรียบเทียบของโครงการ ไม่ได้เปิดหรือเปลี่ยนโครงการ
@@ -3091,7 +3091,7 @@ ProofingText.ScriptFinding	{0} · อักษร {1} · คำแนะนำ {
 ProofingText.ScriptNoSuggestion	ไม่มีข้อความแทนที่ที่แน่ใจได้
 ProofingText.SpellingProofingUnavailable	ไม่มีพจนานุกรมการสะกดสำหรับ {0} วางไฟล์ .bookproofdict ของภาษานั้นไว้ใน {1}
 ProofingText.RibbonDictionaries	พจนานุกรม
-ProofingText.TypographyGroup	การจัดตัวพิมพ์
+ProofingText.TypographyGroup	การจัดตัวอักษร
 ProofingText.FilterProofingIssues	กรองสิ่งที่พบ
 ProofingText.FilterProofingIssuesHelp	แสดงเฉพาะสิ่งที่พบซึ่งมีข้อความนี้ในข้อความ หลักฐาน ไฟล์ หรือคำแนะนำ คำสั่งก่อนหน้าและถัดไปจะไล่ตามรายการที่กรอง
 ProofingText.NoProofingReplacement	สิ่งที่พบนี้ไม่มีข้อความแทนที่อัตโนมัติ
@@ -3160,7 +3160,7 @@ ProofingText.SelectProofingIssueFirst	เลือกสิ่งที่พบ
 ProofingText.RibbonLiveCheck	ตรวจสอบแบบเรียลไทม์
 ProofingText.RibbonPreviousIssue	ปัญหาก่อนหน้า
 ProofingText.RibbonNextIssue	ปัญหาถัดไป
-ProofingText.RibbonTypographyChecks	การตรวจสอบการจัดตัวพิมพ์
+ProofingText.RibbonTypographyChecks	การตรวจสอบการจัดตัวอักษร
 ProofingText.RibbonNavigateProofingIssues	ไล่ดูปัญหาการพิสูจน์อักษร
 PublishingText.PublicationCheckContents	สารบัญ
 PublishingText.PublicationCheckCover	ปก
@@ -3203,10 +3203,10 @@ PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	พิมพ์ / PDF
 PublishingText.RibbonExportGroup	ส่งออก
 ReadingText.AnnotationColor	สี
-ReadingText.AnnotationColorBlue	สีน้ำเงิน
-ReadingText.AnnotationColorGreen	สีเขียว
-ReadingText.AnnotationColorPink	สีชมพู
-ReadingText.AnnotationColorYellow	สีเหลือง
+ReadingText.AnnotationColorBlue	น้ำเงิน
+ReadingText.AnnotationColorGreen	เขียว
+ReadingText.AnnotationColorPink	ชมพู
+ReadingText.AnnotationColorYellow	เหลือง
 ReadingText.AnnotationNoteExcerpt	ข้อความที่มีคำอธิบายประกอบ: “{0}”
 ReadingText.AnnotationNoteText	บันทึกย่อ
 ReadingText.BookmarkName	ชื่อบุ๊กมาร์ก
@@ -3456,7 +3456,7 @@ ReferenceUiText.CitationMoveUp	ย้ายขึ้น
 ReferenceUiText.CitationMoveDown	ย้ายลง
 ReferenceUiText.CitationRemoveRecord	เอาออก
 ReferenceUiText.CitationAddRecord	เพิ่ม
-ReferenceUiText.SelectALinkedCitation	ส่วนที่เลือกไม่ได้ตรงกับการอ้างอิงที่ลิงก์ไว้เพียงรายการเดียว เลือกการอ้างอิงนั้น หรือลิงก์ข้อความด้วย “เชื่อมรายการที่มีอยู่”
+ReferenceUiText.SelectALinkedCitation	ส่วนที่เลือกไม่ได้ตรงกับการอ้างอิงที่ลิงก์ไว้เพียงรายการเดียว เลือกการอ้างอิงนั้น หรือลิงก์ข้อความด้วย “ลิงก์กับรายการที่มีอยู่”
 ReferenceUiText.CitationEdited	อัปเดต “{0}” ให้อ้างอิงระเบียน {1} รายการแล้ว ข้อความไม่เปลี่ยนแปลง
 ReferenceUiText.CitationInsertionPoint	ที่เคอร์เซอร์ใน {0} การอ้างอิงจะจัดรูปแบบในภาษา “{1}” ตามข้อความตรงนั้น
 ReferenceUiText.CitationSelectedText	ข้อความที่เลือก: “{0}”
@@ -3620,7 +3620,7 @@ ReferenceUiText.ActiveProfileDisallowsCitationNote	โปรไฟล์กา�
 ReferenceUiText.BibliographyAlreadyGenerated	หนังสือมีบรรณานุกรมที่สร้างไว้แล้วใน {0} และหนังสือหนึ่งเล่มมีได้เพียงรายการเดียว แก้ไขหรือเอาออกก่อนสร้างใหม่
 ReferenceUiText.BibliographyAlreadyInDocument	เอกสารนี้มีบรรณานุกรมที่สร้างไว้แล้ว และหนังสือหนึ่งเล่มมีได้เพียงรายการเดียว แก้ไขหรือเอาออกก่อนสร้างใหม่
 ReferenceUiText.BibliographyBelongsBetweenBlocks	บรรณานุกรมต้องอยู่ระหว่างบล็อกหรือที่รอยต่อของย่อหน้า ไม่ใช่ภายในหัวเรื่อง รายการ ตาราง หรือองค์ประกอบอินไลน์
-ReferenceUiText.BibliographyHasNoCitations	หนังสือไม่มีการอ้างอิงที่เชื่อมกับระเบียนแล้วหรือระเบียนที่ระบุให้รวมไว้ เชื่อมการอ้างอิงหรือเลือกระเบียนในการตั้งค่าบรรณานุกรม
+ReferenceUiText.BibliographyHasNoCitations	หนังสือไม่มีการอ้างอิงที่ลิงก์กับระเบียนแล้วหรือระเบียนที่ระบุให้รวมไว้ ลิงก์การอ้างอิงหรือเลือกระเบียนในการตั้งค่าบรรณานุกรม
 ReferenceUiText.BibliographyIsEmpty	สไตล์นี้แสดงระเบียนที่อ้างอิงทุกระเบียนเป็นรายการว่าง จึงไม่ได้แทรกบรรณานุกรม เติมข้อมูลเมตาของระเบียนให้ครบหรือเลือกสไตล์อื่น
 ReferenceUiText.BibliographyNeedsCaret	วางเคอร์เซอร์ตรงที่จะใส่บรรณานุกรมแทนการเลือกข้อความ
 ReferenceUiText.BibliographyNeedsDefaultNamespace	เอกสารนี้เขียน XHTML ด้วยคำนำหน้าเนมสเปซ แทรกบรรณานุกรมได้เฉพาะในเอกสารที่ใช้เนมสเปซ XHTML เริ่มต้น
@@ -3906,7 +3906,7 @@ ReviewText.PreviousVisibleChange	การเปลี่ยนแปลงก�
 ReviewText.RestoreCopiesTheOriginalIntoTheRevision	คัดลอกข้อความของต้นฉบับลงในฉบับแก้ไข (ต้นฉบับ → ฉบับแก้ไข) ต้นฉบับจะไม่ถูกเปลี่ยนแปลง
 ReviewText.RestoreOriginal	คืนค่าต้นฉบับ
 ReviewText.Reviewed	ตรวจทานแล้ว
-ReviewText.LinkCodeAndDesignScrolling	เชื่อมการเลื่อนของโค้ดและออกแบบ
+ReviewText.LinkCodeAndDesignScrolling	เชื่อมโยงการเลื่อนโค้ดและออกแบบ
 ReviewText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains	เชื่อมส่วนที่มองเห็นภายในแหล่งข้อมูลนี้ การเปลี่ยนการตั้งค่านี้จะคงตำแหน่งทั้งสองไว้
 ReviewText.Sync	ซิงค์
 ReviewText.SyncGroupHelp	{0} · {1} {2}
@@ -3970,8 +3970,8 @@ ReviewText.ChangeAlreadyUnresolved	การเปลี่ยนแปลงท
 ReviewText.ChangeMarkedUnresolved	การเปลี่ยนแปลง {0} กลับเป็นยังไม่ตัดสิน หนังสือยังคงการแก้ไขทั้งหมดไว้
 ReviewText.ReviewBatchSelectChanges	เลือกการเปลี่ยนแปลงอย่างน้อยหนึ่งรายการในรายการการเปลี่ยนแปลง กด Ctrl หรือ Shift เพื่อเพิ่มส่วนที่เลือก
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	เปิดหนังสือทั้งสองเล่มและรอให้การเปรียบเทียบเสร็จก่อนส่งออกรายงานการตรวจทาน
-ReviewText.UniformTypography	ตัวพิมพ์แบบเดียวกัน
-ReviewText.UniformTypographyRequiresCompare	เปิดการเปรียบเทียบเพื่อใช้ตัวพิมพ์แบบเดียวกันในบานหน้าต่างมุมมองออกแบบทั้งสอง
+ReviewText.UniformTypography	การจัดตัวอักษรแบบเดียวกัน
+ReviewText.UniformTypographyRequiresCompare	เปิดการเปรียบเทียบเพื่อใช้การจัดตัวอักษรแบบเดียวกันในบานหน้าต่างมุมมองออกแบบทั้งสอง
 RibbonContractsErrors.ChooseWorkspaceDestination	เลือกไฟล์ .bpworkspace สำหรับพื้นที่ทำงาน
 RibbonContractsErrors.NumberedWorkspaceName	{0} ({1})
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	ไม่สามารถอ่านไฟล์พื้นที่ทำงานได้
@@ -4029,10 +4029,10 @@ RibbonText.RibbonIgnore	ละเว้น
 RibbonText.RibbonReplacementLists	รายการแทนที่…
 RibbonText.RibbonAutocorrect	แก้ไขอัตโนมัติ
 RibbonText.RibbonFixOcrErrors	แก้ข้อผิดพลาด OCR
-RibbonText.RibbonNormalizeTypography	ปรับตัวพิมพ์ให้เป็นมาตรฐาน
-RibbonText.RibbonCleanup	การล้าง
+RibbonText.RibbonNormalizeTypography	ปรับการจัดตัวอักษรให้เป็นมาตรฐาน
+RibbonText.RibbonCleanup	การล้างส่วนเกิน
 RibbonText.RibbonOptions	ตัวเลือก…
-RibbonText.RibbonTextCleanup	การเก็บกวาดข้อความ
+RibbonText.RibbonTextCleanup	การล้างส่วนเกินในข้อความ
 RibbonText.RibbonPreviousProblem	ปัญหาก่อนหน้า
 RibbonText.RibbonNextProblem	ปัญหาถัดไป
 RibbonText.RibbonFindings	สิ่งที่พบ
@@ -4096,8 +4096,8 @@ RibbonText.RibbonBibliography	บรรณานุกรม
 RibbonText.RibbonBibliographySettings	การตั้งค่าบรรณานุกรม
 RibbonText.RibbonCitationStyle	สไตล์การอ้างอิง
 RibbonText.RibbonEditCitation	แก้ไขการอ้างอิง
-RibbonText.RibbonLinkExistingCitation	เชื่อมรายการที่มีอยู่
-RibbonText.RibbonUnlinkCitations	เลิกเชื่อมการอ้างอิง
+RibbonText.RibbonLinkExistingCitation	ลิงก์กับรายการที่มีอยู่
+RibbonText.RibbonUnlinkCitations	เลิกลิงก์การอ้างอิง
 RibbonText.RibbonZoteroLibrary	ไลบรารี Zotero
 RichContentText.AddIndexEntry	เพิ่มลงในดัชนี
 RichContentText.AddTableColumnAfter	เพิ่มคอลัมน์ด้านหลัง
@@ -4292,7 +4292,7 @@ ShellText.MoveFloatOrHidePanel	ย้าย ลอย หรือซ่อน�
 ShellText.NoSelectedChange	ไม่ได้เลือกการเปลี่ยนแปลง
 ShellText.Options	ตัวเลือก ▾
 ShellText.PanelOptionsFor	ตัวเลือกแผงสำหรับ {0}
-ShellText.ParagraphFormattingValuesHelp	CSS ของผู้เขียนที่คำนวณแล้วสำหรับส่วนที่เลือก ก่อนใช้ฟอนต์สำหรับการอ่านและการซูมแทน “ผสม” หมายถึงย่อหน้าที่เลือกมีค่าต่างกัน
+ShellText.ParagraphFormattingValuesHelp	CSS ของผู้เขียนที่คำนวณแล้วสำหรับส่วนที่เลือก ก่อนใช้ฟอนต์สำหรับการอ่านและการซูมแทน “หลายค่า” หมายถึงย่อหน้าที่เลือกมีค่าต่างกัน
 ShellText.PinPanel	ปักหมุดแผง
 ShellText.PrintSettingsTab	พิมพ์
 ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	การอ่าน การแก้ไข การเปรียบเทียบ การตรวจสอบความถูกต้อง และการแสดงผล PDF ประมวลผลเนื้อหาหนังสือในเครื่อง
@@ -4584,7 +4584,7 @@ ShellText.SystemInterfaceLanguage	ภาษาของอินเทอร์�
 ShellText.EnglishInterfaceLanguage	ภาษาของอินเทอร์เฟซ: English
 ShellText.SerbianInterfaceLanguage	ภาษาของอินเทอร์เฟซ: Srpski (latinica)
 ShellText.SerbianCyrillicInterfaceLanguage	ภาษาของอินเทอร์เฟซ: Српски (ћирилица)
-ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0}: การแก้ไขฉบับร่างใน {1} · มุมมองโค้ดและออกแบบใช้ประวัติร่วมกัน · หนังสือที่นำไปใช้แล้วไม่เปลี่ยนแปลง
+ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0}: การแก้ไขฉบับร่างใน {1} · มุมมองโค้ดและออกแบบใช้ประวัติร่วมกัน · เนื้อหาหนังสือที่นำไปใช้แล้วไม่เปลี่ยนแปลง
 ShellText.Redid	ทำซ้ำแล้ว
 ShellText.Undid	เลิกทำแล้ว
 ShellText.CollapseRibbon	ยุบริบบอน
@@ -4626,10 +4626,10 @@ ShellText.InterfaceLanguageNoMatch	ไม่มีภาษาที่พร้
 ShellText.InterfaceLanguageScope	การเปลี่ยนแปลงมีผลทันที หนังสือ ภาษาของหนังสือ และฉบับร่างของคุณยังคงเดิม
 SourceEditingErrors.BrokenLinkMessage	ลิงก์ “{0}” ระบุทรัพยากรหรือแฟรกเมนต์ที่ไม่มีในหนังสือ
 SourceEditingErrors.BrokenLinkRule	ลิงก์เสีย
-SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างแล้ว
+SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างส่วนเกินแล้ว
 SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	เลือกองค์ประกอบ XHTML หรือเอกสาร XHTML ปัจจุบัน
 SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	เลือก “แท็กภาษา” “สืบทอด” หรือ “ภาษาที่ไม่รู้จัก”
-SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	การล้างจะทำให้เนื้อหาข้อความเปลี่ยน จึงเก็บซอร์สไว้ตามเดิม
+SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	การล้างส่วนเกินจะทำให้เนื้อหาข้อความเปลี่ยน จึงเก็บซอร์สไว้ตามเดิม
 SourceEditingErrors.CssLintRule	การตรวจ CSS
 SourceEditingErrors.DuplicateIdMessage	ID “{0}” ถูกใช้ในเอกสารนี้แล้ว
 SourceEditingErrors.DuplicateIdRule	ID ซ้ำ
@@ -4713,7 +4713,7 @@ SourceEditingText.LanguageValidationError	ข้อผิดพลาดใน�
 SourceEditingText.NewAttributeValue	ค่า
 SourceEditingText.NoLanguageDeclared	ไม่ได้ประกาศ
 SourceEditingText.PreviewCleanHTML	แสดงตัวอย่างการล้าง HTML
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	การแก้ไขที่เสนอ {0} รายการ · โหนดข้อความไม่เปลี่ยนแปลง · ไม่มีการเอาองค์ประกอบออกหรือเรียงลำดับใหม่ แอตทริบิวต์ class และแท็กการเน้นอาจเปลี่ยนการจับคู่ CSS ความหมายสำหรับการช่วยการเข้าถึง และลักษณะที่ปรากฏ ตรวจดูซอร์สจริงด้านล่าง EPUB ที่นำไปใช้แล้วจะไม่เปลี่ยนแปลงจนกว่าจะนำฉบับร่างไปใช้
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	การแก้ไขที่เสนอ {0} รายการ · โหนดข้อความไม่เปลี่ยนแปลง · ไม่มีการเอาองค์ประกอบออกหรือเรียงลำดับใหม่ แอตทริบิวต์ class และแท็กการเน้นอาจเปลี่ยนการจับคู่ CSS ความหมายสำหรับการช่วยการเข้าถึง และลักษณะที่ปรากฏ ตรวจดูซอร์สจริงด้านล่าง เนื้อหา EPUB ที่นำไปใช้แล้วจะไม่เปลี่ยนแปลงจนกว่าจะนำฉบับร่างไปใช้
 SourceEditingText.ProposedXhtmlSource	ซอร์ส XHTML ที่เสนอ
 SourceEditingText.RemoveAttribute	เอาออก
 SourceEditingText.RemoveEmptyClassAttributes	เอาแอตทริบิวต์ class ที่ว่างออก
@@ -4790,20 +4790,20 @@ SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResou
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	แทนที่รายการที่ตรงกัน {0} รายการในไฟล์ฉบับร่างของฉบับแก้ไข {1} ไฟล์แล้ว · “เลิกทำการแทนที่” คืนค่าทั้งชุด
 SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	เลิกทำการแทนที่ทั้งชุดแล้ว · เก็บฉบับร่างอื่นไว้ตามเดิม
 SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	เรียกใช้การค้นหาในเซสชันปัจจุบันก่อนแทนที่
-SourceEditingText.CleanupEditsPlacedInTheActiveDraft	ใส่การแก้ไขจากการล้าง {0} รายการในฉบับร่างที่ใช้งานอยู่แล้ว · {1} เลิกทำการแก้ไขนี้
+SourceEditingText.CleanupEditsPlacedInTheActiveDraft	ใส่การแก้ไขจากการล้างส่วนเกิน {0} รายการในฉบับร่างที่ใช้งานอยู่แล้ว · {1} เลิกทำการแก้ไขนี้
 SourceEditingText.CollectingLocalXHTMLSuggestions	กำลังรวบรวมคำแนะนำ XHTML ภายใน…
 SourceEditingText.LanguageDocumentTarget	เอกสาร HTML ปัจจุบัน
 SourceEditingText.LanguageEditCanceled	ยกเลิกการแก้ไขภาษาแล้ว
 SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	เป้าหมายภาษาเปลี่ยนไปแล้ว เลือกเป้าหมายปัจจุบันแล้วลองใหม่
 SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	อัปเดตภาษาของ {0} ในฉบับร่างที่ใช้งานอยู่แล้ว ซึ่งเลิกทำได้ด้วย “เลิกทำ”
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · คำแนะนำภายใน {1} รายการ{2} · Enter/Tab แทรก, Escape ยกเลิก
-SourceEditingText.NoCleanupChangesSelected	ไม่ได้เลือกการเปลี่ยนแปลงจากการล้าง
+SourceEditingText.NoCleanupChangesSelected	ไม่ได้เลือกการเปลี่ยนแปลงจากการล้างส่วนเกิน
 SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	ไม่มีคำเติมเต็ม XHTML ภายในสำหรับตำแหน่งนี้ในซอร์ส
 SourceEditingText.ReadingTheLanguageTarget	กำลังอ่านเป้าหมายภาษา…
 SourceEditingText.SourceAttributesAreAlreadyFormatted	แอตทริบิวต์ในซอร์สจัดรูปแบบไว้แล้ว
 SourceEditingText.SourceCompletionTruncated	 จาก {0} พิมพ์เพิ่มเพื่อจำกัดรายการ
 SourceEditingText.SourceContextChangedRequestCompletionAgain	บริบทของซอร์สเปลี่ยนไปแล้ว เรียกการเติมเต็มอีกครั้ง
-SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	ซอร์สหรือบริบทเปลี่ยนไปขณะที่ตัวอย่างการล้างเปิดอยู่ สร้างตัวอย่างใหม่
+SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	ซอร์สหรือบริบทเปลี่ยนไปขณะที่ตัวอย่างการล้างส่วนเกินเปิดอยู่ สร้างตัวอย่างใหม่
 SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	ซอร์สหรือส่วนที่เลือกเปลี่ยนไปแล้ว ลองใช้คำสั่งโครงสร้างใหม่จากส่วนที่เลือกปัจจุบัน
 SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas	ซอร์ส โปรไฟล์ หรือส่วนที่เลือกเปลี่ยนไปแล้ว ไม่ได้นำการแก้ไขภาษาไปใช้
 SourceEditingText.SourceStructureIsUnchanged	โครงสร้างซอร์สไม่เปลี่ยนแปลง
@@ -4811,7 +4811,7 @@ SourceEditingText.SourceStructureUpdatedInTheActiveDraft	อัปเดตโ�
 SourceEditingText.SourceTagAttributesFormattedTextWhitespacePreserved	จัดรูปแบบแอตทริบิวต์ของแท็กในซอร์สแล้ว · ช่องว่างในข้อความคงเดิม · {0} เลิกทำการแก้ไขนี้
 SourceEditingText.TargetLanguageIsUnchanged	ภาษาของเป้าหมายไม่เปลี่ยนแปลง
 SourceEditingText.TheActiveProfileDoesNotPermitElements	โปรไฟล์การตรวจสอบที่ใช้งานอยู่ไม่อนุญาต {0} หากต้องการเพิ่ม ให้เปลี่ยนโปรไฟล์ด้วยตนเอง
-SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	ตัวอย่างการล้างไม่ตรงกับฉบับร่างนี้
+SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	ตัวอย่างการล้างส่วนเกินไม่ตรงกับฉบับร่างนี้
 SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget	ย่อหน้าที่เลือกไม่มีเป้าหมายที่แน่นอนในซอร์ส
 SourceEditingText.ContentSelectionUnchanged	เนื้อหาที่เลือกไม่เปลี่ยนแปลง
 SourceEditingText.EditableDraft	ฉบับร่างที่แก้ไขได้
@@ -4951,7 +4951,7 @@ StyleEngineErrors.SelectAnXHTMLParagraph	เลือกย่อหน้า XH
 StyleEngineErrors.SelectDirectFormattingProperties	เลือกคุณสมบัติการจัดรูปแบบโดยตรงที่รองรับและมีค่าอย่างน้อยหนึ่งรายการ
 StyleEngineErrors.StyleNameAlreadyUsed	มีสไตล์อื่นชื่อ {0} อยู่แล้ว
 StyleEngineErrors.StyleNameAndIdLimits	สไตล์ต้องมีชื่อยาวไม่เกิน {0} อักขระและ ID ที่คงที่
-StyleEngineErrors.StyleUpdateAppearanceUnavailable	แบบจำลอง CSS ที่รองรับไม่สามารถยืนยันได้ว่าลักษณะจะเหมือนเดิมหลังล้างการแทนที่เฉพาะที่ ไม่ได้นำการเปลี่ยนแปลงใดไปใช้
+StyleEngineErrors.StyleUpdateAppearanceUnavailable	แบบจำลอง CSS ที่รองรับไม่สามารถยืนยันได้ว่าลักษณะจะเหมือนเดิมหลังล้างการกำหนดเฉพาะที่ ไม่ได้นำการเปลี่ยนแปลงใดไปใช้
 StyleEngineErrors.StyleUpdateTargetChanged	เนื้อหาที่เลือกหรือสไตล์ที่มีชื่อเปลี่ยนไปขณะเตรียมการอัปเดต แสดงตัวอย่างส่วนที่เลือกปัจจุบันอีกครั้ง
 StyleEngineErrors.SubtitleStyle	ชื่อเรื่องรอง
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	เอกสารเปลี่ยนไปขณะใช้สไตล์ เก็บฉบับร่างของคุณไว้ตามเดิมแล้ว เลือกย่อหน้าแล้วลองใหม่
@@ -4991,7 +4991,7 @@ SynchronizationText.SyncScrolling	ซิงค์การเลื่อน
 SynchronizationText.Synchronization	การซิงค์
 SynchronizationText.SynchronizationFailed	การซิงค์ล้มเหลว: {0}
 SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	บานหน้าต่างที่ใช้งานอยู่ไม่ได้อยู่ในกลุ่มการซิงค์ที่แสดง
-TypographyErrors.ApplyTypographyCorrection	นำการแก้ไขตัวพิมพ์ที่ตรวจทานแล้วไปใช้
+TypographyErrors.ApplyTypographyCorrection	นำการแก้ไขการจัดตัวอักษรที่ตรวจทานแล้วไปใช้
 TypographyErrors.AsciiFoldingChange	การสะกดแบบ ASCII
 TypographyErrors.AsciiFoldingLossy	สูญเสียข้อมูล: การสะกดแบบ ASCII ตัดเครื่องหมายหรือตัวอักษรที่คืนค่าจากการสะกดนั้นไม่ได้
 TypographyErrors.AsciiFoldingNoSpelling	คงไว้ตามเดิม: คำนี้มีตัวอักษรที่ไม่มีการสะกดแบบ ASCII
@@ -5163,10 +5163,10 @@ UiText.WorkspacePrintTitle	พิมพ์ / เรียงพิมพ์
 UiText.WorkspaceStructureTitle	โครงสร้าง
 UiText.WorkspaceReviewTitle	ตรวจทาน / พิสูจน์อักษร
 UiText.WorkspacePublishingTitle	การเผยแพร่
-UiText.WorkspaceStylesTitle	สไตล์ / การจัดตัวพิมพ์
+UiText.WorkspaceStylesTitle	สไตล์ / การจัดตัวอักษร
 UiText.WorkspaceReferencesTitle	รายการอ้างอิง / การวิจัย
 UiText.WorkspaceAccessibilityTitle	การช่วยการเข้าถึง
-UiText.WorkspaceAutomationTitle	ระบบอัตโนมัติ
+UiText.WorkspaceAutomationTitle	การทำงานอัตโนมัติ
 UiText.WorkspaceDesignerTitle	ตัวออกแบบพื้นที่ทำงาน
 UiText.WorkspaceCommandTitle	พื้นที่ทำงาน {0}
 UiText.WorkspaceAlreadyOpen	พื้นที่ทำงาน {0} เปิดอยู่แล้ว
@@ -5298,10 +5298,10 @@ WorkspaceModelErrors.DrawOnTextToAddInk	วาดบนย่อหน้าเ�
 WorkspaceModelErrors.InvalidAutocorrectRule	ป้อนภาษาที่ถูกต้อง คำที่จะแทนที่หนึ่งคำ และข้อความแทนที่ที่ใช้ได้
 WorkspaceModelErrors.InvalidNonbreakingWord	คำที่ยึดติดกับคำถัดไปต้องไม่ว่างและไม่มีช่องว่าง
 WorkspaceModelErrors.InvalidProofingTerm	ป้อนคำที่ไม่ว่างและมีตัวอักษร
-WorkspaceModelErrors.InvalidTypographyOptions	การตั้งค่าการแก้ไขตัวพิมพ์ไม่ถูกต้อง
+WorkspaceModelErrors.InvalidTypographyOptions	การตั้งค่าการแก้ไขการจัดตัวอักษรไม่ถูกต้อง
 WorkspaceModelErrors.InvalidTypographySubstitution	ป้อนรูปแบบตามตัวอักษรที่ไม่ว่างและข้อความแทนที่ที่ถูกต้อง โดยเขียนแบบ เดิม => ใหม่
 WorkspaceModelErrors.ProofingReplacementNotOffered	สิ่งที่พบนี้ไม่ได้เสนอข้อความแทนที่ดังกล่าว
-WorkspaceModelErrors.SelectTextToAnnotate	เลือกข้อความที่จะใส่คำอธิบายประกอบก่อน
+WorkspaceModelErrors.SelectTextToAnnotate	เลือกข้อความที่จะเพิ่มคำอธิบายประกอบก่อน
 WorkspaceModelErrors.SelectTypographyCorrections	เลือกการแก้ไขอย่างน้อยหนึ่งรายการก่อนแสดงตัวอย่าง
 WorkspaceModelErrors.TypographyLanguageRequired	เลือกแท็กภาษาที่ถูกต้องสำหรับการแก้ไขเครื่องหมายคำพูด การยึดคำ หรือ OCR
 ZoteroDesktopErrors.CredentialStoreRefused	ที่เก็บข้อมูลประจำตัวของระบบปฏิเสธคำขอหรือดำเนินการไม่สำเร็จ
