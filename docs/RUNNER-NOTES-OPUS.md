@@ -86,6 +86,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   bookmarks, notes and links are jumps. The turn of a page is none.
 - **Arriving.** `ReadingPositions` tells three ways apart. *Go* puts a place at the top of the view, and the beginning of a chapter with the line that names it. *Reveal* only brings a result into
   sight. *Return* restores a viewport. Reading on by a turn, the wheel or a key ends the stay at the place.
+- **At the beginning.** A view put the first line of its place at the top edge, so a reader at the beginning of a book or a page lost the margin above it with the next refresh: the page moved by 57
+  pixels. The first place of a sheet is now shown from the edge of the sheet. Two books that are compared are still aligned by their text, as the approved picture `compare-two-way` shows, and a
+  screen that the margin would fill by half begins with the text.
 - **`HeadingNavigator`** goes through the headings of the drafts in reading order, across the chapters, whether the contents name them or not.
 - **Names without a colour.** The bar of the clean screen (#439) and the swatches of the style editor named `Studio.Panel` and `Studio.Line`, which no theme has. Avalonia reports nothing then:
   the book showed through the bar, and neither had a border. The bar now has its colours, and a policy (`EveryNamedResourceExists`) compares every name in the styles and in the code with the

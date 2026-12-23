@@ -172,6 +172,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void ContentsByTouch( int width, int height ) => _suite.ContentsByTouch( width, height );
 
+    // Issue #623 ("secondary view can choose Code/Split/Design independently", "Verify … SingleView behavior"), with the targets and the report of #573, criteria 1 and 4.
+    [ AvaloniaTheory( DisplayName = "A finger chooses what the second view of a document shows and returns a floating document to the pane" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void DocumentViewsByTouch( int width, int height ) => _suite.DocumentViewsByTouch( width, height );
+
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]
     public void TypingInTools() => _suite.TypingInTools();

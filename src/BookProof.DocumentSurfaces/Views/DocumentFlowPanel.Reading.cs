@@ -20,8 +20,11 @@ public sealed partial class DocumentFlowPanel
     /// <summary>The tops of the bands of reading columns; none in one column and on sheets.</summary>
     private IReadOnlyList<double> _bands = [];
 
-    /// <summary>Whether the text stands in bands of reading columns, which are always shown whole.</summary>
-    public bool ShowsBands => _bands.Count > 0;
+    /// <summary>Whether the page stands in a comparison, which aligns the text of its books, whatever stands above it on either side.</summary>
+    public bool Compared { get; init; }
+
+    /// <summary>Whether a place is shown by its text alone: in a comparison, and in bands of reading columns, which are always shown whole.</summary>
+    public bool TextLeads => Compared || _bands.Count > 0;
 
     /// <summary>The place that waits for the end of a layout which moved it.</summary>
     private ReadingPlace? _pendingPlace;
@@ -152,20 +155,21 @@ public sealed partial class DocumentFlowPanel
 
     /// <summary>
     /// Shows the given share of a block at the top of the viewport. In reading columns the whole band that holds it is shown, unless the reader had left the bands.
-    /// The first place on a sheet is shown from the edge of the sheet, so a reader at the beginning of the book or of a page stays there (#414).
+    /// Where the text does not lead, the first place on a sheet is shown from the edge of the sheet, so a reader at the beginning of the book or of a page stays there (#414).
+    /// A viewport that the margin would fill for the most part, as on a phone that is held sideways, begins with the place itself.
     /// </summary>
     public void ShowBlock( ScrollViewer scroll, Control block, double fraction, bool offBand )
     {
         var item = block.GetSelfAndVisualAncestors().OfType<Control>().Select( Children.IndexOf ).First( index => index >= 0 ) - DecoratorCount;
         if ( item >= _positions.Count )
             return;
-        if ( !offBand && fraction <= 0 && !ShowsBands && SheetEdge( item, block ) is { } edge )
+        var top = ( block.TranslatePoint( default, this )?.Y ?? 0 ) + fraction * block.Bounds.Height;
+        if ( !offBand && fraction <= 0 && !TextLeads && SheetEdge( item, block ) is { } edge && top - edge < scroll.Viewport.Height / 2 )
         {
             scroll.Offset = scroll.Offset.WithY( edge );
             return;
         }
 
-        var top = ( block.TranslatePoint( default, this )?.Y ?? 0 ) + fraction * block.Bounds.Height;
         Show( scroll, new( item, ( top - _positions[ item ].Top ) / Math.Max( 1, _positions[ item ].Height ), offBand ? 0 : null ) );
     }
 

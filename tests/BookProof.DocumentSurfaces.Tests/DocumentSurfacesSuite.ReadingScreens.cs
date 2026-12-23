@@ -85,6 +85,7 @@ public sealed partial class DocumentSurfacesSuite
         {
             Workspace =
             {
+                Mode = WorkMode.Edit,
                 Flow = flow
             }
         };
@@ -98,6 +99,10 @@ public sealed partial class DocumentSurfacesSuite
         Assert.Equal( flow == DocumentFlow.Pages ? 2 : 1, page.Flow.PageCount );
         Assert.Equal( flow == DocumentFlow.Pages ? margin : 0, ShownAt( opening, offBand: false ), 1.0 );
         Assert.Equal( 0, ShownAt( opening + 1, offBand: false ), 1.0 );
+        // On a phone that is held sideways the margin would leave no room for the text (#573, criterion 3).
+        page.Window.Height = margin;
+        page.Settle();
+        Assert.Equal( 0, ShownAt( 0, offBand: false ), 1.0 );
         return;
 
         double ShownAt( int index, bool offBand )
@@ -106,6 +111,25 @@ public sealed partial class DocumentSurfacesSuite
             page.Settle();
             return page.BoxOf( page.Document.Blocks[ index ] ).Top - page.BoxOf( page.Scroll ).Top;
         }
+    }
+
+    // #414 changes how the beginning of a chapter is shown and leaves the comparison as the owner approved it (Baselines/linux/compare-two-way.png, #646, #617): the synchronization aligns the text of the two
+    // books, so there the first paragraph stands at the top, whatever the chapter opens with.
+    [ AvaloniaFact( DisplayName = "In a comparison the beginning of the text stands at the top of the screen, as the synchronization aligns the two books" ) ]
+    public void AComparisonIsAlignedByItsText()
+    {
+        EditingSession session = new()
+        {
+            Workspace =
+            {
+                Mode = WorkMode.Compare
+            }
+        };
+        using InkPage page = new( string.Concat( Enumerable.Repeat( $"<p>{LongParagraph}</p>", 30 ) ), session );
+        page.Document.ScrollDesignBlock( page.Scroll, 0, 0, offBand: false );
+        page.Settle();
+        Assert.Equal( page.BoxOf( page.Scroll ).Top, page.BoxOf( page.Document.Blocks[ 0 ] ).Top, 1.0 );
+        Assert.True( page.Scroll.Offset.Y > 1 );
     }
 
     // #414 ("Reading progress") and #437: a bookmark and the progress name the first line that the screen shows whole. The viewport knows only how much of the paragraph is above the screen.

@@ -20,6 +20,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             Presentation = presentation,
             PagesProgressRightToLeft = TextDirection.PagesProgressRightToLeft( book ),
             ComparisonAlignment = alignment,
+            Compared = state.Mode == WorkMode.Compare,
             Paper = renderer.Paper,
             Edge = renderer.Edge,
             Ink = renderer.Ink

@@ -47,14 +47,14 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
 
     /// <summary>
     /// Scrolls to the given share of a block. Without <paramref name="offBand"/> reading columns show the whole band that holds it (#434), and the beginning of the first
-    /// block shows what the chapter opens with. In columns the text leads, because the line that names the chapter can end the column before it.
+    /// block shows what the chapter opens with. In a comparison and in columns the text leads: the line that names the chapter can end the column before it.
     /// </summary>
     public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction, bool offBand = true )
     {
         if ( scroll is not { Content: DocumentFlowPanel flow } )
             return null;
         var opening = !offBand && index == 0 && fraction <= 0 && Opening?.GetVisualAncestors().Contains( flow ) == true ? Opening : null;
-        var target = flow.ShowsBands ? ShownBlock( scroll, index ) ?? opening : opening ?? ShownBlock( scroll, index );
+        var target = flow.TextLeads ? ShownBlock( scroll, index ) ?? opening : opening ?? ShownBlock( scroll, index );
         if ( target is not null )
         {
             flow.ShowBlock( scroll, target, fraction, offBand );

@@ -4,7 +4,6 @@ using System.IO.Compression;
 using System.Text;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Modules;
@@ -183,17 +182,19 @@ public sealed partial class LexiconChecks
     // #653 and #646: the installed module supplies both the selection handler and its placements without either host. Since #440 the module brings the
     // Dictionary group of the Reading page itself, so the look-up's third place is in that group (ReadingGroup) and not on a surface of the host.
     [ Fact( DisplayName = "The dictionary module registers one handler for reading and editing" ) ]
-    public void DictionaryRegistration()
+    public Task DictionaryRegistration() => InLexiconFolder( folder =>
     {
-        var services = new ServiceCollection();
         var module = new DictionaryModule();
-        module.Register( services );
         var command = Assert.Single( module.Definitions, definition => definition.Id == "dictionary-lookup" );
         Assert.Equal( ContentCommandScope.All, command.RequiredContentScope );
-        Assert.Single( services, entry => entry.ServiceType == typeof( IStudioContentCommand ) && entry.ImplementationType == typeof( DictionaryLookupCommand ) );
+        // #668: the modal fallback and the command router must share a single lookup handler.
+        using var reader = new ReadingWindow( folder );
+        var lookup = Assert.Single( reader.Get<IEnumerable<IStudioContentCommand>>().OfType<DictionaryLookupCommand>() );
+        Assert.Same( reader.Get<DictionaryLookupCommand>(), lookup );
         Assert.True( module.Placements.All( item => item.Id == command.Id ) );
         Assert.True( module.Placements.Select( item => item.Surface ).ToHashSet().SetEquals( [ StudioCommandSurface.ProofingDictionaries, StudioCommandSurface.DesignText ] ) );
-    }
+        return Task.CompletedTask;
+    } );
 
     // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
     [ Fact( DisplayName = "Lexicon translates every interface template in both Serbian scripts" ) ]

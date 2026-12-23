@@ -81,7 +81,7 @@ public abstract partial class GuiSuite
         /// <summary>The lines of text of all blocks, from the top of each one to its bottom.</summary>
         internal ( double Top, double Bottom )[] Lines() => [ .. Blocks().SelectMany( block => block.GetSelfAndVisualDescendants().OfType<TextBlock>() ).SelectMany( text => TextLines.Of( text, Flow ) ) ];
 
-        internal bool Crosses( double top, double bottom ) => top < Top - 1 && bottom > Top + 1 || top < Bottom - 1 && bottom > Bottom + 1;
+        private bool Crosses( double top, double bottom ) => top < Top - 1 && bottom > Top + 1 || top < Bottom - 1 && bottom > Bottom + 1;
 
         internal double Top => Scroll.Offset.Y;
 

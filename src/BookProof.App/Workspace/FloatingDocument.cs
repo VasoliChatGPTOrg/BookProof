@@ -15,11 +15,13 @@ internal sealed class FloatingDocument( Window owner,
     Func<DocumentLocation, Control> header,
     Action redock )
 {
-    /// <summary>The window while it is open, tagged with the document it shows.</summary>
-    internal FloatingToolWindow? Window { get; private set; }
+    private OpenWindow? _open;
+
+    /// <summary>The window while it is open.</summary>
+    internal FloatingToolWindow? Window => _open?.Window;
 
     /// <summary>The window's view of the draft.</summary>
-    internal NativeCodeEditor? View { get; private set; }
+    internal NativeCodeEditor? View => _open?.View;
 
     /// <summary>
     /// Whether the document of the pane floats. Its window then opens or comes forward, and it closes once no document of the workspace
@@ -41,20 +43,17 @@ internal sealed class FloatingDocument( Window owner,
 
     private void Open( SourceBuffer buffer, FloatingDocumentView floating )
     {
-        if ( Window is { Tag: DocumentLocation shown } open && shown.Side == buffer.Side && shown.Path == buffer.Path )
+        // A project that was opened again has drafts of its own.
+        if ( _open is { } open && ReferenceEquals( open.Buffer, buffer ) )
         {
-            open.Activate();
+            open.Window.Activate();
             return;
         }
 
         Close();
         List<Action> release = [];
         var view = createView( buffer, release.Add );
-        DocumentLocation location = new( buffer.Side, buffer.Path );
-        FloatingToolWindow window = new( owner, buffer.Path, header( location ), view )
-        {
-            Tag = location
-        };
+        FloatingToolWindow window = new( owner, buffer.Path, header( new( buffer.Side, buffer.Path ) ), view );
         window.Place( floating.Bounds );
         window.Closing += ( _, _ ) =>
         {
@@ -72,13 +71,11 @@ internal sealed class FloatingDocument( Window owner,
 
             if ( !ReferenceEquals( Window, window ) )
                 return;
-            Window = null;
-            View = null;
+            _open = null;
             // Closing the window returns the document to the pane rather than closing it.
             redock();
         };
-        Window = window;
-        View = view;
+        _open = new( window, view, buffer );
         window.ShowTool();
         window.UpdateLayout();
         linked().RestorePlace( buffer, view, floating.View, DocumentViewport.PlaceIn( floating.View, EditorView.Code ) );
@@ -88,24 +85,24 @@ internal sealed class FloatingDocument( Window owner,
     internal void Close()
     {
         var window = Window;
-        Window = null;
-        View = null;
+        _open = null;
         window?.Close();
     }
 
     /// <summary>Records where the window stands and what it shows, as the workspace is captured for saving and as the window closes.</summary>
     internal void Capture()
     {
-        if ( Window is not { Tag: DocumentLocation shown } window || View is not { } view || state().FloatingDocument is not { } floating )
+        if ( _open is not { } open || state().FloatingDocument is not { } floating )
             return;
         state().FloatingDocument = floating with
         {
-            Bounds = window.CaptureBounds()
+            Bounds = open.Window.CaptureBounds()
         };
-        if ( linked().Session.FindBuffer( shown.Side, shown.Path ) is not { } buffer )
-            return;
-        linked().CapturePlace( buffer, view, floating.View );
+        linked().CapturePlace( open.Buffer, open.View, floating.View );
         floating.View.Reading = floating.View.CodeReading;
         floating.View.ActiveSubview = EditorView.Code;
     }
+
+    /// <summary>The window with its view of a draft.</summary>
+    private sealed record OpenWindow( FloatingToolWindow Window, NativeCodeEditor View, SourceBuffer Buffer );
 }
