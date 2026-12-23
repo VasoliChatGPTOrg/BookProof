@@ -5,7 +5,7 @@ Every version BookProof builds with is named once: NuGet packages and the C# lan
 check packages in `tests/browser/package.json` with its committed lockfile. This page records which version is
 selected, what is available and why a newer release is not taken.
 
-Last checked: 3 December 2026.
+Last checked on 3 December 2026. The SDK and bundled runtime were checked again on 23 December 2026.
 
 ## Keeping it current
 
@@ -23,14 +23,14 @@ Last checked: 3 December 2026.
 
 | Dependency | Selected | Latest stable | License | Source |
 |---|---|---|---|---|
-| .NET SDK / runtime | 11.0.100 / 11.0.0 | 11.0.100 / 11.0.0 | MIT | [dotnet/core release metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json) |
+| .NET SDK / runtime | 11.0.101 / 11.0.1 | 11.0.101 / 11.0.1 | MIT | [dotnet/core release metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json) |
 | Avalonia family | 12.2.1 | 12.2.1 | MIT | NuGet `Avalonia` |
 | AvaloniaEdit | 12.0.0 | 12.0.0 | MIT | NuGet `Avalonia.AvaloniaEdit` |
 | AngleSharp | 1.11.0 | 1.11.0 | MIT | NuGet `AngleSharp` |
 | AngleSharp.Css | 1.6.0 | 1.6.0 | MIT | NuGet `AngleSharp.Css` |
 | DiffPlex | 1.9.0 | 1.9.0 | Apache-2.0 | NuGet `DiffPlex` |
 | Microsoft.Extensions configuration, DI, options | 11.0.0 | 11.0.0 | MIT | NuGet |
-| Microsoft.CodeAnalysis.CSharp (generators, tests) | 5.12.0 | 5.12.0 | MIT | NuGet; the compiler of SDK 11.0.100 |
+| Microsoft.CodeAnalysis.CSharp (generators, tests) | 5.12.0 | 5.12.0 | MIT | NuGet; the compiler of SDK 11.0.101 |
 | SkiaSharp and its native assets | 4.159.0 | 4.159.0 | MIT | NuGet `SkiaSharp` |
 | HarfBuzzSharp and its native assets | 14.4.0.202 | 15.0.0.100 | MIT | NuGet `HarfBuzzSharp` |
 | Svg.Skia | 5.2.5 | 5.2.5 | MIT | NuGet `Svg.Skia` |
