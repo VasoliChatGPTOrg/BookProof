@@ -18,7 +18,7 @@ public sealed partial class WorkflowTests
 
         foreach ( var job in new[]
         {
-            Jobs[ "prepare" ], worker[ "jobs" ][ "verify" ], Jobs[ "intermodule-tests" ], Jobs[ "module-macos" ]
+            Jobs[ "prepare" ], worker[ "jobs" ][ "verify" ], Jobs[ "intermodule-tests" ]
         } )
         {
             var restore = Assert.Single( Steps( job ),
@@ -26,6 +26,12 @@ public sealed partial class WorkflowTests
                 && Field( step[ "with" ], "path" ) is not ( ".bookproof/last-composition.json" or ".bookproof/semantic-cache" ) );
             Assert.Equal( "${{ !inputs.rebuild_modules }}", Field( restore, "if" ) );
         }
+
+        // #675. Native suites restore each pass marker inside the composite action.
+        var marker = Assert.Single( NativeSteps(),
+            step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true );
+        Assert.Equal( ".bookproof/module-macos.pass", Field( marker[ "with" ], "path" ) );
+        Assert.Equal( "${{ inputs.reuse == 'true' }}", Field( marker, "if" ) );
     }
 
     // #703. A manual clean build must never reuse scoped analysis. Never publish evidence from untrusted branches.
