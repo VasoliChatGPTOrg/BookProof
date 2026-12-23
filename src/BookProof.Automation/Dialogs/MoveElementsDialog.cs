@@ -33,6 +33,8 @@ public sealed class MoveElementsDialog : DialogView
     {
         _request = request;
         Title = ControlsText.MoveElements;
+        CanResize = true;
+        Classes.Add( StudioClasses.MoveElementsDialog );
         _source = Forms.TextField( "MoveSource", "", AutomationText.MoveSourceSelector );
         _destination = Forms.TextField( "MoveDestination", "", AutomationText.MoveDestinationSelector );
         DialogOption<HtmlMovePosition>[] positions =

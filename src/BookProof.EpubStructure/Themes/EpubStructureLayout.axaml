@@ -46,6 +46,11 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ContentsDialog.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ContentsDialog.MinHeight}" />
   </Style>
+  <!-- #63: the page list and the manifest took three quarters of the screen, the size that a system gives to a window without one. -->
+  <Style Selector="Window.studio-package-list-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ContentsDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ContentsDialog.Height}" />
+  </Style>
   <Style Selector="Window.studio-file-name-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FileNameDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.FileNameDialog.Height}" />

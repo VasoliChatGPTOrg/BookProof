@@ -190,10 +190,12 @@ public static class StudioClasses
     public const string Locked = "locked";
     public const string Logo = "studio-logo";
     public const string MetadataDialog = "studio-metadata-dialog";
+    public const string MoveElementsDialog = "studio-move-elements-dialog";
     public const string Muted = "studio-muted";
     public const string NoteBody = "studio-note-body";
     public const string OptimizationSource = "studio-optimization-source";
     public const string Outline = "studio-outline";
+    public const string PackageListDialog = "studio-package-list-dialog";
     public const string PageMarkerDialog = "studio-page-marker-dialog";
     public const string PaletteSample = "studio-palette-sample";
     public const string PaneMode = "studio-pane-mode";
@@ -283,6 +285,7 @@ public static class StudioClasses
     public const string ReadingForm = "studio-reading-form";
     public const string ReadingReset = "studio-reading-reset";
     public const string ReadingSample = "studio-reading-sample";
+    public const string RecoveryDialog = "studio-recovery-dialog";
     public const string RenameStyleDialog = "studio-rename-style-dialog";
     public const string ReplacePdfDialog = "studio-replace-pdf-dialog";
     public const string ReplacePreviewAfter = "studio-replace-preview-after";

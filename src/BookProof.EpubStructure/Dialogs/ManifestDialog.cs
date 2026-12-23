@@ -15,6 +15,8 @@ public sealed class ManifestDialog : DialogView
     {
         _items = [ .. form.Items ];
         Title = EpubStructureText.RibbonManifest;
+        CanResize = true;
+        Classes.Add( StudioClasses.PackageListDialog );
         _summary = Forms.Register( "ManifestSummary", WrappedText( string.Empty ) );
         _apply = Forms.Register( "ManifestApply", Forms.PrimaryButton( EpubStructureText.ApplyManifest, () => _items.ToImmutableArray() ) );
         _problems = [ .. _items.Select( ( _, index ) => Forms.Register( "ManifestProblem-" + index, WrappedText( string.Empty ) ) ) ];
