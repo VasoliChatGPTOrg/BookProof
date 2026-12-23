@@ -373,7 +373,9 @@ public abstract partial class GuiSuite : IDisposable
     /// </summary>
     private protected static void RunDueWork()
     {
-        Dispatcher.UIThread.Post( static () => { } );
+        Dispatcher.UIThread.Post( static () =>
+        {
+        } );
         Dispatcher.UIThread.RunJobs();
     }
 
