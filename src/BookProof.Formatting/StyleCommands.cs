@@ -99,35 +99,36 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
     {
         LibraryCommands = router.RegisterGroup( () =>
         {
-            router.Register( Modify, () => library.Edit( Modify, selected() ), revisionUnavailable );
+            RegisterStyle( Modify, ModifyPrefix, id => library.Edit( Modify, id ), revisionUnavailable );
             router.Register( New, () => library.Edit( New, selected() ), revisionUnavailable );
-            router.Register( Duplicate, () => library.Edit( Duplicate, selected() ), revisionUnavailable );
-            router.Register( Delete, () => library.Delete( selected() ), revisionUnavailable );
+            RegisterStyle( Duplicate, DuplicatePrefix, id => library.Edit( Duplicate, id ), revisionUnavailable );
+            RegisterStyle( Delete, DeletePrefix, library.Delete, revisionUnavailable );
             router.Register( Usage, library.Usage, revisionUnavailable );
             router.Register( RemoveUnused, library.RemoveUnused, revisionUnavailable );
-            router.Register( FindInstances, () => library.FindInstances( selected() ), revisionUnavailable );
+            RegisterStyle( FindInstances, InstancesPrefix, library.FindInstances, revisionUnavailable );
             router.Register( Inventory, library.Inventory, revisionUnavailable );
             router.Register( Replace, library.Replace, revisionUnavailable );
             router.Register( Merge, library.Merge, revisionUnavailable );
             router.Register( Import, library.Import, revisionUnavailable );
             router.Register( Export, library.Export, ExportUnavailable );
-            router.Register( Rename, () => library.Rename( selected() ), revisionUnavailable );
+            RegisterStyle( Rename, RenamePrefix, library.Rename, revisionUnavailable );
             router.Register( Themes, library.Themes, revisionUnavailable );
             router.Register( Optimize, library.Optimize, revisionUnavailable );
-            router.RegisterPrefix( RenamePrefix, id => library.Rename( id[ RenamePrefix.Length .. ] ), revisionUnavailable );
-            router.RegisterPrefix( ModifyPrefix, id => library.Edit( Modify, id[ ModifyPrefix.Length .. ] ), revisionUnavailable );
-            router.RegisterPrefix( DuplicatePrefix, id => library.Edit( Duplicate, id[ DuplicatePrefix.Length .. ] ), revisionUnavailable );
-            router.RegisterPrefix( DeletePrefix, id => library.Delete( id[ DeletePrefix.Length .. ] ), revisionUnavailable );
-            router.RegisterPrefix( InstancesPrefix, id => library.FindInstances( id[ InstancesPrefix.Length .. ] ), revisionUnavailable );
         } );
 
         SelectionCommands = router.RegisterGroup( () =>
         {
-            router.Register( Update, () => selection.Update( selected() ), ParagraphUnavailable );
+            RegisterStyle( Update, UpdatePrefix, selection.Update, ParagraphUnavailable );
             router.Register( FromSelection, selection.Create, ParagraphUnavailable );
-            router.RegisterPrefix( UpdatePrefix, id => selection.Update( id[ UpdatePrefix.Length .. ] ), ParagraphUnavailable );
             router.RegisterPrefix( SelectPrefix, id => selection.Apply( id[ SelectPrefix.Length .. ] ), ParagraphUnavailable );
         } );
+        return;
+
+        void RegisterStyle( string command, string prefix, Func<string, Task> run, Func<string?> unavailable )
+        {
+            router.Register( command, () => run( selected() ), unavailable );
+            router.RegisterPrefix( prefix, id => run( id[ prefix.Length .. ] ), unavailable );
+        }
     }
 
     private string? ExportUnavailable() => revisionUnavailable() ?? fileWriteUnavailable();

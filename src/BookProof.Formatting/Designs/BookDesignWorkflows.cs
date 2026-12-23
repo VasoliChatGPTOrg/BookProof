@@ -120,11 +120,8 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>
     public async Task ChooseColorsAsync()
     {
-        BookPaletteOption[] options =
-        [
-            .. BookColorPresets.All.Select( preset => new BookPaletteOption( preset.Key, preset.Name ) ),
-            .. BookPalette.CustomPalettes( host.Session.Project.After! ).Select( palette => new BookPaletteOption( CustomPalettePrefix + palette.Name, palette.Name ) )
-        ];
+        BookPaletteOption[] options = [ .. PresetPalettes().Concat( CustomPalettes( host.Session.Project.After! ) )
+            .Select( entry => new BookPaletteOption( entry.Key, entry.Palette.Name ) ) ];
         if ( await dialogs.ChoosePaletteAsync( options ) is { } key )
         {
             await ApplyColorsAsync( key );
@@ -138,14 +135,19 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
     public async Task ApplyColorsAsync( string key )
     {
         var target = _targets.Capture();
-        var palette = key.StartsWith( CustomPalettePrefix, StringComparison.Ordinal )
-            ? BookPalette.CustomPalettes( target.Book ).FirstOrDefault( entry => entry.Name == key[ CustomPalettePrefix.Length .. ] )
-            : BookColorPresets.All.Where( preset => preset.Key == key ).Select( preset => new BookDesignPalette( preset.Name, preset.Colors ) ).FirstOrDefault();
+        var palettes = key.StartsWith( CustomPalettePrefix, StringComparison.Ordinal ) ? CustomPalettes( target.Book ) : PresetPalettes();
+        var palette = palettes.FirstOrDefault( entry => entry.Key == key ).Palette;
         if ( palette is null || !_targets.IsCurrent( target ) )
             return;
         await host.Session.ApplyBookPaletteAsync( palette );
         await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.BookColorsApplied, palette.Name ) );
     }
+
+    private static IEnumerable<( string Key, BookDesignPalette Palette )> PresetPalettes() =>
+        BookColorPresets.All.Select( preset => ( preset.Key, new BookDesignPalette( preset.Name, preset.Colors ) ) );
+
+    private static IEnumerable<( string Key, BookDesignPalette Palette )> CustomPalettes( Book book ) =>
+        BookPalette.CustomPalettes( book ).Select( palette => ( CustomPalettePrefix + palette.Name, palette ) );
 
     private async Task ChangeAsync( string id, BookThemeOperation operation )
     {
