@@ -221,5 +221,15 @@ public sealed partial class PrintChecks
         Assert.True( Math.Abs( columns.ColumnDefinitions[ 0 ].ActualWidth / ( columns.ColumnDefinitions[ 0 ].ActualWidth + columns.ColumnDefinitions[ 2 ].ActualWidth ) - weights[ 0 ] ) < 0.02
                && studio.State.PrintPreviewWeights().SequenceEqual( weights ),
             "The Print workspace did not restore the preview pane's own width" );
+
+        // Issue #688, from #591 ("The pane widths are not part of the layout presets"): a saved Edit layout brings its widths back, also after a
+        // reset has evened them out, and a Compare layout does not touch them.
+        Execute( studio, "layout-save", "layout-reset" );
+        Assert.Equal( [ .5, .5 ], studio.State.PrintPreviewWeights() );
+        Execute( studio, "layout-edit" );
+        Assert.Equal( weights, studio.State.PrintPreviewWeights() );
+        studio.State.PrintPreviewPaneWeights = [ 1, 3 ];
+        Execute( studio, "layout-compare" );
+        Assert.Equal( [ .25, .75 ], studio.State.PrintPreviewWeights() );
     }
 }

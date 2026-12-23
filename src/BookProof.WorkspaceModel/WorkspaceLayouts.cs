@@ -64,6 +64,13 @@ public sealed class WorkspaceLayoutPreset
     public StudioRibbonTab RibbonTab { get; init; } = StudioRibbonTab.Compare;
     public List<double> TwoWayWeights { get; set; } = [ .5, .5 ];
     public List<double> ThreeWayWeights { get; init; } = [ 1d / 3, 1d / 3, 1d / 3 ];
+
+    /// <summary>
+    /// The widths of the Revision and the print preview (#591, #688). Only an Edit layout has them, because the preview stands in no other;
+    /// null leaves the widths as they are, as does a layout saved before they were part of it.
+    /// </summary>
+    public List<double>? PrintPreviewWeights { get; init; }
+
     public WorkspaceDockingState? Docking { get; init; }
     public WorkspaceToolLayout Tools { get; init; } = new();
     public Dictionary<BookSide, WorkspaceSourceLayout> Sources { get; init; } = [];
@@ -79,6 +86,7 @@ public static class WorkspaceLayouts
     {
         RibbonTab = WorkspaceTabs.DefaultRibbon( Mode( kind ) ),
         InspectorHidden = kind == WorkspaceLayoutKind.PdfCompare,
+        PrintPreviewWeights = kind == WorkspaceLayoutKind.Edit ? [ .5, .5 ] : null,
         Tools = new()
         {
             NavigatorTab = WorkspaceTabs.DefaultNavigator( Mode( kind ) ),
@@ -95,7 +103,8 @@ public static class WorkspaceLayouts
         var weights = new WorkspaceState
         {
             TwoWayPaneWeights = value.TwoWayWeights,
-            ThreeWayPaneWeights = value.ThreeWayWeights
+            ThreeWayPaneWeights = value.ThreeWayWeights,
+            PrintPreviewPaneWeights = value.PrintPreviewWeights ?? []
         };
         var result = new WorkspaceLayoutPreset
         {
@@ -107,7 +116,8 @@ public static class WorkspaceLayouts
             RibbonTab = WorkspaceTabs.NormalizeRibbon( value.RibbonTab ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
             TwoWayWeights = [ .. weights.SourcePaneWeights( 2 ) ],
-            ThreeWayWeights = [ .. weights.SourcePaneWeights( 3 ) ]
+            ThreeWayWeights = [ .. weights.SourcePaneWeights( 3 ) ],
+            PrintPreviewWeights = kind == WorkspaceLayoutKind.Edit && value.PrintPreviewWeights is not null ? [ .. weights.PrintPreviewWeights() ] : null
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
