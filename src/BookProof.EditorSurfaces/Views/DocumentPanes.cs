@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.EditorSurfaces;
@@ -154,12 +155,18 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
             IsVisible = bookSide is not null || role is not null,
             Classes = { StudioClasses.SourceBadge }
         };
+        var caption = ChromeText( title, StudioClasses.Strong );
+        var identity = new TrimmingRow( caption, icon, caption )
+        {
+            VerticalAlignment = VerticalAlignment.Center
+        };
         var header = new Grid
         {
-            ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" ),
-            Children = { Row( icon, Text( title, StudioClasses.Strong ) ) }
+            ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" )
         };
-        Place( header, new TrimmingRow( file, bookName, file, badge ), 0, 1 );
+        var labels = new TrimmingRow( file, identity, bookName, file, badge );
+        Grid.SetColumnSpan( labels, 2 );
+        header.Children.Add( labels );
         var heading = new Border
         {
             Classes = { StudioClasses.Source },
@@ -170,7 +177,9 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
         {
             if ( bookSide is { } side )
             {
-                Place( header, PaneEditorModes( side ), 0, 2 );
+                var modes = PaneEditorModes( side );
+                Place( header, modes, 0, 2 );
+                header.SizeChanged += ( _, size ) => FitModes( modes, size.NewSize.Width );
                 heading.Name = $"Studio{side}SourceHeader";
                 bookName.Name = $"Studio{side}SourceBook";
                 file.Name = $"Studio{side}SourceFile";

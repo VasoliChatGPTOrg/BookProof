@@ -8,7 +8,7 @@ public sealed partial class ReviewWorkflow
 
     public CorrectionPanel Correction { get; } = new( names,
         host.State.Mode == WorkMode.Compare,
-        Row( host.Command( ReviewCommands.Restore, ReviewText.RestoreOriginal, "restore", false ),
+        WrappingRow( host.Command( ReviewCommands.Restore, ReviewText.RestoreOriginal, "restore", false ),
             host.Command( ReviewCommands.Apply, ReviewText.ApplyNext, "apply-next", true ),
             host.Command( ChangeQueueCommands.Reviewed, ReviewText.MarkReviewed, "reviewed", false ) ) );
 

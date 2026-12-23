@@ -420,6 +420,7 @@ public static class StudioClasses
     public const string WorkspaceDesignerDialog = "studio-workspace-designer-dialog";
     public const string WorkspaceDesignerPreview = "studio-workspace-designer-preview";
     public const string WorkspaceDesignerTabs = "studio-workspace-designer-tabs";
+    public const string WrappingRow = "studio-wrapping-row";
     public const string WrapRow = "studio-wrap-row";
 
     /// <summary>Names without a theme selector that identify controls for application behavior or GUI test automation.</summary>

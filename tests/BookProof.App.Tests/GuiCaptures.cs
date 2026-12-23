@@ -28,6 +28,7 @@ internal sealed class GuiCaptures
         captures.RibbonSurfaces();
         captures.Capture<ShellChecks>( "The component catalog renders every shared control in each state and application theme", ( checks, report ) => checks.CaptureComponentCatalog( report ) );
         captures.Capture<ShellChecks>( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme", ( checks, report ) => checks.CaptureRibbonTabs( report ) );
+        captures.Capture<ShellChecks>( "Each of the twelve workspaces renders as it opens in each application theme and in a narrow window", ( checks, report ) => checks.CaptureWorkspaces( report ) );
         captures.Capture<ReferenceChecks>( "The reference import preview renders at the documented workspace widths and themes", ( checks, report ) => checks.CaptureReferenceImport( report ) );
         captures.Capture<ReferenceChecks>( "The Add citation dialog renders a composed cluster with its placement choice and preview in each application theme", ( checks, report ) => checks.CaptureCitationInsertion( report ) );
         captures.Capture<ReferenceChecks>( "The Sources pane renders a chosen record with its places, a lost citation and the bibliography in each application theme", ( checks, report ) => checks.CaptureReferenceSources( report ) );

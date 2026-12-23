@@ -280,6 +280,18 @@ public static class StudioControls
         return s;
     }
 
+    /// <summary>A row with the spacing of <see cref="Row"/> that goes on below where the controls do not fit beside each other (#471).</summary>
+    public static WrapPanel WrappingRow( params IEnumerable<Control> controls )
+    {
+        var row = new WrapPanel
+        {
+            Classes = { StudioClasses.WrappingRow },
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        row.Children.AddRange( controls );
+        return row;
+    }
+
     /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
     public static StackPanel Column( params Control[] controls )
     {
