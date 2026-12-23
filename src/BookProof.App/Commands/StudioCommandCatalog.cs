@@ -144,6 +144,7 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( AnnotationDisplayCommands.Margins, ReadingText.RibbonAnnotations ),
         .. Groups.Entries( SourcePageCommands.Definitions, ShellText.View ),
         .. Groups.Entries( BookNavigationCommands.History, ShellText.View ),
+        .. Groups.Entries( BookNavigationCommands.Headings, ReadingText.RibbonReading ),
         .. Groups.Entries( ReadingNavigationCommands.Definitions, ReadingText.RibbonReading ),
         .. Groups.Inspector,
         .. Groups.Columns,

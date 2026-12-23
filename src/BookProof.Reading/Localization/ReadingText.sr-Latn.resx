@@ -288,11 +288,17 @@
   <data name="ReadNextChapter" xml:space="preserve">
     <value>Sledeće poglavlje</value>
   </data>
+  <data name="ReadNextHeading" xml:space="preserve">
+    <value>Sledeći naslov</value>
+  </data>
   <data name="ReadNextScreen" xml:space="preserve">
     <value>Sledeći ekran</value>
   </data>
   <data name="ReadPreviousChapter" xml:space="preserve">
     <value>Prethodno poglavlje</value>
+  </data>
+  <data name="ReadPreviousHeading" xml:space="preserve">
+    <value>Prethodni naslov</value>
   </data>
   <data name="ReadPreviousScreen" xml:space="preserve">
     <value>Prethodni ekran</value>

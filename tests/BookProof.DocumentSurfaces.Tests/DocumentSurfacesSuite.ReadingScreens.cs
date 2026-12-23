@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Headless.XUnit;
 using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
@@ -70,6 +71,65 @@ public sealed partial class DocumentSurfacesSuite
     {
         ReadingScreens screens = new( [ new( 0, 950 ) ], 250, edge => edge is > 100 and < 900 ? ( 100, 900 ) : null );
         CheckTurns( screens, [ 0, 100, 350, 600, 850 ], [ 850, 650, 400, 150, 0 ] );
+    }
+
+    // #414 ("direct chapter/section picker", "Exact fragment navigation"). A reader who goes to the beginning of the text or of a sheet sees the margin above it, as after opening the book. Every other
+    // place stands at the top itself, and so does the exact place that a reader left.
+    [ AvaloniaTheory( DisplayName = "A place that begins the text or a sheet is shown with the margin above it, and every other one from its first line" ) ]
+    [ InlineData( DocumentFlow.Continuous ) ]
+    [ InlineData( DocumentFlow.Pages ) ]
+    public void BeginsWithTheMargin( DocumentFlow flow )
+    {
+        const int opening = 30;
+        EditingSession session = new()
+        {
+            Workspace =
+            {
+                Mode = WorkMode.Edit,
+                Flow = flow
+            }
+        };
+        var paragraphs = Enumerable.Repeat( $"<p>{LongParagraph}</p>", opening ).ToList();
+        using InkPage page = new( string.Concat( [ .. paragraphs, $"<p><span role=\"doc-pagebreak\" id=\"p2\" aria-label=\"2\"></span>{LongParagraph}</p>", .. paragraphs ] ), session );
+        Assert.Equal( 0, ShownAt( 7, offBand: false ), 1.0 );
+        var margin = ShownAt( 0, offBand: false );
+        Assert.True( margin > 1 && page.Scroll.Offset.Y == 0, $"The text begins {margin} below the top of the screen" );
+        Assert.Equal( 0, ShownAt( 0, offBand: true ), 1.0 );
+        // A sheet begins with the paragraph that carries the mark of a source page.
+        Assert.Equal( flow == DocumentFlow.Pages ? 2 : 1, page.Flow.PageCount );
+        Assert.Equal( flow == DocumentFlow.Pages ? margin : 0, ShownAt( opening, offBand: false ), 1.0 );
+        Assert.Equal( 0, ShownAt( opening + 1, offBand: false ), 1.0 );
+        // On a phone that is held sideways the margin would leave no room for the text (#573, criterion 3).
+        page.Window.Height = margin;
+        page.Settle();
+        Assert.Equal( 0, ShownAt( 0, offBand: false ), 1.0 );
+        return;
+
+        double ShownAt( int index, bool offBand )
+        {
+            page.Document.ScrollDesignBlock( page.Scroll, index, 0, offBand );
+            page.Settle();
+            return page.BoxOf( page.Document.Blocks[ index ] ).Top - page.BoxOf( page.Scroll ).Top;
+        }
+    }
+
+    // #414 changes how the beginning of a chapter is shown and leaves the comparison as the owner approved it (Baselines/linux/compare-two-way.png, #646, #617): the synchronization aligns the text of the two
+    // books, so there the first paragraph stands at the top, whatever the chapter opens with.
+    [ AvaloniaFact( DisplayName = "In a comparison the beginning of the text stands at the top of the screen, as the synchronization aligns the two books" ) ]
+    public void AComparisonIsAlignedByItsText()
+    {
+        EditingSession session = new()
+        {
+            Workspace =
+            {
+                Mode = WorkMode.Compare
+            }
+        };
+        using InkPage page = new( string.Concat( Enumerable.Repeat( $"<p>{LongParagraph}</p>", 30 ) ), session );
+        page.Document.ScrollDesignBlock( page.Scroll, 0, 0, offBand: false );
+        page.Settle();
+        Assert.Equal( page.BoxOf( page.Scroll ).Top, page.BoxOf( page.Document.Blocks[ 0 ] ).Top, 1.0 );
+        Assert.True( page.Scroll.Offset.Y > 1 );
     }
 
     /// <summary>The screens that a reader sees from the beginning of a text to its end, and from its last screen back.</summary>

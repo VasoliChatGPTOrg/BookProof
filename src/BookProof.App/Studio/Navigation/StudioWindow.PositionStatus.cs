@@ -34,6 +34,8 @@ public sealed partial class StudioWindow
 
         public ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading ) => Window.RenderedSheet( location, reading );
 
+        public void BookPlaceReached() => Window.Contents.Follow();
+
         public void Show( string text, string detail ) => Window.SetPositionText( text, detail );
 
         public string? Failure( Exception exception, string context ) => Window.OperationFailure( exception, ShellText.Document, context );

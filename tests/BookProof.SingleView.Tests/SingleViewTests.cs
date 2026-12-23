@@ -167,6 +167,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void ScreensByTouch( int width, int height ) => _suite.ScreensByTouch( width, height );
 
+    // Issue #414 ("Adaptive drawer on tablets/phones, no permanent panel in clean mode") and #436 ("three+ levels, scroll/keyboard/touch").
+    [ AvaloniaTheory( DisplayName = "A finger folds and scrolls the contents in front of the clean screen and beside the text, and a tap goes to the section" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void ContentsByTouch( int width, int height ) => _suite.ContentsByTouch( width, height );
+
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]
     public void TypingInTools() => _suite.TypingInTools();

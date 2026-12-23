@@ -129,6 +129,7 @@ public sealed partial class ReadingSuite
             var breaks = false;
             var clean = false;
             string? oneColumn = null;
+            var jumps = 0;
             ReadingActions actions = new( () => Toggle( ref justified ),
                 () => Toggle( ref breaks ),
                 () => oneColumn,
@@ -136,7 +137,14 @@ public sealed partial class ReadingSuite
                 ( _, first ) => edges.Add( first ),
                 Turn,
                 message => status = message,
-                () => clean = !clean );
+                () => clean = !clean )
+            {
+                Go = location =>
+                {
+                    jumps ++;
+                    return OpenChapter( location );
+                }
+            };
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
             Assert.True( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
             Assert.Equal( "WorkspaceNotIncluded", await router.ExecuteAsync( "read-first" ) );
@@ -161,6 +169,9 @@ public sealed partial class ReadingSuite
             Assert.True( await router.ExecuteAsync( "read-next-chapter" ) is null && status == "ReadAtLastChapter" );
             Assert.True( await router.ExecuteAsync( "read-previous-chapter" ) is null && state.ActivePath == Start );
             Assert.True( await router.ExecuteAsync( "read-last" ) is null && state.ActivePath == End && edges is [ true, false ] );
+
+            // #414 ("back/forward navigation history"). Each chapter that opened is a jump, so Back leads out of it. The turns below are none, not even into the next chapter.
+            Assert.Equal( 5, jumps );
             turned = ScreenTurn.NotReading;
             Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && direction == - 1 && status == "ReadOpenDesignFirst" );
             status = null;
@@ -178,6 +189,7 @@ public sealed partial class ReadingSuite
             state.Scope = BookViewScope.EntireEpub;
             status = null;
             Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && status == "ReadAtFirstChapter" && state.ActivePath == End && edges.Count == 4 );
+            Assert.Equal( 5, jumps );
 
             // #414 ("optionally break the next column/reading segment at source page boundaries"). One column has nothing to break.
             Assert.True( await router.ExecuteAsync( "reading-break-at-pages" ) is null && breaks && justified );

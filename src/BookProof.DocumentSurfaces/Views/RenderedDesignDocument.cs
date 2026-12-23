@@ -21,6 +21,9 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
     /// <summary>The pictures that stand between the blocks.</summary>
     public Dictionary<IElement, Control> Pictures { get; } = new( ReferenceEqualityComparer.Instance );
 
+    /// <summary>What the chapter begins with in the flow (#414): the line that names it in the whole book, otherwise its first item, which can be a picture.</summary>
+    public Control? Opening { get; set; }
+
     /// <summary>The blocks and pictures of the document with the controls that show them, which are what a reader can draw on.</summary>
     public IEnumerable<( IElement Element, Control Host )> InkHosts => Blocks.Select( block => ( Model.Blocks[ block.Key ], block.Value ) )
         .Concat( Pictures.Select( picture => ( picture.Key, picture.Value ) ) );
@@ -42,12 +45,21 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         return block;
     }
 
-    /// <summary>Scrolls to the given share of a block. Without <paramref name="offBand"/> reading columns show the whole band that holds it (#434).</summary>
+    /// <summary>
+    /// Scrolls to the given share of a block. Without <paramref name="offBand"/> reading columns show the whole band that holds it (#434), and the beginning of the first
+    /// block shows what the chapter opens with. In a comparison and in columns the text leads: the line that names the chapter can end the column before it.
+    /// </summary>
     public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction, bool offBand = true )
     {
-        if ( ShownBlock( scroll, index ) is not { } target )
+        if ( scroll is not { Content: DocumentFlowPanel flow } )
             return null;
-        ( ( DocumentFlowPanel ) scroll!.Content! ).ShowBlock( scroll, target, fraction, offBand );
+        var opening = !offBand && index == 0 && fraction <= 0 && Opening?.GetVisualAncestors().Contains( flow ) == true ? Opening : null;
+        var target = flow.TextLeads ? ShownBlock( scroll, index ) ?? opening : opening ?? ShownBlock( scroll, index );
+        if ( target is not null )
+        {
+            flow.ShowBlock( scroll, target, fraction, offBand );
+        }
+
         return target;
     }
 

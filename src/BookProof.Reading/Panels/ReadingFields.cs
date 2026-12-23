@@ -294,6 +294,7 @@ public sealed class ReadingFields( IReadingFieldHost host )
     {
         if ( host.Scroll( side ) is not { } scroll )
             return;
+        host.EndReveal( side );
         if ( atStart )
         {
             scroll.ScrollToHome();
@@ -304,6 +305,11 @@ public sealed class ReadingFields( IReadingFieldHost host )
         }
     }
 
-    public ScreenTurn TurnScreen( BookSide side, int direction ) => host.Scroll( side ) is not { Content: DocumentFlowPanel flow } ? ScreenTurn.NotReading
-        : flow.TurnScreen( direction ) ? ScreenTurn.Turned : ScreenTurn.AtEnd;
+    public ScreenTurn TurnScreen( BookSide side, int direction )
+    {
+        if ( host.Scroll( side ) is not { Content: DocumentFlowPanel flow } )
+            return ScreenTurn.NotReading;
+        host.EndReveal( side );
+        return flow.TurnScreen( direction ) ? ScreenTurn.Turned : ScreenTurn.AtEnd;
+    }
 }

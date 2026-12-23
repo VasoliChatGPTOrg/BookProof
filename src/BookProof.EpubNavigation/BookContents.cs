@@ -55,34 +55,39 @@ public static partial class BookContents
     private static ImmutableArray<ContentsEntry> FromHeadings( Book book, Func<string, string> source )
     {
         var entries = ImmutableArray.CreateBuilder<ContentsEntry>();
-        var parser = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        } );
         foreach ( var document in book.Documents )
         {
-            using var dom = parser.ParseDocument( source( document.Path ) );
-            var headings = dom.All
-                .Where( element => HtmlGrammar.Headings.Contains( element.LocalName ) && element.SourceReference is not null )
-                .Select( element => ( Element: element, Label: Whitespace().Replace( element.TextContent, " " ).Trim() ) )
-                .Where( heading => heading.Label.Length > 0 )
-                .ToArray();
-            if ( headings.Length == 0 )
+            var headings = Headings( document.Path, source( document.Path ) );
+            if ( headings.IsEmpty )
             {
                 entries.Add( new( Path.GetFileName( document.Path ), document.Path, null, 0 ) );
-                continue;
             }
 
-            var top = headings.Min( heading => Level( heading.Element.LocalName ) );
-            entries.AddRange( headings.Select( heading => new ContentsEntry( heading.Label,
-                document.Path,
-                string.IsNullOrEmpty( heading.Element.Id ) ? null : heading.Element.Id,
-                Level( heading.Element.LocalName ) - top )
-            {
-                SourceOffset = heading.Element.SourceReference!.Position.Index
-            } ) );
+            entries.AddRange( headings );
         }
         return entries.ToImmutable();
+    }
+
+    /// <summary>The headings of one document in reading order. The highest level in it has the depth 0.</summary>
+    public static ImmutableArray<ContentsEntry> Headings( string path, string source )
+    {
+        using var dom = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
+        var headings = dom.All
+            .Where( element => HtmlGrammar.Headings.Contains( element.LocalName ) && element.SourceReference is not null )
+            .Select( element => ( Element: element, Label: Whitespace().Replace( element.TextContent, " " ).Trim() ) )
+            .Where( heading => heading.Label.Length > 0 )
+            .ToArray();
+        var top = headings.Select( heading => Level( heading.Element.LocalName ) ).DefaultIfEmpty().Min();
+        return [ .. headings.Select( heading => new ContentsEntry( heading.Label,
+            path,
+            string.IsNullOrEmpty( heading.Element.Id ) ? null : heading.Element.Id,
+            Level( heading.Element.LocalName ) - top )
+        {
+            SourceOffset = heading.Element.SourceReference!.Position.Index
+        } ) ];
     }
 
     private static int Level( string tag ) => tag[ ^ 1 ] - '0';

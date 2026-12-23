@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
         SourcePageCommands commands = new( () => _closed ? null : Session,
             () => Reader.ReadingPlace()?.Offset,
             request => Dialogs.SourcePageAsync( this, request ),
-            OpenExplorerLocationAsync,
+            ( location, current ) => Places.GoAsync( location, current, goes: false ),
             message => GlobalStatus.Text = message );
         commands.Register( _commandRouter, BookViewUnavailable );
     }

@@ -36,6 +36,36 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   command changed 8, 0, 8 and 0 percent of its sides.
 - The approved pictures show no control with this ring, so they stay as they are.
 
+## 2026-12-23 — the contents follow the reading, and every jump arrives (#414)
+
+- **Assignment.** Claimed on #675 (7980459958) as the rest of #414: the levels of the contents, the section being read, the headings, the history and the contents of the
+  clean screen. The filter, the breadcrumb and the first history came with #436, the split into Contents and Resources with #365.
+- **What was wrong.**
+  - In the view of the whole book a chapter that was opened without an anchor became the active one, but the page did not move. *Next chapter* then counted from the chapter that was still on
+    the screen.
+  - A section that was chosen came into sight only at the lower edge of the view. In Code its chapter opened at the first line, wherever the section stood.
+  - Every jump filled the list of the contents anew, so an arrow key worked once.
+  - Back led to the place that the last jump had aimed at, and not to the lines that the reader had left.
+- **One state, three places.** `ReadingContents` holds the entries, the folded branches and the entry being read. The book panel shows it, a flyout at the picker of the Reading ribbon, and on the
+  clean screen a drawer at the left edge, as the approved mock-up has it: from the top to the bottom, or to the bar under the page on a phone and a tablet. Rows that did not change keep their
+  controls, and with them the focus and the scroll position.
+- **The mark.** It goes with the reading. A scroll knows only the paragraph at the top of the view, so an entry is found by the paragraph that it begins with. The entry that the
+  reader chose stays marked as long as the view stands at its place, also when two entries lead there or its anchor is missing.
+- **Keys and fingers.** Beside the text the arrow keys go from entry to entry and the text follows. In front of the text they only look for a place, and Enter, a tap or a click goes there. Left and
+  Right fold and open. The list takes the focus and not the filter, which would bring up the keyboard of a tablet.
+- **`ReadingHistory`** keeps where the reader really was: the place that a jump led to while it is still on the screen, otherwise the viewport itself. Chapters, headings, entries, source pages,
+  bookmarks, notes and links are jumps. The turn of a page is none.
+- **Arriving.** `ReadingPositions` tells three ways apart. *Go* puts a place at the top of the view, and the beginning of a chapter with the line that names it. *Reveal* only brings a result into
+  sight. *Return* restores a viewport. Reading on by a turn, the wheel or a key ends the stay at the place.
+- **At the beginning.** A view put the first line of its place at the top edge, so a reader at the beginning of a book or a page lost the margin above it with the next refresh: the page moved by 57
+  pixels. The first place of a sheet is now shown from the edge of the sheet. Two books that are compared are still aligned by their text, as the approved picture `compare-two-way` shows, and a
+  screen that the margin would fill by half begins with the text.
+- **`HeadingNavigator`** goes through the headings of the drafts in reading order, across the chapters, whether the contents name them or not.
+- **Names without a colour.** The bar of the clean screen (#439) and the swatches of the style editor named `Studio.Panel` and `Studio.Line`, which no theme has. Avalonia reports nothing then:
+  the book showed through the bar, and neither had a border. The bar now has its colours, and a policy (`EveryNamedResourceExists`) compares every name in the styles and in the code with the
+  themes. The swatches keep the look that the approved picture of the style editor shows.
+- *Limits.* A chapter that has only pictures has no paragraph to go to. The folded branches are not saved with the project.
+
 ## 2026-12-23 — a turn shows whole lines, whole bands and every sheet (#434)
 
 - **Assignment.** Claimed on #675 (7980459958) with the rest of #414. Columns, the clean screen and the theme canvas were on main (fe20bdb8, 4e1287e8, 4aba500d).

@@ -51,23 +51,66 @@ public static partial class ContentsNavigation
         return [ .. shown ];
     }
 
-    /// <summary>
-    /// The entry a reading place stands under: among the entries of the document, the last heading at or before the
-    /// place, otherwise the document's first entry. Entries with the same label are told apart by their place.
-    /// </summary>
-    public static int Current( IReadOnlyList<ContentsEntry> entries, string? path, int? offset )
+    /// <summary>Whether entries stand below an entry.</summary>
+    public static bool HasBranch( IReadOnlyList<ContentsEntry> entries, int index ) => index + 1 < entries.Count && entries[ index + 1 ].Depth > entries[ index ].Depth;
+
+    /// <summary>The entries that no folded branch hides, in order.</summary>
+    public static ImmutableArray<int> Open( IReadOnlyList<ContentsEntry> entries, Func<int, bool> folded )
     {
-        var current = - 1;
+        var open = ImmutableArray.CreateBuilder<int>( entries.Count );
+        var hidden = int.MaxValue;
+        for ( var index = 0; index < entries.Count; index ++ )
+        {
+            if ( entries[ index ].Depth > hidden )
+                continue;
+            open.Add( index );
+            hidden = folded( index ) ? entries[ index ].Depth : int.MaxValue;
+        }
+        return open.ToImmutable();
+    }
+
+    /// <summary>
+    /// The entry a reading place stands under: among the entries of the document, the last one that begins at or before
+    /// the place, otherwise the document's first entry. Entries with the same label are told apart by their place.
+    /// </summary>
+    /// <param name="entries">The contents in their order.</param>
+    /// <param name="path">The document that holds the place.</param>
+    /// <param name="place">The place in the document; without one the document as a whole is meant.</param>
+    /// <param name="start">Where an entry begins, in the measure of the place, unless its document does not have it.</param>
+    public static int Current( IReadOnlyList<ContentsEntry> entries, string? path, int? place, Func<int, int?> start )
+    {
+        var ( current, nearest ) = ( - 1, int.MinValue );
         for ( var index = 0; index < entries.Count; index ++ )
         {
             if ( entries[ index ].Path != path )
                 continue;
-            if ( current < 0 || offset is { } place && entries[ index ].SourceOffset is { } heading && heading <= place )
+            if ( place is { } reached && start( index ) is { } begins && begins <= reached && begins >= nearest )
+            {
+                ( current, nearest ) = ( index, begins );
+            }
+            else if ( current < 0 )
             {
                 current = index;
             }
         }
         return current;
+    }
+
+    /// <summary>
+    /// The entry that a document without an entry belongs to, such as the second part of a divided chapter: the last one of the
+    /// nearest earlier document that the contents name, or -1 before all of them and outside the reading order.
+    /// </summary>
+    public static int Before( IReadOnlyList<ContentsEntry> entries, IReadOnlyList<string> documents, string path )
+    {
+        foreach ( var earlier in documents.TakeWhile( document => document != path ).Reverse() )
+        {
+            for ( var index = documents.Contains( path ) ? entries.Count - 1 : - 1; index >= 0; index -- )
+            {
+                if ( entries[ index ].Path == earlier )
+                    return index;
+            }
+        }
+        return - 1;
     }
 
     /// <summary>The entry that leads to exactly this place, or -1 when the contents do not list it.</summary>
@@ -100,49 +143,5 @@ public static partial class ContentsNavigation
             }
         }
         return missing.ToImmutable();
-    }
-}
-
-/// <summary>
-/// The places a reader went to, with a position in them: Back and Forward move the position, and going somewhere new
-/// drops the places ahead of it. The oldest places are forgotten beyond <see cref="Capacity"/>.
-/// </summary>
-public sealed class NavigationHistory<T> where T : class
-{
-    public const int Capacity = 100;
-
-    private readonly List<T> _places = [];
-    private int _position = - 1;
-
-    public bool CanGoBack => _position > 0;
-
-    public bool CanGoForward => _position < _places.Count - 1;
-
-    public T? Current => _position >= 0 ? _places[ _position ] : null;
-
-    public int Count => _places.Count;
-
-    /// <summary>Records a place the reader went to; going to the current place again records nothing.</summary>
-    public void Visit( T place )
-    {
-        if ( Equals( Current, place ) )
-            return;
-        _places.RemoveRange( _position + 1, _places.Count - _position - 1 );
-        _places.Add( place );
-        if ( _places.Count > Capacity )
-        {
-            _places.RemoveAt( 0 );
-        }
-        _position = _places.Count - 1;
-    }
-
-    public T? Back() => CanGoBack ? _places[ -- _position ] : null;
-
-    public T? Forward() => CanGoForward ? _places[ ++ _position ] : null;
-
-    public void Clear()
-    {
-        _places.Clear();
-        _position = - 1;
     }
 }
