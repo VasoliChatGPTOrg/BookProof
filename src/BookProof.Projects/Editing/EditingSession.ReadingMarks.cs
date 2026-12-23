@@ -40,7 +40,10 @@ public sealed partial class EditingSession
             return;
         if ( Project.After is { } revision )
         {
-            _history.Push( capture( revision, CancellationToken.None ) );
+            _history.Push( capture( revision, CancellationToken.None ) with
+            {
+                Order = _clock.Next()
+            } );
         }
 
         store( Workspace, updated );

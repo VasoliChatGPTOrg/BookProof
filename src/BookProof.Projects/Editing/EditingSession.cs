@@ -27,6 +27,7 @@ public sealed partial class EditingSession
     public bool HasDrafts => Buffers.Any( b => b.Modified );
 
     private readonly TransactionHistory<Snapshot> _history;
+    private readonly HistoryClock _clock = new();
     private readonly SuppressionScope _acceptingBuffers = new();
 
     public EditingSession( ReviewProject? project = null, WorkspaceState? workspace = null, int historyLimit = DefaultHistoryLimit, long historyByteLimit = DefaultHistoryByteLimit )
@@ -154,7 +155,10 @@ public sealed partial class EditingSession
 
         var document = book.FindDocument( path );
         var resource = book.GetResource( path );
-        var buffer = new SourceBuffer( side, path, document?.Serialize() ?? Book.Decode( bytes ), !CanEditSource( side, path ) );
+        SourceBuffer buffer = new( side, path, document?.Serialize() ?? Book.Decode( bytes ), !CanEditSource( side, path ) )
+        {
+            Clock = _clock
+        };
         buffer.Inspect( book.IsEpub && document is not null );
         if ( document is null && resource.IsText )
         {
