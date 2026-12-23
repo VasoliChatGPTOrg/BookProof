@@ -17,13 +17,16 @@ public interface IPositionStatusHost
 
     bool UsesCode( BookSide side );
 
-    bool Reading( BookSide side );
+    bool IsReading( BookSide side );
 
     Task<NavigationMap> MapAsync( CancellationToken ct );
 
     Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct );
 
     ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading );
+
+    /// <summary>How far the reader is through the book, in the workspace that is made for reading.</summary>
+    ( string? Caption, string? Detail ) Progress();
 
     /// <summary>The reader has stayed at a place of the book for a moment.</summary>
     void BookPlaceReached();
@@ -123,7 +126,7 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
             var pdfFocused = PdfFocused;
             var side = State.ActiveSide;
             var physical = Session.Project.PdfPage;
-            var reading = !pdfFocused && host.Reading( side );
+            var reading = !pdfFocused && host.IsReading( side );
             var ( path, location, _ ) = DocumentPosition.Resolve( State, side, State.ActivePath, reading );
             if ( !pdfFocused )
             {
@@ -226,6 +229,11 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
         {
             text = JoinPosition( text, sheet );
         }
+        var ( progress, progressDetail ) = host.Progress();
+        if ( progress is not null )
+        {
+            text = JoinPosition( text, progress );
+        }
         if ( path != State.ActivePath )
         {
             text = JoinPosition( Path.GetFileName( path ), text );
@@ -237,6 +245,7 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
             detail,
             canonical is null ? null : ControlsText.Format( NavigationText.CanonicalReferencePositionDetail, canonical ),
             sheetDetail,
+            progressDetail,
             invalidDraft ? NavigationText.InvalidCodeDesignPositionDetail : null,
             hasPdf ? ControlsText.Format( NavigationText.ManualPhysicalPageDetail, physical, host.PageCount ) : null
         }.OfType<string>() ) );

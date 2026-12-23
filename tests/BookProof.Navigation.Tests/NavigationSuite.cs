@@ -54,6 +54,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         List<DocumentLocation> opened = [];
         List<string> status = [];
         NoteNavigator notes = new( () => session,
+            () => throw new InvalidOperationException(),
             _ => throw new InvalidOperationException(),
             ( location, current, goes ) =>
         {
@@ -84,6 +85,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         List<DocumentLocation> opened = [];
         List<string> status = [];
         NoteNavigator notes = new( () => reading,
+            () => null,
             _ => model,
             ( location, current, goes ) =>
         {
@@ -97,6 +99,48 @@ public sealed partial class NavigationSuite : BookFixtureSuite
             status.Add );
         await notes.MoveAsync( true );
         Assert.True( opened is [ { Path: "second.xhtml", ElementId: "r" } ] && status.Count == 0 );
+    }
+
+    // #381 (d8117d0c) and #414. A reader who turns pages reads a document that need not be the active one. After a move the place lies inside the reference that was reached.
+    [ Fact( DisplayName = "The next and the previous note are those after and before the place that is being read" ) ]
+    public async Task NotesFromThePlace()
+    {
+        const string second = "second.xhtml";
+        EditingSession session = new();
+        session.SetBook( Revision,
+            await ChapterBook( ( Chapter, "<p>One" + Reference( "a" ) + " two" + Reference( "b" ) + "</p>" ), ( second, "<p>Three" + Reference( "c" ) + " four" + Reference( "d" ) + " end</p>" ) ) );
+        session.Open( Revision, Chapter );
+        var read = session.Open( Revision, second );
+        using DesignDocument model = new( read.Draft );
+        var place = 0;
+        List<string?> opened = [];
+        NoteNavigator notes = new( () => session,
+            () => ( read, place ),
+            buffer => buffer == read ? model : throw new InvalidOperationException(),
+            Open,
+            message => Assert.False( string.IsNullOrEmpty( message ) ) );
+        await MoveFromAsync( "Three", "b", "c" );
+        await MoveFromAsync( "c</a>", "b", "d" );
+        await MoveFromAsync( " four", "c", "d" );
+        await MoveFromAsync( " end", "d", null );
+        return;
+
+        static string Reference( string id ) => $"<a id='{id}' role='doc-noteref' href='#note'>{id}</a>";
+
+        Task Open( DocumentLocation location, Func<bool> current, bool focus )
+        {
+            opened.Add( location.ElementId );
+            return Task.CompletedTask;
+        }
+
+        async Task MoveFromAsync( string text, string? before, string? after )
+        {
+            place = OffsetOf( read.Draft, text );
+            opened.Clear();
+            await notes.MoveAsync( false );
+            await notes.MoveAsync( true );
+            Assert.Equal( [ .. new[] { before, after }.OfType<string>() ], opened );
+        }
     }
 
     // #684. Find writes the Changes filter before rebuilding its rows. Ignore both an immediate

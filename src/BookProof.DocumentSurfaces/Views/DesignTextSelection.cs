@@ -40,6 +40,20 @@ public static class DesignTextSelection
         return character + LineBreaks( display ).TakeWhile( position => position.Text <= character ).Count() * Environment.NewLine.Length;
     }
 
+    /// <summary>The text offset of the first line that stands whole below a height of the display (#414), or null when its last line ends above it.</summary>
+    public static int? LineBelow( SelectableTextBlock display, double height )
+    {
+        var top = display.Padding.Top;
+        foreach ( var line in display.TextLayout.TextLines )
+        {
+            if ( top >= height - ReadingScreens.Tolerance )
+                return TextOffset( display, line.FirstTextSourceIndex );
+            top += line.Height;
+        }
+
+        return null;
+    }
+
     public static int Length( SelectableTextBlock display ) => display.Inlines?.Text is { } rendered
         ? TextOffset( display, rendered.Length ) : display.Text?.Length ?? 0;
 
