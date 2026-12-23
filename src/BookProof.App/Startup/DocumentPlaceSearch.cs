@@ -13,6 +13,6 @@ internal static class DocumentPlaceSearch
         services.AddSingleton( provider => Compose( provider.GetServices<PlaceSearchProvider>() ) );
         services.AddSingleton( provider => DocumentPlaceProviders.Text( provider.GetRequiredService<DocumentSearch>().FindAsync, FindResults.Location ) );
         services.AddSingleton<SearchText>( ( key, values ) => UiText.Format( UiText.Lookup( key ), values ) );
-        services.AddSingleton( provider => DocumentPlaceProviders.Changes( provider.GetRequiredService<ReviewAnalysis>(), ChangeDescriptions.SearchLabel ) );
+        services.AddSingleton( provider => DocumentPlaceProviders.Changes( provider.GetRequiredService<ReviewAnalysis>().CurrentComparison, ChangeDescriptions.SearchLabel ) );
     }
 }

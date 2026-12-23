@@ -33,14 +33,14 @@ public static class DocumentPlaceProviders
             return matches;
         } );
 
-    public static PlaceSearchProvider Changes( ReviewAnalysis review, Func<TextChange, TextScope, ( string Title, string Detail )> label ) =>
-        new( SearchCategory.Changes, ( session, request, limit, ct ) => Task.FromResult( ChangesIn( session, review, label, request.Query, limit, ct ) ) );
+    public static PlaceSearchProvider Changes( Func<EditingSession, Comparison?> currentComparison, Func<TextChange, TextScope, ( string Title, string Detail )> label ) =>
+        new( SearchCategory.Changes, ( session, request, limit, ct ) => Task.FromResult( ChangesIn( session, currentComparison, label, request.Query, limit, ct ) ) );
 
-    private static IReadOnlyList<PlaceMatch> ChangesIn( EditingSession session, ReviewAnalysis review,
+    private static IReadOnlyList<PlaceMatch> ChangesIn( EditingSession session, Func<EditingSession, Comparison?> currentComparison,
         Func<TextChange, TextScope, ( string Title, string Detail )> label, string query, int limit, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
-        if ( limit <= 0 || ComparisonSearch.Capture( session, review ) is not { } search )
+        if ( limit <= 0 || ComparisonSearch.Capture( session, currentComparison ) is not { } search )
             return [];
 
         var matches = new List<PlaceMatch>();

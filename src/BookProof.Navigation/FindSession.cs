@@ -4,13 +4,13 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>Find and the palette both require the committed comparison that supplied the row.</summary>
-internal sealed record ComparisonSearch( EditingSession Session, ReviewAnalysis Review, Comparison Comparison )
+internal sealed record ComparisonSearch( EditingSession Session, Func<EditingSession, Comparison?> CurrentComparison, Comparison Comparison )
 {
-    internal static ComparisonSearch? Capture( EditingSession session, ReviewAnalysis review ) =>
-        review.Comparison is { } comparison && review.IsComparisonCurrent( session.Project ) ? new( session, review, comparison ) : null;
+    internal static ComparisonSearch? Capture( EditingSession session, Func<EditingSession, Comparison?> currentComparison ) =>
+        currentComparison( session ) is { } comparison ? new( session, currentComparison, comparison ) : null;
 
     internal bool IsCurrent( EditingSession session ) => ReferenceEquals( Session, session ) &&
-        ReferenceEquals( Review.Comparison, Comparison ) && Review.IsComparisonCurrent( session.Project );
+        ReferenceEquals( CurrentComparison( session ), Comparison );
 }
 
 public sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
@@ -18,9 +18,9 @@ public sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary
 {
     private ComparisonSearch? Changes { get; init; }
 
-    public static SearchSnapshot? ForChanges( EditingSession session, ReviewAnalysis review, string target )
+    public static SearchSnapshot? ForChanges( EditingSession session, Func<EditingSession, Comparison?> currentComparison, string target )
     {
-        if ( ComparisonSearch.Capture( session, review ) is not { } search )
+        if ( ComparisonSearch.Capture( session, currentComparison ) is not { } search )
             return null;
         return new( session, ImmutableDictionary<BookSide, Book>.Empty, new( [], false ), target, [] )
         {

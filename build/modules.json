@@ -685,7 +685,7 @@
         "lib/net11.0/sr-Latn/BookProof.Navigation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Navigation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.EpubNavigation", "BookProof.Module.ReviewEngine", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.Validation", "BookProof.Module.TextComparison"],
+      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.EpubNavigation", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.Validation", "BookProof.Module.TextComparison"],
       "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -1127,13 +1127,16 @@
       "kind": "test",
       "dependencies": [
         "BookProof.Module.BookModel",
+        "BookProof.Module.Composition",
         "BookProof.Module.Core",
         "BookProof.Module.DocumentNavigation",
         "BookProof.Module.EpubNavigation",
         "BookProof.Module.Markup",
+        "BookProof.Module.Navigation",
         "BookProof.Module.Projection",
         "BookProof.Module.Projects",
         "BookProof.Module.ReviewEngine",
+        "BookProof.Module.Ribbon.Session",
         "BookProof.Module.RichContent",
         "BookProof.Module.SourceModel",
         "BookProof.Module.StyleEngine",
