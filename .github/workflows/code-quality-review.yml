@@ -13,6 +13,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # #670 and #675. Only the first scheduled attempt requests a clean build.
+  # Keep the write token away from checkout, dependencies and analysis tools.
+  clean-verification:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Request clean verification without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main
+          -f rebuild_modules=true -f run_integration=true -f verify_only=true -f keep=true
+
   review:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

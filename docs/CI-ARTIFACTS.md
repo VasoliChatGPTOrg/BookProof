@@ -153,6 +153,12 @@ evidence. Workers still verify dependencies produced in this run. The previous
 plan remains available for comparison. Pushes keep normal incremental reuse.
 The rebuild option does not change release permissions.
 
+On the first day of each month at 09:41 UTC the scheduled quality review
+requests one such build on `main` with `keep` enabled. Manual reviews and
+repeat attempts skip that request. The request job only confirms dispatch.
+Check **BookProof checks** for the verification result and **BookProof
+applications** for the packaged binaries. This path cannot publish a release.
+
 ### Adding a capability
 
 1. Add the package project and its executable tests to the source solution.
