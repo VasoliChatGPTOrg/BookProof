@@ -14,8 +14,7 @@ public sealed partial class ShellSuite
     public void FollowsMonitors()
     {
         var locked = false;
-        var layout = FindLayout();
-        layout.CanModifyLayout = () => !locked;
+        var layout = FindLayout( () => !locked );
         layout.Float( FindPane );
         var placed = Assert.IsType<TestFloatingTool>( layout.FloatingWindow( FindPane ) ).Placed;
         placed.Clear();
@@ -52,8 +51,8 @@ public sealed partial class ShellSuite
         static int Activations( TestDockLayout dock ) => Assert.IsType<TestFloatingTool>( dock.FloatingWindow( FindPane ) ).Activations;
     }
 
-    /// <summary>A layout with one panel in its left region.</summary>
-    private static TestDockLayout FindLayout()
+    /// <summary>A layout with one panel in its left region, which may change while <paramref name="unlocked"/> says so.</summary>
+    private static TestDockLayout FindLayout( Func<bool>? unlocked = null )
     {
         TabItem tab = new()
         {
@@ -63,7 +62,10 @@ public sealed partial class ShellSuite
         {
             Items = { tab }
         };
-        return new( left, ( FindPane, "Find", tab, DockRegion.Left ) );
+        return new( left, ( FindPane, "Find", tab, DockRegion.Left ) )
+        {
+            CanModifyLayout = unlocked
+        };
     }
 
     private sealed class TestDockLayout( TabControl left, params ( string Id, string Title, TabItem Tab, DockRegion Region )[] panes )
