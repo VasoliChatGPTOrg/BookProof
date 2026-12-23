@@ -1,0 +1,300 @@
+4501	Tampilan layar
+4502	Tetenger kaca
+4503	Ora ana draf sing diowahi.
+4504	Ekspor dialangi kesalahan validasi. Bukak Validasi kanggo ninjau revisi sing wis ditetepake.
+4505	Validasi gagal. Lakokake Validasi sawise mbenerake profil/input: {0}
+4506	Tampilan
+4507	Entenana nganti panulisan file saiki rampung.
+4508	Entenana nganti ekspor EPUB rampung.
+4509	Entenana nganti panyimpenan proyek rampung.
+4510	Entenana nganti ekspor laporan rampung.
+4511	Entenana nganti ekspor pustaka gaya rampung.
+4512	Edisi iki ora ngemot ruang kerja kuwi.
+4513	Proyek owah nalika konfirmasi kabukak. Baleni operasi iki.
+4514	Tata letak panel otomatis
+4515	Tata letak panel otomatis dipulihake · gunakake Panel utawa Telusuri printah kanggo nampilake piranti
+4516	Imbangake kolom sumber
+4517	Panel panjlajah buku
+4518	Kerangka buku disegerake saka draf saiki
+4519	Panel owahan
+4520	Lempit utawa bukak pita
+4521	Mode bandhingake
+4522	Panel koreksi
+4523	Buwang draf aktif
+4524	Pasang, kambangake, sematake utawa dhelikake piranti ruang kerja
+4525	Mode edit
+4526	Panel golek ing EPUB
+4527	Menyang kesalahan sing ngalangi Simpen utawa Ekspor
+4528	Dhelikake Inspektur
+4529	Panel inspektur
+4530	Muat tata letak ruang kerja Bandhingake sing disimpen
+4531	Muat tata letak ruang kerja Edit sing disimpen
+4532	Muat tata letak ruang kerja PDF 3 arah sing disimpen
+4533	Ora ana suntingan draf aktif sing bisa dibaleni; trapake/buwang draf sadurunge mbaleni transaksi sing ditetepake.
+4534	Ora ana suntingan draf aktif sing bisa diwurungake; trapake/buwang draf sadurunge murungake transaksi sing ditetepake.
+4535	Bukak sumber buku sadurunge nggunakake utawa nyimpen tata letak ruang kerja.
+4536	Bukak EPUB kanggo nggunakake tata letak Edit.
+4537	Bukak sumber asli, revisi lan PDF kanggo tata letak PDF 3 arah.
+4538	Panel perataan PDF
+4539	Baleni draf aktif utawa transaksi sing ditetepake
+4540	Segerake kerangka Buku
+4541	Reset tata letak ruang kerja saiki menyang default
+4542	Ganti ukuran kolom sumber nganggo keyboard
+4543	Copot sumber EPUB saiki
+4544	Copot sumber OCR asli
+4545	Simpen tata letak ruang kerja saiki ing proyek iki
+4546	Tampilake paling ora rong kolom sumber dhisik.
+4547	Sumber daya aktif ora nduweni draf sing bisa dibuwang.
+4548	Bandhingan PDF telung arah
+4549	Bandhingan rong arah
+4550	Wurungake draf aktif utawa transaksi sing ditetepake
+4551	Panel validasi
+4552	Tata letak default {0} dipulihake · slot sing disimpen tetep ana
+4553	 default
+4554	Tata letak {0}{1} wis dimuat · draf lan posisi maca tetep dijaga
+4555	Tata letak {0} dilebokake ing proyek iki · Simpen proyek supaya tetep ana
+4556	Tata letak “{0}” wis dimuat; draf lan posisi maca tetep dijaga
+4557	 disimpen
+4558	Tata letak ora bisa ditulis menyang preferensi; ora ana sing owah
+4559	Tata letak “{0}” wis ora disimpen maneh
+4560	Tata letak “{0}” disimpen bareng preferensi
+4561	Tata letak sing disimpen wis dianyari: {0}
+4562	Ruang kerja dhewe wis dianyari: {0}
+4563	Ngrampungake panulisan file sadurunge nutup…
+4564	Panulisan file lagi mlaku. Suntingan anyar durung disimpen.
+4565	Entenana nganti owahan dokumen rampung.
+4566	Segerake kerangka
+4567	{0} wis dicopot saka proyek; simpen supaya owahan iki tetep ana.
+4568	Asli metu saka proyek bebarengan karo kalibrasi kacane, lan bandhingan sarta kaputusan tinjauane ora ditrapake maneh. Revisi lan file asli ing disk ora owah.
+4569	Revisi metu saka proyek bebarengan karo riwayat suntingane, lan bandhingan sarta kaputusan tinjauane ora ditrapake maneh. Asli lan file EPUB ing disk ora owah; ekspor utawa simpen dhisik kanggo njaga suntingan.
+4570	Draf revisi durung ditrapake sing dibuwang: {0}.
+4571	Entenana panulisan file sadurunge ngganti buku.
+4572	Nyunting EPUB · pangolahan lokal
+4573	Menu aplikasi
+4574	Simpen utawa bukak proyek dhisik.
+4575	Riwayat owah nalika ringkesane kabukak. Bukak maneh sadurunge milih langkah.
+4576	Versi pamulihan rusak lan ora bisa dipulihake.
+4577	Tema padhang
+4578	Tema peteng
+4579	Grafit
+4580	Padhang anget
+4581	Tema sistem
+4582	Uripake/pateni kertas dokumen peteng
+4583	Basa antarmuka: Sistem
+4584	Basa antarmuka: English
+4585	Basa antarmuka: Srpski (latinica)
+4586	Basa antarmuka: Српски (ћирилица)
+4587	{0} suntingan draf {1} · riwayat Kode/Desain bebarengan · buku sing ditetepake ora owah
+4588	Dibaleni
+4589	Diwurungake
+4590	Lempit pita
+4591	{0} ({1})
+4592	Bukak pita
+4593	Ora bisa ngrampungake {0}: {1}
+4594	Kesalahan sing ora dinyana nyela {0}. Laporan diagnostik disimpen ing {1}.
+4595	Kesalahan sing ora dinyana nyela {0}. Laporan diagnostik ora bisa disimpen.
+4596	Reset tata letak
+4597	Atur tata letak…
+4598	Atur ruang kerja…
+4599	Simpen tata letak saiki…
+4600	Impor ruang kerja…
+4601	Ekspor ruang kerja…
+4602	Setel ruang kerja lan pita…
+4603	Draf owah nalika daptar kabukak. Bukak maneh sadurunge milih tindakan.
+4604	Batalake operasi sing lagi mlaku
+4605	Operasi sing lagi mlaku wis dibatalake · ruang kerja njaga asil sing ditampilake
+4606	{0} (+{1})
+4607	Lisensi lan kabar BookProof
+4608	Ruang kerjaku
+4609	Ruang kerja {0} diekspor menyang {1}.
+4610	Ruang kerja kuwi wis ora disimpen maneh.
+4611	Bandhingake
+4612	Salin
+4613	Kethok
+4614	EPUB
+4615	Edit
+4616	File
+4617	Pilih kabeh
+4618	Sumber
+4619	Ruang kerja
+4620	Pilih basa antarmuka…
+4621	Telusuri nganggo jeneng asli utawa Inggris
+4622	Sistem ({0})
+4623	{0} · nampilake antarmuka ing basa {1}, dudu terjemahan dhewe
+4624	{0} · piranti iki ora nduweni font kanggo aksara iki
+4625	Ora ana basa kasedhiya sing jenenge kaya ngono.
+4626	Owahan langsung ditrapake. Buku, basane lan draf tetep kaya saiki.
+4627	Link “{0}” nyebut sumber daya utawa fragmen sing ora ana ing buku.
+4628	Link pedhot
+4629	Tag sumber sing persis ora bisa ditemokake; ngresiki dibatalake.
+4630	Pilih elemen XHTML utawa dokumen XHTML saiki.
+4631	Pilih basa Tag, Warisan utawa Ora dingerteni.
+4632	Ngresiki bakal ngowahi isi teks; sumber tetep dijaga.
+4633	Lint CSS
+4634	ID “{0}” wis dienggo ing dokumen iki.
+4635	ID dobel
+4636	CSS ora bisa diformat kanthi aman. Sumber tetep dijaga.
+4637	Format bakal ngowahi isi XML; sumber tetep dijaga.
+4638	Warisake basa
+4639	Ngedit basa mbutuhake siji root dokumen XHTML.
+4640	{0} ing ofset sumber {1}
+4641	Pilih teks ing njero siji paragraf sing didhukung. Tetenger kaca, link cathetan lan elemen wutuh sing nduweni ID kudu tetep ing njaba rentang sing diganti.
+4642	Copot atribut class sing kosong (selektor atribut bisa owah)
+4643	Copot token kelas sing dobel (selektor nilai persis bisa owah)
+4644	Ganti jeneng {0} dadi {1} (penekanan semantik; selektor CSS bisa owah)
+4645	Setel basa
+4646	Format atribut tag
+4647	Profil aktif ora ngidini atribut basa loro-lorone ing elemen iki. “Warisan” bisa nyopot atribut basa sing wis ana.
+4648	Target basa dokumen wis kadaluwarsa.
+4649	Target basa wis ora kasedhiya.
+4650	Sumber owah. Bukak maneh dialog basa kanggo target saiki.
+4651	Properti CSS “{0}” ora dingerteni.
+4652	Atribut sing diidini profil aktif; ketik nilaine kanthi eksplisit
+4653	Jeneng atribut
+4654	Nilai {0}
+4655	Kelas saka profil aktif, buku utawa lembar gaya
+4656	Tag panutup
+4657	At-rule
+4658	At-rule CSS; jangkepi preludhe lan bloke kanthi eksplisit
+4659	Elemen sing diidini profil aktif
+4660	ID sing dienggo ing buku
+4661	Properti CSS
+4662	Properti CSS utawa properti khusus; ketik nilaine kanthi eksplisit
+4663	Sumber daya lokal
+4664	Selektor
+4665	Tembung kunci sing ditampa properti iki
+4666	Properti khusus
+4667	Properti khusus sing dideklarasikake ing lembar gaya buku
+4668	Jeneng tag XHTML; jangkepi sintaksis tag liyane kanthi eksplisit
+4669	Jeneng elemen
+4670	ID ing sumber daya saiki
+4671	Sumber daya EPUB lokal utawa target fragmen
+4672	ID ing sumber daya saiki sing durung dienggo
+4673	Atribut sing ditetepake format iki kanggo elemen; ketik nilaine kanthi eksplisit
+4674	Elemen sing diidini format iki ing kene; jangkepi sintaksis tag liyane kanthi eksplisit
+4675	Nilai sing ditetepake format iki kanggo atribut
+4676	Blok CSS
+4677	Tambah atribut
+4678	Ditrapake ing target iki lan turunane ing file iki. Basa paket EPUB lan file liyane ora owah.
+4679	Trapake atribut
+4680	Trapake basa ing target
+4681	Trapake ing target
+4682	Owahi, copot utawa tambah atribut sing diidini profil aktif. ID sing diowahi dianyari ing saben link lan referensi ID; ID sing isih dienggo ora bisa dicopot, lan ID tetep unik. Nrapake netepake draf sing ngenteni bareng owahan iki minangka sawijining langkah sing bisa diwurungake.
+4683	Atribut <{0}>
+4684	Tag basa BCP 47
+4685	Pilih setelan basa.
+4686	Resiki HTML · tinjau sadurunge ngowahi draf
+4687	Owahi b/i dadi strong/em semantik
+4688	Basa dokumen HTML saiki
+4689	File HTML saiki
+4690	Sumber XHTML saiki
+4691	Bukti ora cukup kanggo nyaranake basa.
+4692	{0} ({1}) · {2}
+4693	Pilih bagean teks sing luwih dawa kanggo ngenali basa.
+4694	Pilihan iki ngemot luwih saka siji sistem aksara.
+4695	Kayakinan sedhengan
+4696	Kayakinan dhuwur
+4697	Atribut elemen
+4698	 #{0}
+4699	Basa elemen
+4700	Elemen <{0}>
+4701	lang lan xml:lang sing wis ana ora padha; nrapake tag nyetel loro-lorone dadi nilai sing dipilih.
+4702	Warisake saka induk
+4703	Basa XHTML warisan: {0}
+4704	Basa isi
+4705	{0} · rentang teks: {1}
+4706	Dideklarasikake ing elemen
+4707	Isi nganggo sawetara basa.
+4708	Metadata paket EPUB · {0}
+4709	{0} · Ofset sumber {1} · Dawa {2} · {3}
+4710	Setelan basa
+4711	Tag basa
+4712	Kesalahan validasi basa
+4713	Nilai
+4714	ora ana sing dideklarasikake
+4715	Pratinjau Resiki HTML
+4716	Suntingan sing diusulake: {0} · simpul teks ora owah · ora ana elemen sing dicopot utawa diurutake ulang. Atribut class lan tag penekanan bisa ngowahi pancocogan CSS, semantik aksesibilitas lan rupane. Tinjau sumber persis ing ngisor iki. EPUB sing ditetepake ora owah nganti “Trapake draf”.
+4717	Sumber XHTML sing diusulake
+4718	Copot
+4719	Copot atribut class sing kosong
+4720	Copot {0}
+4721	Copot token kelas sing dobel
+4722	Copot atribut basa saka target iki lan gunakake basa warisane.
+4723	Basa ing buku
+4724	Deteksi basa
+4725	Serbia (Sirilik)
+4726	Serbia (Latin)
+4727	Setel lang lan xml:lang ing target iki. Huruf gedhe-cilik tag basa dinormalake.
+4728	Setel atribut basa loro-lorone dadi kosong, kanggo nandhani kanthi eksplisit yen basa target iki ora dingerteni.
+4729	{0}{1} · sumber {2}:{3}
+4730	Tinjau owahan sadurunge nrapake. Prosa ing dokumen sing nduweni gaya panulis lan isi liyane sing sensitif marang spasi tetep wutuh.
+4731	Opsi format sumber
+4732	Pedhot baris sumber sing dawa
+4733	Inden nganggo tab
+4734	Amba baris sing dikarepake ing kolom
+4735	{0} (suntingan: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Profil aktif ora ngidini atribut basa ing kene. “Warisan” bisa nyopot atribut kuwi.
+4738	ora dingerteni
+4739	Basa ora dingerteni (atribut kosong)
+4740	Gunakake pratinjau minangka draf
+4741	Tata basa sumber gawan ora ana: {0}
+4742	Klik kanggo milih baris sumber. Munggah/Mudhun, Page Up/Page Down, Home lan End kanggo pindhah baris. Peta iki dudu peta kaca cetak utawa PDF.
+4743	Lempit lempitan sumber
+4744	Salin sumber sing dipilih
+4745	Bukak lempitan sumber
+4746	Lempitan
+4747	Menyang tag XML pasangane
+4748	 · mung diwaca
+4749	Pilih sumber saka sumber daya
+4750	Lempitan/pamasangan sumber ora kasedhiya: {0}
+4751	Atribut…
+4752	Pratinjau Resiki HTML…
+4753	Jangkepi XHTML…
+4754	Basa dokumen HTML saiki…
+4755	Basa elemen…
+4756	Golek ing sumber saiki…
+4757	{0} · {1}: {2}
+4758	Format atribut sumber
+4759	Menyang baris lan kolom…
+4760	Menyang kurung CSS pasangane
+4761	Bukak referensi lokal
+4762	{0} · {1} · ringkesan sumber · baris: {2} · baris kursor {3}
+4763	Ganti jeneng elemen sing ngemot…
+4764	Ganti ing sumber saiki…
+4765	Bukak/tutup lempitan saiki
+4766	Copot bungkus elemen inline sing ngemot
+4767	Bungkus pilihan…
+4768	 · kesalahan sintaksis ing baris {0}
+4769	Tempel
+4770	Cocogake karo gaya target
+4771	Mode tempel
+4772	Teks biasa
+4773	Pratinjau teks papan klip
+4774	“Teks biasa” nganggo gaya paragraf. “Format sing didhukung” njaga penekanan semantik lan link eksternal sing aman. “Cocogake karo gaya target” njaga gaya inline saiki. Skrip, acara, objek sing disematake, ID papan klip lan CSS sing diimpor dicopot. Tempel ing siji paragraf; tetenger kaca, link cathetan lan ID sing wis ana tetep dilindhungi.
+4775	Format sing didhukung
+4776	Ganti jeneng elemen
+4777	Ganti jeneng elemen sing ngemot pilihan sumber. Tag inline bisa dadi tag inline liya sing didhukung; paragraf lan irah-irahan bisa dadi tag paragraf/irah-irahan liya. ID lan kabeh atribut tetep dijaga. Pancocogan CSS lan semantik bisa owah.
+4778	Ganti jeneng elemen sumber
+4779	Bungkus pilihan
+4780	Bungkus isi frasa sing wutuh ing njero body XHTML. Teks lan markup sing wis ana tetep dijaga. Tag semantik anyar bisa ngowahi gaya.
+4781	Bungkus pilihan sumber
+4782	Tag XHTML
+4783	Sawise
+4784	Sawise · {0}
+4785	Sadurunge
+4786	Sadurunge · {0}
+4787	Cocok: {0} · file: {1} · Sadurunge / Sawise · teks pangganti harfiah (tanpa substitusi regex)\nOwahan tetep dadi draf sumber. “Wurungake panggantian” mulihake kabeh rombongan iki; “Trapake draf” netepake.
+4788	Pratinjau panggantian
+4789	“Ganti kabeh” mbutuhake asil sing jangkep tanpa potongan, tanpa sumber daya sing dilewati, lan tanpa kecocokan antarfile/sing ora dipetakake. Ciyutake telusuran lan coba maneh.
+4790	Cocok sing diganti: {0}, ing file draf revisi: {1} · “Wurungake panggantian” mulihake rombongan
+4791	Rombongan panggantian wis diwurungake · draf liyane tetep disimpen
+4792	Lakokake Golek ing sesi saiki sadurunge ngganti.
+4793	Suntingan resik-resik sing dilebokake ing draf aktif: {0} · {1} murungake suntingan iki
+4794	Nglumpukake saran XHTML lokal…
+4795	Dokumen HTML saiki
+4796	Suntingan basa dibatalake.
+4797	Target basa owah; pilih target saiki lan coba maneh.
+4798	Basa {0} dianyari ing draf aktif · “Wurungake” mulihake
+4799	{0} · saran lokal: {1}{2} · Enter/Tab nyisipake, Escape mbatalake
+4800	Ora ana owahan resik-resik sing dipilih

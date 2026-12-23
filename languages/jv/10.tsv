@@ -1,0 +1,300 @@
+2701	Yen kosong, manut metadata buku.
+2702	Pangganti rating
+2703	Yen kosong, manut rating Calibre buku. Lintang saka 0 nganti 5, kaya 4.5.
+2704	Pangganti seri
+2705	Yen kosong, manut metadata buku.
+2706	Pangganti nomer seri
+2707	Yen kosong, manut metadata buku.
+2708	Pangganti tag
+2709	Yen kosong, manut metadata buku.
+2710	Pangganti judhul
+2711	Yen kosong, manut metadata buku.
+2712	Pangganti urutan judhul
+2713	Yen kosong, manut metadata buku.
+2714	Dhuwur baris minimal
+2715	Kulawarga monospace
+2716	Ukuran monospace
+2717	Copot jarak paragraf
+2718	Nomer cetak pisanan
+2719	Geseran ganjil / genep
+2720	Nilai positif mindhah kaca ganjil nengen lan kaca genep ngiwa.
+2721	mati
+2722	urip
+2723	Orientasi
+2724	Minimal baris lola
+2725	Properti CSS liyane sing dicopot
+2726	Profil piranti output
+2727	Peta nomer kaca lanjutan
+2728	Siji pranyatan ing saben baris utawa ing antarane titik koma; # miwiti komentar. Panomeran miturut kaca fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside utawa center. Cithakan uga bisa nyebut {{physical}} lan {{historical}}. Ora ana isi peta sing dilakokake.
+2729	Ukuran kethok
+2730	Kompres output
+2731	Kesesuaian output
+2732	DPI target gambar (0 = asli)
+2733	Kualitas JPEG gambar sing disampel ulang
+2734	Jaga hyperlink
+2735	Kerangka / bookmark PDF
+2736	Markup antarane sing gampang diwaca
+2737	PDF kanthi tag
+2738	Utamakake gambar sampul sumber
+2739	Yen urip, gambar pangganti mung dicetak kanggo buku sing ora duwe kaca sampul dhewe; yen mati, gambar iku ngganti kaca sampul buku.
+2740	Jaga ukuran font sumber
+2741	Gawe indeks cetak
+2742	Gunakake ukuran piranti output
+2743	Kanggo PDF sing dituju kanggo piranti, dudu kanggo cetakan fisik.
+2744	Tandha waca
+2745	Rentang kaca
+2746	Rentang kaca khusus
+2747	Kaca pilihan miturut etungan pratinjau, wiwit 1. 5-9, 12 nulis kaca 5 nganti 9 lan kaca 12, 20- nulis kaca 20 lan kabeh sawise, lan -4 nulis patang kaca pisanan.
+2748	Apa sing ditulis Ekspor PDF: kabeh kaca, kaca sing ditampilake pratinjau, utawa kaca sing disebut ing rentang kaca khusus. Tata letak lan nomer kaca tetep kaya cetakan wutuh. Ing lembar, outpute yaiku saben lembar sing ngemot salah siji kaca iku, bareng loro sisihe.
+2749	Copot gambar pisanan
+2750	Dandani urutan tingkat irah-irahan
+2751	Kulawarga sans-serif
+2752	Normalisasi pamedhot adegan
+2753	Pangganti pamedhot adegan
+2754	Kulawarga serif
+2755	Orientasi lembar
+2756	Lembar fisik
+2757	Ukuran kaca ing lembar
+2758	Paske karo lembar nggedhekake utawa nyilikake kaca kanthi rata nganti ngebaki area sing bisa dicetak printer. Tampilan lembar lan priksa pracetak nyebut skalane. Ing ukuran nyata ora ana sing diskala.
+2759	Kaca saben kateren
+2760	Digunakake kateren khusus: kelipatan papat, amarga saben lembar tekuk ngemot patang kaca.
+2761	Ukuran dhasar
+2762	Skala ukuran font
+2763	Ukuran sing dadi pasangan tingkat font logis.
+2764	Kaca pambuka tanpa nomer
+2765	Jaga gaya inline sumber
+2766	aturan @page
+2767	aturan kanggo p
+2768	aturan kanggo html utawa body
+2769	Jarak sawise paragraf
+2770	Jarak sadurunge paragraf
+2771	Lokasi maca wiwitan (XPath)
+2772	Diowahi saka {0}
+2773	Ora bisa bareng {0}, sing uga urip: cetakan ora nrapake loro-lorone
+2774	Kanthi eksplisit kosong utawa nol ing profil; ngganti {0}
+2775	Saka CSS buku ({1}): {0}
+2776	Saka piranti output: {0}
+2777	Saka arah kaca buku: {0}
+2778	Turunan (default {0})
+2779	Mung ngowahi carane antarmuka nampilake nilai; ora digunakake cetakan
+2780	Disetel ing profil; ngganti {0} saka CSS buku
+2781	Disetel ing profil; ngganti {0} saka arah kaca buku
+2782	Nilai profil {0} ora ditampa lan ora ana pengaruhe. {1}
+2783	Disetel ing profil
+2784	Mung ana pengaruhe nalika {0} urip
+2785	Mung ana pengaruhe nalika {0} isine “{1}”
+2786	Saka CSS buku: {0}, amarga “{1}” urip. {2} saka profil ora ditrapake.
+2787	Saka piranti output: {0}, amarga “{1}” urip. {2} saka profil ora ditrapake.
+2788	{0}: {1}. Disimpen ing profil cetak; digunakake cetakan revisi.
+2789	Gawe subset font sing ditempelake
+2790	Sertakake bab sing dideteksi
+2791	Idini label dobel kanthi target beda
+2792	Singkirake judhul (regex)
+2793	XPath tingkat 1
+2794	XPath tingkat 2
+2795	XPath tingkat 3
+2796	Maksimal link cadangan daptar isi
+2797	Sumber daptar isi
+2798	Daptar isi sing dicetak
+2799	Ambang link cadangan
+2800	Irah-irahan daptar isi
+2801	Transliterasi
+2802	Satuan tampilan
+2803	Sambung baris sing pedhot
+2804	Faktor panyambungan baris
+2805	Tingkat log
+2806	Minimal baris randha
+2807	CSS buku ora nyebut setelan cetak iki.
+2808	CSS buku nyebut {0}. Setelan sing ora disetel profil manut nilai iku.
+2809	Lembar gaya sing luwih dawa tinimbang {1} karakter ora melu: {0}.
+2810	Daptar isi lan indeks
+2811	Sampul lan metadata
+2812	CSS lan gaya
+2813	Diagnostik
+2814	Font
+2815	Heuristik
+2816	Kategori setelan cetak
+2817	Setelan kaca
+2818	Paragraf
+2819	Setelan PDF
+2820	Header lan footer
+2821	Lembar lan jilidan
+2822	Deteksi struktur
+2823	Normalisasi teks
+2824	Aturan transformasi
+2825	Owahi {0}
+2826	{0} ({1}): nilai {2} ora ditampa, mula isian iki manut turunan
+2827	{0}: setelan ora didhukung, dijaga tanpa owahan
+2828	Isian iki ora ana pengaruhe ing kene lan ditulis maneh tanpa owahan nalika diekspor. Pilih nilai sing ditolak kanggo nampilake isiane; Enter pindhah mrana.
+2829	Temuan profil ({0})
+2830	Grup setelan cetak
+2831	Jaga kategori iki nalika pita cetak liyane dibukak
+2832	Mung setelan sing diowahi
+2833	Ora ana buku sing kabukak, mula setelan mung manut piranti lan default.
+2834	Ora ana setelan cetak sing cocok.
+2835	Kaca buku lumaku saka tengen ngiwa, mula dijilid ing pinggir tengen, kajaba profil nyetel pinggire.
+2836	Baleni owahan setelan cetak
+2837	Baleni owahan setelan cetak: {0}
+2838	Reset kategori
+2839	Reset {0}
+2840	Reset grup
+2841	Aturan transformasi sing disimpen ing profil: {0}. Diedit nganggo printah aturan Teks, CSS lan HTML (isu #454–#456).
+2842	Golek setelan cetak
+2843	Disimpen ing profil cetak “{0}”. Cetakan revisi ditata nganggo setelan iki, kajaba sing isiane nyebut yen cetakan durung nrapake.
+2844	Wurungake owahan setelan cetak
+2845	Wurungake owahan setelan cetak: {0}
+2846	{0}: ora didhukung, dijaga tanpa owahan
+2847	Posisi tanpa kaca: {0}.
+2848	Kaca dicetak {0} % saka ukurane supaya pas karo lembar.
+2849	Kateren pungkasan ngemot {0} saka {1} kaca.
+2850	Isi Buku
+2851	Tata Letak Kaca
+2852	Panyiapan
+2853	Output Cetak
+2854	Tipografi
+2855	Normalisasi teks, heuristik lan deteksi struktur manut turunan maneh.
+2856	Proyek nggunakake profil cetak “{0}” sing disimpen.
+2857	Profil cetak ora bisa disimpen.
+2858	Profil cetak “{0}” iku salinan saka sing sadurunge.
+2859	Profil cetak “{0}” disimpen bareng prasetel panjenengan.
+2860	Profil cetak
+2861	Profil cetak anyar “{0}”: saben setelan manut turunan.
+2862	{0} ora diowahi: {1}
+2863	{0} ana ing inspektur setelan cetak.
+2864	Gunakake profil “{0}”
+2865	Sadurunge: Asli
+2866	Sadurunge: profil sadurunge “{0}”
+2867	Cetakan pambandhing ora bisa digawe: {0}
+2868	{0} mbutuhake Asli, utawa setelan cetak sing diowahi ing proyek iki, kanggo mbandhingake cetakan.
+2869	Ora ana sing bisa dibandhingake karo cetakan: proyek ora duwe Asli lan ora duwe profil sadurunge.
+2870	Diagnostik cetak disimpen ing {0}.
+2871	Diagnostik cetak ora disimpen: {0}
+2872	Nata cetakan…
+2873	Buku, draf, profil cetak utawa tampilan cetak owah. Coba maneh.
+2874	Pepeling ing priksa pracetak: {0}.
+2875	PDF diekspor menyang {1}; cacahe kaca: {0}.
+2876	PDF diekspor menyang {1}; cacahe sisih lembar: {0}.
+2877	Pratinjau cetak ora bisa digawe: {0}
+2878	Nyetak mbutuhake aplikasi desktop; versi iki ora duwe mesin cetak.
+2879	Laporan cetak disimpen ing {0}.
+2880	Laporan cetak ora disimpen: {0}
+2881	{0} ditempelake ing profil cetak.
+2882	Sampul ora bisa ditempelake. {0}
+2883	Tempelake sampul saka file…
+2884	Profil cetak “{0}” diekspor menyang {1}.
+2885	Impor file profil…
+2886	Profil cetak “{0}” diimpor saka {1}.
+2887	{0} ora bisa diimpor: {1}
+2888	Cetakan nrapake setelan PDF lan diagnostik sing disebut profil: {0}.
+2889	Printer
+2890	Sisih kertas
+2891	Kertas
+2892	Skala
+2893	Paske karo kertas
+2894	Cetak
+2895	Ora ana printer sing kasedhiya ing kene. Ekspor PDF nyimpen cetakan sing padha ing file, sing bisa dicetak program apa wae.
+2896	Takon printer apa sing ditawakake…
+2897	Siji sisih
+2898	Loro sisih, dibalik ing pinggir dawa
+2899	Loro sisih, dibalik ing pinggir cendhak
+2900	Kaya kacane, {0}
+2901	Kertas ing printer
+2902	Kaca, {0}, luwih gedhe tinimbang kertas lan kelangan pinggire ing ukuran nyata.
+2903	Kaca, {0}, luwih cilik tinimbang kertas lan dicetak ing tengahe.
+2904	Printer iki ngosongake {0} {2} ing sadawane pinggir, luwih saka {1} {2} sing dietung profil.
+2905	Printer iki ora mbalik kertas dhewe, mula nyetak ing siji sisih.
+2906	Cetakan sadurunge isih dikirim menyang printer.
+2907	Ora dicetak: {0}
+2908	Cetakan dikirim menyang {0}.
+2909	Cetakan dipasrahake menyang dialog cetak piranti iki.
+2910	Nata cetakan…
+2911	Ngirim cetakan…
+2912	Panataan cetakan diendhegake. Bakal diwiwiti maneh nalika buku utawa profil diowahi.
+2913	Ora ana font sing duwe glif kanggo “{0}” (U+{1}); kaca nampilake kothak kosong ing panggonane.
+2914	Profil nyebut PDF/UA-1, sing mbutuhake basa teks, nanging buku lan profil ora nyebut basa; file duwe tag nanging ora ngaku PDF/UA-1.
+2915	{0} Cetakan ora nggunakake file font buku iki lan nata tekse nganggo font cadangan.
+2916	File font “{0}” saka buku ora bisa digunakake: rusak, dienkripsi, utawa jinis sing ora didhukung BookProof. Cetakan nata tekse nganggo font cadangan.
+2917	File font “{0}” saka buku ora nyebut hak panempelan sing bisa diwaca BookProof. Cetakan nggunakake font iku tanpa mesthekake yen lisensine ngidini panempelan.
+2918	Entri daptar isi “{0}” ora nuju panggonan ing buku cetak; ora duwe kaca.
+2919	Saringan daptar isi “{0}” dudu ekspresi reguler sing bisa digunakake; ora ana entri sing disingkirake.
+2920	Label kaca ing daptar isi cetak ora bisa ajeg: kaca sing disebut sawetara entri bisa beda saka kaca sing dituju.
+2921	{0} wis teks Unicode; enkoding input {1} ora ditrapake.
+2922	{0} ora bisa diwaca minangka {1}; dicetak miturut deklarasine dhewe.
+2923	Profil mateni panempelan utawa subset font. PDF tetep nempelake subset font sing digunakake.
+2924	Skala ukuran font kudu ndhaptar {0} ukuran ing point, saka sing paling cilik. Skala default digunakake.
+2925	Cathetan sikil “{0}” saka {1} luwih dhuwur tinimbang sikil kaca, sing ora bisa dipisah cetakan, mula ora ana ing cetakan. Selehake cathetan sikil ing mburi bab, ing mburi buku utawa ing sumbere.
+2926	Cathetan sikil “{0}” ing {1} dicetak ing kaca PDF {2}. Referensi pisanane ana ing kaca PDF {3}.
+2927	Pamedhotan tembung urip, nanging ana teks sing ora nyebut basane. Tembung iku mung dipedhot ing panggonan sing ngemot tandha hubung alus.
+2928	Pamedhotan tembung otomatis ora nemokake titik pedhot ing tembung conto kanggo basa {0}.
+2929	Indeks ndhaptar istilah “{0}” ing {1} entri; indeks cetak nggabung kacane ing siji entri.
+2930	Indeks cetak urip, nanging buku ora nandhani istilah indeks; ora ana indeks sing dicetak.
+2931	Entri indeks “{0}” nyebut panggonan sing ora ana ing buku cetak; ora duwe kaca ing kana.
+2932	Entri indeks “{0}” nuju maneh menyang {1}, sing wis disebut lokator sadurunge; indeks cetak nyebut kaca iku sepisan.
+2933	Entri indeks “{0}” nuju {1}, panggonan sing ora ditandhani istilah indeks ing buku; indeks cetak ora nyertakake kaca iku.
+2934	Label kaca ing indeks cetak ora bisa ajeg: kaca sing disebut sawetara entri bisa beda saka kaca istilahe.
+2935	Buku ora duwe bagean indeks; indeks cetak ana ing dokumen dhewe ing mburi dokumen pungkasan, nganggo irah-irahan indeks saka profil.
+2936	{0} Cetakan nata teks nganggo font sing diinstal iki, lan mesin ora bisa ngetokake font sing digunakake saka PDF. Pilih font liyane sadurunge nyebarake PDF.
+2937	PDF nyebut metadata XMP mung yen ana tanggal terbit, mula isian output iki ora ditulis ing PDF: {0}.
+2938	PDF/A mung ngidini skema metadata sing dideklarasikake, mula isian output iki ora ditulis ing PDF: {0}.
+2939	Referensi cathetan “{0}” ing {1} ora nuju cathetan ing buku cetak; linke ora nuju menyang endi-endi.
+2940	Referensi cathetan “{0}” ing {1} nuju ID sing digunakake {2} elemen ing dokumene; cetakan nyambungake menyang sing pisanan.
+2941	Basa output ing profil dudu tag basa kaya “sr-Latn”. Basa buku digunakake.
+2942	Profil nguripake “tanpa jarak paragraf” lan “baris kosong ing antarane paragraf” bebarengan. Loro-lorone ora bisa bareng, mula ora ana sing ditrapake.
+2943	Cetakan ora nrapake setelan “{0}” kaya sing disebut profil: versi iki ora bisa.
+2944	Aturan CSS ing profil cetak mbutuhake gaya inline dijaga.
+2945	Heuristik ora bisa maca {0}; dicetak kaya sing ditulis.
+2946	Inden sing diketik tetep kaya sing ditulis ing cetakan amarga inden CSS-e ora bisa disetel: {0}
+2947	Usulan heuristik sing kurang kuwat kanggo ditrapake ing cetakan tanpa pangawasan: {0}; tinjau nganggo Pangolahan heuristik.
+2948	Mung aturan teks ing profil cetak sing ndhukung ekspresi reguler.
+2949	Aturan cetak {0}
+2950	Aturan cetak {0} ora ditrapake. {1}
+2951	Header utawa footer ora cukup: margin ora duwe papan ing jarake, utawa tekse luwih amba tinimbang area teks.
+2952	Header utawa footer nyebut “{0}”, sing dudu token; dicetak kaya sing ditulis.
+2953	Deklarasi singkatan ing {1} sing dijaga kaya sing ditulis, amarga nilaine ora bisa dipisah kanthi mesthi: {0}.
+2954	Dhuwur baris ing {1} sing ora bisa dibandhingake karo dhuwur baris minimal lan dijaga kaya sing ditulis: {0}.
+2955	Deklarasi singkatan ing {1} sing tetep duwe werna, amarga saringan werna ora njupuk werna saka singkatan sing ora dijabarake: {0}.
+2956	{0}, baris {1}
+2957	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing kabeh buku.
+2958	Tata letak cetak ora bisa nggambar {0}.
+2959	Tata letak cetak ora bisa ngemot {0}; sing ngrujuk mrana dicetak tanpa sumber daya iku.
+2960	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.
+2961	{1} duwe konten sing ora bisa ditata cetakan kaya karepe buku: <{0}>, {2}×. Bandhingake kaca cetak karo buku.
+2962	Ana rumus ing {0} sing luwih amba tinimbang kacane, mula kethok.
+2963	Teks “{0}” kethok dening kothak sing ngemot.
+2964	Tata letak cetak ora nrapake atribut {1} saka elemen root utawa body ing {0}.
+2965	Urutan maca ndhaptar {0}, sing ora ana ing buku; ora dicetak.
+2966	Prasetel margin “{0}” ora dingerteni; kaca nggunakake margin “{1}”.
+2967	Geseran ganjil/genep mindhah teks {0:0.#} pt ngliwati garis kethokan; margin iku dicetak nol.
+2968	Daptar isi
+2969	Indeks
+2970	Cathetan
+2971	Ekspresi wiwitan maca “{0}” ora milih elemen apa wae; PDF dibukak ing kaca pisanan.
+2972	Identitas jangkar kalibrasi ambigu.
+2973	Cathetan sikil {0}
+2974	Label cetak sing dudu angka mbutuhake kalibrasi.
+2975	Pametaan ora ngasilake indeks fisik PDF sing positif.
+2976	Panjlajahan proyeksi mbutuhake dokumen.
+2977	Identitas tetenger sumber ambigu.
+2978	Tetenger sumber ilang.
+2979	Cathetan tanpa referensi {0}
+2980	Lampiran proyek sing dijaga konflik karo entri saiki: {0}
+2981	Anotasi wis owah; coba maneh.
+2982	Trapake utawa buwang draf sadurunge ngganti buku.
+2983	Trapake utawa buwang draf {0} sadurunge Wurungake utawa Baleni owahan sing ditetepake.
+2984	Buffer kagungane sesi liya.
+2985	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Proyek asli dilindhungi supaya ora ditimpa.
+2986	Dandani draf sumber sing ora valid sadurunge ngedit konten iki.
+2987	Konflik draf ing {0}; muat maneh utawa buwang draf.
+2988	Riwayat draf wis ora cocok karo sumber.
+2989	{0} duwe draf sing ora valid. Dandani utawa buwang sadurunge Revisi diowahi; draf sing valid ditetepake bareng owahan iku.
+2990	Tinta wis owah; coba maneh.
+2991	Manifes proyek ora valid.
+2992	Setelan ruang kerja ora valid; tampilan default dipulihake.
+2993	Buku ilang: {0}
+2994	Ora ana buku ing sisih iku sing bisa dicopot.
+2995	Dudu proyek BookProof.
+2996	Buka buku dhisik.
+2997	Buka EPUB revisi dhisik.
+2998	Buka revisi dhisik.
+2999	Revisi, draf utawa profil owah. Pratinjau optimalisasi maneh.
+3000	Cakupan bandhingan proyek ora didhukung. Proyek ora dibukak lan ora diowahi.
