@@ -18,7 +18,7 @@ public sealed class SemanticImpactTests
     [ InlineData( "global using System; namespace A; public class Extra {}", null ) ]
     [ InlineData( "namespace A; class Extra {} class Other {}", null ) ]
     public void OnlyIndependentClassFilesCanBypassRecompilation( string source, string? expected ) =>
-        Assert.Equal( expected, BindingSurface.StandaloneClass( CSharpSyntaxTree.ParseText( source ) ) );
+        Assert.Equal( expected, BindingSurface.StandaloneClass( CSharpSyntaxTree.ParseText( source, cancellationToken: TestContext.Current.CancellationToken ) ) );
 
     // #703. A Debug index cannot prove that a type is unused in a Release-only branch.
     [ Fact ]
