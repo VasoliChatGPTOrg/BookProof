@@ -89,11 +89,7 @@ public sealed partial class StudioWindow
 
         public bool CanChangeDesign => Window.RevisionUnavailable() is null;
 
-        public bool Available( string command ) => Window.CommandUnavailable( command ) is null;
-
         public Task RunAsync( string command ) => Window.ExecuteAsync( command );
-
-        public Task WaitForPauseAsync( CancellationToken cancellation ) => Task.Delay( Window.Options.Timing.DraftPreviewMilliseconds, cancellation );
 
         public void RefreshDesignCommands() => Window.UpdateCommandAvailability( Window.DesignCommands.Ids );
 

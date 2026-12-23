@@ -48,11 +48,15 @@ public sealed partial class StudioWindow
 
         public string? CommandUnavailable( string id ) => Window.CommandUnavailable( id );
 
+        public bool Available( string command ) => Window.CommandUnavailable( command ) is null;
+
         public bool CommandRefused( string id ) => Window.CommandRefused( id );
 
         public bool Refused( string command ) => Window.CommandRefused( command );
 
         public void StartCommand( string id ) => Window.StartCommand( id );
+
+        public Task WaitForPauseAsync( CancellationToken cancellation ) => Task.Delay( Window.Options.Timing.DraftPreviewMilliseconds, cancellation );
 
         public Task ExecuteAsync( string id ) => Window.ExecuteAsync( id );
 

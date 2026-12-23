@@ -264,6 +264,30 @@
   <data name="IndexPreviewLine" xml:space="preserve">
     <value>{0}  ({1})</value>
   </data>
+  <data name="IndexGoTo" xml:space="preserve">
+    <value>Idi na mesto</value>
+  </data>
+  <data name="IndexNoPlaces" xml:space="preserve">
+    <value>Ova odrednica ne upućuje ni na jedno označeno mesto. Ostaje onako kako je napisana.</value>
+  </data>
+  <data name="IndexPane" xml:space="preserve">
+    <value>Indeks</value>
+  </data>
+  <data name="IndexPlaceMissing" xml:space="preserve">
+    <value>Ovo mesto nije pronađeno u trenutnom nacrtu dokumenta {0}. Ispravite ili primenite nacrt.</value>
+  </data>
+  <data name="IndexPlaces" xml:space="preserve">
+    <value>Označena mesta</value>
+  </data>
+  <data name="IndexReading" xml:space="preserve">
+    <value>Čitanje indeksa…</value>
+  </data>
+  <data name="IndexSummary" xml:space="preserve">
+    <value>Indeks u {1} je ažuran i ima {0} odrednica.</value>
+  </data>
+  <data name="IndexTerms" xml:space="preserve">
+    <value>Odrednice indeksa</value>
+  </data>
   <data name="NoIndexTerms" xml:space="preserve">
     <value>Knjiga nema označenih odrednica indeksa. Najpre označite pojmove komandom „Označi odrednicu indeksa”.</value>
   </data>

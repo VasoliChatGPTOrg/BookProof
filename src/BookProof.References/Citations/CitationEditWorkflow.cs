@@ -57,8 +57,22 @@ internal sealed class CitationEditWorkflow( Func<EditingSession?> current )
         var occurrence = await Task.Run( () => CitationEditing.At( target.Library, target.Revision, input.Buffer.Path, input.Text, input.Anchor, input.Active, ct ), ct );
         if ( !Current( target ) )
             return null;
-        if ( occurrence is null )
-            return new( ReferenceUiText.SelectALinkedCitation, Changed: false );
+        return occurrence is null ? new( ReferenceUiText.SelectALinkedCitation, Changed: false ) : await EditAsync( target, occurrence, choose );
+    }
+
+    /// <summary>Edits the citation with this ID, wherever the caret is.</summary>
+    public async Task<CitationEditResult?> EditAsync( Guid citation, Func<CitationOccurrence, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>> choose, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        if ( Capture() is not { } target )
+            return null;
+        return Find( target, citation ) is { } occurrence ? await EditAsync( target, occurrence, choose ) : Gone();
+    }
+
+    private async Task<CitationEditResult?> EditAsync( CitationEditTarget target,
+        CitationOccurrence occurrence,
+        Func<CitationOccurrence, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>> choose )
+    {
         if ( await choose( occurrence, target.Library.Items ) is not { Length: > 0 } items || !Current( target ) )
             return null;
         target.Session.ChangeCitations( target.Library, CitationEditing.Replace( target.Library, target.Revision, occurrence.Id, [ .. items ] ) );
@@ -87,10 +101,26 @@ internal sealed class CitationEditWorkflow( Func<EditingSession?> current )
         var initial = scopes.First( scope => !scope.Value.IsEmpty ).Key;
         if ( await choose( scopes, initial ) is not { } chosen || !Current( target ) )
             return null;
-        var removed = scopes[ chosen ];
+        return Unlink( target, scopes[ chosen ] );
+    }
+
+    /// <summary>Unlinks the citation with this ID. The text stays and Undo restores the link, so nothing is asked.</summary>
+    public CitationEditResult? Unlink( Guid citation )
+    {
+        if ( Capture() is not { } target )
+            return null;
+        return Find( target, citation ) is { } occurrence ? Unlink( target, [ occurrence ] ) : Gone();
+    }
+
+    private static CitationEditResult Unlink( CitationEditTarget target, ImmutableArray<CitationOccurrence> removed )
+    {
         target.Session.ChangeCitations( target.Library, CitationUnlinking.Without( target.Library, removed ) );
         return new( ControlsText.Format( ReferenceUiText.CitationsUnlinked, removed.Length ) );
     }
+
+    private static CitationOccurrence? Find( CitationEditTarget target, Guid citation ) => target.Library.Occurrences.FirstOrDefault( occurrence => occurrence.Id == citation );
+
+    private static CitationEditResult Gone() => new( ReferenceUiText.ReferenceUsageContextChanged, Changed: false );
 
     private CitationEditTarget? Capture() => CitationEditTarget.Capture( current() );
 

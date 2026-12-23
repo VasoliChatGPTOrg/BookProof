@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     /// <summary>What the References module asks of this window for its commands and its labels.</summary>
-    private sealed class ReferenceHost( StudioWindow window ) : FeatureHost( window ), ICitationCommandHost<Window>, IReferenceNavigationHost<Window>, IReferenceMarkHost
+    private sealed class ReferenceHost( StudioWindow window ) : FeatureHost( window ), ICitationCommandHost<Window>, IReferenceNavigationHost<Window>, IReferenceMarkHost, ISourcesHost
     {
         Window IReferenceCommandHost<Window>.Owner => Window;
 
@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
         private string? CurrentScan => Session.Project.PdfContent.IsDefaultOrEmpty ? null : Window.PdfPages.Scan.Identity;
 
-        CitationSourceRange? IReferenceCommandHost<Window>.Selection( bool editable )
+        public CitationSourceRange? Selection( bool editable )
         {
             if ( ContentEdits.Unavailable( editable, UiText.Lookup ) is not null )
                 return null;

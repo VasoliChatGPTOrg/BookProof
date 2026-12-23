@@ -24,6 +24,8 @@ internal sealed class GuiCaptures
         captures.Capture<ShellChecks>( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme", ( checks, report ) => checks.CaptureRibbonTabs( report ) );
         captures.Capture<ReferenceChecks>( "The reference import preview renders at the documented workspace widths and themes", ( checks, report ) => checks.CaptureReferenceImport( report ) );
         captures.Capture<ReferenceChecks>( "The Add citation dialog renders a composed cluster with its placement choice and preview in each application theme", ( checks, report ) => checks.CaptureCitationInsertion( report ) );
+        captures.Capture<ReferenceChecks>( "The Sources pane renders a chosen record with its places, a lost citation and the bibliography in each application theme", ( checks, report ) => checks.CaptureReferenceSources( report ) );
+        captures.Capture<ReferenceChecks>( "The Index pane renders the places of a chosen term beside the text in each application theme", ( checks, report ) => checks.CaptureIndex( report ) );
         captures.Capture<ReferenceChecks>( "The Zotero web API connection dialog renders a refused key in each application theme", ( checks, report ) => checks.CaptureZoteroWebConnection( report ) );
         captures.Capture<ReferenceChecks>( "The source coordinates dialog renders imported, misread and ambiguous scan markers in each application theme", ( checks, report ) => checks.CaptureSourceCoordinates( report ) );
         captures.Capture<ReferenceChecks>( "The reference locators dialog renders a found range and a quotation with its locators in each application theme", ( checks, report ) => checks.CaptureReferenceLocators( report ) );

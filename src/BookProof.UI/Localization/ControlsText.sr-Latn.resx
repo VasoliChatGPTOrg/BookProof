@@ -261,4 +261,7 @@
   <data name="CommandStateOff" xml:space="preserve">
     <value>Isključeno</value>
   </data>
+  <data name="DraftsNotIncluded" xml:space="preserve">
+    <value>Neprimenjene izmene nisu uključene.</value>
+  </data>
 </root>
