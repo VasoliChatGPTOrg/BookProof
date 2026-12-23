@@ -26,19 +26,17 @@ public sealed partial class LinkedEditors
         if ( !CanLinkSelection( buffer ) || location.BlockIndex is not { } block || !host.Views[ side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
             return;
         var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault();
-        if ( scroll?.Content is not Control surface )
+        if ( scroll?.Content is not Control )
             return;
         var model = SourceLocationModel( buffer );
-        var length = model.Blocks[ block ].TextContent.Length;
+        var follower = from == EditorView.Code ? EditorView.Design : EditorView.Code;
         using ( host.Restoring.Enter() )
         {
-            if ( from == EditorView.Code )
+            var followed = from == EditorView.Code ? ShowInDesign( reading, target, scroll, model ) : ShowInCode( reading, buffer, model, target, host.Views[ side ].Editors[ location.Path ] );
+            if ( followed is not null )
             {
-                FollowCodeInDesign( reading, target, scroll, surface, length );
-            }
-            else
-            {
-                FollowDesignInCode( reading, buffer, model, target, length );
+                host.Store( followed, follower, false );
+                host.UpdateLayout();
             }
         }
     }
@@ -52,47 +50,43 @@ public sealed partial class LinkedEditors
         return !Session.Buffers.Any( b => b.Side == side && b.Path == State.ActiveResources.GetValueOrDefault( side ) && b.Error is not null );
     }
 
-    /// <summary>Scrolls Design so the Code reading's text offset and fraction land at the same paragraph line.</summary>
-    private void FollowCodeInDesign( ReadingPosition reading, Control target, ScrollViewer scroll, Control surface, int length )
+    /// <summary>Scrolls Design so that the line of a Code reading stands at its top, too, and returns the place that Design then shows.</summary>
+    public static ReadingPosition ShowInDesign( ReadingPosition reading, Control target, ScrollViewer scroll, DesignDocument model )
     {
         var location = reading.Location;
         var display = EditableDesignParagraph.DisplayOf( target );
-        var textOffset = Math.Clamp( location.TextOffset, 0, length );
+        var textOffset = Math.Clamp( location.TextOffset, 0, model.Blocks[ location.BlockIndex!.Value ].TextContent.Length );
         var rect = display is null ? default : display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, textOffset ) );
         var within = rect.Top + reading.Fraction * Math.Max( 1, rect.Height );
-        scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + within );
-        host.Store( new( location with
+        scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, ( Visual ) scroll.Content! )?.Y ?? 0 ) + within );
+        return new( location with
         {
             SourceOffset = null,
             TextOffset = 0
-        }, Math.Clamp( within / Math.Max( 1, target.Bounds.Height ), 0, 1 ) ),
-            EditorView.Design,
-            false );
-        host.UpdateLayout();
+        }, Math.Clamp( within / Math.Max( 1, target.Bounds.Height ), 0, 1 ) );
     }
 
-    /// <summary>Scrolls Code to the source offset of the Design line at the reading fraction; a line without a source offset is not followed.</summary>
-    private void FollowDesignInCode( ReadingPosition reading, SourceBuffer buffer, DesignDocument model, Control target, int length )
+    /// <summary>
+    /// Scrolls Code to the source of the Design line at the reading fraction and returns the place that Code then shows. A line without a source offset is not followed.
+    /// </summary>
+    public ReadingPosition? ShowInCode( ReadingPosition reading, SourceBuffer buffer, DesignDocument model, Control target, TextEditor code )
     {
         var location = reading.Location;
-        var side = location.Side;
-        var y = reading.Fraction * target.Bounds.Height;
-        var ( text, fraction ) = DesignLineAt( EditableDesignParagraph.DisplayOf( target ), y );
+        var ( text, fraction ) = DesignLineAt( EditableDesignParagraph.DisplayOf( target ), reading.Fraction * target.Bounds.Height );
         var semantic = location with
         {
-            TextOffset = Math.Clamp( text, 0, length ),
+            TextOffset = Math.Clamp( text, 0, model.Blocks[ location.BlockIndex!.Value ].TextContent.Length ),
             SourceOffset = null
         };
-        var raw = model.SourceOffsetAtLocation( semantic );
-        if ( raw is null )
-            return;
-        var code = host.Views[ side ].Editors[ location.Path ];
-        var position = code.Document.GetLocation( raw.Value );
+        if ( model.SourceOffsetAtLocation( semantic ) is not { } raw )
+            return null;
+        var position = code.Document.GetLocation( raw );
         code.ScrollTo( position.Line, position.Column );
         host.UpdateLayout();
         var textView = code.TextArea.TextView;
         var point = textView.GetVisualPosition( new TextViewPosition( position.Line, position.Column ), VisualYPosition.LineTop );
-        if ( host.Views[ side ].CodeScroll is { Content: Control content } outer && textView.TranslatePoint( point - textView.ScrollOffset, content ) is { } translated )
+        if ( host.Views[ location.Side ].CodeScroll is { Content: Control content } outer && outer.IsVisualAncestorOf( code ) &&
+             textView.TranslatePoint( point - textView.ScrollOffset, content ) is { } translated )
         {
             outer.Offset = new( Math.Max( 0, translated.X - outer.Viewport.Width / 2 ), Math.Max( 0, translated.Y + fraction * textView.DefaultLineHeight ) );
         }
@@ -101,8 +95,7 @@ public sealed partial class LinkedEditors
             BookPaneViews.ScrollNativeCode( code, y: point.Y + fraction * textView.DefaultLineHeight );
         }
 
-        host.Store( new( SourceLocation( buffer, raw.Value ), fraction ), EditorView.Code, false );
-        host.UpdateLayout();
+        return new( SourceLocation( buffer, raw ), fraction );
     }
 
     /// <summary>The first text index of the visible Design line at <paramref name="y"/> and the position within that line.</summary>
@@ -146,13 +139,7 @@ public sealed partial class LinkedEditors
         var location = reading.Location;
         var view = State.ViewFor( side, location.Path );
         var semantic = location.BlockIndex is null && location.ElementId is null && view.Position is { BlockIndex: not null } caret ? caret : location;
-        var index = semantic.BlockIndex;
-        if ( index is null && Session.Open( side, location.Path ).Error is null )
-        {
-            index = SourceLocationModel( Session.Open( side, location.Path ) ).BlockAtAnchor( semantic.ElementId, semantic.SourceOffset );
-        }
-
-        if ( index is { } block )
+        if ( BlockOf( Session.Open( side, location.Path ), semantic ) is { } block )
         {
             host.Views[ side ].ScrollDesignBlock( location.Path, block, reading.Fraction, reading.OffBand );
         }

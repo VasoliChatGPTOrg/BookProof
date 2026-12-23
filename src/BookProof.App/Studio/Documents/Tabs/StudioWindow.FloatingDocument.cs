@@ -6,8 +6,10 @@ public sealed partial class StudioWindow
 {
     private FloatingDocument FloatingDocument => field ??= new( this,
         () => State,
+        () => Linked,
         SecondCodeView,
-        path => Row( Glyph( "document" ), Text( path, StudioClasses.Strong ), IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) ),
+        location => Row( TabActions.RedockHandle( location, () => FloatingDocument.Window, PaneCommands.RedockAsync ),
+            IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) ),
         () => Events.Start( PaneCommands.RedockAsync ) );
 
     /// <summary>The floating document's window while it is open.</summary>
