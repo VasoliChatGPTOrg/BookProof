@@ -60,28 +60,35 @@ test('reject drift in the lock, restore and feed independently', async t => {
 test('a complete platform target cannot mask an incomplete sibling', () => {
   const desktop = registry.modules.map(item => item.id);
   const portable = desktop.filter(id => !['BookProof.Module.Print', 'BookProof.Module.Zotero.Desktop'].includes(id));
-  verifyEdition('App', {'net11.0/win-x64': desktop}, registry);
+  const app = names => verifyEdition('App', {'net11.0/win-x64': names}, registry, 'win-x64');
+  const web = names => verifyEdition('Browser', {'net11.0-browser': names, 'net11.0-browser/browser-wasm': names}, registry);
+  const ios = names => verifyEdition('iOS', {'net11.0-ios/iossimulator-arm64': names}, registry);
+  const android = (names, arm = names) => verifyEdition('Android', {
+    'net11.0-android': names, 'net11.0-android/android-x64': names, 'net11.0-android/android-arm64': arm
+  }, registry);
+  app(desktop);
   // #567 and verification run 2387. The browser ships the print engine with bundled fonts, but no native credential store.
   const browser = desktop.filter(id => id !== 'BookProof.Module.Zotero.Desktop');
-  verifyEdition('Browser', {'net11.0-browser': browser}, registry);
-  assert.throws(() => verifyEdition('Browser', {portable}, registry), /missing modules.*Module.Print/);
-  assert.throws(() => verifyEdition('Browser', {desktop}, registry), /unexpected modules.*Zotero.Desktop/);
-  for (const platform of ['Android', 'iOS']) {
-    verifyEdition(platform, {portable}, registry);
-    assert.throws(() => verifyEdition(platform, {browser}, registry), /unexpected modules.*Module.Print/);
-    assert.throws(() => verifyEdition(platform, {desktop}, registry), /unexpected modules.*Zotero.Desktop/);
+  web(browser);
+  assert.throws(() => web(portable), /missing modules.*Module.Print/);
+  assert.throws(() => web(desktop), /unexpected modules.*Zotero.Desktop/);
+  for (const check of [android, ios]) {
+    check(portable);
+    assert.throws(() => check(browser), /unexpected modules.*Module.Print/);
+    assert.throws(() => check(desktop), /unexpected modules.*Zotero.Desktop/);
   }
   const arm64 = portable.filter(id => id !== 'BookProof.Module.PrintSetup');
-  assert.throws(() => verifyEdition('Android', {x64: portable, arm64}, registry), /arm64: missing modules.*PrintSetup/);
-  assert.throws(() => verifyEdition('App', {portable}, registry), /missing modules.*Module.Print/);
+  assert.throws(() => android(portable, arm64), /arm64: missing modules.*PrintSetup/);
+  assert.throws(() => app(portable), /missing modules.*Module.Print/);
 });
 
 // #671 and #672. Even verified authoring packages must stay out of the trimmed reader.
 test('Reading contains exactly its declared runtime dependencies', () => {
   const reader = registry.contracts.find(item => item.id === 'reading-edition').dependencies;
-  verifyEdition('Reading.Contracts', {reader}, registry);
+  const check = names => verifyEdition('Reading.Contracts', {'net11.0/linux-x64': names}, registry);
+  check(reader);
   const extended = [...reader, 'BookProof.Module.EditorSurfaces'];
-  assert.throws(() => verifyEdition('Reading.Contracts', {extended}, registry), /unexpected modules.*EditorSurfaces/);
+  assert.throws(() => check(extended), /unexpected modules.*EditorSurfaces/);
 });
 
 // #664 and #675. Retain the original source SHA and lock digest for each real restore, including BOM-prefixed NuGet assets.
@@ -128,7 +135,9 @@ test('Reading evidence retains its origin and rejects stale, incomplete or dupli
   const check = changes => verifyReadingReceipt({...receipt, ...changes}, feed, registry);
   check({});
   assert.equal(receipt.commit, 'original');
-  assert.throws(() => check({targets: {'net11.0': names}}), /Invalid Reading/);
+  assert.throws(() => check({targets: {'net11.0': names}}), /Wrong runtime/);
+  assert.throws(() => check({targets: {...receipt.targets, 'net11.0/win-x64': names}}), /Wrong runtime/);
+  assert.throws(() => check({targets: {'net11.0-android/linux-x64': names}}), /Wrong runtime/);
   assert.throws(() => check({modules: modules.slice(1)}), /Incomplete/);
   assert.throws(() => check({modules: [...modules, modules[0]]}), /mismatch/);
   feed[0].sha256 = hash('sha256', 'changed');
