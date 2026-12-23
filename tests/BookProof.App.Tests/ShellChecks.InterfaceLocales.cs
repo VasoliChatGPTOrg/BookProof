@@ -126,13 +126,16 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         return
         [
-            .. studio.GetVisualDescendants().OfType<Control>().Where( control => control.IsEffectivelyVisible ).Select( control => control switch
+            .. studio.GetVisualDescendants().OfType<Control>()
+                .Where( control => control.IsEffectivelyVisible )
+                .Select( control => control switch
             {
                 TextEditor code => $"code {code.SelectionStart} {code.SelectionLength} {code.CaretOffset} {code.VerticalOffset} {code.HorizontalOffset} {code.Text}",
                 DocumentFlowPanel flow => "page " + Drawn( flow ) + " at " + flow.FindAncestorOfType<ScrollViewer>()!.Offset,
                 PdfReferenceImage scan => "scan " + Drawn( scan ) + " at " + scan.FindAncestorOfType<ScrollViewer>()!.Offset,
                 _ => ""
-            } ).Where( shown => shown.Length > 0 ).Order( StringComparer.Ordinal )
+            } )
+                .Where( shown => shown.Length > 0 ).Order( StringComparer.Ordinal )
         ];
 
         static string Drawn( Control surface ) => surface.Bounds.Size + " " + Convert.ToHexString( SHA256.HashData( RenderPixels( surface, 1, out _ ) ) );
@@ -143,7 +146,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Switching to a right-to-left interface changes neither the page, the source, the scan nor the reading place" ) ]
     public void RightToLeftInterfaceKeepsPageSourceAndScan() => WithInterfaceLanguageRestored( () =>
     {
-        var studio = OpenComposedStudio( _ => { } );
+        var studio = StartupDemo();
         Execute( studio, "three-way", "view-split" );
         var code = studio.GetVisualDescendants().OfType<TextEditor>().Last( editor => editor.IsEffectivelyVisible );
         code.Select( 40, 25 );
