@@ -20,6 +20,20 @@ runs:
       if: inputs.rid == 'win-x64'
       shell: powershell
       run: .\tests\runners\Test-ImageManifest.ps1
+    - name: Verify the Windows credential store
+      if: inputs.rid == 'win-x64' && inputs.modules == 'true'
+      shell: pwsh
+      run: |
+        $results = Join-Path $env:RUNNER_TEMP 'credential-store'
+        dotnet test tests/BookProof.Zotero.Desktop.Tests -c Release -p:BookProofUsePrebuiltModules=true `
+          --filter 'FullyQualifiedName=Vipl.BookProof.Zotero.Desktop.Tests.DesktopStoreSuite.StoreOfThisSystem' `
+          --results-directory $results --logger 'trx;LogFileName=windows.trx'
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        # #687. A skipped test means this runner could not exercise the native API.
+        [xml]$report = Get-Content -Raw (Join-Path $results 'windows.trx')
+        $counts = $report.TestRun.ResultSummary.Counters
+        if ($counts.total -ne '1' -or $counts.passed -ne '1') { throw 'Windows credential store verification did not pass.' }
+        'Windows credential store test passed (1/1).' >> $env:GITHUB_STEP_SUMMARY
     - name: Publish self-contained app
       shell: bash
       run: dotnet publish src/BookProof.App -c Release -r ${{ inputs.rid }} --self-contained true -p:BuildVersion=${{ inputs.version }} -o artifacts/publish/${{ inputs.rid }}
