@@ -276,3 +276,19 @@ Underline	আন্ডারলাইন
 ! Stage of a plan	পর্যায় (step of Undo is ধাপ)
 ! pane	পেন; panel is প্যানেল
 ! Untranslated	EPUB, PDF, HTML, XHTML, CSS, XML, OCR, ID, Unicode, BookProof, file names, code
+! Content	বিষয়বস্তু; content document = বিষয়বস্তুর ডকুমেন্ট, phrasing content = ইনলাইন বিষয়বস্তু. The CSS property content stays as it is
+! Semantic	অর্থগত; semantics = অর্থগত গঠন
+! Scope	পরিধি (পরিসর is only range)
+! Prefix, suffix	প্রিফিক্স, সাফিক্স. উপসর্গ only for the grammatical prefix of a word
+! Entry	Of the index = ভুক্তি; of any other list, the contents, a dictionary or an archive = এন্ট্রি. Index term = পরিভাষা
+! Correspondence	সঙ্গতি; compatible = সামঞ্জস্যপূর্ণ
+! Shared draft	অভিন্ন খসড়া; a shared style is শেয়ার করা
+! Automation	স্বয়ংক্রিয়করণ
+! Float	ভাসমান করুন (panel or window); CSS float = ফ্লোট
+! Cleanup	পরিষ্করণ; the verb is পরিষ্কার করুন. Not পরিমার্জন
+! Reference scheme	পদ্ধতি; define a scheme = পদ্ধতি নির্ধারণ করুন; URL scheme = স্কিম
+! Committed	প্রয়োগকৃত
+! Ambiguous	দ্ব্যর্থক
+! Normalize	স্বাভাবিক করুন, স্বাভাবিকীকরণ
+! Fixed spellings	অক্ষুণ্ন, এমবেড, উল্লিখিত
+! Searching…	অনুসন্ধান চলছে…
