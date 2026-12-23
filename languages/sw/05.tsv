@@ -1,0 +1,300 @@
+1201	Yaliyobainika katika uthibitishaji
+1202	Rasimu zisizothibitishwa zilizoachwa nje ya ripoti
+1203	Hakuna kilichobainika katika uthibitishaji.
+1204	Imethibitishwa {0:u} · Toleo la mradi lililokaguliwa {1} · Imesafirishwa kutoka toleo {2}
+1205	Matokeo ya uthibitishaji wa yaliyotekelezwa yamepitwa na wakati.
+1206	Hitilafu: {0} · Maonyo: {1}
+1207	Ripoti ya uthibitishaji ya BookProof
+1208	Thibitisha EPUB
+1209	Hariri wasifu wa uthibitishaji…
+1210	Fungua tatizo la uthibitishaji lililotangulia katika orodha
+1211	Fungua tatizo la uthibitishaji linalofuata katika orodha
+1212	Hakuna matatizo ya uthibitishaji yaliyoorodheshwa. Endesha Uthibitishaji au uchague uzito au aina nyingine.
+1213	Hakuna yaliyobainika ya ufikivu yaliyoorodheshwa. Endesha ukaguzi wa ufikivu au ubadilishe vichujio.
+1214	Orodhesha matatizo ya uthibitishaji ya kila uzito
+1215	Orodhesha hitilafu za uthibitishaji pekee
+1216	Orodhesha maonyo ya uthibitishaji pekee
+1217	Orodhesha mapendekezo ya uthibitishaji pekee
+1218	Endesha EPUBCheck
+1219	EPUBCheck haijajumuishwa katika muundo huu wa programu. Ukaguzi wa ndani wa BookProof si EPUBCheck na hauripoti kamwe matokeo yake; endesha EPUBCheck kando kabla ya kuchapisha.
+1220	Ghairi uthibitishaji unaoendelea
+1221	Hakuna uthibitishaji unaoendelea.
+1222	Tekeleza umbizo la ndani ya mstari lililonakiliwa
+1223	Herufi nzito
+1224	Mandhari za kitabu
+1225	Ondoa umbizo la moja kwa moja la ndani ya mstari
+1226	Nakili umbizo la ndani ya mstari
+1227	Kwanza nakili umbizo la ndani ya mstari kutoka kiteuzi au uteuzi wa maandishi.
+1228	Unda mtindo wenye jina
+1229	Futa mtindo
+1230	Ingiza nafasi isiyogawanyika
+1231	Ingiza kistariungio laini cha hiari
+1232	Italiki
+1233	Rekebisha mtindo wenye jina
+1234	Nafasi isiyogawanyika imeingizwa katika rasimu.
+1235	Boresha mitindo
+1236	Badilisha herufi kubwa/ndogo
+1237	Kistari
+1238	Aina za vistari…
+1239	herufi ndogo
+1240	Jozi za alama za kunukuu…
+1241	Herufi za sentensi
+1242	Herufi maalum
+1243	Maandishi ya chini
+1244	Maandishi ya juu
+1245	HERUFI KUBWA
+1246	Kwanza chagua aya ya Marekebisho inayoweza kuandikwa.
+1247	Kwanza chagua maandishi ya kuumbiza.
+1248	Kistariungio laini cha hiari kimeingizwa katika rasimu.
+1249	Mstari wa kukata
+1250	Masahihisho ya taipografia
+1251	Pigia mstari
+1252	Sasisha mtindo kutoka uteuzi
+1253	Tekeleza mtindo: {0}
+1254	Tekeleza uboreshaji
+1255	Tekeleza sifa: {0}
+1256	Tekeleza kwenye aya zilizochaguliwa
+1257	Tekeleza masahihisho yaliyokaguliwa
+1258	Funga maneno yaliyowekwa na neno linalofuata kwa nafasi isiyogawanyika
+1259	Nyuga tupu hurithi kutoka kitabu. Matamko yaliyopo ya ndani ya mstari na kanuni za !important zinaweza kushinda mtindo wenye jina.
+1260	Jina la usanifu
+1261	Zambarau nyekundu
+1262	Wino wa jadi
+1263	Msitu
+1264	Rangi moja
+1265	Bahari
+1266	Ofisi
+1267	Jiwe la mchanga
+1268	Jiwe la kijivu
+1269	Kitabu au rasimu zake zimebadilika wakati kidirisha cha mtindo kilipokuwa wazi. Fungua kidirisha tena ili ukague mitindo ya sasa.
+1270	Vinjari mandhari…
+1271	Badilisha…
+1272	{0}   {1} ({2})
+1273	Fonti imetekelezwa kwenye maandishi yaliyochaguliwa katika Marekebisho.
+1274	Fonti haikuweza kutekelezwa: {0}
+1275	Herufi imeingizwa
+1276	Mitindo ya herufi
+1277	Chagua rangi: {0}
+1278	Chagua familia ya fonti
+1279	Kunja matunzio
+1280	Nyeusi
+1281	Bluu iliyokolea
+1282	Kijani kilichokolea
+1283	Nyekundu iliyokolea
+1284	Kijivu
+1285	Umbizo la ndani ya mstari lililonakiliwa limetekelezwa kwenye maandishi yaliyochaguliwa ya rasimu.
+1286	Unda mtindo
+1287	Unda usanifu wa kitabu
+1288	Unda mtindo kutoka uteuzi
+1289	Kistari cha em
+1290	Kistari cha en
+1291	Kistari cha tarakimu
+1292	Mstari mlalo
+1293	Kistariungio
+1294	Kistariungio-kutoa
+1295	Alama ya kutoa
+1296	Kistariungio kisichogawanyika
+1297	Kistariungio laini
+1298	Pambo
+1299	Punguza {0}
+1300	Futa {0}
+1301	Umbizo la moja kwa moja limetekelezwa kwenye aya zilizochaguliwa.
+1302	Aya zilizochaguliwa: {0}. Sifa zilizotiwa alama pekee ndizo zinazobadilika. Sifa zisizotiwa alama na mitindo ya pamoja yenye majina hubaki na thamani zake. Weka urefu wa CSS pamoja na vipimo pale vinapohitajika.
+1303	Uteuzi wa aya au chanzo chake umebadilika wakati kidirisha kilipokuwa wazi. Fungua umbizo la aya tena kwa uteuzi wa sasa.
+1304	Rudufisha {0}…
+1305	Kistari cha em (—)
+1306	Kistari cha en (–)
+1307	Alama za kunukuu za Kiingereza zilizopinda
+1308	Mitindo iliyopo huhifadhi tagi yake ya maana. Unda mtindo mpya ili uchague tagi tofauti.
+1309	Familia ya fonti
+1310	Ukubwa (em, pt, px, %)
+1311	Elea juu ili uhakiki · Bofya ili utekeleze
+1312	Alama za « »
+1313	Kichwa
+1314	Angazia
+1315	Bluu
+1316	Kijani
+1317	Bila mwangazo
+1318	Waridi
+1319	Manjano
+1320	{0}\n\nID: {1}\nKlasi: {2}
+1321	Ongeza {0}
+1322	Umbizo la moja kwa moja la ndani ya mstari limeondolewa katika rasimu inayotumika.
+1323	Umbizo la ndani ya mstari limenakiliwa. Chagua maandishi lengwa kisha uchague Tekeleza umbizo la ndani ya mstari lililonakiliwa.
+1324	Umbizo la ndani ya mstari limesasishwa katika rasimu ya pamoja. Linaweza kutenduliwa; tekeleza ili liingie katika Marekebisho.
+1325	 · kipengele {0}
+1326	Weka nambari ya msimbo ya Unicode inayoweza kuhifadhiwa katika XHTML.
+1327	[isiyoonekana]
+1328	Unganisha mistari inayoelekea kukatwa na OCR
+1329	Acha tagi iliyopo
+1330	Ujongezaji wa kushoto
+1331	Nafasi kati ya mistari ya aya zilizochaguliwa imebadilishwa · Tendua huirejesha
+1332	Maradufu
+1333	Moja
+1334	Alama za chini/juu
+1335	Dhibiti mitindo
+1336	Mchanganyiko
+1337	{0} — mchanganyiko: {1}
+1338	Rekebisha {0}…
+1339	Rekebisha mtindo
+1340	Mtindo wenye jina usiotumika umefutwa. Unaweza kutendua.
+1341	{0} imesasishwa kutoka uteuzi. Umbizo huru la mahali husika limebaki. Unaweza kutendua.
+1342	 · hakuna klasi yenye jina
+1343	Hakuna aya iliyochaguliwa.
+1344	Kitabu hakina mitindo ya mtumiaji isiyotumika.
+1345	Maneno ya kufunga, yakitenganishwa kwa koma
+1346	NFC · Unganisha herufi
+1347	NFD · Tenganisha herufi
+1348	Sanifisha alama za herufi zilizotenganishwa (NFC)
+1349	Jumuisha nafasi zisizogawanyika
+1350	Acha nafasi zisizogawanyika
+1351	Vibadala halisi vya hiari, kimoja kwa kila mstari: zamani => mpya. Kanuni huendeshwa kwa mfuatano na huzingatia kikamilifu herufi kubwa na ndogo. Usanifishaji wa alama za herufi haukisii kamwe alama zinazokosekana.
+1352	Vibadala halisi vya OCR
+1353	Baada
+1354	Uboreshaji wa mitindo umetekelezwa. Faili: {0}. Unaweza kutendua.
+1355	Kabla
+1356	Usafishaji wa tahadhari
+1357	Unganisha umbizo lililozalishwa
+1358	EPUB nzima
+1359	Hakiki usafishaji wa mitindo iliyozalishwa katika upeo uliochaguliwa. Mitindo ya mwandishi, maana na maandishi huhifadhiwa. Hali zenye shaka hurukwa. Hali ya kupanga upya hupendekeza mitindo yenye majina na daima huomba idhini.
+1360	Hali ya uboreshaji
+1361	Inaandaa hakikisho la uboreshaji wa mitindo…
+1362	Kagua mabadiliko kamili ya chanzo yaliyopendekezwa. Ghairi huacha Marekebisho bila kubadilika. Tekeleza hufanya yote kwa pamoja; Tendua hurejesha Marekebisho ya awali.
+1363	Mapendekezo ya kupanga upya
+1364	Chagua ruwaza ya aya inayojirudia na uidhinishe jina la mtindo wake mpya. Hakikisho huonyesha CSS yake ya pamoja na mabadiliko kamili ya XHTML. CSS iliyoletwa haiguswi. Utekelezaji huunda hatua moja inayoweza kutenduliwa.
+1365	Upeo
+1366	Jina la mtindo ulioidhinishwa
+1367	Sifa zilizoondolewa: {0} · Span zilizoondolewa: {1} · Span zilizounganishwa: {2} · Kanuni zisizotumika zilizoondolewa: {3} · Ruwaza zilizounganishwa: {4} · Zilizorukwa: {5}
+1368	Aya zilizochaguliwa sasa zinaanza ukurasa mpya katika visomaji vyenye kurasa; Tendua huondoa kigawa.
+1369	Aya zilizochaguliwa zimepangiliwa kwa klasi ya CSS inayoweza kutumika tena · Tendua huzirejesha
+1370	Badiliko la aya halikuweza kutekelezwa: {0}
+1371	Mtindo wa aya umetekelezwa · CSS inayoweza kutumika tena · Unaweza kutendua
+1372	Mitindo ya aya
+1373	Tagi ya aya
+1374	Tagi ya aya zilizochaguliwa imebadilishwa · Tendua huirejesha
+1375	Inaandaa hakikisho la masahihisho…
+1376	Hakiki masahihisho
+1377	Imerithiwa kutoka {0}: {1}
+1378	Imewekwa kwenye kipengele hiki chenyewe (atributi ya style): {0}. Inashinda mitindo ya kipengele.
+1379	Imewekwa na {0} katika {1}, mstari {2}: {3}
+1380	{0} … {1}   {2}
+1381	Alama za kunukuu zimeingizwa.
+1382	Kaida ya kunukuu
+1383	Kiingereza, mbili
+1384	Kiingereza, moja
+1385	Alama za « »
+1386	Chini-juu (Ulaya ya Kati)
+1387	Chini-juu (Kiserbia, Kijerumani)
+1388	Alama za » «
+1389	Alama za ‹ ›
+1390	Mbili zilizonyooka
+1391	Moja iliyonyooka
+1392	Tumia kaida ya lugha
+1393	Ondoa vistariungio vya hiari
+1394	Ondoa vistariungio laini vya hiari
+1395	Ondoa
+1396	Badilisha jina la usanifu
+1397	Usanifu hubaki na utambulisho, mitindo na hali yake ya utekelezaji; paleti ya rangi ya kitabu haibadilishwi.
+1398	Badilisha jina la usanifu “{0}”
+1399	Badilisha jina la {0}
+1400	Badilisha jina
+1401	Jina jipya hubadilisha tu jinsi BookProof inavyoonyesha mtindo. Kichaguzi chake {0} na kila rejeleo lake katika kitabu havibadiliki.
+1402	Badilisha alama za kunukuu zilizonyooka
+1403	Usanifu wa kitabu
+1404	Sanifu za kitabu
+1405	Unda mtindo kutoka uteuzi
+1406	Chaguomsingi
+1407	Safirisha maktaba ya mitindo
+1408	Leta maktaba ya mitindo
+1409	Unganisha mitindo inayofanana
+1410	Mitindo zaidi
+1411	Sanifu zaidi za kitabu
+1412	Nyekundu
+1413	Ondoa mitindo isiyotumika
+1414	Badilisha mtindo
+1415	Ujongezaji wa kulia
+1416	Hifadhi usanifu wa sasa kama mandhari…
+1417	Hifadhi mtindo
+1418	Mtindo umehifadhiwa: {0} · {1} · CSS inayoweza kutumika tena
+1419	Chagua aya katika Usanifu au weka kiteuzi cha Msimbo ndani yake.
+1420	Kwanza chagua aya katika chanzo kinachotumika.
+1421	{0} · aya {1}{2}{3}
+1422	{0} · aya zilizochaguliwa: {1}
+1423	Maandishi yaliyochaguliwa
+1424	[kistariungio laini]
+1425	Nafasi baada
+1426	Nafasi kabla
+1427	Mtindo {0} umeundwa wenye kichaguzi {1}; utekeleze kutoka matunzio.
+1428	Sifa zinazotamkwa na mtindo huu: {0}. Zilizorithiwa kutoka kitabu: {1}.
+1429	Mtindo mpya {0} unaanzia kwenye {1}. Tia alama sifa za mahali husika unazotaka mtindo uzifafanue; aya zilizochaguliwa na mitindo mingine havibadiliki.
+1430	Aina ya {0}
+1431	Leta
+1432	Ongeza
+1433	{0} — inagongana na {1}
+1434	Ongeza kama nakala
+1435	Kila ufafanuzi huthibitishwa kabla ya chochote kubadilika. Ufafanuzi unaogongana huanza kama nakala zenye klasi mpya, kwa hiyo mitindo iliyopo hubaki; Badilisha huacha klasi iliyopo na marejeleo yake. Uletaji ni hatua moja ya Tendua.
+1436	Badilisha ufafanuzi uliopo
+1437	Ruka
+1438	Matukio ya {0}
+1439	Klasi
+1440	Athari katika matumizi ya kwanza
+1441	Kitabu hakina klasi.
+1442	Tafuta matukio…
+1443	Nenda kwenye matumizi ya kwanza
+1444	Kila klasi ya kitabu: inakotoka, kanuni zinazoitaja, inatumika mara ngapi na inafanya nini katika matumizi yake ya kwanza.
+1445	Rekebisha ufafanuzi…
+1446	Hakuna laha ya mitindo ya kitabu inayofafanua klasi hii.
+1447	Katalogi ya mitindo haina mtindo wa klasi hii, kwa hiyo inahaririwa katika laha yake ya mitindo.
+1448	Hakuna kipengele chenye klasi hii, kwa hiyo haina athari ya kuonyesha.
+1449	Fungua kanuni
+1450	{0} imefunguliwa kutoka orodha ya klasi.
+1451	{0} ina hitilafu au imebadilika tangu klasi ziliposomwa, kwa hiyo hakuna kilichofunguliwa.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Inasoma klasi za kitabu…
+1454	{0} · matumizi: {1} · hati: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · ndani ya {3}
+1457	Kanuni zinazoitaja klasi
+1458	Safirisha
+1459	Ufafanuzi uliotiwa alama huandikwa pamoja na vichaguzi, vipimo na thamani zake za CSS katika maktaba yenye toleo ambayo vitabu vingine vinaweza kuileta. Kitabu hakibadiliki.
+1460	Ufafanuzi wa mitindo uliosafirishwa kwenda {1}: {0}.
+1461	Unganisha
+1462	Mitindo inayofafanua tagi ile ile yenye sifa zile zile huanza ikiwa imetiwa alama. Vichwa, dondoo na majukumu mengine hubaki kando isipokuwa ukiyatia alama.
+1463	Mitindo ya kuunganisha ndani yake
+1464	Marejeleo yanayohamia kwenye mtindo unaobaki: {0}; ufafanuzi unaoondoka kwenye katalogi: {1}.
+1465	Mtindo unaobaki
+1466	Jina
+1467	Bado haujatumika katika kitabu hiki.
+1468	CSS ya kitabu
+1469	Mtindo wa programu
+1470	Umbizo la moja kwa moja
+1471	Mtindo wenye jina
+1472	Haujafafanuliwa
+1473	{0} ¶
+1474	Hakikisho la mtindo
+1475	Mtindo umebadilishwa jina kuwa {0}; kichaguzi chake {1} hakijabadilika.
+1476	Marejeleo ya {1} yaliyobadilishwa kuwa {2}: {0}; Tendua huyarejesha.
+1477	Badilisha
+1478	Hati ya sasa ({0})
+1479	Klasi ya mtindo uliochaguliwa pekee ndiyo inayobadilika kwenye kila kipengele kinacholingana. Klasi nyingine, mitindo ya ndani ya mstari na mabadiliko ya mahali husika hubaki, na ubadilishaji ni hatua moja ya Tendua.
+1480	Vipengele vinavyolingana
+1481	Imebaki: {0} · aya {1} · <{2}> {3} (mtindo wa kibadala unahitaji tagi nyingine)
+1482	Badilisha mtindo
+1483	Marejeleo yatakayobadilishwa: {0}; yatakayobaki: {1}.
+1484	Kwa mtindo
+1485	{0} (mtindo wa sasa unatumia {1})
+1486	Sasisha mtindo wa pamoja {0} ({1}) kutoka aya zilizochaguliwa: {2}. Vipengele vinavyoutumia katika kitabu kizima: {3}. Sifa za mahali husika zilizotiwa alama pekee ndizo zinazoingizwa; nyuga zenye mchanganyiko zinahitaji thamani wazi. Mabadiliko huru ya mahali husika hubaki. Ghairi huacha kitabu bila kubadilika.
+1487	Kitabu kimebadilika wakati matumizi ya mitindo yalipokuwa wazi; fungua Matumizi ya mitindo tena.
+1488	Aya zinazotumia {0}: {1}
+1489	Huhesabu kila kipengele cha kitabu kilichotekelezwa chenye klasi ya kila mtindo, pamoja na matumizi ya ndani ya mstari na vipengele vyenye klasi kadhaa. Aya isiyo na klasi ya mtindo hutumia mtindo chaguomsingi wa tagi yake.
+1490	Mtindo huu hautumiki katika kitabu.
+1491	{0} — matumizi: {1}
+1492	Matumizi ya mtindo yamefunguliwa katika {0}, aya {1}.
+1493	{0} · aya {1} · <{2}> {3}
+1494	Vipengele vinavyoutumia katika kitabu hiki: {0}; kuhifadhi hubadilisha vyote.
+1495	Ufafanuzi wa mitindo ulioletwa kutoka {1}: {0}; Tendua huuondoa.
+1496	Mitindo iliyounganishwa ndani ya {1}: {0}; marejeleo yaliyohamishwa: {2}, na Tendua huirejesha.
+1497	Hukumu ya ladha\nMtindo wenye jina huweka kitabu chako katika hali moja.
+1498	{0} → {1} · {2}
+1499	Mabadiliko hufanyika tu baada ya Hakikisho na Tekeleza. Chagua lugha ya alama za kunukuu, ufungaji wa maneno na kanuni za OCR; lugha nyingine zilizotiwa tagi haziguswi. Maandishi yasiyotajiwa lugha hutumia lugha iliyochaguliwa. Kiingereza, Kiserbia, Kijerumani na Kifaransa zina kaida chaguomsingi za kunukuu. Msimbo, marejeleo na msimbo wa tagi hulindwa.
+1500	Tagi ya lugha

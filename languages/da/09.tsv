@@ -178,7 +178,7 @@
 2578	Justering
 2579	Udfyld manglende alternativ tekst fra billedmetadata
 2580	Bagsidens forskydning vandret
-2581	Printerkalibrering af bagsiden: udskriv et prøveark, mål, hvor langt bagsiden er forskudt fra forsiden, og angiv den modsatte afstand. Positive værdier flytter mod højre og nedad, som bagsiden udskrives.
+2581	Printerkalibrering af bagsiden: udskriv et prøveark, mål, hvor langt bagsiden er forskudt fra forsiden, og angiv den modsatte afstand. Positive værdier flytter mod højre og nedad, set på den udskrevne bagside.
 2582	Bagsidens forskydning lodret
 2583	Indbindingskant
 2584	Indsæt tom linje mellem afsnit
@@ -226,7 +226,7 @@
 2626	Integrering afhænger af skrifttypens licens.
 2627	Kildens tegnkodning
 2628	Bruges, når en kilde importeres; teksten i en åben EPUB afkodes aldrig igen.
-2629	Erstat indrykning med tegnentiteter med CSS
+2629	Erstat entiteter til indrykning med CSS
 2630	Nøjagtig linjehøjde (0 = automatisk)
 2631	Udvid CSS-samleegenskaber i mellemliggende output
 2632	Ekstra CSS (kun udskrift)
@@ -247,16 +247,16 @@
 2647	Fodnoter
 2648	Overskrift til noter
 2649	Forsidens forskydning vandret
-2650	Printerkalibrering: flytter forsiden af hvert ark, som det udskrives, for at udligne printerens placering. Positive værdier flytter mod højre og nedad.
+2650	Printerkalibrering: flytter forsiden af hvert ark under udskrivningen for at udligne printerens placering. Positive værdier flytter mod højre og nedad.
 2651	Forsidens forskydning lodret
-2652	Romertal i indledende sider
+2652	Romertal på indledende sider
 2653	Sider vandret
 2654	Bruges ved udskydning med flere sider pr. ark: hvor mange sider der står ved siden af hinanden på hver side af et ark.
 2655	Sider lodret
 2656	Bruges ved udskydning med flere sider pr. ark: hvor mange rækker sider der står på hver side af et ark.
 2657	Indbindingsmargen
 2658	Indbindingsmargenens placering
-2659	Øverst lægger indbindingsmargenen til topmargenen på hver side, til en bog eller blok, der er indbundet langs den øverste kant.
+2659	”Øverst” lægger indbindingsmargenen til topmargenen på hver side, til en bog eller blok, der er indbundet langs den øverste kant.
 2660	Printerens faste margen
 2661	Forudindstilling til sidehoved
 2662	Afstand til sidehoved

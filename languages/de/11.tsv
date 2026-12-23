@@ -65,7 +65,7 @@
 3065	Ausgewählte Ausnahme entfernen
 3066	Möglicherweise wiederholte Passagen ({0})
 3067	Befund verwerfen
-3068	{0} · Erster Versatz {1} · Wiederholter Versatz {2}
+3068	{0} · Erste Position {1} · Position der Wiederholung {2}
 3069	Zum ersten Vorkommen gehen
 3070	Zur wiederholten Passage gehen
 3071	Keine weiteren Befunde zu doppeltem Text
@@ -87,7 +87,7 @@
 3087	Wiederholter Text
 3088	Alle passenden Befunde ersetzen
 3089	Rechtschreibung
-3090	{0} · Schriftsysteme {1} · Vorschlag {2} · Quelltextversatz {3}
+3090	{0} · Schriftsysteme {1} · Vorschlag {2} · Quelltextposition {3}
 3091	Keine sichere Ersetzung
 3092	Kein Rechtschreibwörterbuch für {0}. Legen Sie eine .bookproofdict-Datei für diese Sprache in {1} ab.
 3093	Wörterbücher
@@ -189,7 +189,7 @@
 3189	Der Export ist nicht möglich. Punkte, die ihn verhindern: {0}.
 3190	Prüfungen vor der Veröffentlichung
 3191	Veröffentlichungsreife
-3192	Was die Revision enthält und was ihr für den Export noch fehlt. Verhindernde Punkte stoppen den EPUB-Export; die übrigen sollten Sie vor der Veröffentlichung ansehen. Hier wird nichts geändert.
+3192	Was die Revision enthält und was ihr für den Export noch fehlt. Blockierende Punkte verhindern den EPUB-Export; die übrigen sollten Sie vor der Veröffentlichung ansehen. Hier wird nichts geändert.
 3193	Die Publikation ist bereit für den Export.
 3194	{0} · {1}: {2}
 3195	Ausgewähltes klären
@@ -273,10 +273,10 @@
 3273	Annotationen anzeigen
 3274	Der Arbeitsbereich wird wieder angezeigt.
 3275	Vollbildlesen: Bewegen Sie den Mauszeiger an den oberen Rand, um das Menüband anzuzeigen; Esc stellt den Arbeitsbereich wieder her.
-3276	Notizen in beiden Rändern
-3277	Notizen im linken Rand
+3276	Notizen an beiden Rändern
+3277	Notizen am linken Rand
 3278	Kein Notizrand
-3279	Notizen im rechten Rand
+3279	Notizen am rechten Rand
 3280	Notizränder
 3281	Breite des Notizrands
 3282	Spalten

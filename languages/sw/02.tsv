@@ -1,0 +1,300 @@
+301	ID ya kipande ina utata katika chanzo cha sasa cha lengwa: {0}
+302	ID ya kipande haipo katika chanzo cha sasa cha lengwa: {0}
+303	Rasilimali hii ni ya kusoma tu: {0}
+304	Chanzo kinataja usimbaji “{0}”, ambao BookProof haiwezi kuusoma. Hifadhi faili kama UTF-8 au utaje usimbaji unaotumika. Hakuna kilicholetwa.
+305	Tumia rejeleo wazi la ndani lisilo na nafasi tupu mwanzoni au mwishoni.
+306	Mzizi wa XHTML
+307	Sintaksia ya XHTML
+308	Sintaksia ya XML
+309	{0} Mstari {1}, nafasi {2}.
+310	Tagi ya kufungua ‘{0}’ kwenye mstari {1} nafasi {2} hailingani na tagi ya kufunga ya ‘{3}’.
+311	Faili imeisha bila kutarajiwa. Vipengele vifuatavyo havijafungwa: {0}.
+312	Faili imeisha bila kutarajiwa wakati wa kuchanganua {0}.
+313	‘{0}’ ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni ‘{1}’ au ‘{2}’.
+314	‘{0}’ ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni ‘{1}’.
+315	‘{0}’ ni tokeni isiyotarajiwa. Nafasi tupu inatarajiwa.
+316	‘{0}’, thamani ya heksadesimali {1}, ni herufi batili ya atributi.
+317	‘{0}’, thamani ya heksadesimali {1}, ni herufi batili.
+318	Jina haliwezi kuanza na herufi ‘{0}’, thamani ya heksadesimali {1}.
+319	Herufi ‘{0}’, thamani ya heksadesimali {1}, haiwezi kuwemo katika jina.
+320	‘]]>’ hairuhusiwi katika data ya herufi.
+321	‘{0}’ ni jina la atributi lililorudiwa.
+322	‘{0}’ ni kiambishi awali kisichotamkwa.
+323	Rejeleo la huluki isiyotamkwa ‘{0}’.
+324	Hitilafu imetokea wakati wa kuchanganua EntityName.
+325	Sintaksia batili ya rejeleo la huluki la nambari ya heksadesimali.
+326	Sintaksia batili ya rejeleo la huluki la nambari ya desimali.
+327	Kuna vipengele vya mzizi zaidi ya kimoja.
+328	Kipengele cha mzizi hakipo.
+329	Data katika kiwango cha mzizi ni batili.
+330	Tagi ya kufunga isiyotarajiwa.
+331	Kuna mfuatano wa herufi usiofungwa.
+332	Maoni ya XML hayawezi kuwa na ‘--’, na ‘-’ haiwezi kuwa herufi ya mwisho.
+333	Tamko la XML lisilotarajiwa. Tamko la XML lazima liwe nodi ya kwanza katika hati, na hakuna nafasi tupu inayoruhusiwa kabla yake.
+334	Kwa sababu za usalama DTD imepigwa marufuku katika hati hii ya XML. Ili kuwezesha uchakataji wa DTD, weka sifa DtdProcessing ya XmlReaderSettings kuwa Parse na upitishe mipangilio hiyo kwa mbinu XmlReader.Create.
+335	Herufi batili katika usimbaji uliotajwa.
+336	Tamko batili la nafasi ya majina.
+337	Nambari ya toleo ‘{0}’ ni batili.
+338	Programu haiwezi kufikia faili ‘{0}’ kwa sababu inatumiwa na programu nyingine.
+339	Faili ‘{0}’ haikupatikana.
+340	Sehemu ya njia ‘{0}’ haikupatikana.
+341	Ufikiaji wa njia ‘{0}’ umekataliwa.
+342	Faili ‘{0}’ tayari ipo.
+343	Njia ‘{0}’ ni ndefu mno, au sehemu ya njia iliyotajwa ni ndefu mno.
+344	Mfumo wa faili ni wa kusoma tu: ‘{0}’
+345	Hakuna nafasi ya kutosha kwenye diski kwa ajili ya ‘{0}’.
+346	Hakuna nafasi ya kutosha kwenye diski.
+347	Haiwezekani kusoma kupita mwisho wa mtiririko.
+348	Kijajuu cha faili ya ndani kimeharibika.
+349	Rekodi ya End of Central Directory haikupatikana.
+350	Jumla ya ukaguzi ya CRC32 ya data iliyotolewa hailingani na thamani inayotarajiwa kutoka kwenye kumbukumbu ya faili.
+351	Ingizo la kumbukumbu ya faili lilibanwa kwa mbinu ya ubanaji isiyotumika.
+352	Ruwaza batili ‘{0}’ kwenye nafasi {1}. {2}
+353	Alama za ) hazitoshi.
+354	Alama za ) ni nyingi mno.
+355	Kihesabishi ‘{0}’ hakifuati chochote.
+356	Kihesabishi cha ndani ‘{0}’.
+357	Seti ya [] haijafungwa.
+358	Masafa [x-y] yako kwa mpangilio wa kinyume.
+359	Haiwezekani kujumuisha klasi \\{0} katika masafa ya herufi.
+360	{{x,y}} batili yenye x > y.
+361	Nambari za vihesabishi na za vikundi vya unasaji lazima ziwe ndogo kuliko au sawa na Int32.MaxValue.
+362	\\ batili mwishoni mwa ruwaza.
+363	Mfuatano wa kuepuka \\{0} hautambuliki.
+364	Tarakimu za heksadesimali hazitoshi au ni batili.
+365	Sifa isiyojulikana ‘{0}’.
+366	Rejeleo la nambari ya kikundi kisichofafanuliwa {0}.
+367	Rejeleo la jina la kikundi kisichofafanuliwa ‘{0}’.
+368	Jina batili la kikundi: majina ya vikundi lazima yaanze na herufi ya neno.
+369	Muundo wa kikundi hautambuliki.
+370	Injini ya Regex imeishiwa na muda ilipokuwa ikijaribu kulinganisha ruwaza na maandishi yaliyotolewa. Hili linaweza kutokea kwa sababu nyingi, zikiwemo maandishi makubwa sana au kurudi nyuma kupita kiasi kunakosababishwa na vihesabishi vya ndani, marejeleo ya nyuma na mambo mengine.
+371	Haiwezekani kutafsiri baiti {0} kwenye faharasa {1} kutoka ukurasa wa msimbo uliotajwa kwenda Unicode.
+372	Imeripotiwa na mfumo: {0}
+373	Central Directory imeharibika.
+374	Idadi ya maingizo inayotarajiwa katika End Of Central Directory hailingani na idadi ya maingizo katika Central Directory.
+375	Nafasi ya kuanzia ya Central Directory haiwezi kuwekwa katika Int64.
+376	Kumbukumbu za faili zilizogawanywa au kusambazwa hazitumiki.
+377	Nenosiri linahitajika kwa maingizo yaliyosimbwa kwa njia fiche.
+378	Ulinganisho
+379	Rudi kwenye kihariri
+380	Njia 2
+381	Njia 3
+382	Vyanzo
+383	Ukaguzi wa mkupuo
+384	Chagua faili…
+385	Sifa za chanzo
+386	Ondoa chanzo
+387	OCR ya Asilia
+388	EPUB ya sasa
+389	PDF iliyoskaniwa
+390	Ulinganisho wa mitindo
+391	Muundo wa HTML
+392	Chaguo za tofauti
+393	Badiliko la kwanza
+394	Badiliko la mwisho
+395	Mabadiliko yote
+396	Yaliyothibitishwa
+397	Yaliyorejeshwa
+398	Yaliyorukwa
+399	Hali ya badiliko
+400	Umbizo
+401	Aina
+402	Yanayoonekana
+403	Ripoti ya ukaguzi
+404	Mkupuo
+405	Kusoma mstari kwa mstari
+406	Vyanzo vya rejea vinavyoonekana
+407	Onyesha rejea ya Asilia
+408	Onyesha rejea ya PDF iliyoskaniwa
+409	Acha angalau chanzo kimoja cha rejea kikionekana.
+410	Asilia haionekani. Bado imeambatishwa na ulinganisho haujabadilika.
+411	Asilia inaonekana tena.
+412	PDF iliyoskaniwa haionekani. Bado imeambatishwa pamoja na upangiliaji wake.
+413	PDF iliyoskaniwa inaonekana.
+414	Ambatisha Asilia kabla ya kuionyesha.
+415	Ambatisha PDF iliyoskaniwa kabla ya kuionyesha.
+416	Fungua nafasi ya kazi ya Linganisha ili uchague vyanzo vyake vya rejea vinavyoonekana.
+417	Ghairi
+418	Rasilimali ya mpangilio lazima iwe nambari chanya yenye kikomo: {0}
+419	Funga
+420	Imerithiwa
+421	Hakikisho
+422	Hifadhi
+423	Nenda
+424	Matumizi ya mtindo uliochaguliwa
+425	Leta…
+426	{0} · {1}
+427	Tekeleza
+428	[nafasi isiyogawanyika]
+429	Chagua vibadala vya kutekeleza
+430	Nafasi katika chanzo {0}: {1} · {2} → {3}
+431	HTML ya sasa
+432	Ingiza
+433	Lugha
+434	Haijabainishwa
+435	Sehemu ya sasa
+436	Kitabu kizima
+437	Safirisha…
+438	Mabadiliko yaliyopendekezwa: {0}
+439	Uteuzi
+440	Pangilia katikati
+441	Pangilia kushoto
+442	Pangilia kulia
+443	Tekeleza kwenye rasimu
+444	Safirisha EPUB
+445	Kwanza fungua EPUB ya Marekebisho.
+446	Badilisha jina
+447	Uthibitishaji
+448	Upangiliaji
+449	Faili zinazoathiriwa
+450	Hitilafu
+451	Onyo
+452	italiki
+453	Bandika kwa chaguo
+454	Asilia
+455	Marekebisho
+456	Rasimu
+457	Inaharirika
+458	Kusoma tu
+459	Tanbihi
+460	{0} · {1} · {2} · {3}
+461	Maandishi
+462	{0} · {1} · {2}
+463	Rasimu batili zilizoachwa nje ({0})
+464	Chaguo
+465	Mabadiliko
+466	Hamisha vipengele
+467	Kanuni za ugeuzaji wa CSS
+468	Kanuni za ugeuzaji wa HTML
+469	Kanuni za ugeuzaji wa maandishi
+470	CSS
+471	Kipengele
+472	Umbizo
+473	Aya
+474	Mtindo
+475	Taipografia
+476	Vikundi zaidi
+477	Vipengee vinavyofuata vya matunzio
+478	Vipengee vilivyotangulia vya matunzio
+479	Ukubwa wa ujongezaji kwa safu wima
+480	Pambizo ya kushoto
+481	Nafasi kati ya mistari
+482	Pambizo ya kulia
+483	{0} {1}
+484	Imezimwa
+485	Imewashwa
+486	{0} · {1}
+487	Uk. wa EPUB {0}
+488	Kagua
+489	Kila rasilimali ya HTML ina kihariri na rasimu yake. Uteuzi, uchapaji wa maandishi, ubandikaji na uhariri wa aya hubaki ndani ya faili hiyo. Kuunganisha au kugawanya faili za EPUB kunahitaji amri tofauti ya muundo na hakupatikani hapa.
+490	Vichupo zaidi
+491	Giza
+492	Angavu
+493	Yaliyomo
+494	hakuna kitabu kilichochaguliwa
+495	Tosheleza upana
+496	Masahihisho yaliyotekelezwa kwenye rasimu ya Marekebisho: {0}.
+497	Chanzo, uteuzi au wasifu umebadilika wakati masahihisho yalipokuwa wazi. Uhariri wako mpya zaidi umehifadhiwa.
+498	Chagua kitu kinacholingana katika hati.
+499	XHTML ya sasa
+500	Imewashwa
+501	Imezimwa
+502	Uhariri usiotekelezwa haujajumuishwa.
+503	Tafuta neno katika kamusi linapobofywa
+504	Bofya neno ili ulitafute katika kamusi, au ubonyeze F2 ili uhariri maandishi.
+505	Kwa kubofya
+506	Lugha ya kamusi
+507	Otomatiki
+508	Tafuta neno katika kamusi
+509	Hutafuta neno katika kamusi zilizoletwa kwa lugha yake. Faili hizo pekee ndizo zinazosomwa; neno hutumwa kwa wiktionary.org pale tu unapobonyeza Fungua katika Wiktionary. Neno lisilopatikana katika kamusi si kosa. Kamusi unayoongeza hupewa lugha iliyo katika uga wa Lugha.
+510	Neno
+511	Tafuta
+512	Makala
+513	Kamusi zilizoletwa
+514	Ongeza kamusi…
+515	Ondoa kamusi
+516	Makala yaliyopatikana kwa “{1}”: {0}.
+517	Hakuna kamusi iliyoletwa ya lugha hii yenye “{0}”. Hilo halifanyi neno kuwa kosa.
+518	Utafutaji haukuweza kuangalia kila kamusi.
+519	Hakuna kamusi iliyoletwa kwa lugha hii ({0}). Ongeza kamusi ya StarDict ili utafute maneno.
+520	lugha haijawekwa
+521	Andika neno, au weka kiteuzi katika neno kabla ya kufungua utafutaji wa kamusi.
+522	{0} — {1} ({2})\n{3}
+523	sawasawa
+524	herufi kubwa/ndogo tofauti
+525	umbo la neno
+526	herufi nyingine
+527	{0} · {1} · maneno makuu: {2}
+528	{0} — haiwezi kusomwa: {1}
+529	Kamusi “{0}” imeongezwa (maneno makuu: {1}).
+530	{0} imeondolewa kwenye orodha ya kamusi; faili zake hazikuguswa.
+531	Kamusi iliyochaguliwa imebadilika. Kagua orodha iliyosasishwa kisha ujaribu tena.
+532	Orodha ya kamusi haikuweza kuhifadhiwa.
+533	Leta kamusi ya StarDict (.ifo)
+534	Kamusi haikuongezwa: {0}
+535	Fungua katika Wiktionary
+536	Hufungua ukurasa wa neno kwenye wiktionary.org katika kivinjari chako. Neno hutumwa pale tu unapobonyeza kitufe hiki.
+537	Ukurasa wa neno kwenye {0} umefunguliwa katika kivinjari.
+538	Kivinjari hakikuweza kufunguliwa kwa {0}; hakuna kilichotumwa.
+539	Tafuta neno kando ya maandishi
+540	Angazia
+541	Tafuta neno
+542	Mipangilio ya kamusi
+543	Ongeza dokezo
+544	{0} · {1}
+545	Kamusi zilizoletwa pekee ndizo zinazosomwa. Neno hutumwa pale tu unapofungua Wiktionary.
+546	Kamusi
+547	Hariri aya hii katika Msimbo ili kuhifadhi msimbo wake wa tagi wa XHTML.
+548	Aya iliyochaguliwa haipo tena.
+549	Ubadilishaji hauwezi kuvuka mipaka ya faili za XHTML. Badilisha kila faili peke yake.
+550	Ukurasa wa EPUB {0}
+551	 · #{0}
+552	Kwanza fungua EPUB ya Marekebisho inayoharirika.
+553	Masafa ya ubadilishaji yanapishana au ni batili katika {0}
+554	Masafa ya maandishi yaliyoonyeshwa yanapishana katika {0}
+555	Vibadala vya unasaji/muktadha vya regex havitumiki katika maandishi ya kibadala. Tumia kibadala halisi kisicho na $1, ${{name}}, $&, $$ au sintaksia inayohusiana.
+556	Utafutaji wa maandishi yaliyoonyeshwa
+557	Ubadilishaji hauwezi kugawanya herufi moja ya Unicode. Rekebisha regex ilingane na herufi kamili.
+558	Ubadilishaji unapatikana tu kwa maudhui ya Marekebisho yanayoharirika.
+559	Kwanza chagua tokeo la utafutaji la Marekebisho.
+560	Masafa ya maandishi yaliyoonyeshwa hayana uhusiano salama na chanzo. Tafuta tena.
+561	Marekebisho yamebadilika. Hakiki ubadilishaji tena.
+562	Chanzo kimebadilika. Hakuna kilichobadilishwa; hakiki tena: {0}
+563	Chanzo kimebadilika tangu utafutaji. Tafuta tena: {0}
+564	Ulinganifu huu wa maandishi yaliyoonyeshwa una kitenganishi kilichozalishwa au mpaka wa maandishi usiotumika/usio kamili. Chagua maandishi kamili ndani ya faili kisha ujaribu tena.
+565	Chanzo kinachotumika.
+566	{0} · {1} · {2} · {3}
+567	Mistari wima ya nukta huonyesha maudhui yasiyo na mwenzake. Mistari mlalo ya nukta huonyesha nafasi iliyoongezwa ili kupangilia maandishi yanayolingana.
+568	Picha ya kitabu
+569	Tazama rejeleo la picha la {0} katika Msimbo.
+570	Ukurasa huu hauna maandishi au picha ya kuwekea wino.
+571	Wino kwenye ukurasa
+572	Haiwezi kuonyesha {0}.
+573	Fungua kipengele cha <{0}> katika Msimbo ili uone maudhui yake.
+574	Maandishi ya aya
+575	Masafa ya umbizo la moja kwa moja: {0}
+576	Rula ya mwonekano wa hati kwa pikseli za CSS
+577	Rasimu isiyotekelezwa.
+578	Bofya mahali unapotaka kuandika, au bonyeza F2 ili uhariri maandishi yaliyochaguliwa.
+579	Chagua picha hii, kisha utumie Ingiza au hariri picha ili kubadilisha chanzo chake na maelezo yake ya ufikivu.
+580	{0} · uzito {1} · upana {2} · {3} · glifu: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	mshazari
+583	wima
+584	pikseli {0} × {1}
+585	Rasimu batili isiyotekelezwa.
+586	Hakuna hakikisho kwa aina hii ya rasilimali.
+587	Fungua katika Msimbo
+588	Chagua na unakili maandishi. Chanzo hiki hakiwezi kubadilishwa.
+589	Badilisha upana wa safu wima za chanzo {0} na {1}
+590	Badilisha ukubwa wa vidirisha vya Msimbo na Usanifu
+591	Badilisha ukubwa wa mionekano miwili ya hati
+592	Buruta au tumia vitufe vya mshale wa Kushoto/Kulia kubadilisha ukubwa. Home au kubofya mara mbili husawazisha vidirisha.
+593	Buruta au tumia vitufe vya mshale wa Juu/Chini kubadilisha ukubwa. Home au kubofya mara mbili husawazisha vidirisha.
+594	Buruta au tumia vitufe vya mshale wa Kushoto/Kulia kubadilisha ukubwa. Home au kubofya mara mbili husawazisha safu wima zote za chanzo.
+595	{0} · {1}
+596	Hakuna hakikisho: baiti hizi si fonti inayosomeka.
+597	Hakuna hakikisho: baiti hizi si picha inayosomeka.
+598	Uhariri hubadilisha rasimu ya Marekebisho. Tekeleza, Hifadhi na Safirisha haziandiki kamwe juu ya chanzo asilia.
+599	Rasimu batili
+600	Chanzo batili

@@ -150,7 +150,7 @@
 1050	Innehållsförteckningen kunde inte ändras: {0}
 1051	Innehållsförteckningen är oförändrad.
 1052	{0} Överhoppade rubriker utan ID: {1}
-1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte tillämpat\n\n{6}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nTillämpad storlek: {5:N0} byte\n\n{6}
 1054	Bara PNG-, JPEG-, GIF- och WebP-bilder och TrueType-, OpenType-, WOFF- och WOFF2-teckensnitt kan ersättas.
 1055	Originalets resurser är skrivskyddade.
 1056	Ersätt {0}
@@ -233,7 +233,7 @@
 1133	Ingen revision har validerats
 1134	Öppna en revision för att validera den.
 1135	Öppna källkoden för det valda problemet
-1136	Öppna källa
+1136	Öppna källkod
 1137	”{0}” i {1} innehåller blanktecken. Skriv ett namn per rad.
 1138	Revisionen har inte validerats ännu.
 1139	Tillgänglighetsgranskning

@@ -98,7 +98,7 @@
 5198	Gjennomgang
 5199	Omslag
 5200	Innhold og register
-5201	Kolumnetitler
+5201	Topp- og bunntekst
 5202	Utdata
 5203	Ark og innbinding
 5204	Utskriftsområde
@@ -119,7 +119,7 @@
 5219	Zotero-tilkobling
 5220	Tilkobling til Zotero web-API
 5221	Grensesnittkatalogen {0} har ingen tekst på {1}
-5222	EPUB 2 krever at spine viser til et NCX-element i manifestet.
+5222	EPUB 2 krever at leserekkefølgen (spine) viser til et NCX-element i manifestet.
 5223	NCX-filen i EPUB 2 må ha et navigasjonskart med minst én oppføring.
 5224	EPUB 2 støtter ikke disse XHTML-elementene: {0}.
 5225	EPUB 3 krever nøyaktig ett manifestelement med egenskapen nav.
@@ -139,7 +139,7 @@
 5239	NOTE I ORIGINALEN\n{0}\n\nNOTE I REVISJONEN\n{1}
 5240	Pakkemetadata
 5241	{0} · kontroller plasseringen av markøren
-5242	{0}: Markører: {1}. Skilt fra hverandre med dokument og ID.
+5242	{0}: {1} markører. Skilt fra hverandre ved dokument og ID.
 5243	Ødelagt fotnotereferanse
 5244	Ødelagt intern lenke
 5245	CSS skjuler innhold
@@ -165,7 +165,7 @@
 5265	Fotnotetekst endret
 5266	Generert CSS-innhold
 5267	Skjult innhold
-5268	Importer
+5268	Import
 5269	Inline-stil
 5270	Tilbakelenke fra fotnote mangler
 5271	Stilark mangler
@@ -197,7 +197,7 @@
 5297	Tegn på et avsnitt for å legge til håndskrift.
 5298	Skriv inn et gyldig språk, ett kildeord og en brukbar erstatning.
 5299	Ord som skal bindes, kan ikke være tomme eller ha blanktegn.
-5300	Skriv inn et ord som ikke er tomt og har bokstaver.
+5300	Skriv inn et ord som inneholder bokstaver.
 5301	Innstillingene for typografirettelser er ugyldige.
 5302	Skriv inn et bokstavelig mønster som ikke er tomt, og en gyldig erstatning på formen gammel => ny.
 5303	Funnet tilbyr ikke denne erstatningen.
@@ -209,7 +209,7 @@
 5309	Navnet på påloggingsinformasjonen må ha 1 til 64 ASCII-bokstaver, sifre, bindestreker, understrekingstegn eller punktum.
 5310	Systemet har ikke noe sikkert lager for påloggingsinformasjon, så hemmeligheten ble ikke tatt vare på.
 5311	Referansebiblioteket svarte i et format som BookProof ikke leser.
-5312	Referansebiblioteket på skrivebordet leses bare fra denne datamaskinen.
+5312	Referansebiblioteket i skrivebordsprogrammet leses bare fra denne datamaskinen.
 5313	Programmet for referansebiblioteket svarer ikke på denne datamaskinen.
 5314	Mitt bibliotek
 5315	Denne leverandøren tilbyr ikke dette referansebiblioteket.

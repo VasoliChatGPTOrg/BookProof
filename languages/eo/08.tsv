@@ -1,0 +1,300 @@
+2101	La XPath-esprimo “{0}” kalkulas nombron, tekston aŭ veran/malveran valoron anstataŭ elekti elementojn.
+2102	“{0}” ne estas valida esprimo de XPath 1.0.
+2103	XPath-esprimo povas havi maksimume {0} signojn.
+2104	La XPath-esprimo “{0}” vokas “{1}”, kiu ne estas funkcio de XPath 1.0.
+2105	La XPath-esprimo “{0}” trafas pli ol {1} elementojn en unu dokumento aŭ {2} en la libro. Limigu ĝin, antaŭ ol la eligo uzos ĝin.
+2106	La XPath-esprimo “{0}” provas pli ol {1} malsamajn regulajn esprimojn. Limigu ĝin, antaŭ ol la eligo uzos ĝin.
+2107	La XPath-esprimo “{0}” transdonas “{1}” kun la flagoj “{2}” al re:test, kio ne estas regula esprimo kun la flagoj g kaj i.
+2108	La XPath-esprimo “{0}” haltis: la regula esprimo “{1}” ruliĝis pli ol {2} ms ĉe unu teksto.
+2109	La XPath-esprimo “{0}” uzas la prefikson “{1}”, kiu ne estas difinita. La difinitaj prefiksoj estas {2}.
+2110	La XPath-esprimo “{0}” elektas tekston, atributojn aŭ aliajn nodojn, kiuj ne estas elementoj.
+2111	La XPath-esprimo “{0}” uzas la variablon “{1}”; la rekono de strukturo havas neniujn variablojn.
+2112	Elektu dosieron .zip por la presdiagnozo.
+2113	Elektu dosieron .pdf por la presaĵo.
+2114	Elektu dosieron .bpprint por la presprofilo.
+2115	Elektu dosieron .txt por la presraporto.
+2116	La anstataŭa kovrilbildo “{0}” ne ekzistas. La presaĵo uzas la propran kovrilon de la libro.
+2117	La anstataŭa kovrilbildo “{0}” ne estas nomita per absoluta vojo. La presaĵo uzas la propran kovrilon de la libro.
+2118	La anstataŭa kovrilbildo “{0}” ne estas bildo PNG, JPEG, GIF aŭ WebP. La presaĵo uzas la propran kovrilon de la libro.
+2119	La anstataŭa kovrilbildo “{0}” estas pli granda ol {1} MB. La presaĵo uzas la propran kovrilon de la libro.
+2120	Ne eblas legi la anstataŭan kovrilbildon “{0}”. La presaĵo uzas la propran kovrilon de la libro.
+2121	Presdiagnozo de BookProof kun la teksto de la libro.\nLa persono, kiu konservis ĉi tiujn dosierojn, elektis inkluzivi la tekston de la libro: la trovaĵoj, la raporto kaj la konservitaj etapoj enhavas tion, kion la libro diras. Donu ilin nur tien, kien la libro rajtas esti donata.\n
+2122	Presdiagnozo de BookProof sen la teksto de la libro.\nĈi tiuj dosieroj enhavas la presajn agordojn, la kontrolojn de la skribita PDF, ĝiajn tiparojn, paĝokadrojn kaj bildojn, kaj la specojn de la trovaĵoj. Libertekstaj agordoj, la klarigoj de trovaĵoj, vojoj de dokumentoj kaj la tekstaj kaj atributaj valoroj de la konservitaj etapoj estas ellasitaj aŭ anstataŭigitaj per sia longo en krampoj.\n
+2123	La tiparfamilio “{0}” ne estas instalita, kaj la libro ne provizas ĝin. La presaĵo uzas rezervan tiparon.
+2124	La permesilo de la tiparo “{0}” ne permesas enkorpigon (OS/2 fsType {1}).
+2125	La permesilo de la tiparo “{0}” permesas enkorpigi nur la tutan tiparon (OS/2 fsType {1}), sed la PDF enkorpigas tiparojn nur kiel subarojn.
+2126	La permesilo de la tiparo “{0}” permesas enkorpigi nur bitmapojn (OS/2 fsType {1}), sed la PDF enkorpigas konturojn.
+2127	La dosiero ne estas OPF-pakaĵdokumento.
+2128	La OPF-dosiero enhavas neniujn metadatumojn, kiujn presaĵo uzas.
+2129	Nurpresa CSS, linio {0}: @import ne estas uzata, ĉar nurpresa CSS ŝargas neniun alian stilfolion.
+2130	La nurpresa CSS havas blokon, ĉenon, komenton aŭ krampon, kiu ne fermiĝas; nenio el ĝi estas uzata.
+2131	Nurpresa CSS, linio {0}: “{1}” ne estas uzata, ĉar nurpresa CSS nomas neniun rimedon.
+2132	Nurpresa CSS, linio {0}: {1} ne estas uzata. Nurpresa CSS akceptas stilajn regulojn, @media, @supports kaj @page.
+2133	Nurpresa CSS, linio {0}: “{1}” ne estas uzata, ĉar ĝi povus ruli skripton aŭ kaŝas sian valoron per eskapo.
+2134	La nurpresa CSS estas pli longa ol {0} signoj; nenio el ĝi estas uzata.
+2135	Paĝomapo, linio {0}: “{1}” ne estas ĝisrandigo; skribu center, outside aŭ inside.
+2136	Paĝomapo, linio {0}: “{1}” ne estas etikedo de unua paĝo: skribu none, nombron ĝis {2} aŭ roman nombron ĝis {3}, laŭvole post prefikso; prefikso antaŭ roma nombro finiĝas per io alia ol litero.
+2137	Paĝomapo, linio {0}: “{1}” ne estas paĝintervalo: la fizikaj paĝoj nombriĝas de 1 ĝis {2}, kaj intervalo ne povas finiĝi antaŭ sia komenco.
+2138	Paĝomapo, linio {0}: la paĝoj {1} jam estas numeritaj de pli frua linio; ĉi tiu intervalo ne estas aplikata.
+2139	Paĝomapo, linio {0}: “{1}” estas nek paĝintervalo, nek varianto de paĝokapo aŭ paĝopiedo, nek ĝisrandigo; ĝi ne estas aplikata.
+2140	Paĝomapo, linio {0}: “{1}” ripetas tion, kion diras pli frua linio; ĝi ne estas aplikata.
+2141	La paĝomapo enhavas pli ol {0} instrukciojn; la instrukcioj post ili ne estas aplikataj.
+2142	La profilo postulas PDF/UA-1, sed la dosiero ne deklaras ĝin.
+2143	{0} × {1} mm
+2144	La dosiero deklaras {0}, sed kontraŭdiras ĝin: {1}
+2145	La profilo postulas {0}, sed la dosiero deklaras {1}.
+2146	La dosiero deklaras {0}. La deklaro venas de la presmotoro kaj estas kontrolita ĉi tie nur pri la supre listigitaj postuloj; neniu sendependa validigilo kiel veraPDF kontrolis ĉi tiun dosieron.
+2147	Bildoj sen alternativa teksto en la dosiero kun strukturmarkoj: {0}; la bildoj de la libro bezonas alternativan tekston, kiu priskribas ilin.
+2148	La tiparo {0} ne estas enkorpigita en la dosiero; montrilo aŭ presilo anstataŭigas ĝin per propra tiparo.
+2149	Tiparoj en la dosiero: {0}, enkorpigitaj {1}, kiel subaroj {2}: {3}.
+2150	Intertitoloj, kiuj transsaltas nivelon en la dosiero kun strukturmarkoj: {0}.
+2151	Bildo sur la paĝo {0} presiĝas je {1} ppi ({2} × {3} px sur {4} × {5} mm), malpli ol la {6} ppi, kiujn la profilo postulas: la bildo de la libro havas tro malmultajn bilderojn.
+2152	Lokigoj de bildoj en la dosiero: {0}; la plej malalta distingivo estas {1} ppi; bildoj montrataj pli malgrande ol iliaj bilderoj estas respecimenataj al: {2}.
+2153	nenio: ili restas tiaj, kiaj ili estas en la libro
+2154	ĝi ne petas montrilojn montri ĝian titolon.
+2155	ne ĉiu tiparo estas enkorpigita.
+2156	ĝi indikas neniun lingvon.
+2157	ĝi ne diras, ke ĝia enhavo estas markita.
+2158	ĝi indikas neniun celon de eligo (output intent).
+2159	ĝi havas neniun strukturarbon.
+2160	ĝi havas neniujn XMP-metadatumojn.
+2161	La profilo postulas tranĉaldonon de {0} mm, sed la dosiero havas neniun kadron BleedBox: ĝiaj paĝoj finiĝas ĉe la tranĉrando.
+2162	neniu
+2163	neniu normkonformeco
+2164	La profilo postulas PDF kun strukturmarkoj, sed la dosiero havas neniun strukturarbon.
+2165	Paĝoj en la dosiero: {0}; MediaBox {1}, TrimBox {2}, BleedBox {3}.
+2166	La paĝo {0} de la dosiero estas {1}; la profilo postulas {2} × {3} mm.
+2167	Tabeloj sen kapa ĉelo en la dosiero kun strukturmarkoj: {0}.
+2168	La dosiero havas strukturmarkojn; strukturelementoj: {0} ({1}).
+2169	La enkorpigita kovrilo bezonas validan dosiernomon kaj subtenatan bildon de maksimume 1 MiB.
+2170	La eldondato “{0}” ne estas dato kiel 2026-05-01. La PDF indikas neniun eldondaton.
+2171	La elektitaj paĝoj ne estas indikitaj. Nomu ilin en la propra paĝintervalo, ekzemple 5-9, 12 aŭ 20-, aŭ elektu ĉiujn paĝojn.
+2172	“{0}” en la propra paĝintervalo nomas neniujn paĝojn. Indiku paĝnumerojn kaj intervalojn, ekzemple 5-9, 12 aŭ 20-.
+2173	La propra paĝintervalo “{0}” nomas neniun paĝon de ĉi tiu presaĵo. Ĝia lasta paĝo estas {1}.
+2174	La propra paĝintervalo “{0}” superas la lastan paĝon, {1}. La eligo finiĝas per tiu paĝo.
+2175	La takso “{0}” ne estas nombro da steloj de 0 ĝis {1}. La PDF indikas neniun takson.
+2176	La profilo ellasas la kovrilon, do la anstataŭa kovrilbildo ne estas presata.
+2177	La libro havas propran kovrilpaĝon kaj la profilo preferas ĝin, do la anstataŭa kovrilbildo ne estas presata. Malŝaltu “Preferi kovrilbildon de fonto” por presi la anstataŭan bildon.
+2178	La profilo generas titolpaĝon anstataŭ la kovrilo, do la anstataŭa kovrilbildo ne estas presata.
+2179	Nekonata presa agordo: {0}
+2180	La presa agordo “{0}” ne akceptas la valoron {1}.
+2181	“{0}” en la listo de forigotaj CSS-ecoj ne estas nomo de eco; ĝi estas ignorata.
+2182	Priskribo
+2183	ISBN
+2184	Lingvo
+2185	Eldondato
+2186	Eldonejo
+2187	Serio
+2188	La randoj de propra papergrando devas longi de {0} mm ĝis {1} mm.
+2189	La presdiagnozo devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.
+2190	La presaĵo havas neniujn paĝojn por skribi.
+2191	Ne eblas relegi la skribitan PDF por kontroli ĝian enhavon.
+2192	La PDF devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.
+2193	La dosiero ne estas presprofilo de BookProof.
+2194	La dosiero de la presprofilo estas pli granda ol {0} signoj.
+2195	La presprofilo devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.
+2196	Presprofilo bezonas nomon kun maksimume {0} signoj.
+2197	La transformaj reguloj de la presprofilo ne estas validaj.
+2198	La presraporto devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.
+2199	Eblas konservi maksimume jenan nombron da presprofiloj: {0}.
+2200	Dosieroj de presprofilo de la versio {0} ne estas subtenataj.
+2201	Ĉiu propra marĝeno devas esti inter 0 kaj {0} mikrometroj.
+2202	Ĉi tiu komputilo havas neniun presservon.
+2203	La presilo ne akceptis la presaĵon: {0}
+2204	Ĝi ne respondas.
+2205	La retumilo ne montris la presaĵon. Permesu al ĉi tiu paĝo malfermi langetojn, aŭ uzu Eksporti PDF kaj presu la dosieron.
+2206	{0} · {1} × {2} px je {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, neniu fiksa ekrano
+2208	{0} ({1})
+2209	Movi
+2210	Nomata ankaŭ {0}.
+2211	La randoj de via propra grando povas longi de {0:0.###} ĝis {1:0.###} {2}.
+2212	Neniu papergrando kongruas kun “{0}”. Vi povas tajpi ĝiajn dimensiojn sube.
+2213	Serĉi A5, JIS, ANSI, koverton, dimensiojn…
+2214	{0} · katalogo
+2215	Propra {0}
+2216	Arkitekturaj (ARCH)
+2217	Tranĉformatoj de libroj
+2218	Kanado (CAN/CGSB)
+2219	Kartoj
+2220	Ĉinio (GB/T 148)
+2221	Kovertoj (serio C, DL)
+2222	Serio A de ISO
+2223	Serio B de ISO
+2224	Netranĉita papero de ISO (RA, SRA)
+2225	Japanio (serio B de JIS)
+2226	Nordameriko
+2227	Fotopresaĵoj
+2228	Svedio (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	metia konvencio
+2232	koverto
+2233	historia
+2234	netranĉita
+2235	Propraj dimensioj…
+2236	Pliaj papergrandoj…
+2237	Uzi grandon
+2238	×
+2239	Propra alto
+2240	Propra larĝo
+2241	Preferata papero
+2242	Paperformato
+2243	Trovi paperon laŭ nomo, normo aŭ grando
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Metia konvencio, ne normo: presejoj povas tranĉi ĝin al iomete aliaj dimensioj.
+2247	Viaj propraj dimensioj.
+2248	{0}, nuligita normo. {1} plu difinas la grandon.
+2249	{0}, valida normo.
+2250	{0}, nuligita normo.
+2251	Koverto, ne paĝo de libro.
+2252	Netranĉita papero, tranĉata al pli malgranda grando post la presado.
+2253	Aldonita por la presaĵo
+2254	Preparita eligo
+2255	Fonto
+2256	Kompari en laborspaco
+2257	ŝanĝitaj blokoj: {0}
+2258	Elekto de ŝanĝo montras ĝian paĝon. Enter aŭ duobla klako malfermas ĝian fonton en la EPUB.
+2259	Ŝanĝo
+2260	Ellasita el la presaĵo
+2261	Neniu bloko de la libro estis ŝanĝita por la presaĵo. Tipografiaj kaj paĝaj agordoj videblas sur la paĝoj.
+2262	Nur en la presaĵo; la EPUB restas kia ĝi estas
+2263	p. {0}
+2264	La ŝanĝoj estos listigitaj, kiam la tuta presaĵo estos preparita.
+2265	{0}. Fonto: {1} Preparita eligo: {2}
+2266	[nerompeblaj spacoj: {0}]
+2267	Strukturo
+2268	Stilo
+2269	Blokoj de la libro ŝanĝitaj por la presaĵo: {0}. La EPUB restas kia ĝi estas.
+2270	Teksto
+2271	Ŝanĝoj de preparado
+2272	2 sur folio
+2273	Vera grando
+2274	Ĉiuj paĝoj
+2275	ASCII (kun perdo)
+2276	Ĉe la fonto
+2277	Komenco
+2278	Ĉe la bindorando
+2279	Titolo de libro
+2280	Broŝuro
+2281	Ambaŭ
+2282	Malsupre de paĝo
+2283	Centre
+2284	Titolo de ĉapitro
+2285	cicero
+2286	cm
+2287	Kontinua
+2288	Aktuala paĝo
+2289	Propra
+2290	Deklarita / aŭtomata
+2291	Detala
+2292	px de aparato
+2293	didot
+2294	Fino
+2295	Fino de libro
+2296	Fino de ĉapitro
+2297	Adapti al folio
+2298	Devigi XPath-regulojn
+2299	Generi el intertitoloj
+2300	Generita titolpaĝo
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Ĝisrandigi ambaŭflanke
+2305	Horizontala
+2306	Maldekstre
+2307	Longa rando
+2308	Mana
+2309	mm
+2310	Krado de N paĝoj
+2311	Neniu
+2312	Normala
+2313	Malŝaltita
+2314	Ellasi
+2315	Paĝosalto
+2316	Paĝnumero
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Rekomenci ĉe ĉiu ĉapitro
+2323	Simpla interpunkcio
+2324	Vertikala
+2325	Konservi senŝanĝe
+2326	pt
+2327	Fronta paĝo
+2328	Dekstre
+2329	Linio
+2330	Elektaĵo
+2331	Sinsekva
+2332	Serba cirila → latina
+2333	Mallonga rando
+2334	Kajero 16
+2335	Kajero 32
+2336	Propra kajero
+2337	Tipografia interpunkcio
+2338	Kiel en la libro
+2339	Fonto / ekzistanta
+2340	Supre
+2341	Spurado
+2342	Uzi ekzistantan
+2343	UTF-16
+2344	UTF-8
+2345	Dorsa paĝo
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Vera grando
+2350	Aldoni transforman regulon
+2351	Pliaj PDF-agordoj
+2352	Ĝisrandigo de presaĵo: centre
+2353	Ĝisrandigo de presaĵo: ambaŭflanke
+2354	Ĝisrandigo de presaĵo: maldekstre
+2355	Ĝisrandigo de presaĵo: dekstre
+2356	Ĉiuj transformaj reguloj
+2357	Bindorando
+2358	Tranĉaldono kaj presilaj marĝenoj
+2359	Rompi longajn vortojn
+2360	Kolumna interspaco
+2361	Kolumnoj
+2362	Antaŭe kaj poste
+2363	Kompari ŝanĝojn de preparado
+2364	Presita enhavo
+2365	Konvertoraporto
+2366	Kopioj
+2367	Presi kovrilon
+2368	Reĝimo de kovrilo
+2369	Tranĉmarkoj
+2370	Presa CSS
+2371	Forigi linifinajn streketojn
+2372	Rekoni ĉapitrojn
+2373	Rekoni intertitolojn
+2374	Diagnozo de konverto
+2375	Presi
+2376	Duflanka presado
+2377	Eksporti PDF
+2378	Forigi ŝajnajn marĝenojn
+2379	Filtri stilojn
+2380	Unua bildo kaj alternativa teksto
+2381	Presa deŝovo de unua linio
+2382	Adapti paĝon
+2383	Presa tiparo
+2384	Pligrandigi presan tiparon
+2385	Skalo, familioj kaj enkorpigo de tiparoj
+2386	Malpligrandigi presan tiparon
+2387	Presa tipargrando
+2388	Paĝopiedo
+2389	Presi piednotojn
+2390	Bindomarĝeno
+2391	Kolumntitolo
+2392	Heŭristika traktado
+2393	Ŝalti heŭristikan traktadon
+2394	Vortdivido
+2395	Impozo
+2396	Presita indekso
+2397	Signokodo de enigo
+2398	Esplori ŝanĝojn de preparado
+2399	Inspektilo de presaj agordoj
+2400	Teni kune

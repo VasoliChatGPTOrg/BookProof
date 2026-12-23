@@ -98,7 +98,7 @@
 698	{0} · {1}
 699	Stäng {0}
 700	Stäng dokument
-701	Stäng {0}-dokumentet {1}
+701	Stäng dokumentet {1} ({0})
 702	Stängningen av dokumentet avbröts.
 703	Det gick inte att stänga dokumentet: {0}
 704	Stäng övriga
@@ -136,7 +136,7 @@
 736	ORIGINAL-EPUB
 737	ORIGINAL-OCR
 738	original
-739	{0} resursgräns: {1}
+739	{0} · resursgräns: {1}
 740	revision
 741	 · Källdokument
 742	Aktiv vy. 
@@ -145,7 +145,7 @@
 745	Förhandsgranska boken med typografi och färger som stöds. Öppna Kod eller Delad för fullständig XHTML och CSS. Bokens skript körs inte i Design.
 746	 Välj först en HTML-resurs.
 747	Visa länkade Kod och Design för aktuell HTML.
-748	{0} vy{1}
+748	Vyn {0}{1}
 749	{0}{1} Byte av vy bevarar utkasten.{2}
 750	{0}: HTML-källkoden är inte tillgänglig ({1})
 751	{0}: närmaste matchande textgräns

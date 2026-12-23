@@ -1,16 +1,16 @@
-2701	Leer übernimmt die Metadaten des Buches.
+2701	Ein leeres Feld übernimmt die Metadaten des Buches.
 2702	Bewertung überschreiben
-2703	Leer übernimmt die Calibre-Bewertung des Buches. Sterne von 0 bis 5, etwa 4.5.
+2703	Ein leeres Feld übernimmt die Calibre-Bewertung des Buches. Sterne von 0 bis 5, etwa 4.5.
 2704	Reihe überschreiben
-2705	Leer übernimmt die Metadaten des Buches.
+2705	Ein leeres Feld übernimmt die Metadaten des Buches.
 2706	Reihenindex überschreiben
-2707	Leer übernimmt die Metadaten des Buches.
+2707	Ein leeres Feld übernimmt die Metadaten des Buches.
 2708	Schlagwörter überschreiben
-2709	Leer übernimmt die Metadaten des Buches.
+2709	Ein leeres Feld übernimmt die Metadaten des Buches.
 2710	Titel überschreiben
-2711	Leer übernimmt die Metadaten des Buches.
+2711	Ein leeres Feld übernimmt die Metadaten des Buches.
 2712	Titelsortierung überschreiben
-2713	Leer übernimmt die Metadaten des Buches.
+2713	Ein leeres Feld übernimmt die Metadaten des Buches.
 2714	Mindestzeilenhöhe
 2715	Festbreitenschrift
 2716	Größe der Festbreitenschrift
@@ -20,7 +20,7 @@
 2720	Positive Werte verschieben ungerade Seiten nach rechts und gerade Seiten nach links.
 2721	aus
 2722	ein
-2723	Orientierung
+2723	Seitenausrichtung
 2724	Mindestzeilen (Schusterjungen)
 2725	Weitere zu entfernende CSS-Eigenschaften
 2726	Profil des Ausgabegeräts
@@ -52,7 +52,7 @@
 2752	Szenentrenner normalisieren
 2753	Ersatz für Szenentrenner
 2754	Serifenschriftfamilie
-2755	Bogenorientierung
+2755	Bogenausrichtung
 2756	Physischer Bogen
 2757	Seitengröße auf dem Bogen
 2758	„An Bogen anpassen“ skaliert die Seiten gleichmäßig nach oben oder unten, sodass sie den druckbaren Bereich des Druckers füllen. Bogenansicht und Preflight nennen die Skalierung. In Originalgröße wird nichts skaliert.
@@ -86,7 +86,7 @@
 2786	Aus dem CSS des Buches: {0}, weil „{1}“ eingeschaltet ist. Die Angabe {2} des Profils gilt nicht.
 2787	Vom Ausgabegerät: {0}, weil „{1}“ eingeschaltet ist. Die Angabe {2} des Profils gilt nicht.
 2788	{0}: {1}. Im Druckprofil gespeichert; der Druck der Revision verwendet es.
-2789	Eingebettete Schriften auf Untergruppen beschränken
+2789	Schriften als Untergruppen einbetten
 2790	Erkannte Kapitel aufnehmen
 2791	Gleiche Bezeichnungen mit verschiedenen Zielen zulassen
 2792	Titel ausschließen (Regex)
@@ -94,7 +94,7 @@
 2794	XPath für Ebene 2
 2795	XPath für Ebene 3
 2796	Höchstzahl der Ersatzlinks im Inhalt
-2797	Quelle des Inhaltsverzeichnisses
+2797	Quelle des Inhalts
 2798	Druckbares Inhaltsverzeichnis
 2799	Schwellenwert für Ersatzlinks
 2800	Überschrift des Inhalts
@@ -194,7 +194,7 @@
 2894	Drucken
 2895	Hier ist kein Drucker verfügbar. „PDF exportieren“ speichert denselben Druck in einer Datei, die jedes Programm drucken kann.
 2896	Funktionen des Druckers werden abgefragt…
-2897	Eine Seite
+2897	Einseitig
 2898	Beidseitig, über die lange Kante gewendet
 2899	Beidseitig, über die kurze Kante gewendet
 2900	Wie die Seiten, {0}
@@ -210,14 +210,14 @@
 2910	Druck wird gesetzt…
 2911	Druck wird gesendet…
 2912	Das Setzen des Drucks wurde gestoppt. Es beginnt mit der nächsten Änderung am Buch oder am Profil erneut.
-2913	Keine Schrift enthält ein Zeichen für „{0}“ (U+{1}); die Seite zeigt an seiner Stelle ein leeres Kästchen.
+2913	Keine Schrift enthält eine Glyphe für „{0}“ (U+{1}); die Seite zeigt an dieser Stelle ein leeres Kästchen.
 2914	Das Profil gibt PDF/UA-1 an, das die Sprache des Textes erfordert, aber weder das Buch noch das Profil nennt eine; die Datei ist getaggt, erklärt aber keine Konformität mit PDF/UA-1.
 2915	{0} Der Druck verwendet diese Schriftdatei des Buches nicht und setzt ihren Text in einer Ersatzschrift.
 2916	Die Schriftdatei „{0}“ des Buches kann nicht verwendet werden: Sie ist beschädigt, verschlüsselt oder von einer Art, die BookProof nicht unterstützt. Der Druck setzt ihren Text in einer Ersatzschrift.
 2917	Die Schriftdatei „{0}“ des Buches enthält keine Einbettungsrechte, die BookProof lesen kann. Der Druck verwendet sie, ohne zu bestätigen, dass ihre Lizenz die Einbettung erlaubt.
 2918	Der Inhaltseintrag „{0}“ führt zu keiner Stelle im gedruckten Buch; er hat keine Seite.
 2919	Der Inhaltsfilter „{0}“ ist kein verwendbarer regulärer Ausdruck; kein Eintrag wurde weggelassen.
-2920	Die Seitenzahlen des gedruckten Inhaltsverzeichnisses sind nicht stabil geworden: Die in einigen Einträgen genannten Seiten können von den Seiten abweichen, zu denen sie führen.
+2920	Die Seitenzahlen des gedruckten Inhaltsverzeichnisses ließen sich nicht endgültig bestimmen: Die in einigen Einträgen genannten Seiten können von den Seiten abweichen, zu denen sie führen.
 2921	{0} ist bereits Unicode-Text; die Eingabecodierung {1} wird darauf nicht angewendet.
 2922	{0} kann nicht als {1} gelesen werden; der Druck verwendet die im Dokument deklarierte Codierung.
 2923	Das Profil schaltet die Einbettung von Schriften oder die Bildung von Untergruppen aus. Das PDF bettet weiterhin Untergruppen der verwendeten Schriften ein.
@@ -229,9 +229,9 @@
 2929	Einträge des Begriffs „{0}“ im Register: {1}; das gedruckte Register fasst ihre Seiten in einem Eintrag zusammen.
 2930	Das gedruckte Register ist eingeschaltet, im Buch ist aber kein Registerbegriff ausgezeichnet; es wird kein Register gedruckt.
 2931	Der Registereintrag „{0}“ nennt eine Stelle, die nicht im gedruckten Buch steht; er hat dort keine Seite.
-2932	Der Registereintrag „{0}“ verweist erneut auf {1}, das bereits eine frühere Fundstelle nennt; das gedruckte Register nennt diese Seite einmal.
+2932	Der Registereintrag „{0}“ verweist erneut auf {1}; eine frühere Fundstelle nennt diese Stelle bereits, daher führt das gedruckte Register die Seite nur einmal auf.
 2933	Der Registereintrag „{0}“ verweist auf {1}, wo im Buch kein Registerbegriff ausgezeichnet ist; das gedruckte Register lässt diese Seite weg.
-2934	Die Seitenzahlen des gedruckten Registers sind nicht stabil geworden: Die in einigen Einträgen genannten Seiten können von den Seiten ihrer Begriffe abweichen.
+2934	Die Seitenzahlen des gedruckten Registers ließen sich nicht endgültig bestimmen: Die in einigen Einträgen genannten Seiten können von den Seiten ihrer Begriffe abweichen.
 2935	Das Buch hat keinen Registerabschnitt; das gedruckte Register steht in einem eigenen Dokument hinter dem letzten, unter der Registerüberschrift des Profils.
 2936	{0} Der Druck setzt Text in dieser installierten Schrift, und die Engine kann eine verwendete Schrift nicht aus dem PDF weglassen. Wählen Sie eine andere Schrift, bevor Sie das PDF weitergeben.
 2937	Ein PDF gibt XMP-Metadaten nur mit einem Erscheinungsdatum an, daher werden diese Ausgabefelder nicht in das PDF geschrieben: {0}.
@@ -258,7 +258,7 @@
 2958	Das Drucklayout kann das Bild {0} nicht darstellen.
 2959	Das Drucklayout kann {0} nicht laden; was darauf verweist, wird ohne diese Ressource gedruckt.
 2960	{0} kann mit der deklarierten Codierung nicht decodiert werden; es wird nicht gedruckt.
-2961	{1} enthält Inhalt, den der Druck nicht so setzen kann, wie das Buch ihn meint: <{0}>, {2}×. Vergleichen Sie die gedruckten Seiten mit dem Buch.
+2961	{1} enthält Inhalt, den der Druck nicht so setzen kann, wie es im Buch vorgesehen ist: <{0}>, {2}×. Vergleichen Sie die gedruckten Seiten mit dem Buch.
 2962	Eine Formel in {0} ist breiter als ihre Seite und wird abgeschnitten.
 2963	Der Text „{0}“ wird von dem Kasten abgeschnitten, in dem er steht.
 2964	Das Drucklayout wendet die Attribute {1} des Wurzel- oder body-Elements von {0} nicht an.
@@ -291,7 +291,7 @@
 2991	Ungültiges Projektmanifest.
 2992	Ungültige Einstellungen des Arbeitsbereichs; die Standardansichten wurden wiederhergestellt.
 2993	Fehlendes Buch: {0}
-2994	Auf dieser Seite gibt es kein Buch zum Entfernen.
+2994	Auf dieser Seite des Vergleichs gibt es kein Buch zum Entfernen.
 2995	Kein BookProof-Projekt.
 2996	Öffnen Sie zuerst ein Buch.
 2997	Öffnen Sie zuerst ein Revisions-EPUB.

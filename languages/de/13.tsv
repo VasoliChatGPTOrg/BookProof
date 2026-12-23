@@ -188,7 +188,7 @@
 3788	Vorschlag – Prüfung erforderlich
 3789	Änderungsarten und Belege
 3790	Schreibgeschützte Übersicht der Belege aus den übernommenen Quelltexten. Möglicherweise fehlende Wörter müssen geprüft werden. Änderungen an Inline-Formatierung und CSS-Quelltext belegen keinen sichtbaren Fehler. Absatzbelege lassen Dateigrenzen außer Acht. Text und Struktur folgen dem ausgewählten Vergleichsumfang; Befunde zu Seiten, Anmerkungen und Metadaten sind ebenfalls enthalten. Ausstehende Entwürfe sind ausgeschlossen.
-3791	Beobachtungen: {0} · Textumfang: {1}
+3791	Beobachtungen: {0} · verglichener Text: {1}
 3792	Unbekannte Ressource
 3793	Der Vergleich beschreibt die aktuellen übernommenen Quelltexte.
 3794	Der Vergleich beschreibt übernommene Quelltexte; Entwürfe der Revision stehen aus und wurden nicht verglichen.
@@ -210,7 +210,7 @@
 3810	Revisionsverweis öffnen
 3811	Revisionsquelltext öffnen
 3812	Ausstehend
-3813	Kursivstil
+3813	Kursivformatierung
 3814	Fehlendes Wort
 3815	OCR-Korrektur
 3816	Absatzumbruch
@@ -224,7 +224,7 @@
 3824	Ausgeschlossene ausstehende Quelltextentwürfe: {0}. „Rückgängig“ folgt den Regeln des gemeinsamen Verlaufs von Entwürfen und Revision.
 3825	{0} · sichtbare Änderungsblöcke: {1} · neue Entscheidungen: {2}
 3826	Dateien in diesem Stapel
-3827	Nur Änderungsblöcke in den aufgeführten Dateien, die den aktuellen Filtern der Änderungen entsprechen, sind enthalten. Dieser Umfang hängt nicht vom sichtbaren Ausschnitt des Editors ab. „Annehmen“ behält den Text der Revision und erfasst die Entscheidungen, ohne Quelltext zu kopieren. Der ganze Stapel ist ein übernommener Schritt; „Rückgängig“ nimmt nur dessen Entscheidungen zurück und lässt spätere Entscheidungen außerhalb des Stapels bestehen.
+3827	Nur Änderungsblöcke in den aufgeführten Dateien, die den aktuellen Filtern der Änderungen entsprechen, sind enthalten. Dieser Umfang hängt nicht vom sichtbaren Ausschnitt des Editors ab. „Annehmen“ behält den Text der Revision und erfasst die Entscheidungen, ohne Quelltext zu kopieren. Der ganze Stapel ist ein einziger übernommener Rückgängig-Schritt; „Rückgängig“ nimmt nur dessen Entscheidungen zurück und lässt spätere Entscheidungen außerhalb des Stapels bestehen.
 3828	Umfang: nur die in der Liste „Änderungen“ ausgewählten Änderungen, die die aktuellen Filter anzeigen.
 3829	Umfang: sichtbare Änderungsblöcke, die in {0} verankert sind. Die Revision bleibt erhalten.
 3830	Vorschau der Revisionsentscheidungen im Stapel
@@ -281,7 +281,7 @@
 3881	Ausgewählte Prüfaktion wird verarbeitet…
 3882	Erfasste Revisionsentscheidungen: {0}; bereits geprüft: {1}. Einmal „Rückgängig“ nimmt die Entscheidungen des Stapels zurück.
 3883	Die Änderungsblöcke der Vorschau sind bereits geprüft. Es wurde kein neuer Rückgängig-Schritt hinzugefügt.
-3884	Prüffilter: {0}; Suche: {1}; Textumfang: {2}.
+3884	Prüffilter: {0}; Suche: {1}; verglichener Text: {2}.
 3885	keine
 3886	Vergleichsinhalt: {0}. Änderungen in der aktuellen Liste: {1}. Dieser Stapel enthält auch Änderungen, die die Filter der Liste ausblenden.
 3887	Revision beibehalten; die Prüfentscheidung ist erfasst.

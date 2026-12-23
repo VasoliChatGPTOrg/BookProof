@@ -13,7 +13,7 @@
 613	Code sa tabi ng Disenyo
 614	Laki ng font ng Code
 615	Laki ng font ng Code · aktibong resource
-616	Scale ng Code (%) · pinaparami ang zoom ng dokumento
+616	Scale ng Code (%) · imina-multiply sa zoom ng dokumento
 617	Porsyento ng scale ng Code
 618	Kulay ng CSS (#RRGGBB)
 619	Mga kagustuhan sa view ng dokumento
@@ -138,7 +138,7 @@
 738	orihinal
 739	Hangganan ng resource na {0}: {1}
 740	rebisyon
-741	 · Pinagmulang dokumento
+741	 · Dokumento ng source
 742	Aktibong view. 
 743	 (aktibo)
 744	Ipakita ang kasalukuyang resource bilang source code.
@@ -154,7 +154,7 @@
 754	Isara ang kasalukuyang tab ng dokumento
 755	Na-update ang mga kagustuhan sa view ng Code at Hati
 756	View ng Code: HTML XML CSS
-757	Binabasa ng Paghambingin ang mga buong aklat sa kabila ng mga hangganan ng XHTML file. Lumipat sa I-edit para makita lang ang kasalukuyang HTML resource.
+757	Binabasa ng Paghambingin ang mga buong aklat lampas sa mga hangganan ng XHTML file. Lumipat sa I-edit para makita lang ang kasalukuyang HTML resource.
 758	Tuloy-tuloy na layout
 759	Kasalukuyang HTML file
 760	View ng Disenyo · preview ng XHTML

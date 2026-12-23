@@ -1,0 +1,300 @@
+3001	Mradi una ingizo la kumbukumbu lililorudiwa: {0}
+3002	Mradi una njia ya kumbukumbu isiyo ya kikanuni: {0}
+3003	Mradi unazidi kikomo cha ukubwa baada ya kufunguliwa mbano.
+3004	Manifesti ya mradi ina uga uliorudiwa: {0}
+3005	Manifesti ya mradi haipatani au imeundwa vibaya katika {0}. Mradi haujafunguliwa wala kubadilishwa.
+3006	Uoanishaji wa kurasa wa mradi una nanga tupu ya kalibrisho. Mradi haujafunguliwa wala kubadilishwa.
+3007	Hali ya ukaguzi ya mradi haipo au ni batili (Options, Profile, Mapping au Reviewed). Mradi haujafunguliwa wala kubadilishwa.
+3008	Wasifu wa uthibitishaji wa mradi ni batili: {0} Mradi haujafunguliwa wala kubadilishwa.
+3009	Toleo la mradi halipo au ni batili. BookProof hutumia matoleo ya mradi 1 na 2.
+3010	Toleo la mradi {0} halitumiki. BookProof hii hutumia matoleo 1 na 2. Ufungue kwa toleo patanifu la BookProof; faili na nafasi ya kazi ya sasa hazijabadilishwa.
+3011	Chanzo kimebadilika baada ya hakikisho. Fungua hakikisho jipya kabla ya kutekeleza uhariri.
+3012	Asilia ni ya kusoma tu.
+3013	Manifesti ya mradi lazima iwe kitu cha JSON.
+3014	Marekebisho yamebadilika wakati rasimu zilipokuwa zikitekelezwa; jaribu tena na kitabu cha sasa.
+3015	Marekebisho lazima yawe EPUB.
+3016	Kipindi kimebadilika wakati historia ilipokuwa ikirejeshwa. Kazi yako ya sasa imebakizwa.
+3017	Mipangilio ya upachikaji wa paneli haitumiki; chaguomsingi salama za zana zimerejeshwa. Hifadhi nakala patanifu.
+3018	Mpangilio uliohifadhiwa wa nafasi ya kazi hautumiki; chaguomsingi salama za mpangilio huo zimerejeshwa.
+3019	Toleo la mipangilio ya nafasi ya kazi halitumiki; mionekano ya chaguomsingi imerejeshwa.
+3020	Mipangilio ya nafasi ya kazi haikuweza kurejeshwa kikamilifu. Hifadhi nakala patanifu yenye jina tofauti la faili; mradi asili lazima ubaki bila kubadilishwa.
+3021	Washa usahihishaji otomatiki wa maneno yanayoandikwa
+3022	Sahihisha pia kabla ya alama ya uakifishaji inayoandikwa
+3023	Andika kanuni moja kwa kila mstari yenye lugha, neno la chanzo na kibadala, vikitenganishwa kwa tab.
+3024	Mipangilio hii hutumika kwa mradi huu na kwa orodha yake ya vibadala iliyowekwa wazi.
+3025	Hifadhi herufi kubwa na ndogo neno linapolingana
+3026	Uchunguzi wa OCR uliojengewa ndani
+3027	Mtoa huduma wa sarufi hapatikani kwa {0}.
+3028	Kagua kila pendekezo katika muktadha kabla ya kuhariri majina au istilahi usizozifahamu.
+3029	Hakuna maneno yenye herufi mchanganyiko yaliyopatikana.
+3030	Hakuna makosa yanayowezekana ya OCR yaliyopatikana katika upeo huu.
+3031	Hakuna vipuuzo vya usahihishaji vilivyohifadhiwa au vya muda.
+3032	{0} · {1} · {2} · {3}
+3033	Kagua makosa haya yanayowezekana ya OCR katika muktadha wa chanzo chake.
+3034	Washa mtoa huduma wa OCR katika Chaguo za usahihishaji ili kuendesha ukaguzi wa OCR.
+3035	Huenda ni kigawa mstari cha OCR
+3036	Huenda ni herufi inayofanana ya mwandiko mwingine
+3037	Huenda ni maandishi yaliyorudiwa
+3038	Ukaguzi unaojumuishwa katika usahihishaji
+3039	Upeo wa chaguomsingi wa ukaguzi
+3040	Kamusi hii tayari ina istilahi hiyo kwa lugha iliyochaguliwa.
+3041	Maingizo ya kusafirisha: {0}.
+3042	Kamusi hii haina maingizo ya kusafirisha.
+3043	Yaliyorudiwa katika faili: {0}. Maingizo yaliyopo: {1}. Maingizo mapya: {2}.
+3044	Lugha {0} · {1} · maingizo {2}
+3045	Ingizo jipya
+3046	Ondoa ingizo
+3047	Upeo wa kamusi
+3048	Istilahi
+3049	Hifadhi ingizo
+3050	Chagua kipuuzo ili kupata chanzo chake au kukiondoa.
+3051	{0} · Maingizo ya mradi: {1} · Maingizo binafsi: {2}
+3052	Chagua tagi za lugha za kujumuisha katika usahihishaji otomatiki wa mradi huu.
+3053	Ligacha za maonyesho
+3054	Mtoa huduma wa OCR
+3055	Tahajia na sarufi hurukwa watoa huduma wake wasipopatikana.
+3056	Kamusi za watoa huduma ni za kusoma tu.
+3057	Imezimwa
+3058	{0} · {1}\n{2} → {3}
+3059	Lugha zote
+3060	Chagua kanuni za uchunguzi zitakazoendeshwa kwa lugha zote au kwa lugha maalum katika mradi huu.
+3061	Matokeo ya uchunguzi ya kukaguliwa: {0}.
+3062	Inakagua upeo uliochaguliwa
+3063	Mapendeleo haya huhifadhiwa pamoja na mradi.
+3064	Ondoa vipuuzo vyote
+3065	Ondoa kipuuzo kilichochaguliwa
+3066	Huenda vifungu vimerudiwa ({0})
+3067	Ondoa jambo hili
+3068	{0} · Mahali pa kwanza {1} · Mahali pa kurudiwa {2}
+3069	Nenda kwenye tukio la kwanza
+3070	Nenda kwenye kifungu kilichorudiwa
+3071	Hakuna marudio yaliyobaki
+3072	Chaguo za kusahihisha kiotomatiki
+3073	Orodha za vibadala vya kusahihisha kiotomatiki
+3074	Kagua
+3075	Safisha ligacha katika upeo
+3076	Sarufi
+3077	Simamia kamusi
+3078	Simamia orodha ya vipuuzo
+3079	Simamia lugha
+3080	Alfabeti mchanganyiko
+3081	Ukaguzi wa OCR
+3082	Makosa ya OCR
+3083	Kamusi binafsi
+3084	Kamusi ya mradi
+3085	Chaguo za usahihishaji
+3086	Kanuni za usahihishaji
+3087	Maandishi yaliyorudiwa
+3088	Badilisha yote yaliyobainika yanayolingana
+3089	Tahajia
+3090	{0} · Herufi {1} · Pendekezo {2} · Mahali katika chanzo {3}
+3091	Hakuna kibadala cha uhakika
+3092	Hakuna kamusi ya tahajia ya {0}. Weka faili ya .bookproofdict ya lugha hiyo katika {1}.
+3093	Kamusi
+3094	Taipografia
+3095	Chuja yaliyobainika
+3096	Huonyesha tu yaliyobainika ambayo maandishi, ushahidi, faili au pendekezo lake lina maandishi haya; iliyotangulia na inayofuata hufuata orodha iliyochujwa.
+3097	Jambo hili lililobainika halina kibadala cha otomatiki.
+3098	{0} ({1})
+3099	{0} · herufi {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lugha {2}\n{3}\nPendekezo: {4}
+3103	mstari {0}, safu wima {1}
+3104	{0} · usahihishaji wa kitabu kimoja dhidi ya kamusi na kanuni; hakuna kitabu cha marejeleo kinachohitajika.
+3105	Endesha Kagua ili kujaza masuala ya usahihishaji ya Marekebisho ya sasa.
+3106	Imekubaliwa
+3107	Imepuuzwa
+3108	Mapendekezo
+3109	Chagua kibadala cha kutekeleza kwa jambo lililochaguliwa na kwa yaliyobainika yanayolingana nalo.
+3110	Hakuna pendekezo la usahihishaji lililochaguliwa
+3111	Paneli ya masuala ya usahihishaji
+3112	Hayajatatuliwa
+3113	Kamusi binafsi imebadilika. Ifungue tena kabla ya kuhifadhi uhariri.
+3114	Masuala
+3115	Vibadala vya usahihishaji vilivyotekelezwa: {0}.
+3116	Kubali mapendekezo yote yaliyoorodheshwa
+3117	Badilisha kwa pendekezo la usahihishaji
+3118	Muktadha wa chanzo
+3119	Maandishi yaliyochaguliwa
+3120	Orodha ya vibadala iliyoletwa lazima iwe UTF-8.
+3121	Ungependa kuondoa vipuuzo vyote vya usahihishaji vilivyoorodheshwa?
+3122	Ungependa kuondoa kipuuzo hiki cha usahihishaji? {0}
+3123	Mahali pa sasa pa chanzo cha kipuuzo hiki hapakupatikana.
+3124	Kamusi imesafirishwa kwenda {0}.
+3125	Maingizo ya kamusi yaliyoletwa: {0}.
+3126	Istilahi imeongezwa kwenye kamusi.
+3127	Yaliyoondolewa yanaweza kuonekana tena katika ukaguzi ujao.
+3128	{0} · {1} · {2} · {3}
+3129	Kipindi · {0} · {1} katika {2}
+3130	Sahihisha neno lililoandikwa
+3131	Chagua mahali pa kuhifadhi panapoishia kwa .bookproofdict.
+3132	Upatanisho wa kiima na kitenzi katika “{0}”. Kitenzi kinachopendekezwa “{1}”.
+3133	Chagua faili ya kamusi ya BookProof inayotumika.
+3134	Chagua mahali pa kuhifadhi kamusi tofauti na mradi na faili zake za ingizo.
+3135	Faili ya kamusi ni tupu au inazidi kikomo cha ukubwa.
+3136	{0} → {1}
+3137	Chagua istilahi moja ndani ya lugha moja.
+3138	“{0}” haimo katika kamusi ya tahajia iliyosakinishwa.
+3139	Nafasi mbili
+3140	{0}: “{1}” → “{2}”
+3141	Nafasi isiyogawika haipo kabla ya alama ya uakifishaji
+3142	Nafasi kabla ya alama ya uakifishaji
+3143	Hakuna yaliyobainika yanayolingana na kichujio hiki.
+3144	Tukio hili limepuuzwa kwa kipindi hiki.
+3145	Ungependa kupuuza yaliyobainika yanayolingana na “{0}” kwa {1} ndani ya {2}?
+3146	Kanuni ya kupuuza imehifadhiwa katika mradi huu.
+3147	Ukaguzi wa moja kwa moja wa chanzo kilichobadilika
+3148	Ondoa masafa haya katika ukaguzi
+3149	Masafa haya hayajumuishwi katika usahihishaji wa mradi huu.
+3150	Masafa haya yanafuata tena usahihishaji uliorithiwa.
+3151	Rejesha usahihishaji uliorithiwa
+3152	Ondoa uteuzi katika usahihishaji
+3153	Ukaguzi wa moja kwa moja umesitishwa kwa sababu rasimu ni batili.
+3154	Inasubiri maandishi halali ya Marekebisho ili kuyakagua.
+3155	Jambo hili tayari limekubaliwa au limepuuzwa.
+3156	Asilia na PDF ni za kusoma tu. Nenda kwenye jambo hili katika Marekebisho ili kulisahihisha au kulipuuza.
+3157	Puuza yote
+3158	Puuza mara moja
+3159	Chagua kwanza jambo lililobainika katika usahihishaji.
+3160	Ukaguzi wa papo hapo
+3161	Suala lililotangulia
+3162	Suala linalofuata
+3163	Ukaguzi wa taipografia
+3164	Pitia masuala ya usahihishaji
+3165	Yaliyomo
+3166	Jalada
+3167	Mwandishi
+3168	Rasimu
+3169	Kitambulisho
+3170	Marekebisho
+3171	Kichwa
+3172	rasimu batili: {0}; zirekebishe au zitupe
+3173	yameorodheshwa katika hati ya urambazaji
+3174	haipo
+3175	kila badiliko limetekelezwa
+3176	rasimu zilizobadilishwa: {0}; usafirishaji huzitekeleza
+3177	matokeo yanaeleza Marekebisho yaliyotekelezwa, si rasimu zilizobadilishwa: {0}
+3178	hitilafu zinazozuia usafirishaji: {0}
+3179	ya sasa, bila hitilafu wala maonyo
+3180	hitilafu: {0}; wasifu unaruhusu usafirishaji
+3181	umeshindwa: {0}
+3182	bado haujaendeshwa
+3183	umepitwa na wakati; uendeshe tena
+3184	ya sasa, maonyo: {0}
+3185	Tahadhari
+3186	Huzuia usafirishaji
+3187	Tayari
+3188	Usafirishaji unawezekana. Vipengee vinavyohitaji kuangaliwa: {0}.
+3189	Usafirishaji umezuiwa. Vipengee vinavyozuia: {0}.
+3190	Ukaguzi wa uchapishaji
+3191	Utayari wa uchapishaji
+3192	Kile ambacho Marekebisho yanacho na kile ambacho usafirishaji wake bado unahitaji. Vipengee vinavyozuia husimamisha usafirishaji wa EPUB; vingine vinafaa kuangaliwa kabla ya kuchapisha. Hakuna kinachobadilishwa hapa.
+3193	Chapisho liko tayari kusafirishwa.
+3194	{0} · {1}: {2}
+3195	Shughulikia uteuzi
+3196	Paneli ya chapisho
+3197	{0} · {1} · sura {2}. Inaonyeshwa kutoka Marekebisho yaliyotekelezwa; rasimu zinazosubiri: {3}. {4}
+3198	Utayari wa uchapishaji: {0}
+3199	Chapisho
+3200	Uchapishaji
+3201	Ukaguzi kabla ya kuchapa
+3202	EPUBCheck
+3203	Chapa / PDF
+3204	Safirisha
+3205	Rangi
+3206	Bluu
+3207	Kijani
+3208	Waridi
+3209	Njano
+3210	Maandishi yenye kidokezo: “{0}”
+3211	Dokezo
+3212	Jina la alamisho
+3213	Ondoka skrini safi
+3214	Zana za kusoma
+3215	Nenda kwenye ukurasa wa chanzo
+3216	Andika rangi kama #RRGGBB na upana kutoka {0} hadi {1}.
+3217	Rangi na upana havikuweza kuhifadhiwa.
+3218	Wino wa kaharabu
+3219	Wino wa bluu
+3220	Rangi kama #RRGGBB
+3221	Wino wa kijani
+3222	Wino mwekundu
+3223	Zana
+3224	Wino ({0})
+3225	Kalamu ya alama
+3226	picha
+3227	Wino kwenye “{0}” umefunguliwa.
+3228	Kalamu
+3229	Penseli
+3230	Wino kwenye “{0}” umeondolewa; Tendua huurudisha.
+3231	Maandishi chini ya wino
+3232	Mipangilio ya kalamu na kalamu ya alama
+3233	Upana wa mstari
+3234	Badilisha jina la alamisho
+3235	Alamisho inabaki mahali pake katika {0}. Jina tupu hurudisha maandishi yaliyoalamishwa.
+3236	Ongeza dokezo
+3237	Wino
+3238	Lebo ya ukurasa
+3239	Kurasa za chanzo
+3240	Kitabu hakina orodha ya kurasa; kurasa zinatokana na alama zake za kurasa.
+3241	Kurasa zinatokana na orodha ya kurasa ya kitabu.
+3242	Maingizo ya orodha ya kurasa yasiyoelekeza popote na yasiyoorodheshwa: {0}.
+3243	Chuja alamisho
+3244	Alamisho
+3245	Kidokezo kimewekwa kwenye “{0}”; kitabu hakijabadilishwa.
+3246	Maandishi yenye kidokezo yanatokea mara kadhaa; tukio la karibu zaidi limechaguliwa.
+3247	Kidokezo kwenye “{0}” kimesasishwa.
+3248	Tafuta vidokezo
+3249	Kidokezo kwenye “{0}” kimefunguliwa.
+3250	Kidokezo kwenye “{0}” kimeondolewa.
+3251	Maandishi yenye kidokezo “{0}” hayamo tena katika {1}.
+3252	Alamisho imeongezwa: {0}
+3253	yanayolingana ni kadhaa
+3254	Mahali kadhaa katika {1} panalingana na “{0}”; pa karibu zaidi pamechaguliwa na alamisho haijabadilishwa.
+3255	{0}, kutoka {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	maandishi hayapo
+3259	imehamishwa
+3260	Alamisho imeondolewa: {0}
+3261	Jina la alamisho limebadilishwa: {0}
+3262	Maandishi yaliyoalamishwa ya “{0}” hayamo tena katika {1}.
+3263	{0}%
+3264	Maendeleo ya usomaji: {0}% ya kitabu · {1}
+3265	Maendeleo ya usomaji: fungua hati ya mfuatano wa usomaji
+3266	Ongeza alamisho
+3267	Vidokezo
+3268	Hariri kidokezo
+3269	Nenda kwenye kidokezo
+3270	Nenda kwenye alamisho
+3271	Ondoa kidokezo
+3272	Ondoa alamisho
+3273	Onyesha vidokezo
+3274	Nafasi ya kazi inaonyeshwa tena.
+3275	Skrini safi: peleka kishale kwenye ukingo wa juu upate utepe; Escape hurejesha nafasi ya kazi.
+3276	Madokezo katika pambizo zote mbili
+3277	Madokezo katika pambizo ya kushoto
+3278	Bila pambizo ya madokezo
+3279	Madokezo katika pambizo ya kulia
+3280	Pambizo za madokezo
+3281	Upana wa pambizo ya madokezo
+3282	Safu wima
+3283	Safu wima otomatiki
+3284	Safu wima: {0}
+3285	Safu wima moja
+3286	Gawanya safu wima kwenye kurasa za chanzo
+3287	Chagua kwanza safu wima kadhaa au safu wima otomatiki.
+3288	Rudi nyuma katika yaliyomo
+3289	Nenda mbele katika yaliyomo
+3290	Futa michoro ya wino
+3291	Chora kwa kalamu ya alama
+3292	Chora kwa kalamu
+3293	Chora kwa penseli
+3294	Ukurasa wa chanzo unaofuata
+3295	Ukurasa wa chanzo uliotangulia
+3296	Mwanzo wa kitabu
+3297	Mwisho wa kitabu
+3298	Sura inayofuata
+3299	Kichwa kinachofuata
+3300	Skrini inayofuata

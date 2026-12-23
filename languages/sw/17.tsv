@@ -1,0 +1,300 @@
+4801	Hakuna ukamilishaji wa ndani wa XHTML katika muktadha huu wa chanzo
+4802	Inasoma lengwa la lugha…
+4803	Atributi za chanzo tayari zimeumbizwa
+4804	 kati ya {0}; andika zaidi ili kupunguza
+4805	Muktadha wa chanzo umebadilika; omba ukamilishaji tena.
+4806	Chanzo/muktadha umebadilika wakati hakikisho la usafishaji lilikuwa wazi; zalisha hakikisho jipya.
+4807	Chanzo au uteuzi umebadilika; jaribu tena amri ya muundo kutoka uteuzi wa sasa.
+4808	Chanzo, wasifu au uteuzi umebadilika; uhariri wa lugha haukutekelezwa.
+4809	Muundo wa chanzo haujabadilika
+4810	Muundo wa chanzo umesasishwa katika rasimu inayotumika · {0} hutendua uhariri huu
+4811	Atributi za tagi za chanzo zimeumbizwa · nafasi tupu za maandishi zimehifadhiwa · {0} hutendua uhariri huu
+4812	Lugha ya lengwa haijabadilika.
+4813	Wasifu wa uthibitishaji unaotumika hauruhusu {0}. Badilisha wasifu waziwazi ili uiongeze.
+4814	Hakikisho la usafishaji halilingani na rasimu hii.
+4815	Aya iliyochaguliwa haina lengwa halisi katika chanzo.
+4816	Maudhui yaliyochaguliwa hayajabadilika.
+4817	Rasimu inayoweza kuhaririwa
+4818	Chanzo cha kusoma tu. Chagua na unakili maandishi; maudhui ya kitabu hayawezi kuhaririwa hapa.
+4819	Msimbo wa chanzo wa {0} · {1} · {2}
+4820	{0} · {1} · mstari wa chanzo {2} · usogeaji kwa muhtasari
+4821	Chanzo kilichotekelezwa
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Uchunguzi wa sintaksia ya chanzo
+4825	Hitilafu na maonyo ya chanzo · chagua ili ufungue masafa halisi. Lebo za rasimu/iliyotekelezwa hutambulisha maandishi yaliyokaguliwa; ukaguzi wa wasifu ni tofauti.
+4826	Rasimu
+4827	Hariri HTML
+4828	Kihariri cha chanzo
+4829	Mapendeleo ya Msimbo na Mgawanyo…
+4830	Rangi ya sintaksia ya chanzo haipo: {0}
+4831	URL zenye herufi za kukwepa za CSS zinahitaji kwenda kwenye rasilimali waziwazi katika Kitabu.
+4832	Weka kiteuzi ndani ya url(...) kamili ya CSS au rejeleo la @import lililo katika alama za kunukuu.
+4833	Weka kiteuzi ndani ya thamani kamili ya atributi ya href, src, poster au data.
+4834	Weka kiteuzi ndani ya thamani kamili ya rejeleo la rasilimali ya ndani.
+4835	Atributi ya rejeleo imerudiwa; tumia rejeleo lisilo na utata.
+4836	Inatafuta tagi au mabano ya jozi katika chanzo…
+4837	Inatatua rejeleo la ndani la chanzo…
+4838	Chanzo au kiteuzi kimebadilika; jaribu tena Nenda kwenye mstari kutoka kihariri cha sasa.
+4839	{0} · {1} · chanzo {2}:{3}
+4840	Uorodheshaji wa mabano ya CSS umefikia kikomo chake cha maeneo. Tumia viwianishi vya chanzo waziwazi.
+4841	Weka kiteuzi kwenye kitenganishi cha CSS chenye jozi.
+4842	Mabano ya jozi ya CSS
+4843	Chanzo au kiteuzi kimebadilika; usogeaji kwenye jozi katika chanzo haukutekelezwa.
+4844	Tagi inayojifunga · hakuna tagi tofauti ya kufunga
+4845	Tagi ya jozi ya XML · {0}
+4846	Chanzo au kiteuzi kimebadilika; usogeaji kwenye rejeleo haukutekelezwa.
+4847	{0} · {1} · metadata ya rasilimali ya kusoma tu
+4848	Chanzo lengwa kina rasimu batili. Irekebishe kabla ya kwenda kwenye kijisehemu.
+4849	Chanzo au lengwa limebadilika; usogeaji kwenye rejeleo haukutekelezwa.
+4850	{0} · {1}{2} · rejeleo la ndani limefunguliwa
+4851	Chagua kwanza masafa ya chanzo ya kugeuza.
+4852	Mistari ambayo bado ni mirefu kuliko safu wima {1} baada ya uumbizaji: {0}.
+4853	Umbiza mpaka wa mstari wa chanzo.
+4854	Atributi zimebadilishwa, pamoja na kila rejeleo la ID iliyobadilishwa jina. Badiliko linaweza kutenduliwa.
+4855	Uteuzi umebadilika kabla ya atributi kutekelezwa.
+4856	Atributi hazikuweza kubadilishwa: {0}
+4857	Atributi hazijabadilika.
+4858	Lugha imetekelezwa kwenye masafa yaliyochaguliwa.
+4859	Kitabu kimebadilika. Fungua tena orodha ya lugha ili usogee.
+4860	Imeshindwa kufungua uchunguzi wa chanzo: {0}
+4861	Uchunguzi wa chanzo umepitwa na wakati; chagua hitilafu ya sasa.
+4862	{0} · {1} · hitilafu ya chanzo {2}:{3}
+4863	Usogeaji katika chanzo haupatikani: {0}
+4864	Kigawa aya kimeingizwa.
+4865	Aya zimeunganishwa.
+4866	Kigawa mstari kimeingizwa.
+4867	Bloku zilizochaguliwa zimehaririwa.
+4868	Hariri atributi za kipengele kilichochaguliwa
+4869	Hakuna uchunguzi wa chanzo katika {0}.
+4870	Kamilisha majina, klasi, ID, viungo na rasilimali za XHTML
+4871	Washa ukunjaji katika mapendeleo ya Msimbo na Mgawanyo kwa rasilimali hii ya XML/CSS.
+4872	Tafuta katika chanzo ghafi cha sasa
+4873	Rekebisha rasimu ya XHTML inayotumika kabla ya kubadilisha lugha yake.
+4874	Rekebisha rasimu batili ya chanzo kabla ya kubadilisha muundo.
+4875	Rekebisha rasimu batili ya chanzo kabla ya kuigeuza.
+4876	Umbiza chanzo
+4877	Umbiza atributi za XHTML bila kubadilisha maandishi
+4878	Nenda kwenye tagi ya XML au mabano ya CSS yanayolingana
+4879	Nenda kwenye mstari na safu wima ya chanzo
+4880	Kulinganisha tagi kunahitaji chanzo cha XML au XHTML.
+4881	Fungua rejeleo la ndani la chanzo
+4882	Fungua chanzo cha laha ya mitindo
+4883	Hakiki mageuzi ya Safisha HTML
+4884	Badilisha jina la tagi ya chanzo inayozunguka
+4885	Badilisha katika chanzo ghafi cha sasa
+4886	Chagua kwanza aya ya Marekebisho katika Usanifu au Msimbo.
+4887	Chagua aya ya Marekebisho katika Usanifu, au weka kiteuzi cha Msimbo ndani ya kipengele.
+4888	Chagua kwanza rasilimali ya XHTML ya Marekebisho inayoweza kuandikwa.
+4889	Chagua kwanza XHTML ya Marekebisho inayoweza kuandikwa katika Msimbo au Mgawanyo.
+4890	Weka lugha ya hati ya sasa ya HTML
+4891	Weka lugha ya kipengele cha XHTML kilichochaguliwa
+4892	Ukunjaji wa chanzo unaonyeshwa upya; jaribu tena baada ya muda mfupi.
+4893	Marekebisho haya hayana rasilimali ya laha ya mitindo.
+4894	Chanzo hiki hakina maeneo kamili ya mistari mingi yanayoweza kukunjwa.
+4895	Chanzo hiki ni cha kusoma tu. Tumia Tafuta ili ukichunguze; ubadilishaji unahitaji XHTML ya Marekebisho inayoweza kuandikwa.
+4896	Washa au uzime ukunjaji wa chanzo cha sasa
+4897	Ondoa kipengele cha chanzo cha ndani ya mstari kinachozunguka
+4898	Tumia kwanza Msimbo au Mgawanyo katika rasilimali ya maandishi ya kitabu.
+4899	Zungushia uteuzi wa chanzo kwa tagi ya ndani ya mstari
+4900	Chanzo au uteuzi umebadilika wakati chaguo za kubandika zilikuwa wazi. Uhariri wako mpya zaidi umehifadhiwa.
+4901	Maudhui ya ubao wa kunakili yameongezwa kwenye rasimu ya Marekebisho.
+4902	Chagua aya ya XHTML katika Usanifu, Msimbo au Mgawanyo.
+4903	Thibitisha chanzo
+4904	Mawanda ya vitendo vya chanzo
+4905	Kamilisha wakati wa kuandika
+4906	Ukamilishaji hutolewa unapoandika tagi na atributi.
+4907	Ukamilishaji hutolewa unapoombwa tu.
+4908	Washa au uzime umbizo la ndani ya mstari
+4909	Chagua maandishi makuu ya XHTML yanayotumika hapa bila kukata msimbo wa tagi.
+4910	Uteuzi unagawa rejeleo la herufi la XML. Chagua herufi nzima.
+4911	Weka tagi ya lugha ya BCP 47 iliyoundwa sahihi, kama sr-Latn, sr-Cyrl au en-GB. Tumia Rithi au Haijulikani kwa mpangilio tupu wa lugha.
+4912	Tagi za lugha hazipaswi kuzidi herufi {0}.
+4913	Sanifisha klasi za umbizo zilizozalishwa
+4914	Ondoa tagi ya kufunga
+4915	Ondoa tagi ya kufungua
+4916	Chagua kwanza maandishi ya kuumbiza.
+4917	Uteuzi unagawa herufi ya Unicode.
+4918	Uteuzi wa chanzo umepitwa na wakati.
+4919	Chanzo hiki kinatangaza URI ya msingi. Tumia Kitabu ili kwenda kwenye rasilimali zake; njia za kulinganisha hazikisiwi.
+4920	Faili ya StarDict {0} haipo.
+4921	Faili ya StarDict {0} ni kubwa kuliko MB {1} zinazoruhusiwa.
+4922	Faili ya StarDict {0} imeharibika.
+4923	Chagua faili ya .ifo ya kamusi ya StarDict.
+4924	{0} si faili ya taarifa ya kamusi ya StarDict.
+4925	Toleo la StarDict “{0}” halitumiki hapa.
+4926	Njia ya usafirishaji haiwezi kutambuliwa: {0}
+4927	Faili imeharibika: urefu wa {0} si ule unaotajwa na kumbukumbu iliyobanwa.
+4928	Mtindo unahitaji jina moja halali la klasi.
+4929	Mtindo mwingine wenye jina tayari unamiliki klasi hii.
+4930	Maandishi makuu
+4931	{0} haiwezi kutekelezwa katika {1}: tamko katika {2} ({3}) linadhibiti maudhui yaliyochaguliwa. Rekebisha kanuni hiyo au uchague thamani nyingine.
+4932	Umbizo la moja kwa moja linahitaji EPUB ya Marekebisho inayoweza kuhaririwa.
+4933	Thamani iliyoombwa ya {0} katika {1} haiwezi kutatuliwa katika modeli ya CSS inayotumika hapa. Hakuna kilichobadilishwa.
+4934	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa ‘{0}’ ilibadilishwa nje ya amri za umbizo. CSS yake iliyopo imehifadhiwa.
+4935	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa ‘{0}’ imeharibika. Itengeneze katika Msimbo au uirejeshe kabla ya kutekeleza umbizo zaidi la moja kwa moja.
+4936	Unganisha laha ya mitindo ya umbizo la moja kwa moja baada ya mitindo mingine ya kitabu katika head.
+4937	Rekebisha rasimu ya XHTML kabla ya kutekeleza mtindo wa aya.
+4938	Kichwa {0}
+4939	Marekebisho yamebadilika wakati wa kuleta picha. Kitabu chako cha sasa na rasimu zimehifadhiwa.
+4940	Mitindo yenye majina inaweza kubadilisha EPUB ya Marekebisho tu.
+4941	{0} inahitaji head ya XHTML kwa kiungo chake cha laha ya mitindo.
+4942	Mageuzi ambayo mwonekano wake uliokokotolewa haukuweza kuhifadhiwa yamerukwa.
+4943	Unganisha span zilizozalishwa zinazofuatana na zilizo sawa
+4944	Ondoa span iliyozalishwa isiyohitajika
+4945	Kanuni zisizotumika zimehifadhiwa kwa sababu skripti au XML isiyosomeka inaweza kurejelea klasi zilizozalishwa.
+4946	Imerukwa: msimbo wa tagi wa chanzo, vichaguzi vya mwandishi, kanuni za masharti au CSS isiyotumika hapa inazuia uthibitisho wa kuaminika wa mwonekano.
+4947	Shiriki msingi uliozalishwa na msimbo wa tagi wa herufi nzito au italiki za kuonekana
+4948	Weka kiteuzi katika maandishi makuu ili uingize picha, au uchague picha iliyopo ili uhariri atributi zake.
+4949	Dondoo
+4950	Chagua aya ya XHTML.
+4951	Chagua angalau sifa moja ya umbizo la moja kwa moja inayotumika hapa, yenye thamani.
+4952	Mtindo mwingine tayari una jina {0}.
+4953	Mtindo unahitaji jina lenye herufi zisizozidi {0} na ID thabiti.
+4954	Modeli ya CSS inayotumika hapa haikuweza kuthibitisha kwamba mwonekano unabaki sawa baada ya kusafisha ubatilishaji wa ndani. Hakuna mabadiliko yaliyotekelezwa.
+4955	Maudhui yaliyochaguliwa au mtindo wenye jina umebadilika wakati sasisho lake lilikuwa likitayarishwa. Hakiki tena uteuzi wa sasa.
+4956	Kichwa kidogo
+4957	Hati imebadilika wakati wa kutekeleza mtindo. Rasimu zako zimehifadhiwa; chagua aya kisha ujaribu tena.
+4958	Laha ya mitindo yenye majina iliyozalishwa ilibadilishwa nje ya kihariri cha mitindo; ihifadhi na uikague katika chanzo kabla ya kuhariri mitindo: {0}
+4959	Mtindo wenye jina haupo tena.
+4960	Katalogi ya mitindo yenye majina imeharibika: {0}
+4961	Uteuzi wa aya umepitwa na wakati; ichague tena.
+4962	Maandishi yamebadilika kabla ya umbizo la herufi zake kutekelezwa. Yachague tena.
+4963	Tagi ya mtindo wa aya haitumiki hapa.
+4964	Thamani ya {0} haitumiki hapa: {1}
+4965	Rasimu ya chanzo kinachotumika ni batili; irekebishe kabla ya kupangilia kutoka Msimbo.
+4966	Usawazishaji uliofungwa: fuata usogeaji
+4967	Usawazishaji wa mkono: weka nafasi huru
+4968	Hakuna mahali pa kisemantiki katika hati inayotumika. Chagua maandishi au usogeze hadi kwenye aya.
+4969	Fungua hati katika kila chanzo cha kitabu kilichochaguliwa kabla ya kusawazisha.
+4970	Vyanzo vilivyochaguliwa vimepangiliwa · uunganisho wa PDF hutumia nanga za kurasa
+4971	Onyesha na upakie angalau vyanzo viwili vilivyochaguliwa ili kusawazisha.
+4972	PDF + Asilia + Marekebisho
+4973	Asilia + Marekebisho
+4974	Kundi la usawazishaji: Asilia + Marekebisho
+4975	Kundi la usawazishaji: PDF + Asilia
+4976	Kundi la usawazishaji: PDF + Asilia + Marekebisho
+4977	Kundi la usawazishaji: PDF + Marekebisho
+4978	Imefungwa — fuata usogeaji
+4979	Kwa mkono — pangilia unapoombwa
+4980	PDF: urekebishaji wa kurasa unahitajika
+4981	PDF: hakuna alama ya ukurasa katika chanzo
+4982	Asilia: hakuna nanga ya maandishi/ukurasa isiyo na utata
+4983	Marekebisho: hakuna nanga ya maandishi/ukurasa isiyo na utata
+4984	Sawazisha sasa kutoka chanzo kinachotumika
+4985	PDF + Asilia
+4986	PDF + Marekebisho
+4987	Inatayarisha usawazishaji wa vitabu hivi…
+4988	PDF: hakuna ukurasa wa maandishi ya skani unaolingana na kifungu hiki
+4989	Usogezaji laini uliosawazishwa
+4990	Sawazisha usogezaji
+4991	Usawazishaji
+4992	Usawazishaji umeshindwa: {0}
+4993	Paneli inayotumika iko nje ya kundi la usawazishaji linaloonekana.
+4994	Tekeleza sahihisho la taipografia lililokaguliwa
+4995	Tahajia ya ASCII
+4996	Kuna upotevu: tahajia ya ASCII huacha alama au herufi ambazo haziwezi kurejeshwa kutoka kwake.
+4997	Limeachwa lilivyoandikwa: neno lina herufi zisizo na tahajia ya ASCII.
+4998	Usanifishaji rasmi wa Unicode
+4999	{0} · {1} kuwa {2}
+5000	Panua herufi unganishi ya uwasilishaji
+5001	Unganisha mstari ambao huenda ulikatwa na OCR
+5002	Weka kiteuzi kimoja katika maandishi makuu ya XHTML ili uingize herufi hii.
+5003	Uakifishaji wa kawaida
+5004	Zimeachwa zilivyoandikwa: alama za kunukuu za lugha ya maandishi haya hazijulikani. Tangaza lugha au uchague uakifishaji wa kawaida.
+5005	Imeachwa ilivyoandikwa: alama hii ya kunukuu haina jozi, au inaweza kufungua au kufunga dondoo.
+5006	Ondoa kistariungio cha hiari
+5007	Chagua waziwazi kaida ya alama za kunukuu kwa lugha hii.
+5008	Chagua maandishi ya mwandishi au uchague rasilimali ya sasa ya HTML kama mawanda ya usahihishaji.
+5009	Unukuzi wa herufi za Kiserbia
+5010	Badiliko la herufi kubwa na ndogo
+5011	Maandishi hayawezi kubadilishwa kwa sababu XHTML haijaundwa sahihi kwenye mstari {0}, safu wima {1}. Hakuna kilichobadilishwa.
+5012	Yameachwa yalivyoandikwa: badiliko lingelazimika kuhamisha msimbo wa tagi ulio ndani ya maandishi haya.
+5013	Angalia neno hili: huenda kiambishi awali kinaishia ndani ya lj, nj au dž yake, ambayo imesomwa kama herufi moja.
+5014	Limeachwa lilivyoandikwa: neno lina herufi zilizo nje ya alfabeti ya Kiserbia, kama neno la kigeni, fomula au jina lenye tarakimu.
+5015	Angalia neno hili: huenda ni namba ya Kirumi, ambayo hubaki kwa herufi za Kilatini.
+5016	Hakikisho limezidi kikomo cha masahihisho. Chagua masafa madogo zaidi.
+5017	Kistariungio kimetumika kama kistari
+5018	Apostrofi iliyonyooka
+5019	Alama ya kunukuu iliyonyooka
+5020	Nukta tatu
+5021	Chagua nafasi isiyokatika au kistariungio laini cha hiari.
+5022	Sanifisha nafasi tupu
+5023	Leseni iliyojumuishwa na programu haipo.
+5024	Mwonekano: {0} · uchakataji wa ndani ya kifaa
+5025	BookProof
+5026	Inapatikana katika mwonekano wa Usanifu au Mgawanyo; msimbo wa chanzo ni endelevu.
+5027	Kitabu
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Vitabu vilivyojumuishwa na programu havikutoa tofauti za uhariri zilizotarajiwa.
+5032	Imeshindwa kwenda kwenye badiliko: {0}
+5033	 · chanzo kilichokaguliwa kimechaguliwa
+5034	Mwonekano wa chanzo ghafi. Mabadiliko ya kisemantiki yanatajwa katika Mabadiliko; tumia Usanifu au Mgawanyo kwa alama za tofauti zinazoonekana.
+5035	Mtiririko endelevu wa kihariri hauna namba ya laha iliyoonyeshwa.
+5036	Imeshindwa kufungua rasilimali: {0}
+5037	Onyesho
+5038	Onyesho halikuweza kupakiwa: {0}
+5039	Onyesho limepakiwa · uchakataji wa ndani ya kifaa
+5040	Usanifu na Mgawanyo zinapatikana kwa hati za HTML/XHTML. Rasilimali hii hutumia Msimbo.
+5041	Katika Usanifu, maandishi ya Asilia yaliyoondolewa hupigwa mstari katikati na maandishi ya Marekebisho yaliyoingizwa hupigiwa mstari chini. Rangi ni ishara ya ziada. Mabadiliko pia hutaja maandishi yaliyoongezwa, yaliyoondolewa au yaliyobadilishwa.
+5042	Tupa
+5043	Tupa rasimu hii
+5044	Onyesha karatasi ya hati ya giza bila kubadilisha rangi za kitabu wala skani ya PDF.
+5045	{0} · {1}
+5046	Hati
+5047	Paneli hii iliyohaririwa inaonyesha rasimu yake au hakikisho lake la mwisho lililo halali bila alama za tofauti zilizotekelezwa. Ulinganisho na Mabadiliko hutumia vyanzo vilivyotekelezwa.
+5048	Inaweza kuhaririwa · rasimu ya pamoja
+5049	Fonti
+5050	Msaada
+5051	CHANZO CHA HTML
+5052	Picha
+5053	Kikaguzi
+5054	Kikaguzi kimefichwa · Paneli au Tafuta amri zinaweza kukionyesha tena
+5055	Lugha ya kiolesura: {0} · itatumika BookProof itakapoanza tena · lugha ya kitabu haijabadilika
+5056	Usanidi batili wa Studio. Vipimo vya dirisha, muda wa kuchelewesha shughuli na vikomo vya uonyeshaji/akiba ya PDF lazima viwe thamani chanya halali; muda wa kutuliza unaweza kuwa sifuri.
+5057	Lugha…
+5058	Leseni na ilani za wahusika wengine
+5059	Karatasi ya hati angavu
+5060	Hakikisho lililounganishwa · linaweza kuhaririwa
+5061	Rasilimali iliyojumuishwa na programu haipo: {0}
+5062	Uthibitishaji wa PDF/picha/fonti wa mfumo umeshindwa.
+5063	Uthibitishaji wa uonyeshaji wa SVG wa mfumo umeshindwa.
+5064	Uthibitishaji wa uundaji wa maandishi wa mfumo umeshindwa.
+5065	Hakuna PDF
+5066	Kihariri cha EPUB
+5067	Fungua laha ya mitindo
+5068	Imefunguliwa: {0}
+5069	PDF ya Asilia
+5070	PDF
+5071	Upangiliaji wa PDF
+5072	Ukuzaji wa PDF
+5073	package.opf
+5074	PDF · {0} · Kusoma tu · Ukurasa wa PDF {1} kati ya {2} · {3}
+5075	PDF ya pande tatu
+5076	BookProof · Hakikisho la usanifu
+5077	Nakala ya hali ya mradi imehifadhiwa; mabadiliko mapya zaidi hayajahifadhiwa
+5078	Asilia ya kusoma tu
+5079	Toleo la urejeshaji halikuweza kuandikwa: {0}
+5080	Toleo la urejeshaji halikuweza kurejeshwa: {0}
+5081	Laha ya kihariri {0}/{1}
+5082	Laha ya kihariri iliyoonyeshwa: {0} kati ya {1}; huu ni ugawaji wa kurasa wa kuangalia tu.
+5083	Badilisha bila kuhifadhi
+5084	Badilisha PDF ya chanzo
+5085	Badilisha ukubwa wa vyanzo vinavyoonekana bila kubadilisha vihariri vyake.
+5086	 · rasilimali imefunguliwa; hakuna masafa halisi yaliyoripotiwa
+5087	EPUB YA MAREKEBISHO
+5088	Hifadhi kama
+5089	Hifadhi mradi, kisha ufunge
+5090	Ungependa kuhifadhi mradi wa sasa kabla ya kuendelea? Hifadhi hujumuisha rasimu zote za chanzo. Tupa huondoa rasimu zote za chanzo zisizotekelezwa katika faili zilizo wazi na zisizotumika. Ghairi huhifadhi kipindi cha sasa.
+5091	Ungependa kuhifadhi mradi wa sasa kabla ya kubadilisha PDF? Kubadilisha bila kuhifadhi huacha rasimu zote za kitabu, lakini huweka upya urekebishaji na uthibitisho wa PDF kwa skani mpya.
+5092	Gawa kitabu katika kurasa zake zilizochapwa kwa alama zake za kurasa; kitabu kisicho na alama hubaki laha moja
+5093	Onyesha rula ya hiari
+5094	 · ukunjaji/ulinganishaji haupatikani
+5095	Safu za vyanzo zimesawazishwa
+5096	 · kikomo ni maeneo {0}
+5097	Ukunjaji wa chanzo umesasishwa · maandishi ya kitabu na historia ya rasimu hazijabadilika{0}
+5098	{0} · {1} · Chanzo {2}:{3}
+5099	\nMaeneo ya kukunja na jozi za tagi/mabano zinazoorodheshwa hazizidi {0}.
+5100	 · kikomo cha maeneo ya kukunja/kuangazia kimefikiwa

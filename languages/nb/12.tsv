@@ -226,7 +226,7 @@
 3526	{0}: «{1}»
 3527	ikke plassert i teksten
 3528	plassen i teksten er tapt
-3529	Importert fra {0}: lagt til: {1}, allerede hentet: {2}, stemmer med eksisterende steder: {3}, i konflikt med dem: {4}, ikke plassert: {5}.
+3529	Importert fra {0} – lagt til: {1}, allerede hentet: {2}, stemmer med eksisterende steder: {3}, i konflikt med dem: {4}, ikke plassert: {5}.
 3530	Etiketter i dette systemet kan ikke skilles fra vanlige tall i skanningen; legg dem til på de skannede sidene.
 3531	Skanningen har ikke noe tekstlag å lese markører fra; legg til etiketter på de skannede sidene.
 3532	{0} er verifisert mot skanningen.
@@ -288,13 +288,13 @@
 3588	{0} ({1})
 3589	samme etikett
 3590	bekreftet samsvar: {0}
-3591	ikke oppgitt grunnlag
+3591	grunnlag ikke oppgitt
 3592	(omfatter mer eller mindre enn den sammenlignede stedsangivelsen)
 3593	ved «{0}» i {1}
 3594	på de skannede sidene {0}–{1}
 3595	på skannet side {0}
 3596	nøyaktig {0}
 3597	i konflikt med den sammenlignede stedsangivelsen, funnet {0}
-3598	flertydig: steder: {0}, ingen valgt
+3598	flertydig (steder: {0}), ingen valgt
 3599	ufullstendig: en av områdets grenser er ikke plassert
 3600	kjent, men ikke plassert i denne kilden

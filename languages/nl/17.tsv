@@ -116,7 +116,7 @@
 4916	Selecteer eerst tekst om op te maken.
 4917	De selectie splitst een Unicode-teken.
 4918	De bronselectie is verouderd.
-4919	Deze bron declareert een basis-URI. Gebruik Boek om naar de boekbestanden ervan te gaan; relatieve verwijzingen worden niet op de gok herleid.
+4919	Deze bron declareert een basis-URI. Gebruik Boek om naar de boekbestanden ervan te gaan; relatieve verwijzingen worden niet zonder meer herleid.
 4920	Het StarDict-bestand {0} ontbreekt.
 4921	Het StarDict-bestand {0} is groter dan de ondersteunde {1} MB.
 4922	Het StarDict-bestand {0} is beschadigd.
@@ -232,7 +232,7 @@
 5032	Navigatie naar wijziging mislukt: {0}
 5033	 · gecontroleerde bron geselecteerd
 5034	Weergave van de onbewerkte bron. Semantische wijzigingen worden genoemd in Wijzigingen; gebruik Ontwerp of Gesplitst voor visuele markering van verschillen.
-5035	Doorlopende editortekst heeft geen paginanummer.
+5035	De doorlopende editorweergave heeft geen velnummer.
 5036	Kan boekbestand niet openen: {0}
 5037	Demo
 5038	Demo kon niet worden geladen: {0}
@@ -293,7 +293,7 @@
 5093	Optionele liniaal weergeven
 5094	 · samenvouwen/paren zoeken niet beschikbaar
 5095	Bronkolommen gelijk verdeeld
-5096	 · beperkt tot gebieden: {0}
+5096	 · limiet voor gebieden: {0}
 5097	Samenvouwen van bron bijgewerkt · boektekst en conceptgeschiedenis ongewijzigd{0}
 5098	{0} · {1} · Bron {2}:{3}
 5099	\nEr worden maximaal {0} vouwgebieden en paren van tags/haakjes geïndexeerd.

@@ -152,10 +152,10 @@
 2552	De printermarges laten geen afdrukbaar gebied op het vel over.
 2553	De printermarges, de printerverschuiving en de snijtekens laten op dit vel geen ruimte voor de pagina’s over. Kies een groter vel of kleinere marges.
 2554	De marges laten geen gebied voor de tekst over.
-2555	De printerverschuiving verplaatst de pagina’s en hun afloop tot in de printermarge van het vel: met de verschuiving hebben de pagina’s {0} × {1} mm nodig, maar het afdrukbare gebied is {2} × {3} mm. Verklein de verschuiving of de printermarges, of stel de pagina’s passend op het vel in; bij ware grootte wordt niets geschaald.
+2555	De printerverschuiving verplaatst de pagina’s en hun afloop tot in de printermarge van het vel: met de verschuiving hebben de pagina’s {0} × {1} mm nodig, maar het afdrukbare gebied is {2} × {3} mm. Verklein de verschuiving of de printermarges, of laat de pagina’s aan het vel aanpassen; bij ware grootte wordt niets geschaald.
 2556	Pagina {0} van {1}
 2557	Een pagina met haar afloop komt buiten het afdrukbare gebied van het vel.
-2558	Deze pagina’s passen niet op hun eigen formaat op het vel: de pagina’s van één zijde hebben met hun afloop {0} × {1} mm nodig, maar het afdrukbare gebied van het vel is {2} × {3} mm. Kies een groter vel, minder pagina’s per zijde, kleinere printermarges of minder afloop, of stel de pagina’s passend op het vel in; bij ware grootte wordt niets geschaald.
+2558	Deze pagina’s passen niet op hun eigen formaat op het vel: de pagina’s van één zijde hebben met hun afloop {0} × {1} mm nodig, maar het afdrukbare gebied van het vel is {2} × {3} mm. Kies een groter vel, minder pagina’s per zijde, kleinere printermarges of minder afloop, of laat de pagina’s aan het vel aanpassen; bij ware grootte wordt niets geschaald.
 2559	Afdrukvoorbeeld voorbereiden…
 2560	{0} %
 2561	De velzijden kunnen niet worden weergegeven: de pagina’s van één zijde hebben met hun afloop {0} × {1} mm nodig, maar het vel drukt {2} × {3} mm af.
@@ -281,7 +281,7 @@
 2681	Gegevenstabellen worden nooit zonder uitdrukkelijke keuze afgevlakt.
 2682	Lange woorden afbreken
 2683	Voorinstelling marges
-2684	Voorinstellingen zijn conventies, geen papiernormen. Als u een zijde bewerkt, worden de marges aangepast. De rugmarge wordt toegevoegd aan de binnenzijde, of aan de bovenzijde als de plaats ervan dat aangeeft.
+2684	Voorinstellingen zijn conventies, geen papiernormen. Als u een zijde bewerkt, krijgen de marges de instelling Aangepast. De rugmarge wordt toegevoegd aan de binnenzijde, of aan de bovenzijde als de plaats ervan dat aangeeft.
 2685	Afwijkende auteur
 2686	Leeg: overgenomen uit de metadata van het boek.
 2687	Afwijkende auteurssortering

@@ -55,7 +55,7 @@
 655	Delt oppsett · aktiv bokkilde
 656	Toppmarg
 657	Største tekstbredde (px)
-658	Bruk samme skrift, zoom og kolonnebredde i begge utformingsrutene. Prikkede marger markerer innhold uten motstykke. Mellomrom stiller neste sikre treff på linje. Bokens stiler og PDF-en beholder sine egne innstillinger.
+658	Bruk samme skrift, zoom og kolonnebredde i begge utformingsrutene. Prikkede marger markerer innhold uten motstykke. Tomrom stiller neste sikre treff på linje. Bokens stiler og PDF-en beholder sine egne innstillinger.
 659	Skriftstørrelse (pt)
 660	Innstillinger for ensartet typografi
 661	Enheter
@@ -283,7 +283,7 @@
 883	{1} har ikke noe element med ID-en {0}.
 884	{0}: «{1}» har ingen ID å lenke til
 885	{0} er ikke et innholdsdokument.
-886	{0} er ikke med i leserekkefølgen (spine), så leserne når det ikke når de leser fortløpende.
+886	{0} er ikke med i leserekkefølgen (spine), så leserne kommer ikke til det når de leser fortløpende.
 887	{0} kan ikke flyttes lenger i leserekkefølgen.
 888	{0} har et medieoverlegg som leser opp innholdet, så innholdet kan ikke flyttes til et dokument uten dette overlegget.
 889	{0} har ikke noe body-element som kan ta imot innhold.

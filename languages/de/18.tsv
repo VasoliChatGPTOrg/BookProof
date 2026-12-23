@@ -67,7 +67,7 @@
 5167	Literatur/Forschung
 5168	Barrierefreiheit
 5169	Automatisierung
-5170	Arbeitsbereich-Designer
+5170	Arbeitsbereichsdesigner
 5171	Arbeitsbereich „{0}“
 5172	Der Arbeitsbereich „{0}“ ist bereits geöffnet.
 5173	„Suchen“ führt die Stellen auf, an denen die Revision {0} nennt: {1}.
@@ -165,7 +165,7 @@
 5265	Fußnotentext geändert
 5266	Erzeugter CSS-Inhalt
 5267	Verborgener Inhalt
-5268	Importieren
+5268	Import
 5269	Inline-Stil
 5270	Fehlender Fußnotenrückverweis
 5271	Fehlendes Stylesheet
@@ -196,7 +196,7 @@
 5296	Für das Wort {0} gibt es widersprüchliche Ersetzungen in {1}.
 5297	Zeichnen Sie auf einem Absatz, um eine Freihandnotiz hinzuzufügen.
 5298	Geben Sie eine gültige Sprache, ein Ausgangswort und eine brauchbare Ersetzung ein.
-5299	Bindewörter dürfen nicht leer sein und keinen Leerraum enthalten.
+5299	Wörter mit geschützter Bindung dürfen nicht leer sein und keinen Leerraum enthalten.
 5300	Geben Sie einen nicht leeren Begriff ein, der Buchstaben enthält.
 5301	Die Einstellungen der Typografiekorrektur sind ungültig.
 5302	Geben Sie ein nicht leeres wörtliches Muster und eine gültige Ersetzung in der Form alt => neu ein.

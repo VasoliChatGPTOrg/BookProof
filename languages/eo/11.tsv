@@ -1,0 +1,300 @@
+3001	La projekto enhavas duoblan arkivan eron: {0}
+3002	La projekto enhavas nekanonan arkivan vojon: {0}
+3003	La projekto superas la limon de maldensigita grando.
+3004	La manifesto de la projekto enhavas duoblan kampon: {0}
+3005	La manifesto de la projekto estas nekongrua aŭ misformita ĉe {0}. La projekto estis nek malfermita nek ŝanĝita.
+3006	La paĝorilatigo de la projekto enhavas nulan kalibran ankron. La projekto estis nek malfermita nek ŝanĝita.
+3007	La stato de trarigardo de la projekto mankas aŭ estas nevalida (Options, Profile, Mapping aŭ Reviewed). La projekto estis nek malfermita nek ŝanĝita.
+3008	La profilo de validokontrolo de la projekto estas nevalida: {0} La projekto estis nek malfermita nek ŝanĝita.
+3009	La versio de la projekto mankas aŭ estas nevalida. BookProof subtenas la projektversiojn 1 kaj 2.
+3010	La projektversio {0} ne estas subtenata. Ĉi tiu BookProof subtenas la versiojn 1 kaj 2. Malfermu ĝin per kongrua versio de BookProof; la dosiero kaj la aktuala laborspaco estas senŝanĝaj.
+3011	La fonto ŝanĝiĝis post la antaŭrigardo. Malfermu novan antaŭrigardon, antaŭ ol apliki redaktojn.
+3012	La originalo estas nurlega.
+3013	La manifesto de la projekto devas esti JSON-objekto.
+3014	La revizio ŝanĝiĝis dum la apliko de malnetoj; reprovu kun la aktuala libro.
+3015	La revizio devas esti EPUB.
+3016	La seanco ŝanĝiĝis dum la restaŭro de la historio. Via aktuala laboro estas konservita.
+3017	Nesubtenataj agordoj de fiksado; la sekuraj defaŭltaj agordoj de iloj estis restaŭritaj. Konservu kongruan kopion.
+3018	Nesubtenata konservita aranĝo de laborspaco; la sekuraj defaŭltaj agordoj estis restaŭritaj por tiu aranĝo.
+3019	Nesubtenata versio de agordoj de laborspaco; la defaŭltaj vidoj estis restaŭritaj.
+3020	Ne eblis plene restaŭri la agordojn de la laborspaco. Konservu kongruan kopion kun alia dosiernomo; la originala projekto devas resti senŝanĝa.
+3021	Ŝalti aŭtomatan korekton de tajpataj vortoj
+3022	Korekti ankaŭ antaŭ tajpata interpunkcio
+3023	Enigu po unu regulon en linio, kun lingvo, fonta vorto kaj anstataŭaĵo apartigitaj per taboj.
+3024	Ĉi tiuj agordoj validas por ĉi tiu projekto kaj por ĝia eksplicita listo de anstataŭaĵoj.
+3025	Konservi usklecon ĉe kongrua vorto
+3026	Enkonstruita OCR-diagnozo
+3027	La provizanto de gramatiko ne disponeblas por {0}.
+3028	Kontrolu ĉiun sugeston en la kunteksto, antaŭ ol redakti nekonatajn nomojn aŭ terminojn.
+3029	Neniuj vortoj el miksitaj skriboj trovitaj.
+3030	Neniuj OCR-kandidatoj estis trovitaj en ĉi tiu amplekso.
+3031	Estas neniuj konservitaj aŭ provizoraj ignoroj de lingvokontrolo.
+3032	{0} · {1} · {2} · {3}
+3033	Trarigardu ĉi tiujn eblajn OCR-erarojn en ilia fonta kunteksto.
+3034	Ŝaltu la OCR-provizanton en Opcioj de lingvokontrolo por ruli OCR-kontrolojn.
+3035	Ebla liniorompo de OCR
+3036	Eble simila signo el alia skribo
+3037	Eble duobligita teksto
+3038	Kontroloj inkluzivitaj en lingvokontrolo
+3039	Defaŭlta amplekso de kontrolo
+3040	Ĉi tiu vortaro jam enhavas tiun terminon por la elektita lingvo.
+3041	Eksportotaj eroj: {0}.
+3042	Ĉi tiu vortaro havas neniujn erojn por eksporti.
+3043	Duoblaĵoj en la dosiero: {0}. Ekzistantaj eroj: {1}. Novaj eroj: {2}.
+3044	Lingvo {0} · {1} · eroj: {2}
+3045	Nova ero
+3046	Forigi eron
+3047	Amplekso de vortaro
+3048	Termino
+3049	Konservi eron
+3050	Elektu ignoron por trovi ĝian fonton aŭ forigi ĝin.
+3051	{0} · Projektaj eroj: {1} · Personaj eroj: {2}
+3052	Elektu la lingvokodojn, kiujn la aŭtomata lingvokontrolo de ĉi tiu projekto inkluzivu.
+3053	Prezentaj ligaturoj
+3054	OCR-provizanto
+3055	Literumado kaj gramatiko estas preterlasataj, kiam iliaj provizantoj ne disponeblas.
+3056	Vortaroj de provizantoj estas nurlegaj.
+3057	Malŝaltita
+3058	{0} · {1}\n{2} → {3}
+3059	Ĉiuj lingvoj
+3060	Elektu, kiuj diagnozaj reguloj ruliĝas en ĉi tiu projekto por ĉiuj lingvoj aŭ por certa lingvo.
+3061	Diagnozaj kandidatoj: {0}.
+3062	Kontrolado de la elektita amplekso
+3063	Ĉi tiuj preferoj estas konservataj kun la projekto.
+3064	Forigi ĉiujn ignorojn
+3065	Forigi elektitan ignoron
+3066	Eble ripetitaj tekstolokoj ({0})
+3067	Forĵeti trovaĵon
+3068	{0} · Unua pozicio {1} · Ripeta pozicio {2}
+3069	Iri al unua apero
+3070	Iri al ripetita tekstoloko
+3071	Neniuj restantaj trovaĵoj pri duobligo
+3072	Opcioj de aŭtomata korekto
+3073	Listoj de aŭtomata korekto
+3074	Kontroli
+3075	Purigi ligaturojn en amplekso
+3076	Gramatiko
+3077	Administri vortarojn
+3078	Administri liston de ignoroj
+3079	Administri lingvojn
+3080	Miksitaj alfabetoj
+3081	OCR-kontroloj
+3082	OCR-eraroj
+3083	Persona vortaro
+3084	Projekta vortaro
+3085	Opcioj de lingvokontrolo
+3086	Reguloj de lingvokontrolo
+3087	Ripetita teksto
+3088	Anstataŭigi ĉiujn kongruajn trovaĵojn
+3089	Literumado
+3090	{0} · Skriboj {1} · Sugesto {2} · Fonta pozicio {3}
+3091	Neniu certa anstataŭaĵo
+3092	Neniu literuma vortaro por {0}. Metu dosieron .bookproofdict por tiu lingvo en {1}.
+3093	Vortaroj
+3094	Tipografio
+3095	Filtri trovaĵojn
+3096	Montras nur la trovaĵojn, kies teksto, indico, dosiero aŭ sugesto enhavas ĉi tiun tekston; antaŭa kaj sekva iras laŭ la filtrita listo.
+3097	Ĉi tiu trovaĵo havas neniun aŭtomatan anstataŭaĵon.
+3098	{0} ({1})
+3099	{0} · signo {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lingvo {2}\n{3}\nSugesto: {4}
+3103	linio {0}, kolumno {1}
+3104	{0} · unulibra lingvokontrolo laŭ vortaroj kaj reguloj; neniu referenca libro necesas.
+3105	Rulu Kontroli por plenigi la liston de lingvaj problemoj de la aktuala revizio.
+3106	Akceptita
+3107	Ignorata
+3108	Sugestoj
+3109	Elektu la anstataŭaĵon, kiu estu aplikita al la elektita trovaĵo kaj al la trovaĵoj kongruaj kun ĝi.
+3110	Neniu lingva sugesto elektita
+3111	Panelo de lingvaj problemoj
+3112	Nesolvitaj
+3113	La persona vortaro ŝanĝiĝis. Remalfermu ĝin, antaŭ ol konservi redaktojn.
+3114	Problemoj
+3115	Aplikitaj lingvaj anstataŭigoj: {0}.
+3116	Akcepti ĉiujn listigitajn sugestojn
+3117	Anstataŭigi laŭ lingva sugesto
+3118	Fonta kunteksto
+3119	Elektita teksto
+3120	La importita listo de anstataŭaĵoj devas esti en UTF-8.
+3121	Ĉu forigi ĉiujn listigitajn ignorojn de lingvokontrolo?
+3122	Ĉu forigi ĉi tiun ignoron de lingvokontrolo? {0}
+3123	Ne eblis trovi aktualan fontolokon por ĉi tiu ignoro.
+3124	Vortaro eksportita al {0}.
+3125	Importitaj vortaraj eroj: {0}.
+3126	Termino aldonita al la vortaro.
+3127	La forigitaj trovaĵoj povas reaperi ĉe la sekva kontrolo.
+3128	{0} · {1} · {2} · {3}
+3129	Seanco · {0} · {1} ĉe {2}
+3130	Korekti tajpitan vorton
+3131	Elektu celon, kies nomo finiĝas per .bookproofdict.
+3132	Akordo de subjekto kaj verbo en “{0}”. Sugestata verbo: “{1}”.
+3133	Elektu subtenatan vortardosieron de BookProof.
+3134	Elektu por la vortaro celon malsaman ol la projekto kaj ĝiaj enigaj dosieroj.
+3135	La vortardosiero estas malplena aŭ superas la grandolimon.
+3136	{0} → {1}
+3137	Elektu unu terminon en unu sola lingvo.
+3138	“{0}” mankas en la instalita literuma vortaro.
+3139	Duobla spaceto
+3140	{0}: “{1}” → “{2}”
+3141	Mankanta nerompebla spaco antaŭ interpunkcio
+3142	Spaceto antaŭ interpunkcio
+3143	Neniuj lingvaj trovaĵoj kongruas kun ĉi tiu filtrilo.
+3144	Ĉi tiu apero estas ignorata dum ĉi tiu seanco.
+3145	Ĉu ignori kongruajn trovaĵojn por “{0}” en {1} ene de {2}?
+3146	La regulo de ignoro estis konservita en ĉi tiu projekto.
+3147	Daŭra kontrolo de la ŝanĝita fonto
+3148	Ekskludi ĉi tiun intervalon el kontroloj
+3149	Ĉi tiu intervalo estas ekskludita el la lingvokontrolo en ĉi tiu projekto.
+3150	Ĉi tiu intervalo denove sekvas la hereditan lingvokontrolon.
+3151	Restaŭri hereditan lingvokontrolon
+3152	Ekskludi elektaĵon el lingvokontrolo
+3153	La daŭra kontrolo estas paŭzigita, ĉar la malneto estas nevalida.
+3154	Atendado de valida teksto de la revizio por kontroli.
+3155	Ĉi tiu trovaĵo jam estas akceptita aŭ ignorata.
+3156	La originalo kaj la PDF estas nurlegaj. Iru al la trovaĵo en la revizio por korekti aŭ ignori ĝin.
+3157	Ignori ĉiujn
+3158	Ignori unufoje
+3159	Unue elektu lingvan trovaĵon.
+3160	Daŭra kontrolo
+3161	Antaŭa problemo
+3162	Sekva problemo
+3163	Tipografiaj kontroloj
+3164	Navigi tra lingvaj problemoj
+3165	Enhavtabelo
+3166	Kovrilo
+3167	Aŭtoro
+3168	Malnetoj
+3169	Identigilo
+3170	Revizio
+3171	Titolo
+3172	nevalidaj malnetoj: {0}; korektu aŭ forĵetu ilin
+3173	listigita en la naviga dokumento
+3174	mankas
+3175	ĉiu ŝanĝo estas aplikita
+3176	modifitaj malnetoj: {0}; la eksporto aplikas ilin
+3177	la rezultoj priskribas la aplikitan revizion, ne la modifitajn malnetojn: {0}
+3178	eraroj, kiuj blokas la eksporton: {0}
+3179	aktuala, sen eraroj aŭ avertoj
+3180	eraroj: {0}; la profilo permesas la eksporton
+3181	malsukcesis: {0}
+3182	ankoraŭ ne rulita
+3183	malaktuala; rulu ĝin denove
+3184	aktuala, avertoj: {0}
+3185	Atentu
+3186	Blokas eksporton
+3187	Preta
+3188	La eksporto eblas. Eroj, kiuj postulas atenton: {0}.
+3189	La eksporto estas blokita. Blokantaj eroj: {0}.
+3190	Kontroloj de publikaĵo
+3191	Preteco de publikaĵo
+3192	Kion la revizio havas kaj kion ĝia eksporto ankoraŭ bezonas. Blokantaj eroj haltigas la EPUB-eksporton; la aliaj meritas rigardon antaŭ la publikigo. Nenio estas ŝanĝata ĉi tie.
+3193	La publikaĵo estas preta por eksporto.
+3194	{0} · {1}: {2}
+3195	Solvi elektitan
+3196	Panelo de publikaĵo
+3197	{0} · {1} · ĉapitroj: {2}. Montrata laŭ la aplikita revizio; atendantaj malnetoj: {3}. {4}
+3198	Preteco de publikaĵo: {0}
+3199	Publikaĵo
+3200	Publikigado
+3201	Antaŭpresa kontrolo
+3202	EPUBCheck
+3203	Presi / PDF
+3204	Eksporti
+3205	Koloro
+3206	Blua
+3207	Verda
+3208	Rozkolora
+3209	Flava
+3210	Prinotita teksto: “{0}”
+3211	Noto
+3212	Nomo de legosigno
+3213	Forlasi puran ekranon
+3214	Legiloj
+3215	Iri al fonta paĝo
+3216	Enigu koloron kiel #RRGGBB kaj larĝon de {0} ĝis {1}.
+3217	Ne eblis konservi la koloron kaj la larĝon.
+3218	Sukcena inko
+3219	Blua inko
+3220	Koloro kiel #RRGGBB
+3221	Verda inko
+3222	Ruĝa inko
+3223	Ilo
+3224	Inko ({0})
+3225	Markoplumo
+3226	bildo
+3227	Malfermita la inko ĉe “{0}”.
+3228	Plumo
+3229	Krajono
+3230	Forigita la inko ĉe “{0}”; Malfari restaŭras ĝin.
+3231	Teksto sub la inko
+3232	Agordoj de plumo kaj markoplumo
+3233	Liniolarĝo
+3234	Renomi legosignon
+3235	La legosigno konservas sian lokon en {0}. Malplena nomo revenigas la legosignitan tekston.
+3236	Aldoni noton
+3237	Inko
+3238	Paĝetikedo
+3239	Fontaj paĝoj
+3240	La libro havas neniun paĝoliston; la paĝoj venas el ĝiaj paĝomarkiloj.
+3241	La paĝoj venas el la paĝolisto de la libro.
+3242	Eroj de la paĝolisto, kiuj kondukas nenien kaj ne estas listigitaj: {0}.
+3243	Filtri legosignojn
+3244	Legosignoj
+3245	Prinoto aldonita al “{0}”; la libro ne ŝanĝiĝis.
+3246	La prinotita teksto aperas plurfoje; la plej proksima apero estas elektita.
+3247	Ĝisdatigita la prinoto ĉe “{0}”.
+3248	Serĉi prinotojn
+3249	Malfermita la prinoto ĉe “{0}”.
+3250	Forigita la prinoto ĉe “{0}”.
+3251	La prinotita teksto “{0}” ne plu estas en {1}.
+3252	Legosigno aldonita: {0}
+3253	pluraj kongruoj
+3254	Pluraj lokoj en {1} kongruas kun “{0}”; la plej proksima estas elektita, kaj la legosigno ne ŝanĝiĝis.
+3255	{0}, el {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	teksto mankas
+3259	movita
+3260	Legosigno forigita: {0}
+3261	Legosigno renomita: {0}
+3262	La legosignita teksto de “{0}” ne plu estas en {1}.
+3263	{0}%
+3264	Progreso de legado: {0}% de la libro · {1}
+3265	Progreso de legado: malfermu dokumenton de la legordo
+3266	Aldoni legosignon
+3267	Prinotoj
+3268	Redakti prinoton
+3269	Iri al prinoto
+3270	Iri al legosigno
+3271	Forigi prinoton
+3272	Forigi legosignon
+3273	Montri prinotojn
+3274	La laborspaco denove estas montrata.
+3275	Pura ekrano: movu la montrilon al la supra rando por vidi la rubandon; Escape restaŭras la laborspacon.
+3276	Notoj en ambaŭ marĝenoj
+3277	Notoj en la maldekstra marĝeno
+3278	Neniu marĝeno por notoj
+3279	Notoj en la dekstra marĝeno
+3280	Marĝenoj por notoj
+3281	Larĝo de notmarĝeno
+3282	Kolumnoj
+3283	Aŭtomataj kolumnoj
+3284	Kolumnoj: {0}
+3285	Unu kolumno
+3286	Rompi kolumnojn ĉe fontaj paĝoj
+3287	Unue elektu plurajn aŭ aŭtomatajn kolumnojn.
+3288	Reen en enhavo
+3289	Antaŭen en enhavo
+3290	Forviŝi inkajn strekojn
+3291	Desegni per markoplumo
+3292	Desegni per plumo
+3293	Desegni per krajono
+3294	Sekva fonta paĝo
+3295	Antaŭa fonta paĝo
+3296	Komenco de libro
+3297	Fino de libro
+3298	Sekva ĉapitro
+3299	Sekva intertitolo
+3300	Sekva ekrano

@@ -65,8 +65,8 @@
 4565	Warten Sie, bis die Dokumentänderung abgeschlossen ist.
 4566	Gliederung aktualisieren
 4567	Aus dem Projekt entfernt: {0}. Speichern Sie, um die Änderung zu behalten.
-4568	Das Original verlässt das Projekt samt seiner Seitenkalibrierung, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Die Revision und die Originaldatei auf dem Datenträger bleiben unverändert.
-4569	Die Revision verlässt das Projekt samt ihrem Bearbeitungsverlauf, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Das Original und die EPUB-Datei auf dem Datenträger bleiben unverändert; exportieren oder speichern Sie zuerst, um Bearbeitungen zu behalten.
+4568	Das Original wird samt seiner Seitenkalibrierung aus dem Projekt entfernt, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Die Revision und die Originaldatei auf dem Datenträger bleiben unverändert.
+4569	Die Revision wird samt ihrem Bearbeitungsverlauf aus dem Projekt entfernt, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Das Original und die EPUB-Datei auf dem Datenträger bleiben unverändert; exportieren oder speichern Sie zuerst, um Bearbeitungen zu behalten.
 4570	Verworfene nicht angewendete Entwürfe der Revision: {0}.
 4571	Warten Sie, bis die Datei fertig geschrieben ist, bevor Sie ein Buch ersetzen.
 4572	EPUB wird bearbeitet · lokale Verarbeitung
@@ -128,7 +128,7 @@
 4628	Defekter Link
 4629	Das genaue Quelltext-Tag ist nicht zu finden; die Bereinigung wurde abgebrochen.
 4630	Wählen Sie ein XHTML-Element oder das aktuelle XHTML-Dokument.
-4631	Wählen Sie „Tag“, „Erben“ oder „Unbekannt“ als Sprache.
+4631	Wählen Sie „Sprachtag“, „Erben“ oder „Unbekannte Sprache“.
 4632	Die Bereinigung würde Textinhalt ändern; der Quelltext bleibt erhalten.
 4633	CSS-Lint
 4634	Die ID „{0}“ wird in diesem Dokument bereits verwendet.

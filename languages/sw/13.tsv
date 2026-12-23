@@ -1,0 +1,300 @@
+3601	hakuna ulinganifu katika chanzo hiki
+3602	{0} · {1} · {2}: {3}
+3603	Ulandanifu
+3604	Thibitisha kwamba kionyesha mahali kilicholinganishwa cha safu mlalo iliyochaguliwa kinataja kifungu kilekile na kionyesha mahali cha skimu nyingine ya kazi hiyo, pamoja na msingi uliouangalia. Kionyesha mahali cha skimu ya kazi nyingine hurekodiwa kama kifungu sambamba na kuorodheshwa kando.
+3605	Skimu inayolandana
+3606	Kionyesha mahali kinacholandana
+3607	Msingi (itifaki ya maneno, chapa, ukurasa)
+3608	Thibitisha ulandanifu
+3609	Ondoa ulandanifu
+3610	Onyesha katika paneli yake
+3611	Onyesha katika kila chanzo
+3612	Chagua kwanza safu mlalo ya ulinganisho.
+3613	Mradi umebadilika wakati ulinganisho wa chapa ulikuwa wazi. Ufungue tena.
+3614	{0}: maandishi yamebadilika tangu ulinganisho na yameachwa yalivyo.
+3615	{0}: paneli haionyeshwi; ionyeshe ili uone ulinganifu.
+3616	{0}: kuna rasimu inayosubiri hapo; itekeleze au uitupe kwanza.
+3617	Inaonyesha {0} katika {1}.
+3618	Wasifu wa uthibitishaji unaotumika hauruhusu kipengele span na atributi ya ID ambavyo nukuu inahitaji.
+3619	Wasifu wa uthibitishaji unaotumika hauruhusu msimbo wa tagi wa madokezo ambao nukuu katika mtindo wa madokezo inahitaji: vipengele a, aside, p na span pamoja na atributi id, href, epub:type, role na xmlns:epub.
+3620	Kitabu tayari kina bibliografia iliyozalishwa katika {0}, na kitabu huwa na moja tu. Ihariri au uiondoe kabla ya kuzalisha nyingine.
+3621	Hati hii tayari ina bibliografia iliyozalishwa, na kitabu huwa na moja tu. Ihariri au uiondoe kabla ya kuzalisha nyingine.
+3622	Bibliografia huwekwa kati ya bloku au kwenye mpaka wa aya, si ndani ya kichwa, orodha, jedwali au kipengele cha ndani ya mstari.
+3623	Kitabu hakina manukuu yaliyotambuliwa wala rekodi zilizojumuishwa waziwazi. Unganisha nukuu au uchague rekodi katika mipangilio ya bibliografia.
+3624	Mtindo huu huonyesha kila rekodi iliyonukuliwa kama kiingizo tupu, kwa hiyo hakuna bibliografia iliyoingizwa. Kamilisha metadata ya rekodi au uchague mtindo mwingine.
+3625	Weka kiteuzi mahali pa bibliografia badala ya kuchagua maandishi.
+3626	Hati hii huandika XHTML kwa kiambishi cha nafasi ya majina; bibliografia inaweza kuingizwa tu katika hati inayotumia nafasi ya majina chaguomsingi ya XHTML.
+3627	Kitabu hakina hati inayoweza kuhaririwa katika mfuatano wa usomaji ambayo ingeweza kuwa na bibliografia.
+3628	Mtindo wa manukuu “{0}” haufafanui bibliografia. Chagua mtindo wenye bibliografia.
+3629	Ili kuongeza nukuu, weka kiteuzi katika maandishi ya aya au bloku nyingine ya maandishi, nje ya tagi au kiungo.
+3630	Kiteuzi kiko ndani ya maandishi ya nukuu nyingine. Kiweke kabla au baada ya nukuu hiyo.
+3631	Hati hii haimo katika mfuatano wa usomaji wa kitabu, kwa hiyo nukuu ndani yake haingepewa namba wala kuorodheshwa katika bibliografia. Ongeza nukuu katika hati iliyomo katika mfuatano wa usomaji.
+3632	Tekeleza au utupe rasimu ya {0} kabla ya kuonyesha upya manukuu; kufanya hivyo huandika upya hati hiyo.
+3633	Kitabu hakina manukuu katika mfuatano wake wa usomaji wala bibliografia iliyozalishwa, kwa hiyo hakuna cha kuonyesha upya. Ongeza au uunganishe manukuu kwanza.
+3634	Kitabu au manukuu yake yamebadilika baada ya hakikisho. Onyesha upya tena ili ukague mabadiliko ya sasa.
+3635	Mtindo wa manukuu hautoi maandishi yoyote kwa rekodi hizi. Chagua rekodi nyingine au uongeze metadata yake.
+3636	Uteuzi unaoweza kubadilishwa ni ule tu ulio ndani ya aya moja, wenye vipengele kamili vya ndani ya mstari visivyo na ID na usio na maandishi ya nukuu. Badala yake, ongeza nukuu kwenye kiteuzi.
+3637	Mtindo wa manukuu wa mradi, “{0}”, haupatikani katika BookProof hii. Chagua mtindo mwingine; maandishi ya manukuu katika kitabu hayajabadilika.
+3638	Mtindo wa manukuu ulioletwa wa mradi, “{0}”, hauwezi kusomwa: {1} Chagua mtindo mwingine; maandishi ya manukuu katika kitabu hayajabadilika.
+3639	Kutofautisha manukuu kunahitaji uonyeshaji wa manukuu zaidi ya mara {0}.
+3640	Mtindo wa manukuu au faili ya lugha ya manukuu ina vipengele zaidi ya {0} au imevipachika kwa kina cha zaidi ya viwango {1}.
+3641	Data ya bibliografia ina ID ya kipengee “{0}” zaidi ya mara moja.
+3642	“{0}” haionyeshi chochote kwa mtindo huu, kwa sababu metadata yake haipo.
+3643	Hakuna faili ya lugha ya manukuu inayolingana na lugha: {0}.
+3644	Hakuna faili ya lugha ya manukuu inayofafanua istilahi “{0}”; haionyeshi chochote.
+3645	Nukuu inataja “{0}”, ambayo haimo katika data ya bibliografia; imeachwa.
+3646	Mstari {1}: atributi ya mtindo “{0}” haitumiki hapa na haina athari.
+3647	Mstari {1}: kipengele cha mtindo “{0}” hakitumiki hapa na hakionyeshi chochote.
+3648	Mstari {1}: mpangilio wa mtindo “{0}” hautumiki hapa; chaguomsingi inatumika.
+3649	Yaliyobainika mengine kuhusu manukuu ambayo hayajaorodheshwa: {0}.
+3650	Data ya bibliografia si CSL JSON halali, au kipengee hakina ID.
+3651	Data ya bibliografia ni kubwa kuliko baiti {0}.
+3652	Faili ya lugha ya manukuu si faili ya lugha ya CSL iliyoundwa sahihi.
+3653	Faili ya lugha ya manukuu ni kubwa kuliko herufi {0}.
+3654	Mtindo wa manukuu unahitaji hatua zaidi ya {0} za uonyeshaji kwa nukuu au kiingizo kimoja.
+3655	Huu ni mtindo tegemezi wa manukuu. Sakinisha mtindo wake mzazi ({0}) kisha uuchague.
+3656	Mtindo wa manukuu huita makro kwa kujirudia au kwa kina cha zaidi ya viwango {0}.
+3657	Mtindo wa manukuu si mtindo wa CSL 1.0 ulioundwa sahihi.
+3658	Mtindo wa manukuu ni mkubwa kuliko herufi {0}.
+3659	Mtindo wa manukuu huita makro “{0}”, ambayo haujaifafanua.
+3660	Toleo la CSL “{0}” halitumiki hapa; chagua mtindo wa CSL 1.0.
+3661	Vipengee vilivyonukuliwa zaidi ya {0} haviwezi kuonyeshwa kwa pamoja.
+3662	Vipengee vya bibliografia zaidi ya {0} haviwezi kuonyeshwa kwa pamoja.
+3663	{0} imeongezwa kwenye “{1}” katika ukurasa wa PDF {2}.
+3664	Zilizoletwa kutoka alama za kitabu: zilizoongezwa {0}, zilizonaswa tayari {1}, zinazokubaliana na mahali palipopo {2}, zinazopingana napo {3}, zisizowekwa {4}, zisizo lebo za skimu {5}.
+3665	Masafa yaliyoongezwa bila mwisho wake, ambao haukuweza kutiwa nanga: {0}.
+3666	Alama za marejeleo zinazotaja skimu nyingine: {0} ({1}).
+3667	Maandishi haya hayajapakiwa.
+3668	Weka kiteuzi katika maandishi ya hati iliyomo katika mfuatano wa usomaji, si ndani ya tagi.
+3669	Hakuna maandishi baada ya kiteuzi katika hati hii.
+3670	Maandishi yaliyo baada ya kiteuzi hayamo katika kipengele chenye ID; ipe aya ID kwanza.
+3671	ID ya kipengele kilicho kwenye kiteuzi imerudiwa, kwa hiyo mahali hapo hapawezi kutiwa nanga.
+3672	Lebo zilizo mahali pamoja
+3673	Thibitisha jozi iliyochaguliwa
+3674	Hakuna lebo nyingine mahali hapa
+3675	Thibitisha usambamba kati ya kazi
+3676	Ondoa usambamba
+3677	Imerekodiwa: {0} ni sambamba na {1} katika kazi nyingine. Tendua huiondoa.
+3678	Usambamba kati ya {0} na {1} umeondolewa. Tendua huurejesha.
+3679	{0} · kifungu sambamba na {1} katika {2}: {3}
+3680	{0} = {1} (mahali pamoja)
+3681	Lebo hizi haziko tena mahali pamoja, au ulandanifu umekwisha kurekodiwa.
+3682	Lebo zote mbili ziko mahali pamoja katika maandishi.
+3683	mstatili kwenye ukurasa wa skani umerekodiwa
+3684	Kurasa zisizo na safu ya maandishi zilizosomwa na OCR: {0}; zisizoweza kusomwa: {1}.
+3685	Tesseract OCR haijasakinishwa, kwa hiyo kurasa zisizo na safu ya maandishi haziwezi kusomwa.
+3686	Lugha za OCR kwa kurasa zisizo na safu ya maandishi (misimbo ya Tesseract, kama deu+lat)
+3687	“{0}” si orodha ya misimbo ya lugha ya Tesseract kama deu+lat; hakuna kilicholetwa.
+3688	Tesseract haina data ya mafunzo kwa lugha hizi za OCR: {0}. Sakinisha data hiyo, au ubadilishe au ufute lugha za OCR; hakuna kilicholetwa.
+3689	Hakuna lugha za OCR zilizotajwa, kwa hiyo kurasa zisizo na safu ya maandishi hazikusomwa.
+3690	Ongeza kwenye kiteuzi
+3691	Leta alama za Marekebisho
+3692	Leta alama za Asilia
+3693	Weka kiteuzi katika maandishi ya hati katika Msimbo au Usanifu, kisha ufungue tena viwianishi vya chanzo.
+3694	katika Asilia
+3695	Weka kichwa cha bibliografia chenye herufi zisizozidi {0}.
+3696	Kichwa cha bibliografia hakiwezi kuwa na herufi zilizo batili katika XHTML.
+3697	Chagua angalau rekodi moja kutoka maktaba ya bibliografia ya mradi.
+3698	Maandishi haya tayari yameunganishwa na rekodi zizo hizo.
+3699	Masafa ya nukuu yaliyochaguliwa hayalingani tena na Marekebisho. Yachague tena.
+3700	Tekeleza au utupe uhariri wa hati yenye nukuu kabla ya kubadilisha nanga yake.
+3701	Maktaba ya manukuu imebadilika. Ifungue tena kisha ujaribu tena.
+3702	Maktaba ya manukuu ina rekodi au nanga batili au zisizotumika hapa.
+3703	Mifumo ya marejeleo ina kazi, vyanzo, skimu, lebo au viwianishi batili au visivyotumika hapa.
+3704	Mifumo ya marejeleo ya mradi haijaundwa sahihi kwenye {0}.
+3705	Maandishi ya kiwianishi cha rejeleo hayalingani tena na Marekebisho. Yachague tena.
+3706	Tekeleza au utupe uhariri wa hati yenye kiwianishi cha rejeleo kabla ya kubadilisha nanga yake.
+3707	Linganisha mashahidi tofauti kuanzia mmoja hadi {0}.
+3708	Ulandanifu huu umekwisha kurekodiwa.
+3709	Ulandanifu huunganisha chapa za kazi moja. Chagua kionyesha mahali cha skimu ya kazi hiyohiyo.
+3710	Ulandanifu huunganisha vionyesha mahali vya skimu mbili tofauti. Lebo za skimu moja tayari hutaja kifungu kilekile zinapokuwa sawa.
+3711	Chagua faili ya BibTeX (.bib), RIS (.ris) au CSL JSON (.json).
+3712	Bibliografia ina data isiyoundwa sahihi au haijasimbwa kwa UTF-8.
+3713	Lebo haiwezi kuandikwa katika skimu hii ya marejeleo.
+3714	Hati iliyochaguliwa ina rasimu inayosubiri. Itekeleze au uitupe kabla ya kunukuu, ili kionyesha mahali kieleze maandishi yanayonukuliwa.
+3715	Skimu haiwezi kufafanuliwa: jina lake lazima liwe maandishi ya kawaida na kiambishi chake lazima kiache lebo zake zisomeke.
+3716	Skimu ya marejeleo haijafafanuliwa tena. Fungua tena viwianishi vya chanzo kisha ujaribu tena.
+3717	Skimu ya marejeleo haijafafanuliwa tena katika mradi huu.
+3718	Mifumo ya marejeleo imebadilika. Ifungue tena kisha ujaribu tena.
+3719	Chagua maandishi ya nukuu ndani ya aya moja, bila kugawa tagi.
+3720	Chagua maandishi ya kunukuu katika hati ya Marekebisho iliyomo katika mfuatano wa usomaji, bila kugawa tagi.
+3721	Mifumo ya marejeleo ya mradi inatumia toleo la umbizo {0}; BookProof hii husoma toleo {1}. Fungua mradi katika BookProof mpya zaidi.
+3722	Usambamba huunganisha vifungu vya kazi mbili tofauti. Kwa skimu mbili za kazi moja, thibitisha ulandanifu badala yake.
+3723	Kundi la ukaguzi lililoidhinishwa limebadilika. Hakiki tena mawanda yake ya sasa.
+3724	Chagua faili ya chanzo kwa kundi hili la ukaguzi.
+3725	Fungua Asilia na Marekebisho kabla ya kukagua badiliko.
+3726	Kipindi kimebadilika wakati wa kusahihisha tofauti. Kazi yako ya sasa imehifadhiwa; linganisha tena.
+3727	Badiliko hili linavuka mipaka ya hati za XHTML. Hariri hati zinazohusika moja moja.
+3728	Badiliko hili limepitwa na wakati; linganisha tena.
+3729	Badiliko hili linagusa tu vitenganishi vya bloku vilivyozalishwa. Badala yake, hariri maandishi yaliyo karibu.
+3730	Kubali maamuzi haya ya Marekebisho
+3731	+
+3732	Aina zote
+3733	Yote
+3734	Limeongezwa
+3735	Tanbihi
+3736	Huenda maneno hayapo
+3737	Vigawa kurasa vya chapa
+3738	Muundo wa aya
+3739	Uakifishaji
+3740	Muundo wa kisemantiki
+3741	Mtindo
+3742	Maandishi
+3743	Limebadilishwa
+3744	Maandishi yanayolingana yana tagi tofauti za bloku. Jukumu la kisemantiki limebadilika; nia ya mwandishi bado inahitaji kukaguliwa.
+3745	Chanzo cha CSS kilichopachikwa kinatofautiana katika rasilimali ileile. Athari yake ya kuonekana iliyokokotolewa inaweza kuwa sawa.
+3746	Tanbihi ya Marekebisho haina jozi katika madokezo au maandishi endelevu ya Asilia. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
+3747	Tanbihi ya Asilia haina jozi katika madokezo au maandishi endelevu ya Marekebisho. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
+3748	Tanbihi imehamia mahali pengine katika faili yake au katika faili nyingine; jozi yake imepatikana kwa maandishi na rejeleo lake, na badiliko lolote la maandishi ndani yake linaonyeshwa hapa. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
+3749	Tanbihi ya Asilia iko katika maandishi endelevu ya Marekebisho. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
+3750	Maandishi endelevu ya Asilia ni tanbihi katika Marekebisho. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
+3751	Rejeleo la tanbihi yenye jozi liko katika maandishi tofauti.
+3752	Rejeleo la tanbihi yenye jozi lina namba au lebo tofauti.
+3753	Maandishi ya tanbihi yenye jozi yanatofautiana.
+3754	Tagi za kisemantiki, lugha, majukumu au malengwa ya viungo yanatofautiana katika maandishi yanayolingana. Ulandanifu na umuhimu wake unahitaji kukaguliwa.
+3755	Eneo la herufi nzito, italiki, maandishi ya juu au ya chini linatofautiana katika maandishi yaliyo sawa kabisa.
+3756	Marekebisho yana kigawa ukurasa cha chapa kisicho na ulinganifu katika Asilia. Ulinganishaji wa kiotomatiki unahitaji kukaguliwa.
+3757	Kigawa ukurasa cha chapa cha Asilia hakina ulinganifu katika Marekebisho. Ulinganishaji wa kiotomatiki unahitaji kukaguliwa.
+3758	Kigawa ukurasa cha chapa chenye ulinganifu kiko katika maandishi tofauti: kigawa kimehama.
+3759	Kigawa ukurasa cha chapa chenye ulinganifu kina lebo tofauti ya ukurasa.
+3760	Aya zimeunganishwa: maandishi yanayolingana yanavuka kigawa aya cha Asilia ndani ya aya moja ya Marekebisho. Mpaka wa rasilimali peke yake hauhesabiwi.
+3761	Aya imegawanywa: maandishi yanayolingana yanavuka kigawa aya cha Marekebisho ndani ya aya moja ya Asilia. Mpaka wa rasilimali peke yake hauhesabiwi.
+3762	Ni uakifishaji tu unaotofautiana katika kipande hiki cha maandishi. Hili halithibitishi toleo lipi ni sahihi.
+3763	Ukaguzi wa madokezo au metadata umepata tofauti. Ulinganishaji wa kiotomatiki na umuhimu wake unahitaji kukaguliwa.
+3764	Klasi au matamko ya mtindo wa ndani ya mstari katika chanzo yanatofautiana katika maandishi yanayolingana. Athari yake ya kuonekana iliyokokotolewa inaweza kuwa sawa.
+3765	Maandishi ya chanzo cha CSS yanatofautiana. Athari yake ya kuonekana iliyokokotolewa inaweza kuwa sawa.
+3766	Maandishi yanatofautiana. Sababu na usahihi wake unahitaji kukaguliwa.
+3767	Maneno yako upande mmoja tu. Uwezekano wa kuachwa kwa maneno ni pendekezo la kiotomatiki; huenda pia yaliongezwa au kufutwa kwa makusudi.
+3768	{0} · {1}
+3769	{0} · mabadiliko: {1}
+3770	{0} · badiliko: {1}
+3771	 · mstari {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Asilia: {0}\nMarekebisho: {1}
+3774	Muhtasari wa mabadiliko. {0}
+3775	Chagua alama ili kupata mahali pa badiliko.
+3776	Hakuna mabadiliko yanayoonekana katika muhtasari.
+3777	Juu: Asilia. Chini: Marekebisho. Alama zilizojazwa hufunika maandishi yaliyobadilika; alama tupu ni nanga za uingizaji au ufutaji. Mistari ya nje huunganisha badiliko lililochaguliwa. Alama za mshazari zimekaguliwa. Bofya mkondo ili uchague badiliko la karibu linaloonekana. Vitufe vya mishale hufuata mpangilio wa ulinganisho; Home/End hurukia badiliko la kwanza/la mwisho; Enter hurudi kwenye badiliko lililochaguliwa. Alama zilizosongamana zinaweza kupishana; kibodi hupitia kila badiliko linaloonekana. Rasimu zinazosubiri hazijumuishwi.
+3778	{0} / {1} · {2}
+3779	Badiliko {0} kati ya {1}: {2}; {3}.\nAsilia: {4}\nMarekebisho: {5}
+3780	 · ukurasa {0}
+3781	{0} · {1} ¶ {2}
+3782	Linasubiri ukaguzi
+3783	Limeondolewa
+3784	Limekaguliwa
+3785	Limerukwa
+3786	Aina ya badiliko
+3787	Tofauti iliyoonekana
+3788	Pendekezo — linahitaji kukaguliwa
+3789	Aina za mabadiliko na ushahidi
+3790	Muhtasari wa kusoma tu wa ushahidi uliotekelezwa. Maneno ambayo huenda hayapo yanahitaji kukaguliwa. Mabadiliko ya umbizo la ndani ya mstari na ya chanzo cha CSS hayathibitishi hitilafu ya kuonekana. Ushahidi wa aya hupuuza mipaka ya faili. Maandishi na muundo hufuata mawanda ya ulinganisho yaliyochaguliwa; yaliyobainika kuhusu kurasa, madokezo na metadata pia yanajumuishwa. Rasimu zinazosubiri hazijumuishwi.
+3791	Yaliyoonekana: {0} · mawanda ya maandishi: {1}
+3792	Rasilimali isiyojulikana
+3793	Ulinganisho unaeleza vyanzo vya sasa vilivyotekelezwa.
+3794	Ulinganisho unaeleza vyanzo vilivyotekelezwa; rasimu za Marekebisho zinasubiri na hazijalinganishwa.
+3795	 · iliyotekelezwa / rasimu zinasubiri
+3796	Chanzo kilichotekelezwa kimebadilika. Ulinganisho utasasishwa utakapoonyeshwa upya.
+3797	 · imepitwa na wakati
+3798	Ndani ya mstari
+3799	Mabadiliko 24
+3800	Yaliyokaguliwa: 8 kati ya 24
+3801	Yaliyokaguliwa: 8
+3802	Maandishi makuu
+3803	Maandishi makuu + tanbihi
+3804	Badiliko linalofuata
+3805	Faili inayofuata
+3806	Hakuna nanga ya maandishi
+3807	Hakuna kilichoonekana katika aina hii.
+3808	Fungua rejeleo la Asilia
+3809	Fungua chanzo cha Asilia
+3810	Fungua rejeleo la Marekebisho
+3811	Fungua chanzo cha Marekebisho
+3812	Yanayosubiri
+3813	Mtindo wa italiki
+3814	Neno halipo
+3815	Sahihisho la OCR
+3816	Kigawa aya
+3817	Uakifishaji
+3818	Badiliko lililotangulia
+3819	Faili iliyotangulia
+3820	−
+3821	Yaliyorejeshwa kwa maandishi ya Asilia: {0}; hayatofautiani tena
+3822	Yaliyorejeshwa
+3823	Vipande vinavyoonekana: {0}; maamuzi mapya: {1}; vilivyokwisha kukaguliwa: {2}; faili: {3}; vipande vilivyoachwa nje: {4}.
+3824	Rasimu za chanzo zinazosubiri zilizoachwa nje: {0}. Tendua hufuata sera ya pamoja ya historia ya rasimu/Marekebisho.
+3825	{0} · vipande vinavyoonekana: {1} · maamuzi mapya: {2}
+3826	Faili za kundi hili
+3827	Vinavyojumuishwa ni vipande tu vilivyo katika faili zilizoorodheshwa na vinavyolingana na vichujio vya sasa vya Mabadiliko. Mawanda haya hayategemei eneo linaloonekana la kihariri. Kubali huacha maandishi ya Marekebisho na kurekodi maamuzi bila kunakili maudhui ya chanzo. Kundi zima lina hatua moja ya Tendua iliyotekelezwa; Tendua hurejesha maamuzi ya kundi tu na huhifadhi maamuzi ya baadaye yaliyo nje ya kundi.
+3828	Mawanda: mabadiliko tu yaliyochaguliwa katika orodha ya Mabadiliko ambayo vichujio vya sasa vinaonyesha.
+3829	Mawanda: vipande vinavyoonekana vyenye nanga katika {0}. Marekebisho yanahifadhiwa.
+3830	Hakiki maamuzi ya kundi ya Marekebisho
+3831	Mawanda: foleni ya Mabadiliko inayolingana na vichujio vya sasa, katika faili zote zilizoorodheshwa.
+3832	Ukaguzi wa kitabu kizima
+3833	Kichujio cha ukaguzi
+3834	Yaliyokaguliwa
+3835	Yaliyokaguliwa: {0}
+3836	Yaliyokaguliwa: {0} kati ya {1}
+3837	Tafuta mabadiliko…
+3838	Bega kwa bega
+3839	Yaliyorukwa
+3840	Badiliko {0} kati ya {1} · faili {2} kati ya {3}
+3841	Hulinganisha vyanzo vya XHTML na CSS vilivyotekelezwa mstari kwa mstari, kando na ulinganisho wa maandishi. Faili hupangwa jozi kwa njia yake, na hati zenye majina tofauti hufuata mfuatano wa usomaji. Namba za mistari ni za kila upande.
+3842	{0} · mabadiliko: {1}
+3843	Faili iliyobadilika
+3844	Faili hii haina mistari iliyobadilika.
+3845	Ulinganisho wa vyanzo
+3846	{0} (katika Marekebisho tu)
+3847	{0} → {1}
+3848	{0} (katika Asilia tu)
+3849	Mabadiliko: {0} kati ya {1}{2}
+3850	Badiliko {0} · {1} · {2}
+3851	Sahihisho
+3852	Inachanganua aina za mabadiliko yaliyotekelezwa…
+3853	Ulinganisho umebadilika. Fungua tena aina za mabadiliko kabla ya kusogea.
+3854	Maudhui ya ulinganisho: {0} · vyanzo vilivyotekelezwa
+3855	Chaguo za ulinganisho
+3856	Maudhui ya ulinganisho: {0}. Kupuuza nafasi tupu: {1}. Kupuuza vistariungio laini: {2}. Maandishi yaliyofichwa: {3}. Vyanzo vilivyotekelezwa; rasimu zinazosubiri hazilinganishwi. HTML ya sasa / EPUB nzima hudhibiti mwonekano wa hati tu.
+3857	Chaguo za ulinganisho zimesasishwa · vyanzo vilivyotekelezwa · rasimu zimehifadhiwa
+3858	 · Maalum
+3859	Tofauti za maandishi sasa hulinganisha {0}; vyanzo vilivyotekelezwa na rasimu vimehifadhiwa.
+3860	herufi
+3861	maneno
+3862	Haijajumuishwa
+3863	Tanbihi za chini/za mwisho
+3864	Panga mabadiliko kwa faili
+3865	Puuza vistariungio laini
+3866	Puuza vistariungio vya hiari vya U+00AD unapolinganisha maandishi. Vistariungio vya kawaida bado huhesabiwa. Vistariungio laini vya chanzo huhifadhiwa.
+3867	Puuza nafasi tupu
+3868	Linganisha vipande vya maandishi ya kisemantiki bila vipande vya nafasi tupu. Mipaka ya maneno, herufi kubwa na ndogo, uakifishaji na namba bado huhesabiwa. Maandishi ya kitabu na nafasi tupu zinazosafirishwa hazibadiliki.
+3869	Jumuisha maandishi yaliyofichwa
+3870	Jumuisha maandishi yaliyofichwa na kanuni za mwonekano za CSS na HTML zinazotumika hapa. Skripti na msimbo wa mitindo hubaki nje; rasilimali kamwe haziendeshwi wala kupakuliwa.
+3871	Imejumuishwa
+3872	Chaguo · Maandishi yote
+3873	Chaguo · Madokezo
+3874	Maandishi ya kisemantiki
+3875	Tofauti za chanzo
+3876	Maudhui ya maandishi
+3877	Fungua Asilia na Marekebisho ili uchunguze aina za mabadiliko.
+3878	Sahihisho limetekelezwa katika Marekebisho.
+3879	Sahihisho linalingana na Marekebisho; kitabu hakijabadilika.
+3880	Maandishi ya kipande cha Asilia yamerejeshwa katika Marekebisho.
+3881	Inashughulikia kitendo cha ukaguzi kilichochaguliwa…
+3882	Maamuzi ya Marekebisho yaliyorekodiwa: {0}; yaliyokwisha kukaguliwa: {1}. Tendua moja hurejesha maamuzi ya kundi.
+3883	Vipande vilivyohakikiwa vimekwisha kukaguliwa. Hakuna hatua mpya ya Tendua iliyoongezwa.
+3884	Kichujio cha ukaguzi: {0}; utafutaji: {1}; mawanda ya maandishi: {2}.
+3885	hakuna
+3886	Maudhui ya ulinganisho: {0}. Mabadiliko katika foleni ya sasa: {1}. Kundi hili linajumuisha mabadiliko yaliyofichwa na vichujio vya foleni.
+3887	Marekebisho yamehifadhiwa; uamuzi wa ukaguzi umerekodiwa.
+3888	Badiliko hili la Marekebisho limekwisha kukaguliwa.
+3889	Limethibitishwa kwa mkono kwa ukurasa wa PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Uthibitisho wa awali wa PDF umepitwa na wakati kwa badiliko/muktadha huu. Thibitisha tena baada ya kuangalia skani.
+3891	{0}: {1}
+3892	Ulinganisho uliotekelezwa · rasimu za Marekebisho hazijatafutiwa mahali
+3893	Badiliko {0} · {1} · Limetekelezwa
+3894	Huacha maandishi ya Marekebisho na kutia badiliko alama kuwa limekaguliwa; hakuna kinachonakiliwa upande wowote.
+3895	Tekeleza, endelea
+3896	Huandika maandishi yaliyosahihishwa katika Marekebisho na kuchagua badiliko linalofuata (sahihisho → Marekebisho); Asilia haibadiliki kamwe.
+3897	{0} kati ya {1}
+3898	Badiliko {0} kati ya {1} · {2} · {3} · {4}
+3899	Weka kuwa linasubiri
+3900	Weka kuwa limekaguliwa

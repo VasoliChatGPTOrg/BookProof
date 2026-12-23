@@ -4,34 +4,34 @@
 2404	Margin dem
 2405	Mark PDF link dem
 2406	Your own metadata
-2407	Metadata page
+2407	Page for metadata
 2408	Next page for print
 2409	Make book text regular
 2410	How page stand
 2411	Rule dem for page break
-2412	Page numbering
+2412	How to number page
 2413	Page offset dem
 2414	Page range
 2415	Page setup wey deep
-2416	Paper size
+2416	Size of paper
 2417	Paragraph setting dem for print
-2418	PDF format
+2418	Format of PDF
 2419	PDF option dem
 2420	Check bifor print
-2421	Print page wey dey bifor
-2422	Printer calibration
+2421	Page wey dey bifor for print
+2422	Calibration for printer
 2423	Print profile
 2424	Make copy of print profile
-2425	Export print profile
-2426	New print profile
-2427	Save print profile
+2425	Export dis print profile
+2426	Start new print profile
+2427	Save dis print profile
 2428	Make punctuation regular
 2429	Set conversion option dem back
 2430	Template dem for header and footer
 2431	Break for chapter and section
 2432	How sheet stand
 2433	Sheet setting dem
-2434	Sheet size
+2434	Size of sheet
 2435	Keep source style dem
 2436	Space afta for print
 2437	Space bifor for print
@@ -53,7 +53,7 @@
 2453	di page dem wey dey show different
 2454	di page dem wey dey show na di same
 2455	{0}, e different
-2456	Embedded cover · {0}
+2456	Cover wey dey embedded · {0}
 2457	Preview of replacement cover
 2458	{0} × {1} px, {2}
 2459	Add rule
@@ -62,7 +62,7 @@
 2462	Contents list
 2463	Cover
 2464	CSS
-2465	Comot hyphen
+2465	Comot line hyphen
 2466	Chapter dem
 2467	Heading dem
 2468	Indent
@@ -105,18 +105,18 @@
 2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
 2506	Top {0}/{4} · outside {1}/{4} · bottom {2}/{4} · inside {3}/{4} of di page
 2507	Top {0:0.###} · outside {1:0.###} · bottom {2:0.###} · inside {3:0.###} {4}
-2508	Inside
+2508	For inside
 2509	Left side
 2510	{0} · {1}
 2511	{0} mm
 2512	Mirror for page wey face each oda
 2513	Mirror book
-2514	For middle size
+2514	Middle size
 2515	E narrow
 2516	Normal
 2517	Top / right or outside / bottom / left or inside. Na name wey pipo dey use, no be paper standard: di first six na di ones for Word margin gallery.
 2518	Office 2003
-2519	Outside
+2519	For outside
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} of di page
 2521	Margin preset dem
 2522	Right side
@@ -137,8 +137,8 @@
 2537	Export PDF dey write di page dem of di book.
 2538	Export PDF dey write di side dem of sheet wey don arrange.
 2539	Page dem wey we write: {0} ({1} of {2}).
-2540	Save diagnostics…
-2541	Save report…
+2540	Save di diagnostics…
+2541	Save di report…
 2542	Sheet dem wey we write: {0} ({1} of {2}).
 2543	Profile {0}: {1} page for {2} sheet ({3} side of sheet).
 2544	Check bifor print
@@ -171,8 +171,8 @@
 2571	output: sheet {0}
 2572	output: dis page
 2573	output: dis sheet
-2574	Book profile
-2575	Import metadata from OPF file…
+2574	Profile of book
+2575	Import metadata wey dey OPF file…
 2576	We don import print metadata from {0}: {1}.
 2577	Di print no fit use di value of: {0}.
 2578	Alignment
@@ -207,7 +207,7 @@
 2607	How many copy
 2608	Keep di shape of di cover
 2609	E dey fit di replacement image inside di text area and keep im shape; if e off, di image go full di area. Di book own cover page dey print as di book style am.
-2610	Replacement cover image
+2610	Image wey go replace cover
 2611	One PNG, JPEG, GIF or WebP file for dis computer, wey only di print dey use: di profile dey keep im path, and we no dey copy di image enta di project or di EPUB. Book cover for di Publishing workspace dey change di book own cover.
 2612	Cover
 2613	Page shift for each sheet
@@ -227,22 +227,22 @@
 2627	Character encoding of source
 2628	We dey use am wen you import source; we no dey decode di text of open EPUB again.
 2629	Replace entity indent wit CSS
-2630	Exact line height (0 = automatic)
+2630	Exact height of line (0 = automatic)
 2631	Open CSS shorthand for di output inside conversion
 2632	Extra CSS (only for print)
 2633	E dey work only for di print; di stylesheet dem of di book no dey change.
 2634	Comot fake margin wey dey repeat
-2635	Default generic family
+2635	Generic family wey be default
 2636	Filter color dem
 2637	Filter float dem
 2638	Filter font declaration dem
 2639	Filter margin dem
-2640	Filter padding
-2641	Font for body text
+2640	Filter padding dem
+2641	Main text font
 2642	Ligature from font shaping
-2643	Footer preset
-2644	Footer distance
-2645	Footer template
+2643	Preset for footer
+2644	Distance of footer
+2645	Template for footer
 2646	How to number footnote
 2647	Footnote dem
 2648	Heading for note dem
@@ -258,21 +258,21 @@
 2658	Wia space for binding go dey
 2659	“For top” dey add di space for binding to di top margin of evri page, for book or pad wey dem bind for im top edge.
 2660	Margin wey printer no fit print
-2661	Header preset
-2662	Header distance
-2663	Header template
+2661	Preset for header
+2662	Distance of header
+2663	Template for header
 2664	On heuristic processing
 2665	Divide word as di language want
 2666	Arrange page for sheet
 2667	First-line indent
-2668	Index heading
+2668	Heading for index
 2669	Di heading for printed index wey no get im own index section inside di book and wey stand afta di last document. Index wey dey di book own section go keep di heading of dat section. If you no set am, di heading na di word for index for di output language. If e dey empty, no heading go print.
 2670	{0} from di book CSS
-2671	default {0}
+2671	default na {0}
 2672	{0} from di output device
 2673	Profile of input device
 2674	How we go read unit for source wey depend on device.
-2675	Sabi pattern for italic
+2675	Find pattern for italic
 2676	Keep Unicode ligature dem
 2677	Keep heading wit next paragraph
 2678	Keep paragraph together
@@ -280,7 +280,7 @@
 2680	Turn layout table to plain text
 2681	We no dey ever flatten data table unless you choose am yourself.
 2682	Break long word dem
-2683	Margin preset
+2683	Preset for margin
 2684	Preset na wetin pipo dey usually use, no be paper standard. If you edit one edge, di margin go turn to your own. Space for binding dey enta di inside edge, or di top edge if im position tok so.
 2685	Your own author
 2686	If e dey empty, e go take am from di book metadata.
@@ -292,7 +292,7 @@
 2692	If e dey empty, e go take am from di book metadata.
 2693	Your own language
 2694	If e dey empty, e go take am from di book metadata. E dey tok di language of di PDF and of di title page wey we make; di text of di book dey laid out and dey divide word for im own language.
-2695	Put metadata page
+2695	Put page for metadata
 2696	Your own producer
 2697	If e dey empty, e go take am from di book metadata.
 2698	Your own publication date

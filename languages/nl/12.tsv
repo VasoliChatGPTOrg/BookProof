@@ -2,7 +2,7 @@
 3302	Vorige kop
 3303	Vorig scherm
 3304	Hoofdstukken
-3305	Leeg scherm
+3305	Rustig scherm
 3306	Tekenen
 3307	Tekstverloop
 3308	Markering
@@ -30,7 +30,7 @@
 3330	De bronpagina’s zijn gewijzigd; kies de pagina opnieuw.
 3331	Bibliografie
 3332	Kop
-3333	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in bij de cursor in {1}, als één bewerking die u ongedaan kunt maken.
+3333	Voegt bij de cursor in {1} de geciteerde en uitdrukkelijk opgenomen records in, weergegeven in {0}, als één bewerking die u ongedaan kunt maken.
 3334	Items: {0} · gekoppelde citaties: {1}
 3335	Gekoppelde citaties die zijn weggelaten omdat hun tekst niet meer in de leesvolgorde van het boek staat: {0}.
 3336	Items
@@ -38,7 +38,7 @@
 3338	Bibliografie invoegen
 3339	De bibliografie is in het concept ingevoegd. Items: {0}.
 3340	Het document of de cursor is gewijzigd terwijl het dialoogvenster voor de bibliografie was geopend; daarom is er niets ingevoegd.
-3341	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in na het laatste blok van {1}, als één wijziging die u ongedaan kunt maken.
+3341	Voegt na het laatste blok van {1} de geciteerde en uitdrukkelijk opgenomen records in, weergegeven in {0}, als één wijziging die u ongedaan kunt maken.
 3342	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in een nieuw document na {1} in, als één wijziging die u ongedaan kunt maken.
 3343	De bibliografie is in {1} ingevoegd. Items: {0}.
 3344	Kopniveau
@@ -270,7 +270,7 @@
 3570	Geen gekozen schema heeft een coördinaat die de selectie omvat; daarom is er geen vindplaats om te kopiëren.
 3571	{0} gekopieerd
 3572	Er is een EPUB-kopie met verwijzingsmarkeringen van {1} geëxporteerd. Markeringen: {0}, waarvan in de paginalijst: {2}. Het project en de revisie ervan zijn ongewijzigd.
-3573	Markeringen die al in het boek stonden, behouden zijn en niet opnieuw zijn geschreven: {0}.
+3573	Markeringen die al in het boek stonden en daarom zijn behouden en niet opnieuw zijn geschreven: {0}.
 3574	Weggelaten coördinaten zonder plaats in de tekst: {0}; herhaalde of onzekere labels zonder paginasemantiek: {1}; markeringen aan het begin van hun element: {2}.
 3575	Het boek heeft al een paginalijst of paginamarkeringen; die zijn behouden en de verwijzingen zijn alleen leesbare markeringen.
 3576	{0} is canoniek voor het werk en niet de paginering van één editie; daarom is er geen paginalijst geschreven.
@@ -295,6 +295,6 @@
 3595	op scanpagina {0}
 3596	exact {0}
 3597	in conflict met de vergeleken vindplaats, gevonden: {0}
-3598	niet eenduidig: plaatsen: {0}, geen gekozen
+3598	niet eenduidig, geen plaats gekozen (aantal plaatsen: {0})
 3599	onvolledig: een grens van het bereik is niet geplaatst
 3600	bekend, maar niet geplaatst in deze bron

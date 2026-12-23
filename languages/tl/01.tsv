@@ -39,7 +39,7 @@
 39	Sa simula ng destinasyon
 40	Sa dulo ng destinasyon
 41	Mga nakaplanong paglipat
-42	Mga element na lilipat: {0}, sa ganitong dami ng dokumento: {1}.
+42	Mga element na lilipat: {0}. Mga dokumento: {1}.
 43	higit sa isang element ang pinipili ng destinasyon
 44	nasa loob ng inililipat na element ang destinasyon
 45	wala sa dokumentong ito ang destinasyon
@@ -149,14 +149,14 @@
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	I-preview ang mga setting para makita kung ano ang tumutugma sa mga ito. Walang binabago ang preview.
 151	Nagbago ang mga setting pagkatapos ng preview. Mag-preview muli para makita kung ano ang tumutugma sa mga setting na ito.
-152	Ipinapakita kung saan natatagpuan ng output sa pag-print ang mga simula ng kabanata, page break, simula ng pagbasa, unang larawan at mga entry sa nilalaman sa bawat dokumento sa spine ng Rebisyon. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito at inililista ang bawat tugma kasama ang dokumento, linya, column at element nito. Walang nagbabago sa aklat: itinatago ng I-store ang mga setting ang mga setting na ito sa profile ng pag-print bilang isang hakbang na mababawi ng I-undo ng inspector. Hindi kailanman binabago ang Orihinal.
+152	Ipinapakita kung saan natatagpuan ng output sa pag-print ang mga simula ng kabanata, page break, simula ng pagbasa, unang larawan at mga entry sa nilalaman sa bawat dokumento sa spine ng Rebisyon. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito at inililista ang bawat tugma kasama ang dokumento, linya, column at element nito. Walang nagbabago sa aklat: iniimbak ng “I-store ang mga setting” ang mga ito sa profile ng pag-print bilang isang hakbang na mababawi ng I-undo ng inspector. Hindi kailanman binabago ang Orihinal.
 153	Pagtukoy ng istruktura
 154	Simula ng kabanata ({0})
 155	Antas ng nilalaman {0}
 156	Panuntunan sa break ({0})
 157	Unang larawan, hindi isinama sa pag-print: {0}
 158	Dito nagsisimula ang pagbasa
-159	panuntunan sa itaas, {0}
+159	pahalang na linya sa itaas, {0}
 160	Mga simula ng kabanata: {0}. Mga page break: {1}. Mga entry sa nilalaman ayon sa antas: {2}. Mga dokumentong hindi nabasa: {3}.
 161	Mga dokumentong hindi nabasa
 162	Magdagdag ng yugtong CSS

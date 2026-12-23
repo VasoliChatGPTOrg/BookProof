@@ -1,0 +1,300 @@
+2101	Usemi wa XPath “{0}” hukokotoa nambari, maandishi au thamani ya kweli/si kweli badala ya kuchagua vipengele.
+2102	“{0}” si usemi halali wa XPath 1.0.
+2103	Usemi wa XPath unaweza kuwa na herufi {0} kwa wingi zaidi.
+2104	Usemi wa XPath “{0}” unaita “{1}”, ambayo si kitendaji cha XPath 1.0.
+2105	Usemi wa XPath “{0}” unalingana na vipengele zaidi ya {1} katika hati moja au {2} kitabuni. Upunguze kabla tokeo halijautumia.
+2106	Usemi wa XPath “{0}” unajaribu semi za kawaida tofauti zaidi ya {1}. Upunguze kabla tokeo halijautumia.
+2107	Usemi wa XPath “{0}” unapeleka “{1}” yenye bendera “{2}” kwa re:test, na huo si usemi wa kawaida wenye bendera g na i.
+2108	Usemi wa XPath “{0}” umesimama: usemi wa kawaida “{1}” umeendeshwa zaidi ya ms {2} kwenye maandishi mamoja.
+2109	Usemi wa XPath “{0}” unatumia kiambishi awali “{1}”, ambacho hakijafafanuliwa. Viambishi awali vilivyofafanuliwa ni {2}.
+2110	Usemi wa XPath “{0}” unachagua maandishi, atributi au nodi nyingine zisizo vipengele.
+2111	Usemi wa XPath “{0}” unatumia kigeu “{1}”; ugunduzi wa muundo hauna vigeu.
+2112	Chagua faili ya .zip ya taarifa za uchunguzi wa uchapaji.
+2113	Chagua faili ya .pdf ya uchapaji.
+2114	Chagua faili ya .bpprint ya wasifu wa uchapaji.
+2115	Chagua faili ya .txt ya ripoti ya uchapaji.
+2116	Picha mbadala ya jalada “{0}” haipo. Uchapaji unatumia jalada la kitabu chenyewe.
+2117	Picha mbadala ya jalada “{0}” haikutajwa kwa njia kamili. Uchapaji unatumia jalada la kitabu chenyewe.
+2118	Picha mbadala ya jalada “{0}” si picha ya PNG, JPEG, GIF au WebP. Uchapaji unatumia jalada la kitabu chenyewe.
+2119	Picha mbadala ya jalada “{0}” inazidi MB {1}. Uchapaji unatumia jalada la kitabu chenyewe.
+2120	Picha mbadala ya jalada “{0}” haiwezi kusomwa. Uchapaji unatumia jalada la kitabu chenyewe.
+2121	Taarifa za uchunguzi wa uchapaji za BookProof pamoja na maandishi ya kitabu.\nMtu aliyehifadhi faili hizi alichagua kujumuisha maandishi ya kitabu: yaliyobainika, ripoti na awamu zilizobakizwa zina yale ambayo kitabu kinasema. Zishiriki tu pale ambapo kitabu kinaruhusiwa kushirikiwa.\n
+2122	Taarifa za uchunguzi wa uchapaji za BookProof bila maandishi ya kitabu.\nFaili hizi zina mipangilio ya uchapaji, ukaguzi wa PDF iliyoandikwa, fonti zake, visanduku vya kurasa na picha, na aina za yaliyobainika. Mipangilio ya maandishi huru, maelezo ya yaliyobainika, njia za hati, na maandishi na thamani za atributi za awamu zilizobakizwa vimeachwa au kubadilishwa kwa urefu wake katika mabano.\n
+2123	Familia ya fonti “{0}” haijasakinishwa na kitabu hakiitoi. Uchapaji unatumia fonti ya akiba.
+2124	Leseni ya fonti “{0}” hairuhusu upachikaji (OS/2 fsType {1}).
+2125	Leseni ya fonti “{0}” inaruhusu upachikaji wa fonti nzima tu (OS/2 fsType {1}), na PDF hupachika sehemu ndogo za fonti tu.
+2126	Leseni ya fonti “{0}” inaruhusu upachikaji wa bitmap tu (OS/2 fsType {1}), na PDF hupachika maumbo ya mistari.
+2127	Faili hii si hati ya kifurushi ya OPF.
+2128	Faili ya OPF haitaji metadata inayotumiwa na uchapaji.
+2129	CSS ya uchapaji tu, mstari {0}: @import haitumiki, kwa sababu CSS ya uchapaji tu haipakii laha nyingine ya mitindo.
+2130	CSS ya uchapaji tu ina bloku, mfuatano wa herufi, maoni au mabano yasiyofungwa; hakuna sehemu yake inayotumika.
+2131	CSS ya uchapaji tu, mstari {0}: “{1}” haitumiki, kwa sababu CSS ya uchapaji tu haitaji rasilimali.
+2132	CSS ya uchapaji tu, mstari {0}: {1} haitumiki. CSS ya uchapaji tu hukubali kanuni za mitindo, @media, @supports na @page.
+2133	CSS ya uchapaji tu, mstari {0}: “{1}” haitumiki, kwa sababu inaweza kuendesha skripti au inaficha thamani yake nyuma ya herufi ya kutoroka.
+2134	CSS ya uchapaji tu inazidi herufi {0}; hakuna sehemu yake inayotumika.
+2135	Ramani ya kurasa, mstari {0}: “{1}” si upangiliaji; andika center, outside au inside.
+2136	Ramani ya kurasa, mstari {0}: “{1}” si lebo ya ukurasa wa kwanza: andika none, nambari hadi {2} au nambari ya Kirumi hadi {3}, ukitaka baada ya kiambishi awali; kiambishi awali kabla ya nambari ya Kirumi huishia kwa kitu kisicho herufi.
+2137	Ramani ya kurasa, mstari {0}: “{1}” si masafa ya kurasa: kurasa halisi huhesabiwa kutoka 1 hadi {2}, na masafa hayawezi kuisha kabla ya kuanza.
+2138	Ramani ya kurasa, mstari {0}: kurasa {1} tayari zimepewa nambari na mstari wa awali; masafa haya hayatekelezwi.
+2139	Ramani ya kurasa, mstari {0}: “{1}” si masafa ya kurasa, aina ya kijajuu au kijachini, wala upangiliaji; haitekelezwi.
+2140	Ramani ya kurasa, mstari {0}: “{1}” inarudia kilichosemwa na mstari wa awali; haitekelezwi.
+2141	Ramani ya kurasa ina taarifa zaidi ya {0}; taarifa zinazozifuata hazitekelezwi.
+2142	Wasifu unataja PDF/UA-1, lakini faili haidai kuifuata.
+2143	{0} × {1} mm
+2144	Faili inadai {0} lakini inapingana nayo: {1}
+2145	Wasifu unataja {0}, lakini faili inadai {1}.
+2146	Faili inadai {0}. Dai hilo ni la injini ya uchapaji, na hapa limekaguliwa kwa mahitaji yaliyoorodheshwa juu tu; hakuna kithibitishaji huru kama veraPDF kilichokagua faili hii.
+2147	Picha za faili yenye tagi zisizo na maandishi mbadala: {0}; picha za kitabu zinahitaji maandishi mbadala yanayozieleza.
+2148	Fonti {0} haijapachikwa katika faili; kitazamaji au printa huibadilisha kwa fonti yake.
+2149	Fonti katika faili: {0}, zilizopachikwa {1}, kama sehemu ndogo {2}: {3}.
+2150	Vichwa vya faili yenye tagi vinavyoruka kiwango: {0}.
+2151	Picha katika ukurasa {0} inachapwa kwa ppi {1} (px {2} × {3} juu ya mm {4} × {5}), chini ya ppi {6} zinazotajwa na wasifu: picha ya kitabu ina pikseli chache mno.
+2152	Picha zilizowekwa katika faili: {0}; msongo wa chini kabisa ni ppi {1}; picha zinazochorwa ndogo kuliko pikseli zake hubadilishwa kuwa {2}.
+2153	hakuna: zinabaki kama zilivyo kitabuni
+2154	haiombi vitazamaji vionyeshe kichwa chake.
+2155	si kila fonti imepachikwa.
+2156	haitaji lugha.
+2157	haisemi kwamba maudhui yake yametiwa alama.
+2158	haitaji lengo la matokeo ya rangi.
+2159	haina mti wa muundo.
+2160	haina metadata ya XMP.
+2161	Wasifu unataja ziada ya kukata ya mm {0}, lakini faili haina kisanduku cha ziada: kurasa zake zinaishia kwenye mstari wa kukata.
+2162	hakuna
+2163	hakuna utiifu wa kiwango
+2164	Wasifu unaomba PDF yenye tagi, lakini faili haina mti wa muundo.
+2165	Kurasa katika faili: {0}; kisanduku cha karatasi {1}, kisanduku cha kukata {2}, kisanduku cha ziada {3}.
+2166	Ukurasa {0} wa faili ni {1}; wasifu unataja mm {2} × {3}.
+2167	Majedwali ya faili yenye tagi yasiyo na seli ya kichwa: {0}.
+2168	Faili ina tagi: vipengele vya muundo {0} ({1}).
+2169	Jalada lililopachikwa linahitaji jina halali la faili na picha inayotumika isiyozidi MiB 1.
+2170	Tarehe ya uchapishaji “{0}” si tarehe kama 2026-05-01. PDF haitaji tarehe ya uchapishaji.
+2171	Kurasa zilizochaguliwa hazijatajwa. Zitaje katika masafa maalum ya kurasa, kama 5-9, 12 au 20-, au chagua kurasa zote.
+2172	“{0}” katika masafa maalum ya kurasa haitaji kurasa. Taja nambari na masafa ya kurasa, kama 5-9, 12 au 20-.
+2173	Masafa maalum ya kurasa “{0}” hayataji ukurasa wowote wa uchapaji huu. Ukurasa wake wa mwisho ni {1}.
+2174	Masafa maalum ya kurasa “{0}” yanapita ukurasa wa mwisho, {1}. Matokeo yanaishia kwenye ukurasa huo.
+2175	Ukadiriaji “{0}” si idadi ya nyota kutoka 0 hadi {1}. PDF haitaji ukadiriaji.
+2176	Wasifu unaacha jalada nje, kwa hiyo picha mbadala ya jalada haichapwi.
+2177	Kitabu kina ukurasa wake wa jalada na wasifu unaupendelea, kwa hiyo picha mbadala ya jalada haichapwi. Zima “Pendelea picha ya jalada ya chanzo” ili kuchapa picha mbadala.
+2178	Wasifu unatengeneza ukurasa wa kichwa mahali pa jalada, kwa hiyo picha mbadala ya jalada haichapwi.
+2179	Mpangilio wa uchapaji usiojulikana: {0}
+2180	Mpangilio wa uchapaji “{0}” haukubali thamani {1}.
+2181	“{0}” katika orodha ya sifa za CSS za kuondoa si jina la sifa; inapuuzwa.
+2182	Maelezo
+2183	ISBN
+2184	Lugha
+2185	Tarehe ya uchapishaji
+2186	Mchapishaji
+2187	Mfululizo
+2188	Ukubwa maalum wa karatasi unahitaji kingo za mm {0} hadi mm {1}.
+2189	Taarifa za uchunguzi wa uchapaji lazima zihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
+2190	Uchapaji hauna kurasa za kuandika.
+2191	PDF iliyoandikwa haiwezi kusomwa tena ili kukagua yaliyomo.
+2192	PDF lazima ihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
+2193	Faili hii si wasifu wa uchapaji wa BookProof.
+2194	Faili ya wasifu wa uchapaji inazidi herufi {0}.
+2195	Wasifu wa uchapaji lazima uhifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
+2196	Wasifu wa uchapaji unahitaji jina lenye herufi {0} kwa wingi zaidi.
+2197	Kanuni za ubadilishaji za wasifu wa uchapaji si halali.
+2198	Ripoti ya uchapaji lazima ihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
+2199	Wasifu za uchapaji zinazoweza kuwekwa hazizidi {0}.
+2200	Faili za wasifu wa uchapaji za toleo {0} hazitumiki.
+2201	Kila pambizo maalum lazima iwe kati ya mikromita 0 na {0}.
+2202	Kompyuta hii haina huduma ya printa.
+2203	Printa haikukubali uchapaji: {0}
+2204	Haijibu.
+2205	Kivinjari hakikuonyesha uchapaji. Ruhusu ukurasa huu kufungua vichupo, au tumia Safirisha PDF kisha uchape faili.
+2206	{0} · {1} × {2} px kwa ppi {3:0.###}
+2207	{0} · ppi {1:0.###}, bila skrini maalum
+2208	{0} ({1})
+2209	Hamisha
+2210	Pia huitwa {0}.
+2211	Kingo za ukubwa wako mwenyewe zinaweza kuwa na urefu wa {0:0.###} hadi {1:0.###} {2}.
+2212	Hakuna ukubwa wa karatasi unaolingana na “{0}”. Vipimo vyake vinaweza kuandikwa hapa chini.
+2213	Tafuta A5, JIS, ANSI, bahasha, vipimo…
+2214	{0} · katalogi
+2215	Maalum {0}
+2216	Za usanifu majengo (ARCH)
+2217	Ukubwa wa vitabu vilivyokatwa
+2218	Kanada (CAN/CGSB)
+2219	Kadi
+2220	China (GB/T 148)
+2221	Bahasha (mfululizo wa C, DL)
+2222	Mfululizo wa ISO A
+2223	Mfululizo wa ISO B
+2224	Karatasi za ISO zisizokatwa (RA, SRA)
+2225	Japani (mfululizo wa JIS B)
+2226	Amerika Kaskazini
+2227	Picha zilizochapwa
+2228	Uswidi (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	desturi ya biashara
+2232	bahasha
+2233	ya kihistoria
+2234	isiyokatwa
+2235	Vipimo maalum…
+2236	Ukubwa zaidi wa karatasi…
+2237	Tumia ukubwa
+2238	×
+2239	Kimo maalum
+2240	Upana maalum
+2241	Karatasi pendwa
+2242	Aina ya karatasi
+2243	Tafuta karatasi kwa jina, kiwango au ukubwa
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Desturi ya biashara, si kiwango: wachapaji wanaweza kuikata kwa vipimo tofauti kidogo.
+2247	Vipimo vyako mwenyewe.
+2248	{0}, kiwango kilichofutwa. {1} bado inabainisha ukubwa huu.
+2249	{0}, kiwango kinachotumika sasa.
+2250	{0}, kiwango kilichofutwa.
+2251	Bahasha, si ukurasa wa kitabu.
+2252	Karatasi isiyokatwa, hukatwa kwa ukubwa mdogo baada ya kuchapa.
+2253	Imeongezwa kwa uchapaji
+2254	Matokeo yaliyoandaliwa
+2255	Chanzo
+2256	Linganisha katika nafasi ya kazi
+2257	bloku zilizobadilishwa: {0}
+2258	Ukichagua badiliko, ukurasa wake unaonyeshwa. Enter au kubofya mara mbili hufungua chanzo chake katika EPUB.
+2259	Badiliko
+2260	Imeachwa nje ya uchapaji
+2261	Hakuna bloku ya kitabu iliyobadilishwa kwa uchapaji. Mipangilio ya taipografia na ya kurasa inaonekana kwenye kurasa.
+2262	Katika uchapaji tu; EPUB inabaki kama ilivyo
+2263	uk. {0}
+2264	Mabadiliko yanaorodheshwa uchapaji wote ukishaandaliwa.
+2265	{0}. Chanzo: {1} Matokeo yaliyoandaliwa: {2}
+2266	[nafasi zisizogawika: {0}]
+2267	Muundo
+2268	Mtindo
+2269	Bloku za kitabu zilizobadilishwa kwa uchapaji: {0}. EPUB inabaki kama ilivyo.
+2270	Maandishi
+2271	Mabadiliko ya maandalizi
+2272	Kurasa 2
+2273	Ukubwa halisi
+2274	Kurasa zote
+2275	ASCII (hupoteza data)
+2276	Mahali pa chanzo
+2277	Mwanzo
+2278	Ukingo wa jalidi
+2279	Kichwa cha kitabu
+2280	Kijitabu
+2281	Zote mbili
+2282	Chini ya ukurasa
+2283	Katikati
+2284	Kichwa cha sura
+2285	cicero
+2286	cm
+2287	Endelevu
+2288	Ukurasa wa sasa
+2289	Maalum
+2290	Iliyotajwa / otomatiki
+2291	Kwa kina
+2292	px za kifaa
+2293	didot
+2294	Mwisho
+2295	Mwisho wa kitabu
+2296	Mwisho wa sura
+2297	Tosheza laha
+2298	Lazimisha kanuni za XPath
+2299	Tengeneza kutokana na vichwa
+2300	Ukurasa wa kichwa uliotengenezwa
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Sawazisha kingo
+2305	Mlalo
+2306	Kushoto
+2307	Ukingo mrefu
+2308	Kwa mkono
+2309	mm
+2310	Gridi ya kurasa N
+2311	Hakuna
+2312	Kawaida
+2313	Imezimwa
+2314	Acha
+2315	Kigawa ukurasa
+2316	Nambari ya ukurasa
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Anza upya kila sura
+2323	Uakifishaji wa kawaida
+2324	Wima
+2325	Hifadhi ilivyo
+2326	pt
+2327	Ukurasa wa kulia
+2328	Kulia
+2329	Mstari
+2330	Uteuzi
+2331	Mfululizo
+2332	Kisirili cha Kiserbia → Kilatini
+2333	Ukingo mfupi
+2334	Kifungu cha kurasa 16
+2335	Kifungu cha kurasa 32
+2336	Kifungu maalum
+2337	Uakifishaji mahiri
+2338	Kama kitabuni
+2339	Chanzo / iliyopo
+2340	Juu
+2341	Ufuatiliaji
+2342	Tumia iliyopo
+2343	UTF-16
+2344	UTF-8
+2345	Ukurasa wa kushoto
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Ukubwa halisi
+2350	Ongeza kanuni ya ubadilishaji
+2351	Mipangilio ya kina ya PDF
+2352	Upangiliaji wa uchapaji: katikati
+2353	Upangiliaji wa uchapaji: sawazisha kingo
+2354	Upangiliaji wa uchapaji: kushoto
+2355	Upangiliaji wa uchapaji: kulia
+2356	Kanuni zote za ubadilishaji
+2357	Ukingo wa jalidi
+2358	Ziada ya kukata na pambizo za printa
+2359	Gawanya maneno marefu
+2360	Nafasi kati ya safu wima
+2361	Safu wima
+2362	Kabla na baada
+2363	Linganisha mabadiliko ya maandalizi
+2364	Yaliyomo yaliyochapwa
+2365	Ripoti ya ugeuzaji
+2366	Nakala
+2367	Chapa jalada
+2368	Hali ya jalada
+2369	Alama za kukata
+2370	CSS ya uchapaji
+2371	Ondoa vistariungio vya mwisho wa mstari
+2372	Gundua sura
+2373	Gundua vichwa
+2374	Uchunguzi wa ugeuzaji
+2375	Chapa
+2376	Pande mbili
+2377	Safirisha PDF
+2378	Ondoa pambizo bandia
+2379	Chuja mitindo
+2380	Picha ya kwanza na maandishi mbadala
+2381	Ujongezaji wa mstari wa kwanza katika uchapaji
+2382	Tosheza ukurasa
+2383	Fonti ya uchapaji
+2384	Ongeza ukubwa wa fonti ya uchapaji
+2385	Kipimo, familia na upachikaji wa fonti
+2386	Punguza ukubwa wa fonti ya uchapaji
+2387	Ukubwa wa fonti ya uchapaji
+2388	Kijachini endelevu
+2389	Tanbihi za uchapaji
+2390	Nafasi ya jalidi
+2391	Kijajuu endelevu
+2392	Uchakataji wa heuristiki
+2393	Washa uchakataji wa heuristiki
+2394	Ugawaji wa maneno
+2395	Upangaji wa kurasa
+2396	Faharasa iliyochapwa
+2397	Usimbaji wa ingizo
+2398	Kagua mabadiliko ya maandalizi
+2399	Kikaguzi cha mipangilio ya uchapaji
+2400	Weka pamoja

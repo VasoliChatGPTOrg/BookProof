@@ -19,7 +19,7 @@
 2119	Ersättningsbilden ”{0}” för omslaget är större än {1} MB. Utskriften använder bokens eget omslag.
 2120	Ersättningsbilden ”{0}” för omslaget går inte att läsa. Utskriften använder bokens eget omslag.
 2121	Utskriftsdiagnostik från BookProof med bokens text.\nDen som sparade filerna valde att ta med bokens text: anmärkningarna, rapporten och de sparade mellanstegen innehåller det som står i boken. Dela dem bara där boken får delas.\n
-2122	Utskriftsdiagnostik från BookProof utan bokens text.\nFilerna innehåller utskriftsinställningarna, kontrollerna av den skrivna PDF:en, dess teckensnitt, sidboxar och bilder samt anmärkningarnas typer. Inställningar med fri text, anmärkningarnas förklaringar, dokumentens sökvägar samt text och attributvärden i de sparade mellanstegen har utelämnats eller ersatts med sin längd inom parentes.\n
+2122	Utskriftsdiagnostik från BookProof utan bokens text.\nFilerna innehåller utskriftsinställningarna, kontrollerna av den skrivna PDF:en, dess teckensnitt, sidboxar och bilder samt anmärkningarnas typer. Inställningar med fri text, anmärkningarnas förklaringar, dokumentens sökvägar samt text och attributvärden i de sparade mellanstegen har utelämnats eller ersatts med sin längd inom hakparentes.\n
 2123	Teckensnittsfamiljen ”{0}” är inte installerad och boken innehåller den inte. Utskriften använder ett reservteckensnitt.
 2124	Licensen för teckensnittet ”{0}” tillåter inte inbäddning (OS/2 fsType {1}).
 2125	Licensen för teckensnittet ”{0}” tillåter bara att hela teckensnittet bäddas in (OS/2 fsType {1}), och PDF:en bäddar bara in teckensnitt som delmängder.
@@ -52,10 +52,10 @@
 2152	Bildplaceringar i filen: {0}; den lägsta upplösningen är {1} ppi; bilder som ritas mindre än sina bildpunkter räknas om till {2}.
 2153	ingenting: de behålls som de är i boken
 2154	den ber inte visningsprogram att visa dess titel.
-2155	alla teckensnitt är inte inbäddade.
+2155	inte alla teckensnitt är inbäddade.
 2156	den anger inget språk.
 2157	den anger inte att innehållet är märkt.
-2158	den anger ingen återgivningsmetod (output intent).
+2158	den anger ingen utdatametod (output intent).
 2159	den har inget strukturträd.
 2160	den har inga XMP-metadata.
 2161	Profilen anger ett utfall på {0} mm, men filen har ingen bleedbox: sidorna slutar vid skärkanten.
@@ -264,7 +264,7 @@
 2364	Tryckt innehållsförteckning
 2365	Konverteringsrapport
 2366	Kopior
-2367	Skriv ut omslag
+2367	Omslag i utskrift
 2368	Omslagsläge
 2369	Skärmärken
 2370	CSS för utskrift

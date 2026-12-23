@@ -17,7 +17,7 @@
 1517	{0} ({1})
 1518	Hindi tinutukoy ng anumang XHTML, inline SVG o naka-embed na stylesheet ng aklat ang mga istilo ng user na ito. Ang mga istilong may check lang ang inaalis, sa isang hakbang na mababawi ng I-undo.
 1519	Mga inalis na di-ginagamit na istilo: {0}; nire-restore ang mga ito ng I-undo.
-1520	Hindi mabasa ang mga reference sa {0} at maaaring gumagamit pa ang mga ito ng mga istilong ito. Pinapanatili ang mga ito maliban kung lagyan mo ng check.
+1520	Hindi mabasa ang mga reference sa {0} at maaaring ginagamit pa ng mga ito ang mga istilong ito. Pinapanatili ang mga istilo maliban kung lagyan mo ng check ang mga ito.
 1521	I-update ang bawat talatang gumagamit ng istilong ito. Gumagamit ang pag-export ng magagamit muling CSS class.
 1522	I-update ang pinangalanang istilo
 1523	I-update ang {0} para tumugma sa napili
@@ -53,7 +53,7 @@
 1553	Layout ng pahina
 1554	Kulay ng papel
 1555	Mga bahagi ng disenyo
-1556	Pumili ng bahagi ng aklat at itakda ang sarili nitong mga value. Ipinauubaya sa aklat ng field na walang laman ang property; itinatago ng pag-save ang disenyo nang hindi ito inilalapat.
+1556	Pumili ng bahagi ng aklat at itakda ang sarili nitong mga value. Ipinauubaya sa aklat ng field na walang laman ang property; iniimbak ng pag-save ang disenyo nang hindi ito inilalapat.
 1557	Indent ng unang linya
 1558	Halimbawang talata
 1559	Kabanata I

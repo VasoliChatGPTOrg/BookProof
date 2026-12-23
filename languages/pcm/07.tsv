@@ -33,7 +33,7 @@
 1833	We no fit find di position: {0}
 1834	Position no dey available
 1835	we no know
-1836	Printed EPUB label: {0}; marker: {1}.
+1836	Printed label for EPUB: {0}; marker: {1}.
 1837	You don read {0}
 1838	Select text or go paragraph wey we support.
 1839	Di source draft no correct. We no dey guess printed page position from im last preview wey correct.
@@ -74,14 +74,14 @@
 1874	No PDF dey joined to di renderer.
 1875	We no fit get memory for di PDF image wey suppose show.
 1876	We no fit decode di image of di PDF page.
-1877	Choose one marker of printed EPUB page; no document go move. Set / update go anchor am to di real PDF page wey dey now.
+1877	Choose one marker of printed EPUB page; no document go move. Put / update go anchor am to di real PDF page wey dey now.
 1878	PDF calibration anchor dem wey dey already
 1879	Fallback offset
 1880	Put PDF for sync group
 1881	No PDF don load.
 1882	You neva select source page
 1883	Preview of di real PDF page wey dey now; e dey only to read and you fit leave am. Open am wide for small reference, or use 3-way for di full source column.
-1884	Original EPUB marker for PDF calibration
+1884	Marker for Original EPUB wey go calibrate PDF
 1885	PDF source
 1886	Preview of PDF source
 1887	Real PDF page
@@ -91,15 +91,15 @@
 1891	Reference rectangle · PDF page {0}
 1892	How e tall
 1893	{0} (%)
-1894	{0} percent of PDF image
+1894	{0} percent of di PDF image
 1895	How e wide
 1896	X
 1897	Y
-1898	Set reference rectangle
+1898	Put reference rectangle
 1899	Use rectangle wey no empty and wey dey completely inside di page.
-1900	Clear reference rectangle
+1900	Comot reference rectangle
 1901	PDF view wey no break
-1902	Fit PDF page
+1902	Make PDF page fit
 1903	Next PDF page
 1904	No PDF don load
 1905	Open di original scanned PDF make you compare all di three source.
@@ -112,24 +112,24 @@
 1912	PDF page wey dey bifor
 1913	We dey render PDF page {0}…
 1914	Try page again
-1915	Set reference rectangle…
+1915	Put reference rectangle…
 1916	Make PDF big
 1917	Make PDF small
-1918	Clear PDF verification
+1918	Comot PDF verification
 1919	Comot di verification wey you do by hand against PDF page {0}.
 1920	Record say you don compare dis change wey don apply wit di scan page wey dey show. Dis no mean say you don accept di Revision.
-1921	Fit page
+1921	Make page fit
 1922	Reference rectangle for PDF don set by hand · no review verification don record
 1923	We don record PDF verification by hand for change {0} · real PDF page {1}
 1924	No reference area wey get coordinate.
 1925	Open PDF first.
 1926	PDF night color · only for screen · original PDF no change
 1927	PDF original color don come back · original PDF no change
-1928	PDF verification don clear
+1928	We don comot PDF verification
 1929	 {0}.
 1930	No PDF don load. Open di source scan as reference wey dey only to read.
 1931	PDF preview only to read · real page {0} of {1}. {2}. 
-1932	No reference rectangle.
+1932	No reference rectangle dey.
 1933	Reference rectangle wey you make by hand; no review verification don record.
 1934	{0} · PDF page {1} of {2} · {3}
 1935	No PDF preview dey available.
@@ -151,7 +151,7 @@
 1951	EPUB p. {0} → PDF {1} · {2}{3}
 1952	 · marker no clear
 1953	 · marker no dey
-1954	 · outside PDF
+1954	 · outside di PDF
 1955	Comot dis calibration wey you set; fallback mapping fit work instead.
 1956	Comot all di calibration wey you set; keep di fallback offset for number.
 1957	Link di EPUB marker wey you select to di real PDF page wey dey now.
@@ -175,13 +175,13 @@
 1975	Comot anchor
 1976	Di scan, im page calibration, rectangle and verification dem go comot for di project, and di compare go go back to two book. Di two book and di PDF file for disk no go change.
 1977	Set anchor dem back
-1978	Set / update anchor
+1978	Put / update anchor
 1979	Verify change wey you select
 1980	Wait make di file finish to write bifor you replace di source PDF.
 1981	Apply or throw away di Revision draft dem bifor you record PDF verification.
 1982	Calibrate PDF page anchor
-1983	Clear reference rectangle for PDF
-1984	Fit PDF width
+1983	Comot reference rectangle for PDF
+1984	Make PDF width fit
 1985	No anchor wey you set dey to set back.
 1986	Open one original PDF first.
 1987	Comot PDF page anchor
@@ -190,10 +190,10 @@
 1990	Select change wey don apply first.
 1991	Select one Original page marker or one change wey im source page dey known first.
 1992	Select one Original page marker wey clear first.
-1993	Set reference rectangle for PDF
+1993	Put reference rectangle for PDF
 1994	Show di original PDF for three-way Compare first.
 1995	Show di real PDF page of di change wey you select, or calibrate im page anchor first.
-1996	Change di PDF to single-page view if you wan set or clear reference rectangle.
+1996	Change di PDF to single-page view if you wan put or comot reference rectangle.
 1997	Dis marker no get anchor wey you set.
 1998	On/off hand verification of di change wey you select against PDF
 1999	On/off PDF night color (only for screen)

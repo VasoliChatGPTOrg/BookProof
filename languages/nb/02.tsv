@@ -7,7 +7,7 @@
 307	XHTML-syntaks
 308	XML-syntaks
 309	{0} Linje {1}, posisjon {2}.
-310	Starttaggen «{0}» på linje {1}, posisjon {2} samsvarer ikke med sluttaggen «{3}».
+310	Starttaggen «{0}» på linje {1}, posisjon {2}, samsvarer ikke med sluttaggen «{3}».
 311	Filen sluttet uventet. Disse elementene er ikke lukket: {0}.
 312	Filen sluttet uventet under tolking av {0}.
 313	«{0}» er et uventet symbol. Forventet «{1}» eller «{2}».
@@ -264,7 +264,7 @@
 564	Dette treffet i vist tekst omfatter et generert skilletegn eller en tekstgrense som er ufullstendig eller ikke støttes. Merk hel tekst innenfor én fil, og prøv på nytt.
 565	Aktiv kilde. 
 566	{0} · {1} · {2} · {3}
-567	Loddrette prikkede linjer markerer innhold uten motstykke. Vannrette prikkede linjer markerer mellomrom som er lagt til for å stille samsvarende tekst på linje.
+567	Loddrette prikkede linjer markerer innhold uten motstykke. Vannrette prikkede linjer markerer tomrom som er lagt til for å stille samsvarende tekst på linje.
 568	Bokbilde
 569	Se bildereferansen for {0} i Kode.
 570	Denne siden har ingen tekst eller bilder som håndskriften kan festes til.

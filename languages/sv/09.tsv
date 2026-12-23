@@ -283,18 +283,18 @@
 2683	Förinställda marginaler
 2684	Förinställningarna är konventioner, inte pappersstandarder. Om du redigerar en kant blir marginalerna anpassade. Bindmarginalen läggs till innerkanten, eller till överkanten om dess placering anger det.
 2685	Ersätt författare
-2686	Tomt ärver bokens metadata.
+2686	Om fältet är tomt ärvs bokens metadata.
 2687	Ersätt författarens sorteringsform
-2688	Tomt ärver bokens metadata.
+2688	Om fältet är tomt ärvs bokens metadata.
 2689	Ersätt beskrivning
-2690	Tomt ärver bokens metadata.
+2690	Om fältet är tomt ärvs bokens metadata.
 2691	Ersätt ISBN
-2692	Tomt ärver bokens metadata.
+2692	Om fältet är tomt ärvs bokens metadata.
 2693	Ersätt språk
-2694	Tomt ärver bokens metadata. Anger språket för PDF:en och för den skapade titelsidan; bokens text sätts och avstavas på sitt eget språk.
+2694	Om fältet är tomt ärvs bokens metadata. Anger språket för PDF:en och för den skapade titelsidan; bokens text sätts och avstavas på sitt eget språk.
 2695	Infoga metadatasida
 2696	Ersätt producent
-2697	Tomt ärver bokens metadata.
+2697	Om fältet är tomt ärvs bokens metadata.
 2698	Ersätt utgivningsdatum
-2699	Tomt ärver bokens metadata. Ett datum som 2026-05-01, 2026-05 eller 2026, som PDF:en anger som datum då den skapades.
+2699	Om fältet är tomt ärvs bokens metadata. Ett datum som 2026-05-01, 2026-05 eller 2026, som PDF:en anger som datum då den skapades.
 2700	Ersätt utgivare

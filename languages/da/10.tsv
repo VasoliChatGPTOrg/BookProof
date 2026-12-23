@@ -48,7 +48,7 @@
 2748	Hvad Eksporter PDF skriver: alle sider, den side, som forhåndsvisningen viser, eller siderne i det tilpassede sideinterval. Layoutet og sidetallene er stadig dem fra hele udskriften. Ved ark er outputtet hvert ark, der har en af siderne, med begge arkets sider.
 2749	Fjern første billede
 2750	Ret rækkefølgen af overskriftsniveauer
-2751	Grotesk familie
+2751	Groteskfamilie
 2752	Normaliser sceneskift
 2753	Erstatning for sceneskift
 2754	Antikvafamilie
@@ -138,7 +138,7 @@
 2838	Nulstil kategori
 2839	Nulstil {0}
 2840	Nulstil gruppe
-2841	Transformationsregler gemt i profilen: {0}. De redigeres med kommandoerne til tekst-, CSS- og HTML-regler (sag #454–#456).
+2841	Transformationsregler gemt i profilen: {0}. De redigeres med kommandoerne til tekst-, CSS- og HTML-regler (sagerne #454–#456).
 2842	Find udskriftsindstilling
 2843	Gemt i udskriftsprofilen ”{0}”. Udskriften af revisionen sættes med disse indstillinger, undtagen dem, hvor feltet angiver, at udskriften ikke anvender dem endnu.
 2844	Fortryd ændring af udskriftsindstilling
@@ -222,7 +222,7 @@
 2922	{0} kan ikke læses som {1}; dokumentet udskrives efter sin egen erklæring.
 2923	Profilen slår integrering af skrifttyper eller delsæt fra. PDF'en integrerer stadig delsæt af de skrifttyper, den bruger.
 2924	Skalaen for skriftstørrelser skal angive størrelser i punkt, den mindste først (antal: {0}). Standardskalaen bruges.
-2925	Fodnoten ”{0}” i {1} er højere end sidefoden kan rumme, og udskriften kan ikke dele den, så den mangler i udskriften. Placer fodnoterne efter kapitlet, efter bogen eller ved deres henvisning.
+2925	Fodnoten ”{0}” i {1} er højere, end der er plads til nederst på en side, og udskriften kan ikke dele den, så den mangler i udskriften. Placer fodnoterne efter kapitlet, efter bogen eller ved deres henvisning.
 2926	Fodnoten ”{0}” i {1} er udskrevet på PDF-side {2}. Den første henvisning til den står på PDF-side {3}.
 2927	Orddeling er slået til, men noget tekst har intet angivet sprog. De ord deles kun, hvor teksten indeholder bløde bindestreger.
 2928	Automatisk orddeling fandt ingen delingssteder i de undersøgte ord for sproget {0}.
@@ -244,11 +244,11 @@
 2944	CSS-regler i udskriftsprofilen kræver, at indlejrede stile bevares.
 2945	Heuristikken kunne ikke læse {0}; dokumentet udskrives, som det er skrevet.
 2946	De indtastede indrykninger forbliver i udskriften, som de er skrevet, fordi deres CSS-indrykning ikke kunne angives: {0}
-2947	Heuristiske forslag, der er for usikre til at blive anvendt på udskriften uden opsyn: {0}. Gennemgå dem med Heuristisk behandling.
+2947	Heuristiske forslag, der er for usikre til at blive anvendt på udskriften uden gennemgang: {0}. Gennemgå dem med Heuristisk behandling.
 2948	Kun tekstregler i udskriftsprofilen understøtter regulære udtryk.
 2949	Udskriftsregel {0}
 2950	Udskriftsregel {0} blev ikke anvendt. {1}
-2951	Sidehovedet eller sidefoden passer ikke: margenen har ikke plads til den i dens afstand, eller teksten er bredere end tekstområdet.
+2951	Der er ikke plads til sidehovedet eller sidefoden: margenen er for lille ved den angivne afstand, eller teksten er bredere end tekstområdet.
 2952	Sidehovedet eller sidefoden nævner ”{0}”, som ikke er en variabel; det udskrives, som det er skrevet.
 2953	Samleerklæringer i {1}, der blev bevaret, som de er skrevet, fordi deres værdi ikke kan deles med sikkerhed: {0}.
 2954	Linjehøjder i {1}, der ikke kunne sammenlignes med den mindste linjehøjde og blev bevaret, som de er skrevet: {0}.
@@ -258,7 +258,7 @@
 2958	Udskriftslayoutet kan ikke gengive billedet {0}.
 2959	Udskriftslayoutet kan ikke indlæse {0}; det, der henviser til ressourcen, udskrives uden den.
 2960	{0} kan ikke afkodes med den kodning, som dokumentet erklærer; det udskrives ikke.
-2961	{1} har indhold, som udskriften ikke kan sætte, som bogen mener det: <{0}>, {2}×. Sammenlign de udskrevne sider med bogen.
+2961	{1} har indhold, som udskriften ikke kan sætte på den måde, bogen angiver: <{0}>, {2}×. Sammenlign de udskrevne sider med bogen.
 2962	En formel i {0} er bredere end sin side, som skærer den af.
 2963	Teksten ”{0}” skæres af den boks, den står i.
 2964	Udskriftslayoutet anvender ikke attributterne {1} på rod- eller body-elementet i {0}.

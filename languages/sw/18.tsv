@@ -1,0 +1,300 @@
+5101	Lugha ya kipengele kilichochaguliwa…
+5102	Fungua EPUB ili uanze
+5103	Nembo ya BookProof haina njia ya vekta.
+5104	Nembo ya BookProof lazima itumie kisanduku chake rasmi cha mwonekano cha vipimo 24.
+5105	Katalogi ya kiolesura ya Kiserbia haimo katika muundo huu wa programu.
+5106	{0} · {1}\n\nHati hii ina rasimu isiyotekelezwa. Hifadhi mradi hujumuisha rasimu zote zilizo wazi. Tupa huathiri rasimu hii tu. Kufunga hakuondoi kamwe rasilimali kwenye EPUB.
+5107	Jambo hili lililobainika linaeleza maudhui yaliyotekelezwa; chanzo chake kina rasimu inayosubiri. Tekeleza au utupe rasimu hiyo kisha uendeshe Uthibitishaji, au utumie uchunguzi wa sasa wa sintaksia ya chanzo chake.
+5108	Kitu kisicho Exception ambacho hakikushughulikiwa: {0}
+5109	UTF-8
+5110	UTF-8 wakati wa Tekeleza
+5111	Wasifu wa uthibitishaji umebadilishwa · uthibitishaji na Safirisha huutumia · hifadhi mradi ili udumu
+5112	Uthibitishaji: {0}
+5113	Subiri shughuli ya sasa ya zana au hati.
+5114	XHTML
+5115	Ubao wa kunakili wa mfumo haupatikani.
+5116	Amri hii haipatikani kwa chanzo kilichochaguliwa.
+5117	Badilisha…
+5118	Picha haiwezi kusimbuliwa.
+5119	Miongozo ya kuangalia tu: · nafasi, → kichupo, ° nafasi isiyokatika, ¬ kistariungio laini, ↵ kigawa mstari, ¶ mwisho wa aya. Kunakili na kusafirisha huhifadhi maandishi halisi.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Lugha ya kiolesura: {0} · nafasi ya kazi iliyo wazi sasa inaitumia · lugha ya kitabu haijabadilika
+5123	Badilisha tagi
+5124	Fonti ya maandishi
+5125	Inafungua…
+5126	Imeghairiwa · nafasi ya kazi haina matokeo mapya hadi itakapoonyeshwa upya
+5127	Inalinganisha na kupanga…
+5128	Inathibitisha…
+5129	Inatayarisha ukurasa wa PDF…
+5130	Inatafuta…
+5131	kitendo cha kiolesura
+5132	Tafuta kila mahali (Shift mara mbili); amri tu: {0}
+5133	Huchora alama za kitabu chenyewe za kurasa zilizochapwa (doc-pagebreak) pamoja na lebo zake. BookProof haibuni kamwe vigawa kurasa: kitabu kisicho na alama hakionyeshi chochote.
+5134	macOS imeweka karantini nakala hii ya BookProof isiyotiwa saini. Ikiwa unaamini chanzo chake, ungependa kuruhusu nakala hii tu ifunguke? [y/N]
+5135	Endesha BookProof.sh katika Terminal ili ukague na uruhusu nakala hii iliyopakuliwa kabla ya kuifungua.
+5136	Uanzishaji wa BookProof umeghairiwa.
+5137	macOS haikuweza kuruhusu nakala hii ya BookProof. Hakikisha unaweza kubadilisha folda yake, kisha uendeshe BookProof.sh tena.
+5138	Kifurushi cha BookProof kimeshindwa ukaguzi wa uadilifu wa faili zake. Angalia maelezo hapo juu, kisha upakue na ufungue nakala mpya kutoka toleo rasmi la GitHub.
+5139	Mandhari ya programu
+5140	Kategoria
+5141	{0} {1}
+5142	Yaliyobainika katika uthibitishaji kwa kategoria: {0}
+5143	Orodhesha matatizo ya uthibitishaji ya kila kategoria
+5144	Orodhesha matatizo ya uthibitishaji ya {0} tu
+5145	Uthibitishaji umeghairiwa · tokeo la mwisho lililokamilika limehifadhiwa
+5146	Rasimu ({0})
+5147	Punguza dirisha
+5148	Tanua au urejeshe dirisha
+5149	Funga dirisha
+5150	Lugha: {0}
+5151	Utepe
+5152	Hakuna maandishi yaliyochaguliwa
+5153	Hupigia mstari maandishi yaliyoumbizwa moja kwa moja, kwa atributi ya style au klasi ya umbizo iliyozalishwa, tofauti na maandishi yanayorithi tu mitindo yenye majina. Alama hizi haziingii kamwe katika kitabu.
+5154	Hutia alama maandishi yanayotofautiana kati ya vitabu vinavyolinganishwa. Kuzima alama huacha ulinganisho, vichujio vyake na badiliko lililochaguliwa; alama haziingii kamwe katika kitabu.
+5155	Ungependa kuondoa {0} kwenye mradi?
+5156	Sasisha rekodi kutoka Zotero
+5157	Kimo cha mstari
+5158	Chagua kitabu cha Asilia au PDF ya kulinganisha na Marekebisho
+5159	Hariri
+5160	Linganisha
+5161	Usomaji
+5162	Uchapaji / Upangaji chapa
+5163	Muundo
+5164	Ukaguzi / Usahihishaji
+5165	Uchapishaji
+5166	Mitindo / Taipografia
+5167	Marejeleo / Utafiti
+5168	Ufikivu
+5169	Uendeshaji otomatiki
+5170	Kisanifu nafasi ya kazi
+5171	Nafasi ya kazi ya {0}
+5172	Nafasi ya kazi ya {0} tayari iko wazi.
+5173	Mahali ambapo Marekebisho yanataja {0}, palipoorodheshwa na Tafuta: {1}.
+5174	Kategoria ya utafutaji {0} ni batili au imerudiwa.
+5175	Usajili wa menyu ya programu kwa {0} ni batili au umerudiwa.
+5176	Usajili wa utepe kwa {0} ni batili au umerudiwa.
+5177	Usajili wa nafasi ya kazi kwa {0} haupo, umerudiwa au ni batili.
+5178	Nafasi ya kazi yenye jina {0}, au yenye utambulisho huohuo, tayari imehifadhiwa. Ungependa kuibadilisha, au kuhifadhi zote mbili kwa jina lenye namba?
+5179	Badilisha
+5180	Hifadhi zote mbili
+5181	Pendekeza majina, atributi, klasi, ID na viungo vya XHTML unapoandika tagi. Hakuna kinachoingizwa hadi uchague pendekezo; {0}+Space huomba mapendekezo wakati wote.
+5182	Uanzishaji wa kwanza kwenye macOS: endesha BookProof.sh katika Terminal. Muundo huu hauna saini ya Apple Developer ID na haujathibitishwa na Apple. macOS inaweza kusema kwamba programu iliyopakuliwa isiyotiwa saini imeharibika. Kianzishi hukagua faili zote za programu zilizofungashwa, kisha huuliza kabla ya kuondoa karantini kwenye BookProof.app hii tu. Idhinisha tu upakuaji ambao unaamini chanzo chake. Baada ya idhini, BookProof.app inaweza kufunguliwa kama kawaida.
+5183	Wasifu
+5184	Usanidi wa ukurasa
+5185	Ujalidi
+5186	Safu wima
+5187	Hakikisho
+5188	Mipangilio
+5189	Fonti
+5190	Upangiliaji
+5191	Nafasi
+5192	Mtiririko wa maandishi
+5193	CSS na mitindo
+5194	Maandishi
+5195	Kanuni za kukisia
+5196	Muundo
+5197	Geuza
+5198	Ukaguzi
+5199	Jalada
+5200	Yaliyomo na faharasa
+5201	Vijajuu na vijachini
+5202	Matokeo
+5203	Laha na ujalidi
+5204	Masafa ya kuchapa
+5205	Ukaguzi kabla ya kuchapa
+5206	Chapa
+5207	Chagua picha mbadala ya jalada
+5208	Hakikisho la kuchapa
+5209	Toleo hili la programu halina zana za marejeleo.
+5210	Toleo hili la programu halina Zotero.
+5211	Usajili wa paneli kwa {0} ni batili au umerudiwa.
+5212	Paneli hii haijasakinishwa katika toleo hili la programu.
+5213	Linganisha chapa
+5214	Leta maktaba ya bibliografia
+5215	Vionyesha mahali vya marejeleo
+5216	Vyanzo vilivyotumika
+5217	Onyesha upya manukuu na bibliografia
+5218	Viwianishi vya chanzo
+5219	Muunganisho wa Zotero
+5220	Muunganisho wa API ya wavuti ya Zotero
+5221	Katalogi ya kiolesura {0} haina maandishi kwa {1}
+5222	EPUB 2 inahitaji mfuatano wa usomaji uelekeze kwenye kipengee cha NCX cha manifesti.
+5223	NCX ya EPUB 2 lazima iwe na ramani ya urambazaji yenye angalau kiingizo kimoja.
+5224	EPUB 2 haikubali vipengele hivi vya XHTML: {0}.
+5225	EPUB 3 inahitaji kipengee kimoja tu cha manifesti chenye sifa ya nav.
+5226	Hati ya urambazaji ya EPUB 3 lazima iwe na kipengele cha urambazaji cha toc.
+5227	Kifurushi halali cha OPF kinahitajika kwa kanuni hizi za EPUB.
+5228	Kanuni zilizochaguliwa zinahitaji toleo la kifurushi {0}. Lililopatikana: {1}.
+5229	Laha za mitindo zilizoletwa zinahitaji ukaguzi wa wazi; rasilimali zilizopachikwa ndani yake hazipakuliwi.
+5230	URL ya CSS inaelekeza nje ya kitabu.
+5231	{0}: chunguza kanuni za content/counter kando na tofauti za maandishi ya chanzo.
+5232	Metadata: {0}
+5233	Imebadilika
+5234	Hakuna kiungo cha kurudi kwenye rejeleo hili.
+5235	href haipo
+5236	(hakuna ID)
+5237	Ukurasa hauwezi kuunganishwa kwa ID.
+5238	Ongeza aria-label au title kwenye alama ya ukurasa.
+5239	DOKEZO LA ASILIA\n{0}\n\nDOKEZO LA MAREKEBISHO\n{1}
+5240	Metadata ya kifurushi
+5241	{0} · thibitisha mahali pa alama
+5242	{0}: alama {1}. Zinatofautishwa kwa hati na ID.
+5243	Rejeleo la tanbihi lililovunjika
+5244	Kiungo cha ndani kilichovunjika
+5245	CSS inaficha maudhui
+5246	Uletaji wa CSS
+5247	Uchanganuzi wa CSS
+5248	ID iliyorudiwa
+5249	Upatanifu wa maudhui ya EPUB
+5250	Urambazaji wa EPUB
+5251	Toleo la kifurushi cha EPUB
+5252	Kishughulikia tukio
+5253	URL inayoweza kuendeshwa
+5254	Rasilimali ya nje ya CSS
+5255	Rasilimali ya nje
+5256	Tanbihi imeongezwa
+5257	Muktadha wa nanga ya tanbihi umebadilika
+5258	Maandishi ya tanbihi
+5259	Lebo ya tanbihi imebadilika
+5260	Tanbihi imehamishwa
+5261	Tanbihi imehamishiwa katika maandishi endelevu
+5262	Tanbihi imehamishwa kutoka maandishi endelevu
+5263	Marejeleo ya tanbihi
+5264	Tanbihi imeondolewa
+5265	Maandishi ya tanbihi yamebadilika
+5266	Maudhui yaliyozalishwa na CSS
+5267	Maudhui yaliyofichwa
+5268	Uletaji
+5269	Mtindo wa ndani ya mstari
+5270	Kiungo cha kurudi cha tanbihi hakipo
+5271	Laha ya mitindo haipo
+5272	Muktadha wa ukurasa umebadilika
+5273	ID ya ukurasa haipo
+5274	Lebo ya ukurasa imebadilika
+5275	Lebo ya ukurasa haipo
+5276	Lengwa la orodha ya kurasa si alama ya ukurasa
+5277	Alama ya ukurasa imeongezwa
+5278	Alama ya ukurasa imeondolewa
+5279	Lebo ya ukurasa iliyorudiwa
+5280	Atributi isiyoidhinishwa
+5281	Klasi isiyoidhinishwa
+5282	Sifa ya CSS isiyoidhinishwa
+5283	Kipengele kisichoidhinishwa
+5284	Metadata isiyoidhinishwa
+5285	Tanbihi isiyorejelewa
+5286	KABLA\n{0}\n\nBAADA\n{1}
+5287	Kitabu kizima
+5288	Wasifu batili.
+5289	Wasifu wa uthibitishaji unaotumika hauruhusu umbizo la ndani ya mstari lililonakiliwa.
+5290	{0} na nyingine {1}
+5291	Wasifu wa uthibitishaji unaotumika hauruhusu {0}. Hariri rasimu au ubadilishe wasifu waziwazi; rasimu zimehifadhiwa.
+5292	Kutekeleza rasimu hizi kungeleta {0}. Rekebisha rasimu; zimehifadhiwa na kitabu hakijabadilika.
+5293	Wasifu wa uthibitishaji hauna {0}.
+5294	Umbizo la ndani ya mstari lililonakiliwa lina alama isiyotumika hapa.
+5295	Kila safu mlalo ya vibadala inahitaji safu wima tatu kamili zilizotenganishwa kwa vichupo.
+5296	Neno {0} lina vibadala vinavyopingana kwa {1}.
+5297	Chora kwenye aya ili uongeze wino.
+5298	Weka lugha halali, neno moja la chanzo na kibadala kinachoweza kutumika.
+5299	Maneno ya kufungamanisha lazima yasiwe tupu wala kuwa na nafasi tupu.
+5300	Weka istilahi isiyo tupu yenye herufi.
+5301	Mipangilio ya masahihisho ya taipografia ni batili.
+5302	Weka ruwaza halisi isiyo tupu na kibadala halali kwa kutumia zamani => mpya.
+5303	Jambo lililobainika halipendekezi kibadala hiki.
+5304	Chagua kwanza maandishi ya kuwekea kidokezo.
+5305	Chagua waziwazi angalau sahihisho moja kabla ya kuhakiki.
+5306	Chagua tagi halali ya lugha kwa masahihisho ya alama za kunukuu, ufungamanishaji wa maneno au OCR.
+5307	Hifadhi ya vitambulisho vya siri ya mfumo imekataa au imeshindwa kutimiza ombi.
+5308	Hifadhi ya vitambulisho vya siri ya mfumo haikujibu kwa wakati.
+5309	Jina la kitambulisho cha siri huwa na herufi za ASCII, tarakimu, vistariungio, mistari ya chini au nukta 1 hadi 64.
+5310	Mfumo huu hauna hifadhi salama ya vitambulisho vya siri, kwa hiyo siri haikuhifadhiwa.
+5311	Maktaba ya marejeleo imejibu kwa namna ambayo BookProof haisomi.
+5312	Maktaba ya marejeleo ya kompyuta husomwa kutoka kompyuta hii tu.
+5313	Programu ya maktaba ya marejeleo haijibu kwenye kompyuta hii.
+5314	Maktaba yangu
+5315	Maktaba hiyo ya marejeleo si miongoni mwa zile zinazotolewa na mtoa huduma huyu.
+5316	Ufunguo wa API ya Zotero hauruhusiwi kusoma maktaba yoyote.
+5317	Ufunguo wa API ya Zotero huwa na herufi na tarakimu tu.
+5318	Zotero imekataa ufunguo wa API. Hautatumwa tena hadi uunganishe kwa ufunguo halali.
+5319	Zotero imeiomba BookProof isubiri kabla ya kuuliza tena. Jaribu tena baada ya dakika chache.
+5320	API ya wavuti ya Zotero haifikiki. Angalia muunganisho wa intaneti.
+5321	Unganisha
+5322	Tenganisha
+5323	Angalia tena
+5324	Inatafuta Zotero kwenye kompyuta hii…
+5325	Zotero inaendeshwa na maktaba yake inaweza kusomwa.
+5326	Zotero haiendeshwi kwenye kompyuta hii.
+5327	Anzisha Zotero 7 au ya baadaye, kisha uangalie tena.
+5328	Zotero inaendeshwa lakini hairuhusu programu nyingine zisome maktaba yake.
+5329	Katika Zotero, fungua Settings, chagua Advanced na uwashe “Allow other applications on this computer to communicate with Zotero”, kisha uangalie tena.
+5330	Toleo hili la Zotero hujibu kwa namna ambayo BookProof haisomi.
+5331	Sasisha Zotero au BookProof, kisha uangalie tena.
+5332	Kitu kingine kimejibu mahali ambapo Zotero husikiliza.
+5333	Funga programu inayotumia lango 23119 au uanzishe upya Zotero, kisha uangalie tena.
+5334	BookProof husoma tu kutoka Zotero kwenye kompyuta hii na haibadilishi kamwe maktaba yako. Kutenganisha huhifadhi kila rekodi na nukuu ambayo tayari iko katika mradi.
+5335	Zotero imeunganishwa.
+5336	Zotero imetenganishwa; manukuu yaliyohifadhiwa hayajabadilika.
+5337	Zotero Desktop inaweza kuunganishwa katika programu ya kompyuta tu.
+5338	Maktaba
+5339	Mkusanyiko
+5340	Vipengee vyote
+5341	Tafuta kichwa, mtunzi, mwaka au kitambulisho
+5342	Pakia zaidi
+5343	Ongeza kwenye mradi
+5344	Ongeza kwenye mradi: {0}
+5345	Rekodi zinazoonyeshwa: {0} kati ya {1}.
+5346	Zotero haijibu. Rekodi zilizosomwa awali zinazoonyeshwa: {0} kati ya {1}.
+5347	Zotero haijibu, na hakuna rekodi iliyosomwa awali inayolingana.
+5348	Hakuna rekodi inayolingana.
+5349	{0} · katika mradi
+5350	Unganisha Zotero kwanza.
+5351	Zotero haijibu na maktaba zake bado hazijasomwa. Angalia muunganisho.
+5352	Rekodi zilizoongezwa kwenye mradi: {0}; zilizokuwepo tayari: {1}; zilizobadilika katika Zotero na kuachiwa Sasisha kutoka Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero ya wavuti
+5355	{0} ({1})
+5356	Zotero imekataa ufunguo. Rekodi zilizosomwa awali zinazoonyeshwa: {0} kati ya {1}.
+5357	Zotero imeiomba BookProof isubiri. Rekodi zilizosomwa awali zinazoonyeshwa: {0} kati ya {1}.
+5358	Zotero haiwezi kusomwa sasa, na hakuna rekodi iliyosomwa awali inayolingana.
+5359	Unda ufunguo kwenye zotero.org/settings/keys unaoweza kusoma maktaba yako na makundi unayonukuu, kisha uubandike hapa. Ruhusa ya kuandika haihitajiki.
+5360	Ufunguo wa API ya Zotero
+5361	Ufunguo wa API ya Zotero huwa na herufi na tarakimu tu.
+5362	Inaiuliza Zotero ufunguo huu unaweza kusoma nini…
+5363	API ya wavuti ya Zotero imeunganishwa kama {0}.
+5364	Zotero imekataa ufunguo huu: si sahihi, umebatilishwa au hauruhusiwi kusoma maktaba yoyote. Hautatumwa tena; unganisha kwa ufunguo halali.
+5365	Zotero imeiomba BookProof isubiri kabla ya kuuliza tena. Rekodi zilizosomwa awali bado zinapatikana; onyesha upya baada ya dakika chache.
+5366	API ya wavuti ya Zotero haifikiki. Rekodi zilizosomwa awali bado zinapatikana; onyesha upya muunganisho utakaporudi.
+5367	API ya wavuti ya Zotero imejibu kwa namna ambayo BookProof haisomi.
+5368	API ya wavuti ya Zotero haijaunganishwa.
+5369	Kumbuka ufunguo kwenye kifaa hiki
+5370	Kifaa hiki hakiipi BookProof hifadhi salama ya vitambulisho vya siri, kwa hiyo ufunguo hautakumbukwa: huhifadhiwa tu hadi BookProof ifungwe na hauandikwi kamwe kwenye diski.
+5371	Ufunguo unaokumbukwa huwekwa katika hifadhi salama ya vitambulisho vya siri ya mfumo huu (Credential Manager, Keychain au Secret Service) hadi utenganishe, na hutumwa kwa Zotero tu unapoonyesha upya. Vinginevyo ufunguo huhifadhiwa tu hadi BookProof ifungwe.
+5372	Hakuna Secret Service (kama GNOME Keyring au KWallet) inayojibu kupitia secret-tool katika kipindi hiki, kwa hiyo ufunguo hautakumbukwa: huhifadhiwa tu hadi BookProof ifungwe na hauandikwi kamwe kwenye diski.
+5373	BookProof husoma tu maktaba zako za Zotero. Haitumi kamwe maandishi ya kitabu wala kubadilisha maktaba yako. Kutenganisha huondoa ufunguo na huhifadhi kila rekodi na nukuu ambayo tayari iko katika mradi.
+5374	Ufunguo wa API ya wavuti ya Zotero unakumbukwa kwenye kifaa hiki. Onyesha upya ili uunganishe kwa ufunguo huo.
+5375	Ufunguo unakumbukwa kwenye kifaa hiki hadi utenganishe.
+5376	Hifadhi ya vitambulisho vya siri ya mfumo imekataa kuhifadhi ufunguo, kwa hiyo hautakumbukwa na utadumu tu hadi BookProof ifungwe.
+5377	Hifadhi ya vitambulisho vya siri ya mfumo imekataa kutoa ufunguo unaokumbukwa, kwa hiyo hakuna kilichotumwa kwa Zotero. Ruhusu ufikiaji kisha uonyeshe upya tena, au uunganishe kwa ufunguo.
+5378	API ya wavuti ya Zotero imetenganishwa, lakini hifadhi ya vitambulisho vya siri ya mfumo imekataa kuondoa ufunguo. BookProof haitautumia tena; ondoa kiingizo “{0}” huko.
+5379	API ya wavuti ya Zotero imetenganishwa na ufunguo wake umeondolewa; manukuu yaliyohifadhiwa hayajabadilika.
+5380	Hakuna ufunguo wa API ya wavuti ya Zotero uliohifadhiwa. Unganisha kwa ufunguo.
+5381	Unganisha API ya wavuti ya Zotero kwanza.
+5382	API ya wavuti ya Zotero inaweza kuunganishwa katika programu ya kompyuta tu.
+5383	Mradi hauna rekodi zilizosomwa kutoka Zotero.
+5384	Zilizobadilika katika Zotero: {0}; ambazo hazijabadilika: {1}; ambazo hazimo tena katika maktaba yake: {2}; ambazo hazijasomwa: {3}. Sasisha hubadilisha tu rekodi zilizobadilika, kama hatua moja inayoweza kutenduliwa, na huacha nyingine kama zilivyohifadhiwa.
+5385	Rekodi za mradi
+5386	Sasisha
+5387	Sasisha: {0}
+5388	imebadilika katika Zotero: {0}
+5389	haijabadilika
+5390	haimo tena katika maktaba yake ya Zotero; rekodi iliyohifadhiwa inabaki
+5391	haijasomwa kwa sababu maktaba yake haikuweza kusomwa; rekodi iliyohifadhiwa inabaki
+5392	Rekodi zilizosasishwa kutoka Zotero: {0}; ambazo hazipo tena huko: {1}, ambazo hazijasomwa: {2}, zote zimeachwa kama zilivyohifadhiwa. Onyesha upya hutoa manukuu tena.
+5393	aina
+5394	kichwa
+5395	tarehe
+5396	chapa
+5397	lugha
+5398	chapisho mama
+5399	watunzi
+5400	toleo

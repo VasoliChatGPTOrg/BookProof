@@ -1,0 +1,300 @@
+2701	Malplena valoro heredas la metadatumojn de la libro.
+2702	Superrego de takso
+2703	Malplena valoro heredas la Calibre-takson de la libro. Steloj de 0 ĝis 5, ekzemple 4.5.
+2704	Superrego de serio
+2705	Malplena valoro heredas la metadatumojn de la libro.
+2706	Superrego de numero en serio
+2707	Malplena valoro heredas la metadatumojn de la libro.
+2708	Superrego de temvortoj
+2709	Malplena valoro heredas la metadatumojn de la libro.
+2710	Superrego de titolo
+2711	Malplena valoro heredas la metadatumojn de la libro.
+2712	Superrego de ordiga formo de titolo
+2713	Malplena valoro heredas la metadatumojn de la libro.
+2714	Minimuma linialto
+2715	Egallarĝa familio
+2716	Grando de egallarĝa tiparo
+2717	Forigi spacon inter alineoj
+2718	Unua presita numero
+2719	Ŝovo de neparaj / paraj paĝoj
+2720	Pozitivaj valoroj movas neparajn paĝojn dekstren kaj parajn paĝojn maldekstren.
+2721	malŝaltita
+2722	ŝaltita
+2723	Orientiĝo
+2724	Minimumo de orfaj linioj
+2725	Pliaj forigotaj CSS-ecoj
+2726	Profilo de eliga aparato
+2727	Detala mapo de paĝnumeroj
+2728	Unu instrukcio en ĉiu linio aŭ inter punktokomoj; # komencas komenton. Numerado laŭ fizika paĝo: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variantoj: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Spegulado: align = outside, inside aŭ center. Ŝablonoj povas nomi ankaŭ {{physical}} kaj {{historical}}. Nenio en la mapo estas rulata.
+2729	Tranĉformato
+2730	Densigi eligon
+2731	Normkonformeco de eligo
+2732	Cela DPI de bildoj (0 = originala)
+2733	JPEG-kvalito de respecimenitaj bildoj
+2734	Konservi hiperligilojn
+2735	PDF-skemo / legosignoj
+2736	Legebla intera kodo
+2737	PDF kun strukturmarkoj
+2738	Preferi kovrilbildon de fonto
+2739	Ŝaltite, la anstataŭa bildo estas presata nur por libro sen propra kovrilpaĝo; malŝaltite, ĝi anstataŭas la kovrilpaĝon de la libro.
+2740	Konservi tipargrandojn de fonto
+2741	Generi presitan indekson
+2742	Uzi dimensiojn de eliga aparato
+2743	Por PDF destinita al aparato, ne al fizika presado.
+2744	Interpunkcio
+2745	Paĝintervalo
+2746	Propra paĝintervalo
+2747	La paĝoj de elekto, kiel la antaŭrigardo nombras ilin, ekde 1. 5-9, 12 skribas la paĝojn de 5 ĝis 9 kaj la paĝon 12, 20- skribas la paĝon 20 kaj ĉion post ĝi, kaj -4 skribas la unuajn kvar paĝojn.
+2748	Kion skribas Eksporti PDF: ĉiujn paĝojn, la paĝon montratan de la antaŭrigardo, aŭ la paĝojn nomitajn en la propra paĝintervalo. La enpaĝigo kaj la paĝnumeroj restas tiuj de la tuta presaĵo. Sur folioj la eligo estas ĉiu folio, kiu portas unu el la paĝoj, kun ambaŭ siaj flankoj.
+2749	Forigi unuan bildon
+2750	Ripari sinsekvajn nivelojn de intertitoloj
+2751	Senserifa familio
+2752	Normaligi scenŝanĝojn
+2753	Anstataŭaĵo de scenŝanĝo
+2754	Serifa familio
+2755	Orientiĝo de folio
+2756	Fizika folio
+2757	Grando de paĝoj sur folio
+2758	Adapti al folio egale skalas la paĝojn, supren aŭ malsupren, por plenigi la areon, kiun la presilo povas presi. La foliovido kaj la antaŭpresa kontrolo indikas la skalon. Je vera grando nenio estas skalata.
+2759	Paĝoj en kajero
+2760	Uzata de la propra kajero: oblo de kvar, ĉar ĉiu faldita folio portas kvar paĝojn.
+2761	Baza grando
+2762	Skalo de tipargrandoj
+2763	Grandoj, al kiuj rilatas la logikaj tiparŝtupoj.
+2764	Nenumeritaj komencaj paĝoj
+2765	Konservi enliniajn stilojn de fonto
+2766	regulo @page
+2767	regulo por p
+2768	regulo por html aŭ body
+2769	Post alineo
+2770	Antaŭ alineo
+2771	Komenca loko de legado (XPath)
+2772	Ŝanĝita de {0}
+2773	Ekskludas {0}, kiu ankaŭ estas ŝaltita: la presaĵo aplikas neniun el ili
+2774	Eksplicite malplena aŭ nula en la profilo; anstataŭas {0}
+2775	El la CSS de la libro ({1}): {0}
+2776	De la eliga aparato: {0}
+2777	De la paĝodirekto de la libro: {0}
+2778	Heredita (defaŭlte {0})
+2779	Ŝanĝas nur, kiel la interfaco montras valorojn; la presaĵo ne uzas ĝin
+2780	Agordita en la profilo; anstataŭas {0} el la CSS de la libro
+2781	Agordita en la profilo; anstataŭas {0} de la paĝodirekto de la libro
+2782	La valoro {0} de la profilo ne estas akceptata kaj havas neniun efikon. {1}
+2783	Agordita en la profilo
+2784	Efikas nur, dum {0} estas ŝaltita
+2785	Efikas nur, dum {0} estas “{1}”
+2786	El la CSS de la libro: {0}, ĉar “{1}” estas ŝaltita. La valoro {2} de la profilo ne validas.
+2787	De la eliga aparato: {0}, ĉar “{1}” estas ŝaltita. La valoro {2} de la profilo ne validas.
+2788	{0}: {1}. Konservita en la presprofilo; la presaĵo de la revizio uzas ĝin.
+2789	Enkorpigi nur subarojn de tiparoj
+2790	Inkluzivi rekonitajn ĉapitrojn
+2791	Permesi samajn etikedojn kun malsamaj celoj
+2792	Ekskludi titolojn (regula esprimo)
+2793	XPath de nivelo 1
+2794	XPath de nivelo 2
+2795	XPath de nivelo 3
+2796	Maksimumo de rezervaj ligiloj en enhavtabelo
+2797	Fonto de enhavtabelo
+2798	Presebla enhavo
+2799	Sojlo de rezervaj ligiloj
+2800	Intertitolo de enhavo
+2801	Transliterumado
+2802	Montrataj mezurunuoj
+2803	Kunigi rompitajn liniojn
+2804	Faktoro de liniokunigo
+2805	Protokolnivelo
+2806	Minimumo de vidvinaj linioj
+2807	La CSS de la libro difinas neniun el ĉi tiuj presaj agordoj.
+2808	La CSS de la libro difinas {0}. Agordo, kiun la profilo ne difinas, heredas ĝin.
+2809	Stilfolioj pli longaj ol {1} signoj ne estas konsiderataj: {0}.
+2810	Enhavo kaj indekso
+2811	Kovrilo kaj metadatumoj
+2812	CSS kaj stiloj
+2813	Diagnozo
+2814	Tiparoj
+2815	Heŭristikoj
+2816	Kategorio de presaj agordoj
+2817	Paĝaranĝo
+2818	Alineoj
+2819	PDF-agordoj
+2820	Kolumntitoloj kaj paĝopiedoj
+2821	Folio kaj bindado
+2822	Rekono de strukturo
+2823	Normaligo de teksto
+2824	Transformaj reguloj
+2825	Ŝanĝi {0}
+2826	{0} ({1}): la valoro {2} ne estas akceptata, do la kampo heredas
+2827	{0}: agordo ne subtenata, konservita senŝanĝe
+2828	Ĉi tiuj kampoj havas neniun efikon ĉi tie kaj estas reskribataj senŝanĝe ĉe eksporto. Elektu rifuzitan valoron por montri ĝian kampon; Enter movas al ĝi.
+2829	Trovaĵoj en profilo ({0})
+2830	Grupo de presaj agordoj
+2831	Konservi ĉi tiun kategorion, kiam alia presa rubando malfermiĝas
+2832	Nur ŝanĝitaj agordoj
+2833	Neniu libro estas malfermita, do la agordoj heredas nur de la aparato kaj la defaŭltaj valoroj.
+2834	Neniu presa agordo kongruas.
+2835	La paĝoj de la libro iras de dekstre maldekstren, do ĝi estas bindita ĉe sia dekstra rando, krom se la profilo difinas la randon.
+2836	Refari ŝanĝon de presa agordo
+2837	Refari ŝanĝon de presa agordo: {0}
+2838	Restarigi kategorion
+2839	Restarigi {0}
+2840	Restarigi grupon
+2841	Transformaj reguloj konservitaj en la profilo: {0}. Oni redaktas ilin per la komandoj de reguloj por teksto, CSS kaj HTML (issues #454–#456).
+2842	Trovi presan agordon
+2843	Konservita en la presprofilo “{0}”. La presaĵo de la revizio estas enpaĝigata laŭ ĉi tiuj agordoj, krom tiuj, kies kampo diras, ke la presaĵo ankoraŭ ne aplikas ilin.
+2844	Malfari ŝanĝon de presa agordo
+2845	Malfari ŝanĝon de presa agordo: {0}
+2846	{0}: ne subtenata, konservita senŝanĝe
+2847	Lokoj sen paĝo: {0}.
+2848	La paĝoj estas presataj je {0} % de sia grando por konveni al la folio.
+2849	Paĝoj en la lasta kajero: {0} el {1}.
+2850	Partoj de libro
+2851	Paĝaranĝo
+2852	Preparado
+2853	Presa eligo
+2854	Tipografio
+2855	Normaligo de teksto, heŭristikoj kaj rekono de strukturo denove heredas.
+2856	La projekto uzas la konservitan presprofilon “{0}”.
+2857	Ne eblis konservi la presprofilon.
+2858	La presprofilo “{0}” estas kopio de la antaŭa.
+2859	La presprofilo “{0}” estas konservita kun viaj antaŭagordoj.
+2860	Presprofilo
+2861	Nova presprofilo “{0}”: ĉiu agordo heredas.
+2862	{0} ne estis ŝanĝita: {1}
+2863	{0} estas en la inspektilo de presaj agordoj.
+2864	Uzi profilon “{0}”
+2865	Antaŭe: Originalo
+2866	Antaŭe: profilo antaŭ “{0}”
+2867	Ne eblis krei la komparotan presaĵon: {0}
+2868	{0} bezonas la Originalon aŭ presan agordon ŝanĝitan en ĉi tiu projekto por havi ion, kun kio kompari la presaĵon.
+2869	Estas nenio, kun kio kompari la presaĵon: la projekto havas nek Originalon nek pli fruan profilon.
+2870	La presdiagnozo estis konservita en {0}.
+2871	La presdiagnozo ne estis konservita: {0}
+2872	Enpaĝigado de la presaĵo…
+2873	La libro, la malnetoj, la presprofilo aŭ la presa vido ŝanĝiĝis. Reprovu.
+2874	Avertoj de la antaŭpresa kontrolo: {0}.
+2875	PDF eksportita al {1}; paĝoj: {0}.
+2876	PDF eksportita al {1}; folioflankoj: {0}.
+2877	Ne eblis krei la presan antaŭrigardon: {0}
+2878	Presado bezonas la surtablan aplikaĵon; ĉi tiu versio havas neniun presmotoron.
+2879	La presraporto estis konservita en {0}.
+2880	La presraporto ne estis konservita: {0}
+2881	{0} estis enkorpigita en la presprofilon.
+2882	Ne eblis enkorpigi la kovrilon. {0}
+2883	Enkorpigi kovrilon el dosiero…
+2884	Presprofilo “{0}” eksportita al {1}.
+2885	Importi profildosieron…
+2886	Presprofilo “{0}” importita el {1}.
+2887	Ne eblis importi {0}: {1}
+2888	La presaĵo aplikas la PDF- kaj diagnozajn agordojn, kiujn la profilo difinas: {0}.
+2889	Presilo
+2890	Flankoj de papero
+2891	Papero
+2892	Skalado
+2893	Adapti al papero
+2894	Presi
+2895	Neniu presilo disponeblas ĉi tie. Eksporti PDF konservas la saman presaĵon en dosieron, kiun ĉiu programo povas presi.
+2896	Demandado de la presilo pri ĝiaj ebloj…
+2897	Unu flanko
+2898	Ambaŭ flankoj, turnitaj laŭ la longa rando
+2899	Ambaŭ flankoj, turnitaj laŭ la mallonga rando
+2900	Kiel la paĝoj, {0}
+2901	La papero en la presilo
+2902	La paĝoj, {0}, estas pli grandaj ol la papero kaj perdas siajn randojn je vera grando.
+2903	La paĝoj, {0}, estas pli malgrandaj ol la papero kaj estas presataj en ĝia mezo.
+2904	Ĉi tiu presilo lasas {0} {2} laŭ la randoj malplenaj, pli ol la {1} {2}, kiujn la profilo supozas.
+2905	Ĉi tiu presilo ne mem turnas la paperon, do ĝi presas sur unu flanko.
+2906	La antaŭa presaĵo ankoraŭ estas sendata al la presilo.
+2907	Ne presita: {0}
+2908	La presaĵo estis sendita al {0}.
+2909	La presaĵo estis transdonita al la presa dialogo de ĉi tiu aparato.
+2910	Enpaĝigado de la presaĵo…
+2911	Sendado de la presaĵo…
+2912	La enpaĝigo de la presaĵo estis haltigita. Ĝi rekomenciĝos ĉe la sekva ŝanĝo de la libro aŭ la profilo.
+2913	Neniu tiparo havas signobildon por “{0}” (U+{1}); la paĝo montras malplenan skatolon anstataŭe.
+2914	La profilo postulas PDF/UA-1, kiu bezonas la lingvon de la teksto, sed nek la libro nek la profilo indikas ĝin; la dosiero havas strukturmarkojn, sed ne deklaras PDF/UA-1.
+2915	{0} La presaĵo ne uzas ĉi tiun tipardosieron de la libro kaj kompostas ĝian tekston per rezerva tiparo.
+2916	Ne eblas uzi la tipardosieron “{0}” de la libro: ĝi estas difektita, ĉifrita aŭ de speco, kiun BookProof ne subtenas. La presaĵo kompostas ĝian tekston per rezerva tiparo.
+2917	La tipardosiero “{0}” de la libro indikas neniujn rajtojn de enkorpigo, kiujn BookProof povas legi. La presaĵo uzas ĝin sen konfirmo, ke ĝia permesilo permesas enkorpigon.
+2918	La enhava ero “{0}” kondukas al neniu loko en la presita libro; ĝi havas neniun paĝon.
+2919	La enhava filtrilo “{0}” ne estas uzebla regula esprimo; neniu ero estis ellasita.
+2920	La paĝetikedoj de la presita enhavo ne stabiliĝis: la paĝoj, kiujn iuj eroj nomas, povas diferenci de la paĝoj, al kiuj ili kondukas.
+2921	{0} jam estas Unikoda teksto; la eniga signokodo {1} ne estas aplikata al ĝi.
+2922	Ne eblas legi {0} kiel {1}; ĝi presiĝas laŭ sia propra deklaro.
+2923	La profilo malŝaltas la enkorpigon aŭ la subarigon de tiparoj. La PDF tamen enkorpigas subarojn de la uzataj tiparoj.
+2924	La skalo de tipargrandoj devas listigi grandojn en punktoj, la plej malgrandan unue; ilia nombro devas esti {0}. La defaŭlta skalo estas uzata.
+2925	La piednoto “{0}” de {1} estas pli alta ol la piedo de paĝo, kaj la presaĵo ne povas dividi ĝin, do ĝi mankas en la presaĵo. Metu la piednotojn post la ĉapitron, post la libron aŭ ĉe ilian fonton.
+2926	La piednoto “{0}” en {1} presiĝis sur la PDF-paĝo {2}. Ĝia unua referenco estas sur la PDF-paĝo {3}.
+2927	La vortdivido estas ŝaltita, sed iu teksto havas neniun deklaritan lingvon. Tiuj vortoj estas dividataj nur tie, kie la teksto enhavas nedevigajn dividstrekojn.
+2928	La aŭtomata vortdivido trovis neniujn dividlokojn en la provitaj vortoj por la lingvo {0}.
+2929	La indekso listigas la terminon “{0}” en pluraj eroj ({1}); la presita indekso kunigas iliajn paĝojn sub unu ero.
+2930	La presita indekso estas ŝaltita, sed la libro markas neniun indeksan terminon; neniu indekso estas presata.
+2931	La indeksa ero “{0}” nomas lokon, kiu ne estas en la presita libro; ĝi havas tie neniun paĝon.
+2932	La indeksa ero “{0}” denove montras al {1}, kiun pli frua lokindiko jam nomas; la presita indekso nomas tiun paĝon unufoje.
+2933	La indeksa ero “{0}” montras al {1}, kie la libro markas neniun indeksan terminon; la presita indekso ellasas tiun paĝon.
+2934	La paĝetikedoj de la presita indekso ne stabiliĝis: la paĝoj, kiujn iuj eroj nomas, povas diferenci de la paĝoj de iliaj terminoj.
+2935	La libro havas neniun indeksan sekcion; la presita indekso staras en propra dokumento post la lasta, sub la indeksa intertitolo de la profilo.
+2936	{0} La presaĵo kompostas tekston per ĉi tiu instalita tiparo, kaj la motoro ne povas ellasi el la PDF tiparon, per kiu ĝi desegnas. Elektu alian tiparon, antaŭ ol distribui la PDF.
+2937	PDF enhavas XMP-metadatumojn nur kun eldondato, do ĉi tiuj eligaj kampoj ne estas skribataj en la PDF: {0}.
+2938	PDF/A permesas nur la metadatumskemojn, kiujn ĝi deklaras, do ĉi tiuj eligaj kampoj ne estas skribataj en la PDF: {0}.
+2939	La nota referenco “{0}” en {1} kondukas al neniu noto de la presita libro; ĝia ligilo kondukas nenien.
+2940	La nota referenco “{0}” en {1} kondukas al identigilo, kiun portas pluraj elementoj ({2}) de ĝia dokumento; la presaĵo ligas ĝin al la unua el ili.
+2941	La eliga lingvo de la profilo ne estas lingvokodo kiel “sr-Latn”. La lingvo de la libro estas uzata.
+2942	La profilo ŝaltas kaj “neniu spaco inter alineoj” kaj “malplena linio inter alineoj”. Ili ekskludas unu la alian, do neniu el ili validas.
+2943	La presaĵo ne aplikas la agordon “{0}” tiel, kiel la profilo difinas ĝin: ĉi tiu versio ne kapablas tion.
+2944	CSS-reguloj en la presprofilo postulas konservi enliniajn stilojn.
+2945	La heŭristikoj ne povis legi {0}; ĝi presiĝas kiel skribita.
+2946	La tajpitaj deŝovoj restas en la presaĵo kiel skribitaj, ĉar ne eblis agordi ilian CSS-deŝovon: {0}
+2947	Heŭristikaj proponoj ne sufiĉe certaj por aŭtomata apliko al la presaĵo: {0}; trarigardu ilin per Heŭristika traktado.
+2948	Nur tekstaj reguloj en la presprofilo subtenas regulajn esprimojn.
+2949	Presa regulo {0}
+2950	La presa regulo {0} ne estis aplikita. {1}
+2951	La paĝokapo aŭ paĝopiedo ne havas sufiĉan lokon: la marĝeno ne sufiĉas ĉe ĝia deŝovo, aŭ ĝia teksto estas pli larĝa ol la teksta areo.
+2952	La paĝokapo aŭ paĝopiedo nomas “{0}”, kiu ne estas ĵetono; ĝi estas presata kiel skribita.
+2953	Mallongigaj deklaroj en {1} konservitaj kiel skribitaj, ĉar ilia valoro ne estas certe disigebla: {0}.
+2954	Linialtoj en {1}, kiuj ne kompareblis kun la minimuma linialto kaj estis konservitaj kiel skribitaj: {0}.
+2955	Mallongigaj deklaroj en {1}, kiuj konservas sian koloron, ĉar la kolorfiltrilo ne forigas kolorojn el mallongigoj, kiujn ĝi ne disvolvas: {0}.
+2956	{0}, linioj {1}
+2957	{0} ne ligas la samajn stilfoliojn kiel la unua dokumento; en la presa enpaĝigo ĉiu stilfolio validas por la tuta libro.
+2958	La presa enpaĝigo ne povas desegni la bildon {0}.
+2959	La presa enpaĝigo ne povas ŝargi {0}; tio, kio referencas al ĝi, estas presata sen ĝi.
+2960	Ne eblas malkodi {0} per la signokodo, kiun ĝi deklaras; ĝi ne estas presata.
+2961	{1} havas enhavon, kiun la presaĵo ne povas komposti laŭ la intenco de la libro: <{0}>, {2}×. Komparu la presitajn paĝojn kun la libro.
+2962	Formulo en {0} estas pli larĝa ol sia paĝo, kiu fortranĉas ĝin.
+2963	La teksto “{0}” estas fortranĉita de la skatolo, kiu enhavas ĝin.
+2964	La presa enpaĝigo ne aplikas la atributojn {1} de la radika aŭ korpa elemento de {0}.
+2965	La legordo listigas {0}, kiun la libro ne enhavas; ĝi ne estas presata.
+2966	La antaŭagordo de marĝenoj “{0}” ne estas konata; la paĝoj uzas la marĝenojn “{1}”.
+2967	La ŝovo de neparaj/paraj paĝoj movas la tekston {0:0.#} pt trans la tranĉrandon; tiu marĝeno presiĝas kiel nulo.
+2968	Enhavo
+2969	Indekso
+2970	Notoj
+2971	La esprimo de legokomenco “{0}” elektas neniun elementon; la PDF malfermiĝas ĉe sia unua paĝo.
+2972	La identeco de la kalibra ankro estas plursenca.
+2973	Piednoto {0}
+2974	Nenumera presita etikedo postulas kalibron.
+2975	La rilatigo ne donas pozitivan fizikan PDF-paĝnumeron.
+2976	Trairo de projekcio bezonas dokumenton.
+2977	La identeco de la fonta markilo estas plursenca.
+2978	La fonta markilo mankas.
+2979	Nereferencata noto {0}
+2980	Konservita kunsendaĵo de la projekto konfliktas kun aktuala ero: {0}
+2981	La prinotoj intertempe ŝanĝiĝis; reprovu.
+2982	Apliku aŭ forĵetu la malnetojn, antaŭ ol anstataŭigi libron.
+2983	Apliku aŭ forĵetu la malnetojn de {0} antaŭ Malfari aŭ Refari de aplikitaj ŝanĝoj.
+2984	La bufro apartenas al alia seanco.
+2985	Konservu kongruan kopion kun alia dosiernomo. La originala projekto estas protektata kontraŭ superskribo.
+2986	Korektu la nevalidajn malnetojn de la fonto, antaŭ ol redakti ĉi tiun enhavon.
+2987	Konflikto de malneto en {0}; reŝargu aŭ forĵetu la malneton.
+2988	La historio de la malneto ne plu kongruas kun la fonto.
+2989	{0} havas nevalidan malneton. Korektu aŭ forĵetu ĝin, antaŭ ol la Revizio ŝanĝiĝos; validaj malnetoj estas aplikataj kun la ŝanĝo.
+2990	La inko intertempe ŝanĝiĝis; reprovu.
+2991	Nevalida manifesto de projekto.
+2992	Nevalidaj agordoj de laborspaco; la defaŭltaj vidoj estis restaŭritaj.
+2993	Mankanta libro: {0}
+2994	Ĉe tiu flanko estas neniu libro por forigi.
+2995	Ne projekto de BookProof.
+2996	Unue malfermu libron.
+2997	Unue malfermu reviziitan EPUB.
+2998	Unue malfermu revizion.
+2999	La revizio, la malnetoj aŭ la profilo ŝanĝiĝis. Antaŭrigardu la optimumigon denove.
+3000	La kompara amplekso de la projekto ne estas subtenata. La projekto estis nek malfermita nek ŝanĝita.

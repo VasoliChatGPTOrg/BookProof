@@ -12,14 +12,14 @@
 2712	Your own title sort
 2713	If e dey empty, e go take am from di book metadata.
 2714	Smallest line height
-2715	Monospace family
-2716	Monospace size
+2715	Family for monospace
+2716	Size for monospace
 2717	Comot space between paragraph
 2718	First number wey go print
 2719	Shift for odd / even page
 2720	Plus value dey carry odd page go right and even page go left.
-2721	e off
-2722	e on
+2721	dey off
+2722	dey on
 2723	How page stand
 2724	Smallest line for page bottom
 2725	Oda CSS property dem to comot
@@ -27,7 +27,7 @@
 2727	Page number map wey deep
 2728	One statement for each line or between semicolon; # dey start comment. Number by real page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variant dem: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. For mirror: align = outside, inside or center. Template dem fit call {{physical}} and {{historical}} too. Nothing inside di map dey run.
 2729	Size afta cutting
-2730	Compress output
+2730	Compress di output
 2731	Standard wey output go follow
 2732	Target DPI for image (0 = original)
 2733	JPEG quality of image wey resample
@@ -48,10 +48,10 @@
 2748	Wetin Export PDF dey write: all di page dem, di page wey di preview dey show, or di page dem wey you call for your own page range. Di layout and di page number go stay like for di whole print. For sheet, di output na evri sheet wey carry one of di page dem, wit im two side.
 2749	Comot first image
 2750	Repair heading level wey jump
-2751	Sans-serif family
+2751	Family for sans-serif
 2752	Make scene break regular
 2753	Replacement for scene break
-2754	Serif family
+2754	Family for serif
 2755	How sheet stand
 2756	Real sheet
 2757	Page size for di sheet
@@ -102,7 +102,7 @@
 2802	Unit wey go show
 2803	Join broken line dem
 2804	Factor to join line
-2805	Log level
+2805	Level of log
 2806	Smallest line for page top
 2807	Di book CSS no tok any of dis print setting dem.
 2808	Di book CSS tok {0}. Setting wey di profile no set go take am from there.
@@ -139,10 +139,10 @@
 2839	Set {0} back
 2840	Set group back
 2841	{0} transform rule dey inside di profile. You fit edit dem wit di Text, CSS and HTML rule command dem (issue #454–#456).
-2842	Find print setting
+2842	Find setting for print
 2843	E dey inside di print profile “{0}”. Di print of di Revision dey use dis setting dem, except di ones wey dia field tok say di print neva dey apply dem.
-2844	Undo print setting change
-2845	Undo print setting change: {0}
+2844	Undo change for print setting
+2845	Undo change for print setting: {0}
 2846	{0}: we no dey support am; we keep am as e dey
 2847	Position wey no get page: {0}.
 2848	Di page dem dey print at {0} % of dia size to fit di sheet.
@@ -152,7 +152,7 @@
 2852	Prepare book
 2853	Output for print
 2854	Typography
-2855	Text regular, heuristic dem and structure detection don go back to default.
+2855	Setting dem for regular text, heuristic and structure don go back to default.
 2856	Di project dey use di print profile “{0}” wey you keep.
 2857	We no fit store di print profile.
 2858	Print profile “{0}” na copy of di one wey dey bifor.
@@ -180,9 +180,9 @@
 2880	We no save di print report: {0}
 2881	We don embed {0} inside di print profile.
 2882	We no fit embed di cover. {0}
-2883	Embed cover from file…
+2883	Embed cover wey dey file…
 2884	We don export print profile “{0}” to {1}.
-2885	Import profile file…
+2885	Import file of profile…
 2886	We don import print profile “{0}” from {1}.
 2887	We no fit import {0}: {1}
 2888	Di print dey apply di PDF and diagnostics setting dem wey di profile tok: {0}.
@@ -194,7 +194,7 @@
 2894	Print am
 2895	No printer dey available here. Export PDF go save di same print to one file, and any program fit print am.
 2896	We dey ask di printer wetin e get…
-2897	One side
+2897	Only one side
 2898	Two side, turn am for di long edge
 2899	Two side, turn am for di short edge
 2900	Like di page dem, {0}
@@ -229,7 +229,7 @@
 2929	Di index list di term “{0}” for {1} entry; di printed index dey join dia page dem under one entry.
 2930	Di printed index dey on, but di book no mark any index term; no index go print.
 2931	Di index entry “{0}” dey call place wey no dey di printed book; e no get page there.
-2932	Di index entry “{0}” dey point again to {1}, wey anoda exact place bifor am don call; di printed index go call dat page only once.
+2932	Di index entry “{0}” dey point again to {1}, wey anoda exact place don call already; di printed index go call dat page only once.
 2933	Di index entry “{0}” dey point to {1}, wia di book no mark any index term; di printed index go leave dat page out.
 2934	Di page label dem for di printed index no settle: di page wey some entry call fit different from di page of dia term.
 2935	Di book no get index section; di printed index dey stand for im own document afta di last one, under di index heading of di profile.

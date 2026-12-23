@@ -151,7 +151,7 @@
 3151	Gendan arvet korrektur
 3152	Undtag markeringen fra korrektur
 3153	Løbende kontrol er sat på pause, fordi kladden er ugyldig.
-3154	Venter på gyldig tekst i revisionen at kontrollere.
+3154	Venter på gyldig tekst i revisionen, der kan kontrolleres.
 3155	Dette fund er allerede accepteret eller ignoreret.
 3156	Originalen og PDF'en er skrivebeskyttede. Gå til fundet i revisionen for at rette eller ignorere det.
 3157	Ignorer alle
@@ -182,7 +182,7 @@
 3182	ikke kørt endnu
 3183	forældet; kør den igen
 3184	aktuel, advarsler: {0}
-3185	Opmærksomhed
+3185	Bør ses efter
 3186	Blokerer eksport
 3187	Klar
 3188	Eksporten er mulig. Punkter, der kræver opmærksomhed: {0}.

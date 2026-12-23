@@ -27,7 +27,7 @@
 2127	Die Datei ist kein OPF-Paketdokument.
 2128	Die OPF-Datei enthält keine Metadaten, die ein Druck verwendet.
 2129	Druck-CSS, Zeile {0}: @import wird nicht verwendet, weil Druck-CSS kein weiteres Stylesheet lädt.
-2130	Das Druck-CSS enthält einen Block, eine Zeichenfolge, einen Kommentar oder eine Klammer ohne Ende; es wird insgesamt nicht verwendet.
+2130	Im Druck-CSS ist ein Block, eine Zeichenfolge, ein Kommentar oder eine Klammer nicht geschlossen; es wird insgesamt nicht verwendet.
 2131	Druck-CSS, Zeile {0}: „{1}“ wird nicht verwendet, weil Druck-CSS keine Ressourcen nennen darf.
 2132	Druck-CSS, Zeile {0}: {1} wird nicht verwendet. Druck-CSS akzeptiert Stilregeln, @media, @supports und @page.
 2133	Druck-CSS, Zeile {0}: „{1}“ wird nicht verwendet, weil es ein Skript ausführen könnte oder seinen Wert hinter einer Escape-Sequenz verbirgt.
@@ -249,14 +249,14 @@
 2349	Originalgröße
 2350	Transformationsregel hinzufügen
 2351	Erweiterte PDF-Einstellungen
-2352	Druckausrichtung: zentriert
-2353	Druckausrichtung: Blocksatz
-2354	Druckausrichtung: links
-2355	Druckausrichtung: rechts
+2352	Text im Druck: zentriert
+2353	Text im Druck: Blocksatz
+2354	Text im Druck: linksbündig
+2355	Text im Druck: rechtsbündig
 2356	Alle Transformationsregeln
 2357	Bindekante
 2358	Anschnitt und Druckerränder
-2359	Lange Wörter trennen
+2359	Lange Wörter umbrechen
 2360	Spaltenabstand
 2361	Spalten
 2362	Vorher und nachher
@@ -279,10 +279,10 @@
 2379	Stile filtern
 2380	Erstes Bild und Alternativtext
 2381	Erstzeileneinzug im Druck
-2382	Seite einpassen
+2382	An Seite anpassen
 2383	Druckschriftart
 2384	Druckschriftgröße erhöhen
-2385	Schriftskala, Schriftfamilien und Einbettung
+2385	Größenskala, Schriftfamilien und Einbettung
 2386	Druckschriftgröße verringern
 2387	Druckschriftgröße
 2388	Fußzeile

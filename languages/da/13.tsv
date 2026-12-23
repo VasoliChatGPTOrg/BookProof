@@ -31,7 +31,7 @@
 3631	Dette dokument er ikke med i bogens læserækkefølge (spine), så en kildehenvisning i det ville hverken blive nummereret eller komme med i litteraturlisten. Tilføj kildehenvisningen i et dokument i læserækkefølgen.
 3632	Anvend eller kassér kladden til {0}, før du opdaterer kildehenvisningerne; opdateringen omskriver dokumentet.
 3633	Bogen har ingen kildehenvisninger i læserækkefølgen og ingen genereret litteraturliste, så der er intet at opdatere. Tilføj eller tilknyt først kildehenvisninger.
-3634	Bogen eller dens kildehenvisninger er ændret, siden opdateringen blev vist. Opdater igen for at gennemgå de aktuelle ændringer.
+3634	Bogen eller dens kildehenvisninger er ændret, siden opdateringen blev forhåndsvist. Opdater igen for at gennemgå de aktuelle ændringer.
 3635	Henvisningsstilen gengiver ingen tekst for disse poster. Vælg andre poster, eller tilføj deres metadata.
 3636	Kun en markering inden for ét afsnit, som omfatter hele inline-elementer uden ID'er og uden henvisningstekst, kan erstattes. Tilføj i stedet kildehenvisningen ved tekstmarkøren.
 3637	Projektets henvisningsstil ”{0}” er ikke tilgængelig i denne BookProof. Vælg en anden stil; henvisningsteksten i bogen er uændret.
@@ -120,7 +120,7 @@
 3720	Markér den tekst, der skal citeres, i et af revisionens dokumenter i læserækkefølgen uden at dele et tag.
 3721	Projektets referencesystemer bruger formatversion {0}; denne BookProof læser version {1}. Åbn projektet i en nyere BookProof.
 3722	En parallel forbinder tekststeder i to forskellige værker. Bekræft i stedet en korrespondance, når det gælder to skemaer for ét værk.
-3723	Det godkendte gennemgangsbatch er ændret. Vis det aktuelle omfang igen.
+3723	Det godkendte gennemgangsbatch er ændret. Forhåndsvis det aktuelle omfang igen.
 3724	Vælg en kildefil til dette gennemgangsbatch.
 3725	Åbn en original og en revision, før du gennemgår en ændring.
 3726	Sessionen blev ændret, mens forskellen blev rettet. Dit aktuelle arbejde er bevaret; sammenlign igen.

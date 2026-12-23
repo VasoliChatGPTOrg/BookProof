@@ -43,7 +43,7 @@
 943	Omslagafbeelding
 944	Het boek vermeldt geen omslagafbeelding.
 945	Metadata van boek
-946	Maken van paginamarkeringen
+946	Uit paginamarkeringen maken
 947	Label
 948	Item {0}: {1}
 949	Doel
@@ -187,7 +187,7 @@
 1087	Selecteer eerst een bestand van de revisie in Boek.
 1088	Sectie-einde
 1089	Verwijzingen naar het geselecteerde bestand zoeken
-1090	Bevindingen vermelden wat er ontbreekt en waar; er wordt geen beschrijving bedacht. Het contrast wordt gecontroleerd voor de kleuren die het boek opgeeft; tekst zonder kleur geldt als zwart, een pagina als wit. Controleer tekst over afbeeldingen en in doorzichtige kleuren met het oog.
+1090	Bevindingen vermelden wat er ontbreekt en waar; er wordt geen beschrijving bedacht. Het contrast wordt gecontroleerd voor de kleuren die het boek opgeeft; tekst zonder kleur geldt als zwart, een pagina als wit. Controleer tekst over afbeeldingen en in doorzichtige kleuren visueel.
 1091	Toegankelijkheidscontrole: fouten: {0}, waarschuwingen: {1}.
 1092	Herhaalde kop op hetzelfde niveau
 1093	Lege kop

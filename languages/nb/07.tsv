@@ -121,7 +121,7 @@
 1921	Tilpass til siden
 1922	Manuelt PDF-referanserektangel er angitt · ingen verifisering er registrert
 1923	Manuell PDF-verifisering er registrert for endring {0} · fysisk PDF-side {1}
-1924	Ingen referanseområde med koordinater.
+1924	Ikke noe referanseområde med koordinater.
 1925	Åpne en PDF først.
 1926	Nattfarger i PDF · bare på skjermen · original-PDF-en er uendret
 1927	De opprinnelige PDF-fargene er gjenopprettet · original-PDF-en er uendret
@@ -129,7 +129,7 @@
 1929	 {0}.
 1930	Ingen PDF er lastet inn. Åpne den skannede kilden for å få en skrivebeskyttet referanse.
 1931	Skrivebeskyttet PDF-forhåndsvisning · fysisk side {0} av {1}. {2}. 
-1932	Ingen referanserektangel.
+1932	Ikke noe referanserektangel.
 1933	Manuelt referanserektangel; ingen verifisering er registrert.
 1934	{0} · PDF-side {1} av {2} · {3}
 1935	Ingen PDF-forhåndsvisning er tilgjengelig.
@@ -214,7 +214,7 @@
 2014	Markøren {0} er kort og kan også være vanlig tekst.
 2015	Stjerner markerer også noter og ornamenter.
 2016	Markøren står mellom to tekstavsnitt.
-2017	Tomme avsnitt skiller {0:P0} av nabo­avsnittene i dette dokumentet.
+2017	Tomme avsnitt skiller {0:P0} av naboavsnittene i dette dokumentet.
 2018	Brødtekst følger etter blokken.
 2019	Blokken er satt med store bokstaver.
 2020	{0} er et prefiks som vanligvis beholder bindestreken.
@@ -268,7 +268,7 @@
 2068	Endring {0} ville fjernet «{1}», som en lenke i {2} peker til. Endre lenken først, eller utelat denne endringen.
 2069	Endring {0} endrer et element som endring {1} endrer først; godta også endring {1}.
 2070	Regelen «{0}» har ingen operasjon den kan kjøre. Skriv et elementnavn eller «rename to NAME», «wrap in NAME», «unwrap», «remove», «set NAME=VALUE» eller «unset NAME»; skript, hendelsesbehandlere, innebygd innhold og eksterne referanser avvises.
-2071	De godtatte endringene ville gjort at {0} ikke er velformet: {1}
+2071	De godtatte endringene ville føre til at {0} ikke lenger er velformet: {1}
 2072	Navigasjonsressursen {0} kan ikke leses. Reparer den før du bruker HTML-regler.
 2073	Elementtransformasjoner kan ikke endre navigasjonsdokumentet {0}.
 2074	{0} kunne ikke klargjøres: {1}

@@ -1,0 +1,300 @@
+3301	Sura iliyotangulia
+3302	Kichwa kilichotangulia
+3303	Skrini iliyotangulia
+3304	Sura
+3305	Skrini safi
+3306	Chora
+3307	Mtiririko
+3308	Angazia
+3309	Pambizo
+3310	Urambazaji
+3311	Usomaji
+3312	Kagua
+3313	Kurasa za chanzo
+3314	Alama za maandishi
+3315	Pigia mstari
+3316	Punguza pambizo ya madokezo
+3317	Panua pambizo ya madokezo
+3318	Fungua rasilimali ya maandishi ili kuongeza alamisho.
+3319	Hii ni sura ya kwanza ya kitabu.
+3320	Hii ni sura ya mwisho ya kitabu.
+3321	Fungua kwanza mwonekano wa usomaji wa hati.
+3322	Chagua alamisho.
+3323	Chagua kidokezo.
+3324	Chagua kwanza maandishi ya kuwekea kidokezo.
+3325	Hakuna ukurasa wa chanzo baada ya hapa kitabuni.
+3326	Hakuna ukurasa wa chanzo kabla ya hapa kitabuni.
+3327	Kitabu hiki hakina orodha ya kurasa wala alama za kurasa.
+3328	Kurasa zenye lebo {1}: {0}
+3329	Ukurasa wa chanzo {0} · {1} kati ya {2}
+3330	Kurasa za chanzo zimebadilika; chagua ukurasa tena.
+3331	Bibliografia
+3332	Kichwa
+3333	Huingiza rekodi zilizonukuliwa na zilizojumuishwa wazi, zikiumbizwa kwa {0}, mahali pa kiteuzi katika {1} kama hatua moja inayoweza kutenduliwa.
+3334	Maingizo {0} · manukuu yaliyounganishwa {1}
+3335	Manukuu yaliyounganishwa yaliyoachwa kwa sababu maandishi yake hayamo tena katika mfuatano wa usomaji wa kitabu: {0}.
+3336	Maingizo
+3337	… na maingizo mengine {0}.
+3338	Ingiza bibliografia
+3339	Bibliografia imeingizwa katika rasimu; maingizo: {0}.
+3340	Hati au kiteuzi kilibadilika kidirisha cha bibliografia kilipokuwa wazi, kwa hiyo hakuna kilichoingizwa.
+3341	Huingiza rekodi zilizonukuliwa na zilizojumuishwa wazi, zikiumbizwa kwa {0}, baada ya bloku ya mwisho ya {1} kama hatua moja inayoweza kutenduliwa.
+3342	Huingiza rekodi zilizonukuliwa na zilizojumuishwa wazi, zikiumbizwa kwa {0}, katika hati mpya baada ya {1} kama hatua moja inayoweza kutenduliwa.
+3343	Bibliografia imeingizwa katika {1}; maingizo: {0}.
+3344	Kiwango cha kichwa
+3345	Kichwa cha {0}
+3346	Mahali
+3347	Mahali pa kiteuzi
+3348	Mwisho wa kitabu
+3349	Katika hati yake yenyewe
+3350	Mipangilio hii huhifadhiwa pamoja na mradi. Tumia Onyesha upya manukuu ili kutekeleza mabadiliko kwa bibliografia iliyotengenezwa iliyopo na kusasisha manukuu yake katika hatua hiyohiyo.
+3351	Jumuisha pia rekodi hizi zisiponukuliwa
+3352	Unganisha kwanza nukuu au chagua rekodi katika mipangilio ya bibliografia.
+3353	Weka kiteuzi katika sura iliyo katika mfuatano wa usomaji wa kitabu, au chagua mahali pengine katika mipangilio ya bibliografia.
+3354	Umbizo la manukuu: {0}. {1} Mtindo wa mradi {2} ndio unaoamua hili; chagua mtindo mwingine chini ya Mtindo wa manukuu ili kulibadilisha.
+3355	Manukuu huwekwa katika tanbihi.
+3356	Manukuu hubaki katika maandishi.
+3357	{0} haifafanui bibliografia, kwa hiyo Ingiza bibliografia hukataliwa inapokuwa mtindo wa mradi.
+3358	Mahali: {0}
+3359	Tumia mipangilio
+3360	Mipangilio ya bibliografia imehifadhiwa katika mradi. Kitabu hakibadiliki hadi Ingiza bibliografia au Onyesha upya iitumie.
+3361	Tafuta mitindo
+3362	Mitindo ya manukuu
+3363	Hakuna mtindo unaolingana na utafutaji.
+3364	Leta faili ya CSL…
+3365	Faili ya mtindo haiwezi kutumika: {0}
+3366	{0} (imeletwa)
+3367	{0} · mtindo wa mradi
+3368	Lugha ya manukuu
+3369	Chaguomsingi ya mtindo
+3370	Kiingereza (Marekani)
+3371	Kiserbia (Kilatini)
+3372	Kiserbia (Kisirili)
+3373	{0} · {1} · umesasishwa {2}
+3374	Mtindo uliojumuishwa
+3375	Umeletwa kutoka faili ya kompyuta hii na umewekwa katika mradi
+3376	mwandishi-tarehe
+3377	mwandishi
+3378	nambari
+3379	lebo
+3380	madokezo
+3381	umbizo la manukuu halijatajwa
+3382	Mtindo uliojumuishwa umebadilika tangu mradi ulipouchagua (toleo lililohifadhiwa {0}). Kuutumia tena huhifadhi toleo la sasa.
+3383	Hakikisho linaonyesha kila sehemu ya mtindo linayoitumia.
+3384	Mambo ambayo hakikisho haliyaonyeshi: {0}
+3385	Chagua mtindo ili kuhakiki manukuu na bibliografia.
+3386	Manukuu kitabuni ({0} ya kwanza kati ya {1})
+3387	Kitabu bado hakina manukuu yaliyounganishwa; bibliografia inaonyesha rekodi za kwanza za maktaba.
+3388	Mradi hauna marejeleo ya kuhakiki.
+3389	Mtindo huu haufafanui bibliografia.
+3390	Hakikisho halikuweza kuonyeshwa: {0}
+3391	Tumia mtindo
+3392	Mtindo wa manukuu wa mradi sasa ni {0}. Maandishi ya manukuu kitabuni hayajabadilishwa.
+3393	Huumbiza tena manukuu yaliyotengenezwa na BookProof na bibliografia iliyotengenezwa kwa {0} ({1}), katika mfuatano wa sasa wa usomaji wa kitabu, ili nambari, mahali na viambishi tamati vya miaka vifuate kitabu. Maandishi ya manukuu yaliyounganishwa na manukuu yaliyotengenezwa uliyoyahariri hubaki kama yalivyoandikwa. Hakuna kinachobadilika hadi utekeleze, na hiyo ni hatua moja inayoweza kutenduliwa.
+3394	Mabadiliko: {0}; hati: {1}.
+3395	Manukuu na bibliografia iliyotengenezwa tayari vinalingana na mtindo wa mradi na mfuatano wa usomaji wa kitabu.
+3396	Nukuu {0} · {1}#{2}
+3397	Ingizo la bibliografia {0} · {1}#{2}
+3398	Lugha ya bibliografia · {0}#{1}
+3399	Kichwa cha bibliografia · {0}#{1}
+3400	Nambari ya dokezo la nukuu {0} · {1}#{2}
+3401	Nukuu {0} inahamia kwenye tanbihi · {1}#{2}
+3402	Nukuu {0} inahama kutoka tanbihi yake kwenda katika maandishi · {1}#{2}
+3403	Kabla: {0}
+3404	Baada: {0}
+3405	(hakuna)
+3406	Zimeachwa kama zilivyoandikwa
+3407	Kila nukuu iliyotengenezwa na bibliografia vinaweza kuonyeshwa upya.
+3408	Maandishi yaliyounganishwa katika {0}#{1} yanabaki “{2}”; mtindo unatoa “{3}”.
+3409	Nukuu iliyotengenezwa katika {0}#{1} ilihaririwa kuwa “{2}” na inabaki; mtindo unatoa “{3}”.
+3410	Nukuu iliyotengenezwa katika {0}#{1} imo ndani ya maandishi ya nukuu iliyounganishwa na inabaki “{2}”; mtindo unatoa “{3}”.
+3411	Mtindo hautoi maandishi kwa {0}#{1}, ambayo inabaki kama ilivyoandikwa.
+3412	Bibliografia iliyotengenezwa katika {0}#{1} ina maudhui mengine zaidi ya maingizo yake yaliyotengenezwa na inabaki kama ilivyoandikwa.
+3413	Bibliografia iliyotengenezwa katika {0}#{1} haianzi kwa kichwa cha maandishi wazi, kwa hiyo kichwa chake “{2}” kinabaki kama kilivyoandikwa badala ya “{3}” kilichohifadhiwa.
+3414	Tanbihi ya nukuu iliyotengenezwa katika {0}#{1} ina zaidi ya nukuu “{2}” na inabaki kama ilivyoandikwa; mtindo unatoa “{3}” katika maandishi.
+3415	Tekeleza upya
+3416	Manukuu na maingizo ya bibliografia yaliyoonyeshwa upya: {0}; hati: {1}.
+3417	Onyesha upya hubadilisha Marekebisho. Chagua hati ya Marekebisho; Asilia na PDF ni za kusoma tu.
+3418	Uletaji wa maktaba ya bibliografia unapatikana katika programu ya kompyuta ya mezani.
+3419	Maktaba ya kompyuta hii
+3420	Maktaba ya mradi
+3421	Chagua mahali pa kupeleka
+3422	Mahali pa kuletea
+3423	Rekodi: {0} · Za kuletwa: {1} · Zilizorudiwa: {2} · Zinazokinzana: {3} · Batili: {4}. Rekodi mpya tu ndizo zitakazoletwa.
+3424	Rekodi za bibliografia zilizoletwa: {0}.
+3425	Maktaba ya kompyuta hii ilibadilika uletaji ulipokuwa wazi. Anza kuleta tena ili kuona rekodi za sasa.
+3426	Maktaba ya bibliografia ya kompyuta hii haikuweza kusomwa.
+3427	Leta kwanza maktaba ya bibliografia katika mradi.
+3428	“{0}” imeunganishwa bila kubadilisha maandishi yake; rekodi: {1}.
+3429	Tafuta rekodi
+3430	Rekodi za bibliografia
+3431	Hakuna kionyesha mahali
+3432	Kionyesha mahali
+3433	Thamani ya kionyesha mahali
+3434	Ukurasa
+3435	Sura
+3436	Sehemu
+3437	Aya
+3438	Juzuu
+3439	Unganisha
+3440	Maandishi ya nukuu “{0}” katika {1}. Maandishi hayaandikwi upya.
+3441	chapa {0}
+3442	Hakuna manukuu yaliyounganishwa katika mradi huu.
+3443	Ondoa viungo
+3444	Manukuu kwenye uteuzi
+3445	Manukuu katika hati hii
+3446	Manukuu yote kitabuni
+3447	Ondoa viungo
+3448	Viungo vya rekodi za maktaba tu ndivyo vinavyoondolewa. Maandishi ya manukuu, bibliografia, madokezo, ID na rekodi vinabaki kama vilivyo.
+3449	Viungo vya manukuu vitakavyoondolewa: {0}.
+3450	Viungo vya manukuu vilivyoondolewa: {0}; maandishi hayajabadilishwa.
+3451	Rekodi zilizonukuliwa, kwa mpangilio
+3452	Kiambishi awali
+3453	Kiambishi tamati
+3454	Ficha mwandishi
+3455	Sogeza juu
+3456	Sogeza chini
+3457	Ondoa
+3458	Ongeza
+3459	Hakuna nukuu moja iliyounganishwa kwenye uteuzi. Ichague, au unganisha maandishi kwa Unganisha iliyopo.
+3460	“{0}” imesasishwa; rekodi zinazonukuliwa: {1}; maandishi hayajabadilishwa.
+3461	Mahali pa kiteuzi katika {0}. Nukuu inaumbizwa katika lugha “{1}” ya maandishi yake.
+3462	Maandishi yaliyochaguliwa: “{0}”
+3463	Maandishi yaliyochaguliwa
+3464	Yabakize na uongeze nukuu mahali pa kiteuzi
+3465	Yabadilishe kwa nukuu
+3466	Ongeza rekodi ili kuona nukuu.
+3467	Ingiza
+3468	Kiteuzi, rasimu au maktaba ilibadilika nukuu ilipokuwa ikitungwa. Hakuna kilichoingizwa; iongeze tena.
+3469	Uteuzi, rasimu au maktaba imebadilika. Chagua nukuu tena ili kuiunganisha.
+3470	Nukuu “{0}” imeingizwa katika {1}.
+3471	Rekodi za maktaba ya mradi huu wenyewe. Hakuna kinachosomwa kutoka maktaba ya mtandaoni. Kubofya mara mbili huenda mahali panaponukuu rekodi.
+3472	Rekodi: {0} · zilizonukuliwa: {1} · zisizonukuliwa: {2} · manukuu: {3} · mahali pasipopatikana: {4}
+3473	Vyanzo
+3474	Mahali panaponukuu chanzo
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	maandishi ya nukuu hayamo tena kitabuni
+3479	maandishi ya nukuu hayawezi tena kutofautishwa na maandishi yaleyale yaliyo karibu
+3480	maandishi ya nukuu yalibadilishwa
+3481	Nenda kwenye nukuu
+3482	Nukuu katika {0} imefunguliwa.
+3483	Nukuu haikuweza kupatikana katika maandishi ya sasa. Kagua chanzo na uhariri wowote unaosubiri.
+3484	Chanzo hiki hakijanukuliwa katika Marekebisho.
+3485	Tafuta katika vyanzo
+3486	Kutoka {0}, maktaba {1}
+3487	Manukuu: {0}
+3488	Haijanukuliwa
+3489	Inasoma vyanzo vya mradi…
+3490	Hakuna chanzo kinacholingana na utafutaji.
+3491	Nukuu chanzo hiki…
+3492	Hariri nukuu…
+3493	Huondoa kiungo kati ya nukuu na chanzo chake. Maandishi ya kitabu yanabaki yaleyale.
+3494	Bibliografia
+3495	Bibliografia iliyotengenezwa iko katika {0}.
+3496	Kitabu hakina bibliografia iliyotengenezwa.
+3497	Nenda kwenye bibliografia
+3498	Bibliografia katika {0} imefunguliwa.
+3499	Nasa alama za marejeleo kutoka tabaka la maandishi la skani, linganisha kila moja na ukurasa wake wa skani, kisha uithibitishe au uisahihishe. Lebo zilizoonekana na zilizokisiwa hubaki bila kuthibitishwa hadi uzithibitishe; skani yenyewe husomwa tu.
+3500	Mfumo wa marejeleo
+3501	Fafanua kwanza mfumo wa skani: jina na kiambishi awali kinachochapwa kabla ya nambari zake (A, B), au bila kiambishi awali kwa nambari za kurasa zilizochapwa za chapa hiyo.
+3502	Jina la mfumo
+3503	Kiambishi awali cha alama
+3504	Fafanua mfumo
+3505	Leta kutoka skani
+3506	Thibitisha
+3507	Sahihisha lebo
+3508	Ongeza kwenye ukurasa huu wa skani
+3509	Lebo
+3510	Onyesha katika skani na maandishi
+3511	Viwianishi
+3512	Kiwianishi kilichochaguliwa
+3513	Viwianishi: {0}; vilivyoonekana {1}, vilivyokisiwa {2}, vilivyothibitishwa {3}, visivyo na asili {4} · visivyo na uhakika {5} · visivyowekwa {6}
+3514	kilichoonekana
+3515	kilichokisiwa
+3516	kilichothibitishwa
+3517	bila asili iliyorekodiwa
+3518	Ukurasa wa PDF {0}
+3519	uliochapwa {0}
+3520	hakuna ukurasa uliochapwa uliosomwa
+3521	hakuna ukurasa wa skani
+3522	kutoka skani nyingine
+3523	kilisomwa kama “{0}”
+3524	pia kilisomwa kama {0}
+3525	lebo imerudiwa
+3526	{0}: “{1}”
+3527	hakijawekwa katika maandishi
+3528	mahali pake katika maandishi pamepotea
+3529	Kutoka {0}: vilivyoongezwa {1}, vilivyokwisha kunaswa {2}, vinavyokubaliana na mahali palipopo {3}, vinavyokinzana napo {4}, visivyowekwa {5}.
+3530	Lebo za mfumo huu haziwezi kutofautishwa na nambari za kawaida katika skani; ziongeze kwenye ukurasa wake wa skani.
+3531	Skani haina tabaka la maandishi la kusomea alama; ongeza lebo kwenye ukurasa wake wa skani.
+3532	{0} imethibitishwa dhidi ya skani.
+3533	{0} imesahihishwa na kuthibitishwa.
+3534	{0} imeongezwa kwenye ukurasa wa PDF {1}.
+3535	Mfumo {0} umefafanuliwa.
+3536	“{0}” si lebo ya mfumo huu.
+3537	{0} inaonyeshwa kwenye ukurasa wa PDF {1}.
+3538	Kitabu, skani au mifumo ya marejeleo imebadilika; hakuna kilichoonyeshwa.
+3539	Tafuta rejeleo la kikanuni kama A51, B75, 514a au A51–53 katika mifumo ya marejeleo ya mradi huu. Vionyesha mahali hutokana na maandishi pekee: upangaji upya wa maandishi, fonti, ukuzaji, mwonekano wa usomaji na wasifu wa uchapaji havivibadilishi, navyo si alama za kurasa za chanzo za kitabu wala nambari za kurasa zinazotengenezwa wakati wa kuchapa. Nakili dondoo lililochaguliwa pamoja na kionyesha mahali chake, au safirisha nakala ya EPUB inayoonyesha marejeleo ya mfumo mmoja.
+3540	Mfumo
+3541	Mifumo yote
+3542	Kionyesha mahali
+3543	Tafuta
+3544	Matokeo
+3545	Onyesha katika maandishi
+3546	Dondoo
+3547	Nakili dondoo
+3548	Onyesha marejeleo ya mahali pa kiteuzi katika upau wa hali
+3549	Chaguo la upau wa hali halikuhifadhiwa: mradi huu una mipangilio ya mwonekano wa marejeleo kutoka toleo jipya zaidi la BookProof.
+3550	Onyesha lebo za marejeleo kando ya maandishi katika Msimbo na Usanifu
+3551	Chaguo la kuonyesha lebo kando ya maandishi halikuhifadhiwa: mradi huu una mipangilio ya mwonekano wa marejeleo kutoka toleo jipya zaidi la BookProof.
+3552	Andika pia mfumo kama orodha ya kurasa ya EPUB (kurasa za chapa moja ya chanzo tu)
+3553	Safirisha EPUB yenye marejeleo…
+3554	Hakuna mfumo wa marejeleo uliochaguliwa unaosoma “{0}” kama lebo au masafa.
+3555	Vilivyopatikana {0}, vyenye utata {1}, visivyokamilika {2}, visivyowekwa {3}, visivyopo {4}.
+3556	{0} · {1} · kimepatikana kwenye “{2}” katika {3}
+3557	{0} · {1} · kina utata: {2} kwenye “{3}” katika {4}
+3558	{0} · {1} · masafa yasiyokamilika: {2} kwenye “{3}” katika {4}
+3559	{0} · {1} · kinajulikana, lakini hakijawekwa katika maandishi ({2})
+3560	{0} · {1} · hakuna kiwianishi chenye lebo hii
+3561	Kwenye uteuzi: {0}
+3562	Hakuna kiwianishi cha marejeleo chenye uteuzi huu.
+3563	Fafanua kwanza mfumo wa marejeleo katika Viwianishi vya chanzo.
+3564	Kitabu au mifumo yake ya marejeleo ilibadilika vionyesha mahali vilipokuwa wazi. Vifungue tena.
+3565	{0} inaonyeshwa katika {1}.
+3566	“{0}” ({1})
+3567	Chagua maandishi katika Marekebisho kabla ya kufungua vionyesha mahali ili kuyadondoa pamoja na kionyesha mahali chake.
+3568	{0} imerudiwa au haina uhakika katika mfumo wake; ikague kabla ya kuinukuu.
+3569	Hakuna kiwianishi cha {0} chenye uteuzi huu.
+3570	Hakuna mfumo uliochaguliwa wenye kiwianishi chenye uteuzi huu, kwa hiyo hakuna kionyesha mahali cha kunakili.
+3571	Imenakiliwa: {0}
+3572	Nakala ya EPUB imesafirishwa; alama za marejeleo za {1}: {0}, kati yake katika orodha ya kurasa: {2}. Mradi na Marekebisho yake havijabadilishwa.
+3573	Alama ambazo tayari zimo kitabuni, zilizobakizwa bila kuandikwa tena: {0}.
+3574	Viwianishi visivyo na mahali katika maandishi vilivyoachwa: {0}; lebo zilizorudiwa au zisizo na uhakika, zisizo na maana ya ukurasa: {1}; alama zilizo mwanzoni mwa kipengele chake: {2}.
+3575	Kitabu tayari kina orodha ya kurasa au alama za kurasa, ambazo zimebakizwa; marejeleo ni alama za kusomeka tu.
+3576	{0} ni ya kikanuni kwa kazi yote, si kurasa za chapa moja, kwa hiyo hakuna orodha ya kurasa iliyoandikwa.
+3577	Kitabu hakina hati ya urambazaji, kwa hiyo hakuna orodha ya kurasa iliyoandikwa.
+3578	Linganisha rejeleo la kikanuni kama 1094a1 au A19 katika Marekebisho, Asilia na skani. Lebo sawa za mfumo mmoja hulingana moja kwa moja; mfumo mwingine hufikiwa tu kupitia uwiano uliouthibitisha, kamwe si kwa maandishi yanayofanana. Ulinganifu usiopo, uliorudiwa, usio na uhakika, wa moja kwa wengi na unaokinzana huorodheshwa, haukisiwi. Kuonyesha ulinganifu husogeza paneli ya chanzo chake tu.
+3579	Vyanzo vya kulinganisha
+3580	Skani
+3581	Linganisha
+3582	Chagua angalau chanzo kimoja cha kulinganisha.
+3583	Kamili {0}, zenye utata {1}, zisizokamilika {2}, zisizowekwa {3}, zisizopo {4}, zinazokinzana {5}.
+3584	Kionyesha mahali kimoja kinawiana na kadhaa katika: {0}; chagua mahali.
+3585	“{0}” si kionyesha mahali cha mfumo uliochaguliwa.
+3586	Imerekodiwa: {0} inawiana na {1}. Tendua huondoa uwiano huu.
+3587	Uwiano {0} = {1} umeondolewa. Tendua huurejesha.
+3588	{0} ({1})
+3589	lebo sawa
+3590	uwiano uliothibitishwa: {0}
+3591	msingi haujatajwa
+3592	(inajumuisha zaidi au pungufu ya kionyesha mahali kinacholinganishwa)
+3593	kwenye “{0}” katika {1}
+3594	kwenye kurasa za skani {0}–{1}
+3595	kwenye ukurasa wa skani {0}
+3596	kamili {0}
+3597	inakinzana na kionyesha mahali kinacholinganishwa, imepatikana {0}
+3598	ina utata: mahali {0}, hakuna palipochaguliwa
+3599	haijakamilika: mpaka mmoja wa masafa haujawekwa
+3600	inajulikana, lakini haijawekwa katika chanzo hiki

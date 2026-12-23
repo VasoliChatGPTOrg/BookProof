@@ -1,0 +1,300 @@
+3301	Antaŭa ĉapitro
+3302	Antaŭa intertitolo
+3303	Antaŭa ekrano
+3304	Ĉapitroj
+3305	Pura ekrano
+3306	Desegni
+3307	Fluo
+3308	Kolormarko
+3309	Marĝenoj
+3310	Navigado
+3311	Legado
+3312	Trarigardo
+3313	Fontaj paĝoj
+3314	Tekstomarkoj
+3315	Substrekita
+3316	Pli mallarĝa notmarĝeno
+3317	Pli larĝa notmarĝeno
+3318	Malfermu tekstan rimedon por aldoni legosignon.
+3319	Ĉi tio estas la unua ĉapitro de la libro.
+3320	Ĉi tio estas la lasta ĉapitro de la libro.
+3321	Unue malfermu la legan vidon de dokumento.
+3322	Elektu legosignon.
+3323	Elektu prinoton.
+3324	Unue elektu la tekston por prinoti.
+3325	Ne estas posta fonta paĝo en la libro.
+3326	Ne estas antaŭa fonta paĝo en la libro.
+3327	Ĉi tiu libro havas nek paĝoliston nek paĝomarkilojn.
+3328	Paĝoj kun la etikedo {1}: {0}
+3329	Fonta paĝo {0} · {1} el {2}
+3330	La fontaj paĝoj ŝanĝiĝis; elektu la paĝon denove.
+3331	Bibliografio
+3332	Intertitolo
+3333	Enmetas la cititajn kaj eksplicite inkluzivitajn rikordojn, bildigitajn laŭ {0}, ĉe la kursoro en {1} kiel unu malfareblan redakton.
+3334	Eroj: {0} · ligitaj citoj: {1}
+3335	Ellasitaj ligitaj citoj, ĉar ilia teksto ne plu estas en la legordo (spino) de la libro: {0}.
+3336	Eroj
+3337	… kaj pliaj eroj: {0}.
+3338	Enmeti bibliografion
+3339	Bibliografio enmetita en la malneton; eroj: {0}.
+3340	La dokumento aŭ la kursoro ŝanĝiĝis, dum la dialogo de bibliografio estis malfermita, do nenio estis enmetita.
+3341	Enmetas la cititajn kaj eksplicite inkluzivitajn rikordojn, bildigitajn laŭ {0}, post la lasta bloko de {1} kiel unu malfareblan ŝanĝon.
+3342	Enmetas la cititajn kaj eksplicite inkluzivitajn rikordojn, bildigitajn laŭ {0}, en novan dokumenton post {1} kiel unu malfareblan ŝanĝon.
+3343	Bibliografio enmetita en {1}; eroj: {0}.
+3344	Nivelo de intertitolo
+3345	Intertitolo {0}
+3346	Loko
+3347	Ĉe la kursoro
+3348	Ĉe la fino de la libro
+3349	En propra dokumento
+3350	Ĉi tiuj agordoj estas konservataj kun la projekto. Uzu Refreŝigi citojn por apliki ŝanĝojn al la ekzistanta generita bibliografio kaj ĝisdatigi ĝiajn citojn en la sama paŝo.
+3351	Inkluzivi ankaŭ ĉi tiujn rikordojn, kiam ili ne estas cititaj
+3352	Unue ligu citon aŭ elektu rikordojn en Agordoj de bibliografio.
+3353	Metu la kursoron en ĉapitron de la legordo de la libro, aŭ elektu alian lokon en Agordoj de bibliografio.
+3354	Formo de citoj: {0}. {1} Tion decidas la projekta stilo {2}; por ŝanĝi ĝin, elektu alian stilon sub Citostilo.
+3355	Citoj iras en piednotojn.
+3356	Citoj restas en la teksto.
+3357	{0} difinas neniun bibliografion, do Enmeti bibliografion estas rifuzata, dum ĝi estas la projekta stilo.
+3358	Loko: {0}
+3359	Uzi agordojn
+3360	La agordoj de bibliografio estas konservitaj en la projekto. La libro restas senŝanĝa, ĝis Enmeti bibliografion aŭ Refreŝigi uzos ilin.
+3361	Serĉi stilojn
+3362	Citostiloj
+3363	Neniu stilo kongruas kun la serĉo.
+3364	Importi CSL-dosieron…
+3365	Ne eblas uzi la stildosieron: {0}
+3366	{0} (importita)
+3367	{0} · projekta stilo
+3368	Lingvo de citoj
+3369	Defaŭlta de stilo
+3370	Angla (Usono)
+3371	Serba (latina)
+3372	Serba (cirila)
+3373	{0} · {1} · ĝisdatigita {2}
+3374	Kunliverita stilo
+3375	Importita el loka dosiero kaj konservita en la projekto
+3376	aŭtoro-dato
+3377	aŭtoro
+3378	numera
+3379	etikedo
+3380	notoj
+3381	formo de citoj ne indikita
+3382	La kunliverita stilo ŝanĝiĝis, de kiam la projekto elektis ĝin (konservita versio {0}). Se vi uzos ĝin denove, la aktuala versio estos konservita.
+3383	La antaŭrigardo bildigas ĉiun parton de la stilo, kiun ĝi uzas.
+3384	Aferoj, kiujn la antaŭrigardo ne bildigas: {0}.
+3385	Elektu stilon por antaŭrigardi la citojn kaj la bibliografion.
+3386	Citoj en la libro (unuaj {0} el {1})
+3387	La libro ankoraŭ havas neniujn ligitajn citojn; la bibliografio montras la unuajn rikordojn de la biblioteko.
+3388	La projekto havas neniujn referencojn por antaŭrigardi.
+3389	Ĉi tiu stilo difinas neniun bibliografion.
+3390	Ne eblis bildigi la antaŭrigardon: {0}
+3391	Uzi stilon
+3392	La citostilo de la projekto nun estas {0}. La cita teksto en la libro ne ŝanĝiĝis.
+3393	Denove bildigas la citojn generitajn de BookProof kaj la generitan bibliografion laŭ {0} ({1}), en la aktuala legordo de la libro, por ke iliaj numeroj, pozicioj kaj jarsufiksoj sekvu la libron. La teksto de ligitaj citoj kaj la generitaj citoj, kiujn vi redaktis, restas kiel skribitaj. Nenio ŝanĝiĝas, ĝis vi aplikos la refreŝigon, kiu estas unu malfarebla redakto.
+3394	Ŝanĝoj: {0}; dokumentoj: {1}.
+3395	La generitaj citoj kaj bibliografio jam kongruas kun la projekta stilo kaj la legordo de la libro.
+3396	Cito {0} · {1}#{2}
+3397	Bibliografia ero {0} · {1}#{2}
+3398	Lingvo de bibliografio · {0}#{1}
+3399	Intertitolo de bibliografio · {0}#{1}
+3400	Nota numero de cito {0} · {1}#{2}
+3401	Cito {0} moviĝas en piednoton · {1}#{2}
+3402	Cito {0} moviĝas el sia piednoto en la tekston · {1}#{2}
+3403	Antaŭe: {0}
+3404	Poste: {0}
+3405	(neniu)
+3406	Konservita kiel skribita
+3407	Eblas refreŝigi ĉiun generitan citon kaj la bibliografion.
+3408	La ligita teksto ĉe {0}#{1} restas “{2}”; la stilo bildigas “{3}”.
+3409	La generita cito ĉe {0}#{1} estis redaktita al “{2}” kaj restas; la stilo bildigas “{3}”.
+3410	La generita cito ĉe {0}#{1} situas en la teksto de ligita cito kaj restas “{2}”; la stilo bildigas “{3}”.
+3411	La stilo bildigas neniun tekston por {0}#{1}, kiu restas kiel skribita.
+3412	La generita bibliografio ĉe {0}#{1} enhavas ion krom siaj generitaj eroj kaj restas kiel skribita.
+3413	La generita bibliografio ĉe {0}#{1} ne komenciĝas per intertitolo el simpla teksto, do ĝia intertitolo “{2}” restas kiel skribita anstataŭ la konservita “{3}”.
+3414	La piednoto de la generita cito ĉe {0}#{1} enhavas pli ol la citon “{2}” kaj restas kiel skribita; la stilo bildigas “{3}” en la teksto.
+3415	Apliki refreŝigon
+3416	Refreŝigitaj citoj kaj bibliografiaj eroj: {0}; dokumentoj: {1}.
+3417	Refreŝigo ŝanĝas la Revizion. Elektu dokumenton de la Revizio; la Originalo kaj la PDF estas nurlegaj.
+3418	Importo de bibliografia biblioteko disponeblas en la surtabla aplikaĵo.
+3419	Loka biblioteko
+3420	Projekta biblioteko
+3421	Elektu celon
+3422	Celo de importo
+3423	Rikordoj: {0} · Importotaj: {1} · Duoblaĵoj: {2} · Konfliktoj: {3} · Nevalidaj: {4}. Nur novaj rikordoj estos importitaj.
+3424	Importitaj bibliografiaj rikordoj: {0}.
+3425	La loka biblioteko ŝanĝiĝis, dum la importo estis malfermita. Rekomencu la importon por vidi la aktualajn rikordojn.
+3426	Ne eblis legi la lokan bibliografian bibliotekon.
+3427	Unue importu bibliografian bibliotekon en la projekton.
+3428	“{0}” estis ligita sen ŝanĝo de ĝia teksto; rikordoj: {1}.
+3429	Trovi rikordon
+3430	Bibliografiaj rikordoj
+3431	Neniu lokindiko
+3432	Lokindiko
+3433	Valoro de lokindiko
+3434	Paĝo
+3435	Ĉapitro
+3436	Sekcio
+3437	Alineo
+3438	Volumo
+3439	Ligi
+3440	Cita teksto “{0}” en {1}. La teksto ne estas reskribata.
+3441	eldono {0}
+3442	Neniuj citoj estas ligitaj en ĉi tiu projekto.
+3443	Malligi
+3444	Citoj ĉe la elektaĵo
+3445	Citoj en ĉi tiu dokumento
+3446	Ĉiuj citoj en la libro
+3447	Malligi
+3448	Nur la ligoj al bibliotekaj rikordoj estas forigataj. La cita teksto, la bibliografio, la notoj, la identigiloj kaj la rikordoj restas kiaj ili estas.
+3449	Forigotaj citaj ligoj: {0}.
+3450	Forigitaj citaj ligoj: {0}; la teksto ne ŝanĝiĝis.
+3451	Cititaj rikordoj, laŭorde
+3452	Prefikso
+3453	Sufikso
+3454	Kaŝi aŭtoron
+3455	Movi supren
+3456	Movi malsupren
+3457	Forigi
+3458	Aldoni
+3459	Ĉe la elektaĵo ne estas ununura ligita cito. Elektu ĝin, aŭ ligu la tekston per Ligi ekzistantan.
+3460	“{0}” estis ĝisdatigita; cititaj rikordoj: {1}; la teksto ne ŝanĝiĝis.
+3461	Ĉe la kursoro en {0}. La cito estas bildigata en la lingvo “{1}” de sia teksto.
+3462	Elektita teksto: “{0}”
+3463	Elektita teksto
+3464	Konservi ĝin kaj aldoni la citon ĉe la kursoro
+3465	Anstataŭigi ĝin per la cito
+3466	Aldonu rikordon por vidi la citon.
+3467	Enmeti
+3468	La kursoro, la malneto aŭ la biblioteko ŝanĝiĝis, dum la cito estis verkata. Nenio estis enmetita; aldonu ĝin denove.
+3469	La elektaĵo, la malneto aŭ la biblioteko ŝanĝiĝis. Elektu la citon denove por ligi ĝin.
+3470	La cito “{0}” estis enmetita en {1}.
+3471	La rikordoj de la propra biblioteko de ĉi tiu projekto. Nenio estas legata el reta biblioteko. Duobla klako iras al la loko, kiu citas la rikordon.
+3472	Rikordoj: {0} · cititaj: {1} · ne cititaj: {2} · citoj: {3} · netrovitaj lokoj: {4}
+3473	Fontoj
+3474	Lokoj, kiuj citas la fonton
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	la citita teksto ne plu estas en la libro
+3479	la citita teksto ne plu distingeblas de la sama teksto proksime
+3480	la citita teksto estis ŝanĝita
+3481	Iri al cito
+3482	Malfermita la cito en {0}.
+3483	Ne eblis trovi la citon en la aktuala teksto. Kontrolu la fonton kaj eventualajn atendantajn redaktojn.
+3484	Ĉi tiu fonto ne estas citita en la revizio.
+3485	Serĉi inter fontoj
+3486	El {0}, biblioteko {1}
+3487	Citoj: {0}
+3488	Ne citita
+3489	Legado de la fontoj de la projekto…
+3490	Neniu fonto kongruas kun la serĉo.
+3491	Citi ĉi tiun fonton…
+3492	Redakti citon…
+3493	Forigas la ligon inter la cito kaj ĝia fonto. La teksto de la libro restas sama.
+3494	Bibliografio
+3495	La generita bibliografio estas en {0}.
+3496	La libro havas neniun generitan bibliografion.
+3497	Iri al bibliografio
+3498	Malfermita la bibliografio en {0}.
+3499	Kolektu referencajn markilojn el la tekstotavolo de la skanaĵo, komparu ĉiun kun ĝia skanita paĝo, kaj poste kontrolu aŭ korektu ĝin. Observitaj kaj deduktitaj etikedoj restas nekonfirmitaj, ĝis vi kontrolos ilin; la skanaĵo mem estas nur legata.
+3500	Referenca skemo
+3501	Unue difinu skemon por la skanaĵo: nomon kaj la prefikson presitan antaŭ ĝiaj numeroj (A, B), aŭ neniun prefikson por la presitaj paĝnumeroj de la eldono.
+3502	Nomo de skemo
+3503	Prefikso de markilo
+3504	Difini skemon
+3505	Importi el skanaĵo
+3506	Kontroli
+3507	Korekti etikedon
+3508	Aldoni sur ĉi tiu skanita paĝo
+3509	Etikedo
+3510	Montri en skanaĵo kaj teksto
+3511	Koordinatoj
+3512	Elektita koordinato
+3513	Koordinatoj: {0}; observitaj: {1}, deduktitaj: {2}, kontrolitaj: {3}, sen deveno: {4} · necertaj: {5} · ne lokigitaj: {6}
+3514	observita
+3515	deduktita
+3516	kontrolita
+3517	sen deveno
+3518	PDF-paĝo {0}
+3519	presita {0}
+3520	neniu presita paĝo legita
+3521	neniu skanita paĝo
+3522	el alia skanaĵo
+3523	legita kiel “{0}”
+3524	legita ankaŭ kiel {0}
+3525	etikedo ripetita
+3526	{0}: “{1}”
+3527	ne lokigita en la teksto
+3528	loko perdita en la teksto
+3529	Importita el {0}; aldonitaj: {1}, jam kolektitaj: {2}, kongruaj kun ekzistantaj lokoj: {3}, konfliktantaj kun ili: {4}, ne lokigitaj: {5}.
+3530	Etikedoj de ĉi tiu skemo ne distingeblas de ordinaraj nombroj en la skanaĵo; aldonu ilin sur ilia skanita paĝo.
+3531	La skanaĵo havas neniun tekstotavolon, el kiu legi markilojn; aldonu etikedojn sur ilia skanita paĝo.
+3532	{0} estas kontrolita kontraŭ la skanaĵo.
+3533	{0} estas korektita kaj kontrolita.
+3534	{0} estas aldonita sur la PDF-paĝo {1}.
+3535	La skemo {0} estas difinita.
+3536	“{0}” ne estas etikedo de ĉi tiu skemo.
+3537	{0} estas montrata sur la PDF-paĝo {1}.
+3538	La libro, la skanaĵo aŭ la referencaj sistemoj ŝanĝiĝis; nenio estis montrita.
+3539	Trovu kanonan referencon kiel A51, B75, 514a aŭ A51–53 en la referencaj skemoj de ĉi tiu projekto. Lokindikoj venas nur el la teksto: refluo, tiparoj, zomo, la lega vido kaj la presprofilo ne ŝanĝas ilin, kaj ili estas nek la markiloj de fontaj paĝoj de la libro nek generitaj presaj paĝnumeroj. Kopiu la elektitan citaĵon kun ĝia lokindiko, aŭ eksportu EPUB-kopion, kiu montras la referencojn de unu skemo.
+3540	Skemo
+3541	Ĉiuj skemoj
+3542	Lokindiko
+3543	Trovi
+3544	Rezultoj
+3545	Montri en teksto
+3546	Citaĵo
+3547	Kopii citaĵon
+3548	Montri la referencojn ĉe la kursoro en la statobreto
+3549	La elekto pri la statobreto ne estis konservita: ĉi tiu projekto enhavas agordojn de referenca vido el pli nova versio de BookProof.
+3550	Montri la referencajn etikedojn apud la teksto en Kodo kaj Dezajno
+3551	La elekto montri etikedojn apud la teksto ne estis konservita: ĉi tiu projekto enhavas agordojn de referenca vido el pli nova versio de BookProof.
+3552	Skribi la skemon ankaŭ kiel paĝoliston de la EPUB (nur paĝigo de unu fonta eldono)
+3553	Eksporti EPUB kun referencoj…
+3554	Neniu elektita referenca skemo legas “{0}” kiel etikedon aŭ intervalon.
+3555	Trovitaj: {0}, plursencaj: {1}, nekompletaj: {2}, ne lokigitaj: {3}, mankantaj: {4}.
+3556	{0} · {1} · trovita ĉe “{2}” en {3}
+3557	{0} · {1} · plursenca: {2} ĉe “{3}” en {4}
+3558	{0} · {1} · nekompleta intervalo: {2} ĉe “{3}” en {4}
+3559	{0} · {1} · konata, sed ne lokigita en la teksto ({2})
+3560	{0} · {1} · neniu koordinato havas ĉi tiun etikedon
+3561	Ĉe la elektaĵo: {0}
+3562	Neniu referenca koordinato enhavas la elektaĵon.
+3563	Unue difinu referencan skemon en Fontkoordinatoj.
+3564	La libro aŭ ĝiaj referencaj sistemoj ŝanĝiĝis, dum la referencaj lokindikoj estis malfermitaj. Malfermu ilin denove.
+3565	Montrata: {0} en {1}.
+3566	“{0}” ({1})
+3567	Elektu tekston en la revizio, antaŭ ol malfermi la referencajn lokindikojn, por citi ĝin kun ĝia lokindiko.
+3568	{0} estas ripetita aŭ necerta en sia skemo; kontrolu ĝin, antaŭ ol citi.
+3569	Neniu koordinato de {0} enhavas la elektaĵon.
+3570	Neniu elektita skemo havas koordinaton, kiu enhavas la elektaĵon, do estas neniu lokindiko por kopii.
+3571	Kopiita: {0}
+3572	EPUB-kopio eksportita; referencaj markiloj de {1}: {0}, el ili en la paĝolisto: {2}. La projekto kaj ĝia revizio estas senŝanĝaj.
+3573	Markiloj, kiujn la libro jam havas, konservitaj kaj ne skribitaj denove: {0}.
+3574	Ellasitaj koordinatoj sen loko en la teksto: {0}; ripetitaj aŭ necertaj etikedoj sen paĝa semantiko: {1}; markiloj ĉe la komenco de sia elemento: {2}.
+3575	La libro jam havas paĝoliston aŭ paĝomarkilojn, kiuj estis konservitaj; la referencoj estas nur legeblaj markiloj.
+3576	{0} estas kanona por la verko, ne la paĝigo de unu eldono, do neniu paĝolisto estis skribita.
+3577	La libro havas neniun navigan dokumenton, do neniu paĝolisto estis skribita.
+3578	Komparu kanonan referencon kiel 1094a1 aŭ A19 inter la revizio, la originalo kaj la skanaĵo. Egalaj etikedoj de unu skemo kongruas rekte; alia skemo estas atingebla nur per korespondoj, kiujn vi konfirmis, neniam per simila teksto. Mankantaj, ripetitaj, necertaj, unu-al-pluraj kaj konfliktantaj kongruoj estas listigataj, ne divenataj. Montrado de kongruo movas nur la panelon de ĝia fonto.
+3579	Komparotaj fontoj
+3580	Skanaĵo
+3581	Kompari
+3582	Elektu almenaŭ unu fonton por kompari.
+3583	Ekzaktaj: {0}, plursencaj: {1}, nekompletaj: {2}, ne lokigitaj: {3}, mankantaj: {4}, konfliktantaj: {5}.
+3584	Unu lokindiko respondas al pluraj en: {0}; elektu la lokon.
+3585	“{0}” ne estas lokindiko de la elektita skemo.
+3586	Registrita: {0} respondas al {1}. Malfari forigas tion.
+3587	Forigita la korespondo {0} = {1}. Malfari restaŭras ĝin.
+3588	{0} ({1})
+3589	sama etikedo
+3590	konfirmita korespondo: {0}
+3591	neniu bazo indikita
+3592	(kovras pli aŭ malpli ol la komparata lokindiko)
+3593	ĉe “{0}” en {1}
+3594	sur skanitaj paĝoj {0}–{1}
+3595	sur skanita paĝo {0}
+3596	ekzakta {0}
+3597	konfliktas kun la komparata lokindiko, trovita {0}
+3598	plursenca, lokoj: {0}, neniu elektita
+3599	nekompleta: limo de intervalo ne estas lokigita
+3600	konata, sed ne lokigita en ĉi tiu fonto

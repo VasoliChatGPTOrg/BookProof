@@ -185,7 +185,7 @@
 4985	PDF + Original
 4986	PDF + Revision
 4987	Synchronisierung dieser Bücher wird vorbereitet…
-4988	PDF: Keine Seite im Text des Scans passt zu dieser Textstelle
+4988	PDF: Im Text des Scans passt keine Seite zu dieser Textstelle
 4989	Weiches synchrones Scrollen
 4990	Synchrones Scrollen
 4991	Synchronisierung
@@ -211,7 +211,7 @@
 5011	Der Text kann nicht geändert werden, weil das XHTML in Zeile {0}, Spalte {1} nicht wohlgeformt ist. Es wurde nichts geändert.
 5012	Unverändert gelassen: Die Änderung müsste Auszeichnung innerhalb dieses Textes verschieben.
 5013	Prüfen Sie dieses Wort: Ein Präfix kann innerhalb von lj, nj oder dž enden, das als ein Buchstabe gelesen wurde.
-5014	Unverändert gelassen: Das Wort hat Zeichen außerhalb des serbischen Alphabets, etwa ein Fremdwort, eine Formel oder ein Name mit Ziffern.
+5014	Unverändert gelassen: Das Wort enthält Zeichen außerhalb des serbischen Alphabets, etwa als Fremdwort, Formel oder Name mit Ziffern.
 5015	Prüfen Sie dieses Wort: Es kann eine römische Zahl sein, die in lateinischen Buchstaben bleibt.
 5016	Die Vorschau überschreitet die Höchstzahl der Korrekturen. Wählen Sie einen kleineren Bereich aus.
 5017	Bindestrich als Gedankenstrich verwendet
@@ -259,9 +259,9 @@
 5059	Helles Dokumentpapier
 5060	Verknüpfte Vorschau · bearbeitbar
 5061	Fehlende mitgelieferte Ressource: {0}
-5062	Native Überprüfung von PDF, Bildern und Schriftarten fehlgeschlagen.
-5063	Native Überprüfung der SVG-Darstellung fehlgeschlagen.
-5064	Native Überprüfung der Textformung fehlgeschlagen.
+5062	Überprüfung der nativen Verarbeitung von PDF, Bildern und Schriftarten fehlgeschlagen.
+5063	Überprüfung der nativen SVG-Darstellung fehlgeschlagen.
+5064	Überprüfung der nativen Textformung fehlgeschlagen.
 5065	Kein PDF
 5066	EPUB-Editor
 5067	Stylesheet öffnen

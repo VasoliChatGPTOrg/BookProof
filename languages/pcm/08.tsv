@@ -60,7 +60,7 @@
 2160	e no get XMP metadata.
 2161	Di profile tok bleed of {0} mm, but di file no get bleed box: im page dem end wia dem go cut am.
 2162	nothing
-2163	no conformance
+2163	no standard
 2164	Di profile ask for tagged PDF, but di file no get structure tree.
 2165	{0} page for di file: media box {1}, trim box {2}, bleed box {3}.
 2166	Page {0} of di file na {1}; di profile tok {2} × {3} mm.
@@ -104,7 +104,7 @@
 2204	E no dey answer.
 2205	Di browser no show di print. Allow dis page make e open tab, or use Export PDF and print di file.
 2206	{0} · {1} × {2} px at {3:0.###} ppi
-2207	{0} · {1:0.###} ppi, no fixed screen
+2207	{0} · {1:0.###} ppi, no screen wey size fix
 2208	{0} ({1})
 2209	Carry am go
 2210	Dem dey call am {0} too.
@@ -134,13 +134,13 @@
 2234	dem neva cut am
 2235	Your own size…
 2236	More paper size…
-2237	Use size
+2237	Use dis size
 2238	×
 2239	Your own height
 2240	Your own width
 2241	Paper wey you like
-2242	Paper format
-2243	Find paper by name, standard or size
+2242	Format of paper
+2243	Find paper wit im name, standard or size
 2244	{0:0.###} × {1:0.###} {2}
 2245	{0}, {1}
 2246	Na trade custom, e no be standard: printer pipo fit cut am to size wey different small.
@@ -189,7 +189,7 @@
 2289	Your own
 2290	As dem declare / automatic
 2291	Wit detail
-2292	device px
+2292	px of device
 2293	didot
 2294	For end
 2295	For end of book
@@ -201,26 +201,26 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Make di two side level
+2304	Two side straight
 2305	Landscape
 2306	Left side
-2307	Long edge
+2307	Edge wey long
 2308	By hand
 2309	mm
 2310	Grid of plenti page
 2311	Nothing
 2312	Normal
-2313	Off am
+2313	Dey off
 2314	Leave am out
 2315	Page break
-2316	Page number
+2316	Number of di page
 2317	pc
 2318	PDF
 2319	PDF/A-2b
 2320	PDF/A-2u
 2321	PDF/UA-1
 2322	Start again for each chapter
-2323	Plain punctuation
+2323	Simple punctuation
 2324	Portrait
 2325	Keep am
 2326	pt
@@ -230,7 +230,7 @@
 2330	Wetin you select
 2331	One afta anoda
 2332	Serbian Cyrillic → Latin
-2333	Short edge
+2333	Edge wey short
 2334	Bundle of 16 page
 2335	Bundle of 32 page
 2336	Your own bundle
@@ -247,10 +247,10 @@
 2347	Windows-1251
 2348	Windows-1252
 2349	Real size
-2350	Add transform rule
+2350	Add new transform rule
 2351	PDF setting dem wey deep
 2352	Print alignment: for middle
-2353	Print alignment: di two side level
+2353	Print alignment: two side straight
 2354	Print alignment: left side
 2355	Print alignment: right side
 2356	All di transform rule dem
@@ -262,7 +262,7 @@
 2362	Bifor and afta
 2363	Compare change dem from preparation
 2364	Contents list for print
-2365	Conversion report
+2365	Report of conversion
 2366	How many copy
 2367	Cover for print
 2368	How cover go be
@@ -271,15 +271,15 @@
 2371	Comot hyphen for line end
 2372	Find chapter dem
 2373	Find heading dem
-2374	Conversion diagnostics
+2374	Diagnostics of conversion
 2375	Print am
 2376	Print two side
 2377	Export PDF
 2378	Comot fake margin dem
 2379	Filter style dem
-2380	First image and alternative text
+2380	First image and im alternative text
 2381	First-line indent for print
-2382	Fit page
+2382	Make page fit
 2383	Font for print
 2384	Make print font big
 2385	Font scale, family and embedding
@@ -294,7 +294,7 @@
 2394	Divide word
 2395	Arrange page for sheet
 2396	Index for print
-2397	Input encoding
+2397	Encoding for input
 2398	Check change dem from preparation
 2399	Inspector for print setting dem
 2400	Keep am together

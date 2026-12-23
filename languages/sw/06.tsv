@@ -1,0 +1,300 @@
+1501	Hakikisho la masahihisho
+1502	Masahihisho yaliyopendekezwa: {0}
+1503	Hakikisho la masahihisho halilingani na rasimu ya sasa ya chanzo.
+1504	Masahihisho hayakuweza kuhakikiwa: {0}
+1505	Hakiki mipangilio ya sasa kabla ya kutekeleza.
+1506	Upeo wa masahihisho
+1507	Kitone
+1508	Nambari ya msimbo ya Unicode
+1509	Alama ya hakimiliki
+1510	Nukta za kuachia
+1511	Omega kubwa ya Kigiriki
+1512	Alama ya aya
+1513	Mshale wa kulia
+1514	Tafuta alama
+1515	Alama ya sehemu
+1516	Alama ya biashara
+1517	{0} ({1})
+1518	Mitindo hii ya mtumiaji hairejelewi na XHTML, SVG ya ndani ya mstari au laha ya mitindo iliyopachikwa yoyote ya kitabu. Mitindo iliyotiwa alama pekee ndiyo inayoondolewa, kama hatua moja inayoweza kutenduliwa.
+1519	Mitindo isiyotumika iliyoondolewa: {0}; Tendua huirejesha.
+1520	Marejeleo katika {0} hayakuweza kusomwa na huenda bado yanatumia mitindo hii. Inabaki isipokuwa ukiitia alama.
+1521	Sasisha kila aya inayotumia mtindo huu. Usafirishaji hutumia klasi ya CSS inayoweza kutumika tena.
+1522	Sasisha mtindo wenye jina
+1523	Sasisha {0} ilingane na uteuzi
+1524	Tekeleza kwenye kitabu
+1525	Mandhari za kitabu zinazopatikana
+1526	Msisitizo
+1527	Vichwa
+1528	Weka rangi ya heksadesimali ya tarakimu sita kwa kila jukumu.
+1529	Viungo
+1530	Mandharinyuma ya ukurasa
+1531	Maandishi makuu
+1532	Rangi za kitabu {0} zimetekelezwa; sanifu zitakazotekelezwa baadaye zitaziacha.
+1533	Usanifu {0} umesafirishwa kwenda {1}.
+1534	“{0}” tayari inatumika, kwa hiyo usanifu unaletwa kama “{1}”.
+1535	Faili haina paleti.
+1536	Paleti: {0}
+1537	Usanifu “{0}” utahifadhiwa kama ufafanuzi mpya. Mitindo: {1}. Mitindo iliyotekelezwa ya kitabu haibadiliki.
+1538	Usanifu {0} umeletwa.
+1539	Usanifu umebadilishwa jina kuwa {0}.
+1540	Jina la paleti
+1541	Hakikisho la rangi za kitabu
+1542	Mandhari ya kitabu imetekelezwa kwenye mitindo yenye majina ya EPUB. Umbizo la mahali husika na CSS ya mwandishi iliyoletwa vimebaki. Unaweza kutendua.
+1543	Mandhari ya kitabu iliyohifadhiwa imeondolewa. Umbizo la sasa la maandishi halijabadilika; unaweza kutendua.
+1544	Jina la seti ya mitindo iliyohifadhiwa
+1545	Ufafanuzi wa mitindo katika seti hii: {0}. Utekelezaji husasisha ufafanuzi huu wa pamoja katika kitabu kizima; mabadiliko ya mahali husika na CSS iliyoletwa hubaki.
+1546	Seti ya sasa ya mitindo yenye majina imehifadhiwa katika EPUB hii. Unaweza kutendua.
+1547	Mandhari hizi hubadilisha ufafanuzi wa mitindo yenye majina ya EPUB pale tu unapotekeleza mojawapo. Hifadhi hunasa mitindo ya sasa ya programu; kufuta seti iliyohifadhiwa huacha CSS iliyotekelezwa ilivyo. Mwonekano wa programu na mapendeleo ya usomaji ni mambo tofauti.
+1548	Paleti ya kitabu chenyewe imeondolewa; rangi zinafuata usanifu uliotekelezwa.
+1549	Paleti maalum
+1550	Futa mandhari iliyohifadhiwa
+1551	Fonti ya maandishi makuu
+1552	Maandishi makuu: {0}
+1553	Mpangilio wa ukurasa
+1554	Rangi ya karatasi
+1555	Sehemu za usanifu
+1556	Chagua sehemu ya kitabu na uweke thamani zake. Uga mtupu huiachia kitabu sifa hiyo; kuhifadhi huweka usanifu bila kuutekeleza.
+1557	Ujongezaji wa mstari wa kwanza
+1558	Aya ya mfano
+1559	Sura ya I
+1560	1. Tanbihi
+1561	Dondoo
+1562	CSS iliyozalishwa
+1563	Leta usanifu
+1564	Rithi
+1565	Nakala ya {0}
+1566	Mandhari ya kitabu iliyohifadhiwa
+1567	Mtindo mpya
+1568	Mitindo ya awali ya kitabu imerejeshwa; uhariri wa maandishi uliofanywa tangu wakati huo umebaki.
+1569	Hakiki usanifu wa kitabu
+1570	Hifadhi na utekeleze
+1571	Hifadhi mitindo ya sasa kama mandhari mpya
+1572	Rangi ya maandishi
+1573	Uzito
+1574	Kitaaluma
+1575	Paleti yenye jina hili tayari ipo.
+1576	Mandhari ya kitabu iliyohifadhiwa tayari ina jina hili. Chagua jina jingine au ufute waziwazi seti iliyohifadhiwa awali.
+1577	Usanifu wa programu tayari unatumia jina hili.
+1578	Mandhari za kitabu za programu haziwezi kufutwa au kuandikwa upya. Badala yake hifadhi mitindo ya sasa kama mandhari mpya.
+1579	Chagua mahali pa kuhifadhi faili ya .bpdesign ya usanifu wa kitabu.
+1580	Ya jadi
+1581	Rekodi ya usanifu wa awali {0} imeharibika.
+1582	Katalogi ya paleti {0} imeharibika.
+1583	Katalogi ya mandhari za kitabu zilizohifadhiwa imeharibika: {0}.
+1584	Mandhari ya kitabu inahitaji utambulisho halali, angalau mtindo mmoja na jina lisilozidi herufi {0}.
+1585	Mandhari ya kitabu ina ufafanuzi batili au uliorudiwa wa mitindo yenye majina.
+1586	Kifasihi
+1587	Sahili
+1588	Ya kisasa
+1589	{0} ({1})
+1590	Kiufundi
+1591	Kitabu kimebadilika kabla ya rangi zake kutekelezwa; chagua rangi tena.
+1592	Faili ya usanifu wa kitabu haiwezi kusomwa.
+1593	Faili ya usanifu wa kitabu lazima itumie njia tofauti na ya Asilia, Marekebisho, PDF au faili za mradi.
+1594	Paleti ya usanifu inahitaji jina na rangi tano za heksadesimali.
+1595	Hakuna usanifu uliotekelezwa tangu kitabu kilipofunguliwa katika BookProof, kwa hiyo hakuna usanifu wa awali wa kurejesha.
+1596	Kitabu tayari kinatumia rangi za usanifu wake.
+1597	Faili za usanifu wa kitabu za toleo {0} hazitumiki.
+1598	Chagua mtindo wa kibadala wenye klasi nyingine.
+1599	Chagua mahali pa kuhifadhi faili ya .bpstyles ya maktaba ya mitindo.
+1600	Chagua angalau mtindo mmoja wa kuunganisha, mbali na mtindo unaobaki.
+1601	{0} ({1})
+1602	Hakuna kipengele katika upeo uliochaguliwa kinachoweza kupokea mtindo wa kibadala.
+1603	Chagua angalau mtindo mmoja wa kuleta.
+1604	{0} haiwezi kuletwa kwa njia hiyo; ongeza nakala au iruke.
+1605	Tekeleza au tupa rasimu za {0} kabla ya kubadilisha mtindo huko.
+1606	Maktaba ya mitindo haiwezi kusomwa: inahitaji ufafanuzi wenye vitambulisho vya kipekee na CSS inayotumika.
+1607	Maktaba ya mitindo lazima itumie njia tofauti na ya Asilia, Marekebisho, PDF au faili za mradi.
+1608	BookProof hii husoma maktaba ya mitindo ya toleo 1, si toleo {0}.
+1609	Uteuzi hauna mabadiliko ya mtindo ya mahali husika yaliyozalishwa ya kuingiza katika mtindo. Kwanza tekeleza umbizo la mahali husika.
+1610	Mtindo wenye jina hauwezi kuamua {0} katika {1} kwa sababu kanuni yenye nguvu zaidi ya mwandishi inatumika. Hakuna mabadiliko yaliyotekelezwa.
+1611	Chagua tu sifa zinazotolewa na hakikisho la umbizo la mahali husika.
+1612	Chagua aya ambazo zote zinatumia mtindo lengwa wenye jina kabla ya kuusasisha.
+1613	{0} ni klasi ya laha za mitindo za kitabu chenyewe; badala yake badilisha jina la klasi katika chanzo.
+1614	Mitindo isiyotumika iliyoundwa katika BookProof pekee ndiyo inayoweza kufutwa. Rudufisha mtindo ulioletwa ili udhibiti nakala tofauti.
+1615	Mtindo huu bado unatumika katika kitabu. Tekeleza mtindo mwingine kwenye aya hizo kabla ya kuufuta.
+1616	Matumizi ya mtindo hayawezi kuthibitishwa wakati skripti au XML isiyosomeka inaweza kuurejelea.
+1617	{0}: {1}
+1618	{0} imerithiwa kutoka {1}
+1619	{0} imebainishwa
+1620	Umbizo la aya
+1621	Leta usanifu wa kitabu
+1622	Mitindo
+1623	Unda mtindo
+1624	Ukubwa wa fonti
+1625	Mtindo wa fonti
+1626	Hariri mandhari
+1627	Mandhari mpya
+1628	Laha ya mitindo
+1629	Herufi maalum…
+1630	Ondoa umbizo
+1631	Rangi
+1632	Geuza rangi kukufaa
+1633	Tumia rangi za usanifu
+1634	Herufi za kuchanganya
+1635	Kisirili → Kilatini
+1636	Ondoa ugawaji wa maneno
+1637	Kilatini → Kisirili
+1638	Ligatura
+1639	Alama za kunukuu
+1640	Nukuu herufi
+1641	Usanifishaji wa Unicode
+1642	Usafishaji wa nafasi tupu
+1643	linatumika: {0} {{ {1} }} · {2}:{3}
+1644	limeshindwa: {0} {{ {1} }} · {2}:{3}
+1645	{0}, iliyokokotolewa {1}, iliyobainishwa {2} {3}
+1646	Fungua kanuni: {0}
+1647	Rekebisha mtindo…
+1648	Tekeleza rangi
+1649	Tekeleza rangi za kitabu
+1650	Punguza ukubwa wa fonti
+1651	Ongeza ukubwa wa fonti
+1652	Herufi kubwa ndogo
+1653	Geuza ruwaza ya aya inayojirudia iliyoidhinishwa kuwa mtindo
+1654	Aya zinazolingana: {0}
+1655	Mtindo ulioboreshwa
+1656	Hakuna ruwaza ya aya inayojirudia inayoweza kugeuzwa kuwa mtindo kwa usalama katika upeo huu.
+1657	Chagua upeo na hali halali ya uboreshaji.
+1658	Chagua ruwaza iliyotolewa na uidhinishe jina la mtindo wake mpya.
+1659	Chagua maandishi ndani ya kipengele kimoja, au weka kiteuzi katika maandishi makuu, ili uongeze alama za kunukuu.
+1660	Kichwa {0}
+1661	Maalum
+1662	Geuza rangi za kitabu kukufaa
+1663	Safirisha usanifu wa kitabu
+1664	Badilisha jina la usanifu wa kitabu
+1665	Rejesha usanifu wa awali wa kitabu
+1666	Kigawa ukurasa
+1667	Kihesabu cha orodha hii kinazidi masafa ya nambari kamili yanayotumika. Kagua nambari zake katika Msimbo.
+1668	ID ya moduli inahitajika.
+1669	Moduli ‘{0}’ imesajiliwa mara mbili.
+1670	Mzunguko wa utegemezi wa moduli: {0}.
+1671	Moduli ‘{0}’ ina ID ya utegemezi iliyo tupu au iliyorudiwa.
+1672	Moduli ‘{0}’ ina ID ya uwezo iliyo tupu au iliyorudiwa.
+1673	Moduli ‘{0}’ inahitaji moduli iliyozimwa ‘{1}’.
+1674	Sajili kila mshiriki wa ‘{0}’ kwa upeo tofauti kwa kila mwonekano wa hati.
+1675	Moduli ‘{0}’ inahitaji moduli isiyopo ‘{1}’.
+1676	Amri hazina vishughulikiaji: {0}
+1677	Amri imerudiwa: {0}
+1678	Nafasi za amri zinazosubiri tayari zimetekelezwa au hazijawekwa tena: {0}
+1679	Amri ya maudhui lazima iwe na kitambulisho.
+1680	Amri ya maudhui ‘{0}’ lazima iwe na ufafanuzi katika katalogi ya amri.
+1681	Amri ya maudhui “{0}” lazima itaje uwezo wa chanzo unaotumika.
+1682	Amri ya maudhui ‘{0}’ haina kishughulikiaji cha uwezo wa chanzo unaohitajika.
+1683	Viambishi awali vya amri ‘{0}’ na ‘{1}’ vinapishana.
+1684	Amri lazima iwe na kitambulisho.
+1685	Ufafanuzi wa amri unarudia ID au njia ya mkato: {0}
+1686	Moduli inaweka amri “{0}” kwenye “{1}”, lakini amri au eneo hilo halijulikani.
+1687	Amri “{0}” imewekwa zaidi ya mara moja kwenye “{1}” na moduli.
+1688	Chagua uwezo wa hati kwa ajili ya amri.
+1689	Zaidi ya kishughulikiaji kimoja kinadai uwezo wa hati “{0}” kwa amri hii.
+1690	Maandishi yoyote
+1691	Muundo wa kitabu
+1692	Regex ya .NET
+1693	Tafuta
+1694	Tafuta…
+1695	Hati ya sasa
+1696	 · bloku {0}, maandishi {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Chaguo za utafutaji
+1699	Ulinganifu halisi huzingatia herufi kamili za Unicode. Neno zima huchukulia herufi, alama, nambari na mstari chini za Unicode kuwa herufi za neno. Regex hutumia ulinganifu wa .NET wa UTF-16 usiotegemea utamaduni, wenye nanga za mistari mingi, bila nukta kulingana na mistari mipya, na kikomo cha muda cha ms {0}. Hakuna uondoaji wa alama za herufi wala usanifishaji unaofanywa. Mabadiliko hutumia kichujio chake cha dondoo kisichozingatia herufi kubwa/ndogo.
+1700	chanzo ghafi pamoja na rasimu · hufungua Msimbo
+1701	Chanzo ghafi
+1702	maandishi ya usahihishaji yaliyoonyeshwa kutoka vyanzo/rasimu halali · hufungua kihariri kinachotumika (masafa ya Msimbo yanaweza kujumuisha msimbo wa tagi)
+1703	Maandishi yaliyoonyeshwa
+1704	Matokeo ya utafutaji
+1705	{0} · matokeo: {1}{2} · {3}
+1706	EPUB ya Marekebisho
+1707	{0} · {1} · {2} · Unicode, bila usanifishaji
+1708	 · {0}
+1709	 · rasilimali zilizorukwa: {0}
+1710	 · ulinganifu unaovuka mipaka ya faili/iliyozalishwa au usio na masafa ya kuaminika ya chanzo: {0}
+1711	 · rasilimali zisizosomeka: {0}
+1712	Puuza herufi kubwa/ndogo
+1713	Halisi
+1714	Zingatia herufi kubwa/ndogo
+1715	Tokeo linalofuata
+1716	Hakiki ubadilishaji
+1717	Hakiki ubadilishaji wa yote
+1718	Tokeo lililotangulia
+1719	Chanzo ghafi hutafuta katika tagi, atributi na herufi kamili za chanzo. Maandishi yaliyoonyeshwa hutafuta katika maandishi ya usahihishaji yanayoonekana, bila maandishi yaliyofichwa, tagi, skripti na lebo za kurasa/marejeleo; kwenda kwenye chanzo kunaweza kujumuisha msimbo wa tagi ulio katikati.
+1720	Usemi wa kawaida (.NET)
+1721	Badilisha…
+1722	Kibadala ni maandishi halisi. Vibadala vya unasaji/muktadha vya regex havitumiki. Ubadilishaji katika maandishi yaliyoonyeshwa huhifadhi muundo wa ndani ya mstari na huandika herufi maalum kwa usalama; chanzo ghafi lazima kibaki XHTML halali.
+1723	Zana za ubadilishaji
+1724	Chanzo cha Marekebisho
+1725	Vitendo
+1726	Zote
+1727	Faili
+1728	Namna ya utafutaji
+1729	Lengwa la utafutaji
+1730	Chagua lengwa la utafutaji na uweke maandishi.
+1731	Tendua ubadilishaji
+1732	Unicode · bila kuondoa alama za herufi wala usanifishaji
+1733	Neno zima
+1734	Safu wima
+1735	Nenda kwenye mstari
+1736	Nenda kwenye mstari wa chanzo
+1737	Mstari
+1738	Safu wima ya chanzo
+1739	Mstari wa chanzo
+1740	Madokezo yote
+1741	Saidizi ·
+1742	Kitabu cha {0} {1}{2}
+1743	Kutoka vichwa — kitabu hakina yaliyomo
+1744	{0} (lengwa halipo)
+1745	Hakuna vichwa vinavyolingana.
+1746	Panua yote
+1747	Kunja yote
+1748	Panua {0}
+1749	Kunja {0}
+1750	Onyesha sura ya sasa
+1751	Nenda kwenye sura au sehemu
+1752	Marekebisho yanayoharirika
+1753	{0} · {1} · {2} · {3} · baiti zilizotekelezwa: {4:N0}
+1754	Chuja yaliyomo
+1755	Fonti
+1756	Nenda kwenye rejeleo
+1757	Nenda kwenye dokezo
+1758	Picha
+1759	Hakuna mahali pa awali katika historia ya yaliyomo.
+1760	Hakuna mahali pa baadaye katika historia ya yaliyomo.
+1761	Hakuna kichwa cha awali katika kitabu hiki.
+1762	Hakuna kichwa cha baadaye katika kitabu hiki.
+1763	Dokezo halimo katika kitabu
+1764	Rejeleo halina kitambulisho
+1765	Hakuna rejeleo linaloelekea kwenye dokezo hili
+1766	Dokezo lisilo na rejeleo
+1767	rasimu zisizotekelezwa haziorodheshwi
+1768	Madokezo yanayoonyeshwa
+1769	Madokezo yanayoonyeshwa: {0} kati ya {1} · yenye matatizo: {2}
+1770	Yenye matatizo
+1771	Nyingine
+1772	Kifurushi na urambazaji
+1773	Lebo iliyochapwa ya EPUB: {0}. Hii si laha ya kihariri wala nambari halisi ya ukurasa wa PDF.\n{1} · mstari wa chanzo {2}
+1774	, kusoma tu
+1775	 · Kusoma tu
+1776	{0} ({1})
+1777	Tanbihi za mwisho
+1778	Madokezo
+1779	Rasilimali
+1780	Tafuta madokezo
+1781	{0} · {1} · {2} · mstari wa chanzo {3} · {4}
+1782	{0}\n{1} · mstari wa chanzo {2}
+1783	Mitindo
+1784	Maandishi
+1785	Dondoo ya badiliko lililotekelezwa
+1786	Mabadiliko · kwanza fungua Asilia na Marekebisho ili ulinganishe.
+1787	Mabadiliko · kichujio: {0} · matokeo: {1} · dondoo kutoka ulinganisho uliotekelezwa
+1788	Hati ya sasa · {0} · {1}
+1789	{0} · weka maandishi. Utafutaji: {1} · {2}
+1790	Chanzo ghafi
+1791	Maandishi ya usahihishaji yaliyoonyeshwa
+1792	EPUB ya Marekebisho
+1793	Matokeo ya utafutaji yamebadilika; tafuta tena.
+1794	Inatafuta… · uchakataji wa ndani ya kifaa
+1795	{0} · {1} · ulinganifu wa maandishi yaliyoonyeshwa · {2} · chanzo {3}:{4}
+1796	{0} · {1} · ulinganifu wa chanzo {2}:{3}
+1797	Kitabu kimebadilika tangu utafutaji wa maandishi yaliyoonyeshwa. Tafuta tena.
+1798	Chanzo kimebadilika tangu utafutaji huu. Tafuta tena.
+1799	Enter huendesha amri iliyochaguliwa · Esc hufunga
+1800	Amri zinazolingana

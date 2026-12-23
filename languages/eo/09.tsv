@@ -1,0 +1,300 @@
+2401	Teni kun sekva
+2402	Presa linialto
+2403	Gvidlinioj de marĝenoj
+2404	Marĝenoj
+2405	Marki PDF-ligilojn
+2406	Superregoj de metadatumoj
+2407	Paĝo de metadatumoj
+2408	Sekva presita paĝo
+2409	Normaligi tekston de libro
+2410	Orientiĝo
+2411	Reguloj de paĝosaltoj
+2412	Paĝnumerado
+2413	Deŝovoj de paĝoj
+2414	Paĝintervalo
+2415	Pliaj agordoj de paĝo
+2416	Papergrando
+2417	Presaj agordoj de alineo
+2418	PDF-formato
+2419	PDF-opcioj
+2420	Antaŭpresa kontrolo
+2421	Antaŭa presita paĝo
+2422	Kalibro de presilo
+2423	Presprofilo
+2424	Duobligi presprofilon
+2425	Eksporti presprofilon
+2426	Nova presprofilo
+2427	Konservi presprofilon
+2428	Normaligo de interpunkcio
+2429	Restarigi konvertajn opciojn
+2430	Ŝablonoj de paĝokapo kaj paĝopiedo
+2431	Saltoj de ĉapitroj kaj sekcioj
+2432	Orientiĝo de folio
+2433	Agordoj de folio
+2434	Grando de folio
+2435	Konservi stilojn de fonto
+2436	Presa spaco poste
+2437	Presa spaco antaŭe
+2438	Rekono de enhavo
+2439	Loko de enhavo
+2440	Transliterumado
+2441	Kunigi liniojn
+2442	Apudaj paĝoj
+2443	Logikaj paĝoj
+2444	Pluraj paĝoj
+2445	Antaŭrigardo de folioj
+2446	Unuopa paĝo
+2447	Regado de vidvinaj kaj orfaj linioj
+2448	Poste: Revizio
+2449	Antaŭe: {0}
+2450	Malsamaj paĝoj: {0} el {1}
+2451	Ne en ĉi tiu presaĵo
+2452	neniu paĝo malsamas
+2453	la montrataj paĝoj malsamas
+2454	la montrataj paĝoj estas samaj
+2455	{0}, malsamas
+2456	Enkorpigita kovrilo · {0}
+2457	Antaŭrigardo de anstataŭa kovrilo
+2458	{0} × {1} px, {2}
+2459	Aldoni regulon
+2460	Rando
+2461	Kompari ŝanĝojn
+2462	Enhavo
+2463	Kovrilo
+2464	CSS
+2465	Forigi vortdividojn
+2466	Ĉapitroj
+2467	Intertitoloj
+2468	Deŝovo
+2469	Tiparo
+2470	Tiparopcioj
+2471	Grando
+2472	Paĝopiedo
+2473	Paĝokapo
+2474	Heŭristikoj
+2475	Ŝalti
+2476	HTML
+2477	Vortdivido
+2478	Inspektilo
+2479	Kun sekva
+2480	Linialto
+2481	Metadatumoj
+2482	Saltoj
+2483	Deŝovoj
+2484	Grando
+2485	Interpunkcio
+2486	Ŝablonoj
+2487	Sekcioj
+2488	Orientiĝo
+2489	Fontaj stiloj
+2490	Teksto
+2491	Rekono
+2492	Loko
+2493	Transliterumi
+2494	Kunigi
+2495	Libro · kompakta
+2496	Libro · vasta
+2497	Senranda
+2498	Malsupre
+2499	Klasikaj naŭonoj
+2500	Propraj
+2501	Propraj marĝenoj…
+2502	Propraj marĝenoj larĝas maksimume {0:0.###} {1}. Elektu alian antaŭagordon por redakti ĝiajn randojn.
+2503	Supre {0:0.###} · dekstre {1:0.###} · malsupre {2:0.###} · maldekstre {3:0.###} {4}
+2504	{0:0.###} {1} ĉe ĉiu flanko
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Supre {0}/{4} · ekstere {1}/{4} · malsupre {2}/{4} · interne {3}/{4} de la paĝo
+2507	Supre {0:0.###} · ekstere {1:0.###} · malsupre {2:0.###} · interne {3:0.###} {4}
+2508	Interne
+2509	Maldekstre
+2510	{0} · {1}
+2511	{0} mm
+2512	Speguli sur apudaj paĝoj
+2513	Spegulita libro
+2514	Modera
+2515	Mallarĝa
+2516	Normala
+2517	Supre / dekstre aŭ ekstere / malsupre / maldekstre aŭ interne. Nomitaj konvencioj, ne papernormoj: la unuaj ses estas tiuj de la marĝena galerio de Word.
+2518	Office 2003
+2519	Ekstere
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} de la paĝo
+2521	Antaŭagordoj de marĝenoj
+2522	Dekstre
+2523	Disertacio · bindita
+2524	Supre
+2525	Larĝa
+2526	Spegulita
+2527	Eksportita al {1}: paĝoj {0}.
+2528	Eksportita al {1}: folioj {0}.
+2529	La PDF ne estis skribita: {0}
+2530	Blokas la eligon: {0}
+2531	Blokoj de la libro ŝanĝitaj por la presaĵo: {0} (teksto {1}, strukturo {2}, stilo {3}).
+2532	Nenio malhelpas ĉi tiun presaĵon.
+2533	Trovaĵoj de antaŭpresa kontrolo
+2534	Kion enhavas la presaĵo de ĉi tiu revizio kun la aktuala profilo, kaj kion ne eblis presi tiel, kiel la libro kaj la profilo postulas. Nenio estas ŝanĝata.
+2535	Inkluzivi la tekston de la libro en la diagnozo
+2536	Noto: {0}
+2537	Eksporti PDF skribas la paĝojn de la libro.
+2538	Eksporti PDF skribas la impozitajn folioflankojn.
+2539	Skribitaj paĝoj: {0} ({1} el {2}).
+2540	Konservi diagnozon…
+2541	Konservi raporton…
+2542	Skribitaj folioj: {0} ({1} el {2}).
+2543	Profilo {0}; paĝoj: {1}; folioj: {2} (folioflankoj: {3}).
+2544	Antaŭpresa kontrolo
+2545	Averto: {0}
+2546	Vera grando supozas, ke la ekrano ĝuste raportas sian densecon.
+2547	dorsa flanko
+2548	La enpaĝigo havas trovaĵojn: {0}.
+2549	Falditaj folioj bezonas ambaŭ flankojn, sed la profilo presas nur unu flankon.
+2550	fronta flanko
+2551	La presaĵo havas neniujn paĝojn.
+2552	La presilaj marĝenoj lasas neniun preseblan areon sur la folio.
+2553	La presilaj marĝenoj, la presilaj deŝovoj kaj la tranĉmarkoj lasas neniun lokon por la paĝoj sur ĉi tiu folio. Elektu pli grandan folion aŭ pli malgrandajn marĝenojn.
+2554	La marĝenoj lasas neniun areon por la teksto.
+2555	La presilaj deŝovoj movas la paĝojn kaj ilian tranĉaldonon en la presilan marĝenon de la folio: kun la deŝovoj la paĝoj bezonas {0} × {1} mm, sed la presebla areo estas {2} × {3} mm. Malpliigu la deŝovojn aŭ la presilajn marĝenojn, aŭ adaptu la paĝojn al la folio; je vera grando nenio estas skalata.
+2556	Paĝo {0} el {1}
+2557	Paĝo kun sia tranĉaldono etendiĝas ekster la preseblan areon de la folio.
+2558	La folio ne povas teni ĉi tiujn paĝojn je ilia propra grando: la paĝoj de unu flanko bezonas {0} × {1} mm kun sia tranĉaldono, sed la presebla areo de la folio estas {2} × {3} mm. Elektu pli grandan folion, malpli da paĝoj por flanko, pli malgrandajn presilajn marĝenojn aŭ malpli da tranĉaldono, aŭ adaptu la paĝojn al la folio; je vera grando nenio estas skalata.
+2559	Preparado de presa antaŭrigardo…
+2560	{0} %
+2561	Ne eblas montri folioflankojn: la paĝoj de unu flanko bezonas {0} × {1} mm kun sia tranĉaldono, sed la folio presas {2} × {3} mm.
+2562	Folio {0} el {1}, {2}
+2563	Ne eblas fari kajeron de {0} paĝoj el tutaj falditaj folioj po kvar paĝoj. Elektu oblon de kvar.
+2564	La teksto etendiĝas en la randon, kiun la presilo ne povas presi, se la paĝoj estas presataj sur papero de sia propra grando. Elektu pli larĝajn marĝenojn aŭ pli grandan folion.
+2565	La ŝovo de neparaj/paraj paĝoj movas la tekstan areon trans la randon de la paĝo.
+2566	Paĝoj de la presaĵo
+2567	Parta antaŭrigardo · Preparado de la tuta libro…
+2568	{0}, ne en la eligo
+2569	ĝisdatigado…
+2570	eligo: paĝoj {0}
+2571	eligo: folioj {0}
+2572	eligo: ĉi tiu paĝo
+2573	eligo: ĉi tiu folio
+2574	Profilo de libro
+2575	Importi metadatumojn el OPF-dosiero…
+2576	Presaj metadatumoj importitaj el {0}: {1}.
+2577	La presaĵo ne povas uzi la valoron de: {0}.
+2578	Ĝisrandigo
+2579	Plenigi mankantan alternativan tekston el metadatumoj de bildo
+2580	Dorsa deŝovo horizontale
+2581	Kalibro de la dorsa flanko: presu provan folion, mezuru, kiom la dorsa flanko devias de la fronta, kaj enigu la kontraŭan distancon. Pozitivaj valoroj movas dekstren kaj malsupren, laŭ la presata dorsa flanko.
+2582	Dorsa deŝovo vertikale
+2583	Bindorando
+2584	Enmeti malplenan linion inter alineoj
+2585	Alto de malplena linio
+2586	Forigi superfluajn malplenajn alineojn
+2587	Tranĉaldono
+2588	Enmeti saltojn antaŭ (XPath)
+2589	Foliumi…
+2590	Elektu dosieron por {0}
+2591	Apartigilo de ĉapitroj
+2592	Rekoni ĉapitrojn (XPath)
+2593	Kolumna interspaco
+2594	Kolumnoj
+2595	En la presaĵo: malplena linio de {0} em inter alineoj
+2596	En la presaĵo: la propra linialto de la libro, {0} × la tipargrando
+2597	En la presaĵo: distanco inter linioj ekzakte {0} pt
+2598	En la presaĵo: linialto {0} × la tipargrando, altigita al la minimumo
+2599	En la presaĵo: neniu spaco inter alineoj
+2600	En la presaĵo: linialto {0} × la tipargrando
+2601	Mallongigaj deklaroj de la libro, kiuj konservas sian koloron, ĉar la presaĵo ne disigas ilin: {0}
+2602	Linialtoj de la libro ne komparitaj kun la minimumo, ĉar ili ne rilatas al la tipargrando: {0}
+2603	Linialtoj el la propraj reguloj kaj stiloj de la libro altigitaj al la minimumo: {0}; la libro konservas ilin
+2604	En la presaĵo: la spaco antaŭ kaj post ĉiu alineo
+2605	Stilaj atributoj de la libro, kiujn la presaĵo ellasas: {0}; la libro konservas ilin
+2606	Ne uzata en la presaĵo, dum {0} estas ŝaltita
+2607	Kopioj
+2608	Konservi proporciojn de kovrilo
+2609	Adaptas la anstataŭan bildon al la teksta areo kun ĝiaj proporcioj; malŝaltite, la bildo plenigas la areon. La propra kovrilpaĝo de la libro presiĝas laŭ la stiloj de la libro.
+2610	Anstataŭa kovrilbildo
+2611	Dosiero PNG, JPEG, GIF aŭ WebP sur ĉi tiu komputilo, uzata nur en la presaĵo: la profilo konservas ĝian vojon, kaj la bildo estas kopiata nek en la projekton nek en la EPUB. Libra kovrilo en la laborspaco Publikigado ŝanĝas la propran kovrilon de la libro.
+2612	Kovrilo
+2613	Ŝoviĝo por folio
+2614	Tranĉ- kaj faldmarkoj
+2615	Marki ligilojn en antaŭrigardo
+2616	Konservi interajn etapojn de konverto
+2617	Nedensigita PDF
+2618	Ripari linifinajn streketojn de OCR
+2619	Kunigas vortojn disigitajn per streketo ĉe linifino.
+2620	Rekoni neformatitajn intertitolojn
+2621	Uzi marĝenojn @page de dokumento
+2622	La propraj marĝenoj @page de la libro havas prioritaton; la marĝenoj de la profilo estas rezervaj.
+2623	Duflanka presado
+2624	Enkorpigi ĉiujn referencatajn tiparojn
+2625	Enkorpigi indikitan tiparfamilion
+2626	La enkorpigo dependas de la permesilo de la tiparo.
+2627	Signokodo de fonto
+2628	Uzata, kiam fonto estas importata; teksto de malfermita EPUB neniam estas malkodata denove.
+2629	Anstataŭigi entajn deŝovojn per CSS
+2630	Ekzakta linialto (0 = aŭtomata)
+2631	Disvolvi CSS-mallongigojn en intera eligo
+2632	Plia CSS (nur por presado)
+2633	Validas nur por la presita eligo; la stilfolioj de la libro ne ŝanĝiĝas.
+2634	Forigi ripetajn ŝajnajn marĝenojn
+2635	Defaŭlta ĝenerala familio
+2636	Filtri kolorojn
+2637	Filtri flosantajn elementojn
+2638	Filtri tipardeklarojn
+2639	Filtri marĝenojn
+2640	Filtri remburon
+2641	Tiparo de ĉefa teksto
+2642	Ligaturoj de tiparformado
+2643	Antaŭagordo de paĝopiedo
+2644	Distanco de paĝopiedo
+2645	Ŝablono de paĝopiedo
+2646	Numerado de piednotoj
+2647	Piednotoj
+2648	Intertitolo de notoj
+2649	Fronta deŝovo horizontale
+2650	Kalibro de presilo: movas la frontan flankon de ĉiu presata folio por kompensi la lokon, kien la presilo metas ĝin. Pozitivaj valoroj movas dekstren kaj malsupren.
+2651	Fronta deŝovo vertikale
+2652	Romaj numeroj en la antaŭparto
+2653	Paĝoj horizontale
+2654	Uzata de la impozo de N paĝoj: kiom da paĝoj staras unu apud alia sur ĉiu flanko de folio.
+2655	Paĝoj vertikale
+2656	Uzata de la impozo de N paĝoj: kiom da vicoj de paĝoj staras sur ĉiu flanko de folio.
+2657	Bindomarĝeno
+2658	Pozicio de bindomarĝeno
+2659	Ĉe la supro aldonas la bindomarĝenon al la supra marĝeno de ĉiu paĝo, por libro aŭ bloko bindita laŭ sia supra rando.
+2660	Nepresebla marĝeno de presilo
+2661	Antaŭagordo de paĝokapo
+2662	Distanco de paĝokapo
+2663	Ŝablono de paĝokapo
+2664	Ŝalti heŭristikan traktadon
+2665	Vortdivido laŭ lingvo
+2666	Impozo
+2667	Deŝovo de unua linio
+2668	Intertitolo de indekso
+2669	La intertitolo de presita indekso, kiu havas neniun propran indeksan sekcion en la libro kaj staras post la lasta dokumento. Indekso en la sekcio de la libro konservas la intertitolon de tiu sekcio. Se ne agordita, la intertitolo estas la vorto por indekso en la lingvo de la eligo. Malplena valoro presas neniun intertitolon.
+2670	{0} el la CSS de la libro
+2671	defaŭlte {0}
+2672	{0} de la eliga aparato
+2673	Profilo de eniga aparato
+2674	Kiel estas interpretataj aparatrilataj unuoj de la fonto.
+2675	Rekoni kursivajn ŝablonojn
+2676	Konservi Unikodajn ligaturojn
+2677	Teni intertitolojn kun sekva alineo
+2678	Teni alineojn kune
+2679	Linia interspaco
+2680	Linearigi aranĝajn tabelojn
+2681	Datumtabeloj neniam estas platigataj sen eksplicita elekto.
+2682	Rompi longajn vortojn
+2683	Antaŭagordo de marĝenoj
+2684	Antaŭagordoj estas konvencioj, ne papernormoj. Redakto de rando faras la marĝenojn propraj. La bindomarĝeno estas aldonata al la interna rando, aŭ al la supra, se ĝia pozicio tion diras.
+2685	Superrego de aŭtoro
+2686	Malplena valoro heredas la metadatumojn de la libro.
+2687	Superrego de ordiga formo de aŭtoro
+2688	Malplena valoro heredas la metadatumojn de la libro.
+2689	Superrego de priskribo
+2690	Malplena valoro heredas la metadatumojn de la libro.
+2691	Superrego de ISBN
+2692	Malplena valoro heredas la metadatumojn de la libro.
+2693	Superrego de lingvo
+2694	Malplena valoro heredas la metadatumojn de la libro. Ĝi nomas la lingvon de la PDF kaj de la generita titolpaĝo; la teksto de la libro estas enpaĝigata kaj vortdividata laŭ sia propra lingvo.
+2695	Enmeti paĝon de metadatumoj
+2696	Superrego de produktanto
+2697	Malplena valoro heredas la metadatumojn de la libro.
+2698	Superrego de eldondato
+2699	Malplena valoro heredas la metadatumojn de la libro. Dato kiel 2026-05-01, 2026-05 aŭ 2026, kiun la PDF indikas kiel sian kreodaton.
+2700	Superrego de eldonejo

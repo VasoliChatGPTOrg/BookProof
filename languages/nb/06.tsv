@@ -202,7 +202,7 @@
 1702	vist korrekturtekst fra gyldig kildekode og gyldige utkast · åpner det aktive redigeringsvinduet (området i Kode kan omfatte markeringskode)
 1703	Vist tekst
 1704	Søkeresultater
-1705	{0} · {1}{2} resultater · {3}
+1705	{0} · resultater: {1}{2} · {3}
 1706	Revisjons-EPUB
 1707	{0} · {1} · {2} · Unicode, ingen normalisering
 1708	 · {0}
@@ -214,7 +214,7 @@
 1714	Skill mellom store og små bokstaver
 1715	Neste resultat
 1716	Forhåndsvis erstatning
-1717	Forhåndsvis erstatt alle
+1717	Forhåndsvis alle erstatninger
 1718	Forrige resultat
 1719	Råkildekode søker i tagger, attributter og de nøyaktige tegnene i kildekoden. Vist tekst søker i den synlige korrekturteksten, uten skjult tekst, tagger, skript og side- og referanseetiketter. Når du går til kildekoden, kan markeringskode som står imellom, være med.
 1720	Regulært uttrykk (.NET)
@@ -239,7 +239,7 @@
 1739	Kildelinje
 1740	Alle noter
 1741	Ekstra · 
-1742	{0} bok {1}{2}
+1742	{0}, bok: {1}{2}
 1743	Fra overskrifter – boken har ingen innholdsfortegnelse
 1744	{0} (målet mangler)
 1745	Ingen overskrifter passer.

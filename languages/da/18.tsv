@@ -119,7 +119,7 @@
 5219	Zotero-forbindelse
 5220	Forbindelse til Zoteros web-API
 5221	Grænsefladekataloget {0} har ingen tekst på {1}
-5222	EPUB 2 kræver, at spine peger på et NCX-element i manifestet.
+5222	EPUB 2 kræver, at læserækkefølgen (spine) peger på et NCX-element i manifestet.
 5223	EPUB 2's NCX skal indeholde et navigationskort med mindst én post.
 5224	EPUB 2 understøtter ikke disse XHTML-elementer: {0}.
 5225	EPUB 3 kræver præcis én post i manifestet med egenskaben nav.

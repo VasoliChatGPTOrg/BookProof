@@ -119,7 +119,7 @@
 5219	Zotero-verbinding
 5220	Verbinding met Zotero-web-API
 5221	De interfacecatalogus {0} heeft geen tekst in {1}
-5222	EPUB 2 vereist dat de spine naar een NCX-item in het manifest verwijst.
+5222	EPUB 2 vereist dat de leesvolgorde (spine) naar een NCX-item in het manifest verwijst.
 5223	De NCX van EPUB 2 moet een navigatieoverzicht met ten minste één item bevatten.
 5224	EPUB 2 ondersteunt deze XHTML-elementen niet: {0}.
 5225	EPUB 3 vereist precies één manifestitem met de eigenschap nav.

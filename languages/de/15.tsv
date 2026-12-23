@@ -130,7 +130,7 @@
 4330	Kein Verlaufsschritt verfügbar.
 4331	Entwurf mit Syntaxfehlern
 4332	Der übernommene Verlauf ist durch offene Entwürfe blockiert.
-4333	Code und Design teilen den Entwurfsverlauf der aktiven Quelle. Übernommene Transaktionen der Revision teilen einen begrenzten Verlauf zum Rückgängigmachen und Wiederholen für Korrekturen, Ersetzungen und strukturelle Bearbeitungen. Klären Sie alle ausstehenden Entwürfe, bevor Sie Schritte im übernommenen Verlauf gehen.
+4333	Code und Design teilen sich den Entwurfsverlauf der aktiven Quelle. Übernommene Transaktionen der Revision teilen sich einen begrenzten Verlauf zum Rückgängigmachen und Wiederholen für Korrekturen, Ersetzungen und strukturelle Bearbeitungen. Klären Sie alle ausstehenden Entwürfe, bevor Sie Schritte im übernommenen Verlauf gehen.
 4334	Übernommene Transaktion der Revision
 4335	verfügbar
 4336	nicht verfügbar

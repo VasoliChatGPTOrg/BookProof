@@ -99,7 +99,7 @@
 1899	Verwenden Sie ein nicht leeres Rechteck, das vollständig innerhalb der Seite liegt.
 1900	Referenzrechteck löschen
 1901	Fortlaufende PDF-Ansicht
-1902	PDF-Seite einpassen
+1902	An PDF-Seite anpassen
 1903	Nächste PDF-Seite
 1904	Kein PDF geladen
 1905	Öffnen Sie das gescannte Original-PDF, um alle drei Quellen zu vergleichen.
@@ -118,7 +118,7 @@
 1918	PDF-Bestätigung löschen
 1919	Die manuelle Bestätigung anhand der PDF-Seite {0} entfernen.
 1920	Hält ausdrücklich fest, dass Sie diese übernommene Änderung selbst mit der sichtbaren Scanseite verglichen haben. Die Änderung wird dadurch nicht angenommen.
-1921	Seite einpassen
+1921	An Seite anpassen
 1922	Manuelles PDF-Referenzrechteck festgelegt · keine Bestätigung der Prüfung vermerkt
 1923	Manuelle PDF-Bestätigung für Änderung {0} vermerkt · physische PDF-Seite {1}
 1924	Kein Referenzbereich mit Koordinaten.
@@ -181,7 +181,7 @@
 1981	Wenden Sie die Entwürfe der Revision an oder verwerfen Sie sie, bevor Sie eine PDF-Bestätigung vermerken.
 1982	Anker der PDF-Seite kalibrieren
 1983	PDF-Referenzrechteck löschen
-1984	PDF-Breite einpassen
+1984	An PDF-Breite anpassen
 1985	Es gibt keine expliziten Anker zum Zurücksetzen.
 1986	Öffnen Sie zuerst ein Original-PDF.
 1987	Anker der PDF-Seite entfernen
@@ -229,7 +229,7 @@
 2029	Die Form mit Bindestrich {0} kommt sonst nirgends im Buch vor.
 2030	Der Absatz enthält Zeilenumbrüche und könnte ein mit Leerzeichen ausgerichteter Vers sein.
 2031	Der Block steht vom vorhergehenden Text abgesetzt.
-2032	Die Wörter {0} stehen zwischen zwei Kursivzeichen im Nur-Text-Stil.
+2032	Die Wörter {0} stehen zwischen zwei Nur-Text-Zeichen für Kursivschrift.
 2033	Das zusammengeschriebene Wort {0} kommt an anderer Stelle im Buch vor (Vorkommen: {1}).
 2034	Das zusammengeschriebene Wort {0} kommt sonst nirgends im Buch vor.
 2035	Die Zeile endet mit dem Trennstrich in {0}.

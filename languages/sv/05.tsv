@@ -143,7 +143,7 @@
 1343	Inget stycke är markerat.
 1344	Boken har inga oanvända egna stilar.
 1345	Ord som ska bindas, avgränsade med kommatecken
-1346	NFC · Sammansätt tecken
+1346	NFC · Sätt samman tecken
 1347	NFD · Dela upp tecken
 1348	Normalisera uppdelade diakritiska tecken (NFC)
 1349	Ta med hårda blanksteg
@@ -179,7 +179,7 @@
 1379	Anges av {0} i {1}, rad {2}: {3}
 1380	{0} … {1}   {2}
 1381	Citattecken infogades.
-1382	Citatteckenskick
+1382	Typ av citattecken
 1383	Engelska dubbla
 1384	Engelska enkla
 1385	Gåsögon
@@ -189,7 +189,7 @@
 1389	Enkla gåsögon
 1390	Raka dubbla
 1391	Raka enkla
-1392	Använd språkets skick
+1392	Använd språkets konvention
 1393	Ta bort mjuka bindestreck
 1394	Ta bort mjuka bindestreck
 1395	Ta bort
@@ -296,5 +296,5 @@
 1496	Sammanslagna stilar: {0}, till {1}. Flyttade referenser: {2}. Ångra återställer dem.
 1497	Smakomdömet\nEn namngiven stil håller din bok enhetlig.
 1498	{0} → {1} · {2}
-1499	Ändringar görs först efter Förhandsgranska och Tillämpa. Välj ett språk för citattecken, ordbindning och OCR-regler. Text märkt med andra språk lämnas orörd. Omärkt text använder det valda språket. Engelska, serbiska, tyska och franska har egna citatteckenskick som standard. Kod, referenser och märkning är skyddade.
+1499	Ändringar görs först efter Förhandsgranska och Tillämpa. Välj ett språk för citattecken, ordbindning och OCR-regler. Text märkt med andra språk lämnas orörd. Omärkt text använder det valda språket. Engelska, serbiska, tyska och franska har egna standardkonventioner för citattecken. Kod, referenser och märkning är skyddade.
 1500	Språktagg

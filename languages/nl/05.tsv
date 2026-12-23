@@ -87,7 +87,7 @@
 1287	Boekontwerp maken
 1288	Een stijl maken van de selectie
 1289	Lang streepje
-1290	Half lang streepje
+1290	Halflang streepje
 1291	Cijferstreepje
 1292	Horizontale streep
 1293	Koppelteken
@@ -103,7 +103,7 @@
 1303	De selectie van alinea’s of de bron ervan is gewijzigd terwijl het dialoogvenster open was. Open de alineaopmaak opnieuw voor de huidige selectie.
 1304	{0} dupliceren…
 1305	Lang streepje (—)
-1306	Half lang streepje (–)
+1306	Halflang streepje (–)
 1307	Engelse gekrulde aanhalingstekens
 1308	Bestaande stijlen behouden hun semantische tag. Maak een nieuwe stijl om een andere tag te kiezen.
 1309	Lettertypefamilie
@@ -294,7 +294,7 @@
 1494	Elementen in dit boek die de stijl gebruiken: {0}; opslaan wijzigt ze allemaal.
 1495	Geïmporteerde stijldefinities: {0}; bestand: {1}. Ongedaan maken verwijdert ze.
 1496	Samengevoegde stijlen: {0}; overblijvende stijl: {1}; verplaatste verwijzingen: {2}. Ongedaan maken herstelt ze.
-1497	Het oordeel van de smaak\nEen benoemde stijl houdt uw boek consistent.
+1497	Het smaakoordeel\nEen benoemde stijl houdt uw boek consistent.
 1498	{0} → {1} · {2}
 1499	Wijzigingen worden pas uitgevoerd na Voorbeeld en Toepassen. Kies een taal voor de regels voor aanhalingstekens, woordbinding en OCR; tekst met een andere taaltag blijft intact. Tekst zonder taaltag gebruikt de gekozen taal. Voor Engels, Servisch, Duits en Frans zijn er standaardconventies voor aanhalingstekens. Code, verwijzingen en opmaakcode zijn beschermd.
 1500	Taaltag

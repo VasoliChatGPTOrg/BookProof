@@ -162,7 +162,7 @@
 2562	Ark {0} av {1}, {2}
 2563	Et legg på {0} sider kan ikke settes sammen av hele, falsede ark på fire sider hver. Velg et tall som er delelig med fire.
 2564	Teksten går inn i kanten som skriveren ikke kan skrive på, hvis sidene skrives ut på papir i sitt eget format. Velg bredere marger eller et større ark.
-2565	Forskyvningen av odde/partallssider flytter tekstområdet utenfor kanten av siden.
+2565	Forskyvningen av odde- og partallssider flytter tekstområdet utenfor kanten av siden.
 2566	Sider i utskriften
 2567	Delvis forhåndsvisning · klargjør hele boken…
 2568	{0}, ikke i resultatet
@@ -249,14 +249,14 @@
 2649	Forsideforskyvning vannrett
 2650	Skriverkalibrering: flytter forsiden av hvert ark ved utskrift for å veie opp for hvor skriveren plasserer den. Positive verdier flytter mot høyre og nedover.
 2651	Forsideforskyvning loddrett
-2652	Romertall i innledende sider
+2652	Romertall på innledende sider
 2653	Sider i bredden
 2654	Brukes av utskytingen N sider per ark: hvor mange sider som står ved siden av hverandre på hver side av et ark.
 2655	Sider i høyden
 2656	Brukes av utskytingen N sider per ark: hvor mange rader med sider som står på hver side av et ark.
 2657	Innbindingsmarg
 2658	Plassering av innbindingsmarg
-2659	Øverst legger innbindingsmargen til toppmargen på hver side, for en bok eller blokk som er bundet inn langs overkanten.
+2659	«Øverst» legger innbindingsmargen til toppmargen på hver side, for en bok eller blokk som er bundet inn langs overkanten.
 2660	Skriverens faste marg
 2661	Forhåndsinnstilt topptekst
 2662	Avstand til topptekst
@@ -269,7 +269,7 @@
 2669	Overskriften for et trykt register som ikke har noen egen registerseksjon i boken, og som står etter det siste dokumentet. Et register i bokens egen seksjon beholder overskriften der. Hvis feltet ikke er angitt, brukes ordet for register på utskriftsspråket. Et tomt felt gir ingen overskrift.
 2670	{0} fra bokens CSS
 2671	standard {0}
-2672	{0} fra utskriftsenheten
+2672	{0} fra utdataenheten
 2673	Profil for inndataenhet
 2674	Hvordan enhetsavhengige mål i kilden tolkes.
 2675	Gjenkjenn kursivmønstre

@@ -47,24 +47,24 @@
 3347	For di cursor
 3348	For di end of di book
 3349	Inside im own document
-3350	Dis setting dem dey save together wit di project. Use Refresh citation dem to apply di change dem to di bibliography wey we don make already and to update im citation dem for di same step.
+3350	Dis setting dem dey save together wit di project. Use “Refresh citation dem” to apply di change dem to di bibliography wey we don make already and to update im citation dem for di same step.
 3351	Put dis record dem too, even if nobody cite dem
 3352	Link one citation or select record dem for Bibliography setting dem first.
 3353	Put di cursor inside one chapter wey dey di order to read of di book, or choose anoda place for Bibliography setting dem.
 3354	Citation format: {0}. {1} Na di project style {2} dey decide dis; choose anoda style under Citation style if you wan change am.
 3355	Citation dem dey enta footnote.
 3356	Citation dem dey stay inside di text.
-3357	{0} no get bibliography, so Put bibliography no go work as long as na di project style.
+3357	{0} no get bibliography, so “Put bibliography” no go work as long as na di project style.
 3358	Place: {0}
-3359	Use setting dem
-3360	We don save di bibliography setting dem inside di project. Di book no go change until Put bibliography or Refresh use dem.
+3359	Use dis setting dem
+3360	We don save di bibliography setting dem inside di project. Di book no go change until “Put bibliography” or Refresh use dem.
 3361	Search style dem
 3362	Citation style dem
 3363	No style match di search.
-3364	Import CSL file…
+3364	Import style from CSL file…
 3365	We no fit use di style file: {0}
 3366	{0} (dem import am)
-3367	{0} · project style
+3367	{0} · style of project
 3368	Language for citation
 3369	Default of di style
 3370	English (United States)
@@ -88,16 +88,16 @@
 3388	Di project no get reference to show.
 3389	Dis style no get bibliography.
 3390	We no fit render di preview: {0}
-3391	Use style
+3391	Use dis style
 3392	Di citation style of di project na {0} now. Citation text inside di book no change.
 3393	E go render again di citation dem wey BookProof make and di bibliography wey e make, for {0} ({1}), for di order to read wey di book get now, so dat dia number, position and year suffix go follow di book. Linked citation text and di citation dem wey you don edit go stay as dem write am. Nothing go change until you apply di refresh, wey be one edit wey you fit undo.
 3394	Change dem: {0}; document dem: {1}.
 3395	Di citation dem wey we make and di bibliography don already match di project style and di order to read of di book.
 3396	Citation {0} · {1}#{2}
-3397	Bibliography entry {0} · {1}#{2}
+3397	Entry of bibliography {0} · {1}#{2}
 3398	Language of bibliography · {0}#{1}
 3399	Heading of bibliography · {0}#{1}
-3400	Note number of citation {0} · {1}#{2}
+3400	Number of note for citation {0} · {1}#{2}
 3401	Citation {0} dey move enta footnote · {1}#{2}
 3402	Citation {0} dey move from im footnote enta di text · {1}#{2}
 3403	Bifor: {0}
@@ -112,12 +112,12 @@
 3412	Di bibliography wey we make for {0}#{1} get oda content join di entry dem wey we make, so e go stay as dem write am.
 3413	Di bibliography wey we make for {0}#{1} no start wit heading of plain text, so im heading “{2}” go stay as dem write am, no be di one wey you save, “{3}”.
 3414	Di footnote of di citation wey we make for {0}#{1} hold more than di citation “{2}” and e go stay as dem write am; di style dey render “{3}” inside di text.
-3415	Apply refresh
+3415	Apply di refresh
 3416	Citation and bibliography entry wey we don refresh: {0}; document dem: {1}.
 3417	Refresh dey change di Revision. Select one Revision document; di Original and di PDF dey only to read.
 3418	Na only di desktop app fit import bibliographic library.
 3419	Library for dis computer
-3420	Project library
+3420	Library of project
 3421	Choose place to save
 3422	Wia import go enta
 3423	Record dem: {0} · To import: {1} · Wetin repeat: {2} · Wetin dey fight: {3} · Wetin no correct: {4}. Na only new record go enta.
@@ -156,7 +156,7 @@
 3456	Carry go down
 3457	Comot am
 3458	Add am
-3459	No single linked citation dey for wetin you select. Select am, or link di text wit Link di one wey dey.
+3459	No single linked citation dey for wetin you select. Select am, or link di text wit “Link di one wey dey”.
 3460	We don update “{0}” to cite {1} record; di text no change.
 3461	For di cursor inside {0}. Di citation dey render for di language “{1}” of im text.
 3462	Text wey you select: “{0}”
@@ -183,13 +183,13 @@
 3483	We no fit find di citation inside di text wey dey now. Check di source and any edit wey dey wait.
 3484	Di Revision no cite dis source.
 3485	Search di source dem
-3486	From {0}, library {1}
+3486	E come from {0}, library {1}
 3487	Citation dem: {0}
 3488	Nobody cite am
 3489	We dey read di source dem of di project…
 3490	No source match di search.
 3491	Cite dis source…
-3492	Edit citation…
+3492	Edit dis citation…
 3493	E dey comot di link between di citation and im source. Di text of di book go stay di same.
 3494	Bibliography
 3495	Di bibliography wey we make dey inside {0}.
@@ -197,14 +197,14 @@
 3497	Go bibliography
 3498	We don open di bibliography inside {0}.
 3499	Take reference marker dem from di text layer of di scan, compare each one wit im scan page, den verify am or correct am. Label wey we see and label wey we guess no dey confirmed until you verify dem; we dey only read di scan.
-3500	Reference scheme
+3500	Scheme for reference
 3501	Define scheme for di scan first: one name and di prefix wey dem print bifor im number dem (A, B), or no prefix for di printed page number of di edition.
 3502	Name of scheme
 3503	Prefix of marker
-3504	Define scheme
-3505	Import from scan
+3504	Define di scheme
+3505	Import am from scan
 3506	Verify am
-3507	Correct label
+3507	Correct di label
 3508	Add am for dis scan page
 3509	Label
 3510	Show am for scan and text
@@ -216,9 +216,9 @@
 3516	don verify
 3517	no record of wia e come from
 3518	PDF page {0}
-3519	printed {0}
+3519	dem print {0}
 3520	we no read any printed page
-3521	no scan page
+3521	scan page no dey
 3522	from anoda scan
 3523	we read am as “{0}”
 3524	we read am as {0} too
@@ -244,7 +244,7 @@
 3544	Result dem
 3545	Show am for text
 3546	Quotation
-3547	Copy quotation
+3547	Copy di quotation
 3548	Show di reference dem wey dey di cursor for di status bar
 3549	We no keep wetin you choose for di status bar: dis project get reference view setting from BookProof version wey new pass dis one.
 3550	Show di reference label dem near di text for Code and Design
@@ -259,8 +259,8 @@
 3559	{0} · {1} · we know am, but e no get place for di text ({2})
 3560	{0} · {1} · no edition place get dis label
 3561	For wetin you select: {0}
-3562	No reference edition place hold wetin you select.
-3563	Define reference scheme for Place for edition first.
+3562	No edition place for reference hold wetin you select.
+3563	Define reference scheme inside “Place for edition” first.
 3564	Di book or im reference system dem change as di exact place dem dey open. Open dem again.
 3565	We dey show {0} inside {1}.
 3566	“{0}” ({1})
@@ -279,14 +279,14 @@
 3579	Source dem to compare
 3580	Scan
 3581	Compare am
-3582	Choose at least one source to compare.
+3582	Choose one source or more to compare.
 3583	{0} exact, {1} no clear, {2} no complete, {3} no get place, {4} no dey, {5} dey fight.
 3584	One exact place match plenti for: {0}; choose di place.
 3585	“{0}” no be exact place of di scheme wey you choose.
 3586	We don record am: {0} match {1}. Undo go comot am.
 3587	We don comot di match {0} = {1}. Undo go bring am back.
 3588	{0} ({1})
-3589	same label
+3589	di same label
 3590	match wey you confirm: {0}
 3591	nobody tok why
 3592	(e cover pass or e no reach di exact place wey you dey compare)

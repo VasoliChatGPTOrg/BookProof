@@ -1,0 +1,300 @@
+2701	Ikiwa tupu, hurithi metadata ya kitabu.
+2702	Ukadiriaji mbadala
+2703	Ikiwa tupu, hurithi ukadiriaji wa Calibre wa kitabu. Nyota kutoka 0 hadi 5, kama 4.5.
+2704	Mfululizo mbadala
+2705	Ikiwa tupu, hurithi metadata ya kitabu.
+2706	Nambari mbadala katika mfululizo
+2707	Ikiwa tupu, hurithi metadata ya kitabu.
+2708	Tagi mbadala
+2709	Ikiwa tupu, hurithi metadata ya kitabu.
+2710	Kichwa mbadala
+2711	Ikiwa tupu, hurithi metadata ya kitabu.
+2712	Kichwa mbadala cha kupanga
+2713	Ikiwa tupu, hurithi metadata ya kitabu.
+2714	Kimo cha chini cha mstari
+2715	Familia ya upana sawa
+2716	Ukubwa wa fonti ya upana sawa
+2717	Ondoa nafasi kati ya aya
+2718	Nambari ya kwanza inayochapwa
+2719	Msogeo witiri / shufwa
+2720	Thamani chanya husogeza kurasa witiri kulia na kurasa shufwa kushoto.
+2721	imezimwa
+2722	imewashwa
+2723	Mwelekeo
+2724	Mistari chini ya ukurasa, angalau
+2725	Sifa nyingine za CSS za kuondoa
+2726	Wasifu wa kifaa cha matokeo
+2727	Ramani ya kina ya nambari za kurasa
+2728	Taarifa moja katika kila mstari au kati ya nukta mkato; # huanza maoni. Nambari kwa ukurasa halisi: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Aina: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Kuakisi: align = outside, inside au center. Violezo vinaweza pia kutaja {{physical}} na {{historical}}. Hakuna kitu katika ramani kinachoendeshwa.
+2729	Ukubwa baada ya kukata
+2730	Bana matokeo
+2731	Kiwango cha matokeo
+2732	DPI lengwa ya picha (0 = asili)
+2733	Ubora wa JPEG wa picha zilizobadilishwa msongo
+2734	Hifadhi viungo
+2735	Muhtasari / alamisho za PDF
+2736	Msimbo wa tagi wa kati unaosomeka
+2737	PDF yenye tagi
+2738	Pendelea picha ya jalada ya chanzo
+2739	Ikiwashwa, picha mbadala huchapwa kwa kitabu kisicho na ukurasa wake wa jalada tu; ikizimwa, huchukua mahali pa ukurasa wa jalada wa kitabu.
+2740	Hifadhi ukubwa wa fonti wa chanzo
+2741	Tengeneza faharasa ya kuchapwa
+2742	Tumia vipimo vya kifaa cha matokeo
+2743	Kwa PDF inayokusudiwa kifaa, si uchapaji halisi.
+2744	Uakifishaji
+2745	Masafa ya kurasa
+2746	Masafa maalum ya kurasa
+2747	Kurasa za uteuzi kama hakikisho linavyozihesabu, kuanzia 1. 5-9, 12 huandika kurasa 5 hadi 9 na ukurasa 12, 20- huandika ukurasa 20 na zote zinazofuata, na -4 huandika kurasa nne za kwanza.
+2748	Kile ambacho Safirisha PDF huandika: kurasa zote, ukurasa unaoonyeshwa katika hakikisho, au kurasa zilizotajwa katika masafa maalum. Mpangilio na nambari za kurasa hubaki zile za uchapaji wote. Kwa laha, matokeo ni kila laha yenye mojawapo ya kurasa hizo, pamoja na pande zake zote mbili.
+2749	Ondoa picha ya kwanza
+2750	Rekebisha mfuatano wa viwango vya vichwa
+2751	Familia isiyo na serifi
+2752	Sanifisha vigawa tukio
+2753	Kibadala cha kigawa tukio
+2754	Familia yenye serifi
+2755	Mwelekeo wa laha
+2756	Laha halisi
+2757	Ukubwa wa ukurasa kwenye laha
+2758	Tosheza laha hukuza au hupunguza kurasa kwa uwiano ili zijaze eneo ambalo printa inaweza kuchapa. Mwonekano wa laha na ukaguzi kabla ya kuchapa hutaja kipimo. Kwa ukubwa halisi hakuna kinachobadilishwa kipimo.
+2759	Kurasa kwa kila kifungu
+2760	Hutumiwa na kifungu maalum: kigawe cha nne, kwa kuwa kila laha iliyokunjwa hubeba kurasa nne.
+2761	Ukubwa wa msingi
+2762	Kipimo cha ukubwa wa fonti
+2763	Ukubwa ambao hatua za kimantiki za fonti huoanishwa nao.
+2764	Kurasa za mwanzo zisizo na nambari
+2765	Hifadhi mitindo ya ndani ya mstari ya chanzo
+2766	kanuni ya @page
+2767	kanuni ya p
+2768	kanuni ya html au body
+2769	Baada ya aya
+2770	Kabla ya aya
+2771	Mahali pa kuanza kusoma (XPath)
+2772	Imebadilishwa kutoka {0}
+2773	Haiendani na {0}, ambayo pia imewashwa: uchapaji hautekelezi hata moja
+2774	Imewekwa wazi kuwa tupu au sifuri katika wasifu; inabadilisha {0}
+2775	Kutoka CSS ya kitabu ({1}): {0}
+2776	Kutoka kifaa cha matokeo: {0}
+2777	Kutoka mwelekeo wa kurasa za kitabu: {0}
+2778	Imerithiwa (chaguomsingi {0})
+2779	Hubadilisha tu jinsi kiolesura kinavyoonyesha thamani; uchapaji hauitumii
+2780	Imewekwa katika wasifu; inabadilisha {0} kutoka CSS ya kitabu
+2781	Imewekwa katika wasifu; inabadilisha {0} kutoka mwelekeo wa kurasa za kitabu
+2782	Thamani ya wasifu {0} haikubaliki na haina athari. {1}
+2783	Imewekwa katika wasifu
+2784	Hufanya kazi tu wakati {0} imewashwa
+2785	Hufanya kazi tu wakati {0} ni “{1}”
+2786	Kutoka CSS ya kitabu: {0}, kwa sababu “{1}” imewashwa. {2} ya wasifu haitumiki.
+2787	Kutoka kifaa cha matokeo: {0}, kwa sababu “{1}” imewashwa. {2} ya wasifu haitumiki.
+2788	{0}: {1}. Imehifadhiwa katika wasifu wa uchapaji; uchapaji wa Marekebisho unaitumia.
+2789	Pachika sehemu ndogo za fonti
+2790	Jumuisha sura zilizogunduliwa
+2791	Ruhusu lebo zinazorudiwa zenye malengwa tofauti
+2792	Ondoa vichwa (usemi wa kawaida)
+2793	XPath ya kiwango cha 1
+2794	XPath ya kiwango cha 2
+2795	XPath ya kiwango cha 3
+2796	Idadi ya juu ya viungo vya akiba vya yaliyomo
+2797	Chanzo cha yaliyomo
+2798	Yaliyomo ya kuchapwa
+2799	Kizingiti cha viungo vya akiba
+2800	Kichwa cha yaliyomo
+2801	Unukuzi wa herufi
+2802	Vipimo vya kuonyesha
+2803	Unganisha mistari iliyokatika
+2804	Kigezo cha kuunganisha mistari
+2805	Kiwango cha kumbukumbu
+2806	Mistari juu ya ukurasa, angalau
+2807	CSS ya kitabu haitaji mipangilio hii ya uchapaji.
+2808	CSS ya kitabu inataja {0}. Mpangilio ambao wasifu hauuweki huirithi.
+2809	Laha za mitindo zinazozidi herufi {1} hazihusishwi: {0}.
+2810	Yaliyomo na faharasa
+2811	Jalada na metadata
+2812	CSS na mitindo
+2813	Uchunguzi
+2814	Fonti
+2815	Heuristiki
+2816	Aina ya mipangilio ya uchapaji
+2817	Usanidi wa ukurasa
+2818	Aya
+2819	Mipangilio ya PDF
+2820	Vijajuu na vijachini
+2821	Laha na jalidi
+2822	Ugunduzi wa muundo
+2823	Usanifishaji wa maandishi
+2824	Kanuni za ubadilishaji
+2825	Badilisha {0}
+2826	{0} ({1}): thamani {2} haikubaliki, kwa hiyo uga unarithi
+2827	{0}: mpangilio hautumiki, umeachwa bila kubadilishwa
+2828	Uga hizi hazina athari hapa na huandikwa tena bila kubadilishwa wakati wa kusafirisha. Chagua thamani iliyokataliwa ili kuonyesha uga wake; Enter huhamia kwake.
+2829	Yaliyobainika katika wasifu ({0})
+2830	Kikundi cha mipangilio ya uchapaji
+2831	Bakiza aina hii utepe mwingine wa uchapaji unapofunguliwa
+2832	Mipangilio iliyobadilishwa tu
+2833	Hakuna kitabu kilichofunguliwa, kwa hiyo mipangilio inarithi kutoka kifaa na chaguomsingi tu.
+2834	Hakuna mpangilio wa uchapaji unaolingana.
+2835	Kurasa za kitabu huenda kutoka kulia kwenda kushoto, kwa hiyo jalidi yake iko kwenye ukingo wa kulia isipokuwa wasifu uweke ukingo.
+2836	Rudia badiliko la mpangilio wa uchapaji
+2837	Rudia badiliko la mpangilio wa uchapaji: {0}
+2838	Weka upya aina
+2839	Weka upya {0}
+2840	Weka upya kikundi
+2841	Kanuni za ubadilishaji zilizohifadhiwa katika wasifu: {0}. Zinahaririwa kwa amri za kanuni za Maandishi, CSS na HTML (issues #454–#456).
+2842	Tafuta mpangilio wa uchapaji
+2843	Imehifadhiwa katika wasifu wa uchapaji “{0}”. Uchapaji wa Marekebisho hupangwa kwa mipangilio hii, isipokuwa ile ambayo uga wake unasema uchapaji bado hauitekelezi.
+2844	Tendua badiliko la mpangilio wa uchapaji
+2845	Tendua badiliko la mpangilio wa uchapaji: {0}
+2846	{0}: haitumiki, imeachwa bila kubadilishwa
+2847	Nafasi zisizo na ukurasa: {0}.
+2848	Kurasa zinachapwa kwa {0} % ya ukubwa wake ili zitoshee laha.
+2849	Kifungu cha mwisho kina kurasa {0} kati ya {1}.
+2850	Sehemu za kitabu
+2851	Mpangilio wa ukurasa
+2852	Maandalizi
+2853	Matokeo ya uchapaji
+2854	Taipografia
+2855	Usanifishaji wa maandishi, heuristiki na ugunduzi wa muundo vinarithi tena.
+2856	Mradi unatumia wasifu wa uchapaji uliowekwa “{0}”.
+2857	Wasifu wa uchapaji haukuweza kuhifadhiwa.
+2858	Wasifu wa uchapaji “{0}” ni nakala ya uliotangulia.
+2859	Wasifu wa uchapaji “{0}” umewekwa pamoja na mipangilio yako tayari.
+2860	Wasifu wa uchapaji
+2861	Wasifu mpya wa uchapaji “{0}”: kila mpangilio unarithi.
+2862	{0} haikubadilishwa: {1}
+2863	{0} imo katika kikaguzi cha mipangilio ya uchapaji.
+2864	Tumia wasifu “{0}”
+2865	Kabla: Asilia
+2866	Kabla: wasifu kabla ya “{0}”
+2867	Uchapaji wa kulinganisha nao haukuweza kutengenezwa: {0}
+2868	{0} inahitaji Asilia, au mpangilio wa uchapaji uliobadilishwa katika mradi huu, ili kulinganisha uchapaji nao.
+2869	Hakuna cha kulinganisha uchapaji nacho: mradi hauna Asilia wala wasifu wa awali.
+2870	Taarifa za uchunguzi wa uchapaji zimehifadhiwa katika {0}.
+2871	Taarifa za uchunguzi wa uchapaji hazikuhifadhiwa: {0}
+2872	Inapanga uchapaji…
+2873	Kitabu, rasimu, wasifu wa uchapaji au mwonekano wa uchapaji umebadilika. Jaribu tena.
+2874	Maonyo katika ukaguzi kabla ya kuchapa: {0}.
+2875	PDF imesafirishwa kwenda {1}; kurasa: {0}.
+2876	PDF imesafirishwa kwenda {1}; pande za laha: {0}.
+2877	Hakikisho la uchapaji halikuweza kutengenezwa: {0}
+2878	Uchapaji unahitaji programu ya kompyuta ya mezani; toleo hili halina injini ya uchapaji.
+2879	Ripoti ya uchapaji imehifadhiwa katika {0}.
+2880	Ripoti ya uchapaji haikuhifadhiwa: {0}
+2881	{0} imepachikwa katika wasifu wa uchapaji.
+2882	Jalada halikuweza kupachikwa. {0}
+2883	Pachika jalada kutoka faili…
+2884	Wasifu wa uchapaji “{0}” umesafirishwa kwenda {1}.
+2885	Leta faili ya wasifu…
+2886	Wasifu wa uchapaji “{0}” umeletwa kutoka {1}.
+2887	{0} haikuweza kuletwa: {1}
+2888	Uchapaji unatekeleza mipangilio ya PDF na ya uchunguzi inayotajwa na wasifu: {0}.
+2889	Printa
+2890	Pande za karatasi
+2891	Karatasi
+2892	Kipimo
+2893	Tosheza karatasi
+2894	Chapa
+2895	Hakuna printa inayopatikana hapa. Safirisha PDF huhifadhi uchapaji huohuo katika faili, ambayo programu yoyote inaweza kuichapa.
+2896	Inauliza printa inachotoa…
+2897	Upande mmoja
+2898	Pande zote mbili, kugeuza kwa ukingo mrefu
+2899	Pande zote mbili, kugeuza kwa ukingo mfupi
+2900	Kama kurasa, {0}
+2901	Karatasi iliyo katika printa
+2902	Kurasa, {0}, ni kubwa kuliko karatasi na zinapoteza kingo zake kwa ukubwa halisi.
+2903	Kurasa, {0}, ni ndogo kuliko karatasi na zinachapwa katikati yake.
+2904	Printa hii huacha {0} {2} tupu kando ya kingo, zaidi ya {1} {2} ambazo wasifu unazitegemea.
+2905	Printa hii haigeuzi karatasi yenyewe, kwa hiyo inachapa upande mmoja.
+2906	Uchapaji uliotangulia bado unatumwa kwa printa.
+2907	Haikuchapwa: {0}
+2908	Uchapaji umetumwa kwa {0}.
+2909	Uchapaji umekabidhiwa kidirisha cha kuchapa cha kifaa hiki.
+2910	Inapanga uchapaji…
+2911	Inatuma uchapaji…
+2912	Upangaji wa uchapaji ulisimamishwa. Utaanza tena kwa badiliko lijalo la kitabu au la wasifu.
+2913	Hakuna fonti yenye umbo la “{0}” (U+{1}); ukurasa unaonyesha kisanduku kitupu mahali pake.
+2914	Wasifu unataja PDF/UA-1, ambayo inahitaji lugha ya maandishi, na kitabu wala wasifu havitaji lugha; faili ina tagi lakini haidai PDF/UA-1.
+2915	{0} Uchapaji hautumii faili hii ya fonti ya kitabu na unapanga maandishi yake kwa fonti ya akiba.
+2916	Faili ya fonti “{0}” ya kitabu haiwezi kutumika: imeharibika, imesimbwa kwa siri, au ni ya aina ambayo BookProof haiitumii. Uchapaji unapanga maandishi yake kwa fonti ya akiba.
+2917	Faili ya fonti “{0}” ya kitabu haitaji haki za upachikaji ambazo BookProof inaweza kuzisoma. Uchapaji unaitumia bila kuthibitisha kwamba leseni yake inaruhusu upachikaji.
+2918	Ingizo la yaliyomo “{0}” halielekezi mahali popote katika kitabu kilichochapwa; halina ukurasa.
+2919	Kichujio cha yaliyomo “{0}” si usemi wa kawaida unaoweza kutumika; hakuna ingizo lililoachwa.
+2920	Lebo za kurasa za yaliyomo yaliyochapwa hazikutulia: kurasa zinazotajwa na baadhi ya maingizo zinaweza kutofautiana na kurasa yanakoelekeza.
+2921	{0} tayari ni maandishi ya Unicode; usimbaji wa ingizo {1} hautekelezwi kwake.
+2922	{0} haiwezi kusomwa kama {1}; inachapwa kama inavyojieleza.
+2923	Wasifu unazima upachikaji wa fonti au wa sehemu zake ndogo. PDF bado inapachika sehemu ndogo za fonti inazotumia.
+2924	Kipimo cha ukubwa wa fonti lazima kiorodheshe ukubwa kwa pointi, ndogo kwanza; idadi: {0}. Kipimo cha chaguomsingi kinatumika.
+2925	Tanbihi “{0}” ya {1} ni ndefu kuliko nafasi ya chini ya ukurasa, ambayo uchapaji hauwezi kuigawanya, kwa hiyo haimo katika uchapaji. Weka tanbihi baada ya sura, baada ya kitabu au mahali pa chanzo chake.
+2926	Tanbihi “{0}” katika {1} imechapwa kwenye ukurasa wa PDF {2}. Rejeleo lake la kwanza liko kwenye ukurasa wa PDF {3}.
+2927	Ugawaji wa maneno umewashwa, lakini baadhi ya maandishi hayana lugha iliyotajwa. Maneno hayo yanagawanywa tu pale maandishi yalipo na vistariungio laini.
+2928	Ugawaji otomatiki wa maneno haukupata mahali pa kugawanya katika maneno ya sampuli ya lugha {0}.
+2929	Faharasa inaorodhesha istilahi “{0}” katika maingizo {1}; faharasa iliyochapwa inaunganisha kurasa zake chini ya ingizo moja.
+2930	Faharasa ya kuchapwa imewashwa, lakini kitabu hakina istilahi ya faharasa iliyowekewa alama; hakuna faharasa inayochapwa.
+2931	Ingizo la faharasa “{0}” linataja mahali pasipo katika kitabu kilichochapwa; halina ukurasa huko.
+2932	Ingizo la faharasa “{0}” linaelekeza tena kwenye {1}, ambayo kionyesha mahali cha awali tayari kinaitaja; faharasa iliyochapwa inataja ukurasa huo mara moja.
+2933	Ingizo la faharasa “{0}” linaelekeza kwenye {1}, ambapo kitabu hakina istilahi ya faharasa iliyowekewa alama; faharasa iliyochapwa inauacha ukurasa huo.
+2934	Lebo za kurasa za faharasa iliyochapwa hazikutulia: kurasa zinazotajwa na baadhi ya maingizo zinaweza kutofautiana na kurasa za istilahi zake.
+2935	Kitabu hakina sehemu ya faharasa; faharasa iliyochapwa iko katika hati yake yenyewe baada ya ile ya mwisho, chini ya kichwa cha faharasa cha wasifu.
+2936	{0} Uchapaji unapanga maandishi kwa fonti hii iliyosakinishwa, na injini haiwezi kuacha nje ya PDF fonti inayoitumia kuchora. Chagua fonti nyingine kabla ya kusambaza PDF.
+2937	PDF hutaja metadata ya XMP ikiwa na tarehe ya uchapishaji tu, kwa hiyo uga hizi za matokeo haziandikwi katika PDF: {0}.
+2938	PDF/A huruhusu tu skima za metadata inazozitangaza, kwa hiyo uga hizi za matokeo haziandikwi katika PDF: {0}.
+2939	Rejeleo la dokezo “{0}” katika {1} halielekezi kwenye dokezo lolote la kitabu kilichochapwa; kiungo chake hakifiki popote.
+2940	Rejeleo la dokezo “{0}” katika {1} linaelekeza kwenye ID iliyo kwenye vipengele {2} vya hati yake; uchapaji unaliunganisha na cha kwanza kati yavyo.
+2941	Lugha ya matokeo ya wasifu si tagi ya lugha kama “sr-Latn”. Lugha ya kitabu inatumika.
+2942	Wasifu unawasha “hakuna nafasi kati ya aya” na pia “mstari mtupu kati ya aya”. Haviendani, kwa hiyo hakuna kinachotekelezwa.
+2943	Uchapaji hautekelezi mpangilio “{0}” kama wasifu unavyoutaja: toleo hili haliwezi kufanya hivyo.
+2944	Kanuni za CSS katika wasifu wa uchapaji zinahitaji kubakiza mitindo ya ndani ya mstari.
+2945	Heuristiki hazikuweza kusoma {0}; inachapwa kama ilivyoandikwa.
+2946	Ujongezaji ulioandikwa unabaki kama ulivyo katika uchapaji kwa sababu ujongezaji wake wa CSS haukuweza kuwekwa: {0}
+2947	Mapendekezo ya heuristiki yasiyo na nguvu ya kutosha kutekelezwa katika uchapaji bila uangalizi: {0}; yakague kwa Uchakataji wa heuristiki.
+2948	Kanuni za maandishi pekee katika wasifu wa uchapaji hutumia semi za kawaida.
+2949	Kanuni ya uchapaji {0}
+2950	Kanuni ya uchapaji {0} haikutekelezwa. {1}
+2951	Kijajuu au kijachini hakitoshei: pambizo haina nafasi yake kwa umbali uliowekwa, au maandishi yake ni mapana kuliko eneo la maandishi.
+2952	Kijajuu au kijachini kinataja “{0}”, ambayo si kishika nafasi kinachojulikana; inachapwa kama ilivyoandikwa.
+2953	Matamko ya mkato {0} katika {1} yameachwa kama yalivyoandikwa, kwa sababu thamani yake haiwezi kugawanywa kwa uhakika.
+2954	Vimo vya mistari {0} katika {1} havikuweza kulinganishwa na kimo cha chini cha mstari na vimeachwa kama vilivyoandikwa.
+2955	Matamko ya mkato {0} katika {1} yanabaki na rangi yake, kwa sababu kichujio cha rangi hakiondoi rangi katika mikato kisiyoipanua.
+2956	{0}, mistari {1}
+2957	{0} haiunganishi laha zilezile za mitindo kama hati ya kwanza; katika mpangilio wa uchapaji kila laha ya mitindo hutumika kwa kitabu kizima.
+2958	Mpangilio wa uchapaji hauwezi kuchora picha {0}.
+2959	Mpangilio wa uchapaji hauwezi kupakia {0}; kinachoirejelea kinachapwa bila hiyo.
+2960	{0} haiwezi kusimbuliwa kwa usimbaji inaoutaja; haichapwi.
+2961	{1} ina maudhui ambayo uchapaji hauwezi kuyapanga kama kitabu kinavyokusudia: <{0}>, {2}×. Linganisha kurasa zilizochapwa na kitabu.
+2962	Fomula katika {0} ni pana kuliko ukurasa wake, ambao unaikata.
+2963	Maandishi “{0}” yamekatwa na kisanduku kinachoyabeba.
+2964	Mpangilio wa uchapaji hautekelezi atributi {1} za kipengele cha mzizi au body cha {0}.
+2965	Mfuatano wa usomaji unaorodhesha {0}, ambayo haimo kitabuni; haichapwi.
+2966	Mpangilio tayari wa pambizo “{0}” haujulikani; kurasa zinatumia pambizo za “{1}”.
+2967	Msogeo witiri/shufwa unapeleka maandishi pt {0:0.#} nje ya mstari wa kukata; pambizo hiyo inachapwa kama sifuri.
+2968	Yaliyomo
+2969	Faharasa
+2970	Madokezo
+2971	Usemi wa mahali pa kuanza kusoma “{0}” hauchagui kipengele chochote; PDF inafunguka kwenye ukurasa wake wa kwanza.
+2972	Utambulisho wa nanga ya kalibrisho una utata.
+2973	Tanbihi {0}
+2974	Lebo iliyochapwa isiyo ya nambari inahitaji kalibrisho.
+2975	Uoanishaji hautoi nambari chanya ya ukurasa halisi wa PDF.
+2976	Upitiaji wa makadirio unahitaji hati.
+2977	Utambulisho wa alama ya chanzo una utata.
+2978	Alama ya chanzo haipo.
+2979	Dokezo lisilorejelewa {0}
+2980	Kiambatisho kilichobakizwa cha mradi kinakinzana na ingizo la sasa: {0}
+2981	Vidokezo vimebadilika wakati huohuo; jaribu tena.
+2982	Tekeleza au tupa rasimu kabla ya kubadilisha kitabu.
+2983	Tekeleza au tupa rasimu za {0} kabla ya Tendua au Rudia kwa mabadiliko yaliyotekelezwa.
+2984	Bafa ni ya kipindi kingine.
+2985	Hifadhi nakala patanifu yenye jina tofauti la faili. Mradi asili umelindwa usiandikwe juu.
+2986	Rekebisha rasimu batili za chanzo kabla ya kuhariri maudhui haya.
+2987	Mgongano wa rasimu katika {0}; pakia upya au tupa rasimu.
+2988	Historia ya rasimu hailingani tena na chanzo.
+2989	{0} ina rasimu batili. Irekebishe au itupe kabla Marekebisho hayajabadilika; rasimu halali hutekelezwa pamoja na badiliko.
+2990	Wino umebadilika wakati huohuo; jaribu tena.
+2991	Manifesti ya mradi ni batili.
+2992	Mipangilio ya nafasi ya kazi ni batili; mionekano ya chaguomsingi imerejeshwa.
+2993	Kitabu hakipo: {0}
+2994	Hakuna kitabu cha kuondoa upande huo.
+2995	Si mradi wa BookProof.
+2996	Fungua kitabu kwanza.
+2997	Fungua EPUB ya Marekebisho kwanza.
+2998	Fungua Marekebisho kwanza.
+2999	Marekebisho, rasimu au wasifu umebadilika. Hakiki uboreshaji tena.
+3000	Upeo wa ulinganisho wa mradi hautumiki. Mradi haujafunguliwa wala kubadilishwa.

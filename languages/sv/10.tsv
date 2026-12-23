@@ -1,19 +1,19 @@
-2701	Tomt ärver bokens metadata.
+2701	Om fältet är tomt ärvs bokens metadata.
 2702	Ersätt betyg
-2703	Tomt ärver bokens betyg från Calibre. Stjärnor från 0 till 5, till exempel 4.5.
+2703	Om fältet är tomt ärvs bokens betyg från Calibre. Stjärnor från 0 till 5, till exempel 4.5.
 2704	Ersätt serie
-2705	Tomt ärver bokens metadata.
+2705	Om fältet är tomt ärvs bokens metadata.
 2706	Ersätt nummer i serien
-2707	Tomt ärver bokens metadata.
+2707	Om fältet är tomt ärvs bokens metadata.
 2708	Ersätt taggar
-2709	Tomt ärver bokens metadata.
+2709	Om fältet är tomt ärvs bokens metadata.
 2710	Ersätt titel
-2711	Tomt ärver bokens metadata.
+2711	Om fältet är tomt ärvs bokens metadata.
 2712	Ersätt titelns sorteringsform
-2713	Tomt ärver bokens metadata.
+2713	Om fältet är tomt ärvs bokens metadata.
 2714	Minsta radhöjd
 2715	Familj med fast bredd
-2716	Storlek med fast bredd
+2716	Storlek för fast bredd
 2717	Ta bort styckeavstånd
 2718	Första tryckta sidnummer
 2719	Förskjutning udda/jämna
@@ -66,8 +66,8 @@
 2766	@page-regel
 2767	regel för p
 2768	regel för html eller body
-2769	Stycke efter
-2770	Stycke före
+2769	Avstånd efter stycke
+2770	Avstånd före stycke
 2771	Läsningens startplats (XPath)
 2772	Ändrat från {0}
 2773	Utesluter {0}, som också är på: utskriften tillämpar ingetdera
@@ -138,7 +138,7 @@
 2838	Nollställ kategori
 2839	Nollställ {0}
 2840	Nollställ grupp
-2841	Omvandlingsregler i profilen: {0}. De redigeras med regelkommandona för Text, CSS och HTML (ärende #454–#456).
+2841	Omvandlingsregler i profilen: {0}. De redigeras med regelkommandona för Text, CSS och HTML (ärendena #454–#456).
 2842	Sök utskriftsinställning
 2843	Sparat i utskriftsprofilen ”{0}”. Utskriften av revisionen sätts med dessa inställningar, utom de vars fält anger att utskriften inte tillämpar dem ännu.
 2844	Ångra ändring av utskriftsinställning
@@ -244,7 +244,7 @@
 2944	CSS-regler i utskriftsprofilen kräver att infogade stilar behålls.
 2945	Heuristiken kunde inte läsa {0}; dokumentet skrivs ut som det är.
 2946	De inskrivna indragen förblir oförändrade i utskriften, eftersom deras CSS-indrag inte gick att ange: {0}
-2947	{0} heuristiska förslag är inte säkra nog att tillämpas på utskriften utan tillsyn; granska dem med Heuristisk bearbetning.
+2947	Heuristiska förslag som inte är säkra nog att tillämpas på utskriften utan tillsyn: {0}. Granska dem med Heuristisk bearbetning.
 2948	Bara textregler i utskriftsprofilen stöder reguljära uttryck.
 2949	Utskriftsregel {0}
 2950	Utskriftsregel {0} tillämpades inte. {1}

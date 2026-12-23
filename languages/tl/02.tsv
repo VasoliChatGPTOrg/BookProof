@@ -102,7 +102,7 @@
 402	Mga nakikitang pagbabago
 403	Ulat ng pagsusuri
 404	Batch
-405	Pagbasa nang bawat linya
+405	Linya-linyang pagbasa
 406	Mga nakikitang source ng sanggunian
 407	Ipakita ang orihinal na sanggunian
 408	Ipakita ang na-scan na PDF na sanggunian
@@ -176,7 +176,7 @@
 476	Higit pang grupo
 477	Mga susunod na item sa gallery
 478	Mga nakaraang item sa gallery
-479	Laki ng indentation sa mga column
+479	Laki ng indentation (bilang ng column)
 480	Kaliwang margin
 481	Pagitan ng linya
 482	Kanang margin

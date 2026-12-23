@@ -1,0 +1,300 @@
+3601	babu dacewa a wannan tushe
+3602	{0} · {1} · {2}: {3}
+3603	Daidaituwa
+3604	Tabbatar cewa takamaiman wurin da aka kwatanta a jeren da aka zaɓa yana nufin rubutu ɗaya da takamaiman wuri na wani tsarin ishara na littafin, tare da hujjar da kuka duba. Ana rikodin takamaiman wuri na tsarin wani littafi a matsayin kwatankwaci, a jeri dabam.
+3605	Tsarin ishara mai daidaituwa
+3606	Takamaiman wuri mai daidaituwa
+3607	Hujja (jadawalin daidaito, bugu, shafi)
+3608	Tabbatar da daidaituwa
+3609	Cire daidaituwa
+3610	Nuna a fanel ɗinsa
+3611	Nuna a kowane tushe
+3612	Da farko zaɓi jere na kwatantawar.
+3613	Aikin ya canza yayin da kwatanta bugu take buɗe. Sake buɗe ta.
+3614	{0} ya canza tun bayan kwatantawar, kuma an bar shi yadda yake.
+3615	Ba a nuna {0}; nuna fanel ɗinsa don ganin dacewar.
+3616	{0} yana da daftarin da ake jira a wurin; da farko aiwatar da shi ko yi watsi da shi.
+3617	Ana nuna {0} a {1}.
+3618	Furofayil ɗin tantancewa mai aiki bai yarda da ɓangaren span da siffar ID da ambato yake buƙata ba.
+3619	Furofayil ɗin tantancewa mai aiki bai yarda da tamburan bayani da ambato na salon bayanin ƙasa yake buƙata ba: ɓangarorin a, aside, p da span tare da siffofin id, href, epub:type, role da xmlns:epub.
+3620	Littafin yana ɗauke da manazarta da aka samar a {0} tuni, kuma littafi yana ɗaukar guda ɗaya ne. Gyara ta ko cire ta kafin samar da wata.
+3621	Wannan takarda tana ɗauke da manazarta da aka samar tuni, kuma littafi yana ɗaukar guda ɗaya ne. Gyara ta ko cire ta kafin samar da wata.
+3622	Manazarta tana zama tsakanin yankuna ko a iyakar sakin layi, ba a cikin kan rubutu, jeri, tebur ko ɓangaren cikin layi ba.
+3623	Littafin ba shi da ambace-ambace da aka gano madogararsu ko rikodai da aka saka kai-tsaye. Haɗa ambato ko zaɓi rikodai a Saitunan manazarta.
+3624	Salon yana fitar da kowane rikodi da aka ambata babu komai a ciki, don haka ba a saka manazarta ba. Cika bayanan meta na rikodan ko zaɓi wani salo.
+3625	Sanya siginar rubutu inda manazarta za ta kasance maimakon zaɓar rubutu.
+3626	Wannan takarda tana rubuta XHTML da ɗafa-goshin namespace; ana iya saka manazarta ne kawai a takardar da ke amfani da tsohon namespace na XHTML.
+3627	Littafin ba shi da takardar jerin karatu da za a iya gyarawa wadda za ta ɗauki manazarta.
+3628	Salon ambato “{0}” bai ayyana manazarta ba. Zaɓi salo mai manazarta.
+3629	Sanya siginar rubutu a cikin rubutun sakin layi ko wani yankin rubutu, a wajen tambari ko mahaɗi, don ƙara ambato.
+3630	Siginar rubutu tana cikin rubutun wani ambato. Sanya ta kafin wannan ambato ko bayansa.
+3631	Wannan takarda ba ta cikin jerin karatun littafin, don haka ambato a cikinta ba zai sami lamba ba, kuma ba zai shiga manazarta ba. Ƙara ambaton a takardar jerin karatu.
+3632	Aiwatar da daftarin {0} ko yi watsi da shi kafin sake lodawar ambace-ambace; sake lodawar tana sake rubuta wannan takarda.
+3633	Littafin ba shi da ambace-ambace a jerin karatunsa ko manazarta da aka samar, don haka babu abin da za a sake lodawa. Da farko ƙara ko haɗa ambace-ambace.
+3634	Littafin ko ambace-ambacensa sun canza bayan samfotin sake lodawar. Sake lodawa don duba canje-canjen yanzu.
+3635	Salon ambato ba ya fitar da rubutu ga waɗannan rikodai. Zaɓi wasu rikodai ko ƙara bayanan metansu.
+3636	Ana iya maye gurbin zaɓi ne kawai idan yana cikin sakin layi ɗaya, yana ɗauke da cikakkun ɓangarorin cikin layi marasa ID, kuma babu rubutun ambato a ciki. A maimakon haka, ƙara ambaton a wurin siginar rubutu.
+3637	Salon ambato na aikin “{0}” babu shi a wannan BookProof. Zaɓi wani salo; rubutun ambato a littafin bai canza ba.
+3638	Ba za a iya karanta salon ambato na aikin da aka shigo da shi “{0}” ba: {1} Zaɓi wani salo; rubutun ambato a littafin bai canza ba.
+3639	Bambanta ambace-ambacen yana buƙatar fitar da ambato fiye da sau {0}.
+3640	Salon ambato ko harshensa yana da ɓangarori fiye da {0}, ko ya jera su a cikin juna fiye da matakai {1}.
+3641	Bayanan manazarta suna ɗauke da ID ɗin abu “{0}” fiye da sau ɗaya.
+3642	“{0}” ba ya nuna komai da wannan salo, saboda bayanan metansa sun ɓace.
+3643	Babu harshen ambato da ya dace da harshen: {0}.
+3644	Babu harshen ambato da ya ayyana kalmar “{0}”; ba ta nuna komai.
+3645	Wani ambato yana ambaton “{0}”, wanda ba ya cikin bayanan manazarta; an bar shi.
+3646	Layi {1}: ba a goyon bayan siffar salo “{0}”, kuma ba ta da tasiri.
+3647	Layi {1}: ba a goyon bayan ɓangaren salo “{0}”, kuma ba ya nuna komai.
+3648	Layi {1}: ba a goyon bayan saitin salo “{0}”; ana amfani da tsohon saiti.
+3649	Sauran abubuwan da aka gano a ambato da ba a jera ba: {0}.
+3650	Bayanan manazarta ba ingantaccen CSL JSON ba ne, ko wani abu ba shi da ID.
+3651	Bayanan manazarta sun fi baiti {0} girma.
+3652	Harshen ambato ba fayil ɗin harshe na CSL mai daidaitaccen tsari ba ne.
+3653	Harshen ambato ya fi haruffa {0} girma.
+3654	Salon ambato yana buƙatar fiye da matakan fitarwa {0} ga ambato ko shigarwa guda ɗaya.
+3655	Wannan salon ambato ne mai dogaro da wani. Shigar da salonsa na asali ({0}) kuma zaɓi wancan.
+3656	Salon ambato yana kiran makuro a cikin kansa ko fiye da matakai {0}.
+3657	Salon ambato ba salon CSL 1.0 mai daidaitaccen tsari ba ne.
+3658	Salon ambato ya fi haruffa {0} girma.
+3659	Salon ambato yana kiran makuro “{0}”, wanda bai ayyana ba.
+3660	Ba a goyon bayan sigar CSL “{0}”; zaɓi salon CSL 1.0.
+3661	Ba za a iya fitar da abubuwan da aka ambata fiye da {0} a lokaci guda ba.
+3662	Ba za a iya fitar da abubuwan manazarta fiye da {0} a lokaci guda ba.
+3663	An ƙara {0} a “{1}” a shafin PDF {2}.
+3664	An shigo daga alamomin littafin: an ƙara {0}, an riga an ɗauka {1}, masu dacewa da wuraren da ake da su {2}, masu saɓani da su {3}, ba a sanya ba {4}, ba lakubban tsarin ba {5}.
+3665	Kewayon da aka ƙara ba tare da ƙarshensu ba, domin ba a iya ɗaure ƙarshen da anga ba: {0}.
+3666	Alamomin ishara masu nufin wasu tsare-tsare ({1}): {0}.
+3667	Ba a loda wannan rubutu ba.
+3668	Sanya siginar rubutu a cikin rubutun takardar jerin karatu, ba a cikin tambari ba.
+3669	Babu rubutu bayan siginar rubutu a wannan takarda.
+3670	Rubutun da ke bayan siginar ba ya cikin wani ɓangare mai ID; da farko ba sakin layin ID.
+3671	An maimaita ID ɗin ɓangaren da siginar take, don haka ba za a iya ɗaure wurin da anga ba.
+3672	Lakubba a wuri ɗaya
+3673	Tabbatar da biyun da aka zaɓa
+3674	Babu wani lakabi a wannan wuri
+3675	Tabbatar da kwatankwaci tsakanin littattafai
+3676	Cire kwatankwaci
+3677	An yi rikodi: {0} kwatankwacin {1} ne a wani littafi. Warware yana cire shi.
+3678	An cire kwatankwacin da ke tsakanin {0} da {1}. Warware yana maido da shi.
+3679	{0} · rubutu kwatankwacin {1} a {2}: {3}
+3680	{0} = {1} (wuri ɗaya)
+3681	Waɗannan lakubba ba sa wuri ɗaya yanzu, ko kuma an riga an yi rikodin daidaituwar.
+3682	Dukan lakubban biyu suna wuri ɗaya a rubutun.
+3683	an yi rikodin murabbaʼi a shafin sikan
+3684	Shafukan da OCR ya karanta marasa shimfiɗar rubutu: {0}; waɗanda ba a iya karantawa ba: {1}.
+3685	Ba a shigar da Tesseract OCR ba, don haka ba za a iya karanta shafuka marasa shimfiɗar rubutu ba.
+3686	Harsunan OCR na shafuka marasa shimfiɗar rubutu (lambobin Tesseract, kamar deu+lat)
+3687	“{0}” ba jerin lambobin harshe na Tesseract ba ne, kamar deu+lat; ba a shigo da komai ba.
+3688	Tesseract ba shi da bayanan koyo na waɗannan harsunan OCR: {0}. Shigar da bayanan, ko canja ko share harsunan OCR; ba a shigo da komai ba.
+3689	Ba a ba da harsunan OCR ba, don haka ba a karanta shafuka marasa shimfiɗar rubutu ba.
+3690	Ƙara a wurin sigina
+3691	Shigo da alamomin Gyararre
+3692	Shigo da alamomin Asali
+3693	Sanya siginar rubutu a cikin rubutun takarda a Kod ko Zane, sannan sake buɗe wuraren tushe.
+3694	a cikin Asali
+3695	Shigar da kan manazarta mai haruffa {0} ko ƙasa da haka.
+3696	Kan manazarta ba zai iya ɗaukar haruffan da ba su da inganci a XHTML ba.
+3697	Zaɓi aƙalla rikodi ɗaya daga laburaren manazarta na aikin.
+3698	An riga an haɗa wannan rubutu da rikodan nan.
+3699	Kewayon ambaton da aka zaɓa bai ƙara dacewa da Gyararre ba. Sake zaɓar sa.
+3700	Aiwatar da gyare-gyaren takardar ambaton ko yi watsi da su kafin canja angarsa.
+3701	Laburaren ambato ya canza. Sake buɗe shi kuma sake gwadawa.
+3702	Laburaren ambato yana ɗauke da rikodai ko anga marasa inganci ko marasa goyon baya.
+3703	Tsare-tsaren ishara suna ɗauke da littattafai, tushe, tsare-tsare, lakubba ko wurare marasa inganci ko marasa goyon baya.
+3704	Tsarin rubutun tsare-tsaren ishara na aikin bai yi daidai ba a {0}.
+3705	Rubutun wurin tushe bai ƙara dacewa da Gyararre ba. Sake zaɓar sa.
+3706	Aiwatar da gyare-gyaren takardar wurin tushen ko yi watsi da su kafin canja angarsa.
+3707	Kwatanta shaidun rubutu mabambanta daga ɗaya zuwa {0}.
+3708	An riga an yi rikodin wannan daidaituwa.
+3709	Daidaituwa tana haɗa bugu-bugu na littafi ɗaya. Zaɓi takamaiman wuri na tsarin littafin nan.
+3710	Daidaituwa tana haɗa takamaiman wurare na tsare-tsare biyu mabambanta. Lakubban tsari ɗaya suna nufin rubutu ɗaya tuni idan sun yi daidai.
+3711	Zaɓi fayil na BibTeX (.bib), RIS (.ris) ko CSL JSON (.json).
+3712	Manazartar tana ɗauke da bayanai marasa daidaitaccen tsari ko ba a rubuta ta da UTF-8 ba.
+3713	Ba za a iya rubuta lakabin a wannan tsarin ishara ba.
+3714	Takardar da aka zaɓa tana da daftarin da ake jira. Aiwatar da shi ko yi watsi da shi kafin ɗauko zance, domin takamaiman wurin ya dace da rubutun da aka ambata.
+3715	Ba za a iya ayyana tsarin ba: dole sunansa ya zama rubutu kawai, kuma dole ɗafa-goshinsa ya bar lakubbansa a karance.
+3716	Ba a ƙara ayyana tsarin isharar ba. Sake buɗe wuraren tushe kuma sake gwadawa.
+3717	Ba a ƙara ayyana tsarin isharar a wannan aiki ba.
+3718	Tsare-tsaren ishara sun canza. Sake buɗe su kuma sake gwadawa.
+3719	Zaɓi rubutun ambaton a cikin sakin layi ɗaya, ba tare da raba tambari ba.
+3720	Zaɓi rubutun da za a ɗauko a takardar Gyararre da ke jerin karatu, ba tare da raba tambari ba.
+3721	Tsare-tsaren ishara na aikin suna amfani da sigar tsari {0}; wannan BookProof yana karanta siga {1}. Buɗe aikin a sabuwar BookProof.
+3722	Kwatankwaci yana haɗa rubutun littattafai biyu mabambanta. Ga tsare-tsare biyu na littafi ɗaya, tabbatar da daidaituwa a maimakon haka.
+3723	Rukunin bita da aka amince da shi ya canza. Sake yin samfotin iyakarsa ta yanzu.
+3724	Zaɓi fayil ɗin tushe don wannan rukunin bita.
+3725	Buɗe Asali da Gyararre kafin yin bitar canji.
+3726	Zaman aikin ya canza yayin gyara bambancin. An riƙe aikinku na yanzu; sake kwatantawa.
+3727	Wannan canji ya ƙetare iyakokin takardun XHTML. Gyara takardun da abin ya shafa ɗaya bayan ɗaya.
+3728	Wannan canji ya tsufa; sake kwatantawa.
+3729	Wannan canji ya shafi masu raba yankuna da aka samar kawai. A maimakon haka, gyara rubutun da ke kewaye.
+3730	Karɓi waɗannan shawarwarin Gyararre
+3731	+
+3732	Duka nauʼoʼi
+3733	Duka
+3734	An ƙara
+3735	Bayanan ƙasan shafi
+3736	Kalmomin da wataƙila suka ɓace
+3737	Yankan shafi na bugu
+3738	Tsarin sakin layuka
+3739	Alamomin rubutu
+3740	Tsarin maʼana
+3741	Salo
+3742	Rubutu
+3743	An canza
+3744	Rubutun da ya dace yana da tamburan yanki mabambanta. Matsayin maʼana ya canza; nufin marubuci yana buƙatar bita har yanzu.
+3745	Tushen CSS na ciki ya bambanta a fayil ɗin littafi ɗaya. Wataƙila tasirinsa ga gani iri ɗaya ne.
+3746	Wani bayanin ƙasan shafi na Gyararre ba shi da abokin haɗi a bayanai ko babban rubutun Asali. Haɗawar atomatik tana buƙatar bita.
+3747	Wani bayanin ƙasan shafi na Asali ba shi da abokin haɗi a bayanai ko babban rubutun Gyararre. Haɗawar atomatik tana buƙatar bita.
+3748	Wani bayanin ƙasan shafi ya matsa a cikin fayil ɗinsa ko zuwa wani fayil; an gano abokin haɗinsa ta rubutunsa da ishararsa, kuma ana nuna duk wani canjin rubutu a cikinsa a nan. Haɗawar atomatik tana buƙatar bita.
+3749	Wani bayanin ƙasan shafi na Asali yana cikin babban rubutun Gyararre. Haɗawar atomatik tana buƙatar bita.
+3750	Wani babban rubutu na Asali ya zama bayanin ƙasan shafi a Gyararre. Haɗawar atomatik tana buƙatar bita.
+3751	Isharar bayanin ƙasan shafi mai abokin haɗi tana cikin rubutu dabam.
+3752	Isharar bayanin ƙasan shafi mai abokin haɗi tana da lamba ko lakabi dabam.
+3753	Rubutun bayanin ƙasan shafi mai abokin haɗi ya bambanta.
+3754	Tamburan maʼana, harshe, matsayi ko makomar mahaɗai sun bambanta a rubutun da ya dace. Daidaituwarsu da muhimmancinsu suna buƙatar bita.
+3755	Wuraren kauri, karkace, rubutun sama ko rubutun ƙasa sun bambanta a rubutu iri ɗaya.
+3756	Gyararre yana da yankan shafi na bugu da ba shi da dacewa a Asali. Dacewar atomatik tana buƙatar bita.
+3757	Wani yankan shafi na bugu na Asali ba shi da dacewa a Gyararre. Dacewar atomatik tana buƙatar bita.
+3758	Yankan shafi na bugu mai dacewa yana cikin rubutu dabam: yankan ya matsa.
+3759	Yankan shafi na bugu mai dacewa yana da lakabin shafi dabam.
+3760	An haɗa sakin layuka: rubutun da ya dace ya ƙetare iyakar sakin layi na Asali a cikin sakin layi ɗaya na Gyararre. Ba a ƙidaya iyakar fayil ita kaɗai ba.
+3761	An raba sakin layi: rubutun da ya dace ya ƙetare iyakar sakin layi na Gyararre a cikin sakin layi ɗaya na Asali. Ba a ƙidaya iyakar fayil ita kaɗai ba.
+3762	Alamomin rubutu kaɗai suka bambanta a wannan yankin bambanci. Wannan ba ya nuna wace siga ce daidai.
+3763	Binciken bayanai ko bayanan meta ya gano bambanci. Dacewar atomatik da muhimmancinta suna buƙatar bita.
+3764	Azuzuwa ko bayyanar salo a cikin layi sun bambanta a tushen rubutun da ya dace. Wataƙila tasirinsu ga gani iri ɗaya ne.
+3765	Rubutun tushen CSS ya bambanta. Wataƙila tasirinsa ga gani iri ɗaya ne.
+3766	Rubutu ya bambanta. Dalilinsa da daidaitonsa suna buƙatar bita.
+3767	Kalmomi suna gefe ɗaya kawai. Zargin ɓacewa shawara ce ta atomatik; yana yiwuwa an ƙara ko an goge da gangan.
+3768	{0} · {1}
+3769	{0} · canje-canje: {1}
+3770	{0} · canji: {1}
+3771	 · layi {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Asali: {0}\nGyararre: {1}
+3774	Taswirar canje-canje. {0}
+3775	Zaɓi alama don gano wurin canji.
+3776	Babu canje-canje da ake gani a taswirar.
+3777	Sama: Asali. Ƙasa: Gyararre. Cikakkun alamomi suna rufe rubutun da ya canza; alamomi marasa ciki wuraren sakawa ko gogewa ne. Layukan kewaye suna haɗa canjin da aka zaɓa. Alamomi masu zanen karkace an yi bitarsu. Danna layin taswira don zaɓar canji mafi kusa da ake gani. Maɓallan kibiya suna bin jerin kwatantawa; Home/End suna zuwa canji na farko/na ƙarshe; Enter yana komawa canjin da aka zaɓa. Alamomi masu cunkoso za su iya hawan juna; madannai yana kaiwa kowane canji da ake gani. Ba a haɗa da daftarorin da ake jira ba.
+3778	{0} / {1} · {2}
+3779	Canji {0} cikin {1}: {2}; {3}.\nAsali: {4}\nGyararre: {5}
+3780	 · shafi {0}
+3781	{0} · {1} ¶ {2}
+3782	Ana jiran bita
+3783	An cire
+3784	An yi bita
+3785	An tsallake
+3786	Nauʼin canji
+3787	Bambancin da aka gani
+3788	Shawara — ana buƙatar bita
+3789	Nauʼoʼin canji da shaida
+3790	Taƙaitaccen bayani na karatu kawai game da tabbatacciyar shaida. Kalmomin da wataƙila suka ɓace suna buƙatar bita. Canje-canjen tsarawa a cikin layi da na tushen CSS ba su tabbatar da kuskuren gani ba. Shaidar sakin layi ba ta kula da iyakokin fayil. Rubutu da tsari suna bin iyakar kwatantawa da aka zaɓa; an haɗa da abubuwan da aka gano na shafi, bayanai da bayanan meta. Ba a haɗa da daftarorin da ake jira ba.
+3791	Abubuwan da aka gani: {0} · iyakar rubutu: {1}
+3792	Fayil ɗin littafi da ba a sani ba
+3793	Kwatantawar tana bayyana tabbatattun tushe na yanzu.
+3794	Kwatantawar tana bayyana tabbatattun tushe; ana jiran daftarorin Gyararre, kuma ba a kwatanta su ba.
+3795	 · tabbatacce / ana jiran daftarori
+3796	Tabbataccen tushe ya canza. Kwatantawar za ta sabunta idan aka sake lodawa.
+3797	 · ya tsufa
+3798	A cikin layi
+3799	Canje-canje: 24
+3800	An yi bita: 8 cikin 24
+3801	An yi bita: 8
+3802	Babban rubutu
+3803	Babban rubutu + bayanan ƙasa
+3804	Canji na gaba
+3805	Fayil na gaba
+3806	Babu angar rubutu
+3807	Babu abin da aka gani na wannan nauʼi.
+3808	Buɗe isharar Asali
+3809	Buɗe tushen Asali
+3810	Buɗe isharar Gyararre
+3811	Buɗe tushen Gyararre
+3812	Ana jira
+3813	Salon karkace
+3814	Kalmar da ta ɓace
+3815	Gyaran OCR
+3816	Yankan sakin layi
+3817	Alamomin rubutu
+3818	Canji na baya
+3819	Fayil na baya
+3820	−
+3821	An maido zuwa rubutun Asali: {0}; ba su ƙara bambanta ba
+3822	An maido
+3823	Yankunan bambanci da ake gani: {0}; sababbin shawarwari: {1}; an riga an yi bita: {2}; fayiloli: {3}; yankunan da aka ware: {4}.
+3824	Daftarorin tushe da ake jira da aka ware: {0}. Warware yana bin ƙaʼidar tarihi ta daftari da Gyararre.
+3825	{0} · yankunan bambanci da ake gani: {1} · sababbin shawarwari: {2}
+3826	Fayiloli a wannan rukuni
+3827	An haɗa da yankunan bambanci ne kawai da ke fayilolin da aka jera kuma suka dace da matatun Canje-canje na yanzu. Wannan iyaka ba ta dogara da abin da edita ke nunawa ba. Karɓa yana riƙe rubutun Gyararre kuma yana rikodin shawarwari ba tare da kwafar abun cikin tushe ba. Dukan rukunin mataki ɗaya ne na Warware; Warware yana mayar da shawarwarinsa kawai, kuma yana kiyaye shawarwarin da aka yanke daga baya a wajen rukunin.
+3828	Iyaka: canje-canjen da aka zaɓa a jerin Canje-canje kawai waɗanda matatun yanzu ke nunawa.
+3829	Iyaka: yankunan bambanci da ake gani masu anga a {0}. An riƙe Gyararre.
+3830	Samfotin shawarwarin Gyararre a rukuni
+3831	Iyaka: jerin Canje-canje da ya dace da matatun yanzu, a dukan fayilolin da aka jera.
+3832	Bitar dukan littafi
+3833	Matatar bita
+3834	An yi bita
+3835	An yi bita: {0}
+3836	An yi bita: {0} cikin {1}
+3837	Bincika canje-canje…
+3838	Gefe da gefe
+3839	An tsallake
+3840	Canji {0} cikin {1} · fayil {2} cikin {3}
+3841	Yana kwatanta tabbatattun tushen XHTML da CSS layi-layi, dabam da kwatanta rubutu. Ana haɗa fayiloli ta hanyarsu, kuma takardu masu sunaye mabambanta suna bin jerin karatu. Lambobin layi na kowane gefe ne.
+3842	{0} · canje-canje: {1}
+3843	Fayil da ya canza
+3844	Wannan fayil ba shi da layukan da suka canza.
+3845	Kwatanta tushe
+3846	{0} (a Gyararre kawai)
+3847	{0} → {1}
+3848	{0} (a Asali kawai)
+3849	Canje-canje: {0} cikin {1}{2}
+3850	Canji {0} · {1} · {2}
+3851	Gyaran kuskure
+3852	Ana nazarin nauʼoʼin tabbatattun canje-canje…
+3853	Kwatantawar ta canza. Sake buɗe nauʼoʼin canji kafin kewayawa.
+3854	Abun cikin kwatantawa: {0} · tabbatattun tushe
+3855	Zaɓuɓɓukan kwatantawa
+3856	Abun cikin kwatantawa: {0}. Yi watsi da tazarori: {1}. Yi watsi da ɓoyayyun karan ɗori: {2}. Ɓoyayyen rubutu: {3}. Tabbatattun tushe; ba a kwatanta daftarorin da ake jira ba. HTML na yanzu / Dukan EPUB yana sarrafa nunin takarda kawai.
+3857	An sabunta zaɓuɓɓukan kwatantawa · tabbatattun tushe · an riƙe daftarori
+3858	 · Na musamman
+3859	Yanzu ana kwatanta bambancin rubutu ta {0}; an riƙe tabbatattun tushe da daftarori.
+3860	haruffa
+3861	kalmomi
+3862	An ware
+3863	Bayanan ƙasa/ƙarshe
+3864	Tara canje-canje bisa fayil
+3865	Yi watsi da ɓoyayyun karan ɗori
+3866	Kada a kula da ɓoyayyun karan ɗori na U+00AD yayin kwatanta rubutu. Karan ɗori na yau da kullum suna da muhimmanci. Ana kiyaye ɓoyayyun karan ɗori na tushe.
+3867	Yi watsi da tazarori
+3868	Kwatanta sassan rubutu masu maʼana ba tare da tazarori ba. Iyakokin kalmomi, manya da ƙananan haruffa, alamomin rubutu da lambobi suna da muhimmanci. Rubutun littafi da tazarorin da ake fitarwa ba sa canzawa.
+3869	Haɗa da ɓoyayyen rubutu
+3870	Haɗa da rubutun da ƙaʼidodin gani na CSS da HTML da ake goyon baya suka ɓoye. Ana ware skript da kod na salo; ba a taɓa gudanar da fayilolin littafi ko ɗauko su.
+3871	An haɗa
+3872	Zaɓuɓɓuka · Duka rubutu
+3873	Zaɓuɓɓuka · Bayanai
+3874	Rubutu mai maʼana
+3875	Bambancin tushe
+3876	Abun cikin rubutu
+3877	Buɗe Asali da Gyararre don duba nauʼoʼin canji.
+3878	An aiwatar da gyaran kuskuren a Gyararre.
+3879	Gyaran kuskuren ya yi daidai da Gyararre; littafin bai canza ba.
+3880	An maido da rubutun Asali na yankin bambancin zuwa Gyararre.
+3881	Ana aiwatar da aikin bita da aka zaɓa…
+3882	Shawarwarin Gyararre da aka yi rikodi: {0}; an riga an yi bita: {1}. Warware sau ɗaya yana mayar da shawarwarin rukunin.
+3883	An riga an yi bitar yankunan bambancin da ke samfotin. Ba a ƙara sabon matakin Warware ba.
+3884	Matatar bita: {0}; bincike: {1}; iyakar rubutu: {2}.
+3885	babu
+3886	Abun cikin kwatantawa: {0}. Canje-canjen da jerin yanzu ke nunawa: {1}. Wannan rukuni ya haɗa da canje-canjen da matatun jerin suka ɓoye.
+3887	An riƙe Gyararre; an yi rikodin shawarar bita.
+3888	An riga an yi bitar wannan canjin Gyararre.
+3889	An tabbatar da hannu bisa shafin PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Tabbatarwar PDF ta baya ta tsufa ga wannan canji ko mahallinsa. Sake tabbatarwa bayan duba sikan.
+3891	{0}: {1}
+3892	Tabbatacciyar kwatantawa · ba a gano wurin daftarorin Gyararre ba
+3893	Canji {0} · {1} · Tabbatacce
+3894	Yana riƙe rubutun Gyararre kuma yana sa wa canjin alamar an yi bita; ba a kwafar komai zuwa ko wane gefe.
+3895	Aiwatar, na gaba
+3896	Yana rubuta gyararren rubutu a Gyararre kuma yana zaɓar canji na gaba (gyaran kuskure → Gyararre); Asali ba ya taɓa canzawa.
+3897	{0} cikin {1}
+3898	Canji {0} cikin {1} · {2} · {3} · {4}
+3899	Sa alamar ana jira
+3900	Sa alamar an yi bita

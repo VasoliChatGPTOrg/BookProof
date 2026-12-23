@@ -1,0 +1,300 @@
+2701	Idan babu komai, ana gadon bayanan meta na littafin.
+2702	Madadin kima
+2703	Idan babu komai, ana gadon kimar littafin ta Calibre. Taurari daga 0 zuwa 5, kamar 4.5.
+2704	Madadin jerin littattafai
+2705	Idan babu komai, ana gadon bayanan meta na littafin.
+2706	Madadin lambar jeri
+2707	Idan babu komai, ana gadon bayanan meta na littafin.
+2708	Madadin tambura
+2709	Idan babu komai, ana gadon bayanan meta na littafin.
+2710	Madadin take
+2711	Idan babu komai, ana gadon bayanan meta na littafin.
+2712	Madadin jera take
+2713	Idan babu komai, ana gadon bayanan meta na littafin.
+2714	Mafi ƙarancin tsayin layi
+2715	Dangin font mai faɗi ɗaya
+2716	Girman font mai faɗi ɗaya
+2717	Cire tazarar sakin layi
+2718	Lambar farko da ake bugawa
+2719	Gusawar mara / cika
+2720	Ƙimomi masu ƙari suna matsar da shafukan mara zuwa dama, shafukan cika kuma zuwa hagu.
+2721	a kashe
+2722	a kunne
+2723	Kwanciyar shafi
+2724	Mafi ƙarancin layukan farko a ƙasan shafi
+2725	Ƙarin halayen CSS da za a cire
+2726	Furofayil ɗin naʼurar fitarwa
+2727	Babbar taswirar lambobin shafi
+2728	Bayani ɗaya a kowane layi ko tsakanin waƙafi mai ruwa; # yana fara sharhi. Lamba bisa shafin zahiri: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Nauʼuka: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Juyawa: align = outside, inside ko center. Samfura za su iya ambaton {{physical}} da {{historical}} ma. Ba a gudanar da komai na taswirar.
+2729	Girman yanka
+2730	Matse fitarwa
+2731	Daidaiton fitarwa
+2732	DPI na hoto (0 = na asali)
+2733	Ingancin JPEG na hotunan da aka sake aunawa
+2734	Riƙe mahaɗai
+2735	Abubuwan ciki / alamomin karatu na PDF
+2736	Tsarin kod na tsakiya mai sauƙin karantawa
+2737	PDF mai tambura
+2738	Fifita hoton bangon tushe
+2739	Idan a kunne, ana buga hoton madadi kawai ga littafin da ba shi da shafin bango; idan a kashe, yana ɗaukar wurin shafin bangon littafin.
+2740	Riƙe girman font na tushe
+2741	Samar da fihirisar bugawa
+2742	Yi amfani da aunan naʼurar fitarwa
+2743	Don PDF da aka yi wa naʼura, ba don bugawa a takarda ba.
+2744	Alamomin rubutu
+2745	Kewayon shafuka
+2746	Kewayon shafuka na musamman
+2747	Shafukan zaɓi yadda samfoti yake ƙirga su, daga 1. 5-9, 12 yana rubuta shafuka daga 5 zuwa 9 da shafi na 12, 20- yana rubuta shafi na 20 da duk abin da ke bayansa, -4 kuma yana rubuta shafuka huɗu na farko.
+2748	Abin da Fitar da PDF yake rubutawa: duk shafuka, shafin da samfoti yake nunawa, ko shafukan da aka ambata a kewayon shafuka na musamman. Shimfiɗa da lambobin shafi suna zama na bugawar duka. A kan fallaye, fitarwar ita ce kowane falle da ke ɗauke da ɗaya daga cikin shafukan, da fuskokinsa biyu.
+2749	Cire hoton farko
+2750	Gyara jeren matakan kanun rubutu
+2751	Dangin font sans-serif
+2752	Daidaita yankan fage
+2753	Madadin yankan fage
+2754	Dangin font serif
+2755	Kwanciyar falle
+2756	Falle na zahiri
+2757	Girman shafi a kan falle
+2758	Daidaita da falle yana ƙara ko rage girman shafuka daidai wa daida don cike wurin da firinta za ta iya bugawa. Nunin falle da duba kafin bugawa suna faɗin maʼaunin. A ainihin girma ba a canza girman komai.
+2759	Shafuka a kowane dami
+2760	Dami na musamman yana amfani da shi: lambar da ake iya rabawa da huɗu, domin kowane naɗaɗɗen falle yana ɗaukar shafuka huɗu.
+2761	Girman tushe
+2762	Maʼaunin girman font
+2763	Girman da matakan font suke komawa.
+2764	Shafukan farko marasa lamba
+2765	Riƙe salailan tushe na cikin layi
+2766	ƙaʼidar @page
+2767	ƙaʼidar p
+2768	ƙaʼidar html ko body
+2769	Bayan sakin layi
+2770	Kafin sakin layi
+2771	Wurin fara karatu (XPath)
+2772	An canza daga {0}
+2773	Bai haɗu da {0} ba, wanda shi ma a kunne yake: bugawar ba ta aiwatar da ko ɗaya
+2774	An saita shi babu komai ko sifili a furofayil ɗin; ya maye gurbin {0}
+2775	Daga CSS na littafin ({1}): {0}
+2776	Daga naʼurar fitarwa: {0}
+2777	Daga alƙiblar shafukan littafin: {0}
+2778	An gada (tsoho {0})
+2779	Yana canza yadda fuskar shirin take nuna ƙimomi kawai; bugawa ba ta amfani da shi
+2780	An saita a furofayil ɗin; ya maye gurbin {0} daga CSS na littafin
+2781	An saita a furofayil ɗin; ya maye gurbin {0} daga alƙiblar shafukan littafin
+2782	Ba a karɓi ƙimar furofayil ɗin {0} ba kuma ba ta da tasiri. {1}
+2783	An saita a furofayil ɗin
+2784	Yana aiki ne kawai yayin da {0} yake a kunne
+2785	Yana aiki ne kawai yayin da {0} yake “{1}”
+2786	Daga CSS na littafin: {0}, domin “{1}” a kunne yake. {2} na furofayil ɗin bai yi aiki ba.
+2787	Daga naʼurar fitarwa: {0}, domin “{1}” a kunne yake. {2} na furofayil ɗin bai yi aiki ba.
+2788	{0}: {1}. An ajiye shi a furofayil ɗin bugawa; bugawar Gyararre tana amfani da shi.
+2789	Saka ɓangaren font da ake amfani da shi
+2790	Haɗa da babi-babin da aka gano
+2791	Yarda da lakabobi iri ɗaya masu makoma daban
+2792	Ware taken da suka dace (regex)
+2793	XPath na mataki 1
+2794	XPath na mataki 2
+2795	XPath na mataki 3
+2796	Mafi yawan mahaɗan madadi a abubuwan ciki
+2797	Tushen abubuwan ciki
+2798	Abubuwan ciki da ake bugawa
+2799	Iyakar mahaɗan madadi
+2800	Kan abubuwan ciki
+2801	Juyin haruffa
+2802	Maʼaunin nuni
+2803	Haɗa layukan da suka yanke
+2804	Maʼaunin haɗa layuka
+2805	Matakin rikodin aiki
+2806	Mafi ƙarancin layukan ƙarshe a saman shafi
+2807	CSS na littafin bai bayyana ko ɗaya daga waɗannan saitunan bugawa ba.
+2808	CSS na littafin ya bayyana {0}. Saitin da furofayil bai saita ba yana gadonsa.
+2809	Takardun salo da suka wuce haruffa {1} ba sa cikin aiki: {0}.
+2810	Abubuwan ciki da fihirisa
+2811	Bango da bayanan meta
+2812	CSS da salailai
+2813	Gano matsala
+2814	Fontoci
+2815	Hasashe
+2816	Rukunin saitunan bugawa
+2817	Saitin shafi
+2818	Sakin layuka
+2819	Saitunan PDF
+2820	Rubutu mai maimaituwa
+2821	Falle da ɗinki
+2822	Gano tsari
+2823	Daidaita rubutu
+2824	Ƙaʼidodin canji
+2825	Canza {0}
+2826	{0} ({1}): ba a karɓi ƙimar {2} ba, don haka filin yana gado
+2827	{0}: ba a tallafa wa saitin ba, an riƙe shi yadda yake
+2828	Waɗannan filaye ba su da tasiri a nan kuma ana mayar da su yadda suke a lokacin fitarwa. Zaɓi ƙimar da aka ƙi don nuna filinta; Enter yana kaiwa gare shi.
+2829	Abin da aka gano a furofayil ({0})
+2830	Ƙungiyar saitunan bugawa
+2831	Riƙe wannan rukuni idan an buɗe wani kintinkirin bugawa
+2832	Saitunan da suka canza kawai
+2833	Babu littafin da ke buɗe, don haka saituna suna gado daga naʼura da tsoffin ƙimomi kawai.
+2834	Babu saitin bugawa da ya dace.
+2835	Shafukan littafin suna tafiya daga dama zuwa hagu, don haka ana ɗinka shi a gefensa na dama sai dai idan furofayil ɗin ya saita gefen.
+2836	Sake yin canjin saitin bugawa
+2837	Sake yin canjin saitin bugawa: {0}
+2838	Sake saita rukuni
+2839	Sake saita {0}
+2840	Sake saita ƙungiya
+2841	Ƙaʼidodin canji da aka ajiye a furofayil ɗin: {0}. Ana gyara su da umarnin ƙaʼidodin Rubutu, CSS da HTML (batutuwa #454–#456).
+2842	Nemo saitin bugawa
+2843	An ajiye a furofayil ɗin bugawa “{0}”. Ana shimfiɗa bugawar Gyararre da waɗannan saituna, sai dai waɗanda filinsu ya ce bugawa ba ta aiwatar da su tukuna.
+2844	Warware canjin saitin bugawa
+2845	Warware canjin saitin bugawa: {0}
+2846	{0}: ba a tallafa masa, an riƙe shi yadda yake
+2847	Wuraren da babu shafi: {0}.
+2848	Ana buga shafukan a {0} % na girmansu don su daidaita da falle.
+2849	Dami na ƙarshe yana da shafuka {0} cikin {1}.
+2850	Sassan littafi
+2851	Shimfiɗar shafi
+2852	Shiri
+2853	Fitarwar bugawa
+2854	Tsarin haruffa
+2855	Daidaita rubutu, hasashe da gano tsari sun koma gado.
+2856	Aikin yana amfani da furofayil ɗin bugawa da aka riƙe “{0}”.
+2857	Ba a iya ajiye furofayil ɗin bugawa ba.
+2858	Furofayil ɗin bugawa “{0}” kwafin na baya ne.
+2859	An riƙe furofayil ɗin bugawa “{0}” tare da shiryayyun saitunanku.
+2860	Furofayil ɗin bugawa
+2861	Sabon furofayil ɗin bugawa “{0}”: kowane saiti yana gado.
+2862	Ba a canza {0} ba: {1}
+2863	{0} yana cikin mai duba saitunan bugawa.
+2864	Yi amfani da furofayil “{0}”
+2865	Kafin: Asali
+2866	Kafin: furofayil kafin “{0}”
+2867	Ba a iya yin bugawar da za a kwatanta da ita ba: {0}
+2868	{0} yana buƙatar Asali, ko saitin bugawa da aka canza a wannan aiki, don a kwatanta bugawar da shi.
+2869	Babu abin da za a kwatanta bugawar da shi: aikin ba shi da Asali ko furofayil na baya.
+2870	An ajiye bayanan gano matsalar bugawa a {0}.
+2871	Ba a ajiye bayanan gano matsalar bugawa ba: {0}
+2872	Ana shimfiɗa bugawar…
+2873	Littafin, daftarori, furofayil ɗin bugawa ko nunin bugawa ya canza. Ku sake gwadawa.
+2874	Gargaɗin da duba kafin bugawa ya jera: {0}.
+2875	An fitar da PDF mai shafuka {0} zuwa {1}.
+2876	An fitar da PDF mai fuskokin falle {0} zuwa {1}.
+2877	Ba a iya yin samfotin bugawa ba: {0}
+2878	Bugawa tana buƙatar shirin kwamfuta; wannan sigar ba ta da injin bugawa.
+2879	An ajiye rahoton bugawa a {0}.
+2880	Ba a ajiye rahoton bugawa ba: {0}
+2881	An saka {0} a furofayil ɗin bugawa.
+2882	Ba a iya saka bangon ba. {0}
+2883	Saka bango daga fayil…
+2884	An fitar da furofayil ɗin bugawa “{0}” zuwa {1}.
+2885	Shigo da fayil ɗin furofayil…
+2886	An shigo da furofayil ɗin bugawa “{0}” daga {1}.
+2887	Ba a iya shigo da {0} ba: {1}
+2888	Bugawar tana aiwatar da saitunan PDF da na gano matsala da furofayil ɗin ya bayyana: {0}.
+2889	Firinta
+2890	Fuskokin takarda
+2891	Takardar bugu
+2892	Canza girma
+2893	Daidaita da takarda
+2894	Buga
+2895	Babu firinta a nan. Fitar da PDF yana ajiye wannan bugawa a fayil, wanda kowane shiri zai iya bugawa.
+2896	Ana tambayar firinta abin da take iya yi…
+2897	Fuska ɗaya
+2898	Fuska biyu, ana juyawa a dogon gefe
+2899	Fuska biyu, ana juyawa a gajeren gefe
+2900	Kamar shafukan, {0}
+2901	Takardar da ke cikin firinta
+2902	Shafukan, {0}, sun fi takardar girma kuma za su rasa gefunansu a ainihin girma.
+2903	Shafukan, {0}, sun fi takardar ƙanƙanta kuma ana buga su a tsakiyarta.
+2904	Wannan firinta tana barin {0} {2} a gefuna ba tare da bugawa ba, fiye da {1} {2} da furofayil ɗin ya ƙiyasta.
+2905	Wannan firinta ba ta juya takarda da kanta, don haka tana bugawa a fuska ɗaya.
+2906	Har yanzu ana aika bugawar da ta gabata zuwa firinta.
+2907	Ba a buga ba: {0}
+2908	An aika bugawar zuwa {0}.
+2909	An miƙa bugawar ga akwatin maganar bugawa na wannan naʼura.
+2910	Ana shimfiɗa bugawar…
+2911	Ana aika bugawar…
+2912	An dakatar da shimfiɗar bugawar. Za ta sake farawa da canji na gaba a littafin ko furofayil ɗin.
+2913	Babu font da ke da siffar “{0}” (U+{1}); shafin yana nuna akwati marar komai a wurinsa.
+2914	Furofayil ɗin ya nemi PDF/UA-1, wanda yake buƙatar harshen rubutun, amma littafin da furofayil ɗin ba su bayyana shi ba; fayil ɗin yana da tambura amma bai ce ya cika PDF/UA-1 ba.
+2915	{0} Bugawar ba ta amfani da wannan fayil ɗin font na littafin, tana rubuta rubutunsa da font na madadi.
+2916	Ba za a iya amfani da fayil ɗin font “{0}” na littafin ba: ya lalace, an ɓoye shi, ko nauʼin da BookProof ba ya tallafawa ne. Bugawar tana rubuta rubutunsa da font na madadi.
+2917	Fayil ɗin font “{0}” na littafin bai bayyana haƙƙin sakawa da BookProof zai iya karantawa ba. Bugawar tana amfani da shi ba tare da tabbatar da cewa lasisinsa ya yarda a saka shi ba.
+2918	Shigarwar abubuwan ciki “{0}” ba ta kai koʼina ba a littafin da aka buga; ba ta da shafi.
+2919	Matatar abubuwan ciki “{0}” ba furucin regex da za a iya amfani da shi ba ne; ba a bar wata shigarwa ba.
+2920	Lakabobin shafi na abubuwan ciki da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan da suke kaiwa.
+2921	{0} rubutun Unicode ne tuni; ba a aiwatar da lambar haruffan shigarwa {1} a kansa ba.
+2922	Ba a iya karanta {0} a matsayin {1} ba; ana buga shi yadda ya ayyana kansa.
+2923	Furofayil ɗin ya kashe sakawar font ko saka ɓangarensa. Duk da haka PDF yana saka ɓangarorin fontocin da yake amfani da su.
+2924	Dole maʼaunin girman font ya jera girma {0} a pt, daga mafi ƙanƙanta. Ana amfani da maʼauni na tsoho.
+2925	Bayanin ƙasan shafi “{0}” na {1} ya fi ƙasan shafi tsayi, kuma bugawa ba za ta iya raba shi ba, don haka ba ya cikin bugawar. Sanya bayanan ƙasan shafi a bayan babi, a bayan littafi ko a wurin tushensu.
+2926	An buga bayanin ƙasan shafi “{0}” na {1} a shafin PDF {2}. Isharar sa ta farko tana shafin PDF {3}.
+2927	Raba kalmomi a kunne yake, amma wani rubutu ba shi da harshen da aka ayyana. Ana raba waɗannan kalmomi ne kawai inda rubutun yake da ɓoyayyen karan ɗori.
+2928	Raba kalmomi na atomatik bai samu wuraren rabawa ba a kalmomin da aka gwada na harshen {0}.
+2929	Fihirisar ta jera kalmar “{0}” a shigarwa {1}; fihirisar da ake bugawa tana haɗa shafukansu a shigarwa ɗaya.
+2930	An kunna fihirisar bugawa, amma littafin bai yi wa wata kalmar fihirisa alama ba; ba a buga fihirisa ba.
+2931	Shigarwar fihirisa “{0}” ta ambaci wurin da ba ya cikin littafin da aka buga; ba ta da shafi a can.
+2932	Shigarwar fihirisa “{0}” ta sake nuna {1}, wanda takamaiman wuri na baya ya riga ya ambata; fihirisar da ake bugawa tana ambaton shafin sau ɗaya.
+2933	Shigarwar fihirisa “{0}” tana nuna {1}, inda littafin bai yi wa wata kalmar fihirisa alama ba; fihirisar da ake bugawa ta bar wannan shafi.
+2934	Lakabobin shafi na fihirisar da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan kalmominsu.
+2935	Littafin ba shi da sashen fihirisa; fihirisar da ake bugawa tana cikin takardarta bayan ta ƙarshe, ƙarƙashin kan fihirisa na furofayil ɗin.
+2936	{0} Bugawar tana rubuta rubutu da wannan font da aka shigar, kuma injin ba zai iya barin font da yake zane da shi a wajen PDF ba. Zaɓi wani font kafin rarraba PDF ɗin.
+2937	PDF yana bayyana bayanan meta na XMP ne kawai tare da ranar wallafa, don haka ba a rubuta waɗannan filayen fitarwa a PDF ba: {0}.
+2938	PDF/A yana yarda ne kawai da tsarin bayanan meta da ya ayyana, don haka ba a rubuta waɗannan filayen fitarwa a PDF ba: {0}.
+2939	Isharar bayani “{0}” a {1} ba ta kai ga wani bayani a littafin da aka buga ba; mahaɗinta ba ya kaiwa koʼina.
+2940	Isharar bayani “{0}” a {1} tana kaiwa ga ID da ɓangarori {2} na takardarta suke ɗauke da shi; bugawar tana haɗa ta da na farkonsu.
+2941	Harshen fitarwa na furofayil ɗin ba tambarin harshe kamar “sr-Latn” ba ne. Ana amfani da harshen littafin.
+2942	Furofayil ɗin ya kunna “babu tazarar sakin layi” da “layi marar komai tsakanin sakin layuka” duka. Ba sa haɗuwa, don haka babu wanda yake aiki.
+2943	Bugawar ba ta aiwatar da saitin “{0}” yadda furofayil ɗin ya bayyana shi ba: wannan siga ba za ta iya yin haka ba.
+2944	Ƙaʼidodin CSS a furofayil ɗin bugawa suna buƙatar a riƙe salailan cikin layi.
+2945	Hasashe bai iya karanta {0} ba; ana buga shi yadda aka rubuta shi.
+2946	Shigar layukan da aka buga sun zauna yadda aka rubuta su a bugawar, domin ba a iya saita shigar layinsu na CSS ba: {0}
+2947	Shawarwarin hasashe da ba su da ƙarfin da za a aiwatar da su a bugawa ba tare da kulawa ba: {0}; duba su da Aikin hasashe.
+2948	Ƙaʼidodin rubutu kawai a furofayil ɗin bugawa ne suke tallafa wa furucin regex.
+2949	Ƙaʼidar bugawa {0}
+2950	Ba a aiwatar da ƙaʼidar bugawa {0} ba. {1}
+2951	Kan shafi ko ƙasan shafi bai shiga ba: gefen ba shi da wurinsa a nisan da aka saita, ko rubutunsa ya fi wurin rubutu faɗi.
+2952	Kan shafi ko ƙasan shafi ya ambaci “{0}”, wanda ba alamar cikewa ba ce; ana buga shi yadda aka rubuta shi.
+2953	Gajerun ayyanawar da aka riƙe yadda aka rubuta su a {1}: {0}, domin ba za a iya raba ƙimarsu da tabbaci ba.
+2954	Tsayin layukan da ba a iya kwatantawa da mafi ƙarancin tsayin layi a {1} ba: {0}; an riƙe su yadda aka rubuta su.
+2955	Gajerun ayyanawar da suka riƙe launinsu a {1}: {0}, domin matatar launi ba ta cire launuka daga gajerun ayyanawar da ba ta faɗaɗa ba.
+2956	{0}, layuka {1}
+2957	{0} ba ta haɗa takardun salo iri ɗaya da na takardar farko ba; a shimfiɗar bugawa kowace takardar salo ta shafi littafin duka.
+2958	Shimfiɗar bugawa ba za ta iya zana hoton {0} ba.
+2959	Shimfiɗar bugawa ba za ta iya loda {0} ba; ana buga abin da yake nuna shi ba tare da shi ba.
+2960	Ba a iya fassara {0} da lambar haruffan da ta ayyana ba; ba a buga ta ba.
+2961	{1} tana da abun cikin da bugawa ba za ta iya tsarawa yadda littafin yake nufi ba: <{0}>, sau {2}. Kwatanta shafukan da aka buga da littafin.
+2962	Wata dabarar lissafi a {0} ta fi shafinta faɗi, don haka an yanke ta.
+2963	Akwatin da ke ɗauke da rubutun “{0}” ya yanke shi.
+2964	Shimfiɗar bugawa ba ta aiwatar da siffofin {1} na ɓangaren tushe ko na body na {0}.
+2965	Jerin karatu ya ambaci {0}, wadda littafin ba ya ɗauke da ita; ba a buga ta ba.
+2966	Ba a san shiryayyun gefuna “{0}” ba; shafukan suna amfani da gefunan “{1}”.
+2967	Gusawar mara/cika tana matsar da rubutu pt {0:0.#} bayan wurin yanka; ana buga wannan gefe a matsayin sifili.
+2968	Abubuwan ciki
+2969	Fihirisa
+2970	Bayanai
+2971	Furucin wurin fara karatu “{0}” bai zaɓi wani ɓangare ba; PDF yana buɗewa a shafinsa na farko.
+2972	Shaidar ganewa ta angar daidaita awo tana da shakku.
+2973	Bayanin ƙasan shafi {0}
+2974	Lakabin bugu da ba lamba ba yana buƙatar daidaita awo.
+2975	Haɗin ba ya ba da lambar shafin PDF na zahiri da ta fi sifili.
+2976	Bin tsarin nunin yana buƙatar takarda.
+2977	Shaidar ganewa ta alamar tushe tana da shakku.
+2978	Alamar tushe ta ɓace.
+2979	Bayani marar ishara {0}
+2980	Abin da aka haɗa da aikin kuma aka riƙe ya ci karo da shigarwar yanzu: {0}
+2981	Bayanan karatu sun canza a halin yanzu; ku sake gwadawa.
+2982	Aiwatar da daftarori ko yi watsi da su kafin maye gurbin littafi.
+2983	Aiwatar da daftarorin {0} ko yi watsi da su kafin Warware ko Sake yi na tabbatattun canje-canje.
+2984	Maʼajiyar gyara ta wani zama ce.
+2985	Ajiye kwafin dacewa da wani sunan fayil. An kare aikin na asali daga rubutawa a kansa.
+2986	Gyara daftarorin tushe marasa inganci kafin gyara wannan abun ciki.
+2987	Akwai saɓanin daftari a {0}; sake loda daftarin ko yi watsi da shi.
+2988	Tarihin daftari bai dace da tushen ba yanzu.
+2989	{0} tana da daftari mara inganci. Gyara shi ko yi watsi da shi kafin Gyararre ya canza; ana tabbatar da ingantattun daftarori tare da canjin.
+2990	Tawadar ta canza a halin yanzu; ku sake gwadawa.
+2991	Manifest na aiki mara inganci.
+2992	Saitunan filin aiki marasa inganci; an maido da nunin tsoho.
+2993	Littafin da ya ɓace: {0}
+2994	Babu littafin da za a cire a wannan ɓangare.
+2995	Ba aikin BookProof ba ne.
+2996	Fara buɗe littafi.
+2997	Fara buɗe EPUB na Gyararre.
+2998	Fara buɗe Gyararre.
+2999	Gyararre, daftarori ko furofayil ɗin ya canza. Sake duba samfotin ingantawa.
+3000	Ba a tallafa wa faɗin kwatantawar aikin. Ba a buɗe aikin ko canza shi ba.

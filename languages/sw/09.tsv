@@ -1,0 +1,300 @@
+2401	Weka na inayofuata
+2402	Kimo cha mstari katika uchapaji
+2403	Miongozo ya pambizo
+2404	Pambizo
+2405	Tia alama viungo vya PDF
+2406	Metadata mbadala
+2407	Ukurasa wa metadata
+2408	Ukurasa uliochapwa unaofuata
+2409	Sanifisha maandishi ya kitabu
+2410	Mwelekeo
+2411	Kanuni za vigawa ukurasa
+2412	Nambari za kurasa
+2413	Misogeo ya kurasa
+2414	Masafa ya kurasa
+2415	Usanidi wa kina wa ukurasa
+2416	Ukubwa wa karatasi
+2417	Mipangilio ya aya katika uchapaji
+2418	Umbizo la PDF
+2419	Chaguo za PDF
+2420	Ukaguzi kabla ya kuchapa
+2421	Ukurasa uliochapwa uliotangulia
+2422	Kalibrisho la printa
+2423	Wasifu wa uchapaji
+2424	Rudufisha wasifu wa uchapaji
+2425	Safirisha wasifu wa uchapaji
+2426	Wasifu mpya wa uchapaji
+2427	Hifadhi wasifu wa uchapaji
+2428	Usanifishaji wa uakifishaji
+2429	Weka upya chaguo za ugeuzaji
+2430	Violezo vya kijajuu na kijachini
+2431	Vigawa sura na sehemu
+2432	Mwelekeo wa laha
+2433	Mipangilio ya laha
+2434	Ukubwa wa laha
+2435	Hifadhi mitindo ya chanzo
+2436	Nafasi baada ya aya katika uchapaji
+2437	Nafasi kabla ya aya katika uchapaji
+2438	Ugunduzi wa yaliyomo
+2439	Mahali pa yaliyomo
+2440	Unukuzi wa herufi
+2441	Unganisha mistari
+2442	Kurasa zinazotazamana
+2443	Kurasa za kimantiki
+2444	Kurasa nyingi
+2445	Hakikisho la laha
+2446	Ukurasa mmoja
+2447	Udhibiti wa mistari pweke
+2448	Baada: Marekebisho
+2449	Kabla: {0}
+2450	Kurasa zinazotofautiana: {0} kati ya {1}
+2451	Haipo katika uchapaji huu
+2452	hakuna ukurasa unaotofautiana
+2453	kurasa zinazoonyeshwa zinatofautiana
+2454	kurasa zinazoonyeshwa ni sawa
+2455	{0}, tofauti
+2456	Jalada lililopachikwa · {0}
+2457	Hakikisho la jalada mbadala
+2458	{0} × {1} px, {2}
+2459	Ongeza kanuni
+2460	Ukingo
+2461	Linganisha mabadiliko
+2462	Yaliyomo
+2463	Jalada
+2464	CSS
+2465	Ondoa vistariungio
+2466	Sura
+2467	Vichwa
+2468	Ujongezaji
+2469	Fonti
+2470	Chaguo za fonti
+2471	Ukubwa
+2472	Kijachini
+2473	Kijajuu
+2474	Heuristiki
+2475	Washa
+2476	HTML
+2477	Ugawaji wa maneno
+2478	Kikaguzi
+2479	Pamoja na ijayo
+2480	Kimo cha mstari
+2481	Metadata
+2482	Vigawa
+2483	Misogeo
+2484	Ukubwa
+2485	Uakifishaji
+2486	Violezo
+2487	Sehemu
+2488	Mwelekeo
+2489	Mitindo ya chanzo
+2490	Maandishi
+2491	Ugunduzi
+2492	Mahali
+2493	Nukuu herufi
+2494	Unganisha
+2495	Kitabu · finyu
+2496	Kitabu · pana
+2497	Bila pambizo
+2498	Chini
+2499	Sehemu tisa za kale
+2500	Maalum
+2501	Pambizo maalum…
+2502	Pambizo maalum huwa na upana wa {0:0.###} {1} kwa wingi zaidi. Chagua mpangilio tayari mwingine ili kuhariri kingo zake.
+2503	Juu {0:0.###} · kulia {1:0.###} · chini {2:0.###} · kushoto {3:0.###} {4}
+2504	{0:0.###} {1} kila upande
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Juu {0}/{4} · nje {1}/{4} · chini {2}/{4} · ndani {3}/{4} ya ukurasa
+2507	Juu {0:0.###} · nje {1:0.###} · chini {2:0.###} · ndani {3:0.###} {4}
+2508	Ndani
+2509	Kushoto
+2510	{0} · {1}
+2511	{0} mm
+2512	Akisi kwenye kurasa zinazotazamana
+2513	Kitabu cha kuakisi
+2514	Wastani
+2515	Nyembamba
+2516	Kawaida
+2517	Juu / kulia au nje / chini / kushoto au ndani. Ni desturi zenye majina, si viwango vya karatasi: sita za kwanza ni zile za matunzio ya pambizo ya Word.
+2518	Office 2003
+2519	Nje
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} ya ukurasa
+2521	Pambizo tayari
+2522	Kulia
+2523	Tasnifu · yenye jalidi
+2524	Juu
+2525	Pana
+2526	Za kuakisi
+2527	Zimesafirishwa kwenda {1}: kurasa {0}.
+2528	Zimesafirishwa kwenda {1}: laha {0}.
+2529	PDF haikuandikwa: {0}
+2530	Inazuia matokeo: {0}
+2531	Bloku za kitabu zilizobadilishwa kwa uchapaji: {0} (maandishi {1}, muundo {2}, mtindo {3}).
+2532	Hakuna kinachozuia uchapaji huu.
+2533	Yaliyobainika kabla ya kuchapa
+2534	Yaliyomo katika uchapaji wa Marekebisho haya kwa wasifu wa sasa, na yasiyoweza kuchapwa kama kitabu na wasifu vinavyoeleza. Hakuna kinachobadilishwa.
+2535	Jumuisha maandishi ya kitabu katika taarifa za uchunguzi
+2536	Dokezo: {0}
+2537	Safirisha PDF huandika kurasa za kitabu.
+2538	Safirisha PDF huandika pande za laha zilizopangwa.
+2539	Kurasa zilizoandikwa: {0} ({1} kati ya {2}).
+2540	Hifadhi taarifa za uchunguzi…
+2541	Hifadhi ripoti…
+2542	Laha zilizoandikwa: {0} ({1} kati ya {2}).
+2543	Wasifu {0}: kurasa {1} kwenye laha {2} (pande za laha {3}).
+2544	Ukaguzi kabla ya kuchapa
+2545	Onyo: {0}
+2546	Ukubwa halisi unategemea kwamba skrini inaripoti msongamano wake kwa usahihi.
+2547	nyuma
+2548	Yaliyobainika katika mpangilio: {0}.
+2549	Laha zinazokunjwa zinahitaji pande zote mbili, lakini wasifu unachapa upande mmoja tu.
+2550	mbele
+2551	Uchapaji hauna kurasa.
+2552	Pambizo za printa haziachi eneo la kuchapa kwenye laha.
+2553	Pambizo za printa, misogeo ya printa na alama za kukata haziachi nafasi ya kurasa kwenye laha hii. Chagua laha kubwa zaidi au pambizo ndogo zaidi.
+2554	Pambizo haziachi eneo la maandishi.
+2555	Misogeo ya printa inasogeza kurasa na ziada yake ya kukata hadi kwenye pambizo ya printa ya laha: pamoja na misogeo, kurasa zinahitaji mm {0} × {1}, lakini eneo la kuchapa ni mm {2} × {3}. Punguza misogeo au pambizo za printa, au weka kurasa zitoshee laha; kwa ukubwa halisi hakuna kinachobadilishwa kipimo.
+2556	Ukurasa {0} kati ya {1}
+2557	Ukurasa pamoja na ziada yake ya kukata unapita nje ya eneo la kuchapa la laha.
+2558	Laha haiwezi kubeba kurasa hizi kwa ukubwa wake: kurasa za upande mmoja zinahitaji mm {0} × {1} pamoja na ziada yake ya kukata, lakini eneo la kuchapa la laha ni mm {2} × {3}. Chagua laha kubwa zaidi, kurasa chache zaidi kwa upande, pambizo ndogo zaidi za printa au ziada ndogo zaidi, au weka kurasa zitoshee laha; kwa ukubwa halisi hakuna kinachobadilishwa kipimo.
+2559	Inaandaa hakikisho la uchapaji…
+2560	{0} %
+2561	Pande za laha haziwezi kuonyeshwa: kurasa za upande mmoja zinahitaji mm {0} × {1} pamoja na ziada yake ya kukata, lakini laha inachapa mm {2} × {3}.
+2562	Laha {0} kati ya {1}, {2}
+2563	Kifungu cha kurasa {0} hakiwezi kuundwa kwa laha nzima zilizokunjwa zenye kurasa nne kila moja. Chagua kigawe cha nne.
+2564	Maandishi yanafika kwenye ukingo ambao printa haiwezi kuchapa, ikiwa kurasa zitachapwa kwenye karatasi ya ukubwa wake. Chagua pambizo pana zaidi au laha kubwa zaidi.
+2565	Msogeo wa kurasa witiri/shufwa unapeleka eneo la maandishi nje ya ukingo wa ukurasa.
+2566	Kurasa za uchapaji
+2567	Hakikisho la sehemu · Inaandaa kitabu kizima…
+2568	{0}, haimo katika matokeo
+2569	inasasisha…
+2570	matokeo: kurasa {0}
+2571	matokeo: laha {0}
+2572	matokeo: ukurasa huu
+2573	matokeo: laha hii
+2574	Wasifu wa kitabu
+2575	Leta metadata kutoka faili ya OPF…
+2576	Metadata ya uchapaji imeletwa kutoka {0}: {1}.
+2577	Uchapaji hauwezi kutumia thamani ya: {0}.
+2578	Upangiliaji
+2579	Jaza maandishi mbadala yanayokosekana kutoka metadata ya picha
+2580	Msogeo wa nyuma, mlalo
+2581	Kalibrisho la printa la upande wa nyuma: chapa laha ya majaribio, pima umbali ambao upande wa nyuma umepotoka kutoka wa mbele, kisha uandike umbali wa kinyume. Thamani chanya husogeza kulia na chini kadiri upande wa nyuma unavyochapwa.
+2582	Msogeo wa nyuma, wima
+2583	Ukingo wa jalidi
+2584	Ingiza mstari mtupu kati ya aya
+2585	Kimo cha mstari mtupu
+2586	Ondoa aya tupu zisizohitajika
+2587	Ziada ya kukata
+2588	Ingiza vigawa kabla ya (XPath)
+2589	Vinjari…
+2590	Chagua faili ya {0}
+2591	Kitenganishi cha sura
+2592	Gundua sura (XPath)
+2593	Nafasi kati ya safu wima
+2594	Safu wima
+2595	Katika uchapaji: mstari mtupu wa em {0} kati ya aya
+2596	Katika uchapaji: kimo cha mstari cha kitabu chenyewe, {0} × ukubwa wa fonti
+2597	Katika uchapaji: umbali kati ya mistari ni pt {0} kamili
+2598	Katika uchapaji: kimo cha mstari {0} × ukubwa wa fonti, kilichopandishwa hadi kiwango cha chini
+2599	Katika uchapaji: hakuna nafasi kati ya aya
+2600	Katika uchapaji: kimo cha mstari {0} × ukubwa wa fonti
+2601	Matamko ya mkato ya kitabu yanayobaki na rangi yake, kwa sababu uchapaji hauyagawanyi: {0}
+2602	Vimo vya mistari vya kitabu visivyolinganishwa na kiwango cha chini, kwa sababu havitegemei ukubwa wa fonti: {0}
+2603	Vimo vya mistari vya kanuni na mitindo ya kitabu vilivyopandishwa hadi kiwango cha chini: {0}; kitabu kinabaki navyo
+2604	Katika uchapaji: nafasi kabla na baada ya kila aya
+2605	Atributi za mtindo za kitabu ambazo uchapaji unaziacha: {0}; kitabu kinabaki nazo
+2606	Haitumiki katika uchapaji wakati {0} imewashwa
+2607	Nakala
+2608	Hifadhi uwiano wa vipimo vya jalada
+2609	Hutosheza picha mbadala ndani ya eneo la maandishi kwa uwiano wake; ikizimwa, picha hujaza eneo. Ukurasa wa jalada wa kitabu chenyewe huchapwa kwa mtindo wa kitabu.
+2610	Picha mbadala ya jalada
+2611	Faili ya PNG, JPEG, GIF au WebP kwenye kompyuta hii, inayotumiwa katika uchapaji tu: wasifu huhifadhi njia yake, na picha hainakiliwi katika mradi wala katika EPUB. Jalada la kitabu katika nafasi ya kazi ya Uchapishaji hubadilisha jalada la kitabu chenyewe.
+2612	Jalada
+2613	Msogeo kwa kila laha
+2614	Alama za kukata na kukunja
+2615	Tia alama viungo katika hakikisho
+2616	Bakiza awamu za kati za ugeuzaji
+2617	PDF isiyobanwa
+2618	Rekebisha vistariungio vya OCR mwisho wa mstari
+2619	Huunganisha maneno yaliyogawanywa kwa kistariungio mwisho wa mstari.
+2620	Gundua vichwa visivyo na umbizo
+2621	Tumia pambizo za @page za hati
+2622	Pambizo za @page za kitabu chenyewe hutangulia; pambizo za wasifu ni za akiba.
+2623	Pande mbili
+2624	Pachika fonti zote zinazorejelewa
+2625	Pachika familia ya fonti iliyotajwa
+2626	Upachikaji unategemea leseni ya fonti.
+2627	Usimbaji wa herufi wa chanzo
+2628	Hutumiwa chanzo kinapoletwa; maandishi ya EPUB iliyofunguliwa hayasimbuliwi tena kamwe.
+2629	Badilisha ujongezaji wa entiti kwa CSS
+2630	Kimo kamili cha mstari (0 = otomatiki)
+2631	Panua mkato wa CSS katika matokeo ya kati
+2632	CSS ya ziada (uchapaji tu)
+2633	Hutumika kwa matokeo yaliyochapwa tu; laha za mitindo za kitabu hazibadilishwi.
+2634	Ondoa pambizo bandia zinazojirudia
+2635	Familia ya jumla ya chaguomsingi
+2636	Chuja rangi
+2637	Chuja vipengele vinavyoelea
+2638	Chuja matamko ya fonti
+2639	Chuja pambizo
+2640	Chuja nafasi za ndani
+2641	Fonti ya maandishi
+2642	Ligacha za uundaji wa fonti
+2643	Kijachini tayari
+2644	Umbali wa kijachini
+2645	Kiolezo cha kijachini
+2646	Nambari za tanbihi
+2647	Tanbihi
+2648	Kichwa cha madokezo
+2649	Msogeo wa mbele, mlalo
+2650	Kalibrisho la printa: husogeza upande wa mbele wa kila laha inapochapwa, ili kufidia mahali printa inapouweka. Thamani chanya husogeza kulia na chini.
+2651	Msogeo wa mbele, wima
+2652	Nambari za Kirumi kwa kurasa za mwanzo
+2653	Kurasa kwa mlalo
+2654	Hutumiwa na upangaji wa kurasa N: ni kurasa ngapi ziko kando kwa kando kila upande wa laha.
+2655	Kurasa kwa wima
+2656	Hutumiwa na upangaji wa kurasa N: ni safu mlalo ngapi za kurasa ziko kila upande wa laha.
+2657	Nafasi ya jalidi
+2658	Mahali pa nafasi ya jalidi
+2659	Juu huongeza nafasi ya jalidi kwenye pambizo ya juu ya kila ukurasa, kwa kitabu au daftari lenye jalidi kwenye ukingo wake wa juu.
+2660	Pambizo ya lazima ya printa
+2661	Kijajuu tayari
+2662	Umbali wa kijajuu
+2663	Kiolezo cha kijajuu
+2664	Washa uchakataji wa heuristiki
+2665	Ugawaji wa maneno kulingana na lugha
+2666	Upangaji wa kurasa
+2667	Ujongezaji wa mstari wa kwanza
+2668	Kichwa cha faharasa
+2669	Kichwa cha faharasa iliyochapwa isiyo na sehemu yake ya faharasa kitabuni na iliyo baada ya hati ya mwisho. Faharasa iliyo katika sehemu ya kitabu hubaki na kichwa cha sehemu hiyo. Isipowekwa, kichwa ni neno la faharasa katika lugha ya matokeo. Ikiwa tupu, hakuna kichwa kinachochapwa.
+2670	{0} kutoka CSS ya kitabu
+2671	chaguomsingi {0}
+2672	{0} kutoka kifaa cha matokeo
+2673	Wasifu wa kifaa cha ingizo
+2674	Jinsi vipimo vya chanzo vinavyotegemea kifaa vinavyofasiriwa.
+2675	Tambua ruwaza za italiki
+2676	Hifadhi ligacha za Unicode
+2677	Weka vichwa pamoja na aya inayofuata
+2678	Usigawanye aya
+2679	Nafasi kati ya mistari
+2680	Nyoosha majedwali ya mpangilio
+2681	Majedwali ya data hayanyooshwi kamwe bila chaguo la wazi.
+2682	Gawanya maneno marefu
+2683	Pambizo tayari
+2684	Mipangilio tayari ni desturi, si viwango vya karatasi. Kuhariri ukingo hufanya pambizo ziwe maalum. Nafasi ya jalidi huongezwa kwenye ukingo wa ndani, au wa juu ikiwa mahali pake panasema hivyo.
+2685	Mwandishi mbadala
+2686	Ikiwa tupu, hurithi metadata ya kitabu.
+2687	Mwandishi mbadala wa kupanga
+2688	Ikiwa tupu, hurithi metadata ya kitabu.
+2689	Maelezo mbadala
+2690	Ikiwa tupu, hurithi metadata ya kitabu.
+2691	ISBN mbadala
+2692	Ikiwa tupu, hurithi metadata ya kitabu.
+2693	Lugha mbadala
+2694	Ikiwa tupu, hurithi metadata ya kitabu. Hutaja lugha ya PDF na ya ukurasa wa kichwa uliotengenezwa; maandishi ya kitabu hupangwa na maneno yake hugawanywa katika lugha yake yenyewe.
+2695	Ingiza ukurasa wa metadata
+2696	Mtayarishaji mbadala
+2697	Ikiwa tupu, hurithi metadata ya kitabu.
+2698	Tarehe mbadala ya uchapishaji
+2699	Ikiwa tupu, hurithi metadata ya kitabu. Tarehe kama 2026-05-01, 2026-05 au 2026, ambayo PDF huitaja kuwa tarehe yake ya kuundwa.
+2700	Mchapishaji mbadala

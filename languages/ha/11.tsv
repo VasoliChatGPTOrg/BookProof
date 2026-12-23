@@ -1,0 +1,300 @@
+3001	Aikin yana da shigarwar rumbu mai maimaituwa: {0}
+3002	Aikin yana da hanyar rumbu da ba a daidaitacciyar siga ba: {0}
+3003	Aikin ya wuce iyakar girma bayan buɗe matsewa.
+3004	Manifest na aikin yana da fili mai maimaituwa: {0}
+3005	Manifest na aikin bai dace ba ko tsarinsa ba daidai ba ne a {0}. Ba a buɗe aikin ko canza shi ba.
+3006	Haɗin shafukan aikin yana da angar daidaita awo marar ƙima. Ba a buɗe aikin ko canza shi ba.
+3007	Halin bitar aikin ya ɓace ko ba shi da inganci (Options, Profile, Mapping ko Reviewed). Ba a buɗe aikin ko canza shi ba.
+3008	Furofayil ɗin tantancewa na aikin ba shi da inganci: {0} Ba a buɗe aikin ko canza shi ba.
+3009	Sigar aikin ta ɓace ko ba ta da inganci. BookProof yana tallafa wa sigogin aiki 1 da 2.
+3010	Ba a tallafa wa sigar aiki {0}. Wannan BookProof yana tallafa wa sigogi 1 da 2. Buɗe shi da sigar BookProof da ta dace; fayil ɗin da filin aiki na yanzu ba su canza ba.
+3011	Tushen ya canza bayan samfotin. Buɗe sabon samfoti kafin aiwatar da gyare-gyare.
+3012	Asali na karatu kawai ne.
+3013	Dole manifest na aikin ya zama abun JSON.
+3014	Gyararre ya canza yayin aiwatar da daftarori; sake gwadawa da littafin yanzu.
+3015	Dole Gyararre ya zama EPUB.
+3016	Zaman ya canza yayin maido da tarihi. An riƙe aikinku na yanzu.
+3017	Ba a tallafa wa saitunan tsayar da faneloli; an maido da tsoffin kayan aiki masu aminci. Ajiye kwafin dacewa.
+3018	Ba a tallafa wa shimfiɗar filin aiki da aka ajiye; an maido da tsoffin ƙimomi masu aminci don wannan shimfiɗa.
+3019	Ba a tallafa wa sigar saitunan filin aiki; an maido da nunin tsoho.
+3020	Ba a iya maido da saitunan filin aiki gaba ɗaya ba. Ajiye kwafin dacewa da wani sunan fayil; dole aikin na asali ya zauna yadda yake.
+3021	Kunna gyara kai-tsaye ga kalmomin da ake bugawa
+3022	Gyara kuma kafin alamar rubutu da ake bugawa
+3023	Shigar da ƙaʼida ɗaya a kowane layi: harshe, kalmar tushe da madadi, a raba su da tab.
+3024	Waɗannan saituna sun shafi wannan aiki da jerin madadinsa.
+3025	Riƙe manyan haruffa lokacin dacewa da kalma
+3026	Binciken OCR na cikin shirin
+3027	Babu mai duba nahawu don {0}.
+3028	Duba kowace shawara a mahallinta kafin gyara sunaye ko kalmomin da ba a saba da su ba.
+3029	Ba a samu kalmomi masu gaurayen haruffa ba.
+3030	Ba a samu abin zargi na OCR a wannan faɗin aiki ba.
+3031	Babu abubuwan duba rubutu da aka yi watsi da su, na dindindin ko na ɗan lokaci.
+3032	{0} · {1} · {2} · {3}
+3033	Duba waɗannan kurakuran OCR da ake zato a mahallin tushensu.
+3034	Kunna mai duba OCR a Zaɓuɓɓukan duba rubutu don gudanar da binciken OCR.
+3035	Mai yiwuwa yankan layi na OCR
+3036	Mai yiwuwa kamannin gaurayen haruffa
+3037	Mai yiwuwa rubutu mai maimaituwa
+3038	Binciken da ke cikin gudanarwar duba rubutu
+3039	Tsohon faɗin bincike
+3040	Wannan ƙamus yana da wannan kalma tuni don harshen da aka zaɓa.
+3041	Shigarwar da za a fitar: {0}.
+3042	Wannan ƙamus ba shi da shigarwar da za a fitar.
+3043	Maimaitattu a fayil: {0}. Waɗanda ake da su: {1}. Sababbi: {2}.
+3044	Harshe {0} · {1} · shigarwa: {2}
+3045	Sabuwar shigarwa
+3046	Cire shigarwa
+3047	Faɗin aikin ƙamus
+3048	Kalma
+3049	Ajiye shigarwa
+3050	Zaɓi abin da aka yi watsi da shi don nemo tushensa ko cire shi.
+3051	{0} · Shigarwar aiki: {1} · Shigarwar kai: {2}
+3052	Zaɓi tamburan harshe da za a haɗa a duba rubutu na atomatik na wannan aiki.
+3053	Haɗaɗɗun haruffan nuni
+3054	Mai duba OCR
+3055	Ana tsallake rubutun kalmomi da nahawu idan babu masu duba su.
+3056	Ƙamusoshin mai dubawa na karatu kawai ne.
+3057	An kashe
+3058	{0} · {1}\n{2} → {3}
+3059	Duk harsuna
+3060	Zaɓi ƙaʼidodin bincike da za su gudana a duk harsuna ko a wani harshe a wannan aiki.
+3061	Abubuwan zargi: {0}.
+3062	Ana duba faɗin aikin da aka zaɓa
+3063	Ana ajiye waɗannan zaɓuɓɓuka tare da aikin.
+3064	Cire duk watsi
+3065	Cire watsin da aka zaɓa
+3066	Wuraren da ake zaton an maimaita ({0})
+3067	Kore abin da aka gano
+3068	{0} · Wuri na farko {1} · Wurin maimaici {2}
+3069	Je zuwa bayyanar farko
+3070	Je zuwa wurin da aka maimaita
+3071	Babu sauran maimaicin da aka gano
+3072	Zaɓuɓɓukan gyara kai-tsaye
+3073	Jerin madadin gyara kai-tsaye
+3074	Duba
+3075	Tsabtace haɗaɗɗun haruffa a faɗin aiki
+3076	Nahawu
+3077	Sarrafa ƙamusoshi
+3078	Sarrafa jerin watsi
+3079	Sarrafa harsuna
+3080	Gaurayen haruffa
+3081	Binciken OCR
+3082	Kurakuran OCR
+3083	Ƙamus na kai
+3084	Ƙamus na aiki
+3085	Zaɓuɓɓukan duba rubutu
+3086	Ƙaʼidodin duba rubutu
+3087	Rubutu mai maimaituwa
+3088	Maye gurbin duk masu dacewa
+3089	Rubutun kalmomi
+3090	{0} · Tsarin rubutu {1} · Shawara {2} · Wuri a tushe {3}
+3091	Babu madadi tabbatacce
+3092	Babu ƙamus na rubutun kalmomi don {0}. Sanya fayil na .bookproofdict na wannan harshe a {1}.
+3093	Ƙamusoshi
+3094	Tsarin haruffa
+3095	Tace abin da aka gano
+3096	Yana nuna abin da aka gano kawai wanda rubutunsa, shaidarsa, fayil ɗinsa ko shawararsa ya ƙunshi wannan rubutu; na baya da na gaba suna bin jerin da aka tace.
+3097	Wannan abin da aka gano ba shi da madadi na atomatik.
+3098	{0} ({1})
+3099	{0} · harafi {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Harshe {2}\n{3}\nShawara: {4}
+3103	layi {0}, ginshiƙi {1}
+3104	{0} · duba rubutun littafi ɗaya da ƙamusoshi da ƙaʼidodi; ba a buƙatar littafin ishara.
+3105	Gudanar da Duba don cike jerin matsalolin rubutu na Gyararre na yanzu.
+3106	An karɓa
+3107	An yi watsi
+3108	Shawarwari
+3109	Zaɓi madadin da za a aiwatar a kan abin da aka zaɓa da waɗanda suka dace da shi.
+3110	Ba a zaɓi shawarar duba rubutu ba
+3111	Fanel ɗin matsalolin rubutu
+3112	Ba a warware ba
+3113	Ƙamus na kai ya canza. Sake buɗe shi kafin ajiye gyare-gyare.
+3114	Matsaloli
+3115	Madadin duba rubutu da aka aiwatar: {0}.
+3116	Karɓi duk shawarwarin da aka jera
+3117	Maye gurbi da shawarar duba rubutu
+3118	Mahallin tushe
+3119	Rubutun da aka zaɓa
+3120	Dole jerin madadin da aka shigo da shi ya zama UTF-8.
+3121	Cire duk watsin duba rubutu da aka jera?
+3122	Cire wannan watsin duba rubutu? {0}
+3123	Ba a iya samun wurin wannan watsi a tushen yanzu ba.
+3124	An fitar da ƙamus zuwa {0}.
+3125	Shigarwar ƙamus da aka shigo da ita: {0}.
+3126	An ƙara kalmar a ƙamus.
+3127	Abubuwan da aka cire za su iya sake bayyana a bincike na gaba.
+3128	{0} · {1} · {2} · {3}
+3129	Zama · {0} · {1} a {2}
+3130	Gyara kalmar da aka buga
+3131	Zaɓi makomar da ta ƙare da .bookproofdict.
+3132	Dacewar aikatau da mai yi a “{0}”. Aikatau da aka ba da shawara “{1}”.
+3133	Zaɓi fayil ɗin ƙamus na BookProof da ake tallafawa.
+3134	Zaɓi makomar ƙamus daban da aikin da fayilolin shigarwarsa.
+3135	Fayil ɗin ƙamus babu komai a ciki ko ya wuce iyakar girma.
+3136	{0} → {1}
+3137	Zaɓi kalma ɗaya a cikin harshe ɗaya.
+3138	“{0}” ba ta cikin ƙamus na rubutun kalmomi da aka shigar.
+3139	Tazara biyu
+3140	{0}: “{1}” → “{2}”
+3141	Babu tazara marar yankewa kafin alamar rubutu
+3142	Tazara kafin alamar rubutu
+3143	Babu abin da aka gano da ya dace da wannan matata.
+3144	An yi watsi da wannan bayyana a wannan zama.
+3145	A yi watsi da abubuwan da suka dace da “{0}” a {1} cikin {2}?
+3146	An ajiye ƙaʼidar watsi a wannan aiki.
+3147	Binciken nan take na tushen da ya canza
+3148	Ware wannan kewayo daga bincike
+3149	An ware wannan kewayo daga duba rubutu a wannan aiki.
+3150	Wannan kewayo ya koma bin duba rubutu da aka gada.
+3151	Maido da duba rubutu da aka gada
+3152	Ware abin da aka zaɓa daga duba rubutu
+3153	An dakatar da binciken nan take domin daftarin ba shi da inganci.
+3154	Ana jiran ingantaccen rubutun Gyararre don dubawa.
+3155	An riga an karɓi wannan ko an yi watsi da shi.
+3156	Asali da PDF na karatu kawai ne. Je zuwa abin da aka gano a Gyararre don gyara shi ko yi watsi da shi.
+3157	Yi watsi da duka
+3158	Yi watsi sau ɗaya
+3159	Fara zaɓar abin da duba rubutu ya gano.
+3160	Bincike nan take
+3161	Matsala ta baya
+3162	Matsala ta gaba
+3163	Binciken tsarin haruffa
+3164	Kewaya matsalolin rubutu
+3165	Jadawalin abubuwan ciki
+3166	Bango
+3167	Marubuci
+3168	Daftarori
+3169	Shaidar ganewa
+3170	Gyararre
+3171	Take
+3172	daftarori marasa inganci: {0}; gyara su ko yi watsi da su
+3173	an jera shi a takardar kewayawa
+3174	ya ɓace
+3175	an aiwatar da kowane canji
+3176	daftarorin da aka gyara: {0}; fitarwa za ta aiwatar da su
+3177	sakamakon yana bayyana tabbataccen Gyararre, ba daftarorin da aka gyara ba: {0}
+3178	kurakuran da ke hana fitarwa: {0}
+3179	na yanzu, babu kurakurai ko gargaɗi
+3180	kurakurai: {0}; furofayil ɗin ya bar fitarwa ta wuce
+3181	ya kasa: {0}
+3182	ba a gudanar ba tukuna
+3183	ya tsufa; sake gudanarwa
+3184	na yanzu, gargaɗi: {0}
+3185	A kula
+3186	Yana hana fitarwa
+3187	A shirye
+3188	Ana iya fitarwa. Abubuwan da ke buƙatar kulawa: {0}.
+3189	An hana fitarwa. Abubuwan da ke hanawa: {0}.
+3190	Binciken wallafa
+3191	Shirin wallafa
+3192	Abin da Gyararre yake da shi da abin da fitarwarsa take buƙata har yanzu. Abubuwan da ke hanawa suna dakatar da fitar da EPUB; sauran sun cancanci dubawa kafin wallafa. Ba a canza komai a nan.
+3193	Littafin a shirye yake don fitarwa.
+3194	{0} · {1}: {2}
+3195	Magance wanda aka zaɓa
+3196	Fanel ɗin wallafa
+3197	{0} · {1} · babi-babi: {2}. An nuna daga tabbataccen Gyararre; daftarorin da ake jira: {3}. {4}
+3198	Shirin wallafa: {0}
+3199	Wallafa
+3200	Wallafawa
+3201	Duba kafin bugawa
+3202	EPUBCheck
+3203	Buga / PDF
+3204	Fitarwa
+3205	Launi
+3206	Shuɗi
+3207	Kore
+3208	Ruwan hoda
+3209	Rawaya
+3210	Rubutun da aka yi wa bayani: “{0}”
+3211	Bayanin kula
+3212	Sunan alamar karatu
+3213	Bar tsabtataccen allo
+3214	Kayan karatu
+3215	Je zuwa shafin tushe
+3216	Shigar da launi a siffar #RRGGBB da faɗi daga {0} zuwa {1}.
+3217	Ba a iya ajiye launi da faɗi ba.
+3218	Tawada ruwan amba
+3219	Tawada shuɗiya
+3220	Launi a siffar #RRGGBB
+3221	Tawada koriya
+3222	Tawada ja
+3223	Kayan aiki
+3224	Tawada ({0})
+3225	Maka
+3226	hoto
+3227	An buɗe tawadar da ke kan “{0}”.
+3228	Alƙalami
+3229	Fensir
+3230	An cire tawadar da ke kan “{0}”; Warware yana maido da ita.
+3231	Rubutun da ke ƙarƙashin tawada
+3232	Saitunan alƙalami da maka
+3233	Faɗin layi
+3234	Sake suna ga alamar karatu
+3235	Alamar karatun tana riƙe wurinta a {0}. Suna marar komai yana komawa ga rubutun da aka yi wa alama.
+3236	Ƙara bayani
+3237	Tawada
+3238	Lakabin shafi
+3239	Shafukan tushe
+3240	Littafin ba shi da jerin shafuka; shafukan sun fito daga alamomin shafinsa.
+3241	Shafukan sun fito daga jerin shafuka na littafin.
+3242	Shigarwar jerin shafuka da ba su kai koʼina ba kuma ba a jera su ba: {0}.
+3243	Tace alamomin karatu
+3244	Alamomin karatu
+3245	An yi wa “{0}” bayani; littafin bai canza ba.
+3246	Rubutun da aka yi wa bayani ya bayyana sau da yawa; an zaɓi wanda ya fi kusa.
+3247	An sabunta bayanin karatu na “{0}”.
+3248	Bincika bayanan karatu
+3249	An buɗe bayanin karatu na “{0}”.
+3250	An cire bayanin karatu na “{0}”.
+3251	Rubutun da aka yi wa bayani “{0}” ba ya cikin {1} yanzu.
+3252	An ƙara alamar karatu: {0}
+3253	dacewa da yawa
+3254	Wurare da yawa a {1} sun dace da “{0}”; an zaɓi wanda ya fi kusa kuma alamar karatun ba ta canza ba.
+3255	{0}, daga {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	rubutu ya ɓace
+3259	ta matsa
+3260	An cire alamar karatu: {0}
+3261	An sake sunan alamar karatu: {0}
+3262	Rubutun alamar karatu “{0}” ba ya cikin {1} yanzu.
+3263	{0}%
+3264	Ci gaban karatu: {0}% na littafin · {1}
+3265	Ci gaban karatu: buɗe takardar da ke cikin jerin karatu
+3266	Ƙara alamar karatu
+3267	Bayanan karatu
+3268	Gyara bayanin karatu
+3269	Je zuwa bayanin karatu
+3270	Je zuwa alamar karatu
+3271	Cire bayanin karatu
+3272	Cire alamar karatu
+3273	Nuna bayanan karatu
+3274	An sake nuna filin aiki.
+3275	Tsabtataccen allo: matsar da alamar linzami zuwa gefen sama don kintinkiri; Escape yana maido da filin aiki.
+3276	Bayanai a gefuna biyu
+3277	Bayanai a gefen hagu
+3278	Babu gefen bayanai
+3279	Bayanai a gefen dama
+3280	Gefunan bayanai
+3281	Faɗin gefen bayanai
+3282	Ginshiƙai
+3283	Ginshiƙai na atomatik
+3284	Ginshiƙai: {0}
+3285	Ginshiƙi ɗaya
+3286	Yanke ginshiƙai a shafukan tushe
+3287	Fara zaɓar ginshiƙai da yawa ko ginshiƙai na atomatik.
+3288	Koma baya a abubuwan ciki
+3289	Yi gaba a abubuwan ciki
+3290	Goge zanen tawada
+3291	Zana da maka
+3292	Zana da alƙalami
+3293	Zana da fensir
+3294	Shafin tushe na gaba
+3295	Shafin tushe na baya
+3296	Farkon littafi
+3297	Ƙarshen littafi
+3298	Babi na gaba
+3299	Kan rubutu na gaba
+3300	Allo na gaba

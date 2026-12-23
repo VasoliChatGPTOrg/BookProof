@@ -46,12 +46,12 @@
 3046	Comot entry
 3047	Scope of dictionary
 3048	Term
-3049	Save entry
+3049	Save di entry
 3050	Select one ignore to find im source or comot am.
-3051	{0} · Project entry: {1} · Personal entry: {2}
+3051	{0} · Project entry: {1} · Your own entry: {2}
 3052	Select di language tag dem wey automatic text check go use for dis project.
 3053	Presentation ligature dem
-3054	OCR provider
+3054	Provider for OCR
 3055	We dey jump spelling and grammar wen dia provider no dey available.
 3056	Di provider dictionary dem dey only to read.
 3057	Don off
@@ -75,13 +75,13 @@
 3075	Clean ligature dem for scope
 3076	Grammar
 3077	Manage dictionary dem
-3078	Manage ignore list
+3078	Manage list of ignore
 3079	Manage language dem
 3080	Alphabet wey mix
 3081	OCR check dem
 3082	OCR error dem
-3083	Personal dictionary
-3084	Project dictionary
+3083	Your own dictionary
+3084	Dictionary of project
 3085	Text check option dem
 3086	Text check rule dem
 3087	Text wey repeat
@@ -110,12 +110,12 @@
 3110	You neva select text check suggestion
 3111	Panel for text check issue
 3112	Neva settle
-3113	Di personal dictionary don change. Open am again bifor you save edit dem.
+3113	Your own dictionary don change. Open am again bifor you save edit dem.
 3114	Issue dem
 3115	Text check replacement wey don apply: {0}.
 3116	Accept all suggestion for list
 3117	Replace text check suggestion
-3118	Source context
+3118	Context for source
 3119	Text wey you select
 3120	Di replacement list wey you import must be UTF-8.
 3121	Comot all di text check ignore dem wey dey di list?
@@ -126,7 +126,7 @@
 3126	We don add di term to di dictionary.
 3127	Di finding dem wey you comot fit show again for di next check.
 3128	{0} · {1} · {2} · {3}
-3129	Session · {0} · {1} at {2}
+3129	Session · {0} · {1} for {2}
 3130	Correct word wey you type
 3131	Choose place to save wey end wit .bookproofdict.
 3132	Subject and verb no gree for “{0}”. Verb wey we suggest: “{1}”.
@@ -136,7 +136,7 @@
 3136	{0} → {1}
 3137	Select one term inside one single language.
 3138	“{0}” no dey inside di spelling dictionary wey dey installed.
-3139	Double space
+3139	Space wey double
 3140	{0}: “{1}” → “{2}”
 3141	Hard space no dey bifor punctuation
 3142	Space bifor punctuation
@@ -213,11 +213,11 @@
 3213	Comot for clean screen
 3214	Tool dem for reading
 3215	Go source page
-3216	Enter color as #RRGGBB and width from {0} to {1}.
+3216	Enter color like #RRGGBB and width from {0} to {1}.
 3217	We no fit save di color and di width.
 3218	Amber ink
 3219	Blue ink
-3220	Color as #RRGGBB
+3220	Color like #RRGGBB
 3221	Green ink
 3222	Red ink
 3223	Tool
@@ -282,7 +282,7 @@
 3282	Column dem
 3283	Automatic column dem
 3284	{0} column
-3285	One column
+3285	Only one column
 3286	Break column for source page
 3287	Choose plenti column or automatic column first.
 3288	Go back for contents list

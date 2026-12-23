@@ -16,7 +16,7 @@
 2716	Størrelse for fast bredde
 2717	Fjern avstand mellom avsnitt
 2718	Første trykte sidetall
-2719	Forskyvning av odde/partallssider
+2719	Forskyvning av odde- og partallssider
 2720	Positive verdier flytter oddetallssider mot høyre og partallssider mot venstre.
 2721	av
 2722	på
@@ -211,13 +211,13 @@
 2911	Sender utskriften…
 2912	Oppsettet av utskriften ble stoppet. Det starter på nytt ved neste endring i boken eller profilen.
 2913	Ingen skrift har en glyf for «{0}» (U+{1}); siden viser en tom boks i stedet.
-2914	Profilen angir PDF/UA-1, som krever språket i teksten, men verken boken eller profilen oppgir noe; filen er tagget, men oppgir ikke PDF/UA-1.
+2914	Profilen angir PDF/UA-1, som krever at språket i teksten er angitt, men verken boken eller profilen angir det; filen er tagget, men oppgir ikke PDF/UA-1.
 2915	{0} Utskriften bruker ikke denne skriftfilen fra boken og setter teksten i en reserveskrift.
 2916	Skriftfilen «{0}» i boken kan ikke brukes: Den er skadet, kryptert eller av en type BookProof ikke støtter. Utskriften setter teksten i en reserveskrift.
 2917	Skriftfilen «{0}» i boken oppgir ingen innebyggingsrettigheter som BookProof kan lese. Utskriften bruker den uten å bekrefte at lisensen tillater innebygging.
 2918	Innholdsoppføringen «{0}» fører ikke til noe sted i den trykte boken og har ingen side.
 2919	Innholdsfilteret «{0}» er ikke et regulært uttrykk som kan brukes; ingen oppføring ble utelatt.
-2920	Sideetikettene i det trykte innholdet falt ikke til ro: Sidene som noen oppføringer oppgir, kan avvike fra sidene de fører til.
+2920	Sideetikettene i det trykte innholdet ble ikke stabile: Sidene som noen oppføringer oppgir, kan avvike fra sidene de fører til.
 2921	{0} er allerede Unicode-tekst; tegnkodingen {1} brukes ikke på den.
 2922	{0} kan ikke leses som {1}; det skrives ut med tegnkodingen det selv oppgir.
 2923	Profilen slår av innebygging av skrifter eller bruk av delsett. PDF-en bygger likevel inn delsett av skriftene den bruker.
@@ -231,7 +231,7 @@
 2931	Registeroppføringen «{0}» viser til et sted som ikke finnes i den trykte boken; den har ingen side der.
 2932	Registeroppføringen «{0}» peker på nytt til {1}, som en tidligere stedsangivelse allerede viser til; det trykte registeret oppgir siden én gang.
 2933	Registeroppføringen «{0}» peker til {1}, der boken ikke har noen merket registerterm; det trykte registeret utelater den siden.
-2934	Sideetikettene i det trykte registeret falt ikke til ro: Sidene som noen oppføringer oppgir, kan avvike fra sidene der termene står.
+2934	Sideetikettene i det trykte registeret ble ikke stabile: Sidene som noen oppføringer oppgir, kan avvike fra sidene der termene står.
 2935	Boken har ingen registerseksjon; det trykte registeret står i et eget dokument etter det siste, under registeroverskriften i profilen.
 2936	{0} Utskriften setter tekst i denne installerte skriften, og utskriftsmotoren kan ikke utelate en skrift den tegner med, fra PDF-en. Velg en annen skrift før du distribuerer PDF-en.
 2937	En PDF oppgir XMP-metadata bare med en utgivelsesdato, så disse feltene skrives ikke til PDF-en: {0}.
@@ -264,7 +264,7 @@
 2964	Utskriftsoppsettet bruker ikke attributtene {1} på rot- eller body-elementet i {0}.
 2965	Leserekkefølgen fører opp {0}, som ikke finnes i boken; det skrives ikke ut.
 2966	Den forhåndsinnstilte margen «{0}» er ukjent; sidene bruker margene «{1}».
-2967	Forskyvningen av odde/partallssider flytter teksten {0:0.#} pt forbi skjærekanten; den margen skrives ut som null.
+2967	Forskyvningen av odde- og partallssider flytter teksten {0:0.#} pt forbi skjærekanten; den margen skrives ut som null.
 2968	Innhold
 2969	Register
 2970	Noter

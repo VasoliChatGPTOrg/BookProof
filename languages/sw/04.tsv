@@ -1,0 +1,300 @@
+901	{0} ndiyo hati pekee katika mfuatano wa usomaji.
+902	Hati ya kifurushi haina kipengele cha {0}.
+903	Hati ya urambazaji imebadilika kabla ya orodha ya kurasa kutekelezwa; fungua orodha ya kurasa tena.
+904	Urambazaji wa page-list hauna orodha yenye mpangilio ya kuhariri.
+905	Hati ya urambazaji imebadilika kabla ya yaliyomo kutekelezwa. Fungua Yaliyomo tena.
+906	EPUB hii haina hati ya urambazaji ya EPUB 3 ya kuhariri.
+907	Weka kitambulisho; EPUB inahitaji kimoja.
+908	Weka kichwa; EPUB inahitaji kimoja.
+909	“{0}” si ID halali ya XML.
+910	ID {0} inatumiwa na zaidi ya kipengee kimoja.
+911	{0} haiwezi kutekelezwa: {1}
+912	“{0}” si aina ya media.
+913	Kipengee cha XHTML pekee ndicho kinachoweza kuwa hati ya urambazaji.
+914	Kipengee kimoja pekee ndicho kinachoweza kuwa hati ya urambazaji.
+915	{0} haina thamani moja ya kuhariri; inabaki bila kubadilishwa.
+916	{0} haiwezi kuwa tupu; BookProof huhifadhi metadata iliyopo badala ya kuiondoa.
+917	{0} ina herufi zisizoweza kuwekwa katika XML.
+918	Picha za PNG, JPEG, GIF na WebP na fonti za TrueType, OpenType, WOFF na WOFF2 pekee ndizo zinazoweza kubadilishwa; {0} ni {1}.
+919	Faili {0} haina kipengele chenye ID “{1}”.
+920	Faili {0} haimo katika kitabu.
+921	Manifesti haiorodheshi faili hii.
+922	Kipengee cha mfuatano wa usomaji {0} si hati ya XHTML inayosomeka.
+923	Mfuatano wa usomaji unataja kipengee “{0}”, ambacho manifesti haikiorodheshi.
+924	Mfuatano wa usomaji unaorodhesha {0} zaidi ya mara moja.
+925	Wasifu wa uthibitishaji unaotumika hauruhusu metadata ya {0}.
+926	Kifurushi kimebadilika kabla ya uhariri wa manifesti kutekelezwa; fungua manifesti tena.
+927	Metadata ya kifurushi imebadilika kabla ya uhariri kutekelezwa. Fungua Metadata tena.
+928	Hati ya kifurushi haina kipengele cha metadata.
+929	Kibadala hakipaswi kuzidi kikomo cha rasilimali cha MiB 64.
+930	Kibadala ni {0}, lakini {1} ni {2}. Chagua faili ya umbizo lile lile ili marejeleo yake na ingizo lake la manifesti yabaki sahihi.
+931	Kibadala kina baiti zile zile za {0}; hakuna kilichobadilishwa.
+932	Chagua picha ya PNG, JPEG, GIF au WebP au fonti ya TrueType, OpenType, WOFF au WOFF2 kama kibadala.
+933	Marekebisho yamebadilika kabla ya {0} kubadilishwa. Chagua kibadala tena.
+934	Ongeza ingizo
+935	Ongeza ukurasa
+936	Tekeleza
+937	Tekeleza manifesti
+938	Tekeleza metadata
+939	Tekeleza orodha ya kurasa
+940	Tekeleza yaliyomo
+941	Maudhui yamehamishwa kwenda {0} pamoja na viungo vyake. Tendua huyarudisha.
+942	Picha iliyochaguliwa hupewa sifa ya jalada la EPUB; matumizi yake mengine katika maandishi na baiti zake hayabadiliki.
+943	Picha ya jalada
+944	Kitabu hakitaji picha yoyote ya jalada.
+945	Metadata ya kitabu
+946	Unda kutoka alama za kurasa
+947	Lebo
+948	Ingizo {0}: {1}
+949	Lengwa
+950	(hakuna lebo)
+951	{0}, kiwango {1}, {2}. {3}
+952	{0} · kabla ya ingizo lililotangulia katika mfuatano wa usomaji
+953	{0}
+954	{0} · mfuatano {1}
+955	Jalada la sasa: {0}
+956	Kichwa
+957	Maudhui ya {0} yameongezwa mwishoni mwa {1}, na kila kiungo kinachoelekea huko kinayafuata. Tendua huzitenganisha tena.
+958	Hariri yaliyomo
+959	Jina la faili
+960	Tumia herufi, tarakimu, vistariungio, mistari chini na nukta. Faili iliyobadilishwa jina hubaki katika folda yake na kiendelezi chake, na kila kiungo kinachoelekea kwake husasishwa katika hatua hiyo hiyo.
+961	Leta faili ya picha…
+962	Jongeza
+963	Hariri ID, aina za media na sifa. ID iliyobadilishwa hubadilishwa pia katika mfuatano wa usomaji na marejeleo mengine ya kifurushi; badilisha jina la rasilimali ili ubadilishe href yake.
+964	ID
+965	Aina ya media
+966	Sifa
+967	Vipengee: {0}; vyenye matatizo: {1}.
+968	Unganisha hati iliyochaguliwa na inayofuata
+969	Unganisha na hati inayofuata
+970	Mwandishi
+971	Thamani zilizobadilishwa huandikwa kwenye kifurushi kama hatua moja inayoweza kutenduliwa. Kila kipengele, atributi na uboreshaji mwingine wa metadata hubaki, na hakuna kinachoondolewa.
+972	Kitambulisho
+973	Zimebaki bila kubadilishwa: {0}
+974	Lugha (BCP 47)
+975	Kichwa
+976	Hamisha kwenye hati inayofuata
+977	Hamisha kwenye hati iliyotangulia
+978	Sogeza chini
+979	Sogeza juu
+980	Hamisha bloku zilizochaguliwa kwenye hati inayofuata
+981	Hamisha bloku zilizochaguliwa kwenye hati iliyotangulia
+982	Metadata nyingine
+983	Punguza ujongezaji
+984	Kila safu mlalo hutaja ukurasa uliochapwa mara moja na huunganisha kwenye alama yake ya ukurasa kwa mfuatano wa usomaji. Yaliyomo na mfuatano wa usomaji havibadilishwi.
+985	Lebo ya ukurasa
+986	Kurasa: {0}; zenye matatizo: {1}.
+987	Kiungo cha alama ya ukurasa
+988	Ondoa
+989	Ondoa
+990	Jalada la kitabu
+991	Zalisha yaliyomo
+992	Manifesti
+993	Orodha ya kurasa
+994	Gawanya kabla ya bloku hii
+995	Gawanya {0} kabla ya bloku iliyochaguliwa kuwa hati mpya
+996	Bloku za hati
+997	viungo vilivyovunjika: {0}
+998	Rasimu ya {0} ina hitilafu. Maandishi yake halali ya mwisho yanaonyeshwa.
+999	Rasimu ya kifurushi haiwezi kusomwa, kwa hiyo muundo uliotekelezwa unaonyeshwa: {0}
+1000	lugha {0}
+1001	{0} katika {1}
+1002	Viungo vya faili
+1003	Tatizo linalofuata
+1004	Chagua hati ili uone bloku zake.
+1005	Kitabu hakina yaliyomo.
+1006	Hakuna kiungo kinachounganisha faili hii na nyingine.
+1007	nje ya mfuatano mkuu wa usomaji
+1008	{0} imefunguliwa.
+1009	Muhtasari wa muundo
+1010	Yaliyomo
+1011	Hariri manifesti
+1012	Marekebisho hayana nodi za muundo.
+1013	Nenda
+1014	Faili (manifesti)
+1015	{0} — tatizo: {1}
+1016	Mfuatano wa usomaji (spine)
+1017	{0}. {1}
+1018	Maingizo ya yaliyomo: {0}; hati katika mfuatano wa usomaji: {1}; faili: {2}; matatizo: {3}.
+1019	Muundo
+1020	{0} imebadilika tangu iliposomwa, kwa hiyo hakuna kilichofunguliwa.
+1021	Inasoma muundo wa kitabu…
+1022	kichwa “{0}”
+1023	Inatumiwa na {0} ({1})
+1024	Inatumia {0} ({1})
+1025	Yaliyomo
+1026	Kila ingizo huunganisha kwenye hati ya mfuatano wa usomaji au mojawapo ya vichwa vyake. Ingizo linaweza kuwa ndani kwa kiwango kimoja tu zaidi ya ingizo linalolitangulia, na maingizo yaliyo kabla ya lililotangulia katika mfuatano wa usomaji huwekewa alama. Orodha ya toc pekee ndiyo inayoandikwa upya, kama hatua moja inayoweza kutenduliwa.
+1027	Jumuisha vichwa
+1028	Maingizo hutoka katika vichwa kwa mfuatano wa usomaji na hufunguliwa katika kihariri cha yaliyomo ili yakaguliwe. Lebo za maingizo yaliyopo na maingizo halali ya mkono hubaki; hakuna kinachoandikwa hadi utekeleze.
+1029	Vichwa 1 hadi {0}
+1030	Tumia kama jalada
+1031	›
+1032	Vipengele zaidi: {0}
+1033	Chagua {0}
+1034	Tekeleza au tupa rasimu ya hati ya urambazaji kabla ya kuhariri yaliyomo.
+1035	Jalada limewekwa kuwa {0}.
+1036	Marekebisho yamebadilika wakati wa kuchagua jalada; lichague tena.
+1037	Jalada halikuweza kubadilishwa.
+1038	Manifesti imesasishwa. Vipengee vilivyobadilishwa: {0}.
+1039	Manifesti haikuweza kubadilishwa.
+1040	Manifesti haijabadilika.
+1041	Metadata
+1042	Metadata imebadilishwa. Tendua hurudisha badiliko, na Hifadhi huliweka katika mradi.
+1043	Metadata haikuweza kubadilishwa: {0}
+1044	Metadata haijabadilika.
+1045	Fungua Marekebisho ya EPUB yenye hati ya urambazaji ili uhariri yaliyomo yake.
+1046	Orodha ya kurasa imetekelezwa. Kurasa: {0}.
+1047	Orodha ya kurasa haikuweza kubadilishwa.
+1048	Orodha ya kurasa haijabadilika.
+1049	Yaliyomo yamebadilishwa. Tendua hurudisha badiliko, na Hifadhi huliweka katika mradi.
+1050	Yaliyomo hayakuweza kubadilishwa: {0}
+1051	Yaliyomo hayajabadilika.
+1052	{0} Vichwa vilivyorukwa kwa kukosa ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nBaiti zilizotekelezwa: {5:N0}\n\n{6}
+1054	Picha za PNG, JPEG, GIF na WebP na fonti za TrueType, OpenType, WOFF na WOFF2 pekee ndizo zinazoweza kubadilishwa.
+1055	Rasilimali za Asilia ni za kusoma tu.
+1056	Badilisha {0}
+1057	Badilisha huacha njia hii, marejeleo yake na ingizo lake la manifesti; Tendua hurejesha baiti za awali.
+1058	Rasilimali haikuweza kubadilishwa: {0}
+1059	{0} · {1} · metadata ya rasilimali katika Kikaguzi
+1060	{0} imebadilishwa. Baiti mpya: {1:N0}; njia, marejeleo na ingizo lake la manifesti hayajabadilika. Tendua hurejesha baiti za awali.
+1061	Chagua picha au fonti ya Marekebisho katika Kitabu ili uibadilishe.
+1062	Ongeza hati
+1063	Tafuta marejeleo
+1064	Sogeza mbele katika mfuatano wa usomaji
+1065	Sogeza nyuma katika mfuatano wa usomaji
+1066	Ondoa faili
+1067	Badilisha jina la faili
+1068	{0} imeongezwa. Tendua huiondoa tena.
+1069	{0} imesogezwa katika mfuatano wa usomaji. Tendua huirudisha.
+1070	Operesheni ya faili haikutekelezwa: {0}
+1071	{0} imeondolewa pamoja na ingizo lake la manifesti. Tendua huirejesha.
+1072	{0} imebadilishwa jina kuwa {1} pamoja na kila kiungo kinachoelekea kwake. Tendua hurejesha jina la zamani.
+1073	Hati mpya
+1074	Gawanya {0} kwenye kiteuzi kuwa hati mpya
+1075	{0} imegawanywa; sehemu iliyobaki inaendelea katika {1}, baada yake katika mfuatano wa usomaji, na viungo vya ID zilizohamishwa vinaifuata.
+1076	Chanzo au kiteuzi kimebadilika wakati hati mpya ilipokuwa ikipewa jina; hakuna kilichogawanywa.
+1077	Badilisha picha au fonti iliyochaguliwa
+1078	Fungua Marekebisho ya EPUB ili uhariri metadata ya kifurushi chake.
+1079	Tekeleza au tupa rasimu ya hati ya kifurushi kabla ya kuhariri metadata.
+1080	Hariri metadata ya kitabu
+1081	Ongeza hati baada ya iliyochaguliwa
+1082	Badilisha jina la faili iliyochaguliwa
+1083	Ondoa faili iliyochaguliwa
+1084	Sogeza hati iliyochaguliwa mbele
+1085	Sogeza hati iliyochaguliwa nyuma
+1086	Fungua Marekebisho ya EPUB ili uongeze, ubadilishe jina, uondoe au upange upya faili zake.
+1087	Kwanza chagua faili ya Marekebisho katika Kitabu.
+1088	Kigawa sehemu
+1089	Tafuta marejeleo ya faili iliyochaguliwa
+1090	Yaliyobainika hutaja kinachokosekana na mahali kilipo; hakuna maelezo yanayobuniwa. Utofautishaji huangaliwa kwa rangi zinazotajwa na kitabu; maandishi yasiyo na rangi huhesabiwa kuwa meusi, na ukurasa kuwa mweupe. Kagua kwa macho maandishi yaliyo juu ya picha na yenye rangi zinazopenyeza.
+1091	Ukaguzi wa ufikivu: hitilafu: {0}, maonyo: {1}.
+1092	Kichwa kimerudiwa katika kiwango kile kile
+1093	Kichwa kitupu
+1094	{0} · {1} · {2} · {3}
+1095	Picha isiyo na maandishi mbadala
+1096	Kiungo kisicho na maandishi
+1097	Maandishi yenye utofautishaji mdogo mno
+1098	Kifurushi hakitaji lugha ya kitabu
+1099	Hati haitaji lugha
+1100	Kichwa kinaruka kiwango
+1101	SVG isiyo na kichwa au lebo
+1102	Jedwali lisilo na seli za vichwa
+1103	Aina zote
+1104	Uzito wote
+1105	Ruhusu atributi za style ndani ya mstari
+1106	Ruhusu klasi za mitindo zilizozalishwa na kuthibitishwa
+1107	Atributi
+1108	Klasi
+1109	Sifa za CSS
+1110	Vipengele
+1111	Metadata
+1112	Sifa za metadata
+1113	Tekeleza wasifu
+1114	Zuia usafirishaji wakati uthibitishaji unaripoti hitilafu
+1115	Marekebisho yaliyotekelezwa
+1116	Ukaguzi wa maana wa Marekebisho yaliyotekelezwa + Asilia
+1117	Maelezo
+1118	Uchanganuzi wa rasimu umeshindikana. {0}
+1119	Hakikisho la rasimu · mabadiliko: {0} · hitilafu: {1} · maonyo: {2}
+1120	Hakikisho la rasimu · hitilafu: {0} · maonyo: {1}
+1121	Hitilafu
+1122	Hitilafu
+1123	Chuja matatizo ya uthibitishaji kwa aina
+1124	Chuja matatizo ya uthibitishaji kwa uzito
+1125	Ya sasa
+1126	Imepitwa na wakati
+1127	Aina
+1128	Uzito
+1129	Hali
+1130	 · Ukaguzi wa ndani wa BookProof · EPUBCheck haijaendeshwa
+1131	Hakuna tatizo la ufikivu lililobainika katika XHTML ya kitabu.
+1132	Hakuna Marekebisho yaliyothibitishwa.
+1133	Hakuna Marekebisho yaliyothibitishwa
+1134	Fungua Marekebisho ili uyathibitishe.
+1135	Fungua chanzo cha tatizo lililochaguliwa
+1136	Fungua chanzo
+1137	“{0}” katika {1} ina nafasi tupu; andika jina moja kwa kila mstari.
+1138	Marekebisho bado hayajathibitishwa.
+1139	Ukaguzi wa ufikivu
+1140	Tafuta matatizo
+1141	Chuja jedwali kwa maandishi ya jambo lililobainika, kanuni, uzito, aina, hali au mahali katika chanzo.
+1142	Pendekezo
+1143	Mapendekezo
+1144	{0}. Bonyeza ili kuthibitisha maudhui yaliyotekelezwa na kufungua Uthibitishaji. Rasimu zinazosubiri hubaki na hazijumuishwi katika ukaguzi huu.
+1145	{0} · jambo lililobainika katika kitabu kizima
+1146	{0} · toleo la mradi {1} · hitilafu: {2} · maonyo: {3}
+1147	Hitilafu: {0} · Maonyo: {1}
+1148	Rasimu hazijathibitishwa · ukaguzi wa mwisho wa yaliyotekelezwa: {0}
+1149	Rasimu hazijathibitishwa
+1150	Uthibitishaji umeshindikana
+1151	Uthibitishaji umeshindikana · matokeo hayapatikani · {0}
+1152	Uthibitishaji umeshindikana · matokeo hayapatikani
+1153	CSS
+1154	Viungo na ID
+1155	Msimbo wa tagi
+1156	Madokezo
+1157	Ukaguzi wa Asilia
+1158	Nyingine
+1159	Kifurushi
+1160	Kurasa
+1161	 · Rasimu hazijathibitishwa (zinazosubiri: {0}, batili: {1})
+1162	Uthibitishaji: hakuna Marekebisho
+1163	Uthibitishaji unasubiri
+1164	 · Rasimu hazijathibitishwa (zinazosubiri: {0})
+1165	Hitilafu: {0} · Maonyo: {1} · Mapendekezo: {2}
+1166	Matatizo ya uthibitishaji
+1167	Hitilafu, maonyo na mapendekezo kutoka maudhui yaliyotekelezwa. Bonyeza Enter au bofya mara mbili ili ufungue chanzo kilichokaguliwa. Rasimu zinazosubiri hubaki.
+1168	Wasifu wa uthibitishaji
+1169	Uthibitishaji na Usafirishaji hukagua Marekebisho dhidi ya wasifu huu. Badiliko likitekelezwa hurekodiwa katika mradi huu na kuhifadhiwa pamoja nao; jina moja kwa kila mstari.
+1170	Kanuni: {0}
+1171	Uthibitishaji umepitwa na wakati
+1172	 · Matokeo yamepitwa na wakati; endesha Uthibitishaji
+1173	Matokeo yamepitwa na wakati · endesha Uthibitishaji
+1174	Ruhusu klasi kutoka laha za mitindo zenye majina na za umbizo la moja kwa moja zilizozalishwa na BookProof na ambazo hazijabadilishwa. Matamko yake lazima yatumie sifa za CSS zinazoruhusiwa na wasifu huu. Kiambishi awali cha klasi peke yake hakitoi idhini.
+1175	Onyo
+1176	Maonyo
+1177	Kitabu kimebadilika baada ya ukaguzi; uendeshe tena.
+1178	Tatizo la uthibitishaji halikuweza kufunguliwa: {0}
+1179	Hili ni jambo lililobainika katika kitabu kizima, bila mahali pamoja katika chanzo. Kagua kanuni na maelezo yake.
+1180	Tatizo la uthibitishaji limepitwa na wakati; endesha Uthibitishaji kisha uchague jambo la sasa lililobainika.
+1181	Chanzo cha uthibitishaji kimebadilika; endesha Uthibitishaji kabla ya kwenda kwenye jambo hili lililobainika.
+1182	Hakuna matokeo ya uthibitishaji yaliyopo. Kwanza endesha Uthibitishaji.
+1183	 · rasimu zimeachwa nje
+1184	 · matokeo ya yaliyotekelezwa yaliyopitwa na wakati yametambuliwa
+1185	Ripoti ya uthibitishaji imesafirishwa kama HTML
+1186	Ripoti ya JSON ya uthibitishaji imesafirishwa · {0} · toleo la mradi lililonaswa {1}{2}{3}
+1187	Chanzo au matokeo ya uthibitishaji yamebadilika wakati wa kuchagua mahali pa kuhifadhi. Safirisha ripoti tena.
+1188	Ripoti ya uthibitishaji imesafirishwa kama maandishi
+1189	{0} {1}. Hakuna faili zilizoandikwa.
+1190	{0} {1}. Hakuna faili zilizoandikwa; rasimu zote bado zinasubiri.
+1191	{0} Kagua tatizo la uthibitishaji la kitabu kizima lililochaguliwa. Hakuna faili zilizoandikwa.
+1192	Rasimu imebadilika wakati wa kufungua hitilafu yake. Jaribu tena Hifadhi au Safirisha kwa chanzo cha sasa.
+1193	Safirisha ripoti ya HTML ya uthibitishaji
+1194	Safirisha ripoti ya maandishi ya uthibitishaji
+1195	Safirisha matokeo ya uthibitishaji yaliyonaswa kama JSON; upeo, toleo, mahali, hali ya kupitwa na wakati na rasimu zilizoachwa nje hutajwa waziwazi. Hii haitekelezi rasimu wala kuhifadhi mradi.
+1196	Kusafirisha ripoti kumeshindikana: {0} Jaribu tena ukiwa tayari.
+1197	Safirisha ripoti ya JSON ya uthibitishaji
+1198	Chagua mahali pa kuhifadhi ripoti ya uthibitishaji kama JSON, HTML au maandishi.
+1199	Ripoti lazima itumie njia tofauti na ya Asilia, Marekebisho, PDF au faili za mradi.
+1200	Uzito|Kanuni|Mahali|Ujumbe|Maelezo

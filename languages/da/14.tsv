@@ -48,7 +48,7 @@
 3948	Slå Ignorer bløde bindestreger til/fra i sammenligningen
 3949	Slå Ignorer mellemrum til/fra i sammenligningen
 3950	Slå Medtag skjult tekst til/fra i sammenligningen
-3951	Skift status for gennemgået
+3951	Slå status som gennemgået til/fra
 3952	Sammenlign XHTML- og CSS-kildetekster
 3953	Åbn en original og en revision for at sammenligne deres kildetekster.
 3954	Accepter revisionen for den valgte ændring
@@ -235,7 +235,7 @@
 4135	Når du importerer eller registrerer et billede, opdateres EPUB-manifestet, og gyldige afventende kladder anvendes som et særskilt kontrolpunkt, der kan fortrydes. Ugyldige kladder blokerer importen og forbliver intakte.
 4136	Bredde i pixel (tom for automatisk)
 4137	Importer billedfil
-4138	Indekset i {0} har allerede dette ord med et antal stedsangivelser på {1}; denne forekomst bliver den næste.
+4138	Indekset i {0} indeholder allerede dette ord. Stedsangivelser: {1}; denne forekomst bliver den næste.
 4139	Der tilføjes en ny post for dette ord i indekset i {0}.
 4140	Indeksord
 4141	Indsæt

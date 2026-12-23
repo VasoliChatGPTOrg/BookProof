@@ -7,7 +7,7 @@
 2407	Metadatenseite
 2408	Nächste Druckseite
 2409	Buchtext normalisieren
-2410	Orientierung
+2410	Seitenausrichtung
 2411	Regeln für Seitenumbrüche
 2412	Seitennummerierung
 2413	Seitenversatz
@@ -29,7 +29,7 @@
 2429	Konvertierungsoptionen zurücksetzen
 2430	Vorlagen für Kopf- und Fußzeilen
 2431	Kapitel- und Abschnittsumbrüche
-2432	Bogenorientierung
+2432	Bogenausrichtung
 2433	Bogeneinstellungen
 2434	Bogenformat
 2435	Quellstile beibehalten
@@ -85,7 +85,7 @@
 2485	Satzzeichen
 2486	Vorlagen
 2487	Abschnitte
-2488	Orientierung
+2488	Ausrichtung
 2489	Quellstile
 2490	Text
 2491	Erkennung
@@ -238,7 +238,7 @@
 2638	Schriftdeklarationen filtern
 2639	Ränder filtern
 2640	Innenabstände filtern
-2641	Schriftart des Fließtexts
+2641	Grundschrift
 2642	Ligaturen der Schrift verwenden
 2643	Vorgabe für die Fußzeile
 2644	Abstand der Fußzeile
@@ -247,7 +247,7 @@
 2647	Fußnoten
 2648	Überschrift der Anmerkungen
 2649	Vorderseitenversatz horizontal
-2650	Druckerkalibrierung: verschiebt die Vorderseite jedes Bogens beim Druck, um die Lage auszugleichen, in der der Drucker sie druckt. Positive Werte verschieben nach rechts und unten.
+2650	Druckerkalibrierung: verschiebt die Vorderseite jedes Bogens beim Druck, um Abweichungen des Druckers auszugleichen. Positive Werte verschieben nach rechts und unten.
 2651	Vorderseitenversatz vertikal
 2652	Titelei mit römischen Seitenzahlen
 2653	Seiten nebeneinander
@@ -266,7 +266,7 @@
 2666	Ausschießen
 2667	Erstzeileneinzug
 2668	Überschrift des Registers
-2669	Die Überschrift eines gedruckten Registers, das im Buch keinen eigenen Registerabschnitt hat und hinter dem letzten Dokument steht. Ein Register im Abschnitt des Buches behält die Überschrift dieses Abschnitts. Ohne Angabe ist die Überschrift das Wort für Register in der Ausgabesprache. Leer druckt keine Überschrift.
+2669	Die Überschrift eines gedruckten Registers, das im Buch keinen eigenen Registerabschnitt hat und hinter dem letzten Dokument steht. Ein Register im Abschnitt des Buches behält die Überschrift dieses Abschnitts. Ohne Angabe ist die Überschrift das Wort für Register in der Ausgabesprache. Bei leerem Feld wird keine Überschrift gedruckt.
 2670	{0} aus dem CSS des Buches
 2671	Standard {0}
 2672	{0} vom Ausgabegerät
@@ -279,22 +279,22 @@
 2679	Zeilenabstand
 2680	Layouttabellen linearisieren
 2681	Datentabellen werden nie ohne ausdrückliche Entscheidung aufgelöst.
-2682	Lange Wörter trennen
+2682	Lange Wörter umbrechen
 2683	Randvorgabe
-2684	Vorgaben sind Konventionen, keine Papiernormen. Das Bearbeiten einer Kante macht die Ränder benutzerdefiniert. Der Bundsteg wird der Innenkante zugeschlagen, oder der Oberkante, wenn seine Position dies vorgibt.
+2684	Vorgaben sind Konventionen, keine Papiernormen. Wenn Sie eine Kante bearbeiten, werden die Ränder benutzerdefiniert. Der Bundsteg wird der Innenkante zugeschlagen, oder der Oberkante, wenn seine Position dies vorgibt.
 2685	Autor überschreiben
-2686	Leer übernimmt die Metadaten des Buches.
+2686	Ein leeres Feld übernimmt die Metadaten des Buches.
 2687	Autorsortierung überschreiben
-2688	Leer übernimmt die Metadaten des Buches.
+2688	Ein leeres Feld übernimmt die Metadaten des Buches.
 2689	Beschreibung überschreiben
-2690	Leer übernimmt die Metadaten des Buches.
+2690	Ein leeres Feld übernimmt die Metadaten des Buches.
 2691	ISBN überschreiben
-2692	Leer übernimmt die Metadaten des Buches.
+2692	Ein leeres Feld übernimmt die Metadaten des Buches.
 2693	Sprache überschreiben
-2694	Leer übernimmt die Metadaten des Buches. Nennt die Sprache des PDF und der erzeugten Titelseite; der Text des Buches wird in seiner eigenen Sprache gesetzt und getrennt.
+2694	Ein leeres Feld übernimmt die Metadaten des Buches. Nennt die Sprache des PDF und der erzeugten Titelseite; der Text des Buches wird in seiner eigenen Sprache gesetzt und getrennt.
 2695	Metadatenseite einfügen
-2696	Ersteller überschreiben
-2697	Leer übernimmt die Metadaten des Buches.
+2696	Hersteller überschreiben
+2697	Ein leeres Feld übernimmt die Metadaten des Buches.
 2698	Erscheinungsdatum überschreiben
-2699	Leer übernimmt die Metadaten des Buches. Ein Datum wie 2026-05-01, 2026-05 oder 2026, das das PDF als Erstellungsdatum angibt.
+2699	Ein leeres Feld übernimmt die Metadaten des Buches. Ein Datum wie 2026-05-01, 2026-05 oder 2026, das das PDF als Erstellungsdatum angibt.
 2700	Verlag überschreiben

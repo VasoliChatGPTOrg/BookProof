@@ -13,7 +13,7 @@
 2713	Leeg: overgenomen uit de metadata van het boek.
 2714	Minimale regelhoogte
 2715	Familie met vaste breedte
-2716	Grootte van vaste breedte
+2716	Tekengrootte vaste breedte
 2717	Alinea-afstand verwijderen
 2718	Eerste gedrukte nummer
 2719	Verschuiving oneven/even
@@ -30,7 +30,7 @@
 2730	Uitvoer comprimeren
 2731	Conformiteit van uitvoer
 2732	Doel-DPI van afbeeldingen (0 = origineel)
-2733	JPEG-kwaliteit van aangepaste afbeeldingen
+2733	JPEG-kwaliteit van herschaalde afbeeldingen
 2734	Hyperlinks behouden
 2735	PDF-overzicht / bladwijzers
 2736	Leesbare tussenliggende opmaakcode
@@ -147,7 +147,7 @@
 2847	Posities zonder pagina: {0}.
 2848	De pagina’s worden op {0} % van hun grootte afgedrukt om op het vel te passen.
 2849	Pagina’s in het laatste katern: {0} van {1}.
-2850	Boekdelen
+2850	Boekonderdelen
 2851	Pagina-indeling
 2852	Voorbereiding
 2853	Afdrukuitvoer

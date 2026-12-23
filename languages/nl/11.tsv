@@ -66,7 +66,7 @@
 3066	Mogelijk herhaalde passages ({0})
 3067	Bevinding sluiten
 3068	{0} · Eerste positie {1} · Herhaalde positie {2}
-3069	Naar eerste exemplaar gaan
+3069	Naar eerste passage gaan
 3070	Naar herhaalde passage gaan
 3071	Geen bevindingen van dubbele tekst meer
 3072	AutoCorrectie-opties
@@ -141,7 +141,7 @@
 3141	Ontbrekende vaste spatie vóór leesteken
 3142	Spatie vóór leesteken
 3143	Geen bevindingen van de taalcontrole komen met dit filter overeen.
-3144	Dit exemplaar wordt in deze sessie genegeerd.
+3144	Dit geval wordt in deze sessie genegeerd.
 3145	Overeenkomende bevindingen voor “{0}” in {1} binnen {2} negeren?
 3146	De negeerregel is in dit project opgeslagen.
 3147	Live controle van de gewijzigde bron
@@ -210,7 +210,7 @@
 3210	Geannoteerde tekst: “{0}”
 3211	Notitie
 3212	Naam van bladwijzer
-3213	Leeg scherm verlaten
+3213	Rustig scherm verlaten
 3214	Leeshulpmiddelen
 3215	Naar bronpagina gaan
 3216	Voer een kleur in als #RRGGBB en een breedte van {0} tot {1}.
@@ -243,7 +243,7 @@
 3243	Bladwijzers filteren
 3244	Bladwijzers
 3245	“{0}” is geannoteerd; het boek is ongewijzigd.
-3246	De geannoteerde tekst komt meerdere keren voor; het dichtstbijzijnde exemplaar is geselecteerd.
+3246	De geannoteerde tekst komt meerdere keren voor; de dichtstbijzijnde plaats is geselecteerd.
 3247	De annotatie bij “{0}” is bijgewerkt.
 3248	Annotaties zoeken
 3249	De annotatie bij “{0}” is geopend.
@@ -272,7 +272,7 @@
 3272	Bladwijzer verwijderen
 3273	Annotaties weergeven
 3274	De werkruimte wordt weer weergegeven.
-3275	Leeg scherm: verplaats de aanwijzer naar de bovenrand voor het lint; Esc herstelt de werkruimte.
+3275	Rustig scherm: verplaats de aanwijzer naar de bovenrand voor het lint; Esc herstelt de werkruimte.
 3276	Notities in beide marges
 3277	Notities in de linkermarge
 3278	Geen notitiemarge

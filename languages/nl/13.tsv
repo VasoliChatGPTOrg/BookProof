@@ -7,8 +7,8 @@
 3607	Grondslag (concordantie, editie, pagina)
 3608	Overeenstemming bevestigen
 3609	Overeenstemming verwijderen
-3610	In eigen deelvenster tonen
-3611	In elke bron tonen
+3610	In eigen deelvenster weergeven
+3611	In elke bron weergeven
 3612	Kies eerst een rij van de vergelijking.
 3613	Het project is gewijzigd terwijl de editievergelijking open was. Open die opnieuw.
 3614	{0} is sinds de vergelijking gewijzigd en is ongemoeid gelaten.
@@ -37,7 +37,7 @@
 3637	De citatiestijl “{0}” van het project is niet beschikbaar in deze BookProof. Kies een andere stijl; de citatietekst in het boek is ongewijzigd.
 3638	De geïmporteerde citatiestijl “{0}” van het project kan niet worden gelezen: {1} Kies een andere stijl; de citatietekst in het boek is ongewijzigd.
 3639	Voor het ondubbelzinnig maken van de citaties zijn meer dan {0} citatieweergaven nodig.
-3640	De citatiestijl of taalinstelling heeft meer dan {0} elementen of nest ze meer dan {1} niveaus diep.
+3640	De citatiestijl of het citatietaalbestand heeft meer dan {0} elementen of nest ze meer dan {1} niveaus diep.
 3641	De bibliografische gegevens bevatten de item-ID “{0}” meer dan eens.
 3642	“{0}” wordt met deze stijl leeg weergegeven, omdat de metadata ontbreken.
 3643	Er is geen citatietaalbestand voor de taal: {0}.
@@ -296,5 +296,5 @@
 3896	Schrijft de gecorrigeerde tekst in de revisie en selecteert de volgende wijziging (correctie → Revisie); het Origineel verandert nooit.
 3897	{0} van {1}
 3898	Wijziging {0} van {1} · {2} · {3} · {4}
-3899	Markeren als openstaand
-3900	Markeren als beoordeeld
+3899	Als openstaand markeren
+3900	Als beoordeeld markeren

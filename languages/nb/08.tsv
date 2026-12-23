@@ -60,7 +60,7 @@
 2160	den har ingen XMP-metadata.
 2161	Profilen angir {0} mm utfallende, men filen har ingen BleedBox: Sidene slutter ved skjærekanten.
 2162	ingen
-2163	intet samsvar
+2163	ikke noe samsvar
 2164	Profilen krever en tagget PDF, men filen har ikke noe strukturtre.
 2165	Sider i filen: {0}; MediaBox {1}, TrimBox {2}, BleedBox {3}.
 2166	Side {0} i filen er {1}; profilen angir {2} × {3} mm.

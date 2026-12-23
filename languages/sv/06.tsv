@@ -122,7 +122,7 @@
 1622	Stilar
 1623	Skapa stil
 1624	Teckenstorlek
-1625	Teckenstil
+1625	Teckensnittsstil
 1626	Redigera tema
 1627	Nytt tema
 1628	Stilmall
@@ -202,7 +202,7 @@
 1702	återgiven korrekturtext från giltiga källor/utkast · öppnar aktiv redigerare (området i Kod kan innehålla märkning)
 1703	Återgiven text
 1704	Sökresultat
-1705	{0} · {1}{2} träffar · {3}
+1705	{0} · träffar: {1}{2} · {3}
 1706	Revisionens EPUB
 1707	{0} · {1} · {2} · Unicode, ingen normalisering
 1708	 · {0}
@@ -214,7 +214,7 @@
 1714	Matcha gemener/versaler
 1715	Nästa träff
 1716	Förhandsgranska ersättning
-1717	Förhandsgranska ersätt alla
+1717	Förhandsgranska alla ersättningar
 1718	Föregående träff
 1719	Rå källkod söker i taggar, attribut och exakta tecken i källkoden. Återgiven text söker i den synliga korrekturtexten, utan dold text, taggar, skript och sid- och referensetiketter. När du går till källkoden kan mellanliggande märkning följa med.
 1720	Reguljärt uttryck (.NET)
@@ -239,7 +239,7 @@
 1739	Rad i källkoden
 1740	Alla noter
 1741	Extra · 
-1742	{0} bok {1}{2}
+1742	{0}, bok {1}{2}
 1743	Från rubriker – boken har ingen innehållsförteckning
 1744	{0} (målet saknas)
 1745	Inga matchande rubriker.
@@ -250,7 +250,7 @@
 1750	Visa aktuellt kapitel
 1751	Gå till kapitel eller avsnitt
 1752	Redigerbar revision
-1753	{0} · {1} · {2} · {3} · {4:N0} byte tillämpat
+1753	{0} · {1} · {2} · {3} · tillämpad storlek: {4:N0} byte
 1754	Filtrera innehåll
 1755	Teckensnitt
 1756	Gå till referens

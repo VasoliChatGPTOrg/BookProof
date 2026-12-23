@@ -1,0 +1,300 @@
+5101	Harshen ɓangaren da aka zaɓa…
+5102	Buɗe EPUB don farawa
+5103	Tambarin BookProof ba shi da hanyar zane ta vector.
+5104	Dole tambarin BookProof ya yi amfani da akwatin nuninsa na ƙaʼida mai raka'a 24.
+5105	Kundin rubutun shiri na Sabiyanci ya ɓace daga wannan ginin shirin.
+5106	{0} · {1}\n\nWannan takarda tana da daftarin da ba a aiwatar ba. Ajiye aiki ya haɗa da duka buɗaɗɗun daftarori. Yi watsi ya shafi wannan daftari kawai. Rufewa ba ta taɓa cire fayil ɗin daga EPUB.
+5107	Wannan abin da aka gano yana bayyana tabbataccen abun ciki; tushensa yana da daftarin da ake jira. Aiwatar da daftarin ko yi watsi da shi kuma gudanar da Tantancewa, ko yi amfani da binciken tsarin rubutun tushe na yanzu.
+5108	Abu da ba Exception ba da ba a sarrafa ba: {0}
+5109	UTF-8
+5110	UTF-8 yayin Aiwatar
+5111	An canza furofayil ɗin tantancewa · tantancewa da Fitarwa suna amfani da shi · ajiye aikin don riƙe shi
+5112	Tantancewa: {0}
+5113	Jira aikin kayan aiki ko takarda na yanzu.
+5114	XHTML
+5115	Babu allon kwafi na naʼura.
+5116	Babu wannan umarni ga tushen da aka zaɓa.
+5117	Maye gurbi…
+5118	Ba za a iya karanta hoton ba.
+5119	Alamomin nuni kawai: · tazara, → tab, ° tazara marar yankewa, ¬ ɓoyayyen karan ɗori, ↵ yankan layi, ¶ ƙarshen sakin layi. Kwafi da fitarwa suna riƙe ainihin rubutu.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Harshen shiri: {0} · filin aiki da ke buɗe yana amfani da shi yanzu · harshen littafi bai canza ba
+5123	Canja tambari
+5124	Font na rubutu
+5125	Ana buɗewa…
+5126	An soke · filin aikin ba shi da sabon sakamako har sai an sake lodawa
+5127	Ana kwatantawa da shimfiɗawa…
+5128	Ana tantancewa…
+5129	Ana nuna shafin PDF…
+5130	Ana bincike…
+5131	aikin fuskar shirin
+5132	Bincika ko ina (Shift sau biyu); umarni kawai: {0}
+5133	Yana zana alamomin shafin bugu na littafin kansa (doc-pagebreak) tare da lakubban shafukansu. BookProof ba ya taɓa ƙirƙirar yankan shafi: littafi marar alamomi ba ya nuna ko ɗaya.
+5134	macOS ta killace wannan kwafin BookProof marar sa hannu. Idan kun yarda da inda ya fito, a ba wannan kwafi kaɗai damar buɗewa? [y/N]
+5135	Gudanar da BookProof.sh a Terminal don yin bita da ba da izini ga wannan kwafi da aka sauke kafin buɗe shi.
+5136	An soke ƙaddamar da BookProof.
+5137	macOS ba ta iya ba wannan kwafin BookProof izini ba. Tabbata za ku iya canja foldarsa, sannan sake gudanar da BookProof.sh.
+5138	Fakitin BookProof ya gaza binciken ingancin fayilolinsa. Duba cikakkun bayanai a sama, sannan sauke ku kwance sabon kwafi daga shafin GitHub na hukuma.
+5139	Jigon shiri
+5140	Rukuni
+5141	{0} {1}
+5142	Abin da tantancewa ta gano bisa rukuni: {0}
+5143	Jera matsalolin tantancewa na kowane rukuni
+5144	Jera matsalolin tantancewa na {0} kawai
+5145	An soke tantancewa · an riƙe cikakken sakamako na ƙarshe
+5146	Daftarori ({0})
+5147	Rage taga
+5148	Faɗaɗa ko mayar da taga
+5149	Rufe taga
+5150	Harshe {0}
+5151	Kintinkiri
+5152	Babu rubutun da aka zaɓa
+5153	Yana ja wa rubutun da aka tsara kai-tsaye layi a ƙasa, ta siffar style ko ajin tsarawa da aka samar, dabam da rubutun da ya gaji salailai masu suna kawai. Alamomin ba sa taɓa shiga littafin.
+5154	Yana sa alama ga rubutun da ya bambanta tsakanin littattafan da ake kwatantawa. Kashe alamomin yana riƙe kwatantawar, matatunta da canjin da aka zaɓa; alamomin ba sa taɓa shiga littafin.
+5155	A cire {0} daga aikin?
+5156	Sabunta rikodai daga Zotero
+5157	Tsayin layi
+5158	Zaɓi littafi ko PDF na Asali da za a kwatanta Gyararre da shi
+5159	Gyara
+5160	Kwatanta
+5161	Karatu
+5162	Bugawa / Jera rubutu
+5163	Tsari
+5164	Bita / Duba rubutu
+5165	Wallafawa
+5166	Salailai / Tsarin haruffa
+5167	Madogarai / Bincike
+5168	Samun dama
+5169	Aiki da kai
+5170	Mai tsara filin aiki
+5171	Filin aiki {0}
+5172	Filin aiki {0} yana buɗe tuni.
+5173	Nemo ya jera wuraren da Gyararre ya ambaci {0}: {1}.
+5174	Rukunin bincike {0} mara inganci ne ko an maimaita shi.
+5175	Rajistar menun shiri ta {0} mara inganci ce ko an maimaita ta.
+5176	Rajistar kintinkiri ta {0} mara inganci ce ko an maimaita ta.
+5177	Rajistar filin aiki ta {0} ta ɓace, an maimaita ta ko mara inganci ce.
+5178	An riga an riƙe filin aiki mai suna {0}, ko mai shaidar ganewa ɗaya da shi. A maye gurbinsa, ko a riƙe duka biyun da suna mai lamba?
+5179	Maye gurbi
+5180	Riƙe duka biyu
+5181	Ba da sunayen XHTML, siffofi, azuzuwa, ID da mahaɗai yayin buga tambari. Ba a saka komai har sai kun zaɓi shawara; {0}+Space yana neman shawarwari a koyaushe.
+5182	Ƙaddamarwa ta farko a macOS: gudanar da BookProof.sh a Terminal. Wannan ginin shirin ba shi da sa hannun Apple Developer ID, kuma Apple ba ta tabbatar da shi ba. macOS tana iya cewa shirin da aka sauke marar sa hannu ya lalace. Mai ƙaddamarwa yana duba duka fayilolin shirin da ke fakitin, sannan yana tambaya kafin cire killacewa daga wannan BookProof.app kaɗai. Amince kawai da abin da kuka sauke daga inda kuka yarda da shi. Bayan amincewa, ana iya buɗe BookProof.app yadda aka saba.
+5183	Furofayil
+5184	Saitin shafi
+5185	Ɗinki
+5186	Ginshiƙai
+5187	Samfoti
+5188	Saituna
+5189	Fontoci
+5190	Daidaitawa
+5191	Tazara
+5192	Gudanar rubutu
+5193	CSS da salailai
+5194	Rubutu
+5195	Dabarun hasashe
+5196	Tsari
+5197	Sauyawa
+5198	Bita
+5199	Bango
+5200	Abubuwan ciki da fihirisa
+5201	Kan shafi da ƙasansa
+5202	Fitarwa
+5203	Falle da ɗinki
+5204	Kewayon fitarwa
+5205	Duba kafin bugawa
+5206	Buga
+5207	Zaɓi madadin hoton bango
+5208	Samfotin bugawa
+5209	Wannan bugun shirin ba ya ɗauke da kayan aikin madogarai.
+5210	Wannan bugun shirin ba ya ɗauke da Zotero.
+5211	Rajistar fanel ta {0} mara inganci ce ko an maimaita ta.
+5212	Ba a shigar da wannan fanel a wannan bugun shirin ba.
+5213	Kwatanta bugu-bugu
+5214	Shigo da laburaren manazarta
+5215	Takamaiman wuraren ishara
+5216	Madogaran da aka yi amfani da su
+5217	Sake loda ambace-ambace da manazarta
+5218	Wuraren tushe
+5219	Haɗin Zotero
+5220	Haɗin API na yanar gizo na Zotero
+5221	Kundin rubutun shiri {0} ba shi da rubutu a {1}
+5222	EPUB 2 yana buƙatar jerin karatu ya nuna abin NCX na manifest.
+5223	Dole NCX na EPUB 2 ya ƙunshi taswirar kewayawa mai aƙalla shigarwa ɗaya.
+5224	EPUB 2 ba ya goyon bayan waɗannan ɓangarorin XHTML: {0}.
+5225	EPUB 3 yana buƙatar abu ɗaya tak na manifest mai halayyar nav.
+5226	Dole takardar kewayawa ta EPUB 3 ta ƙunshi ɓangaren kewayawa na toc.
+5227	Ana buƙatar ingantaccen fakitin OPF don waɗannan ƙaʼidodin EPUB.
+5228	Ƙaʼidodin da aka zaɓa suna buƙatar sigar fakiti {0}. An samu {1}.
+5229	Takardun salo da aka shigo da su suna buƙatar bita ta musamman; ba a ɗauko fayilolin da ke cikinsu ba.
+5230	Adireshin CSS yana nuna wajen littafin.
+5231	{0}: duba ƙaʼidodin content/counter dabam da bambancin rubutu.
+5232	Bayanan meta: {0}
+5233	An canza
+5234	Babu mahaɗin komawa zuwa wannan ishara.
+5235	href ya ɓace
+5236	(babu ID)
+5237	Ba za a iya haɗa shafin ta ID ba.
+5238	Ƙara aria-label ko title ga alamar shafi.
+5239	BAYANIN ASALI\n{0}\n\nBAYANIN GYARARRE\n{1}
+5240	Bayanan meta na fakiti
+5241	{0} · tabbatar da wurin alamar
+5242	{0}: alamomi {1}. An bambanta su ta takarda da ID.
+5243	Karyayyar isharar bayanin ƙasan shafi
+5244	Karyayyen mahaɗin ciki
+5245	CSS yana ɓoye abun ciki
+5246	Shigo da CSS
+5247	Karanta tsarin CSS
+5248	Maimaitaccen ID
+5249	Dacewar abun ciki da EPUB
+5250	Kewayawar EPUB
+5251	Sigar fakitin EPUB
+5252	Mai sarrafa abin faruwa
+5253	Adireshi mai gudanar da shiri
+5254	Fayil ɗin CSS na waje
+5255	Fayil na waje
+5256	An ƙara bayanin ƙasa
+5257	Mahallin angar bayanin ƙasa ya canza
+5258	Jikin bayanan ƙasa
+5259	Lakabin bayanin ƙasa ya canza
+5260	Bayanin ƙasa ya matsa
+5261	Bayanin ƙasa ya koma cikin babban rubutu
+5262	Bayanin ƙasa ya fita daga babban rubutu
+5263	Isharorin bayanan ƙasa
+5264	An cire bayanin ƙasa
+5265	Rubutun bayanin ƙasa ya canza
+5266	Abun cikin CSS da aka samar
+5267	Ɓoyayyen abun ciki
+5268	Shigo da
+5269	Salo a cikin layi
+5270	Mahaɗin komawar bayani ya ɓace
+5271	Takardar salo ta ɓace
+5272	Mahallin shafi ya canza
+5273	ID ɗin shafi ya ɓace
+5274	Lakabin shafi ya canza
+5275	Lakabin shafi ya ɓace
+5276	Makomar jerin shafuka ba alamar shafi ba ce
+5277	An ƙara alamar shafi
+5278	An cire alamar shafi
+5279	Maimaitaccen lakabin shafi
+5280	Siffar da ba a amince ba
+5281	Ajin da ba a amince ba
+5282	Halayyar CSS da ba a amince ba
+5283	Ɓangaren da ba a amince ba
+5284	Bayanan meta da ba a amince ba
+5285	Bayanin ƙasa marar ishara
+5286	KAFIN\n{0}\n\nBAYAN\n{1}
+5287	Dukan littafi
+5288	Furofayil mara inganci.
+5289	Furofayil ɗin tantancewa mai aiki bai yarda da alamomin cikin layi da aka kwafa ba.
+5290	{0} da ƙarin {1}
+5291	Furofayil ɗin tantancewa mai aiki bai yarda da {0} ba. Gyara daftarorin ko canja furofayil da gangan; an riƙe daftarorin.
+5292	Aiwatar da waɗannan daftarori zai jawo {0}. Gyara daftarorin; an riƙe su, kuma littafin bai canza ba.
+5293	Furofayil ɗin tantancewa ba shi da {0}.
+5294	Tsarawar cikin layi da aka kwafa tana ɗauke da alama da ba a goyon baya.
+5295	Kowane jeren madadi yana buƙatar ginshiƙai uku daidai da tab ya raba.
+5296	Kalmar {0} tana da madadi masu saɓani na {1}.
+5297	Yi zane a kan sakin layi don ƙara tawada.
+5298	Shigar da ingantaccen harshe, kalmar tushe ɗaya da madadi mai amfani.
+5299	Dole kalmomin ɗaurewa su kasance ba komai a ciki ba kuma ba tare da tazara ba.
+5300	Shigar da kalma mai ɗauke da haruffa.
+5301	Saitunan gyaran tsarin haruffa ba su da inganci.
+5302	Shigar da samfurin rubutu da ingantaccen madadi ta amfani da tsoho => sabo.
+5303	Abin da aka gano bai ba da wannan madadi ba.
+5304	Da farko zaɓi rubutun da za a yi wa bayani.
+5305	Zaɓi aƙalla takamaiman gyara ɗaya kafin samfoti.
+5306	Zaɓi ingantaccen tambarin harshe don gyaran zance, ɗaure kalmomi ko OCR.
+5307	Maʼajiyar sirri ta naʼura ta ƙi buƙatar ko ta gaza cika ta.
+5308	Maʼajiyar sirri ta naʼura ba ta amsa a kan lokaci ba.
+5309	Sunan bayanin sirri yana ƙunshe da haruffan ASCII, lambobi, karan ɗori, alamar _ ko ɗigo daga 1 zuwa 64.
+5310	Wannan naʼura ba ta ba da amintacciyar maʼajiyar sirri ba, don haka ba a riƙe sirrin ba.
+5311	Laburaren madogarai ya amsa da tsarin da BookProof ba ya karantawa.
+5312	Ana karanta laburaren madogarai na kwamfuta daga wannan kwamfuta kawai.
+5313	Shirin laburaren madogarai ba ya amsawa a wannan kwamfuta.
+5314	Laburarena
+5315	Wannan laburaren madogarai ba ya cikin waɗanda wannan mai samarwa yake bayarwa.
+5316	Maɓallin API na Zotero ba shi da izinin karanta kowane laburare.
+5317	Maɓallin API na Zotero yana ƙunshe da haruffa da lambobi kawai.
+5318	Zotero ya ƙi maɓallin API. Ba za a sake aika shi ba har sai kun haɗa da ingantaccen maɓalli.
+5319	Zotero ya nemi BookProof ya jira kafin sake tambaya. Sake gwadawa bayan ʼyan mintuna.
+5320	Ba a iya kaiwa ga API na yanar gizo na Zotero ba. Duba haɗin intanet.
+5321	Haɗa
+5322	Yanke haɗi
+5323	Sake dubawa
+5324	Ana neman Zotero a wannan kwamfuta…
+5325	Zotero yana aiki kuma ana iya karanta laburarensa.
+5326	Zotero ba ya aiki a wannan kwamfuta.
+5327	Fara Zotero 7 ko sabuwar siga, sannan sake dubawa.
+5328	Zotero yana aiki amma ba ya barin wasu shirye-shirye su karanta laburarensa.
+5329	A Zotero, buɗe Settings, zaɓi Advanced kuma kunna “Allow other applications on this computer to communicate with Zotero”, sannan sake dubawa.
+5330	Wannan sigar Zotero tana amsawa ta hanyar da BookProof ba ya karantawa.
+5331	Sabunta Zotero ko BookProof, sannan sake dubawa.
+5332	Wani abu dabam ya amsa a inda Zotero yake sauraro.
+5333	Rufe shirin da ke amfani da ƙofa 23119 ko sake fara Zotero, sannan sake dubawa.
+5334	BookProof yana karantawa ne kawai daga Zotero a wannan kwamfuta kuma ba ya taɓa canja laburarenku. Yanke haɗi yana riƙe kowane rikodi da ambato da ke cikin aiki tuni.
+5335	An haɗa Zotero.
+5336	An yanke haɗin Zotero; ambace-ambacen da aka ajiye ba su canza ba.
+5337	Ana iya haɗa Zotero Desktop ne kawai a shirin kwamfuta.
+5338	Laburare
+5339	Tari
+5340	Duka abubuwa
+5341	Bincika take, marubuci, shekara ko shaidar ganewa
+5342	Loda ƙari
+5343	Ƙara a aiki
+5344	Ƙara {0} a aiki
+5345	Ana nuna rikodai {0} cikin {1}.
+5346	Zotero ba ya amsawa. Ana nuna rikodai {0} cikin {1} da aka karanta a baya.
+5347	Zotero ba ya amsawa, kuma babu rikodi da aka karanta a baya da ya dace.
+5348	Babu rikodi da ya dace.
+5349	{0} · yana cikin aiki
+5350	Da farko haɗa Zotero.
+5351	Zotero ba ya amsawa kuma ba a karanta laburarorinsa ba tukuna. Duba haɗin.
+5352	Rikodan da aka ƙara a aikin: {0}; waɗanda ke ciki tuni: {1}; waɗanda suka canza a Zotero kuma aka bar wa Sabunta daga Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero na yanar gizo
+5355	{0} ({1})
+5356	Zotero ya ƙi maɓallin. Ana nuna rikodai {0} cikin {1} da aka karanta a baya.
+5357	Zotero ya nemi BookProof ya jira. Ana nuna rikodai {0} cikin {1} da aka karanta a baya.
+5358	Ba za a iya karanta Zotero yanzu ba, kuma babu rikodi da aka karanta a baya da ya dace.
+5359	Ƙirƙiri maɓalli a zotero.org/settings/keys mai izinin karanta laburarenku da ƙungiyoyin da kuke ambato daga gare su, sannan manna shi a nan. Ba a buƙatar izinin rubutawa.
+5360	Maɓallin API na Zotero
+5361	Maɓallin API na Zotero yana ƙunshe da haruffa da lambobi kawai.
+5362	Ana tambayar Zotero abin da wannan maɓalli zai iya karantawa…
+5363	An haɗa API na yanar gizo na Zotero a matsayin {0}.
+5364	Zotero ya ƙi wannan maɓalli: ba daidai ba ne, an soke shi ko ba shi da izinin karanta kowane laburare. Ba za a sake aika shi ba; haɗa da ingantaccen maɓalli.
+5365	Zotero ya nemi BookProof ya jira kafin sake tambaya. Rikodan da aka karanta a baya suna nan; sake lodawa bayan ʼyan mintuna.
+5366	Ba a iya kaiwa ga API na yanar gizo na Zotero ba. Rikodan da aka karanta a baya suna nan; sake lodawa idan haɗin ya dawo.
+5367	API na yanar gizo na Zotero ya amsa ta hanyar da BookProof ba ya karantawa.
+5368	Ba a haɗa API na yanar gizo na Zotero ba.
+5369	Tuna maɓallin a wannan naʼura
+5370	Wannan naʼura ba ta ba BookProof amintacciyar maʼajiyar sirri ba, don haka ba za a tuna maɓallin ba: ana riƙe shi har BookProof ya rufe kawai, kuma ba a taɓa rubuta shi a faifai.
+5371	Ana riƙe maɓallin da aka tuna a amintacciyar maʼajiyar sirri ta wannan naʼura (Credential Manager, Keychain ko Secret Service) har sai kun yanke haɗi, kuma ana aika shi zuwa Zotero ne kawai idan kun sake lodawa. In ba haka ba, ana riƙe maɓallin har BookProof ya rufe kawai.
+5372	Babu Secret Service (kamar GNOME Keyring ko KWallet) da ya amsa ta secret-tool a wannan zama, don haka ba za a tuna maɓallin ba: ana riƙe shi har BookProof ya rufe kawai, kuma ba a taɓa rubuta shi a faifai.
+5373	BookProof yana karanta laburarorinku na Zotero ne kawai. Ba ya taɓa aika rubutun littafi, kuma ba ya taɓa canja laburarenku. Yanke haɗi yana cire maɓallin kuma yana riƙe kowane rikodi da ambato da ke cikin aiki tuni.
+5374	An tuna maɓallin API na yanar gizo na Zotero a wannan naʼura. Sake lodawa don haɗawa da shi.
+5375	Ana tuna maɓallin a wannan naʼura har sai kun yanke haɗi.
+5376	Maʼajiyar sirri ta naʼura ta ƙi riƙe maɓallin, don haka ba za a tuna shi ba, kuma zai kasance har BookProof ya rufe kawai.
+5377	Maʼajiyar sirri ta naʼura ta ƙi ba da maɓallin da aka tuna, don haka ba a aika komai zuwa Zotero ba. Ba da izini ku sake lodawa, ko haɗa da maɓalli.
+5378	An yanke haɗin API na yanar gizo na Zotero, amma maʼajiyar sirri ta naʼura ta ƙi cire maɓallin. BookProof ba zai sake amfani da shi ba; cire shigarwar “{0}” a can.
+5379	An yanke haɗin API na yanar gizo na Zotero kuma an cire maɓallinsa; ambace-ambacen da aka ajiye ba su canza ba.
+5380	Babu maɓallin API na yanar gizo na Zotero da aka adana. Haɗa da maɓalli.
+5381	Da farko haɗa API na yanar gizo na Zotero.
+5382	Ana iya haɗa API na yanar gizo na Zotero ne kawai a shirin kwamfuta.
+5383	Aikin ba shi da rikodan da aka karanta daga Zotero.
+5384	Sun canza a Zotero: {0}; ba su canza ba: {1}; ba sa laburarensu yanzu: {2}; ba a karanta ba: {3}. Sabunta yana maye gurbin rikodan da suka canza kawai, a matakin Warware ɗaya, kuma yana riƙe sauran yadda aka ajiye su.
+5385	Rikodan aikin
+5386	Sabunta
+5387	Sabunta {0}
+5388	ya canza a Zotero: {0}
+5389	bai canza ba
+5390	ba ya laburarensa na Zotero yanzu; rikodin da aka ajiye yana nan
+5391	ba a karanta ba domin ba a iya karanta laburarensa ba; rikodin da aka ajiye yana nan
+5392	Rikodan da aka sabunta daga Zotero: {0}; waɗanda ba sa can yanzu: {1}, waɗanda ba a karanta ba: {2}; an riƙe na biyun ƙarshe yadda aka ajiye su. Sake lodawa yana sake fitar da ambace-ambacen.
+5393	nauʼi
+5394	take
+5395	kwanan wata
+5396	bugu
+5397	harshe
+5398	littafin da ya ƙunsa
+5399	marubuta
+5400	siga

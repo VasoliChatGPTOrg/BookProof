@@ -139,14 +139,14 @@
 1039	Hindi mabago ang manifest.
 1040	Hindi nagbago ang manifest.
 1041	Metadata
-1042	Nabago ang metadata. Mababawi ng I-undo ang pagbabago, at itinatago ito ng I-save sa proyekto.
+1042	Nabago ang metadata. Mababawi ng I-undo ang pagbabago, at iniimbak ito ng I-save sa proyekto.
 1043	Hindi mabago ang metadata: {0}
 1044	Hindi nagbago ang metadata.
 1045	Magbukas ng rebisyong EPUB na may dokumento ng navigation para i-edit ang talaan ng nilalaman nito.
 1046	Inilapat ang listahan ng pahina. Mga pahina: {0}.
 1047	Hindi mabago ang listahan ng pahina.
 1048	Hindi nagbago ang listahan ng pahina.
-1049	Nabago ang talaan ng nilalaman. Mababawi ng I-undo ang pagbabago, at itinatago ito ng I-save sa proyekto.
+1049	Nabago ang talaan ng nilalaman. Mababawi ng I-undo ang pagbabago, at iniimbak ito ng I-save sa proyekto.
 1050	Hindi mabago ang talaan ng nilalaman: {0}
 1051	Hindi nagbago ang talaan ng nilalaman.
 1052	{0} Mga nilaktawang heading na walang ID: {1}
@@ -187,7 +187,7 @@
 1087	Pumili muna ng file ng rebisyon sa Aklat.
 1088	Section break
 1089	Hanapin ang mga reference sa napiling file
-1090	Sinasabi ng mga natuklasan kung ano ang kulang at kung saan; walang inimbentong paglalarawan. Sinusuri ang contrast para sa mga kulay na isinasaad ng aklat; itinuturing na itim ang tekstong walang kulay, at puti ang pahina. Suriin sa sariling mata ang tekstong nasa ibabaw ng mga larawan at nasa mga kulay na nakikitaan.
+1090	Sinasabi ng mga natuklasan kung ano ang kulang at kung saan; walang inimbentong paglalarawan. Sinusuri ang contrast para sa mga kulay na isinasaad ng aklat; itinuturing na itim ang tekstong walang kulay, at puti ang pahina. Suriin sa sariling mata ang tekstong nasa ibabaw ng mga larawan at nasa mga transparent na kulay.
 1091	Audit sa accessibility: mga error: {0}, mga babala: {1}.
 1092	Naulit na heading sa parehong antas
 1093	Heading na walang laman

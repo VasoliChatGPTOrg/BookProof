@@ -30,7 +30,7 @@
 3930	Het beoordelingsrapport van de vergelijking moet een ander pad hebben dan het origineel, de revisie, de PDF of het project.
 3931	De vergelijking is gewijzigd tijdens het kiezen van de bestemming; exporteer het beoordelingsrapport opnieuw.
 3932	Beoordelingsrapport geëxporteerd. Verschillen: {0} (onopgelost: {1}, beoordeeld: {2}, overgeslagen: {3}, hersteld: {4}).
-3933	Verschillende bronbestanden: {0}.
+3933	Bronbestanden die verschillen: {0}.
 3934	De XHTML- en CSS-bronnen zijn identiek.
 3935	Wijziging 1 van 24 · OCR-correctie
 3936	Tekstdeelvensters omwisselen
@@ -69,7 +69,7 @@
 3969	De geselecteerde wijziging heeft geen beslissing om te wissen.
 3970	Wijziging {0} is weer onopgelost; de boeken behouden elke bewerking.
 3971	Selecteer een of meer wijzigingen in de lijst Wijzigingen; met Ctrl of Shift breidt u de selectie uit.
-3972	Open beide boeken en laat de vergelijking voltooien voordat u het beoordelingsrapport exporteert.
+3972	Open beide boeken en wacht tot de vergelijking is voltooid voordat u het beoordelingsrapport exporteert.
 3973	Uniforme typografie
 3974	Open Vergelijken om uniforme typografie in beide Ontwerp-deelvensters te gebruiken.
 3975	Kies een .bpworkspace-bestand voor de werkruimte.
@@ -183,7 +183,7 @@
 4083	Records bijwerken
 4084	Web-API
 4085	Zotero-web-API vernieuwen
-4086	Zotero-web-API verbreken
+4086	Zotero-web-API ontkoppelen
 4087	Vergelijking starten
 4088	Werkruimte-indelingen
 4089	{0} · huidig
@@ -283,7 +283,7 @@
 4183	Voetnootverwijzing, noottekst en terugverwijzingen bijgewerkt.
 4184	“{0}” is toegevoegd aan de index in {1}.
 4185	Index opnieuw gegenereerd in {1}. Items: {0}.
-4186	De index in {1} krijgt items: {0}. Toe te voegen gemarkeerde plaatsen: {2}; te verwijderen vindplaatsen zonder plaats in de tekst: {3}.
+4186	De index in {1} wordt opnieuw gegenereerd. Items: {0}. Toe te voegen gemarkeerde plaatsen: {2}; te verwijderen vindplaatsen zonder gemarkeerde plaats: {3}.
 4187	{0}  ({1})
 4188	Naar plaats
 4189	Dit item wijst naar geen gemarkeerde plaats. Het blijft staan zoals het is geschreven.
@@ -291,7 +291,7 @@
 4191	Deze plaats is niet te vinden in het huidige concept van {0}. Corrigeer het concept of pas het toe.
 4192	Gemarkeerde plaatsen
 4193	De index wordt gelezen…
-4194	De index in {1} is bijgewerkt. Items: {0}.
+4194	De index in {1} is actueel. Items: {0}.
 4195	Indexitems
 4196	Het boek heeft geen gemarkeerde indexterm. Markeer eerst termen met Indexitem markeren.
 4197	Verwijzing {0} verwijderen? Het is de laatste verwijzing naar de noot, dus de noottekst in {1} wordt ook verwijderd: “{2}”. Ongedaan maken herstelt beide.

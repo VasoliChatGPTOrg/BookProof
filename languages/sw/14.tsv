@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Badiliko linaloonekana linalofuata ({0})
+3903	Hakuna badiliko lililochaguliwa
+3904	Linasubiri
+3905	Badiliko linaloonekana lililotangulia ({0})
+3906	Hunakili maandishi ya Asilia katika Marekebisho (Asilia → Marekebisho); Asilia haibadiliki kamwe.
+3907	Rejesha Asilia
+3908	Imekaguliwa
+3909	Unganisha usogezaji wa Msimbo na Usanifu
+3910	Unganisha maeneo yanayoonekana ndani ya chanzo hiki. Kubadilisha pendeleo hili huhifadhi nafasi zote mbili.
+3911	Sawazisha
+3912	{0} · {1}. {2}
+3913	Sawazisha sasa hupangilia kutoka paneli inayotumika. Paneli zisizojumuishwa hubaki huru.
+3914	Imefungwa
+3915	Kwa mkono
+3916	Sawazisha sasa
+3917	Pangilia vyanzo vilivyochaguliwa kutoka paneli inayotumika.
+3918	Chaguo za usawazishaji
+3919	A=A
+3920	Mabadiliko: {0} · uchakataji wa ndani ya kifaa
+3921	Badiliko lililochaguliwa halina tena nanga ya pekee katika Asilia. Chagua badiliko la sasa.
+3922	Usogeaji katika chanzo kilichochaguliwa hufuatwa kiotomatiki.
+3923	Nafasi hubaki huru hadi utumie Sawazisha sasa.
+3924	Usawazishaji: {0} · {1}
+3925	Kundi la usawazishaji: {0} · paneli zisizojumuishwa hubaki huru
+3926	Paneli zilizosawazishwa huteleza hadi kifungu cha paneli inayoongoza.
+3927	Paneli zilizosawazishwa huonyesha mara moja kifungu cha paneli inayoongoza.
+3928	Yaliyokaguliwa: {0} / {1}
+3929	Chagua mahali pa .json pa ripoti ya ukaguzi wa ulinganisho.
+3930	Ripoti ya ukaguzi wa ulinganisho lazima itumie njia tofauti na ile ya Asilia, Marekebisho, PDF au mradi.
+3931	Ulinganisho umebadilika wakati wa kuchagua mahali; safirisha tena ripoti ya ukaguzi.
+3932	Ripoti ya ukaguzi imesafirishwa. Tofauti: {0} (ambazo hazijatatuliwa: {1}, zilizokaguliwa: {2}, zilizorukwa: {3}, zilizorejeshwa: {4}).
+3933	Faili za chanzo zinazotofautiana: {0}.
+3934	Vyanzo vya XHTML na CSS ni sawa kabisa.
+3935	Badiliko 1 kati ya 24 · Sahihisho la OCR
+3936	Badilishana paneli za maandishi
+3937	Tekeleza sahihisho kisha uendelee
+3938	Linganisha tanbihi za chini na za mwisho
+3939	Linganisha maandishi makuu
+3940	Linganisha maandishi makuu na tanbihi
+3941	Badiliko la kwanza linaloonekana
+3942	Badiliko la mwisho linaloonekana
+3943	Hakuna mabadiliko yanayolingana na vichujio vya sasa.
+3944	Fungua Asilia na Marekebisho ili ulinganishe maudhui.
+3945	Rejesha maandishi ya Asilia kwa badiliko lililochaguliwa
+3946	Chagua kwanza badiliko linaloonekana.
+3947	Washa au uzime upangaji wa Mabadiliko kwa faili
+3948	Washa au uzime upuuzaji wa vistariungio laini katika ulinganisho
+3949	Washa au uzime upuuzaji wa nafasi tupu katika ulinganisho
+3950	Washa au uzime ujumuishaji wa maandishi yaliyofichwa katika ulinganisho
+3951	Badili hali ya kukaguliwa
+3952	Linganisha vyanzo vya XHTML na CSS
+3953	Fungua Asilia na Marekebisho ili ulinganishe vyanzo vyake.
+3954	Kubali Marekebisho kwa badiliko lililochaguliwa
+3955	Kubali vipande vinavyoonekana katika faili iliyochaguliwa…
+3956	Kubali foleni ya Mabadiliko inayoonekana…
+3957	Chagua badiliko linaloonekana lenye faili ya chanzo kabla ya kuhakiki mawanda haya.
+3958	Tekeleza sahihisho linalosubiri au urejeshe maandishi yake ya Marekebisho kabla ya kukubali kundi.
+3959	Ulinganisho au mawanda ya kundi yamebadilika. Fungua tena hakikisho la kundi.
+3960	Kipimo cha maandishi
+3961	Thibitisha badiliko
+3962	Hariri kwa mkono
+3963	Ruka badiliko
+3964	Weka halijatatuliwa
+3965	Yaliyochaguliwa
+3966	Kagua mabadiliko yaliyochaguliwa
+3967	Ripoti ya ukaguzi wa ulinganisho
+3968	Badiliko {0} limerukwa; linabaki bila kukaguliwa na vitabu havijabadilika.
+3969	Badiliko lililochaguliwa halina uamuzi wa kufuta.
+3970	Badiliko {0} halijatatuliwa tena; vitabu vinahifadhi kila uhariri.
+3971	Chagua badiliko moja au zaidi katika orodha ya Mabadiliko; Ctrl au Shift huongeza kwenye uteuzi.
+3972	Fungua vitabu vyote viwili na uache ulinganisho umalizike kabla ya kusafirisha ripoti ya ukaguzi.
+3973	Taipografia sawa
+3974	Fungua Linganisha ili utumie taipografia sawa katika paneli zote mbili za Usanifu.
+3975	Chagua faili ya .bpworkspace kwa nafasi ya kazi.
+3976	{0} ({1})
+3977	Faili ya nafasi ya kazi haiwezi kusomwa.
+3978	Faili ya nafasi ya kazi ni kubwa kuliko herufi {0}.
+3979	Faili ya nafasi ya kazi lazima itumie njia tofauti na vyanzo vilivyofunguliwa.
+3980	Nafasi za kazi maalum zinazoweza kuhifadhiwa hazizidi {0}.
+3981	Faili za nafasi ya kazi za toleo {0} hazitumiki hapa.
+3982	Nafasi ya kazi inataja {0} zaidi ya mara moja.
+3983	Kiingizo cha nafasi ya kazi “{0}” si halali.
+3984	Nafasi ya kazi haionyeshi kichupo chochote cha utepe.
+3985	Nafasi ya kazi hufunguka na kichupo “{0}”, ambacho haikionyeshi.
+3986	Mpangilio wa nafasi ya kazi si wa aina yake ya kazi.
+3987	Nafasi ya kazi, kichupo cha utepe au kundi linahitaji jina lenye herufi zisizozidi {0}.
+3988	Tekeleza rasimu
+3989	Safisha HTML
+3990	Endelevu
+3991	Karatasi ya hati ya giza
+3992	Tupa rasimu
+3993	EPUB nzima
+3994	Tanbihi
+3995	HTML
+3996	Picha
+3997	Kiungo
+3998	Uwasilishaji
+3999	Usahihishaji
+4000	Badilisha ukubwa wa safu za vyanzo…
+4001	Rula
+4002	Ukubwa
+4003	Muundo
+4004	Jedwali
+4005	Wasifu
+4006	Kiingizo cha Yaliyomo
+4007	Marejeleo
+4008	Kiungo cha wavuti
+4009	Hariri CSS
+4010	Kitabu kizima
+4011	Mawanda ya chanzo
+4012	Tekeleza chaguo
+4013	Tekeleza zote
+4014	Hariri Yaliyomo
+4015	Mfuatano wa usomaji
+4016	Lugha ya kitabu
+4017	Jalada
+4018	Vitambulisho
+4019	Kifurushi
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Safirisha ripoti
+4024	Mawanda ya ukaguzi
+4025	Ukaguzi
+4026	Lugha ya uteuzi
+4027	Ongeza neno
+4028	Puuza
+4029	Orodha za vibadala…
+4030	Sahihisha kiotomatiki
+4031	Sahihisha OCR
+4032	Sanifisha taipografia
+4033	Usafishaji
+4034	Chaguo…
+4035	Usafishaji wa maandishi
+4036	Tatizo lililotangulia
+4037	Tatizo linalofuata
+4038	Yaliyobainika
+4039	Matatizo
+4040	Uzito
+4041	Wasifu
+4042	EPUBCheck
+4043	Matatizo yote
+4044	OCR
+4045	Kichujio cha matatizo
+4046	Kwa kurasa
+4047	Mipaka ya bloku
+4048	Umbizo la moja kwa moja
+4049	Tofauti za OCR
+4050	Paneli ya utafutaji
+4051	Tafuta
+4052	Paneli zaidi
+4053	Uhariri
+4054	Uhariri wa chanzo
+4055	Usomaji wa prufu
+4056	Ulinganisho kamili
+4057	Mpangilio tayari
+4058	Ingiza safu mlalo
+4059	Futa safu mlalo
+4060	Ingiza safu wima
+4061	Futa safu wima
+4062	Safu mlalo na wima
+4063	Sifa za seli
+4064	Seli
+4065	Safu ya kichwa
+4066	Sifa za jedwali
+4067	Badilisha picha
+4068	Maandishi mbadala
+4069	Mpangilio
+4070	Nenda kwenye rejeleo
+4071	Weka namba upya
+4072	Hariri rejeleo
+4073	Hariri kiungo
+4074	Fungua lengwa
+4075	Tekeleza rasimu
+4076	Tafuta katika chanzo
+4077	Manukuu
+4078	Onyesha upya
+4079	Maelezo na faharasa
+4080	Tia alama ya faharasa
+4081	Zotero
+4082	Unganisha
+4083	Sasisha rekodi
+4084	API ya wavuti
+4085	Onyesha upya API ya wavuti ya Zotero
+4086	Tenganisha API ya wavuti ya Zotero
+4087	Anza ulinganisho
+4088	Mipangilio ya nafasi ya kazi
+4089	{0} · ya sasa
+4090	Ulinganisho wa pande tatu
+4091	Nafasi za kazi
+4092	{0} · ya sasa
+4093	Nafasi ya kazi: {0}. Mpangilio: {1}.
+4094	Ongeza nukuu
+4095	Bibliografia
+4096	Mipangilio ya bibliografia
+4097	Mtindo wa manukuu
+4098	Hariri nukuu
+4099	Unganisha iliyopo
+4100	Tenganisha manukuu
+4101	Maktaba ya Zotero
+4102	Ongeza kwenye faharasa
+4103	Ongeza safu wima baada
+4104	Ongeza safu wima kabla
+4105	Ongeza safu mlalo juu
+4106	Ongeza safu mlalo chini
+4107	Nanga huwa lengwa la viungo katika {0}. ID yake lazima iwe ya pekee katika hati hii; maandishi na ID zilizo karibu hazibadiliki.
+4108	ID ya nanga
+4109	Tekeleza tanbihi
+4110	Tekeleza picha
+4111	Tekeleza alama ya ukurasa
+4112	Chagua picha katika kitabu hiki
+4113	Safu mlalo ya kwanza: {0}
+4114	Tumia safu mlalo ya kwanza kama vichwa vya safu wima
+4115	Safu mlalo: {0} × safu wima: {1}
+4116	Maandishi yaliyochaguliwa huunganishwa na lengwa ulilochagua kwa rejeleo la ndani la kulinganisha njia; maandishi yenyewe hayabadiliki.
+4117	Lengwa
+4118	{0} — {1}
+4119	Futa safu wima ya jedwali
+4120	Futa safu mlalo ya jedwali
+4121	Hariri maelezo ya kielelezo
+4122	Hariri maelezo ya jedwali
+4123	Lebo ya kiungo cha kurudi
+4124	Maandishi ya tanbihi
+4125	Unda au uhariri kwa pamoja rejeleo la dokezo, maandishi yake na viungo vyake vya kurudi. Rasimu halali zinazosubiri hutekelezwa kwanza kama hatua tofauti ya Tendua. Umbizo la ndani ya mstari na ID zilizopo huhifadhiwa.
+4126	Namba hufuata mfuatano wa usomaji; dokezo linalorejelewa mara kadhaa hubaki na namba moja na viungo vyake vya kurudi huionyesha. Ondoa alama ya safu mlalo ili uhifadhi lebo yake. Alama zisizo na tarakimu hazibadilishwi kamwe.
+4127	{0}: {1} → {2} (viungo vya kurudi: {3})
+4128	Marejeleo yenye namba katika mfuatano wa usomaji: {0}; lebo zinazobadilika: {1}.
+4129	Lebo ya rejeleo
+4130	Rejeleo: {0} · Dokezo: {1} · Marejeleo yanayoingia: {2}
+4131	Maandishi mbadala (acha tupu kwa picha ya mapambo)
+4132	Maelezo (title)
+4133	Chagua picha iliyopo au ulete faili ya PNG, JPEG, GIF au WebP. Weka maandishi mbadala, vipimo vya hiari na maelezo ya title. Picha zilizokwisha kusajiliwa hutumia rasimu na historia ya Tendua za pamoja.
+4134	Kimo kwa pikseli (acha tupu kwa otomatiki)
+4135	Kuleta au kusajili picha husasisha manifesti ya EPUB na kutekeleza rasimu halali zinazosubiri kama hatua tofauti ya Tendua. Rasimu batili huzuia uletaji na hubaki kama zilivyo.
+4136	Upana kwa pikseli (acha tupu kwa otomatiki)
+4137	Leta faili ya picha
+4138	Faharasa katika {0} tayari ina istilahi hii, yenye vionyesha mahali: {1}; tukio hili linakuwa linalofuata.
+4139	Kiingizo kipya cha istilahi hii kinaongezwa kwenye faharasa katika {0}.
+4140	Istilahi ya faharasa
+4141	Ingiza
+4142	Ingiza jedwali
+4143	Ingiza rejeleo
+4144	Ingiza au uhariri tanbihi
+4145	Ingiza au uhariri picha
+4146	Ingiza au uhariri alama ya ukurasa
+4147	Ingiza au uhariri jedwali
+4148	Kitabu hakina vichwa, vielelezo, majedwali au nanga zenye ID ya pekee.
+4149	Ingiza alama tupu ya kisemantiki bila kuongeza nafasi au maandishi yanayoonekana. Hariri lebo yake iliyochapwa na ID yake ya pekee ya XML. Viungo vya ndani vya XML vilivyobadilishwa jina husasishwa pamoja; rasimu halali huwa hatua tofauti ya Tendua.
+4150	ID ya alama (jina la XML)
+4151	Lebo ya ukurasa uliochapwa
+4152	Wasifu wa uthibitishaji unaotumika hauruhusu vipengele au atributi zinazohitajika kwa tanbihi hii.
+4153	Wasifu wa uthibitishaji unaotumika hauruhusu vipengele vya picha vyenye atributi za chanzo na maandishi mbadala.
+4154	Wasifu unaotumika hauruhusu vipengele au atributi zinazohitajika kwa alama hii ya ukurasa.
+4155	Weka namba upya
+4156	Nanga
+4157	Rejeleo mtambuko
+4158	Upangiliaji wa picha
+4159	Kiingizo cha faharasa
+4160	Unganisha seli
+4161	Weka namba upya za tanbihi
+4162	Gawa seli
+4163	Jedwali kutoka ubao wa kunakili
+4164	Maelezo mafupi
+4165	Safu wima
+4166	Safu mlalo, safu wima, vichwa na maelezo mafupi hutumia historia ya pamoja ya Tendua ya rasimu. Maudhui ya seli zilizounganishwa, makundi ya safu mlalo na uhusiano wa vichwa huhifadhiwa pale seli zinapobaki. Kufuta safu mlalo au safu wima huondoa seli zake zisizoshirikiwa. Miundo isiyotumika hapa hubaki inapatikana katika Msimbo.
+4167	Tumia safu mlalo ya kwanza kama vichwa vya safu wima
+4168	Weka kiteuzi katika aya au kichwa. Jedwali jipya la kisemantiki la XHTML huingizwa baada yake.
+4169	Kitendo cha jedwali
+4170	Safu mlalo
+4171	Jedwali lenye safu mlalo: {0} na safu wima: {1}; seli iliyochaguliwa inaanzia safu mlalo {2}, safu wima {3}.
+4172	Washa au uzime safu wima ya kichwa ya jedwali
+4173	Washa au uzime safu mlalo ya kichwa ya jedwali
+4174	Malengwa ya ID yaliyopo katika rasimu za sasa
+4175	Ingiza au uhariri kiungo
+4176	Chagua ID iliyopo au uandike rejeleo la ndani ya kitabu au URL ya http, https, mailto au tel. Malengwa ya ndani huthibitishwa dhidi ya rasimu za sasa. Mabadiliko hutumia rasimu na historia ya Tendua za pamoja.
+4177	Rejeleo la kiungo
+4178	#id-iliyopo, sura.xhtml#id-iliyopo au https://example.com
+4179	Wasifu wa uthibitishaji unaotumika hauruhusu viungo vipya au vilivyobadilishwa. Unaweza kuondoa kiungo kilichopo huku ukihifadhi maandishi yake na atributi za mwandishi.
+4180	Ondoa kiungo
+4181	Tanbihi ya mwisho imeingizwa; maandishi yake yako katika {0}.
+4182	Muktadha wa tanbihi umebadilika wakati kihariri kilikuwa wazi. Uhariri wako mpya zaidi umehifadhiwa.
+4183	Rejeleo la tanbihi, maandishi yake na viungo vya kurudi vimesasishwa.
+4184	“{0}” imeongezwa kwenye faharasa katika {1}.
+4185	Faharasa imezalishwa upya katika {1}. Viingizo: {0}.
+4186	Faharasa katika {1} itakuwa na viingizo: {0}. Matukio yenye alama yanayoongezwa: {2}; vionyesha mahali visivyo na tukio vinavyoondolewa: {3}.
+4187	{0}  ({1})
+4188	Nenda mahali hapo
+4189	Kiingizo hiki hakielekezi mahali popote penye alama. Kinahifadhiwa kama kilivyoandikwa.
+4190	Faharasa
+4191	Mahali hapa hapapatikani katika rasimu ya sasa ya {0}. Sahihisha au utekeleze rasimu.
+4192	Mahali penye alama
+4193	Inasoma faharasa…
+4194	Faharasa katika {1} ni ya kisasa. Viingizo: {0}.
+4195	Viingizo vya faharasa
+4196	Kitabu hakina istilahi ya faharasa yenye alama. Tia istilahi alama kwanza kwa Tia alama ya faharasa.
+4197	Ungependa kuondoa rejeleo {0}? Ndilo rejeleo la mwisho la dokezo lake, kwa hiyo maandishi ya dokezo katika {1} yatafutwa pia: “{2}”. Tendua hurejesha yote mawili.
+4198	Ungependa kuondoa rejeleo {0} na kiungo chake cha kurudi? Maandishi ya dokezo yatabaki kwa marejeleo yake mengine: {1}.
+4199	Ingiza faharasa
+4200	Wasifu wa uthibitishaji unaotumika hauruhusu kipengele cha picha au atributi zilizoombwa.

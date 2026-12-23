@@ -223,7 +223,7 @@
 4123	Bezeichnung des Rückverweises
 4124	Fußnotentext
 4125	Erstellen oder bearbeiten Sie Verweis, Text und gegenseitige Rückverweise der Anmerkung zusammen. Gültige ausstehende Entwürfe werden zuerst als eigener Rückgängig-Schritt angewendet. Vorhandene Inline-Formatierung und IDs bleiben erhalten.
-4126	Die Nummern folgen der Lesereihenfolge des Spine; eine mehrfach verwiesene Anmerkung behält eine Nummer, und ihre Rückverweise zeigen sie. Deaktivieren Sie eine Zeile, um ihre Bezeichnung zu behalten. Zeichen ohne Ziffern werden nie geändert.
+4126	Die Nummern folgen der Lesereihenfolge des Spine; eine Anmerkung mit mehreren Verweisen behält eine Nummer, und ihre Rückverweise zeigen sie. Deaktivieren Sie eine Zeile, um ihre Bezeichnung zu behalten. Symbole ohne Ziffern werden nie geändert.
 4127	{0}: {1} → {2} (Rückverweise: {3})
 4128	Nummerierte Verweise in Lesereihenfolge: {0}; geänderte Bezeichnungen: {1}.
 4129	Bezeichnung des Verweises

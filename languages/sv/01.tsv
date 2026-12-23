@@ -11,7 +11,7 @@
 11	Stilåtgärder
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Selektor
-14	Föreslagna ändringar: {0}. Markerade element: {1}. Ändrade dokument: {2}. Ändringar som en stilmall åsidosätter: {3}.
+14	Föreslagna ändringar: {0}. Valda element: {1}. Ändrade dokument: {2}. Ändringar som en stilmall åsidosätter: {3}.
 15	Reglerna körs i den ordning de står. Varje regel ändrar attributet style för de element som dess selektor väljer i revisionens innehållsdokument. Ingen stilmall redigeras och inget läses in eller körs. En testkörning ändrar ingenting. Tillämpa skriver de accepterade ändringarna i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
 16	Den aktiva valideringsprofilen tillåter inte infogade stilar, så Tillämpa kommer att nekas. Tillåt dem först i valideringsprofilen.
 17	attributet style
@@ -22,7 +22,7 @@
 22	Åtgärd
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selektor eller XPath
-25	Föreslagna ändringar: {0}. Markerade element: {1}. Ändrade dokument: {2}. Ändringar som skulle bryta en länk: {3}.
+25	Föreslagna ändringar: {0}. Valda element: {1}. Ändrade dokument: {2}. Ändringar som skulle bryta en länk: {3}.
 26	Reglerna körs i den ordning de står. Varje regel väljer element i brödtexten i revisionens innehållsdokument med en CSS-selektor eller med ett XPath-uttryck som börjar med ett snedstreck (elementnamn får prefixet h:). Regeln byter namn på elementen, omsluter dem, tar bort deras omslutning, tar bort dem eller ändrar ett attribut. Selektorerna läser dokumenten som de är innan någon regel körs. Skript, händelsehanterare, inbäddat innehåll och externa referenser nekas, och en ändring som skulle bryta en länk kan inte accepteras. En testkörning ändrar ingenting. Tillämpa skriver de accepterade ändringarna i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
 27	(borttaget)
 28	Mål
