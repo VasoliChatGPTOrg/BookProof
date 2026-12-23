@@ -218,10 +218,7 @@ internal sealed partial class SingleViewSuite
             true,
             ( view, host, studio ) =>
     {
-        foreach ( var ( workspace, pane ) in new[]
-        {
-            ( "review", "issues" ), ( "publishing", "publication" )
-        } )
+        foreach ( var ( workspace, pane ) in new[] { ( "review", "issues" ), ( "publishing", "publication" ) } )
         {
             Wait( () => studio.ExecuteAsync( "workspace-" + workspace ) );
             var idle = studio.WhenIdleAsync();

@@ -1,9 +1,4 @@
-using Vipl.BookProof.EpubStructure;
-using Vipl.BookProof.EpubStructure.Localization;
 using Vipl.BookProof.Projects.Localization;
-using Vipl.BookProof.Proofing.Localization;
-using Vipl.BookProof.Publishing;
-using Vipl.BookProof.Reading.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -42,18 +37,18 @@ public sealed partial class ProofingChecks
         Execute( studio, "workspace-review", "toggle-panel:annotations" );
         studio.UpdateLayout();
         var add = studio.Commands[ "annotate-note" ].OfType<Button>().Single( button => studio.InspectorHost.IsVisualAncestorOf( button ) );
-        Assert.Equal( ReadingText.SelectTextToAnnotate, Assert.Throws<InvalidDataException>( Press ).Message );
+        Assert.Equal( ReadingText.SelectTextToAnnotate, Assert.Throws<InvalidDataException>( AddComment ).Message );
         Assert.Empty( studio.State.Annotations );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "stands", 0 );
         code.Select( code.CaretOffset, "stands".Length );
         Dispatcher.UIThread.RunJobs();
         studio.DialogAnswers.AnnotationNote = ( _, _, _ ) => Task.FromResult<AnnotationNoteChoice?>( new( "Check the verb", "green" ) );
-        Press();
+        AddComment();
         Assert.True( studio.State.Annotations.Single() is { Excerpt: "stands", Note: "Check the verb" } && !studio.Session.HasDrafts, studio.GlobalStatus.Text ?? "" );
         studio.CloseTestSession();
         return;
 
-        void Press()
+        void AddComment()
         {
             add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             PumpCommand( studio );
@@ -110,11 +105,7 @@ public sealed partial class ProofingChecks
         Settle( studio );
         Assert.True( ReferenceEquals( session, studio.Session ) && studio.CommandUnavailable( "export" ) is null, studio.CommandUnavailable( "export" ) );
         var path = Path.Combine( TempDirectory, "three-workspaces.epub" );
-        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
-        Find<Button>( studio, "StudioPublicationExport" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        WaitForUi( () => File.Exists( path ), () => studio.GlobalStatus.Text ?? "" );
-        Settle( studio );
-        var exported = Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
+        var exported = ExportFromPublicationPanel( studio, path );
         Assert.True( Preserved( exported, Snapshot( session.Project.After! ) ), "The exported book differs from the revision" );
 
         for ( var step = session.HistoryCount; step > history; step -- )

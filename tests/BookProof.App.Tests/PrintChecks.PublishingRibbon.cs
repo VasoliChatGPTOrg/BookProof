@@ -83,16 +83,9 @@ public sealed partial class PrintChecks
         var shown = studio.ShownPublicationReadiness!;
         var directory = Directory.CreateTempSubdirectory( "bookproof-publication-" ).FullName;
         var path = Path.Combine( directory, "published.epub" );
-        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
-        var export = Find<Button>( studio, "StudioPublicationExport" );
-        Assert.True( export.IsEnabled, "The panel does not offer Export for a validated revision: " + studio.CommandUnavailable( "export" ) );
-        export.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        // The export writes through a temporary file and moves it into place, so the file appears only once it is whole.
-        WaitForUi( () => File.Exists( path ), () => studio.GlobalStatus.Text ?? "" );
-        Settle( studio );
 
         // The exported file opens in a new window as any EPUB would, which reads its readiness the same way.
-        var reopenedStudio = OpenRevision( Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult() );
+        var reopenedStudio = OpenRevision( ExportFromPublicationPanel( studio, path ) );
         var reopened = reopenedStudio.Session.Project.After!;
         var again = reopenedStudio.ReadPublicationReadiness();
         reopenedStudio.CloseTestSession();
