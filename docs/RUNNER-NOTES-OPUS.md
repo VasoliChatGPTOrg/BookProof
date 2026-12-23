@@ -27,6 +27,15 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the focus ring stands where the platform does not cut it off (#57)
+
+- **Found** in the pictures for #414: a toggle command that had the focus showed a dot at one corner. QUALITY-01 (2beb37dd8) asks for one accent ring at every control.
+- **Cause.** The ring stood two pixels outside its control. The platform clips it to the bounds of every control that clips its own content, so toggle commands, rows of lists, the slider, the splitter
+  and the text of Design had no visible ring. The check of that time asked only whether the ring exists.
+- **Now** the ring stands inside the control. `FocusRingIsSeen` compares the pixels at the four sides of one control of every kind before and after it takes the focus. With the old ring a toggle
+  command changed 8, 0, 8 and 0 percent of its sides.
+- The approved pictures show no control with this ring, so they stay as they are.
+
 ## 2026-12-23 — a turn shows whole lines, whole bands and every sheet (#434)
 
 - **Assignment.** Claimed on #675 (7980459958) with the rest of #414. Columns, the clean screen and the theme canvas were on main (fe20bdb8, 4e1287e8, 4aba500d).
