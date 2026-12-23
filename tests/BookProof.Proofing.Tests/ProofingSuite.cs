@@ -60,6 +60,10 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         var published = 0;
         var results = new ProofingResults( registry, () => published ++ );
         var ( issue, scope ) = ProofingSection( session );
+        var other = issue with
+        {
+            Evidence = "Another finding at the same position"
+        };
         var changed = scope with
         {
             Sources = [ new( Chapter, "cdx", 0, 3, [] ) ]
@@ -81,11 +85,11 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         var before = published;
         Assert.False( results.Publish( late, changed, new(), [ issue ] ) );
         Assert.True( published == before );
-        Assert.True( results.Publish( latest, scope, new(), [ issue ] ) );
+        Assert.True( results.Publish( latest, scope, new(), [ issue, other, issue ] ) );
         Assert.True( published == before + 1 );
-        Assert.True( !results.Current( session )!.Findings.Any() && results.Ignored( session ).Single().Finding == issue );
-        Assert.True( results.Publish( Begin(), changed, new(), [ issue ] ) );
-        Assert.True( results.Current( session )!.Open.Single() == issue && !results.Ignored( session ).Any() );
+        Assert.True( results.Current( session )!.Open is [ var listed ] && listed == other && results.Ignored( session ).Single().Finding == issue );
+        Assert.True( results.Publish( Begin(), changed, new(), [ issue, other, issue ] ) );
+        Assert.True( results.Current( session )!.Open.SequenceEqual( [ issue, other, issue ] ) && !results.Ignored( session ).Any() );
         results.Clear( session );
         Assert.True( results.Current( session ) is null );
         return;
