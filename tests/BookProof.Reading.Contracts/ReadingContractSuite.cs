@@ -371,12 +371,13 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
     internal static Task CheckFonts()
     {
         const int trueTypeVersion = 0x00010000;
+        var assets = new StandardAssetLoader();
         foreach ( var font in new[]
         {
             "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono"
         } )
         {
-            using var stream = AssetLoader.Open( new( $"avares://BookProof.UI/Assets/Fonts/{font}.ttf" ) );
+            using var stream = assets.Open( new( $"avares://BookProof.UI/Assets/Fonts/{font}.ttf" ) );
             var version = new byte[ sizeof( int ) ];
             stream.ReadExactly( version );
             Check( BinaryPrimitives.ReadInt32BigEndian( version ) == trueTypeVersion, font );
