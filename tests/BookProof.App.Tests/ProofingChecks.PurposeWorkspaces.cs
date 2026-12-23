@@ -42,8 +42,8 @@ public sealed partial class ProofingChecks
         Execute( studio, "workspace-review", "toggle-panel:annotations" );
         studio.UpdateLayout();
         var add = studio.Commands[ "annotate-note" ].OfType<Button>().Single( button => studio.InspectorHost.IsVisualAncestorOf( button ) );
-        Press();
-        Assert.True( studio.State.Annotations.IsEmpty && studio.GlobalStatus.Text == ReadingText.SelectTextToAnnotate, "Without a selection: " + studio.GlobalStatus.Text );
+        Assert.Equal( ReadingText.SelectTextToAnnotate, Assert.Throws<InvalidDataException>( Press ).Message );
+        Assert.Empty( studio.State.Annotations );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "stands", 0 );
         code.Select( code.CaretOffset, "stands".Length );
         Dispatcher.UIThread.RunJobs();
