@@ -4,25 +4,23 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, int BlockIndex, int Start, int End )
 {
     /// <summary>
-    /// The block ranges of a resource's annotations in a Design model built from its current source. An annotation whose text is
+    /// The block ranges of a resource's annotations in a Design model, with the text typed into it so far. An annotation whose text is
     /// gone has no span; one that crosses blocks has a span in each.
     /// </summary>
-    internal static IEnumerable<AnnotationSpan> Project( DesignDocument model, BookSide side, string path, IEnumerable<ReadingAnnotation> annotations )
+    internal static IEnumerable<AnnotationSpan> Project( DesignDocument model, IEnumerable<ReadingAnnotation> annotations )
     {
         string? source = null;
         foreach ( var annotation in annotations )
         {
-            var place = ReadingAnnotations.Resolve( annotation, source ??= model.Source );
+            var place = ReadingAnnotations.Resolve( annotation, source ??= model.CurrentSource );
             if ( place.State == BookmarkState.Missing )
                 continue;
-            var start = model.LocationAtSource( side, path, place.Offset );
-            var end = model.LocationAtSource( side, path, place.Offset + place.Length );
-            if ( start.BlockIndex is not { } first || end.BlockIndex is not { } last )
+            if ( model.TextAtCurrentSource( place.Offset ) is not { } start || model.TextAtCurrentSource( place.Offset + place.Length ) is not { } end )
                 continue;
-            for ( var block = first; block <= last; block ++ )
+            for ( var block = start.Block; block <= end.Block; block ++ )
             {
-                var from = block == first ? start.TextOffset : 0;
-                var to = block == last ? end.TextOffset : model.Blocks[ block ].TextContent.Length;
+                var from = block == start.Block ? start.TextOffset : 0;
+                var to = block == end.Block ? end.TextOffset : model.Blocks[ block ].TextContent.Length;
                 if ( to > from )
                 {
                     yield return new( annotation, block, from, to );

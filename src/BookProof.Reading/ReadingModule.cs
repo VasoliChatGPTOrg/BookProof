@@ -28,6 +28,7 @@ public sealed class ReadingModule : IBookProofModule, ILocalizedModule, IStyledM
             var preferences = provider.GetRequiredService<IWorkspacePreferences>();
             return new ReadingPreferenceStore( preferences.PathFor( "reading.json" ) );
         } );
+        services.AddSingleton( provider => new InkBrushStore( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "ink.json" ) ) );
         services.AddSingleton<IPresentationCommands, ReadingPreferenceCommands>();
         services.AddScoped<ISessionParticipant<EditingSession>, BookmarkSession>();
         services.AddScoped<ISessionParticipant<EditingSession>, AnnotationSession>();

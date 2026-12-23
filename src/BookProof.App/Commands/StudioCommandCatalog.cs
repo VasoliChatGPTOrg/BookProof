@@ -138,6 +138,7 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( BookmarkCommands.Definitions, ShellText.View, true ),
         .. Groups.Entries( AnnotationCommands.Creation, ReadingText.RibbonAnnotations, true ),
         .. Groups.Entries( InkCommands.Definitions, ReadingText.RibbonAnnotations ),
+        .. Groups.Entries( InkBrushCommands.Definitions, ReadingText.RibbonAnnotations ),
         .. Groups.Entries( AnnotationCommands.Selection, ReadingText.RibbonAnnotations, true ),
         .. Groups.Entries( AnnotationDisplayCommands.Visibility, ReadingText.RibbonAnnotations ),
         .. Groups.Entries( AnnotationDisplayCommands.Margins, ReadingText.RibbonAnnotations ),

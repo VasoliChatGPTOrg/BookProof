@@ -22,6 +22,12 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>Референцу слике за {0} погледајте у Коду.</value>
   </data>
+  <data name="InkNeedsText" xml:space="preserve">
+    <value>На овој страници нема текста ни слике уз које би мастило стајало.</value>
+  </data>
+  <data name="InkSurface" xml:space="preserve">
+    <value>Мастило на страници</value>
+  </data>
   <data name="MediaUnavailable" xml:space="preserve">
     <value>Није могуће приказати {0}.</value>
   </data>
@@ -308,10 +314,10 @@
     <value>Селекција мора остати у једном XHTML ресурсу.</value>
   </data>
   <data name="InkDrawingOn" xml:space="preserve">
-    <value>Цртање је укључено: превуците преко текста у приказу Дизајн да бисте цртали. Поново изаберите алат да бисте бирали текст као обично.</value>
+    <value>Цртање је укључено: цртајте било где на страници у приказу Дизајн. Поново изаберите алат да бисте бирали текст као обично.</value>
   </data>
   <data name="InkEraserOn" xml:space="preserve">
-    <value>Гумица је укључена: кликните на потез у приказу Дизајн да бисте га обрисали целог. Поново изаберите гумицу за крај.</value>
+    <value>Гумица је укључена: кликните на потез у приказу Дизајн или превуците преко више њих да бисте их обрисали целе. Поново изаберите гумицу за крај.</value>
   </data>
   <data name="InkModeOff" xml:space="preserve">
     <value>Цртање је искључено; показивач бира текст.</value>

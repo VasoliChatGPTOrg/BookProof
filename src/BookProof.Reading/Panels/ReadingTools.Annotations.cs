@@ -3,15 +3,20 @@ namespace Vipl.BookProof.Reading;
 /// <summary>
 /// The reader's annotations: highlights, underlines and notes on source ranges, owned by the project and never written into the
 /// book. Each change is one Undo step; Design and Code draw them, the annotations tool lists, filters and opens them, and notes
-/// can stand in the margins beside the reading text.
+/// can stand in the margins beside the reading text. The list also has a row for the ink of every block (#439), which is where ink
+/// whose text has changed can still be seen and removed.
 /// </summary>
 public sealed partial class ReadingTools
 {
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
-    private ImmutableArray<ReadingAnnotation> _listedAnnotations;
+
+    /// <summary>What the list shows: the marks, and the text of every resource that has some.</summary>
+    private ( ImmutableArray<ReadingAnnotation> Annotations, ImmutableArray<InkStroke> Ink, ImmutableArray<string?> Sources ) _listed;
 
     private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
+
+    private BlockInk? SelectedInk => ( _annotationList?.SelectedItem as ViewChoice<BlockInk> )?.Value;
 
     private AnnotationSession? ActiveAnnotations => host.Scope?.Find<AnnotationSession>();
 
@@ -38,32 +43,46 @@ public sealed partial class ReadingTools
         }
     }
 
-    private async Task RemoveSelectedAnnotationAsync()
+    private async Task RemoveSelectedMarkAsync()
     {
         if ( SelectedAnnotation is { } selected && ActiveAnnotations?.Remove( selected ) == true )
         {
             await ReportAnnotationChangeAsync( null, ControlsText.Format( ReadingText.AnnotationRemoved, selected.Text ) );
         }
+        else if ( SelectedInk is { } ink && ActiveAnnotations?.Remove( ink ) == true )
+        {
+            await ReportAnnotationChangeAsync( null, ControlsText.Format( ReadingText.InkRemoved, Named( ink ) ) );
+        }
     }
 
-    /// <summary>Opens the annotation's resource and selects its text where it is now; text that is gone is reported, not guessed.</summary>
-    private async Task GoToSelectedAnnotationAsync()
+    private Task GoToSelectedMarkAsync()
     {
-        if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } annotation || !view.Owns( annotation ) )
+        if ( ActiveAnnotations is not { } view )
+            return Task.CompletedTask;
+        if ( SelectedInk is { } ink )
+            return GoToMarkAsync( ink.Side, ink.Path, PlaceOf( ink ), Named( ink ), ReadingText.InkOpened, () => view.Owns( ink ) );
+        return SelectedAnnotation is { } annotation
+            ? GoToMarkAsync( annotation.Side, annotation.Path, PlaceOf( annotation ), annotation.Text, ReadingText.AnnotationOpened, () => view.Owns( annotation ) )
+            : Task.CompletedTask;
+    }
+
+    /// <summary>Opens the resource of a mark and selects its text where it is now; text that is gone is reported, not guessed.</summary>
+    private async Task GoToMarkAsync( BookSide side, string path, BookmarkPlace place, string text, string opened, Func<bool> owned )
+    {
+        if ( !owned() )
             return;
-        var place = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) );
         if ( place.State == BookmarkState.Missing )
         {
-            host.ShowStatus( ControlsText.Format( ReadingText.AnnotationTextMissing, annotation.Text, annotation.Path ) );
+            host.ShowStatus( ControlsText.Format( ReadingText.AnnotationTextMissing, text, path ) );
             return;
         }
 
-        if ( await host.RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
+        if ( await host.RevealSourceRangeAsync( new DocumentLocation( side, path )
         {
             SourceOffset = place.Offset
-        }, place.Length, () => view.Owns( annotation ) ) )
+        }, place.Length, owned ) )
         {
-            host.ShowStatus( place.State == BookmarkState.Ambiguous ? ReadingText.AnnotationAmbiguous : ControlsText.Format( ReadingText.AnnotationOpened, annotation.Text ) );
+            host.ShowStatus( place.State == BookmarkState.Ambiguous ? ReadingText.AnnotationAmbiguous : ControlsText.Format( opened, text ) );
         }
     }
 
@@ -101,13 +120,22 @@ public sealed partial class ReadingTools
         return true;
     }
 
+    /// <summary>Follows the marks and the text they stand on, so a mark that has lost its text says so at once.</summary>
     internal void RefreshAnnotations( WorkspaceState state )
     {
-        if ( state.Annotations != _listedAnnotations )
+        if ( state.Annotations != _listed.Annotations || state.Ink != _listed.Ink || !MarkedSources( state ).SequenceEqual( _listed.Sources ) )
         {
             ShowAnnotationList();
         }
     }
+
+    private ImmutableArray<string?> MarkedSources( WorkspaceState state ) =>
+    [
+        .. state.Annotations.Select( mark => ( mark.Side, mark.Path ) )
+            .Concat( state.Ink.Select( stroke => ( stroke.Side, stroke.Path ) ) )
+            .Distinct()
+            .Select( resource => CurrentResourceText( resource.Side, resource.Path ) )
+    ];
 
     internal StackPanel AnnotationsPanelContent()
     {
@@ -141,34 +169,58 @@ public sealed partial class ReadingTools
         };
     }
 
-    /// <summary>The annotations matching the filter in the order they were made, each with its state and note, keeping the selection.</summary>
+    /// <summary>The marks matching the filter in the order they were made, annotations before ink, each with its state, keeping the selection.</summary>
     private void ShowAnnotationList( string? select = null )
     {
         if ( _annotationList is null )
             return;
         var filter = _annotationFilter?.Text;
+        var ( former, current ) = ( _listed, SelectedAnnotation?.Id ?? SelectedInk?.Strokes[ 0 ].Id );
         // Updating ItemsSource can raise SelectionChanged and synchronously request another refresh.
-        _listedAnnotations = State.Annotations;
-        var rows = _listedAnnotations
+        _listed = ( State.Annotations, State.Ink, MarkedSources( State ) );
+        var annotations = _listed.Annotations
             .Where( annotation => ReadingAnnotations.Matches( annotation, filter ) )
             .Take( ReadingAnnotations.MaximumListed )
-            .Select( annotation => new ViewChoice<ReadingAnnotation>( annotation, AnnotationCaption( annotation ) ) )
-            .ToArray();
-        var selected = select ?? SelectedAnnotation?.Id;
-        _annotationList.ItemsSource = rows;
-        _annotationList.SelectedItem = rows.FirstOrDefault( row => row.Value.Id == selected );
+            .Select( annotation => ( Key: annotation.Id, Row: ( object ) new ViewChoice<ReadingAnnotation>( annotation, AnnotationCaption( annotation ) ) ) );
+        var ink = BlockInk.Read( _listed.Ink, CurrentResourceText )
+            .Select( block => new ViewChoice<BlockInk>( block, InkCaption( block ) ) )
+            .Where( row => string.IsNullOrWhiteSpace( filter ) || row.Caption.Contains( filter.Trim(), StringComparison.CurrentCultureIgnoreCase ) )
+            .Take( ReadingAnnotations.MaximumListed )
+            .Select( row => ( Key: row.Value.Strokes[ 0 ].Id, Row: ( object ) row ) );
+        ImmutableArray<( string Key, object Row )> rows = [ .. annotations, .. ink ];
+        var selected = select ?? current;
+        // Typing in a chapter with marks changes a row only when its mark is lost or found again. Until then the list stays where it was scrolled to.
+        if ( selected == current && _listed.Annotations == former.Annotations && _listed.Ink == former.Ink &&
+             rows.Select( row => row.Row.ToString() ).SequenceEqual( _annotationList.Items.Select( row => row!.ToString() ) ) )
+            return;
+        _annotationList.ItemsSource = rows.Select( row => row.Row ).ToArray();
+        _annotationList.SelectedItem = rows.FirstOrDefault( row => row.Key == selected ).Row;
     }
 
-    private string AnnotationCaption( ReadingAnnotation annotation )
+    private BookmarkPlace PlaceOf( ReadingAnnotation annotation ) => ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) );
+
+    private BookmarkPlace PlaceOf( BlockInk ink ) => ReadingInk.Resolve( ink.Strokes[ 0 ], CurrentResourceText( ink.Side, ink.Path ) );
+
+    private string AnnotationCaption( ReadingAnnotation annotation ) => Caption( PlaceOf( annotation ),
+        AnnotationNoteDialog.AnnotationColorLabel( annotation.Color ),
+        annotation.Text,
+        annotation.Note,
+        annotation.Path );
+
+    private static string InkCaption( BlockInk ink ) => Caption( ink.Place, ControlsText.Format( ReadingText.InkListEntry, ink.Strokes.Length ), Named( ink ), ink.Path );
+
+    private static string Named( BlockInk ink ) => string.IsNullOrWhiteSpace( ink.Text ) ? ReadingText.InkOnPicture : ink.Text;
+
+    /// <summary>One row of the list: what the mark is, and how surely its text is found.</summary>
+    private static string Caption( BookmarkPlace place, params string?[] parts )
     {
-        var state = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) ).State switch
+        var state = place.State switch
         {
             BookmarkState.Missing => ReadingText.BookmarkMissing,
             BookmarkState.Ambiguous => ReadingText.BookmarkAmbiguous,
             BookmarkState.Moved => ReadingText.BookmarkMoved,
             _ => null
         };
-        string?[] parts = [ AnnotationNoteDialog.AnnotationColorLabel( annotation.Color ), annotation.Text, annotation.Note, annotation.Path, state ];
-        return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
+        return string.Join( " · ", parts.Append( state ).Where( part => !string.IsNullOrWhiteSpace( part ) ) );
     }
 }

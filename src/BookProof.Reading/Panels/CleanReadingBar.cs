@@ -1,0 +1,29 @@
+using Vipl.BookProof.DocumentSurfaces;
+
+namespace Vipl.BookProof.Reading;
+
+/// <summary>
+/// The commands that a reader needs while only the book shows (#439): the marks, a note, the drawing tools, Undo and the way back. The bar stands back in the
+/// corner until the pointer or the focus is on it.
+/// </summary>
+public static class CleanReadingBar
+{
+    public static Control Create( Func<string, string> title, Func<string, string, string, bool, Button> command )
+    {
+        Border bar = new()
+        {
+            Classes = { StudioClasses.CleanReadingBar },
+            Child = Row( [
+                Tool( AnnotationDisplayCommands.Show, "eye", true ),
+                Tool( AnnotationCommands.Note, "comment", false ),
+                .. InkCommands.Definitions.Select( tool => Tool( tool.Id, tool.Icon, true ) ),
+                Tool( "undo", "undo", false ),
+                command( ReadingNavigationCommands.Clean, ReadingText.CleanReadingLeave, "close", false )
+            ] )
+        };
+        Describe( bar, ReadingText.CleanReadingTools );
+        return bar;
+
+        Button Tool( string id, string icon, bool checkable ) => command( id, title( id ), icon, checkable );
+    }
+}

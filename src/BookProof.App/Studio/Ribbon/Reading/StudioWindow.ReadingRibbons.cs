@@ -18,6 +18,8 @@ public sealed partial class StudioWindow
 
         public INameScope Names => Window._names;
 
+        public InkBrushCommands Ink => Window.InkBrush;
+
         public void RegisterRefresh( Action refresh ) => Window._ribbonChoices.OnRefresh( refresh );
 
         public ScrollViewer? Scroll( BookSide side ) => Window.Views[ side ].DesignScroll;

@@ -37,6 +37,7 @@ internal sealed class StudioRuntime : IDisposable
     internal InterfaceLanguageSetting UiLanguage { get; }
     internal IReadOnlyList<IPresentationCommands> PresentationCommands { get; }
     internal ReadingPreferenceStore Reading { get; }
+    internal InkBrushStore InkBrushes { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal NamedLayoutStore NamedLayouts { get; }
     internal CustomWorkspaceStore CustomWorkspaces { get; }
@@ -93,6 +94,7 @@ internal sealed class StudioRuntime : IDisposable
         Appearance = provider.GetRequiredService<StudioAppearance>();
         PresentationCommands = [ .. provider.GetServices<IPresentationCommands>() ];
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
+        InkBrushes = provider.GetRequiredService<InkBrushStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
         CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();

@@ -21,6 +21,12 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>See the image reference for {0} in Code.</value>
   </data>
+  <data name="InkNeedsText" xml:space="preserve">
+    <value>This page has no text or picture for ink to stand on.</value>
+  </data>
+  <data name="InkSurface" xml:space="preserve">
+    <value>Ink on the page</value>
+  </data>
   <data name="MediaUnavailable" xml:space="preserve">
     <value>Cannot display {0}.</value>
   </data>
@@ -307,10 +313,10 @@
     <value>This selection must stay in one XHTML resource.</value>
   </data>
   <data name="InkDrawingOn" xml:space="preserve">
-    <value>Drawing is on: drag over the text in Design to draw. Choose the tool again to select text as usual.</value>
+    <value>Drawing is on: draw anywhere on the page in Design. Choose the tool again to select text as usual.</value>
   </data>
   <data name="InkEraserOn" xml:space="preserve">
-    <value>The eraser is on: click a stroke in Design to erase it whole. Choose the eraser again to stop.</value>
+    <value>The eraser is on: click a stroke in Design or drag across several to erase them whole. Choose the eraser again to stop.</value>
   </data>
   <data name="InkModeOff" xml:space="preserve">
     <value>Drawing is off; the pointer selects text.</value>
