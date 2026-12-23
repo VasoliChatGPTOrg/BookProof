@@ -83,3 +83,11 @@ test('native planning keeps every miss, supports full rebuild and fails closed o
   await assert.rejects(nativePlan(matrix, [], 'image', list), /Missing contract package/);
   await assert.rejects(nativePlan([], modules, 'image', list), /empty/i);
 });
+
+// #675. Only Reading needs to replace older TRX-only cache entries.
+test('Reading composition evidence has a separate cache key from legacy contract results', () => {
+  const contract = {key: 'unchanged', dependencies: []};
+  const original = evidenceKey(contract, []);
+  assert.equal(evidenceKey({...contract, id: 'document-design'}, []), original);
+  assert.notEqual(evidenceKey({...contract, id: 'reading-edition'}, []), original);
+});

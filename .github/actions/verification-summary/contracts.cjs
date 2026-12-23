@@ -22,6 +22,8 @@ function nativeKey(owner, modules) {
 
 function evidenceKey(contract, modules) {
   const inputs = [contract.key, [...verifiedPackages(contract.dependencies, modules)].sort()];
+  // #675. Older Reading receipts contain only TRX files. Other contracts retain their existing keys.
+  if (contract.id === 'reading-edition') inputs.push('reading-manifest-v1');
   return createHash('sha256').update(JSON.stringify(inputs)).digest('hex');
 }
 

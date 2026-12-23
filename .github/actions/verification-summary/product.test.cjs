@@ -6,7 +6,7 @@ const {hash} = require('node:crypto');
 const {mkdir, mkdtemp, readFile, rm, writeFile} = require('node:fs/promises');
 const {tmpdir} = require('node:os');
 const {join} = require('node:path');
-const {resolve, verifyEdition, publish} = require('./product.cjs');
+const {resolve, verifyEdition, verifyReadingReceipt, publish} = require('./product.cjs');
 const registry = require('../../../build/modules.json');
 
 async function fixture(t) {
@@ -116,4 +116,21 @@ test('publish writes the platform manifest and summarizes the verified target', 
   } finally {
     process.chdir(cwd);
   }
+});
+
+// #675. Preserve the actual trimmed Linux run across unrelated Full changes, never a different Reading feed.
+test('Reading evidence retains its origin and rejects stale, incomplete or duplicate package records', () => {
+  const names = registry.contracts.find(item => item.id === 'reading-edition').dependencies;
+  const modules = names.map(id => ({id, version: '1.0.0', sha256: hash('sha256', id)}));
+  const receipt = {schema: 1, edition: 'Reading', platform: 'Reading.Contracts', commit: 'original', version: '1.0.0',
+    targets: {'net11.0/linux-x64': names}, modules};
+  const feed = [...structuredClone(modules), {id: 'BookProof.Module.Print', version: '2.0.0'}];
+  const check = changes => verifyReadingReceipt({...receipt, ...changes}, feed, registry);
+  check({});
+  assert.equal(receipt.commit, 'original');
+  assert.throws(() => check({targets: {'net11.0': names}}), /Invalid Reading/);
+  assert.throws(() => check({modules: modules.slice(1)}), /Incomplete/);
+  assert.throws(() => check({modules: [...modules, modules[0]]}), /mismatch/);
+  feed[0].sha256 = hash('sha256', 'changed');
+  assert.throws(() => check({}), /mismatch/);
 });

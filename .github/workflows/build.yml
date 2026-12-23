@@ -827,12 +827,26 @@ jobs:
             echo "Native libraries — $libraries"
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Verify Reading evidence against the current packages
+        if: matrix.contract.id == 'reading-edition'
+        uses: actions/github-script@v9
+        env:
+          REUSED: ${{ steps.contract-cache.outputs.cache-hit }}
+        with:
+          script: |
+            const file = '.bookproof/contract-reports/reading-edition/reading-composition.json';
+            if (process.env.REUSED !== 'true') require('node:fs').copyFileSync('artifacts/reading-composition.json', file);
+            const receipt = require('./' + file);
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            require('./.github/actions/verification-summary/product.cjs').verifyReadingReceipt(receipt, modules, require('./build/modules.json'));
+            await core.summary.addRaw('Reading contract verified at ' + receipt.commit + ' (build ' + receipt.version + ')').write();
       - name: Retain the trimmed Reading composition
-        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        if: matrix.contract.id == 'reading-edition'
         uses: actions/upload-artifact@v7
         with:
           name: BookProof-Reading-contract-linux-x64
-          path: artifacts/reading-composition.json
+          path: .bookproof/contract-reports/reading-edition/reading-composition.json
+          include-hidden-files: true
           if-no-files-found: error
       - name: Save passing contract evidence
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
