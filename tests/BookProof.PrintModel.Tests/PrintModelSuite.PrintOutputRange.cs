@@ -19,19 +19,24 @@ public sealed partial class PrintModelSuite
         static string Listed( ImmutableArray<int> places ) => string.Join( " ", places.Select( place => ( place + 1 ).ToString( CultureInfo.InvariantCulture ) ) );
     }
 
+    public static TheoryData<string, string> PageRanges =>
+    [
+        ( "5-9, 12", "5–9, 12" ),
+        ( "7", "7" ),
+        ( " 3 \u2013 5 ; 1 ", "1, 3–5" ),
+        ( "18-", "18–20" ),
+        ( "\u22124", "1–4" ),
+        ( "2\n4\r\n6", "2, 4, 6" ),
+        ( "5-8, 4\u20146, 7,", "4–8" ),
+        ( "3\u20113", "3" ),
+        ( "1-20", "1–20" ),
+        ( "1,3,5,7,9,11,13,15,17,19", "1, 3, 5, 7, 9, 11, 13, …, 19" )
+    ];
+
     // Issue #418 ("print ranges"; V17 rangeCustom, "Custom page range"): pages are named by numbers and ranges, with the separators
     // and the dashes a person or a word processor writes. They keep the order of the print, and none is written twice.
     [ Theory( DisplayName = "A custom page range names pages by numbers and ranges, in the order of the print and each once" ) ]
-    [ InlineData( "5-9, 12", "5–9, 12" ) ]
-    [ InlineData( "7", "7" ) ]
-    [ InlineData( " 3 \u2013 5 ; 1 ", "1, 3–5" ) ]
-    [ InlineData( "18-", "18–20" ) ]
-    [ InlineData( "\u22124", "1–4" ) ]
-    [ InlineData( "2\n4\r\n6", "2, 4, 6" ) ]
-    [ InlineData( "5-8, 4\u20146, 7,", "4–8" ) ]
-    [ InlineData( "3\u20113", "3" ) ]
-    [ InlineData( "1-20", "1–20" ) ]
-    [ InlineData( "1,3,5,7,9,11,13,15,17,19", "1, 3, 5, 7, 9, 11, 13, …, 19" ) ]
+    [ MemberData( nameof( PageRanges ) ) ]
     public void NamesPages( string range, string numbers )
     {
         var part = SelectedPages( range ).Of( PrintOfPages( 20 ), PrintPreviewView.Default );
@@ -40,18 +45,19 @@ public sealed partial class PrintModelSuite
         Assert.Equal( numbers == "1–20", part.Whole );
     }
 
+    public static TheoryData<string, string> UnreadableRanges =>
+    [
+        .. new[]
+        {
+            "all", "0", "9-5", "-", "1-2-3", "5\u20139 12", "1.5", "99999999999"
+        }.Select( invalid => ( invalid, invalid ) ),
+        ( "5, x, 9", "x" )
+    ];
+
     // Issue #418 ("print ranges") and #443 (errors at the field): a text that does not name pages is never guessed at or read in
     // part. The first part of it that cannot be read is named, and nothing is written.
     [ Theory( DisplayName = "A custom page range that names no pages writes nothing and names the part that cannot be read" ) ]
-    [ InlineData( "all", "all" ) ]
-    [ InlineData( "0", "0" ) ]
-    [ InlineData( "9-5", "9-5" ) ]
-    [ InlineData( "-", "-" ) ]
-    [ InlineData( "1-2-3", "1-2-3" ) ]
-    [ InlineData( "5, x, 9", "x" ) ]
-    [ InlineData( "5\u20139 12", "5\u20139 12" ) ]
-    [ InlineData( "1.5", "1.5" ) ]
-    [ InlineData( "99999999999", "99999999999" ) ]
+    [ MemberData( nameof( UnreadableRanges ) ) ]
     public void RefusesUnreadablePages( string range, string unread )
     {
         var part = SelectedPages( range ).Of( PrintOfPages( 20 ), PrintPreviewView.Default );
@@ -78,14 +84,19 @@ public sealed partial class PrintModelSuite
         Assert.Null( SelectedPages( "4" ).Of( PrintOfPages( 0 ), PrintPreviewView.Default ).Problem );
     }
 
+    public static TheoryData<string, string, string, string> SheetRanges =>
+    [
+        ( "2-up", "long-edge", "5", "3 4 | 2 of 3 | 5 6 7 8" ),
+        ( "2-up", "manual", "5, 12", "2 3 5 6 | 2 3 of 3 | 5 6 7 8 9 10 11 12" ),
+        ( "2-up", "off", "5", "3 | 3 of 6 | 5 6" ),
+        ( "booklet", "long-edge", "2", "1 2 | 1 of 3 | 1 2 11 12" ),
+        ( "booklet", "long-edge", "3-7", "3 4 5 6 | 2 3 of 3 | 3 4 5 6 7 8 9 10" )
+    ];
+
     // Issue #418 ("print ranges") with #419 (booklet, signatures, manual duplex): on sheets a page is written with the whole sheet
     // that carries it, front and back in the order of printing, since a sheet with one side missing could not be bound.
     [ Theory( DisplayName = "On sheets a range writes both sides of every sheet that carries one of its pages" ) ]
-    [ InlineData( "2-up", "long-edge", "5", "3 4 | 2 of 3 | 5 6 7 8" ) ]
-    [ InlineData( "2-up", "manual", "5, 12", "2 3 5 6 | 2 3 of 3 | 5 6 7 8 9 10 11 12" ) ]
-    [ InlineData( "2-up", "off", "5", "3 | 3 of 6 | 5 6" ) ]
-    [ InlineData( "booklet", "long-edge", "2", "1 2 | 1 of 3 | 1 2 11 12" ) ]
-    [ InlineData( "booklet", "long-edge", "3-7", "3 4 5 6 | 2 3 of 3 | 3 4 5 6 7 8 9 10" ) ]
+    [ MemberData( nameof( SheetRanges ) ) ]
     public void TakesWholeSheets( string imposition, string duplex, string range, string part )
     {
         var print = PrintOfPages( 12, ( "imposition", imposition ), ( "duplex", duplex ) );
