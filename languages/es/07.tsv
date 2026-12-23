@@ -54,8 +54,8 @@
 1854	Esta edición no incluye Buscar.
 1855	EPUB de la Revisión · {0}
 1856	{0}: {1}
-1857	El borrador del código fuente no es válido; la búsqueda en el texto presentado no está disponible.
-1858	La búsqueda en el texto presentado requiere contenido HTML/XHTML.
+1857	El borrador del código fuente no es válido; la búsqueda en el texto representado no está disponible.
+1858	La búsqueda en el texto representado requiere contenido HTML/XHTML.
 1859	EPUB de la Revisión · abra primero una Revisión.
 1860	No hay ningún reemplazo que deshacer en esta vista.
 1861	{0} · {1} · línea {2}
@@ -74,7 +74,7 @@
 1874	No hay ningún PDF asociado al motor de representación.
 1875	No se pudo reservar memoria para la imagen del PDF en pantalla.
 1876	No se pudo descodificar la imagen de la página del PDF.
-1877	Elija una marca impresa del EPUB sin mover ningún documento. Definir / actualizar la ancla a la página física actual del PDF.
+1877	Elija una marca impresa del EPUB sin mover ningún documento. Definir / actualizar la vincula con la página física actual del PDF.
 1878	Anclas de calibración del PDF existentes
 1879	Desfase de reserva
 1880	Incluir el PDF en el grupo sincronizado
@@ -128,7 +128,7 @@
 1928	Verificación con el PDF borrada
 1929	 {0}.
 1930	Ningún PDF cargado. Abra el escaneo de origen como referencia de solo lectura.
-1931	Vista previa del PDF de solo lectura · página física {0} de {1}. {2}. 
+1931	Vista previa de solo lectura del PDF · página física {0} de {1}. {2}. 
 1932	Sin rectángulo de referencia.
 1933	Rectángulo de referencia manual; no se ha registrado ninguna verificación.
 1934	{0} · Página del PDF {1} de {2} · {3}
@@ -235,7 +235,7 @@
 2035	La línea termina con el guion de {0}.
 2036	El primer bloque alcanza el {0:P0} de la longitud mediana de los bloques; el factor de unión de líneas es {1:P0}.
 2037	El bloque siguiente continúa la oración ({0}).
-2038	Un número arábigo solo también puede ser un número de página que el OCR dejó en el texto.
+2038	Un número arábigo aislado también puede ser un número de página que el OCR dejó en el texto.
 2039	La marca no está entre dos párrafos de texto.
 2040	El bloque sigue a un texto cuya oración aún no ha terminado.
 2041	El primer bloque termina sin cerrar su oración ({0}).
@@ -256,7 +256,7 @@
 2056	Poner {0} en cursiva sin sus marcas
 2057	Unir los párrafos divididos por el OCR: {0}
 2058	Unir la palabra dividida {0}
-2059	Conservar el guion de {0} y unir lo dividido
+2059	Conservar el guion de {0} y unir las partes
 2060	Marcar {0} como encabezado de nivel {1}
 2061	Las propuestas heurísticas aceptadas se superponen. Ejecute de nuevo las heurísticas.
 2062	Quitar un párrafo vacío

@@ -54,7 +54,7 @@
 954	{0} · ordre de lecture {1}
 955	Couverture actuelle : {0}
 956	Titre
-957	Contenu de {0} ajouté à la fin de {1} ; tous les liens vers ce contenu suivent. Annuler les sépare de nouveau.
+957	Contenu de {0} ajouté à la fin de {1} ; tous les liens vers ce contenu suivent. Annuler sépare de nouveau les documents.
 958	Modifier la table des matières
 959	Nom de fichier
 960	Utilisez des lettres, chiffres, traits d’union, traits de soulignement et points. Un fichier renommé reste dans son dossier et garde son extension, et chaque lien vers lui est mis à jour dans la même opération.
@@ -157,7 +157,7 @@
 1057	Remplacer garde ce chemin, ses références et son entrée au manifeste ; Annuler restaure les octets précédents.
 1058	Impossible de remplacer la ressource : {0}
 1059	{0} · {1} · métadonnées de la ressource dans l’inspecteur
-1060	{0} remplacé. Octets : {1:N0} ; son chemin, ses références et son entrée au manifeste sont inchangés. Annuler restaure les octets précédents.
+1060	{0} remplacé (octets : {1:N0}) ; son chemin, ses références et son entrée au manifeste sont inchangés. Annuler restaure les octets précédents.
 1061	Sélectionnez dans Livre une image ou une police de la Révision pour la remplacer.
 1062	Ajouter un document
 1063	Rechercher les références

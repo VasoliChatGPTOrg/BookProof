@@ -30,7 +30,7 @@
 2130	El CSS solo para impresión tiene un bloque, una cadena, un comentario o un paréntesis sin cerrar; no se usa nada de él.
 2131	CSS solo para impresión, línea {0}: no se usa «{1}», porque el CSS solo para impresión no nombra ningún recurso.
 2132	CSS solo para impresión, línea {0}: no se usa {1}. El CSS solo para impresión admite reglas de estilo, @media, @supports y @page.
-2133	CSS solo para impresión, línea {0}: no se usa «{1}», porque podría ejecutar un script u oculta su valor tras un escape.
+2133	CSS solo para impresión, línea {0}: no se usa «{1}», porque podría ejecutar un script u oculta su valor tras una secuencia de escape.
 2134	El CSS solo para impresión supera los {0} caracteres; no se usa nada de él.
 2135	Mapa de páginas, línea {0}: «{1}» no es una alineación; escriba center, outside o inside.
 2136	Mapa de páginas, línea {0}: «{1}» no es el rótulo de una primera página: escriba none, un número hasta {2} o un número romano hasta {3}, con un prefijo opcional; un prefijo ante un número romano no puede terminar en letra.
@@ -173,14 +173,14 @@
 2273	Tamaño real
 2274	Todas las páginas
 2275	ASCII (con pérdida)
-2276	En su lugar
+2276	En el origen
 2277	Principio
 2278	En el borde de encuadernación
 2279	Título del libro
 2280	Folleto
 2281	Ambos
 2282	Pie de la página
-2283	Centrar
+2283	Centrada
 2284	Título del capítulo
 2285	cícero
 2286	cm
@@ -201,7 +201,7 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Justificar
+2304	Justificada
 2305	Horizontal
 2306	Izquierda
 2307	Borde largo
@@ -286,7 +286,7 @@
 2386	Reducir tamaño de fuente de impresión
 2387	Tamaño de fuente de impresión
 2388	Pie de página
-2389	Notas al pie de impresión
+2389	Notas al pie impresas
 2390	Encuadernación
 2391	Cabecera
 2392	Procesamiento heurístico

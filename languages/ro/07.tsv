@@ -97,7 +97,7 @@
 1897	Y
 1898	Setare dreptunghi de referință
 1899	Folosiți un dreptunghi care nu este gol și se află în întregime în pagină.
-1900	Golire dreptunghi de referință
+1900	Ștergere dreptunghi de referință
 1901	Vizualizare PDF continuă
 1902	Încadrare pagină PDF
 1903	Pagina PDF următoare
@@ -115,7 +115,7 @@
 1915	Setare dreptunghi de referință…
 1916	Mărire PDF
 1917	Micșorare PDF
-1918	Golire verificare PDF
+1918	Ștergere verificare PDF
 1919	Elimină verificarea manuală cu pagina PDF {0}.
 1920	Înregistrează explicit comparația făcută manual între această modificare aplicată și pagina scanată vizibilă. Revizia nu este acceptată prin aceasta.
 1921	Încadrare pagină
@@ -125,7 +125,7 @@
 1925	Deschideți mai întâi un PDF.
 1926	Culori de noapte PDF · doar la afișare · PDF-ul original este neschimbat
 1927	S-au restaurat culorile originale ale PDF-ului · PDF-ul original este neschimbat
-1928	S-a golit verificarea PDF
+1928	S-a șters verificarea PDF
 1929	 {0}.
 1930	Niciun PDF încărcat. Deschideți scanarea sursei ca referință doar în citire.
 1931	Previzualizare PDF doar în citire · pagina fizică {0} din {1}. {2}. 
@@ -135,7 +135,7 @@
 1935	Nicio previzualizare PDF disponibilă.
 1936	Culori de noapte (doar la afișare; dezactivați-le pentru a examina culorile originale ale scanării)
 1937	Culorile originale ale scanării
-1938	 Dreptunghiul punctat arată unde a fost citită eticheta de referință afișată.
+1938	 Dreptunghiul cu linie întreruptă arată unde a fost citită eticheta de referință afișată.
 1939	Dreptunghi de referință manual. Nu marchează nicio modificare ca verificată.
 1940	Stratul de text al PDF-ului nu a putut fi citit; scanarea se sincronizează numai după marcatorii de pagină calibrați.
 1941	Pagina PDF {0}, doar în citire. 
@@ -180,7 +180,7 @@
 1980	Așteptați încheierea scrierii fișierului înainte de a înlocui PDF-ul sursă.
 1981	Aplicați ciornele reviziei sau renunțați la ele înainte de a înregistra verificarea PDF.
 1982	Calibrare ancoră de pagină PDF
-1983	Golire dreptunghi de referință PDF
+1983	Ștergere dreptunghi de referință PDF
 1984	Încadrare pe lățimea PDF
 1985	Nicio ancoră explicită de resetat.
 1986	Deschideți mai întâi un PDF original.
@@ -193,7 +193,7 @@
 1993	Setare dreptunghi de referință PDF
 1994	Afișați mai întâi PDF-ul original în comparația în trei.
 1995	Afișați pagina PDF fizică determinată pentru modificarea selectată sau calibrați mai întâi ancora ei de pagină.
-1996	Pentru a seta sau a goli un dreptunghi de referință, comutați PDF-ul la vizualizarea pagină cu pagină.
+1996	Pentru a seta sau a șterge un dreptunghi de referință, comutați PDF-ul la vizualizarea pagină cu pagină.
 1997	Acest marcator nu are nicio ancoră explicită.
 1998	Comutare verificare manuală cu PDF-ul a modificării selectate
 1999	Comutare culori de noapte PDF (doar la afișare)

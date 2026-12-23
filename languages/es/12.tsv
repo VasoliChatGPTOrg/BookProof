@@ -295,6 +295,6 @@
 3595	en la página escaneada {0}
 3596	exacta {0}
 3597	en conflicto con el localizador comparado, se encontró {0}
-3598	ambigua: lugares: {0}, ninguno elegido
+3598	ambigua; lugares: {0}, ninguno elegido
 3599	incompleta: un límite del intervalo no está ubicado
 3600	conocida, pero sin ubicar en este origen

@@ -4,7 +4,7 @@
 4504	Exportação bloqueada por erros de validação. Abra Validação para examinar a Revisão aplicada.
 4505	A validação falhou. Execute a Validação depois de corrigir o perfil ou a entrada: {0}
 4506	Exibição
-4507	Aguarde o fim da gravação do arquivo atual.
+4507	Aguarde o fim da gravação de arquivo em andamento.
 4508	Aguarde o fim da exportação do EPUB.
 4509	Aguarde o fim do salvamento do projeto.
 4510	Aguarde o fim da exportação do relatório.
@@ -21,7 +21,7 @@
 4521	Modo Comparar
 4522	Painel de correção
 4523	Descartar rascunho ativo
-4524	Encaixar flutuar fixar ou ocultar ferramentas do espaço de trabalho
+4524	Encaixar, flutuar, fixar ou ocultar ferramentas do espaço de trabalho
 4525	Modo Editar
 4526	Painel Localizar no EPUB
 4527	Ir para o erro que bloqueia Salvar ou Exportar
@@ -29,12 +29,12 @@
 4529	Painel do Inspetor
 4530	Carregar layout salvo do espaço de trabalho Comparar
 4531	Carregar layout salvo do espaço de trabalho Editar
-4532	Carregar layout salvo do espaço de trabalho PDF triplo
-4533	Nenhuma edição de rascunho ativa para refazer; aplique ou descarte os rascunhos antes de refazer uma transação aplicada.
-4534	Nenhuma edição de rascunho ativa para desfazer; aplique ou descarte os rascunhos antes de desfazer uma transação aplicada.
+4532	Carregar layout salvo do espaço de trabalho PDF de 3 vias
+4533	Nenhuma edição no rascunho ativo para refazer; aplique ou descarte os rascunhos antes de refazer uma transação aplicada.
+4534	Nenhuma edição no rascunho ativo para desfazer; aplique ou descarte os rascunhos antes de desfazer uma transação aplicada.
 4535	Abra um livro antes de usar ou salvar um layout do espaço de trabalho.
 4536	Abra um EPUB para usar o layout Editar.
-4537	Abra o Original, a Revisão e o PDF para usar o layout PDF triplo.
+4537	Abra o Original, a Revisão e o PDF para usar o layout PDF de 3 vias.
 4538	Painel de alinhamento do PDF
 4539	Refazer rascunho ativo ou transação aplicada
 4540	Atualizar estrutura do livro
@@ -45,11 +45,11 @@
 4545	Salvar layout do espaço de trabalho atual neste projeto
 4546	Mostre primeiro pelo menos duas colunas de origem.
 4547	O recurso ativo não tem rascunho para descartar.
-4548	Comparação tripla com PDF
-4549	Comparação dupla
+4548	Comparação de 3 vias com PDF
+4549	Comparação de 2 vias
 4550	Desfazer rascunho ativo ou transação aplicada
 4551	Painel de validação
-4552	Layout padrão {0} restaurado · posições salvas mantidas
+4552	Layout padrão {0} restaurado · layouts salvos mantidos
 4553	 padrão
 4554	Layout {0}{1} carregado · rascunhos e posições de leitura mantidos
 4555	Layout {0} armazenado neste projeto · salve o projeto para guardá-lo
@@ -263,7 +263,7 @@
 4763	Renomear elemento envolvente…
 4764	Substituir no código-fonte atual…
 4765	Alternar recolhimento do bloco atual
-4766	Retirar elemento em linha envolvente
+4766	Retirar tag inline envolvente
 4767	Envolver seleção…
 4768	 · erro de sintaxe na linha {0}
 4769	Colar
@@ -271,13 +271,13 @@
 4771	Modo de colagem
 4772	Texto sem formatação
 4773	Prévia do texto da área de transferência
-4774	O texto sem formatação usa o estilo do parágrafo. A formatação compatível mantém a ênfase semântica e links externos seguros. Usar o estilo do destino mantém o estilo em linha atual. Scripts, eventos, objetos incorporados, IDs da área de transferência e CSS importado são removidos. Cole em um único parágrafo; marcas de página, links de notas e IDs existentes ficam protegidos.
+4774	O texto sem formatação usa o estilo do parágrafo. A formatação compatível mantém a ênfase semântica e links externos seguros. Usar o estilo do destino mantém o estilo inline atual. Scripts, eventos, objetos incorporados, IDs da área de transferência e CSS importado são removidos. Cole em um único parágrafo; marcas de página, links de notas e IDs existentes ficam protegidos.
 4775	Formatação compatível
 4776	Renomear elemento
-4777	Renomeie o elemento que contém a seleção do código-fonte. Tags em linha podem se tornar outras tags em linha compatíveis; parágrafos e títulos podem se tornar outras tags de parágrafo ou título. Os IDs e todos os atributos são mantidos. A correspondência do CSS e a semântica podem mudar.
+4777	Renomeie o elemento que contém a seleção do código-fonte. Tags inline podem se tornar outras tags inline compatíveis; parágrafos e títulos podem se tornar outras tags de parágrafo ou título. Os IDs e todos os atributos são mantidos. A correspondência do CSS e a semântica podem mudar.
 4778	Renomear elemento no código-fonte
 4779	Envolver seleção
-4780	Envolva conteúdo em linha completo dentro do corpo do XHTML. O texto e a marcação existentes são mantidos. A nova tag semântica pode mudar o estilo.
+4780	Envolva conteúdo inline completo dentro do corpo do XHTML. O texto e a marcação existentes são mantidos. A nova tag semântica pode mudar o estilo.
 4781	Envolver seleção do código-fonte
 4782	Tag XHTML
 4783	Depois

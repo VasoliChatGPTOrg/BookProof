@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Sequente cambiamento visibile ({0})
+3903	Nulle cambiamento seligite
+3904	Pendente
+3905	Precedente cambiamento visibile ({0})
+3906	Copia le texto del Original in le revision (Original → Revision); le Original nunquam cambia.
+3907	Restaurar original
+3908	Examinate
+3909	Ligar le rolamento de Codice e Designo
+3910	Ligar le areas visibile intra iste fonte. Cambiar iste preferentia conserva ambe positiones.
+3911	Sync
+3912	{0} · {1}. {2}
+3913	Synchronisar ora alinea ab le pannello active. Pannellos excludite resta independente.
+3914	Blocate
+3915	Manual
+3916	Synchronisar ora
+3917	Alinear le fontes seligite ab le pannello active.
+3918	Optiones de synchronisation
+3919	A=A
+3920	Cambiamentos: {0} · processamento local
+3921	Le cambiamento seligite non ha plus un ancora unic in le original. Selige un cambiamento actual.
+3922	Le navigation in un fonte seligite es sequite automaticamente.
+3923	Le positiones resta independente usque a Synchronisar ora.
+3924	Sync {0} · {1}
+3925	Gruppo de sync: {0} · le pannellos excludite resta independente
+3926	Le pannellos synchronisate glissa al passage del pannello directive.
+3927	Le pannellos synchronisate monstra immediatemente le passage del pannello directive.
+3928	Examinate: {0} / {1}
+3929	Elige un destination .json pro le reporto de examine del comparation.
+3930	Le reporto de examine del comparation debe usar un percurso differente de illos del original, del revision, del PDF e del projecto.
+3931	Le comparation ha cambiate durante le selection del destination; exporta de novo le reporto de examine.
+3932	Reporto de examine exportate: differentias: {0} (non resolvite: {1}, examinate: {2}, saltate: {3}, restaurate: {4}).
+3933	Files fonte differente: {0}.
+3934	Le fontes XHTML e CSS es identic.
+3935	Cambiamento 1 de 24 · Correction OCR
+3936	Excambiar pannellos de texto
+3937	Applicar correction e sequer
+3938	Comparar notas al pede e notas final
+3939	Comparar texto principal
+3940	Comparar texto principal e notas al pede
+3941	Prime cambiamento visibile
+3942	Ultime cambiamento visibile
+3943	Nulle cambiamentos corresponde al filtros actual.
+3944	Aperi un original e un revision pro comparar le contento.
+3945	Restaurar le texto original del cambiamento seligite
+3946	Selige primo un cambiamento visibile.
+3947	Alternar gruppamento de Cambiamentos per file
+3948	Alternar ignorar tractos de union conditional in le comparation
+3949	Alternar ignorar spatios blanc in le comparation
+3950	Alternar includer texto celate in le comparation
+3951	Alternar stato examinate
+3952	Comparar fontes XHTML e CSS
+3953	Aperi un Original e un revision pro comparar lor fontes.
+3954	Acceptar le Revision pro le cambiamento seligite
+3955	Acceptar segmentos visibile in le file seligite…
+3956	Acceptar le lista visibile de Cambiamentos…
+3957	Selige un cambiamento visibile con un file fonte ante previsualisar iste ambito.
+3958	Applica le correction pendente o restaura su texto del Revision ante acceptar un lot.
+3959	Le comparation o le ambito del lot ha cambiate. Reaperi le previsualisation del lot.
+3960	Granularitate de texto
+3961	Confirmar cambiamento
+3962	Modificar manualmente
+3963	Saltar cambiamento
+3964	Marcar non resolvite
+3965	Cambiamentos seligite
+3966	Examinar cambiamentos seligite
+3967	Reporto de examine del comparation
+3968	Cambiamento {0} saltate; illo resta non examinate e le libros non ha cambiate.
+3969	Le cambiamento seligite non ha un decision a rader.
+3970	Le cambiamento {0} es de novo non resolvite; le libros conserva omne modification.
+3971	Selige un o plure cambiamentos in le lista Cambiamentos; Ctrl o Shift adde al selection.
+3972	Aperi ambe libros e attende le fin del comparation ante exportar le reporto de examine.
+3973	Typographia uniforme
+3974	Aperi Comparation pro usar typographia uniforme in ambe pannellos de Designo.
+3975	Elige un file .bpworkspace pro le spatio de labor.
+3976	{0} ({1})
+3977	Le file de spatio de labor non pote esser legite.
+3978	Le file de spatio de labor excede le limite de characteres: {0}.
+3979	Le file de spatio de labor debe usar un percurso differente de illos del fontes aperte.
+3980	Le numero maxime de spatios de labor personalisate que pote esser conservate es {0}.
+3981	Files de spatio de labor del version {0} non es supportate.
+3982	Le spatio de labor nomina {0} plus de un vice.
+3983	Le entrata “{0}” del spatio de labor non es valide.
+3984	Le spatio de labor non monstra alcun scheda del banda.
+3985	Le spatio de labor se aperi con le scheda “{0}”, que illo non monstra.
+3986	Le disposition del spatio de labor non pertine a su genere de labor.
+3987	Un spatio de labor, scheda del banda o gruppo require un nomine de al maximo {0} characteres.
+3988	Applicar schizzos
+3989	Nettar HTML
+3990	Continue
+3991	Papiro obscur del documento
+3992	Abandonar schizzo
+3993	EPUB integre
+3994	Nota al pede
+3995	HTML
+3996	Imagine
+3997	Ligamine
+3998	Presentation
+3999	Verification
+4000	Redimensionar columnas de fonte…
+4001	Regula graduate
+4002	Dimension
+4003	Structura
+4004	Tabella
+4005	Profilo
+4006	Entrata del contento
+4007	Referentias
+4008	Hyperligamine
+4009	Modificar CSS
+4010	Libro integre
+4011	Ambito del fonte
+4012	Applicar seligites
+4013	Applicar omnes
+4014	Modificar contento
+4015	Ordine del spina
+4016	Lingua del libro
+4017	Copertura
+4018	Identificatores
+4019	Pacchetto
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportar reporto
+4024	Ambito de controlo
+4025	Controlos
+4026	Lingua del selection
+4027	Adder parola
+4028	Ignorar
+4029	Listas de reimplaciamento…
+4030	Autocorrection
+4031	Corriger errores OCR
+4032	Normalisar typographia
+4033	Nettamento
+4034	Optiones…
+4035	Nettamento de texto
+4036	Problema precedente
+4037	Problema sequente
+4038	Constatationes
+4039	Problemas
+4040	Gravitate
+4041	Profilos
+4042	EPUBCheck
+4043	Omne problemas
+4044	OCR
+4045	Filtro de problemas
+4046	Paginate
+4047	Limites de blocos
+4048	Formatation directe
+4049	Differentias OCR
+4050	Pannello de cerca
+4051	Cercar
+4052	Altere pannellos
+4053	Modification
+4054	Modification de fonte
+4055	Verification
+4056	Comparation complete
+4057	Disposition predefinite
+4058	Inserer fila
+4059	Deler fila
+4060	Inserer columna
+4061	Deler columna
+4062	Filas e columnas
+4063	Proprietates del cellula
+4064	Cellulas
+4065	Fila de capite
+4066	Proprietates del tabella
+4067	Reimplaciar imagine
+4068	Texto alternative
+4069	Disposition
+4070	Ir al referentia
+4071	Renumerar
+4072	Modificar referentia
+4073	Modificar ligamine
+4074	Aperir destination
+4075	Applicar schizzo
+4076	Trovar in fonte
+4077	Citationes
+4078	Refrescar
+4079	Legendas e indice
+4080	Marcar entrata de indice
+4081	Zotero
+4082	Connecter
+4083	Actualisar registros
+4084	API web
+4085	Refrescar API web de Zotero
+4086	Disconnecter API web de Zotero
+4087	Comenciar comparation
+4088	Dispositiones del spatio de labor
+4089	{0} · actual
+4090	Comparation a tres vias
+4091	Spatios de labor
+4092	{0} · actual
+4093	Spatio de labor: {0}. Disposition: {1}.
+4094	Adder citation
+4095	Bibliographia
+4096	Parametros del bibliographia
+4097	Stilo de citation
+4098	Modificar citation
+4099	Ligar existente
+4100	Disligar citationes
+4101	Bibliotheca de Zotero
+4102	Adder al indice
+4103	Adder columna post
+4104	Adder columna ante
+4105	Adder fila supra
+4106	Adder fila infra
+4107	Le ancora deveni un destination de ligamine in {0}. Su ID debe esser unic in iste documento; le texto e le IDs circumstante non cambia.
+4108	ID del ancora
+4109	Applicar nota al pede
+4110	Applicar imagine
+4111	Applicar marcator de pagina
+4112	Elige un imagine in iste libro
+4113	Prime fila: {0}
+4114	Usar le prime fila como capites de columna
+4115	Filas: {0} × columnas: {1}
+4116	Le texto seligite se liga al destination eligite con un referentia interne relative; le texto mesme non cambia.
+4117	Destination
+4118	{0} — {1}
+4119	Deler columna del tabella
+4120	Deler fila del tabella
+4121	Modificar legenda del figura
+4122	Modificar legenda del tabella
+4123	Etiquetta del ligamine de retorno
+4124	Texto del nota al pede
+4125	Crea o modifica insimul le referentia, le corpore e le ligamines de retorno reciproc del nota. Schizzos pendente valide es primo applicate como un passo de Disfacer separate. Formatation in linea e IDs existente es preservate.
+4126	Le numeros seque le ordine de lectura del spina; un nota con plure referentias conserva un sol numero e su ligamines de retorno lo monstra. Dismarca un fila pro conservar su etiquetta. Symbolos sin cifras nunquam es cambiate.
+4127	{0}: {1} → {2} (ligamines de retorno: {3})
+4128	Referentias numerate in ordine de lectura: {0}; etiquettas que cambia: {1}.
+4129	Etiquetta del referentia
+4130	Referentia: {0} · Nota: {1} · Referentias entrante: {2}
+4131	Texto alternative (vacue pro un imagine decorative)
+4132	Description (titulo)
+4133	Elige un imagine existente o importa un file PNG, JPEG, GIF o WebP. Defini texto alternative, dimensiones optional e un description de titulo. Imagines jam registrate usa le schizzo commun e le chronologia de Disfacer.
+4134	Altor in pixels (vacue pro automatic)
+4135	Importar o registrar un imagine actualisa le manifesto EPUB e applica le schizzos pendente valide como un puncto de controlo separate de Disfacer. Schizzos invalide bloca le importation e resta intacte.
+4136	Largor in pixels (vacue pro automatic)
+4137	Importar file de imagine
+4138	Le indice in {0} jam lista iste termino con localisatores: {1}; iste occurrentia deveni le sequente.
+4139	Un nove entrata pro iste termino es addite al indice in {0}.
+4140	Termino de indice
+4141	Inserer
+4142	Inserer tabella
+4143	Inserer referentia
+4144	Inserer o modificar nota al pede
+4145	Inserer o modificar imagine
+4146	Inserer o modificar marcator de pagina
+4147	Inserer o modificar tabella
+4148	Le libro non ha titulos, figuras, tabellas o ancoras con un ID unic.
+4149	Inserer un marcator semantic vacue sin adder spatios o texto visibile. Modifica su etiquetta imprimite e su ID XML unic. Ligamines XML local renominate es actualisate insimul; schizzos valide forma un passo de Disfacer separate.
+4150	ID del marcator (nomine XML)
+4151	Etiquetta de pagina imprimite
+4152	Le profilo de validation active non permitte le elementos o attributos necessari pro iste nota al pede.
+4153	Le profilo de validation active non permitte elementos de imagine con attributos de fonte e texto alternative.
+4154	Le profilo active non permitte le elementos o attributos necessari pro iste marcator de pagina.
+4155	Renumerar
+4156	Ancora
+4157	Referentia cruciate
+4158	Alineamento del imagine
+4159	Entrata de indice
+4160	Fusionar cellulas
+4161	Renumerar notas al pede
+4162	Divider cellula
+4163	Tabella ab area de transferentia
+4164	Legenda
+4165	Columnas
+4166	Filas, columnas, capites e legendas usa le chronologia de Disfacer del schizzo commun. Le contento de cellulas fusionate, gruppos de filas e associationes de capites es conservate ubi cellulas resta. Deler un fila o columna remove su cellulas non commun. Structuras non supportate resta disponibile in Codice.
+4167	Usar le prime fila como capites de columna
+4168	Placia le cursor in un paragrapho o titulo. Un nove tabella XHTML semantic es inserite post illo.
+4169	Operation de tabella
+4170	Filas
+4171	Tabella con filas: {0}, columnas: {1}; le cellula seligite comencia al fila {2}, columna {3}.
+4172	Alternar columna de capite del tabella
+4173	Alternar fila de capite del tabella
+4174	Destinationes ID existente in le schizzos actual
+4175	Inserer o modificar ligamine
+4176	Elige un ID existente o scribe un referentia local del libro o un URL http, https, mailto o tel. Destinationes interne es validate contra le schizzos actual. Le cambiamentos usa le schizzo commun e le chronologia de Disfacer.
+4177	Referentia del ligamine
+4178	#existing-id, chapter.xhtml#existing-id o https://example.com
+4179	Le profilo de validation active non permitte ligamines nove o cambiate. Vos pote remover un ligamine existente e preservar su texto e attributos del autor.
+4180	Remover ligamine
+4181	Nota final inserite; su corpore es in {0}.
+4182	Le contexto del nota al pede ha cambiate durante que le editor esseva aperte. Vostre modificationes plus recente ha essite preservate.
+4183	Referentia, corpore e ligamines de retorno del nota al pede actualisate.
+4184	“{0}” addite al indice in {1}.
+4185	Indice regenerate in {1}: entratas: {0}.
+4186	Le indice in {1} continera entratas: {0}. Occurrentias marcate addite: {2}; localisatores sin occurrentia removite: {3}.
+4187	{0}  ({1})
+4188	Ir al loco
+4189	Iste entrata indica nulle loco marcate. Illo es conservate como illo es scribite.
+4190	Indice
+4191	Iste loco non pote esser trovate in le schizzo actual de {0}. Corrige o applica le schizzo.
+4192	Locos marcate
+4193	Lectura del indice…
+4194	Le indice in {1} es actual. Entratas: {0}.
+4195	Entratas del indice
+4196	Le libro non ha un termino de indice marcate. Marca primo terminos con Marcar entrata de indice.
+4197	Remover le referentia {0}? Illo es le ultime referentia a su nota, dunque le corpore del nota in {1} es anque delite: “{2}”. Disfacer restaura ambes.
+4198	Remover le referentia {0} e su ligamine de retorno? Le corpore del nota resta pro su altere referentias: {1}.
+4199	Inserer indice
+4200	Le profilo de validation active non permitte le elemento de imagine o le attributos demandate.

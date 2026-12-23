@@ -24,7 +24,7 @@ The base is what late inscriptions and the Appendix Probi show, made regular. Th
 | -et for -it in the third conjugation | leget, mittet | A: *dicet* and similar |
 | -men is -me | nome, ligame | A |
 
-Short i and u otherwise stay as they were (titlu, not tetlu), except menus, segnu, lettera, colomna, nomes in such lists. Learned words keep their u (modulu, regulare).
+Short i and u otherwise stay as they were (titlu, not tetlu), except menus, segnu, lettera, colomna. Learned words keep their u (modulu, regulare).
 
 ## Grammar
 
@@ -137,6 +137,7 @@ Short i and u otherwise stay as they were (titlu, not tetlu), except menus, segn
 | tabla de colores | palette | paraphrase |
 | aspectu de libru | book design | A-sense |
 | mostra | gallery | R from *mostrare* |
+| meliorare, melioratione | optimize, optimization | A: late laws, "improve" |
 | virgulettas curvas, directas, acutas | curly, straight, angle quotes | R |
-| validatione, normalizatione, optimizatione, automatione, trasletteratione | the same | L, formed with -tione |
+| validatione, normalizatione, automatione, trasletteratione | the same | L, formed with -tione |
 | ortografia, grammatica, bibliografia, tipografia, tema, sintaxe | the same | L, Greek |

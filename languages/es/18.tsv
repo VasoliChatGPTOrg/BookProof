@@ -139,7 +139,7 @@
 5239	NOTA DEL ORIGINAL\n{0}\n\nNOTA DE LA REVISIÓN\n{1}
 5240	Metadatos del paquete
 5241	{0} · verifique la posición de la marca
-5242	{0}: marcas: {1}. Se distinguen por documento e ID.
+5242	{0} (marcas: {1}). Se distinguen por documento e ID.
 5243	Referencia de nota al pie rota
 5244	Enlace interno roto
 5245	El CSS oculta contenido
@@ -165,7 +165,7 @@
 5265	Texto de la nota al pie modificado
 5266	Contenido generado por CSS
 5267	Contenido oculto
-5268	Importar
+5268	Importación
 5269	Estilo en línea
 5270	Falta el enlace de retorno de la nota
 5271	Falta la hoja de estilo
@@ -238,7 +238,7 @@
 5338	Biblioteca
 5339	Colección
 5340	Todos los elementos
-5341	Buscar título, creador, año o identificador
+5341	Buscar por título, creador, año o identificador
 5342	Cargar más
 5343	Añadir al proyecto
 5344	Añadir al proyecto ({0})

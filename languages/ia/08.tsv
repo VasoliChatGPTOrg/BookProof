@@ -1,0 +1,300 @@
+2101	Le expression XPath “{0}” calcula un numero, un texto o un valor de veritate in loco de seliger elementos.
+2102	“{0}” non es un expression XPath 1.0 valide.
+2103	Characteres al maximo in un expression XPath: {0}.
+2104	Le expression XPath “{0}” appella “{1}”, que non es un function de XPath 1.0.
+2105	Le expression XPath “{0}” excede le maximo de elementos correspondente: {1} in un documento o {2} in le libro. Restringe lo ante que le impression lo usa.
+2106	Le expression XPath “{0}” excede le maximo de expressiones regular differente: {1}. Restringe lo ante que le impression lo usa.
+2107	Le expression XPath “{0}” passa “{1}” con le flags “{2}” a re:test; isto non es un expression regular con le flags g e i.
+2108	Le expression XPath “{0}” se ha stoppate: le expression regular “{1}” durava plus que {2} ms in un texto.
+2109	Le expression XPath “{0}” usa le prefixo “{1}”, que non es definite. Le prefixos definite es {2}.
+2110	Le expression XPath “{0}” selige texto, attributos o altere nodos que non es elementos.
+2111	Le expression XPath “{0}” usa le variabile “{1}”; le detection del structura non ha variabiles.
+2112	Elige un file .zip pro le diagnostico de impression.
+2113	Elige un file .pdf pro le impression.
+2114	Elige un file .bpprint pro le profilo de impression.
+2115	Elige un file .txt pro le reporto de impression.
+2116	Le imagine de copertura substitutive “{0}” non existe. Le impression usa le copertura proprie del libro.
+2117	Le imagine de copertura substitutive “{0}” non es indicate per un percurso absolute. Le impression usa le copertura proprie del libro.
+2118	Le imagine de copertura substitutive “{0}” non es un imagine PNG, JPEG, GIF o WebP. Le impression usa le copertura proprie del libro.
+2119	Le imagine de copertura substitutive “{0}” excede {1} MB. Le impression usa le copertura proprie del libro.
+2120	Le imagine de copertura substitutive “{0}” non pote esser legite. Le impression usa le copertura proprie del libro.
+2121	Diagnostico de impression de BookProof con le texto del libro.\nLe persona que ha salvate iste files ha eligite includer le texto del libro: le constatationes, le reporto e le etapes conservate contine lo que dice le libro. Divide los solmente ubi le libro pote esser dividite.\n
+2122	Diagnostico de impression de BookProof sin le texto del libro.\nIste files contine le parametros de impression, le controlos del PDF scribite, su typos, quadros de pagina e imagines, e le generes del constatationes. Parametros de texto libere, le explicationes del constatationes, le percursos de documentos e le texto e valores de attributos del etapes conservate es omittite o reimplaciate per lor longor inter parentheses.\n
+2123	Le familia de typos “{0}” non es installate e le libro non lo forni. Le impression usa un typo de reserva.
+2124	Le licentia del typo “{0}” non permitte le incorporation (OS/2 fsType {1}).
+2125	Le licentia del typo “{0}” permitte incorporar solmente le typo integre (OS/2 fsType {1}), e le PDF incorpora typos solmente como subinsimules.
+2126	Le licentia del typo “{0}” permitte incorporar solmente bitmaps (OS/2 fsType {1}), e le PDF incorpora contornos.
+2127	Le file non es un documento de pacchetto OPF.
+2128	Le file OPF non contine metadatos que un impression usa.
+2129	CSS solmente pro impression, linea {0}: @import non es usate, perque le CSS solmente pro impression non carga altere folios de stilo.
+2130	Le CSS solmente pro impression ha un bloco, catena, commento o parenthese non claudite; nihil de illo es usate.
+2131	CSS solmente pro impression, linea {0}: “{1}” non es usate, perque le CSS solmente pro impression non nomina ressources.
+2132	CSS solmente pro impression, linea {0}: {1} non es usate. Le CSS solmente pro impression accepta regulas de stilo, @media, @supports e @page.
+2133	CSS solmente pro impression, linea {0}: “{1}” non es usate, perque illo poterea executar un script o cela su valor detra un escappamento.
+2134	Le CSS solmente pro impression excede le maximo de characteres: {0}; nihil de illo es usate.
+2135	Mappa de paginas, linea {0}: “{1}” non es un alineamento; scribe center, outside o inside.
+2136	Mappa de paginas, linea {0}: “{1}” non es le etiquetta de un prime pagina: scribe none, un numero usque a {2} o un numero roman usque a {3}, optionalmente post un prefixo; un prefixo ante un numero roman non fini in un littera.
+2137	Mappa de paginas, linea {0}: “{1}” non es un intervallo de paginas: le paginas physic conta de 1 a {2}, e un intervallo non pote finir ante su initio.
+2138	Mappa de paginas, linea {0}: le paginas {1} es jam numerate per un linea anterior; iste intervallo non es applicate.
+2139	Mappa de paginas, linea {0}: “{1}” non es un intervallo de paginas, un variante de capite o pede, o un alineamento; illo non es applicate.
+2140	Mappa de paginas, linea {0}: “{1}” repete lo que un linea anterior dice; illo non es applicate.
+2141	Le mappa de paginas excede le maximo de instructiones: {0}; le instructiones sequente non es applicate.
+2142	Le profilo indica PDF/UA-1, ma le file non lo declara.
+2143	{0} × {1} mm
+2144	Le file declara {0} ma lo contradice: {1}
+2145	Le profilo indica {0}, ma le file declara {1}.
+2146	Le file declara {0}. Le declaration veni del motor de impression e es controlate hic solmente pro le requirimentos listate supra; nulle validator independente como veraPDF ha controlate iste file.
+2147	Figuras sin texto alternative in le file con tags: {0}; le imagines del libro require un texto alt que los describe.
+2148	Le typo {0} non es incorporate in le file; un visualisator o imprimitor lo reimplacia con un typo proprie.
+2149	Typos in le file: {0}; incorporate: {1}; como subinsimules: {2}: {3}.
+2150	Titulos que salta un nivello in le file con tags: {0}.
+2151	Un imagine in le pagina {0} se imprime a {1} ppi ({2} × {3} px super {4} × {5} mm), sub le {6} ppi que le profilo indica: le imagine del libro ha troppo pauc pixels.
+2152	Placiamentos de imagines in le file: {0}; le resolution minime es {1} ppi; imagines plus parve que lor pixels es reducite a {2}.
+2153	nihil: illos es conservate como in le libro
+2154	illo non demanda que le visualisatores monstra su titulo.
+2155	non omne typos es incorporate.
+2156	illo non indica un lingua.
+2157	illo non dice que su contento es marcate.
+2158	illo non indica un intention de output.
+2159	illo non ha un arbore de structura.
+2160	illo non ha metadatos XMP.
+2161	Le profilo indica un bordo perdite de {0} mm, ma le file non ha un quadro de bordo perdite: su paginas fini al talia.
+2162	nulle
+2163	nulle conformitate
+2164	Le profilo demanda un PDF con tags, ma le file non ha un arbore de structura.
+2165	Paginas in le file: {0}; quadro de medio {1}, quadro de talia {2}, quadro de bordo perdite {3}.
+2166	Le pagina {0} del file mesura {1}; le profilo indica {2} × {3} mm.
+2167	Tabellas sin cellula de capite in le file con tags: {0}.
+2168	Le file ha tags; elementos de structura: {0} ({1}).
+2169	Le copertura incorporate require un nomine de file valide e un imagine supportate de al maximo 1 MiB.
+2170	Le data de publication “{0}” non es un data como 2026-05-01. Le PDF non indica un data de publication.
+2171	Le paginas seligite non es indicate. Nomina los in le intervallo de paginas personalisate, per exemplo 5-9, 12 o 20-, o elige omne paginas.
+2172	“{0}” in le intervallo de paginas personalisate non nomina paginas. Indica numeros de pagina e intervallos, per exemplo 5-9, 12 o 20-.
+2173	Le intervallo de paginas personalisate “{0}” non nomina un pagina de iste impression. Su ultime pagina es {1}.
+2174	Le intervallo de paginas personalisate “{0}” va ultra le ultime pagina, {1}. Le output fini con ille pagina.
+2175	Le evalutation “{0}” non es un numero de stellas de 0 a {1}. Le PDF non indica un evalutation.
+2176	Le profilo omitte le copertura, dunque le imagine de copertura substitutive non es imprimite.
+2177	Le libro ha su proprie pagina de copertura e le profilo lo prefere, dunque le imagine de copertura substitutive non es imprimite. Disactiva “Preferer le copertura del fonte” pro imprimer le imagine substitutive.
+2178	Le profilo genera un pagina de titulo in loco del copertura, dunque le imagine de copertura substitutive non es imprimite.
+2179	Parametro de impression incognite: {0}
+2180	Le parametro de impression “{0}” non accepta le valor {1}.
+2181	“{0}” in le lista de proprietates CSS a remover non es un nomine de proprietate; illo es ignorate.
+2182	Description
+2183	ISBN
+2184	Lingua
+2185	Data de publication
+2186	Casa editorial
+2187	Serie
+2188	Un dimension personalisate del papiro require lateres de {0} mm a {1} mm.
+2189	Le diagnostico de impression debe esser salvate in un file differente de un libro o fonte aperte.
+2190	Le impression non ha paginas a scriber.
+2191	Le PDF scribite non pote esser relegite pro controlar su contento.
+2192	Le PDF debe esser salvate in un file differente de un libro o fonte aperte.
+2193	Le file non es un profilo de impression de BookProof.
+2194	Le file del profilo de impression excede le maximo de characteres: {0}.
+2195	Le profilo de impression debe esser salvate in un file differente de un libro o fonte aperte.
+2196	Un profilo de impression require un nomine; characteres al maximo: {0}.
+2197	Le regulas de transformation del profilo de impression non es valide.
+2198	Le reporto de impression debe esser salvate in un file differente de un libro o fonte aperte.
+2199	Numero maxime de profilos de impression conservate: {0}.
+2200	Files de profilo de impression del version {0} non es supportate.
+2201	Cata margine personalisate debe esser inter 0 e {0} micrometros.
+2202	Iste computator non ha un servicio de impression.
+2203	Le imprimitor non ha acceptate le impression: {0}
+2204	Illo non responde.
+2205	Le navigator non ha monstrate le impression. Permitte que iste pagina aperi schedas, o usa Exportar PDF e imprime le file.
+2206	{0} · {1} × {2} px a {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, sin schermo fixe
+2208	{0} ({1})
+2209	Mover
+2210	Anque appellate {0}.
+2211	Le lateres de vostre proprie dimension pote mesurar de {0:0.###} a {1:0.###} {2}.
+2212	Nulle dimension de papiro corresponde a “{0}”. Su mesuras pote esser scribite infra.
+2213	Cercar A5, JIS, ANSI, inveloppe, mesuras…
+2214	{0} · catalogo
+2215	{0} personalisate
+2216	Architectural (ARCH)
+2217	Formatos final de libros
+2218	Canada (CAN/CGSB)
+2219	Cartas
+2220	China (GB/T 148)
+2221	Inveloppes (serie C, DL)
+2222	Serie ISO A
+2223	Serie ISO B
+2224	ISO non taliate (RA, SRA)
+2225	Japon (serie JIS B)
+2226	America del Nord
+2227	Impressiones photographic
+2228	Svedia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	convention commercial
+2232	inveloppe
+2233	historic
+2234	non taliate
+2235	Mesuras personalisate…
+2236	Plus dimensiones de papiro…
+2237	Usar dimension
+2238	×
+2239	Altor personalisate
+2240	Largor personalisate
+2241	Papiro favorite
+2242	Formato de papiro
+2243	Trovar papiro per nomine, norma o dimension
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Un convention commercial, non un norma: le imprimerias pote taliar lo a mesuras legiermente differente.
+2247	Vostre proprie mesuras.
+2248	{0}, un norma retirate. {1} specifica ancora le dimension.
+2249	{0}, un norma in vigor.
+2250	{0}, un norma retirate.
+2251	Un inveloppe, non un pagina de un libro.
+2252	Papiro non taliate, reducite a un dimension minor post le impression.
+2253	Addite pro le impression
+2254	Output preparate
+2255	Fonte
+2256	Comparar in le spatio de labor
+2257	blocos cambiate: {0}
+2258	Seliger un cambiamento monstra su pagina. Enter o un duple clic aperi su fonte in le EPUB.
+2259	Cambiamento
+2260	Omittite del impression
+2261	Nulle bloco del libro ha essite cambiate pro le impression. Typographia e parametros de pagina se vide in le paginas.
+2262	Solmente in le impression; le EPUB remane como illo es
+2263	p. {0}
+2264	Le cambiamentos es listate quando tote le impression es preparate.
+2265	{0}. Fonte: {1} Output preparate: {2}
+2266	[spatios insecabile: {0}]
+2267	Structura
+2268	Stilo
+2269	Blocos del libro cambiate pro le impression: {0}. Le EPUB remane como illo es.
+2270	Texto
+2271	Cambiamentos de preparation
+2272	2 per folio
+2273	Dimension real
+2274	Omne paginas
+2275	ASCII (con perdita)
+2276	Al loco original
+2277	Initio
+2278	Al bordo de ligatura
+2279	Titulo del libro
+2280	Libretto
+2281	Ambes
+2282	Pede del pagina
+2283	Centro
+2284	Titulo del capitulo
+2285	cicero
+2286	cm
+2287	Continue
+2288	Pagina actual
+2289	Personalisate
+2290	Declarate / automatic
+2291	Detaliate
+2292	px del apparato
+2293	didot
+2294	Fin
+2295	Fin del libro
+2296	Fin del capitulo
+2297	Adaptar al folio
+2298	Fortiar regulas XPath
+2299	Generar ab le titulos
+2300	Pagina de titulo generate
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Justificar
+2305	Horizontal
+2306	Sinistre
+2307	Latere longe
+2308	Manual
+2309	mm
+2310	Grillia de N paginas
+2311	Nulle
+2312	Normal
+2313	Inactive
+2314	Omitter
+2315	Salto de pagina
+2316	Numero de pagina
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	De novo in cata capitulo
+2323	Punctuation simple
+2324	Vertical
+2325	Conservar
+2326	pt
+2327	Recto
+2328	Dextre
+2329	Filetto
+2330	Selection
+2331	Sequential
+2332	Serbo cyrillic → latin
+2333	Latere curte
+2334	Quaterno de 16
+2335	Quaterno de 32
+2336	Quaterno personalisate
+2337	Punctuation typographic
+2338	Como in le libro
+2339	Fonte / existente
+2340	In alto
+2341	Traciar
+2342	Usar existente
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Dimension real
+2350	Adder regula de transformation
+2351	Parametros PDF avantiate
+2352	Alineamento del impression: centro
+2353	Alineamento del impression: justificate
+2354	Alineamento del impression: sinistre
+2355	Alineamento del impression: dextre
+2356	Omne regulas de transformation
+2357	Bordo de ligatura
+2358	Bordo perdite e margines del imprimitor
+2359	Divider parolas longe
+2360	Spatio inter columnas
+2361	Columnas
+2362	Ante e post
+2363	Comparar cambiamentos de preparation
+2364	Contento imprimite
+2365	Reporto de conversion
+2366	Copias
+2367	Copertura del impression
+2368	Modo del copertura
+2369	Marcas de talia
+2370	CSS de impression
+2371	Remover tractos de union al fin de linea
+2372	Deteger capitulos
+2373	Deteger titulos
+2374	Diagnostico de conversion
+2375	Imprimer
+2376	Recto verso
+2377	Exportar PDF
+2378	Remover false margines
+2379	Filtrar stilos
+2380	Prime imagine e texto alternative
+2381	Indentation del prime linea imprimite
+2382	Adaptar al pagina
+2383	Typo del impression
+2384	Aggrandir le typo del impression
+2385	Scala, familias e incorporation de typos
+2386	Diminuer le typo del impression
+2387	Dimension del typo del impression
+2388	Pede currente
+2389	Notas al pede del impression
+2390	Margine de ligatura
+2391	Titulo currente
+2392	Tractamento heuristic
+2393	Activar tractamento heuristic
+2394	Division de parolas
+2395	Imposition
+2396	Indice imprimite
+2397	Codification de entrata
+2398	Inspectar cambiamentos de preparation
+2399	Inspector del parametros de impression
+2400	Mantener insimul

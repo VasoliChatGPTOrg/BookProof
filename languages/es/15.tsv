@@ -28,8 +28,8 @@
 4228	Una tabla debe conservar al menos una fila y una columna.
 4229	Esta tabla tiene una estructura de filas, columnas o celdas combinadas incompleta o no admitida. Edítela en Código antes de usar los comandos de tabla.
 4230	El libro no tiene ninguna figura con leyenda.
-4231	Actualizar imagen en el código fuente
-4232	Actualizar enlace en el código fuente
+4231	Actualizar imagen en el código
+4232	Actualizar enlace en el código
 4233	Cambió el código fuente, la selección, los borradores de destino o el perfil. Abra de nuevo el editor de enlaces para el contenido actual.
 4234	Enlace actualizado en el borrador activo. Deshacer restaura el marcado anterior.
 4235	Cambió el código fuente, la selección, los recursos o el perfil de validación. Abra de nuevo el editor de imágenes para el contenido actual.
@@ -71,7 +71,7 @@
 4271	Reducir sangría de la lista
 4272	Nota al final
 4273	Corte temático
-4274	Avanzar página impresa
+4274	Autoincrementar página impresa
 4275	Usar página del PDF para la marca
 4276	Zoom del origen activo
 4277	El contenido del libro se procesa localmente
@@ -198,7 +198,7 @@
 4398	Se canceló la importación de {0}; los espacios de trabajo conservados no cambian.
 4399	No se importó {0}: {1}
 4400	Espacio de trabajo {0} importado de {1}. Ábralo desde el selector de espacios de trabajo.
-4401	Espacio de trabajo {0} importado. Comandos desconocidos aquí, que quedan sin resolver en la definición: {1}: {2}.
+4401	Espacio de trabajo {0} importado. Comandos desconocidos aquí, que quedan sin resolver en la definición ({1}): {2}.
 4402	El espacio de trabajo {0} está conservado y abierto. Los borradores, el historial y las posiciones de lectura no cambian.
 4403	La disposición guardada en {1} se importó como espacio de trabajo {0}.
 4404	Espacio de trabajo {0} abierto. Los borradores, el historial y las posiciones de lectura no cambian.
@@ -262,7 +262,7 @@
 4462	Archivos recientes
 4463	Proyectos recientes
 4464	{0} panel {1}
-4465	 Historial aplicado conservado: instantáneas: {0}, {1} MiB; instantáneas antiguas descartadas: {2}. Siempre se conserva al menos una instantánea, aunque supere el tamaño límite.
+4465	 Historial aplicado conservado (instantáneas: {0}; {1} MiB); instantáneas antiguas descartadas: {2}. Siempre se conserva al menos una instantánea, aunque supere el tamaño límite.
 4466	rehacer la última transacción aplicada del libro.
 4467	Rehacer cambio del borrador del documento
 4468	rehacer el cambio del borrador del recurso activo · un solo historial compartido por Código y Diseño.

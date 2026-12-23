@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Seletor ou XPath
 25	Alterações propostas: {0}. Elementos selecionados: {1}. Documentos alterados: {2}. Alterações que quebrariam um link: {3}.
-26	As regras são executadas na ordem da lista. Cada regra seleciona elementos no corpo dos documentos de conteúdo da Revisão, por um seletor CSS ou por uma expressão XPath que começa com uma barra (os nomes de elementos levam o prefixo h:), e os renomeia, envolve, retira mantendo o conteúdo ou remove, ou altera um atributo deles. Os seletores leem os documentos como estão antes da execução de qualquer regra. Scripts, manipuladores de eventos, conteúdo incorporado e referências remotas são recusados, e uma alteração que quebraria um link não pode ser aceita. Uma simulação não altera nada; Aplicar grava as alterações aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+26	As regras são executadas na ordem da lista. Cada regra seleciona elementos no corpo dos documentos de conteúdo da Revisão, por um seletor CSS ou por uma expressão XPath que começa com uma barra (os nomes de elementos levam o prefixo h:), e os renomeia, envolve, remove ou retira só a tag, mantendo o conteúdo, ou altera um atributo deles. Os seletores leem os documentos como estão antes da execução de qualquer regra. Scripts, manipuladores de eventos, conteúdo incorporado e referências remotas são recusados, e uma alteração que quebraria um link não pode ser aceita. Uma simulação não altera nada; Aplicar grava as alterações aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
 27	(removido)
 28	Destino
 29	Move os elementos que o seletor de origem escolhe para antes, depois ou dentro do único elemento que o seletor de destino escolhe no mesmo documento. É aceito um seletor CSS ou uma expressão XPath que começa com / ou (. A simulação não altera nada; os IDs são movidos com seus elementos, de modo que os links continuam funcionando.
@@ -161,8 +161,8 @@
 161	Documentos não lidos
 162	Adicionar etapa CSS
 163	Adicionar etapa HTML
-164	Adicionar etapa mover
-165	Adicionar etapa texto
+164	Adicionar etapa Mover
+165	Adicionar etapa de texto
 166	Etapas do plano aplicadas em um único passo: {0}; documentos: {1}.
 167	Aplicar etapas escolhidas
 168	{0} (baseia-se em uma alteração rejeitada)
@@ -227,7 +227,7 @@
 227	O ID {0} já é usado neste documento.
 228	O nome da âncora deve ser um ID XML válido: uma letra ou sublinhado seguido de letras, dígitos, hifens, pontos ou sublinhados.
 229	Escolha um elemento inline compatível e não vazio cuja tag deve ser retirada.
-230	Escolha um elemento inline compatível para envolver.
+230	Escolha um elemento envolvente inline compatível.
 231	Escolha texto simples, formatação compatível ou o estilo do destino.
 232	O texto da área de transferência contém caracteres que não podem ser gravados em XHTML.
 233	O conteúdo da área de transferência excede o limite para colar. Cole uma seleção menor.
@@ -249,7 +249,7 @@
 249	O perfil de validação ativo não permite a estrutura colada.
 250	Renomear tag de fechamento
 251	Renomear tag de abertura
-252	Renomeie entre tags inline compatíveis ou entre tags de parágrafo e título. Contêineres estruturais e elementos estranhos ao XHTML exigem edição explícita do código-fonte.
+252	Renomeie dentro de tags inline compatíveis ou de tags de parágrafo ou título. Contêineres estruturais e elementos estranhos ao XHTML exigem edição explícita do código-fonte.
 253	Coloque o cursor em um elemento do corpo do documento para editar seus atributos.
 254	Selecione parágrafos adjacentes ou itens de uma mesma lista XHTML.
 255	Selecione itens de lista para aumentar ou diminuir o recuo.
@@ -296,5 +296,5 @@
 296	O conteúdo do recurso deve ser inicializado.
 297	O manifesto tem registros conflitantes para este recurso. Resolva-os no modo Código antes de editá-lo.
 298	O recurso não existe mais: {0}
-299	O caminho do recurso sai do livro.
+299	O caminho do recurso aponta para fora do livro.
 300	Selecione um documento de conteúdo HTML/XHTML.

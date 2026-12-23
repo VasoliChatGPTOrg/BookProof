@@ -161,7 +161,7 @@
 161	Documentos no leídos
 162	Añadir etapa CSS
 163	Añadir etapa HTML
-164	Añadir etapa de mover
+164	Añadir etapa de movimiento
 165	Añadir etapa de texto
 166	Etapas del plan aplicadas en un solo paso: {0}; documentos: {1}.
 167	Aplicar etapas elegidas
@@ -186,7 +186,7 @@
 186	Importar plan
 187	Mover
 188	Quitar etapa
-189	{0}. {1}: cambios: {2}, documentos: {3}
+189	{0}. {1} · cambios: {2}, documentos: {3}
 190	{0}. {1}: rechazada — {2}
 191	{0}. {1}: no se ejecutó
 192	Simulación por etapa
@@ -199,7 +199,7 @@
 199	Qué hizo cada etapa; se aplican las etapas elegidas
 200	{0}. {1} · {2} · reglas: {3}
 201	{0}. {1} · {2} · reglas: {3} · desactivada
-202	Documentos en los que se ejecuta la etapa elegida (si no se elige ninguno: todos los documentos de contenido)
+202	Documentos en los que se ejecuta la etapa elegida (si no se elige ninguno, todos los documentos de contenido)
 203	Documentos elegidos en los que se ejecuta la etapa {0}: {1}.
 204	Etapas del plan
 205	Activar o desactivar
@@ -249,7 +249,7 @@
 249	El perfil de validación activo no permite la estructura pegada.
 250	Cambiar etiqueta de cierre
 251	Cambiar etiqueta de apertura
-252	Cambie el nombre solo entre etiquetas en línea compatibles o entre etiquetas de párrafo y encabezado. Los contenedores estructurales y los elementos externos deben editarse de forma explícita en el código fuente.
+252	Cambie el nombre solo entre etiquetas en línea compatibles o entre etiquetas de párrafo y encabezado. Los contenedores estructurales y los elementos foráneos deben editarse de forma explícita en el código fuente.
 253	Coloque el cursor en un elemento del cuerpo del documento para editar sus atributos.
 254	Seleccione párrafos contiguos o elementos contiguos de una misma lista XHTML.
 255	Seleccione elementos de lista para aumentar o reducir su sangría.
@@ -259,7 +259,7 @@
 259	El elemento cambió antes de que se aplicaran sus atributos. Abra de nuevo Atributos.
 260	El ID {0} ya se usa en este documento.
 261	{0} no es un ID válido; un ID es un nombre XML sin espacios ni dos puntos.
-262	{0} todavía tiene referencias desde enlaces o ID ({1}); cámbielas o cambie el nombre del ID.
+262	Todavía hay enlaces o referencias de ID a {0} ({1}); cámbielos o cambie el nombre del ID.
 263	Una separación temática va en el texto de un párrafo o entre bloques del cuerpo o de una sección, no dentro de encabezados, listas, tablas o formato en línea.
 264	Este elemento contiene bloques o contenido no compatible; cambie su nombre de forma explícita en el código fuente.
 265	Desenvuelva solo contenido de texto compatible dentro de un elemento superior compatible.

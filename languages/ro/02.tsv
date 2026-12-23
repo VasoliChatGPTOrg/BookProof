@@ -200,7 +200,7 @@
 500	Activat
 501	Dezactivat
 502	Editările neaplicate nu sunt incluse.
-503	Căutarea unui cuvânt în dicționar la clic
+503	Căutare cuvânt în dicționar la clic
 504	Faceți clic pe un cuvânt pentru a-l căuta sau apăsați F2 pentru a edita textul.
 505	La clic
 506	Limba dicționarului
@@ -214,7 +214,7 @@
 514	Adăugare dicționar…
 515	Eliminare dicționar
 516	Articole găsite pentru „{1}”: {0}.
-517	Niciun dicționar importat pentru această limbă nu conține „{0}”. Aceasta nu înseamnă că este o greșeală.
+517	Niciun dicționar importat pentru această limbă nu conține „{0}”. Aceasta nu înseamnă că acest cuvânt este greșit.
 518	Căutarea nu a putut verifica toate dicționarele.
 519	Nu este importat niciun dicționar pentru această limbă ({0}). Adăugați un dicționar StarDict pentru a căuta cuvinte.
 520	limba nu este setată
@@ -257,10 +257,10 @@
 557	Înlocuirea nu poate împărți un scalar Unicode. Ajustați expresia regulată astfel încât să se potrivească cu caractere complete.
 558	Înlocuirea este disponibilă numai pentru conținutul editabil al reviziei.
 559	Selectați mai întâi un rezultat al căutării din revizie.
-560	Intervalul de text redat nu are o corespondență sigură. Repetați găsirea.
+560	Intervalul de text redat nu are o corespondență sigură. Rulați din nou „Găsire”.
 561	Revizia s-a modificat. Previzualizați din nou înlocuirea.
 562	Sursa s-a modificat. Nu s-a înlocuit nimic; previzualizați din nou: {0}
-563	Sursa s-a modificat după căutare. Repetați găsirea: {0}
+563	Sursa s-a modificat după căutare. Rulați din nou „Găsire”: {0}
 564	Această potrivire din textul redat include un separator generat sau o limită de text neacceptată ori parțială. Selectați text complet dintr-un singur fișier și reîncercați.
 565	Sursă activă. 
 566	{0} · {1} · {2} · {3}

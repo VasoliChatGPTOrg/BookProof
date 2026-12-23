@@ -1,0 +1,300 @@
+1801	Nula koincidanta komandi
+1802	Serchar segun komando, panelo o stilo…
+1803	Sercho-kategorii
+1804	Serchar komandi
+1805	Serchar omnaloke
+1806	Enter apertas la selektita rezulto · la strio di kategorii limitizas la rezulti · Esc klozas
+1807	Nula koincidanta rezulti
+1808	Serchar texto, komandi, rubriki, arkivi e chanji…
+1809	Sercho-rezulti
+1810	Serchado…
+1811	Plu kam un EPUB-markilo dil originalo korespondas a ca fizikala pagino; nula unika fonto-loko asertesas.
+1812	{0}, fonto: {1}. {2}
+1813	Ref. {0}
+1814	Kanonala referi hike (nedependanta de la fonto-pagini ed imprimo-pagini): {0}
+1815	{0} · EPUB-pagino serchesas
+1816	EPUB-poziciono nedisponebla · nevalida Kodo
+1817	EPUB-poziciono nekonocata
+1818	La poziciono deskriptas la lasta valida prevido di Aspekto; lua Kodo-klado esas nevalida.
+1819	Selektita fizikala PDF-pagino: {0} de {1}; ol povas restar nedependanta en la manuala modo.
+1820	Nula EPUB-markilo dil originalo korespondas a ca fizikala pagino.
+1821	Nula markilo di imprimita EPUB-pagino ye ca loko.
+1822	Nula poziciono en la libro.
+1823	Apertez PDF-refero.
+1824	Imprimita EPUB-etiketo dil originalo: {0}; fonto: {1}; markilo: {2}
+1825	Fonto dil originalo: {0}; suportata paragrafo/bloko: {1}.
+1826	¶{0}
+1827	Paragrafo nekonocata
+1828	EPUB-pagino ambigua
+1829	PDF ne charjita
+1830	EPUB-pagino sen korespondo
+1831	PDF-pagino {0}/{1}
+1832	Fizikala PDF-indexo: {0} de {1}. {2}
+1833	La sercho dil poziciono faliis: {0}
+1834	Poziciono nedisponebla
+1835	nekonocata
+1836	Imprimita EPUB-etiketo: {0}; markilo: {1}.
+1837	Lektado {0}
+1838	Selektez texto od irez a suportata paragrafo.
+1839	La fonto-klado esas nevalida. La pozicioni di imprimita pagini ne divinesas de lua lasta valida prevido.
+1840	Ne esas plu posa noto-refero en ca libro.
+1841	Ne esas plu antea noto-refero en ca libro.
+1842	Noto-refero {0} de {1}
+1843	lua noto ne esas en la libro
+1844	Sequanta noto
+1845	Antea noto
+1846	Montrar noti
+1847	Kontenajo dil libro
+1848	Korektigez od abandonez la nevalida fonto-klado ante irar a rubriko. La skemo deskriptas la lasta valida prevido.
+1849	Ca rubriko chanjesis od esas ambigua en la nuna klado. La libro-skemo rifreshigesis; selektez itere la nuna rubriko.
+1850	La chanjo ne plus listigesas en Chanji; serchez itere.
+1851	Ta rezulto ne plus esas disponebla; serchez itere.
+1852	La sercho faliis: {0}
+1853	Nuna dokumento · unesme selektez libro-fonto dil originalo o dil revizuro. En PDF la texto ne povas serchesar.
+1854	Ca edituro ne inkluzas Trovar.
+1855	EPUB-revizuro · {0}
+1856	{0}: {1}
+1857	Nevalida fonto-klado; la serchado en montrita texto esas nedisponebla.
+1858	La serchado en montrita texto bezonas HTML/XHTML-kontenajo.
+1859	EPUB-revizuro · unesme apertez revizuro.
+1860	Ne esas remplaso desfacebla en ca vidajo.
+1861	{0} · {1} · lineo {2}
+1862	charjita libri
+1863	La aktiva validigo-profilo ne permisas ca pednoto-strukturo.
+1864	La aktiva validigo-profilo ne permisas la elementi quin indexo-enskriburo bezonas.
+1865	Por insertar pednoto, pozez unika kursoro en paragrafo-texto, exter existanta ligilo.
+1866	La Revizuro o lua kladi chanjesis dum la preparo dil pednoto. Riprobez kun la nuna fonto.
+1867	Nula refero duktas a ca noto. Unesme adjuntez valida noto-refero en Kodo.
+1868	Selektez valida noto-refero, pednoto-texto o reciproka retro-ligilo.
+1869	La ligilo di pednoto devas havar kom skopo unika ID en lokala XHTML-rezurso.
+1870	Enskribez refero-etiketo, pednoto-texto ed etiketo dil retro-ligilo.
+1871	La revizuro havas nula numerizita noto-referi rinumerizenda.
+1872	Selektez la vorto indexizenda.
+1873	La libro havas nula markizita indexo-vorto.
+1874	Nula PDF esas konektita al montrilo.
+1875	Ne esas suficanta memorio por la imajo dil PDF.
+1876	La imajo dil PDF-pagino ne povas dekodigesar.
+1877	Elektez imprimita EPUB-markilo sen movar irga dokumento. Fixigar / aktualigar ankragas ol al nuna fizikala PDF-pagino.
+1878	Existanta kalibrigo-ankri dil PDF
+1879	Rezerva deplaso
+1880	Inkluzar PDF en la sinkroniga grupo
+1881	Nula PDF charjita.
+1882	Nula fonto-pagino selektita
+1883	Neobligala nur lektebla prevido dil nuna fizikala PDF-pagino. Desfaldez ol por kompakta refero od uzez tri-opla vidajo por la kompleta fonto-kolumno.
+1884	EPUB-markilo dil originalo por la kalibrigo dil PDF
+1885	PDF-fonto
+1886	Prevido dil PDF-fonto
+1887	Fizikala PDF-pagino
+1888	Selektez existanta ankro por regular o forigar ol. La selekto retenas la pozicioni di omna dokumenti.
+1889	Enskribez procenti dil skanita pagino, mezurita de lua supra sinistra angulo. To esas manuala refero, ne OCR o pruvo di textala egaleso.
+1890	Refero-regiono en PDF
+1891	Refero-rektangulo · PDF-pagino {0}
+1892	Alteso
+1893	{0} (%)
+1894	{0} procenti dil PDF-imajo
+1895	Larjeso
+1896	X
+1897	Y
+1898	Fixigar refero-rektangulo
+1899	Uzez nevakua rektangulo tote interne dil pagino.
+1900	Forigar refero-rektangulo
+1901	Kontinua PDF-vidajo
+1902	Adaptar PDF-pagino
+1903	Sequanta PDF-pagino
+1904	Nula PDF charjita
+1905	Apertez la originala skanita PDF por komparar omna tri fonti.
+1906	PDF-pagino
+1907	La PDF-pagini montresas en un kontinua kolumno.
+1908	Noktala kolori (nur por la skreno)
+1909	/ {0}
+1910	La PDF-pagino {0} ne povis montresar. Uzez Rimontrar ca PDF-pagino por riprobar.\n{1}
+1911	La PDF montresas po un pagino.
+1912	Antea PDF-pagino
+1913	Preparo dil PDF-pagino {0}…
+1914	Riprobar pagino
+1915	Fixigar refero-rektangulo…
+1916	Grandigar PDF
+1917	Mikrigar PDF
+1918	Forigar PDF-verifiko
+1919	Forigar la manuala verifiko kompare kun la PDF-pagino {0}.
+1920	Explicite registragar vua manuala komparo di ca aplikita chanjo kun la videbla skanita pagino. To ne aceptas la revizuro.
+1921	Adaptar pagino
+1922	Manuala refero-rektangulo dil PDF fixigita · nula verifiko registragita
+1923	Manuala PDF-verifiko registragita por la chanjo {0} · fizikala PDF-pagino {1}
+1924	Nula refero-regiono kun koordinati.
+1925	Unesme apertez PDF.
+1926	Noktala kolori dil PDF · nur por la skreno · la originala PDF ne chanjesis
+1927	Originala kolori dil PDF restaurita · la originala PDF ne chanjesis
+1928	PDF-verifiko forigita
+1929	 {0}.
+1930	Nula PDF charjita. Apertez la fontala skanuro kom nur lektebla refero.
+1931	Nur lektebla PDF-prevido · fizikala pagino {0} de {1}. {2}.
+1932	Nula refero-rektangulo.
+1933	Manuala refero-rektangulo; nula verifiko registragita.
+1934	{0} · PDF-pagino {1} de {2} · {3}
+1935	Nula PDF-prevido disponebla.
+1936	Noktala kolori (nur por la skreno; desaktivigez oli por vidar la originala kolori dil skanuro)
+1937	Originala skanuro-kolori
+1938	 La interruptita rektangulo markizas ube la montrita refero-etiketo lektesis.
+1939	Manuala refero-rektangulo. To ne markizas irga chanjo kom verifikita.
+1940	La texto-strato dil PDF ne povis lektesar; la skanuro sinkronigesas nur per kalibrigita pagino-markili.
+1941	Nur lektebla PDF-pagino {0}.
+1942	La PDF chanjesis o la rektangulo esas nevalida. Selektez itere la refero-regiono.
+1943	Verifikar la selektita chanjo kompare kun PDF
+1944	Explicita ankri: {0}. Selektez rango por regular o forigar ol.
+1945	Rezerva deplaso por ciferala EPUB-etiketi
+1946	Mankanta od ambigua markilo dil originalo · {0}
+1947	Nula explicita ankri. Ciferala etiketi uzas la rezerva deplaso.
+1948	Nula fonto-pagino-markilo ye ca loko/chanjo. Elektez EPUB-markilo dil originalo.
+1949	La montrado dil PDF faliis: {0}
+1950	De la nuna loko en la originalo / la selektita chanjo
+1951	EPUB-pagino {0} → PDF {1} · {2}{3}
+1952	 · ambigua markilo
+1953	 · mankanta markilo
+1954	 · exter la PDF
+1955	Forigar ca explicita kalibrigo; la rezerva korespondo povas aplikesar.
+1956	Forigar omna explicita kalibrigi; retenar la ciferala rezerva deplaso.
+1957	Ligar la selektita EPUB-markilo al nuna fizikala PDF-pagino.
+1958	Segun la EPUB-pagino {0} · {1} → PDF {2}.
+1959	Direta kalibrigita ankro.
+1960	→ kalibrigo bezonata
+1961	Difero dil ciferala etiketo de kalibrigita ankro.
+1962	Ciferala EPUB-etiketo + rezerva deplaso {0:+0;-0;0}.
+1963	Durigo segun la ordino di markili depos kalibrigita ankro; la imprimita etiketi ne esas ciferala.
+1964	 · exter la charjita PDF
+1965	→ Fizikala PDF-pagino {0}
+1966	Nula neambigua valida korespondo.
+1967	EPUB-pagino {0} · {1}
+1968	Mankanta markilo · {0}
+1969	Fizikala PDF-pagino por kalibrigo
+1970	La PDF ecedas la limito di {0} MiB.
+1971	La PDF havas nula lektebla pagini.
+1972	Apertar PDF
+1973	PDF remplasita · kalibrigo ristablisita por la nova skanuro
+1974	La skanita PDF forigesis de la projeto; konservez por retenar la chanjo.
+1975	Forigar ankro
+1976	La skanuro, lua pagino-kalibrigo, rektanguli e verifiki ekiras la projeto, e la komparo retroiras a du libri. Amba libri e la PDF-arkivo sur la disko restas sen chanjo.
+1977	Ristablisar ankri
+1978	Fixigar / aktualigar ankro
+1979	Verifikar selektita chanjo
+1980	Vartez la fino dil skribado dil arkivo ante remplasar la fonto-PDF.
+1981	Aplikez od abandonez la kladi dil revizuro ante registragar PDF-verifiko.
+1982	Kalibrigar PDF-pagino-ankro
+1983	Forigar refero-rektangulo dil PDF
+1984	Adaptar PDF-larjeso
+1985	Nula explicita ankri ristablisenda.
+1986	Unesme apertez originala PDF.
+1987	Forigar PDF-pagino-ankro
+1988	Rimontrar ca PDF-pagino
+1989	Ristablisar PDF-pagino-ankri
+1990	Unesme selektez aplikita chanjo.
+1991	Unesme selektez pagino-markilo dil originalo o chanjo kun konocata fonto-pagino.
+1992	Unesme selektez neambigua pagino-markilo dil originalo.
+1993	Fixigar refero-rektangulo dil PDF
+1994	Unesme montrez la originala PDF en la tri-opla komparo.
+1995	Montrez la fizikala PDF-pagino trovita por la selektita chanjo, od unesme kalibrigez lua pagino-ankro.
+1996	Chanjez la PDF a la vidajo di un pagino por fixigar o forigar refero-rektangulo.
+1997	Ca markilo havas nula explicita ankro.
+1998	Chanjar la manuala verifiko dil selektita chanjo kompare kun PDF
+1999	Chanjar noktala kolori dil PDF (nur por la skreno)
+2000	Vartez til ke la selektita PDF-pagino montresas sucesoze.
+2001	Forigar skanita PDF
+2002	La movo dil stadio “{0}” refuzesas en {1}; kontrolez lua selektili e poziciono.
+2003	Automatigo-plano povas kontenar maxime {0} stadii.
+2004	La stadio “{0}” esas limitizita a “{1}”, qua ne esas kontenajo-dokumento dil libro.
+2005	Elektez .bpautomation-arkivo por la automatigo-plano.
+2006	Elektez .bprules-arkivo por la reguli.
+2007	La stilo-chanjo {0} dependas de la chanjo {1}, qua ne esas aceptita.
+2008	La regulo “{0}” havas nula stilo-operaco.
+2009	La regulo “{0}” havas nula selektilo.
+2010	La regulo “{0}” havas operaco sur “{1}” qua ne povas exekutesar: proprajo-nomo ne esas valida, o valoro esas vakua, neequilibrita, fora od exekutebla.
+2011	La regulo “{0}” havas selektilo qua ne povas lektesar: {1}
+2012	La regulo “{0}” selektas pseudo-elemento, qua havas nula stilo-atributo chanjebla.
+2013	La dokumento ne esas bone formacita XHTML, do nula heuristiko lektis ol ed ol restas quale skribita.
+2014	La markilo {0} esas kurta e povas anke esar ordinara texto.
+2015	Asteriski anke markizas noti ed ornivi.
+2016	La markilo stacas inter du texto-paragrafi.
+2017	Vakua paragrafi separas {0:P0} dil vicina paragrafi en ca dokumento.
+2018	Chefa texto sequas la bloko.
+2019	La bloko esas skribita per mayuskuli.
+2020	{0} esas prefixo qua ordinare retenas sua streketo.
+2021	La vakua paragrafo komencas o finas sua seciono.
+2022	Nula rubriko di ca speco esas markizita til nun, do la nivelo esas {0}.
+2023	La sequanta bloko komencas per cifro ({0}), qua povas anke komencar listo o nova frazo.
+2024	La paragrafo montras nula texto od altra kontenajo.
+2025	La bloko nomas rubriko: {0}.
+2026	Rubriki di ca speco ja uzas la nivelo {0} en la libro.
+2027	La bloko kontenas nur chapitro-numero ({0}).
+2028	La formo kun streketo {0} trovesas altraloke en la libro (foyi: {1}).
+2029	La formo kun streketo {0} ne trovesas altraloke en la libro.
+2030	La paragrafo kontenas lineo-rupti e povas esar versi alineita per spaci.
+2031	La bloko esas separita de la texto avan ol.
+2032	La vorti {0} stacas inter du kursiva-markili en simpla texto.
+2033	La juntita vorto {0} trovesas altraloke en la libro (foyi: {1}).
+2034	La juntita vorto {0} ne trovesas altraloke en la libro.
+2035	La lineo finas per la streketo en {0}.
+2036	La unesma bloko atingas {0:P0} dil mediana bloko-longeso; la faktoro di lineo-unionado esas {1:P0}.
+2037	La sequanta bloko durigas la frazo ({0}).
+2038	Sola Araba nombro povas anke esar pagino-numero quan OCR lasis en la texto.
+2039	La markilo ne stacas inter du texto-paragrafi.
+2040	La bloko sequas texto di qua la frazo esas ankore ne finita.
+2041	La unesma bloko finas sen klozar sua frazo ({0}).
+2042	La vakua paragrafo stacas apud altra vakua paragrafo.
+2043	La dokumento tale indentas per {0} plura paragrafi: {1}.
+2044	La libro tale markizas per {0} plura frazeti: {1}.
+2045	La paragrafo kontenas nur la markilo di ceno-rupto {0}.
+2046	La unesma bloko atingas nur {0:P0} dil mediana bloko-longeso, min kam la faktoro di lineo-unionado {1:P0}.
+2047	Nur ca paragrafo esas indentita per {0}, quo povas esar intencita alineo.
+2048	Nur ca frazeto esas markizita per {0}, qua povas esar segunlitera signo.
+2049	La rubriko sub qua ol jacas esas en altra dokumento, qua povas havar propra numerizo.
+2050	La rubriko di nivelo {0} jacas sub rubriko di nivelo {1} e saltas nivelo.
+2051	Unika vakua paragrafo inter texto povas markizar ceno-rupto.
+2052	La vakua paragrafo havas propra formatizo ({0}) e povas esar intencita interspaco.
+2053	La paragrafo komencas per spaco-signi ({0}), tam larja kam {1}.
+2054	Esas tro poka bloki por komparar la longesi di linei.
+2055	La unesma bloko finas per bipunto, qua povas anke introduktar nova bloko.
+2056	Kursivigar {0} sen lua markili
+2057	Juntar paragrafi dividita da OCR: {0}
+2058	Juntar la dividita vorto {0}
+2059	Retenar la streketo en {0} e juntar la dividuro
+2060	Markizar {0} kom rubriko di nivelo {1}
+2061	La aceptita heuristika propozi intersekas. Riexekutez la heuristiki.
+2062	Forigar vakua paragrafo
+2063	Chanjar {0} a rubriko di nivelo {1}
+2064	Remplasar la tipita indento per la CSS-indento {0}
+2065	Remplasar la ceno-rupto {0}
+2066	Remplaso di ceno-rupto povas havar maxime {0} signi e nula kontrol-signi.
+2067	La movo ne povas skribesar: dokumento refuzas ol o nulo movesus.
+2068	La chanjo {0} forigus “{1}”, a qua ligilo en {2} duktas. Unesme chanjez la ligilo od omisez ca chanjo.
+2069	La chanjo {0} chanjas elemento quan la chanjo {1} chanjas unesme; aceptez anke la chanjo {1}.
+2070	La regulo “{0}” havas nula operaco exekutebla. Skribez elemento-nomo o “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” o “unset NAME”; skripti, evento-traktili, inkluzita kontenajo e fora referi refuzesas.
+2071	La aceptita chanji lasus {0} ne bone formacita: {1}
+2072	La navigo-rezurso {0} ne povas lektesar. Reparez ol ante aplikar HTML-reguli.
+2073	Element-transformi ne povas chanjar la navigo-dokumento {0}.
+2074	{0} ne povis preparesar: {1}
+2075	La arkivo dil automatigo-plano ne povas lektesar.
+2076	La automatigo-plano devas konservesar en arkivo diferanta de apertita libro o fonto.
+2077	La arkivo ne esas arkivo di BookProof-transformo-reguli.
+2078	La arkivo dil transformo-reguli esas plu granda kam {0} signi.
+2079	La reguli devas konservesar en arkivo diferanta de apertita libro o fonto.
+2080	La chanjo {0} lektas texto quan la chanjo {1} skribas. Aceptez anke la chanjo {1}, od omisez la chanjo {0}.
+2081	Singla dokumento bezonas propra voyo.
+2082	Singla transformo-regulo bezonas propra ID de maxime {0} literi, cifri, streketi o sublinei.
+2083	Nula regulo havas la ID {0}
+2084	La reguloza expresuro dil regulo “{0}” ne esas valida proxim la signo {1}.
+2085	La regulo “{0}” aplikesas nur a listigita rezursi, ma listigas nula.
+2086	Transformo-regulo bezonas nomo de maxime {0} signi.
+2087	La regulo “{0}” havas nula texto serchenda.
+2088	La remplaso dil regulo “{0}” kontenas signo quan XHTML-texto ne povas kontenar.
+2089	La regulo “{0}” listigas {1}, qua ne esas un ek la XHTML-kontenajo-dokumenti quin ol povas chanjar.
+2090	La regulo “{0}” devas sive aplikesar ad omna kontenajo-dokumenti, sive listigar diferanta rezurso-voyi.
+2091	La regulo “{0}” dividus Unicode-signo en {1}. Chanjez la modelo tale ke ol koincidas kun tota signi.
+2092	La modelo e la remplaso dil regulo “{0}” povas havar singla maxime {1} signi.
+2093	La regulo “{0}” duris tro longe en {1} ed esis haltigita. Simpligez lua reguloza expresuro.
+2094	La regulo “{0}” koincidas plu kam {1} foyi. Limitizez lua modelo o domeno.
+2095	La remplaso dil regulo “{0}” uzas “{1}”, quan ol ne povas plenigar. Uzez $1 o ${{name}} por grupo dil modelo, $0 por la tota koincido e $$ por dolar-signo.
+2096	La arkivo dil automatigo-plano havas la versiono {0}, quan ca programo ne lektas.
+2097	Ca versiono di BookProof ne suportas transformo-reguli “{0}”.
+2098	Arkivi di transformo-reguli kun la versiono {0} ne esas suportata.
+2099	“{0}” ne esas bone formacita XHTML e ne serchesis. Lineo {1}, kolumno {2}: {3}
+2100	La XPath-expresuro “{0}” haltis en “{1}”: ol duris plu longe kam {2} ms en un dokumento. Limitizez ol ante ke la produkturo uzas ol.

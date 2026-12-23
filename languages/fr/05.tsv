@@ -24,7 +24,7 @@
 1224	Thèmes du livre
 1225	Effacer la mise en forme en ligne directe
 1226	Copier la mise en forme en ligne
-1227	Copiez d’abord la mise en forme en ligne au curseur ou depuis une sélection de texte.
+1227	Copiez d’abord la mise en forme en ligne à la position du curseur ou dans une sélection de texte.
 1228	Créer un style nommé
 1229	Supprimer le style
 1230	Insérer une espace insécable
@@ -121,7 +121,7 @@
 1321	Augmenter {0}
 1322	Mise en forme en ligne directe effacée dans le brouillon actif.
 1323	Mise en forme en ligne copiée. Sélectionnez le texte cible et choisissez Appliquer la mise en forme en ligne copiée.
-1324	Mise en forme en ligne mise à jour dans le brouillon partagé. Annuler est disponible ; appliquez pour valider.
+1324	Mise en forme en ligne mise à jour dans le brouillon partagé. Annuler est disponible ; appliquez le brouillon pour l’intégrer à la Révision.
 1325	 · élément {0}
 1326	Saisissez un point de code Unicode que XHTML peut stocker.
 1327	[invisible]
@@ -286,7 +286,7 @@
 1486	Met à jour le style partagé {0} ({1}) d’après les paragraphes sélectionnés ({2}). Éléments qui l’utilisent dans le livre : {3}. Seules les propriétés locales cochées sont intégrées au style ; les champs mixtes exigent une valeur explicite. Les valeurs locales indépendantes restent. Annuler laisse le livre inchangé.
 1487	Le livre a changé pendant que l’utilisation des styles était ouverte ; rouvrez Utilisation des styles.
 1488	Paragraphes qui utilisent {0} : {1}
-1489	Compte tous les éléments du livre appliqué qui portent la classe de chaque style, y compris les utilisations en ligne et les éléments à plusieurs classes. Un paragraphe sans classe de style utilise le style par défaut de sa balise.
+1489	Compte tous les éléments du contenu appliqué du livre qui portent la classe de chaque style, y compris les utilisations en ligne et les éléments à plusieurs classes. Un paragraphe sans classe de style utilise le style par défaut de sa balise.
 1490	Ce style n’est pas utilisé dans le livre.
 1491	{0} — utilisations : {1}
 1492	Utilisation du style ouverte dans {0}, paragraphe {1}.

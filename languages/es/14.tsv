@@ -103,7 +103,7 @@
 4003	Estructura
 4004	Tabla
 4005	Perfil
-4006	Entrada de tabla
+4006	Entrada de contenido
 4007	Referencias
 4008	Hipervínculo
 4009	Editar CSS
@@ -268,7 +268,7 @@
 4168	Coloque el cursor en un párrafo o encabezado. A continuación se inserta una nueva tabla XHTML semántica.
 4169	Operación de tabla
 4170	Filas
-4171	Tabla con filas: {0} y columnas: {1}; la celda seleccionada empieza en la fila {2}, columna {3}.
+4171	Tabla (filas: {0}; columnas: {1}); la celda seleccionada empieza en la fila {2}, columna {3}.
 4172	Activar o desactivar la columna de encabezado
 4173	Activar o desactivar la fila de encabezado
 4174	Destinos con ID en los borradores actuales

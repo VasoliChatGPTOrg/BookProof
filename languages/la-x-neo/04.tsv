@@ -1,0 +1,300 @@
+901	{0} unicum documentum in spina est.
+902	Documentum fascis nullum elementum {0} habet.
+903	Documentum navigationis mutatum est, antequam elenchus paginarum applicaretur; elenchum paginarum iterum aperi.
+904	Navigatio page-list nullum elenchum ordinatum habet, qui redigatur.
+905	Documentum navigationis mutatum est, antequam conspectus capitum applicaretur. Conspectum iterum aperi.
+906	Hoc EPUB nullum documentum navigationis EPUB 3 habet, quod redigatur.
+907	Inscribe identificatorem; EPUB eo carere non potest.
+908	Inscribe titulum; EPUB eo carere non potest.
+909	“{0}” identificator XML validus non est.
+910	Identificatore {0} plura membra utuntur.
+911	{0} applicari non potest: {1}
+912	“{0}” genus medii non est.
+913	Solum membrum XHTML documentum navigationis esse potest.
+914	Unum tantum membrum documentum navigationis esse potest.
+915	{0} nullum valorem singularem habet, qui redigatur; servatur ut est.
+916	{0} vacuum esse non potest; BookProof metadata exstantia servat potius quam tollit.
+917	{0} characteres continet, quos XML recipere nequit.
+918	Solae imagines PNG, JPEG, GIF et WebP et typi TrueType, OpenType, WOFF et WOFF2 substitui possunt; {0} est {1}.
+919	Fasciculus {0} nullum elementum cum identificatore “{1}” habet.
+920	Fasciculus {0} in libro non est.
+921	Inventarium hunc fasciculum non enumerat.
+922	Membrum spinae {0} documentum XHTML legibile non est.
+923	Spina membrum “{0}” nominat, quod inventarium non enumerat.
+924	Spina {0} plus semel enumerat.
+925	Norma examinis nunc valens metadata {0} non admittit.
+926	Fascis mutatus est, antequam inventarium redactum applicaretur; inventarium iterum aperi.
+927	Metadata fascis mutata sunt, antequam redacta applicarentur. Metadata iterum aperi.
+928	Documentum fascis nullum elementum metadata habet.
+929	Quod substituitur, modum subsidiorum 64 MiB excedere non debet.
+930	Quod substituitur, {0} est, sed {1} est {2}. Elige fasciculum ejusdem formati, ut remissiones et notitia inventarii rectae maneant.
+931	Quod substituitur, easdem octades habet ac {0}; nihil mutatum est.
+932	Elige imaginem PNG, JPEG, GIF vel WebP aut typos TrueType, OpenType, WOFF vel WOFF2, qui substituantur.
+933	Recensio mutata est, antequam pro {0} aliud substitueretur. Elige iterum, quod substituas.
+934	Adde membrum
+935	Adde paginam
+936	Applica
+937	Applica inventarium
+938	Applica metadata
+939	Applica elenchum paginarum
+940	Applica conspectum
+941	Contentum in {0} cum nexibus suis motum est. “Revoca” id reducit.
+942	Imago electa proprietatem involucri EPUB accipit; caeteri usus ejus in textu et octades ejus non mutantur.
+943	Imago involucri
+944	Liber nullam imaginem involucri nominat.
+945	Metadata libri
+946	Confice ex signis paginarum
+947	Inscriptio
+948	Membrum {0}: {1}
+949	Scopus
+950	(sine inscriptione)
+951	{0}, gradus {1}, {2}. {3}
+952	{0} · in ordine legendi ante membrum praecedens
+953	{0}
+954	{0} · spina {1}
+955	Involucrum praesens: {0}
+956	Titulus
+957	Contentum ex {0} in finem {1} additum est, et omnes nexus sequuntur. “Revoca” ea iterum separat.
+958	Redige conspectum capitum
+959	Nomen fasciculi
+960	Utere literis, cifris, hyphen, lineolis infimis et punctis. Fasciculus nomine mutato in capsa sua manet et extensionem servat, omnesque ad eum nexus eodem actu renovantur.
+961	Importa imaginem…
+962	Auge recessum
+963	Redige identificatores, genera medii et proprietates. Identificator mutatus in spina et caeteris remissionibus fascis substituitur; ut href mutes, nomen subsidii muta.
+964	ID
+965	Genus medii
+966	Proprietates
+967	Membra: {0}; cum problematibus: {1}.
+968	Conjunge documentum selectum cum sequente
+969	Conjunge cum documento sequente
+970	Auctor
+971	Valores mutati uno actu in fascem inscribuntur, quem “Revoca” rescindit. Caetera elementa, attributa et supplementa metadatorum servantur, nec quidquam tollitur.
+972	Identificator
+973	Servata ut erant: {0}
+974	Lingua (BCP 47)
+975	Titulus
+976	Move in documentum sequens
+977	Move in documentum praecedens
+978	Move deorsum
+979	Move sursum
+980	Move segmenta selecta in documentum sequens
+981	Move segmenta selecta in documentum praecedens
+982	Alia metadata
+983	Minue recessum
+984	Unaquaeque series paginam impressam semel nominat et ad signum ejus ordine legendi spectat. Conspectus capitum et ordo spinae non mutantur.
+985	Nota paginae
+986	Paginae: {0}; cum problematibus: {1}.
+987	Nexus signi paginae
+988	Tolle
+989	Tolle
+990	Involucrum libri
+991	Confice conspectum
+992	Inventarium
+993	Elenchus paginarum
+994	Divide ante hoc segmentum
+995	Divide {0} ante segmentum electum in documentum novum
+996	Segmenta documenti
+997	nexus rupti: {0}
+998	Scheda {0} erratum habet. Ultimus ejus textus validus ostenditur.
+999	Scheda fascis legi non potest; itaque structura applicata ostenditur: {0}
+1000	lingua {0}
+1001	{0} in {1}
+1002	Nexus fasciculi
+1003	Problema sequens
+1004	Elige documentum, ut segmenta ejus videas.
+1005	Liber nullum conspectum capitum habet.
+1006	Nullus nexus hunc fasciculum cum alio conjungit.
+1007	extra ordinem legendi linearem
+1008	{0} apertum est.
+1009	Synopsis structurae
+1010	Conspectus capitum
+1011	Redige inventarium
+1012	Recensio nullos nodos structurae habet.
+1013	Adi
+1014	Fasciculi (inventarium)
+1015	{0} — problema: {1}
+1016	Ordo legendi (spina)
+1017	{0}. {1}
+1018	Membra conspectus: {0}; documenta in ordine legendi: {1}; fasciculi: {2}; problemata: {3}.
+1019	Structura
+1020	{0} mutatum est, postquam lectum est; itaque nihil apertum est.
+1021	Structura libri legitur…
+1022	titulus “{0}”
+1023	Adhibetur a {0} ({1})
+1024	Adhibet {0} ({1})
+1025	Conspectus capitum
+1026	Unumquodque membrum ad documentum spinae vel ad unam ex rubricis ejus spectat. Membrum uno tantum gradu inferius esse potest quam praecedens; membra quae in ordine legendi ante praecedens stant, notantur. Solus elenchus toc denuo scribitur, uno actu, quem “Revoca” rescindit.
+1027	Include rubricas
+1028	Membra ex rubricis ordine spinae sumuntur et in editore conspectus capitum recognoscenda aperiuntur. Inscriptiones membrorum exstantium et membra manu facta, si valida sunt, manent; nihil inscribitur, donec applices.
+1029	Rubricae 1 ad {0}
+1030	Utere pro involucro
+1031	›
+1032	Alia elementa: {0}
+1033	Selige {0}
+1034	Applica vel abjice schedam documenti navigationis, antequam conspectum capitum redigas.
+1035	Involucrum nunc est {0}.
+1036	Recensio mutata est, dum involucrum eligitur; id iterum elige.
+1037	Involucrum mutari non potuit.
+1038	Inventarium renovatum est; membra mutata: {0}.
+1039	Inventarium mutari non potuit.
+1040	Inventarium non mutatum est.
+1041	Metadata
+1042	Metadata mutata sunt. “Revoca” mutationem rescindit, “Serva” eam in opere servat.
+1043	Metadata mutari non potuerunt: {0}
+1044	Metadata non mutata sunt.
+1045	Aperi Recensionem EPUB cum documento navigationis, ut conspectum capitum ejus redigas.
+1046	Elenchus paginarum applicatus est; paginae: {0}.
+1047	Elenchus paginarum mutari non potuit.
+1048	Elenchus paginarum non mutatus est.
+1049	Conspectus capitum mutatus est. “Revoca” mutationem rescindit, “Serva” eam in opere servat.
+1050	Conspectus capitum mutari non potuit: {0}
+1051	Conspectus capitum non mutatus est.
+1052	{0} Rubricae sine identificatore praeteritae: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nOctades confirmatae: {5:N0}\n\n{6}
+1054	Solae imagines PNG, JPEG, GIF et WebP et typi TrueType, OpenType, WOFF et WOFF2 substitui possunt.
+1055	Subsidia Archetypi non mutanda sunt.
+1056	Substitue aliud pro {0}
+1057	“Substitue” hanc viam, remissiones et notitiam inventarii servat; “Revoca” octades priores restituit.
+1058	Subsidium substitui non potuit: {0}
+1059	{0} · {1} · metadata subsidii in Inspectore
+1060	{0} substitutum est; octades novae: {1:N0}. Via, remissiones et notitia inventarii non mutatae sunt. “Revoca” octades priores restituit.
+1061	Selige in pluteo “Liber” imaginem vel typos Recensionis, pro quibus alia substituas.
+1062	Adde documentum
+1063	Inveni remissiones
+1064	Move in ordine legendi ante
+1065	Move in ordine legendi post
+1066	Tolle fasciculum
+1067	Muta nomen fasciculi
+1068	{0} additum est. “Revoca” id iterum tollit.
+1069	{0} in ordine legendi motum est. “Revoca” id reducit.
+1070	Operatio fasciculi applicata non est: {0}
+1071	{0} cum notitia inventarii sublatum est. “Revoca” id restituit.
+1072	Nomen {0} in {1} mutatum est cum omnibus nexibus. “Revoca” nomen prius restituit.
+1073	Documentum novum
+1074	Divide {0} ad cursorem in documentum novum
+1075	{0} divisum est; reliqua in {1} sequuntur, proximo in ordine legendi, et nexus ad identificatores motos ea sequuntur.
+1076	Fons vel cursor mutatus est, dum documento novo nomen datur; nihil divisum est.
+1077	Substitue aliud pro imagine vel typis selectis
+1078	Aperi Recensionem EPUB, ut metadata fascis ejus redigas.
+1079	Applica vel abjice schedam documenti fascis, antequam metadata redigas.
+1080	Redige metadata libri
+1081	Adde documentum post selectum
+1082	Muta nomen fasciculi selecti
+1083	Tolle fasciculum selectum
+1084	Move documentum selectum ante
+1085	Move documentum selectum post
+1086	Aperi Recensionem EPUB, ut fasciculos ejus addas, tollas, aliter appelles vel ordines.
+1087	Selige prius fasciculum Recensionis in pluteo “Liber”.
+1088	Divisio sectionis
+1089	Inveni remissiones ad fasciculum selectum
+1090	Observationes indicant quid desit et ubi; nulla descriptio fingitur. Colores in libro declarati inter se conferuntur; textus sine colore pro nigro habetur, pagina pro alba. Textum imaginibus superpositum et colores pellucidos ipse oculis examina.
+1091	Censura accessibilitatis: errata: {0}, monita: {1}.
+1092	Rubrica ejusdem gradus repetita
+1093	Rubrica vacua
+1094	{0} · {1} · {2} · {3}
+1095	Imago sine textu vicario
+1096	Nexus sine textu
+1097	Textus a fundo parum distinctus
+1098	Fascis nullam linguam libri declarat
+1099	Documentum nullam linguam declarat
+1100	Rubrica gradum transilit
+1101	SVG sine titulo vel inscriptione
+1102	Tabula sine cellulis capitis
+1103	Omnes categoriae
+1104	Omnes gravitates
+1105	Permitte attributa style in linea
+1106	Permitte classes stylorum automaticas verificatas
+1107	Attributa
+1108	Classes
+1109	Proprietates CSS
+1110	Elementa
+1111	Metadata
+1112	Proprietates metadatorum
+1113	Applica normam
+1114	Prohibe exportationem, dum examen errata nuntiat
+1115	Recensio confirmata
+1116	Recensio confirmata + censura semantica Archetypi
+1117	Singula
+1118	Scheda examinari non potuit. {0}
+1119	Specimen schedae · variantes: {0} · errata: {1} · monita: {2}
+1120	Specimen schedae · errata: {0} · monita: {1}
+1121	Erratum
+1122	Errata
+1123	Filtra problemata examinis per categorias
+1124	Filtra problemata examinis per gravitatem
+1125	Praesens
+1126	Obsoletum
+1127	Categoria
+1128	Gravitas
+1129	Status
+1130	 · Examen internum BookProof · EPUBCheck non adhibitum
+1131	Nullae observationes de accessibilitate in XHTML libri.
+1132	Nulla Recensio examinata est.
+1133	Nulla Recensio examinata
+1134	Aperi Recensionem, ut eam examines.
+1135	Aperi fontem problematis selecti
+1136	Aperi fontem
+1137	“{0}” in {1} spatia continet; scribe singula nomina in singulis lineis.
+1138	Recensio nondum examinata est.
+1139	Censura accessibilitatis
+1140	Quaere in problematibus
+1141	Filtra tabulam per textum observationis, regulam, gravitatem, categoriam, statum vel locum fontis.
+1142	Suggestio
+1143	Suggestiones
+1144	{0}. Preme, ut contentum confirmatum examinetur et pluteus “Examen” aperiatur. Schedae pendentes servantur neque hoc examine includuntur.
+1145	{0} · observatio de toto libro
+1146	{0} · redactio operis {1} · errata: {2} · monita: {3}
+1147	Errata: {0} · monita: {1}
+1148	Schedae non examinatae · ultimum examen confirmatum: {0}
+1149	Schedae non examinatae
+1150	Examen peragi non potuit
+1151	Examen peragi non potuit · resultata praesto non sunt · {0}
+1152	Examen peragi non potuit · resultata praesto non sunt
+1153	CSS
+1154	Nexus et identificatores
+1155	Tesserae
+1156	Notae
+1157	Censura Archetypi
+1158	Alia
+1159	Fascis
+1160	Paginae
+1161	 · Schedae non examinatae (pendentes: {0}, invalidae: {1})
+1162	Examen: nulla Recensio
+1163	Examen pendens
+1164	 · Schedae non examinatae (pendentes: {0})
+1165	Errata: {0} · monita: {1} · suggestiones: {2}
+1166	Problemata examinis
+1167	Errata, monita et suggestiones de contento confirmato. Preme Enter vel bis preme, ut fontem examinatum aperias. Schedae pendentes servantur.
+1168	Norma examinis
+1169	Examen et exportatio Recensionem ad hanc normam exigunt. Mutatio applicata in hoc opere notatur et cum eo servatur; scribe singula nomina in singulis lineis.
+1170	Regula: {0}
+1171	Examen obsoletum
+1172	 · Resultata obsoleta; examen repete
+1173	Resultata obsoleta · examen repete
+1174	Permitte classes ex foliis stylorum a BookProof confectis et non mutatis, sive stylorum nominatorum sive conformationis immediatae. Declarationes eorum proprietatibus CSS hac norma permissis uti debent. Solum praefixum classis licentiam non dat.
+1175	Monitum
+1176	Monita
+1177	Liber post censuram mutatus est; eam repete.
+1178	Problema examinis aperiri non potuit: {0}
+1179	Haec observatio ad totum librum pertinet, sine uno loco fontis. Recognosce regulam ejus et singula.
+1180	Problema examinis obsoletum est; repete examen et selige observationem praesentem.
+1181	Fons examinis mutatus est; repete examen, antequam hanc observationem adeas.
+1182	Nullum resultatum examinis captum praesto est. Prius examen perage.
+1183	 · schedae exclusae
+1184	 · resultata confirmata obsoleta indicata
+1185	Relatio examinis in HTML exportata est
+1186	Relatio examinis JSON exportata est · {0} · redactio operis capta {1}{2}{3}
+1187	Fons vel resultatum examinis mutatum est, dum locus destinatus eligitur. Relationem iterum exporta.
+1188	Relatio examinis ut textus exportata est
+1189	{0} {1}. Nulli fasciculi inscripti sunt.
+1190	{0} {1}. Nulli fasciculi inscripti sunt; omnes schedae pendentes manent.
+1191	{0} Recognosce problema examinis selectum, quod ad totum librum pertinet. Nulli fasciculi inscripti sunt.
+1192	Scheda mutata est, dum erratum ejus aperitur. Iterum serva vel exporta cum fonte praesenti.
+1193	Exporta relationem examinis HTML
+1194	Exporta relationem examinis textualem
+1195	Exporta resultatum examinis captum in JSON; ambitus, redactio, loci, status obsoletus et schedae exclusae diserte indicantur. Schedae non applicantur neque opus servatur.
+1196	Relatio exportari non potuit: {0} Iterum tenta, quum paratus eris.
+1197	Exporta relationem examinis JSON
+1198	Elige locum JSON, HTML vel textus, ubi relatio examinis servetur.
+1199	Relatio viam ab Archetypo, Recensione, PDF et fonte operis diversam habere debet.
+1200	Gravitas|Regula|Locus|Nuntius|Singula

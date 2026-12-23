@@ -175,7 +175,7 @@
 175	Planul a rulat din nou. Modificări scrise: {0}, respinse: {1}, care nu se mai propun: {2}.
 176	Liniile modificate din documentul ales
 177	Rulare de probă a planului
-178	Rularea de probă a fost oprită; nu s-a modificat nimic.
+178	Rularea de probă a fost revocată; nu s-a modificat nimic.
 179	Planul nu poate fi aplicat: {0}
 180	Planul s-a modificat; faceți o rulare de probă înainte de a-l aplica.
 181	Rulare de probă, etapa {0} din {1}: {2}
@@ -255,7 +255,7 @@
 255	Selectați elemente de listă pentru a le mări sau micșora indentul.
 256	Selectați mai întâi conținutul din sursă care trebuie încadrat.
 257	{0} apare de două ori.
-258	{0} nu este un nume sau o valoare de atribut validă.
+258	{0} nu este un nume de atribut valid sau o valoare validă.
 259	Elementul s-a modificat înainte de aplicarea atributelor. Deschideți din nou „Atribute”.
 260	ID-ul {0} este deja folosit în acest document.
 261	{0} nu este un ID valid; un ID este un nume XML fără spații și fără două puncte.

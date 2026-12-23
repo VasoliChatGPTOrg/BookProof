@@ -13,7 +13,7 @@
 2713	Vacío hereda los metadatos del libro.
 2714	Alto de línea mínimo
 2715	Familia monoespaciada
-2716	Tamaño monoespaciado
+2716	Tamaño de la monoespaciada
 2717	Quitar espaciado entre párrafos
 2718	Primer número impreso
 2719	Desplazamiento par / impar
@@ -69,7 +69,7 @@
 2769	Espacio después del párrafo
 2770	Espacio antes del párrafo
 2771	Posición inicial de lectura (XPath)
-2772	Cambiado desde {0}
+2772	Cambiado respecto a {0}
 2773	Excluye {0}, que también está activado: la impresión no aplica ninguno de los dos
 2774	Vacío o cero de forma expresa en el perfil; sustituye a {0}
 2775	Del CSS del libro ({1}): {0}
@@ -86,7 +86,7 @@
 2786	Del CSS del libro: {0}, porque «{1}» está activado. El valor {2} del perfil no se aplica.
 2787	Del dispositivo de salida: {0}, porque «{1}» está activado. El valor {2} del perfil no se aplica.
 2788	{0}: {1}. Guardado en el perfil de impresión; la impresión de la Revisión lo usa.
-2789	Reducir fuentes incrustadas a subconjuntos
+2789	Incrustar subconjuntos de fuentes
 2790	Incluir capítulos detectados
 2791	Permitir rótulos repetidos con destinos distintos
 2792	Excluir títulos (regex)
@@ -222,7 +222,7 @@
 2922	{0} no se puede leer como {1}; se imprime con la codificación que declara.
 2923	El perfil desactiva la incrustación de fuentes o su reducción a subconjuntos. El PDF incrusta igualmente subconjuntos de las fuentes que usa.
 2924	La escala de tamaños de fuente debe enumerar tamaños en puntos, del menor al mayor; cantidad necesaria: {0}. Se usa la escala predeterminada.
-2925	La nota al pie «{0}» de {1} es más alta que el pie de una página, y la impresión no puede dividirla, por lo que falta en la impresión. Coloque las notas al pie al final del capítulo, al final del libro o en su lugar.
+2925	La nota al pie «{0}» de {1} es más alta que el pie de una página, y la impresión no puede dividirla, por lo que falta en la impresión. Coloque las notas al pie al final del capítulo, al final del libro o en el origen.
 2926	La nota al pie «{0}» de {1} se imprimió en la página {2} del PDF. Su primera referencia está en la página {3} del PDF.
 2927	La división de palabras está activada, pero parte del texto no tiene idioma declarado. Esas palabras se dividen solo donde el texto contiene guiones opcionales.
 2928	La división automática de palabras no encontró puntos de corte en las palabras de muestra del idioma {0}.

@@ -1,0 +1,300 @@
+1801	Nulla iussa congruentia
+1802	Quaere iussum, abacum, figuram…
+1803	Quaere genera
+1804	Quaere iussa
+1805	Quaere ubique
+1806	Enter eventum electum aperit · genere delecto eventus pauciores fiunt · Esc claudit
+1807	Nulli eventus congruentes
+1808	Quaere scriptum, iussa, inscriptiones, fasciculos, mutationes…
+1809	Eventus quaerendi
+1810	Quaeritur…
+1811	Plura signa exemplaris EPUB ad ipsam hanc paginam pertinent; locus fontis unus et certus non affirmatur.
+1812	Fons ({0}): {1}. {2}
+1813	Num. {0}
+1814	Numeri huius loci traditi, qui nec e fonte nec e paginis impressis pendent: {0}
+1815	{0} · p. EPUB quaeritur
+1816	Locus EPUB non praesto · fons vitiosus
+1817	Locus EPUB ignotus
+1818	Locus ad postremum prospectum rectum speciei pertinet; adversaria fontis vitiosa sunt.
+1819	Ipsa pagina PDF electa: {0} ex {1}; si motum tua manu regis, per se stare potest.
+1820	Nullum signum exemplaris EPUB ad ipsam hanc paginam pertinet.
+1821	Hoc loco signum paginae impressae EPUB nullum est.
+1822	Nullus locus libri.
+1823	Aperi PDF, quocum compares.
+1824	Numerus paginae in exemplari EPUB impressus: {0}; fons: {1}; signum: {2}
+1825	Fons exemplaris: {0}; particula aut membrum: {1}.
+1826	¶{0}
+1827	Particula ignota
+1828	p. EPUB ambigua
+1829	PDF non apertum
+1830	p. EPUB sine pagina PDF
+1831	Pagina PDF {0}/{1}
+1832	Ordo ipsius paginae in PDF: {0} ex {1}. {2}
+1833	Locus reperiri non potuit: {0}
+1834	Locus non praesto
+1835	ignotus
+1836	Numerus paginae EPUB impressus: {0}; signum: {1}.
+1837	Lectum: {0}
+1838	Elige scriptum aut adi particulam, quae locum habeat.
+1839	Adversaria fontis vitiosa sunt. Loci paginarum impressarum ex postremo prospectu recto non coniectantur.
+1840	In hoc libro nulla mentio notae sequitur.
+1841	In hoc libro nulla mentio notae antecedit.
+1842	Mentio notae {0} ex {1}
+1843	nota eius in libro non est
+1844	Nota proxima
+1845	Nota prior
+1846	Ostende notas
+1847	Index capitum libri
+1848	Corrige aut abice adversaria fontis vitiosa, priusquam inscriptionem adeas. Adumbratio postremum prospectum rectum ostendit.
+1849	Haec inscriptio mutata est aut in adversariis praesentibus ambigua est. Adumbratio libri redintegrata est; elige iterum inscriptionem praesentem.
+1850	Mutatio iam inter mutationes non enumeratur; quaere iterum.
+1851	Hic eventus iam non praesto est; quaere iterum.
+1852	Quaeri non potuit: {0}
+1853	Documentum praesens · prius elige fontem exemplaris aut recognitionis. In PDF scriptum quaeri non potest.
+1854	Haec editio iussum “Reperi” non continet.
+1855	Recognitio EPUB · {0}
+1856	{0}: {1}
+1857	Adversaria fontis vitiosa sunt; in scripto ostenso quaeri non potest.
+1858	Ut in scripto ostenso quaeras, HTML aut XHTML opus est.
+1859	Recognitio EPUB · prius aperi recognitionem.
+1860	In hoc aspectu nihil substitutum est, quod rescindi possit.
+1861	{0} · {1} · versus {2}
+1862	libri aperti
+1863	Norma probationis, quae in usu est, hanc structuram notae imae non permittit.
+1864	Norma probationis, quae in usu est, elementa non permittit, quibus res indicis verborum eget.
+1865	Pone locum scribendi intra scriptum particulae, extra vinculum, ut notam imam inseras.
+1866	Dum nota ima paratur, recognitio aut adversaria eius mutata sunt. Tempta iterum cum fonte praesenti.
+1867	Nulla mentio ad hanc notam ducit. Prius adde in fonte mentionem notae rectam.
+1868	Elige mentionem notae rectam aut ipsam notam imam aut vinculum, quod ab ea ad mentionem redit.
+1869	Vinculum notae imae ad ID unicum in re XHTML huius libri ducere debet.
+1870	Scribe signum mentionis, verba notae imae, signum reditus.
+1871	Recognitio nullas mentiones notarum numeris distinctas habet, quarum numeri renoventur.
+1872	Elige verbum, quod in indicem verborum referas.
+1873	In libro nullum verbum indicis notatum est.
+1874	Nullum PDF ad ostendendum paratum est.
+1875	Imagini PDF ostendendae memoria non sufficit.
+1876	Imago paginae PDF explicari non potest.
+1877	Delige signum EPUB impressum nullo documento moto. Iusso “Pone / renova” id ad ipsam paginam PDF praesentem alligatur.
+1878	Ancorae PDF iam positae
+1879	Discrimen subsidiarium
+1880	Coniunge PDF cum motu communi
+1881	Nullum PDF apertum est.
+1882	Nulla pagina fontis electa
+1883	Prospectus paginae PDF praesentis, tantum legendus, si vis. Explica, ut breviter conferas, aut iusso “Terna” utere, ut totam columnam fontis videas.
+1884	Signum exemplaris EPUB ad paginas PDF accommodandas
+1885	Fons PDF
+1886	Prospectus fontis PDF
+1887	Ipsa pagina PDF
+1888	Elige ancoram, ut eam moveas aut tollas. Eligendo nullus locus documentorum mutatur.
+1889	Scribe partes centesimas paginae imaginis, ab angulo summo sinistro mensas. Hoc quadrum tua manu ponitur; neque OCR est neque scripta paria esse demonstrat.
+1890	Quadrum conferendi in PDF
+1891	Quadrum conferendi · pagina PDF {0}
+1892	Altitudo
+1893	{0} (%)
+1894	{0}, partes centesimae imaginis PDF
+1895	Latitudo
+1896	X
+1897	Y
+1898	Pone quadrum conferendi
+1899	Pone quadrum non vacuum, quod totum intra paginam sit.
+1900	Tolle quadrum conferendi
+1901	Aspectus PDF continuus
+1902	Aequa paginam PDF fenestrae
+1903	Proxima pagina PDF
+1904	Nullum PDF apertum
+1905	Aperi PDF imaginum exemplaris, ut tria exempla inter se compares.
+1906	Pagina PDF
+1907	Paginae PDF una columna continua ostenduntur.
+1908	Colores nocturni (in aspectu tantum)
+1909	/ {0}
+1910	Pagina PDF {0} ostendi non potuit. Ut iterum temptes, iusso “Ostende iterum hanc paginam PDF” utere.\n{1}
+1911	Paginae PDF singulae ostenduntur.
+1912	Prior pagina PDF
+1913	Pagina PDF {0} paratur…
+1914	Tempta paginam iterum
+1915	Pone quadrum conferendi…
+1916	Auge PDF
+1917	Minue PDF
+1918	Tolle comprobationem PDF
+1919	Tolle comprobationem tua manu ad paginam PDF {0} factam.
+1920	Testare te hanc mutationem receptam cum pagina imaginis, quae in conspectu est, ipsum comparasse. Recognitio eo non accipitur.
+1921	Aequa paginae
+1922	Quadrum conferendi in PDF positum est · nulla comprobatio relata
+1923	Comprobatio ad PDF relata est: mutatio {0} · ipsa pagina PDF {1}
+1924	Nullum quadrum conferendi certis mensuris definitum est.
+1925	Prius aperi PDF.
+1926	Colores PDF nocturni · in aspectu tantum · PDF ipsum idem manet
+1927	Colores PDF pristini restituti · PDF ipsum idem manet
+1928	Comprobatio PDF sublata est
+1929	 {0}.
+1930	Nullum PDF apertum est. Aperi imagines exemplaris, ut eas conferas; tantum leguntur.
+1931	Prospectus PDF tantum legendus · ipsa pagina {0} ex {1}. {2}.
+1932	Nullum quadrum conferendi.
+1933	Quadrum conferendi tua manu positum; nulla comprobatio relata.
+1934	{0} · pagina PDF {1} ex {2} · {3}
+1935	Prospectus PDF non praesto est.
+1936	Colores nocturni (in aspectu tantum; remove eos, ut colores imaginis veros inspicias)
+1937	Colores imaginis veri
+1938	 Quadrum lineolis cinctum locum notat, ubi numerus editionis ostensus lectus est.
+1939	Quadrum conferendi tua manu positum. Nulla mutatio eo comprobatur.
+1940	Scriptum PDF legi non potuit; imagines solis signis paginarum accommodatis cum libro moventur.
+1941	Pagina PDF {0}, tantum legenda.
+1942	PDF mutatum aut quadrum vitiosum est. Elige iterum quadrum conferendi.
+1943	Comproba mutationem electam ad PDF
+1944	Ancorae positae: {0}. Elige ordinem, ut ancoram moveas aut tollas.
+1945	Discrimen subsidiarium paginarum EPUB, quae numeris notantur
+1946	Signum exemplaris deest aut ambiguum est · {0}
+1947	Nullae ancorae positae sunt. Paginae numeris notatae discrimine subsidiario utuntur.
+1948	Hoc loco aut in hac mutatione signum paginae fontis nullum est. Delige signum exemplaris EPUB.
+1949	PDF ostendi non potuit: {0}
+1950	Ex loco exemplaris praesenti / mutatione electa
+1951	p. EPUB {0} → PDF {1} · {2}{3}
+1952	 · signum ambiguum
+1953	 · signum deest
+1954	 · extra PDF
+1955	Tolle hanc ancoram; fortasse discrimen subsidiarium valebit.
+1956	Tolle omnes ancoras; discrimen subsidiarium serva.
+1957	Alliga signum EPUB electum ad ipsam paginam PDF praesentem.
+1958	Ex p. EPUB {0} · {1} → PDF {2}.
+1959	Ipsa ancora posita.
+1960	→ accommodatio requiritur
+1961	Differentia numerorum ab ancora posita computata.
+1962	Numerus paginae EPUB + discrimen subsidiarium {0:+0;-0;0}.
+1963	Ordo signorum ab ancora posita continuatus; paginae impressae numeris non notantur.
+1964	 · extra PDF apertum
+1965	→ Ipsa pagina PDF {0}
+1966	Nulla ratio paginarum certa valet.
+1967	p. EPUB {0} · {1}
+1968	Signum deest · {0}
+1969	Ipsa pagina PDF, ad quam accommodes
+1970	PDF maius est quam {0} MiB.
+1971	PDF nullas paginas habet, quae legi possint.
+1972	Aperi PDF
+1973	PDF substitutum est · ancorae ob novas imagines sublatae
+1974	PDF imaginum ex incepto sublatum est; serva, ut mutatio maneat.
+1975	Tolle ancoram
+1976	Imagines, ancorae paginarum, quadra, comprobationes ex incepto tolluntur, et comparatio ad duos libros redit. Uterque liber et fasciculus PDF in machina iidem manent.
+1977	Revoca ancoras
+1978	Pone / renova ancoram
+1979	Comproba mutationem electam
+1980	Exspecta, dum fasciculus scribatur, priusquam fontem PDF substituas.
+1981	Adhibe aut abice adversaria recognitionis, priusquam comprobationem ad PDF referas.
+1982	Pone ancoram paginae PDF
+1983	Tolle quadrum conferendi in PDF
+1984	Aequa PDF latitudini
+1985	Nullae ancorae positae sunt, quae revocentur.
+1986	Prius aperi PDF exemplaris.
+1987	Tolle ancoram paginae PDF
+1988	Ostende iterum hanc paginam PDF
+1989	Revoca ancoras paginarum PDF
+1990	Prius elige mutationem receptam.
+1991	Prius elige signum paginae exemplaris aut mutationem, cuius pagina fontis nota sit.
+1992	Prius elige signum paginae exemplaris non ambiguum.
+1993	Pone quadrum conferendi in PDF
+1994	Prius ostende PDF exemplaris in comparatione ternorum.
+1995	Ostende ipsam paginam PDF, ad quam mutatio electa pertinet, aut prius ancoram paginae eius pone.
+1996	Ostende paginas PDF singulas, ut quadrum conferendi ponas aut tollas.
+1997	Hoc signum nullam ancoram positam habet.
+1998	Pone aut tolle comprobationem mutationis electae ad PDF
+1999	Adhibe aut remove colores PDF nocturnos (in aspectu tantum)
+2000	Exspecta, dum pagina PDF electa recte ostendatur.
+2001	Tolle PDF imaginum
+2002	Motus gradus “{0}” in {1} recusatur; inspice formulas eligendi et locum eius.
+2003	Ratio machinationis gradus non plures quam {0} habere potest.
+2004	Gradus “{0}” ad “{1}” restrictus est, quod inter documenta scripti in libro non est.
+2005	Delige fasciculum .bpautomation rationi machinationis.
+2006	Delige fasciculum .bprules regulis.
+2007	Mutatio figurae {0} e mutatione {1} pendet, quae accepta non est.
+2008	Regula “{0}” nihil habet, quod in figuris faciat.
+2009	Regula “{0}” formulam eligendi non habet.
+2010	Regula “{0}” in “{1}” aliquid iubet, quod peragi non potest: nomen proprietatis vitiosum est, aut pretium vacuum est, signa imparia habet, foris petitur aut mandata continet.
+2011	Regula “{0}” formulam eligendi habet, quae legi non potest: {1}
+2012	Regula “{0}” elementum fictum eligit, quod attributum style mutandum non habet.
+2013	Documentum non est XHTML recte formatum; itaque nulla coniectura de eo facta est, et manet, ut scriptum est.
+2014	Signum {0} breve est et scriptum commune quoque esse potest.
+2015	Stellulae etiam notas et ornamenta significant.
+2016	Signum inter duas particulas scripti stat.
+2017	Particulae vacuae in hoc documento vicinas particulas separant (pars: {0:P0}).
+2018	Scriptum commune membrum sequitur.
+2019	Membrum litteris capitalibus scriptum est.
+2020	{0} praefixum est, quod virgulam suam servare solet.
+2021	Particula vacua partem suam incipit aut finit.
+2022	Nulla huius generis inscriptio adhuc notata est; itaque gradus est {0}.
+2023	Membrum proximum a numero ({0}) incipit, a quo etiam enumeratio aut nova sententia incipere potest.
+2024	Particula nec scriptum nec aliud quicquam ostendit.
+2025	Membrum inscriptionem nominat: {0}.
+2026	Huius generis inscriptiones in libro iam gradum {0} habent.
+2027	Membrum solum numerum capitis continet ({0}).
+2028	Forma {0} cum virgula alibi in libro invenitur (quotiens: {1}).
+2029	Forma {0} cum virgula alibi in libro non invenitur.
+2030	Particula versus divisos continet et fortasse carmen est spatiis directum.
+2031	Membrum a scripto antecedente separatum est.
+2032	Verba {0} inter duo signa stant, quibus litterae inclinatae in scripto simplici notantur.
+2033	Verbum coniunctum {0} alibi in libro invenitur (quotiens: {1}).
+2034	Verbum coniunctum {0} alibi in libro non invenitur.
+2035	Versus virgula finitur, quae est in {0}.
+2036	Membrum prius ad {0:P0} longitudinis mediae membrorum pervenit; ratio coniungendi est {1:P0}.
+2037	Membrum proximum sententiam continuat ({0}).
+2038	Nudus numerus Arabicus etiam numerus paginae esse potest, quem OCR in scripto reliquit.
+2039	Signum inter duas particulas scripti non stat.
+2040	Membrum scriptum sequitur, cuius sententia nondum finita est.
+2041	Membrum prius sententia non finita desinit ({0}).
+2042	Particula vacua iuxta aliam vacuam stat.
+2043	Documentum hoc modo, id est {0}, particulas introrsum movet (numerus: {1}).
+2044	Liber hoc modo, id est {0}, locutiones notat (numerus: {1}).
+2045	Particula solum signum scaenae divisae {0} continet.
+2046	Membrum prius ad {0:P0} tantum longitudinis mediae membrorum pervenit, quod minus est quam ratio coniungendi {1:P0}.
+2047	Sola haec particula recessum {0} habet, qui fortasse consulto positus est.
+2048	Sola haec locutio signo {0} notata est, quod fortasse ad ipsum scriptum pertinet.
+2049	Inscriptio superior in alio documento est, cuius gradus fortasse per se numerantur.
+2050	Inscriptio gradus {0} inscriptioni gradus {1} subiecta est et gradum transilit.
+2051	Una particula vacua inter scripta scaenam divisam significare potest.
+2052	Particula vacua conformationem propriam habet ({0}) et fortasse consulto spatium facit.
+2053	Particula a spatiis incipit (numerus: {0}), quorum latitudo est {1}.
+2054	Membra pauciora sunt, quam ut longitudines versuum comparentur.
+2055	Membrum prius duobus punctis finitur, quae etiam novum membrum inducere possunt.
+2056	Scribe {0} litteris inclinatis, signis sublatis
+2057	Coniunge particulas ab OCR divisas: {0}
+2058	Coniunge verbum divisum {0}
+2059	Serva virgulam in {0} et partes coniunge
+2060	Nota {0} ut inscriptionem gradus {1}
+2061	Coniecturae acceptae inter se tegunt. Fac coniecturas iterum.
+2062	Tolle particulam vacuam
+2063	Fac {0} inscriptionem gradus {1}
+2064	Substitue recessum CSS {0} pro spatiis scriptis
+2065	Substitue signum scaenae divisae {0}
+2066	Pro signo scaenae divisae substitui possunt litterae non plures quam {0}, nullae autem litterae moderantes.
+2067	Motus scribi non potest: aut documentum eum recusat aut nihil moveretur.
+2068	Mutatio {0} “{1}” tolleret, quo vinculum in {2} ducit. Prius muta vinculum aut hanc mutationem omitte.
+2069	Mutatio {0} elementum mutat, quod prius mutatione {1} mutatur; accipe etiam mutationem {1}.
+2070	Regula “{0}” nihil iubet, quod peragi possit. Scribe nomen elementi aut “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE”, “unset NAME”; mandata, ministri eventuum, res insertae, mentiones externae recusantur.
+2071	Mutationibus acceptis {0} iam non recte formatum esset: {1}
+2072	Res viarum {0} legi non potest. Refice eam, priusquam regulas HTML adhibeas.
+2073	Regulis elementorum documentum viarum {0} mutari non potest.
+2074	{0} parari non potuit: {1}
+2075	Fasciculus rationis machinationis legi non potest.
+2076	Ratio machinationis in alio fasciculo servanda est atque liber aut fons apertus.
+2077	Fasciculus non continet regulas mutandi BookProof.
+2078	Fasciculus regularum mutandi nimis longus est (litterae: plus quam {0}).
+2079	Regulae in alio fasciculo servandae sunt atque liber aut fons apertus.
+2080	Mutatio {0} scriptum legit, quod mutatione {1} scribitur. Accipe etiam mutationem {1} aut mutationem {0} omitte.
+2081	Quodque documentum viam suam habere debet.
+2082	Quaeque regula mutandi ID suum habere debet, litteris, numeris, virgulis, lineis subductis scriptum (numerus signorum: non plus quam {0}).
+2083	Nulla regula ID {0} habet
+2084	Formula quaerendi regulae “{0}” prope litteram {1} vitiosa est.
+2085	Regula “{0}” ad solas res enumeratas pertinet, sed nullas enumerat.
+2086	Regula mutandi nomen habere debet (litterae: non plures quam {0}).
+2087	Regula “{0}” nihil habet, quod quaeratur.
+2088	Verba substituta regulae “{0}” litteram continent, quam scriptum XHTML capere non potest.
+2089	Regula “{0}” enumerat {1}, quod inter documenta scripti XHTML ab ea mutanda non est.
+2090	Regula “{0}” aut ad omnia documenta scripti pertinere aut diversas vias rerum enumerare debet.
+2091	Regula “{0}” litteram Unicode in {1} divideret. Muta formulam, ut litteris integris congruat.
+2092	Nec formula nec verba substituta regulae “{0}” longiora esse possunt (litterae: non plures quam {1}).
+2093	Regula “{0}” in {1} nimis diu morata et interrupta est. Simpliciorem fac formulam quaerendi eius.
+2094	Regula “{0}” locos congruentes nimis multos habet (plus quam {1}). Contrahe formulam aut fines eius.
+2095	In verbis substitutis regulae “{0}” est “{1}”, quod compleri non potest. Scribe $1 aut ${{name}} pro grege formulae, $0 pro toto loco congruenti, $$ pro signo dollaris.
+2096	Fasciculus rationis machinationis formam {0} habet, quam hoc instrumentum non legit.
+2097	Haec forma BookProof regulas mutandi generis “{0}” non admittit.
+2098	Fasciculi regularum mutandi formae {0} non admittuntur.
+2099	“{0}” non est XHTML recte formatum, itaque in eo nihil quaesitum est. Versus {1}, columna {2}: {3}
+2100	Formula XPath “{0}” in “{1}” interrupta est: in uno documento plus quam {2} ms consumpsit. Contrahe eam, priusquam in exportando adhibeatur.

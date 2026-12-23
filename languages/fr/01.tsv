@@ -123,7 +123,7 @@
 123	Normalise le texte de l’auteur dans chaque document de contenu de la Révision, jamais le balisage, les attributs, les commentaires, le code ni les adresses. L’aperçu lit des copies de la Révision et de ses brouillons valides ; examinez chaque modification et appliquez celles que vous acceptez en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
 124	Normalisation
 125	Serbe : latin vers cyrillique
-126	Conforme aux règles documentées, sans aucun doute.
+126	Suit les règles documentées, sans ambiguïté.
 127	Écrit tous les guillemets, points de suspension et tirets en ASCII, pour les systèmes qui n’acceptent rien d’autre.
 128	Ponctuation simple
 129	Convertit les mots entiers du texte dont la langue est le serbe. Le texte dans une autre langue, les mots étrangers, les chiffres romains, le code et les adresses restent tels quels ; un lj, nj ou dž ambigu ou un possible chiffre romain est converti avec un avertissement.
@@ -171,8 +171,8 @@
 171	; 
 172	Documents modifiés par le plan
 173	Modifications proposées
-174	N’est plus proposé après un rejet antérieur : {0}
-175	Le plan a été réexécuté. Modifications écrites : {0} ; rejetées : {1} ; plus proposées : {2}.
+174	Modifications qui ne sont plus proposées après un rejet antérieur : {0}
+175	Le plan a été réexécuté. Modifications écrites : {0} ; rejetées : {1} ; qui ne sont plus proposées : {2}.
 176	Lignes modifiées du document choisi
 177	Simuler le plan
 178	La simulation a été annulée ; rien n’a changé.
@@ -210,7 +210,7 @@
 210	Éléments déplacés : {0} ; documents : {1}.
 211	Normalisations acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
 212	Le projet a changé pendant l’examen de la structure ; les paramètres n’ont donc pas été enregistrés.
-213	Paramètres de structure enregistrés dans le profil d’impression ; la commande Annuler de l’inspecteur les rétablit. Le livre n’a pas été modifié.
+213	Paramètres de structure enregistrés dans le profil d’impression ; opération réversible avec la commande Annuler de l’inspecteur. Le livre n’a pas été modifié.
 214	Le profil d’impression contient déjà ces paramètres de structure ; rien n’a donc été enregistré.
 215	Transformations acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
 216	Plan d’automatisation
@@ -241,7 +241,7 @@
 241	Les liens peuvent utiliser des ressources locales du livre ou des URL explicites http, https, mailto et tel. Les schémas exécutables et les autres schémas d’URL sont bloqués.
 242	Saisissez une référence de lien sans espace au début ni à la fin et sans caractère de contrôle.
 243	Cette liste contient autre chose que des éléments de liste. Vérifiez sa structure en vue Code.
-244	Pour diminuer le retrait, la liste imbriquée doit être le dernier contenu de son élément parent. Vérifiez le contenu qui la suit en vue Code.
+244	Le retrait ne peut être diminué que si la liste imbriquée est le dernier contenu de son élément parent. Vérifiez le contenu qui la suit en vue Code.
 245	Placez le curseur dans le texte d’un paragraphe ou d’un titre pour insérer une ancre.
 246	Placez le curseur dans un élément XHTML ou sélectionnez son contenu.
 247	Placez le curseur dans un élément ou une balise XML.

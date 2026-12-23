@@ -1,0 +1,300 @@
+3601	in hoc exemplo nihil congruit
+3602	{0} · {1} · {2}: {3}
+3603	Congruentia
+3604	Confirma locum operis comparatum ordinis electi eandem sententiam significare atque locum alterius rationis numerandi eiusdem operis, et adde argumentum, quod inspexisti. Locus ex ratione alius operis ut locus similis refertur et separatim enumeratur.
+3605	Ratio congruens
+3606	Locus congruens
+3607	Argumentum (concordantia, editio, pagina)
+3608	Confirma congruentiam
+3609	Tolle congruentiam
+3610	Ostende in sua area
+3611	Ostende in quoque exemplo
+3612	Prius elige ordinem comparationis.
+3613	Dum comparatio editionum aperta est, inceptum mutatum est. Aperi eam iterum.
+3614	{0} post comparationem mutatum est; itaque nihil in eo actum est.
+3615	{0} non ostenditur; ostende aream eius, ut locum congruentem videas.
+3616	{0} ibi adversaria suspensa habet; prius ea adhibe aut abice.
+3617	Ostenditur {0} in {1}.
+3618	Norma probandi, quae nunc valet, elementum span et attributum ID, quibus testimonium eget, non admittit.
+3619	Norma probandi, quae nunc valet, tesseras notarum non admittit, quibus testimonium in notis scriptum eget: elementa a, aside, p, span cum attributis id, href, epub:type, role, xmlns:epub.
+3620	Liber iam habet indicem operum a BookProof factum in {0}, neque plures quam unum habere potest. Muta aut tolle eum, priusquam alterum facias.
+3621	Hoc documentum iam habet indicem operum a BookProof factum, neque liber plures quam unum habere potest. Muta aut tolle eum, priusquam alterum facias.
+3622	Index operum inter membra aut in finibus particulae ponitur, non intra inscriptionem, enumerationem, tabulam, elementum intra versum.
+3623	Liber nec testimonia cum operibus suis coniuncta nec notationes aperte adiunctas habet. Coniunge testimonium aut elige notationes in constitutis indicis operum.
+3624	Hac ratione omnes notationes laudatae vacuae scribuntur; itaque index operum insertus non est. Comple notitiam notationum aut delige aliam rationem.
+3625	Noli scriptum eligere, sed pone locum scribendi, ubi index operum esse debet.
+3626	Hoc documentum XHTML cum praenomine spatii nominum scribit; index operum in eo solo documento inseri potest, quod spatio nominum XHTML usitato utitur.
+3627	Nullum documentum ordinis legendi, quod mutari possit, liber habet, ubi index operum ponatur.
+3628	Ratio testimoniorum “{0}” indicem operum non definit. Delige rationem, quae eum habeat.
+3629	Pone locum scribendi in scripto particulae aut alius membri, extra tesseram et vinculum, ut testimonium addas.
+3630	Locus scribendi intra aliud testimonium est. Pone eum ante id aut post id.
+3631	Hoc documentum in ordine legendi (spina) non est; itaque testimonium in eo positum neque numerum acciperet neque in indice operum esset. Adde testimonium in documento ordinis legendi.
+3632	Adhibe aut abice adversaria documenti {0}, priusquam testimonia redintegres; nam id documentum ita rescribitur.
+3633	Liber nec testimonia in ordine legendi nec indicem operum a BookProof factum habet; nihil igitur est, quod redintegretur. Prius adde aut coniunge testimonia.
+3634	Post prospectum liber aut testimonia eius mutata sunt. Redintegra iterum, ut praesentes mutationes inspicias.
+3635	Ratio testimoniorum ex his notationibus nihil scribit. Delige alias aut comple notitiam earum.
+3636	Id solum substitui potest, quod intra unam particulam electum est, elementa intra versum tota et sine ID habet, nullum testimonium continet. Adde potius testimonium in loco scribendi.
+3637	Ratio testimoniorum incepti “{0}” in hoc BookProof praesto non est. Delige aliam; testimonia in libro eadem manent.
+3638	Ratio testimoniorum “{0}” in inceptum importata legi non potest: {1} Delige aliam; testimonia in libro eadem manent.
+3639	Ut testimonia inter se distinguantur, saepius scribenda sunt, quam licet (numerus summus: {0}).
+3640	Ratio testimoniorum aut fasciculus linguae eius plura elementa habet, quam licet (numerus summus: {0}), aut altius alia in aliis ponit (gradus summus: {1}).
+3641	Notitia operum ID “{0}” plus semel continet.
+3642	“{0}” hac ratione vacuum scribitur, quia notitia eius deest.
+3643	Nullus fasciculus linguae testimoniorum huic linguae respondet: {0}.
+3644	Nullus fasciculus linguae testimoniorum vocabulum “{0}” definit; nihil pro eo scribitur.
+3645	Testimonium “{0}” laudat, quod in notitia operum non est; omittitur.
+3646	Versus {1}: attributum rationis “{0}” non admittitur neque quicquam efficit.
+3647	Versus {1}: elementum rationis “{0}” non admittitur neque quicquam scribit.
+3648	Versus {1}: constitutum rationis “{0}” non admittitur; usitatum valet.
+3649	Alia reperta de testimoniis, quae non enumerantur: {0}.
+3650	Notitia operum CSL JSON rectum non est, aut aliquod opus ID caret.
+3651	Notitia operum maior est, quam licet (octonarii: {0}).
+3652	Fasciculus linguae testimoniorum non est recte scriptus fasciculus linguae CSL.
+3653	Fasciculus linguae testimoniorum longior est, quam licet (litterae: {0}).
+3654	Ratio testimoniorum ad unum testimonium aut unam rem scribendam pluribus gradibus eget, quam licet (numerus summus: {0}).
+3655	Haec ratio testimoniorum ex alia pendet. Importa rationem, ex qua pendet ({0}), et illam delige.
+3656	Ratio testimoniorum macro intra se ipsa aut altius vocat, quam licet (gradus summus: {0}).
+3657	Haec ratio testimoniorum non est recte scripta ratio CSL 1.0.
+3658	Ratio testimoniorum longior est, quam licet (litterae: {0}).
+3659	Ratio testimoniorum macro “{0}” vocat, quod non definit.
+3660	CSL formae “{0}” legi non potest; delige rationem CSL 1.0.
+3661	Tot opera laudata simul scribi non possunt (numerus summus: {0}).
+3662	Tot opera indicis simul scribi non possunt (numerus summus: {0}).
+3663	{0} additur ad “{1}” in pagina PDF {2}.
+3664	E signis libri importata: addita {0}, iam relata {1}, cum locis notis consentientia {2}, ab eis dissentientia {3}, sine loco {4}, ab appellationibus huius rationis aliena {5}.
+3665	Tractus sine fine additi, quia finis ancora figi non potuit: {0}.
+3666	Signa, quae alias rationes numerandi nominant: {0} ({1}).
+3667	Hoc scriptum allatum non est.
+3668	Pone locum scribendi in scripto documenti, quod in ordine legendi est, non intra tesseram.
+3669	In hoc documento post locum scribendi nihil scriptum est.
+3670	Scriptum post locum scribendi in nullo elemento cum ID est; prius da particulae ID.
+3671	ID elementi, in quo locus scribendi est, iteratur; itaque locus figi non potest.
+3672	Appellationes eiusdem loci
+3673	Confirma par electum
+3674	Nulla alia appellatio hoc loco est
+3675	Confirma locum similem alius operis
+3676	Tolle locum similem
+3677	Relatum est: {0} loco {1} in alio opere simile est. Iusso “Rescinde” tollitur.
+3678	Similitudo locorum {0} et {1} sublata est. Iusso “Rescinde” restituitur.
+3679	{0} · locus similis loci {1} in {2}: {3}
+3680	{0} = {1} (idem locus)
+3681	Hae appellationes non iam eodem loco sunt, aut congruentia iam relata est.
+3682	Ambae appellationes eodem loco scripti sunt.
+3683	quadratum in imagine paginae relatum est
+3684	Paginae sine scripto, quas OCR legit: {0}; quae legi non potuerunt: {1}.
+3685	Tesseract OCR in hac machina non est; itaque paginae sine scripto legi non possunt.
+3686	Linguae OCR ad paginas sine scripto legendas (notae Tesseract, velut deu+lat)
+3687	“{0}” non est enumeratio notarum Tesseract, qualis est deu+lat; nihil importatum est.
+3688	Tesseract has linguas OCR non didicit: {0}. Adde quae desunt, aut linguas OCR muta vel dele; nihil importatum est.
+3689	Nullae linguae OCR datae sunt; itaque paginae sine scripto lectae non sunt.
+3690	Adde in loco scribendi
+3691	Importa signa recognitionis
+3692	Importa signa exemplaris
+3693	Pone locum scribendi in scripto documenti, aut in fonte aut in specie, deinde aperi iterum numeros editionis.
+3694	in exemplari
+3695	Scribe inscriptionem indicis operum non longiorem, quam licet (litterae: {0}).
+3696	Inscriptio indicis operum litteras in XHTML vetitas continere non potest.
+3697	Delige saltem unam notationem e bibliotheca operum huius incepti.
+3698	Hoc scriptum iam cum eisdem notationibus coniunctum est.
+3699	Tractus testimonii electus recognitioni non iam respondet. Elige eum iterum.
+3700	Adhibe aut abice mutationes documenti, in quo testimonium est, priusquam ancoram eius mutes.
+3701	Bibliotheca testimoniorum mutata est. Aperi eam iterum et tempta denuo.
+3702	Bibliotheca testimoniorum notationes aut ancoras vitiosas vel non permissas continet.
+3703	Rationes numerandi opera, exempla, rationes, appellationes, numeros vitiosos vel non permissos continent.
+3704	Rationes numerandi huius incepti male scriptae sunt ad {0}.
+3705	Scriptum ad numerum editionis pertinens recognitioni non iam respondet. Elige id iterum.
+3706	Adhibe aut abice mutationes documenti, in quo numerus editionis est, priusquam ancoram eius mutes.
+3707	Compara exempla inter se diversa: unum aut plura, summum {0}.
+3708	Haec congruentia iam relata est.
+3709	Congruentia editiones unius operis coniungit. Delige locum ex ratione eiusdem operis.
+3710	Congruentia locos duarum rationum diversarum coniungit. Appellationes unius rationis, cum pares sunt, iam eundem locum significant.
+3711	Delige fasciculum BibTeX (.bib), RIS (.ris), CSL JSON (.json).
+3712	Index operum male scriptus est aut litteris UTF-8 non constat.
+3713	Haec appellatio in hac ratione numerandi scribi non potest.
+3714	Documentum electum adversaria suspensa habet. Adhibe aut abice ea, priusquam verba laudes, ut locus operis ad id ipsum scriptum pertineat, quod laudatur.
+3715	Ratio numerandi definiri non potest: nomen eius scriptum simplex esse debet, praenomen appellationes legi pati debet.
+3716	Haec ratio numerandi non iam definita est. Aperi iterum numeros editionis et tempta denuo.
+3717	Haec ratio numerandi in hoc incepto non iam definita est.
+3718	Rationes numerandi mutatae sunt. Aperi eas iterum et tempta denuo.
+3719	Elige scriptum testimonii intra unam particulam neque tesseram divide.
+3720	Elige verba laudanda in documento recognitionis, quod in ordine legendi est, neque tesseram divide.
+3721	Rationes numerandi huius incepti forma {0} scriptae sunt; hoc BookProof formam {1} legit. Aperi inceptum in BookProof recentiore.
+3722	Similitudo locos duorum operum diversorum coniungit. Si duae rationes unius operis sunt, confirma potius congruentiam.
+3723	Iudicium universum probatum mutatum est. Prospice iterum praesentes fines eius.
+3724	Elige fasciculum fontis, ad quem hoc iudicium universum pertineat.
+3725	Aperi exemplar et recognitionem, priusquam mutationem iudices.
+3726	Dum discrepantia corrigitur, opus apertum mutatum est. Quae fecisti, servantur; compara iterum.
+3727	Haec mutatio fines documentorum XHTML transit. Muta singula documenta separatim.
+3728	Haec mutatio obsoleta est; compara iterum.
+3729	Haec mutatio ad sola interstitia membrorum a BookProof facta pertinet. Muta potius scriptum, quod circa est.
+3730	Accipe haec iudicia de recognitione
+3731	+
+3732	Omnia genera
+3733	Omnes
+3734	Additum
+3735	Notae imae
+3736	Verba fortasse omissa
+3737	Divisiones paginarum impressarum
+3738	Structura particularum
+3739	Interpunctio
+3740	Structura sententiae
+3741	Figura
+3742	Scriptum
+3743	Mutatum
+3744	Scriptum congruens diversas tesseras membrorum habet. Munus eius mutatum est; quid auctor voluerit, etiam nunc iudicandum est.
+3745	Fons CSS insertus in eadem re differt. Fieri potest, ut quod oculis apparet idem sit.
+3746	Nota ima recognitionis neque in notis neque in scripto continuo exemplaris parem habet. Coniunctio sua sponte facta iudicanda est.
+3747	Nota ima exemplaris neque in notis neque in scripto continuo recognitionis parem habet. Coniunctio sua sponte facta iudicanda est.
+3748	Nota ima intra fasciculum suum aut in alium fasciculum mota est; par eius ex scripto et mentione invenitur, et si quid in ea mutatum est, hic ostenditur. Coniunctio sua sponte facta iudicanda est.
+3749	Nota ima exemplaris in scripto continuo recognitionis est. Coniunctio sua sponte facta iudicanda est.
+3750	Scriptum continuum exemplaris in recognitione nota ima est. Coniunctio sua sponte facta iudicanda est.
+3751	Mentio notae imae coniunctae in alio scripto est.
+3752	Mentio notae imae coniunctae alium numerum aut aliam appellationem habet.
+3753	Scriptum notae imae coniunctae differt.
+3754	Tesserae sententiae, lingua, munera, metae vinculorum in scripto congruenti differunt. Iudicandum est, num inter se respondeant et quid valeant.
+3755	In scripto eodem litterae crassae, inclinatae, supra aut infra scriptae non aeque patent.
+3756	Recognitio divisionem paginae impressae habet, cui nulla in exemplari respondet. Coniunctio sua sponte facta iudicanda est.
+3757	Divisioni paginae impressae in exemplari nulla in recognitione respondet. Coniunctio sua sponte facta iudicanda est.
+3758	Divisio paginae impressae coniuncta in alio scripto est: divisio mota est.
+3759	Divisio paginae impressae coniuncta aliam appellationem paginae habet.
+3760	Particulae coniunctae sunt: scriptum congruens intra unam particulam recognitionis finem particulae exemplaris transit. Fines rei per se non numerantur.
+3761	Particula divisa est: scriptum congruens intra unam particulam exemplaris finem particulae recognitionis transit. Fines rei per se non numerantur.
+3762	Hoc loco sola interpunctio differt. Inde non apparet, utra forma recta sit.
+3763	In notis aut notitia libri cognoscendis discrepantia reperta est. Coniunctio sua sponte facta et quid ea valeat iudicandum est.
+3764	Classes aut declarationes figurarum intra versum in scripto congruenti differunt. Fieri potest, ut quod oculis apparet idem sit.
+3765	Fons CSS differt. Fieri potest, ut quod oculis apparet idem sit.
+3766	Scriptum differt. Cur differat et utrum rectum sit, iudicandum est.
+3767	Verba in altero tantum libro sunt. BookProof ea omissa esse sua sponte suspicatur; fieri potest, ut consulto addita aut deleta sint.
+3768	{0} · {1}
+3769	{0} · mutationes: {1}
+3770	{0} · mutatio: {1}
+3771	 · versus {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Exemplar: {0}\nRecognitio: {1}
+3774	Conspectus mutationum. {0}
+3775	Delige signum, ut mutationem reperias.
+3776	In conspectu nulla mutatio ostenditur.
+3777	Supra: exemplar. Infra: recognitio. Signa plena scriptum mutatum tegunt; signa cava ancorae insertionum aut deletionum sunt. Lineae mutationem electam coniungunt. Signa obliqua iudicata sunt. Preme ordinem signorum, ut proximam mutationem conspicuam eligas. Sagittae ordine comparationis movent; Home/End ad primam et postremam mutationem ducunt; Enter ad electam redit. Signa densa alia alia tegere possunt; clavibus omnes mutationes conspicuas adire potes. Adversaria suspensa omittuntur.
+3778	{0} / {1} · {2}
+3779	Mutatio {0} ex {1}: {2}; {3}.\nExemplar: {4}\nRecognitio: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	Nondum iudicata
+3783	Sublatum
+3784	Iudicata
+3785	Praetermissa
+3786	Genus mutationis
+3787	Discrepantia inspecta
+3788	Consilium — iudicandum est
+3789	Genera mutationum et argumenta
+3790	Conspectus argumentorum receptorum, qui legi tantum potest. Verba fortasse omissa iudicanda sunt. Mutationes conformationis intra versum et fontis CSS non demonstrant mendum oculis apparere. In particulis fines fasciculorum neglegentur. Scriptum et structura fines comparationis electos sequuntur; reperta de paginis, notis, notitia libri quoque insunt. Adversaria suspensa omittuntur.
+3791	Observata: {0} · fines scripti: {1}
+3792	Res ignota
+3793	Comparatio praesentes fontes receptos ostendit.
+3794	Comparatio fontes receptos ostendit; adversaria recognitionis suspensa sunt neque comparata.
+3795	 · recepta / adversaria suspensa
+3796	Fons receptus mutatus est. Comparatio renovabitur, cum redintegraveris.
+3797	 · obsoleta
+3798	Intra versum
+3799	Mutationes: 24
+3800	Iudicatae: 8 ex 24
+3801	Iudicatae: 8
+3802	Scriptum primarium
+3803	Scriptum primarium + notae imae
+3804	Proxima mutatio
+3805	Proximus fasciculus
+3806	Ancora scripti deest
+3807	In hoc genere nihil observatum est.
+3808	Aperi mentionem exemplaris
+3809	Aperi fontem exemplaris
+3810	Aperi mentionem recognitionis
+3811	Aperi fontem recognitionis
+3812	Suspensae
+3813	Litterae inclinatae
+3814	Verbum omissum
+3815	Correctio OCR
+3816	Finis particulae
+3817	Interpunctio
+3818	Prior mutatio
+3819	Prior fasciculus
+3820	−
+3821	Ad scriptum exemplaris restitutae: {0}; non iam differunt
+3822	Restitutae
+3823	Loci mutati conspicui: {0}; nova iudicia: {1}; iam iudicati: {2}; fasciculi: {3}; loci omissi: {4}.
+3824	Adversaria fontis suspensa et omissa: {0}. In rescindendo communia acta adversariorum et recognitionis sequimur.
+3825	{0} · loci mutati conspicui: {1} · nova iudicia: {2}
+3826	Fasciculi huius iudicii universi
+3827	Ei soli loci fasciculorum enumeratorum insunt, qui ex praesenti ratione secernendi in mutationibus ostenduntur. Hi fines ab eo, quod in area scribendi conspicis, non pendent. Iusso “Accipe” scriptum recognitionis manet et iudicia referuntur, neque quicquam fontis exscribitur. Omnia una actione recepta fiunt; iusso “Rescinde” haec sola iudicia restituuntur, posteriora ad alia pertinentia servantur.
+3828	Fines: solae mutationes in enumeratione mutationum electae, quas praesens ratio secernendi ostendit.
+3829	Fines: loci mutati conspicui, quorum ancora in {0} est. Recognitio servatur.
+3830	Prospice iudicium universum de recognitione
+3831	Fines: series mutationum, quam praesens ratio secernendi ostendit, in fasciculis enumeratis.
+3832	Iudicium totius libri
+3833	Secerne iudicia
+3834	Iudicatae
+3835	Iudicatae: {0}
+3836	Iudicatae: {0} ex {1}
+3837	Quaere mutationes…
+3838	Iuxta positi
+3839	Praetermissae
+3840	Mutatio {0} ex {1} · fasciculus {2} ex {3}
+3841	Fontes XHTML et CSS receptos versum cum versu comparat, separatim a comparatione scripti. Fasciculi ex viis coniunguntur, documenta diversorum nominum ordinem legendi sequuntur. Numeri versuum ad suum quisque librum pertinent.
+3842	{0} · mutationes: {1}
+3843	Fasciculus mutatus
+3844	Hic fasciculus nullos versus mutatos habet.
+3845	Comparatio fontium
+3846	{0} (in sola recognitione)
+3847	{0} → {1}
+3848	{0} (in solo exemplari)
+3849	Mutationes: {0} ex {1}{2}
+3850	Mutatio {0} · {1} · {2}
+3851	Correctio
+3852	Genera mutationum receptarum cognoscuntur…
+3853	Comparatio mutata est. Aperi iterum genera mutationum, priusquam locum adeas.
+3854	Comparantur: {0} · fontes recepti
+3855	Optiones comparationis
+3856	Comparantur: {0}. Spatia neglege: {1}. Virgulas latentes neglege: {2}. Scriptum occultum: {3}. Fontes recepti; adversaria suspensa non comparantur. HTML praesens / Totum EPUB ad solum aspectum documenti pertinet.
+3857	Optiones comparationis renovatae sunt · fontes recepti · adversaria servata
+3858	 · Proprium
+3859	In discrepantiis scripti nunc comparantur {0}; fontes recepti et adversaria servantur.
+3860	litterae
+3861	verba
+3862	Omissum
+3863	Notae imae/extremae
+3864	Dispone per fasciculos
+3865	Neglege virgulas latentes
+3866	In scripto comparando virgulas latentes U+00AD neglege. Virgulae usitatae valent. Virgulae latentes in fonte servantur.
+3867	Neglege spatia
+3868	Partes scripti sine spatiis compara. Fines verborum, capitales, interpunctio, numeri valent. Nec scriptum libri nec spatia exportata mutantur.
+3869	Adde scriptum occultum
+3870	Adde scriptum, quod regulis CSS et HTML permissis occultatur. Mandata et fons figurarum omittuntur; res numquam peraguntur aut arcessuntur.
+3871	Additum
+3872	Optiones · Totum scriptum
+3873	Optiones · Notae
+3874	Scriptum cum sententia
+3875	Discrepantiae fontis
+3876	Verba scripti
+3877	Aperi exemplar et recognitionem, ut genera mutationum inspicias.
+3878	Correctio in recognitione adhibita est.
+3879	Correctio cum recognitione congruit; liber idem manet.
+3880	Scriptum exemplaris huius loci in recognitionem restitutum est.
+3881	Iudicium electum perficitur…
+3882	Iudicia de recognitione relata: {0}; iam iudicata: {1}. Iusso “Rescinde” semel dato omnia haec iudicia restituuntur.
+3883	Loci prospecti iam iudicati sunt. Nulla nova actio, quae rescindatur, addita est.
+3884	Ratio secernendi: {0}; quaestio: {1}; fines scripti: {2}.
+3885	nulla
+3886	Comparantur: {0}. Mutationes nunc enumeratae: {1}. Hoc iudicio universo etiam mutationes secernendo occultatae continentur.
+3887	Recognitio servata est; iudicium relatum est.
+3888	Haec mutatio recognitionis iam iudicata est.
+3889	Manu cum pagina PDF {0} collata · {1:yyyy-MM-dd HH:mm} UTC
+3890	Prior collatio cum PDF ad hanc mutationem aut scriptum vicinum non iam valet. Inspice imaginem paginae et confer iterum.
+3891	{0}: {1}
+3892	Comparatio recepta · adversaria recognitionis non reperta
+3893	Mutatio {0} · {1} · Recepta
+3894	Scriptum recognitionis servat et mutationem iudicatam notat; neutram in partem quicquam exscribitur.
+3895	Adhibe et perge
+3896	Scriptum correctum in recognitionem scribit et proximam mutationem eligit (correctio → recognitio); exemplar numquam mutatur.
+3897	{0} ex {1}
+3898	Mutatio {0} ex {1} · {2} · {3} · {4}
+3899	Nota suspensam
+3900	Nota iudicatam

@@ -42,15 +42,15 @@
 642	Cu serife
 643	Setări de citire
 644	Zoom de citire (%)
-645	Rearanjare a hârtiei la lățimea panoului
+645	Rearanjare hârtie la lățimea panoului
 646	Rearanjarea încadrează textul în panou. Lățimea fixă a hârtiei permite derularea orizontală. „Cod” și PDF își păstrează aspectele proprii.
 647	Resetare hârtie și zoom
 648	Stil de citire
 649	Fără serife
 650	Cu serife
 651	Afișare ghidaje de indentare
-652	Afișare prezentare sursă
-653	Afișare prezentare sursă (hartă a liniilor)
+652	Afișare prezentare generală a sursei
+653	Afișare prezentare generală a sursei (hartă a liniilor)
 654	Aspect scindat
 655	Aspect scindat · sursa activă a cărții
 656	Margine de sus
@@ -141,7 +141,7 @@
 741	 · Document sursă
 742	Vizualizare activă. 
 743	 (activă)
-744	Afișează resursa curentă ca sursă de cod.
+744	Afișează resursa curentă sub formă de cod sursă.
 745	Previzualizează cartea cu tipografia și culorile acceptate. Deschideți „Cod” sau „Scindat” pentru XHTML și CSS complet. Scripturile cărții rămân inactive în „Proiectare”.
 746	 Selectați mai întâi o resursă HTML.
 747	Afișează „Cod” și „Proiectare” corelate pentru resursa HTML curentă.
@@ -151,7 +151,7 @@
 751	{0}: cea mai apropiată limită de text potrivită
 752	{0}: ciorna nevalidă din „Cod” a fost păstrată
 753	Comutați la „Proiectare” sau „Scindat” pentru a afișa limitele blocurilor.
-754	Închidere fila documentului curent
+754	Închidere a filei documentului curent
 755	Preferințele vizualizărilor „Cod” și „Scindat” au fost actualizate
 756	Vizualizare cod: HTML XML CSS
 757	„Comparație” citește cărți întregi, dincolo de limitele fișierelor XHTML. Comutați la „Editare” pentru a vedea numai resursa HTML curentă.
@@ -179,7 +179,7 @@
 779	Paginile sunt disponibile în vizualizarea „Proiectare” sau „Scindat”. „Cod” folosește linii sursă continue.
 780	Fixare filă
 781	Fila de document anterioară
-782	Resetare hârtie și zoom ale documentului
+782	Resetare hârtie și zoom pentru document
 783	Selectați mai întâi o sursă a cărții.
 784	Selectați mai întâi o resursă text a cărții.
 785	Selectați o sursă EPUB pentru a-i modifica editorul sau prezentarea documentului. Fișierul PDF are propriile comenzi de pagină.

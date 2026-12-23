@@ -164,7 +164,7 @@
 3764	Classes o declarationes de stilo in linea in le fonte differe in le texto correspondente. Lor effecto visual calculate pote esser equivalente.
 3765	Le texto fonte CSS differe. Su effecto visual calculate pote esser equivalente.
 3766	Le texto differe. Su causa e correctessa debe esser examinate.
-3767	Parolas appare solmente in un del duo libros. Un omission possibile es un suggestion automatic; un addition o deletion intentional es etiam possibile.
+3767	Parolas appare solmente in un del duo libros. Un omission possibile es un suggestion automatic; un addition o deletion intentional es anque possibile.
 3768	{0} · {1}
 3769	{0} · cambiamentos: {1}
 3770	{0} · cambiamentos: {1}
@@ -174,7 +174,7 @@
 3774	Panorama del cambiamentos. {0}
 3775	Elige un marca pro localisar un cambiamento.
 3776	Nulle cambiamentos visibile in le panorama.
-3777	In alto: Original. A basso: Revision. Marcas plen coperi texto cambiate; marcas cave es ancoras de insertion o deletion. Contornos connecte le cambiamento seligite. Marcas diagonal es examinate. Clicca un pista pro seliger le plus proxime cambiamento visibile. Le claves de flecha move in le ordine del comparation; Home/End salta al prime/ultime cambiamento; Enter retorna al cambiamento seligite. Marcas dense pote superponer se; le claviero visita omne cambiamento visibile. Schizzos pendente es excludite.
+3777	In alto: Original. A basso: Revision. Marcas plen coperi texto cambiate; marcas cave es ancoras de insertion o deletion. Contornos connecte le cambiamento seligite. Marcas diagonal es examinate. Clicca un pista pro seliger le plus proxime cambiamento visibile. Le claves sagitta move in le ordine del comparation; Home/End salta al prime/ultime cambiamento; Enter retorna al cambiamento seligite. Marcas dense pote superponer se; le claviero visita omne cambiamento visibile. Schizzos pendente es excludite.
 3778	{0} / {1} · {2}
 3779	Cambiamento {0} de {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
 3780	 · pagina {0}

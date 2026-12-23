@@ -4,7 +4,7 @@
 3904	Pendente
 3905	Alteração visível anterior ({0})
 3906	Copia o texto do Original para a Revisão (Original → Revisão); o Original nunca muda.
-3907	Restaurar original
+3907	Restaurar Original
 3908	Conferida
 3909	Vincular rolagem de Código e Visual
 3910	Vincula as áreas visíveis dentro desta origem. Alterar esta preferência mantém as duas posições.
@@ -23,8 +23,8 @@
 3923	As posições ficam independentes até você usar Sincronizar agora.
 3924	Sincronização {0} · {1}
 3925	Grupo de sincronização: {0} · painéis excluídos continuam independentes
-3926	Os painéis sincronizados deslizam até a passagem do painel principal.
-3927	Os painéis sincronizados mostram de imediato a passagem do painel principal.
+3926	Os painéis sincronizados deslizam até a passagem do painel que você move.
+3927	Os painéis sincronizados mostram de imediato a passagem do painel que você move.
 3928	Conferidas: {0} / {1}
 3929	Escolha um destino .json para o relatório de conferência da comparação.
 3930	O relatório de conferência da comparação deve usar um caminho diferente do Original, da Revisão, do PDF e do projeto de entrada.
@@ -45,8 +45,8 @@
 3945	Restaurar texto do Original na alteração selecionada
 3946	Selecione primeiro uma alteração visível.
 3947	Alternar agrupamento de Alterações por arquivo
-3948	Alternar hifens opcionais ignorados na comparação
-3949	Alternar espaços em branco ignorados na comparação
+3948	Ignorar ou considerar hifens opcionais na comparação
+3949	Ignorar ou considerar espaços em branco na comparação
 3950	Alternar inclusão de texto oculto na comparação
 3951	Alternar estado de conferência
 3952	Comparar código-fonte XHTML e CSS
@@ -187,7 +187,7 @@
 4087	Iniciar comparação
 4088	Layouts do espaço de trabalho
 4089	{0} · atual
-4090	Comparação tripla
+4090	Comparação de 3 vias
 4091	Espaços de trabalho
 4092	{0} · atual
 4093	Espaço de trabalho: {0}. Layout: {1}.
@@ -222,7 +222,7 @@
 4122	Editar legenda da tabela
 4123	Rótulo do link de retorno
 4124	Texto da nota de rodapé
-4125	Crie ou edite em conjunto a referência, o corpo e os links de retorno da nota. Rascunhos pendentes válidos são aplicados antes, como uma etapa separada de Desfazer. A formatação em linha e os IDs existentes são preservados.
+4125	Crie ou edite em conjunto a referência, o corpo e os links de retorno da nota. Rascunhos pendentes válidos são aplicados antes, como uma etapa separada de Desfazer. A formatação inline e os IDs existentes são preservados.
 4126	Os números seguem a ordem de leitura do spine; uma nota referenciada várias vezes mantém um só número, mostrado também nos links de retorno. Desmarque uma linha para manter o rótulo. Símbolos sem dígitos nunca são alterados.
 4127	{0}: {1} → {2} (links de retorno: {3})
 4128	Referências numeradas em ordem de leitura: {0}; rótulos que mudam: {1}.
@@ -268,7 +268,7 @@
 4168	Posicione o cursor em um parágrafo ou título. Uma nova tabela XHTML semântica é inserida depois dele.
 4169	Operação da tabela
 4170	Linhas
-4171	Tabela com linhas: {0}, colunas: {1}; a célula selecionada começa na linha {2}, coluna {3}.
+4171	Tabela (linhas: {0}, colunas: {1}); a célula selecionada começa na linha {2}, coluna {3}.
 4172	Alternar coluna de cabeçalho da tabela
 4173	Alternar linha de cabeçalho da tabela
 4174	Destinos de ID existentes nos rascunhos atuais

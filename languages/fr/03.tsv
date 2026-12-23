@@ -281,7 +281,7 @@
 881	Entrée {0} ({1}) : {2}
 882	L’entrée est plus d’un niveau en dessous de l’entrée qui la précède.
 883	{1} n’a aucun élément avec l’ID {0}.
-884	{0} : « {1} » n’a pas d’ID auquel se lier
+884	{0} : « {1} » n’a pas d’ID pouvant servir de cible à un lien
 885	{0} n’est pas un document de contenu.
 886	{0} n’est pas dans l’ordre de lecture (spine) ; les lecteurs ne peuvent donc pas l’atteindre en lisant à la suite.
 887	{0} ne peut pas être déplacé plus loin dans l’ordre de lecture (spine).
@@ -290,8 +290,8 @@
 890	{0} n’est pas dans l’ordre de lecture (spine).
 891	{0} est le premier document de l’ordre de lecture.
 892	{0} est le dernier document de l’ordre de lecture.
-893	{0} n’utilise pas {1}, dont le contenu de {2} a besoin pour garder son aspect et son fonctionnement. Ajoutez-le d’abord à cet endroit.
-894	{0} doit garder au moins un bloc. Fusionnez les documents pour les déplacer tous.
+893	{0} n’utilise pas {1}, dont le contenu de {2} a besoin pour garder son aspect et son fonctionnement. Commencez par faire cet ajout dans le document de destination.
+894	{0} doit garder au moins un bloc. Pour déplacer tous les blocs, fusionnez les documents.
 895	Le préfixe {0} a un autre sens dans {1} ; ce contenu ne peut donc pas y être déplacé.
 896	{0} appartient au conteneur EPUB et ne peut être ni renommé ni supprimé.
 897	Références restantes à {0} : {1}, par exemple dans {2}. Modifiez-les ou supprimez-les d’abord.

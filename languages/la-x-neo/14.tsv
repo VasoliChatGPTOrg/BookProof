@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Varians visibilis sequens ({0})
+3903	Nulla varians selecta
+3904	Pendens
+3905	Varians visibilis praecedens ({0})
+3906	Textum Archetypi in recensionem exscribit (Archetypum → Recensio); Archetypum nunquam mutatur.
+3907	Restitue archetypum
+3908	Recognita
+3909	Necte volutationem Formularum et Compositionis
+3910	Necte partes visibiles intra hunc fontem. Hoc praeoptatum mutatum utramque positionem retinet.
+3911	Synchr.
+3912	{0} · {1}. {2}
+3913	Synchroniza nunc ad aream activam accommodat. Areae exclusae sui juris manent.
+3914	Ligatus
+3915	Manualis
+3916	Synchroniza nunc
+3917	Accommoda fontes selectos ad aream activam.
+3918	Optiones synchronismi
+3919	A=A
+3920	Variantes: {0} · tractatio localis
+3921	Varians selecta ancoram unicam in archetypo non jam habet. Selige variantem praesentem.
+3922	Motum in fonte selecto caeteri automatice sequuntur.
+3923	Positiones sui juris manent usque ad Synchroniza nunc.
+3924	Synchronismus: {0} · {1}
+3925	Grex synchronismi: {0} · areae exclusae sui juris manent
+3926	Areae synchronae ad locum areae ducentis leniter labuntur.
+3927	Areae synchronae locum areae ducentis statim ostendunt.
+3928	Recognitae: {0} / {1}
+3929	Elige fasciculum .json, in quem relatio recognitionis collationis scribatur.
+3930	Relatio recognitionis collationis aliam viam habere debet atque archetypum, recensio, PDF vel fasciculus operis.
+3931	Collatio mutata est, dum locus eligebatur; exporta relationem recognitionis denuo.
+3932	Relatio recognitionis exportata. Discrepantiae: {0} (non dijudicatae {1}, recognitae {2}, praeteritae {3}, restitutae {4}).
+3933	Fasciculi fontium discrepantes: {0}.
+3934	Fontes XHTML et CSS iidem sunt.
+3935	Varians 1 ex 24 · Emendatio OCR
+3936	Permuta areas textus
+3937	Applica emendationem et perge
+3938	Confer notas subjectas et ad calcem
+3939	Confer textum primarium
+3940	Confer textum primarium et notas subjectas
+3941	Prima varians visibilis
+3942	Ultima varians visibilis
+3943	Nullae variantes filtris praesentibus respondent.
+3944	Aperi archetypum et recensionem, ut materiam conferas.
+3945	Restitue textum archetypi in variante selecta
+3946	Selige prius variantem visibilem.
+3947	Digere vel noli digerere Variantes per fasciculos
+3948	Neglige vel respice hyphen latentia in collatione
+3949	Neglige vel respice spatia in collatione
+3950	Include vel exclude textum occultum in collatione
+3951	Commuta statum recognitionis
+3952	Confer fontes XHTML et CSS
+3953	Aperi Archetypum et recensionem, ut fontes eorum conferas.
+3954	Recipe Recensionem in variante selecta
+3955	Recipe locos visibiles fasciculi selecti…
+3956	Recipe seriem visibilem Variantium…
+3957	Selige variantem visibilem, quae fasciculum fontis habet, antequam specimen hujus ambitus inspicias.
+3958	Applica emendationem pendentem vel textum Recensionis ejus restitue, antequam cumulum recipias.
+3959	Collatio vel ambitus cumuli mutatus est. Aperi denuo specimen cumuli.
+3960	Unitas textus
+3961	Confirma variantem
+3962	Redige manu
+3963	Praeteri variantem
+3964	Nota non dijudicatam
+3965	Variantes selectae
+3966	Recognosce variantes selectas
+3967	Relatio recognitionis collationis
+3968	Varians praeterita: {0}; non recognita manet, et libri non mutantur.
+3969	Varians selecta nullum judicium habet, quod deleatur.
+3970	Varians {0} rursus non dijudicata est; libri omnes mutationes servant.
+3971	Selige unam pluresve variantes in elencho Variantium; Ctrl vel Shift ad selectionem addit.
+3972	Aperi utrumque librum et collationem perfici sine, antequam relationem recognitionis exportes.
+3973	Typographia uniformis
+3974	Aperi Collationem, ut in utraque area Compositionis typographia uniformi utaris.
+3975	Elige fasciculum .bpworkspace officinae.
+3976	{0} ({1})
+3977	Fasciculus officinae legi non potest.
+3978	Fasciculus officinae modum excedit (characteres: {0}).
+3979	Fasciculus officinae aliam viam habere debet atque fontes aperti.
+3980	Plures quam {0} officinae arbitrariae servari non possunt.
+3981	Fasciculi officinarum redactionis {0} non admittuntur.
+3982	Officina {0} plus semel nominat.
+3983	Membrum officinae “{0}” validum non est.
+3984	Officina nullam lingulam taeniae ostendit.
+3985	Officina a lingula “{0}” incipit, quam non ostendit.
+3986	Dispositio officinae ad genus laboris ejus non pertinet.
+3987	Officina, lingula taeniae vel grex nomine eget, quod {0} characteres non excedat.
+3988	Applica schedas
+3989	Purga HTML
+3990	Continuus
+3991	Charta obscura documenti
+3992	Abjice schedam
+3993	Totus EPUB
+3994	Nota subjecta
+3995	HTML
+3996	Imago
+3997	Nexus
+3998	Praesentatio
+3999	Correctura
+4000	Muta latitudinem columnarum fontium…
+4001	Regula mensoria
+4002	Magnitudo
+4003	Structura
+4004	Tabula
+4005	Norma
+4006	Membrum conspectus
+4007	Opera citata
+4008	Nexus
+4009	Redige CSS
+4010	Totus liber
+4011	Ambitus fontis
+4012	Applica selecta
+4013	Applica omnia
+4014	Redige conspectum
+4015	Ordo spinae
+4016	Lingua libri
+4017	Involucrum
+4018	Identificatores
+4019	Fascis
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exporta relationem
+4024	Ambitus examinis
+4025	Examina
+4026	Lingua selectionis
+4027	Adde vocem
+4028	Neglige
+4029	Elenchi substitutionum…
+4030	Autocorrectio
+4031	Emenda errata OCR
+4032	Normaliza typographiam
+4033	Purgatio
+4034	Optiones…
+4035	Purgatio textus
+4036	Problema praecedens
+4037	Problema sequens
+4038	Observationes
+4039	Problemata
+4040	Gravitas
+4041	Normae
+4042	EPUBCheck
+4043	Omnia problemata
+4044	OCR
+4045	Filtrum problematum
+4046	In paginas divisus
+4047	Limites segmentorum
+4048	Conformatio immediata
+4049	Discrepantiae OCR
+4050	Pluteus quaerendi
+4051	Quaere
+4052	Plures plutei
+4053	Redactio textus
+4054	Redactio fontis
+4055	Correctura
+4056	Collatio plena
+4057	Dispositio parata
+4058	Insere seriem
+4059	Dele seriem
+4060	Insere columnam
+4061	Dele columnam
+4062	Series et columnae
+4063	Proprietates cellulae
+4064	Cellulae
+4065	Series capitum
+4066	Proprietates tabulae
+4067	Substitue imaginem
+4068	Textus vicarius
+4069	Dispositio
+4070	Adi remissionem
+4071	Numera denuo
+4072	Redige remissionem
+4073	Redige nexum
+4074	Aperi scopum
+4075	Applica schedam
+4076	Inveni in fonte
+4077	Citationes
+4078	Relege
+4079	Subscriptiones et index
+4080	Nota lemma indicis
+4081	Zotero
+4082	Connecte
+4083	Renova notitias
+4084	API Web
+4085	Relege API Web Zotero
+4086	Disjunge API Web Zotero
+4087	Incipe collationem
+4088	Dispositiones officinae
+4089	{0} · praesens
+4090	Collatio trium fontium
+4091	Officinae
+4092	{0} · praesens
+4093	Officina: {0}. Dispositio: {1}.
+4094	Adde citationem
+4095	Bibliographia
+4096	Constituta bibliographiae
+4097	Stylus citandi
+4098	Redige citationem
+4099	Necte exstantem
+4100	Solve citationes
+4101	Bibliotheca Zotero
+4102	Adde ad indicem
+4103	Adde columnam post
+4104	Adde columnam ante
+4105	Adde seriem supra
+4106	Adde seriem infra
+4107	Ancora scopus nexuum fit in {0}. ID ejus in hoc documento unicum esse debet; textus circumstans et caetera ID non mutantur.
+4108	ID ancorae
+4109	Applica notam subjectam
+4110	Applica imaginem
+4111	Applica signum paginae
+4112	Elige imaginem hujus libri
+4113	Prima series: {0}
+4114	Utere prima serie pro capitibus columnarum
+4115	Series: {0} × columnae: {1}
+4116	Textus selectus cum scopo electo per remissionem internam relativam nectitur; ipse textus non mutatur.
+4117	Scopus
+4118	{0} — {1}
+4119	Dele columnam tabulae
+4120	Dele seriem tabulae
+4121	Redige subscriptionem figurae
+4122	Redige subscriptionem tabulae
+4123	Inscriptio nexus reducentis
+4124	Textus notae subjectae
+4125	Crea vel redige simul remissionem notae, textum ejus et nexus reducentes. Schedae pendentes validae prius applicantur, gradu revocandi separato. Conformatio in linea et ID exstantia retinentur.
+4126	Numeri ordinem legendi spinae sequuntur; nota saepius citata unum numerum servat, quem nexus reducentes ostendunt. Tolle signum seriei, ut inscriptionem ejus retineas. Signa sine cifris nunquam mutantur.
+4127	{0}: {1} → {2} (nexus reducentes: {3})
+4128	Remissiones numeratae ordine legendi: {0}; inscriptiones mutandae: {1}.
+4129	Inscriptio remissionis
+4130	Remissio: {0} · Nota: {1} · Remissiones advenientes: {2}
+4131	Textus vicarius (vacuus in imagine ornamenti causa posita)
+4132	Descriptio (titulus)
+4133	Elige imaginem exstantem vel importa fasciculum PNG, JPEG, GIF vel WebP. Constitue textum vicarium, mensuras, si vis, et descriptionem in titulo. Imagines jam inscriptae communi scheda et historia revocandi utuntur.
+4134	Altitudo in punctulis (vacua: automatica)
+4135	Imago importata vel inscripta inventarium EPUB renovat et schedas pendentes validas applicat, puncto revocandi separato. Schedae invalidae importationem impediunt et integrae manent.
+4136	Latitudo in punctulis (vacua: automatica)
+4137	Importa fasciculum imaginis
+4138	Index in {0} hoc lemma jam continet, locis numeratis {1}; hic locus proximus additur.
+4139	Novum hujus lemmatis membrum indici in {0} additur.
+4140	Lemma indicis
+4141	Insere
+4142	Insere tabulam
+4143	Insere remissionem
+4144	Insere vel redige notam subjectam
+4145	Insere vel redige imaginem
+4146	Insere vel redige signum paginae
+4147	Insere vel redige tabulam
+4148	Liber nullas rubricas, figuras, tabulas vel ancoras cum ID unico habet.
+4149	Insere signum semanticum vacuum, sine spatiis vel textu visibili. Redige inscriptionem impressam et ID XML unicum. Nexus XML locales ad nomen mutatum simul renovantur; schedae validae gradum revocandi separatum efficiunt.
+4150	ID signi (nomen XML)
+4151	Inscriptio paginae impressae
+4152	Norma examinis vigens elementa vel attributa huic notae subjectae necessaria non admittit.
+4153	Norma examinis vigens elementa imaginum cum attributis fontis et textus vicarii non admittit.
+4154	Norma vigens elementa vel attributa huic signo paginae necessaria non admittit.
+4155	Numera denuo
+4156	Ancora
+4157	Remissio interna
+4158	Directio imaginis
+4159	Lemma indicis
+4160	Conjunge cellulas
+4161	Numera notas denuo
+4162	Divide cellulam
+4163	Tabula ex loculo
+4164	Subscriptio
+4165	Columnae
+4166	Series, columnae, capita et subscriptiones communi historia schedae utuntur. Quae in cellulis conjunctis sunt, greges serierum et relationes capitum retinentur, ubi cellulae manent. Serie vel columna deleta cellulae ejus propriae tolluntur. Structurae non admissae in Formulis praesto manent.
+4167	Utere prima serie pro capitibus columnarum
+4168	Pone cursorem in paragrapho vel rubrica. Nova tabula XHTML semantica post eam inseritur.
+4169	Operatio tabulae
+4170	Series
+4171	Tabula: series {0}, columnae {1}; cellula selecta a serie {2}, columna {3} incipit.
+4172	Commuta columnam capitum tabulae
+4173	Commuta seriem capitum tabulae
+4174	Scopi ID exstantes in schedis praesentibus
+4175	Insere vel redige nexum
+4176	Elige ID exstans vel scribe remissionem localem libri aut URL http, https, mailto vel tel. Scopi interni ex schedis praesentibus examinantur. Mutationes communi scheda et historia revocandi utuntur.
+4177	Remissio nexus
+4178	#existing-id, chapter.xhtml#existing-id vel https://example.com
+4179	Norma examinis vigens nexus novos vel mutatos non admittit. Nexum exstantem tollere potes, textu et attributis auctoris retentis.
+4180	Tolle nexum
+4181	Nota ad calcem inserta est; textus ejus in {0} stat.
+4182	Contextus notae subjectae mutatus est, dum editor apertus erat. Mutationes tuae recentiores retentae sunt.
+4183	Remissio, textus et nexus reducentes notae subjectae renovati sunt.
+4184	“{0}” indici in {1} additum est.
+4185	Index denuo generatus est. Membra: {0}, in {1}.
+4186	Index in {1} membra continebit: {0}. Loci notati addendi: {2}; indicationes sine loco tollendae: {3}.
+4187	{0}  ({1})
+4188	Adi locum
+4189	Hoc membrum ad nullum locum notatum spectat. Ut scriptum est, retinetur.
+4190	Index
+4191	Hic locus in scheda praesenti {0} inveniri non potest. Emenda schedam vel applica.
+4192	Loci notati
+4193	Index legitur…
+4194	Index in {1} renovatus est. Membra: {0}.
+4195	Membra indicis
+4196	Liber nullum lemma indicis notatum habet. Nota prius lemmata mandato Nota lemma indicis.
+4197	Remissionemne {0} tollis? Ultima est ad notam suam; itaque textus quoque notae in {1} deletur: “{2}”. Revoca utrumque restituit.
+4198	Remissionemne {0} et nexum ejus reducentem tollis? Textus notae manet propter caeteras remissiones (numero {1}).
+4199	Insere indicem
+4200	Norma examinis vigens elementum vel attributa imaginis petita non admittit.

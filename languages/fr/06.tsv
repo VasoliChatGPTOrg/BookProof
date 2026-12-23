@@ -81,7 +81,7 @@
 1581	L’enregistrement du modèle d’origine {0} est endommagé.
 1582	Le catalogue de palettes {0} est endommagé.
 1583	Le catalogue des thèmes du livre enregistrés est endommagé : {0}.
-1584	Un thème du livre exige une identité valide, au moins un style et un nom dont la longueur ne dépasse pas la limite (caractères : {0}).
+1584	Un thème du livre exige une identité valide, au moins un style et un nom (nombre maximal de caractères : {0}).
 1585	Le thème du livre contient des définitions de styles nommés non valides ou répétées.
 1586	Littéraire
 1587	Minimaliste
@@ -108,7 +108,7 @@
 1608	Cette version de BookProof lit la version 1 des bibliothèques de styles, pas la version {0}.
 1609	La sélection n’a aucune modification locale de style générée à intégrer. Appliquez d’abord une mise en forme locale.
 1610	Le style nommé ne peut pas déterminer {0} dans {1}, car une règle d’auteur plus forte s’applique. Aucune modification n’a été appliquée.
-1611	Choisissez uniquement des propriétés offertes par l’aperçu de la mise en forme locale.
+1611	Choisissez uniquement des propriétés proposées par l’aperçu de la mise en forme locale.
 1612	Sélectionnez des paragraphes qui utilisent tous le style nommé cible avant de le mettre à jour.
 1613	{0} est une classe des feuilles de style propres au livre ; renommez plutôt la classe dans la source.
 1614	Seuls les styles inutilisés créés dans BookProof peuvent être supprimés. Dupliquez un style importé pour gérer une copie distincte.
@@ -118,7 +118,7 @@
 1618	{0} hérité de {1}
 1619	{0} spécifié
 1620	Mise en forme des paragraphes
-1621	Importer un modèle du livre
+1621	Importer un modèle de livre
 1622	Styles
 1623	Créer un style
 1624	Taille de police

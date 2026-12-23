@@ -17,7 +17,7 @@
 1217	Afișare numai sugestii de validare
 1218	Rulare EPUBCheck
 1219	EPUBCheck nu este inclus în această versiune. Verificările interne BookProof nu sunt EPUBCheck și nu raportează niciodată rezultatul acestuia; rulați EPUBCheck separat înainte de publicare.
-1220	Oprire validare în curs
+1220	Revocare validare în curs
 1221	Nu rulează nicio validare.
 1222	Aplicare formatare inline copiată
 1223	Aldin
@@ -55,7 +55,7 @@
 1255	Aplicare proprietate: {0}
 1256	Aplicare la paragrafele selectate
 1257	Aplicare corecții revizuite
-1258	Legarea cuvintelor configurate de cuvântul următor printr-un spațiu neseparator
+1258	Legare a cuvintelor configurate de cuvântul următor printr-un spațiu neseparator
 1259	Câmpurile goale moștenesc valorile cărții. Declarațiile inline existente și regulile !important pot avea prioritate față de un stil denumit.
 1260	Nume design
 1261	Burgund
@@ -189,7 +189,7 @@
 1389	Ghilimele unghiulare simple
 1390	Drepte duble
 1391	Drepte simple
-1392	Folosire convenție a limbii
+1392	După convenția limbii
 1393	Eliminare cratime opționale
 1394	Eliminare cratime opționale
 1395	Eliminare
@@ -227,7 +227,7 @@
 1427	S-a creat stilul {0} cu selectorul {1}; aplicați-l din galerie.
 1428	Proprietăți declarate de acest stil: {0}. Moștenite de la carte: {1}.
 1429	Noul stil {0} pornește de la {1}. Bifați proprietățile locale pe care să le definească; paragrafele selectate și celelalte stiluri rămân neschimbate.
-1430	{0} variantă
+1430	Variantă {0}
 1431	Import
 1432	Adăugare
 1433	{0} — intră în conflict cu {1}
@@ -286,7 +286,7 @@
 1486	Actualizați stilul comun {0} ({1}) din paragrafele selectate ({2}). Numărul elementelor din carte care îl folosesc: {3}. Se preiau numai proprietățile locale bifate; câmpurile mixte necesită o valoare explicită. Formatările locale independente se păstrează. „Revocare” lasă cartea neschimbată.
 1487	Cartea s-a modificat cât timp utilizarea stilurilor era deschisă; deschideți din nou „Utilizare stiluri”.
 1488	Paragrafe care folosesc {0}: {1}
-1489	Numără toate elementele cărții aplicate care poartă clasa fiecărui stil, inclusiv utilizările inline și elementele cu mai multe clase. Un paragraf fără clasă de stil folosește stilul implicit al tagului său.
+1489	Numără toate elementele din conținutul aplicat al cărții care poartă clasa fiecărui stil, inclusiv utilizările inline și elementele cu mai multe clase. Un paragraf fără clasă de stil folosește stilul implicit al tagului său.
 1490	Acest stil nu este folosit în carte.
 1491	{0} — utilizări: {1}
 1492	S-a deschis utilizarea stilului din {0}, paragraful {1}.

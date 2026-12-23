@@ -229,7 +229,7 @@
 3529	Import din {0}: adăugate: {1}, preluate deja: {2}, în acord cu locurile existente: {3}, în conflict cu ele: {4}, neamplasate: {5}.
 3530	Etichetele acestei scheme nu pot fi deosebite de numerele obișnuite din scanare; adăugați-le pe pagina lor scanată.
 3531	Scanarea nu are strat de text din care să se citească marcatorii; adăugați etichetele pe pagina lor scanată.
-3532	{0} este verificată cu scanarea.
+3532	{0} este verificată prin comparație cu scanarea.
 3533	{0} este corectată și verificată.
 3534	{0} este adăugată pe pagina PDF {1}.
 3535	Schema {0} este definită.

@@ -183,7 +183,7 @@
 1683	Los prefijos de comando «{0}» y «{1}» se superponen.
 1684	Un comando debe tener un identificador.
 1685	Las definiciones de comandos repiten un ID o un atajo: {0}
-1686	Un módulo coloca el comando «{0}» en «{1}», pero el comando o la superficie es desconocido.
+1686	Un módulo coloca el comando «{0}» en «{1}», pero se desconoce el comando o la superficie.
 1687	Los módulos colocan el comando «{0}» más de una vez en «{1}».
 1688	Elija una capacidad de documento para el comando.
 1689	Más de un controlador reclama la capacidad de documento «{0}» para este comando.
@@ -202,7 +202,7 @@
 1702	texto de corrección representado a partir de código fuente y borradores válidos · abre el editor activo (el intervalo en Código puede incluir marcado)
 1703	Texto representado
 1704	Resultados de la búsqueda
-1705	{0} · {1}{2} resultados · {3}
+1705	{0} · resultados: {1}{2} · {3}
 1706	EPUB de revisión
 1707	{0} · {1} · {2} · Unicode, sin normalización
 1708	 · {0}
@@ -226,8 +226,8 @@
 1726	Todo
 1727	Archivos
 1728	Representación de la búsqueda
-1729	Destino de la búsqueda
-1730	Seleccione un destino de búsqueda y escriba texto.
+1729	Buscar en
+1730	Seleccione dónde buscar y escriba texto.
 1731	Deshacer el reemplazo
 1732	Unicode · sin quitar acentos ni normalizar
 1733	Palabra completa

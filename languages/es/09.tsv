@@ -140,7 +140,7 @@
 2540	Guardar diagnósticos…
 2541	Guardar informe…
 2542	Hojas escritas: {0} ({1} de {2}).
-2543	Perfil {0}: páginas: {1}, hojas: {2} (caras de hoja: {3}).
+2543	Perfil {0}. Páginas: {1}; hojas: {2} (caras de hoja: {3}).
 2544	Comprobación previa de la impresión
 2545	Advertencia: {0}
 2546	El tamaño real supone que la pantalla comunica correctamente su densidad.
@@ -291,7 +291,7 @@
 2691	ISBN (ajuste local)
 2692	Vacío hereda los metadatos del libro.
 2693	Idioma (ajuste local)
-2694	Vacío hereda los metadatos del libro. Indica el idioma del PDF y de la portada generada; el texto del libro se maqueta y se divide en su propio idioma.
+2694	Vacío hereda los metadatos del libro. Indica el idioma del PDF y de la portada generada; el texto del libro se maqueta y sus palabras se dividen según su propio idioma.
 2695	Insertar página de metadatos
 2696	Productor (ajuste local)
 2697	Vacío hereda los metadatos del libro.

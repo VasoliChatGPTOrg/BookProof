@@ -1,0 +1,300 @@
+3601	nula koincido en ca fonto
+3602	{0} · {1} · {2}: {3}
+3603	Korespondo
+3604	Konfirmez ke la komparita lokizilo dil selektita rango indikas la sama texto-parto kam lokizilo di altra skemo dil verko, kun la bazo quan vu kontrolis. Lokizilo ek la skemo di altra verko registragesas kom paralelajo, listigita aparte.
+3605	Korespondanta skemo
+3606	Korespondanta lokizilo
+3607	Bazo (konkordanco, edituro, pagino)
+3608	Konfirmar korespondo
+3609	Forigar korespondo
+3610	Montrar en lua panelo
+3611	Montrar en singla fonto
+3612	Unesme elektez rango dil komparo.
+3613	La projeto chanjesis dum ke la edituro-komparo esis apertita. Riapertez ol.
+3614	{0} chanjesis depos la komparo e restas quale ol esis.
+3615	{0} ne montresas; montrez lua panelo por vidar la koincido.
+3616	{0} havas vartanta klado ibe; unesme aplikez od abandonez ol.
+3617	{0} montresas en {1}.
+3618	La aktiva validigo-profilo ne permisas la elemento span e la atributo ID quin citajo bezonas.
+3619	La aktiva validigo-profilo ne permisas la balizi quin citajo bezonas en stilo kun noti: la elementi a, aside, p e span kun la atributi id, href, epub:type, role e xmlns:epub.
+3620	La libro ja kontenas la genitita bibliografio en {0}, e libro havas nur un. Redaktez o forigez ol ante genitar altra.
+3621	Ca dokumento ja kontenas la genitita bibliografio, e libro havas nur un. Redaktez o forigez ol ante genitar altra.
+3622	Bibliografio esas pozenda inter bloki o ye la limito di paragrafo, ne en rubriko, listo, tabelo od interna elemento.
+3623	La libro havas nula solvita citaji ed anke nula explicite inkluzita registraji. Ligez citajo o selektez registraji en la ajusti di bibliografio.
+3624	La stilo montras singla citita registrajo kom vakua enskriburo, do nula bibliografio insertesis. Kompletigez la metadonaji dil registraji od elektez altra stilo.
+3625	Pozez la kursoro ube la bibliografio devas esar, vice selektar texto.
+3626	Ca dokumento skribas XHTML kun nomo-spaco-prefixo; la bibliografio povas insertesar nur en dokumento qua uzas la normala XHTML-nomo-spaco.
+3627	La libro havas nula redaktebla dokumento en la spino, qua povus kontenar la bibliografio.
+3628	La cito-stilo “{0}” ne definas bibliografio. Elektez stilo kun bibliografio.
+3629	Por adjuntar citajo, pozez la kursoro en la texto di paragrafo od altra texto-bloko, exter balizo o ligilo.
+3630	La kursoro esas en la texto di altra citajo. Pozez ol avan o dop ta citajo.
+3631	Ca dokumento ne esas en la lekto-ordino (spino) dil libro, do citajo en ol ne numerizesus e ne listigesus en la bibliografio. Adjuntez la citajo en dokumento dil spino.
+3632	Aplikez od abandonez la klado di {0} ante rifreshigar la citaji; la rifreshigo riskribas ta dokumento.
+3633	La libro havas nula citaji en sua lekto-ordino e nula genitita bibliografio, do esas nulo por rifreshigar. Unesme adjuntez o ligez citaji.
+3634	La libro o lua citaji chanjesis pos la prevido dil rifreshigo. Itere rifreshigez por examenar la nuna chanji.
+3635	La cito-stilo produktas nula texto por ca registraji. Elektez altra registraji od adjuntez lia metadonaji.
+3636	Nur selekto en un paragrafo, qua kontenas tota interna elementi sen ID e nula cito-texto, povas remplasesar. Vice to adjuntez la citajo ye la kursoro.
+3637	La cito-stilo “{0}” dil projeto ne esas disponebla en ca BookProof. Elektez altra stilo; la cito-texto en la libro ne chanjesis.
+3638	La importacita cito-stilo “{0}” dil projeto ne povas lektesar: {1} Elektez altra stilo; la cito-texto en la libro ne chanjesis.
+3639	Por desambiguigar la citaji esas necesa plu multa kam {0} cito-produkti.
+3640	La cito-stilo o la linguo-arkivo havas plu multa kam {0} elementi od inkastras oli plu profunde kam {1} niveli.
+3641	La bibliografiala donaji kontenas la artiklo-ID “{0}” plu kam unfoye.
+3642	“{0}” esas vakua per ca stilo, pro ke lua metadonaji mankas.
+3643	Nula linguo-arkivo di citaji koincidas kun la linguo: {0}.
+3644	Nula linguo-arkivo di citaji definas la termino “{0}”; ol produktas nulo.
+3645	Citajo citas “{0}”, qua ne esas en la bibliografiala donaji; ol omisesas.
+3646	Lineo {1}: la stilo-atributo “{0}” ne esas suportata e ne havas efekto.
+3647	Lineo {1}: la stilo-elemento “{0}” ne esas suportata e produktas nulo.
+3648	Lineo {1}: la stilo-ajusto “{0}” ne esas suportata; la normala valoro uzesas.
+3649	Plusa trovaji pri citaji, ne listigita: {0}.
+3650	La bibliografiala donaji ne esas valida CSL JSON, od artiklo havas nula ID.
+3651	La bibliografiala donaji esas plu granda kam {0} bayti.
+3652	La linguo-arkivo di citaji ne esas bone formacita CSL-arkivo.
+3653	La linguo-arkivo di citaji esas plu granda kam {0} signi.
+3654	La cito-stilo bezonas plu multa kam {0} produkto-pazi por un citajo od enskriburo.
+3655	Ca cito-stilo esas dependanta. Instalez lua patrala stilo ({0}) ed elektez ta stilo.
+3656	La cito-stilo vokas makroi rikursive o plu profunde kam {0} niveli.
+3657	La cito-stilo ne esas bone formacita CSL 1.0-stilo.
+3658	La cito-stilo esas plu granda kam {0} signi.
+3659	La cito-stilo vokas la makroo “{0}”, quan ol ne definas.
+3660	CSL-versiono “{0}” ne esas suportata; elektez CSL 1.0-stilo.
+3661	Plu multa kam {0} citita artikli ne povas produktesar samtempe.
+3662	Plu multa kam {0} bibliografiala artikli ne povas produktesar samtempe.
+3663	{0} adjuntesas ye “{1}” en la PDF-pagino {2}.
+3664	Importacita ek la markili dil libro: adjuntita: {0}, ja kaptita: {1}, konkordanta kun existanta loki: {2}, konfliktanta kun oli: {3}, ne pozita: {4}, ne etiketi dil skemo: {5}.
+3665	Intervali adjuntita sen lia fino, qua ne povis ankragesar: {0}.
+3666	Refero-markili qui nomizas altra skemi: {0} ({1}).
+3667	Ca texto ne esas charjita.
+3668	Pozez la kursoro en la texto di dokumento dil lekto-ordino, ne en balizo.
+3669	Nula texto sequas la kursoro en ca dokumento.
+3670	La texto dop la kursoro esas en nula elemento kun ID; unesme donez ID al paragrafo.
+3671	La ID dil elemento ye la kursoro esas repetita, do la loko ne povas ankragesar.
+3672	Etiketi ye la sama loko
+3673	Konfirmar la selektita paro
+3674	Nula altra etiketo esas ye ca loko
+3675	Konfirmar paralelajo inter verki
+3676	Forigar paralelajo
+3677	Registragita: {0} esas paralela a {1} en altra verko. Desfacar forigas to.
+3678	La paralelajo inter {0} e {1} forigesis. Desfacar restauras ol.
+3679	{0} · paralela texto-parto di {1} en {2}: {3}
+3680	{0} = {1} (sama loko)
+3681	Ca etiketi ne plus esas ye un loko, o la korespondo ja esas registragita.
+3682	Amba etiketi esas ye la sama loko en la texto.
+3683	rektangulo sur la skanita pagino registragita
+3684	Pagini sen texto-strato lektita per OCR: {0}; ne lektebla: {1}.
+3685	Tesseract OCR ne esas instalita, do pagini sen texto-strato ne povas lektesar.
+3686	OCR-lingui por pagini sen texto-strato (kodi di Tesseract, exemple deu+lat)
+3687	“{0}” ne esas listo di linguo-kodi di Tesseract, exemple deu+lat; nulo importacesis.
+3688	Tesseract havas nula linguo-donaji por ca OCR-lingui: {0}. Instalez la donaji, o chanjez o vakuigez la OCR-lingui; nulo importacesis.
+3689	Nula OCR-lingui esas indikita, do la pagini sen texto-strato ne lektesis.
+3690	Adjuntar ye la kursoro
+3691	Importacar la markili dil revizuro
+3692	Importacar la markili dil originalo
+3693	Pozez la kursoro en la texto di dokumento en Kodo od Aspekto, lore riapertez la fonto-koordinati.
+3694	en la originalo
+3695	Enskribez rubriko dil bibliografio kun maxime {0} signi.
+3696	Rubriko dil bibliografio ne darfas kontenar signi nevalida en XHTML.
+3697	Elektez adminime un registrajo ek la bibliografiala biblioteko dil projeto.
+3698	Ca texto ja esas ligita al sama registraji.
+3699	La selektita cito-intervalo ne plus koincidas kun la revizuro. Itere selektez ol.
+3700	Aplikez od abandonez la redakti dil dokumento dil citajo ante chanjar lua ankro.
+3701	La biblioteko di citaji chanjesis. Riapertez ol e riprobez.
+3702	La biblioteko di citaji kontenas nevalida o nesuportata registraji od ankri.
+3703	La refero-sistemi kontenas nevalida o nesuportata verki, fonti, skemi, etiketi o koordinati.
+3704	La refero-sistemi dil projeto esas male formacita ye {0}.
+3705	La texto di refero-koordinato ne plus koincidas kun la revizuro. Itere selektez ol.
+3706	Aplikez od abandonez la redakti dil dokumento di refero-koordinato ante chanjar lua ankro.
+3707	Komparez de un til {0} diferanta testi.
+3708	Ca korespondo ja esas registragita.
+3709	Korespondo ligas edituri di un verko. Elektez lokizilo ek skemo dil sama verko.
+3710	Korespondo ligas lokizili di du diferanta skemi. Etiketi di un skemo ja indikas la sama texto-parto, kande oli esas egala.
+3711	Elektez arkivo BibTeX (.bib), RIS (.ris) o CSL JSON (.json).
+3712	La bibliografio kontenas male formacita donaji o ne esas kodizita kom UTF-8.
+3713	La etiketo ne povas skribesar en ca refero-skemo.
+3714	La selektita dokumento havas vartanta klado. Aplikez od abandonez ol ante citar, por ke la lokizilo deskriptez la texto qua citesas.
+3715	La skemo ne povas definesar: lua nomo devas esar simpla texto e lua prefixo devas lasar lua etiketi lektebla.
+3716	La refero-skemo ne plus esas definita. Riapertez la fonto-koordinati e riprobez.
+3717	La refero-skemo ne plus esas definita en ca projeto.
+3718	La refero-sistemi chanjesis. Riapertez oli e riprobez.
+3719	Selektez la cito-texto en un paragrafo, sen tranchar balizo.
+3720	Selektez la citenda texto en dokumento dil revizuro qua esas en la lekto-ordino, sen tranchar balizo.
+3721	La refero-sistemi dil projeto uzas la formato-versiono {0}; ca BookProof lektas la versiono {1}. Apertez la projeto en plu nova BookProof.
+3722	Paralelajo ligas texto-parti di du diferanta verki. Por du skemi di un verko, vice to konfirmez korespondo.
+3723	La aprobita exameno-serio chanjesis. Itere previdez lua nuna domeno.
+3724	Selektez fonto-arkivo por ca exameno-serio.
+3725	Apertez originalo e revizuro ante examenar chanjo.
+3726	La seciono di laboro chanjesis dum la korektigo dil difero. Vua nuna laboro retenesas; itere komparez.
+3727	Ca chanjo transiras limiti di XHTML-dokumenti. Redaktez aparte la koncernata dokumenti.
+3728	Ca chanjo esas obsoleta; itere komparez.
+3729	Ca chanjo koncernas nur genitita separili di bloki. Vice to redaktez la cirkondanta texto.
+3730	Aceptar ca decidi pri la revizuro
+3731	+
+3732	Omna tipi
+3733	Omna
+3734	Adjuntita
+3735	Pednoti
+3736	Posible mankanta vorti
+3737	Imprimita pagino-rupti
+3738	Strukturo di paragrafi
+3739	Puntizado
+3740	Semantikala strukturo
+3741	Stilo
+3742	Texto
+3743	Chanjita
+3744	La koincidanta texto havas diferanta bloko-balizi. La semantikala rolo chanjesis; la intenco dil autoro ankore esas examenenda.
+3745	Inkorporita CSS-fonto diferas en la sama rezurso. Lua kalkulita vidala efekto povas esar equivalanta.
+3746	Pednoto dil revizuro havas nula paro en la noti o la kuranta texto dil originalo. Automatala parigo esas examenenda.
+3747	Pednoto dil originalo havas nula paro en la noti o la kuranta texto dil revizuro. Automatala parigo esas examenenda.
+3748	Pednoto movesis en sua arkivo od aden altra arkivo; lua paro trovesas per lua texto e refero, ed omna texto-chanjo en ol montresas hike. Automatala parigo esas examenenda.
+3749	Pednoto dil originalo esas en la kuranta texto dil revizuro. Automatala parigo esas examenenda.
+3750	Kuranta texto dil originalo esas pednoto en la revizuro. Automatala parigo esas examenenda.
+3751	La refero a parigita pednoto esas en diferanta texto.
+3752	La refero a parigita pednoto havas diferanta numero od etiketo.
+3753	La texto di parigita pednoto diferas.
+3754	Semantikala balizi, linguo, roli o ligilo-skopi diferas en koincidanta texto. Lia korespondo e signifiko esas examenenda.
+3755	La extenso di grasa, kursiva, altigita o basigita texto diferas en identa koincidanta texto.
+3756	La revizuro havas imprimita pagino-rupto sen koincido en la originalo. Automatala parigo esas examenenda.
+3757	Imprimita pagino-rupto dil originalo havas nula koincido en la revizuro. Automatala parigo esas examenenda.
+3758	Parigita imprimita pagino-rupto esas en diferanta texto: la rupto movesis.
+3759	Parigita imprimita pagino-rupto havas diferanta pagino-etiketo.
+3760	Paragrafi unionesis: koincidanta texto transiras paragrafo-limito dil originalo en un paragrafo dil revizuro. Nura limito di rezurso ne kontesas.
+3761	Paragrafo dividesis: koincidanta texto transiras paragrafo-limito dil revizuro en un paragrafo dil originalo. Nura limito di rezurso ne kontesas.
+3762	Nur la puntizado diferas en ca texto-fragmento. To ne pruvas qua versiono esas korekta.
+3763	La kontrolo di noti o metadonaji trovis difero. Automatala parigo e lua signifiko esas examenenda.
+3764	Klasi o fonto-deklari di interna stilo diferas en koincidanta texto. Lia kalkulita vidala efekto povas esar equivalanta.
+3765	CSS-fonto-texto diferas. Lua kalkulita vidala efekto povas esar equivalanta.
+3766	La texto diferas. La kauzo e la korekteso esas examenenda.
+3767	Vorti esas nur ye un latero. Posibla omiso esas automatala sugesto; anke intencita adjunto od efaco esas posibla.
+3768	{0} · {1}
+3769	{0} · Chanji: {1}
+3770	{0} · Chanji: {1}
+3771	 · lineo {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Originalo: {0}\nRevizuro: {1}
+3774	Superregardo di chanji. {0}
+3775	Elektez marko por trovar chanjo.
+3776	Nula videbla chanji en la superregardo.
+3777	Supre: originalo. Infre: revizuro. Plena marki kovras chanjita texto; kava marki esas ankri di inserto od efaco. Konturi ligas la selektita chanjo. Diagonala marki esas examenita. Klikez strio por selektar la maxim proxima videbla chanjo. Flecho-klavi movas segun la ordino dil komparo; Home/End iras al unesma/lasta chanjo; Enter retroiras al selektita chanjo. Densa marki povas interkovrar; la klavaro vizitas singla videbla chanjo. Vartanta kladi esas exkluzita.
+3778	{0} / {1} · {2}
+3779	Chanjo {0} de {1}: {2}; {3}.\nOriginalo: {4}\nRevizuro: {5}
+3780	 · pagino {0}
+3781	{0} · {1} ¶ {2}
+3782	Vartas exameno
+3783	Forigita
+3784	Examenita
+3785	Omisita
+3786	Chanjo-tipo
+3787	Observita difero
+3788	Sugesto — examenenda
+3789	Chanjo-tipi ed indiki
+3790	Nur lektebla superregardo dil aplikita indiki. Posible mankanta vorti esas examenenda. Chanji di interna formatizo e CSS-fonto ne pruvas vidala eroro. Indiki pri paragrafi ignoras arkivo-limiti. Texto e strukturo sequas la elektita domeno dil komparo; trovaji pri pagini, noti e metadonaji anke esas inkluzita. Vartanta kladi esas exkluzita.
+3791	Observi: {0} · domeno di texto: {1}
+3792	Nekonocata rezurso
+3793	La komparo deskriptas la nuna aplikita fonti.
+3794	La komparo deskriptas aplikita fonti; kladi dil revizuro vartas e ne komparesis.
+3795	 · aplikita / kladi vartas
+3796	La aplikita fonto chanjesis. La komparo aktualigesos ye la rifreshigo.
+3797	 · obsoleta
+3798	En lineo
+3799	Chanji: 24
+3800	Examenita: 8 de 24
+3801	Examenita: 8
+3802	Chefa texto
+3803	Chefa texto + pednoti
+3804	Sequanta chanjo
+3805	Sequanta arkivo
+3806	Nula texto-ankro
+3807	Nula observi di ca tipo.
+3808	Apertar refero dil originalo
+3809	Apertar fonto dil originalo
+3810	Apertar refero dil revizuro
+3811	Apertar fonto dil revizuro
+3812	Vartanta
+3813	Kursiva stilo
+3814	Mankanta vorto
+3815	OCR-korektigo
+3816	Paragrafo-limito
+3817	Puntizado
+3818	Antea chanjo
+3819	Antea arkivo
+3820	−
+3821	Restaurita al originala texto: {0}; oli ne plus diferas
+3822	Restaurita
+3823	Videbla fragmenti: {0}; nova decidi: {1}; ja examenita: {2}; arkivi: {3}; exkluzita fragmenti: {4}.
+3824	Exkluzita vartanta fonto-kladi: {0}. Desfacar sequas la komuna politiko di historio por kladi e revizuro.
+3825	{0} · videbla fragmenti: {1} · nova decidi: {2}
+3826	Arkivi en ca serio
+3827	Nur fragmenti en la listigita arkivi qui koincidas kun la nuna filtrili di Chanji esas inkluzita. Ca domeno ne dependas del videbla parto dil redaktilo. Aceptar retenas la texto dil revizuro e registragas decidi sen kopiar fonto-kontenajo. La tota serio havas un aplikita pazo di Desfacar; Desfacar restauras nur lua decidi e retenas plu tarda decidi exter la serio.
+3828	Domeno: nur la chanji selektita en la listo Chanji, quin la nuna filtrili montras.
+3829	Domeno: videbla fragmenti ankragita en {0}. La revizuro retenesas.
+3830	Previdar serio di decidi pri la revizuro
+3831	Domeno: la listo Chanji segun la nuna filtrili, tra la listigita arkivi.
+3832	Exameno dil tota libro
+3833	Exameno-filtrilo
+3834	Examenita
+3835	Examenita: {0}
+3836	Examenita: {0} de {1}
+3837	Serchar chanji…
+3838	Latere
+3839	Omisita
+3840	Chanjo {0} de {1} · arkivo {2} de {3}
+3841	Komparas la aplikita XHTML- e CSS-fonti lineo pos lineo, aparte del texto-komparo. Arkivi parigesas segun voyo, e dokumenti kun diferanta nomi segun la lekto-ordino. Lineo-numeri apartenas a singla latero.
+3842	{0} · Chanji: {1}
+3843	Chanjita arkivo
+3844	Ca arkivo havas nula chanjita linei.
+3845	Fonto-komparo
+3846	{0} (nur en la revizuro)
+3847	{0} → {1}
+3848	{0} (nur en la originalo)
+3849	Chanji: {0} de {1}{2}
+3850	Chanjo {0} · {1} · {2}
+3851	Korektigo
+3852	Analizas aplikita chanjo-tipi…
+3853	La komparo chanjesis. Riapertez la chanjo-tipi ante navigar.
+3854	Komparata kontenajo: {0} · aplikita fonti
+3855	Opcioni di komparo
+3856	Komparata kontenajo: {0}. Ignorar blankaji: {1}. Ignorar mola streketi: {2}. Celita texto: {3}. Aplikita fonti; vartanta kladi ne komparesas. Nuna HTML / Tota EPUB regulas nur la dokumento-vidajo.
+3857	Opcioni di komparo aktualigita · aplikita fonti · kladi retenita
+3858	 · Personala
+3859	La texto-komparo nun komparas {0}; aplikita fonti e kladi retenesas.
+3860	signi
+3861	vorti
+3862	Exkluzita
+3863	Pednoti/finnoti
+3864	Grupigar chanji segun arkivo
+3865	Ignorar mola streketi
+3866	Ignoras libervola streketi U+00AD dum komparar texto. Ordinara streketi restas signifikanta. Mola streketi en la fonto retenesas.
+3867	Ignorar blankaji
+3868	Komparas semantikala texto-elementi sen blankaji. Vorto-limiti, mayuskuli, puntizado e nombri restas signifikanta. La texto dil libro e la exportacita blankaji ne chanjesas.
+3869	Inkluzar celita texto
+3870	Inkluzas texto celita da suportata CSS- e HTML-reguli di videbleso. Skripti e stilo-kodo restas exkluzita; rezursi nulatempe exekutesas o queresas.
+3871	Inkluzita
+3872	Opcioni · Omna texto
+3873	Opcioni · Noti
+3874	Semantikala texto
+3875	Fonto-diferi
+3876	Texto-kontenajo
+3877	Apertez originalo e revizuro por inspektar chanjo-tipi.
+3878	La korektigo aplikesis al revizuro.
+3879	La korektigo koincidas kun la revizuro; la libro ne chanjesis.
+3880	La texto dil fragmento dil originalo restauresis en la revizuro.
+3881	Exekutas la selektita exameno-ago…
+3882	Registragita decidi pri la revizuro: {0}; ja examenita: {1}. Un Desfacar restauras la decidi dil serio.
+3883	La previdita fragmenti ja esas examenita. Nula nova pazo di Desfacar adjuntesis.
+3884	Exameno-filtrilo: {0}; sercho: {1}; domeno di texto: {2}.
+3885	nula
+3886	Komparata kontenajo: {0}. Chanji en la nuna listo: {1}. Ca serio inkluzas chanji quin la filtrili dil listo celas.
+3887	Revizuro retenita; la exameno-decido registragesis.
+3888	Ca chanjo dil revizuro ja esas examenita.
+3889	Manuale verifikita per la PDF-pagino {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	La antea PDF-verifiko esas obsoleta por ca chanjo/kuntexto. Itere verifikez pos kontrolar la skanuro.
+3891	{0}: {1}
+3892	Aplikita komparo · kladi dil revizuro ne lokizita
+3893	Chanjo {0} · {1} · Aplikita
+3894	Retenas la texto dil revizuro e markizas la chanjo kom examenita; nulo kopiesas en irga direciono.
+3895	Aplikar e sequar
+3896	Skribas la korektigita texto aden la revizuro e selektas la sequanta chanjo (korektigo → revizuro); la originalo nulatempe chanjesas.
+3897	{0} de {1}
+3898	Chanjo {0} de {1} · {2} · {3} · {4}
+3899	Markizar vartanta
+3900	Markizar examenita

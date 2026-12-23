@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Sequanta videbla chanjo ({0})
+3903	Nula selektita chanjo
+3904	Vartanta
+3905	Antea videbla chanjo ({0})
+3906	Kopias la texto dil originalo aden la revizuro (originalo → revizuro); la originalo nulatempe chanjesas.
+3907	Restaurar originalo
+3908	Examenita
+3909	Ligar la rulado di Kodo ed Aspekto
+3910	Ligas la vidaji en ca fonto. Chanjar ca preferajo retenas amba pozicioni.
+3911	Sinkronigo
+3912	{0} · {1}. {2}
+3913	Sinkronigar nun alineas segun la aktiva panelo. Exkluzita paneli restas nedependanta.
+3914	Ligita
+3915	Manuala
+3916	Sinkronigar nun
+3917	Alineas la selektita fonti segun la aktiva panelo.
+3918	Opcioni di sinkronigo
+3919	A=A
+3920	Chanji: {0} · lokala traktado
+3921	La selektita chanjo ne plus havas unika ankro en la originalo. Selektez nuna chanjo.
+3922	Navigado en selektita fonto automatale sequesas.
+3923	La pozicioni restas nedependanta til Sinkronigar nun.
+3924	Sinkronigo: {0} · {1}
+3925	Sinkronigo-grupo: {0} · exkluzita paneli restas nedependanta
+3926	Sinkronigita paneli glitas al texto-parto dil duktanta panelo.
+3927	Sinkronigita paneli quik montras la texto-parto dil duktanta panelo.
+3928	Examenita: {0} / {1}
+3929	Elektez .json-destineyo por la raporto pri la komparo-exameno.
+3930	La raporto pri la komparo-exameno devas uzar altra voyo kam la originalo, la revizuro, la PDF o la projeto.
+3931	La komparo chanjesis dum la elekto dil destineyo; itere exportacez la exameno-raporto.
+3932	Exameno-raporto exportacita. Diferi: {0} (nesolvita: {1}, examenita: {2}, omisita: {3}, restaurita: {4}).
+3933	Diferanta fonto-arkivi: {0}.
+3934	La XHTML- e CSS-fonti esas identa.
+3935	Chanjo 1 de 24 · OCR-korektigo
+3936	Interchanjar texto-paneli
+3937	Aplikar korektigo e sequar
+3938	Komparar pednoti e finnoti
+3939	Komparar chefa texto
+3940	Komparar chefa texto e pednoti
+3941	Unesma videbla chanjo
+3942	Lasta videbla chanjo
+3943	Nula chanji koincidas kun la nuna filtrili.
+3944	Apertez originalo e revizuro por komparar kontenajo.
+3945	Restaurar originala texto por la selektita chanjo
+3946	Unesme selektez videbla chanjo.
+3947	Grupigar o desgrupigar Chanji segun arkivo
+3948	Ignorar o respektar mola streketi en la komparo
+3949	Ignorar o respektar blankaji en la komparo
+3950	Inkluzar od exkluzar celita texto en la komparo
+3951	Chanjar la stando Examenita
+3952	Komparar XHTML- e CSS-fonti
+3953	Apertez originalo e revizuro por komparar lia fonti.
+3954	Aceptar la revizuro por la selektita chanjo
+3955	Aceptar videbla fragmenti en la selektita arkivo…
+3956	Aceptar la videbla listo Chanji…
+3957	Selektez videbla chanjo kun fonto-arkivo ante previdar ca domeno.
+3958	Aplikez la vartanta korektigo o restaurez lua texto dil revizuro ante aceptar serio.
+3959	La komparo o la domeno dil serio chanjesis. Riapertez la prevido dil serio.
+3960	Detalo dil komparo
+3961	Konfirmar chanjo
+3962	Redaktar manuale
+3963	Omisar chanjo
+3964	Markizar nesolvita
+3965	Selektita chanji
+3966	Examenar selektita chanji
+3967	Raporto pri komparo-exameno
+3968	Chanjo {0} omisita; ol restas neexamenita e la libri ne chanjesis.
+3969	La selektita chanjo havas nula decido por efacar.
+3970	Chanjo {0} esas itere nesolvita; la libri retenas omna redakti.
+3971	Selektez un o plura chanji en la listo Chanji; Ctrl o Shift adjuntas al selekto.
+3972	Apertez amba libri e lasez la komparo finar ante exportacar la exameno-raporto.
+3973	Uniforma tipografio
+3974	Apertez Komparar por uzar uniforma tipografio en amba paneli Aspekto.
+3975	Elektez .bpworkspace-arkivo por la laboreyo.
+3976	{0} ({1})
+3977	La laboreyo-arkivo ne povas lektesar.
+3978	La laboreyo-arkivo esas plu granda kam {0} signi.
+3979	La laboreyo-arkivo devas uzar altra voyo kam la apertita fonti.
+3980	Ne plu multa kam {0} personala laboreyi povas retenesar.
+3981	Laboreyo-arkivi di versiono {0} ne esas suportata.
+3982	La laboreyo nomizas {0} plu kam unfoye.
+3983	La laboreyo-enskriburo “{0}” ne esas valida.
+3984	La laboreyo montras nula rubando-langeto.
+3985	La laboreyo apertesas per la langeto “{0}”, quan ol ne montras.
+3986	La aranjo dil laboreyo ne apartenas a lua speco di laboro.
+3987	Laboreyo, rubando-langeto o grupo bezonas nomo kun maxime {0} signi.
+3988	Aplikar kladi
+3989	Netigar HTML
+3990	Kontinua
+3991	Obskura dokumento-papero
+3992	Abandonar klado
+3993	Tota EPUB
+3994	Pednoto
+3995	HTML
+3996	Imajo
+3997	Ligilo
+3998	Prizento
+3999	Linguo-kontrolo
+4000	Chanjar larjeso di fonto-kolumni…
+4001	Linealo
+4002	Grandeso
+4003	Strukturo
+4004	Tabelo
+4005	Profilo
+4006	Enskriburo di kontenajo
+4007	Referi
+4008	Hiperligilo
+4009	Redaktar CSS
+4010	Tota libro
+4011	Fonto-domeno
+4012	Aplikar selektita
+4013	Aplikar omna
+4014	Redaktar kontenajo
+4015	Ordino dil spino
+4016	Libro-linguo
+4017	Kovrilo
+4018	Identigili
+4019	Pako
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportacar raporto
+4024	Kontrolo-domeno
+4025	Kontroli
+4026	Linguo dil selekto
+4027	Adjuntar vorto
+4028	Ignorar
+4029	Remplaso-listi…
+4030	Autokorektigo
+4031	Korektigar OCR-erori
+4032	Normaligar tipografio
+4033	Netigo
+4034	Opcioni…
+4035	Texto-netigo
+4036	Antea problemo
+4037	Sequanta problemo
+4038	Trovaji
+4039	Problemi
+4040	Graveso
+4041	Profili
+4042	EPUBCheck
+4043	Omna problemi
+4044	OCR
+4045	Problemo-filtrilo
+4046	Paginizita
+4047	Bloko-limiti
+4048	Direta formatizo
+4049	OCR-diferi
+4050	Sercho-panelo
+4051	Serchar
+4052	Plusa paneli
+4053	Redakto
+4054	Fonto-redakto
+4055	Kontrolo-lekto
+4056	Kompleta komparo
+4057	Aranjo-modelo
+4058	Insertar rango
+4059	Efacar rango
+4060	Insertar kolumno
+4061	Efacar kolumno
+4062	Rangi e kolumni
+4063	Celulo-propraji
+4064	Celuli
+4065	Kapo-rango
+4066	Tabelo-propraji
+4067	Remplasar imajo
+4068	Alternativa texto
+4069	Aranjo
+4070	Irar a refero
+4071	Rinumerizar
+4072	Redaktar refero
+4073	Redaktar ligilo
+4074	Apertar skopo
+4075	Aplikar klado
+4076	Trovar en fonto
+4077	Citaji
+4078	Rifreshigar
+4079	Legendi ed indexo
+4080	Markizar index-enskriburo
+4081	Zotero
+4082	Konektar
+4083	Aktualigar registraji
+4084	Ret-API
+4085	Rifreshigar la ret-API di Zotero
+4086	Deskonektar la ret-API di Zotero
+4087	Komencar komparo
+4088	Laboreyo-aranji
+4089	{0} · nuna
+4090	Tripla komparo
+4091	Laboreyi
+4092	{0} · nuna
+4093	Laboreyo: {0}. Aranjo: {1}.
+4094	Adjuntar citajo
+4095	Bibliografio
+4096	Ajusti di bibliografio
+4097	Cito-stilo
+4098	Redaktar citajo
+4099	Ligar existanta
+4100	Desligar citaji
+4101	Zotero-biblioteko
+4102	Adjuntar al indexo
+4103	Adjuntar kolumno dextre
+4104	Adjuntar kolumno sinistre
+4105	Adjuntar rango supre
+4106	Adjuntar rango infre
+4107	La ankro divenas ligilo-skopo en {0}. Lua ID devas esar unika en ca dokumento; la cirkondanta texto e la ID ne chanjesas.
+4108	Ankro-ID
+4109	Aplikar pednoto
+4110	Aplikar imajo
+4111	Aplikar pagino-markilo
+4112	Elektez imajo en ca libro
+4113	Unesma rango: {0}
+4114	Uzar la unesma rango kom kolumno-kapi
+4115	Rangi: {0} × kolumni: {1}
+4116	La selektita texto ligesas al elektita skopo per relativa interna refero; la texto ipsa ne chanjesas.
+4117	Skopo
+4118	{0} — {1}
+4119	Efacar tabelo-kolumno
+4120	Efacar tabelo-rango
+4121	Redaktar figuro-legendo
+4122	Redaktar tabelo-legendo
+4123	Etiketo di retroligilo
+4124	Texto di pednoto
+4125	Kreas o redaktas kune la noto-refero, la noto-texto e la reciproka retroligili. Valida vartanta kladi unesme aplikesas kom aparta pazo di Desfacar. Existanta interna formatizo ed ID retenesas.
+4126	La numeri sequas la lekto-ordino dil spino; noto plurfoye referita retenas un numero e lua retroligili montras ol. Desmarkizez rango por retenar lua etiketo. Simboli sen cifri nulatempe chanjesas.
+4127	{0}: {1} → {2} (retroligili: {3})
+4128	Numerizita referi en lekto-ordino: {0}; chanjota etiketi: {1}.
+4129	Refero-etiketo
+4130	Refero: {0} · Noto: {1} · Arivanta referi: {2}
+4131	Alternativa texto (vakua por dekorala imajo)
+4132	Deskripto (titolo)
+4133	Elektez existanta imajo od importacez arkivo PNG, JPEG, GIF o WebP. Donez alternativa texto, segunvola dimensioni e titolo-deskripto. Existanta registragita imaji uzas la komuna historio di klado e Desfacar.
+4134	Alteso en pixeli (vakua por automatala)
+4135	Importacar o registragar imajo aktualigas la EPUB-manifesto ed aplikas valida vartanta kladi kom aparta pazo di Desfacar. Nevalida kladi blokusas la importaco e restas netushita.
+4136	Larjeso en pixeli (vakua por automatala)
+4137	Importacar imajo-arkivo
+4138	La indexo en {0} ja listigas ca termino, lokizili: {1}; ca aparo divenas la sequanta.
+4139	Nova enskriburo por ca termino adjuntesas al indexo en {0}.
+4140	Index-termino
+4141	Insertar
+4142	Insertar tabelo
+4143	Insertar refero
+4144	Insertar o redaktar pednoto
+4145	Insertar o redaktar imajo
+4146	Insertar o redaktar pagino-markilo
+4147	Insertar o redaktar tabelo
+4148	La libro havas nula rubriki, figuri, tabeli od ankri kun unika ID.
+4149	Insertas vakua semantikala markilo sen adjuntar spaci o videbla texto. Redaktez lua imprimita etiketo ed unika XML-ID. Lokala XML-ligili a rinomizita ID aktualigesas kune; valida kladi formacas aparta pazo di Desfacar.
+4150	Markilo-ID (XML-nomo)
+4151	Imprimita pagino-etiketo
+4152	La aktiva validigo-profilo ne permisas la elementi od atributi necesa por ca pednoto.
+4153	La aktiva validigo-profilo ne permisas imajo-elementi kun atributi por fonto ed alternativa texto.
+4154	La aktiva profilo ne permisas la elementi od atributi necesa por ca pagino-markilo.
+4155	Rinumerizar
+4156	Ankro
+4157	Kruco-refero
+4158	Imajo-alineo
+4159	Index-enskriburo
+4160	Unionar celuli
+4161	Rinumerizar pednoti
+4162	Dividar celulo
+4163	Tabelo del klemtabulo
+4164	Legendo
+4165	Kolumni
+4166	Rangi, kolumni, kapi e legendi uzas la komuna Desfacar-historio di kladi. Kontenajo di unionita celuli, rango-grupi e kapo-relati retenesas ube celuli restas. Efacar rango o kolumno forigas lua nepartigita celuli. Nesuportata strukturi restas disponebla en Kodo.
+4167	Uzar la unesma rango kom kolumno-kapi
+4168	Pozez la kursoro en paragrafo o rubriko. Nova semantikala XHTML-tabelo insertesas dop ol.
+4169	Tabelo-operaco
+4170	Rangi
+4171	Tabelo · rangi: {0}, kolumni: {1}; la selektita celulo komencas ye rango {2}, kolumno {3}.
+4172	Aktivigar o desaktivigar kapo-kolumno
+4173	Aktivigar o desaktivigar kapo-rango
+4174	Existanta ID-skopi en la nuna kladi
+4175	Insertar o redaktar ligilo
+4176	Elektez existanta ID od enskribez lokala libro-refero od URL http, https, mailto o tel. Interna skopi validigesas segun la nuna kladi. Chanji uzas la komuna historio di klado e Desfacar.
+4177	Ligilo-refero
+4178	#existanta-id, chapitro.xhtml#existanta-id o https://example.com
+4179	La aktiva validigo-profilo ne permisas nova o chanjita ligili. Vu povas forigar existanta ligilo e retenar lua texto ed atributi dil autoro.
+4180	Forigar ligilo
+4181	Finnoto insertita; lua texto esas en {0}.
+4182	La kuntexto dil pednoto chanjesis dum ke la redaktilo esis apertita. Vua plu nova redakti retenesis.
+4183	Refero, texto e retroligili dil pednoto aktualigita.
+4184	“{0}” adjuntesis al indexo en {1}.
+4185	Indexo rigenitita: enskriburi: {0}, en {1}.
+4186	La indexo en {1} havos ca nombro di enskriburi: {0}. Adjuntota markizita apari: {2}; forigota lokizili sen aparo: {3}.
+4187	{0}  ({1})
+4188	Irar al loko
+4189	Ca enskriburo indikas nula markizita loko. Ol retenesas quale ol esas skribita.
+4190	Indexo
+4191	Ca loko ne povas trovesar en la nuna klado di {0}. Korektigez od aplikez la klado.
+4192	Markizita loki
+4193	Lektas la indexo…
+4194	La indexo en {1} esas aktuala; enskriburi: {0}.
+4195	Index-enskriburi
+4196	La libro havas nula markizita index-termino. Unesme markizez termini per Markizar index-enskriburo.
+4197	Ka forigar la refero {0}? Ol esas la lasta refero a sua noto, do anke la noto-texto en {1} efacesas: “{2}”. Desfacar restauras amba.
+4198	Ka forigar la refero {0} e lua retroligilo? La noto-texto restas por lua altra referi: {1}.
+4199	Insertar indexo
+4200	La aktiva validigo-profilo ne permisas la demandita imajo-elemento od atributi.

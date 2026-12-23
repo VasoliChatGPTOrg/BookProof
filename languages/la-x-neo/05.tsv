@@ -1,0 +1,300 @@
+1201	Observationes examinis
+1202	Schedae non examinatae, a relatione exclusae
+1203	Nullae observationes examinis.
+1204	Examinatum {0:u} · Redactio operis examinata {1} · Exportatum ex redactione {2}
+1205	Resultata examinis confirmata obsoleta sunt.
+1206	Errata: {0} · Monita: {1}
+1207	Relatio examinis BookProof
+1208	Examina EPUB
+1209	Redige normam examinis…
+1210	Aperi problema examinis praecedens
+1211	Aperi problema examinis sequens
+1212	Nulla problemata examinis enumerantur. Perage examen vel aliam gravitatem aut categoriam elige.
+1213	Nullae observationes de accessibilitate enumerantur. Perage censuram accessibilitatis vel filtra muta.
+1214	Enumera problemata examinis cujusque gravitatis
+1215	Enumera sola errata examinis
+1216	Enumera sola monita examinis
+1217	Enumera solas suggestiones examinis
+1218	Exequere EPUBCheck
+1219	EPUBCheck in hac forma programmatis non inest. Examen internum BookProof non est EPUBCheck neque ejus resultatum unquam refert; ante editionem EPUBCheck separatim exequere.
+1220	Cancella examen quod peragitur
+1221	Nullum examen peragitur.
+1222	Applica conformationem in linea exscriptam
+1223	Crassi
+1224	Habitus libri
+1225	Tolle conformationem immediatam in linea
+1226	Exscribe conformationem in linea
+1227	Prius exscribe conformationem in linea ex cursore vel selectione textus.
+1228	Crea stylum nominatum
+1229	Dele stylum
+1230	Insere spatium indivisibile
+1231	Insere hyphen latens
+1232	Cursivi
+1233	Muta stylum nominatum
+1234	Spatium indivisibile in schedam insertum est.
+1235	Optimatio stylorum
+1236	Majusculae/minusculae
+1237	Lineola
+1238	Genera lineolarum…
+1239	minusculae
+1240	Paria signorum citationis…
+1241	Ut in periodo
+1242	Character specialis
+1243	Subscriptum
+1244	Superscriptum
+1245	MAJUSCULAE
+1246	Selige prius paragraphum Recensionis mutabilem.
+1247	Selige prius textum conformandum.
+1248	Hyphen latens in schedam insertum est.
+1249	Obliteratum
+1250	Emendationes typographicae
+1251	Sublineatum
+1252	Renova stylum ex selectione
+1253	Applica stylum: {0}
+1254	Applica optimationem
+1255	Applica proprietatem: {0}
+1256	Applica paragraphis selectis
+1257	Applica emendationes recognitas
+1258	Voces constitutas cum voce sequente spatio indivisibili conjunge
+1259	Campi vacui a libro hereditant. Declarationes in linea exstantes et regulae !important stylo nominato praevalere possunt.
+1260	Nomen ornatus
+1261	Burgundicus
+1262	Atramentum classicum
+1263	Silva
+1264	Monochromaticus
+1265	Oceanus
+1266	Tabularium
+1267	Lapis arenarius
+1268	Lapis schistosus
+1269	Liber vel schedae ejus mutatae sunt, dum colloquium stylorum apertum erat. Iterum aperi colloquium, ut stylos praesentes recognoscas.
+1270	Perlustra habitus…
+1271	Muta…
+1272	{0}   {1} ({2})
+1273	Typi textui selecto in Recensione applicati sunt.
+1274	Typi applicari non potuerunt: {0}
+1275	Character insertus est
+1276	Styli characterum
+1277	Elige colorem: {0}
+1278	Elige familiam typorum
+1279	Contrahe pinacothecam
+1280	Niger
+1281	Caeruleus obscurus
+1282	Viridis obscurus
+1283	Ruber obscurus
+1284	Cinereus
+1285	Conformatio in linea exscripta textui schedae selecto applicata est.
+1286	Crea stylum
+1287	Crea ornatum libri
+1288	Crea stylum ex selectione
+1289	Lineola longa
+1290	Lineola media
+1291	Lineola cifrarum
+1292	Linea horizontalis
+1293	Hyphen
+1294	Hyphen-minus
+1295	Signum minus
+1296	Hyphen indivisibile
+1297	Hyphen latens
+1298	Decoratio
+1299	Minue {0}
+1300	Dele {0}
+1301	Conformatio immediata paragraphis selectis applicata est.
+1302	Paragraphi selectae: {0}. Solae proprietates notatae mutantur. Proprietates non notatae et styli nominati communes valores suos servant. Longitudines CSS, ubi opus est, cum unitatibus inscribe.
+1303	Selectio paragraphorum vel fons ejus mutatus est, dum colloquium apertum erat. Conformationem paragraphorum pro selectione praesenti iterum aperi.
+1304	Duplica {0}…
+1305	Lineola longa (—)
+1306	Lineola media (–)
+1307	Signa citationis Anglica curvata
+1308	Styli exstantes tesseram suam semanticam servant. Crea stylum novum, ut aliam tesseram eligas.
+1309	Familia typorum
+1310	Magnitudo (em, pt, px, %)
+1311	Murem superpone: specimen · Preme: applicatur
+1312	Signa citationis Gallica
+1313	Rubrica
+1314	Illuminatio
+1315	Caeruleus
+1316	Viridis
+1317	Sine illuminatione
+1318	Roseus
+1319	Flavus
+1320	{0}\n\nID: {1}\nClassis: {2}
+1321	Auge {0}
+1322	Conformatio immediata in linea ex scheda activa sublata est.
+1323	Conformatio in linea exscripta est. Selige textum destinatum et elige “Applica conformationem in linea exscriptam”.
+1324	Conformatio in linea in scheda communi renovata est. “Revoca” praesto est; applica, ut confirmetur.
+1325	 · elementum {0}
+1326	Inscribe numerum Unicode, quem XHTML servare possit.
+1327	[invisibile]
+1328	Conjunge lineas ab OCR verisimiliter fractas
+1329	Serva tesseram exstantem
+1330	Recessus sinister
+1331	Interstitium linearum in paragraphis selectis mutatum est · “Revoca” id restituit
+1332	Duplex
+1333	Simplex
+1334	Signa citationis ima/summa
+1335	Administra stylos
+1336	Varia
+1337	{0} — varia: {1}
+1338	Muta {0}…
+1339	Muta stylum
+1340	Stylus nominatus inusitatus deletus est. “Revoca” praesto est.
+1341	{0} ex selectione renovatum est. Conformatio localis propria servatur. “Revoca” praesto est.
+1342	 · nulla classis nominata
+1343	Nulla paragraphus selecta est.
+1344	Liber nullos stylos usoris inusitatos habet.
+1345	Voces conjungendae, commatibus separatae
+1346	NFC · Conjunge characteres
+1347	NFD · Resolve characteres
+1348	Redige signa diacritica resoluta ad normam (NFC)
+1349	Include spatia indivisibilia
+1350	Serva spatia indivisibilia
+1351	Substitutiones ad literam, si placet, singulae in singulis lineis: vetus => novum. Regulae ordine adhibentur et majusculas a minusculis exacte distinguunt. Normalisatio signorum diacriticorum accentus deficientes nunquam conjectura supplet.
+1352	Substitutiones OCR ad literam
+1353	Postea
+1354	Optimatio stylorum applicata est; fasciculi: {0}. “Revoca” praesto est.
+1355	Antea
+1356	Purgatio cauta
+1357	Compone conformationem automaticam
+1358	Totum EPUB
+1359	Specimen purgationis stylorum automaticorum in ambitu electo. Styli auctoris, semantica et textus servantur. Casus dubii praetereuntur. Modus refectionis stylos nominatos proponit et semper approbationem petit.
+1360	Modus optimationis
+1361	Specimen optimationis stylorum paratur…
+1362	Recognosce ipsas mutationes fontis propositas. “Cancella” Recensionem immutatam relinquit. “Applica” omnia simul confirmat; “Revoca” Recensionem priorem restituit.
+1363	Propositiones refectionis
+1364	Selige schema paragraphorum repetitum et nomen styli novi approba. Specimen CSS commune et ipsas mutationes XHTML ostendit. CSS importatum intactum manet. Applicatio unus actus est, qui rescindi potest.
+1365	Ambitus
+1366	Nomen styli approbati
+1367	Proprietates sublatae: {0} · Elementa span sublata: {1} · Elementa span conjuncta: {2} · Regulae inusitatae sublatae: {3} · Schemata composita: {4} · Praeterita: {5}
+1368	Paragraphi selectae nunc in programmatis paginatis novam paginam incipiunt; “Revoca” divisionem tollit.
+1369	Paragraphi selectae classe CSS iterum adhibenda directae sunt · “Revoca” eas restituit
+1370	Mutatio paragraphi applicari non potuit: {0}
+1371	Stylus paragraphi applicatus est · CSS iterum adhibendum · “Revoca” praesto est
+1372	Styli paragraphorum
+1373	Tessera paragraphi
+1374	Tessera paragraphorum selectarum mutata est · “Revoca” eam restituit
+1375	Specimen emendationum paratur…
+1376	Specimen emendationum
+1377	Hereditarium a {0}: {1}
+1378	In ipso hoc elemento constitutum (attributum style): {0}. Stylis elementi praevalet.
+1379	Constitutum a {0} in {1}, linea {2}: {3}
+1380	{0} … {1}   {2}
+1381	Signa citationis inserta sunt.
+1382	Consuetudo signorum citationis
+1383	Anglica duplicia
+1384	Anglica simplicia
+1385	Signa Gallica
+1386	Ima-summa (Europae mediae)
+1387	Ima-summa (Serbica, Germanica)
+1388	Signa Gallica inversa
+1389	Signa Gallica simplicia
+1390	Recta duplicia
+1391	Recta simplicia
+1392	Sequere consuetudinem linguae
+1393	Tolle hyphen latentia
+1394	Tolle hyphen latentia
+1395	Tolle
+1396	Muta nomen ornatus
+1397	Ornatus identitatem, stylos et statum applicationis servat; pinax colorum libri non mutatur.
+1398	Muta nomen ornatus “{0}”
+1399	Muta nomen {0}
+1400	Nomen muta
+1401	Nomen novum id solum mutat, quomodo BookProof stylum appellet. Selector ejus {0} et omnes in libro remissiones ad eum non mutantur.
+1402	Substitue pro signis citationis rectis
+1403	Ornatus libri
+1404	Ornatus librorum
+1405	Crea stylum ex selectione
+1406	Usitatum
+1407	Exporta bibliothecam stylorum
+1408	Importa bibliothecam stylorum
+1409	Conjunge stylos similes
+1410	Alii styli
+1411	Alii ornatus libri
+1412	Ruber
+1413	Tolle stylos inusitatos
+1414	Substitue stylum
+1415	Recessus dexter
+1416	Serva ornatum praesentem ut habitum…
+1417	Serva stylum
+1418	Stylus servatus: {0} · {1} · CSS iterum adhibendum
+1419	Selige paragraphum in Compositione vel cursorem Formularum in paragrapho pone.
+1420	Selige prius paragraphum in fonte activo.
+1421	{0} · paragraphus {1}{2}{3}
+1422	{0} · paragraphi selectae: {1}
+1423	Textus selectus
+1424	[hyphen latens]
+1425	Spatium post
+1426	Spatium ante
+1427	Stylus {0} cum selectore {1} creatus est; ex pinacotheca eum applica.
+1428	Proprietates ab hoc stylo declaratae: {0}. Hereditariae a libro: {1}.
+1429	Stylus novus {0} ex {1} oritur. Nota proprietates locales, quas definiat; paragraphi selectae et caeteri styli non mutantur.
+1430	{0}, forma altera
+1431	Importa
+1432	Adde
+1433	{0} — cum {1} pugnat
+1434	Adde ut apographum
+1435	Unaquaeque definitio examinatur, antequam quidquam mutetur. Definitiones inter se pugnantes primo ut apographa cum classe nova ponuntur, ita ut styli exstantes maneant; “Substitue” classem exstantem cum remissionibus servat. Importatio uno actu per “Revoca” rescinditur.
+1436	Substitue pro definitione exstante
+1437	Praeteri
+1438	Usus styli {0}
+1439	Classes
+1440	Effectus in primo usu
+1441	Liber nullas classes habet.
+1442	Inveni usus…
+1443	Adi primum usum
+1444	Omnes classes libri: unde oriantur, quae regulae eas nominent, quoties adhibeantur et quid in primo usu efficiant.
+1445	Muta definitionem…
+1446	Nullum folium stylorum libri hanc classem definit.
+1447	Catalogus stylorum nullum stylum hujus classis habet; itaque in folio stylorum suo redigitur.
+1448	Nullum elementum hanc classem gerit; itaque nullum effectum habet, qui ostendatur.
+1449	Aperi regulam
+1450	{0} ex catalogo classium apertum est.
+1451	{0} erratum habet vel mutatum est, postquam classes lectae sunt; itaque nihil apertum est.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Classes libri leguntur…
+1454	{0} · usus: {1} · documenta: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · intra {3}
+1457	Regulae quae classem nominant
+1458	Exporta
+1459	Definitiones notatae cum selectoribus, unitatibus et valoribus CSS in bibliothecam numero redactionis signatam scribuntur, quam alii libri importare possunt. Liber non mutatur.
+1460	Definitiones stylorum exportatae: {0}, in {1}.
+1461	Conjunge
+1462	Styli qui eandem tesseram iisdem proprietatibus definiunt, primo notati sunt. Rubricae, citationes aliaeque partes separatae manent, nisi eas notaveris.
+1463	Styli cum eo conjungendi
+1464	Remissiones ad stylum remanentem translatae: {0}; definitiones e catalogo exeuntes: {1}.
+1465	Stylus remanens
+1466	Nomen
+1467	In hoc libro nondum adhibitus.
+1468	CSS libri
+1469	Stylus insitus
+1470	Conformatio immediata
+1471	Stylus nominatus
+1472	Non definitus
+1473	{0} ¶
+1474	Specimen styli
+1475	Nomen styli nunc est {0}; selector ejus {1} non mutatus est.
+1476	Remissiones ad {1} mutatae: {0}; earum loco nunc {2} stat; “Revoca” eas restituit.
+1477	Substitue
+1478	Documentum praesens ({0})
+1479	Sola classis styli electi in singulis elementis congruentibus mutatur. Aliae classes, styli in linea et mutationes locales manent; substitutio uno actu per “Revoca” rescinditur.
+1480	Elementa congruentia
+1481	Servatum: {0} · paragraphus {1} · <{2}> {3} (stylus substituendus aliam tesseram requirit)
+1482	Pro stylo
+1483	Remissiones substituendae: {0}; servandae: {1}.
+1484	Substitue stylum
+1485	{0} (stylus praesens habet {1})
+1486	Renova stylum communem {0} ({1}) ex paragraphis selectis (numero {2}). Elementa toto libro eo utentia: {3}. Solae proprietates locales notatae transferuntur; campi varii valorem expressum requirunt. Mutationes locales propriae manent. “Cancella” librum immutatum relinquit.
+1487	Liber mutatus est, dum usus stylorum apertus erat; eum iterum aperi.
+1488	Paragraphi stylo {0} utentes: {1}
+1489	Numerat omnia elementa libri confirmati, quae classem cujusque styli gerunt, etiam in linea et cum pluribus classibus. Paragraphus sine classe styli stylo usitato tesserae suae utitur.
+1490	Hic stylus in libro non adhibetur.
+1491	{0} — usus: {1}
+1492	Usus styli in {0}, paragrapho {1}, apertus est.
+1493	{0} · paragraphus {1} · <{2}> {3}
+1494	Elementa hujus libri eo utentia: {0}; servando omnia mutantur.
+1495	Definitiones stylorum importatae: {0}, ex {1}; “Revoca” eas tollit.
+1496	Styli cum {1} conjuncti: {0}; remissiones translatae: {2}; “Revoca” eos restituit.
+1497	De judicio gustus\nStylus nominatus librum tuum sibi constantem servat.
+1498	{0} → {1} · {2}
+1499	Mutationes tum demum fiunt, quum specimen posueris et applicaveris. Elige linguam signorum citationis, vocum conjungendarum et regularum OCR; textus aliis linguis signati intacti manent. Textus sine nota linguae linguam electam sequitur. Anglica, Serbica, Germanica et Gallica suas consuetudines signorum citationis habent. Formulae, remissiones et tesserae proteguntur.
+1500	Nota linguae

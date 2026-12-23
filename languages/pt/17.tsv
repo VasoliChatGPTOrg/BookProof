@@ -10,7 +10,7 @@
 4810	Estrutura do código-fonte atualizada no rascunho ativo · {0} desfaz esta edição
 4811	Atributos das tags formatados no código-fonte · espaços em branco do texto preservados · {0} desfaz esta edição
 4812	O idioma do destino não mudou.
-4813	O perfil de validação ativo não permite {0}. Altere o perfil explicitamente para adicionar.
+4813	O perfil de validação ativo não permite {0}. Altere o perfil explicitamente para permitir a adição.
 4814	A prévia da limpeza não corresponde a este rascunho.
 4815	O parágrafo selecionado não tem um destino exato no código-fonte.
 4816	O conteúdo selecionado não mudou.
@@ -67,7 +67,7 @@
 4867	Os blocos selecionados foram editados.
 4868	Editar atributos do elemento selecionado
 4869	Nenhum diagnóstico de código-fonte em {0}.
-4870	Completar nomes classes IDs links e recursos XHTML
+4870	Completar nomes, classes, IDs, links e recursos XHTML
 4871	Ative o recolhimento nas preferências de Código e Dividido para este recurso XML/CSS.
 4872	Localizar no código-fonte bruto atual
 4873	Corrija o rascunho XHTML ativo antes de alterar o idioma dele.
@@ -94,9 +94,9 @@
 4894	Este código-fonte não tem regiões completas de várias linhas para recolher.
 4895	Este código-fonte é somente leitura. Use Localizar para examiná-lo; a substituição exige XHTML editável da Revisão.
 4896	Alternar recolhimento do código-fonte atual
-4897	Retirar elemento em linha envolvente no código-fonte
+4897	Retirar tag inline envolvente no código-fonte
 4898	Use primeiro o modo Código ou Dividido em um recurso de texto do livro.
-4899	Envolver seleção do código-fonte em uma tag em linha
+4899	Envolver seleção do código-fonte em uma tag inline
 4900	O código-fonte ou a seleção mudou enquanto as opções de colagem estavam abertas. Suas edições mais recentes foram preservadas.
 4901	Conteúdo da área de transferência adicionado ao rascunho da Revisão.
 4902	Selecione um parágrafo XHTML no modo Visual, Código ou Dividido.
@@ -105,10 +105,10 @@
 4905	Completar ao digitar
 4906	Sugestões são oferecidas ao digitar tags e atributos.
 4907	Sugestões são oferecidas apenas quando solicitadas.
-4908	Alternar formatação em linha
+4908	Alternar formatação inline
 4909	Selecione texto compatível do corpo do XHTML sem cortar a marcação.
 4910	A seleção divide uma referência de caractere XML. Selecione o caractere completo.
-4911	Digite uma tag de idioma BCP 47 bem formada, como sr-Latn, sr-Cyrl ou en-GB. Use Herdar ou Desconhecido para uma configuração de idioma vazia.
+4911	Digite uma tag de idioma BCP 47 bem formada, como sr-Latn, sr-Cyrl ou en-GB. Use Herdar ou Idioma desconhecido para uma configuração de idioma vazia.
 4912	Limite de caracteres das tags de idioma: {0}.
 4913	Normalizar classes de formatação geradas
 4914	Remover tag de fechamento
@@ -272,7 +272,7 @@
 5072	Zoom do PDF
 5073	package.opf
 5074	PDF · {0} · Somente leitura · Página {1} de {2} do PDF · {3}
-5075	PDF triplo
+5075	PDF de 3 vias
 5076	BookProof · Prévia do design
 5077	Cópia do projeto salva; alterações mais recentes continuam não salvas
 5078	Original somente leitura
@@ -284,7 +284,7 @@
 5084	Substituir PDF de origem
 5085	Redimensione as origens visíveis sem substituir os editores delas.
 5086	 · recurso aberto; nenhum intervalo exato informado
-5087	EPUB REVISADO
+5087	EPUB DA REVISÃO
 5088	Salvar como
 5089	Salvar projeto e fechar
 5090	Salvar o projeto atual antes de continuar? Salvar inclui todos os rascunhos de código-fonte. Descartar elimina todos os rascunhos não aplicados, em arquivos abertos e inativos. Cancelar mantém a sessão atual.

@@ -202,7 +202,7 @@
 5002	Coloque un solo cursor en el texto del cuerpo XHTML para insertar este carácter.
 5003	Puntuación simple
 5004	Se deja como está: no se conocen las comillas del idioma de este texto. Declare el idioma o elija la puntuación simple.
-5005	Se deja como está: estas comillas no tienen pareja, o podrían tanto abrir como cerrar una cita.
+5005	Se deja como está: esta comilla no tiene pareja, o podría tanto abrir como cerrar una cita.
 5006	Quitar guion opcional
 5007	Elija expresamente una convención de comillas para este idioma.
 5008	Seleccione texto del autor o elija el recurso HTML actual como alcance de la corrección.
@@ -244,7 +244,7 @@
 5044	Muestra el papel oscuro del documento sin cambiar los colores del libro ni el escaneo del PDF.
 5045	{0} · {1}
 5046	Documentos
-5047	Este panel editado muestra su borrador o la última vista previa válida, sin marcas de diferencia aplicadas. Comparación y Cambios usan el código fuente aplicado.
+5047	Este panel editado muestra su borrador o la última vista previa válida, sin las marcas de diferencia del contenido aplicado. Comparación y Cambios usan el código fuente aplicado.
 5048	Editable · borrador compartido
 5049	Fuentes
 5050	Ayuda

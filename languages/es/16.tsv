@@ -143,7 +143,7 @@
 4643	Quitar clases repetidas (los selectores de valor exacto pueden cambiar)
 4644	Cambiar {0} por {1} (énfasis semántico; los selectores CSS pueden cambiar)
 4645	Definir idioma
-4646	Dar formato a los atributos de la etiqueta
+4646	Dar formato a los atributos
 4647	El perfil activo no permite ambos atributos de idioma en este elemento. Heredar puede quitar los atributos de idioma existentes.
 4648	El destino del idioma del documento está desactualizado.
 4649	El destino del idioma ya no está disponible.
@@ -228,7 +228,7 @@
 4728	Deja vacíos ambos atributos de idioma y marca así expresamente como desconocido el idioma de este destino.
 4729	{0}{1} · código fuente {2}:{3}
 4730	Revise los cambios antes de aplicarlos. El texto de los documentos con estilos del autor y otros contenidos sensibles a los espacios en blanco quedan intactos.
-4731	Opciones para dar formato al código fuente
+4731	Opciones de formato del código
 4732	Dividir líneas largas del código
 4733	Sangrar con tabulaciones
 4734	Ancho de línea preferido en columnas
@@ -271,7 +271,7 @@
 4771	Modo de pegado
 4772	Texto sin formato
 4773	Vista previa del texto del portapapeles
-4774	Texto sin formato usa el estilo del párrafo. Formato admitido conserva el énfasis semántico y los enlaces externos seguros. Coincidir con el destino conserva el estilo en línea actual. Se quitan los scripts, eventos, objetos incrustados, ID del portapapeles y CSS importado. Pegue en un solo párrafo; las marcas de página, los enlaces de notas y los ID existentes quedan protegidos.
+4774	El texto sin formato usa el estilo del párrafo. El formato admitido conserva el énfasis semántico y los enlaces externos seguros. Coincidir con el destino conserva el estilo en línea actual. Se quitan los scripts, eventos, objetos incrustados, ID del portapapeles y CSS importado. Pegue en un solo párrafo; las marcas de página, los enlaces de notas y los ID existentes quedan protegidos.
 4775	Formato admitido
 4776	Cambiar nombre del elemento
 4777	Cambia el nombre del elemento que contiene la selección del código fuente. Las etiquetas en línea pueden convertirse en otras etiquetas en línea admitidas; los párrafos y encabezados, en otras etiquetas de párrafo o encabezado. Los ID y todos los atributos se conservan. La coincidencia de CSS y la semántica pueden cambiar.

@@ -1,0 +1,300 @@
+3601	nulla concordantia in ista fonte
+3602	{0} · {1} · {2}: {3}
+3603	Correspondentia
+3604	Confirma que illu locu citatu de illa fila selecta nominat illu ipsu passu que unu locu citatu de unu altru ischema de illa opera, con illa base que abes probata. Unu locu citatu de illu ischema de una altra opera se iscribet como parallelu, in una lista separata.
+3605	Ischema correspondente
+3606	Locu correspondente
+3607	Base (concordantia, editione, pagina)
+3608	Confirmare correspondentia
+3609	Tollere correspondentia
+3610	Mostrare in suu quadru
+3611	Mostrare in cata fonte
+3612	Primu elige una fila de illa comparatione.
+3613	Illu proiectu fuit mutatu dum illa comparatione de editiones era aperta. Aperi illa de novo.
+3614	{0} fuit mutatu depost illa comparatione et remanet como era.
+3615	{0} non se mostrat; mostra suu quadru per videre illa concordantia.
+3616	{0} abet ic una minuta pendente; primu applica aut iecta illa.
+3617	{0} se mostrat in {1}.
+3618	Illu profilu activu de validatione non permittet illu elementu span et illu attributu ID que una citatione volet.
+3619	Illu profilu activu de validatione non permittet illas tesseras de nota que una citatione in unu istilu de notas volet: illos elementos a, aside, p et span con illos attributos id, href, epub:type, role et xmlns:epub.
+3620	Illu libru continet ia illa bibliografia generata in {0}, et unu libru continet solu una. Emenda aut tolle illa ante de generare una altra.
+3621	Istu documentu continet ia illa bibliografia generata, et unu libru continet solu una. Emenda aut tolle illa ante de generare una altra.
+3622	Una bibliografia vadet inter massas aut ad limite de unu paragrafu, non intus in una rubrica, una lista, una tabla aut unu elementu in linea.
+3623	Illu libru non abet citationes resolutas nec registros inclusos per electione. Liga una citatione aut selige registros in illas ordinationes de illa bibliografia.
+3624	Illu istilu facet de cata registru citatu unu articlu vacuu, et per istu nulla bibliografia fuit insertata. Comple illas notitias de illos registros aut elige unu altru istilu.
+3625	Pone illu cursore ubi illa bibliografia debet essere, in locu de seligere testu.
+3626	Istu documentu iscribet XHTML con unu prefixu de ispatiu de nomes; illa bibliografia se potet insertare solu in unu documentu que usat illu ispatiu de nomes XHTML solitu.
+3627	Illu libru non abet in illa ispina unu documentu que se potet emendare et que potet continere illa bibliografia.
+3628	Illu istilu de citatione «{0}» non definit nulla bibliografia. Elige unu istilu con bibliografia.
+3629	Pone illu cursore in illu testu de unu paragrafu aut de una altra massa de testu, foras de una tessera aut de unu ligame, per adiungere una citatione.
+3630	Illu cursore est intus in illu testu de una altra citatione. Pone illu ante aut depost illa citatione.
+3631	Istu documentu non est in illu ordine de lectura (ispina) de illu libru, et una citatione in illu non abere abet nec numeru nec locu in illa bibliografia. Adiunge illa citatione in unu documentu de illa ispina.
+3632	Applica aut iecta illa minuta de {0} ante de relegere illas citationes; illa relectura iscribet de novo illu documentu.
+3633	Illu libru non abet citationes in suu ordine de lectura nec una bibliografia generata, et per istu non abet nulla re de relegere. Primu adiunge aut liga citationes.
+3634	Illu libru aut suas citationes fuerunt mutatas depost illa previsione. Relege de novo per videre illas mutationes presentes.
+3635	Illu istilu de citatione non producet testu pro istos registros. Elige altros registros aut adiunge suas notitias.
+3636	Se potet cambiare solu una selectione intus in unu paragrafu, que continet elementos in linea integros sine ID et sine testu de citatione. Adiunge illa citatione ad illu cursore.
+3637	Illu istilu de citatione «{0}» de illu proiectu non est paratu in istu BookProof. Elige unu altru istilu; illu testu de illas citationes in illu libru non est mutatu.
+3638	Illu istilu de citatione importatu «{0}» de illu proiectu non se potet legere: {1} Elige unu altru istilu; illu testu de illas citationes in illu libru non est mutatu.
+3639	Per distinguere illas citationes abet opus de plus de {0} compositiones de citationes.
+3640	Illu istilu aut illa lingua de citatione abet plus de {0} elementos aut ponet illos unu intus in altru plus de {1} grados.
+3641	Illas notitias bibliograficas continent illu ID «{0}» plus de una vice.
+3642	«{0}» remanet vacuu con istu istilu, per que suas notitias mancant.
+3643	Nulla carta de lingua de citatione concordat con illa lingua: {0}.
+3644	Nulla carta de lingua de citatione definit illu vocablu «{0}»; illu non producet nulla re.
+3645	Una citatione citat «{0}», que non est in illas notitias bibliograficas; illu est laxatu foras.
+3646	Linea {1}: illu attributu de istilu «{0}» non est admissu et non facet nulla re.
+3647	Linea {1}: illu elementu de istilu «{0}» non est admissu et non producet nulla re.
+3648	Linea {1}: illa ordinatione de istilu «{0}» non est admissa; illu valore solitu valet.
+3649	Altras observationes de citatione, non mostratas: {0}.
+3650	Illas notitias bibliograficas non sunt CSL JSON validu, aut una causa non abet ID.
+3651	Mesura maxima de illas notitias bibliograficas in bytes: {0}. Istas sunt plus grandes.
+3652	Illa carta de lingua de citatione non est una carta de lingua CSL bene formata.
+3653	Illa carta de lingua de citatione abet plus de {0} caracteres.
+3654	Illu istilu de citatione abet opus de plus de {0} passos de compositione pro una citatione aut unu articlu.
+3655	Istu est unu istilu de citatione dependente. Installa suu istilu matre ({0}) et elige illu.
+3656	Illu istilu de citatione clamat macros que clamant se ipsas aut plus de {0} grados in fundu.
+3657	Illu istilu de citatione non est unu istilu CSL 1.0 bene formatu.
+3658	Illu istilu de citatione abet plus de {0} caracteres.
+3659	Illu istilu de citatione clamat illa macro «{0}», que illu non definit.
+3660	Illa versione CSL «{0}» non est admissa; elige unu istilu CSL 1.0.
+3661	Plus de {0} causas citatas non se potent componere in una vice.
+3662	Plus de {0} causas bibliograficas non se potent componere in una vice.
+3663	{0} est adiuntu ad «{1}» in illa pagina PDF {2}.
+3664	Importatos de illos segnos de illu libru: adiuntos {0}, ia prensos {1}, concordantes con locos presentes {2}, contrarios ad illos {3}, non positos {4}, non pittacios de illu ischema {5}.
+3665	Tractos adiuntos sine suu fine, que non se potuit ancorare: {0}.
+3666	Segnos de referentia que nominant altros ischemas ({1}): {0}.
+3667	Istu testu non est carricatu.
+3668	Pone illu cursore in illu testu de unu documentu de illu ordine de lectura, non intus in una tessera.
+3669	Nullu testu sequet illu cursore in istu documentu.
+3670	Illu testu depost illu cursore non est in nullu elementu con ID; primu da unu ID ad illu paragrafu.
+3671	Illu ID de illu elementu ad illu cursore est repetitu, et illu locu non se potet ancorare.
+3672	Pittacios in illu ipsu locu
+3673	Confirmare illu pare selectu
+3674	Nullu altru pittaciu est in istu locu
+3675	Confirmare parallelu inter operas
+3676	Tollere parallelu
+3677	Registratu: {0} est parallelu ad {1} in una altra opera. Disfacere illu tollet.
+3678	Illu parallelu inter {0} et {1} fuit tollitu. Disfacere illu restaurat.
+3679	{0} · passu parallelu de {1} in {2}: {3}
+3680	{0} = {1} (illu ipsu locu)
+3681	Istos pittacios non sunt plus in unu locu, aut illa correspondentia est ia registrata.
+3682	Ambos illos pittacios sunt in illu ipsu locu de illu testu.
+3683	quadratu in illa imagine de pagina registratu
+3684	Paginas sine testu que OCR abet lectas: {0}; paginas que non se potuerunt legere: {1}.
+3685	Tesseract OCR non est installatu, et illas paginas sine testu non se potent legere.
+3686	Linguas OCR pro paginas sine testu (codices de Tesseract, como deu+lat)
+3687	«{0}» non est una lista de codices de lingua de Tesseract como deu+lat; nulla re fuit importata.
+3688	Tesseract non abet notitias pro istas linguas OCR: {0}. Installa illas notitias, aut muta aut tolle illas linguas OCR; nulla re fuit importata.
+3689	Nulla lingua OCR est data, et illas paginas sine testu non fuerunt lectas.
+3690	Adiungere ad illu cursore
+3691	Importare segnos de illa Revisione
+3692	Importare segnos de illu Originale
+3693	Pone illu cursore in illu testu de unu documentu in Codice aut Figura, et aperi de novo illos locos de fonte.
+3694	in illu Originale
+3695	Iscribe una rubrica de bibliografia de {0} caracteres aut menus.
+3696	Una rubrica de bibliografia non potet continere caracteres que non sunt validos in XHTML.
+3697	Elige ad minus unu registru de illa biblioteca bibliografica de illu proiectu.
+3698	Istu testu est ia ligatu ad illos ipsos registros.
+3699	Illu tractu selectu de illa citatione non concordat plus con illa Revisione. Selige illu de novo.
+3700	Applica aut iecta illas emendationes de illu documentu de illa citatione ante de mutare sua ancora.
+3701	Illa biblioteca de citationes fuit mutata. Aperi illa de novo et proba altra vice.
+3702	Illa biblioteca de citationes continet registros aut ancoras non validas aut non admissas.
+3703	Illos sistemas de referentia continent operas, fontes, ischemas, pittacios aut locos non validos aut non admissos.
+3704	Illos sistemas de referentia de illu proiectu sunt male formatos in {0}.
+3705	Illu testu de unu locu de fonte non concordat plus con illa Revisione. Selige illu de novo.
+3706	Applica aut iecta illas emendationes de illu documentu de unu locu de fonte ante de mutare sua ancora.
+3707	Compara testimonios differentes, de unu usque ad {0}.
+3708	Ista correspondentia est ia registrata.
+3709	Una correspondentia ligat editiones de una opera. Elige unu locu citatu de unu ischema de illa ipsa opera.
+3710	Una correspondentia ligat locos citatos de duos ischemas differentes. Illos pittacios de unu ischema nominant ia illu ipsu passu quando sunt pares.
+3711	Elige una carta BibTeX (.bib), RIS (.ris) aut CSL JSON (.json).
+3712	Illa bibliografia continet notitias male formatas aut non est iscripta in UTF-8.
+3713	Illu pittaciu non se potet iscribere in istu ischema de referentia.
+3714	Illu documentu selectu abet una minuta pendente. Applica aut iecta illa ante de citare, per que illu locu citatu describet illu testu citatu.
+3715	Illu ischema non se potet definire: suu nome debet essere testu simplu et suu prefixu debet laxare suos pittacios legibiles.
+3716	Illu ischema de referentia non est plus definitu. Aperi de novo illos locos de fonte et proba altra vice.
+3717	Illu ischema de referentia non est plus definitu in istu proiectu.
+3718	Illos sistemas de referentia fuerunt mutatos. Aperi illos de novo et proba altra vice.
+3719	Selige illu testu de illa citatione intus in unu paragrafu, sine dividere una tessera.
+3720	Selige illu testu de citare in unu documentu de illa Revisione que est in illu ordine de lectura, sine dividere una tessera.
+3721	Illos sistemas de referentia de illu proiectu usant illa versione de formatu {0}; istu BookProof leget illa versione {1}. Aperi illu proiectu in unu BookProof plus novu.
+3722	Unu parallelu ligat passos de duas operas differentes. Pro duos ischemas de una opera confirma una correspondentia.
+3723	Illu gruppu de decisiones approbatu fuit mutatu. Vide de novo sua previsione.
+3724	Selige una carta de fonte pro istu cumulu de decisiones.
+3725	Aperi unu Originale et una Revisione ante de revidere una mutatione.
+3726	Illa sessione fuit mutata dum tu corrigis illa differentia. Tuu labore presente est conservatu; compara de novo.
+3727	Ista mutatione passat limites de documentos XHTML. Emenda ad parte illos documentos que tocat.
+3728	Ista mutatione est vecla; compara de novo.
+3729	Ista mutatione tocat solu separatores de massas generatos. Emenda illu testu vicinu.
+3730	Acceptare istas decisiones de Revisione
+3731	+ 
+3732	Totos generes
+3733	Totos
+3734	Adiuntu
+3735	Notas de pede
+3736	Parabolas forsi mancantes
+3737	Rupturas de pagina impressa
+3738	Istructura de paragrafos
+3739	Puntuatione
+3740	Istructura de sensu
+3741	Istilu
+3742	Testu
+3743	Mutatu
+3744	Unu testu concordante abet altras tesseras de massa. Illa functione de sensu est mutata; illa voluntate de illu autore debet aduc essere revisa.
+3745	Illa fonte CSS incorporata differet in illa ipsa materia. Illu effectu visibile potet essere illu ipsu.
+3746	Una nota de pede de illa Revisione non abet pare in illas notas aut in illu testu currente de illu Originale. Illa copla automatica debet essere revisa.
+3747	Una nota de pede de illu Originale non abet pare in illas notas aut in illu testu currente de illa Revisione. Illa copla automatica debet essere revisa.
+3748	Una nota de pede est mota intus in sua carta aut ad una altra carta; suu pare est tropatu per suu testu et sua referentia, et cata mutatione de testu intus in illa se mostrat ic. Illa copla automatica debet essere revisa.
+3749	Una nota de pede de illu Originale est in illu testu currente de illa Revisione. Illa copla automatica debet essere revisa.
+3750	Unu testu currente de illu Originale est una nota de pede in illa Revisione. Illa copla automatica debet essere revisa.
+3751	Illa referentia ad una nota de pede con pare est in unu altru testu.
+3752	Illa referentia ad una nota de pede con pare abet unu altru numeru aut pittaciu.
+3753	Illu testu de una nota de pede con pare differet.
+3754	Tesseras de sensu, lingua, functiones aut metas de ligames differunt in unu testu concordante. Sua correspondentia et suu pesu debent essere revisos.
+3755	Illu tractu grassu, italicu, in altu aut in bassu differet in unu testu concordante et pare.
+3756	Illa Revisione abet una ruptura de pagina impressa sine concordantia in illu Originale. Illa concordantia automatica debet essere revisa.
+3757	Una ruptura de pagina impressa de illu Originale non abet concordantia in illa Revisione. Illa concordantia automatica debet essere revisa.
+3758	Una ruptura de pagina impressa concordante est in unu altru testu: illa ruptura est mota.
+3759	Una ruptura de pagina impressa concordante abet unu altru pittaciu de pagina.
+3760	Paragrafos fuerunt adunatos: unu testu concordante passat una ruptura de paragrafu de illu Originale intus in unu paragrafu de illa Revisione. Unu limite de materia solu non est contatu.
+3761	Unu paragrafu fuit divisu: unu testu concordante passat una ruptura de paragrafu de illa Revisione intus in unu paragrafu de illu Originale. Unu limite de materia solu non est contatu.
+3762	Solu illa puntuatione differet in ista pecia de testu. Istu non mostrat quale versione est correcta.
+3763	Illa proba de notas aut de notitias abet tropata una differentia. Illa concordantia automatica et suu pesu debent essere revisos.
+3764	Classes aut declarationes de istilu in linea differunt in unu testu concordante. Suu effectu visibile potet essere illu ipsu.
+3765	Illu testu de illa fonte CSS differet. Suu effectu visibile potet essere illu ipsu.
+3766	Illu testu differet. Sua causa et sua correctione debent essere revisas.
+3767	Abet parabolas in solu unu latu. Una omissione possibile est unu consiliu automaticu; potet essere et una adiunta aut una cancellatura facta con voluntate.
+3768	{0} · {1}
+3769	{0} · mutationes: {1}
+3770	{0} · mutationes: {1}
+3771	 · linea {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Originale: {0}\nRevisione: {1}
+3774	Vista de totas illas mutationes. {0}
+3775	Elige unu segnu per tropare una mutatione.
+3776	Nulla mutatione visibile in ista vista.
+3777	Susu: Originale. Iosu: Revisione. Illos segnos plenos coprunt testu mutatu; illos segnos vacuos sunt ancoras de insertione aut de cancellatura. Illas lineas de limbu iungunt illa mutatione selecta. Illos segnos obliquos sunt revisos. Pulsa una banda per seligere illa mutatione visibile plus vicina. Illas claves con sagitta movent in illu ordine de illa comparatione; Home/End saltant ad illa prima/ultima mutatione; Enter tornat ad illa mutatione selecta. Segnos densos se potent coprire; illa tabla de claves visitat cata mutatione visibile. Illas minutas pendentes sunt esclusas.
+3778	{0} / {1} · {2}
+3779	Mutatione {0} de {1}: {2}; {3}.\nOriginale: {4}\nRevisione: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	De revidere
+3783	Tollitu
+3784	Revisu
+3785	Saltatu
+3786	Genere de mutatione
+3787	Differentia observata
+3788	Consiliu — debet essere revisu
+3789	Generes de mutationes et probas
+3790	Vista de solu lectura de illas probas applicatas. Illas parabolas forsi mancantes debent essere revisas. Mutationes de formatura in linea et de fonte CSS non mostrant unu errore visibile. Illas probas de paragrafos ignorant illos limites de cartas. Testu et istructura sequunt illu ambitu selectu de illa comparatione; observationes de paginas, notas et notitias sunt et inclusas. Illas minutas pendentes sunt esclusas.
+3791	Observationes: {0} · ambitu de testu: {1}
+3792	Materia incognita
+3793	Illa comparatione describet illas fontes applicatas presentes.
+3794	Illa comparatione describet illas fontes applicatas; minutas de illa Revisione sunt pendentes et non fuerunt comparatas.
+3795	 · applicatu / minutas pendentes
+3796	Illa fonte applicata fuit mutata. Illa comparatione se renovare abet quando relegis.
+3797	 · veclu
+3798	In linea
+3799	Mutationes: 24
+3800	Revisas: 8 de 24
+3801	Revisas: 8
+3802	Testu principale
+3803	Testu principale + notas de pede
+3804	Mutatione sequente
+3805	Carta sequente
+3806	Nulla ancora de testu
+3807	Nulla observatione de istu genere.
+3808	Aperire referentia de Originale
+3809	Aperire fonte de Originale
+3810	Aperire referentia de Revisione
+3811	Aperire fonte de Revisione
+3812	Pendente
+3813	Istilu italicu
+3814	Parabola mancante
+3815	Correctione OCR
+3816	Ruptura de paragrafu
+3817	Puntuatione
+3818	Mutatione precedente
+3819	Carta precedente
+3820	− 
+3821	{0}: restauratu ad illu testu originale; non abet plus differentia
+3822	Restauratu
+3823	Pecias visibiles: {0}; decisiones novas: {1}; ia revisas: {2}; cartas: {3}; pecias esclusas: {4}.
+3824	Minutas de fonte pendentes, esclusas: {0}. Disfacere sequet illa istoria commune de minutas et Revisione.
+3825	{0} · pecias visibiles: {1} · decisiones novas: {2}
+3826	Cartas in istu cumulu
+3827	Sunt inclusas solu illas pecias de illas cartas in lista que concordant con illos cribros presentes de Mutationes. Istu ambitu non pendet de illa parte visibile de illu emendatore. Acceptare conservat illu testu de illa Revisione et iscribet illas decisiones sine copiare fonte. Totu illu cumulu est unu solu passu de Disfacere; Disfacere restaurat solu suas decisiones et conservat illas decisiones factas depost foras de illu cumulu.
+3828	Ambitu: solu illas mutationes selectas in illa lista Mutationes que illos cribros presentes mostrant.
+3829	Ambitu: pecias visibiles ancoratas in {0}. Illa Revisione est conservata.
+3830	Previsione de cumulu de decisiones de Revisione
+3831	Ambitu: illa coda de Mutationes que concordat con illos cribros presentes, in illas cartas de illa lista.
+3832	Revidere totu illu libru
+3833	Cribru de revidere
+3834	Revisu
+3835	Revisas: {0}
+3836	Revisas: {0} de {1}
+3837	Circare mutationes…
+3838	Latu ad latu
+3839	Saltatu
+3840	Mutatione {0} de {1} · carta {2} de {3}
+3841	Comparat illas fontes XHTML et CSS applicatas linea per linea, ad parte de illa comparatione de testu. Illas cartas facent pare per via, et documentos con nomes differentes sequunt illu ordine de lectura. Cata latu abet suos numeros de linea.
+3842	{0} · mutationes: {1}
+3843	Carta mutata
+3844	Ista carta non abet lineas mutatas.
+3845	Comparatione de fontes
+3846	{0} (solu in illa Revisione)
+3847	{0} → {1}
+3848	{0} (solu in illu Originale)
+3849	Mutationes: {0} de {1}{2}
+3850	Mutatione {0} · {1} · {2}
+3851	Correctione
+3852	Illos generes de mutationes applicatas se probant…
+3853	Illa comparatione fuit mutata. Aperi de novo illos generes de mutationes ante de navigare.
+3854	Contentu de comparatione: {0} · fontes applicatas
+3855	Optiones de comparatione
+3856	Contentu de comparatione: {0}. Ignorare ispatios: {1}. Ignorare lineolas asconsas: {2}. Testu asconsu: {3}. Fontes applicatas; illas minutas pendentes non se comparant. HTML presente / EPUB integru regit solu illa vista de illu documentu.
+3857	Optiones de comparatione renovatas · fontes applicatas · minutas conservatas
+3858	 · Propriu
+3859	Illas differentias de testu comparant ora {0}; illas fontes applicatas et illas minutas sunt conservatas.
+3860	caracteres
+3861	parabolas
+3862	Esclusu
+3863	Notas de pede/de fine
+3864	Mutationes per carta
+3865	Ignorare lineolas asconsas
+3866	Ignorat illas lineolas U+00AD quando comparat testu. Illas lineolas solitas valent. Illas lineolas asconsas de illa fonte sunt conservatas.
+3867	Ignorare ispatios
+3868	Comparat illas parabolas et segnos de illu testu sine illos ispatios. Limites de parabolas, letteras grandes et pittinnas, puntuatione et numeros valent. Illu testu de illu libru et illos ispatios esportatos non se mutant.
+3869	Includere testu asconsu
+3870	Includet testu asconsu per illas reglas CSS et HTML admissas. Programmas et codice de istilu remanent esclusos; nulla materia se curret aut se discarricat.
+3871	Inclusu
+3872	Optiones · Totu illu testu
+3873	Optiones · Notas
+3874	Testu de sensu
+3875	Differentia de fonte
+3876	Contentu de testu
+3877	Aperi unu Originale et una Revisione per videre illos generes de mutationes.
+3878	Illa correctione fuit applicata ad illa Revisione.
+3879	Illa correctione concordat con illa Revisione; illu libru non est mutatu.
+3880	Illu testu de ista pecia de illu Originale fuit restauratu in illa Revisione.
+3881	Illa actione selecta se facet…
+3882	Decisiones de Revisione registratas: {0}; ia revisas: {1}. Unu solu Disfacere restaurat illas decisiones de illu cumulu.
+3883	Illas pecias de illa previsione sunt ia revisas. Nullu passu novu de Disfacere fuit adiuntu.
+3884	Cribru de revidere: {0}; circatu: {1}; ambitu de testu: {2}.
+3885	nullu
+3886	Contentu de comparatione: {0}. Mutationes que illa coda presente mostrat: {1}. Istu cumulu includet et mutationes que illos cribros de illa coda ascondunt.
+3887	Illa Revisione est conservata; illa decisione est registrata.
+3888	Ista mutatione de illa Revisione est ia revisa.
+3889	Probatu ad manu con illa pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Illa proba precedente con illu PDF est vecla pro ista mutatione. Vide illa imagine de pagina et proba de novo.
+3891	{0}: {1}
+3892	Comparatione applicata · minutas de Revisione non tropatas
+3893	Mutatione {0} · {1} · Applicatu
+3894	Conservat illu testu de illa Revisione et segnat illa mutatione como revisa; nulla re se copiat in nullu latu.
+3895	Applicare et vadere
+3896	Iscribet illu testu correctu in illa Revisione et seliget illa mutatione sequente (correctione → Revisione); illu Originale numquam se mutat.
+3897	{0} de {1}
+3898	Mutatione {0} de {1} · {2} · {3} · {4}
+3899	Segnare pendente
+3900	Segnare revisu

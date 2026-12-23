@@ -88,11 +88,11 @@
 988	Quitar
 989	Quitar
 990	Cubierta del libro
-991	Generar contenido
+991	Crear tabla de contenido
 992	Manifiesto
 993	Lista de páginas
 994	Dividir antes de este bloque
-995	Dividir {0} antes del bloque elegido en un documento nuevo
+995	Dividir {0} antes del bloque elegido y crear un documento nuevo
 996	Bloques del documento
 997	enlaces rotos: {0}
 998	El borrador de {0} tiene un error. Se muestra su último texto válido.
@@ -171,7 +171,7 @@
 1071	Se quitó {0} con su entrada en el manifiesto. Deshacer lo restaura.
 1072	El nombre de {0} se cambió a {1}, junto con todos los enlaces a él. Deshacer restaura el nombre anterior.
 1073	Documento nuevo
-1074	Dividir {0} en el cursor en un documento nuevo
+1074	Dividir {0} en la posición del cursor y crear un documento nuevo
 1075	Se dividió {0}; el resto continúa en {1}, a continuación en el orden de lectura, y los enlaces a los ID movidos lo siguen.
 1076	El código fuente o el cursor cambiaron mientras se daba nombre al documento nuevo; no se dividió nada.
 1077	Reemplazar la imagen o fuente seleccionada
@@ -245,7 +245,7 @@
 1145	{0} · hallazgo de todo el libro
 1146	{0} · versión del proyecto {1} · Errores: {2} · Advertencias: {3}
 1147	Errores: {0} · Advertencias: {1}
-1148	Borradores no validados · última comprobación aplicada: {0}
+1148	Borradores no validados · última comprobación del contenido aplicado: {0}
 1149	Borradores no validados
 1150	No se pudo validar
 1151	No se pudo validar · resultados no disponibles · {0}
@@ -271,7 +271,7 @@
 1171	Validación desactualizada
 1172	 · Resultados desactualizados; ejecute Validación
 1173	Resultados desactualizados · ejecute Validación
-1174	Permita las clases de las hojas de estilo con nombre y de formato directo generadas por BookProof que no se han modificado. Sus declaraciones deben usar las propiedades CSS que permite este perfil. El prefijo de una clase no basta para aprobarla.
+1174	Permite las clases de las hojas de estilo con nombre y de formato directo generadas por BookProof que no se han modificado. Sus declaraciones deben usar las propiedades CSS que permite este perfil. El prefijo de una clase no basta para aprobarla.
 1175	Advertencia
 1176	Advertencias
 1177	El libro cambió después de la auditoría; ejecútela de nuevo.
@@ -281,18 +281,18 @@
 1181	El código fuente validado cambió; ejecute Validación antes de ir a este hallazgo.
 1182	No hay ninguna instantánea de validación disponible. Ejecute primero Validación.
 1183	 · borradores excluidos
-1184	 · resultados aplicados desactualizados, señalados
+1184	 · se señalan los resultados desactualizados del contenido aplicado
 1185	Informe de validación exportado como HTML
 1186	Informe de validación JSON exportado · {0} · versión del proyecto capturada {1}{2}{3}
 1187	El código fuente o el resultado de la validación cambió mientras se elegía el destino. Exporte de nuevo el informe.
 1188	Informe de validación exportado como texto
 1189	{0} {1}. No se escribió ningún archivo.
 1190	{0} {1}. No se escribió ningún archivo; todos los borradores siguen pendientes.
-1191	{0} Revise el problema de validación de todo el libro seleccionado. No se escribió ningún archivo.
+1191	{0} Revise el problema de validación seleccionado, que afecta a todo el libro. No se escribió ningún archivo.
 1192	El borrador cambió mientras se abría su error. Reintente Guardar o Exportar con el código fuente actual.
 1193	Exportar informe de validación HTML
 1194	Exportar informe de validación de texto
-1195	Exporte como JSON la instantánea de validación capturada; el ámbito, la versión, las ubicaciones, el estado desactualizado y los borradores excluidos constan de forma explícita. No se aplican borradores ni se guarda el proyecto.
+1195	Exporta como JSON la instantánea de validación capturada; el ámbito, la versión, las ubicaciones, el estado desactualizado y los borradores excluidos constan de forma explícita. No se aplican borradores ni se guarda el proyecto.
 1196	No se pudo exportar el informe: {0} Reinténtelo cuando quiera.
 1197	Exportar informe de validación JSON
 1198	Elija un destino JSON, HTML o de texto para el informe de validación.

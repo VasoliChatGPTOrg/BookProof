@@ -1,0 +1,300 @@
+1801	Nullu commandu correspondente
+1802	Circare per commandu, panellu aut istilu…
+1803	Categorias de circatura
+1804	Circare commandos
+1805	Circare in totu
+1806	Enter aperit illu resultatu selectu · illa fascia de categorias restringet illos resultatos · Esc cludet
+1807	Nullu resultatu correspondente
+1808	Circare testu, commandos, rubricas, cartas et mutationes…
+1809	Resultatos de circatura
+1810	Circatura curret…
+1811	Plus de unu segnu de illu EPUB originale ducet ad ista pagina fisica; nullu locu unicu de fonte est affirmatu.
+1812	Fonte de {0}: {1}. {2}
+1813	Ref. {0}
+1814	Referentias canonicas ic (non pendent de paginas de fonte aut de impressione): {0}
+1815	{0} · EPUB p. se circat
+1816	Positione EPUB non parata · Codice non validu
+1817	Positione EPUB incognita
+1818	Illa positione describet illa ultima previsione valida de Figura; sua minuta de Codice non est valida.
+1819	Pagina fisica PDF selecta: {0} de {1}; in modu manuale potet remanere independente.
+1820	Nullu segnu de illu EPUB originale ducet ad ista pagina fisica.
+1821	Non abet segnu EPUB de pagina impressa in istu locu.
+1822	Nulla positione in libru.
+1823	Aperi unu PDF de referentia.
+1824	Pittaciu impressu de illu EPUB originale: {0}; fonte: {1}; segnu: {2}
+1825	Fonte originale: {0}; paragrafu aut massa sustenta: {1}.
+1826	¶{0}
+1827	Paragrafu incognitu
+1828	EPUB p. ambigua
+1829	PDF non carricatu
+1830	EPUB p. sine pagina PDF
+1831	Pagina PDF {0}/{1}
+1832	Numeru fisicu in PDF: {0} de {1}. {2}
+1833	Illa circatura de illa positione abet fallitu: {0}
+1834	Positione non parata
+1835	incognitu
+1836	Pittaciu EPUB impressu: {0}; segnu: {1}.
+1837	Lectura {0}
+1838	Selige testu aut vade ad unu paragrafu sustentu.
+1839	Illa minuta de fonte non est valida. Illas positiones de paginas impressas non se divinant de illa sua ultima previsione valida.
+1840	Non abet altra referentia de nota depost ista in istu libru.
+1841	Non abet altra referentia de nota ante ista in istu libru.
+1842	Referentia de nota {0} de {1}
+1843	sua nota non est in illu libru
+1844	Nota sequente
+1845	Nota precedente
+1846	Mostrare notas
+1847	Contentu de libru
+1848	Corrige aut iecta illa minuta non valida de fonte ante de vadere ad una rubrica. Illu summariu describet illa ultima previsione valida.
+1849	Ista rubrica fuit mutata aut est ambigua in illa minuta presente. Illu summariu de libru fuit relectu; selige de novo illa rubrica presente.
+1850	Illa mutatione non plus est in illa lista de Mutationes; circa de novo.
+1851	Illu resultatu non plus est paratu; circa de novo.
+1852	Illa circatura abet fallitu: {0}
+1853	Documentu presente · primu selige una fonte de libru, originale aut revisione. In PDF non se potet circare testu.
+1854	Ista editione non continet Tropare.
+1855	EPUB de revisione · {0}
+1856	{0}: {1}
+1857	Minuta de fonte non valida; non se potet circare in illu testu mostratu.
+1858	Per circare in testu mostratu abet opus de contentu HTML/XHTML.
+1859	EPUB de revisione · primu aperi una revisione.
+1860	Non abet cambiu de disfacere in ista vista.
+1861	{0} · {1} · linea {2}
+1862	libros carricatos
+1863	Illu profilu activu de validatione non permittet ista istructura de nota de pede.
+1864	Illu profilu activu de validatione non permittet illos elementos de que una voce de indice abet opus.
+1865	Pone solu unu cursore intus in testu de paragrafu, foras de unu ligame, per insertare una nota de pede.
+1866	Illa Revisione aut suas minutas fuerunt mutatas dum illa nota de pede se parabat. Tenta de novo con illa fonte presente.
+1867	Nulla referentia ducet ad ista nota. Primu adiunge in Codice una referentia de nota valida.
+1868	Selige una referentia de nota valida, illu corpu de una nota de pede aut suu ligame de retornu.
+1869	Unu ligame de nota de pede debet ducere ad unu ID unicu in una materia XHTML locale.
+1870	Iscribe unu pittaciu de referentia, illu testu de illa nota de pede et unu pittaciu de illu ligame de retornu.
+1871	Illa revisione non abet referentias de nota con numeru que se potent renumerare.
+1872	Selige illu vocablu pro illu indice.
+1873	Illu libru non abet vocablu segnatu pro illu indice.
+1874	Nullu PDF est adligatu ad illu motore de imagine.
+1875	Non abet satis memoria pro illa imagine de mostrare illu PDF.
+1876	Illa imagine de illa pagina PDF non se potet decodificare.
+1877	Elige unu segnu EPUB impressu sine movere nullu documentu. Ponere / renovare ligat illu ad illa pagina fisica PDF presente.
+1878	Ancoras de aiustatura PDF presentes
+1879	Distantia de reserva
+1880	Includere PDF in motu pare
+1881	Nullu PDF carricatu.
+1882	Nulla pagina de fonte selecta
+1883	Previsione optionale, solu pro lectura, de illa pagina fisica PDF presente. Estende illa pro una referentia curta, aut usa De tres pro illa colomna integra de fonte.
+1884	Segnu de illu EPUB originale pro aiustatura PDF
+1885	Fonte PDF
+1886	Previsione de fonte PDF
+1887	Pagina fisica PDF
+1888	Selige una ancora presente per mutare aut tollere illa. Illa selectione conservat totas illas positiones de documentos.
+1889	Iscribe partes per centu de illa imagine de pagina, mesuratas de suu anglu altu sinistru. Ista est una referentia manuale, non OCR et non proba que illos testos sunt equales.
+1890	Regione de referentia PDF
+1891	Rectanglu de referentia · pagina PDF {0}
+1892	Altura
+1893	{0} (%)
+1894	{0} per centu de illa imagine PDF
+1895	Largura
+1896	X
+1897	Y
+1898	Ponere rectanglu de referentia
+1899	Usa unu rectanglu non vacuu et totu intus in illa pagina.
+1900	Tollere rectanglu de referentia
+1901	Vista PDF continua
+1902	Capere pagina PDF
+1903	Pagina PDF sequente
+1904	Nullu PDF carricatu
+1905	Aperi illu PDF de imagines originale per comparare totas tres illas fontes.
+1906	Pagina PDF
+1907	Illas paginas PDF se mostrant in una sola colomna continua.
+1908	Colores de nocte (solu in tela)
+1909	/ {0}
+1910	Illa pagina PDF {0} non se potet mostrare. Usa Depingere de novo ista pagina PDF per tentare de novo.\n{1}
+1911	Illu PDF se mostrat pagina per pagina.
+1912	Pagina PDF precedente
+1913	Pagina PDF {0} se depinget…
+1914	Tentare de novo
+1915	Ponere rectanglu de referentia…
+1916	Facere PDF plus grande
+1917	Facere PDF plus pittinnu
+1918	Tollere verificatione PDF
+1919	Tollere illa verificatione manuale contra illa pagina PDF {0}.
+1920	Registrat esplicitamente que tu abes comparatu con manu ista mutatione confirmata con illa imagine de pagina visibile. Istu non acceptat illa revisione.
+1921	Capere pagina
+1922	Rectanglu manuale de referentia PDF positu · nulla verificatione registrata
+1923	Verificatione manuale PDF registrata pro illa mutatione {0} · pagina fisica PDF {1}
+1924	Nulla regione de referentia con coordinatas.
+1925	Primu aperi unu PDF.
+1926	Colores de nocte PDF · solu in tela · illu PDF originale non est mutatu
+1927	Colores originales PDF restauratos · illu PDF originale non est mutatu
+1928	Verificatione PDF tollita
+1929	 {0}.
+1930	Nullu PDF carricatu. Aperi illas imagines de fonte pro una referentia solu pro lectura.
+1931	Previsione PDF solu pro lectura · pagina fisica {0} de {1}. {2}.
+1932	Nullu rectanglu de referentia.
+1933	Rectanglu manuale de referentia; nulla verificatione registrata.
+1934	{0} · pagina PDF {1} de {2} · {3}
+1935	Nulla previsione PDF parata.
+1936	Colores de nocte (solu in tela; disactiva illos per videre illos colores originales de illa imagine)
+1937	Colores originales de imagine
+1938	 Illu rectanglu con lineas ruptas mostrat ubi fuit lectu illu pittaciu de referentia mostratu.
+1939	Rectanglu manuale de referentia. Istu non segnat nulla mutatione como verificata.
+1940	Illu testu intus in illu PDF non se potet legere; illas imagines se movent in pare solu con illos segnos de pagina aiustatos.
+1941	Pagina PDF {0}, solu pro lectura.
+1942	Illu PDF fuit mutatu aut illu rectanglu non est validu. Selige de novo illa regione de referentia.
+1943	Verificare mutatione selecta contra PDF
+1944	Ancoras esplicitas: {0}. Selige una fila per mutare aut tollere illa.
+1945	Distantia de reserva pro pittacios EPUB numericos
+1946	Segnu originale mancante aut ambiguu · {0}
+1947	Non abet ancoras esplicitas. Illos pittacios numericos usant illa distantia de reserva.
+1948	Non abet segnu de pagina de fonte in istu locu aut in ista mutatione. Elige unu segnu de illu EPUB originale.
+1949	Illu PDF non se potet mostrare: {0}
+1950	De illu locu originale presente / de illa mutatione selecta
+1951	EPUB p. {0} → PDF {1} · {2}{3}
+1952	 · segnu ambiguu
+1953	 · segnu mancante
+1954	 · foras de PDF
+1955	Tollere ista aiustatura esplicita; postea potet valere illa correspondentia de reserva.
+1956	Tollere totas illas aiustaturas esplicitas; conservare illa distantia numerica de reserva.
+1957	Ligare illu segnu EPUB selectu con illa pagina fisica PDF presente.
+1958	Secundu EPUB p. {0} · {1} → PDF {2}.
+1959	Ancora aiustata directa.
+1960	→ abet opus de aiustatura
+1961	Differentia de pittaciu numericu de illa ancora aiustata.
+1962	Pittaciu EPUB numericu + distantia de reserva {0:+0;-0;0}.
+1963	Continuatione de illu ordine de segnos de illa ancora aiustata; illos pittacios impressos non sunt numericos.
+1964	 · foras de illu PDF carricatu
+1965	→ Pagina fisica PDF {0}
+1966	Nulla correspondentia clara et valente.
+1967	EPUB p. {0} · {1}
+1968	Segnu mancante · {0}
+1969	Pagina fisica PDF pro aiustatura
+1970	Illu PDF est plus grande de illu limite de {0} MiB.
+1971	Illu PDF non abet paginas que se potent legere.
+1972	Aperire PDF
+1973	PDF cambiatu · aiustatura reposita pro illas imagines novas
+1974	Illu PDF de imagines fuit tollitu de illu proiectu; salva per conservare ista mutatione.
+1975	Tollere ancora
+1976	Illas imagines, sua aiustatura de paginas, suos rectanglos et suas verificationes exeunt de illu proiectu, et illa comparatione tornat ad duos libros. Ambos illos libros et illa carta PDF in illu discu non se mutant.
+1977	Reponere ancoras
+1978	Ponere / renovare ancora
+1979	Verificare mutatione selecta
+1980	Attende que illa carta siat iscripta ante de cambiare illu PDF de fonte.
+1981	Applica aut iecta illas minutas de revisione ante de registrare illa verificatione PDF.
+1982	Aiustare ancora de pagina PDF
+1983	Tollere rectanglu de referentia PDF
+1984	Capere largura PDF
+1985	Non abet ancoras esplicitas de reponere.
+1986	Primu aperi unu PDF originale.
+1987	Tollere ancora de pagina PDF
+1988	Depingere de novo ista pagina PDF
+1989	Reponere ancoras de paginas PDF
+1990	Primu selige una mutatione confirmata.
+1991	Primu selige unu segnu de pagina originale aut una mutatione con pagina de fonte cognita.
+1992	Primu selige unu segnu de pagina originale non ambiguu.
+1993	Ponere rectanglu de referentia PDF
+1994	Primu mostra illu PDF originale in Comparare de tres.
+1995	Mostra illa pagina fisica PDF tropata pro illa mutatione selecta, aut primu aiusta sua ancora de pagina.
+1996	Pone illu PDF in vista de una pagina per ponere aut tollere unu rectanglu de referentia.
+1997	Istu segnu non abet ancora esplicita.
+1998	Ponere aut tollere verificatione manuale de illa mutatione selecta contra PDF
+1999	Activare aut disactivare colores de nocte PDF (solu in tela)
+2000	Attende que illa pagina PDF selecta siat mostrata.
+2001	Tollere PDF de imagines
+2002	Illu motu de illu gradu «{0}» est refutatu in {1}; proba suos selectores et sua positione.
+2003	Unu planu de automatione potet abere ad plus {0} grados.
+2004	Illu gradu «{0}» est restrictu ad «{1}», que non est unu documentu de contentu de illu libru.
+2005	Elige una carta .bpautomation pro illu planu de automatione.
+2006	Elige una carta .bprules pro illas reglas.
+2007	Illa mutatione de istilu {0} pendet de illa mutatione {1}, que non est acceptata.
+2008	Illa regla «{0}» non abet operatione de istilu.
+2009	Illa regla «{0}» non abet selectore.
+2010	Illa regla «{0}» abet super «{1}» una operatione que non potet currere: unu nome de proprietate non est validu, aut unu valore est vacuu, non equilibratu, de foras aut esecutabile.
+2011	Illa regla «{0}» abet unu selectore que non se potet legere: {1}
+2012	Illa regla «{0}» eliget unu pseudoelementu, qui non abet attributu «style» de mutare.
+2013	Illu documentu non est XHTML bene formatu; per istu nulla euristica illu abet lectu et remanet como est iscriptu.
+2014	Illu segnu {0} est curtu et potet essere et testu ordinariu.
+2015	Illos asteriscos segnant et notas et ornamentos.
+2016	Illu segnu istat inter duos paragrafos de testu.
+2017	Paragrafos vacuos separant {0:P0} de illos paragrafos vicinos in istu documentu.
+2018	Depost illa massa venet testu de corpu.
+2019	Illa massa est in letteras grandes.
+2020	{0} est unu prefixu que solet conservare sua lineola.
+2021	Illu paragrafu vacuu comintiat aut finit sua sectione.
+2022	Aduc nulla rubrica de istu genere est segnata; per istu illu gradu est {0}.
+2023	Illa massa sequente comintiat con unu numeru ({0}), que potet aperire et una lista aut una sententia nova.
+2024	Illu paragrafu non mostrat testu aut altru contentu.
+2025	Illa massa nominat una rubrica: {0}.
+2026	Rubricas de istu genere ia usant illu gradu {0} in illu libru.
+2027	Illa massa continet solu unu numeru de capitlu ({0}).
+2028	Illa forma con lineola {0} est in altros locos de illu libru (vices: {1}).
+2029	Illa forma con lineola {0} non est in altros locos de illu libru.
+2030	Illu paragrafu continet rupturas de linea et potet essere versos aliniatos con ispatios.
+2031	Illa massa istat separata de illu testu ante illa.
+2032	Illas parabolas {0} istant inter duos segnos de italicu in testu simplice.
+2033	Illa parabola iunta {0} est in altros locos de illu libru (vices: {1}).
+2034	Illa parabola iunta {0} non est in altros locos de illu libru.
+2035	Illa linea finit con illa lineola in {0}.
+2036	Illa prima massa attinget {0:P0} de illa longura mediana de massa; illu factore de iuntura est {1:P0}.
+2037	Illa massa sequente continuat illa sententia ({0}).
+2038	Unu numeru arabicu solu potet essere et unu numeru de pagina que OCR abet laxatu in illu testu.
+2039	Illu segnu non istat inter duos paragrafos de testu.
+2040	Illa massa sequit testu de que illa sententia est aduc aperta.
+2041	Illa prima massa finit sine cludere sua sententia ({0}).
+2042	Illu paragrafu vacuu istat iuxta unu altru paragrafu vacuu.
+2043	Paragrafos que illu documentu retraget de {0} in istu modu: {1}.
+2044	Locutiones que illu libru segnat con {0} in istu modu: {1}.
+2045	Illu paragrafu continet solu illu segnu de ruptura de scena {0}.
+2046	Illa prima massa attinget solu {0:P0} de illa longura mediana de massa, menus de illu factore de iuntura de {1:P0}.
+2047	Solu istu paragrafu est retractu de {0}; istu potet essere una aliniatura voluta.
+2048	Solu ista locutione est segnata con {0}, que potet essere unu caractere de illu testu.
+2049	Illa rubrica suttu que illa cadet est in unu altru documentu, que potet abere sua numeratione.
+2050	Illa rubrica de gradu {0} cadet suttu una rubrica de gradu {1} et saltat unu gradu.
+2051	Unu solu paragrafu vacuu inter testu potet segnare una ruptura de scena.
+2052	Illu paragrafu vacuu abet sua formatura ({0}) et potet essere unu ispatiu volutu.
+2053	Illu paragrafu comintiat con caracteres de ispatiu ({0}) que abent illa largura de {1}.
+2054	Abet nimis paucas massas per comparare longuras de linea.
+2055	Illa prima massa finit con duos puntos, que potent et introducere una massa nova.
+2056	Ponere {0} in italicu sine suos segnos
+2057	Adunare paragrafos divisos per OCR: {0}
+2058	Adunare illa parabola divisa {0}
+2059	Conservare illa lineola in {0} et adunare illas partes
+2060	Segnare {0} como rubrica de gradu {1}
+2061	Illas propostas euristicas acceptatas iacent una super altra. Curre de novo illas euristicas.
+2062	Tollere unu paragrafu vacuu
+2063	Facere de {0} una rubrica de gradu {1}
+2064	Cambiare illu retractu iscriptu con illu retractu CSS {0}
+2065	Cambiare illa ruptura de scena {0}
+2066	Unu cambiu de ruptura de scena potet abere ad plus {0} caracteres et nullu caractere de controllu.
+2067	Illu motu non se potet iscribere: unu documentu illu refutat aut nulla re se movere abet.
+2068	Illa mutatione {0} tollere abet «{1}», ubi ducet unu ligame in {2}. Primu muta illu ligame aut laxa foras ista mutatione.
+2069	Illa mutatione {0} mutat unu elementu que illa mutatione {1} mutat ante; accepta et illa mutatione {1}.
+2070	Illa regla «{0}» non abet operatione que potet currere. Iscribe unu nome de elementu aut «rename to NAME», «wrap in NAME», «unwrap», «remove», «set NAME=VALUE» aut «unset NAME»; programmas, attributos de eventu, contentu incorporatu et referentias de foras sunt refutatos.
+2071	Illas mutationes acceptatas laxare abent {0} non bene formatu: {1}
+2072	Illa materia de navigatione {0} non se potet legere. Corrige illa ante de applicare reglas HTML.
+2073	Illas mutationes de elementos non potent mutare illu documentu de navigatione {0}.
+2074	{0} non fuit preparatu: {1}
+2075	Illa carta de illu planu de automatione non se potet legere.
+2076	Illu planu de automatione debet essere salvatu in una carta altra de unu libru apertu aut de una fonte.
+2077	Illa carta non est una carta de reglas de mutatione de BookProof.
+2078	Illa carta de reglas de mutatione est plus grande de {0} caracteres.
+2079	Illas reglas debent essere salvatas in una carta altra de unu libru apertu aut de una fonte.
+2080	Illa mutatione {0} leget testu que illa mutatione {1} iscribet. Accepta et illa mutatione {1}, aut laxa foras illa mutatione {0}.
+2081	Cata documentu abet opus de sua via propria.
+2082	Cata regla de mutatione abet opus de suu id propriu, con ad plus {0} letteras, numeros, lineolas aut lineas bassas.
+2083	Nulla regla abet illu id {0}
+2084	Illa espressione regulare de illa regla «{0}» non est valida circa illu caractere {1}.
+2085	Illa regla «{0}» valet solu pro materias de una lista, sed illa lista est vacua.
+2086	Una regla de mutatione abet opus de unu nome con ad plus {0} caracteres.
+2087	Illa regla «{0}» non abet testu de tropare.
+2088	Illu cambiu de illa regla «{0}» continet unu caractere que testu XHTML non potet tenere.
+2089	Illa regla «{0}» nominat {1}, que non est unu de illos documentos de contentu XHTML que illa potet mutare.
+2090	Illa regla «{0}» debet valere pro cata documentu de contentu aut nominare vias de materias, cata una solu una vice.
+2091	Illa regla «{0}» dividere abet unu caractere Unicode in {1}. Fac que illa forma concordet con caracteres integros.
+2092	Illa forma et illu cambiu de illa regla «{0}» potent abere cata unu ad plus {1} caracteres.
+2093	Illa regla «{0}» abet cursu nimis tempus in {1} et fuit arrestata. Fac plus simplice sua espressione regulare.
+2094	Illa regla «{0}» abet plus de {1} concordantias. Restringe sua forma aut suu ambitu.
+2095	Illu cambiu de illa regla «{0}» usat «{1}», que non potet implere. Usa $1 aut ${{name}} pro unu gruppu de illa forma, $0 pro tota illa concordantia et $$ pro unu segnu de dollaru.
+2096	Illa carta de illu planu de automatione abet illa versione {0}, que istu programma non leget.
+2097	Ista versione de BookProof non sustenet reglas de mutatione de genere «{0}».
+2098	Cartas de reglas de mutatione de versione {0} non sunt sustentas.
+2099	«{0}» non est XHTML bene formatu et in illu nulla re fuit circata. Linea {1}, colomna {2}: {3}
+2100	Illa espressione XPath «{0}» fuit arrestata in «{1}»: abet cursu plus de {2} ms in unu documentu. Restringe illa ante que illa essita illa usat.

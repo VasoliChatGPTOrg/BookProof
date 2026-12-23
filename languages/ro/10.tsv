@@ -13,7 +13,7 @@
 2713	Dacă este gol, preia metadatele cărții.
 2714	Înălțime minimă de rând
 2715	Familie monospațiată
-2716	Dimensiune monospațiată
+2716	Dimensiune font monospațiat
 2717	Eliminare spațiere între paragrafe
 2718	Primul număr imprimat
 2719	Deplasare impare / pare
@@ -25,7 +25,7 @@
 2725	Proprietăți CSS suplimentare de eliminat
 2726	Profil dispozitiv de ieșire
 2727	Hartă avansată a numerelor de pagină
-2728	Câte o instrucțiune pe fiecare linie sau între punct și virgulă; # începe un comentariu. Numerotare după pagina fizică: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Oglindire: align = outside, inside sau center. Șabloanele pot folosi și {{physical}} și {{historical}}. Nimic din hartă nu este executat.
+2728	Câte o instrucțiune pe fiecare linie sau între semne de punct și virgulă; # începe un comentariu. Numerotare după pagina fizică: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Oglindire: align = outside, inside sau center. Șabloanele pot folosi și {{physical}} și {{historical}}. Nimic din hartă nu este executat.
 2729	Format finit
 2730	Comprimare ieșire
 2731	Conformitatea ieșirii
@@ -59,7 +59,7 @@
 2759	Pagini pe fasciculă
 2760	Se folosește la fascicula particularizată: un multiplu de patru, deoarece fiecare coală pliată are patru pagini.
 2761	Dimensiune de bază
-2762	Scară de dimensiuni ale fontului
+2762	Scară dimensiuni font
 2763	Dimensiunile care corespund treptelor logice ale fontului.
 2764	Pagini inițiale nenumerotate
 2765	Păstrare stiluri inline din sursă
@@ -210,7 +210,7 @@
 2910	Se paginează imprimarea…
 2911	Se trimite imprimarea…
 2912	Paginarea imprimării a fost oprită. Ea reîncepe la următoarea modificare a cărții sau a profilului.
-2913	Niciun font nu are un semn grafic pentru „{0}” (U+{1}); pe pagină apare în locul lui o casetă goală.
+2913	Niciun font nu are o glifă pentru „{0}” (U+{1}); pe pagină apare în locul lui o casetă goală.
 2914	Profilul indică PDF/UA-1, care necesită limba textului, dar nici cartea, nici profilul nu o indică; fișierul are taguri, dar nu declară PDF/UA-1.
 2915	{0} La imprimare nu se folosește acest fișier de font al cărții, iar textul lui este scris cu un font de rezervă.
 2916	Fișierul de font „{0}” al cărții nu poate fi folosit: este deteriorat, criptat sau de un tip pe care BookProof nu îl acceptă. La imprimare, textul lui este scris cu un font de rezervă.

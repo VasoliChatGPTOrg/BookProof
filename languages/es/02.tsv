@@ -221,7 +221,7 @@
 521	Escriba una palabra o coloque el cursor en una antes de abrir la consulta.
 522	{0} — {1} ({2})\n{3}
 523	exacta
-524	distinta en mayúsculas
+524	mayúsculas distintas
 525	forma flexionada
 526	otra escritura
 527	{0} · {1} · lemas: {2}
@@ -295,6 +295,6 @@
 595	{0} · {1}
 596	Sin vista previa: estos bytes no forman una fuente legible.
 597	Sin vista previa: estos bytes no forman una imagen legible.
-598	Las ediciones modifican el borrador de la revisión. Aplicar, Guardar y Exportar nunca sobrescriben el origen original.
+598	Las ediciones modifican el borrador de la revisión. Aplicar, Guardar y Exportar nunca sobrescriben el archivo original.
 599	Borrador no válido
 600	Código fuente no válido

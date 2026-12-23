@@ -160,7 +160,7 @@
 460	{0} · {1} · {2} · {3}
 461	Texto
 462	{0} · {1} · {2}
-463	Rascunhos inválidos excluídos ({0})
+463	Rascunhos inválidos não incluídos ({0})
 464	Opções
 465	Alterações
 466	Mover elementos
@@ -252,7 +252,7 @@
 552	Abra primeiro um EPUB da Revisão editável.
 553	Intervalos de substituição sobrepostos ou inválidos em {0}
 554	Intervalos sobrepostos do texto renderizado em {0}
-555	Substituições de captura/contexto de expressões regulares não são compatíveis com o texto de substituição. Use uma substituição literal sem $1, ${{name}}, $&, $$ ou sintaxe semelhante.
+555	Substituições de captura/contexto de expressões regulares não são aceitas no texto de substituição. Use uma substituição literal sem $1, ${{name}}, $&, $$ ou sintaxe semelhante.
 556	Pesquisa no texto renderizado
 557	A substituição não pode dividir um valor escalar Unicode. Ajuste a expressão regular para corresponder a caracteres completos.
 558	A substituição só está disponível para conteúdo editável da Revisão.

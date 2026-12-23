@@ -201,7 +201,7 @@
 1701	Sursă brută
 1702	text redat pentru corectură din surse/ciorne valide · deschide editorul activ (intervalul din „Cod” poate include marcaj)
 1703	Text redat
-1704	Rezultatele găsirii
+1704	Rezultatele căutării
 1705	{0} · {1}rezultate: {2} · {3}
 1706	EPUB-ul reviziei
 1707	{0} · {1} · {2} · Unicode, fără normalizare
@@ -209,7 +209,7 @@
 1709	 · resurse omise: {0}
 1710	 · potriviri care trec peste limite de fișier sau generate ori nu au intervale sigure în sursă: {0}
 1711	 · resurse ilizibile: {0}
-1712	Fără diferență între litere mari și mici
+1712	Ignorare litere mari/mici
 1713	Literal
 1714	Potrivire litere mari și mici
 1715	Rezultatul următor
@@ -290,11 +290,11 @@
 1790	Sursă brută
 1791	Text redat pentru corectură
 1792	EPUB-ul reviziei
-1793	Rezultatele căutării s-au modificat; repetați găsirea.
+1793	Rezultatele căutării s-au modificat; rulați din nou „Găsire”.
 1794	Se caută… · procesare locală
 1795	{0} · {1} · potrivire în textul redat · {2} · sursa {3}:{4}
 1796	{0} · {1} · potrivire în sursă {2}:{3}
-1797	Cartea s-a modificat după căutarea în textul redat. Repetați găsirea.
-1798	Sursa s-a modificat după această căutare. Repetați găsirea.
+1797	Cartea s-a modificat după căutarea în textul redat. Rulați din nou „Găsire”.
+1798	Sursa s-a modificat după această căutare. Rulați din nou „Găsire”.
 1799	Enter rulează comanda selectată · Esc închide
 1800	Comenzi potrivite

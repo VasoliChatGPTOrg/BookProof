@@ -33,7 +33,7 @@
 3633	O livro não tem citações na ordem de leitura nem bibliografia gerada, portanto não há nada para atualizar. Adicione ou vincule citações primeiro.
 3634	O livro ou suas citações mudaram depois da prévia da atualização. Atualize novamente para conferir as alterações atuais.
 3635	O estilo de citação não produz texto para estes registros. Escolha outros registros ou adicione os metadados deles.
-3636	Só é possível substituir uma seleção dentro de um parágrafo que contenha elementos em linha completos, sem IDs e sem texto de citação. Adicione a citação na posição do cursor.
+3636	Só é possível substituir uma seleção dentro de um parágrafo que contenha elementos inline completos, sem IDs e sem texto de citação. Adicione a citação na posição do cursor.
 3637	O estilo de citação “{0}” do projeto não está disponível neste BookProof. Escolha outro estilo; o texto das citações no livro não mudou.
 3638	Não é possível ler o estilo de citação importado “{0}” do projeto: {1} Escolha outro estilo; o texto das citações no livro não mudou.
 3639	A desambiguação das citações ultrapassa o limite de composições de citação: {0}.
@@ -161,9 +161,9 @@
 3761	Um parágrafo foi dividido: o texto correspondente atravessa uma quebra de parágrafo da Revisão dentro de um único parágrafo do Original. O simples limite entre recursos não conta.
 3762	Só a pontuação difere neste trecho. Isso não determina qual versão está correta.
 3763	A verificação de notas ou metadados encontrou uma diferença. A correspondência automática e o significado exigem conferência.
-3764	Classes ou declarações de estilo em linha diferem no código-fonte do texto correspondente. O efeito visual calculado pode ser equivalente.
+3764	Classes ou declarações de estilo inline diferem no código-fonte do texto correspondente. O efeito visual calculado pode ser equivalente.
 3765	O texto do código-fonte CSS difere. O efeito visual calculado pode ser equivalente.
-3766	O texto difere. A causa e a correção exigem conferência.
+3766	O texto difere. A causa e a exatidão exigem conferência.
 3767	Há palavras em apenas um dos lados. A possível omissão é uma sugestão automática; também pode ser uma adição ou exclusão intencional.
 3768	{0} · {1}
 3769	{0} · alterações: {1}
@@ -187,7 +187,7 @@
 3787	Diferença observada
 3788	Sugestão — exige conferência
 3789	Tipos de alteração e evidências
-3790	Visão geral somente leitura das evidências do conteúdo aplicado. Possíveis palavras ausentes exigem conferência. Alterações na formatação em linha e no código-fonte CSS não comprovam um erro visual. As evidências de parágrafo ignoram os limites dos arquivos. Texto e estrutura seguem o escopo de comparação selecionado; ocorrências de páginas, notas e metadados também são incluídas. Rascunhos pendentes não são incluídos.
+3790	Visão geral somente leitura das evidências do conteúdo aplicado. Possíveis palavras ausentes exigem conferência. Alterações na formatação inline e no código-fonte CSS não comprovam um erro visual. As evidências de parágrafo ignoram os limites dos arquivos. Texto e estrutura seguem o escopo de comparação selecionado; ocorrências de páginas, notas e metadados também são incluídas. Rascunhos pendentes não são incluídos.
 3791	Observações: {0} · escopo do texto: {1}
 3792	Recurso desconhecido
 3793	A comparação descreve o conteúdo aplicado atual.
@@ -195,7 +195,7 @@
 3795	 · aplicado / rascunhos pendentes
 3796	O conteúdo aplicado mudou. A comparação será renovada ao atualizar.
 3797	 · desatualizada
-3798	Em linha
+3798	Inline
 3799	Alterações: 24
 3800	Conferidas: 8 de 24
 3801	Conferidas: 8

@@ -139,14 +139,14 @@
 1039	Não foi possível alterar o manifesto.
 1040	O manifesto não mudou.
 1041	Metadados
-1042	Metadados alterados. Desfazer reverte a alteração, e Salvar a guarda no projeto.
+1042	Metadados alterados. Desfazer reverte a alteração, e Salvar a mantém no projeto.
 1043	Não foi possível alterar os metadados: {0}
 1044	Os metadados não mudaram.
 1045	Abra um EPUB da Revisão com um documento de navegação para editar o sumário.
 1046	Lista de páginas aplicada; páginas: {0}.
 1047	Não foi possível alterar a lista de páginas.
 1048	A lista de páginas não mudou.
-1049	Sumário alterado. Desfazer reverte a alteração, e Salvar a guarda no projeto.
+1049	Sumário alterado. Desfazer reverte a alteração, e Salvar a mantém no projeto.
 1050	Não foi possível alterar o sumário: {0}
 1051	O sumário não mudou.
 1052	{0} Títulos sem ID ignorados: {1}
@@ -161,8 +161,8 @@
 1061	Selecione em Livro uma imagem ou fonte da Revisão para substituí-la.
 1062	Adicionar documento
 1063	Localizar referências
-1064	Antecipar na ordem de leitura
-1065	Adiar na ordem de leitura
+1064	Mover para antes na ordem de leitura
+1065	Mover para depois na ordem de leitura
 1066	Remover arquivo
 1067	Renomear arquivo
 1068	{0} adicionado. Desfazer o remove novamente.
@@ -181,8 +181,8 @@
 1081	Adicionar um documento depois do selecionado
 1082	Renomear o arquivo selecionado
 1083	Remover o arquivo selecionado
-1084	Antecipar o documento selecionado
-1085	Adiar o documento selecionado
+1084	Mover o documento selecionado para antes
+1085	Mover o documento selecionado para depois
 1086	Abra um EPUB da Revisão para adicionar, renomear, remover ou reordenar seus arquivos.
 1087	Selecione primeiro um arquivo da Revisão em Livro.
 1088	Quebra de seção
@@ -280,8 +280,8 @@
 1180	O problema de validação está desatualizado; execute a Validação e selecione a ocorrência atual.
 1181	O código-fonte validado mudou; execute a Validação antes de ir até esta ocorrência.
 1182	Nenhum instantâneo de validação disponível. Execute primeiro a Validação.
-1183	 · rascunhos excluídos
-1184	 · resultados aplicados desatualizados identificados
+1183	 · rascunhos não incluídos
+1184	 · resultados desatualizados do conteúdo aplicado identificados
 1185	Relatório de validação exportado como HTML
 1186	Relatório de validação JSON exportado · {0} · versão registrada do projeto {1}{2}{3}
 1187	A origem ou o resultado da validação mudou durante a escolha do destino. Exporte o relatório novamente.
@@ -292,7 +292,7 @@
 1192	O rascunho mudou durante a abertura de seu erro. Tente Salvar ou Exportar novamente com o código-fonte atual.
 1193	Exportar relatório de validação HTML
 1194	Exportar relatório de validação em texto
-1195	Exporta em JSON o instantâneo de validação registrado; escopo, versão, locais, estado desatualizado e rascunhos excluídos são indicados explicitamente. Isso não aplica rascunhos nem salva o projeto.
+1195	Exporta em JSON o instantâneo de validação registrado; escopo, versão, locais, estado desatualizado e rascunhos não incluídos são indicados explicitamente. Isso não aplica rascunhos nem salva o projeto.
 1196	Falha ao exportar o relatório: {0} Tente novamente quando estiver pronto.
 1197	Exportar relatório de validação JSON
 1198	Escolha um destino JSON, HTML ou de texto para o relatório de validação.

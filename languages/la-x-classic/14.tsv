@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Proxima mutatio conspicua ({0})
+3903	Nulla mutatio electa
+3904	Suspensum
+3905	Prior mutatio conspicua ({0})
+3906	Scriptum exemplaris in recognitionem exscribit (exemplar → recognitio); exemplar numquam mutatur.
+3907	Restitue exemplar
+3908	Iudicatum
+3909	Coniunge motum fontis et speciei
+3910	Coniunge areas intra hunc fontem. Cum hoc mutas, uterque locus servatur.
+3911	Move simul
+3912	{0} · {1}. {2}
+3913	Iusso “Move nunc” ceterae areae ad aream in usu diriguntur. Areae exceptae sua sponte manent.
+3914	Coniunctus
+3915	Manu
+3916	Move nunc
+3917	Dirige fontes electos ad aream in usu.
+3918	Optiones motus communis
+3919	A=A
+3920	Mutationes: {0} · omnia in hac machina fiunt
+3921	Mutatio electa non iam unam certam ancoram in exemplari habet. Elige mutationem praesentem.
+3922	Cum in uno fonte electo locum mutas, ceteri sua sponte sequuntur.
+3923	Loci separati manent, donec iusso “Move nunc” utaris.
+3924	Motus communis: {0} · {1}
+3925	Simul moventur: {0} · areae exceptae separatae manent
+3926	Areae coniunctae ad locum areae ducentis leniter labuntur.
+3927	Areae coniunctae locum areae ducentis statim ostendunt.
+3928	Iudicatae: {0} / {1}
+3929	Delige fasciculum .json, in quem renuntiatio de comparatione iudicata scribatur.
+3930	Renuntiatio de comparatione iudicata aliam viam habere debet atque exemplar, recognitio, PDF, inceptum.
+3931	Dum locus deligitur, comparatio mutata est; exporta renuntiationem iterum.
+3932	Renuntiatio iudiciorum exportata est. Discrepantiae: {0} (non diiudicatae: {1}, iudicatae: {2}, praetermissae: {3}, restitutae: {4}).
+3933	Fasciculi fontis, qui differunt: {0}.
+3934	Fontes XHTML et CSS idem sunt.
+3935	Mutatio 1 ex 24 · Correctio OCR
+3936	Permuta areas scripti
+3937	Adhibe correctionem et perge
+3938	Compara notas imas et extremas
+3939	Compara scriptum primarium
+3940	Compara scriptum primarium et notas imas
+3941	Prima mutatio conspicua
+3942	Postrema mutatio conspicua
+3943	Nulla mutatio praesenti rationi secernendi respondet.
+3944	Aperi exemplar et recognitionem, ut scripta compares.
+3945	Restitue scriptum exemplaris in mutatione electa
+3946	Prius elige mutationem conspicuam.
+3947	Mutationes per fasciculos dispone aut coniunge
+3948	Virgulas latentes in comparando neglege aut respice
+3949	Spatia in comparando neglege aut respice
+3950	Scriptum occultum in comparando adde aut omitte
+3951	Pone aut tolle notam iudicatae
+3952	Compara fontes XHTML et CSS
+3953	Aperi exemplar et recognitionem, ut fontes eorum compares.
+3954	Accipe recognitionem in mutatione electa
+3955	Accipe conspicuas in fasciculo electo…
+3956	Accipe omnes mutationes conspicuas…
+3957	Elige mutationem conspicuam, quae fasciculum fontis habeat, priusquam hos fines prospicias.
+3958	Adhibe correctionem suspensam aut restitue scriptum recognitionis, priusquam omnia simul accipias.
+3959	Comparatio aut fines iudicii universi mutati sunt. Aperi iterum prospectum.
+3960	Partes comparandae
+3961	Confirma mutationem
+3962	Muta manu
+3963	Praetermitte
+3964	Nota non diiudicatam
+3965	Mutationes electae
+3966	Iudica mutationes electas
+3967	Renuntiatio iudiciorum
+3968	Mutatio {0} praetermissa est; non iudicata manet, et libri idem sunt.
+3969	De mutatione electa nullum iudicium est, quod tollatur.
+3970	Mutatio {0} iterum non diiudicata est; quae in libris mutata sunt, manent.
+3971	Elige unam aut plures mutationes in enumeratione; clavibus Ctrl aut Shift alias electis addis.
+3972	Aperi utrumque librum et exspecta, dum comparatio perficiatur, priusquam renuntiationem iudiciorum exportes.
+3973	Litterae aequales
+3974	Aperi comparationem, ut litteris aequalibus in utraque area speciei utaris.
+3975	Delige fasciculum .bpworkspace, in quem officina scribatur.
+3976	{0} ({1})
+3977	Fasciculus officinae legi non potest.
+3978	Fasciculus officinae longior est, quam licet (litterae: {0}).
+3979	Fasciculus officinae aliam viam habere debet atque fontes aperti.
+3980	Plures officinae propriae servari non possunt (numerus summus: {0}).
+3981	Fasciculi officinae formae {0} legi non possunt.
+3982	Officina {0} plus semel nominat.
+3983	Res officinae “{0}” recta non est.
+3984	Officina nullam tabellam fasciae ostendit.
+3985	Officina a tabella “{0}” incipit, quam ipsa non ostendit.
+3986	Dispositio officinae ad genus operis eius non pertinet.
+3987	Officina, tabella fasciae, grex nomine eget non longiore, quam licet (litterae: {0}).
+3988	Adhibe adversaria
+3989	Purga HTML
+3990	Continuum
+3991	Charta documenti obscura
+3992	Abice adversaria
+3993	Totum EPUB
+3994	Nota ima
+3995	HTML
+3996	Imago
+3997	Vinculum
+3998	Aspectus rei
+3999	Emendatio
+4000	Muta latitudinem columnarum…
+4001	Amussis
+4002	Magnitudo
+4003	Structura
+4004	Tabula
+4005	Norma
+4006	Res indicis
+4007	Opera laudata
+4008	Vinculum
+4009	Muta CSS
+4010	Totus liber
+4011	Fines fontis
+4012	Adhibe electa
+4013	Adhibe omnia
+4014	Muta indicem
+4015	Ordo legendi
+4016	Lingua libri
+4017	Involucrum
+4018	Signa propria
+4019	Sarcina
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exporta renuntiationem
+4024	Fines cognitionis
+4025	Cognitiones
+4026	Lingua electorum
+4027	Adde verbum
+4028	Neglege
+4029	Verba substituenda…
+4030	Correctio prompta
+4031	Corrige menda OCR
+4032	Exaequa typographiam
+4033	Purgatio
+4034	Optiones…
+4035	Purgatio scripti
+4036	Prius vitium
+4037	Proximum vitium
+4038	Reperta
+4039	Vitia
+4040	Gravitas
+4041	Normae
+4042	EPUBCheck
+4043	Omnia vitia
+4044	OCR
+4045	Secerne vitia
+4046	In paginas divisum
+4047	Fines membrorum
+4048	Conformatio propria
+4049	Discrepantiae OCR
+4050	Abacus quaerendi
+4051	Quaere
+4052	Plures abaci
+4053	Opus scribendi
+4054	Mutatio fontis
+4055	Emendatio
+4056	Comparatio plena
+4057	Dispositio parata
+4058	Insere ordinem
+4059	Dele ordinem
+4060	Insere columnam
+4061	Dele columnam
+4062	Ordines et columnae
+4063	Proprietates cellae
+4064	Cellae
+4065	Ordo titulorum
+4066	Proprietates tabulae
+4067	Substitue imaginem
+4068	Verba vicaria
+4069	Dispositio
+4070	I ad mentionem
+4071	Numera denuo
+4072	Muta mentionem
+4073	Muta vinculum
+4074	Aperi metam
+4075	Adhibe adversaria
+4076	Reperi in fonte
+4077	Testimonia
+4078	Redintegra
+4079	Subscriptiones et index
+4080	Nota rem indicis
+4081	Zotero
+4082	Coniunge
+4083	Renova notationes
+4084	API retis
+4085	Redintegra API retis Zotero
+4086	Seiunge API retis Zotero
+4087	Incipe comparationem
+4088	Dispositiones officinae
+4089	{0} · praesens
+4090	Comparatio trium
+4091	Officinae
+4092	{0} · praesens
+4093	Officina: {0}. Dispositio: {1}.
+4094	Adde testimonium
+4095	Index operum
+4096	Constituta indicis operum
+4097	Ratio testimoniorum
+4098	Muta testimonium
+4099	Coniunge scriptum
+4100	Seiunge testimonia
+4101	Bibliotheca Zotero
+4102	Adde ad indicem
+4103	Adde columnam post
+4104	Adde columnam ante
+4105	Adde ordinem supra
+4106	Adde ordinem infra
+4107	Ancora in {0} meta vinculorum fit. ID eius in hoc documento unum esse debet; scriptum et ID, quae circa sunt, eadem manent.
+4108	ID ancorae
+4109	Adhibe notam imam
+4110	Adhibe imaginem
+4111	Adhibe signum paginae
+4112	Delige imaginem huius libri
+4113	Primus ordo: {0}
+4114	Primum ordinem titulos columnarum fac
+4115	Ordines: {0} × columnae: {1}
+4116	Scriptum electum mentione interiore, via ab hoc loco ducta, cum meta delecta coniungitur; ipsum scriptum non mutatur.
+4117	Meta
+4118	{0} — {1}
+4119	Dele columnam tabulae
+4120	Dele ordinem tabulae
+4121	Muta subscriptionem imaginis
+4122	Muta subscriptionem tabulae
+4123	Appellatio vinculi redeuntis
+4124	Scriptum notae imae
+4125	Mentionem notae, corpus, vincula redeuntia simul crea aut muta. Adversaria suspensa recta prius separata actione adhibentur, quae rescindi potest. Conformatio intra versum et ID, quae iam sunt, servantur.
+4126	Numeri ordinem legendi sequuntur; nota saepius memorata unum numerum servat, quem vincula redeuntia ostendunt. Tolle notam ordinis, ut appellatio eius maneat. Signa sine numeris numquam mutantur.
+4127	{0}: {1} → {2} (vincula redeuntia: {3})
+4128	Mentiones ordine legendi numeratae: {0}; appellationes, quae mutantur: {1}.
+4129	Appellatio mentionis
+4130	Mentio: {0} · Nota: {1} · Mentiones huc ducentes: {2}
+4131	Verba vicaria (vacua, si imago ornamentum est)
+4132	Descriptio (title)
+4133	Delige imaginem, quae exstat, aut importa fasciculum PNG, JPEG, GIF, WebP. Constitue verba vicaria, mensuras, si vis, et descriptionem. Imagines iam relatae communibus adversariis et actis rescindendi utuntur.
+4134	Altitudo in punctis (vacua: sua sponte)
+4135	Cum imago importatur aut refertur, census EPUB renovatur et adversaria suspensa recta separata actione adhibentur, quae rescindi potest. Adversaria vitiosa imaginem importari vetant et integra manent.
+4136	Latitudo in punctis (vacua: sua sponte)
+4137	Importa fasciculum imaginis
+4138	Index in {0} hoc vocabulum iam habet (loci: {1}); hic locus proximus fit.
+4139	Nova res huius vocabuli indici in {0} additur.
+4140	Vocabulum indicis
+4141	Insere
+4142	Insere tabulam
+4143	Insere mentionem
+4144	Insere aut muta notam imam
+4145	Insere aut muta imaginem
+4146	Insere aut muta signum paginae
+4147	Insere aut muta tabulam
+4148	Liber nullas inscriptiones, imagines, tabulas, ancoras habet, quarum ID unum sit.
+4149	Insere signum vacuum, quod sententiam habet, sine spatiis et scripto conspicuo. Muta appellationem eius impressam et ID XML, quod unum esse debet. Vincula XML huius libri ad nomen mutatum simul renovantur; adversaria recta separata actione adhibentur, quae rescindi potest.
+4150	ID signi (nomen XML)
+4151	Appellatio paginae impressae
+4152	Norma probandi, quae nunc valet, elementa aut attributa huic notae imae necessaria non admittit.
+4153	Norma probandi, quae nunc valet, elementa imaginum cum attributis fontis et verborum vicariorum non admittit.
+4154	Norma, quae nunc valet, elementa aut attributa huic signo paginae necessaria non admittit.
+4155	Numera denuo
+4156	Ancora
+4157	Mentio mutua
+4158	Directio imaginis
+4159	Res indicis
+4160	Coniunge cellas
+4161	Numera notas imas denuo
+4162	Divide cellam
+4163	Tabula ex pugillaribus
+4164	Subscriptio
+4165	Columnae
+4166	Ordines, columnae, tituli, subscriptiones communibus adversariorum actis utuntur. Contenta cellarum coniunctarum, greges ordinum, titulorum coniunctiones servantur, ubi cellae manent. Cum ordo aut columna deletur, cellae cum aliis non communes tolluntur. Structurae non permissae in fonte praesto manent.
+4167	Primum ordinem titulos columnarum fac
+4168	Pone locum scribendi in particula aut inscriptione. Nova tabula XHTML post eam inseritur.
+4169	Opus tabulae
+4170	Ordines
+4171	Tabula: ordines {0}, columnae {1}; cella electa incipit in ordine {2}, columna {3}.
+4172	Pone aut tolle columnam titulorum
+4173	Pone aut tolle ordinem titulorum
+4174	Metae ID, quae in praesentibus adversariis exstant
+4175	Insere aut muta vinculum
+4176	Delige ID, quod exstat, aut scribe mentionem rei huius libri aut URL cum http, https, mailto, tel. Metae interiores cum praesentibus adversariis conferuntur. Mutationes communibus adversariis et actis rescindendi utuntur.
+4177	Mentio vinculi
+4178	#id-praesens, caput.xhtml#id-praesens aut https://example.com
+4179	Norma probandi, quae nunc valet, vincula nova aut mutata non admittit. Vinculum, quod exstat, tollere potes ita, ut scriptum et attributa auctoris serventur.
+4180	Tolle vinculum
+4181	Nota extrema inserta est; corpus eius in {0} est.
+4182	Dum area scribendi aperta est, scriptum circa notam imam mutatum est. Quae postea mutavisti, servata sunt.
+4183	Mentio notae imae, corpus, vincula redeuntia renovata sunt.
+4184	“{0}” indici in {1} additum est.
+4185	Index denuo factus est: res {0} in {1}.
+4186	Index in {1} res habebit (numero {0}). Loci notati, qui adduntur: {2}; mentiones sine loco notato, quae tolluntur: {3}.
+4187	{0}  ({1})
+4188	I ad locum
+4189	Haec res ad nullum locum notatum ducit. Servatur, ut scripta est.
+4190	Index verborum
+4191	Hic locus in praesentibus adversariis documenti {0} reperiri non potest. Corrige aut adhibe adversaria.
+4192	Loci notati
+4193	Index legitur…
+4194	Index in {1} recens est et res habet (numero {0}).
+4195	Res indicis
+4196	Liber nullum vocabulum indici notatum habet. Prius nota vocabula iusso “Nota rem indicis”.
+4197	Visne mentionem {0} tollere? Postrema huius notae mentio est; itaque corpus quoque notae in {1} deletur: “{2}”. Iusso “Rescinde” utrumque restituitur.
+4198	Visne mentionem {0} cum vinculo redeunte tollere? Corpus notae propter ceteras mentiones manet (numero {1}).
+4199	Insere indicem
+4200	Norma probandi, quae nunc valet, elementum imaginis aut attributa postulata non admittit.

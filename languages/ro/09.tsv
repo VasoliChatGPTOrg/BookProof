@@ -6,13 +6,13 @@
 2406	Înlocuiri de metadate
 2407	Pagină de metadate
 2408	Pagina imprimată următoare
-2409	Normalizare text al cărții
+2409	Normalizare text din carte
 2410	Orientare
 2411	Reguli pentru sfârșit de pagină
 2412	Numerotarea paginilor
 2413	Decalaje de pagină
 2414	Interval de pagini
-2415	Inițializare pagină avansată
+2415	Inițializare avansată a paginii
 2416	Dimensiune hârtie
 2417	Setări de paragraf la imprimare
 2418	Format PDF
@@ -132,7 +132,7 @@
 2532	Nimic nu împiedică această imprimare.
 2533	Constatări ale verificării preliminare
 2534	Ce conține imprimarea acestei revizii cu profilul curent și ce nu a putut fi imprimat așa cum indică cartea și profilul. Nu se modifică nimic.
-2535	Includere text al cărții în diagnostic
+2535	Includere text din carte în diagnostic
 2536	Notă: {0}
 2537	„Export PDF” scrie paginile cărții.
 2538	„Export PDF” scrie fețele de coală cu impoziția aplicată.
@@ -145,7 +145,7 @@
 2545	Avertisment: {0}
 2546	Dimensiunea reală presupune că ecranul își raportează corect densitatea.
 2547	verso
-2548	Paginarea are constatări: {0}.
+2548	Constatări privind paginarea: {0}.
 2549	Colile pliate au nevoie de ambele fețe, dar profilul imprimă numai pe una.
 2550	față
 2551	Imprimarea nu are pagini.
@@ -208,7 +208,7 @@
 2608	Păstrare proporții copertă
 2609	Încadrează imaginea înlocuitoare în zona de text cu proporțiile ei; dacă este dezactivată, imaginea umple zona. Pagina de copertă proprie a cărții se imprimă cu stilurile cărții.
 2610	Imagine de copertă înlocuitoare
-2611	Un fișier PNG, JPEG, GIF sau WebP de pe acest computer, folosit numai la imprimare: profilul îi păstrează calea, iar imaginea nu este copiată nici în proiect, nici în fișierul EPUB. Comanda pentru coperta cărții din spațiul de lucru „Publicare” schimbă coperta proprie a cărții.
+2611	Un fișier PNG, JPEG, GIF sau WebP de pe acest computer, folosit numai la imprimare: profilul îi păstrează calea, iar imaginea nu este copiată nici în proiect, nici în fișierul EPUB. Comanda „Copertă carte” din spațiul de lucru „Publicare” schimbă coperta proprie a cărții.
 2612	Copertă
 2613	Deplasare pe coală
 2614	Semne de tăiere și pliere
@@ -238,7 +238,7 @@
 2638	Filtrare declarații de font
 2639	Filtrare margini
 2640	Filtrare spațieri interne
-2641	Font pentru textul de bază
+2641	Font text de bază
 2642	Ligaturi la modelarea fontului
 2643	Presetare subsol
 2644	Distanță subsol
@@ -249,7 +249,7 @@
 2649	Decalaj față pe orizontală
 2650	Calibrarea imprimantei: deplasează fața fiecărei coli la imprimare, pentru a compensa locul în care o pune imprimanta. Valorile pozitive deplasează la dreapta și în jos.
 2651	Decalaj față pe verticală
-2652	Cifre romane la paginile introductive
+2652	Cifre romane la început
 2653	Pagini pe orizontală
 2654	Se folosește la impoziția N pe coală: câte pagini stau una lângă alta pe fiecare față a unei coli.
 2655	Pagini pe verticală

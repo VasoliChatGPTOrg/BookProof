@@ -1,5 +1,5 @@
-301	L’ID de fragment est ambigu dans la source cible actuelle : {0}
-302	L’ID de fragment est absent de la source cible actuelle : {0}
+301	L’ID de fragment est ambigu dans la source actuelle de la cible : {0}
+302	L’ID de fragment est absent de la source actuelle de la cible : {0}
 303	Cette ressource est en lecture seule : {0}
 304	La source déclare l’encodage « {0} », que BookProof ne peut pas lire. Enregistrez le fichier en UTF-8 ou déclarez un encodage pris en charge. Rien n’a été importé.
 305	Utilisez une référence locale explicite, sans espace au début ni à la fin.

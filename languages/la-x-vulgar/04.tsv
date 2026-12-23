@@ -1,0 +1,300 @@
+901	{0} est illu solu documentu in illa ispina.
+902	Illu documentu de sarcina non abet elementu {0}.
+903	Illu documentu de navigatione fuit mutatu ante que illa lista de paginas erat applicata; aperi illa lista de novo.
+904	Illa navigatione page-list non abet una lista ordinata de emendare.
+905	Illu documentu de navigatione fuit mutatu ante que illa tabla de contentu erat applicata. Aperi Contentu de novo.
+906	Istu EPUB non abet unu documentu de navigatione EPUB 3 de emendare.
+907	Iscribe unu identificatore; unu EPUB abet opus de unu.
+908	Iscribe unu titlu; unu EPUB abet opus de unu.
+909	«{0}» non est unu ID XML validu.
+910	Illu ID {0} est usatu de plus de una causa.
+911	{0} non se potet applicare: {1}
+912	«{0}» non est unu genere de media.
+913	Solu una causa XHTML potet essere illu documentu de navigatione.
+914	Solu una causa potet essere illu documentu de navigatione.
+915	{0} non abet unu solu valore de emendare; remanet non mutatu.
+916	{0} non potet essere vacuu; BookProof conservat illas notitias que ia sunt et non illas tollet.
+917	{0} continet caracteres que XML non potet tenere.
+918	Se potent cambiare solu imagines PNG, JPEG, GIF et WebP et tipos TrueType, OpenType, WOFF et WOFF2; {0} est {1}.
+919	Illa carta {0} non abet elementu con illu ID «{1}».
+920	Illa carta {0} non est in illu libru.
+921	Illu manifestu non abet ista carta in sua lista.
+922	Illa causa de ispina {0} non est unu documentu XHTML que se potet legere.
+923	Illa ispina nominat illa causa «{0}», que mancat in illu manifestu.
+924	Illa ispina abet {0} plus de una vice.
+925	Illu profilu activu de validatione non permittet notitias {0}.
+926	Illa sarcina fuit mutata ante que illa emendatione de manifestu erat applicata; aperi illu manifestu de novo.
+927	Illas notitias de sarcina fuerunt mutatas ante que illa emendatione erat applicata. Aperi Notitias de novo.
+928	Illu documentu de sarcina non abet elementu metadata.
+929	Unu cambiu non debet passare illu limite de 64 MiB pro una materia.
+930	Illu cambiu est {0}, magis {1} est {2}. Elige una carta de illu ipsu formatu: sic suas referentias et sua voce de manifestu remanent bonas.
+931	Illu cambiu abet illos ipsos bytes de {0}; nulla re fuit mutata.
+932	Elige como cambiu una imagine PNG, JPEG, GIF aut WebP aut unu tipu TrueType, OpenType, WOFF aut WOFF2.
+933	Illa revisione fuit mutata ante que {0} erat cambiatu. Elige illu cambiu de novo.
+934	Adiungere voce
+935	Adiungere pagina
+936	Applicare
+937	Applicare manifestu
+938	Applicare notitias
+939	Applicare lista de paginas
+940	Applicare contentu
+941	Contentu motu ad {0} con suos ligames. Disfacere illu tornat in suu locu.
+942	Illa imagine electa prendet illa proprietate EPUB de coperta; suos altros usos in illu testu et suos bytes non se mutant.
+943	Imagine de coperta
+944	Illu libru non nominat una imagine de coperta.
+945	Notitias de libru
+946	Facere de segnos de pagina
+947	Pittaciu
+948	Voce {0}: {1}
+949	Meta
+950	(sine pittaciu)
+951	{0}, gradu {1}, {2}. {3}
+952	{0} · ante illa voce precedente in illu ordine de lectura
+953	{0}
+954	{0} · ispina {1}
+955	Coperta presente: {0}
+956	Titlu
+957	Contentu de {0} adiuntu ad illa fine de {1}, et cata ligame illu sequit. Disfacere illos separat de novo.
+958	Emendare illa tabla de contentu
+959	Nome de carta
+960	Usa letteras, numeros, lineolas, lineas bassas et puntos. Una carta renominata remanet in sua teca et conservat sua fine, et cata ligame ad illa se renovat in illu ipsu passu.
+961	Importare imagine…
+962	Retragere
+963	Emenda ID, generes de media et proprietates. Unu ID mutatu se cambiat in illa ispina et in illas altras referentias de sarcina; renomina una materia per mutare suu href.
+964	ID
+965	Genere de media
+966	Proprietates
+967	Causas: {0}; con problemas: {1}.
+968	Adunare illu documentu selectu con illu sequente
+969	Adunare con documentu sequente
+970	Autore
+971	Illos valores mutatos se iscribunt in illa sarcina in unu passu, que Disfacere tollet. Cata altru elementu, attributu et refinamentu de notitias remanet, et nulla re se tollet.
+972	Identificatore
+973	Conservatos sine mutatione: {0}
+974	Lingua (BCP 47)
+975	Titlu
+976	Movere ad documentu sequente
+977	Movere ad documentu precedente
+978	Movere iosu
+979	Movere susu
+980	Movere illas massas selectas ad illu documentu sequente
+981	Movere illas massas selectas ad illu documentu precedente
+982	Altras notitias
+983	Avantiare
+984	Cata fila nominat una pagina impressa una sola vice et ducet ad suu segnu de pagina in ordine de lectura. Illa tabla de contentu et illu ordine de illa ispina non se mutant.
+985	Pittaciu de pagina
+986	Paginas: {0}; con problemas: {1}.
+987	Ligame ad segnu de pagina
+988	Tollere
+989	Tollere
+990	Coperta de libru
+991	Facere contentu
+992	Manifestu
+993	Lista de paginas
+994	Dividere ante ista massa
+995	Dividere {0} ante illa massa electa in unu documentu novu
+996	Massas de illu documentu
+997	ligames ruptos: {0}
+998	Illa minuta de {0} abet unu errore. Se mostrat suu ultimu testu validu.
+999	Illa minuta de illa sarcina non se potet legere, et se mostrat illa istructura applicata: {0}
+1000	lingua {0}
+1001	{0} in {1}
+1002	Ligames de illa carta
+1003	Problema sequente
+1004	Elige unu documentu per videre suas massas.
+1005	Illu libru non abet tabla de contentu.
+1006	Nullu ligame iunget ista carta con altra.
+1007	foras de illu ordine lineare de lectura
+1008	{0} apertu.
+1009	Vista de istructura
+1010	Tabla de contentu
+1011	Emendare manifestu
+1012	Illa revisione non abet nodos de istructura.
+1013	Vadere ad
+1014	Cartas (manifestu)
+1015	{0} — problema: {1}
+1016	Ordine de lectura (ispina)
+1017	{0}. {1}
+1018	Voces de contentu: {0}; documentos in ordine de lectura: {1}; cartas: {2}; problemas: {3}.
+1019	Istructura
+1020	{0} fuit mutatu depost illa lectura: nulla re fuit aperta.
+1021	Lectura de illa istructura de illu libru…
+1022	titlu «{0}»
+1023	Usatu de {0} ({1})
+1024	Usat {0} ({1})
+1025	Tabla de contentu
+1026	Cata voce ducet ad unu documentu de ispina aut ad una sua rubrica. Una voce potet essere ad plus unu gradu plus profunda de illa voce ante illa, et illas voces que veniunt ante illa precedente in ordine de lectura abent unu segnu. Se iscribet de novo solu illa lista toc, in unu passu que Disfacere tollet.
+1027	Includere rubricas
+1028	Illas voces veniunt de illas rubricas in ordine de ispina et se aperiunt in illu emendatore de tabla de contentu per revidere illas. Pittacios de voces que ia sunt et voces validas factas per manu remanent; nulla re se iscribet ante que applicas.
+1029	Rubricas de 1 ad {0}
+1030	Usare como coperta
+1031	›
+1032	Altros elementos: {0}
+1033	Seligere {0}
+1034	Applica aut iecta illa minuta de illu documentu de navigatione ante de emendare illa tabla de contentu.
+1035	Coperta nova: {0}.
+1036	Illa revisione fuit mutata dum eligebas illa coperta; elige illa de novo.
+1037	Illa coperta non se potet mutare.
+1038	Manifestu renovatu. Causas mutatas: {0}.
+1039	Illu manifestu non se potet mutare.
+1040	Illu manifestu non fuit mutatu.
+1041	Notitias
+1042	Notitias mutatas. Disfacere tollet illa mutatione, et Salvare illa conservat in illu proiectu.
+1043	Illas notitias non se potent mutare: {0}
+1044	Notitias non mutatas.
+1045	Aperi unu EPUB de revisione con unu documentu de navigatione per emendare sua tabla de contentu.
+1046	Lista de paginas applicata. Paginas: {0}.
+1047	Illa lista de paginas non se potet mutare.
+1048	Illa lista de paginas non fuit mutata.
+1049	Tabla de contentu mutata. Disfacere tollet illa mutatione, et Salvare illa conservat in illu proiectu.
+1050	Illa tabla de contentu non se potet mutare: {0}
+1051	Tabla de contentu non mutata.
+1052	{0} Rubricas saltatas sine ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nBytes confirmatos: {5:N0}\n\n{6}
+1054	Se potent cambiare solu imagines PNG, JPEG, GIF et WebP et tipos TrueType, OpenType, WOFF et WOFF2.
+1055	Illas materias originales sunt solu pro lectura.
+1056	Cambiare {0}
+1057	Cambiare conservat ista via, suas referentias et sua voce de manifestu; Disfacere restaurat illos bytes precedentes.
+1058	Illa materia non se potet cambiare: {0}
+1059	{0} · {1} · notitias de materia in Inspectore
+1060	{0} cambiatu. Bytes novos: {1:N0}; sua via, suas referentias et sua voce de manifestu non fuerunt mutatas. Disfacere restaurat illos bytes precedentes.
+1061	Selige una imagine aut unu tipu de illa revisione in Libru per cambiare illu.
+1062	Adiungere documentu
+1063	Tropare referentias
+1064	Movere ad ante in ordine de lectura
+1065	Movere ad depost in ordine de lectura
+1066	Tollere carta
+1067	Renominare carta
+1068	{0} adiuntu. Disfacere illu tollet de novo.
+1069	{0} motu in illu ordine de lectura. Disfacere illu tornat in suu locu.
+1070	Illa operatione de cartas non fuit applicata: {0}
+1071	{0} tollitu con sua voce de manifestu. Disfacere illu restaurat.
+1072	{0} renominatu ad {1} con cata suu ligame. Disfacere restaurat illu nome de ante.
+1073	Documentu novu
+1074	Dividere {0} ad illu cursore in unu documentu novu
+1075	{0} divisu; illu restu continuat in {1}, depost illu in ordine de lectura, et illos ligames ad ID motos illu sequunt.
+1076	Illa fonte aut illu cursore fuit mutatu dum illu documentu novu prendebat nome; nulla re fuit divisa.
+1077	Cambiare illa imagine aut illu tipu selectu
+1078	Aperi unu EPUB de revisione per emendare illas notitias de sua sarcina.
+1079	Applica aut iecta illa minuta de illu documentu de sarcina ante de emendare notitias.
+1080	Emendare notitias de libru
+1081	Adiungere unu documentu depost illu selectu
+1082	Renominare illa carta selecta
+1083	Tollere illa carta selecta
+1084	Movere illu documentu selectu ad ante
+1085	Movere illu documentu selectu ad depost
+1086	Aperi unu EPUB de revisione per adiungere, renominare, tollere aut ordinare suas cartas.
+1087	Primu selige una carta de revisione in Libru.
+1088	Ruptura de sectione
+1089	Tropare referentias ad illa carta selecta
+1090	Illas observationes nominant que mancat et ubi; nulla descriptione se inventat. Illu contrastu se probat pro illos colores que illu libru declarat; testu sine colore se contat como nigru, una pagina como alba. Proba con illos oclos testu super imagines et in colores trasparentes.
+1091	Examine de accessu. Errores: {0}, monitos: {1}.
+1092	Rubrica repetita in illu ipsu gradu
+1093	Rubrica vacua
+1094	{0} · {1} · {2} · {3}
+1095	Imagine sine testu alternu
+1096	Ligame sine testu
+1097	Testu con nimis paucu contrastu
+1098	Illa sarcina non declarat illa lingua de illu libru
+1099	Illu documentu non declarat sua lingua
+1100	Rubrica saltat unu gradu
+1101	SVG sine titlu aut pittaciu
+1102	Tabla sine cellas de testa
+1103	Totas categorias
+1104	Totas gravitates
+1105	Permittere attributos de istilu in linea
+1106	Permittere classes de istilu generatas et verificatas
+1107	Attributos
+1108	Classes
+1109	Proprietates CSS
+1110	Elementos
+1111	Notitias
+1112	Proprietates de notitias
+1113	Applicare profilu
+1114	Serrare esportatione dum illa validatione abet errores
+1115	Revisione confirmata
+1116	Revisione confirmata + examine semanticu originale
+1117	Detalios
+1118	Illu examine de illa minuta abet fallitu. {0}
+1119	Previsione de minuta · mutationes: {0} · errores: {1} · monitos: {2}
+1120	Previsione de minuta · errores: {0} · monitos: {1}
+1121	Errore
+1122	Errores
+1123	Cribrare problemas de validatione per categoria
+1124	Cribrare problemas de validatione per gravitate
+1125	Presente
+1126	Veclu
+1127	Categoria
+1128	Gravitate
+1129	Istatu
+1130	 · Probas internas de BookProof · EPUBCheck non abet cursu
+1131	Nulla observatione de accessu in illu XHTML de illu libru.
+1132	Nulla revisione validata.
+1133	Nulla revisione validata
+1134	Aperi una revisione per validare illa.
+1135	Aperire fonte de problema selectu
+1136	Aperire fonte
+1137	«{0}» in {1} continet ispatios vacuos; iscribe unu nome per linea.
+1138	Illa revisione aduc non est validata.
+1139	Examine de accessu
+1140	Circare problemas
+1141	Cribra illa tabla per testu, regla, gravitate, categoria, istatu aut locu in fonte.
+1142	Consiliu
+1143	Consilios
+1144	{0}. Activa per validare illu contentu confirmatu et aperire Validatione. Illas minutas pendentes se conservant et non sunt inclusas in ista proba.
+1145	{0} · observatione de totu illu libru
+1146	{0} · versione de proiectu {1} · errores: {2} · monitos: {3}
+1147	Errores: {0} · monitos: {1}
+1148	Minutas non validatas · ultima proba confirmata: {0}
+1149	Minutas non validatas
+1150	Validatione fallita
+1151	Validatione fallita · resultatos non paratos · {0}
+1152	Validatione fallita · resultatos non paratos
+1153	CSS
+1154	Ligames et ID
+1155	Tesseras
+1156	Notas
+1157	Examine de originale
+1158	Altru
+1159	Sarcina
+1160	Paginas
+1161	 · Minutas non validatas (pendentes: {0}, non validas: {1})
+1162	Validatione: nulla revisione
+1163	Validatione pendente
+1164	 · Minutas non validatas (pendentes: {0})
+1165	Errores: {0} · monitos: {1} · consilios: {2}
+1166	Problemas de validatione
+1167	Errores, monitos et consilios de illu contentu confirmatu. Preme Enter aut pulsa duas vices per aperire illa fonte probata. Illas minutas pendentes se conservant.
+1168	Profilu de validatione
+1169	Validatione et Esportare probant illa revisione con istu profilu. Una mutatione applicata se iscribet in istu proiectu et se salvat con illu; unu nome per linea.
+1170	Regla: {0}
+1171	Validatione vecla
+1172	 · Resultatos veclos; curre Validatione
+1173	Resultatos veclos · curre Validatione
+1174	Permittet classes de folias de istilos que BookProof abet generatas pro istilos con nome et formatura directa, si non fuerunt mutatas. Suas declarationes debent usare illas proprietates CSS que istu profilu permittet. Unu prefixu de classe solu non dat permissu.
+1175	Monitu
+1176	Monitos
+1177	Illu libru fuit mutatu depost illu examine; curre illu de novo.
+1178	Illu problema de validatione non se potet aperire: {0}
+1179	Ista observatione est de totu illu libru, sine unu solu locu in fonte. Revide sua regla et suos detalios.
+1180	Illu problema de validatione est veclu; curre Validatione et selige illa observatione presente.
+1181	Illa fonte de validatione fuit mutata; curre Validatione ante de vadere ad ista observatione.
+1182	Nullu istatu de validatione est paratu. Primu curre Validatione.
+1183	 · minutas esclusas
+1184	 · resultatos confirmatos veclos segnatos
+1185	Relatione de validatione esportata como HTML
+1186	Relatione JSON de validatione esportata · {0} · versione de proiectu {1}{2}{3}
+1187	Illa fonte aut illu resultatu de validatione fuit mutatu dum eligebas illa meta. Esporta illa relatione de novo.
+1188	Relatione de validatione esportata como testu
+1189	{0} {1}. Nulla carta fuit iscripta.
+1190	{0} {1}. Nulla carta fuit iscripta; totas illas minutas remanent pendentes.
+1191	{0} Revide illu problema selectu, qui est de totu illu libru. Nulla carta fuit iscripta.
+1192	Illa minuta fuit mutata dum se aperiebat suu errore. Tenta de novo Salvare aut Esportare con illa fonte presente.
+1193	Esportare relatione HTML de validatione
+1194	Esportare relatione de validatione como testu
+1195	Esporta como JSON illu istatu de validatione prensu; ambitu, versione, locos, resultatos veclos et minutas esclusas sunt nominatos. Istu non applicat minutas et non salvat illu proiectu.
+1196	Illa esportatione de relatione abet fallitu: {0} Tenta de novo quando es paratu.
+1197	Esportare relatione JSON de validatione
+1198	Elige una meta JSON, HTML aut de testu pro illa relatione de validatione.
+1199	Illa relatione debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+1200	Gravitate|Regla|Locu|Nuntiu|Detalios

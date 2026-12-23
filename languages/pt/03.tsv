@@ -61,7 +61,7 @@
 661	Unidades
 662	Usar espaços ao recuar
 663	Pixels de exibição
-664	Preferência de exibição {0}
+664	Preferência de exibição: {0}
 665	Quebrar linhas do código-fonte
 666	Zoom
 667	Esta seleção deve ficar dentro de um único recurso XHTML.
@@ -84,7 +84,7 @@
 684	Carregando prévia…
 685	Prévia de {0}
 686	Alteração selecionada localizada · somente no painel ativo
-687	Alteração selecionada localizada · grupo bloqueado
+687	Alteração selecionada localizada · grupo travado
 688	Rascunhos da Revisão mantidos; aplique-os ou descarte-os antes de localizar alterações aplicadas
 689	{0}: nenhuma âncora de texto visível
 690	PDF: nenhuma âncora de página determinada para esta alteração
@@ -131,7 +131,7 @@
 731	EPUB ATUAL
 732	EPUB atual
 733	Nenhum documento aberto. Escolha um recurso em Livro.
-734	{0} não carregado
+734	Não carregado: {0}
 735	Abrir {0}
 736	EPUB ORIGINAL
 737	OCR ORIGINAL

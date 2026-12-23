@@ -1,5 +1,5 @@
 1201	Ocorrências da validação
-1202	Rascunhos não validados excluídos do relatório
+1202	Rascunhos não validados que não entram no relatório
 1203	Nenhuma ocorrência na validação.
 1204	Validado em {0:u} · Versão verificada do projeto: {1} · Exportado da versão {2}
 1205	Os resultados da validação do conteúdo aplicado estão desatualizados.
@@ -276,7 +276,7 @@
 1476	Referências de {1} substituídas por {2}: {0}; Desfazer as restaura.
 1477	Substituir
 1478	Documento atual ({0})
-1479	Somente a classe do estilo escolhido muda em cada elemento correspondente. Outras classes, estilos inline e substituições locais são mantidos, e a substituição é uma única etapa de Desfazer.
+1479	Somente a classe do estilo escolhido muda em cada elemento correspondente. Outras classes, estilos inline e formatações locais são mantidos, e a substituição é uma única etapa de Desfazer.
 1480	Elementos correspondentes
 1481	Mantido: {0} · parágrafo {1} · <{2}> {3} (o estilo substituto precisa de outra tag)
 1482	Substituir estilo
@@ -286,7 +286,7 @@
 1486	Atualize o estilo compartilhado {0} ({1}) a partir dos parágrafos selecionados ({2}). Elementos que o usam em todo o livro: {3}. Somente as propriedades locais marcadas passam para o estilo; campos mistos exigem um valor explícito. As formatações locais independentes são mantidas. Cancelar deixa o livro inalterado.
 1487	O livro mudou enquanto o uso do estilo estava aberto; abra Uso do estilo novamente.
 1488	Parágrafos que usam {0}: {1}
-1489	Conta todos os elementos do livro aplicado que têm a classe de cada estilo, inclusive usos inline e elementos com várias classes. Um parágrafo sem classe de estilo usa o estilo padrão de sua tag.
+1489	Conta todos os elementos do conteúdo aplicado do livro que têm a classe de cada estilo, inclusive usos inline e elementos com várias classes. Um parágrafo sem classe de estilo usa o estilo padrão de sua tag.
 1490	Este estilo não é usado no livro.
 1491	{0} — usos: {1}
 1492	Uso do estilo aberto em {0}, parágrafo {1}.

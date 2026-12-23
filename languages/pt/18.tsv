@@ -78,10 +78,10 @@
 5178	Um espaço de trabalho chamado {0}, ou com a mesma identidade, já está guardado. Substituí-lo ou manter ambos, com um nome numerado?
 5179	Substituir
 5180	Manter ambos
-5181	Oferece nomes, atributos, classes, IDs e links XHTML ao digitar uma tag. Nada é inserido até você escolher uma sugestão; {0}+Space sempre pede sugestões.
+5181	Oferece nomes, atributos, classes, IDs e links XHTML ao digitar uma tag. Nada é inserido até você escolher uma sugestão; {0}+Espaço sempre pede sugestões.
 5182	Primeira execução no macOS: execute BookProof.sh no Terminal. Esta compilação não tem assinatura Apple Developer ID nem é autenticada pela Apple. O macOS pode descrever um aplicativo baixado sem assinatura como danificado. O inicializador verifica todos os arquivos do aplicativo no pacote e pergunta antes de remover a quarentena apenas deste BookProof.app. Aprove somente um download de origem confiável. Depois da aprovação, BookProof.app pode ser aberto normalmente.
 5183	Perfil
-5184	Configuração da página
+5184	Configuração de página
 5185	Encadernação
 5186	Colunas
 5187	Prévia
@@ -92,7 +92,7 @@
 5192	Fluxo do texto
 5193	CSS e estilos
 5194	Texto
-5195	Heurística
+5195	Heurísticas
 5196	Estrutura
 5197	Transformar
 5198	Conferência
@@ -166,7 +166,7 @@
 5266	Conteúdo CSS gerado
 5267	Conteúdo oculto
 5268	Importação
-5269	Estilo em linha
+5269	Estilo inline
 5270	Falta o link de retorno da nota de rodapé
 5271	Falta a folha de estilo
 5272	Contexto da página alterado
@@ -186,12 +186,12 @@
 5286	ANTES\n{0}\n\nDEPOIS\n{1}
 5287	Livro inteiro
 5288	Perfil inválido.
-5289	O perfil de validação ativo não permite as marcas em linha copiadas.
+5289	O perfil de validação ativo não permite as marcas inline copiadas.
 5290	{0} e mais {1}
 5291	O perfil de validação ativo não permite {0}. Edite os rascunhos ou altere o perfil explicitamente; os rascunhos foram mantidos.
 5292	Aplicar estes rascunhos introduziria {0}. Corrija os rascunhos; eles foram mantidos e o livro não mudou.
 5293	Falta {0} no perfil de validação.
-5294	A formatação em linha copiada contém uma marca incompatível.
+5294	A formatação inline copiada contém uma marca incompatível.
 5295	Cada linha de substituição precisa de exatamente três colunas separadas por tabulação.
 5296	A palavra {0} tem substituições conflitantes para {1}.
 5297	Desenhe sobre um parágrafo para adicionar tinta.

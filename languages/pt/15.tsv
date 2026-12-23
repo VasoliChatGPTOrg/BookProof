@@ -1,4 +1,4 @@
-4201	O perfil de validação ativo não permite elementos de âncora e atributos href.
+4201	O perfil de validação ativo não permite elementos de âncora nem atributos href.
 4202	O perfil de validação ativo não permite os elementos ou atributos de tabela solicitados por este comando.
 4203	O perfil de validação ativo não permite este elemento de legenda.
 4204	Esta figura ou tabela tem várias legendas. Corrija o XHTML antes de editar a legenda.
@@ -10,7 +10,7 @@
 4210	Uma imagem importada não pode ultrapassar o limite de 64 MiB por recurso.
 4211	Escolha uma imagem PNG, JPEG, GIF ou WebP.
 4212	Posicione o cursor em um parágrafo ou título do corpo do texto. A nova tabela é inserida depois desse bloco.
-4213	Selecione um único link existente para editá-lo ou selecione conteúdo em linha sem link. Links aninhados e sobrepostos não são compatíveis.
+4213	Selecione um único link existente para editá-lo ou selecione conteúdo inline sem link. Links aninhados e sobrepostos não são compatíveis.
 4214	Posicione um único cursor no corpo do texto ou selecione uma marca de página existente.
 4215	A Revisão ou os rascunhos dela mudaram durante a preparação da marca de página. Tente novamente com o código-fonte atual.
 4216	O ID da marca deve ser único no documento XHTML.
@@ -218,7 +218,7 @@
 4418	Cópia do EPUB conferido exportada; alterações mais recentes continuam não salvas
 4419	A biblioteca de estilos não foi gravada; o destino e o livro não mudaram.
 4420	Falha na validação: {0}
-4421	Aguarde a gravação do arquivo atual antes de exportar.
+4421	Aguarde a gravação de arquivo em andamento antes de exportar.
 4422	Aguarde a exportação do EPUB antes de salvar um projeto.
 4423	Aguarde a exportação do relatório antes de salvar um projeto.
 4424	Alt+
@@ -262,7 +262,7 @@
 4462	Arquivos recentes
 4463	Projetos recentes
 4464	{0} painel {1}
-4465	 Histórico aplicado mantido: cópias: {0}, {1} MiB; cópias antigas removidas: {2}. Pelo menos uma cópia é mantida, mesmo que exceda o tamanho.
+4465	 Histórico aplicado mantido (cópias: {0}, {1} MiB); cópias antigas removidas: {2}. Pelo menos uma cópia é mantida, mesmo que exceda o limite de tamanho.
 4466	refazer a última transação aplicada do livro.
 4467	Refazer edição do rascunho do documento
 4468	refazer a edição do rascunho do recurso ativo · um histórico compartilhado por Código e Visual.

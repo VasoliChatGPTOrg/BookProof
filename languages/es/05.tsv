@@ -2,7 +2,7 @@
 1202	Borradores no validados excluidos del informe
 1203	No hay hallazgos de validación.
 1204	Validado: {0:u} · Versión del proyecto comprobada: {1} · Exportado desde la versión {2}
-1205	Los resultados de la validación aplicada están desactualizados.
+1205	Los resultados de la validación del contenido aplicado están desactualizados.
 1206	Errores: {0} · Advertencias: {1}
 1207	Informe de validación de BookProof
 1208	Validar EPUB
@@ -108,7 +108,7 @@
 1308	Los estilos existentes conservan su etiqueta semántica. Cree un estilo nuevo para elegir otra etiqueta.
 1309	Familia de fuentes
 1310	Tamaño (em, pt, px, %)
-1311	Pase el puntero para previsualizar · Haga clic para aplicar
+1311	Pase el puntero para ver la vista previa · Haga clic para aplicar
 1312	Comillas angulares
 1313	Encabezado
 1314	Resaltado
@@ -165,7 +165,7 @@
 1365	Ámbito
 1366	Nombre del estilo aprobado
 1367	Propiedades quitadas: {0} · Elementos span quitados: {1} · Elementos span combinados: {2} · Reglas sin usar quitadas: {3} · Patrones consolidados: {4} · Omitidos: {5}
-1368	Los párrafos seleccionados empiezan ahora en una página nueva en los lectores paginados; Deshacer quita el salto.
+1368	Los párrafos seleccionados empiezan ahora en una página nueva en las aplicaciones de lectura paginadas; Deshacer quita el salto.
 1369	Los párrafos seleccionados se alinearon con una clase CSS reutilizable · Deshacer los restaura
 1370	No se pudo aplicar el cambio de párrafo: {0}
 1371	Estilo de párrafo aplicado · CSS reutilizable · Puede usar Deshacer
@@ -202,7 +202,7 @@
 1402	Reemplazar comillas rectas
 1403	Diseño del libro
 1404	Diseños del libro
-1405	Crear estilo de la selección
+1405	Crear estilo con la selección
 1406	Predeterminado
 1407	Exportar biblioteca de estilos
 1408	Importar biblioteca de estilos
@@ -286,7 +286,7 @@
 1486	Actualice el estilo compartido {0} ({1}) con los párrafos seleccionados ({2}). Elementos que lo usan en todo el libro: {3}. Solo se incorporan las propiedades locales marcadas; los campos mixtos requieren un valor explícito. Los ajustes locales independientes se conservan. Cancelar deja el libro sin cambios.
 1487	El libro cambió mientras el uso de estilos estaba abierto; abra de nuevo Uso de estilos.
 1488	Párrafos que usan {0}: {1}
-1489	Cuenta todos los elementos del libro aplicado que llevan la clase de cada estilo, incluidos los usos en línea y los elementos con varias clases. Un párrafo sin clase de estilo usa el estilo predeterminado de su etiqueta.
+1489	Cuenta todos los elementos del contenido aplicado del libro que llevan la clase de cada estilo, incluidos los usos en línea y los elementos con varias clases. Un párrafo sin clase de estilo usa el estilo predeterminado de su etiqueta.
 1490	Este estilo no se usa en el libro.
 1491	{0} — usos: {1}
 1492	Se abrió el uso del estilo en {0}, párrafo {1}.

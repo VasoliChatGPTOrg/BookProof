@@ -1,0 +1,300 @@
+601	Solu lectura · Fonte non valida
+602	{0} — in istu libru
+603	{0} — familia CSS generica
+604	{0} — non installatu
+605	Solu pro illa fonte activa de illu libru. Illos puntos de tela regunt illa mesura de lectura, non illos numeros de pagina impressos aut illu CSS esportatu.
+606	Applicare vista
+607	Tipu de libru
+608	Tipografia EPUB
+609	Margine de iosu
+610	Centru
+611	Codice super Figura
+612	Preferentias de Codice et Divisu
+613	Codice iuxta Figura
+614	Mesura de tipu in Codice
+615	Mesura de tipu in Codice · materia activa
+616	Scala de Codice (%) · multiplicat illa grandore de illu documentu
+617	Percentu de scala de Codice
+618	Colore CSS (#RRGGBB)
+619	Preferentias de vista de documentu
+620	Cata margine debet essere ad plus 30% de sua mesura de papiru.
+621	Activare plicatura XML/CSS
+622	Sequire CSS de libru
+623	Tipu
+624	Illuminare tesseras XML / parenteses CSS qui concordant
+625	Colomnas de retractu · Tab / Shift+Tab emendant illa minuta
+626	Iustificare
+627	Largura equale
+628	Proba neutrale
+629	Mappa de lineas pro ista materia, si illa voles. Pulsa aut usa illas sagittas per ire inter lineas de fonte sine mutare testu.
+630	Altura de papiru
+631	Largura de papiru
+632	Tipografia
+633	Tipu de lectura
+634	Margines de lectura
+635	Largura equale
+636	Unu lectore eliget illa mesura, illu ispatiu et illa largura de illu testu sine mutare unu solu byte de illu libru.
+637	1 Una nota de pede est plus pittinna de illu testu de corpu.
+638	Unu secundu paragrafu mostrat illu ispatiu inter paragrafos et como se rumpunt illas lineas in illa largura et aliniatura electas.
+639	Illa mesura de una pagina
+640	Sine gratias
+641	Sepia
+642	Con gratias
+643	Ordinationes de lectura
+644	Grandore de lectura (%)
+645	Adaptare papiru ad largura de quadru
+646	Adaptare rumpet illu testu intus in illu quadru. Una largura fixa de papiru permittet motu ad latu. Codice et PDF conservant suas dispositiones.
+647	Reponere papiru et grandore
+648	Istilu de lectura
+649	Sine gratias
+650	Con gratias
+651	Mostrare guidas de retractu
+652	Mostrare vista de fonte
+653	Mostrare vista de fonte (mappa de lineas)
+654	Dispositione divisa
+655	Dispositione divisa · fonte activa de libru
+656	Margine de susu
+657	Maxima largura de testu (px)
+658	Usa illu ipsu tipu, illa ipsa grandore et illa ipsa largura de colomna in ambos quadros Figura. Margines de puntos mostrant contentu sine pariu. Ispatios aliniant illa concordantia secura sequente. Illos istilos de illu libru et illu PDF conservant suas ordinationes.
+659	Mesura de tipu (pt)
+660	Ordinationes de tipografia uniforme
+661	Unitates
+662	Usare ispatios in retractu
+663	Puntos de tela
+664	Preferentia de vista {0}
+665	Plicare lineas de fonte
+666	Grandore
+667	Ista selectione debet remanere in una materia XHTML.
+668	Illu designu est activu: designa ubi voles super illa pagina in Figura. Elige illu ferramentu de novo per seligere testu como solitu.
+669	Illa gumma est activa: pulsa unu tractu in Figura aut trage super plus de unu per cancellare illos integros. Elige illa gumma de novo per finire.
+670	Illu designu non est activu; illu cursore seliget testu.
+671	Ic non abet tractu de incaustu de cancellare.
+672	Unu tractu de incaustu adiuntu; illu libru non fuit mutatu.
+673	Unu tractu de incaustu cancellatu.
+674	Cludere secunda vista
+675	Illa secunda vista est clausa.
+676	{0} se mostrat in una secunda vista de illa ipsa minuta.
+677	Nullu documentu est divisu.
+678	Secunda vista
+679	Codice
+680	Figura
+681	Secunda vista: {0}
+682	Secunda vista: {0} {1}, illa ipsa minuta
+683	Selige unu documentu de libru apertu per dividere illu.
+684	Illa previsione se carricat…
+685	Previsione de {0}
+686	Mutatione selecta tropata · solu quadru activu
+687	Mutatione selecta tropata · gruppu ligatu
+688	Minutas de illa Revisione conservatas; applica aut iecta illas ante de circare mutationes confirmatas
+689	{0}: nulla ancora de testu visibile
+690	PDF: nulla ancora de pagina cognita pro ista mutatione
+691	{0}: illa selectione continuat foras de istu tractu de fonte
+692	Copiare testu selectu
+693	Illu documentu fuit mutatu in altra vista; aperi de novo istu paragrafu ante de emendare illu.
+694	{0} · Illa previsione mostrat illu ultimu XHTML validu. Corrige illos errores de illa fonte per emendare de novo in Figura.
+695	Originale solu pro lectura · {0}. Selige testu per copiare illu con {1} aut con illu menu de contestu. Illu contentu de illu libru non se potet emendare ic.
+696	Seligere paragrafu
+697	Documentu activu. 
+698	{0} · {1}
+699	Cludere {0}
+700	Cludere documentu
+701	Cludere {0}, documentu {1}
+702	Illu documentu non fuit clausu: annullatu.
+703	Illu documentu non se potet cludere: {0}
+704	Cludere altras
+705	{0} clausu · materia EPUB conservata
+706	Disligare
+707	Minuta non valida, non applicata. Corrige illa fonte ante de Applicare, Salvare aut Esportare.
+708	Emendatore in totu
+709	Movere isceda ad sinistra
+710	Movere isceda ad destra
+711	{0} motu ad illa isceda {1} · minutas conservatas
+712	Fixa. 
+713	Solu lectura. Selige et copia testu.
+714	Mostrare in Materias
+715	Dividere iosu
+716	Dividere ad destra
+717	{0} fixatu ad initiu de suas iscedas
+718	{0} non est plus fixatu
+719	Illu documentu fuit mutatu dum illa questione de cludere erat aperta. Cludere fuit annullatu.
+720	Illu proiectu non fuit salvatu totu. Illu documentu remanet apertu.
+721	Minuta non applicata. Applicare renovat illu libru; Salvare conservat et illu proiectu.
+722	Disfixare isceda
+723	Attende illa fine de illa operatione presente de documentu aut de carta.
+724	Se potet emendare. Nulla minuta non applicata.
+725	Figura mostrat illu ultimu XHTML validu · Codice non validu: {0}
+726	Illa minuta non valida est conservata. Figura non illa potet cambiare; corrige Codice aut iecta tu illa minuta.
+727	Illa previsione de Figura se renovat…
+728	 · HTML auxiliare · foras de illa ispina
+729	 · Limite de capitlu
+730	Elige unu documentu
+731	EPUB PRESENTE
+732	EPUB presente
+733	Nullu documentu apertu. Elige una materia de Libru.
+734	Nullu {0} carricatu
+735	Aperire {0}
+736	EPUB ORIGINALE
+737	OCR ORIGINALE
+738	originale
+739	{0} limite de materia: {1}
+740	revisione
+741	 · Documentu de fonte
+742	Vista activa. 
+743	 (activa)
+744	Mostrare illa materia presente como codice de fonte.
+745	Previde illu libru con tipografia et colores sustentos. Aperi Codice aut Divisu pro totu XHTML et CSS. Illos programmas de illu libru non currunt in Figura.
+746	 Primu selige una materia HTML.
+747	Mostrare Codice et Figura ligatos pro illu HTML presente.
+748	Vista {0}{1}
+749	{0}{1} Mutare vista conservat illas minutas.{2}
+750	{0}: illa fonte HTML non est parata ({1})
+751	{0}: limite plus vicinu de testu concordante
+752	{0}: minuta non valida de Codice conservata
+753	Vade ad Figura aut Divisu per mostrare limites de massa.
+754	Cludere isceda de documentu presente
+755	Preferentias de vista Codice et Divisu renovatas
+756	Vista de codice: HTML XML CSS
+757	Comparare leget libros integros per totas illas cartas XHTML. Vade ad Emendare per videre solu illa materia HTML presente.
+758	Dispositione continua
+759	Carta HTML presente
+760	Vista Figura · previsione XHTML
+761	Vade ad Figura aut Divisu per mostrare formatura directa.
+762	Papiru et grandore de documentu repositos
+763	Preferentias de vista de documentu renovatas · contentu EPUB non mutatu
+764	Vista de totu EPUB
+765	Segnos de formatura
+766	Segnos de formatura asconsos; contentu de libru non mutatu.
+767	Segnos de formatura mostratos; contentu de libru non mutatu.
+768	Movere isceda de documentu presente ad sinistra
+769	Movere isceda de documentu presente ad destra
+770	Move una isceda solu inter locos non fixos.
+771	Isceda de documentu sequente
+772	Illos segnos de differentia OCR mostrant illa comparatione; vade ad Comparare.
+773	Vade ad Figura aut Divisu per mostrare segnos de differentia OCR.
+774	Aperi unu altru documentu per mutare isceda.
+775	Ascondere rupturas de pagina
+776	Rupturas de pagina como lineas simplices
+777	Rupturas de pagina como lineas rumpitas
+778	Paginas
+779	Illas paginas sunt paratas in vista Figura aut Divisu. Codice usat lineas de fonte continuas.
+780	Fixare isceda
+781	Isceda de documentu precedente
+782	Reponere papiru et grandore de documentu
+783	Primu selige una fonte de libru.
+784	Primu selige una materia de testu de illu libru.
+785	Selige una fonte EPUB per mutare suu emendatore aut illa presentatione de documentu. Illu PDF abet suos commandos de pagina.
+786	Primu selige unu documentu HTML/XHTML de illu libru.
+787	Primu selige una fonte HTML/XHTML de illu libru.
+788	Selige unu documentu de libru apertu per cludere illu.
+789	Selige unu documentu de libru apertu per mutare suu ordine.
+790	Plicare lineas
+791	Vista divisa: Codice et Figura
+792	Illa regla mesurata est parata in Figura aut Divisu.
+793	Mostrare aut ascondere regla de documentu
+794	Usa Figura aut Divisu in una fonte de libru.
+795	Ispatios vacuos
+796	Ispatios vacuos asconsos; contentu de libru non mutatu.
+797	Ispatios vacuos mostratos; contentu de libru non mutatu.
+798	Mancant illos datos de libru pro illa previsione.
+799	──── {0} · Limite de capitlu ────
+800	{0} se mostrat in sua fenestra.
+801	{0} est de novo in illu quadru de documentos.
+802	{0} se mostrat in sua fenestra. Religare illu tornat ic.
+803	Nullu documentu est in sua fenestra.
+804	Religare
+805	Trage super illas iscedas de documentu per tornare illu documentu ad illu quadru
+806	Selige unu documentu de libru apertu per disligare illu.
+807	{0} · {1}{2} · locu selectu
+808	Istu elementu non abet massa visibile in Figura. Usa Codice per videre sua fonte.
+809	Ligare aut disligare motu de Codice et Figura
+810	Codice et Figura se movent iuntos pro ista fonte
+811	Codice et Figura se movent separatos pro ista fonte
+812	Usa Divisu in una fonte de libru per ligare suos quadros Codice et Figura.
+813	Codice
+814	Figura
+815	Nullu documentu selectu
+816	Divisu
+817	Selige testu in Codice aut Figura per copiare aut taliare illu.
+818	Aperi illu paragrafu per emendare, aut usa Codice, per taliare testu.
+819	Testu selectu taliatu ad illa memoria de copias.
+820	Testu selectu copiatu ad illa memoria de copias.
+821	Memoria de copias
+822	Contentu
+823	Initiu
+824	Segnu de pagina
+825	Incollare como testu simplice
+826	Incollare ispeciale…
+827	Copiare formatura
+828	Menus retractu
+829	Plus retractu
+830	Ante…
+831	Depost…
+832	Ispatiu de paragrafu
+833	Proprietates de massa
+834	Renovare de selectione
+835	Istilu activu
+836	Mostra de istilos
+837	Mutare
+838	Tropare casos
+839	Definitiones
+840	Adunare similes
+841	Cambiare
+842	Tollere non usatos
+843	Usu de istilu
+844	Melioratione
+845	Biblioteca
+846	Mostra de temas de libru
+847	Applicare tema
+848	Proprietates de tema
+849	Definitiones de tema
+850	Importare tema
+851	Esportare tema
+852	Insertare tabla…
+853	De memoria de copias
+854	Unicode…
+855	Simbolu
+856	Insertare segnu
+857	Numeru automaticu
+858	Usare pagina PDF…
+859	Ligames
+860	Actiones de istilu
+861	Inventariu de classes
+862	{0} ia est in istu libru.
+863	Unu documentu novu abet opus de illa fine .xhtml.
+864	Illu NCX debet continere una mappa de navigatione ante que unu capitlu de bibliografia se potet ligare de illu.
+865	Illa coperta debet essere una imagine JPEG, PNG, GIF, WebP aut SVG de istu libru.
+866	Iscribe unu titlu pro illu documentu novu.
+867	Iscribe unu nome de carta sine tecas, con letteras, numeros, lineolas, lineas bassas et puntos.
+868	Iscribe illu pittaciu de illa pagina impressa.
+869	Iscribe unu pittaciu pro illa voce.
+870	Elige illu documentu aut illu fragmentu ad que illa voce ducet.
+871	Conserva illa fine {0}: illa carta conservat sic suu genere.
+872	Aperi unu EPUB de revisione per adiungere, renominare, tollere aut ordinare suas cartas.
+873	Aperi unu EPUB de revisione per emendare illas notitias de sua sarcina.
+874	Adiungere una lista de paginas abet opus de unu documentu de navigatione et de unu libru sine paginatura.
+875	Illa pagina {0} non se potet applicare: {1}
+876	Illa pagina {0} est plus de una vice in illa lista.
+877	#{0} in {1} non est unu segnu de pagina.
+878	{0} est illa meta de plus de una pagina.
+879	Una ruptura de sectione vadet inter massas de primu gradu de illu corpu, aut ad initiu aut ad fine de una, con contentu de ambos latos.
+880	Pone illu cursore in unu paragrafu, una rubrica aut altra massa, aut selige plus de una, per movere illas ad altru documentu.
+881	Voce {0} ({1}): {2}
+882	Illa voce est plus de unu gradu plus profunda de illa voce ante illa.
+883	{1} non abet elementu con illu ID {0}.
+884	{0}: «{1}» non abet ID pro unu ligame
+885	{0} non est unu documentu de contentu.
+886	{0} non est in illa ispina: illos lectores non illu tropant in illu ordine de lectura.
+887	{0} non se potet movere plus in illa ispina.
+888	{0} abet una lectura sonora de suu contentu: istu contentu non se potet movere ad unu documentu sine illa.
+889	{0} non abet unu corpu qui potet tenere contentu.
+890	{0} non est in illa ispina.
+891	{0} est illu primu documentu in illu ordine de lectura.
+892	{0} est illu ultimu documentu in illu ordine de lectura.
+893	{0} non usat {1}, de que illu contentu de {2} abet opus per remanere illu ipsu. Primu adiunge illu ibi.
+894	{0} debet conservare ad menus una massa. Aduna illos documentos per movere totas.
+895	Illu prefixu {0} abet altru sensu in {1}: istu contentu non se potet movere ibi.
+896	{0} est de illu contenitore EPUB et non se potet renominare aut tollere.
+897	Referentias que aduc nominant {0}: {1}, per exemplu de {2}. Primu muta aut tolle illas.
+898	Illas cartas de illu libru fuerunt mutatas ante que illa operatione erat applicata. Tenta de novo.
+899	{0} est illu documentu de navigatione, de que unu libru EPUB 3 abet opus.
+900	Illu documentu de navigatione non abet unu nav toc con una lista de voces.

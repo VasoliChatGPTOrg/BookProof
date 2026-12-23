@@ -2,7 +2,7 @@
 602	{0} — en este libro
 603	{0} — familia genérica de CSS
 604	{0} — no instalada
-605	Solo el origen de libro activo. Los píxeles de vista controlan la geometría de lectura, no los rótulos de página impresos ni el CSS exportado.
+605	Solo para el origen de libro activo. Los píxeles de vista controlan la geometría de lectura, no los rótulos de página impresos ni el CSS exportado.
 606	Aplicar vista
 607	Fuente del libro
 608	Tipografía del EPUB
@@ -118,7 +118,7 @@
 718	{0} ya no está fijada
 719	El documento cambió mientras se pedía confirmar el cierre. Se canceló el cierre.
 720	El proyecto no se guardó por completo. El documento sigue abierto.
-721	Borrador sin aplicar. Aplicar actualiza el libro; Guardar conserva además el proyecto.
+721	Borrador sin aplicar. Aplicar actualiza el libro; con Guardar también se guarda el proyecto.
 722	Desfijar pestaña
 723	Espere a que termine la operación actual del documento o archivo.
 724	Editable. No hay borrador sin aplicar.
@@ -291,7 +291,7 @@
 891	{0} es el primer documento del orden de lectura.
 892	{0} es el último documento del orden de lectura.
 893	{0} no usa {1}, que el contenido de {2} necesita para verse y funcionar igual. Añádalo allí primero.
-894	{0} debe conservar al menos un bloque. Combine los documentos para moverlos todos.
+894	{0} debe conservar al menos un bloque. Para mover todos los bloques, combine los documentos.
 895	El prefijo {0} significa otra cosa en {1}, por lo que este contenido no se puede mover allí.
 896	{0} pertenece al contenedor EPUB; no se puede cambiar su nombre ni quitarlo.
 897	{0} todavía tiene referencias ({1}), por ejemplo desde {2}. Cambie o quite antes esas referencias.
