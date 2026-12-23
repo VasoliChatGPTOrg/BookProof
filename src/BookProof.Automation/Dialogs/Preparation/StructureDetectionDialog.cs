@@ -127,8 +127,8 @@ public sealed class StructureDetectionDialog : TransformReviewDialog<StructureDe
     /// <summary>Lists the documents the current preview could not read, or none while it is stale.</summary>
     protected override void PreviewEnded()
     {
-        _unreadable.ItemsSource = Selection is not null && PreviewCurrent
-            ? Preview.Unreadable.Select( problem => ControlsText.Format( AutomationText.PreparationDocumentNoteRow, problem.Path, problem.Message ) ).ToArray()
+        _unreadable.ItemsSource = CurrentSelection is { } current
+            ? current.Preview.Unreadable.Select( problem => ControlsText.Format( AutomationText.PreparationDocumentNoteRow, problem.Path, problem.Message ) ).ToArray()
             : [];
     }
 

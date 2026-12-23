@@ -240,6 +240,7 @@ public sealed partial class EditingChecks
         Assert.True( buffer.Draft == before );
     }
 
+    // #478 (314f3a76e). A pointer that is held outside the pane scrolls it for as long as the drag lasts, and the range follows into the text that comes into sight.
     [ AvaloniaFact( DisplayName = "A Design drag held below the pane scrolls it, extends the range into the revealed blocks and stops at release" ) ]
     public void CheckDesignDragAutoscroll()
     {

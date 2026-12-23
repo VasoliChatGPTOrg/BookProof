@@ -367,12 +367,24 @@ public abstract partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
+    /// <summary>
+    /// Runs the jobs and the timers that are due, as the message loop of a window does. The dispatcher looks at its timers only after a job, so without one a timer waited for unrelated work: the drag
+    /// that scrolls Design (#478) went on when the recovery copy was written, ten seconds after the book was opened, and exceeded the limit on a busy machine (#414).
+    /// </summary>
+    private protected static void RunDueWork()
+    {
+        Dispatcher.UIThread.Post( static () =>
+        {
+        } );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     private protected static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = Stopwatch.StartNew();
         while ( !ready() && watch.Elapsed < UiWaitTimeout )
         {
-            Dispatcher.UIThread.RunJobs();
+            RunDueWork();
             Thread.Sleep( 1 );
         }
         if ( ready() )

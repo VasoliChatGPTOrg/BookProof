@@ -201,9 +201,6 @@
   <data name="RefreshCitationsUpToDate" xml:space="preserve">
     <value>The generated citations and bibliography already match the project style and the book’s reading order.</value>
   </data>
-  <data name="RefreshCitationsChanges" xml:space="preserve">
-    <value>Changes</value>
-  </data>
   <data name="RefreshCitationsCitationLocation" xml:space="preserve">
     <value>Citation {0} · {1}#{2}</value>
   </data>
@@ -413,9 +410,6 @@
   </data>
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Replace it with the citation</value>
-  </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Preview</value>
   </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
     <value>Add a record to see the citation.</value>
@@ -758,12 +752,6 @@
   </data>
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Sources to compare</value>
-  </data>
-  <data name="EditionComparisonOriginal" xml:space="preserve">
-    <value>Original</value>
-  </data>
-  <data name="EditionComparisonRevision" xml:space="preserve">
-    <value>Revision</value>
   </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Scan</value>

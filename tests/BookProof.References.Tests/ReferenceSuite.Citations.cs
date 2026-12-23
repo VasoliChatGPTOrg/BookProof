@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Vipl.BookProof.References.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
@@ -127,6 +128,16 @@ public sealed partial class ReferenceSuite
         } );
         var library = CitedWorks();
         var occurrence = library.Occurrences.Single();
+        var misplaced = library with
+        {
+            Occurrences = [ occurrence with
+            {
+                Anchor = occurrence.Anchor with
+                {
+                    Start = occurrence.Anchor.Start + 1
+                }
+            } ]
+        };
         SourceRejected( () => session.ChangeCitations( session.Project.Citations, library with
         {
             Items = [ library.Items[ 0 ] ]
@@ -151,22 +162,15 @@ public sealed partial class ReferenceSuite
         {
             Occurrences = [ incomplete ]
         } ) );
+        Refused( () => session.ChangeCitations( session.Project.Citations, misplaced ), ReferencesErrors.CitationAnchorChanged );
         Assert.True( session is { Dirty: false, CanUndo: false } && session.Project.Citations.Items.IsEmpty );
         var buffer = session.Open( BookSide.Revision, CitationChapter );
         const string malformed = "<html><p>";
         session.UpdateDraft( buffer, malformed );
         var version = session.ChangeVersion;
-        try
-        {
-            session.ChangeCitations( session.Project.Citations, library );
-            Assert.Fail( "A metadata transaction accepted pending invalid XHTML" );
-        }
-        catch ( BookOperationRefusedException )
-        {
-            Assert.True( buffer is { Draft: malformed, Error: not null } && session.ChangeVersion == version );
-        }
-
-        Assert.True( !session.CanUndo && session.Project.Citations.Occurrences.IsEmpty && buffer.CanUndo );
+        Refused( () => session.ChangeCitations( session.Project.Citations, misplaced ), ReferencesErrors.CitationAnchorDraftPending );
+        Assert.True( !session.CanUndo && session.Project.Citations.Occurrences.IsEmpty &&
+            buffer is { Draft: malformed, Error: not null, CanUndo: true } && session.ChangeVersion == version );
         var empty = session.Project.Citations;
         var metadataOnly = library with
         {
@@ -174,15 +178,8 @@ public sealed partial class ReferenceSuite
         };
         session.ChangeCitations( empty, metadataOnly );
         Assert.True( session.Project.Citations.Items.Length == 2 && buffer.Draft == malformed );
-        try
-        {
-            session.ChangeCitations( empty, library );
-            Assert.Fail( "A stale citation edit replaced newer metadata" );
-        }
-        catch ( BookOperationRefusedException )
-        {
-            Assert.True( session.Project.Citations.Occurrences.IsEmpty && session.HistoryCount == 1 );
-        }
+        Refused( () => session.ChangeCitations( empty, library ), ReferencesErrors.CitationLibraryChanged );
+        Assert.True( session.Project.Citations.Occurrences.IsEmpty && session.HistoryCount == 1 );
 
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.Items.IsEmpty && buffer is { Draft: malformed, Error: not null } );

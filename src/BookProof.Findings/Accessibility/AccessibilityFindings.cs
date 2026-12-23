@@ -18,10 +18,11 @@ public static class AccessibilityFindings
         try
         {
             var documents = CaptureSpine( session, book, ct );
+            var stylesheets = CaptureStylesheets( session, book );
             var excluded = book.Documents.Count - documents.Length;
             var package = book.PackagePath;
             var language = book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
-            var findings = await Task.Run( () => AccessibilityAudit.Run( documents, package, language, ct ), ct );
+            var findings = await Task.Run( () => AccessibilityAudit.Run( documents, package, language, stylesheets, ct ), ct );
             if ( !isCurrent() )
                 return null;
             ct.ThrowIfCancellationRequested();
@@ -59,5 +60,19 @@ public static class AccessibilityFindings
             documents.Add( ( document.Path, draft?.Draft ?? book.GetDocumentSource( document.Path ) ) );
         }
         return documents.DrainToImmutable();
+    }
+
+    /// <summary>The stylesheets as the reader sees them: the draft of an open one while it can be read, otherwise the book's own text.</summary>
+    private static Dictionary<string, string> CaptureStylesheets( EditingSession session, Book book )
+    {
+        var stylesheets = book.Resources.Snapshot()
+            .Where( resource => resource.Key.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) )
+            .ToDictionary( resource => resource.Key, resource => Book.Decode( resource.Value ), StringComparer.Ordinal );
+        foreach ( var buffer in session.Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true, Error: null } && stylesheets.ContainsKey( buffer.Path ) ) )
+        {
+            stylesheets[ buffer.Path ] = buffer.Draft;
+        }
+
+        return stylesheets;
     }
 }

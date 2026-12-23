@@ -1033,9 +1033,6 @@
   <data name="PrintPreviewBack" xml:space="preserve">
     <value>наличје</value>
   </data>
-  <data name="PrintPreviewBookMargins" xml:space="preserve">
-    <value>Одлучују маргине саме књиге, па текст може да стоји изван вођица маргина.</value>
-  </data>
   <data name="PrintPreviewFindings" xml:space="preserve">
     <value>Прелом има налаза: {0}.</value>
   </data>

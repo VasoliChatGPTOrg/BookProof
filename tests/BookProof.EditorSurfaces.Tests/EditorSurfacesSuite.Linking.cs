@@ -74,6 +74,8 @@ public sealed partial class EditorSurfacesSuite
 
         public void RefreshSelection() => throw new InvalidOperationException();
 
+        public void FollowCaret( SourceBuffer buffer, int offset ) => throw new InvalidOperationException();
+
         public void Moved( BookSide side, bool code ) => throw new InvalidOperationException();
 
         public void Store( ReadingPosition reading, EditorView renderer, bool logical ) => throw new InvalidOperationException();

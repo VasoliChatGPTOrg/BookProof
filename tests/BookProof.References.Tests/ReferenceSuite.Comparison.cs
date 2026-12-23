@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
@@ -306,8 +307,8 @@ public sealed partial class ReferenceSuite
         Assert.True( selections.Count == 0 && pages.SequenceEqual( [ 3 ] ) );
         Assert.True( status == string.Join( " ",
             string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonShown, "A19", ReferenceUiText.EditionComparisonScan ),
-            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceDraft, ReferenceUiText.EditionComparisonRevision ),
-            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceHidden, ReferenceUiText.EditionComparisonOriginal ) ) );
+            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceDraft, ControlsText.Revision ),
+            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceHidden, ControlsText.Original ) ) );
         visible = true;
         scan = OtherScan;
         status = await navigation.ShowAsync( choice );

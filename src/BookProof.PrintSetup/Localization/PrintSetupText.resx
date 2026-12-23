@@ -1032,9 +1032,6 @@
   <data name="PrintPreviewBack" xml:space="preserve">
     <value>back</value>
   </data>
-  <data name="PrintPreviewBookMargins" xml:space="preserve">
-    <value>The book’s own page margins decide, so the text may stand outside the margin guides.</value>
-  </data>
   <data name="PrintPreviewFindings" xml:space="preserve">
     <value>The layout has findings: {0}.</value>
   </data>

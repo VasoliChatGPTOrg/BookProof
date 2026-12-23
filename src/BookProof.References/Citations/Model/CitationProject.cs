@@ -1,4 +1,3 @@
-using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
@@ -26,13 +25,9 @@ public static class CitationProject
             updated.Validate();
             if ( expected.HasSameContent( updated ) )
                 return;
-            var revision = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
-            if ( ChangedAnchors( expected, updated ).Any( anchor => session.FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
-            {
-                throw new BookOperationRefusedException( ReferencesErrors.CitationAnchorDraftPending );
-            }
 
-            ValidateCitations( expected, updated, revision );
+            ReferenceProject.RequireCommittedAnchors( session, ChangedAnchors( expected, updated ).Select( anchor => ( BookSide.Revision, anchor ) ),
+                ReferencesErrors.CitationAnchorDraftPending, ReferencesErrors.CitationAnchorChanged );
             session.ChangeSection( expected, updated, ReferencesErrors.CitationLibraryChanged );
         }
 

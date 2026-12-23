@@ -15,6 +15,12 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     ImmutableArray<string> Findings,
     ImmutableArray<string> PageTexts )
 {
+    /// <summary>
+    /// The text area of each page as the print laid it out (#591, #688), with the margins the profile or the book's <c>@page</c> rules gave
+    /// that page; empty where a print does not say it.
+    /// </summary>
+    public ImmutableArray<PrintBox> TextAreas { get; init; } = [];
+
     /// <summary>Source blocks in reading order on each page, independent of page numbers and margins.</summary>
     public ImmutableArray<ImmutableArray<PrintPosition>> PageSources { get; init; } = [];
 

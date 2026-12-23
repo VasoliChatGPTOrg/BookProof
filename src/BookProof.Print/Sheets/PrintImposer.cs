@@ -83,7 +83,7 @@ public static class PrintImposer
                     canvas.PushTransform( pageScale );
                 }
 
-                source.Paint( index, canvas );
+                source.PaintWithBleed( index, canvas );
                 if ( !plan.Scale.IsActualSize )
                 {
                     canvas.PopTransform();

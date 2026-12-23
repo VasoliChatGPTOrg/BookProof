@@ -81,8 +81,10 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
     public bool Publish( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
         ProofingProviders? providers = null, IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )>? resolved = null )
     {
-        var ( unsuppressed, retainedIgnores ) = PrepareProofingIgnores( request, findings );
-        var open = unsuppressed.Where( finding => !request.Session.Workspace.ProofingIgnoreRules.Any( rule => rule.Matches( finding ) ) ).ToImmutableArray();
+        var retainedIgnores = RetainProofingIgnores( request );
+        var ignored = retainedIgnores.Count == 0 ? null : retainedIgnores.Select( item => item.Finding ).ToHashSet();
+        var open = findings.Where( finding => ignored?.Contains( finding ) != true &&
+            !request.Session.Workspace.ProofingIgnoreRules.Any( rule => rule.Matches( finding ) ) ).ToImmutableArray();
         // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
         var results = FindingsSnapshot.ForProofing( run, open, ( resolved ?? [] ).Where( entry => !open.Contains( entry.Diagnostic ) ) );
         if ( !registry.Publish( results ) )
@@ -119,16 +121,14 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
         return true;
     }
 
-    /// <summary>Prepares the visible findings and remaining ignores without changing the last published proofing state.</summary>
-    private ( ImmutableArray<ProofingDiagnostic> Open, HashSet<SuppressedProofingOccurrence> Retained ) PrepareProofingIgnores(
-        ProofingScope request, IReadOnlyList<ProofingDiagnostic> findings )
+    /// <summary>Keeps a remembered ignore if its source was outside this scan or its local context still matches.</summary>
+    private HashSet<SuppressedProofingOccurrence> RetainProofingIgnores( ProofingScope request )
     {
         if ( !ReferenceEquals( request.Session, _ignoredOccurrenceSession ) || _ignoredOccurrences.Count == 0 )
-            return ( [ .. findings ], [] );
+            return [];
         var sources = request.Sources.ToDictionary( source => source.Path, source => source.Text, StringComparer.Ordinal );
-        var retained = _ignoredOccurrences.Where( item => !sources.TryGetValue( item.Finding.Path, out var source ) ||
+        return _ignoredOccurrences.Where( item => !sources.TryGetValue( item.Finding.Path, out var source ) ||
             Context( source, item.Finding.Range ) == item.Context ).ToHashSet();
-        return ( [ .. findings.Where( finding => !retained.Contains( new( finding, Context( sources[ finding.Path ], finding.Range )! ) ) ) ], retained );
     }
 
     public static string? Context( string source, SourceTextRange range )

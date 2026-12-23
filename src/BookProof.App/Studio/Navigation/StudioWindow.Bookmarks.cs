@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         public bool Shows( ReadingSelection marked ) =>
             Linked.ShowsMark( marked.Buffer, Math.Min( marked.Anchor, marked.Active ), Math.Max( marked.Anchor, marked.Active ), UsesCode );
 
-        public bool HasEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
+        public bool HasEditor( SourceBuffer buffer ) => Window.Views.CodeInUse( State, buffer ) is not null;
 
         public Task<string?> RenameAsync( BookBookmark bookmark ) => Window.Dialogs.BookmarkNameAsync( Window, bookmark );
 

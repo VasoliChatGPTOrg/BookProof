@@ -4,7 +4,7 @@ using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Automation;
 
-/// <summary>Contributes the automation entry tab, shared validation and optional EPUB tools (#598).</summary>
+/// <summary>Contributes the automation entry tab, shared validation and optional EPUB tools (#598). It opens with the plan (#421).</summary>
 public sealed class AutomationWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.automation" ) );
@@ -16,6 +16,9 @@ public sealed class AutomationWorkspaceModule : IBookProofModule
             WorkMode.Edit,
             StudioRibbonTab.Automation,
             [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Epub ] ) );
+            [ StudioRibbonTab.Epub ] )
+        {
+            Panes = [ "automation" ]
+        } );
     }
 }

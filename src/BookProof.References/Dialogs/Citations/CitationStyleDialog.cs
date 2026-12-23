@@ -68,7 +68,7 @@ public sealed class CitationStyleDialog : DialogView
         var preview = new ScrollViewer
         {
             Classes = { StudioClasses.DialogScroll },
-            Content = FormFields( DialogTitle( ReferenceUiText.Preview ), _citationsHeading, _citationText,
+            Content = FormFields( DialogTitle( ControlsText.Preview ), _citationsHeading, _citationText,
                 new TextBlock
                 {
                     Text = ReferenceUiText.BibliographyLabel,

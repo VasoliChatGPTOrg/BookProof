@@ -99,6 +99,37 @@ public sealed partial class CoreSuite
         }
     }
 
+    // Issue #688, from #591 ("actual rendered CSS page-margin guides rather than profile-only approximations"): the guides of a print are those of
+    // the margins its pages were laid out with. While the profile's margins hold they are the profile's to the micrometer; once the margins are left
+    // to the book, each page has the ones the book states for it, and what is wrong with those is said of that page.
+    [ Fact( DisplayName = "The margin guides of a page are where its text was laid out, also where the book states the margins" ) ]
+    public async Task GuidesFollowTheLayout()
+    {
+        const string pageCss = "@page { margin: 10mm 12mm 14mm 16mm } @page :left { margin-left: 1mm }";
+        var book = await PrintBodyBook( pageCss, "", string.Concat( Enumerable.Repeat( "<p>Red</p>", 90 ) ) );
+        var own = await Guides( book, true );
+        Assert.Equal( new PrintBox( 16_000, 10_000, 77_000, 124_000 ), own[ 0 ].Text );
+        Assert.Empty( own[ 0 ].Problems );
+        Assert.Equal( new PrintBox( 1_000, 10_000, 92_000, 124_000 ), own[ 1 ].Text );
+        Assert.Equal( [ PrintGuideProblem.TextAreaInPrinterMargin ], own[ 1 ].Problems );
+
+        var profile = await Guides( book, false );
+        Assert.Equal( [ PrintPreviewGuides.ForPage( Profile( false ), 0, 105_000, 148_000 ).Text, PrintPreviewGuides.ForPage( Profile( false ), 1, 105_000, 148_000 ).Text ],
+            profile.Select( page => page.Text ) );
+        Assert.NotEqual( profile[ 0 ].Text, profile[ 1 ].Text );
+        return;
+
+        static PrintProfile Profile( bool documentMargins ) =>
+            PrintProfileStating( ( "paper", "A6" ), ( "orientation", "portrait" ), ( "docMargins", documentMargins ), ( "hardMargin", 3m ) );
+
+        static async Task<PrintPageGuides[]> Guides( Book book, bool documentMargins )
+        {
+            var print = await PrintEngine.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), Profile( documentMargins ), TestContext.Current.CancellationToken );
+            Assert.Equal( print.PageCount, print.TextAreas.Length );
+            return [ .. new[] { 0, 1 }.Select( page => PrintPreviewGuides.ForPage( print, Profile( documentMargins ), page ) ) ];
+        }
+    }
+
     /// <summary>A6 pages of a book with a line at the left margin and one at the right margin, and no binding gutter.</summary>
     private static async Task<PrintOutput> PrintExactMargins( string margin, string bodyCss )
     {

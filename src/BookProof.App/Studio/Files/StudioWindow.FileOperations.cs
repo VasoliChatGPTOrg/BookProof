@@ -125,7 +125,7 @@ public sealed partial class StudioWindow
     /// <summary>Returns focus to the editor that was active before the write and performs a close that waited for it.</summary>
     private void ResumeAfterFileWrite()
     {
-        if ( !_closed && State is { PdfFocused: false, Editor: EditorView.Code or EditorView.Split, ActivePath: { } path } && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
+        if ( !_closed && !State.PdfFocused && ActiveCode is { } editor )
         {
             editor.TextArea.Focus();
         }
@@ -274,7 +274,7 @@ public sealed partial class StudioWindow
 
     private void FocusActiveCode()
     {
-        if ( State.ActivePath is not { } active || !Views[ State.ActiveSide ].Editors.TryGetValue( active, out var editor ) )
+        if ( ActiveCode is not { } editor )
             return;
         Activate();
         editor.TextArea.Focus();

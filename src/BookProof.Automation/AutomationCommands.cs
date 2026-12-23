@@ -15,6 +15,14 @@ public sealed class AutomationCommands( Func<AutomationSession?> current, Func<s
         ( Export, "AutomationExport", "upload" )
     ];
 
+    internal static string StageTitle( AutomationStageKind kind ) => kind switch
+    {
+        AutomationStageKind.Css => ControlsText.Css,
+        AutomationStageKind.Html => AutomationText.AutomationKindHtml,
+        AutomationStageKind.Move => AutomationText.AutomationKindMove,
+        _ => ControlsText.Text
+    };
+
     /// <summary>Register one atomic group on the shared router. Each invocation checks the active view.</summary>
     public ImmutableArray<string> Register<T>( CommandRegistry<T> router, Func<Task> dryRun, Func<Task> apply, Func<Task> import, Func<Task> export )
         where T : ICommandDeclaration => router.RegisterGroup( () =>

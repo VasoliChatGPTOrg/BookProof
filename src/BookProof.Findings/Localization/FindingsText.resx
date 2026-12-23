@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="AccessibilityAuditLimits" xml:space="preserve">
-    <value>Findings name what is missing and where; no description is invented. Color contrast is not checked.</value>
+    <value>Findings name what is missing and where; no description is invented. Contrast is checked for the colors that the book states; text without one counts as black, a page as white. Check text over images and in see-through colors by eye.</value>
   </data>
   <data name="AccessibilityAuditSummary" xml:space="preserve">
     <value>Accessibility audit: {0} error(s), {1} warning(s).</value>
@@ -26,6 +26,9 @@
   </data>
   <data name="AccessibilityLinkWithoutText" xml:space="preserve">
     <value>Link without text</value>
+  </data>
+  <data name="AccessibilityLowContrast" xml:space="preserve">
+    <value>Text with too little contrast</value>
   </data>
   <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
     <value>The package declares no book language</value>

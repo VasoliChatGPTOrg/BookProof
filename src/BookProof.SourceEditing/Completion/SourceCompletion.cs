@@ -15,17 +15,42 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
     public static SourceCompletionCatalog Capture( Book book, ValidationProfile profile, string path )
     {
         profile.ValidateConfiguration();
-        var documents = book.AllDocuments.Where( d => d.Path != path ).ToArray();
+        List<string> classes = [ .. profile.AllowedClasses ];
+        var seen = classes.ToHashSet( StringComparer.Ordinal );
+        List<CompletionTarget> targets = [];
+        List<string> embeddedStyles = [];
+        foreach ( var document in book.AllDocuments.Where( document => document.Path != path ) )
+        {
+            foreach ( var element in document.Dom.All )
+            {
+                foreach ( var name in element.ClassList )
+                {
+                    if ( seen.Add( name ) )
+                    {
+                        classes.Add( name );
+                    }
+                }
+                if ( element.Id is { Length: > 0 } id )
+                {
+                    targets.Add( new( document.Path, id ) );
+                }
+                if ( element.LocalName == HtmlTags.Style )
+                {
+                    embeddedStyles.Add( element.TextContent );
+                }
+            }
+        }
+
         return new( [ .. profile.AllowedElements ],
             [ .. profile.AllowedAttributes ],
-            [ .. profile.AllowedClasses.Concat( documents.SelectMany( d => d.Dom.All ).SelectMany( e => e.ClassList ) ).Distinct( StringComparer.Ordinal ) ],
+            [ .. classes ],
             [ .. book.Resources.Keys ],
-            [ .. documents.SelectMany( d => d.Dom.All.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( d.Path, e.Id! ) ) ) ],
+            [ .. targets ],
             [
                 .. book.GetResourceCatalog()
                     .Where( r => r.Group == ResourceGroup.Styles )
                     .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
-                    .Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) )
+                    .Concat( embeddedStyles )
             ],
             IsStylesheet( book, path ) );
     }

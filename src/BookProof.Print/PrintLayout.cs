@@ -20,6 +20,9 @@ public sealed record PrintPage( int Index, double WidthPoints, double HeightPoin
     /// in its margins. Each is empty where the page has none.
     /// </summary>
     public PrintRunningPage Running { get; init; } = new( "", "", "" );
+
+    /// <summary>Where the engine laid out the content of the page (#688): inside the margins the profile or the book's <c>@page</c> rules gave it.</summary>
+    public PrintRect TextArea { get; init; }
 }
 
 /// <summary>What a finding reports about the print layout of a book.</summary>

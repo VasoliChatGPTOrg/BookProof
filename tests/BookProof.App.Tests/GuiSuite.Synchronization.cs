@@ -72,7 +72,7 @@ public abstract partial class GuiSuite
         var watch = Stopwatch.StartNew();
         while ( watch.Elapsed < duration )
         {
-            Dispatcher.UIThread.RunJobs();
+            RunDueWork();
             Thread.Sleep( 1 );
         }
     }

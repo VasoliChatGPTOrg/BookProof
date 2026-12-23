@@ -50,6 +50,15 @@ public sealed partial class ReferenceChecks
             SaveCapture( dialog, "zotero-update-records.png" );
             Assert.True( ReferenceEquals( saved, session.Project.Citations ) && session.HistoryCount == history, "Showing the comparison changed the project" );
 
+            var status = studio.GlobalStatus.Text;
+            dialog.Close();
+            Pump( command );
+            Assert.Equal( status, studio.GlobalStatus.Text );
+            Assert.Same( saved, session.Project.Citations );
+            Assert.Equal( history, session.HistoryCount );
+
+            ( dialog, command ) = OpenViewDialog<ZoteroMetadataDialog>( studio, "zotero-update-records" );
+            update = Find<Button>( dialog, "ZoteroMetadataUpdate" );
             update.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var items = session.Project.Citations.Items;
