@@ -56,7 +56,7 @@ public sealed record PrintLineHeightFloor( decimal Factor )
     /// A line height value as a factor of the element's font size: a unitless number, a percentage or an <c>em</c> length;
     /// null for every other value, which is not compared.
     /// </summary>
-    public static decimal? FactorOf( string value )
+    private static decimal? FactorOf( string value )
     {
         ArgumentNullException.ThrowIfNull( value );
         var ( number, unit ) = Split( value.Trim() );

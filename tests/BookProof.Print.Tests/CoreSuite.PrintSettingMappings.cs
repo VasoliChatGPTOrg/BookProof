@@ -10,7 +10,7 @@ public sealed partial class CoreSuite
     // packages. Its assertions are unchanged.
     // Issue #443 (engine-not-applied status; no fake effect): a field the print does not apply must say so and name the
     // issue that builds it, and a field it applies must not. The registry's marks are checked against the keys the
-    // existing engine mappings read, less those they read only to report as not applied, so a mark cannot drift from
+    // existing engine mappings read. #675 removed the empty PDF exclusion list, so a mark cannot drift from
     // what a print does when a mapping gains or loses a setting. Issue #595 (printIndex applied, no fake effect): the
     // printed index reads printIndex, so the setting is applied and its notice is gone.
     // Issue #593 (coverFile, coverAspect, preferSourceCover, sort and rating fields), changing this check of 7a2514ab:
@@ -53,7 +53,7 @@ public sealed partial class CoreSuite
             PrintImpositionSettings.SettingKeys,
             PrintOutputRange.SettingKeys,
             PrintJobDefaults.SettingKeys ];
-        var applied = mappings.SelectMany( keys => keys ).Except( PrintPdfSettings.UnappliedKeys, StringComparer.Ordinal ).ToHashSet( StringComparer.Ordinal );
+        var applied = mappings.SelectMany( keys => keys ).ToHashSet( StringComparer.Ordinal );
         // A toggle that hands an applied setting to the book or the device takes effect through the resolver.
         applied.UnionWith( PrintSettingRegistry.All.Where( definition => applied.Contains( definition.Key ) ).SelectMany( definition => new[] { definition.YieldsToDocumentWhen, definition.YieldsToDeviceWhen } ).OfType<string>() );
         var marked = PrintSettingRegistry.All.Where( definition => definition.Printed ).Select( definition => definition.Key ).ToHashSet( StringComparer.Ordinal );

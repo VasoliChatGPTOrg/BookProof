@@ -31,7 +31,8 @@ reported 106 findings at d86f532b5. Counts below describe that report.
 
 | Runner | Requested work |
 | --- | --- |
-| Fable / Claude-B | PrintModel (36), Print (9), PrintSetup (8). Preserve persisted profile compatibility. |
+| Fable / Claude-B | Print (9), PrintSetup (8). |
+| Codex | [PrintModel (36)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013373711), including the cover and setting-mapping assertions in Print.Tests. |
 | Opus | References (19), PdfEvidence (1). Check public provider and native consumers before narrowing access. |
 | Codex | Changes for the other 33 are on main through 46edd41c5. Verify them in the next whole-source review and coordinate #675 integration. |
 
