@@ -1,0 +1,300 @@
+3001	Das Projekt enthält einen doppelten Archiveintrag: {0}
+3002	Das Projekt enthält einen nicht kanonischen Archivpfad: {0}
+3003	Das Projekt überschreitet die zulässige entpackte Größe.
+3004	Das Projektmanifest enthält ein doppeltes Feld: {0}
+3005	Das Projektmanifest ist bei {0} inkompatibel oder fehlerhaft. Das Projekt wurde weder geöffnet noch geändert.
+3006	Die Seitenzuordnung des Projekts enthält einen Kalibrierungsanker mit dem Wert null. Das Projekt wurde weder geöffnet noch geändert.
+3007	Der Prüfstatus des Projekts fehlt oder ist ungültig (Options, Profile, Mapping oder Reviewed). Das Projekt wurde weder geöffnet noch geändert.
+3008	Das Validierungsprofil des Projekts ist ungültig: {0} Das Projekt wurde weder geöffnet noch geändert.
+3009	Die Projektversion fehlt oder ist ungültig. BookProof unterstützt die Projektversionen 1 und 2.
+3010	Die Projektversion {0} wird nicht unterstützt. Dieses BookProof unterstützt die Versionen 1 und 2. Öffnen Sie das Projekt mit einer kompatiblen BookProof-Version; die Datei und der aktuelle Arbeitsbereich sind unverändert.
+3011	Der Quelltext wurde nach der Vorschau geändert. Öffnen Sie eine neue Vorschau, bevor Sie Bearbeitungen anwenden.
+3012	Das Original ist schreibgeschützt.
+3013	Das Projektmanifest muss ein JSON-Objekt sein.
+3014	Die Revision wurde beim Anwenden der Entwürfe geändert; versuchen Sie es mit dem aktuellen Buch erneut.
+3015	Die Revision muss ein EPUB sein.
+3016	Die Sitzung wurde beim Wiederherstellen des Verlaufs geändert. Ihre aktuelle Arbeit bleibt erhalten.
+3017	Nicht unterstützte Andockeinstellungen; sichere Standardwerte für die Werkzeuge wurden wiederhergestellt. Speichern Sie eine Kompatibilitätskopie.
+3018	Nicht unterstütztes gespeichertes Layout des Arbeitsbereichs; für dieses Layout wurden sichere Standardwerte wiederhergestellt.
+3019	Nicht unterstützte Version der Einstellungen des Arbeitsbereichs; die Standardansichten wurden wiederhergestellt.
+3020	Die Einstellungen des Arbeitsbereichs konnten nicht vollständig wiederhergestellt werden. Speichern Sie eine Kompatibilitätskopie unter einem anderen Dateinamen; das ursprüngliche Projekt muss unverändert bleiben.
+3021	Autokorrektur für eingegebene Wörter aktivieren
+3022	Auch vor eingegebenen Satzzeichen korrigieren
+3023	Geben Sie eine Regel je Zeile ein: Sprache, Ausgangswort und Ersetzung, durch Tabulatoren getrennt.
+3024	Diese Einstellungen gelten für dieses Projekt und seine eigene Ersetzungsliste.
+3025	Groß-/Kleinschreibung des gefundenen Wortes beibehalten
+3026	Integrierte OCR-Diagnose
+3027	Für {0} ist keine Grammatikprüfung verfügbar.
+3028	Prüfen Sie jeden Vorschlag im Kontext, bevor Sie unbekannte Namen oder Begriffe bearbeiten.
+3029	Keine Wörter mit gemischten Schriftsystemen gefunden.
+3030	In diesem Bereich wurden keine möglichen OCR-Fehler gefunden.
+3031	Es gibt keine gespeicherten oder temporären Ausnahmen der Textprüfung.
+3032	{0} · {1} · {2} · {3}
+3033	Prüfen Sie diese möglichen OCR-Fehler in ihrem Quellkontext.
+3034	Aktivieren Sie die OCR-Prüfung in den Optionen der Textprüfung, um OCR-Prüfungen auszuführen.
+3035	Möglicher OCR-Zeilenumbruch
+3036	Mögliche Verwechslung ähnlicher Zeichen verschiedener Schriftsysteme
+3037	Möglicherweise doppelter Text
+3038	Prüfungen in einem Durchlauf der Textprüfung
+3039	Standardprüfbereich
+3040	Dieses Wörterbuch enthält den Begriff für die ausgewählte Sprache bereits.
+3041	Zu exportierende Einträge: {0}.
+3042	Dieses Wörterbuch hat keine Einträge zum Exportieren.
+3043	Doppelte Einträge in der Datei: {0}. Vorhandene Einträge: {1}. Neue Einträge: {2}.
+3044	Sprache {0} · {1} · Einträge: {2}
+3045	Neuer Eintrag
+3046	Eintrag entfernen
+3047	Geltungsbereich des Wörterbuchs
+3048	Begriff
+3049	Eintrag speichern
+3050	Wählen Sie eine Ausnahme aus, um ihre Quelle zu finden oder sie zu entfernen.
+3051	{0} · Projekteinträge: {1} · Persönliche Einträge: {2}
+3052	Wählen Sie die Sprachkürzel aus, die die automatische Textprüfung in diesem Projekt berücksichtigen soll.
+3053	Präsentationsligaturen
+3054	OCR-Prüfung
+3055	Rechtschreibung und Grammatik werden übersprungen, wenn ihre Prüfmodule nicht verfügbar sind.
+3056	Wörterbücher der Prüfmodule sind schreibgeschützt.
+3057	Deaktiviert
+3058	{0} · {1}\n{2} → {3}
+3059	Alle Sprachen
+3060	Wählen Sie aus, welche Diagnoseregeln in diesem Projekt für alle Sprachen oder für eine bestimmte Sprache ausgeführt werden.
+3061	Mögliche Befunde: {0}.
+3062	Ausgewählter Bereich wird geprüft
+3063	Diese Einstellungen werden mit dem Projekt gespeichert.
+3064	Alle Ausnahmen entfernen
+3065	Ausgewählte Ausnahme entfernen
+3066	Möglicherweise wiederholte Passagen ({0})
+3067	Befund verwerfen
+3068	{0} · Erster Versatz {1} · Wiederholter Versatz {2}
+3069	Zum ersten Vorkommen gehen
+3070	Zur wiederholten Passage gehen
+3071	Keine weiteren Befunde zu doppeltem Text
+3072	Autokorrektur-Optionen
+3073	Ersetzungslisten der Autokorrektur
+3074	Prüfen
+3075	Ligaturen im Bereich bereinigen
+3076	Grammatik
+3077	Wörterbücher verwalten
+3078	Ausnahmeliste verwalten
+3079	Sprachen verwalten
+3080	Gemischte Alphabete
+3081	OCR-Prüfungen
+3082	OCR-Fehler
+3083	Persönliches Wörterbuch
+3084	Projektwörterbuch
+3085	Optionen der Textprüfung
+3086	Regeln der Textprüfung
+3087	Wiederholter Text
+3088	Alle passenden Befunde ersetzen
+3089	Rechtschreibung
+3090	{0} · Schriftsysteme {1} · Vorschlag {2} · Quelltextversatz {3}
+3091	Keine sichere Ersetzung
+3092	Kein Rechtschreibwörterbuch für {0}. Legen Sie eine .bookproofdict-Datei für diese Sprache in {1} ab.
+3093	Wörterbücher
+3094	Typografie
+3095	Befunde filtern
+3096	Zeigt nur die Befunde, deren Text, Beleg, Datei oder Vorschlag diesen Text enthält; „Vorheriger“ und „Nächster“ folgen der gefilterten Liste.
+3097	Für diesen Befund gibt es keine automatische Ersetzung.
+3098	{0} ({1})
+3099	{0} · Zeichen {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Sprache {2}\n{3}\nVorschlag: {4}
+3103	Zeile {0}, Spalte {1}
+3104	{0} · Textprüfung eines einzelnen Buches anhand von Wörterbüchern und Regeln; ein Vergleichsbuch ist nicht nötig.
+3105	Führen Sie „Prüfen“ aus, um die Befunde der Textprüfung für die aktuelle Revision zu erhalten.
+3106	Angenommen
+3107	Ignoriert
+3108	Vorschläge
+3109	Wählen Sie die Ersetzung aus, die auf den ausgewählten Befund und die übereinstimmenden Befunde angewendet werden soll.
+3110	Kein Vorschlag der Textprüfung ausgewählt
+3111	Bedienfeld mit Befunden der Textprüfung
+3112	Offen
+3113	Das persönliche Wörterbuch wurde geändert. Öffnen Sie es erneut, bevor Sie Bearbeitungen speichern.
+3114	Befunde
+3115	Angewendete Ersetzungen der Textprüfung: {0}.
+3116	Alle aufgeführten Vorschläge annehmen
+3117	Durch Vorschlag der Textprüfung ersetzen
+3118	Quellkontext
+3119	Ausgewählter Text
+3120	Die importierte Ersetzungsliste muss in UTF-8 codiert sein.
+3121	Alle aufgeführten Ausnahmen der Textprüfung entfernen?
+3122	Diese Ausnahme der Textprüfung entfernen? {0}
+3123	Für diese Ausnahme wurde keine aktuelle Stelle im Quelltext gefunden.
+3124	Wörterbuch nach {0} exportiert.
+3125	Importierte Wörterbucheinträge: {0}.
+3126	Begriff zum Wörterbuch hinzugefügt.
+3127	Die entfernten Befunde können bei der nächsten Prüfung wieder erscheinen.
+3128	{0} · {1} · {2} · {3}
+3129	Sitzung · {0} · {1} bei {2}
+3130	Eingegebenes Wort korrigieren
+3131	Wählen Sie ein Ziel mit der Endung .bookproofdict aus.
+3132	Übereinstimmung von Subjekt und Verb in „{0}“. Vorgeschlagenes Verb: „{1}“.
+3133	Wählen Sie eine unterstützte BookProof-Wörterbuchdatei aus.
+3134	Wählen Sie für das Wörterbuch ein anderes Ziel als das Projekt und seine Eingabedateien.
+3135	Die Wörterbuchdatei ist leer oder überschreitet die Größenbeschränkung.
+3136	{0} → {1}
+3137	Wählen Sie einen einzelnen Begriff innerhalb einer Sprache aus.
+3138	„{0}“ fehlt im installierten Rechtschreibwörterbuch.
+3139	Doppeltes Leerzeichen
+3140	{0}: „{1}“ → „{2}“
+3141	Fehlendes geschütztes Leerzeichen vor Satzzeichen
+3142	Leerzeichen vor Satzzeichen
+3143	Kein Befund der Textprüfung entspricht diesem Filter.
+3144	Dieses Vorkommen wird in dieser Sitzung ignoriert.
+3145	Übereinstimmende Befunde für „{0}“ in {1} innerhalb von {2} ignorieren?
+3146	Die Ausnahmeregel wurde in diesem Projekt gespeichert.
+3147	Live-Prüfung des geänderten Quelltexts
+3148	Diesen Bereich von Prüfungen ausschließen
+3149	Dieser Bereich ist in diesem Projekt von der Textprüfung ausgeschlossen.
+3150	Für diesen Bereich gilt wieder die geerbte Textprüfung.
+3151	Geerbte Textprüfung wiederherstellen
+3152	Auswahl von der Textprüfung ausschließen
+3153	Die Live-Prüfung ist angehalten, weil der Entwurf ungültig ist.
+3154	Warten auf gültigen Revisionstext für die Prüfung.
+3155	Dieser Befund ist bereits angenommen oder wird ignoriert.
+3156	Das Original und das PDF sind schreibgeschützt. Gehen Sie zum Befund in der Revision, um ihn zu korrigieren oder zu ignorieren.
+3157	Alle ignorieren
+3158	Einmal ignorieren
+3159	Wählen Sie zuerst einen Befund der Textprüfung aus.
+3160	Live-Prüfung
+3161	Vorheriger Befund
+3162	Nächster Befund
+3163	Typografieprüfungen
+3164	Durch Befunde der Textprüfung navigieren
+3165	Inhaltsverzeichnis
+3166	Cover
+3167	Autor
+3168	Entwürfe
+3169	Kennung
+3170	Revision
+3171	Titel
+3172	ungültige Entwürfe: {0}; korrigieren oder verwerfen Sie sie
+3173	im Navigationsdokument aufgeführt
+3174	fehlt
+3175	alle Änderungen sind angewendet
+3176	geänderte Entwürfe: {0}; der Export wendet sie an
+3177	die Ergebnisse beschreiben die übernommene Revision, nicht die geänderten Entwürfe: {0}
+3178	Fehler, die den Export verhindern: {0}
+3179	aktuell, ohne Fehler oder Warnungen
+3180	Fehler: {0}; das Profil lässt den Export zu
+3181	fehlgeschlagen: {0}
+3182	noch nicht ausgeführt
+3183	veraltet; führen Sie sie erneut aus
+3184	aktuell, Warnungen: {0}
+3185	Beachten
+3186	Verhindert den Export
+3187	Bereit
+3188	Der Export ist möglich. Zu beachtende Punkte: {0}.
+3189	Der Export ist nicht möglich. Punkte, die ihn verhindern: {0}.
+3190	Prüfungen vor der Veröffentlichung
+3191	Veröffentlichungsreife
+3192	Was die Revision enthält und was ihr für den Export noch fehlt. Verhindernde Punkte stoppen den EPUB-Export; die übrigen sollten Sie vor der Veröffentlichung ansehen. Hier wird nichts geändert.
+3193	Die Publikation ist bereit für den Export.
+3194	{0} · {1}: {2}
+3195	Ausgewähltes klären
+3196	Bedienfeld „Publikation“
+3197	{0} · {1} · Kapitel: {2}. Stand der übernommenen Revision; ausstehende Entwürfe: {3}. {4}
+3198	Veröffentlichungsreife: {0}
+3199	Publikation
+3200	Veröffentlichen
+3201	Preflight
+3202	EPUBCheck
+3203	Druck/PDF
+3204	Exportieren
+3205	Farbe
+3206	Blau
+3207	Grün
+3208	Rosa
+3209	Gelb
+3210	Annotierter Text: „{0}“
+3211	Notiz
+3212	Name des Lesezeichens
+3213	Vollbildlesen beenden
+3214	Lesewerkzeuge
+3215	Zur Quellseite gehen
+3216	Geben Sie eine Farbe als #RRGGBB und eine Breite von {0} bis {1} ein.
+3217	Farbe und Breite konnten nicht gespeichert werden.
+3218	Bernsteinfarben
+3219	Blau
+3220	Farbe als #RRGGBB
+3221	Grün
+3222	Rot
+3223	Werkzeug
+3224	Freihand ({0})
+3225	Marker
+3226	Bild
+3227	Freihandzeichnung an „{0}“ geöffnet.
+3228	Stift
+3229	Bleistift
+3230	Freihandzeichnung an „{0}“ entfernt; „Rückgängig“ stellt sie wieder her.
+3231	Text unter der Freihandzeichnung
+3232	Einstellungen für Stift und Marker
+3233	Linienbreite
+3234	Lesezeichen umbenennen
+3235	Das Lesezeichen behält seine Stelle in {0}. Ein leerer Name stellt den Text an der Lesezeichenstelle wieder her.
+3236	Notiz hinzufügen
+3237	Freihand
+3238	Seitenbezeichnung
+3239	Quellseiten
+3240	Das Buch hat keine Seitenliste; die Seiten stammen aus seinen Seitenmarken.
+3241	Die Seiten stammen aus der Seitenliste des Buches.
+3242	Einträge der Seitenliste, die ins Leere führen und nicht aufgeführt sind: {0}.
+3243	Lesezeichen filtern
+3244	Lesezeichen
+3245	„{0}“ annotiert; das Buch ist unverändert.
+3246	Der annotierte Text kommt mehrmals vor; das nächstgelegene Vorkommen ist ausgewählt.
+3247	Annotation zu „{0}“ aktualisiert.
+3248	Annotationen durchsuchen
+3249	Annotation zu „{0}“ geöffnet.
+3250	Annotation zu „{0}“ entfernt.
+3251	Der annotierte Text „{0}“ ist in {1} nicht mehr vorhanden.
+3252	Lesezeichen hinzugefügt: {0}
+3253	mehrere Treffer
+3254	Mehrere Stellen in {1} entsprechen „{0}“; die nächstgelegene ist ausgewählt, und das Lesezeichen ist unverändert.
+3255	{0}, aus {1}
+3256	{0} – {1} · {2}
+3257	{0} – {1}
+3258	Text fehlt
+3259	verschoben
+3260	Lesezeichen entfernt: {0}
+3261	Lesezeichen umbenannt: {0}
+3262	Der Text zum Lesezeichen „{0}“ ist in {1} nicht mehr vorhanden.
+3263	{0} %
+3264	Lesefortschritt: {0} % des Buches · {1}
+3265	Lesefortschritt: Öffnen Sie ein Dokument der Lesereihenfolge
+3266	Lesezeichen hinzufügen
+3267	Annotationen
+3268	Annotation bearbeiten
+3269	Zur Annotation gehen
+3270	Zum Lesezeichen gehen
+3271	Annotation entfernen
+3272	Lesezeichen entfernen
+3273	Annotationen anzeigen
+3274	Der Arbeitsbereich wird wieder angezeigt.
+3275	Vollbildlesen: Bewegen Sie den Mauszeiger an den oberen Rand, um das Menüband anzuzeigen; Esc stellt den Arbeitsbereich wieder her.
+3276	Notizen in beiden Rändern
+3277	Notizen im linken Rand
+3278	Kein Notizrand
+3279	Notizen im rechten Rand
+3280	Notizränder
+3281	Breite des Notizrands
+3282	Spalten
+3283	Automatische Spalten
+3284	Spalten: {0}
+3285	Eine Spalte
+3286	Spalten an Quellseiten umbrechen
+3287	Wählen Sie zuerst mehrere Spalten oder automatische Spalten aus.
+3288	Im Inhalt zurück
+3289	Im Inhalt vorwärts
+3290	Freihandstriche radieren
+3291	Mit Marker zeichnen
+3292	Mit Stift zeichnen
+3293	Mit Bleistift zeichnen
+3294	Nächste Quellseite
+3295	Vorherige Quellseite
+3296	Buchanfang
+3297	Buchende
+3298	Nächstes Kapitel
+3299	Nächste Überschrift
+3300	Nächste Bildschirmseite

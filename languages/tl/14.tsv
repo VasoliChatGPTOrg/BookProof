@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Susunod na nakikitang pagbabago ({0})
+3903	Walang napiling pagbabago
+3904	Nakabinbin
+3905	Nakaraang nakikitang pagbabago ({0})
+3906	Kinokopya ang teksto ng Orihinal sa rebisyon (Orihinal → Rebisyon); hindi kailanman nagbabago ang Orihinal.
+3907	I-restore ang orihinal
+3908	Nasuri
+3909	I-link ang pag-scroll ng Code at Disenyo
+3910	I-link ang mga viewport sa loob ng source na ito. Pinapanatili ang dalawang posisyon kapag binago ang kagustuhang ito.
+3911	I-sync
+3912	{0} · {1}. {2}
+3913	Inihahanay ng I-sync ngayon mula sa aktibong pane. Nananatiling hiwalay ang mga hindi kasamang pane.
+3914	Naka-lock
+3915	Manwal
+3916	I-sync ngayon
+3917	Ihanay ang mga napiling source mula sa aktibong pane.
+3918	Mga opsyon sa pag-sync
+3919	A=A
+3920	Mga pagbabago: {0} · lokal na pagproseso
+3921	Wala nang natatanging anchor sa orihinal ang napiling pagbabago. Pumili ng kasalukuyang pagbabago.
+3922	Awtomatikong sumusunod ang pag-navigate sa napiling source.
+3923	Nananatiling hiwalay ang mga posisyon hanggang sa I-sync ngayon.
+3924	Pag-sync: {0} · {1}
+3925	Grupo ng pag-sync: {0} · nananatiling hiwalay ang mga hindi kasamang pane
+3926	Dahan-dahang dumudulas ang mga naka-sync na pane papunta sa sipi ng nangungunang pane.
+3927	Agad na ipinapakita ng mga naka-sync na pane ang sipi ng nangungunang pane.
+3928	Nasuri: {0} / {1}
+3929	Pumili ng destinasyong .json para sa ulat ng pagsusuri ng paghahambing.
+3930	Dapat iba ang path ng ulat ng pagsusuri ng paghahambing sa orihinal, rebisyon, PDF o input ng proyekto.
+3931	Nagbago ang paghahambing habang pinipili ang destinasyon; i-export muli ang ulat ng pagsusuri.
+3932	Na-export ang ulat ng pagsusuri. Mga pagkakaiba: {0} (hindi pa nalulutas: {1}, nasuri: {2}, nilaktawan: {3}, na-restore: {4}).
+3933	Mga source file na magkaiba: {0}.
+3934	Magkapareho ang mga source ng XHTML at CSS.
+3935	Pagbabago 1 ng 24 · Pagwawasto ng OCR
+3936	Pagpalitin ang mga pane ng teksto
+3937	Ilapat ang pagwawasto at sumunod
+3938	Ihambing ang mga talababa at tala sa dulo
+3939	Ihambing ang pangunahing teksto
+3940	Ihambing ang pangunahing teksto at mga talababa
+3941	Unang nakikitang pagbabago
+3942	Huling nakikitang pagbabago
+3943	Walang pagbabagong tugma sa mga kasalukuyang filter.
+3944	Magbukas ng orihinal at rebisyon para maihambing ang nilalaman.
+3945	I-restore ang orihinal na teksto para sa napiling pagbabago
+3946	Pumili muna ng nakikitang pagbabago.
+3947	I-toggle ang paggrupo ng Mga pagbabago ayon sa file
+3948	I-toggle ang hindi pagpansin sa mga soft hyphen sa paghahambing
+3949	I-toggle ang hindi pagpansin sa whitespace sa paghahambing
+3950	I-toggle ang pagsama ng nakatagong teksto sa paghahambing
+3951	I-toggle ang status na nasuri
+3952	Ihambing ang mga source ng XHTML at CSS
+3953	Magbukas ng Orihinal at rebisyon para maihambing ang mga source ng mga ito.
+3954	Tanggapin ang Rebisyon para sa napiling pagbabago
+3955	Tanggapin ang mga nakikitang hunk sa napiling file…
+3956	Tanggapin ang nakikitang pila ng Mga pagbabago…
+3957	Pumili ng nakikitang pagbabagong may source file bago i-preview ang saklaw na ito.
+3958	Ilapat ang nakabinbing pagwawasto o i-restore ang teksto nito sa Rebisyon bago tumanggap ng batch.
+3959	Nagbago ang paghahambing o ang saklaw ng batch. Buksang muli ang preview ng batch.
+3960	Granularity ng teksto
+3961	Kumpirmahin ang pagbabago
+3962	I-edit nang manwal
+3963	Laktawan
+3964	Markahang hindi lutas
+3965	Mga napiling pagbabago
+3966	Suriin ang mga napiling pagbabago
+3967	Ulat ng pagsusuri ng paghahambing
+3968	Nilaktawan ang pagbabago {0}; hindi pa rin ito nasusuri at hindi nagbago ang mga aklat.
+3969	Walang desisyong aalisin sa napiling pagbabago.
+3970	Hindi na muling lutas ang pagbabago {0}; pinapanatili ng mga aklat ang bawat edit.
+3971	Pumili ng isa o higit pang pagbabago sa listahan ng Mga pagbabago; nagdaragdag sa napili ang Ctrl o Shift.
+3972	Buksan ang dalawang aklat at hintaying matapos ang paghahambing bago i-export ang ulat ng pagsusuri.
+3973	Magkaparehong tipograpiya
+3974	Buksan ang Ihambing para magamit ang magkaparehong tipograpiya sa dalawang pane ng Disenyo.
+3975	Pumili ng file na .bpworkspace para sa workspace.
+3976	{0} ({1})
+3977	Hindi mabasa ang file ng workspace.
+3978	Mas mahaba sa {0} karakter ang file ng workspace.
+3979	Dapat iba ang path ng file ng workspace sa mga nakabukas na source.
+3980	Hindi hihigit sa {0} custom na workspace ang maitatago.
+3981	Hindi suportado ang mga file ng workspace na bersyon {0}.
+3982	Higit sa isang beses na binabanggit ng workspace ang {0}.
+3983	Hindi valid ang entry ng workspace na “{0}”.
+3984	Walang ipinapakitang tab ng ribbon ang workspace.
+3985	Bumubukas ang workspace sa tab na “{0}” na hindi nito ipinapakita.
+3986	Hindi para sa uri ng gawain ng workspace ang layout nito.
+3987	Kailangan ng workspace, tab ng ribbon o grupo ng pangalang hindi hihigit sa {0} karakter.
+3988	Ilapat ang mga draft
+3989	Linisin ang HTML
+3990	Tuloy-tuloy
+3991	Madilim na papel ng dokumento
+3992	I-discard ang draft
+3993	Buong EPUB
+3994	Talababa
+3995	HTML
+3996	Larawan
+3997	Link
+3998	Presentasyon
+3999	Pag-proofread
+4000	Baguhin ang laki ng mga column ng source…
+4001	Ruler
+4002	Laki
+4003	Istruktura
+4004	Talahanayan
+4005	Profile
+4006	Entry sa TOC
+4007	Mga sanggunian
+4008	Hyperlink
+4009	I-edit ang CSS
+4010	Buong aklat
+4011	Saklaw ng source
+4012	Ilapat ang napili
+4013	Ilapat lahat
+4014	I-edit ang TOC
+4015	Ayos ng spine
+4016	Wika ng aklat
+4017	Pabalat
+4018	Mga identifier
+4019	Package
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	I-export ang ulat
+4024	Saklaw ng pagsuri
+4025	Mga pagsuri
+4026	Wika ng napili
+4027	Magdagdag ng salita
+4028	Huwag pansinin
+4029	Mga listahan ng kapalit…
+4030	AutoCorrect
+4031	Ayusin ang mga error ng OCR
+4032	I-normalize ang tipograpiya
+4033	Paglilinis
+4034	Mga opsyon…
+4035	Paglilinis ng teksto
+4036	Nakaraang problema
+4037	Susunod na problema
+4038	Mga natuklasan
+4039	Mga problema
+4040	Kalubhaan
+4041	Mga profile
+4042	EPUBCheck
+4043	Lahat ng isyu
+4044	OCR
+4045	Filter ng isyu
+4046	Nakapahina
+4047	Mga hangganan ng block
+4048	Direktang pag-format
+4049	Mga pagkakaiba ng OCR
+4050	Panel ng paghahanap
+4051	Maghanap
+4052	Higit pang panel
+4053	Pag-edit
+4054	Pag-edit ng source
+4055	Pag-proofread
+4056	Buong paghahambing
+4057	Preset ng layout
+4058	Ipasok ang row
+4059	I-delete ang row
+4060	Ipasok ang column
+4061	I-delete ang column
+4062	Mga row at column
+4063	Mga property ng cell
+4064	Mga cell
+4065	Header row
+4066	Mga property ng talahanayan
+4067	Palitan ang larawan
+4068	Alt text
+4069	Layout
+4070	Pumunta sa sanggunian
+4071	I-renumber
+4072	I-edit ang sanggunian
+4073	I-edit ang link
+4074	Buksan ang target
+4075	Ilapat ang draft
+4076	Hanapin sa source
+4077	Mga sitasyon
+4078	I-refresh
+4079	Mga caption at indeks
+4080	Markahan ang entry sa indeks
+4081	Zotero
+4082	Kumonekta
+4083	I-update ang mga rekord
+4084	Web API
+4085	I-refresh ang Zotero web API
+4086	Idiskonekta ang Zotero web API
+4087	Simulan ang paghahambing
+4088	Mga layout ng workspace
+4089	{0} · kasalukuyan
+4090	Tatluhang paghahambing
+4091	Mga workspace
+4092	{0} · kasalukuyan
+4093	Workspace: {0}. Layout: {1}.
+4094	Idagdag ang sitasyon
+4095	Bibliograpiya
+4096	Mga setting ng bibliograpiya
+4097	Istilo ng sitasyon
+4098	I-edit ang sitasyon
+4099	I-link ang umiiral
+4100	I-unlink ang mga sitasyon
+4101	Library ng Zotero
+4102	Idagdag sa indeks
+4103	Idagdag ang column pagkatapos
+4104	Idagdag ang column bago
+4105	Idagdag ang row sa itaas
+4106	Idagdag ang row sa ibaba
+4107	Magiging target ng link sa {0} ang anchor. Dapat natatangi ang ID nito sa dokumentong ito; hindi nagbabago ang nakapaligid na teksto at mga ID.
+4108	ID ng anchor
+4109	Ilapat ang talababa
+4110	Ilapat ang larawan
+4111	Ilapat ang marker ng pahina
+4112	Pumili ng larawan sa aklat na ito
+4113	Unang row: {0}
+4114	Gamitin ang unang row bilang mga header ng column
+4115	{0} row × {1} column
+4116	Nagli-link ang napiling teksto sa piniling target gamit ang relatibong panloob na reperensiya; hindi nagbabago ang mismong teksto.
+4117	Target
+4118	{0} — {1}
+4119	I-delete ang column ng talahanayan
+4120	I-delete ang row ng talahanayan
+4121	I-edit ang caption ng figure
+4122	I-edit ang caption ng talahanayan
+4123	Label ng backlink
+4124	Teksto ng talababa
+4125	Sabay na gawin o i-edit ang reperensiya, katawan at mga magkatugong backlink ng tala. Inilalapat muna ang mga valid na nakabinbing draft bilang hiwalay na hakbang ng I-undo. Pinapanatili ang umiiral na inline na pag-format at mga ID.
+4126	Sumusunod ang mga numero sa ayos ng pagbasa ng spine; iisang numero ang pinapanatili ng talang ilang beses tinukoy at ipinapakita ito ng mga backlink nito. Alisan ng tsek ang isang row para manatili ang label nito. Hindi kailanman binabago ang mga simbolong walang digit.
+4127	{0}: {1} → {2} (mga backlink: {3})
+4128	Mga may numerong reperensiya ayon sa pagbasa: {0}; mga label na magbabago: {1}.
+4129	Label ng reperensiya
+4130	Reperensiya: {0} · Tala: {1} · Mga papasok na reperensiya: {2}
+4131	Alternatibong teksto (walang laman para sa pandekorasyong larawan)
+4132	Paglalarawan (title)
+4133	Pumili ng umiiral na larawan o mag-import ng file na PNG, JPEG, GIF o WebP. Itakda ang alternatibong teksto, mga opsyonal na sukat at paglalarawan sa title. Ginagamit ng mga nakarehistro nang larawan ang pinagsasaluhang history ng draft at I-undo.
+4134	Taas sa pixel (walang laman para sa awtomatiko)
+4135	Ina-update ng pag-import o pagrehistro ng larawan ang manifest ng EPUB at inilalapat ang mga valid na nakabinbing draft bilang hiwalay na checkpoint ng I-undo. Hinaharang ng mga hindi valid na draft ang pag-import at nananatiling buo ang mga ito.
+4136	Lapad sa pixel (walang laman para sa awtomatiko)
+4137	I-import ang file ng larawan
+4138	Nakalista na ang terminong ito sa indeks sa {0}, mga locator: {1}; ang paglitaw na ito ang magiging susunod.
+4139	Magdaragdag ng bagong entry para sa terminong ito sa indeks sa {0}.
+4140	Termino sa indeks
+4141	Ipasok
+4142	Ipasok ang talahanayan
+4143	Ipasok ang reperensiya
+4144	Ipasok o i-edit ang talababa
+4145	Ipasok o i-edit ang larawan
+4146	Ipasok o i-edit ang marker ng pahina
+4147	Ipasok o i-edit ang talahanayan
+4148	Walang heading, figure, talahanayan o anchor na may natatanging ID ang aklat.
+4149	Magpasok ng walang lamang semantikong marker nang hindi nagdaragdag ng espasyo o nakikitang teksto. I-edit ang nakalimbag na label at natatanging XML ID nito. Sabay-sabay na ina-update ang mga lokal na XML link na pinalitan ng pangalan; hiwalay na hakbang ng I-undo ang mga valid na draft.
+4150	ID ng marker (pangalang XML)
+4151	Label ng nakalimbag na pahina
+4152	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga element o attribute na kailangan para sa talababang ito.
+4153	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga element ng larawan na may attribute para sa source at alternatibong teksto.
+4154	Hindi pinapayagan ng aktibong profile ang mga element o attribute na kailangan para sa marker ng pahinang ito.
+4155	I-renumber
+4156	Anchor
+4157	Cross-reference
+4158	Pagkakahanay ng larawan
+4159	Entry sa indeks
+4160	Pagsamahin ang mga cell
+4161	I-renumber ang mga talababa
+4162	Hatiin ang cell
+4163	Talahanayan mula sa clipboard
+4164	Caption
+4165	Mga column
+4166	Ginagamit ng mga row, column, header at caption ang pinagsasaluhang history ng I-undo ng draft. Pinapanatili ang nilalaman ng pinagsamang cell, mga grupo ng row at mga kaugnayan ng header kung saan may natitirang cell. Inaalis ng pag-delete ng row o column ang mga cell nito na walang kabahagi. Available pa rin sa Code ang mga istrukturang hindi suportado.
+4167	Gamitin ang unang row bilang mga header ng column
+4168	Ilagay ang cursor sa talata o heading. Ipapasok pagkatapos nito ang isang bagong semantikong talahanayang XHTML.
+4169	Operasyon sa talahanayan
+4170	Mga row
+4171	Talahanayang may {0} row at {1} column; nagsisimula ang napiling cell sa row {2}, column {3}.
+4172	I-toggle ang header column ng talahanayan
+4173	I-toggle ang header row ng talahanayan
+4174	Mga umiiral na target na ID sa mga kasalukuyang draft
+4175	Ipasok o i-edit ang link
+4176	Pumili ng umiiral na ID o maglagay ng lokal na reperensiya sa aklat o URL na http, https, mailto o tel. Vina-validate ang mga panloob na target laban sa mga kasalukuyang draft. Ginagamit ng mga pagbabago ang pinagsasaluhang history ng draft at I-undo.
+4177	Reperensiya ng link
+4178	#existing-id, chapter.xhtml#existing-id o https://example.com
+4179	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga bago o binagong link. Puwede mong alisin ang umiiral na link habang pinapanatili ang teksto at mga attribute ng may-akda nito.
+4180	Alisin ang link
+4181	Naipasok ang tala sa dulo; nasa {0} ang katawan nito.
+4182	Nagbago ang konteksto ng talababa habang nakabukas ang editor. Pinanatili ang mga mas bago mong edit.
+4183	Na-update ang reperensiya, katawan at mga backlink ng talababa.
+4184	Naidagdag ang “{0}” sa indeks sa {1}.
+4185	Nabuong muli ang indeks sa {1}, mga entry: {0}.
+4186	Magiging bilang ng mga entry ng indeks sa {1}: {0}. Mga markadong paglitaw na idaragdag: {2}; mga locator na walang paglitaw na aalisin: {3}.
+4187	{0}  ({1})
+4188	Pumunta sa lugar
+4189	Walang itinuturong markadong lugar ang entry na ito. Pinapanatili ito ayon sa pagkakasulat.
+4190	Indeks
+4191	Hindi makita ang lugar na ito sa kasalukuyang draft ng {0}. Iwasto o ilapat ang draft.
+4192	Mga markadong lugar
+4193	Binabasa ang indeks…
+4194	Napapanahon ang indeks sa {1}, mga entry: {0}.
+4195	Mga entry sa indeks
+4196	Walang markadong termino sa indeks ang aklat. Markahan muna ang mga termino gamit ang Markahan ang entry sa indeks.
+4197	Alisin ang reperensiya {0}? Ito ang huling reperensiya sa tala nito, kaya ide-delete din ang katawan ng tala sa {1}: “{2}”. Maibabalik ng I-undo ang dalawa.
+4198	Alisin ang reperensiya {0} at ang backlink nito? Mananatili ang katawan ng tala para sa iba pa nitong reperensiya: {1}.
+4199	Ipasok ang indeks
+4200	Hindi pinapayagan ng aktibong profile ng pag-validate ang hiniling na element o mga attribute ng larawan.

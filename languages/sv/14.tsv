@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Nästa synliga ändring ({0})
+3903	Ingen vald ändring
+3904	Väntande
+3905	Föregående synliga ändring ({0})
+3906	Kopierar originalets text till revisionen (original → revision). Originalet ändras aldrig.
+3907	Återställ original
+3908	Granskad
+3909	Länka rullning i Kod och Design
+3910	Länka vyerna inom den här källan. Båda positionerna behålls när inställningen ändras.
+3911	Synka
+3912	{0} · {1}. {2}
+3913	Synka nu utgår från den aktiva rutan. Rutor som inte ingår förblir oberoende.
+3914	Låst
+3915	Manuell
+3916	Synka nu
+3917	Passa in de valda källorna efter den aktiva rutan.
+3918	Synkroniseringsalternativ
+3919	A=A
+3920	Ändringar: {0} · lokal bearbetning
+3921	Den valda ändringen har inte längre ett entydigt ankare i originalet. Välj en aktuell ändring.
+3922	Navigering i en vald källa följs automatiskt.
+3923	Positionerna är oberoende tills du väljer Synka nu.
+3924	Synkronisering: {0} · {1}
+3925	Synkgrupp: {0} · rutor som inte ingår förblir oberoende
+3926	Synkroniserade rutor glider till den ledande rutans textställe.
+3927	Synkroniserade rutor visar den ledande rutans textställe direkt.
+3928	{0} / {1} granskade
+3929	Välj en .json-fil som mål för rapporten om jämförelsegranskningen.
+3930	Rapporten om jämförelsegranskningen måste ha en annan sökväg än original, revision, PDF och projekt.
+3931	Jämförelsen ändrades medan du valde mål. Exportera granskningsrapporten igen.
+3932	Granskningsrapporten exporterades. Skillnader: {0} (olösta: {1}, granskade: {2}, överhoppade: {3}, återställda: {4}).
+3933	Källfiler som skiljer sig: {0}.
+3934	XHTML- och CSS-källkoden är identisk.
+3935	Ändring 1 av 24 · OCR-rättelse
+3936	Byt plats på textrutorna
+3937	Tillämpa rättelse och gå till nästa
+3938	Jämför fotnoter och slutnoter
+3939	Jämför huvudtext
+3940	Jämför huvudtext och fotnoter
+3941	Första synliga ändringen
+3942	Sista synliga ändringen
+3943	Inga ändringar matchar de aktuella filtren.
+3944	Öppna ett original och en revision för att jämföra innehåll.
+3945	Återställ originaltexten för vald ändring
+3946	Välj först en synlig ändring.
+3947	Växla gruppering av ändringar per fil
+3948	Växla om mjuka bindestreck ignoreras i jämförelsen
+3949	Växla om blanktecken ignoreras i jämförelsen
+3950	Växla om dold text ingår i jämförelsen
+3951	Växla granskningsstatus
+3952	Jämför XHTML- och CSS-källkod
+3953	Öppna ett original och en revision för att jämföra deras källkod.
+3954	Acceptera revisionen för vald ändring
+3955	Acceptera synliga ändringsblock i vald fil…
+3956	Acceptera synlig kö i Ändringar…
+3957	Välj en synlig ändring med en källfil innan du förhandsgranskar den här omfattningen.
+3958	Tillämpa den väntande rättelsen eller återställ dess revisionstext innan du accepterar en omgång.
+3959	Jämförelsen eller omgångens omfattning har ändrats. Öppna förhandsgranskningen av omgången igen.
+3960	Textindelning
+3961	Bekräfta ändring
+3962	Redigera manuellt
+3963	Hoppa över ändring
+3964	Markera som olöst
+3965	Valda ändringar
+3966	Granska valda ändringar
+3967	Rapport om jämförelse
+3968	Ändring {0} hoppades över. Den är fortfarande ogranskad och böckerna är oförändrade.
+3969	Den valda ändringen har inget beslut att ta bort.
+3970	Ändring {0} är olöst igen. Böckerna behåller alla redigeringar.
+3971	Välj en eller flera ändringar i listan Ändringar. Ctrl eller Skift lägger till i markeringen.
+3972	Öppna båda böckerna och låt jämförelsen bli klar innan du exporterar granskningsrapporten.
+3973	Enhetlig typografi
+3974	Öppna Jämför för att använda enhetlig typografi i båda Design-rutorna.
+3975	Välj en .bpworkspace-fil för arbetsytan.
+3976	{0} ({1})
+3977	Arbetsytefilen kan inte läsas.
+3978	Arbetsytefilen är längre än {0} tecken.
+3979	Arbetsytefilen måste ha en annan sökväg än de öppna källorna.
+3980	Högst {0} anpassade arbetsytor kan behållas.
+3981	Arbetsytefiler av version {0} stöds inte.
+3982	Arbetsytan anger {0} mer än en gång.
+3983	Arbetsytans post ”{0}” är inte giltig.
+3984	Arbetsytan visar ingen menyflik.
+3985	Arbetsytan öppnas med fliken ”{0}”, som den inte visar.
+3986	Arbetsytans layout hör inte till dess typ av arbete.
+3987	En arbetsyta, menyflik eller grupp måste ha ett namn på högst {0} tecken.
+3988	Tillämpa utkast
+3989	Rensa HTML
+3990	Löpande
+3991	Mörkt dokumentpapper
+3992	Förkasta utkast
+3993	Hela EPUB
+3994	Fotnot
+3995	HTML
+3996	Bild
+3997	Länk
+3998	Presentation
+3999	Korrektur
+4000	Ändra källkolumnernas bredd…
+4001	Linjal
+4002	Storlek
+4003	Struktur
+4004	Tabell
+4005	Profil
+4006	Innehållspost
+4007	Referenser
+4008	Hyperlänk
+4009	Redigera CSS
+4010	Hela boken
+4011	Källomfattning
+4012	Tillämpa valda
+4013	Tillämpa alla
+4014	Redigera innehåll
+4015	Läsordning
+4016	Bokens språk
+4017	Omslag
+4018	Identifierare
+4019	Paket
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportera rapport
+4024	Kontrollomfattning
+4025	Kontroller
+4026	Markeringens språk
+4027	Lägg till ord
+4028	Ignorera
+4029	Ersättningslistor…
+4030	Autokorrigering
+4031	Rätta OCR-fel
+4032	Normalisera typografi
+4033	Rensning
+4034	Alternativ…
+4035	Textrensning
+4036	Föregående problem
+4037	Nästa problem
+4038	Anmärkningar
+4039	Problem
+4040	Allvarlighetsgrad
+4041	Profiler
+4042	EPUBCheck
+4043	Alla problem
+4044	OCR
+4045	Problemfilter
+4046	Sidindelad
+4047	Blockgränser
+4048	Direktformatering
+4049	OCR-skillnader
+4050	Sökpanel
+4051	Sök
+4052	Fler paneler
+4053	Redigering
+4054	Källkodsredigering
+4055	Korrekturläsning
+4056	Full jämförelse
+4057	Förinställd layout
+4058	Infoga rad
+4059	Ta bort rad
+4060	Infoga kolumn
+4061	Ta bort kolumn
+4062	Rader och kolumner
+4063	Cellegenskaper
+4064	Celler
+4065	Rubrikrad
+4066	Tabellegenskaper
+4067	Ersätt bild
+4068	Alternativtext
+4069	Layout
+4070	Gå till referens
+4071	Numrera om
+4072	Redigera referens
+4073	Redigera länk
+4074	Öppna mål
+4075	Tillämpa utkast
+4076	Sök i källkod
+4077	Källhänvisningar
+4078	Uppdatera
+4079	Bildtexter och register
+4080	Markera registerpost
+4081	Zotero
+4082	Anslut
+4083	Uppdatera poster
+4084	Webb-API
+4085	Uppdatera från Zoteros webb-API
+4086	Koppla från Zoteros webb-API
+4087	Starta jämförelse
+4088	Arbetsytans layouter
+4089	{0} · aktuell
+4090	Trevägsjämförelse
+4091	Arbetsytor
+4092	{0} · aktuell
+4093	Arbetsyta: {0}. Layout: {1}.
+4094	Lägg till källhänvisning
+4095	Litteraturförteckning
+4096	Inställningar för litteraturförteckning
+4097	Referensstil
+4098	Redigera källhänvisning
+4099	Länka befintlig
+4100	Ta bort länk till källhänvisningar
+4101	Zotero-bibliotek
+4102	Lägg till i registret
+4103	Lägg till kolumn efter
+4104	Lägg till kolumn före
+4105	Lägg till rad ovanför
+4106	Lägg till rad nedanför
+4107	Ankaret blir ett länkmål i {0}. Dess ID måste vara unikt i dokumentet. Omgivande text och ID:n ändras inte.
+4108	Ankar-ID
+4109	Tillämpa fotnot
+4110	Tillämpa bild
+4111	Tillämpa sidmärke
+4112	Välj en bild i den här boken
+4113	Första raden: {0}
+4114	Använd första raden som kolumnrubriker
+4115	Rader: {0} × kolumner: {1}
+4116	Den markerade texten länkas till det valda målet med en relativ intern referens. Själva texten ändras inte.
+4117	Mål
+4118	{0} – {1}
+4119	Ta bort tabellkolumn
+4120	Ta bort tabellrad
+4121	Redigera bildtext
+4122	Redigera tabelltext
+4123	Tillbakalänkens etikett
+4124	Fotnotstext
+4125	Skapa eller redigera notreferens, nottext och ömsesidiga tillbakalänkar tillsammans. Giltiga väntande utkast tillämpas först som ett eget Ångra-steg. Befintlig inline-formatering och ID:n bevaras.
+4126	Numren följer läsordningen. En not som det hänvisas till flera gånger behåller ett nummer, och tillbakalänkarna visar det. Avmarkera en rad för att behålla dess etikett. Symboler utan siffror ändras aldrig.
+4127	{0}: {1} → {2} (tillbakalänkar: {3})
+4128	Numrerade referenser i läsordning: {0}. Etiketter som ändras: {1}.
+4129	Referensens etikett
+4130	Referens: {0} · Not: {1} · Inkommande referenser: {2}
+4131	Alternativtext (tom för en dekorativ bild)
+4132	Beskrivning (title)
+4133	Välj en befintlig bild eller importera en PNG-, JPEG-, GIF- eller WebP-fil. Ange alternativtext, eventuella mått och en beskrivning i title. Befintliga registrerade bilder använder den gemensamma historiken för utkast och Ångra.
+4134	Höjd i bildpunkter (tom för automatisk)
+4135	När en bild importeras eller registreras uppdateras EPUB-manifestet, och giltiga väntande utkast tillämpas som en egen kontrollpunkt för Ångra. Ogiltiga utkast hindrar importen och lämnas orörda.
+4136	Bredd i bildpunkter (tom för automatisk)
+4137	Importera bildfil
+4138	Registret i {0} har redan den här termen; platsangivelser: {1}. Den här förekomsten blir nästa.
+4139	En ny post för termen läggs till i registret i {0}.
+4140	Registerterm
+4141	Infoga
+4142	Infoga tabell
+4143	Infoga referens
+4144	Infoga eller redigera fotnot
+4145	Infoga eller redigera bild
+4146	Infoga eller redigera sidmärke
+4147	Infoga eller redigera tabell
+4148	Boken har inga rubriker, figurer, tabeller eller ankare med unikt ID.
+4149	Infoga ett tomt semantiskt märke utan att lägga till blanksteg eller synlig text. Redigera dess tryckta sidetikett och unika XML-ID. Lokala XML-länkar till ett ändrat ID uppdateras samtidigt. Giltiga utkast blir ett eget Ångra-steg.
+4150	Märkets ID (XML-namn)
+4151	Tryckt sidetikett
+4152	Den aktiva valideringsprofilen tillåter inte de element eller attribut som fotnoten behöver.
+4153	Den aktiva valideringsprofilen tillåter inte bildelement med attribut för källa och alternativtext.
+4154	Den aktiva profilen tillåter inte de element eller attribut som sidmärket behöver.
+4155	Numrera om
+4156	Ankare
+4157	Korsreferens
+4158	Bildjustering
+4159	Registerpost
+4160	Slå ihop celler
+4161	Numrera om fotnoter
+4162	Dela cell
+4163	Tabell från Urklipp
+4164	Tabelltext
+4165	Kolumner
+4166	Rader, kolumner, rubriker och tabelltexter använder den gemensamma Ångra-historiken för utkast. Innehåll i sammanslagna celler, radgrupper och rubrikkopplingar behålls där celler finns kvar. När en rad eller kolumn tas bort försvinner de celler som bara hör till den. Strukturer som inte stöds kan fortfarande redigeras i Kod.
+4167	Använd första raden som kolumnrubriker
+4168	Placera markören i ett stycke eller en rubrik. En ny semantisk XHTML-tabell infogas efter det.
+4169	Tabellåtgärd
+4170	Rader
+4171	Tabell med rader: {0}, kolumner: {1}. Den valda cellen börjar på rad {2}, kolumn {3}.
+4172	Växla rubrikkolumn i tabell
+4173	Växla rubrikrad i tabell
+4174	Befintliga ID-mål i aktuella utkast
+4175	Infoga eller redigera länk
+4176	Välj ett befintligt ID eller ange en lokal referens i boken eller en webbadress med http, https, mailto eller tel. Interna mål kontrolleras mot aktuella utkast. Ändringarna använder den gemensamma historiken för utkast och Ångra.
+4177	Länkreferens
+4178	#befintligt-id, chapter.xhtml#befintligt-id eller https://example.com
+4179	Den aktiva valideringsprofilen tillåter inte nya eller ändrade länkar. Du kan ta bort en befintlig länk och behålla dess text och författarens attribut.
+4180	Ta bort länk
+4181	Slutnoten infogades. Dess text finns i {0}.
+4182	Fotnotens sammanhang ändrades medan redigeraren var öppen. Dina senare ändringar har bevarats.
+4183	Fotnotens referens, text och tillbakalänkar uppdaterades.
+4184	”{0}” lades till i registret i {1}.
+4185	Registret genererades om. Poster i {1}: {0}.
+4186	Poster som registret i {1} kommer att ha: {0}. Markerade förekomster som läggs till: {2}. Platsangivelser utan förekomst som tas bort: {3}.
+4187	{0}  ({1})
+4188	Gå till plats
+4189	Posten pekar inte på någon markerad plats. Den behålls som den är skriven.
+4190	Register
+4191	Platsen hittas inte i det aktuella utkastet till {0}. Rätta eller tillämpa utkastet.
+4192	Markerade platser
+4193	Läser registret…
+4194	Registret i {1} är aktuellt. Antal poster: {0}.
+4195	Registerposter
+4196	Boken har ingen markerad registerterm. Markera först termer med Markera registerpost.
+4197	Vill du ta bort referensen {0}? Det är den sista referensen till noten, så nottexten i {1} tas också bort: ”{2}”. Ångra tar tillbaka båda.
+4198	Vill du ta bort referensen {0} och dess tillbakalänk? Nottexten behålls för notens övriga referenser: {1}.
+4199	Infoga register
+4200	Den aktiva valideringsprofilen tillåter inte det begärda bildelementet eller dess attribut.

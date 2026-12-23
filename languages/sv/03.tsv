@@ -1,0 +1,300 @@
+601	Skrivskyddad · Ogiltig källkod
+602	{0} – i den här boken
+603	{0} – generisk CSS-familj
+604	{0} – inte installerat
+605	Bara den aktiva bokkällan. Vypixlar styr läsytans mått, inte tryckta sidetiketter eller exporterad CSS.
+606	Tillämpa vy
+607	Bokens teckensnitt
+608	EPUB-typografi
+609	Nedre marginal
+610	Centrera
+611	Kod ovanför Design
+612	Inställningar för Kod och Delad
+613	Kod bredvid Design
+614	Teckenstorlek i Kod
+615	Teckenstorlek i Kod · aktiv resurs
+616	Kodskala (%) · multipliceras med dokumentets zoom
+617	Kodskala i procent
+618	CSS-färg (#RRGGBB)
+619	Inställningar för dokumentvyn
+620	Varje marginal får vara högst 30 % av papperets mått i den riktningen.
+621	Aktivera vikning av XML/CSS
+622	Följ bokens CSS
+623	Teckensnitt
+624	Framhäv matchande XML-taggar/CSS-klamrar
+625	Indragskolumner · Tabb/Skift+Tabb redigerar utkastet
+626	Marginaljustera
+627	Fast bredd
+628	Neutral korrektur
+629	Valfri radkarta för den här resursen. Klicka eller använd piltangenterna för att gå mellan rader i källkoden utan att ändra texten.
+630	Pappershöjd
+631	Pappersbredd
+632	Typografi
+633	Teckensnitt vid läsning
+634	Läsmarginaler
+635	Fast bredd
+636	En läsare väljer textens storlek, avstånd och bredd utan att ändra en enda byte i boken.
+637	1 En fotnot sätts med mindre stil än brödtexten.
+638	Ett andra stycke visar avståndet mellan stycken och hur raderna bryts vid den valda bredden och justeringen.
+639	Sidans mått
+640	Sans serif
+641	Sepia
+642	Serif
+643	Läsinställningar
+644	Läszoom (%)
+645	Anpassa papperet till rutans bredd
+646	Anpassad bredd radbryter texten i rutan. Fast pappersbredd tillåter vågrät rullning. Kod och PDF behåller sina egna layouter.
+647	Nollställ papper och zoom
+648	Lässtil
+649	Sans
+650	Serif
+651	Visa indragslinjer
+652	Visa källkodsöversikt
+653	Visa källkodsöversikt (radkarta)
+654	Delad layout
+655	Delad layout · aktiv bokkälla
+656	Övre marginal
+657	Största textbredd (px)
+658	Använd samma teckensnitt, zoom och kolumnbredd i båda Design-rutorna. Prickade marginaler visar innehåll utan motsvarighet. Mellanrum passar in nästa säkra motsvarighet. Bokens stilar och PDF-filen behåller sina egna inställningar.
+659	Teckenstorlek (pt)
+660	Inställningar för enhetlig typografi
+661	Enheter
+662	Använd blanksteg för indrag
+663	Vypixlar
+664	Vyinställning för {0}
+665	Radbryt källkod
+666	Zoom
+667	Markeringen måste ligga inom en och samma XHTML-resurs.
+668	Ritläget är på: rita var som helst på sidan i Design. Välj verktyget igen för att markera text som vanligt.
+669	Suddgummit är på: klicka på ett streck i Design eller dra över flera för att sudda dem helt. Välj suddgummit igen för att sluta.
+670	Ritläget är av. Pekaren markerar text.
+671	Det finns inget pennstreck att sudda här.
+672	Ett pennstreck lades till. Boken är oförändrad.
+673	Ett pennstreck suddades.
+674	Stäng den andra vyn
+675	Den andra vyn är stängd.
+676	{0} visas i en andra vy av samma utkast.
+677	Inget dokument är delat.
+678	Andra vyn
+679	Kod
+680	Design
+681	Andra vyn: {0}
+682	Andra vyn: {0} {1}, samma utkast
+683	Välj ett öppet bokdokument att dela.
+684	Läser in förhandsgranskning…
+685	Förhandsgranskning av {0}
+686	Vald ändring visas · bara i den aktiva rutan
+687	Vald ändring visas · låst grupp
+688	Revisionens utkast behålls. Tillämpa eller förkasta dem innan du går till tillämpade ändringar
+689	{0}: inget synligt textankare
+690	PDF: inget fastställt sidankare för ändringen
+691	{0}: markeringen fortsätter utanför det här källområdet
+692	Kopiera markerad text
+693	Dokumentet ändrades i en annan vy. Öppna stycket igen innan du redigerar det.
+694	{0} · Förhandsgranskningen visar senaste giltiga XHTML. Åtgärda felen i källkoden för att fortsätta redigera i Design.
+695	Skrivskyddat original · {0}. Markera text för att kopiera med {1} eller snabbmenyn. Bokens innehåll kan inte redigeras här.
+696	Markera stycke
+697	Aktivt dokument.
+698	{0} · {1}
+699	Stäng {0}
+700	Stäng dokument
+701	Stäng {0}-dokumentet {1}
+702	Stängningen av dokumentet avbröts.
+703	Det gick inte att stänga dokumentet: {0}
+704	Stäng övriga
+705	{0} stängdes · EPUB-resursen behålls
+706	Lossa
+707	Ogiltigt utkast som inte tillämpats. Åtgärda källkoden innan du väljer Tillämpa, Spara eller Exportera.
+708	Maximera redigeraren
+709	Flytta flik åt vänster
+710	Flytta flik åt höger
+711	{0} flyttades till flik {1} · utkasten behålls
+712	Fäst.
+713	Skrivskyddad. Markera och kopiera text.
+714	Visa i Resurser
+715	Dela nedåt
+716	Dela åt höger
+717	{0} fästes först bland flikarna
+718	{0} är inte längre fäst
+719	Dokumentet ändrades medan stängningsfrågan visades. Stängningen avbröts.
+720	Hela projektet kunde inte sparas. Dokumentet är fortfarande öppet.
+721	Utkast som inte tillämpats. Tillämpa uppdaterar boken. Spara lagrar även projektet.
+722	Lossa fäst flik
+723	Vänta tills den pågående dokument- eller filåtgärden är klar.
+724	Redigerbar. Inget utkast väntar på att tillämpas.
+725	Design visar senaste giltiga XHTML · ogiltig Kod: {0}
+726	Det ogiltiga utkastet behålls. Design kan inte ersätta det. Åtgärda koden eller förkasta utkastet uttryckligen.
+727	Uppdaterar förhandsgranskningen i Design…
+728	 · Extra HTML · utanför läsordningen
+729	 · Kapitelgräns
+730	Välj ett dokument
+731	AKTUELL EPUB
+732	Aktuell EPUB
+733	Inget dokument är öppet. Välj en resurs i Bok.
+734	Inläst {0} saknas
+735	Öppna {0}
+736	ORIGINAL-EPUB
+737	ORIGINAL-OCR
+738	original
+739	{0} resursgräns: {1}
+740	revision
+741	 · Källdokument
+742	Aktiv vy.
+743	 (aktiv)
+744	Visa den aktuella resursen som källkod.
+745	Förhandsgranska boken med typografi och färger som stöds. Öppna Kod eller Delad för fullständig XHTML och CSS. Bokens skript körs inte i Design.
+746	 Välj först en HTML-resurs.
+747	Visa länkade Kod och Design för aktuell HTML.
+748	{0} vy{1}
+749	{0}{1} Byte av vy bevarar utkasten.{2}
+750	{0}: HTML-källkoden är inte tillgänglig ({1})
+751	{0}: närmaste matchande textgräns
+752	{0}: ogiltigt utkast i Kod behålls
+753	Byt till Design eller Delad för att visa blockgränser.
+754	Stäng aktuell dokumentflik
+755	Vyinställningarna för Kod och Delad har uppdaterats
+756	Kodvy: HTML XML CSS
+757	Jämför läser hela böcker över gränserna mellan XHTML-filer. Byt till Redigera för att bara visa den aktuella HTML-resursen.
+758	Sammanhängande layout
+759	Aktuell HTML-fil
+760	Designvy · XHTML-förhandsgranskning
+761	Byt till Design eller Delad för att visa direktformatering.
+762	Dokumentets papper och zoom har nollställts
+763	Dokumentvyns inställningar har uppdaterats · EPUB-innehållet är oförändrat
+764	Vy över hela EPUB-boken
+765	Formateringstecken
+766	Formateringstecken döljs. Bokens innehåll är oförändrat.
+767	Formateringstecken visas. Bokens innehåll är oförändrat.
+768	Flytta aktuell dokumentflik åt vänster
+769	Flytta aktuell dokumentflik åt höger
+770	En flik kan bara flyttas mellan platser som inte är fästa.
+771	Nästa dokumentflik
+772	OCR-skillnadsmärken visar jämförelsen. Byt till Jämför.
+773	Byt till Design eller Delad för att visa OCR-skillnadsmärken.
+774	Öppna ett dokument till för att växla mellan flikar.
+775	Dölj sidbrytningar
+776	Sidbrytningar som raka linjer
+777	Sidbrytningar som sicksacklinjer
+778	Sidor
+779	Sidor finns i vyerna Design och Delad. Kod visar källkoden som löpande rader.
+780	Fäst flik
+781	Föregående dokumentflik
+782	Nollställ dokumentets papper och zoom
+783	Välj först en bokkälla.
+784	Välj först en textresurs i boken.
+785	Välj en EPUB-källa för att ändra dess redigerare eller dokumentvisning. PDF har egna sidkontroller.
+786	Välj först ett bokdokument i HTML/XHTML.
+787	Välj först en bokkälla i HTML/XHTML.
+788	Välj ett öppet bokdokument att stänga.
+789	Välj ett öppet bokdokument att flytta.
+790	Automatisk radbrytning
+791	Delad vy: Kod och Design
+792	Linjalen finns i Design och Delad.
+793	Visa eller dölj dokumentlinjal
+794	Använd Design eller Delad i en bokkälla.
+795	Blanktecken
+796	Blanktecken döljs. Bokens innehåll är oförändrat.
+797	Blanktecken visas. Bokens innehåll är oförändrat.
+798	Bokdata för förhandsgranskningen saknas.
+799	──── {0} · Kapitelgräns ────
+800	{0} visas i ett eget fönster.
+801	{0} är tillbaka i dokumentrutan.
+802	{0} visas i ett eget fönster. Docka igen flyttar tillbaka det hit.
+803	Inget dokument är i ett eget fönster.
+804	Docka igen
+805	Dra till dokumentflikarna för att flytta tillbaka dokumentet till rutan
+806	Välj ett öppet bokdokument att lossa.
+807	{0} · {1}{2} · platsen är markerad
+808	Elementet har inget synligt block i Design. Använd Kod för att granska dess källkod.
+809	Slå på eller av länkad rullning av Kod och Design
+810	Kod och Design rullar tillsammans för den här källan
+811	Kod och Design rullar oberoende av varandra för den här källan
+812	Använd Delad i en bokkälla för att länka rullningen av Kod och Design.
+813	Kod
+814	Design
+815	Inget dokument valt
+816	Delad
+817	Markera text i Kod eller Design för att kopiera eller klippa ut den.
+818	Öppna stycket för redigering, eller använd Kod, för att klippa ut text.
+819	Den markerade texten klipptes ut till Urklipp.
+820	Den markerade texten kopierades till Urklipp.
+821	Urklipp
+822	Innehåll
+823	Start
+824	Sidmärke
+825	Klistra in som oformaterad text
+826	Klistra in special…
+827	Hämta format
+828	Minska indrag
+829	Öka indrag
+830	Före…
+831	Efter…
+832	Styckeavstånd
+833	Blockegenskaper
+834	Uppdatera från markering
+835	Aktiv stil
+836	Stilgalleri
+837	Ändra
+838	Sök förekomster
+839	Definitioner
+840	Slå ihop liknande
+841	Ersätt
+842	Ta bort oanvända
+843	Stilanvändning
+844	Optimering
+845	Bibliotek
+846	Galleri med boktema
+847	Tillämpa tema
+848	Temaegenskaper
+849	Temadefinitioner
+850	Importera tema
+851	Exportera tema
+852	Infoga tabell…
+853	Från Urklipp
+854	Unicode…
+855	Symbol
+856	Infoga märke
+857	Automatisk ökning
+858	Använd PDF-sida…
+859	Länkar
+860	Stilåtgärder
+861	Klassförteckning
+862	{0} finns redan i den här boken.
+863	Ett nytt dokument måste ha filändelsen .xhtml.
+864	NCX måste innehålla en navigeringskarta innan ett kapitel med litteraturförteckning kan länkas från den.
+865	Omslaget måste vara en JPEG-, PNG-, GIF-, WebP- eller SVG-bild i den här boken.
+866	Ange en titel för det nya dokumentet.
+867	Ange ett filnamn utan mappar, med bokstäver, siffror, bindestreck, understreck och punkter.
+868	Ange den tryckta sidans etikett.
+869	Ange en etikett för posten.
+870	Välj det dokument eller fragment som posten länkar till.
+871	Behåll filändelsen {0} så att filen behåller sin typ.
+872	Öppna en revision i EPUB-format för att lägga till, byta namn på, ta bort eller ordna om dess filer.
+873	Öppna en revision i EPUB-format för att redigera dess paketmetadata.
+874	För att lägga till en sidlista krävs ett navigeringsdokument och en bok utan befintlig paginering.
+875	Sida {0} kan inte tillämpas: {1}
+876	Sida {0} förekommer mer än en gång.
+877	#{0} i {1} är inte ett sidmärke.
+878	{0} är mål för mer än en sida.
+879	En avsnittsbrytning placeras mellan block på översta nivån i brödtexten, eller i början eller slutet av ett sådant, med innehåll på båda sidor.
+880	Placera markören i ett stycke, en rubrik eller ett annat block, eller markera flera, för att flytta dem till ett annat dokument.
+881	Post {0} ({1}): {2}
+882	Posten ligger mer än en nivå djupare än posten före.
+883	{1} har inget element med ID:t {0}.
+884	{0}: ”{1}” har inget ID att länka till
+885	{0} är inte ett innehållsdokument.
+886	{0} ingår inte i läsordningen, så läsare kan inte nå det när de läser i ordning.
+887	{0} kan inte flyttas längre i läsordningen.
+888	{0} har ett medieöverlägg som läser upp dess innehåll, så innehållet kan inte flyttas till ett dokument utan det överlägget.
+889	{0} har ingen body som kan rymma innehåll.
+890	{0} ingår inte i läsordningen.
+891	{0} är det första dokumentet i läsordningen.
+892	{0} är det sista dokumentet i läsordningen.
+893	{0} använder inte {1}, som innehållet i {2} behöver för att se ut och fungera likadant. Lägg till det där först.
+894	{0} måste behålla minst ett block. Slå ihop dokumenten för att flytta alla.
+895	Prefixet {0} betyder något annat i {1}, så innehållet kan inte flyttas dit.
+896	{0} hör till EPUB-behållaren och kan inte byta namn eller tas bort.
+897	Det finns fortfarande referenser till {0} (antal: {1}), till exempel från {2}. Ändra eller ta bort dem först.
+898	Bokens filer ändrades innan åtgärden tillämpades. Försök igen.
+899	{0} är navigeringsdokumentet, som en EPUB 3-bok behöver.
+900	Navigeringsdokumentet har inget toc nav med en lista med poster.

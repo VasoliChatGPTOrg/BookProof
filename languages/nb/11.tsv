@@ -1,0 +1,300 @@
+3001	Prosjektet inneholder en duplisert arkivoppføring: {0}
+3002	Prosjektet inneholder en arkivbane som ikke er kanonisk: {0}
+3003	Prosjektet overskrider størrelsesgrensen for utpakkede data.
+3004	Prosjektmanifestet inneholder et duplisert felt: {0}
+3005	Prosjektmanifestet er inkompatibelt eller feilformatert ved {0}. Prosjektet er verken åpnet eller endret.
+3006	Sidetilordningen i prosjektet inneholder et tomt kalibreringsanker. Prosjektet er verken åpnet eller endret.
+3007	Prosjektets gjennomgangstilstand mangler eller er ugyldig (Options, Profile, Mapping eller Reviewed). Prosjektet er verken åpnet eller endret.
+3008	Prosjektets valideringsprofil er ugyldig: {0} Prosjektet er verken åpnet eller endret.
+3009	Prosjektversjonen mangler eller er ugyldig. BookProof støtter prosjektversjon 1 og 2.
+3010	Prosjektversjon {0} støttes ikke. Denne utgaven av BookProof støtter versjon 1 og 2. Åpne prosjektet med en kompatibel BookProof-versjon; filen og det gjeldende arbeidsområdet er uendret.
+3011	Kilden ble endret etter forhåndsvisningen. Åpne en ny forhåndsvisning før du bruker endringene.
+3012	Originalen er skrivebeskyttet.
+3013	Prosjektmanifestet må være et JSON-objekt.
+3014	Revisjonen ble endret mens utkastene ble tatt i bruk; prøv på nytt med den gjeldende boken.
+3015	Revisjonen må være en EPUB.
+3016	Økten ble endret mens historikken ble gjenopprettet. Det gjeldende arbeidet ditt er beholdt.
+3017	Panelinnstillingene støttes ikke; trygge standardverdier er gjenopprettet. Lagre en kompatibilitetskopi.
+3018	Det lagrede oppsettet for arbeidsområdet støttes ikke; trygge standardverdier er gjenopprettet for det oppsettet.
+3019	Versjonen av arbeidsområdeinnstillingene støttes ikke; standardvisningene er gjenopprettet.
+3020	Innstillingene for arbeidsområdet kunne ikke gjenopprettes helt. Lagre en kompatibilitetskopi med et annet filnavn; det opprinnelige prosjektet må forbli uendret.
+3021	Slå på autokorrektur for ord du skriver
+3022	Rett også før skilletegn du skriver
+3023	Skriv én regel per linje med språk, kildeord og erstatning atskilt med tabulatorer.
+3024	Disse innstillingene gjelder dette prosjektet og prosjektets egen erstatningsliste.
+3025	Bevar store og små bokstaver når et ord blir erstattet
+3026	Innebygd OCR-diagnostikk
+3027	Grammatikkontroll er ikke tilgjengelig for {0}.
+3028	Vurder hvert forslag i sammenhengen før du redigerer ukjente navn eller termer.
+3029	Ingen ord med blandede skriftsystemer funnet.
+3030	Ingen mulige OCR-feil funnet i dette omfanget.
+3031	Det finnes ingen lagrede eller midlertidige unntak fra korrekturen.
+3032	{0} · {1} · {2} · {3}
+3033	Vurder disse mulige OCR-feilene i kildesammenhengen.
+3034	Slå på OCR-kontroll i Korrekturalternativer for å kjøre OCR-kontroller.
+3035	Mulig linjeskift fra OCR
+3036	Mulig forveksling av skriftsystemer
+3037	Mulig duplisert tekst
+3038	Kontroller som inngår i en korrekturkjøring
+3039	Standardomfang for kontroll
+3040	Denne ordboken inneholder allerede termen for det valgte språket.
+3041	Oppføringer som skal eksporteres: {0}.
+3042	Denne ordboken har ingen oppføringer å eksportere.
+3043	Duplikater i filen: {0}. Eksisterende oppføringer: {1}. Nye oppføringer: {2}.
+3044	Språk {0} · {1} · oppføringer: {2}
+3045	Ny oppføring
+3046	Fjern oppføring
+3047	Ordbokens omfang
+3048	Term
+3049	Lagre oppføring
+3050	Velg et unntak for å finne kilden eller fjerne det.
+3051	{0} · Prosjektoppføringer: {1} · Personlige oppføringer: {2}
+3052	Velg språkkodene som skal være med i automatisk korrektur for dette prosjektet.
+3053	Presentasjonsligaturer
+3054	OCR-kontroll
+3055	Stavekontroll og grammatikk hoppes over når kontrollene ikke er tilgjengelige.
+3056	Ordbøker som følger med kontrollene, er skrivebeskyttet.
+3057	Slått av
+3058	{0} · {1}\n{2} → {3}
+3059	Alle språk
+3060	Velg hvilke kontrollregler som skal kjøres for alle språk eller for et bestemt språk i dette prosjektet.
+3061	Mulige feil: {0}.
+3062	Kontrollerer det valgte omfanget
+3063	Disse innstillingene lagres med prosjektet.
+3064	Fjern alle unntak
+3065	Fjern valgt unntak
+3066	Mulige gjentatte tekststeder ({0})
+3067	Avvis funn
+3068	{0} · Første posisjon {1} · Gjentatt posisjon {2}
+3069	Gå til første forekomst
+3070	Gå til gjentatt tekststed
+3071	Ingen flere funn av gjentatt tekst
+3072	Alternativer for autokorrektur
+3073	Erstatningslister for autokorrektur
+3074	Kontroller
+3075	Rydd opp i ligaturer i omfanget
+3076	Grammatikk
+3077	Administrer ordbøker
+3078	Administrer unntaksliste
+3079	Administrer språk
+3080	Blandede alfabeter
+3081	OCR-kontroller
+3082	OCR-feil
+3083	Personlig ordbok
+3084	Prosjektordbok
+3085	Korrekturalternativer
+3086	Korrekturregler
+3087	Gjentatt tekst
+3088	Erstatt alle like funn
+3089	Stavekontroll
+3090	{0} · Skriftsystemer {1} · Forslag {2} · Kildeposisjon {3}
+3091	Ingen sikker erstatning
+3092	Ingen staveordbok for {0}. Legg en .bookproofdict-fil for språket i {1}.
+3093	Ordbøker
+3094	Typografi
+3095	Filtrer funn
+3096	Viser bare funn der teksten, grunnlaget, filen eller forslaget inneholder denne teksten; forrige og neste følger den filtrerte listen.
+3097	Dette funnet har ingen automatisk erstatning.
+3098	{0} ({1})
+3099	{0} · tegn {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Språk {2}\n{3}\nForslag: {4}
+3103	linje {0}, kolonne {1}
+3104	{0} · korrektur av én bok mot ordbøker og regler; ingen referansebok trengs.
+3105	Kjør Kontroller for å fylle listen over korrekturproblemer for den gjeldende revisjonen.
+3106	Godtatt
+3107	Ignorert
+3108	Forslag
+3109	Velg erstatningen som skal brukes på det valgte funnet og på alle like funn.
+3110	Ingen korrekturforslag er valgt
+3111	Panel for korrekturproblemer
+3112	Uløste
+3113	Den personlige ordboken ble endret. Åpne den på nytt før du lagrer endringer.
+3114	Problemer
+3115	Korrekturerstatninger tatt i bruk: {0}.
+3116	Godta alle forslag i listen
+3117	Erstatt med korrekturforslag
+3118	Kildesammenheng
+3119	Merket tekst
+3120	Den importerte erstatningslisten må være i UTF-8.
+3121	Fjerne alle unntakene i listen fra korrekturen?
+3122	Fjerne dette unntaket fra korrekturen? {0}
+3123	Fant ikke noe gjeldende sted i kilden for dette unntaket.
+3124	Ordboken er eksportert til {0}.
+3125	Importerte ordbokoppføringer: {0}.
+3126	Termen er lagt til i ordboken.
+3127	De fjernede funnene kan dukke opp igjen ved neste kontroll.
+3128	{0} · {1} · {2} · {3}
+3129	Økt · {0} · {1} ved {2}
+3130	Rett et ord du har skrevet
+3131	Velg et mål som slutter på .bookproofdict.
+3132	Samsvar mellom subjekt og verb i «{0}». Foreslått verb: «{1}».
+3133	Velg en ordbokfil som BookProof støtter.
+3134	Velg et annet mål for ordboken enn prosjektet og filene det bygger på.
+3135	Ordbokfilen er tom eller overskrider størrelsesgrensen.
+3136	{0} → {1}
+3137	Merk én term på ett enkelt språk.
+3138	«{0}» finnes ikke i den installerte staveordboken.
+3139	Dobbelt mellomrom
+3140	{0}: «{1}» → «{2}»
+3141	Manglende hardt mellomrom foran skilletegn
+3142	Mellomrom foran skilletegn
+3143	Ingen korrekturfunn passer til dette filteret.
+3144	Denne forekomsten ignoreres i denne økten.
+3145	Ignorere like funn for «{0}» i {1} innenfor {2}?
+3146	Unntaket er lagret i dette prosjektet.
+3147	Direktekontroll av den endrede kilden
+3148	Utelat dette området fra kontroller
+3149	Dette området er utelatt fra korrekturen i dette prosjektet.
+3150	Dette området følger den arvede korrekturen igjen.
+3151	Gjenopprett arvet korrektur
+3152	Utelat utvalget fra korrektur
+3153	Direktekontrollen er satt på pause fordi utkastet er ugyldig.
+3154	Venter på gyldig revisjonstekst å kontrollere.
+3155	Dette funnet er allerede godtatt eller ignorert.
+3156	Originalen og PDF-en er skrivebeskyttet. Gå til funnet i revisjonen for å rette eller ignorere det.
+3157	Ignorer alle
+3158	Ignorer én gang
+3159	Velg et korrekturfunn først.
+3160	Direktekontroll
+3161	Forrige problem
+3162	Neste problem
+3163	Typografikontroller
+3164	Naviger i korrekturproblemer
+3165	Innholdsfortegnelse
+3166	Omslag
+3167	Forfatter
+3168	Utkast
+3169	Identifikator
+3170	Revisjon
+3171	Tittel
+3172	ugyldige utkast: {0}; rett eller forkast dem
+3173	ført opp i navigasjonsdokumentet
+3174	mangler
+3175	alle endringer er tatt i bruk
+3176	endrede utkast: {0}; eksporten tar dem i bruk
+3177	resultatene gjelder revisjonen uten utkast, ikke de endrede utkastene: {0}
+3178	feil som hindrer eksporten: {0}
+3179	oppdatert, uten feil eller advarsler
+3180	feil: {0}; profilen slipper eksporten gjennom
+3181	mislyktes: {0}
+3182	ikke kjørt ennå
+3183	utdatert; kjør på nytt
+3184	oppdatert, advarsler: {0}
+3185	Bør undersøkes
+3186	Hindrer eksport
+3187	Klar
+3188	Eksporten er mulig. Punkter som bør undersøkes: {0}.
+3189	Eksporten er blokkert. Punkter som hindrer den: {0}.
+3190	Publiseringskontroller
+3191	Klar for publisering
+3192	Hva revisjonen har, og hva eksporten fortsatt trenger. Punkter som hindrer eksport, stopper EPUB-eksporten; de andre bør du se på før du publiserer. Ingenting endres her.
+3193	Publikasjonen er klar til å eksporteres.
+3194	{0} · {1}: {2}
+3195	Løs valgte
+3196	Publikasjonspanel
+3197	{0} · {1} · kapitler: {2}. Vist fra revisjonen uten utkast; ventende utkast: {3}. {4}
+3198	Klar for publisering: {0}
+3199	Publikasjon
+3200	Publisering
+3201	Forhåndskontroll
+3202	EPUBCheck
+3203	Utskrift/PDF
+3204	Eksporter
+3205	Farge
+3206	Blå
+3207	Grønn
+3208	Rosa
+3209	Gul
+3210	Tekst med merknad: «{0}»
+3211	Notat
+3212	Navn på bokmerke
+3213	Avslutt ren skjerm
+3214	Leseverktøy
+3215	Gå til kildeside
+3216	Skriv inn en farge som #RRGGBB og en bredde fra {0} til {1}.
+3217	Fargen og bredden kunne ikke lagres.
+3218	Ravgult blekk
+3219	Blått blekk
+3220	Farge som #RRGGBB
+3221	Grønt blekk
+3222	Rødt blekk
+3223	Verktøy
+3224	Håndskrift ({0})
+3225	Tusj
+3226	bilde
+3227	Åpnet håndskriften på «{0}».
+3228	Penn
+3229	Blyant
+3230	Fjernet håndskriften på «{0}»; Angre henter den tilbake.
+3231	Tekst under håndskriften
+3232	Innstillinger for penn og tusj
+3233	Linjebredde
+3234	Gi bokmerket nytt navn
+3235	Bokmerket beholder plassen sin i {0}. Et tomt navn går tilbake til den bokmerkede teksten.
+3236	Legg til notat
+3237	Håndskrift
+3238	Sideetikett
+3239	Kildesider
+3240	Boken har ingen sideliste; sidene hentes fra sidemarkørene.
+3241	Sidene hentes fra bokens sideliste.
+3242	Oppføringer i sidelisten som ikke fører noe sted, og som ikke vises: {0}.
+3243	Filtrer bokmerker
+3244	Bokmerker
+3245	La til en merknad på «{0}»; boken er uendret.
+3246	Teksten med merknaden forekommer flere ganger; den nærmeste forekomsten er merket.
+3247	Oppdaterte merknaden på «{0}».
+3248	Søk i merknader
+3249	Åpnet merknaden på «{0}».
+3250	Fjernet merknaden på «{0}».
+3251	Teksten med merknaden, «{0}», finnes ikke lenger i {1}.
+3252	Bokmerke lagt til: {0}
+3253	flere treff
+3254	Flere steder i {1} passer til «{0}»; det nærmeste er merket, og bokmerket er uendret.
+3255	{0}, fra {1}
+3256	{0} – {1} · {2}
+3257	{0} – {1}
+3258	teksten mangler
+3259	flyttet
+3260	Bokmerke fjernet: {0}
+3261	Bokmerke har fått nytt navn: {0}
+3262	Den bokmerkede teksten til «{0}» finnes ikke lenger i {1}.
+3263	{0} %
+3264	Lesefremdrift: {0} % av boken · {1}
+3265	Lesefremdrift: Åpne et dokument i leserekkefølgen
+3266	Legg til bokmerke
+3267	Merknader
+3268	Rediger merknad
+3269	Gå til merknad
+3270	Gå til bokmerke
+3271	Fjern merknad
+3272	Fjern bokmerke
+3273	Vis merknader
+3274	Arbeidsområdet vises igjen.
+3275	Ren skjerm: Flytt pekeren til overkanten for å få frem båndet; Escape henter tilbake arbeidsområdet.
+3276	Notater i begge margene
+3277	Notater i venstre marg
+3278	Ingen notatmarg
+3279	Notater i høyre marg
+3280	Notatmarger
+3281	Bredde på notatmarg
+3282	Spalter
+3283	Automatiske spalter
+3284	Spalter: {0}
+3285	Én spalte
+3286	Bryt spalter ved kildesider
+3287	Velg først flere spalter eller automatiske spalter.
+3288	Tilbake i innholdet
+3289	Frem i innholdet
+3290	Visk ut håndskrift
+3291	Tegn med tusj
+3292	Tegn med penn
+3293	Tegn med blyant
+3294	Neste kildeside
+3295	Forrige kildeside
+3296	Begynnelsen av boken
+3297	Slutten av boken
+3298	Neste kapittel
+3299	Neste overskrift
+3300	Neste skjermbilde

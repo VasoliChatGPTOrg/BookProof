@@ -1,0 +1,300 @@
+1201	Validierungsbefunde
+1202	Nicht validierte, vom Bericht ausgeschlossene Entwürfe
+1203	Keine Validierungsbefunde.
+1204	Validiert am {0:u} · Geprüfte Projektversion {1} · Exportiert aus Version {2}
+1205	Die Validierungsergebnisse des übernommenen Stands sind veraltet.
+1206	Fehler: {0} · Warnungen: {1}
+1207	BookProof-Validierungsbericht
+1208	EPUB validieren
+1209	Validierungsprofil bearbeiten…
+1210	Vorheriges aufgeführtes Validierungsproblem öffnen
+1211	Nächstes aufgeführtes Validierungsproblem öffnen
+1212	Keine Validierungsprobleme aufgeführt. Führen Sie die Validierung aus oder wählen Sie einen anderen Schweregrad oder eine andere Kategorie.
+1213	Keine Befunde zur Barrierefreiheit aufgeführt. Führen Sie die Barrierefreiheitsprüfung aus oder ändern Sie die Filter.
+1214	Validierungsprobleme aller Schweregrade auflisten
+1215	Nur Validierungsfehler auflisten
+1216	Nur Validierungswarnungen auflisten
+1217	Nur Validierungsvorschläge auflisten
+1218	EPUBCheck ausführen
+1219	EPUBCheck ist in diesem Build nicht enthalten. Die internen Prüfungen von BookProof sind nicht EPUBCheck und geben nie dessen Ergebnis an; führen Sie EPUBCheck vor der Veröffentlichung separat aus.
+1220	Laufende Validierung abbrechen
+1221	Es wird keine Validierung ausgeführt.
+1222	Kopierte Zeichenformatierung anwenden
+1223	Fett
+1224	Buchdesigns
+1225	Direkte Zeichenformatierung löschen
+1226	Zeichenformatierung kopieren
+1227	Kopieren Sie zuerst die Zeichenformatierung an einem Textcursor oder aus einer Auswahl.
+1228	Benanntes Format erstellen
+1229	Format löschen
+1230	Geschütztes Leerzeichen einfügen
+1231	Bedingtes Trennzeichen einfügen
+1232	Kursiv
+1233	Benanntes Format ändern
+1234	Geschütztes Leerzeichen in den Entwurf eingefügt.
+1235	Formate optimieren
+1236	Groß-/Kleinschreibung
+1237	Strich
+1238	Strichvarianten…
+1239	kleinbuchstaben
+1240	Anführungszeichenpaare…
+1241	Satzanfang groß
+1242	Sonderzeichen
+1243	Tiefgestellt
+1244	Hochgestellt
+1245	GROSSBUCHSTABEN
+1246	Wählen Sie zuerst einen bearbeitbaren Absatz der Revision aus.
+1247	Wählen Sie zuerst Text zum Formatieren aus.
+1248	Bedingtes Trennzeichen in den Entwurf eingefügt.
+1249	Durchgestrichen
+1250	Typografiekorrekturen
+1251	Unterstrichen
+1252	Format aus Auswahl aktualisieren
+1253	Format anwenden: {0}
+1254	Optimierung anwenden
+1255	Eigenschaft anwenden: {0}
+1256	Auf ausgewählte Absätze anwenden
+1257	Geprüfte Korrekturen anwenden
+1258	Festgelegte Wörter mit einem geschützten Leerzeichen an das nächste Wort binden
+1259	Leere Felder erben vom Buch. Vorhandene Inline-Deklarationen und !important-Regeln können ein benanntes Format außer Kraft setzen.
+1260	Designname
+1261	Burgunder
+1262	Klassische Tinte
+1263	Wald
+1264	Monochrom
+1265	Ozean
+1266	Büro
+1267	Sandstein
+1268	Schiefer
+1269	Das Buch oder seine Entwürfe wurden geändert, während das Dialogfeld für Formate geöffnet war. Öffnen Sie es erneut, um die aktuellen Formate zu prüfen.
+1270	Nach Designs suchen…
+1271	Ändern…
+1272	{0}   {1} ({2})
+1273	Die Schriftart wurde auf den ausgewählten Text der Revision angewendet.
+1274	Die Schriftart konnte nicht angewendet werden: {0}
+1275	Zeichen eingefügt
+1276	Zeichenformate
+1277	Farbe auswählen: {0}
+1278	Schriftfamilie auswählen
+1279	Katalog reduzieren
+1280	Schwarz
+1281	Dunkelblau
+1282	Dunkelgrün
+1283	Dunkelrot
+1284	Grau
+1285	Die kopierte Zeichenformatierung wurde auf den ausgewählten Entwurfstext angewendet.
+1286	Format erstellen
+1287	Buchdesign erstellen
+1288	Format aus der Auswahl erstellen
+1289	Geviertstrich
+1290	Halbgeviertstrich
+1291	Ziffernstrich
+1292	Waagerechter Strich
+1293	Bindestrich
+1294	Bindestrich-Minus
+1295	Minuszeichen
+1296	Geschützter Bindestrich
+1297	Bedingtes Trennzeichen
+1298	Auszeichnung
+1299	{0} verringern
+1300	{0} löschen
+1301	Direkte Formatierung auf die ausgewählten Absätze angewendet.
+1302	Ausgewählte Absätze: {0}. Nur aktivierte Eigenschaften werden geändert. Nicht aktivierte Eigenschaften und gemeinsam genutzte benannte Formate behalten ihre Werte. Geben Sie CSS-Längen, wo nötig, mit Einheit ein.
+1303	Die Absatzauswahl oder ihr Quelltext wurde geändert, während das Dialogfeld geöffnet war. Öffnen Sie die Absatzformatierung für die aktuelle Auswahl erneut.
+1304	{0} duplizieren…
+1305	Geviertstrich (—)
+1306	Halbgeviertstrich (–)
+1307	Englische typografische Anführungszeichen
+1308	Vorhandene Formate behalten ihr semantisches Tag. Erstellen Sie ein neues Format, um ein anderes Tag auszuwählen.
+1309	Schriftfamilie
+1310	Größe (em, pt, px, %)
+1311	Zeigen für Vorschau · Klicken zum Anwenden
+1312	Guillemets
+1313	Überschrift
+1314	Markierung
+1315	Blau
+1316	Grün
+1317	Keine Markierung
+1318	Rosa
+1319	Gelb
+1320	{0}\n\nID: {1}\nKlasse: {2}
+1321	{0} erhöhen
+1322	Direkte Zeichenformatierung im aktiven Entwurf gelöscht.
+1323	Zeichenformatierung kopiert. Wählen Sie den Zieltext aus und dann „Kopierte Zeichenformatierung anwenden“.
+1324	Zeichenformatierung im gemeinsamen Entwurf aktualisiert. „Rückgängig“ ist möglich; mit „Anwenden“ wird sie übernommen.
+1325	 · Element {0}
+1326	Geben Sie einen Unicode-Codepunkt ein, der in XHTML gespeichert werden kann.
+1327	[unsichtbar]
+1328	Wahrscheinliche OCR-Zeilenumbrüche verbinden
+1329	Vorhandenes Tag beibehalten
+1330	Einzug links
+1331	Zeilenabstand der ausgewählten Absätze geändert · „Rückgängig“ stellt ihn wieder her
+1332	Doppelt
+1333	Einfach
+1334	Anführungszeichen unten/oben
+1335	Formate verwalten
+1336	Gemischt
+1337	{0} – gemischt: {1}
+1338	{0} ändern…
+1339	Format ändern
+1340	Das nicht verwendete benannte Format wurde gelöscht. „Rückgängig“ ist möglich.
+1341	{0} wurde aus der Auswahl aktualisiert. Unabhängige lokale Formatierung bleibt erhalten. „Rückgängig“ ist möglich.
+1342	 · keine benannte Klasse
+1343	Kein Absatz ausgewählt.
+1344	Das Buch enthält keine nicht verwendeten Benutzerformate.
+1345	Zu bindende Wörter, durch Kommas getrennt
+1346	NFC · Zeichen zusammensetzen
+1347	NFD · Zeichen zerlegen
+1348	Zerlegte diakritische Zeichen normalisieren (NFC)
+1349	Geschützte Leerzeichen einbeziehen
+1350	Geschützte Leerzeichen beibehalten
+1351	Optionale wörtliche Ersetzungen, eine pro Zeile: alt => neu. Die Regeln werden der Reihe nach ausgeführt und beachten die Groß-/Kleinschreibung genau. Beim Normalisieren diakritischer Zeichen werden fehlende Akzente nie erraten.
+1352	Wörtliche OCR-Ersetzungen
+1353	Nachher
+1354	Formatoptimierung angewendet; Dateien: {0}. „Rückgängig“ ist möglich.
+1355	Vorher
+1356	Vorsichtige Bereinigung
+1357	Erzeugte Formatierung konsolidieren
+1358	Gesamtes EPUB
+1359	Zeigt eine Vorschau der Bereinigung erzeugter Formate im gewählten Umfang. Autorenformate, Semantik und Text bleiben erhalten. Unsichere Fälle werden übersprungen. Der Modus „Umgestaltung“ schlägt benannte Formate vor und fragt immer nach Ihrer Zustimmung.
+1360	Optimierungsmodus
+1361	Vorschau der Formatoptimierung wird vorbereitet…
+1362	Prüfen Sie die genauen vorgeschlagenen Quelltextänderungen. „Abbrechen“ lässt die Revision unverändert. „Anwenden“ übernimmt alles in einem Schritt; „Rückgängig“ stellt die vorherige Revision wieder her.
+1363	Vorschläge zur Umgestaltung
+1364	Wählen Sie ein wiederkehrendes Absatzmuster aus und bestätigen Sie den Namen des neuen Formats. Die Vorschau zeigt das gemeinsame CSS und die genauen XHTML-Änderungen. Importiertes CSS bleibt unberührt. Beim Anwenden entsteht ein einziger umkehrbarer Schritt.
+1365	Umfang
+1366	Name des bestätigten Formats
+1367	Entfernte Eigenschaften: {0} · Entfernte span-Elemente: {1} · Zusammengeführte span-Elemente: {2} · Entfernte nicht verwendete Regeln: {3} · Konsolidierte Muster: {4} · Übersprungen: {5}
+1368	Die ausgewählten Absätze beginnen in seitenweise anzeigenden Leseprogrammen jetzt eine neue Seite; „Rückgängig“ entfernt den Umbruch.
+1369	Ausgewählte Absätze mit einer wiederverwendbaren CSS-Klasse ausgerichtet · „Rückgängig“ stellt sie wieder her
+1370	Die Absatzänderung konnte nicht angewendet werden: {0}
+1371	Absatzformat angewendet · wiederverwendbares CSS · „Rückgängig“ möglich
+1372	Absatzformate
+1373	Absatz-Tag
+1374	Tag der ausgewählten Absätze geändert · „Rückgängig“ stellt es wieder her
+1375	Korrekturvorschau wird vorbereitet…
+1376	Vorschau der Korrekturen
+1377	Geerbt von {0}: {1}
+1378	Direkt an diesem Element festgelegt (style-Attribut): {0}. Setzt die Formate des Elements außer Kraft.
+1379	Festgelegt durch {0} in {1}, Zeile {2}: {3}
+1380	{0} … {1}   {2}
+1381	Anführungszeichen eingefügt.
+1382	Art der Anführungszeichen
+1383	Englisch, doppelt
+1384	Englisch, einfach
+1385	Guillemets
+1386	Unten/oben (mitteleuropäisch)
+1387	Unten/oben (Serbisch, Deutsch)
+1388	Umgekehrte Guillemets
+1389	Einfache Guillemets
+1390	Gerade, doppelt
+1391	Gerade, einfach
+1392	Konvention der Sprache verwenden
+1393	Bedingte Trennstellen entfernen
+1394	Bedingte Trennzeichen entfernen
+1395	Entfernen
+1396	Design umbenennen
+1397	Das Design behält seine Identität, seine Formate und seinen Anwendungszustand; die Farbpalette des Buches wird nicht geändert.
+1398	Design „{0}“ umbenennen
+1399	{0} umbenennen
+1400	Umbenennen
+1401	Der neue Name ändert nur, wie BookProof das Format anzeigt. Sein Selektor {0} und alle Verweise darauf im Buch bleiben unverändert.
+1402	Gerade Anführungszeichen ersetzen
+1403	Buchdesign
+1404	Buchdesigns
+1405	Format aus Auswahl erstellen
+1406	Standard
+1407	Formatbibliothek exportieren
+1408	Formatbibliothek importieren
+1409	Ähnliche Formate zusammenführen
+1410	Weitere Formate
+1411	Weitere Buchdesigns
+1412	Rot
+1413	Nicht verwendete Formate entfernen
+1414	Format ersetzen
+1415	Einzug rechts
+1416	Aktuelles Design speichern unter…
+1417	Format speichern
+1418	Gespeichertes Format: {0} · {1} · wiederverwendbares CSS
+1419	Wählen Sie einen Absatz in Design aus oder setzen Sie den Textcursor in Code in einen Absatz.
+1420	Wählen Sie zuerst einen Absatz in der aktiven Quelle aus.
+1421	{0} · Absatz {1}{2}{3}
+1422	{0} · ausgewählte Absätze: {1}
+1423	Ausgewählter Text
+1424	[bedingtes Trennzeichen]
+1425	Abstand danach
+1426	Abstand davor
+1427	Das Format {0} mit dem Selektor {1} wurde erstellt; wenden Sie es aus dem Katalog an.
+1428	Von diesem Format deklarierte Eigenschaften: {0}. Vom Buch geerbt: {1}.
+1429	Das neue Format {0} geht von {1} aus. Aktivieren Sie die lokalen Eigenschaften, die es festlegen soll; die ausgewählten Absätze und die anderen Formate bleiben unverändert.
+1430	{0} – Variante
+1431	Importieren
+1432	Hinzufügen
+1433	{0} – Konflikt mit {1}
+1434	Als Kopie hinzufügen
+1435	Jede Definition wird validiert, bevor sich etwas ändert. Für Definitionen mit Konflikt ist zunächst eine Kopie mit neuer Klasse vorgesehen, sodass vorhandene Formate erhalten bleiben; „Ersetzen“ behält die vorhandene Klasse und ihre Verweise bei. Der Import ist ein einziger Schritt für „Rückgängig“.
+1436	Vorhandene Definition ersetzen
+1437	Überspringen
+1438	Vorkommen von {0}
+1439	Klassen
+1440	Wirkung bei der ersten Verwendung
+1441	Das Buch enthält keine Klassen.
+1442	Vorkommen suchen…
+1443	Zur ersten Verwendung
+1444	Alle Klassen des Buches: woher sie stammen, welche Regeln sie nennen, wie oft sie verwendet werden und was sie bei der ersten Verwendung bewirken.
+1445	Definition ändern…
+1446	Kein Stylesheet des Buches definiert diese Klasse.
+1447	Der Formatkatalog enthält kein Format für diese Klasse, daher wird sie in ihrem Stylesheet bearbeitet.
+1448	Kein Element trägt diese Klasse, daher gibt es keine Wirkung anzuzeigen.
+1449	Regel öffnen
+1450	{0} wurde aus dem Klassenverzeichnis geöffnet.
+1451	{0} enthält einen Fehler oder wurde seit dem Einlesen der Klassen geändert, daher wurde nichts geöffnet.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Klassen des Buches werden gelesen…
+1454	{0} · Verwendungen: {1} · Dokumente: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · innerhalb von {3}
+1457	Regeln, die die Klasse nennen
+1458	Exportieren
+1459	Aktivierte Definitionen werden mit Selektoren, Einheiten und CSS-Werten in eine versionierte Bibliothek geschrieben, die andere Bücher importieren können. Das Buch wird nicht geändert.
+1460	Exportierte Formatdefinitionen: {0}; Ziel: {1}.
+1461	Zusammenführen
+1462	Formate, die dasselbe Tag mit denselben Eigenschaften definieren, sind anfangs aktiviert. Überschriften, Zitate und andere Rollen bleiben getrennt, sofern Sie sie nicht aktivieren.
+1463	Damit zusammenzuführende Formate
+1464	Verweise, die zum verbleibenden Format wechseln: {0}; Definitionen, die aus dem Katalog entfallen: {1}.
+1465	Verbleibendes Format
+1466	Name
+1467	In diesem Buch noch nicht verwendet.
+1468	CSS des Buches
+1469	Integriertes Format
+1470	Direkte Formatierung
+1471	Benanntes Format
+1472	Nicht definiert
+1473	{0} ¶
+1474	Formatvorschau
+1475	Das Format wurde in {0} umbenannt; sein Selektor {1} ist unverändert.
+1476	Ersetzte Verweise: {0}; {1} durch {2} ersetzt. „Rückgängig“ stellt sie wieder her.
+1477	Ersetzen
+1478	Aktuelles Dokument ({0})
+1479	An jedem Trefferelement ändert sich nur die Klasse des ausgewählten Formats. Andere Klassen, Inline-Stile und lokale Abweichungen bleiben erhalten; die Ersetzung ist ein einziger Schritt für „Rückgängig“.
+1480	Trefferelemente
+1481	Beibehalten: {0} · Absatz {1} · <{2}> {3} (das Ersatzformat benötigt ein anderes Tag)
+1482	Format ersetzen
+1483	Zu ersetzende Verweise: {0}; beibehalten: {1}.
+1484	Durch Format
+1485	{0} (das aktuelle Format verwendet {1})
+1486	Aktualisiert das gemeinsame Format {0} ({1}) aus den ausgewählten Absätzen (Anzahl: {2}). Elemente im Buch, die es verwenden: {3}. Nur aktivierte lokale Eigenschaften werden übernommen; für gemischte Felder ist ein ausdrücklicher Wert erforderlich. Unabhängige lokale Abweichungen bleiben erhalten. „Abbrechen“ lässt das Buch unverändert.
+1487	Das Buch wurde geändert, während die Formatverwendung geöffnet war; öffnen Sie „Formatverwendung“ erneut.
+1488	{0} – Absätze mit diesem Format: {1}
+1489	Zählt alle Elemente des übernommenen Buches, die die Klasse eines Formats tragen, einschließlich der Verwendungen innerhalb von Zeilen und Elementen mit mehreren Klassen. Ein Absatz ohne Formatklasse verwendet das Standardformat seines Tags.
+1490	Dieses Format wird im Buch nicht verwendet.
+1491	{0} – Verwendungen: {1}
+1492	Formatverwendung in {0}, Absatz {1}, wurde geöffnet.
+1493	{0} · Absatz {1} · <{2}> {3}
+1494	Elemente in diesem Buch, die das Format verwenden: {0}; beim Speichern werden alle geändert.
+1495	Importierte Formatdefinitionen: {0}; Quelle: {1}. „Rückgängig“ entfernt sie.
+1496	In {1} zusammengeführte Formate: {0}; verschobene Verweise: {2}. „Rückgängig“ stellt sie wieder her.
+1497	Das Geschmacksurteil\nEin benanntes Format hält Ihr Buch einheitlich.
+1498	{0} → {1} · {2}
+1499	Änderungen erfolgen erst nach „Vorschau“ und „Anwenden“. Wählen Sie eine Sprache für Anführungszeichen, Wortbindung und OCR-Regeln; Text, der als anderssprachig ausgezeichnet ist, bleibt unberührt. Text ohne Sprachangabe folgt der gewählten Sprache. Für Englisch, Serbisch, Deutsch und Französisch gibt es Standardkonventionen für Anführungszeichen. Code, Verweise und Markup sind geschützt.
+1500	Sprach-Tag

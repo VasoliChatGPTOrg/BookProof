@@ -1,0 +1,300 @@
+2701	Kapag walang laman, minamana ang metadata ng aklat.
+2702	Override ng rating
+2703	Kapag walang laman, minamana ang Calibre rating ng aklat. Mga bituin mula 0 hanggang 5, tulad ng 4.5.
+2704	Override ng serye
+2705	Kapag walang laman, minamana ang metadata ng aklat.
+2706	Override ng numero sa serye
+2707	Kapag walang laman, minamana ang metadata ng aklat.
+2708	Override ng mga tag
+2709	Kapag walang laman, minamana ang metadata ng aklat.
+2710	Override ng pamagat
+2711	Kapag walang laman, minamana ang metadata ng aklat.
+2712	Override ng pag-uuri ng pamagat
+2713	Kapag walang laman, minamana ang metadata ng aklat.
+2714	Minimum na taas ng linya
+2715	Monospace family
+2716	Laki ng monospace
+2717	Alisin ang pagitan ng mga talata
+2718	Unang naka-print na numero
+2719	Odd / even na shift
+2720	Inililipat ng mga positibong value ang mga odd na pahina pakanan at ang mga even na pahina pakaliwa.
+2721	naka-off
+2722	naka-on
+2723	Orientation
+2724	Minimum na linyang orphan
+2725	Mga karagdagang CSS property na aalisin
+2726	Profile ng output device
+2727	Advanced na mapa ng numero ng pahina
+2728	Isang pahayag sa bawat linya o sa pagitan ng mga semicolon; nagsisimula ng comment ang #. Pagnunumero ayon sa pisikal na pahina: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Mga variant: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pag-mirror: align = outside, inside o center. Maaari ding gamitin sa mga template ang {{physical}} at {{historical}}. Walang pinapatakbo sa mapa.
+2729	Trim size
+2730	I-compress ang output
+2731	Pamantayan ng output
+2732	Target na DPI ng larawan (0 = orihinal)
+2733	Kalidad ng JPEG ng mga na-resample na larawan
+2734	Panatilihin ang mga hyperlink
+2735	Outline / mga bookmark ng PDF
+2736	Nababasang intermediate markup
+2737	Tagged na PDF
+2738	Unahin ang larawan ng pabalat ng source
+2739	Kapag naka-on, ipini-print lang ang kapalit na larawan para sa aklat na walang sariling pahina ng pabalat; kapag naka-off, ito ang pumapalit sa pahina ng pabalat ng aklat.
+2740	Panatilihin ang mga laki ng font ng source
+2741	Bumuo ng naka-print na indeks
+2742	Gamitin ang mga sukat ng output device
+2743	Para sa PDF na nilalayon para sa isang device, hindi sa pisikal na print.
+2744	Bantas
+2745	Range ng pahina
+2746	Custom na range ng pahina
+2747	Ang mga pahina ng napili ayon sa bilang ng preview, mula 1. Isinusulat ng 5-9, 12 ang mga pahina mula 5 hanggang 9 at ang pahina 12, ng 20- ang pahina 20 at lahat ng kasunod nito, at ng -4 ang unang apat na pahina.
+2748	Ang isinusulat ng I-export ang PDF: lahat ng pahina, ang pahinang ipinapakita ng preview, o ang mga pahinang tinukoy sa custom na range ng pahina. Nananatili ang layout at mga numero ng pahina ng buong print. Kapag sa mga sheet, ang output ay ang bawat sheet na may isa sa mga pahina, kasama ang magkabilang panig nito.
+2749	Alisin ang unang larawan
+2750	Ayusin ang pagkakasunod-sunod ng mga antas ng heading
+2751	Sans-serif family
+2752	I-normalize ang mga scene break
+2753	Kapalit ng scene break
+2754	Serif family
+2755	Orientation ng sheet
+2756	Pisikal na sheet
+2757	Laki ng pahina sa sheet
+2758	Pantay na ini-scale ng Ikasya sa sheet ang mga pahina, palaki o paliit, para punuin ang bahaging mapi-print ng printer. Isinasaad ng view ng sheet at ng preflight ang scale. Sa aktuwal na laki, walang ini-scale.
+2759	Mga pahina bawat signature
+2760	Ginagamit ng custom na signature: multiple ng apat, dahil apat na pahina ang laman ng bawat nakatiklop na sheet.
+2761	Batayang laki
+2762	Scale ng laki ng font
+2763	Mga laking katumbas ng mga lohikal na hakbang ng font.
+2764	Mga panimulang pahinang walang numero
+2765	Panatilihin ang mga inline style ng source
+2766	rule na @page
+2767	rule para sa p
+2768	rule para sa html o body
+2769	Pagkatapos ng talata
+2770	Bago ang talata
+2771	Simula ng pagbasa (XPath)
+2772	Binago mula sa {0}
+2773	Hindi puwedeng isabay sa {0}, na naka-on din: walang inilalapat ang print sa dalawa
+2774	Tahasang walang laman o zero sa profile; pinapalitan ang {0}
+2775	Mula sa CSS ng aklat ({1}): {0}
+2776	Mula sa output device: {0}
+2777	Mula sa direksyon ng pahina ng aklat: {0}
+2778	Minana (default na {0})
+2779	Binabago lang kung paano ipinapakita ng interface ang mga value; hindi ito ginagamit ng print
+2780	Itinakda sa profile; pinapalitan ang {0} mula sa CSS ng aklat
+2781	Itinakda sa profile; pinapalitan ang {0} mula sa direksyon ng pahina ng aklat
+2782	Hindi tinatanggap ang value ng profile na {0} at wala itong epekto. {1}
+2783	Itinakda sa profile
+2784	May epekto lang habang naka-on ang {0}
+2785	May epekto lang habang “{1}” ang {0}
+2786	Mula sa CSS ng aklat: {0}, dahil naka-on ang “{1}”. Hindi nalalapat ang {2} ng profile.
+2787	Mula sa output device: {0}, dahil naka-on ang “{1}”. Hindi nalalapat ang {2} ng profile.
+2788	{0}: {1}. Nakaimbak sa profile ng pag-print; ginagamit ito ng print ng rebisyon.
+2789	I-subset ang mga naka-embed na font
+2790	Isama ang mga natukoy na kabanata
+2791	Payagan ang magkaparehong label na may magkaibang target
+2792	Huwag isama ang mga pamagat (regex)
+2793	XPath ng antas 1
+2794	XPath ng antas 2
+2795	XPath ng antas 3
+2796	Maximum na fallback link ng TOC
+2797	Source ng TOC
+2798	Naipi-print na mga nilalaman
+2799	Threshold ng fallback link
+2800	Heading ng mga nilalaman
+2801	Transliterasyon
+2802	Mga unit sa display
+2803	Pagdugtungin ang mga putol na linya
+2804	Factor ng pagdudugtong ng linya
+2805	Antas ng log
+2806	Minimum na linyang widow
+2807	Walang isinasaad na alinman sa mga setting na ito ng pag-print ang CSS ng aklat.
+2808	Isinasaad ng CSS ng aklat ang {0}. Minamana ito ng setting na hindi itinakda ng profile.
+2809	Hindi isinasama ang mga stylesheet na mas mahaba sa {1} karakter: {0}.
+2810	Mga nilalaman at indeks
+2811	Pabalat at metadata
+2812	CSS at mga istilo
+2813	Diagnostics
+2814	Mga font
+2815	Mga heuristic
+2816	Kategorya ng mga setting ng pag-print
+2817	Setup ng pahina
+2818	Mga talata
+2819	Mga setting ng PDF
+2820	Header at footer
+2821	Sheet at binding
+2822	Pagtukoy ng istruktura
+2823	Pag-normalize ng teksto
+2824	Mga panuntunan ng transform
+2825	Baguhin ang {0}
+2826	{0} ({1}): hindi tinatanggap ang value na {2}, kaya nagmamana ang field
+2827	{0}: hindi suportadong setting, pinanatiling walang pagbabago
+2828	Walang epekto rito ang mga field na ito at isinusulat muli nang walang pagbabago sa pag-export. Pumili ng tinanggihang value para ipakita ang field nito; pumupunta rito ang Enter.
+2829	Mga natuklasan sa profile ({0})
+2830	Grupo ng mga setting ng pag-print
+2831	Panatilihin ang kategoryang ito kapag nagbukas ng ibang ribbon ng pag-print
+2832	Mga binagong setting lang
+2833	Walang nakabukas na aklat, kaya sa device at sa mga default lang nagmamana ang mga setting.
+2834	Walang tumutugmang setting ng pag-print.
+2835	Mula kanan pakaliwa ang mga pahina ng aklat, kaya nasa kanang gilid ang binding nito maliban kung itinatakda ng profile ang gilid.
+2836	I-redo ang pagbabago sa setting ng pag-print
+2837	I-redo ang pagbabago sa setting ng pag-print: {0}
+2838	I-reset ang kategorya
+2839	I-reset ang {0}
+2840	I-reset ang grupo
+2841	Mga panuntunan ng transform na nakaimbak sa profile: {0}. Ine-edit ang mga ito gamit ang mga command ng panuntunan ng Teksto, CSS at HTML (mga issue #454–#456).
+2842	Maghanap ng setting ng pag-print
+2843	Nakaimbak sa profile ng pag-print na “{0}”. Inilalatag ang print ng rebisyon gamit ang mga setting na ito, maliban sa mga may field na nagsasabing hindi pa inilalapat ng print ang mga ito.
+2844	I-undo ang pagbabago sa setting ng pag-print
+2845	I-undo ang pagbabago sa setting ng pag-print: {0}
+2846	{0}: hindi suportado, pinanatiling walang pagbabago
+2847	Mga posisyong walang pahina: {0}.
+2848	Ipini-print ang mga pahina sa {0} % ng laki ng mga ito para magkasya sa sheet.
+2849	May {0} ng {1} pahina ang huling signature.
+2850	Mga Bahagi ng Aklat
+2851	Layout ng Pahina
+2852	Paghahanda
+2853	Output ng Print
+2854	Tipograpiya
+2855	Nagmamana na muli ang pag-normalize ng teksto, mga heuristic at pagtukoy ng istruktura.
+2856	Ginagamit ng proyekto ang nakatagong profile ng pag-print na “{0}”.
+2857	Hindi maiimbak ang profile ng pag-print.
+2858	Kopya ng nakaraang profile ang profile ng pag-print na “{0}”.
+2859	Nakatago kasama ng iyong mga preset ang profile ng pag-print na “{0}”.
+2860	Profile ng pag-print
+2861	Bagong profile ng pag-print na “{0}”: nagmamana ang bawat setting.
+2862	Hindi nabago ang {0}: {1}
+2863	Nasa inspector ng mga setting ng pag-print ang {0}.
+2864	Gamitin ang profile na “{0}”
+2865	Bago: Orihinal
+2866	Bago: ang profile bago ang “{0}”
+2867	Hindi magawa ang print na paghahambingan: {0}
+2868	Kailangan ng {0} ang Orihinal, o isang setting ng pag-print na binago sa proyektong ito, para may maihambing sa print.
+2869	Walang maihahambing sa print: walang Orihinal at walang naunang profile ang proyekto.
+2870	Na-save sa {0} ang diagnostics ng print.
+2871	Hindi na-save ang diagnostics ng print: {0}
+2872	Inilalatag ang print…
+2873	Nagbago ang aklat, mga draft, profile ng pag-print o view ng print. Subukan muli.
+2874	Mga babalang nakalista sa preflight: {0}.
+2875	Na-export sa {1} ang PDF na may {0} pahina.
+2876	Na-export sa {1} ang PDF na may {0} panig ng sheet.
+2877	Hindi magawa ang preview ng print: {0}
+2878	Kailangan ng desktop application para mag-print; walang print engine ang build na ito.
+2879	Na-save sa {0} ang ulat ng print.
+2880	Hindi na-save ang ulat ng print: {0}
+2881	In-embed ang {0} sa profile ng pag-print.
+2882	Hindi ma-embed ang pabalat. {0}
+2883	Mag-embed ng pabalat mula sa file…
+2884	Na-export sa {1} ang profile ng pag-print na “{0}”.
+2885	Mag-import ng file ng profile…
+2886	Na-import mula sa {1} ang profile ng pag-print na “{0}”.
+2887	Hindi ma-import ang {0}: {1}
+2888	Inilalapat ng print ang mga setting ng PDF at diagnostics na isinasaad ng profile: {0}.
+2889	Printer
+2890	Mga panig ng papel
+2891	Papel
+2892	Pag-scale
+2893	Ikasya sa papel
+2894	I-print
+2895	Walang printer na available dito. Sine-save ng I-export ang PDF ang parehong print sa isang file, na maipi-print ng anumang program.
+2896	Itinatanong sa printer kung ano ang mayroon ito…
+2897	Isang panig
+2898	Magkabilang panig, binabaligtad sa mahabang gilid
+2899	Magkabilang panig, binabaligtad sa maikling gilid
+2900	Gaya ng mga pahina, {0}
+2901	Ang papel sa printer
+2902	Mas malaki sa papel ang mga pahina, {0}, at mapuputol ang mga gilid ng mga ito sa aktuwal na laki.
+2903	Mas maliit sa papel ang mga pahina, {0}, at ipini-print sa gitna nito.
+2904	Nag-iiwan ang printer na ito ng blangkong {0} {2} sa mga gilid, higit sa {1} {2} na inaasahan ng profile.
+2905	Hindi kusang binabaligtad ng printer na ito ang papel, kaya sa isang panig lang ito nagpi-print.
+2906	Ipinapadala pa sa printer ang nakaraang print.
+2907	Hindi na-print: {0}
+2908	Ipinadala ang print sa {0}.
+2909	Ipinasa ang print sa print dialog ng device na ito.
+2910	Inilalatag ang print…
+2911	Ipinapadala ang print…
+2912	Inihinto ang paglalatag ng print. Magsisimula itong muli sa susunod na pagbabago sa aklat o sa profile.
+2913	Walang font na may glyph para sa “{0}” (U+{1}); kahong walang laman ang ipinapakita ng pahina sa lugar nito.
+2914	Isinasaad ng profile ang PDF/UA-1, na nangangailangan ng wika ng teksto, at walang isinasaad na wika ang aklat o ang profile; tagged ang file pero hindi nito inaangkin ang PDF/UA-1.
+2915	{0} Hindi ginagamit ng print ang font file na ito ng aklat at fallback font ang ginagamit sa teksto nito.
+2916	Hindi magamit ang font file na “{0}” ng aklat: sira ito, naka-encrypt, o uring hindi sinusuportahan ng BookProof. Fallback font ang ginagamit ng print sa teksto nito.
+2917	Walang isinasaad na karapatan sa pag-embed na mababasa ng BookProof ang font file na “{0}” ng aklat. Ginagamit ito ng print nang hindi nakukumpirma na pinapayagan ng lisensya nito ang pag-embed.
+2918	Walang pinupuntahang lugar sa naka-print na aklat ang entry sa mga nilalaman na “{0}”; wala itong pahina.
+2919	Hindi magagamit na regular expression ang filter ng mga nilalaman na “{0}”; walang entry na inalis.
+2920	Hindi naging matatag ang mga label ng pahina ng naka-print na mga nilalaman: maaaring iba ang mga pahinang binabanggit ng ilang entry sa mga pahinang pinupuntahan ng mga ito.
+2921	Unicode na teksto na ang {0}; hindi inilapat dito ang encoding ng input na {1}.
+2922	Hindi mabasa ang {0} bilang {1}; ipini-print ito ayon sa sarili nitong deklarasyon.
+2923	Ino-off ng profile ang pag-embed o pag-subset ng font. Nag-e-embed pa rin ang PDF ng mga subset ng mga font na ginagamit nito.
+2924	Dapat maglista ang scale ng laki ng font ng {0} laki sa point, mula sa pinakamaliit. Ginagamit ang default na scale.
+2925	Mas mataas sa ibaba ng pahina ang talababang “{0}” ng {1}, at hindi ito mahahati ng print, kaya nawawala ito sa print. Ilagay ang mga talababa sa likod ng kabanata, sa likod ng aklat o sa source ng mga ito.
+2926	Na-print sa pahina ng PDF {2} ang talababang “{0}” sa {1}. Nasa pahina ng PDF {3} ang unang sanggunian nito.
+2927	Naka-on ang paggigitling, pero may tekstong walang idineklarang wika. Ginigitlingan lang ang mga salitang iyon kung saan may soft hyphen ang teksto.
+2928	Walang nahanap na lugar ng paghahati ang awtomatikong paggigitling sa mga sinubukang salita para sa wikang {0}.
+2929	Inililista ng indeks ang terminong “{0}” sa {1} entry; pinagsasama ng naka-print na indeks ang mga pahina ng mga ito sa iisang entry.
+2930	Naka-on ang naka-print na indeks, pero walang minarkahang termino ng indeks ang aklat; walang ipi-print na indeks.
+2931	Tumutukoy ang entry sa indeks na “{0}” sa lugar na wala sa naka-print na aklat; wala itong pahina roon.
+2932	Muling tumuturo ang entry sa indeks na “{0}” sa {1}, na tinutukoy na ng naunang locator; isang beses lang binabanggit ng naka-print na indeks ang pahinang iyon.
+2933	Tumuturo ang entry sa indeks na “{0}” sa {1}, kung saan walang minarkahang termino ng indeks ang aklat; hindi isinasama ng naka-print na indeks ang pahinang iyon.
+2934	Hindi naging matatag ang mga label ng pahina ng naka-print na indeks: maaaring iba ang mga pahinang binabanggit ng ilang entry sa mga pahina ng mga termino nito.
+2935	Walang seksyon ng indeks ang aklat; nasa sariling dokumento ang naka-print na indeks sa likod ng huling dokumento, sa ilalim ng heading ng indeks ng profile.
+2936	{0} Ginagamit ng print sa teksto ang naka-install na font na ito, at hindi maaalis ng engine sa PDF ang font na ginagamit nito sa pagguhit. Pumili ng ibang font bago ipamahagi ang PDF.
+2937	Nagsasaad lang ng XMP metadata ang PDF kapag may petsa ng publikasyon, kaya hindi isinusulat sa PDF ang mga output field na ito: {0}.
+2938	Pinapayagan lang ng PDF/A ang mga metadata schema na idinedeklara nito, kaya hindi isinusulat sa PDF ang mga output field na ito: {0}.
+2939	Walang pinupuntahang tala sa naka-print na aklat ang sanggunian ng tala na “{0}” sa {1}; walang patutunguhan ang link nito.
+2940	Pumupunta ang sanggunian ng tala na “{0}” sa {1} sa isang ID na taglay ng {2} element ng dokumento nito; ini-link ito ng print sa una sa mga ito.
+2941	Hindi language tag na tulad ng “sr-Latn” ang wika ng output ng profile. Ginagamit ang wika ng aklat.
+2942	Parehong ino-on ng profile ang “walang pagitan ng talata” at “blangkong linya sa pagitan ng mga talata”. Hindi maaaring magsabay ang mga ito, kaya walang inilalapat sa dalawa.
+2943	Hindi inilalapat ng print ang setting na “{0}” ayon sa isinasaad ng profile: hindi ito kaya ng bersyong ito.
+2944	Kailangang panatilihin ang mga inline style para sa mga panuntunang CSS sa profile ng pag-print.
+2945	Hindi mabasa ng mga heuristic ang {0}; ipini-print ito kung paano isinulat.
+2946	Nananatili sa print ang mga tinayp na indent kung paano isinulat dahil hindi maitakda ang CSS indent ng mga ito: {0}
+2947	Mga mungkahi ng heuristic na hindi sapat ang tibay para ilapat sa print nang walang pagsusuri: {0}; suriin ang mga ito gamit ang Heuristic na pagproseso.
+2948	Mga panuntunan ng teksto lang sa profile ng pag-print ang sumusuporta sa mga regular expression.
+2949	Panuntunan ng print {0}
+2950	Hindi inilapat ang panuntunan ng print {0}. {1}
+2951	Hindi magkasya ang header o footer: walang lugar para dito ang margin sa offset nito, o mas malapad ang teksto nito sa bahagi ng teksto.
+2952	Binabanggit ng header o footer ang “{0}”, na hindi token; ipini-print ito kung paano isinulat.
+2953	Pinanatili kung paano isinulat ang {0} shorthand declaration sa {1}, dahil hindi tiyak na mahahati ang value ng mga ito.
+2954	Hindi maihambing sa minimum na taas ng linya ang {0} taas ng linya sa {1} at pinanatili kung paano isinulat.
+2955	Pinanatili ng {0} shorthand declaration sa {1} ang kulay ng mga ito, dahil hindi nag-aalis ng kulay ang filter ng kulay sa mga shorthand na hindi nito pinapalawak.
+2956	{0}, mga linya {1}
+2957	Hindi nagli-link ang {0} sa parehong mga stylesheet gaya ng unang dokumento; sa layout ng print, nalalapat ang bawat stylesheet sa buong aklat.
+2958	Hindi maiguhit ng layout ng print ang larawang {0}.
+2959	Hindi ma-load ng layout ng print ang {0}; ipini-print nang wala ito ang anumang tumutukoy rito.
+2960	Hindi ma-decode ang {0} sa encoding na idinedeklara nito; hindi ito ipini-print.
+2961	May nilalaman ang {1} na hindi mailatag ng print ayon sa layunin ng aklat: <{0}>, {2}×. Ihambing ang mga naka-print na pahina sa aklat.
+2962	Mas malapad sa pahina ang isang formula sa {0}, kaya napuputol ito.
+2963	Pinuputol ng kahong kinalalagyan nito ang tekstong “{0}”.
+2964	Hindi inilalapat ng layout ng print ang mga attribute na {1} ng root o body element ng {0}.
+2965	Nakalista sa ayos ng pagbasa ang {0}, na wala sa aklat; hindi ito ipini-print.
+2966	Hindi kilala ang preset ng margin na “{0}”; ginagamit ng mga pahina ang mga margin na “{1}”.
+2967	Inililipat ng odd/even na shift ang teksto nang {0:0.#} pt lampas sa trim; zero ang margin na iyon sa print.
+2968	Mga nilalaman
+2969	Indeks
+2970	Mga tala
+2971	Walang napiling element ang expression ng simula ng pagbasa na “{0}”; bumubukas ang PDF sa unang pahina nito.
+2972	Hindi tiyak ang pagkakakilanlan ng anchor ng calibration.
+2973	Talababa {0}
+2974	Kailangan ng calibration ang nakalimbag na label na hindi numero.
+2975	Hindi nagbubunga ang pagma-map ng positibong pisikal na index sa PDF.
+2976	Kailangan ng dokumento ang pagdaan sa projection.
+2977	Hindi tiyak ang pagkakakilanlan ng marker ng source.
+2978	Nawawala ang marker ng source.
+2979	Talang walang sanggunian {0}
+2980	Sumasalungat sa kasalukuyang entry ang isang pinanatiling attachment ng proyekto: {0}
+2981	Nagbago samantala ang mga anotasyon; subukan muli.
+2982	Ilapat o i-discard ang mga draft bago palitan ang isang aklat.
+2983	Ilapat o i-discard ang mga draft ng {0} bago ang I-undo o I-redo ng mga na-commit na pagbabago.
+2984	Pag-aari ng ibang session ang buffer.
+2985	Mag-save ng compatibility copy na may ibang pangalan ng file. Protektado sa pag-overwrite ang orihinal na proyekto.
+2986	Ayusin ang mga hindi valid na draft ng source bago i-edit ang nilalamang ito.
+2987	May salungatan sa draft sa {0}; i-reload o i-discard ang draft.
+2988	Hindi na tumutugma sa source ang history ng draft.
+2989	May hindi valid na draft ang {0}. Ayusin o i-discard ito bago magbago ang Rebisyon; iko-commit kasama ng pagbabago ang mga valid na draft.
+2990	Nagbago samantala ang tinta; subukan muli.
+2991	Hindi valid ang manifest ng proyekto.
+2992	Hindi valid ang mga setting ng workspace; ibinalik ang mga default na view.
+2993	Nawawalang aklat: {0}
+2994	Walang aklat na maaalis sa panig na iyon.
+2995	Hindi proyekto ng BookProof.
+2996	Magbukas muna ng aklat.
+2997	Magbukas muna ng EPUB ng rebisyon.
+2998	Magbukas muna ng rebisyon.
+2999	Nagbago ang rebisyon, mga draft o profile. I-preview muli ang pag-optimize.
+3000	Hindi sinusuportahan ang saklaw ng paghahambing ng proyekto. Hindi binuksan o binago ang proyekto.

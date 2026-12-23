@@ -1,0 +1,300 @@
+1201	Mga natuklasan sa pag-validate
+1202	Mga draft na hindi na-validate at hindi isinama sa ulat
+1203	Walang natuklasan sa pag-validate.
+1204	Na-validate noong {0:u} · Sinuring bersyon ng proyekto {1} · Na-export mula sa bersyon {2}
+1205	Luma na ang mga resulta ng pag-validate ng na-commit.
+1206	Mga error: {0} · Mga babala: {1}
+1207	Ulat ng pag-validate ng BookProof
+1208	I-validate ang EPUB
+1209	I-edit ang profile ng pag-validate…
+1210	Buksan ang nakaraang problema sa pag-validate sa listahan
+1211	Buksan ang susunod na problema sa pag-validate sa listahan
+1212	Walang nakalistang problema sa pag-validate. Patakbuhin ang Pag-validate o pumili ng ibang kalubhaan o kategorya.
+1213	Walang nakalistang natuklasan sa accessibility. Patakbuhin ang audit sa accessibility o baguhin ang mga filter.
+1214	Ilista ang mga problema sa pag-validate ng lahat ng kalubhaan
+1215	Ilista lang ang mga error sa pag-validate
+1216	Ilista lang ang mga babala sa pag-validate
+1217	Ilista lang ang mga mungkahi sa pag-validate
+1218	Patakbuhin ang EPUBCheck
+1219	Hindi kasama ang EPUBCheck sa build na ito. Hindi EPUBCheck ang mga panloob na pagsusuri ng BookProof at hindi kailanman iniuulat ng mga ito ang resulta nito; patakbuhin nang hiwalay ang EPUBCheck bago mag-publish.
+1220	Kanselahin ang tumatakbong pag-validate
+1221	Walang tumatakbong pag-validate.
+1222	Ilapat ang kinopyang inline na pag-format
+1223	Bold
+1224	Mga tema ng aklat
+1225	I-clear ang direktang inline na pag-format
+1226	Kopyahin ang inline na pag-format
+1227	Kumopya muna ng inline na pag-format mula sa cursor o napiling teksto.
+1228	Gumawa ng pinangalanang istilo
+1229	I-delete ang istilo
+1230	Ipasok ang nonbreaking space
+1231	Ipasok ang opsyonal na soft hyphen
+1232	Italic
+1233	Baguhin ang pinangalanang istilo
+1234	Ipinasok ang nonbreaking space sa draft.
+1235	I-optimize ang mga istilo
+1236	Baguhin ang laki ng titik
+1237	Dash
+1238	Mga uri ng dash…
+1239	maliliit na titik
+1240	Mga pares ng panipi…
+1241	Gaya ng pangungusap
+1242	Espesyal na karakter
+1243	Subscript
+1244	Superscript
+1245	MALALAKING TITIK
+1246	Pumili muna ng nae-edit na talata ng rebisyon.
+1247	Pumili muna ng tekstong ipo-format.
+1248	Ipinasok ang opsyonal na soft hyphen sa draft.
+1249	Strikethrough
+1250	Mga pagwawasto sa tipograpiya
+1251	Underline
+1252	I-update ang istilo mula sa napili
+1253	Ilapat ang istilo: {0}
+1254	Ilapat ang pag-optimize
+1255	Ilapat ang property: {0}
+1256	Ilapat sa mga napiling talata
+1257	Ilapat ang mga nasuring pagwawasto
+1258	Idikit ang mga itinakdang salita sa susunod na salita gamit ang nonbreaking space
+1259	Nagmamana sa aklat ang mga field na walang laman. Maaaring mangibabaw sa isang pinangalanang istilo ang mga umiiral na inline declaration at mga panuntunang !important.
+1260	Pangalan ng disenyo
+1261	Burgundy
+1262	Klasikong tinta
+1263	Gubat
+1264	Monochrome
+1265	Karagatan
+1266	Opisina
+1267	Sandstone
+1268	Slate
+1269	Nagbago ang aklat o ang mga draft nito habang nakabukas ang dialog ng istilo. Buksan muli ang dialog para suriin ang mga kasalukuyang istilo.
+1270	Mag-browse ng mga tema…
+1271	Baguhin…
+1272	{0}   {1} ({2})
+1273	Inilapat ang font sa napiling teksto sa rebisyon.
+1274	Hindi mailapat ang font: {0}
+1275	Ipinasok ang karakter
+1276	Mga istilo ng karakter
+1277	Pumili ng kulay: {0}
+1278	Pumili ng font family
+1279	I-collapse ang gallery
+1280	Itim
+1281	Madilim na asul
+1282	Madilim na berde
+1283	Madilim na pula
+1284	Gray
+1285	Inilapat ang kinopyang inline na pag-format sa napiling teksto ng draft.
+1286	Gumawa ng istilo
+1287	Gumawa ng disenyo ng aklat
+1288	Gumawa ng istilo mula sa napili
+1289	Em dash
+1290	En dash
+1291	Figure dash
+1292	Pahalang na bar
+1293	Gitling
+1294	Hyphen-minus
+1295	Minus sign
+1296	Nonbreaking na gitling
+1297	Soft hyphen
+1298	Dekorasyon
+1299	Bawasan ang {0}
+1300	I-delete ang {0}
+1301	Inilapat ang direktang pag-format sa mga napiling talata.
+1302	Mga napiling talata: {0}. Mga property lang na may check ang magbabago. Pinapanatili ng mga property na walang check at ng mga ibinahaging pinangalanang istilo ang mga umiiral na value ng mga ito. Ilagay ang mga haba sa CSS nang may unit kung kailangan.
+1303	Nagbago ang mga napiling talata o ang source ng mga ito habang nakabukas ang dialog. Buksan muli ang pag-format ng talata para sa kasalukuyang napili.
+1304	I-duplicate ang {0}…
+1305	Em dash (—)
+1306	En dash (–)
+1307	Mga kurbadong panipi sa English
+1308	Pinapanatili ng mga umiiral na istilo ang semantikong tag ng mga ito. Gumawa ng bagong istilo para pumili ng ibang tag.
+1309	Font family
+1310	Laki (em, pt, px, %)
+1311	Mag-hover para mag-preview · Mag-click para ilapat
+1312	Mga guillemet
+1313	Heading
+1314	Highlight
+1315	Asul
+1316	Berde
+1317	Walang highlight
+1318	Pink
+1319	Dilaw
+1320	{0}\n\nID: {1}\nClass: {2}
+1321	Dagdagan ang {0}
+1322	Na-clear ang direktang inline na pag-format sa aktibong draft.
+1323	Nakopya ang inline na pag-format. Piliin ang target na teksto at piliin ang Ilapat ang kinopyang inline na pag-format.
+1324	Na-update ang inline na pag-format sa ibinahaging draft. Available ang I-undo; ilapat para i-commit.
+1325	 · element {0}
+1326	Maglagay ng Unicode code point na mai-store ng XHTML.
+1327	[hindi nakikita]
+1328	Pagdugtungin ang malamang na putol ng linya mula sa OCR
+1329	Panatilihin ang umiiral na tag
+1330	Kaliwang indent
+1331	Binago ang pagitan ng linya ng mga napiling talata · Nire-restore ito ng I-undo
+1332	Doble
+1333	Isahan
+1334	Mga panipi sa ibaba/itaas
+1335	Pamahalaan ang mga istilo
+1336	Halo-halo
+1337	{0} — halo-halo: {1}
+1338	Baguhin ang {0}…
+1339	Baguhin ang istilo
+1340	Na-delete ang di-ginagamit na pinangalanang istilo. Available ang I-undo.
+1341	Na-update ang {0} mula sa napili. Pinanatili ang hiwalay na lokal na pag-format. Available ang I-undo.
+1342	 · walang pinangalanang class
+1343	Walang napiling talata.
+1344	Walang di-ginagamit na istilo ng user ang aklat.
+1345	Mga salitang ididikit, pinaghihiwalay ng kuwit
+1346	NFC · Pagsamahin ang mga karakter
+1347	NFD · Paghiwa-hiwalayin ang mga karakter
+1348	I-normalize ang mga nakahiwalay na tuldik (NFC)
+1349	Isama ang mga nonbreaking space
+1350	Panatilihin ang mga nonbreaking space
+1351	Mga opsyonal na literal na pagpapalit, isa sa bawat linya: luma => bago. Pinapatakbo ang mga panuntunan ayon sa pagkakasunod-sunod at eksaktong itinutugma ang laki ng titik. Hindi kailanman hinuhulaan ng normalisasyon ng tuldik ang mga nawawalang tuldik.
+1352	Mga literal na pagpapalit sa OCR
+1353	Pagkatapos
+1354	Mga file na nilapatan ng pag-optimize ng istilo: {0}. Available ang I-undo.
+1355	Bago
+1356	Maingat na paglilinis
+1357	Pag-isahin ang nabuong pag-format
+1358	Buong EPUB
+1359	I-preview ang paglilinis ng nabuong istilo sa piniling saklaw. Pinapanatili ang mga istilo ng may-akda, semantika at teksto. Nilalaktawan ang mga di-tiyak na kaso. Nagmumungkahi ang mode na refactor ng mga pinangalanang istilo at palaging humihingi ng pag-apruba.
+1360	Mode ng pag-optimize
+1361	Inihahanda ang preview ng pag-optimize ng istilo…
+1362	Suriin ang mga eksaktong iminumungkahing pagbabago sa source. Pinapanatili ng Kanselahin na walang pagbabago ang rebisyon. Sabay-sabay na kino-commit ng Ilapat ang lahat; nire-restore ng I-undo ang naunang rebisyon.
+1363	Mga mungkahi sa refactor
+1364	Pumili ng paulit-ulit na pattern ng talata at aprubahan ang bagong pangalan ng istilo nito. Ipinapakita ng preview ang ibinahaging CSS nito at ang mga eksaktong pagbabago sa XHTML. Nananatiling buo ang na-import na CSS. Lumilikha ang paglalapat ng isang transaksyong mababawi.
+1365	Saklaw
+1366	Pangalan ng inaprubahang istilo
+1367	Mga inalis na property: {0} · Mga inalis na span: {1} · Mga pinagsamang span: {2} · Mga inalis na di-ginagamit na panuntunan: {3} · Mga pinag-isang pattern: {4} · Nilaktawan: {5}
+1368	Nagsisimula na ngayon sa bagong pahina ang mga napiling talata sa mga reader na may pahina; inaalis ng I-undo ang break.
+1369	Inihanay ang mga napiling talata gamit ang magagamit muling CSS class · Nire-restore ang mga ito ng I-undo
+1370	Hindi mailapat ang pagbabago sa talata: {0}
+1371	Inilapat ang istilo ng talata · magagamit muling CSS · Available ang I-undo
+1372	Mga istilo ng talata
+1373	Tag ng talata
+1374	Binago ang tag ng mga napiling talata · Nire-restore ito ng I-undo
+1375	Inihahanda ang preview ng pagwawasto…
+1376	I-preview ang mga pagwawasto
+1377	Minana sa {0}: {1}
+1378	Itinakda sa mismong element na ito (style attribute): {0}. Nangingibabaw ito sa mga istilo ng element.
+1379	Itinakda ng {0} sa {1}, linya {2}: {3}
+1380	{0} … {1}   {2}
+1381	Ipinasok ang mga panipi.
+1382	Kumbensyon sa panipi
+1383	English, doble
+1384	English, isahan
+1385	Mga guillemet
+1386	Ibaba-itaas (Gitnang Europa)
+1387	Ibaba-itaas (Serbian, German)
+1388	Mga baligtad na guillemet
+1389	Mga isahang guillemet
+1390	Tuwid, doble
+1391	Tuwid, isahan
+1392	Gamitin ang kumbensyon ng wika
+1393	Alisin ang mga opsyonal na gitling
+1394	Alisin ang mga opsyonal na soft hyphen
+1395	Alisin
+1396	Palitan ang pangalan ng disenyo
+1397	Pinapanatili ng disenyo ang pagkakakilanlan, mga istilo at estado ng paglalapat nito; hindi binabago ang paleta ng kulay ng aklat.
+1398	Palitan ang pangalan ng disenyong “{0}”
+1399	Palitan ang pangalan ng {0}
+1400	Palitan ang pangalan
+1401	Binabago lang ng bagong pangalan kung paano ipinapakita ng BookProof ang istilo. Hindi nagbabago ang selector nitong {0} at ang bawat reference dito sa aklat.
+1402	Palitan ang mga tuwid na panipi
+1403	Disenyo ng aklat
+1404	Mga disenyo ng aklat
+1405	Gumawa ng istilo mula sa napili
+1406	Default
+1407	I-export ang library ng istilo
+1408	I-import ang library ng istilo
+1409	Pagsamahin ang magkakatulad na istilo
+1410	Higit pang istilo
+1411	Higit pang disenyo ng aklat
+1412	Pula
+1413	Alisin ang mga di-ginagamit na istilo
+1414	Palitan ang istilo
+1415	Kanang indent
+1416	I-save ang kasalukuyang disenyo bilang tema…
+1417	I-save ang istilo
+1418	Na-save na istilo: {0} · {1} · magagamit muling CSS
+1419	Pumili ng talata sa Disenyo o ilagay ang cursor ng Code sa loob ng isa.
+1420	Pumili muna ng talata sa aktibong source.
+1421	{0} · talata {1}{2}{3}
+1422	{0} · mga napiling talata: {1}
+1423	Napiling teksto
+1424	[soft hyphen]
+1425	Espasyo pagkatapos
+1426	Espasyo bago
+1427	Ginawa ang istilong {0} na may selector na {1}; ilapat ito mula sa gallery.
+1428	Mga property na idinedeklara ng istilong ito: {0}. Minana sa aklat: {1}.
+1429	Nagsisimula ang bagong istilong {0} sa {1}. Lagyan ng check ang mga lokal na property na dapat nitong tukuyin; hindi nagbabago ang mga napiling talata at ang iba pang istilo.
+1430	Baryante ng {0}
+1431	I-import
+1432	Idagdag
+1433	{0} — sumasalungat sa {1}
+1434	Idagdag bilang kopya
+1435	Vina-validate ang bawat kahulugan bago may magbago. Nagsisimula ang mga nagsasalungatang kahulugan bilang mga kopyang may bagong class, kaya nananatili ang mga umiiral na istilo; pinapanatili ng Palitan ang umiiral na class at ang mga reference dito. Isang hakbang sa I-undo ang pag-import.
+1436	Palitan ang umiiral na kahulugan
+1437	Laktawan
+1438	Mga instance ng {0}
+1439	Mga class
+1440	Epekto sa unang gamit
+1441	Walang mga class ang aklat.
+1442	Hanapin ang mga instance…
+1443	Pumunta sa unang gamit
+1444	Bawat class ng aklat: kung saan ito nagmula, ang mga panuntunang bumabanggit dito, kung gaano ito kadalas gamitin at kung ano ang ginagawa nito sa unang gamit.
+1445	Baguhin ang kahulugan…
+1446	Walang stylesheet ng aklat na tumutukoy sa class na ito.
+1447	Walang istilo ang catalog ng istilo para sa class na ito, kaya ine-edit ito sa stylesheet nito.
+1448	Walang element na may ganitong class, kaya wala itong epektong maipapakita.
+1449	Buksan ang panuntunan
+1450	Binuksan ang {0} mula sa imbentaryo ng class.
+1451	May error ang {0} o nagbago ito mula nang basahin ang mga class, kaya walang binuksan.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Binabasa ang mga class ng aklat…
+1454	{0} · mga gamit: {1} · mga dokumento: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · sa loob ng {3}
+1457	Mga panuntunang bumabanggit sa class
+1458	I-export
+1459	Isinusulat ang mga kahulugang may check kasama ang mga selector, unit at CSS value ng mga ito sa isang library na may bersyon na mai-import ng ibang aklat. Hindi nagbabago ang aklat.
+1460	Mga na-export na kahulugan ng istilo sa {1}: {0}.
+1461	Pagsamahin
+1462	Nagsisimulang may check ang mga istilong tumutukoy sa parehong tag na may parehong mga property. Nananatiling hiwalay ang mga heading, sipi at iba pang papel maliban kung lagyan mo ng check ang mga ito.
+1463	Mga istilong isasama rito
+1464	Mga reference na lilipat sa matitirang istilo: {0}; mga kahulugang aalis sa catalog: {1}.
+1465	Matitirang istilo
+1466	Pangalan
+1467	Hindi pa ginagamit sa aklat na ito.
+1468	CSS ng aklat
+1469	Built-in na istilo
+1470	Direktang pag-format
+1471	Pinangalanang istilo
+1472	Hindi natukoy
+1473	{0} ¶
+1474	Preview ng istilo
+1475	Pinalitan ng {0} ang pangalan ng istilo; hindi nagbago ang selector nitong {1}.
+1476	Mga reference ng {1} na pinalitan ng {2}: {0}; nire-restore ang mga ito ng I-undo.
+1477	Palitan
+1478	Kasalukuyang dokumento ({0})
+1479	Ang class lang ng piniling istilo ang nagbabago sa bawat tumugmang element. Nananatili ang iba pang class, inline style at lokal na override, at isang hakbang sa I-undo ang pagpapalit.
+1480	Mga tumugmang element
+1481	Pinanatili: {0} · talata {1} · <{2}> {3} (kailangan ng kapalit na istilo ng ibang tag)
+1482	Palitan ang istilo
+1483	Mga reference na papalitan: {0}; pananatilihin: {1}.
+1484	Ng istilong
+1485	{0} (gumagamit ang kasalukuyang istilo ng {1})
+1486	I-update ang ibinahaging istilong {0} ({1}) mula sa mga napiling talata: {2}. Mga element na gumagamit nito sa buong aklat: {3}. Mga lokal na property lang na may check ang isinasama; kailangan ng hayagang value ng mga field na halo-halo. Nananatili ang mga hiwalay na lokal na override. Hindi binabago ng Kanselahin ang aklat.
+1487	Nagbago ang aklat habang nakabukas ang paggamit ng istilo; buksan muli ang Paggamit ng istilo.
+1488	Mga talatang gumagamit ng {0}: {1}
+1489	Binibilang ang bawat element ng na-commit na aklat na may class ng bawat istilo, kasama ang mga inline na gamit at mga element na may ilang class. Ginagamit ng talatang walang style class ang default na istilo ng tag nito.
+1490	Hindi ginagamit sa aklat ang istilong ito.
+1491	{0} — mga gamit: {1}
+1492	Binuksan ang gamit ng istilo sa {0}, talata {1}.
+1493	{0} · talata {1} · <{2}> {3}
+1494	Mga element na gumagamit nito sa aklat na ito: {0}; binabago ng pag-save ang lahat ng ito.
+1495	Mga na-import na kahulugan ng istilo mula sa {1}: {0}; inaalis ang mga ito ng I-undo.
+1496	Mga istilong isinama sa {1}: {0}; mga inilipat na reference: {2}. Nire-restore ang mga ito ng I-undo.
+1497	Ang paghatol ng panlasa\nPinapanatiling pare-pareho ng pinangalanang istilo ang iyong aklat.
+1498	{0} → {1} · {2}
+1499	Pinapatakbo lang ang mga pagbabago pagkatapos ng I-preview at Ilapat. Pumili ng wika para sa mga panuntunan sa panipi, pagdidikit ng salita at OCR; nananatiling buo ang ibang mga wikang may tag. Ginagamit ng tekstong walang label ang piniling wika. May default na kumbensyon sa panipi ang English, Serbian, German at French. Protektado ang code, mga reference at markup.
+1500	Tag ng wika

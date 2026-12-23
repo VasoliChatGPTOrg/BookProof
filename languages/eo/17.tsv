@@ -1,0 +1,300 @@
+4801	Neniuj lokaj XHTML-kompletigoj en ĉi tiu fonta kunteksto
+4802	Legado de la lingva celo…
+4803	La fontaj atributoj jam estas formatigitaj
+4804	 el {0}; tajpu pli por malvastigi
+4805	La fonta kunteksto ŝanĝiĝis; petu kompletigon denove.
+4806	La fonto/kunteksto ŝanĝiĝis, dum la antaŭrigardo de purigo estis malfermita; generu novan antaŭrigardon.
+4807	La fonto aŭ la elektaĵo ŝanĝiĝis; reprovu la strukturan komandon de la aktuala elektaĵo.
+4808	La fonto, la profilo aŭ la elektaĵo ŝanĝiĝis; la redakto de lingvo ne estis aplikita.
+4809	La strukturo de la fonto estas neŝanĝita
+4810	Strukturo de la fonto ĝisdatigita en la aktiva malneto · {0} nuligas ĉi tiun redakton
+4811	Atributoj de fontaj markoj formatigitaj · blankspacoj de la teksto konservitaj · {0} nuligas ĉi tiun redakton
+4812	La cela lingvo estas neŝanĝita.
+4813	La aktiva validokontrola profilo ne permesas {0}. Eksplicite ŝanĝu la profilon por aldoni ĝin.
+4814	La antaŭrigardo de purigo ne kongruas kun ĉi tiu malneto.
+4815	La elektita alineo havas neniun precizan celon en la fonto.
+4816	La elektita enhavo estas neŝanĝita.
+4817	Redaktebla malneto
+4818	Nurlega fonto. Elektu kaj kopiu tekston; la enhavon de la libro ne eblas redakti ĉi tie.
+4819	Fontkodo de {0} · {1} · {2}
+4820	{0} · {1} · fontlinio {2} · navigado per superrigardo
+4821	Aplikita fonto
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Sintaksaj diagnozoj de fonto
+4825	Eraroj kaj avertoj de la fonto · elektu por malfermi la precizan intervalon. La etikedoj malneto/aplikita identigas la kontrolitan tekston; profilaj kontroloj restas apartaj.
+4826	Malnetoj
+4827	Redakti HTML
+4828	Fontredaktilo
+4829	Preferoj de Kodo kaj Dividita…
+4830	Mankas koloro de fonta sintakso: {0}
+4831	URL-oj kun CSS-eskapoj postulas eksplicitan navigadon inter rimedoj en Libro.
+4832	Metu la kursoron en kompletan CSS-referencon url(...) aŭ citilitan @import.
+4833	Metu la kursoron en kompletan valoron de atributo href, src, poster aŭ data.
+4834	Metu la kursoron en kompletan valoron de referenco al loka rimedo.
+4835	La referenca atributo estas duobla; uzu unusignifan referencon.
+4836	Serĉado de la para fonta marko aŭ krampo…
+4837	Solvado de loka fonta referenco…
+4838	La fonto aŭ la kursoro ŝanĝiĝis; reprovu Iri al linio el la aktuala redaktilo.
+4839	{0} · {1} · fonto {2}:{3}
+4840	La indeksado de CSS-krampoj atingis sian limon de regionoj. Uzu eksplicitajn fontkoordinatojn.
+4841	Metu la kursoron sur paran CSS-limsignon.
+4842	Para CSS-krampo
+4843	La fonto aŭ la kursoro ŝanĝiĝis; la navigado al la para marko ne okazis.
+4844	Memferma marko · neniu aparta ferma marko
+4845	Para XML-marko · {0}
+4846	La fonto aŭ la kursoro ŝanĝiĝis; la navigado al la referenco ne okazis.
+4847	{0} · {1} · nurlegaj metadatumoj de rimedo
+4848	La cela fonto havas nevalidan malneton. Korektu ĝin, antaŭ ol navigi al fragmento.
+4849	La fonto aŭ la celo ŝanĝiĝis; la navigado al la referenco ne okazis.
+4850	{0} · {1}{2} · loka referenco malfermita
+4851	Unue elektu la fontan intervalon por transformi.
+4852	Linioj ankoraŭ pli longaj ol {1} kolumnoj post formatigo: {0}.
+4853	Formatigi limon de fontlinio.
+4854	Atributoj ŝanĝitaj, kune kun ĉiu referenco al renomita ID. Malfari nuligas la ŝanĝon.
+4855	La elektaĵo ŝanĝiĝis, antaŭ ol la atributoj estis aplikitaj.
+4856	Ne eblis ŝanĝi la atributojn: {0}
+4857	Atributoj neŝanĝitaj.
+4858	Lingvo aplikita al la elektita intervalo.
+4859	La libro ŝanĝiĝis. Remalfermu la liston de lingvoj por navigi.
+4860	Ne eblis malfermi diagnozon de la fonto: {0}
+4861	La diagnozo de la fonto estas malaktuala; elektu la aktualan eraron.
+4862	{0} · {1} · fonta eraro {2}:{3}
+4863	Navigado en la fonto ne disponeblas: {0}
+4864	Alinea salto enmetita.
+4865	Alineoj kunigitaj.
+4866	Linisalto enmetita.
+4867	La elektitaj blokoj estis redaktitaj.
+4868	Redakti atributojn de la elektita elemento
+4869	Neniuj fontaj diagnozoj en {0}.
+4870	Kompletigi XHTML-nomojn, klasojn, ID-ojn, ligilojn kaj rimedojn
+4871	Ŝaltu faldadon en la preferoj de Kodo kaj Dividita por ĉi tiu XML/CSS-rimedo.
+4872	Trovi en aktuala kruda fonto
+4873	Korektu la aktivan XHTML-malneton, antaŭ ol ŝanĝi ĝian lingvon.
+4874	Korektu la nevalidan malneton de la fonto, antaŭ ol ŝanĝi la strukturon.
+4875	Korektu la nevalidan malneton de la fonto, antaŭ ol transformi ĝin.
+4876	Formatigi fonton
+4877	Formatigi XHTML-atributojn sen ŝanĝi tekston
+4878	Iri al kongrua XML-marko aŭ CSS-krampo
+4879	Iri al fontlinio kaj kolumno
+4880	Kongruigo de markoj postulas fonton XML aŭ XHTML.
+4881	Malfermi lokan fontan referencon
+4882	Malfermi fonton de stilfolio
+4883	Antaŭrigardi transformojn de Purigi HTML
+4884	Renomi entenantan fontan markon
+4885	Anstataŭigi en aktuala kruda fonto
+4886	Unue elektu alineon de la revizio en Dezajno aŭ Kodo.
+4887	Elektu alineon de la revizio en Dezajno, aŭ metu la kursoron de Kodo en elementon.
+4888	Unue elektu skribeblan XHTML-rimedon de la revizio.
+4889	Unue elektu skribeblan XHTML de la revizio en Kodo aŭ Dividita.
+4890	Difini lingvon de aktuala HTML-dokumento
+4891	Difini lingvon de elektita XHTML-elemento
+4892	La faldado de la fonto refreŝiĝas; reprovu baldaŭ.
+4893	Ĉi tiu revizio havas neniun stilfolian rimedon.
+4894	Ĉi tiu fonto havas neniujn kompletajn plurliniajn faldeblajn regionojn.
+4895	Ĉi tiu fonto estas nurlega. Uzu Trovi por esplori ĝin; anstataŭigo postulas skribeblan XHTML de la revizio.
+4896	Baskuligi aktualan faldadon de fonto
+4897	Elvolvi entenantan enlinian elementon de fonto
+4898	Unue uzu Kodo aŭ Dividita en teksta rimedo de la libro.
+4899	Envolvi fontan elektaĵon en enlinian markon
+4900	La fonto aŭ la elektaĵo ŝanĝiĝis, dum la algluaj opcioj estis malfermitaj. Viaj pli novaj redaktoj estas konservitaj.
+4901	Enhavo de la tondujo aldonita al la malneto de la Revizio.
+4902	Elektu XHTML-alineon en Dezajno, Kodo aŭ Dividita.
+4903	Kontroli validecon de fonto
+4904	Amplekso de fonta operacio
+4905	Kompletigi dum tajpado
+4906	Kompletigo estas proponata dum tajpado de markoj kaj atributoj.
+4907	Kompletigo estas proponata nur laŭ peto.
+4908	Baskuligi enlinian formatigon
+4909	Elektu subtenatan ĉefan tekston de XHTML sen tranĉi markadon.
+4910	La elektaĵo dividas signoreferencon de XML. Elektu la kompletan signon.
+4911	Enigu ĝuste formitan lingvokodon laŭ BCP 47, ekzemple sr-Latn, sr-Cyrl aŭ en-GB. Uzu Heredi aŭ Nekonata por malplena lingva agordo.
+4912	Lingvokodoj povas havi maksimume {0} signojn.
+4913	Normaligi generitajn formatigajn klasojn
+4914	Forigi ferman markon
+4915	Forigi malferman markon
+4916	Unue elektu tekston por formatigi.
+4917	La elektaĵo dividas Unikodan signon.
+4918	La fonta elektaĵo estas malaktuala.
+4919	Ĉi tiu fonto deklaras bazan URI. Uzu Libro por navigi inter ĝiaj rimedoj; relativa solvado ne estas supozata.
+4920	La StarDict-dosiero {0} mankas.
+4921	La StarDict-dosiero {0} superas la subtenatan limon de {1} MB.
+4922	La StarDict-dosiero {0} estas difektita.
+4923	Elektu la .ifo-dosieron de StarDict-vortaro.
+4924	{0} ne estas informa dosiero de StarDict-vortaro.
+4925	La StarDict-versio “{0}” ne estas subtenata.
+4926	Ne eblas solvi la eksportan vojon: {0}
+4927	La dosiero estas difektita: {0} ne havas la longon, kiun la arkivo indikas.
+4928	Stilo bezonas unu solan validan klasnomon.
+4929	Alia nomita stilo jam posedas ĉi tiun klason.
+4930	Ĉefa teksto
+4931	Ne eblas apliki {0} en {1}: la deklaro en {2} ({3}) regas la elektitan enhavon. Alĝustigu tiun regulon aŭ elektu alian valoron.
+4932	Rekta formatigo postulas redakteblan EPUB de la Revizio.
+4933	Ne eblas solvi la petitan valoron por {0} en {1} laŭ la subtenata CSS-modelo. Nenio estis ŝanĝita.
+4934	La generita stilfolio de rekta formatigo “{0}” estis ŝanĝita ekster la formatigaj komandoj. Ĝia ekzistanta CSS estas konservita.
+4935	La generita stilfolio de rekta formatigo “{0}” estas difektita. Riparu ĝin en Kodo aŭ restaŭru ĝin, antaŭ ol apliki plian rektan formatigon.
+4936	Ligi la stilfolion de rekta formatigo post la aliaj stiloj en la head-elemento.
+4937	Korektu la XHTML-malneton, antaŭ ol apliki alinean stilon.
+4938	Intertitolo {0}
+4939	La Revizio ŝanĝiĝis dum la importo de bildo. Viaj aktualaj libro kaj malnetoj estas retenitaj.
+4940	Nomitaj stiloj povas ŝanĝi nur la EPUB de la revizio.
+4941	{0} bezonas XHTML-elementon head por sia stilfolia ligilo.
+4942	Transformoj, kies kalkulitan aspekton ne eblis konservi, estis preterlasitaj.
+4943	Kunfandi ekvivalentajn najbarajn generitajn span-elementojn
+4944	Forigi superfluan generitan span-elementon
+4945	Neuzataj reguloj estis retenitaj, ĉar skriptoj aŭ nelegebla XML povas referenci generitajn klasojn.
+4946	Preterlasita: fonta markado, selektiloj de la aŭtoro, kondiĉaj reguloj aŭ nesubtenata CSS malebligas fidindan pruvon pri la aspekto.
+4947	Komunigi generitan bazon kun vida grasa aŭ kursiva markado
+4948	Metu la kursoron en la ĉefan tekston por enmeti bildon, aŭ elektu ekzistantan bildon por redakti ĝiajn atributojn.
+4949	Citaĵo
+4950	Elektu XHTML-alineon.
+4951	Elektu almenaŭ unu subtenatan econ de rekta formatigo kun valoro.
+4952	Alia stilo jam nomiĝas {0}.
+4953	Stilo bezonas nomon kun maksimume {0} signoj kaj konstantan ID.
+4954	La subtenata CSS-modelo ne povis konstati ekvivalentan aspekton por la purigo de lokaj superregoj. Neniuj ŝanĝoj estis aplikitaj.
+4955	La elektita enhavo aŭ nomita stilo ŝanĝiĝis, dum ĝia ĝisdatigo estis preparata. Antaŭrigardu denove la aktualan elektaĵon.
+4956	Subtitolo
+4957	La dokumento ŝanĝiĝis dum la apliko de la stilo. Viaj malnetoj estas retenitaj; elektu la alineon kaj reprovu.
+4958	La generita stilfolio de nomitaj stiloj estis ŝanĝita ekster la stilredaktilo; konservu kaj trarigardu ĝin en la fonto, antaŭ ol redakti stilojn: {0}
+4959	La nomita stilo ne plu ekzistas.
+4960	La katalogo de nomitaj stiloj estas difektita: {0}
+4961	La elekto de alineo estas malaktuala; elektu ĝin denove.
+4962	La teksto ŝanĝiĝis, antaŭ ol ĝia signoformatigo estis aplikita. Elektu ĝin denove.
+4963	Nesubtenata marko de alinea stilo.
+4964	Nesubtenata valoro de {0}: {1}
+4965	La malneto de la aktiva fonto estas nevalida; korektu ĝin, antaŭ ol alĝustigi el Kodo.
+4966	Ŝlosita sinkronigo: sekvi navigadon
+4967	Mana sinkronigo: reteni sendependajn poziciojn
+4968	Neniu semantika loko en la aktiva dokumento. Elektu tekston aŭ rulumu al alineo.
+4969	Malfermu dokumenton en ĉiu elektita libra fonto, antaŭ ol sinkronigi.
+4970	Elektitaj fontoj alĝustigitaj · la ligo al PDF uzas paĝajn ankrojn
+4971	Montru kaj ŝargu almenaŭ du elektitajn fontojn por sinkronigi.
+4972	PDF + Originalo + Revizio
+4973	Originalo + Revizio
+4974	Sinkroniga grupo: Originalo + Revizio
+4975	Sinkroniga grupo: PDF + Originalo
+4976	Sinkroniga grupo: PDF + Originalo + Revizio
+4977	Sinkroniga grupo: PDF + Revizio
+4978	Ŝlosita — sekvi navigadon
+4979	Mana — alĝustigi laŭ peto
+4980	PDF: necesas kalibro de paĝoj
+4981	PDF: neniu paĝomarkilo en la fonto
+4982	Originalo: neniu unusignifa ankro de teksto/paĝo
+4983	Revizio: neniu unusignifa ankro de teksto/paĝo
+4984	Sinkronigi nun laŭ la aktiva fonto
+4985	PDF + Originalo
+4986	PDF + Revizio
+4987	Preparado de sinkronigo por ĉi tiuj libroj…
+4988	PDF: neniu paĝo de la skanita teksto kongruas kun ĉi tiu tekstoloko
+4989	Glata sinkronigita rulumado
+4990	Sinkronigi rulumadon
+4991	Sinkronigo
+4992	Sinkronigo malsukcesis: {0}
+4993	La aktiva subfenestro estas ekster la videbla sinkroniga grupo.
+4994	Apliki trarigarditan tipografian korekton
+4995	ASCII-skribo
+4996	Kun perdo: la ASCII-skribo forlasas supersignojn aŭ literojn, kiuj ne estas restaŭreblaj el ĝi.
+4997	Lasita kiel skribite: la vorto havas literojn sen ASCII-skribo.
+4998	Kanona Unikoda normaligo
+4999	{0} · {1} → {2}
+5000	Disigi prezentan ligaturon
+5001	Kunigi verŝajnan OCR-linirompon
+5002	Metu unuopan kursoron en la ĉefan tekston de XHTML por enmeti ĉi tiun signon.
+5003	Simpla interpunkcio
+5004	Lasita kiel skribite: la citiloj de la lingvo de ĉi tiu teksto ne estas konataj. Deklaru la lingvon aŭ elektu simplan interpunkcion.
+5005	Lasita kiel skribite: ĉi tiu citilo havas neniun paron, aŭ ĝi povus kaj malfermi kaj fermi citaĵon.
+5006	Forigi nedevigan dividstrekon
+5007	Elektu eksplicitan citilan konvencion por ĉi tiu lingvo.
+5008	Elektu tekston de la aŭtoro aŭ elektu la aktualan HTML-rimedon kiel amplekson de korekto.
+5009	Serba transliterumado
+5010	Ŝanĝo de uskleco
+5011	Ne eblas ŝanĝi la tekston, ĉar la XHTML ne estas ĝuste formita ĉe linio {0}, kolumno {1}. Nenio estis ŝanĝita.
+5012	Lasita kiel skribite: la ŝanĝo devus movi markadon ene de ĉi tiu teksto.
+5013	Kontrolu ĉi tiun vorton: prefikso eble finiĝas ene de ĝia lj, nj aŭ dž, kiu estis legita kiel unu litero.
+5014	Lasita kiel skribite: la vorto havas signojn ekster la serba alfabeto, ekzemple fremda vorto, formulo aŭ nomo kun ciferoj.
+5015	Kontrolu ĉi tiun vorton: ĝi povas esti romia nombro, kiu restas en latinaj literoj.
+5016	La antaŭrigardo superas la limon de korektoj. Elektu pli malgrandan intervalon.
+5017	Streketo uzata kiel haltostreko
+5018	Rekta apostrofo
+5019	Rekta citilo
+5020	Tri punktoj
+5021	Elektu nerompeblan spacon aŭ nedevigan dividstrekon.
+5022	Normaligi blankspacojn
+5023	Kunliverita permesilo mankas.
+5024	Aspekto: {0} · loka traktado
+5025	BookProof
+5026	Disponebla en la vidoj Dezajno aŭ Dividita; fontkodo estas kontinua.
+5027	Libro
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	La kunliveritaj libroj ne donis siajn atendatajn redaktajn diferencojn.
+5032	Navigado inter ŝanĝoj malsukcesis: {0}
+5033	 · kontrolita fonto elektita
+5034	Vido de la kruda fonto. Semantikaj ŝanĝoj estas nomataj en Ŝanĝoj; uzu Dezajno aŭ Dividita por vidaj markoj de diferencoj.
+5035	En la kontinua fluo de la redaktilo mankas numero de bildigita folio.
+5036	Ne eblis malfermi rimedon: {0}
+5037	Demonstraĵo
+5038	Ne eblis ŝargi la demonstraĵon: {0}
+5039	Demonstraĵo ŝargita · loka traktado
+5040	Dezajno kaj Dividita disponeblas por HTML/XHTML-dokumentoj. Ĉi tiu rimedo uzas Kodo.
+5041	En Dezajno, forigita teksto de la Originalo estas trastrekita kaj enmetita teksto de la Revizio estas substrekita. Koloro estas aldona indiko. Ŝanĝoj ankaŭ nomas la tekston Aldonita, Forigita aŭ Ŝanĝita.
+5042	Forĵeti
+5043	Forĵeti ĉi tiun malneton
+5044	Montri malhelan dokumentpaperon sen ŝanĝi la kolorojn de la libro aŭ la PDF-skanaĵon.
+5045	{0} · {1}
+5046	Dokumentoj
+5047	Ĉi tiu redaktata subfenestro montras sian malneton aŭ la lastan validan antaŭrigardon sen aplikitaj markoj de diferencoj. Komparo kaj Ŝanĝoj uzas aplikitajn fontojn.
+5048	Redaktebla · komuna malneto
+5049	Tiparoj
+5050	Helpo
+5051	HTML-FONTO
+5052	Bildoj
+5053	Inspektilo
+5054	Inspektilo kaŝita · Paneloj aŭ Serĉi komandojn povas denove montri ĝin
+5055	Lingvo de interfaco: {0} · validas post restarto de BookProof · la lingvo de la libro estas neŝanĝita
+5056	Nevalida agordo de Studio. La dimensioj de fenestro, prokrastoj de operacioj kaj limoj de bildigo/kaŝmemoro de PDF devas esti validaj pozitivaj valoroj; atendotempoj post tajpado povas esti nul.
+5057	Lingvo…
+5058	Permesiloj kaj avizoj de aliaj programoj
+5059	Hela dokumentpapero
+5060	Ligita antaŭrigardo · redaktebla
+5061	Mankanta kunliverita rimedo: {0}
+5062	Kontrolo de la indiĝena traktado de PDF/bildoj/tiparoj malsukcesis.
+5063	Kontrolo de la indiĝena bildigo de SVG malsukcesis.
+5064	Kontrolo de la indiĝena formado de teksto malsukcesis.
+5065	Neniu PDF
+5066	EPUB-redaktilo
+5067	Malfermi stilfolion
+5068	Malfermita: {0}
+5069	Originala PDF
+5070	PDF
+5071	PDF-alĝustigo
+5072	PDF-zomo
+5073	package.opf
+5074	PDF · {0} · Nurlega · PDF-paĝo {1} el {2} · {3}
+5075	Triopa PDF
+5076	BookProof · Antaŭrigardo de la dezajno
+5077	Momentkopio de la projekto konservita; pli novaj ŝanĝoj restas nekonservitaj
+5078	Nurlega originalo
+5079	Ne eblis skribi la restaŭran version: {0}
+5080	Ne eblis restaŭri la restaŭran version: {0}
+5081	Redaktila folio {0}/{1}
+5082	Bildigita folio de la redaktilo: {0} el {1}; ĉi tiu paĝigo estas nur por la vido.
+5083	Anstataŭigi sen konservi
+5084	Anstataŭigi fontan PDF
+5085	Regrandigi la videblajn fontojn sen anstataŭigi iliajn redaktilojn.
+5086	 · rimedo malfermita; neniu preciza intervalo raportita
+5087	REVIZIITA EPUB
+5088	Konservi kiel
+5089	Konservi projekton, poste fermi
+5090	Ĉu konservi la aktualan projekton, antaŭ ol daŭrigi? Konservi inkluzivas ĉiujn malnetojn de fontoj. Forĵeti forĵetas ĉiujn neaplikitajn malnetojn de fontoj en malfermitaj kaj neaktivaj dosieroj. Nuligi retenas la aktualan seancon.
+5091	Ĉu konservi la aktualan projekton, antaŭ ol anstataŭigi la PDF? Anstataŭigi sen konservi retenas ĉiujn malnetojn de la libro, sed forviŝas la kalibron kaj la PDF-kontrolon por la nova skanaĵo.
+5092	Dividi la libron en ĝiajn presitajn paĝojn ĉe ĝiaj propraj paĝomarkiloj; libro sen markiloj restas unu folio
+5093	Montri la nedevigan liniilon
+5094	 · faldado/kongruigo ne disponeblas
+5095	Fontkolumnoj egaligitaj
+5096	 · limigita al {0} regionoj
+5097	Faldado de fonto ĝisdatigita · teksto de la libro kaj malneta historio neŝanĝitaj{0}
+5098	{0} · {1} · Fonto {2}:{3}
+5099	\nIndeksataj estas maksimume {0} faldaj regionoj kaj paroj de markoj/krampoj.
+5100	 · limo de faldaj/kolormarkaj regionoj atingita

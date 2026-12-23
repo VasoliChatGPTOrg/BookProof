@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	{0} more line wey change no show here.
+5	Use am for stage
+6	Don accept · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Don reject · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Change {0} of rule “{1}” for {2}: {3}. Di {4} wey dey work bifor: {5}; afta: {6}.
+9	Change {0} of rule “{1}” for {2}: {3}. Di {4} wey dey work bifor: {5}; afta: {6}. One stylesheet declaration wey dem mark important dey override di new declaration.
+10	{0} ({1})
+11	Style operation dem
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Change wey e propose: {0}. Element wey e select: {1}. Document wey change: {2}. Change wey stylesheet dey override: {3}.
+15	Di rule dem dey run as dem dey for di list. Each rule dey change di style attribute of di element dem wey im selector choose inside di content document dem of di Revision; e no dey edit any stylesheet and e no dey load or run anytin. Test run no dey change anytin; Apply dey write di change dem wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
+16	Di validation profile wey dey active no allow inline style, so Apply no go work; first allow dem for di validation profile.
+17	style attribute
+18	nobody declare am
+19	Don accept · {0}. {1} · {2} · {3}: {4} → {5}
+20	You no fit accept am · {0}. {1} · {2} · {3}: one link for {5} dey point to “{4}”
+21	Don reject · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operation
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector or XPath
+25	Change wey e propose: {0}. Element wey e select: {1}. Document wey change: {2}. Change wey go break link: {3}.
+26	Di rule dem dey run as dem dey for di list. Each rule dey select element for di body of di content document dem of di Revision, wit CSS selector or wit XPath expression wey start wit slash (element name dey carry di prefix h:), and e dey change dia name, wrap dem, unwrap dem, comot dem or change one attribute. Di selector dem dey read di document dem as dem be bifor any rule run. E no dey accept script, event handler, embedded content and remote reference, and you no fit accept change wey go break link. Test run no dey change anytin; Apply dey write di change dem wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
+27	(don comot)
+28	Place to put dem
+29	Carry di element dem wey di source selector choose go bifor, afta or inside di one element wey di destination selector choose for di same document. You fit use CSS selector or XPath expression wey start wit / or (. Test run no dey change anytin; di ID dem dey follow dia element, so link dem go still work.
+30	{0}: {1} no fit move: {2}
+31	{0}: {1} → {2}; ID wey dey move: {3}
+32	Line dem wia di move dey take from and put inside
+33	nothing
+34	Run See am first to see wetin go move.
+35	Di element dem to move no choose anytin for di book.
+36	Position
+37	Afta di destination
+38	Bifor di destination
+39	For di start of di destination
+40	For di end of di destination
+41	Move dem wey you plan
+42	{0} element go move for {1} document.
+43	di destination choose more than one element
+44	di destination dey inside one element wey dey move
+45	di destination no dey dis document
+46	di destination no allow dis element dem for there
+47	One document no gree di move; nothing fit write.
+48	Element dem to move
+49	Accept am
+50	Accept all
+51	Di one wey you accept: {0} of {1}.
+52	Apply di change dem wey you accept
+53	Don accept · {0}. {1} · {2}: “{3}” → “{4}”
+54	Don reject · {0}. {1} · {2}: “{3}” → “{4}”
+55	don accept
+56	don reject
+57	Change dem wey e propose
+58	Source wit di change dem wey you accept
+59	Source bifor
+60	Change {0} of rule “{1}” for {2}: {3}.
+61	Change {0} of rule “{1}” for {2}: {3}. E dey read text wey change {4} write, so e fit accept only wit dem and e dey show for wia dia original text dey.
+62	Select one change to compare im source bifor and afta.
+63	Source as dem write am
+64	Test run
+65	{0} {1}
+66	Di test run no gree start: {0}
+67	Do test run to list di change dem wey di rule dem go make. Nothing go change until you apply dem.
+68	Di rule dem dey run for copy of di Revision…
+69	Na only “{0}” run; Apply go write only di change dem wey you accept for am.
+70	Test run di rule wey you select
+71	Di rule dem don change afta di test run. Run am again to list di change dem of dis rule dem.
+72	Change wey e propose: {0}. Match: {1}. Document wey change: {2}. Empty match wey e skip: {3}.
+73	↵
+74	Reject am
+75	Reject all
+76	Add rule
+77	Rule {0}
+78	Document dem wey di rule dey read
+79	Di rule dey on
+80	Match
+81	Rule dem
+82	Exact text
+83	Follow letter case
+84	Carry go down
+85	Carry go up
+86	Name
+87	No rule dey yet. Add one rule to start.
+88	Find am
+89	Regular expression
+90	Comot rule
+91	Replace am wit
+92	{0}. {1}
+93	{0} · change: {1}, match: {2}
+94	{0} (dey off)
+95	{0} (no fit run)
+96	Wia e go work
+97	Evri content document
+98	Document dem wey you choose
+99	Only complete word
+100	Export rule dem
+101	We don export {0} rule go {1}.
+102	Di rule dem dey run as dem dey for di list, for di text of di content document dem of di Revision, dem no dey ever touch im markup. Test run no dey change anytin; Apply dey write di change dem wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
+103	Import rule dem
+104	We don import {0} rule from {1}; do di test run again.
+105	Di rule dem no export: {0}
+106	Di rule dem no import: {0}
+107	⇥
+108	{0}. Evidence: {1}
+109	{0} · {1}
+110	we sure well well
+111	we no too sure
+112	we sure small
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	E dey propose how to repair OCR text for evri content document of di Revision. Each rule dey off until you on am, and e dey propose change only wia di evidence support am. E dey keep note, link and empty marker wey get meaning. Di preview dey read copy of di Revision and im draft dem wey correct. Review each proposal wit im evidence, den apply di ones wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
+119	ASCII spelling (sometin dey lost)
+120	E dey spell letter wey get mark for ASCII, like đ as dj and ß as ss. Evri change dey lose information and e dey carry warning; word wey no get ASCII spelling, like Cyrillic word, go stay as dem write am.
+121	{0} ⚠
+122	Serbian Cyrillic to Latin
+123	E dey normalize di author text for evri content document of di Revision, e no dey ever touch im markup, attribute, comment, code or address. Di preview dey read copy of di Revision and im draft dem wey correct; review each change and apply di ones wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
+124	Normalization
+125	Serbian Latin to Cyrillic
+126	E follow di rule dem wey dem write down, no doubt dey.
+127	E dey write evri quotation mark, ellipsis and dash for ASCII, for system wey no dey accept any oda tin.
+128	Simple punctuation
+129	E dey convert complete word for text wey im language na Serbian. Text for anoda language, foreign word, Roman numeral, code and address go stay as dem write am; lj, nj or dž wey no clear, or sometin wey fit be Roman numeral, go convert wit warning.
+130	E dey write quotation mark, apostrophe, dash and ellipsis di way di language of each text dey write dem: „…“ for Serbian, “…” for English. Text wey no get language dey follow di language of di book; mark wey no get partner go stay as dem write am.
+131	Smart punctuation
+132	Convert text wey no declare any language too
+133	Change {0} ({1}) for {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Stay as dem write am
+137	See am first
+138	See di change dem first to list dem. Nothing go change until you apply di ones wey you accept.
+139	We dey read copy of di Revision…
+140	Di option dem don change afta di preview. See am first again to list di change dem of dis option dem.
+141	Change wey e propose: {0}. Document wey change: {1}. Place wey stay as dem write am: {2}.
+142	Store setting dem
+143	no break
+144	page break bifor
+145	dey start for right-hand page
+146	dey start for left-hand page
+147	 /
+148	Match {0}: {1} for {2}, line {3}, column {4}, element <{5}>, anchor #{6}. Di source dey show as dem write am; di book no change.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Preview di setting dem to see wetin dem match. Preview no dey change anytin.
+151	Di setting dem don change afta di preview. Preview again to see wetin dis setting dem match.
+152	E dey show you wia di print go find chapter start, page break, wia reading dey start, di first image and di contents list entry dem for evri spine document of di Revision. Di preview dey read copy of di Revision and im draft dem wey correct, and e dey list each match wit im document, line, column and element. Nothing for di book dey change: Store setting dem dey keep dis setting dem for di print profile as one step wey di Undo of di Inspector fit reverse. Di Original no dey ever change.
+153	Find structure
+154	Chapter start ({0})
+155	Contents list level {0}
+156	Break rule ({0})
+157	First image, wey no go enta di print: {0}
+158	Reading dey start here
+159	rule wey dey up, {0}
+160	Chapter start: {0}. Page break: {1}. Contents list entry by level: {2}. Document wey we no read: {3}.
+161	Document dem wey we no read
+162	Add CSS stage
+163	Add HTML stage
+164	Add move stage
+165	Add text stage
+166	We don apply {0} stage of di plan to {1} document as one step.
+167	Apply di stage dem wey you choose
+168	{0} (e stand ontop change wey you reject)
+169	{0} (new)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Document dem wey di plan dey change
+173	Change dem wey e propose
+174	E no dey propose dis ones again afta di one wey you reject bifor: {0}
+175	Di plan don run again: {0} change don write, {1} don reject, {2} e no dey propose again.
+176	Line dem wey change for di document wey you choose
+177	Test run plan
+178	You don cancel di test run; nothing change.
+179	Di plan no fit apply: {0}
+180	Di plan don change; do test run bifor you apply am.
+181	Stage {0} of {1}: {2}
+182	Di test run dey start…
+183	Test run: {0} stage run, {1} change for {2} document. Nothing don apply yet.
+184	Edit rule dem
+185	Export plan
+186	Import plan
+187	Move
+188	Comot stage
+189	{0}. {1}: change {2}, document {3}
+190	{0}. {1}: e no gree — {2}
+191	{0}. {1}: e no run
+192	Test run by stage
+193	Stage {0} dey run for evri content document.
+194	We don keep di rule dem of stage {0}; run di plan again.
+195	Stage {0} now dey run as stage {1}.
+196	Stage {0} don off.
+197	Stage {0} dey run again.
+198	Stage {0} don comot from di plan.
+199	Wetin each stage do; di stage dem wey you choose go apply
+200	{0}. {1} · {2} · rule: {3}
+201	{0}. {1} · {2} · rule: {3} · dey off
+202	Document dem wia di stage wey you choose dey run (if you no choose any: evri content document)
+203	Stage {0} dey run for {1} document wey you choose.
+204	Stage dem of di plan
+205	On am or off am
+206	Di change dem wey you accept leave evri document as e be, so nothing write.
+207	We don apply di CSS change dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
+208	We don apply di heuristic proposal dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
+209	We don apply di HTML change dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
+210	{0} element don move for {1} document.
+211	We don apply di normalization change dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
+212	Di project change while di structure review dey open, so we no store im setting dem.
+213	We don store di structure setting dem for di print profile; di Undo of di Inspector fit reverse am. Di book no change.
+214	Di print profile don already get dis structure setting dem, so we no store anytin.
+215	We don apply di transform change dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
+216	Automation plan
+217	We don export {0} stage go {1}.
+218	We don import {0} stage from {1}.
+219	{0} no import: {1}
+220	Automation
+221	Plan
+222	Run am
+223	Di automation plan neva get any stage.
+224	Di test run of di plan dey go on.
+225	First do test run of di plan.
+226	Choose at least one stage wey run.
+227	Dem don already use di ID {0} for dis document.
+228	Anchor name must be correct XML ID: one letter or underscore, den letter, digit, hyphen, period or underscore fit follow.
+229	Choose inline element wey we support and wey no empty to unwrap.
+230	Choose inline wrapper wey we support.
+231	Choose plain text, formatting wey we support, or make e match di style of di place wia you dey put am.
+232	Di clipboard text get character wey XHTML no fit store.
+233	Di clipboard content big pass di limit for paste. Paste smaller part.
+234	Di clipboard no get text wey we fit paste.
+235	Di clipboard markup get too many level inside each oda. Paste plain text instead.
+236	You no fit edit dis block dem wey you select together without make dem lose dia structure or identity.
+237	You no fit split wetin you select or put line break for am inside Design.
+238	You no fit join dis block dem without make dem lose dia structure or attribute.
+239	Anoda list item must dey bifor di first item bifor you fit indent am.
+240	Fragment target must name ID wey dey inside XML resource.
+241	Link fit use local resource of di book or complete http, https, mailto and tel URL. We dey block executable and oda URL scheme.
+242	Enta link reference wey no get space or control character for di start or di end.
+243	Dis list get oda tin inside wey no be list item. Review im structure for Code.
+244	To outdent, di list wey dey inside must be di last content for im parent item. Review di content wey dey afta am for Code.
+245	Put di cursor for paragraph or heading text to put anchor.
+246	Put di cursor inside XHTML element or select im content.
+247	Put di cursor inside XML element or tag.
+248	Put di cursor for wia di thematic break go dey, without select anytin.
+249	Di validation profile wey dey active no allow di structure wey you paste.
+250	Change name of closing tag
+251	Change name of opening tag
+252	Change name only within inline tag wey we support or within paragraph/heading tag. For structural container and foreign element, you must edit di source yourself.
+253	Put di cursor inside one element for di document body to edit im attribute dem.
+254	Select paragraph wey dey follow each oda or item dem for one XHTML list.
+255	Select list item to indent or outdent.
+256	First select source content to wrap.
+257	{0} dey di list two times.
+258	{0} no be correct attribute name or value.
+259	Di element don change bifor im attribute dem apply. Open Attributes again.
+260	Dem don already use di ID {0} for dis document.
+261	{0} no be correct ID; ID na XML name wey no get space or colon.
+262	{1} link or ID reference still dey point to {0}; change dem, or change name of di ID instead.
+263	Thematic break dey go inside paragraph text or between block dem of di body or section, no be inside heading, list, table or inline formatting.
+264	Dis element get block or content wey we no support inside; go change im name yourself for di source.
+265	Unwrap only phrasing content wey we support, inside parent wey fit hold am.
+266	Unwrap go comot attribute like ID, language, class or reference. First edit dem yourself for di source.
+267	Wrap only complete phrasing content inside di XHTML body; for block or element wey we no support, you must edit di source yourself.
+268	EPUB content document must get html root for di XHTML namespace.
+269	One XML tag no complete.
+270	Choose column wey dey inside di source line wey you select.
+271	Choose line wey dey inside dis source.
+272	Choose EPUB, HTML or XHTML file.
+273	Choose .epub file wia we go save di reviewed copy.
+274	CSS syntax
+275	Di document big pass di 64 MiB limit.
+276	EPUB resource wey dey two times: {0}
+277	Resource wey dey two times: {0}
+278	Di EPUB big pass di size limit afta we open di compression.
+279	Di spine of di EPUB no get any XHTML document wey we fit read.
+280	META-INF/container.xml no dey inside di EPUB.
+281	Di EPUB package file no dey.
+282	Di EPUB package path no dey.
+283	EPUB source need html root for di XHTML namespace.
+284	To export EPUB, you need revision EPUB.
+285	Export must create separate reviewed copy. Choose path wey different from di original, revision, PDF or project input.
+286	Di file big pass di 512 MiB input limit.
+287	Absolute EPUB path wey no correct.
+288	CSS syntax wey no correct.
+289	Line {0}, column {1}: {2}
+290	{0}: {1}
+291	Spine document wey no dey: {0}
+292	Na only HTML/XHTML content document you fit edit.
+293	Na only reference to resource wey dey inside dis book wey you load fit open here.
+294	Di reference target no be resource inside dis book wey you load: {0}
+295	Dis resource no fit register for di manifest of di Revision EPUB.
+296	Resource content must first dey initialized.
+297	Di manifest get registration wey dey fight each oda for dis resource. Settle dem for Code bifor you edit am.
+298	Di resource no dey again: {0}
+299	Di resource path dey comot from di book.
+300	Select HTML/XHTML content document.

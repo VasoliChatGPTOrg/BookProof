@@ -1,0 +1,300 @@
+3601	no match dey for dis source
+3602	{0} · {1} · {2}: {3}
+3603	Places wey match
+3604	Confirm say di exact place wey dem dey compare for di row wey you select dey tok about di same passage as exact place for anoda scheme of di work, and write wetin you check am wit. If na scheme of anoda work get di exact place, we go record am as parallel and list am separate.
+3605	Scheme wey match am
+3606	Exact place wey match am
+3607	Wetin you check am wit (concordance, edition, page)
+3608	Confirm say dem match
+3609	Comot di match
+3610	Show am for im pane
+3611	Show am for each source
+3612	First choose one row for di comparison.
+3613	Di project don change wen di edition comparison dey open. Open am again.
+3614	{0} don change afta di comparison, so we leave am as e dey.
+3615	{0} no dey show; show im pane to see di match.
+3616	{0} get draft wey dey wait there; first apply am or throw am away.
+3617	We dey show {0} for {1}.
+3618	Di validation profile wey dey work now no allow di span element and ID attribute wey citation need.
+3619	Di validation profile wey dey work now no allow di note markup wey citation need for note style: di a, aside, p and span element dem wit di id, href, epub:type, role and xmlns:epub attribute dem.
+3620	Di book already get di bibliography wey we generate for {0}, and one book fit get only one. Edit am or comot am bifor you generate anoda one.
+3621	Dis document already get di bibliography wey we generate, and one book fit get only one. Edit am or comot am bifor you generate anoda one.
+3622	Bibliography dey go between block dem or for di edge of paragraph, e no dey go inside heading, list, table or inline element.
+3623	Di book no get any citation wey we fit resolve or any record wey you add by yourself. Link one citation or select record dem for di bibliography setting dem.
+3624	Di style dey give empty entry for evri record wey you cite, so we no put any bibliography. Complete di metadata of di record dem or choose anoda style.
+3625	Put di cursor wia di bibliography go dey; no select text.
+3626	Dis document dey write XHTML wit namespace prefix; you fit put di bibliography only for document wey dey use di default XHTML namespace.
+3627	Di book no get document for di order to read (spine) wey you fit edit to put di bibliography.
+3628	Di citation style “{0}” no get bibliography. Choose style wey get bibliography.
+3629	To add citation, put di cursor inside di text of paragraph or oda text block, outside any tag or link.
+3630	Di cursor dey inside di text of anoda citation. Put am bifor or afta dat citation.
+3631	Dis document no dey for di book order to read (spine), so citation inside am no go get number and e no go show for di bibliography. Add di citation for document wey dey for di spine.
+3632	Apply di draft of {0} or throw am away bifor you refresh citation dem; di refresh go write dat document again.
+3633	Di book no get citation for im order to read and e no get bibliography wey we generate, so nothing dey to refresh. First add or link citation dem.
+3634	Di book or im citation dem don change afta you see di refresh first. Refresh again to review di change dem wey dey now.
+3635	Di citation style no dey give any text for dis record dem. Choose oda record dem or add dia metadata.
+3636	You fit replace only text wey you select inside one paragraph, wey carry complete inline element dem without ID and without citation text. Instead, add di citation for di cursor.
+3637	Di citation style of di project, “{0}”, no dey inside dis BookProof. Choose anoda style; citation text for di book no change.
+3638	We no fit read di citation style wey you import for di project, “{0}”: {1} Choose anoda style; citation text for di book no change.
+3639	To make di citation dem different from each oda, we go need to render citation pass {0} times.
+3640	Di citation style or locale get pass {0} element, or e nest dem pass {1} level.
+3641	Di bibliography data get di item ID “{0}” pass one time.
+3642	“{0}” dey empty wit dis style, becos im metadata no dey.
+3643	No citation locale match di language: {0}.
+3644	No citation locale define di term “{0}”; e no go show anything.
+3645	One citation dey cite “{0}”, wey no dey for di bibliography data; we don leave am out.
+3646	Line {1}: we no dey support di style attribute “{0}”, so e no dey do anything.
+3647	Line {1}: we no dey support di style element “{0}”, so e no go show anything.
+3648	Line {1}: we no dey support di style setting “{0}”; we go use di default.
+3649	Oda citation finding wey we no list: {0}.
+3650	Di bibliography data no be correct CSL JSON, or one item no get ID.
+3651	Di bibliography data big pass {0} byte.
+3652	Di citation locale no be CSL locale file wey dem write well.
+3653	Di citation locale long pass {0} character.
+3654	Di citation style need pass {0} rendering step for one citation or entry.
+3655	Dis citation style depend on anoda one. Install im parent style ({0}) and choose dat one.
+3656	Di citation style dey call macro wey dey call imsef, or e dey go pass {0} level.
+3657	Di citation style no be CSL 1.0 style wey dem write well.
+3658	Di citation style long pass {0} character.
+3659	Di citation style dey call di macro “{0}”, but e no define am.
+3660	We no dey support CSL version “{0}”; choose CSL 1.0 style.
+3661	We no fit render cited item wey pass {0} at once.
+3662	We no fit render bibliography item wey pass {0} at once.
+3663	We don add {0} for “{1}” for PDF page {2}.
+3664	We don import from di marker dem of di book: {0} wey we add, {1} wey dey there already, {2} wey agree wit place dem wey dey there, {3} wey no agree wit dem, {4} wey we no place, {5} wey no be label of di scheme.
+3665	Range wey we add without dia end, becos we no fit anchor am: {0}.
+3666	Reference marker wey dey call oda scheme ({1}): {0}.
+3667	Dis text neva load.
+3668	Put di cursor inside di text of document wey dey for di order to read, no put am inside tag.
+3669	No text dey afta di cursor for dis document.
+3670	Di text afta di cursor no dey inside any element wey get ID; first give di paragraph ID.
+3671	Di ID of di element for di cursor dey appear more than once, so we no fit anchor di place.
+3672	Label dem for di same place
+3673	Confirm di pair wey you select
+3674	No oda label dey for dis place
+3675	Confirm parallel between work dem
+3676	Comot di parallel
+3677	We don record am: {0} dey run parallel to {1} for anoda work. Undo go comot am.
+3678	We don comot di parallel between {0} and {1}. Undo go bring am back.
+3679	{0} · parallel passage of {1} for {2}: {3}
+3680	{0} = {1} (di same place)
+3681	Dis label dem no dey for one place again, or we don already record di match.
+3682	Di two label dey for di same place for di text.
+3683	we don record di rectangle for di scan page
+3684	Page without text layer wey OCR read: {0}; page wey e no fit read: {1}.
+3685	Tesseract OCR no dey installed, so we no fit read page dem wey no get text layer.
+3686	OCR language dem for page wey no get text layer (Tesseract code, like deu+lat)
+3687	“{0}” no be list of Tesseract language code like deu+lat; we no import anything.
+3688	Tesseract no get trained data for dis OCR language dem: {0}. Install di data, or change or clear di OCR language dem; we no import anything.
+3689	You no give any OCR language, so we no read page dem wey no get text layer.
+3690	Add am for di cursor
+3691	Import marker dem from Revision
+3692	Import marker dem from Original
+3693	Put di cursor inside di text of one document for Code or Design, den open di place for edition again.
+3694	for di Original
+3695	Write bibliography heading wey no pass {0} character.
+3696	Bibliography heading no fit get character dem wey no correct for XHTML.
+3697	Choose at least one record from di bibliography library of di project.
+3698	Dis text don already link to di same record dem.
+3699	Di citation range wey you select no match di Revision again. Select am again.
+3700	Apply di edit dem for di document of di citation or throw dem away bifor you change im anchor.
+3701	Di citation library don change. Open am again and try again.
+3702	Di citation library get record or anchor wey no correct or wey we no dey support.
+3703	Di reference system dem get work, source, scheme, label or place wey no correct or wey we no dey support.
+3704	Di reference system dem of di project no correct for {0}.
+3705	Di text of one reference place no match di Revision again. Select am again.
+3706	Apply di edit dem for di document of one reference place or throw dem away bifor you change im anchor.
+3707	Compare witness wey different from each oda, from one reach {0}.
+3708	We don already record dis match.
+3709	Dis kain match dey join edition dem of one work. Choose exact place for scheme of di same work.
+3710	Dis kain match dey join exact place dem of two different scheme. Label dem of one scheme already mean di same passage wen dem be di same.
+3711	Choose BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.
+3712	Di bibliography get data wey no correct, or im encoding no be UTF-8.
+3713	Nobody fit write di label for dis reference scheme.
+3714	Di document wey you select get draft wey dey wait. Apply am or throw am away bifor you quote, so dat di exact place go match di text wey you dey cite.
+3715	We no fit define di scheme: im name must be plain text and im prefix must make pipo still fit read im label dem.
+3716	Di reference scheme no dey defined again. Open di place for edition again and try again.
+3717	Di reference scheme no dey defined for dis project again.
+3718	Di reference system dem don change. Open dem again and try again.
+3719	Select di citation text inside one paragraph, and no cut any tag.
+3720	Select di text wey you wan quote for Revision document wey dey for di order to read, and no cut any tag.
+3721	Di reference system dem of di project dey use format version {0}; dis BookProof dey read version {1}. Open di project wit newer BookProof.
+3722	Parallel dey link passage dem of two different work. For two scheme of one work, confirm say dem match instead.
+3723	Di review batch wey you approve don change. See wetin e cover now first again.
+3724	Select source file for dis review batch.
+3725	Open Original and Revision bifor you review any change.
+3726	Di session don change wen we dey correct di difference. We keep di work wey you get now; compare again.
+3727	Dis change cross from one XHTML document enter anoda one. Edit di document dem wey e touch one by one.
+3728	Dis change don old; compare again.
+3729	Dis change touch only block separator dem wey we generate. Edit di text wey dey around am instead.
+3730	Accept dis Revision decision dem
+3731	+
+3732	All type
+3733	All of dem
+3734	Dem add am
+3735	Footnote dem
+3736	Word dem wey fit no dey
+3737	Page break dem for print
+3738	How paragraph dey
+3739	Punctuation
+3740	Structure by meaning
+3741	Style
+3742	Text
+3743	Dem change am
+3744	Text wey match get different block tag. Di role for meaning don change; you still need to review wetin di author mean.
+3745	Embedded CSS source dey different for di same resource. How e go look fit still be di same.
+3746	One footnote for di Revision no get pair for di note dem or running text of di Original. Na automatic pairing, so you need to review am.
+3747	One footnote for di Original no get pair for di note dem or running text of di Revision. Na automatic pairing, so you need to review am.
+3748	One footnote don move inside im file or go anoda file; we find im pair by im text and reference, and any text change inside am dey show here. Na automatic pairing, so you need to review am.
+3749	One footnote of di Original dey inside di running text of di Revision. Na automatic pairing, so you need to review am.
+3750	Running text of di Original don turn footnote for di Revision. Na automatic pairing, so you need to review am.
+3751	Di reference to one footnote wey get pair dey inside different text.
+3752	Di reference to one footnote wey get pair get different number or label.
+3753	Di text of one footnote wey get pair dey different.
+3754	Semantic tag, language, role or place wey link dey go dey different for text wey match. You need to review how dem match and wetin e mean.
+3755	Di part wey bold, italic, superscript or subscript cover dey different for di same text.
+3756	Di Revision get print page break wey no get match for di Original. Na automatic matching, so you need to review am.
+3757	One print page break of di Original no get match for di Revision. Na automatic matching, so you need to review am.
+3758	One print page break wey get match dey inside different text: di break don move.
+3759	One print page break wey get match get different page label.
+3760	Dem join paragraph dem together: text wey match cross paragraph break of di Original inside one paragraph of di Revision. We no dey count am if na only file boundary.
+3761	Dem split one paragraph: text wey match cross paragraph break of di Revision inside one paragraph of di Original. We no dey count am if na only file boundary.
+3762	Na only punctuation dey different for dis part of di text. Dis no mean say we sabi which version correct.
+3763	Di check of note dem or metadata don see difference. Na automatic matching, so you need to review am and wetin e mean.
+3764	Class dem or inline style for source dey different for text wey match. How dem go look fit still be di same.
+3765	Di CSS source text dey different. How e go look fit still be di same.
+3766	Di text dey different. You need to review wetin cause am and whether e correct.
+3767	Some word dey for only one side. Say word fit no dey na automatic suggestion; e fit also be say somebody add am or delete am on purpose.
+3768	{0} · {1}
+3769	{0} · {1} change
+3770	{0} · {1} change
+3771	 · line {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevision: {1}
+3774	Overview of change dem. {0}
+3775	Choose one mark to find im change.
+3776	No change dey show for di overview.
+3777	Top: Original. Bottom: Revision. Mark wey full dey cover text wey change; mark wey empty inside na di place wia dem put or delete text. Outline dey join di change wey you select. Mark wey bend na di one wey don get review. Click one track to select di change wey near pass and dey show. Arrow key dey move as di comparison arrange am; Home/End dey jump go di first/last change; Enter dey go back to di change wey you select. Mark wey plenti for one place fit cover each oda; keyboard dey visit evri change wey dey show. Draft dem wey dey wait no dey inside.
+3778	{0} / {1} · {2}
+3779	Change {0} of {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
+3780	 · page {0}
+3781	{0} · {1} ¶ {2}
+3782	Dey wait for review
+3783	Dem comot am
+3784	Don review am
+3785	Don skip am
+3786	Type of change
+3787	Difference wey we see
+3788	Suggestion — you need to review am
+3789	Type of change dem and evidence
+3790	Overview, only to read, of di evidence from source wey don apply. Word dem wey fit no dey need review. Change for inline formatting and CSS source no mean say di look get error. Evidence for paragraph no dey mind file boundary. Text and structure dey follow wetin you choose to compare; page, note and metadata finding dem dey inside too. Draft dem wey dey wait no dey inside.
+3791	{0} observation · text wey we check: {1}
+3792	Resource wey we no know
+3793	Di comparison dey show di source dem wey don apply now.
+3794	Di comparison dey show source dem wey don apply; Revision draft dem dey wait and we neva compare dem.
+3795	 · don apply / draft dem dey wait
+3796	Di source wey don apply don change. Di comparison go update wen you refresh am.
+3797	 · don old
+3798	Inside di text
+3799	24 change
+3800	Don review 8 of 24
+3801	Don review 8
+3802	Main text
+3803	Main text + footnote dem
+3804	Next change
+3805	Next file
+3806	No text anchor dey
+3807	No observation dey for dis type.
+3808	Open Original reference
+3809	Open Original source
+3810	Open Revision reference
+3811	Open Revision source
+3812	Dey wait
+3813	Italic style
+3814	Word no dey
+3815	OCR correction
+3816	Paragraph break
+3817	Punctuation
+3818	Change wey dey bifor
+3819	File wey dey bifor
+3820	−
+3821	We don bring {0} back to di Original text; dem no dey different again
+3822	Don bring am back
+3823	Part wey dey show: {0}; new decision: {1}; wey don already get review: {2}; file: {3}; part wey no dey inside: {4}.
+3824	Source draft wey dey wait and no dey inside: {0}. Undo dey follow di history rule wey draft and Revision dey share.
+3825	{0} · part wey dey show: {1} · new decision: {2}
+3826	File dem for dis batch
+3827	Na only di part dem for di listed file dem wey match di Changes filter dem now dey inside. Wetin dey show for di editor no dey affect am. Accept dey keep di Revision text and dey record decision dem without copying source content. Di whole batch na one Undo step; Undo dey reverse only im own decision dem and dey keep decision dem wey you make later outside di batch.
+3828	Wetin e cover: only change dem wey you select for di Changes list and wey di filter dem dey show now.
+3829	Wetin e cover: part dem wey dey show and get anchor for {0}. We go keep di Revision.
+3830	See Revision decision dem for batch first
+3831	Wetin e cover: di Changes queue wey match di filter dem now, across di listed file dem.
+3832	Review whole book
+3833	Review filter
+3834	Don review am
+3835	Don review {0}
+3836	Don review {0} of {1}
+3837	Search change dem…
+3838	Side by side
+3839	Don skip am
+3840	Change {0} of {1} · file {2} of {3}
+3841	E dey compare di XHTML and CSS source dem wey don apply line by line, separate from di text comparison. File dem dey pair by path, and document dem wey get different name dey follow di order to read. Each side get im own line number.
+3842	{0} · {1} change
+3843	File wey change
+3844	Dis file no get line wey change.
+3845	Compare source
+3846	{0} (only for di Revision)
+3847	{0} → {1}
+3848	{0} (only for di Original)
+3849	{0} of {1} change{2}
+3850	Change {0} · {1} · {2}
+3851	Correction
+3852	We dey check di type of change dem wey don apply…
+3853	Di comparison don change. Open type of change dem again bifor you waka go anywia.
+3854	Wetin we compare: {0} · source dem wey don apply
+3855	Option dem for comparison
+3856	Wetin we compare: {0}. No mind whitespace: {1}. No mind soft hyphen: {2}. Hidden text: {3}. Na source dem wey don apply; we no dey compare draft dem wey dey wait. Dis HTML / Whole EPUB dey control only how document dey show.
+3857	Option dem for comparison don update · source dem wey don apply · we keep di draft dem
+3858	 · Your own
+3859	Text difference dem now dey compare {0}; we keep di source dem wey don apply and di draft dem.
+3860	character dem
+3861	word dem
+3862	No dey inside
+3863	Footnote/endnote dem
+3864	Group change dem by file
+3865	No mind soft hyphen
+3866	No mind U+00AD soft hyphen wen we dey compare text. Normal hyphen still dey count. We dey keep soft hyphen dem for di source.
+3867	No mind whitespace
+3868	Compare di word dem of di text without di whitespace between dem. Wia word start and end, big and small letter, punctuation and number still dey count. Di book text and di whitespace wey we export no dey change.
+3869	Put hidden text join
+3870	Put text join wey CSS and HTML rule dem wey we dey support don hide. Script and style code no dey inside; we no dey ever run or fetch resource dem.
+3871	E dey inside
+3872	Option dem · All text
+3873	Option dem · Note dem
+3874	Text by meaning
+3875	Source difference
+3876	Text content
+3877	Open Original and Revision to check type of change dem.
+3878	We don apply di correction to di Revision.
+3879	Di correction and di Revision na di same; di book no change.
+3880	We don bring di Original text of dis part back for di Revision.
+3881	We dey do di review action wey you select…
+3882	Revision decision wey we record: {0}; wey don already get review: {1}. One Undo go reverse di decision dem of di batch.
+3883	Di part dem wey you see first don already get review. We no add new Undo step.
+3884	Review filter: {0}; search: {1}; text wey e cover: {2}.
+3885	nothing
+3886	Wetin we compare: {0}. Di queue now dey show {1} change. Dis batch get change dem too wey di queue filter dem hide.
+3887	We keep di Revision; we don record di review decision.
+3888	Dis Revision change don already get review.
+3889	Somebody check am by hand wit PDF page {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Di PDF check wey dem do bifor don old for dis change/context. Look di scan, den check am again.
+3891	{0}: {1}
+3892	Comparison wey don apply · we no locate Revision draft dem
+3893	Change {0} · {1} · Don apply
+3894	E dey keep di Revision text and mark di change say e don get review; e no dey copy anything go any side.
+3895	Apply am, go next
+3896	E dey write di correct text enter di Revision and select di next change (correction → Revision); di Original no dey ever change.
+3897	{0} of {1}
+3898	Change {0} of {1} · {2} · {3} · {4}
+3899	Mark am to wait
+3900	Mark say don review

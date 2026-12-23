@@ -1,0 +1,300 @@
+4201	Den aktiva valideringsprofilen tillåter inte ankarelement och href-attribut.
+4202	Den aktiva valideringsprofilen tillåter inte de tabellelement eller attribut som kommandot behöver.
+4203	Den aktiva valideringsprofilen tillåter inte det här elementet för bild- eller tabelltext.
+4204	Figuren eller tabellen har flera bild- eller tabelltexter. Rätta dess XHTML innan du redigerar texten.
+4205	Välj en bildresurs i den inlästa boken.
+4206	Urklipp innehåller varken en tabell eller tabbavgränsad text.
+4207	Den kopierade tabellen har sammanslagna celler. Kopiera en tabell utan celler som sträcker sig över flera rader eller kolumner.
+4208	Redigera sidmärkets metadata
+4209	Bildens mått måste vara positiva heltal i bildpunkter, eller tomma för automatisk storlek.
+4210	En importerad bild får inte överskrida resursgränsen på 64 MiB.
+4211	Välj en PNG-, JPEG-, GIF- eller WebP-bild.
+4212	Placera markören i ett brödtextstycke eller en rubrik. Den nya tabellen infogas efter det blocket.
+4213	Markera en enda befintlig länk för att redigera den, eller markera inline-innehåll utan länk. Kapslade och överlappande länkar stöds inte.
+4214	Placera en enda markör i brödtexten eller markera ett befintligt sidmärke.
+4215	Revisionen eller dess utkast ändrades medan sidmärket förbereddes. Försök igen med den aktuella källkoden.
+4216	Märkets ID måste vara unikt i sitt XHTML-dokument.
+4217	Ange ett giltigt XML-namn som märkets ID, utan blanksteg.
+4218	Ange den tryckta sidetiketten.
+4219	Den aktiva valideringsprofilen tillåter inte den här ändringen av sidmärket.
+4220	Markera en figur eller tabell för att redigera dess bild- eller tabelltext.
+4221	Markera text att länka, eller placera markören i en befintlig länk.
+4222	Placera markören i en cell som sträcker sig över flera rader eller kolumner för att dela den.
+4223	Placera först markören i en enda tabellcell.
+4224	Markera text över två eller flera celler i samma tabell för att slå ihop dem.
+4225	Välj positiva tabellmått inom de gränser för rader, kolumner och celler som stöds, med en insättningspunkt utan markering.
+4226	De markerade cellerna har olika rubriktyp, omfattning eller rubrikreferenser. Tabellen ändrades inte.
+4227	För att slå ihop krävs en rektangel av hela celler inom samma radgrupp. Tabellen ändrades inte.
+4228	En tabell måste behålla minst en rad och en kolumn.
+4229	Tabellens struktur av rader, kolumner eller sammanslagna celler är ofullständig eller stöds inte. Redigera den i Kod innan du använder tabellkommandon.
+4230	Boken har ingen figur med bildtext.
+4231	Uppdatera bild i källkoden
+4232	Uppdatera länk i källkoden
+4233	Källkoden, markeringen, målutkasten eller profilen har ändrats. Öppna länkredigeraren igen för det aktuella innehållet.
+4234	Länken uppdaterades i det aktiva utkastet. Ångra tar tillbaka den tidigare uppmärkningen.
+4235	Källkoden, markeringen, resurserna eller valideringsprofilen har ändrats. Öppna bildredigeraren igen för det aktuella innehållet.
+4236	Bilden och manifestet uppdaterades i en enda transaktion. Ångra tar tillbaka den föregående kontrollpunkten i källkoden.
+4237	Bildens attribut uppdaterades i det aktiva utkastet. Ångra tar tillbaka den tidigare uppmärkningen.
+4238	Tabellen uppdaterades i det aktiva utkastet. Ångra tar tillbaka dess tidigare innehåll och struktur.
+4239	Källkoden, markeringen eller valideringsprofilen har ändrats. Öppna tabellredigeraren igen för det aktuella innehållet.
+4240	Bildjusteringen tillämpades.
+4241	Korsreferensen till {0} lades till i utkastet.
+4242	Bild- eller tabelltexten tillämpades.
+4243	Boken har ingen figur med bildtext, så det finns inget att lista.
+4244	Figurer med bildtext som listas i läsordning: {0}.
+4245	Figurer med bildtext som listas i läsordning: {0}. Utan unik identifierare, listas utan länk: {1}.
+4246	{0}. {1}  ({2})
+4247	Figurförteckningen genererades. Figurer: {0}.
+4248	Sidmärkets sammanhang ändrades medan redigeraren var öppen. Dina senare ändringar har bevarats.
+4249	Sidmärket uppdaterades. Text och ordmellanrum är bevarade.
+4250	Källkoden eller markören ändrades medan ankaret namngavs. Inget infogades.
+4251	Ankaret {0} infogades i utkastet. Länkar kan nu peka på det.
+4252	Fotnotsreferensen togs bort.
+4253	Fotnoterna numrerades om i {0} dokument.
+4254	Ta bort fotnot
+4255	Vill du ta bort den markerade tabellen, med rader och tabelltext?
+4256	Listans struktur uppdaterades i det gemensamma utkastet. Du kan ångra. Välj Tillämpa för att föra in ändringen i revisionen.
+4257	Öppna den skannade PDF-filen och kalibrera dess sidor innan du använder en PDF-sida för ett märke.
+4258	PDF-sidan {0} har ingen kalibrerad tryckt sidetikett. Kalibrera den innan du infogar ett märke från den.
+4259	Flera tryckta sidetiketter hör till PDF-sidan {0}. Välj etiketten i märkesredigeraren i stället.
+4260	Vill du ta bort den markerade bilden från dokumentet? Bildfilen finns kvar i boken.
+4261	Ta bort tabell
+4262	Infoga bild-/tabelltext
+4263	Figurförteckning
+4264	Ta bort bild
+4265	Den markerade bilden togs bort
+4266	Den markerade tabellen togs bort
+4267	En tematisk brytning infogades i utkastet. Ångra tar bort den och en eventuell styckedelning.
+4268	Punktlista
+4269	Numrerad lista
+4270	Öka listans indrag
+4271	Minska listans indrag
+4272	Slutnot
+4273	Tematisk brytning
+4274	Räkna upp tryckt sida automatiskt
+4275	Använd PDF-sida för märke
+4276	Den aktiva källans zoom
+4277	Bokens innehåll bearbetas lokalt
+4278	Beräknad förhandsgranskning
+4279	Kaskad
+4280	Docka nedtill
+4281	Docka till vänster
+4282	Docka till höger
+4283	Dockade verktyg måste ha en kontroll som innehåll.
+4284	Dra för att flytta fliken. Dra utanför arbetsytan för att lossa den.
+4285	Lossa i eget fönster
+4286	Dölj panel
+4287	Dölj panel (öppna igen från Vy)
+4288	DOM
+4289	Statusobjektet {0} är ogiltigt eller en dubblett.
+4290	Lokal bearbetning
+4291	Flytta, lossa eller dölj panel
+4292	Ingen vald ändring.
+4293	Alternativ ▾
+4294	Panelalternativ för {0}
+4295	Beräknad författar-CSS för markeringen, före läsinställningar för teckensnitt och zoom. Blandat betyder att de markerade styckena har olika värden.
+4296	Fäst panel
+4297	Skriv ut
+4298	Läsning, redigering, jämförelse, validering och PDF-rendering bearbetar bokens innehåll lokalt.
+4299	Nollställ zoom
+4300	✓ Sparad
+4301	Markera ett stycke
+4302	Markera ett stycke för att granska dess struktur.
+4303	Markera ett stycke för att granska eller formatera det.
+4304	Semantik
+4305	Förhandsgranskning av design · inga bokåtgärder · lokal bearbetning
+4306	{0} utkast
+4307	{0} problem
+4308	Zooma in
+4309	Zooma ut
+4310	Lägg till grupp
+4311	Lägg till flik
+4312	Tillämpa alla källutkast
+4313	Kommandon
+4314	Kommandostorlek
+4315	Bara ikon
+4316	Stor
+4317	Liten
+4318	Anpassa arbetsyta och menyflikar
+4319	Bestäm senare
+4320	Förkasta alla versioner
+4321	Ett utkastmärke betyder att ändringar i källkoden ännu inte är tillämpade. Tillämpa för in alla väntande revisionsutkast, även CSS och inaktiva flikar, efter validering. Spara skriver projektet. Exportera skriver en kopia av revisionen. Projektet sparas inte när ett utkast tillämpas.
+4322	Öppna revisionens källor
+4323	syntaxfel
+4324	inga syntaxfel
+4325	Duplicera
+4326	Historik
+4327	inget väntande utkast
+4328	{0} · {1} · Ångra: {2} · Gör om: {3}
+4329	Aktivt källutkast: {0}
+4330	Inget historiksteg är tillgängligt.
+4331	utkast med syntaxfel
+4332	Den tillämpade historiken blockeras av olösta utkast.
+4333	Kod och Design delar utkasthistorik för den aktiva källan. Tillämpade revisionstransaktioner delar en begränsad historik för Ångra och Gör om, som omfattar rättelser, ersättningar och strukturändringar. Lös alla väntande utkast innan du stegar i den tillämpade historiken.
+4334	Tillämpad revisionstransaktion
+4335	tillgängligt
+4336	inte tillgängligt
+4337	Revisionstransaktioner: {0} Ångra, {1} Gör om · {2:0.0} MiB bevarat · rensade äldre kontrollpunkter: {3}.
+4338	utkast utan syntaxfel
+4339	Layoutens namn
+4340	Layouten sparar paneler, storlekar och källvyer. Den sparas med dina inställningar och kan användas i alla projekt.
+4341	En sparad layout har det här namnet. Den ersätts när du sparar.
+4342	Det här är namnet på en inbyggd layout. Välj ett annat namn.
+4343	En annan sparad layout har det här namnet.
+4344	Namnet är för långt.
+4345	Byt namn på, kopiera eller ta bort dina sparade layouter. Inbyggda layouter kan inte ändras.
+4346	Hantera layouter
+4347	Hantera arbetsytor
+4348	Byt namn på, kopiera eller ta bort dina egna arbetsytor. Inbyggda arbetsytor kan inte ändras.
+4349	Flytta bakåt
+4350	Flytta framåt
+4351	Ny grupp
+4352	Ny flik
+4353	Inga väntande utkast. Tillämpade projektändringar kan fortfarande behöva sparas.
+4354	Det finns inga sparade layouter än. Använd Spara aktuell layout för att lägga till en.
+4355	Det finns inga egna arbetsytor än. Använd Anpassa arbetsyta och menyflikar för att skapa en.
+4356	Inga syntaxfel hittades. Utkastet måste fortfarande tillämpas, och den aktiva valideringsprofilen måste tillåta det.
+4357	Öppna valt utkast
+4358	{0} · {1} · {2}:{3}
+4359	{0} väntande utkast · {1} med syntaxfel
+4360	Väntande utkast
+4361	Placera i vald grupp
+4362	Projektet sparades
+4363	Projektet har ändringar som inte är sparade.
+4364	Återställ osparat arbete
+4365	BookProof avslutades utan att det här arbetet stängdes. Välj en version för att öppna den som osparat arbete. Projektet sparas inte vid återställningen, utan först när du väljer Spara.
+4366	{0:g} · {1} · {2} utkast · ogiltiga: {3}
+4367	Återställningsversioner
+4368	Gör om
+4369	Byt namn på layouten ”{0}”
+4370	Återställ vald version
+4371	Tillämpa valda utkast
+4372	Ta bort
+4373	Spara aktuell layout
+4374	Sök kommandon…
+4375	Välj de giltiga källutkast som ska tillämpas. Utkast som inte väljs förblir väntande.
+4376	Ångra
+4377	Okänt kommando: {0}
+4378	Osparat projekt
+4379	Namn på flik eller grupp
+4380	Arbetsytans namn
+4381	En annan egen arbetsyta har redan det här namnet.
+4382	Öppnas med
+4383	Egna flikar, grupper och kommandon
+4384	Egna flikar
+4385	Inbyggda flikar
+4386	Var fliken visas
+4387	I rubrikraden
+4388	Under Fler flikar
+4389	Dold
+4390	Börja tomt
+4391	Nollställ flikar
+4392	Nollställ flikar visar den inbyggda arbetsytans flikar igen. Börja tomt tar bort alla flikar. Båda tar också bort dina egna flikar, och Ångra tar tillbaka dem.
+4393	Förhandsgranskning av den valda menyfliken
+4394	Versionen från {0:g} återställdes · ej sparad · Projektet skrivs när du väljer Spara
+4395	Återställningsversionerna förkastades
+4396	Arbetsytan {0} öppnades. Kommandon som är okända här och visas inaktiverade: {1}.
+4397	Arbetsytan kunde inte sparas med inställningarna.
+4398	Importen av {0} avbröts. Dina arbetsytor är oförändrade.
+4399	{0} importerades inte: {1}
+4400	Arbetsytan {0} importerades från {1}. Öppna den i listan över arbetsytor.
+4401	Arbetsytan {0} importerades. Kommandon som är okända här och ligger kvar i definitionen: {1} ({2}).
+4402	Arbetsytan {0} är sparad och öppen. Utkast, historik och läspositioner är oförändrade.
+4403	Den sparade layouten i {1} importerades som arbetsytan {0}.
+4404	Arbetsytan {0} öppnades. Utkast, historik och läspositioner är oförändrade.
+4405	Lossa
+4406	Dölj
+4407	Panelen {0} · {1}
+4408	Panelalternativ
+4409	Fäst
+4410	Visa
+4411	Fäst inte
+4412	EPUB-exporten misslyckades: {0}
+4413	Exporten är blockerad: lös valideringsfelen eller byt profil uttryckligen.
+4414	Projektet kunde inte sparas: {0}
+4415	Ordboksexporten misslyckades.
+4416	Rapportexporten misslyckades: {0}
+4417	Den granskade EPUB-filen exporterades · projektet sparas separat
+4418	En ögonblicksbild av den granskade EPUB-filen exporterades. Nyare ändringar är fortfarande osparade
+4419	Stilbiblioteket skrevs inte. Målet och boken är oförändrade.
+4420	Valideringen misslyckades: {0}
+4421	Vänta tills den pågående filskrivningen är klar innan du exporterar.
+4422	Vänta tills EPUB-exporten är klar innan du sparar ett projekt.
+4423	Vänta tills rapportexporten är klar innan du sparar ett projekt.
+4424	Alt+
+4425	{0} eller {1}
+4426	Ctrl+
+4427	 i Bok
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Skift+
+4432	Zoom för {0} · {1}
+4433	Välj en bok eller PDF att zooma.
+4434	Öppningen avbröts eftersom den aktuella sessionen ändrades eller en filskrivning startade.
+4435	Projektet ändrades medan bytet av PDF bekräftades. Öppna igen.
+4436	Revisionen måste vara en EPUB. Den aktuella sessionen har inte ändrats.
+4437	Vänta tills filskrivningen är klar innan du öppnar ett annat projekt.
+4438	Stäng projekt
+4439	Inställningar för dokumentvyn…
+4440	Gränssnittsspråk
+4441	Program
+4442	Spara och exportera
+4443	Källor
+4444	Nytt projekt
+4445	Öppna EPUB
+4446	Öppna originalbok
+4447	Öppna original-PDF
+4448	Öppna projekt
+4449	Projekt
+4450	Projektegenskaper
+4451	Återgå till sparat projekt
+4452	Spara projekt
+4453	Spara projekt som…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Inställningar
+4457	{0}: {1}
+4458	System
+4459	Tema
+4460	BookProof-projekt
+4461	Inga senaste objekt
+4462	Senaste filer
+4463	Senaste projekt
+4464	{0} panelen {1}
+4465	 Bevarad tillämpad historik: ögonblicksbilder: {0}, {1} MiB; rensade äldre ögonblicksbilder: {2}. Minst en ögonblicksbild behålls, även om den är för stor.
+4466	gör om den senaste tillämpade boktransaktionen.
+4467	Gör om utkaständring i dokument
+4468	gör om ändringen i den aktiva resursens utkast · en historik som Kod och Design delar.
+4469	Gör om tillämpad revisionstransaktion
+4470	Originalet är skrivskyddat och har ingen redigerbar utkasthistorik.
+4471	ångra den senaste tillämpade boktransaktionen.
+4472	Ångra utkaständring i dokument
+4473	ångra ändringen i den aktiva resursens utkast · en historik som Kod och Design delar.
+4474	Ångra tillämpad revisionstransaktion
+4475	Kompatibilitetskopia
+4476	Spara en kompatibilitetskopia med ett annat filnamn. Ursprungliga projektinställningar skyddas mot överskrivning.
+4477	Tillämpa giltiga utkast, validera och exportera en separat granskad EPUB-kopia. Projektet sparas inte.
+4478	Exporterar…
+4479	Det senaste försöket misslyckades: {0} Försök igen när du är redo.
+4480	Projektet har {0} väntande utkast, varav {1} med syntaxfel. Öppna Väntande utkast för att granska dem eller gå till dem. Tillämpa bekräftar ändringarna i källkoden. Spara skriver projektet.
+4481	Projekt: {0}
+4482	Spara det portabla projektet och tillämpa giltiga utkast. Exportera är en separat åtgärd.
+4483	Projektet har inga väntande innehållsändringar.
+4484	Försök exportera igen
+4485	Försök spara igen
+4486	Kunde inte spara
+4487	Sparar…
+4488	● Ej sparad
+4489	Utseende
+4490	Tillämpa eller förkasta bokens utkast innan du tar bort den.
+4491	tillämpar.
+4492	exporterar.
+4493	sparar.
+4494	Dokument
+4495	Sök i EPUB
+4496	Åtgärda eller förkasta det ogiltiga utkastet i {0} innan du {1}
+4497	Inget blockerande käll- eller valideringsfel finns.
+4498	Öppna en bok eller käll-PDF innan du sparar ett projekt.
+4499	Öppna en revision och kör Validering innan du exporterar dess rapport.
+4500	Paneler

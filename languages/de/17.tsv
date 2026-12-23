@@ -1,0 +1,300 @@
+4801	Keine lokalen XHTML-Vervollständigungen in diesem Quelltextkontext
+4802	Sprachziel wird gelesen…
+4803	Die Quelltextattribute sind bereits formatiert
+4804	 von {0}; zum Eingrenzen weitertippen
+4805	Der Quelltextkontext wurde geändert; fordern Sie die Vervollständigung erneut an.
+4806	Quelltext oder Kontext wurde geändert, während die Bereinigungsvorschau geöffnet war; erzeugen Sie eine neue Vorschau.
+4807	Quelltext oder Auswahl wurde geändert; führen Sie den Strukturbefehl mit der jetzigen Auswahl erneut aus.
+4808	Quelltext, Profil oder Auswahl wurde geändert; die Bearbeitung der Sprache wurde nicht angewendet.
+4809	Die Quelltextstruktur ist unverändert
+4810	Quelltextstruktur im aktiven Entwurf aktualisiert · {0} nimmt diese Bearbeitung zurück
+4811	Tag-Attribute im Quelltext formatiert · Leerraum im Text bleibt erhalten · {0} nimmt diese Bearbeitung zurück
+4812	Die Sprache des Ziels ist unverändert.
+4813	Das aktive Validierungsprofil lässt {0} nicht zu. Ändern Sie das Profil ausdrücklich, um es hinzuzufügen.
+4814	Die Bereinigungsvorschau passt nicht zu diesem Entwurf.
+4815	Der ausgewählte Absatz hat kein genaues Ziel im Quelltext.
+4816	Der ausgewählte Inhalt ist unverändert.
+4817	Bearbeitbarer Entwurf
+4818	Schreibgeschützter Quelltext. Sie können Text auswählen und kopieren; der Buchinhalt kann hier nicht bearbeitet werden.
+4819	Quelltext {0} · {1} · {2}
+4820	{0} · {1} · Quelltextzeile {2} · Navigation in der Übersicht
+4821	Übernommener Quelltext
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Syntaxdiagnose des Quelltexts
+4825	Fehler und Warnungen im Quelltext · auswählen, um den genauen Bereich zu öffnen. Die Bezeichnungen „Entwurf“ und „übernommen“ nennen den geprüften Text; Profilprüfungen bleiben getrennt.
+4826	Entwürfe
+4827	HTML bearbeiten
+4828	Quelltexteditor
+4829	Einstellungen für Code und Geteilt…
+4830	Fehlende Farbe der Quelltextsyntax: {0}
+4831	URLs mit CSS-Escapes müssen in „Buch“ ausdrücklich angesteuert werden.
+4832	Setzen Sie den Textcursor in ein vollständiges CSS-url(...) oder einen @import-Verweis in Anführungszeichen.
+4833	Setzen Sie den Textcursor in den Wert eines vollständigen href-, src-, poster- oder data-Attributs.
+4834	Setzen Sie den Textcursor in den Wert eines vollständigen Verweises auf eine lokale Ressource.
+4835	Das Verweisattribut ist doppelt vorhanden; verwenden Sie einen eindeutigen Verweis.
+4836	Zugehöriges Tag oder zugehörige Klammer im Quelltext wird gesucht…
+4837	Lokaler Quelltextverweis wird aufgelöst…
+4838	Quelltext oder Textcursor wurde geändert; führen Sie „Zu Zeile gehen“ im jetzigen Editor erneut aus.
+4839	{0} · {1} · Quelltext {2}:{3}
+4840	Die Indizierung der CSS-Klammern hat ihre Bereichsgrenze erreicht. Verwenden Sie ausdrückliche Quelltextkoordinaten.
+4841	Setzen Sie den Textcursor auf ein paariges CSS-Begrenzungszeichen.
+4842	Zugehörige CSS-Klammer
+4843	Quelltext oder Textcursor wurde geändert; die Navigation zum Gegenstück wurde nicht ausgeführt.
+4844	Selbstschließendes Tag · kein eigenes schließendes Tag
+4845	Zugehöriges XML-Tag · {0}
+4846	Quelltext oder Textcursor wurde geändert; die Navigation zum Verweis wurde nicht ausgeführt.
+4847	{0} · {1} · schreibgeschützte Metadaten der Ressource
+4848	Der Zielquelltext hat einen ungültigen Entwurf. Korrigieren Sie ihn, bevor Sie zu einem Fragment navigieren.
+4849	Quelltext oder Ziel wurde geändert; die Navigation zum Verweis wurde nicht ausgeführt.
+4850	{0} · {1}{2} · lokaler Verweis geöffnet
+4851	Wählen Sie zuerst den Quelltextbereich aus, der umgewandelt werden soll.
+4852	Zeilen, die nach dem Formatieren noch länger als {1} Spalten sind: {0}.
+4853	Zeilengrenze im Quelltext formatieren.
+4854	Attribute geändert, samt jedem Verweis auf eine umbenannte ID. „Rückgängig“ nimmt die Änderung zurück.
+4855	Die Auswahl wurde geändert, bevor die Attribute angewendet wurden.
+4856	Die Attribute konnten nicht geändert werden: {0}
+4857	Attribute unverändert.
+4858	Sprache auf den ausgewählten Bereich angewendet.
+4859	Das Buch wurde geändert. Öffnen Sie die Sprachenübersicht erneut, um zu navigieren.
+4860	Die Quelltextdiagnose konnte nicht geöffnet werden: {0}
+4861	Die Quelltextdiagnose ist veraltet; wählen Sie den jetzigen Fehler aus.
+4862	{0} · {1} · Quelltextfehler {2}:{3}
+4863	Navigation im Quelltext nicht verfügbar: {0}
+4864	Absatzumbruch eingefügt.
+4865	Absätze zusammengeführt.
+4866	Zeilenumbruch eingefügt.
+4867	Die ausgewählten Blöcke wurden bearbeitet.
+4868	Attribute des ausgewählten Elements bearbeiten
+4869	Keine Quelltextdiagnosen in {0}.
+4870	XHTML-Namen, Klassen, IDs, Links und Ressourcen vervollständigen
+4871	Aktivieren Sie in den Einstellungen für Code und Geteilt die Faltung für diese XML-/CSS-Ressource.
+4872	Im aktuellen rohen Quelltext suchen
+4873	Korrigieren Sie den aktiven XHTML-Entwurf, bevor Sie seine Sprache ändern.
+4874	Korrigieren Sie den ungültigen Quelltextentwurf, bevor Sie die Struktur ändern.
+4875	Korrigieren Sie den ungültigen Quelltextentwurf, bevor Sie ihn umwandeln.
+4876	Quelltext formatieren
+4877	XHTML-Attribute formatieren, ohne den Text zu ändern
+4878	Zum passenden XML-Tag oder zur passenden CSS-Klammer gehen
+4879	Zu Zeile und Spalte im Quelltext gehen
+4880	Passende Tags gibt es nur in XML- oder XHTML-Quelltext.
+4881	Lokalen Quelltextverweis öffnen
+4882	Stylesheet-Quelltext öffnen
+4883	Vorschau der Umwandlungen bei der HTML-Bereinigung
+4884	Umschließendes Quelltext-Tag umbenennen
+4885	Im aktuellen rohen Quelltext ersetzen
+4886	Wählen Sie zuerst in Design oder Code einen Absatz der Revision aus.
+4887	Wählen Sie in Design einen Absatz der Revision aus, oder setzen Sie den Textcursor in Code in ein Element.
+4888	Wählen Sie zuerst eine beschreibbare XHTML-Ressource der Revision aus.
+4889	Wählen Sie zuerst in Code oder Geteilt beschreibbares XHTML der Revision aus.
+4890	Sprache des aktuellen HTML-Dokuments festlegen
+4891	Sprache des ausgewählten XHTML-Elements festlegen
+4892	Die Quelltextfaltung wird aktualisiert; versuchen Sie es gleich noch einmal.
+4893	Diese Revision hat keine Stylesheet-Ressource.
+4894	Dieser Quelltext hat keine vollständigen mehrzeiligen Faltbereiche.
+4895	Dieser Quelltext ist schreibgeschützt. Mit „Suchen“ können Sie ihn untersuchen; zum Ersetzen ist beschreibbares XHTML der Revision nötig.
+4896	Aktuelle Quelltextfaltung umschalten
+4897	Umschließendes Inline-Element im Quelltext auflösen
+4898	Verwenden Sie zuerst Code oder Geteilt in einer Textressource des Buches.
+4899	Quelltextauswahl mit einem Inline-Tag umschließen
+4900	Quelltext oder Auswahl wurde geändert, während die Einfügeoptionen geöffnet waren. Ihre neueren Bearbeitungen bleiben erhalten.
+4901	Inhalt der Zwischenablage zum Entwurf der Revision hinzugefügt.
+4902	Wählen Sie in Design, Code oder Geteilt einen XHTML-Absatz aus.
+4903	Quelltext validieren
+4904	Umfang der Quelltextaktion
+4905	Beim Tippen vervollständigen
+4906	Beim Tippen von Tags und Attributen werden Vervollständigungen angeboten.
+4907	Vervollständigungen werden nur auf Anforderung angeboten.
+4908	Inline-Formatierung umschalten
+4909	Wählen Sie unterstützten XHTML-Fließtext aus, ohne Auszeichnung zu zerschneiden.
+4910	Die Auswahl zerteilt eine XML-Zeichenreferenz. Wählen Sie das vollständige Zeichen aus.
+4911	Geben Sie ein wohlgeformtes BCP-47-Sprachtag ein, etwa sr-Latn, sr-Cyrl oder en-GB. Verwenden Sie „Erben“ oder „Unbekannt“ für eine leere Spracheinstellung.
+4912	Sprachtags sind auf {0} Zeichen begrenzt.
+4913	Erzeugte Formatierungsklassen normalisieren
+4914	Schließendes Tag entfernen
+4915	Öffnendes Tag entfernen
+4916	Wählen Sie zuerst den zu formatierenden Text aus.
+4917	Die Auswahl zerteilt ein Unicode-Zeichen.
+4918	Die Quelltextauswahl ist veraltet.
+4919	Dieser Quelltext deklariert eine Basis-URI. Steuern Sie seine Ressourcen über „Buch“ an; eine relative Auflösung wird nicht angenommen.
+4920	Die StarDict-Datei {0} fehlt.
+4921	Die StarDict-Datei {0} ist größer als die unterstützten {1} MB.
+4922	Die StarDict-Datei {0} ist beschädigt.
+4923	Wählen Sie die .ifo-Datei eines StarDict-Wörterbuchs.
+4924	{0} ist keine Informationsdatei eines StarDict-Wörterbuchs.
+4925	Die StarDict-Version „{0}“ wird nicht unterstützt.
+4926	Der Exportpfad kann nicht aufgelöst werden: {0}
+4927	Die Datei ist beschädigt: {0} hat nicht die Länge, die das Archiv angibt.
+4928	Ein Format benötigt genau einen gültigen Klassennamen.
+4929	Diese Klasse gehört bereits zu einem anderen benannten Format.
+4930	Textkörper
+4931	{0} kann in {1} nicht angewendet werden: Die Deklaration in {2} ({3}) bestimmt den ausgewählten Inhalt. Passen Sie diese Regel an oder wählen Sie einen anderen Wert.
+4932	Direkte Formatierung erfordert ein bearbeitbares Revisions-EPUB.
+4933	Der angeforderte Wert für {0} in {1} lässt sich im unterstützten CSS-Modell nicht auflösen. Es wurde nichts geändert.
+4934	Das erzeugte Stylesheet „{0}“ für direkte Formatierung wurde außerhalb der Formatierungsbefehle geändert. Sein vorhandenes CSS bleibt erhalten.
+4935	Das erzeugte Stylesheet „{0}“ für direkte Formatierung ist beschädigt. Reparieren Sie es in Code oder stellen Sie es wieder her, bevor Sie weitere direkte Formatierung anwenden.
+4936	Das Stylesheet für direkte Formatierung nach den anderen Stilen im head des Buches verknüpfen.
+4937	Korrigieren Sie den XHTML-Entwurf, bevor Sie ein Absatzformat anwenden.
+4938	Überschrift {0}
+4939	Die Revision wurde während des Imports eines Bildes geändert. Ihr jetziges Buch und Ihre Entwürfe bleiben erhalten.
+4940	Benannte Formate können nur das Revisions-EPUB ändern.
+4941	{0} benötigt ein XHTML-head-Element für den Stylesheet-Link.
+4942	Umwandlungen, deren berechnetes Aussehen nicht erhalten werden konnte, wurden übersprungen.
+4943	Gleichwertige benachbarte erzeugte span-Elemente zusammenführen
+4944	Überflüssiges erzeugtes span-Element entfernen
+4945	Nicht verwendete Regeln bleiben erhalten, weil Skripte oder unlesbares XML auf erzeugte Klassen verweisen können.
+4946	Übersprungen: Auszeichnung im Quelltext, Selektoren des Autors, bedingte Regeln oder nicht unterstütztes CSS verhindern einen zuverlässigen Nachweis des Aussehens.
+4947	Erzeugte Basis mit visueller Fett- oder Kursivauszeichnung teilen
+4948	Setzen Sie den Textcursor in den Fließtext, um ein Bild einzufügen, oder wählen Sie ein vorhandenes Bild aus, um seine Attribute zu bearbeiten.
+4949	Zitat
+4950	Wählen Sie einen XHTML-Absatz aus.
+4951	Wählen Sie mindestens eine unterstützte Eigenschaft der direkten Formatierung mit einem Wert aus.
+4952	Ein anderes Format heißt bereits {0}.
+4953	Ein Format benötigt einen Namen mit höchstens {0} Zeichen und eine beständige ID.
+4954	Das unterstützte CSS-Modell konnte für die Bereinigung der lokalen Abweichungen kein gleichwertiges Aussehen nachweisen. Es wurden keine Änderungen übernommen.
+4955	Der ausgewählte Inhalt oder das benannte Format wurde geändert, während die Aktualisierung vorbereitet wurde. Rufen Sie die Vorschau für die jetzige Auswahl erneut auf.
+4956	Untertitel
+4957	Das Dokument wurde beim Anwenden des Formats geändert. Ihre Entwürfe bleiben erhalten; wählen Sie den Absatz aus und versuchen Sie es erneut.
+4958	Das erzeugte Stylesheet der benannten Formate wurde außerhalb des Formateditors geändert; bewahren und prüfen Sie es im Quelltext, bevor Sie Formate bearbeiten: {0}
+4959	Das benannte Format existiert nicht mehr.
+4960	Der Katalog der benannten Formate ist beschädigt: {0}
+4961	Die Absatzauswahl ist veraltet; wählen Sie den Absatz erneut aus.
+4962	Der Text wurde geändert, bevor die Zeichenformatierung angewendet wurde. Wählen Sie ihn erneut aus.
+4963	Nicht unterstütztes Tag für ein Absatzformat.
+4964	Nicht unterstützter Wert für {0}: {1}
+4965	Der aktive Quelltextentwurf ist ungültig; korrigieren Sie ihn, bevor Sie nach Code ausrichten.
+4966	Gekoppelte Synchronisierung: der Navigation folgen
+4967	Manuelle Synchronisierung: Positionen unabhängig halten
+4968	Keine semantische Position im aktiven Dokument. Wählen Sie Text aus oder scrollen Sie zu einem Absatz.
+4969	Öffnen Sie in jeder ausgewählten Buchquelle ein Dokument, bevor Sie synchronisieren.
+4970	Ausgewählte Quellen ausgerichtet · die PDF-Verknüpfung nutzt Seitenanker
+4971	Zeigen und laden Sie zum Synchronisieren mindestens zwei ausgewählte Quellen.
+4972	PDF + Original + Revision
+4973	Original + Revision
+4974	Synchronisierungsgruppe: Original + Revision
+4975	Synchronisierungsgruppe: PDF + Original
+4976	Synchronisierungsgruppe: PDF + Original + Revision
+4977	Synchronisierungsgruppe: PDF + Revision
+4978	Gekoppelt – der Navigation folgen
+4979	Manuell – auf Anforderung ausrichten
+4980	PDF: Seitenkalibrierung erforderlich
+4981	PDF: keine Seitenmarke der Quelle
+4982	Original: kein eindeutiger Text- oder Seitenanker
+4983	Revision: kein eindeutiger Text- oder Seitenanker
+4984	Jetzt nach der aktiven Quelle synchronisieren
+4985	PDF + Original
+4986	PDF + Revision
+4987	Synchronisierung dieser Bücher wird vorbereitet…
+4988	PDF: Keine Seite im Text des Scans passt zu dieser Textstelle
+4989	Weiches synchrones Scrollen
+4990	Synchrones Scrollen
+4991	Synchronisierung
+4992	Synchronisierung fehlgeschlagen: {0}
+4993	Der aktive Bereich liegt außerhalb der sichtbaren Synchronisierungsgruppe.
+4994	Geprüfte Typografiekorrektur anwenden
+4995	ASCII-Schreibung
+4996	Verlustbehaftet: Die ASCII-Schreibung lässt Zeichen oder Buchstaben weg, die sich daraus nicht wiederherstellen lassen.
+4997	Unverändert gelassen: Das Wort hat Buchstaben ohne ASCII-Schreibung.
+4998	Kanonische Unicode-Normalisierung
+4999	{0} · {1} zu {2}
+5000	Typografische Ligatur auflösen
+5001	Wahrscheinlichen OCR-Zeilenumbruch zusammenfügen
+5002	Setzen Sie einen einzelnen Textcursor in den XHTML-Fließtext, um dieses Zeichen einzufügen.
+5003	Einfache Satzzeichen
+5004	Unverändert gelassen: Die Anführungszeichen der Sprache dieses Textes sind nicht bekannt. Deklarieren Sie die Sprache oder wählen Sie einfache Satzzeichen.
+5005	Unverändert gelassen: Dieses Anführungszeichen hat kein Gegenstück, oder es könnte ein Zitat sowohl öffnen als auch schließen.
+5006	Bedingtes Trennzeichen entfernen
+5007	Wählen Sie ausdrücklich eine Konvention für die Anführungszeichen dieser Sprache.
+5008	Wählen Sie Text des Autors aus, oder wählen Sie die aktuelle HTML-Ressource als Umfang der Korrektur.
+5009	Serbische Transliteration
+5010	Änderung der Groß- und Kleinschreibung
+5011	Der Text kann nicht geändert werden, weil das XHTML in Zeile {0}, Spalte {1} nicht wohlgeformt ist. Es wurde nichts geändert.
+5012	Unverändert gelassen: Die Änderung müsste Auszeichnung innerhalb dieses Textes verschieben.
+5013	Prüfen Sie dieses Wort: Ein Präfix kann innerhalb von lj, nj oder dž enden, das als ein Buchstabe gelesen wurde.
+5014	Unverändert gelassen: Das Wort hat Zeichen außerhalb des serbischen Alphabets, etwa ein Fremdwort, eine Formel oder ein Name mit Ziffern.
+5015	Prüfen Sie dieses Wort: Es kann eine römische Zahl sein, die in lateinischen Buchstaben bleibt.
+5016	Die Vorschau überschreitet die Höchstzahl der Korrekturen. Wählen Sie einen kleineren Bereich aus.
+5017	Bindestrich als Gedankenstrich verwendet
+5018	Gerader Apostroph
+5019	Gerades Anführungszeichen
+5020	Drei Punkte
+5021	Wählen Sie ein geschütztes Leerzeichen oder ein bedingtes Trennzeichen.
+5022	Leerraum normalisieren
+5023	Eine mitgelieferte Lizenz fehlt.
+5024	Erscheinungsbild: {0} · lokale Verarbeitung
+5025	BookProof
+5026	Verfügbar in der Ansicht Design oder Geteilt; der Quelltext ist fortlaufend.
+5027	Buch
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Die mitgelieferten Bücher ergaben nicht die erwarteten redaktionellen Unterschiede.
+5032	Navigation zur Änderung fehlgeschlagen: {0}
+5033	 · geprüfter Quelltext ausgewählt
+5034	Ansicht des rohen Quelltexts. Semantische Änderungen sind unter „Änderungen“ benannt; sichtbare Unterschiedsmarken zeigen Design und Geteilt.
+5035	Der fortlaufende Textfluss im Editor hat keine Bogennummer.
+5036	Die Ressource konnte nicht geöffnet werden: {0}
+5037	Demo
+5038	Die Demo konnte nicht geladen werden: {0}
+5039	Demo geladen · lokale Verarbeitung
+5040	Design und Geteilt sind für HTML-/XHTML-Dokumente verfügbar. Diese Ressource verwendet Code.
+5041	In Design ist entfernter Text des Originals durchgestrichen und eingefügter Text der Revision unterstrichen. Farbe ist ein zusätzlicher Hinweis. „Änderungen“ benennt Text außerdem als hinzugefügt, entfernt oder geändert.
+5042	Verwerfen
+5043	Diesen Entwurf verwerfen
+5044	Zeigt dunkles Dokumentpapier an, ohne die Farben des Buches oder den PDF-Scan zu ändern.
+5045	{0} · {1}
+5046	Dokumente
+5047	Dieser bearbeitete Bereich zeigt seinen Entwurf oder die letzte gültige Vorschau ohne Marken der übernommenen Unterschiede. „Vergleich“ und „Änderungen“ verwenden übernommene Quelltexte.
+5048	Bearbeitbar · gemeinsamer Entwurf
+5049	Schriftarten
+5050	Hilfe
+5051	HTML-QUELLTEXT
+5052	Bilder
+5053	Inspektor
+5054	Inspektor ausgeblendet · über „Bedienfelder“ oder „Befehle suchen“ lässt er sich wieder einblenden
+5055	Oberflächensprache: {0} · gilt nach dem nächsten Start von BookProof · die Buchsprache ist unverändert
+5056	Ungültige Studio-Konfiguration. Fenstermaße, Verzögerungen und die Grenzen für PDF-Darstellung und Cache müssen gültige positive Werte sein; Entprellzeiten dürfen null sein.
+5057	Sprache…
+5058	Lizenzen und Hinweise zu Drittanbietern
+5059	Helles Dokumentpapier
+5060	Verknüpfte Vorschau · bearbeitbar
+5061	Fehlende mitgelieferte Ressource: {0}
+5062	Native Überprüfung von PDF, Bildern und Schriftarten fehlgeschlagen.
+5063	Native Überprüfung der SVG-Darstellung fehlgeschlagen.
+5064	Native Überprüfung der Textformung fehlgeschlagen.
+5065	Kein PDF
+5066	EPUB-Editor
+5067	Stylesheet öffnen
+5068	{0} geöffnet
+5069	Original-PDF
+5070	PDF
+5071	PDF-Zuordnung
+5072	PDF-Zoom
+5073	package.opf
+5074	PDF · {0} · Schreibgeschützt · PDF-Seite {1} von {2} · {3}
+5075	PDF-3-Wege
+5076	BookProof · Designvorschau
+5077	Projektstand gespeichert; neuere Änderungen bleiben ungespeichert
+5078	Schreibgeschütztes Original
+5079	Die Wiederherstellungsversion konnte nicht geschrieben werden: {0}
+5080	Die Wiederherstellungsversion konnte nicht wiederhergestellt werden: {0}
+5081	Editorbogen {0}/{1}
+5082	Dargestellter Editorbogen: {0} von {1}; diese Seitenaufteilung gilt nur für die Ansicht.
+5083	Ohne Speichern ersetzen
+5084	Quell-PDF ersetzen
+5085	Ändert die Größe der sichtbaren Quellen, ohne ihre Editoren zu ersetzen.
+5086	 · Ressource geöffnet; kein genauer Bereich gemeldet
+5087	REVIDIERTES EPUB
+5088	Speichern unter
+5089	Projekt speichern und schließen
+5090	Aktuelles Projekt vor dem Fortfahren speichern? „Speichern“ schließt alle Quelltextentwürfe ein. „Verwerfen“ verwirft alle nicht angewendeten Quelltextentwürfe in geöffneten und inaktiven Dateien. „Abbrechen“ behält die aktuelle Sitzung.
+5091	Aktuelles Projekt vor dem Ersetzen des PDF speichern? „Ohne Speichern ersetzen“ behält alle Buchentwürfe, setzt aber Kalibrierung und PDF-Abgleich für den neuen Scan zurück.
+5092	Teilt das Buch an seinen eigenen Seitenmarken in die gedruckten Seiten; ein Buch ohne Marken bleibt ein einziger Bogen
+5093	Optionales Lineal anzeigen
+5094	 · Faltung und Paarsuche nicht verfügbar
+5095	Quellspalten angeglichen
+5096	 · auf {0} Bereiche begrenzt
+5097	Quelltextfaltung aktualisiert · Buchtext und Entwurfsverlauf unverändert{0}
+5098	{0} · {1} · Quelltext {2}:{3}
+5099	\nIndizierte Faltbereiche und Tag- oder Klammerpaare: höchstens {0}.
+5100	 · Bereichsgrenze für Faltung und Hervorhebung erreicht

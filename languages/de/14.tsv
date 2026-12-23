@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Nächste sichtbare Änderung ({0})
+3903	Keine Änderung ausgewählt
+3904	Ausstehend
+3905	Vorherige sichtbare Änderung ({0})
+3906	Kopiert den Text des Originals in die Revision (Original → Revision); das Original ändert sich nie.
+3907	Original wiederherstellen
+3908	Geprüft
+3909	Scrollen von Code und Design koppeln
+3910	Koppelt die Ausschnitte innerhalb dieser Quelle. Beim Ändern dieser Einstellung bleiben beide Positionen erhalten.
+3911	Sync
+3912	{0} · {1}. {2}
+3913	„Jetzt synchronisieren“ richtet nach dem aktiven Bereich aus. Ausgeschlossene Bereiche bleiben unabhängig.
+3914	Gekoppelt
+3915	Manuell
+3916	Jetzt synchronisieren
+3917	Die ausgewählten Quellen nach dem aktiven Bereich ausrichten.
+3918	Synchronisierungsoptionen
+3919	A=A
+3920	Änderungen: {0} · lokale Verarbeitung
+3921	Die ausgewählte Änderung hat keinen eindeutigen Anker im Original mehr. Wählen Sie eine aktuelle Änderung aus.
+3922	Die Navigation in einer ausgewählten Quelle wird automatisch nachvollzogen.
+3923	Die Positionen bleiben bis „Jetzt synchronisieren“ unabhängig.
+3924	Synchronisierung: {0} · {1}
+3925	Synchronisierungsgruppe: {0} · ausgeschlossene Bereiche bleiben unabhängig
+3926	Synchronisierte Bereiche gleiten zur Textstelle des führenden Bereichs.
+3927	Synchronisierte Bereiche zeigen die Textstelle des führenden Bereichs sofort.
+3928	{0} / {1} geprüft
+3929	Wählen Sie ein .json-Ziel für den Prüfbericht des Vergleichs.
+3930	Der Prüfbericht des Vergleichs muss einen anderen Pfad haben als Original, Revision, PDF oder Projektdatei.
+3931	Der Vergleich wurde während der Wahl des Ziels geändert; exportieren Sie den Prüfbericht erneut.
+3932	Prüfbericht exportiert: Unterschiede: {0} (offen: {1}, geprüft: {2}, übersprungen: {3}, wiederhergestellt: {4}).
+3933	Unterschiedliche Quelltextdateien: {0}.
+3934	Die XHTML- und CSS-Quelltexte sind identisch.
+3935	Änderung 1 von 24 · OCR-Korrektur
+3936	Textbereiche tauschen
+3937	Korrektur anwenden und weiter
+3938	Fußnoten und Endnoten vergleichen
+3939	Haupttext vergleichen
+3940	Haupttext und Fußnoten vergleichen
+3941	Erste sichtbare Änderung
+3942	Letzte sichtbare Änderung
+3943	Keine Änderung entspricht den jetzigen Filtern.
+3944	Öffnen Sie ein Original und eine Revision, um den Inhalt zu vergleichen.
+3945	Originaltext der ausgewählten Änderung wiederherstellen
+3946	Wählen Sie zuerst eine sichtbare Änderung aus.
+3947	Gruppierung der Änderungen nach Datei umschalten
+3948	Ignorieren bedingter Trennzeichen im Vergleich umschalten
+3949	Ignorieren von Leerraum im Vergleich umschalten
+3950	Einbeziehen verborgenen Textes im Vergleich umschalten
+3951	Prüfstatus umschalten
+3952	XHTML- und CSS-Quelltexte vergleichen
+3953	Öffnen Sie ein Original und eine Revision, um ihre Quelltexte zu vergleichen.
+3954	Revision für die ausgewählte Änderung annehmen
+3955	Sichtbare Änderungsblöcke der ausgewählten Datei annehmen…
+3956	Sichtbare Liste „Änderungen“ annehmen…
+3957	Wählen Sie eine sichtbare Änderung mit einer Quelltextdatei aus, bevor Sie die Vorschau dieses Umfangs aufrufen.
+3958	Wenden Sie die ausstehende Korrektur an oder stellen Sie ihren Revisionstext wieder her, bevor Sie einen Stapel annehmen.
+3959	Der Vergleich oder der Umfang des Stapels wurde geändert. Öffnen Sie die Stapelvorschau erneut.
+3960	Textgenauigkeit
+3961	Änderung bestätigen
+3962	Manuell bearbeiten
+3963	Änderung überspringen
+3964	Als offen kennzeichnen
+3965	Ausgewählte Änderungen
+3966	Ausgewählte Änderungen prüfen
+3967	Prüfbericht des Vergleichs
+3968	Änderung {0} übersprungen; sie bleibt ungeprüft, und die Bücher sind unverändert.
+3969	Die ausgewählte Änderung hat keine Entscheidung, die gelöscht werden könnte.
+3970	Änderung {0} ist wieder offen; die Bücher behalten jede Bearbeitung.
+3971	Wählen Sie eine oder mehrere Änderungen in der Liste „Änderungen“ aus; mit Strg oder Umschalt erweitern Sie die Auswahl.
+3972	Öffnen Sie beide Bücher und warten Sie das Ende des Vergleichs ab, bevor Sie den Prüfbericht exportieren.
+3973	Einheitliche Typografie
+3974	Öffnen Sie „Vergleichen“, um in beiden Design-Bereichen eine einheitliche Typografie zu verwenden.
+3975	Wählen Sie eine .bpworkspace-Datei für den Arbeitsbereich.
+3976	{0} ({1})
+3977	Die Arbeitsbereichsdatei kann nicht gelesen werden.
+3978	Die Arbeitsbereichsdatei ist länger als {0} Zeichen.
+3979	Die Arbeitsbereichsdatei muss einen anderen Pfad haben als die geöffneten Quellen.
+3980	Es können höchstens {0} eigene Arbeitsbereiche gespeichert werden.
+3981	Arbeitsbereichsdateien der Version {0} werden nicht unterstützt.
+3982	Der Arbeitsbereich nennt {0} mehrmals.
+3983	Der Arbeitsbereichseintrag „{0}“ ist ungültig.
+3984	Der Arbeitsbereich zeigt keinen Tab im Menüband.
+3985	Der Arbeitsbereich öffnet mit dem Tab „{0}“, den er nicht anzeigt.
+3986	Das Layout des Arbeitsbereichs gehört nicht zu seiner Art von Arbeit.
+3987	Ein Arbeitsbereich, ein Tab oder eine Gruppe im Menüband braucht einen Namen mit höchstens {0} Zeichen.
+3988	Entwürfe anwenden
+3989	HTML bereinigen
+3990	Fortlaufend
+3991	Dunkles Dokumentpapier
+3992	Entwurf verwerfen
+3993	Ganzes EPUB
+3994	Fußnote
+3995	HTML
+3996	Bild
+3997	Link
+3998	Darstellung
+3999	Textprüfung
+4000	Breite der Quellspalten ändern…
+4001	Lineal
+4002	Größe
+4003	Struktur
+4004	Tabelle
+4005	Profil
+4006	Inhaltseintrag
+4007	Literaturangaben
+4008	Hyperlink
+4009	CSS bearbeiten
+4010	Ganzes Buch
+4011	Quelltextumfang
+4012	Auswahl anwenden
+4013	Alle anwenden
+4014	Inhalt bearbeiten
+4015	Spine-Reihenfolge
+4016	Buchsprache
+4017	Cover
+4018	Kennungen
+4019	Paket
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Bericht exportieren
+4024	Prüfumfang
+4025	Prüfungen
+4026	Sprache der Auswahl
+4027	Wort hinzufügen
+4028	Ignorieren
+4029	Ersetzungslisten…
+4030	AutoKorrektur
+4031	OCR-Fehler beheben
+4032	Typografie normalisieren
+4033	Bereinigung
+4034	Optionen…
+4035	Textbereinigung
+4036	Vorheriges Problem
+4037	Nächstes Problem
+4038	Befunde
+4039	Probleme
+4040	Schweregrad
+4041	Profile
+4042	EPUBCheck
+4043	Alle Probleme
+4044	OCR
+4045	Problemfilter
+4046	Seitenweise
+4047	Blockgrenzen
+4048	Direkte Formatierung
+4049	OCR-Unterschiede
+4050	Suchbedienfeld
+4051	Suchen
+4052	Weitere Bedienfelder
+4053	Bearbeitung
+4054	Quelltextbearbeitung
+4055	Korrekturlesen
+4056	Vollständiger Vergleich
+4057	Layoutvorgabe
+4058	Zeile einfügen
+4059	Zeile löschen
+4060	Spalte einfügen
+4061	Spalte löschen
+4062	Zeilen und Spalten
+4063	Zelleneigenschaften
+4064	Zellen
+4065	Kopfzeile
+4066	Tabelleneigenschaften
+4067	Bild ersetzen
+4068	Alternativtext
+4069	Layout
+4070	Zum Verweis gehen
+4071	Neu nummerieren
+4072	Verweis bearbeiten
+4073	Link bearbeiten
+4074	Ziel öffnen
+4075	Entwurf anwenden
+4076	Im Quelltext suchen
+4077	Zitationen
+4078	Aktualisieren
+4079	Beschriftungen und Register
+4080	Registereintrag festlegen
+4081	Zotero
+4082	Verbinden
+4083	Datensätze aktualisieren
+4084	Web-API
+4085	Zotero-Web-API aktualisieren
+4086	Zotero-Web-API trennen
+4087	Vergleich starten
+4088	Arbeitsbereichslayouts
+4089	{0} · aktuell
+4090	Drei-Wege-Vergleich
+4091	Arbeitsbereiche
+4092	{0} · aktuell
+4093	Arbeitsbereich: {0}. Layout: {1}.
+4094	Zitation hinzufügen
+4095	Literaturverzeichnis
+4096	Einstellungen des Literaturverzeichnisses
+4097	Zitierstil
+4098	Zitation bearbeiten
+4099	Vorhandene verknüpfen
+4100	Zitationsverknüpfung aufheben
+4101	Zotero-Bibliothek
+4102	Zum Register hinzufügen
+4103	Spalte danach hinzufügen
+4104	Spalte davor hinzufügen
+4105	Zeile darüber hinzufügen
+4106	Zeile darunter hinzufügen
+4107	Der Anker wird zu einem Linkziel in {0}. Seine ID muss in diesem Dokument eindeutig sein; der umgebende Text und die IDs bleiben unverändert.
+4108	Anker-ID
+4109	Fußnote anwenden
+4110	Bild anwenden
+4111	Seitenmarke anwenden
+4112	Bild in diesem Buch auswählen
+4113	Erste Zeile: {0}
+4114	Erste Zeile als Spaltenüberschriften verwenden
+4115	Zeilen × Spalten: {0} × {1}
+4116	Der ausgewählte Text wird mit einem relativen internen Verweis mit dem gewählten Ziel verknüpft; der Text selbst ändert sich nicht.
+4117	Ziel
+4118	{0} – {1}
+4119	Tabellenspalte löschen
+4120	Tabellenzeile löschen
+4121	Abbildungsbeschriftung bearbeiten
+4122	Tabellenbeschriftung bearbeiten
+4123	Bezeichnung des Rückverweises
+4124	Fußnotentext
+4125	Erstellen oder bearbeiten Sie Verweis, Text und gegenseitige Rückverweise der Anmerkung zusammen. Gültige ausstehende Entwürfe werden zuerst als eigener Rückgängig-Schritt angewendet. Vorhandene Inline-Formatierung und IDs bleiben erhalten.
+4126	Die Nummern folgen der Lesereihenfolge des Spine; eine mehrfach verwiesene Anmerkung behält eine Nummer, und ihre Rückverweise zeigen sie. Deaktivieren Sie eine Zeile, um ihre Bezeichnung zu behalten. Zeichen ohne Ziffern werden nie geändert.
+4127	{0}: {1} → {2} (Rückverweise: {3})
+4128	Nummerierte Verweise in Lesereihenfolge: {0}; geänderte Bezeichnungen: {1}.
+4129	Bezeichnung des Verweises
+4130	Verweis: {0} · Anmerkung: {1} · Eingehende Verweise: {2}
+4131	Alternativtext (leer bei einem dekorativen Bild)
+4132	Beschreibung (title)
+4133	Wählen Sie ein vorhandenes Bild oder importieren Sie eine PNG-, JPEG-, GIF- oder WebP-Datei. Legen Sie Alternativtext, optionale Abmessungen und eine title-Beschreibung fest. Bereits registrierte Bilder nutzen den gemeinsamen Entwurfs- und Rückgängig-Verlauf.
+4134	Höhe in Pixeln (leer für automatisch)
+4135	Das Importieren oder Registrieren eines Bildes aktualisiert das EPUB-Manifest und wendet gültige ausstehende Entwürfe als eigenen Rückgängig-Schritt an. Ungültige Entwürfe verhindern den Import und bleiben unangetastet.
+4136	Breite in Pixeln (leer für automatisch)
+4137	Bilddatei importieren
+4138	Das Register in {0} führt diesen Begriff bereits; Fundstellen: {1}. Dieses Vorkommen wird die nächste.
+4139	Dem Register in {0} wird ein neuer Eintrag für diesen Begriff hinzugefügt.
+4140	Registerbegriff
+4141	Einfügen
+4142	Tabelle einfügen
+4143	Verweis einfügen
+4144	Fußnote einfügen oder bearbeiten
+4145	Bild einfügen oder bearbeiten
+4146	Seitenmarke einfügen oder bearbeiten
+4147	Tabelle einfügen oder bearbeiten
+4148	Das Buch hat keine Überschriften, Abbildungen, Tabellen oder Anker mit einer eindeutigen ID.
+4149	Fügt eine leere semantische Marke ein, ohne Leerzeichen oder sichtbaren Text hinzuzufügen. Bearbeiten Sie die gedruckte Bezeichnung und die eindeutige XML-ID. Lokale XML-Links auf umbenannte IDs werden mit aktualisiert; gültige Entwürfe bilden einen eigenen Rückgängig-Schritt.
+4150	Marken-ID (XML-Name)
+4151	Gedruckte Seitenbezeichnung
+4152	Das aktive Validierungsprofil lässt die Elemente oder Attribute nicht zu, die für diese Fußnote nötig sind.
+4153	Das aktive Validierungsprofil lässt keine Bildelemente mit Attributen für Quelle und Alternativtext zu.
+4154	Das aktive Profil lässt die Elemente oder Attribute nicht zu, die für diese Seitenmarke nötig sind.
+4155	Neu nummerieren
+4156	Anker
+4157	Querverweis
+4158	Bildausrichtung
+4159	Registereintrag
+4160	Zellen verbinden
+4161	Fußnoten neu nummerieren
+4162	Zelle teilen
+4163	Tabelle aus Zwischenablage
+4164	Beschriftung
+4165	Spalten
+4166	Zeilen, Spalten, Überschriften und Beschriftungen nutzen den gemeinsamen Rückgängig-Verlauf der Entwürfe. Inhalte verbundener Zellen, Zeilengruppen und Überschriftenzuordnungen bleiben erhalten, soweit Zellen bestehen bleiben. Beim Löschen einer Zeile oder Spalte entfallen die Zellen, die nur zu ihr gehören. Nicht unterstützte Strukturen bleiben in Code verfügbar.
+4167	Erste Zeile als Spaltenüberschriften verwenden
+4168	Setzen Sie den Textcursor in einen Absatz oder eine Überschrift. Danach wird eine neue semantische XHTML-Tabelle eingefügt.
+4169	Tabellenaktion
+4170	Zeilen
+4171	Tabelle, Zeilen: {0}, Spalten: {1}; ausgewählte Zelle beginnt in Zeile {2}, Spalte {3}.
+4172	Überschriftenspalte der Tabelle umschalten
+4173	Kopfzeile der Tabelle umschalten
+4174	Vorhandene ID-Ziele in den jetzigen Entwürfen
+4175	Link einfügen oder bearbeiten
+4176	Wählen Sie eine vorhandene ID, oder geben Sie einen lokalen Buchverweis oder eine URL mit http, https, mailto oder tel ein. Interne Ziele werden anhand der jetzigen Entwürfe validiert. Änderungen nutzen den gemeinsamen Entwurfs- und Rückgängig-Verlauf.
+4177	Linkverweis
+4178	#vorhandene-id, kapitel.xhtml#vorhandene-id oder https://example.com
+4179	Das aktive Validierungsprofil lässt keine neuen oder geänderten Links zu. Sie können einen vorhandenen Link entfernen; Text und Attribute des Autors bleiben dabei erhalten.
+4180	Link entfernen
+4181	Endnote eingefügt; ihr Text steht in {0}.
+4182	Der Kontext der Fußnote wurde geändert, während der Editor geöffnet war. Ihre neueren Bearbeitungen bleiben erhalten.
+4183	Verweis, Text und Rückverweise der Fußnote aktualisiert.
+4184	„{0}“ zum Register in {1} hinzugefügt.
+4185	Register neu erzeugt: Einträge: {0}, in {1}.
+4186	Einträge im künftigen Register in {1}: {0}. Hinzugefügte festgelegte Vorkommen: {2}; entfernte Fundstellen ohne Vorkommen: {3}.
+4187	{0}  ({1})
+4188	Zur Stelle gehen
+4189	Dieser Eintrag verweist auf keine festgelegte Stelle. Er bleibt so, wie er geschrieben ist.
+4190	Register
+4191	Diese Stelle ist im jetzigen Entwurf von {0} nicht zu finden. Korrigieren Sie den Entwurf oder wenden Sie ihn an.
+4192	Festgelegte Stellen
+4193	Register wird gelesen…
+4194	Das Register in {1} ist aktuell; Einträge: {0}.
+4195	Registereinträge
+4196	Das Buch hat keinen festgelegten Registerbegriff. Legen Sie Begriffe zuerst mit „Registereintrag festlegen“ fest.
+4197	Verweis {0} entfernen? Er ist der letzte Verweis auf seine Anmerkung, daher wird auch der Anmerkungstext in {1} gelöscht: „{2}“. „Rückgängig“ stellt beides wieder her.
+4198	Verweis {0} und seinen Rückverweis entfernen? Der Anmerkungstext bleibt für die übrigen Verweise erhalten: {1}.
+4199	Register einfügen
+4200	Das aktive Validierungsprofil lässt das angeforderte Bildelement oder dessen Attribute nicht zu.

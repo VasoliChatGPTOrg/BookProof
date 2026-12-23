@@ -1,0 +1,300 @@
+4501	Anzeige
+4502	Seitenmarken
+4503	Es gibt keine geänderten Entwürfe.
+4504	Export durch Validierungsfehler blockiert. Öffnen Sie „Validierung“, um die übernommene Revision zu prüfen.
+4505	Validierung fehlgeschlagen. Führen Sie die Validierung aus, nachdem Sie Profil oder Eingabe korrigiert haben: {0}
+4506	Ansicht
+4507	Warten Sie, bis die Datei fertig geschrieben ist.
+4508	Warten Sie, bis der EPUB-Export abgeschlossen ist.
+4509	Warten Sie, bis das Projekt gespeichert ist.
+4510	Warten Sie, bis der Berichtsexport abgeschlossen ist.
+4511	Warten Sie, bis der Export der Formatbibliothek abgeschlossen ist.
+4512	Diese Programmausgabe enthält diesen Arbeitsbereich nicht.
+4513	Das Projekt wurde geändert, während die Bestätigung geöffnet war. Wiederholen Sie den Vorgang.
+4514	Automatisches Bedienfeldlayout
+4515	Automatisches Bedienfeldlayout wiederhergestellt · über „Bedienfelder“ oder „Befehle suchen“ lässt sich ein Werkzeug einblenden
+4516	Quellspalten angleichen
+4517	Bedienfeld „Buch-Explorer“
+4518	Buchgliederung aus den jetzigen Entwürfen aktualisiert
+4519	Bedienfeld „Änderungen“
+4520	Menüband ein- oder ausklappen
+4521	Vergleichsmodus
+4522	Bedienfeld „Korrektur“
+4523	Aktiven Entwurf verwerfen
+4524	Werkzeuge des Arbeitsbereichs andocken, abdocken, anheften oder ausblenden
+4525	Bearbeitungsmodus
+4526	Bedienfeld „Im EPUB suchen“
+4527	Zum Fehler gehen, der Speichern oder Exportieren blockiert
+4528	Inspektor ausblenden
+4529	Bedienfeld „Inspektor“
+4530	Gespeichertes Layout des Arbeitsbereichs „Vergleichen“ laden
+4531	Gespeichertes Layout des Arbeitsbereichs „Bearbeiten“ laden
+4532	Gespeichertes Layout des Arbeitsbereichs „PDF-3-Wege“ laden
+4533	Keine Bearbeitung im aktiven Entwurf zu wiederholen; wenden Sie Entwürfe an oder verwerfen Sie sie, bevor Sie eine übernommene Transaktion wiederholen.
+4534	Keine Bearbeitung im aktiven Entwurf rückgängig zu machen; wenden Sie Entwürfe an oder verwerfen Sie sie, bevor Sie eine übernommene Transaktion rückgängig machen.
+4535	Öffnen Sie ein Buch als Quelle, bevor Sie ein Arbeitsbereichslayout verwenden oder speichern.
+4536	Öffnen Sie ein EPUB, um das Layout „Bearbeiten“ zu verwenden.
+4537	Öffnen Sie Original, Revision und PDF für das Layout „PDF-3-Wege“.
+4538	Bedienfeld „PDF-Zuordnung“
+4539	Aktiven Entwurf oder übernommene Transaktion wiederholen
+4540	Buchgliederung aktualisieren
+4541	Aktuelles Arbeitsbereichslayout auf Standard zurücksetzen
+4542	Breite der Quellspalten mit der Tastatur ändern
+4543	Aktuelle EPUB-Quelle entfernen
+4544	OCR-Quelle des Originals entfernen
+4545	Aktuelles Arbeitsbereichslayout in diesem Projekt speichern
+4546	Zeigen Sie zuerst mindestens zwei Quellspalten an.
+4547	Die aktive Ressource hat keinen Entwurf zum Verwerfen.
+4548	Drei-Wege-Vergleich mit PDF
+4549	Zwei-Wege-Vergleich
+4550	Aktiven Entwurf oder übernommene Transaktion rückgängig machen
+4551	Bedienfeld „Validierung“
+4552	Standardlayout „{0}“ wiederhergestellt · gespeicherte Plätze bleiben erhalten
+4553	 (Standard)
+4554	Layout geladen: {0}{1} · Entwürfe und Lesepositionen bleiben erhalten
+4555	Layout „{0}“ in diesem Projekt abgelegt · „Projekt speichern“ sichert es dauerhaft
+4556	Layout „{0}“ geladen; Entwürfe und Lesepositionen bleiben erhalten
+4557	 (gespeichert)
+4558	Die Layouts konnten nicht in Ihre Einstellungen geschrieben werden; es wurde nichts geändert
+4559	Das Layout „{0}“ ist nicht mehr gespeichert
+4560	Layout „{0}“ mit Ihren Einstellungen gespeichert
+4561	Gespeicherte Layouts aktualisiert: {0}
+4562	Eigene Arbeitsbereiche aktualisiert: {0}
+4563	Die Datei wird vor dem Schließen fertig geschrieben…
+4564	Eine Datei wird gerade geschrieben. Neue Bearbeitungen bleiben ungespeichert.
+4565	Warten Sie, bis die Dokumentänderung abgeschlossen ist.
+4566	Gliederung aktualisieren
+4567	Aus dem Projekt entfernt: {0}. Speichern Sie, um die Änderung zu behalten.
+4568	Das Original verlässt das Projekt samt seiner Seitenkalibrierung, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Die Revision und die Originaldatei auf dem Datenträger bleiben unverändert.
+4569	Die Revision verlässt das Projekt samt ihrem Bearbeitungsverlauf, und der Vergleich mit seinen geprüften Entscheidungen gilt nicht mehr. Das Original und die EPUB-Datei auf dem Datenträger bleiben unverändert; exportieren oder speichern Sie zuerst, um Bearbeitungen zu behalten.
+4570	Verworfene nicht angewendete Entwürfe der Revision: {0}.
+4571	Warten Sie, bis die Datei fertig geschrieben ist, bevor Sie ein Buch ersetzen.
+4572	EPUB wird bearbeitet · lokale Verarbeitung
+4573	Anwendungsmenü
+4574	Speichern oder öffnen Sie zuerst ein Projekt.
+4575	Der Verlauf wurde geändert, während seine Übersicht geöffnet war. Öffnen Sie sie erneut, bevor Sie einen Schritt wählen.
+4576	Die Wiederherstellungsversion ist beschädigt und kann nicht wiederhergestellt werden.
+4577	Helles Farbschema
+4578	Dunkles Farbschema
+4579	Graphit
+4580	Warmes Hell
+4581	Farbschema des Systems
+4582	Dunkles Dokumentpapier umschalten
+4583	Oberflächensprache: System
+4584	Oberflächensprache: English
+4585	Oberflächensprache: Srpski (latinica)
+4586	Oberflächensprache: Српски (ћирилица)
+4587	{0}: Entwurfsbearbeitung {1} · gemeinsamer Verlauf von Code und Design · übernommenes Buch unverändert
+4588	Wiederholt
+4589	Rückgängig gemacht
+4590	Menüband einklappen
+4591	{0} ({1})
+4592	Menüband ausklappen
+4593	{0} konnte nicht abgeschlossen werden: {1}
+4594	Ein unerwarteter Fehler hat {0} unterbrochen. Ein Diagnosebericht wurde unter {1} gespeichert.
+4595	Ein unerwarteter Fehler hat {0} unterbrochen. Der Diagnosebericht konnte nicht gespeichert werden.
+4596	Layout zurücksetzen
+4597	Layouts verwalten…
+4598	Arbeitsbereiche verwalten…
+4599	Aktuelles Layout speichern…
+4600	Arbeitsbereich importieren…
+4601	Arbeitsbereich exportieren…
+4602	Arbeitsbereich und Menüband anpassen…
+4603	Entwürfe wurden geändert, während die Liste geöffnet war. Öffnen Sie sie erneut, bevor Sie eine Aktion wählen.
+4604	Laufende Vorgänge abbrechen
+4605	Laufende Vorgänge abgebrochen · der Arbeitsbereich behält die angezeigten Ergebnisse
+4606	{0} (+{1})
+4607	Lizenzen und Hinweise zu BookProof
+4608	Mein Arbeitsbereich
+4609	Arbeitsbereich „{0}“ nach {1} exportiert.
+4610	Dieser Arbeitsbereich ist nicht mehr gespeichert.
+4611	Vergleichen
+4612	Kopieren
+4613	Ausschneiden
+4614	EPUB
+4615	Bearbeiten
+4616	Datei
+4617	Alles auswählen
+4618	Quelltext
+4619	Arbeitsbereich
+4620	Oberflächensprache auswählen…
+4621	Nach eigenem oder englischem Namen suchen
+4622	System ({0})
+4623	{0} · zeigt die Oberfläche in {1}, nicht in einer eigenen Übersetzung
+4624	{0} · dieses Gerät hat keine Schriftart für diese Schrift
+4625	Keine verfügbare Sprache hat diesen Namen.
+4626	Die Änderung gilt sofort. Das Buch, seine Sprache und Ihre Entwürfe bleiben, wie sie sind.
+4627	Der Link „{0}“ nennt eine Ressource oder ein Fragment, das nicht im Buch vorhanden ist.
+4628	Defekter Link
+4629	Das genaue Quelltext-Tag ist nicht zu finden; die Bereinigung wurde abgebrochen.
+4630	Wählen Sie ein XHTML-Element oder das aktuelle XHTML-Dokument.
+4631	Wählen Sie „Tag“, „Erben“ oder „Unbekannt“ als Sprache.
+4632	Die Bereinigung würde Textinhalt ändern; der Quelltext bleibt erhalten.
+4633	CSS-Lint
+4634	Die ID „{0}“ wird in diesem Dokument bereits verwendet.
+4635	Doppelte ID
+4636	Das CSS konnte nicht sicher formatiert werden. Der Quelltext bleibt erhalten.
+4637	Die Formatierung würde XML-Inhalt ändern; der Quelltext bleibt erhalten.
+4638	Sprache erben
+4639	Zum Bearbeiten der Sprache ist genau ein Wurzelelement im XHTML-Dokument nötig.
+4640	{0} an Quelltextposition {1}
+4641	Wählen Sie Text innerhalb eines unterstützten Absatzes aus. Vorhandene Seitenmarken, Anmerkungslinks und vollständige Elemente mit ID müssen außerhalb des ersetzten Bereichs bleiben.
+4642	Leeres class-Attribut entfernen (Attributselektoren können sich ändern)
+4643	Wiederholte Klassennamen entfernen (Selektoren mit exaktem Wert können sich ändern)
+4644	{0} in {1} umbenennen (semantische Hervorhebung; CSS-Selektoren können sich ändern)
+4645	Sprache festlegen
+4646	Tag-Attribute formatieren
+4647	Das aktive Profil lässt nicht beide Sprachattribute an diesem Element zu. „Erben“ kann vorhandene Sprachattribute entfernen.
+4648	Das Ziel der Dokumentsprache ist veraltet.
+4649	Das Sprachziel ist nicht mehr verfügbar.
+4650	Der Quelltext wurde geändert. Öffnen Sie das Dialogfeld „Sprache“ für das jetzige Ziel erneut.
+4651	Unbekannte CSS-Eigenschaft „{0}“.
+4652	Im aktiven Profil zugelassenes Attribut; geben Sie den Wert selbst ein
+4653	Attributname
+4654	Wert von {0}
+4655	Klasse aus dem aktiven Profil, dem Buch oder dem Stylesheet
+4656	Schließendes Tag
+4657	At-Regel
+4658	CSS-At-Regel; vervollständigen Sie Kopf und Block selbst
+4659	Im aktiven Profil zugelassenes Element
+4660	Im Buch verwendete ID
+4661	CSS-Eigenschaft
+4662	CSS-Eigenschaft oder benutzerdefinierte Eigenschaft; geben Sie den Wert selbst ein
+4663	Lokale Ressource
+4664	Selektor
+4665	Schlüsselwort, das diese Eigenschaft annimmt
+4666	Benutzerdefinierte Eigenschaft
+4667	In den Stylesheets des Buches deklarierte benutzerdefinierte Eigenschaft
+4668	XHTML-Tagname; vervollständigen Sie die übrige Tag-Syntax selbst
+4669	Elementname
+4670	ID in der aktuellen Ressource
+4671	Lokale EPUB-Ressource oder Fragmentziel
+4672	Nicht verwendete ID in der aktuellen Ressource
+4673	Attribut, das dieses Dateiformat für das Element definiert; geben Sie den Wert selbst ein
+4674	Element, das dieses Dateiformat hier zulässt; vervollständigen Sie die übrige Tag-Syntax selbst
+4675	Wert, den dieses Dateiformat für das Attribut definiert
+4676	CSS-Block
+4677	Attribut hinzufügen
+4678	Gilt für dieses Ziel und seine Nachfahren in dieser Datei. Die Sprache des EPUB-Pakets und andere Dateien bleiben unverändert.
+4679	Attribute anwenden
+4680	Sprache auf Ziel anwenden
+4681	Auf Ziel anwenden
+4682	Sie können Attribute ändern, entfernen oder hinzufügen, die das aktive Profil zulässt. Eine geänderte ID wird in jedem Link und ID-Verweis darauf aktualisiert; eine noch verwendete ID kann nicht entfernt werden, und IDs bleiben eindeutig. Das Anwenden übernimmt ausstehende Entwürfe zusammen mit dieser Änderung in einem Schritt, den „Rückgängig“ zurücknimmt.
+4683	Attribute von <{0}>
+4684	BCP-47-Sprachtag
+4685	Wählen Sie eine Spracheinstellung.
+4686	HTML bereinigen · vor dem Ändern des Entwurfs prüfen
+4687	b/i in semantisches strong/em umwandeln
+4688	Sprache des aktuellen HTML-Dokuments
+4689	Aktuelle HTML-Datei
+4690	Aktueller XHTML-Quelltext
+4691	Die Belege reichen nicht aus, um eine Sprache vorzuschlagen.
+4692	{0} ({1}) · {2}
+4693	Wählen Sie eine längere Textstelle aus, um eine Sprache zu erkennen.
+4694	Die Auswahl enthält mehr als ein Schriftsystem.
+4695	Mittlere Sicherheit
+4696	Hohe Sicherheit
+4697	Elementattribute
+4698	 #{0}
+4699	Sprache des Elements
+4700	Element <{0}>
+4701	Vorhandenes lang und xml:lang widersprechen sich; beim Anwenden eines Sprachtags erhalten beide den gewählten Wert.
+4702	Von übergeordnetem Element erben
+4703	Geerbte XHTML-Sprache: {0}
+4704	Sprachen des Inhalts
+4705	{0} · Textbereiche: {1}
+4706	Am Element deklariert
+4707	Der Inhalt verwendet mehrere Sprachen.
+4708	Metadaten des EPUB-Pakets · {0}
+4709	{0} · Quelltextposition {1} · Länge {2} · {3}
+4710	Spracheinstellung
+4711	Sprachtag
+4712	Fehler bei der Sprachvalidierung
+4713	Wert
+4714	keine deklariert
+4715	Vorschau der HTML-Bereinigung
+4716	Vorgeschlagene Bearbeitungen: {0} · Textknoten unverändert · keine Elemente entfernt oder umgeordnet. Klassenattribute und Hervorhebungs-Tags können die CSS-Zuordnung, die Semantik für die Barrierefreiheit und das Aussehen verändern. Prüfen Sie unten den genauen Quelltext. Das übernommene EPUB bleibt bis „Entwürfe anwenden“ unverändert.
+4717	Vorgeschlagener XHTML-Quelltext
+4718	Entfernen
+4719	Leere class-Attribute entfernen
+4720	{0} entfernen
+4721	Wiederholte Klassennamen entfernen
+4722	Entfernt die Sprachattribute dieses Ziels und verwendet seine geerbte Sprache.
+4723	Buchsprachen
+4724	Sprache erkennen
+4725	Serbisch (kyrillisch)
+4726	Serbisch (lateinisch)
+4727	Setzt lang und xml:lang an diesem Ziel. Die Groß- und Kleinschreibung des Sprachtags wird normalisiert.
+4728	Setzt beide Sprachattribute auf leer und kennzeichnet die Sprache dieses Ziels damit ausdrücklich als unbekannt.
+4729	{0}{1} · Quelltext {2}:{3}
+4730	Prüfen Sie die Änderungen vor dem Anwenden. Fließtext in Dokumenten mit Autorenstilen und anderer leerraumempfindlicher Inhalt bleibt unangetastet.
+4731	Optionen für „Quelltext formatieren“
+4732	Lange Quelltextzeilen umbrechen
+4733	Mit Tabulatoren einrücken
+4734	Bevorzugte Zeilenbreite in Spalten
+4735	{0} (Bearbeitungen: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Das aktive Profil lässt hier keine Sprachattribute zu. „Erben“ kann sie entfernen.
+4738	unbekannt
+4739	Unbekannte Sprache (leere Attribute)
+4740	Vorschau als Entwurf verwenden
+4741	Mitgelieferte Quelltextgrammatik fehlt: {0}
+4742	Klicken Sie, um eine Quelltextzeile auszuwählen. Pfeil auf/ab, Bild auf/ab, Pos1 und Ende gehen durch die Zeilen. Die Karte zeigt weder gedruckte Seiten noch das PDF.
+4743	Quelltextfaltungen einklappen
+4744	Ausgewählten Quelltext kopieren
+4745	Quelltextfaltungen ausklappen
+4746	Faltung
+4747	Zum passenden XML-Tag gehen
+4748	 · schreibgeschützt
+4749	Quelltext der Ressource auswählen
+4750	Faltung und Paarsuche im Quelltext nicht verfügbar: {0}
+4751	Attribute…
+4752	Vorschau der HTML-Bereinigung…
+4753	XHTML vervollständigen…
+4754	Sprache des aktuellen HTML-Dokuments…
+4755	Sprache des Elements…
+4756	Im aktuellen Quelltext suchen…
+4757	{0} · {1}: {2}
+4758	Quelltextattribute formatieren
+4759	Zu Zeile und Spalte gehen…
+4760	Zur passenden CSS-Klammer gehen
+4761	Lokalen Verweis öffnen
+4762	{0} · {1} · Quelltextübersicht · Zeilen: {2} · Textcursor in Zeile {3}
+4763	Umschließendes Element umbenennen…
+4764	Im aktuellen Quelltext ersetzen…
+4765	Aktuelle Faltung umschalten
+4766	Umschließendes Inline-Element auflösen
+4767	Auswahl umschließen…
+4768	 · Syntaxfehler in Zeile {0}
+4769	Einfügen
+4770	An Zielformat anpassen
+4771	Einfügemodus
+4772	Nur Text
+4773	Textvorschau der Zwischenablage
+4774	„Nur Text“ verwendet das Absatzformat. „Unterstützte Formatierung“ behält semantische Hervorhebung und sichere externe Links. „An Zielformat anpassen“ behält den jetzigen Inline-Stil. Skripte, Ereignisse, eingebettete Objekte, IDs aus der Zwischenablage und importiertes CSS werden entfernt. Fügen Sie in einen Absatz ein; vorhandene Seitenmarken, Anmerkungslinks und IDs bleiben geschützt.
+4775	Unterstützte Formatierung
+4776	Element umbenennen
+4777	Benennt das Element um, das die Quelltextauswahl umschließt. Inline-Tags können zu anderen unterstützten Inline-Tags werden, Absätze und Überschriften zu anderen Absatz- oder Überschriften-Tags. IDs und alle Attribute bleiben erhalten. CSS-Zuordnung und Semantik können sich ändern.
+4778	Quelltextelement umbenennen
+4779	Auswahl umschließen
+4780	Umschließt vollständigen Inline-Inhalt im XHTML-Body. Text und vorhandene Auszeichnung bleiben erhalten. Das neue semantische Tag kann das Aussehen ändern.
+4781	Quelltextauswahl umschließen
+4782	XHTML-Tag
+4783	Nachher
+4784	Nachher · {0}
+4785	Vorher
+4786	Vorher · {0}
+4787	Treffer: {0} · Dateien: {1} · Vorher / Nachher · wörtlicher Ersetzungstext (keine Regex-Ersetzung)\nÄnderungen bleiben Quelltextentwürfe. „Ersetzung rückgängig machen“ nimmt diesen ganzen Stapel zurück; „Entwürfe anwenden“ übernimmt ihn.
+4788	Vorschau der Ersetzung
+4789	„Alle ersetzen“ benötigt vollständige Ergebnisse ohne Kürzung, übersprungene Ressourcen und dateiübergreifende oder nicht zugeordnete Treffer. Grenzen Sie die Suche ein und versuchen Sie es erneut.
+4790	Ersetzte Treffer: {0} · Entwurfsdateien der Revision: {1} · „Ersetzung rückgängig machen“ nimmt den Stapel zurück
+4791	Ersetzungsstapel rückgängig gemacht · andere Entwürfe bleiben erhalten
+4792	Führen Sie „Suchen“ in der aktuellen Sitzung aus, bevor Sie ersetzen.
+4793	Bereinigungen im aktiven Entwurf: {0} · {1} nimmt diese Bearbeitung zurück
+4794	Lokale XHTML-Vorschläge werden gesammelt…
+4795	Aktuelles HTML-Dokument
+4796	Bearbeitung der Sprache abgebrochen.
+4797	Das Sprachziel wurde geändert; wählen Sie das jetzige Ziel aus und versuchen Sie es erneut.
+4798	Sprache im aktiven Entwurf aktualisiert: {0} · „Rückgängig“ stellt sie wieder her
+4799	{0} · Lokale Vorschläge: {1}{2} · Eingabe/Tab fügt ein, Esc bricht ab
+4800	Keine Bereinigung ausgewählt

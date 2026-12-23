@@ -1,0 +1,300 @@
+2401	Mit nächstem zusammenhalten
+2402	Zeilenhöhe im Druck
+2403	Randhilfslinien
+2404	Ränder
+2405	PDF-Links kennzeichnen
+2406	Metadaten überschreiben
+2407	Metadatenseite
+2408	Nächste Druckseite
+2409	Buchtext normalisieren
+2410	Orientierung
+2411	Regeln für Seitenumbrüche
+2412	Seitennummerierung
+2413	Seitenversatz
+2414	Seitenbereich
+2415	Erweiterte Seiteneinrichtung
+2416	Papierformat
+2417	Absatzeinstellungen für den Druck
+2418	PDF-Format
+2419	PDF-Optionen
+2420	Preflight
+2421	Vorherige Druckseite
+2422	Druckerkalibrierung
+2423	Druckprofil
+2424	Druckprofil duplizieren
+2425	Druckprofil exportieren
+2426	Neues Druckprofil
+2427	Druckprofil speichern
+2428	Satzzeichen normalisieren
+2429	Konvertierungsoptionen zurücksetzen
+2430	Vorlagen für Kopf- und Fußzeilen
+2431	Kapitel- und Abschnittsumbrüche
+2432	Bogenorientierung
+2433	Bogeneinstellungen
+2434	Bogenformat
+2435	Quellstile beibehalten
+2436	Abstand danach im Druck
+2437	Abstand davor im Druck
+2438	Inhaltserkennung
+2439	Platzierung des Inhalts
+2440	Transliteration
+2441	Zeilen verbinden
+2442	Doppelseiten
+2443	Logische Seiten
+2444	Mehrere Seiten
+2445	Bogenvorschau
+2446	Einzelseite
+2447	Hurenkinder und Schusterjungen
+2448	Nachher: Revision
+2449	Vorher: {0}
+2450	Abweichende Seiten: {0} von {1}
+2451	Nicht in diesem Druck
+2452	keine Seite weicht ab
+2453	die angezeigten Seiten weichen ab
+2454	die angezeigten Seiten sind gleich
+2455	{0}, weicht ab
+2456	Eingebettetes Cover · {0}
+2457	Vorschau des Ersatzcovers
+2458	{0} × {1} px, {2}
+2459	Regel hinzufügen
+2460	Kante
+2461	Änderungen vergleichen
+2462	Inhalt
+2463	Cover
+2464	CSS
+2465	Trennstriche
+2466	Kapitel
+2467	Überschriften
+2468	Einzug
+2469	Schriftart
+2470	Schriftoptionen
+2471	Größe
+2472	Fußzeile
+2473	Kopfzeile
+2474	Heuristik
+2475	Aktivieren
+2476	HTML
+2477	Silbentrennung
+2478	Inspektor
+2479	Mit nächstem
+2480	Zeilenhöhe
+2481	Metadaten
+2482	Umbrüche
+2483	Versatz
+2484	Größe
+2485	Satzzeichen
+2486	Vorlagen
+2487	Abschnitte
+2488	Orientierung
+2489	Quellstile
+2490	Text
+2491	Erkennung
+2492	Platzierung
+2493	Transliterieren
+2494	Verbinden
+2495	Buch · kompakt
+2496	Buch · großzügig
+2497	Randlos
+2498	Unten
+2499	Klassische Neunteilung
+2500	Benutzerdefiniert
+2501	Benutzerdefinierte Ränder…
+2502	Benutzerdefinierte Ränder sind höchstens {0:0.###} {1} breit. Wählen Sie eine andere Vorgabe, um ihre Kanten zu bearbeiten.
+2503	Oben {0:0.###} · rechts {1:0.###} · unten {2:0.###} · links {3:0.###} {4}
+2504	{0:0.###} {1} auf jeder Seite
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Oben {0}/{4} · außen {1}/{4} · unten {2}/{4} · innen {3}/{4} der Seite
+2507	Oben {0:0.###} · außen {1:0.###} · unten {2:0.###} · innen {3:0.###} {4}
+2508	Innen
+2509	Links
+2510	{0} · {1}
+2511	{0} mm
+2512	Auf Doppelseiten spiegeln
+2513	Gespiegeltes Buch
+2514	Mittel
+2515	Schmal
+2516	Normal
+2517	Oben / rechts oder außen / unten / links oder innen. Benannte Konventionen, keine Papiernormen: Die ersten sechs stammen aus dem Seitenrandkatalog von Word.
+2518	Office 2003
+2519	Außen
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} der Seite
+2521	Randvorgaben
+2522	Rechts
+2523	Abschlussarbeit · gebunden
+2524	Oben
+2525	Breit
+2526	Gespiegelt
+2527	Nach {1} exportiert: Seiten {0}.
+2528	Nach {1} exportiert: Bogen {0}.
+2529	Das PDF wurde nicht geschrieben: {0}
+2530	Verhindert die Ausgabe: {0}
+2531	Für den Druck geänderte Blöcke des Buches: {0} (Text {1}, Struktur {2}, Stil {3}).
+2532	Diesem Druck steht nichts im Weg.
+2533	Preflight-Befunde
+2534	Was der Druck dieser Revision mit dem aktuellen Profil enthält und was nicht so gedruckt werden konnte, wie Buch und Profil es vorgeben. Es wird nichts geändert.
+2535	Text des Buches in die Diagnose einschließen
+2536	Hinweis: {0}
+2537	„PDF exportieren“ schreibt die Seiten des Buches.
+2538	„PDF exportieren“ schreibt die ausgeschossenen Bogenseiten.
+2539	Geschriebene Seiten: {0} ({1} von {2}).
+2540	Diagnose speichern…
+2541	Bericht speichern…
+2542	Geschriebene Bogen: {0} ({1} von {2}).
+2543	Profil {0}: Seiten: {1}, Bogen: {2}, Bogenseiten: {3}.
+2544	Druck-Preflight
+2545	Warnung: {0}
+2546	Die Originalgröße stimmt nur, wenn der Bildschirm seine Pixeldichte korrekt meldet.
+2547	Rückseite
+2548	Das Layout enthält Befunde: {0}.
+2549	Falzbogen benötigen beide Seiten, das Profil druckt aber nur eine.
+2550	Vorderseite
+2551	Der Druck hat keine Seiten.
+2552	Die Druckerränder lassen auf dem Bogen keinen druckbaren Bereich.
+2553	Druckerränder, Druckerversatz und Schnittmarken lassen auf diesem Bogen keinen Platz für die Seiten. Wählen Sie einen größeren Bogen oder kleinere Ränder.
+2554	Die Ränder lassen keinen Platz für den Text.
+2555	Der Druckerversatz verschiebt die Seiten und ihren Anschnitt in den Druckerrand des Bogens: Mit dem Versatz benötigen die Seiten {0} × {1} mm, der druckbare Bereich misst aber {2} × {3} mm. Verringern Sie den Versatz oder die Druckerränder, oder passen Sie die Seiten an den Bogen an; in Originalgröße wird nichts skaliert.
+2556	Seite {0} von {1}
+2557	Eine Seite reicht mit ihrem Anschnitt über den druckbaren Bereich des Bogens hinaus.
+2558	Der Bogen kann diese Seiten nicht in ihrer eigenen Größe aufnehmen: Die Seiten einer Bogenseite benötigen mit Anschnitt {0} × {1} mm, der druckbare Bereich des Bogens misst aber {2} × {3} mm. Wählen Sie einen größeren Bogen, weniger Seiten je Bogenseite, kleinere Druckerränder oder weniger Anschnitt, oder passen Sie die Seiten an den Bogen an; in Originalgröße wird nichts skaliert.
+2559	Druckvorschau wird vorbereitet…
+2560	{0} %
+2561	Bogenseiten können nicht angezeigt werden: Die Seiten einer Bogenseite benötigen mit Anschnitt {0} × {1} mm, der Bogen druckt aber {2} × {3} mm.
+2562	Bogen {0} von {1}, {2}
+2563	Ein Falzbogen mit {0} Seiten lässt sich nicht aus ganzen gefalzten Bogen zu je vier Seiten bilden. Wählen Sie ein Vielfaches von vier.
+2564	Der Text reicht in den Rand, den der Drucker nicht bedrucken kann, wenn die Seiten auf Papier ihrer eigenen Größe gedruckt werden. Wählen Sie breitere Ränder oder einen größeren Bogen.
+2565	Der Versatz ungerade/gerade schiebt den Textbereich über den Seitenrand hinaus.
+2566	Seiten des Drucks
+2567	Teilvorschau · Das gesamte Buch wird vorbereitet…
+2568	{0}, nicht in der Ausgabe
+2569	wird aktualisiert…
+2570	Ausgabe: Seiten {0}
+2571	Ausgabe: Bogen {0}
+2572	Ausgabe: diese Seite
+2573	Ausgabe: dieser Bogen
+2574	Buchprofil
+2575	Metadaten aus OPF-Datei importieren…
+2576	Druckmetadaten aus {0} importiert: {1}.
+2577	Der Druck kann den Wert nicht verwenden von: {0}.
+2578	Ausrichtung
+2579	Fehlende Alternativtexte aus Bildmetadaten ergänzen
+2580	Rückseitenversatz horizontal
+2581	Druckerkalibrierung der Rückseite: Drucken Sie einen Testbogen, messen Sie, wie weit die Rückseite gegenüber der Vorderseite verschoben ist, und geben Sie den entgegengesetzten Abstand ein. Positive Werte verschieben beim Druck der Rückseite nach rechts und unten.
+2582	Rückseitenversatz vertikal
+2583	Bindekante
+2584	Leerzeile zwischen Absätzen einfügen
+2585	Höhe der Leerzeile
+2586	Überflüssige leere Absätze entfernen
+2587	Anschnitt
+2588	Umbrüche einfügen vor (XPath)
+2589	Durchsuchen…
+2590	Datei auswählen für {0}
+2591	Kapiteltrennung
+2592	Kapitel erkennen (XPath)
+2593	Spaltenabstand
+2594	Spalten
+2595	Im Druck: eine Leerzeile von {0} em zwischen Absätzen
+2596	Im Druck: die eigene Zeilenhöhe des Buches, {0} × Schriftgröße
+2597	Im Druck: Zeilenabstand genau {0} pt
+2598	Im Druck: Zeilenhöhe {0} × Schriftgröße, auf das Minimum angehoben
+2599	Im Druck: kein Abstand zwischen Absätzen
+2600	Im Druck: Zeilenhöhe {0} × Schriftgröße
+2601	Kurzschreibweisen des Buches, die ihre Farbe behalten, weil der Druck sie nicht aufteilt: {0}
+2602	Zeilenhöhen des Buches, die nicht mit dem Minimum verglichen wurden, weil sie nicht relativ zur Schriftgröße sind: {0}
+2603	Auf das Minimum angehobene Zeilenhöhen aus Regeln und Stilen des Buches: {0}; im Buch bleiben sie erhalten
+2604	Im Druck: der Abstand vor und nach jedem Absatz
+2605	style-Attribute des Buches, die der Druck weglässt: {0}; im Buch bleiben sie erhalten
+2606	Wird im Druck nicht verwendet, solange {0} eingeschaltet ist
+2607	Exemplare
+2608	Seitenverhältnis des Covers beibehalten
+2609	Passt das Ersatzbild mit seinen Proportionen in den Textbereich ein; ausgeschaltet füllt das Bild den Bereich. Die eigene Coverseite des Buches wird so gedruckt, wie das Buch sie gestaltet.
+2610	Ersatzbild für das Cover
+2611	Eine PNG-, JPEG-, GIF- oder WebP-Datei auf diesem Computer, die nur im Druck verwendet wird: Das Profil speichert ihren Pfad, und das Bild wird weder in das Projekt noch in das EPUB kopiert. „Buchcover“ im Arbeitsbereich „Veröffentlichen“ ändert das eigene Cover des Buches.
+2612	Cover
+2613	Bundzuwachs je Bogen
+2614	Schnitt- und Falzmarken
+2615	Links in der Vorschau kennzeichnen
+2616	Zwischenstufen der Konvertierung aufbewahren
+2617	Unkomprimiertes PDF
+2618	OCR-Trennstriche am Zeilenende reparieren
+2619	Verbindet Wörter, die am Zeilenende durch einen Trennstrich geteilt sind.
+2620	Unformatierte Überschriften erkennen
+2621	@page-Ränder des Dokuments verwenden
+2622	Die eigenen @page-Ränder des Buches haben Vorrang; die Ränder des Profils dienen als Ersatz.
+2623	Duplex
+2624	Alle referenzierten Schriften einbetten
+2625	Angegebene Schriftfamilie einbetten
+2626	Die Einbettung unterliegt der Lizenz der Schrift.
+2627	Zeichencodierung der Quelle
+2628	Wird beim Import einer Quelle verwendet; der Text eines geöffneten EPUB wird nie erneut decodiert.
+2629	Einzüge aus Entitäten durch CSS ersetzen
+2630	Genaue Zeilenhöhe (0 = automatisch)
+2631	CSS-Kurzschreibweisen in Zwischenausgabe auflösen
+2632	Zusätzliches CSS (nur Druck)
+2633	Gilt nur für die gedruckte Ausgabe; die Stylesheets des Buches werden nicht geändert.
+2634	Wiederholte unechte Ränder entfernen
+2635	Generische Standardschriftfamilie
+2636	Farben filtern
+2637	Floats filtern
+2638	Schriftdeklarationen filtern
+2639	Ränder filtern
+2640	Innenabstände filtern
+2641	Schriftart des Fließtexts
+2642	Ligaturen der Schrift verwenden
+2643	Vorgabe für die Fußzeile
+2644	Abstand der Fußzeile
+2645	Vorlage für die Fußzeile
+2646	Fußnotennummerierung
+2647	Fußnoten
+2648	Überschrift der Anmerkungen
+2649	Vorderseitenversatz horizontal
+2650	Druckerkalibrierung: verschiebt die Vorderseite jedes Bogens beim Druck, um die Lage auszugleichen, in der der Drucker sie druckt. Positive Werte verschieben nach rechts und unten.
+2651	Vorderseitenversatz vertikal
+2652	Titelei mit römischen Seitenzahlen
+2653	Seiten nebeneinander
+2654	Gilt für das N-fach-Raster: wie viele Seiten auf jeder Bogenseite nebeneinanderstehen.
+2655	Seiten untereinander
+2656	Gilt für das N-fach-Raster: wie viele Seitenreihen auf jeder Bogenseite stehen.
+2657	Bundsteg
+2658	Position des Bundstegs
+2659	„Oben“ schlägt den Bundsteg dem oberen Rand jeder Seite zu, für ein Buch oder einen Block, der an der Oberkante gebunden ist.
+2660	Nicht druckbarer Druckerrand
+2661	Vorgabe für die Kopfzeile
+2662	Abstand der Kopfzeile
+2663	Vorlage für die Kopfzeile
+2664	Heuristische Verarbeitung aktivieren
+2665	Sprachabhängige Silbentrennung
+2666	Ausschießen
+2667	Erstzeileneinzug
+2668	Überschrift des Registers
+2669	Die Überschrift eines gedruckten Registers, das im Buch keinen eigenen Registerabschnitt hat und hinter dem letzten Dokument steht. Ein Register im Abschnitt des Buches behält die Überschrift dieses Abschnitts. Ohne Angabe ist die Überschrift das Wort für Register in der Ausgabesprache. Leer druckt keine Überschrift.
+2670	{0} aus dem CSS des Buches
+2671	Standard {0}
+2672	{0} vom Ausgabegerät
+2673	Profil des Eingabegeräts
+2674	Wie geräteabhängige Einheiten der Quelle interpretiert werden.
+2675	Kursivmuster erkennen
+2676	Unicode-Ligaturen beibehalten
+2677	Überschriften mit nächstem Absatz zusammenhalten
+2678	Absätze zusammenhalten
+2679	Zeilenabstand
+2680	Layouttabellen linearisieren
+2681	Datentabellen werden nie ohne ausdrückliche Entscheidung aufgelöst.
+2682	Lange Wörter trennen
+2683	Randvorgabe
+2684	Vorgaben sind Konventionen, keine Papiernormen. Das Bearbeiten einer Kante macht die Ränder benutzerdefiniert. Der Bundsteg wird der Innenkante zugeschlagen, oder der Oberkante, wenn seine Position dies vorgibt.
+2685	Autor überschreiben
+2686	Leer übernimmt die Metadaten des Buches.
+2687	Autorsortierung überschreiben
+2688	Leer übernimmt die Metadaten des Buches.
+2689	Beschreibung überschreiben
+2690	Leer übernimmt die Metadaten des Buches.
+2691	ISBN überschreiben
+2692	Leer übernimmt die Metadaten des Buches.
+2693	Sprache überschreiben
+2694	Leer übernimmt die Metadaten des Buches. Nennt die Sprache des PDF und der erzeugten Titelseite; der Text des Buches wird in seiner eigenen Sprache gesetzt und getrennt.
+2695	Metadatenseite einfügen
+2696	Ersteller überschreiben
+2697	Leer übernimmt die Metadaten des Buches.
+2698	Erscheinungsdatum überschreiben
+2699	Leer übernimmt die Metadaten des Buches. Ein Datum wie 2026-05-01, 2026-05 oder 2026, das das PDF als Erstellungsdatum angibt.
+2700	Verlag überschreiben

@@ -1,0 +1,300 @@
+301	Fragment-ID'et er tvetydigt i målets aktuelle kildetekst: {0}
+302	Fragment-ID'et mangler i målets aktuelle kildetekst: {0}
+303	Denne ressource er skrivebeskyttet: {0}
+304	Kildeteksten angiver tegnkodningen ”{0}”, som BookProof ikke kan læse. Gem filen som UTF-8, eller angiv en understøttet kodning. Intet blev importeret.
+305	Brug en udtrykkelig lokal reference uden mellemrum først eller sidst.
+306	XHTML-rod
+307	XHTML-syntaks
+308	XML-syntaks
+309	{0} Linje {1}, position {2}.
+310	Starttagget ”{0}” på linje {1}, position {2} passer ikke til sluttagget ”{3}”.
+311	Filen sluttede uventet. Følgende elementer er ikke lukket: {0}.
+312	Filen sluttede uventet under fortolkning af {0}.
+313	”{0}” er et uventet symbol. Der forventedes ”{1}” eller ”{2}”.
+314	”{0}” er et uventet symbol. Der forventedes ”{1}”.
+315	”{0}” er et uventet symbol. Der forventedes et mellemrum.
+316	”{0}”, hexadecimal værdi {1}, er et ugyldigt tegn i en attribut.
+317	”{0}”, hexadecimal værdi {1}, er et ugyldigt tegn.
+318	Et navn kan ikke begynde med tegnet ”{0}”, hexadecimal værdi {1}.
+319	Tegnet ”{0}”, hexadecimal værdi {1}, må ikke indgå i et navn.
+320	”]]>” er ikke tilladt i tegndata.
+321	”{0}” er et attributnavn, der findes to gange.
+322	”{0}” er et præfiks, der ikke er erklæret.
+323	Reference til entiteten ”{0}”, der ikke er erklæret.
+324	Der opstod en fejl under fortolkning af et entitetsnavn.
+325	Ugyldig syntaks i en hexadecimal numerisk entitetsreference.
+326	Ugyldig syntaks i en decimal numerisk entitetsreference.
+327	Der er flere rodelementer.
+328	Rodelementet mangler.
+329	Data på rodniveau er ugyldige.
+330	Uventet sluttag.
+331	En strengkonstant er ikke afsluttet.
+332	En XML-kommentar må ikke indeholde ”--”, og ”-” må ikke være det sidste tegn.
+333	Uventet XML-erklæring. XML-erklæringen skal være den første node i dokumentet, og der må ikke stå mellemrum foran den.
+334	Af sikkerhedsgrunde er DTD ikke tilladt i dette XML-dokument. For at aktivere DTD-behandling skal egenskaben DtdProcessing på XmlReaderSettings sættes til Parse, og indstillingerne gives videre til metoden XmlReader.Create.
+335	Ugyldigt tegn i den angivne tegnkodning.
+336	Ugyldig navnerumserklæring.
+337	Versionsnummeret ”{0}” er ugyldigt.
+338	Processen kan ikke få adgang til filen ”{0}”, fordi den bruges af en anden proces.
+339	Filen ”{0}” blev ikke fundet.
+340	En del af stien ”{0}” blev ikke fundet.
+341	Adgang til stien ”{0}” er nægtet.
+342	Filen ”{0}” findes allerede.
+343	Stien ”{0}” er for lang, eller en del af den er for lang.
+344	Skrivebeskyttet filsystem: ”{0}”
+345	Der er ikke plads nok på disken til ”{0}”.
+346	Der er ikke plads nok på disken.
+347	Der kan ikke læses ud over slutningen af datastrømmen.
+348	Et lokalt filhoved i arkivet er beskadiget.
+349	Arkivets End of Central Directory-post blev ikke fundet.
+350	CRC32-kontrolsummen for de udpakkede data svarer ikke til den forventede værdi fra arkivet.
+351	Arkivets post er komprimeret med en metode, der ikke understøttes.
+352	Ugyldigt mønster ”{0}” ved position {1}. {2}
+353	Der mangler en ).
+354	Der er en ) for meget.
+355	Der står intet foran kvantoren ”{0}”.
+356	Indlejret kvantor ”{0}”.
+357	Tegnsættet [] er ikke afsluttet.
+358	Området [x-y] står i omvendt rækkefølge.
+359	Klassen \\{0} kan ikke indgå i et tegnområde.
+360	Ugyldigt {{x,y}} med x > y.
+361	Numre på kvantorer og grupper skal være mindre end eller lig med Int32.MaxValue.
+362	Ugyldig \\ i slutningen af mønsteret.
+363	Ukendt escape-sekvens \\{0}.
+364	For få eller ugyldige hexadecimale cifre.
+365	Ukendt egenskab ”{0}”.
+366	Reference til gruppenummer {0}, der ikke er defineret.
+367	Reference til gruppenavnet ”{0}”, der ikke er defineret.
+368	Ugyldigt gruppenavn: Gruppenavne skal begynde med et ordtegn.
+369	Ukendt gruppekonstruktion.
+370	Tidsgrænsen blev overskredet, mens et mønster blev sammenlignet med en tekst. Det kan have mange årsager, f.eks. meget lange tekster eller for megen backtracking på grund af indlejrede kvantorer, tilbagereferencer og andre forhold.
+371	Bytene {0} ved indeks {1} kan ikke oversættes fra den angivne tegntabel til Unicode.
+372	Meddelt af systemet: {0}
+373	Arkivets Central Directory er beskadiget.
+374	Det antal poster, der forventes i End Of Central Directory, svarer ikke til antallet af poster i Central Directory.
+375	Forskydningen til Central Directory kan ikke rummes i en Int64.
+376	Opdelte arkiver understøttes ikke.
+377	Krypterede poster kræver en adgangskode.
+378	Sammenligning
+379	Tilbage til editoren
+380	2-vejs
+381	3-vejs
+382	Kilder
+383	Samlet gennemgang
+384	Vælg fil…
+385	Kildeegenskaber
+386	Fjern kilde
+387	Original OCR
+388	Aktuel EPUB
+389	Scannet PDF
+390	Stilsammenligning
+391	HTML-struktur
+392	Forskelsmuligheder
+393	Første ændring
+394	Sidste ændring
+395	Alle ændringer
+396	Bekræftet
+397	Gendannet
+398	Sprunget over
+399	Ændringsstatus
+400	Formatering
+401	Typer
+402	Synlige ændringer
+403	Gennemgangsrapport
+404	Samlet
+405	Læsning linje for linje
+406	Synlige referencekilder
+407	Vis originalen som reference
+408	Vis den scannede PDF som reference
+409	Hold mindst én referencekilde synlig.
+410	Originalen vises ikke. Den er stadig tilknyttet, og sammenligningen er uændret.
+411	Originalen vises igen.
+412	Den scannede PDF vises ikke. Den er stadig tilknyttet med sin tilpasning.
+413	Den scannede PDF vises.
+414	Tilknyt en original, før du viser den.
+415	Tilknyt en scannet PDF, før du viser den.
+416	Åbn arbejdsområdet Sammenlign for at vælge dets synlige referencekilder.
+417	Annuller
+418	Layoutressourcen skal være et endeligt positivt tal: {0}
+419	Luk
+420	Nedarvet
+421	Forhåndsvisning
+422	Gem
+423	Gå til
+424	Brug af den valgte stil
+425	Importer…
+426	{0} · {1}
+427	Anvend
+428	[hårdt mellemrum]
+429	Vælg erstatninger, der skal anvendes
+430	Kildeposition {0}: {1} · {2} → {3}
+431	Aktuel HTML
+432	Indsæt
+433	Sprog
+434	Ikke angivet
+435	Aktuel afdeling
+436	Hele bogen
+437	Eksporter…
+438	Foreslåede ændringer: {0}
+439	Markering
+440	Centrer
+441	Venstrejuster
+442	Højrejuster
+443	Anvend på kladder
+444	Eksporter EPUB
+445	Åbn først en revision i EPUB-format.
+446	Omdøb
+447	Validering
+448	Justering
+449	Berørte filer
+450	Fejl
+451	Advarsel
+452	kursiv
+453	Sæt ind med valg
+454	Original
+455	Revision
+456	Kladde
+457	Redigerbar
+458	Skrivebeskyttet
+459	Fodnoter
+460	{0} · {1} · {2} · {3}
+461	Tekst
+462	{0} · {1} · {2}
+463	Ugyldige kladder er udeladt ({0})
+464	Muligheder
+465	Ændringer
+466	Flyt elementer
+467	CSS-transformationsregler
+468	HTML-transformationsregler
+469	Teksttransformationsregler
+470	CSS
+471	Element
+472	Formatering
+473	Afsnit
+474	Stil
+475	Typografi
+476	Flere grupper
+477	Næste elementer i galleriet
+478	Forrige elementer i galleriet
+479	Indrykning i kolonner
+480	Venstre margen
+481	Linjeafstand
+482	Højre margen
+483	{0} {1}
+484	Fra
+485	Til
+486	{0} · {1}
+487	EPUB s. {0}
+488	Gennemgang
+489	Hver HTML-ressource har sin egen editor og kladde. Markering, skrivning, indsættelse og afsnitsredigering forbliver i filen. Sammenlægning eller deling af EPUB-filer kræver en særskilt strukturkommando og er ikke tilgængelig her.
+490	Flere faner
+491	Mørk
+492	Lys
+493	Indhold
+494	ingen bog valgt
+495	Tilpas til bredde
+496	Rettelser anvendt i revisionens kladde: {0}.
+497	Kildeteksten, markeringen eller profilen blev ændret, mens rettelserne var åbne. Dine nyere redigeringer er bevaret.
+498	Vælg det tilsvarende objekt i dokumentet.
+499	Aktuel XHTML
+500	Til
+501	Fra
+502	Ikke-anvendte redigeringer er ikke med.
+503	Slå et ord op, når der klikkes på det
+504	Klik på et ord for at slå det op, eller tryk på F2 for at redigere teksten.
+505	Ved klik
+506	Ordbogens sprog
+507	Automatisk
+508	Slå ord op i ordbog
+509	Slår ordet op i de ordbøger, der er importeret til ordets sprog. Kun disse filer læses; ordet sendes kun til wiktionary.org, når du trykker på Åbn i Wiktionary. Et ord, som en ordbog mangler, er ikke en fejl. En ordbog, du tilføjer, får det sprog, der står i feltet Sprog.
+510	Ord
+511	Slå op
+512	Artikler
+513	Importerede ordbøger
+514	Tilføj ordbog…
+515	Fjern ordbog
+516	Artikler fundet om ”{1}”: {0}.
+517	Ingen importeret ordbog på dette sprog har ”{0}”. Det gør ikke ordet til en fejl.
+518	Ikke alle ordbøger kunne gennemsøges.
+519	Der er ikke importeret nogen ordbog til dette sprog ({0}). Tilføj en StarDict-ordbog for at slå ord op.
+520	sprog ikke angivet
+521	Skriv et ord, eller placer tekstmarkøren i et ord, før du åbner opslaget.
+522	{0} — {1} ({2})\n{3}
+523	nøjagtig
+524	andre store/små bogstaver
+525	bøjningsform
+526	andet skriftsystem
+527	{0} · {1} · opslagsord: {2}
+528	{0} – kan ikke læses: {1}
+529	Ordbogen ”{0}” er tilføjet (opslagsord: {1}).
+530	{0} er fjernet fra listen over ordbøger; filerne er ikke rørt.
+531	Den valgte ordbog er ændret. Se den opdaterede liste, og prøv igen.
+532	Listen over ordbøger kunne ikke gemmes.
+533	Importer en StarDict-ordbog (.ifo)
+534	Ordbogen blev ikke tilføjet: {0}
+535	Åbn i Wiktionary
+536	Åbner ordets side på wiktionary.org i din browser. Ordet sendes kun, når du trykker på denne knap.
+537	Ordets side på {0} blev åbnet i browseren.
+538	Browseren kunne ikke åbnes til {0}; intet blev sendt.
+539	Slå ord op ved siden af teksten
+540	Fremhæv
+541	Slå ord op
+542	Ordbogsindstillinger
+543	Tilføj note
+544	{0} · {1}
+545	Kun de importerede ordbøger læses. Ordet sendes kun, når du åbner Wiktionary.
+546	Ordbog
+547	Rediger dette afsnit i Kode for at bevare dets XHTML-opmærkning.
+548	Det valgte afsnit findes ikke længere.
+549	En erstatning kan ikke gå på tværs af XHTML-filer. Erstat i hver fil for sig.
+550	EPUB-side {0}
+551	 · #{0}
+552	Åbn først en redigerbar revision i EPUB-format.
+553	Overlappende eller ugyldige erstatningsområder i {0}
+554	Overlappende områder af gengivet tekst i {0}
+555	Substitutioner med grupper eller kontekst fra regulære udtryk understøttes ikke i erstatningsteksten. Brug en bogstavelig erstatning uden $1, ${{name}}, $&, $$ eller lignende substitutionssyntaks.
+556	Søgning i gengivet tekst
+557	En erstatning kan ikke dele en Unicode-skalar. Tilpas det regulære udtryk, så det finder hele tegn.
+558	Der kan kun erstattes i redigerbart revisionsindhold.
+559	Vælg først et søgeresultat i revisionen.
+560	Området af gengivet tekst kan ikke knyttes sikkert til kildeteksten. Kør Find igen.
+561	Revisionen er ændret. Forhåndsvis erstatningen igen.
+562	Kildeteksten er ændret. Intet blev erstattet; forhåndsvis igen: {0}
+563	Kildeteksten er ændret siden søgningen. Kør Find igen: {0}
+564	Denne forekomst i gengivet tekst omfatter en genereret adskiller eller en tekstgrænse, der er ufuldstændig eller ikke understøttes. Markér hel tekst i én fil, og prøv igen.
+565	Aktiv kilde.
+566	{0} · {1} · {2} · {3}
+567	Lodrette prikkede linjer markerer indhold uden modstykke. Vandrette prikkede linjer markerer plads, der er tilføjet for at stille ens tekst ud for hinanden.
+568	Billede i bogen
+569	Se billedreferencen til {0} i Kode.
+570	Denne side har hverken tekst eller billede, som blæk kan stå på.
+571	Blæk på siden
+572	{0} kan ikke vises.
+573	Åbn elementet <{0}> i Kode for at se dets indhold.
+574	Afsnittets tekst
+575	Områder med direkte formatering: {0}
+576	Dokumentvisningens lineal i CSS-pixel
+577	Ikke-anvendt kladde.
+578	Klik, hvor du vil skrive, eller tryk på F2 for at redigere den markerede tekst.
+579	Vælg dette billede, og brug derefter Indsæt eller rediger billede for at ændre dets kilde og alternative tekst.
+580	{0} · vægt {1} · bredde {2} · {3} · glyffer: {4:N0}
+581	AaBbCc 0123 ÆæØøÅå ČćĐđŠšŽž
+582	skråtstillet
+583	opretstående
+584	{0} × {1} pixel
+585	Ugyldig ikke-anvendt kladde.
+586	Denne type ressource kan ikke forhåndsvises.
+587	Åbn i Kode
+588	Markér og kopier tekst. Denne kilde kan ikke ændres.
+589	Tilpas størrelsen på kildekolonnerne {0} og {1}
+590	Tilpas størrelsen på ruderne Kode og Design
+591	Tilpas størrelsen på dokumentets to visninger
+592	Træk, eller brug venstre/højre piletast for at ændre størrelsen. Home eller dobbeltklik gør ruderne lige store.
+593	Træk, eller brug pil op/pil ned for at ændre størrelsen. Home eller dobbeltklik gør ruderne lige store.
+594	Træk, eller brug venstre/højre piletast for at ændre størrelsen. Home eller dobbeltklik gør alle kildekolonner lige brede.
+595	{0} · {1}
+596	Ingen forhåndsvisning: disse byte er ikke en læsbar skrifttype.
+597	Ingen forhåndsvisning: disse byte er ikke et læsbart billede.
+598	Redigeringer ændrer revisionens kladde. Anvend, Gem og Eksporter overskriver aldrig den oprindelige kilde.
+599	Ugyldig kladde
+600	Ugyldig kildetekst

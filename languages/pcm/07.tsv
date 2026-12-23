@@ -1,0 +1,300 @@
+1801	No command match
+1802	Search wit command, panel or style…
+1803	Search category dem
+1804	Search command dem
+1805	Search evriwia
+1806	Enter dey open di result wey you select · di category strip dey make di result dem small · Esc dey close am
+1807	No result match
+1808	Search text, command, heading, file and change dem…
+1809	Wetin search find
+1810	We dey search…
+1811	Pass one marker for di Original EPUB dey point to dis real page; we no dey claim say one single place for source get am.
+1812	{0} source: {1}. {2}
+1813	Ref. {0}
+1814	Canonical reference dem wey dey here (dem no depend on source page or print page): {0}
+1815	{0} · EPUB p. we dey find am
+1816	EPUB position no dey available · Code no correct
+1817	We no know EPUB position
+1818	Dis position na for di last Design preview wey correct; im Code draft no correct.
+1819	Real PDF page wey you select: {0} of {1}; e fit stay on im own for Manual mode.
+1820	No marker for di Original EPUB dey point to dis real page.
+1821	No marker of printed EPUB page dey dis place.
+1822	No position for book.
+1823	Open one reference PDF.
+1824	Printed label for Original EPUB: {0}; source: {1}; marker: {2}
+1825	Original source: {0}; paragraph/block wey we support: {1}.
+1826	¶{0}
+1827	We no know di paragraph
+1828	EPUB p. no clear
+1829	PDF neva load
+1830	EPUB p. no get match
+1831	PDF page {0}/{1}
+1832	Real PDF number: {0} of {1}. {2}
+1833	We no fit find di position: {0}
+1834	Position no dey available
+1835	we no know
+1836	Printed EPUB label: {0}; marker: {1}.
+1837	You don read {0}
+1838	Select text or go paragraph wey we support.
+1839	Di source draft no correct. We no dey guess printed page position from im last preview wey correct.
+1840	No oda note reference dey afta dis place for di book.
+1841	No oda note reference dey bifor dis place for di book.
+1842	Note reference {0} of {1}
+1843	im note no dey inside di book
+1844	Next note
+1845	Note wey dey bifor
+1846	Show note dem
+1847	Contents list of di book
+1848	Fix or throw away di source draft wey no correct bifor you go any heading. Di outline dey show di last preview wey correct.
+1849	Dis heading don change or e no clear for di draft wey dey now. We don refresh di Book outline; select di heading again.
+1850	Dis change no dey inside Change dem again; search again.
+1851	Dat result no dey available again; search again.
+1852	Search no work: {0}
+1853	Dis document · select book source for Original/Revision first. You no fit search text for PDF.
+1854	Dis edition no get Find.
+1855	Revision EPUB · {0}
+1856	{0}: {1}
+1857	Source draft no correct; you no fit search di laid-out text.
+1858	To search laid-out text, di content must be HTML/XHTML.
+1859	Revision EPUB · open one Revision first.
+1860	No replacement dey to undo for dis view.
+1861	{0} · {1} · line {2}
+1862	book dem wey don load
+1863	Di validation profile wey dey active no allow dis kind footnote structure.
+1864	Di validation profile wey dey active no allow di element dem wey index entry need.
+1865	To put footnote, place one single cursor inside paragraph text, outside any link wey don dey there.
+1866	Di Revision or im draft dem change as we dey prepare di footnote. Try again wit di source wey dey now.
+1867	No reference dey point to dis note. Add correct note reference for Code first.
+1868	Select correct note reference, footnote body or di link wey dey go back.
+1869	Footnote link must go one ID wey no get double, inside XHTML resource wey dey di book.
+1870	Enter reference label, footnote text and label for di link wey dey go back.
+1871	Di Revision no get note reference wit number wey we fit number again.
+1872	Select di term wey you wan put for index.
+1873	No index term dey marked for di book.
+1874	No PDF dey joined to di renderer.
+1875	We no fit get memory for di PDF image wey suppose show.
+1876	We no fit decode di image of di PDF page.
+1877	Choose one marker of printed EPUB page; no document go move. Set / update go anchor am to di real PDF page wey dey now.
+1878	PDF calibration anchor dem wey dey already
+1879	Fallback offset
+1880	Put PDF for sync group
+1881	No PDF don load.
+1882	You neva select source page
+1883	Preview of di real PDF page wey dey now; e dey only to read and you fit leave am. Open am wide for small reference, or use 3-way for di full source column.
+1884	Original EPUB marker for PDF calibration
+1885	PDF source
+1886	Preview of PDF source
+1887	Real PDF page
+1888	Select anchor wey dey already make you adjust am or comot am. As you select am, no document go change position.
+1889	Enter percent of di scanned page, measured from im top-left corner. Na reference wey you make by hand; e no be OCR and e no prove say di text na di same.
+1890	Reference area for PDF
+1891	Reference rectangle · PDF page {0}
+1892	How e tall
+1893	{0} (%)
+1894	{0} percent of PDF image
+1895	How e wide
+1896	X
+1897	Y
+1898	Set reference rectangle
+1899	Use rectangle wey no empty and wey dey completely inside di page.
+1900	Clear reference rectangle
+1901	PDF view wey no break
+1902	Fit PDF page
+1903	Next PDF page
+1904	No PDF don load
+1905	Open di original scanned PDF make you compare all di three source.
+1906	PDF page
+1907	PDF page dem dey show for one long column.
+1908	Night color (only for screen)
+1909	/ {0}
+1910	We no fit render PDF page {0}. Use “Render dis PDF page again” to try again.\n{1}
+1911	Di PDF dey show one page at a time.
+1912	PDF page wey dey bifor
+1913	We dey render PDF page {0}…
+1914	Try page again
+1915	Set reference rectangle…
+1916	Make PDF big
+1917	Make PDF small
+1918	Clear PDF verification
+1919	Comot di verification wey you do by hand against PDF page {0}.
+1920	Record say you don compare dis change wey don apply wit di scan page wey dey show. Dis no mean say you don accept di Revision.
+1921	Fit page
+1922	Reference rectangle for PDF don set by hand · no review verification don record
+1923	We don record PDF verification by hand for change {0} · real PDF page {1}
+1924	No reference area wey get coordinate.
+1925	Open PDF first.
+1926	PDF night color · only for screen · original PDF no change
+1927	PDF original color don come back · original PDF no change
+1928	PDF verification don clear
+1929	 {0}.
+1930	No PDF don load. Open di source scan as reference wey dey only to read.
+1931	PDF preview only to read · real page {0} of {1}. {2}.
+1932	No reference rectangle.
+1933	Reference rectangle wey you make by hand; no review verification don record.
+1934	{0} · PDF page {1} of {2} · {3}
+1935	No PDF preview dey available.
+1936	Night color (only for screen; off am if you wan check di original color of di scan)
+1937	Original color of di scan
+1938	 Di rectangle wit broken line dey show wia we read di reference label wey dey show.
+1939	Reference rectangle wey you make by hand. E no mark any change as verified.
+1940	We no fit read di text layer of di PDF; di scan go waka together only by page marker wey don calibrate.
+1941	PDF page {0}, only to read.
+1942	Di PDF don change or di rectangle no correct. Select di reference area again.
+1943	Verify di change wey you select against PDF
+1944	{0} anchor wey you set. Select one row to adjust am or comot am.
+1945	Fallback offset for EPUB label wey be number
+1946	Original marker no dey or e no clear · {0}
+1947	No anchor wey you set. Label wey be number dey use di fallback offset.
+1948	No source page marker dey for dis place/change. Choose one marker for di Original EPUB.
+1949	PDF rendering no work: {0}
+1950	From dis Original place / di change wey you select
+1951	EPUB p. {0} → PDF {1} · {2}{3}
+1952	 · marker no clear
+1953	 · marker no dey
+1954	 · outside PDF
+1955	Comot dis calibration wey you set; fallback mapping fit work instead.
+1956	Comot all di calibration wey you set; keep di fallback offset for number.
+1957	Link di EPUB marker wey you select to di real PDF page wey dey now.
+1958	E take from EPUB p. {0} · {1} → PDF {2}.
+1959	Direct anchor wey don calibrate.
+1960	→ e need calibration
+1961	Di difference for number label from di anchor wey don calibrate.
+1962	EPUB label wey be number + fallback offset {0:+0;-0;0}.
+1963	We dey count marker dem in order from di anchor wey don calibrate; di printed label dem no be number.
+1964	 · outside di PDF wey don load
+1965	→ Real PDF page {0}
+1966	No clear mapping dey work.
+1967	EPUB p. {0} · {1}
+1968	Marker no dey · {0}
+1969	Real PDF page for calibration
+1970	Di PDF pass di limit of {0} MiB.
+1971	Di PDF no get page wey we fit read.
+1972	Open PDF
+1973	PDF don change · we don set calibration back for di new scan
+1974	We don comot di scanned PDF from di project; save am to keep di change.
+1975	Comot anchor
+1976	Di scan, im page calibration, rectangle and verification dem go comot for di project, and di compare go go back to two book. Di two book and di PDF file for disk no go change.
+1977	Set anchor dem back
+1978	Set / update anchor
+1979	Verify change wey you select
+1980	Wait make di file finish to write bifor you replace di source PDF.
+1981	Apply or throw away di Revision draft dem bifor you record PDF verification.
+1982	Calibrate PDF page anchor
+1983	Clear reference rectangle for PDF
+1984	Fit PDF width
+1985	No anchor wey you set dey to set back.
+1986	Open one original PDF first.
+1987	Comot PDF page anchor
+1988	Render dis PDF page again
+1989	Set PDF page anchor dem back
+1990	Select change wey don apply first.
+1991	Select one Original page marker or one change wey im source page dey known first.
+1992	Select one Original page marker wey clear first.
+1993	Set reference rectangle for PDF
+1994	Show di original PDF for three-way Compare first.
+1995	Show di real PDF page of di change wey you select, or calibrate im page anchor first.
+1996	Change di PDF to single-page view if you wan set or clear reference rectangle.
+1997	Dis marker no get anchor wey you set.
+1998	On/off hand verification of di change wey you select against PDF
+1999	On/off PDF night color (only for screen)
+2000	Wait make di PDF page wey you select render finish.
+2001	Comot scanned PDF
+2002	Di move for stage “{0}” no gree for {1}; check im selector dem and position.
+2003	Automation plan fit hold {0} stage at most.
+2004	Stage “{0}” dey only for “{1}”, but dat one no be content document of di book.
+2005	Choose one .bpautomation file for di automation plan.
+2006	Choose one .bprules file for di rule dem.
+2007	Style change {0} dey stand ontop change {1}, wey you neva accept.
+2008	Rule “{0}” no get style operation.
+2009	Rule “{0}” no get selector.
+2010	Rule “{0}” get operation on “{1}” wey no fit run: one property name no correct, or one value dey empty, e no balance, e dey remote or e fit run code.
+2011	Rule “{0}” get selector wey we no fit read: {1}
+2012	Rule “{0}” dey select pseudo-element, and dat one no get style attribute wey we fit change.
+2013	Di document no be well-formed XHTML, so no heuristic read am and e stay as dem write am.
+2014	Marker {0} short and e fit be ordinary text too.
+2015	Asterisk dem dey mark note and ornament too.
+2016	Di marker stand between two text paragraph.
+2017	Empty paragraph dey separate {0:P0} of di paragraph dem wey dey near each oda for dis document.
+2018	Body text dey follow di block.
+2019	Di block dey for big letter.
+2020	{0} na prefix wey dey usually keep im hyphen.
+2021	Di empty paragraph dey start or end im section.
+2022	No heading of dis kind don mark yet, so di level na {0}.
+2023	Di next block start wit digit ({0}), wey fit start list or new sentence too.
+2024	Di paragraph no dey show text or any oda content.
+2025	Di block dey call heading name: {0}.
+2026	Heading of dis kind dey use level {0} already for di book.
+2027	Di block hold only chapter number ({0}).
+2028	Di form wit hyphen {0} dey for oda place for di book (how many times: {1}).
+2029	Di form wit hyphen {0} no dey for any oda place for di book.
+2030	Di paragraph get line break inside and e fit be poem wey dem align wit space.
+2031	Di block stand apart from di text wey dey bifor am.
+2032	Di word dem {0} stand between two plain-text marker for italic.
+2033	Di word wey join {0} dey for oda place for di book (how many times: {1}).
+2034	Di word wey join {0} no dey for any oda place for di book.
+2035	Di line end wit di hyphen wey dey {0}.
+2036	Di first block reach {0:P0} of di median block length; di factor to join line na {1:P0}.
+2037	Di next block dey continue di sentence ({0}).
+2038	Arabic number wey stand alone fit be page number too wey OCR leave for di text.
+2039	Di marker no stand between two text paragraph.
+2040	Di block dey follow text wey im sentence neva close.
+2041	Di first block end but e no close im sentence ({0}).
+2042	Di empty paragraph stand near anoda empty paragraph.
+2043	Di document dey indent {1} paragraph wit {0} like dis.
+2044	Di book dey mark {1} phrase wit {0} like dis.
+2045	Di paragraph hold only di scene break marker {0}.
+2046	Di first block reach only {0:P0} of di median block length; e no reach di factor to join line wey be {1:P0}.
+2047	Na only dis paragraph get indent of {0}, and e fit be say dem align am like dat on purpose.
+2048	Na only dis phrase get {0} as mark, and e fit be ordinary character.
+2049	Di heading wey dey ontop am dey inside anoda document, wey fit get im own numbering.
+2050	Di level {0} heading dey under level {1} heading and e jump one level.
+2051	One single empty paragraph between text fit mark scene break.
+2052	Di empty paragraph get im own formatting ({0}) and e fit be space wey dem put on purpose.
+2053	Di paragraph start wit {0} space character wey wide like {1}.
+2054	Di block dem too few to compare how line dem long.
+2055	Di first block end wit colon, wey fit bring new block too.
+2056	Put {0} for italic without im marker dem
+2057	Join paragraph dem wey OCR divide: {0}
+2058	Join di word {0} wey divide
+2059	Keep di hyphen for {0} and join di two part
+2060	Mark {0} as level {1} heading
+2061	Di heuristic proposal dem wey you accept dey enta each oda. Run di heuristic dem again.
+2062	Comot one empty paragraph
+2063	Make {0} level {1} heading
+2064	Replace di indent wey dem type wit di CSS indent {0}
+2065	Replace di scene break {0}
+2066	Replacement for scene break fit get {0} character at most, and no control character.
+2067	We no fit write di move: one document no gree or nothing go move.
+2068	Change {0} go comot “{1}”, wey one link inside {2} dey point to. Change di link first or leave dis change out.
+2069	Change {0} dey change one element wey change {1} dey change first; accept change {1} too.
+2070	Rule “{0}” no get operation wey e fit run. Write one element name or “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” or “unset NAME”; we no dey accept script, event handler, embedded content and remote reference.
+2071	Di change dem wey you accept go make {0} no dey well-formed again: {1}
+2072	We no fit read di navigation resource {0}. Repair am bifor you apply HTML rule dem.
+2073	Element transform no fit change di navigation document {0}.
+2074	We no fit prepare {0}: {1}
+2075	We no fit read di automation plan file.
+2076	You must save di automation plan for file wey different from any open book or source.
+2077	Di file no be BookProof transform rule file.
+2078	Di transform rule file big pass {0} character.
+2079	You must save di rule dem for file wey different from any open book or source.
+2080	Change {0} dey read text wey change {1} dey write. Accept change {1} too, or leave change {0} out.
+2081	Each document need im own path.
+2082	Each transform rule need im own id wey get {0} letter, digit, hyphen or underscore at most.
+2083	No rule get di id {0}
+2084	Di regular expression of rule “{0}” no correct near character {1}.
+2085	Rule “{0}” dey work only for resource dem wey dey list, but e no list any.
+2086	Transform rule need name wey get {0} character at most.
+2087	Rule “{0}” no get text to find.
+2088	Di replacement of rule “{0}” get character wey XHTML text no fit hold.
+2089	Rule “{0}” list {1}, but dat one no be XHTML content document wey e fit change.
+2090	Rule “{0}” must either work for all di content document dem or list resource path dem wey no repeat.
+2091	Rule “{0}” go divide one Unicode character for {1}. Make di pattern match complete character.
+2092	Di pattern and di replacement of rule “{0}” fit get {1} character at most, each one.
+2093	Rule “{0}” take too long for {1} and we stop am. Make im regular expression simple.
+2094	Rule “{0}” match pass {1} times. Make im pattern or im scope small.
+2095	Di replacement of rule “{0}” dey use “{1}”, wey e no fit fill. Use $1 or ${{name}} for group inside di pattern, $0 for di complete match and $$ for dollar sign.
+2096	Di automation plan file get version {0}, wey dis application no dey read.
+2097	Dis version of BookProof no dey support “{0}” transform rule dem.
+2098	We no dey support transform rule file of version {0}.
+2099	“{0}” no be well-formed XHTML and we no search am. Line {1}, column {2}: {3}
+2100	Di XPath expression “{0}” stop for “{1}”: e run pass {2} ms for one document. Make am small bifor di output use am.

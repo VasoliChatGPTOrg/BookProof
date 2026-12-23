@@ -1,0 +1,300 @@
+3601	neniu kongruo en ĉi tiu fonto
+3602	{0} · {1} · {2}: {3}
+3603	Korespondo
+3604	Konfirmu, ke la komparata lokindiko de la elektita vico nomas la saman tekstolokon kiel lokindiko de alia skemo de la verko, kaj indiku la bazon, kiun vi kontrolis. Lokindiko el skemo de alia verko estas registrata kiel paralelo kaj listigata aparte.
+3605	Koresponda skemo
+3606	Koresponda lokindiko
+3607	Bazo (konkordanco, eldono, paĝo)
+3608	Konfirmi korespondon
+3609	Forigi korespondon
+3610	Montri en ĝia subfenestro
+3611	Montri en ĉiu fonto
+3612	Unue elektu vicon de la komparo.
+3613	La projekto ŝanĝiĝis, dum la komparo de eldonoj estis malfermita. Malfermu ĝin denove.
+3614	{0} ŝanĝiĝis post la komparo kaj restis netuŝita.
+3615	{0} ne estas montrata; montru ĝian subfenestron por vidi la kongruon.
+3616	{0} havas tie neaplikitan malneton; unue apliku aŭ forĵetu ĝin.
+3617	Montrata: {0} en {1}.
+3618	La aktiva validokontrola profilo ne permesas la elementon span kaj la ID-atributon, kiujn cito bezonas.
+3619	La aktiva validokontrola profilo ne permesas la notan markadon, kiun cito en nota stilo bezonas: la elementojn a, aside, p kaj span kun la atributoj id, href, epub:type, role kaj xmlns:epub.
+3620	La libro jam enhavas la generitan bibliografion en {0}, kaj libro povas havi nur unu. Redaktu aŭ forigu ĝin, antaŭ ol generi alian.
+3621	Ĉi tiu dokumento jam enhavas la generitan bibliografion, kaj libro povas havi nur unu. Redaktu aŭ forigu ĝin, antaŭ ol generi alian.
+3622	Bibliografio staras inter blokoj aŭ ĉe limo de alineo, ne ene de intertitolo, listo, tabelo aŭ enlinia elemento.
+3623	La libro havas neniujn solvitajn citojn nek eksplicite inkluzivitajn rikordojn. Ligu citon aŭ elektu rikordojn en Agordoj de bibliografio.
+3624	La stilo bildigas ĉiun cititan rikordon kiel malplenan eron, tial neniu bibliografio estis enmetita. Kompletigu la metadatumojn de la rikordoj aŭ elektu alian stilon.
+3625	Metu la kursoron tien, kie staru la bibliografio, anstataŭ elekti tekston.
+3626	Ĉi tiu dokumento skribas XHTML kun nomspaca prefikso; la bibliografion eblas enmeti nur en dokumenton, kiu uzas la defaŭltan nomspacon de XHTML.
+3627	La libro havas en la legordo neniun redakteblan dokumenton, kiu povus enhavi la bibliografion.
+3628	La citostilo “{0}” ne difinas bibliografion. Elektu stilon kun bibliografio.
+3629	Por aldoni citon, metu la kursoron en la tekston de alineo aŭ alia tekstobloko, ekster marko aŭ ligilo.
+3630	La kursoro estas ene de la teksto de alia cito. Metu ĝin antaŭ aŭ post tiun citon.
+3631	Ĉi tiu dokumento ne estas en la legordo (spino) de la libro, do cito en ĝi estus nek numerita nek listigita en la bibliografio. Aldonu la citon en dokumento de la legordo.
+3632	Apliku aŭ forĵetu la malneton de {0}, antaŭ ol refreŝigi la citojn; la refreŝigo reskribas tiun dokumenton.
+3633	La libro havas neniujn citojn en sia legordo kaj neniun generitan bibliografion, do estas nenio por refreŝigi. Unue aldonu aŭ ligu citojn.
+3634	La libro aŭ ĝiaj citoj ŝanĝiĝis post la antaŭrigardo de la refreŝigo. Refreŝigu denove por trarigardi la aktualajn ŝanĝojn.
+3635	La citostilo bildigas neniun tekston por ĉi tiuj rikordoj. Elektu aliajn rikordojn aŭ aldonu iliajn metadatumojn.
+3636	Eblas anstataŭigi nur elektaĵon ene de unu alineo, kiu enhavas tutajn enliniajn elementojn sen ID kaj neniun citotekston. Anstataŭe aldonu la citon ĉe la kursoro.
+3637	La citostilo “{0}” de la projekto ne disponeblas en ĉi tiu BookProof. Elektu alian stilon; la citoteksto en la libro estas neŝanĝita.
+3638	Ne eblas legi la importitan citostilon “{0}” de la projekto: {1} Elektu alian stilon; la citoteksto en la libro estas neŝanĝita.
+3639	Por malambiguigi la citojn necesas pli ol {0} bildigoj de citoj.
+3640	La citostilo aŭ lokaĵaro havas pli ol {0} elementojn aŭ ingas ilin pli profunde ol {1} nivelojn.
+3641	La bibliografiaj datumoj enhavas la ero-ID “{0}” pli ol unufoje.
+3642	“{0}” estas malplena en ĉi tiu stilo, ĉar ĝiaj metadatumoj mankas.
+3643	Neniu cita lokaĵaro kongruas kun la lingvo: {0}.
+3644	Neniu cita lokaĵaro difinas la terminon “{0}”; ĝi bildigas nenion.
+3645	Cito citas “{0}”, kiu ne estas en la bibliografiaj datumoj; ĝi estas ellasita.
+3646	Linio {1}: la stila atributo “{0}” ne estas subtenata kaj ne efikas.
+3647	Linio {1}: la stila elemento “{0}” ne estas subtenata kaj bildigas nenion.
+3648	Linio {1}: la stila agordo “{0}” ne estas subtenata; validas la defaŭlto.
+3649	Pliaj trovaĵoj pri citoj, ne listigitaj: {0}.
+3650	La bibliografiaj datumoj ne estas valida CSL JSON, aŭ iu ero havas neniun ID.
+3651	La bibliografiaj datumoj superas la limon de {0} bajtoj.
+3652	La cita lokaĵaro ne estas ĝuste formita lokaĵara dosiero de CSL.
+3653	La cita lokaĵaro superas la limon de {0} signoj.
+3654	La citostilo bezonas pli ol {0} bildigajn paŝojn por unu cito aŭ ero.
+3655	Ĉi tio estas dependa citostilo. Instalu ĝian patran stilon ({0}) kaj elektu tiun.
+3656	La citostilo vokas makroojn rekursie aŭ pli profunde ol {0} nivelojn.
+3657	La citostilo ne estas ĝuste formita stilo de CSL 1.0.
+3658	La citostilo superas la limon de {0} signoj.
+3659	La citostilo vokas la makroon “{0}”, kiun ĝi ne difinas.
+3660	La CSL-versio “{0}” ne estas subtenata; elektu stilon de CSL 1.0.
+3661	Ne eblas bildigi pli ol {0} cititajn erojn samtempe.
+3662	Ne eblas bildigi pli ol {0} bibliografiajn erojn samtempe.
+3663	{0} estas aldonita ĉe “{1}” sur PDF-paĝo {2}.
+3664	Importitaj el la markiloj de la libro: aldonitaj: {0}, jam registritaj: {1}, kongruaj kun ekzistantaj lokoj: {2}, konfliktaj kun ili: {3}, ne lokigitaj: {4}, ne etikedoj de la skemo: {5}.
+3665	Intervaloj aldonitaj sen sia fino, kiun ne eblis ankri: {0}.
+3666	Referencaj markiloj, kiuj nomas aliajn skemojn: {0} ({1}).
+3667	Ĉi tiu teksto ne estas ŝargita.
+3668	Metu la kursoron en la tekston de dokumento de la legordo, ne en markon.
+3669	Neniu teksto sekvas la kursoron en ĉi tiu dokumento.
+3670	La teksto post la kursoro estas en neniu elemento kun ID; unue donu al la alineo ID.
+3671	La ID de la elemento ĉe la kursoro ripetiĝas, do ne eblas ankri la lokon.
+3672	Etikedoj ĉe la sama loko
+3673	Konfirmi la elektitan paron
+3674	Neniu alia etikedo staras ĉe ĉi tiu loko
+3675	Konfirmi paralelon inter verkoj
+3676	Forigi paralelon
+3677	Registrita: {0} paralelas al {1} en alia verko. Malfari forigas la paralelon.
+3678	La paralelo inter {0} kaj {1} estas forigita. Malfari restaŭras ĝin.
+3679	{0} · paralela tekstoloko de {1} en {2}: {3}
+3680	{0} = {1} (sama loko)
+3681	Ĉi tiuj etikedoj ne plu staras ĉe unu loko, aŭ la korespondo jam estas registrita.
+3682	Ambaŭ etikedoj staras ĉe la sama loko en la teksto.
+3683	rektangulo sur la skanita paĝo registrita
+3684	Paĝoj sen teksta tavolo, legitaj per OCR: {0}; nelegeblaj: {1}.
+3685	Tesseract OCR ne estas instalita, do ne eblas legi paĝojn sen teksta tavolo.
+3686	OCR-lingvoj por paĝoj sen teksta tavolo (kodoj de Tesseract, ekzemple deu+lat)
+3687	“{0}” ne estas listo de lingvokodoj de Tesseract kiel deu+lat; nenio estis importita.
+3688	Tesseract ne havas trejnitajn datumojn por ĉi tiuj OCR-lingvoj: {0}. Instalu la datumojn, aŭ ŝanĝu aŭ forviŝu la OCR-lingvojn; nenio estis importita.
+3689	Neniuj OCR-lingvoj estas indikitaj, tial la paĝoj sen teksta tavolo ne estis legitaj.
+3690	Aldoni ĉe la kursoro
+3691	Importi la markilojn de la revizio
+3692	Importi la markilojn de la originalo
+3693	Metu la kursoron en la tekston de dokumento en Kodo aŭ Dezajno, poste remalfermu la fontkoordinatojn.
+3694	en la originalo
+3695	Enigu titolon de bibliografio kun maksimume {0} signoj.
+3696	Titolo de bibliografio ne povas enhavi signojn, kiuj estas nevalidaj en XHTML.
+3697	Elektu almenaŭ unu rikordon el la bibliografia biblioteko de la projekto.
+3698	Ĉi tiu teksto jam estas ligita al la samaj rikordoj.
+3699	La elektita intervalo de la cito ne plu kongruas kun la revizio. Elektu ĝin denove.
+3700	Apliku aŭ forĵetu la redaktojn de la dokumento de la cito, antaŭ ol ŝanĝi ĝian ankron.
+3701	La biblioteko de citoj ŝanĝiĝis. Remalfermu ĝin kaj provu denove.
+3702	La biblioteko de citoj enhavas nevalidajn aŭ nesubtenatajn rikordojn aŭ ankrojn.
+3703	La referencaj sistemoj enhavas nevalidajn aŭ nesubtenatajn verkojn, fontojn, skemojn, etikedojn aŭ koordinatojn.
+3704	La referencaj sistemoj de la projekto estas misformitaj ĉe {0}.
+3705	La teksto de referenca koordinato ne plu kongruas kun la revizio. Elektu ĝin denove.
+3706	Apliku aŭ forĵetu la redaktojn de la dokumento de referenca koordinato, antaŭ ol ŝanĝi ĝian ankron.
+3707	Komparu de unu ĝis {0} malsamajn tekstatestantojn.
+3708	Ĉi tiu korespondo jam estas registrita.
+3709	Korespondo ligas eldonojn de unu verko. Elektu lokindikon el skemo de la sama verko.
+3710	Korespondo ligas lokindikojn de du malsamaj skemoj. Egalaj etikedoj de unu skemo jam nomas la saman tekstolokon.
+3711	Elektu dosieron BibTeX (.bib), RIS (.ris) aŭ CSL JSON (.json).
+3712	La bibliografio enhavas misformitajn datumojn aŭ ne estas kodita en UTF-8.
+3713	Ne eblas skribi la etikedon en ĉi tiu referenca skemo.
+3714	La elektita dokumento havas neaplikitan malneton. Apliku aŭ forĵetu ĝin, antaŭ ol citi, por ke la lokindiko priskribu la cititan tekston.
+3715	Ne eblas difini la skemon: ĝia nomo devas esti simpla teksto kaj ĝia prefikso devas lasi ĝiajn etikedojn legeblaj.
+3716	La referenca skemo ne plu estas difinita. Remalfermu la fontkoordinatojn kaj provu denove.
+3717	La referenca skemo ne plu estas difinita en ĉi tiu projekto.
+3718	La referencaj sistemoj ŝanĝiĝis. Remalfermu ilin kaj provu denove.
+3719	Elektu la citotekston ene de unu alineo, sen dividi markon.
+3720	Elektu la citotan tekston en dokumento de la revizio, kiu estas en la legordo, sen dividi markon.
+3721	La referencaj sistemoj de la projekto uzas la formatversion {0}; ĉi tiu BookProof legas la version {1}. Malfermu la projekton en pli nova BookProof.
+3722	Paralelo ligas tekstolokojn de du malsamaj verkoj. Por du skemoj de unu verko anstataŭe konfirmu korespondon.
+3723	La aprobita trarigarda aro ŝanĝiĝis. Antaŭrigardu denove ĝian aktualan amplekson.
+3724	Elektu fontdosieron por ĉi tiu trarigarda aro.
+3725	Malfermu Originalon kaj Revizion, antaŭ ol trarigardi ŝanĝon.
+3726	La seanco ŝanĝiĝis dum la korektado de la diferenco. Via aktuala laboro estas retenita; komparu denove.
+3727	Ĉi tiu ŝanĝo transiras limojn de XHTML-dokumentoj. Redaktu la koncernajn dokumentojn aparte.
+3728	Ĉi tiu ŝanĝo estas malaktuala; komparu denove.
+3729	Ĉi tiu ŝanĝo koncernas nur generitajn apartigilojn de blokoj. Anstataŭe redaktu la ĉirkaŭan tekston.
+3730	Akcepti ĉi tiujn decidojn pri la Revizio
+3731	+
+3732	Ĉiuj tipoj
+3733	Ĉiuj
+3734	Aldonita
+3735	Piednotoj
+3736	Eble mankantaj vortoj
+3737	Presitaj paĝosaltoj
+3738	Alinea strukturo
+3739	Interpunkcio
+3740	Semantika strukturo
+3741	Stilo
+3742	Teksto
+3743	Ŝanĝita
+3744	Kongrua teksto havas malsamajn blokmarkojn. La semantika rolo ŝanĝiĝis; la intencon de la aŭtoro necesas ankoraŭ trarigardi.
+3745	Enkorpigita CSS-fonto diferencas en la sama rimedo. Ĝia kalkulita vida efiko povas esti ekvivalenta.
+3746	Piednoto de la Revizio havas neniun paron en la notoj aŭ flua teksto de la Originalo. Aŭtomata parigo postulas trarigardon.
+3747	Piednoto de la Originalo havas neniun paron en la notoj aŭ flua teksto de la Revizio. Aŭtomata parigo postulas trarigardon.
+3748	Piednoto moviĝis ene de sia dosiero aŭ en alian dosieron; ĝia paro estas trovita laŭ teksto kaj referenco, kaj ĉiu ŝanĝo de ĝia teksto estas montrata ĉi tie. Aŭtomata parigo postulas trarigardon.
+3749	Piednoto de la Originalo staras en la flua teksto de la Revizio. Aŭtomata parigo postulas trarigardon.
+3750	Flua teksto de la Originalo estas piednoto en la Revizio. Aŭtomata parigo postulas trarigardon.
+3751	La referenco al parigita piednoto staras en alia teksto.
+3752	La referenco al parigita piednoto havas alian numeron aŭ etikedon.
+3753	La teksto de parigita piednoto diferencas.
+3754	Semantikaj markoj, lingvo, roloj aŭ ligilceloj diferencas en kongrua teksto. Ilia korespondo kaj signifo postulas trarigardon.
+3755	Grasa, kursiva, supraindica aŭ subindica formatigo kovras alian parton de la sama kongrua teksto.
+3756	La Revizio havas presitan paĝosalton sen kongruo en la Originalo. Aŭtomata kongruigo postulas trarigardon.
+3757	Presita paĝosalto de la Originalo havas neniun kongruon en la Revizio. Aŭtomata kongruigo postulas trarigardon.
+3758	Kongrua presita paĝosalto staras en alia teksto: la salto moviĝis.
+3759	Kongrua presita paĝosalto havas alian paĝetikedon.
+3760	Alineoj estas kunfanditaj: kongrua teksto transiras alinean limon de la originalo ene de unu alineo de la revizio. Nura limo de rimedo ne estas konsiderata.
+3761	Alineo estas dividita: kongrua teksto transiras alinean limon de la revizio ene de unu alineo de la originalo. Nura limo de rimedo ne estas konsiderata.
+3762	En ĉi tiu ŝanĝero diferencas nur la interpunkcio. Tio ne montras, kiu versio estas ĝusta.
+3763	La kontrolo de notoj aŭ metadatumoj trovis diferencon. Aŭtomata kongruigo kaj ĝia signifo postulas trarigardon.
+3764	Klasoj aŭ enliniaj stildeklaroj en la fonto diferencas en kongrua teksto. Ilia kalkulita vida efiko povas esti ekvivalenta.
+3765	La fontteksto de CSS diferencas. Ĝia kalkulita vida efiko povas esti ekvivalenta.
+3766	La teksto diferencas. Ĝia kaŭzo kaj ĝusteco postulas trarigardon.
+3767	Vortoj aperas nur sur unu flanko. Ebla ellaso estas aŭtomata sugesto; ankaŭ intenca aldono aŭ forigo eblas.
+3768	{0} · {1}
+3769	{0} · ŝanĝoj: {1}
+3770	{0} · ŝanĝoj: {1}
+3771	 · linio {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Originalo: {0}\nRevizio: {1}
+3774	Superrigardo de ŝanĝoj. {0}
+3775	Elektu markon por trovi ŝanĝon.
+3776	Neniuj videblaj ŝanĝoj en la superrigardo.
+3777	Supre: Originalo. Malsupre: Revizio. Plenaj markoj kovras ŝanĝitan tekston; malplenaj markoj estas ankroj de enmeto aŭ forigo. Konturoj ligas la elektitan ŝanĝon. Diagonalaj markoj estas trarigarditaj. Klaku trakon por elekti la plej proksiman videblan ŝanĝon. La sagoklavoj movas laŭ la ordo de la komparo; Home/End saltas al la unua/lasta ŝanĝo; Enter revenas al la elektita ŝanĝo. Densaj markoj povas interkovriĝi; la klavaro vizitas ĉiun videblan ŝanĝon. Neaplikitaj malnetoj ne estas inkluzivitaj.
+3778	{0} / {1} · {2}
+3779	Ŝanĝo {0} el {1}: {2}; {3}.\nOriginalo: {4}\nRevizio: {5}
+3780	 · paĝo {0}
+3781	{0} · {1} ¶ {2}
+3782	Trarigardota
+3783	Forigita
+3784	Trarigardita
+3785	Preterlasita
+3786	Ŝanĝotipo
+3787	Observita diferenco
+3788	Sugesto — trarigardo necesas
+3789	Ŝanĝotipoj kaj indikoj
+3790	Nurlega superrigardo de aplikitaj indikoj. Eble mankantaj vortoj postulas trarigardon. Ŝanĝoj de enlinia formatigo kaj de CSS-fonto ne pruvas vidan eraron. Alineaj indikoj ignoras dosierlimojn. Teksto kaj strukturo sekvas la elektitan amplekson de la komparo; ankaŭ trovaĵoj pri paĝoj, notoj kaj metadatumoj estas inkluzivitaj. Neaplikitaj malnetoj ne estas inkluzivitaj.
+3791	Observoj: {0} · teksta amplekso: {1}
+3792	Nekonata rimedo
+3793	La komparo priskribas la aktualajn aplikitajn fontojn.
+3794	La komparo priskribas aplikitajn fontojn; malnetoj de la revizio atendas kaj ne estas komparitaj.
+3795	 · aplikita / malnetoj atendas
+3796	La aplikita fonto ŝanĝiĝis. La komparo ĝisdatiĝos ĉe refreŝigo.
+3797	 · malaktuala
+3798	Enlinie
+3799	Ŝanĝoj: 24
+3800	Trarigarditaj: 8 el 24
+3801	Trarigarditaj: 8
+3802	Ĉefa teksto
+3803	Ĉefa teksto + piednotoj
+3804	Sekva ŝanĝo
+3805	Sekva dosiero
+3806	Neniu teksta ankro
+3807	Neniuj observoj de ĉi tiu tipo.
+3808	Malfermi referencon en la Originalo
+3809	Malfermi fonton de la Originalo
+3810	Malfermi referencon en la Revizio
+3811	Malfermi fonton de la Revizio
+3812	Atendanta
+3813	Kursiva stilo
+3814	Mankanta vorto
+3815	OCR-korekto
+3816	Alinea salto
+3817	Interpunkcio
+3818	Antaŭa ŝanĝo
+3819	Antaŭa dosiero
+3820	−
+3821	Restaŭritaj al la originala teksto: {0}; ili ne plu diferencas
+3822	Restaŭrita
+3823	Videblaj ŝanĝeroj: {0}; novaj decidoj: {1}; jam trarigarditaj: {2}; dosieroj: {3}; ekskluditaj ŝanĝeroj: {4}.
+3824	Ekskluditaj neaplikitaj malnetoj de fontoj: {0}. Malfari sekvas la komunan historion de malnetoj kaj Revizio.
+3825	{0} · videblaj ŝanĝeroj: {1} · novaj decidoj: {2}
+3826	Dosieroj en ĉi tiu aro
+3827	Inkluzivitaj estas nur ŝanĝeroj en la listigitaj dosieroj, kiuj kongruas kun la aktualaj filtriloj de Ŝanĝoj. Ĉi tiu amplekso ne dependas de la videbla parto de la redaktilo. Akcepti retenas la tekston de la Revizio kaj registras decidojn sen kopii fontan enhavon. La tuta aro havas unu aplikitan paŝon de Malfari; Malfari restaŭras nur ĝiajn decidojn kaj konservas postajn decidojn ekster la aro.
+3828	Amplekso: nur la ŝanĝoj elektitaj en la listo Ŝanĝoj, kiujn la aktualaj filtriloj montras.
+3829	Amplekso: videblaj ŝanĝeroj ankritaj en {0}. La Revizio estas retenata.
+3830	Antaŭrigardo de ara decido pri la Revizio
+3831	Amplekso: la vico de Ŝanĝoj, kiu kongruas kun la aktualaj filtriloj, tra la listigitaj dosieroj.
+3832	Trarigardo de la tuta libro
+3833	Trarigarda filtrilo
+3834	Trarigardita
+3835	Trarigarditaj: {0}
+3836	Trarigarditaj: {0} el {1}
+3837	Serĉi ŝanĝojn…
+3838	Flank-al-flanke
+3839	Preterlasita
+3840	Ŝanĝo {0} el {1} · dosiero {2} el {3}
+3841	Komparas la aplikitajn fontojn XHTML kaj CSS linion post linio, aparte de la teksta komparo. Dosieroj pariĝas laŭ vojo, kaj dokumentoj kun malsamaj nomoj sekvas la legordon. Lininumeroj apartenas al ĉiu flanko.
+3842	{0} · ŝanĝoj: {1}
+3843	Ŝanĝita dosiero
+3844	Ĉi tiu dosiero havas neniujn ŝanĝitajn liniojn.
+3845	Komparo de fontoj
+3846	{0} (nur en la revizio)
+3847	{0} → {1}
+3848	{0} (nur en la Originalo)
+3849	Ŝanĝoj: {0} el {1}{2}
+3850	Ŝanĝo {0} · {1} · {2}
+3851	Korekto
+3852	Analizado de aplikitaj ŝanĝotipoj…
+3853	La komparo ŝanĝiĝis. Remalfermu la ŝanĝotipojn, antaŭ ol navigi.
+3854	Enhavo de la komparo: {0} · aplikitaj fontoj
+3855	Opcioj de komparo
+3856	Enhavo de la komparo: {0}. Ignori blankspacojn: {1}. Ignori nedevigajn dividstrekojn: {2}. Kaŝita teksto: {3}. Aplikitaj fontoj; neaplikitaj malnetoj ne estas komparataj. Aktuala HTML / Tuta EPUB regas nur la vidon de la dokumento.
+3857	Opcioj de komparo ĝisdatigitaj · aplikitaj fontoj · malnetoj retenitaj
+3858	 · Propra
+3859	La tekstaj diferencoj nun komparas laŭ: {0}; aplikitaj fontoj kaj malnetoj estas retenitaj.
+3860	signoj
+3861	vortoj
+3862	Ekskludita
+3863	Piednotoj/finnotoj
+3864	Grupigi ŝanĝojn laŭ dosiero
+3865	Ignori nedevigajn dividstrekojn
+3866	Ignori la nedevigajn dividstrekojn U+00AD dum komparo de teksto. Ordinaraj streketoj restas signifaj. Nedevigaj dividstrekoj en la fonto estas konservataj.
+3867	Ignori blankspacojn
+3868	Kompari semantikajn tekstoerojn sen eroj el blankspaco. Vortlimoj, uskleco, interpunkcio kaj nombroj restas signifaj. La teksto de la libro kaj la eksportataj blankspacoj ne ŝanĝiĝas.
+3869	Inkluzivi kaŝitan tekston
+3870	Inkluzivi tekston kaŝitan per subtenataj reguloj de videbleco en CSS kaj HTML. Skriptoj kaj stilkodo restas ekskluditaj; rimedoj neniam estas rulataj nek elŝutataj.
+3871	Inkluzivita
+3872	Opcioj · Tuta teksto
+3873	Opcioj · Notoj
+3874	Semantika teksto
+3875	Fontdiferencoj
+3876	Teksta enhavo
+3877	Malfermu Originalon kaj Revizion por esplori ŝanĝotipojn.
+3878	La korekto estas aplikita al la Revizio.
+3879	La korekto kongruas kun la Revizio; la libro estas neŝanĝita.
+3880	La Originala teksto de la ŝanĝero estas restaŭrita en la Revizio.
+3881	Traktado de la elektita trarigarda ago…
+3882	Registritaj decidoj pri la Revizio: {0}; jam trarigarditaj: {1}. Unu Malfari restaŭras la decidojn de la aro.
+3883	La antaŭrigarditaj ŝanĝeroj jam estas trarigarditaj. Neniu nova paŝo de Malfari estis aldonita.
+3884	Trarigarda filtrilo: {0}; serĉo: {1}; teksta amplekso: {2}.
+3885	neniu
+3886	Enhavo de la komparo: {0}. Ŝanĝoj montrataj en la aktuala vico: {1}. Ĉi tiu aro inkluzivas ŝanĝojn kaŝitajn de la filtriloj de la vico.
+3887	La Revizio estas retenita; la trarigarda decido estas registrita.
+3888	Ĉi tiu ŝanĝo de la Revizio jam estas trarigardita.
+3889	Mane kontrolita laŭ PDF-paĝo {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	La antaŭa PDF-kontrolo estas malaktuala por ĉi tiu ŝanĝo/kunteksto. Kontrolu denove laŭ la skanaĵo.
+3891	{0}: {1}
+3892	Aplikita komparo · malnetoj de la revizio ne lokalizitaj
+3893	Ŝanĝo {0} · {1} · Aplikita
+3894	Retenas la tekston de la revizio kaj markas la ŝanĝon kiel trarigarditan; nenio estas kopiata en iu ajn direkto.
+3895	Apliki kaj sekva
+3896	Skribas la korektitan tekston en la revizion kaj elektas la sekvan ŝanĝon (korekto → Revizio); la Originalo neniam ŝanĝiĝas.
+3897	{0} el {1}
+3898	Ŝanĝo {0} el {1} · {2} · {3} · {4}
+3899	Marki atendanta
+3900	Marki trarigardita

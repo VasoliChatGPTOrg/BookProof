@@ -1,0 +1,300 @@
+5101	Det valgte elements sprog…
+5102	Åbn en EPUB for at begynde
+5103	BookProof-mærket har ingen vektorsti.
+5104	BookProof-mærket skal bruge sin kanoniske viewBox på 24 enheder.
+5105	Det serbiske grænsefladekatalog mangler i denne build.
+5106	{0} · {1}\n\nDette dokument har en ikke-anvendt kladde. Gem projekt omfatter alle åbne kladder. Kassér berører kun denne kladde. Ressourcen fjernes aldrig fra EPUB'en, når du lukker.
+5107	Dette fund beskriver anvendt indhold; kildeteksten har en afventende kladde. Anvend eller kassér kladden, og kør Validering, eller brug den aktuelle syntaksdiagnostik for kildeteksten.
+5108	Uhåndteret objekt, der ikke er en Exception: {0}
+5109	UTF-8
+5110	UTF-8 ved Anvend
+5111	Valideringsprofilen er ændret · validering og eksport bruger den · gem projektet for at beholde den
+5112	Validering: {0}
+5113	Vent på den aktuelle værktøjs- eller dokumenthandling.
+5114	XHTML
+5115	Systemets udklipsholder er ikke tilgængelig.
+5116	Denne kommando er ikke tilgængelig for den valgte kilde.
+5117	Erstat…
+5118	Billedet kan ikke afkodes.
+5119	Hjælpetegn, der kun vises på skærmen: · mellemrum, → tabulator, ° hårdt mellemrum, ¬ blød bindestreg, ↵ linjeskift, ¶ afsnitsslut. Kopiering og eksport bevarer den oprindelige tekst.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Grænsefladens sprog: {0} · det åbne arbejdsområde bruger det nu · bogens sprog er uændret
+5123	Skift tag
+5124	Tekstens skrifttype
+5125	Åbner…
+5126	Annulleret · arbejdsområdet får ingen nye resultater før næste opdatering
+5127	Sammenligner og laver layout…
+5128	Validerer…
+5129	Gengiver PDF-siden…
+5130	Søger…
+5131	handlingen i grænsefladen
+5132	Søg overalt (dobbelt Shift); kun kommandoer: {0}
+5133	Tegner bogens egne trykte sidemærker (doc-pagebreak) med deres sidebetegnelser. BookProof opfinder aldrig sideskift: En bog uden mærker viser ingen.
+5134	macOS har sat denne usignerede kopi af BookProof i karantæne. Vil du tillade, at kun denne kopi åbnes, hvis du har tillid til dens kilde? [y/N]
+5135	Kør BookProof.sh i Terminal for at gennemgå og tillade denne hentede kopi, før du åbner den.
+5136	Starten af BookProof er annulleret.
+5137	macOS kunne ikke tillade denne kopi af BookProof. Kontroller, at du kan ændre i dens mappe, og kør derefter BookProof.sh igen.
+5138	BookProof-pakken bestod ikke kontrollen af filernes integritet. Se oplysningerne ovenfor, og hent og udpak derefter en ny kopi fra den officielle GitHub-udgivelse.
+5139	Programmets tema
+5140	Kategori
+5141	{0} {1}
+5142	Valideringsfund efter kategori: {0}
+5143	Vis valideringsproblemer i alle kategorier
+5144	Vis kun valideringsproblemer i {0}
+5145	Valideringen er annulleret · det seneste færdige resultat er bevaret
+5146	Kladder ({0})
+5147	Minimer vindue
+5148	Maksimer eller gendan vindue
+5149	Luk vindue
+5150	Sprog {0}
+5151	Bånd
+5152	Ingen markeret tekst
+5153	Understreger tekst, der er formateret direkte med en style-attribut eller en genereret formateringsklasse, til forskel fra tekst, der kun arver navngivne stile. Mærkerne kommer aldrig med i bogen.
+5154	Markerer den tekst, der er forskellig i de sammenlignede bøger. Når mærkerne slås fra, bevares sammenligningen, dens filtre og den valgte ændring; mærkerne kommer aldrig med i bogen.
+5155	Vil du fjerne {0} fra projektet?
+5156	Opdater poster fra Zotero
+5157	Linjehøjde
+5158	Vælg en originalbog eller PDF, som revisionen skal sammenlignes med
+5159	Rediger
+5160	Sammenlign
+5161	Læsning
+5162	Udskrift / sats
+5163	Struktur
+5164	Gennemgang / korrektur
+5165	Udgivelse
+5166	Stile / typografi
+5167	Referencer / forskning
+5168	Tilgængelighed
+5169	Automatisering
+5170	Arbejdsområdedesigner
+5171	Arbejdsområdet {0}
+5172	Arbejdsområdet {0} er allerede åbent.
+5173	Steder på listen i Find, hvor revisionen nævner {0}: {1}.
+5174	Ugyldig eller dobbelt søgekategori {0}.
+5175	Ugyldig eller dobbelt registrering i programmenuen for {0}.
+5176	Ugyldig eller dobbelt båndregistrering for {0}.
+5177	Registreringen af arbejdsområdet {0} mangler, er dobbelt eller er ugyldig.
+5178	Et arbejdsområde med navnet {0} eller med samme identitet er allerede gemt. Vil du erstatte det eller beholde begge under et nummereret navn?
+5179	Erstat
+5180	Behold begge
+5181	Tilbyd XHTML-navne, attributter, klasser, ID'er og links, mens du skriver et tag. Intet indsættes, før du vælger et forslag; {0}+Mellemrum viser altid forslag.
+5182	Første start på macOS: Kør BookProof.sh i Terminal. Denne build har ingen signatur med Apple Developer ID og er ikke notariseret. macOS kan beskrive et usigneret, hentet program som beskadiget. Startprogrammet kontrollerer alle programfiler i pakken og spørger derefter, før det ophæver karantænen for netop denne BookProof.app. Godkend kun en hentet kopi, hvis kilde du har tillid til. Efter godkendelsen kan BookProof.app åbnes på normal vis.
+5183	Profil
+5184	Sideopsætning
+5185	Indbinding
+5186	Kolonner
+5187	Forhåndsvisning
+5188	Indstillinger
+5189	Skrifttyper
+5190	Justering
+5191	Afstand
+5192	Tekstforløb
+5193	CSS og stile
+5194	Tekst
+5195	Heuristik
+5196	Struktur
+5197	Omform
+5198	Gennemgang
+5199	Omslag
+5200	Indhold og indeks
+5201	Kolumnetitler
+5202	Output
+5203	Ark og indbinding
+5204	Outputområde
+5205	Preflight
+5206	Udskriv
+5207	Vælg et andet omslagsbillede
+5208	Vis udskrift
+5209	Denne udgave omfatter ikke referenceværktøjer.
+5210	Denne udgave omfatter ikke Zotero.
+5211	Ugyldig eller dobbelt panelregistrering for {0}.
+5212	Dette panel er ikke installeret i denne udgave.
+5213	Sammenlign udgaver
+5214	Importer bibliografisk bibliotek
+5215	Stedsangivelser for referencer
+5216	Anvendte kilder
+5217	Opdater kildehenvisninger og litteraturliste
+5218	Kildekoordinater
+5219	Zotero-forbindelse
+5220	Forbindelse til Zoteros web-API
+5221	Grænsefladekataloget {0} har ingen tekst på {1}
+5222	EPUB 2 kræver, at spine peger på et NCX-element i manifestet.
+5223	EPUB 2's NCX skal indeholde et navigationskort med mindst én post.
+5224	EPUB 2 understøtter ikke disse XHTML-elementer: {0}.
+5225	EPUB 3 kræver præcis én post i manifestet med egenskaben nav.
+5226	EPUB 3-navigationsdokumentet skal indeholde et navigationselement af typen toc.
+5227	Disse EPUB-regler kræver en gyldig OPF-pakke.
+5228	De valgte regler kræver pakkeversion {0}. Fundet: {1}.
+5229	Importerede stilark skal gennemgås særskilt; indlejrede ressourcer hentes ikke.
+5230	En CSS-URL peger uden for bogen.
+5231	{0}: Undersøg reglerne for content/counter særskilt fra den leksikalske sammenligning.
+5232	Metadata: {0}
+5233	Ændret
+5234	Intet link tilbage til denne reference.
+5235	Manglende href
+5236	(intet ID)
+5237	Der kan ikke linkes til siden med et ID.
+5238	Føj aria-label eller title til sidemærket.
+5239	NOTE I ORIGINALEN\n{0}\n\nNOTE I REVISIONEN\n{1}
+5240	Pakkens metadata
+5241	{0} · kontroller mærkets placering
+5242	{0} · mærker: {1}. Adskilles efter dokument og ID.
+5243	Brudt fodnotereference
+5244	Brudt internt link
+5245	CSS skjuler indhold
+5246	CSS-import
+5247	CSS-fortolkning
+5248	Dobbelt ID
+5249	EPUB-indholdets kompatibilitet
+5250	EPUB-navigation
+5251	EPUB-pakkens version
+5252	Hændelseshandler
+5253	Eksekverbar URL
+5254	Ekstern CSS-ressource
+5255	Ekstern ressource
+5256	Fodnote tilføjet
+5257	Fodnoteankerets kontekst ændret
+5258	Fodnotetekster
+5259	Fodnotebetegnelse ændret
+5260	Fodnote flyttet
+5261	Fodnote flyttet ind i den løbende tekst
+5262	Fodnote flyttet ud af den løbende tekst
+5263	Fodnotereferencer
+5264	Fodnote fjernet
+5265	Fodnotetekst ændret
+5266	Genereret CSS-indhold
+5267	Skjult indhold
+5268	Import
+5269	Inline-stil
+5270	Manglende tilbagelink fra fodnote
+5271	Manglende stilark
+5272	Sidens kontekst ændret
+5273	Side-ID mangler
+5274	Sidebetegnelse ændret
+5275	Sidebetegnelse mangler
+5276	Mål i sidelisten er ikke et sidemærke
+5277	Sidemærke tilføjet
+5278	Sidemærke fjernet
+5279	Gentaget sidebetegnelse
+5280	Ikke-godkendt attribut
+5281	Ikke-godkendt klasse
+5282	Ikke-godkendt CSS-egenskab
+5283	Ikke-godkendt element
+5284	Ikke-godkendte metadata
+5285	Fodnote uden reference
+5286	FØR\n{0}\n\nEFTER\n{1}
+5287	Hele bogen
+5288	Ugyldig profil.
+5289	Den aktive valideringsprofil tillader ikke den kopierede inline-formatering.
+5290	{0} og yderligere {1}
+5291	Den aktive valideringsprofil tillader ikke {0}. Rediger kladderne, eller skift udtrykkeligt profil; kladderne er bevaret.
+5292	Hvis disse kladder anvendes, opstår der {0}. Ret kladderne; de er bevaret, og bogen er uændret.
+5293	Valideringsprofilen mangler {0}.
+5294	Den kopierede inline-formatering indeholder et element, der ikke understøttes.
+5295	Hver erstatningsrække skal have præcis tre kolonner adskilt af tabulatorer.
+5296	Ordet {0} har modstridende erstatninger for {1}.
+5297	Tegn på et afsnit for at tilføje blæk.
+5298	Angiv et gyldigt sprog, ét kildeord og en brugbar erstatning.
+5299	Ord, der skal holdes sammen med det næste, må ikke være tomme eller indeholde mellemrum.
+5300	Angiv et ord, der ikke er tomt, og som indeholder bogstaver.
+5301	Indstillingerne for typografirettelser er ugyldige.
+5302	Angiv et bogstaveligt mønster, der ikke er tomt, og en gyldig erstatning på formen gammel => ny.
+5303	Fundet tilbyder ikke denne erstatning.
+5304	Markér først den tekst, du vil knytte en anmærkning til.
+5305	Vælg mindst én bestemt rettelse før forhåndsvisning.
+5306	Vælg et gyldigt sprogtag til rettelser af anførselstegn, ordbinding eller OCR.
+5307	Systemets lager til legitimationsoplysninger afviste anmodningen eller kunne ikke udføre den.
+5308	Systemets lager til legitimationsoplysninger svarede ikke i tide.
+5309	Et navn på legitimationsoplysninger består af 1 til 64 ASCII-bogstaver, cifre, bindestreger, understregningstegn eller punktummer.
+5310	Dette system har intet sikkert lager til legitimationsoplysninger, så hemmeligheden blev ikke gemt.
+5311	Referencebiblioteket svarede i en form, som BookProof ikke kan læse.
+5312	Referencebiblioteket på skrivebordet læses kun fra denne computer.
+5313	Referencebibliotekets program svarer ikke på denne computer.
+5314	Mit bibliotek
+5315	Denne udbyder tilbyder ikke det referencebibliotek.
+5316	Zotero-API-nøglen har ikke tilladelse til at læse noget bibliotek.
+5317	En Zotero-API-nøgle består kun af bogstaver og cifre.
+5318	Zotero afviste API-nøglen. Den sendes ikke igen, før du opretter forbindelse med en gyldig nøgle.
+5319	Zotero har bedt BookProof om at vente, før der spørges igen. Prøv igen om et par minutter.
+5320	Der er ingen forbindelse til Zoteros web-API. Kontroller internetforbindelsen.
+5321	Tilslut
+5322	Afbryd
+5323	Kontroller igen
+5324	Leder efter Zotero på denne computer…
+5325	Zotero kører, og biblioteket kan læses.
+5326	Zotero kører ikke på denne computer.
+5327	Start Zotero 7 eller nyere, og kontroller igen.
+5328	Zotero kører, men lader ikke andre programmer læse biblioteket.
+5329	Åbn indstillingerne i Zotero, vælg Avanceret, slå ”Tillad andre programmer på denne computer at kommunikere med Zotero” til, og kontroller igen.
+5330	Denne version af Zotero svarer på en måde, som BookProof ikke kan læse.
+5331	Opdater Zotero eller BookProof, og kontroller igen.
+5332	Noget andet svarede dér, hvor Zotero lytter.
+5333	Luk det program, der bruger port 23119, eller genstart Zotero, og kontroller igen.
+5334	BookProof læser kun fra Zotero på denne computer og ændrer aldrig dit bibliotek. Når du afbryder forbindelsen, bevares alle poster og kildehenvisninger, der allerede er i et projekt.
+5335	Zotero er tilsluttet.
+5336	Forbindelsen til Zotero er afbrudt; gemte kildehenvisninger er uændrede.
+5337	Zotero Desktop kan kun tilsluttes i programmet til computeren.
+5338	Bibliotek
+5339	Samling
+5340	Alle elementer
+5341	Søg efter titel, ophav, år eller identifikator
+5342	Indlæs flere
+5343	Føj til projekt
+5344	Føj {0} til projekt
+5345	Viste poster: {0} af {1}.
+5346	Zotero svarer ikke. Viste poster, der er læst tidligere: {0} af {1}.
+5347	Zotero svarer ikke, og ingen tidligere læst post passer.
+5348	Ingen post passer.
+5349	{0} · i projektet
+5350	Tilslut først Zotero.
+5351	Zotero svarer ikke, og bibliotekerne er endnu ikke læst. Kontroller forbindelsen.
+5352	Poster føjet til projektet: {0}; allerede dér: {1}; ændret i Zotero og overladt til Opdater fra Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero på nettet
+5355	{0} ({1})
+5356	Zotero afviste nøglen. Viste poster, der er læst tidligere: {0} af {1}.
+5357	Zotero har bedt BookProof om at vente. Viste poster, der er læst tidligere: {0} af {1}.
+5358	Zotero kan ikke læses nu, og ingen tidligere læst post passer.
+5359	Opret en nøgle på zotero.org/settings/keys, som må læse dit bibliotek og de grupper, du citerer fra, og sæt den ind her. Skriveadgang er ikke nødvendig.
+5360	Zotero-API-nøgle
+5361	En Zotero-API-nøgle består kun af bogstaver og cifre.
+5362	Spørger Zotero, hvad denne nøgle må læse…
+5363	Zoteros web-API er tilsluttet som {0}.
+5364	Zotero afviste denne nøgle: Den er forkert, tilbagekaldt eller må ikke læse noget bibliotek. Den sendes ikke igen; opret forbindelse med en gyldig nøgle.
+5365	Zotero har bedt BookProof om at vente, før der spørges igen. Tidligere læste poster er stadig tilgængelige; opdater om et par minutter.
+5366	Der er ingen forbindelse til Zoteros web-API. Tidligere læste poster er stadig tilgængelige; opdater, når der er forbindelse igen.
+5367	Zoteros web-API svarede på en måde, som BookProof ikke kan læse.
+5368	Zoteros web-API er ikke tilsluttet.
+5369	Husk nøglen på denne enhed
+5370	Denne enhed har intet sikkert lager til legitimationsoplysninger, som BookProof kan bruge, så nøglen huskes ikke: Den bevares kun, indtil BookProof lukkes, og skrives aldrig til disken.
+5371	En husket nøgle opbevares i systemets sikre lager til legitimationsoplysninger (Credential Manager, Keychain eller Secret Service), indtil du afbryder forbindelsen, og sendes kun til Zotero, når du opdaterer. Ellers bevares nøglen kun, indtil BookProof lukkes.
+5372	Ingen Secret Service (f.eks. GNOME Keyring eller KWallet) svarer via secret-tool i denne session, så nøglen huskes ikke: Den bevares kun, indtil BookProof lukkes, og skrives aldrig til disken.
+5373	BookProof læser kun dine Zotero-biblioteker. Programmet sender aldrig tekst fra bogen og ændrer aldrig dit bibliotek. Når du afbryder forbindelsen, fjernes nøglen, og alle poster og kildehenvisninger, der allerede er i et projekt, bevares.
+5374	En nøgle til Zoteros web-API er husket på denne enhed. Opdater for at oprette forbindelse med den.
+5375	Nøglen huskes på denne enhed, indtil du afbryder forbindelsen.
+5376	Systemets lager til legitimationsoplysninger afviste at gemme nøglen, så den huskes ikke og gælder kun, indtil BookProof lukkes.
+5377	Systemets lager til legitimationsoplysninger afviste at udlevere den huskede nøgle, så intet blev sendt til Zotero. Tillad adgang, og opdater igen, eller opret forbindelse med en nøgle.
+5378	Forbindelsen til Zoteros web-API er afbrudt, men systemets lager til legitimationsoplysninger afviste at fjerne nøglen. BookProof bruger den ikke igen; fjern posten ”{0}” dér.
+5379	Forbindelsen til Zoteros web-API er afbrudt, og nøglen er fjernet; gemte kildehenvisninger er uændrede.
+5380	Der er ikke gemt nogen nøgle til Zoteros web-API. Opret forbindelse med en nøgle.
+5381	Tilslut først Zoteros web-API.
+5382	Zoteros web-API kan kun tilsluttes i programmet til computeren.
+5383	Projektet har ingen poster, der er læst fra Zotero.
+5384	Ændret i Zotero: {0}; uændret: {1}; ikke længere i deres bibliotek: {2}; ikke læst: {3}. Opdater erstatter kun de ændrede poster som ét trin, der kan fortrydes, og beholder de andre, som de er gemt.
+5385	Projektets poster
+5386	Opdater
+5387	Opdater {0}
+5388	ændret i Zotero: {0}
+5389	uændret
+5390	ikke længere i sit Zotero-bibliotek; den gemte post bevares
+5391	ikke læst, fordi biblioteket ikke kunne læses; den gemte post bevares
+5392	Poster opdateret fra Zotero: {0}; ikke længere dér: {1}, ikke læst: {2}, begge beholdt, som de er gemt. Opdater gengiver kildehenvisningerne igen.
+5393	type
+5394	titel
+5395	dato
+5396	udgave
+5397	sprog
+5398	overordnet publikation
+5399	ophav
+5400	version

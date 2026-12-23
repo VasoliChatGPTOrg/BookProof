@@ -1,0 +1,300 @@
+301	De fragment-ID is niet eenduidig in de huidige doelbron: {0}
+302	De fragment-ID ontbreekt in de huidige doelbron: {0}
+303	Dit boekbestand is alleen-lezen: {0}
+304	De bron declareert de codering “{0}”, die BookProof niet kan lezen. Sla het bestand op als UTF-8 of declareer een ondersteunde codering. Er is niets geïmporteerd.
+305	Gebruik een expliciete lokale verwijzing zonder witruimte aan het begin of einde.
+306	XHTML-hoofdelement
+307	XHTML-syntaxis
+308	XML-syntaxis
+309	{0} Regel {1}, positie {2}.
+310	De begintag '{0}' op regel {1}, positie {2} komt niet overeen met de eindtag van '{3}'.
+311	Onverwacht einde van het bestand. De volgende elementen zijn niet gesloten: {0}.
+312	Onverwacht einde van het bestand bij het verwerken van {0}.
+313	'{0}' is een onverwacht symbool. Verwacht wordt '{1}' of '{2}'.
+314	'{0}' is een onverwacht symbool. Verwacht wordt '{1}'.
+315	'{0}' is een onverwacht symbool. Verwacht wordt witruimte.
+316	'{0}', hexadecimale waarde {1}, is een ongeldig teken in een attribuut.
+317	'{0}', hexadecimale waarde {1}, is een ongeldig teken.
+318	Een naam kan niet beginnen met het teken '{0}', hexadecimale waarde {1}.
+319	Het teken '{0}', hexadecimale waarde {1}, mag niet in een naam voorkomen.
+320	']]>' is niet toegestaan in tekengegevens.
+321	'{0}' is een dubbele attribuutnaam.
+322	'{0}' is een niet-gedeclareerd voorvoegsel.
+323	Verwijzing naar de niet-gedeclareerde entiteit '{0}'.
+324	Er is een fout opgetreden bij het verwerken van EntityName.
+325	Ongeldige syntaxis voor een hexadecimale numerieke entiteitsverwijzing.
+326	Ongeldige syntaxis voor een decimale numerieke entiteitsverwijzing.
+327	Er zijn meerdere hoofdelementen.
+328	Het hoofdelement ontbreekt.
+329	De gegevens op het hoofdniveau zijn ongeldig.
+330	Onverwachte eindtag.
+331	Er is een niet-afgesloten letterlijke tekenreeks.
+332	Een XML-opmerking mag geen '--' bevatten en '-' mag niet het laatste teken zijn.
+333	Onverwachte XML-declaratie. De XML-declaratie moet het eerste knooppunt in het document zijn en er mag geen witruimte voor staan.
+334	Om veiligheidsredenen is een DTD niet toegestaan in dit XML-document. Als u DTD-verwerking wilt inschakelen, stelt u de eigenschap DtdProcessing van XmlReaderSettings in op Parse en geeft u de instellingen door aan de methode XmlReader.Create.
+335	Ongeldig teken in de opgegeven codering.
+336	Ongeldige naamruimtedeclaratie.
+337	Versienummer '{0}' is ongeldig.
+338	Het proces heeft geen toegang tot het bestand '{0}' omdat het door een ander proces wordt gebruikt.
+339	Kan het bestand '{0}' niet vinden.
+340	Kan een deel van het pad '{0}' niet vinden.
+341	De toegang tot het pad '{0}' is geweigerd.
+342	Het bestand '{0}' bestaat al.
+343	Het pad '{0}' of een onderdeel ervan is te lang.
+344	Alleen-lezen bestandssysteem: '{0}'
+345	Er is onvoldoende schijfruimte voor '{0}'.
+346	Er is onvoldoende schijfruimte.
+347	Kan niet voorbij het einde van de stream lezen.
+348	Een lokale bestandsheader is beschadigd.
+349	Kan de record End of Central Directory niet vinden.
+350	De CRC32-controlesom van de uitgepakte gegevens komt niet overeen met de verwachte waarde uit het archief.
+351	Het archiefitem is gecomprimeerd met een niet-ondersteunde compressiemethode.
+352	Ongeldig patroon '{0}' op positie {1}. {2}
+353	Te weinig haakjes sluiten.
+354	Te veel haakjes sluiten.
+355	Er staat niets voor de kwantor '{0}'.
+356	Geneste kwantor '{0}'.
+357	Niet-afgesloten verzameling [].
+358	Bereik [x-y] in omgekeerde volgorde.
+359	Klasse \\{0} mag niet in een tekenbereik staan.
+360	Ongeldige {{x,y}} met x > y.
+361	Kwantoren en nummers van opnamegroepen mogen niet groter zijn dan Int32.MaxValue.
+362	Ongeldige \\ aan het einde van het patroon.
+363	Onbekende escapereeks \\{0}.
+364	Onvoldoende of ongeldige hexadecimale cijfers.
+365	Onbekende eigenschap '{0}'.
+366	Verwijzing naar het niet-gedefinieerde groepsnummer {0}.
+367	Verwijzing naar de niet-gedefinieerde groepsnaam '{0}'.
+368	Ongeldige groepsnaam: groepsnamen moeten met een woordteken beginnen.
+369	Onbekende groeperingsconstructie.
+370	Er is een time-out opgetreden in de Regex-engine bij het vergelijken van een patroon met een invoertekenreeks. Dit kan vele oorzaken hebben, zoals zeer grote invoer of overmatig terugzoeken door geneste kwantoren, terugverwijzingen en andere factoren.
+371	Kan de bytes {0} op index {1} niet van de opgegeven codetabel naar Unicode omzetten.
+372	Gemeld door het systeem: {0}
+373	Central Directory is beschadigd.
+374	Het in End Of Central Directory verwachte aantal items komt niet overeen met het aantal items in Central Directory.
+375	De offset naar Central Directory past niet in een Int64.
+376	Gesplitste archieven en archieven over meerdere schijven worden niet ondersteund.
+377	Voor versleutelde items is een wachtwoord nodig.
+378	Vergelijking
+379	Terug naar editor
+380	2 bronnen
+381	3 bronnen
+382	Bronnen
+383	Groepsbeoordeling
+384	Bestand kiezen…
+385	Broneigenschappen
+386	Bron verwijderen
+387	Originele OCR
+388	Huidige EPUB
+389	Gescande PDF
+390	Stijlvergelijking
+391	HTML-structuur
+392	Vergelijkingsopties
+393	Eerste wijziging
+394	Laatste wijziging
+395	Alle wijzigingen
+396	Bevestigd
+397	Hersteld
+398	Overgeslagen
+399	Status wijzigen
+400	Opmaak
+401	Typen
+402	Zichtbare wijzigingen
+403	Beoordelingsrapport
+404	Groep
+405	Regel voor regel lezen
+406	Zichtbare referentiebronnen
+407	Origineel als referentie weergeven
+408	Gescande PDF als referentie weergeven
+409	Houd minstens één referentiebron zichtbaar.
+410	Het origineel is niet in beeld. Het blijft gekoppeld en de vergelijking verandert niet.
+411	Het origineel is weer in beeld.
+412	De gescande PDF is niet in beeld. Deze blijft met de uitlijning gekoppeld.
+413	De gescande PDF is in beeld.
+414	Koppel een origineel voordat u het weergeeft.
+415	Koppel een gescande PDF voordat u die weergeeft.
+416	Open de werkruimte Vergelijken om de zichtbare referentiebronnen te kiezen.
+417	Annuleren
+418	De indelingswaarde moet een eindig positief getal zijn: {0}
+419	Sluiten
+420	Overgenomen
+421	Voorbeeld
+422	Opslaan
+423	Ga naar
+424	Gebruik van de geselecteerde stijl
+425	Importeren…
+426	{0} · {1}
+427	Toepassen
+428	[vaste spatie]
+429	Kies de toe te passen vervangingen
+430	Bronpositie {0}: {1} · {2} → {3}
+431	Huidige HTML
+432	Invoegen
+433	Taal
+434	Niet opgegeven
+435	Huidige sectie
+436	Hele boek
+437	Exporteren…
+438	Voorgestelde wijzigingen: {0}
+439	Selectie
+440	Centreren
+441	Links uitlijnen
+442	Rechts uitlijnen
+443	Op concepten toepassen
+444	EPUB exporteren
+445	Open eerst een revisie-EPUB.
+446	Naam wijzigen
+447	Validatie
+448	Uitlijning
+449	Betrokken bestanden
+450	Fout
+451	Waarschuwing
+452	cursief
+453	Plakken met opties
+454	Origineel
+455	Revisie
+456	Concept
+457	Bewerkbaar
+458	Alleen-lezen
+459	Voetnoten
+460	{0} · {1} · {2} · {3}
+461	Tekst
+462	{0} · {1} · {2}
+463	Ongeldige concepten uitgesloten ({0})
+464	Opties
+465	Wijzigingen
+466	Elementen verplaatsen
+467	CSS-transformatieregels
+468	HTML-transformatieregels
+469	Teksttransformatieregels
+470	CSS
+471	Element
+472	Opmaak
+473	Alinea
+474	Stijl
+475	Typografie
+476	Meer groepen
+477	Volgende galerie-items
+478	Vorige galerie-items
+479	Inspringing in kolommen
+480	Linkermarge
+481	Regelafstand
+482	Rechtermarge
+483	{0} {1}
+484	Uit
+485	Aan
+486	{0} · {1}
+487	EPUB p. {0}
+488	Beoordelen
+489	Elk HTML-bestand heeft een eigen editor en een eigen concept. Selecteren, typen, plakken en alineabewerkingen blijven binnen dat bestand. Voor het samenvoegen of splitsen van EPUB-bestanden is een afzonderlijke structuuropdracht nodig, die hier niet beschikbaar is.
+490	Meer tabbladen
+491	Donker
+492	Licht
+493	Inhoud
+494	geen boek geselecteerd
+495	Passend op breedte
+496	Correcties toegepast op het concept van de Revisie: {0}.
+497	De bron, de selectie of het profiel is gewijzigd terwijl de correcties open waren. Uw nieuwere bewerkingen zijn behouden.
+498	Selecteer het bijbehorende object in het document.
+499	Huidige XHTML
+500	Aan
+501	Uit
+502	Niet-toegepaste bewerkingen zijn niet meegenomen.
+503	Een woord opzoeken door erop te klikken
+504	Klik op een woord om het op te zoeken of druk op F2 om de tekst te bewerken.
+505	Bij klikken
+506	Taal van woordenboek
+507	Auto
+508	Woord opzoeken in woordenboek
+509	Zoekt het woord op in de woordenboeken die voor de taal ervan zijn geïmporteerd. Alleen die bestanden worden gelezen; het woord wordt alleen naar wiktionary.org verzonden als u op Openen in Wiktionary klikt. Een woord dat in een woordenboek ontbreekt, is geen fout. Een woordenboek dat u toevoegt, krijgt de taal uit het veld Taal.
+510	Woord
+511	Opzoeken
+512	Artikelen
+513	Geïmporteerde woordenboeken
+514	Woordenboek toevoegen…
+515	Woordenboek verwijderen
+516	Gevonden artikelen voor “{1}”: {0}.
+517	Geen enkel geïmporteerd woordenboek van deze taal bevat “{0}”. Dat betekent niet dat het woord fout is.
+518	Niet alle woordenboeken konden worden geraadpleegd.
+519	Er is geen woordenboek geïmporteerd voor deze taal ({0}). Voeg een StarDict-woordenboek toe om woorden op te zoeken.
+520	taal niet ingesteld
+521	Typ een woord of plaats de cursor in een woord voordat u het opzoekvenster opent.
+522	{0} — {1} ({2})\n{3}
+523	exact
+524	andere hoofdletters
+525	woordvorm
+526	ander schrift
+527	{0} · {1} · trefwoorden: {2}
+528	{0} — kan niet worden gelezen: {1}
+529	Het woordenboek “{0}” is toegevoegd (trefwoorden: {1}).
+530	{0} is uit de lijst met woordenboeken verwijderd; de bestanden zijn ongemoeid gelaten.
+531	Het geselecteerde woordenboek is gewijzigd. Bekijk de bijgewerkte lijst en probeer het opnieuw.
+532	De lijst met woordenboeken kan niet worden opgeslagen.
+533	Een StarDict-woordenboek (.ifo) importeren
+534	Het woordenboek is niet toegevoegd: {0}
+535	Openen in Wiktionary
+536	Opent de pagina van het woord op wiktionary.org in uw browser. Het woord wordt alleen verzonden als u op deze knop klikt.
+537	De pagina van het woord op {0} is in de browser geopend.
+538	De browser kan niet worden geopend voor {0}; er is niets verzonden.
+539	Woord naast de tekst opzoeken
+540	Markeren
+541	Woord opzoeken
+542	Woordenboekinstellingen
+543	Notitie toevoegen
+544	{0} · {1}
+545	Alleen de geïmporteerde woordenboeken worden gelezen. Het woord wordt alleen verzonden als u Wiktionary opent.
+546	Woordenboek
+547	Bewerk deze alinea in Code om de XHTML-opmaakcode te behouden.
+548	De geselecteerde alinea bestaat niet meer.
+549	Een vervanging kan niet over de grenzen van XHTML-bestanden heen gaan. Vervang in elk bestand afzonderlijk.
+550	EPUB-pagina {0}
+551	 · #{0}
+552	Open eerst een bewerkbare revisie-EPUB.
+553	Overlappende of ongeldige vervangingsbereiken in {0}
+554	Overlappende bereiken van weergegeven tekst in {0}
+555	Regex-vervangingen met opnamegroepen of context worden niet ondersteund in de vervangende tekst. Gebruik een letterlijke vervanging zonder $1, ${{name}}, $&, $$ of verwante vervangingssyntaxis.
+556	Zoeken in weergegeven tekst
+557	Een vervanging kan een Unicode-teken niet splitsen. Pas de regex aan zodat die volledige tekens vindt.
+558	Vervangen is alleen mogelijk in bewerkbare inhoud van de revisie.
+559	Selecteer eerst een zoekresultaat in de revisie.
+560	Het bereik van de weergegeven tekst kan niet veilig aan de bron worden gekoppeld. Voer Zoeken opnieuw uit.
+561	De revisie is gewijzigd. Geef het voorbeeld van de vervanging opnieuw weer.
+562	De bron is gewijzigd. Er is niets vervangen; geef het voorbeeld opnieuw weer: {0}
+563	De bron is sinds het zoeken gewijzigd. Voer Zoeken opnieuw uit: {0}
+564	Deze overeenkomst in de weergegeven tekst bevat een gegenereerd scheidingsteken of een niet-ondersteunde of gedeeltelijke tekstgrens. Selecteer volledige tekst binnen één bestand en probeer het opnieuw.
+565	Actieve bron.
+566	{0} · {1} · {2} · {3}
+567	Verticale stippellijnen geven inhoud zonder tegenhanger aan. Horizontale stippellijnen geven ruimte aan die is toegevoegd om overeenkomende tekst uit te lijnen.
+568	Boekafbeelding
+569	Bekijk de afbeeldingsverwijzing voor {0} in Code.
+570	Deze pagina heeft geen tekst of afbeelding waarop inkt kan staan.
+571	Inkt op de pagina
+572	Kan {0} niet weergeven.
+573	Open het element <{0}> in Code om de inhoud ervan te bekijken.
+574	Tekst van de alinea
+575	Bereiken met directe opmaak: {0}
+576	Liniaal van de documentweergave in CSS-pixels
+577	Niet-toegepast concept.
+578	Klik op de plaats waar u wilt typen of druk op F2 om de geselecteerde tekst te bewerken.
+579	Selecteer deze afbeelding en gebruik daarna Afbeelding invoegen of bewerken om de bron en de toegankelijke beschrijving te wijzigen.
+580	{0} · dikte {1} · breedte {2} · {3} · glyphs: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	schuin
+583	rechtop
+584	{0} × {1} pixels
+585	Ongeldig niet-toegepast concept.
+586	Geen voorbeeld voor dit soort boekbestand.
+587	Openen in Code
+588	Selecteer en kopieer tekst. Deze bron kan niet worden gewijzigd.
+589	Breedte van de bronkolommen {0} en {1} wijzigen
+590	Grootte van de deelvensters Code en Ontwerp wijzigen
+591	Grootte van de twee documentweergaven wijzigen
+592	Sleep of gebruik Pijl-links en Pijl-rechts om de grootte te wijzigen. Druk op Home of dubbelklik om de deelvensters even groot te maken.
+593	Sleep of gebruik Pijl-omhoog en Pijl-omlaag om de grootte te wijzigen. Druk op Home of dubbelklik om de deelvensters even groot te maken.
+594	Sleep of gebruik Pijl-links en Pijl-rechts om de grootte te wijzigen. Druk op Home of dubbelklik om alle bronkolommen even breed te maken.
+595	{0} · {1}
+596	Geen voorbeeld: deze bytes zijn geen leesbaar lettertype.
+597	Geen voorbeeld: deze bytes zijn geen leesbare afbeelding.
+598	Bewerkingen wijzigen het concept van de revisie. Toepassen, Opslaan en Exporteren overschrijven nooit de originele bron.
+599	Ongeldig concept
+600	Ongeldige bron

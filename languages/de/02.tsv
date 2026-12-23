@@ -1,0 +1,300 @@
+301	Die Fragment-ID ist im aktuellen Zielquelltext mehrdeutig: {0}
+302	Die Fragment-ID fehlt im aktuellen Zielquelltext: {0}
+303	Diese Ressource ist schreibgeschützt: {0}
+304	Der Quelltext gibt die Codierung „{0}“ an, die BookProof nicht lesen kann. Speichern Sie die Datei als UTF-8 oder geben Sie eine unterstützte Codierung an. Es wurde nichts importiert.
+305	Verwenden Sie einen ausdrücklichen lokalen Verweis ohne Leerraum am Anfang oder Ende.
+306	XHTML-Wurzelelement
+307	XHTML-Syntax
+308	XML-Syntax
+309	{0} Zeile {1}, Position {2}.
+310	Das Start-Tag „{0}“ in Zeile {1}, Position {2} stimmt nicht mit dem End-Tag „{3}“ überein.
+311	Unerwartetes Dateiende. Die folgenden Elemente sind nicht geschlossen: {0}.
+312	Unerwartetes Dateiende beim Analysieren von {0}.
+313	„{0}“ ist ein unerwartetes Token. Erwartet wird „{1}“ oder „{2}“.
+314	„{0}“ ist ein unerwartetes Token. Erwartet wird „{1}“.
+315	„{0}“ ist ein unerwartetes Token. Erwartet wird Leerraum.
+316	„{0}“, hexadezimaler Wert {1}, ist in Attributen kein gültiges Zeichen.
+317	„{0}“, hexadezimaler Wert {1}, ist kein gültiges Zeichen.
+318	Ein Name darf nicht mit dem Zeichen „{0}“, hexadezimaler Wert {1}, beginnen.
+319	Das Zeichen „{0}“, hexadezimaler Wert {1}, darf in einem Namen nicht vorkommen.
+320	„]]>“ ist in Zeichendaten nicht zulässig.
+321	„{0}“ ist ein doppelter Attributname.
+322	„{0}“ ist ein nicht deklariertes Präfix.
+323	Verweis auf die nicht deklarierte Entität „{0}“.
+324	Fehler beim Analysieren von EntityName.
+325	Ungültige Syntax für einen hexadezimalen numerischen Entitätsverweis.
+326	Ungültige Syntax für einen dezimalen numerischen Entitätsverweis.
+327	Es sind mehrere Wurzelelemente vorhanden.
+328	Das Wurzelelement fehlt.
+329	Die Daten auf der Wurzelebene sind ungültig.
+330	Unerwartetes End-Tag.
+331	Eine Zeichenfolge ist nicht abgeschlossen.
+332	Ein XML-Kommentar darf nicht „--“ enthalten, und „-“ darf nicht das letzte Zeichen sein.
+333	Unerwartete XML-Deklaration. Die XML-Deklaration muss der erste Knoten im Dokument sein, und davor darf kein Leerraum stehen.
+334	Aus Sicherheitsgründen ist eine DTD in diesem XML-Dokument nicht zulässig. Um die DTD-Verarbeitung zu aktivieren, setzen Sie die Eigenschaft DtdProcessing von XmlReaderSettings auf Parse und übergeben Sie die Einstellungen an die Methode XmlReader.Create.
+335	Ungültiges Zeichen in der angegebenen Codierung.
+336	Ungültige Namensraumdeklaration.
+337	Die Versionsnummer „{0}“ ist ungültig.
+338	Auf die Datei „{0}“ kann nicht zugegriffen werden, da sie von einem anderen Prozess verwendet wird.
+339	Die Datei „{0}“ wurde nicht gefunden.
+340	Ein Teil des Pfads „{0}“ wurde nicht gefunden.
+341	Der Zugriff auf den Pfad „{0}“ wurde verweigert.
+342	Die Datei „{0}“ ist bereits vorhanden.
+343	Der Pfad „{0}“ oder ein Bestandteil davon ist zu lang.
+344	Schreibgeschütztes Dateisystem: „{0}“
+345	Auf dem Datenträger ist nicht genügend Speicherplatz für „{0}“ vorhanden.
+346	Auf dem Datenträger ist nicht genügend Speicherplatz vorhanden.
+347	Über das Ende des Datenstroms hinaus kann nicht gelesen werden.
+348	Ein lokaler Dateiheader ist beschädigt.
+349	Der Eintrag für das Ende des zentralen Verzeichnisses wurde nicht gefunden.
+350	Die CRC32-Prüfsumme der extrahierten Daten stimmt nicht mit dem erwarteten Wert aus dem Archiv überein.
+351	Der Archiveintrag wurde mit einem nicht unterstützten Verfahren komprimiert.
+352	Ungültiges Muster „{0}“ an Position {1}. {2}
+353	Es fehlen schließende Klammern „)“.
+354	Zu viele schließende Klammern „)“.
+355	Vor dem Quantifizierer „{0}“ steht nichts.
+356	Verschachtelter Quantifizierer „{0}“.
+357	Nicht abgeschlossene Zeichenmenge [].
+358	Bereich [x-y] in umgekehrter Reihenfolge.
+359	Die Klasse \\{0} darf nicht in einem Zeichenbereich stehen.
+360	Unzulässiges {{x,y}} mit x > y.
+361	Zahlen von Quantifizierern und Erfassungsgruppen dürfen höchstens Int32.MaxValue betragen.
+362	Unzulässiges \\ am Ende des Musters.
+363	Unbekannte Escapesequenz \\{0}.
+364	Zu wenige oder ungültige hexadezimale Ziffern.
+365	Unbekannte Eigenschaft „{0}“.
+366	Verweis auf die nicht definierte Gruppennummer {0}.
+367	Verweis auf den nicht definierten Gruppennamen „{0}“.
+368	Ungültiger Gruppenname: Gruppennamen müssen mit einem Wortzeichen beginnen.
+369	Unbekanntes Gruppierungskonstrukt.
+370	Zeitüberschreitung der Regex-Engine beim Abgleich eines Musters mit einer Eingabezeichenfolge. Mögliche Ursachen sind unter anderem sehr große Eingaben oder übermäßiges Backtracking durch verschachtelte Quantifizierer und Rückverweise.
+371	Die Bytes {0} am Index {1} können nicht aus der angegebenen Codepage in Unicode umgewandelt werden.
+372	Vom System gemeldet: {0}
+373	Das zentrale Verzeichnis ist beschädigt.
+374	Die am Ende des zentralen Verzeichnisses angegebene Anzahl der Einträge stimmt nicht mit der Anzahl der Einträge im zentralen Verzeichnis überein.
+375	Der Offset zum zentralen Verzeichnis passt nicht in einen Int64.
+376	Geteilte oder auf mehrere Datenträger verteilte Archive werden nicht unterstützt.
+377	Für verschlüsselte Einträge ist ein Passwort erforderlich.
+378	Vergleich
+379	Zurück zum Editor
+380	2-Wege
+381	3-Wege
+382	Quellen
+383	Stapelprüfung
+384	Datei auswählen…
+385	Quelleneigenschaften
+386	Quelle entfernen
+387	Original-OCR
+388	Aktuelles EPUB
+389	Gescanntes PDF
+390	Formatvergleich
+391	HTML-Struktur
+392	Vergleichsoptionen
+393	Erste Änderung
+394	Letzte Änderung
+395	Alle Änderungen
+396	Bestätigt
+397	Wiederhergestellt
+398	Übersprungen
+399	Änderungsstatus
+400	Formatierung
+401	Typen
+402	Sichtbare Änderungen
+403	Prüfbericht
+404	Stapel
+405	Zeilenweises Lesen
+406	Sichtbare Vergleichsquellen
+407	Original als Vergleichsquelle anzeigen
+408	Gescanntes PDF als Vergleichsquelle anzeigen
+409	Lassen Sie mindestens eine Vergleichsquelle sichtbar.
+410	Das Original ist ausgeblendet. Es bleibt angehängt und der Vergleich ist unverändert.
+411	Das Original ist wieder eingeblendet.
+412	Das gescannte PDF ist ausgeblendet. Es bleibt mit seiner Ausrichtung angehängt.
+413	Das gescannte PDF ist eingeblendet.
+414	Hängen Sie ein Original an, bevor Sie es anzeigen.
+415	Hängen Sie ein gescanntes PDF an, bevor Sie es anzeigen.
+416	Öffnen Sie den Arbeitsbereich „Vergleichen“, um seine sichtbaren Vergleichsquellen auszuwählen.
+417	Abbrechen
+418	Die Layoutressource muss eine endliche positive Zahl sein: {0}
+419	Schließen
+420	Geerbt
+421	Vorschau
+422	Speichern
+423	Gehe zu
+424	Verwendungen des ausgewählten Formats
+425	Importieren…
+426	{0} · {1}
+427	Anwenden
+428	[geschütztes Leerzeichen]
+429	Anzuwendende Ersetzungen auswählen
+430	Quelltextposition {0}: {1} · {2} → {3}
+431	Aktuelles HTML
+432	Einfügen
+433	Sprache
+434	Nicht angegeben
+435	Aktueller Abschnitt
+436	Gesamtes Buch
+437	Exportieren…
+438	Vorgeschlagene Änderungen: {0}
+439	Auswahl
+440	Zentriert ausrichten
+441	Linksbündig ausrichten
+442	Rechtsbündig ausrichten
+443	Auf Entwürfe anwenden
+444	EPUB exportieren
+445	Öffnen Sie zuerst ein Revisions-EPUB.
+446	Umbenennen
+447	Validierung
+448	Ausrichtung
+449	Betroffene Dateien
+450	Fehler
+451	Warnung
+452	kursiv
+453	Einfügen mit Optionen
+454	Original
+455	Revision
+456	Entwurf
+457	Bearbeitbar
+458	Schreibgeschützt
+459	Fußnoten
+460	{0} · {1} · {2} · {3}
+461	Text
+462	{0} · {1} · {2}
+463	Ungültige Entwürfe ausgeschlossen ({0})
+464	Optionen
+465	Änderungen
+466	Elemente verschieben
+467	CSS-Umwandlungsregeln
+468	HTML-Umwandlungsregeln
+469	Textumwandlungsregeln
+470	CSS
+471	Element
+472	Formatierung
+473	Absatz
+474	Format
+475	Typografie
+476	Weitere Gruppen
+477	Nächste Katalogeinträge
+478	Vorherige Katalogeinträge
+479	Einzugsbreite in Spalten
+480	Linker Rand
+481	Zeilenabstand
+482	Rechter Rand
+483	{0} {1}
+484	Aus
+485	Ein
+486	{0} · {1}
+487	EPUB-S. {0}
+488	Prüfen
+489	Jede HTML-Ressource hat ihren eigenen Editor und Entwurf. Auswahl, Eingabe, Einfügen und Absatzänderungen bleiben innerhalb dieser Datei. Das Verbinden oder Teilen von EPUB-Dateien erfordert einen eigenen Strukturbefehl und ist hier nicht verfügbar.
+490	Weitere Tabs
+491	Dunkel
+492	Hell
+493	Inhalt
+494	kein Buch ausgewählt
+495	Breite anpassen
+496	Auf den Revisionsentwurf angewendete Korrekturen: {0}.
+497	Quelltext, Auswahl oder Profil wurden geändert, während die Korrekturen geöffnet waren. Ihre neueren Änderungen sind erhalten geblieben.
+498	Wählen Sie das entsprechende Objekt im Dokument aus.
+499	Aktuelles XHTML
+500	Ein
+501	Aus
+502	Nicht angewendete Änderungen sind nicht enthalten.
+503	Wort beim Anklicken nachschlagen
+504	Klicken Sie auf ein Wort, um es nachzuschlagen, oder drücken Sie F2, um den Text zu bearbeiten.
+505	Bei Klick
+506	Wörterbuchsprache
+507	Auto
+508	Wort im Wörterbuch nachschlagen
+509	Schlägt das Wort in den für seine Sprache importierten Wörterbüchern nach. Nur diese Dateien werden gelesen; das Wort wird erst an wiktionary.org gesendet, wenn Sie auf „In Wiktionary öffnen“ klicken. Ein Wort, das in einem Wörterbuch fehlt, ist kein Fehler. Einem hinzugefügten Wörterbuch wird die Sprache aus dem Feld „Sprache“ zugewiesen.
+510	Wort
+511	Nachschlagen
+512	Artikel
+513	Importierte Wörterbücher
+514	Wörterbuch hinzufügen…
+515	Wörterbuch entfernen
+516	Gefundene Artikel zu „{1}“: {0}.
+517	Kein importiertes Wörterbuch dieser Sprache enthält „{0}“. Das Wort ist deshalb nicht falsch.
+518	Es konnten nicht alle Wörterbücher durchsucht werden.
+519	Für diese Sprache ({0}) ist kein Wörterbuch importiert. Fügen Sie ein StarDict-Wörterbuch hinzu, um Wörter nachzuschlagen.
+520	Sprache nicht festgelegt
+521	Geben Sie ein Wort ein oder setzen Sie den Textcursor in ein Wort, bevor Sie das Nachschlagen öffnen.
+522	{0} – {1} ({2})\n{3}
+523	exakt
+524	andere Groß-/Kleinschreibung
+525	Wortform
+526	andere Schrift
+527	{0} · {1} · Stichwörter: {2}
+528	{0} – nicht lesbar: {1}
+529	Das Wörterbuch „{0}“ wurde hinzugefügt (Stichwörter: {1}).
+530	{0} wurde aus der Wörterbuchliste entfernt; die Dateien bleiben unberührt.
+531	Das ausgewählte Wörterbuch wurde geändert. Prüfen Sie die aktualisierte Liste und versuchen Sie es erneut.
+532	Die Wörterbuchliste konnte nicht gespeichert werden.
+533	StarDict-Wörterbuch (.ifo) importieren
+534	Das Wörterbuch wurde nicht hinzugefügt: {0}
+535	In Wiktionary öffnen
+536	Öffnet die Seite des Wortes auf wiktionary.org in Ihrem Browser. Das Wort wird nur gesendet, wenn Sie auf diese Schaltfläche klicken.
+537	Die Seite des Wortes auf {0} wurde im Browser geöffnet.
+538	Der Browser konnte für {0} nicht geöffnet werden; es wurde nichts gesendet.
+539	Wort neben dem Text nachschlagen
+540	Markieren
+541	Wort nachschlagen
+542	Wörterbucheinstellungen
+543	Notiz hinzufügen
+544	{0} · {1}
+545	Nur die importierten Wörterbücher werden gelesen. Das Wort wird nur gesendet, wenn Sie Wiktionary öffnen.
+546	Wörterbuch
+547	Bearbeiten Sie diesen Absatz in Code, um sein XHTML-Markup zu erhalten.
+548	Der ausgewählte Absatz ist nicht mehr vorhanden.
+549	Eine Ersetzung kann nicht über die Grenzen einer XHTML-Datei hinausgehen. Ersetzen Sie in jeder Datei einzeln.
+550	EPUB-Seite {0}
+551	 · #{0}
+552	Öffnen Sie zuerst ein bearbeitbares Revisions-EPUB.
+553	Überlappende oder ungültige Ersetzungsbereiche in {0}
+554	Überlappende Bereiche des dargestellten Textes in {0}
+555	Regex-Ersetzungen mit Erfassungsgruppen oder Kontext werden im Ersetzungstext nicht unterstützt. Verwenden Sie einen wörtlichen Ersetzungstext ohne $1, ${{name}}, $&, $$ oder ähnliche Syntax.
+556	Suche im dargestellten Text
+557	Eine Ersetzung kann einen Unicode-Skalarwert nicht teilen. Passen Sie den regulären Ausdruck so an, dass er vollständige Zeichen findet.
+558	Ersetzen ist nur für bearbeitbare Inhalte der Revision verfügbar.
+559	Wählen Sie zuerst ein Suchergebnis in der Revision aus.
+560	Der Bereich des dargestellten Textes ist nicht zuverlässig zugeordnet. Führen Sie „Suchen“ erneut aus.
+561	Die Revision wurde geändert. Zeigen Sie die Vorschau der Ersetzung erneut an.
+562	Der Quelltext wurde geändert. Es wurde nichts ersetzt; zeigen Sie die Vorschau erneut an: {0}
+563	Der Quelltext wurde seit der Suche geändert. Führen Sie „Suchen“ erneut aus: {0}
+564	Dieser Treffer im dargestellten Text enthält ein erzeugtes Trennzeichen oder eine nicht unterstützte oder unvollständige Textgrenze. Wählen Sie vollständigen Text innerhalb einer Datei aus und versuchen Sie es erneut.
+565	Aktive Quelle.
+566	{0} · {1} · {2} · {3}
+567	Senkrechte gepunktete Linien kennzeichnen Inhalt ohne Gegenstück. Waagerechte gepunktete Linien kennzeichnen Leerraum, der zum Ausrichten übereinstimmenden Textes hinzugefügt wurde.
+568	Buchbild
+569	Den Bildverweis für {0} finden Sie in Code.
+570	Diese Seite enthält weder Text noch Bild, worauf Freihandstriche stehen könnten.
+571	Freihand auf der Seite
+572	{0} kann nicht angezeigt werden.
+573	Öffnen Sie das Element <{0}> in Code, um seinen Inhalt anzuzeigen.
+574	Text des Absatzes
+575	Direkt formatierte Bereiche: {0}
+576	Lineal der Dokumentansicht in CSS-Pixeln
+577	Nicht angewendeter Entwurf.
+578	Klicken Sie auf die Stelle, an der Sie schreiben möchten, oder drücken Sie F2, um den ausgewählten Text zu bearbeiten.
+579	Wählen Sie dieses Bild aus und verwenden Sie dann „Bild einfügen oder bearbeiten“, um seine Quelle und seine barrierefreie Beschreibung zu ändern.
+580	{0} · Stärke {1} · Breite {2} · {3} · Glyphen: {4:N0}
+581	AaBbCc 0123 ÄäÖöÜüẞß
+582	schräg
+583	aufrecht
+584	{0} × {1} Pixel
+585	Ungültiger, nicht angewendeter Entwurf.
+586	Keine Vorschau für diese Art von Ressource.
+587	In Code öffnen
+588	Sie können Text auswählen und kopieren. Diese Quelle kann nicht geändert werden.
+589	Größe der Quellspalten {0} und {1} ändern
+590	Größe der Bereiche Code und Design ändern
+591	Größe der beiden Ansichten des Dokuments ändern
+592	Ziehen Sie oder verwenden Sie die Pfeiltasten links/rechts, um die Größe zu ändern. Pos1 oder ein Doppelklick gleicht die Bereiche an.
+593	Ziehen Sie oder verwenden Sie die Pfeiltasten oben/unten, um die Größe zu ändern. Pos1 oder ein Doppelklick gleicht die Bereiche an.
+594	Ziehen Sie oder verwenden Sie die Pfeiltasten links/rechts, um die Größe zu ändern. Pos1 oder ein Doppelklick gleicht alle Quellspalten an.
+595	{0} · {1}
+596	Keine Vorschau: Diese Bytes sind keine lesbare Schriftart.
+597	Keine Vorschau: Diese Bytes sind kein lesbares Bild.
+598	Bearbeitungen ändern den Entwurf der Revision. „Anwenden“, „Speichern“ und „Exportieren“ überschreiben nie die ursprüngliche Quelle.
+599	Ungültiger Entwurf
+600	Ungültiger Quelltext

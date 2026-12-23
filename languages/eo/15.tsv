@@ -1,0 +1,300 @@
+4201	La aktiva validokontrola profilo ne permesas ankrajn elementojn kaj href-atributojn.
+4202	La aktiva validokontrola profilo ne permesas la tabelelementojn aŭ atributojn, kiujn ĉi tiu komando petas.
+4203	La aktiva validokontrola profilo ne permesas ĉi tiun apudskriban elementon.
+4204	Ĉi tiu figuro aŭ tabelo havas plurajn apudskribojn. Korektu ĝian XHTML, antaŭ ol redakti la apudskribon.
+4205	Elektu bildan rimedon en ĉi tiu ŝargita libro.
+4206	La tondujo enhavas neniun tabelon nek tekston apartigitan per taboj.
+4207	La kopiita tabelo havas kunfanditajn ĉelojn; kopiu tabelon sen ĉeloj, kiuj etendiĝas tra pluraj vicoj aŭ kolumnoj.
+4208	Redakti metadatumojn de paĝomarkilo
+4209	La dimensioj de bildo devas esti pozitivaj entjeroj de rastrumeroj, aŭ malplenaj por aŭtomata grando.
+4210	Importata bildo ne rajtas superi la rimedan limon de 64 MiB.
+4211	Elektu bildon PNG, JPEG, GIF aŭ WebP.
+4212	Metu la kursoron en alineon aŭ intertitolon de la ĉefa teksto. La nova tabelo estos enmetita post tiu bloko.
+4213	Elektu unu ekzistantan ligilon por redakti ĝin, aŭ elektu neligitan frazan enhavon. Ingitaj kaj interkovrantaj ligiloj ne estas subtenataj.
+4214	Metu unuopan kursoron en la ĉefan tekston aŭ elektu ekzistantan paĝomarkilon.
+4215	La Revizio aŭ ĝiaj malnetoj ŝanĝiĝis, dum la paĝomarkilo estis preparata. Reprovu kun la aktuala fonto.
+4216	La ID de la markilo devas esti unika en sia XHTML-dokumento.
+4217	Enigu validan XML-nomon por la ID de la markilo, sen spacoj.
+4218	Enigu la presitan paĝetikedon.
+4219	La aktiva validokontrola profilo ne permesas ĉi tiun redakton de paĝomarkilo.
+4220	Elektu figuron aŭ tabelon por redakti ĝian apudskribon.
+4221	Elektu tekston por ligi, aŭ metu la kursoron en ekzistantan ligilon.
+4222	Por dividi ĉelon, metu la kursoron en ĉelon, kiu etendiĝas tra pluraj vicoj aŭ kolumnoj.
+4223	Unue metu la kursoron en unu ĉelon de tabelo.
+4224	Elektu tekston tra du aŭ pliaj ĉeloj de unu tabelo por kunfandi ilin.
+4225	Elektu pozitivajn tabelajn dimensiojn ene de la subtenataj limoj de vicoj, kolumnoj kaj ĉeloj, kun enmeta kursoro sen elektaĵo.
+4226	La elektitaj ĉeloj diferencas laŭ kapa speco, amplekso aŭ kapaj referencoj; la tabelo ne estis ŝanĝita.
+4227	Kunfando bezonas rektangulon el tutaj ĉeloj ene de unu vicogrupo; la tabelo ne estis ŝanĝita.
+4228	Tabelo devas reteni almenaŭ unu vicon kaj unu kolumnon.
+4229	Ĉi tiu tabelo havas nesubtenatan aŭ nekompletan strukturon de vicoj, kolumnoj aŭ kunfanditaj ĉeloj. Redaktu ĝin en Kodo, antaŭ ol uzi tabelajn komandojn.
+4230	La libro havas neniun figuron kun apudskribo.
+4231	Ĝisdatigi fontan bildon
+4232	Ĝisdatigi fontan ligilon
+4233	La fonto, la elektaĵo, la celaj malnetoj aŭ la profilo ŝanĝiĝis. Remalfermu la ligilredaktilon por la aktuala enhavo.
+4234	Ligilo ĝisdatigita en la aktiva malneto. Malfari restaŭras la antaŭan markadon.
+4235	La fonto, la elektaĵo, la rimedoj aŭ la validokontrola profilo ŝanĝiĝis. Remalfermu la bildoredaktilon por la aktuala enhavo.
+4236	Bildo kaj manifesto ĝisdatigitaj en unu transakcio. Malfari restaŭras la antaŭan kontrolpunkton de la fonto.
+4237	Bildaj atributoj ĝisdatigitaj en la aktiva malneto. Malfari restaŭras la antaŭan markadon.
+4238	Tabelo ĝisdatigita en la aktiva malneto. Malfari restaŭras ĝiajn antaŭajn enhavon kaj strukturon.
+4239	La fonto, la elektaĵo aŭ la validokontrola profilo ŝanĝiĝis. Remalfermu la tabelredaktilon por la aktuala enhavo.
+4240	Bildorandigo aplikita.
+4241	Krucreferenco al {0} aldonita al la malneto.
+4242	Apudskribo aplikita.
+4243	La libro havas neniun figuron kun apudskribo, do estas nenio por listigi.
+4244	Figuroj kun apudskribo, listigotaj laŭ legordo: {0}.
+4245	Figuroj kun apudskribo, listigotaj laŭ legordo: {0}. Sen unika identigilo kaj tial listigotaj sen ligilo: {1}.
+4246	{0}. {1}  ({2})
+4247	Listo de figuroj generita; figuroj: {0}.
+4248	La kunteksto de la paĝomarkilo ŝanĝiĝis, dum la redaktilo estis malfermita. Viaj pli novaj redaktoj estas konservitaj.
+4249	Paĝomarkilo ĝisdatigita; teksto kaj vortspacoj konservitaj.
+4250	La fonto aŭ la kursoro ŝanĝiĝis dum la nomado de la ankro; nenio estis enmetita.
+4251	Ankro {0} enmetita en la malneton; ligiloj nun povas montri al ĝi.
+4252	Referenco de piednoto forigita.
+4253	Piednotoj renumeritaj en dokumentoj ({0}).
+4254	Forigi piednoton
+4255	Ĉu forigi la elektitan tabelon, inkluzive de ĝiaj vicoj kaj apudskribo?
+4256	Liststrukturo ĝisdatigita en la komuna malneto. Malfari disponeblas; uzu Apliki por apliki la ŝanĝon.
+4257	Malfermu la skanitan PDF kaj kalibru ĝiajn paĝojn, antaŭ ol uzi PDF-paĝon por markilo.
+4258	PDF-paĝo {0} havas neniun kalibritan presitan etikedon; kalibru ĝin, antaŭ ol enmeti markilon el ĝi.
+4259	Pluraj presitaj etikedoj respondas al PDF-paĝo {0}; anstataŭe elektu la etikedon en la markilredaktilo.
+4260	Ĉu forigi la elektitan bildon el ĉi tiu dokumento? La bildodosiero restos en la libro.
+4261	Forigi tabelon
+4262	Enmeti apudskribon
+4263	Listo de figuroj
+4264	Forigi bildon
+4265	Elektita bildo forigita
+4266	Elektita tabelo forigita
+4267	Tema disigo enmetita en la malneton; Malfari forigas ĝin kune kun ebla divido de alineo.
+4268	Bula listo
+4269	Numerita listo
+4270	Pligrandigi deŝovon de listeroj
+4271	Malgrandigi deŝovon de listeroj
+4272	Finnoto
+4273	Tema disigo
+4274	Aŭtomate altigi presitan paĝon
+4275	Uzi PDF-paĝon por markilo
+4276	Zomo de aktiva fonto
+4277	La enhavo de la libro estas traktata loke
+4278	Kalkulita antaŭrigardo
+4279	Kaskado
+4280	Fiksi malsupre
+4281	Fiksi maldekstre
+4282	Fiksi dekstre
+4283	Fiksitaj iloj postulas enhavon el regiloj.
+4284	Trenu por movi ĉi tiun langeton; trenu ekster la laborspacon por malfiksi ĝin.
+4285	Malfiksi en apartan fenestron
+4286	Kaŝi panelon
+4287	Kaŝi panelon (remalfermebla el Vido)
+4288	DOM
+4289	Nevalida aŭ duobla statobreta ero {0}.
+4290	Loka traktado
+4291	Movi, malfiksi aŭ kaŝi panelon
+4292	Neniu elektita ŝanĝo.
+4293	Opcioj ▾
+4294	Panelaj opcioj por {0}
+4295	Kalkulita CSS de la aŭtoro por la elektaĵo, antaŭ la legaj ŝanĝoj de tiparo kaj zomo. Miksita signifas, ke la elektitaj alineoj havas malsamajn valorojn.
+4296	Alpingli panelon
+4297	Presi
+4298	Legado, redaktado, komparo, validokontrolo kaj bildigo de PDF traktas la enhavon de la libro loke.
+4299	Restarigi zomon
+4300	✓ Konservita
+4301	Elektu alineon
+4302	Elektu alineon por esplori ĝian strukturon.
+4303	Elektu alineon por esplori aŭ stili ĝin.
+4304	Semantiko
+4305	Antaŭrigardo de la dezajno · neniuj agoj pri libro · loka traktado
+4306	Malnetoj: {0}
+4307	Problemoj: {0}
+4308	Pligrandigi
+4309	Malpligrandigi
+4310	Aldoni grupon
+4311	Aldoni langeton
+4312	Apliki ĉiujn malnetojn de fontoj
+4313	Komandoj
+4314	Grando de komando
+4315	Nur piktogramo
+4316	Granda
+4317	Malgranda
+4318	Adapti laborspacon kaj rubandon
+4319	Decidi poste
+4320	Forĵeti ĉiujn versiojn
+4321	Malnetomarko signifas, ke redaktoj de la fonto ankoraŭ ne estas aplikitaj. Apliki aplikas ĉiun atendantan malneton de la Revizio, inkluzive de CSS kaj neaktivaj langetoj, post validokontrolo. Konservi skribas la projekton; Eksporti skribas kopion de la Revizio. Apliko de malneto ne konservas la projekton.
+4322	Malfermi fontojn de la Revizio
+4323	sintaksaj eraroj
+4324	neniuj sintaksaj eraroj
+4325	Duobligi
+4326	Historio
+4327	neniu neaplikita malneto
+4328	{0} · {1} · Malfari: {2} · Refari: {3}
+4329	Malneto de aktiva fonto: {0}
+4330	Neniu disponebla paŝo de historio.
+4331	malneto kun sintaksaj eraroj
+4332	La aplikita historio estas blokita de nesolvitaj malnetoj.
+4333	Kodo kaj Dezajno havas komunan malnetan historion por la aktiva fonto. Aplikitaj transakcioj de la Revizio havas unu komunan limigitan historion de Malfari/Refari por korektoj, anstataŭigoj kaj strukturaj redaktoj. Solvu ĉiujn neaplikitajn malnetojn, antaŭ ol paŝi tra la aplikita historio.
+4334	Aplikita transakcio de la Revizio
+4335	disponebla
+4336	nedisponebla
+4337	Transakcioj de la Revizio: Malfari: {0}, Refari: {1} · retenitaj: {2:0.0} MiB · forigitaj pli malnovaj kontrolpunktoj: {3}.
+4338	malneto sen sintaksaj eraroj
+4339	Nomo de aranĝo
+4340	La aranĝo konservas panelojn, grandojn kaj fontajn vidojn. Ĝi estas konservata kun viaj preferoj kaj uzebla en ĉiu projekto.
+4341	Konservita aranĝo havas ĉi tiun nomon. Konservado anstataŭigas ĝin.
+4342	Ĉi tio estas la nomo de enkonstruita aranĝo. Elektu alian nomon.
+4343	Alia konservita aranĝo havas ĉi tiun nomon.
+4344	La nomo estas tro longa.
+4345	Renomu, kopiu aŭ forigu viajn konservitajn aranĝojn. Enkonstruitajn aranĝojn ne eblas ŝanĝi.
+4346	Administri aranĝojn
+4347	Administri laborspacojn
+4348	Renomu, kopiu aŭ forigu viajn proprajn laborspacojn. Enkonstruitajn laborspacojn ne eblas ŝanĝi.
+4349	Movi antaŭen
+4350	Movi malantaŭen
+4351	Nova grupo
+4352	Nova langeto
+4353	Neniuj neaplikitaj malnetoj. Aplikitaj ŝanĝoj de la projekto eble ankoraŭ bezonas Konservi.
+4354	Ankoraŭ estas neniuj konservitaj aranĝoj. Uzu Konservi aktualan aranĝon por aldoni unu.
+4355	Vi ankoraŭ havas neniujn proprajn laborspacojn. Uzu Adapti laborspacon kaj rubandon por krei unu.
+4356	Neniuj sintaksaj eraroj trovitaj. Ĉi tiu malneto ankoraŭ bezonas Apliki, kaj la aktiva validokontrola profilo devas permesi ĝin.
+4357	Malfermi elektitan malneton
+4358	{0} · {1} · {2}:{3}
+4359	Neaplikitaj malnetoj: {0} · kun sintaksaj eraroj: {1}
+4360	Neaplikitaj malnetoj
+4361	Meti en elektitan grupon
+4362	Projekto konservita
+4363	La projekto havas nekonservitajn ŝanĝojn.
+4364	Restaŭri nekonservitan laboron
+4365	BookProof finiĝis sen fermi ĉi tiun laboron. Elektu version por malfermi ĝin kiel nekonservitan laboron; restaŭro ne konservas la projekton, kaj Konservi skribas ĝin nur, kiam vi tion elektas.
+4366	{0:g} · {1} · malnetoj: {2} · nevalidaj: {3}
+4367	Restaŭraj versioj
+4368	Refari
+4369	Renomi aranĝon “{0}”
+4370	Restaŭri elektitan version
+4371	Apliki elektitajn malnetojn
+4372	Forigi
+4373	Konservi aktualan aranĝon
+4374	Serĉi komandojn…
+4375	Elektu la validajn malnetojn de fontoj por apliki. Neelektitaj malnetoj restos atendantaj.
+4376	Malfari
+4377	Nekonata komando: {0}
+4378	Nekonservita projekto
+4379	Nomo de langeto aŭ grupo
+4380	Nomo de laborspaco
+4381	Alia konservita laborspaco jam havas ĉi tiun nomon.
+4382	Malfermiĝas per
+4383	Propraj langetoj, grupoj kaj komandoj
+4384	Propraj langetoj
+4385	Enkonstruitaj langetoj
+4386	Kie la langeto estas montrata
+4387	En la kapo
+4388	Sub Pliaj langetoj
+4389	Kaŝita
+4390	Komenci malplena
+4391	Restarigi langetojn
+4392	Restarigi langetojn denove montras la langetojn de la enkonstruita laborspaco. Komenci malplena forigas ĉiun langeton. Ambaŭ ankaŭ forigas viajn proprajn langetojn, kaj Malfari revenigas ilin.
+4393	Rubanda antaŭrigardo de la elektita langeto
+4394	Restaŭrita versio de {0:g} · nekonservita · Konservi skribas la projekton, kiam vi tion elektas
+4395	Restaŭraj versioj forĵetitaj
+4396	Laborspaco {0} malfermita. Ĝiaj komandoj, kiuj estas nekonataj ĉi tie kaj montrataj malŝaltitaj: {1}.
+4397	Ne eblis konservi la laborspacon kun la preferoj.
+4398	Importo de {0} estis nuligita; la konservitaj laborspacoj estas neŝanĝitaj.
+4399	{0} ne estis importita: {1}
+4400	Laborspaco {0} importita el {1}. Malfermu ĝin per la elektilo de laborspacoj.
+4401	Laborspaco {0} importita. Komandoj, kiuj estas nekonataj ĉi tie kaj restas nesolvitaj en la difino: {1}: {2}.
+4402	Laborspaco {0} estas konservita kaj malfermita. Malnetoj, historio kaj legopozicioj estas neŝanĝitaj.
+4403	La konservita aranĝo en {1} estis importita kiel laborspaco {0}.
+4404	Laborspaco {0} malfermita. Malnetoj, historio kaj legopozicioj estas neŝanĝitaj.
+4405	Malfiksi
+4406	Kaŝi
+4407	Panelo {0} · {1}
+4408	Panelaj opcioj
+4409	Alpingli
+4410	Montri
+4411	Depingli
+4412	Eksporto de EPUB malsukcesis: {0}
+4413	Eksporto blokita: solvu la erarojn de validokontrolo aŭ eksplicite ŝanĝu la profilon.
+4414	Konservo de projekto malsukcesis: {0}
+4415	Eksporto de vortaro malsukcesis.
+4416	Eksporto de raporto malsukcesis: {0}
+4417	Trarigardita EPUB eksportita · la projekto konserviĝas aparte
+4418	Momentkopio de trarigardita EPUB eksportita; pli novaj ŝanĝoj restas nekonservitaj
+4419	La stilbiblioteko ne estis skribita; la celo kaj la libro estas neŝanĝitaj.
+4420	Validokontrolo malsukcesis: {0}
+4421	Atendu la aktualan skribon de dosiero, antaŭ ol eksporti.
+4422	Atendu la eksporton de la EPUB, antaŭ ol konservi projekton.
+4423	Atendu la eksporton de la raporto, antaŭ ol konservi projekton.
+4424	Alt+
+4425	{0} aŭ {1}
+4426	Ctrl+
+4427	 en Libro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zomo {0} · {1}
+4433	Elektu libron aŭ PDF por zomi.
+4434	Malfermo de dosiero nuligita, ĉar la aktuala seanco ŝanĝiĝis aŭ skribo de dosiero komenciĝis.
+4435	La projekto ŝanĝiĝis dum la konfirmo de la anstataŭigo de la PDF. Malfermu denove.
+4436	La revizio devas esti EPUB. La aktuala seanco ne estis ŝanĝita.
+4437	Atendu la skribon de la dosiero, antaŭ ol malfermi alian projekton.
+4438	Fermi projekton
+4439	Preferoj de dokumenta vido…
+4440	Lingvo de interfaco
+4441	Aplikaĵo
+4442	Konservi kaj eksporti
+4443	Fontoj
+4444	Nova projekto
+4445	Malfermi EPUB
+4446	Malfermi originalan libron
+4447	Malfermi originalan PDF
+4448	Malfermi projekton
+4449	Projekto
+4450	Projektecoj
+4451	Reveni al konservita projekto
+4452	Konservi projekton
+4453	Konservi projekton kiel…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Agordoj
+4457	{0}: {1}
+4458	Sistemo
+4459	Etoso
+4460	BookProof-projekto
+4461	Neniuj lastatempaj eroj
+4462	Lastatempaj dosieroj
+4463	Lastatempaj projektoj
+4464	{0} panelon {1}
+4465	 Retenita aplikita historio: momentkopioj: {0}, {1} MiB; forigitaj pli malnovaj momentkopioj: {2}. Almenaŭ unu momentkopio estas retenata, eĉ se ĝi superas la limon.
+4466	refari la lastan aplikitan transakcion de la libro.
+4467	Refari redakton de dokumenta malneto
+4468	refari la redakton de la aktiva rimeda malneto · unu historio komuna al Kodo kaj Dezajno.
+4469	Refari aplikitan transakcion de la Revizio
+4470	La originalo estas nurlega; ĝi havas neniun redakteblan malnetan historion.
+4471	malfari la lastan aplikitan transakcion de la libro.
+4472	Malfari redakton de dokumenta malneto
+4473	malfari la redakton de la aktiva rimeda malneto · unu historio komuna al Kodo kaj Dezajno.
+4474	Malfari aplikitan transakcion de la Revizio
+4475	Kongrueca kopio
+4476	Konservi kongruecan kopion kun alia dosiernomo. La originalaj agordoj de la projekto estas protektitaj kontraŭ anstataŭigo.
+4477	Apliki validajn malnetojn, kontroli la validecon kaj eksporti apartan trarigarditan kopion de la EPUB. Tio ne konservas la projekton.
+4478	Eksportado…
+4479	La lasta provo malsukcesis: {0} Reprovu, kiam vi estas preta.
+4480	Neaplikitaj malnetoj de la projekto: {0}, el ili kun sintaksaj eraroj: {1}. Malfermu Neaplikitaj malnetoj por esplori ilin aŭ navigi inter ili. Apliki konfirmas ŝanĝojn de la fonto; Konservi skribas la projekton.
+4481	Projekto: {0}
+4482	Konservi la porteblan projekton, aplikante validajn malnetojn. Eksporto estas aparta ago.
+4483	La projekto havas neniujn atendantajn ŝanĝojn de enhavo.
+4484	Reprovi eksporton
+4485	Reprovi konservon
+4486	Konservo malsukcesis
+4487	Konservado…
+4488	● Nekonservita
+4489	Aspekto
+4490	Apliku aŭ forĵetu la malnetojn de ĉi tiu libro, antaŭ ol forigi ĝin.
+4491	apliki.
+4492	eksporti.
+4493	konservi.
+4494	Dokumento
+4495	Trovi en EPUB
+4496	Korektu aŭ forĵetu la nevalidan malneton en {0}, antaŭ ol {1}
+4497	Neniu blokanta eraro de fonto aŭ validokontrolo disponeblas.
+4498	Malfermu libron aŭ fontan PDF, antaŭ ol konservi projekton.
+4499	Malfermu revizion kaj rulu Validokontrolo, antaŭ ol eksporti ĝian raporton.
+4500	Paneloj

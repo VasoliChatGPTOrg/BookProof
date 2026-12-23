@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Mga nabagong linyang hindi ipinapakita: {0}.
+5	Gamitin sa yugto
+6	Tinanggap · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Tinanggihan · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Ang pagbabago {0} ng panuntunang “{1}” sa {2} ay {3}. Umiiral na {4} bago: {5}; pagkatapos: {6}.
+9	Ang pagbabago {0} ng panuntunang “{1}” sa {2} ay {3}. Umiiral na {4} bago: {5}; pagkatapos: {6}. Nangingibabaw sa bagong declaration ang isang declaration sa stylesheet na may markang important.
+10	{0} ({1})
+11	Mga operasyon sa istilo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Mga iminumungkahing pagbabago: {0}. Mga napiling element: {1}. Mga nabagong dokumento: {2}. Mga pagbabagong nao-override ng stylesheet: {3}.
+15	Pinapatakbo ang mga panuntunan ayon sa pagkakasunod-sunod sa listahan. Binabago ng bawat panuntunan ang style attribute ng mga element na pinipili ng selector nito sa mga dokumento ng nilalaman ng Rebisyon; walang stylesheet na ine-edit at walang nilo-load o pinapatakbo. Walang binabago ang dry run; isinusulat ng Ilapat ang mga tinanggap na pagbabago bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
+16	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga inline style, kaya tatanggihan ang Ilapat; payagan muna ang mga ito sa profile ng pag-validate.
+17	style attribute
+18	hindi nakadeklara
+19	Tinanggap · {0}. {1} · {2} · {3}: {4} → {5}
+20	Hindi matatanggap · {0}. {1} · {2} · {3}: may link sa {5} na nakaturo sa “{4}”
+21	Tinanggihan · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operasyon
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector o XPath
+25	Mga iminumungkahing pagbabago: {0}. Mga napiling element: {1}. Mga nabagong dokumento: {2}. Mga pagbabagong makakasira ng link: {3}.
+26	Pinapatakbo ang mga panuntunan ayon sa pagkakasunod-sunod sa listahan. Pumipili ang bawat panuntunan ng mga element sa body ng mga dokumento ng nilalaman ng Rebisyon, gamit ang CSS selector o XPath expression na nagsisimula sa slash (may prefix na h: ang mga pangalan ng element), at pinapalitan ang pangalan, binabalot, inaalisan ng balot o inaalis ang mga ito, o binabago ang isang attribute. Binabasa ng mga selector ang mga dokumento ayon sa anyo ng mga ito bago tumakbo ang anumang panuntunan. Tinatanggihan ang mga script, event handler, naka-embed na content at remote na reference, at hindi matatanggap ang pagbabagong makakasira ng link. Walang binabago ang dry run; isinusulat ng Ilapat ang mga tinanggap na pagbabago bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
+27	(inalis)
+28	Destinasyon
+29	Ilipat ang mga element na pinipili ng source selector bago, pagkatapos o sa loob ng iisang element na pinipili ng selector ng destinasyon sa parehong dokumento. Tinatanggap ang CSS selector o XPath expression na nagsisimula sa / o (. Walang binabago ang dry run; kasamang lumilipat ng mga element ang mga ID ng mga ito, kaya gumagana pa rin ang mga link.
+30	{0}: hindi maililipat ang {1}: {2}
+31	{0}: {1} → {2}; mga ID na lilipat: {3}
+32	Mga linyang pagkukunan at paglalagyan ng paglipat
+33	wala
+34	Patakbuhin ang I-preview para makita kung ano ang lilipat.
+35	Walang napipili sa aklat ang mga element na ililipat.
+36	Posisyon
+37	Pagkatapos ng destinasyon
+38	Bago ang destinasyon
+39	Sa simula ng destinasyon
+40	Sa dulo ng destinasyon
+41	Mga nakaplanong paglipat
+42	Mga element na lilipat: {0}, sa ganitong dami ng dokumento: {1}.
+43	higit sa isang element ang pinipili ng destinasyon
+44	nasa loob ng inililipat na element ang destinasyon
+45	wala sa dokumentong ito ang destinasyon
+46	hindi pinapayagan ng destinasyon ang mga element na ito roon
+47	May dokumentong tumatanggi sa paglipat; walang maisusulat.
+48	Mga element na ililipat
+49	Tanggapin
+50	Tanggapin lahat
+51	Tinanggap: {0} sa {1}.
+52	Ilapat ang mga tinanggap na pagbabago
+53	Tinanggap · {0}. {1} · {2}: “{3}” → “{4}”
+54	Tinanggihan · {0}. {1} · {2}: “{3}” → “{4}”
+55	tinanggap
+56	tinanggihan
+57	Mga iminumungkahing pagbabago
+58	Source na may mga tinanggap na pagbabago
+59	Source bago ang pagbabago
+60	Ang pagbabago {0} ng panuntunang “{1}” sa {2} ay {3}.
+61	Ang pagbabago {0} ng panuntunang “{1}” sa {2} ay {3}. Binabasa nito ang tekstong isinusulat ng mga pagbabago {4}, kaya matatanggap lang ito kasama ng mga iyon at ipinapakita ito kung nasaan ang orihinal na teksto ng mga iyon.
+62	Pumili ng pagbabago para paghambingin ang source nito bago at pagkatapos.
+63	Source ayon sa pagkakasulat
+64	Dry run
+65	{0} {1}
+66	Tinanggihan ang dry run: {0}
+67	Magsagawa ng dry run para mailista ang mga pagbabagong gagawin ng mga panuntunan. Walang magbabago hangga’t hindi mo inilalapat ang mga ito.
+68	Pinapatakbo ang mga panuntunan sa mga kopya ng Rebisyon…
+69	Ang “{0}” lang ang tumakbo; ang mga tinanggap na pagbabago lang nito ang isusulat ng Ilapat.
+70	Dry run ng napiling panuntunan
+71	Nagbago ang mga panuntunan pagkatapos ng dry run. Patakbuhin itong muli para mailista ang mga pagbabago ng mga panuntunang ito.
+72	Mga iminumungkahing pagbabago: {0}. Mga tugma: {1}. Mga nabagong dokumento: {2}. Mga nilaktawang tugmang walang laman: {3}.
+73	↵
+74	Tanggihan
+75	Tanggihan lahat
+76	Magdagdag ng panuntunan
+77	Panuntunan {0}
+78	Mga dokumentong binabasa ng panuntunan
+79	Naka-on ang panuntunan
+80	Tugma
+81	Mga panuntunan
+82	Literal na teksto
+83	Itugma ang laki ng titik
+84	Ilipat pababa
+85	Ilipat pataas
+86	Pangalan
+87	Wala pang mga panuntunan. Magdagdag ng panuntunan para magsimula.
+88	Hanapin
+89	Regular expression
+90	Alisin ang panuntunan
+91	Palitan ng
+92	{0}. {1}
+93	{0} · mga pagbabago: {1}, mga tugma: {2}
+94	{0} (naka-off)
+95	{0} (hindi mapapatakbo)
+96	Saklaw
+97	Lahat ng dokumento ng nilalaman
+98	Mga piniling dokumento
+99	Mga buong salita lang
+100	I-export ang mga panuntunan
+101	Mga na-export na panuntunan sa {1}: {0}.
+102	Pinapatakbo ang mga panuntunan ayon sa pagkakasunod-sunod sa listahan sa teksto ng mga dokumento ng nilalaman ng Rebisyon, hindi kailanman sa markup nito. Walang binabago ang dry run; isinusulat ng Ilapat ang mga tinanggap na pagbabago bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
+103	I-import ang mga panuntunan
+104	Mga na-import na panuntunan mula sa {1}: {0}; ulitin ang dry run.
+105	Hindi na-export ang mga panuntunan: {0}
+106	Hindi na-import ang mga panuntunan: {0}
+107	⇥
+108	{0}. Ebidensya: {1}
+109	{0} · {1}
+110	mataas na kumpiyansa
+111	mababang kumpiyansa
+112	katamtamang kumpiyansa
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Nagmumungkahi ng mga pag-aayos sa tekstong OCR sa bawat dokumento ng nilalaman ng Rebisyon. Naka-off ang bawat panuntunan hanggang i-on mo ito, at nagmumungkahi lang ito ng pagbabago kung saan sinusuportahan ito ng ebidensya. Pinapanatili ang mga tala, link at makabuluhang marker na walang laman. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito. Suriin ang bawat mungkahi kasama ang ebidensya nito, saka ilapat ang mga tinanggap bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
+119	Baybay na ASCII (may nawawala)
+120	Binabaybay sa ASCII ang mga titik na may marka, gaya ng đ bilang dj at ß bilang ss. May nawawalang impormasyon at may babala ang bawat pagbabago; iniiwan ayon sa pagkakasulat ang salitang walang baybay sa ASCII, gaya ng salitang Cyrillic.
+121	{0} ⚠
+122	Serbian Cyrillic patungong Latin
+123	Nino-normalize ang teksto ng may-akda sa bawat dokumento ng nilalaman ng Rebisyon, hindi kailanman ang markup, mga attribute, komento, code o address nito. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito; suriin ang bawat pagbabago at ilapat ang mga tinanggap bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
+124	Normalisasyon
+125	Serbian Latin patungong Cyrillic
+126	Sinusunod nito ang mga nakadokumentong panuntunan nang walang alinlangan.
+127	Isinusulat sa ASCII ang bawat panipi, ellipsis at dash, para sa mga system na walang ibang tinatanggap.
+128	Simpleng bantas
+129	Kino-convert ang mga buong salita ng tekstong Serbian ang wika. Nananatili ayon sa pagkakasulat ang teksto sa ibang wika, mga banyagang salita, Roman numeral, code at address; kino-convert nang may babala ang di-tiyak na lj, nj o dž o ang posibleng Roman numeral.
+130	Isinusulat ang mga panipi, kudlit, dash at ellipsis ayon sa pagsulat ng wika ng bawat teksto: „…“ sa Serbian, “…” sa English. Sinusunod ng tekstong walang wika ang wika ng aklat; iniiwan ayon sa pagkakasulat ang markang walang kapares.
+131	Smart na bantas
+132	I-convert din ang tekstong walang idinedeklarang wika
+133	Ang pagbabago {0} ({1}) sa {2} ay {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Iniwan ayon sa pagkakasulat
+137	I-preview
+138	I-preview ang mga pagbabago para mailista ang mga ito. Walang magbabago hangga’t hindi mo inilalapat ang mga tinanggap.
+139	Binabasa ang mga kopya ng Rebisyon…
+140	Nagbago ang mga opsyon pagkatapos ng preview. Mag-preview muli para mailista ang mga pagbabago ng mga opsyong ito.
+141	Mga iminumungkahing pagbabago: {0}. Mga nabagong dokumento: {1}. Mga lugar na iniwan ayon sa pagkakasulat: {2}.
+142	I-store ang mga setting
+143	walang break
+144	page break bago nito
+145	nagsisimula sa kanang pahina
+146	nagsisimula sa kaliwang pahina
+147	 /
+148	Tugma {0}: {1} sa {2}, linya {3}, column {4}, element <{5}>, anchor #{6}. Ipinapakita ang source ayon sa pagkakasulat; hindi binabago ang aklat.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	I-preview ang mga setting para makita kung ano ang tumutugma sa mga ito. Walang binabago ang preview.
+151	Nagbago ang mga setting pagkatapos ng preview. Mag-preview muli para makita kung ano ang tumutugma sa mga setting na ito.
+152	Ipinapakita kung saan natatagpuan ng output sa pag-print ang mga simula ng kabanata, page break, simula ng pagbasa, unang larawan at mga entry sa nilalaman sa bawat dokumento sa spine ng Rebisyon. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito at inililista ang bawat tugma kasama ang dokumento, linya, column at element nito. Walang nagbabago sa aklat: itinatago ng I-store ang mga setting ang mga setting na ito sa profile ng pag-print bilang isang hakbang na mababawi ng I-undo ng inspector. Hindi kailanman binabago ang Orihinal.
+153	Pagtukoy ng istruktura
+154	Simula ng kabanata ({0})
+155	Antas ng nilalaman {0}
+156	Panuntunan sa break ({0})
+157	Unang larawan, hindi isinama sa pag-print: {0}
+158	Dito nagsisimula ang pagbasa
+159	panuntunan sa itaas, {0}
+160	Mga simula ng kabanata: {0}. Mga page break: {1}. Mga entry sa nilalaman ayon sa antas: {2}. Mga dokumentong hindi nabasa: {3}.
+161	Mga dokumentong hindi nabasa
+162	Magdagdag ng yugtong CSS
+163	Magdagdag ng yugtong HTML
+164	Magdagdag ng yugto ng paglipat
+165	Magdagdag ng yugto ng teksto
+166	Inilapat ang plano bilang isang hakbang. Mga yugto: {0}. Mga dokumento: {1}.
+167	Ilapat ang mga piniling yugto
+168	{0} (nakabatay sa tinanggihang pagbabago)
+169	{0} (bago)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Mga dokumentong binabago ng plano
+173	Mga iminumungkahing pagbabago
+174	Hindi na iminumungkahi pagkatapos ng naunang pagtanggi: {0}
+175	Pinatakbong muli ang plano. Mga pagbabagong isinulat: {0}, tinanggihan: {1}, hindi na iminumungkahi: {2}.
+176	Mga nabagong linya ng piniling dokumento
+177	Dry run ng plano
+178	Kinansela ang dry run; walang nagbago.
+179	Hindi mailalapat ang plano: {0}
+180	Nagbago ang plano; magsagawa ng dry run nito bago ito ilapat.
+181	Dry run, yugto {0} ng {1}: {2}
+182	Sinisimulan ang dry run…
+183	Dry run: mga yugtong tumakbo: {0}, mga pagbabago: {1}, mga dokumento: {2}. Wala pang nailalapat.
+184	I-edit ang mga panuntunan
+185	I-export ang plano
+186	I-import ang plano
+187	Ilipat
+188	Alisin ang yugto
+189	{0}. {1}: mga pagbabago {2}, mga dokumento {3}
+190	{0}. {1}: tinanggihan — {2}
+191	{0}. {1}: hindi tumakbo
+192	Dry run ayon sa yugto
+193	Tumatakbo ang yugto {0} sa bawat dokumento ng nilalaman.
+194	Pinanatili ang mga panuntunan ng yugto {0}; patakbuhing muli ang plano.
+195	Tumatakbo na ngayon ang yugto {0} bilang yugto {1}.
+196	Naka-off ang yugto {0}.
+197	Tumatakbo muli ang yugto {0}.
+198	Inalis sa plano ang yugto {0}.
+199	Ang ginawa ng bawat yugto; inilalapat ang mga piniling yugto
+200	{0}. {1} · {2} · mga panuntunan: {3}
+201	{0}. {1} · {2} · mga panuntunan: {3} · naka-off
+202	Mga dokumentong pinapatakbuhan ng piniling yugto (kapag walang pinili: lahat ng dokumento ng nilalaman)
+203	Mga piniling dokumentong pinapatakbuhan ng yugto {0}: {1}.
+204	Mga yugto ng plano
+205	I-on o i-off
+206	Iniiwan ng mga tinanggap na pagbabago ang bawat dokumento sa dati nitong anyo, kaya walang isinulat.
+207	Inilapat bilang isang hakbang ang mga tinanggap na pagbabago sa CSS ({0}) sa mga dokumento ng Rebisyon ({1}); mababawi ito ng I-undo.
+208	Inilapat bilang isang hakbang ang mga tinanggap na heuristic na mungkahi ({0}) sa mga dokumento ng Rebisyon ({1}); mababawi ito ng I-undo.
+209	Inilapat bilang isang hakbang ang mga tinanggap na pagbabago sa HTML ({0}) sa mga dokumento ng Rebisyon ({1}); mababawi ito ng I-undo.
+210	Mga inilipat na element: {0}. Mga dokumento: {1}.
+211	Inilapat bilang isang hakbang ang mga tinanggap na pagbabago sa normalisasyon ({0}) sa mga dokumento ng Rebisyon ({1}); mababawi ito ng I-undo.
+212	Nagbago ang proyekto habang nakabukas ang pagsusuri ng istruktura, kaya hindi na-store ang mga setting nito.
+213	Na-store ang mga setting ng istruktura sa profile ng pag-print; mababawi ito ng I-undo ng inspector. Hindi binago ang aklat.
+214	Nakasaad na sa profile ng pag-print ang mga setting ng istrukturang ito, kaya walang na-store.
+215	Inilapat bilang isang hakbang ang mga tinanggap na pagbabago sa pag-transform ({0}) sa mga dokumento ng Rebisyon ({1}); mababawi ito ng I-undo.
+216	Plano ng automation
+217	Mga na-export na yugto sa {1}: {0}.
+218	Mga na-import na yugto mula sa {1}: {0}.
+219	Hindi na-import ang {0}: {1}
+220	Automation
+221	Plano
+222	Patakbuhin
+223	Wala pang yugto ang plano ng automation.
+224	Tumatakbo ang dry run ng plano.
+225	Magsagawa muna ng dry run ng plano.
+226	Pumili ng kahit isang yugtong tumakbo.
+227	Ginagamit na sa dokumentong ito ang ID na {0}.
+228	Dapat na valid na XML ID ang pangalan ng anchor: isang titik o underscore na sinusundan ng mga titik, digit, gitling, tuldok o underscore.
+229	Pumili ng sinusuportahang inline element na may laman para alisan ng balot.
+230	Pumili ng sinusuportahang inline na pambalot.
+231	Piliin ang simpleng teksto, sinusuportahang pag-format o pagtutugma sa istilo ng target.
+232	Naglalaman ang teksto sa clipboard ng mga karakter na hindi mai-store sa XHTML.
+233	Lampas sa limitasyon sa pag-paste ang laman ng clipboard. Mag-paste ng mas maliit na bahagi.
+234	Walang sinusuportahang tekstong mape-paste sa clipboard.
+235	Masyadong malalim ang pagkaka-nest ng markup sa clipboard. I-paste na lang ang simpleng teksto.
+236	Hindi mae-edit nang sabay ang mga napiling block na ito nang hindi nawawala ang istruktura o pagkakakilanlan ng mga ito.
+237	Hindi mahahati o malalagyan ng line break ang napiling ito sa Disenyo.
+238	Hindi mapagsasama ang mga block na ito nang hindi nawawala ang istruktura o mga attribute ng mga ito.
+239	Kailangan ng unang item ng nauunang item sa listahan bago ito mai-indent.
+240	Dapat tumukoy ang target na fragment ng umiiral na ID sa isang XML resource.
+241	Maaaring gumamit ang mga link ng mga lokal na resource ng aklat o hayagang http, https, mailto at tel na URL. Naka-block ang mga executable at iba pang URL scheme.
+242	Maglagay ng reference ng link na walang karakter na pang-control at walang puwang sa simula o dulo.
+243	May laman ang listahang ito na hindi item ng listahan. Suriin ang istruktura nito sa Code.
+244	Para mabawasan ang indent, dapat na ang naka-nest na listahan ang huling laman ng parent item nito. Suriin sa Code ang mga kasunod na laman.
+245	Ilagay ang cursor sa teksto ng talata o heading para magpasok ng anchor.
+246	Ilagay ang cursor sa loob ng isang XHTML element o piliin ang laman nito.
+247	Ilagay ang cursor sa loob ng isang XML element o tag.
+248	Ilagay ang cursor kung saan dapat pumunta ang thematic break, nang walang napiling teksto.
+249	Hindi pinapayagan ng aktibong profile ng pag-validate ang istrukturang na-paste.
+250	Palitan ang pangalan ng closing tag
+251	Palitan ang pangalan ng opening tag
+252	Magpalit ng pangalan sa loob ng mga sinusuportahang inline tag o sa loob ng mga tag ng talata/heading. Kailangan ng hayagang pag-edit ng source para sa mga istruktural na container at banyagang element.
+253	Ilagay ang cursor sa isang element ng body ng dokumento para i-edit ang mga attribute nito.
+254	Pumili ng magkakatabing talata o mga item sa iisang listahang XHTML.
+255	Pumili ng mga item sa listahan para dagdagan o bawasan ang indent.
+256	Pumili muna ng laman ng source na babalutin.
+257	Dalawang beses na nakalista ang {0}.
+258	Hindi valid na pangalan o value ng attribute ang {0}.
+259	Nagbago ang element bago nailapat ang mga attribute nito. Buksan muli ang Mga attribute.
+260	Ginagamit na sa dokumentong ito ang ID na {0}.
+261	Hindi valid na ID ang {0}; ang ID ay isang pangalang XML na walang puwang o tutuldok.
+262	May mga link o reference sa ID na tumutukoy pa sa {0}: {1}; baguhin ang mga ito o palitan na lang ang pangalan ng ID.
+263	Inilalagay ang thematic break sa teksto ng talata o sa pagitan ng mga block ng body o ng isang seksyon, hindi sa loob ng mga heading, listahan, talahanayan o inline na pag-format.
+264	May lamang block o hindi sinusuportahang content ang element na ito; hayagang palitan ang pangalan nito sa source.
+265	Alisan lang ng balot ang sinusuportahang phrasing content sa isang tugmang parent.
+266	Aalisin ng pag-aalis ng balot ang mga attribute gaya ng mga ID, wika, class o reference. Hayagang i-edit muna ang mga ito sa source.
+267	Balutin lang ang buong phrasing content sa loob ng body ng XHTML; kailangan ng hayagang pag-edit ng source para sa mga block o hindi sinusuportahang element.
+268	Dapat may html root sa XHTML namespace ang isang EPUB content document.
+269	May XML tag na hindi kumpleto.
+270	Pumili ng column na nasa loob ng napiling linya ng source.
+271	Pumili ng linyang nasa loob ng kasalukuyang source.
+272	Pumili ng EPUB, HTML o XHTML na file.
+273	Pumili ng .epub na destinasyon para sa nasuring kopya.
+274	Syntax ng CSS
+275	Lampas sa limitasyong 64 MiB ang dokumento.
+276	Dobleng EPUB resource: {0}
+277	Dobleng resource: {0}
+278	Lampas ang EPUB sa limitasyon sa laki kapag na-decompress.
+279	Walang nababasang XHTML na dokumento sa spine ng EPUB.
+280	Walang META-INF/container.xml ang EPUB.
+281	Nawawala ang package file ng EPUB.
+282	Nawawala ang path ng package ng EPUB.
+283	Kailangan ng source ng EPUB ng html root sa XHTML namespace.
+284	Kailangan ng rebisyong EPUB para sa I-export ang EPUB.
+285	Dapat gumawa ang pag-export ng hiwalay na nasuring kopya. Pumili ng path na iba sa orihinal, rebisyon, PDF o input ng proyekto.
+286	Lampas sa limitasyon sa input na 512 MiB ang file.
+287	Hindi valid na absolute path ng EPUB.
+288	Hindi valid na syntax ng CSS.
+289	Linya {0}, column {1}: {2}
+290	{0}: {1}
+291	Nawawalang dokumento sa spine: {0}
+292	Mga HTML/XHTML content document lang ang mae-edit.
+293	Mga reference lang sa mga resource sa naka-load na aklat na ito ang mabubuksan dito.
+294	Hindi resource sa naka-load na aklat na ito ang target ng reference: {0}
+295	Hindi mairerehistro ang resource na ito sa manifest ng EPUB ng Rebisyon.
+296	Dapat ma-initialize ang laman ng resource.
+297	May magkakasalungat na pagpaparehistro ang manifest para sa resource na ito. Ayusin ang mga ito sa Code bago ito i-edit.
+298	Wala na ang resource: {0}
+299	Lumalabas sa aklat ang path ng resource.
+300	Pumili ng HTML/XHTML content document.

@@ -1,0 +1,300 @@
+5101	Wika ng napiling element…
+5102	Magbukas ng EPUB para magsimula
+5103	Walang vector path ang marka ng BookProof.
+5104	Dapat gamitin ng marka ng BookProof ang canonical nitong view box na 24 na unit.
+5105	Nawawala sa build na ito ang katalogo ng interface sa Serbian.
+5106	{0} · {1}\n\nMay hindi pa nailalapat na draft ang dokumentong ito. Kasama sa I-save ang proyekto ang lahat ng nakabukas na draft. Ang draft lang na ito ang apektado ng I-discard. Hindi kailanman inaalis ng pagsasara ang resource sa EPUB.
+5107	Inilalarawan ng natuklasang ito ang na-commit na nilalaman; may nakabinbing draft ang source nito. Ilapat o i-discard ang draft na iyon at patakbuhin ang Pag-validate, o gamitin ang mga kasalukuyang diagnostic ng syntax ng source nito.
+5108	Hindi naasikasong object na hindi Exception: {0}
+5109	UTF-8
+5110	UTF-8 sa Ilapat
+5111	Nabago ang profile ng pag-validate · ginagamit ito ng pag-validate at I-export · i-save ang proyekto para manatili ito
+5112	Pag-validate: {0}
+5113	Hintayin ang kasalukuyang operasyon ng tool o dokumento.
+5114	XHTML
+5115	Hindi available ang clipboard ng system.
+5116	Hindi available ang command na ito para sa napiling source.
+5117	Palitan…
+5118	Hindi ma-decode ang larawan.
+5119	Mga gabay sa view lang: · espasyo, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ dulo ng talata. Pinapanatili ng pagkopya at pag-export ang orihinal na teksto.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Wika ng interface: {0} · ito na ang gamit ng nakabukas na workspace · hindi nagbago ang wika ng aklat
+5123	Palitan ang tag
+5124	Font ng teksto
+5125	Binubuksan…
+5126	Nakansela · walang bagong resulta ang workspace hanggang sa susunod na pag-refresh
+5127	Naghahambing at nagle-layout…
+5128	Nagva-validate…
+5129	Nire-render ang pahina ng PDF…
+5130	Naghahanap…
+5131	ang aksyon sa interface
+5132	Maghanap Kahit Saan (dobleng Shift); mga command lang: {0}
+5133	Iginuguhit ang sariling mga marker ng nakalimbag na pahina ng aklat (doc-pagebreak) kasama ang mga label ng pahina. Hindi kailanman nag-iimbento ng page break ang BookProof: walang ipinapakita ang aklat na walang marker.
+5134	Na-quarantine ng macOS ang kopyang ito ng BookProof na walang lagda. Kung pinagkakatiwalaan mo ang pinagmulan nito, papayagan bang magbukas ang kopyang ito lang? [y/N]
+5135	Patakbuhin ang BookProof.sh sa Terminal para suriin at payagan ang na-download na kopyang ito bago ito buksan.
+5136	Kinansela ang paglunsad ng BookProof.
+5137	Hindi mapayagan ng macOS ang kopyang ito ng BookProof. Tiyaking mababago mo ang folder nito, saka patakbuhin muli ang BookProof.sh.
+5138	Hindi pumasa ang package ng BookProof sa pagsuri ng integridad ng file. Tingnan ang mga detalye sa itaas, saka mag-download at mag-extract ng bagong kopya mula sa opisyal na release sa GitHub.
+5139	Tema ng application
+5140	Kategorya
+5141	{0} {1}
+5142	Mga natuklasan sa pag-validate ayon sa kategorya: {0}
+5143	Ilista ang mga problema sa pag-validate ng bawat kategorya
+5144	Ilista lang ang mga problema sa pag-validate sa {0}
+5145	Kinansela ang pag-validate · pinanatili ang huling nakumpletong resulta
+5146	Mga draft ({0})
+5147	I-minimize ang window
+5148	I-maximize o i-restore ang window
+5149	Isara ang window
+5150	Wika {0}
+5151	Ribbon
+5152	Walang napiling teksto
+5153	Sinasalungguhitan ang tekstong direktang na-format ng attribute na style o ng nabuong class ng pag-format, bukod sa tekstong nagmamana lang ng mga pinangalanang istilo. Hindi kailanman pumapasok sa aklat ang mga marka.
+5154	Minamarkahan ang tekstong magkaiba sa mga pinaghahambing na aklat. Kapag in-off ang mga marka, mananatili ang paghahambing, ang mga filter nito at ang napiling pagbabago; hindi kailanman pumapasok sa aklat ang mga marka.
+5155	Alisin ang {0} sa proyekto?
+5156	I-update ang mga rekord mula sa Zotero
+5157	Taas ng linya
+5158	Pumili ng orihinal na aklat o PDF na paghahambingan ng rebisyon
+5159	I-edit
+5160	Ihambing
+5161	Pagbabasa
+5162	Pag-print / Typesetting
+5163	Istruktura
+5164	Pagsusuri / Pag-proofread
+5165	Pag-publish
+5166	Mga istilo / Tipograpiya
+5167	Mga sanggunian / Pananaliksik
+5168	Accessibility
+5169	Automation
+5170	Designer ng workspace
+5171	Workspace na {0}
+5172	Nakabukas na ang workspace na {0}.
+5173	Mga lugar na inililista ng Hanapin kung saan binabanggit ng Rebisyon ang {0}: {1}.
+5174	Hindi valid o may kaparehong kategorya ng paghahanap na {0}.
+5175	Hindi valid o naulit na pagrehistro sa menu ng application para sa {0}.
+5176	Hindi valid o naulit na pagrehistro sa ribbon para sa {0}.
+5177	Nawawala, naulit o hindi valid ang pagrehistro ng workspace para sa {0}.
+5178	May itinago nang workspace na pinangalanang {0} o may parehong pagkakakilanlan. Papalitan ba ito, o itatago ang dalawa gamit ang pangalang may numero?
+5179	Palitan
+5180	Itago ang dalawa
+5181	Mag-alok ng mga pangalan, attribute, class, ID at link ng XHTML habang nagta-type ng tag. Walang ipinapasok hangga't hindi ka pumipili ng mungkahi; laging humihingi ng mga mungkahi ang {0}+Space.
+5182	Unang paglunsad sa macOS: patakbuhin ang BookProof.sh sa Terminal. Walang lagda ng Apple Developer ID ang build na ito at hindi ito notarized. Maaaring ilarawan ng macOS na sira ang na-download na app na walang lagda. Sinusuri ng launcher ang lahat ng file ng application sa package, saka nagtatanong bago alisin ang quarantine sa BookProof.app lang na ito. Aprubahan lang ang download na pinagkakatiwalaan mo ang pinagmulan. Pagkatapos aprubahan, mabubuksan na nang normal ang BookProof.app.
+5183	Profile
+5184	Setup ng pahina
+5185	Pagkaka-bind
+5186	Mga column
+5187	Preview
+5188	Mga setting
+5189	Mga font
+5190	Pagkakahanay
+5191	Pagitan
+5192	Daloy ng teksto
+5193	CSS at mga istilo
+5194	Teksto
+5195	Heuristics
+5196	Istruktura
+5197	I-transform
+5198	Pagsusuri
+5199	Pabalat
+5200	Mga nilalaman at indeks
+5201	Header at footer
+5202	Output
+5203	Sheet at pagkaka-bind
+5204	Range ng output
+5205	Preflight
+5206	I-print
+5207	Pumili ng kapalit na larawan ng pabalat
+5208	Preview ng pag-print
+5209	Hindi kasama sa edisyong ito ang mga tool ng sanggunian.
+5210	Hindi kasama sa edisyong ito ang Zotero.
+5211	Hindi valid o naulit na pagrehistro ng panel para sa {0}.
+5212	Hindi naka-install sa edisyong ito ang panel na ito.
+5213	Ihambing ang mga edisyon
+5214	I-import ang bibliograpikong library
+5215	Mga locator ng sanggunian
+5216	Mga ginamit na source
+5217	I-refresh ang mga sitasyon at bibliograpiya
+5218	Mga coordinate ng source
+5219	Koneksyon sa Zotero
+5220	Koneksyon sa Zotero web API
+5221	Walang teksto sa {1} ang katalogo ng interface na {0}
+5222	Hinihingi ng EPUB 2 na tumuro ang spine sa isang NCX item sa manifest.
+5223	Dapat maglaman ang NCX ng EPUB 2 ng navigation map na may kahit isang entry.
+5224	Hindi sinusuportahan ng EPUB 2 ang mga element na XHTML na ito: {0}.
+5225	Hinihingi ng EPUB 3 ang eksaktong isang item sa manifest na may property na nav.
+5226	Dapat maglaman ang dokumento ng navigation ng EPUB 3 ng element ng navigation na toc.
+5227	Kailangan ng valid na package na OPF para sa mga panuntunang ito ng EPUB.
+5228	Kailangan ng mga napiling panuntunan ang bersyon {0} ng package. {1} ang nakita.
+5229	Kailangang hayagang suriin ang mga na-import na stylesheet; hindi kinukuha ang mga nakapaloob na resource.
+5230	May CSS URL na tumuturo sa labas ng aklat.
+5231	{0}: siyasatin ang mga panuntunan sa content/counter nang hiwalay sa leksikal na diff.
+5232	Metadata: {0}
+5233	Binago
+5234	Walang link pabalik sa reperensiyang ito.
+5235	Nawawalang href
+5236	(walang ID)
+5237	Hindi mali-link ang pahina ayon sa ID.
+5238	Magdagdag ng aria-label o title sa marker ng pahina.
+5239	TALA SA ORIHINAL\n{0}\n\nTALA SA REBISYON\n{1}
+5240	Metadata ng package
+5241	{0} · i-verify ang posisyon ng marker
+5242	{0}: mga marker: {1}. Pinag-iiba ayon sa dokumento at ID.
+5243	Sirang reperensiya ng talababa
+5244	Sirang panloob na link
+5245	Itinatago ng CSS ang nilalaman
+5246	Pag-import ng CSS
+5247	Pag-parse ng CSS
+5248	Naulit na ID
+5249	Compatibility ng nilalaman ng EPUB
+5250	Navigation ng EPUB
+5251	Bersyon ng package ng EPUB
+5252	Event handler
+5253	Executable na URL
+5254	Panlabas na resource ng CSS
+5255	Panlabas na resource
+5256	Idinagdag na talababa
+5257	Nabago ang konteksto ng anchor ng talababa
+5258	Mga katawan ng talababa
+5259	Nabago ang label ng talababa
+5260	Inilipat na talababa
+5261	Inilipat ang talababa sa tuloy-tuloy na teksto
+5262	Inilipat ang talababa mula sa tuloy-tuloy na teksto
+5263	Mga reperensiya ng talababa
+5264	Inalis na talababa
+5265	Nabago ang teksto ng talababa
+5266	Nabuong nilalaman ng CSS
+5267	Nakatagong nilalaman
+5268	I-import
+5269	Inline na istilo
+5270	Nawawalang backlink ng talababa
+5271	Nawawalang stylesheet
+5272	Nabago ang konteksto ng pahina
+5273	Nawawala ang ID ng pahina
+5274	Nabago ang label ng pahina
+5275	Nawawala ang label ng pahina
+5276	Hindi marker ng pahina ang target ng listahan ng pahina
+5277	Idinagdag na marker ng pahina
+5278	Inalis na marker ng pahina
+5279	Naulit na label ng pahina
+5280	Hindi aprubadong attribute
+5281	Hindi aprubadong class
+5282	Hindi aprubadong CSS property
+5283	Hindi aprubadong element
+5284	Hindi aprubadong metadata
+5285	Talababang walang reperensiya
+5286	BAGO\n{0}\n\nPAGKATAPOS\n{1}
+5287	Buong aklat
+5288	Hindi valid na profile.
+5289	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga kinopyang inline na marka.
+5290	{0} at {1} pa
+5291	Hindi pinapayagan ng aktibong profile ng pag-validate ang {0}. I-edit ang mga draft o hayagang baguhin ang profile; pinanatili ang mga draft.
+5292	Magdudulot ng {0} ang paglapat sa mga draft na ito. Ayusin ang mga draft; pinanatili ang mga ito at hindi nagbago ang aklat.
+5293	Kulang ng {0} ang profile ng pag-validate.
+5294	May hindi suportadong marka ang kinopyang inline na pag-format.
+5295	Kailangan ng bawat row ng kapalit ang eksaktong tatlong column na pinaghihiwalay ng tab.
+5296	May magkakasalungat na kapalit ang salitang {0} para sa {1}.
+5297	Gumuhit sa isang talata para magdagdag ng tinta.
+5298	Maglagay ng valid na wika, isang salita sa source at isang magagamit na kapalit.
+5299	Dapat mga token na may laman at walang whitespace ang mga salitang nagbibigkis.
+5300	Maglagay ng terminong may laman at may mga titik.
+5301	Hindi valid ang mga setting ng pagwawasto ng tipograpiya.
+5302	Maglagay ng literal na pattern na may laman at valid na kapalit gamit ang old => new.
+5303	Hindi iniaalok ng natuklasan ang kapalit na ito.
+5304	Piliin muna ang tekstong lalagyan ng anotasyon.
+5305	Pumili ng kahit isang tiyak na pagwawasto bago mag-preview.
+5306	Pumili ng valid na language tag para sa mga pagwawasto ng panipi, pagbibigkis ng salita o OCR.
+5307	Tinanggihan o hindi nagawa ng imbakan ng credential ng system ang kahilingan.
+5308	Hindi sumagot sa oras ang imbakan ng credential ng system.
+5309	Binubuo ang pangalan ng credential ng 1 hanggang 64 na ASCII na titik, digit, gitling, underscore o tuldok.
+5310	Walang ligtas na imbakan ng credential ang system na ito, kaya hindi itinago ang lihim.
+5311	Sumagot ang library ng sanggunian sa anyong hindi binabasa ng BookProof.
+5312	Mula sa computer na ito lang binabasa ang desktop na library ng sanggunian.
+5313	Hindi sumasagot sa computer na ito ang application ng library ng sanggunian.
+5314	Aking library
+5315	Hindi iniaalok ng provider na ito ang library ng sangguniang iyon.
+5316	Walang pahintulot ang Zotero API key na magbasa ng anumang library.
+5317	Mga titik at digit lang ang bumubuo sa Zotero API key.
+5318	Tinanggihan ng Zotero ang API key. Hindi ito ipapadala muli hanggang sa kumonekta ka gamit ang valid na key.
+5319	Hiniling ng Zotero sa BookProof na maghintay bago magtanong muli. Subukan muli pagkalipas ng ilang minuto.
+5320	Hindi maabot ang Zotero web API. Suriin ang koneksyon sa internet.
+5321	Kumonekta
+5322	Idiskonekta
+5323	Suriin muli
+5324	Hinahanap ang Zotero sa computer na ito…
+5325	Tumatakbo ang Zotero at mababasa ang library nito.
+5326	Hindi tumatakbo ang Zotero sa computer na ito.
+5327	Simulan ang Zotero 7 o mas bago, saka suriin muli.
+5328	Tumatakbo ang Zotero pero hindi nito pinapayagan ang ibang application na basahin ang library nito.
+5329	Sa Zotero, buksan ang Settings, piliin ang Advanced at i-on ang “Allow other applications on this computer to communicate with Zotero”, saka suriin muli.
+5330	Sumasagot ang bersyong ito ng Zotero sa paraang hindi binabasa ng BookProof.
+5331	I-update ang Zotero o BookProof, saka suriin muli.
+5332	Iba ang sumagot sa lugar kung saan nakikinig ang Zotero.
+5333	Isara ang program na gumagamit ng port 23119 o i-restart ang Zotero, saka suriin muli.
+5334	Nagbabasa lang ang BookProof mula sa Zotero sa computer na ito at hindi kailanman binabago ang iyong library. Pinapanatili ng pagdiskonekta ang bawat rekord at sitasyong nasa proyekto na.
+5335	Nakakonekta ang Zotero.
+5336	Nakadiskonekta ang Zotero; hindi nagbago ang mga na-save na sitasyon.
+5337	Sa desktop application lang maikokonekta ang Zotero Desktop.
+5338	Library
+5339	Koleksyon
+5340	Lahat ng item
+5341	Maghanap ng pamagat, lumikha, taon o identifier
+5342	Mag-load pa
+5343	Idagdag sa proyekto
+5344	Idagdag ang {0} sa proyekto
+5345	Ipinapakita ang {0} sa {1} rekord.
+5346	Hindi sumasagot ang Zotero. Ipinapakita ang {0} sa {1} rekord na nabasa kanina.
+5347	Hindi sumasagot ang Zotero, at walang tugma sa mga rekord na nabasa kanina.
+5348	Walang tugmang rekord.
+5349	{0} · nasa proyekto
+5350	Ikonekta muna ang Zotero.
+5351	Hindi sumasagot ang Zotero at hindi pa nababasa ang mga library nito. Suriin ang koneksyon.
+5352	Mga rekord na naidagdag sa proyekto: {0}; naroon na: {1}; nagbago sa Zotero at iniwan para sa I-update mula sa Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Tinanggihan ng Zotero ang key. Ipinapakita ang {0} sa {1} rekord na nabasa kanina.
+5357	Hiniling ng Zotero sa BookProof na maghintay. Ipinapakita ang {0} sa {1} rekord na nabasa kanina.
+5358	Hindi mabasa ngayon ang Zotero, at walang tugma sa mga rekord na nabasa kanina.
+5359	Gumawa ng key sa zotero.org/settings/keys na puwedeng magbasa ng iyong library at ng mga grupong pinagkukunan mo ng sitasyon, saka i-paste ito rito. Hindi kailangan ang access sa pagsulat.
+5360	Zotero API key
+5361	Mga titik at digit lang ang bumubuo sa Zotero API key.
+5362	Tinatanong sa Zotero kung ano ang puwedeng basahin ng key na ito…
+5363	Nakakonekta ang Zotero web API bilang {0}.
+5364	Tinanggihan ng Zotero ang key na ito: mali ito, binawi na o walang pahintulot na magbasa ng anumang library. Hindi ito ipapadala muli; kumonekta gamit ang valid na key.
+5365	Hiniling ng Zotero sa BookProof na maghintay bago magtanong muli. Available pa rin ang mga rekord na nabasa kanina; mag-refresh pagkalipas ng ilang minuto.
+5366	Hindi maabot ang Zotero web API. Available pa rin ang mga rekord na nabasa kanina; mag-refresh kapag bumalik na ang koneksyon.
+5367	Sumagot ang Zotero web API sa paraang hindi binabasa ng BookProof.
+5368	Hindi nakakonekta ang Zotero web API.
+5369	Tandaan ang key sa device na ito
+5370	Walang iniaalok na ligtas na imbakan ng credential ang device na ito sa BookProof, kaya hindi tatandaan ang key: itatago lang ito hanggang sa magsara ang BookProof at hindi kailanman isusulat sa disk.
+5371	Itinatago ang tinandaang key sa ligtas na imbakan ng credential ng system na ito (Credential Manager, Keychain o Secret Service) hanggang sa magdiskonekta ka, at ipinapadala lang sa Zotero kapag nag-refresh ka. Kung hindi, itatago lang ang key hanggang sa magsara ang BookProof.
+5372	Walang Secret Service (gaya ng GNOME Keyring o KWallet) na sumasagot sa pamamagitan ng secret-tool sa session na ito, kaya hindi tatandaan ang key: itatago lang ito hanggang sa magsara ang BookProof at hindi kailanman isusulat sa disk.
+5373	Nagbabasa lang ang BookProof ng iyong mga library sa Zotero. Hindi ito kailanman nagpapadala ng teksto ng aklat at hindi kailanman binabago ang iyong library. Inaalis ng pagdiskonekta ang key at pinapanatili ang bawat rekord at sitasyong nasa proyekto na.
+5374	May natandaang Zotero web API key sa device na ito. Mag-refresh para kumonekta gamit ito.
+5375	Tatandaan ang key sa device na ito hanggang sa magdiskonekta ka.
+5376	Tumanggi ang imbakan ng credential ng system na itago ang key, kaya hindi ito tatandaan at tatagal lang hanggang sa magsara ang BookProof.
+5377	Tumanggi ang imbakan ng credential ng system na ibigay ang tinandaang key, kaya walang ipinadala sa Zotero. Payagan ang access at mag-refresh muli, o kumonekta gamit ang isang key.
+5378	Nakadiskonekta ang Zotero web API, pero tumanggi ang imbakan ng credential ng system na alisin ang key. Hindi na ito gagamitin ng BookProof; alisin doon ang entry na “{0}”.
+5379	Nakadiskonekta ang Zotero web API at inalis ang key nito; hindi nagbago ang mga na-save na sitasyon.
+5380	Walang nakaimbak na Zotero web API key. Kumonekta gamit ang isang key.
+5381	Ikonekta muna ang Zotero web API.
+5382	Sa desktop application lang maikokonekta ang Zotero web API.
+5383	Walang rekord na nabasa mula sa Zotero ang proyekto.
+5384	Nagbago sa Zotero: {0}; hindi nagbago: {1}; wala na sa library ng mga ito: {2}; hindi nabasa: {3}. Mga nagbagong rekord lang ang pinapalitan ng I-update, bilang isang hakbang ng I-undo, at pinapanatili ang iba ayon sa pagkaka-save.
+5385	Mga rekord ng proyekto
+5386	I-update
+5387	I-update ang {0}
+5388	nagbago sa Zotero: {0}
+5389	hindi nagbago
+5390	wala na sa library nito sa Zotero; mananatili ang na-save na rekord
+5391	hindi nabasa dahil hindi mabasa ang library nito; mananatili ang na-save na rekord
+5392	Mga rekord na na-update mula sa Zotero: {0}; wala na roon: {1}, hindi nabasa: {2}, parehong pinanatili ayon sa pagkaka-save. Muling nire-render ng I-refresh ang mga sitasyon.
+5393	uri
+5394	pamagat
+5395	petsa
+5396	edisyon
+5397	wika
+5398	container
+5399	mga lumikha
+5400	bersyon

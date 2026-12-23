@@ -1,0 +1,300 @@
+1501	Korrekturvorschau
+1502	Vorgeschlagene Korrekturen: {0}
+1503	Die Korrekturvorschau stimmt nicht mit dem aktuellen Quelltextentwurf überein.
+1504	Die Vorschau der Korrekturen konnte nicht erstellt werden: {0}
+1505	Zeigen Sie vor dem Anwenden eine Vorschau der aktuellen Einstellungen an.
+1506	Umfang der Korrektur
+1507	Aufzählungspunkt
+1508	Unicode-Codepunkt
+1509	Copyrightzeichen
+1510	Auslassungspunkte
+1511	Griechisches großes Omega
+1512	Absatzzeichen
+1513	Pfeil nach rechts
+1514	Symbole suchen
+1515	Paragrafenzeichen
+1516	Markenzeichen
+1517	{0} ({1})
+1518	Auf diese Benutzerformate verweist weder ein XHTML noch ein Inline-SVG noch ein eingebettetes Stylesheet des Buches. Nur die aktivierten Formate werden entfernt, in einem Schritt, den „Rückgängig“ zurücknimmt.
+1519	Entfernte nicht verwendete Formate: {0}. „Rückgängig“ stellt sie wieder her.
+1520	Verweise in {0} konnten nicht gelesen werden und verwenden diese Formate möglicherweise noch. Sie bleiben erhalten, sofern Sie sie nicht aktivieren.
+1521	Aktualisiert alle Absätze mit diesem Format. Der Export verwendet eine wiederverwendbare CSS-Klasse.
+1522	Benanntes Format aktualisieren
+1523	{0} an Auswahl anpassen
+1524	Auf Buch anwenden
+1525	Verfügbare Buchdesigns
+1526	Akzent
+1527	Überschriften
+1528	Geben Sie für jede Rolle eine sechsstellige hexadezimale Farbe ein.
+1529	Links
+1530	Seitenhintergrund
+1531	Fließtext
+1532	Buchfarben {0} angewendet; später angewendete Designs behalten sie bei.
+1533	Design {0} nach {1} exportiert.
+1534	„{0}“ wird bereits verwendet, daher wird das Design als „{1}“ importiert.
+1535	Die Datei enthält keine Palette.
+1536	Palette: {0}
+1537	Das Design „{0}“ wird als neue Definition gespeichert (Formate: {1}); die angewendeten Formate des Buches ändern sich nicht.
+1538	Design {0} importiert.
+1539	Design in {0} umbenannt.
+1540	Palettenname
+1541	Vorschau der Buchfarben
+1542	Das Buchdesign wurde auf die benannten Formate des EPUB angewendet. Lokale Formatierung und importiertes Autoren-CSS bleiben erhalten. „Rückgängig“ ist möglich.
+1543	Das gespeicherte Buchdesign wurde entfernt. Die aktuelle Textformatierung ist unverändert; „Rückgängig“ ist möglich.
+1544	Name für einen gespeicherten Formatsatz
+1545	Formatdefinitionen in diesem Satz: {0}. Beim Anwenden werden diese gemeinsamen Definitionen im ganzen Buch aktualisiert; lokale Abweichungen und importiertes CSS bleiben erhalten.
+1546	Der aktuelle Satz benannter Formate wurde in diesem EPUB gespeichert. „Rückgängig“ ist möglich.
+1547	Diese Designs ändern die Definitionen der benannten Formate des EPUB erst, wenn Sie eines anwenden. „Speichern“ erfasst die aktuellen eigenen Formate; beim Löschen eines gespeicherten Satzes bleibt das angewendete CSS erhalten. Das Aussehen des Programms und die Leseeinstellungen sind davon unabhängig.
+1548	Die eigene Palette des Buches wurde entfernt; die Farben folgen dem angewendeten Design.
+1549	Benutzerdefinierte Palette
+1550	Gespeichertes Design löschen
+1551	Schriftart des Fließtextes
+1552	Fließtext: {0}
+1553	Seitenlayout
+1554	Papierfarbe
+1555	Teile des Designs
+1556	Wählen Sie einen Teil des Buches aus und legen Sie eigene Werte dafür fest. Ein leeres Feld überlässt die Eigenschaft dem Buch; beim Speichern wird das Design gesichert, ohne es anzuwenden.
+1557	Erstzeileneinzug
+1558	Beispielabsatz
+1559	Kapitel I
+1560	1. Fußnote
+1561	Ein Zitat
+1562	Erzeugtes CSS
+1563	Design importieren
+1564	Erben
+1565	Kopie von {0}
+1566	Gespeichertes Buchdesign
+1567	Neues Format
+1568	Die ursprüngliche Gestaltung des Buches wurde wiederhergestellt; seitdem vorgenommene Textänderungen bleiben erhalten.
+1569	Vorschau des Buchdesigns
+1570	Speichern und anwenden
+1571	Aktuelle Formate als neues Design speichern
+1572	Textfarbe
+1573	Stärke
+1574	Akademisch
+1575	Eine Palette mit diesem Namen ist bereits vorhanden.
+1576	Ein gespeichertes Buchdesign hat bereits diesen Namen. Wählen Sie einen anderen Namen oder löschen Sie den früheren gespeicherten Satz ausdrücklich.
+1577	Ein integriertes Design verwendet diesen Namen bereits.
+1578	Integrierte Buchdesigns können nicht gelöscht oder überschrieben werden. Speichern Sie die aktuellen Formate stattdessen als neues Design.
+1579	Wählen Sie ein .bpdesign-Ziel für das Buchdesign aus.
+1580	Klassisch
+1581	Der Datensatz {0} des ursprünglichen Designs ist beschädigt.
+1582	Der Palettenkatalog {0} ist beschädigt.
+1583	Der Katalog der gespeicherten Buchdesigns ist beschädigt: {0}.
+1584	Ein Buchdesign benötigt eine gültige Identität, mindestens ein Format und einen Namen mit höchstens {0} Zeichen.
+1585	Das Buchdesign enthält ungültige oder doppelte Definitionen benannter Formate.
+1586	Literarisch
+1587	Minimal
+1588	Modern
+1589	{0} ({1})
+1590	Technisch
+1591	Das Buch wurde geändert, bevor seine Farben angewendet wurden; wählen Sie die Farben erneut aus.
+1592	Die Buchdesign-Datei kann nicht gelesen werden.
+1593	Die Buchdesign-Datei muss einen anderen Pfad verwenden als das Original, die Revision, das PDF oder die Projekteingabe.
+1594	Die Palette des Designs benötigt einen Namen und fünf hexadezimale Farben.
+1595	Seit das Buch in BookProof geöffnet wurde, wurde kein Design angewendet; es gibt daher kein ursprüngliches Design zum Wiederherstellen.
+1596	Das Buch verwendet bereits die Farben seines Designs.
+1597	Buchdesign-Dateien der Version {0} werden nicht unterstützt.
+1598	Wählen Sie ein Ersatzformat mit einer anderen Klasse aus.
+1599	Wählen Sie ein .bpstyles-Ziel für die Formatbibliothek aus.
+1600	Wählen Sie außer dem verbleibenden Format mindestens ein weiteres zum Zusammenführen aus.
+1601	{0} ({1})
+1602	Kein Element im gewählten Umfang kann das Ersatzformat annehmen.
+1603	Wählen Sie mindestens ein Format zum Importieren aus.
+1604	{0} kann so nicht importiert werden; fügen Sie eine Kopie hinzu oder überspringen Sie es.
+1605	Wenden Sie die Entwürfe von {0} an oder verwerfen Sie sie, bevor Sie das Format dort ersetzen.
+1606	Die Formatbibliothek kann nicht gelesen werden: Sie benötigt eindeutig gekennzeichnete Definitionen mit unterstütztem CSS.
+1607	Die Formatbibliothek muss einen anderen Pfad verwenden als das Original, die Revision, das PDF oder die Projekteingabe.
+1608	Dieses BookProof liest Formatbibliotheken der Version 1, nicht der Version {0}.
+1609	Die Auswahl enthält keine erzeugten lokalen Formatänderungen, die übernommen werden können. Wenden Sie zuerst eine lokale Formatierung an.
+1610	Das benannte Format kann {0} in {1} nicht bestimmen, weil eine stärkere Autorenregel gilt. Es wurden keine Änderungen übernommen.
+1611	Wählen Sie nur Eigenschaften aus, die die Vorschau der lokalen Formatierung anbietet.
+1612	Wählen Sie Absätze aus, die alle das benannte Zielformat verwenden, bevor Sie es aktualisieren.
+1613	{0} ist eine Klasse aus den eigenen Stylesheets des Buches; benennen Sie die Klasse stattdessen im Quelltext um.
+1614	Nur nicht verwendete, in BookProof erstellte Formate können gelöscht werden. Duplizieren Sie ein importiertes Format, um eine eigene Kopie zu verwalten.
+1615	Dieses Format wird im Buch noch verwendet. Wenden Sie auf diese Absätze ein anderes Format an, bevor Sie es löschen.
+1616	Die Formatverwendung kann nicht geprüft werden, solange Skripte oder nicht lesbares XML möglicherweise darauf verweisen.
+1617	{0}: {1}
+1618	{0} geerbt von {1}
+1619	{0} angegeben
+1620	Absatzformatierung
+1621	Buchdesign importieren
+1622	Formate
+1623	Format erstellen
+1624	Schriftgröße
+1625	Schriftschnitt
+1626	Design bearbeiten
+1627	Neues Design
+1628	Stylesheet
+1629	Sonderzeichen…
+1630	Formatierung löschen
+1631	Farben
+1632	Farben anpassen
+1633	Designfarben verwenden
+1634	Verwechselbare Zeichen
+1635	Kyrillisch → Lateinisch
+1636	Trennungen aufheben
+1637	Lateinisch → Kyrillisch
+1638	Ligaturen
+1639	Anführungszeichen
+1640	Transliterieren
+1641	Unicode-Normalisierung
+1642	Leerraumbereinigung
+1643	angewendet: {0} {{ {1} }} · {2}:{3}
+1644	außer Kraft gesetzt: {0} {{ {1} }} · {2}:{3}
+1645	{0}, berechnet {1}, angegeben {2} {3}
+1646	Regel öffnen: {0}
+1647	Format ändern…
+1648	Farben anwenden
+1649	Buchfarben anwenden
+1650	Schriftgröße verringern
+1651	Schriftgröße erhöhen
+1652	Kapitälchen
+1653	Bestätigtes wiederkehrendes Absatzmuster in ein Format umwandeln
+1654	Übereinstimmende Absätze: {0}
+1655	Optimiertes Format
+1656	In diesem Umfang kann kein wiederkehrendes Absatzmuster sicher in ein Format umgewandelt werden.
+1657	Wählen Sie einen gültigen Umfang und Modus für die Optimierung aus.
+1658	Wählen Sie ein angebotenes Muster aus und bestätigen Sie einen Namen für das neue Format.
+1659	Wählen Sie Text innerhalb eines Elements aus oder setzen Sie den Textcursor in den Fließtext, um Anführungszeichen hinzuzufügen.
+1660	Überschrift {0}
+1661	Benutzerdefiniert
+1662	Buchfarben anpassen
+1663	Buchdesign exportieren
+1664	Buchdesign umbenennen
+1665	Ursprüngliches Buchdesign wiederherstellen
+1666	Seitenumbruch
+1667	Der Zähler dieser Liste überschreitet den unterstützten Ganzzahlbereich. Prüfen Sie ihre Nummerierung in Code.
+1668	Eine Modul-ID ist erforderlich.
+1669	Das Modul „{0}“ ist zweimal registriert.
+1670	Zyklische Modulabhängigkeit: {0}.
+1671	Das Modul „{0}“ hat eine leere oder doppelte Abhängigkeits-ID.
+1672	Das Modul „{0}“ hat eine leere oder doppelte Funktions-ID.
+1673	Das Modul „{0}“ benötigt das deaktivierte Modul „{1}“.
+1674	Registrieren Sie jeden Teilnehmer für „{0}“ mit einem eigenen Geltungsbereich pro Dokumentansicht.
+1675	Das Modul „{0}“ benötigt das fehlende Modul „{1}“.
+1676	Befehle ohne Handler: {0}
+1677	Doppelter Befehl: {0}
+1678	Ausstehende Befehlsplatzierungen sind bereits umgesetzt oder nicht mehr platziert: {0}
+1679	Ein Inhaltsbefehl muss eine Kennung haben.
+1680	Der Inhaltsbefehl „{0}“ muss eine Definition im Befehlskatalog haben.
+1681	Der Inhaltsbefehl „{0}“ muss eine unterstützte Quellfunktion deklarieren.
+1682	Dem Inhaltsbefehl „{0}“ fehlt ein Handler für eine erforderliche Quellfunktion.
+1683	Die Befehlspräfixe „{0}“ und „{1}“ überschneiden sich.
+1684	Ein Befehl muss eine Kennung haben.
+1685	Befehlsdefinitionen wiederholen eine ID oder Tastenkombination: {0}
+1686	Ein Modul platziert den Befehl „{0}“ auf „{1}“, aber der Befehl oder die Oberfläche ist unbekannt.
+1687	Der Befehl „{0}“ wird von Modulen mehrfach auf „{1}“ platziert.
+1688	Wählen Sie eine Dokumentfunktion für den Befehl aus.
+1689	Mehrere Handler beanspruchen die Dokumentfunktion „{0}“ für diesen Befehl.
+1690	Beliebiger Text
+1691	Buchstruktur
+1692	.NET-Regex
+1693	Suchen
+1694	Suchen…
+1695	Aktuelles Dokument
+1696	 · Block {0}, Text {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Suchoptionen
+1699	Die wörtliche Suche berücksichtigt exakte Unicode-Zeichen. „Ganzes Wort“ behandelt Unicode-Buchstaben, Zusatzzeichen, Ziffern und den Unterstrich als Wortzeichen. Regex verwendet den kulturunabhängigen UTF-16-Abgleich von .NET mit mehrzeiligen Ankern, ohne impliziten Einzeilenmodus für den Punkt und mit einer Zeitgrenze von {0} ms. Akzente werden nicht entfernt und nichts wird normalisiert. „Änderungen“ verwendet einen eigenen Auszugsfilter ohne Beachtung der Groß-/Kleinschreibung.
+1700	Rohquelltext einschließlich Entwürfen · öffnet Code
+1701	Rohquelltext
+1702	dargestellter Prüftext aus gültigen Quelltexten/Entwürfen · öffnet den aktiven Editor (der Bereich in Code kann Markup enthalten)
+1703	Dargestellter Text
+1704	Suchergebnisse
+1705	{0} · Ergebnisse: {1}{2} · {3}
+1706	Revisions-EPUB
+1707	{0} · {1} · {2} · Unicode, keine Normalisierung
+1708	 · {0}
+1709	 · übersprungene Ressourcen: {0}
+1710	 · Treffer über Datei-/erzeugte Grenzen hinweg oder ohne zuverlässige Quelltextbereiche: {0}
+1711	 · nicht lesbare Ressourcen: {0}
+1712	Groß-/Kleinschreibung ignorieren
+1713	Wörtlich
+1714	Groß-/Kleinschreibung beachten
+1715	Nächstes Ergebnis
+1716	Vorschau: Ersetzen
+1717	Vorschau: Alle ersetzen
+1718	Vorheriges Ergebnis
+1719	„Rohquelltext“ durchsucht Tags, Attribute und die exakten Zeichen des Quelltextes. „Dargestellter Text“ durchsucht den sichtbaren Prüftext ohne ausgeblendeten Text, Tags, Skripte sowie Seiten- und Verweisbezeichnungen; beim Ansteuern des Quelltextes kann dazwischenliegendes Markup enthalten sein.
+1720	Regulärer Ausdruck (.NET)
+1721	Ersetzen…
+1722	Der Ersetzungstext wird wörtlich verwendet. Regex-Ersetzungen mit Erfassungsgruppen oder Kontext werden nicht unterstützt. Beim Ersetzen im dargestellten Text bleibt die Inline-Struktur erhalten, und eingefügter Text wird maskiert; der Rohquelltext muss gültiges XHTML bleiben.
+1723	Ersetzungswerkzeuge
+1724	Quelltext der Revision
+1725	Aktionen
+1726	Alle
+1727	Dateien
+1728	Suchdarstellung
+1729	Suchziel
+1730	Wählen Sie ein Suchziel aus und geben Sie Text ein.
+1731	Ersetzung rückgängig machen
+1732	Unicode · Akzente bleiben erhalten, keine Normalisierung
+1733	Ganzes Wort
+1734	Spalte
+1735	Gehe zu Zeile
+1736	Gehe zu Quelltextzeile
+1737	Zeile
+1738	Quelltextspalte
+1739	Quelltextzeile
+1740	Alle Anmerkungen
+1741	Zusätzlich ·
+1742	Buch {1} ({0}){2}
+1743	Aus Überschriften – das Buch hat kein Inhaltsverzeichnis
+1744	{0} (Ziel fehlt)
+1745	Keine passenden Überschriften.
+1746	Alle erweitern
+1747	Alle reduzieren
+1748	{0} erweitern
+1749	{0} reduzieren
+1750	Aktuelles Kapitel anzeigen
+1751	Gehe zu Kapitel oder Abschnitt
+1752	Bearbeitbare Revision
+1753	{0} · {1} · {2} · {3} · übernommene Bytes: {4:N0}
+1754	Inhalt filtern
+1755	Schriftarten
+1756	Gehe zum Verweis
+1757	Gehe zur Anmerkung
+1758	Bilder
+1759	Der Inhaltsverlauf enthält keine frühere Stelle.
+1760	Der Inhaltsverlauf enthält keine spätere Stelle.
+1761	In diesem Buch gibt es keine frühere Überschrift.
+1762	In diesem Buch gibt es keine spätere Überschrift.
+1763	Die Anmerkung ist nicht im Buch vorhanden
+1764	Der Verweis hat keine Kennung
+1765	Kein Verweis führt zu dieser Anmerkung
+1766	Anmerkung ohne Verweis
+1767	nicht angewendete Entwürfe sind nicht aufgeführt
+1768	Angezeigte Anmerkungen
+1769	Angezeigte Anmerkungen: {0} von {1} · mit Problemen: {2}
+1770	Mit Problemen
+1771	Sonstige
+1772	Paket und Navigation
+1773	Gedruckte EPUB-Seitenbezeichnung: {0}. Dies ist weder ein Bogen des Editors noch ein physischer PDF-Index.\n{1} · Quelltextzeile {2}
+1774	, schreibgeschützt
+1775	 · Schreibgeschützt
+1776	{0} ({1})
+1777	Endnoten
+1778	Anmerkungen
+1779	Ressourcen
+1780	Anmerkungen durchsuchen
+1781	{0} · {1} · {2} · Quelltextzeile {3} · {4}
+1782	{0}\n{1} · Quelltextzeile {2}
+1783	Formate
+1784	Text
+1785	Auszug aus übernommenen Änderungen
+1786	Änderungen · öffnen Sie zuerst ein Original und eine Revision zum Vergleichen.
+1787	Änderungen · Filter: {0} · Ergebnisse: {1} · Auszüge aus dem übernommenen Vergleich
+1788	Aktuelles Dokument · {0} · {1}
+1789	{0} · Text eingeben. Suche: {1} · {2}
+1790	Rohquelltext
+1791	Dargestellter Prüftext
+1792	Revisions-EPUB
+1793	Die Suchergebnisse haben sich geändert; führen Sie „Suchen“ erneut aus.
+1794	Suche läuft… · lokale Verarbeitung
+1795	{0} · {1} · Treffer im dargestellten Text · {2} · Quelltext {3}:{4}
+1796	{0} · {1} · Treffer im Quelltext {2}:{3}
+1797	Das Buch wurde seit der Suche im dargestellten Text geändert. Führen Sie „Suchen“ erneut aus.
+1798	Der Quelltext wurde seit dieser Suche geändert. Führen Sie „Suchen“ erneut aus.
+1799	Eingabetaste führt den ausgewählten Befehl aus · Esc schließt
+1800	Passende Befehle

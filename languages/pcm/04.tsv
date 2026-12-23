@@ -1,0 +1,300 @@
+901	{0} na di only document inside di spine.
+902	Di package document no get {0} element.
+903	Di navigation document don change bifor di page list apply; open di page list again.
+904	Di page-list navigation no get ordered list to edit.
+905	Di navigation document don change bifor di contents list apply. Open Contents list again.
+906	Dis EPUB no get EPUB 3 navigation document to edit.
+907	Enta identifier; EPUB need one.
+908	Enta title; EPUB need one.
+909	“{0}” no be correct XML ID.
+910	More than one item dey use di ID {0}.
+911	{0} no fit apply: {1}
+912	“{0}” no be media type.
+913	Na only XHTML item fit be di navigation document.
+914	Na only one item fit be di navigation document.
+915	{0} no get one single value to edit; we don keep am as e be.
+916	{0} no fit dey empty; BookProof dey keep di metadata wey dey, e no dey comot am.
+917	{0} get character wey XML no fit hold.
+918	You fit replace only PNG, JPEG, GIF and WebP image, and TrueType, OpenType, WOFF and WOFF2 font; {0} na {1}.
+919	Di file {0} no get element wey im ID na “{1}”.
+920	Di file {0} no dey inside di book.
+921	Di manifest no list dis file.
+922	Di spine item {0} no be XHTML document wey we fit read.
+923	Di spine name di item “{0}”, wey di manifest no list.
+924	Di spine list {0} more than one time.
+925	Di validation profile wey dey active no allow {0} metadata.
+926	Di package don change bifor di manifest edit apply; open di manifest again.
+927	Di package metadata don change bifor di edit apply. Open Metadata again.
+928	Di package document no get metadata element.
+929	Replacement no fit pass di 64 MiB resource limit.
+930	Di replacement na {0}, but {1} na {2}. Choose file wey get di same format so dat im reference dem and manifest entry go still correct.
+931	Di replacement get di same byte dem as {0}; nothing change.
+932	Choose PNG, JPEG, GIF or WebP image, or TrueType, OpenType, WOFF or WOFF2 font as di replacement.
+933	Di revision don change bifor we replace {0}. Choose di replacement again.
+934	Add entry
+935	Add page
+936	Apply am
+937	Apply manifest
+938	Apply metadata
+939	Apply page list
+940	Apply contents list
+941	We don carry di content go {0} wit im link dem. Undo go carry am back.
+942	Di image wey you choose go get di EPUB cover property; di oda place wia di text dey use am and im byte dem no go change.
+943	Cover image
+944	Di book no name any cover image.
+945	Book metadata
+946	Build am from page marker dem
+947	Label
+948	Entry {0}: {1}
+949	Place e dey go
+950	(no label)
+951	{0}, level {1}, {2}. {3}
+952	{0} · e dey bifor di last entry for di order to read
+953	{0}
+954	{0} · spine {1}
+955	Cover wey dey now: {0}
+956	Title
+957	We don add di content of {0} to di end of {1}, and evri link to am don follow. Undo go separate dem again.
+958	Edit di contents list
+959	File name
+960	Use letter, digit, hyphen, underscore and dot. File wey change name dey stay inside im folder and dey keep im extension, and evri link to am dey update for di same step.
+961	Import image file…
+962	Indent am
+963	Edit ID, media type and property dem. If you change ID, e go change too for di spine and oda package reference; change name of resource to change im href.
+964	ID
+965	Media type
+966	Property dem
+967	{0} item; {1} get problem.
+968	Join di document wey you select wit di next one
+969	Join wit di next document
+970	Author
+971	Value dem wey you change dey write enta di package as one step wey Undo fit reverse. We dey keep evri oda metadata element, attribute and refinement, and nothing dey comot.
+972	Identifier
+973	We don keep am as e be: {0}
+974	Language (BCP 47)
+975	Title
+976	Carry go next document
+977	Carry go document wey dey bifor
+978	Carry go down
+979	Carry go up
+980	Carry di block dem wey you select go di next document
+981	Carry di block dem wey you select go di document wey dey bifor
+982	Oda metadata
+983	Outdent am
+984	Each row dey name one printed page one time and dey link to im page marker for di order to read. Di contents list and di spine order no dey change.
+985	Page label
+986	{0} page; {1} get problem.
+987	Link to page marker
+988	Comot am
+989	Comot am
+990	Book cover
+991	Make contents list
+992	Manifest
+993	Page list
+994	Split bifor dis block
+995	Split {0} bifor di block wey you choose enta new document
+996	Block dem of di document
+997	link wey don break: {0}
+998	Di draft of {0} get error. Na im last correct text dey show.
+999	We no fit read di draft of di package, so na di structure wey don apply dey show: {0}
+1000	language {0}
+1001	{0} for {1}
+1002	Link dem of di file
+1003	Next problem
+1004	Choose document to see im block dem.
+1005	Di book no get contents list.
+1006	No link join dis file wit anoda one.
+1007	no dey inside di linear order to read
+1008	We don open {0}.
+1009	Structure overview
+1010	Contents list
+1011	Edit manifest
+1012	Di revision no get structure node.
+1013	Go there
+1014	File dem (manifest)
+1015	{0} — problem: {1}
+1016	Order to read (spine)
+1017	{0}. {1}
+1018	Contents list entry: {0}; document for di order to read: {1}; file: {2}; problem: {3}.
+1019	Structure
+1020	{0} don change since we read am, so we no open anytin.
+1021	We dey read di structure of di book…
+1022	title “{0}”
+1023	{0} dey use am ({1})
+1024	E dey use {0} ({1})
+1025	Contents list
+1026	Each entry dey link to one spine document or one of im heading dem. Entry fit deep pass di one wey dey bifor am by only one level, and we dey mark entry wey dey bifor di last one for di order to read. Na only di toc list we dey write again, as one step wey Undo fit reverse.
+1027	Put heading dem inside
+1028	Di entry dem dey come from di heading dem as di spine arrange dem, and dem dey open for di contents list editor make you review dem. Label of entry wey don dey, and correct entry wey you write yourself, go stay; nothing go write until you apply.
+1029	Heading 1 reach {0}
+1030	Use am as cover
+1031	›
+1032	{0} more element
+1033	Select {0}
+1034	Apply di draft of di navigation document or throw am away bifor you edit di contents list.
+1035	Di cover now na {0}.
+1036	Di revision change while you dey choose di cover; choose am again.
+1037	We no fit change di cover.
+1038	Manifest don update: {0} item change.
+1039	We no fit change di manifest.
+1040	Di manifest no change.
+1041	Metadata
+1042	Metadata don change. Undo fit reverse di change, and Save go keep am for di project.
+1043	We no fit change metadata: {0}
+1044	Metadata no change.
+1045	Open EPUB revision wey get navigation document to edit im contents list.
+1046	Page list don apply wit {0} page.
+1047	We no fit change di page list.
+1048	Di page list no change.
+1049	Contents list don change. Undo fit reverse di change, and Save go keep am for di project.
+1050	We no fit change di contents list: {0}
+1051	Contents list no change.
+1052	{0} Heading wey we skip becos e no get ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte wey don apply\n\n{6}
+1054	You fit replace only PNG, JPEG, GIF and WebP image, and TrueType, OpenType, WOFF and WOFF2 font.
+1055	Original resource dem na only to read.
+1056	Replace {0}
+1057	Replace dey keep dis path, im reference dem and im manifest entry; Undo dey bring di old byte dem back.
+1058	We no fit replace di resource: {0}
+1059	{0} · {1} · resource metadata dey for Inspector
+1060	We don replace {0} wit {1:N0} byte; im path, reference dem and manifest entry no change. Undo go bring di old byte dem back.
+1061	Select revision image or font for Book to replace am.
+1062	Add document
+1063	Find reference dem
+1064	Carry go front for di order to read
+1065	Carry go back for di order to read
+1066	Comot file
+1067	Change name of file
+1068	We don add {0}. Undo go comot am again.
+1069	We don move {0} for di order to read. Undo go carry am back.
+1070	Di file operation no apply: {0}
+1071	We don comot {0} wit im manifest entry. Undo go bring am back.
+1072	We don change name of {0} to {1} wit evri link to am. Undo go bring di old name back.
+1073	New document
+1074	Split {0} for di cursor enta new document
+1075	We don split {0}; di rest dey go on for {1}, wey dey follow am for di order to read, and link to ID wey move dey follow dem.
+1076	Di source or di cursor change while you dey name di new document; we no split anytin.
+1077	Replace di image or font wey you select
+1078	Open EPUB revision to edit im package metadata.
+1079	Apply di draft of di package document or throw am away bifor you edit metadata.
+1080	Edit book metadata
+1081	Add document afta di one wey you select
+1082	Change name of di file wey you select
+1083	Comot di file wey you select
+1084	Carry di document wey you select go front
+1085	Carry di document wey you select go back
+1086	Open EPUB revision to add, comot or arrange im file dem or change dia name.
+1087	First select revision file for Book.
+1088	Section break
+1089	Find reference dem to di file wey you select
+1090	Di finding dem dey name wetin no dey and wia; we no dey invent any description. We dey check contrast for di color dem wey di book state; text wey no get color dey count as black, page as white. Use your eye check text wey dey ontop image or wey get see-through color.
+1091	Accessibility audit: {0} error, {1} warning.
+1092	Same heading dey again for di same level
+1093	Heading wey empty
+1094	{0} · {1} · {2} · {3}
+1095	Image wey no get alternative text
+1096	Link wey no get text
+1097	Text wey im contrast too small
+1098	Di package no declare di book language
+1099	Di document no declare any language
+1100	Heading jump one level
+1101	SVG wey no get title or label
+1102	Table wey no get header cell
+1103	All di category dem
+1104	All di severity dem
+1105	Allow inline style attribute
+1106	Allow generated style class dem wey we don verify
+1107	Attribute dem
+1108	Class dem
+1109	CSS property dem
+1110	Element dem
+1111	Metadata
+1112	Metadata property dem
+1113	Apply profile
+1114	Block export as long as validation dey report error
+1115	Revision wey don apply
+1116	Revision wey don apply + original semantic audit
+1117	Detail dem
+1118	We no fit analyze di draft. {0}
+1119	Draft preview · {0} change · {1} error · {2} warning
+1120	Draft preview · {0} error · {1} warning
+1121	Error
+1122	Error dem
+1123	Filter validation problem by category
+1124	Filter validation problem by severity
+1125	Still fresh
+1126	Don old
+1127	Category
+1128	Severity
+1129	Status
+1130	 · BookProof internal check · EPUBCheck no run
+1131	No accessibility finding dey for di XHTML of di book.
+1132	We neva validate any revision.
+1133	We neva validate any revision
+1134	Open revision to validate am.
+1135	Open source of di problem wey you select
+1136	Open source
+1137	“{0}” for {1} get space inside; write one name for each line.
+1138	Revision neva validate yet.
+1139	Accessibility audit
+1140	Search problem dem
+1141	Filter di table by finding text, rule, severity, category, status or place for di source.
+1142	Suggestion
+1143	Suggestion dem
+1144	{0}. Activate am to validate content wey don apply and open Validation. Draft wey dey wait still dey, but dem no dey inside dis check.
+1145	{0} · finding for di whole book
+1146	{0} · project version {1} · {2} error · {3} warning
+1147	{0} error · {1} warning
+1148	Draft dem neva validate · last check of wetin don apply: {0}
+1149	Draft neva validate
+1150	Validation no work
+1151	Validation no work · no result dey · {0}
+1152	Validation no work · no result dey
+1153	CSS
+1154	Link and ID dem
+1155	Markup
+1156	Note dem
+1157	Original audit
+1158	Oda ones
+1159	Package
+1160	Page dem
+1161	 · Draft dem neva validate ({0} dey wait, {1} no correct)
+1162	Validation: no revision
+1163	Validation dey wait
+1164	 · Draft dem neva validate ({0} dey wait)
+1165	{0} error · {1} warning · {2} suggestion
+1166	Validation problem dem
+1167	Error, warning and suggestion from content wey don apply. Press Enter or double-click to open di source wey we check. Draft wey dey wait still dey.
+1168	Validation profile
+1169	Validation and Export dey check di revision wit dis profile. If you apply change, e go dey recorded for dis project and e go save wit am; one name for each line.
+1170	Rule: {0}
+1171	Validation don old
+1172	 · Result dem don old; run Validation
+1173	Result dem don old · run Validation
+1174	Allow class dem from stylesheet wey BookProof generate for named and direct formatting and wey nobody change. Dia declaration must use CSS property wey dis profile allow. Class prefix alone no mean say we don approve am.
+1175	Warning
+1176	Warning dem
+1177	Di book don change afta di audit; run am again.
+1178	We no fit open di validation problem: {0}
+1179	Dis finding na for di whole book, e no get one place for di source. Review im rule and detail dem.
+1180	Di validation problem don old; run Validation and select di new finding.
+1181	Di validation source don change; run Validation bifor you go dis finding.
+1182	No validation snapshot dey. First run Validation.
+1183	 · draft dem no dey inside
+1184	 · e mark old result of wetin don apply
+1185	Validation report don export as HTML
+1186	Validation JSON report don export · {0} · project version wey we capture {1}{2}{3}
+1187	Di validation source or result change while you dey choose wia to save. Export di report again.
+1188	Validation report don export as text
+1189	{0} {1}. We no write any file.
+1190	{0} {1}. We no write any file; all di draft dem still dey wait.
+1191	{0} Review di whole-book validation problem wey you select. We no write any file.
+1192	Di draft change while im error dey open. Try Save or Export again wit di source wey dey now.
+1193	Export HTML validation report
+1194	Export text validation report
+1195	Export di validation snapshot wey we capture as JSON; e dey show clear di scope, version, place dem, wetin don old and draft wey no dey inside. E no dey apply draft or save di project.
+1196	Report no fit export: {0} Try again wen you ready.
+1197	Export validation JSON report
+1198	Choose JSON, HTML or text file wia we go save di validation report.
+1199	Di report must use path wey different from di original, revision, PDF or project input.
+1200	Severity|Rule|Place|Message|Detail dem

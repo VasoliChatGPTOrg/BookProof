@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Ändrade rader som inte visas: {0}.
+5	Använd i etappen
+6	Accepterad · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Avvisad · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Ändring {0} av regeln ”{1}” i {2} är {3}. Gällande {4} före: {5}; efter: {6}.
+9	Ändring {0} av regeln ”{1}” i {2} är {3}. Gällande {4} före: {5}; efter: {6}. En deklaration i en stilmall som är märkt important åsidosätter den nya deklarationen.
+10	{0} ({1})
+11	Stilåtgärder
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Föreslagna ändringar: {0}. Markerade element: {1}. Ändrade dokument: {2}. Ändringar som en stilmall åsidosätter: {3}.
+15	Reglerna körs i den ordning de står. Varje regel ändrar attributet style för de element som dess selektor väljer i revisionens innehållsdokument. Ingen stilmall redigeras och inget läses in eller körs. En testkörning ändrar ingenting. Tillämpa skriver de accepterade ändringarna i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
+16	Den aktiva valideringsprofilen tillåter inte infogade stilar, så Tillämpa kommer att nekas. Tillåt dem först i valideringsprofilen.
+17	attributet style
+18	inte deklarerad
+19	Accepterad · {0}. {1} · {2} · {3}: {4} → {5}
+20	Kan inte accepteras · {0}. {1} · {2} · {3}: en länk i {5} pekar på ”{4}”
+21	Avvisad · {0}. {1} · {2} · {3}: {4} → {5}
+22	Åtgärd
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor eller XPath
+25	Föreslagna ändringar: {0}. Markerade element: {1}. Ändrade dokument: {2}. Ändringar som skulle bryta en länk: {3}.
+26	Reglerna körs i den ordning de står. Varje regel väljer element i brödtexten i revisionens innehållsdokument med en CSS-selektor eller med ett XPath-uttryck som börjar med ett snedstreck (elementnamn får prefixet h:). Regeln byter namn på elementen, omsluter dem, tar bort deras omslutning, tar bort dem eller ändrar ett attribut. Selektorerna läser dokumenten som de är innan någon regel körs. Skript, händelsehanterare, inbäddat innehåll och externa referenser nekas, och en ändring som skulle bryta en länk kan inte accepteras. En testkörning ändrar ingenting. Tillämpa skriver de accepterade ändringarna i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
+27	(borttaget)
+28	Mål
+29	Flytta de element som källselektorn väljer till före, efter eller in i det enda element som målselektorn väljer i samma dokument. En CSS-selektor eller ett XPath-uttryck som börjar med / eller ( godtas. Testkörningen ändrar ingenting. Id:n flyttas med sina element, så länkarna fortsätter att fungera.
+30	{0}: {1} kan inte flyttas: {2}
+31	{0}: {1} → {2}; id:n som flyttas: {3}
+32	Rader som flytten tar från och infogar vid
+33	inga
+34	Kör Förhandsgranska för att se vad som skulle flyttas.
+35	Selektorn för element att flytta träffar ingenting i boken.
+36	Plats
+37	Efter målet
+38	Före målet
+39	I början av målet
+40	I slutet av målet
+41	Planerade flyttningar
+42	Element som flyttas: {0}, i {1} dokument.
+43	målet väljer mer än ett element
+44	målet ligger inuti ett element som flyttas
+45	målet finns inte i det här dokumentet
+46	målet tillåter inte de här elementen på den platsen
+47	Ett dokument nekar flytten, så inget kan skrivas.
+48	Element att flytta
+49	Acceptera
+50	Acceptera alla
+51	Accepterade: {0} av {1}.
+52	Tillämpa accepterade ändringar
+53	Accepterad · {0}. {1} · {2}: ”{3}” → ”{4}”
+54	Avvisad · {0}. {1} · {2}: ”{3}” → ”{4}”
+55	accepterad
+56	avvisad
+57	Föreslagna ändringar
+58	Källkod med de accepterade ändringarna
+59	Källkod före
+60	Ändring {0} av regeln ”{1}” i {2} är {3}.
+61	Ändring {0} av regeln ”{1}” i {2} är {3}. Den läser text som ändringarna {4} skriver, så den accepteras bara tillsammans med dem och visas där deras ursprungliga text finns.
+62	Markera en ändring för att jämföra dess källkod före och efter.
+63	Källkod som den är skriven
+64	Testkörning
+65	{0} {1}
+66	Testkörningen nekades: {0}
+67	Gör en testkörning för att lista de ändringar som reglerna skulle göra. Inget ändras förrän du tillämpar dem.
+68	Kör reglerna på kopior av revisionen…
+69	Bara ”{0}” kördes. Tillämpa skriver enbart dess accepterade ändringar.
+70	Testkör markerad regel
+71	Reglerna ändrades efter testkörningen. Kör den igen för att lista de här reglernas ändringar.
+72	Föreslagna ändringar: {0}. Träffar: {1}. Ändrade dokument: {2}. Överhoppade tomma träffar: {3}.
+73	↵
+74	Avvisa
+75	Avvisa alla
+76	Lägg till regel
+77	Regel {0}
+78	Dokument som regeln läser
+79	Regeln är på
+80	Sökning
+81	Regler
+82	Exakt text
+83	Matcha gemener/versaler
+84	Flytta ned
+85	Flytta upp
+86	Namn
+87	Det finns inga regler ännu. Lägg till en regel för att börja.
+88	Sök
+89	Reguljärt uttryck
+90	Ta bort regel
+91	Ersätt med
+92	{0}. {1}
+93	{0} · ändringar: {1}, träffar: {2}
+94	{0} (av)
+95	{0} (kan inte köras)
+96	Omfattning
+97	Alla innehållsdokument
+98	Valda dokument
+99	Endast hela ord
+100	Exportera regler
+101	Exporterade regler: {0}, till {1}.
+102	Reglerna körs i den ordning de står på texten i revisionens innehållsdokument, aldrig på märkningen. En testkörning ändrar ingenting. Tillämpa skriver de accepterade ändringarna i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
+103	Importera regler
+104	Importerade regler: {0}, från {1}. Gör om testkörningen.
+105	Reglerna exporterades inte: {0}
+106	Reglerna importerades inte: {0}
+107	⇥
+108	{0}. Belägg: {1}
+109	{0} · {1}
+110	hög säkerhet
+111	låg säkerhet
+112	medelhög säkerhet
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Föreslår reparationer av OCR-text i alla innehållsdokument i revisionen. Varje regel är av tills du slår på den, och den föreslår en ändring bara där beläggen stöder den. Noter, länkar och tomma märken som har en betydelse behålls. En förhandsgranskning läser kopior av revisionen och dess giltiga utkast. Granska varje förslag med dess belägg och tillämpa sedan de accepterade i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
+119	ASCII-stavning (med förlust)
+120	Skriver bokstäver med diakritiska tecken i ASCII, till exempel đ som dj och ß som ss. Varje ändring förlorar information och får en varning. Ett ord utan ASCII-stavning, till exempel ett kyrilliskt ord, lämnas som det är skrivet.
+121	{0} ⚠
+122	Serbisk kyrilliska till latinsk skrift
+123	Normaliserar författarens text i alla innehållsdokument i revisionen, aldrig märkning, attribut, kommentarer, kod eller adresser. En förhandsgranskning läser kopior av revisionen och dess giltiga utkast. Granska varje ändring och tillämpa de accepterade i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
+124	Normalisering
+125	Serbisk latinsk skrift till kyrilliska
+126	Den följer de dokumenterade reglerna utan tvekan.
+127	Skriver alla citattecken, uteslutningstecken och tankstreck i ASCII, för system som inte godtar något annat.
+128	Enkel interpunktion
+129	Omvandlar hela ord i text vars språk är serbiska. Text på andra språk, främmande ord, romerska siffror, kod och adresser förblir som de är skrivna. Ett tvetydigt lj, nj eller dž eller en möjlig romersk siffra omvandlas med en varning.
+130	Skriver citattecken, apostrofer, tankstreck och uteslutningstecken så som textens språk skriver dem: „…“ på serbiska, “…” på engelska. Text utan språk följer bokens språk. Ett tecken som saknar sitt par lämnas som det är skrivet.
+131	Typografisk interpunktion
+132	Omvandla även text som inte anger något språk
+133	Ändring {0} ({1}) i {2} är {3}. {4}
+134	{0} · {1}
+135	{0}: ”{1}” · {2}
+136	Lämnat som det är skrivet
+137	Förhandsgranska
+138	Förhandsgranska ändringarna för att lista dem. Inget ändras förrän du tillämpar de accepterade.
+139	Läser kopior av revisionen…
+140	Alternativen ändrades efter förhandsgranskningen. Förhandsgranska igen för att lista ändringarna med de här alternativen.
+141	Föreslagna ändringar: {0}. Ändrade dokument: {1}. Ställen som lämnats som de är: {2}.
+142	Lagra inställningar
+143	ingen brytning
+144	sidbrytning före
+145	börjar på en högersida
+146	börjar på en vänstersida
+147	 /
+148	Träff {0}: {1} i {2}, rad {3}, kolumn {4}, element <{5}>, ankare #{6}. Källkoden visas som den är skriven. Boken ändras inte.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Förhandsgranska inställningarna för att se vad de träffar. En förhandsgranskning ändrar ingenting.
+151	Inställningarna ändrades efter förhandsgranskningen. Förhandsgranska igen för att se vad de träffar.
+152	Visar i förväg var utskriften hittar kapitelstarter, sidbrytningar, läsningens början, den första bilden och innehållsposterna i alla dokument i revisionens läsordning. En förhandsgranskning läser kopior av revisionen och dess giltiga utkast och listar varje träff med dokument, rad, kolumn och element. Inget i boken ändras: Lagra inställningar sparar inställningarna i utskriftsprofilen i ett enda steg som Ångra i inspektören tar tillbaka. Originalet ändras aldrig.
+153	Strukturidentifiering
+154	Kapitelstart ({0})
+155	Innehållsnivå {0}
+156	Brytningsregel ({0})
+157	Första bilden, utelämnad i utskriften: {0}
+158	Läsningen börjar här
+159	linje ovanför, {0}
+160	Kapitelstarter: {0}. Sidbrytningar: {1}. Innehållsposter per nivå: {2}. Dokument som inte lästs: {3}.
+161	Dokument som inte lästs
+162	Lägg till CSS-etapp
+163	Lägg till HTML-etapp
+164	Lägg till flyttetapp
+165	Lägg till textetapp
+166	Tillämpade etapper i planen: {0}, på {1} dokument i ett enda steg.
+167	Tillämpa valda etapper
+168	{0} (bygger på en avvisad ändring)
+169	{0} (ny)
+170	{0}. {1} · {2}: ”{3}” → ”{4}”
+171	;
+172	Dokument som planen ändrar
+173	Föreslagna ändringar
+174	Föreslås inte längre efter en tidigare avvisning: {0}
+175	Planen kördes igen. Ändringar som skrivs: {0}, avvisade: {1}, inte längre föreslagna: {2}.
+176	Ändrade rader i det valda dokumentet
+177	Testkör planen
+178	Testkörningen avbröts. Inget ändrades.
+179	Planen kan inte tillämpas: {0}
+180	Planen ändrades. Testkör den innan du tillämpar den.
+181	Etapp {0} av {1}: {2}
+182	Startar testkörningen…
+183	Testkörning: körda etapper: {0}, ändringar: {1}, i {2} dokument. Inget är tillämpat ännu.
+184	Redigera regler
+185	Exportera plan
+186	Importera plan
+187	Flytt
+188	Ta bort etapp
+189	{0}. {1}: ändringar {2}, dokument {3}
+190	{0}. {1}: nekades – {2}
+191	{0}. {1}: kördes inte
+192	Testkörning per etapp
+193	Etapp {0} körs på alla innehållsdokument.
+194	Reglerna i etapp {0} behölls. Kör planen igen.
+195	Etapp {0} körs nu som etapp {1}.
+196	Etapp {0} är avstängd.
+197	Etapp {0} körs igen.
+198	Etapp {0} togs bort från planen.
+199	Vad varje etapp gjorde. De valda etapperna tillämpas
+200	{0}. {1} · {2} · regler: {3}
+201	{0}. {1} · {2} · regler: {3} · av
+202	Dokument som den valda etappen körs på (om inga är valda: alla innehållsdokument)
+203	Etapp {0} körs på {1} valda dokument.
+204	Planens etapper
+205	Slå på eller av
+206	De accepterade ändringarna lämnar alla dokument som de var, så inget skrevs.
+207	De accepterade CSS-ändringarna ({0}) tillämpades på revisionens dokument ({1}) i ett enda steg. Ångra tar tillbaka det.
+208	De accepterade heuristiska förslagen ({0}) tillämpades på revisionens dokument ({1}) i ett enda steg. Ångra tar tillbaka det.
+209	De accepterade HTML-ändringarna ({0}) tillämpades på revisionens dokument ({1}) i ett enda steg. Ångra tar tillbaka det.
+210	Flyttade element: {0}, i {1} dokument.
+211	De accepterade normaliseringsändringarna ({0}) tillämpades på revisionens dokument ({1}) i ett enda steg. Ångra tar tillbaka det.
+212	Projektet ändrades medan strukturgranskningen var öppen, så dess inställningar lagrades inte.
+213	Strukturinställningarna lagrades i utskriftsprofilen. Ångra i inspektören tar tillbaka det. Boken ändrades inte.
+214	Utskriftsprofilen innehåller redan de här strukturinställningarna, så inget lagrades.
+215	De accepterade omvandlingsändringarna ({0}) tillämpades på revisionens dokument ({1}) i ett enda steg. Ångra tar tillbaka det.
+216	Automatiseringsplan
+217	Exporterade etapper: {0}, till {1}.
+218	Importerade etapper: {0}, från {1}.
+219	{0} importerades inte: {1}
+220	Automatisering
+221	Plan
+222	Kör
+223	Automatiseringsplanen har inga etapper ännu.
+224	Testkörningen av planen pågår.
+225	Testkör planen först.
+226	Välj minst en etapp som har körts.
+227	ID:t {0} används redan i det här dokumentet.
+228	Ett ankarnamn måste vara ett giltigt XML-ID: en bokstav eller ett understreck följt av bokstäver, siffror, bindestreck, punkter eller understreck.
+229	Välj ett infogat element som stöds och inte är tomt för att ta bort omslutningen.
+230	Välj ett omslutande infogat element som stöds.
+231	Välj oformaterad text, formatering som stöds eller anpassning till målets stil.
+232	Texten i Urklipp innehåller tecken som inte kan lagras i XHTML.
+233	Innehållet i Urklipp överskrider gränsen för inklistring. Klistra in en mindre markering.
+234	Urklipp innehåller ingen text som kan klistras in.
+235	Märkningen i Urklipp är kapslad för djupt. Klistra in oformaterad text i stället.
+236	De markerade blocken kan inte redigeras tillsammans utan att förlora sin struktur eller identitet.
+237	Den här markeringen kan inte delas eller få en radbrytning i Design.
+238	De här blocken kan inte slås ihop utan att förlora sin struktur eller sina attribut.
+239	Det första objektet behöver ett föregående listobjekt innan det kan dras in.
+240	Ett fragmentmål måste ange ett befintligt ID i en XML-resurs.
+241	Länkar får använda bokens egna resurser eller fullständiga http-, https-, mailto- och tel-adresser. Körbara och andra URL-scheman är blockerade.
+242	Ange en länkreferens utan inledande eller avslutande blanksteg och utan styrtecken.
+243	Listan innehåller annat än listobjekt. Granska dess struktur i Kod.
+244	För att minska indraget måste den kapslade listan stå sist i sitt överordnade objekt. Granska det efterföljande innehållet i Kod.
+245	Placera markören i ett stycke eller en rubrik för att infoga ett ankare.
+246	Placera markören i ett XHTML-element eller markera dess innehåll.
+247	Placera markören i ett XML-element eller en tagg.
+248	Placera markören där den tematiska brytningen ska stå, utan markering.
+249	Den aktiva valideringsprofilen tillåter inte den inklistrade strukturen.
+250	Byt namn på sluttagg
+251	Byt namn på starttagg
+252	Byt namn bland infogade taggar som stöds eller bland stycke- och rubriktaggar. Strukturella behållare och främmande element måste redigeras direkt i källkoden.
+253	Placera markören i ett element i dokumentets brödtext för att redigera dess attribut.
+254	Markera intilliggande stycken eller objekt i en och samma XHTML-lista.
+255	Markera listobjekt för att öka eller minska indraget.
+256	Markera först det innehåll i källkoden som ska omslutas.
+257	{0} förekommer två gånger.
+258	{0} är inte ett giltigt attributnamn eller attributvärde.
+259	Elementet ändrades innan dess attribut tillämpades. Öppna Attribut igen.
+260	ID:t {0} används redan i det här dokumentet.
+261	{0} är inte ett giltigt ID. Ett ID är ett XML-namn utan blanksteg eller kolon.
+262	Det finns fortfarande länkar eller ID-referenser till {0}: {1}. Ändra dem eller byt namn på ID:t i stället.
+263	En tematisk brytning placeras i ett styckes text eller mellan block i brödtexten eller ett avsnitt, inte i rubriker, listor, tabeller eller infogad formatering.
+264	Elementet innehåller block eller innehåll som inte stöds. Byt namn på det direkt i källkoden.
+265	Ta bara bort omslutningen kring löptextinnehåll som stöds i ett kompatibelt överordnat element.
+266	Om omslutningen tas bort försvinner attribut som ID:n, språk, klasser eller referenser. Redigera dem först direkt i källkoden.
+267	Omslut bara fullständigt löptextinnehåll i XHTML-dokumentets body. Block och element som inte stöds måste redigeras direkt i källkoden.
+268	Ett innehållsdokument i EPUB måste ha ett html-rotelement i XHTML-namnrymden.
+269	En XML-tagg är ofullständig.
+270	Välj en kolumn inom den valda raden i källkoden.
+271	Välj en rad inom den aktuella källkoden.
+272	Välj en EPUB-, HTML- eller XHTML-fil.
+273	Välj en .epub-fil som mål för den granskade kopian.
+274	CSS-syntax
+275	Dokumentet överskrider gränsen på 64 MiB.
+276	Dubblerad EPUB-resurs: {0}
+277	Dubblerad resurs: {0}
+278	EPUB-filen överskrider gränsen för uppackad storlek.
+279	EPUB-filen har inga läsbara XHTML-dokument i läsordningen (spine).
+280	EPUB-filen saknar META-INF/container.xml.
+281	EPUB-paketfilen saknas.
+282	Sökvägen till EPUB-paketet saknas.
+283	EPUB-källkod kräver ett html-rotelement i XHTML-namnrymden.
+284	Export av EPUB kräver en revision i EPUB-format.
+285	Exporten måste skapa en separat granskad kopia. Välj en annan sökväg än originalets, revisionens, PDF-filens eller projektets.
+286	Filen överskrider gränsen på 512 MiB för indata.
+287	Ogiltig absolut EPUB-sökväg.
+288	Ogiltig CSS-syntax.
+289	Rad {0}, kolumn {1}: {2}
+290	{0}: {1}
+291	Dokument i läsordningen saknas: {0}
+292	Bara innehållsdokument i HTML/XHTML kan redigeras.
+293	Bara referenser till resurser i den här inlästa boken kan öppnas här.
+294	Referensens mål är inte en resurs i den här inlästa boken: {0}
+295	Resursen kan inte registreras i revisionens EPUB-manifest.
+296	Resursens innehåll måste initieras.
+297	Manifestet har motstridiga registreringar för resursen. Lös dem i Kod innan du redigerar den.
+298	Resursen finns inte längre: {0}
+299	Resursens sökväg leder ut ur boken.
+300	Välj ett innehållsdokument i HTML/XHTML.

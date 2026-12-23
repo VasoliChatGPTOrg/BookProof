@@ -1,0 +1,300 @@
+1201	Valideringsfunn
+1202	Utkast som ikke er validert og er utelatt fra rapporten
+1203	Ingen valideringsfunn.
+1204	Validert {0:u} · Kontrollert prosjektversjon {1} · Eksportert fra versjon {2}
+1205	Valideringsresultatene uten utkast er utdatert.
+1206	Feil: {0} · Advarsler: {1}
+1207	Valideringsrapport fra BookProof
+1208	Valider EPUB
+1209	Rediger valideringsprofil…
+1210	Åpne det forrige valideringsproblemet i listen
+1211	Åpne det neste valideringsproblemet i listen
+1212	Listen har ingen valideringsproblemer. Kjør Validering, eller velg en annen alvorlighetsgrad eller kategori.
+1213	Listen har ingen tilgjengelighetsfunn. Kjør tilgjengelighetskontrollen, eller endre filtrene.
+1214	Vis valideringsproblemer av alle alvorlighetsgrader
+1215	Vis bare valideringsfeil
+1216	Vis bare valideringsadvarsler
+1217	Vis bare valideringsforslag
+1218	Kjør EPUBCheck
+1219	EPUBCheck følger ikke med i denne versjonen. BookProofs egne kontroller er ikke EPUBCheck og oppgir aldri resultatet derfra. Kjør EPUBCheck for seg før du publiserer.
+1220	Avbryt valideringen som pågår
+1221	Ingen validering pågår.
+1222	Bruk kopiert tegnformatering
+1223	Fet
+1224	Boktemaer
+1225	Fjern direkte tegnformatering
+1226	Kopier tegnformatering
+1227	Kopier først tegnformatering fra skrivemerket eller merket tekst.
+1228	Lag navngitt stil
+1229	Slett stil
+1230	Sett inn hardt mellomrom
+1231	Sett inn myk bindestrek
+1232	Kursiv
+1233	Endre navngitt stil
+1234	Et hardt mellomrom er satt inn i utkastet.
+1235	Optimaliser stiler
+1236	Store/små bokstaver
+1237	Tankestrek
+1238	Strekvarianter…
+1239	små bokstaver
+1240	Par av anførselstegn…
+1241	Stor forbokstav i setning
+1242	Spesialtegn
+1243	Senket
+1244	Hevet
+1245	STORE BOKSTAVER
+1246	Velg et redigerbart avsnitt i revisjonen først.
+1247	Merk teksten som skal formateres, først.
+1248	En myk bindestrek er satt inn i utkastet.
+1249	Gjennomstreking
+1250	Typografiske rettelser
+1251	Understreking
+1252	Oppdater stil fra utvalg
+1253	Bruk stil: {0}
+1254	Bruk optimalisering
+1255	Bruk egenskap: {0}
+1256	Bruk på valgte avsnitt
+1257	Bruk gjennomgåtte rettelser
+1258	Bind angitte ord til neste ord med hardt mellomrom
+1259	Tomme felt arver fra boken. Eksisterende innebygde deklarasjoner og !important-regler kan overstyre en navngitt stil.
+1260	Navn på design
+1261	Burgunder
+1262	Klassisk blekk
+1263	Skog
+1264	Monokrom
+1265	Hav
+1266	Kontor
+1267	Sandstein
+1268	Skifer
+1269	Boken eller utkastene ble endret mens stildialogen var åpen. Åpne dialogen på nytt for å se de gjeldende stilene.
+1270	Bla gjennom etter temaer…
+1271	Endre…
+1272	{0}   {1} ({2})
+1273	Skriften er brukt på den merkede teksten i revisjonen.
+1274	Skriften kunne ikke brukes: {0}
+1275	Tegnet er satt inn
+1276	Tegnstiler
+1277	Velg en farge: {0}
+1278	Velg en skriftfamilie
+1279	Skjul galleriet
+1280	Svart
+1281	Mørkeblå
+1282	Mørkegrønn
+1283	Mørkerød
+1284	Grå
+1285	Den kopierte tegnformateringen er brukt på den merkede teksten i utkastet.
+1286	Lag en stil
+1287	Lag bokdesign
+1288	Lag en stil fra utvalget
+1289	Lang tankestrek
+1290	Tankestrek
+1291	Tallstrek
+1292	Vannrett strek
+1293	Bindestrek
+1294	Bindestrek-minus
+1295	Minustegn
+1296	Hard bindestrek
+1297	Myk bindestrek
+1298	Dekorasjon
+1299	Reduser {0}
+1300	Slett {0}
+1301	Direkte formatering er brukt på de valgte avsnittene.
+1302	Valgte avsnitt: {0}. Bare avmerkede egenskaper endres. Andre egenskaper og delte navngitte stiler beholder verdiene sine. Skriv CSS-lengder med enhet der det kreves.
+1303	Avsnittsutvalget eller kildekoden ble endret mens dialogen var åpen. Åpne avsnittsformateringen på nytt for det gjeldende utvalget.
+1304	Dupliser {0}…
+1305	Lang tankestrek (—)
+1306	Tankestrek (–)
+1307	Engelske typografiske anførselstegn
+1308	Eksisterende stiler beholder den semantiske taggen sin. Lag en ny stil for å velge en annen tagg.
+1309	Skriftfamilie
+1310	Størrelse (em, pt, px, %)
+1311	Pek for å forhåndsvise · Klikk for å bruke
+1312	Vinkelanførselstegn
+1313	Overskrift
+1314	Uthev
+1315	Blå
+1316	Grønn
+1317	Ingen utheving
+1318	Rosa
+1319	Gul
+1320	{0}\n\nID: {1}\nKlasse: {2}
+1321	Øk {0}
+1322	Den direkte tegnformateringen er fjernet i det aktive utkastet.
+1323	Tegnformateringen er kopiert. Merk målteksten, og velg Bruk kopiert tegnformatering.
+1324	Tegnformateringen er oppdatert i det delte utkastet. Du kan angre. Velg Bruk for å føre den inn i boken.
+1325	 · element {0}
+1326	Skriv inn et Unicode-kodepunkt som kan lagres i XHTML.
+1327	[usynlig]
+1328	Slå sammen sannsynlige OCR-linjeskift
+1329	Behold eksisterende tagg
+1330	Venstreinnrykk
+1331	Linjeavstanden i de valgte avsnittene er endret · Angre gjenoppretter den
+1332	Dobbel
+1333	Enkel
+1334	Lave/høye anførselstegn
+1335	Administrer stiler
+1336	Blandet
+1337	{0} – blandet: {1}
+1338	Endre {0}…
+1339	Endre stil
+1340	Den ubrukte navngitte stilen er slettet. Du kan angre.
+1341	{0} er oppdatert fra utvalget. Uavhengig lokal formatering er beholdt. Du kan angre.
+1342	 · ingen navngitt klasse
+1343	Ingen avsnitt er valgt.
+1344	Boken har ingen ubrukte brukerstiler.
+1345	Ord som skal bindes, atskilt med komma
+1346	NFC · Sett sammen tegn
+1347	NFD · Del opp tegn
+1348	Normaliser oppdelte diakritiske tegn (NFC)
+1349	Ta med harde mellomrom
+1350	Behold harde mellomrom
+1351	Valgfrie bokstavelige erstatninger, én per linje: gammel => ny. Reglene kjøres i rekkefølge og skiller mellom store og små bokstaver. Normaliseringen av diakritiske tegn gjetter aldri på manglende aksenter.
+1352	Bokstavelige OCR-erstatninger
+1353	Etter
+1354	Stiloptimaliseringen er utført. Filer: {0}. Du kan angre.
+1355	Før
+1356	Forsiktig opprydding
+1357	Slå sammen generert formatering
+1358	Hele EPUB-en
+1359	Forhåndsvis opprydding i genererte stiler innenfor det valgte omfanget. Forfatterens stiler, semantikk og tekst bevares. Usikre tilfeller hoppes over. Omstrukturering foreslår navngitte stiler og ber alltid om godkjenning.
+1360	Optimaliseringsmåte
+1361	Forbereder forhåndsvisning av stiloptimaliseringen…
+1362	Se gjennom de nøyaktige endringene som foreslås i kildekoden. Avbryt lar revisjonen være uendret. Bruk utfører alt samlet; Angre gjenoppretter den forrige revisjonen.
+1363	Forslag til omstrukturering
+1364	Velg et gjentatt avsnittsmønster, og godkjenn det nye stilnavnet. Forhåndsvisningen viser felles CSS og de nøyaktige XHTML-endringene. Importert CSS beholdes som den er. Alt utføres i ett steg som kan angres.
+1365	Omfang
+1366	Navn på den godkjente stilen
+1367	Fjernede egenskaper: {0} · Fjernede span-elementer: {1} · Sammenslåtte span-elementer: {2} · Fjernede ubrukte regler: {3} · Samlede mønstre: {4} · Hoppet over: {5}
+1368	De valgte avsnittene begynner nå på en ny side i leseprogrammer med sidevisning. Angre fjerner skiftet.
+1369	De valgte avsnittene er justert med en gjenbrukbar CSS-klasse · Angre gjenoppretter dem
+1370	Avsnittsendringen kunne ikke utføres: {0}
+1371	Avsnittsstilen er tatt i bruk · gjenbrukbar CSS · kan angres
+1372	Avsnittsstiler
+1373	Avsnittstagg
+1374	Taggen for de valgte avsnittene er endret · Angre gjenoppretter den
+1375	Forbereder forhåndsvisning av rettelser…
+1376	Forhåndsvis rettelser
+1377	Arvet fra {0}: {1}
+1378	Angitt på selve elementet (style-attributt): {0}. Det overstyrer elementets stiler.
+1379	Angitt av {0} i {1}, linje {2}: {3}
+1380	{0} … {1}   {2}
+1381	Anførselstegn er satt inn.
+1382	Type anførselstegn
+1383	Engelske doble
+1384	Engelske enkle
+1385	Vinkelanførselstegn
+1386	Lave/høye (sentraleuropeiske)
+1387	Lave/høye (serbisk, tysk)
+1388	Omvendte vinkelanførselstegn
+1389	Enkle vinkelanførselstegn
+1390	Rette doble
+1391	Rette enkle
+1392	Følg språkets regler
+1393	Fjern myke bindestreker
+1394	Fjern myke bindestreker
+1395	Fjern
+1396	Gi design nytt navn
+1397	Designet beholder identiteten og stilene, og det er fortsatt i bruk hvis det var det. Bokens fargepalett endres ikke.
+1398	Gi designet «{0}» nytt navn
+1399	Gi {0} nytt navn
+1400	Gi nytt navn
+1401	Det nye navnet endrer bare hvordan BookProof viser stilen. Selektoren {0} og alle referanser til den i boken er uendret.
+1402	Erstatt rette anførselstegn
+1403	Bokdesign
+1404	Bokdesign
+1405	Lag stil fra utvalg
+1406	Standard
+1407	Eksporter stilbibliotek
+1408	Importer stilbibliotek
+1409	Slå sammen like stiler
+1410	Flere stiler
+1411	Flere bokdesign
+1412	Rød
+1413	Fjern ubrukte stiler
+1414	Erstatt stil
+1415	Høyreinnrykk
+1416	Lagre gjeldende design som tema…
+1417	Lagre stil
+1418	Lagret stil: {0} · {1} · gjenbrukbar CSS
+1419	Velg et avsnitt i Utforming, eller plasser skrivemerket i et avsnitt i Kode.
+1420	Velg et avsnitt i den aktive kilden først.
+1421	{0} · avsnitt {1}{2}{3}
+1422	{0} · valgte avsnitt: {1}
+1423	Merket tekst
+1424	[myk bindestrek]
+1425	Avstand etter
+1426	Avstand før
+1427	Laget stilen {0} med selektoren {1}. Bruk den fra galleriet.
+1428	Egenskaper deklarert av denne stilen: {0}. Arvet fra boken: {1}.
+1429	Den nye stilen {0} tar utgangspunkt i {1}. Merk av for de lokale egenskapene den skal definere. De valgte avsnittene og de andre stilene endres ikke.
+1430	{0} variant
+1431	Importer
+1432	Legg til
+1433	{0} – kolliderer med {1}
+1434	Legg til som kopi
+1435	Hver definisjon valideres før noe endres. Definisjoner som kolliderer, foreslås som kopier med en ny klasse, så eksisterende stiler beholdes. Erstatt beholder den eksisterende klassen og referansene til den. Importen er ett steg i Angre.
+1436	Erstatt den eksisterende definisjonen
+1437	Hopp over
+1438	Forekomster av {0}
+1439	Klasser
+1440	Virkning ved første bruk
+1441	Boken har ingen klasser.
+1442	Finn forekomster…
+1443	Gå til første bruk
+1444	Alle klassene i boken: hvor de kommer fra, reglene som nevner dem, hvor ofte de er brukt, og hva de gjør ved første bruk.
+1445	Endre definisjon…
+1446	Ingen stilark i boken definerer denne klassen.
+1447	Stilkatalogen har ingen stil for denne klassen, så den redigeres i stilarket.
+1448	Ingen elementer har denne klassen, så den har ingen virkning å vise.
+1449	Åpne regel
+1450	Åpnet {0} fra klasseoversikten.
+1451	{0} har en feil eller er endret siden klassene ble lest, så ingenting ble åpnet.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Leser klassene i boken…
+1454	{0} · bruk: {1} · dokumenter: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · inne i {3}
+1457	Regler som nevner klassen
+1458	Eksporter
+1459	Avmerkede definisjoner skrives med selektorer, enheter og CSS-verdier til et versjonert bibliotek som andre bøker kan importere. Boken endres ikke.
+1460	Stildefinisjoner eksportert til {1}: {0}.
+1461	Slå sammen
+1462	Stiler som definerer samme tagg med de samme egenskapene, er merket av fra starten. Overskrifter, sitater og andre roller holdes atskilt med mindre du merker av for dem.
+1463	Stiler som skal slås sammen med den
+1464	Referanser som flyttes til stilen som beholdes: {0}. Definisjoner som fjernes fra katalogen: {1}.
+1465	Stil som beholdes
+1466	Navn
+1467	Ikke brukt i denne boken ennå.
+1468	Bokens CSS
+1469	Innebygd stil
+1470	Direkte formatering
+1471	Navngitt stil
+1472	Ikke definert
+1473	{0} ¶
+1474	Forhåndsvisning av stil
+1475	Stilen heter nå {0}. Selektoren {1} er uendret.
+1476	Referanser til {1} erstattet med {2}: {0}. Angre gjenoppretter dem.
+1477	Erstatt
+1478	Gjeldende dokument ({0})
+1479	Bare klassen til den valgte stilen endres på hvert element som treffes. Andre klasser, innebygde stiler og lokale overstyringer beholdes, og erstatningen er ett steg i Angre.
+1480	Elementer som treffes
+1481	Beholdt: {0} · avsnitt {1} · <{2}> {3} (den nye stilen krever en annen tagg)
+1482	Erstatt stil
+1483	Referanser som erstattes: {0}; som beholdes: {1}.
+1484	Med stil
+1485	{0} (gjeldende stil bruker {1})
+1486	Oppdater den delte stilen {0} ({1}) fra valgte avsnitt: {2}. Elementer i boken som bruker den: {3}. Bare avmerkede lokale egenskaper overføres; blandede felt krever en bestemt verdi. Uavhengige lokale overstyringer beholdes. Avbryt lar boken være uendret.
+1487	Boken ble endret mens Stilbruk var åpen. Åpne Stilbruk på nytt.
+1488	Avsnitt som bruker {0}: {1}
+1489	Teller alle elementer i boken, uten utkast, som har klassen til hver stil, også bruk inne i tekst og elementer med flere klasser. Et avsnitt uten stilklasse bruker standardstilen for taggen sin.
+1490	Denne stilen er ikke brukt i boken.
+1491	{0} – bruk: {1}
+1492	Åpnet stedet der stilen er brukt, i {0}, avsnitt {1}.
+1493	{0} · avsnitt {1} · <{2}> {3}
+1494	Elementer i boken som bruker stilen: {0}. Alle endres når du lagrer.
+1495	Stildefinisjoner importert fra {1}: {0}. Angre fjerner dem.
+1496	Stiler slått sammen med {1}: {0}. Flyttede referanser: {2}. Angre gjenoppretter dem.
+1497	Smaksdommen\nEn navngitt stil holder boken ensartet.
+1498	{0} → {1} · {2}
+1499	Endringer utføres bare etter Forhåndsvis og Bruk. Velg et språk for anførselstegn, ordbinding og OCR-regler. Tekst som er merket med andre språk, endres ikke. Tekst uten språkmerking bruker det valgte språket. Engelsk, serbisk, tysk og fransk har standardregler for anførselstegn. Kode, referanser og markeringskode er beskyttet.
+1500	Språkkode

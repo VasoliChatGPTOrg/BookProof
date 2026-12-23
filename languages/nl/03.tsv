@@ -1,0 +1,300 @@
+601	Alleen-lezen · Ongeldige bron
+602	{0} — in dit boek
+603	{0} — algemene CSS-familie
+604	{0} — niet geïnstalleerd
+605	Alleen de actieve boekbron. Weergavepixels bepalen de afmetingen bij het lezen, niet de gedrukte paginalabels of de geëxporteerde CSS.
+606	Weergave toepassen
+607	Lettertype van boek
+608	EPUB-typografie
+609	Ondermarge
+610	Centreren
+611	Code boven Ontwerp
+612	Voorkeuren voor Code en Gesplitst
+613	Code naast Ontwerp
+614	Tekengrootte van code
+615	Tekengrootte van code · actief boekbestand
+616	Schaal van code (%) · vermenigvuldigt de documentzoom
+617	Schaal van code in procenten
+618	CSS-kleur (#RRGGBB)
+619	Voorkeuren voor documentweergave
+620	Elke marge mag hoogstens 30% van de bijbehorende papierafmeting zijn.
+621	XML/CSS-code samenvouwen inschakelen
+622	CSS van boek volgen
+623	Lettertype
+624	Overeenkomende XML-tags / CSS-haakjes markeren
+625	Kolommen per inspringing · Tab / Shift+Tab bewerkt het concept
+626	Uitvullen
+627	Vaste breedte
+628	Neutrale taalcontrole
+629	Optioneel regeloverzicht voor dit boekbestand. Klik of gebruik de pijltoetsen om door de bronregels te navigeren zonder tekst te wijzigen.
+630	Papierhoogte
+631	Papierbreedte
+632	Typografie
+633	Leeslettertype
+634	Leesmarges
+635	Vaste breedte
+636	Een lezer kiest de grootte, de afstand en de breedte van de tekst zonder één byte van het boek te veranderen.
+637	1 Een voetnoot is kleiner gezet dan de hoofdtekst.
+638	Een tweede alinea toont de ruimte tussen alinea’s en hoe de regels bij de gekozen breedte en uitlijning worden afgebroken.
+639	De maat van een pagina
+640	Schreefloos
+641	Sepia
+642	Schreef
+643	Leesinstellingen
+644	Leeszoom (%)
+645	Papier aanpassen aan breedte van deelvenster
+646	Bij aanpassen loopt de tekst door binnen het deelvenster. Bij een vaste papierbreedte kunt u horizontaal schuiven. Code en PDF behouden hun eigen indeling.
+647	Papier en zoom resetten
+648	Leesstijl
+649	Schreefloos
+650	Schreef
+651	Inspringlijnen weergeven
+652	Bronoverzicht weergeven
+653	Bronoverzicht (regeloverzicht) weergeven
+654	Gesplitste indeling
+655	Gesplitste indeling · actieve boekbron
+656	Bovenmarge
+657	Maximale tekstbreedte (px)
+658	Gebruik hetzelfde lettertype, dezelfde zoom en dezelfde kolombreedte in beide deelvensters van Ontwerp. Gestippelde marges geven inhoud zonder tegenhanger aan. Tussenruimten lijnen de volgende betrouwbare overeenkomst uit. Boekstijlen en de PDF behouden hun eigen instellingen.
+659	Tekengrootte (pt)
+660	Instellingen voor uniforme typografie
+661	Eenheden
+662	Spaties gebruiken bij inspringen
+663	Weergavepixels
+664	Weergavevoorkeur: {0}
+665	Bronregels laten doorlopen
+666	Zoomen
+667	Deze selectie moet binnen één XHTML-bestand blijven.
+668	Tekenen is ingeschakeld: teken in Ontwerp op een willekeurige plaats op de pagina. Kies het hulpmiddel opnieuw om weer tekst te selecteren.
+669	De gum is ingeschakeld: klik in Ontwerp op een streek of sleep over meerdere streken om ze helemaal te wissen. Kies de gum opnieuw om te stoppen.
+670	Tekenen is uitgeschakeld; de aanwijzer selecteert tekst.
+671	Er is hier geen inktstreek om te wissen.
+672	Eén inktstreek toegevoegd; het boek is niet gewijzigd.
+673	Eén inktstreek gewist.
+674	Tweede weergave sluiten
+675	De tweede weergave is gesloten.
+676	{0} wordt in een tweede weergave van hetzelfde concept getoond.
+677	Er is geen gesplitst document.
+678	Tweede weergave
+679	Code
+680	Ontwerp
+681	Tweede weergave: {0}
+682	Tweede weergave: {0} {1}, hetzelfde concept
+683	Selecteer een geopend boekdocument om te splitsen.
+684	Voorbeeld laden…
+685	Voorbeeld van {0}
+686	Geselecteerde wijziging gevonden · alleen actief deelvenster
+687	Geselecteerde wijziging gevonden · Vergrendelde groep
+688	Concepten van de revisie behouden; gebruik Toepassen of Verwerpen voordat u vastgelegde wijzigingen opzoekt
+689	{0}: geen zichtbaar tekstanker
+690	PDF: geen paginaplaats gevonden voor deze wijziging
+691	{0}: de selectie loopt door voorbij dit bronbereik
+692	Geselecteerde tekst kopiëren
+693	Het document is in een andere weergave gewijzigd; open deze alinea opnieuw voordat u die bewerkt.
+694	{0} · Het voorbeeld toont de laatste geldige XHTML. Herstel de bronfouten om verder te werken in Ontwerp.
+695	Origineel, alleen-lezen · {0}. Selecteer tekst om die te kopiëren met {1} of het contextmenu. De inhoud van het boek kan hier niet worden bewerkt.
+696	Alinea selecteren
+697	Actief document.
+698	{0} · {1}
+699	{0} sluiten
+700	Document sluiten
+701	{0}-document {1} sluiten
+702	Document sluiten geannuleerd.
+703	Document sluiten mislukt: {0}
+704	Andere sluiten
+705	{0} gesloten · EPUB-bestand behouden
+706	Loskoppelen
+707	Ongeldig niet-toegepast concept. Herstel de bron voordat u Toepassen, Opslaan of Exporteren gebruikt.
+708	Editor maximaliseren
+709	Tabblad naar links verplaatsen
+710	Tabblad naar rechts verplaatsen
+711	{0} verplaatst naar tabblad {1} · concepten behouden
+712	Vastgezet.
+713	Alleen-lezen. Selecteer en kopieer tekst.
+714	Tonen in Boekbestanden
+715	Onder splitsen
+716	Rechts splitsen
+717	{0} vastgezet aan het begin van de tabbladen
+718	{0} is niet meer vastgezet
+719	Het document is gewijzigd terwijl de vraag om te sluiten open was. Sluiten geannuleerd.
+720	Het project is niet volledig opgeslagen. Het document blijft open.
+721	Niet-toegepast concept. Toepassen werkt het boek bij; Opslaan bewaart ook het project.
+722	Tabblad losmaken
+723	Wacht tot de huidige document- of bestandsbewerking klaar is.
+724	Bewerkbaar. Geen niet-toegepast concept.
+725	Ontwerp toont de laatste geldige XHTML · ongeldige Code: {0}
+726	Het ongeldige concept blijft behouden. Ontwerp kan het niet vervangen; herstel Code of verwerp het concept expliciet.
+727	Voorbeeld in Ontwerp bijwerken…
+728	 · Aanvullende HTML · buiten de leesvolgorde
+729	 · Hoofdstukgrens
+730	Kies een document
+731	HUIDIGE EPUB
+732	Huidige EPUB
+733	Geen document geopend. Kies een boekbestand in Boek.
+734	Niet geladen: {0}
+735	{0} openen
+736	ORIGINELE EPUB
+737	ORIGINELE OCR
+738	origineel
+739	{0}: grens van boekbestand: {1}
+740	revisie
+741	 · Brondocument
+742	Actieve weergave.
+743	 (actief)
+744	Toont het huidige boekbestand als broncode.
+745	Bekijk een voorbeeld van het boek met ondersteunde typografie en kleuren. Open Code of Gesplitst voor de volledige XHTML en CSS. Scripts van het boek blijven in Ontwerp inactief.
+746	 Selecteer eerst een HTML-bestand.
+747	Toont Code en Ontwerp van de huidige HTML, aan elkaar gekoppeld.
+748	Weergave {0}{1}
+749	{0}{1} Bij het wisselen van weergave blijven concepten behouden.{2}
+750	{0}: de HTML-bron is niet beschikbaar ({1})
+751	{0}: dichtstbijzijnde overeenkomende tekstgrens
+752	{0}: ongeldig concept van Code behouden
+753	Ga naar Ontwerp of Gesplitst om blokgrenzen weer te geven.
+754	Huidig documenttabblad sluiten
+755	Voorkeuren voor Code en Gesplitst bijgewerkt
+756	Codeweergave: HTML XML CSS
+757	Vergelijken leest hele boeken, over de grenzen van XHTML-bestanden heen. Ga naar Bewerken om alleen het huidige HTML-bestand te bekijken.
+758	Doorlopende indeling
+759	Huidig HTML-bestand
+760	Ontwerpweergave · XHTML-voorbeeld
+761	Ga naar Ontwerp of Gesplitst om directe opmaak weer te geven.
+762	Papier en zoom van document gereset
+763	Voorkeuren voor documentweergave bijgewerkt · EPUB-inhoud ongewijzigd
+764	Weergave van hele EPUB
+765	Opmaakmarkeringen
+766	Opmaakmarkeringen verborgen; inhoud van het boek ongewijzigd.
+767	Opmaakmarkeringen weergegeven; inhoud van het boek ongewijzigd.
+768	Huidig documenttabblad naar links verplaatsen
+769	Huidig documenttabblad naar rechts verplaatsen
+770	Verplaats een tabblad alleen tussen niet-vastgezette posities.
+771	Volgend documenttabblad
+772	Markeringen van OCR-verschillen tonen de vergelijking; ga naar Vergelijken.
+773	Ga naar Ontwerp of Gesplitst om OCR-verschillen weer te geven.
+774	Open nog een document om tussen tabbladen te wisselen.
+775	Pagina-einden verbergen
+776	Pagina-einden als rechte lijnen
+777	Pagina-einden als zigzaglijnen
+778	Pagina’s
+779	Pagina’s zijn beschikbaar in de weergave Ontwerp of Gesplitst. Code gebruikt doorlopende bronregels.
+780	Tabblad vastzetten
+781	Vorig documenttabblad
+782	Papier en zoom van document resetten
+783	Selecteer eerst een boekbron.
+784	Selecteer eerst een boekbestand met tekst.
+785	Selecteer een EPUB-bron om de editor of de documentweergave ervan te wijzigen. Een PDF heeft eigen paginaknoppen.
+786	Selecteer eerst een HTML/XHTML-boekdocument.
+787	Selecteer eerst een HTML/XHTML-boekbron.
+788	Selecteer een geopend boekdocument om te sluiten.
+789	Selecteer een geopend boekdocument om te verplaatsen.
+790	Automatische terugloop
+791	Weergave Gesplitst: Code en Ontwerp
+792	De liniaal is beschikbaar in Ontwerp of Gesplitst.
+793	Documentliniaal in- of uitschakelen
+794	Gebruik Ontwerp of Gesplitst in een boekbron.
+795	Witruimte
+796	Witruimte verborgen; inhoud van het boek ongewijzigd.
+797	Witruimte weergegeven; inhoud van het boek ongewijzigd.
+798	De gegevens van het voorbeeldboek ontbreken.
+799	──── {0} · Hoofdstukgrens ────
+800	{0} wordt in een eigen venster weergegeven.
+801	{0} staat weer in het documentvenster.
+802	{0} wordt in een eigen venster weergegeven. Met Terugplaatsen keert het hier terug.
+803	Geen document heeft een eigen venster.
+804	Terugplaatsen
+805	Sleep naar de documenttabbladen om het document terug te plaatsen
+806	Selecteer een geopend boekdocument om los te koppelen.
+807	{0} · {1}{2} · plaats geselecteerd
+808	Dit element heeft geen zichtbaar blok in Ontwerp. Gebruik Code om de bron ervan te bekijken.
+809	Gekoppeld schuiven van Code en Ontwerp in- of uitschakelen
+810	Code en Ontwerp schuiven voor deze bron samen
+811	Code en Ontwerp schuiven voor deze bron onafhankelijk
+812	Gebruik Gesplitst in een boekbron om de weergaven Code en Ontwerp te koppelen.
+813	Code
+814	Ontwerp
+815	Geen document geselecteerd
+816	Gesplitst
+817	Selecteer tekst in Code of Ontwerp om die te kopiëren of te knippen.
+818	Open de alinea om te bewerken of gebruik Code om tekst te knippen.
+819	De geselecteerde tekst is naar het klembord geknipt.
+820	De geselecteerde tekst is naar het klembord gekopieerd.
+821	Klembord
+822	Inhoud
+823	Start
+824	Paginamarkering
+825	Plakken zonder opmaak
+826	Plakken speciaal…
+827	Opmaak kopiëren
+828	Inspringing verkleinen
+829	Inspringing vergroten
+830	Voor…
+831	Na…
+832	Alinea-afstand
+833	Blokeigenschappen
+834	Bijwerken vanuit selectie
+835	Actieve stijl
+836	Stijlgalerie
+837	Wijzigen
+838	Exemplaren zoeken
+839	Definities
+840	Gelijke samenvoegen
+841	Vervangen
+842	Ongebruikte wissen
+843	Stijlgebruik
+844	Optimalisatie
+845	Bibliotheek
+846	Galerie met boekthema’s
+847	Thema toepassen
+848	Thema-eigenschappen
+849	Themadefinities
+850	Thema importeren
+851	Thema exporteren
+852	Tabel invoegen…
+853	Van klembord
+854	Unicode…
+855	Symbool
+856	Markeringsteken invoegen
+857	Automatisch ophogen
+858	PDF-pagina gebruiken…
+859	Koppelingen
+860	Stijlacties
+861	Klassenoverzicht
+862	{0} bestaat al in dit boek.
+863	Een nieuw document moet de extensie .xhtml hebben.
+864	De NCX moet een navigatiekaart bevatten voordat er een bibliografiehoofdstuk aan kan worden gekoppeld.
+865	De omslag moet een JPEG-, PNG-, GIF-, WebP- of SVG-afbeelding in dit boek zijn.
+866	Voer een titel in voor het nieuwe document.
+867	Voer een bestandsnaam zonder mappen in, met letters, cijfers, koppeltekens, onderstrepingstekens en punten.
+868	Voer het gedrukte paginalabel in.
+869	Voer een label in voor het item.
+870	Kies het document of fragment waarnaar het item verwijst.
+871	Behoud de extensie {0}, zodat het bestand zijn type houdt.
+872	Open een revisie-EPUB om bestanden toe te voegen, te verwijderen of te verplaatsen of om hun naam te wijzigen.
+873	Open een revisie-EPUB om de metadata van het pakket te bewerken.
+874	Een paginalijst toevoegen kan alleen met een navigatiedocument en in een boek zonder bestaande paginering.
+875	Pagina {0} kan niet worden toegepast: {1}
+876	Pagina {0} komt meer dan één keer voor in de lijst.
+877	#{0} in {1} is geen paginamarkering.
+878	{0} is het doel van meer dan één pagina.
+879	Een sectie-einde hoort tussen blokken op het hoogste niveau van de body, of aan het begin of einde van zo’n blok, met inhoud aan beide kanten.
+880	Plaats de cursor in een alinea, kop of ander blok, of selecteer er meerdere, om ze naar een ander document te verplaatsen.
+881	Item {0} ({1}): {2}
+882	Het item ligt meer dan één niveau dieper dan het vorige item.
+883	{1} heeft geen element met de ID {0}.
+884	{0}: “{1}” heeft geen ID om naar te verwijzen
+885	{0} is geen inhoudsdocument.
+886	{0} staat niet in de leesvolgorde, dus lezers komen er bij het doorlezen niet terecht.
+887	{0} kan niet verder worden verplaatst in de leesvolgorde.
+888	{0} heeft een media-overlay die de inhoud voorleest. Daarom kan de inhoud niet worden verplaatst naar een document zonder die overlay.
+889	{0} heeft geen body die inhoud kan bevatten.
+890	{0} staat niet in de leesvolgorde.
+891	{0} is het eerste document in de leesvolgorde.
+892	{0} is het laatste document in de leesvolgorde.
+893	{0} gebruikt {1} niet, terwijl de inhoud van {2} dat nodig heeft om er hetzelfde uit te zien en hetzelfde te werken. Voeg het daar eerst toe.
+894	{0} moet minstens één blok behouden. Voeg de documenten samen om alle blokken te verplaatsen.
+895	Het voorvoegsel {0} betekent in {1} iets anders, dus deze inhoud kan daar niet naartoe worden verplaatst.
+896	{0} hoort bij de EPUB-container. De naam ervan kan niet worden gewijzigd en het bestand kan niet worden verwijderd.
+897	Er wordt nog naar {0} verwezen (aantal keren: {1}), bijvoorbeeld vanuit {2}. Wijzig of verwijder die verwijzingen eerst.
+898	De bestanden van het boek zijn gewijzigd voordat de bewerking is toegepast. Probeer het opnieuw.
+899	{0} is het navigatiedocument, dat een EPUB 3-boek nodig heeft.
+900	Het navigatiedocument heeft geen toc-nav met een lijst van items.

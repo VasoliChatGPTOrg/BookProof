@@ -1,0 +1,300 @@
+2101	Der XPath-Ausdruck „{0}“ berechnet eine Zahl, einen Text oder einen Wahrheitswert, statt Elemente auszuwählen.
+2102	„{0}“ ist kein gültiger XPath-1.0-Ausdruck.
+2103	Ein XPath-Ausdruck darf höchstens {0} Zeichen enthalten.
+2104	Der XPath-Ausdruck „{0}“ ruft „{1}“ auf; das ist keine XPath-1.0-Funktion.
+2105	Der XPath-Ausdruck „{0}“ trifft auf zu viele Elemente zu (Grenze je Dokument: {1}, im Buch: {2}). Grenzen Sie ihn ein, bevor die Ausgabe ihn verwendet.
+2106	Der XPath-Ausdruck „{0}“ prüft zu viele verschiedene reguläre Ausdrücke (Grenze: {1}). Grenzen Sie ihn ein, bevor die Ausgabe ihn verwendet.
+2107	Der XPath-Ausdruck „{0}“ übergibt „{1}“ mit den Flags „{2}“ an re:test; das ist kein regulärer Ausdruck mit den Flags g und i.
+2108	Der XPath-Ausdruck „{0}“ wurde gestoppt: Der reguläre Ausdruck „{1}“ lief bei einem Text länger als {2} ms.
+2109	Der XPath-Ausdruck „{0}“ verwendet das Präfix „{1}“, das nicht definiert ist. Definierte Präfixe: {2}.
+2110	Der XPath-Ausdruck „{0}“ wählt Text, Attribute oder andere Knoten aus, die keine Elemente sind.
+2111	Der XPath-Ausdruck „{0}“ verwendet die Variable „{1}“; die Strukturerkennung kennt keine Variablen.
+2112	Wählen Sie eine .zip-Datei für die Druckdiagnose aus.
+2113	Wählen Sie eine .pdf-Datei für den Druck aus.
+2114	Wählen Sie eine .bpprint-Datei für das Druckprofil aus.
+2115	Wählen Sie eine .txt-Datei für den Druckbericht aus.
+2116	Das Ersatzbild für das Cover „{0}“ ist nicht vorhanden. Der Druck verwendet das eigene Cover des Buches.
+2117	Das Ersatzbild für das Cover „{0}“ ist nicht mit einem absoluten Pfad angegeben. Der Druck verwendet das eigene Cover des Buches.
+2118	Das Ersatzbild für das Cover „{0}“ ist kein PNG-, JPEG-, GIF- oder WebP-Bild. Der Druck verwendet das eigene Cover des Buches.
+2119	Das Ersatzbild für das Cover „{0}“ ist größer als {1} MB. Der Druck verwendet das eigene Cover des Buches.
+2120	Das Ersatzbild für das Cover „{0}“ kann nicht gelesen werden. Der Druck verwendet das eigene Cover des Buches.
+2121	BookProof-Druckdiagnose mit dem Text des Buches.\nWer diese Dateien gespeichert hat, wollte den Text des Buches einschließen: Die Befunde, der Bericht und die aufbewahrten Zwischenstufen enthalten den Inhalt des Buches. Geben Sie sie nur dort weiter, wo auch das Buch weitergegeben werden darf.\n
+2122	BookProof-Druckdiagnose ohne den Text des Buches.\nDiese Dateien enthalten die Druckeinstellungen, die Prüfungen des geschriebenen PDF, seiner Schriften, Seitenrahmen und Bilder sowie die Arten der Befunde. Freitexteinstellungen, die Erläuterungen der Befunde, Dokumentpfade sowie Text und Attributwerte der aufbewahrten Zwischenstufen sind weggelassen oder durch ihre Länge in Klammern ersetzt.\n
+2123	Die Schriftfamilie „{0}“ ist nicht installiert, und das Buch stellt sie nicht bereit. Der Druck verwendet eine Ersatzschrift.
+2124	Die Lizenz der Schrift „{0}“ erlaubt keine Einbettung (OS/2 fsType {1}).
+2125	Die Lizenz der Schrift „{0}“ erlaubt nur die Einbettung der vollständigen Schrift (OS/2 fsType {1}), das PDF bettet Schriften aber nur als Untergruppen ein.
+2126	Die Lizenz der Schrift „{0}“ erlaubt nur die Einbettung von Bitmaps (OS/2 fsType {1}), das PDF bettet aber Konturen ein.
+2127	Die Datei ist kein OPF-Paketdokument.
+2128	Die OPF-Datei enthält keine Metadaten, die ein Druck verwendet.
+2129	Druck-CSS, Zeile {0}: @import wird nicht verwendet, weil Druck-CSS kein weiteres Stylesheet lädt.
+2130	Das Druck-CSS enthält einen Block, eine Zeichenfolge, einen Kommentar oder eine Klammer ohne Ende; es wird insgesamt nicht verwendet.
+2131	Druck-CSS, Zeile {0}: „{1}“ wird nicht verwendet, weil Druck-CSS keine Ressourcen nennen darf.
+2132	Druck-CSS, Zeile {0}: {1} wird nicht verwendet. Druck-CSS akzeptiert Stilregeln, @media, @supports und @page.
+2133	Druck-CSS, Zeile {0}: „{1}“ wird nicht verwendet, weil es ein Skript ausführen könnte oder seinen Wert hinter einer Escape-Sequenz verbirgt.
+2134	Das Druck-CSS ist länger als {0} Zeichen; es wird insgesamt nicht verwendet.
+2135	Seitenzuordnung, Zeile {0}: „{1}“ ist keine Ausrichtung; schreiben Sie center, outside oder inside.
+2136	Seitenzuordnung, Zeile {0}: „{1}“ ist keine Bezeichnung einer ersten Seite: Schreiben Sie none, eine Zahl bis {2} oder eine römische Zahl bis {3}, wahlweise nach einem Präfix; ein Präfix vor einer römischen Zahl darf nicht mit einem Buchstaben enden.
+2137	Seitenzuordnung, Zeile {0}: „{1}“ ist kein Seitenbereich: Physische Seiten zählen von 1 bis {2}, und ein Bereich kann nicht vor seinem Anfang enden.
+2138	Seitenzuordnung, Zeile {0}: Die Seiten {1} sind bereits durch eine frühere Zeile nummeriert; dieser Bereich wird nicht angewendet.
+2139	Seitenzuordnung, Zeile {0}: „{1}“ ist weder ein Seitenbereich noch eine Variante der Kopf- oder Fußzeile noch eine Ausrichtung; die Angabe wird nicht angewendet.
+2140	Seitenzuordnung, Zeile {0}: „{1}“ wiederholt die Angabe einer früheren Zeile; sie wird nicht angewendet.
+2141	Die Seitenzuordnung enthält zu viele Anweisungen (Grenze: {0}); die darüber hinausgehenden werden nicht angewendet.
+2142	Das Profil gibt PDF/UA-1 an, die Datei erklärt diese Konformität aber nicht.
+2143	{0} × {1} mm
+2144	Die Datei gibt {0} an, widerspricht dem aber: {1}
+2145	Das Profil gibt {0} an, die Datei aber {1}.
+2146	Die Datei gibt {0} an. Diese Angabe stammt von der Druck-Engine und wurde hier nur für die oben aufgeführten Anforderungen geprüft; kein unabhängiger Validator wie veraPDF hat diese Datei geprüft.
+2147	Abbildungen der getaggten Datei ohne Alternativtext: {0}; die Bilder des Buches benötigen einen Alternativtext, der sie beschreibt.
+2148	Die Schrift {0} ist nicht in die Datei eingebettet; ein Anzeigeprogramm oder Drucker ersetzt sie durch eine eigene Schrift.
+2149	Schriften in der Datei: {0}, eingebettet: {1}, als Untergruppen: {2}: {3}.
+2150	Überschriften der getaggten Datei, die eine Ebene überspringen: {0}.
+2151	Ein Bild auf Seite {0} wird mit {1} ppi gedruckt ({2} × {3} px auf {4} × {5} mm) und liegt damit unter den {6} ppi des Profils: Das Bild des Buches hat zu wenige Pixel.
+2152	Bildplatzierungen in der Datei: {0}; die niedrigste Auflösung beträgt {1} ppi; Bilder, die kleiner als ihre Pixelgröße dargestellt werden, werden neu berechnet auf: {2}.
+2153	nichts – sie bleiben, wie das Buch sie enthält
+2154	sie fordert Anzeigeprogramme nicht auf, ihren Titel zu zeigen.
+2155	nicht alle Schriften sind eingebettet.
+2156	sie gibt keine Sprache an.
+2157	sie gibt nicht an, dass ihr Inhalt ausgezeichnet ist.
+2158	sie gibt keine Ausgabebedingung (Output Intent) an.
+2159	sie hat keinen Strukturbaum.
+2160	sie hat keine XMP-Metadaten.
+2161	Das Profil gibt einen Anschnitt von {0} mm an, die Datei hat aber keinen Anschnittrahmen: Ihre Seiten enden am Endformat.
+2162	keiner
+2163	keine Konformität
+2164	Das Profil verlangt ein getaggtes PDF, die Datei hat aber keinen Strukturbaum.
+2165	Seiten in der Datei: {0}; Medienrahmen {1}, Endformatrahmen {2}, Anschnittrahmen {3}.
+2166	Die Seite {0} der Datei misst {1}; das Profil gibt {2} × {3} mm an.
+2167	Tabellen der getaggten Datei ohne Kopfzelle: {0}.
+2168	Die Datei ist getaggt; Strukturelemente: {0} ({1}).
+2169	Das eingebettete Cover benötigt einen gültigen Dateinamen und ein unterstütztes Bild von höchstens 1 MiB.
+2170	Das Erscheinungsdatum „{0}“ ist kein Datum wie 2026-05-01. Das PDF gibt kein Erscheinungsdatum an.
+2171	Die ausgewählten Seiten sind nicht angegeben. Nennen Sie sie im benutzerdefinierten Seitenbereich, etwa 5-9, 12 oder 20-, oder wählen Sie alle Seiten.
+2172	„{0}“ im benutzerdefinierten Seitenbereich nennt keine Seiten. Geben Sie Seitenzahlen und Bereiche an, etwa 5-9, 12 oder 20-.
+2173	Der benutzerdefinierte Seitenbereich „{0}“ nennt keine Seite dieses Drucks. Die letzte Seite ist {1}.
+2174	Der benutzerdefinierte Seitenbereich „{0}“ reicht über die letzte Seite {1} hinaus. Die Ausgabe endet mit dieser Seite.
+2175	Die Bewertung „{0}“ ist keine Sternezahl von 0 bis {1}. Das PDF gibt keine Bewertung an.
+2176	Das Profil lässt das Cover weg, daher wird das Ersatzbild für das Cover nicht gedruckt.
+2177	Das Buch hat eine eigene Coverseite, und das Profil bevorzugt sie; daher wird das Ersatzbild für das Cover nicht gedruckt. Schalten Sie „Coverbild der Quelle bevorzugen“ aus, um das Ersatzbild zu drucken.
+2178	Das Profil erzeugt anstelle des Covers eine Titelseite, daher wird das Ersatzbild für das Cover nicht gedruckt.
+2179	Unbekannte Druckeinstellung: {0}
+2180	Die Druckeinstellung „{0}“ akzeptiert den Wert {1} nicht.
+2181	„{0}“ in der Liste der zu entfernenden CSS-Eigenschaften ist kein Eigenschaftsname und wird ignoriert.
+2182	Beschreibung
+2183	ISBN
+2184	Sprache
+2185	Erscheinungsdatum
+2186	Verlag
+2187	Reihe
+2188	Die Kanten eines benutzerdefinierten Papierformats müssen zwischen {0} mm und {1} mm lang sein.
+2189	Die Druckdiagnose muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2190	Der Druck enthält keine Seiten, die geschrieben werden könnten.
+2191	Das geschriebene PDF kann nicht zurückgelesen werden, um seinen Inhalt zu prüfen.
+2192	Das PDF muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2193	Die Datei ist kein BookProof-Druckprofil.
+2194	Die Datei des Druckprofils hat mehr als {0} Zeichen.
+2195	Das Druckprofil muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2196	Ein Druckprofil benötigt einen Namen mit höchstens {0} Zeichen.
+2197	Die Transformationsregeln des Druckprofils sind ungültig.
+2198	Der Druckbericht muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2199	Es können nicht mehr als {0} Druckprofile aufbewahrt werden.
+2200	Druckprofildateien der Version {0} werden nicht unterstützt.
+2201	Jeder benutzerdefinierte Rand muss zwischen 0 und {0} Mikrometern liegen.
+2202	Auf diesem Computer ist kein Druckdienst vorhanden.
+2203	Der Drucker hat den Druck nicht angenommen: {0}
+2204	Er antwortet nicht.
+2205	Der Browser hat den Druck nicht angezeigt. Erlauben Sie dieser Seite, Tabs zu öffnen, oder verwenden Sie „PDF exportieren“ und drucken Sie die Datei.
+2206	{0} · {1} × {2} px bei {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, kein fester Bildschirm
+2208	{0} ({1})
+2209	Verschieben
+2210	Auch {0} genannt.
+2211	Die Kanten eines eigenen Formats können {0:0.###} bis {1:0.###} {2} lang sein.
+2212	Kein Papierformat passt zu „{0}“. Die Maße können unten eingegeben werden.
+2213	A5, JIS, ANSI, Umschlag, Maße suchen…
+2214	{0} · Katalog
+2215	Benutzerdefiniert {0}
+2216	Architektur (ARCH)
+2217	Buchformate
+2218	Kanada (CAN/CGSB)
+2219	Karten
+2220	China (GB/T 148)
+2221	Umschläge (C-Reihe, DL)
+2222	ISO-A-Reihe
+2223	ISO-B-Reihe
+2224	ISO-Rohbogen (RA, SRA)
+2225	Japan (JIS-B-Reihe)
+2226	Nordamerika
+2227	Fotoabzüge
+2228	Schweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	branchenüblich
+2232	Umschlag
+2233	historisch
+2234	unbeschnitten
+2235	Benutzerdefinierte Maße…
+2236	Weitere Papierformate…
+2237	Format verwenden
+2238	×
+2239	Benutzerdefinierte Höhe
+2240	Benutzerdefinierte Breite
+2241	Bevorzugtes Papier
+2242	Papierformat
+2243	Papier nach Name, Norm oder Größe suchen
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Eine Branchenkonvention, keine Norm: Druckereien können auf leicht abweichende Maße schneiden.
+2247	Ihre eigenen Maße.
+2248	{0}, eine zurückgezogene Norm. {1} legt das Format weiterhin fest.
+2249	{0}, eine geltende Norm.
+2250	{0}, eine zurückgezogene Norm.
+2251	Ein Umschlag, keine Buchseite.
+2252	Unbeschnittener Rohbogen, der nach dem Druck auf ein kleineres Format geschnitten wird.
+2253	Für den Druck hinzugefügt
+2254	Vorbereitete Ausgabe
+2255	Quelle
+2256	Im Arbeitsbereich vergleichen
+2257	geänderte Blöcke: {0}
+2258	Die Auswahl einer Änderung zeigt ihre Seite. Die Eingabetaste oder ein Doppelklick öffnet ihre Quelle im EPUB.
+2259	Änderung
+2260	Im Druck weggelassen
+2261	Für den Druck wurde kein Block des Buches geändert. Typografie und Seiteneinstellungen sind auf den Seiten zu sehen.
+2262	Nur im Druck; das EPUB bleibt, wie es ist
+2263	S. {0}
+2264	Die Änderungen werden aufgeführt, sobald der gesamte Druck vorbereitet ist.
+2265	{0}. Quelle: {1} Vorbereitete Ausgabe: {2}
+2266	[geschützte Leerzeichen: {0}]
+2267	Struktur
+2268	Stil
+2269	Für den Druck geänderte Blöcke des Buches: {0}. Das EPUB bleibt, wie es ist.
+2270	Text
+2271	Änderungen der Druckvorbereitung
+2272	2-fach
+2273	Originalgröße
+2274	Alle Seiten
+2275	ASCII (verlustbehaftet)
+2276	An der Quellstelle
+2277	Anfang
+2278	An der Bindekante
+2279	Buchtitel
+2280	Broschüre
+2281	Beide
+2282	Seitenende
+2283	Zentriert
+2284	Kapiteltitel
+2285	Cicero
+2286	cm
+2287	Fortlaufend
+2288	Aktuelle Seite
+2289	Benutzerdefiniert
+2290	Deklariert/automatisch
+2291	Ausführlich
+2292	Geräte-px
+2293	Didot
+2294	Ende
+2295	Buchende
+2296	Kapitelende
+2297	An Bogen anpassen
+2298	XPath-Regeln erzwingen
+2299	Aus Überschriften erzeugen
+2300	Erzeugte Titelseite
+2301	Zoll
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Blocksatz
+2305	Querformat
+2306	Links
+2307	Lange Kante
+2308	Manuell
+2309	mm
+2310	N-fach-Raster
+2311	Keine
+2312	Normal
+2313	Aus
+2314	Weglassen
+2315	Seitenumbruch
+2316	Seitenzahl
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Je Kapitel neu beginnen
+2323	Einfache Satzzeichen
+2324	Hochformat
+2325	Beibehalten
+2326	pt
+2327	Rechte Seite
+2328	Rechts
+2329	Linie
+2330	Auswahl
+2331	Fortlaufend
+2332	Serbisch: Kyrillisch → Lateinisch
+2333	Kurze Kante
+2334	16-seitiger Falzbogen
+2335	32-seitiger Falzbogen
+2336	Eigener Falzbogen
+2337	Typografische Satzzeichen
+2338	Wie im Buch
+2339	Quelle/vorhanden
+2340	Oben
+2341	Ablaufverfolgung
+2342	Vorhandenes verwenden
+2343	UTF-16
+2344	UTF-8
+2345	Linke Seite
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Originalgröße
+2350	Transformationsregel hinzufügen
+2351	Erweiterte PDF-Einstellungen
+2352	Druckausrichtung: zentriert
+2353	Druckausrichtung: Blocksatz
+2354	Druckausrichtung: links
+2355	Druckausrichtung: rechts
+2356	Alle Transformationsregeln
+2357	Bindekante
+2358	Anschnitt und Druckerränder
+2359	Lange Wörter trennen
+2360	Spaltenabstand
+2361	Spalten
+2362	Vorher und nachher
+2363	Änderungen der Druckvorbereitung vergleichen
+2364	Gedrucktes Inhaltsverzeichnis
+2365	Konvertierungsbericht
+2366	Exemplare
+2367	Druckcover
+2368	Covermodus
+2369	Schnittmarken
+2370	Druck-CSS
+2371	Trennstriche am Zeilenende entfernen
+2372	Kapitel erkennen
+2373	Überschriften erkennen
+2374	Konvertierungsdiagnose
+2375	Drucken
+2376	Duplex
+2377	PDF exportieren
+2378	Unechte Ränder entfernen
+2379	Stile filtern
+2380	Erstes Bild und Alternativtext
+2381	Erstzeileneinzug im Druck
+2382	Seite einpassen
+2383	Druckschriftart
+2384	Druckschriftgröße erhöhen
+2385	Schriftskala, Schriftfamilien und Einbettung
+2386	Druckschriftgröße verringern
+2387	Druckschriftgröße
+2388	Fußzeile
+2389	Fußnoten im Druck
+2390	Bundsteg
+2391	Kolumnentitel
+2392	Heuristische Verarbeitung
+2393	Heuristische Verarbeitung aktivieren
+2394	Silbentrennung
+2395	Ausschießen
+2396	Gedrucktes Register
+2397	Eingabecodierung
+2398	Änderungen der Druckvorbereitung prüfen
+2399	Inspektor für Druckeinstellungen
+2400	Zusammenhalten

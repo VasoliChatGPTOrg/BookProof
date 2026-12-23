@@ -1,0 +1,300 @@
+5101	Sprache des ausgewählten Elements…
+5102	Öffnen Sie ein EPUB, um zu beginnen
+5103	Das BookProof-Zeichen hat keinen Vektorpfad.
+5104	Das BookProof-Zeichen muss seine kanonische ViewBox mit 24 Einheiten verwenden.
+5105	Der serbische Oberflächenkatalog fehlt in diesem Build.
+5106	{0} · {1}\n\nDieses Dokument hat einen nicht angewendeten Entwurf. „Projekt speichern“ schließt alle offenen Entwürfe ein. „Verwerfen“ betrifft nur diesen Entwurf. Das Schließen entfernt die Ressource nie aus dem EPUB.
+5107	Dieser Befund beschreibt übernommenen Inhalt; sein Quelltext hat einen ausstehenden Entwurf. Wenden Sie den Entwurf an oder verwerfen Sie ihn und führen Sie die Validierung aus, oder nutzen Sie die Syntaxdiagnose des jetzigen Quelltexts.
+5108	Nicht behandeltes Objekt, das keine Exception ist: {0}
+5109	UTF-8
+5110	UTF-8 beim Anwenden
+5111	Validierungsprofil geändert · Validierung und Export verwenden es · speichern Sie das Projekt, um es zu behalten
+5112	Validierung: {0}
+5113	Warten Sie auf das Ende des laufenden Werkzeug- oder Dokumentvorgangs.
+5114	XHTML
+5115	Die Zwischenablage des Systems ist nicht verfügbar.
+5116	Dieser Befehl ist für die ausgewählte Quelle nicht verfügbar.
+5117	Ersetzen…
+5118	Das Bild kann nicht decodiert werden.
+5119	Hilfszeichen nur für die Ansicht: · Leerzeichen, → Tabulator, ° geschütztes Leerzeichen, ¬ bedingtes Trennzeichen, ↵ Zeilenumbruch, ¶ Absatzende. Beim Kopieren und Exportieren bleibt der ursprüngliche Text erhalten.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Oberflächensprache: {0} · der geöffnete Arbeitsbereich verwendet sie jetzt · die Buchsprache ist unverändert
+5123	Tag ändern
+5124	Textschriftart
+5125	Wird geöffnet…
+5126	Abgebrochen · der Arbeitsbereich hat bis zur nächsten Aktualisierung keine neuen Ergebnisse
+5127	Vergleich und Layout werden erstellt…
+5128	Wird validiert…
+5129	PDF-Seite wird dargestellt…
+5130	Suche läuft…
+5131	die Oberflächenaktion
+5132	Überall suchen (zweimal Umschalt); nur Befehle: {0}
+5133	Zeigt die eigenen Marken des Buches für gedruckte Seiten (doc-pagebreak) mit ihren Seitenbezeichnungen. BookProof erfindet nie Seitenumbrüche: Ein Buch ohne Marken zeigt keine.
+5134	macOS hat diese nicht signierte Kopie von BookProof unter Quarantäne gestellt. Wenn Sie ihrer Herkunft vertrauen: Nur dieser Kopie das Öffnen erlauben? [y/N]
+5135	Führen Sie BookProof.sh im Terminal aus, um diese heruntergeladene Kopie vor dem Öffnen zu prüfen und zuzulassen.
+5136	Start von BookProof abgebrochen.
+5137	macOS konnte diese Kopie von BookProof nicht zulassen. Prüfen Sie, ob Sie ihren Ordner ändern dürfen, und führen Sie BookProof.sh erneut aus.
+5138	Das BookProof-Paket hat die Integritätsprüfung der Dateien nicht bestanden. Sehen Sie sich die Einzelheiten oben an, laden Sie dann eine neue Kopie aus der offiziellen GitHub-Veröffentlichung herunter und entpacken Sie sie.
+5139	Farbschema der Anwendung
+5140	Kategorie
+5141	{0} {1}
+5142	Validierungsbefunde nach Kategorie: {0}
+5143	Validierungsprobleme aller Kategorien auflisten
+5144	Nur Validierungsprobleme in {0} auflisten
+5145	Validierung abgebrochen · das letzte vollständige Ergebnis bleibt erhalten
+5146	Entwürfe ({0})
+5147	Fenster minimieren
+5148	Fenster maximieren oder wiederherstellen
+5149	Fenster schließen
+5150	Sprache {0}
+5151	Menüband
+5152	Kein Text ausgewählt
+5153	Unterstreicht Text, der direkt formatiert ist, durch ein style-Attribut oder eine erzeugte Formatierungsklasse, im Unterschied zu Text, der nur benannte Formate erbt. Die Marken gelangen nie in das Buch.
+5154	Kennzeichnet den Text, der sich zwischen den verglichenen Büchern unterscheidet. Beim Ausschalten der Marken bleiben der Vergleich, seine Filter und die ausgewählte Änderung erhalten; die Marken gelangen nie in das Buch.
+5155	{0} aus dem Projekt entfernen?
+5156	Datensätze aus Zotero aktualisieren
+5157	Zeilenhöhe
+5158	Wählen Sie ein Originalbuch oder ein PDF, mit dem die Revision verglichen werden soll
+5159	Bearbeiten
+5160	Vergleichen
+5161	Lesen
+5162	Druck/Satz
+5163	Struktur
+5164	Prüfung/Textprüfung
+5165	Veröffentlichung
+5166	Formate/Typografie
+5167	Literatur/Forschung
+5168	Barrierefreiheit
+5169	Automatisierung
+5170	Arbeitsbereich-Designer
+5171	Arbeitsbereich „{0}“
+5172	Der Arbeitsbereich „{0}“ ist bereits geöffnet.
+5173	„Suchen“ führt die Stellen auf, an denen die Revision {0} nennt: {1}.
+5174	Ungültige oder doppelte Suchkategorie {0}.
+5175	Ungültige oder doppelte Registrierung im Anwendungsmenü für {0}.
+5176	Ungültige oder doppelte Registrierung im Menüband für {0}.
+5177	Die Registrierung des Arbeitsbereichs für {0} fehlt, ist doppelt oder ungültig.
+5178	Ein Arbeitsbereich mit dem Namen „{0}“ oder derselben Identität ist bereits gespeichert. Möchten Sie ihn ersetzen oder beide unter einem nummerierten Namen behalten?
+5179	Ersetzen
+5180	Beide behalten
+5181	Bietet beim Tippen eines Tags XHTML-Namen, Attribute, Klassen, IDs und Links an. Es wird nichts eingefügt, bis Sie einen Vorschlag wählen; {0}+Leertaste fordert jederzeit Vorschläge an.
+5182	Erster Start unter macOS: Führen Sie BookProof.sh im Terminal aus. Dieser Build hat keine Apple-Developer-ID-Signatur und ist nicht notarisiert. macOS bezeichnet eine nicht signierte heruntergeladene App möglicherweise als beschädigt. Das Startprogramm prüft alle mitgelieferten Anwendungsdateien und fragt dann, bevor es die Quarantäne nur für dieses BookProof.app aufhebt. Stimmen Sie nur bei einem Download zu, dessen Herkunft Sie vertrauen. Nach der Zustimmung lässt sich BookProof.app normal öffnen.
+5183	Profil
+5184	Seiteneinrichtung
+5185	Bindung
+5186	Spalten
+5187	Vorschau
+5188	Einstellungen
+5189	Schriftarten
+5190	Ausrichtung
+5191	Abstand
+5192	Textfluss
+5193	CSS und Formate
+5194	Text
+5195	Heuristik
+5196	Struktur
+5197	Umwandeln
+5198	Prüfung
+5199	Cover
+5200	Inhalt und Register
+5201	Kolumnentitel
+5202	Ausgabe
+5203	Bogen und Bindung
+5204	Ausgabebereich
+5205	Preflight
+5206	Drucken
+5207	Ersatzbild für das Cover auswählen
+5208	Druckvorschau
+5209	Diese Programmausgabe enthält keine Literaturwerkzeuge.
+5210	Diese Programmausgabe enthält Zotero nicht.
+5211	Ungültige oder doppelte Bedienfeldregistrierung für {0}.
+5212	Dieses Bedienfeld ist in dieser Programmausgabe nicht installiert.
+5213	Ausgaben vergleichen
+5214	Literaturbibliothek importieren
+5215	Referenzfundstellen
+5216	Verwendete Quellen
+5217	Zitationen und Literaturverzeichnis aktualisieren
+5218	Quellkoordinaten
+5219	Zotero-Verbindung
+5220	Verbindung zur Zotero-Web-API
+5221	Dem Oberflächenkatalog {0} fehlt der Text in {1}
+5222	EPUB 2 verlangt, dass der Spine auf einen NCX-Eintrag im Manifest verweist.
+5223	Das NCX von EPUB 2 muss eine Navigationskarte mit mindestens einem Eintrag enthalten.
+5224	EPUB 2 unterstützt diese XHTML-Elemente nicht: {0}.
+5225	EPUB 3 verlangt genau einen Manifesteintrag mit der Eigenschaft nav.
+5226	Das Navigationsdokument von EPUB 3 muss ein Navigationselement toc enthalten.
+5227	Für diese EPUB-Regeln ist ein gültiges OPF-Paket erforderlich.
+5228	Die ausgewählten Regeln erfordern die Paketversion {0}. Gefunden: {1}.
+5229	Importierte Stylesheets müssen eigens geprüft werden; verschachtelte Ressourcen werden nicht abgerufen.
+5230	Eine CSS-URL zeigt aus dem Buch hinaus.
+5231	{0}: Untersuchen Sie content- und counter-Regeln getrennt vom Textvergleich.
+5232	Metadaten: {0}
+5233	Geändert
+5234	Kein Link zurück zu diesem Verweis.
+5235	Fehlendes href
+5236	(keine ID)
+5237	Die Seite kann nicht über eine ID verlinkt werden.
+5238	Fügen Sie der Seitenmarke aria-label oder title hinzu.
+5239	ANMERKUNG IM ORIGINAL\n{0}\n\nANMERKUNG IN DER REVISION\n{1}
+5240	Paketmetadaten
+5241	{0} · Position der Marke überprüfen
+5242	{0}: Marken: {1}. Durch Dokument und ID unterschieden.
+5243	Defekter Fußnotenverweis
+5244	Defekter interner Link
+5245	CSS verbirgt Inhalt
+5246	CSS-Import
+5247	CSS-Analyse
+5248	Doppelte ID
+5249	Kompatibilität des EPUB-Inhalts
+5250	EPUB-Navigation
+5251	Version des EPUB-Pakets
+5252	Ereignishandler
+5253	Ausführbare URL
+5254	Externe CSS-Ressource
+5255	Externe Ressource
+5256	Fußnote hinzugefügt
+5257	Kontext des Fußnotenankers geändert
+5258	Fußnotentexte
+5259	Fußnotenbezeichnung geändert
+5260	Fußnote verschoben
+5261	Fußnote in den Fließtext verschoben
+5262	Fußnote aus dem Fließtext verschoben
+5263	Fußnotenverweise
+5264	Fußnote entfernt
+5265	Fußnotentext geändert
+5266	Erzeugter CSS-Inhalt
+5267	Verborgener Inhalt
+5268	Importieren
+5269	Inline-Stil
+5270	Fehlender Fußnotenrückverweis
+5271	Fehlendes Stylesheet
+5272	Seitenkontext geändert
+5273	Seiten-ID fehlt
+5274	Seitenbezeichnung geändert
+5275	Seitenbezeichnung fehlt
+5276	Ziel der Seitenliste ist keine Seitenmarke
+5277	Seitenmarke hinzugefügt
+5278	Seitenmarke entfernt
+5279	Wiederholte Seitenbezeichnung
+5280	Nicht zugelassenes Attribut
+5281	Nicht zugelassene Klasse
+5282	Nicht zugelassene CSS-Eigenschaft
+5283	Nicht zugelassenes Element
+5284	Nicht zugelassene Metadaten
+5285	Fußnote ohne Verweis
+5286	VORHER\n{0}\n\nNACHHER\n{1}
+5287	Ganzes Buch
+5288	Ungültiges Profil.
+5289	Das aktive Validierungsprofil lässt die kopierten Inline-Auszeichnungen nicht zu.
+5290	{0} und weitere: {1}
+5291	Das aktive Validierungsprofil lässt {0} nicht zu. Bearbeiten Sie die Entwürfe oder ändern Sie das Profil ausdrücklich; die Entwürfe bleiben erhalten.
+5292	Das Anwenden dieser Entwürfe würde {0} verursachen. Korrigieren Sie die Entwürfe; sie bleiben erhalten, und das Buch ist unverändert.
+5293	Im Validierungsprofil fehlt {0}.
+5294	Die kopierte Inline-Formatierung enthält eine nicht unterstützte Auszeichnung.
+5295	Jede Ersetzungszeile benötigt genau drei durch Tabulatoren getrennte Spalten.
+5296	Für das Wort {0} gibt es widersprüchliche Ersetzungen in {1}.
+5297	Zeichnen Sie auf einem Absatz, um eine Freihandnotiz hinzuzufügen.
+5298	Geben Sie eine gültige Sprache, ein Ausgangswort und eine brauchbare Ersetzung ein.
+5299	Bindewörter dürfen nicht leer sein und keinen Leerraum enthalten.
+5300	Geben Sie einen nicht leeren Begriff ein, der Buchstaben enthält.
+5301	Die Einstellungen der Typografiekorrektur sind ungültig.
+5302	Geben Sie ein nicht leeres wörtliches Muster und eine gültige Ersetzung in der Form alt => neu ein.
+5303	Der Befund bietet diese Ersetzung nicht an.
+5304	Wählen Sie zuerst den Text aus, den Sie annotieren möchten.
+5305	Wählen Sie vor der Vorschau mindestens eine Korrektur ausdrücklich aus.
+5306	Wählen Sie ein gültiges Sprachtag für Korrekturen von Anführungszeichen, Wortbindungen oder OCR.
+5307	Der Anmeldeinformationsspeicher des Systems hat die Anforderung abgelehnt oder ist daran gescheitert.
+5308	Der Anmeldeinformationsspeicher des Systems hat nicht rechtzeitig geantwortet.
+5309	Der Name von Anmeldeinformationen besteht aus 1 bis 64 ASCII-Buchstaben, Ziffern, Bindestrichen, Unterstrichen oder Punkten.
+5310	Dieses System bietet keinen sicheren Speicher für Anmeldeinformationen, daher wurde das Geheimnis nicht aufbewahrt.
+5311	Die Literaturbibliothek hat in einer Form geantwortet, die BookProof nicht liest.
+5312	Die Literaturbibliothek auf dem Desktop wird nur von diesem Computer gelesen.
+5313	Die Anwendung der Literaturbibliothek antwortet auf diesem Computer nicht.
+5314	Meine Bibliothek
+5315	Dieser Anbieter bietet diese Literaturbibliothek nicht an.
+5316	Der Zotero-API-Schlüssel darf keine Bibliothek lesen.
+5317	Ein Zotero-API-Schlüssel besteht nur aus Buchstaben und Ziffern.
+5318	Zotero hat den API-Schlüssel abgelehnt. Er wird erst wieder gesendet, wenn Sie die Verbindung mit einem gültigen Schlüssel herstellen.
+5319	Zotero hat BookProof gebeten, vor der nächsten Anfrage zu warten. Versuchen Sie es in einigen Minuten erneut.
+5320	Die Zotero-Web-API ist nicht erreichbar. Prüfen Sie die Internetverbindung.
+5321	Verbinden
+5322	Trennen
+5323	Erneut prüfen
+5324	Zotero wird auf diesem Computer gesucht…
+5325	Zotero läuft, und seine Bibliothek kann gelesen werden.
+5326	Zotero läuft auf diesem Computer nicht.
+5327	Starten Sie Zotero 7 oder neuer, und prüfen Sie dann erneut.
+5328	Zotero läuft, lässt aber andere Anwendungen seine Bibliothek nicht lesen.
+5329	Öffnen Sie in Zotero die Einstellungen, wählen Sie „Erweitert“, und aktivieren Sie „Allow other applications on this computer to communicate with Zotero“ (anderen Anwendungen auf diesem Computer die Kommunikation mit Zotero erlauben). Prüfen Sie dann erneut.
+5330	Diese Version von Zotero antwortet in einer Form, die BookProof nicht liest.
+5331	Aktualisieren Sie Zotero oder BookProof, und prüfen Sie dann erneut.
+5332	Dort, wo Zotero lauscht, hat etwas anderes geantwortet.
+5333	Schließen Sie das Programm, das den Port 23119 verwendet, oder starten Sie Zotero neu, und prüfen Sie dann erneut.
+5334	BookProof liest nur aus Zotero auf diesem Computer und ändert Ihre Bibliothek nie. Beim Trennen bleiben alle Datensätze und Zitationen erhalten, die bereits in einem Projekt sind.
+5335	Zotero ist verbunden.
+5336	Zotero ist getrennt; gespeicherte Zitationen sind unverändert.
+5337	Zotero Desktop kann nur in der Desktop-Anwendung verbunden werden.
+5338	Bibliothek
+5339	Sammlung
+5340	Alle Einträge
+5341	Titel, Urheber, Jahr oder Kennung suchen
+5342	Mehr laden
+5343	Zum Projekt hinzufügen
+5344	Zum Projekt hinzufügen: {0}
+5345	Angezeigte Datensätze: {0} von {1}.
+5346	Zotero antwortet nicht. Angezeigte früher gelesene Datensätze: {0} von {1}.
+5347	Zotero antwortet nicht, und kein früher gelesener Datensatz passt.
+5348	Kein Datensatz passt.
+5349	{0} · im Projekt
+5350	Verbinden Sie zuerst Zotero.
+5351	Zotero antwortet nicht, und seine Bibliotheken wurden noch nicht gelesen. Prüfen Sie die Verbindung.
+5352	Zum Projekt hinzugefügte Datensätze: {0}; bereits vorhanden: {1}; in Zotero geändert und für „Aus Zotero aktualisieren“ belassen: {2}.
+5353	Zotero Desktop
+5354	Zotero Web
+5355	{0} ({1})
+5356	Zotero hat den Schlüssel abgelehnt. Angezeigte früher gelesene Datensätze: {0} von {1}.
+5357	Zotero hat BookProof gebeten zu warten. Angezeigte früher gelesene Datensätze: {0} von {1}.
+5358	Zotero kann jetzt nicht gelesen werden, und kein früher gelesener Datensatz passt.
+5359	Erstellen Sie unter zotero.org/settings/keys einen Schlüssel, der Ihre Bibliothek und die Gruppen lesen darf, aus denen Sie zitieren, und fügen Sie ihn hier ein. Schreibzugriff ist nicht nötig.
+5360	Zotero-API-Schlüssel
+5361	Ein Zotero-API-Schlüssel besteht nur aus Buchstaben und Ziffern.
+5362	Zotero wird gefragt, was dieser Schlüssel lesen darf…
+5363	Die Zotero-Web-API ist als {0} verbunden.
+5364	Zotero hat diesen Schlüssel abgelehnt: Er ist falsch, widerrufen oder darf keine Bibliothek lesen. Er wird nicht erneut gesendet; stellen Sie die Verbindung mit einem gültigen Schlüssel her.
+5365	Zotero hat BookProof gebeten, vor der nächsten Anfrage zu warten. Früher gelesene Datensätze bleiben verfügbar; aktualisieren Sie in einigen Minuten.
+5366	Die Zotero-Web-API ist nicht erreichbar. Früher gelesene Datensätze bleiben verfügbar; aktualisieren Sie, sobald die Verbindung wieder besteht.
+5367	Die Zotero-Web-API hat in einer Form geantwortet, die BookProof nicht liest.
+5368	Die Zotero-Web-API ist nicht verbunden.
+5369	Schlüssel auf diesem Gerät merken
+5370	Dieses Gerät bietet BookProof keinen sicheren Speicher für Anmeldeinformationen, daher wird der Schlüssel nicht gemerkt: Er bleibt nur bis zum Schließen von BookProof erhalten und wird nie auf den Datenträger geschrieben.
+5371	Ein gemerkter Schlüssel liegt im sicheren Anmeldeinformationsspeicher dieses Systems (Anmeldeinformationsverwaltung, Schlüsselbund oder Secret Service), bis Sie die Verbindung trennen, und wird nur beim Aktualisieren an Zotero gesendet. Andernfalls bleibt der Schlüssel nur bis zum Schließen von BookProof erhalten.
+5372	Kein Secret Service (etwa GNOME-Schlüsselbund oder KWallet) antwortet in dieser Sitzung über secret-tool, daher wird der Schlüssel nicht gemerkt: Er bleibt nur bis zum Schließen von BookProof erhalten und wird nie auf den Datenträger geschrieben.
+5373	BookProof liest nur Ihre Zotero-Bibliotheken. Es sendet nie Buchtext und ändert Ihre Bibliothek nie. Beim Trennen wird der Schlüssel entfernt; alle Datensätze und Zitationen, die bereits in einem Projekt sind, bleiben erhalten.
+5374	Auf diesem Gerät ist ein Schlüssel für die Zotero-Web-API gemerkt. Aktualisieren Sie, um damit die Verbindung herzustellen.
+5375	Der Schlüssel bleibt auf diesem Gerät gemerkt, bis Sie die Verbindung trennen.
+5376	Der Anmeldeinformationsspeicher des Systems hat es abgelehnt, den Schlüssel aufzubewahren, daher wird er nicht gemerkt und gilt nur bis zum Schließen von BookProof.
+5377	Der Anmeldeinformationsspeicher des Systems hat den gemerkten Schlüssel nicht herausgegeben, daher wurde nichts an Zotero gesendet. Erlauben Sie den Zugriff und aktualisieren Sie erneut, oder stellen Sie die Verbindung mit einem Schlüssel her.
+5378	Die Zotero-Web-API ist getrennt, aber der Anmeldeinformationsspeicher des Systems hat es abgelehnt, den Schlüssel zu entfernen. BookProof verwendet ihn nicht mehr; entfernen Sie dort den Eintrag „{0}“.
+5379	Die Zotero-Web-API ist getrennt und ihr Schlüssel entfernt; gespeicherte Zitationen sind unverändert.
+5380	Es ist kein Schlüssel für die Zotero-Web-API gespeichert. Stellen Sie die Verbindung mit einem Schlüssel her.
+5381	Verbinden Sie zuerst die Zotero-Web-API.
+5382	Die Zotero-Web-API kann nur in der Desktop-Anwendung verbunden werden.
+5383	Das Projekt hat keine aus Zotero gelesenen Datensätze.
+5384	In Zotero geändert: {0}; unverändert: {1}; nicht mehr in ihrer Bibliothek: {2}; nicht gelesen: {3}. „Aktualisieren“ ersetzt nur die geänderten Datensätze in einem einzigen Rückgängig-Schritt und lässt die anderen wie gespeichert.
+5385	Datensätze des Projekts
+5386	Aktualisieren
+5387	Aktualisieren: {0}
+5388	in Zotero geändert: {0}
+5389	unverändert
+5390	nicht mehr in ihrer Zotero-Bibliothek; der gespeicherte Datensatz bleibt
+5391	nicht gelesen, weil die Bibliothek nicht gelesen werden konnte; der gespeicherte Datensatz bleibt
+5392	Aus Zotero aktualisierte Datensätze: {0}; nicht mehr vorhanden: {1}, nicht gelesen: {2}, beide wie gespeichert belassen. „Aktualisieren“ gibt die Zitationen erneut aus.
+5393	Typ
+5394	Titel
+5395	Datum
+5396	Auflage
+5397	Sprache
+5398	übergeordnetes Werk
+5399	Urheber
+5400	Version

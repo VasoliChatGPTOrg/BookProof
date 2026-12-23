@@ -1,0 +1,300 @@
+1501	Antaŭrigardo de korektoj
+1502	Proponitaj korektoj: {0}
+1503	La antaŭrigardo de korektoj ne kongruas kun la aktuala malneto de la fonto.
+1504	Ne eblas antaŭrigardi korektojn: {0}
+1505	Antaŭrigardu la aktualajn agordojn antaŭ ol apliki.
+1506	Amplekso de korektoj
+1507	Bulo
+1508	Unikoda kodpunkto
+1509	Kopirajta signo
+1510	Tripunkto
+1511	Greka majuskla omega
+1512	Alinea signo
+1513	Dekstren montra sago
+1514	Serĉi simbolojn
+1515	Paragrafa signo
+1516	Varmarka signo
+1517	{0} ({1})
+1518	Al ĉi tiuj uzantaj stiloj referencas neniu XHTML, enlinia SVG aŭ enkorpigita stilfolio de la libro. Nur la markitaj stiloj estas forigataj, en unu paŝo, kiun Malfari nuligas.
+1519	Forigitaj neuzataj stiloj: {0}; Malfari restaŭras ilin.
+1520	Referencoj en {0} ne legeblis kaj eble ankoraŭ uzas ĉi tiujn stilojn. Ili restas, krom se vi markas ilin.
+1521	Ĝisdatigi ĉiun alineon, kiu uzas ĉi tiun stilon. La eksporto uzas reuzeblan CSS-klason.
+1522	Ĝisdatigi nomitan stilon
+1523	Ĝisdatigi {0} laŭ la elektaĵo
+1524	Apliki al libro
+1525	Disponeblaj libraj etosoj
+1526	Akcento
+1527	Intertitoloj
+1528	Enigu sesciferan deksesuman koloron por ĉiu rolo.
+1529	Ligiloj
+1530	Fono de paĝo
+1531	Ĉefa teksto
+1532	La libraj koloroj {0} estis aplikitaj; dezajnoj aplikitaj poste retenas ilin.
+1533	La dezajno {0} estis eksportita al {1}.
+1534	“{0}” jam estas uzata, do la dezajno estas importata kiel “{1}”.
+1535	La dosiero enhavas neniun paletron.
+1536	Paletro: {0}
+1537	La dezajno “{0}” (stiloj: {1}) estos konservita kiel nova difino; la aplikitaj stiloj de la libro ne ŝanĝiĝas.
+1538	La dezajno {0} estis importita.
+1539	La dezajno estis renomita al {0}.
+1540	Nomo de paletro
+1541	Antaŭrigardo de libraj koloroj
+1542	La libra etoso estis aplikita al la nomitaj stiloj de la EPUB. Loka formatigo kaj importita aŭtora CSS restis. Malfari disponeblas.
+1543	La konservita libra etoso estis forigita. La aktuala formatigo de la teksto ne ŝanĝiĝis; Malfari disponeblas.
+1544	Nomo por konservita stilaro
+1545	Stildifinoj en ĉi tiu aro: {0}. La apliko ĝisdatigas ĉi tiujn komunajn difinojn en la tuta libro; lokaj superregoj kaj importita CSS restas.
+1546	La aktuala aro de nomitaj stiloj estis konservita en ĉi tiu EPUB. Malfari disponeblas.
+1547	Ĉi tiuj etosoj ŝanĝas la difinojn de nomitaj stiloj de la EPUB nur, kiam vi aplikas iun. Konservi kaptas la aktualajn proprajn stilojn; forigo de konservita aro lasas la aplikitan CSS netuŝita. La aspekto de la programo kaj la preferoj de legado estas apartaj.
+1548	La propra paletro de la libro estis forigita; la koloroj sekvas la aplikitan dezajnon.
+1549	Propra paletro
+1550	Forigi konservitan etoson
+1551	Tiparo de ĉefa teksto
+1552	Ĉefa teksto: {0}
+1553	Paĝaranĝo
+1554	Koloro de papero
+1555	Partoj de la dezajno
+1556	Elektu parton de la libro kaj agordu ĝiajn proprajn valorojn. Malplena kampo lasas la econ al la libro; Konservi gardas la dezajnon sen apliki ĝin.
+1557	Deŝovo de unua linio
+1558	Ekzempla alineo
+1559	Ĉapitro I
+1560	1. Piednoto
+1561	Citaĵo
+1562	Generita CSS
+1563	Importi dezajnon
+1564	Heredi
+1565	Kopio de {0}
+1566	Konservita libra etoso
+1567	Nova stilo
+1568	La originalaj stiloj de la libro estis restaŭritaj; tekstaj redaktoj faritaj poste restas.
+1569	Antaŭrigardi libran dezajnon
+1570	Konservi kaj apliki
+1571	Konservi aktualajn stilojn kiel novan etoson
+1572	Koloro de teksto
+1573	Dikeco
+1574	Akademia
+1575	Paletro kun ĉi tiu nomo jam ekzistas.
+1576	Konservita libra etoso jam havas ĉi tiun nomon. Elektu alian nomon aŭ eksplicite forigu la pli fruan konservitan aron.
+1577	Enkonstruita dezajno jam uzas ĉi tiun nomon.
+1578	Enkonstruitaj libraj etosoj ne povas esti forigitaj aŭ anstataŭigitaj. Konservu anstataŭe la aktualajn stilojn kiel novan etoson.
+1579	Elektu celdosieron .bpdesign por la libra dezajno.
+1580	Klasika
+1581	La registro de la originala dezajno {0} estas difektita.
+1582	La paletrokatalogo {0} estas difektita.
+1583	La katalogo de konservitaj libraj etosoj estas difektita: {0}.
+1584	Libra etoso bezonas validan identecon, almenaŭ unu stilon kaj nomon ne pli longan ol la maksimumo de signoj ({0}).
+1585	La libra etoso enhavas nevalidajn aŭ ripetitajn difinojn de nomitaj stiloj.
+1586	Literatura
+1587	Minimuma
+1588	Moderna
+1589	{0} ({1})
+1590	Teknika
+1591	La libro ŝanĝiĝis, antaŭ ol ĝiaj koloroj estis aplikitaj; elektu la kolorojn denove.
+1592	La dosiero de libra dezajno ne legeblas.
+1593	La dosiero de libra dezajno devas uzi alian vojon ol tiun de la originalo, la revizio, la PDF aŭ la projekta enigo.
+1594	La paletro de la dezajno bezonas nomon kaj kvin deksesumajn kolorojn.
+1595	Neniu dezajno estis aplikita, de kiam la libro estis malfermita en BookProof, do ne estas originala dezajno por restaŭri.
+1596	La libro jam uzas la kolorojn de sia dezajno.
+1597	Dosieroj de libra dezajno en versio {0} ne estas subtenataj.
+1598	Elektu anstataŭan stilon kun alia klaso.
+1599	Elektu celdosieron .bpstyles por la stilbiblioteko.
+1600	Elektu almenaŭ unu stilon por kunfandi, alian ol la restantan stilon.
+1601	{0} ({1})
+1602	Neniu elemento en la elektita amplekso povas ricevi la anstataŭan stilon.
+1603	Elektu almenaŭ unu stilon por importi.
+1604	{0} ne importeblas tiel; aldonu kopion aŭ preterpasu ĝin.
+1605	Apliku aŭ forĵetu la malnetojn de {0} antaŭ ol anstataŭigi la stilon tie.
+1606	La stilbiblioteko ne legeblas: ĝi bezonas unike identigitajn difinojn kun subtenata CSS.
+1607	La stilbiblioteko devas uzi alian vojon ol tiun de la originalo, la revizio, la PDF aŭ la projekta enigo.
+1608	Ĉi tiu BookProof legas stilbibliotekojn de versio 1, ne de versio {0}.
+1609	La elektaĵo havas neniujn generitajn lokajn stilŝanĝojn por transpreni. Unue apliku lokan formatigon.
+1610	La nomita stilo ne povas decidi pri {0} en {1}, ĉar validas pli forta aŭtora regulo. Neniuj ŝanĝoj estis aplikitaj.
+1611	Elektu nur ecojn proponitajn de la antaŭrigardo de loka formatigo.
+1612	Elektu alineojn, kiuj ĉiuj uzas la celan nomitan stilon, antaŭ ol ĝisdatigi ĝin.
+1613	{0} estas klaso el la propraj stilfolioj de la libro; renomu la klason anstataŭe en la fonto.
+1614	Forigeblas nur neuzataj stiloj kreitaj en BookProof. Duobligu importitan stilon por administri apartan kopion.
+1615	Ĉi tiu stilo ankoraŭ estas uzata en la libro. Apliku alian stilon al tiuj alineoj antaŭ ol forigi ĝin.
+1616	La uzo de stiloj ne kontroleblas, dum skriptoj aŭ nelegebla XML eble referencas ilin.
+1617	{0}: {1}
+1618	{0} heredita de {1}
+1619	specifita: {0}
+1620	Formatigo de alineo
+1621	Importi libran dezajnon
+1622	Stiloj
+1623	Krei stilon
+1624	Tipargrando
+1625	Tiparstilo
+1626	Redakti etoson
+1627	Nova etoso
+1628	Stilfolio
+1629	Specialaj signoj…
+1630	Forigi formatigon
+1631	Koloroj
+1632	Adapti kolorojn
+1633	Uzi kolorojn de dezajno
+1634	Konfuzeblaj signoj
+1635	Cirila → Latina
+1636	Forigi vortdividojn
+1637	Latina → Cirila
+1638	Ligaturoj
+1639	Citiloj
+1640	Transliterumi
+1641	Unikoda normaligo
+1642	Purigo de blankspaco
+1643	aplikita: {0} {{ {1} }} · {2}:{3}
+1644	superregita: {0} {{ {1} }} · {2}:{3}
+1645	{0}, kalkulita {1}, specifita {2} {3}
+1646	Malfermi la regulon: {0}
+1647	Modifi stilon…
+1648	Apliki kolorojn
+1649	Apliki librajn kolorojn
+1650	Malpliigi tipargrandon
+1651	Pliigi tipargrandon
+1652	Kapitaletoj
+1653	Fari stilon el aprobita ripetita alinea ŝablono
+1654	Kongruaj alineoj: {0}
+1655	Optimumigita stilo
+1656	Neniu ripetita alinea ŝablono povas sekure fariĝi stilo en ĉi tiu amplekso.
+1657	Elektu validajn amplekson kaj reĝimon de optimumigo.
+1658	Elektu proponitan ŝablonon kaj aprobu nomon por ĝia nova stilo.
+1659	Elektu tekston ene de unu elemento, aŭ metu la kursoron en la ĉefan tekston, por aldoni citilojn.
+1660	Intertitolo {0}
+1661	Propra
+1662	Adapti librajn kolorojn
+1663	Eksporti libran dezajnon
+1664	Renomi libran dezajnon
+1665	Restaŭri originalan libran dezajnon
+1666	Paĝosalto
+1667	La nombrilo de ĉi tiu listo superas la subtenatan intervalon de entjeroj. Trarigardu ĝian numeradon en Kodo.
+1668	Identigilo de modulo estas necesa.
+1669	La modulo ‘{0}’ estas registrita dufoje.
+1670	Cikla dependeco de moduloj: {0}.
+1671	La modulo ‘{0}’ havas malplenan aŭ ripetitan identigilon de dependeco.
+1672	La modulo ‘{0}’ havas malplenan aŭ ripetitan identigilon de kapablo.
+1673	La modulo ‘{0}’ bezonas la malŝaltitan modulon ‘{1}’.
+1674	Registru ĉiun partoprenanton por ‘{0}’ kun aparta amplekso por ĉiu dokumentvido.
+1675	La modulo ‘{0}’ bezonas la mankantan modulon ‘{1}’.
+1676	Al komandoj mankas traktiloj: {0}
+1677	Duobla komando: {0}
+1678	Atendantaj lokigoj de komandoj estas jam realigitaj aŭ ne plu lokigitaj: {0}
+1679	Enhava komando devas havi identigilon.
+1680	La enhava komando ‘{0}’ devas havi difinon en la komandkatalogo.
+1681	La enhava komando “{0}” devas deklari subtenatan kapablon de fonto.
+1682	Al la enhava komando ‘{0}’ mankas traktilo por necesa kapablo de fonto.
+1683	La komandprefiksoj ‘{0}’ kaj ‘{1}’ interkovriĝas.
+1684	Komando devas havi identigilon.
+1685	Difinoj de komandoj ripetas identigilon aŭ klavkombinon: {0}
+1686	Modulo lokigas la komandon “{0}” sur “{1}”, sed la komando aŭ la surfaco estas nekonata.
+1687	Moduloj lokigas la komandon “{0}” pli ol unufoje sur “{1}”.
+1688	Elektu dokumentan kapablon por la komando.
+1689	Pli ol unu traktilo pretendas la dokumentan kapablon “{0}” por ĉi tiu komando.
+1690	Ajna teksto
+1691	Strukturo de libro
+1692	.NET-esprimo
+1693	Trovi
+1694	Trovi…
+1695	Aktuala dokumento
+1696	 · bloko {0}, teksto {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Opcioj de serĉo
+1699	Laŭlitera serĉo konservas la precizajn Unikodajn signojn. Tuta vorto traktas Unikodajn literojn, kromsignojn, ciferojn kaj substrekon kiel vortajn signojn. Regula esprimo uzas kulture sendependan kongruigon de .NET laŭ UTF-16 kun plurliniaj ankroj, sen implicita unulinia punkto kaj kun limtempo de {0} ms. Kromsignoj ne estas forigataj, kaj nenio estas normaligata. Ŝanĝoj uzas sian propran filtrilon de eltiraĵoj, kiu ne distingas usklecon.
+1700	kruda fonto kun malnetoj · malfermas Kodon
+1701	Kruda fonto
+1702	bildigita teksto por provlegado el validaj fontoj/malnetoj · malfermas la aktivan redaktilon (intervalo en Kodo povas enhavi markojn)
+1703	Bildigita teksto
+1704	Serĉrezultoj
+1705	{0} · {1}{2} rezultoj · {3}
+1706	Reviziita EPUB
+1707	{0} · {1} · {2} · Unikodo, sen normaligo
+1708	 · {0}
+1709	 · preterpasitaj rimedoj: {0}
+1710	 · kongruoj, kiuj transiras limojn de dosieroj aŭ de generita teksto aŭ ne havas fidindajn fontintervalojn: {0}
+1711	 · nelegeblaj rimedoj: {0}
+1712	Ignori usklecon
+1713	Laŭlitere
+1714	Distingi usklecon
+1715	Sekva rezulto
+1716	Antaŭrigardi anstataŭigon
+1717	Antaŭrigardi ĉiujn anstataŭigojn
+1718	Antaŭa rezulto
+1719	Kruda fonto serĉas en markoj, atributoj kaj precizaj fontsignoj. Bildigita teksto serĉas en la videbla teksto por provlegado, sen kaŝita teksto, markoj, skriptoj kaj paĝaj/referencaj etikedoj; navigado en la fonto povas inkluzivi interajn markojn.
+1720	Regula esprimo (.NET)
+1721	Anstataŭigi…
+1722	La anstataŭaĵo estas laŭlitera teksto. Kaptaj kaj kuntekstaj substituoj de regulaj esprimoj ne estas subtenataj. Anstataŭigo en bildigita teksto konservas la enlinian strukturon kaj eskapigas la enmetitan tekston; la kruda fonto devas resti valida XHTML.
+1723	Iloj por anstataŭigo
+1724	Fonto de revizio
+1725	Agoj
+1726	Ĉiuj
+1727	Dosieroj
+1728	Formo de serĉata teksto
+1729	Serĉcelo
+1730	Elektu serĉcelon kaj enigu tekston.
+1731	Malfari anstataŭigon
+1732	Unikodo · sen forigo de kromsignoj kaj sen normaligo
+1733	Tuta vorto
+1734	Kolumno
+1735	Iri al linio
+1736	Iri al fontlinio
+1737	Linio
+1738	Fontkolumno
+1739	Fontlinio
+1740	Ĉiuj notoj
+1741	Helpa ·
+1742	{0} libro {1}{2}
+1743	El intertitoloj — la libro havas neniun enhavtabelon
+1744	{0} (celo mankas)
+1745	Neniuj kongruaj intertitoloj.
+1746	Etendi ĉiujn
+1747	Maletendi ĉiujn
+1748	Etendi {0}
+1749	Maletendi {0}
+1750	Montri aktualan ĉapitron
+1751	Iri al ĉapitro aŭ sekcio
+1752	Redaktebla revizio
+1753	{0} · {1} · {2} · {3} · aplikitaj bajtoj: {4:N0}
+1754	Filtri enhavon
+1755	Tiparoj
+1756	Iri al referenco
+1757	Iri al noto
+1758	Bildoj
+1759	En la historio de la enhavo ne estas pli frua loko.
+1760	En la historio de la enhavo ne estas pli posta loko.
+1761	En ĉi tiu libro ne estas pli frua intertitolo.
+1762	En ĉi tiu libro ne estas pli posta intertitolo.
+1763	La noto ne estas en la libro
+1764	La referenco havas neniun identigilon
+1765	Neniu referenco kondukas al ĉi tiu noto
+1766	Noto sen referenco
+1767	neaplikitaj malnetoj ne estas listigitaj
+1768	Montrataj notoj
+1769	Montrataj notoj: {0} el {1} · kun problemoj: {2}
+1770	Kun problemoj
+1771	Aliaj
+1772	Pakaĵo kaj navigado
+1773	Presita EPUB-etikedo: {0}. Ĉi tio ne estas folio de la redaktilo nek fizika PDF-paĝnumero.\n{1} · fontlinio {2}
+1774	, nurlega
+1775	 · Nurlega
+1776	{0} ({1})
+1777	Finnotoj
+1778	Notoj
+1779	Rimedoj
+1780	Serĉi notojn
+1781	{0} · {1} · {2} · fontlinio {3} · {4}
+1782	{0}\n{1} · fontlinio {2}
+1783	Stiloj
+1784	Teksto
+1785	Eltiraĵo de aplikita ŝanĝo
+1786	Ŝanĝoj · unue malfermu originalon kaj revizion por kompari.
+1787	Ŝanĝoj · filtrilo: {0} · rezultoj: {1} · eltiraĵoj el la aplikita komparo
+1788	Aktuala dokumento · {0} · {1}
+1789	{0} · enigu tekston. Serĉo: {1} · {2}
+1790	Kruda fonto
+1791	Bildigita teksto por provlegado
+1792	Reviziita EPUB
+1793	La serĉrezultoj ŝanĝiĝis; rulu Trovi denove.
+1794	Serĉado… · loka traktado
+1795	{0} · {1} · kongruo en bildigita teksto · {2} · fonto {3}:{4}
+1796	{0} · {1} · kongruo en fonto {2}:{3}
+1797	La libro ŝanĝiĝis post la serĉo en bildigita teksto. Rulu Trovi denove.
+1798	La fonto ŝanĝiĝis post ĉi tiu serĉo. Rulu Trovi denove.
+1799	Enter rulas la elektitan komandon · Esc fermas
+1800	Kongruaj komandoj

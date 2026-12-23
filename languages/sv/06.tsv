@@ -1,0 +1,300 @@
+1501	Förhandsgranskning av rättelser
+1502	Föreslagna rättelser: {0}
+1503	Förhandsgranskningen av rättelserna stämmer inte med det aktuella utkastet av källkoden.
+1504	Det gick inte att förhandsgranska rättelserna: {0}
+1505	Förhandsgranska de aktuella inställningarna innan du tillämpar dem.
+1506	Rättelsernas omfattning
+1507	Punkttecken
+1508	Unicode-kodpunkt
+1509	Copyrighttecken
+1510	Uteslutningstecken
+1511	Grekiskt stort omega
+1512	Styckemärke
+1513	Högerpil
+1514	Sök symboler
+1515	Paragraftecken
+1516	Varumärkestecken
+1517	{0} ({1})
+1518	Ingen XHTML, infogad SVG eller inbäddad stilmall i boken refererar till de här egna stilarna. Bara de ikryssade stilarna tas bort, i ett enda steg som Ångra tar tillbaka.
+1519	Borttagna oanvända stilar: {0}. Ångra återställer dem.
+1520	Referenserna i {0} kunde inte läsas och kan fortfarande använda de här stilarna. Stilarna behålls om du inte kryssar för dem.
+1521	Uppdatera alla stycken som använder den här stilen. Exporten använder en återanvändbar CSS-klass.
+1522	Uppdatera namngiven stil
+1523	Uppdatera {0} så att den motsvarar markeringen
+1524	Tillämpa på boken
+1525	Tillgängliga bokteman
+1526	Accentfärg
+1527	Rubriker
+1528	Ange en sexsiffrig hexadecimal färg för varje roll.
+1529	Länkar
+1530	Sidbakgrund
+1531	Brödtext
+1532	Bokfärgerna {0} tillämpades. Designer som tillämpas senare behåller dem.
+1533	Designen {0} exporterades till {1}.
+1534	”{0}” används redan, så designen importeras som ”{1}”.
+1535	Filen innehåller ingen palett.
+1536	Palett: {0}
+1537	Designen ”{0}” sparas som en ny definition. Stilar: {1}. Bokens tillämpade stilar ändras inte.
+1538	Designen {0} importerades.
+1539	Designen heter nu {0}.
+1540	Palettens namn
+1541	Förhandsgranskning av bokfärger
+1542	Boktemat tillämpades på EPUB-bokens namngivna stilar. Lokal formatering och importerad CSS från författaren behölls. Du kan ångra.
+1543	Det sparade boktemat togs bort. Textens aktuella formatering är oförändrad. Du kan ångra.
+1544	Namn på en sparad stiluppsättning
+1545	Stildefinitioner i uppsättningen: {0}. När den tillämpas uppdateras de här delade definitionerna i hela boken. Lokala avvikelser och importerad CSS blir kvar.
+1546	Den aktuella uppsättningen namngivna stilar sparades i EPUB-boken. Du kan ångra.
+1547	De här temana ändrar EPUB-bokens namngivna stilar bara när du tillämpar ett av dem. Spara fångar bokens aktuella egna stilar. Att ta bort en sparad uppsättning lämnar tillämpad CSS orörd. Programmets utseende och läsinställningarna är separata.
+1548	Bokens egen palett togs bort. Färgerna följer den tillämpade designen.
+1549	Anpassad palett
+1550	Ta bort sparat tema
+1551	Teckensnitt för brödtext
+1552	Brödtext: {0}
+1553	Sidlayout
+1554	Papperets färg
+1555	Designens delar
+1556	Välj en del av boken och ange dess egna värden. Ett tomt fält överlåter egenskapen åt boken. Spara lagrar designen utan att tillämpa den.
+1557	Förstaradsindrag
+1558	Exempelstycke
+1559	Kapitel I
+1560	1. Fotnot
+1561	Ett citat
+1562	Genererad CSS
+1563	Importera design
+1564	Ärv
+1565	Kopia av {0}
+1566	Sparat boktema
+1567	Ny stil
+1568	Bokens ursprungliga utformning återställdes. Textändringar som gjorts sedan dess behålls.
+1569	Förhandsgranska bokdesign
+1570	Spara och tillämpa
+1571	Spara aktuella stilar som nytt tema
+1572	Textfärg
+1573	Vikt
+1574	Akademisk
+1575	Det finns redan en palett med det här namnet.
+1576	Ett sparat boktema har redan det här namnet. Välj ett annat namn eller ta först bort den tidigare sparade uppsättningen.
+1577	En inbyggd design använder redan det här namnet.
+1578	Inbyggda bokteman kan inte tas bort eller skrivas över. Spara de aktuella stilarna som ett nytt tema i stället.
+1579	Välj en .bpdesign-fil som mål för bokdesignen.
+1580	Klassisk
+1581	Posten {0} för den ursprungliga designen är skadad.
+1582	Palettkatalogen {0} är skadad.
+1583	Katalogen med sparade bokteman är skadad: {0}.
+1584	Ett boktema behöver en giltig identitet, minst en stil och ett namn på högst {0} tecken.
+1585	Boktemat innehåller ogiltiga eller upprepade definitioner av namngivna stilar.
+1586	Litterär
+1587	Minimalistisk
+1588	Modern
+1589	{0} ({1})
+1590	Teknisk
+1591	Boken ändrades innan dess färger tillämpades. Välj färgerna igen.
+1592	Bokdesignfilen kan inte läsas.
+1593	Bokdesignfilen måste ha en annan sökväg än originalet, revisionen, PDF-filen och projektet.
+1594	Designens palett behöver ett namn och fem hexadecimala färger.
+1595	Ingen design har tillämpats sedan boken öppnades i BookProof, så det finns ingen ursprunglig design att återställa.
+1596	Boken använder redan sin designs färger.
+1597	Bokdesignfiler av version {0} stöds inte.
+1598	Välj en ersättningsstil med en annan klass.
+1599	Välj en .bpstyles-fil som mål för stilbiblioteket.
+1600	Välj minst en stil att slå ihop, utöver den stil som blir kvar.
+1601	{0} ({1})
+1602	Inget element i den valda omfattningen kan få ersättningsstilen.
+1603	Välj minst en stil att importera.
+1604	{0} kan inte importeras på det sättet. Lägg till en kopia eller hoppa över den.
+1605	Tillämpa eller förkasta utkasten av {0} innan du ersätter stilen där.
+1606	Stilbiblioteket kan inte läsas. Det behöver definitioner med unika identifierare och CSS som stöds.
+1607	Stilbiblioteket måste ha en annan sökväg än originalet, revisionen, PDF-filen och projektet.
+1608	Den här versionen av BookProof läser stilbibliotek av version 1, inte version {0}.
+1609	Markeringen har inga genererade lokala stiländringar att föra över till stilen. Tillämpa lokal formatering först.
+1610	Den namngivna stilen kan inte bestämma {0} i {1} eftersom en starkare regel från författaren gäller. Inga ändringar tillämpades.
+1611	Välj bara egenskaper som förhandsgranskningen av lokal formatering erbjuder.
+1612	Markera stycken som alla använder den namngivna målstilen innan du uppdaterar den.
+1613	{0} är en klass i bokens egna stilmallar. Byt namn på klassen i källkoden i stället.
+1614	Bara oanvända stilar som skapats i BookProof kan tas bort. Duplicera en importerad stil för att hantera en separat kopia.
+1615	Stilen används fortfarande i boken. Tillämpa en annan stil på de styckena innan du tar bort den.
+1616	Stilens användning kan inte kontrolleras så länge skript eller oläsbar XML kan referera till den.
+1617	{0}: {1}
+1618	{0} ärvs från {1}
+1619	angivet {0}
+1620	Styckeformatering
+1621	Importera bokdesign
+1622	Stilar
+1623	Skapa stil
+1624	Teckenstorlek
+1625	Teckenstil
+1626	Redigera tema
+1627	Nytt tema
+1628	Stilmall
+1629	Specialtecken…
+1630	Rensa formatering
+1631	Färger
+1632	Anpassa färger
+1633	Använd designens färger
+1634	Förväxlingsbara tecken
+1635	Kyrilliska → latinska
+1636	Ta bort avstavning
+1637	Latinska → kyrilliska
+1638	Ligaturer
+1639	Citattecken
+1640	Translitterera
+1641	Unicode-normalisering
+1642	Rensa blanktecken
+1643	tillämpas: {0} {{ {1} }} · {2}:{3}
+1644	åsidosätts: {0} {{ {1} }} · {2}:{3}
+1645	{0}, beräknat {1}, angivet {2} {3}
+1646	Öppna regeln: {0}
+1647	Ändra stil…
+1648	Tillämpa färger
+1649	Tillämpa bokfärger
+1650	Minska teckenstorlek
+1651	Öka teckenstorlek
+1652	Kapitäler
+1653	Gör ett godkänt upprepat styckemönster till en stil
+1654	Matchande stycken: {0}
+1655	Optimerad stil
+1656	Inget upprepat styckemönster kan säkert göras till en stil i den här omfattningen.
+1657	Välj en giltig omfattning och ett giltigt läge för optimeringen.
+1658	Välj ett av de föreslagna mönstren och godkänn ett namn på dess nya stil.
+1659	Markera text i ett enda element, eller placera markören i brödtexten, för att lägga till citattecken.
+1660	Rubrik {0}
+1661	Anpassat
+1662	Anpassa bokfärger
+1663	Exportera bokdesign
+1664	Byt namn på bokdesign
+1665	Återställ ursprunglig bokdesign
+1666	Sidbrytning
+1667	Listans räknare överskrider det heltalsområde som stöds. Granska dess numrering i Kod.
+1668	Ett modul-ID krävs.
+1669	Modulen ”{0}” är registrerad två gånger.
+1670	Cirkulärt modulberoende: {0}.
+1671	Modulen ”{0}” har ett tomt eller upprepat beroende-ID.
+1672	Modulen ”{0}” har ett tomt eller upprepat funktions-ID.
+1673	Modulen ”{0}” kräver den inaktiverade modulen ”{1}”.
+1674	Registrera varje deltagare för ”{0}” med ett eget omfång per dokumentvy.
+1675	Modulen ”{0}” kräver modulen ”{1}”, som saknas.
+1676	Kommandon saknar hanterare: {0}
+1677	Dubblerat kommando: {0}
+1678	Väntande kommandoplaceringar är redan införda eller placeras inte längre: {0}
+1679	Ett innehållskommando måste ha en identifierare.
+1680	Innehållskommandot ”{0}” måste ha en definition i kommandokatalogen.
+1681	Innehållskommandot ”{0}” måste ange en källfunktion som stöds.
+1682	Innehållskommandot ”{0}” saknar en hanterare för en källfunktion som krävs.
+1683	Kommandoprefixen ”{0}” och ”{1}” överlappar varandra.
+1684	Ett kommando måste ha en identifierare.
+1685	Kommandodefinitioner upprepar ett ID eller kortkommando: {0}
+1686	En modul placerar kommandot ”{0}” på ”{1}”, men kommandot eller ytan är okänd.
+1687	Kommandot ”{0}” placeras mer än en gång på ”{1}” av moduler.
+1688	Välj en dokumentfunktion för kommandot.
+1689	Mer än en hanterare gör anspråk på dokumentfunktionen ”{0}” för det här kommandot.
+1690	Valfri text
+1691	Bokens struktur
+1692	.NET-regex
+1693	Sök
+1694	Sök…
+1695	Aktuellt dokument
+1696	 · block {0}, text {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Sökalternativ
+1699	Exakt matchning bevarar exakta Unicode-tecken. Hela ord räknar Unicode-bokstäver, diakritiska tecken, siffror och understreck som ordtecken. Regex använder kulturoberoende UTF-16-matchning i .NET med flerradiga ankare, utan implicit enradig punkt och med en tidsgräns på {0} ms. Accenter tas inte bort och ingen normalisering görs. Ändringar använder ett eget utdragsfilter som inte skiljer mellan gemener och versaler.
+1700	rå källkod med utkast · öppnar Kod
+1701	Rå källkod
+1702	återgiven korrekturtext från giltiga källor/utkast · öppnar aktiv redigerare (området i Kod kan innehålla märkning)
+1703	Återgiven text
+1704	Sökresultat
+1705	{0} · {1}{2} träffar · {3}
+1706	Revisionens EPUB
+1707	{0} · {1} · {2} · Unicode, ingen normalisering
+1708	 · {0}
+1709	 · överhoppade resurser: {0}
+1710	 · träffar över fil- eller genererade gränser eller utan säkert källområde: {0}
+1711	 · oläsbara resurser: {0}
+1712	Ignorera skiftläge
+1713	Exakt
+1714	Matcha gemener/versaler
+1715	Nästa träff
+1716	Förhandsgranska ersättning
+1717	Förhandsgranska ersätt alla
+1718	Föregående träff
+1719	Rå källkod söker i taggar, attribut och exakta tecken i källkoden. Återgiven text söker i den synliga korrekturtexten, utan dold text, taggar, skript och sid- och referensetiketter. När du går till källkoden kan mellanliggande märkning följa med.
+1720	Reguljärt uttryck (.NET)
+1721	Ersätt…
+1722	Ersättningen är exakt text. Regex-substitutioner för infångning och sammanhang stöds inte. Ersättning i återgiven text bevarar den infogade strukturen och kodar specialtecken i infogad text. Rå källkod måste förbli giltig XHTML.
+1723	Ersättningsverktyg
+1724	Revisionens källkod
+1725	Åtgärder
+1726	Alla
+1727	Filer
+1728	Sökningens textform
+1729	Sökmål
+1730	Välj ett sökmål och ange text.
+1731	Ångra ersättning
+1732	Unicode · accenter tas inte bort, ingen normalisering
+1733	Hela ord
+1734	Kolumn
+1735	Gå till rad
+1736	Gå till rad i källkoden
+1737	Rad
+1738	Kolumn i källkoden
+1739	Rad i källkoden
+1740	Alla noter
+1741	Extra ·
+1742	{0} bok {1}{2}
+1743	Från rubriker – boken har ingen innehållsförteckning
+1744	{0} (målet saknas)
+1745	Inga matchande rubriker.
+1746	Expandera alla
+1747	Komprimera alla
+1748	Expandera {0}
+1749	Komprimera {0}
+1750	Visa aktuellt kapitel
+1751	Gå till kapitel eller avsnitt
+1752	Redigerbar revision
+1753	{0} · {1} · {2} · {3} · {4:N0} byte tillämpat
+1754	Filtrera innehåll
+1755	Teckensnitt
+1756	Gå till referens
+1757	Gå till not
+1758	Bilder
+1759	Det finns ingen tidigare plats i innehållshistoriken.
+1760	Det finns ingen senare plats i innehållshistoriken.
+1761	Det finns ingen tidigare rubrik i boken.
+1762	Det finns ingen senare rubrik i boken.
+1763	Noten finns inte i boken
+1764	Referensen saknar identifierare
+1765	Ingen referens leder till noten
+1766	Not utan referens
+1767	utkast som inte tillämpats visas inte i listan
+1768	Noter som visas
+1769	Noter som visas: {0} av {1} · med problem: {2}
+1770	Med problem
+1771	Övrigt
+1772	Paket och navigering
+1773	Tryckt sidetikett i EPUB: {0}. Det är varken ett ark i redigeraren eller ett fysiskt PDF-sidnummer.\n{1} · rad {2} i källkoden
+1774	, skrivskyddad
+1775	 · Skrivskyddad
+1776	{0} ({1})
+1777	Slutnoter
+1778	Noter
+1779	Resurser
+1780	Sök noter
+1781	{0} · {1} · {2} · rad {3} i källkoden · {4}
+1782	{0}\n{1} · rad {2} i källkoden
+1783	Stilar
+1784	Text
+1785	Utdrag ur tillämpad ändring
+1786	Ändringar · öppna först ett original och en revision att jämföra.
+1787	Ändringar · filter: {0} · träffar: {1} · utdrag ur den tillämpade jämförelsen
+1788	Aktuellt dokument · {0} · {1}
+1789	{0} · ange text. Sökning: {1} · {2}
+1790	Rå källkod
+1791	Återgiven korrekturtext
+1792	Revisionens EPUB
+1793	Sökresultaten har ändrats. Sök igen.
+1794	Söker… · lokal bearbetning
+1795	{0} · {1} · träff i återgiven text · {2} · källkod {3}:{4}
+1796	{0} · {1} · träff i källkoden {2}:{3}
+1797	Boken har ändrats sedan sökningen i återgiven text. Sök igen.
+1798	Källkoden har ändrats sedan den här sökningen. Sök igen.
+1799	Retur kör det markerade kommandot · Esc stänger
+1800	Matchande kommandon

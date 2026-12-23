@@ -1,0 +1,300 @@
+2101	Di XPath expression “{0}” dey calculate number, text or true/false value; e no dey select element.
+2102	“{0}” no be correct XPath 1.0 expression.
+2103	XPath expression fit get {0} character at most.
+2104	Di XPath expression “{0}” dey call “{1}”, wey no be XPath 1.0 function.
+2105	Di XPath expression “{0}” match pass {1} element for one document or {2} for di book. Make am small bifor di output use am.
+2106	Di XPath expression “{0}” dey test pass {1} different regular expression. Make am small bifor di output use am.
+2107	Di XPath expression “{0}” dey give “{1}” wit di flag dem “{2}” to re:test, but dat one no be regular expression wit di flag g and i.
+2108	Di XPath expression “{0}” stop: di regular expression “{1}” run pass {2} ms for one text.
+2109	Di XPath expression “{0}” dey use di prefix “{1}”, wey nobody define. Di prefix dem wey dey defined na {2}.
+2110	Di XPath expression “{0}” dey select text, attribute or oda node wey no be element.
+2111	Di XPath expression “{0}” dey use di variable “{1}”; structure detection no get variable.
+2112	Choose one .zip file for di print diagnostics.
+2113	Choose one .pdf file for di print.
+2114	Choose one .bpprint file for di print profile.
+2115	Choose one .txt file for di print report.
+2116	Di cover image “{0}” wey suppose replace di oda one no dey. Di print go use di book own cover.
+2117	Di replacement cover image “{0}” no get complete path. Di print go use di book own cover.
+2118	Di replacement cover image “{0}” no be PNG, JPEG, GIF or WebP image. Di print go use di book own cover.
+2119	Di replacement cover image “{0}” big pass {1} MB. Di print go use di book own cover.
+2120	We no fit read di replacement cover image “{0}”. Di print go use di book own cover.
+2121	BookProof print diagnostics wit di text of di book.\nDi pesin wey save dis file dem choose to put di text of di book: di finding dem, di report and di stage dem wey we keep hold wetin di book tok. Share dem only wia you fit share di book.\n
+2122	BookProof print diagnostics without di text of di book.\nDis file dem hold di print setting dem, di check dem for di PDF wey we write, im font, page box and image dem, and di kind of finding dem. We don leave out free-text setting, explanation of finding, document path and di text and attribute value of di stage dem wey we keep, or we don replace dem wit how dem long inside bracket.\n
+2123	Di font family “{0}” no dey installed and di book no bring am. Di print go use fallback font.
+2124	Di license of di font “{0}” no allow to embed am (OS/2 fsType {1}).
+2125	Di license of di font “{0}” allow to embed only di complete font (OS/2 fsType {1}), but di PDF dey embed font only as subset.
+2126	Di license of di font “{0}” allow to embed only bitmap (OS/2 fsType {1}), but di PDF dey embed outline.
+2127	Di file no be OPF package document.
+2128	Di OPF file no get any metadata wey print dey use.
+2129	CSS for print only, line {0}: we no use @import, becos CSS for print only no dey load anoda stylesheet.
+2130	Di CSS for print only get block, string, comment or bracket wey no close; we no use any of am.
+2131	CSS for print only, line {0}: we no use “{1}”, becos CSS for print only no dey call any resource.
+2132	CSS for print only, line {0}: we no use {1}. CSS for print only dey take style rule, @media, @supports and @page.
+2133	CSS for print only, line {0}: we no use “{1}”, becos e fit run script or e dey hide im value behind escape.
+2134	Di CSS for print only long pass {0} character; we no use any of am.
+2135	Page map, line {0}: “{1}” no be alignment; write center, outside or inside.
+2136	Page map, line {0}: “{1}” no be label for first page: write none, one number wey no pass {2} or one Roman numeral wey no pass {3}; you fit put prefix bifor am. If prefix dey bifor Roman numeral, e must end wit sometin wey no be letter.
+2137	Page map, line {0}: “{1}” no be page range: real page dem dey count from 1 to {2}, and range no fit end bifor e start.
+2138	Page map, line {0}: anoda line wey dey bifor don number page {1} already; we no apply dis range.
+2139	Page map, line {0}: “{1}” no be page range, header or footer variant or alignment; we no apply am.
+2140	Page map, line {0}: “{1}” dey repeat wetin anoda line wey dey bifor don tok; we no apply am.
+2141	Di page map hold pass {0} statement; we no apply di ones wey dey afta dem.
+2142	Di profile tok PDF/UA-1, but di file no claim am.
+2143	{0} × {1} mm
+2144	Di file dey claim {0} but e no follow am: {1}
+2145	Di profile tok {0}, but di file dey claim {1}.
+2146	Di file dey claim {0}. Na di print engine make di claim, and we check am here only for di requirement dem wey dey list ontop; no independent validator like veraPDF don check dis file.
+2147	{0} figure for di tagged file no get alternative text; di image dem of di book need alt text wey go describe dem.
+2148	Di font {0} no dey embedded for di file; viewer or printer go replace am wit im own font.
+2149	Font dem for di file: {0}, embedded {1}, as subset {2}: {3}.
+2150	{0} heading for di tagged file jump one level.
+2151	One image for page {0} go print at {1} ppi ({2} × {3} px for {4} × {5} mm), e no reach di {6} ppi wey di profile tok: di image of di book no get plenti pixel.
+2152	Image placement for di file: {0}; di lowest resolution na {1} ppi; image wey dem draw small pass im pixel dey resample to {2}.
+2153	nothing: we keep dem as di book get dem
+2154	e no dey ask viewer make dem show im title.
+2155	no be all di font dey embedded.
+2156	e no tok any language.
+2157	e no tok say im content dey marked.
+2158	e no tok any output intent.
+2159	e no get structure tree.
+2160	e no get XMP metadata.
+2161	Di profile tok bleed of {0} mm, but di file no get bleed box: im page dem end wia dem go cut am.
+2162	nothing
+2163	no conformance
+2164	Di profile ask for tagged PDF, but di file no get structure tree.
+2165	{0} page for di file: media box {1}, trim box {2}, bleed box {3}.
+2166	Page {0} of di file na {1}; di profile tok {2} × {3} mm.
+2167	{0} table for di tagged file no get header cell.
+2168	Di file get tag: {0} structure element ({1}).
+2169	Di embedded cover need correct file name and image wey we support, wey no pass 1 MiB.
+2170	Di publication date “{0}” no be date like 2026-05-01. Di PDF no go show any publication date.
+2171	You neva tok which page dem you select. Write dem for your own page range, like 5-9, 12 or 20-, or choose all di page dem.
+2172	“{0}” inside your own page range no call any page. Write page number and range, like 5-9, 12 or 20-.
+2173	Your own page range “{0}” no call any page of dis print. Im last page na {1}.
+2174	Your own page range “{0}” pass di last page, {1}. Di output go end wit dat page.
+2175	Di rating “{0}” no be number of star from 0 to {1}. Di PDF no go show any rating.
+2176	Di profile leave di cover out, so we no print di replacement cover image.
+2177	Di book get im own cover page and di profile want am pass, so we no print di replacement cover image. Off “Use source cover image first” if you wan print di replacement.
+2178	Di profile dey make title page instead of di cover, so we no print di replacement cover image.
+2179	We no know dis print setting: {0}
+2180	Di print setting “{0}” no dey accept di value {1}.
+2181	“{0}” inside di list of CSS property to comot no be property name; we ignore am.
+2182	Wetin e be
+2183	ISBN
+2184	Language
+2185	Date wey dem publish am
+2186	Publisher
+2187	Series
+2188	Your own paper size need edge from {0} mm to {1} mm.
+2189	You must save di print diagnostics for file wey different from any open book or source.
+2190	Di print no get page to write.
+2191	We no fit read di PDF wey we write again to check wetin dey inside.
+2192	You must save di PDF for file wey different from any open book or source.
+2193	Di file no be BookProof print profile.
+2194	Di print profile file big pass {0} character.
+2195	You must save di print profile for file wey different from any open book or source.
+2196	Print profile need name wey get {0} character at most.
+2197	Di transform rule dem of di print profile no correct.
+2198	You must save di print report for file wey different from any open book or source.
+2199	We no fit keep pass {0} print profile.
+2200	We no dey support print profile file of version {0}.
+2201	Each margin wey you set must dey between 0 and {0} micrometer.
+2202	Dis computer no get printer service.
+2203	Di printer no accept di print: {0}
+2204	E no dey answer.
+2205	Di browser no show di print. Allow dis page make e open tab, or use Export PDF and print di file.
+2206	{0} · {1} × {2} px at {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, no fixed screen
+2208	{0} ({1})
+2209	Carry am go
+2210	Dem dey call am {0} too.
+2211	Di edge dem of your own size fit long from {0:0.###} to {1:0.###} {2}.
+2212	No paper size match “{0}”. You fit type im size below.
+2213	Search A5, JIS, ANSI, envelope, size…
+2214	{0} · catalog
+2215	Your own {0}
+2216	For architect (ARCH)
+2217	Book size afta cutting
+2218	Canada (CAN/CGSB)
+2219	Card dem
+2220	China (GB/T 148)
+2221	Envelope dem (C series, DL)
+2222	ISO A series
+2223	ISO B series
+2224	ISO paper wey dem neva cut (RA, SRA)
+2225	Japan (JIS B series)
+2226	North America
+2227	Photo print dem
+2228	Sweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	trade custom
+2232	envelope
+2233	old-time own
+2234	dem neva cut am
+2235	Your own size…
+2236	More paper size…
+2237	Use size
+2238	×
+2239	Your own height
+2240	Your own width
+2241	Paper wey you like
+2242	Paper format
+2243	Find paper by name, standard or size
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Na trade custom, e no be standard: printer pipo fit cut am to size wey different small.
+2247	Na your own size.
+2248	{0}, standard wey dem don withdraw. {1} still dey define di size.
+2249	{0}, standard wey dey work now.
+2250	{0}, standard wey dem don withdraw.
+2251	Na envelope, e no be page of book.
+2252	Paper wey dem neva cut; dem go cut am small afta printing.
+2253	Wetin dem add for di print
+2254	Output wey don ready
+2255	Source
+2256	Compare am for di workspace
+2257	block wey change: {0}
+2258	If you select change, e go show im page. Enter or double click go open im source for di EPUB.
+2259	Change
+2260	Wetin di print leave out
+2261	No block of di book change for di print. Typography and page setting dey show for di page dem.
+2262	Only for di print; di EPUB go stay as e dey
+2263	p. {0}
+2264	Di change dem go dey list wen di whole print don ready.
+2265	{0}. Source: {1} Output wey don ready: {2}
+2266	[space wey no dey break: {0}]
+2267	Structure
+2268	Style
+2269	Block of di book wey change for di print: {0}. Di EPUB go stay as e dey.
+2270	Text
+2271	Change dem from preparation
+2272	2 for one side
+2273	Real size
+2274	All di page dem
+2275	ASCII (some sign go lost)
+2276	For di source place
+2277	For beginning
+2278	For di binding edge
+2279	Title of book
+2280	Booklet
+2281	Di two
+2282	For page bottom
+2283	For middle
+2284	Title of chapter
+2285	cicero
+2286	cm
+2287	E no dey break
+2288	Page wey dey now
+2289	Your own
+2290	As dem declare / automatic
+2291	Wit detail
+2292	device px
+2293	didot
+2294	For end
+2295	For end of book
+2296	For end of chapter
+2297	Fit am to di sheet
+2298	Force XPath rule dem
+2299	Make am from heading dem
+2300	Title page wey we make
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Make di two side level
+2305	Landscape
+2306	Left side
+2307	Long edge
+2308	By hand
+2309	mm
+2310	Grid of plenti page
+2311	Nothing
+2312	Normal
+2313	Off am
+2314	Leave am out
+2315	Page break
+2316	Page number
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Start again for each chapter
+2323	Plain punctuation
+2324	Portrait
+2325	Keep am
+2326	pt
+2327	Recto
+2328	Right side
+2329	Rule
+2330	Wetin you select
+2331	One afta anoda
+2332	Serbian Cyrillic → Latin
+2333	Short edge
+2334	Bundle of 16 page
+2335	Bundle of 32 page
+2336	Your own bundle
+2337	Smart punctuation
+2338	As e dey for di book
+2339	Source / di one wey dey
+2340	For top
+2341	Trace
+2342	Use di one wey dey
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Real size
+2350	Add transform rule
+2351	PDF setting dem wey deep
+2352	Print alignment: for middle
+2353	Print alignment: di two side level
+2354	Print alignment: left side
+2355	Print alignment: right side
+2356	All di transform rule dem
+2357	Edge for binding
+2358	Bleed and printer margin dem
+2359	Break long word dem
+2360	Space between column
+2361	Column dem
+2362	Bifor and afta
+2363	Compare change dem from preparation
+2364	Contents list for print
+2365	Conversion report
+2366	How many copy
+2367	Cover for print
+2368	How cover go be
+2369	Mark for cutting
+2370	CSS for print
+2371	Comot hyphen for line end
+2372	Find chapter dem
+2373	Find heading dem
+2374	Conversion diagnostics
+2375	Print am
+2376	Print two side
+2377	Export PDF
+2378	Comot fake margin dem
+2379	Filter style dem
+2380	First image and alternative text
+2381	First-line indent for print
+2382	Fit page
+2383	Font for print
+2384	Make print font big
+2385	Font scale, family and embedding
+2386	Make print font small
+2387	Font size for print
+2388	Footer for evri page
+2389	Footnote dem for print
+2390	Space for binding
+2391	Header for evri page
+2392	Heuristic processing
+2393	On heuristic processing
+2394	Divide word
+2395	Arrange page for sheet
+2396	Index for print
+2397	Input encoding
+2398	Check change dem from preparation
+2399	Inspector for print setting dem
+2400	Keep am together

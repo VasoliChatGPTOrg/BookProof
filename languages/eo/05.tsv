@@ -1,0 +1,300 @@
+1201	Trovaĵoj de validokontrolo
+1202	Nekontrolitaj malnetoj ne inkluzivitaj en la raporto
+1203	Neniuj trovaĵoj de validokontrolo.
+1204	Kontrolita je {0:u} · Kontrolita projektversio {1} · Eksportita el versio {2}
+1205	La rezultoj de la validokontrolo de aplikita enhavo estas malaktualaj.
+1206	Eraroj: {0} · Avertoj: {1}
+1207	Raporto de validokontrolo de BookProof
+1208	Kontroli EPUB
+1209	Redakti profilon de validokontrolo…
+1210	Malfermi la antaŭan listigitan problemon de validokontrolo
+1211	Malfermi la sekvan listigitan problemon de validokontrolo
+1212	Neniuj problemoj de validokontrolo estas listigitaj. Rulu Validokontrolon aŭ elektu alian gravecon aŭ kategorion.
+1213	Neniuj trovaĵoj pri alirebleco estas listigitaj. Rulu la kontrolon de alirebleco aŭ ŝanĝu la filtrilojn.
+1214	Listigi problemojn de validokontrolo de ĉiu graveco
+1215	Listigi nur erarojn de validokontrolo
+1216	Listigi nur avertojn de validokontrolo
+1217	Listigi nur sugestojn de validokontrolo
+1218	Ruli EPUBCheck
+1219	EPUBCheck ne estas inkluzivita en ĉi tiu versio. La internaj kontroloj de BookProof ne estas EPUBCheck kaj neniam raportas ĝian rezulton; rulu EPUBCheck aparte antaŭ ol publikigi.
+1220	Nuligi la rulatan validokontrolon
+1221	Neniu validokontrolo ruliĝas.
+1222	Apliki kopiitan enlinian formatigon
+1223	Grasa
+1224	Libraj etosoj
+1225	Forigi rektan enlinian formatigon
+1226	Kopii enlinian formatigon
+1227	Unue kopiu enlinian formatigon de kursoro en teksto aŭ de elektaĵo.
+1228	Krei nomitan stilon
+1229	Forigi stilon
+1230	Enmeti nerompeblan spacon
+1231	Enmeti nedevigan dividstrekon
+1232	Kursiva
+1233	Modifi nomitan stilon
+1234	Nerompebla spaco enmetita en la malneton.
+1235	Optimumigi stilojn
+1236	Ŝanĝi usklecon
+1237	Haltostreko
+1238	Specoj de streko…
+1239	minuskloj
+1240	Paroj de citiloj…
+1241	Kiel en frazo
+1242	Speciala signo
+1243	Suba indico
+1244	Supra indico
+1245	MAJUSKLOJ
+1246	Unue elektu redakteblan alineon de la revizio.
+1247	Unue elektu tekston por formatigi.
+1248	Nedeviga dividstreko enmetita en la malneton.
+1249	Trastrekita
+1250	Tipografiaj korektoj
+1251	Substrekita
+1252	Ĝisdatigi stilon laŭ elektaĵo
+1253	Apliki stilon: {0}
+1254	Apliki optimumigon
+1255	Apliki econ: {0}
+1256	Apliki al elektitaj alineoj
+1257	Apliki trarigarditajn korektojn
+1258	Ligi agorditajn vortojn al la sekva vorto per nerompebla spaco
+1259	Malplenaj kampoj heredas de la libro. Ekzistantaj enliniaj deklaroj kaj reguloj kun !important povas superregi nomitan stilon.
+1260	Nomo de dezajno
+1261	Burgonja ruĝo
+1262	Klasika inko
+1263	Arbaro
+1264	Unukolora
+1265	Oceano
+1266	Oficejo
+1267	Sabloŝtono
+1268	Ardezo
+1269	La libro aŭ ĝiaj malnetoj ŝanĝiĝis, dum la stildialogo estis malfermita. Remalfermu la dialogon por trarigardi la aktualajn stilojn.
+1270	Foliumi etosojn…
+1271	Ŝanĝi…
+1272	{0}   {1} ({2})
+1273	La tiparo estis aplikita al la elektita teksto en la revizio.
+1274	La tiparo ne povis esti aplikita: {0}
+1275	Signo enmetita
+1276	Signostiloj
+1277	Elektu koloron: {0}
+1278	Elektu tiparfamilion
+1279	Maletendi galerion
+1280	Nigra
+1281	Malhelblua
+1282	Malhelverda
+1283	Malhelruĝa
+1284	Griza
+1285	Kopiita enlinia formatigo aplikita al la elektita teksto de la malneto.
+1286	Krei stilon
+1287	Krei libran dezajnon
+1288	Krei stilon laŭ la elektaĵo
+1289	Longa haltostreko
+1290	Mallonga haltostreko
+1291	Cifera streko
+1292	Horizontala streko
+1293	Streketo
+1294	Streketo-minuso
+1295	Minussigno
+1296	Nerompebla streketo
+1297	Nedeviga dividstreko
+1298	Ornamo
+1299	Malpliigi {0}
+1300	Forigi {0}
+1301	Rekta formatigo aplikita al la elektitaj alineoj.
+1302	Elektitaj alineoj: {0}. Nur markitaj ecoj ŝanĝiĝas. Nemarkitaj ecoj kaj komunaj nomitaj stiloj retenas siajn valorojn. Enigu CSS-longojn kun unuoj, kie tio necesas.
+1303	La elekto de alineoj aŭ ĝia fonto ŝanĝiĝis, dum la dialogo estis malfermita. Malfermu la formatigon de alineo denove por la aktuala elektaĵo.
+1304	Duobligi {0}…
+1305	Longa haltostreko (—)
+1306	Mallonga haltostreko (–)
+1307	Anglaj kurbaj citiloj
+1308	Ekzistantaj stiloj retenas sian semantikan markon. Kreu novan stilon por elekti alian markon.
+1309	Tiparfamilio
+1310	Grando (em, pt, px, %)
+1311	Ŝvebu por antaŭrigardi · Klaku por apliki
+1312	Angulaj citiloj
+1313	Intertitolo
+1314	Kolormarko
+1315	Blua
+1316	Verda
+1317	Sen kolormarko
+1318	Rozkolora
+1319	Flava
+1320	{0}\n\nIdentigilo: {1}\nKlaso: {2}
+1321	Pliigi {0}
+1322	Rekta enlinia formatigo forigita en la aktiva malneto.
+1323	Enlinia formatigo kopiita. Elektu la celan tekston kaj uzu Apliki kopiitan enlinian formatigon.
+1324	Enlinia formatigo ĝisdatigita en la komuna malneto. Malfari disponeblas; apliku por enskribi en la revizion.
+1325	 · elemento {0}
+1326	Enigu Unikodan kodpunkton, kiun XHTML povas konservi.
+1327	[nevidebla]
+1328	Kunigi verŝajnajn OCR-linisaltojn
+1329	Lasi ekzistantan markon
+1330	Maldekstra deŝovo
+1331	La linia interspaco de la elektitaj alineoj estis ŝanĝita · Malfari restaŭras ĝin
+1332	Duobla
+1333	Unuobla
+1334	Subaj/supraj citiloj
+1335	Administri stilojn
+1336	Miksita
+1337	{0} — miksita: {1}
+1338	Modifi {0}…
+1339	Modifi stilon
+1340	La neuzata nomita stilo estis forigita. Malfari disponeblas.
+1341	{0} estis ĝisdatigita laŭ la elektaĵo. Sendependa loka formatigo restas. Malfari disponeblas.
+1342	 · neniu nomita klaso
+1343	Neniu alineo elektita.
+1344	La libro havas neniujn neuzatajn uzantajn stilojn.
+1345	Ligendaj vortoj, apartigitaj per komoj
+1346	NFC · Kunmeti signojn
+1347	NFD · Malkunmeti signojn
+1348	Normaligi malkunmetitajn kromsignojn (NFC)
+1349	Inkluzivi nerompeblajn spacojn
+1350	Lasi nerompeblajn spacojn
+1351	Nedevigaj laŭliteraj substituoj, po unu en linio: malnova => nova. La reguloj ruliĝas laŭvice kaj ekzakte distingas usklecon. Normaligo de kromsignoj neniam divenas mankantajn kromsignojn.
+1352	Laŭliteraj OCR-substituoj
+1353	Poste
+1354	Optimumigo de stiloj aplikita. Dosieroj: {0}. Malfari disponeblas.
+1355	Antaŭe
+1356	Singarda purigo
+1357	Unuigi generitan formatigon
+1358	Tuta EPUB
+1359	Antaŭrigardu la purigon de generitaj stiloj en la elektita amplekso. Aŭtoraj stiloj, semantiko kaj teksto restas. Necertaj okazoj estas preterpasataj. La reĝimo de restrukturado proponas nomitajn stilojn kaj ĉiam petas aprobon.
+1360	Reĝimo de optimumigo
+1361	Preparado de antaŭrigardo de la optimumigo…
+1362	Trarigardu la precizajn proponitajn ŝanĝojn de la fonto. Nuligi lasas la revizion senŝanĝa. Apliki enskribas ĉion kune; Malfari restaŭras la antaŭan revizion.
+1363	Sugestoj por restrukturado
+1364	Elektu ripetitan alinean ŝablonon kaj aprobu la nomon de ĝia nova stilo. La antaŭrigardo montras ĝian komunan CSS kaj la precizajn ŝanĝojn de XHTML. Importita CSS restas netuŝita. La apliko kreas unu nuligeblan paŝon.
+1365	Amplekso
+1366	Nomo por la aprobita stilo
+1367	Forigitaj ecoj: {0} · Forigitaj elementoj span: {1} · Kunfanditaj elementoj span: {2} · Forigitaj neuzataj reguloj: {3} · Unuigitaj ŝablonoj: {4} · Preterpasitaj: {5}
+1368	La elektitaj alineoj nun komencas novan paĝon en paĝigaj legiloj; Malfari forigas la salton.
+1369	La elektitaj alineoj estis ĝisrandigitaj per reuzebla CSS-klaso · Malfari restaŭras ilin
+1370	La ŝanĝo de la alineo ne povis esti aplikita: {0}
+1371	Alineostilo aplikita · reuzebla CSS · Malfari disponeblas
+1372	Alineostiloj
+1373	Marko de alineo
+1374	La marko de la elektitaj alineoj estis ŝanĝita · Malfari restaŭras ĝin
+1375	Preparado de antaŭrigardo de korektoj…
+1376	Antaŭrigardi korektojn
+1377	Heredita de {0}: {1}
+1378	Agordita ĉe ĉi tiu elemento mem (atributo style): {0}. Ĝi superregas la stilojn de la elemento.
+1379	Agordita de {0} en {1}, linio {2}: {3}
+1380	{0} … {1}   {2}
+1381	Citiloj enmetitaj.
+1382	Citila konvencio
+1383	Anglaj duoblaj
+1384	Anglaj unuoblaj
+1385	Angulaj citiloj
+1386	Subaj-supraj (centreŭropaj)
+1387	Subaj-supraj (serbaj, germanaj)
+1388	Inversaj angulaj citiloj
+1389	Unuoblaj angulaj citiloj
+1390	Rektaj duoblaj
+1391	Rektaj unuoblaj
+1392	Uzi la konvencion de la lingvo
+1393	Forigi nedevigajn dividstrekojn
+1394	Forigi nedevigajn dividstrekojn
+1395	Forigi
+1396	Renomi dezajnon
+1397	La dezajno retenas siajn identecon, stilojn kaj aplikan staton; la kolorpaletro de la libro ne ŝanĝiĝas.
+1398	Renomi la dezajnon “{0}”
+1399	Renomi {0}
+1400	Renomi
+1401	La nova nomo nur ŝanĝas, kiel BookProof montras la stilon. Ĝia selektilo {0} kaj ĉiu referenco al ĝi en la libro restas senŝanĝaj.
+1402	Anstataŭigi rektajn citilojn
+1403	Libra dezajno
+1404	Libraj dezajnoj
+1405	Krei stilon laŭ elektaĵo
+1406	Defaŭlta
+1407	Eksporti stilbibliotekon
+1408	Importi stilbibliotekon
+1409	Kunfandi similajn stilojn
+1410	Pliaj stiloj
+1411	Pliaj libraj dezajnoj
+1412	Ruĝa
+1413	Forigi neuzatajn stilojn
+1414	Anstataŭigi stilon
+1415	Dekstra deŝovo
+1416	Konservi aktualan dezajnon kiel etoson…
+1417	Konservi stilon
+1418	Konservita stilo: {0} · {1} · reuzebla CSS
+1419	Elektu alineon en Dezajno aŭ metu la kursoron de Kodo en alineon.
+1420	Unue elektu alineon en la aktiva fonto.
+1421	{0} · alineo {1}{2}{3}
+1422	{0} · elektitaj alineoj: {1}
+1423	Elektita teksto
+1424	[nedeviga dividstreko]
+1425	Spaco poste
+1426	Spaco antaŭe
+1427	La stilo {0} estis kreita kun la selektilo {1}; apliku ĝin el la galerio.
+1428	Ecoj deklaritaj de ĉi tiu stilo: {0}. Hereditaj de la libro: {1}.
+1429	La nova stilo {0} komenciĝas el {1}. Marku la lokajn ecojn, kiujn ĝi difinu; la elektitaj alineoj kaj la aliaj stiloj restas senŝanĝaj.
+1430	Varianto de {0}
+1431	Importi
+1432	Aldoni
+1433	{0} — kolizias kun {1}
+1434	Aldoni kiel kopion
+1435	Ĉiu difino estas kontrolata, antaŭ ol io ŝanĝiĝas. Koliziaj difinoj komence estas kopioj kun nova klaso, do ekzistantaj stiloj restas; Anstataŭigi retenas la ekzistantan klason kaj ĝiajn referencojn. La importo estas unu nuligebla paŝo.
+1436	Anstataŭigi la ekzistantan difinon
+1437	Preterpasi
+1438	Aperoj de {0}
+1439	Klasoj
+1440	Efiko ĉe la unua uzo
+1441	La libro havas neniujn klasojn.
+1442	Trovi aperojn…
+1443	Iri al unua uzo
+1444	Ĉiu klaso de la libro: de kie ĝi venas, la reguloj, kiuj nomas ĝin, kiom ofte ĝi estas uzata kaj kion ĝi faras ĉe sia unua uzo.
+1445	Modifi difinon…
+1446	Neniu stilfolio de la libro difinas ĉi tiun klason.
+1447	La stilkatalogo havas neniun stilon por ĉi tiu klaso, do ĝi estas redaktata en sia stilfolio.
+1448	Neniu elemento portas ĉi tiun klason, do ĝi havas neniun montreblan efikon.
+1449	Malfermi regulon
+1450	{0} estis malfermita el la inventaro de klasoj.
+1451	{0} havas eraron aŭ ŝanĝiĝis, post kiam la klasoj estis legitaj, do nenio estis malfermita.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Legado de la klasoj de la libro…
+1454	{0} · uzoj: {1} · dokumentoj: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · en {3}
+1457	Reguloj, kiuj nomas la klason
+1458	Eksporti
+1459	Markitaj difinoj estas skribataj kun siaj selektiloj, unuoj kaj CSS-valoroj en versihavan bibliotekon, kiun aliaj libroj povas importi. La libro ne ŝanĝiĝas.
+1460	Stildifinoj eksportitaj al {1}: {0}.
+1461	Kunfandi
+1462	Stiloj, kiuj difinas la saman markon kun la samaj ecoj, estas komence markitaj. Intertitoloj, citaĵoj kaj aliaj roloj restas apartaj, krom se vi markas ilin.
+1463	Stiloj por kunfandi en ĝin
+1464	Referencoj, kiuj moviĝas al la restanta stilo: {0}; difinoj, kiuj forlasas la katalogon: {1}.
+1465	Restanta stilo
+1466	Nomo
+1467	Ankoraŭ ne uzata en ĉi tiu libro.
+1468	CSS de libro
+1469	Enkonstruita stilo
+1470	Rekta formatigo
+1471	Nomita stilo
+1472	Ne difinita
+1473	{0} ¶
+1474	Antaŭrigardo de stilo
+1475	La stilo estis renomita al {0}; ĝia selektilo {1} ne ŝanĝiĝis.
+1476	Referencoj de {1} anstataŭigitaj per {2}: {0}; Malfari restaŭras ilin.
+1477	Anstataŭigi
+1478	Aktuala dokumento ({0})
+1479	Nur la klaso de la elektita stilo ŝanĝiĝas ĉe ĉiu trafita elemento. Aliaj klasoj, enliniaj stiloj kaj lokaj superregoj restas, kaj la anstataŭigo estas unu nuligebla paŝo.
+1480	Trafitaj elementoj
+1481	Restas: {0} · alineo {1} · <{2}> {3} (la anstataŭa stilo bezonas alian markon)
+1482	Anstataŭigi stilon
+1483	Anstataŭigotaj referencoj: {0}; restantaj: {1}.
+1484	Per stilo
+1485	{0} (la aktuala stilo uzas {1})
+1486	Ĝisdatigi la komunan stilon {0} ({1}) laŭ la elektitaj alineoj ({2}). En la tuta libro uzas ĝin elementoj ({3}). Nur markitaj lokaj ecoj estas transprenataj; miksitaj kampoj postulas eksplicitan valoron. Sendependaj lokaj superregoj restas. Nuligi lasas la libron senŝanĝa.
+1487	La libro ŝanĝiĝis, dum la uzo de stiloj estis malfermita; malfermu Uzon de stiloj denove.
+1488	{0}: uzata en alineoj ({1})
+1489	Kalkulas ĉiun elementon de la aplikita libro, kiu portas la klason de iu stilo, ankaŭ enliniajn uzojn kaj elementojn kun pluraj klasoj. Alineo sen stilklaso uzas la defaŭltan stilon de sia marko.
+1490	Ĉi tiu stilo ne estas uzata en la libro.
+1491	{0} — uzoj: {1}
+1492	La uzo de la stilo en {0}, alineo {1}, estis malfermita.
+1493	{0} · alineo {1} · <{2}> {3}
+1494	Elementoj, kiuj uzas ĝin en ĉi tiu libro: {0}; konservo ŝanĝas ĉiujn.
+1495	Stildifinoj importitaj el {1}: {0}; Malfari forigas ilin.
+1496	Stiloj kunfanditaj en {1}: {0}; movitaj referencoj: {2}; Malfari restaŭras ilin.
+1497	La juĝo de gusto\nNomita stilo tenas vian libron unueca.
+1498	{0} → {1} · {2}
+1499	Ŝanĝoj okazas nur post Antaŭrigardi kaj Apliki. Elektu lingvon por la reguloj pri citiloj, ligado de vortoj kaj OCR; teksto markita per alia lingvo restas netuŝita. Teksto sen lingvomarko uzas la elektitan lingvon. La angla, serba, germana kaj franca havas defaŭltajn citilajn konvenciojn. Kodo, referencoj kaj markoj estas protektataj.
+1500	Lingvokodo

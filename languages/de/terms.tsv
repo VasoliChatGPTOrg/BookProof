@@ -1,0 +1,282 @@
+Original	Original
+Revision	Revision
+Draft	Entwurf
+Comparison	Vergleich
+Changes	Änderungen
+Correction	Korrektur
+Reviewed	Geprüft
+Synchronization	Synchronisierung
+Code	Code
+Design	Design
+Split	Geteilt
+Workspace	Arbeitsbereich
+Panels	Bedienfelder
+Inspector	Inspektor
+Recovery versions	Wiederherstellungsversionen
+Annotations	Annotationen
+Highlight	Markierung
+Bookmarks	Lesezeichen
+Ink	Freihand
+OCR	OCR
+Scan	Scan
+Source coordinates	Quellkoordinaten
+Rules	Regeln
+Dry run	Probelauf
+Accept	Annehmen
+Reject	Ablehnen
+Soft hyphen	Bedingtes Trennzeichen
+Contents	Inhalt
+Index	Register
+Manifest	Manifest
+Reading order (spine)	Lesereihenfolge (Spine)
+Page list	Seitenliste
+Page marker	Seitenmarke
+Page break	Seitenumbruch
+Metadata	Metadaten
+Resources	Ressourcen
+Anchor	Anker
+Footnote	Fußnote
+Endnote	Endnote
+Caption	Beschriftung
+Heading	Überschrift
+Styles	Formate
+Theme	Farbschema
+Proofing	Textprüfung
+Spelling	Rechtschreibung
+Grammar	Grammatik
+Dictionary	Wörterbuch
+Suggestion	Vorschlag
+Validation	Validierung
+Findings	Befunde
+Problems	Probleme
+Citations	Zitationen
+Bibliography	Literaturverzeichnis
+References	Literaturangaben
+Locator	Fundstelle
+Citation style	Zitierstil
+edition	Auflage
+Print profile	Druckprofil
+Preflight	Preflight
+Imposition	Ausschießen
+Signature 16	16-seitiger Falzbogen
+Bleed	Anschnitt
+Crop marks	Schnittmarken
+Gutter	Bundsteg
+Creep per sheet	Bundzuwachs je Bogen
+Running header	Kolumnentitel
+Duplex	Duplex
+Booklet	Broschüre
+Hyphenation	Silbentrennung
+Minimum widow lines	Mindestzeilen (Hurenkinder)
+Minimum orphan lines	Mindestzeilen (Schusterjungen)
+PDF outline / bookmarks	PDF-Gliederung/Lesezeichen
+Transliteration	Transliteration
+Accessibility	Barrierefreiheit
+Image without alternative text	Bild ohne Alternativtext
+Text with too little contrast	Text mit zu geringem Kontrast
+Language	Sprache
+Open	Öffnen
+Save	Speichern
+Save as	Speichern unter
+Close	Schließen
+Cancel	Abbrechen
+Apply	Anwenden
+OK	OK
+Yes	Ja
+No	Nein
+Insert	Einfügen
+Delete	Löschen
+Remove	Entfernen
+Replace	Ersetzen
+Edit	Bearbeiten
+Add	Hinzufügen
+Undo	Rückgängig
+Redo	Wiederholen
+Copy	Kopieren
+Cut	Ausschneiden
+Paste	Einfügen
+Find	Suchen
+Search	Suchen
+Filter	Filtern
+Select	Auswählen
+Choose	Auswählen
+Show	Anzeigen
+Hide	Ausblenden
+Move up	Nach oben
+Move down	Nach unten
+Rename	Umbenennen
+Discard	Verwerfen
+Restore	Wiederherstellen
+Reset	Zurücksetzen
+Refresh	Aktualisieren
+Update	Aktualisieren
+Import	Importieren
+Export	Exportieren
+Preview	Vorschau
+Print	Drucken
+Publish	Veröffentlichen
+Run	Ausführen
+Stop	Stoppen
+Continue	Fortfahren
+Retry	Erneut versuchen
+Browse	Durchsuchen
+New	Neu
+Duplicate	Duplizieren
+Merge	Zusammenführen
+Undock	Abdocken
+Zoom	Zoom
+Settings	Einstellungen
+Preferences	Einstellungen
+Options	Optionen
+Default	Standard
+Custom	Benutzerdefiniert
+Automatic	Automatisch
+None	Keine
+All	Alle
+Current	Aktuell
+Previous	Vorherige
+Next	Nächste
+First	Erste
+Last	Letzte
+File	Datei
+Folder	Ordner
+Path	Pfad
+Document	Dokument
+Book	Buch
+Project	Projekt
+Edition	Ausgabe
+Chapter	Kapitel
+Section	Abschnitt
+Page	Seite
+Paragraph	Absatz
+Sentence	Satz
+Word	Wort
+Character	Zeichen
+Line	Zeile
+Column	Spalte
+Row	Zeile
+Cell	Zelle
+Table	Tabelle
+List	Liste
+Image	Bild
+Cover	Cover
+Link	Link
+Target	Ziel
+Label	Bezeichnung
+Note	Anmerkung
+Marker	Marke
+Selection	Auswahl
+Caret	Textcursor
+Range	Bereich
+Block	Block
+Element	Element
+Attribute	Attribut
+Property	Eigenschaft
+Value	Wert
+Class	Klasse
+Tag	Tag
+Selector	Selektor
+Style sheet	Stylesheet
+Source	Quelle
+Text	Text
+Font	Schriftart
+Size	Größe
+Spacing	Abstand
+Margin	Rand
+Indent	Einzug
+Alignment	Ausrichtung
+Colour	Farbe
+Border	Rahmen
+Layout	Layout
+Panel	Bedienfeld
+Tab	Tab
+Window	Fenster
+Dialog	Dialogfeld
+Ribbon	Menüband
+Toolbar	Symbolleiste
+Status bar	Statusleiste
+Button	Schaltfläche
+Field	Feld
+Shortcut	Tastenkombination
+Command	Befehl
+View	Ansicht
+Theme	Farbschema
+Light	Hell
+Dark	Dunkel
+High contrast	Hoher Kontrast
+Error	Fehler
+Warning	Warnung
+Message	Meldung
+Valid	Gültig
+Invalid	Ungültig
+Unsaved	Nicht gespeichert
+Saved	Gespeichert
+Applied	Angewendet
+Pending	Ausstehend
+Missing	Fehlt
+Empty	Leer
+Unknown	Unbekannt
+Available	Verfügbar
+Unavailable	Nicht verfügbar
+Read only	Schreibgeschützt
+Printer	Drucker
+Paper	Papier
+Sheet	Bogen
+Header	Kopfzeile
+Footer	Fußzeile
+Outline	Gliederung
+Profile	Profil
+Reader	Leser
+Editor	Editor
+Author	Autor
+Title	Titel
+Publisher	Verlag
+Year	Jahr
+Language	Sprache
+Library	Bibliothek
+Collection	Sammlung
+Record	Datensatz
+Item	Eintrag
+Identifier	Kennung
+API key	API-Schlüssel
+Account	Konto
+Password	Passwort
+Rule	Regel
+Pattern	Muster
+Regular expression	Regulärer Ausdruck
+Match	Treffer
+Replacement	Ersetzung
+History	Verlauf
+Version	Version
+Backup	Sicherung
+Report	Bericht
+Result	Ergebnis
+Quotation marks	Anführungszeichen
+Dash	Strich
+Superscript	Hochgestellt
+Subscript	Tiefgestellt
+Bold	Fett
+Italic	Kursiv
+Underline	Unterstrichen
+! commands	Infinitive at the end: „Datei öffnen“, „Entwurf anwenden“. Never an imperative on a button
+! address	Sie, in full sentences only: „Wählen Sie einen Absatz aus.“ Short hints may use the bare infinitive
+! quotation marks	„…“, inside them ‚…‘. English straight quotes '{0}' in messages also become „{0}“
+! names of commands in a sentence	In quotation marks: „Rückgängig“ nimmt den Schritt zurück. Views stay without: in Design, in Code
+! numbers	Noun, colon, number: „Entwürfe: {0}“. A participle goes before the noun: „Geänderte Dokumente: {0}“
+! compounds	Hyphen with foreign abbreviations and names: EPUB-Datei, CSS-Regel, Revisions-EPUB, XHTML-Dokument. Never a space
+! gender	das EPUB (des EPUB, die EPUBs), das PDF, das Manifest, der Spine, das Tag, der Link, der Scan, das Design, das Cover
+! dash	Range dash – without spaces, sentence dash – with spaces. No em dash in prose
+! style (formatting)	Format, as in InDesign: Absatzformat, Zeichenformat, benanntes Format. The file format is „Dateiformat“. Formatting = Formatierung
+! CSS style	style attribute = style-Attribut, inline style = Inline-Stil, stylesheet = Stylesheet
+! theme	Theme of the program = Farbschema. Book theme and book design = Buchdesign
+! source	HTML text = Quelltext; compared or cited work = Quelle; source line = Quelltextzeile
+! note	Footnotes and endnotes together = Anmerkung(en); what a reader writes = Notiz
+! highlight	Noun Markierung, verb Markieren. Selected text is „ausgewählt“, never „markiert“
+! reference	Reference inside the book (link, ID) = Verweis; record of a source = Literaturangabe; reference source of a comparison = Vergleichsquelle
+! apply and commit	Apply = Anwenden; unapplied = nicht angewendet; committed = übernommen
+! undo	„… ; „Rückgängig“ nimmt ihn zurück“ / „kann rückgängig gemacht werden“
+! review	Prüfen, Prüfung; validate = Validieren; audit of accessibility = Barrierefreiheitsprüfung
+! pane	Bereich; panel = Bedienfeld; tab = Tab; dock = andocken, undock/float = abdocken
+! retained	bleibt erhalten; discard = verwerfen; stale = veraltet; pending = ausstehend
+! spine	Spine-Dokument, im Spine; for the reader „Lesereihenfolge“
+! package	Paket, Paketdokument; content document = Inhaltsdokument; navigation document = Navigationsdokument

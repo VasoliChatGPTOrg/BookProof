@@ -1,0 +1,300 @@
+601	Nurlega · Nevalida fonto
+602	{0} — en ĉi tiu libro
+603	{0} — ĝenerala CSS-familio
+604	{0} — ne instalita
+605	Nur la aktiva libra fonto. Vidaj rastrumeroj regas la geometrion de la legado, ne la presitajn paĝetikedojn aŭ la eksportitan CSS.
+606	Apliki vidon
+607	Tiparo de libro
+608	EPUB-tipografio
+609	Malsupra marĝeno
+610	Centre
+611	Kodo super Dezajno
+612	Preferoj de Kodo kaj Dividita
+613	Kodo apud Dezajno
+614	Tipargrando de kodo
+615	Tipargrando de kodo · aktiva rimedo
+616	Skalo de kodo (%) · multiplikas la zomon de la dokumento
+617	Skalo de kodo en procentoj
+618	CSS-koloro (#RRGGBB)
+619	Preferoj de dokumentvido
+620	Ĉiu marĝeno devas esti maksimume 30% de la koncerna dimensio de la papero.
+621	Ebligi faldadon de XML/CSS
+622	Sekvi CSS de libro
+623	Tiparo
+624	Kolormarki kongruajn XML-markojn / CSS-krampojn
+625	Kolumnoj de deŝovo · Tab / Shift+Tab redaktas la malneton
+626	Ĝisrandigi ambaŭflanke
+627	Egallarĝa
+628	Neŭtrala lingvokontrolo
+629	Nedeviga liniomapo por ĉi tiu rimedo. Klaku aŭ uzu la sagoklavojn por navigi tra fontlinioj sen ŝanĝi tekston.
+630	Alto de papero
+631	Larĝo de papero
+632	Tipografio
+633	Tiparo por legado
+634	Marĝenoj por legado
+635	Egallarĝa
+636	Leganto elektas la grandon, la interspacon kaj la larĝon de la teksto sen ŝanĝi eĉ unu bajton de la libro.
+637	1 Piednoto estas kompostita pli malgrande ol la ĉefa teksto.
+638	Dua alineo montras la spacon inter alineoj kaj kiel la linioj rompiĝas ĉe la elektitaj larĝo kaj ĝisrandigo.
+639	La mezuro de paĝo
+640	Senserifa
+641	Sepia
+642	Serifa
+643	Agordoj de legado
+644	Zomo de legado (%)
+645	Adapti paperon al larĝo de panelo
+646	Adapto faldas la tekston ene de la panelo. Fiksa larĝo de papero ebligas horizontalan rulumadon. Kodo kaj PDF retenas siajn proprajn aranĝojn.
+647	Restarigi paperon kaj zomon
+648	Stilo de legado
+649	Senserifa
+650	Serifa
+651	Montri gvidliniojn de deŝovo
+652	Montri superrigardon de fonto
+653	Montri superrigardon de fonto (liniomapo)
+654	Dividita aranĝo
+655	Dividita aranĝo · aktiva libra fonto
+656	Supra marĝeno
+657	Maksimuma larĝo de teksto (px)
+658	Uzi la samajn tiparon, zomon kaj kolumnan larĝon en ambaŭ paneloj de Dezajno. Punktitaj marĝenoj markas enhavon sen paro. Spacoj vicigas la sekvan fidindan kongruon. La stiloj de la libro kaj la PDF retenas siajn proprajn agordojn.
+659	Tipargrando (pt)
+660	Agordoj de unueca tipografio
+661	Unuoj
+662	Uzi spacojn por deŝovo
+663	Vidaj rastrumeroj
+664	Vidprefero: {0}
+665	Faldi fontliniojn
+666	Zomo
+667	Ĉi tiu elektaĵo devas resti en unu XHTML-rimedo.
+668	Desegnado estas ŝaltita: desegnu ie ajn sur la paĝo en Dezajno. Elektu la ilon denove por elekti tekston kiel kutime.
+669	La skrapilo estas ŝaltita: klaku strekon en Dezajno aŭ ŝovu trans pluraj por tute forviŝi ilin. Elektu la skrapilon denove por ĉesi.
+670	Desegnado estas malŝaltita; la musmontrilo elektas tekston.
+671	Ĉi tie estas neniu inkostreko por forviŝi.
+672	Unu inkostreko estis aldonita; la libro ne ŝanĝiĝis.
+673	Unu inkostreko estis forviŝita.
+674	Fermi duan vidon
+675	La dua vido estas fermita.
+676	{0} estas montrata en dua vido de la sama malneto.
+677	Neniu dokumento estas dividita.
+678	Dua vido
+679	Kodo
+680	Dezajno
+681	Dua vido: {0}
+682	Dua vido: {0} {1}, sama malneto
+683	Elektu malfermitan dokumenton de la libro por dividi ĝin.
+684	Ŝargado de antaŭrigardo…
+685	Antaŭrigardo de {0}
+686	La elektita ŝanĝo estas trovita · nur aktiva panelo
+687	La elektita ŝanĝo estas trovita · Ŝlosita grupo
+688	La malnetoj de la revizio estas konservitaj; apliku aŭ forĵetu ilin antaŭ ol trovi aplikitajn ŝanĝojn
+689	{0}: neniu videbla tekstankro
+690	PDF: neniu trovita paĝankro por ĉi tiu ŝanĝo
+691	{0}: la elektaĵo daŭras preter ĉi tiu fonta intervalo
+692	Kopii elektitan tekston
+693	La dokumento ŝanĝiĝis en alia vido; remalfermu ĉi tiun alineon antaŭ ol redakti.
+694	{0} · La antaŭrigardo montras la lastan validan XHTML. Korektu la erarojn en la fonto por daŭrigi la redaktadon en Dezajno.
+695	Nurlega originalo · {0}. Elektu tekston por kopii ĝin per {1} aŭ per la kunteksta menuo. La enhavo de la libro ne redakteblas ĉi tie.
+696	Elekti alineon
+697	Aktiva dokumento.
+698	{0} · {1}
+699	Fermi {0}
+700	Fermi dokumenton
+701	Fermi dokumenton {0} {1}
+702	Fermo de dokumento nuligita.
+703	Fermo de dokumento malsukcesis: {0}
+704	Fermi aliajn
+705	Fermita: {0} · EPUB-rimedo konservita
+706	Malfiksi
+707	Nevalida neaplikita malneto. Korektu la fonton antaŭ Apliki, Konservi aŭ Eksporti.
+708	Maksimumigi redaktilon
+709	Movi langeton maldekstren
+710	Movi langeton dekstren
+711	{0} estis movita al langeto {1} · malnetoj konservitaj
+712	Alpinglita.
+713	Nurlega. Elektu kaj kopiu tekston.
+714	Montri en Rimedoj
+715	Dividi malsupren
+716	Dividi dekstren
+717	{0} estas alpinglita ĉe la komenco de siaj langetoj
+718	{0} ne plu estas alpinglita
+719	La dokumento ŝanĝiĝis, dum la demando pri fermo estis malfermita. La fermo estis nuligita.
+720	La projekto ne estis plene konservita. La dokumento restas malfermita.
+721	Neaplikita malneto. Apliki ĝisdatigas la libron; Konservi ankaŭ konservas la projekton.
+722	Depingli langeton
+723	Atendu la aktualan operacion pri dokumento aŭ dosiero.
+724	Redaktebla. Neniu neaplikita malneto.
+725	Dezajno montras la lastan validan XHTML · nevalida Kodo: {0}
+726	La nevalida malneto estas konservita. Dezajno ne povas anstataŭi ĝin; korektu Kodon aŭ eksplicite forĵetu la malneton.
+727	Ĝisdatigo de la antaŭrigardo de Dezajno…
+728	 · Helpa HTML · ekster la legordo
+729	 · Ĉapitra limo
+730	Elektu dokumenton
+731	AKTUALA EPUB
+732	Aktuala EPUB
+733	Neniu dokumento malfermita. Elektu rimedon el Libro.
+734	Ne ŝargita: {0}
+735	Malfermi {0}
+736	ORIGINALA EPUB
+737	ORIGINALA OCR
+738	originalo
+739	Limo de rimedo, {0}: {1}
+740	revizio
+741	 · Fonta dokumento
+742	Aktiva vido.
+743	 (aktiva)
+744	Montri la aktualan rimedon kiel fontkodon.
+745	Antaŭrigardi la libron kun subtenataj tipografio kaj koloroj. Malfermu Kodon aŭ Dividitan por la plenaj XHTML kaj CSS. La skriptoj de la libro restas senefikaj en Dezajno.
+746	 Unue elektu HTML-rimedon.
+747	Montri ligitajn Kodon kaj Dezajnon por la aktuala HTML.
+748	Vido {0}{1}
+749	{0}{1} Ŝanĝo de vido konservas malnetojn.{2}
+750	{0}: HTML-fonto ne disponeblas ({1})
+751	{0}: plej proksima kongrua tekstlimo
+752	{0}: nevalida malneto de Kodo konservita
+753	Ŝaltu al Dezajno aŭ Dividita por montri limojn de blokoj.
+754	Fermi langeton de aktuala dokumento
+755	Preferoj de la vidoj Kodo kaj Dividita ĝisdatigitaj
+756	Vido Kodo: HTML XML CSS
+757	Kompari legas tutajn librojn trans limoj de XHTML-dosieroj. Ŝaltu al Redakti por vidi nur la aktualan HTML-rimedon.
+758	Kontinua aranĝo
+759	Aktuala HTML-dosiero
+760	Vido Dezajno · XHTML-antaŭrigardo
+761	Ŝaltu al Dezajno aŭ Dividita por montri rektan formatigon.
+762	Papero kaj zomo de la dokumento restarigitaj
+763	Preferoj de dokumentvido ĝisdatigitaj · enhavo de la EPUB ne ŝanĝita
+764	Vido de tuta EPUB
+765	Formatigaj signoj
+766	Formatigaj signoj kaŝitaj; enhavo de la libro ne ŝanĝita.
+767	Formatigaj signoj montrataj; enhavo de la libro ne ŝanĝita.
+768	Movi langeton de aktuala dokumento maldekstren
+769	Movi langeton de aktuala dokumento dekstren
+770	Movu langeton nur inter nealpinglitaj pozicioj.
+771	Sekva dokumentlangeto
+772	Markoj de OCR-diferencoj montras la komparon; ŝaltu al Kompari.
+773	Ŝaltu al Dezajno aŭ Dividita por montri markojn de OCR-diferencoj.
+774	Malfermu alian dokumenton por ŝanĝi langeton.
+775	Kaŝi paĝosaltojn
+776	Paĝosaltoj kiel simplaj linioj
+777	Paĝosaltoj kiel zigzagaj linioj
+778	Paĝoj
+779	Paĝoj disponeblas en la vido Dezajno aŭ Dividita. Kodo uzas kontinuajn fontliniojn.
+780	Alpingli langeton
+781	Antaŭa dokumentlangeto
+782	Restarigi paperon kaj zomon de dokumento
+783	Unue elektu libran fonton.
+784	Unue elektu tekstan rimedon de la libro.
+785	Elektu EPUB-fonton por ŝanĝi ĝian redaktilon aŭ la prezenton de la dokumento. PDF havas siajn proprajn paĝregilojn.
+786	Unue elektu HTML/XHTML-dokumenton de la libro.
+787	Unue elektu HTML/XHTML-fonton de la libro.
+788	Elektu malfermitan dokumenton de la libro por fermi ĝin.
+789	Elektu malfermitan dokumenton de la libro por ŝanĝi ĝian lokon.
+790	Linifaldo
+791	Vido Dividita: Kodo kaj Dezajno
+792	La mezurilo disponeblas en Dezajno aŭ Dividita.
+793	Ŝalti aŭ malŝalti dokumentmezurilon
+794	Uzu Dezajnon aŭ Dividitan en libra fonto.
+795	Blankspaco
+796	Blankspaco kaŝita; enhavo de la libro ne ŝanĝita.
+797	Blankspaco montrata; enhavo de la libro ne ŝanĝita.
+798	Mankas datumoj de la libro por antaŭrigardo.
+799	──── {0} · Ĉapitra limo ────
+800	{0} estas montrata en sia propra fenestro.
+801	{0} denove estas en la dokumentpanelo.
+802	{0} estas montrata en sia propra fenestro. Refiksi revenigas ĝin ĉi tien.
+803	Neniu dokumento estas en propra fenestro.
+804	Refiksi
+805	Ŝovu sur la dokumentlangetojn por revenigi la dokumenton en la panelon
+806	Elektu malfermitan dokumenton de la libro por malfiksi ĝin.
+807	{0} · {1}{2} · loko elektita
+808	Ĉi tiu elemento havas neniun videblan blokon en Dezajno. Uzu Kodon por rigardi ĝian fonton.
+809	Ŝalti aŭ malŝalti ligitan rulumadon de Kodo kaj Dezajno
+810	Rulumado de Kodo kaj Dezajno estas ligita por ĉi tiu fonto
+811	Kodo kaj Dezajno rulumiĝas sendepende por ĉi tiu fonto
+812	Uzu Dividitan en libra fonto por ligi ĝiajn vidojn Kodo kaj Dezajno.
+813	Kodo
+814	Dezajno
+815	Neniu dokumento elektita
+816	Dividita
+817	Elektu tekston en Kodo aŭ Dezajno por kopii aŭ eltondi ĝin.
+818	Malfermu la alineon por redaktado, aŭ uzu Kodon, por eltondi tekston.
+819	La elektita teksto estis eltondita en la tondujon.
+820	La elektita teksto estis kopiita en la tondujon.
+821	Tondujo
+822	Enhavo
+823	Hejmo
+824	Paĝomarkilo
+825	Alglui kiel simplan tekston
+826	Alglui speciale…
+827	Formatkopiilo
+828	Malpliigi deŝovon
+829	Pliigi deŝovon
+830	Antaŭe…
+831	Poste…
+832	Interspaco de alineoj
+833	Ecoj de bloko
+834	Ĝisdatigi laŭ elektaĵo
+835	Aktiva stilo
+836	Galerio de stiloj
+837	Modifi
+838	Trovi aperojn
+839	Difinoj
+840	Kunfandi similajn
+841	Anstataŭigi
+842	Forigi neuzatajn
+843	Uzo de stiloj
+844	Optimumigo
+845	Biblioteko
+846	Galerio de libraj etosoj
+847	Apliki etoson
+848	Ecoj de etoso
+849	Difinoj de etoso
+850	Importi etoson
+851	Eksporti etoson
+852	Enmeti tabelon…
+853	El tondujo
+854	Unikodo…
+855	Simbolo
+856	Enmeti markilon
+857	Aŭtomate pliigi
+858	Uzi PDF-paĝon…
+859	Ligiloj
+860	Agoj pri stiloj
+861	Inventaro de klasoj
+862	{0} jam ekzistas en ĉi tiu libro.
+863	Nova dokumento bezonas la finaĵon .xhtml.
+864	La NCX devas enhavi navigan mapon, antaŭ ol bibliografia ĉapitro povas esti ligita el ĝi.
+865	La kovrilo devas esti bildo JPEG, PNG, GIF, WebP aŭ SVG en ĉi tiu libro.
+866	Enigu titolon por la nova dokumento.
+867	Enigu dosiernomon sen dosierujoj, kun literoj, ciferoj, streketoj, substrekoj kaj punktoj.
+868	Enigu la presitan paĝetikedon.
+869	Enigu etikedon por la ero.
+870	Elektu la dokumenton aŭ fragmenton, al kiu la ero ligas.
+871	Lasu la finaĵon {0}, por ke la dosiero retenu sian tipon.
+872	Malfermu reviziitan EPUB por aldoni, renomi, forigi aŭ reordigi ĝiajn dosierojn.
+873	Malfermu reviziitan EPUB por redakti la metadatumojn de ĝia pakaĵo.
+874	Por aldoni paĝoliston necesas naviga dokumento kaj libro sen ekzistanta paĝigo.
+875	Paĝo {0} ne aplikeblas: {1}
+876	Paĝo {0} estas listigita pli ol unufoje.
+877	#{0} en {1} ne estas paĝomarkilo.
+878	{0} estas la celo de pli ol unu paĝo.
+879	Sekcia salto venas inter supranivelajn blokojn de la korpo, aŭ ĉe la komencon aŭ finon de tia bloko, kun enhavo ambaŭflanke.
+880	Metu la kursoron en alineon, intertitolon aŭ alian blokon, aŭ elektu plurajn, por movi ilin al alia dokumento.
+881	Ero {0} ({1}): {2}
+882	La ero estas pli ol unu nivelon pli profunda ol la ero antaŭ ĝi.
+883	{1} havas neniun elementon kun la identigilo {0}.
+884	{0}: “{1}” havas neniun identigilon por ligilo
+885	{0} ne estas enhavdokumento.
+886	{0} ne estas en la legordo, do legantoj ne povas atingi ĝin laŭvice.
+887	{0} ne povas moviĝi plu en la legordo.
+888	{0} havas sontavolon, kiu voĉlegas ĝian enhavon, do ĝia enhavo ne povas moviĝi al dokumento sen tiu sontavolo.
+889	{0} havas neniun korpon, kiu povus teni enhavon.
+890	{0} ne estas en la legordo.
+891	{0} estas la unua dokumento en la legordo.
+892	{0} estas la lasta dokumento en la legordo.
+893	{0} ne uzas {1}, kiun la enhavo de {2} bezonas por aspekti kaj funkcii same. Unue aldonu ĝin tie.
+894	{0} devas reteni almenaŭ unu blokon. Kunfandu la dokumentojn por movi ĉiujn.
+895	La prefikso {0} signifas ion alian en {1}, do ĉi tiu enhavo ne povas moviĝi tien.
+896	{0} apartenas al la EPUB-ujo kaj ne povas esti renomita aŭ forigita.
+897	Al {0} ankoraŭ montras referencoj ({1}), ekzemple el {2}. Unue ŝanĝu aŭ forigu tiujn referencojn.
+898	La dosieroj de la libro ŝanĝiĝis, antaŭ ol la operacio estis aplikita. Provu denove.
+899	{0} estas la naviga dokumento, kiun EPUB-3-libro bezonas.
+900	La naviga dokumento havas neniun elementon nav de tipo toc kun listo de eroj.

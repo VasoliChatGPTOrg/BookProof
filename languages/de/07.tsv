@@ -1,0 +1,300 @@
+1801	Keine passenden Befehle
+1802	Nach Befehl, Bedienfeld oder Format suchen…
+1803	Suchkategorien
+1804	Befehle suchen
+1805	Überall suchen
+1806	Eingabe öffnet das ausgewählte Ergebnis · die Kategorieleiste grenzt die Ergebnisse ein · Esc schließt
+1807	Keine passenden Ergebnisse
+1808	Text, Befehle, Überschriften, Dateien und Änderungen suchen…
+1809	Suchergebnisse
+1810	Suche läuft…
+1811	Mehrere Marken im Original-EPUB führen zu dieser physischen Seite; eine eindeutige Quellposition wird nicht angegeben.
+1812	Quelle {0}: {1}. {2}
+1813	Ref. {0}
+1814	Kanonische Referenzen an dieser Stelle (unabhängig von Quell- und Druckseiten): {0}
+1815	{0} · EPUB-S. wird ermittelt
+1816	EPUB-Position nicht verfügbar · ungültiger Code
+1817	EPUB-Position unbekannt
+1818	Die Position bezieht sich auf die letzte gültige Vorschau in Design; der zugehörige Code-Entwurf ist ungültig.
+1819	Ausgewählte physische PDF-Seite: {0} von {1}; im manuellen Modus kann sie unabhängig bleiben.
+1820	Keine Marke im Original-EPUB führt zu dieser physischen Seite.
+1821	Keine Marke einer gedruckten Seite im EPUB an dieser Stelle.
+1822	Keine Buchposition.
+1823	Öffnen Sie ein PDF als Vergleichsquelle.
+1824	Gedruckte Seitenbezeichnung im Original-EPUB: {0}; Quelle: {1}; Marke: {2}
+1825	Quelle im Original: {0}; unterstützter Absatz/Block: {1}.
+1826	¶{0}
+1827	Absatz unbekannt
+1828	EPUB-S. mehrdeutig
+1829	PDF nicht geladen
+1830	EPUB-S. nicht zugeordnet
+1831	PDF-Seite {0}/{1}
+1832	Physischer PDF-Index: {0} von {1}. {2}
+1833	Position konnte nicht ermittelt werden: {0}
+1834	Position nicht verfügbar
+1835	unbekannt
+1836	Gedruckte Seitenbezeichnung im EPUB: {0}; Marke: {1}.
+1837	Lesestelle {0}
+1838	Wählen Sie Text aus oder gehen Sie zu einem unterstützten Absatz.
+1839	Der Quelltextentwurf ist ungültig. Positionen gedruckter Seiten werden nicht aus seiner letzten gültigen Vorschau erraten.
+1840	In diesem Buch folgt kein weiterer Anmerkungsverweis.
+1841	In diesem Buch gibt es keinen früheren Anmerkungsverweis.
+1842	Anmerkungsverweis {0} von {1}
+1843	die zugehörige Anmerkung fehlt im Buch
+1844	Nächste Anmerkung
+1845	Vorherige Anmerkung
+1846	Anmerkungen anzeigen
+1847	Buchinhalt
+1848	Korrigieren oder verwerfen Sie den ungültigen Quelltextentwurf, bevor Sie zu einer Überschrift gehen. Die Gliederung beschreibt die letzte gültige Vorschau.
+1849	Diese Überschrift wurde geändert oder ist im aktuellen Entwurf mehrdeutig. Die Buchgliederung wurde aktualisiert; wählen Sie die aktuelle Überschrift erneut aus.
+1850	Die Änderung wird unter „Änderungen“ nicht mehr aufgeführt; suchen Sie erneut.
+1851	Dieses Ergebnis ist nicht mehr verfügbar; suchen Sie erneut.
+1852	Suche fehlgeschlagen: {0}
+1853	Aktuelles Dokument · wählen Sie zuerst Original oder Revision als Buchquelle aus. Im PDF ist keine Textsuche möglich.
+1854	Diese Ausgabe des Programms enthält die Suche nicht.
+1855	Revisions-EPUB · {0}
+1856	{0}: {1}
+1857	Ungültiger Quelltextentwurf; die Suche im dargestellten Text ist nicht verfügbar.
+1858	Die Suche im dargestellten Text erfordert HTML-/XHTML-Inhalt.
+1859	Revisions-EPUB · öffnen Sie zuerst eine Revision.
+1860	In dieser Ansicht gibt es keine Ersetzung, die rückgängig gemacht werden kann.
+1861	{0} · {1} · Zeile {2}
+1862	geladene Bücher
+1863	Das aktive Validierungsprofil lässt diese Fußnotenstruktur nicht zu.
+1864	Das aktive Validierungsprofil lässt die Elemente nicht zu, die ein Registereintrag benötigt.
+1865	Setzen Sie einen einzelnen Textcursor in den Text eines Absatzes, außerhalb eines vorhandenen Links, um eine Fußnote einzufügen.
+1866	Die Revision oder ihre Entwürfe wurden geändert, während die Fußnote vorbereitet wurde. Versuchen Sie es mit dem aktuellen Quelltext erneut.
+1867	Auf diese Anmerkung verweist nichts. Fügen Sie zuerst in Code einen gültigen Anmerkungsverweis hinzu.
+1868	Wählen Sie einen gültigen Anmerkungsverweis, einen Fußnotentext oder den zugehörigen Rücklink aus.
+1869	Ein Fußnotenlink muss auf eine eindeutige ID in einer lokalen XHTML-Ressource verweisen.
+1870	Geben Sie eine Verweisbezeichnung, den Fußnotentext und eine Bezeichnung für den Rücklink ein.
+1871	Die Revision enthält keine nummerierten Anmerkungsverweise, die neu nummeriert werden könnten.
+1872	Wählen Sie den Begriff für das Register aus.
+1873	Im Buch ist kein Registerbegriff ausgezeichnet.
+1874	Dem Renderer ist kein PDF zugewiesen.
+1875	Für das Anzeigebild des PDF kann kein Speicher reserviert werden.
+1876	Das Bild der PDF-Seite kann nicht decodiert werden.
+1877	Wählen Sie eine Marke einer gedruckten Seite im EPUB aus, ohne ein Dokument zu bewegen. „Anker setzen/aktualisieren“ verankert sie an der aktuellen physischen PDF-Seite.
+1878	Vorhandene Kalibrierungsanker des PDF
+1879	Ersatzversatz
+1880	PDF in Synchronisierungsgruppe aufnehmen
+1881	Kein PDF geladen.
+1882	Keine Quellseite ausgewählt
+1883	Optionale schreibgeschützte Vorschau der aktuellen physischen PDF-Seite. Klappen Sie sie für einen kompakten Vergleich auf oder verwenden Sie den Drei-Wege-Vergleich für die vollständige Quellspalte.
+1884	Marke im Original-EPUB für die PDF-Kalibrierung
+1885	PDF-Quelle
+1886	Vorschau der PDF-Quelle
+1887	Physische PDF-Seite
+1888	Wählen Sie einen vorhandenen Anker aus, um ihn anzupassen oder zu entfernen. Die Auswahl lässt alle Dokumentpositionen unverändert.
+1889	Geben Sie Prozentwerte der gescannten Seite an, gemessen von ihrer linken oberen Ecke. Dies ist ein manueller Bezug, weder OCR noch ein Nachweis der Textgleichheit.
+1890	PDF-Referenzbereich
+1891	Referenzrechteck · PDF-Seite {0}
+1892	Höhe
+1893	{0} (%)
+1894	{0} in Prozent des PDF-Bildes
+1895	Breite
+1896	X
+1897	Y
+1898	Referenzrechteck festlegen
+1899	Verwenden Sie ein nicht leeres Rechteck, das vollständig innerhalb der Seite liegt.
+1900	Referenzrechteck löschen
+1901	Fortlaufende PDF-Ansicht
+1902	PDF-Seite einpassen
+1903	Nächste PDF-Seite
+1904	Kein PDF geladen
+1905	Öffnen Sie das gescannte Original-PDF, um alle drei Quellen zu vergleichen.
+1906	PDF-Seite
+1907	Die PDF-Seiten werden in einer fortlaufenden Spalte angezeigt.
+1908	Nachtfarben (nur Anzeige)
+1909	/ {0}
+1910	Die PDF-Seite {0} konnte nicht gerendert werden. Verwenden Sie „Diese PDF-Seite erneut rendern“, um es noch einmal zu versuchen.\n{1}
+1911	Das PDF wird seitenweise angezeigt.
+1912	Vorherige PDF-Seite
+1913	PDF-Seite {0} wird gerendert…
+1914	Seite erneut laden
+1915	Referenzrechteck festlegen…
+1916	PDF vergrößern
+1917	PDF verkleinern
+1918	PDF-Bestätigung löschen
+1919	Die manuelle Bestätigung anhand der PDF-Seite {0} entfernen.
+1920	Hält ausdrücklich fest, dass Sie diese übernommene Änderung selbst mit der sichtbaren Scanseite verglichen haben. Die Änderung wird dadurch nicht angenommen.
+1921	Seite einpassen
+1922	Manuelles PDF-Referenzrechteck festgelegt · keine Bestätigung der Prüfung vermerkt
+1923	Manuelle PDF-Bestätigung für Änderung {0} vermerkt · physische PDF-Seite {1}
+1924	Kein Referenzbereich mit Koordinaten.
+1925	Öffnen Sie zuerst ein PDF.
+1926	PDF-Nachtfarben · nur Anzeige · Original-PDF unverändert
+1927	Originalfarben des PDF wiederhergestellt · Original-PDF unverändert
+1928	PDF-Bestätigung gelöscht
+1929	 {0}.
+1930	Kein PDF geladen. Öffnen Sie den Quellscan als schreibgeschützte Vergleichsquelle.
+1931	Schreibgeschützte PDF-Vorschau · physische Seite {0} von {1}. {2}.
+1932	Kein Referenzrechteck.
+1933	Manuelles Referenzrechteck; keine Bestätigung der Prüfung vermerkt.
+1934	{0} · PDF-Seite {1} von {2} · {3}
+1935	Keine PDF-Vorschau verfügbar.
+1936	Nachtfarben (nur Anzeige; ausschalten, um die Originalfarben des Scans zu sehen)
+1937	Originalfarben des Scans
+1938	 Das gestrichelte Rechteck zeigt, wo die angezeigte Referenzbezeichnung gelesen wurde.
+1939	Manuelles Referenzrechteck. Es kennzeichnet keine Änderung als bestätigt.
+1940	Die Textebene des PDF konnte nicht gelesen werden; der Scan wird nur über kalibrierte Seitenmarken synchronisiert.
+1941	Schreibgeschützte PDF-Seite {0}.
+1942	Das PDF wurde geändert oder das Rechteck ist ungültig. Wählen Sie den Referenzbereich erneut aus.
+1943	Ausgewählte Änderung am PDF bestätigen
+1944	Explizite Anker: {0}. Wählen Sie eine Zeile aus, um den Anker anzupassen oder zu entfernen.
+1945	Ersatzversatz für numerische EPUB-Seitenbezeichnungen
+1946	Fehlende oder mehrdeutige Marke im Original · {0}
+1947	Keine expliziten Anker. Numerische Bezeichnungen verwenden den Ersatzversatz.
+1948	Keine Quellseitenmarke an dieser Stelle/Änderung. Wählen Sie eine Marke im Original-EPUB aus.
+1949	PDF konnte nicht gerendert werden: {0}
+1950	Von aktueller Stelle im Original/ausgewählter Änderung
+1951	EPUB-S. {0} → PDF {1} · {2}{3}
+1952	 · mehrdeutige Marke
+1953	 · fehlende Marke
+1954	 · außerhalb des PDF
+1955	Diese explizite Kalibrierung entfernen; danach gilt gegebenenfalls die Ersatzzuordnung.
+1956	Alle expliziten Kalibrierungen entfernen; der numerische Ersatzversatz bleibt erhalten.
+1957	Die ausgewählte EPUB-Marke mit der aktuellen physischen PDF-Seite verknüpfen.
+1958	Auf Grundlage von EPUB-S. {0} · {1} → PDF {2}.
+1959	Direkt kalibrierter Anker.
+1960	→ Kalibrierung erforderlich
+1961	Numerische Differenz der Bezeichnung zum kalibrierten Anker.
+1962	Numerische EPUB-Bezeichnung + Ersatzversatz {0:+0;-0;0}.
+1963	Fortsetzung vom kalibrierten Anker nach der Reihenfolge der Marken; die gedruckten Bezeichnungen sind nicht numerisch.
+1964	 · außerhalb des geladenen PDF
+1965	→ Physische PDF-Seite {0}
+1966	Keine eindeutige wirksame Zuordnung.
+1967	EPUB-S. {0} · {1}
+1968	Fehlende Marke · {0}
+1969	Physische PDF-Seite für die Kalibrierung
+1970	Das PDF überschreitet die Grenze von {0} MiB.
+1971	Das PDF enthält keine lesbaren Seiten.
+1972	PDF öffnen
+1973	PDF ersetzt · Kalibrierung für den neuen Scan zurückgesetzt
+1974	Das gescannte PDF wurde aus dem Projekt entfernt; speichern Sie, um die Änderung zu behalten.
+1975	Anker entfernen
+1976	Der Scan, seine Seitenkalibrierung, Rechtecke und Bestätigungen werden aus dem Projekt entfernt, und der Vergleich umfasst wieder zwei Bücher. Beide Bücher und die PDF-Datei auf dem Datenträger bleiben unverändert.
+1977	Anker zurücksetzen
+1978	Anker setzen/aktualisieren
+1979	Ausgewählte Änderung bestätigen
+1980	Warten Sie, bis die Datei geschrieben ist, bevor Sie das Quell-PDF ersetzen.
+1981	Wenden Sie die Entwürfe der Revision an oder verwerfen Sie sie, bevor Sie eine PDF-Bestätigung vermerken.
+1982	Anker der PDF-Seite kalibrieren
+1983	PDF-Referenzrechteck löschen
+1984	PDF-Breite einpassen
+1985	Es gibt keine expliziten Anker zum Zurücksetzen.
+1986	Öffnen Sie zuerst ein Original-PDF.
+1987	Anker der PDF-Seite entfernen
+1988	Diese PDF-Seite erneut rendern
+1989	Anker der PDF-Seiten zurücksetzen
+1990	Wählen Sie zuerst eine übernommene Änderung aus.
+1991	Wählen Sie zuerst eine Seitenmarke im Original oder eine Änderung mit bekannter Quellseite aus.
+1992	Wählen Sie zuerst eine eindeutige Seitenmarke im Original aus.
+1993	PDF-Referenzrechteck festlegen
+1994	Zeigen Sie zuerst das Original-PDF im Drei-Wege-Vergleich an.
+1995	Zeigen Sie die ermittelte physische PDF-Seite der ausgewählten Änderung an oder kalibrieren Sie zuerst ihren Seitenanker.
+1996	Wechseln Sie im PDF zur Einzelseitenansicht, um ein Referenzrechteck festzulegen oder zu löschen.
+1997	Diese Marke hat keinen expliziten Anker.
+1998	Manuelle PDF-Bestätigung der ausgewählten Änderung umschalten
+1999	PDF-Nachtfarben umschalten (nur Anzeige)
+2000	Warten Sie, bis die ausgewählte PDF-Seite vollständig gerendert ist.
+2001	Gescanntes PDF entfernen
+2002	Das Verschieben in der Stufe „{0}“ wird in {1} verweigert; prüfen Sie die Selektoren und die Position.
+2003	Ein Automatisierungsplan kann höchstens {0} Stufen enthalten.
+2004	Die Stufe „{0}“ ist auf „{1}“ beschränkt, das kein Inhaltsdokument des Buches ist.
+2005	Wählen Sie eine .bpautomation-Datei für den Automatisierungsplan aus.
+2006	Wählen Sie eine .bprules-Datei für die Regeln aus.
+2007	Die Stiländerung {0} baut auf der Änderung {1} auf, die nicht angenommen ist.
+2008	Die Regel „{0}“ hat keine Stiloperation.
+2009	Die Regel „{0}“ hat keinen Selektor.
+2010	Die Regel „{0}“ enthält eine Operation für „{1}“, die nicht ausgeführt werden kann: Ein Eigenschaftsname ist ungültig, oder ein Wert ist leer, nicht korrekt geklammert, extern oder ausführbar.
+2011	Die Regel „{0}“ hat einen Selektor, der nicht gelesen werden kann: {1}
+2012	Die Regel „{0}“ wählt ein Pseudoelement aus, das kein style-Attribut hat, das geändert werden könnte.
+2013	Das Dokument ist kein wohlgeformtes XHTML; deshalb hat keine Heuristik es gelesen, und es bleibt, wie es ist.
+2014	Die Marke {0} ist kurz und kann auch gewöhnlicher Text sein.
+2015	Sternchen kennzeichnen auch Anmerkungen und Ornamente.
+2016	Die Marke steht zwischen zwei Textabsätzen.
+2017	Leere Absätze trennen {0:P0} der benachbarten Absätze in diesem Dokument.
+2018	Auf den Block folgt Fließtext.
+2019	Der Block ist in Großbuchstaben gesetzt.
+2020	{0} ist ein Präfix, das seinen Bindestrich gewöhnlich behält.
+2021	Der leere Absatz steht am Anfang oder Ende seines Abschnitts.
+2022	Eine Überschrift dieser Art ist noch nicht ausgezeichnet, daher ist die Ebene {0}.
+2023	Der nächste Block beginnt mit einer Ziffer ({0}), die auch eine Liste oder einen neuen Satz einleiten kann.
+2024	Der Absatz zeigt weder Text noch anderen Inhalt.
+2025	Der Block nennt eine Überschrift: {0}.
+2026	Überschriften dieser Art verwenden im Buch bereits die Ebene {0}.
+2027	Der Block enthält nur eine Kapitelnummer ({0}).
+2028	Die Form mit Bindestrich {0} kommt an anderer Stelle im Buch vor (Vorkommen: {1}).
+2029	Die Form mit Bindestrich {0} kommt sonst nirgends im Buch vor.
+2030	Der Absatz enthält Zeilenumbrüche und könnte ein mit Leerzeichen ausgerichteter Vers sein.
+2031	Der Block steht vom vorhergehenden Text abgesetzt.
+2032	Die Wörter {0} stehen zwischen zwei Kursivzeichen im Nur-Text-Stil.
+2033	Das zusammengeschriebene Wort {0} kommt an anderer Stelle im Buch vor (Vorkommen: {1}).
+2034	Das zusammengeschriebene Wort {0} kommt sonst nirgends im Buch vor.
+2035	Die Zeile endet mit dem Trennstrich in {0}.
+2036	Der erste Block erreicht {0:P0} der mittleren Blocklänge (Median); der Faktor für die Zeilenverbindung ist {1:P0}.
+2037	Der nächste Block setzt den Satz fort ({0}).
+2038	Eine alleinstehende arabische Zahl kann auch eine Seitenzahl sein, die die OCR im Text belassen hat.
+2039	Die Marke steht nicht zwischen zwei Textabsätzen.
+2040	Der Block folgt auf Text, dessen Satz noch offen ist.
+2041	Der erste Block endet, ohne seinen Satz abzuschließen ({0}).
+2042	Der leere Absatz steht neben einem weiteren leeren Absatz.
+2043	Um {0} auf diese Weise eingezogene Absätze im Dokument: {1}.
+2044	Auf diese Weise mit {0} gekennzeichnete Wendungen im Buch: {1}.
+2045	Der Absatz enthält nur das Szenentrennzeichen {0}.
+2046	Der erste Block erreicht nur {0:P0} der mittleren Blocklänge (Median) und liegt damit unter dem Faktor für die Zeilenverbindung von {1:P0}.
+2047	Nur dieser Absatz ist um {0} eingezogen; das kann eine beabsichtigte Ausrichtung sein.
+2048	Nur diese Wendung ist mit {0} gekennzeichnet; das kann ein wörtlich gemeintes Zeichen sein.
+2049	Die übergeordnete Überschrift steht in einem anderen Dokument, das für sich nummeriert sein kann.
+2050	Die Überschrift der Ebene {0} steht unter einer Überschrift der Ebene {1} und überspringt eine Ebene.
+2051	Ein einzelner leerer Absatz zwischen Textabsätzen kann einen Szenenwechsel anzeigen.
+2052	Der leere Absatz hat eine eigene Formatierung ({0}) und kann ein beabsichtigter Abstand sein.
+2053	Leerzeichen am Anfang des Absatzes: {0}; Breite: {1}.
+2054	Es gibt zu wenige Blöcke, um Zeilenlängen zu vergleichen.
+2055	Der erste Block endet mit einem Doppelpunkt, der auch einen neuen Block einleiten kann.
+2056	{0} kursiv setzen und die Kursivzeichen entfernen
+2057	Durch OCR getrennte Absätze verbinden: {0}
+2058	Das getrennte Wort {0} verbinden
+2059	Den Bindestrich in {0} behalten und die Teile verbinden
+2060	{0} als Überschrift der Ebene {1} auszeichnen
+2061	Die angenommenen heuristischen Vorschläge überschneiden sich. Führen Sie die Heuristik erneut aus.
+2062	Einen leeren Absatz entfernen
+2063	{0} zur Überschrift der Ebene {1} machen
+2064	Den getippten Einzug durch den CSS-Einzug {0} ersetzen
+2065	Den Szenentrenner {0} ersetzen
+2066	Der Ersatz für einen Szenentrenner darf höchstens {0} Zeichen und keine Steuerzeichen enthalten.
+2067	Das Verschieben kann nicht geschrieben werden: Ein Dokument lässt es nicht zu, oder es würde nichts verschoben.
+2068	Die Änderung {0} würde „{1}“ entfernen, worauf ein Link in {2} zeigt. Ändern Sie zuerst den Link oder lassen Sie diese Änderung weg.
+2069	Die Änderung {0} betrifft ein Element, das zuvor die Änderung {1} ändert; nehmen Sie auch die Änderung {1} an.
+2070	Die Regel „{0}“ hat keine ausführbare Operation. Schreiben Sie einen Elementnamen oder „rename to NAME“, „wrap in NAME“, „unwrap“, „remove“, „set NAME=VALUE“ oder „unset NAME“; Skripte, Ereignishandler, eingebettete Inhalte und externe Verweise werden abgelehnt.
+2071	Durch die angenommenen Änderungen wäre {0} nicht mehr wohlgeformt: {1}
+2072	Die Navigationsressource {0} kann nicht gelesen werden. Reparieren Sie sie, bevor Sie HTML-Regeln anwenden.
+2073	Elementtransformationen können das Navigationsdokument {0} nicht ändern.
+2074	{0} konnte nicht vorbereitet werden: {1}
+2075	Die Datei des Automatisierungsplans kann nicht gelesen werden.
+2076	Der Automatisierungsplan muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2077	Die Datei ist keine BookProof-Datei mit Transformationsregeln.
+2078	Die Datei mit den Transformationsregeln hat mehr als {0} Zeichen.
+2079	Die Regeln müssen in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.
+2080	Die Änderung {0} liest Text, den die Änderung {1} schreibt. Nehmen Sie auch die Änderung {1} an oder lassen Sie die Änderung {0} weg.
+2081	Jedes Dokument benötigt einen eigenen Pfad.
+2082	Jede Transformationsregel benötigt eine eigene ID aus höchstens {0} Buchstaben, Ziffern, Bindestrichen oder Unterstrichen.
+2083	Keine Regel hat die ID {0}
+2084	Der reguläre Ausdruck der Regel „{0}“ ist in der Nähe von Zeichen {1} ungültig.
+2085	Die Regel „{0}“ gilt nur für aufgeführte Ressourcen, führt aber keine auf.
+2086	Eine Transformationsregel benötigt einen Namen mit höchstens {0} Zeichen.
+2087	Die Regel „{0}“ enthält keinen Suchtext.
+2088	Die Ersetzung der Regel „{0}“ enthält ein Zeichen, das in XHTML-Text nicht zulässig ist.
+2089	Die Regel „{0}“ führt {1} auf; das ist keines der XHTML-Inhaltsdokumente, die sie ändern kann.
+2090	Die Regel „{0}“ muss entweder für alle Inhaltsdokumente gelten oder unterschiedliche Ressourcenpfade aufführen.
+2091	Die Regel „{0}“ würde in {1} ein Unicode-Zeichen teilen. Das Muster muss ganze Zeichen treffen.
+2092	Muster und Ersetzung der Regel „{0}“ dürfen jeweils höchstens {1} Zeichen enthalten.
+2093	Die Regel „{0}“ hat bei {1} zu lange gedauert und wurde gestoppt. Vereinfachen Sie ihren regulären Ausdruck.
+2094	Die Regel „{0}“ ergibt mehr Treffer als erlaubt (Grenze: {1}). Grenzen Sie ihr Muster oder ihren Bereich ein.
+2095	Die Ersetzung der Regel „{0}“ verwendet „{1}“, wofür kein Wert eingesetzt werden kann. Verwenden Sie $1 oder ${{name}} für eine Gruppe des Musters, $0 für den gesamten Treffer und $$ für ein Dollarzeichen.
+2096	Die Datei des Automatisierungsplans hat die Version {0}, die diese Anwendung nicht liest.
+2097	Diese Version von BookProof unterstützt keine Transformationsregeln der Art „{0}“.
+2098	Dateien mit Transformationsregeln der Version {0} werden nicht unterstützt.
+2099	„{0}“ ist kein wohlgeformtes XHTML und wurde nicht durchsucht. Zeile {1}, Spalte {2}: {3}
+2100	Der XPath-Ausdruck „{0}“ wurde in „{1}“ gestoppt: Er lief in einem Dokument länger als {2} ms. Grenzen Sie ihn ein, bevor die Ausgabe ihn verwendet.

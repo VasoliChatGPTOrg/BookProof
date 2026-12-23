@@ -1,0 +1,300 @@
+901	{0} is het enige document in de leesvolgorde.
+902	Het pakketdocument heeft geen element {0}.
+903	Het navigatiedocument is gewijzigd voordat de paginalijst is toegepast; open de paginalijst opnieuw.
+904	De page-list-navigatie heeft geen geordende lijst om te bewerken.
+905	Het navigatiedocument is gewijzigd voordat de inhoudsopgave is toegepast. Open Inhoud opnieuw.
+906	Deze EPUB heeft geen EPUB 3-navigatiedocument om te bewerken.
+907	Voer een identificatie in; een EPUB heeft er een nodig.
+908	Voer een titel in; een EPUB heeft er een nodig.
+909	“{0}” is geen geldige XML-ID.
+910	De ID {0} wordt door meer dan één item gebruikt.
+911	{0} kan niet worden toegepast: {1}
+912	“{0}” is geen mediatype.
+913	Alleen een XHTML-item kan het navigatiedocument zijn.
+914	Slechts één item kan het navigatiedocument zijn.
+915	{0} heeft geen enkelvoudige waarde om te bewerken en blijft ongewijzigd.
+916	{0} mag niet leeg zijn; BookProof behoudt bestaande metadata in plaats van ze te verwijderen.
+917	{0} bevat tekens die niet in XML kunnen staan.
+918	Alleen PNG-, JPEG-, GIF- en WebP-afbeeldingen en TrueType-, OpenType-, WOFF- en WOFF2-lettertypen kunnen worden vervangen; {0} is {1}.
+919	Het bestand {0} heeft geen element met de ID “{1}”.
+920	Het bestand {0} staat niet in het boek.
+921	Dit bestand staat niet in het manifest.
+922	Het item {0} in de leesvolgorde is geen leesbaar XHTML-document.
+923	De leesvolgorde noemt het item “{0}”, dat niet in het manifest staat.
+924	{0} komt meer dan één keer voor in de leesvolgorde.
+925	Het actieve validatieprofiel staat metadata van het type {0} niet toe.
+926	Het pakket is gewijzigd voordat de bewerking van het manifest is toegepast; open het manifest opnieuw.
+927	De metadata van het pakket zijn gewijzigd voordat de bewerking is toegepast. Open Metadata opnieuw.
+928	Het pakketdocument heeft geen element metadata.
+929	Een vervanging mag de limiet van 64 MiB voor boekbestanden niet overschrijden.
+930	De vervanging is {0}, maar {1} is {2}. Kies een bestand met dezelfde indeling, zodat de verwijzingen en de vermelding in het manifest juist blijven.
+931	De vervanging heeft dezelfde bytes als {0}; er is niets gewijzigd.
+932	Kies als vervanging een PNG-, JPEG-, GIF- of WebP-afbeelding of een TrueType-, OpenType-, WOFF- of WOFF2-lettertype.
+933	De revisie is gewijzigd voordat {0} is vervangen. Kies de vervanging opnieuw.
+934	Item toevoegen
+935	Pagina toevoegen
+936	Toepassen
+937	Manifest toepassen
+938	Metadata toepassen
+939	Paginalijst toepassen
+940	Inhoud toepassen
+941	De inhoud is met de koppelingen verplaatst naar {0}. Ongedaan maken plaatst alles terug.
+942	De gekozen afbeelding krijgt de EPUB-eigenschap voor de omslag; het andere gebruik in de tekst en de bytes blijven ongewijzigd.
+943	Omslagafbeelding
+944	Het boek vermeldt geen omslagafbeelding.
+945	Metadata van boek
+946	Maken van paginamarkeringen
+947	Label
+948	Item {0}: {1}
+949	Doel
+950	(geen label)
+951	{0}, niveau {1}, {2}. {3}
+952	{0} · staat in de leesvolgorde voor het vorige item
+953	{0}
+954	{0} · leesvolgorde {1}
+955	Huidige omslag: {0}
+956	Titel
+957	De inhoud van {0} is aan het einde van {1} toegevoegd en alle koppelingen ernaar zijn aangepast. Ongedaan maken scheidt ze weer.
+958	Inhoudsopgave bewerken
+959	Bestandsnaam
+960	Gebruik letters, cijfers, koppeltekens, onderstrepingstekens en punten. Een bestand met een nieuwe naam blijft in dezelfde map en behoudt de extensie, en alle koppelingen ernaar worden in dezelfde stap bijgewerkt.
+961	Afbeeldingsbestand importeren…
+962	Inspringen
+963	Bewerk ID’s, mediatypen en eigenschappen. Een gewijzigde ID wordt vervangen in de leesvolgorde en in andere verwijzingen in het pakket; wijzig de naam van een boekbestand om de href te wijzigen.
+964	ID
+965	Mediatype
+966	Eigenschappen
+967	Items: {0}; met problemen: {1}.
+968	Het geselecteerde document met het volgende samenvoegen
+969	Met het volgende document samenvoegen
+970	Auteur
+971	Gewijzigde waarden worden naar het pakket geschreven als één stap, die u met Ongedaan maken terugdraait. Alle andere metadata-elementen, attributen en verfijningen blijven behouden en er wordt niets verwijderd.
+972	Identificatie
+973	Ongewijzigd behouden: {0}
+974	Taal (BCP 47)
+975	Titel
+976	Naar het volgende document verplaatsen
+977	Naar het vorige document verplaatsen
+978	Omlaag
+979	Omhoog
+980	De geselecteerde blokken naar het volgende document verplaatsen
+981	De geselecteerde blokken naar het vorige document verplaatsen
+982	Overige metadata
+983	Uitspringen
+984	Elke rij noemt een gedrukte pagina één keer en verwijst in de leesvolgorde naar de paginamarkering ervan. De inhoudsopgave en de leesvolgorde worden niet gewijzigd.
+985	Paginalabel
+986	Pagina’s: {0}; met problemen: {1}.
+987	Koppeling naar paginamarkering
+988	Verwijderen
+989	Verwijderen
+990	Boekomslag
+991	Inhoud genereren
+992	Manifest
+993	Paginalijst
+994	Voor dit blok splitsen
+995	{0} voor het gekozen blok splitsen naar een nieuw document
+996	Blokken van het document
+997	verbroken koppelingen: {0}
+998	Het concept van {0} bevat een fout. De laatste geldige tekst wordt weergegeven.
+999	Het concept van het pakket kan niet worden gelezen, dus wordt de toegepaste structuur weergegeven: {0}
+1000	taal {0}
+1001	{0} in {1}
+1002	Koppelingen van het bestand
+1003	Volgend probleem
+1004	Kies een document om de blokken ervan te zien.
+1005	Het boek heeft geen inhoudsopgave.
+1006	Geen koppeling verbindt dit bestand met een ander bestand.
+1007	buiten de lineaire leesvolgorde
+1008	{0} is geopend.
+1009	Structuuroverzicht
+1010	Inhoudsopgave
+1011	Manifest bewerken
+1012	De revisie heeft geen structuurknooppunten.
+1013	Ga naar
+1014	Bestanden (manifest)
+1015	{0} — probleem: {1}
+1016	Leesvolgorde (spine)
+1017	{0}. {1}
+1018	Items van de inhoudsopgave: {0}; documenten in de leesvolgorde: {1}; bestanden: {2}; problemen: {3}.
+1019	Structuur
+1020	{0} is gewijzigd sinds het is gelezen, dus er is niets geopend.
+1021	Structuur van het boek lezen…
+1022	titel “{0}”
+1023	Gebruikt door {0} ({1})
+1024	Gebruikt {0} ({1})
+1025	Inhoudsopgave
+1026	Elk item verwijst naar een document in de leesvolgorde of naar een kop daarin. Een item mag hoogstens één niveau dieper liggen dan het vorige, en items die in de leesvolgorde voor het vorige item staan, worden gemarkeerd. Alleen de toc-lijst wordt herschreven, als één stap, die u met Ongedaan maken terugdraait.
+1027	Koppen opnemen
+1028	De items komen uit de koppen in de leesvolgorde en worden ter controle geopend in de editor voor de inhoudsopgave. Labels van bestaande items en geldige handmatige items blijven behouden; er wordt niets geschreven totdat u de wijzigingen toepast.
+1029	Koppen 1 tot en met {0}
+1030	Als omslag gebruiken
+1031	›
+1032	Meer elementen: {0}
+1033	{0} selecteren
+1034	Pas het concept van het navigatiedocument toe of verwerp het voordat u de inhoudsopgave bewerkt.
+1035	Omslag ingesteld op {0}.
+1036	De revisie is gewijzigd tijdens het kiezen van de omslag; kies de omslag opnieuw.
+1037	De omslag kan niet worden gewijzigd.
+1038	Manifest bijgewerkt. Gewijzigde items: {0}.
+1039	Het manifest kan niet worden gewijzigd.
+1040	Het manifest is ongewijzigd.
+1041	Metadata
+1042	Metadata gewijzigd. Ongedaan maken draait de wijziging terug en Opslaan bewaart die in het project.
+1043	De metadata kunnen niet worden gewijzigd: {0}
+1044	Metadata ongewijzigd.
+1045	Open een revisie-EPUB met een navigatiedocument om de inhoudsopgave te bewerken.
+1046	Paginalijst toegepast. Pagina’s: {0}.
+1047	De paginalijst kan niet worden gewijzigd.
+1048	De paginalijst is ongewijzigd.
+1049	Inhoudsopgave gewijzigd. Ongedaan maken draait de wijziging terug en Opslaan bewaart die in het project.
+1050	De inhoudsopgave kan niet worden gewijzigd: {0}
+1051	Inhoudsopgave ongewijzigd.
+1052	{0} Overgeslagen koppen zonder ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nVastgelegde bytes: {5:N0}\n\n{6}
+1054	Alleen PNG-, JPEG-, GIF- en WebP-afbeeldingen en TrueType-, OpenType-, WOFF- en WOFF2-lettertypen kunnen worden vervangen.
+1055	Originele boekbestanden zijn alleen-lezen.
+1056	{0} vervangen
+1057	Bij vervangen blijven dit pad, de verwijzingen en de vermelding in het manifest behouden; Ongedaan maken herstelt de vorige bytes.
+1058	Kan het boekbestand niet vervangen: {0}
+1059	{0} · {1} · metadata van boekbestand in Inspector
+1060	{0} is vervangen (bytes: {1:N0}); het pad, de verwijzingen en de vermelding in het manifest zijn ongewijzigd. Ongedaan maken herstelt de vorige bytes.
+1061	Selecteer een afbeelding of lettertype van de revisie in Boek om het te vervangen.
+1062	Document toevoegen
+1063	Verwijzingen zoeken
+1064	Naar voren in leesvolgorde
+1065	Naar achteren in leesvolgorde
+1066	Bestand verwijderen
+1067	Bestandsnaam wijzigen
+1068	{0} is toegevoegd. Ongedaan maken verwijdert het weer.
+1069	{0} is in de leesvolgorde verplaatst. Ongedaan maken plaatst het terug.
+1070	De bestandsbewerking is niet toegepast: {0}
+1071	{0} is met de vermelding in het manifest verwijderd. Ongedaan maken herstelt het.
+1072	De naam {0} is gewijzigd in {1}, ook in alle koppelingen ernaar. Ongedaan maken herstelt de oude naam.
+1073	Nieuw document
+1074	{0} bij de cursor splitsen naar een nieuw document
+1075	{0} is gesplitst; de rest gaat verder in {1}, dat er in de leesvolgorde op volgt, en koppelingen naar verplaatste ID’s zijn aangepast.
+1076	De bron of de cursor is gewijzigd terwijl het nieuwe document een naam kreeg; er is niets gesplitst.
+1077	De geselecteerde afbeelding of het geselecteerde lettertype vervangen
+1078	Open een revisie-EPUB om de metadata van het pakket te bewerken.
+1079	Pas het concept van het pakketdocument toe of verwerp het voordat u metadata bewerkt.
+1080	Metadata van boek bewerken
+1081	Een document na het geselecteerde document toevoegen
+1082	De naam van het geselecteerde bestand wijzigen
+1083	Het geselecteerde bestand verwijderen
+1084	Het geselecteerde document naar voren verplaatsen
+1085	Het geselecteerde document naar achteren verplaatsen
+1086	Open een revisie-EPUB om bestanden toe te voegen, te verwijderen of te verplaatsen of om hun naam te wijzigen.
+1087	Selecteer eerst een bestand van de revisie in Boek.
+1088	Sectie-einde
+1089	Verwijzingen naar het geselecteerde bestand zoeken
+1090	Bevindingen vermelden wat er ontbreekt en waar; er wordt geen beschrijving bedacht. Het contrast wordt gecontroleerd voor de kleuren die het boek opgeeft; tekst zonder kleur geldt als zwart, een pagina als wit. Controleer tekst over afbeeldingen en in doorzichtige kleuren met het oog.
+1091	Toegankelijkheidscontrole: fouten: {0}, waarschuwingen: {1}.
+1092	Herhaalde kop op hetzelfde niveau
+1093	Lege kop
+1094	{0} · {1} · {2} · {3}
+1095	Afbeelding zonder alternatieve tekst
+1096	Koppeling zonder tekst
+1097	Tekst met te weinig contrast
+1098	Het pakket declareert geen taal van het boek
+1099	Het document declareert geen taal
+1100	Kop slaat een niveau over
+1101	SVG zonder titel of label
+1102	Tabel zonder kopcellen
+1103	Alle categorieën
+1104	Alle ernstniveaus
+1105	Inline style-attributen toestaan
+1106	Geverifieerde gegenereerde stijlklassen toestaan
+1107	Attributen
+1108	Klassen
+1109	CSS-eigenschappen
+1110	Elementen
+1111	Metadata
+1112	Metadata-eigenschappen
+1113	Profiel toepassen
+1114	Export blokkeren zolang de validatie fouten meldt
+1115	Vastgelegde revisie
+1116	Vastgelegde revisie + semantische controle van het origineel
+1117	Details
+1118	Analyse van concept mislukt. {0}
+1119	Voorbeeld van concept · Wijzigingen: {0} · Fouten: {1} · Waarschuwingen: {2}
+1120	Voorbeeld van concept · Fouten: {0} · Waarschuwingen: {1}
+1121	Fout
+1122	Fouten
+1123	Validatieproblemen op categorie filteren
+1124	Validatieproblemen op ernst filteren
+1125	Actueel
+1126	Verouderd
+1127	Categorie
+1128	Ernst
+1129	Status
+1130	 · Interne controles van BookProof · EPUBCheck niet uitgevoerd
+1131	Geen bevindingen over toegankelijkheid in de XHTML van het boek.
+1132	Geen revisie gevalideerd.
+1133	Geen revisie gevalideerd
+1134	Open een revisie om die te valideren.
+1135	Bron van geselecteerd probleem openen
+1136	Bron openen
+1137	“{0}” in {1} bevat witruimte; schrijf één naam per regel.
+1138	Revisie nog niet gevalideerd.
+1139	Toegankelijkheidscontrole
+1140	Problemen zoeken
+1141	Filter de tabel op tekst van de bevinding, regel, ernst, categorie, status of plaats in de bron.
+1142	Suggestie
+1143	Suggesties
+1144	{0}. Activeer om de vastgelegde inhoud te valideren en Validatie te openen. Openstaande concepten blijven behouden en worden niet meegenomen in deze controle.
+1145	{0} · bevinding voor het hele boek
+1146	{0} · projectversie {1} · Fouten: {2} · Waarschuwingen: {3}
+1147	Fouten: {0} · Waarschuwingen: {1}
+1148	Concepten niet gevalideerd · laatste controle van vastgelegde inhoud: {0}
+1149	Concepten niet gevalideerd
+1150	Validatie mislukt
+1151	Validatie mislukt · resultaten niet beschikbaar · {0}
+1152	Validatie mislukt · resultaten niet beschikbaar
+1153	CSS
+1154	Koppelingen en ID’s
+1155	Opmaakcode
+1156	Noten
+1157	Controle van origineel
+1158	Overige
+1159	Pakket
+1160	Pagina’s
+1161	 · Concepten niet gevalideerd (openstaand: {0}, ongeldig: {1})
+1162	Validatie: geen revisie
+1163	Validatie openstaand
+1164	 · Concepten niet gevalideerd (openstaand: {0})
+1165	Fouten: {0} · Waarschuwingen: {1} · Suggesties: {2}
+1166	Validatieproblemen
+1167	Fouten, waarschuwingen en suggesties voor vastgelegde inhoud. Druk op Enter of dubbelklik om de gecontroleerde bron te openen. Openstaande concepten blijven behouden.
+1168	Validatieprofiel
+1169	Validatie en Exporteren toetsen de revisie aan dit profiel. Een toegepaste wijziging wordt in dit project vastgelegd en ermee opgeslagen; één naam per regel.
+1170	Regel: {0}
+1171	Validatie verouderd
+1172	 · Verouderde resultaten; voer Validatie uit
+1173	Verouderde resultaten · voer Validatie uit
+1174	Staat klassen toe uit ongewijzigde, door BookProof gegenereerde stijlbladen voor benoemde stijlen en directe opmaak. De declaraties moeten CSS-eigenschappen gebruiken die dit profiel toestaat. Een klassevoorvoegsel alleen geeft geen goedkeuring.
+1175	Waarschuwing
+1176	Waarschuwingen
+1177	Het boek is na de controle gewijzigd; voer de controle opnieuw uit.
+1178	Kan het validatieprobleem niet openen: {0}
+1179	Deze bevinding geldt voor het hele boek en heeft niet één plaats in de bron. Bekijk de regel en de details.
+1180	Het validatieprobleem is verouderd; voer Validatie uit en selecteer de actuele bevinding.
+1181	De gevalideerde bron is gewijzigd; voer Validatie uit voordat u naar deze bevinding gaat.
+1182	Er is geen validatiemomentopname beschikbaar. Voer eerst Validatie uit.
+1183	 · zonder concepten
+1184	 · verouderde vastgelegde resultaten aangeduid
+1185	Validatierapport geëxporteerd als HTML
+1186	Validatierapport als JSON geëxporteerd · {0} · vastgelegde projectversie {1}{2}{3}
+1187	De bron of het resultaat van de validatie is gewijzigd tijdens het kiezen van de bestemming. Exporteer het rapport opnieuw.
+1188	Validatierapport geëxporteerd als tekst
+1189	{0} {1}. Er zijn geen bestanden geschreven.
+1190	{0} {1}. Er zijn geen bestanden geschreven; alle concepten blijven openstaan.
+1191	{0} Bekijk het geselecteerde validatieprobleem voor het hele boek. Er zijn geen bestanden geschreven.
+1192	Het concept is gewijzigd bij het openen van de fout. Probeer Opslaan of Exporteren opnieuw met de huidige bron.
+1193	Validatierapport als HTML exporteren
+1194	Validatierapport als tekst exporteren
+1195	Exporteert de vastgelegde validatiemomentopname als JSON; bereik, versie, plaatsen, verouderde status en uitgesloten concepten worden uitdrukkelijk vermeld. Hierbij worden geen concepten toegepast en wordt het project niet opgeslagen.
+1196	Het exporteren van het rapport is mislukt: {0} Probeer het opnieuw wanneer u klaar bent.
+1197	Validatierapport als JSON exporteren
+1198	Kies een JSON-, HTML- of tekstbestemming voor het validatierapport.
+1199	Het rapport moet een ander pad hebben dan het origineel, de revisie, de PDF of het projectbestand.
+1200	Ernst|Regel|Plaats|Bericht|Details

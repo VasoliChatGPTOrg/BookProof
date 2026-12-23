@@ -1,0 +1,300 @@
+4201	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga element na anchor at mga attribute na href.
+4202	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga element o attribute ng talahanayan na hinihiling ng command na ito.
+4203	Hindi pinapayagan ng aktibong profile ng pag-validate ang element ng caption na ito.
+4204	Marami ang caption ng figure o talahanayang ito. Iwasto ang XHTML nito bago i-edit ang caption.
+4205	Pumili ng resource na larawan sa na-load na aklat na ito.
+4206	Walang talahanayan o tekstong pinaghihiwalay ng tab ang clipboard.
+4207	May mga pinagsamang cell ang kinopyang talahanayan; kumopya ng talahanayang walang span ng row o column.
+4208	I-edit ang metadata ng marker ng pahina
+4209	Dapat positibong buong bilang ng pixel ang mga sukat ng larawan, o walang laman para sa awtomatikong laki.
+4210	Hindi dapat lumampas ang na-import na larawan sa limitasyon ng resource na 64 MiB.
+4211	Pumili ng larawang PNG, JPEG, GIF o WebP.
+4212	Ilagay ang cursor sa talata ng katawan o heading. Ipapasok ang bagong talahanayan pagkatapos ng block na iyon.
+4213	Pumili ng isang umiiral na link para i-edit ito, o pumili ng phrasing content na walang link. Hindi suportado ang mga nakapaloob at magkakapatong na link.
+4214	Maglagay ng iisang cursor sa teksto ng katawan o pumili ng umiiral na marker ng pahina.
+4215	Nagbago ang Rebisyon o ang mga draft nito habang inihahanda ang marker ng pahina. Subukan muli sa kasalukuyang source.
+4216	Dapat natatangi ang ID ng marker sa loob ng dokumentong XHTML nito.
+4217	Maglagay ng valid na pangalang XML para sa ID ng marker, nang walang espasyo.
+4218	Ilagay ang label ng nakalimbag na pahina.
+4219	Hindi pinapayagan ng aktibong profile ng pag-validate ang edit na ito sa marker ng pahina.
+4220	Pumili ng figure o talahanayan para i-edit ang caption nito.
+4221	Pumili ng tekstong ili-link, o ilagay ang cursor sa loob ng umiiral na link.
+4222	Para hatiin ang isang cell, ilagay ang cursor sa cell na sumasakop sa ilang row o column.
+4223	Ilagay muna ang cursor sa loob ng isang cell ng talahanayan.
+4224	Pumili ng teksto sa dalawa o higit pang cell ng iisang talahanayan para pagsamahin ang mga ito.
+4225	Pumili ng mga positibong sukat ng talahanayan na pasok sa mga suportadong limitasyon ng row, column at cell, at maglagay ng cursor nang walang napiling teksto.
+4226	Magkakaiba ang uri ng header, scope o mga reperensiya ng header ng mga napiling cell; hindi binago ang talahanayan.
+4227	Kailangan sa pagsasama ang isang parihaba ng mga buong cell sa loob ng iisang grupo ng row; hindi binago ang talahanayan.
+4228	Dapat may matirang kahit isang row at isang column sa talahanayan.
+4229	Hindi suportado o hindi kumpleto ang istruktura ng row, column o span ng talahanayang ito. I-edit ito sa Code bago gumamit ng mga command ng talahanayan.
+4230	Walang figure na may caption ang aklat.
+4231	I-update ang larawan sa source
+4232	I-update ang link sa source
+4233	Nagbago ang source, napili, mga draft ng target o profile. Buksang muli ang editor ng link para sa kasalukuyang nilalaman.
+4234	Na-update ang link sa aktibong draft. Maibabalik ng I-undo ang nakaraang markup.
+4235	Nagbago ang source, napili, mga resource o profile ng pag-validate. Buksang muli ang editor ng larawan para sa kasalukuyang nilalaman.
+4236	Na-update ang larawan at manifest sa iisang transaksyon. Maibabalik ng I-undo ang naunang checkpoint ng source.
+4237	Na-update ang mga attribute ng larawan sa aktibong draft. Maibabalik ng I-undo ang nakaraang markup.
+4238	Na-update ang talahanayan sa aktibong draft. Maibabalik ng I-undo ang nakaraang nilalaman at istruktura nito.
+4239	Nagbago ang source, napili o profile ng pag-validate. Buksang muli ang editor ng talahanayan para sa kasalukuyang nilalaman.
+4240	Nailapat ang pagkakahanay ng larawan.
+4241	Naidagdag sa draft ang cross-reference sa {0}.
+4242	Nailapat ang caption.
+4243	Walang figure na may caption ang aklat, kaya walang maililista.
+4244	Mga figure na may caption na ililista ayon sa ayos ng pagbasa: {0}.
+4245	Mga figure na may caption na ililista ayon sa ayos ng pagbasa: {0}. Walang natatanging identifier at ililista nang walang link: {1}.
+4246	{0}. {1}  ({2})
+4247	Nabuo ang listahan ng mga figure: {0}.
+4248	Nagbago ang konteksto ng marker ng pahina habang nakabukas ang editor. Pinanatili ang mga mas bago mong edit.
+4249	Na-update ang marker ng pahina; pinanatili ang teksto at pagitan ng mga salita.
+4250	Nagbago ang source o cursor habang pinapangalanan ang anchor; walang naipasok.
+4251	Naipasok ang anchor na {0} sa draft; puwede na itong maging target ng mga link.
+4252	Inalis ang reperensiya ng talababa.
+4253	Na-renumber ang mga talababa. Mga dokumento: {0}.
+4254	Alisin ang talababa
+4255	I-delete ang napiling talahanayan, kasama ang mga row at caption nito?
+4256	Na-update ang istruktura ng listahan sa pinagsasaluhang draft. Available ang I-undo; ilapat para ma-commit.
+4257	Buksan ang na-scan na PDF at i-calibrate ang mga pahina nito bago gumamit ng pahina ng PDF para sa marker.
+4258	Walang na-calibrate na nakalimbag na label ang pahina {0} ng PDF; i-calibrate ito bago magpasok ng marker mula rito.
+4259	Ilang nakalimbag na label ang nakatapat sa pahina {0} ng PDF; piliin na lang ang label sa editor ng marker.
+4260	Alisin ang napiling larawan sa dokumentong ito? Mananatili sa aklat ang file ng larawan.
+4261	I-delete ang talahanayan
+4262	Ipasok ang caption
+4263	Listahan ng mga figure
+4264	Alisin ang larawan
+4265	Inalis ang napiling larawan
+4266	Na-delete ang napiling talahanayan
+4267	Naipasok ang thematic break sa draft; inaalis ito ng I-undo kasama ang anumang paghati ng talata.
+4268	Naka-bullet na listahan
+4269	May numerong listahan
+4270	I-indent ang mga item ng listahan
+4271	I-outdent ang mga item ng listahan
+4272	Tala sa dulo
+4273	Thematic break
+4274	Awtomatikong dagdagan ang nakalimbag na pahina
+4275	Gamitin ang pahina ng PDF para sa marker
+4276	Zoom ng aktibong source
+4277	Lokal na pinoproseso ang nilalaman ng aklat
+4278	Nakuwentang preview
+4279	Cascade
+4280	I-dock sa ibaba
+4281	I-dock sa kaliwa
+4282	I-dock sa kanan
+4283	Kailangan ng mga naka-dock na tool ng nilalamang control.
+4284	I-drag para ilipat ang tab na ito; i-drag sa labas ng workspace para palutangin.
+4285	Palutangin sa hiwalay na window
+4286	Itago ang panel
+4287	Itago ang panel (buksang muli mula sa View)
+4288	DOM
+4289	Hindi valid o may kaparehong item ng status na {0}.
+4290	Lokal na pagproseso
+4291	Ilipat, palutangin o itago ang panel
+4292	Walang napiling pagbabago.
+4293	Mga opsyon ▾
+4294	Mga opsyon ng panel para sa {0}
+4295	Nakuwentang CSS ng may-akda para sa napili, bago ang mga override ng font at zoom sa pagbabasa. Ibig sabihin ng Halo-halo, magkakaiba ang value ng mga napiling talata.
+4296	I-pin ang panel
+4297	I-print
+4298	Lokal na pinoproseso ng pagbabasa, pag-edit, paghahambing, pag-validate at pag-render ng PDF ang nilalaman ng aklat.
+4299	I-reset ang zoom
+4300	✓ Na-save
+4301	Pumili ng talata
+4302	Pumili ng talata para masiyasat ang istruktura nito.
+4303	Pumili ng talata para masiyasat o malapatan ito ng istilo.
+4304	Semantika
+4305	Preview ng disenyo · walang aksyon sa aklat · lokal na pagproseso
+4306	Mga draft: {0}
+4307	Mga isyu: {0}
+4308	Mag-zoom in
+4309	Mag-zoom out
+4310	Idagdag ang grupo
+4311	Idagdag ang tab
+4312	Ilapat ang lahat ng draft ng source
+4313	Mga command
+4314	Laki ng command
+4315	Icon lang
+4316	Malaki
+4317	Maliit
+4318	I-customize ang workspace at ribbon
+4319	Magpasya mamaya
+4320	I-discard ang lahat ng bersyon
+4321	Ibig sabihin ng marker ng draft, hindi pa nailalapat ang mga edit sa source. Kino-commit ng Ilapat ang bawat nakabinbing draft ng Rebisyon, kasama ang CSS at mga hindi aktibong tab, matapos i-validate. Isinusulat ng I-save ang proyekto; nagsusulat ang I-export ng kopya ng Rebisyon. Hindi sine-save ng paglapat ng draft ang proyekto.
+4322	Mga nakabukas na source ng Rebisyon
+4323	may mga error sa syntax
+4324	walang error sa syntax
+4325	I-duplicate
+4326	History
+4327	walang nakabinbing draft
+4328	{0} · {1} · I-undo: {2} · I-redo: {3}
+4329	Draft ng aktibong source: {0}
+4330	Walang available na hakbang sa history.
+4331	draft na may mga error sa syntax
+4332	Hinaharangan ng mga hindi pa nalulutas na draft ang na-commit na history.
+4333	Iisa ang history ng draft ng Code at Disenyo para sa aktibong source. Iisa ang limitadong history ng I-undo/I-redo ng mga na-commit na transaksyon ng Rebisyon para sa mga pagwawasto, pagpapalit at pag-edit ng istruktura. Lutasin ang lahat ng nakabinbing draft bago gumalaw sa na-commit na history.
+4334	Na-commit na transaksyon ng Rebisyon
+4335	available
+4336	hindi available
+4337	Mga transaksyon ng Rebisyon: {0} I-undo, {1} I-redo · {2:0.0} MiB ang pinanatili · mga inalis na mas lumang checkpoint: {3}.
+4338	draft na walang error sa syntax
+4339	Pangalan ng layout
+4340	Pinapanatili ng layout ang mga panel, laki at view ng source. Naka-save ito kasama ng iyong mga kagustuhan at magagamit sa bawat proyekto.
+4341	May na-save nang layout na ganito ang pangalan. Papalitan ito kapag nag-save.
+4342	Pangalan ito ng built-in na layout. Pumili ng ibang pangalan.
+4343	May iba nang na-save na layout na ganito ang pangalan.
+4344	Masyadong mahaba ang pangalan.
+4345	Palitan ang pangalan, kopyahin o i-delete ang iyong mga na-save na layout. Hindi mababago ang mga built-in na layout.
+4346	Pamahalaan ang mga layout
+4347	Pamahalaan ang mga workspace
+4348	Palitan ang pangalan, kopyahin o i-delete ang iyong mga sariling workspace. Hindi mababago ang mga built-in na workspace.
+4349	Ilipat nang mas maaga
+4350	Ilipat nang mas huli
+4351	Bagong grupo
+4352	Bagong tab
+4353	Walang nakabinbing draft. Maaaring kailangan pa ring i-save ang mga na-commit na pagbabago sa proyekto.
+4354	Wala pang na-save na layout. Gamitin ang I-save ang kasalukuyang layout para magdagdag.
+4355	Wala ka pang sariling workspace. Gamitin ang I-customize ang workspace at ribbon para gumawa.
+4356	Walang nakitang error sa syntax. Kailangan pa ring ilapat ang draft na ito at dapat itong payagan ng aktibong profile ng pag-validate.
+4357	Buksan ang napiling draft
+4358	{0} · {1} · {2}:{3}
+4359	Mga nakabinbing draft: {0} · may mga error sa syntax: {1}
+4360	Mga nakabinbing draft
+4361	Ilagay sa napiling grupo
+4362	Na-save ang proyekto
+4363	May mga hindi na-save na pagbabago ang proyekto.
+4364	I-recover ang hindi na-save na gawa
+4365	Nagtapos ang BookProof nang hindi isinasara ang gawang ito. Pumili ng bersyon para buksan ito bilang hindi na-save na gawa; hindi sine-save ng pag-restore ang proyekto, at isinusulat pa rin ito ng I-save kapag pinili mo lang.
+4366	{0:g} · {1} · mga draft: {2} · hindi valid: {3}
+4367	Mga bersyon sa pag-recover
+4368	I-redo
+4369	Palitan ang pangalan ng layout na “{0}”
+4370	I-restore ang napiling bersyon
+4371	Ilapat ang mga napiling draft
+4372	I-delete
+4373	I-save ang kasalukuyang layout
+4374	Maghanap ng command…
+4375	Piliin ang mga valid na draft ng source na ilalapat. Mananatiling nakabinbin ang mga hindi piniling draft.
+4376	I-undo
+4377	Hindi alam na command: {0}
+4378	Hindi na-save na proyekto
+4379	Pangalan ng tab o grupo
+4380	Pangalan ng workspace
+4381	May iba nang itinagong workspace na ganito ang pangalan.
+4382	Bumubukas sa
+4383	Mga sariling tab, grupo at command
+4384	Mga sariling tab
+4385	Mga built-in na tab
+4386	Kung saan ipinapakita ang tab
+4387	Sa header
+4388	Sa ilalim ng Higit pang tab
+4389	Nakatago
+4390	Magsimula nang blangko
+4391	I-reset ang mga tab
+4392	Muling ipinapakita ng I-reset ang mga tab ang mga tab ng built-in na workspace. Inaalis ng Magsimula nang blangko ang bawat tab. Inaalis din ng dalawa ang mga sarili mong tab, at maibabalik ang mga ito ng I-undo.
+4393	Preview ng ribbon ng napiling tab
+4394	Na-recover ang bersyon mula {0:g} · hindi na-save · isinusulat ng I-save ang proyekto kapag pinili mo
+4395	Na-discard ang mga bersyon sa pag-recover
+4396	Nabuksan ang workspace na {0}. Mga command nito na hindi alam dito at ipinapakitang naka-disable: {1}.
+4397	Hindi maiimbak ang workspace kasama ng mga kagustuhan.
+4398	Kinansela ang pag-import ng {0}; hindi nagbago ang mga itinagong workspace.
+4399	Hindi na-import ang {0}: {1}
+4400	Na-import ang workspace na {0} mula sa {1}. Buksan ito mula sa pilian ng workspace.
+4401	Na-import ang workspace na {0}. Mga command na hindi alam dito at nananatiling hindi nalulutas sa kahulugan nito: {1}: {2}.
+4402	Itinago at nakabukas ang workspace na {0}. Hindi nagbago ang mga draft, history at posisyon sa pagbabasa.
+4403	Na-import ang na-save na layout sa {1} bilang workspace na {0}.
+4404	Nabuksan ang workspace na {0}. Hindi nagbago ang mga draft, history at posisyon sa pagbabasa.
+4405	Palutangin
+4406	Itago
+4407	Panel na {0} · {1}
+4408	Mga opsyon ng panel
+4409	I-pin
+4410	Ipakita
+4411	I-unpin
+4412	Hindi na-export ang EPUB: {0}
+4413	Naharang ang pag-export: lutasin ang mga error sa pag-validate o hayagang palitan ang profile.
+4414	Hindi na-save ang proyekto: {0}
+4415	Hindi na-export ang diksyunaryo.
+4416	Hindi na-export ang ulat: {0}
+4417	Na-export ang nasuring EPUB · hiwalay ang pag-save ng proyekto
+4418	Na-export ang snapshot ng nasuring EPUB; hindi pa na-save ang mga mas bagong pagbabago
+4419	Hindi naisulat ang library ng istilo; hindi nagbago ang destinasyon at ang aklat.
+4420	Nabigo ang pag-validate: {0}
+4421	Hintayin ang kasalukuyang pagsulat ng file bago mag-export.
+4422	Hintayin ang pag-export ng EPUB bago mag-save ng proyekto.
+4423	Hintayin ang pag-export ng ulat bago mag-save ng proyekto.
+4424	Alt+
+4425	{0} o {1}
+4426	Ctrl+
+4427	 sa Aklat
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom ng {0} · {1}
+4433	Pumili ng aklat o PDF na izu-zoom.
+4434	Nakansela ang pagbukas ng input dahil nagbago ang kasalukuyang session o nagsimula ang pagsulat ng file.
+4435	Nagbago ang proyekto habang kinukumpirma ang pagpapalit ng PDF. Buksan muli.
+4436	Dapat EPUB ang rebisyon. Hindi binago ang kasalukuyang session.
+4437	Hintayin ang pagsulat ng file bago magbukas ng ibang proyekto.
+4438	Isara ang proyekto
+4439	Mga kagustuhan sa view ng dokumento…
+4440	Wika ng interface
+4441	Application
+4442	I-save at i-export
+4443	Mga source
+4444	Bagong proyekto
+4445	Buksan ang EPUB
+4446	Buksan ang orihinal na aklat
+4447	Buksan ang orihinal na PDF
+4448	Buksan ang proyekto
+4449	Proyekto
+4450	Mga property ng proyekto
+4451	Bumalik sa na-save na proyekto
+4452	I-save ang proyekto
+4453	I-save ang proyekto bilang…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Mga setting
+4457	{0}: {1}
+4458	System
+4459	Tema
+4460	Proyekto ng BookProof
+4461	Walang kamakailang item
+4462	Mga kamakailang file
+4463	Mga kamakailang proyekto
+4464	{0} ang panel na {1}
+4465	 Pinanatiling na-commit na history: mga snapshot: {0}, {1} MiB; mga inalis na mas lumang snapshot: {2}. Kahit isang snapshot ang pinapanatili, kahit sobrang laki nito.
+4466	i-redo ang pinakahuling na-commit na transaksyon ng aklat.
+4467	I-redo ang edit sa draft ng dokumento
+4468	i-redo ang edit sa draft ng aktibong resource · iisa ang history ng Code at Disenyo.
+4469	I-redo ang na-commit na transaksyon ng Rebisyon
+4470	Read-only ang orihinal; wala itong nae-edit na history ng draft.
+4471	i-undo ang pinakahuling na-commit na transaksyon ng aklat.
+4472	I-undo ang edit sa draft ng dokumento
+4473	i-undo ang edit sa draft ng aktibong resource · iisa ang history ng Code at Disenyo.
+4474	I-undo ang na-commit na transaksyon ng Rebisyon
+4475	Kopya para sa compatibility
+4476	Mag-save ng kopya para sa compatibility na may ibang pangalan ng file. Protektado sa pag-overwrite ang mga orihinal na setting ng proyekto.
+4477	Ilapat ang mga valid na draft, i-validate, at mag-export ng hiwalay na kopya ng nasuring EPUB. Hindi nito sine-save ang proyekto.
+4478	Nag-e-export…
+4479	Nabigo ang huling pagsubok: {0} Subukan muli kapag handa ka na.
+4480	Mga nakabinbing draft ng proyekto: {0}, kabilang ang may mga error sa syntax: {1}. Buksan ang Mga nakabinbing draft para siyasatin o puntahan ang mga ito. Kinukumpirma ng Ilapat ang mga pagbabago sa source; isinusulat ng I-save ang proyekto.
+4481	{0} ang proyekto
+4482	I-save ang portable na proyekto at ilapat ang mga valid na draft. Hiwalay na aksyon ang I-export.
+4483	Walang nakabinbing pagbabago sa nilalaman ang proyekto.
+4484	Subukan muli ang pag-export
+4485	Subukan muli ang pag-save
+4486	Hindi na-save
+4487	Sine-save…
+4488	● Hindi na-save
+4489	Hitsura
+4490	Ilapat o i-discard ang mga draft ng aklat na ito bago ito alisin.
+4491	ilapat.
+4492	mag-export.
+4493	mag-save.
+4494	Dokumento
+4495	Hanapin sa EPUB
+4496	Ayusin o i-discard ang hindi valid na draft sa {0} bago {1}
+4497	Walang nakahaharang na error sa source o pag-validate.
+4498	Magbukas ng aklat o source na PDF bago mag-save ng proyekto.
+4499	Magbukas ng rebisyon at patakbuhin ang Pag-validate bago i-export ang ulat nito.
+4500	Mga panel

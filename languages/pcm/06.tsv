@@ -1,0 +1,300 @@
+1501	Correction preview
+1502	Correction wey e propose: {0}
+1503	Di correction preview no match di source draft wey dey now.
+1504	We no fit preview di correction dem: {0}
+1505	Preview di setting dem wey dey now bifor you apply.
+1506	Wia correction go work
+1507	Bullet
+1508	Unicode code point
+1509	Copyright sign
+1510	Ellipsis
+1511	Greek big omega
+1512	Paragraph mark
+1513	Right arrow
+1514	Search symbol dem
+1515	Section sign
+1516	Trademark sign
+1517	{0} ({1})
+1518	No XHTML, inline SVG or embedded stylesheet of di book dey point to dis user style dem. Na only style wey you tick go comot, for one step wey Undo fit reverse.
+1519	We don comot {0} unused style; Undo go bring dem back.
+1520	We no fit read di reference dem for {0}, and dem fit still dey use dis style dem. We go keep dem unless you tick dem.
+1521	Update evri paragraph wey dey use dis style. Export dey use CSS class wey you fit use again.
+1522	Update named style
+1523	Update {0} make e match wetin you select
+1524	Apply to book
+1525	Book theme dem wey dey
+1526	Accent
+1527	Heading dem
+1528	Enta hexadecimal color wey get six digit for each role.
+1529	Link dem
+1530	Page background
+1531	Main text
+1532	Book color {0} don apply; design wey you apply later go keep dem.
+1533	Design {0} don export go {1}.
+1534	“{0}” don already dey, so di design go import as “{1}”.
+1535	Di file no carry any palette.
+1536	Palette: {0}
+1537	Design “{0}” wit {1} style go save as new definition; di style dem wey di book don apply no go change.
+1538	Design {0} don import.
+1539	Design don change name to {0}.
+1540	Palette name
+1541	Book color preview
+1542	Book theme don apply to di named style dem of di EPUB. Local formatting and author CSS wey you import still dey. You fit Undo am.
+1543	Di saved book theme don comot. Di text formatting wey dey now no change; you fit Undo am.
+1544	Name for saved style set
+1545	Style definition wey dey dis set: {0}. If you apply am, dis shared definition dem go update for di whole book; local override and CSS wey you import go remain.
+1546	Di named style set wey dey now don save inside dis EPUB. You fit Undo am.
+1547	Dis theme dem dey change di named style definition of di EPUB only wen you apply one. Save dey capture di style dem wey di book get now; if you delete saved set, di CSS wey don apply no go change. How di app look and how you want reading na separate tin.
+1548	Di book own palette don comot; di color dem dey follow di design wey don apply.
+1549	Your own palette
+1550	Delete saved theme
+1551	Main text font
+1552	Main text: {0}
+1553	Page layout
+1554	Paper color
+1555	Part dem of di design
+1556	Choose one part of di book and set im own value dem. If field empty, na di book go decide di property; wen you save, di design go store but e no go apply.
+1557	First line indent
+1558	Example paragraph
+1559	Chapter I
+1560	1. Footnote
+1561	One quotation
+1562	Generated CSS
+1563	Import design
+1564	Inherit am
+1565	Copy of {0}
+1566	Saved book theme
+1567	New style
+1568	Di original style of di book don come back; text wey you edit since den still dey.
+1569	See book design first
+1570	Save and apply
+1571	Save di style dem wey dey now as new theme
+1572	Text color
+1573	Weight
+1574	Academic
+1575	Palette wey get dis name don already dey.
+1576	One saved book theme don already get dis name. Choose anoda name or delete di old saved set yourself.
+1577	Design wey come wit BookProof don already use dis name.
+1578	You no fit delete or overwrite book theme wey come wit BookProof. Save di style dem wey dey now as new theme instead.
+1579	Choose .bpdesign file wia we go save di book design.
+1580	Classic
+1581	Di original design record {0} don spoil.
+1582	Di palette catalog {0} don spoil.
+1583	Di catalog of saved book theme don spoil: {0}.
+1584	Book theme need correct identity, at least one style and name wey no pass {0} character.
+1585	Di book theme get named style definition wey no correct or wey dey two times.
+1586	Literary
+1587	Simple
+1588	Modern
+1589	{0} ({1})
+1590	Technical
+1591	Di book don change bifor im color dem apply; choose di color dem again.
+1592	We no fit read di book design file.
+1593	Di book design file must use path wey different from di original, revision, PDF or project input.
+1594	Di palette of di design need name and five hexadecimal color.
+1595	No design don apply since you open di book for BookProof, so no original design dey to bring back.
+1596	Di book don already dey use di color dem of im design.
+1597	We no support book design file of version {0}.
+1598	Choose replacement style wey get anoda class.
+1599	Choose .bpstyles file wia we go save di style library.
+1600	Choose at least one style to join, wey no be di style wey go remain.
+1601	{0} ({1})
+1602	No element for di scope wey you choose fit take di replacement style.
+1603	Choose at least one style to import.
+1604	{0} no fit import dat way; add copy or skip am.
+1605	Apply di draft dem of {0} or throw dem away bifor you replace di style there.
+1606	We no fit read di style library: e need definition wey each get im own identity and wey use CSS wey we support.
+1607	Di style library must use path wey different from di original, revision, PDF or project input.
+1608	Dis BookProof dey read style library version 1, no be version {0}.
+1609	Wetin you select no get generated local style change wey fit enta di style. First apply local formatting.
+1610	Di named style no fit decide {0} for {1} becos author rule wey strong pass am dey apply. We no write any change.
+1611	Choose only property wey di local formatting preview offer.
+1612	Select paragraph dem wey all dey use di target named style bifor you update am.
+1613	{0} na class of di book own stylesheet; change name of di class for di source instead.
+1614	You fit delete only unused style wey dem create for BookProof. Make copy of style wey you import to manage di separate copy.
+1615	Di book still dey use dis style. Apply anoda style to dat paragraph dem bifor you delete am.
+1616	We no fit confirm wia dem dey use di style as long as script or XML wey we no fit read fit point to am.
+1617	{0}: {1}
+1618	e inherit {0} from {1}
+1619	dem specify {0}
+1620	Paragraph formatting
+1621	Import book design
+1622	Style dem
+1623	Create style
+1624	Font size
+1625	Font style
+1626	Edit theme
+1627	New theme
+1628	Stylesheet
+1629	Special character dem…
+1630	Clear formatting
+1631	Color dem
+1632	Set your own color
+1633	Use design color
+1634	Character wey resemble
+1635	Cyrillic → Latin
+1636	Comot line hyphen
+1637	Latin → Cyrillic
+1638	Ligature dem
+1639	Quotation mark
+1640	Change script
+1641	Unicode normalization
+1642	Clean empty space
+1643	don apply: {0} {{ {1} }} · {2}:{3}
+1644	anoda one override am: {0} {{ {1} }} · {2}:{3}
+1645	{0}, computed {1}, specified {2} {3}
+1646	Open di rule: {0}
+1647	Change style…
+1648	Apply color dem
+1649	Apply book color
+1650	Reduce font size
+1651	Increase font size
+1652	Small big-letter
+1653	Turn repeated paragraph pattern wey you approve to style
+1654	{0} paragraph wey match
+1655	Optimized style
+1656	No repeated paragraph pattern dey wey fit turn to style safely for dis scope.
+1657	Choose correct optimization scope and mode.
+1658	Select one pattern wey we offer and approve name for im new style.
+1659	Select text inside one element, or put di cursor for main text, to add quotation mark.
+1660	Heading {0}
+1661	Your own
+1662	Set your own book color
+1663	Export book design
+1664	Change name of book design
+1665	Bring original book design back
+1666	Page break
+1667	Di counter of dis list big pass di number wey we support. Review im numbering for Code.
+1668	Module ID must dey.
+1669	Module '{0}' dey registered two times.
+1670	Module dem dey depend on each oda for circle: {0}.
+1671	Module '{0}' get dependency ID wey empty or wey dey two times.
+1672	Module '{0}' get capability ID wey empty or wey dey two times.
+1673	Module '{0}' need module '{1}' wey dem off.
+1674	Register each participant for '{0}' wit separate scope for each document view.
+1675	Module '{0}' need module '{1}' wey no dey.
+1676	Command dem wey no get handler: {0}
+1677	Command wey dey two times: {0}
+1678	Command place dem wey dey wait don already work or dem no dey placed again: {0}
+1679	Content command must get identifier.
+1680	Content command '{0}' must get definition inside di command catalog.
+1681	Di content command “{0}” must declare source capability wey we support.
+1682	Content command '{0}' no get handler for source capability wey e need.
+1683	Command prefix '{0}' and '{1}' dey climb each oda.
+1684	Command must get identifier.
+1685	Command definition dem repeat ID or shortcut: {0}
+1686	One module put command "{0}" for "{1}", but we no sabi di command or di place.
+1687	Module dem put command "{0}" more than one time for "{1}".
+1688	Choose document capability for di command.
+1689	More than one handler claim di document capability "{0}" for dis command.
+1690	Any text
+1691	Book structure
+1692	.NET regex
+1693	Find am
+1694	Find am…
+1695	Dis document
+1696	 · block {0}, text {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Find option dem
+1699	Exact match dey keep di exact Unicode character dem. Complete word dey count Unicode letter, mark, number and underscore as word character. Regex dey use culture-invariant .NET UTF-16 matching wit multiline anchor, di dot no dey match new line, and time limit na {0} ms. E no dey comot accent or do normalization. Change dem get im own excerpt filter wey no mind letter case.
+1700	raw source wit draft dem inside · e dey open Code
+1701	Raw source
+1702	rendered text for proofreading from correct source/draft · e dey open di editor wey dey active (Code range fit get markup inside)
+1703	Rendered text
+1704	Wetin Find see
+1705	{0} · {1}{2} result · {3}
+1706	Revision EPUB
+1707	{0} · {1} · {2} · Unicode, no normalization
+1708	 · {0}
+1709	 · {0} resource wey we skip
+1710	 · {0} match dey cross file/generated boundary or dem no get source range wey sure
+1711	 · {0} resource wey we no fit read
+1712	No mind letter case
+1713	Exact text
+1714	Follow letter case
+1715	Next result
+1716	See replacement first
+1717	See all replacement first
+1718	Result bifor
+1719	Raw source dey search tag, attribute and exact source character. Rendered text dey search di text wey dey show for proofreading, without hidden text, tag, script and page/ref label; wen you go di source, markup fit dey between.
+1720	Regular expression (.NET)
+1721	Replace am…
+1722	Replacement na exact text. We no support regex capture/context substitution. Rendered replacement dey keep inline structure and dey escape di text wey you put; raw source must remain correct XHTML.
+1723	Replacement tool dem
+1724	Revision source
+1725	Action dem
+1726	All of dem
+1727	File dem
+1728	Which kind text to search
+1729	Wia to search
+1730	Select wia to search and enta text.
+1731	Undo replacement
+1732	Unicode · e no dey comot accent or do normalization
+1733	Complete word
+1734	Column
+1735	Go to line
+1736	Go to source line
+1737	Line
+1738	Source column
+1739	Source line
+1740	All di note dem
+1741	Extra ·
+1742	{0} book {1}{2}
+1743	From heading dem — di book no get contents list
+1744	{0} (target no dey)
+1745	No heading match.
+1746	Open all
+1747	Close all
+1748	Open {0} wide
+1749	Close {0} small
+1750	Show dis chapter
+1751	Go to chapter or section
+1752	Revision wey you fit edit
+1753	{0} · {1} · {2} · {3} · {4:N0} byte wey don apply
+1754	Filter contents list
+1755	Font dem
+1756	Go to reference
+1757	Go to note
+1758	Image dem
+1759	No earlier place dey for di contents list history.
+1760	No later place dey for di contents list history.
+1761	No earlier heading dey inside dis book.
+1762	No later heading dey inside dis book.
+1763	Di note no dey inside di book
+1764	Di reference no get identifier
+1765	No reference dey point to dis note
+1766	Note wey no get reference
+1767	draft wey you neva apply no dey di list
+1768	Note dem wey dey show
+1769	{0} of {1} note dey show · {2} get problem
+1770	E get problem
+1771	Oda ones
+1772	Package and navigation
+1773	Printed EPUB label: {0}. E no be editor sheet or physical PDF index.\n{1} · source line {2}
+1774	, only to read
+1775	 · Only to read
+1776	{0} ({1})
+1777	Endnote dem
+1778	Note dem
+1779	Resource dem
+1780	Search note dem
+1781	{0} · {1} · {2} · source line {3} · {4}
+1782	{0}\n{1} · source line {2}
+1783	Style dem
+1784	Text
+1785	Excerpt of change wey don apply
+1786	Change dem · first open original and revision to compare.
+1787	Change dem · {0} filter · {1} result · excerpt from compare of wetin don apply
+1788	Dis document · {0} · {1}
+1789	{0} · enta text. {1} search · {2}
+1790	Raw source
+1791	Rendered text for proofreading
+1792	Revision EPUB
+1793	Search result don change; run Find again.
+1794	We dey search… · e dey work for your own machine
+1795	{0} · {1} · match for rendered text · {2} · source {3}:{4}
+1796	{0} · {1} · match for source {2}:{3}
+1797	Di book don change since di rendered search. Run Find again.
+1798	Di source don change since dis search. Run Find again.
+1799	Enter dey run di command wey you select · Esc dey close am
+1800	Command dem wey match

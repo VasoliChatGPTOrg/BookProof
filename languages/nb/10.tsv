@@ -1,0 +1,300 @@
+2701	Et tomt felt arver bokens metadata.
+2702	Overstyr vurdering
+2703	Et tomt felt arver bokens Calibre-vurdering. Stjerner fra 0 til 5, for eksempel 4.5.
+2704	Overstyr serie
+2705	Et tomt felt arver bokens metadata.
+2706	Overstyr nummer i serien
+2707	Et tomt felt arver bokens metadata.
+2708	Overstyr emneord
+2709	Et tomt felt arver bokens metadata.
+2710	Overstyr tittel
+2711	Et tomt felt arver bokens metadata.
+2712	Overstyr sorteringstittel
+2713	Et tomt felt arver bokens metadata.
+2714	Minste linjehøyde
+2715	Skriftfamilie med fast bredde
+2716	Størrelse for fast bredde
+2717	Fjern avstand mellom avsnitt
+2718	Første trykte sidetall
+2719	Forskyvning av odde/partallssider
+2720	Positive verdier flytter oddetallssider mot høyre og partallssider mot venstre.
+2721	av
+2722	på
+2723	Papirretning
+2724	Min. linjer nederst på siden
+2725	Andre CSS-egenskaper som skal fjernes
+2726	Profil for utdataenhet
+2727	Avansert sidetallskart
+2728	Én angivelse på hver linje eller mellom semikolon; # innleder en kommentar. Nummerering etter fysisk side: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varianter: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Speilvending: align = outside, inside eller center. Maler kan også bruke {{physical}} og {{historical}}. Ingenting i kartet blir kjørt.
+2729	Ferdig format
+2730	Komprimer resultatet
+2731	Samsvar for resultatet
+2732	Mål-DPI for bilder (0 = original)
+2733	JPEG-kvalitet for omregnede bilder
+2734	Bevar hyperlenker
+2735	PDF-disposisjon/bokmerker
+2736	Lesbar kode i mellomresultatet
+2737	Tagget PDF
+2738	Foretrekk kildens omslagsbilde
+2739	Når dette er på, skrives erstatningsbildet bare ut for en bok uten egen omslagsside; når det er av, erstatter det bokens omslagsside.
+2740	Bevar kildens skriftstørrelser
+2741	Lag trykt register
+2742	Bruk utdataenhetens mål
+2743	For en PDF som er beregnet på en enhet, ikke på fysisk utskrift.
+2744	Tegnsetting
+2745	Sideområde
+2746	Egendefinert sideområde
+2747	Sidene i et utvalg slik forhåndsvisningen teller dem, fra 1. 5-9, 12 skriver sidene fra 5 til 9 og side 12, 20- skriver side 20 og alt etter den, og -4 skriver de fire første sidene.
+2748	Hva Eksporter PDF skriver: alle sidene, siden som forhåndsvisningen viser, eller sidene i det egendefinerte sideområdet. Oppsettet og sidetallene er de samme som for hele utskriften. Med ark omfatter resultatet hvert ark som har en av sidene, med begge arksidene.
+2749	Fjern første bilde
+2750	Reparer rekkefølgen av overskriftsnivåer
+2751	Skriftfamilie uten seriffer
+2752	Normaliser sceneskift
+2753	Erstatning for sceneskift
+2754	Skriftfamilie med seriffer
+2755	Arkretning
+2756	Fysisk ark
+2757	Sidestørrelse på arket
+2758	Tilpass til arket skalerer sidene jevnt, opp eller ned, slik at de fyller området skriveren kan skrive på. Arkvisningen og forhåndskontrollen oppgir skalaen. I faktisk størrelse skaleres ingenting.
+2759	Sider per legg
+2760	Brukes av det egendefinerte legget: et tall som er delelig med fire, siden hvert falsede ark har fire sider.
+2761	Grunnstørrelse
+2762	Skala for skriftstørrelser
+2763	Størrelsene som de logiske skrifttrinnene tilordnes.
+2764	Åpningssider uten sidetall
+2765	Bevar kildens innebygde stiler
+2766	@page-regel
+2767	regel for p
+2768	regel for html eller body
+2769	Avstand etter avsnitt
+2770	Avstand før avsnitt
+2771	Startsted for lesing (XPath)
+2772	Endret fra {0}
+2773	Utelukker {0}, som også er på: Utskriften bruker ingen av dem
+2774	Uttrykkelig tom eller null i profilen; erstatter {0}
+2775	Fra bokens CSS ({1}): {0}
+2776	Fra utdataenheten: {0}
+2777	Fra bokens sideretning: {0}
+2778	Arvet (standard {0})
+2779	Endrer bare hvordan grensesnittet viser verdier; utskriften bruker det ikke
+2780	Angitt i profilen; erstatter {0} fra bokens CSS
+2781	Angitt i profilen; erstatter {0} fra bokens sideretning
+2782	Profilens verdi {0} godtas ikke og har ingen virkning. {1}
+2783	Angitt i profilen
+2784	Virker bare når {0} er på
+2785	Virker bare når {0} er «{1}»
+2786	Fra bokens CSS: {0}, fordi «{1}» er på. Profilens {2} gjelder ikke.
+2787	Fra utdataenheten: {0}, fordi «{1}» er på. Profilens {2} gjelder ikke.
+2788	{0}: {1}. Lagret i utskriftsprofilen; utskriften av revisjonen bruker det.
+2789	Bruk delsett av innebygde skrifter
+2790	Ta med gjenkjente kapitler
+2791	Tillat like etiketter med ulike mål
+2792	Utelat titler (regex)
+2793	XPath for nivå 1
+2794	XPath for nivå 2
+2795	XPath for nivå 3
+2796	Maks. reservelenker i innhold
+2797	Kilde for innhold
+2798	Utskrivbart innhold
+2799	Terskel for reservelenker
+2800	Overskrift for innhold
+2801	Translitterasjon
+2802	Måleenheter
+2803	Slå sammen brutte linjer
+2804	Faktor for linjesammenslåing
+2805	Loggnivå
+2806	Min. linjer øverst på siden
+2807	Bokens CSS angir ingen av disse utskriftsinnstillingene.
+2808	Bokens CSS angir {0}. En innstilling som ikke er angitt i profilen, arver den.
+2809	Stilark som er lengre enn {1} tegn, tas ikke med: {0}.
+2810	Innhold og register
+2811	Omslag og metadata
+2812	CSS og stiler
+2813	Diagnostikk
+2814	Skrifter
+2815	Heuristikk
+2816	Kategori for utskriftsinnstillinger
+2817	Sideoppsett
+2818	Avsnitt
+2819	PDF-innstillinger
+2820	Topp- og bunntekst
+2821	Ark og innbinding
+2822	Strukturgjenkjenning
+2823	Tekstnormalisering
+2824	Transformasjonsregler
+2825	Endre {0}
+2826	{0} ({1}): Verdien {2} godtas ikke, så feltet arver
+2827	{0}: Innstillingen støttes ikke og beholdes uendret
+2828	Disse feltene har ingen virkning her og skrives uendret tilbake ved eksport. Velg en avvist verdi for å vise feltet; Enter går til det.
+2829	Funn i profilen ({0})
+2830	Gruppe av utskriftsinnstillinger
+2831	Behold denne kategorien når en annen utskriftsfane på båndet åpnes
+2832	Bare endrede innstillinger
+2833	Ingen bok er åpen, så innstillingene arver bare fra enheten og standardverdiene.
+2834	Ingen utskriftsinnstilling passer.
+2835	Sidene i boken går fra høyre til venstre, så den er bundet inn på høyre kant med mindre profilen angir kanten.
+2836	Gjør om endring av utskriftsinnstilling
+2837	Gjør om endring av utskriftsinnstilling: {0}
+2838	Tilbakestill kategori
+2839	Tilbakestill {0}
+2840	Tilbakestill gruppe
+2841	Transformasjonsregler i profilen: {0}. De redigeres med regelkommandoene for tekst, CSS og HTML (sak #454–#456).
+2842	Finn utskriftsinnstilling
+2843	Lagret i utskriftsprofilen «{0}». Utskriften av revisjonen settes med disse innstillingene, unntatt der feltet sier at utskriften ikke bruker dem ennå.
+2844	Angre endring av utskriftsinnstilling
+2845	Angre endring av utskriftsinnstilling: {0}
+2846	{0}: støttes ikke, beholdes uendret
+2847	Plasser uten side: {0}.
+2848	Sidene skrives ut i {0} % av størrelsen for å passe til arket.
+2849	Det siste legget har {0} av {1} sider.
+2850	Bokdeler
+2851	Sideoppsett
+2852	Klargjøring
+2853	Utskrift
+2854	Typografi
+2855	Tekstnormalisering, heuristikk og strukturgjenkjenning arver igjen.
+2856	Prosjektet bruker den lagrede utskriftsprofilen «{0}».
+2857	Utskriftsprofilen kunne ikke lagres.
+2858	Utskriftsprofilen «{0}» er en kopi av den forrige.
+2859	Utskriftsprofilen «{0}» er lagret blant forhåndsinnstillingene dine.
+2860	Utskriftsprofil
+2861	Ny utskriftsprofil «{0}»: Alle innstillinger arver.
+2862	{0} ble ikke endret: {1}
+2863	{0} står i inspektøren for utskriftsinnstillinger.
+2864	Bruk profilen «{0}»
+2865	Før: originalen
+2866	Før: profilen før «{0}»
+2867	Utskriften det skal sammenlignes med, kunne ikke lages: {0}
+2868	{0} trenger originalen, eller en utskriftsinnstilling som er endret i dette prosjektet, å sammenligne utskriften med.
+2869	Det er ingenting å sammenligne utskriften med: Prosjektet har verken original eller tidligere profil.
+2870	Utskriftsdiagnostikken er lagret i {0}.
+2871	Utskriftsdiagnostikken ble ikke lagret: {0}
+2872	Setter opp utskriften…
+2873	Boken, utkastene, utskriftsprofilen eller utskriftsvisningen ble endret. Prøv på nytt.
+2874	Advarsler i forhåndskontrollen: {0}.
+2875	PDF-en er eksportert til {1}. Sider: {0}.
+2876	PDF-en er eksportert til {1}. Arksider: {0}.
+2877	Forhåndsvisningen av utskriften kunne ikke lages: {0}
+2878	Utskrift krever skrivebordsprogrammet; denne utgaven har ingen utskriftsmotor.
+2879	Utskriftsrapporten er lagret i {0}.
+2880	Utskriftsrapporten ble ikke lagret: {0}
+2881	{0} er bygd inn i utskriftsprofilen.
+2882	Omslaget kunne ikke bygges inn. {0}
+2883	Bygg inn omslag fra fil…
+2884	Utskriftsprofilen «{0}» er eksportert til {1}.
+2885	Importer profilfil…
+2886	Utskriftsprofilen «{0}» er importert fra {1}.
+2887	{0} kunne ikke importeres: {1}
+2888	Utskriften bruker innstillingene for PDF og diagnostikk som profilen angir: {0}.
+2889	Skriver
+2890	Sider av papiret
+2891	Papir
+2892	Skalering
+2893	Tilpass til papiret
+2894	Skriv ut
+2895	Ingen skriver er tilgjengelig her. Eksporter PDF lagrer den samme utskriften i en fil som alle programmer kan skrive ut.
+2896	Spør skriveren hva den tilbyr…
+2897	Én side
+2898	Begge sider, vendt om langsiden
+2899	Begge sider, vendt om kortsiden
+2900	Som sidene, {0}
+2901	Papiret i skriveren
+2902	Sidene, {0}, er større enn papiret og mister kantene i faktisk størrelse.
+2903	Sidene, {0}, er mindre enn papiret og skrives ut midt på det.
+2904	Denne skriveren lar {0} {2} langs kantene stå tomt, mer enn de {1} {2} profilen regner med.
+2905	Denne skriveren snur ikke papiret selv, så den skriver ut på én side.
+2906	Den forrige utskriften sendes fortsatt til skriveren.
+2907	Ikke skrevet ut: {0}
+2908	Utskriften er sendt til {0}.
+2909	Utskriften er overlatt til utskriftsdialogen på denne enheten.
+2910	Setter opp utskriften…
+2911	Sender utskriften…
+2912	Oppsettet av utskriften ble stoppet. Det starter på nytt ved neste endring i boken eller profilen.
+2913	Ingen skrift har en glyf for «{0}» (U+{1}); siden viser en tom boks i stedet.
+2914	Profilen angir PDF/UA-1, som krever språket i teksten, men verken boken eller profilen oppgir noe; filen er tagget, men oppgir ikke PDF/UA-1.
+2915	{0} Utskriften bruker ikke denne skriftfilen fra boken og setter teksten i en reserveskrift.
+2916	Skriftfilen «{0}» i boken kan ikke brukes: Den er skadet, kryptert eller av en type BookProof ikke støtter. Utskriften setter teksten i en reserveskrift.
+2917	Skriftfilen «{0}» i boken oppgir ingen innebyggingsrettigheter som BookProof kan lese. Utskriften bruker den uten å bekrefte at lisensen tillater innebygging.
+2918	Innholdsoppføringen «{0}» fører ikke til noe sted i den trykte boken og har ingen side.
+2919	Innholdsfilteret «{0}» er ikke et regulært uttrykk som kan brukes; ingen oppføring ble utelatt.
+2920	Sideetikettene i det trykte innholdet falt ikke til ro: Sidene som noen oppføringer oppgir, kan avvike fra sidene de fører til.
+2921	{0} er allerede Unicode-tekst; tegnkodingen {1} brukes ikke på den.
+2922	{0} kan ikke leses som {1}; det skrives ut med tegnkodingen det selv oppgir.
+2923	Profilen slår av innebygging av skrifter eller bruk av delsett. PDF-en bygger likevel inn delsett av skriftene den bruker.
+2924	Skalaen for skriftstørrelser må angi {0} størrelser i punkt, den minste først. Standardskalaen brukes.
+2925	Fotnoten «{0}» i {1} er høyere enn det er plass til nederst på en side, og utskriften kan ikke dele den, så den mangler i utskriften. Plasser fotnotene etter kapitlet, etter boken eller ved kilden.
+2926	Fotnoten «{0}» i {1} ble skrevet ut på PDF-side {2}. Den første henvisningen til den står på PDF-side {3}.
+2927	Orddeling er på, men en del tekst har ikke angitt språk. Disse ordene deles bare der teksten inneholder myke bindestreker.
+2928	Automatisk orddeling fant ingen delingssteder i de prøvde ordene for språket {0}.
+2929	Registeret fører opp termen «{0}» i flere oppføringer ({1}); det trykte registeret samler sidene deres i én oppføring.
+2930	Det trykte registeret er slått på, men boken har ingen merkede registertermer; ikke noe register skrives ut.
+2931	Registeroppføringen «{0}» viser til et sted som ikke finnes i den trykte boken; den har ingen side der.
+2932	Registeroppføringen «{0}» peker på nytt til {1}, som en tidligere stedsangivelse allerede viser til; det trykte registeret oppgir siden én gang.
+2933	Registeroppføringen «{0}» peker til {1}, der boken ikke har noen merket registerterm; det trykte registeret utelater den siden.
+2934	Sideetikettene i det trykte registeret falt ikke til ro: Sidene som noen oppføringer oppgir, kan avvike fra sidene der termene står.
+2935	Boken har ingen registerseksjon; det trykte registeret står i et eget dokument etter det siste, under registeroverskriften i profilen.
+2936	{0} Utskriften setter tekst i denne installerte skriften, og utskriftsmotoren kan ikke utelate en skrift den tegner med, fra PDF-en. Velg en annen skrift før du distribuerer PDF-en.
+2937	En PDF oppgir XMP-metadata bare med en utgivelsesdato, så disse feltene skrives ikke til PDF-en: {0}.
+2938	PDF/A tillater bare metadataskjemaene den selv deklarerer, så disse feltene skrives ikke til PDF-en: {0}.
+2939	Notehenvisningen «{0}» i {1} fører ikke til noen note i den trykte boken; lenken fører ingen steder.
+2940	Notehenvisningen «{0}» i {1} fører til en ID som flere elementer i dokumentet har ({2}); utskriften lenker til det første av dem.
+2941	Utskriftsspråket i profilen er ikke en språkkode som «sr-Latn». Bokens språk brukes.
+2942	Profilen slår på både «Fjern avstand mellom avsnitt» og «Sett inn tom linje mellom avsnitt». De utelukker hverandre, så ingen av dem gjelder.
+2943	Utskriften bruker ikke innstillingen «{0}» slik profilen angir den: Denne versjonen kan ikke gjøre det.
+2944	CSS-regler i utskriftsprofilen krever at innebygde stiler beholdes.
+2945	Heuristikken kunne ikke lese {0}; det skrives ut som det står.
+2946	De skrevne innrykkene blir stående i utskriften fordi CSS-innrykket ikke kunne settes: {0}
+2947	Heuristiske forslag som ikke er sikre nok til å brukes i utskriften uten tilsyn: {0}. Gå gjennom dem med Heuristisk behandling.
+2948	Bare tekstregler i utskriftsprofilen støtter regulære uttrykk.
+2949	Utskriftsregel {0}
+2950	Utskriftsregel {0} ble ikke brukt. {1}
+2951	Topp- eller bunnteksten får ikke plass: Margen har ikke rom for den ved den angitte avstanden, eller teksten er bredere enn tekstområdet.
+2952	Topp- eller bunnteksten bruker «{0}», som ikke er en plassholder; det skrives ut som det står.
+2953	Kortformdeklarasjoner i {1} som er beholdt som skrevet, fordi verdien ikke kan deles opp med sikkerhet: {0}.
+2954	Linjehøyder i {1} som ikke kunne sammenlignes med minste linjehøyde, og som er beholdt som skrevet: {0}.
+2955	Kortformdeklarasjoner i {1} som beholder fargen, fordi fargefilteret ikke fjerner farger fra kortformer det ikke utvider: {0}.
+2956	{0}, linjene {1}
+2957	{0} har ikke lenker til de samme stilarkene som det første dokumentet; i utskriftsoppsettet gjelder hvert stilark hele boken.
+2958	Utskriftsoppsettet kan ikke tegne bildet {0}.
+2959	Utskriftsoppsettet kan ikke laste inn {0}; det som viser til det, skrives ut uten det.
+2960	{0} kan ikke dekodes med tegnkodingen det oppgir; det skrives ikke ut.
+2961	{1} har innhold som utskriften ikke kan sette slik boken mener det: <{0}>, {2}×. Sammenlign de utskrevne sidene med boken.
+2962	En formel i {0} er bredere enn siden, som kutter den av.
+2963	Teksten «{0}» er kuttet av boksen den står i.
+2964	Utskriftsoppsettet bruker ikke attributtene {1} på rot- eller body-elementet i {0}.
+2965	Leserekkefølgen fører opp {0}, som ikke finnes i boken; det skrives ikke ut.
+2966	Den forhåndsinnstilte margen «{0}» er ukjent; sidene bruker margene «{1}».
+2967	Forskyvningen av odde/partallssider flytter teksten {0:0.#} pt forbi skjærekanten; den margen skrives ut som null.
+2968	Innhold
+2969	Register
+2970	Noter
+2971	Uttrykket for startstedet, «{0}», velger ikke noe element; PDF-en åpnes på første side.
+2972	Kalibreringsankeret kan ikke identifiseres entydig.
+2973	Fotnote {0}
+2974	En trykt etikett som ikke er numerisk, krever kalibrering.
+2975	Tilordningen gir ikke en positiv fysisk PDF-indeks.
+2976	Gjennomgangen av projeksjonen krever et dokument.
+2977	Kildemarkøren kan ikke identifiseres entydig.
+2978	Kildemarkøren mangler.
+2979	Note uten henvisning {0}
+2980	Et bevart prosjektvedlegg er i konflikt med en gjeldende oppføring: {0}
+2981	Merknadene ble endret i mellomtiden; prøv på nytt.
+2982	Bruk eller forkast utkastene før du erstatter en bok.
+2983	Bruk eller forkast utkastene til {0} før du angrer eller gjør om endringer som er tatt i bruk.
+2984	Bufferen tilhører en annen økt.
+2985	Lagre en kompatibilitetskopi med et annet filnavn. Det opprinnelige prosjektet er beskyttet mot overskriving.
+2986	Rett ugyldige kodeutkast før du redigerer dette innholdet.
+2987	Utkastkonflikt i {0}; last inn på nytt eller forkast utkastet.
+2988	Historikken til utkastet stemmer ikke lenger med kilden.
+2989	{0} har et ugyldig utkast. Rett eller forkast det før revisjonen endres; gyldige utkast tas i bruk sammen med endringen.
+2990	Håndskriften ble endret i mellomtiden; prøv på nytt.
+2991	Ugyldig prosjektmanifest.
+2992	Ugyldige innstillinger for arbeidsområdet; standardvisningene er gjenopprettet.
+2993	Boken mangler: {0}
+2994	Det er ingen bok å fjerne på den siden.
+2995	Ikke et BookProof-prosjekt.
+2996	Åpne en bok først.
+2997	Åpne en revisjons-EPUB først.
+2998	Åpne en revisjon først.
+2999	Revisjonen, utkastene eller profilen ble endret. Forhåndsvis optimaliseringen på nytt.
+3000	Prosjektets sammenligningsomfang støttes ikke. Prosjektet er verken åpnet eller endret.

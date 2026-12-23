@@ -1,0 +1,300 @@
+2401	Panatilihing kasama ng susunod
+2402	Taas ng linya sa print
+2403	Mga gabay ng margin
+2404	Mga margin
+2405	Markahan ang mga link ng PDF
+2406	Mga override ng metadata
+2407	Pahina ng metadata
+2408	Susunod na pahina ng print
+2409	I-normalize ang teksto ng aklat
+2410	Orientation
+2411	Mga panuntunan ng page break
+2412	Pagnunumero ng pahina
+2413	Mga offset ng pahina
+2414	Range ng pahina
+2415	Advanced na setup ng pahina
+2416	Laki ng papel
+2417	Mga setting ng talata sa print
+2418	Format ng PDF
+2419	Mga opsyon ng PDF
+2420	Preflight
+2421	Nakaraang pahina ng print
+2422	Calibration ng printer
+2423	Profile ng pag-print
+2424	I-duplicate ang profile ng pag-print
+2425	I-export ang profile ng pag-print
+2426	Bagong profile ng pag-print
+2427	I-save ang profile ng pag-print
+2428	Pag-normalize ng bantas
+2429	I-reset ang mga opsyon ng conversion
+2430	Mga template ng header at footer
+2431	Mga break ng kabanata at seksyon
+2432	Orientation ng sheet
+2433	Mga setting ng sheet
+2434	Laki ng sheet
+2435	Panatilihin ang mga istilo ng source
+2436	Puwang pagkatapos sa print
+2437	Puwang bago sa print
+2438	Pagtukoy ng mga nilalaman
+2439	Lugar ng mga nilalaman
+2440	Transliterasyon
+2441	Pagdugtungin ang mga linya
+2442	Magkaharap na pahina
+2443	Mga lohikal na pahina
+2444	Maraming pahina
+2445	Preview ng sheet
+2446	Isang pahina
+2447	Kontrol ng widow at orphan
+2448	Pagkatapos: Rebisyon
+2449	Bago: {0}
+2450	Mga pahinang magkaiba: {0} ng {1}
+2451	Wala sa print na ito
+2452	walang pahinang magkaiba
+2453	magkaiba ang mga ipinapakitang pahina
+2454	magkapareho ang mga ipinapakitang pahina
+2455	{0}, magkaiba
+2456	Naka-embed na pabalat · {0}
+2457	Preview ng kapalit na pabalat
+2458	{0} × {1} px, {2}
+2459	Magdagdag
+2460	Gilid
+2461	Paghambingin
+2462	Mga nilalaman
+2463	Pabalat
+2464	CSS
+2465	Alisin ang gitling
+2466	Mga kabanata
+2467	Mga heading
+2468	Indent
+2469	Font
+2470	Opsyon ng font
+2471	Laki
+2472	Footer
+2473	Header
+2474	Mga heuristic
+2475	I-enable
+2476	HTML
+2477	Paggigitling
+2478	Inspector
+2479	Isama sa susunod
+2480	Taas ng linya
+2481	Metadata
+2482	Mga break
+2483	Mga offset
+2484	Laki
+2485	Bantas
+2486	Mga template
+2487	Mga seksyon
+2488	Orientation
+2489	Istilo ng source
+2490	Teksto
+2491	Pagtukoy
+2492	Lugar
+2493	I-transliterate
+2494	Pagdugtungin
+2495	Aklat · siksik
+2496	Aklat · maluwag
+2497	Walang border
+2498	Ibaba
+2499	Klasikong ikasiyam
+2500	Custom
+2501	Mga custom na margin…
+2502	Hanggang {0:0.###} {1} lang ang lapad ng mga custom na margin. Pumili ng ibang preset para i-edit ang mga gilid nito.
+2503	Itaas {0:0.###} · kanan {1:0.###} · ibaba {2:0.###} · kaliwa {3:0.###} {4}
+2504	{0:0.###} {1} sa bawat gilid
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Itaas {0}/{4} · labas {1}/{4} · ibaba {2}/{4} · loob {3}/{4} ng pahina
+2507	Itaas {0:0.###} · labas {1:0.###} · ibaba {2:0.###} · loob {3:0.###} {4}
+2508	Loob
+2509	Kaliwa
+2510	{0} · {1}
+2511	{0} mm
+2512	I-mirror sa magkaharap na pahina
+2513	Naka-mirror na aklat
+2514	Katamtaman
+2515	Makitid
+2516	Normal
+2517	Itaas / kanan o labas / ibaba / kaliwa o loob. Mga nakasanayang may pangalan, hindi pamantayan ng papel: ang unang anim ay mula sa gallery ng margin ng Word.
+2518	Office 2003
+2519	Labas
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} ng pahina
+2521	Mga preset ng margin
+2522	Kanan
+2523	Tesis · may binding
+2524	Itaas
+2525	Malapad
+2526	Naka-mirror
+2527	Na-export sa {1}: mga pahina {0}.
+2528	Na-export sa {1}: mga sheet {0}.
+2529	Hindi naisulat ang PDF: {0}
+2530	Humaharang sa output: {0}
+2531	Mga block ng aklat na binago para sa print: {0} (teksto {1}, istruktura {2}, istilo {3}).
+2532	Walang nakahahadlang sa print na ito.
+2533	Mga natuklasan sa preflight
+2534	Ang laman ng print ng rebisyong ito sa kasalukuyang profile, at ang hindi mai-print ayon sa isinasaad ng aklat at ng profile. Walang binabago.
+2535	Isama ang teksto ng aklat sa diagnostics
+2536	Tala: {0}
+2537	Isinusulat ng I-export ang PDF ang mga pahina ng aklat.
+2538	Isinusulat ng I-export ang PDF ang mga panig ng sheet ayon sa imposisyon.
+2539	Mga isinusulat na pahina: {0} ({1} ng {2}).
+2540	I-save ang diagnostics…
+2541	I-save ang ulat…
+2542	Mga isinusulat na sheet: {0} ({1} ng {2}).
+2543	Profile {0}: {1} pahina sa {2} sheet ({3} panig ng sheet).
+2544	Preflight ng print
+2545	Babala: {0}
+2546	Ipinapalagay ng aktuwal na laki na tama ang density na iniuulat ng display.
+2547	likod
+2548	May mga natuklasan sa layout: {0}.
+2549	Kailangan ng magkabilang panig ang mga nakatiklop na sheet, pero isang panig lang ang ipini-print ng profile.
+2550	harap
+2551	Walang pahina ang print.
+2552	Walang natitirang bahaging mapi-print sa sheet dahil sa mga margin ng printer.
+2553	Walang natitirang lugar para sa mga pahina sa sheet na ito dahil sa mga margin ng printer, mga offset ng printer at mga crop mark. Pumili ng mas malaking sheet o mas maliliit na margin.
+2554	Walang natitirang bahagi para sa teksto dahil sa mga margin.
+2555	Inililipat ng mga offset ng printer ang mga pahina at ang bleed ng mga ito sa margin ng printer sa sheet: kasama ang mga offset, kailangan ng mga pahina ng {0} × {1} mm, pero ang bahaging mapi-print ay {2} × {3} mm. Bawasan ang mga offset o ang mga margin ng printer, o itakdang ikasya ang mga pahina sa sheet; sa aktuwal na laki, walang ini-scale.
+2556	Pahina {0} ng {1}
+2557	May pahinang lumalampas, kasama ang bleed nito, sa bahaging mapi-print ng sheet.
+2558	Hindi magkasya sa sheet ang mga pahinang ito sa sarili nilang laki: kailangan ng mga pahina ng isang panig ng {0} × {1} mm kasama ang bleed, pero ang bahaging mapi-print ng sheet ay {2} × {3} mm. Pumili ng mas malaking sheet, mas kaunting pahina bawat panig, mas maliliit na margin ng printer o mas kaunting bleed, o itakdang ikasya ang mga pahina sa sheet; sa aktuwal na laki, walang ini-scale.
+2559	Inihahanda ang preview ng print…
+2560	{0} %
+2561	Hindi maipakita ang mga panig ng sheet: kailangan ng mga pahina ng isang panig ng {0} × {1} mm kasama ang bleed, pero {2} × {3} mm ang naipi-print ng sheet.
+2562	Sheet {0} ng {1}, {2}
+2563	Hindi mabubuo ang signature na {0} pahina mula sa buong nakatiklop na sheet na tig-apat na pahina. Pumili ng multiple ng apat.
+2564	Umaabot ang teksto sa gilid na hindi mapi-print ng printer, kung ipi-print ang mga pahina sa papel na kasinlaki nila. Pumili ng mas malapad na margin o mas malaking sheet.
+2565	Inililipat ng odd/even na shift ang bahagi ng teksto nang lampas sa gilid ng pahina.
+2566	Mga pahina ng print
+2567	Bahagyang preview · Inihahanda ang buong aklat…
+2568	{0}, wala sa output
+2569	ina-update…
+2570	output: mga pahina {0}
+2571	output: mga sheet {0}
+2572	output: ang pahinang ito
+2573	output: ang sheet na ito
+2574	Profile ng aklat
+2575	Mag-import ng metadata mula sa OPF file…
+2576	Na-import ang metadata ng print mula sa {0}: {1}.
+2577	Hindi magagamit ng print ang value ng: {0}.
+2578	Pagkakahanay
+2579	Punan ang nawawalang alt mula sa metadata ng larawan
+2580	Pahalang na offset ng likod
+2581	Calibration ng printer para sa likod: mag-print ng pansubok na sheet, sukatin ang layo ng likod sa harap at ilagay ang kasalungat na distansya. Naglilipat pakanan at pababa ang mga positibong value habang ipini-print ang likod.
+2582	Patayong offset ng likod
+2583	Gilid ng binding
+2584	Magpasok ng blangkong linya sa pagitan ng mga talata
+2585	Taas ng blangkong linya
+2586	Alisin ang mga labis na talatang walang laman
+2587	Bleed
+2588	Magpasok ng mga break bago ang (XPath)
+2589	Mag-browse…
+2590	Pumili ng file para sa {0}
+2591	Panghiwalay ng kabanata
+2592	Tukuyin ang mga kabanata (XPath)
+2593	Puwang ng mga column
+2594	Mga column
+2595	Sa print: blangkong linyang {0} em sa pagitan ng mga talata
+2596	Sa print: sariling taas ng linya ng aklat, {0} × ang laki ng font
+2597	Sa print: eksaktong {0} pt ang pagitan ng mga linya
+2598	Sa print: taas ng linya na {0} × ang laki ng font, itinaas sa minimum
+2599	Sa print: walang puwang sa pagitan ng mga talata
+2600	Sa print: taas ng linya na {0} × ang laki ng font
+2601	Mga shorthand declaration ng aklat na pinananatili ang kulay, dahil hindi hinahati ng print ang mga ito: {0}
+2602	Mga taas ng linya ng aklat na hindi inihambing sa minimum, dahil hindi relatibo ang mga ito sa laki ng font: {0}
+2603	Mga taas ng linya sa sariling mga rule at istilo ng aklat na itinaas sa minimum: {0}; nananatili ang mga ito sa aklat
+2604	Sa print: ang puwang bago at pagkatapos ng bawat talata
+2605	Mga style attribute ng aklat na hindi isinasama ng print: {0}; nananatili ang mga ito sa aklat
+2606	Hindi ginagamit sa print habang naka-on ang {0}
+2607	Mga kopya
+2608	Panatilihin ang aspect ratio ng pabalat
+2609	Ikinakasya ang kapalit na larawan sa bahagi ng teksto ayon sa proporsiyon nito; kapag naka-off, pinupuno ng larawan ang bahagi. Ipini-print ang sariling pahina ng pabalat ng aklat ayon sa istilo ng aklat.
+2610	Kapalit na larawan ng pabalat
+2611	Isang PNG, JPEG, GIF o WebP file sa computer na ito, ginagamit lang sa print: itinatago ng profile ang path nito, at hindi kinokopya ang larawan sa proyekto o sa EPUB. Ang Pabalat ng aklat sa workspace na Paglalathala ang nagbabago sa sariling pabalat ng aklat.
+2612	Pabalat
+2613	Creep bawat sheet
+2614	Mga marka ng tabas at tiklop
+2615	Markahan ang mga link sa preview
+2616	Panatilihin ang mga intermediate na yugto ng conversion
+2617	Hindi naka-compress na PDF
+2618	Ayusin ang mga gitling ng OCR sa dulo ng linya
+2619	Pinagdudugtong ang mga salitang hinati ng gitling sa dulo ng linya.
+2620	Tukuyin ang mga heading na walang format
+2621	Gamitin ang mga margin ng @page ng dokumento
+2622	Nananaig ang sariling mga margin ng @page ng aklat; fallback ang mga margin ng profile.
+2623	Magkabilang panig
+2624	I-embed ang lahat ng tinutukoy na font
+2625	I-embed ang tinukoy na font family
+2626	Nakabatay sa lisensya ng font ang pag-embed.
+2627	Character encoding ng source
+2628	Ginagamit kapag ini-import ang source; hindi na muling dine-decode ang teksto ng nakabukas na EPUB.
+2629	Palitan ng CSS ang mga entity indent
+2630	Eksaktong taas ng linya (0 = awtomatiko)
+2631	Palawakin ang CSS shorthand sa intermediate na output
+2632	Dagdag na CSS (sa print lang)
+2633	Sa naka-print na output lang nalalapat; hindi binabago ang mga stylesheet ng aklat.
+2634	Alisin ang mga paulit-ulit na pekeng margin
+2635	Default na generic family
+2636	I-filter ang mga kulay
+2637	I-filter ang mga float
+2638	I-filter ang mga font declaration
+2639	I-filter ang mga margin
+2640	I-filter ang padding
+2641	Font ng katawan
+2642	Mga ligature sa font shaping
+2643	Preset ng footer
+2644	Distansya ng footer
+2645	Template ng footer
+2646	Pagnunumero ng talababa
+2647	Mga talababa
+2648	Heading ng mga tala
+2649	Pahalang na offset ng harap
+2650	Calibration ng printer: inililipat ang harap ng bawat sheet habang ipini-print, para bumawi sa lugar kung saan ito inilalagay ng printer. Naglilipat pakanan at pababa ang mga positibong value.
+2651	Patayong offset ng harap
+2652	Romanong numero sa front matter
+2653	Mga pahina pahalang
+2654	Ginagamit ng N-up na imposisyon: ilang pahina ang magkakatabi sa bawat panig ng sheet.
+2655	Mga pahina pababa
+2656	Ginagamit ng N-up na imposisyon: ilang row ng pahina ang nasa bawat panig ng sheet.
+2657	Gutter ng binding
+2658	Posisyon ng gutter
+2659	Idinaragdag ng Sa itaas ang gutter ng binding sa itaas na margin ng bawat pahina, para sa aklat o pad na may binding sa itaas na gilid.
+2660	Hard margin ng printer
+2661	Preset ng header
+2662	Distansya ng header
+2663	Template ng header
+2664	I-enable ang heuristic na pagproseso
+2665	Paggigitling ayon sa wika
+2666	Imposisyon
+2667	Indent ng unang linya
+2668	Heading ng indeks
+2669	Ang heading ng naka-print na indeks na walang sariling seksyon ng indeks sa aklat at nasa likod ng huling dokumento. Pinananatili ng indeks na nasa seksyon ng aklat ang heading ng seksyong iyon. Kapag hindi itinakda, ang heading ay ang salita para sa indeks sa wika ng output. Kapag walang laman, walang ipi-print na heading.
+2670	{0} mula sa CSS ng aklat
+2671	default na {0}
+2672	{0} mula sa output device
+2673	Profile ng input device
+2674	Kung paano binibigyang-kahulugan ang mga unit ng source na relatibo sa device.
+2675	Kilalanin ang mga pattern ng italic
+2676	Panatilihin ang mga ligature ng Unicode
+2677	Panatilihin ang heading kasama ng susunod na talata
+2678	Panatilihing buo ang mga talata
+2679	Pagitan ng linya
+2680	Gawing linear ang mga talahanayang pang-layout
+2681	Hindi kailanman pina-flatten ang mga talahanayan ng data nang walang tahasang pagpili.
+2682	Hatiin ang mahahabang salita
+2683	Preset ng margin
+2684	Mga nakasanayan ang mga preset, hindi pamantayan ng papel. Nagiging custom ang mga margin kapag nag-edit ng gilid. Idinaragdag ang gutter ng binding sa loob na gilid, o sa itaas kung iyon ang sinasabi ng posisyon nito.
+2685	Override ng may-akda
+2686	Kapag walang laman, minamana ang metadata ng aklat.
+2687	Override ng pag-uuri ng may-akda
+2688	Kapag walang laman, minamana ang metadata ng aklat.
+2689	Override ng paglalarawan
+2690	Kapag walang laman, minamana ang metadata ng aklat.
+2691	Override ng ISBN
+2692	Kapag walang laman, minamana ang metadata ng aklat.
+2693	Override ng wika
+2694	Kapag walang laman, minamana ang metadata ng aklat. Tinutukoy ang wika ng PDF at ng nabuong pahina ng pamagat; inilalatag at ginigitlingan ang teksto ng aklat sa sarili nitong wika.
+2695	Magpasok ng pahina ng metadata
+2696	Override ng producer
+2697	Kapag walang laman, minamana ang metadata ng aklat.
+2698	Override ng petsa ng publikasyon
+2699	Kapag walang laman, minamana ang metadata ng aklat. Petsang tulad ng 2026-05-01, 2026-05 o 2026, na isinasaad ng PDF bilang petsa ng paggawa nito.
+2700	Override ng tagapaglathala

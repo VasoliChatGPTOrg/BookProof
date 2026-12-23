@@ -1,0 +1,300 @@
+1501	Forhåndsvisning av rettelser
+1502	Foreslåtte rettelser: {0}
+1503	Forhåndsvisningen av rettelsene stemmer ikke med det gjeldende utkastet.
+1504	Kan ikke forhåndsvise rettelsene: {0}
+1505	Forhåndsvis med de gjeldende innstillingene før du velger Bruk.
+1506	Omfang for rettelser
+1507	Punkttegn
+1508	Unicode-kodepunkt
+1509	Opphavsrettstegn
+1510	Ellipse
+1511	Gresk stor omega
+1512	Avsnittsmerke
+1513	Pil høyre
+1514	Søk etter symboler
+1515	Paragraftegn
+1516	Varemerkesymbol
+1517	{0} ({1})
+1518	Ingen XHTML, innebygd SVG eller innebygde stilark i boken har referanser til disse brukerstilene. Bare de avmerkede stilene fjernes, i ett steg som Angre opphever.
+1519	Ubrukte stiler som er fjernet: {0}. Angre gjenoppretter dem.
+1520	Referanser i {0} kunne ikke leses og kan fortsatt bruke disse stilene. De beholdes med mindre du merker av for dem.
+1521	Oppdater alle avsnitt som bruker denne stilen. Eksporten bruker en gjenbrukbar CSS-klasse.
+1522	Oppdater navngitt stil
+1523	Oppdater {0} etter utvalget
+1524	Bruk på boken
+1525	Tilgjengelige boktemaer
+1526	Uthevingsfarge
+1527	Overskrifter
+1528	Skriv inn en sekssifret heksadesimal farge for hver rolle.
+1529	Lenker
+1530	Sidebakgrunn
+1531	Brødtekst
+1532	Bokfargene {0} er tatt i bruk. Design som brukes senere, beholder dem.
+1533	Designet {0} er eksportert til {1}.
+1534	«{0}» er allerede i bruk, så designet importeres som «{1}».
+1535	Filen inneholder ingen palett.
+1536	Palett: {0}
+1537	Designet «{0}» (stiler: {1}) lagres som en ny definisjon. Stilene som er i bruk i boken, endres ikke.
+1538	Designet {0} er importert.
+1539	Designet heter nå {0}.
+1540	Navn på palett
+1541	Forhåndsvisning av bokfarger
+1542	Boktemaet er brukt på de navngitte stilene i EPUB-en. Lokal formatering og importert CSS fra forfatteren er beholdt. Du kan angre.
+1543	Det lagrede boktemaet er fjernet. Gjeldende tekstformatering er uendret. Du kan angre.
+1544	Navn på et lagret stilsett
+1545	Stildefinisjoner i dette settet: {0}. Når du velger Bruk, oppdateres disse delte definisjonene i hele boken. Lokale overstyringer og importert CSS beholdes.
+1546	Det gjeldende settet med navngitte stiler er lagret i denne EPUB-en. Du kan angre.
+1547	Disse temaene endrer definisjonene av navngitte stiler i EPUB-en bare når du tar et tema i bruk. Lagre tar vare på bokens egne stiler slik de er nå. Når du sletter et lagret sett, beholdes CSS-en som er tatt i bruk. Programmets utseende og leseinnstillingene er noe annet.
+1548	Bokens egen palett er fjernet. Fargene følger designet som er i bruk.
+1549	Egendefinert palett
+1550	Slett lagret tema
+1551	Brødtekstskrift
+1552	Brødtekst: {0}
+1553	Sideoppsett
+1554	Papirfarge
+1555	Deler av designet
+1556	Velg en del av boken, og angi verdier for den. Et tomt felt overlater egenskapen til boken. Lagre lagrer designet uten å ta det i bruk.
+1557	Innrykk på første linje
+1558	Eksempelavsnitt
+1559	Kapittel I
+1560	1. Fotnote
+1561	Et sitat
+1562	Generert CSS
+1563	Importer design
+1564	Arv
+1565	Kopi av {0}
+1566	Lagret boktema
+1567	Ny stil
+1568	Bokens opprinnelige stil er gjenopprettet. Tekst du har redigert siden, er beholdt.
+1569	Forhåndsvis bokdesign
+1570	Lagre og bruk
+1571	Lagre gjeldende stiler som nytt tema
+1572	Tekstfarge
+1573	Tykkelse
+1574	Akademisk
+1575	Det finnes allerede en palett med dette navnet.
+1576	Et lagret boktema har allerede dette navnet. Velg et annet navn, eller slett det tidligere lagrede settet.
+1577	Et innebygd design bruker allerede dette navnet.
+1578	Innebygde boktemaer kan ikke slettes eller overskrives. Lagre de gjeldende stilene som et nytt tema i stedet.
+1579	Velg et .bpdesign-mål for bokdesignet.
+1580	Klassisk
+1581	Posten {0} med det opprinnelige designet er skadet.
+1582	Palettkatalogen {0} er skadet.
+1583	Katalogen med lagrede boktemaer er skadet: {0}.
+1584	Et boktema må ha en gyldig identitet, minst én stil og et navn. Største antall tegn i navnet: {0}.
+1585	Boktemaet inneholder ugyldige eller gjentatte definisjoner av navngitte stiler.
+1586	Litterær
+1587	Minimalistisk
+1588	Moderne
+1589	{0} ({1})
+1590	Teknisk
+1591	Boken ble endret før fargene ble tatt i bruk. Velg fargene på nytt.
+1592	Bokdesignfilen kan ikke leses.
+1593	Bokdesignfilen må ha en annen bane enn originalen, revisjonen, PDF-en og prosjektets kildefiler.
+1594	Designets palett må ha et navn og fem heksadesimale farger.
+1595	Ingen design er tatt i bruk siden boken ble åpnet i BookProof, så det finnes ikke noe opprinnelig design å gjenopprette.
+1596	Boken bruker allerede fargene i designet.
+1597	Bokdesignfiler av versjon {0} støttes ikke.
+1598	Velg en erstatningsstil med en annen klasse.
+1599	Velg et .bpstyles-mål for stilbiblioteket.
+1600	Velg minst én stil som skal slås sammen, utenom stilen som beholdes.
+1601	{0} ({1})
+1602	Ingen elementer i det valgte omfanget kan få erstatningsstilen.
+1603	Velg minst én stil som skal importeres.
+1604	{0} kan ikke importeres på den måten. Legg til en kopi, eller hopp over den.
+1605	Ta i bruk eller forkast utkastene til {0} før du erstatter stilen der.
+1606	Stilbiblioteket kan ikke leses. Det må ha definisjoner med unike identifikatorer og støttet CSS.
+1607	Stilbiblioteket må ha en annen bane enn originalen, revisjonen, PDF-en og prosjektets kildefiler.
+1608	Denne utgaven av BookProof leser stilbibliotek av versjon 1, ikke versjon {0}.
+1609	Utvalget har ingen genererte lokale stilendringer å overføre. Bruk lokal formatering først.
+1610	Den navngitte stilen kan ikke bestemme {0} i {1}, fordi en sterkere regel fra forfatteren gjelder. Ingen endringer ble utført.
+1611	Velg bare egenskaper som tilbys i forhåndsvisningen av lokal formatering.
+1612	Velg bare avsnitt som bruker den navngitte stilen, før du oppdaterer den.
+1613	{0} er en klasse i bokens egne stilark. Gi klassen nytt navn i kildekoden i stedet.
+1614	Bare ubrukte stiler som er laget i BookProof, kan slettes. Dupliser en importert stil for å ha en egen kopi.
+1615	Denne stilen er fortsatt i bruk i boken. Bruk en annen stil på de avsnittene før du sletter den.
+1616	Bruken av stilen kan ikke bekreftes så lenge skript eller uleselig XML kan vise til den.
+1617	{0}: {1}
+1618	arvet {0} fra {1}
+1619	angitt {0}
+1620	Avsnittsformatering
+1621	Importer bokdesign
+1622	Stiler
+1623	Lag stil
+1624	Skriftstørrelse
+1625	Skriftstil
+1626	Rediger tema
+1627	Nytt tema
+1628	Stilark
+1629	Spesialtegn…
+1630	Fjern formatering
+1631	Farger
+1632	Tilpass farger
+1633	Bruk designets farger
+1634	Tegn som kan forveksles
+1635	Kyrillisk → latinsk
+1636	Fjern orddeling
+1637	Latinsk → kyrillisk
+1638	Ligaturer
+1639	Anførselstegn
+1640	Translitterer
+1641	Unicode-normalisering
+1642	Rydd i mellomrom
+1643	i bruk: {0} {{ {1} }} · {2}:{3}
+1644	overstyrt: {0} {{ {1} }} · {2}:{3}
+1645	{0}, beregnet {1}, angitt {2} {3}
+1646	Åpne regelen: {0}
+1647	Endre stil…
+1648	Bruk farger
+1649	Bruk bokfarger
+1650	Reduser skriftstørrelsen
+1651	Øk skriftstørrelsen
+1652	Kapiteler
+1653	Gjør et godkjent, gjentatt avsnittsmønster til stil
+1654	Avsnitt som passer: {0}
+1655	Optimalisert stil
+1656	Ingen gjentatte avsnittsmønstre i dette omfanget kan trygt gjøres til stil.
+1657	Velg et gyldig omfang og en gyldig måte for optimaliseringen.
+1658	Velg et foreslått mønster, og godkjenn et navn på den nye stilen.
+1659	Merk tekst i ett element, eller plasser skrivemerket i brødteksten, for å legge til anførselstegn.
+1660	Overskrift {0}
+1661	Egendefinert
+1662	Tilpass bokfarger
+1663	Eksporter bokdesign
+1664	Gi bokdesign nytt navn
+1665	Gjenopprett opprinnelig bokdesign
+1666	Sideskift
+1667	Telleren i denne listen er utenfor det støttede heltallsområdet. Se over nummereringen i Kode.
+1668	Modulen må ha en ID.
+1669	Modulen «{0}» er registrert to ganger.
+1670	Sirkulær avhengighet mellom moduler: {0}.
+1671	Modulen «{0}» har en tom eller gjentatt avhengighets-ID.
+1672	Modulen «{0}» har en tom eller gjentatt funksjons-ID.
+1673	Modulen «{0}» krever modulen «{1}», som er slått av.
+1674	Registrer hver deltaker for «{0}» med et eget omfang per dokumentvisning.
+1675	Modulen «{0}» krever modulen «{1}», som mangler.
+1676	Kommandoer uten behandler: {0}
+1677	Duplisert kommando: {0}
+1678	Ventende kommandoplasseringer er tatt i bruk eller ikke lenger plassert: {0}
+1679	En innholdskommando må ha en identifikator.
+1680	Innholdskommandoen «{0}» må ha en definisjon i kommandokatalogen.
+1681	Innholdskommandoen «{0}» må angi en støttet kildefunksjon.
+1682	Innholdskommandoen «{0}» mangler en behandler for en påkrevd kildefunksjon.
+1683	Kommandoprefiksene «{0}» og «{1}» overlapper hverandre.
+1684	En kommando må ha en identifikator.
+1685	Kommandodefinisjoner gjentar en ID eller en hurtigtast: {0}
+1686	En modul plasserer kommandoen «{0}» på «{1}», men kommandoen eller flaten er ukjent.
+1687	Moduler plasserer kommandoen «{0}» mer enn én gang på «{1}».
+1688	Velg en dokumentfunksjon for kommandoen.
+1689	Mer enn én behandler gjør krav på dokumentfunksjonen «{0}» for denne kommandoen.
+1690	All tekst
+1691	Bokstruktur
+1692	.NET-regex
+1693	Finn
+1694	Finn…
+1695	Gjeldende dokument
+1696	 · blokk {0}, tekst {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Søkealternativer
+1699	Bokstavelig søk krever nøyaktig de samme Unicode-tegnene. Hele ord regner Unicode-bokstaver, diakritiske tegn, tall og understrek som ordtegn. Regex bruker kulturuavhengig .NET-søk i UTF-16 med flerlinjeankere, uten at punktum treffer linjeskift, og med en tidsgrense på {0} ms. Aksenter fjernes ikke, og teksten normaliseres ikke. Endringer bruker et eget utdragsfilter som ikke skiller mellom store og små bokstaver.
+1700	råkildekode med utkast · åpner Kode
+1701	Råkildekode
+1702	vist korrekturtekst fra gyldig kildekode og gyldige utkast · åpner det aktive redigeringsvinduet (området i Kode kan omfatte markeringskode)
+1703	Vist tekst
+1704	Søkeresultater
+1705	{0} · {1}{2} resultater · {3}
+1706	Revisjons-EPUB
+1707	{0} · {1} · {2} · Unicode, ingen normalisering
+1708	 · {0}
+1709	 · ressurser hoppet over: {0}
+1710	 · treff som krysser filgrenser eller genererte grenser, eller mangler sikre kildeområder: {0}
+1711	 · uleselige ressurser: {0}
+1712	Ikke skill mellom store og små bokstaver
+1713	Bokstavelig
+1714	Skill mellom store og små bokstaver
+1715	Neste resultat
+1716	Forhåndsvis erstatning
+1717	Forhåndsvis erstatt alle
+1718	Forrige resultat
+1719	Råkildekode søker i tagger, attributter og de nøyaktige tegnene i kildekoden. Vist tekst søker i den synlige korrekturteksten, uten skjult tekst, tagger, skript og side- og referanseetiketter. Når du går til kildekoden, kan markeringskode som står imellom, være med.
+1720	Regulært uttrykk (.NET)
+1721	Erstatt…
+1722	Erstatningen er bokstavelig tekst. Fangstgrupper og kontekst fra regulære uttrykk støttes ikke. Erstatning i vist tekst bevarer innebygd struktur og koder spesialtegn i teksten som settes inn. Råkildekode må fortsatt være gyldig XHTML.
+1723	Erstatningsverktøy
+1724	Revisjonens kildekode
+1725	Handlinger
+1726	Alle
+1727	Filer
+1728	Søk i
+1729	Søkemål
+1730	Velg et søkemål, og skriv inn tekst.
+1731	Angre erstatning
+1732	Unicode · aksenter fjernes ikke, ingen normalisering
+1733	Hele ord
+1734	Kolonne
+1735	Gå til linje
+1736	Gå til kildelinje
+1737	Linje
+1738	Kildekolonne
+1739	Kildelinje
+1740	Alle noter
+1741	Ekstra ·
+1742	{0} bok {1}{2}
+1743	Fra overskrifter – boken har ingen innholdsfortegnelse
+1744	{0} (målet mangler)
+1745	Ingen overskrifter passer.
+1746	Vis alle
+1747	Skjul alle
+1748	Vis {0}
+1749	Skjul {0}
+1750	Vis gjeldende kapittel
+1751	Gå til kapittel eller seksjon
+1752	Redigerbar revisjon
+1753	{0} · {1} · {2} · {3} · byte i boken: {4:N0}
+1754	Filtrer innhold
+1755	Skrifter
+1756	Gå til referanse
+1757	Gå til note
+1758	Bilder
+1759	Det finnes ikke noe tidligere sted i innholdshistorikken.
+1760	Det finnes ikke noe senere sted i innholdshistorikken.
+1761	Det finnes ingen tidligere overskrift i denne boken.
+1762	Det finnes ingen senere overskrift i denne boken.
+1763	Noten finnes ikke i boken
+1764	Referansen har ingen identifikator
+1765	Ingen referanse fører til denne noten
+1766	Note uten referanse
+1767	utkast som ikke er tatt i bruk, vises ikke
+1768	Viste noter
+1769	Viste noter: {0} av {1} · med problemer: {2}
+1770	Med problemer
+1771	Annet
+1772	Pakke og navigasjon
+1773	Trykt sidetall i EPUB-en: {0}. Dette er ikke et ark i redigeringsvinduet eller et fysisk sidenummer i PDF-en.\n{1} · kildelinje {2}
+1774	, skrivebeskyttet
+1775	 · Skrivebeskyttet
+1776	{0} ({1})
+1777	Sluttnoter
+1778	Noter
+1779	Ressurser
+1780	Søk i noter
+1781	{0} · {1} · {2} · kildelinje {3} · {4}
+1782	{0}\n{1} · kildelinje {2}
+1783	Stiler
+1784	Tekst
+1785	Utdrag av endring uten utkast
+1786	Endringer · åpne en original og en revisjon for å sammenligne først.
+1787	Endringer · filter: {0} · resultater: {1} · utdrag fra sammenligningen uten utkast
+1788	Gjeldende dokument · {0} · {1}
+1789	{0} · skriv inn tekst. Søk: {1} · {2}
+1790	Råkildekode
+1791	Vist korrekturtekst
+1792	Revisjons-EPUB
+1793	Søkeresultatene er endret. Kjør Finn på nytt.
+1794	Søker… · lokal behandling
+1795	{0} · {1} · treff i vist tekst · {2} · kildekode {3}:{4}
+1796	{0} · {1} · treff i kildekode {2}:{3}
+1797	Boken er endret siden søket i vist tekst. Kjør Finn på nytt.
+1798	Kildekoden er endret siden dette søket. Kjør Finn på nytt.
+1799	Enter kjører den valgte kommandoen · Esc lukker
+1800	Kommandoer som passer

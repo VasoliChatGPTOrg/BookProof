@@ -1,0 +1,300 @@
+1801	Walang tumutugmang command
+1802	Maghanap ayon sa command, panel o istilo…
+1803	Mga kategorya ng paghahanap
+1804	Maghanap ng command
+1805	Maghanap Kahit Saan
+1806	Binubuksan ng Enter ang napiling resulta · pinapaliit ng hanay ng mga kategorya ang mga resulta · nagsasara ang Esc
+1807	Walang tumutugmang resulta
+1808	Maghanap ng teksto, command, heading, file at pagbabago…
+1809	Mga resulta ng paghahanap
+1810	Naghahanap…
+1811	Higit sa isang marker ng orihinal na EPUB ang tumutukoy sa pisikal na pahinang ito; walang itinuturing na iisang lokasyon sa source.
+1812	Source ng {0}: {1}. {2}
+1813	Sang. {0}
+1814	Mga canonical na sanggunian dito (hiwalay sa mga pahina ng source at ng print): {0}
+1815	{0} · tinutukoy ang p. ng EPUB
+1816	Hindi available ang posisyon sa EPUB · hindi valid ang Code
+1817	Hindi alam ang posisyon sa EPUB
+1818	Inilalarawan ng posisyon ang huling valid na preview ng Disenyo; hindi valid ang draft nito sa Code.
+1819	Napiling pisikal na pahina ng PDF: {0} ng {1}; maaari itong manatiling hiwalay sa Manual mode.
+1820	Walang marker ng orihinal na EPUB na tumutukoy sa pisikal na pahinang ito.
+1821	Walang marker ng nakalimbag na pahina ng EPUB sa lokasyong ito.
+1822	Walang posisyon sa aklat.
+1823	Magbukas ng PDF na sanggunian.
+1824	Nakalimbag na label ng orihinal na EPUB: {0}; source: {1}; marker: {2}
+1825	Source ng Orihinal: {0}; suportadong talata/block: {1}.
+1826	¶{0}
+1827	Hindi alam ang talata
+1828	Hindi tiyak ang p. ng EPUB
+1829	Hindi na-load ang PDF
+1830	Hindi naka-map ang p. ng EPUB
+1831	Pahina ng PDF {0}/{1}
+1832	Pisikal na index sa PDF: {0} ng {1}. {2}
+1833	Hindi nahanap ang posisyon: {0}
+1834	Hindi available ang posisyon
+1835	hindi alam
+1836	Nakalimbag na label ng EPUB: {0}; marker: {1}.
+1837	Pagbasa {0}
+1838	Pumili ng teksto o pumunta sa isang suportadong talata.
+1839	Hindi valid ang draft ng source. Hindi hinuhulaan ang mga posisyon ng nakalimbag na pahina mula sa huling valid na preview nito.
+1840	Wala nang kasunod na sanggunian ng tala sa aklat na ito.
+1841	Walang naunang sanggunian ng tala sa aklat na ito.
+1842	Sanggunian ng tala {0} ng {1}
+1843	wala sa aklat ang tala nito
+1844	Susunod na tala
+1845	Nakaraang tala
+1846	Ipakita ang mga tala
+1847	Mga nilalaman ng aklat
+1848	Ayusin o i-discard ang hindi valid na draft ng source bago pumunta sa isang heading. Inilalarawan ng outline ang huling valid na preview.
+1849	Nagbago o hindi tiyak ang heading na ito sa kasalukuyang draft. Na-refresh ang outline ng Aklat; piliin muli ang kasalukuyang heading.
+1850	Wala na sa listahan ng Mga pagbabago ang pagbabagong ito; maghanap muli.
+1851	Hindi na available ang resultang iyon; maghanap muli.
+1852	Hindi nagtagumpay ang paghahanap: {0}
+1853	Kasalukuyang dokumento · pumili muna ng source ng aklat sa orihinal/rebisyon. Hindi mahahanapan ng teksto ang PDF.
+1854	Walang Hanapin sa edisyong ito.
+1855	EPUB ng Rebisyon · {0}
+1856	{0}: {1}
+1857	Hindi valid ang draft ng source; hindi available ang paghahanap sa na-render na teksto.
+1858	Kailangan ng nilalamang HTML/XHTML para maghanap sa na-render na teksto.
+1859	EPUB ng Rebisyon · magbukas muna ng rebisyon.
+1860	Walang pagpapalit na maa-undo sa view na ito.
+1861	{0} · {1} · linya {2}
+1862	mga na-load na aklat
+1863	Hindi pinapayagan ng aktibong profile ng pag-validate ang ganitong istruktura ng talababa.
+1864	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga element na kailangan ng entry sa indeks.
+1865	Ilagay ang iisang cursor sa loob ng teksto ng talata, sa labas ng umiiral na link, para magpasok ng talababa.
+1866	Nagbago ang Rebisyon o ang mga draft nito habang inihahanda ang talababa. Subukan muli gamit ang kasalukuyang source.
+1867	Walang sangguniang tumuturo sa talang ito. Magdagdag muna ng valid na sanggunian ng tala sa Code.
+1868	Pumili ng valid na sanggunian ng tala, katawan ng talababa o katumbas na backlink.
+1869	Dapat tumuro ang link ng talababa sa natatanging ID sa isang lokal na XHTML resource.
+1870	Ilagay ang label ng sanggunian, teksto ng talababa at label ng backlink.
+1871	Walang may-numerong sanggunian ng tala ang rebisyon na mabibigyan ng bagong numero.
+1872	Piliin ang terminong ilalagay sa indeks.
+1873	Walang minarkahang termino ng indeks ang aklat.
+1874	Walang PDF na nakakabit sa renderer.
+1875	Hindi mailaan ang memory para sa larawang ipapakita ng PDF.
+1876	Hindi ma-decode ang larawan ng pahina ng PDF.
+1877	Pumili ng marker ng nakalimbag na pahina ng EPUB nang walang ginagalaw na dokumento. Ini-anchor ito ng Itakda / i-update sa kasalukuyang pisikal na pahina ng PDF.
+1878	Mga umiiral na anchor ng calibration ng PDF
+1879	Fallback offset
+1880	Isama ang PDF sa grupo ng pag-sync
+1881	Walang na-load na PDF.
+1882	Walang napiling pahina ng source
+1883	Opsyonal na read-only na preview ng kasalukuyang pisikal na pahina ng PDF. Palawakin para sa maliit na sanggunian o gamitin ang 3-way para sa buong column ng source.
+1884	Marker ng orihinal na EPUB para sa calibration ng PDF
+1885	Source na PDF
+1886	Preview ng source na PDF
+1887	Pisikal na pahina ng PDF
+1888	Pumili ng umiiral na anchor para ayusin o alisin ito. Pinananatili ng pagpili ang lahat ng posisyon sa dokumento.
+1889	Ilagay ang mga porsiyento ng na-scan na pahina, sinukat mula sa kaliwang itaas na sulok nito. Manu-manong sanggunian ito, hindi OCR o patunay na magkatumbas ang teksto.
+1890	Bahaging sanggunian sa PDF
+1891	Parihabang sanggunian · pahina ng PDF {0}
+1892	Taas
+1893	{0} (%)
+1894	{0} porsiyento ng larawan ng PDF
+1895	Lapad
+1896	X
+1897	Y
+1898	Itakda ang parihabang sanggunian
+1899	Gumamit ng parihabang may laman at buong nasa loob ng pahina.
+1900	I-clear ang parihabang sanggunian
+1901	Tuloy-tuloy na view ng PDF
+1902	Pagkasyahin ang pahina ng PDF
+1903	Susunod na pahina ng PDF
+1904	Walang na-load na PDF
+1905	Buksan ang orihinal na na-scan na PDF para paghambingin ang tatlong source.
+1906	Pahina ng PDF
+1907	Ipinapakita ang mga pahina ng PDF sa iisang tuloy-tuloy na column.
+1908	Mga kulay na panggabi (sa display lang)
+1909	/ {0}
+1910	Hindi ma-render ang pahina ng PDF {0}. Gamitin ang I-render muli ang pahinang ito ng PDF para subukan muli.\n{1}
+1911	Isa-isang ipinapakita ang mga pahina ng PDF.
+1912	Nakaraang pahina ng PDF
+1913	Nire-render ang pahina ng PDF {0}…
+1914	Subukan muli ang pahina
+1915	Itakda ang parihabang sanggunian…
+1916	Palakihin ang PDF
+1917	Paliitin ang PDF
+1918	I-clear ang beripikasyon sa PDF
+1919	Alisin ang manu-manong beripikasyon batay sa pahina ng PDF {0}.
+1920	Tahasang itala ang manu-mano mong paghahambing ng na-commit na pagbabagong ito sa nakikitang pahina ng scan. Hindi nito tinatanggap ang rebisyon.
+1921	Pagkasyahin ang pahina
+1922	Naitakda ang manu-manong parihabang sanggunian sa PDF · walang naitalang beripikasyon ng pagsusuri
+1923	Naitala ang manu-manong beripikasyon sa PDF para sa pagbabago {0} · pisikal na pahina ng PDF {1}
+1924	Walang bahaging sanggunian na may mga coordinate.
+1925	Magbukas muna ng PDF.
+1926	Mga kulay na panggabi ng PDF · sa display lang · hindi binago ang orihinal na PDF
+1927	Ibinalik ang mga orihinal na kulay ng PDF · hindi binago ang orihinal na PDF
+1928	Na-clear ang beripikasyon sa PDF
+1929	 {0}.
+1930	Walang na-load na PDF. Buksan ang scan ng source bilang read-only na sanggunian.
+1931	Read-only na preview ng PDF · pisikal na pahina {0} ng {1}. {2}.
+1932	Walang parihabang sanggunian.
+1933	Manu-manong parihabang sanggunian; walang naitalang beripikasyon ng pagsusuri.
+1934	{0} · pahina ng PDF {1} ng {2} · {3}
+1935	Walang available na preview ng PDF.
+1936	Mga kulay na panggabi (sa display lang; i-off para makita ang orihinal na kulay ng scan)
+1937	Mga orihinal na kulay ng scan
+1938	 Minamarkahan ng parihabang putol-putol ang guhit kung saan nabasa ang ipinapakitang label ng sanggunian.
+1939	Manu-manong parihabang sanggunian. Hindi nito minamarkahang na-verify ang anumang pagbabago.
+1940	Hindi mabasa ang text layer ng PDF; sa mga na-calibrate na marker ng pahina lang nagsi-sync ang scan.
+1941	Read-only na pahina ng PDF {0}.
+1942	Nagbago ang PDF o hindi valid ang parihaba. Piliin muli ang bahaging sanggunian.
+1943	I-verify ang napiling pagbabago sa PDF
+1944	Mga tahasang anchor: {0}. Pumili ng row para ayusin o alisin ito.
+1945	Fallback offset para sa mga label na numero ng EPUB
+1946	Nawawala o hindi tiyak ang orihinal na marker · {0}
+1947	Walang tahasang anchor. Ginagamit ng mga label na numero ang fallback offset.
+1948	Walang marker ng pahina ng source sa lokasyon/pagbabagong ito. Pumili ng marker ng orihinal na EPUB.
+1949	Hindi na-render ang PDF: {0}
+1950	Mula sa kasalukuyang lokasyon sa orihinal / napiling pagbabago
+1951	p. {0} ng EPUB → PDF {1} · {2}{3}
+1952	 · hindi tiyak ang marker
+1953	 · nawawala ang marker
+1954	 · labas sa PDF
+1955	Alisin ang tahasang calibration na ito; maaaring gamitin ang fallback na pagma-map.
+1956	Alisin ang lahat ng tahasang calibration; panatilihin ang fallback offset na numero.
+1957	I-link ang napiling marker ng EPUB sa kasalukuyang pisikal na pahina ng PDF.
+1958	Batay sa p. {0} ng EPUB · {1} → PDF {2}.
+1959	Direktang na-calibrate na anchor.
+1960	→ kailangan ng calibration
+1961	Pagkakaiba ng label na numero sa na-calibrate na anchor.
+1962	Label na numero ng EPUB + fallback offset {0:+0;-0;0}.
+1963	Pagpapatuloy ng ayos ng mga marker mula sa na-calibrate na anchor; hindi numero ang mga nakalimbag na label.
+1964	 · labas sa na-load na PDF
+1965	→ Pisikal na pahina ng PDF {0}
+1966	Walang tiyak na umiiral na pagma-map.
+1967	p. {0} ng EPUB · {1}
+1968	Nawawala ang marker · {0}
+1969	Pisikal na pahina ng PDF para sa calibration
+1970	Lampas ang PDF sa limitasyong {0} MiB.
+1971	Walang mababasang pahina ang PDF.
+1972	Buksan ang PDF
+1973	Pinalitan ang PDF · na-reset ang calibration para sa bagong scan
+1974	Inalis ang na-scan na PDF sa proyekto; i-save para manatili ang pagbabago.
+1975	Alisin ang anchor
+1976	Aalisin sa proyekto ang scan, ang calibration ng mga pahina nito, ang mga parihaba at ang mga beripikasyon, at babalik sa dalawang aklat ang paghahambing. Hindi magbabago ang dalawang aklat at ang PDF file sa disk.
+1977	I-reset ang mga anchor
+1978	Itakda / i-update ang anchor
+1979	I-verify ang napiling pagbabago
+1980	Hintaying matapos ang pagsulat ng file bago palitan ang source na PDF.
+1981	Ilapat o i-discard ang mga draft ng rebisyon bago magtala ng beripikasyon sa PDF.
+1982	I-calibrate ang anchor ng pahina ng PDF
+1983	I-clear ang parihabang sanggunian sa PDF
+1984	Pagkasyahin ang lapad ng PDF
+1985	Walang tahasang anchor na mare-reset.
+1986	Magbukas muna ng orihinal na PDF.
+1987	Alisin ang anchor ng pahina ng PDF
+1988	I-render muli ang pahinang ito ng PDF
+1989	I-reset ang mga anchor ng pahina ng PDF
+1990	Pumili muna ng na-commit na pagbabago.
+1991	Pumili muna ng orihinal na marker ng pahina o ng pagbabagong may alam na pahina ng source.
+1992	Pumili muna ng tiyak na orihinal na marker ng pahina.
+1993	Itakda ang parihabang sanggunian sa PDF
+1994	Ipakita muna ang orihinal na PDF sa three-way na Paghahambing.
+1995	Ipakita ang natukoy na pisikal na pahina ng PDF ng napiling pagbabago, o i-calibrate muna ang anchor ng pahina nito.
+1996	Ilipat ang PDF sa view na isang pahina para itakda o i-clear ang parihabang sanggunian.
+1997	Walang tahasang anchor ang marker na ito.
+1998	I-toggle ang manu-manong beripikasyon ng napiling pagbabago sa PDF
+1999	I-toggle ang mga kulay na panggabi ng PDF (sa display lang)
+2000	Hintaying matagumpay na ma-render ang napiling pahina ng PDF.
+2001	Alisin ang na-scan na PDF
+2002	Tinanggihan ang paglipat ng yugtong “{0}” sa {1}; tingnan ang mga selector at posisyon nito.
+2003	Hanggang {0} yugto lang ang maaaring laman ng plano ng automation.
+2004	Limitado ang yugtong “{0}” sa “{1}”, na hindi dokumento ng nilalaman ng aklat.
+2005	Pumili ng .bpautomation file para sa plano ng automation.
+2006	Pumili ng .bprules file para sa mga panuntunan.
+2007	Nakabatay ang pagbabago ng istilo {0} sa pagbabago {1}, na hindi tinanggap.
+2008	Walang operasyon sa istilo ang panuntunang “{0}”.
+2009	Walang selector ang panuntunang “{0}”.
+2010	May operasyon ang panuntunang “{0}” sa “{1}” na hindi mapapatakbo: hindi valid ang pangalan ng property, o walang laman, hindi balanse, remote o naipapatakbo ang value.
+2011	May selector ang panuntunang “{0}” na hindi mabasa: {1}
+2012	Pumipili ang panuntunang “{0}” ng pseudo-element, na walang style attribute na mababago.
+2013	Hindi well-formed na XHTML ang dokumento, kaya walang heuristic na bumasa nito at mananatili ito kung paano isinulat.
+2014	Maikli ang marker na {0} at maaari ding karaniwang teksto.
+2015	Nagmamarka rin ng mga tala at palamuti ang mga asterisk.
+2016	Nasa pagitan ng dalawang talata ng teksto ang marker.
+2017	Pinaghihiwalay ng mga talatang walang laman ang {0:P0} ng mga magkatabing talata sa dokumentong ito.
+2018	May pangunahing tekstong kasunod ang block.
+2019	Nakasulat sa malalaking titik ang block.
+2020	Ang {0} ay unlaping karaniwang pinananatili ang gitling nito.
+2021	Nagsisimula o nagtatapos ng seksyon nito ang talatang walang laman.
+2022	Wala pang minarkahang heading na ganito, kaya ang antas ay {0}.
+2023	Nagsisimula sa digit ({0}) ang susunod na block, na maaari ding simula ng listahan o ng bagong pangungusap.
+2024	Walang ipinapakitang teksto o ibang nilalaman ang talata.
+2025	May salitang pang-heading ang block: {0}.
+2026	Gumagamit na ng antas {0} ang mga heading na ganito sa aklat.
+2027	Numero lang ng kabanata ({0}) ang laman ng block.
+2028	Lumilitaw sa ibang bahagi ng aklat ang anyong may gitling na {0} (mga paglitaw: {1}).
+2029	Hindi lumilitaw sa ibang bahagi ng aklat ang anyong may gitling na {0}.
+2030	May mga line break ang talata at maaaring tulang inihanay gamit ang mga space.
+2031	Hiwalay ang block sa tekstong nauna rito.
+2032	Nasa pagitan ng dalawang plain-text na marker ng italic ang mga salitang {0}.
+2033	Lumilitaw sa ibang bahagi ng aklat ang pinagdugtong na salitang {0} (mga paglitaw: {1}).
+2034	Hindi lumilitaw sa ibang bahagi ng aklat ang pinagdugtong na salitang {0}.
+2035	Nagtatapos ang linya sa gitling ng {0}.
+2036	Umaabot ang unang block sa {0:P0} ng median na haba ng block; ang factor ng pagdudugtong ay {1:P0}.
+2037	Ipinagpapatuloy ng susunod na block ang pangungusap ({0}).
+2038	Ang nag-iisang numerong Arabe ay maaari ding numero ng pahina na naiwan ng OCR sa teksto.
+2039	Wala sa pagitan ng dalawang talata ng teksto ang marker.
+2040	Kasunod ang block ng tekstong hindi pa tapos ang pangungusap.
+2041	Nagtatapos ang unang block nang hindi natatapos ang pangungusap nito ({0}).
+2042	Katabi ng talatang walang laman ang isa pang talatang walang laman.
+2043	Ini-indent nang {0} ng dokumento ang {1} talata sa ganitong paraan.
+2044	Minamarkahan ng {0} ng aklat ang {1} parirala sa ganitong paraan.
+2045	Ang marker lang ng scene break na {0} ang laman ng talata.
+2046	Umaabot lang ang unang block sa {0:P0} ng median na haba ng block, mas mababa sa factor ng pagdudugtong na {1:P0}.
+2047	Ang talatang ito lang ang naka-indent nang {0}, na maaaring sinadyang pagkakahanay.
+2048	Ang pariralang ito lang ang minarkahan ng {0}, na maaaring literal na karakter.
+2049	Nasa ibang dokumento ang heading na nakasasakop dito, na maaaring may sariling pagnunumero.
+2050	Nasa ilalim ng heading na antas {1} ang heading na antas {0} at may nilaktawang antas.
+2051	Maaaring magmarka ng scene break ang nag-iisang talatang walang laman sa pagitan ng teksto.
+2052	May sariling pag-format ({0}) ang talatang walang laman at maaaring sinadyang puwang.
+2053	Nagsisimula ang talata sa {0} karakter na space na kasinlapad ng {1}.
+2054	Kulang ang mga block para maihambing ang haba ng mga linya.
+2055	Nagtatapos sa tutuldok ang unang block, na maaari ding magpakilala ng bagong block.
+2056	Gawing italic ang {0} nang wala ang mga marker nito
+2057	Pagdugtungin ang mga talatang hinati ng OCR: {0}
+2058	Pagdugtungin ang nahating salitang {0}
+2059	Panatilihin ang gitling sa {0} at pagdugtungin ang nahati
+2060	Markahan ang {0} bilang heading na antas {1}
+2061	Nagkakapatong ang mga tinanggap na mungkahi ng heuristic. Patakbuhin muli ang mga heuristic.
+2062	Alisin ang isang talatang walang laman
+2063	Gawing heading na antas {1} ang {0}
+2064	Palitan ang tinayp na indent ng CSS indent na {0}
+2065	Palitan ang scene break na {0}
+2066	Hanggang {0} karakter lang ang kapalit ng scene break at hindi puwedeng may control character.
+2067	Hindi maisulat ang paglipat: tinatanggihan ito ng isang dokumento o walang malilipat.
+2068	Aalisin ng pagbabago {0} ang “{1}”, na tinuturo ng isang link sa {2}. Baguhin muna ang link o huwag isama ang pagbabagong ito.
+2069	Binabago ng pagbabago {0} ang isang element na unang binabago ng pagbabago {1}; tanggapin din ang pagbabago {1}.
+2070	Walang operasyong mapapatakbo ang panuntunang “{0}”. Isulat ang pangalan ng element o ang “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” o “unset NAME”; tinatanggihan ang mga script, event handler, naka-embed na nilalaman at remote na sanggunian.
+2071	Magiging hindi well-formed ang {0} dahil sa mga tinanggap na pagbabago: {1}
+2072	Hindi mabasa ang navigation resource na {0}. Ayusin ito bago ilapat ang mga panuntunang HTML.
+2073	Hindi mababago ng mga transform ng element ang dokumento ng navigation na {0}.
+2074	Hindi maihanda ang {0}: {1}
+2075	Hindi mabasa ang file ng plano ng automation.
+2076	Dapat i-save ang plano ng automation sa file na iba sa nakabukas na aklat o source.
+2077	Hindi file ng mga panuntunan ng transform ng BookProof ang file.
+2078	Mas malaki sa {0} karakter ang file ng mga panuntunan ng transform.
+2079	Dapat i-save ang mga panuntunan sa file na iba sa nakabukas na aklat o source.
+2080	Binabasa ng pagbabago {0} ang tekstong isinusulat ng pagbabago {1}. Tanggapin din ang pagbabago {1}, o huwag isama ang pagbabago {0}.
+2081	Kailangan ng sariling path ng bawat dokumento.
+2082	Kailangan ng bawat panuntunan ng transform ng sariling id na hanggang {0} titik, digit, gitling o underscore.
+2083	Walang panuntunang may id na {0}
+2084	Hindi valid ang regular expression ng panuntunang “{0}” malapit sa karakter {1}.
+2085	Sa mga nakalistang resource lang nalalapat ang panuntunang “{0}” pero wala itong inililista.
+2086	Kailangan ng panuntunan ng transform ng pangalang hanggang {0} karakter.
+2087	Walang tekstong hahanapin ang panuntunang “{0}”.
+2088	May karakter ang kapalit ng panuntunang “{0}” na hindi puwede sa tekstong XHTML.
+2089	Inililista ng panuntunang “{0}” ang {1}, na hindi kabilang sa mga dokumento ng nilalamang XHTML na mababago nito.
+2090	Dapat ilapat ang panuntunang “{0}” sa bawat dokumento ng nilalaman o maglista ng magkakaibang path ng resource.
+2091	Hahatiin ng panuntunang “{0}” ang isang karakter na Unicode sa {1}. Gawing buong karakter ang itinutugma ng pattern.
+2092	Hanggang {1} karakter lang ang tig-isa sa pattern at kapalit ng panuntunang “{0}”.
+2093	Masyadong nagtagal ang panuntunang “{0}” sa {1} at inihinto. Pasimplehin ang regular expression nito.
+2094	Higit sa {1} beses tumutugma ang panuntunang “{0}”. Paliitin ang pattern o ang saklaw nito.
+2095	Gumagamit ang kapalit ng panuntunang “{0}” ng “{1}”, na hindi nito mapupunan. Gamitin ang $1 o ${{name}} para sa isang grupo ng pattern, $0 para sa buong tugma at $$ para sa dollar sign.
+2096	Bersyon {0} ang file ng plano ng automation, na hindi nababasa ng application na ito.
+2097	Hindi sinusuportahan ng bersyong ito ng BookProof ang mga panuntunan ng transform na “{0}”.
+2098	Hindi sinusuportahan ang mga file ng panuntunan ng transform na bersyon {0}.
+2099	Hindi well-formed na XHTML ang “{0}” at hindi hinanapan. Linya {1}, column {2}: {3}
+2100	Huminto ang XPath expression na “{0}” sa “{1}”: tumakbo ito nang mas matagal sa {2} ms sa isang dokumento. Paliitin ito bago gamitin ng output.

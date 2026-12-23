@@ -1,0 +1,300 @@
+4801	Geen lokale XHTML-aanvullingen in deze broncontext
+4802	Het taaldoel wordt gelezen…
+4803	Bronattributen zijn al opgemaakt
+4804	 van {0}; typ verder om te verfijnen
+4805	Broncontext gewijzigd; vraag de aanvulling opnieuw op.
+4806	Bron of context gewijzigd terwijl het opschoonvoorbeeld open was; maak een nieuw voorbeeld.
+4807	Bron of selectie gewijzigd; voer de structuuropdracht opnieuw uit vanuit de huidige selectie.
+4808	Bron, profiel of selectie gewijzigd; de taalbewerking is niet toegepast.
+4809	Bronstructuur is ongewijzigd
+4810	Bronstructuur bijgewerkt in het actieve concept · {0} maakt deze bewerking ongedaan
+4811	Attributen van brontag opgemaakt · witruimte in tekst behouden · {0} maakt deze bewerking ongedaan
+4812	Doeltaal is ongewijzigd.
+4813	Het actieve validatieprofiel staat {0} niet toe. Wijzig het profiel uitdrukkelijk om dit toe te voegen.
+4814	Het opschoonvoorbeeld komt niet overeen met dit concept.
+4815	De geselecteerde alinea heeft geen exact brondoel.
+4816	De geselecteerde inhoud is ongewijzigd.
+4817	Bewerkbaar concept
+4818	Alleen-lezen bron. Selecteer en kopieer tekst; boekinhoud kan hier niet worden bewerkt.
+4819	Broncode {0} · {1} · {2}
+4820	{0} · {1} · bronregel {2} · navigatie via overzicht
+4821	Vastgelegde bron
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Syntaxisdiagnose van bron
+4825	Bronfouten en waarschuwingen · selecteer om het exacte bereik te openen. De labels concept/vastgelegd geven aan welke tekst is gecontroleerd; profielcontroles staan daar los van.
+4826	Concepten
+4827	HTML bewerken
+4828	Broneditor
+4829	Voorkeuren voor Code en Gesplitst…
+4830	Ontbrekende kleur voor bronsyntaxis: {0}
+4831	URL’s met CSS-escapes vereisen uitdrukkelijke navigatie naar het boekbestand in Boek.
+4832	Plaats de cursor in een volledige CSS-verwijzing met url(...) of een @import tussen aanhalingstekens.
+4833	Plaats de cursor in een volledige waarde van een href-, src-, poster- of data-attribuut.
+4834	Plaats de cursor in een volledige waarde die naar een lokaal boekbestand verwijst.
+4835	Het verwijzingsattribuut komt dubbel voor; gebruik een ondubbelzinnige verwijzing.
+4836	De bijbehorende brontag of het haakje wordt gezocht…
+4837	Een lokale bronverwijzing wordt herleid…
+4838	Bron of cursor gewijzigd; voer Naar regel opnieuw uit vanuit de huidige editor.
+4839	{0} · {1} · bron {2}:{3}
+4840	Het indexeren van CSS-haakjes heeft de gebiedslimiet bereikt. Gebruik uitdrukkelijke broncoördinaten.
+4841	Plaats de cursor op een gepaard CSS-scheidingsteken.
+4842	Bijbehorend CSS-haakje
+4843	Bron of cursor gewijzigd; de navigatie naar het bijbehorende bronteken is niet uitgevoerd.
+4844	Zelfsluitende tag · geen aparte sluittag
+4845	Bijbehorende XML-tag · {0}
+4846	Bron of cursor gewijzigd; de navigatie naar de verwijzing is niet uitgevoerd.
+4847	{0} · {1} · alleen-lezen metadata van boekbestand
+4848	De doelbron heeft een ongeldig concept. Corrigeer het voordat u naar een fragment gaat.
+4849	Bron of doel gewijzigd; de navigatie naar de verwijzing is niet uitgevoerd.
+4850	{0} · {1}{2} · lokale verwijzing geopend
+4851	Selecteer eerst het bronbereik dat u wilt transformeren.
+4852	Regels die na het opmaken nog langer zijn dan {1} kolommen: {0}.
+4853	Regelgrens in bron opmaken.
+4854	Attributen gewijzigd, met elke verwijzing naar een hernoemde ID. Ongedaan maken draait de wijziging terug.
+4855	De selectie is gewijzigd voordat de attributen werden toegepast.
+4856	De attributen konden niet worden gewijzigd: {0}
+4857	Attributen ongewijzigd.
+4858	Taal toegepast op het geselecteerde bereik.
+4859	Het boek is gewijzigd. Open het taaloverzicht opnieuw om te navigeren.
+4860	Kan brondiagnose niet openen: {0}
+4861	De brondiagnose is verouderd; selecteer de huidige fout.
+4862	{0} · {1} · bronfout {2}:{3}
+4863	Bronnavigatie niet beschikbaar: {0}
+4864	Alinea-einde ingevoegd.
+4865	Alinea’s samengevoegd.
+4866	Regeleinde ingevoegd.
+4867	De geselecteerde blokken zijn bewerkt.
+4868	Attributen van geselecteerd element bewerken
+4869	Geen brondiagnose in {0}.
+4870	XHTML-namen klassen ID’s koppelingen en boekbestanden aanvullen
+4871	Schakel samenvouwen in bij de voorkeuren voor Code en Gesplitst voor dit XML/CSS-bestand.
+4872	Zoeken in huidige onbewerkte bron
+4873	Corrigeer het actieve XHTML-concept voordat u de taal ervan wijzigt.
+4874	Corrigeer het ongeldige bronconcept voordat u de structuur wijzigt.
+4875	Corrigeer het ongeldige bronconcept voordat u het transformeert.
+4876	Bron opmaken
+4877	XHTML-attributen opmaken zonder tekst te wijzigen
+4878	Naar bijbehorende XML-tag of CSS-haakje
+4879	Naar bronregel en -kolom
+4880	Voor het vinden van bijbehorende tags is een XML- of XHTML-bron nodig.
+4881	Lokale bronverwijzing openen
+4882	Bron van stijlblad openen
+4883	Voorbeeld van transformaties van HTML opschonen
+4884	Naam van omvattende brontag wijzigen
+4885	Vervangen in huidige onbewerkte bron
+4886	Selecteer eerst een alinea van de revisie in Ontwerp of Code.
+4887	Selecteer een alinea van de revisie in Ontwerp, of plaats de cursor in Code in een element.
+4888	Selecteer eerst een bewerkbaar XHTML-bestand van de revisie.
+4889	Selecteer eerst bewerkbare XHTML van de revisie in Code of Gesplitst.
+4890	Taal van huidig HTML-document instellen
+4891	Taal van geselecteerd XHTML-element instellen
+4892	Het samenvouwen van de bron wordt vernieuwd; probeer het zo opnieuw.
+4893	Deze revisie heeft geen stijlblad.
+4894	Deze bron heeft geen volledige gebieden van meerdere regels die kunnen worden samengevouwen.
+4895	Deze bron is alleen-lezen. Gebruik Zoeken om die te bekijken; voor vervangen is bewerkbare XHTML van de revisie nodig.
+4896	Samenvouwen van huidige bron in-/uitschakelen
+4897	Omvattend inline-element in bron opheffen
+4898	Gebruik eerst Code of Gesplitst in een tekstbestand van het boek.
+4899	Bronselectie met een inline-tag omsluiten
+4900	De bron of selectie is gewijzigd terwijl de plakopties open waren. Uw nieuwere bewerkingen zijn behouden.
+4901	Inhoud van klembord toegevoegd aan het Revisie-concept.
+4902	Selecteer een XHTML-alinea in Ontwerp, Code of Gesplitst.
+4903	Bron valideren
+4904	Bereik van bronbewerking
+4905	Aanvullen tijdens het typen
+4906	Aanvulling wordt aangeboden tijdens het typen van tags en attributen.
+4907	Aanvulling wordt alleen op verzoek aangeboden.
+4908	Inline-opmaak in-/uitschakelen
+4909	Selecteer ondersteunde XHTML-hoofdtekst zonder markup te doorsnijden.
+4910	De selectie splitst een XML-tekenverwijzing. Selecteer het volledige teken.
+4911	Voer een welgevormde BCP 47-taaltag in, zoals sr-Latn, sr-Cyrl of en-GB. Gebruik Overnemen of Onbekend voor een lege taalinstelling.
+4912	Taaltags mogen maximaal {0} tekens lang zijn.
+4913	Gegenereerde opmaakklassen normaliseren
+4914	Sluittag verwijderen
+4915	Openingstag verwijderen
+4916	Selecteer eerst tekst om op te maken.
+4917	De selectie splitst een Unicode-teken.
+4918	De bronselectie is verouderd.
+4919	Deze bron declareert een basis-URI. Gebruik Boek om naar de boekbestanden ervan te gaan; relatieve verwijzingen worden niet op de gok herleid.
+4920	Het StarDict-bestand {0} ontbreekt.
+4921	Het StarDict-bestand {0} is groter dan de ondersteunde {1} MB.
+4922	Het StarDict-bestand {0} is beschadigd.
+4923	Kies het .ifo-bestand van een StarDict-woordenboek.
+4924	{0} is geen informatiebestand van een StarDict-woordenboek.
+4925	StarDict-versie “{0}” wordt niet ondersteund.
+4926	Kan het exportpad niet herleiden: {0}
+4927	Het bestand is beschadigd: {0} is niet zo lang als het archief aangeeft.
+4928	Een stijl heeft één geldige klassenaam nodig.
+4929	Een andere benoemde stijl gebruikt deze klasse al.
+4930	Hoofdtekst
+4931	Kan {0} niet toepassen in {1}: de declaratie in {2} ({3}) bepaalt de geselecteerde inhoud. Pas die regel aan of kies een andere waarde.
+4932	Voor directe opmaak is een bewerkbare Revisie-EPUB nodig.
+4933	De gevraagde waarde voor {0} in {1} kan niet worden herleid in het ondersteunde CSS-model. Er is niets gewijzigd.
+4934	Het gegenereerde stijlblad voor directe opmaak '{0}' is buiten de opmaakopdrachten om gewijzigd. De bestaande CSS is behouden.
+4935	Het gegenereerde stijlblad voor directe opmaak '{0}' is beschadigd. Repareer het in Code of herstel het voordat u meer directe opmaak toepast.
+4936	Koppel het stijlblad voor directe opmaak na de andere stijlen in de head van het boek.
+4937	Corrigeer het XHTML-concept voordat u een alineastijl toepast.
+4938	Kop {0}
+4939	De Revisie is gewijzigd tijdens het importeren van een afbeelding. Uw huidige boek en concepten zijn behouden.
+4940	Benoemde stijlen kunnen alleen de revisie-EPUB wijzigen.
+4941	{0} heeft een XHTML-head nodig voor de koppeling met het stijlblad.
+4942	Transformaties waarvan het berekende uiterlijk niet behouden kon blijven, zijn overgeslagen.
+4943	Gelijkwaardige aangrenzende gegenereerde spans samenvoegen
+4944	Een overbodige gegenereerde span verwijderen
+4945	Ongebruikte regels zijn behouden omdat scripts of onleesbare XML naar gegenereerde klassen kunnen verwijzen.
+4946	Overgeslagen: door bronmarkup, selectors van de auteur, voorwaardelijke regels of niet-ondersteunde CSS is niet betrouwbaar vast te stellen dat het uiterlijk gelijk blijft.
+4947	Een gegenereerde basis delen met visuele markup voor vet of cursief
+4948	Plaats de cursor in de hoofdtekst om een afbeelding in te voegen, of selecteer een bestaande afbeelding om de attributen te bewerken.
+4949	Citaat
+4950	Selecteer een XHTML-alinea.
+4951	Selecteer ten minste één ondersteunde eigenschap voor directe opmaak met een waarde.
+4952	Een andere stijl heet al {0}.
+4953	Een stijl heeft een naam van maximaal {0} tekens en een vaste ID nodig.
+4954	Het ondersteunde CSS-model kon niet vaststellen dat het uiterlijk gelijk blijft na het opschonen van lokale afwijkingen. Er zijn geen wijzigingen vastgelegd.
+4955	De geselecteerde inhoud of benoemde stijl is gewijzigd terwijl de bijwerking werd voorbereid. Bekijk het voorbeeld van de huidige selectie opnieuw.
+4956	Ondertitel
+4957	Het document is gewijzigd tijdens het toepassen van de stijl. Uw concepten zijn behouden; selecteer de alinea en probeer het opnieuw.
+4958	Het gegenereerde stijlblad met benoemde stijlen is buiten de stijleditor om gewijzigd; bewaar en beoordeel het in de bron voordat u stijlen bewerkt: {0}
+4959	De benoemde stijl bestaat niet meer.
+4960	De catalogus met benoemde stijlen is beschadigd: {0}
+4961	De alineaselectie is verouderd; selecteer de alinea opnieuw.
+4962	De tekst is gewijzigd voordat de tekenopmaak werd toegepast. Selecteer die opnieuw.
+4963	Niet-ondersteunde tag voor alineastijl.
+4964	Niet-ondersteunde waarde voor {0}: {1}
+4965	Het actieve bronconcept is ongeldig; corrigeer het voordat u vanuit Code uitlijnt.
+4966	Vergrendelde synchronisatie: navigatie volgen
+4967	Handmatige synchronisatie: posities onafhankelijk houden
+4968	Geen semantische plaats in het actieve document. Selecteer tekst of schuif naar een alinea.
+4969	Open een document in elke geselecteerde boekbron voordat u synchroniseert.
+4970	Geselecteerde bronnen uitgelijnd · koppeling met de PDF gebruikt pagina-ankers
+4971	Geef ten minste twee geselecteerde bronnen weer en laad ze om te synchroniseren.
+4972	PDF + Origineel + Revisie
+4973	Origineel + Revisie
+4974	Synchronisatiegroep: Origineel + Revisie
+4975	Synchronisatiegroep: PDF + Origineel
+4976	Synchronisatiegroep: PDF + Origineel + Revisie
+4977	Synchronisatiegroep: PDF + Revisie
+4978	Vergrendeld — navigatie volgen
+4979	Handmatig — op verzoek uitlijnen
+4980	PDF: paginakalibratie vereist
+4981	PDF: geen paginamarkering in bron
+4982	Origineel: geen eenduidig tekst- of pagina-anker
+4983	Revisie: geen eenduidig tekst- of pagina-anker
+4984	Nu synchroniseren vanaf de actieve bron
+4985	PDF + Origineel
+4986	PDF + Revisie
+4987	Synchronisatie voor deze boeken voorbereiden…
+4988	PDF: geen pagina in de tekst van de scan komt overeen met deze passage
+4989	Vloeiend gesynchroniseerd schuiven
+4990	Synchroon schuiven
+4991	Synchronisatie
+4992	Synchronisatie mislukt: {0}
+4993	Het actieve deelvenster valt buiten de zichtbare synchronisatiegroep.
+4994	Beoordeelde typografische correctie toepassen
+4995	ASCII-spelling
+4996	Met verlies: de ASCII-spelling laat tekens of letters weg die er niet uit kunnen worden hersteld.
+4997	Ongewijzigd gelaten: het woord heeft letters zonder ASCII-spelling.
+4998	Canonieke Unicode-normalisatie
+4999	{0} · {1} naar {2}
+5000	Presentatieligatuur uitschrijven
+5001	Vermoedelijke OCR-regelafbreking samenvoegen
+5002	Plaats één cursor in XHTML-hoofdtekst om dit teken in te voegen.
+5003	Eenvoudige interpunctie
+5004	Ongewijzigd gelaten: de aanhalingstekens van de taal van deze tekst zijn niet bekend. Declareer de taal of kies eenvoudige interpunctie.
+5005	Ongewijzigd gelaten: dit aanhalingsteken heeft geen tegenhanger, of het kan een citaat zowel openen als sluiten.
+5006	Zacht afbreekstreepje verwijderen
+5007	Kies uitdrukkelijk een aanhalingstekenstijl voor deze taal.
+5008	Selecteer tekst van de auteur of kies het huidige HTML-bestand als correctiebereik.
+5009	Servische transliteratie
+5010	Hoofdlettergebruik wijzigen
+5011	De tekst kan niet worden gewijzigd omdat de XHTML niet welgevormd is op regel {0}, kolom {1}. Er is niets gewijzigd.
+5012	Ongewijzigd gelaten: de wijziging zou markup binnen deze tekst moeten verplaatsen.
+5013	Controleer dit woord: een voorvoegsel kan eindigen binnen de lj, nj of dž, die als één letter is gelezen.
+5014	Ongewijzigd gelaten: het woord heeft tekens buiten het Servische alfabet, zoals een vreemd woord, een formule of een naam met cijfers.
+5015	Controleer dit woord: het kan een Romeins cijfer zijn, dat in Latijnse letters blijft.
+5016	Het voorbeeld overschrijdt de correctielimiet. Selecteer een kleiner bereik.
+5017	Koppelteken als gedachtestreepje gebruikt
+5018	Rechte apostrof
+5019	Recht aanhalingsteken
+5020	Drie punten
+5021	Kies een vaste spatie of een zacht afbreekstreepje.
+5022	Witruimte normaliseren
+5023	Een meegeleverde licentie ontbreekt.
+5024	Uiterlijk: {0} · lokale verwerking
+5025	BookProof
+5026	Beschikbaar in de weergave Ontwerp of Gesplitst; broncode is doorlopend.
+5027	Boek
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	De meegeleverde boeken leverden niet de verwachte redactionele verschillen op.
+5032	Navigatie naar wijziging mislukt: {0}
+5033	 · gecontroleerde bron geselecteerd
+5034	Weergave van de onbewerkte bron. Semantische wijzigingen worden genoemd in Wijzigingen; gebruik Ontwerp of Gesplitst voor visuele markering van verschillen.
+5035	Doorlopende editortekst heeft geen paginanummer.
+5036	Kan boekbestand niet openen: {0}
+5037	Demo
+5038	Demo kon niet worden geladen: {0}
+5039	Demo geladen · lokale verwerking
+5040	Ontwerp en Gesplitst zijn beschikbaar voor HTML/XHTML-documenten. Dit boekbestand gebruikt Code.
+5041	In Ontwerp is verwijderde tekst van het Origineel doorgehaald en ingevoegde tekst van de Revisie onderstreept. Kleur is een extra aanwijzing. Wijzigingen vermeldt ook Toegevoegd, Verwijderd of Gewijzigd als tekst.
+5042	Verwerpen
+5043	Dit concept verwerpen
+5044	Geef donker documentpapier weer zonder de kleuren van het boek of de PDF-scan te wijzigen.
+5045	{0} · {1}
+5046	Documenten
+5047	Dit bewerkte deelvenster toont het concept of het laatste geldige voorbeeld zonder vastgelegde verschilmarkeringen. Vergelijking en Wijzigingen gebruiken vastgelegde bronnen.
+5048	Bewerkbaar · gedeeld concept
+5049	Lettertypen
+5050	Help
+5051	HTML-BRON
+5052	Afbeeldingen
+5053	Inspector
+5054	Inspector verborgen · via Panelen of Opdrachten zoeken kunt u die weer tonen
+5055	Interfacetaal: {0} · geldt wanneer BookProof opnieuw start · de taal van het boek is ongewijzigd
+5056	Ongeldige configuratie van Studio. Vensterafmetingen, vertragingen van bewerkingen en limieten voor PDF-weergave en -cache moeten geldige positieve waarden zijn; debounce-waarden mogen nul zijn.
+5057	Taal…
+5058	Licenties en kennisgevingen van derden
+5059	Licht documentpapier
+5060	Gekoppeld voorbeeld · bewerkbaar
+5061	Meegeleverd bestand ontbreekt: {0}
+5062	Controle van systeemeigen PDF/afbeelding/lettertype mislukt.
+5063	Controle van systeemeigen SVG-weergave mislukt.
+5064	Controle van systeemeigen tekstvormgeving mislukt.
+5065	Geen PDF
+5066	EPUB-editor
+5067	Stijlblad openen
+5068	{0} geopend
+5069	Originele PDF
+5070	PDF
+5071	PDF-uitlijning
+5072	PDF-zoom
+5073	package.opf
+5074	PDF · {0} · Alleen-lezen · PDF-pagina {1} van {2} · {3}
+5075	PDF drievoudig
+5076	BookProof · Ontwerpvoorbeeld
+5077	Momentopname van project opgeslagen; nieuwere wijzigingen zijn nog niet opgeslagen
+5078	Alleen-lezen origineel
+5079	De herstelversie kon niet worden geschreven: {0}
+5080	De herstelversie kon niet worden hersteld: {0}
+5081	Editorvel {0}/{1}
+5082	Weergegeven editorvel: {0} van {1}; deze paginering dient alleen voor de weergave.
+5083	Vervangen zonder opslaan
+5084	Bron-PDF vervangen
+5085	Pas de grootte van de zichtbare bronnen aan zonder de editors te vervangen.
+5086	 · boekbestand geopend; geen exact bereik gemeld
+5087	GEREVISEERDE EPUB
+5088	Opslaan als
+5089	Project opslaan en daarna sluiten
+5090	Het huidige project opslaan voordat u doorgaat? Opslaan omvat alle bronconcepten. Verwerpen verwijdert alle niet-toegepaste bronconcepten in open en inactieve bestanden. Annuleren behoudt de huidige sessie.
+5091	Het huidige project opslaan voordat u de PDF vervangt? Vervangen zonder opslaan behoudt alle boekconcepten, maar reset de kalibratie en PDF-controle voor de nieuwe scan.
+5092	Splits het boek bij de eigen paginamarkeringen in de gedrukte pagina’s; een boek zonder markeringen blijft één vel
+5093	Optionele liniaal weergeven
+5094	 · samenvouwen/paren zoeken niet beschikbaar
+5095	Bronkolommen gelijk verdeeld
+5096	 · beperkt tot gebieden: {0}
+5097	Samenvouwen van bron bijgewerkt · boektekst en conceptgeschiedenis ongewijzigd{0}
+5098	{0} · {1} · Bron {2}:{3}
+5099	\nEr worden maximaal {0} vouwgebieden en paren van tags/haakjes geïndexeerd.
+5100	 · limiet voor vouw- en markeringsgebieden bereikt

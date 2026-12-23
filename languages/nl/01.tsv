@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Niet weergegeven gewijzigde regels: {0}.
+5	In fase gebruiken
+6	Geaccepteerd · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Afgewezen · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Wijziging {0} van regel “{1}” in {2} is {3}. Effectieve waarde van {4} ervoor: {5}; erna: {6}.
+9	Wijziging {0} van regel “{1}” in {2} is {3}. Effectieve waarde van {4} ervoor: {5}; erna: {6}. Een declaratie in een stijlblad met de markering important heeft voorrang op de nieuwe declaratie.
+10	{0} ({1})
+11	Stijlbewerkingen
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Voorgestelde wijzigingen: {0}. Geselecteerde elementen: {1}. Gewijzigde documenten: {2}. Wijzigingen waarop een stijlblad voorrang heeft: {3}.
+15	Regels worden uitgevoerd in de volgorde van de lijst. Elke regel wijzigt het attribuut style van de elementen die de selector kiest in de inhoudsdocumenten van de Revisie; er wordt geen stijlblad bewerkt en niets geladen of uitgevoerd. Een proefrun wijzigt niets; Toepassen schrijft de geaccepteerde wijzigingen als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
+16	Het actieve validatieprofiel staat geen inline stijlen toe, dus Toepassen wordt geweigerd; sta ze eerst toe in het validatieprofiel.
+17	attribuut style
+18	niet gedeclareerd
+19	Geaccepteerd · {0}. {1} · {2} · {3}: {4} → {5}
+20	Kan niet worden geaccepteerd · {0}. {1} · {2} · {3}: een koppeling in {5} verwijst naar “{4}”
+21	Afgewezen · {0}. {1} · {2} · {3}: {4} → {5}
+22	Bewerking
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector of XPath
+25	Voorgestelde wijzigingen: {0}. Geselecteerde elementen: {1}. Gewijzigde documenten: {2}. Wijzigingen die een koppeling zouden verbreken: {3}.
+26	Regels worden uitgevoerd in de volgorde van de lijst. Elke regel selecteert elementen in de body van de inhoudsdocumenten van de Revisie, met een CSS-selector of met een XPath-expressie die met een schuine streep begint (elementnamen krijgen het voorvoegsel h:), en wijzigt de naam ervan, plaatst er een element omheen, pakt ze uit, verwijdert ze of wijzigt één attribuut. Selectors lezen de documenten zoals ze zijn voordat er een regel wordt uitgevoerd. Scripts, event-handlers, ingesloten inhoud en externe verwijzingen worden geweigerd, en een wijziging die een koppeling zou verbreken, kan niet worden geaccepteerd. Een proefrun wijzigt niets; Toepassen schrijft de geaccepteerde wijzigingen als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
+27	(verwijderd)
+28	Bestemming
+29	Verplaats de elementen die de bronselector kiest naar een plaats voor, na of in het ene element dat de bestemmingsselector in hetzelfde document kiest. Een CSS-selector of een XPath-expressie die met / of ( begint, is toegestaan. De proefrun wijzigt niets; ID’s gaan met hun elementen mee, zodat koppelingen blijven werken.
+30	{0}: {1} kan niet worden verplaatst: {2}
+31	{0}: {1} → {2}; meeverplaatste ID’s: {3}
+32	Regels waar wordt weggehaald en ingevoegd
+33	geen
+34	Geef het voorbeeld weer om te zien wat er zou worden verplaatst.
+35	De selector voor de te verplaatsen elementen kiest niets in het boek.
+36	Positie
+37	Na de bestemming
+38	Voor de bestemming
+39	Aan het begin van de bestemming
+40	Aan het einde van de bestemming
+41	Geplande verplaatsingen
+42	Te verplaatsen elementen: {0}; documenten: {1}.
+43	de bestemmingsselector kiest meer dan één element
+44	de bestemming ligt binnen een verplaatst element
+45	de bestemming komt niet voor in dit document
+46	de bestemming staat deze elementen daar niet toe
+47	Een document weigert de verplaatsing; er kan niets worden geschreven.
+48	Te verplaatsen elementen
+49	Accepteren
+50	Alles accepteren
+51	Geaccepteerd: {0} van {1}.
+52	Geaccepteerde wijzigingen toepassen
+53	Geaccepteerd · {0}. {1} · {2}: “{3}” → “{4}”
+54	Afgewezen · {0}. {1} · {2}: “{3}” → “{4}”
+55	geaccepteerd
+56	afgewezen
+57	Voorgestelde wijzigingen
+58	Bron met de geaccepteerde wijzigingen
+59	Bron ervoor
+60	Wijziging {0} van regel “{1}” in {2} is {3}.
+61	Wijziging {0} van regel “{1}” in {2} is {3}. De wijziging leest tekst die door de wijzigingen {4} wordt geschreven. Daarom wordt ze alleen samen met die wijzigingen geaccepteerd en weergegeven op de plaats van hun oorspronkelijke tekst.
+62	Selecteer een wijziging om de bron ervoor en erna te vergelijken.
+63	Bron zoals geschreven
+64	Proefrun
+65	{0} {1}
+66	De proefrun is geweigerd: {0}
+67	Voer een proefrun uit om te zien welke wijzigingen de regels zouden maken. Er verandert niets totdat u ze toepast.
+68	Regels uitvoeren op kopieën van de Revisie…
+69	Alleen “{0}” is uitgevoerd; Toepassen schrijft alleen de geaccepteerde wijzigingen van die regel.
+70	Proefrun van geselecteerde regel
+71	De regels zijn na de proefrun gewijzigd. Voer de proefrun opnieuw uit om de wijzigingen van deze regels te zien.
+72	Voorgestelde wijzigingen: {0}. Overeenkomsten: {1}. Gewijzigde documenten: {2}. Overgeslagen lege overeenkomsten: {3}.
+73	↵
+74	Afwijzen
+75	Alles afwijzen
+76	Regel toevoegen
+77	Regel {0}
+78	Documenten die de regel leest
+79	Regel is ingeschakeld
+80	Overeenkomst
+81	Regels
+82	Letterlijke tekst
+83	Hoofdlettergevoelig
+84	Omlaag
+85	Omhoog
+86	Naam
+87	Er zijn nog geen regels. Voeg een regel toe om te beginnen.
+88	Zoeken naar
+89	Reguliere expressie
+90	Regel verwijderen
+91	Vervangen door
+92	{0}. {1}
+93	{0} · wijzigingen: {1}, overeenkomsten: {2}
+94	{0} (uit)
+95	{0} (kan niet worden uitgevoerd)
+96	Bereik
+97	Alle inhoudsdocumenten
+98	Gekozen documenten
+99	Alleen hele woorden
+100	Regels exporteren
+101	Geëxporteerde regels: {0}; bestand: {1}.
+102	Regels worden in de volgorde van de lijst uitgevoerd op de tekst van de inhoudsdocumenten van de Revisie, nooit op de opmaakcode. Een proefrun wijzigt niets; Toepassen schrijft de geaccepteerde wijzigingen als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
+103	Regels importeren
+104	Geïmporteerde regels: {0}; bestand: {1}. Voer de proefrun opnieuw uit.
+105	De regels zijn niet geëxporteerd: {0}
+106	De regels zijn niet geïmporteerd: {0}
+107	⇥
+108	{0}. Aanwijzingen: {1}
+109	{0} · {1}
+110	hoge zekerheid
+111	lage zekerheid
+112	gemiddelde zekerheid
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Stelt reparaties van OCR-tekst voor in alle inhoudsdocumenten van de Revisie. Elke regel is uit totdat u die inschakelt, en stelt alleen een wijziging voor waar de aanwijzingen dat rechtvaardigen. Noten, koppelingen en lege markeringstekens met een betekenis blijven behouden. Een voorbeeld leest kopieën van de Revisie en de geldige concepten. Beoordeel elk voorstel met de aanwijzingen en pas daarna de geaccepteerde voorstellen toe als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
+119	ASCII-spelling (met verlies)
+120	Schrijft letters met diakritische tekens in ASCII, zoals đ als dj en ß als ss. Bij elke wijziging gaat informatie verloren en staat een waarschuwing; een woord zonder ASCII-spelling, zoals een Cyrillisch woord, blijft zoals het geschreven is.
+121	{0} ⚠
+122	Servisch Cyrillisch naar Latijn
+123	Normaliseert de auteurstekst van alle inhoudsdocumenten van de Revisie, nooit de opmaakcode, attributen, opmerkingen, code of adressen. Een voorbeeld leest kopieën van de Revisie en de geldige concepten; beoordeel elke wijziging en pas de geaccepteerde wijzigingen toe als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
+124	Normalisatie
+125	Servisch Latijn naar Cyrillisch
+126	Dit volgt zonder twijfel de gedocumenteerde regels.
+127	Schrijft alle aanhalingstekens, beletseltekens en streepjes in ASCII, voor systemen die niets anders accepteren.
+128	Eenvoudige leestekens
+129	Converteert hele woorden van tekst met Servisch als taal. Tekst in een andere taal, vreemde woorden, Romeinse cijfers, code en adressen blijven zoals ze geschreven zijn; een dubbelzinnige lj, nj of dž of een mogelijk Romeins cijfer wordt met een waarschuwing geconverteerd.
+130	Schrijft aanhalingstekens, apostroffen, streepjes en beletseltekens zoals in de taal van elke tekst gebruikelijk is: „…“ in het Servisch, “…” in het Engels. Tekst zonder taal volgt de taal van het boek; een teken zonder tegenhanger blijft zoals het geschreven is.
+131	Typografische leestekens
+132	Ook tekst zonder opgegeven taal converteren
+133	Wijziging {0} ({1}) in {2} is {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Ongewijzigd gelaten
+137	Voorbeeld
+138	Geef het voorbeeld weer om de wijzigingen te zien. Er verandert niets totdat u de geaccepteerde wijzigingen toepast.
+139	Kopieën van de Revisie lezen…
+140	De opties zijn na het voorbeeld gewijzigd. Geef het voorbeeld opnieuw weer om de wijzigingen met deze opties te zien.
+141	Voorgestelde wijzigingen: {0}. Gewijzigde documenten: {1}. Ongewijzigd gelaten plaatsen: {2}.
+142	Instellingen vastleggen
+143	geen einde
+144	pagina-einde ervoor
+145	begint op een rechterpagina
+146	begint op een linkerpagina
+147	 /
+148	Overeenkomst {0}: {1} in {2}, regel {3}, kolom {4}, element <{5}>, anker #{6}. De bron wordt weergegeven zoals geschreven; het boek wordt niet gewijzigd.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Geef het voorbeeld weer om te zien wat met de instellingen overeenkomt. Een voorbeeld wijzigt niets.
+151	De instellingen zijn na het voorbeeld gewijzigd. Geef het voorbeeld opnieuw weer om te zien wat met deze instellingen overeenkomt.
+152	Toont waar de afdrukuitvoer in alle documenten in de leesvolgorde van de Revisie het begin van hoofdstukken, pagina-einden, het begin van de tekst, de eerste afbeelding en de items van de inhoudsopgave vindt. Een voorbeeld leest kopieën van de Revisie en de geldige concepten en vermeldt elke overeenkomst met document, regel, kolom en element. Er verandert niets in het boek: Instellingen vastleggen bewaart deze instellingen in het afdrukprofiel als één stap, die u met Ongedaan maken in de inspector terugdraait. Het Origineel wordt nooit gewijzigd.
+153	Structuurdetectie
+154	Begin van hoofdstuk ({0})
+155	Inhoudsniveau {0}
+156	Regel voor pagina-einde ({0})
+157	Eerste afbeelding, niet afgedrukt: {0}
+158	Tekst begint hier
+159	lijn erboven, {0}
+160	Begin van hoofdstukken: {0}. Pagina-einden: {1}. Items van de inhoudsopgave per niveau: {2}. Niet gelezen documenten: {3}.
+161	Niet gelezen documenten
+162	CSS-fase toevoegen
+163	HTML-fase toevoegen
+164	Verplaatsingsfase toevoegen
+165	Tekstfase toevoegen
+166	Het plan is als één stap toegepast. Fasen: {0}; documenten: {1}.
+167	Gekozen fasen toepassen
+168	{0} (bouwt voort op een afgewezen wijziging)
+169	{0} (nieuw)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Documenten die het plan wijzigt
+173	Voorgestelde wijzigingen
+174	Niet meer voorgesteld na een eerdere afwijzing: {0}
+175	Het plan is opnieuw uitgevoerd. Geschreven wijzigingen: {0}; afgewezen: {1}; niet meer voorgesteld: {2}.
+176	Gewijzigde regels van het gekozen document
+177	Proefrun van plan
+178	De proefrun is geannuleerd; er is niets gewijzigd.
+179	Het plan kan niet worden toegepast: {0}
+180	Het plan is gewijzigd; voer een proefrun uit voordat u het toepast.
+181	Fase {0} van {1}: {2}
+182	Proefrun starten…
+183	Proefrun: uitgevoerde fasen: {0}, wijzigingen: {1}, documenten: {2}. Er is nog niets toegepast.
+184	Regels bewerken
+185	Plan exporteren
+186	Plan importeren
+187	Verplaatsen
+188	Fase verwijderen
+189	{0}. {1}: wijzigingen {2}, documenten {3}
+190	{0}. {1}: geweigerd — {2}
+191	{0}. {1}: niet uitgevoerd
+192	Proefrun per fase
+193	Fase {0} wordt op alle inhoudsdocumenten uitgevoerd.
+194	De regels van fase {0} zijn overgenomen; voer het plan opnieuw uit.
+195	Fase {0} wordt nu uitgevoerd als fase {1}.
+196	Fase {0} is uitgeschakeld.
+197	Fase {0} wordt weer uitgevoerd.
+198	Fase {0} is uit het plan verwijderd.
+199	Wat elke fase deed; de gekozen fasen worden toegepast
+200	{0}. {1} · {2} · regels: {3}
+201	{0}. {1} · {2} · regels: {3} · uit
+202	Documenten waarop de gekozen fase wordt uitgevoerd (geen gekozen: alle inhoudsdocumenten)
+203	Fase {0} wordt alleen op de gekozen documenten uitgevoerd (aantal: {1}).
+204	Fasen van het plan
+205	In- of uitschakelen
+206	De geaccepteerde wijzigingen laten elk document zoals het was, dus er is niets geschreven.
+207	De geaccepteerde CSS-wijzigingen ({0}) zijn als één stap toegepast op de documenten van de Revisie ({1}); Ongedaan maken draait dit terug.
+208	De geaccepteerde heuristische voorstellen ({0}) zijn als één stap toegepast op de documenten van de Revisie ({1}); Ongedaan maken draait dit terug.
+209	De geaccepteerde HTML-wijzigingen ({0}) zijn als één stap toegepast op de documenten van de Revisie ({1}); Ongedaan maken draait dit terug.
+210	Verplaatste elementen: {0}; documenten: {1}.
+211	De geaccepteerde normalisatiewijzigingen ({0}) zijn als één stap toegepast op de documenten van de Revisie ({1}); Ongedaan maken draait dit terug.
+212	Het project is gewijzigd terwijl de structuurcontrole open was, dus de instellingen zijn niet vastgelegd.
+213	De structuurinstellingen zijn vastgelegd in het afdrukprofiel; Ongedaan maken in de inspector draait dit terug. Het boek is niet gewijzigd.
+214	Het afdrukprofiel bevat deze structuurinstellingen al, dus er is niets vastgelegd.
+215	De geaccepteerde transformatiewijzigingen ({0}) zijn als één stap toegepast op de documenten van de Revisie ({1}); Ongedaan maken draait dit terug.
+216	Automatiseringsplan
+217	Geëxporteerde fasen: {0}; bestand: {1}.
+218	Geïmporteerde fasen: {0}; bestand: {1}.
+219	{0} is niet geïmporteerd: {1}
+220	Automatisering
+221	Plan
+222	Uitvoeren
+223	Het automatiseringsplan heeft nog geen fasen.
+224	De proefrun van het plan wordt uitgevoerd.
+225	Voer eerst een proefrun van het plan uit.
+226	Kies minstens één uitgevoerde fase.
+227	De ID {0} wordt al gebruikt in dit document.
+228	Een ankernaam moet een geldige XML-ID zijn: een letter of onderstrepingsteken, gevolgd door letters, cijfers, koppeltekens, punten of onderstrepingstekens.
+229	Kies een niet-leeg ondersteund inline element om uit te pakken.
+230	Kies een ondersteund inline element als omhulsel.
+231	Kies tekst zonder opmaak, ondersteunde opmaak of aanpassing aan de doelstijl.
+232	De tekst op het klembord bevat tekens die niet in XHTML kunnen worden opgeslagen.
+233	De inhoud van het klembord overschrijdt de plaklimiet. Plak een kleinere selectie.
+234	Het klembord bevat geen ondersteunde tekst om te plakken.
+235	De opmaakcode op het klembord is te diep genest. Plak in plaats daarvan tekst zonder opmaak.
+236	Deze geselecteerde blokken kunnen niet samen worden bewerkt zonder dat hun structuur of identiteit verloren gaat.
+237	Deze selectie kan in Ontwerp niet worden gesplitst en er kan geen regeleinde worden ingevoegd.
+238	Deze blokken kunnen niet worden samengevoegd zonder dat hun structuur of attributen verloren gaan.
+239	Het eerste item kan pas inspringen als er een lijstitem aan voorafgaat.
+240	Een fragmentdoel moet een bestaande ID in een XML-bestand aanduiden.
+241	Koppelingen mogen lokale boekbestanden of expliciete URL’s met http, https, mailto en tel gebruiken. Uitvoerbare en andere URL-schema’s worden geblokkeerd.
+242	Voer een koppelingsverwijzing in zonder spaties aan het begin of einde en zonder besturingstekens.
+243	Deze lijst bevat andere onderliggende elementen dan lijstitems. Controleer de structuur in Code.
+244	De inspringing kan alleen kleiner worden als de geneste lijst de laatste inhoud van het bovenliggende item is. Controleer de inhoud erna in Code.
+245	Plaats de cursor in de tekst van een alinea of kop om een anker in te voegen.
+246	Plaats de cursor in een XHTML-element of selecteer de inhoud ervan.
+247	Plaats de cursor in een XML-element of XML-tag.
+248	Plaats de cursor zonder selectie op de plaats waar de thematische scheiding moet komen.
+249	Het actieve validatieprofiel staat de geplakte structuur niet toe.
+250	Naam van sluittag wijzigen
+251	Naam van openingstag wijzigen
+252	Wijzig de naam binnen ondersteunde inline tags of binnen tags voor alinea’s en koppen. Structurele containers en vreemde elementen moeten expliciet in de bron worden bewerkt.
+253	Plaats de cursor in een element van de body van het document om de attributen ervan te bewerken.
+254	Selecteer opeenvolgende alinea’s of items in één XHTML-lijst.
+255	Selecteer lijstitems om de inspringing te vergroten of te verkleinen.
+256	Selecteer eerst broninhoud om te omsluiten.
+257	{0} komt twee keer voor in de lijst.
+258	{0} is geen geldige naam of waarde van een attribuut.
+259	Het element is gewijzigd voordat de attributen zijn toegepast. Open Attributen opnieuw.
+260	De ID {0} wordt al gebruikt in dit document.
+261	{0} is geen geldige ID; een ID is een XML-naam zonder spaties of dubbele punten.
+262	Er wordt nog naar {0} verwezen (koppelingen of ID-verwijzingen: {1}); wijzig die of wijzig in plaats daarvan de naam van de ID.
+263	Een thematische scheiding hoort in de tekst van een alinea of tussen blokken van de body of een sectie, niet binnen koppen, lijsten, tabellen of inline opmaak.
+264	Dit element bevat blokinhoud of niet-ondersteunde inhoud; wijzig de naam expliciet in de bron.
+265	Pak alleen ondersteunde inline inhoud uit in een geschikt bovenliggend element.
+266	Bij uitpakken zouden attributen zoals ID’s, taal, klassen of verwijzingen verloren gaan. Bewerk deze eerst expliciet in de bron.
+267	Omsluit alleen volledige inline inhoud binnen de XHTML-body; blokelementen of niet-ondersteunde elementen moeten expliciet in de bron worden bewerkt.
+268	Een EPUB-inhoudsdocument moet een html-hoofdelement in de XHTML-naamruimte hebben.
+269	Een XML-tag is onvolledig.
+270	Kies een kolom binnen de geselecteerde bronregel.
+271	Kies een regel binnen de huidige bron.
+272	Kies een EPUB-, HTML- of XHTML-bestand.
+273	Kies een .epub-bestemming voor de beoordeelde kopie.
+274	CSS-syntaxis
+275	Het document overschrijdt de limiet van 64 MiB.
+276	Dubbel EPUB-bestand: {0}
+277	Dubbel boekbestand: {0}
+278	De EPUB overschrijdt de limiet voor de uitgepakte grootte.
+279	De EPUB heeft geen leesbare XHTML-documenten in de leesvolgorde.
+280	META-INF/container.xml ontbreekt in de EPUB.
+281	Het pakketbestand van de EPUB ontbreekt.
+282	Het pad naar het EPUB-pakket ontbreekt.
+283	De EPUB-bron vereist een html-hoofdelement in de XHTML-naamruimte.
+284	Voor het exporteren van een EPUB is een revisie-EPUB nodig.
+285	Bij het exporteren moet een afzonderlijke beoordeelde kopie worden gemaakt. Kies een ander pad dan dat van het origineel, de revisie, de PDF of het projectbestand.
+286	Het bestand overschrijdt de invoerlimiet van 512 MiB.
+287	Ongeldig absoluut EPUB-pad.
+288	Ongeldige CSS-syntaxis.
+289	Regel {0}, kolom {1}: {2}
+290	{0}: {1}
+291	Ontbrekend document in de leesvolgorde: {0}
+292	Alleen HTML/XHTML-inhoudsdocumenten kunnen worden bewerkt.
+293	Hier kunnen alleen verwijzingen naar boekbestanden in dit geladen boek worden geopend.
+294	Het verwijzingsdoel is geen boekbestand in dit geladen boek: {0}
+295	Dit boekbestand kan niet in het manifest van de revisie-EPUB worden opgenomen.
+296	De inhoud van het boekbestand moet geïnitialiseerd zijn.
+297	Het manifest bevat conflicterende vermeldingen van dit boekbestand. Los ze op in Code voordat u het bewerkt.
+298	Het boekbestand bestaat niet meer: {0}
+299	Het pad van het boekbestand leidt buiten het boek.
+300	Selecteer een HTML/XHTML-inhoudsdocument.

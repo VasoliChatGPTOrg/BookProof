@@ -1,0 +1,300 @@
+4201	Het actieve validatieprofiel staat ankerelementen en href-attributen niet toe.
+4202	Het actieve validatieprofiel staat de tabelelementen of attributen die deze opdracht vereist niet toe.
+4203	Het actieve validatieprofiel staat dit bijschriftelement niet toe.
+4204	Deze figuur of tabel heeft meerdere bijschriften. Corrigeer de XHTML voordat u het bijschrift bewerkt.
+4205	Kies een afbeeldingsbestand uit dit geladen boek.
+4206	Het klembord bevat geen tabel of door tabs gescheiden tekst.
+4207	De gekopieerde tabel heeft samengevoegde cellen; kopieer een tabel zonder cellen die meerdere rijen of kolommen beslaan.
+4208	Metadata van paginamarkering bewerken
+4209	Afbeeldingsafmetingen moeten positieve hele aantallen pixels zijn, of leeg voor automatische grootte.
+4210	Een geïmporteerde afbeelding mag niet groter zijn dan de limiet van 64 MiB voor boekbestanden.
+4211	Kies een PNG-, JPEG-, GIF- of WebP-afbeelding.
+4212	Plaats de cursor in een alinea of kop van de hoofdtekst. De nieuwe tabel wordt na dat blok ingevoegd.
+4213	Selecteer één bestaande koppeling om die te bewerken, of selecteer niet-gekoppelde inline-inhoud. Geneste en overlappende koppelingen worden niet ondersteund.
+4214	Plaats één cursor in de hoofdtekst of selecteer een bestaande paginamarkering.
+4215	De Revisie of de concepten ervan zijn gewijzigd terwijl de paginamarkering werd voorbereid. Probeer het opnieuw met de huidige bron.
+4216	De markerings-ID moet uniek zijn binnen het XHTML-document.
+4217	Voer een geldige XML-naam in voor de markerings-ID, zonder spaties.
+4218	Voer het gedrukte paginalabel in.
+4219	Het actieve validatieprofiel staat deze bewerking van de paginamarkering niet toe.
+4220	Selecteer een figuur of tabel om het bijschrift te bewerken.
+4221	Selecteer tekst om te koppelen, of plaats de cursor in een bestaande koppeling.
+4222	Plaats de cursor in een cel die meerdere rijen of kolommen beslaat om die te splitsen.
+4223	Plaats de cursor eerst in één tabelcel.
+4224	Selecteer tekst over twee of meer cellen van één tabel om ze samen te voegen.
+4225	Kies positieve tabelafmetingen binnen de ondersteunde limieten voor rijen, kolommen en cellen, met een cursor zonder selectie.
+4226	De geselecteerde cellen verschillen in soort kop, bereik of kopverwijzingen; de tabel is niet gewijzigd.
+4227	Voor samenvoegen is een rechthoek van hele cellen binnen één rijgroep nodig; de tabel is niet gewijzigd.
+4228	Een tabel moet ten minste één rij en één kolom behouden.
+4229	Deze tabel heeft een niet-ondersteunde of onvolledige structuur van rijen, kolommen of samengevoegde cellen. Bewerk die in Code voordat u tabelopdrachten gebruikt.
+4230	Het boek heeft geen figuur met een bijschrift.
+4231	Bronafbeelding bijwerken
+4232	Bronkoppeling bijwerken
+4233	De bron, selectie, doelconcepten of het profiel zijn gewijzigd. Open de koppelingseditor opnieuw voor de huidige inhoud.
+4234	Koppeling bijgewerkt in het actieve concept. Ongedaan maken herstelt de vorige markup.
+4235	De bron, selectie, boekbestanden of het validatieprofiel zijn gewijzigd. Open de afbeeldingseditor opnieuw voor de huidige inhoud.
+4236	Afbeelding en manifest bijgewerkt in één transactie. Ongedaan maken herstelt het vorige herstelpunt van de bron.
+4237	Afbeeldingsattributen bijgewerkt in het actieve concept. Ongedaan maken herstelt de vorige markup.
+4238	Tabel bijgewerkt in het actieve concept. Ongedaan maken herstelt de vorige inhoud en structuur.
+4239	De bron, selectie of het validatieprofiel is gewijzigd. Open de tabeleditor opnieuw voor de huidige inhoud.
+4240	Uitlijning van afbeelding toegepast.
+4241	Kruisverwijzing naar {0} toegevoegd aan het concept.
+4242	Bijschrift toegepast.
+4243	Het boek heeft geen figuur met een bijschrift, dus er is niets om op te nemen.
+4244	Figuren met bijschrift die in leesvolgorde worden opgenomen: {0}.
+4245	Figuren met bijschrift die in leesvolgorde worden opgenomen: {0}. Zonder unieke identificatie en dus zonder koppeling: {1}.
+4246	{0}. {1}  ({2})
+4247	Lijst van figuren gegenereerd. Figuren: {0}.
+4248	De context van de paginamarkering is gewijzigd terwijl de editor open was. Uw nieuwere bewerkingen zijn behouden.
+4249	Paginamarkering bijgewerkt; tekst en woordafstand behouden.
+4250	De bron of cursor is gewijzigd terwijl het anker een naam kreeg; er is niets ingevoegd.
+4251	Anker {0} ingevoegd in het concept; koppelingen kunnen er nu naar verwijzen.
+4252	Voetnootverwijzing verwijderd.
+4253	Voetnoten hernummerd. Documenten: {0}.
+4254	Voetnoot verwijderen
+4255	De geselecteerde tabel verwijderen, inclusief rijen en bijschrift?
+4256	Lijststructuur bijgewerkt in het gedeelde concept. Ongedaan maken is beschikbaar; pas toe om vast te leggen.
+4257	Open de gescande PDF en kalibreer de pagina’s voordat u een PDF-pagina voor een markering gebruikt.
+4258	PDF-pagina {0} heeft geen gekalibreerd gedrukt label; kalibreer die voordat u er een markering van invoegt.
+4259	Meerdere gedrukte labels horen bij PDF-pagina {0}; kies het label in de markeringseditor.
+4260	De geselecteerde afbeelding uit dit document verwijderen? Het afbeeldingsbestand blijft in het boek.
+4261	Tabel verwijderen
+4262	Bijschrift invoegen
+4263	Lijst van figuren
+4264	Afbeelding verwijderen
+4265	Geselecteerde afbeelding verwijderd
+4266	Geselecteerde tabel verwijderd
+4267	Thematische scheiding ingevoegd in het concept; Ongedaan maken verwijdert die, samen met een eventuele alineasplitsing.
+4268	Lijst met opsommingstekens
+4269	Genummerde lijst
+4270	Lijstitems inspringen
+4271	Inspringing van lijstitems verkleinen
+4272	Eindnoot
+4273	Thematische scheiding
+4274	Gedrukte pagina automatisch ophogen
+4275	PDF-pagina voor markering gebruiken
+4276	Zoom van actieve bron
+4277	Boekinhoud wordt lokaal verwerkt
+4278	Berekend voorbeeld
+4279	Cascade
+4280	Onderaan plaatsen
+4281	Links plaatsen
+4282	Rechts plaatsen
+4283	Vastgezette hulpmiddelen vereisen besturingselementen als inhoud.
+4284	Sleep om dit tabblad te verplaatsen; sleep het buiten de werkruimte om het los te koppelen.
+4285	Loskoppelen in apart venster
+4286	Paneel verbergen
+4287	Paneel verbergen (opnieuw openen via Weergave)
+4288	DOM
+4289	Ongeldig of dubbel statusitem {0}.
+4290	Lokale verwerking
+4291	Paneel verplaatsen, loskoppelen of verbergen
+4292	Geen wijziging geselecteerd.
+4293	Opties ▾
+4294	Paneelopties voor {0}
+4295	Berekende CSS van de auteur voor de selectie, vóór aanpassingen van leeslettertype en zoom. Gemengd betekent dat de geselecteerde alinea’s verschillende waarden hebben.
+4296	Paneel vastmaken
+4297	Afdrukken
+4298	Lezen, bewerken, vergelijken, valideren en het weergeven van PDF’s verwerken de boekinhoud lokaal.
+4299	Zoom resetten
+4300	✓ Opgeslagen
+4301	Selecteer een alinea
+4302	Selecteer een alinea om de structuur te bekijken.
+4303	Selecteer een alinea om die te bekijken of op te maken.
+4304	Semantiek
+4305	Ontwerpvoorbeeld · geen boekacties · lokale verwerking
+4306	Concepten: {0}
+4307	Problemen: {0}
+4308	Inzoomen
+4309	Uitzoomen
+4310	Groep toevoegen
+4311	Tabblad toevoegen
+4312	Alle bronconcepten toepassen
+4313	Opdrachten
+4314	Opdrachtgrootte
+4315	Alleen pictogram
+4316	Groot
+4317	Klein
+4318	Werkruimte en lint aanpassen
+4319	Later beslissen
+4320	Alle versies verwerpen
+4321	Een conceptmarkering betekent dat bronbewerkingen nog niet zijn toegepast. Toepassen legt na validatie elk openstaand Revisie-concept vast, ook CSS en inactieve tabbladen. Opslaan schrijft het project; Exporteren schrijft een kopie van de Revisie. Met het toepassen van een concept wordt het project niet opgeslagen.
+4322	Revisiebronnen openen
+4323	syntaxisfouten
+4324	geen syntaxisfouten
+4325	Dupliceren
+4326	Geschiedenis
+4327	geen openstaand concept
+4328	{0} · {1} · Ongedaan maken: {2} · Opnieuw: {3}
+4329	Actief bronconcept: {0}
+4330	Geen stap in de geschiedenis beschikbaar.
+4331	concept met syntaxisfouten
+4332	De vastgelegde geschiedenis is geblokkeerd door openstaande concepten.
+4333	Code en Ontwerp delen de conceptgeschiedenis van de actieve bron. Vastgelegde transacties van de Revisie delen één begrensde geschiedenis van Ongedaan maken/Opnieuw voor correcties, vervangingen en structurele bewerkingen. Handel alle openstaande concepten af voordat u door de vastgelegde geschiedenis stapt.
+4334	Vastgelegde transactie van de Revisie
+4335	beschikbaar
+4336	niet beschikbaar
+4337	Transacties van de Revisie: Ongedaan maken {0}, Opnieuw {1} · behouden: {2:0.0} MiB · opgeruimde oudere herstelpunten: {3}.
+4338	concept zonder syntaxisfouten
+4339	Naam van indeling
+4340	De indeling bewaart panelen, grootten en bronweergaven. Die wordt met uw voorkeuren opgeslagen en is in elk project te gebruiken.
+4341	Een opgeslagen indeling heeft deze naam al. Opslaan vervangt die.
+4342	Dit is de naam van een ingebouwde indeling. Kies een andere naam.
+4343	Een andere opgeslagen indeling heeft deze naam.
+4344	De naam is te lang.
+4345	Wijzig de naam van uw opgeslagen indelingen, kopieer of verwijder ze. Ingebouwde indelingen kunnen niet worden gewijzigd.
+4346	Indelingen beheren
+4347	Werkruimten beheren
+4348	Wijzig de naam van uw eigen werkruimten, kopieer of verwijder ze. Ingebouwde werkruimten kunnen niet worden gewijzigd.
+4349	Naar voren
+4350	Naar achteren
+4351	Nieuwe groep
+4352	Nieuw tabblad
+4353	Geen openstaande concepten. Vastgelegde projectwijzigingen moeten mogelijk nog worden opgeslagen.
+4354	Er zijn nog geen opgeslagen indelingen. Voeg er een toe met Huidige indeling opslaan.
+4355	U hebt nog geen eigen werkruimten. Maak er een met Werkruimte en lint aanpassen.
+4356	Geen syntaxisfouten gevonden. Dit concept moet nog worden toegepast en het actieve validatieprofiel moet het toestaan.
+4357	Geselecteerd concept openen
+4358	{0} · {1} · {2}:{3}
+4359	Openstaande concepten: {0} · met syntaxisfouten: {1}
+4360	Openstaande concepten
+4361	In geselecteerde groep plaatsen
+4362	Project opgeslagen
+4363	Het project heeft niet-opgeslagen wijzigingen.
+4364	Niet-opgeslagen werk herstellen
+4365	BookProof is geëindigd zonder dit werk te sluiten. Kies een versie om die als niet-opgeslagen werk te openen; herstellen slaat het project niet op, en Opslaan schrijft het nog steeds pas als u daarvoor kiest.
+4366	{0:g} · {1} · concepten: {2} · ongeldig: {3}
+4367	Herstelversies
+4368	Opnieuw
+4369	Naam van indeling “{0}” wijzigen
+4370	Geselecteerde versie herstellen
+4371	Geselecteerde concepten toepassen
+4372	Verwijderen
+4373	Huidige indeling opslaan
+4374	Opdrachten zoeken…
+4375	Selecteer de geldige bronconcepten die u wilt toepassen. Niet-geselecteerde concepten blijven openstaan.
+4376	Ongedaan maken
+4377	Onbekende opdracht: {0}
+4378	Niet-opgeslagen project
+4379	Naam van tabblad of groep
+4380	Naam van werkruimte
+4381	Een andere bewaarde werkruimte heeft deze naam al.
+4382	Opent met
+4383	Eigen tabbladen, groepen en opdrachten
+4384	Eigen tabbladen
+4385	Ingebouwde tabbladen
+4386	Waar het tabblad wordt weergegeven
+4387	In de kop
+4388	Onder Meer tabbladen
+4389	Verborgen
+4390	Leeg beginnen
+4391	Tabbladen resetten
+4392	Tabbladen resetten geeft de tabbladen van de ingebouwde werkruimte weer. Leeg beginnen verwijdert elk tabblad. Beide verwijderen ook uw eigen tabbladen, en Ongedaan maken brengt ze terug.
+4393	Lintvoorbeeld van het geselecteerde tabblad
+4394	Versie van {0:g} hersteld · niet opgeslagen · Opslaan schrijft het project wanneer u dat wilt
+4395	Herstelversies verworpen
+4396	Werkruimte {0} geopend. Hier onbekende en daarom uitgeschakelde opdrachten: {1}.
+4397	De werkruimte kon niet met de voorkeuren worden opgeslagen.
+4398	Het importeren van {0} is geannuleerd; de bewaarde werkruimten zijn ongewijzigd.
+4399	{0} is niet geïmporteerd: {1}
+4400	Werkruimte {0} geïmporteerd uit {1}. Open die via de werkruimtekiezer.
+4401	Werkruimte {0} geïmporteerd. Hier onbekende opdrachten: {1}; ze blijven onopgelost in de definitie staan: {2}.
+4402	Werkruimte {0} is bewaard en geopend. Concepten, geschiedenis en leesposities zijn ongewijzigd.
+4403	De opgeslagen indeling in {1} is geïmporteerd als werkruimte {0}.
+4404	Werkruimte {0} geopend. Concepten, geschiedenis en leesposities zijn ongewijzigd.
+4405	Loskoppelen
+4406	Verbergen
+4407	Paneel {0} · {1}
+4408	Paneelopties
+4409	Vastmaken
+4410	Weergeven
+4411	Losmaken
+4412	EPUB-export mislukt: {0}
+4413	Export geblokkeerd: los validatiefouten op of wijzig het profiel uitdrukkelijk.
+4414	Project opslaan mislukt: {0}
+4415	Export van het woordenboek is mislukt.
+4416	Rapportexport mislukt: {0}
+4417	Beoordeelde EPUB geëxporteerd · het project wordt apart opgeslagen
+4418	Momentopname van beoordeelde EPUB geëxporteerd; nieuwere wijzigingen zijn nog niet opgeslagen
+4419	De stijlbibliotheek is niet geschreven; de bestemming en het boek zijn ongewijzigd.
+4420	Validatie mislukt: {0}
+4421	Wacht tot het huidige bestand is geschreven voordat u exporteert.
+4422	Wacht op de EPUB-export voordat u een project opslaat.
+4423	Wacht op de rapportexport voordat u een project opslaat.
+4424	Alt+
+4425	{0} of {1}
+4426	Ctrl+
+4427	 in Boek
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom {0} · {1}
+4433	Selecteer een boek of PDF om te zoomen.
+4434	Openen geannuleerd omdat de huidige sessie is gewijzigd of het schrijven van een bestand is begonnen.
+4435	Het project is gewijzigd tijdens het bevestigen van de vervanging van de PDF. Open opnieuw.
+4436	De revisie moet een EPUB zijn. De huidige sessie is niet gewijzigd.
+4437	Wacht tot het bestand is geschreven voordat u een ander project opent.
+4438	Project sluiten
+4439	Voorkeuren voor documentweergave…
+4440	Interfacetaal
+4441	Toepassing
+4442	Opslaan en exporteren
+4443	Bronnen
+4444	Nieuw project
+4445	EPUB openen
+4446	Origineel boek openen
+4447	Originele PDF openen
+4448	Project openen
+4449	Project
+4450	Projecteigenschappen
+4451	Opgeslagen project terugzetten
+4452	Project opslaan
+4453	Project opslaan als…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Instellingen
+4457	{0}: {1}
+4458	Systeem
+4459	Thema
+4460	BookProof-project
+4461	Geen recente items
+4462	Recente bestanden
+4463	Recente projecten
+4464	Paneel {1}: {0}
+4465	 Behouden vastgelegde geschiedenis: momentopnamen {0}, {1} MiB; opgeruimde oudere momentopnamen: {2}. Er blijft ten minste één momentopname behouden, ook als die te groot is.
+4466	de laatste vastgelegde boektransactie opnieuw uitvoeren.
+4467	Conceptbewerking van document opnieuw uitvoeren
+4468	de conceptbewerking van het actieve boekbestand opnieuw uitvoeren · één geschiedenis, gedeeld door Code en Ontwerp.
+4469	Vastgelegde transactie van de Revisie opnieuw uitvoeren
+4470	Het origineel is alleen-lezen; het heeft geen bewerkbare conceptgeschiedenis.
+4471	de laatste vastgelegde boektransactie ongedaan maken.
+4472	Conceptbewerking van document ongedaan maken
+4473	de conceptbewerking van het actieve boekbestand ongedaan maken · één geschiedenis, gedeeld door Code en Ontwerp.
+4474	Vastgelegde transactie van de Revisie ongedaan maken
+4475	Compatibiliteitskopie
+4476	Sla een compatibiliteitskopie op met een andere bestandsnaam. De oorspronkelijke projectinstellingen zijn beschermd tegen overschrijven.
+4477	Pas geldige concepten toe, valideer en exporteer een aparte beoordeelde EPUB-kopie. Het project wordt hiermee niet opgeslagen.
+4478	Exporteren…
+4479	Laatste poging mislukt: {0} Probeer het opnieuw wanneer u klaar bent.
+4480	Openstaande concepten in het project: {0}, waarvan met syntaxisfouten: {1}. Open Openstaande concepten om ze te bekijken of ernaartoe te gaan. Toepassen bevestigt bronwijzigingen; Opslaan schrijft het project.
+4481	Project: {0}
+4482	Sla het overdraagbare project op en pas geldige concepten toe. Exporteren is een aparte handeling.
+4483	Het project heeft geen openstaande inhoudswijzigingen.
+4484	Opnieuw exporteren
+4485	Opnieuw opslaan
+4486	Opslaan mislukt
+4487	Opslaan…
+4488	● Niet opgeslagen
+4489	Uiterlijk
+4490	Pas de concepten van dit boek toe of verwerp ze voordat u het verwijdert.
+4491	toepassen.
+4492	exporteren.
+4493	opslaan.
+4494	Document
+4495	Zoeken in EPUB
+4496	Corrigeer of verwerp het ongeldige concept in {0} vóór het {1}
+4497	Er is geen blokkerende bron- of validatiefout.
+4498	Open een boek of bron-PDF voordat u een project opslaat.
+4499	Open een revisie en voer Validatie uit voordat u het rapport exporteert.
+4500	Panelen

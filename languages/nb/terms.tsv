@@ -1,0 +1,288 @@
+Original	Original
+Revision	Revisjon
+Draft	Utkast
+Comparison	Sammenligning
+Changes	Endringer
+Correction	Rettelse
+Reviewed	Gjennomgått
+Synchronization	Synkronisering
+Code	Kode
+Design	Utforming
+Split	Delt
+Workspace	Arbeidsområde
+Panels	Paneler
+Inspector	Inspektør
+Recovery versions	Gjenopprettingsversjoner
+Annotations	Merknader
+Highlight	Utheving
+Bookmarks	Bokmerker
+Ink	Håndskrift
+OCR	OCR
+Scan	Skanning
+Source coordinates	Kildekoordinater
+Rules	Regler
+Dry run	Prøvekjøring
+Accept	Godta
+Reject	Avvis
+Soft hyphen	Myk bindestrek
+Contents	Innhold
+Index	Register
+Manifest	Manifest
+Reading order (spine)	Leserekkefølge (spine)
+Page list	Sideliste
+Page marker	Sidemarkør
+Page break	Sideskift
+Metadata	Metadata
+Resources	Ressurser
+Anchor	Anker
+Footnote	Fotnote
+Endnote	Sluttnote
+Caption	Bildetekst
+Heading	Overskrift
+Styles	Stiler
+Theme	Tema
+Proofing	Korrektur
+Spelling	Stavekontroll
+Grammar	Grammatikk
+Dictionary	Ordbok
+Suggestion	Forslag
+Validation	Validering
+Findings	Funn
+Problems	Problemer
+Citations	Henvisninger
+Bibliography	Litteraturliste
+References	Referanser
+Locator	Stedsangivelse
+Citation style	Henvisningsstil
+edition	utgave
+Print profile	Utskriftsprofil
+Preflight	Forhåndskontroll
+Imposition	Utskyting
+Signature 16	Legg på 16 sider
+Bleed	Utfallende
+Crop marks	Skjæremerker
+Gutter	Innbindingsmarg
+Creep per sheet	Forskyvning per ark
+Running header	Kolumnetittel
+Duplex	Tosidig
+Booklet	Hefte
+Hyphenation	Orddeling
+Minimum widow lines	Min. linjer øverst på siden
+Minimum orphan lines	Min. linjer nederst på siden
+PDF outline / bookmarks	PDF-disposisjon/bokmerker
+Transliteration	Translitterasjon
+Accessibility	Tilgjengelighet
+Image without alternative text	Bilde uten alternativ tekst
+Text with too little contrast	Tekst med for lav kontrast
+Language	Språk
+Open	Åpne
+Save	Lagre
+Save as	Lagre som
+Close	Lukk
+Cancel	Avbryt
+Apply	Bruk
+OK	OK
+Yes	Ja
+No	Nei
+Insert	Sett inn
+Delete	Slett
+Remove	Fjern
+Replace	Erstatt
+Edit	Rediger
+Add	Legg til
+Undo	Angre
+Redo	Gjør om
+Copy	Kopier
+Cut	Klipp ut
+Paste	Lim inn
+Find	Finn
+Search	Søk
+Filter	Filter
+Select	Velg
+Choose	Velg
+Show	Vis
+Hide	Skjul
+Move up	Flytt opp
+Move down	Flytt ned
+Rename	Gi nytt navn
+Discard	Forkast
+Restore	Gjenopprett
+Reset	Tilbakestill
+Refresh	Oppdater
+Update	Oppdater
+Import	Importer
+Export	Eksporter
+Preview	Forhåndsvis
+Print	Skriv ut
+Publish	Publiser
+Run	Kjør
+Stop	Stopp
+Continue	Fortsett
+Retry	Prøv på nytt
+Browse	Bla gjennom
+New	Ny
+Duplicate	Dupliser
+Merge	Slå sammen
+Undock	Løsne
+Zoom	Zoom
+Settings	Innstillinger
+Preferences	Innstillinger
+Options	Alternativer
+Default	Standard
+Custom	Egendefinert
+Automatic	Automatisk
+None	Ingen
+All	Alle
+Current	Gjeldende
+Previous	Forrige
+Next	Neste
+First	Første
+Last	Siste
+File	Fil
+Folder	Mappe
+Path	Bane
+Document	Dokument
+Book	Bok
+Project	Prosjekt
+Edition	Utgave
+Chapter	Kapittel
+Section	Seksjon
+Page	Side
+Paragraph	Avsnitt
+Sentence	Setning
+Word	Ord
+Character	Tegn
+Line	Linje
+Column	Kolonne
+Row	Rad
+Cell	Celle
+Table	Tabell
+List	Liste
+Image	Bilde
+Cover	Omslag
+Link	Lenke
+Target	Mål
+Label	Etikett
+Note	Note
+Marker	Markør
+Selection	Utvalg
+Caret	Skrivemerke
+Range	Område
+Block	Blokk
+Element	Element
+Attribute	Attributt
+Property	Egenskap
+Value	Verdi
+Class	Klasse
+Tag	Tagg
+Selector	Selektor
+Style sheet	Stilark
+Source	Kilde
+Text	Tekst
+Font	Skrift
+Size	Størrelse
+Spacing	Avstand
+Margin	Marg
+Indent	Innrykk
+Alignment	Justering
+Colour	Farge
+Border	Kantlinje
+Layout	Oppsett
+Panel	Panel
+Tab	Fane
+Window	Vindu
+Dialog	Dialogboks
+Ribbon	Bånd
+Toolbar	Verktøylinje
+Status bar	Statuslinje
+Button	Knapp
+Field	Felt
+Shortcut	Hurtigtast
+Command	Kommando
+View	Visning
+Theme	Tema
+Light	Lys
+Dark	Mørk
+High contrast	Høy kontrast
+Error	Feil
+Warning	Advarsel
+Message	Melding
+Valid	Gyldig
+Invalid	Ugyldig
+Unsaved	Ikke lagret
+Saved	Lagret
+Applied	Tatt i bruk
+Pending	Venter
+Missing	Mangler
+Empty	Tom
+Unknown	Ukjent
+Available	Tilgjengelig
+Unavailable	Utilgjengelig
+Read only	Skrivebeskyttet
+Printer	Skriver
+Paper	Papir
+Sheet	Ark
+Header	Topptekst
+Footer	Bunntekst
+Outline	Disposisjon
+Profile	Profil
+Reader	Leser
+Editor	Redigeringsvindu
+Author	Forfatter
+Title	Tittel
+Publisher	Forlag
+Year	År
+Language	Språk
+Library	Bibliotek
+Collection	Samling
+Record	Post
+Item	Element
+Identifier	Identifikator
+API key	API-nøkkel
+Account	Konto
+Password	Passord
+Rule	Regel
+Pattern	Mønster
+Regular expression	Regulært uttrykk
+Match	Treff
+Replacement	Erstatning
+History	Historikk
+Version	Versjon
+Backup	Sikkerhetskopi
+Report	Rapport
+Result	Resultat
+Quotation marks	Anførselstegn
+Dash	Tankestrek
+Superscript	Hevet
+Subscript	Senket
+Bold	Fet
+Italic	Kursiv
+Underline	Understreking
+! Commands	Imperative: Lagre, Sett inn, Slå sammen. Sentence case; only the first word has a capital.
+! Address	du, sparingly; instructions in the imperative (Velg …, Åpne …). No "vennligst".
+! Quotation marks	«…», inside them ‘…’. Ellipsis … without a space before it when it follows a command (Importer…).
+! Numbers	Noun before the number: Utkast: {0}. In a sentence: Regler importert fra {1}: {0}. Space before the percent sign: 30 %.
+! Abbreviations	Hyphen for endings and compounds: EPUB-en, EPUB-fil, HTML-dokument, OCR-tekst, ID-en, ID-er, XHTML-kode, CSS-regel.
+! Bokmål	Moderate forms: boken, filen, siden, but lenken/lenker; -et in the past tense (endret, lagret). No feminine -a.
+! Dash in a sentence	En dash with spaces ( – ), never —.
+! Original, Revision, Draft in a sentence	lower case with an ending: originalen, revisjonen, utkastet. Both sides: side = side.
+! Apply / unapplied / pending draft	Apply = Bruk; applied = tatt i bruk; unapplied draft = utkast som ikke er tatt i bruk; pending drafts = ventende utkast.
+! Committed	What stands in the Revision, without drafts: revisjonen uten utkast; committed content = innhold som er tatt i bruk.
+! Code, Design, Split as views	Names with a capital: i Kode, i Utforming, i Delt; Code view = kodevisning, Design view = utformingsvisning, Split view = delt visning. Book design (the look of the book) = bokdesign.
+! Source as HTML text	kildekode, kildelinje, råkildekode (raw source); as a cited work or a compared text: kilde.
+! Note	Footnotes and endnotes: note, noter. A reader's own note: notat, notater.
+! Caption	At a table: Tabelltekst.
+! Select	Objects and items: velg, valgt. Text: merk, merket tekst; selected text/selection of text = merket tekst, utvalg.
+! Preview	Command: Forhåndsvis. Noun: Forhåndsvisning.
+! Spine	leserekkefølgen; the word spine only in brackets.
+! Reader	A person: leser. A program or device: leseprogram.
+! Editor	Of a cited work: redaktør.
+! Pane, group, stage	pane = rute; ribbon group = gruppe; stage of a plan = trinn; one Undo step = ett steg.
+! Undo reverses it	Angre opphever det.
+! Stale	utdatert.
+! Revision EPUB, Original OCR	revisjons-EPUB; original-OCR.
+! Workspaces Compare, Edit, Review	Sammenlign, Rediger, Gjennomgang.
+! Float / dock	float = vis i eget vindu; redock = fest igjen.
+! Curly / straight quotes	typografiske / rette anførselstegn.
+! Headword	oppslagsord. Look up = Slå opp.
+! Dash names	Em dash = Lang tankestrek; En dash = Tankestrek; Hyphen = Bindestrek; Nonbreaking space = Hardt mellomrom.

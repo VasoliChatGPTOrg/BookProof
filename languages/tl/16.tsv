@@ -1,0 +1,300 @@
+4501	Display
+4502	Mga marker ng pahina
+4503	Walang binagong draft.
+4504	Naharang ang pag-export dahil sa mga error sa pag-validate. Buksan ang Pag-validate para suriin ang na-commit na rebisyon.
+4505	Nabigo ang pag-validate. Patakbuhin ang Pag-validate matapos iwasto ang profile/input: {0}
+4506	View
+4507	Hintaying matapos ang kasalukuyang pagsulat ng file.
+4508	Hintaying matapos ang pag-export ng EPUB.
+4509	Hintaying matapos ang pag-save ng proyekto.
+4510	Hintaying matapos ang pag-export ng ulat.
+4511	Hintaying matapos ang pag-export ng library ng istilo.
+4512	Hindi kasama sa edisyong ito ang workspace na iyon.
+4513	Nagbago ang proyekto habang nakabukas ang kumpirmasyon. Ulitin ang operasyon.
+4514	Awtomatikong layout ng panel
+4515	Na-restore ang awtomatikong layout ng panel · gamitin ang Mga panel o Maghanap ng command para ipakita ang isang tool
+4516	Balansehin ang mga column ng source
+4517	Panel na Explorer ng aklat
+4518	Na-refresh ang outline ng aklat mula sa mga kasalukuyang draft
+4519	Panel na Mga pagbabago
+4520	I-collapse o i-expand ang ribbon
+4521	Mode na Ihambing
+4522	Panel na Pagwawasto
+4523	I-discard ang aktibong draft
+4524	I-dock, palutangin, i-pin o itago ang mga tool ng workspace
+4525	Mode na I-edit
+4526	Panel na Hanapin sa EPUB
+4527	Pumunta sa error na humaharang sa I-save o I-export
+4528	Itago ang Inspector
+4529	Panel na Inspector
+4530	I-load ang na-save na layout ng workspace na Ihambing
+4531	I-load ang na-save na layout ng workspace na I-edit
+4532	I-load ang na-save na layout ng tatluhang workspace na PDF
+4533	Walang edit sa aktibong draft na maire-redo; ilapat/i-discard ang mga draft bago i-redo ang na-commit na transaksyon.
+4534	Walang edit sa aktibong draft na maa-undo; ilapat/i-discard ang mga draft bago i-undo ang na-commit na transaksyon.
+4535	Magbukas ng source na aklat bago gumamit o mag-save ng layout ng workspace.
+4536	Magbukas ng EPUB para magamit ang layout na I-edit.
+4537	Magbukas ng mga source na orihinal, rebisyon at PDF para sa tatluhang layout ng PDF.
+4538	Panel na Paghahanay ng PDF
+4539	I-redo ang aktibong draft o na-commit na transaksyon
+4540	I-refresh ang outline ng aklat
+4541	I-reset sa default ang layout ng kasalukuyang workspace
+4542	Baguhin ang laki ng mga column ng source gamit ang keyboard
+4543	Alisin ang kasalukuyang source na EPUB
+4544	Alisin ang orihinal na source ng OCR
+4545	I-save sa proyektong ito ang layout ng kasalukuyang workspace
+4546	Magpakita muna ng kahit dalawang column ng source.
+4547	Walang draft na idi-discard ang aktibong resource.
+4548	Tatluhang paghahambing sa PDF
+4549	Dalawahang paghahambing
+4550	I-undo ang aktibong draft o na-commit na transaksyon
+4551	Panel na Pag-validate
+4552	Na-restore ang default na layout na {0} · pinanatili ang mga na-save na slot
+4553	 default
+4554	Na-load ang layout na {0}{1} · pinanatili ang mga draft at posisyon sa pagbabasa
+4555	Naiimbak sa proyektong ito ang layout na {0} · I-save ang proyekto para manatili ito
+4556	Na-load ang layout na “{0}”; pinanatili ang mga draft at posisyon sa pagbabasa
+4557	 na-save
+4558	Hindi maisulat ang mga layout sa iyong mga kagustuhan; walang binago
+4559	Hindi na naka-save ang layout na “{0}”
+4560	Na-save ang layout na “{0}” kasama ng iyong mga kagustuhan
+4561	Na-update ang mga na-save na layout: {0}
+4562	Na-update ang mga sariling workspace: {0}
+4563	Tinatapos ang pagsulat ng file bago magsara…
+4564	Isinusulat ang isang file. Hindi pa na-save ang mga bagong edit.
+4565	Hintaying matapos ang pagbabago sa dokumento.
+4566	I-refresh ang outline
+4567	Inalis ang {0} sa proyekto; i-save para manatili ang pagbabago.
+4568	Aalisin sa proyekto ang orihinal kasama ang calibration ng mga pahina nito, at hindi na aangkop ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang rebisyon at ang orihinal na file sa disk.
+4569	Aalisin sa proyekto ang rebisyon kasama ang history ng pag-edit nito, at hindi na aangkop ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang orihinal at ang EPUB file sa disk; mag-export o mag-save muna para manatili ang mga edit.
+4570	Mga hindi pa nailalapat na draft ng rebisyon na idi-discard: {0}.
+4571	Hintayin ang pagsulat ng file bago magpalit ng aklat.
+4572	Nag-e-edit ng EPUB · lokal na pagproseso
+4573	Menu ng application
+4574	Mag-save o magbukas muna ng proyekto.
+4575	Nagbago ang history habang nakabukas ang pangkalahatang-tanaw nito. Buksan itong muli bago pumili ng hakbang.
+4576	Sira ang bersyon sa pag-recover at hindi maire-restore.
+4577	Maliwanag na tema
+4578	Madilim na tema
+4579	Graphite
+4580	Mainit na maliwanag
+4581	Tema ng system
+4582	I-toggle ang madilim na papel ng dokumento
+4583	Wika ng interface: System
+4584	Wika ng interface: English
+4585	Wika ng interface: Srpski (latinica)
+4586	Wika ng interface: Српски (ћирилица)
+4587	{0} ang edit sa draft na {1} · iisang history ng Code/Disenyo · hindi nagbago ang na-commit na aklat
+4588	Na-redo
+4589	Na-undo
+4590	I-collapse ang ribbon
+4591	{0} ({1})
+4592	I-expand ang ribbon
+4593	Hindi nakumpleto ang {0}: {1}
+4594	Naputol ang {0} dahil sa hindi inaasahang error. Na-save sa {1} ang diagnostic report.
+4595	Naputol ang {0} dahil sa hindi inaasahang error. Hindi na-save ang diagnostic report.
+4596	I-reset ang layout
+4597	Pamahalaan ang mga layout…
+4598	Pamahalaan ang mga workspace…
+4599	I-save ang kasalukuyang layout…
+4600	I-import ang workspace…
+4601	I-export ang workspace…
+4602	I-customize ang workspace at ribbon…
+4603	Nagbago ang mga draft habang nakabukas ang listahan. Buksan itong muli bago pumili ng aksyon.
+4604	Kanselahin ang mga tumatakbong operasyon
+4605	Kinansela ang mga tumatakbong operasyon · pinapanatili ng workspace ang mga resultang ipinapakita nito
+4606	{0} (+{1})
+4607	Mga lisensya at abiso ng BookProof
+4608	Aking workspace
+4609	Na-export ang workspace na {0} sa {1}.
+4610	Hindi na nakatago ang workspace na iyon.
+4611	Ihambing
+4612	Kopyahin
+4613	I-cut
+4614	EPUB
+4615	I-edit
+4616	File
+4617	Piliin lahat
+4618	Source
+4619	Workspace
+4620	Pumili ng wika ng interface…
+4621	Maghanap ayon sa sariling pangalan o pangalan sa English
+4622	System ({0})
+4623	{0} · ipinapakita ang interface sa {1}, hindi sa sarili nitong salin
+4624	{0} · walang font para sa script na ito ang device na ito
+4625	Walang available na wikang may ganitong pangalan.
+4626	Agad na magkakabisa ang pagbabago. Hindi magbabago ang aklat, ang wika nito at ang iyong mga draft.
+4627	Tumutukoy ang link na “{0}” sa resource o fragment na wala sa aklat.
+4628	Sirang link
+4629	Hindi matukoy ang eksaktong tag sa source; kinansela ang paglilinis.
+4630	Pumili ng element na XHTML o ng kasalukuyang dokumentong XHTML.
+4631	Piliin ang Tag, Manahin o Hindi alam na wika.
+4632	Mababago ng paglilinis ang nilalamang teksto; pinanatili ang source.
+4633	Lint ng CSS
+4634	Ginagamit na ang ID na “{0}” sa dokumentong ito.
+4635	Naulit na ID
+4636	Hindi ligtas na ma-format ang CSS. Pinanatili ang source.
+4637	Mababago ng pag-format ang nilalamang XML; pinanatili ang source.
+4638	Manahin ang wika
+4639	Kailangan ng pag-edit ng wika ang iisang root ng dokumentong XHTML.
+4640	{0} sa offset {1} ng source
+4641	Pumili ng teksto sa loob ng isang suportadong talata. Iwan sa labas ng papalitang range ang mga umiiral na marker ng pahina, link ng tala at buong may-ari ng ID.
+4642	Alisin ang walang lamang attribute na class (maaaring magbago ang mga attribute selector)
+4643	Alisin ang mga naulit na token ng class (maaaring magbago ang mga selector na eksakto ang value)
+4644	Palitan ang {0} ng {1} (semantikong diin; maaaring magbago ang mga CSS selector)
+4645	Itakda ang wika
+4646	I-format ang mga attribute ng tag
+4647	Hindi pinapayagan ng aktibong profile ang dalawang attribute ng wika sa element na ito. Maaalis ng Manahin ang mga umiiral na attribute ng wika.
+4648	Luma na ang target ng wika ng dokumento.
+4649	Hindi na available ang target ng wika.
+4650	Nagbago ang source. Buksang muli ang dialog ng wika para sa kasalukuyang target.
+4651	Hindi alam na CSS property na “{0}”.
+4652	Attribute na pinapayagan ng aktibong profile; ikaw ang maglagay ng value nito
+4653	Pangalan ng attribute
+4654	Value ng {0}
+4655	Class mula sa aktibong profile, aklat o stylesheet
+4656	Pansarang tag
+4657	At-rule
+4658	At-rule ng CSS; ikaw ang kumumpleto ng prelude at block nito
+4659	Element na pinapayagan ng aktibong profile
+4660	ID na ginagamit sa aklat
+4661	CSS property
+4662	CSS property o custom property; ikaw ang maglagay ng value nito
+4663	Lokal na resource
+4664	Selector
+4665	Keyword na tinatanggap ng property na ito
+4666	Custom property
+4667	Custom property na idineklara sa mga stylesheet ng aklat
+4668	Pangalan ng tag ng XHTML; ikaw ang kumumpleto ng natitirang syntax ng tag
+4669	Pangalan ng element
+4670	ID sa kasalukuyang resource
+4671	Lokal na resource ng EPUB o target na fragment
+4672	Hindi ginagamit na ID sa kasalukuyang resource
+4673	Attribute na tinutukoy ng format na ito para sa element; ikaw ang maglagay ng value nito
+4674	Element na pinapayagan ng format na ito rito; ikaw ang kumumpleto ng natitirang syntax ng tag
+4675	Value na tinutukoy ng format na ito para sa attribute
+4676	Block ng CSS
+4677	Idagdag ang attribute
+4678	Sumasaklaw sa target na ito at sa mga nasa ilalim nito sa file na ito. Hindi nagbabago ang wika ng package ng EPUB at ang ibang file.
+4679	Ilapat ang mga attribute
+4680	Ilapat ang wika sa target
+4681	Ilapat sa target
+4682	Baguhin, alisin o idagdag ang mga attribute na pinapayagan ng aktibong profile. Ina-update ang binagong ID sa bawat link at reperensiya ng ID rito; hindi maaalis ang ID na ginagamit pa, at nananatiling natatangi ang mga ID. Kino-commit ng paglapat ang mga nakabinbing draft kasama ang pagbabagong ito bilang isang hakbang na mababawi ng I-undo.
+4683	Mga attribute ng <{0}>
+4684	Language tag na BCP 47
+4685	Pumili ng setting ng wika.
+4686	Linisin ang HTML · suriin bago baguhin ang draft
+4687	I-convert ang b/i sa semantikong strong/em
+4688	Wika ng kasalukuyang dokumentong HTML
+4689	Kasalukuyang file na HTML
+4690	Kasalukuyang source na XHTML
+4691	Kulang ang ebidensya para magmungkahi ng wika.
+4692	{0} ({1}) · {2}
+4693	Pumili ng mas mahabang sipi para matukoy ang wika.
+4694	Higit sa isang sistema ng pagsulat ang nasa napili.
+4695	Katamtamang kumpiyansa
+4696	Mataas na kumpiyansa
+4697	Mga attribute ng element
+4698	 #{0}
+4699	Wika ng element
+4700	Element na <{0}>
+4701	Hindi magkatugma ang umiiral na lang at xml:lang; kapag naglapat ng tag, itatakda ang dalawa sa piniling value.
+4702	Manahin mula sa parent
+4703	Minanang wika ng XHTML: {0}
+4704	Mga wika ng nilalaman
+4705	{0} · mga range ng teksto: {1}
+4706	Idineklara sa element
+4707	Maraming wika ang gamit ng nilalaman.
+4708	Metadata ng package ng EPUB · {0}
+4709	{0} · Offset sa source {1} · Haba {2} · {3}
+4710	Setting ng wika
+4711	Language tag
+4712	Error sa pag-validate ng wika
+4713	Value
+4714	walang idineklara
+4715	I-preview ang Linisin ang HTML
+4716	Mga iminungkahing edit: {0} · hindi nagbago ang mga text node · walang element na inalis o binago ang ayos. Maaaring baguhin ng mga attribute na class at mga tag ng diin ang pagtutugma ng CSS, semantika ng accessibility at hitsura. Suriin ang eksaktong source sa ibaba. Hindi nagbabago ang na-commit na EPUB hanggang sa Ilapat ang mga draft.
+4717	Iminungkahing source na XHTML
+4718	Alisin
+4719	Alisin ang mga walang lamang attribute na class
+4720	Alisin ang {0}
+4721	Alisin ang mga naulit na token ng class
+4722	Alisin ang mga attribute ng wika ng target na ito at gamitin ang minanang wika nito.
+4723	Mga wika ng aklat
+4724	Tukuyin ang wika
+4725	Serbian (Cyrillic)
+4726	Serbian (Latin)
+4727	Itakda ang parehong lang at xml:lang sa target na ito. Nino-normalize ang laki ng titik ng language tag.
+4728	Itakdang walang laman ang dalawang attribute ng wika, na hayagang nagmamarkang hindi alam ang wika ng target na ito.
+4729	{0}{1} · source {2}:{3}
+4730	Suriin ang mga pagbabago bago ilapat. Nananatiling buo ang prosa sa mga dokumentong may istilo ng may-akda at iba pang nilalamang sensitibo sa whitespace.
+4731	Mga opsyon sa pag-format ng source
+4732	Putulin ang mahahabang linya ng source
+4733	Mag-indent gamit ang mga tab
+4734	Gustong lapad ng linya sa mga column
+4735	{0} (mga edit: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Hindi pinapayagan ng aktibong profile ang mga attribute ng wika rito. Maaalis ng Manahin ang mga ito.
+4738	hindi alam
+4739	Hindi alam na wika (walang lamang attribute)
+4740	Gamitin ang preview bilang draft
+4741	Nawawala ang kasamang grammar ng source: {0}
+4742	Mag-click para pumili ng linya ng source. Gumagalaw sa mga linya ang Up/Down, Page Up/Page Down, Home at End. Hindi mapa ng nakalimbag na pahina o ng PDF ang mapang ito.
+4743	I-collapse ang mga fold ng source
+4744	Kopyahin ang napiling source
+4745	I-expand ang mga fold ng source
+4746	Pag-fold
+4747	Pumunta sa kapares na XML tag
+4748	 · read-only
+4749	Piliin ang source ng resource
+4750	Hindi available ang pag-fold/pagpapares ng source: {0}
+4751	Mga attribute…
+4752	I-preview ang Linisin ang HTML…
+4753	Kumpletuhin ang XHTML…
+4754	Wika ng kasalukuyang dokumentong HTML…
+4755	Wika ng element…
+4756	Hanapin sa kasalukuyang source…
+4757	{0} · {1}: {2}
+4758	I-format ang mga attribute ng source
+4759	Pumunta sa linya at column…
+4760	Pumunta sa kapares na CSS bracket
+4761	Buksan ang lokal na reperensiya
+4762	{0} · {1} · pangkalahatang-tanaw ng source · mga linya: {2} · linya ng cursor {3}
+4763	Palitan ang pangalan ng nakapaloob na element…
+4764	Palitan sa kasalukuyang source…
+4765	I-toggle ang kasalukuyang fold
+4766	I-unwrap ang nakapaloob na inline na element
+4767	I-wrap ang napili…
+4768	 · error sa syntax sa linya {0}
+4769	I-paste
+4770	Itugma sa istilo ng target
+4771	Mode ng pag-paste
+4772	Plain text
+4773	Preview ng teksto sa clipboard
+4774	Ginagamit ng plain text ang istilo ng talata. Pinapanatili ng suportadong pag-format ang semantikong diin at mga ligtas na panlabas na link. Pinapanatili ng pagtutugma sa target ang kasalukuyang inline na istilo. Inaalis ang mga script, event, naka-embed na object, ID mula sa clipboard at na-import na CSS. Mag-paste sa isang talata; nananatiling protektado ang mga umiiral na marker ng pahina, link ng tala at ID.
+4775	Suportadong pag-format
+4776	Palitan ang pangalan ng element
+4777	Palitan ang pangalan ng element na kinalalagyan ng napili sa source. Puwedeng maging ibang suportadong inline na tag ang mga inline na tag; puwedeng maging ibang tag ng talata/heading ang mga talata at heading. Pinapanatili ang mga ID at lahat ng attribute. Maaaring magbago ang pagtutugma ng CSS at ang semantika.
+4778	Palitan ang pangalan ng element sa source
+4779	I-wrap ang napili
+4780	I-wrap ang buong phrasing content sa loob ng body ng XHTML. Pinapanatili ang teksto at umiiral na markup. Maaaring baguhin ng bagong semantikong tag ang istilo.
+4781	I-wrap ang napili sa source
+4782	XHTML tag
+4783	Pagkatapos
+4784	Pagkatapos · {0}
+4785	Bago
+4786	Bago · {0}
+4787	Mga tugma: {0} · mga file: {1} · Bago / Pagkatapos · literal na tekstong kapalit (walang regex substitution)\nNananatiling mga draft ng source ang mga pagbabago. Ibinabalik ng I-undo ang pagpapalit ang buong batch na ito; kino-commit ito ng Ilapat ang mga draft.
+4788	I-preview ang pagpapalit
+4789	Kailangan ng Palitan lahat ang kumpletong resulta na hindi pinutol, walang nilaktawang resource at walang tugmang sumasaklaw sa ilang file o hindi na-map. Paliitin ang paghahanap at subukan muli.
+4790	Mga napalitang tugma: {0}, sa mga file ng draft ng rebisyon: {1} · Ibinabalik ng I-undo ang pagpapalit ang batch
+4791	Na-undo ang batch ng pagpapalit · pinanatili ang ibang draft
+4792	Patakbuhin ang Hanapin sa kasalukuyang session bago magpalit.
+4793	Mga edit ng paglilinis na inilagay sa aktibong draft: {0} · binabawi ng {1} ang edit na ito
+4794	Tinitipon ang mga lokal na mungkahi sa XHTML…
+4795	Kasalukuyang dokumentong HTML
+4796	Kinansela ang pag-edit ng wika.
+4797	Nagbago ang target ng wika; piliin ang kasalukuyang target at subukan muli.
+4798	Na-update ang wika ng {0} sa aktibong draft · Maibabalik ito ng I-undo
+4799	{0} · mga lokal na mungkahi: {1}{2} · nagpapasok ang Enter/Tab, nagkakansela ang Escape
+4800	Walang napiling pagbabago sa paglilinis

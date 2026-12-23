@@ -1,0 +1,274 @@
+Original	Orihinal
+Revision	Rebisyon
+Draft	Draft
+Comparison	Paghahambing
+Changes	Mga pagbabago
+Correction	Pagwawasto
+Reviewed	Nasuri
+Synchronization	Pag-sync
+Code	Code
+Design	Disenyo
+Split	Hati
+Workspace	Workspace
+Panels	Mga panel
+Inspector	Inspector
+Recovery versions	Mga bersyon sa pag-recover
+Annotations	Mga anotasyon
+Highlight	Highlight
+Bookmarks	Mga bookmark
+Ink	Tinta
+OCR	OCR
+Scan	Scan
+Source coordinates	Mga coordinate ng source
+Rules	Mga panuntunan
+Dry run	Dry run
+Accept	Tanggapin
+Reject	Tanggihan
+Soft hyphen	Soft hyphen
+Contents	Mga nilalaman
+Index	Indeks
+Manifest	Manifest
+Reading order (spine)	Ayos ng pagbasa (spine)
+Page list	Listahan ng pahina
+Page marker	Marker ng pahina
+Page break	Page break
+Metadata	Metadata
+Resources	Mga resource
+Anchor	Anchor
+Footnote	Talababa
+Endnote	Tala sa dulo
+Caption	Caption
+Heading	Heading
+Styles	Mga istilo
+Theme	Tema
+Proofing	Pag-proofread
+Spelling	Pagbabaybay
+Grammar	Gramatika
+Dictionary	Diksyunaryo
+Suggestion	Mungkahi
+Validation	Pag-validate
+Findings	Mga natuklasan
+Problems	Mga problema
+Citations	Mga sitasyon
+Bibliography	Bibliograpiya
+References	Mga sanggunian
+Locator	Locator
+Citation style	Istilo ng sitasyon
+edition	edisyon
+Print profile	Profile ng pag-print
+Preflight	Preflight
+Imposition	Imposisyon
+Signature 16	Signature 16
+Bleed	Bleed
+Crop marks	Mga crop mark
+Gutter	Gutter
+Creep per sheet	Creep bawat sheet
+Running header	Running header
+Duplex	Magkabilang panig
+Booklet	Booklet
+Hyphenation	Paggigitling
+Minimum widow lines	Minimum na linyang widow
+Minimum orphan lines	Minimum na linyang orphan
+PDF outline / bookmarks	Outline / mga bookmark ng PDF
+Transliteration	Transliterasyon
+Accessibility	Accessibility
+Image without alternative text	Larawang walang alternatibong teksto
+Text with too little contrast	Tekstong kulang sa contrast
+Language	Wika
+Open	Buksan
+Save	I-save
+Save as	I-save bilang
+Close	Isara
+Cancel	Kanselahin
+Apply	Ilapat
+OK	OK
+Yes	Oo
+No	Hindi
+Insert	Ipasok
+Delete	I-delete
+Remove	Alisin
+Replace	Palitan
+Edit	I-edit
+Add	Idagdag
+Undo	I-undo
+Redo	I-redo
+Copy	Kopyahin
+Cut	I-cut
+Paste	I-paste
+Find	Hanapin
+Search	Maghanap
+Filter	I-filter
+Select	Piliin
+Choose	Pumili
+Show	Ipakita
+Hide	Itago
+Move up	Ilipat pataas
+Move down	Ilipat pababa
+Rename	Palitan ang pangalan
+Discard	I-discard
+Restore	I-restore
+Reset	I-reset
+Refresh	I-refresh
+Update	I-update
+Import	I-import
+Export	I-export
+Preview	I-preview
+Print	I-print
+Publish	I-publish
+Run	Patakbuhin
+Stop	Ihinto
+Continue	Magpatuloy
+Retry	Subukan muli
+Browse	Mag-browse
+New	Bago
+Duplicate	I-duplicate
+Merge	Pagsamahin
+Undock	I-undock
+Zoom	Zoom
+Settings	Mga setting
+Preferences	Mga kagustuhan
+Options	Mga opsyon
+Default	Default
+Custom	Custom
+Automatic	Awtomatiko
+None	Wala
+All	Lahat
+Current	Kasalukuyan
+Previous	Nakaraan
+Next	Susunod
+First	Una
+Last	Huli
+File	File
+Folder	Folder
+Path	Path
+Document	Dokumento
+Book	Aklat
+Project	Proyekto
+Edition	Edisyon
+Chapter	Kabanata
+Section	Seksyon
+Page	Pahina
+Paragraph	Talata
+Sentence	Pangungusap
+Word	Salita
+Character	Karakter
+Line	Linya
+Column	Column
+Row	Row
+Cell	Cell
+Table	Talahanayan
+List	Listahan
+Image	Larawan
+Cover	Pabalat
+Link	Link
+Target	Target
+Label	Label
+Note	Tala
+Marker	Marker
+Selection	Napili
+Caret	Cursor
+Range	Range
+Block	Block
+Element	Element
+Attribute	Attribute
+Property	Property
+Value	Value
+Class	Class
+Tag	Tag
+Selector	Selector
+Style sheet	Stylesheet
+Source	Source
+Text	Teksto
+Font	Font
+Size	Laki
+Spacing	Pagitan
+Margin	Margin
+Indent	Indent
+Alignment	Pagkakahanay
+Colour	Kulay
+Border	Border
+Layout	Layout
+Panel	Panel
+Tab	Tab
+Window	Window
+Dialog	Dialog
+Ribbon	Ribbon
+Toolbar	Toolbar
+Status bar	Status bar
+Button	Button
+Field	Field
+Shortcut	Shortcut
+Command	Command
+View	View
+Theme	Tema
+Light	Maliwanag
+Dark	Madilim
+High contrast	Mataas na contrast
+Error	Error
+Warning	Babala
+Message	Mensahe
+Valid	Valid
+Invalid	Hindi valid
+Unsaved	Hindi na-save
+Saved	Na-save
+Applied	Nailapat
+Pending	Nakabinbin
+Missing	Nawawala
+Empty	Walang laman
+Unknown	Hindi alam
+Available	Available
+Unavailable	Hindi available
+Read only	Read-only
+Printer	Printer
+Paper	Papel
+Sheet	Sheet
+Header	Header
+Footer	Footer
+Outline	Outline
+Profile	Profile
+Reader	Mambabasa
+Editor	Editor
+Author	May-akda
+Title	Pamagat
+Publisher	Tagapaglathala
+Year	Taon
+Language	Wika
+Library	Library
+Collection	Koleksyon
+Record	Rekord
+Item	Item
+Identifier	Identifier
+API key	API key
+Account	Account
+Password	Password
+Rule	Panuntunan
+Pattern	Pattern
+Regular expression	Regular expression
+Match	Tugma
+Replacement	Kapalit
+History	History
+Version	Bersyon
+Backup	Backup
+Report	Ulat
+Result	Resulta
+Quotation marks	Mga panipi
+Dash	Dash
+Superscript	Superscript
+Subscript	Subscript
+Bold	Bold
+Italic	Italic
+Underline	Underline
+! commands	Object-focus verb without a pronoun: Buksan, Ilapat, Alisin, I-save, I-export. An English loan verb takes I- with a hyphen (I-edit, I-undo). A noun follows with “ang”; leave “ang” out in a short ribbon caption (I-export ang tema, ribbon: I-export ang tema or I-export).
+! address	Singular and friendly: mo, iyong, ka. Never kayo, never po. Leave the pronoun out where the sentence is clear.
+! quotation marks	“…”, inside them ‘…’. Colon, comma, semicolon and ellipsis (…) as in English, without a space before them. Dash — with spaces.
+! capitals	Only the first word and names: Mga pagbabago, Listahan ng pahina. Orihinal, Rebisyon and Disenyo, Code, Hati have a capital inside a sentence where English has one.
+! plural	mga before the noun: mga file, mga talata. After a number no mga.
+! number and noun	Caption and status: noun first, colon, number: Mga draft: {0}. Inside a sentence: {0} (na) item, which is right for every number.
+! foreign words	EPUB, HTML, CSS, PDF, OCR stay and take no endings. Prefixes with a hyphen: i-export, na-export, pag-export, mag-export. Linker: “na” after a consonant, -ng after a vowel (Dokumentong XHTML, EPUB na file).
+! applied, saved, unapplied	inilapat / nailapat, na-save, hindi pa nailalapat
+! undo in a sentence	Mababawi ito ng I-undo.
+! dry run	Dry run stays, it is the everyday word in Filipino. “Magsagawa ng dry run”.
+! spine, in a sentence	spine; reading order = ayos ng pagbasa
+! automation	stage = yugto, plan = plano, rule = panuntunan, scope = saklaw, evidence = ebidensya, confidence = kumpiyansa
+! dashes	hyphen = gitling, soft hyphen = soft hyphen, nonbreaking space = nonbreaking space, whitespace = whitespace
+! other	table of contents = talaan ng nilalaman; command names in a sentence stand as on the button: I-undo, Ilapat, I-save, Hanapin, I-validate; stylesheet = stylesheet; stale = luma na; committed = na-commit; retained = pinanatili; navigation document = dokumento ng navigation

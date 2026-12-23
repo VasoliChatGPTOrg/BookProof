@@ -1,0 +1,300 @@
+4801	Nothing dey to complete XHTML for dis place for di source
+4802	We dey read di place for language…
+4803	Source attribute dem don already get format
+4804	 of {0}; type more to make am small
+4805	Wetin dey around for di source don change; ask for completion again.
+4806	Di source/context change wen di cleaning preview dey open; generate new preview.
+4807	Di source or wetin you select don change; try di structure command again from wetin you select now.
+4808	Di source, profile or wetin you select don change; we no apply di language edit.
+4809	Source structure no change
+4810	Source structure don update for di active draft · {0} go reverse dis edit
+4811	Source tag attribute dem don get format · we keep whitespace for text · {0} go reverse dis edit
+4812	Language for di place no change.
+4813	Di validation profile wey dey work now no allow {0}. Change di profile by yourself to add am.
+4814	Di cleaning preview no match dis draft.
+4815	Di paragraph wey you select no get exact place for source.
+4816	Di content wey you select no change.
+4817	Draft wey you fit edit
+4818	Dis source na only to read. Select and copy text; you no fit edit book content here.
+4819	{0} source code · {1} · {2}
+4820	{0} · {1} · source line {2} · waka wit overview
+4821	Source wey don apply
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Syntax report for source
+4825	Error and warning dem for source · select one to open di exact range. Draft/don apply label dey show which text we check; profile check dem dey separate.
+4826	Draft dem
+4827	Edit HTML
+4828	Source editor
+4829	How you want Code and Split…
+4830	Color for source syntax no dey: {0}
+4831	For URL wey get CSS escape, go di resource by yourself for Book.
+4832	Put di cursor inside complete CSS url(...) or @import reference wey dey inside quote.
+4833	Put di cursor inside complete value of href, src, poster or data attribute.
+4834	Put di cursor inside complete value of reference to resource inside di book.
+4835	Di reference attribute dey there two times; use reference wey clear.
+4836	We dey find di source tag or bracket wey be im pair…
+4837	We dey find wia di source reference dey go…
+4838	Di source or cursor don change; try Go to line again from di editor wey dey now.
+4839	{0} · {1} · source {2}:{3}
+4840	Indexing of CSS bracket don reach im region limit. Use exact line and column for source.
+4841	Put di cursor ontop CSS delimiter wey get pair.
+4842	CSS bracket wey get pair
+4843	Di source or cursor don change; we no go di source wey be im pair.
+4844	Tag wey dey close imsef · no separate closing tag
+4845	XML tag wey get pair · {0}
+4846	Di source or cursor don change; we no follow di reference.
+4847	{0} · {1} · resource metadata, only to read
+4848	Di source wey you wan go get draft wey no correct. Fix am bifor you go any fragment.
+4849	Di source or di place wey you wan go don change; we no follow di reference.
+4850	{0} · {1}{2} · reference inside di book don open
+4851	First select di source range wey you wan change.
+4852	Line wey still long pass {1} column afta formatting: {0}.
+4853	Format wia source line dey end.
+4854	Attribute dem don change, join evri reference to ID wey change name. Undo go reverse di change.
+4855	Wetin you select don change bifor we apply di attribute dem.
+4856	We no fit change di attribute dem: {0}
+4857	Attribute dem no change.
+4858	Language don apply to di range wey you select.
+4859	Di book don change. Open di list of language dem again to waka inside am.
+4860	We no fit open di source report: {0}
+4861	Dis source report don old; select di error wey dey now.
+4862	{0} · {1} · source error {2}:{3}
+4863	We no fit waka inside source: {0}
+4864	We don put paragraph break.
+4865	We don join di paragraph dem.
+4866	We don put line break.
+4867	We don edit di block dem wey you select.
+4868	Edit attribute dem of di element wey you select
+4869	Source report no dey for {0}.
+4870	Complete XHTML name, class, ID, link and resource
+4871	On folding for Code and Split preference dem for dis XML/CSS resource.
+4872	Find for dis raw source
+4873	Fix di active XHTML draft bifor you change im language.
+4874	Fix di source draft wey no correct bifor you change structure.
+4875	Fix di source draft wey no correct bifor you transform am.
+4876	Format source
+4877	Format XHTML attribute dem without changing text
+4878	Go to XML tag or CSS bracket wey match
+4879	Go to source line and column
+4880	To find tag wey match, you need XML or XHTML source.
+4881	Open source reference inside book
+4882	Open stylesheet source
+4883	See Clean HTML change dem first
+4884	Change name of source tag wey hold am
+4885	Replace for dis raw source
+4886	First select one Revision paragraph for Design or Code.
+4887	Select one Revision paragraph for Design, or put di Code cursor inside element.
+4888	First select Revision XHTML resource wey you fit edit.
+4889	First select Revision XHTML wey you fit edit for Code or Split.
+4890	Set language of dis HTML document
+4891	Set language of XHTML element wey you select
+4892	Source folding dey refresh; try again soon.
+4893	Dis Revision no get stylesheet resource.
+4894	Dis source no get complete part wey get plenti line to fold.
+4895	Dis source na only to read. Use Find to check am; to replace, you need Revision XHTML wey you fit edit.
+4896	On/off dis source folding
+4897	Comot source inline element wey hold am
+4898	First use Code or Split for text resource of book.
+4899	Wrap source wey you select inside inline tag
+4900	Di source or wetin you select change wen paste option dem dey open. We keep your newer edit dem.
+4901	We don add clipboard content to di Revision draft.
+4902	Select XHTML paragraph for Design, Code or Split.
+4903	Validate source
+4904	Wetin source action go touch
+4905	Complete am as you dey type
+4906	We dey offer completion wen you dey type tag and attribute dem.
+4907	We dey offer completion only wen you ask.
+4908	On/off inline formatting
+4909	Select XHTML body text wey we dey support, and no cut through markup.
+4910	Wetin you select cut one XML character reference. Select di complete character.
+4911	Write correct BCP 47 language tag, like sr-Latn, sr-Cyrl or en-GB. For empty language setting, use Take from parent or Language wey we no know.
+4912	Language tag no fit pass {0} character.
+4913	Make formatting class dem wey we generate uniform
+4914	Comot closing tag
+4915	Comot opening tag
+4916	First select text to format.
+4917	Wetin you select cut one Unicode character.
+4918	Di source wey you select don old.
+4919	Dis source declare base URI. Use Book to go im resource dem; we no dey guess wia relative path dey go.
+4920	Di StarDict file {0} no dey.
+4921	Di StarDict file {0} big pass di {1} MB wey we dey support.
+4922	Di StarDict file {0} don spoil.
+4923	Choose di .ifo file of StarDict dictionary.
+4924	{0} no be information file of StarDict dictionary.
+4925	We no dey support StarDict version “{0}”.
+4926	We no fit find di export path: {0}
+4927	Di file don spoil: {0} no long reach wetin di archive tok.
+4928	Style need one correct class token.
+4929	Anoda named style already get dis class.
+4930	Body text
+4931	We no fit apply {0} for {1}: di declaration for {2} ({3}) dey control di content wey you select. Change dat rule or choose anoda value.
+4932	Direct formatting need Revision EPUB wey you fit edit.
+4933	We no fit resolve di value wey you want for {0} for {1} inside di CSS wey we dey support. Nothing change.
+4934	Somebody change di direct-formatting stylesheet wey we generate, “{0}”, outside di formatting command dem. We keep di CSS wey dey inside.
+4935	Di direct-formatting stylesheet wey we generate, “{0}”, don spoil. Repair am for Code or bring am back bifor you apply more direct formatting.
+4936	Link di direct-formatting stylesheet afta di oda style dem for di head of di book.
+4937	Fix di XHTML draft bifor you apply paragraph style.
+4938	Heading {0}
+4939	Di Revision change wen we dey import image. We keep your book and draft dem as dem dey.
+4940	Named style dem fit change only di Revision EPUB.
+4941	{0} need XHTML head for im stylesheet link.
+4942	We don skip change dem wey for no keep di final look.
+4943	Join together span dem wey we generate, wey dey near each oda and be di same
+4944	Comot span wey we generate and wey nothing need
+4945	We keep rule dem wey nothing dey use, becos script or XML wey we no fit read fit dey call class dem wey we generate.
+4946	We don skip am: source markup, selector dem of di author, conditional rule or CSS wey we no dey support no gree us prove say di look go remain di same.
+4947	Share one base wey we generate wit bold or italic markup
+4948	Put di cursor inside body text to put image, or select image wey dey there to edit im attribute dem.
+4949	Quote
+4950	Select one XHTML paragraph.
+4951	Select at least one direct-formatting property wey we dey support and wey get value.
+4952	Anoda style already get di name {0}.
+4953	Style need name wey no pass {0} character and ID wey no dey change.
+4954	Di CSS wey we dey support no fit prove say di look go remain di same afta we clean di local override dem. We no change anything.
+4955	Di content wey you select or di named style change wen we dey prepare im update. See wetin you select now first again.
+4956	Subtitle
+4957	Di document change wen we dey apply di style. We keep your draft dem; select di paragraph and try again.
+4958	Somebody change di named stylesheet wey we generate outside di style editor; keep am and review am for source bifor you edit style dem: {0}
+4959	Di named style no dey again.
+4960	Di catalog of named style dem don spoil: {0}
+4961	Di paragraph wey you select don old; select am again.
+4962	Di text don change bifor im character formatting apply. Select am again.
+4963	We no dey support dis paragraph style tag.
+4964	We no dey support dis {0} value: {1}
+4965	Active source draft no correct; fix am bifor you align from Code.
+4966	Lock waka together: follow wia you dey go
+4967	Waka together by hand: each position dey stay on im own
+4968	No place by meaning dey for di active document. Select text or scroll go one paragraph.
+4969	Open document for each book source wey you select bifor dem go waka together.
+4970	Source dem wey you select don align · PDF dey join by page anchor
+4971	Show and load at least two source wey you select so dat dem go waka together.
+4972	PDF + Original + Revision
+4973	Original + Revision
+4974	Group wey dey waka together: Original + Revision
+4975	Group wey dey waka together: PDF + Original
+4976	Group wey dey waka together: PDF + Original + Revision
+4977	Group wey dey waka together: PDF + Revision
+4978	Lock am — follow wia you dey go
+4979	By hand — align wen you ask
+4980	PDF: you need to calibrate page dem
+4981	PDF: source page marker no dey
+4982	Original: text/page anchor wey clear no dey
+4983	Revision: text/page anchor wey clear no dey
+4984	Waka together now from di active source
+4985	PDF + Original
+4986	PDF + Revision
+4987	We dey prepare dis book dem to waka together…
+4988	PDF: no page for di scan text match dis passage
+4989	Make scroll wey dey waka together smooth
+4990	Scroll together
+4991	Waka together
+4992	Waka together no work: {0}
+4993	Di active pane dey outside di group wey dey waka together and dey show.
+4994	Apply typography correction wey don get review
+4995	ASCII spelling
+4996	E go lose sometin: di ASCII spelling dey drop mark or letter dem wey nobody fit bring back from am.
+4997	We leave am as dem write am: di word get letter wey no get ASCII spelling.
+4998	Canonical Unicode normalization
+4999	{0} · {1} to {2}
+5000	Open presentation ligature
+5001	Join line wey OCR fit don break
+5002	Put one cursor inside XHTML body text to put dis character.
+5003	Plain punctuation
+5004	We leave am as dem write am: we no know di quotation mark dem for di language of dis text. Declare di language or choose plain punctuation.
+5005	We leave am as dem write am: dis quotation mark no get partner, or e fit open or close quotation.
+5006	Comot soft hyphen
+5007	Choose which quote style to use for dis language.
+5008	Select author text or choose dis HTML resource as di place to correct.
+5009	Change of Serbian script
+5010	Change of big/small letter
+5011	We no fit change di text becos di XHTML no correct for line {0}, column {1}. Nothing change.
+5012	We leave am as dem write am: di change for need to move markup inside dis text.
+5013	Check dis word: prefix fit end inside im lj, nj or dž, wey we read as one letter.
+5014	We leave am as dem write am: di word get character dem wey no dey for Serbian alphabet, like foreign word, formula or name wey get digit.
+5015	Check dis word: e fit be Roman numeral, wey dey stay for Latin letter.
+5016	Di preview pass di limit for correction. Select smaller range.
+5017	Hyphen wey dem use as dash
+5018	Straight apostrophe
+5019	Straight quotation mark
+5020	Three dot
+5021	Choose nonbreaking space or soft hyphen.
+5022	Make whitespace uniform
+5023	One license wey suppose come wit di program no dey.
+5024	Look: {0} · na dis device dey do di work
+5025	BookProof
+5026	E dey for Design or Split view; source code dey continue without page.
+5027	Book
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Di book dem wey come wit di program no give di editing difference dem wey we expect.
+5032	We no fit go to di change: {0}
+5033	 · checked source don select
+5034	View of raw source. Changes dey list semantic change dem; use Design or Split to see mark for difference.
+5035	Editor wey dey continue no get number for rendered sheet.
+5036	We no fit open resource: {0}
+5037	Demo
+5038	We no fit load demo: {0}
+5039	Demo don load · na dis device dey do di work
+5040	Design and Split dey for HTML/XHTML document dem. Dis resource dey use Code.
+5041	For Design, line dey cross Original text wey dem comot, and line dey under Revision text wey dem put. Color na extra sign. Changes too dey show text wey dem add, comot or change.
+5042	Throw am away
+5043	Throw dis draft away
+5044	Show dark document paper without changing book color dem or di PDF scan.
+5045	{0} · {1}
+5046	Document dem
+5047	Dis pane wey you edit dey show im draft or im last correct preview without mark for difference wey don apply. Compare and Changes dey use source dem wey don apply.
+5048	You fit edit am · shared draft
+5049	Font dem
+5050	Help
+5051	HTML SOURCE
+5052	Image dem
+5053	Inspector
+5054	Inspector don hide · Panels or Search commands fit show am again
+5055	Language for interface: {0} · e go apply wen BookProof start again · di book language no change
+5056	Studio configuration no correct. Window size, delay of action, and limit of PDF rendering/cache must be correct value wey pass zero; debounce fit be zero.
+5057	Language…
+5058	License dem and notice of oda pipo
+5059	Light document paper
+5060	Linked preview · you fit edit am
+5061	Resource wey suppose come wit di program no dey: {0}
+5062	Native PDF/image/font check no pass.
+5063	Native SVG rendering check no pass.
+5064	Native text shaping check no pass.
+5065	No PDF dey
+5066	EPUB editor
+5067	Open stylesheet
+5068	{0} don open
+5069	Original PDF
+5070	PDF
+5071	PDF alignment
+5072	PDF zoom
+5073	package.opf
+5074	PDF · {0} · Only to read · PDF page {1} of {2} · {3}
+5075	PDF 3-way
+5076	BookProof · Design preview
+5077	Snapshot of di project don save; you neva save di newer change dem
+5078	Original, only to read
+5079	We no fit write di rescue version: {0}
+5080	We no fit bring back di rescue version: {0}
+5081	Editor sheet {0}/{1}
+5082	Editor sheet wey render: {0} of {1}; na only for view e divide page like dis.
+5083	Replace am without saving
+5084	Replace source PDF
+5085	Change size of di source dem wey dey show without replacing dia editor.
+5086	 · resource don open; no exact range dey
+5087	EPUB OF REVISION
+5088	Save am as
+5089	Save project, den close am
+5090	You wan save dis project bifor you dey go on? Save go carry all source draft join. Throw am away go throw away all source draft wey you neva apply, for file dem wey dey open and di one dem wey no dey active. Cancel go keep dis session.
+5091	You wan save dis project bifor you replace di PDF? Replace am without saving go keep all book draft, but e go set calibration and PDF check back for di new scan.
+5092	Split di book into im printed page dem wia im own page marker dem dey; book wey no get marker go remain one sheet
+5093	Show di ruler if you want am
+5094	 · folding/matching no dey available
+5095	Source column dem don equal
+5096	 · limit na {0} region
+5097	Source folding don update · book text and draft history no change{0}
+5098	{0} · {1} · Source {2}:{3}
+5099	\nWe dey index fold region and tag/bracket pair wey no pass {0}.
+5100	 · limit for folding/highlight region don reach

@@ -1,0 +1,300 @@
+3301	Nakaraang kabanata
+3302	Nakaraang heading
+3303	Nakaraang screen
+3304	Mga kabanata
+3305	Malinis na screen
+3306	Gumuhit
+3307	Daloy
+3308	Highlight
+3309	Mga margin
+3310	Navigation
+3311	Pagbasa
+3312	Pagsusuri
+3313	Pahina ng source
+3314	Marka sa teksto
+3315	Underline
+3316	Mas makitid na margin ng tala
+3317	Mas malapad na margin ng tala
+3318	Magbukas ng resource na teksto para magdagdag ng bookmark.
+3319	Ito ang unang kabanata ng aklat.
+3320	Ito ang huling kabanata ng aklat.
+3321	Buksan muna ang view ng pagbasa ng isang dokumento.
+3322	Pumili ng bookmark.
+3323	Pumili ng anotasyon.
+3324	Piliin muna ang tekstong lalagyan ng anotasyon.
+3325	Wala nang kasunod na pahina ng source sa aklat.
+3326	Walang naunang pahina ng source sa aklat.
+3327	Walang listahan ng pahina at walang marker ng pahina ang aklat na ito.
+3328	{0} pahina ang may label na {1}
+3329	Pahina ng source {0} · {1} ng {2}
+3330	Nagbago ang mga pahina ng source; piliin muli ang pahina.
+3331	Bibliograpiya
+3332	Heading
+3333	Ipinapasok ang mga binanggit at tahasang isinamang rekord, na na-render sa {0}, sa cursor sa {1} bilang isang pag-edit na maa-undo.
+3334	{0} entry · {1} naka-link na sitasyon
+3335	Mga naka-link na sitasyong hindi isinama dahil wala na sa ayos ng pagbasa (spine) ng aklat ang teksto ng mga ito: {0}.
+3336	Mga entry
+3337	… at {0} pang entry.
+3338	Ipasok ang bibliograpiya
+3339	Naipasok sa draft ang bibliograpiyang may {0} entry.
+3340	Nagbago ang dokumento o cursor habang nakabukas ang dialog ng bibliograpiya, kaya walang ipinasok.
+3341	Ipinapasok ang mga binanggit at tahasang isinamang rekord, na na-render sa {0}, pagkatapos ng huling block ng {1} bilang isang pagbabagong maa-undo.
+3342	Ipinapasok ang mga binanggit at tahasang isinamang rekord, na na-render sa {0}, sa bagong dokumento pagkatapos ng {1} bilang isang pagbabagong maa-undo.
+3343	Naipasok sa {1} ang bibliograpiyang may {0} entry.
+3344	Antas ng heading
+3345	Heading {0}
+3346	Lugar
+3347	Sa cursor
+3348	Sa dulo ng aklat
+3349	Sa sarili nitong dokumento
+3350	Naka-save kasama ng proyekto ang mga setting na ito. Gamitin ang I-refresh ang mga sitasyon para ilapat ang mga pagbabago sa umiiral na nabuong bibliograpiya at i-update ang mga sitasyon nito sa parehong hakbang.
+3351	Isama rin ang mga rekord na ito kahit hindi binanggit
+3352	Mag-link muna ng sitasyon o pumili ng mga rekord sa Mga setting ng bibliograpiya.
+3353	Ilagay ang cursor sa isang kabanata sa ayos ng pagbasa ng aklat, o pumili ng ibang lugar sa Mga setting ng bibliograpiya.
+3354	Format ng sitasyon: {0}. {1} Ang istilo ng proyekto na {2} ang nagpapasya nito; pumili ng ibang istilo sa Istilo ng sitasyon para baguhin ito.
+3355	Napupunta sa mga talababa ang mga sitasyon.
+3356	Nananatili sa teksto ang mga sitasyon.
+3357	Walang tinutukoy na bibliograpiya ang {0}, kaya tinatanggihan ang Ipasok ang bibliograpiya habang ito ang istilo ng proyekto.
+3358	Lugar: {0}
+3359	Gamitin ang mga setting
+3360	Naka-save sa proyekto ang mga setting ng bibliograpiya. Hindi magbabago ang aklat hangga’t hindi ginagamit ang mga ito ng Ipasok ang bibliograpiya o I-refresh.
+3361	Maghanap ng istilo
+3362	Mga istilo ng sitasyon
+3363	Walang istilong tumutugma sa paghahanap.
+3364	Mag-import ng CSL file…
+3365	Hindi magamit ang file ng istilo: {0}
+3366	{0} (na-import)
+3367	{0} · istilo ng proyekto
+3368	Wika ng sitasyon
+3369	Default ng istilo
+3370	Ingles (Estados Unidos)
+3371	Serbian (Latin)
+3372	Serbian (Cyrillic)
+3373	{0} · {1} · na-update {2}
+3374	Kasamang istilo
+3375	Na-import mula sa lokal na file at itinago sa proyekto
+3376	may-akda at petsa
+3377	may-akda
+3378	numero
+3379	label
+3380	mga tala
+3381	hindi nakasaad ang format ng sitasyon
+3382	Nagbago ang kasamang istilo mula nang piliin ito ng proyekto (na-save na bersyon {0}). Kapag ginamit itong muli, mase-save ang kasalukuyang bersyon.
+3383	Nire-render ng preview ang bawat bahagi ng istilo na ginagamit nito.
+3384	Mga iniulat ng preview na hindi nito nire-render: {0}
+3385	Pumili ng istilo para ma-preview ang mga sitasyon at bibliograpiya.
+3386	Mga sitasyon sa aklat (unang {0} ng {1})
+3387	Wala pang naka-link na sitasyon ang aklat; ipinapakita ng bibliograpiya ang mga unang rekord ng library.
+3388	Walang sangguniang mapi-preview ang proyekto.
+3389	Walang tinutukoy na bibliograpiya ang istilong ito.
+3390	Hindi ma-render ang preview: {0}
+3391	Gamitin ang istilo
+3392	{0} na ang istilo ng sitasyon ng proyekto. Hindi nagbago ang teksto ng sitasyon sa aklat.
+3393	Nire-render muli sa {0} ({1}) ang mga sitasyong binuo ng BookProof at ang nabuong bibliograpiya, ayon sa kasalukuyang ayos ng pagbasa ng aklat, para sumunod sa aklat ang mga numero, posisyon at panlapi ng taon ng mga ito. Nananatili kung paano isinulat ang naka-link na teksto ng sitasyon at ang mga nabuong sitasyong in-edit mo. Walang nagbabago hangga’t hindi mo inilalapat ang pag-refresh, na isang pag-edit na maa-undo.
+3394	Mga pagbabago: {0}; mga dokumento: {1}.
+3395	Tumutugma na ang mga nabuong sitasyon at bibliograpiya sa istilo ng proyekto at sa ayos ng pagbasa ng aklat.
+3396	Sitasyon {0} · {1}#{2}
+3397	Entry ng bibliograpiya {0} · {1}#{2}
+3398	Wika ng bibliograpiya · {0}#{1}
+3399	Heading ng bibliograpiya · {0}#{1}
+3400	Numero ng tala ng sitasyon {0} · {1}#{2}
+3401	Lilipat sa talababa ang sitasyon {0} · {1}#{2}
+3402	Lilipat ang sitasyon {0} mula sa talababa nito papunta sa teksto · {1}#{2}
+3403	Bago: {0}
+3404	Pagkatapos: {0}
+3405	(wala)
+3406	Pinanatili kung paano isinulat
+3407	Mare-refresh ang bawat nabuong sitasyon at ang bibliograpiya.
+3408	Nananatiling “{2}” ang naka-link na teksto sa {0}#{1}; “{3}” ang nire-render ng istilo.
+3409	In-edit bilang “{2}” ang nabuong sitasyon sa {0}#{1} at nananatili; “{3}” ang nire-render ng istilo.
+3410	Nasa loob ng naka-link na teksto ng sitasyon ang nabuong sitasyon sa {0}#{1} at nananatiling “{2}”; “{3}” ang nire-render ng istilo.
+3411	Walang tekstong nire-render ang istilo para sa {0}#{1}, na nananatili kung paano isinulat.
+3412	May nilalaman ang nabuong bibliograpiya sa {0}#{1} bukod sa mga nabuong entry nito at nananatili kung paano isinulat.
+3413	Hindi nagsisimula sa heading na simpleng teksto ang nabuong bibliograpiya sa {0}#{1}, kaya nananatili kung paano isinulat ang heading nitong “{2}” sa halip na ang na-save na “{3}”.
+3414	Higit sa sitasyong “{2}” ang laman ng talababa ng nabuong sitasyon sa {0}#{1} at nananatili ito kung paano isinulat; “{3}” ang nire-render ng istilo sa teksto.
+3415	Ilapat ang pag-refresh
+3416	Mga na-refresh na sitasyon at entry ng bibliograpiya: {0}; mga dokumento: {1}.
+3417	Binabago ng pag-refresh ang Rebisyon. Pumili ng dokumento ng Rebisyon; read-only ang Orihinal at ang PDF.
+3418	Available sa desktop app ang pag-import ng library ng bibliograpiya.
+3419	Lokal na library
+3420	Library ng proyekto
+3421	Pumili ng destinasyon
+3422	Destinasyon ng pag-import
+3423	Mga rekord: {0} · Ii-import: {1} · Mga nadoble: {2} · Mga salungatan: {3} · Hindi valid: {4}. Mga bagong rekord lang ang ii-import.
+3424	Mga na-import na rekord ng bibliograpiya: {0}.
+3425	Nagbago ang lokal na library habang nakabukas ang pag-import. Simulan muli ang pag-import para makita ang mga kasalukuyang rekord.
+3426	Hindi mabasa ang lokal na library ng bibliograpiya.
+3427	Mag-import muna ng library ng bibliograpiya sa proyekto.
+3428	Na-link ang “{0}” sa {1} rekord nang hindi binabago ang teksto nito.
+3429	Maghanap ng rekord
+3430	Mga rekord ng bibliograpiya
+3431	Walang locator
+3432	Locator
+3433	Value ng locator
+3434	Pahina
+3435	Kabanata
+3436	Seksyon
+3437	Talata
+3438	Tomo
+3439	I-link
+3440	Teksto ng sitasyon na “{0}” sa {1}. Hindi isinusulat muli ang teksto.
+3441	edisyon {0}
+3442	Walang naka-link na sitasyon sa proyektong ito.
+3443	I-unlink
+3444	Mga sitasyon sa napili
+3445	Mga sitasyon sa dokumentong ito
+3446	Lahat ng sitasyon sa aklat
+3447	I-unlink
+3448	Mga link lang sa mga rekord ng library ang aalisin. Mananatili ang teksto ng sitasyon, bibliograpiya, mga tala, mga ID at mga rekord.
+3449	Mga link ng sitasyon na aalisin: {0}.
+3450	Mga inalis na link ng sitasyon: {0}; hindi nagbago ang teksto.
+3451	Mga binanggit na rekord, ayon sa ayos
+3452	Unlapi
+3453	Hulapi
+3454	Itago ang may-akda
+3455	Ilipat pataas
+3456	Ilipat pababa
+3457	Alisin
+3458	Idagdag
+3459	Walang iisang naka-link na sitasyon sa napili. Piliin ito, o i-link ang teksto gamit ang I-link ang umiiral.
+3460	Na-update ang “{0}” para bumanggit ng {1} rekord; hindi nagbago ang teksto.
+3461	Sa cursor sa {0}. Nire-render ang sitasyon sa wikang “{1}” ng teksto nito.
+3462	Napiling teksto: “{0}”
+3463	Napiling teksto
+3464	Panatilihin ito at idagdag ang sitasyon sa cursor
+3465	Palitan ito ng sitasyon
+3466	Magdagdag ng rekord para makita ang sitasyon.
+3467	Ipasok
+3468	Nagbago ang cursor, draft o library habang binubuo ang sitasyon. Walang ipinasok; idagdag itong muli.
+3469	Nagbago ang napili, draft o library. Piliin muli ang sitasyon para i-link ito.
+3470	Naipasok ang sitasyong “{0}” sa {1}.
+3471	Ang mga rekord ng sariling library ng proyektong ito. Walang binabasa mula sa online na library. Pumupunta ang double click sa lugar na bumabanggit sa rekord.
+3472	Mga rekord: {0} · binanggit: {1} · hindi binanggit: {2} · mga sitasyon: {3} · mga lugar na hindi nahanap: {4}
+3473	Mga source
+3474	Mga lugar na bumabanggit sa source
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	wala na sa aklat ang tekstong may sitasyon
+3479	hindi na maibukod ang tekstong may sitasyon sa parehong teksto sa malapit
+3480	nabago ang tekstong may sitasyon
+3481	Pumunta sa sitasyon
+3482	Binuksan ang sitasyon sa {0}.
+3483	Hindi matukoy ang lugar ng sitasyon sa kasalukuyang teksto. Tingnan ang source at anumang nakabinbing pag-edit.
+3484	Hindi binanggit sa rebisyon ang source na ito.
+3485	Maghanap sa mga source
+3486	Mula sa {0}, library {1}
+3487	Mga sitasyon: {0}
+3488	Hindi binanggit
+3489	Binabasa ang mga source ng proyekto…
+3490	Walang source na tumutugma sa paghahanap.
+3491	Banggitin ang source na ito…
+3492	I-edit ang sitasyon…
+3493	Inaalis ang link sa pagitan ng sitasyon at ng source nito. Hindi nagbabago ang teksto ng aklat.
+3494	Bibliograpiya
+3495	Nasa {0} ang nabuong bibliograpiya.
+3496	Walang nabuong bibliograpiya ang aklat.
+3497	Pumunta sa bibliograpiya
+3498	Binuksan ang bibliograpiya sa {0}.
+3499	Kunin ang mga marker ng sanggunian mula sa text layer ng scan, ihambing ang bawat isa sa pahina ng scan nito, pagkatapos ay i-verify o iwasto ito. Nananatiling hindi kumpirmado ang mga label na nakita at hinuha hangga’t hindi mo na-verify ang mga ito; binabasa lang ang scan.
+3500	Iskema ng sanggunian
+3501	Tukuyin muna ang iskema para sa scan: isang pangalan at ang prefix na nakalimbag bago ang mga numero nito (A, B), o walang prefix para sa mga nakalimbag na numero ng pahina ng edisyon.
+3502	Pangalan ng iskema
+3503	Prefix ng marker
+3504	Tukuyin ang iskema
+3505	Mag-import mula sa scan
+3506	I-verify
+3507	Iwasto ang label
+3508	Idagdag sa pahinang ito ng scan
+3509	Label
+3510	Ipakita sa scan at teksto
+3511	Mga coordinate
+3512	Napiling coordinate
+3513	{0} coordinate: {1} nakita, {2} hinuha, {3} na-verify, {4} walang pinagmulan · {5} hindi tiyak · {6} hindi nailagay
+3514	nakita
+3515	hinuha
+3516	na-verify
+3517	walang pinagmulan
+3518	Pahina ng PDF {0}
+3519	nakalimbag na {0}
+3520	walang nabasang nakalimbag na pahina
+3521	walang pahina ng scan
+3522	mula sa ibang scan
+3523	nabasa bilang “{0}”
+3524	nabasa rin bilang {0}
+3525	naulit ang label
+3526	{0}: “{1}”
+3527	hindi nailagay sa teksto
+3528	nawala ang lugar sa teksto
+3529	Na-import mula sa {0}: {1} idinagdag, {2} nakuha na, {3} tugma sa mga umiiral na lugar, {4} salungat sa mga ito, {5} hindi nailagay.
+3530	Hindi maibukod sa scan ang mga label ng iskemang ito sa mga karaniwang numero; idagdag ang mga ito sa pahina ng scan ng mga ito.
+3531	Walang text layer ang scan na mababasahan ng mga marker; magdagdag ng mga label sa pahina ng scan ng mga ito.
+3532	Na-verify ang {0} sa scan.
+3533	Naiwasto at na-verify ang {0}.
+3534	Naidagdag ang {0} sa pahina ng PDF {1}.
+3535	Natukoy ang iskemang {0}.
+3536	Hindi label ng iskemang ito ang “{0}”.
+3537	Ipinapakita ang {0} sa pahina ng PDF {1}.
+3538	Nagbago ang aklat, ang scan o ang mga sistema ng sanggunian; walang ipinakita.
+3539	Maghanap ng canonical na sanggunian tulad ng A51, B75, 514a o A51–53 sa mga iskema ng sanggunian ng proyektong ito. Sa teksto lang nanggagaling ang mga locator: hindi binabago ang mga ito ng reflow, mga font, zoom, view ng pagbasa at profile ng pag-print, at hindi marker ng pahina ng source ng aklat o nabuong numero ng pahina ng print ang mga ito. Kopyahin ang napiling sipi kasama ang locator nito, o mag-export ng kopya ng EPUB na nagpapakita ng mga sanggunian ng isang iskema.
+3540	Iskema
+3541	Lahat ng iskema
+3542	Locator
+3543	Hanapin
+3544	Mga resulta
+3545	Ipakita sa teksto
+3546	Sipi
+3547	Kopyahin ang sipi
+3548	Ipakita sa status bar ang mga sanggunian sa cursor
+3549	Hindi naitago ang pinili para sa status bar: may mga setting ng view ng sanggunian ang proyektong ito mula sa mas bagong bersyon ng BookProof.
+3550	Ipakita ang mga label ng sanggunian sa tabi ng teksto sa Code at Disenyo
+3551	Hindi naitago ang piniling ipakita ang mga label sa tabi ng teksto: may mga setting ng view ng sanggunian ang proyektong ito mula sa mas bagong bersyon ng BookProof.
+3552	Isulat din ang iskema bilang listahan ng pahina ng EPUB (pagpapahina ng isang source na edisyon lang)
+3553	Mag-export ng EPUB na may mga sanggunian…
+3554	Walang piniling iskema ng sanggunian na bumabasa sa “{0}” bilang label o range.
+3555	{0} nahanap, {1} hindi tiyak, {2} hindi kumpleto, {3} hindi nailagay, {4} nawawala.
+3556	{0} · {1} · nahanap sa “{2}” sa {3}
+3557	{0} · {1} · hindi tiyak: {2} sa “{3}” sa {4}
+3558	{0} · {1} · hindi kumpletong range: {2} sa “{3}” sa {4}
+3559	{0} · {1} · kilala, pero hindi nailagay sa teksto ({2})
+3560	{0} · {1} · walang coordinate na may ganitong label
+3561	Sa napili: {0}
+3562	Walang coordinate ng sanggunian na sumasaklaw sa napili.
+3563	Tukuyin muna ang iskema ng sanggunian sa Mga coordinate ng source.
+3564	Nagbago ang aklat o ang mga sistema ng sanggunian nito habang nakabukas ang mga locator ng sanggunian. Buksan muli ang mga ito.
+3565	Ipinapakita ang {0} sa {1}.
+3566	“{0}” ({1})
+3567	Pumili ng teksto sa rebisyon bago buksan ang mga locator ng sanggunian para masipi ito kasama ang locator nito.
+3568	Naulit o hindi tiyak ang {0} sa iskema nito; tingnan ito bago banggitin.
+3569	Walang coordinate ng {0} na sumasaklaw sa napili.
+3570	Walang piniling iskema na may coordinate na sumasaklaw sa napili, kaya walang makokopyang locator.
+3571	Nakopya ang {0}
+3572	Na-export ang kopya ng EPUB na may {0} marker ng sanggunian ng {1}, {2} sa mga ito ang nasa listahan ng pahina. Hindi nagbago ang proyekto at ang rebisyon nito.
+3573	Mga marker na nasa aklat na, pinanatili at hindi na isinulat muli: {0}.
+3574	Mga coordinate na walang lugar sa teksto at hindi isinama: {0}; mga naulit o hindi tiyak na label na walang page semantics: {1}; mga marker na nasa simula ng element ng mga ito: {2}.
+3575	May listahan ng pahina o mga marker ng pahina na ang aklat, na pinanatili; nababasang marker lang ang mga sanggunian.
+3576	Canonical para sa akda ang {0} at hindi pagpapahina ng isang edisyon, kaya walang isinulat na listahan ng pahina.
+3577	Walang dokumento ng navigation ang aklat, kaya walang isinulat na listahan ng pahina.
+3578	Paghambingin ang isang canonical na sanggunian tulad ng 1094a1 o A19 sa rebisyon, orihinal at scan. Direktang nagtutugma ang magkaparehong label ng isang iskema; naaabot lang ang ibang iskema sa pamamagitan ng mga katumbasang kinumpirma mo, hindi kailanman sa magkahawig na teksto. Inililista at hindi hinuhulaan ang mga tugmang nawawala, naulit, hindi tiyak, isa-sa-marami at magkakasalungat. Kapag ipinakita ang isang tugma, ang pane lang ng source nito ang gumagalaw.
+3579	Mga source na paghahambingin
+3580	Scan
+3581	Paghambingin
+3582	Pumili ng kahit isang source na paghahambingin.
+3583	{0} eksakto, {1} hindi tiyak, {2} hindi kumpleto, {3} hindi nailagay, {4} nawawala, {5} magkasalungat.
+3584	May ilang katumbas ang isang locator sa: {0}; piliin ang lugar.
+3585	Hindi locator ng piniling iskema ang “{0}”.
+3586	Naitala: katumbas ng {0} ang {1}. Inaalis ito ng I-undo.
+3587	Inalis ang katumbasang {0} = {1}. Ibinabalik ito ng I-undo.
+3588	{0} ({1})
+3589	parehong label
+3590	kinumpirmang katumbasan: {0}
+3591	walang isinaad na batayan
+3592	(mas marami o mas kaunti ang saklaw kaysa sa inihahambing na locator)
+3593	sa “{0}” sa {1}
+3594	sa mga pahina ng scan {0}–{1}
+3595	sa pahina ng scan {0}
+3596	eksakto {0}
+3597	salungat sa inihahambing na locator, nahanap {0}
+3598	hindi tiyak: {0} lugar, walang pinili
+3599	hindi kumpleto: hindi nailagay ang isang hangganan ng range
+3600	kilala, pero hindi nailagay sa source na ito

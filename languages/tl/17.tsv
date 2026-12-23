@@ -1,0 +1,300 @@
+4801	Walang lokal na pagkumpleto ng XHTML sa kontekstong ito ng source
+4802	Binabasa ang target ng wika…
+4803	Naka-format na ang mga attribute ng source
+4804	 sa {0}; mag-type pa para paliitin
+4805	Nagbago ang konteksto ng source; hilingin muli ang pagkumpleto.
+4806	Nagbago ang source/konteksto habang nakabukas ang preview ng paglilinis; bumuo ng bagong preview.
+4807	Nagbago ang source o ang napili; subukan muli ang command ng istruktura mula sa kasalukuyang napili.
+4808	Nagbago ang source, profile o napili; hindi nailapat ang edit sa wika.
+4809	Hindi nagbago ang istruktura ng source
+4810	Na-update ang istruktura ng source sa aktibong draft · binabawi ng {0} ang edit na ito
+4811	Na-format ang mga attribute ng tag sa source · pinanatili ang whitespace ng teksto · binabawi ng {0} ang edit na ito
+4812	Hindi nagbago ang wika ng target.
+4813	Hindi pinapayagan ng aktibong profile ng pag-validate ang {0}. Hayagang baguhin ang profile para maidagdag ito.
+4814	Hindi tugma sa draft na ito ang preview ng paglilinis.
+4815	Walang eksaktong target sa source ang napiling talata.
+4816	Hindi nagbago ang napiling nilalaman.
+4817	Nae-edit na draft
+4818	Read-only na source. Pumili at kumopya ng teksto; hindi mae-edit dito ang nilalaman ng aklat.
+4819	Source code ng {0} · {1} · {2}
+4820	{0} · {1} · linya {2} ng source · pag-navigate sa pangkalahatang-tanaw
+4821	Na-commit na source
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Mga diagnostic ng syntax ng source
+4825	Mga error at babala sa source · piliin para buksan ang eksaktong range. Tinutukoy ng mga label na Draft/na-commit ang tekstong sinuri; hiwalay pa rin ang mga pagsuri ng profile.
+4826	Mga draft
+4827	I-edit ang HTML
+4828	Editor ng source
+4829	Mga kagustuhan sa Code at Hati…
+4830	Nawawalang kulay ng syntax ng source: {0}
+4831	Kailangan ng hayagang pag-navigate sa resource sa Aklat ang mga URL na naka-escape sa CSS.
+4832	Ilagay ang cursor sa loob ng kumpletong CSS url(...) o nakapanipi na reperensiyang @import.
+4833	Ilagay ang cursor sa loob ng kumpletong value ng attribute na href, src, poster o data.
+4834	Ilagay ang cursor sa loob ng kumpletong value ng reperensiya sa lokal na resource.
+4835	Naulit ang attribute ng reperensiya; gumamit ng malinaw na reperensiya.
+4836	Hinahanap ang kapares na tag o bracket sa source…
+4837	Nilulutas ang lokal na reperensiya sa source…
+4838	Nagbago ang source o cursor; subukan muli ang Pumunta sa linya mula sa kasalukuyang editor.
+4839	{0} · {1} · source {2}:{3}
+4840	Naabot ng pag-index ng CSS bracket ang limitasyon ng rehiyon nito. Gumamit ng mga tiyak na coordinate ng source.
+4841	Ilagay ang cursor sa isang may kapares na CSS delimiter.
+4842	Kapares na CSS bracket
+4843	Nagbago ang source o cursor; hindi nailapat ang pag-navigate sa kapares na source.
+4844	Self-closing na tag · walang hiwalay na pansarang tag
+4845	Kapares na XML tag · {0}
+4846	Nagbago ang source o cursor; hindi nailapat ang pag-navigate sa reperensiya.
+4847	{0} · {1} · read-only na metadata ng resource
+4848	May hindi valid na draft ang source ng target. Ayusin ito bago mag-navigate sa isang fragment.
+4849	Nagbago ang source o target; hindi nailapat ang pag-navigate sa reperensiya.
+4850	{0} · {1}{2} · nabuksan ang lokal na reperensiya
+4851	Piliin muna ang range ng source na babaguhin.
+4852	Mga linyang mas mahaba pa rin sa {1} column matapos i-format: {0}.
+4853	I-format ang hangganan ng linya ng source.
+4854	Nabago ang mga attribute, kasama ang bawat reperensiya sa ID na pinalitan ng pangalan. Mababawi ito ng I-undo.
+4855	Nagbago ang napili bago nailapat ang mga attribute.
+4856	Hindi mabago ang mga attribute: {0}
+4857	Hindi nagbago ang mga attribute.
+4858	Nailapat ang wika sa napiling range.
+4859	Nagbago ang aklat. Buksang muli ang imbentaryo ng wika para mag-navigate.
+4860	Hindi mabuksan ang diagnostic ng source: {0}
+4861	Luma na ang diagnostic ng source; piliin ang kasalukuyang error.
+4862	{0} · {1} · error sa source {2}:{3}
+4863	Hindi available ang pag-navigate sa source: {0}
+4864	Naipasok ang hati ng talata.
+4865	Napagdugtong ang mga talata.
+4866	Naipasok ang line break.
+4867	Na-edit ang mga napiling block.
+4868	I-edit ang mga attribute ng napiling element
+4869	Walang diagnostic ng source sa {0}.
+4870	Kumpletuhin ang mga pangalan, class, ID, link at resource ng XHTML
+4871	I-enable ang pag-fold sa mga kagustuhan sa Code at Hati para sa resource na XML/CSS na ito.
+4872	Hanapin sa kasalukuyang raw source
+4873	Ayusin ang aktibong draft na XHTML bago palitan ang wika nito.
+4874	Ayusin ang hindi valid na draft ng source bago baguhin ang istruktura.
+4875	Ayusin ang hindi valid na draft ng source bago ito i-transform.
+4876	I-format ang source
+4877	I-format ang mga attribute ng XHTML nang hindi binabago ang teksto
+4878	Pumunta sa kapares na XML tag o CSS bracket
+4879	Pumunta sa linya at column ng source
+4880	Kailangan ng pagpapares ng tag ang source na XML o XHTML.
+4881	Buksan ang lokal na reperensiya sa source
+4882	Buksan ang source ng stylesheet
+4883	I-preview ang mga pagbabago ng Linisin ang HTML
+4884	Palitan ang pangalan ng nakapaloob na tag sa source
+4885	Palitan sa kasalukuyang raw source
+4886	Pumili muna ng talata ng rebisyon sa Disenyo o Code.
+4887	Pumili ng talata ng rebisyon sa Disenyo, o ilagay ang cursor ng Code sa isang element.
+4888	Pumili muna ng nasusulatang resource na XHTML ng rebisyon.
+4889	Pumili muna ng nasusulatang XHTML ng rebisyon sa Code o Hati.
+4890	Itakda ang wika ng kasalukuyang dokumentong HTML
+4891	Itakda ang wika ng napiling element na XHTML
+4892	Nire-refresh ang pag-fold ng source; subukan muli maya-maya.
+4893	Walang resource na stylesheet ang rebisyong ito.
+4894	Walang kumpletong rehiyong may maraming linya na maipo-fold ang source na ito.
+4895	Read-only ang source na ito. Gamitin ang Hanapin para siyasatin ito; nangangailangan ang pagpapalit ng nasusulatang XHTML ng rebisyon.
+4896	I-toggle ang pag-fold ng kasalukuyang source
+4897	I-unwrap ang nakapaloob na inline na element sa source
+4898	Gamitin muna ang Code o Hati sa isang tekstuwal na resource ng aklat.
+4899	I-wrap ang napili sa source sa isang inline na tag
+4900	Nagbago ang source o napili habang nakabukas ang mga opsyon sa pag-paste. Pinanatili ang mga mas bago mong edit.
+4901	Naidagdag sa draft ng Rebisyon ang nilalaman ng clipboard.
+4902	Pumili ng talatang XHTML sa Disenyo, Code o Hati.
+4903	I-validate ang source
+4904	Saklaw ng operasyon sa source
+4905	Kumpletuhin habang nagta-type
+4906	Iniaalok ang pagkumpleto habang nagta-type ng mga tag at attribute.
+4907	Iniaalok lang ang pagkumpleto kapag hiniling.
+4908	I-toggle ang inline na pag-format
+4909	Pumili ng suportadong teksto ng body ng XHTML nang hindi pinuputol ang markup.
+4910	Hinahati ng napili ang isang XML character reference. Piliin ang buong karakter.
+4911	Maglagay ng well-formed na language tag na BCP 47, gaya ng sr-Latn, sr-Cyrl o en-GB. Gamitin ang Manahin o Hindi alam para sa walang lamang setting ng wika.
+4912	Hanggang {0} karakter lang ang mga language tag.
+4913	I-normalize ang mga nabuong class ng pag-format
+4914	Alisin ang pansarang tag
+4915	Alisin ang pambukas na tag
+4916	Pumili muna ng tekstong ipo-format.
+4917	Hinahati ng napili ang isang Unicode na karakter.
+4918	Luma na ang napili sa source.
+4919	Nagdedeklara ng base URI ang source na ito. Gamitin ang Aklat para mag-navigate sa mga resource nito; hindi ipinapalagay ang relatibong paglutas.
+4920	Nawawala ang file ng StarDict na {0}.
+4921	Mas malaki ang file ng StarDict na {0} sa suportadong {1} MB.
+4922	Sira ang file ng StarDict na {0}.
+4923	Piliin ang .ifo file ng diksyunaryong StarDict.
+4924	Hindi file ng impormasyon ng diksyunaryong StarDict ang {0}.
+4925	Hindi suportado ang bersyon ng StarDict na “{0}”.
+4926	Hindi malutas ang path ng pag-export: {0}
+4927	Sira ang file: hindi kasinghaba ng nakasaad sa archive ang {0}.
+4928	Kailangan ng istilo ang iisang valid na token ng class.
+4929	Pag-aari na ng ibang pinangalanang istilo ang class na ito.
+4930	Teksto ng katawan
+4931	Hindi mailapat ang {0} sa {1}: ang deklarasyon sa {2} ({3}) ang kumokontrol sa napiling nilalaman. Ayusin ang panuntunang iyon o pumili ng ibang value.
+4932	Kailangan ng direktang pag-format ang nae-edit na EPUB ng Rebisyon.
+4933	Hindi malutas sa suportadong modelo ng CSS ang hiniling na value para sa {0} sa {1}. Walang binago.
+4934	Binago sa labas ng mga command ng pag-format ang nabuong stylesheet ng direktang pag-format na ‘{0}’. Pinanatili ang umiiral nitong CSS.
+4935	Sira ang nabuong stylesheet ng direktang pag-format na ‘{0}’. Ayusin ito sa Code o i-restore ito bago maglapat ng iba pang direktang pag-format.
+4936	I-link ang stylesheet ng direktang pag-format pagkatapos ng ibang istilo sa head ng aklat.
+4937	Ayusin ang draft na XHTML bago maglapat ng istilo ng talata.
+4938	Heading {0}
+4939	Nagbago ang Rebisyon habang nag-i-import ng larawan. Pinanatili ang kasalukuyan mong aklat at mga draft.
+4940	Ang EPUB lang ng rebisyon ang mababago ng mga pinangalanang istilo.
+4941	Kailangan ng {0} ng head ng XHTML para sa link ng stylesheet nito.
+4942	Nilaktawan ang mga pagbabagong hindi mapapanatili ang nakuwentang hitsura.
+4943	Pagsamahin ang magkakatumbas at magkakatabing nabuong span
+4944	Alisin ang kalabisang nabuong span
+4945	Pinanatili ang mga hindi ginagamit na panuntunan dahil maaaring tumukoy sa mga nabuong class ang mga script o hindi mabasang XML.
+4946	Nilaktawan: hindi tiyak na mapatutunayan ang hitsura dahil sa markup ng source, mga selector ng may-akda, mga kondisyonal na panuntunan o hindi suportadong CSS.
+4947	Ibahagi ang nabuong base sa biswal na markup na bold o italic
+4948	Ilagay ang cursor sa teksto ng katawan para magpasok ng larawan, o pumili ng umiiral na larawan para i-edit ang mga attribute nito.
+4949	Sipi
+4950	Pumili ng talatang XHTML.
+4951	Pumili ng kahit isang suportadong property ng direktang pag-format na may value.
+4952	May iba nang istilo na pinangalanang {0}.
+4953	Kailangan ng istilo ng pangalang hindi hihigit sa {0} karakter at ng hindi nagbabagong ID.
+4954	Hindi napatunayan ng suportadong modelo ng CSS na pareho ang hitsura para sa paglilinis ng lokal na override. Walang na-commit na pagbabago.
+4955	Nagbago ang napiling nilalaman o pinangalanang istilo habang inihahanda ang pag-update nito. I-preview muli ang kasalukuyang napili.
+4956	Subtitle
+4957	Nagbago ang dokumento habang inilalapat ang istilo. Pinanatili ang iyong mga draft; piliin ang talata at subukan muli.
+4958	Binago sa labas ng editor ng istilo ang nabuong stylesheet ng mga pinangalanang istilo; panatilihin at suriin ito sa source bago mag-edit ng mga istilo: {0}
+4959	Wala na ang pinangalanang istilo.
+4960	Sira ang katalogo ng mga pinangalanang istilo: {0}
+4961	Luma na ang napiling talata; piliin itong muli.
+4962	Nagbago ang teksto bago nailapat ang pag-format ng karakter nito. Piliin itong muli.
+4963	Hindi suportadong tag ng istilo ng talata.
+4964	Hindi suportadong value ng {0}: {1}
+4965	Hindi valid ang draft ng aktibong source; ayusin ito bago maghanay mula sa Code.
+4966	Naka-lock na pag-sync: sundan ang pag-navigate
+4967	Manwal na pag-sync: panatilihing hiwalay ang mga posisyon
+4968	Walang semantikong lokasyon sa aktibong dokumento. Pumili ng teksto o mag-scroll sa isang talata.
+4969	Magbukas ng dokumento sa bawat napiling source na aklat bago mag-sync.
+4970	Naihanay ang mga napiling source · mga anchor ng pahina ang gamit sa pag-link ng PDF
+4971	Magpakita at mag-load ng kahit dalawang napiling source para mag-sync.
+4972	PDF + Orihinal + Rebisyon
+4973	Orihinal + Rebisyon
+4974	Grupo ng pag-sync: Orihinal + Rebisyon
+4975	Grupo ng pag-sync: PDF + Orihinal
+4976	Grupo ng pag-sync: PDF + Orihinal + Rebisyon
+4977	Grupo ng pag-sync: PDF + Rebisyon
+4978	Naka-lock — sundan ang pag-navigate
+4979	Manwal — ihanay kapag hiniling
+4980	PDF: kailangan ang calibration ng pahina
+4981	PDF: walang marker ng pahina ng source
+4982	Orihinal: walang tiyak na anchor ng teksto/pahina
+4983	Rebisyon: walang tiyak na anchor ng teksto/pahina
+4984	I-sync ngayon mula sa aktibong source
+4985	PDF + Orihinal
+4986	PDF + Rebisyon
+4987	Inihahanda ang pag-sync para sa mga aklat na ito…
+4988	PDF: walang pahina sa teksto ng scan ang tugma sa siping ito
+4989	Maayos na naka-sync na pag-scroll
+4990	I-sync ang pag-scroll
+4991	Pag-sync
+4992	Nabigo ang pag-sync: {0}
+4993	Nasa labas ng nakikitang grupo ng pag-sync ang aktibong pane.
+4994	Ilapat ang nasuring pagwawasto ng tipograpiya
+4995	Pagbabaybay na ASCII
+4996	May nawawala: tinatanggal ng pagbabaybay na ASCII ang mga tuldik o titik na hindi na maibabalik mula rito.
+4997	Iniwan ayon sa pagkakasulat: may mga titik ang salita na walang pagbabaybay na ASCII.
+4998	Canonical na normalisasyon ng Unicode
+4999	{0} · {1} tungong {2}
+5000	Palawakin ang presentation ligature
+5001	Pagdugtungin ang malamang na putol ng linya ng OCR
+5002	Maglagay ng iisang cursor sa teksto ng body ng XHTML para ipasok ang karakter na ito.
+5003	Payak na bantas
+5004	Iniwan ayon sa pagkakasulat: hindi alam ang mga panipi ng wika ng tekstong ito. Ideklara ang wika o piliin ang payak na bantas.
+5005	Iniwan ayon sa pagkakasulat: walang kapares ang paniping ito, o maaari itong magbukas o magsara ng sipi.
+5006	Alisin ang soft hyphen
+5007	Pumili ng tiyak na kumbensyon ng panipi para sa wikang ito.
+5008	Pumili ng teksto ng may-akda o piliin ang kasalukuyang resource na HTML bilang saklaw ng pagwawasto.
+5009	Transliterasyong Serbian
+5010	Pagbabago ng laki ng titik
+5011	Hindi mabago ang teksto dahil hindi well-formed ang XHTML sa linya {0}, column {1}. Walang binago.
+5012	Iniwan ayon sa pagkakasulat: kakailanganin ng pagbabago na ilipat ang markup sa loob ng tekstong ito.
+5013	Suriin ang salitang ito: maaaring nagtatapos ang isang unlapi sa loob ng lj, nj o dž nito, na binasa bilang isang titik.
+5014	Iniwan ayon sa pagkakasulat: may mga karakter ang salita na wala sa alpabetong Serbian, gaya ng salitang banyaga, pormula o pangalang may digit.
+5015	Suriin ang salitang ito: maaaring Roman numeral ito, na nananatili sa mga titik na Latin.
+5016	Lumalampas ang preview sa limitasyon ng pagwawasto. Pumili ng mas maliit na range.
+5017	Gitling na ginamit bilang dash
+5018	Tuwid na kudlit
+5019	Tuwid na panipi
+5020	Tatlong tuldok
+5021	Pumili ng nonbreaking space o soft hyphen.
+5022	I-normalize ang whitespace
+5023	Nawawala ang isang kasamang lisensya.
+5024	Hitsura: {0} · lokal na pagproseso
+5025	BookProof
+5026	Available sa view na Disenyo o Hati; tuloy-tuloy ang source code.
+5027	Aklat
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Hindi lumabas sa mga kasamang aklat ang mga inaasahang pagkakaibang editoryal.
+5032	Nabigo ang pag-navigate sa pagbabago: {0}
+5033	 · napili ang sinuring source
+5034	View ng raw source. Pinapangalanan ang mga semantikong pagbabago sa Mga pagbabago; gamitin ang Disenyo o Hati para sa mga biswal na marka ng pagkakaiba.
+5035	Walang na-render na numero ng sheet ang tuloy-tuloy na daloy ng editor.
+5036	Hindi mabuksan ang resource: {0}
+5037	Demo
+5038	Hindi ma-load ang demo: {0}
+5039	Na-load ang demo · lokal na pagproseso
+5040	Available ang Disenyo at Hati para sa mga dokumentong HTML/XHTML. Code ang gamit ng resource na ito.
+5041	Sa Disenyo, may guhit sa gitna ang inalis na teksto ng Orihinal at may salungguhit ang ipinasok na teksto ng Rebisyon. Karagdagang palatandaan ang kulay. Pinapangalanan din ng Mga pagbabago ang tekstong Idinagdag, Inalis o Binago.
+5042	I-discard
+5043	I-discard ang draft na ito
+5044	Ipakita ang madilim na papel ng dokumento nang hindi binabago ang mga kulay ng aklat o ang scan na PDF.
+5045	{0} · {1}
+5046	Mga dokumento
+5047	Ipinapakita ng ine-edit na pane na ito ang draft nito o ang huling valid na preview nang walang na-commit na marka ng pagkakaiba. Mga na-commit na source ang gamit ng Paghahambing at Mga pagbabago.
+5048	Nae-edit · pinagsasaluhang draft
+5049	Mga font
+5050	Tulong
+5051	SOURCE NA HTML
+5052	Mga larawan
+5053	Inspector
+5054	Nakatago ang Inspector · maipapakita itong muli ng Mga panel o Maghanap ng command
+5055	Wika ng interface: {0} · magkakabisa kapag muling sinimulan ang BookProof · hindi nagbago ang wika ng aklat
+5056	Hindi valid ang configuration ng Studio. Dapat valid at positibo ang mga sukat ng window, antala ng operasyon at limitasyon sa pag-render/cache ng PDF; puwedeng zero ang mga debounce.
+5057	Wika…
+5058	Mga lisensya at abiso ng third party
+5059	Maliwanag na papel ng dokumento
+5060	Naka-link na preview · nae-edit
+5061	Nawawalang kasamang resource: {0}
+5062	Nabigo ang native na pag-verify ng PDF/larawan/font.
+5063	Nabigo ang native na pag-verify ng pag-render ng SVG.
+5064	Nabigo ang native na pag-verify ng text shaping.
+5065	Walang PDF
+5066	Editor ng EPUB
+5067	Buksan ang stylesheet
+5068	Nabuksan ang {0}
+5069	Orihinal na PDF
+5070	PDF
+5071	Paghahanay ng PDF
+5072	Zoom ng PDF
+5073	package.opf
+5074	PDF · {0} · Read-only · Pahina {1} ng {2} ng PDF · {3}
+5075	Tatluhang PDF
+5076	BookProof · Preview ng disenyo
+5077	Na-save ang snapshot ng proyekto; hindi pa na-save ang mga mas bagong pagbabago
+5078	Read-only na orihinal
+5079	Hindi maisulat ang bersyon sa pag-recover: {0}
+5080	Hindi ma-restore ang bersyon sa pag-recover: {0}
+5081	Sheet ng editor {0}/{1}
+5082	Na-render na sheet ng editor: {0} ng {1}; para sa view lang ang pagpapahinang ito.
+5083	Palitan nang hindi sine-save
+5084	Palitan ang source na PDF
+5085	Baguhin ang laki ng mga nakikitang source nang hindi pinapalitan ang mga editor ng mga ito.
+5086	 · nabuksan ang resource; walang iniulat na eksaktong range
+5087	NIREBISANG EPUB
+5088	I-save bilang
+5089	I-save ang proyekto, saka isara
+5090	I-save ang kasalukuyang proyekto bago magpatuloy? Kasama sa I-save ang lahat ng draft ng source. Itinatapon ng I-discard ang lahat ng hindi pa nailalapat na draft ng source sa mga nakabukas at hindi aktibong file. Pinapanatili ng Kanselahin ang kasalukuyang session.
+5091	I-save ang kasalukuyang proyekto bago palitan ang PDF? Pinapanatili ng Palitan nang hindi sine-save ang lahat ng draft ng aklat, pero nire-reset ang calibration at pag-verify sa PDF para sa bagong scan.
+5092	Hatiin ang aklat sa mga nakalimbag na pahina nito ayon sa sarili nitong mga marker ng pahina; nananatiling isang sheet ang aklat na walang marker
+5093	Ipakita ang opsyonal na ruler
+5094	 · hindi available ang pag-fold/pagpapares
+5095	Nabalanse ang mga column ng source
+5096	 · limitado sa {0} rehiyon
+5097	Na-update ang pag-fold ng source · hindi nagbago ang teksto ng aklat at history ng draft{0}
+5098	{0} · {1} · Source {2}:{3}
+5099	\nHanggang {0} rehiyon ng fold at pares ng tag/bracket ang ini-index.
+5100	 · naabot ang limitasyon ng rehiyon sa pag-fold/highlight

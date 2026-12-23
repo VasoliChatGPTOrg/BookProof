@@ -1,0 +1,287 @@
+Original	Original
+Revision	Revision
+Draft	Kladde
+Comparison	Sammenligning
+Changes	Ændringer
+Correction	Rettelse
+Reviewed	Gennemgået
+Synchronization	Synkronisering
+Code	Kode
+Design	Design
+Split	Delt
+Workspace	Arbejdsområde
+Panels	Paneler
+Inspector	Inspektør
+Recovery versions	Gendannelsesversioner
+Annotations	Anmærkninger
+Highlight	Fremhævning
+Bookmarks	Bogmærker
+Ink	Blæk
+OCR	OCR
+Scan	Scanning
+Source coordinates	Kildekoordinater
+Rules	Regler
+Dry run	Prøvekørsel
+Accept	Accepter
+Reject	Afvis
+Soft hyphen	Blød bindestreg
+Contents	Indhold
+Index	Indeks
+Manifest	Manifest
+Reading order (spine)	Læserækkefølge (spine)
+Page list	Sideliste
+Page marker	Sidemærke
+Page break	Sideskift
+Metadata	Metadata
+Resources	Ressourcer
+Anchor	Anker
+Footnote	Fodnote
+Endnote	Slutnote
+Caption	Billedtekst
+Heading	Overskrift
+Styles	Stile
+Theme	Tema
+Proofing	Korrektur
+Spelling	Stavning
+Grammar	Grammatik
+Dictionary	Ordbog
+Suggestion	Forslag
+Validation	Validering
+Findings	Fund
+Problems	Problemer
+Citations	Kildehenvisninger
+Bibliography	Litteraturliste
+References	Referencer
+Locator	Stedsangivelse
+Citation style	Henvisningsstil
+edition	udgave
+Print profile	Udskriftsprofil
+Preflight	Preflight
+Imposition	Udskydning
+Signature 16	16-siders læg
+Bleed	Beskæringstillæg
+Crop marks	Skæremærker
+Gutter	Indbindingsmargen
+Creep per sheet	Krybning pr. ark
+Running header	Kolumnetitel
+Duplex	Dupleks
+Booklet	Hæfte
+Hyphenation	Orddeling
+Minimum widow lines	Min. linjer øverst på siden
+Minimum orphan lines	Min. linjer nederst på siden
+PDF outline / bookmarks	PDF-disposition/bogmærker
+Transliteration	Translitteration
+Accessibility	Tilgængelighed
+Image without alternative text	Billede uden alternativ tekst
+Text with too little contrast	Tekst med for lav kontrast
+Language	Sprog
+Open	Åbn
+Save	Gem
+Save as	Gem som
+Close	Luk
+Cancel	Annuller
+Apply	Anvend
+OK	OK
+Yes	Ja
+No	Nej
+Insert	Indsæt
+Delete	Slet
+Remove	Fjern
+Replace	Erstat
+Edit	Rediger
+Add	Tilføj
+Undo	Fortryd
+Redo	Gentag
+Copy	Kopier
+Cut	Klip
+Paste	Sæt ind
+Find	Find
+Search	Søg
+Filter	Filter
+Select	Vælg
+Choose	Vælg
+Show	Vis
+Hide	Skjul
+Move up	Flyt op
+Move down	Flyt ned
+Rename	Omdøb
+Discard	Kassér
+Restore	Gendan
+Reset	Nulstil
+Refresh	Opdater
+Update	Opdater
+Import	Importer
+Export	Eksporter
+Preview	Forhåndsvisning
+Print	Udskriv
+Publish	Udgiv
+Run	Kør
+Stop	Stop
+Continue	Fortsæt
+Retry	Prøv igen
+Browse	Gennemse
+New	Ny
+Duplicate	Dupliker
+Merge	Flet
+Undock	Frigør
+Zoom	Zoom
+Settings	Indstillinger
+Preferences	Indstillinger
+Options	Muligheder
+Default	Standard
+Custom	Tilpasset
+Automatic	Automatisk
+None	Ingen
+All	Alle
+Current	Aktuel
+Previous	Forrige
+Next	Næste
+First	Første
+Last	Sidste
+File	Fil
+Folder	Mappe
+Path	Sti
+Document	Dokument
+Book	Bog
+Project	Projekt
+Edition	Udgave
+Chapter	Kapitel
+Section	Afdeling
+Page	Side
+Paragraph	Afsnit
+Sentence	Sætning
+Word	Ord
+Character	Tegn
+Line	Linje
+Column	Kolonne
+Row	Række
+Cell	Celle
+Table	Tabel
+List	Liste
+Image	Billede
+Cover	Omslag
+Link	Link
+Target	Mål
+Label	Betegnelse
+Note	Note
+Marker	Mærke
+Selection	Markering
+Caret	Tekstmarkør
+Range	Område
+Block	Blok
+Element	Element
+Attribute	Attribut
+Property	Egenskab
+Value	Værdi
+Class	Klasse
+Tag	Tag
+Selector	Selektor
+Style sheet	Stilark
+Source	Kilde
+Text	Tekst
+Font	Skrifttype
+Size	Størrelse
+Spacing	Afstand
+Margin	Margen
+Indent	Indrykning
+Alignment	Justering
+Colour	Farve
+Border	Kant
+Layout	Layout
+Panel	Panel
+Tab	Fane
+Window	Vindue
+Dialog	Dialogboks
+Ribbon	Bånd
+Toolbar	Værktøjslinje
+Status bar	Statuslinje
+Button	Knap
+Field	Felt
+Shortcut	Genvej
+Command	Kommando
+View	Visning
+Theme	Tema
+Light	Lys
+Dark	Mørk
+High contrast	Høj kontrast
+Error	Fejl
+Warning	Advarsel
+Message	Meddelelse
+Valid	Gyldig
+Invalid	Ugyldig
+Unsaved	Ikke gemt
+Saved	Gemt
+Applied	Anvendt
+Pending	Afventer
+Missing	Mangler
+Empty	Tom
+Unknown	Ukendt
+Available	Tilgængelig
+Unavailable	Ikke tilgængelig
+Read only	Skrivebeskyttet
+Printer	Printer
+Paper	Papir
+Sheet	Ark
+Header	Sidehoved
+Footer	Sidefod
+Outline	Disposition
+Profile	Profil
+Reader	Læser
+Editor	Editor
+Author	Forfatter
+Title	Titel
+Publisher	Forlag
+Year	År
+Language	Sprog
+Library	Bibliotek
+Collection	Samling
+Record	Post
+Item	Element
+Identifier	Identifikator
+API key	API-nøgle
+Account	Konto
+Password	Adgangskode
+Rule	Regel
+Pattern	Mønster
+Regular expression	Regulært udtryk
+Match	Forekomst
+Replacement	Erstatning
+History	Historik
+Version	Version
+Backup	Sikkerhedskopi
+Report	Rapport
+Result	Resultat
+Quotation marks	Anførselstegn
+Dash	Tankestreg
+Superscript	Hævet skrift
+Subscript	Sænket skrift
+Bold	Fed
+Italic	Kursiv
+Underline	Understreget
+! Commands	Imperative: Gem, Åbn, Eksporter, Accepter. No accent on -er imperatives, only Kassér (Discard) has one. A dialog title or menu caption that is a command is imperative too
+! Address	du, din, dit; avoid it where the sentence works without. No »venligst«
+! Quotation marks	”…” everywhere, also for English '…' and “…”. Nested or code: as in the source
+! Comma	Grammatical comma with a comma before every subordinate clause (startkomma): Vælg den fil, som du vil åbne
+! Number and noun	The noun first: Kladder: {0}; Ændringer: {0} · Fejl: {1}. Never {0} kladder
+! Foreign words	Hyphen in compounds: EPUB-fil, OCR-tekst, HTML-ressource, CSS-regel, ID-reference. Endings on abbreviations with an apostrophe: EPUB'en, PDF'en, ID'et, ID'er. A tag, tagget, tags, taggene
+! Ellipsis	… directly after the word, no space
+! Capitals	Only the first word of a caption. The books are originalen and revisionen in lower case inside a sentence; named views and commands keep the capital: Design, Kode, Delt, Anvend, Fortryd
+! Style	Stil, stile (afsnitsstil, tegnstil, navngiven stil), because Typografi means Typography here. Stylesheet: stilark
+! Caption	Billedtekst for an image, Tabeltekst for a table
+! Preview	Noun Forhåndsvisning, command Forhåndsvis
+! Review	Noun Gennemgang, command Gennemgå
+! Audit, check	Kontrol, kontroller
+! Spine	Læserækkefølge, i læserækkefølgen; the word spine only where English explains it in brackets
+! Source	Kildetekst for the HTML text of a document, Kilde for a cited work, a compared book or a place of origin
+! Committed	Anvendt: den anvendte revision, anvendt indhold
+! Selection	Markering for text; verb markér only for text, otherwise vælg
+! Stage of an automation plan	Fase; a step that Undo reverses is trin: som ét trin, der kan fortrydes
+! Table of contents	Indholdsfortegnelse; an entry in it is a post
+! Item	Listepunkt in a list of the text; post in the manifest, the page list and the like; otherwise element
+! Pane	Rude; docked again: Fastgør igen; float or undock: Frigør
+! Raw source, rendered text	Rå kildetekst, gengivet tekst
+! Stale	Forældet
+! Severity	Alvorlighed
+! Reading app	Læseprogram, when reader means a program
+! Unapplied draft	Ikke-anvendt kladde
+! Section	Afdeling in a document; Paragraf only for the sign §

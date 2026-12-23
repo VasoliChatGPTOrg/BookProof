@@ -1,0 +1,300 @@
+3601	ingen motsvarighet i den här källan
+3602	{0} · {1} · {2}: {3}
+3603	Motsvarighet
+3604	Bekräfta att den jämförda platsangivelsen på den valda raden avser samma textställe som en platsangivelse i ett annat schema för verket, med det underlag du har kontrollerat. En platsangivelse i ett annat verks schema registreras som parallell och listas för sig.
+3605	Motsvarande schema
+3606	Motsvarande platsangivelse
+3607	Underlag (konkordans, upplaga, sida)
+3608	Bekräfta motsvarighet
+3609	Ta bort motsvarighet
+3610	Visa i dess ruta
+3611	Visa i varje källa
+3612	Välj först en rad i jämförelsen.
+3613	Projektet ändrades medan jämförelsen av upplagor var öppen. Öppna den igen.
+3614	{0} har ändrats sedan jämförelsen och lämnades som den är.
+3615	{0} visas inte. Visa dess ruta för att se träffen.
+3616	{0} har ett väntande utkast där. Tillämpa eller förkasta det först.
+3617	Visar {0} i {1}.
+3618	Den aktiva valideringsprofilen tillåter inte span-elementet och ID-attributet som en källhänvisning behöver.
+3619	Den aktiva valideringsprofilen tillåter inte den notuppmärkning som en källhänvisning i en notstil behöver: elementen a, aside, p och span med attributen id, href, epub:type, role och xmlns:epub.
+3620	Boken har redan den genererade litteraturförteckningen i {0}, och en bok kan bara ha en. Redigera eller ta bort den innan du genererar en ny.
+3621	Dokumentet har redan den genererade litteraturförteckningen, och en bok kan bara ha en. Redigera eller ta bort den innan du genererar en ny.
+3622	En litteraturförteckning placeras mellan block eller vid en styckegräns, inte inuti en rubrik, lista, tabell eller ett inline-element.
+3623	Boken har inga kopplade källhänvisningar och inga uttryckligen medtagna poster. Länka en källhänvisning eller välj poster i inställningarna för litteraturförteckningen.
+3624	Stilen återger varje citerad post som en tom post, så ingen litteraturförteckning infogades. Komplettera posternas metadata eller välj en annan stil.
+3625	Placera markören där litteraturförteckningen ska stå i stället för att markera text.
+3626	Dokumentet skriver XHTML med namnrymdsprefix. Litteraturförteckningen kan bara infogas i ett dokument som använder XHTML som standardnamnrymd.
+3627	Boken har inget redigerbart dokument i läsordningen som kan innehålla litteraturförteckningen.
+3628	Referensstilen ”{0}” definierar ingen litteraturförteckning. Välj en stil som har en litteraturförteckning.
+3629	Placera markören i texten i ett stycke eller annat textblock, utanför taggar och länkar, för att lägga till en källhänvisning.
+3630	Markören står i texten till en annan källhänvisning. Placera den före eller efter den källhänvisningen.
+3631	Dokumentet ingår inte i bokens läsordning (spine), så en källhänvisning i det skulle varken numreras eller tas upp i litteraturförteckningen. Lägg till källhänvisningen i ett dokument i läsordningen.
+3632	Tillämpa eller förkasta utkastet till {0} innan du uppdaterar källhänvisningarna. Uppdateringen skriver om det dokumentet.
+3633	Boken har inga källhänvisningar i läsordningen och ingen genererad litteraturförteckning, så det finns inget att uppdatera. Lägg till eller länka källhänvisningar först.
+3634	Boken eller dess källhänvisningar ändrades efter att uppdateringen förhandsgranskades. Uppdatera igen för att granska de aktuella ändringarna.
+3635	Referensstilen ger ingen text för de här posterna. Välj andra poster eller lägg till metadata för dem.
+3636	Bara en markering inom ett enda stycke, med hela inline-element utan ID och utan källhänvisningstext, kan ersättas. Lägg i stället till källhänvisningen vid markören.
+3637	Projektets referensstil ”{0}” är inte tillgänglig i den här versionen av BookProof. Välj en annan stil. Källhänvisningarnas text i boken är oförändrad.
+3638	Projektets importerade referensstil ”{0}” kan inte läsas: {1} Välj en annan stil. Källhänvisningarnas text i boken är oförändrad.
+3639	För att skilja källhänvisningarna åt krävs fler än {0} återgivningar.
+3640	Referensstilen eller dess språkfil har fler än {0} element eller fler än {1} nivåer av kapsling.
+3641	Objekt-ID:t ”{0}” förekommer mer än en gång i bibliografiska data.
+3642	”{0}” blir tomt med den här stilen, eftersom metadata saknas.
+3643	Ingen språkfil för källhänvisningar motsvarar språket: {0}.
+3644	Ingen språkfil för källhänvisningar definierar termen ”{0}”. Den ger ingen text.
+3645	En källhänvisning avser ”{0}”, som inte finns i bibliografiska data. Den utelämnas.
+3646	Rad {1}: stilattributet ”{0}” stöds inte och har ingen effekt.
+3647	Rad {1}: stilelementet ”{0}” stöds inte och ger ingen text.
+3648	Rad {1}: stilinställningen ”{0}” stöds inte. Standardvärdet gäller.
+3649	Ytterligare anmärkningar om källhänvisningar som inte listas: {0}.
+3650	Bibliografiska data är inte giltig CSL JSON, eller så saknar ett objekt ID.
+3651	Bibliografiska data är större än {0} byte.
+3652	Språkfilen för källhänvisningar är inte en välformad CSL-språkfil.
+3653	Språkfilen för källhänvisningar är längre än {0} tecken.
+3654	Referensstilen kräver fler än {0} återgivningssteg för en källhänvisning eller post.
+3655	Det här är en beroende referensstil. Installera dess överordnade stil ({0}) och välj den.
+3656	Referensstilen anropar makron rekursivt eller på fler än {0} nivåer.
+3657	Referensstilen är inte en välformad CSL 1.0-stil.
+3658	Referensstilen är längre än {0} tecken.
+3659	Referensstilen anropar makrot ”{0}”, som den inte definierar.
+3660	CSL-versionen ”{0}” stöds inte. Välj en CSL 1.0-stil.
+3661	Fler än {0} citerade objekt kan inte återges på en gång.
+3662	Fler än {0} bibliografiska objekt kan inte återges på en gång.
+3663	{0} läggs till vid ”{1}” på PDF-sidan {2}.
+3664	Importerat från bokens märken: tillagda: {0}, redan registrerade: {1}, stämmer med befintliga platser: {2}, i konflikt med dem: {3}, ej placerade: {4}, inte etiketter i schemat: {5}.
+3665	Områden som lades till utan sitt slut, som inte kunde förankras: {0}.
+3666	Referensmärken som anger andra scheman: {0} ({1}).
+3667	Texten är inte inläst.
+3668	Placera markören i texten i ett dokument i läsordningen, inte inuti en tagg.
+3669	Ingen text följer efter markören i det här dokumentet.
+3670	Texten efter markören ligger inte i något element med ID. Ge stycket ett ID först.
+3671	ID:t för elementet vid markören förekommer flera gånger, så platsen kan inte förankras.
+3672	Etiketter på samma plats
+3673	Bekräfta det valda paret
+3674	Ingen annan etikett står på den här platsen
+3675	Bekräfta parallell mellan verk
+3676	Ta bort parallell
+3677	Registrerat: {0} löper parallellt med {1} i ett annat verk. Ångra tar bort parallellen.
+3678	Parallellen mellan {0} och {1} togs bort. Ångra tar tillbaka den.
+3679	{0} · parallellställe till {1} i {2}: {3}
+3680	{0} = {1} (samma plats)
+3681	Etiketterna står inte längre på samma plats, eller så är motsvarigheten redan registrerad.
+3682	Båda etiketterna står på samma plats i texten.
+3683	rektangel på den skannade sidan registrerad
+3684	Sidor utan textlager som lästes med OCR: {0}. Sidor som inte kunde läsas: {1}.
+3685	Tesseract OCR är inte installerat, så sidor utan textlager kan inte läsas.
+3686	OCR-språk för sidor utan textlager (Tesseract-koder, till exempel deu+lat)
+3687	”{0}” är inte en lista med språkkoder för Tesseract, som deu+lat. Inget importerades.
+3688	Tesseract saknar träningsdata för de här OCR-språken: {0}. Installera dem, eller ändra eller rensa OCR-språken. Inget importerades.
+3689	Inga OCR-språk har angetts, så sidor utan textlager lästes inte.
+3690	Lägg till vid markören
+3691	Importera revisionens märken
+3692	Importera originalets märken
+3693	Placera markören i ett dokuments text i Kod eller Design och öppna sedan källkoordinaterna igen.
+3694	i originalet
+3695	Ange en rubrik för litteraturförteckningen på högst {0} tecken.
+3696	Rubriken för litteraturförteckningen får inte innehålla tecken som är ogiltiga i XHTML.
+3697	Välj minst en post i projektets bibliografiska bibliotek.
+3698	Texten är redan länkad till samma poster.
+3699	Det valda området för källhänvisningen stämmer inte längre med revisionen. Markera det igen.
+3700	Tillämpa eller förkasta ändringarna i källhänvisningens dokument innan du ändrar dess ankare.
+3701	Källhänvisningsbiblioteket har ändrats. Öppna det igen och försök på nytt.
+3702	Källhänvisningsbiblioteket innehåller poster eller ankare som är ogiltiga eller inte stöds.
+3703	Referenssystemen innehåller verk, källor, scheman, etiketter eller koordinater som är ogiltiga eller inte stöds.
+3704	Projektets referenssystem är felaktigt utformade vid {0}.
+3705	Texten för en referenskoordinat stämmer inte längre med revisionen. Markera den igen.
+3706	Tillämpa eller förkasta ändringarna i referenskoordinatens dokument innan du ändrar dess ankare.
+3707	Jämför mellan ett och {0} olika textvittnen.
+3708	Motsvarigheten är redan registrerad.
+3709	En motsvarighet länkar upplagor av samma verk. Välj en platsangivelse i ett schema för samma verk.
+3710	En motsvarighet länkar platsangivelser i två olika scheman. Lika etiketter i ett och samma schema avser redan samma textställe.
+3711	Välj en BibTeX-fil (.bib), RIS-fil (.ris) eller CSL JSON-fil (.json).
+3712	Litteraturförteckningen innehåller felaktiga data eller är inte kodad som UTF-8.
+3713	Etiketten kan inte skrivas i det här referensschemat.
+3714	Det valda dokumentet har ett väntande utkast. Tillämpa eller förkasta det innan du citerar, så att platsangivelsen beskriver den citerade texten.
+3715	Schemat kan inte definieras: namnet måste vara vanlig text och prefixet måste lämna etiketterna läsbara.
+3716	Referensschemat är inte längre definierat. Öppna källkoordinaterna igen och försök på nytt.
+3717	Referensschemat är inte längre definierat i det här projektet.
+3718	Referenssystemen har ändrats. Öppna dem igen och försök på nytt.
+3719	Markera källhänvisningens text inom ett enda stycke, utan att dela en tagg.
+3720	Markera texten du vill citera i ett revisionsdokument i läsordningen, utan att dela en tagg.
+3721	Projektets referenssystem använder formatversion {0}, men den här versionen av BookProof läser version {1}. Öppna projektet i en nyare version av BookProof.
+3722	En parallell länkar textställen i två olika verk. Bekräfta i stället en motsvarighet för två scheman i samma verk.
+3723	Den godkända massgranskningen har ändrats. Förhandsgranska dess aktuella omfattning igen.
+3724	Välj en källfil för den här massgranskningen.
+3725	Öppna ett original och en revision innan du granskar en ändring.
+3726	Sessionen ändrades medan skillnaden rättades. Ditt aktuella arbete är bevarat. Jämför igen.
+3727	Ändringen sträcker sig över gränsen mellan XHTML-dokument. Redigera de berörda dokumenten var för sig.
+3728	Ändringen är inaktuell. Jämför igen.
+3729	Ändringen berör bara genererade blockavgränsare. Redigera den omgivande texten i stället.
+3730	Acceptera dessa revisionsbeslut
+3731	+
+3732	Alla typer
+3733	Alla
+3734	Tillagd
+3735	Fotnoter
+3736	Ord som kan saknas
+3737	Tryckta sidbrytningar
+3738	Styckeindelning
+3739	Interpunktion
+3740	Semantisk struktur
+3741	Stil
+3742	Text
+3743	Ändrad
+3744	Motsvarande text har olika blocktaggar. Den semantiska rollen har ändrats, men författarens avsikt måste fortfarande granskas.
+3745	Inbäddad CSS-källkod skiljer sig i samma resurs. Den beräknade visuella effekten kan vara likvärdig.
+3746	En fotnot i revisionen saknar motsvarighet i originalets noter och löptext. Den automatiska parningen måste granskas.
+3747	En fotnot i originalet saknar motsvarighet i revisionens noter och löptext. Den automatiska parningen måste granskas.
+3748	En fotnot har flyttats inom sin fil eller till en annan fil. Dess motsvarighet hittas genom text och referens, och eventuella textändringar i den visas här. Den automatiska parningen måste granskas.
+3749	En fotnot i originalet står i revisionens löptext. Den automatiska parningen måste granskas.
+3750	Löptext i originalet är en fotnot i revisionen. Den automatiska parningen måste granskas.
+3751	Referensen till en parad fotnot står i en annan text.
+3752	Referensen till en parad fotnot har ett annat nummer eller en annan etikett.
+3753	Texten i en parad fotnot skiljer sig.
+3754	Semantiska taggar, språk, roller eller länkmål skiljer sig i motsvarande text. Deras samband och betydelse måste granskas.
+3755	Omfattningen av fet, kursiv, upphöjd eller nedsänkt text skiljer sig i identisk motsvarande text.
+3756	Revisionen har en tryckt sidbrytning utan motsvarighet i originalet. Den automatiska matchningen måste granskas.
+3757	En tryckt sidbrytning i originalet saknar motsvarighet i revisionen. Den automatiska matchningen måste granskas.
+3758	En matchad tryckt sidbrytning står i en annan text: brytningen har flyttats.
+3759	En matchad tryckt sidbrytning har en annan sidetikett.
+3760	Stycken har slagits ihop: motsvarande text går över en styckebrytning i originalet inom ett enda stycke i revisionen. Enbart en resursgräns räknas inte.
+3761	Ett stycke har delats: motsvarande text går över en styckebrytning i revisionen inom ett enda stycke i originalet. Enbart en resursgräns räknas inte.
+3762	Bara interpunktionen skiljer sig i det här ändringsblocket. Det avgör inte vilken version som är rätt.
+3763	Kontrollen av noter eller metadata hittade en skillnad. Den automatiska matchningen och dess betydelse måste granskas.
+3764	Klasser eller inline-deklarationer av stil skiljer sig i motsvarande text. Den beräknade visuella effekten kan vara likvärdig.
+3765	CSS-källkoden skiljer sig. Den beräknade visuella effekten kan vara likvärdig.
+3766	Texten skiljer sig. Orsaken och riktigheten måste granskas.
+3767	Orden förekommer bara på ena sidan. Ett möjligt bortfall är ett automatiskt förslag. Det kan också vara ett avsiktligt tillägg eller en avsiktlig strykning.
+3768	{0} · {1}
+3769	{0} · ändringar: {1}
+3770	{0} · {1} ändring
+3771	 · rad {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevision: {1}
+3774	Ändringsöversikt. {0}
+3775	Välj ett märke för att visa en ändring.
+3776	Inga synliga ändringar i översikten.
+3777	Överst: original. Nederst: revision. Fyllda märken täcker ändrad text. Ihåliga märken är ankare för infogningar eller borttagningar. Konturer binder samman den valda ändringen. Diagonala märken är granskade. Klicka på ett spår för att välja närmaste synliga ändring. Piltangenterna flyttar i jämförelsens ordning, Home/End går till den första/sista ändringen och Retur återgår till den valda ändringen. Täta märken kan överlappa, men med tangentbordet når du varje synlig ändring. Väntande utkast ingår inte.
+3778	{0} / {1} · {2}
+3779	Ändring {0} av {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
+3780	 · sida {0}
+3781	{0} · {1} ¶ {2}
+3782	Väntar på granskning
+3783	Borttagen
+3784	Granskad
+3785	Överhoppad
+3786	Ändringstyp
+3787	Observerad skillnad
+3788	Förslag – måste granskas
+3789	Ändringstyper och belägg
+3790	Skrivskyddad översikt över tillämpade belägg. Ord som kan saknas måste granskas. Ändringar i inline-formatering och CSS-källkod innebär inte i sig ett visuellt fel. Styckebelägg bortser från filgränser. Text och struktur följer den valda jämförelsens omfattning. Anmärkningar om sidor, noter och metadata ingår också. Väntande utkast ingår inte.
+3791	Observationer: {0} · textomfattning: {1}
+3792	Okänd resurs
+3793	Jämförelsen beskriver de aktuella tillämpade källorna.
+3794	Jämförelsen beskriver tillämpade källor. Det finns väntande revisionsutkast som inte har jämförts.
+3795	 · tillämpat / utkast väntar
+3796	Den tillämpade källan har ändrats. Jämförelsen uppdateras vid nästa uppdatering.
+3797	 · inaktuell
+3798	Infogad
+3799	24 ändringar
+3800	8 av 24 granskade
+3801	8 granskade
+3802	Huvudtext
+3803	Huvudtext + fotnoter
+3804	Nästa ändring
+3805	Nästa fil
+3806	Inget textankare
+3807	Inga observationer av den här typen.
+3808	Öppna referens i originalet
+3809	Öppna originalets källkod
+3810	Öppna referens i revisionen
+3811	Öppna revisionens källkod
+3812	Väntande
+3813	Kursiv stil
+3814	Saknat ord
+3815	OCR-rättelse
+3816	Styckebrytning
+3817	Interpunktion
+3818	Föregående ändring
+3819	Föregående fil
+3820	−
+3821	Återställt till originaltexten, skiljer sig inte längre: {0}
+3822	Återställd
+3823	Synliga ändringsblock: {0}; nya beslut: {1}; redan granskade: {2}; filer: {3}; undantagna ändringsblock: {4}.
+3824	Väntande källutkast som inte ingår: {0}. Ångra följer den gemensamma historiken för utkast och revision.
+3825	{0} · synliga ändringsblock: {1} · nya beslut: {2}
+3826	Filer i den här omgången
+3827	Bara ändringsblock i de listade filerna som matchar de aktuella filtren i Ändringar ingår. Omfattningen är oberoende av vad som syns i redigeraren. Acceptera behåller revisionens text och registrerar besluten utan att kopiera källinnehåll. Hela omgången är ett enda tillämpat Ångra-steg. Ångra återställer bara dess beslut och bevarar senare beslut utanför omgången.
+3828	Omfattning: bara de ändringar som är markerade i listan Ändringar och som de aktuella filtren visar.
+3829	Omfattning: synliga ändringsblock förankrade i {0}. Revisionen behålls.
+3830	Förhandsgranska massgranskningens revisionsbeslut
+3831	Omfattning: kön i Ändringar som matchar de aktuella filtren, i alla listade filer.
+3832	Granskning av hela boken
+3833	Granskningsfilter
+3834	Granskad
+3835	Granskade: {0}
+3836	{0} av {1} granskade
+3837	Sök ändringar…
+3838	Sida vid sida
+3839	Överhoppad
+3840	Ändring {0} av {1} · fil {2} av {3}
+3841	Jämför den tillämpade XHTML- och CSS-källkoden rad för rad, skilt från textjämförelsen. Filer paras ihop efter sökväg, och dokument med olika namn följer läsordningen. Radnumren gäller respektive sida.
+3842	{0} · ändringar: {1}
+3843	Ändrad fil
+3844	Filen har inga ändrade rader.
+3845	Källkodsjämförelse
+3846	{0} (bara i revisionen)
+3847	{0} → {1}
+3848	{0} (bara i originalet)
+3849	{0} av {1} ändringar{2}
+3850	Ändring {0} · {1} · {2}
+3851	Rättelse
+3852	Analyserar tillämpade ändringstyper…
+3853	Jämförelsen har ändrats. Öppna ändringstyperna igen innan du navigerar.
+3854	Jämförelseinnehåll: {0} · tillämpade källor
+3855	Jämförelsealternativ
+3856	Jämförelseinnehåll: {0}. Ignorera blanktecken: {1}. Ignorera mjuka bindestreck: {2}. Dold text: {3}. Tillämpade källor, väntande utkast jämförs inte. Aktuell HTML / Hela EPUB styr bara dokumentvyn.
+3857	Jämförelsealternativen uppdaterades · tillämpade källor · utkasten är bevarade
+3858	 · Anpassat
+3859	Textskillnader jämförs nu per {0}. Tillämpade källor och utkast är bevarade.
+3860	tecken
+3861	ord
+3862	Ingår inte
+3863	Fotnoter/slutnoter
+3864	Gruppera ändringar per fil
+3865	Ignorera mjuka bindestreck
+3866	Ignorera mjuka bindestreck (U+00AD) vid textjämförelse. Vanliga bindestreck räknas fortfarande. Mjuka bindestreck i källkoden bevaras.
+3867	Ignorera blanktecken
+3868	Jämför den semantiska textens delar utan blanktecken. Ordgränser, versaler och gemener, interpunktion och siffror räknas fortfarande. Bokens text och blanktecken vid export ändras inte.
+3869	Ta med dold text
+3870	Ta med text som döljs av de CSS- och HTML-regler för synlighet som stöds. Skript och stilkod ingår inte, och resurser körs eller hämtas aldrig.
+3871	Ingår
+3872	Alternativ · All text
+3873	Alternativ · Noter
+3874	Semantisk text
+3875	Källkodsskillnad
+3876	Textinnehåll
+3877	Öppna ett original och en revision för att se ändringstyper.
+3878	Rättelsen tillämpades på revisionen.
+3879	Rättelsen är identisk med revisionen. Boken är oförändrad.
+3880	Originaltexten i ändringsblocket återställdes i revisionen.
+3881	Utför den valda granskningsåtgärden…
+3882	Registrerade revisionsbeslut: {0}; redan granskade: {1}. Ett enda Ångra tar tillbaka alla beslut i omgången.
+3883	De förhandsgranskade ändringsblocken är redan granskade. Inget nytt Ångra-steg lades till.
+3884	Granskningsfilter: {0}; sökning: {1}; textomfattning: {2}.
+3885	ingen
+3886	Jämförelseinnehåll: {0}. Ändringar som visas i den aktuella kön: {1}. Omgången omfattar även ändringar som köfiltren döljer.
+3887	Revisionen behölls och granskningsbeslutet är registrerat.
+3888	Den här revisionsändringen är redan granskad.
+3889	Verifierad manuellt mot PDF-sidan {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Den tidigare PDF-verifieringen är inaktuell för den här ändringen eller dess sammanhang. Verifiera igen när du har kontrollerat skanningen.
+3891	{0}: {1}
+3892	Tillämpad jämförelse · revisionsutkast visas inte
+3893	Ändring {0} · {1} · Tillämpad
+3894	Behåller revisionens text och markerar ändringen som granskad. Inget kopieras åt något håll.
+3895	Tillämpa och nästa
+3896	Skriver den rättade texten i revisionen och går till nästa ändring (rättelse → revision). Originalet ändras aldrig.
+3897	{0} av {1}
+3898	Ändring {0} av {1} · {2} · {3} · {4}
+3899	Markera som väntande
+3900	Markera som granskad

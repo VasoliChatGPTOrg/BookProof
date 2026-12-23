@@ -1,0 +1,300 @@
+2701	Leeg: overgenomen uit de metadata van het boek.
+2702	Afwijkende waardering
+2703	Leeg: overgenomen uit de Calibre-waardering van het boek. Sterren van 0 tot en met 5, bijvoorbeeld 4.5.
+2704	Afwijkende reeks
+2705	Leeg: overgenomen uit de metadata van het boek.
+2706	Afwijkend reeksnummer
+2707	Leeg: overgenomen uit de metadata van het boek.
+2708	Afwijkende tags
+2709	Leeg: overgenomen uit de metadata van het boek.
+2710	Afwijkende titel
+2711	Leeg: overgenomen uit de metadata van het boek.
+2712	Afwijkende titelsortering
+2713	Leeg: overgenomen uit de metadata van het boek.
+2714	Minimale regelhoogte
+2715	Familie met vaste breedte
+2716	Grootte van vaste breedte
+2717	Alinea-afstand verwijderen
+2718	Eerste gedrukte nummer
+2719	Verschuiving oneven/even
+2720	Positieve waarden verschuiven oneven pagina’s naar rechts en even pagina’s naar links.
+2721	uit
+2722	aan
+2723	Afdrukstand
+2724	Min. weesregels
+2725	Extra te verwijderen CSS-eigenschappen
+2726	Profiel van uitvoerapparaat
+2727	Geavanceerd paginanummerschema
+2728	Eén opdracht per regel of tussen puntkomma’s; met # begint een opmerking. Nummering per fysieke pagina: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varianten: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Spiegelen: align = outside, inside of center. Sjablonen mogen ook {{physical}} en {{historical}} gebruiken. Niets in het schema wordt uitgevoerd.
+2729	Nettoformaat
+2730	Uitvoer comprimeren
+2731	Conformiteit van uitvoer
+2732	Doel-DPI van afbeeldingen (0 = origineel)
+2733	JPEG-kwaliteit van aangepaste afbeeldingen
+2734	Hyperlinks behouden
+2735	PDF-overzicht / bladwijzers
+2736	Leesbare tussenliggende opmaakcode
+2737	Getagde PDF
+2738	Voorkeur voor bronomslag
+2739	Indien ingeschakeld, wordt de vervangende afbeelding alleen afgedrukt voor een boek zonder eigen omslagpagina; indien uitgeschakeld, komt die in de plaats van de omslagpagina van het boek.
+2740	Tekengrootten van bron behouden
+2741	Gedrukte index genereren
+2742	Afmetingen van uitvoerapparaat gebruiken
+2743	Voor een PDF die voor een apparaat is bedoeld, niet voor afdrukken op papier.
+2744	Leestekens
+2745	Paginabereik
+2746	Aangepast paginabereik
+2747	De pagina’s van een selectie zoals het voorbeeld ze telt, vanaf 1. 5-9, 12 schrijft de pagina’s 5 tot en met 9 en pagina 12, 20- schrijft pagina 20 en alles daarna, en -4 schrijft de eerste vier pagina’s.
+2748	Wat PDF exporteren schrijft: alle pagina’s, de pagina die het voorbeeld toont of de pagina’s in het aangepaste paginabereik. De indeling en de paginanummers blijven die van de hele afdruk. Bij vellen bestaat de uitvoer uit elk vel met een van de pagina’s, met beide zijden.
+2749	Eerste afbeelding verwijderen
+2750	Opeenvolgende kopniveaus herstellen
+2751	Schreefloze familie
+2752	Scènescheidingen normaliseren
+2753	Vervanging voor scènescheiding
+2754	Schreeffamilie
+2755	Velstand
+2756	Fysiek vel
+2757	Paginagrootte op het vel
+2758	Passend op vel schaalt de pagina’s gelijkmatig, groter of kleiner, zodat ze het gebied vullen dat de printer kan bedrukken. De velweergave en de preflight vermelden de schaal. Bij ware grootte wordt niets geschaald.
+2759	Pagina’s per katern
+2760	Gebruikt door het aangepaste katern: een veelvoud van vier, omdat elk gevouwen vel vier pagina’s bevat.
+2761	Basisgrootte
+2762	Schaal van tekengrootten
+2763	De grootten waaraan de logische lettertypestappen worden gekoppeld.
+2764	Ongenummerde beginpagina’s
+2765	Inline stijlen van bron behouden
+2766	@page-regel
+2767	regel voor p
+2768	regel voor html of body
+2769	Na alinea
+2770	Voor alinea
+2771	Beginplaats voor lezen (XPath)
+2772	Gewijzigd van {0}
+2773	Sluit {0} uit, dat ook is ingeschakeld: de afdruk past geen van beide toe
+2774	Uitdrukkelijk leeg of nul in het profiel; vervangt {0}
+2775	Uit de CSS van het boek ({1}): {0}
+2776	Van het uitvoerapparaat: {0}
+2777	Uit de paginarichting van het boek: {0}
+2778	Overgenomen (standaard {0})
+2779	Wijzigt alleen hoe de interface waarden weergeeft; de afdruk gebruikt dit niet
+2780	Ingesteld in het profiel; vervangt {0} uit de CSS van het boek
+2781	Ingesteld in het profiel; vervangt {0} uit de paginarichting van het boek
+2782	De waarde {0} van het profiel wordt niet geaccepteerd en heeft geen effect. {1}
+2783	Ingesteld in het profiel
+2784	Heeft alleen effect zolang {0} is ingeschakeld
+2785	Heeft alleen effect zolang {0} op “{1}” staat
+2786	Uit de CSS van het boek: {0}, omdat “{1}” is ingeschakeld. De waarde {2} van het profiel geldt niet.
+2787	Van het uitvoerapparaat: {0}, omdat “{1}” is ingeschakeld. De waarde {2} van het profiel geldt niet.
+2788	{0}: {1}. Opgeslagen in het afdrukprofiel; de afdruk van de revisie gebruikt dit.
+2789	Subset van ingesloten lettertypen maken
+2790	Gedetecteerde hoofdstukken opnemen
+2791	Dubbele labels met verschillende doelen toestaan
+2792	Titels uitsluiten (regex)
+2793	XPath voor niveau 1
+2794	XPath voor niveau 2
+2795	XPath voor niveau 3
+2796	Maximumaantal reservekoppelingen in inhoudsopgave
+2797	Bron van inhoudsopgave
+2798	Afdrukbare inhoudsopgave
+2799	Drempel voor reservekoppelingen
+2800	Kop boven inhoudsopgave
+2801	Transliteratie
+2802	Weergave-eenheden
+2803	Afgebroken regels samenvoegen
+2804	Samenvoegfactor voor regels
+2805	Logboekniveau
+2806	Min. weduweregels
+2807	De CSS van het boek vermeldt geen van deze afdrukinstellingen.
+2808	De CSS van het boek vermeldt {0}. Een instelling die niet in het profiel is ingesteld, wordt daaruit overgenomen.
+2809	Stijlbladen die langer zijn dan {1} tekens, tellen niet mee: {0}.
+2810	Inhoud en index
+2811	Omslag en metadata
+2812	CSS en stijlen
+2813	Diagnose
+2814	Lettertypen
+2815	Heuristieken
+2816	Categorie afdrukinstellingen
+2817	Pagina-instelling
+2818	Alinea’s
+2819	PDF-instellingen
+2820	Kop- en voetteksten
+2821	Vel en binding
+2822	Structuurdetectie
+2823	Tekstnormalisatie
+2824	Transformatieregels
+2825	{0} wijzigen
+2826	{0} ({1}): de waarde {2} wordt niet geaccepteerd; daarom wordt de waarde van het veld overgenomen
+2827	{0}: instelling niet ondersteund, ongewijzigd bewaard
+2828	Deze velden hebben hier geen effect en worden bij het exporteren ongewijzigd teruggeschreven. Selecteer een geweigerde waarde om het veld ervan weer te geven; met Enter gaat u ernaartoe.
+2829	Bevindingen in profiel ({0})
+2830	Groep afdrukinstellingen
+2831	Deze categorie behouden als een ander afdruklint wordt geopend
+2832	Alleen gewijzigde instellingen
+2833	Er is geen boek geopend; daarom worden instellingen alleen overgenomen van het apparaat en de standaardwaarden.
+2834	Geen overeenkomende afdrukinstelling.
+2835	De pagina’s van het boek lopen van rechts naar links; daarom wordt het aan de rechterzijde gebonden, tenzij het profiel de zijde instelt.
+2836	Wijziging van afdrukinstelling opnieuw uitvoeren
+2837	Wijziging van afdrukinstelling opnieuw uitvoeren: {0}
+2838	Categorie resetten
+2839	{0} resetten
+2840	Groep resetten
+2841	Transformatieregels in het profiel: {0}. Ze worden bewerkt met de opdrachten voor tekst-, CSS- en HTML-regels (issues #454–#456).
+2842	Afdrukinstelling zoeken
+2843	Opgeslagen in het afdrukprofiel “{0}”. De afdruk van de revisie wordt met deze instellingen opgemaakt, behalve met de instellingen waarvan het veld aangeeft dat de afdruk ze nog niet toepast.
+2844	Wijziging van afdrukinstelling ongedaan maken
+2845	Wijziging van afdrukinstelling ongedaan maken: {0}
+2846	{0}: niet ondersteund, ongewijzigd bewaard
+2847	Posities zonder pagina: {0}.
+2848	De pagina’s worden op {0} % van hun grootte afgedrukt om op het vel te passen.
+2849	Pagina’s in het laatste katern: {0} van {1}.
+2850	Boekdelen
+2851	Pagina-indeling
+2852	Voorbereiding
+2853	Afdrukuitvoer
+2854	Typografie
+2855	Tekstnormalisatie, heuristieken en structuurdetectie worden weer overgenomen.
+2856	Het project gebruikt het bewaarde afdrukprofiel “{0}”.
+2857	Het afdrukprofiel kan niet worden opgeslagen.
+2858	Afdrukprofiel “{0}” is een kopie van het vorige.
+2859	Afdrukprofiel “{0}” is bij uw voorinstellingen bewaard.
+2860	Afdrukprofiel
+2861	Nieuw afdrukprofiel “{0}”: elke instelling wordt overgenomen.
+2862	{0} is niet gewijzigd: {1}
+2863	{0} staat in de inspector voor afdrukinstellingen.
+2864	Profiel “{0}” gebruiken
+2865	Voor: Origineel
+2866	Voor: profiel vóór “{0}”
+2867	De afdruk voor de vergelijking kan niet worden gemaakt: {0}
+2868	{0} heeft het Origineel nodig, of een in dit project gewijzigde afdrukinstelling, om de afdruk mee te vergelijken.
+2869	Er is niets om de afdruk mee te vergelijken: het project heeft geen Origineel en geen eerder profiel.
+2870	De afdrukdiagnose is opgeslagen in {0}.
+2871	De afdrukdiagnose is niet opgeslagen: {0}
+2872	Afdruk opmaken…
+2873	Het boek, de concepten, het afdrukprofiel of de afdrukweergave is gewijzigd. Probeer het opnieuw.
+2874	Waarschuwingen in de preflight: {0}.
+2875	PDF geëxporteerd naar {1}. Pagina’s: {0}.
+2876	PDF geëxporteerd naar {1}. Velzijden: {0}.
+2877	Het afdrukvoorbeeld kan niet worden gemaakt: {0}
+2878	Voor afdrukken is de desktoptoepassing nodig; deze build heeft geen afdrukengine.
+2879	Het afdrukrapport is opgeslagen in {0}.
+2880	Het afdrukrapport is niet opgeslagen: {0}
+2881	{0} is in het afdrukprofiel ingesloten.
+2882	De omslag kan niet worden ingesloten. {0}
+2883	Omslag uit bestand insluiten…
+2884	Afdrukprofiel “{0}” geëxporteerd naar {1}.
+2885	Profielbestand importeren…
+2886	Afdrukprofiel “{0}” geïmporteerd uit {1}.
+2887	{0} kan niet worden geïmporteerd: {1}
+2888	De afdruk past de PDF- en diagnose-instellingen toe die het profiel vermeldt: {0}.
+2889	Printer
+2890	Zijden van het papier
+2891	Papier
+2892	Schaal
+2893	Passend op het papier
+2894	Afdrukken
+2895	Hier is geen printer beschikbaar. PDF exporteren slaat dezelfde afdruk op in een bestand, dat elk programma kan afdrukken.
+2896	Mogelijkheden van de printer opvragen…
+2897	Eén zijde
+2898	Beide zijden, omslaan over de lange zijde
+2899	Beide zijden, omslaan over de korte zijde
+2900	Zoals de pagina’s, {0}
+2901	Het papier in de printer
+2902	De pagina’s, {0}, zijn groter dan het papier en verliezen bij ware grootte hun randen.
+2903	De pagina’s, {0}, zijn kleiner dan het papier en worden in het midden ervan afgedrukt.
+2904	Deze printer laat langs de randen {0} {2} leeg, meer dan de {1} {2} waarop het profiel rekent.
+2905	Deze printer keert het papier niet zelf om en drukt daarom op één zijde af.
+2906	De vorige afdruk wordt nog naar de printer verzonden.
+2907	Niet afgedrukt: {0}
+2908	De afdruk is naar {0} verzonden.
+2909	De afdruk is aan het afdrukvenster van dit apparaat doorgegeven.
+2910	Afdruk opmaken…
+2911	Afdruk verzenden…
+2912	Het opmaken van de afdruk is gestopt. Het begint opnieuw bij de volgende wijziging van het boek of het profiel.
+2913	Geen lettertype heeft een glyph voor “{0}” (U+{1}); op de pagina staat in plaats daarvan een leeg vakje.
+2914	Het profiel vermeldt PDF/UA-1. Daarvoor is de taal van de tekst nodig, maar noch het boek noch het profiel vermeldt een taal; het bestand is getagd, maar claimt PDF/UA-1 niet.
+2915	{0} De afdruk gebruikt dit lettertypebestand van het boek niet en zet de tekst ervan in een vervangend lettertype.
+2916	Het lettertypebestand “{0}” van het boek kan niet worden gebruikt: het is beschadigd, versleuteld of van een type dat BookProof niet ondersteunt. De afdruk zet de tekst ervan in een vervangend lettertype.
+2917	Het lettertypebestand “{0}” van het boek vermeldt geen insluitrechten die BookProof kan lezen. De afdruk gebruikt het zonder te bevestigen dat de licentie insluiten toestaat.
+2918	Het item “{0}” in de inhoudsopgave leidt niet naar een plaats in het afgedrukte boek; het heeft geen pagina.
+2919	Het inhoudsfilter “{0}” is geen bruikbare reguliere expressie; er is geen item weggelaten.
+2920	De paginalabels van de gedrukte inhoudsopgave zijn niet stabiel geworden: de pagina’s bij sommige items kunnen afwijken van de pagina’s waarnaar ze leiden.
+2921	{0} is al Unicode-tekst; de invoercodering {1} wordt er niet op toegepast.
+2922	{0} kan niet als {1} worden gelezen; het wordt afgedrukt volgens de eigen declaratie.
+2923	Het profiel schakelt het insluiten of het maken van subsets van lettertypen uit. De PDF sluit toch subsets van de gebruikte lettertypen in.
+2924	De schaal van tekengrootten moet {0} grootten in punten bevatten, met de kleinste eerst. De standaardschaal wordt gebruikt.
+2925	De voetnoot “{0}” van {1} is hoger dan de voet van een pagina en kan bij het afdrukken niet worden gesplitst; daarom ontbreekt die in de afdruk. Plaats de voetnoten na het hoofdstuk, na het boek of op hun eigen plaats.
+2926	De voetnoot “{0}” in {1} is afgedrukt op PDF-pagina {2}. De eerste verwijzing ernaar staat op PDF-pagina {3}.
+2927	Woordafbreking is ingeschakeld, maar van een deel van de tekst is geen taal opgegeven. Die woorden worden alleen afgebroken waar de tekst zachte afbreekstreepjes bevat.
+2928	Automatische woordafbreking heeft in de onderzochte woorden geen afbreekpunten gevonden voor de taal {0}.
+2929	De index vermeldt de term “{0}” in meerdere items (aantal: {1}); de gedrukte index voegt hun pagina’s samen onder één item.
+2930	De gedrukte index is ingeschakeld, maar het boek markeert geen indexterm; er wordt geen index afgedrukt.
+2931	Het indexitem “{0}” vermeldt een plaats die niet in het afgedrukte boek staat; het heeft daar geen pagina.
+2932	Het indexitem “{0}” verwijst nogmaals naar {1}, dat al door een eerdere vindplaats wordt vermeld; de gedrukte index vermeldt die pagina één keer.
+2933	Het indexitem “{0}” verwijst naar {1}, waar het boek geen indexterm markeert; de gedrukte index laat die pagina weg.
+2934	De paginalabels van de gedrukte index zijn niet stabiel geworden: de pagina’s bij sommige items kunnen afwijken van de pagina’s van hun termen.
+2935	Het boek heeft geen indexsectie; de gedrukte index staat in een eigen document na het laatste, onder de kop die het profiel voor de index opgeeft.
+2936	{0} De afdruk zet tekst in dit geïnstalleerde lettertype, en de engine kan een lettertype dat wordt gebruikt niet uit de PDF weglaten. Kies een ander lettertype voordat u de PDF verspreidt.
+2937	Een PDF vermeldt XMP-metadata alleen met een publicatiedatum; daarom worden deze uitvoervelden niet naar de PDF geschreven: {0}.
+2938	PDF/A staat alleen de metadataschema’s toe die het declareert; daarom worden deze uitvoervelden niet naar de PDF geschreven: {0}.
+2939	De nootverwijzing “{0}” in {1} leidt niet naar een noot in het afgedrukte boek; de koppeling leidt nergens heen.
+2940	De nootverwijzing “{0}” in {1} leidt naar een ID die meerdere elementen van het document hebben (aantal: {2}); de afdruk koppelt naar het eerste ervan.
+2941	De uitvoertaal van het profiel is geen taaltag zoals “sr-Latn”. De taal van het boek wordt gebruikt.
+2942	In het profiel zijn zowel “geen alinea-afstand” als “lege regel tussen alinea’s” ingeschakeld. Ze sluiten elkaar uit; daarom geldt geen van beide.
+2943	De afdruk past de instelling “{0}” niet toe zoals het profiel die vermeldt: deze versie kan dat niet.
+2944	Voor CSS-regels in het afdrukprofiel moeten inline stijlen behouden blijven.
+2945	De heuristieken kunnen {0} niet lezen; het wordt afgedrukt zoals het is geschreven.
+2946	De getypte inspringingen blijven in de afdruk zoals ze zijn geschreven, omdat hun CSS-inspringing niet kan worden ingesteld: {0}
+2947	Heuristische voorstellen die niet sterk genoeg zijn om zonder toezicht op de afdruk toe te passen: {0}; beoordeel ze met Heuristische verwerking.
+2948	Alleen tekstregels in het afdrukprofiel ondersteunen reguliere expressies.
+2949	Afdrukregel {0}
+2950	Afdrukregel {0} is niet toegepast. {1}
+2951	De kop- of voettekst past niet: de marge heeft er op de ingestelde afstand geen ruimte voor, of de tekst is breder dan het tekstgebied.
+2952	De kop- of voettekst vermeldt “{0}”, en dat is geen invulveld; het wordt afgedrukt zoals het is geschreven.
+2953	Verkorte declaraties in {1} die ongewijzigd zijn gebleven, omdat hun waarde niet met zekerheid kan worden gesplitst: {0}.
+2954	Regelhoogten in {1} die niet met de minimale regelhoogte konden worden vergeleken en ongewijzigd zijn gebleven: {0}.
+2955	Verkorte declaraties in {1} die hun kleur behouden: {0}. Het kleurfilter haalt geen kleuren uit verkorte declaraties die het niet uitschrijft.
+2956	{0}, regels {1}
+2957	{0} is niet aan dezelfde stijlbladen gekoppeld als het eerste document; in de afdrukindeling geldt elk stijlblad voor het hele boek.
+2958	De afdrukindeling kan de afbeelding {0} niet tekenen.
+2959	De afdrukindeling kan {0} niet laden; wat ernaar verwijst, wordt zonder dit bestand afgedrukt.
+2960	{0} kan niet worden gedecodeerd met de codering die het opgeeft; het wordt niet afgedrukt.
+2961	{1} heeft inhoud die niet kan worden afgedrukt zoals het boek die bedoelt: <{0}>, {2}×. Vergelijk de afgedrukte pagina’s met het boek.
+2962	Een formule in {0} is breder dan de pagina en wordt afgesneden.
+2963	De tekst “{0}” wordt afgesneden door het kader waarin die staat.
+2964	De afdrukindeling past de attributen {1} van het hoofdelement of het body-element van {0} niet toe.
+2965	De leesvolgorde vermeldt {0}, dat niet in het boek zit; het wordt niet afgedrukt.
+2966	De voorinstelling voor marges “{0}” is onbekend; de pagina’s gebruiken de marges “{1}”.
+2967	De verschuiving voor oneven/even verplaatst de tekst {0:0.#} pt voorbij de snijlijn; die marge wordt als nul afgedrukt.
+2968	Inhoud
+2969	Index
+2970	Noten
+2971	De expressie “{0}” voor het begin van het lezen selecteert geen element; de PDF wordt op de eerste pagina geopend.
+2972	De identiteit van het kalibratieanker is niet eenduidig.
+2973	Voetnoot {0}
+2974	Een niet-numeriek gedrukt label vereist kalibratie.
+2975	De koppeling levert geen positieve fysieke PDF-index op.
+2976	Voor het doorlopen van de projectie is een document vereist.
+2977	De identiteit van de bronmarkering is niet eenduidig.
+2978	De bronmarkering ontbreekt.
+2979	Noot zonder verwijzing {0}
+2980	Een bewaarde projectbijlage is in conflict met een huidig item: {0}
+2981	De annotaties zijn intussen gewijzigd; probeer het opnieuw.
+2982	Pas concepten toe of verwerp ze voordat u een boek vervangt.
+2983	Pas de concepten van {0} toe of verwerp ze voordat u Ongedaan maken of Opnieuw voor vastgelegde wijzigingen gebruikt.
+2984	De buffer hoort bij een andere sessie.
+2985	Sla een compatibiliteitskopie op met een andere bestandsnaam. Het oorspronkelijke project is tegen overschrijven beveiligd.
+2986	Herstel ongeldige bronconcepten voordat u deze inhoud bewerkt.
+2987	Conceptconflict in {0}; laad het concept opnieuw of verwerp het.
+2988	De conceptgeschiedenis komt niet meer overeen met de bron.
+2989	{0} heeft een ongeldig concept. Herstel of verwerp het voordat de Revisie wordt gewijzigd; geldige concepten worden samen met de wijziging vastgelegd.
+2990	De inkt is intussen gewijzigd; probeer het opnieuw.
+2991	Ongeldig projectmanifest.
+2992	Ongeldige werkruimte-instellingen; de standaardweergaven zijn hersteld.
+2993	Ontbrekend boek: {0}
+2994	Aan die kant is er geen boek om te verwijderen.
+2995	Geen BookProof-project.
+2996	Open eerst een boek.
+2997	Open eerst een EPUB voor de revisie.
+2998	Open eerst een revisie.
+2999	De revisie, de concepten of het profiel is gewijzigd. Bekijk het voorbeeld van de optimalisatie opnieuw.
+3000	Het vergelijkingsbereik van het project wordt niet ondersteund. Het project is niet geopend of gewijzigd.

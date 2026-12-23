@@ -1,0 +1,300 @@
+4501	Vidigo
+4502	Paĝomarkiloj
+4503	Estas neniuj modifitaj malnetoj.
+4504	Eksporto blokita de eraroj de validokontrolo. Malfermu Validokontrolo por trarigardi la aplikitan revizion.
+4505	Validokontrolo malsukcesis. Rulu Validokontrolo post korekto de la profilo/enigo: {0}
+4506	Vido
+4507	Atendu, ĝis la aktuala skribo de dosiero finiĝos.
+4508	Atendu, ĝis la eksporto de la EPUB finiĝos.
+4509	Atendu, ĝis la konservo de la projekto finiĝos.
+4510	Atendu, ĝis la eksporto de la raporto finiĝos.
+4511	Atendu, ĝis la eksporto de la stilbiblioteko finiĝos.
+4512	Ĉi tiu eldono de BookProof ne inkluzivas tiun laborspacon.
+4513	La projekto ŝanĝiĝis, dum la konfirmo estis malfermita. Ripetu la operacion.
+4514	Aŭtomata aranĝo de paneloj
+4515	Aŭtomata aranĝo de paneloj restaŭrita · uzu Paneloj aŭ Serĉi komandojn por montri ilon
+4516	Egaligi fontkolumnojn
+4517	Panelo de libroesplorilo
+4518	Libroskemo refreŝigita laŭ la aktualaj malnetoj
+4519	Panelo Ŝanĝoj
+4520	Faldi aŭ malfaldi rubandon
+4521	Kompara reĝimo
+4522	Panelo Korekto
+4523	Forĵeti aktivan malneton
+4524	Fiksi, malfiksi, alpingli aŭ kaŝi laborspacajn ilojn
+4525	Redakta reĝimo
+4526	Panelo Trovi en EPUB
+4527	Iri al eraro, kiu blokas Konservi aŭ Eksporti
+4528	Kaŝi Inspektilon
+4529	Panelo Inspektilo
+4530	Ŝargi konservitan aranĝon de la laborspaco Kompari
+4531	Ŝargi konservitan aranĝon de la laborspaco Redakti
+4532	Ŝargi konservitan aranĝon de la triopa PDF-laborspaco
+4533	Neniu aktiva redakto de malneto por refari; apliku/forĵetu malnetojn, antaŭ ol refari aplikitan transakcion.
+4534	Neniu aktiva redakto de malneto por malfari; apliku/forĵetu malnetojn, antaŭ ol malfari aplikitan transakcion.
+4535	Malfermu libran fonton, antaŭ ol uzi aŭ konservi aranĝon de laborspaco.
+4536	Malfermu EPUB por uzi la aranĝon Redakti.
+4537	Malfermu la fontojn originalo, revizio kaj PDF por la triopa PDF-aranĝo.
+4538	Panelo de PDF-alĝustigo
+4539	Refari aktivan malneton aŭ aplikitan transakcion
+4540	Refreŝigi libroskemon
+4541	Restarigi defaŭltan aranĝon de aktuala laborspaco
+4542	Regrandigi fontkolumnojn per klavaro
+4543	Forigi aktualan EPUB-fonton
+4544	Forigi originalan OCR-fonton
+4545	Konservi aktualan laborspacan aranĝon en ĉi tiu projekto
+4546	Unue montru almenaŭ du fontkolumnojn.
+4547	La aktiva rimedo havas neniun malneton por forĵeti.
+4548	Triopa PDF-komparo
+4549	Duopa komparo
+4550	Malfari aktivan malneton aŭ aplikitan transakcion
+4551	Panelo Validokontrolo
+4552	Defaŭlta aranĝo restaŭrita: {0} · konservitaj lokoj retenitaj
+4553	 (defaŭlta)
+4554	Aranĝo {0}{1} ŝargita · malnetoj kaj legopozicioj retenitaj
+4555	Aranĝo {0} konservita en ĉi tiu projekto · uzu Konservi projekton por daŭre reteni ĝin
+4556	Aranĝo “{0}” ŝargita; malnetoj kaj legopozicioj retenitaj
+4557	 (konservita)
+4558	Ne eblis skribi la aranĝojn en viajn preferojn; nenio estis ŝanĝita
+4559	Aranĝo “{0}” ne plu estas konservita
+4560	Aranĝo “{0}” konservita kun viaj preferoj
+4561	Konservitaj aranĝoj ĝisdatigitaj: {0}
+4562	Propraj laborspacoj ĝisdatigitaj: {0}
+4563	Finado de skribo de dosiero antaŭ fermo…
+4564	Skribo de dosiero okazas. Novaj redaktoj restas nekonservitaj.
+4565	Atendu, ĝis la ŝanĝo de la dokumento finiĝos.
+4566	Refreŝigi skemon
+4567	Forigita el la projekto: {0}; konservu por reteni la ŝanĝon.
+4568	La originalo forlasas la projekton kune kun sia paĝokalibro, kaj la komparo kaj ĝiaj trarigardaj decidoj ne plu validas. La revizio kaj la originala dosiero sur la disko restas neŝanĝitaj.
+4569	La revizio forlasas la projekton kune kun sia redakta historio, kaj la komparo kaj ĝiaj trarigardaj decidoj ne plu validas. La originalo kaj la EPUB-dosiero sur la disko restas neŝanĝitaj; unue eksportu aŭ konservu por reteni redaktojn.
+4570	Forĵetataj neaplikitaj malnetoj de la revizio: {0}.
+4571	Atendu la skribon de la dosiero, antaŭ ol anstataŭigi libron.
+4572	Redaktado de EPUB · loka traktado
+4573	Aplikaĵa menuo
+4574	Unue konservu aŭ malfermu projekton.
+4575	La historio ŝanĝiĝis, dum ĝia superrigardo estis malfermita. Remalfermu ĝin, antaŭ ol elekti paŝon.
+4576	La restaŭra versio estas difektita kaj ne estas restaŭrebla.
+4577	Hela etoso
+4578	Malhela etoso
+4579	Grafito
+4580	Varme hela
+4581	Sistema etoso
+4582	Baskuligi malhelan dokumentpaperon
+4583	Lingvo de interfaco: Sistemo
+4584	Lingvo de interfaco: English
+4585	Lingvo de interfaco: Srpski (latinica)
+4586	Lingvo de interfaco: Српски (ћирилица)
+4587	{0}: redakto de malneto {1} · komuna historio de Kodo/Dezajno · aplikita libro neŝanĝita
+4588	Refarita
+4589	Malfarita
+4590	Faldi rubandon
+4591	{0} ({1})
+4592	Malfaldi rubandon
+4593	Ne eblis plenumi {0}: {1}
+4594	Neatendita eraro interrompis {0}. Diagnoza raporto estis konservita en {1}.
+4595	Neatendita eraro interrompis {0}. Ne eblis konservi la diagnozan raporton.
+4596	Restarigi aranĝon
+4597	Administri aranĝojn…
+4598	Administri laborspacojn…
+4599	Konservi aktualan aranĝon…
+4600	Importi laborspacon…
+4601	Eksporti laborspacon…
+4602	Adapti laborspacon kaj rubandon…
+4603	Malnetoj ŝanĝiĝis, dum la listo estis malfermita. Remalfermu ĝin, antaŭ ol elekti agon.
+4604	Nuligi la rulatajn operaciojn
+4605	Rulataj operacioj nuligitaj · la laborspaco retenas la rezultojn, kiujn ĝi montras
+4606	{0} (+{1})
+4607	Permesiloj kaj avizoj de BookProof
+4608	Mia laborspaco
+4609	Laborspaco {0} eksportita al {1}.
+4610	Tiu laborspaco ne plu estas konservita.
+4611	Kompari
+4612	Kopii
+4613	Eltondi
+4614	EPUB
+4615	Redakti
+4616	Dosiero
+4617	Elekti ĉion
+4618	Fonto
+4619	Laborspaco
+4620	Elekti lingvon de interfaco…
+4621	Serĉi laŭ propra aŭ angla nomo
+4622	Sistemo ({0})
+4623	{0} · montras la interfacon en {1}, ne en propra traduko
+4624	{0} · ĉi tiu aparato havas neniun tiparon por ĉi tiu skribo
+4625	Neniu disponebla lingvo havas ĉi tiun nomon.
+4626	La ŝanĝo validas tuj. La libro, ĝia lingvo kaj viaj malnetoj restas tiaj, kiaj ili estas.
+4627	La ligilo “{0}” nomas rimedon aŭ fragmenton, kiu ne estas en la libro.
+4628	Rompita ligilo
+4629	Ne eblas trovi la precizan markon en la fonto; la purigo estis nuligita.
+4630	Elektu XHTML-elementon aŭ la aktualan XHTML-dokumenton.
+4631	Elektu Lingvokodo, Heredi aŭ Nekonata lingvo.
+4632	Purigo ŝanĝus la tekstan enhavon; la fonto estis retenita.
+4633	CSS-stilkontrolo
+4634	La ID “{0}” jam estas uzata en ĉi tiu dokumento.
+4635	Duobla ID
+4636	Ne eblis sekure formatigi la CSS. La fonto estis retenita.
+4637	Formatigo ŝanĝus la XML-enhavon; la fonto estis retenita.
+4638	Heredi lingvon
+4639	Redakto de lingvo postulas unu radikon de XHTML-dokumento.
+4640	{0} ĉe fontpozicio {1}
+4641	Elektu tekston ene de unu subtenata alineo. Lasu ekzistantajn paĝomarkilojn, notoligilojn kaj kompletajn elementojn kun ID ekster la anstataŭigota intervalo.
+4642	Forigi malplenan class-atributon (atributaj selektiloj povas ŝanĝiĝi)
+4643	Forigi ripetitajn klasnomojn (selektiloj laŭ preciza valoro povas ŝanĝiĝi)
+4644	Renomi {0} al {1} (semantika emfazo; CSS-selektiloj povas ŝanĝiĝi)
+4645	Difini lingvon
+4646	Formatigi atributojn de markoj
+4647	La aktiva profilo ne permesas ambaŭ lingvajn atributojn ĉe ĉi tiu elemento. Heredi povas forigi ekzistantajn lingvajn atributojn.
+4648	La celo de la dokumenta lingvo estas malaktuala.
+4649	La lingva celo ne plu disponeblas.
+4650	La fonto ŝanĝiĝis. Remalfermu la lingvan dialogon por la aktuala celo.
+4651	Nekonata CSS-eco “{0}”.
+4652	Atributo permesata de la aktiva profilo; enigu ĝian valoron eksplicite
+4653	Nomo de atributo
+4654	Valoro de {0}
+4655	Klaso el la aktiva profilo, libro aŭ stilfolio
+4656	Ferma marko
+4657	Regulo per @
+4658	CSS-regulo per @; kompletigu eksplicite ĝiajn enkondukon kaj blokon
+4659	Elemento permesata de la aktiva profilo
+4660	ID uzata en la libro
+4661	CSS-eco
+4662	CSS-eco aŭ propra eco; enigu ĝian valoron eksplicite
+4663	Loka rimedo
+4664	Selektilo
+4665	Ŝlosilvorto, kiun ĉi tiu eco akceptas
+4666	Propra eco
+4667	Propra eco deklarita en la stilfolioj de la libro
+4668	XHTML-marko; kompletigu eksplicite la ceteran sintakson de la marko
+4669	Nomo de elemento
+4670	ID en la aktuala rimedo
+4671	Loka EPUB-rimedo aŭ fragmenta celo
+4672	Neuzata ID en la aktuala rimedo
+4673	Atributo, kiun ĉi tiu formato difinas por la elemento; enigu ĝian valoron eksplicite
+4674	Elemento, kiun ĉi tiu formato permesas ĉi tie; kompletigu eksplicite la ceteran sintakson de la marko
+4675	Valoro, kiun ĉi tiu formato difinas por la atributo
+4676	CSS-bloko
+4677	Aldoni atributon
+4678	Validas por ĉi tiu celo kaj ĝiaj posteuloj en ĉi tiu dosiero. La lingvo de la EPUB-pakaĵo kaj la aliaj dosieroj restas neŝanĝitaj.
+4679	Apliki atributojn
+4680	Apliki lingvon al celo
+4681	Apliki al celo
+4682	Ŝanĝu, forigu aŭ aldonu atributojn, kiujn la aktiva profilo permesas. Ŝanĝita ID estas ĝisdatigata en ĉiu ligilo kaj ID-referenco al ĝi; ankoraŭ uzatan ID ne eblas forigi, kaj ID-oj restas unikaj. Apliki aplikas neaplikitajn malnetojn kune kun ĉi tiu ŝanĝo kiel unu paŝon, kiun Malfari nuligas.
+4683	Atributoj de <{0}>
+4684	Lingvokodo laŭ BCP 47
+4685	Elektu lingvan agordon.
+4686	Purigi HTML · trarigardu, antaŭ ol ŝanĝi la malneton
+4687	Konverti b/i al semantikaj strong/em
+4688	Lingvo de aktuala HTML-dokumento
+4689	Aktuala HTML-dosiero
+4690	Aktuala XHTML-fonto
+4691	Mankas sufiĉaj indikoj por sugesti lingvon.
+4692	{0} ({1}) · {2}
+4693	Elektu pli longan tekstoparton por identigi lingvon.
+4694	La elektaĵo enhavas pli ol unu skribsistemon.
+4695	Meza certeco
+4696	Alta certeco
+4697	Atributoj de elemento
+4698	 #{0}
+4699	Lingvo de elemento
+4700	Elemento <{0}>
+4701	La ekzistantaj lang kaj xml:lang ne kongruas; apliko de lingvokodo donas al ambaŭ la elektitan valoron.
+4702	Heredi de la patro
+4703	Heredita XHTML-lingvo: {0}
+4704	Lingvoj de la enhavo
+4705	{0} · tekstaj intervaloj: {1}
+4706	Deklarita ĉe elemento
+4707	La enhavo uzas plurajn lingvojn.
+4708	Metadatumoj de EPUB-pakaĵo · {0}
+4709	{0} · Fontpozicio {1} · Longo {2} · {3}
+4710	Lingva agordo
+4711	Lingvokodo
+4712	Eraro de lingva validokontrolo
+4713	Valoro
+4714	neniu deklarita
+4715	Antaŭrigardi Purigi HTML
+4716	Proponataj redaktoj: {0} · tekstaj nodoj neŝanĝitaj · neniuj elementoj forigitaj aŭ reordigitaj. Class-atributoj kaj emfazaj markoj povas ŝanĝi la kongruon de CSS-selektiloj, la semantikon por alirebleco kaj la aspekton. Trarigardu la precizan fonton sube. La aplikita EPUB restas neŝanĝita ĝis Apliki malnetojn.
+4717	Proponata XHTML-fonto
+4718	Forigi
+4719	Forigi malplenajn class-atributojn
+4720	Forigi {0}
+4721	Forigi ripetitajn klasnomojn
+4722	Forigi la lingvajn atributojn de ĉi tiu celo kaj uzi ĝian hereditan lingvon.
+4723	Lingvoj de libro
+4724	Detekti lingvon
+4725	Serba (cirila)
+4726	Serba (latina)
+4727	Difini kaj lang kaj xml:lang ĉe ĉi tiu celo. La uskleco de la lingvokodo estas normaligata.
+4728	Fari ambaŭ lingvajn atributojn malplenaj, eksplicite markante la lingvon de ĉi tiu celo kiel nekonatan.
+4729	{0}{1} · fonto {2}:{3}
+4730	Trarigardu la ŝanĝojn, antaŭ ol apliki. Prozo en dokumentoj kun stiloj de la aŭtoro kaj alia enhavo sentema al blankspacoj restas sendifekta.
+4731	Opcioj de fonta formatigo
+4732	Rompi longajn fontliniojn
+4733	Deŝovi per taboj
+4734	Preferata linilarĝo en kolumnoj
+4735	{0} (redaktoj: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	La aktiva profilo ne permesas lingvajn atributojn ĉi tie. Heredi povas forigi ilin.
+4738	nekonata
+4739	Nekonata lingvo (malplenaj atributoj)
+4740	Uzi antaŭrigardon kiel malneton
+4741	Kunliverita gramatiko de fonto mankas: {0}
+4742	Klaku por elekti fontlinion. Supren/Malsupren, Page Up/Page Down, Home kaj End navigas inter linioj. La mapo ne estas mapo de presitaj paĝoj nek de PDF.
+4743	Faldi fontfaldaĵojn
+4744	Kopii elektitan fonton
+4745	Malfaldi fontfaldaĵojn
+4746	Faldado
+4747	Iri al kongrua XML-marko
+4748	 · nurlega
+4749	Elekti fonton de rimedo
+4750	Faldado/kongruigo de la fonto ne disponeblas: {0}
+4751	Atributoj…
+4752	Antaŭrigardi Purigi HTML…
+4753	Kompletigi XHTML…
+4754	Lingvo de aktuala HTML-dokumento…
+4755	Lingvo de elemento…
+4756	Trovi en aktuala fonto…
+4757	{0} · {1}: {2}
+4758	Formatigi fontajn atributojn
+4759	Iri al linio kaj kolumno…
+4760	Iri al kongrua CSS-krampo
+4761	Malfermi lokan referencon
+4762	{0} · {1} · superrigardo de fonto · linioj: {2} · linio de kursoro: {3}
+4763	Renomi entenantan elementon…
+4764	Anstataŭigi en aktuala fonto…
+4765	Baskuligi aktualan faldaĵon
+4766	Elvolvi entenantan enlinian elementon
+4767	Envolvi elektaĵon…
+4768	 · sintaksa eraro ĉe linio {0}
+4769	Alglui
+4770	Adapti al cela stilo
+4771	Algluomaniero
+4772	Simpla teksto
+4773	Antaŭrigardo de teksto en tondujo
+4774	Simpla teksto uzas la stilon de la alineo. Subtenata formatigo retenas semantikan emfazon kaj sekurajn eksterajn ligilojn. Adapto al la celo retenas la aktualan enlinian stilon. Skriptoj, eventoj, enkorpigitaj objektoj, ID-oj el la tondujo kaj importita CSS estas forigataj. Algluu en unu alineon; ekzistantaj paĝomarkiloj, notoligiloj kaj ID-oj restas protektitaj.
+4775	Subtenata formatigo
+4776	Renomi elementon
+4777	Renomu la elementon, kiu enhavas la fontan elektaĵon. Enliniaj markoj povas fariĝi aliaj subtenataj enliniaj markoj; alineoj kaj intertitoloj povas fariĝi aliaj markoj de alineo/intertitolo. ID-oj kaj ĉiuj atributoj estas retenataj. La kongruo de CSS-selektiloj kaj la semantiko povas ŝanĝiĝi.
+4778	Renomi fontan elementon
+4779	Envolvi elektaĵon
+4780	Envolvu kompletan frazan enhavon ene de la XHTML-korpo. Teksto kaj ekzistanta markado estas retenataj. La nova semantika marko povas ŝanĝi la stilon.
+4781	Envolvi fontan elektaĵon
+4782	XHTML-marko
+4783	Post
+4784	Post · {0}
+4785	Antaŭ
+4786	Antaŭ · {0}
+4787	Kongruoj: {0} · dosieroj: {1} · Antaŭ / Post · laŭlitera anstataŭaĵo (sen anstataŭigo per regula esprimo)\nLa ŝanĝoj restas malnetoj de fontoj. Malfari anstataŭigon restaŭras ĉi tiun tutan aron; Apliki malnetojn aplikas ĝin.
+4788	Antaŭrigardi anstataŭigon
+4789	Anstataŭigi ĉiujn postulas kompletajn rezultojn sen tranĉo, preterlasitaj rimedoj kaj kongruoj, kiuj transiras dosierojn aŭ ne estas lokigeblaj. Malvastigu la serĉon kaj reprovu.
+4790	Anstataŭigitaj kongruoj: {0}, en malnetaj dosieroj de la revizio: {1} · Malfari anstataŭigon restaŭras la aron
+4791	Ara anstataŭigo malfarita · aliaj malnetoj retenitaj
+4792	Rulu Trovi en la aktuala seanco, antaŭ ol anstataŭigi.
+4793	Purigaj redaktoj metitaj en la aktivan malneton: {0} · {1} nuligas ĉi tiun redakton
+4794	Kolektado de lokaj XHTML-sugestoj…
+4795	Aktuala HTML-dokumento
+4796	Redakto de lingvo nuligita.
+4797	La lingva celo ŝanĝiĝis; elektu la aktualan celon kaj reprovu.
+4798	Lingvo ĝisdatigita en la aktiva malneto: {0} · Malfari restaŭras ĝin
+4799	{0} · lokaj sugestoj: {1}{2} · Enter/Tab enmetas, Escape nuligas
+4800	Neniuj purigaj ŝanĝoj elektitaj

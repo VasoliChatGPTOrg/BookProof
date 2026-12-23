@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Næste synlige ændring ({0})
+3903	Ingen valgt ændring
+3904	Afventer
+3905	Forrige synlige ændring ({0})
+3906	Kopierer originalens tekst til revisionen (original → revision); originalen ændres aldrig.
+3907	Gendan original
+3908	Gennemgået
+3909	Sammenkæd rulning i Kode og Design
+3910	Sammenkæd visningerne i denne kilde. Begge positioner bevares, når indstillingen ændres.
+3911	Synkroniser
+3912	{0} · {1}. {2}
+3913	Synkroniser nu justerer ud fra den aktive rude. Udeladte ruder forbliver uafhængige.
+3914	Låst
+3915	Manuel
+3916	Synkroniser nu
+3917	Juster de valgte kilder ud fra den aktive rude.
+3918	Indstillinger for synkronisering
+3919	A=A
+3920	Ændringer: {0} · lokal behandling
+3921	Den valgte ændring har ikke længere et entydigt anker i originalen. Vælg en aktuel ændring.
+3922	De valgte kilder følger automatisk navigationen i hinanden.
+3923	Positionerne er uafhængige indtil Synkroniser nu.
+3924	Synkronisering: {0} · {1}
+3925	Synkroniseringsgruppe: {0} · udeladte ruder forbliver uafhængige
+3926	Synkroniserede ruder glider til den førende rudes tekststed.
+3927	Synkroniserede ruder viser straks den førende rudes tekststed.
+3928	{0} / {1} gennemgået
+3929	Vælg en .json-fil som destination for rapporten om sammenligningen.
+3930	Rapporten om sammenligningen skal have en anden sti end originalen, revisionen, PDF'en og projektet.
+3931	Sammenligningen blev ændret, mens du valgte destination; eksporter gennemgangsrapporten igen.
+3932	Gennemgangsrapport eksporteret. Forskelle: {0} ({1} uafklaret, {2} gennemgået, {3} sprunget over, {4} gendannet).
+3933	Forskellige kildefiler: {0}.
+3934	XHTML- og CSS-kildeteksterne er identiske.
+3935	Ændring 1 af 24 · OCR-rettelse
+3936	Byt om på tekstruderne
+3937	Anvend rettelse og gå til næste
+3938	Sammenlign fodnoter og slutnoter
+3939	Sammenlign hovedtekst
+3940	Sammenlign hovedtekst og fodnoter
+3941	Første synlige ændring
+3942	Sidste synlige ændring
+3943	Ingen ændringer svarer til de aktuelle filtre.
+3944	Åbn en original og en revision for at sammenligne indhold.
+3945	Gendan originalens tekst for den valgte ændring
+3946	Vælg først en synlig ændring.
+3947	Slå gruppering af ændringer efter fil til/fra
+3948	Slå Ignorer bløde bindestreger til/fra i sammenligningen
+3949	Slå Ignorer mellemrum til/fra i sammenligningen
+3950	Slå Medtag skjult tekst til/fra i sammenligningen
+3951	Skift status for gennemgået
+3952	Sammenlign XHTML- og CSS-kildetekster
+3953	Åbn en original og en revision for at sammenligne deres kildetekster.
+3954	Accepter revisionen for den valgte ændring
+3955	Accepter synlige ændringsblokke i den valgte fil…
+3956	Accepter den synlige kø Ændringer…
+3957	Vælg en synlig ændring med en kildefil, før du forhåndsviser dette omfang.
+3958	Anvend den afventende rettelse, eller gendan revisionens tekst, før du accepterer et batch.
+3959	Sammenligningen eller batchets omfang er ændret. Åbn forhåndsvisningen af batchet igen.
+3960	Tekstenhed
+3961	Bekræft ændring
+3962	Rediger manuelt
+3963	Spring ændring over
+3964	Markér som uafklaret
+3965	Valgte ændringer
+3966	Gennemgå valgte ændringer
+3967	Rapport om sammenligning
+3968	Ændring {0} er sprunget over; den er stadig ikke gennemgået, og bøgerne er uændrede.
+3969	Den valgte ændring har ingen beslutning, der kan ryddes.
+3970	Ændring {0} er igen uafklaret; bøgerne beholder alle redigeringer.
+3971	Vælg en eller flere ændringer på listen Ændringer; Ctrl eller Shift føjer til valget.
+3972	Åbn begge bøger, og lad sammenligningen blive færdig, før du eksporterer gennemgangsrapporten.
+3973	Ensartet typografi
+3974	Åbn Sammenlign for at bruge ensartet typografi i begge Design-ruder.
+3975	Vælg en .bpworkspace-fil til arbejdsområdet.
+3976	{0} ({1})
+3977	Arbejdsområdefilen kan ikke læses.
+3978	Arbejdsområdefilen er på mere end {0} tegn.
+3979	Arbejdsområdefilen skal have en anden sti end de åbne kilder.
+3980	Der kan højst gemmes {0} tilpassede arbejdsområder.
+3981	Arbejdsområdefiler af version {0} understøttes ikke.
+3982	Arbejdsområdet angiver {0} mere end én gang.
+3983	Posten ”{0}” i arbejdsområdet er ikke gyldig.
+3984	Arbejdsområdet viser ingen båndfaner.
+3985	Arbejdsområdet åbner med fanen ”{0}”, som det ikke viser.
+3986	Arbejdsområdets layout hører ikke til dets slags arbejde.
+3987	Et arbejdsområde, en båndfane eller en gruppe skal have et navn på højst {0} tegn.
+3988	Anvend kladder
+3989	Rens HTML
+3990	Fortløbende
+3991	Mørkt dokumentpapir
+3992	Kassér kladde
+3993	Hele EPUB'en
+3994	Fodnote
+3995	HTML
+3996	Billede
+3997	Link
+3998	Præsentation
+3999	Korrektur
+4000	Tilpas kildekolonner…
+4001	Lineal
+4002	Størrelse
+4003	Struktur
+4004	Tabel
+4005	Profil
+4006	Indholdspost
+4007	Referencer
+4008	Hyperlink
+4009	Rediger CSS
+4010	Hele bogen
+4011	Kildeomfang
+4012	Anvend valgte
+4013	Anvend alle
+4014	Rediger indhold
+4015	Læserækkefølge
+4016	Bogens sprog
+4017	Omslag
+4018	Identifikatorer
+4019	Pakke
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Eksporter rapport
+4024	Kontrolomfang
+4025	Kontroller
+4026	Markeringens sprog
+4027	Tilføj ord
+4028	Ignorer
+4029	Erstatningslister…
+4030	Autokorrektur
+4031	Ret OCR-fejl
+4032	Normaliser typografi
+4033	Oprydning
+4034	Muligheder…
+4035	Tekstoprydning
+4036	Forrige problem
+4037	Næste problem
+4038	Fund
+4039	Problemer
+4040	Alvorlighed
+4041	Profiler
+4042	EPUBCheck
+4043	Alle problemer
+4044	OCR
+4045	Problemfilter
+4046	Sideopdelt
+4047	Blokgrænser
+4048	Direkte formatering
+4049	OCR-forskelle
+4050	Søgepanel
+4051	Søg
+4052	Flere paneler
+4053	Redigering
+4054	Kilderedigering
+4055	Korrekturlæsning
+4056	Fuld sammenligning
+4057	Forvalgt layout
+4058	Indsæt række
+4059	Slet række
+4060	Indsæt kolonne
+4061	Slet kolonne
+4062	Rækker og kolonner
+4063	Celleegenskaber
+4064	Celler
+4065	Overskriftsrække
+4066	Tabelegenskaber
+4067	Erstat billede
+4068	Alt-tekst
+4069	Layout
+4070	Gå til reference
+4071	Omnummerer
+4072	Rediger reference
+4073	Rediger link
+4074	Åbn mål
+4075	Anvend kladde
+4076	Find i kildetekst
+4077	Kildehenvisninger
+4078	Opdater
+4079	Billedtekster og indeks
+4080	Markér indekspost
+4081	Zotero
+4082	Tilslut
+4083	Opdater poster
+4084	Web-API
+4085	Opdater Zoteros web-API
+4086	Afbryd Zoteros web-API
+4087	Start sammenligning
+4088	Layouter til arbejdsområder
+4089	{0} · aktuelt
+4090	Trevejssammenligning
+4091	Arbejdsområder
+4092	{0} · aktuelt
+4093	Arbejdsområde: {0}. Layout: {1}.
+4094	Tilføj henvisning
+4095	Litteraturliste
+4096	Indstillinger for litteraturliste
+4097	Henvisningsstil
+4098	Rediger henvisning
+4099	Tilknyt eksisterende
+4100	Fjern tilknytning
+4101	Zotero-bibliotek
+4102	Føj til indeks
+4103	Tilføj kolonne efter
+4104	Tilføj kolonne før
+4105	Tilføj række over
+4106	Tilføj række under
+4107	Ankeret bliver et linkmål i {0}. Dets ID skal være unikt i dette dokument; den omgivende tekst og andre ID'er ændres ikke.
+4108	Anker-ID
+4109	Anvend fodnote
+4110	Anvend billede
+4111	Anvend sidemærke
+4112	Vælg et billede i denne bog
+4113	Første række: {0}
+4114	Brug første række som kolonneoverskrifter
+4115	Rækker: {0} × kolonner: {1}
+4116	Den markerede tekst linker til det valgte mål med en relativ intern reference; selve teksten ændres ikke.
+4117	Mål
+4118	{0} — {1}
+4119	Slet tabelkolonne
+4120	Slet tabelrække
+4121	Rediger billedtekst
+4122	Rediger tabeltekst
+4123	Tilbagelinkets betegnelse
+4124	Fodnotetekst
+4125	Opret eller rediger notereference, notetekst og gensidige tilbagelinks samlet. Gyldige afventende kladder anvendes først som et særskilt trin, der kan fortrydes. Eksisterende inline-formatering og ID'er bevares.
+4126	Numrene følger læserækkefølgen; en note, der refereres til flere gange, beholder ét nummer, og dens tilbagelinks viser det. Fravælg en række for at beholde dens betegnelse. Symboler uden cifre ændres aldrig.
+4127	{0}: {1} → {2} (tilbagelinks: {3})
+4128	Nummererede referencer i læserækkefølgen: {0}; betegnelser, der ændres: {1}.
+4129	Referencens betegnelse
+4130	Reference: {0} · Note: {1} · Indgående referencer: {2}
+4131	Alternativ tekst (tom for et dekorativt billede)
+4132	Beskrivelse (title)
+4133	Vælg et eksisterende billede, eller importer en PNG-, JPEG-, GIF- eller WebP-fil. Angiv alternativ tekst, eventuelle mål og en beskrivelse i title. Billeder, der allerede er registreret, bruger den fælles kladde og fortrydelseshistorik.
+4134	Højde i pixel (tom for automatisk)
+4135	Når du importerer eller registrerer et billede, opdateres EPUB-manifestet, og gyldige afventende kladder anvendes som et særskilt kontrolpunkt, der kan fortrydes. Ugyldige kladder blokerer importen og forbliver intakte.
+4136	Bredde i pixel (tom for automatisk)
+4137	Importer billedfil
+4138	Indekset i {0} har allerede dette ord med et antal stedsangivelser på {1}; denne forekomst bliver den næste.
+4139	Der tilføjes en ny post for dette ord i indekset i {0}.
+4140	Indeksord
+4141	Indsæt
+4142	Indsæt tabel
+4143	Indsæt reference
+4144	Indsæt eller rediger fodnote
+4145	Indsæt eller rediger billede
+4146	Indsæt eller rediger sidemærke
+4147	Indsæt eller rediger tabel
+4148	Bogen har ingen overskrifter, figurer, tabeller eller ankre med et unikt ID.
+4149	Indsæt et tomt semantisk mærke uden at tilføje mellemrum eller synlig tekst. Rediger dets trykte betegnelse og unikke XML-ID. Lokale XML-links til et omdøbt ID opdateres samtidig; gyldige kladder udgør et særskilt trin, der kan fortrydes.
+4150	Mærkets ID (XML-navn)
+4151	Trykt sidebetegnelse
+4152	Den aktive valideringsprofil tillader ikke de elementer eller attributter, som denne fodnote kræver.
+4153	Den aktive valideringsprofil tillader ikke billedelementer med attributter for kilde og alternativ tekst.
+4154	Den aktive profil tillader ikke de elementer eller attributter, som dette sidemærke kræver.
+4155	Omnummerer
+4156	Anker
+4157	Krydshenvisning
+4158	Billedjustering
+4159	Indekspost
+4160	Flet celler
+4161	Omnummerer fodnoter
+4162	Opdel celle
+4163	Tabel fra udklipsholder
+4164	Tabeltekst
+4165	Kolonner
+4166	Rækker, kolonner, overskrifter og tabeltekster bruger den fælles kladdes fortrydelseshistorik. Indhold i flettede celler, rækkegrupper og tilknytninger til overskrifter bevares dér, hvor der stadig er celler. Når en række eller kolonne slettes, fjernes de celler, den ikke deler med andre. Strukturer, der ikke understøttes, er stadig tilgængelige i Kode.
+4167	Brug første række som kolonneoverskrifter
+4168	Placer tekstmarkøren i et afsnit eller en overskrift. En ny semantisk XHTML-tabel indsættes efter det.
+4169	Tabelhandling
+4170	Rækker
+4171	Tabel · rækker: {0}, kolonner: {1}; den valgte celle begynder i række {2}, kolonne {3}.
+4172	Slå tabellens overskriftskolonne til/fra
+4173	Slå tabellens overskriftsrække til/fra
+4174	Eksisterende ID-mål i aktuelle kladder
+4175	Indsæt eller rediger link
+4176	Vælg et eksisterende ID, eller angiv en lokal reference i bogen eller en http-, https-, mailto- eller tel-URL. Interne mål valideres mod de aktuelle kladder. Ændringer bruger den fælles kladde og fortrydelseshistorik.
+4177	Linkreference
+4178	#eksisterende-id, kapitel.xhtml#eksisterende-id eller https://example.com
+4179	Den aktive valideringsprofil tillader ikke nye eller ændrede links. Du kan fjerne et eksisterende link og bevare dets tekst og forfatterens attributter.
+4180	Fjern link
+4181	Slutnoten er indsat; dens tekst står i {0}.
+4182	Fodnotens kontekst blev ændret, mens editoren var åben. Dine nyere redigeringer er bevaret.
+4183	Fodnotens reference, tekst og tilbagelinks er opdateret.
+4184	”{0}” er føjet til indekset i {1}.
+4185	Indekset i {1} er genereret igen. Poster: {0}.
+4186	Poster, som indekset i {1} kommer til at indeholde: {0}. Markerede forekomster, der tilføjes: {2}; stedsangivelser uden forekomst, der fjernes: {3}.
+4187	{0}  ({1})
+4188	Gå til sted
+4189	Denne post peger ikke på noget markeret sted. Den bevares, som den er skrevet.
+4190	Indeks
+4191	Dette sted kan ikke findes i den aktuelle kladde til {0}. Ret eller anvend kladden.
+4192	Markerede steder
+4193	Læser indekset…
+4194	Indekset i {1} er opdateret. Poster: {0}.
+4195	Indeksposter
+4196	Bogen har ingen markerede indeksord. Markér først ord med Markér indekspost.
+4197	Vil du fjerne reference {0}? Det er den sidste reference til noten, så noteteksten i {1} slettes også: ”{2}”. Fortryd gendanner begge dele.
+4198	Vil du fjerne reference {0} og dens tilbagelink? Noteteksten bevares til de øvrige referencer: {1}.
+4199	Indsæt indeks
+4200	Den aktive valideringsprofil tillader ikke det ønskede billedelement eller dets attributter.

@@ -1,0 +1,300 @@
+4501	Vis
+4502	Sidemærker
+4503	Der er ingen ændrede kladder.
+4504	Eksporten er blokeret af valideringsfejl. Åbn Validering for at gennemgå den anvendte revision.
+4505	Valideringen mislykkedes. Kør Validering, når profilen/inputtet er rettet: {0}
+4506	Visning
+4507	Vent, til den aktuelle fil er skrevet.
+4508	Vent, til EPUB-eksporten er færdig.
+4509	Vent, til projektet er gemt.
+4510	Vent, til rapporteksporten er færdig.
+4511	Vent, til eksporten af stilbiblioteket er færdig.
+4512	Denne udgave omfatter ikke det arbejdsområde.
+4513	Projektet blev ændret, mens bekræftelsen var åben. Gentag handlingen.
+4514	Automatisk panellayout
+4515	Automatisk panellayout er gendannet · brug Paneler eller Søg efter kommandoer for at vise et værktøj
+4516	Udlign kildekolonner
+4517	Panelet Bogstifinder
+4518	Bogens disposition er opdateret ud fra de aktuelle kladder
+4519	Panelet Ændringer
+4520	Skjul eller vis bånd
+4521	Sammenligningstilstand
+4522	Panelet Rettelse
+4523	Kassér aktiv kladde
+4524	Fastgør, frigør, fastlås eller skjul arbejdsområdets værktøjer
+4525	Redigeringstilstand
+4526	Panelet Find i EPUB
+4527	Gå til den fejl, der blokerer Gem eller Eksporter
+4528	Skjul Inspektør
+4529	Panelet Inspektør
+4530	Indlæs gemt layout for Sammenlign
+4531	Indlæs gemt layout for Rediger
+4532	Indlæs gemt layout for trevejsvisning med PDF
+4533	Der er ingen redigering i den aktive kladde at gentage; anvend/kassér kladder, før du gentager en anvendt transaktion.
+4534	Der er ingen redigering i den aktive kladde at fortryde; anvend/kassér kladder, før du fortryder en anvendt transaktion.
+4535	Åbn en bogkilde, før du bruger eller gemmer et layout for arbejdsområdet.
+4536	Åbn en EPUB for at bruge layoutet Rediger.
+4537	Åbn original, revision og PDF for at bruge trevejslayoutet med PDF.
+4538	Panelet PDF-justering
+4539	Gentag i aktiv kladde eller anvendt transaktion
+4540	Opdater bogens disposition
+4541	Nulstil arbejdsområdets layout til standard
+4542	Tilpas kildekolonner med tastaturet
+4543	Fjern aktuel EPUB-kilde
+4544	Fjern original OCR-kilde
+4545	Gem arbejdsområdets layout i dette projekt
+4546	Vis først mindst to kildekolonner.
+4547	Den aktive ressource har ingen kladde at kassere.
+4548	Trevejssammenligning med PDF
+4549	Tovejssammenligning
+4550	Fortryd i aktiv kladde eller anvendt transaktion
+4551	Panelet Validering
+4552	Standardlayoutet for {0} er gendannet · gemte layouter er bevaret
+4553	 (standard)
+4554	Layoutet {0}{1} er indlæst · kladder og læsepositioner er bevaret
+4555	Layoutet {0} er lagt i dette projekt · gem projektet for at beholde det
+4556	Layoutet ”{0}” er indlæst; kladder og læsepositioner er bevaret
+4557	 (gemt)
+4558	Layouterne kunne ikke skrives til dine indstillinger; intet blev ændret
+4559	Layoutet ”{0}” er ikke længere gemt
+4560	Layoutet ”{0}” er gemt sammen med dine indstillinger
+4561	Gemte layouter opdateret: {0}
+4562	Egne arbejdsområder opdateret: {0}
+4563	Skriver filen færdig, før der lukkes…
+4564	En fil er ved at blive skrevet. Nye redigeringer er stadig ikke gemt.
+4565	Vent, til dokumentændringen er færdig.
+4566	Opdater disposition
+4567	Fjernet fra projektet: {0}; gem for at beholde ændringen.
+4568	Originalen fjernes fra projektet sammen med sin sidekalibrering, og sammenligningen og dens gennemgåede beslutninger gælder ikke længere. Revisionen og originalfilen på disken er uændrede.
+4569	Revisionen fjernes fra projektet sammen med sin redigeringshistorik, og sammenligningen og dens gennemgåede beslutninger gælder ikke længere. Originalen og EPUB-filen på disken er uændrede; eksporter eller gem først for at beholde redigeringerne.
+4570	Ikke-anvendte kladder i revisionen, der kasseres: {0}.
+4571	Vent, til filen er skrevet, før du erstatter en bog.
+4572	Redigerer EPUB · lokal behandling
+4573	Programmenu
+4574	Gem eller åbn først et projekt.
+4575	Historikken blev ændret, mens oversigten var åben. Åbn den igen, før du vælger et trin.
+4576	Gendannelsesversionen er beskadiget og kan ikke gendannes.
+4577	Lyst tema
+4578	Mørkt tema
+4579	Grafit
+4580	Varmt lys
+4581	Systemets tema
+4582	Slå mørkt dokumentpapir til/fra
+4583	Grænsefladens sprog: System
+4584	Grænsefladens sprog: English
+4585	Grænsefladens sprog: Srpski (latinica)
+4586	Grænsefladens sprog: Српски (ћирилица)
+4587	{0}: kladderedigering i {1} · fælles historik for Kode/Design · den anvendte bog er uændret
+4588	Gentaget
+4589	Fortrudt
+4590	Skjul bånd
+4591	{0} ({1})
+4592	Vis bånd
+4593	{0} kunne ikke gennemføres: {1}
+4594	En uventet fejl afbrød {0}. En fejlrapport er gemt i {1}.
+4595	En uventet fejl afbrød {0}. Fejlrapporten kunne ikke gemmes.
+4596	Nulstil layout
+4597	Administrer layouter…
+4598	Administrer arbejdsområder…
+4599	Gem aktuelt layout…
+4600	Importer arbejdsområde…
+4601	Eksporter arbejdsområde…
+4602	Tilpas arbejdsområde og bånd…
+4603	Kladder blev ændret, mens listen var åben. Åbn den igen, før du vælger en handling.
+4604	Annuller de igangværende handlinger
+4605	De igangværende handlinger er annulleret · arbejdsområdet beholder de viste resultater
+4606	{0} (+{1})
+4607	Licenser og meddelelser for BookProof
+4608	Mit arbejdsområde
+4609	Arbejdsområdet {0} er eksporteret til {1}.
+4610	Det arbejdsområde er ikke længere gemt.
+4611	Sammenlign
+4612	Kopier
+4613	Klip
+4614	EPUB
+4615	Rediger
+4616	Fil
+4617	Markér alt
+4618	Kilde
+4619	Arbejdsområde
+4620	Vælg grænsefladens sprog…
+4621	Søg efter eget eller engelsk navn
+4622	System ({0})
+4623	{0} · viser grænsefladen på {1}, ikke i en egen oversættelse
+4624	{0} · denne enhed har ingen skrifttype til dette skriftsystem
+4625	Intet tilgængeligt sprog har dette navn.
+4626	Ændringen gælder med det samme. Bogen, dens sprog og dine kladder forbliver, som de er.
+4627	Linket ”{0}” henviser til en ressource eller et fragment, der ikke findes i bogen.
+4628	Brudt link
+4629	Det nøjagtige kildetag kan ikke findes; oprydningen blev annulleret.
+4630	Vælg et XHTML-element eller det aktuelle XHTML-dokument.
+4631	Vælg Tag, Nedarv eller Ukendt sprog.
+4632	Oprydningen ville ændre tekstindholdet; kildeteksten er bevaret.
+4633	CSS-lint
+4634	ID'et ”{0}” bruges allerede i dette dokument.
+4635	Dobbelt ID
+4636	CSS'en kunne ikke formateres sikkert. Kildeteksten er bevaret.
+4637	Formateringen ville ændre XML-indholdet; kildeteksten er bevaret.
+4638	Nedarv sprog
+4639	Sprogredigering kræver ét rodelement i XHTML-dokumentet.
+4640	{0} ved position {1} i kildeteksten
+4641	Markér tekst inden for ét understøttet afsnit. Hold eksisterende sidemærker, notelinks og hele elementer med ID uden for det område, der erstattes.
+4642	Fjern tom class-attribut (attributselektorer kan ændre sig)
+4643	Fjern gentagne klassenavne (selektorer med eksakt værdi kan ændre sig)
+4644	Omdøb {0} til {1} (semantisk fremhævelse; CSS-selektorer kan ændre sig)
+4645	Angiv sprog
+4646	Formater taggets attributter
+4647	Den aktive profil tillader ikke begge sprogattributter på dette element. Nedarv kan fjerne eksisterende sprogattributter.
+4648	Målet for dokumentsproget er forældet.
+4649	Sprogmålet er ikke længere tilgængeligt.
+4650	Kildeteksten er ændret. Åbn sprogdialogboksen igen for det aktuelle mål.
+4651	Ukendt CSS-egenskab ”{0}”.
+4652	Attribut, som den aktive profil tillader; angiv selv værdien
+4653	Attributnavn
+4654	Værdi for {0}
+4655	Klasse fra den aktive profil, bogen eller stilarket
+4656	Sluttag
+4657	At-regel
+4658	CSS at-regel; skriv selv dens indledning og blok færdig
+4659	Element, som den aktive profil tillader
+4660	ID, der bruges i bogen
+4661	CSS-egenskab
+4662	CSS-egenskab eller brugerdefineret egenskab; angiv selv værdien
+4663	Lokal ressource
+4664	Selektor
+4665	Nøgleord, som denne egenskab accepterer
+4666	Brugerdefineret egenskab
+4667	Brugerdefineret egenskab, der er erklæret i bogens stilark
+4668	XHTML-tagnavn; skriv selv resten af tagget færdigt
+4669	Elementnavn
+4670	ID i den aktuelle ressource
+4671	Lokal EPUB-ressource eller fragment som mål
+4672	Ubrugt ID i den aktuelle ressource
+4673	Attribut, som formatet definerer for elementet; angiv selv værdien
+4674	Element, som formatet tillader her; skriv selv resten af tagget færdigt
+4675	Værdi, som formatet definerer for attributten
+4676	CSS-blok
+4677	Tilføj attribut
+4678	Gælder for dette mål og dets underelementer i denne fil. EPUB-pakkens sprog og andre filer er uændrede.
+4679	Anvend attributter
+4680	Anvend sprog på mål
+4681	Anvend på mål
+4682	Ret, fjern eller tilføj attributter, som den aktive profil tillader. Et ændret ID opdateres i alle links og ID-referencer til det; et ID, der stadig er i brug, kan ikke fjernes, og ID'er forbliver unikke. Afventende kladder anvendes sammen med denne ændring som ét trin, der kan fortrydes.
+4683	Attributter for <{0}>
+4684	BCP 47-sprogtag
+4685	Vælg en sprogindstilling.
+4686	Rens HTML · gennemgå, før kladden ændres
+4687	Konverter b/i til semantisk strong/em
+4688	Det aktuelle HTML-dokuments sprog
+4689	Aktuel HTML-fil
+4690	Aktuel XHTML-kildetekst
+4691	Der er ikke belæg nok til at foreslå et sprog.
+4692	{0} ({1}) · {2}
+4693	Markér et længere tekststykke for at bestemme sproget.
+4694	Markeringen indeholder mere end ét skriftsystem.
+4695	Middel sikkerhed
+4696	Høj sikkerhed
+4697	Elementets attributter
+4698	 #{0}
+4699	Elementets sprog
+4700	Element <{0}>
+4701	De eksisterende værdier i lang og xml:lang er forskellige; når du anvender et tag, får begge den valgte værdi.
+4702	Nedarv fra overordnet
+4703	Nedarvet XHTML-sprog: {0}
+4704	Indholdets sprog
+4705	{0} · tekstområder: {1}
+4706	Erklæret på elementet
+4707	Indholdet bruger flere sprog.
+4708	EPUB-pakkens metadata · {0}
+4709	{0} · Position i kildetekst {1} · Længde {2} · {3}
+4710	Sprogindstilling
+4711	Sprogtag
+4712	Fejl ved validering af sprog
+4713	Værdi
+4714	intet erklæret
+4715	Forhåndsvis Rens HTML
+4716	Foreslåede redigeringer: {0} · tekstnoder er uændrede · ingen elementer fjernes eller flyttes. Class-attributter og tags til fremhævelse kan ændre, hvad CSS rammer, samt tilgængelighedens semantik og udseendet. Gennemgå den nøjagtige kildetekst nedenfor. Den anvendte EPUB er uændret, indtil du vælger Anvend kladder.
+4717	Foreslået XHTML-kildetekst
+4718	Fjern
+4719	Fjern tomme class-attributter
+4720	Fjern {0}
+4721	Fjern gentagne klassenavne
+4722	Fjern dette måls sprogattributter, og brug dets nedarvede sprog.
+4723	Bogens sprog
+4724	Registrer sprog
+4725	Serbisk (kyrillisk)
+4726	Serbisk (latinsk)
+4727	Angiv både lang og xml:lang på dette mål. Store og små bogstaver i sprogtagget normaliseres.
+4728	Sæt begge sprogattributter til tom, så målets sprog udtrykkeligt er markeret som ukendt.
+4729	{0}{1} · kildetekst {2}:{3}
+4730	Gennemgå ændringerne, før de anvendes. Prosa i dokumenter med forfatterens stile og andet indhold, hvor mellemrum har betydning, forbliver intakt.
+4731	Indstillinger for formatering af kildetekst
+4732	Bryd lange linjer i kildeteksten
+4733	Indryk med tabulatorer
+4734	Foretrukken linjebredde i kolonner
+4735	{0} (redigeringer: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Den aktive profil tillader ikke sprogattributter her. Nedarv kan fjerne dem.
+4738	ukendt
+4739	Ukendt sprog (tomme attributter)
+4740	Brug forhåndsvisning som kladde
+4741	Den medfølgende grammatik for kildetekst mangler: {0}
+4742	Klik for at vælge en linje i kildeteksten. Pil op/ned, Page Up/Page Down, Home og End flytter mellem linjer. Kortet viser hverken trykte sider eller PDF-sider.
+4743	Fold kildetekst sammen
+4744	Kopier markeret kildetekst
+4745	Fold kildetekst ud
+4746	Foldning
+4747	Gå til tilhørende XML-tag
+4748	 · skrivebeskyttet
+4749	Vælg ressourcens kildetekst
+4750	Foldning/matchning i kildeteksten er ikke tilgængelig: {0}
+4751	Attributter…
+4752	Forhåndsvis Rens HTML…
+4753	Fuldfør XHTML…
+4754	Det aktuelle HTML-dokuments sprog…
+4755	Elementets sprog…
+4756	Find i aktuel kildetekst…
+4757	{0} · {1}: {2}
+4758	Formater kildetekstens attributter
+4759	Gå til linje og kolonne…
+4760	Gå til tilhørende CSS-parentes
+4761	Åbn lokal reference
+4762	{0} · {1} · oversigt over kildetekst · linjer: {2} · tekstmarkør på linje {3}
+4763	Omdøb omgivende element…
+4764	Erstat i aktuel kildetekst…
+4765	Fold aktuelt område sammen/ud
+4766	Fjern omgivende inline-element
+4767	Omslut markering…
+4768	 · syntaksfejl på linje {0}
+4769	Sæt ind
+4770	Tilpas til målets stil
+4771	Indsætningsmåde
+4772	Ren tekst
+4773	Forhåndsvisning af tekst fra udklipsholder
+4774	Ren tekst bruger afsnitsstilen. Understøttet formatering bevarer semantisk fremhævelse og sikre eksterne links. Tilpasning til målet bevarer den aktuelle inline-stil. Scripts, hændelser, indlejrede objekter, ID'er fra udklipsholderen og importeret CSS fjernes. Sæt ind i ét afsnit; eksisterende sidemærker, notelinks og ID'er er beskyttet.
+4775	Understøttet formatering
+4776	Omdøb element
+4777	Omdøb det element, der omgiver markeringen i kildeteksten. Inline-tags kan blive til andre understøttede inline-tags; afsnit og overskrifter kan blive til andre afsnits- eller overskriftstags. ID'er og alle attributter bevares. Semantikken, og hvad CSS rammer, kan ændre sig.
+4778	Omdøb element i kildetekst
+4779	Omslut markering
+4780	Omslut helt løbende indhold i XHTML-dokumentets body. Tekst og eksisterende kode bevares. Det nye semantiske tag kan ændre udseendet.
+4781	Omslut markering i kildetekst
+4782	XHTML-tag
+4783	Efter
+4784	Efter · {0}
+4785	Før
+4786	Før · {0}
+4787	Forekomster: {0} · filer: {1} · Før / Efter · bogstavelig erstatningstekst (ingen regex-erstatning)\nÆndringerne forbliver kildekladder. Fortryd erstatning gendanner hele batchet; Anvend kladder overfører det til revisionen.
+4788	Forhåndsvis erstatning
+4789	Erstat alle kræver komplette resultater uden afkortning, udeladte ressourcer eller forekomster, der går på tværs af filer eller ikke kan placeres. Indsnævr søgningen, og prøv igen.
+4790	Erstattede forekomster: {0} · kladdefiler i revisionen: {1} · Fortryd erstatning gendanner batchet
+4791	Erstatningsbatchet er fortrudt · andre kladder er bevaret
+4792	Kør Find i den aktuelle session, før du erstatter.
+4793	Oprydningsændringer lagt i den aktive kladde: {0} · {1} fortryder denne redigering
+4794	Samler lokale XHTML-forslag…
+4795	Aktuelt HTML-dokument
+4796	Sprogredigeringen er annulleret.
+4797	Sprogmålet er ændret; vælg det aktuelle mål, og prøv igen.
+4798	{0}: sproget er opdateret i den aktive kladde · Fortryd gendanner det
+4799	{0} · lokale forslag: {1}{2} · Enter/Tab indsætter, Escape annullerer
+4800	Ingen oprydningsændringer er valgt

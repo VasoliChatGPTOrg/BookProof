@@ -1,0 +1,300 @@
+4201	Den aktive valideringsprofil tillader ikke ankerelementer og href-attributter.
+4202	Den aktive valideringsprofil tillader ikke de tabelelementer eller attributter, som denne kommando kræver.
+4203	Den aktive valideringsprofil tillader ikke dette element til billed- eller tabeltekst.
+4204	Denne figur eller tabel har flere billed- eller tabeltekster. Ret dens XHTML, før du redigerer teksten.
+4205	Vælg en billedressource i den indlæste bog.
+4206	Udklipsholderen indeholder ingen tabel eller tabulatorsepareret tekst.
+4207	Den kopierede tabel har flettede celler; kopier en tabel uden celler, der spænder over flere rækker eller kolonner.
+4208	Rediger sidemærkets metadata
+4209	Billedmål skal være positive hele antal pixel eller være tomme for automatisk størrelse.
+4210	Et importeret billede må ikke overskride ressourcegrænsen på 64 MiB.
+4211	Vælg et PNG-, JPEG-, GIF- eller WebP-billede.
+4212	Placer tekstmarkøren i et afsnit i brødteksten eller en overskrift. Den nye tabel indsættes efter denne blok.
+4213	Markér ét eksisterende link for at redigere det, eller markér løbende tekst uden links. Indlejrede og overlappende links understøttes ikke.
+4214	Placer én tekstmarkør i brødteksten, eller vælg et eksisterende sidemærke.
+4215	Revisionen eller dens kladder blev ændret, mens sidemærket blev forberedt. Prøv igen med den aktuelle kildetekst.
+4216	Mærkets ID skal være unikt i dets XHTML-dokument.
+4217	Angiv et gyldigt XML-navn uden mellemrum som mærkets ID.
+4218	Angiv den trykte sidebetegnelse.
+4219	Den aktive valideringsprofil tillader ikke denne redigering af sidemærket.
+4220	Vælg en figur eller tabel for at redigere dens billed- eller tabeltekst.
+4221	Markér den tekst, der skal linkes, eller placer tekstmarkøren i et eksisterende link.
+4222	Placer tekstmarkøren i en celle, der spænder over flere rækker eller kolonner, for at opdele den.
+4223	Placer først tekstmarkøren i én tabelcelle.
+4224	Markér tekst hen over to eller flere celler i samme tabel for at flette dem.
+4225	Vælg positive tabelmål inden for de understøttede grænser for rækker, kolonner og celler, og placer tekstmarkøren uden at markere tekst.
+4226	De valgte celler har forskellig overskriftstype, scope eller forskellige overskriftsreferencer; tabellen blev ikke ændret.
+4227	Fletning kræver et rektangel af hele celler i samme rækkegruppe; tabellen blev ikke ændret.
+4228	En tabel skal have mindst én række og én kolonne.
+4229	Tabellens struktur af rækker, kolonner eller flettede celler er ufuldstændig eller understøttes ikke. Rediger den i Kode, før du bruger tabelkommandoer.
+4230	Bogen har ingen figur med billedtekst.
+4231	Opdater kildebillede
+4232	Opdater kildelink
+4233	Kildeteksten, markeringen, målkladderne eller profilen er ændret. Åbn linkeditoren igen for det aktuelle indhold.
+4234	Linket er opdateret i den aktive kladde. Fortryd gendanner den tidligere kode.
+4235	Kildeteksten, markeringen, ressourcerne eller valideringsprofilen er ændret. Åbn billededitoren igen for det aktuelle indhold.
+4236	Billede og manifest er opdateret i én transaktion. Fortryd gendanner kildens forrige kontrolpunkt.
+4237	Billedets attributter er opdateret i den aktive kladde. Fortryd gendanner den tidligere kode.
+4238	Tabellen er opdateret i den aktive kladde. Fortryd gendanner dens tidligere indhold og struktur.
+4239	Kildeteksten, markeringen eller valideringsprofilen er ændret. Åbn tabeleditoren igen for det aktuelle indhold.
+4240	Billedjusteringen er anvendt.
+4241	Krydshenvisningen til {0} er føjet til kladden.
+4242	Billed- eller tabelteksten er anvendt.
+4243	Bogen har ingen figur med billedtekst, så der er intet at vise på en liste.
+4244	Figurer med billedtekst, der vises i læserækkefølge: {0}.
+4245	Figurer med billedtekst, der vises i læserækkefølge: {0}. Uden unik identifikator og derfor uden link: {1}.
+4246	{0}. {1}  ({2})
+4247	Figurlisten er genereret. Figurer: {0}.
+4248	Sidemærkets kontekst blev ændret, mens editoren var åben. Dine nyere redigeringer er bevaret.
+4249	Sidemærket er opdateret; tekst og ordmellemrum er bevaret.
+4250	Kildeteksten eller tekstmarkøren blev ændret, mens ankeret fik navn; intet blev indsat.
+4251	Ankeret {0} er indsat i kladden; links kan nu pege på det.
+4252	Fodnotereferencen er fjernet.
+4253	Fodnoter omnummereret. Dokumenter: {0}.
+4254	Fjern fodnote
+4255	Vil du slette den valgte tabel med dens rækker og tabeltekst?
+4256	Listestrukturen er opdateret i den fælles kladde og kan fortrydes; vælg Anvend for at overføre den til revisionen.
+4257	Åbn den scannede PDF, og kalibrer dens sider, før du bruger en PDF-side til et mærke.
+4258	PDF-side {0} har ingen kalibreret trykt betegnelse; kalibrer den, før du indsætter et mærke ud fra den.
+4259	Flere trykte betegnelser svarer til PDF-side {0}; vælg i stedet betegnelsen i mærkeeditoren.
+4260	Vil du fjerne det valgte billede fra dette dokument? Billedfilen bliver i bogen.
+4261	Slet tabel
+4262	Indsæt billedtekst
+4263	Figurliste
+4264	Fjern billede
+4265	Det valgte billede er fjernet
+4266	Den valgte tabel er slettet
+4267	Der er indsat et tematisk skift i kladden; Fortryd fjerner det sammen med en eventuel opdeling af afsnittet.
+4268	Punktopstilling
+4269	Nummereret liste
+4270	Indryk listepunkter
+4271	Ryk listepunkter ud
+4272	Slutnote
+4273	Tematisk skift
+4274	Forøg trykt sidetal automatisk
+4275	Brug PDF-side til mærke
+4276	Zoom for aktiv kilde
+4277	Bogens indhold behandles lokalt
+4278	Beregnet forhåndsvisning
+4279	Kaskade
+4280	Fastgør nederst
+4281	Fastgør til venstre
+4282	Fastgør til højre
+4283	Fastgjorte værktøjer kræver kontrolindhold.
+4284	Træk for at flytte denne fane; træk uden for arbejdsområdet for at frigøre den.
+4285	Frigør i eget vindue
+4286	Skjul panel
+4287	Skjul panel (åbn igen fra Visning)
+4288	DOM
+4289	Ugyldigt eller dobbelt statuselement {0}.
+4290	Lokal behandling
+4291	Flyt, frigør eller skjul panel
+4292	Ingen valgt ændring.
+4293	Muligheder ▾
+4294	Muligheder for panelet {0}
+4295	Beregnet CSS fra forfatteren for markeringen, før læserens skrifttype og zoom tilsidesætter den. Blandet betyder, at de markerede afsnit har forskellige værdier.
+4296	Fastlås panel
+4297	Udskriv
+4298	Læsning, redigering, sammenligning, validering og PDF-gengivelse behandler bogens indhold lokalt.
+4299	Nulstil zoom
+4300	✓ Gemt
+4301	Vælg et afsnit
+4302	Vælg et afsnit for at undersøge dets struktur.
+4303	Vælg et afsnit for at undersøge det eller give det en stil.
+4304	Semantik
+4305	Forhåndsvisning af design · ingen boghandlinger · lokal behandling
+4306	Kladder: {0}
+4307	Problemer: {0}
+4308	Zoom ind
+4309	Zoom ud
+4310	Tilføj gruppe
+4311	Tilføj fane
+4312	Anvend alle kildekladder
+4313	Kommandoer
+4314	Kommandostørrelse
+4315	Kun ikon
+4316	Stor
+4317	Lille
+4318	Tilpas arbejdsområde og bånd
+4319	Beslut senere
+4320	Kassér alle versioner
+4321	Et kladdemærke betyder, at ændringer i kildeteksten endnu ikke er anvendt. Anvend overfører alle revisionens afventende kladder, også CSS og inaktive faner, efter validering. Gem skriver projektet; Eksporter skriver en kopi af revisionen. Projektet gemmes ikke, når en kladde anvendes.
+4322	Åbne kilder i revisionen
+4323	syntaksfejl
+4324	ingen syntaksfejl
+4325	Dupliker
+4326	Historik
+4327	ingen afventende kladde
+4328	{0} · {1} · Fortryd: {2} · Gentag: {3}
+4329	Aktiv kildekladde: {0}
+4330	Intet tilgængeligt trin i historikken.
+4331	kladde med syntaksfejl
+4332	Den anvendte historik er blokeret af uafklarede kladder.
+4333	Kode og Design deler kladdehistorik for den aktive kilde. Revisionens anvendte transaktioner deler én begrænset historik for Fortryd og Gentag, som omfatter rettelser, erstatninger og strukturændringer. Afklar alle afventende kladder, før du går gennem den anvendte historik.
+4334	Anvendt transaktion i revisionen
+4335	tilgængelig
+4336	ikke tilgængelig
+4337	Transaktioner i revisionen: {0} Fortryd, {1} Gentag · bevaret: {2:0.0} MiB · fjernede ældre kontrolpunkter: {3}.
+4338	kladde uden syntaksfejl
+4339	Layoutets navn
+4340	Layoutet husker paneler, størrelser og kildevisninger. Det gemmes sammen med dine indstillinger og kan bruges i alle projekter.
+4341	Et gemt layout har dette navn. Hvis du gemmer, erstattes det.
+4342	Dette er navnet på et indbygget layout. Vælg et andet navn.
+4343	Et andet gemt layout har dette navn.
+4344	Navnet er for langt.
+4345	Omdøb, kopier eller slet dine gemte layouter. Indbyggede layouter kan ikke ændres.
+4346	Administrer layouter
+4347	Administrer arbejdsområder
+4348	Omdøb, kopier eller slet dine egne arbejdsområder. Indbyggede arbejdsområder kan ikke ændres.
+4349	Flyt tidligere
+4350	Flyt senere
+4351	Ny gruppe
+4352	Ny fane
+4353	Ingen afventende kladder. Anvendte ændringer i projektet skal måske stadig gemmes.
+4354	Der er endnu ingen gemte layouter. Brug Gem aktuelt layout for at tilføje et.
+4355	Du har endnu ingen egne arbejdsområder. Brug Tilpas arbejdsområde og bånd for at oprette et.
+4356	Ingen syntaksfejl fundet. Kladden skal stadig anvendes, og den aktive valideringsprofil skal tillade den.
+4357	Åbn valgt kladde
+4358	{0} · {1} · {2}:{3}
+4359	Afventende kladder: {0} · med syntaksfejl: {1}
+4360	Afventende kladder
+4361	Placer i valgt gruppe
+4362	Projektet er gemt
+4363	Projektet har ændringer, der ikke er gemt.
+4364	Gendan arbejde, der ikke er gemt
+4365	BookProof sluttede uden at lukke dette arbejde. Vælg en version for at åbne den som arbejde, der ikke er gemt; gendannelsen gemmer ikke projektet, og det skrives stadig kun, når du selv vælger Gem.
+4366	{0:g} · {1} · kladder: {2} · ugyldige: {3}
+4367	Gendannelsesversioner
+4368	Gentag
+4369	Omdøb layoutet ”{0}”
+4370	Gendan valgt version
+4371	Anvend valgte kladder
+4372	Slet
+4373	Gem aktuelt layout
+4374	Søg efter kommandoer…
+4375	Vælg de gyldige kildekladder, der skal anvendes. Kladder, du ikke vælger, afventer fortsat.
+4376	Fortryd
+4377	Ukendt kommando: {0}
+4378	Projekt, der ikke er gemt
+4379	Navn på fane eller gruppe
+4380	Arbejdsområdets navn
+4381	Et andet gemt arbejdsområde har allerede dette navn.
+4382	Åbner med
+4383	Egne faner, grupper og kommandoer
+4384	Egne faner
+4385	Indbyggede faner
+4386	Hvor fanen vises
+4387	I toppen
+4388	Under Flere faner
+4389	Skjult
+4390	Start tomt
+4391	Nulstil faner
+4392	Nulstil faner viser igen det indbyggede arbejdsområdes faner. Start tomt fjerner alle faner. Begge fjerner også dine egne faner, og Fortryd bringer dem tilbage.
+4393	Forhåndsvisning af båndet for den valgte fane
+4394	Versionen fra {0:g} er gendannet · ikke gemt · Gem skriver projektet, når du vælger det
+4395	Gendannelsesversionerne er kasseret
+4396	Arbejdsområdet {0} er åbnet. Kommandoer, som er ukendte her og vises deaktiveret: {1}.
+4397	Arbejdsområdet kunne ikke gemmes sammen med indstillingerne.
+4398	Importen af {0} blev annulleret; de gemte arbejdsområder er uændrede.
+4399	{0} blev ikke importeret: {1}
+4400	Arbejdsområdet {0} er importeret fra {1}. Åbn det fra listen over arbejdsområder.
+4401	Arbejdsområdet {0} er importeret. Kommandoer, som er ukendte her og bliver stående uafklaret i definitionen: {1} ({2}).
+4402	Arbejdsområdet {0} er gemt og åbent. Kladder, historik og læsepositioner er uændrede.
+4403	Det gemte layout i {1} er importeret som arbejdsområdet {0}.
+4404	Arbejdsområdet {0} er åbnet. Kladder, historik og læsepositioner er uændrede.
+4405	Frigør
+4406	Skjul
+4407	Panelet {0} · {1}
+4408	Muligheder for panel
+4409	Fastlås
+4410	Vis
+4411	Lås op
+4412	EPUB-eksporten mislykkedes: {0}
+4413	Eksporten er blokeret: Ret valideringsfejlene, eller skift udtrykkeligt profil.
+4414	Projektet kunne ikke gemmes: {0}
+4415	Eksporten af ordbogen mislykkedes.
+4416	Eksporten af rapporten mislykkedes: {0}
+4417	Gennemgået EPUB er eksporteret · projektet gemmes for sig
+4418	Et øjebliksbillede af den gennemgåede EPUB er eksporteret; nyere ændringer er stadig ikke gemt
+4419	Stilbiblioteket blev ikke skrevet; destinationen og bogen er uændrede.
+4420	Valideringen mislykkedes: {0}
+4421	Vent, til den aktuelle fil er skrevet, før du eksporterer.
+4422	Vent, til EPUB-eksporten er færdig, før du gemmer et projekt.
+4423	Vent, til rapporteksporten er færdig, før du gemmer et projekt.
+4424	Alt+
+4425	{0} eller {1}
+4426	Ctrl+
+4427	 i Bog
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom for {0} · {1}
+4433	Vælg en bog eller PDF for at zoome.
+4434	Åbningen blev annulleret, fordi den aktuelle session blev ændret, eller en fil begyndte at blive skrevet.
+4435	Projektet blev ændret, mens udskiftningen af PDF'en blev bekræftet. Åbn igen.
+4436	Revisionen skal være en EPUB. Den aktuelle session er ikke ændret.
+4437	Vent, til filen er skrevet, før du åbner et andet projekt.
+4438	Luk projekt
+4439	Indstillinger for dokumentvisning…
+4440	Grænsefladens sprog
+4441	Program
+4442	Gem og eksporter
+4443	Kilder
+4444	Nyt projekt
+4445	Åbn EPUB
+4446	Åbn originalbog
+4447	Åbn original-PDF
+4448	Åbn projekt
+4449	Projekt
+4450	Projektegenskaber
+4451	Gå tilbage til gemt projekt
+4452	Gem projekt
+4453	Gem projekt som…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Indstillinger
+4457	{0}: {1}
+4458	System
+4459	Tema
+4460	BookProof-projekt
+4461	Ingen seneste elementer
+4462	Seneste filer
+4463	Seneste projekter
+4464	{0} panelet {1}
+4465	 Bevaret anvendt historik: {0} øjebliksbilleder, {1} MiB; fjernede ældre øjebliksbilleder: {2}. Mindst ét øjebliksbillede bevares, også hvis det er for stort.
+4466	gentag den senest anvendte bogtransaktion.
+4467	Gentag redigering i dokumentkladde
+4468	gentag redigeringen i den aktive ressources kladde · én historik, som Kode og Design deler.
+4469	Gentag anvendt transaktion i revisionen
+4470	Originalen er skrivebeskyttet; den har ingen redigerbar kladdehistorik.
+4471	fortryd den senest anvendte bogtransaktion.
+4472	Fortryd redigering i dokumentkladde
+4473	fortryd redigeringen i den aktive ressources kladde · én historik, som Kode og Design deler.
+4474	Fortryd anvendt transaktion i revisionen
+4475	Kompatibilitetskopi
+4476	Gem en kompatibilitetskopi med et andet filnavn. De oprindelige projektindstillinger er beskyttet mod overskrivning.
+4477	Anvend gyldige kladder, valider, og eksporter en særskilt gennemgået EPUB-kopi. Projektet gemmes ikke.
+4478	Eksporterer…
+4479	Sidste forsøg mislykkedes: {0} Prøv igen, når du er klar.
+4480	Projektets afventende kladder: {0}, heraf med syntaksfejl: {1}. Åbn Afventende kladder for at se dem eller gå til dem. Anvend bekræfter ændringer i kildeteksten; Gem skriver projektet.
+4481	{0} projekt
+4482	Gem det flytbare projekt, og anvend gyldige kladder. Eksport er en særskilt handling.
+4483	Projektet har ingen afventende ændringer i indholdet.
+4484	Prøv eksport igen
+4485	Prøv at gemme igen
+4486	Kunne ikke gemme
+4487	Gemmer…
+4488	● Ikke gemt
+4489	Udseende
+4490	Anvend eller kassér denne bogs kladder, før du fjerner den.
+4491	anvendelsen.
+4492	eksporten.
+4493	lagringen.
+4494	Dokument
+4495	Find i EPUB
+4496	Ret eller kassér den ugyldige kladde i {0} før {1}
+4497	Der er ingen blokerende kilde- eller valideringsfejl.
+4498	Åbn en bog eller kilde-PDF, før du gemmer et projekt.
+4499	Åbn en revision, og kør Validering, før du eksporterer dens rapport.
+4500	Paneler

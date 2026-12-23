@@ -1,0 +1,300 @@
+3601	geen overeenkomst in deze bron
+3602	{0} · {1} · {2}: {3}
+3603	Overeenstemming
+3604	Bevestig dat de vergeleken vindplaats van de geselecteerde rij dezelfde passage aanduidt als een vindplaats van een ander schema van het werk, met de grondslag die u hebt gecontroleerd. Een vindplaats uit het schema van een ander werk wordt geregistreerd als parallelplaats en apart vermeld.
+3605	Overeenstemmend schema
+3606	Overeenstemmende vindplaats
+3607	Grondslag (concordantie, editie, pagina)
+3608	Overeenstemming bevestigen
+3609	Overeenstemming verwijderen
+3610	In eigen deelvenster tonen
+3611	In elke bron tonen
+3612	Kies eerst een rij van de vergelijking.
+3613	Het project is gewijzigd terwijl de editievergelijking open was. Open die opnieuw.
+3614	{0} is sinds de vergelijking gewijzigd en is ongemoeid gelaten.
+3615	{0} is niet zichtbaar; geef het deelvenster weer om de overeenkomst te zien.
+3616	{0} heeft daar een openstaand concept; pas het eerst toe of verwerp het.
+3617	{0} wordt weergegeven in {1}.
+3618	Het actieve validatieprofiel staat het element span en het ID-attribuut die een citatie nodig heeft niet toe.
+3619	Het actieve validatieprofiel staat de nootmarkup die een citatie in een notenstijl nodig heeft niet toe: de elementen a, aside, p en span met de attributen id, href, epub:type, role en xmlns:epub.
+3620	Het boek bevat de gegenereerde bibliografie al in {0}, en een boek bevat er maar één. Bewerk of verwijder die voordat u een andere genereert.
+3621	Dit document bevat de gegenereerde bibliografie al, en een boek bevat er maar één. Bewerk of verwijder die voordat u een andere genereert.
+3622	Een bibliografie hoort tussen blokken of op een alineagrens, niet in een kop, lijst, tabel of inline-element.
+3623	Het boek heeft geen gekoppelde citaties of uitdrukkelijk opgenomen records. Koppel een citatie of selecteer records in Bibliografie-instellingen.
+3624	De stijl geeft elk geciteerd record weer als een lege vermelding, dus er is geen bibliografie ingevoegd. Vul de metadata van de records aan of kies een andere stijl.
+3625	Plaats de cursor waar de bibliografie moet komen, in plaats van tekst te selecteren.
+3626	Dit document schrijft XHTML met een naamruimtevoorvoegsel; de bibliografie kan alleen worden ingevoegd in een document dat de standaardnaamruimte van XHTML gebruikt.
+3627	Het boek heeft geen bewerkbaar document in de leesvolgorde dat de bibliografie kan bevatten.
+3628	De citatiestijl “{0}” definieert geen bibliografie. Kies een stijl met een bibliografie.
+3629	Plaats de cursor in de tekst van een alinea of ander tekstblok, buiten een tag of koppeling, om een citatie toe te voegen.
+3630	De cursor staat in de tekst van een andere citatie. Plaats hem vóór of na die citatie.
+3631	Dit document staat niet in de leesvolgorde van het boek, dus een citatie erin zou niet worden genummerd en niet in de bibliografie komen. Voeg de citatie toe in een document uit de leesvolgorde.
+3632	Pas het concept van {0} toe of verwerp het voordat u de citaties vernieuwt; het vernieuwen herschrijft dat document.
+3633	Het boek heeft geen citaties in de leesvolgorde en geen gegenereerde bibliografie, dus er valt niets te vernieuwen. Voeg eerst citaties toe of koppel ze.
+3634	Het boek of de citaties zijn gewijzigd nadat het voorbeeld van het vernieuwen is gemaakt. Vernieuw opnieuw om de huidige wijzigingen te beoordelen.
+3635	De citatiestijl levert geen tekst op voor deze records. Kies andere records of vul de metadata aan.
+3636	Alleen een selectie binnen één alinea met volledige inline-elementen zonder ID’s en zonder citatietekst kan worden vervangen. Voeg de citatie in plaats daarvan bij de cursor toe.
+3637	De citatiestijl “{0}” van het project is niet beschikbaar in deze BookProof. Kies een andere stijl; de citatietekst in het boek is ongewijzigd.
+3638	De geïmporteerde citatiestijl “{0}” van het project kan niet worden gelezen: {1} Kies een andere stijl; de citatietekst in het boek is ongewijzigd.
+3639	Voor het ondubbelzinnig maken van de citaties zijn meer dan {0} citatieweergaven nodig.
+3640	De citatiestijl of taalinstelling heeft meer dan {0} elementen of nest ze meer dan {1} niveaus diep.
+3641	De bibliografische gegevens bevatten de item-ID “{0}” meer dan eens.
+3642	“{0}” wordt met deze stijl leeg weergegeven, omdat de metadata ontbreken.
+3643	Er is geen citatietaalbestand voor de taal: {0}.
+3644	Geen enkel citatietaalbestand definieert de term “{0}”; die levert niets op.
+3645	Een citatie verwijst naar “{0}”, dat niet in de bibliografische gegevens staat; het is weggelaten.
+3646	Regel {1}: het stijlattribuut “{0}” wordt niet ondersteund en heeft geen effect.
+3647	Regel {1}: het stijlelement “{0}” wordt niet ondersteund en levert niets op.
+3648	Regel {1}: de stijlinstelling “{0}” wordt niet ondersteund; de standaardwaarde geldt.
+3649	Niet vermelde overige bevindingen over citaties: {0}.
+3650	De bibliografische gegevens zijn geen geldige CSL JSON, of een item heeft geen ID.
+3651	De bibliografische gegevens zijn groter dan {0} bytes.
+3652	Het citatietaalbestand is geen welgevormd CSL-taalbestand.
+3653	Het citatietaalbestand is groter dan {0} tekens.
+3654	De citatiestijl heeft meer dan {0} weergavestappen nodig voor één citatie of vermelding.
+3655	Dit is een afhankelijke citatiestijl. Installeer de bovenliggende stijl ({0}) en kies die.
+3656	De citatiestijl roept macro’s recursief of meer dan {0} niveaus diep aan.
+3657	De citatiestijl is geen welgevormde CSL 1.0-stijl.
+3658	De citatiestijl is groter dan {0} tekens.
+3659	De citatiestijl roept de macro “{0}” aan, die niet in de stijl is gedefinieerd.
+3660	CSL-versie “{0}” wordt niet ondersteund; kies een CSL 1.0-stijl.
+3661	Meer dan {0} geciteerde items kunnen niet tegelijk worden weergegeven.
+3662	Meer dan {0} bibliografische items kunnen niet tegelijk worden weergegeven.
+3663	{0} is toegevoegd bij “{1}” op PDF-pagina {2}.
+3664	Geïmporteerd uit de markeringen van het boek: toegevoegd {0}, al vastgelegd {1}, in overeenstemming met bestaande plaatsen {2}, in strijd ermee {3}, niet geplaatst {4}, geen labels van het schema {5}.
+3665	Bereiken toegevoegd zonder einde, omdat dat niet kon worden verankerd: {0}.
+3666	Verwijzingsmarkeringen die andere schema’s noemen: {0} ({1}).
+3667	Deze tekst is niet geladen.
+3668	Plaats de cursor in de tekst van een document uit de leesvolgorde, niet in een tag.
+3669	In dit document volgt geen tekst na de cursor.
+3670	De tekst na de cursor staat niet in een element met een ID; geef de alinea eerst een ID.
+3671	De ID van het element bij de cursor komt vaker voor, dus de plaats kan niet worden verankerd.
+3672	Labels op dezelfde plaats
+3673	Geselecteerd paar bevestigen
+3674	Er staat geen ander label op deze plaats
+3675	Parallelplaats tussen werken bevestigen
+3676	Parallelplaats verwijderen
+3677	Geregistreerd: {0} loopt parallel met {1} in een ander werk. Ongedaan maken verwijdert dit.
+3678	De parallelplaats tussen {0} en {1} is verwijderd. Ongedaan maken herstelt die.
+3679	{0} · parallelplaats van {1} in {2}: {3}
+3680	{0} = {1} (zelfde plaats)
+3681	Deze labels staan niet meer op één plaats, of de overeenstemming is al geregistreerd.
+3682	Beide labels staan op dezelfde plaats in de tekst.
+3683	rechthoek op de scanpagina geregistreerd
+3684	Met OCR gelezen pagina’s zonder tekstlaag: {0}; niet leesbaar: {1}.
+3685	Tesseract OCR is niet geïnstalleerd, dus pagina’s zonder tekstlaag kunnen niet worden gelezen.
+3686	OCR-talen voor pagina’s zonder tekstlaag (Tesseract-codes, zoals deu+lat)
+3687	“{0}” is geen lijst met Tesseract-taalcodes zoals deu+lat; er is niets geïmporteerd.
+3688	Tesseract heeft geen trainingsgegevens voor deze OCR-talen: {0}. Installeer de gegevens, of wijzig of wis de OCR-talen; er is niets geïmporteerd.
+3689	Er zijn geen OCR-talen opgegeven, dus pagina’s zonder tekstlaag zijn niet gelezen.
+3690	Bij de cursor toevoegen
+3691	Markeringen van de revisie importeren
+3692	Markeringen van het origineel importeren
+3693	Plaats de cursor in de tekst van een document in Code of Ontwerp en open de broncoördinaten daarna opnieuw.
+3694	in het origineel
+3695	Voer een bibliografiekop in van maximaal {0} tekens.
+3696	Een bibliografiekop mag geen tekens bevatten die ongeldig zijn in XHTML.
+3697	Kies ten minste één record uit de bibliografische bibliotheek van het project.
+3698	Deze tekst is al aan dezelfde records gekoppeld.
+3699	Het geselecteerde citatiebereik komt niet meer overeen met de revisie. Selecteer het opnieuw.
+3700	Pas de bewerkingen van het document met de citatie toe of verwerp ze voordat u het anker wijzigt.
+3701	De citatiebibliotheek is gewijzigd. Open die opnieuw en probeer het nogmaals.
+3702	De citatiebibliotheek bevat ongeldige of niet-ondersteunde records of ankers.
+3703	De verwijzingssystemen bevatten ongeldige of niet-ondersteunde werken, bronnen, schema’s, labels of coördinaten.
+3704	De verwijzingssystemen van het project zijn onjuist opgebouwd bij {0}.
+3705	De tekst van een verwijzingscoördinaat komt niet meer overeen met de revisie. Selecteer die opnieuw.
+3706	Pas de bewerkingen van het document met een verwijzingscoördinaat toe of verwerp ze voordat u het anker wijzigt.
+3707	Vergelijk één tot {0} verschillende tekstgetuigen.
+3708	Deze overeenstemming is al geregistreerd.
+3709	Een overeenstemming verbindt edities van één werk. Kies een vindplaats van een schema van hetzelfde werk.
+3710	Een overeenstemming verbindt vindplaatsen van twee verschillende schema’s. Gelijke labels van één schema duiden al dezelfde passage aan.
+3711	Kies een BibTeX- (.bib), RIS- (.ris) of CSL JSON-bestand (.json).
+3712	De bibliografie bevat onjuist opgebouwde gegevens of is niet in UTF-8 gecodeerd.
+3713	Het label kan niet in dit verwijzingsschema worden geschreven.
+3714	Het geselecteerde document heeft een openstaand concept. Pas het toe of verwerp het voordat u citeert, zodat de vindplaats de geciteerde tekst beschrijft.
+3715	Het schema kan niet worden gedefinieerd: de naam moet platte tekst zijn en het voorvoegsel moet de labels leesbaar houden.
+3716	Het verwijzingsschema is niet meer gedefinieerd. Open de broncoördinaten opnieuw en probeer het nogmaals.
+3717	Het verwijzingsschema is niet meer gedefinieerd in dit project.
+3718	De verwijzingssystemen zijn gewijzigd. Open ze opnieuw en probeer het nogmaals.
+3719	Selecteer de citatietekst binnen één alinea, zonder een tag te splitsen.
+3720	Selecteer de tekst die u wilt citeren in een revisiedocument uit de leesvolgorde, zonder een tag te splitsen.
+3721	De verwijzingssystemen van het project gebruiken indelingsversie {0}; deze BookProof leest versie {1}. Open het project in een nieuwere BookProof.
+3722	Een parallelplaats verbindt passages van twee verschillende werken. Bevestig voor twee schema’s van één werk een overeenstemming.
+3723	De goedgekeurde beoordelingsbatch is gewijzigd. Bekijk het voorbeeld van het huidige bereik opnieuw.
+3724	Selecteer een bronbestand voor deze beoordelingsbatch.
+3725	Open een Origineel en een Revisie voordat u een wijziging beoordeelt.
+3726	De sessie is gewijzigd tijdens het corrigeren van het verschil. Uw huidige werk is behouden; vergelijk opnieuw.
+3727	Deze wijziging overschrijdt de grenzen van XHTML-documenten. Bewerk de betrokken documenten afzonderlijk.
+3728	Deze wijziging is verouderd; vergelijk opnieuw.
+3729	Deze wijziging betreft alleen gegenereerde blokscheidingen. Bewerk in plaats daarvan de omringende tekst.
+3730	Deze Revisie-beslissingen accepteren
+3731	+
+3732	Alle typen
+3733	Alle
+3734	Toegevoegd
+3735	Voetnoten
+3736	Mogelijk ontbrekende woorden
+3737	Pagina-einden in druk
+3738	Alineastructuur
+3739	Interpunctie
+3740	Semantische structuur
+3741	Stijl
+3742	Tekst
+3743	Gewijzigd
+3744	De overeenkomende tekst heeft verschillende bloktags. De semantische rol is gewijzigd; de bedoeling van de auteur moet nog worden beoordeeld.
+3745	De ingesloten CSS-bron verschilt in hetzelfde boekbestand. Het berekende visuele effect kan gelijk zijn.
+3746	Een voetnoot van de Revisie heeft geen tegenhanger in de noten of lopende tekst van het Origineel. De automatische koppeling moet worden beoordeeld.
+3747	Een voetnoot van het Origineel heeft geen tegenhanger in de noten of lopende tekst van de Revisie. De automatische koppeling moet worden beoordeeld.
+3748	Een voetnoot is verplaatst binnen het bestand of naar een ander bestand; de tegenhanger is gevonden op basis van tekst en verwijzing, en elke tekstwijziging erin wordt hier getoond. De automatische koppeling moet worden beoordeeld.
+3749	Een voetnoot van het Origineel staat in de lopende tekst van de Revisie. De automatische koppeling moet worden beoordeeld.
+3750	Lopende tekst van het Origineel is een voetnoot in de Revisie. De automatische koppeling moet worden beoordeeld.
+3751	De verwijzing naar een gekoppelde voetnoot staat in andere tekst.
+3752	De verwijzing naar een gekoppelde voetnoot heeft een ander nummer of label.
+3753	De tekst van een gekoppelde voetnoot verschilt.
+3754	Semantische tags, taal, rollen of koppelingsdoelen verschillen in overeenkomende tekst. De samenhang en het belang ervan moeten worden beoordeeld.
+3755	Het bereik van vet, cursief, superscript of subscript verschilt in identieke overeenkomende tekst.
+3756	De Revisie heeft een pagina-einde in druk zonder overeenkomst in het Origineel. De automatische vergelijking moet worden beoordeeld.
+3757	Een pagina-einde in druk van het Origineel heeft geen overeenkomst in de Revisie. De automatische vergelijking moet worden beoordeeld.
+3758	Een overeenkomend pagina-einde in druk staat in andere tekst: het einde is verplaatst.
+3759	Een overeenkomend pagina-einde in druk heeft een ander paginalabel.
+3760	Alinea’s zijn samengevoegd: overeenkomende tekst overschrijdt een alinea-einde van het origineel binnen één alinea van de revisie. Een bestandsgrens alleen telt niet mee.
+3761	Een alinea is gesplitst: overeenkomende tekst overschrijdt een alinea-einde van de revisie binnen één alinea van het origineel. Een bestandsgrens alleen telt niet mee.
+3762	In dit tekstfragment verschilt alleen de interpunctie. Daarmee staat niet vast welke versie juist is.
+3763	De controle van noten of metadata heeft een verschil gevonden. De automatische vergelijking en het belang ervan moeten worden beoordeeld.
+3764	Klassen of inline-stijldeclaraties in de bron verschillen in overeenkomende tekst. Het berekende visuele effect kan gelijk zijn.
+3765	De CSS-brontekst verschilt. Het berekende visuele effect kan gelijk zijn.
+3766	De tekst verschilt. De oorzaak en de juistheid moeten worden beoordeeld.
+3767	Woorden komen maar aan één kant voor. Een mogelijke weglating is een automatische suggestie; een bewuste toevoeging of verwijdering is ook mogelijk.
+3768	{0} · {1}
+3769	{0} · wijzigingen: {1}
+3770	{0} · {1} wijziging
+3771	 · regel {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Origineel: {0}\nRevisie: {1}
+3774	Wijzigingsoverzicht. {0}
+3775	Kies een streepje om een wijziging te vinden.
+3776	Geen zichtbare wijzigingen in het overzicht.
+3777	Boven: Origineel. Onder: Revisie. Gevulde streepjes staan voor gewijzigde tekst; open streepjes zijn ankers van een invoeging of verwijdering. Contouren verbinden de geselecteerde wijziging. Schuine streepjes zijn beoordeeld. Klik op een balk om de dichtstbijzijnde zichtbare wijziging te selecteren. Pijltoetsen volgen de volgorde van de vergelijking; Home/End gaan naar de eerste/laatste wijziging; Enter keert terug naar de geselecteerde wijziging. Dicht opeenstaande streepjes kunnen overlappen; met het toetsenbord bereikt u elke zichtbare wijziging. Openstaande concepten tellen niet mee.
+3778	{0} / {1} · {2}
+3779	Wijziging {0} van {1}: {2}; {3}.\nOrigineel: {4}\nRevisie: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	Nog te beoordelen
+3783	Verwijderd
+3784	Beoordeeld
+3785	Overgeslagen
+3786	Wijzigingstype
+3787	Waargenomen verschil
+3788	Suggestie — beoordeling vereist
+3789	Wijzigingstypen en aanwijzingen
+3790	Alleen-lezen overzicht van vastgelegde aanwijzingen. Mogelijk ontbrekende woorden moeten worden beoordeeld. Wijzigingen in inline-opmaak en CSS-bron bewijzen geen visuele fout. Aanwijzingen over alinea’s houden geen rekening met bestandsgrenzen. Tekst en structuur volgen het gekozen vergelijkingsbereik; bevindingen over pagina’s, noten en metadata zijn ook opgenomen. Openstaande concepten tellen niet mee.
+3791	Waarnemingen: {0} · tekstbereik: {1}
+3792	Onbekend boekbestand
+3793	De vergelijking beschrijft de huidige vastgelegde bronnen.
+3794	De vergelijking beschrijft vastgelegde bronnen; er zijn openstaande revisieconcepten die niet zijn vergeleken.
+3795	 · vastgelegd / concepten openstaand
+3796	De vastgelegde bron is gewijzigd. De vergelijking wordt bij het vernieuwen bijgewerkt.
+3797	 · verouderd
+3798	Inline
+3799	24 wijzigingen
+3800	8 van 24 beoordeeld
+3801	8 beoordeeld
+3802	Hoofdtekst
+3803	Hoofdtekst + voetnoten
+3804	Volgende wijziging
+3805	Volgend bestand
+3806	Geen tekstanker
+3807	Geen waarnemingen van dit type.
+3808	Verwijzing in Origineel openen
+3809	Bron van Origineel openen
+3810	Verwijzing in Revisie openen
+3811	Bron van Revisie openen
+3812	Openstaand
+3813	Cursieve stijl
+3814	Ontbrekend woord
+3815	OCR-correctie
+3816	Alinea-einde
+3817	Interpunctie
+3818	Vorige wijziging
+3819	Vorig bestand
+3820	−
+3821	Hersteld naar de originele tekst: {0}; deze verschillen niet meer
+3822	Hersteld
+3823	Zichtbare tekstfragmenten: {0}; nieuwe beslissingen: {1}; al beoordeeld: {2}; bestanden: {3}; uitgesloten tekstfragmenten: {4}.
+3824	Uitgesloten openstaande bronconcepten: {0}. Ongedaan maken volgt de gedeelde geschiedenis van concepten en Revisie.
+3825	{0} · zichtbare tekstfragmenten: {1} · nieuwe beslissingen: {2}
+3826	Bestanden in deze batch
+3827	Alleen tekstfragmenten in de vermelde bestanden die aan de huidige filters van Wijzigingen voldoen, zijn opgenomen. Dit bereik staat los van wat de editor toont. Accepteren behoudt de tekst van de Revisie en registreert beslissingen zonder broninhoud te kopiëren. De hele batch is één vastgelegde stap; Ongedaan maken herstelt alleen de beslissingen ervan en behoudt latere beslissingen buiten de batch.
+3828	Bereik: alleen de in de lijst Wijzigingen geselecteerde wijzigingen die de huidige filters tonen.
+3829	Bereik: zichtbare tekstfragmenten verankerd in {0}. De Revisie blijft behouden.
+3830	Voorbeeld van Revisie-beslissingen in batch
+3831	Bereik: de wachtrij Wijzigingen volgens de huidige filters, in alle vermelde bestanden.
+3832	Hele boek beoordelen
+3833	Beoordelingsfilter
+3834	Beoordeeld
+3835	Beoordeeld: {0}
+3836	Beoordeeld: {0} van {1}
+3837	Wijzigingen zoeken…
+3838	Naast elkaar
+3839	Overgeslagen
+3840	Wijziging {0} van {1} · bestand {2} van {3}
+3841	Vergelijkt de vastgelegde XHTML- en CSS-bronnen regel voor regel, los van de tekstvergelijking. Bestanden worden op pad gekoppeld; documenten met verschillende namen volgen de leesvolgorde. Elke kant heeft eigen regelnummers.
+3842	{0} · wijzigingen: {1}
+3843	Gewijzigd bestand
+3844	Dit bestand heeft geen gewijzigde regels.
+3845	Bronvergelijking
+3846	{0} (alleen in de revisie)
+3847	{0} → {1}
+3848	{0} (alleen in het Origineel)
+3849	Wijzigingen: {0} van {1}{2}
+3850	Wijziging {0} · {1} · {2}
+3851	Correctie
+3852	Vastgelegde wijzigingstypen analyseren…
+3853	De vergelijking is gewijzigd. Open de wijzigingstypen opnieuw voordat u navigeert.
+3854	Vergeleken inhoud: {0} · vastgelegde bronnen
+3855	Vergelijkingsopties
+3856	Vergeleken inhoud: {0}. Witruimte negeren: {1}. Zachte afbreekstreepjes negeren: {2}. Verborgen tekst: {3}. Vastgelegde bronnen; openstaande concepten worden niet vergeleken. Huidige HTML / Hele EPUB bepaalt alleen de documentweergave.
+3857	Vergelijkingsopties bijgewerkt · vastgelegde bronnen · concepten behouden
+3858	 · Aangepast
+3859	Tekstverschillen worden nu vergeleken per {0}; vastgelegde bronnen en concepten zijn behouden.
+3860	teken
+3861	woord
+3862	Uitgesloten
+3863	Voetnoten/eindnoten
+3864	Wijzigingen per bestand groeperen
+3865	Zachte afbreekstreepjes negeren
+3866	Negeer zachte afbreekstreepjes (U+00AD) bij het vergelijken van tekst. Gewone koppeltekens blijven van belang. Zachte afbreekstreepjes in de bron blijven behouden.
+3867	Witruimte negeren
+3868	Vergelijk semantische tekstdelen zonder witruimte. Woordgrenzen, hoofdletters, interpunctie en getallen blijven van belang. De boektekst en de geëxporteerde witruimte veranderen niet.
+3869	Verborgen tekst opnemen
+3870	Neem tekst op die door ondersteunde CSS- en HTML-regels voor zichtbaarheid is verborgen. Scripts en stijlcode blijven uitgesloten; boekbestanden worden nooit uitgevoerd of opgehaald.
+3871	Opgenomen
+3872	Opties · Alle tekst
+3873	Opties · Noten
+3874	Semantische tekst
+3875	Bronverschillen
+3876	Tekstinhoud
+3877	Open een Origineel en een Revisie om wijzigingstypen te bekijken.
+3878	De correctie is toegepast op de Revisie.
+3879	De correctie is gelijk aan de Revisie; het boek is ongewijzigd.
+3880	De tekst van het Origineel is voor dit tekstfragment in de Revisie hersteld.
+3881	De gekozen beoordelingsactie wordt verwerkt…
+3882	Geregistreerde Revisie-beslissingen: {0}; al beoordeeld: {1}. Eén keer Ongedaan maken herstelt de beslissingen van de batch.
+3883	De tekstfragmenten in het voorbeeld zijn al beoordeeld. Er is geen nieuwe stap voor Ongedaan maken toegevoegd.
+3884	Beoordelingsfilter: {0}; zoeken: {1}; tekstbereik: {2}.
+3885	geen
+3886	Vergeleken inhoud: {0}. Wijzigingen in de huidige wachtrij: {1}. Deze batch omvat ook wijzigingen die door filters van de wachtrij verborgen zijn.
+3887	Revisie behouden; de beoordelingsbeslissing is geregistreerd.
+3888	Deze wijziging in de Revisie is al beoordeeld.
+3889	Handmatig vergeleken met PDF-pagina {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	De eerdere PDF-controle is verouderd voor deze wijziging/context. Controleer opnieuw nadat u de scan hebt bekeken.
+3891	{0}: {1}
+3892	Vastgelegde vergelijking · revisieconcepten niet gelokaliseerd
+3893	Wijziging {0} · {1} · Vastgelegd
+3894	Behoudt de revisietekst en markeert de wijziging als beoordeeld; er wordt in geen van beide richtingen iets gekopieerd.
+3895	Toepassen en volgende
+3896	Schrijft de gecorrigeerde tekst in de revisie en selecteert de volgende wijziging (correctie → Revisie); het Origineel verandert nooit.
+3897	{0} van {1}
+3898	Wijziging {0} van {1} · {2} · {3} · {4}
+3899	Markeren als openstaand
+3900	Markeren als beoordeeld

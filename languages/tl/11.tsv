@@ -1,0 +1,300 @@
+3001	May nadobleng archive entry ang proyekto: {0}
+3002	May hindi canonical na path sa archive ang proyekto: {0}
+3003	Lampas ang proyekto sa limitasyon ng laki kapag na-decompress.
+3004	May nadobleng field ang manifest ng proyekto: {0}
+3005	Hindi compatible o mali ang anyo ng manifest ng proyekto sa {0}. Hindi binuksan o binago ang proyekto.
+3006	May null na anchor ng calibration ang pagma-map ng pahina ng proyekto. Hindi binuksan o binago ang proyekto.
+3007	Nawawala o hindi valid ang estado ng pagsusuri ng proyekto (Options, Profile, Mapping o Reviewed). Hindi binuksan o binago ang proyekto.
+3008	Hindi valid ang profile ng pag-validate ng proyekto: {0} Hindi binuksan o binago ang proyekto.
+3009	Nawawala o hindi valid ang bersyon ng proyekto. Sinusuportahan ng BookProof ang mga bersyon ng proyekto na 1 at 2.
+3010	Hindi sinusuportahan ang bersyon ng proyekto na {0}. Mga bersyon 1 at 2 ang sinusuportahan ng BookProof na ito. Buksan ito sa compatible na bersyon ng BookProof; hindi nagbago ang file at ang kasalukuyang workspace.
+3011	Nagbago ang source pagkatapos ng preview. Magbukas ng bagong preview bago ilapat ang mga pag-edit.
+3012	Read-only ang orihinal.
+3013	Dapat JSON object ang manifest ng proyekto.
+3014	Nagbago ang rebisyon habang inilalapat ang mga draft; subukan muli gamit ang kasalukuyang aklat.
+3015	Dapat EPUB ang rebisyon.
+3016	Nagbago ang session habang ibinabalik ang history. Pinanatili ang kasalukuyan mong gawa.
+3017	Hindi suportado ang mga setting ng docking; ibinalik ang mga ligtas na default ng tool. Mag-save ng compatibility copy.
+3018	Hindi suportado ang na-save na layout ng workspace; ibinalik ang mga ligtas na default para sa layout na iyon.
+3019	Hindi suportado ang bersyon ng mga setting ng workspace; ibinalik ang mga default na view.
+3020	Hindi lubos na naibalik ang mga setting ng workspace. Mag-save ng compatibility copy na may ibang pangalan ng file; dapat manatiling walang pagbabago ang orihinal na proyekto.
+3021	I-enable ang autocorrect para sa mga tina-type na salita
+3022	Magwasto rin bago ang tina-type na bantas
+3023	Maglagay ng isang panuntunan bawat linya, na pinaghihiwalay ng tab ang wika, source na salita at kapalit.
+3024	Nalalapat ang mga setting na ito sa proyektong ito at sa tahasang listahan nito ng mga kapalit.
+3025	Panatilihin ang malaki at maliit na titik kapag nagtutugma ng salita
+3026	Built-in na diagnostics ng OCR
+3027	Hindi available ang provider ng gramatika para sa {0}.
+3028	Suriin ang bawat mungkahi sa konteksto bago i-edit ang mga di-pamilyar na pangalan o termino.
+3029	Walang nahanap na salitang may halo-halong script.
+3030	Walang nahanap na posibleng error ng OCR sa saklaw na ito.
+3031	Walang na-save o pansamantalang pagbalewala sa pag-proofread.
+3032	{0} · {1} · {2} · {3}
+3033	Suriin ang mga posibleng error na ito ng OCR sa konteksto ng source.
+3034	I-enable ang provider ng OCR sa Mga opsyon ng pag-proofread para patakbuhin ang mga pagsusuri sa OCR.
+3035	Posibleng line break ng OCR
+3036	Posibleng magkahawig na titik ng ibang script
+3037	Posibleng nadobleng teksto
+3038	Mga pagsusuring kasama sa pag-proofread
+3039	Default na saklaw ng pagsusuri
+3040	Nasa diksyunaryong ito na ang terminong iyon para sa napiling wika.
+3041	Mga entry na ie-export: {0}.
+3042	Walang entry na mae-export ang diksyunaryong ito.
+3043	Mga nadoble sa file: {0}. Mga umiiral na entry: {1}. Mga bagong entry: {2}.
+3044	Wika {0} · {1} · {2} entry
+3045	Bagong entry
+3046	Alisin ang entry
+3047	Saklaw ng diksyunaryo
+3048	Termino
+3049	I-save ang entry
+3050	Pumili ng pagbalewala para hanapin ang source nito o alisin ito.
+3051	{0} · Mga entry ng proyekto: {1} · Mga personal na entry: {2}
+3052	Piliin ang mga language tag na isasama sa awtomatikong pag-proofread para sa proyektong ito.
+3053	Mga presentation ligature
+3054	Provider ng OCR
+3055	Nilalaktawan ang pagbabaybay at gramatika kapag hindi available ang mga provider ng mga ito.
+3056	Read-only ang mga diksyunaryo ng provider.
+3057	Naka-disable
+3058	{0} · {1}\n{2} → {3}
+3059	Lahat ng wika
+3060	Piliin kung aling panuntunan ng diagnostics ang tatakbo para sa lahat ng wika o para sa isang partikular na wika sa proyektong ito.
+3061	Mga posibleng natuklasan: {0}.
+3062	Sinusuri ang napiling saklaw
+3063	Naka-save kasama ng proyekto ang mga kagustuhang ito.
+3064	Alisin ang lahat ng pagbalewala
+3065	Alisin ang napiling pagbalewala
+3066	Mga posibleng inulit na sipi ({0})
+3067	I-dismiss ang natuklasan
+3068	{0} · Unang offset {1} · Inulit na offset {2}
+3069	Pumunta sa unang paglitaw
+3070	Pumunta sa inulit na sipi
+3071	Wala nang natitirang natuklasang nadoble
+3072	Mga opsyon ng AutoCorrect
+3073	Mga listahan ng kapalit ng AutoCorrect
+3074	Suriin
+3075	Linisin ang mga ligature sa saklaw
+3076	Gramatika
+3077	Pamahalaan ang mga diksyunaryo
+3078	Pamahalaan ang mga binabalewala
+3079	Pamahalaan ang mga wika
+3080	Halo-halong alpabeto
+3081	Pagsusuri ng OCR
+3082	Mga error ng OCR
+3083	Personal na diksyunaryo
+3084	Diksyunaryo ng proyekto
+3085	Mga opsyon ng pag-proofread
+3086	Mga panuntunan ng pag-proofread
+3087	Inulit na teksto
+3088	Palitan ang lahat ng tumutugmang natuklasan
+3089	Pagbabaybay
+3090	{0} · Mga script {1} · Mungkahi {2} · Offset sa source {3}
+3091	Walang tiyak na kapalit
+3092	Walang diksyunaryo ng pagbabaybay para sa {0}. Maglagay ng .bookproofdict file para sa wikang iyon sa {1}.
+3093	Mga diksyunaryo
+3094	Tipograpiya
+3095	I-filter ang mga natuklasan
+3096	Ipinapakita lang ang mga natuklasang may ganitong teksto sa teksto, ebidensya, file o mungkahi; sumusunod sa na-filter na listahan ang nakaraan at susunod.
+3097	Walang awtomatikong kapalit ang natuklasang ito.
+3098	{0} ({1})
+3099	{0} · karakter {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Wika {2}\n{3}\nMungkahi: {4}
+3103	linya {0}, column {1}
+3104	{0} · pag-proofread ng iisang aklat batay sa mga diksyunaryo at panuntunan; hindi kailangan ng sangguniang aklat.
+3105	Patakbuhin ang Suriin para mapunan ang mga isyu sa pag-proofread ng kasalukuyang rebisyon.
+3106	Tinanggap
+3107	Binalewala
+3108	Mga mungkahi
+3109	Piliin ang kapalit na ilalapat sa napiling natuklasan at sa mga natuklasang tumutugma rito.
+3110	Walang napiling mungkahi sa pag-proofread
+3111	Panel ng mga isyu sa pag-proofread
+3112	Hindi pa nalulutas
+3113	Nagbago ang personal na diksyunaryo. Buksan itong muli bago i-save ang mga pag-edit.
+3114	Mga isyu
+3115	Mga inilapat na kapalit sa pag-proofread: {0}.
+3116	Tanggapin ang lahat ng nakalistang mungkahi
+3117	Ilapat ang mungkahi sa pag-proofread
+3118	Konteksto ng source
+3119	Napiling teksto
+3120	Dapat UTF-8 ang ini-import na listahan ng mga kapalit.
+3121	Alisin ang lahat ng nakalistang pagbalewala sa pag-proofread?
+3122	Alisin ang pagbalewalang ito sa pag-proofread? {0}
+3123	Walang nahanap na kasalukuyang lokasyon sa source para sa pagbalewalang ito.
+3124	Na-export ang diksyunaryo sa {0}.
+3125	Mga na-import na entry ng diksyunaryo: {0}.
+3126	Naidagdag ang termino sa diksyunaryo.
+3127	Maaaring lumitaw muli sa susunod na pagsusuri ang mga inalis na natuklasan.
+3128	{0} · {1} · {2} · {3}
+3129	Session · {0} · {1} sa {2}
+3130	Iwasto ang tinayp na salita
+3131	Pumili ng destinasyong nagtatapos sa .bookproofdict.
+3132	Pagtutugma ng simuno at pandiwa sa “{0}”. Mungkahing pandiwa: “{1}”.
+3133	Pumili ng suportadong file ng diksyunaryo ng BookProof.
+3134	Pumili ng destinasyon ng diksyunaryo na iba sa proyekto at sa mga input nito.
+3135	Walang laman ang file ng diksyunaryo o lampas sa limitasyon ng laki.
+3136	{0} → {1}
+3137	Pumili ng isang termino sa loob ng iisang wika.
+3138	Wala sa naka-install na diksyunaryo ng pagbabaybay ang “{0}”.
+3139	Dobleng space
+3140	{0}: “{1}” → “{2}”
+3141	Kulang ng nonbreaking space bago ang bantas
+3142	Space bago ang bantas
+3143	Walang natuklasan sa pag-proofread na tumutugma sa filter na ito.
+3144	Binalewala ang paglitaw na ito para sa session na ito.
+3145	Balewalain ang mga tumutugmang natuklasan para sa “{0}” na {1} sa loob ng {2}?
+3146	Na-save sa proyektong ito ang panuntunan ng pagbalewala.
+3147	Live na pagsusuri ng nabagong source
+3148	Huwag isama ang range na ito sa mga pagsusuri
+3149	Hindi kasama ang range na ito sa pag-proofread sa proyektong ito.
+3150	Sumusunod muli ang range na ito sa minanang pag-proofread.
+3151	Ibalik ang minanang pag-proofread
+3152	Huwag isama ang napili sa pag-proofread
+3153	Naka-pause ang live na pagsusuri dahil hindi valid ang draft.
+3154	Naghihintay ng valid na teksto ng rebisyon na susuriin.
+3155	Tinanggap o binalewala na ang natuklasang ito.
+3156	Read-only ang orihinal at ang PDF. Pumunta sa natuklasan sa rebisyon para iwasto o balewalain ito.
+3157	Balewalain lahat
+3158	Balewalain ngayon
+3159	Pumili muna ng natuklasan sa pag-proofread.
+3160	Live na pagsusuri
+3161	Nakaraang isyu
+3162	Susunod na isyu
+3163	Pagsusuri ng tipograpiya
+3164	Mag-navigate sa mga isyu sa pag-proofread
+3165	Talaan ng nilalaman
+3166	Pabalat
+3167	May-akda
+3168	Mga draft
+3169	Identifier
+3170	Rebisyon
+3171	Pamagat
+3172	mga hindi valid na draft: {0}; ayusin o i-discard ang mga ito
+3173	nakalista sa dokumento ng navigation
+3174	nawawala
+3175	nailapat ang bawat pagbabago
+3176	mga binagong draft: {0}; inilalapat ang mga ito ng pag-export
+3177	inilalarawan ng mga resulta ang na-commit na rebisyon, hindi ang mga binagong draft: {0}
+3178	mga error na humaharang sa pag-export: {0}
+3179	napapanahon, walang error o babala
+3180	mga error: {0}; pinapayagan ng profile ang pag-export
+3181	hindi nagtagumpay: {0}
+3182	hindi pa napatakbo
+3183	luma na; patakbuhin muli
+3184	napapanahon, mga babala: {0}
+3185	Kailangan ng pansin
+3186	Humaharang sa pag-export
+3187	Handa na
+3188	Posible ang pag-export. Mga item na kailangan ng pansin: {0}.
+3189	Naka-block ang pag-export. Mga item na humaharang: {0}.
+3190	Mga pagsusuri sa publikasyon
+3191	Kahandaan ng publikasyon
+3192	Kung ano ang mayroon ang rebisyon at kung ano ang kailangan pa ng pag-export nito. Pinipigilan ng mga humaharang na item ang pag-export ng EPUB; dapat tingnan ang iba bago maglathala. Walang binabago rito.
+3193	Handa nang i-export ang publikasyon.
+3194	{0} · {1}: {2}
+3195	Ayusin ang napili
+3196	Panel ng publikasyon
+3197	{0} · {1} · {2} kabanata. Ipinapakita mula sa na-commit na rebisyon; mga nakabinbing draft: {3}. {4}
+3198	Kahandaan ng publikasyon: {0}
+3199	Publikasyon
+3200	Paglalathala
+3201	Preflight
+3202	EPUBCheck
+3203	Print / PDF
+3204	I-export
+3205	Kulay
+3206	Asul
+3207	Berde
+3208	Pink
+3209	Dilaw
+3210	Tekstong may anotasyon: “{0}”
+3211	Tala
+3212	Pangalan ng bookmark
+3213	Umalis sa malinis na screen
+3214	Mga tool sa pagbasa
+3215	Pumunta sa pahina ng source
+3216	Maglagay ng kulay bilang #RRGGBB at lapad mula {0} hanggang {1}.
+3217	Hindi ma-save ang kulay at ang lapad.
+3218	Tintang amber
+3219	Tintang asul
+3220	Kulay bilang #RRGGBB
+3221	Tintang berde
+3222	Tintang pula
+3223	Tool
+3224	Tinta ({0})
+3225	Marker
+3226	larawan
+3227	Binuksan ang tinta sa “{0}”.
+3228	Pen
+3229	Lapis
+3230	Inalis ang tinta sa “{0}”; ibinabalik ito ng I-undo.
+3231	Teksto sa ilalim ng tinta
+3232	Mga setting ng pen at marker
+3233	Lapad ng guhit
+3234	Palitan ang pangalan ng bookmark
+3235	Nananatili ang bookmark sa lugar nito sa {0}. Kapag walang laman ang pangalan, babalik ito sa tekstong may bookmark.
+3236	Magdagdag ng tala
+3237	Tinta
+3238	Label ng pahina
+3239	Mga pahina ng source
+3240	Walang listahan ng pahina ang aklat; galing ang mga pahina sa mga marker ng pahina nito.
+3241	Galing ang mga pahina sa listahan ng pahina ng aklat.
+3242	Mga entry sa listahan ng pahina na walang pinupuntahan at hindi nakalista: {0}.
+3243	I-filter ang mga bookmark
+3244	Mga bookmark
+3245	Nilagyan ng anotasyon ang “{0}”; hindi nagbago ang aklat.
+3246	Ilang beses lumilitaw ang tekstong may anotasyon; napili ang pinakamalapit na paglitaw.
+3247	Na-update ang anotasyon sa “{0}”.
+3248	Maghanap ng anotasyon
+3249	Binuksan ang anotasyon sa “{0}”.
+3250	Inalis ang anotasyon sa “{0}”.
+3251	Wala na sa {1} ang tekstong may anotasyon na “{0}”.
+3252	Naidagdag ang bookmark: {0}
+3253	ilang tugma
+3254	Ilang lugar sa {1} ang tumutugma sa “{0}”; napili ang pinakamalapit at hindi nagbago ang bookmark.
+3255	{0}, mula sa {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	nawawala ang teksto
+3259	nailipat
+3260	Naalis ang bookmark: {0}
+3261	Napalitan ang pangalan ng bookmark: {0}
+3262	Wala na sa {1} ang teksto ng bookmark na “{0}”.
+3263	{0}%
+3264	Progreso ng pagbasa: {0}% ng aklat · {1}
+3265	Progreso ng pagbasa: magbukas ng dokumento sa ayos ng pagbasa
+3266	Magdagdag ng bookmark
+3267	Mga anotasyon
+3268	I-edit ang anotasyon
+3269	Pumunta sa anotasyon
+3270	Pumunta sa bookmark
+3271	Alisin ang anotasyon
+3272	Alisin ang bookmark
+3273	Ipakita ang mga anotasyon
+3274	Ipinapakita na muli ang workspace.
+3275	Malinis na screen: ilipat ang pointer sa itaas na gilid para sa ribbon; ibinabalik ng Escape ang workspace.
+3276	Mga tala sa magkabilang margin
+3277	Mga tala sa kaliwang margin
+3278	Walang margin ng tala
+3279	Mga tala sa kanang margin
+3280	Mga margin ng tala
+3281	Lapad ng margin ng tala
+3282	Mga column
+3283	Awtomatikong mga column
+3284	{0} column
+3285	Isang column
+3286	Hatiin ang mga column sa mga pahina ng source
+3287	Pumili muna ng ilang column o awtomatikong mga column.
+3288	Bumalik sa mga nilalaman
+3289	Pasulong sa mga nilalaman
+3290	Burahin ang mga guhit ng tinta
+3291	Gumuhit gamit ang marker
+3292	Gumuhit gamit ang pen
+3293	Gumuhit gamit ang lapis
+3294	Susunod na pahina ng source
+3295	Nakaraang pahina ng source
+3296	Simula ng aklat
+3297	Dulo ng aklat
+3298	Susunod na kabanata
+3299	Susunod na heading
+3300	Susunod na screen

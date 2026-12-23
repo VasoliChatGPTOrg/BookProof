@@ -1,0 +1,300 @@
+901	{0} är det enda dokumentet i läsordningen.
+902	Paketdokumentet har inget {0}-element.
+903	Navigeringsdokumentet ändrades innan sidlistan tillämpades. Öppna sidlistan igen.
+904	Navigeringen page-list har ingen numrerad lista att redigera.
+905	Navigeringsdokumentet ändrades innan innehållsförteckningen tillämpades. Öppna Innehåll igen.
+906	Den här EPUB-filen har inget EPUB 3-navigeringsdokument att redigera.
+907	Ange en identifierare. En EPUB måste ha en.
+908	Ange en titel. En EPUB måste ha en.
+909	”{0}” är inte ett giltigt XML-ID.
+910	ID:t {0} används av mer än ett objekt.
+911	{0} kan inte tillämpas: {1}
+912	”{0}” är inte en medietyp.
+913	Bara ett XHTML-objekt kan vara navigeringsdokument.
+914	Bara ett objekt kan vara navigeringsdokument.
+915	{0} har inget enskilt värde att redigera. Det behålls oförändrat.
+916	{0} får inte vara tomt. BookProof behåller befintliga metadata i stället för att ta bort dem.
+917	{0} innehåller tecken som XML inte kan lagra.
+918	Bara PNG-, JPEG-, GIF- och WebP-bilder och TrueType-, OpenType-, WOFF- och WOFF2-teckensnitt kan ersättas. {0} är {1}.
+919	Filen {0} har inget element med ID:t ”{1}”.
+920	Filen {0} finns inte i boken.
+921	Manifestet innehåller inte den här filen.
+922	Objektet {0} i läsordningen är inte ett läsbart XHTML-dokument.
+923	Läsordningen anger objektet ”{0}”, som inte finns i manifestet.
+924	Läsordningen innehåller {0} mer än en gång.
+925	Den aktiva valideringsprofilen tillåter inte metadata av typen {0}.
+926	Paketet ändrades innan ändringen av manifestet tillämpades. Öppna manifestet igen.
+927	Paketets metadata ändrades innan redigeringen tillämpades. Öppna Metadata igen.
+928	Paketdokumentet har inget metadata-element.
+929	En ersättning får inte överskrida gränsen på 64 MiB för resurser.
+930	Ersättningen är {0}, men {1} är {2}. Välj en fil i samma format så att dess referenser och manifestpost förblir korrekta.
+931	Ersättningen har samma byte som {0}. Inget ändrades.
+932	Välj en PNG-, JPEG-, GIF- eller WebP-bild eller ett TrueType-, OpenType-, WOFF- eller WOFF2-teckensnitt som ersättning.
+933	Revisionen ändrades innan {0} ersattes. Välj ersättningen igen.
+934	Lägg till post
+935	Lägg till sida
+936	Tillämpa
+937	Tillämpa manifest
+938	Tillämpa metadata
+939	Tillämpa sidlista
+940	Tillämpa innehåll
+941	Innehållet flyttades till {0} med sina länkar. Ångra flyttar tillbaka det.
+942	Den valda bilden får omslagsegenskapen i EPUB. Dess övriga användningar i texten och dess byte är oförändrade.
+943	Omslagsbild
+944	Boken anger ingen omslagsbild.
+945	Bokens metadata
+946	Skapa från sidmärken
+947	Etikett
+948	Post {0}: {1}
+949	Mål
+950	(ingen etikett)
+951	{0}, nivå {1}, {2}. {3}
+952	{0} · före föregående post i läsordningen
+953	{0}
+954	{0} · läsordning {1}
+955	Aktuellt omslag: {0}
+956	Titel
+957	Innehållet i {0} lades till i slutet av {1}, och alla länkar till det följer med. Ångra skiljer dem åt igen.
+958	Redigera innehållsförteckningen
+959	Filnamn
+960	Använd bokstäver, siffror, bindestreck, understreck och punkter. En fil som byter namn ligger kvar i sin mapp och behåller sin filändelse, och alla länkar till den uppdateras i samma steg.
+961	Importera bildfil…
+962	Öka indrag
+963	Redigera ID:n, medietyper och egenskaper. Ett ändrat ID ersätts i läsordningen och i paketets övriga referenser. Byt namn på en resurs för att ändra dess href.
+964	ID
+965	Medietyp
+966	Egenskaper
+967	Objekt: {0}, varav med problem: {1}.
+968	Slå ihop det markerade dokumentet med nästa
+969	Slå ihop med nästa dokument
+970	Författare
+971	Ändrade värden skrivs till paketet i ett enda steg som Ångra tar tillbaka. Alla andra metadataelement, attribut och preciseringar behålls, och inget tas bort.
+972	Identifierare
+973	Behålls oförändrat: {0}
+974	Språk (BCP 47)
+975	Titel
+976	Flytta till nästa dokument
+977	Flytta till föregående dokument
+978	Flytta ned
+979	Flytta upp
+980	Flytta de markerade blocken till nästa dokument
+981	Flytta de markerade blocken till föregående dokument
+982	Övriga metadata
+983	Minska indrag
+984	Varje rad anger en tryckt sida en gång och länkar till dess sidmärke i läsordningen. Innehållsförteckningen och läsordningen ändras inte.
+985	Sidetikett
+986	Sidor: {0}, varav med problem: {1}.
+987	Länk till sidmärke
+988	Ta bort
+989	Ta bort
+990	Bokomslag
+991	Skapa innehåll
+992	Manifest
+993	Sidlista
+994	Dela före det här blocket
+995	Dela {0} före det valda blocket till ett nytt dokument
+996	Dokumentets block
+997	brutna länkar: {0}
+998	Utkastet av {0} har ett fel. Den senaste giltiga texten visas.
+999	Utkastet av paketet kan inte läsas, så den tillämpade strukturen visas: {0}
+1000	språk {0}
+1001	{0} i {1}
+1002	Filens länkar
+1003	Nästa problem
+1004	Välj ett dokument för att se dess block.
+1005	Boken har ingen innehållsförteckning.
+1006	Ingen länk förbinder den här filen med en annan.
+1007	utanför den linjära läsordningen
+1008	{0} öppnades.
+1009	Strukturöversikt
+1010	Innehållsförteckning
+1011	Redigera manifest
+1012	Revisionen har inga strukturnoder.
+1013	Gå till
+1014	Filer (manifest)
+1015	{0} – problem: {1}
+1016	Läsordning (spine)
+1017	{0}. {1}
+1018	Innehållsposter: {0}; dokument i läsordningen: {1}; filer: {2}; problem: {3}.
+1019	Struktur
+1020	{0} har ändrats sedan det lästes, så inget öppnades.
+1021	Läser bokens struktur…
+1022	titel ”{0}”
+1023	Används av {0} ({1})
+1024	Använder {0} ({1})
+1025	Innehållsförteckning
+1026	Varje post länkar till ett dokument i läsordningen eller en av dess rubriker. En post får ligga högst en nivå djupare än posten före, och poster som i läsordningen kommer före den föregående markeras. Bara listan toc skrivs om, i ett enda steg som Ångra tar tillbaka.
+1027	Ta med rubriker
+1028	Posterna hämtas från rubrikerna i läsordningen och öppnas för granskning i redigeraren för innehållsförteckningen. Etiketter på befintliga poster och giltiga manuella poster behålls. Inget skrivs förrän du väljer Tillämpa.
+1029	Rubriker 1 till {0}
+1030	Använd som omslag
+1031	›
+1032	Fler element: {0}
+1033	Markera {0}
+1034	Tillämpa eller förkasta navigeringsdokumentets utkast innan du redigerar innehållsförteckningen.
+1035	Omslaget är nu {0}.
+1036	Revisionen ändrades medan omslaget valdes. Välj det igen.
+1037	Omslaget kunde inte ändras.
+1038	Manifestet uppdaterades. Ändrade objekt: {0}.
+1039	Manifestet kunde inte ändras.
+1040	Manifestet är oförändrat.
+1041	Metadata
+1042	Metadata ändrades. Ångra tar tillbaka ändringen, och Spara bevarar den i projektet.
+1043	Metadata kunde inte ändras: {0}
+1044	Metadata är oförändrade.
+1045	Öppna en revision i EPUB-format med ett navigeringsdokument för att redigera dess innehållsförteckning.
+1046	Sidlistan tillämpades. Sidor: {0}.
+1047	Sidlistan kunde inte ändras.
+1048	Sidlistan är oförändrad.
+1049	Innehållsförteckningen ändrades. Ångra tar tillbaka ändringen, och Spara bevarar den i projektet.
+1050	Innehållsförteckningen kunde inte ändras: {0}
+1051	Innehållsförteckningen är oförändrad.
+1052	{0} Överhoppade rubriker utan ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte tillämpat\n\n{6}
+1054	Bara PNG-, JPEG-, GIF- och WebP-bilder och TrueType-, OpenType-, WOFF- och WOFF2-teckensnitt kan ersättas.
+1055	Originalets resurser är skrivskyddade.
+1056	Ersätt {0}
+1057	Ersätt behåller sökvägen, referenserna och manifestposten. Ångra återställer de tidigare byten.
+1058	Resursen kunde inte ersättas: {0}
+1059	{0} · {1} · resursens metadata finns i inspektören
+1060	{0} ersattes med {1:N0} byte. Sökvägen, referenserna och manifestposten är oförändrade. Ångra återställer de tidigare byten.
+1061	Välj en bild eller ett teckensnitt i revisionen i Bok för att ersätta det.
+1062	Lägg till dokument
+1063	Sök referenser
+1064	Flytta tidigare i läsordningen
+1065	Flytta senare i läsordningen
+1066	Ta bort fil
+1067	Byt namn på fil
+1068	{0} lades till. Ångra tar bort det igen.
+1069	{0} flyttades i läsordningen. Ångra flyttar tillbaka det.
+1070	Filåtgärden tillämpades inte: {0}
+1071	{0} togs bort med sin manifestpost. Ångra återställer filen.
+1072	{0} bytte namn till {1}, och alla länkar uppdaterades. Ångra återställer det gamla namnet.
+1073	Nytt dokument
+1074	Dela {0} vid markören till ett nytt dokument
+1075	{0} delades. Resten fortsätter i {1}, som följer direkt efter i läsordningen, och länkar till flyttade ID:n följer med.
+1076	Källkoden eller markören ändrades medan det nya dokumentet fick sitt namn. Inget delades.
+1077	Ersätt den markerade bilden eller det markerade teckensnittet
+1078	Öppna en revision i EPUB-format för att redigera dess paketmetadata.
+1079	Tillämpa eller förkasta paketdokumentets utkast innan du redigerar metadata.
+1080	Redigera bokens metadata
+1081	Lägg till ett dokument efter det markerade
+1082	Byt namn på den markerade filen
+1083	Ta bort den markerade filen
+1084	Flytta det markerade dokumentet tidigare
+1085	Flytta det markerade dokumentet senare
+1086	Öppna en revision i EPUB-format för att lägga till, byta namn på, ta bort eller ordna om dess filer.
+1087	Välj först en fil i revisionen i Bok.
+1088	Avsnittsbrytning
+1089	Sök referenser till den markerade filen
+1090	Anmärkningarna anger vad som saknas och var. Ingen beskrivning hittas på. Kontrasten kontrolleras för de färger som boken anger. Text utan angiven färg räknas som svart och en sida som vit. Kontrollera text över bilder och i genomskinliga färger med ögat.
+1091	Tillgänglighetsgranskning: fel: {0}, varningar: {1}.
+1092	Upprepad rubrik på samma nivå
+1093	Tom rubrik
+1094	{0} · {1} · {2} · {3}
+1095	Bild utan alternativtext
+1096	Länk utan text
+1097	Text med för låg kontrast
+1098	Paketet anger inget bokspråk
+1099	Dokumentet anger inget språk
+1100	Rubrik hoppar över en nivå
+1101	SVG utan titel eller etikett
+1102	Tabell utan rubrikceller
+1103	Alla kategorier
+1104	Alla allvarlighetsgrader
+1105	Tillåt infogade stilattribut
+1106	Tillåt verifierade genererade stilklasser
+1107	Attribut
+1108	Klasser
+1109	CSS-egenskaper
+1110	Element
+1111	Metadata
+1112	Metadataegenskaper
+1113	Tillämpa profil
+1114	Blockera export så länge valideringen rapporterar fel
+1115	Tillämpad revision
+1116	Tillämpad revision + semantisk granskning av originalet
+1117	Detaljer
+1118	Analysen av utkastet misslyckades. {0}
+1119	Förhandsgranskning av utkast · ändringar: {0} · fel: {1} · varningar: {2}
+1120	Förhandsgranskning av utkast · fel: {0} · varningar: {1}
+1121	Fel
+1122	Fel
+1123	Filtrera valideringsproblem efter kategori
+1124	Filtrera valideringsproblem efter allvarlighetsgrad
+1125	Aktuell
+1126	Inaktuell
+1127	Kategori
+1128	Allvarlighetsgrad
+1129	Status
+1130	 · BookProofs interna kontroller · EPUBCheck har inte körts
+1131	Inga tillgänglighetsanmärkningar i bokens XHTML.
+1132	Ingen revision har validerats.
+1133	Ingen revision har validerats
+1134	Öppna en revision för att validera den.
+1135	Öppna källkoden för det valda problemet
+1136	Öppna källa
+1137	”{0}” i {1} innehåller blanktecken. Skriv ett namn per rad.
+1138	Revisionen har inte validerats ännu.
+1139	Tillgänglighetsgranskning
+1140	Sök problem
+1141	Filtrera tabellen efter anmärkningens text, regel, allvarlighetsgrad, kategori, status eller plats i källkoden.
+1142	Förslag
+1143	Förslag
+1144	{0}. Aktivera för att validera tillämpat innehåll och öppna Validering. Väntande utkast behålls och ingår inte i kontrollen.
+1145	{0} · anmärkning som gäller hela boken
+1146	{0} · projektversion {1} · fel: {2} · varningar: {3}
+1147	Fel: {0} · varningar: {1}
+1148	Utkasten är inte validerade · senaste kontroll av tillämpat innehåll: {0}
+1149	Ej validerade utkast
+1150	Valideringen misslyckades
+1151	Valideringen misslyckades · inget resultat · {0}
+1152	Valideringen misslyckades · inget resultat
+1153	CSS
+1154	Länkar och ID:n
+1155	Märkning
+1156	Noter
+1157	Granskning av originalet
+1158	Övrigt
+1159	Paket
+1160	Sidor
+1161	 · Ej validerade utkast (väntande: {0}, ogiltiga: {1})
+1162	Validering: ingen revision
+1163	Validering väntar
+1164	 · Ej validerade utkast (väntande: {0})
+1165	Fel: {0} · varningar: {1} · förslag: {2}
+1166	Valideringsproblem
+1167	Fel, varningar och förslag från tillämpat innehåll. Tryck på Retur eller dubbelklicka för att öppna den kontrollerade källkoden. Väntande utkast behålls.
+1168	Valideringsprofil
+1169	Validering och export kontrollerar revisionen mot den här profilen. När en ändring tillämpas registreras den i projektet och sparas med det. Ett namn per rad.
+1170	Regel: {0}
+1171	Inaktuell validering
+1172	 · Inaktuella resultat; kör valideringen
+1173	Inaktuella resultat · kör valideringen
+1174	Tillåt klasser från oförändrade stilmallar som BookProof har genererat för namngivna stilar och direktformatering. Deras deklarationer måste använda CSS-egenskaper som profilen tillåter. Enbart ett klassprefix ger inget godkännande.
+1175	Varning
+1176	Varningar
+1177	Boken ändrades efter granskningen. Kör den igen.
+1178	Valideringsproblemet kunde inte öppnas: {0}
+1179	Anmärkningen gäller hela boken och har ingen enskild plats i källkoden. Läs dess regel och detaljer.
+1180	Valideringsproblemet är inaktuellt. Kör valideringen och välj den aktuella anmärkningen.
+1181	Den validerade källkoden har ändrats. Kör valideringen innan du går till anmärkningen.
+1182	Det finns ingen ögonblicksbild av valideringen. Kör valideringen först.
+1183	 · utkast undantagna
+1184	 · innehåller inaktuella resultat för tillämpat innehåll
+1185	Valideringsrapporten exporterades som HTML
+1186	Valideringsrapporten exporterades som JSON · {0} · fångad projektversion {1}{2}{3}
+1187	Den validerade källan eller resultatet ändrades medan målet valdes. Exportera rapporten igen.
+1188	Valideringsrapporten exporterades som text
+1189	{0} {1}. Inga filer skrevs.
+1190	{0} {1}. Inga filer skrevs. Alla utkast väntar fortfarande.
+1191	{0} Granska det valda valideringsproblemet som gäller hela boken. Inga filer skrevs.
+1192	Utkastet ändrades medan dess fel öppnades. Försök spara eller exportera igen med den aktuella källkoden.
+1193	Exportera valideringsrapport som HTML
+1194	Exportera valideringsrapport som text
+1195	Exportera den fångade ögonblicksbilden av valideringen som JSON. Omfattning, version, platser, inaktuellt tillstånd och undantagna utkast anges uttryckligen. Utkast tillämpas inte och projektet sparas inte.
+1196	Rapporten kunde inte exporteras: {0} Försök igen när du är redo.
+1197	Exportera valideringsrapport som JSON
+1198	Välj en JSON-, HTML- eller textfil som mål för valideringsrapporten.
+1199	Rapporten måste ha en annan sökväg än originalet, revisionen, PDF-filen och projektet.
+1200	Allvarlighetsgrad|Regel|Plats|Meddelande|Detaljer

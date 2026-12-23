@@ -1,0 +1,300 @@
+3601	walang tugma sa source na ito
+3602	{0} · {1} · {2}: {3}
+3603	Pagkakatumbas
+3604	Kumpirmahing tumutukoy ang pinaghahambing na locator ng napiling row sa parehong sipi gaya ng locator ng ibang iskema ng akda, kasama ang batayang sinuri mo. Itinatala bilang parallel at hiwalay na inililista ang locator mula sa iskema ng ibang akda.
+3605	Katumbas na iskema
+3606	Katumbas na locator
+3607	Batayan (konkordansya, edisyon, pahina)
+3608	Kumpirmahin ang katumbas
+3609	Alisin ang katumbas
+3610	Ipakita sa pane nito
+3611	Ipakita sa bawat source
+3612	Pumili muna ng row ng paghahambing.
+3613	Nagbago ang proyekto habang nakabukas ang paghahambing ng mga edisyon. Buksan itong muli.
+3614	Nagbago ang {0} mula nang gawin ang paghahambing kaya hindi ito ginalaw.
+3615	Hindi nakikita ang {0}; ipakita ang pane nito para makita ang tugma.
+3616	May nakabinbing draft doon ang {0}; ilapat o i-discard muna iyon.
+3617	Ipinapakita ang {0} sa {1}.
+3618	Hindi pinapayagan ng aktibong profile ng pag-validate ang element na span at ang attribute na ID na kailangan ng sitasyon.
+3619	Hindi pinapayagan ng aktibong profile ng pag-validate ang markup ng tala na kailangan ng sitasyon sa istilong may tala: ang mga element na a, aside, p at span na may mga attribute na id, href, epub:type, role at xmlns:epub.
+3620	Nasa {0} na ang nabuong bibliograpiya ng aklat, at isa lang ang puwede sa isang aklat. I-edit o alisin ito bago bumuo ng iba.
+3621	Nasa dokumentong ito na ang nabuong bibliograpiya, at isa lang ang puwede sa isang aklat. I-edit o alisin ito bago bumuo ng iba.
+3622	Inilalagay ang bibliograpiya sa pagitan ng mga block o sa hangganan ng talata, hindi sa loob ng heading, listahan, talahanayan o inline na element.
+3623	Walang nalutas na sitasyon o hayagang isinamang rekord ang aklat. Mag-link ng sitasyon o pumili ng mga rekord sa Mga setting ng bibliograpiya.
+3624	Walang lamang entry ang inilalabas ng istilo para sa bawat binanggit na rekord, kaya walang ipinasok na bibliograpiya. Kumpletuhin ang metadata ng mga rekord o pumili ng ibang istilo.
+3625	Sa halip na pumili ng teksto, ilagay ang cursor kung saan mapupunta ang bibliograpiya.
+3626	Gumagamit ang dokumentong ito ng XHTML na may prefix ng namespace; maipapasok lang ang bibliograpiya sa dokumentong gumagamit ng default na namespace ng XHTML.
+3627	Walang nae-edit na dokumento sa spine ng aklat na mapaglalagyan ng bibliograpiya.
+3628	Walang bibliograpiyang tinutukoy ang istilo ng sitasyong “{0}”. Pumili ng istilong may bibliograpiya.
+3629	Para magdagdag ng sitasyon, ilagay ang cursor sa teksto ng talata o ibang block ng teksto, sa labas ng tag o link.
+3630	Nasa loob ng teksto ng ibang sitasyon ang cursor. Ilagay ito bago o pagkatapos ng sitasyong iyon.
+3631	Wala ang dokumentong ito sa ayos ng pagbasa (spine) ng aklat, kaya hindi mabibilang o maililista sa bibliograpiya ang sitasyon dito. Idagdag ang sitasyon sa dokumentong nasa spine.
+3632	Ilapat o i-discard ang draft ng {0} bago i-refresh ang mga sitasyon; isinusulat muli ng pag-refresh ang dokumentong iyon.
+3633	Walang sitasyon sa ayos ng pagbasa at walang nabuong bibliograpiya ang aklat, kaya walang ire-refresh. Magdagdag o mag-link muna ng mga sitasyon.
+3634	Nagbago ang aklat o ang mga sitasyon nito matapos i-preview ang pag-refresh. Mag-refresh muli para suriin ang mga kasalukuyang pagbabago.
+3635	Walang tekstong inilalabas ang istilo ng sitasyon para sa mga rekord na ito. Pumili ng ibang rekord o idagdag ang metadata ng mga ito.
+3636	Mapapalitan lang ang napiling nasa loob ng isang talata na may buong inline na element na walang ID at walang teksto ng sitasyon. Sa halip, idagdag ang sitasyon sa cursor.
+3637	Hindi available sa BookProof na ito ang istilo ng sitasyong “{0}” ng proyekto. Pumili ng ibang istilo; hindi nagbago ang teksto ng sitasyon sa aklat.
+3638	Hindi mabasa ang na-import na istilo ng sitasyong “{0}” ng proyekto: {1} Pumili ng ibang istilo; hindi nagbago ang teksto ng sitasyon sa aklat.
+3639	Mahigit {0} pag-render ng sitasyon ang kailangan para mapag-iba-iba ang mga sitasyon.
+3640	Mahigit {0} element ang nasa istilo o locale ng sitasyon, o mahigit {1} antas ang lalim ng pagkakapaloob ng mga ito.
+3641	Higit sa isang beses na nasa bibliograpikong datos ang ID ng item na “{0}”.
+3642	Walang inilalabas ang “{0}” sa istilong ito dahil nawawala ang metadata nito.
+3643	Walang locale ng sitasyon na tugma sa wika: {0}.
+3644	Walang locale ng sitasyon na tumutukoy sa terminong “{0}”; wala itong inilalabas.
+3645	Binabanggit ng isang sitasyon ang “{0}” na wala sa bibliograpikong datos; hindi ito isinama.
+3646	Linya {1}: hindi suportado at walang epekto ang attribute ng istilo na “{0}”.
+3647	Linya {1}: hindi suportado at walang inilalabas ang element ng istilo na “{0}”.
+3648	Linya {1}: hindi suportado ang setting ng istilo na “{0}”; ang default ang gagamitin.
+3649	Iba pang natuklasan sa sitasyon na hindi nakalista: {0}.
+3650	Hindi valid na CSL JSON ang bibliograpikong datos, o may item na walang ID.
+3651	Mas malaki sa {0} byte ang bibliograpikong datos.
+3652	Hindi well-formed na file ng locale ng CSL ang locale ng sitasyon.
+3653	Mas mahaba sa {0} karakter ang locale ng sitasyon.
+3654	Mahigit {0} hakbang ng pag-render ang kailangan ng istilo ng sitasyon para sa isang sitasyon o entry.
+3655	Dependent na istilo ng sitasyon ito. I-install ang parent na istilo nito ({0}) at iyon ang piliin.
+3656	Paikot na tumatawag ng mga macro ang istilo ng sitasyon, o mahigit {0} antas ang lalim nito.
+3657	Hindi well-formed na istilong CSL 1.0 ang istilo ng sitasyon.
+3658	Mas mahaba sa {0} karakter ang istilo ng sitasyon.
+3659	Tinatawag ng istilo ng sitasyon ang macro na “{0}” na hindi nito tinutukoy.
+3660	Hindi suportado ang bersyon ng CSL na “{0}”; pumili ng istilong CSL 1.0.
+3661	Hindi mare-render nang sabay-sabay ang mahigit {0} binanggit na item.
+3662	Hindi mare-render nang sabay-sabay ang mahigit {0} bibliograpikong item.
+3663	Naidagdag ang {0} sa “{1}” sa pahina {2} ng PDF.
+3664	Na-import mula sa mga marker ng aklat: {0} ang naidagdag, {1} ang nakuha na dati, {2} ang tugma sa mga umiiral na lugar, {3} ang salungat sa mga ito, {4} ang hindi nailagay, {5} ang hindi label ng iskema.
+3665	Mga range na naidagdag nang walang dulo dahil hindi ito na-anchor: {0}.
+3666	Mga marker ng sanggunian na tumutukoy sa ibang iskema: {0} ({1}).
+3667	Hindi na-load ang tekstong ito.
+3668	Ilagay ang cursor sa teksto ng dokumentong nasa ayos ng pagbasa, hindi sa loob ng tag.
+3669	Walang tekstong kasunod ng cursor sa dokumentong ito.
+3670	Wala sa anumang element na may ID ang teksto pagkatapos ng cursor; bigyan muna ng ID ang talata.
+3671	Naulit ang ID ng element sa cursor, kaya hindi ma-anchor ang lugar.
+3672	Mga label sa parehong lugar
+3673	Kumpirmahin ang napiling pares
+3674	Walang ibang label sa lugar na ito
+3675	Kumpirmahin ang parallel ng mga akda
+3676	Alisin ang parallel
+3677	Naitala: parallel ang {0} sa {1} sa ibang akda. Maaalis ito ng I-undo.
+3678	Inalis ang parallel ng {0} at {1}. Maibabalik ito ng I-undo.
+3679	{0} · parallel na sipi ng {1} sa {2}: {3}
+3680	{0} = {1} (parehong lugar)
+3681	Wala na sa iisang lugar ang mga label na ito, o naitala na ang pagkakatumbas.
+3682	Nasa parehong lugar sa teksto ang dalawang label.
+3683	naitala ang parihaba sa pahina ng scan
+3684	Mga pahinang walang text layer na binasa ng OCR: {0}; hindi mabasa: {1}.
+3685	Hindi naka-install ang Tesseract OCR, kaya hindi mababasa ang mga pahinang walang text layer.
+3686	Mga wika ng OCR para sa mga pahinang walang text layer (mga code ng Tesseract, gaya ng deu+lat)
+3687	Hindi listahan ng mga code ng wika ng Tesseract, gaya ng deu+lat, ang “{0}”; walang na-import.
+3688	Walang trained data ang Tesseract para sa mga wika ng OCR na ito: {0}. I-install ang data, o palitan o alisin ang mga wika ng OCR; walang na-import.
+3689	Walang ibinigay na wika ng OCR, kaya hindi binasa ang mga pahinang walang text layer.
+3690	Idagdag sa cursor
+3691	I-import ang mga marker ng rebisyon
+3692	I-import ang mga marker ng orihinal
+3693	Ilagay ang cursor sa teksto ng isang dokumento sa Code o Disenyo, saka buksang muli ang mga coordinate ng source.
+3694	sa orihinal
+3695	Maglagay ng heading ng bibliograpiya na hindi hihigit sa {0} karakter.
+3696	Hindi puwedeng maglaman ang heading ng bibliograpiya ng mga karakter na hindi valid sa XHTML.
+3697	Pumili ng kahit isang rekord mula sa bibliograpikong library ng proyekto.
+3698	Naka-link na ang tekstong ito sa parehong mga rekord.
+3699	Hindi na tugma sa rebisyon ang napiling range ng sitasyon. Piliin itong muli.
+3700	Ilapat o i-discard ang mga edit sa dokumento ng sitasyon bago baguhin ang anchor nito.
+3701	Nagbago ang library ng sitasyon. Buksan itong muli at subukan ulit.
+3702	May mga rekord o anchor na hindi valid o hindi suportado sa library ng sitasyon.
+3703	May mga akda, source, iskema, label o coordinate na hindi valid o hindi suportado sa mga sistema ng sanggunian.
+3704	Mali ang pagkakabuo ng mga sistema ng sanggunian ng proyekto sa {0}.
+3705	Hindi na tugma sa rebisyon ang teksto ng isang coordinate ng sanggunian. Piliin itong muli.
+3706	Ilapat o i-discard ang mga edit sa dokumento ng coordinate ng sanggunian bago baguhin ang anchor nito.
+3707	Maghambing ng isa hanggang {0} magkakaibang witness.
+3708	Naitala na ang pagkakatumbas na ito.
+3709	Nag-uugnay ang pagkakatumbas ng mga edisyon ng iisang akda. Pumili ng locator mula sa iskema ng parehong akda.
+3710	Nag-uugnay ang pagkakatumbas ng mga locator ng dalawang magkaibang iskema. Tumutukoy na sa parehong sipi ang magkaparehong label ng iisang iskema.
+3711	Pumili ng file na BibTeX (.bib), RIS (.ris) o CSL JSON (.json).
+3712	May maling pagkakabuo ng datos ang bibliograpiya o hindi ito naka-encode bilang UTF-8.
+3713	Hindi maisusulat ang label sa iskema ng sangguniang ito.
+3714	May nakabinbing draft ang napiling dokumento. Ilapat o i-discard ito bago sumipi, para ilarawan ng locator ang tekstong binabanggit.
+3715	Hindi matukoy ang iskema: dapat plain text ang pangalan nito at dapat manatiling nababasa ang mga label nito kasama ang prefix.
+3716	Wala na ang kahulugan ng iskema ng sanggunian. Buksang muli ang mga coordinate ng source at subukan ulit.
+3717	Wala na sa proyektong ito ang kahulugan ng iskema ng sanggunian.
+3718	Nagbago ang mga sistema ng sanggunian. Buksang muli ang mga ito at subukan ulit.
+3719	Piliin ang teksto ng sitasyon sa loob ng isang talata nang hindi hinahati ang tag.
+3720	Piliin ang tekstong sisipiin sa dokumento ng rebisyon na nasa ayos ng pagbasa, nang hindi hinahati ang tag.
+3721	Gumagamit ng bersyon {0} ng format ang mga sistema ng sanggunian ng proyekto; bersyon {1} ang binabasa ng BookProof na ito. Buksan ang proyekto sa mas bagong BookProof.
+3722	Nag-uugnay ang parallel ng mga sipi ng dalawang magkaibang akda. Para sa dalawang iskema ng iisang akda, magkumpirma na lang ng pagkakatumbas.
+3723	Nagbago ang naaprubahang batch ng pagsusuri. I-preview muli ang kasalukuyang saklaw nito.
+3724	Pumili ng source file para sa batch ng pagsusuring ito.
+3725	Magbukas ng Orihinal at Rebisyon bago magsuri ng pagbabago.
+3726	Nagbago ang session habang iwinawasto ang pagkakaiba. Pinanatili ang kasalukuyan mong gawa; maghambing muli.
+3727	Lumalampas ang pagbabagong ito sa mga hangganan ng dokumentong XHTML. I-edit nang hiwalay ang mga apektadong dokumento.
+3728	Luma na ang pagbabagong ito; maghambing muli.
+3729	Mga nabuong separator ng block lang ang apektado ng pagbabagong ito. I-edit na lang ang nakapaligid na teksto.
+3730	Tanggapin ang mga desisyong ito sa Rebisyon
+3731	+
+3732	Lahat ng uri
+3733	Lahat
+3734	Idinagdag
+3735	Mga talababa
+3736	Mga posibleng nawawalang salita
+3737	Mga nakalimbag na page break
+3738	Istruktura ng talata
+3739	Bantas
+3740	Semantikong istruktura
+3741	Istilo
+3742	Teksto
+3743	Binago
+3744	Magkaiba ang block tag ng magkatugmang teksto. Nagbago ang semantikong papel; kailangan pa ring suriin ang layunin ng may-akda.
+3745	Magkaiba ang naka-embed na CSS source sa parehong resource. Maaaring magkapareho ang nakukuwentang itsura nito.
+3746	May talababa sa Rebisyon na walang kapares sa mga tala o tuloy-tuloy na teksto ng Orihinal. Kailangang suriin ang awtomatikong pagpapares.
+3747	May talababa sa Orihinal na walang kapares sa mga tala o tuloy-tuloy na teksto ng Rebisyon. Kailangang suriin ang awtomatikong pagpapares.
+3748	May talababang lumipat sa loob ng file nito o sa ibang file; nakikita ang kapares nito sa teksto at reperensiya nito, at ipinapakita rito ang anumang pagbabago sa teksto nito. Kailangang suriin ang awtomatikong pagpapares.
+3749	Nasa tuloy-tuloy na teksto ng Rebisyon ang isang talababa ng Orihinal. Kailangang suriin ang awtomatikong pagpapares.
+3750	Talababa na sa Rebisyon ang tuloy-tuloy na teksto ng Orihinal. Kailangang suriin ang awtomatikong pagpapares.
+3751	Nasa ibang teksto ang reperensiya sa ipinares na talababa.
+3752	Iba ang numero o label ng reperensiya sa ipinares na talababa.
+3753	Magkaiba ang teksto ng ipinares na talababa.
+3754	Magkaiba ang mga semantikong tag, wika, role o target ng link sa magkatugmang teksto. Kailangang suriin ang pagkakatumbas at kahalagahan ng mga ito.
+3755	Magkaiba ang sakop ng bold, italic, superscript o subscript sa magkaparehong teksto.
+3756	May nakalimbag na page break ang Rebisyon na walang tugma sa Orihinal. Kailangang suriin ang awtomatikong pagtutugma.
+3757	May nakalimbag na page break ang Orihinal na walang tugma sa Rebisyon. Kailangang suriin ang awtomatikong pagtutugma.
+3758	Nasa ibang teksto ang magkatugmang nakalimbag na page break: lumipat ang break.
+3759	Iba ang label ng pahina ng magkatugmang nakalimbag na page break.
+3760	Pinagsama ang mga talata: lumalampas ang magkatugmang teksto sa isang hati ng talata ng orihinal sa loob ng iisang talata ng rebisyon. Hindi kabilang ang hangganan lang ng resource.
+3761	Hinati ang isang talata: lumalampas ang magkatugmang teksto sa isang hati ng talata ng rebisyon sa loob ng iisang talata ng orihinal. Hindi kabilang ang hangganan lang ng resource.
+3762	Bantas lang ang magkaiba sa hunk ng tekstong ito. Hindi nito pinatutunayan kung aling bersyon ang tama.
+3763	May nakitang pagkakaiba ang pagsusuri ng tala o metadata. Kailangang suriin ang awtomatikong pagtutugma at ang kahalagahan nito.
+3764	Magkaiba ang mga class o inline na deklarasyon ng istilo sa source ng magkatugmang teksto. Maaaring magkapareho ang nakukuwentang itsura ng mga ito.
+3765	Magkaiba ang teksto ng CSS source. Maaaring magkapareho ang nakukuwentang itsura nito.
+3766	Magkaiba ang teksto. Kailangang suriin ang sanhi at kawastuhan nito.
+3767	Nasa isang panig lang ang mga salita. Awtomatikong mungkahi ang posibleng pagkakaligta; posible ring sinadya ang pagdagdag o pagtanggal.
+3768	{0} · {1}
+3769	{0} · mga pagbabago: {1}
+3770	{0} · pagbabago: {1}
+3771	 · linya {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Orihinal: {0}\nRebisyon: {1}
+3774	Pangkalahatang-tanaw ng mga pagbabago. {0}
+3775	Pumili ng marka para mahanap ang pagbabago.
+3776	Walang nakikitang pagbabago sa pangkalahatang-tanaw.
+3777	Itaas: Orihinal. Ibaba: Rebisyon. Sakop ng mga punong marka ang binagong teksto; anchor ng pagpasok o pagtanggal ang mga hungkag na marka. Pinag-uugnay ng mga balangkas ang napiling pagbabago. Nasuri na ang mga pahilis na marka. Mag-click sa track para piliin ang pinakamalapit na nakikitang pagbabago. Gumagalaw ayon sa ayos ng paghahambing ang mga arrow key; pumupunta ang Home/End sa una/huling pagbabago; bumabalik ang Enter sa napiling pagbabago. Maaaring magpatong ang mga siksik na marka; dinadaanan ng keyboard ang bawat nakikitang pagbabago. Hindi kasama ang mga nakabinbing draft.
+3778	{0} / {1} · {2}
+3779	Pagbabago {0} ng {1}: {2}; {3}.\nOrihinal: {4}\nRebisyon: {5}
+3780	 · pahina {0}
+3781	{0} · {1} ¶ {2}
+3782	Nakabinbin ang pagsusuri
+3783	Inalis
+3784	Nasuri
+3785	Nilaktawan
+3786	Uri ng pagbabago
+3787	Naobserbahang pagkakaiba
+3788	Mungkahi — kailangang suriin
+3789	Mga uri ng pagbabago at ebidensya
+3790	Read-only na pangkalahatang-tanaw ng na-commit na ebidensya. Kailangang suriin ang mga posibleng nawawalang salita. Hindi patunay ng maling itsura ang mga pagbabago sa inline na pag-format at CSS source. Hindi isinasaalang-alang ng ebidensya sa talata ang mga hangganan ng file. Sumusunod ang teksto at istruktura sa napiling saklaw ng paghahambing; kasama rin ang mga natuklasan sa pahina, tala at metadata. Hindi kasama ang mga nakabinbing draft.
+3791	Mga obserbasyon: {0} · saklaw ng teksto: {1}
+3792	Hindi alam na resource
+3793	Inilalarawan ng paghahambing ang mga kasalukuyang na-commit na source.
+3794	Inilalarawan ng paghahambing ang mga na-commit na source; may mga nakabinbing draft ng rebisyon na hindi pa naihahambing.
+3795	 · na-commit / may nakabinbing draft
+3796	Nagbago ang na-commit na source. Maa-update ang paghahambing kapag nag-refresh.
+3797	 · luma na
+3798	Inline
+3799	24 na pagbabago
+3800	8 sa 24 ang nasuri
+3801	8 ang nasuri
+3802	Pangunahing teksto
+3803	Pangunahing teksto + mga talababa
+3804	Susunod na pagbabago
+3805	Susunod na file
+3806	Walang anchor ng teksto
+3807	Walang obserbasyon sa uring ito.
+3808	Buksan ang reperensiya sa Orihinal
+3809	Buksan ang source ng Orihinal
+3810	Buksan ang reperensiya sa Rebisyon
+3811	Buksan ang source ng Rebisyon
+3812	Nakabinbin
+3813	Istilong italic
+3814	Nawawalang salita
+3815	Pagwawasto ng OCR
+3816	Hati ng talata
+3817	Bantas
+3818	Nakaraang pagbabago
+3819	Nakaraang file
+3820	−
+3821	Na-restore sa orihinal na teksto: {0}; wala nang pagkakaiba ang mga ito
+3822	Na-restore
+3823	Mga nakikitang hunk: {0}; mga bagong desisyon: {1}; nasuri na: {2}; mga file: {3}; mga hindi kasamang hunk: {4}.
+3824	Mga nakabinbing draft ng source na hindi kasama: {0}. Sumusunod ang I-undo sa pinagsasaluhang patakaran ng history ng draft/Rebisyon.
+3825	{0} · mga nakikitang hunk: {1} · mga bagong desisyon: {2}
+3826	Mga file sa batch na ito
+3827	Mga hunk lang sa mga nakalistang file na tugma sa kasalukuyang filter ng Mga pagbabago ang kasama. Hindi nakadepende ang saklaw na ito sa nakikita sa editor. Pinapanatili ng Tanggapin ang teksto ng Rebisyon at itinatala ang mga desisyon nang hindi kinokopya ang nilalaman ng source. Isang na-commit na hakbang ng I-undo ang buong batch; ang mga desisyon lang nito ang ibinabalik ng I-undo at pinapanatili ang mga mas huling desisyon sa labas ng batch.
+3828	Saklaw: ang mga pagbabago lang na napili sa listahan ng Mga pagbabago at ipinapakita ng mga kasalukuyang filter.
+3829	Saklaw: mga nakikitang hunk na naka-anchor sa {0}. Pinapanatili ang Rebisyon.
+3830	I-preview ang batch ng mga desisyon sa Rebisyon
+3831	Saklaw: ang pila ng Mga pagbabago na tugma sa mga kasalukuyang filter, sa lahat ng nakalistang file.
+3832	Pagsusuri ng buong aklat
+3833	Filter ng pagsusuri
+3834	Nasuri
+3835	Nasuri: {0}
+3836	Nasuri: {0} sa {1}
+3837	Maghanap ng pagbabago…
+3838	Magkatabi
+3839	Nilaktawan
+3840	Pagbabago {0} ng {1} · file {2} ng {3}
+3841	Inihahambing nang linya-por-linya ang mga na-commit na source ng XHTML at CSS, hiwalay sa paghahambing ng teksto. Ipinapares ang mga file ayon sa path, at sumusunod sa ayos ng pagbasa ang mga dokumentong magkaiba ang pangalan. Sariling mga numero ng linya ang gamit ng bawat panig.
+3842	{0} · mga pagbabago: {1}
+3843	Binagong file
+3844	Walang binagong linya sa file na ito.
+3845	Paghahambing ng source
+3846	{0} (nasa rebisyon lang)
+3847	{0} → {1}
+3848	{0} (nasa Orihinal lang)
+3849	Mga pagbabago: {0} sa {1}{2}
+3850	Pagbabago {0} · {1} · {2}
+3851	Pagwawasto
+3852	Sinusuri ang mga na-commit na uri ng pagbabago…
+3853	Nagbago ang paghahambing. Buksang muli ang mga uri ng pagbabago bago mag-navigate.
+3854	Nilalaman ng paghahambing: {0} · mga na-commit na source
+3855	Mga opsyon sa paghahambing
+3856	Nilalaman ng paghahambing: {0}. Huwag pansinin ang whitespace: {1}. Huwag pansinin ang mga soft hyphen: {2}. Nakatagong teksto: {3}. Mga na-commit na source; hindi inihahambing ang mga nakabinbing draft. View ng dokumento lang ang kinokontrol ng Kasalukuyang HTML / Buong EPUB.
+3857	Na-update ang mga opsyon sa paghahambing · mga na-commit na source · pinanatili ang mga draft
+3858	 · Custom
+3859	Naghahambing na ngayon ng {0} ang mga pagkakaiba ng teksto; pinanatili ang mga na-commit na source at draft.
+3860	mga karakter
+3861	mga salita
+3862	Hindi kasama
+3863	Mga talababa/tala sa dulo
+3864	Igrupo ang mga pagbabago ayon sa file
+3865	Huwag pansinin ang soft hyphen
+3866	Huwag pansinin ang mga soft hyphen na U+00AD kapag naghahambing ng teksto. Mahalaga pa rin ang mga karaniwang gitling. Pinapanatili ang mga soft hyphen sa source.
+3867	Huwag pansinin ang whitespace
+3868	Ihambing ang mga token ng semantikong teksto nang walang token ng whitespace. Mahalaga pa rin ang mga hangganan ng salita, laki ng titik, bantas at numero. Hindi nagbabago ang teksto ng aklat at ang na-export na whitespace.
+3869	Isama ang nakatagong teksto
+3870	Isama ang tekstong itinago ng mga suportadong panuntunan sa visibility ng CSS at HTML. Hindi pa rin kasama ang mga script at code ng istilo; hindi kailanman pinapatakbo o kinukuha ang mga resource.
+3871	Kasama
+3872	Mga opsyon · Lahat ng teksto
+3873	Mga opsyon · Mga tala
+3874	Semantikong teksto
+3875	Diff ng source
+3876	Nilalamang teksto
+3877	Magbukas ng Orihinal at Rebisyon para masiyasat ang mga uri ng pagbabago.
+3878	Nailapat sa Rebisyon ang pagwawasto.
+3879	Tugma sa Rebisyon ang pagwawasto; hindi nagbago ang aklat.
+3880	Na-restore sa Rebisyon ang teksto ng hunk ng Orihinal.
+3881	Pinoproseso ang napiling aksyon sa pagsusuri…
+3882	Mga naitalang desisyon sa Rebisyon: {0}; nasuri na: {1}. Isang I-undo ang nagbabalik sa mga desisyon ng batch.
+3883	Nasuri na ang mga na-preview na hunk. Walang idinagdag na bagong hakbang ng I-undo.
+3884	Filter ng pagsusuri: {0}; paghahanap: {1}; saklaw ng teksto: {2}.
+3885	wala
+3886	Nilalaman ng paghahambing: {0}. Mga pagbabagong ipinapakita sa kasalukuyang pila: {1}. Kasama sa batch na ito ang mga pagbabagong itinago ng mga filter ng pila.
+3887	Pinanatili ang Rebisyon; naitala ang desisyon ng pagsusuri.
+3888	Nasuri na ang pagbabagong ito sa Rebisyon.
+3889	Manwal na na-verify laban sa pahina {0} ng PDF · {1:yyyy-MM-dd HH:mm} UTC
+3890	Luma na ang nakaraang pag-verify sa PDF para sa pagbabago/kontekstong ito. I-verify muli matapos tingnan ang scan.
+3891	{0}: {1}
+3892	Na-commit na paghahambing · hindi hinanap ang mga draft ng rebisyon
+3893	Pagbabago {0} · {1} · Na-commit
+3894	Pinapanatili ang teksto ng rebisyon at minamarkahang nasuri ang pagbabago; walang kinokopya sa alinmang direksyon.
+3895	Ilapat at sumunod
+3896	Isinusulat ang iwinastong teksto sa rebisyon at pinipili ang susunod na pagbabago (pagwawasto → Rebisyon); hindi kailanman nagbabago ang Orihinal.
+3897	{0} ng {1}
+3898	Pagbabago {0} ng {1} · {2} · {3} · {4}
+3899	Markahang nakabinbin
+3900	Markahang nasuri

@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Endrede linjer som ikke vises: {0}.
+5	Bruk i trinnet
+6	Godtatt · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Avvist · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Endring {0} fra regelen «{1}» i {2} er {3}. Gjeldende {4} før: {5}; etter: {6}.
+9	Endring {0} fra regelen «{1}» i {2} er {3}. Gjeldende {4} før: {5}; etter: {6}. En deklarasjon i et stilark som er merket important, overstyrer den nye deklarasjonen.
+10	{0} ({1})
+11	Stiloperasjoner
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Foreslåtte endringer: {0}. Valgte elementer: {1}. Endrede dokumenter: {2}. Endringer som et stilark overstyrer: {3}.
+15	Reglene kjøres i den viste rekkefølgen. Hver regel endrer style-attributtet på elementene som selektoren velger i revisjonens innholdsdokumenter. Ingen stilark redigeres, og ingenting lastes inn eller kjøres. En prøvekjøring endrer ingenting. Bruk skriver de godtatte endringene i ett steg, som Angre opphever. Originalen endres aldri.
+16	Den aktive valideringsprofilen tillater ikke innebygde stiler, så Bruk vil bli avvist. Tillat dem i valideringsprofilen først.
+17	style-attributt
+18	ikke deklarert
+19	Godtatt · {0}. {1} · {2} · {3}: {4} → {5}
+20	Kan ikke godtas · {0}. {1} · {2} · {3}: en lenke i {5} peker til «{4}»
+21	Avvist · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operasjon
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor eller XPath
+25	Foreslåtte endringer: {0}. Valgte elementer: {1}. Endrede dokumenter: {2}. Endringer som ville brutt en lenke: {3}.
+26	Reglene kjøres i den viste rekkefølgen. Hver regel velger elementer i brødteksten i revisjonens innholdsdokumenter med en CSS-selektor eller med et XPath-uttrykk som begynner med skråstrek (elementnavn får prefikset h:), og gir dem nytt navn, omslutter dem, løser dem opp eller fjerner dem, eller endrer ett attributt. Selektorene leser dokumentene slik de er før noen regel kjøres. Skript, hendelsesbehandlere, innebygd innhold og eksterne referanser avvises, og en endring som ville brutt en lenke, kan ikke godtas. En prøvekjøring endrer ingenting. Bruk skriver de godtatte endringene i ett steg, som Angre opphever. Originalen endres aldri.
+27	(fjernet)
+28	Mål
+29	Flytt elementene som kildeselektoren velger, til før, etter eller inn i det ene elementet som målselektoren velger i samme dokument. Du kan bruke en CSS-selektor eller et XPath-uttrykk som begynner med / eller (. Prøvekjøringen endrer ingenting. ID-ene flyttes med elementene, så lenkene virker fortsatt.
+30	{0}: {1} kan ikke flyttes: {2}
+31	{0}: {1} → {2}; ID-er som flyttes: {3}
+32	Linjer det flyttes fra og settes inn på
+33	ingen
+34	Kjør forhåndsvisningen for å se hva som ville bli flyttet.
+35	Selektoren for elementene som skal flyttes, treffer ingenting i boken.
+36	Plassering
+37	Etter målet
+38	Før målet
+39	I begynnelsen av målet
+40	På slutten av målet
+41	Planlagte flyttinger
+42	Elementer som flyttes: {0}. Dokumenter: {1}.
+43	målselektoren velger mer enn ett element
+44	målet ligger inne i et element som flyttes
+45	målet finnes ikke i dette dokumentet
+46	målet tillater ikke disse elementene der
+47	Et dokument avviser flyttingen, så ingenting kan skrives.
+48	Elementer som skal flyttes
+49	Godta
+50	Godta alle
+51	Godtatt: {0} av {1}.
+52	Bruk godtatte endringer
+53	Godtatt · {0}. {1} · {2}: «{3}» → «{4}»
+54	Avvist · {0}. {1} · {2}: «{3}» → «{4}»
+55	godtatt
+56	avvist
+57	Foreslåtte endringer
+58	Kildekode med de godtatte endringene
+59	Kildekode før
+60	Endring {0} fra regelen «{1}» i {2} er {3}.
+61	Endring {0} fra regelen «{1}» i {2} er {3}. Den leser tekst som skrives av endringene {4}. Derfor godtas den bare sammen med dem, og den vises der den opprinnelige teksten deres står.
+62	Velg en endring for å sammenligne kildekoden før og etter.
+63	Kildekode slik den er skrevet
+64	Prøvekjøring
+65	{0} {1}
+66	Prøvekjøringen ble avvist: {0}
+67	Start en prøvekjøring for å vise endringene reglene ville gjort. Ingenting endres før du tar dem i bruk.
+68	Kjører reglene på kopier av revisjonen…
+69	Bare «{0}» ble kjørt. Bruk skriver bare de godtatte endringene fra denne regelen.
+70	Prøvekjør valgt regel
+71	Reglene er endret etter prøvekjøringen. Kjør den på nytt for å vise endringene fra disse reglene.
+72	Foreslåtte endringer: {0}. Treff: {1}. Endrede dokumenter: {2}. Tomme treff som er hoppet over: {3}.
+73	↵
+74	Avvis
+75	Avvis alle
+76	Legg til regel
+77	Regel {0}
+78	Dokumenter regelen leser
+79	Regelen er på
+80	Treff
+81	Regler
+82	Bokstavelig tekst
+83	Skill mellom store og små bokstaver
+84	Flytt ned
+85	Flytt opp
+86	Navn
+87	Det finnes ingen regler ennå. Legg til en regel for å begynne.
+88	Finn
+89	Regulært uttrykk
+90	Fjern regel
+91	Erstatt med
+92	{0}. {1}
+93	{0} · endringer: {1}, treff: {2}
+94	{0} (av)
+95	{0} (kan ikke kjøres)
+96	Omfang
+97	Alle innholdsdokumenter
+98	Valgte dokumenter
+99	Bare hele ord
+100	Eksporter regler
+101	Regler eksportert til {1}: {0}.
+102	Reglene kjøres i den viste rekkefølgen på teksten i revisjonens innholdsdokumenter, aldri på markeringskoden. En prøvekjøring endrer ingenting. Bruk skriver de godtatte endringene i ett steg, som Angre opphever. Originalen endres aldri.
+103	Importer regler
+104	Regler importert fra {1}: {0}. Start prøvekjøringen på nytt.
+105	Reglene ble ikke eksportert: {0}
+106	Reglene ble ikke importert: {0}
+107	⇥
+108	{0}. Grunnlag: {1}
+109	{0} · {1}
+110	høy sikkerhet
+111	lav sikkerhet
+112	middels sikkerhet
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Foreslår reparasjoner av OCR-tekst i alle innholdsdokumentene i revisjonen. Hver regel er av til du slår den på, og den foreslår en endring bare der det er grunnlag for det. Noter, lenker og tomme markører med betydning beholdes. Forhåndsvisningen leser kopier av revisjonen og de gyldige utkastene. Se gjennom hvert forslag med grunnlaget for det, og ta deretter i bruk de godtatte i ett steg, som Angre opphever. Originalen endres aldri.
+119	ASCII-skrivemåte (med tap)
+120	Skriver bokstaver med diakritiske tegn i ASCII, for eksempel đ som dj og ß som ss. Hver endring gir tap av informasjon og får en advarsel. Et ord uten ASCII-skrivemåte, for eksempel et kyrillisk ord, blir stående som det er.
+121	{0} ⚠
+122	Serbisk kyrillisk til latinsk
+123	Normaliserer forfatterens tekst i alle innholdsdokumentene i revisjonen, aldri markeringskode, attributter, kommentarer, kode eller adresser. Forhåndsvisningen leser kopier av revisjonen og de gyldige utkastene. Se gjennom hver endring, og ta i bruk de godtatte i ett steg, som Angre opphever. Originalen endres aldri.
+124	Normalisering
+125	Serbisk latinsk til kyrillisk
+126	Endringen følger de dokumenterte reglene uten tvil.
+127	Skriver alle anførselstegn, ellipser og tankestreker i ASCII, for systemer som ikke godtar noe annet.
+128	Enkel tegnsetting
+129	Konverterer hele ord i tekst som har serbisk som språk. Tekst på andre språk, fremmedord, romertall, kode og adresser blir stående som de er. En tvetydig lj, nj eller dž eller et mulig romertall konverteres med en advarsel.
+130	Skriver anførselstegn, apostrofer, tankestreker og ellipser slik språket i hver tekst skriver dem: „…“ på serbisk, “…” på engelsk. Tekst uten angitt språk følger bokens språk. Et tegn uten make blir stående som det er.
+131	Typografisk tegnsetting
+132	Konverter også tekst uten angitt språk
+133	Endring {0} ({1}) i {2} er {3}. {4}
+134	{0} · {1}
+135	{0}: «{1}» · {2}
+136	Ikke endret
+137	Forhåndsvis
+138	Forhåndsvis endringene for å få dem i en liste. Ingenting endres før du tar i bruk de godtatte.
+139	Leser kopier av revisjonen…
+140	Alternativene er endret etter forhåndsvisningen. Forhåndsvis på nytt for å vise endringene med disse alternativene.
+141	Foreslåtte endringer: {0}. Endrede dokumenter: {1}. Steder som ikke er endret: {2}.
+142	Lagre innstillinger
+143	ingen skift
+144	sideskift foran
+145	begynner på en høyreside
+146	begynner på en venstreside
+147	 /
+148	Treff {0}: {1} i {2}, linje {3}, kolonne {4}, element <{5}>, anker #{6}. Kildekoden vises slik den er skrevet; boken endres ikke.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Forhåndsvis innstillingene for å se hva de treffer. En forhåndsvisning endrer ingenting.
+151	Innstillingene er endret etter forhåndsvisningen. Forhåndsvis på nytt for å se hva disse innstillingene treffer.
+152	Viser hvor utskriften finner kapittelstarter, sideskift, lesestart, det første bildet og innholdsoppføringene i alle dokumentene i revisjonens leserekkefølge. Forhåndsvisningen leser kopier av revisjonen og de gyldige utkastene og viser hvert treff med dokument, linje, kolonne og element. Ingenting i boken endres: Lagre innstillinger legger disse innstillingene i utskriftsprofilen i ett steg, som Angre i inspektøren opphever. Originalen endres aldri.
+153	Strukturgjenkjenning
+154	Kapittelstart ({0})
+155	Innholdsnivå {0}
+156	Regel for skift ({0})
+157	Første bilde, utelatt fra utskriften: {0}
+158	Lesingen begynner her
+159	linje over, {0}
+160	Kapittelstarter: {0}. Sideskift: {1}. Innholdsoppføringer per nivå: {2}. Dokumenter som ikke er lest: {3}.
+161	Dokumenter som ikke er lest
+162	Legg til CSS-trinn
+163	Legg til HTML-trinn
+164	Legg til flyttetrinn
+165	Legg til teksttrinn
+166	Tok i bruk trinn i planen: {0}. Dokumenter: {1}. Alt i ett steg.
+167	Bruk valgte trinn
+168	{0} (bygger på en avvist endring)
+169	{0} (ny)
+170	{0}. {1} · {2}: «{3}» → «{4}»
+171	;
+172	Dokumenter planen endrer
+173	Foreslåtte endringer
+174	Ikke lenger foreslått etter en tidligere avvisning: {0}
+175	Planen ble kjørt på nytt. Endringer som skrives: {0}, avvist: {1}, ikke lenger foreslått: {2}.
+176	Endrede linjer i det valgte dokumentet
+177	Prøvekjør planen
+178	Prøvekjøringen ble avbrutt; ingenting er endret.
+179	Planen kan ikke tas i bruk: {0}
+180	Planen er endret. Prøvekjør den før du tar den i bruk.
+181	Trinn {0} av {1}: {2}
+182	Starter prøvekjøringen…
+183	Prøvekjøring: trinn kjørt: {0}, endringer: {1}, dokumenter: {2}. Ingenting er tatt i bruk ennå.
+184	Rediger regler
+185	Eksporter plan
+186	Importer plan
+187	Flytting
+188	Fjern trinn
+189	{0}. {1}: endringer {2}, dokumenter {3}
+190	{0}. {1}: avvist – {2}
+191	{0}. {1}: ble ikke kjørt
+192	Prøvekjøring per trinn
+193	Trinn {0} kjøres på alle innholdsdokumenter.
+194	Reglene i trinn {0} er beholdt. Kjør planen på nytt.
+195	Trinn {0} kjøres nå som trinn {1}.
+196	Trinn {0} er slått av.
+197	Trinn {0} kjøres igjen.
+198	Trinn {0} er fjernet fra planen.
+199	Hva hvert trinn gjorde; de valgte trinnene tas i bruk
+200	{0}. {1} · {2} · regler: {3}
+201	{0}. {1} · {2} · regler: {3} · av
+202	Dokumenter det valgte trinnet kjøres på (ingen valgt: alle innholdsdokumenter)
+203	Trinn {0} kjøres på valgte dokumenter: {1}.
+204	Trinn i planen
+205	Slå på eller av
+206	De godtatte endringene gir ingen forskjell i noe dokument, så ingenting ble skrevet.
+207	Tok i bruk de godtatte CSS-endringene ({0}) i revisjonens dokumenter ({1}) i ett steg. Angre opphever det.
+208	Tok i bruk de godtatte heuristiske forslagene ({0}) i revisjonens dokumenter ({1}) i ett steg. Angre opphever det.
+209	Tok i bruk de godtatte HTML-endringene ({0}) i revisjonens dokumenter ({1}) i ett steg. Angre opphever det.
+210	Flyttede elementer: {0}. Dokumenter: {1}.
+211	Tok i bruk de godtatte normaliseringene ({0}) i revisjonens dokumenter ({1}) i ett steg. Angre opphever det.
+212	Prosjektet ble endret mens strukturgjennomgangen var åpen, så innstillingene ble ikke lagret.
+213	Strukturinnstillingene er lagret i utskriftsprofilen. Angre i inspektøren opphever det. Boken er ikke endret.
+214	Utskriftsprofilen har allerede disse strukturinnstillingene, så ingenting ble lagret.
+215	Tok i bruk de godtatte transformasjonene ({0}) i revisjonens dokumenter ({1}) i ett steg. Angre opphever det.
+216	Automatiseringsplan
+217	Trinn eksportert til {1}: {0}.
+218	Trinn importert fra {1}: {0}.
+219	{0} ble ikke importert: {1}
+220	Automatisering
+221	Plan
+222	Kjør
+223	Automatiseringsplanen har ingen trinn ennå.
+224	Prøvekjøringen av planen pågår.
+225	Prøvekjør planen først.
+226	Velg minst ett trinn som ble kjørt.
+227	ID-en {0} er allerede i bruk i dette dokumentet.
+228	Et ankernavn må være en gyldig XML-ID: en bokstav eller en understrek fulgt av bokstaver, sifre, bindestreker, punktumer eller understreker.
+229	Velg et støttet innebygd element som ikke er tomt, for å løse det opp.
+230	Velg et støttet innebygd element å omslutte med.
+231	Velg ren tekst, støttet formatering eller tilpasning til målets stil.
+232	Teksten på utklippstavlen inneholder tegn som ikke kan lagres i XHTML.
+233	Innholdet på utklippstavlen overskrider grensen for innliming. Lim inn et mindre utvalg.
+234	Utklippstavlen har ingen støttet tekst å lime inn.
+235	Markeringskoden på utklippstavlen er nøstet for dypt. Lim inn som ren tekst i stedet.
+236	Disse valgte blokkene kan ikke redigeres sammen uten at de mister struktur eller identitet.
+237	Dette utvalget kan ikke deles eller få linjeskift i Utforming.
+238	Disse blokkene kan ikke slås sammen uten at de mister struktur eller attributter.
+239	Det må stå et listeelement foran det første elementet før det kan rykkes inn.
+240	Et fragmentmål må angi en ID som finnes i en XML-ressurs.
+241	Lenker kan bruke lokale ressurser i boken eller fullstendige URL-er med http, https, mailto og tel. Kjørbare og andre URL-typer er blokkert.
+242	Skriv inn en lenkereferanse uten mellomrom først eller sist og uten kontrolltegn.
+243	Denne listen har underordnede elementer som ikke er listeelementer. Se over strukturen i Kode.
+244	Innrykket kan bare reduseres når den nøstede listen står sist i det overordnede elementet. Se over innholdet etter listen i Kode.
+245	Plasser skrivemerket i teksten i et avsnitt eller en overskrift for å sette inn et anker.
+246	Plasser skrivemerket i et XHTML-element, eller merk innholdet i det.
+247	Plasser skrivemerket i et XML-element eller en XML-tagg.
+248	Plasser skrivemerket der det tematiske skillet skal stå, uten å merke noe.
+249	Den aktive valideringsprofilen tillater ikke strukturen som limes inn.
+250	Gi sluttaggen nytt navn
+251	Gi starttaggen nytt navn
+252	Bytt navn innenfor støttede innebygde tagger eller innenfor tagger for avsnitt og overskrifter. Strukturelle beholdere og fremmede elementer må redigeres i kildekoden.
+253	Plasser skrivemerket i et element i brødteksten for å redigere attributtene.
+254	Velg avsnitt eller elementer som står ved siden av hverandre i én XHTML-liste.
+255	Velg listeelementer for å øke eller redusere innrykket.
+256	Merk først innholdet i kildekoden som skal omsluttes.
+257	{0} er oppført to ganger.
+258	{0} er ikke et gyldig attributtnavn eller en gyldig attributtverdi.
+259	Elementet ble endret før attributtene ble tatt i bruk. Åpne Attributter på nytt.
+260	ID-en {0} er allerede i bruk i dette dokumentet.
+261	{0} er ikke en gyldig ID. En ID er et XML-navn uten mellomrom og kolon.
+262	{0} har fortsatt lenker eller ID-referanser som peker til seg: {1}. Endre dem, eller gi ID-en nytt navn i stedet.
+263	Et tematisk skille hører hjemme i avsnittstekst eller mellom blokker i brødteksten eller en seksjon, ikke i overskrifter, lister, tabeller eller innebygd formatering.
+264	Dette elementet inneholder blokker eller innhold som ikke støttes. Gi det nytt navn i kildekoden.
+265	Løs bare opp støttet innebygd innhold i et overordnet element som tillater det.
+266	Oppløsningen ville fjernet attributter som ID-er, språk, klasser eller referanser. Rediger dem i kildekoden først.
+267	Omslutt bare fullstendig innebygd innhold i XHTML-brødteksten. Blokker og elementer som ikke støttes, må redigeres i kildekoden.
+268	Et EPUB-innholdsdokument må ha html som rotelement i XHTML-navneområdet.
+269	En XML-tagg er ufullstendig.
+270	Velg en kolonne innenfor den valgte kildelinjen.
+271	Velg en linje innenfor den gjeldende kildekoden.
+272	Velg en EPUB-, HTML- eller XHTML-fil.
+273	Velg et .epub-mål for den gjennomgåtte kopien.
+274	CSS-syntaks
+275	Dokumentet overskrider grensen på 64 MiB.
+276	Duplisert EPUB-ressurs: {0}
+277	Duplisert ressurs: {0}
+278	EPUB-en overskrider grensen for utpakket størrelse.
+279	EPUB-en har ingen lesbare XHTML-dokumenter i leserekkefølgen (spine).
+280	EPUB-en mangler META-INF/container.xml.
+281	EPUB-ens pakkefil mangler.
+282	Banen til EPUB-ens pakkefil mangler.
+283	EPUB-kildekoden må ha html som rotelement i XHTML-navneområdet.
+284	Du må ha en revisjons-EPUB for å eksportere EPUB.
+285	Eksporten må lage en egen gjennomgått kopi. Velg en annen bane enn den til originalen, revisjonen, PDF-en eller prosjektets kildefiler.
+286	Filen overskrider grensen på 512 MiB.
+287	Ugyldig absolutt EPUB-bane.
+288	Ugyldig CSS-syntaks.
+289	Linje {0}, kolonne {1}: {2}
+290	{0}: {1}
+291	Dokument i leserekkefølgen mangler: {0}
+292	Bare HTML/XHTML-innholdsdokumenter kan redigeres.
+293	Bare referanser til ressurser i denne åpne boken kan åpnes her.
+294	Referansemålet er ikke en ressurs i denne åpne boken: {0}
+295	Denne ressursen kan ikke registreres i manifestet til revisjons-EPUB-en.
+296	Ressursinnholdet må være initialisert.
+297	Manifestet har motstridende registreringer for denne ressursen. Rett dem i Kode før du redigerer den.
+298	Ressursen finnes ikke lenger: {0}
+299	Ressursbanen peker ut av boken.
+300	Velg et HTML/XHTML-innholdsdokument.

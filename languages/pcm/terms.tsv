@@ -1,0 +1,274 @@
+Original	Original
+Revision	Revision
+Draft	Draft
+Comparison	Compare
+Changes	Change dem
+Correction	Correction
+Reviewed	Don review am
+Synchronization	Waka together
+Code	Code
+Design	Design
+Split	Split
+Workspace	Workspace
+Panels	Panel dem
+Inspector	Inspector
+Recovery versions	Rescue version dem
+Annotations	Reader note dem
+Highlight	Highlight
+Bookmarks	Bookmark dem
+Ink	Ink
+OCR	OCR
+Scan	Scan
+Source coordinates	Place for edition
+Rules	Rule dem
+Dry run	Test run
+Accept	Accept am
+Reject	Reject am
+Soft hyphen	Soft hyphen
+Contents	Contents list
+Index	Index
+Manifest	Manifest
+Reading order (spine)	Order to read (spine)
+Page list	Page list
+Page marker	Page marker
+Page break	Page break
+Metadata	Metadata
+Resources	Resource dem
+Anchor	Anchor
+Footnote	Footnote
+Endnote	Endnote
+Caption	Caption
+Heading	Heading
+Styles	Style dem
+Theme	Theme
+Proofing	Text check
+Spelling	Spelling
+Grammar	Grammar
+Dictionary	Dictionary
+Suggestion	Suggestion
+Validation	Validation
+Findings	Finding dem
+Problems	Problem dem
+Citations	Citation dem
+Bibliography	Bibliography
+References	Reference dem
+Locator	Exact place
+Citation style	Citation style
+edition	edition
+Print profile	Print profile
+Preflight	Check bifor print
+Imposition	Arrange page for sheet
+Signature 16	Bundle of 16 page
+Bleed	Bleed
+Crop marks	Mark for cutting
+Gutter	Space for binding
+Creep per sheet	Page shift for each sheet
+Running header	Header for evri page
+Duplex	Print two side
+Booklet	Booklet
+Hyphenation	Divide word
+Minimum widow lines	Smallest line for page top
+Minimum orphan lines	Smallest line for page bottom
+PDF outline / bookmarks	PDF outline / bookmark dem
+Transliteration	Change script
+Accessibility	Accessibility
+Image without alternative text	Image wey no get alternative text
+Text with too little contrast	Text wey im contrast too small
+Language	Language
+Open	Open am
+Save	Save am
+Save as	Save am as
+Close	Close am
+Cancel	Cancel am
+Apply	Apply am
+OK	OK
+Yes	Yes
+No	No
+Insert	Put am inside
+Delete	Delete am
+Remove	Comot am
+Replace	Replace am
+Edit	Edit am
+Add	Add am
+Undo	Undo am
+Redo	Do am again
+Copy	Copy am
+Cut	Cut am
+Paste	Paste am
+Find	Find am
+Search	Search am
+Filter	Filter am
+Select	Select am
+Choose	Choose am
+Show	Show am
+Hide	Hide am
+Move up	Carry go up
+Move down	Carry go down
+Rename	Change name
+Discard	Throw am away
+Restore	Bring am back
+Reset	Set am back
+Refresh	Refresh am
+Update	Update am
+Import	Import am
+Export	Export am
+Preview	See am first
+Print	Print am
+Publish	Publish am
+Run	Run am
+Stop	Stop am
+Continue	Dey go on
+Retry	Try am again
+Browse	Look round
+New	New one
+Duplicate	Make copy
+Merge	Join together
+Undock	Comot for dock
+Zoom	Zoom
+Settings	Setting dem
+Preferences	How you want am
+Options	Option dem
+Default	Default
+Custom	Your own
+Automatic	Automatic
+None	Nothing
+All	All of dem
+Current	Di one for now
+Previous	Di one bifor
+Next	Next one
+First	First one
+Last	Last one
+File	File
+Folder	Folder
+Path	Path
+Document	Document
+Book	Book
+Project	Project
+Edition	Edition
+Chapter	Chapter
+Section	Section
+Page	Page
+Paragraph	Paragraph
+Sentence	Sentence
+Word	Word
+Character	Character
+Line	Line
+Column	Column
+Row	Row
+Cell	Cell
+Table	Table
+List	List
+Image	Image
+Cover	Cover
+Link	Link
+Target	Place e dey go
+Label	Label
+Note	Note
+Marker	Marker
+Selection	Wetin you select
+Caret	Cursor
+Range	Range
+Block	Block
+Element	Element
+Attribute	Attribute
+Property	Property
+Value	Value
+Class	Class
+Tag	Tag
+Selector	Selector
+Style sheet	Stylesheet
+Source	Source
+Text	Text
+Font	Font
+Size	Size
+Spacing	Space between
+Margin	Margin
+Indent	Indent
+Alignment	Alignment
+Colour	Color
+Border	Border
+Layout	Layout
+Panel	Panel
+Tab	Tab
+Window	Window
+Dialog	Dialog
+Ribbon	Ribbon
+Toolbar	Toolbar
+Status bar	Status bar
+Button	Button
+Field	Field
+Shortcut	Shortcut
+Command	Command
+View	View
+Theme	Theme
+Light	Light
+Dark	Dark
+High contrast	Strong contrast
+Error	Error
+Warning	Warning
+Message	Message
+Valid	E correct
+Invalid	E no correct
+Unsaved	Neva save
+Saved	Don save
+Applied	Don apply
+Pending	Dey wait
+Missing	E no dey
+Empty	Nothing dey inside
+Unknown	We no know
+Available	E dey
+Unavailable	E no dey available
+Read only	Only to read
+Printer	Printer
+Paper	Paper
+Sheet	Sheet
+Header	Header
+Footer	Footer
+Outline	Outline
+Profile	Profile
+Reader	Reader
+Editor	Editor
+Author	Author
+Title	Title
+Publisher	Publisher
+Year	Year
+Language	Language
+Library	Library
+Collection	Collection
+Record	Record
+Item	Item
+Identifier	Identifier
+API key	API key
+Account	Account
+Password	Password
+Rule	Rule
+Pattern	Pattern
+Regular expression	Regular expression
+Match	Match
+Replacement	Replacement
+History	History
+Version	Version
+Backup	Backup
+Report	Report
+Result	Result
+Quotation marks	Quotation mark dem
+Dash	Dash
+Superscript	Superscript
+Subscript	Subscript
+Bold	Bold
+Italic	Italic
+Underline	Underline
+!commands	Bare verb. If the English command has no object, add “am”: Save am, Open am. If it has an object, no “am”: Save book, Open file. When a sentence names a button, leave “am” out: “Undo fit reverse am”, “Apply go write dem”
+!fixed verbs	insert X = put X; remove X = comot X; delete X = delete X; move X = carry X go …; rename X = change name of X; discard = throw away; restore = bring back; preview X = see X first (noun: preview); merge = join together; select = select; choose = choose; toggle X = on/off X; reverse (Undo) = reverse; keep = keep; go to = go; reveal = show; review = review; validate = validate; retry = try again
+!address	“you”, “your”. Never “sir”, never “una” for one reader
+!spelling	Use only these: di, dis, dat, dem, dia (their), there (place), wit, without, wia, wen, wey, wetin, pesin, pipo, tin, evri, evritin, sometin, nothing, oda, anoda, becos, bifor, afta, den, plenti, neva (= not yet), comot, enta, pass (= more than), sabi, tok, ontop, inside, imsef, demsef, say (= that), first, only, still, again, one, wan (= want), so dat, gats is not used (write “must”)
+!pronouns	Thing or person: e (subject), am (object), im (possessive). Many: dem, dem, dia. “It is” = “na” before a noun, “dey” before a place or state
+!tense	dey = going on now or always; don = finished; go = future; no = not; neva = not yet; no fit = cannot
+!plural	Singular noun + dem: rule dem, draft dem; with a number the noun stays bare: {0} draft, {0} error. This is right for every number. No English -s plural (exceptions: “contents list”, CSS pixels as unit)
+!status	Finished state in a caption: Don + verb (Don save, Don apply, Don skip); not yet: Neva + verb; in a sentence: E don …, We don …
+!who acts	The program tells what it did with “We don …” or “E don …”; what went wrong: “We no fit …”
+!other words	current X = dis X (dis document) or X wey dey now; previous X = X wey dey bifor; next X = next X; read-only = only to read; editable = you fit edit am; valid/invalid = correct / no correct; stale = don old; committed = wey don apply; unapplied draft = draft wey you neva apply; pending = dey wait; missing = no dey; target of a link = place wey link dey go; destination file = place to save; caret = cursor; table of contents = contents list; reading order = order to read; match case = follow letter case; whole word = complete word; uppercase/lowercase = big letter / small letter; literal text = exact text; failed = no work
+!quotation marks	“…”, inside them ‘…’. Apostrophe ’ is not needed: use “im” or “of”, not English ’s
+!punctuation	As in English, no space before : ; ! ?; ellipsis …
+!captions	A caption that is one loanword may equal English (Font, Table), but at most one entry in ten may. Where Naijá has a natural form, use it: Page wey dey now, Don save, Style dem
+!foreign words	EPUB, HTML, CSS, OCR stay as they are and take “di” and “dem”: di EPUB, EPUB dem

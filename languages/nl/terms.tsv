@@ -1,0 +1,289 @@
+Original	Origineel
+Revision	Revisie
+Draft	Concept
+Comparison	Vergelijking
+Changes	Wijzigingen
+Correction	Correctie
+Reviewed	Beoordeeld
+Synchronization	Synchronisatie
+Code	Code
+Design	Ontwerp
+Split	Gesplitst
+Workspace	Werkruimte
+Panels	Panelen
+Inspector	Inspector
+Recovery versions	Herstelversies
+Annotations	Annotaties
+Highlight	Markering
+Bookmarks	Bladwijzers
+Ink	Inkt
+OCR	OCR
+Scan	Scan
+Source coordinates	Broncoördinaten
+Rules	Regels
+Dry run	Proefrun
+Accept	Accepteren
+Reject	Afwijzen
+Soft hyphen	Zacht afbreekstreepje
+Contents	Inhoud
+Index	Index
+Manifest	Manifest
+Reading order (spine)	Leesvolgorde (spine)
+Page list	Paginalijst
+Page marker	Paginamarkering
+Page break	Pagina-einde
+Metadata	Metadata
+Resources	Boekbestanden
+Anchor	Anker
+Footnote	Voetnoot
+Endnote	Eindnoot
+Caption	Bijschrift
+Heading	Kop
+Styles	Stijlen
+Theme	Thema
+Proofing	Taalcontrole
+Spelling	Spelling
+Grammar	Grammatica
+Dictionary	Woordenboek
+Suggestion	Suggestie
+Validation	Validatie
+Findings	Bevindingen
+Problems	Problemen
+Citations	Citaties
+Bibliography	Bibliografie
+References	Referenties
+Locator	Vindplaats
+Citation style	Citatiestijl
+edition	editie
+Print profile	Afdrukprofiel
+Preflight	Preflight
+Imposition	Inslagschema
+Signature 16	Katern van 16
+Bleed	Afloop
+Crop marks	Snijtekens
+Gutter	Rugmarge
+Creep per sheet	Verdringing per vel
+Running header	Lopende koptekst
+Duplex	Dubbelzijdig
+Booklet	Boekje
+Hyphenation	Woordafbreking
+Minimum widow lines	Min. weduweregels
+Minimum orphan lines	Min. weesregels
+PDF outline / bookmarks	PDF-overzicht / bladwijzers
+Transliteration	Transliteratie
+Accessibility	Toegankelijkheid
+Image without alternative text	Afbeelding zonder alternatieve tekst
+Text with too little contrast	Tekst met te weinig contrast
+Language	Taal
+Open	Openen
+Save	Opslaan
+Save as	Opslaan als
+Close	Sluiten
+Cancel	Annuleren
+Apply	Toepassen
+OK	OK
+Yes	Ja
+No	Nee
+Insert	Invoegen
+Delete	Verwijderen
+Remove	Verwijderen
+Replace	Vervangen
+Edit	Bewerken
+Add	Toevoegen
+Undo	Ongedaan maken
+Redo	Opnieuw
+Copy	Kopiëren
+Cut	Knippen
+Paste	Plakken
+Find	Zoeken
+Search	Zoeken
+Filter	Filteren
+Select	Selecteren
+Choose	Kiezen
+Show	Weergeven
+Hide	Verbergen
+Move up	Omhoog
+Move down	Omlaag
+Rename	Naam wijzigen
+Discard	Verwerpen
+Restore	Herstellen
+Reset	Resetten
+Refresh	Vernieuwen
+Update	Bijwerken
+Import	Importeren
+Export	Exporteren
+Preview	Voorbeeld
+Print	Afdrukken
+Publish	Publiceren
+Run	Uitvoeren
+Stop	Stoppen
+Continue	Doorgaan
+Retry	Opnieuw proberen
+Browse	Bladeren
+New	Nieuw
+Duplicate	Dupliceren
+Merge	Samenvoegen
+Undock	Loskoppelen
+Zoom	Zoomen
+Settings	Instellingen
+Preferences	Voorkeuren
+Options	Opties
+Default	Standaard
+Custom	Aangepast
+Automatic	Automatisch
+None	Geen
+All	Alle
+Current	Huidig
+Previous	Vorige
+Next	Volgende
+First	Eerste
+Last	Laatste
+File	Bestand
+Folder	Map
+Path	Pad
+Document	Document
+Book	Boek
+Project	Project
+Edition	Editie
+Chapter	Hoofdstuk
+Section	Sectie
+Page	Pagina
+Paragraph	Alinea
+Sentence	Zin
+Word	Woord
+Character	Teken
+Line	Regel
+Column	Kolom
+Row	Rij
+Cell	Cel
+Table	Tabel
+List	Lijst
+Image	Afbeelding
+Cover	Omslag
+Link	Koppeling
+Target	Doel
+Label	Label
+Note	Noot
+Marker	Markeringsteken
+Selection	Selectie
+Caret	Cursor
+Range	Bereik
+Block	Blok
+Element	Element
+Attribute	Attribuut
+Property	Eigenschap
+Value	Waarde
+Class	Klasse
+Tag	Tag
+Selector	Selector
+Style sheet	Stijlblad
+Source	Bron
+Text	Tekst
+Font	Lettertype
+Size	Grootte
+Spacing	Afstand
+Margin	Marge
+Indent	Inspringen
+Alignment	Uitlijning
+Colour	Kleur
+Border	Rand
+Layout	Indeling
+Panel	Paneel
+Tab	Tabblad
+Window	Venster
+Dialog	Dialoogvenster
+Ribbon	Lint
+Toolbar	Werkbalk
+Status bar	Statusbalk
+Button	Knop
+Field	Veld
+Shortcut	Sneltoets
+Command	Opdracht
+View	Weergave
+Theme	Thema
+Light	Licht
+Dark	Donker
+High contrast	Hoog contrast
+Error	Fout
+Warning	Waarschuwing
+Message	Bericht
+Valid	Geldig
+Invalid	Ongeldig
+Unsaved	Niet opgeslagen
+Saved	Opgeslagen
+Applied	Toegepast
+Pending	Openstaand
+Missing	Ontbreekt
+Empty	Leeg
+Unknown	Onbekend
+Available	Beschikbaar
+Unavailable	Niet beschikbaar
+Read only	Alleen-lezen
+Printer	Printer
+Paper	Papier
+Sheet	Vel
+Header	Koptekst
+Footer	Voettekst
+Outline	Overzicht
+Profile	Profiel
+Reader	Lezer
+Editor	Editor
+Author	Auteur
+Title	Titel
+Publisher	Uitgever
+Year	Jaar
+Language	Taal
+Library	Bibliotheek
+Collection	Collectie
+Record	Record
+Item	Item
+Identifier	Identificatie
+API key	API-sleutel
+Account	Account
+Password	Wachtwoord
+Rule	Regel
+Pattern	Patroon
+Regular expression	Reguliere expressie
+Match	Overeenkomst
+Replacement	Vervanging
+History	Geschiedenis
+Version	Versie
+Backup	Back-up
+Report	Rapport
+Result	Resultaat
+Quotation marks	Aanhalingstekens
+Dash	Streepje
+Superscript	Superscript
+Subscript	Subscript
+Bold	Vet
+Italic	Cursief
+Underline	Onderstrepen
+! Commands and buttons	Infinitive at the end, object first, no article: Document sluiten, Alle regels exporteren, Tabel invoegen…
+! Sentences that instruct	Imperative without u: Kies een bestand. Selecteer eerst een alinea. The reader is u / uw, never je
+! Quotation marks	“…”; inside them ‘…’. Straight quotes stay only around arguments of XML and .NET messages: '{0}'
+! Ellipsis	One character … directly after the word: Exporteren…
+! Colon and semicolon	No space before; lower case after a colon inside a sentence
+! Numbers	Noun first: Concepten: {0}. Fouten: {0} · Waarschuwingen: {1}. Never {0} concepten
+! Compounds with names and abbreviations	Hyphen: EPUB-bestand, HTML-document, CSS-regel, XML-tag, PDF-pagina, Unicode-teken; plural EPUB’s, ID’s, PDF’s, URL’s with ’
+! Headings and captions	Sentence case: only the first word and names have a capital
+! Undo in sentences	Name of the command with capitals: Ongedaan maken draait dit terug; “as one step that Undo reverses”: als één stap, die u met Ongedaan maken terugdraait
+! Names of views and workspaces	Capital, no quotes, no article: in Ontwerp, in Code, in Gesplitst; workspaces Bewerken, Vergelijken
+! Original and Revision in sentences	het Origineel, de Revisie with a capital where English has one, otherwise het origineel, de revisie
+! Reader’s note, note of a book	A footnote or endnote is noot, plural noten; a note a reader writes (annotation) is notitie, plural notities
+! Resource	A file inside the book: boekbestand; with a type simply HTML-bestand, XML-bestand. Never bron or resource
+! Source	HTML text of a document and a cited work: bron; “in the source”: in de bron
+! Spine	In sentences leesvolgorde; “spine” only in the caption Leesvolgorde (spine)
+! Contents and table of contents	Contents: Inhoud; table of contents: inhoudsopgave
+! Rule and line	Both are Regel; where both stand together: tekstregel or bronregel for the line
+! Pane	deelvenster; panel is paneel; tab of the window is tabblad
+! Commit, committed	vastleggen, vastgelegd (apply, applied: toepassen, toegepast)
+! Unapplied draft, pending draft, stale	niet-toegepast concept, openstaand concept, verouderd
+! Preview as a verb	Voorbeeld weergeven; imperative: Bekijk het voorbeeld
+! Match	Noun: overeenkomst; Match case: Hoofdlettergevoelig; Whole word: Heel woord
+! Quotation	citaat (quoted passage); citation is citatie
+! Reference	link inside a book (href, idref): verwijzing; bibliographic record: referentie
+! Package, package document	pakket, pakketdocument; navigation document: navigatiedocument; media type: mediatype
+! Stylesheet, font size, line spacing	stijlblad, tekengrootte, regelafstand
+! Undock, float, redock	Loskoppelen, Loskoppelen, Terugplaatsen
+! Refused, failed	geweigerd, mislukt; could not: kan … niet
+! Click, press, drag	klik op, druk op, sleep; keys: Enter, Esc, Home, pijltoetsen

@@ -1,0 +1,300 @@
+301	Hindi tiyak ang ID ng fragment sa kasalukuyang target na source: {0}
+302	Nawawala ang ID ng fragment sa kasalukuyang target na source: {0}
+303	Read-only ang resource na ito: {0}
+304	Idinedeklara ng source ang encoding na “{0}”, na hindi mabasa ng BookProof. I-save ang file bilang UTF-8 o magdeklara ng sinusuportahang encoding. Walang na-import.
+305	Gumamit ng hayagang lokal na reference na walang whitespace sa simula o dulo.
+306	Root ng XHTML
+307	Syntax ng XHTML
+308	Syntax ng XML
+309	{0} Linya {1}, posisyon {2}.
+310	Hindi tugma ang start tag na “{0}” sa linya {1} posisyon {2} sa end tag ng “{3}”.
+311	Hindi inaasahang natapos ang file. Hindi naisara ang mga sumusunod na element: {0}.
+312	Hindi inaasahang natapos ang file habang pina-parse ang {0}.
+313	Hindi inaasahang token ang “{0}”. Ang inaasahang token ay “{1}” o “{2}”.
+314	Hindi inaasahang token ang “{0}”. Ang inaasahang token ay “{1}”.
+315	Hindi inaasahang token ang “{0}”. Whitespace ang inaasahan.
+316	Hindi valid na karakter sa attribute ang “{0}”, hexadecimal value {1}.
+317	Hindi valid na karakter ang “{0}”, hexadecimal value {1}.
+318	Hindi maaaring magsimula ang pangalan sa karakter na “{0}”, hexadecimal value {1}.
+319	Hindi maaaring isama sa pangalan ang karakter na “{0}”, hexadecimal value {1}.
+320	Hindi pinapayagan ang “]]>” sa character data.
+321	Dobleng pangalan ng attribute ang “{0}”.
+322	Hindi nakadeklarang prefix ang “{0}”.
+323	May reference sa hindi nakadeklarang entity na “{0}”.
+324	Nagkaroon ng error habang pina-parse ang EntityName.
+325	Hindi valid na syntax para sa hexadecimal na numeric entity reference.
+326	Hindi valid na syntax para sa decimal na numeric entity reference.
+327	Higit sa isa ang root element.
+328	Nawawala ang root element.
+329	Hindi valid ang data sa antas ng root.
+330	Hindi inaasahang end tag.
+331	May literal string na hindi naisara.
+332	Hindi maaaring maglaman ng “--” ang isang XML comment, at hindi maaaring “-” ang huling karakter nito.
+333	Hindi inaasahang XML declaration. Dapat na ang XML declaration ang unang node sa dokumento, at walang pinapayagang whitespace bago ito.
+334	Para sa seguridad, ipinagbabawal ang DTD sa XML na dokumentong ito. Para paganahin ang pagproseso ng DTD, itakda sa Parse ang property na DtdProcessing ng XmlReaderSettings at ipasa ang mga setting sa method na XmlReader.Create.
+335	Hindi valid na karakter sa ibinigay na encoding.
+336	Hindi valid na deklarasyon ng namespace.
+337	Hindi valid ang numero ng bersyon na “{0}”.
+338	Hindi ma-access ng proseso ang file na “{0}” dahil ginagamit ito ng ibang proseso.
+339	Hindi mahanap ang file na “{0}”.
+340	Hindi mahanap ang isang bahagi ng path na “{0}”.
+341	Tinanggihan ang access sa path na “{0}”.
+342	Mayroon nang file na “{0}”.
+343	Masyadong mahaba ang path na “{0}”, o masyadong mahaba ang isang bahagi nito.
+344	Read-only na file system: “{0}”
+345	Kulang ang espasyo sa disk para sa “{0}”.
+346	Kulang ang espasyo sa disk.
+347	Hindi makabasa nang lampas sa dulo ng stream.
+348	Sira ang isang local file header.
+349	Hindi mahanap ang rekord na End of Central Directory.
+350	Hindi tugma ang CRC32 checksum ng na-extract na data sa inaasahang value mula sa archive.
+351	Na-compress ang entry sa archive gamit ang hindi sinusuportahang paraan ng compression.
+352	Hindi valid na pattern na “{0}” sa offset {1}. {2}
+353	Kulang ang mga ).
+354	Sobra ang mga ).
+355	Walang sinusundan ang quantifier na “{0}”.
+356	Naka-nest na quantifier na “{0}”.
+357	Hindi naisarang set na [].
+358	Baligtad ang ayos ng range na [x-y].
+359	Hindi maisasama ang class na \\{0} sa range ng mga karakter.
+360	Hindi pinapayagang {{x,y}} na may x > y.
+361	Dapat na mas maliit o katumbas ng Int32.MaxValue ang mga numero ng quantifier at capture group.
+362	Hindi pinapayagang \\ sa dulo ng pattern.
+363	Hindi nakikilalang escape sequence na \\{0}.
+364	Kulang o hindi valid ang mga hexadecimal digit.
+365	Hindi kilalang property na “{0}”.
+366	May reference sa hindi natukoy na numero ng group na {0}.
+367	May reference sa hindi natukoy na pangalan ng group na “{0}”.
+368	Hindi valid na pangalan ng group: dapat magsimula ang mga pangalan ng group sa karakter ng salita.
+369	Hindi nakikilalang construct ng pagpapangkat.
+370	Nag-time out ang Regex engine habang itinutugma ang pattern sa input na string. Maaaring mangyari ito sa maraming dahilan, kabilang ang napakalaking input o sobrang backtracking dahil sa mga naka-nest na quantifier, back-reference at iba pa.
+371	Hindi maisalin sa Unicode ang mga byte na {0} sa index {1} mula sa tinukoy na code page.
+372	Iniulat ng system: {0}
+373	Sira ang Central Directory.
+374	Hindi tugma ang bilang ng mga entry na inaasahan sa End Of Central Directory sa bilang ng mga entry sa Central Directory.
+375	Hindi kasya sa Int64 ang offset patungo sa Central Directory.
+376	Hindi sinusuportahan ang mga archive na hinati o nasa maraming bahagi.
+377	Kailangan ng password para sa mga naka-encrypt na entry.
+378	Paghahambing
+379	Bumalik sa editor
+380	2-way
+381	3-way
+382	Mga source
+383	Maramihang pagsusuri
+384	Pumili ng file…
+385	Mga property ng source
+386	Alisin ang source
+387	Orihinal na OCR
+388	Kasalukuyang EPUB
+389	Na-scan na PDF
+390	Paghahambing ng istilo
+391	Istruktura ng HTML
+392	Mga opsyon sa diff
+393	Unang pagbabago
+394	Huling pagbabago
+395	Lahat ng pagbabago
+396	Nakumpirma
+397	Na-restore
+398	Nilaktawan
+399	Status ng pagbabago
+400	Pag-format
+401	Mga uri
+402	Mga nakikitang pagbabago
+403	Ulat ng pagsusuri
+404	Batch
+405	Pagbasa nang bawat linya
+406	Mga nakikitang source ng sanggunian
+407	Ipakita ang orihinal na sanggunian
+408	Ipakita ang na-scan na PDF na sanggunian
+409	Panatilihing nakikita ang kahit isang source ng sanggunian.
+410	Hindi nakikita ang orihinal. Nananatili itong nakakabit at hindi nagbago ang paghahambing.
+411	Nakikita na muli ang orihinal.
+412	Hindi nakikita ang na-scan na PDF. Nananatili itong nakakabit kasama ang pagkakahanay nito.
+413	Nakikita ang na-scan na PDF.
+414	Magkabit ng orihinal bago ito ipakita.
+415	Magkabit ng na-scan na PDF bago ito ipakita.
+416	Buksan ang workspace na Paghambingin para piliin ang mga nakikitang source ng sanggunian nito.
+417	Kanselahin
+418	Dapat na may hangganan at positibong numero ang resource ng layout: {0}
+419	Isara
+420	Minana
+421	I-preview
+422	I-save
+423	Pumunta sa
+424	Mga gamit ng napiling istilo
+425	I-import…
+426	{0} · {1}
+427	Ilapat
+428	[nonbreaking space]
+429	Pumili ng mga pagpapalit na ilalapat
+430	Offset sa source {0}: {1} · {2} → {3}
+431	Kasalukuyang HTML
+432	Ipasok
+433	Wika
+434	Hindi tinukoy
+435	Kasalukuyang seksyon
+436	Buong aklat
+437	I-export…
+438	Mga iminumungkahing pagbabago: {0}
+439	Napili
+440	Ihanay sa gitna
+441	Ihanay sa kaliwa
+442	Ihanay sa kanan
+443	Ilapat sa mga draft
+444	I-export ang EPUB
+445	Magbukas muna ng rebisyong EPUB.
+446	Palitan ang pangalan
+447	Pag-validate
+448	Pagkakahanay
+449	Mga apektadong file
+450	Error
+451	Babala
+452	italic
+453	I-paste nang may mga opsyon
+454	Orihinal
+455	Rebisyon
+456	Draft
+457	Nae-edit
+458	Read-only
+459	Mga talababa
+460	{0} · {1} · {2} · {3}
+461	Teksto
+462	{0} · {1} · {2}
+463	Hindi isinama ang mga hindi valid na draft ({0})
+464	Mga opsyon
+465	Mga pagbabago
+466	Ilipat ang mga element
+467	Mga panuntunan sa pag-transform ng CSS
+468	Mga panuntunan sa pag-transform ng HTML
+469	Mga panuntunan sa pag-transform ng teksto
+470	CSS
+471	Element
+472	Pag-format
+473	Talata
+474	Istilo
+475	Tipograpiya
+476	Higit pang grupo
+477	Mga susunod na item sa gallery
+478	Mga nakaraang item sa gallery
+479	Laki ng indentation sa mga column
+480	Kaliwang margin
+481	Pagitan ng linya
+482	Kanang margin
+483	{0} {1}
+484	Naka-off
+485	Naka-on
+486	{0} · {1}
+487	EPUB p. {0}
+488	Suriin
+489	May sariling editor at draft ang bawat HTML resource. Nananatili sa loob ng file na iyon ang pagpili, pag-type, pag-paste at pag-edit ng talata. Kailangan ng hiwalay na command sa istruktura para pagsamahin o hatiin ang mga EPUB file, at wala ito rito.
+490	Higit pang tab
+491	Madilim
+492	Maliwanag
+493	Mga nilalaman
+494	walang napiling aklat
+495	Ikasya sa lapad
+496	Mga pagwawastong inilapat sa draft ng Rebisyon: {0}.
+497	Nagbago ang source, ang napili o ang profile habang nakabukas ang mga pagwawasto. Pinanatili ang mga mas bago mong pag-edit.
+498	Piliin ang katumbas na object sa dokumento.
+499	Kasalukuyang XHTML
+500	Naka-on
+501	Naka-off
+502	Hindi kasama ang mga pag-edit na hindi pa nailalapat.
+503	Hanapin ang salita kapag na-click ito
+504	I-click ang isang salita para hanapin ito, o pindutin ang F2 para i-edit ang teksto.
+505	Sa pag-click
+506	Wika ng diksyunaryo
+507	Awto
+508	Hanapin ang salita sa diksyunaryo
+509	Hinahanap ang salita sa mga diksyunaryong na-import para sa wika nito. Ang mga file na iyon lang ang binabasa; ipinapadala lang ang salita sa wiktionary.org kapag pinindot mo ang Buksan sa Wiktionary. Hindi mali ang salitang wala sa isang diksyunaryo. Itinatalaga sa idinaragdag mong diksyunaryo ang wikang nasa field na Wika.
+510	Salita
+511	Hanapin
+512	Mga artikulo
+513	Mga na-import na diksyunaryo
+514	Magdagdag ng diksyunaryo…
+515	Alisin ang diksyunaryo
+516	Mga artikulong nahanap para sa “{1}”: {0}.
+517	Wala sa anumang na-import na diksyunaryo ng wikang ito ang “{0}”. Hindi ibig sabihin nito na mali ang salita.
+518	Hindi nasuri ng paghahanap ang lahat ng diksyunaryo.
+519	Walang na-import na diksyunaryo para sa wikang ito ({0}). Magdagdag ng diksyunaryong StarDict para maghanap ng mga salita.
+520	hindi itinakda ang wika
+521	Mag-type ng salita, o ilagay ang cursor sa isang salita bago buksan ang paghahanap.
+522	{0} — {1} ({2})\n{3}
+523	eksakto
+524	ibang laki ng titik
+525	anyo ng salita
+526	ibang script
+527	{0} · {1} · mga pangunahing salita: {2}
+528	{0} — hindi mabasa: {1}
+529	Idinagdag ang diksyunaryong “{0}” (mga pangunahing salita: {1}).
+530	Inalis ang {0} sa listahan ng diksyunaryo; hindi ginalaw ang mga file nito.
+531	Nagbago ang napiling diksyunaryo. Suriin ang na-update na listahan at subukan muli.
+532	Hindi ma-save ang listahan ng diksyunaryo.
+533	Mag-import ng diksyunaryong StarDict (.ifo)
+534	Hindi idinagdag ang diksyunaryo: {0}
+535	Buksan sa Wiktionary
+536	Binubuksan sa iyong browser ang pahina ng salita sa wiktionary.org. Ipinapadala lang ang salita kapag pinindot mo ang button na ito.
+537	Binuksan sa browser ang pahina ng salita sa {0}.
+538	Hindi mabuksan ang browser para sa {0}; walang ipinadala.
+539	Hanapin ang salita sa tabi ng teksto
+540	Highlight
+541	Hanapin ang salita
+542	Mga setting ng diksyunaryo
+543	Magdagdag ng tala
+544	{0} · {1}
+545	Ang mga na-import na diksyunaryo lang ang binabasa. Ipinapadala lang ang salita kapag binuksan mo ang Wiktionary.
+546	Diksyunaryo
+547	I-edit ang talatang ito sa Code para mapanatili ang XHTML markup nito.
+548	Wala na ang napiling talata.
+549	Hindi maaaring tumawid ang pagpapalit sa mga hangganan ng XHTML file. Magpalit sa bawat file nang hiwalay.
+550	Pahina ng EPUB {0}
+551	 · #{0}
+552	Magbukas muna ng nae-edit na rebisyong EPUB.
+553	Magkakapatong o hindi valid na mga range ng pagpapalit sa {0}
+554	Magkakapatong na mga range ng na-render na teksto sa {0}
+555	Hindi sinusuportahan sa kapalit na teksto ang mga pagpapalit ng Regex mula sa capture/konteksto. Gumamit ng literal na kapalit na walang $1, ${{name}}, $&, $$ o kaugnay na syntax ng pagpapalit.
+556	Paghahanap sa na-render
+557	Hindi maaaring hatiin ng pagpapalit ang isang Unicode scalar. Ayusin ang regex para tumugma sa mga buong karakter.
+558	Available lang ang pagpapalit para sa nae-edit na nilalaman ng rebisyon.
+559	Pumili muna ng resulta ng paghahanap sa rebisyon.
+560	Hindi ligtas ang pagkakamapa ng range ng na-render na teksto. Patakbuhing muli ang Hanapin.
+561	Nagbago ang rebisyon. I-preview muli ang pagpapalit.
+562	Nagbago ang source. Walang pinalitan; mag-preview muli: {0}
+563	Nagbago ang source mula nang maghanap. Patakbuhing muli ang Hanapin: {0}
+564	May kasamang nabuong separator o hindi sinusuportahan/bahagyang hangganan ng teksto ang tugmang na-render na ito. Pumili ng buong teksto sa loob ng isang file at subukan muli.
+565	Aktibong source.
+566	{0} · {1} · {2} · {3}
+567	Minamarkahan ng mga patayong tuldok-tuldok na linya ang nilalamang walang kapares. Minamarkahan ng mga pahalang na tuldok-tuldok na linya ang espasyong idinagdag para ihanay ang tumutugmang teksto.
+568	Larawan sa aklat
+569	Tingnan sa Code ang reference ng larawan para sa {0}.
+570	Walang teksto o larawan ang pahinang ito na mapaglalagyan ng tinta.
+571	Tinta sa pahina
+572	Hindi maipakita ang {0}.
+573	Buksan ang <{0}> element sa Code para makita ang laman nito.
+574	Teksto ng talata
+575	Mga range ng direktang pag-format: {0}
+576	Ruler ng view ng dokumento sa mga CSS pixel
+577	Draft na hindi pa nailalapat.
+578	Mag-click kung saan mo gustong mag-type, o pindutin ang F2 para i-edit ang napiling teksto.
+579	Piliin ang larawang ito, saka gamitin ang Ipasok o i-edit ang larawan para baguhin ang source at accessible na paglalarawan nito.
+580	{0} · weight {1} · lapad {2} · {3} · mga glyph: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	oblique
+583	patayo
+584	{0} × {1} pixel
+585	Hindi valid na draft na hindi pa nailalapat.
+586	Walang preview para sa ganitong uri ng resource.
+587	Buksan sa Code
+588	Pumili at kumopya ng teksto. Hindi mababago ang source na ito.
+589	Baguhin ang laki ng mga column ng source na {0} at {1}
+590	Baguhin ang laki ng mga pane na Code at Disenyo
+591	Baguhin ang laki ng dalawang view ng dokumento
+592	I-drag o gamitin ang mga arrow key na Kaliwa/Kanan para baguhin ang laki. Pinagpapantay ng Home o ng double-click ang mga pane.
+593	I-drag o gamitin ang mga arrow key na Pataas/Pababa para baguhin ang laki. Pinagpapantay ng Home o ng double-click ang mga pane.
+594	I-drag o gamitin ang mga arrow key na Kaliwa/Kanan para baguhin ang laki. Pinagpapantay ng Home o ng double-click ang lahat ng column ng source.
+595	{0} · {1}
+596	Walang preview: hindi nababasang font ang mga byte na ito.
+597	Walang preview: hindi nababasang larawan ang mga byte na ito.
+598	Binabago ng mga pag-edit ang draft ng rebisyon. Hindi kailanman ino-overwrite ng Ilapat, I-save at I-export ang orihinal na source.
+599	Hindi valid na draft
+600	Hindi valid na source

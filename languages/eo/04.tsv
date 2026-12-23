@@ -1,0 +1,300 @@
+901	{0} estas la sola dokumento en la legordo.
+902	La pakaĵdokumento havas neniun elementon {0}.
+903	La naviga dokumento ŝanĝiĝis, antaŭ ol la paĝolisto estis aplikita; malfermu la paĝoliston denove.
+904	La navigilo page-list havas neniun ordigitan liston por redakti.
+905	La naviga dokumento ŝanĝiĝis, antaŭ ol la enhavtabelo estis aplikita. Malfermu Enhavon denove.
+906	Ĉi tiu EPUB havas neniun navigan dokumenton de EPUB 3 por redakti.
+907	Enigu identigilon; EPUB bezonas ĝin.
+908	Enigu titolon; EPUB bezonas ĝin.
+909	“{0}” ne estas valida XML-identigilo.
+910	La identigilon {0} uzas pli ol unu ero.
+911	{0} ne aplikeblas: {1}
+912	“{0}” ne estas datumtipo.
+913	Nur XHTML-ero povas esti la naviga dokumento.
+914	Nur unu ero povas esti la naviga dokumento.
+915	{0} havas neniun unuopan valoron por redakti; ĝi restas senŝanĝa.
+916	{0} ne povas esti malplena; BookProof konservas ekzistantajn metadatumojn anstataŭ forigi ilin.
+917	{0} enhavas signojn, kiujn XML ne povas teni.
+918	Anstataŭigeblas nur bildoj PNG, JPEG, GIF kaj WebP kaj tiparoj TrueType, OpenType, WOFF kaj WOFF2; {0} estas {1}.
+919	La dosiero {0} havas neniun elementon kun la identigilo “{1}”.
+920	La dosiero {0} ne estas en la libro.
+921	La manifesto ne listigas ĉi tiun dosieron.
+922	La ero {0} de la legordo ne estas legebla XHTML-dokumento.
+923	La legordo nomas la eron “{0}”, kiun la manifesto ne listigas.
+924	La legordo listigas {0} pli ol unufoje.
+925	La aktiva profilo de validokontrolo ne permesas metadatumojn {0}.
+926	La pakaĵo ŝanĝiĝis, antaŭ ol la redakto de la manifesto estis aplikita; malfermu la manifeston denove.
+927	La metadatumoj de la pakaĵo ŝanĝiĝis, antaŭ ol la redakto estis aplikita. Malfermu Metadatumojn denove.
+928	La pakaĵdokumento havas neniun elementon metadata.
+929	Anstataŭaĵo ne rajtas superi la rimedlimon de 64 MiB.
+930	La anstataŭaĵo estas {0}, sed {1} estas {2}. Elektu dosieron en la sama formato, por ke ĝiaj referencoj kaj manifesta ero restu ĝustaj.
+931	La anstataŭaĵo havas la samajn bajtojn kiel {0}; nenio estis ŝanĝita.
+932	Elektu bildon PNG, JPEG, GIF aŭ WebP aŭ tiparon TrueType, OpenType, WOFF aŭ WOFF2 kiel anstataŭaĵon.
+933	La revizio ŝanĝiĝis, antaŭ ol {0} estis anstataŭigita. Elektu la anstataŭaĵon denove.
+934	Aldoni eron
+935	Aldoni paĝon
+936	Apliki
+937	Apliki manifeston
+938	Apliki metadatumojn
+939	Apliki paĝoliston
+940	Apliki enhavon
+941	La enhavo kun siaj ligiloj estis movita al {0}. Malfari movas ĝin reen.
+942	La elektita bildo ricevas la econ de EPUB-kovrilo; ĝiaj aliaj uzoj en la teksto kaj ĝiaj bajtoj restas senŝanĝaj.
+943	Kovrilbildo
+944	La libro nomas neniun kovrilbildon.
+945	Metadatumoj de libro
+946	Krei el paĝomarkiloj
+947	Etikedo
+948	Ero {0}: {1}
+949	Celo
+950	(sen etikedo)
+951	{0}, nivelo {1}, {2}. {3}
+952	{0} · antaŭ la antaŭa ero en la legordo
+953	{0}
+954	{0} · legordo {1}
+955	Aktuala kovrilo: {0}
+956	Titolo
+957	La enhavo de {0} estis aldonita ĉe la fino de {1}, kaj ĉiu ligilo al ĝi sekvas ĝin. Malfari denove apartigas ilin.
+958	Redakti la enhavtabelon
+959	Dosiernomo
+960	Uzu literojn, ciferojn, streketojn, substrekojn kaj punktojn. Renomita dosiero restas en sia dosierujo kaj retenas sian finaĵon, kaj ĉiu ligilo al ĝi estas ĝisdatigata en la sama paŝo.
+961	Importi bilddosieron…
+962	Pliigi deŝovon
+963	Redaktu identigilojn, datumtipojn kaj ecojn. Ŝanĝita identigilo estas anstataŭigata en la legordo kaj aliaj referencoj de la pakaĵo; renomu rimedon por ŝanĝi ĝian href.
+964	Identigilo
+965	Datumtipo
+966	Ecoj
+967	Eroj: {0}; kun problemoj: {1}.
+968	Kunfandi la elektitan dokumenton kun la sekva
+969	Kunfandi kun la sekva dokumento
+970	Aŭtoro
+971	Ŝanĝitaj valoroj estas skribataj en la pakaĵon kiel unu paŝo, kiun Malfari nuligas. Ĉiu alia metadatuma elemento, atributo kaj precizigo restas, kaj nenio estas forigata.
+972	Identigilo
+973	Restas senŝanĝa: {0}
+974	Lingvo (BCP 47)
+975	Titolo
+976	Movi al la sekva dokumento
+977	Movi al la antaŭa dokumento
+978	Movi malsupren
+979	Movi supren
+980	Movi la elektitajn blokojn al la sekva dokumento
+981	Movi la elektitajn blokojn al la antaŭa dokumento
+982	Aliaj metadatumoj
+983	Malpliigi deŝovon
+984	Ĉiu vico nomas presitan paĝon unufoje kaj ligas al ĝia paĝomarkilo laŭ la legordo. La enhavtabelo kaj la legordo ne ŝanĝiĝas.
+985	Paĝetikedo
+986	Paĝoj: {0}; kun problemoj: {1}.
+987	Ligilo al paĝomarkilo
+988	Forigi
+989	Forigi
+990	Kovrilo de libro
+991	Generi enhavtabelon
+992	Manifesto
+993	Paĝolisto
+994	Dividi antaŭ ĉi tiu bloko
+995	Dividi {0} antaŭ la elektita bloko en novan dokumenton
+996	Blokoj de la dokumento
+997	rompitaj ligiloj: {0}
+998	La malneto de {0} havas eraron. Ĝia lasta valida teksto estas montrata.
+999	La malneto de la pakaĵo ne legeblas, do la aplikita strukturo estas montrata: {0}
+1000	lingvo {0}
+1001	{0} en {1}
+1002	Ligiloj de la dosiero
+1003	Sekva problemo
+1004	Elektu dokumenton por vidi ĝiajn blokojn.
+1005	La libro havas neniun enhavtabelon.
+1006	Neniu ligilo ligas ĉi tiun dosieron kun alia.
+1007	ekster la linia legordo
+1008	Malfermita: {0}.
+1009	Superrigardo de strukturo
+1010	Enhavtabelo
+1011	Redakti manifeston
+1012	La revizio havas neniujn strukturajn nodojn.
+1013	Iri al
+1014	Dosieroj (manifesto)
+1015	{0} — problemo: {1}
+1016	Legordo (spino)
+1017	{0}. {1}
+1018	Eroj de la enhavo: {0}; dokumentoj en la legordo: {1}; dosieroj: {2}; problemoj: {3}.
+1019	Strukturo
+1020	{0} ŝanĝiĝis, post kiam ĝi estis legita, do nenio estis malfermita.
+1021	Legado de la strukturo de la libro…
+1022	titolo “{0}”
+1023	Uzata de {0} ({1})
+1024	Uzas {0} ({1})
+1025	Enhavtabelo
+1026	Ĉiu ero ligas al dokumento de la legordo aŭ al unu el ĝiaj intertitoloj. Ero povas esti maksimume unu nivelon pli profunda ol la ero antaŭ ĝi, kaj eroj, kiuj laŭ la legordo venas antaŭ la antaŭa ero, estas markitaj. Nur la listo toc estas reskribata, kiel unu paŝo, kiun Malfari nuligas.
+1027	Inkluzivi intertitolojn
+1028	La eroj venas el la intertitoloj laŭ la legordo kaj malfermiĝas en la redaktilo de la enhavtabelo por trarigardo. Etikedoj de ekzistantaj eroj kaj validaj manaj eroj restas; nenio estas skribata, ĝis vi aplikas.
+1029	Intertitoloj 1 ĝis {0}
+1030	Uzi kiel kovrilon
+1031	›
+1032	Pliaj elementoj: {0}
+1033	Elekti {0}
+1034	Apliku aŭ forĵetu la malneton de la naviga dokumento antaŭ ol redakti la enhavtabelon.
+1035	La kovrilo nun estas {0}.
+1036	La revizio ŝanĝiĝis dum la elekto de la kovrilo; elektu ĝin denove.
+1037	La kovrilo ne povis esti ŝanĝita.
+1038	La manifesto estis ĝisdatigita. Ŝanĝitaj eroj: {0}.
+1039	La manifesto ne povis esti ŝanĝita.
+1040	La manifesto ne ŝanĝiĝis.
+1041	Metadatumoj
+1042	La metadatumoj ŝanĝiĝis. Malfari nuligas la ŝanĝon, kaj Konservi tenas ĝin en la projekto.
+1043	La metadatumoj ne povis esti ŝanĝitaj: {0}
+1044	La metadatumoj ne ŝanĝiĝis.
+1045	Malfermu reviziitan EPUB kun naviga dokumento por redakti ĝian enhavtabelon.
+1046	La paĝolisto estis aplikita. Paĝoj: {0}.
+1047	La paĝolisto ne povis esti ŝanĝita.
+1048	La paĝolisto ne ŝanĝiĝis.
+1049	La enhavtabelo ŝanĝiĝis. Malfari nuligas la ŝanĝon, kaj Konservi tenas ĝin en la projekto.
+1050	La enhavtabelo ne povis esti ŝanĝita: {0}
+1051	La enhavtabelo ne ŝanĝiĝis.
+1052	{0} Preterpasitaj intertitoloj sen identigilo: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nAplikitaj bajtoj: {5:N0}\n\n{6}
+1054	Anstataŭigeblas nur bildoj PNG, JPEG, GIF kaj WebP kaj tiparoj TrueType, OpenType, WOFF kaj WOFF2.
+1055	La rimedoj de la originalo estas nurlegaj.
+1056	Anstataŭigi {0}
+1057	Anstataŭigi retenas ĉi tiun vojon, ĝiajn referencojn kaj ĝian manifestan eron; Malfari restaŭras la antaŭajn bajtojn.
+1058	La rimedo ne povis esti anstataŭigita: {0}
+1059	{0} · {1} · metadatumoj de la rimedo en Inspektilo
+1060	{0} estis anstataŭigita (bajtoj: {1:N0}); ĝiaj vojo, referencoj kaj manifesta ero ne ŝanĝiĝis. Malfari restaŭras la antaŭajn bajtojn.
+1061	Elektu bildon aŭ tiparon de la revizio en Libro por anstataŭigi ĝin.
+1062	Aldoni dokumenton
+1063	Trovi referencojn
+1064	Movi pli frue en la legordo
+1065	Movi pli poste en la legordo
+1066	Forigi dosieron
+1067	Renomi dosieron
+1068	{0} estis aldonita. Malfari denove forigas ĝin.
+1069	{0} estis movita en la legordo. Malfari movas ĝin reen.
+1070	La dosieroperacio ne estis aplikita: {0}
+1071	{0} estis forigita kun sia manifesta ero. Malfari restaŭras ĝin.
+1072	{0} estis renomita al {1} kun ĉiu ligilo al ĝi. Malfari restaŭras la malnovan nomon.
+1073	Nova dokumento
+1074	Dividi {0} ĉe la kursoro en novan dokumenton
+1075	{0} estis dividita; la resto daŭras en {1}, post ĝi en la legordo, kaj ligiloj al movitaj identigiloj sekvas ilin.
+1076	La fonto aŭ la kursoro ŝanĝiĝis, dum la nova dokumento ricevis nomon; nenio estis dividita.
+1077	Anstataŭigi la elektitan bildon aŭ tiparon
+1078	Malfermu reviziitan EPUB por redakti la metadatumojn de ĝia pakaĵo.
+1079	Apliku aŭ forĵetu la malneton de la pakaĵdokumento antaŭ ol redakti metadatumojn.
+1080	Redakti metadatumojn de libro
+1081	Aldoni dokumenton post la elektita
+1082	Renomi la elektitan dosieron
+1083	Forigi la elektitan dosieron
+1084	Movi la elektitan dokumenton pli frue
+1085	Movi la elektitan dokumenton pli poste
+1086	Malfermu reviziitan EPUB por aldoni, renomi, forigi aŭ reordigi ĝiajn dosierojn.
+1087	Unue elektu dosieron de la revizio en Libro.
+1088	Sekcia salto
+1089	Trovi referencojn al la elektita dosiero
+1090	La trovaĵoj nomas, kio mankas kaj kie; neniu priskribo estas elpensata. La kontrasto estas kontrolata por la koloroj, kiujn la libro indikas; teksto sen koloro validas kiel nigra, paĝo kiel blanka. Kontrolu per la okuloj tekston sur bildoj kaj en travideblaj koloroj.
+1091	Kontrolo de alirebleco: eraroj: {0}, avertoj: {1}.
+1092	Ripetita intertitolo sur la sama nivelo
+1093	Malplena intertitolo
+1094	{0} · {1} · {2} · {3}
+1095	Bildo sen alternativa teksto
+1096	Ligilo sen teksto
+1097	Teksto kun tro malalta kontrasto
+1098	La pakaĵo ne deklaras la lingvon de la libro
+1099	La dokumento deklaras neniun lingvon
+1100	Intertitolo transsaltas nivelon
+1101	SVG sen titolo aŭ etikedo
+1102	Tabelo sen kapaj ĉeloj
+1103	Ĉiuj kategorioj
+1104	Ĉiuj gravecoj
+1105	Permesi enliniajn atributojn style
+1106	Permesi kontrolitajn generitajn stilklasojn
+1107	Atributoj
+1108	Klasoj
+1109	CSS-ecoj
+1110	Elementoj
+1111	Metadatumoj
+1112	Metadatumaj ecoj
+1113	Apliki profilon
+1114	Bloki eksporton, dum la validokontrolo raportas erarojn
+1115	Aplikita revizio
+1116	Aplikita revizio + semantika kontrolo de la originalo
+1117	Detaloj
+1118	La analizo de la malneto malsukcesis. {0}
+1119	Antaŭrigardo de malneto · ŝanĝoj: {0} · eraroj: {1} · avertoj: {2}
+1120	Antaŭrigardo de malneto · eraroj: {0} · avertoj: {1}
+1121	Eraro
+1122	Eraroj
+1123	Filtri problemojn de validokontrolo laŭ kategorio
+1124	Filtri problemojn de validokontrolo laŭ graveco
+1125	Aktuala
+1126	Malaktuala
+1127	Kategorio
+1128	Graveco
+1129	Stato
+1130	 · Internaj kontroloj de BookProof · EPUBCheck ne rulita
+1131	Neniuj trovaĵoj pri alirebleco en la XHTML de la libro.
+1132	Neniu revizio kontrolita.
+1133	Neniu revizio kontrolita
+1134	Malfermu revizion por kontroli ĝian validecon.
+1135	Malfermi fonton de elektita problemo
+1136	Malfermi fonton
+1137	“{0}” en {1} enhavas blankspacon; skribu po unu nomo en linio.
+1138	La valideco de la revizio ankoraŭ ne estas kontrolita.
+1139	Kontrolo de alirebleco
+1140	Serĉi problemojn
+1141	Filtru la tabelon laŭ teksto de trovaĵo, regulo, graveco, kategorio, stato aŭ loko en la fonto.
+1142	Sugesto
+1143	Sugestoj
+1144	{0}. Aktivigu por kontroli la validecon de aplikita enhavo kaj malfermi Validokontrolon. Atendantaj malnetoj restas kaj ne estas inkluzivitaj en ĉi tiu kontrolo.
+1145	{0} · trovaĵo pri la tuta libro
+1146	{0} · projektversio {1} · eraroj: {2} · avertoj: {3}
+1147	Eraroj: {0} · avertoj: {1}
+1148	Malnetoj ne kontrolitaj · lasta kontrolo de aplikita enhavo: {0}
+1149	Malnetoj ne kontrolitaj
+1150	Validokontrolo malsukcesis
+1151	Validokontrolo malsukcesis · rezultoj nedisponeblaj · {0}
+1152	Validokontrolo malsukcesis · rezultoj nedisponeblaj
+1153	CSS
+1154	Ligiloj kaj identigiloj
+1155	Markoj
+1156	Notoj
+1157	Kontrolo de originalo
+1158	Aliaj
+1159	Pakaĵo
+1160	Paĝoj
+1161	 · Malnetoj ne kontrolitaj (atendantaj: {0}, nevalidaj: {1})
+1162	Validokontrolo: neniu revizio
+1163	Validokontrolo atendanta
+1164	 · Malnetoj ne kontrolitaj (atendantaj: {0})
+1165	Eraroj: {0} · avertoj: {1} · sugestoj: {2}
+1166	Problemoj de validokontrolo
+1167	Eraroj, avertoj kaj sugestoj el aplikita enhavo. Premu Enter aŭ duoble klaku por malfermi la kontrolitan fonton. Atendantaj malnetoj restas.
+1168	Profilo de validokontrolo
+1169	Validokontrolo kaj Eksporti kontrolas la revizion laŭ ĉi tiu profilo. Aplikita ŝanĝo estas registrata en ĉi tiu projekto kaj konservata kun ĝi; po unu nomo en linio.
+1170	Regulo: {0}
+1171	Validokontrolo malaktuala
+1172	 · Malaktualaj rezultoj; rulu Validokontrolon
+1173	Malaktualaj rezultoj · rulu Validokontrolon
+1174	Permesi klasojn el neŝanĝitaj stilfolioj, kiujn BookProof generis por nomitaj stiloj kaj rekta formatigo. Iliaj deklaroj devas uzi la CSS-ecojn, kiujn ĉi tiu profilo permesas. Klasprefikso sola ne donas permeson.
+1175	Averto
+1176	Avertoj
+1177	La libro ŝanĝiĝis post la kontrolo; rulu ĝin denove.
+1178	La problemo de validokontrolo ne povis esti malfermita: {0}
+1179	Ĉi tio estas trovaĵo pri la tuta libro, sen unu loko en la fonto. Trarigardu ĝiajn regulon kaj detalojn.
+1180	La problemo de validokontrolo estas malaktuala; rulu Validokontrolon kaj elektu la aktualan trovaĵon.
+1181	La kontrolita fonto ŝanĝiĝis; rulu Validokontrolon antaŭ ol iri al ĉi tiu trovaĵo.
+1182	Neniu momentkopio de validokontrolo disponeblas. Unue rulu Validokontrolon.
+1183	 · malnetoj ne inkluzivitaj
+1184	 · malaktualaj rezultoj markitaj
+1185	Raporto de validokontrolo eksportita kiel HTML
+1186	JSON-raporto de validokontrolo eksportita · {0} · kaptita projektversio {1}{2}{3}
+1187	La fonto aŭ rezulto de la validokontrolo ŝanĝiĝis dum la elekto de la celo. Eksportu la raporton denove.
+1188	Raporto de validokontrolo eksportita kiel teksto
+1189	{0} {1}. Neniuj dosieroj estis skribitaj.
+1190	{0} {1}. Neniuj dosieroj estis skribitaj; ĉiuj malnetoj plu atendas.
+1191	{0} Trarigardu la elektitan problemon de validokontrolo pri la tuta libro. Neniuj dosieroj estis skribitaj.
+1192	La malneto ŝanĝiĝis, dum ĝia eraro estis malfermata. Reprovu Konservi aŭ Eksporti kun la aktuala fonto.
+1193	Eksporti HTML-raporton de validokontrolo
+1194	Eksporti tekstan raporton de validokontrolo
+1195	Eksporti la kaptitan momentkopion de validokontrolo kiel JSON; amplekso, versio, lokoj, malaktualeco kaj ellasitaj malnetoj estas eksplicite indikitaj. Tio ne aplikas malnetojn kaj ne konservas la projekton.
+1196	Eksporto de la raporto malsukcesis: {0} Reprovu, kiam vi estos preta.
+1197	Eksporti JSON-raporton de validokontrolo
+1198	Elektu celdosieron JSON, HTML aŭ tekstan por la raporto de validokontrolo.
+1199	La raporto devas uzi alian vojon ol tiun de la originalo, la revizio, la PDF aŭ la projekta enigo.
+1200	Graveco|Regulo|Loko|Mesaĝo|Detaloj

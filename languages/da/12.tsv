@@ -1,0 +1,300 @@
+3301	Forrige kapitel
+3302	Forrige overskrift
+3303	Forrige skærmbillede
+3304	Kapitler
+3305	Ren skærm
+3306	Tegn
+3307	Flow
+3308	Fremhæv
+3309	Margener
+3310	Navigation
+3311	Læsning
+3312	Gennemgang
+3313	Kildesider
+3314	Tekstmærker
+3315	Understreg
+3316	Smallere notemargen
+3317	Bredere notemargen
+3318	Åbn en tekstressource for at tilføje et bogmærke.
+3319	Dette er bogens første kapitel.
+3320	Dette er bogens sidste kapitel.
+3321	Åbn først læsevisningen af et dokument.
+3322	Vælg et bogmærke.
+3323	Vælg en anmærkning.
+3324	Markér først den tekst, der skal have en anmærkning.
+3325	Der er ingen senere kildeside i bogen.
+3326	Der er ingen tidligere kildeside i bogen.
+3327	Denne bog har hverken sideliste eller sidemærker.
+3328	Sider med betegnelsen {1}: {0}
+3329	Kildeside {0} · {1} af {2}
+3330	Kildesiderne er ændret; vælg siden igen.
+3331	Litteraturliste
+3332	Overskrift
+3333	Indsætter de poster, der er henvist til eller udtrykkeligt medtaget, gengivet i {0}, ved tekstmarkøren i {1} som én redigering, der kan fortrydes.
+3334	Poster: {0} · tilknyttede kildehenvisninger: {1}
+3335	Tilknyttede kildehenvisninger, der er udeladt, fordi deres tekst ikke længere er i bogens læserækkefølge (spine): {0}.
+3336	Poster
+3337	… og flere poster: {0}.
+3338	Indsæt litteraturliste
+3339	Litteraturlisten er indsat i kladden. Poster: {0}.
+3340	Dokumentet eller tekstmarkøren blev ændret, mens dialogboksen til litteraturlisten var åben, så intet blev indsat.
+3341	Indsætter de poster, der er henvist til eller udtrykkeligt medtaget, gengivet i {0}, efter den sidste blok i {1} som én ændring, der kan fortrydes.
+3342	Indsætter de poster, der er henvist til eller udtrykkeligt medtaget, gengivet i {0}, i et nyt dokument efter {1} som én ændring, der kan fortrydes.
+3343	Litteraturlisten er indsat i {1}. Poster: {0}.
+3344	Overskriftsniveau
+3345	Overskrift {0}
+3346	Placering
+3347	Ved tekstmarkøren
+3348	Sidst i bogen
+3349	I sit eget dokument
+3350	Disse indstillinger gemmes med projektet. Brug Opdater kildehenvisninger for at anvende ændringer på den eksisterende genererede litteraturliste og opdatere dens kildehenvisninger i samme trin.
+3351	Medtag også disse poster, når der ikke er henvist til dem
+3352	Tilknyt først en kildehenvisning, eller vælg poster i Indstillinger for litteraturliste.
+3353	Placer tekstmarkøren i et kapitel i bogens læserækkefølge, eller vælg en anden placering i Indstillinger for litteraturliste.
+3354	Henvisningsformat: {0}. {1} Projektets stil {2} bestemmer dette; vælg en anden stil under Henvisningsstil for at ændre det.
+3355	Kildehenvisninger placeres i fodnoter.
+3356	Kildehenvisninger forbliver i teksten.
+3357	{0} definerer ingen litteraturliste, så Indsæt litteraturliste afvises, så længe den er projektets stil.
+3358	Placering: {0}
+3359	Brug indstillinger
+3360	Indstillingerne for litteraturlisten er gemt i projektet. Bogen er uændret, indtil Indsæt litteraturliste eller Opdater bruger dem.
+3361	Søg i stile
+3362	Henvisningsstile
+3363	Ingen stil passer til søgningen.
+3364	Importer CSL-fil…
+3365	Stilfilen kan ikke bruges: {0}
+3366	{0} (importeret)
+3367	{0} · projektets stil
+3368	Henvisningssprog
+3369	Stilens standard
+3370	Engelsk (USA)
+3371	Serbisk (latinsk)
+3372	Serbisk (kyrillisk)
+3373	{0} · {1} · opdateret {2}
+3374	Medfølgende stil
+3375	Importeret fra en lokal fil og gemt i projektet
+3376	forfatter-år
+3377	forfatter
+3378	numerisk
+3379	betegnelse
+3380	noter
+3381	henvisningsformat ikke angivet
+3382	Den medfølgende stil er ændret, siden projektet valgte den (gemt version {0}). Hvis du bruger den igen, gemmes den aktuelle version.
+3383	Forhåndsvisningen gengiver alle de dele af stilen, den bruger.
+3384	Det, som forhåndsvisningen ikke gengiver ({0}):
+3385	Vælg en stil for at forhåndsvise kildehenvisningerne og litteraturlisten.
+3386	Kildehenvisninger i bogen (de første {0} af {1})
+3387	Bogen har endnu ingen tilknyttede kildehenvisninger; litteraturlisten viser de første poster i biblioteket.
+3388	Projektet har ingen referencer at forhåndsvise.
+3389	Denne stil definerer ingen litteraturliste.
+3390	Forhåndsvisningen kunne ikke gengives: {0}
+3391	Brug stil
+3392	Projektets henvisningsstil er nu {0}. Teksten i bogens kildehenvisninger er uændret.
+3393	Gengiver de kildehenvisninger, som BookProof har genereret, og den genererede litteraturliste igen i {0} ({1}) i bogens aktuelle læserækkefølge, så deres numre, positioner og årstalssuffikser følger bogen. Teksten i tilknyttede kildehenvisninger og genererede kildehenvisninger, som du har redigeret, forbliver, som den er skrevet. Intet ændres, før du anvender opdateringen, som er én redigering, der kan fortrydes.
+3394	Ændringer: {0}; dokumenter: {1}.
+3395	De genererede kildehenvisninger og litteraturlisten svarer allerede til projektets stil og bogens læserækkefølge.
+3396	Kildehenvisning {0} · {1}#{2}
+3397	Post i litteraturliste {0} · {1}#{2}
+3398	Litteraturlistens sprog · {0}#{1}
+3399	Litteraturlistens overskrift · {0}#{1}
+3400	Notenummer for kildehenvisning {0} · {1}#{2}
+3401	Kildehenvisning {0} flyttes til en fodnote · {1}#{2}
+3402	Kildehenvisning {0} flyttes fra sin fodnote til teksten · {1}#{2}
+3403	Før: {0}
+3404	Efter: {0}
+3405	(ingen)
+3406	Bevaret som skrevet
+3407	Alle genererede kildehenvisninger og litteraturlisten kan opdateres.
+3408	Den tilknyttede tekst ved {0}#{1} forbliver ”{2}”; stilen gengiver ”{3}”.
+3409	Den genererede kildehenvisning ved {0}#{1} er redigeret til ”{2}” og bevares; stilen gengiver ”{3}”.
+3410	Den genererede kildehenvisning ved {0}#{1} ligger inde i teksten i en tilknyttet kildehenvisning og forbliver ”{2}”; stilen gengiver ”{3}”.
+3411	Stilen gengiver ingen tekst for {0}#{1}, som forbliver, som den er skrevet.
+3412	Den genererede litteraturliste ved {0}#{1} har andet indhold end de genererede poster og forbliver, som den er skrevet.
+3413	Den genererede litteraturliste ved {0}#{1} begynder ikke med en overskrift i ren tekst, så dens overskrift ”{2}” forbliver, som den er skrevet, i stedet for den gemte ”{3}”.
+3414	Fodnoten til den genererede kildehenvisning ved {0}#{1} indeholder mere end kildehenvisningen ”{2}” og forbliver, som den er skrevet; stilen gengiver ”{3}” i teksten.
+3415	Anvend opdatering
+3416	Opdaterede kildehenvisninger og poster i litteraturlisten: {0}; dokumenter: {1}.
+3417	Opdater ændrer revisionen. Vælg et dokument i revisionen; originalen og PDF'en er skrivebeskyttede.
+3418	Import af litteraturbiblioteker er tilgængelig i skrivebordsprogrammet.
+3419	Lokalt bibliotek
+3420	Projektbibliotek
+3421	Vælg en destination
+3422	Importdestination
+3423	Poster: {0} · Skal importeres: {1} · Dubletter: {2} · Konflikter: {3} · Ugyldige: {4}. Kun nye poster importeres.
+3424	Importerede litteraturposter: {0}.
+3425	Det lokale bibliotek blev ændret, mens importen var åben. Start importen igen for at se de aktuelle poster.
+3426	Det lokale litteraturbibliotek kunne ikke læses.
+3427	Importer først et litteraturbibliotek til projektet.
+3428	”{0}” er tilknyttet uden ændring af teksten. Poster: {1}.
+3429	Find en post
+3430	Litteraturposter
+3431	Ingen stedsangivelse
+3432	Stedsangivelse
+3433	Stedsangivelsens værdi
+3434	Side
+3435	Kapitel
+3436	Afdeling
+3437	Afsnit
+3438	Bind
+3439	Tilknyt
+3440	Kildehenvisningens tekst ”{0}” i {1}. Teksten omskrives ikke.
+3441	udgave {0}
+3442	Ingen kildehenvisninger er tilknyttet i dette projekt.
+3443	Fjern tilknytning
+3444	Kildehenvisninger ved markeringen
+3445	Kildehenvisninger i dette dokument
+3446	Alle kildehenvisninger i bogen
+3447	Fjern tilknytning
+3448	Kun tilknytningerne til bibliotekets poster fjernes. Kildehenvisningernes tekst, litteraturlisten, noterne, ID'erne og posterne forbliver, som de er.
+3449	Tilknytninger, der fjernes: {0}.
+3450	Fjernede tilknytninger: {0}; teksten er uændret.
+3451	Poster, der henvises til, i rækkefølge
+3452	Præfiks
+3453	Suffiks
+3454	Udelad forfatter
+3455	Flyt op
+3456	Flyt ned
+3457	Fjern
+3458	Tilføj
+3459	Der er ikke netop én tilknyttet kildehenvisning ved markeringen. Vælg den, eller tilknyt teksten med Tilknyt eksisterende.
+3460	”{0}” er opdateret; teksten er uændret. Poster, der henvises til: {1}.
+3461	Ved tekstmarkøren i {0}. Kildehenvisningen gengives på tekstens sprog, ”{1}”.
+3462	Markeret tekst: ”{0}”
+3463	Markeret tekst
+3464	Behold den, og tilføj kildehenvisningen ved tekstmarkøren
+3465	Erstat den med kildehenvisningen
+3466	Tilføj en post for at se kildehenvisningen.
+3467	Indsæt
+3468	Tekstmarkøren, kladden eller biblioteket blev ændret, mens kildehenvisningen blev udarbejdet. Intet blev indsat; tilføj den igen.
+3469	Markeringen, kladden eller biblioteket er ændret. Vælg kildehenvisningen igen for at tilknytte den.
+3470	Kildehenvisningen ”{0}” er indsat i {1}.
+3471	Posterne i dette projekts eget bibliotek. Intet læses fra et onlinebibliotek. Et dobbeltklik går til det sted, der henviser til posten.
+3472	Poster: {0} · med henvisning: {1} · uden henvisning: {2} · kildehenvisninger: {3} · steder, der ikke blev fundet: {4}
+3473	Kilder
+3474	Steder, der henviser til kilden
+3475	{0}. {1} — ”{2}”
+3476	{0} · {1} {2}
+3477	{0} — ”{1}” — {2}
+3478	henvisningens tekst findes ikke længere i bogen
+3479	henvisningens tekst kan ikke længere skelnes fra den samme tekst i nærheden
+3480	henvisningens tekst er ændret
+3481	Gå til kildehenvisning
+3482	Kildehenvisningen i {0} er åbnet.
+3483	Kildehenvisningen kunne ikke findes i den aktuelle tekst. Kontroller kildeteksten og eventuelle afventende redigeringer.
+3484	Revisionen henviser ikke til denne kilde.
+3485	Søg i kilderne
+3486	Fra {0}, bibliotek {1}
+3487	Kildehenvisninger: {0}
+3488	Ingen henvisning
+3489	Læser projektets kilder…
+3490	Ingen kilde passer til søgningen.
+3491	Henvis til denne kilde…
+3492	Rediger kildehenvisning…
+3493	Fjerner tilknytningen mellem kildehenvisningen og dens kilde. Bogens tekst forbliver den samme.
+3494	Litteraturliste
+3495	Den genererede litteraturliste er i {0}.
+3496	Bogen har ingen genereret litteraturliste.
+3497	Gå til litteraturliste
+3498	Litteraturlisten i {0} er åbnet.
+3499	Hent referencemærker fra scanningens tekstlag, sammenlign hvert af dem med den scannede side, og verificer eller ret det. Aflæste og udledte betegnelser er ubekræftede, indtil du verificerer dem; selve scanningen læses kun.
+3500	Referencesystem
+3501	Definer først et referencesystem for scanningen: et navn og det præfiks, der er trykt før numrene (A, B), eller intet præfiks for udgavens trykte sidetal.
+3502	Systemets navn
+3503	Mærkets præfiks
+3504	Definer system
+3505	Importer fra scanning
+3506	Verificer
+3507	Ret betegnelse
+3508	Tilføj på denne scannede side
+3509	Betegnelse
+3510	Vis i scanning og tekst
+3511	Koordinater
+3512	Valgt koordinat
+3513	Koordinater: {0} · aflæst: {1}, udledt: {2}, verificeret: {3}, uden oprindelse: {4} · usikre: {5} · ikke placeret: {6}
+3514	aflæst
+3515	udledt
+3516	verificeret
+3517	uden oprindelse
+3518	PDF-side {0}
+3519	trykt {0}
+3520	ingen trykt side aflæst
+3521	ingen scannet side
+3522	fra en anden scanning
+3523	læst som ”{0}”
+3524	også læst som {0}
+3525	betegnelse gentaget
+3526	{0}: ”{1}”
+3527	ikke placeret i teksten
+3528	stedet i teksten er gået tabt
+3529	Importeret fra {0}: tilføjet: {1}, allerede hentet: {2}, stemmer med eksisterende steder: {3}, i konflikt med dem: {4}, ikke placeret: {5}.
+3530	Betegnelser i dette system kan ikke skelnes fra almindelige tal i scanningen; tilføj dem på deres scannede side.
+3531	Scanningen har intet tekstlag at læse mærker fra; tilføj betegnelser på deres scannede side.
+3532	{0} er verificeret mod scanningen.
+3533	{0} er rettet og verificeret.
+3534	{0} er tilføjet på PDF-side {1}.
+3535	Systemet {0} er defineret.
+3536	”{0}” er ikke en betegnelse i dette system.
+3537	{0} vises på PDF-side {1}.
+3538	Bogen, scanningen eller referencesystemerne er ændret; intet blev vist.
+3539	Find en kanonisk reference som A51, B75, 514a eller A51–53 i projektets referencesystemer. Stedsangivelserne kommer kun fra teksten: ombrydning, skrifttyper, zoom, læsevisningen og udskriftsprofilen ændrer dem ikke, og de er hverken bogens kildesidemærker eller genererede sidetal i udskriften. Kopier det markerede citat med dets stedsangivelse, eller eksporter en EPUB-kopi, der viser referencerne i ét system.
+3540	System
+3541	Alle systemer
+3542	Stedsangivelse
+3543	Find
+3544	Resultater
+3545	Vis i teksten
+3546	Citat
+3547	Kopier citat
+3548	Vis referencerne ved tekstmarkøren på statuslinjen
+3549	Valget for statuslinjen blev ikke gemt: projektet har indstillinger for referencevisning fra en nyere version af BookProof.
+3550	Vis referencebetegnelserne ved siden af teksten i Kode og Design
+3551	Valget om at vise betegnelser ved siden af teksten blev ikke gemt: projektet har indstillinger for referencevisning fra en nyere version af BookProof.
+3552	Skriv også systemet som EPUB-sideliste (kun paginering fra én kildeudgave)
+3553	Eksporter EPUB med referencer…
+3554	Ingen af de valgte referencesystemer læser ”{0}” som en betegnelse eller et interval.
+3555	Fundet: {0}, tvetydige: {1}, ufuldstændige: {2}, ikke placeret: {3}, mangler: {4}.
+3556	{0} · {1} · fundet ved ”{2}” i {3}
+3557	{0} · {1} · tvetydig: {2} ved ”{3}” i {4}
+3558	{0} · {1} · ufuldstændigt interval: {2} ved ”{3}” i {4}
+3559	{0} · {1} · kendt, men ikke placeret i teksten ({2})
+3560	{0} · {1} · ingen koordinat har denne betegnelse
+3561	Ved markeringen: {0}
+3562	Ingen referencekoordinat omfatter markeringen.
+3563	Definer først et referencesystem i Kildekoordinater.
+3564	Bogen eller dens referencesystemer blev ændret, mens stedsangivelserne var åbne. Åbn dem igen.
+3565	Viser {0} i {1}.
+3566	”{0}” ({1})
+3567	Markér tekst i revisionen, før du åbner stedsangivelserne, for at citere den med dens stedsangivelse.
+3568	{0} er gentaget eller usikker i sit system; kontroller den, før du henviser til den.
+3569	Ingen koordinat i {0} omfatter markeringen.
+3570	Ingen af de valgte systemer har en koordinat, der omfatter markeringen, så der er ingen stedsangivelse at kopiere.
+3571	{0} er kopieret
+3572	En EPUB-kopi er eksporteret. Referencemærker i {1}: {0}, heraf på sidelisten: {2}. Projektet og dets revision er uændrede.
+3573	Mærker, som bogen allerede har, og som blev bevaret og ikke skrevet igen: {0}.
+3574	Koordinater uden et sted i teksten, der blev udeladt: {0}; gentagne eller usikre betegnelser uden sidesemantik: {1}; mærker, der står i begyndelsen af deres element: {2}.
+3575	Bogen har allerede en sideliste eller sidemærker, som blev bevaret; referencerne er kun læsbare mærker.
+3576	{0} er kanonisk for værket og ikke pagineringen i én udgave, så der blev ikke skrevet nogen sideliste.
+3577	Bogen har intet navigationsdokument, så der blev ikke skrevet nogen sideliste.
+3578	Sammenlign en kanonisk reference som 1094a1 eller A19 på tværs af revisionen, originalen og scanningen. Ens betegnelser i ét system svarer direkte til hinanden; et andet system nås kun gennem overensstemmelser, du har bekræftet, aldrig gennem lignende tekst. Manglende, gentagne, usikre, en til mange- og modstridende forekomster vises og gættes ikke. Når en forekomst vises, flyttes kun ruden med dens kilde.
+3579	Kilder, der skal sammenlignes
+3580	Scanning
+3581	Sammenlign
+3582	Vælg mindst én kilde at sammenligne.
+3583	Nøjagtige: {0}, tvetydige: {1}, ufuldstændige: {2}, ikke placeret: {3}, mangler: {4}, modstridende: {5}.
+3584	Én stedsangivelse svarer til flere i: {0}; vælg stedet.
+3585	”{0}” er ikke en stedsangivelse i det valgte system.
+3586	Registreret: {0} svarer til {1}. Fortryd fjerner det.
+3587	Overensstemmelsen {0} = {1} er fjernet. Fortryd gendanner den.
+3588	{0} ({1})
+3589	samme betegnelse
+3590	bekræftet overensstemmelse: {0}
+3591	intet grundlag angivet
+3592	(dækker mere eller mindre end den sammenlignede stedsangivelse)
+3593	ved ”{0}” i {1}
+3594	på scannede sider {0}–{1}
+3595	på scannet side {0}
+3596	nøjagtig {0}
+3597	i konflikt med den sammenlignede stedsangivelse, fundet {0}
+3598	tvetydig, ingen valgt; steder: {0}
+3599	ufuldstændig: en grænse i intervallet er ikke placeret
+3600	kendt, men ikke placeret i denne kilde

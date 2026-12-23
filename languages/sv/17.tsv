@@ -1,0 +1,300 @@
+4801	Inga lokala XHTML-förslag på den här platsen i källkoden
+4802	Läser språkmålet…
+4803	Attributen i källkoden är redan formaterade
+4804	 av {0}; skriv mer för att begränsa
+4805	Källkodens sammanhang har ändrats. Begär förslag igen.
+4806	Källkoden eller sammanhanget ändrades medan rensningens förhandsgranskning var öppen. Skapa en ny förhandsgranskning.
+4807	Källkoden eller markeringen har ändrats. Kör strukturkommandot igen från den aktuella markeringen.
+4808	Källkoden, profilen eller markeringen har ändrats. Språkändringen tillämpades inte.
+4809	Källkodens struktur är oförändrad
+4810	Källkodens struktur uppdaterades i det aktiva utkastet · {0} ångrar ändringen
+4811	Taggattributen i källkoden formaterades · textens blanktecken är bevarade · {0} ångrar ändringen
+4812	Målets språk är oförändrat.
+4813	Den aktiva valideringsprofilen tillåter inte {0}. Ändra profilen uttryckligen för att lägga till det.
+4814	Rensningens förhandsgranskning stämmer inte med det här utkastet.
+4815	Det markerade stycket har inget exakt mål i källkoden.
+4816	Det markerade innehållet är oförändrat.
+4817	Redigerbart utkast
+4818	Skrivskyddad källkod. Markera och kopiera text. Bokens innehåll kan inte redigeras här.
+4819	Källkod i {0} · {1} · {2}
+4820	{0} · {1} · källkodsrad {2} · navigering i översikten
+4821	Tillämpad källkod
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Syntaxdiagnostik för källkod
+4825	Fel och varningar i källkoden · välj för att öppna det exakta området. Etiketterna utkast/tillämpad anger vilken text som kontrollerats. Profilkontroller görs separat.
+4826	Utkast
+4827	Redigera HTML
+4828	Källkodsredigerare
+4829	Inställningar för Kod och Delad…
+4830	Syntaxfärg för källkod saknas: {0}
+4831	URL:er med CSS-escape kräver att du går till resursen själv i Bok.
+4832	Placera markören i en fullständig CSS-referens, url(...) eller @import inom citattecken.
+4833	Placera markören i ett fullständigt värde för attributet href, src, poster eller data.
+4834	Placera markören i ett fullständigt värde för en lokal resursreferens.
+4835	Referensattributet förekommer flera gånger. Använd en entydig referens.
+4836	Söker den matchande taggen eller parentesen i källkoden…
+4837	Söker målet för en lokal källreferens…
+4838	Källkoden eller markören har ändrats. Välj Gå till rad igen i den aktuella redigeraren.
+4839	{0} · {1} · källkod {2}:{3}
+4840	Indexeringen av CSS-parenteser nådde sin gräns för områden. Använd uttryckliga koordinater i källkoden.
+4841	Placera markören på en CSS-avgränsare som ingår i ett par.
+4842	Matchande CSS-parentes
+4843	Källkoden eller markören har ändrats. Navigeringen till motsvarande plats utfördes inte.
+4844	Självstängande tagg · ingen separat sluttagg
+4845	Matchande XML-tagg · {0}
+4846	Källkoden eller markören har ändrats. Referensen öppnades inte.
+4847	{0} · {1} · skrivskyddade resursmetadata
+4848	Målets källkod har ett ogiltigt utkast. Åtgärda det innan du går till ett fragment.
+4849	Källkoden eller målet har ändrats. Referensen öppnades inte.
+4850	{0} · {1}{2} · lokal referens öppnad
+4851	Markera först det område i källkoden som ska omvandlas.
+4852	Rader som fortfarande är längre än {1} kolumner efter formateringen: {0}.
+4853	Formatera radgräns i källkoden.
+4854	Attributen ändrades, liksom alla referenser till ett ID som bytt namn. Ångra tar tillbaka ändringen.
+4855	Markeringen ändrades innan attributen tillämpades.
+4856	Attributen kunde inte ändras: {0}
+4857	Attributen är oförändrade.
+4858	Språket tillämpades på det markerade området.
+4859	Boken har ändrats. Öppna språköversikten igen för att navigera.
+4860	Det gick inte att öppna källkodsdiagnostiken: {0}
+4861	Källkodsdiagnostiken är inaktuell. Välj det aktuella felet.
+4862	{0} · {1} · källkodsfel {2}:{3}
+4863	Navigering i källkoden är inte tillgänglig: {0}
+4864	Styckebrytning infogades.
+4865	Styckena slogs ihop.
+4866	Radbrytning infogades.
+4867	De markerade blocken redigerades.
+4868	Redigera det markerade elementets attribut
+4869	Ingen källkodsdiagnostik i {0}.
+4870	Slutför XHTML namn klasser ID länkar och resurser
+4871	Aktivera vikning i inställningarna för Kod och Delad för den här XML- eller CSS-resursen.
+4872	Sök i aktuell råkällkod
+4873	Åtgärda det aktiva XHTML-utkastet innan du ändrar dess språk.
+4874	Åtgärda det ogiltiga källutkastet innan du ändrar strukturen.
+4875	Åtgärda det ogiltiga källutkastet innan du omvandlar det.
+4876	Formatera källkod
+4877	Formatera XHTML-attribut utan att ändra text
+4878	Gå till matchande XML-tagg eller CSS-parentes
+4879	Gå till rad och kolumn i källkoden
+4880	Matchning av taggar kräver XML- eller XHTML-källkod.
+4881	Öppna lokal källreferens
+4882	Öppna stilmallens källkod
+4883	Förhandsgranska omvandlingar i Rensa HTML
+4884	Byt namn på omslutande tagg i källkoden
+4885	Ersätt i aktuell råkällkod
+4886	Markera först ett stycke i revisionen i Design eller Kod.
+4887	Markera ett stycke i revisionen i Design, eller placera markören i ett element i Kod.
+4888	Välj först en skrivbar XHTML-resurs i revisionen.
+4889	Välj först skrivbar XHTML i revisionen i Kod eller Delad.
+4890	Ange språk för aktuellt HTML-dokument
+4891	Ange språk för markerat XHTML-element
+4892	Källkodens vikning uppdateras. Försök igen om en stund.
+4893	Revisionen har ingen stilmallsresurs.
+4894	Källkoden har inga fullständiga områden på flera rader som kan vikas ihop.
+4895	Källkoden är skrivskyddad. Använd Sök för att granska den. Ersättning kräver skrivbar XHTML i revisionen.
+4896	Växla vikning på aktuell plats i källkoden
+4897	Ta bort omslutande inline-element i källkoden
+4898	Använd först Kod eller Delad i en textresurs i boken.
+4899	Omslut markering i källkoden med en inline-tagg
+4900	Källkoden eller markeringen ändrades medan inklistringsalternativen var öppna. Dina senare ändringar har bevarats.
+4901	Innehållet i Urklipp lades till i revisionsutkastet.
+4902	Markera ett XHTML-stycke i Design, Kod eller Delad.
+4903	Validera källkod
+4904	Omfattning för källkodsåtgärd
+4905	Slutför medan du skriver
+4906	Förslag visas medan du skriver taggar och attribut.
+4907	Förslag visas bara när du begär det.
+4908	Växla inline-formatering
+4909	Markera XHTML-brödtext som stöds utan att skära igenom uppmärkning.
+4910	Markeringen delar en XML-teckenreferens. Markera hela tecknet.
+4911	Ange en välformad BCP 47-språktagg, till exempel sr-Latn, sr-Cyrl eller en-GB. Använd Ärv eller Okänt för en tom språkinställning.
+4912	Språktaggar får ha högst {0} tecken.
+4913	Normalisera genererade formateringsklasser
+4914	Ta bort sluttagg
+4915	Ta bort starttagg
+4916	Markera först text att formatera.
+4917	Markeringen delar ett Unicode-tecken.
+4918	Markeringen i källkoden är inaktuell.
+4919	Källkoden deklarerar en bas-URI. Använd Bok för att gå till dess resurser. Relativa adresser tolkas inte på egen hand.
+4920	StarDict-filen {0} saknas.
+4921	StarDict-filen {0} är större än {1} MB, som är gränsen.
+4922	StarDict-filen {0} är skadad.
+4923	Välj .ifo-filen för en StarDict-ordbok.
+4924	{0} är inte en informationsfil för en StarDict-ordbok.
+4925	StarDict-versionen ”{0}” stöds inte.
+4926	Exportsökvägen kan inte tolkas: {0}
+4927	Filen är skadad: {0} har inte den längd som arkivet anger.
+4928	En stil behöver ett enda giltigt klassnamn.
+4929	En annan namngiven stil använder redan den här klassen.
+4930	Brödtext
+4931	Det gick inte att tillämpa {0} i {1}: deklarationen i {2} ({3}) styr det markerade innehållet. Ändra den regeln eller välj ett annat värde.
+4932	Direktformatering kräver en redigerbar EPUB som revision.
+4933	Det begärda värdet för {0} i {1} kan inte beräknas i den CSS-modell som stöds. Inget ändrades.
+4934	Den genererade stilmallen för direktformatering, ”{0}”, har ändrats utanför formateringskommandona. Dess befintliga CSS har bevarats.
+4935	Den genererade stilmallen för direktformatering, ”{0}”, är skadad. Reparera den i Kod eller återställ den innan du använder mer direktformatering.
+4936	Länka stilmallen för direktformatering efter bokens övriga stilar i head.
+4937	Åtgärda XHTML-utkastet innan du tillämpar en styckestil.
+4938	Rubrik {0}
+4939	Revisionen ändrades medan en bild importerades. Din aktuella bok och dina utkast är bevarade.
+4940	Namngivna stilar kan bara ändra revisionens EPUB.
+4941	{0} behöver ett head i XHTML för länken till stilmallen.
+4942	Hoppade över omvandlingar vars beräknade utseende inte kunde bevaras.
+4943	Slå ihop likvärdiga intilliggande genererade span-element
+4944	Ta bort ett överflödigt genererat span-element
+4945	Oanvända regler behölls eftersom skript eller oläsbar XML kan hänvisa till genererade klasser.
+4946	Överhoppat: källkodens uppmärkning, författarens selektorer, villkorliga regler eller CSS som inte stöds gör att utseendet inte kan säkerställas.
+4947	Dela en genererad bas med visuell uppmärkning för fet eller kursiv
+4948	Placera markören i brödtexten för att infoga en bild, eller markera en befintlig bild för att redigera dess attribut.
+4949	Citat
+4950	Markera ett XHTML-stycke.
+4951	Välj minst en egenskap för direktformatering som stöds och har ett värde.
+4952	En annan stil heter redan {0}.
+4953	En stil behöver ett namn på högst {0} tecken och ett stabilt ID.
+4954	Den CSS-modell som stöds kunde inte säkerställa likvärdigt utseende när lokala åsidosättningar rensades. Inga ändringar tillämpades.
+4955	Det markerade innehållet eller den namngivna stilen ändrades medan uppdateringen förbereddes. Förhandsgranska den aktuella markeringen igen.
+4956	Underrubrik
+4957	Dokumentet ändrades medan stilen tillämpades. Dina utkast är bevarade. Markera stycket och försök igen.
+4958	Den genererade stilmallen för namngivna stilar har ändrats utanför stilredigeraren. Bevara den och granska den i källkoden innan du redigerar stilar: {0}
+4959	Den namngivna stilen finns inte längre.
+4960	Katalogen över namngivna stilar är skadad: {0}
+4961	Styckemarkeringen är inaktuell. Markera det igen.
+4962	Texten ändrades innan teckenformateringen tillämpades. Markera den igen.
+4963	Styckestilens tagg stöds inte.
+4964	Värdet för {0} stöds inte: {1}
+4965	Det aktiva källutkastet är ogiltigt. Åtgärda det innan du synkar från Kod.
+4966	Låst synkronisering: följ navigeringen
+4967	Manuell synkronisering: behåll oberoende positioner
+4968	Det finns ingen semantisk plats i det aktiva dokumentet. Markera text eller rulla till ett stycke.
+4969	Öppna ett dokument i varje vald bokkälla innan du synkroniserar.
+4970	De valda källorna synkades · PDF-kopplingen använder sidankare
+4971	Visa och läs in minst två valda källor för att synkronisera.
+4972	PDF + Original + Revision
+4973	Original + Revision
+4974	Synkgrupp: Original + Revision
+4975	Synkgrupp: PDF + Original
+4976	Synkgrupp: PDF + Original + Revision
+4977	Synkgrupp: PDF + Revision
+4978	Låst – följ navigeringen
+4979	Manuell – synka vid behov
+4980	PDF: sidkalibrering krävs
+4981	PDF: inget sidmärke i källan
+4982	Original: inget entydigt text- eller sidankare
+4983	Revision: inget entydigt text- eller sidankare
+4984	Synka nu från den aktiva källan
+4985	PDF + Original
+4986	PDF + Revision
+4987	Förbereder synkronisering för böckerna…
+4988	PDF: ingen sida i skanningens text motsvarar det här textstället
+4989	Mjuk synkroniserad rullning
+4990	Synka rullning
+4991	Synkronisering
+4992	Synkroniseringen misslyckades: {0}
+4993	Den aktiva rutan ligger utanför den synliga synkgruppen.
+4994	Tillämpa granskad typografirättelse
+4995	ASCII-stavning
+4996	Med förlust: ASCII-stavningen tar bort tecken eller bokstäver som inte kan återskapas från den.
+4997	Lämnat som skrivet: ordet har bokstäver utan ASCII-stavning.
+4998	Kanonisk Unicode-normalisering
+4999	{0} · {1} till {2}
+5000	Lös upp typografisk ligatur
+5001	Foga samman trolig radbrytning från OCR
+5002	Placera en enda markör i XHTML-brödtext för att infoga tecknet.
+5003	Enkel interpunktion
+5004	Lämnat som skrivet: citattecknen för textens språk är inte kända. Deklarera språket eller välj enkel interpunktion.
+5005	Lämnat som skrivet: citattecknet saknar motpart, eller så kan det både inleda och avsluta ett citat.
+5006	Ta bort mjukt bindestreck
+5007	Välj uttryckligen vilka citattecken språket ska ha.
+5008	Markera författartext eller välj den aktuella HTML-resursen som omfattning för rättelsen.
+5009	Serbisk translitterering
+5010	Ändring av versaler och gemener
+5011	Texten kan inte ändras eftersom XHTML-koden inte är välformad på rad {0}, kolumn {1}. Inget ändrades.
+5012	Lämnat som skrivet: ändringen skulle behöva flytta uppmärkning i texten.
+5013	Kontrollera ordet: ett prefix kan sluta inuti dess lj, nj eller dž, som lästes som en bokstav.
+5014	Lämnat som skrivet: ordet har tecken utanför det serbiska alfabetet, till exempel ett främmande ord, en formel eller ett namn med siffror.
+5015	Kontrollera ordet: det kan vara en romersk siffra, som behåller latinska bokstäver.
+5016	Förhandsgranskningen överskrider gränsen för antalet rättelser. Markera ett mindre område.
+5017	Bindestreck använt som tankstreck
+5018	Rak apostrof
+5019	Rakt citattecken
+5020	Tre punkter
+5021	Välj ett hårt blanksteg eller ett mjukt bindestreck.
+5022	Normalisera blanktecken
+5023	En medföljande licens saknas.
+5024	Utseende: {0} · lokal bearbetning
+5025	BookProof
+5026	Tillgängligt i Design eller Delad. Källkoden är löpande.
+5027	Bok
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	De medföljande böckerna gav inte de förväntade redaktionella skillnaderna.
+5032	Det gick inte att gå till ändringen: {0}
+5033	 · kontrollerad källa vald
+5034	Vy med rå källkod. Semantiska ändringar anges i Ändringar. Använd Design eller Delad för visuella skillnadsmarkeringar.
+5035	I löpande visning finns inga renderade arknummer.
+5036	Det gick inte att öppna resursen: {0}
+5037	Demo
+5038	Demon kunde inte läsas in: {0}
+5039	Demon lästes in · lokal bearbetning
+5040	Design och Delad är tillgängliga för HTML- och XHTML-dokument. Den här resursen använder Kod.
+5041	I Design är borttagen originaltext genomstruken och infogad revisionstext understruken. Färgen är en extra ledtråd. Ändringar anger också om text är tillagd, borttagen eller ändrad.
+5042	Förkasta
+5043	Förkasta utkastet
+5044	Visa mörkt dokumentpapper utan att ändra bokens färger eller PDF-skanningen.
+5045	{0} · {1}
+5046	Dokument
+5047	Den redigerade rutan visar sitt utkast eller den senaste giltiga förhandsgranskningen, utan tillämpade skillnadsmarkeringar. Jämförelse och Ändringar använder tillämpade källor.
+5048	Redigerbar · gemensamt utkast
+5049	Teckensnitt
+5050	Hjälp
+5051	HTML-KÄLLKOD
+5052	Bilder
+5053	Inspektör
+5054	Inspektören är dold · visa den igen med Paneler eller Sök kommandon
+5055	Gränssnittsspråk: {0} · gäller när BookProof startas igen · bokens språk är oförändrat
+5056	Ogiltig Studio-konfiguration. Fönstermått, fördröjningar och gränser för PDF-rendering och cache måste vara giltiga positiva värden. Utjämningstider får vara noll.
+5057	Språk…
+5058	Licenser och meddelanden från tredje part
+5059	Ljust dokumentpapper
+5060	Länkad förhandsgranskning · redigerbar
+5061	En medföljande resurs saknas: {0}
+5062	Kontrollen av inbyggd hantering av PDF, bilder och teckensnitt misslyckades.
+5063	Kontrollen av inbyggd SVG-rendering misslyckades.
+5064	Kontrollen av inbyggd textformning misslyckades.
+5065	Ingen PDF
+5066	EPUB-redigerare
+5067	Öppna stilmall
+5068	{0} öppnades
+5069	Original-PDF
+5070	PDF
+5071	PDF-justering
+5072	PDF-zoom
+5073	package.opf
+5074	PDF · {0} · Skrivskyddad · PDF-sida {1} av {2} · {3}
+5075	PDF, tre vägar
+5076	BookProof · Förhandsgranskning av design
+5077	En ögonblicksbild av projektet sparades. Nyare ändringar är fortfarande osparade
+5078	Skrivskyddat original
+5079	Återställningsversionen kunde inte skrivas: {0}
+5080	Återställningsversionen kunde inte återställas: {0}
+5081	Redigerarark {0}/{1}
+5082	Renderat ark i redigeraren: {0} av {1}. Sidindelningen gäller bara visningen.
+5083	Ersätt utan att spara
+5084	Ersätt käll-PDF
+5085	Ändra storlek på de synliga källorna utan att ersätta deras redigerare.
+5086	 · resursen öppnades; inget exakt område angavs
+5087	REVIDERAD EPUB
+5088	Spara som
+5089	Spara projekt och stäng
+5090	Vill du spara det aktuella projektet innan du fortsätter? Spara tar med alla källutkast. Förkasta tar bort alla källutkast som inte är tillämpade, i öppna och inaktiva filer. Avbryt behåller den aktuella sessionen.
+5091	Vill du spara det aktuella projektet innan du ersätter PDF-filen? Ersätt utan att spara behåller alla bokutkast men nollställer kalibrering och PDF-verifiering för den nya skanningen.
+5092	Dela boken i dess tryckta sidor vid dess egna sidmärken. En bok utan märken förblir ett enda ark
+5093	Visa den valfria linjalen
+5094	 · vikning/matchning inte tillgänglig
+5095	Källkolumnerna har jämnats ut
+5096	 · begränsat till {0} områden
+5097	Källkodens vikning uppdaterades · bokens text och utkasthistoriken är oförändrade{0}
+5098	{0} · {1} · Källkod {2}:{3}
+5099	\nHögst {0} vikbara områden och par av taggar eller parenteser indexeras.
+5100	 · gränsen för vikning/markering av områden är nådd

@@ -1,0 +1,287 @@
+Original	Asali
+Revision	Gyararre
+Draft	Daftari
+Comparison	Kwatantawa
+Changes	Canje-canje
+Correction	Gyaran kuskure
+Reviewed	An yi bita
+Synchronization	Aiki tare
+Code	Kod
+Design	Zane
+Split	Rabe
+Workspace	Filin aiki
+Panels	Faneloli
+Inspector	Mai dubawa
+Recovery versions	Sigogin maidowa
+Annotations	Bayanan karatu
+Highlight	Haskakawa
+Bookmarks	Alamomin karatu
+Ink	Tawada
+OCR	OCR
+Scan	Sikan
+Source coordinates	Wuraren tushe
+Rules	Ƙaʼidodi
+Dry run	Gwaji
+Accept	Karɓa
+Reject	Ƙi
+Soft hyphen	Ɓoyayyen karan ɗori
+Contents	Abubuwan ciki
+Index	Fihirisa
+Manifest	Manifest
+Reading order (spine)	Jerin karatu (spine)
+Page list	Jerin shafuka
+Page marker	Alamar shafi
+Page break	Yankan shafi
+Metadata	Bayanan meta
+Resources	Fayilolin littafi
+Anchor	Anga
+Footnote	Bayanin ƙasan shafi
+Endnote	Bayanin ƙarshe
+Caption	Taken bayani
+Heading	Kan rubutu
+Styles	Salailai
+Theme	Jigo
+Proofing	Duba rubutu
+Spelling	Rubutun kalmomi
+Grammar	Nahawu
+Dictionary	Ƙamus
+Suggestion	Shawara
+Validation	Tantancewa
+Findings	Abin da aka gano
+Problems	Matsaloli
+Citations	Ambace-ambace
+Bibliography	Manazarta
+References	Madogarai
+Locator	Takamaiman wuri
+Citation style	Salon ambato
+edition	bugu
+Print profile	Furofayil ɗin bugawa
+Preflight	Duba kafin bugawa
+Imposition	Jera shafuka
+Signature 16	Damin shafi 16
+Bleed	Rarar yanka
+Crop marks	Alamomin yanka
+Gutter	Ratar ɗinki
+Creep per sheet	Zamewa a kowane falle
+Running header	Kan shafi mai maimaituwa
+Duplex	Fuska biyu
+Booklet	Ɗan littafi
+Hyphenation	Raba kalmomi
+Minimum widow lines	Mafi ƙarancin layukan ƙarshe a saman shafi
+Minimum orphan lines	Mafi ƙarancin layukan farko a ƙasan shafi
+PDF outline / bookmarks	Abubuwan ciki / alamomin karatu na PDF
+Transliteration	Juyin haruffa
+Accessibility	Samun dama
+Image without alternative text	Hoto mara madadin rubutu
+Text with too little contrast	Rubutu mai ƙarancin bambancin haske
+Language	Harshe
+Open	Buɗe
+Save	Ajiye
+Save as	Ajiye azaman
+Close	Rufe
+Cancel	Soke
+Apply	Aiwatar
+OK	To
+Yes	Ee
+No	Aʼa
+Insert	Saka
+Delete	Goge
+Remove	Cire
+Replace	Maye gurbi
+Edit	Gyara
+Add	Ƙara
+Undo	Warware
+Redo	Sake yi
+Copy	Kwafa
+Cut	Yanke
+Paste	Manna
+Find	Nemo
+Search	Bincika
+Filter	Tace
+Select	Zaɓa
+Choose	Zaɓa
+Show	Nuna
+Hide	Ɓoye
+Move up	Matsa sama
+Move down	Matsa ƙasa
+Rename	Sake suna
+Discard	Yi watsi
+Restore	Maido
+Reset	Sake saitawa
+Refresh	Sake lodawa
+Update	Sabunta
+Import	Shigo da
+Export	Fitar da
+Preview	Samfoti
+Print	Buga
+Publish	Wallafa
+Run	Gudanar
+Stop	Dakatar
+Continue	Ci gaba
+Retry	Sake gwadawa
+Browse	Duba fayiloli
+New	Sabo
+Duplicate	Yi kwafi
+Merge	Haɗa
+Undock	Ware
+Zoom	Zuƙowa
+Settings	Saituna
+Preferences	Abubuwan da ake so
+Options	Zaɓuɓɓuka
+Default	Tsoho
+Custom	Na musamman
+Automatic	Atomatik
+None	Babu
+All	Duka
+Current	Na yanzu
+Previous	Na baya
+Next	Na gaba
+First	Na farko
+Last	Na ƙarshe
+File	Fayil
+Folder	Folda
+Path	Hanya
+Document	Takarda
+Book	Littafi
+Project	Aiki
+Edition	Bugu
+Chapter	Babi
+Section	Sashe
+Page	Shafi
+Paragraph	Sakin layi
+Sentence	Jimla
+Word	Kalma
+Character	Harafi
+Line	Layi
+Column	Ginshiƙi
+Row	Jere
+Cell	Akwati
+Table	Tebur
+List	Jeri
+Image	Hoto
+Cover	Bango
+Link	Mahaɗi
+Target	Makoma
+Label	Lakabi
+Note	Bayanin kula
+Marker	Alama
+Selection	Abin da aka zaɓa
+Caret	Siginar rubutu
+Range	Kewayo
+Block	Yanki
+Element	Ɓangare
+Attribute	Siffa
+Property	Halayya
+Value	Ƙima
+Class	Aji
+Tag	Tambari
+Selector	Mai zaɓa
+Style sheet	Takardar salo
+Source	Tushe
+Text	Rubutu
+Font	Font
+Size	Girma
+Spacing	Tazara
+Margin	Gefe
+Indent	Shigar layi
+Alignment	Daidaitawa
+Colour	Launi
+Border	Iyaka
+Layout	Shimfiɗa
+Panel	Fanel
+Tab	Tab
+Window	Taga
+Dialog	Akwatin magana
+Ribbon	Kintinkiri
+Toolbar	Sandar kayan aiki
+Status bar	Sandar matsayi
+Button	Maɓalli
+Field	Fili
+Shortcut	Gajeriyar hanya
+Command	Umarni
+View	Nuni
+Theme	Jigo
+Light	Haske
+Dark	Duhu
+High contrast	Babban bambancin haske
+Error	Kuskure
+Warning	Gargaɗi
+Message	Saƙo
+Valid	Ingantacce
+Invalid	Mara inganci
+Unsaved	Ba a ajiye ba
+Saved	An ajiye
+Applied	An aiwatar
+Pending	Ana jira
+Missing	Ya ɓace
+Empty	Babu komai
+Unknown	Ba a sani ba
+Available	Akwai
+Unavailable	Babu
+Read only	Karatu kawai
+Printer	Firinta
+Paper	Takardar bugu
+Sheet	Falle
+Header	Kan shafi
+Footer	Ƙasan shafi
+Outline	Taƙaitaccen tsari
+Profile	Furofayil
+Reader	Mai karatu
+Editor	Edita
+Author	Marubuci
+Title	Take
+Publisher	Mawallafi
+Year	Shekara
+Language	Harshe
+Library	Laburare
+Collection	Tari
+Record	Rikodi
+Item	Abu
+Identifier	Shaidar ganewa
+API key	Maɓallin API
+Account	Asusu
+Password	Kalmar sirri
+Rule	Ƙaʼida
+Pattern	Samfuri
+Regular expression	Furucin regex
+Match	Dacewa
+Replacement	Madadi
+History	Tarihi
+Version	Siga
+Backup	Kwafin ajiya
+Report	Rahoto
+Result	Sakamako
+Quotation marks	Alamomin zance
+Dash	Dogon kara
+Superscript	Rubutun sama
+Subscript	Rubutun ƙasa
+Bold	Kauri
+Italic	Karkace
+Underline	Jan layi
+!Commands	Bare imperative without a pronoun (Buɗe, Ajiye, Cire). Before a noun object use the right form: Zaɓi takarda, Karɓi canji, Nemo kalma; and da with -ar verbs: Aiwatar da canji, Fitar da fayil, Shigo da ƙaʼidodi, Gudanar da gwaji, Maido da siga, Yi watsi da daftari
+!Address	Impersonal wherever possible (an, ana, za a, ba a … ba); where a pronoun is needed use the polite plural ku / kuke / naku, never ka or ki
+!Quotation marks	“…”
+!Apostrophe	The glottal letter is ʼ (U+02BC): ƙaʼida, aʼa, ʼyanci, nauʼi. Always write ɓ ɗ ƙ
+!Number and noun	The noun stands before the number: Takardu: {0}, or takardu {0}, or (shafuka: {0})
+!Foreign words	EPUB, PDF, XHTML, CSS, OCR stay; genitive with na (EPUB na Gyararre), definite with ɗin (fayil ɗin, PDF ɗin, furofayil ɗin)
+!Original and Revision	With a capital: Asali, Gyararre (masculine). takardun Gyararre, EPUB na Asali. The Original is never changed = Ba a taɓa canza Asali ba
+!Plurals	daftarori, takardu, ƙaʼidodi, yankuna (blocks), ɓangarori (elements), siffofi (attributes), halaye (properties), azuzuwa (classes), tambura (tags), mahaɗai (links), salailai, sakin layuka, kanun rubutu (headings), kurakurai, gargaɗi, shawarwari, fontoci, tabobi, tagogi, matakai (stages), sigogi, saƙonni
+!spine	Always jerin karatu in running text; (spine) only in the caption Reading order (spine)
+!reference (a link or ID that points to something)	ishara; reference = cited work is madogara
+!destination	makoma
+!stage / level / status / position	mataki / matsayi / hali / wuri
+!plan, automation	shiri, aiki da kai
+!structure / layout / formatting	tsari / shimfiɗa / tsara rubutu (direct formatting: tsarawa kai-tsaye)
+!committed	tabbatacce: Tabbataccen Gyararre (applied content, without drafts)
+!stale	ya tsufa / sun tsufa
+!space, whitespace	tazara, tazarori; nonbreaking space: tazara marar yankewa
+!hyphen	karan ɗori
+!resource	fayil ɗin littafi, plural fayilolin littafi
+!package, navigation document	fakiti, takardar kewayawa
+!content, table of contents	abun ciki, jadawalin abubuwan ciki
+!byte, pixel, script	baiti, piksel, skript
+!uppercase / lowercase	manyan haruffa / ƙananan haruffa; Match case: Bambanta manya/ƙanana
+!pane	fanel
+!audit	bincike
+!palette	tarin launuka
+!catalog, handler, module	kundi, mai sarrafawa, sashen shiri

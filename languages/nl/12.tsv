@@ -1,0 +1,300 @@
+3301	Vorig hoofdstuk
+3302	Vorige kop
+3303	Vorig scherm
+3304	Hoofdstukken
+3305	Leeg scherm
+3306	Tekenen
+3307	Tekstverloop
+3308	Markering
+3309	Marges
+3310	Navigatie
+3311	Lezen
+3312	Beoordelen
+3313	Bronpagina’s
+3314	Tekstmarkeringen
+3315	Onderstrepen
+3316	Smallere notitiemarge
+3317	Bredere notitiemarge
+3318	Open een tekstbestand van het boek om een bladwijzer toe te voegen.
+3319	Dit is het eerste hoofdstuk van het boek.
+3320	Dit is het laatste hoofdstuk van het boek.
+3321	Open eerst de leesweergave van een document.
+3322	Selecteer een bladwijzer.
+3323	Selecteer een annotatie.
+3324	Selecteer eerst de tekst die u wilt annoteren.
+3325	Er is verderop in het boek geen bronpagina meer.
+3326	Er is eerder in het boek geen bronpagina.
+3327	Dit boek heeft geen paginalijst en geen paginamarkeringen.
+3328	Pagina’s met het label {1}: {0}
+3329	Bronpagina {0} · {1} van {2}
+3330	De bronpagina’s zijn gewijzigd; kies de pagina opnieuw.
+3331	Bibliografie
+3332	Kop
+3333	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in bij de cursor in {1}, als één bewerking die u ongedaan kunt maken.
+3334	Items: {0} · gekoppelde citaties: {1}
+3335	Gekoppelde citaties die zijn weggelaten omdat hun tekst niet meer in de leesvolgorde van het boek staat: {0}.
+3336	Items
+3337	… en nog meer items: {0}.
+3338	Bibliografie invoegen
+3339	De bibliografie is in het concept ingevoegd. Items: {0}.
+3340	Het document of de cursor is gewijzigd terwijl het dialoogvenster voor de bibliografie was geopend; daarom is er niets ingevoegd.
+3341	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in na het laatste blok van {1}, als één wijziging die u ongedaan kunt maken.
+3342	Voegt de geciteerde en uitdrukkelijk opgenomen records, weergegeven in {0}, in een nieuw document na {1} in, als één wijziging die u ongedaan kunt maken.
+3343	De bibliografie is in {1} ingevoegd. Items: {0}.
+3344	Kopniveau
+3345	Kop {0}
+3346	Plaatsing
+3347	Bij de cursor
+3348	Aan het einde van het boek
+3349	In een eigen document
+3350	Deze instellingen worden bij het project opgeslagen. Gebruik Citaties vernieuwen om wijzigingen op de bestaande gegenereerde bibliografie toe te passen en in dezelfde stap de citaties ervan bij te werken.
+3351	Deze records ook opnemen als ze niet worden geciteerd
+3352	Koppel eerst een citatie of selecteer records in Bibliografie-instellingen.
+3353	Plaats de cursor in een hoofdstuk uit de leesvolgorde van het boek of kies een andere plaatsing in Bibliografie-instellingen.
+3354	Citatie-indeling: {0}. {1} De projectstijl {2} bepaalt dit; kies een andere stijl bij Citatiestijl om dit te wijzigen.
+3355	Citaties komen in voetnoten.
+3356	Citaties blijven in de tekst.
+3357	{0} definieert geen bibliografie; daarom wordt Bibliografie invoegen geweigerd zolang dit de projectstijl is.
+3358	Plaatsing: {0}
+3359	Instellingen gebruiken
+3360	De bibliografie-instellingen zijn in het project opgeslagen. Het boek blijft ongewijzigd totdat Bibliografie invoegen of Vernieuwen ze gebruikt.
+3361	Stijlen zoeken
+3362	Citatiestijlen
+3363	Geen stijl komt met de zoekopdracht overeen.
+3364	CSL-bestand importeren…
+3365	Het stijlbestand kan niet worden gebruikt: {0}
+3366	{0} (geïmporteerd)
+3367	{0} · projectstijl
+3368	Taal van citaties
+3369	Standaard van stijl
+3370	Engels (Verenigde Staten)
+3371	Servisch (Latijns)
+3372	Servisch (cyrillisch)
+3373	{0} · {1} · bijgewerkt {2}
+3374	Meegeleverde stijl
+3375	Geïmporteerd uit een lokaal bestand en in het project bewaard
+3376	auteur-datum
+3377	auteur
+3378	numeriek
+3379	label
+3380	noten
+3381	citatie-indeling niet vermeld
+3382	De meegeleverde stijl is gewijzigd sinds die voor het project is gekozen (opgeslagen versie {0}). Als u de stijl opnieuw gebruikt, wordt de huidige versie opgeslagen.
+3383	Het voorbeeld geeft elk gebruikt onderdeel van de stijl weer.
+3384	Onderdelen die het voorbeeld niet weergeeft ({0}):
+3385	Kies een stijl om een voorbeeld van de citaties en de bibliografie te bekijken.
+3386	Citaties in het boek (eerste {0} van {1})
+3387	Het boek heeft nog geen gekoppelde citaties; de bibliografie toont de eerste records van de bibliotheek.
+3388	Het project heeft geen referenties voor een voorbeeld.
+3389	Deze stijl definieert geen bibliografie.
+3390	Het voorbeeld kan niet worden weergegeven: {0}
+3391	Stijl gebruiken
+3392	De citatiestijl van het project is nu {0}. De citatietekst in het boek is ongewijzigd.
+3393	Geeft de door BookProof gegenereerde citaties en de gegenereerde bibliografie opnieuw weer in {0} ({1}), in de huidige leesvolgorde van het boek, zodat de nummers, posities en jaarachtervoegsels het boek volgen. Gekoppelde citatietekst en gegenereerde citaties die u hebt bewerkt, blijven zoals ze zijn geschreven. Er verandert niets totdat u de vernieuwing toepast; dat is één bewerking die u ongedaan kunt maken.
+3394	Wijzigingen: {0}; documenten: {1}.
+3395	De gegenereerde citaties en bibliografie komen al overeen met de projectstijl en de leesvolgorde van het boek.
+3396	Citatie {0} · {1}#{2}
+3397	Bibliografie-item {0} · {1}#{2}
+3398	Taal van bibliografie · {0}#{1}
+3399	Kop boven bibliografie · {0}#{1}
+3400	Nootnummer van citatie {0} · {1}#{2}
+3401	Citatie {0} gaat naar een voetnoot · {1}#{2}
+3402	Citatie {0} gaat van de voetnoot naar de tekst · {1}#{2}
+3403	Voor: {0}
+3404	Na: {0}
+3405	(geen)
+3406	Ongewijzigd gebleven
+3407	Alle gegenereerde citaties en de bibliografie kunnen worden vernieuwd.
+3408	De gekoppelde tekst bij {0}#{1} blijft “{2}”; de stijl geeft “{3}” weer.
+3409	De gegenereerde citatie bij {0}#{1} is bewerkt tot “{2}” en blijft staan; de stijl geeft “{3}” weer.
+3410	De gegenereerde citatie bij {0}#{1} staat binnen gekoppelde citatietekst en blijft “{2}”; de stijl geeft “{3}” weer.
+3411	De stijl geeft geen tekst weer voor {0}#{1}; die plaats blijft ongewijzigd.
+3412	De gegenereerde bibliografie bij {0}#{1} bevat naast de gegenereerde items andere inhoud en blijft ongewijzigd.
+3413	De gegenereerde bibliografie bij {0}#{1} begint niet met een kop van platte tekst; daarom blijft de kop “{2}” ongewijzigd in plaats van de opgeslagen kop “{3}”.
+3414	De voetnoot van de gegenereerde citatie bij {0}#{1} bevat meer dan de citatie “{2}” en blijft ongewijzigd; de stijl geeft “{3}” in de tekst weer.
+3415	Vernieuwing toepassen
+3416	Vernieuwde citaties en bibliografie-items: {0}; documenten: {1}.
+3417	Vernieuwen wijzigt de Revisie. Selecteer een document van de Revisie; het Origineel en de PDF zijn alleen-lezen.
+3418	Het importeren van bibliografische bibliotheken is beschikbaar in de desktopapp.
+3419	Lokale bibliotheek
+3420	Projectbibliotheek
+3421	Kies een doel
+3422	Doel van import
+3423	Records: {0} · Te importeren: {1} · Dubbel: {2} · Conflicten: {3} · Ongeldig: {4}. Alleen nieuwe records worden geïmporteerd.
+3424	Geïmporteerde bibliografische records: {0}.
+3425	De lokale bibliotheek is gewijzigd terwijl het importvenster was geopend. Start het importeren opnieuw om de huidige records te zien.
+3426	De lokale bibliografische bibliotheek kan niet worden gelezen.
+3427	Importeer eerst een bibliografische bibliotheek in het project.
+3428	“{0}” is gekoppeld zonder de tekst te wijzigen. Records: {1}.
+3429	Record zoeken
+3430	Bibliografische records
+3431	Geen vindplaats
+3432	Vindplaats
+3433	Waarde van vindplaats
+3434	Pagina
+3435	Hoofdstuk
+3436	Sectie
+3437	Alinea
+3438	Deel
+3439	Koppelen
+3440	Citatietekst “{0}” in {1}. De tekst wordt niet herschreven.
+3441	editie {0}
+3442	In dit project zijn geen citaties gekoppeld.
+3443	Ontkoppelen
+3444	Citaties in de selectie
+3445	Citaties in dit document
+3446	Alle citaties in het boek
+3447	Ontkoppelen
+3448	Alleen de koppelingen met bibliotheekrecords worden verwijderd. De citatietekst, bibliografie, noten, ID’s en records blijven zoals ze zijn.
+3449	Te verwijderen citatiekoppelingen: {0}.
+3450	Verwijderde citatiekoppelingen: {0}; de tekst is ongewijzigd.
+3451	Geciteerde records, op volgorde
+3452	Voorvoegsel
+3453	Achtervoegsel
+3454	Auteur weglaten
+3455	Omhoog
+3456	Omlaag
+3457	Verwijderen
+3458	Toevoegen
+3459	De selectie bevat niet precies één gekoppelde citatie. Selecteer de citatie of koppel de tekst met Bestaande koppelen.
+3460	“{0}” is bijgewerkt; de tekst is ongewijzigd. Geciteerde records: {1}.
+3461	Bij de cursor in {0}. De citatie wordt weergegeven in de taal “{1}” van de tekst.
+3462	Geselecteerde tekst: “{0}”
+3463	Geselecteerde tekst
+3464	Behouden en de citatie bij de cursor toevoegen
+3465	Vervangen door de citatie
+3466	Voeg een record toe om de citatie te zien.
+3467	Invoegen
+3468	De cursor, het concept of de bibliotheek is gewijzigd terwijl de citatie werd samengesteld. Er is niets ingevoegd; voeg de citatie opnieuw toe.
+3469	De selectie, het concept of de bibliotheek is gewijzigd. Selecteer de citatie opnieuw om die te koppelen.
+3470	De citatie “{0}” is in {1} ingevoegd.
+3471	De records van de eigen bibliotheek van dit project. Er wordt niets uit een onlinebibliotheek gelezen. Een dubbelklik gaat naar de plaats waar het record wordt geciteerd.
+3472	Records: {0} · geciteerd: {1} · niet geciteerd: {2} · citaties: {3} · niet gevonden plaatsen: {4}
+3473	Bronnen
+3474	Plaatsen waar de bron wordt geciteerd
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	de geciteerde tekst staat niet meer in het boek
+3479	de geciteerde tekst is niet meer te onderscheiden van dezelfde tekst in de buurt
+3480	de geciteerde tekst is gewijzigd
+3481	Naar citatie gaan
+3482	De citatie in {0} is geopend.
+3483	De citatie is niet gevonden in de huidige tekst. Controleer de bron en eventuele openstaande bewerkingen.
+3484	Deze bron wordt niet geciteerd in de revisie.
+3485	Bronnen doorzoeken
+3486	Uit {0}, bibliotheek {1}
+3487	Citaties: {0}
+3488	Niet geciteerd
+3489	Bronnen van het project lezen…
+3490	Geen bron komt met de zoekopdracht overeen.
+3491	Deze bron citeren…
+3492	Citatie bewerken…
+3493	Verwijdert de koppeling tussen de citatie en de bron. De tekst van het boek blijft gelijk.
+3494	Bibliografie
+3495	De gegenereerde bibliografie staat in {0}.
+3496	Het boek heeft geen gegenereerde bibliografie.
+3497	Naar bibliografie gaan
+3498	De bibliografie in {0} is geopend.
+3499	Leg verwijzingsmarkeringen uit de tekstlaag van de scan vast, vergelijk elke markering met de scanpagina en verifieer of corrigeer die daarna. Waargenomen en afgeleide labels blijven onbevestigd totdat u ze verifieert; de scan zelf wordt alleen gelezen.
+3500	Verwijzingsschema
+3501	Definieer eerst een schema voor de scan: een naam en het voorvoegsel dat vóór de nummers is gedrukt (A, B), of geen voorvoegsel voor de gedrukte paginanummers van de editie.
+3502	Naam van schema
+3503	Voorvoegsel van markering
+3504	Schema definiëren
+3505	Uit scan importeren
+3506	Verifiëren
+3507	Label corrigeren
+3508	Op deze scanpagina toevoegen
+3509	Label
+3510	In scan en tekst weergeven
+3511	Coördinaten
+3512	Geselecteerde coördinaat
+3513	Coördinaten: {0}; waargenomen: {1}, afgeleid: {2}, geverifieerd: {3}, zonder herkomst: {4} · onzeker: {5} · niet geplaatst: {6}
+3514	waargenomen
+3515	afgeleid
+3516	geverifieerd
+3517	zonder herkomst
+3518	PDF-pagina {0}
+3519	gedrukt {0}
+3520	geen gedrukte pagina gelezen
+3521	geen scanpagina
+3522	uit een andere scan
+3523	gelezen als “{0}”
+3524	ook gelezen als {0}
+3525	label herhaald
+3526	{0}: “{1}”
+3527	niet in de tekst geplaatst
+3528	plaats in de tekst verloren
+3529	Geïmporteerd uit {0}: toegevoegd: {1}, al vastgelegd: {2}, in overeenstemming met bestaande plaatsen: {3}, daarmee in conflict: {4}, niet geplaatst: {5}.
+3530	Labels van dit schema zijn in de scan niet van gewone getallen te onderscheiden; voeg ze toe op hun scanpagina.
+3531	De scan heeft geen tekstlaag om markeringen uit te lezen; voeg labels toe op hun scanpagina.
+3532	{0} is aan de hand van de scan geverifieerd.
+3533	{0} is gecorrigeerd en geverifieerd.
+3534	{0} is op PDF-pagina {1} toegevoegd.
+3535	Het schema {0} is gedefinieerd.
+3536	“{0}” is geen label van dit schema.
+3537	{0} wordt op PDF-pagina {1} weergegeven.
+3538	Het boek, de scan of de verwijzingssystemen zijn gewijzigd; er is niets weergegeven.
+3539	Zoek een canonieke verwijzing zoals A51, B75, 514a of A51–53 in de verwijzingsschema’s van dit project. Vindplaatsen komen alleen uit de tekst: een ander tekstverloop, lettertypen, zoomen, de leesweergave en het afdrukprofiel veranderen ze niet, en het zijn geen bronpaginamarkeringen van het boek en geen gegenereerde paginanummers van de afdruk. Kopieer het geselecteerde citaat met de vindplaats of exporteer een EPUB-kopie die de verwijzingen van één schema toont.
+3540	Schema
+3541	Alle schema’s
+3542	Vindplaats
+3543	Zoeken
+3544	Resultaten
+3545	In tekst weergeven
+3546	Citaat
+3547	Citaat kopiëren
+3548	Verwijzingen bij de cursor in de statusbalk weergeven
+3549	De keuze voor de statusbalk is niet bewaard: dit project bevat instellingen voor de verwijzingsweergave uit een nieuwere versie van BookProof.
+3550	Verwijzingslabels naast de tekst weergeven in Code en Ontwerp
+3551	De keuze om labels naast de tekst weer te geven is niet bewaard: dit project bevat instellingen voor de verwijzingsweergave uit een nieuwere versie van BookProof.
+3552	Het schema ook als EPUB-paginalijst schrijven (alleen paginering van één broneditie)
+3553	EPUB met verwijzingen exporteren…
+3554	Geen gekozen verwijzingsschema leest “{0}” als label of bereik.
+3555	Gevonden: {0}, niet eenduidig: {1}, onvolledig: {2}, niet geplaatst: {3}, ontbrekend: {4}.
+3556	{0} · {1} · gevonden bij “{2}” in {3}
+3557	{0} · {1} · niet eenduidig: {2} bij “{3}” in {4}
+3558	{0} · {1} · onvolledig bereik: {2} bij “{3}” in {4}
+3559	{0} · {1} · bekend, maar niet in de tekst geplaatst ({2})
+3560	{0} · {1} · geen coördinaat heeft dit label
+3561	Bij de selectie: {0}
+3562	Geen verwijzingscoördinaat omvat de selectie.
+3563	Definieer eerst een verwijzingsschema in Broncoördinaten.
+3564	Het boek of de verwijzingssystemen ervan zijn gewijzigd terwijl de vindplaatsen waren geopend. Open ze opnieuw.
+3565	{0} wordt in {1} weergegeven.
+3566	“{0}” ({1})
+3567	Selecteer tekst in de revisie voordat u de vindplaatsen opent om die tekst met de vindplaats te citeren.
+3568	{0} is herhaald of onzeker in het schema; controleer dit voordat u citeert.
+3569	Geen coördinaat van {0} omvat de selectie.
+3570	Geen gekozen schema heeft een coördinaat die de selectie omvat; daarom is er geen vindplaats om te kopiëren.
+3571	{0} gekopieerd
+3572	Er is een EPUB-kopie met verwijzingsmarkeringen van {1} geëxporteerd. Markeringen: {0}, waarvan in de paginalijst: {2}. Het project en de revisie ervan zijn ongewijzigd.
+3573	Markeringen die al in het boek stonden, behouden zijn en niet opnieuw zijn geschreven: {0}.
+3574	Weggelaten coördinaten zonder plaats in de tekst: {0}; herhaalde of onzekere labels zonder paginasemantiek: {1}; markeringen aan het begin van hun element: {2}.
+3575	Het boek heeft al een paginalijst of paginamarkeringen; die zijn behouden en de verwijzingen zijn alleen leesbare markeringen.
+3576	{0} is canoniek voor het werk en niet de paginering van één editie; daarom is er geen paginalijst geschreven.
+3577	Het boek heeft geen navigatiedocument; daarom is er geen paginalijst geschreven.
+3578	Vergelijk een canonieke verwijzing zoals 1094a1 of A19 in de revisie, het origineel en de scan. Gelijke labels van één schema komen rechtstreeks overeen; een ander schema wordt alleen bereikt via concordanties die u hebt bevestigd, nooit via vergelijkbare tekst. Ontbrekende, herhaalde, onzekere, een-op-veel- en conflicterende overeenkomsten worden vermeld, niet geraden. Als u een overeenkomst weergeeft, beweegt alleen het deelvenster van de bron ervan.
+3579	Te vergelijken bronnen
+3580	Scan
+3581	Vergelijken
+3582	Kies ten minste één bron om te vergelijken.
+3583	Exact: {0}, niet eenduidig: {1}, onvolledig: {2}, niet geplaatst: {3}, ontbrekend: {4}, conflicterend: {5}.
+3584	Eén vindplaats komt overeen met meerdere in: {0}; kies de plaats.
+3585	“{0}” is geen vindplaats van het gekozen schema.
+3586	Vastgelegd: {0} komt overeen met {1}. Ongedaan maken verwijdert dit.
+3587	De concordantie {0} = {1} is verwijderd. Ongedaan maken herstelt die.
+3588	{0} ({1})
+3589	hetzelfde label
+3590	bevestigde concordantie: {0}
+3591	geen basis vermeld
+3592	(omvat meer of minder dan de vergeleken vindplaats)
+3593	bij “{0}” in {1}
+3594	op scanpagina’s {0}–{1}
+3595	op scanpagina {0}
+3596	exact {0}
+3597	in conflict met de vergeleken vindplaats, gevonden: {0}
+3598	niet eenduidig: plaatsen: {0}, geen gekozen
+3599	onvolledig: een grens van het bereik is niet geplaatst
+3600	bekend, maar niet geplaatst in deze bron

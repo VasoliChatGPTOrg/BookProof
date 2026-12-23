@@ -1,0 +1,292 @@
+Original	Asilia
+Revision	Marekebisho
+Draft	Rasimu
+Comparison	Ulinganisho
+Changes	Mabadiliko
+Correction	Sahihisho
+Reviewed	Imekaguliwa
+Synchronization	Usawazishaji
+Code	Msimbo
+Design	Usanifu
+Split	Mgawanyo
+Workspace	Nafasi ya kazi
+Panels	Paneli
+Inspector	Kikaguzi
+Recovery versions	Matoleo ya urejeshaji
+Annotations	Vidokezo
+Highlight	Angazia
+Bookmarks	Alamisho
+Ink	Wino
+OCR	OCR
+Scan	Skani
+Source coordinates	Viwianishi vya chanzo
+Rules	Kanuni
+Dry run	Jaribio
+Accept	Kubali
+Reject	Kataa
+Soft hyphen	Kistariungio laini
+Contents	Yaliyomo
+Index	Faharasa
+Manifest	Manifesti
+Reading order (spine)	Mfuatano wa usomaji (spine)
+Page list	Orodha ya kurasa
+Page marker	Alama ya ukurasa
+Page break	Kigawa ukurasa
+Metadata	Metadata
+Resources	Rasilimali
+Anchor	Nanga
+Footnote	Tanbihi
+Endnote	Tanbihi ya mwisho
+Caption	Maelezo mafupi
+Heading	Kichwa
+Styles	Mitindo
+Theme	Mandhari
+Proofing	Usahihishaji
+Spelling	Tahajia
+Grammar	Sarufi
+Dictionary	Kamusi
+Suggestion	Pendekezo
+Validation	Uthibitishaji
+Findings	Yaliyobainika
+Problems	Matatizo
+Citations	Manukuu
+Bibliography	Bibliografia
+References	Marejeleo
+Locator	Kionyesha mahali
+Citation style	Mtindo wa manukuu
+edition	chapa
+Print profile	Wasifu wa uchapaji
+Preflight	Ukaguzi kabla ya kuchapa
+Imposition	Upangaji wa kurasa
+Signature 16	Kifungu cha kurasa 16
+Bleed	Ziada ya kukata
+Crop marks	Alama za kukata
+Gutter	Nafasi ya jalidi
+Creep per sheet	Msogeo kwa kila laha
+Running header	Kijajuu endelevu
+Duplex	Pande mbili
+Booklet	Kijitabu
+Hyphenation	Ugawaji wa maneno
+Minimum widow lines	Mistari juu ya ukurasa, angalau
+Minimum orphan lines	Mistari chini ya ukurasa, angalau
+PDF outline / bookmarks	Muhtasari / alamisho za PDF
+Transliteration	Unukuzi wa herufi
+Accessibility	Ufikivu
+Image without alternative text	Picha isiyo na maandishi mbadala
+Text with too little contrast	Maandishi yenye utofautishaji mdogo mno
+Language	Lugha
+Open	Fungua
+Save	Hifadhi
+Save as	Hifadhi kama
+Close	Funga
+Cancel	Ghairi
+Apply	Tekeleza
+OK	Sawa
+Yes	Ndiyo
+No	Hapana
+Insert	Ingiza
+Delete	Futa
+Remove	Ondoa
+Replace	Badilisha
+Edit	Hariri
+Add	Ongeza
+Undo	Tendua
+Redo	Rudia
+Copy	Nakili
+Cut	Kata
+Paste	Bandika
+Find	Tafuta
+Search	Tafuta
+Filter	Chuja
+Select	Chagua
+Choose	Chagua
+Show	Onyesha
+Hide	Ficha
+Move up	Sogeza juu
+Move down	Sogeza chini
+Rename	Badilisha jina
+Discard	Tupa
+Restore	Rejesha
+Reset	Weka upya
+Refresh	Onyesha upya
+Update	Sasisha
+Import	Leta
+Export	Safirisha
+Preview	Hakikisho
+Print	Chapa
+Publish	Chapisha
+Run	Endesha
+Stop	Simamisha
+Continue	Endelea
+Retry	Jaribu tena
+Browse	Vinjari
+New	Mpya
+Duplicate	Rudufisha
+Merge	Unganisha
+Undock	Tenganisha
+Zoom	Ukuzaji
+Settings	Mipangilio
+Preferences	Mapendeleo
+Options	Chaguo
+Default	Chaguomsingi
+Custom	Maalum
+Automatic	Otomatiki
+None	Hakuna
+All	Zote
+Current	Ya sasa
+Previous	Iliyotangulia
+Next	Inayofuata
+First	Ya kwanza
+Last	Ya mwisho
+File	Faili
+Folder	Folda
+Path	Njia
+Document	Hati
+Book	Kitabu
+Project	Mradi
+Edition	Chapa
+Chapter	Sura
+Section	Sehemu
+Page	Ukurasa
+Paragraph	Aya
+Sentence	Sentensi
+Word	Neno
+Character	Herufi
+Line	Mstari
+Column	Safu wima
+Row	Safu mlalo
+Cell	Seli
+Table	Jedwali
+List	Orodha
+Image	Picha
+Cover	Jalada
+Link	Kiungo
+Target	Lengwa
+Label	Lebo
+Note	Dokezo
+Marker	Alama
+Selection	Uteuzi
+Caret	Kiteuzi
+Range	Masafa
+Block	Bloku
+Element	Kipengele
+Attribute	Atributi
+Property	Sifa
+Value	Thamani
+Class	Klasi
+Tag	Tagi
+Selector	Kichaguzi
+Style sheet	Laha ya mitindo
+Source	Chanzo
+Text	Maandishi
+Font	Fonti
+Size	Ukubwa
+Spacing	Nafasi
+Margin	Pambizo
+Indent	Jongeza
+Alignment	Upangiliaji
+Colour	Rangi
+Border	Mpaka
+Layout	Mpangilio
+Panel	Paneli
+Tab	Kichupo
+Window	Dirisha
+Dialog	Kidirisha
+Ribbon	Utepe
+Toolbar	Upauzana
+Status bar	Upau wa hali
+Button	Kitufe
+Field	Uga
+Shortcut	Njia ya mkato
+Command	Amri
+View	Mwonekano
+Theme	Mandhari
+Light	Angavu
+Dark	Giza
+High contrast	Utofautishaji wa juu
+Error	Hitilafu
+Warning	Onyo
+Message	Ujumbe
+Valid	Halali
+Invalid	Batili
+Unsaved	Haijahifadhiwa
+Saved	Imehifadhiwa
+Applied	Imetekelezwa
+Pending	Inasubiri
+Missing	Haipo
+Empty	Tupu
+Unknown	Haijulikani
+Available	Inapatikana
+Unavailable	Haipatikani
+Read only	Kusoma tu
+Printer	Printa
+Paper	Karatasi
+Sheet	Laha
+Header	Kijajuu
+Footer	Kijachini
+Outline	Muhtasari
+Profile	Wasifu
+Reader	Msomaji
+Editor	Kihariri
+Author	Mwandishi
+Title	Kichwa
+Publisher	Mchapishaji
+Year	Mwaka
+Language	Lugha
+Library	Maktaba
+Collection	Mkusanyiko
+Record	Rekodi
+Item	Kipengee
+Identifier	Kitambulisho
+API key	Ufunguo wa API
+Account	Akaunti
+Password	Nenosiri
+Rule	Kanuni
+Pattern	Ruwaza
+Regular expression	Usemi wa kawaida
+Match	Ulinganifu
+Replacement	Kibadala
+History	Historia
+Version	Toleo
+Backup	Nakala rudufu
+Report	Ripoti
+Result	Tokeo
+Quotation marks	Alama za kunukuu
+Dash	Kistari
+Superscript	Maandishi ya juu
+Subscript	Maandishi ya chini
+Bold	Herufi nzito
+Italic	Italiki
+Underline	Pigia mstari
+! Commands and buttons	Imperative singular: Fungua, Hifadhi, Ondoa. A second verb takes the subjunctive: Chagua maandishi kisha ubofye
+! Address	Second person singular (wewe, u-, -ako): “kitabu chako”, “unapobadilisha”. No “tafadhali”
+! Quotation marks	“…”, inside them ‘…’. Colon and comma without a space before them, ellipsis …
+! Numbers	The noun stands before the number: Hati: {0}, Hitilafu: {0}, Mabadiliko: {0}. After a comma or · as well: aya {0}, mstari {0}
+! Capitals	Only the first word and names. The two sides are written as names: Asilia, Marekebisho. So are the views: Msimbo, Usanifu, Mgawanyo
+! Agreement of the sides	Marekebisho takes class 6 (Marekebisho yamebadilika, hati za Marekebisho, EPUB ya Marekebisho); Asilia takes class 9 (Asilia haibadilishwi, EPUB ya Asilia)
+! Foreign words	EPUB, PDF, CSS, HTML, faili, hati, fonti, rasilimali, rasimu, kanuni take class 9/10 without endings: EPUB hii, faili hizi, PDF iliyoskaniwa
+! apply, applied, committed	Tekeleza; rasimu isiyotekelezwa (unapplied draft); maudhui yaliyotekelezwa (committed content). “Tumia” only means to use
+! change	badiliko (one), mabadiliko (many); accepted: limekubaliwa / yamekubaliwa; rejected: limekataliwa / yamekataliwa
+! review, preview, validate	kagua, ukaguzi (review, check, audit); hakiki, hakikisho (preview); thibitisha, uthibitishaji (validate)
+! finding	one: jambo lililobainika; many: yaliyobainika
+! spine	mfuatano wa usomaji; the English word stands only in the overview entry, in brackets
+! stage, step, plan	awamu, hatua, mpango
+! run a dry run	Endesha jaribio
+! Undo reverses it	inaweza kutenduliwa; as one step that Undo reverses: kama hatua moja inayoweza kutenduliwa
+! move	hamisha (to another place, document), sogeza (up, down, left, right)
+! stale	imepitwa na wakati
+! caret, pointer	kiteuzi, kishale
+! resource, source, raw source	rasilimali, chanzo (vyanzo), chanzo ghafi
+! markup	msimbo wa tagi
+! package, navigation document	kifurushi, hati ya urambazaji
+! section break, line break	kigawa sehemu, kigawa mstari
+! hyphen, dash, em dash, en dash	kistariungio, kistari, kistari cha em, kistari cha en
+! quotation, citation	dondoo (a quoted passage), nukuu / manukuu (reference to a source)
+! note, footnote, annotation	dokezo / madokezo, tanbihi, kidokezo / vidokezo
+! typography, printing	taipografia, uchapaji
+! script (Cyrillic, Latin)	herufi: herufi za Kisirili, herufi za Kilatini
+! script (program)	hati ya programu → write skripti
+! formatting	umbizo (noun), umbiza (verb)
+! structure	muundo; layout is mpangilio, design is usanifu
+! screen reader	kisoma skrini
+! scanned	iliyoskaniwa

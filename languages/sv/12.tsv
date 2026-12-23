@@ -1,0 +1,300 @@
+3301	Föregående kapitel
+3302	Föregående rubrik
+3303	Föregående skärm
+3304	Kapitel
+3305	Ren skärm
+3306	Rita
+3307	Flöde
+3308	Överstrykning
+3309	Marginaler
+3310	Navigering
+3311	Läsning
+3312	Granskning
+3313	Källsidor
+3314	Textmarkeringar
+3315	Understruken
+3316	Smalare anteckningsmarginal
+3317	Bredare anteckningsmarginal
+3318	Öppna en textresurs för att lägga till ett bokmärke.
+3319	Det här är bokens första kapitel.
+3320	Det här är bokens sista kapitel.
+3321	Öppna först ett dokument i läsvyn.
+3322	Välj ett bokmärke.
+3323	Välj en annotering.
+3324	Markera först texten som ska annoteras.
+3325	Det finns ingen senare källsida i boken.
+3326	Det finns ingen tidigare källsida i boken.
+3327	Boken har varken sidlista eller sidmärken.
+3328	Sidor med etiketten {1}: {0}
+3329	Källsida {0} · {1} av {2}
+3330	Källsidorna har ändrats; välj sidan igen.
+3331	Litteraturförteckning
+3332	Rubrik
+3333	Infogar de citerade och de uttryckligen medtagna posterna, återgivna i {0}, vid markören i {1} som en redigering som går att ångra.
+3334	Poster: {0} · länkade källhänvisningar: {1}
+3335	Länkade källhänvisningar som utelämnas eftersom deras text inte längre finns i bokens läsordning (spine): {0}.
+3336	Poster
+3337	… och ytterligare poster: {0}.
+3338	Infoga litteraturförteckning
+3339	Litteraturförteckningen har infogats i utkastet. Poster: {0}.
+3340	Dokumentet eller markören ändrades medan dialogrutan för litteraturförteckningen var öppen, så inget infogades.
+3341	Infogar de citerade och de uttryckligen medtagna posterna, återgivna i {0}, efter det sista blocket i {1} som en ändring som går att ångra.
+3342	Infogar de citerade och de uttryckligen medtagna posterna, återgivna i {0}, i ett nytt dokument efter {1} som en ändring som går att ångra.
+3343	Litteraturförteckningen har infogats i {1}. Poster: {0}.
+3344	Rubriknivå
+3345	Rubrik {0}
+3346	Placering
+3347	Vid markören
+3348	I slutet av boken
+3349	I ett eget dokument
+3350	Inställningarna sparas med projektet. Använd Uppdatera källhänvisningar för att tillämpa ändringar på den befintliga skapade litteraturförteckningen och uppdatera dess källhänvisningar i samma steg.
+3351	Ta även med dessa poster när de inte citeras
+3352	Länka en källhänvisning eller välj först poster i inställningarna för litteraturförteckningen.
+3353	Placera markören i ett kapitel i bokens läsordning, eller välj en annan placering i inställningarna för litteraturförteckningen.
+3354	Källhänvisningarnas format: {0}. {1} Projektets stil {2} avgör detta; välj en annan stil under Referensstil för att ändra det.
+3355	Källhänvisningar placeras i fotnoter.
+3356	Källhänvisningar står kvar i texten.
+3357	{0} definierar ingen litteraturförteckning, så Infoga litteraturförteckning avvisas så länge den är projektets stil.
+3358	Placering: {0}
+3359	Använd inställningar
+3360	Inställningarna för litteraturförteckningen har sparats i projektet. Boken är oförändrad tills Infoga litteraturförteckning eller Uppdatera använder dem.
+3361	Sök stilar
+3362	Referensstilar
+3363	Ingen stil matchar sökningen.
+3364	Importera CSL-fil…
+3365	Stilfilen går inte att använda: {0}
+3366	{0} (importerad)
+3367	{0} · projektets stil
+3368	Källhänvisningarnas språk
+3369	Stilens standard
+3370	Engelska (USA)
+3371	Serbiska (latinsk)
+3372	Serbiska (kyrillisk)
+3373	{0} · {1} · uppdaterad {2}
+3374	Medföljande stil
+3375	Importerad från en lokal fil och sparad i projektet
+3376	författare–år
+3377	författare
+3378	numerisk
+3379	etikett
+3380	noter
+3381	källhänvisningarnas format är inte angivet
+3382	Den medföljande stilen har ändrats sedan projektet valde den (sparad version {0}). Om du använder den igen sparas den aktuella versionen.
+3383	Förhandsgranskningen återger alla delar av stilen som den använder.
+3384	Det här återger förhandsgranskningen inte (antal: {0}):
+3385	Välj en stil för att förhandsgranska källhänvisningarna och litteraturförteckningen.
+3386	Källhänvisningar i boken (de första {0} av {1})
+3387	Boken har inga länkade källhänvisningar ännu; litteraturförteckningen visar de första posterna i biblioteket.
+3388	Projektet har inga referenser att förhandsgranska.
+3389	Stilen definierar ingen litteraturförteckning.
+3390	Förhandsgranskningen gick inte att återge: {0}
+3391	Använd stil
+3392	Projektets referensstil är nu {0}. Källhänvisningarnas text i boken är oförändrad.
+3393	Återger på nytt de källhänvisningar som BookProof har skapat och den skapade litteraturförteckningen i {0} ({1}), i bokens aktuella läsordning, så att deras nummer, positioner och årssuffix följer boken. Länkad källhänvisningstext och skapade källhänvisningar som du har redigerat förblir som de är. Inget ändras förrän du tillämpar uppdateringen, som är en redigering som går att ångra.
+3394	Ändringar: {0}; dokument: {1}.
+3395	De skapade källhänvisningarna och litteraturförteckningen stämmer redan med projektets stil och bokens läsordning.
+3396	Källhänvisning {0} · {1}#{2}
+3397	Post {0} i litteraturförteckningen · {1}#{2}
+3398	Litteraturförteckningens språk · {0}#{1}
+3399	Litteraturförteckningens rubrik · {0}#{1}
+3400	Notnummer för källhänvisning {0} · {1}#{2}
+3401	Källhänvisning {0} flyttas till en fotnot · {1}#{2}
+3402	Källhänvisning {0} flyttas från sin fotnot till texten · {1}#{2}
+3403	Före: {0}
+3404	Efter: {0}
+3405	(ingen)
+3406	Behålls som de är
+3407	Alla skapade källhänvisningar och litteraturförteckningen kan uppdateras.
+3408	Länkad text vid {0}#{1} förblir ”{2}”; stilen återger ”{3}”.
+3409	Den skapade källhänvisningen vid {0}#{1} har redigerats till ”{2}” och behålls; stilen återger ”{3}”.
+3410	Den skapade källhänvisningen vid {0}#{1} ligger i en länkad källhänvisningstext och förblir ”{2}”; stilen återger ”{3}”.
+3411	Stilen återger ingen text för {0}#{1}, som förblir som den är.
+3412	Den skapade litteraturförteckningen vid {0}#{1} innehåller annat än sina skapade poster och förblir som den är.
+3413	Den skapade litteraturförteckningen vid {0}#{1} börjar inte med en rubrik i oformaterad text, så rubriken ”{2}” förblir som den är i stället för den sparade ”{3}”.
+3414	Fotnoten för den skapade källhänvisningen vid {0}#{1} innehåller mer än källhänvisningen ”{2}” och förblir som den är; stilen återger ”{3}” i texten.
+3415	Tillämpa uppdatering
+3416	Uppdaterade källhänvisningar och poster i litteraturförteckningen: {0}; dokument: {1}.
+3417	Uppdatera ändrar revisionen. Välj ett dokument i revisionen; originalet och PDF:en är skrivskyddade.
+3418	Import av referensbibliotek finns i skrivbordsprogrammet.
+3419	Lokalt bibliotek
+3420	Projektets bibliotek
+3421	Välj ett mål
+3422	Importmål
+3423	Poster: {0} · Att importera: {1} · Dubbletter: {2} · Konflikter: {3} · Ogiltiga: {4}. Bara nya poster importeras.
+3424	Importerade referensposter: {0}.
+3425	Det lokala biblioteket ändrades medan importen var öppen. Starta importen igen för att se de aktuella posterna.
+3426	Det lokala referensbiblioteket gick inte att läsa.
+3427	Importera först ett referensbibliotek till projektet.
+3428	”{0}” har länkats utan att texten ändrats. Poster: {1}.
+3429	Sök en post
+3430	Referensposter
+3431	Ingen platsangivelse
+3432	Platsangivelse
+3433	Platsangivelsens värde
+3434	Sida
+3435	Kapitel
+3436	Avsnitt
+3437	Stycke
+3438	Volym
+3439	Länka
+3440	Källhänvisningstexten ”{0}” i {1}. Texten skrivs inte om.
+3441	upplaga {0}
+3442	Inga källhänvisningar är länkade i projektet.
+3443	Ta bort länkar
+3444	Källhänvisningar vid markeringen
+3445	Källhänvisningar i det här dokumentet
+3446	Alla källhänvisningar i boken
+3447	Ta bort länkar
+3448	Bara länkarna till bibliotekets poster tas bort. Källhänvisningarnas text, litteraturförteckningen, noterna, ID:n och posterna förblir som de är.
+3449	Länkar från källhänvisningar som tas bort: {0}.
+3450	Borttagna länkar från källhänvisningar: {0}; texten är oförändrad.
+3451	Citerade poster, i ordning
+3452	Prefix
+3453	Suffix
+3454	Utelämna författare
+3455	Flytta upp
+3456	Flytta ned
+3457	Ta bort
+3458	Lägg till
+3459	Det finns ingen enskild länkad källhänvisning vid markeringen. Markera den, eller länka texten med Länka befintlig.
+3460	”{0}” har uppdaterats; texten är oförändrad. Citerade poster: {1}.
+3461	Vid markören i {0}. Källhänvisningen återges på textens språk, ”{1}”.
+3462	Markerad text: ”{0}”
+3463	Markerad text
+3464	Behåll den och lägg till källhänvisningen vid markören
+3465	Ersätt den med källhänvisningen
+3466	Lägg till en post för att se källhänvisningen.
+3467	Infoga
+3468	Markören, utkastet eller biblioteket ändrades medan källhänvisningen skapades. Inget infogades; lägg till den igen.
+3469	Markeringen, utkastet eller biblioteket har ändrats. Markera källhänvisningen igen för att länka den.
+3470	Källhänvisningen ”{0}” har infogats i {1}.
+3471	Posterna i projektets eget bibliotek. Inget läses från ett onlinebibliotek. Ett dubbelklick går till stället som citerar posten.
+3472	Poster: {0} · citerade: {1} · inte citerade: {2} · källhänvisningar: {3} · ställen som inte hittats: {4}
+3473	Källor
+3474	Ställen som citerar källan
+3475	{0}. {1} – ”{2}”
+3476	{0} · {1} {2}
+3477	{0} – ”{1}” – {2}
+3478	den citerade texten finns inte längre i boken
+3479	den citerade texten går inte längre att skilja från samma text i närheten
+3480	den citerade texten har ändrats
+3481	Gå till källhänvisning
+3482	Källhänvisningen i {0} har öppnats.
+3483	Källhänvisningen gick inte att hitta i den aktuella texten. Kontrollera källan och eventuella väntande redigeringar.
+3484	Källan citeras inte i revisionen.
+3485	Sök bland källorna
+3486	Från {0}, bibliotek {1}
+3487	Källhänvisningar: {0}
+3488	Inte citerad
+3489	Läser projektets källor…
+3490	Ingen källa matchar sökningen.
+3491	Citera källan…
+3492	Redigera källhänvisning…
+3493	Tar bort länken mellan källhänvisningen och dess källa. Bokens text förblir densamma.
+3494	Litteraturförteckning
+3495	Den skapade litteraturförteckningen finns i {0}.
+3496	Boken har ingen skapad litteraturförteckning.
+3497	Gå till litteraturförteckning
+3498	Litteraturförteckningen i {0} har öppnats.
+3499	Hämta referensmärken från skanningens textlager, jämför vart och ett med den skannade sidan och verifiera eller rätta det sedan. Observerade och härledda etiketter förblir obekräftade tills du verifierar dem; själva skanningen läses bara.
+3500	Referensschema
+3501	Definiera först ett schema för skanningen: ett namn och prefixet som är tryckt före dess nummer (A, B), eller inget prefix för utgåvans tryckta sidnummer.
+3502	Schemats namn
+3503	Märkets prefix
+3504	Definiera schema
+3505	Importera från skanning
+3506	Verifiera
+3507	Rätta etikett
+3508	Lägg till på den här skannade sidan
+3509	Etikett
+3510	Visa i skanning och text
+3511	Koordinater
+3512	Vald koordinat
+3513	Koordinater: {0} – observerade: {1}, härledda: {2}, verifierade: {3}, utan ursprung: {4} · osäkra: {5} · inte placerade: {6}
+3514	observerad
+3515	härledd
+3516	verifierad
+3517	utan ursprung
+3518	PDF-sida {0}
+3519	tryckt {0}
+3520	ingen tryckt sida läst
+3521	ingen skannad sida
+3522	från en annan skanning
+3523	läst som ”{0}”
+3524	även läst som {0}
+3525	etiketten upprepas
+3526	{0}: ”{1}”
+3527	inte placerad i texten
+3528	platsen i texten har gått förlorad
+3529	Importerat från {0}: tillagda: {1}, redan hämtade: {2}, stämmer med befintliga platser: {3}, i konflikt med dem: {4}, inte placerade: {5}.
+3530	Schemats etiketter går inte att skilja från vanliga tal i skanningen; lägg till dem på deras skannade sida.
+3531	Skanningen har inget textlager att läsa märken från; lägg till etiketter på deras skannade sida.
+3532	{0} har verifierats mot skanningen.
+3533	{0} har rättats och verifierats.
+3534	{0} har lagts till på PDF-sida {1}.
+3535	Schemat {0} har definierats.
+3536	”{0}” är ingen etikett i det här schemat.
+3537	{0} visas på PDF-sida {1}.
+3538	Boken, skanningen eller referenssystemen har ändrats; inget visades.
+3539	Sök en kanonisk referens som A51, B75, 514a eller A51–53 i projektets referensscheman. Platsangivelser kommer bara från texten: omflödning, teckensnitt, zoom, läsvyn och utskriftsprofilen ändrar dem inte, och de är varken bokens källsidmärken eller sidnummer som skapas vid utskrift. Kopiera det markerade citatet med dess platsangivelse, eller exportera en EPUB-kopia som visar ett schemas referenser.
+3540	Schema
+3541	Alla scheman
+3542	Platsangivelse
+3543	Sök
+3544	Resultat
+3545	Visa i text
+3546	Citat
+3547	Kopiera citat
+3548	Visa referenserna vid markören i statusfältet
+3549	Valet för statusfältet sparades inte: projektet har inställningar för referensvyn från en nyare version av BookProof.
+3550	Visa referensetiketterna bredvid texten i Kod och Design
+3551	Valet att visa etiketter bredvid texten sparades inte: projektet har inställningar för referensvyn från en nyare version av BookProof.
+3552	Skriv även schemat som EPUB-sidlista (endast sidindelningen i en källutgåva)
+3553	Exportera EPUB med referenser…
+3554	Inget valt referensschema läser ”{0}” som etikett eller intervall.
+3555	Hittade: {0}, tvetydiga: {1}, ofullständiga: {2}, inte placerade: {3}, saknas: {4}.
+3556	{0} · {1} · hittad vid ”{2}” i {3}
+3557	{0} · {1} · tvetydig: {2} vid ”{3}” i {4}
+3558	{0} · {1} · ofullständigt intervall: {2} vid ”{3}” i {4}
+3559	{0} · {1} · känd, men inte placerad i texten ({2})
+3560	{0} · {1} · ingen koordinat har den etiketten
+3561	Vid markeringen: {0}
+3562	Ingen referenskoordinat omfattar markeringen.
+3563	Definiera först ett referensschema i Källkoordinater.
+3564	Boken eller dess referenssystem ändrades medan platsangivelserna var öppna. Öppna dem igen.
+3565	{0} visas i {1}.
+3566	”{0}” ({1})
+3567	Markera text i revisionen innan du öppnar platsangivelserna för att citera den med dess platsangivelse.
+3568	{0} är upprepad eller osäker i sitt schema; kontrollera den innan du citerar.
+3569	Ingen koordinat i {0} omfattar markeringen.
+3570	Inget valt schema har en koordinat som omfattar markeringen, så det finns ingen platsangivelse att kopiera.
+3571	{0} har kopierats
+3572	En EPUB-kopia har exporterats. Referensmärken i {1}: {0}, varav i sidlistan: {2}. Projektet och dess revision är oförändrade.
+3573	Märken som redan fanns i boken har behållits och inte skrivits igen: {0}.
+3574	Utelämnade koordinater utan plats i texten: {0}; upprepade eller osäkra etiketter utan sidsemantik: {1}; märken som står i början av sitt element: {2}.
+3575	Boken har redan en sidlista eller sidmärken, som har behållits; referenserna är bara läsbara märken.
+3576	{0} är kanoniskt för verket och inte sidindelningen i en enskild utgåva, så ingen sidlista skrevs.
+3577	Boken har inget navigationsdokument, så ingen sidlista skrevs.
+3578	Jämför en kanonisk referens som 1094a1 eller A19 i revisionen, originalet och skanningen. Lika etiketter i samma schema matchar direkt; ett annat schema nås bara via motsvarigheter som du har bekräftat, aldrig genom liknande text. Träffar som saknas, upprepas, är osäkra, är en-till-många eller står i konflikt listas och gissas inte. När en träff visas flyttas bara rutan med dess källa.
+3579	Källor att jämföra
+3580	Skanning
+3581	Jämför
+3582	Välj minst en källa att jämföra.
+3583	Exakta: {0}, tvetydiga: {1}, ofullständiga: {2}, inte placerade: {3}, saknas: {4}, i konflikt: {5}.
+3584	En platsangivelse motsvarar flera i: {0}; välj stället.
+3585	”{0}” är ingen platsangivelse i det valda schemat.
+3586	Registrerat: {0} motsvarar {1}. Ångra tar bort det.
+3587	Motsvarigheten {0} = {1} har tagits bort. Ångra tar tillbaka den.
+3588	{0} ({1})
+3589	samma etikett
+3590	bekräftad motsvarighet: {0}
+3591	ingen grund angiven
+3592	(omfattar mer eller mindre än den jämförda platsangivelsen)
+3593	vid ”{0}” i {1}
+3594	på de skannade sidorna {0}–{1}
+3595	på den skannade sidan {0}
+3596	exakt {0}
+3597	i konflikt med den jämförda platsangivelsen, hittad {0}
+3598	tvetydig: möjliga ställen: {0}, inget valt
+3599	ofullständig: en av intervallets gränser är inte placerad
+3600	känd, men inte placerad i den här källan

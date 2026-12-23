@@ -1,0 +1,300 @@
+601	Skrivebeskyttet · Ugyldig kildetekst
+602	{0} – i denne bog
+603	{0} – generisk CSS-familie
+604	{0} – ikke installeret
+605	Kun den aktive bogkilde. Visningspixel styrer læsegeometrien, ikke trykte sidebetegnelser eller eksporteret CSS.
+606	Anvend visning
+607	Bogens skrifttype
+608	EPUB-typografi
+609	Nederste margen
+610	Centreret
+611	Kode over Design
+612	Indstillinger for Kode og Delt
+613	Kode ved siden af Design
+614	Skriftstørrelse i Kode
+615	Skriftstørrelse i Kode · aktiv ressource
+616	Kodeskalering (%) · ganges med dokumentets zoom
+617	Kodeskalering i procent
+618	CSS-farve (#RRGGBB)
+619	Indstillinger for dokumentvisning
+620	Hver margen må højst være 30 % af papirets mål i samme retning.
+621	Aktivér foldning af XML/CSS
+622	Følg bogens CSS
+623	Skrifttype
+624	Fremhæv sammenhørende XML-tags/CSS-parenteser
+625	Indrykningskolonner · Tab / Shift+Tab redigerer kladden
+626	Lige margener
+627	Fast bredde
+628	Neutral korrektur
+629	Valgfrit linjekort til denne ressource. Klik, eller brug piletasterne til at gå mellem kildelinjer uden at ændre teksten.
+630	Papirhøjde
+631	Papirbredde
+632	Typografi
+633	Læseskrift
+634	Læsemargener
+635	Fast bredde
+636	En læser vælger tekstens størrelse, afstand og bredde uden at ændre en eneste byte i bogen.
+637	1 En fodnote sættes mindre end brødteksten.
+638	Et andet afsnit viser afstanden mellem afsnittene, og hvordan linjerne brydes ved den valgte bredde og justering.
+639	En sides mål
+640	Uden seriffer
+641	Sepia
+642	Med seriffer
+643	Læseindstillinger
+644	Læsezoom (%)
+645	Tilpas papir til rudens bredde
+646	Ombrydning holder teksten inden for ruden. Fast papirbredde giver vandret rulning. Kode og PDF beholder deres egne layout.
+647	Nulstil papir og zoom
+648	Læsestil
+649	Uden seriffer
+650	Med seriffer
+651	Vis indrykningslinjer
+652	Vis kildeoversigt
+653	Vis kildeoversigt (linjekort)
+654	Delt layout
+655	Delt layout · aktiv bogkilde
+656	Øverste margen
+657	Største tekstbredde (px)
+658	Brug samme skrifttype, zoom og kolonnebredde i begge Design-ruder. Prikkede margener markerer indhold uden modstykke. Mellemrum stiller den næste sikre overensstemmelse på linje. Bogens stile og PDF'en beholder deres egne indstillinger.
+659	Skriftstørrelse (pt)
+660	Indstillinger for ensartet typografi
+661	Enheder
+662	Brug mellemrum til indrykning
+663	Visningspixel
+664	Visningsindstilling for {0}
+665	Ombryd kildelinjer
+666	Zoom
+667	Denne markering skal holde sig inden for én XHTML-ressource.
+668	Tegning er slået til: Tegn hvor som helst på siden i Design. Vælg værktøjet igen for at markere tekst som normalt.
+669	Viskelæderet er slået til: Klik på en streg i Design, eller træk hen over flere for at slette dem helt. Vælg viskelæderet igen for at stoppe.
+670	Tegning er slået fra; markøren markerer tekst.
+671	Her er ingen blækstreg at slette.
+672	En blækstreg er tilføjet; bogen er uændret.
+673	En blækstreg er slettet.
+674	Luk anden visning
+675	Den anden visning er lukket.
+676	{0} vises i en anden visning af samme kladde.
+677	Intet dokument er delt.
+678	Anden visning
+679	Kode
+680	Design
+681	Anden visning: {0}
+682	Anden visning: {0} {1}, samme kladde
+683	Vælg et åbent bogdokument, der skal deles.
+684	Indlæser forhåndsvisning…
+685	Forhåndsvisning af {0}
+686	Valgt ændring fundet · kun aktiv rude
+687	Valgt ændring fundet · låst gruppe
+688	Revisionens kladder er bevaret; anvend eller kassér dem, før du går til anvendte ændringer
+689	{0}: intet synligt tekstanker
+690	PDF: ingen sideplacering fundet for denne ændring
+691	{0}: markeringen fortsætter ud over dette kildeområde
+692	Kopier markeret tekst
+693	Dokumentet er ændret i en anden visning; åbn dette afsnit igen, før du redigerer.
+694	{0} · Forhåndsvisningen viser den seneste gyldige XHTML. Ret fejlene i kildeteksten for at fortsætte i Design.
+695	Skrivebeskyttet original · {0}. Markér tekst for at kopiere med {1} eller genvejsmenuen. Bogens indhold kan ikke redigeres her.
+696	Markér afsnit
+697	Aktivt dokument.
+698	{0} · {1}
+699	Luk {0}
+700	Luk dokument
+701	Luk {0}-dokumentet {1}
+702	Lukning af dokumentet blev annulleret.
+703	Dokumentet kunne ikke lukkes: {0}
+704	Luk andre
+705	{0} er lukket · EPUB-ressourcen er bevaret
+706	Frigør
+707	Ugyldig ikke-anvendt kladde. Ret kildeteksten før Anvend, Gem eller Eksporter.
+708	Maksimer editor
+709	Flyt fane til venstre
+710	Flyt fane til højre
+711	{0} er flyttet til fane {1} · kladder er bevaret
+712	Fastgjort.
+713	Skrivebeskyttet. Markér og kopier tekst.
+714	Vis i Ressourcer
+715	Del nedad
+716	Del til højre
+717	{0} er fastgjort først blandt fanerne
+718	{0} er ikke længere fastgjort
+719	Dokumentet blev ændret, mens lukkedialogen var åben. Lukningen er annulleret.
+720	Projektet blev ikke gemt helt. Dokumentet forbliver åbent.
+721	Ikke-anvendt kladde. Anvend opdaterer bogen; Gem gemmer også projektet.
+722	Frigør fane
+723	Vent på den igangværende dokument- eller filhandling.
+724	Redigerbar. Ingen ikke-anvendt kladde.
+725	Design viser den seneste gyldige XHTML · ugyldig Kode: {0}
+726	Den ugyldige kladde er bevaret. Design kan ikke erstatte den; ret Kode, eller kassér kladden.
+727	Opdaterer Design-visningen…
+728	 · Ekstra HTML · uden for læserækkefølgen
+729	 · Kapitelgrænse
+730	Vælg et dokument
+731	AKTUEL EPUB
+732	Aktuel EPUB
+733	Intet dokument er åbent. Vælg en ressource under Bog.
+734	Ingen {0} er indlæst
+735	Åbn {0}
+736	ORIGINAL EPUB
+737	ORIGINAL OCR
+738	original
+739	Ressourcegrænse i {0}: {1}
+740	revision
+741	 · Kildedokument
+742	Aktiv visning.
+743	 (aktiv)
+744	Vis den aktuelle ressource som kildetekst.
+745	Vis bogen med understøttet typografi og farver. Åbn Kode eller Delt for at se al XHTML og CSS. Bogens scripts køres ikke i Design.
+746	 Vælg først en HTML-ressource.
+747	Vis Kode og Design forbundet for den aktuelle HTML.
+748	Visningen {0}{1}
+749	{0}{1} Skift af visning bevarer kladder.{2}
+750	{0}: HTML-kildeteksten er ikke tilgængelig ({1})
+751	{0}: nærmeste matchende tekstgrænse
+752	{0}: ugyldig kladde i Kode er bevaret
+753	Skift til Design eller Delt for at vise blokgrænser.
+754	Luk den aktuelle dokumentfane
+755	Indstillingerne for Kode og Delt er opdateret
+756	Kodevisning: HTML XML CSS
+757	Sammenlign læser hele bøger på tværs af XHTML-filer. Skift til Rediger for kun at se den aktuelle HTML-ressource.
+758	Fortløbende layout
+759	Aktuel HTML-fil
+760	Designvisning · XHTML-forhåndsvisning
+761	Skift til Design eller Delt for at vise direkte formatering.
+762	Dokumentets papir og zoom er nulstillet
+763	Indstillingerne for dokumentvisning er opdateret · EPUB-indholdet er uændret
+764	Visning af hele EPUB'en
+765	Formateringstegn
+766	Formateringstegn er skjult; bogens indhold er uændret.
+767	Formateringstegn vises; bogens indhold er uændret.
+768	Flyt den aktuelle dokumentfane til venstre
+769	Flyt den aktuelle dokumentfane til højre
+770	En fane kan kun flyttes mellem pladser, der ikke er fastgjort.
+771	Næste dokumentfane
+772	Mærker for OCR-forskelle viser sammenligningen; skift til Sammenlign.
+773	Skift til Design eller Delt for at vise mærker for OCR-forskelle.
+774	Åbn et dokument mere for at skifte mellem faner.
+775	Skjul sideskift
+776	Sideskift som lige linjer
+777	Sideskift som siksaklinjer
+778	Sider
+779	Sider er tilgængelige i Design og Delt. Kode bruger fortløbende kildelinjer.
+780	Fastgør fane
+781	Forrige dokumentfane
+782	Nulstil dokumentets papir og zoom
+783	Vælg først en bogkilde.
+784	Vælg først en tekstressource i bogen.
+785	Vælg en EPUB-kilde for at ændre dens editor eller dokumentvisning. PDF har sine egne sideknapper.
+786	Vælg først et HTML- eller XHTML-dokument i bogen.
+787	Vælg først en HTML- eller XHTML-kilde i bogen.
+788	Vælg et åbent bogdokument, der skal lukkes.
+789	Vælg et åbent bogdokument, der skal flyttes.
+790	Tekstombrydning
+791	Delt visning: Kode og Design
+792	Linealen er tilgængelig i Design og Delt.
+793	Slå dokumentlineal til/fra
+794	Brug Design eller Delt i en bogkilde.
+795	Mellemrumstegn
+796	Mellemrumstegn er skjult; bogens indhold er uændret.
+797	Mellemrumstegn vises; bogens indhold er uændret.
+798	Bogdata til forhåndsvisningen mangler.
+799	──── {0} · Kapitelgrænse ────
+800	{0} vises i sit eget vindue.
+801	{0} er tilbage i dokumentruden.
+802	{0} vises i sit eget vindue. Fastgør igen henter det tilbage hertil.
+803	Intet dokument er i sit eget vindue.
+804	Fastgør igen
+805	Træk hen på dokumentfanerne for at føre dokumentet tilbage til ruden
+806	Vælg et åbent bogdokument, der skal frigøres.
+807	{0} · {1}{2} · sted valgt
+808	Dette element har ingen synlig blok i Design. Brug Kode til at se dets kildetekst.
+809	Slå fælles rulning i Kode og Design til/fra
+810	Kode og Design ruller sammen for denne kilde
+811	Kode og Design ruller uafhængigt for denne kilde
+812	Brug Delt i en bogkilde for at forbinde ruderne Kode og Design.
+813	Kode
+814	Design
+815	Intet dokument er valgt
+816	Delt
+817	Markér tekst i Kode eller Design for at kopiere eller klippe den.
+818	Åbn afsnittet til redigering, eller brug Kode, for at klippe tekst.
+819	Den markerede tekst er klippet til udklipsholderen.
+820	Den markerede tekst er kopieret til udklipsholderen.
+821	Udklipsholder
+822	Indhold
+823	Hjem
+824	Sidemærke
+825	Sæt ind som ren tekst
+826	Indsæt speciel…
+827	Formatpensel
+828	Formindsk indrykning
+829	Forøg indrykning
+830	Før…
+831	Efter…
+832	Afsnitsafstand
+833	Blokegenskaber
+834	Opdater fra markering
+835	Aktiv stil
+836	Stilgalleri
+837	Rediger
+838	Find forekomster
+839	Definitioner
+840	Flet lignende
+841	Erstat
+842	Fjern ubrugte
+843	Brug af stile
+844	Optimering
+845	Bibliotek
+846	Galleri med bogtemaer
+847	Anvend tema
+848	Temaegenskaber
+849	Temadefinitioner
+850	Importer tema
+851	Eksporter tema
+852	Indsæt tabel…
+853	Fra udklipsholder
+854	Unicode…
+855	Symbol
+856	Indsæt mærke
+857	Automatisk optælling
+858	Brug PDF-side…
+859	Links
+860	Stilhandlinger
+861	Klasseoversigt
+862	{0} findes allerede i denne bog.
+863	Et nyt dokument skal have filtypenavnet .xhtml.
+864	NCX-filen skal indeholde et navigationskort, før der kan linkes fra den til et kapitel med litteraturliste.
+865	Omslaget skal være et JPEG-, PNG-, GIF-, WebP- eller SVG-billede i denne bog.
+866	Skriv en titel til det nye dokument.
+867	Skriv et filnavn uden mapper med bogstaver, cifre, bindestreger, understregninger og punktummer.
+868	Skriv den trykte sidebetegnelse.
+869	Skriv en betegnelse til posten.
+870	Vælg det dokument eller fragment, som posten linker til.
+871	Behold filtypenavnet {0}, så filen beholder sin type.
+872	Åbn en revision i EPUB-format for at tilføje, omdøbe, fjerne eller flytte dens filer.
+873	Åbn en revision i EPUB-format for at redigere pakkens metadata.
+874	En sideliste kan kun tilføjes, når bogen har et navigationsdokument og ingen eksisterende paginering.
+875	Side {0} kan ikke anvendes: {1}
+876	Side {0} er angivet mere end én gang.
+877	#{0} i {1} er ikke et sidemærke.
+878	{0} er mål for mere end én side.
+879	Et afdelingsskift skal stå mellem blokke på øverste niveau i body eller i begyndelsen eller slutningen af en sådan blok, med indhold på begge sider.
+880	Placer tekstmarkøren i et afsnit, en overskrift eller en anden blok, eller markér flere, for at flytte dem til et andet dokument.
+881	Post {0} ({1}): {2}
+882	Posten ligger mere end ét niveau dybere end posten før den.
+883	{1} har intet element med ID'et {0}.
+884	{0}: ”{1}” har intet ID at linke til
+885	{0} er ikke et indholdsdokument.
+886	{0} er ikke i læserækkefølgen, så læsere når ikke frem til dokumentet, når de læser bogen igennem.
+887	{0} kan ikke flyttes længere i læserækkefølgen.
+888	{0} har en medieoverlejring, der læser indholdet højt, så indholdet kan ikke flyttes til et dokument uden den.
+889	{0} har ingen body, der kan rumme indhold.
+890	{0} er ikke i læserækkefølgen.
+891	{0} er det første dokument i læserækkefølgen.
+892	{0} er det sidste dokument i læserækkefølgen.
+893	{0} bruger ikke {1}, som indholdet i {2} skal have for at se ud og virke på samme måde. Tilføj det dér først.
+894	{0} skal beholde mindst én blok. Flet dokumenterne for at flytte alle blokkene.
+895	Præfikset {0} betyder noget andet i {1}, så dette indhold kan ikke flyttes dertil.
+896	{0} hører til EPUB-containeren og kan ikke omdøbes eller fjernes.
+897	Der er stadig referencer til {0} (antal: {1}), f.eks. fra {2}. Ret eller fjern dem først.
+898	Bogens filer blev ændret, før handlingen blev anvendt. Prøv igen.
+899	{0} er navigationsdokumentet, som en EPUB 3-bog skal have.
+900	Navigationsdokumentet har ingen toc nav med en liste over poster.

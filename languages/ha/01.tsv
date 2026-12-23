@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Ba a nuna ƙarin layukan da suka canza ba: {0}.
+5	Yi amfani a mataki
+6	An karɓa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	An ƙi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Canji na {0} na ƙaʼidar “{1}” a cikin {2}: {3}. Ƙimar {4} mai aiki a baya: {5}; a yanzu: {6}.
+9	Canji na {0} na ƙaʼidar “{1}” a cikin {2}: {3}. Ƙimar {4} mai aiki a baya: {5}; a yanzu: {6}. Wani bayani a takardar salo mai alamar important ya fi sabon bayanin ƙarfi.
+10	{0} ({1})
+11	Ayyukan salo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Mai zaɓa
+14	Canje-canjen da aka gabatar: {0}. Ɓangarorin da aka zaɓa: {1}. Takardun da suka canza: {2}. Canje-canjen da takardar salo ta fi ƙarfi: {3}.
+15	Ƙaʼidodi suna aiki bisa jerin da aka rubuta su. Kowace ƙaʼida tana canza siffar style ta ɓangarorin da mai zaɓarta ya zaɓa a takardun abun ciki na Gyararre; ba a gyara wata takardar salo, kuma ba a loda ko gudanar da komai. Gwaji ba ya canza komai; Aiwatar yana rubuta canje-canjen da aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
+16	Furofayil ɗin tantancewa mai aiki bai yarda da salo a cikin layi ba, don haka za a ƙi Aiwatar; da farko ku ba da izininsu a furofayil ɗin tantancewa.
+17	siffar style
+18	ba a bayyana ba
+19	An karɓa · {0}. {1} · {2} · {3}: {4} → {5}
+20	Ba za a iya karɓa ba · {0}. {1} · {2} · {3}: wani mahaɗi a cikin {5} yana nuna “{4}”
+21	An ƙi · {0}. {1} · {2} · {3}: {4} → {5}
+22	Aiki
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Mai zaɓa ko XPath
+25	Canje-canjen da aka gabatar: {0}. Ɓangarorin da aka zaɓa: {1}. Takardun da suka canza: {2}. Canje-canjen da za su karya mahaɗi: {3}.
+26	Ƙaʼidodi suna aiki bisa jerin da aka rubuta su. Kowace ƙaʼida tana zaɓar ɓangarori a jikin takardun abun ciki na Gyararre, ta hanyar mai zaɓa na CSS ko furucin XPath da ya fara da alamar / (sunayen ɓangarori suna ɗaukar h: a gaba), sannan ta sake musu suna, ta naɗe su, ta kwance su, ta cire su ko ta canza siffa ɗaya. Masu zaɓa suna karanta takardun yadda suke kafin wata ƙaʼida ta yi aiki. Ana ƙin skript, masu sarrafa aukuwa, abun ciki da aka saka daga waje da isharar nesa, kuma ba za a iya karɓar canjin da zai karya mahaɗi ba. Gwaji ba ya canza komai; Aiwatar yana rubuta canje-canjen da aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
+27	(an cire)
+28	Makoma
+29	Matsar da ɓangarorin da mai zaɓar tushe ya zaɓa zuwa gaba, baya ko cikin ɓangare ɗaya da mai zaɓar makoma ya zaɓa a takarda ɗaya. Ana karɓar mai zaɓa na CSS ko furucin XPath da ya fara da / ko (. Gwaji ba ya canza komai; ID suna tafiya tare da ɓangarorinsu, don haka mahaɗai suna ci gaba da aiki.
+30	{0}: ba za a iya matsar da {1} ba: {2}
+31	{0}: {1} → {2}; ID da za su matsa: {3}
+32	Layukan da matsarwar ke ɗauka daga gare su da inda take sakawa
+33	babu
+34	Danna Samfoti don ganin abin da zai matsa.
+35	Zaɓin ɓangarorin da za a matsar bai samo komai a littafin ba.
+36	Wuri
+37	Bayan makoma
+38	Kafin makoma
+39	A farkon makoma
+40	A ƙarshen makoma
+41	Matsarwar da aka shirya
+42	Ɓangarorin da za su matsa: {0}; takardu: {1}.
+43	makomar ta zaɓi ɓangare fiye da ɗaya
+44	makomar tana cikin ɓangaren da ake matsarwa
+45	makomar ba ta cikin wannan takarda
+46	makomar ba ta yarda da waɗannan ɓangarori a wurin ba
+47	Wata takarda ta ƙi matsarwar; ba za a iya rubuta komai ba.
+48	Ɓangarorin da za a matsar
+49	Karɓa
+50	Karɓi duka
+51	An karɓa: {0} cikin {1}.
+52	Aiwatar da canje-canjen da aka karɓa
+53	An karɓa · {0}. {1} · {2}: “{3}” → “{4}”
+54	An ƙi · {0}. {1} · {2}: “{3}” → “{4}”
+55	an karɓa
+56	an ƙi
+57	Canje-canjen da aka gabatar
+58	Tushe tare da canje-canjen da aka karɓa
+59	Tushe na baya
+60	Canji na {0} na ƙaʼidar “{1}” a cikin {2}: {3}.
+61	Canji na {0} na ƙaʼidar “{1}” a cikin {2}: {3}. Yana karanta rubutun da canje-canje na {4} suka rubuta, don haka ana karɓarsa tare da su kaɗai, kuma ana nuna shi a inda asalin rubutunsu yake.
+62	Zaɓi canji don kwatanta tushensa na baya da na yanzu.
+63	Tushe yadda aka rubuta
+64	Gwaji
+65	{0} {1}
+66	An ƙi yin gwajin: {0}
+67	Gudanar da gwaji don jera canje-canjen da ƙaʼidodin za su yi. Babu abin da zai canza sai kun aiwatar da su.
+68	Ana gudanar da ƙaʼidodin a kan kwafin Gyararre…
+69	“{0}” kaɗai ta yi aiki; Aiwatar zai rubuta canje-canjenta da aka karɓa kaɗai.
+70	Gwada ƙaʼidar da aka zaɓa
+71	Ƙaʼidodin sun canza bayan gwajin. Sake gudanar da shi don jera canje-canjen waɗannan ƙaʼidodi.
+72	Canje-canjen da aka gabatar: {0}. Wuraren da suka dace: {1}. Takardun da suka canza: {2}. Dacewar wofi da aka tsallake: {3}.
+73	↵
+74	Ƙi
+75	Ƙi duka
+76	Ƙara ƙaʼida
+77	Ƙaʼida {0}
+78	Takardun da ƙaʼidar ke karantawa
+79	Ƙaʼidar tana kunne
+80	Dacewa
+81	Ƙaʼidodi
+82	Rubutu na zahiri
+83	Bambanta manya/ƙanana
+84	Matsa ƙasa
+85	Matsa sama
+86	Suna
+87	Babu ƙaʼidodi tukuna. Ƙara ƙaʼida don farawa.
+88	Nemo
+89	Furucin regex
+90	Cire ƙaʼida
+91	Maye gurbi da
+92	{0}. {1}
+93	{0} · canje-canje: {1}, dacewa: {2}
+94	{0} (a kashe)
+95	{0} (ba za ta iya aiki ba)
+96	Faɗin aiki
+97	Kowace takardar abun ciki
+98	Takardun da aka zaɓa
+99	Cikakkun kalmomi kaɗai
+100	Fitar da ƙaʼidodi
+101	An fitar da ƙaʼidodi {0} zuwa {1}.
+102	Ƙaʼidodi suna aiki bisa jerin da aka rubuta su a kan rubutun takardun abun ciki na Gyararre, ba a kan tamburansu ba. Gwaji ba ya canza komai; Aiwatar yana rubuta canje-canjen da aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
+103	Shigo da ƙaʼidodi
+104	An shigo da ƙaʼidodi {0} daga {1}; sake gudanar da gwajin.
+105	Ba a fitar da ƙaʼidodin ba: {0}
+106	Ba a shigo da ƙaʼidodin ba: {0}
+107	⇥
+108	{0}. Shaida: {1}
+109	{0} · {1}
+110	babban tabbaci
+111	ƙaramin tabbaci
+112	matsakaicin tabbaci
+113	− {0}
+114	+ {0}
+115	 · 
+116	; 
+117	{0}: {1}
+118	Yana gabatar da gyaran rubutun OCR a kowace takardar abun ciki ta Gyararre. Kowace ƙaʼida tana kashe har sai kun kunna ta, kuma tana gabatar da canji ne kawai inda shaida ta goyi bayansa. Ana riƙe bayanan kula, mahaɗai da alamomin wofi masu maʼana. Samfoti yana karanta kwafin Gyararre da ingantattun daftarorinsa. Ku duba kowace shawara tare da shaidarta, sannan ku aiwatar da waɗanda aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
+119	Rubutun ASCII (da asara)
+120	Yana rubuta haruffa masu alamomi da ASCII, kamar đ ta zama dj, ß kuma ss. Kowane canji yana rasa bayani kuma yana ɗauke da gargaɗi; kalmar da ba ta da rubutun ASCII, kamar kalmar Cyrillic, ana barinta yadda take.
+121	{0} ⚠
+122	Cyrillic zuwa Latin na Sabiyanci
+123	Yana daidaita rubutun marubuci a kowace takardar abun ciki ta Gyararre, ba tare da taɓa tambura, siffofi, sharhi, kod ko adireshi ba. Samfoti yana karanta kwafin Gyararre da ingantattun daftarorinsa; ku duba kowane canji, ku aiwatar da waɗanda aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
+124	Daidaita rubutu
+125	Latin zuwa Cyrillic na Sabiyanci
+126	Yana bin rubutattun ƙaʼidodi ba tare da shakka ba.
+127	Yana rubuta kowace alamar zance, ɗigo uku da dogon kara da ASCII, don tsarin da ba ya karɓar wani abu dabam.
+128	Alamomin rubutu masu sauƙi
+129	Yana juya cikakkun kalmomin rubutun da harshensa Sabiyanci ne. Rubutun wani harshe, kalmomin aro, lambobin Roma, kod da adireshi suna zama yadda aka rubuta su; ana juya lj, nj ko dž mai shakku, ko abin da zai iya zama lambar Roma, tare da gargaɗi.
+130	Yana rubuta alamomin zance, alamun baba-a-ce, dogayen kara da ɗigo uku yadda harshen kowane rubutu yake rubuta su: „…“ a Sabiyanci, “…” a Turanci. Rubutun da ba a faɗi harshensa ba yana bin harshen littafin; alamar da ba ta da ʼyarʼuwa ana barinta yadda aka rubuta.
+131	Alamomin rubutu na harshe
+132	Juya kuma rubutun da bai bayyana harshe ba
+133	Canji na {0} ({1}) a cikin {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	An bari yadda aka rubuta
+137	Samfoti
+138	Yi samfotin canje-canjen don jera su. Babu abin da zai canza sai kun aiwatar da waɗanda aka karɓa.
+139	Ana karanta kwafin Gyararre…
+140	Zaɓuɓɓukan sun canza bayan samfotin. Sake yin samfoti don jera canje-canjen waɗannan zaɓuɓɓuka.
+141	Canje-canjen da aka gabatar: {0}. Takardun da suka canza: {1}. Wuraren da aka bari yadda aka rubuta: {2}.
+142	Adana saituna
+143	babu yanka
+144	yankan shafi kafin
+145	yana farawa a shafin dama
+146	yana farawa a shafin hagu
+147	 / 
+148	Dacewa ta {0}: {1} a cikin {2}, layi {3}, ginshiƙi {4}, ɓangare <{5}>, anga #{6}. An nuna tushen yadda aka rubuta shi; ba a canza littafin ba.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Yi samfotin saitunan don ganin abin da ya dace da su. Samfoti ba ya canza komai.
+151	Saitunan sun canza bayan samfotin. Sake yin samfoti don ganin abin da ya dace da waɗannan saituna.
+152	Yana nuna inda bugawa ke samun farkon babi, yankan shafi, wurin fara karatu, hoton farko da shigarwar abubuwan ciki a kowace takardar jerin karatu ta Gyararre. Samfoti yana karanta kwafin Gyararre da ingantattun daftarorinsa, yana jera kowace dacewa tare da takardarta, layi, ginshiƙi da ɓangare. Babu abin da ke canzawa a littafin: Adana saituna yana ajiye waɗannan saituna a furofayil ɗin bugawa a tafi ɗaya, wanda Warware na mai dubawa ke mayarwa. Ba a taɓa canza Asali ba.
+153	Gano tsari
+154	Farkon babi ({0})
+155	Abubuwan ciki, matsayi {0}
+156	Ƙaʼidar yanka ({0})
+157	Hoton farko, wanda aka bari a bugawa: {0}
+158	Karatu yana farawa a nan
+159	layi a sama, {0}
+160	Farkon babuka: {0}. Yankan shafi: {1}. Shigarwar abubuwan ciki bisa matsayi: {2}. Takardun da ba a karanta ba: {3}.
+161	Takardun da ba a karanta ba
+162	Ƙara matakin CSS
+163	Ƙara matakin HTML
+164	Ƙara matakin matsarwa
+165	Ƙara matakin rubutu
+166	An aiwatar da matakan shirin a tafi ɗaya; matakai: {0}, takardu: {1}.
+167	Aiwatar da zaɓaɓɓun matakai
+168	{0} (ya dogara da canjin da aka ƙi)
+169	{0} (sabo)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	; 
+172	Takardun da shirin ke canzawa
+173	Canje-canjen da aka gabatar
+174	Waɗanda ba a ƙara gabatarwa bayan ƙin wani canji na baya: {0}
+175	An sake gudanar da shirin; canje-canjen da aka rubuta: {0}, waɗanda aka ƙi: {1}, waɗanda ba a ƙara gabatarwa: {2}.
+176	Layukan da suka canza a takardar da aka zaɓa
+177	Gwada shirin
+178	An soke gwajin; babu abin da ya canza.
+179	Ba za a iya aiwatar da shirin ba: {0}
+180	Shirin ya canza; gudanar da gwajinsa kafin aiwatar da shi.
+181	Gwajin mataki na {0} cikin {1}: {2}
+182	Ana fara gwajin…
+183	Gwaji: matakan da suka yi aiki: {0}, canje-canje: {1}, takardu: {2}. Ba a aiwatar da komai ba tukuna.
+184	Gyara ƙaʼidodi
+185	Fitar da shiri
+186	Shigo da shiri
+187	Matsar
+188	Cire mataki
+189	{0}. {1}: canje-canje {2}, takardu {3}
+190	{0}. {1}: an ƙi — {2}
+191	{0}. {1}: bai yi aiki ba
+192	Gwaji bisa mataki
+193	Mataki na {0} yana aiki a kan kowace takardar abun ciki.
+194	An riƙe ƙaʼidodin mataki na {0}; sake gudanar da shirin.
+195	Mataki na {0} yanzu yana aiki a matsayin mataki na {1}.
+196	An kashe mataki na {0}.
+197	Mataki na {0} yana sake aiki.
+198	An cire mataki na {0} daga shirin.
+199	Abin da kowane mataki ya yi; ana aiwatar da matakan da aka zaɓa
+200	{0}. {1} · {2} · ƙaʼidodi: {3}
+201	{0}. {1} · {2} · ƙaʼidodi: {3} · a kashe
+202	Takardun da zaɓaɓɓen matakin ke aiki a kansu (idan ba a zaɓi ko ɗaya ba: kowace takardar abun ciki)
+203	Mataki na {0} yana aiki a kan zaɓaɓɓun takardu {1}.
+204	Matakan shirin
+205	Kunna ko kashe
+206	Canje-canjen da aka karɓa sun bar kowace takarda yadda take, don haka ba a rubuta komai ba.
+207	An aiwatar da canje-canjen CSS da aka karɓa ({0}) a takardun Gyararre ({1}) a tafi ɗaya; Warware yana mayar da su.
+208	An aiwatar da shawarwarin gyaran OCR da aka karɓa ({0}) a takardun Gyararre ({1}) a tafi ɗaya; Warware yana mayar da su.
+209	An aiwatar da canje-canjen HTML da aka karɓa ({0}) a takardun Gyararre ({1}) a tafi ɗaya; Warware yana mayar da su.
+210	Ɓangarorin da aka matsar: {0}; takardu: {1}.
+211	An aiwatar da canje-canjen daidaita rubutu da aka karɓa ({0}) a takardun Gyararre ({1}) a tafi ɗaya; Warware yana mayar da su.
+212	Aikin ya canza yayin da duba tsarin yake buɗe, don haka ba a adana saitunansa ba.
+213	An adana saitunan tsarin a furofayil ɗin bugawa; Warware na mai dubawa yana mayar da su. Ba a canza littafin ba.
+214	Furofayil ɗin bugawa yana ɗauke da waɗannan saitunan tsari tuni, don haka ba a adana komai ba.
+215	An aiwatar da canje-canjen ƙaʼidodi da aka karɓa ({0}) a takardun Gyararre ({1}) a tafi ɗaya; Warware yana mayar da su.
+216	Shirin aiki da kai
+217	An fitar da matakai {0} zuwa {1}.
+218	An shigo da matakai {0} daga {1}.
+219	Ba a shigo da {0} ba: {1}
+220	Aiki da kai
+221	Shiri
+222	Gudanar
+223	Shirin aiki da kai ba shi da matakai tukuna.
+224	Ana gudanar da gwajin shirin.
+225	Da farko gudanar da gwajin shirin.
+226	Zaɓi aƙalla mataki ɗaya da ya yi aiki.
+227	An riga an yi amfani da ID {0} a wannan takarda.
+228	Dole sunan anga ya zama ingantaccen ID na XML: harafi ko alamar _ sannan haruffa, lambobi, karan ɗori, ɗigo ko alamar _.
+229	Zaɓi ɓangaren cikin layi mai goyon baya wanda ba wofi ba don kwancewa.
+230	Zaɓi ɓangaren naɗi na cikin layi mai goyon baya.
+231	Zaɓi rubutu kawai, tsara rubutu mai goyon baya ko daidaita da salon makoma.
+232	Rubutun allon kwafi yana ɗauke da haruffan da ba za a iya adanawa a XHTML ba.
+233	Abun cikin allon kwafi ya wuce iyakar mannawa. Manna ɗan kaɗan.
+234	Allon kwafi ba shi da rubutu mai goyon baya da za a manna.
+235	Tamburan allon kwafi sun shiga cikin juna da zurfi sosai. A maimakon haka, manna rubutu kawai.
+236	Ba za a iya gyara waɗannan yankunan da aka zaɓa tare ba sai sun rasa tsarinsu ko ID ɗinsu.
+237	Ba za a iya raba wannan zaɓi ko a yanke layinsa a Zane ba.
+238	Ba za a iya haɗa waɗannan yankuna ba sai sun rasa tsarinsu ko siffofinsu.
+239	Abu na farko yana buƙatar wani abu kafin shi a jerin kafin a iya tura shi ciki.
+240	Makomar # dole ta nuna ID da ke akwai a fayil ɗin XML na littafin.
+241	Mahaɗai za su iya amfani da fayilolin cikin littafin ko cikakkun adireshin http, https, mailto da tel. An toshe adireshi masu gudanar da shiri da sauran nauʼoʼi.
+242	Shigar da isharar mahaɗi ba tare da tazara a farko ko ƙarshe ko haruffan sarrafawa ba.
+243	Wannan jeri yana ɗauke da ɓangarori da ba abubuwan jeri ba. Ku duba tsarinsa a Kod.
+244	Fitowa waje yana buƙatar jerin ciki ya zama abu na ƙarshe a cikin uwarsa. Ku duba abin da ke biye a Kod.
+245	Sanya siginar rubutu a cikin sakin layi ko kan rubutu don saka anga.
+246	Sanya siginar rubutu a cikin ɓangaren XHTML ko zaɓi abun cikinsa.
+247	Sanya siginar rubutu a cikin ɓangaren XML ko tambari.
+248	Sanya siginar rubutu inda layin raba jigo zai kasance, ba tare da zaɓar komai ba.
+249	Furofayil ɗin tantancewa mai aiki bai yarda da tsarin da aka manna ba.
+250	Sake sunan tambarin rufewa
+251	Sake sunan tambarin buɗewa
+252	Sake suna tsakanin tamburan cikin layi masu goyon baya ko tsakanin tamburan sakin layi da kan rubutu. Ɓangarorin tsari da baƙin ɓangarori suna buƙatar gyara kai-tsaye a tushe.
+253	Sanya siginar rubutu a wani ɓangare na jikin takardar don gyara siffofinsa.
+254	Zaɓi sakin layuka da ke maƙwabtaka ko abubuwan jeri ɗaya na XHTML.
+255	Zaɓi abubuwan jeri don tura su ciki ko fito da su waje.
+256	Da farko zaɓi abun cikin tushe da za a naɗe.
+257	An rubuta {0} sau biyu.
+258	{0} ba ingantaccen suna ko ƙimar siffa ba ne.
+259	Ɓangaren ya canza kafin a aiwatar da siffofinsa. Sake buɗe Siffofi.
+260	An riga an yi amfani da ID {0} a wannan takarda.
+261	{0} ba ingantaccen ID ba ne; ID sunan XML ne mara tazara ko ruwa biyu.
+262	Har yanzu ana nuna {0} (mahaɗai ko isharar ID: {1}); ku canza su, ko ku sake sunan ID ɗin a maimakon haka.
+263	Layin raba jigo yana zama a rubutun sakin layi ko tsakanin yankunan jiki ko sashe, ba a cikin kanun rubutu, jerori, teburori ko tsarin cikin layi ba.
+264	Wannan ɓangare yana ɗauke da yanki ko abun ciki mara goyon baya; sake sunansa kai-tsaye a tushe.
+265	Kwance abun cikin layi mai goyon baya kaɗai a cikin uwa da ta dace.
+266	Kwancewa za ta cire siffofi kamar ID, harshe, azuzuwa ko isharori. Da farko ku gyara su kai-tsaye a tushe.
+267	Naɗe cikakken abun cikin layi kaɗai a cikin jikin XHTML; yankuna ko ɓangarori marasa goyon baya suna buƙatar gyara kai-tsaye a tushe.
+268	Dole takardar abun ciki ta EPUB ta kasance da tushen html a sararin suna na XHTML.
+269	Tambarin XML bai cika ba.
+270	Zaɓi ginshiƙi a cikin layin tushe da aka zaɓa.
+271	Zaɓi layi a cikin tushe na yanzu.
+272	Zaɓi fayil na EPUB, HTML ko XHTML.
+273	Zaɓi makomar .epub don kwafin da aka yi wa bita.
+274	Nahawun CSS
+275	Takardar ta wuce iyakar 64 MiB.
+276	Fayil ɗin EPUB da ya maimaitu: {0}
+277	Fayil ɗin littafi da ya maimaitu: {0}
+278	EPUB ɗin ya wuce iyakar girma bayan buɗe matsewa.
+279	EPUB ɗin ba shi da takardun XHTML masu karantuwa a jerin karatunsa.
+280	EPUB ɗin ba shi da META-INF/container.xml.
+281	Fayil ɗin fakiti na EPUB ya ɓace.
+282	Hanyar fakiti ta EPUB ta ɓace.
+283	Tushen EPUB yana buƙatar tushen html a sararin suna na XHTML.
+284	Fitar da EPUB yana buƙatar EPUB na Gyararre.
+285	Dole fitarwa ta ƙirƙiri kwafi dabam da aka yi wa bita. Zaɓi hanya dabam da ta Asali, Gyararre, PDF ko fayil ɗin aikin.
+286	Fayil ɗin ya wuce iyakar shigarwa ta 512 MiB.
+287	Cikakkiyar hanyar EPUB mara inganci.
+288	Nahawun CSS mara inganci.
+289	Layi {0}, ginshiƙi {1}: {2}
+290	{0}: {1}
+291	Takardar jerin karatu da ta ɓace: {0}
+292	Takardun abun ciki na HTML/XHTML kaɗai za a iya gyarawa.
+293	Isharorin fayilolin wannan littafi da aka loda kaɗai za a iya buɗewa a nan.
+294	Makomar isharar ba fayil ba ne a wannan littafi da aka loda: {0}
+295	Ba za a iya yi wa wannan fayil rajista a manifest na EPUB na Gyararre ba.
+296	Dole a fara shirya abun cikin fayil ɗin littafin.
+297	Manifest yana da rajista masu karo da juna na wannan fayil. Ku warware su a Kod kafin gyara shi.
+298	Fayil ɗin littafin ba ya nan yanzu: {0}
+299	Hanyar fayil ɗin ta fita daga littafin.
+300	Zaɓi takardar abun ciki ta HTML/XHTML.

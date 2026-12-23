@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Neste synlige endring ({0})
+3903	Ingen endring valgt
+3904	Venter
+3905	Forrige synlige endring ({0})
+3906	Kopierer originalteksten til revisjonen (original → revisjon). Originalen endres aldri.
+3907	Gjenopprett original
+3908	Gjennomgått
+3909	Koble rulling i Kode og Utforming
+3910	Koble visningene i denne kilden. Begge posisjonene beholdes når du endrer denne innstillingen.
+3911	Synkroniser
+3912	{0} · {1}. {2}
+3913	Synkroniser nå justerer etter den aktive ruten. Ruter som ikke er med, forblir uavhengige.
+3914	Låst
+3915	Manuell
+3916	Synkroniser nå
+3917	Juster de valgte kildene etter den aktive ruten.
+3918	Synkroniseringsalternativer
+3919	A=A
+3920	Endringer: {0} · lokal behandling
+3921	Den valgte endringen har ikke lenger et entydig anker i originalen. Velg en gjeldende endring.
+3922	Navigering i en valgt kilde følges automatisk.
+3923	Posisjonene er uavhengige til du velger Synkroniser nå.
+3924	Synkronisering: {0} · {1}
+3925	Synkroniseringsgruppe: {0} · ruter som ikke er med, forblir uavhengige
+3926	Synkroniserte ruter glir til tekststedet i den ledende ruten.
+3927	Synkroniserte ruter viser tekststedet i den ledende ruten med en gang.
+3928	{0} / {1} gjennomgått
+3929	Velg en .json-fil som mål for gjennomgangsrapporten for sammenligningen.
+3930	Gjennomgangsrapporten for sammenligningen må ha en annen bane enn originalen, revisjonen, PDF-en og prosjektfilen.
+3931	Sammenligningen ble endret mens du valgte mål. Eksporter gjennomgangsrapporten på nytt.
+3932	Gjennomgangsrapporten er eksportert. Forskjeller: {0} (uavklart: {1}, gjennomgått: {2}, hoppet over: {3}, gjenopprettet: {4}).
+3933	Kildefiler som er forskjellige: {0}.
+3934	XHTML- og CSS-kildekoden er identisk.
+3935	Endring 1 av 24 · OCR-rettelse
+3936	Bytt om tekstruter
+3937	Bruk rettelse og gå til neste
+3938	Sammenlign fotnoter og sluttnoter
+3939	Sammenlign hovedtekst
+3940	Sammenlign hovedtekst og fotnoter
+3941	Første synlige endring
+3942	Siste synlige endring
+3943	Ingen endringer passer til de gjeldende filtrene.
+3944	Åpne en original og en revisjon for å sammenligne innhold.
+3945	Gjenopprett originalteksten for den valgte endringen
+3946	Velg en synlig endring først.
+3947	Slå gruppering av endringer etter fil av/på
+3948	Slå ignorering av myke bindestreker i sammenligningen av/på
+3949	Slå ignorering av blanktegn i sammenligningen av/på
+3950	Slå skjult tekst i sammenligningen av/på
+3951	Slå gjennomgått-status av/på
+3952	Sammenlign XHTML- og CSS-kildekode
+3953	Åpne en original og en revisjon for å sammenligne kildekoden.
+3954	Godta revisjonen for den valgte endringen
+3955	Godta synlige endringsblokker i valgt fil…
+3956	Godta synlig endringskø…
+3957	Velg en synlig endring med en kildefil før du forhåndsviser dette omfanget.
+3958	Bruk den ventende rettelsen, eller gjenopprett revisjonsteksten, før du godtar en bunke.
+3959	Sammenligningen eller omfanget av bunken er endret. Åpne forhåndsvisningen av bunken på nytt.
+3960	Tekstinndeling
+3961	Bekreft endring
+3962	Rediger manuelt
+3963	Hopp over endring
+3964	Merk som uavklart
+3965	Valgte endringer
+3966	Gjennomgå valgte endringer
+3967	Gjennomgangsrapport for sammenligning
+3968	Hoppet over endring {0}. Den er fortsatt ikke gjennomgått, og bøkene er uendret.
+3969	Den valgte endringen har ingen beslutning som kan fjernes.
+3970	Endring {0} er uavklart igjen. Alle redigeringer i bøkene er beholdt.
+3971	Velg én eller flere endringer i listen Endringer. Ctrl eller Shift legger til i utvalget.
+3972	Åpne begge bøkene, og la sammenligningen bli ferdig før du eksporterer gjennomgangsrapporten.
+3973	Ensartet typografi
+3974	Åpne Sammenlign for å bruke ensartet typografi i begge utformingsrutene.
+3975	Velg en .bpworkspace-fil for arbeidsområdet.
+3976	{0} ({1})
+3977	Arbeidsområdefilen kan ikke leses.
+3978	Arbeidsområdefilen er større enn {0} tegn.
+3979	Arbeidsområdefilen må ha en annen bane enn de åpne kildene.
+3980	Høyst {0} egendefinerte arbeidsområder kan beholdes.
+3981	Arbeidsområdefiler av versjon {0} støttes ikke.
+3982	Arbeidsområdet nevner {0} mer enn én gang.
+3983	Oppføringen «{0}» i arbeidsområdet er ikke gyldig.
+3984	Arbeidsområdet viser ingen fane på båndet.
+3985	Arbeidsområdet åpnes med fanen «{0}», som det ikke viser.
+3986	Oppsettet i arbeidsområdet hører ikke til denne typen arbeid.
+3987	Et arbeidsområde, en fane eller en gruppe på båndet må ha et navn på høyst {0} tegn.
+3988	Bruk utkast
+3989	Rens HTML
+3990	Fortløpende
+3991	Mørkt dokumentpapir
+3992	Forkast utkast
+3993	Hele EPUB-en
+3994	Fotnote
+3995	HTML
+3996	Bilde
+3997	Lenke
+3998	Presentasjon
+3999	Korrektur
+4000	Endre størrelse på kildekolonner…
+4001	Linjal
+4002	Størrelse
+4003	Struktur
+4004	Tabell
+4005	Profil
+4006	Innholdsoppføring
+4007	Referanser
+4008	Hyperlenke
+4009	Rediger CSS
+4010	Hele boken
+4011	Kildeomfang
+4012	Bruk valgte
+4013	Bruk alle
+4014	Rediger innhold
+4015	Leserekkefølge
+4016	Bokens språk
+4017	Omslag
+4018	Identifikatorer
+4019	Pakke
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Eksporter rapport
+4024	Kontrollomfang
+4025	Kontroller
+4026	Språk for utvalget
+4027	Legg til ord
+4028	Ignorer
+4029	Erstatningslister…
+4030	Autokorrektur
+4031	Rett OCR-feil
+4032	Normaliser typografi
+4033	Opprydding
+4034	Alternativer…
+4035	Tekstopprydding
+4036	Forrige problem
+4037	Neste problem
+4038	Funn
+4039	Problemer
+4040	Alvorsgrad
+4041	Profiler
+4042	EPUBCheck
+4043	Alle problemer
+4044	OCR
+4045	Problemfilter
+4046	Sidedelt
+4047	Blokkgrenser
+4048	Direkte formatering
+4049	OCR-forskjeller
+4050	Søkepanel
+4051	Søk
+4052	Flere paneler
+4053	Redigering
+4054	Kildekoderedigering
+4055	Korrekturlesing
+4056	Full sammenligning
+4057	Ferdig oppsett
+4058	Sett inn rad
+4059	Slett rad
+4060	Sett inn kolonne
+4061	Slett kolonne
+4062	Rader og kolonner
+4063	Celleegenskaper
+4064	Celler
+4065	Overskriftsrad
+4066	Tabellegenskaper
+4067	Erstatt bilde
+4068	Alt-tekst
+4069	Oppsett
+4070	Gå til referanse
+4071	Nummerer på nytt
+4072	Rediger referanse
+4073	Rediger lenke
+4074	Åpne mål
+4075	Bruk utkast
+4076	Finn i kildekode
+4077	Henvisninger
+4078	Oppdater
+4079	Bildetekst og register
+4080	Merk registeroppføring
+4081	Zotero
+4082	Koble til
+4083	Oppdater poster
+4084	Web-API
+4085	Oppdater Zotero web-API
+4086	Koble fra Zotero web-API
+4087	Start sammenligning
+4088	Oppsett for arbeidsområder
+4089	{0} · gjeldende
+4090	Treveis sammenligning
+4091	Arbeidsområder
+4092	{0} · gjeldende
+4093	Arbeidsområde: {0}. Oppsett: {1}.
+4094	Legg til henvisning
+4095	Litteraturliste
+4096	Innstillinger for litteraturliste
+4097	Henvisningsstil
+4098	Rediger henvisning
+4099	Knytt eksisterende
+4100	Fjern kobling av henvisninger
+4101	Zotero-bibliotek
+4102	Legg til i register
+4103	Legg til kolonne etter
+4104	Legg til kolonne før
+4105	Legg til rad over
+4106	Legg til rad under
+4107	Ankeret blir et lenkemål i {0}. ID-en må være unik i dette dokumentet. Teksten rundt og andre ID-er er uendret.
+4108	Anker-ID
+4109	Bruk fotnote
+4110	Bruk bilde
+4111	Bruk sidemarkør
+4112	Velg et bilde i denne boken
+4113	Første rad: {0}
+4114	Bruk den første raden som kolonneoverskrifter
+4115	Rader: {0} × kolonner: {1}
+4116	Den merkede teksten får en lenke til det valgte målet med en relativ intern referanse. Selve teksten endres ikke.
+4117	Mål
+4118	{0} – {1}
+4119	Slett tabellkolonne
+4120	Slett tabellrad
+4121	Rediger bildetekst
+4122	Rediger tabelltekst
+4123	Etikett for tilbakelenke
+4124	Fotnotetekst
+4125	Opprett eller rediger notereferansen, noteteksten og de gjensidige tilbakelenkene samlet. Gyldige ventende utkast tas i bruk først, som et eget Angre-steg. Inline-formatering og ID-er som finnes fra før, beholdes.
+4126	Numrene følger leserekkefølgen. En note som det vises til flere ganger, beholder ett nummer, og tilbakelenkene viser det. Fjern avmerkingen for en rad for å beholde etiketten. Symboler uten sifre endres aldri.
+4127	{0}: {1} → {2} (tilbakelenker: {3})
+4128	Nummererte referanser i leserekkefølgen: {0}. Etiketter som endres: {1}.
+4129	Referanseetikett
+4130	Referanse: {0} · Note: {1} · Innkommende referanser: {2}
+4131	Alternativ tekst (tom for et dekorativt bilde)
+4132	Beskrivelse (title)
+4133	Velg et bilde som finnes i boken, eller importer en PNG-, JPEG-, GIF- eller WebP-fil. Angi alternativ tekst, eventuelle mål og en beskrivelse i title. Bilder som allerede er registrert, bruker det felles utkastet og Angre-historikken.
+4134	Høyde i piksler (tom for automatisk)
+4135	Når du importerer eller registrerer et bilde, oppdateres EPUB-manifestet, og gyldige ventende utkast tas i bruk som et eget kontrollpunkt i Angre. Ugyldige utkast stopper importen og beholdes uendret.
+4136	Bredde i piksler (tom for automatisk)
+4137	Importer bildefil
+4138	Registeret i {0} har allerede dette oppslagsordet. Antall stedsangivelser: {1}. Denne forekomsten blir den neste.
+4139	En ny oppføring for dette oppslagsordet legges til i registeret i {0}.
+4140	Oppslagsord
+4141	Sett inn
+4142	Sett inn tabell
+4143	Sett inn referanse
+4144	Sett inn eller rediger fotnote
+4145	Sett inn eller rediger bilde
+4146	Sett inn eller rediger sidemarkør
+4147	Sett inn eller rediger tabell
+4148	Boken har ingen overskrifter, figurer, tabeller eller ankre med unik ID.
+4149	Sett inn en tom semantisk markør uten å legge til mellomrom eller synlig tekst. Rediger den trykte etiketten og den unike XML-ID-en. Lokale XML-lenker til en ID som får nytt navn, oppdateres samtidig. Gyldige utkast blir et eget Angre-steg.
+4150	Markør-ID (XML-navn)
+4151	Trykt sideetikett
+4152	Den aktive valideringsprofilen tillater ikke elementene eller attributtene som denne fotnoten trenger.
+4153	Den aktive valideringsprofilen tillater ikke bildeelementer med attributter for kilde og alternativ tekst.
+4154	Den aktive profilen tillater ikke elementene eller attributtene som denne sidemarkøren trenger.
+4155	Nummerer på nytt
+4156	Anker
+4157	Kryssreferanse
+4158	Bildejustering
+4159	Registeroppføring
+4160	Slå sammen celler
+4161	Nummerer fotnoter på nytt
+4162	Del celle
+4163	Tabell fra utklippstavlen
+4164	Tabelltekst
+4165	Kolonner
+4166	Rader, kolonner, overskriftsceller og tabelltekst bruker Angre-historikken i det felles utkastet. Innhold i sammenslåtte celler, radgrupper og koblinger til overskriftsceller beholdes der cellene fortsatt finnes. Når du sletter en rad eller kolonne, fjernes cellene som ikke deles med andre. Strukturer som ikke støttes, er fortsatt tilgjengelige i Kode.
+4167	Bruk den første raden som kolonneoverskrifter
+4168	Sett skrivemerket i et avsnitt eller en overskrift. En ny semantisk XHTML-tabell settes inn etter det.
+4169	Tabelloperasjon
+4170	Rader
+4171	Tabell. Rader: {0}, kolonner: {1}. Den valgte cellen begynner i rad {2}, kolonne {3}.
+4172	Slå overskriftskolonne i tabell av/på
+4173	Slå overskriftsrad i tabell av/på
+4174	ID-mål i de gjeldende utkastene
+4175	Sett inn eller rediger lenke
+4176	Velg en ID som finnes, eller skriv inn en lokal referanse i boken eller en URL med http, https, mailto eller tel. Interne mål kontrolleres mot de gjeldende utkastene. Endringer bruker det felles utkastet og Angre-historikken.
+4177	Lenkereferanse
+4178	#eksisterende-id, chapter.xhtml#eksisterende-id eller https://example.com
+4179	Den aktive valideringsprofilen tillater ikke nye eller endrede lenker. Du kan fjerne en lenke og beholde teksten og forfatterens attributter.
+4180	Fjern lenke
+4181	Sluttnoten er satt inn. Noteteksten står i {0}.
+4182	Fotnotens kontekst ble endret mens redigeringsvinduet var åpent. De nyere endringene dine er beholdt.
+4183	Fotnotereferanse, notetekst og tilbakelenker er oppdatert.
+4184	«{0}» er lagt til i registeret i {1}.
+4185	Registeret er generert på nytt i {1}. Oppføringer: {0}.
+4186	Oppføringer i registeret i {1} etter endringen: {0}. Merkede forekomster som legges til: {2}. Stedsangivelser uten forekomst som fjernes: {3}.
+4187	{0}  ({1})
+4188	Gå til sted
+4189	Denne oppføringen viser ikke til noe merket sted. Den beholdes slik den er skrevet.
+4190	Register
+4191	Dette stedet finnes ikke i det gjeldende utkastet til {0}. Rett eller bruk utkastet.
+4192	Merkede steder
+4193	Leser registeret…
+4194	Registeret i {1} er oppdatert. Oppføringer: {0}.
+4195	Registeroppføringer
+4196	Boken har ingen merkede oppslagsord. Merk ord med Merk registeroppføring først.
+4197	Fjerne referansen {0}? Det er den siste referansen til noten, så noteteksten i {1} slettes også: «{2}». Angre gjenoppretter begge.
+4198	Fjerne referansen {0} og tilbakelenken? Noteteksten blir stående for de andre referansene: {1}.
+4199	Sett inn register
+4200	Den aktive valideringsprofilen tillater ikke bildeelementet eller attributtene det er bedt om.

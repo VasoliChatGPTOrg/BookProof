@@ -1,0 +1,300 @@
+2101	Kumukuwenta ang XPath expression na “{0}” ng numero, teksto o truth value sa halip na pumili ng mga element.
+2102	Hindi valid na XPath 1.0 expression ang “{0}”.
+2103	Hanggang {0} karakter lang ang isang XPath expression.
+2104	Tinatawag ng XPath expression na “{0}” ang “{1}”, na hindi function ng XPath 1.0.
+2105	Tumutugma ang XPath expression na “{0}” sa higit sa {1} element sa isang dokumento o {2} sa aklat. Paliitin ito bago gamitin ng output.
+2106	Sumusubok ang XPath expression na “{0}” ng higit sa {1} magkakaibang regular expression. Paliitin ito bago gamitin ng output.
+2107	Ipinapasa ng XPath expression na “{0}” ang “{1}” na may mga flag na “{2}” sa re:test, na hindi regular expression na may mga flag na g at i.
+2108	Huminto ang XPath expression na “{0}”: tumakbo ang regular expression na “{1}” nang mas matagal sa {2} ms sa isang teksto.
+2109	Gumagamit ang XPath expression na “{0}” ng prefix na “{1}”, na hindi tinukoy. Ang mga tinukoy na prefix ay {2}.
+2110	Pumipili ang XPath expression na “{0}” ng teksto, mga attribute o ibang node na hindi element.
+2111	Gumagamit ang XPath expression na “{0}” ng variable na “{1}”; walang variable ang pagtukoy ng istruktura.
+2112	Pumili ng .zip file para sa diagnostics ng print.
+2113	Pumili ng .pdf file para sa print.
+2114	Pumili ng .bpprint file para sa profile ng pag-print.
+2115	Pumili ng .txt file para sa ulat ng print.
+2116	Walang ganitong kapalit na larawan ng pabalat: “{0}”. Ginagamit ng print ang sariling pabalat ng aklat.
+2117	Hindi absolute path ang pangalan ng kapalit na larawan ng pabalat na “{0}”. Ginagamit ng print ang sariling pabalat ng aklat.
+2118	Hindi larawang PNG, JPEG, GIF o WebP ang kapalit na larawan ng pabalat na “{0}”. Ginagamit ng print ang sariling pabalat ng aklat.
+2119	Mas malaki sa {1} MB ang kapalit na larawan ng pabalat na “{0}”. Ginagamit ng print ang sariling pabalat ng aklat.
+2120	Hindi mabasa ang kapalit na larawan ng pabalat na “{0}”. Ginagamit ng print ang sariling pabalat ng aklat.
+2121	Diagnostics ng print ng BookProof, kasama ang teksto ng aklat.\nPinili ng nag-save ng mga file na ito na isama ang teksto ng aklat: nasa mga natuklasan, sa ulat at sa mga pinanatiling yugto ang sinasabi ng aklat. Ibahagi lang ang mga ito kung saan puwedeng ibahagi ang aklat.\n
+2122	Diagnostics ng print ng BookProof, hindi kasama ang teksto ng aklat.\nNasa mga file na ito ang mga setting ng pag-print, ang mga pagsusuri sa naisulat na PDF, ang mga font, page box at larawan nito, at ang mga uri ng mga natuklasan. Hindi isinama o pinalitan ng haba nila sa loob ng bracket ang mga setting na malayang teksto, ang mga paliwanag ng mga natuklasan, ang mga path ng dokumento at ang teksto at mga value ng attribute ng mga pinanatiling yugto.\n
+2123	Hindi naka-install ang font family na “{0}” at hindi ito ibinibigay ng aklat. Gumagamit ang print ng fallback font.
+2124	Hindi pinapayagan ng lisensya ng font na “{0}” ang pag-embed (OS/2 fsType {1}).
+2125	Buong font lang ang pinapayagang i-embed ng lisensya ng font na “{0}” (OS/2 fsType {1}), at bilang subset lang nag-e-embed ng font ang PDF.
+2126	Mga bitmap lang ang pinapayagang i-embed ng lisensya ng font na “{0}” (OS/2 fsType {1}), at mga outline ang ine-embed ng PDF.
+2127	Hindi OPF package document ang file.
+2128	Walang metadata sa OPF file na magagamit ng print.
+2129	Print-only CSS, linya {0}: hindi ginagamit ang @import, dahil hindi naglo-load ng ibang stylesheet ang print-only CSS.
+2130	May block, string, comment o parenthesis na hindi nakasara ang print-only CSS; walang ginagamit dito.
+2131	Print-only CSS, linya {0}: hindi ginagamit ang “{1}”, dahil hindi tumutukoy ng resource ang print-only CSS.
+2132	Print-only CSS, linya {0}: hindi ginagamit ang {1}. Tumatanggap ang print-only CSS ng mga style rule, @media, @supports at @page.
+2133	Print-only CSS, linya {0}: hindi ginagamit ang “{1}”, dahil maaari itong magpatakbo ng script o nagtatago ng value sa likod ng escape.
+2134	Mas mahaba sa {0} karakter ang print-only CSS; walang ginagamit dito.
+2135	Mapa ng pahina, linya {0}: hindi pagkakahanay ang “{1}”; isulat ang center, outside o inside.
+2136	Mapa ng pahina, linya {0}: hindi label ng unang pahina ang “{1}”: isulat ang none, isang numerong hanggang {2} o Romanong numerong hanggang {3}, na puwedeng may prefix; ang prefix bago ang Romanong numero ay dapat magtapos sa hindi titik.
+2137	Mapa ng pahina, linya {0}: hindi range ng pahina ang “{1}”: binibilang ang mga pisikal na pahina mula 1 hanggang {2}, at hindi maaaring magtapos ang range bago ito magsimula.
+2138	Mapa ng pahina, linya {0}: binigyan na ng numero ng naunang linya ang mga pahinang {1}; hindi inilapat ang range na ito.
+2139	Mapa ng pahina, linya {0}: hindi range ng pahina, variant ng header o footer, o pagkakahanay ang “{1}”; hindi ito inilapat.
+2140	Mapa ng pahina, linya {0}: inuulit ng “{1}” ang nakasaad na sa naunang linya; hindi ito inilapat.
+2141	Higit sa {0} pahayag ang laman ng mapa ng pahina; hindi inilapat ang mga pahayag na kasunod ng mga ito.
+2142	Isinasaad ng profile ang PDF/UA-1, pero hindi ito inaangkin ng file.
+2143	{0} × {1} mm
+2144	Inaangkin ng file ang {0} pero sinasalungat ito: {1}
+2145	Isinasaad ng profile ang {0}, pero {1} ang inaangkin ng file.
+2146	Inaangkin ng file ang {0}. Galing sa print engine ang pag-angkin, at sinuri lang dito ayon sa mga kinakailangang nakalista sa itaas; walang hiwalay na validator tulad ng veraPDF na sumuri sa file na ito.
+2147	Mga figure ng tagged na file na walang alternatibong teksto: {0}; kailangan ng mga larawan ng aklat ng alt text na naglalarawan sa mga ito.
+2148	Hindi naka-embed sa file ang font na {0}; papalitan ito ng viewer o printer ng sarili nitong font.
+2149	Mga font sa file: {0}, naka-embed {1}, bilang subset {2}: {3}.
+2150	Mga heading ng tagged na file na lumalaktaw ng antas: {0}.
+2151	Nagpi-print sa {1} ppi ang isang larawan sa pahina {0} ({2} × {3} px sa {4} × {5} mm), mas mababa sa {6} ppi na isinasaad ng profile: kulang sa pixel ang larawan ng aklat.
+2152	Mga pagkakalagay ng larawan sa file: {0}; ang pinakamababang resolution ay {1} ppi; nire-resample ang mga larawang iginuhit nang mas maliit sa mga pixel nito sa {2}.
+2153	wala: pinananatili ang mga ito kung paano nasa aklat
+2154	hindi nito hinihiling sa mga viewer na ipakita ang pamagat nito.
+2155	hindi lahat ng font ay naka-embed.
+2156	wala itong isinasaad na wika.
+2157	hindi nito sinasabing may marka ang nilalaman nito.
+2158	wala itong isinasaad na output intent.
+2159	wala itong structure tree.
+2160	wala itong XMP metadata.
+2161	Isinasaad ng profile ang bleed na {0} mm, pero walang bleed box ang file: nagtatapos sa trim ang mga pahina nito.
+2162	wala
+2163	walang pagsunod sa pamantayan
+2164	Humihingi ang profile ng tagged na PDF, pero walang structure tree ang file.
+2165	Mga pahina sa file: {0}; media box {1}, trim box {2}, bleed box {3}.
+2166	{1} ang pahina {0} ng file; isinasaad ng profile ang {2} × {3} mm.
+2167	Mga talahanayan ng tagged na file na walang header cell: {0}.
+2168	Tagged ang file: {0} structure element ({1}).
+2169	Kailangan ng naka-embed na pabalat ng valid na pangalan ng file at suportadong larawang hanggang 1 MiB.
+2170	Hindi petsang tulad ng 2026-05-01 ang petsa ng publikasyon na “{0}”. Walang isinasaad na petsa ng publikasyon ang PDF.
+2171	Hindi nakasaad ang mga napiling pahina. Isulat ang mga ito sa custom na range ng pahina, tulad ng 5-9, 12 o 20-, o piliin ang lahat ng pahina.
+2172	Walang tinutukoy na pahina ang “{0}” sa custom na range ng pahina. Isulat ang mga numero at range ng pahina, tulad ng 5-9, 12 o 20-.
+2173	Walang tinutukoy na pahina ng print na ito ang custom na range ng pahina na “{0}”. Ang huling pahina nito ay {1}.
+2174	Lampas sa huling pahina, {1}, ang custom na range ng pahina na “{0}”. Nagtatapos ang output sa pahinang iyon.
+2175	Hindi bilang ng bituin mula 0 hanggang {1} ang rating na “{0}”. Walang isinasaad na rating ang PDF.
+2176	Hindi isinasama ng profile ang pabalat, kaya hindi ipi-print ang kapalit na larawan ng pabalat.
+2177	May sariling pahina ng pabalat ang aklat at ito ang mas gusto ng profile, kaya hindi ipi-print ang kapalit na larawan ng pabalat. I-off ang “Unahin ang larawan ng pabalat ng source” para i-print ang kapalit.
+2178	Bumubuo ang profile ng pahina ng pamagat bilang kahalili ng pabalat, kaya hindi ipi-print ang kapalit na larawan ng pabalat.
+2179	Hindi alam na setting ng pag-print: {0}
+2180	Hindi tinatanggap ng setting ng pag-print na “{0}” ang value na {1}.
+2181	Hindi pangalan ng property ang “{0}” sa listahan ng mga CSS property na aalisin; binalewala ito.
+2182	Paglalarawan
+2183	ISBN
+2184	Wika
+2185	Petsa ng publikasyon
+2186	Tagapaglathala
+2187	Serye
+2188	Kailangan ng custom na laki ng papel ng mga gilid na mula {0} mm hanggang {1} mm.
+2189	Dapat i-save ang diagnostics ng print sa file na iba sa nakabukas na aklat o source.
+2190	Walang pahinang maisusulat ang print.
+2191	Hindi mabasang muli ang naisulat na PDF para suriin ang laman nito.
+2192	Dapat i-save ang PDF sa file na iba sa nakabukas na aklat o source.
+2193	Hindi profile ng pag-print ng BookProof ang file.
+2194	Mas malaki sa {0} karakter ang file ng profile ng pag-print.
+2195	Dapat i-save ang profile ng pag-print sa file na iba sa nakabukas na aklat o source.
+2196	Kailangan ng profile ng pag-print ng pangalang hanggang {0} karakter.
+2197	Hindi valid ang mga panuntunan ng transform ng profile ng pag-print.
+2198	Dapat i-save ang ulat ng print sa file na iba sa nakabukas na aklat o source.
+2199	Hanggang {0} profile ng pag-print lang ang maitatago.
+2200	Hindi sinusuportahan ang mga file ng profile ng pag-print na bersyon {0}.
+2201	Dapat nasa pagitan ng 0 at {0} micrometer ang bawat custom na margin.
+2202	Walang serbisyo ng printer ang computer na ito.
+2203	Hindi tinanggap ng printer ang print: {0}
+2204	Hindi ito sumasagot.
+2205	Hindi ipinakita ng browser ang print. Payagan ang page na ito na magbukas ng mga tab, o gamitin ang I-export ang PDF at i-print ang file.
+2206	{0} · {1} × {2} px sa {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, walang nakatakdang screen
+2208	{0} ({1})
+2209	Ilipat
+2210	Tinatawag ding {0}.
+2211	Maaaring {0:0.###} hanggang {1:0.###} {2} ang haba ng mga gilid ng sarili mong laki.
+2212	Walang laki ng papel na tumutugma sa “{0}”. Maaaring i-type sa ibaba ang mga sukat nito.
+2213	Maghanap ng A5, JIS, ANSI, sobre, sukat…
+2214	{0} · catalog
+2215	Custom {0}
+2216	Pang-arkitektura (ARCH)
+2217	Mga trim size ng aklat
+2218	Canada (CAN/CGSB)
+2219	Mga card
+2220	China (GB/T 148)
+2221	Mga sobre (seryeng C, DL)
+2222	Seryeng ISO A
+2223	Seryeng ISO B
+2224	ISO na papel na hindi pa natabas (RA, SRA)
+2225	Japan (seryeng JIS B)
+2226	Hilagang Amerika
+2227	Mga print ng larawan
+2228	Sweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	nakasanayan sa industriya
+2232	sobre
+2233	makasaysayan
+2234	hindi pa natabas
+2235	Custom na sukat…
+2236	Iba pang laki ng papel…
+2237	Gamitin ang laki
+2238	×
+2239	Custom na taas
+2240	Custom na lapad
+2241	Paboritong papel
+2242	Format ng papel
+2243	Maghanap ng papel ayon sa pangalan, pamantayan o laki
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Nakasanayan sa industriya, hindi pamantayan: maaaring tabasin ito ng mga palimbagan sa bahagyang ibang sukat.
+2247	Sarili mong sukat.
+2248	{0}, binawing pamantayan. {1} pa rin ang nagtatakda ng laki.
+2249	{0}, kasalukuyang pamantayan.
+2250	{0}, binawing pamantayan.
+2251	Sobre, hindi pahina ng aklat.
+2252	Papel na hindi pa natabas, tinatabas sa mas maliit na laki pagkatapos mag-print.
+2253	Idinagdag para sa print
+2254	Inihandang output
+2255	Source
+2256	Paghambingin sa workspace
+2257	mga binagong block: {0}
+2258	Kapag pumili ng pagbabago, ipinapakita ang pahina nito. Binubuksan ng Enter o ng double click ang source nito sa EPUB.
+2259	Pagbabago
+2260	Hindi isinama sa print
+2261	Walang block ng aklat na binago para sa print. Makikita sa mga pahina ang tipograpiya at mga setting ng pahina.
+2262	Sa print lang; hindi nagbabago ang EPUB
+2263	p. {0}
+2264	Ililista ang mga pagbabago kapag naihanda na ang buong print.
+2265	{0}. Source: {1} Inihandang output: {2}
+2266	[mga nonbreaking space: {0}]
+2267	Istruktura
+2268	Istilo
+2269	Mga block ng aklat na binago para sa print: {0}. Hindi nagbabago ang EPUB.
+2270	Teksto
+2271	Mga pagbabago sa paghahanda
+2272	2-up
+2273	Aktuwal na laki
+2274	Lahat ng pahina
+2275	ASCII (may nawawala)
+2276	Sa source
+2277	Simula
+2278	Sa gilid ng binding
+2279	Pamagat ng aklat
+2280	Booklet
+2281	Pareho
+2282	Ibaba ng pahina
+2283	Gitna
+2284	Pamagat ng kabanata
+2285	cicero
+2286	cm
+2287	Tuloy-tuloy
+2288	Kasalukuyang pahina
+2289	Custom
+2290	Idineklara / awtomatiko
+2291	Detalyado
+2292	px ng device
+2293	didot
+2294	Dulo
+2295	Dulo ng aklat
+2296	Dulo ng kabanata
+2297	Ikasya sa sheet
+2298	Ipilit ang mga panuntunang XPath
+2299	Buuin mula sa mga heading
+2300	Nabuong pahina ng pamagat
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Justify
+2305	Pahalang
+2306	Kaliwa
+2307	Mahabang gilid
+2308	Manu-mano
+2309	mm
+2310	N-up na grid
+2311	Wala
+2312	Normal
+2313	Naka-off
+2314	Huwag isama
+2315	Page break
+2316	Numero ng pahina
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Magsimula muli bawat kabanata
+2323	Simpleng bantas
+2324	Patayo
+2325	Panatilihin
+2326	pt
+2327	Recto
+2328	Kanan
+2329	Guhit
+2330	Napili
+2331	Sunod-sunod
+2332	Serbian Cyrillic → Latin
+2333	Maikling gilid
+2334	Signature 16
+2335	Signature 32
+2336	Custom na signature
+2337	Smart na bantas
+2338	Gaya ng nasa aklat
+2339	Source / umiiral
+2340	Sa itaas
+2341	Trace
+2342	Gamitin ang umiiral
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Aktuwal na laki
+2350	Magdagdag ng panuntunan ng transform
+2351	Mga advanced na setting ng PDF
+2352	Pagkakahanay ng print: gitna
+2353	Pagkakahanay ng print: justify
+2354	Pagkakahanay ng print: kaliwa
+2355	Pagkakahanay ng print: kanan
+2356	Lahat ng panuntunan ng transform
+2357	Gilid ng binding
+2358	Bleed at mga margin ng printer
+2359	Hatiin ang mahahabang salita
+2360	Puwang ng mga column
+2361	Mga column
+2362	Bago at pagkatapos
+2363	Paghambingin ang mga pagbabago sa paghahanda
+2364	Naka-print na mga nilalaman
+2365	Ulat ng conversion
+2366	Mga kopya
+2367	Pabalat ng print
+2368	Mode ng pabalat
+2369	Mga crop mark
+2370	CSS ng print
+2371	Alisin ang mga gitling sa dulo ng linya
+2372	Tukuyin ang mga kabanata
+2373	Tukuyin ang mga heading
+2374	Diagnostics ng conversion
+2375	I-print
+2376	Magkabilang panig
+2377	I-export ang PDF
+2378	Alisin ang mga pekeng margin
+2379	I-filter ang mga istilo
+2380	Unang larawan at alternatibong teksto
+2381	Indent ng unang linya sa print
+2382	Pagkasyahin ang pahina
+2383	Font ng print
+2384	Palakihin ang font ng print
+2385	Scale, mga family at pag-embed ng font
+2386	Paliitin ang font ng print
+2387	Laki ng font ng print
+2388	Running footer
+2389	Mga talababa sa print
+2390	Gutter
+2391	Running header
+2392	Heuristic na pagproseso
+2393	I-enable ang heuristic na pagproseso
+2394	Paggigitling
+2395	Imposisyon
+2396	Naka-print na indeks
+2397	Encoding ng input
+2398	Siyasatin ang mga pagbabago sa paghahanda
+2399	Inspector ng mga setting ng pag-print
+2400	Panatilihing magkasama

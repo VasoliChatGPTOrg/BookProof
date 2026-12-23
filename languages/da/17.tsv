@@ -1,0 +1,300 @@
+4801	Ingen lokale XHTML-forslag på dette sted i kildeteksten
+4802	Læser sprogmålet…
+4803	Kildetekstens attributter er allerede formateret
+4804	 af {0}; skriv mere for at indsnævre
+4805	Konteksten i kildeteksten er ændret; bed om forslag igen.
+4806	Kildeteksten/konteksten blev ændret, mens forhåndsvisningen af oprydningen var åben; opret en ny forhåndsvisning.
+4807	Kildeteksten eller markeringen er ændret; prøv strukturkommandoen igen fra den aktuelle markering.
+4808	Kildeteksten, profilen eller markeringen er ændret; sprogredigeringen blev ikke anvendt.
+4809	Kildetekstens struktur er uændret
+4810	Kildetekstens struktur er opdateret i den aktive kladde · {0} fortryder denne redigering
+4811	Taggets attributter er formateret · mellemrum i teksten er bevaret · {0} fortryder denne redigering
+4812	Målets sprog er uændret.
+4813	Den aktive valideringsprofil tillader ikke {0}. Rediger profilen udtrykkeligt for at tilføje det.
+4814	Forhåndsvisningen af oprydningen svarer ikke til denne kladde.
+4815	Det valgte afsnit har intet nøjagtigt mål i kildeteksten.
+4816	Det markerede indhold er uændret.
+4817	Redigerbar kladde
+4818	Skrivebeskyttet kildetekst. Markér og kopier tekst; bogens indhold kan ikke redigeres her.
+4819	Kildekode for {0} · {1} · {2}
+4820	{0} · {1} · linje {2} i kildeteksten · navigation i oversigten
+4821	Anvendt kildetekst
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Syntaksdiagnostik for kildetekst
+4825	Fejl og advarsler i kildeteksten · vælg for at åbne det nøjagtige område. Mærkningen kladde/anvendt viser, hvilken tekst der er kontrolleret; profilkontroller er adskilt herfra.
+4826	Kladder
+4827	Rediger HTML
+4828	Kildeeditor
+4829	Indstillinger for Kode og Delt…
+4830	Manglende syntaksfarve til kildetekst: {0}
+4831	CSS-escapede URL'er kræver, at du selv går til ressourcen i Bog.
+4832	Placer tekstmarkøren i en komplet CSS-url(...) eller en @import-reference i anførselstegn.
+4833	Placer tekstmarkøren i en komplet værdi for attributten href, src, poster eller data.
+4834	Placer tekstmarkøren i en komplet værdi med en lokal ressourcereference.
+4835	Referenceattributten forekommer flere gange; brug en entydig reference.
+4836	Finder det tilhørende tag eller den tilhørende parentes…
+4837	Finder målet for en lokal reference i kildeteksten…
+4838	Kildeteksten eller tekstmarkøren er ændret; prøv Gå til linje igen fra den aktuelle editor.
+4839	{0} · {1} · kildetekst {2}:{3}
+4840	Indekseringen af CSS-parenteser har nået grænsen for antal områder. Angiv selv linje og kolonne i kildeteksten.
+4841	Placer tekstmarkøren på et parvist CSS-skilletegn.
+4842	Tilhørende CSS-parentes
+4843	Kildeteksten eller tekstmarkøren er ændret; springet til det tilhørende sted blev ikke udført.
+4844	Selvlukkende tag · intet særskilt sluttag
+4845	Tilhørende XML-tag · {0}
+4846	Kildeteksten eller tekstmarkøren er ændret; springet til referencen blev ikke udført.
+4847	{0} · {1} · skrivebeskyttede metadata for ressource
+4848	Målets kildetekst har en ugyldig kladde. Ret den, før du går til et fragment.
+4849	Kildeteksten eller målet er ændret; springet til referencen blev ikke udført.
+4850	{0} · {1}{2} · lokal reference åbnet
+4851	Markér først det område i kildeteksten, der skal omformes.
+4852	Linjer, der stadig er længere end {1} kolonner efter formateringen: {0}.
+4853	Formater linjegrænse i kildeteksten.
+4854	Attributterne er ændret, også i alle referencer til et omdøbt ID. Fortryd ophæver ændringen.
+4855	Markeringen blev ændret, før attributterne blev anvendt.
+4856	Attributterne kunne ikke ændres: {0}
+4857	Attributterne er uændrede.
+4858	Sproget er anvendt på det markerede område.
+4859	Bogen er ændret. Åbn sprogoversigten igen for at navigere.
+4860	Diagnostikken for kildeteksten kunne ikke åbnes: {0}
+4861	Diagnostikken for kildeteksten er forældet; vælg den aktuelle fejl.
+4862	{0} · {1} · fejl i kildetekst {2}:{3}
+4863	Navigation i kildeteksten er ikke tilgængelig: {0}
+4864	Afsnitsskift indsat.
+4865	Afsnit samlet.
+4866	Linjeskift indsat.
+4867	De valgte blokke er redigeret.
+4868	Rediger attributter for det valgte element
+4869	Ingen diagnostik for kildeteksten i {0}.
+4870	Fuldfør XHTML-navne, klasser, ID'er, links og ressourcer
+4871	Slå foldning til i indstillingerne for Kode og Delt for denne XML-/CSS-ressource.
+4872	Find i aktuel rå kildetekst
+4873	Ret den aktive XHTML-kladde, før du ændrer dens sprog.
+4874	Ret den ugyldige kildekladde, før du ændrer strukturen.
+4875	Ret den ugyldige kildekladde, før du omformer den.
+4876	Formater kildetekst
+4877	Formater XHTML-attributter uden at ændre teksten
+4878	Gå til tilhørende XML-tag eller CSS-parentes
+4879	Gå til linje og kolonne i kildetekst
+4880	Tilhørende tags kræver XML- eller XHTML-kildetekst.
+4881	Åbn lokal reference i kildetekst
+4882	Åbn stilarkets kildetekst
+4883	Forhåndsvis ændringer fra Rens HTML
+4884	Omdøb omgivende tag i kildetekst
+4885	Erstat i aktuel rå kildetekst
+4886	Vælg først et afsnit i revisionen i Design eller Kode.
+4887	Vælg et afsnit i revisionen i Design, eller placer tekstmarkøren i et element i Kode.
+4888	Vælg først en skrivbar XHTML-ressource i revisionen.
+4889	Vælg først skrivbar XHTML i revisionen i Kode eller Delt.
+4890	Angiv det aktuelle HTML-dokuments sprog
+4891	Angiv det valgte XHTML-elements sprog
+4892	Foldningen af kildeteksten opdateres; prøv igen om lidt.
+4893	Denne revision har ingen stilarkressource.
+4894	Denne kildetekst har ingen komplette områder på flere linjer, der kan foldes.
+4895	Denne kildetekst er skrivebeskyttet. Brug Find til at undersøge den; erstatning kræver skrivbar XHTML i revisionen.
+4896	Slå foldning af aktuel kildetekst til/fra
+4897	Fjern omgivende inline-element i kildetekst
+4898	Brug først Kode eller Delt i en tekstressource i bogen.
+4899	Omslut markering i kildetekst med et inline-tag
+4900	Kildeteksten eller markeringen blev ændret, mens indsætningsmulighederne var åbne. Dine nyere redigeringer er bevaret.
+4901	Indholdet fra udklipsholderen er føjet til revisionens kladde.
+4902	Vælg et XHTML-afsnit i Design, Kode eller Delt.
+4903	Valider kildetekst
+4904	Omfang af handling i kildetekst
+4905	Fuldfør under skrivning
+4906	Der vises forslag, mens du skriver tags og attributter.
+4907	Der vises kun forslag, når du beder om dem.
+4908	Slå inline-formatering til/fra
+4909	Markér understøttet XHTML-brødtekst uden at skære gennem koden.
+4910	Markeringen deler en XML-tegnreference. Markér hele tegnet.
+4911	Angiv et velformet BCP 47-sprogtag, f.eks. sr-Latn, sr-Cyrl eller en-GB. Brug Nedarv eller Ukendt til en tom sprogindstilling.
+4912	Sprogtags må højst være på {0} tegn.
+4913	Normaliser genererede formateringsklasser
+4914	Fjern sluttag
+4915	Fjern starttag
+4916	Markér først den tekst, der skal formateres.
+4917	Markeringen deler et Unicode-tegn.
+4918	Markeringen i kildeteksten er forældet.
+4919	Denne kildetekst erklærer en basis-URI. Brug Bog til at navigere i dens ressourcer; relative adresser fortolkes ikke.
+4920	StarDict-filen {0} mangler.
+4921	StarDict-filen {0} er større end de understøttede {1} MB.
+4922	StarDict-filen {0} er beskadiget.
+4923	Vælg .ifo-filen til en StarDict-ordbog.
+4924	{0} er ikke en informationsfil til en StarDict-ordbog.
+4925	StarDict-version ”{0}” understøttes ikke.
+4926	Eksportstien kan ikke findes: {0}
+4927	Filen er beskadiget: {0} har ikke den længde, som arkivet angiver.
+4928	En stil skal have ét gyldigt klassenavn.
+4929	En anden navngiven stil bruger allerede denne klasse.
+4930	Brødtekst
+4931	{0} kan ikke anvendes i {1}: Erklæringen i {2} ({3}) styrer det valgte indhold. Tilpas reglen, eller vælg en anden værdi.
+4932	Direkte formatering kræver en redigerbar EPUB som revision.
+4933	Den ønskede værdi for {0} i {1} kan ikke beregnes i den understøttede CSS-model. Intet blev ændret.
+4934	Det genererede stilark til direkte formatering, ”{0}”, er ændret uden om formateringskommandoerne. Dets eksisterende CSS er bevaret.
+4935	Det genererede stilark til direkte formatering, ”{0}”, er beskadiget. Reparer det i Kode, eller gendan det, før du anvender mere direkte formatering.
+4936	Link til stilarket med direkte formatering efter bogens andre stile i head.
+4937	Ret XHTML-kladden, før du anvender en afsnitsstil.
+4938	Overskrift {0}
+4939	Revisionen blev ændret under import af et billede. Din aktuelle bog og dine kladder er bevaret.
+4940	Navngivne stile kan kun ændre revisionens EPUB.
+4941	{0} skal have et XHTML-head til sit stilarklink.
+4942	Omformninger, hvis beregnede udseende ikke kunne bevares, er sprunget over.
+4943	Flet ens genererede span-elementer, der står ved siden af hinanden
+4944	Fjern et overflødigt genereret span-element
+4945	Ubrugte regler er bevaret, fordi scripts eller ulæselig XML kan henvise til genererede klasser.
+4946	Sprunget over: Kildekoden, forfatterens selektorer, betingede regler eller CSS, der ikke understøttes, gør det umuligt sikkert at påvise samme udseende.
+4947	Del en genereret grundstil med visuel kode for fed eller kursiv
+4948	Placer tekstmarkøren i brødteksten for at indsætte et billede, eller vælg et eksisterende billede for at redigere dets attributter.
+4949	Citat
+4950	Vælg et XHTML-afsnit.
+4951	Vælg mindst én understøttet egenskab for direkte formatering med en værdi.
+4952	En anden stil hedder allerede {0}.
+4953	En stil skal have et navn på højst {0} tegn og et stabilt ID.
+4954	Den understøttede CSS-model kunne ikke påvise samme udseende efter oprydning i lokale tilsidesættelser. Ingen ændringer blev anvendt.
+4955	Det valgte indhold eller den navngivne stil blev ændret, mens opdateringen blev forberedt. Forhåndsvis den aktuelle markering igen.
+4956	Undertitel
+4957	Dokumentet blev ændret, mens stilen blev anvendt. Dine kladder er bevaret; vælg afsnittet, og prøv igen.
+4958	Det genererede stilark med navngivne stile er ændret uden om stileditoren; bevar det, og gennemgå det i kildeteksten, før du redigerer stile: {0}
+4959	Den navngivne stil findes ikke længere.
+4960	Kataloget over navngivne stile er beskadiget: {0}
+4961	Afsnitsmarkeringen er forældet; vælg afsnittet igen.
+4962	Teksten blev ændret, før tegnformateringen blev anvendt. Markér den igen.
+4963	Tagget til afsnitsstilen understøttes ikke.
+4964	Værdien for {0} understøttes ikke: {1}
+4965	Den aktive kildes kladde er ugyldig; ret den, før du justerer fra Kode.
+4966	Låst synkronisering: følg navigationen
+4967	Manuel synkronisering: behold uafhængige positioner
+4968	Der er intet semantisk sted i det aktive dokument. Markér tekst, eller rul til et afsnit.
+4969	Åbn et dokument i hver valgt bogkilde, før du synkroniserer.
+4970	De valgte kilder er justeret · PDF'en er forbundet via sideankre
+4971	Vis og indlæs mindst to valgte kilder for at synkronisere.
+4972	PDF + original + revision
+4973	Original + revision
+4974	Synkroniseringsgruppe: original + revision
+4975	Synkroniseringsgruppe: PDF + original
+4976	Synkroniseringsgruppe: PDF + original + revision
+4977	Synkroniseringsgruppe: PDF + revision
+4978	Låst – følg navigationen
+4979	Manuel – juster efter behov
+4980	PDF: siderne skal kalibreres
+4981	PDF: intet sidemærke i kilden
+4982	Original: intet entydigt tekst-/sideanker
+4983	Revision: intet entydigt tekst-/sideanker
+4984	Synkroniser nu fra den aktive kilde
+4985	PDF + original
+4986	PDF + revision
+4987	Forbereder synkronisering af disse bøger…
+4988	PDF: ingen side i scanningens tekst svarer til dette tekststed
+4989	Jævn synkroniseret rulning
+4990	Synkroniser rulning
+4991	Synkronisering
+4992	Synkroniseringen mislykkedes: {0}
+4993	Den aktive rude er uden for den synlige synkroniseringsgruppe.
+4994	Anvend gennemgået typografirettelse
+4995	ASCII-stavning
+4996	Med tab: ASCII-stavningen udelader accenttegn eller bogstaver, som ikke kan genskabes ud fra den.
+4997	Ladt uændret: Ordet har bogstaver uden ASCII-stavning.
+4998	Kanonisk Unicode-normalisering
+4999	{0} · {1} til {2}
+5000	Opløs typografisk ligatur
+5001	Saml sandsynligt linjeskift fra OCR
+5002	Placer én tekstmarkør i XHTML-brødteksten for at indsætte dette tegn.
+5003	Enkel tegnsætning
+5004	Ladt uændret: Anførselstegnene på denne teksts sprog er ikke kendt. Angiv sproget, eller vælg enkel tegnsætning.
+5005	Ladt uændret: Dette anførselstegn har ingen modpart, eller det kan både begynde og afslutte et citat.
+5006	Fjern blød bindestreg
+5007	Vælg udtrykkeligt en type anførselstegn til dette sprog.
+5008	Markér forfatterens tekst, eller vælg den aktuelle HTML-ressource som omfang for rettelsen.
+5009	Serbisk translitteration
+5010	Skift mellem store og små bogstaver
+5011	Teksten kan ikke ændres, fordi XHTML'en ikke er velformet ved linje {0}, kolonne {1}. Intet blev ændret.
+5012	Ladt uændret: Ændringen ville kræve, at kode inde i denne tekst blev flyttet.
+5013	Kontroller dette ord: Et præfiks kan slutte inde i dets lj, nj eller dž, som er læst som ét bogstav.
+5014	Ladt uændret: Ordet har tegn uden for det serbiske alfabet, f.eks. et fremmedord, en formel eller et navn med cifre.
+5015	Kontroller dette ord: Det kan være et romertal, som fortsat skrives med latinske bogstaver.
+5016	Forhåndsvisningen overskrider grænsen for antal rettelser. Vælg et mindre område.
+5017	Bindestreg brugt som tankestreg
+5018	Lige apostrof
+5019	Lige anførselstegn
+5020	Tre punktummer
+5021	Vælg et hårdt mellemrum eller en blød bindestreg.
+5022	Normaliser mellemrum
+5023	En medfølgende licens mangler.
+5024	Udseende: {0} · lokal behandling
+5025	BookProof
+5026	Tilgængelig i visningen Design eller Delt; kildekoden er fortløbende.
+5027	Bog
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	De medfølgende bøger gav ikke de forventede redaktionelle forskelle.
+5032	Navigationen til ændringen mislykkedes: {0}
+5033	 · den kontrollerede kildetekst er valgt
+5034	Visning af rå kildetekst. Semantiske ændringer er nævnt i Ændringer; brug Design eller Delt for at se forskellene markeret.
+5035	Fortløbende visning i editoren har intet nummer for gengivne ark.
+5036	Ressourcen kunne ikke åbnes: {0}
+5037	Demo
+5038	Demoen kunne ikke indlæses: {0}
+5039	Demoen er indlæst · lokal behandling
+5040	Design og Delt er tilgængelige for HTML-/XHTML-dokumenter. Denne ressource bruger Kode.
+5041	I Design er fjernet tekst fra originalen gennemstreget og indsat tekst i revisionen understreget. Farven er et ekstra kendetegn. Ændringer angiver også teksten som Tilføjet, Fjernet eller Ændret.
+5042	Kassér
+5043	Kassér denne kladde
+5044	Vis mørkt dokumentpapir uden at ændre bogens farver eller PDF-scanningen.
+5045	{0} · {1}
+5046	Dokumenter
+5047	Denne redigerede rude viser sin kladde eller seneste gyldige forhåndsvisning uden markering af anvendte forskelle. Sammenligning og Ændringer bruger anvendte kilder.
+5048	Redigerbar · fælles kladde
+5049	Skrifttyper
+5050	Hjælp
+5051	HTML-KILDETEKST
+5052	Billeder
+5053	Inspektør
+5054	Inspektør er skjult · vis den igen med Paneler eller Søg efter kommandoer
+5055	Grænsefladens sprog: {0} · gælder, når BookProof startes igen · bogens sprog er uændret
+5056	Ugyldig Studio-konfiguration. Vinduesmål, forsinkelser for handlinger og grænser for PDF-gengivelse/-cache skal være gyldige positive værdier; debounce-tider må være nul.
+5057	Sprog…
+5058	Licenser og meddelelser fra tredjepart
+5059	Lyst dokumentpapir
+5060	Sammenkædet forhåndsvisning · redigerbar
+5061	Manglende medfølgende ressource: {0}
+5062	Den native kontrol af PDF/billeder/skrifttyper mislykkedes.
+5063	Den native kontrol af SVG-gengivelse mislykkedes.
+5064	Den native kontrol af tekstformning mislykkedes.
+5065	Ingen PDF
+5066	EPUB-editor
+5067	Åbn stilark
+5068	Åbnet: {0}
+5069	Original-PDF
+5070	PDF
+5071	PDF-justering
+5072	PDF-zoom
+5073	package.opf
+5074	PDF · {0} · Skrivebeskyttet · PDF-side {1} af {2} · {3}
+5075	PDF, trevejs
+5076	BookProof · Forhåndsvisning af design
+5077	Et øjebliksbillede af projektet er gemt; nyere ændringer er stadig ikke gemt
+5078	Skrivebeskyttet original
+5079	Gendannelsesversionen kunne ikke skrives: {0}
+5080	Gendannelsesversionen kunne ikke gendannes: {0}
+5081	Editorark {0}/{1}
+5082	Gengivet ark i editoren: {0} af {1}; denne sideopdeling findes kun i visningen.
+5083	Erstat uden at gemme
+5084	Erstat kilde-PDF
+5085	Tilpas størrelsen på de synlige kilder uden at udskifte deres editorer.
+5086	 · ressourcen er åbnet; intet nøjagtigt område er angivet
+5087	REVIDERET EPUB
+5088	Gem som
+5089	Gem projektet, og luk
+5090	Vil du gemme det aktuelle projekt, før du fortsætter? Gem omfatter alle kildekladder. Kassér kasserer alle ikke-anvendte kildekladder i åbne og inaktive filer. Annuller beholder den aktuelle session.
+5091	Vil du gemme det aktuelle projekt, før du erstatter PDF'en? Erstat uden at gemme bevarer alle bogens kladder, men nulstiller kalibrering og PDF-kontrol for den nye scanning.
+5092	Opdel bogen i dens trykte sider ved dens egne sidemærker; en bog uden mærker forbliver ét ark
+5093	Vis den valgfrie lineal
+5094	 · foldning/matchning er ikke tilgængelig
+5095	Kildekolonnerne er udlignet
+5096	 · begrænset til {0} områder
+5097	Foldningen af kildeteksten er opdateret · bogens tekst og kladdehistorik er uændret{0}
+5098	{0} · {1} · Kildetekst {2}:{3}
+5099	\nDer indekseres højst {0} foldeområder og tag-/parentespar.
+5100	 · grænsen for foldnings-/fremhævningsområder er nået

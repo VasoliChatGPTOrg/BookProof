@@ -1,0 +1,300 @@
+601	Schreibgeschützt · Ungültiger Quelltext
+602	{0} – in diesem Buch
+603	{0} – generische CSS-Familie
+604	{0} – nicht installiert
+605	Nur aktive Buchquelle. Ansichtspixel bestimmen die Lesegeometrie, nicht die gedruckten Seitenbezeichnungen oder das exportierte CSS.
+606	Ansicht anwenden
+607	Buchschrift
+608	EPUB-Typografie
+609	Unterer Rand
+610	Zentriert
+611	Code über Design
+612	Einstellungen für Code und „Geteilt“
+613	Code neben Design
+614	Schriftgröße im Code
+615	Schriftgröße im Code · aktive Ressource
+616	Code-Skalierung (%) · multipliziert den Dokumentzoom
+617	Code-Skalierung in Prozent
+618	CSS-Farbe (#RRGGBB)
+619	Einstellungen der Dokumentansicht
+620	Jeder Rand darf höchstens 30 % des zugehörigen Papiermaßes betragen.
+621	XML-/CSS-Faltung aktivieren
+622	CSS des Buches folgen
+623	Schriftart
+624	Zusammengehörige XML-Tags/CSS-Klammern hervorheben
+625	Einzugsspalten · Tab/Umschalt+Tab bearbeiten den Entwurf
+626	Blocksatz
+627	Nichtproportional
+628	Neutrale Prüfansicht
+629	Optionale Zeilenübersicht für diese Ressource. Klicken Sie oder verwenden Sie die Pfeiltasten, um durch die Quelltextzeilen zu navigieren, ohne Text zu ändern.
+630	Papierhöhe
+631	Papierbreite
+632	Typografie
+633	Leseschrift
+634	Leseränder
+635	Nichtproportional
+636	Leser bestimmen Größe, Abstand und Breite des Textes, ohne ein einziges Byte des Buches zu ändern.
+637	1 Eine Fußnote wird kleiner gesetzt als der Fließtext.
+638	Ein zweiter Absatz zeigt den Abstand zwischen Absätzen und wie die Zeilen bei der gewählten Breite und Ausrichtung umbrechen.
+639	Das Maß einer Seite
+640	Serifenlos
+641	Sepia
+642	Serifen
+643	Leseeinstellungen
+644	Lesezoom (%)
+645	Papier an Bereichsbreite anpassen
+646	Beim Anpassen wird der Text innerhalb des Bereichs umbrochen. Eine feste Papierbreite ermöglicht waagerechtes Scrollen. Code und PDF behalten ihr eigenes Layout.
+647	Papier und Zoom zurücksetzen
+648	Lesestil
+649	Serifenlos
+650	Serifen
+651	Einzugslinien anzeigen
+652	Quelltextübersicht anzeigen
+653	Quelltextübersicht (Zeilenübersicht) anzeigen
+654	Geteiltes Layout
+655	Geteiltes Layout · aktive Buchquelle
+656	Oberer Rand
+657	Maximale Textbreite (px)
+658	Verwendet in beiden Design-Bereichen dieselbe Schriftart, denselben Zoom und dieselbe Spaltenbreite. Gepunktete Ränder kennzeichnen Inhalt ohne Gegenstück. Leerräume richten den nächsten zuverlässigen Treffer aus. Die Formate des Buches und das PDF behalten ihre eigenen Einstellungen.
+659	Schriftgröße (pt)
+660	Einstellungen für einheitliche Typografie
+661	Einheiten
+662	Beim Einrücken Leerzeichen verwenden
+663	Ansichtspixel
+664	Ansichtseinstellung: {0}
+665	Quelltextzeilen umbrechen
+666	Zoom
+667	Diese Auswahl muss innerhalb einer XHTML-Ressource bleiben.
+668	Zeichnen ist eingeschaltet: Zeichnen Sie in Design an beliebiger Stelle der Seite. Wählen Sie das Werkzeug erneut aus, um wieder Text auszuwählen.
+669	Der Radierer ist eingeschaltet: Klicken Sie in Design auf einen Strich oder ziehen Sie über mehrere, um sie ganz zu löschen. Wählen Sie den Radierer erneut aus, um aufzuhören.
+670	Zeichnen ist ausgeschaltet; der Zeiger wählt Text aus.
+671	Hier gibt es keinen Freihandstrich zum Radieren.
+672	Ein Freihandstrich wurde hinzugefügt; das Buch ist unverändert.
+673	Ein Freihandstrich wurde gelöscht.
+674	Zweite Ansicht schließen
+675	Die zweite Ansicht ist geschlossen.
+676	{0} wird in einer zweiten Ansicht desselben Entwurfs angezeigt.
+677	Kein Dokument ist geteilt.
+678	Zweite Ansicht
+679	Code
+680	Design
+681	Zweite Ansicht: {0}
+682	Zweite Ansicht: {0} {1}, derselbe Entwurf
+683	Wählen Sie ein geöffnetes Buchdokument zum Teilen aus.
+684	Vorschau wird geladen…
+685	Vorschau von {0}
+686	Ausgewählte Änderung gefunden · nur aktiver Bereich
+687	Ausgewählte Änderung gefunden · gekoppelte Gruppe
+688	Revisionsentwürfe bleiben erhalten; wenden Sie sie an oder verwerfen Sie sie, bevor Sie übernommene Änderungen ansteuern
+689	{0}: kein sichtbarer Textanker
+690	PDF: kein zugeordneter Seitenanker für diese Änderung
+691	{0}: Die Auswahl reicht über diesen Quellbereich hinaus
+692	Ausgewählten Text kopieren
+693	Das Dokument wurde in einer anderen Ansicht geändert; öffnen Sie diesen Absatz vor dem Bearbeiten erneut.
+694	{0} · Die Vorschau zeigt das letzte gültige XHTML. Beheben Sie die Quelltextfehler, um in Design weiterzuarbeiten.
+695	Schreibgeschütztes Original · {0}. Wählen Sie Text aus, um ihn mit {1} oder über das Kontextmenü zu kopieren. Der Buchinhalt kann hier nicht bearbeitet werden.
+696	Absatz auswählen
+697	Aktives Dokument.
+698	{0} · {1}
+699	{0} schließen
+700	Dokument schließen
+701	Dokument {1} schließen ({0})
+702	Das Schließen des Dokuments wurde abgebrochen.
+703	Fehler beim Schließen des Dokuments: {0}
+704	Andere schließen
+705	{0} geschlossen · EPUB-Ressource bleibt erhalten
+706	Abdocken
+707	Ungültiger, nicht angewendeter Entwurf. Beheben Sie die Fehler im Quelltext, bevor Sie „Anwenden“, „Speichern“ oder „Exportieren“ ausführen.
+708	Editor maximieren
+709	Tab nach links verschieben
+710	Tab nach rechts verschieben
+711	{0} wurde zu Tab {1} verschoben · Entwürfe bleiben erhalten
+712	Angeheftet.
+713	Schreibgeschützt. Sie können Text auswählen und kopieren.
+714	In Ressourcen anzeigen
+715	Nach unten teilen
+716	Nach rechts teilen
+717	{0} wurde am Anfang der zugehörigen Tabs angeheftet
+718	{0} ist nicht mehr angeheftet
+719	Das Dokument wurde geändert, während die Rückfrage zum Schließen geöffnet war. Schließen abgebrochen.
+720	Das Projekt wurde nicht vollständig gespeichert. Das Dokument bleibt geöffnet.
+721	Nicht angewendeter Entwurf. „Anwenden“ aktualisiert das Buch; „Speichern“ sichert auch das Projekt.
+722	Tab lösen
+723	Warten Sie, bis der aktuelle Dokument- oder Dateivorgang abgeschlossen ist.
+724	Bearbeitbar. Kein nicht angewendeter Entwurf.
+725	Design zeigt das letzte gültige XHTML · ungültiger Code: {0}
+726	Der ungültige Entwurf bleibt erhalten. Design kann ihn nicht ersetzen; korrigieren Sie den Code oder verwerfen Sie den Entwurf ausdrücklich.
+727	Design-Vorschau wird aktualisiert…
+728	 · Zusätzliches HTML · außerhalb des Spine
+729	 · Kapitelgrenze
+730	Dokument auswählen
+731	AKTUELLES EPUB
+732	Aktuelles EPUB
+733	Kein Dokument geöffnet. Wählen Sie eine Ressource unter „Buch“ aus.
+734	Nicht geladen: {0}
+735	{0} öffnen
+736	ORIGINAL-EPUB
+737	ORIGINAL-OCR
+738	Original
+739	Ressourcengrenze ({0}): {1}
+740	Revision
+741	 · Quelldokument
+742	Aktive Ansicht.
+743	 (aktiv)
+744	Die aktuelle Ressource als Quelltext anzeigen.
+745	Vorschau des Buches mit unterstützter Typografie und unterstützten Farben. Öffnen Sie Code oder „Geteilt“ für das vollständige XHTML und CSS. Skripte des Buches bleiben in Design inaktiv.
+746	 Wählen Sie zuerst eine HTML-Ressource aus.
+747	Gekoppelte Ansichten Code und Design für das aktuelle HTML anzeigen.
+748	Ansicht {0}{1}
+749	{0}{1} Beim Wechsel der Ansicht bleiben Entwürfe erhalten.{2}
+750	{0}: HTML-Quelltext ist nicht verfügbar ({1})
+751	{0}: nächstgelegene übereinstimmende Textgrenze
+752	{0}: ungültiger Code-Entwurf bleibt erhalten
+753	Wechseln Sie zu Design oder „Geteilt“, um Blockgrenzen anzuzeigen.
+754	Aktuellen Dokument-Tab schließen
+755	Einstellungen der Ansichten Code und „Geteilt“ aktualisiert
+756	Code-Ansicht: HTML XML CSS
+757	Der Vergleich liest ganze Bücher über die Grenzen von XHTML-Dateien hinweg. Wechseln Sie zu „Bearbeiten“, um nur die aktuelle HTML-Ressource anzuzeigen.
+758	Fortlaufendes Layout
+759	Aktuelle HTML-Datei
+760	Design-Ansicht · XHTML-Vorschau
+761	Wechseln Sie zu Design oder „Geteilt“, um direkte Formatierung anzuzeigen.
+762	Dokumentpapier und Zoom wurden zurückgesetzt
+763	Einstellungen der Dokumentansicht aktualisiert · EPUB-Inhalt unverändert
+764	Ansicht des gesamten EPUB
+765	Formatierungszeichen
+766	Formatierungszeichen ausgeblendet; Buchinhalt unverändert.
+767	Formatierungszeichen eingeblendet; Buchinhalt unverändert.
+768	Aktuellen Dokument-Tab nach links verschieben
+769	Aktuellen Dokument-Tab nach rechts verschieben
+770	Ein Tab kann nur zwischen nicht angehefteten Positionen verschoben werden.
+771	Nächster Dokument-Tab
+772	OCR-Unterschiedsmarken zeigen den Vergleich; wechseln Sie zu „Vergleichen“.
+773	Wechseln Sie zu Design oder „Geteilt“, um OCR-Unterschiedsmarken anzuzeigen.
+774	Öffnen Sie ein weiteres Dokument, um zwischen Tabs zu wechseln.
+775	Seitenumbrüche ausblenden
+776	Seitenumbrüche als einfache Linien
+777	Seitenumbrüche als Zickzacklinien
+778	Seiten
+779	Seiten sind in der Ansicht Design oder „Geteilt“ verfügbar. Code verwendet fortlaufende Quelltextzeilen.
+780	Tab anheften
+781	Vorheriger Dokument-Tab
+782	Dokumentpapier und Zoom zurücksetzen
+783	Wählen Sie zuerst eine Buchquelle aus.
+784	Wählen Sie zuerst eine Textressource des Buches aus.
+785	Wählen Sie eine EPUB-Quelle aus, um ihren Editor oder ihre Dokumentdarstellung zu ändern. Das PDF hat eigene Seitensteuerelemente.
+786	Wählen Sie zuerst ein HTML-/XHTML-Buchdokument aus.
+787	Wählen Sie zuerst eine HTML-/XHTML-Buchquelle aus.
+788	Wählen Sie ein geöffnetes Buchdokument zum Schließen aus.
+789	Wählen Sie ein geöffnetes Buchdokument zum Umordnen aus.
+790	Zeilenumbruch
+791	Geteilte Ansicht: Code und Design
+792	Das Lineal ist in Design oder „Geteilt“ verfügbar.
+793	Dokumentlineal ein-/ausblenden
+794	Verwenden Sie Design oder „Geteilt“ in einer Buchquelle.
+795	Leerraum
+796	Leerraumzeichen ausgeblendet; Buchinhalt unverändert.
+797	Leerraumzeichen eingeblendet; Buchinhalt unverändert.
+798	Die Buchdaten für die Vorschau fehlen.
+799	──── {0} · Kapitelgrenze ────
+800	{0} wird in einem eigenen Fenster angezeigt.
+801	{0} ist wieder im Dokumentbereich.
+802	{0} wird in einem eigenen Fenster angezeigt. „Andocken“ holt es hierher zurück.
+803	Kein Dokument befindet sich in einem eigenen Fenster.
+804	Andocken
+805	Auf die Dokument-Tabs ziehen, um das Dokument in den Bereich zurückzuholen
+806	Wählen Sie ein geöffnetes Buchdokument zum Abdocken aus.
+807	{0} · {1}{2} · Stelle ausgewählt
+808	Dieses Element hat keinen sichtbaren Block in Design. Sehen Sie sich seinen Quelltext in Code an.
+809	Gekoppeltes Scrollen von Code und Design ein-/ausschalten
+810	Code und Design scrollen für diese Quelle gekoppelt
+811	Code und Design scrollen für diese Quelle unabhängig
+812	Verwenden Sie „Geteilt“ in einer Buchquelle, um ihre Ansichten Code und Design zu koppeln.
+813	Code
+814	Design
+815	Kein Dokument ausgewählt
+816	Geteilt
+817	Wählen Sie Text in Code oder Design aus, um ihn zu kopieren oder auszuschneiden.
+818	Öffnen Sie den Absatz zum Bearbeiten oder verwenden Sie Code, um Text auszuschneiden.
+819	Der ausgewählte Text wurde in die Zwischenablage ausgeschnitten.
+820	Der ausgewählte Text wurde in die Zwischenablage kopiert.
+821	Zwischenablage
+822	Inhalt
+823	Start
+824	Seitenmarke
+825	Nur Text einfügen
+826	Inhalte einfügen…
+827	Format übertragen
+828	Einzug verkleinern
+829	Einzug vergrößern
+830	Davor…
+831	Danach…
+832	Absatzabstand
+833	Blockeigenschaften
+834	Aus Auswahl aktualisieren
+835	Aktives Format
+836	Formatkatalog
+837	Ändern
+838	Vorkommen suchen
+839	Definitionen
+840	Ähnliche zusammenführen
+841	Ersetzen
+842	Nicht verwendete entfernen
+843	Formatverwendung
+844	Optimierung
+845	Bibliothek
+846	Buchdesign-Katalog
+847	Design anwenden
+848	Designeigenschaften
+849	Designdefinitionen
+850	Design importieren
+851	Design exportieren
+852	Tabelle einfügen…
+853	Aus Zwischenablage
+854	Unicode…
+855	Symbol
+856	Marke einfügen
+857	Automatisch hochzählen
+858	PDF-Seite verwenden…
+859	Links
+860	Formataktionen
+861	Klassenverzeichnis
+862	{0} ist in diesem Buch bereits vorhanden.
+863	Ein neues Dokument benötigt die Erweiterung .xhtml.
+864	Die NCX-Datei muss eine Navigationsübersicht (navMap) enthalten, bevor ein Kapitel mit Literaturverzeichnis daraus verlinkt werden kann.
+865	Das Cover muss ein JPEG-, PNG-, GIF-, WebP- oder SVG-Bild in diesem Buch sein.
+866	Geben Sie einen Titel für das neue Dokument ein.
+867	Geben Sie einen Dateinamen ohne Ordner ein; zulässig sind Buchstaben, Ziffern, Bindestriche, Unterstriche und Punkte.
+868	Geben Sie die gedruckte Seitenbezeichnung ein.
+869	Geben Sie eine Bezeichnung für den Eintrag ein.
+870	Wählen Sie das Dokument oder Fragment aus, auf das der Eintrag verweist.
+871	Behalten Sie die Erweiterung {0} bei, damit die Datei ihren Typ behält.
+872	Öffnen Sie eine EPUB-Revision, um ihre Dateien hinzuzufügen, umzubenennen, zu entfernen oder umzuordnen.
+873	Öffnen Sie eine EPUB-Revision, um ihre Paketmetadaten zu bearbeiten.
+874	Zum Hinzufügen einer Seitenliste sind ein Navigationsdokument und ein Buch ohne vorhandene Paginierung erforderlich.
+875	Seite {0} kann nicht angewendet werden: {1}
+876	Seite {0} ist mehrfach aufgeführt.
+877	#{0} in {1} ist keine Seitenmarke.
+878	{0} ist das Ziel mehrerer Seiten.
+879	Ein Abschnittsumbruch gehört zwischen Blöcke der obersten Ebene des Textkörpers oder an den Anfang oder das Ende eines solchen Blocks, mit Inhalt auf beiden Seiten.
+880	Setzen Sie den Textcursor in einen Absatz, eine Überschrift oder einen anderen Block oder wählen Sie mehrere aus, um sie in ein anderes Dokument zu verschieben.
+881	Eintrag {0} ({1}): {2}
+882	Der Eintrag liegt mehr als eine Ebene tiefer als der Eintrag davor.
+883	{1} enthält kein Element mit der ID {0}.
+884	{0}: „{1}“ hat keine ID, auf die verwiesen werden kann
+885	{0} ist kein Inhaltsdokument.
+886	{0} ist nicht im Spine, sodass Leser es in der Lesereihenfolge nicht erreichen.
+887	{0} kann im Spine nicht weiter verschoben werden.
+888	{0} hat ein Media-Overlay, das den Inhalt vorliest; daher kann der Inhalt nicht in ein Dokument ohne dieses Overlay verschoben werden.
+889	{0} hat keinen Textkörper, der Inhalt aufnehmen kann.
+890	{0} ist nicht im Spine.
+891	{0} ist das erste Dokument der Lesereihenfolge.
+892	{0} ist das letzte Dokument der Lesereihenfolge.
+893	{0} verwendet {1} nicht, das der Inhalt von {2} benötigt, um gleich auszusehen und zu funktionieren. Fügen Sie es dort zuerst hinzu.
+894	In {0} muss mindestens ein Block verbleiben. Führen Sie die Dokumente zusammen, um alle Blöcke zu verschieben.
+895	Das Präfix {0} hat in {1} eine andere Bedeutung, daher kann dieser Inhalt nicht dorthin verschoben werden.
+896	{0} gehört zum EPUB-Container und kann weder umbenannt noch entfernt werden.
+897	Auf {0} wird noch verwiesen (Verweise: {1}), zum Beispiel aus {2}. Ändern oder entfernen Sie diese Verweise zuerst.
+898	Die Dateien des Buches wurden geändert, bevor der Vorgang angewendet wurde. Versuchen Sie es erneut.
+899	{0} ist das Navigationsdokument, das ein EPUB-3-Buch benötigt.
+900	Das Navigationsdokument hat kein toc-nav-Element mit einer Liste von Einträgen.

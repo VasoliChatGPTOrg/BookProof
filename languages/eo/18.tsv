@@ -1,0 +1,300 @@
+5101	Lingvo de elektita elemento…
+5102	Malfermu EPUB por komenci
+5103	La BookProof-marko havas neniun vektoran vojon.
+5104	La BookProof-marko devas uzi sian kanonan vidkeston de 24 unuoj.
+5105	La serba katalogo de la interfaco mankas en ĉi tiu versio de la programo.
+5106	{0} · {1}\n\nĈi tiu dokumento havas neaplikitan malneton. Konservi projekton inkluzivas ĉiujn malfermitajn malnetojn. Forĵeti koncernas nur ĉi tiun malneton. Fermo neniam forigas la rimedon el la EPUB.
+5107	Ĉi tiu trovaĵo priskribas aplikitan enhavon; ĝia fonto havas neaplikitan malneton. Apliku aŭ forĵetu tiun malneton kaj rulu Validokontrolo, aŭ uzu la aktualajn sintaksajn diagnozojn de la fonto.
+5108	Netraktita objekto, kiu ne estas Exception: {0}
+5109	UTF-8
+5110	UTF-8 ĉe Apliki
+5111	Validokontrola profilo ŝanĝita · validokontrolo kaj Eksporti uzas ĝin · konservu la projekton por reteni ĝin
+5112	Validokontrolo: {0}
+5113	Atendu la aktualan operacion de ilo aŭ dokumento.
+5114	XHTML
+5115	La sistema tondujo ne disponeblas.
+5116	Ĉi tiu komando ne disponeblas por la elektita fonto.
+5117	Anstataŭigi…
+5118	Ne eblas malkodi la bildon.
+5119	Gvidiloj nur por la vido: · spaco, → tabo, ° nerompebla spaco, ¬ nedeviga dividstreko, ↵ linisalto, ¶ fino de alineo. Kopiado kaj eksporto retenas la originalan tekston.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Lingvo de interfaco: {0} · la malfermita laborspaco nun uzas ĝin · la lingvo de la libro estas neŝanĝita
+5123	Ŝanĝi markon
+5124	Tiparo de teksto
+5125	Malfermado…
+5126	Nuligita · la laborspaco havas neniujn novajn rezultojn ĝis la sekva refreŝigo
+5127	Komparado kaj aranĝado…
+5128	Kontrolado de valideco…
+5129	Bildigado de la PDF-paĝo…
+5130	Serĉado…
+5131	la ago de la interfaco
+5132	Serĉi ĉie (duobla Shift); nur komandoj: {0}
+5133	Montras la proprajn presitajn paĝomarkilojn de la libro (doc-pagebreak) kun iliaj paĝetikedoj. BookProof neniam inventas paĝosaltojn: libro sen markiloj montras neniujn.
+5134	macOS metis ĉi tiun nesubskribitan kopion de BookProof en kvarantenon. Se vi fidas ĝian fonton, ĉu permesi, ke nur ĉi tiu kopio malfermiĝu? [y/N]
+5135	Rulu BookProof.sh en Terminal por trarigardi kaj permesi ĉi tiun elŝutitan kopion, antaŭ ol malfermi ĝin.
+5136	Lanĉo de BookProof nuligita.
+5137	macOS ne povis permesi ĉi tiun kopion de BookProof. Kontrolu, ĉu vi rajtas modifi ĝian dosierujon, poste rulu BookProof.sh denove.
+5138	La pakaĵo de BookProof ne trapasis sian kontrolon de dosierintegreco. Kontrolu la supre donitajn detalojn, poste elŝutu kaj malpaku novan kopion el la oficiala GitHub-eldono.
+5139	Etoso de aplikaĵo
+5140	Kategorio
+5141	{0} {1}
+5142	Trovaĵoj de validokontrolo laŭ kategorio: {0}
+5143	Listigi problemojn de validokontrolo el ĉiu kategorio
+5144	Listigi nur problemojn de validokontrolo en {0}
+5145	Validokontrolo nuligita · la lasta kompleta rezulto estas retenita
+5146	Malnetoj ({0})
+5147	Minimumigi fenestron
+5148	Maksimumigi aŭ restaŭri fenestron
+5149	Fermi fenestron
+5150	Lingvo {0}
+5151	Rubando
+5152	Neniu elektita teksto
+5153	Substrekas tekston formatigitan rekte, per style-atributo aŭ generita formatiga klaso, por distingi ĝin de teksto, kiu nur heredas nomitajn stilojn. La markoj neniam eniras la libron.
+5154	Markas la tekston, kiu diferencas inter la komparataj libroj. Malŝalto de la markoj retenas la komparon, ĝiajn filtrilojn kaj la elektitan ŝanĝon; la markoj neniam eniras la libron.
+5155	Ĉu forigi el la projekto: {0}?
+5156	Ĝisdatigi rikordojn el Zotero
+5157	Linialto
+5158	Elektu originalan libron aŭ PDF, kun kiu kompari la revizion
+5159	Redakti
+5160	Kompari
+5161	Legado
+5162	Presado / Kompostado
+5163	Strukturo
+5164	Trarigardo / Lingvokontrolo
+5165	Publikigado
+5166	Stiloj / Tipografio
+5167	Referencoj / Esplorado
+5168	Alirebleco
+5169	Aŭtomatigo
+5170	Laborspaca dezajnilo
+5171	Laborspaco {0}
+5172	La laborspaco {0} jam estas malfermita.
+5173	Trovi listigas lokojn, kie la Revizio nomas {0}: {1}.
+5174	Nevalida aŭ duobla serĉkategorio {0}.
+5175	Nevalida aŭ duobla registro de aplikaĵa menuo por {0}.
+5176	Nevalida aŭ duobla registro de rubando por {0}.
+5177	La registro de laborspaco por {0} mankas, estas duobla aŭ nevalida.
+5178	Laborspaco kun la nomo {0} aŭ kun la sama identeco jam estas konservita. Ĉu anstataŭigi ĝin aŭ konservi ambaŭ sub numerita nomo?
+5179	Anstataŭigi
+5180	Konservi ambaŭ
+5181	Proponi XHTML-nomojn, atributojn, klasojn, ID-ojn kaj ligilojn dum tajpado de marko. Nenio estas enmetata, ĝis vi elektas sugeston; {0}+Spaco ĉiam petas sugestojn.
+5182	Unua lanĉo en macOS: rulu BookProof.sh en Terminal. Ĉi tiu versio havas neniun subskribon per Apple Developer ID kaj ne estas notarizita de Apple. macOS povas priskribi nesubskribitan elŝutitan aplikaĵon kiel difektitan. La lanĉilo kontrolas ĉiujn pakitajn dosierojn de la aplikaĵo, poste demandas, antaŭ ol forigi la kvarantenon nur de ĉi tiu BookProof.app. Aprobu nur elŝutaĵon, kies fonton vi fidas. Post la aprobo eblas malfermi BookProof.app normale.
+5183	Profilo
+5184	Paĝaranĝo
+5185	Bindado
+5186	Kolumnoj
+5187	Antaŭrigardi
+5188	Agordoj
+5189	Tiparoj
+5190	Ĝisrandigo
+5191	Interspaco
+5192	Tekstofluo
+5193	CSS kaj stiloj
+5194	Teksto
+5195	Heŭristikoj
+5196	Strukturo
+5197	Transformi
+5198	Trarigardo
+5199	Kovrilo
+5200	Enhavo kaj indekso
+5201	Kolumntitoloj kaj paĝopiedoj
+5202	Eligo
+5203	Folio kaj bindado
+5204	Eliga intervalo
+5205	Antaŭpresa kontrolo
+5206	Presi
+5207	Elektu anstataŭan kovrilbildon
+5208	Presa antaŭrigardo
+5209	Ĉi tiu eldono de BookProof ne inkluzivas referencajn ilojn.
+5210	Ĉi tiu eldono de BookProof ne inkluzivas Zotero.
+5211	Nevalida aŭ duobla registro de panelo por {0}.
+5212	Ĉi tiu panelo ne estas instalita en ĉi tiu eldono de BookProof.
+5213	Kompari eldonojn
+5214	Importi bibliografian bibliotekon
+5215	Referencaj lokindikoj
+5216	Uzitaj fontoj
+5217	Refreŝigi citojn kaj bibliografion
+5218	Fontkoordinatoj
+5219	Konekto al Zotero
+5220	Konekto al la reta API de Zotero
+5221	La katalogo de la interfaco {0} havas neniun tekston en {1}
+5222	EPUB 2 postulas, ke la legordo montru al NCX-ero de la manifesto.
+5223	La NCX de EPUB 2 devas enhavi navigan mapon kun almenaŭ unu ero.
+5224	EPUB 2 ne subtenas ĉi tiujn XHTML-elementojn: {0}.
+5225	EPUB 3 postulas ekzakte unu eron de la manifesto kun la eco nav.
+5226	La naviga dokumento de EPUB 3 devas enhavi navigan elementon toc.
+5227	Ĉi tiuj EPUB-reguloj postulas validan OPF-pakaĵon.
+5228	La elektitaj reguloj postulas la pakaĵan version {0}. Trovita: {1}.
+5229	Importitaj stilfolioj bezonas eksplicitan trarigardon; ingitaj rimedoj ne estas elŝutataj.
+5230	CSS-URL montras ekster la libron.
+5231	{0}: esploru regulojn de content/counter aparte de la laŭsigna komparo.
+5232	Metadatumoj: {0}
+5233	Ŝanĝita
+5234	Neniu ligilo reen al ĉi tiu referenco.
+5235	Mankanta href
+5236	(neniu ID)
+5237	Ne eblas ligi al la paĝo per ID.
+5238	Aldonu aria-label aŭ title al la paĝomarkilo.
+5239	NOTO DE LA ORIGINALO\n{0}\n\nNOTO DE LA REVIZIO\n{1}
+5240	Metadatumoj de pakaĵo
+5241	{0} · kontrolu la pozicion de la markilo
+5242	{0}: markiloj: {1}. Distingataj laŭ dokumento kaj ID.
+5243	Rompita referenco al piednoto
+5244	Rompita interna ligilo
+5245	CSS kaŝas enhavon
+5246	CSS-importo
+5247	Analizo de CSS
+5248	Duobla ID
+5249	Kongrueco de EPUB-enhavo
+5250	EPUB-navigado
+5251	Versio de EPUB-pakaĵo
+5252	Eventotraktilo
+5253	Rulebla URL
+5254	Ekstera CSS-rimedo
+5255	Ekstera rimedo
+5256	Piednoto aldonita
+5257	Kunteksto de piednota ankro ŝanĝita
+5258	Tekstoj de piednotoj
+5259	Etikedo de piednoto ŝanĝita
+5260	Piednoto movita
+5261	Piednoto movita en la fluan tekston
+5262	Piednoto movita el la flua teksto
+5263	Referencoj al piednotoj
+5264	Piednoto forigita
+5265	Teksto de piednoto ŝanĝita
+5266	Generita CSS-enhavo
+5267	Kaŝita enhavo
+5268	Importi
+5269	Enlinia stilo
+5270	Mankanta retroligilo de piednoto
+5271	Mankanta stilfolio
+5272	Kunteksto de paĝo ŝanĝita
+5273	ID de paĝo mankas
+5274	Paĝetikedo ŝanĝita
+5275	Paĝetikedo mankas
+5276	Celo de la paĝolisto ne estas paĝomarkilo
+5277	Paĝomarkilo aldonita
+5278	Paĝomarkilo forigita
+5279	Ripetita paĝetikedo
+5280	Neaprobita atributo
+5281	Neaprobita klaso
+5282	Neaprobita CSS-eco
+5283	Neaprobita elemento
+5284	Neaprobitaj metadatumoj
+5285	Nereferencata piednoto
+5286	ANTAŬ\n{0}\n\nPOST\n{1}
+5287	Tuta libro
+5288	Nevalida profilo.
+5289	La aktiva validokontrola profilo ne permesas la kopiitajn enliniajn markojn.
+5290	{0} kaj pliaj: {1}
+5291	La aktiva validokontrola profilo ne permesas {0}. Redaktu la malnetojn aŭ eksplicite ŝanĝu la profilon; la malnetoj estas retenitaj.
+5292	Apliko de ĉi tiuj malnetoj enkondukus {0}. Korektu la malnetojn; ili estas retenitaj kaj la libro estas neŝanĝita.
+5293	En la validokontrola profilo mankas {0}.
+5294	La kopiita enlinia formatigo enhavas nesubtenatan markon.
+5295	Ĉiu anstataŭiga vico bezonas ekzakte tri kolumnojn apartigitajn per taboj.
+5296	La vorto {0} havas konfliktajn anstataŭaĵojn por {1}.
+5297	Desegnu sur alineo por aldoni inkon.
+5298	Enigu validan lingvon, unu fontan vorton kaj uzeblan anstataŭaĵon.
+5299	Kunligaj vortoj devas esti nemalplenaj vortoj sen blankspacoj.
+5300	Enigu nemalplenan terminon, kiu enhavas literojn.
+5301	La agordoj de tipografia korektado estas nevalidaj.
+5302	Enigu nemalplenan laŭliteran ŝablonon kaj validan anstataŭaĵon en la formo malnova => nova.
+5303	La trovaĵo ne proponas ĉi tiun anstataŭaĵon.
+5304	Unue elektu la tekston por prinoti.
+5305	Elektu almenaŭ unu eksplicitan korekton, antaŭ ol antaŭrigardi.
+5306	Elektu validan lingvokodon por korektoj de citiloj, vortkunligo aŭ OCR.
+5307	La sistema konservejo de akreditaĵoj rifuzis la peton aŭ malsukcesis.
+5308	La sistema konservejo de akreditaĵoj ne respondis ĝustatempe.
+5309	Nomo de akreditaĵo konsistas el 1 ĝis 64 ASCII-literoj, ciferoj, streketoj, substrekoj aŭ punktoj.
+5310	Ĉi tiu sistemo ne ofertas sekuran konservejon de akreditaĵoj, tial la sekreto ne estis konservita.
+5311	La referenca biblioteko respondis en formo, kiun BookProof ne legas.
+5312	La surtabla referenca biblioteko estas legata nur de ĉi tiu komputilo.
+5313	La aplikaĵo de la referenca biblioteko ne respondas sur ĉi tiu komputilo.
+5314	Mia biblioteko
+5315	Ĉi tiu provizanto ne ofertas tiun referencan bibliotekon.
+5316	La API-ŝlosilo de Zotero ne rajtas legi iun ajn bibliotekon.
+5317	API-ŝlosilo de Zotero konsistas nur el literoj kaj ciferoj.
+5318	Zotero rifuzis la API-ŝlosilon. Ĝi ne estos sendita denove, ĝis vi konektos per valida ŝlosilo.
+5319	Zotero petis BookProof atendi antaŭ nova peto. Provu denove post kelkaj minutoj.
+5320	Ne eblas atingi la retan API de Zotero. Kontrolu la interretan konekton.
+5321	Konekti
+5322	Malkonekti
+5323	Kontroli denove
+5324	Serĉado de Zotero sur ĉi tiu komputilo…
+5325	Zotero funkcias kaj ĝia biblioteko estas legebla.
+5326	Zotero ne funkcias sur ĉi tiu komputilo.
+5327	Lanĉu Zotero 7 aŭ pli novan, poste kontrolu denove.
+5328	Zotero funkcias, sed ne permesas al aliaj aplikaĵoj legi sian bibliotekon.
+5329	En Zotero malfermu la agordojn (Settings), elektu Advanced kaj ŝaltu “Allow other applications on this computer to communicate with Zotero”, poste kontrolu denove.
+5330	Ĉi tiu versio de Zotero respondas en maniero, kiun BookProof ne legas.
+5331	Ĝisdatigu Zotero aŭ BookProof, poste kontrolu denove.
+5332	Io alia respondis tie, kie Zotero aŭskultas.
+5333	Fermu la programon, kiu uzas la pordon 23119, aŭ relanĉu Zotero, poste kontrolu denove.
+5334	BookProof nur legas el Zotero sur ĉi tiu komputilo kaj neniam ŝanĝas vian bibliotekon. Malkonekto retenas ĉiun rikordon kaj citon, kiu jam estas en projekto.
+5335	Zotero estas konektita.
+5336	Zotero estas malkonektita; konservitaj citoj estas neŝanĝitaj.
+5337	Eblas konekti Zotero Desktop nur en la surtabla aplikaĵo.
+5338	Biblioteko
+5339	Kolekto
+5340	Ĉiuj eroj
+5341	Serĉi titolon, kreinton, jaron aŭ identigilon
+5342	Ŝargi pliajn
+5343	Aldoni al projekto
+5344	Aldoni al projekto: {0}
+5345	Montrataj rikordoj: {0} el {1}.
+5346	Zotero ne respondas. Montrataj rikordoj legitaj pli frue: {0} el {1}.
+5347	Zotero ne respondas, kaj neniu pli frue legita rikordo kongruas.
+5348	Neniu rikordo kongruas.
+5349	{0} · en projekto
+5350	Unue konektu Zotero.
+5351	Zotero ne respondas kaj ĝiaj bibliotekoj ankoraŭ ne estis legitaj. Kontrolu la konekton.
+5352	Rikordoj aldonitaj al la projekto: {0}; jam tie: {1}, ŝanĝitaj en Zotero kaj lasitaj por Ĝisdatigi el Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero en la reto
+5355	{0} ({1})
+5356	Zotero rifuzis la ŝlosilon. Montrataj rikordoj legitaj pli frue: {0} el {1}.
+5357	Zotero petis BookProof atendi. Montrataj rikordoj legitaj pli frue: {0} el {1}.
+5358	Nun ne eblas legi Zotero, kaj neniu pli frue legita rikordo kongruas.
+5359	Kreu ĉe zotero.org/settings/keys ŝlosilon, kiu rajtas legi vian bibliotekon kaj la grupojn, el kiuj vi citas, poste algluu ĝin ĉi tien. Skribrajto ne necesas.
+5360	API-ŝlosilo de Zotero
+5361	API-ŝlosilo de Zotero konsistas nur el literoj kaj ciferoj.
+5362	Demandado al Zotero, kion ĉi tiu ŝlosilo rajtas legi…
+5363	La reta API de Zotero estas konektita kiel {0}.
+5364	Zotero rifuzis ĉi tiun ŝlosilon: ĝi estas malĝusta, nuligita aŭ ne rajtas legi iun ajn bibliotekon. Ĝi ne estos sendita denove; konektu per valida ŝlosilo.
+5365	Zotero petis BookProof atendi antaŭ nova peto. Pli frue legitaj rikordoj restas disponeblaj; refreŝigu post kelkaj minutoj.
+5366	Ne eblas atingi la retan API de Zotero. Pli frue legitaj rikordoj restas disponeblaj; refreŝigu, kiam la konekto revenos.
+5367	La reta API de Zotero respondis en maniero, kiun BookProof ne legas.
+5368	La reta API de Zotero ne estas konektita.
+5369	Memori la ŝlosilon sur ĉi tiu aparato
+5370	Ĉi tiu aparato ne ofertas al BookProof sekuran konservejon de akreditaĵoj, tial la ŝlosilo ne estos memorata: ĝi restas nur ĝis BookProof fermiĝos kaj neniam estas skribata sur diskon.
+5371	Memorata ŝlosilo estas tenata en la sekura konservejo de akreditaĵoj de ĉi tiu sistemo (Credential Manager, Keychain aŭ Secret Service), ĝis vi malkonektos, kaj estas sendata al Zotero nur, kiam vi refreŝigas. Alie la ŝlosilo restas nur ĝis BookProof fermiĝos.
+5372	Neniu Secret Service (ekzemple GNOME Keyring aŭ KWallet) respondas per secret-tool en ĉi tiu seanco, tial la ŝlosilo ne estos memorata: ĝi restas nur ĝis BookProof fermiĝos kaj neniam estas skribata sur diskon.
+5373	BookProof nur legas viajn bibliotekojn de Zotero. Ĝi neniam sendas tekston de libro kaj neniam ŝanĝas vian bibliotekon. Malkonekto forigas la ŝlosilon kaj retenas ĉiun rikordon kaj citon, kiu jam estas en projekto.
+5374	Ŝlosilo de la reta API de Zotero estas memorata sur ĉi tiu aparato. Refreŝigu por konekti per ĝi.
+5375	La ŝlosilo estas memorata sur ĉi tiu aparato, ĝis vi malkonektos.
+5376	La sistema konservejo de akreditaĵoj rifuzis konservi la ŝlosilon, tial ĝi ne estos memorata kaj daŭros nur ĝis BookProof fermiĝos.
+5377	La sistema konservejo de akreditaĵoj rifuzis doni la memoratan ŝlosilon, tial nenio estis sendita al Zotero. Permesu la aliron kaj refreŝigu denove, aŭ konektu per ŝlosilo.
+5378	La reta API de Zotero estas malkonektita, sed la sistema konservejo de akreditaĵoj rifuzis forigi la ŝlosilon. BookProof ne uzos ĝin plu; forigu tie la eron “{0}”.
+5379	La reta API de Zotero estas malkonektita kaj ĝia ŝlosilo forigita; konservitaj citoj estas neŝanĝitaj.
+5380	Neniu ŝlosilo de la reta API de Zotero estas konservita. Konektu per ŝlosilo.
+5381	Unue konektu la retan API de Zotero.
+5382	Eblas konekti la retan API de Zotero nur en la surtabla aplikaĵo.
+5383	La projekto havas neniujn rikordojn legitajn el Zotero.
+5384	Ŝanĝitaj en Zotero: {0}; neŝanĝitaj: {1}; ne plu en sia biblioteko: {2}; ne legitaj: {3}. Ĝisdatigi anstataŭigas nur la ŝanĝitajn rikordojn, kiel unu paŝon de Malfari, kaj lasas la aliajn tiaj, kiaj ili estas konservitaj.
+5385	Rikordoj de projekto
+5386	Ĝisdatigi
+5387	Ĝisdatigi: {0}
+5388	ŝanĝita en Zotero: {0}
+5389	neŝanĝita
+5390	ne plu en sia biblioteko de Zotero; la konservita rikordo restas
+5391	ne legita, ĉar ne eblis legi ĝian bibliotekon; la konservita rikordo restas
+5392	Rikordoj ĝisdatigitaj el Zotero: {0}; ne plu tie: {1}, ne legitaj: {2}, ambaŭ restas kiel konservitaj. Refreŝigi denove bildigas la citojn.
+5393	tipo
+5394	titolo
+5395	dato
+5396	eldono
+5397	lingvo
+5398	entenanto
+5399	kreintoj
+5400	versio

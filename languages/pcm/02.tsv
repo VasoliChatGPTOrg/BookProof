@@ -1,0 +1,300 @@
+301	Di fragment ID no clear for di target source wey dey now, e pass one: {0}
+302	Di fragment ID no dey for di target source wey dey now: {0}
+303	Dis resource na only to read: {0}
+304	Di source declare di encoding “{0}”, wey BookProof no fit read. Save di file as UTF-8 or declare encoding wey we support. We no import anytin.
+305	Use complete local reference wey no get space for di start or di end.
+306	XHTML root
+307	XHTML syntax
+308	XML syntax
+309	{0} Line {1}, position {2}.
+310	Di start tag '{0}' for line {1} position {2} no match di end tag of '{3}'.
+311	Di file end wen we no expect am. Dis element dem neva close: {0}.
+312	Di file end wen we no expect am as we dey parse {0}.
+313	We no expect di token '{0}'. Di token wey we dey expect na '{1}' or '{2}'.
+314	We no expect di token '{0}'. Di token wey we dey expect na '{1}'.
+315	We no expect di token '{0}'. Na space we dey expect.
+316	'{0}', hexadecimal value {1}, na character wey no fit dey attribute.
+317	'{0}', hexadecimal value {1}, na character wey no correct.
+318	Name no fit start wit di character '{0}', hexadecimal value {1}.
+319	Di character '{0}', hexadecimal value {1}, no fit dey inside name.
+320	']]>' no fit dey inside character data.
+321	Di attribute name '{0}' dey two times.
+322	Nobody declare di prefix '{0}'.
+323	Reference dey to entity '{0}' wey nobody declare.
+324	Error happen as we dey parse EntityName.
+325	Di syntax no correct for hexadecimal numeric entity reference.
+326	Di syntax no correct for decimal numeric entity reference.
+327	Root element dem dey wey pass one.
+328	Root element no dey.
+329	Di data for di root level no correct.
+330	End tag dey wey we no expect.
+331	One literal string dey wey neva close.
+332	XML comment no fit get '--' inside, and '-' no fit be di last character.
+333	XML declaration dey wia we no expect am. Di XML declaration must be di first node for di document, and no space fit dey bifor am.
+334	Becos of security, DTD no dey allowed for dis XML document. To allow DTD processing, set di DtdProcessing property for XmlReaderSettings to Parse and pass di setting dem enta di XmlReader.Create method.
+335	One character no correct for di encoding wey dem give.
+336	Di namespace declaration no correct.
+337	Di version number '{0}' no correct.
+338	Di process no fit reach di file '{0}' becos anoda process dey use am.
+339	We no fit find di file '{0}'.
+340	We no fit find one part of di path '{0}'.
+341	Dem no allow access to di path '{0}'.
+342	Di file '{0}' don already dey.
+343	Di path '{0}' too long, or one part of am too long.
+344	Dis file system na only to read: '{0}'
+345	Space no dey di disk reach for '{0}'.
+346	Space no dey di disk reach.
+347	We no fit read pass di end of di stream.
+348	One local file header don spoil.
+349	We no fit find di End of Central Directory record.
+350	Di CRC32 checksum of di data wey we extract no match di value wey di archive dey expect.
+351	Dem compress di archive entry wit compression method wey we no support.
+352	Pattern '{0}' no correct for offset {1}. {2}
+353	Di ) no reach.
+354	Di ) too many.
+355	Nothing dey bifor di quantifier '{0}'.
+356	Quantifier '{0}' dey inside anoda quantifier.
+357	Di [] set neva close.
+358	Di [x-y] range dey upside down.
+359	You no fit put class \\{0} inside character range.
+360	{{x,y}} wia x > y no dey allowed.
+361	Quantifier and capture group number no fit pass Int32.MaxValue.
+362	\\ no fit dey for di end of di pattern.
+363	We no sabi di escape sequence \\{0}.
+364	Di hexadecimal digit dem no reach or dem no correct.
+365	We no sabi di property '{0}'.
+366	Reference dey to group number {0} wey nobody define.
+367	Reference dey to group name '{0}' wey nobody define.
+368	Di group name no correct: group name must start wit word character.
+369	We no sabi dis grouping construct.
+370	Time don finish for di Regex engine as e dey try match pattern to di input text. E fit happen for plenti reason, like input wey too big or too much backtracking wey nested quantifier, back-reference and oda tin dem cause.
+371	We no fit change byte dem {0} for index {1} from di code page wey dem specify to Unicode.
+372	Wetin di system tok: {0}
+373	Di Central Directory don spoil.
+374	Di number of entry wey End Of Central Directory dey expect no match di number of entry inside Central Directory.
+375	Di offset to Central Directory no fit enta Int64.
+376	We no support archive wey dem split or spread.
+377	Encrypted entry need password.
+378	Compare
+379	Go back to editor
+380	2-way
+381	3-way
+382	Source dem
+383	Batch review
+384	Choose file…
+385	Property of source
+386	Comot source
+387	Original OCR
+388	EPUB wey dey now
+389	PDF wey dem scan
+390	Compare style
+391	HTML structure
+392	Diff option dem
+393	First change
+394	Last change
+395	All di change
+396	Don confirm
+397	Don bring back
+398	Don skip
+399	Change status
+400	Formatting
+401	Type dem
+402	Change wey dey show
+403	Review report
+404	Batch
+405	Read line by line
+406	Reference source dem wey dey show
+407	Show di original reference
+408	Show di scanned PDF reference
+409	Make at least one reference source dey show.
+410	Di original no dey show again. E still dey attached and di compare no change.
+411	Di original don dey show again.
+412	Di scanned PDF no dey show again. E still dey attached wit im alignment.
+413	Di scanned PDF dey show.
+414	Attach original bifor you show am.
+415	Attach scanned PDF bifor you show am.
+416	Open di Compare workspace to choose which reference source go dey show for there.
+417	Cancel am
+418	Di layout resource must be positive number wey get end: {0}
+419	Close am
+420	E inherit am
+421	See am first
+422	Save am
+423	Go there
+424	Wia dem use di style wey you select
+425	Import am…
+426	{0} · {1}
+427	Apply am
+428	[nonbreaking space]
+429	Choose di replacement dem to apply
+430	Source offset {0}: {1} · {2} → {3}
+431	HTML wey dey now
+432	Put am inside
+433	Language
+434	Nobody specify am
+435	Dis section
+436	Di whole book
+437	Export am…
+438	{0} change wey e propose
+439	Wetin you select
+440	Put for center
+441	Put for left
+442	Put for right
+443	Apply to draft dem
+444	Export EPUB
+445	First open revision EPUB.
+446	Change name
+447	Validation
+448	Alignment
+449	File dem wey e touch
+450	Error
+451	Warning
+452	italic
+453	Paste wit option
+454	Original
+455	Revision
+456	Draft
+457	You fit edit am
+458	Only to read
+459	Footnote dem
+460	{0} · {1} · {2} · {3}
+461	Text
+462	{0} · {1} · {2}
+463	Draft wey no correct no dey inside ({0})
+464	Option dem
+465	Change dem
+466	Move element dem
+467	CSS transform rule dem
+468	HTML transform rule dem
+469	Text transform rule dem
+470	CSS
+471	Element
+472	Formatting
+473	Paragraph
+474	Style
+475	Typography
+476	More group
+477	Next gallery item dem
+478	Gallery item dem wey dey bifor
+479	How many column to indent
+480	Left margin
+481	Space between line
+482	Right margin
+483	{0} {1}
+484	Dey off
+485	Dey on
+486	{0} · {1}
+487	EPUB p. {0}
+488	Review am
+489	Each HTML resource get im own editor and draft. Wetin you select, type, paste and di paragraph edit dem dey stay inside dat file. To join or split EPUB file, you need separate structure command, and e no dey here.
+490	More tab
+491	Dark
+492	Light
+493	Contents list
+494	you no select any book
+495	Fit width
+496	Correction wey we don apply to di Revision draft: {0}.
+497	Di source, wetin you select or di profile change while di correction dem dey open. We don keep your newer edit dem.
+498	Select di matching object for di document.
+499	XHTML wey dey now
+500	Dey on
+501	Dey off
+502	Edit dem wey you neva apply no dey inside.
+503	Check word for dictionary wen you click am
+504	Click word to check am for dictionary, or press F2 to edit di text.
+505	Wen you click
+506	Dictionary language
+507	Auto
+508	Check word for dictionary
+509	E dey find di word inside di dictionary dem wey you import for im language. Na only dat file dem e dey read; di word dey go wiktionary.org only wen you press Open for Wiktionary. Word wey no dey di dictionary no mean say na mistake. Dictionary wey you add dey take di language wey dey di Language field.
+510	Word
+511	Check am
+512	Article dem
+513	Dictionary dem wey you import
+514	Add dictionary…
+515	Comot dictionary
+516	Article wey we find for “{1}”: {0}.
+517	No dictionary wey you import for dis language get “{0}”. E no mean say di word na mistake.
+518	We no fit check evri dictionary.
+519	You neva import any dictionary for dis language ({0}). Add StarDict dictionary to check word.
+520	language no dey set
+521	Type one word, or put di cursor inside one word bifor you open di dictionary.
+522	{0} — {1} ({2})\n{3}
+523	exact
+524	different letter case
+525	form of di word
+526	oda script
+527	{0} · {1} · headword: {2}
+528	{0} — we no fit read am: {1}
+529	We don add di dictionary “{0}” (headword: {1}).
+530	We don comot {0} from di dictionary list; we no touch im file dem.
+531	Di dictionary wey you select don change. Review di new list and try again.
+532	We no fit save di dictionary list.
+533	Import StarDict dictionary (.ifo)
+534	We no add di dictionary: {0}
+535	Open for Wiktionary
+536	E dey open di page of di word for wiktionary.org inside your browser. Di word dey go only wen you press dis button.
+537	Di page of di word for {0} don open inside di browser.
+538	Di browser no fit open for {0}; we no send anytin.
+539	Check word beside di text
+540	Highlight
+541	Check word
+542	Dictionary setting dem
+543	Add note
+544	{0} · {1}
+545	Na only di dictionary dem wey you import we dey read. Di word dey go only wen you open Wiktionary.
+546	Dictionary
+547	Edit dis paragraph for Code so dat im XHTML markup go remain.
+548	Di paragraph wey you select no dey again.
+549	One replacement no fit cross from one XHTML file enta anoda. Replace am for each file separate.
+550	EPUB page {0}
+551	 · #{0}
+552	First open revision EPUB wey you fit edit.
+553	Replacement range dem dey climb each oda or dem no correct for {0}
+554	Rendered text range dem dey climb each oda for {0}
+555	We no support regex capture/context substitution for replacement text. Use exact text wey no get $1, ${{name}}, $&, $$ or oda substitution syntax like dem.
+556	Search rendered text
+557	Replacement no fit cut one Unicode scalar into two. Adjust di regex make e match complete character.
+558	You fit replace only for revision content wey you fit edit.
+559	First select one search result from di revision.
+560	We no fit map di rendered text range well. Run Find again.
+561	Di revision don change. See di replacement first again.
+562	Di source don change. We no replace anytin; see am first again: {0}
+563	Di source don change since you search. Run Find again: {0}
+564	Dis rendered match get generated separator inside, or text boundary wey we no support or wey no complete. Select complete text inside one file and try again.
+565	Source wey dey active.
+566	{0} · {1} · {2} · {3}
+567	Dotted line wey stand up dey mark content wey no get partner. Dotted line wey sleep dey mark space wey we add so dat matching text go line up.
+568	Book image
+569	See di image reference for {0} inside Code.
+570	Dis page no get text or picture wey ink fit stand on.
+571	Ink ontop di page
+572	We no fit show {0}.
+573	Open di <{0}> element for Code to see im content.
+574	Text of di paragraph
+575	{0} direct formatting range
+576	Ruler of di document view for CSS pixels
+577	Draft wey you neva apply.
+578	Click wia you wan type, or press F2 to edit di text wey you select.
+579	Select dis image, den use Insert or edit image to change im source and im accessible description.
+580	{0} · weight {1} · width {2} · {3} · {4:N0} glyph
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	oblique
+583	upright
+584	{0} × {1} pixel
+585	Draft wey no correct and wey you neva apply.
+586	Preview no dey for dis kind resource.
+587	Open for Code
+588	Select and copy text. You no fit change dis source.
+589	Change size of source column {0} and {1}
+590	Change size of Code and Design pane dem
+591	Change size of di two view dem of di document
+592	Drag am or use Left/Right arrow key to change size. Home or double-click dey make di pane dem equal.
+593	Drag am or use Up/Down arrow key to change size. Home or double-click dey make di pane dem equal.
+594	Drag am or use Left/Right arrow key to change size. Home or double-click dey make all di source column dem equal.
+595	{0} · {1}
+596	No preview: dis byte dem no be font wey we fit read.
+597	No preview: dis byte dem no be image wey we fit read.
+598	Wetin you edit dey change di revision draft. Apply, Save and Export no dey ever overwrite di original source.
+599	Draft wey no correct
+600	Source wey no correct

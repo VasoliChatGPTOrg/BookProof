@@ -1,0 +1,300 @@
+1801	Inga matchande kommandon
+1802	Sök efter kommando, panel eller stil…
+1803	Sökkategorier
+1804	Sök kommandon
+1805	Sök överallt
+1806	Retur öppnar det markerade resultatet · kategoriraden begränsar resultaten · Esc stänger
+1807	Inga matchande resultat
+1808	Sök text, kommandon, rubriker, filer och ändringar…
+1809	Sökresultat
+1810	Söker…
+1811	Mer än ett sidmärke i originalets EPUB leder till den här fysiska sidan; ingen entydig plats i källan anges.
+1812	{0}, källa: {1}. {2}
+1813	Ref. {0}
+1814	Kanoniska referenser här (oberoende av källans och utskriftens sidor): {0}
+1815	{0} · EPUB-sida söks
+1816	EPUB-position saknas · ogiltig kod
+1817	Okänd EPUB-position
+1818	Positionen gäller den senast giltiga förhandsgranskningen i Design; utkastet i Kod är ogiltigt.
+1819	Vald fysisk PDF-sida: {0} av {1}; den kan förbli oberoende i manuellt läge.
+1820	Inget sidmärke i originalets EPUB leder till den här fysiska sidan.
+1821	Inget EPUB-märke för tryckt sida på den här platsen.
+1822	Ingen position i boken.
+1823	Öppna en PDF-referens.
+1824	Tryckt sidetikett i originalets EPUB: {0}; källa: {1}; märke: {2}
+1825	Originalets källa: {0}; stycke/block som stöds: {1}.
+1826	¶{0}
+1827	Okänt stycke
+1828	EPUB-sida tvetydig
+1829	Ingen PDF inläst
+1830	EPUB-sida utan koppling
+1831	PDF-sida {0}/{1}
+1832	Fysiskt PDF-index: {0} av {1}. {2}
+1833	Det gick inte att slå upp positionen: {0}
+1834	Positionen är inte tillgänglig
+1835	okänd
+1836	Tryckt sidetikett i EPUB: {0}; märke: {1}.
+1837	Läsning {0}
+1838	Markera text eller gå till ett stycke som stöds.
+1839	Källkodsutkastet är ogiltigt. Tryckta sidors positioner gissas inte utifrån den senast giltiga förhandsgranskningen.
+1840	Det finns ingen senare nothänvisning i boken.
+1841	Det finns ingen tidigare nothänvisning i boken.
+1842	Nothänvisning {0} av {1}
+1843	noten finns inte i boken
+1844	Nästa not
+1845	Föregående not
+1846	Visa noter
+1847	Bokens innehåll
+1848	Rätta eller förkasta det ogiltiga källkodsutkastet innan du går till en rubrik. Dispositionen beskriver den senast giltiga förhandsgranskningen.
+1849	Rubriken har ändrats eller är tvetydig i det aktuella utkastet. Bokens disposition har uppdaterats; markera den aktuella rubriken igen.
+1850	Ändringen finns inte längre i Ändringar; sök igen.
+1851	Resultatet är inte längre tillgängligt; sök igen.
+1852	Sökningen misslyckades: {0}
+1853	Aktuellt dokument · välj först originalet eller revisionen som källa. Det går inte att söka text i PDF.
+1854	Den här utgåvan av programmet har inte Sök.
+1855	Revisionens EPUB · {0}
+1856	{0}: {1}
+1857	Källkodsutkastet är ogiltigt; sökning i återgiven text är inte tillgänglig.
+1858	Sökning i återgiven text kräver HTML- eller XHTML-innehåll.
+1859	Revisionens EPUB · öppna en revision först.
+1860	Det finns ingen ersättning att ångra i den här vyn.
+1861	{0} · {1} · rad {2}
+1862	inlästa böcker
+1863	Den aktiva valideringsprofilen tillåter inte den här fotnotsstrukturen.
+1864	Den aktiva valideringsprofilen tillåter inte de element som en registerpost behöver.
+1865	Placera en enda markör i styckets text, utanför befintliga länkar, för att infoga en fotnot.
+1866	Revisionen eller dess utkast ändrades medan fotnoten förbereddes. Försök igen med den aktuella källkoden.
+1867	Ingen hänvisning leder till noten. Lägg först till en giltig nothänvisning i Kod.
+1868	Markera en giltig nothänvisning, fotnotstext eller tillbakalänk.
+1869	En fotnotslänk måste leda till ett unikt ID i en lokal XHTML-resurs.
+1870	Ange hänvisningens etikett, fotnotens text och tillbakalänkens etikett.
+1871	Revisionen har inga numrerade nothänvisningar att numrera om.
+1872	Markera termen som ska in i registret.
+1873	Boken har ingen markerad registerterm.
+1874	Ingen PDF är kopplad till återgivningen.
+1875	Det gick inte att reservera minne för PDF-bilden.
+1876	Det gick inte att avkoda PDF-sidans bild.
+1877	Välj ett EPUB-märke för en tryckt sida utan att flytta något dokument. Ange/uppdatera förankrar det vid den aktuella fysiska PDF-sidan.
+1878	Befintliga ankare för PDF-kalibrering
+1879	Reservförskjutning
+1880	Synkronisera även PDF
+1881	Ingen PDF inläst.
+1882	Ingen källsida vald
+1883	Valfri skrivskyddad förhandsgranskning av den aktuella fysiska PDF-sidan. Fäll ut den som en kompakt referens eller använd trevägsvyn för en hel källkolumn.
+1884	Originalets EPUB-märke för PDF-kalibrering
+1885	PDF-källa
+1886	Förhandsgranskning av PDF-källan
+1887	Fysisk PDF-sida
+1888	Välj ett befintligt ankare för att justera eller ta bort det. Alla dokument behåller sina positioner.
+1889	Ange procent av den skannade sidan, mätt från dess övre vänstra hörn. Detta är en manuell referens, inte OCR eller bevis för att texterna är lika.
+1890	Referensområde i PDF
+1891	Referensrektangel · PDF-sida {0}
+1892	Höjd
+1893	{0} (%)
+1894	{0}, procent av PDF-bilden
+1895	Bredd
+1896	X
+1897	Y
+1898	Ange referensrektangel
+1899	Använd en rektangel som inte är tom och som ligger helt på sidan.
+1900	Rensa referensrektangel
+1901	Löpande PDF-vy
+1902	Anpassa PDF-sida
+1903	Nästa PDF-sida
+1904	Ingen PDF inläst
+1905	Öppna originalets skannade PDF för att jämföra alla tre källorna.
+1906	PDF-sida
+1907	PDF-sidorna visas i en löpande kolumn.
+1908	Nattfärger (endast visning)
+1909	/ {0}
+1910	Det gick inte att återge PDF-sida {0}. Försök igen med Återge PDF-sidan igen.\n{1}
+1911	PDF:en visas en sida i taget.
+1912	Föregående PDF-sida
+1913	Återger PDF-sida {0}…
+1914	Försök igen med sidan
+1915	Ange referensrektangel…
+1916	Zooma in PDF
+1917	Zooma ut PDF
+1918	Rensa PDF-verifiering
+1919	Ta bort den manuella verifieringen mot PDF-sida {0}.
+1920	Registrera uttryckligen att du manuellt har jämfört den här tillämpade ändringen med den synliga skannade sidan. Revisionen accepteras inte därmed.
+1921	Anpassa sida
+1922	Manuell referensrektangel angiven i PDF · ingen verifiering registrerad
+1923	Manuell PDF-verifiering registrerad för ändring {0} · fysisk PDF-sida {1}
+1924	Inget referensområde med koordinater.
+1925	Öppna en PDF först.
+1926	Nattfärger för PDF · endast visning · original-PDF:en är oförändrad
+1927	PDF:ens originalfärger återställda · original-PDF:en är oförändrad
+1928	PDF-verifieringen har rensats
+1929	 {0}.
+1930	Ingen PDF inläst. Öppna källans skanning som skrivskyddad referens.
+1931	Skrivskyddad PDF-förhandsgranskning · fysisk sida {0} av {1}. {2}.
+1932	Ingen referensrektangel.
+1933	Manuell referensrektangel; ingen verifiering registrerad.
+1934	{0} · PDF-sida {1} av {2} · {3}
+1935	Ingen förhandsgranskning av PDF tillgänglig.
+1936	Nattfärger (endast visning; stäng av för att granska skanningens originalfärger)
+1937	Skanningens originalfärger
+1938	 Den streckade rektangeln visar var den visade referensetiketten lästes.
+1939	Manuell referensrektangel. Den markerar ingen ändring som verifierad.
+1940	PDF:ens textlager gick inte att läsa; skanningen synkroniseras bara via kalibrerade sidmärken.
+1941	Skrivskyddad PDF-sida {0}.
+1942	PDF:en har ändrats eller rektangeln är ogiltig. Markera referensområdet igen.
+1943	Verifiera vald ändring mot PDF
+1944	Uttryckliga ankare: {0}. Välj en rad för att justera eller ta bort ankaret.
+1945	Reservförskjutning för numeriska EPUB-etiketter
+1946	Originalets märke saknas eller är tvetydigt · {0}
+1947	Inga uttryckliga ankare. Numeriska etiketter använder reservförskjutningen.
+1948	Inget sidmärke från källan vid den här platsen eller ändringen. Välj ett EPUB-märke i originalet.
+1949	PDF:en gick inte att återge: {0}
+1950	Från aktuell plats i originalet/vald ändring
+1951	EPUB s. {0} → PDF {1} · {2}{3}
+1952	 · tvetydigt märke
+1953	 · märke saknas
+1954	 · utanför PDF:en
+1955	Ta bort den här uttryckliga kalibreringen; reservkopplingen kan gälla i stället.
+1956	Ta bort alla uttryckliga kalibreringar; den numeriska reservförskjutningen behålls.
+1957	Länka det valda EPUB-märket till den aktuella fysiska PDF-sidan.
+1958	Baserat på EPUB s. {0} · {1} → PDF {2}.
+1959	Direkt kalibrerat ankare.
+1960	→ kalibrering krävs
+1961	Numerisk skillnad mellan etiketten och det kalibrerade ankaret.
+1962	Numerisk EPUB-etikett + reservförskjutning {0:+0;-0;0}.
+1963	Fortsättning i märkenas ordning från det kalibrerade ankaret; de tryckta etiketterna är inte numeriska.
+1964	 · utanför den inlästa PDF:en
+1965	→ Fysisk PDF-sida {0}
+1966	Ingen entydig gällande koppling.
+1967	EPUB s. {0} · {1}
+1968	Märke saknas · {0}
+1969	Fysisk PDF-sida för kalibrering
+1970	PDF:en överskrider gränsen på {0} MiB.
+1971	PDF:en har inga läsbara sidor.
+1972	Öppna PDF
+1973	PDF:en har ersatts · kalibreringen har nollställts för den nya skanningen
+1974	Den skannade PDF:en har tagits bort från projektet; spara för att behålla ändringen.
+1975	Ta bort ankare
+1976	Skanningen, dess sidkalibrering, rektanglar och verifieringar tas bort från projektet och jämförelsen omfattar åter två böcker. Båda böckerna och PDF-filen på disken förblir oförändrade.
+1977	Nollställ ankare
+1978	Ange/uppdatera ankare
+1979	Verifiera vald ändring
+1980	Vänta tills filen har skrivits innan du ersätter käll-PDF:en.
+1981	Tillämpa eller förkasta revisionens utkast innan du registrerar PDF-verifiering.
+1982	Kalibrera sidankare i PDF
+1983	Rensa referensrektangel i PDF
+1984	Anpassa PDF-bredd
+1985	Det finns inga uttryckliga ankare att nollställa.
+1986	Öppna originalets PDF först.
+1987	Ta bort sidankare i PDF
+1988	Återge PDF-sidan igen
+1989	Nollställ sidankare i PDF
+1990	Välj en tillämpad ändring först.
+1991	Välj först ett sidmärke i originalet eller en ändring med känd källsida.
+1992	Välj först ett entydigt sidmärke i originalet.
+1993	Ange referensrektangel i PDF
+1994	Visa först originalets PDF i trevägsjämförelsen.
+1995	Visa den fysiska PDF-sida som hör till den valda ändringen, eller kalibrera först dess sidankare.
+1996	Byt till vyn med en PDF-sida för att ange eller rensa en referensrektangel.
+1997	Märket har inget uttryckligt ankare.
+1998	Slå på eller av manuell verifiering av vald ändring mot PDF
+1999	Slå på eller av nattfärger för PDF (endast visning)
+2000	Vänta tills den valda PDF-sidan har återgetts.
+2001	Ta bort skannad PDF
+2002	Flytten i etappen ”{0}” avvisas i {1}; kontrollera dess selektorer och position.
+2003	Högsta antal etapper i en automatiseringsplan: {0}.
+2004	Etappen ”{0}” är begränsad till ”{1}”, som inte är något innehållsdokument i boken.
+2005	Välj en .bpautomation-fil för automatiseringsplanen.
+2006	Välj en .bprules-fil för reglerna.
+2007	Stiländring {0} bygger på ändring {1}, som inte har accepterats.
+2008	Regeln ”{0}” har ingen stilåtgärd.
+2009	Regeln ”{0}” har ingen selektor.
+2010	Regeln ”{0}” har en åtgärd för ”{1}” som inte kan köras: ett egenskapsnamn är ogiltigt, eller ett värde är tomt, obalanserat, externt eller körbart.
+2011	Regeln ”{0}” har en selektor som inte går att läsa: {1}
+2012	Regeln ”{0}” väljer ett pseudoelement, som inte har något stilattribut att ändra.
+2013	Dokumentet är inte välformad XHTML, så ingen heuristik har läst det och det förblir som det är skrivet.
+2014	Märket {0} är kort och kan också vara vanlig text.
+2015	Asterisker markerar även noter och ornament.
+2016	Märket står mellan två textstycken.
+2017	Tomma stycken skiljer {0:P0} av de intilliggande styckena i dokumentet åt.
+2018	Brödtext följer efter blocket.
+2019	Blocket är satt med versaler.
+2020	{0} är ett förled som oftast behåller sitt bindestreck.
+2021	Det tomma stycket inleder eller avslutar sitt avsnitt.
+2022	Ingen rubrik av det här slaget är markerad ännu, så nivån är {0}.
+2023	Nästa block börjar med en siffra ({0}), som också kan inleda en lista eller en ny mening.
+2024	Stycket visar varken text eller annat innehåll.
+2025	Blocket benämner en rubrik: {0}.
+2026	Rubriker av det här slaget har redan nivå {0} i boken.
+2027	Blocket innehåller bara ett kapitelnummer ({0}).
+2028	Formen med bindestreck, {0}, finns på andra ställen i boken (förekomster: {1}).
+2029	Formen med bindestreck, {0}, finns inte på något annat ställe i boken.
+2030	Stycket innehåller radbrytningar och kan vara vers som justerats med blanksteg.
+2031	Blocket står avskilt från texten före.
+2032	Orden {0} står mellan två kursivtecken i oformaterad text.
+2033	Det hopfogade ordet {0} finns på andra ställen i boken (förekomster: {1}).
+2034	Det hopfogade ordet {0} finns inte på något annat ställe i boken.
+2035	Raden slutar med bindestrecket i {0}.
+2036	Det första blocket når {0:P0} av blockens medianlängd; hopfogningsfaktorn är {1:P0}.
+2037	Nästa block fortsätter meningen ({0}).
+2038	Ett ensamt arabiskt tal kan också vara ett sidnummer som OCR har lämnat kvar i texten.
+2039	Märket står inte mellan två textstycken.
+2040	Blocket följer efter text vars mening inte är avslutad.
+2041	Det första blocket slutar utan att avsluta sin mening ({0}).
+2042	Det tomma stycket står intill ett annat tomt stycke.
+2043	Så här många stycken i dokumentet har indraget {0} på det här sättet: {1}.
+2044	Så här många fraser i boken är markerade med {0} på det här sättet: {1}.
+2045	Stycket innehåller bara scenbrytningsmärket {0}.
+2046	Det första blocket når bara {0:P0} av blockens medianlängd, under hopfogningsfaktorn {1:P0}.
+2047	Bara det här stycket har indraget {0}, vilket kan vara en avsiktlig justering.
+2048	Bara den här frasen är markerad med {0}, vilket kan vara ett vanligt tecken.
+2049	Rubriken som den hör under finns i ett annat dokument, som kan ha egen numrering.
+2050	Rubriken på nivå {0} står under en rubrik på nivå {1} och hoppar över en nivå.
+2051	Ett ensamt tomt stycke i texten kan markera en scenbrytning.
+2052	Det tomma stycket har egen formatering ({0}) och kan vara ett avsiktligt mellanrum.
+2053	Stycket börjar med blanktecken (antal: {0}) som är lika breda som {1}.
+2054	Det finns för få block för att jämföra radlängder.
+2055	Det första blocket slutar med ett kolon, som också kan inleda ett nytt block.
+2056	Kursivera {0} och ta bort märkena
+2057	Foga ihop stycken som OCR har delat: {0}
+2058	Foga ihop det delade ordet {0}
+2059	Behåll bindestrecket i {0} och foga ihop delarna
+2060	Markera {0} som rubrik på nivå {1}
+2061	De accepterade heuristiska förslagen överlappar varandra. Kör heuristiken igen.
+2062	Ta bort ett tomt stycke
+2063	Gör {0} till rubrik på nivå {1}
+2064	Ersätt det inskrivna indraget med CSS-indraget {0}
+2065	Ersätt scenbrytningen {0}
+2066	En ersättning för scenbrytning får ha högst {0} tecken och inga styrtecken.
+2067	Flytten kan inte skrivas: ett dokument tillåter den inte eller inget skulle flyttas.
+2068	Ändring {0} skulle ta bort ”{1}”, som en länk i {2} leder till. Ändra länken först eller utelämna ändringen.
+2069	Ändring {0} ändrar ett element som ändring {1} ändrar först; acceptera även ändring {1}.
+2070	Regeln ”{0}” har ingen åtgärd som den kan köra. Skriv ett elementnamn eller ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” eller ”unset NAME”; skript, händelsehanterare, inbäddat innehåll och externa referenser avvisas.
+2071	De accepterade ändringarna skulle göra att {0} inte är välformad: {1}
+2072	Navigationsresursen {0} går inte att läsa. Reparera den innan du tillämpar HTML-regler.
+2073	Elementomvandlingar kan inte ändra navigationsdokumentet {0}.
+2074	Det gick inte att förbereda {0}: {1}
+2075	Det går inte att läsa automatiseringsplanens fil.
+2076	Automatiseringsplanen måste sparas i en annan fil än en öppen bok eller källa.
+2077	Filen är ingen BookProof-fil med omvandlingsregler.
+2078	Filen med omvandlingsregler är större än {0} tecken.
+2079	Reglerna måste sparas i en annan fil än en öppen bok eller källa.
+2080	Ändring {0} läser text som ändring {1} skriver. Acceptera även ändring {1} eller utelämna ändring {0}.
+2081	Varje dokument behöver en egen sökväg.
+2082	Varje omvandlingsregel behöver ett eget id med högst {0} bokstäver, siffror, bindestreck eller understreck.
+2083	Ingen regel har id:t {0}
+2084	Det reguljära uttrycket i regeln ”{0}” är ogiltigt nära tecken {1}.
+2085	Regeln ”{0}” gäller bara listade resurser men listar inga.
+2086	En omvandlingsregel behöver ett namn på högst {0} tecken.
+2087	Regeln ”{0}” har ingen text att söka efter.
+2088	Ersättningen i regeln ”{0}” innehåller ett tecken som inte får finnas i XHTML-text.
+2089	Regeln ”{0}” listar {1}, som inte är något av de XHTML-innehållsdokument som den kan ändra.
+2090	Regeln ”{0}” måste antingen gälla alla innehållsdokument eller lista resurser med olika sökvägar.
+2091	Regeln ”{0}” skulle dela ett Unicode-tecken i {1}. Låt mönstret matcha hela tecken.
+2092	Mönstret och ersättningen i regeln ”{0}” får ha högst {1} tecken vardera.
+2093	Regeln ”{0}” tog för lång tid för {1} och stoppades. Förenkla dess reguljära uttryck.
+2094	Regeln ”{0}” ger fler än {1} träffar. Begränsa dess mönster eller omfattning.
+2095	Ersättningen i regeln ”{0}” använder ”{1}”, som inte kan fyllas i. Använd $1 eller ${{name}} för en grupp i mönstret, $0 för hela träffen och $$ för ett dollartecken.
+2096	Automatiseringsplanens fil har version {0}, som programmet inte kan läsa.
+2097	Den här versionen av BookProof stöder inte omvandlingsregler av typen ”{0}”.
+2098	Filer med omvandlingsregler av version {0} stöds inte.
+2099	”{0}” är inte välformad XHTML och har inte genomsökts. Rad {1}, kolumn {2}: {3}
+2100	XPath-uttrycket ”{0}” stoppades i ”{1}”: det tog längre tid än {2} ms i ett dokument. Begränsa det innan resultatet använder det.

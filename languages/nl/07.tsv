@@ -1,0 +1,300 @@
+1801	Geen overeenkomende opdrachten
+1802	Zoek op opdracht, paneel of stijl…
+1803	Categorieën doorzoeken
+1804	Opdrachten zoeken
+1805	Overal zoeken
+1806	Enter opent het geselecteerde resultaat · de categoriebalk beperkt de resultaten · Esc sluit
+1807	Geen overeenkomende resultaten
+1808	Zoek in tekst, opdrachten, koppen, bestanden en wijzigingen…
+1809	Zoekresultaten
+1810	Zoeken…
+1811	Meer dan één EPUB-markering van het origineel leidt naar deze fysieke pagina; er wordt geen eenduidige bronlocatie opgegeven.
+1812	Bron van {0}: {1}. {2}
+1813	Verw. {0}
+1814	Canonieke verwijzingen op deze plaats (onafhankelijk van bron- en afdrukpagina’s): {0}
+1815	{0} · EPUB-p. wordt bepaald
+1816	EPUB-positie niet beschikbaar · ongeldige Code
+1817	EPUB-positie onbekend
+1818	De positie beschrijft het laatste geldige voorbeeld in Ontwerp; het concept in Code is ongeldig.
+1819	Geselecteerde fysieke PDF-pagina: {0} van {1}; in de modus Handmatig kan die onafhankelijk blijven.
+1820	Geen EPUB-markering van het origineel leidt naar deze fysieke pagina.
+1821	Geen EPUB-markering van een gedrukte pagina op deze plaats.
+1822	Geen positie in het boek.
+1823	Open een PDF als referentie.
+1824	Gedrukt EPUB-label van het origineel: {0}; bron: {1}; markering: {2}
+1825	Bron van het origineel: {0}; ondersteunde alinea of blok: {1}.
+1826	¶{0}
+1827	Alinea onbekend
+1828	EPUB-p. niet eenduidig
+1829	PDF niet geladen
+1830	EPUB-p. niet gekoppeld
+1831	PDF-pagina {0}/{1}
+1832	Fysieke PDF-index: {0} van {1}. {2}
+1833	Positie zoeken mislukt: {0}
+1834	Positie niet beschikbaar
+1835	onbekend
+1836	Gedrukt EPUB-label: {0}; markering: {1}.
+1837	Gelezen: {0}
+1838	Selecteer tekst of ga naar een ondersteunde alinea.
+1839	Het bronconcept is ongeldig. Posities van gedrukte pagina’s worden niet geraden op basis van het laatste geldige voorbeeld.
+1840	Er is verderop in dit boek geen nootverwijzing meer.
+1841	Er is eerder in dit boek geen nootverwijzing.
+1842	Nootverwijzing {0} van {1}
+1843	de noot staat niet in het boek
+1844	Volgende noot
+1845	Vorige noot
+1846	Noten weergeven
+1847	Inhoud van boek
+1848	Herstel of verwerp het ongeldige bronconcept voordat u naar een kop gaat. Het overzicht beschrijft het laatste geldige voorbeeld.
+1849	Deze kop is gewijzigd of niet eenduidig in het huidige concept. Het boekoverzicht is vernieuwd; selecteer de huidige kop opnieuw.
+1850	De wijziging staat niet meer in Wijzigingen; zoek opnieuw.
+1851	Dat resultaat is niet meer beschikbaar; zoek opnieuw.
+1852	Zoeken mislukt: {0}
+1853	Huidig document · selecteer eerst een bron uit het origineel of de revisie. In de PDF kan niet naar tekst worden gezocht.
+1854	Deze editie bevat Zoeken niet.
+1855	EPUB van de revisie · {0}
+1856	{0}: {1}
+1857	Ongeldig bronconcept; zoeken in de weergegeven tekst is niet beschikbaar.
+1858	Zoeken in de weergegeven tekst vereist HTML- of XHTML-inhoud.
+1859	EPUB van de revisie · open eerst een revisie.
+1860	In deze weergave is er geen vervanging om ongedaan te maken.
+1861	{0} · {1} · regel {2}
+1862	geladen boeken
+1863	Het actieve validatieprofiel staat deze voetnootstructuur niet toe.
+1864	Het actieve validatieprofiel staat de elementen die een indexitem nodig heeft niet toe.
+1865	Plaats één cursor in de tekst van een alinea, buiten een bestaande koppeling, om een voetnoot in te voegen.
+1866	De Revisie of de concepten ervan zijn gewijzigd terwijl de voetnoot werd voorbereid. Probeer het opnieuw met de huidige bron.
+1867	Naar deze noot leidt geen verwijzing. Voeg eerst in Code een geldige nootverwijzing toe.
+1868	Selecteer een geldige nootverwijzing, voetnoottekst of bijbehorende terugkoppeling.
+1869	Een voetnootkoppeling moet naar een unieke ID in een lokaal XHTML-bestand leiden.
+1870	Voer een verwijzingslabel, een voetnoottekst en een label voor de terugkoppeling in.
+1871	De revisie heeft geen genummerde nootverwijzingen om opnieuw te nummeren.
+1872	Selecteer de term voor de index.
+1873	Het boek heeft geen gemarkeerde indexterm.
+1874	Er is geen PDF aan de renderer gekoppeld.
+1875	Er kan geen geheugen voor de PDF-weergave worden toegewezen.
+1876	De afbeelding van de PDF-pagina kan niet worden gedecodeerd.
+1877	Kies een gedrukte EPUB-markering zonder een document te verplaatsen. Instellen / bijwerken verankert die aan de huidige fysieke PDF-pagina.
+1878	Bestaande PDF-kalibratieankers
+1879	Reserveverschuiving
+1880	PDF in synchronisatiegroep opnemen
+1881	Geen PDF geladen.
+1882	Geen bronpagina geselecteerd
+1883	Optioneel alleen-lezen voorbeeld van de huidige fysieke PDF-pagina. Vouw het uit als compacte referentie of gebruik 3-weg voor de volledige bronkolom.
+1884	EPUB-markering van het origineel voor PDF-kalibratie
+1885	PDF-bron
+1886	Voorbeeld van PDF-bron
+1887	Fysieke PDF-pagina
+1888	Selecteer een bestaand anker om het aan te passen of te verwijderen. Bij het selecteren blijven alle documentposities behouden.
+1889	Voer percentages van de gescande pagina in, gemeten vanaf de linkerbovenhoek. Dit is een handmatige referentie, geen OCR en geen bewijs dat de teksten gelijk zijn.
+1890	PDF-referentiegebied
+1891	Referentierechthoek · PDF-pagina {0}
+1892	Hoogte
+1893	{0} (%)
+1894	{0} als percentage van de PDF-afbeelding
+1895	Breedte
+1896	X
+1897	Y
+1898	Referentierechthoek instellen
+1899	Gebruik een niet-lege rechthoek die geheel binnen de pagina ligt.
+1900	Referentierechthoek wissen
+1901	Doorlopende PDF-weergave
+1902	PDF-pagina passend maken
+1903	Volgende PDF-pagina
+1904	Geen PDF geladen
+1905	Open de oorspronkelijke gescande PDF om alle drie de bronnen te vergelijken.
+1906	PDF-pagina
+1907	PDF-pagina’s worden in één doorlopende kolom weergegeven.
+1908	Nachtkleuren (alleen weergave)
+1909	/ {0}
+1910	PDF-pagina {0} kan niet worden weergegeven. Gebruik Deze PDF-pagina opnieuw weergeven om het nogmaals te proberen.\n{1}
+1911	De PDF wordt pagina voor pagina weergegeven.
+1912	Vorige PDF-pagina
+1913	PDF-pagina {0} weergeven…
+1914	Pagina opnieuw proberen
+1915	Referentierechthoek instellen…
+1916	Inzoomen op PDF
+1917	Uitzoomen op PDF
+1918	PDF-verificatie wissen
+1919	Verwijder de handmatige verificatie aan de hand van PDF-pagina {0}.
+1920	Leg uitdrukkelijk vast dat u deze vastgelegde wijziging handmatig met de zichtbare scanpagina hebt vergeleken. De revisie wordt hiermee niet geaccepteerd.
+1921	Hele pagina
+1922	Handmatige PDF-referentierechthoek ingesteld · geen verificatie vastgelegd
+1923	Handmatige PDF-verificatie vastgelegd voor wijziging {0} · fysieke PDF-pagina {1}
+1924	Geen referentiegebied met coördinaten.
+1925	Open eerst een PDF.
+1926	Nachtkleuren van PDF · alleen weergave · oorspronkelijke PDF ongewijzigd
+1927	Oorspronkelijke kleuren van PDF hersteld · oorspronkelijke PDF ongewijzigd
+1928	PDF-verificatie gewist
+1929	 {0}.
+1930	Geen PDF geladen. Open de bronscan als alleen-lezen referentie.
+1931	Alleen-lezen PDF-voorbeeld · fysieke pagina {0} van {1}. {2}.
+1932	Geen referentierechthoek.
+1933	Handmatige referentierechthoek; geen verificatie vastgelegd.
+1934	{0} · PDF-pagina {1} van {2} · {3}
+1935	Geen PDF-voorbeeld beschikbaar.
+1936	Nachtkleuren (alleen weergave; schakel uit om de oorspronkelijke scankleuren te bekijken)
+1937	Oorspronkelijke scankleuren
+1938	 De gestreepte rechthoek geeft aan waar het weergegeven verwijzingslabel is gelezen.
+1939	Handmatige referentierechthoek. Hiermee wordt geen wijziging als geverifieerd gemarkeerd.
+1940	De tekstlaag van de PDF kan niet worden gelezen; de scan synchroniseert alleen op gekalibreerde paginamarkeringen.
+1941	Alleen-lezen PDF-pagina {0}.
+1942	De PDF is gewijzigd of de rechthoek is ongeldig. Selecteer het referentiegebied opnieuw.
+1943	Geselecteerde wijziging met PDF verifiëren
+1944	Expliciete ankers: {0}. Selecteer een rij om het anker aan te passen of te verwijderen.
+1945	Reserveverschuiving voor numerieke EPUB-labels
+1946	Ontbrekende of niet-eenduidige markering in het origineel · {0}
+1947	Geen expliciete ankers. Numerieke labels gebruiken de reserveverschuiving.
+1948	Geen markering van een bronpagina op deze plaats of bij deze wijziging. Kies een EPUB-markering van het origineel.
+1949	PDF weergeven mislukt: {0}
+1950	Van huidige plaats in origineel / geselecteerde wijziging
+1951	EPUB-p. {0} → PDF {1} · {2}{3}
+1952	 · niet-eenduidige markering
+1953	 · ontbrekende markering
+1954	 · buiten PDF
+1955	Verwijder deze expliciete kalibratie; mogelijk geldt dan de reservekoppeling.
+1956	Verwijder alle expliciete kalibraties; de numerieke reserveverschuiving blijft behouden.
+1957	Koppel de geselecteerde EPUB-markering aan de huidige fysieke PDF-pagina.
+1958	Gebaseerd op EPUB-p. {0} · {1} → PDF {2}.
+1959	Rechtstreeks gekalibreerd anker.
+1960	→ kalibratie vereist
+1961	Numeriek verschil met het label van het gekalibreerde anker.
+1962	Numeriek EPUB-label + reserveverschuiving {0:+0;-0;0}.
+1963	Voortgezet in de volgorde van de markeringen vanaf het gekalibreerde anker; de gedrukte labels zijn niet numeriek.
+1964	 · buiten de geladen PDF
+1965	→ Fysieke PDF-pagina {0}
+1966	Geen eenduidige geldende koppeling.
+1967	EPUB-p. {0} · {1}
+1968	Ontbrekende markering · {0}
+1969	Fysieke PDF-pagina voor kalibratie
+1970	De PDF is groter dan de limiet van {0} MiB.
+1971	De PDF heeft geen leesbare pagina’s.
+1972	PDF openen
+1973	PDF vervangen · kalibratie gereset voor de nieuwe scan
+1974	De gescande PDF is uit het project verwijderd; sla op om de wijziging te behouden.
+1975	Anker verwijderen
+1976	De scan met de bijbehorende paginakalibratie, rechthoeken en verificaties verdwijnt uit het project en de vergelijking omvat weer twee boeken. Beide boeken en het PDF-bestand op schijf blijven ongewijzigd.
+1977	Ankers resetten
+1978	Anker instellen / bijwerken
+1979	Geselecteerde wijziging verifiëren
+1980	Wacht tot het bestand is geschreven voordat u de bron-PDF vervangt.
+1981	Pas de concepten van de revisie toe of verwerp ze voordat u een PDF-verificatie vastlegt.
+1982	PDF-pagina-anker kalibreren
+1983	PDF-referentierechthoek wissen
+1984	PDF op breedte passend maken
+1985	Geen expliciete ankers om te resetten.
+1986	Open eerst een oorspronkelijke PDF.
+1987	PDF-pagina-anker verwijderen
+1988	Deze PDF-pagina opnieuw weergeven
+1989	PDF-pagina-ankers resetten
+1990	Selecteer eerst een vastgelegde wijziging.
+1991	Selecteer eerst een paginamarkering van het origineel of een wijziging met een bekende bronpagina.
+1992	Selecteer eerst een eenduidige paginamarkering van het origineel.
+1993	PDF-referentierechthoek instellen
+1994	Geef eerst de oorspronkelijke PDF weer in de driewegvergelijking.
+1995	Geef de gevonden fysieke PDF-pagina van de geselecteerde wijziging weer of kalibreer eerst het pagina-anker ervan.
+1996	Schakel de PDF over naar de weergave van één pagina om een referentierechthoek in te stellen of te wissen.
+1997	Deze markering heeft geen expliciet anker.
+1998	Handmatige verificatie van geselecteerde wijziging met PDF in- of uitschakelen
+1999	Nachtkleuren van PDF in- of uitschakelen (alleen weergave)
+2000	Wacht tot de geselecteerde PDF-pagina goed is weergegeven.
+2001	Gescande PDF verwijderen
+2002	De verplaatsing van stap “{0}” is geweigerd in {1}; controleer de selectors en de positie.
+2003	Een automatiseringsplan kan ten hoogste {0} stappen bevatten.
+2004	De stap “{0}” is beperkt tot “{1}”, en dat is geen inhoudsdocument van het boek.
+2005	Kies een .bpautomation-bestand voor het automatiseringsplan.
+2006	Kies een .bprules-bestand voor de regels.
+2007	Stijlwijziging {0} bouwt voort op wijziging {1}, die niet is geaccepteerd.
+2008	Regel “{0}” heeft geen stijlbewerking.
+2009	Regel “{0}” heeft geen selector.
+2010	Regel “{0}” heeft een bewerking op “{1}” die niet kan worden uitgevoerd: een eigenschapsnaam is ongeldig, of een waarde is leeg, niet gebalanceerd, extern of uitvoerbaar.
+2011	Regel “{0}” heeft een selector die niet kan worden gelezen: {1}
+2012	Regel “{0}” selecteert een pseudo-element, en dat heeft geen style-attribuut om te wijzigen.
+2013	Het document is geen welgevormde XHTML; daarom heeft geen heuristiek het gelezen en blijft het zoals het is geschreven.
+2014	Het markeringsteken {0} is kort en kan ook gewone tekst zijn.
+2015	Sterretjes markeren ook noten en ornamenten.
+2016	Het markeringsteken staat tussen twee tekstalinea’s.
+2017	In dit document scheiden lege alinea’s {0:P0} van de aangrenzende alinea’s.
+2018	Na het blok volgt lopende tekst.
+2019	Het blok is in hoofdletters gezet.
+2020	{0} is een voorvoegsel dat het streepje meestal behoudt.
+2021	De lege alinea staat aan het begin of het einde van de sectie.
+2022	Er is nog geen kop van deze soort gemarkeerd; daarom is het niveau {0}.
+2023	Het volgende blok begint met een cijfer ({0}), waarmee ook een lijst of een nieuwe zin kan beginnen.
+2024	De alinea toont geen tekst of andere inhoud.
+2025	Het blok benoemt een kop: {0}.
+2026	Koppen van deze soort hebben in het boek al niveau {0}.
+2027	Het blok bevat alleen een hoofdstuknummer ({0}).
+2028	De vorm met streepje {0} komt elders in het boek voor (aantal: {1}).
+2029	De vorm met streepje {0} komt elders in het boek niet voor.
+2030	De alinea bevat regeleinden en is mogelijk een vers dat met spaties is uitgelijnd.
+2031	Het blok staat los van de voorafgaande tekst.
+2032	De woorden {0} staan tussen twee cursiefmarkeringen in platte tekst.
+2033	Het aaneengeschreven woord {0} komt elders in het boek voor (aantal: {1}).
+2034	Het aaneengeschreven woord {0} komt elders in het boek niet voor.
+2035	De regel eindigt met het streepje in {0}.
+2036	Het eerste blok bereikt {0:P0} van de mediane bloklengte; de samenvoegfactor is {1:P0}.
+2037	Het volgende blok zet de zin voort ({0}).
+2038	Een los Arabisch getal kan ook een paginanummer zijn dat bij OCR in de tekst is achtergebleven.
+2039	Het markeringsteken staat niet tussen twee tekstalinea’s.
+2040	Het blok volgt op tekst waarvan de zin nog niet is afgesloten.
+2041	Het eerste blok eindigt zonder de zin af te sluiten ({0}).
+2042	De lege alinea staat naast een andere lege alinea.
+2043	Aantal alinea’s dat in dit document op deze manier met {0} inspringt: {1}.
+2044	Aantal zinsdelen dat in dit boek op deze manier met {0} is gemarkeerd: {1}.
+2045	De alinea bevat alleen het scènescheidingsteken {0}.
+2046	Het eerste blok bereikt slechts {0:P0} van de mediane bloklengte, minder dan de samenvoegfactor van {1:P0}.
+2047	Alleen deze alinea springt in met {0}, wat een bewuste uitlijning kan zijn.
+2048	Alleen dit zinsdeel is met {0} gemarkeerd, wat een letterlijk teken kan zijn.
+2049	De bovenliggende kop staat in een ander document, dat mogelijk een eigen nummering heeft.
+2050	De kop van niveau {0} valt onder een kop van niveau {1} en slaat een niveau over.
+2051	Eén lege alinea tussen tekst kan een scènescheiding aangeven.
+2052	De lege alinea heeft een eigen opmaak ({0}) en is mogelijk bewust als witruimte bedoeld.
+2053	De alinea begint met spatietekens (aantal: {0}), samen zo breed als {1}.
+2054	Er zijn te weinig blokken om regellengten te vergelijken.
+2055	Het eerste blok eindigt met een dubbele punt, die ook een nieuw blok kan inleiden.
+2056	{0} cursief zetten zonder markeringstekens
+2057	Door OCR gesplitste alinea’s samenvoegen: {0}
+2058	Gesplitst woord {0} samenvoegen
+2059	Streepje in {0} behouden en splitsing samenvoegen
+2060	{0} markeren als kop van niveau {1}
+2061	De geaccepteerde heuristische voorstellen overlappen elkaar. Voer de heuristieken opnieuw uit.
+2062	Lege alinea verwijderen
+2063	Van {0} een kop van niveau {1} maken
+2064	Getypte inspringing vervangen door CSS-inspringing {0}
+2065	Scènescheiding {0} vervangen
+2066	Een vervanging voor een scènescheiding mag ten hoogste {0} tekens en geen besturingstekens bevatten.
+2067	De verplaatsing kan niet worden geschreven: een document weigert die of er zou niets worden verplaatst.
+2068	Wijziging {0} zou “{1}” wegnemen, waarnaar een koppeling in {2} verwijst. Wijzig eerst de koppeling of laat deze wijziging weg.
+2069	Wijziging {0} wijzigt een element dat eerst door wijziging {1} wordt gewijzigd; accepteer ook wijziging {1}.
+2070	Regel “{0}” heeft geen bewerking die kan worden uitgevoerd. Schrijf een elementnaam of “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” of “unset NAME”; scripts, event-handlers, ingesloten inhoud en externe verwijzingen worden geweigerd.
+2071	Met de geaccepteerde wijzigingen zou {0} niet meer welgevormd zijn: {1}
+2072	Het navigatiebestand {0} kan niet worden gelezen. Herstel het voordat u HTML-regels toepast.
+2073	Elementtransformaties kunnen het navigatiedocument {0} niet wijzigen.
+2074	{0} kan niet worden voorbereid: {1}
+2075	Het bestand met het automatiseringsplan kan niet worden gelezen.
+2076	Het automatiseringsplan moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2077	Het bestand is geen BookProof-bestand met transformatieregels.
+2078	Het bestand met transformatieregels is groter dan {0} tekens.
+2079	De regels moeten in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2080	Wijziging {0} leest tekst die wijziging {1} schrijft. Accepteer ook wijziging {1} of laat wijziging {0} weg.
+2081	Elk document moet een eigen pad hebben.
+2082	Elke transformatieregel moet een eigen ID hebben van ten hoogste {0} letters, cijfers, koppeltekens of onderstrepingstekens.
+2083	Geen regel heeft de ID {0}
+2084	De reguliere expressie van regel “{0}” is ongeldig bij teken {1}.
+2085	Regel “{0}” geldt alleen voor vermelde boekbestanden, maar vermeldt er geen.
+2086	Een transformatieregel moet een naam van ten hoogste {0} tekens hebben.
+2087	Regel “{0}” heeft geen tekst om te zoeken.
+2088	De vervanging van regel “{0}” bevat een teken dat niet in XHTML-tekst mag staan.
+2089	Regel “{0}” vermeldt {1}, en dat is geen XHTML-inhoudsdocument dat de regel kan wijzigen.
+2090	Regel “{0}” moet voor elk inhoudsdocument gelden of verschillende paden van boekbestanden vermelden.
+2091	Regel “{0}” zou een Unicode-teken in {1} splitsen. Zorg dat het patroon met hele tekens overeenkomt.
+2092	Het patroon en de vervanging van regel “{0}” mogen elk ten hoogste {1} tekens bevatten.
+2093	Regel “{0}” duurde te lang bij {1} en is gestopt. Vereenvoudig de reguliere expressie.
+2094	Regel “{0}” heeft meer overeenkomsten dan {1}. Maak het patroon of het bereik beperkter.
+2095	De vervanging van regel “{0}” gebruikt “{1}”, wat niet kan worden ingevuld. Gebruik $1 of ${{name}} voor een groep van het patroon, $0 voor de hele overeenkomst en $$ voor een dollarteken.
+2096	Het bestand met het automatiseringsplan heeft versie {0}, die deze toepassing niet leest.
+2097	Deze versie van BookProof ondersteunt geen transformatieregels van het type “{0}”.
+2098	Bestanden met transformatieregels van versie {0} worden niet ondersteund.
+2099	“{0}” is geen welgevormde XHTML en is niet doorzocht. Regel {1}, kolom {2}: {3}
+2100	De XPath-expressie “{0}” is gestopt in “{1}”: de uitvoering duurde langer dan {2} ms in één document. Maak de expressie beperkter voordat de uitvoer die gebruikt.

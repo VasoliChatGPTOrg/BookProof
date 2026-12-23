@@ -1,0 +1,300 @@
+1201	Validatiebevindingen
+1202	Niet-gevalideerde concepten, uitgesloten van het rapport
+1203	Geen validatiebevindingen.
+1204	Gevalideerd op {0:u} · Gecontroleerde projectversie {1} · Geëxporteerd uit versie {2}
+1205	De vastgelegde validatieresultaten zijn verouderd.
+1206	Fouten: {0} · Waarschuwingen: {1}
+1207	Validatierapport van BookProof
+1208	EPUB valideren
+1209	Validatieprofiel bewerken…
+1210	Het vorige validatieprobleem in de lijst openen
+1211	Het volgende validatieprobleem in de lijst openen
+1212	Er staan geen validatieproblemen in de lijst. Voer Validatie uit of kies een andere ernst of categorie.
+1213	Er staan geen bevindingen over toegankelijkheid in de lijst. Voer de toegankelijkheidscontrole uit of wijzig de filters.
+1214	Validatieproblemen van elke ernst weergeven
+1215	Alleen validatiefouten weergeven
+1216	Alleen validatiewaarschuwingen weergeven
+1217	Alleen validatiesuggesties weergeven
+1218	EPUBCheck uitvoeren
+1219	EPUBCheck is niet in deze versie opgenomen. De interne controles van BookProof zijn geen EPUBCheck en melden nooit het resultaat daarvan; voer EPUBCheck afzonderlijk uit voordat u publiceert.
+1220	De lopende validatie annuleren
+1221	Er wordt geen validatie uitgevoerd.
+1222	Gekopieerde inline opmaak toepassen
+1223	Vet
+1224	Boekthema’s
+1225	Directe inline opmaak wissen
+1226	Inline opmaak kopiëren
+1227	Kopieer eerst inline opmaak vanaf een cursor in de tekst of een selectie.
+1228	Benoemde stijl maken
+1229	Stijl verwijderen
+1230	Vaste spatie invoegen
+1231	Zacht afbreekstreepje invoegen
+1232	Cursief
+1233	Benoemde stijl wijzigen
+1234	Vaste spatie in het concept ingevoegd.
+1235	Stijlen optimaliseren
+1236	Hoofdletters wijzigen
+1237	Streepje
+1238	Streepjesvarianten…
+1239	kleine letters
+1240	Paren aanhalingstekens…
+1241	Zoals in een zin
+1242	Speciaal teken
+1243	Subscript
+1244	Superscript
+1245	HOOFDLETTERS
+1246	Selecteer eerst een bewerkbare alinea van de revisie.
+1247	Selecteer eerst de tekst die u wilt opmaken.
+1248	Zacht afbreekstreepje in het concept ingevoegd.
+1249	Doorhalen
+1250	Typografische correcties
+1251	Onderstrepen
+1252	Stijl bijwerken vanuit selectie
+1253	Stijl toepassen: {0}
+1254	Optimalisatie toepassen
+1255	Eigenschap toepassen: {0}
+1256	Op geselecteerde alinea’s toepassen
+1257	Beoordeelde correcties toepassen
+1258	Ingestelde woorden met een vaste spatie aan het volgende woord binden
+1259	Lege velden nemen de waarde van het boek over. Bestaande inline declaraties en regels met !important kunnen voorrang hebben op een benoemde stijl.
+1260	Naam van ontwerp
+1261	Bordeauxrood
+1262	Klassieke inkt
+1263	Bos
+1264	Monochroom
+1265	Oceaan
+1266	Kantoor
+1267	Zandsteen
+1268	Leisteen
+1269	Het boek of de concepten zijn gewijzigd terwijl het stijlvenster open was. Open het dialoogvenster opnieuw om de huidige stijlen te bekijken.
+1270	Bladeren naar thema’s…
+1271	Wijzigen…
+1272	{0}   {1} ({2})
+1273	Het lettertype is toegepast op de geselecteerde tekst in de revisie.
+1274	Het lettertype kan niet worden toegepast: {0}
+1275	Teken ingevoegd
+1276	Tekenstijlen
+1277	Kies een kleur: {0}
+1278	Lettertypefamilie kiezen
+1279	Galerie samenvouwen
+1280	Zwart
+1281	Donkerblauw
+1282	Donkergroen
+1283	Donkerrood
+1284	Grijs
+1285	Gekopieerde inline opmaak toegepast op de geselecteerde concepttekst.
+1286	Stijl maken
+1287	Boekontwerp maken
+1288	Een stijl maken van de selectie
+1289	Lang streepje
+1290	Half lang streepje
+1291	Cijferstreepje
+1292	Horizontale streep
+1293	Koppelteken
+1294	Koppelteken-minteken
+1295	Minteken
+1296	Vast koppelteken
+1297	Zacht afbreekstreepje
+1298	Decoratie
+1299	{0} verlagen
+1300	{0} verwijderen
+1301	Directe opmaak toegepast op de geselecteerde alinea’s.
+1302	Geselecteerde alinea’s: {0}. Alleen aangevinkte eigenschappen worden gewijzigd. Niet-aangevinkte eigenschappen en gedeelde benoemde stijlen behouden hun bestaande waarden. Voer CSS-lengten zo nodig met eenheden in.
+1303	De selectie van alinea’s of de bron ervan is gewijzigd terwijl het dialoogvenster open was. Open de alineaopmaak opnieuw voor de huidige selectie.
+1304	{0} dupliceren…
+1305	Lang streepje (—)
+1306	Half lang streepje (–)
+1307	Engelse gekrulde aanhalingstekens
+1308	Bestaande stijlen behouden hun semantische tag. Maak een nieuwe stijl om een andere tag te kiezen.
+1309	Lettertypefamilie
+1310	Grootte (em, pt, px, %)
+1311	Wijs aan voor een voorbeeld · Klik om toe te passen
+1312	Guillemets
+1313	Kop
+1314	Markering
+1315	Blauw
+1316	Groen
+1317	Geen markering
+1318	Roze
+1319	Geel
+1320	{0}\n\nID: {1}\nKlasse: {2}
+1321	{0} verhogen
+1322	Directe inline opmaak in het actieve concept gewist.
+1323	Inline opmaak gekopieerd. Selecteer de doeltekst en kies Gekopieerde inline opmaak toepassen.
+1324	Inline opmaak bijgewerkt in het gedeelde concept. U kunt dit ongedaan maken; pas het concept toe om de opmaak vast te leggen.
+1325	 · element {0}
+1326	Voer een Unicode-codepunt in dat in XHTML kan worden opgeslagen.
+1327	[onzichtbaar]
+1328	Waarschijnlijke OCR-regelafbrekingen samenvoegen
+1329	Bestaande tag behouden
+1330	Linkerinspringing
+1331	De regelafstand van de geselecteerde alinea’s is gewijzigd · Ongedaan maken herstelt die
+1332	Dubbel
+1333	Enkel
+1334	Lage/hoge aanhalingstekens
+1335	Stijlen beheren
+1336	Gemengd
+1337	{0} — gemengd: {1}
+1338	{0} wijzigen…
+1339	Stijl wijzigen
+1340	De ongebruikte benoemde stijl is verwijderd. U kunt dit ongedaan maken.
+1341	{0} is vanuit de selectie bijgewerkt. Onafhankelijke lokale opmaak blijft behouden. U kunt dit ongedaan maken.
+1342	 · geen benoemde klasse
+1343	Geen alinea geselecteerd.
+1344	Het boek heeft geen ongebruikte gebruikersstijlen.
+1345	Te binden woorden, gescheiden door komma’s
+1346	NFC · Tekens samenstellen
+1347	NFD · Tekens ontleden
+1348	Ontlede diakritische tekens normaliseren (NFC)
+1349	Vaste spaties meenemen
+1350	Vaste spaties behouden
+1351	Optionele letterlijke vervangingen, één per regel: oud => nieuw. De regels worden op volgorde uitgevoerd en zijn hoofdlettergevoelig. Bij het normaliseren van diakritische tekens worden ontbrekende accenten nooit geraden.
+1352	Letterlijke OCR-vervangingen
+1353	Na
+1354	Stijloptimalisatie toegepast. Bestanden: {0}. U kunt dit ongedaan maken.
+1355	Voor
+1356	Voorzichtig opschonen
+1357	Gegenereerde opmaak consolideren
+1358	Hele EPUB
+1359	Bekijk een voorbeeld van het opschonen van gegenereerde stijlen in het gekozen bereik. Stijlen van de auteur, semantiek en tekst blijven behouden. Onzekere gevallen worden overgeslagen. De modus voor herstructurering stelt benoemde stijlen voor en vraagt altijd om goedkeuring.
+1360	Optimalisatiemodus
+1361	Voorbeeld van stijloptimalisatie voorbereiden…
+1362	Bekijk de precieze voorgestelde wijzigingen in de bron. Annuleren laat de revisie ongewijzigd. Toepassen legt alles in één keer vast; Ongedaan maken herstelt de vorige revisie.
+1363	Voorstellen voor herstructurering
+1364	Selecteer een herhaald alineapatroon en keur de nieuwe stijlnaam ervan goed. Het voorbeeld toont de gedeelde CSS en de precieze wijzigingen in de XHTML. Geïmporteerde CSS blijft intact. Toepassen maakt één omkeerbare transactie.
+1365	Bereik
+1366	Naam voor de goedgekeurde stijl
+1367	Verwijderde eigenschappen: {0} · Verwijderde spans: {1} · Samengevoegde spans: {2} · Verwijderde ongebruikte regels: {3} · Geconsolideerde patronen: {4} · Overgeslagen: {5}
+1368	De geselecteerde alinea’s beginnen nu op een nieuwe pagina in e-readers met pagina’s; Ongedaan maken verwijdert het pagina-einde.
+1369	De geselecteerde alinea’s zijn uitgelijnd met een herbruikbare CSS-klasse · Ongedaan maken herstelt ze
+1370	De wijziging van de alinea kan niet worden toegepast: {0}
+1371	Alineastijl toegepast · herbruikbare CSS · Ongedaan maken beschikbaar
+1372	Alineastijlen
+1373	Alineatag
+1374	De tag van de geselecteerde alinea’s is gewijzigd · Ongedaan maken herstelt die
+1375	Voorbeeld van correcties voorbereiden…
+1376	Voorbeeld van correcties
+1377	Overgenomen van {0}: {1}
+1378	Op dit element zelf ingesteld (attribuut style): {0}. Dit heeft voorrang op de stijlen van het element.
+1379	Ingesteld door {0} in {1}, regel {2}: {3}
+1380	{0} … {1}   {2}
+1381	Aanhalingstekens ingevoegd.
+1382	Stijl van aanhalingstekens
+1383	Engels dubbel
+1384	Engels enkel
+1385	Guillemets
+1386	Laag-hoog (Centraal-Europees)
+1387	Laag-hoog (Servisch, Duits)
+1388	Omgekeerde guillemets
+1389	Enkele guillemets
+1390	Recht dubbel
+1391	Recht enkel
+1392	Conventie van de taal gebruiken
+1393	Zachte afbreekstreepjes verwijderen
+1394	Zachte afbreekstreepjes verwijderen
+1395	Verwijderen
+1396	Naam van ontwerp wijzigen
+1397	Het ontwerp behoudt zijn identiteit, stijlen en toegepaste status; het kleurenpalet van het boek wordt niet gewijzigd.
+1398	Naam van ontwerp “{0}” wijzigen
+1399	Naam van {0} wijzigen
+1400	Naam wijzigen
+1401	De nieuwe naam verandert alleen hoe BookProof de stijl weergeeft. De selector {0} en alle verwijzingen ernaar in het boek blijven ongewijzigd.
+1402	Rechte aanhalingstekens vervangen
+1403	Boekontwerp
+1404	Boekontwerpen
+1405	Stijl van selectie maken
+1406	Standaard
+1407	Stijlbibliotheek exporteren
+1408	Stijlbibliotheek importeren
+1409	Gelijke stijlen samenvoegen
+1410	Meer stijlen
+1411	Meer boekontwerpen
+1412	Rood
+1413	Ongebruikte stijlen verwijderen
+1414	Stijl vervangen
+1415	Rechterinspringing
+1416	Huidig ontwerp als thema opslaan…
+1417	Stijl opslaan
+1418	Stijl opgeslagen: {0} · {1} · herbruikbare CSS
+1419	Selecteer een alinea in Ontwerp of plaats de cursor in Code binnen een alinea.
+1420	Selecteer eerst een alinea in de actieve bron.
+1421	{0} · alinea {1}{2}{3}
+1422	{0} · geselecteerde alinea’s: {1}
+1423	Geselecteerde tekst
+1424	[zacht afbreekstreepje]
+1425	Afstand na
+1426	Afstand voor
+1427	De stijl {0} is gemaakt met selector {1}; pas die toe vanuit de galerie.
+1428	Eigenschappen die deze stijl declareert: {0}. Overgenomen van het boek: {1}.
+1429	De nieuwe stijl {0} gaat uit van {1}. Vink de lokale eigenschappen aan die de stijl moet vastleggen; de geselecteerde alinea’s en de andere stijlen blijven ongewijzigd.
+1430	{0} variant
+1431	Importeren
+1432	Toevoegen
+1433	{0} — conflict met {1}
+1434	Als kopie toevoegen
+1435	Elke definitie wordt gevalideerd voordat er iets verandert. Conflicterende definities zijn eerst kopieën met een nieuwe klasse, zodat bestaande stijlen behouden blijven; Vervangen behoudt de bestaande klasse en de verwijzingen ernaar. De import is één stap voor Ongedaan maken.
+1436	De bestaande definitie vervangen
+1437	Overslaan
+1438	Exemplaren van {0}
+1439	Klassen
+1440	Effect bij het eerste gebruik
+1441	Het boek heeft geen klassen.
+1442	Exemplaren zoeken…
+1443	Ga naar eerste gebruik
+1444	Alle klassen van het boek: waar ze vandaan komen, welke regels ze noemen, hoe vaak ze worden gebruikt en wat ze bij het eerste gebruik doen.
+1445	Definitie wijzigen…
+1446	Geen stijlblad van het boek definieert deze klasse.
+1447	De stijlcatalogus heeft geen stijl voor deze klasse. Daarom wordt de klasse in het stijlblad bewerkt.
+1448	Geen element heeft deze klasse, dus er is geen effect om weer te geven.
+1449	Regel openen
+1450	{0} is geopend vanuit het klassenoverzicht.
+1451	{0} bevat een fout of is gewijzigd sinds de klassen zijn gelezen, dus er is niets geopend.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Klassen van het boek lezen…
+1454	{0} · keren gebruikt: {1} · documenten: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · binnen {3}
+1457	Regels die de klasse noemen
+1458	Exporteren
+1459	Aangevinkte definities worden met hun selectors, eenheden en CSS-waarden naar een bibliotheek met versienummer geschreven, die andere boeken kunnen importeren. Het boek verandert niet.
+1460	Geëxporteerde stijldefinities: {0}; bestand: {1}.
+1461	Samenvoegen
+1462	Stijlen die dezelfde tag met dezelfde eigenschappen definiëren, zijn vooraf aangevinkt. Koppen, citaten en andere rollen blijven gescheiden, tenzij u ze aanvinkt.
+1463	Hiermee samen te voegen stijlen
+1464	Verwijzingen die naar de overblijvende stijl gaan: {0}; definities die uit de catalogus verdwijnen: {1}.
+1465	Overblijvende stijl
+1466	Naam
+1467	Nog niet gebruikt in dit boek.
+1468	CSS van boek
+1469	Ingebouwde stijl
+1470	Directe opmaak
+1471	Benoemde stijl
+1472	Niet gedefinieerd
+1473	{0} ¶
+1474	Stijlvoorbeeld
+1475	De naam van de stijl is gewijzigd in {0}; de selector {1} is ongewijzigd.
+1476	Vervangen verwijzingen: {0}; stijl {1} is nu {2}. Ongedaan maken herstelt ze.
+1477	Vervangen
+1478	Huidig document ({0})
+1479	Bij elk gevonden element verandert alleen de klasse van de gekozen stijl. Andere klassen, inline stijlen en lokale afwijkingen blijven behouden, en de vervanging is één stap voor Ongedaan maken.
+1480	Gevonden elementen
+1481	Behouden: {0} · alinea {1} · <{2}> {3} (de vervangende stijl vereist een andere tag)
+1482	Stijl vervangen
+1483	Te vervangen verwijzingen: {0}; behouden: {1}.
+1484	Door stijl
+1485	{0} (de huidige stijl gebruikt {1})
+1486	Werk de gedeelde stijl {0} ({1}) bij vanuit de geselecteerde alinea’s (aantal: {2}). Elementen in het hele boek die de stijl gebruiken: {3}. Alleen aangevinkte lokale eigenschappen worden overgenomen; gemengde velden vereisen een expliciete waarde. Onafhankelijke lokale afwijkingen blijven bestaan. Annuleren laat het boek ongewijzigd.
+1487	Het boek is gewijzigd terwijl het stijlgebruik open was; open Stijlgebruik opnieuw.
+1488	Alinea’s die {0} gebruiken: {1}
+1489	Telt alle elementen van het vastgelegde boek die de klasse van een stijl hebben, ook inline gebruik en elementen met meerdere klassen. Een alinea zonder stijlklasse gebruikt de standaardstijl van de tag.
+1490	Deze stijl wordt niet in het boek gebruikt.
+1491	{0} — keren gebruikt: {1}
+1492	Gebruik van de stijl geopend in {0}, alinea {1}.
+1493	{0} · alinea {1} · <{2}> {3}
+1494	Elementen in dit boek die de stijl gebruiken: {0}; opslaan wijzigt ze allemaal.
+1495	Geïmporteerde stijldefinities: {0}; bestand: {1}. Ongedaan maken verwijdert ze.
+1496	Samengevoegde stijlen: {0}; overblijvende stijl: {1}; verplaatste verwijzingen: {2}. Ongedaan maken herstelt ze.
+1497	Het oordeel van de smaak\nEen benoemde stijl houdt uw boek consistent.
+1498	{0} → {1} · {2}
+1499	Wijzigingen worden pas uitgevoerd na Voorbeeld en Toepassen. Kies een taal voor de regels voor aanhalingstekens, woordbinding en OCR; tekst met een andere taaltag blijft intact. Tekst zonder taaltag gebruikt de gekozen taal. Voor Engels, Servisch, Duits en Frans zijn er standaardconventies voor aanhalingstekens. Code, verwijzingen en opmaakcode zijn beschermd.
+1500	Taaltag

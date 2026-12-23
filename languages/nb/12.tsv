@@ -1,0 +1,300 @@
+3301	Forrige kapittel
+3302	Forrige overskrift
+3303	Forrige skjermbilde
+3304	Kapitler
+3305	Ren skjerm
+3306	Tegn
+3307	Flyt
+3308	Utheving
+3309	Marger
+3310	Navigasjon
+3311	Lesing
+3312	Gjennomgang
+3313	Kildesider
+3314	Tekstmarkeringer
+3315	Understreking
+3316	Smalere notatmarg
+3317	Bredere notatmarg
+3318	Åpne en tekstressurs for å legge til et bokmerke.
+3319	Dette er det første kapitlet i boken.
+3320	Dette er det siste kapitlet i boken.
+3321	Åpne først lesevisningen av et dokument.
+3322	Velg et bokmerke.
+3323	Velg en merknad.
+3324	Merk først teksten du vil knytte en merknad til.
+3325	Det finnes ingen senere kildeside i boken.
+3326	Det finnes ingen tidligere kildeside i boken.
+3327	Denne boken har verken sideliste eller sidemarkører.
+3328	Sider med etiketten {1}: {0}
+3329	Kildeside {0} · {1} av {2}
+3330	Kildesidene ble endret; velg siden på nytt.
+3331	Litteraturliste
+3332	Overskrift
+3333	Setter inn postene det er henvist til og de uttrykkelig valgte, gjengitt i {0}, ved skrivemerket i {1} som én redigering som kan angres.
+3334	Oppføringer: {0} · koblede henvisninger: {1}
+3335	Koblede henvisninger som er utelatt fordi teksten deres ikke lenger er i bokens leserekkefølge (spine): {0}.
+3336	Oppføringer
+3337	… flere oppføringer: {0}.
+3338	Sett inn litteraturliste
+3339	Litteraturlisten er satt inn i utkastet. Oppføringer: {0}.
+3340	Dokumentet eller skrivemerket ble endret mens dialogboksen for litteraturlisten var åpen, så ingenting ble satt inn.
+3341	Setter inn postene det er henvist til og de uttrykkelig valgte, gjengitt i {0}, etter den siste blokken i {1} som én endring som kan angres.
+3342	Setter inn postene det er henvist til og de uttrykkelig valgte, gjengitt i {0}, i et nytt dokument etter {1} som én endring som kan angres.
+3343	Litteraturlisten er satt inn i {1}. Oppføringer: {0}.
+3344	Overskriftsnivå
+3345	Overskrift {0}
+3346	Plassering
+3347	Ved skrivemerket
+3348	På slutten av boken
+3349	I et eget dokument
+3350	Disse innstillingene lagres med prosjektet. Bruk Oppdater henvisninger for å ta endringene i bruk i den eksisterende genererte litteraturlisten og oppdatere henvisningene i samme steg.
+3351	Ta også med disse postene når det ikke er henvist til dem
+3352	Koble først en henvisning, eller velg poster i Innstillinger for litteraturliste.
+3353	Sett skrivemerket i et kapittel i bokens leserekkefølge, eller velg en annen plassering i Innstillinger for litteraturliste.
+3354	Henvisningsformat: {0}. {1} Prosjektstilen {2} bestemmer dette; velg en annen stil under Henvisningsstil for å endre det.
+3355	Henvisninger settes i fotnoter.
+3356	Henvisninger blir stående i teksten.
+3357	{0} definerer ingen litteraturliste, så Sett inn litteraturliste avvises så lenge den er prosjektstilen.
+3358	Plassering: {0}
+3359	Bruk innstillingene
+3360	Innstillingene for litteraturlisten er lagret i prosjektet. Boken er uendret til Sett inn litteraturliste eller Oppdater bruker dem.
+3361	Søk i stiler
+3362	Henvisningsstiler
+3363	Ingen stil passer til søket.
+3364	Importer CSL-fil…
+3365	Stilfilen kan ikke brukes: {0}
+3366	{0} (importert)
+3367	{0} · prosjektstil
+3368	Henvisningsspråk
+3369	Stilens standard
+3370	Engelsk (USA)
+3371	Serbisk (latinsk)
+3372	Serbisk (kyrillisk)
+3373	{0} · {1} · oppdatert {2}
+3374	Medfølgende stil
+3375	Importert fra en lokal fil og lagret i prosjektet
+3376	forfatter-år
+3377	forfatter
+3378	numerisk
+3379	etikett
+3380	noter
+3381	henvisningsformat ikke oppgitt
+3382	Den medfølgende stilen er endret siden prosjektet valgte den (lagret versjon {0}). Hvis du bruker den på nytt, lagres den gjeldende versjonen.
+3383	Forhåndsvisningen gjengir alle delene av stilen den bruker.
+3384	Ting som forhåndsvisningen ikke gjengir: {0}
+3385	Velg en stil for å forhåndsvise henvisningene og litteraturlisten.
+3386	Henvisninger i boken (de første {0} av {1})
+3387	Boken har ingen koblede henvisninger ennå; litteraturlisten viser de første postene i biblioteket.
+3388	Prosjektet har ingen referanser å forhåndsvise.
+3389	Denne stilen definerer ingen litteraturliste.
+3390	Forhåndsvisningen kunne ikke gjengis: {0}
+3391	Bruk stil
+3392	Prosjektets henvisningsstil er nå {0}. Henvisningsteksten i boken er uendret.
+3393	Gjengir henvisningene som BookProof har generert, og den genererte litteraturlisten på nytt i {0} ({1}), i bokens gjeldende leserekkefølge, slik at numre, plassering og årstallssuffikser følger boken. Koblet henvisningstekst og genererte henvisninger du har redigert, blir stående som skrevet. Ingenting endres før du bruker oppdateringen, som er én redigering som kan angres.
+3394	Endringer: {0}; dokumenter: {1}.
+3395	De genererte henvisningene og litteraturlisten stemmer allerede med prosjektstilen og bokens leserekkefølge.
+3396	Henvisning {0} · {1}#{2}
+3397	Oppføring {0} i litteraturlisten · {1}#{2}
+3398	Litteraturlistens språk · {0}#{1}
+3399	Litteraturlistens overskrift · {0}#{1}
+3400	Notenummer for henvisning {0} · {1}#{2}
+3401	Henvisning {0} flyttes til en fotnote · {1}#{2}
+3402	Henvisning {0} flyttes fra fotnoten til teksten · {1}#{2}
+3403	Før: {0}
+3404	Etter: {0}
+3405	(ingen)
+3406	Beholdt som skrevet
+3407	Alle genererte henvisninger og litteraturlisten kan oppdateres.
+3408	Koblet tekst ved {0}#{1} forblir «{2}»; stilen gir «{3}».
+3409	Den genererte henvisningen ved {0}#{1} ble redigert til «{2}» og blir stående; stilen gir «{3}».
+3410	Den genererte henvisningen ved {0}#{1} ligger inne i koblet henvisningstekst og forblir «{2}»; stilen gir «{3}».
+3411	Stilen gir ingen tekst for {0}#{1}, som blir stående som skrevet.
+3412	Den genererte litteraturlisten ved {0}#{1} har annet innhold i tillegg til de genererte oppføringene og blir stående som skrevet.
+3413	Den genererte litteraturlisten ved {0}#{1} begynner ikke med en overskrift i ren tekst, så overskriften «{2}» blir stående som skrevet i stedet for den lagrede «{3}».
+3414	Fotnoten til den genererte henvisningen ved {0}#{1} inneholder mer enn henvisningen «{2}» og blir stående som skrevet; stilen gir «{3}» i teksten.
+3415	Bruk oppdateringen
+3416	Oppdaterte henvisninger og oppføringer i litteraturlisten: {0}; dokumenter: {1}.
+3417	Oppdateringen endrer revisjonen. Velg et dokument i revisjonen; originalen og PDF-en er skrivebeskyttet.
+3418	Import av bibliografiske biblioteker er tilgjengelig i skrivebordsprogrammet.
+3419	Lokalt bibliotek
+3420	Prosjektbibliotek
+3421	Velg et mål
+3422	Mål for import
+3423	Poster: {0} · Skal importeres: {1} · Duplikater: {2} · Konflikter: {3} · Ugyldige: {4}. Bare nye poster importeres.
+3424	Importerte bibliografiske poster: {0}.
+3425	Det lokale biblioteket ble endret mens importen var åpen. Start importen på nytt for å se de gjeldende postene.
+3426	Det lokale bibliografiske biblioteket kunne ikke leses.
+3427	Importer først et bibliografisk bibliotek til prosjektet.
+3428	«{0}» er koblet uten at teksten er endret. Poster: {1}.
+3429	Finn en post
+3430	Bibliografiske poster
+3431	Ingen stedsangivelse
+3432	Stedsangivelse
+3433	Verdi for stedsangivelse
+3434	Side
+3435	Kapittel
+3436	Seksjon
+3437	Avsnitt
+3438	Bind
+3439	Koble
+3440	Henvisningsteksten «{0}» i {1}. Teksten skrives ikke om.
+3441	utgave {0}
+3442	Ingen henvisninger er koblet i dette prosjektet.
+3443	Koble fra
+3444	Henvisninger i utvalget
+3445	Henvisninger i dette dokumentet
+3446	Alle henvisninger i boken
+3447	Koble fra
+3448	Bare koblingene til poster i biblioteket fjernes. Henvisningsteksten, litteraturlisten, notene, ID-ene og postene forblir som de er.
+3449	Henvisningskoblinger som fjernes: {0}.
+3450	Fjernede henvisningskoblinger: {0}; teksten er uendret.
+3451	Poster det er henvist til, i rekkefølge
+3452	Prefiks
+3453	Suffiks
+3454	Utelat forfatter
+3455	Flytt opp
+3456	Flytt ned
+3457	Fjern
+3458	Legg til
+3459	Det er ikke én enkelt koblet henvisning i utvalget. Merk den, eller koble teksten med Koble eksisterende.
+3460	«{0}» er oppdatert; teksten er uendret. Poster det er henvist til: {1}.
+3461	Ved skrivemerket i {0}. Henvisningen gjengis på språket i teksten, «{1}».
+3462	Merket tekst: «{0}»
+3463	Merket tekst
+3464	Behold den, og legg til henvisningen ved skrivemerket
+3465	Erstatt den med henvisningen
+3466	Legg til en post for å se henvisningen.
+3467	Sett inn
+3468	Skrivemerket, utkastet eller biblioteket ble endret mens henvisningen ble laget. Ingenting ble satt inn; legg den til på nytt.
+3469	Utvalget, utkastet eller biblioteket ble endret. Merk henvisningen på nytt for å koble den.
+3470	Henvisningen «{0}» er satt inn i {1}.
+3471	Postene i prosjektets eget bibliotek. Ingenting leses fra et bibliotek på nettet. Dobbeltklikk går til stedet som henviser til posten.
+3472	Poster: {0} · henvist til: {1} · ikke henvist til: {2} · henvisninger: {3} · steder ikke funnet: {4}
+3473	Kilder
+3474	Steder som henviser til kilden
+3475	{0}. {1} – «{2}»
+3476	{0} · {1} {2}
+3477	{0} – «{1}» – {2}
+3478	henvisningsteksten finnes ikke lenger i boken
+3479	henvisningsteksten kan ikke lenger skilles fra lik tekst i nærheten
+3480	henvisningsteksten er endret
+3481	Gå til henvisning
+3482	Åpnet henvisningen i {0}.
+3483	Henvisningen ble ikke funnet i den gjeldende teksten. Kontroller kilden og eventuelle ventende endringer.
+3484	Det er ikke henvist til denne kilden i revisjonen.
+3485	Søk i kildene
+3486	Fra {0}, bibliotek {1}
+3487	Henvisninger: {0}
+3488	Ikke henvist til
+3489	Leser kildene i prosjektet…
+3490	Ingen kilde passer til søket.
+3491	Henvis til denne kilden…
+3492	Rediger henvisning…
+3493	Fjerner koblingen mellom henvisningen og kilden. Teksten i boken forblir den samme.
+3494	Litteraturliste
+3495	Den genererte litteraturlisten står i {0}.
+3496	Boken har ingen generert litteraturliste.
+3497	Gå til litteraturlisten
+3498	Åpnet litteraturlisten i {0}.
+3499	Hent referansemarkører fra tekstlaget i skanningen, sammenlign hver av dem med den skannede siden, og verifiser eller rett den. Observerte og utledede etiketter er ubekreftet til du verifiserer dem; selve skanningen blir bare lest.
+3500	Referansesystem
+3501	Definer først et system for skanningen: et navn og prefikset som er trykt foran numrene (A, B), eller ikke noe prefiks for utgavens trykte sidetall.
+3502	Navn på systemet
+3503	Markørprefiks
+3504	Definer system
+3505	Importer fra skanning
+3506	Verifiser
+3507	Rett etikett
+3508	Legg til på denne skannede siden
+3509	Etikett
+3510	Vis i skanning og tekst
+3511	Koordinater
+3512	Valgt koordinat
+3513	Koordinater: {0}; observert: {1}, utledet: {2}, verifisert: {3}, uten opphav: {4} · usikre: {5} · ikke plassert: {6}
+3514	observert
+3515	utledet
+3516	verifisert
+3517	uten opphav
+3518	PDF-side {0}
+3519	trykt {0}
+3520	ingen trykt side lest
+3521	ingen skannet side
+3522	fra en annen skanning
+3523	lest som «{0}»
+3524	også lest som {0}
+3525	etiketten er gjentatt
+3526	{0}: «{1}»
+3527	ikke plassert i teksten
+3528	plassen i teksten er tapt
+3529	Importert fra {0}: lagt til: {1}, allerede hentet: {2}, stemmer med eksisterende steder: {3}, i konflikt med dem: {4}, ikke plassert: {5}.
+3530	Etiketter i dette systemet kan ikke skilles fra vanlige tall i skanningen; legg dem til på de skannede sidene.
+3531	Skanningen har ikke noe tekstlag å lese markører fra; legg til etiketter på de skannede sidene.
+3532	{0} er verifisert mot skanningen.
+3533	{0} er rettet og verifisert.
+3534	{0} er lagt til på PDF-side {1}.
+3535	Systemet {0} er definert.
+3536	«{0}» er ikke en etikett i dette systemet.
+3537	{0} vises på PDF-side {1}.
+3538	Boken, skanningen eller referansesystemene ble endret; ingenting ble vist.
+3539	Finn en kanonisk referanse som A51, B75, 514a eller A51–53 i referansesystemene i dette prosjektet. Stedsangivelsene kommer bare fra teksten: Omflyting, skrifter, zoom, lesevisningen og utskriftsprofilen endrer dem ikke, og de er verken bokens kildesidemarkører eller genererte sidetall for utskrift. Kopier det merkede sitatet med stedsangivelsen, eller eksporter en EPUB-kopi som viser referansene i ett system.
+3540	System
+3541	Alle systemer
+3542	Stedsangivelse
+3543	Finn
+3544	Resultater
+3545	Vis i teksten
+3546	Sitat
+3547	Kopier sitat
+3548	Vis referansene ved skrivemerket i statuslinjen
+3549	Valget for statuslinjen ble ikke lagret: Dette prosjektet har innstillinger for referansevisning fra en nyere versjon av BookProof.
+3550	Vis referanseetikettene ved siden av teksten i Kode og Utforming
+3551	Valget om å vise etiketter ved siden av teksten ble ikke lagret: Dette prosjektet har innstillinger for referansevisning fra en nyere versjon av BookProof.
+3552	Skriv også systemet som sidelisten i EPUB-en (bare pagineringen i én kildeutgave)
+3553	Eksporter EPUB med referanser…
+3554	Ingen av de valgte referansesystemene leser «{0}» som en etikett eller et område.
+3555	Funnet: {0}, flertydige: {1}, ufullstendige: {2}, ikke plassert: {3}, mangler: {4}.
+3556	{0} · {1} · funnet ved «{2}» i {3}
+3557	{0} · {1} · flertydig: {2} ved «{3}» i {4}
+3558	{0} · {1} · ufullstendig område: {2} ved «{3}» i {4}
+3559	{0} · {1} · kjent, men ikke plassert i teksten ({2})
+3560	{0} · {1} · ingen koordinat har denne etiketten
+3561	Ved utvalget: {0}
+3562	Ingen referansekoordinat omfatter utvalget.
+3563	Definer først et referansesystem i Kildekoordinater.
+3564	Boken eller referansesystemene ble endret mens stedsangivelsene var åpne. Åpne dem på nytt.
+3565	Viser {0} i {1}.
+3566	«{0}» ({1})
+3567	Merk tekst i revisjonen før du åpner stedsangivelsene, for å sitere den med stedsangivelse.
+3568	{0} er gjentatt eller usikker i systemet; kontroller den før du henviser til den.
+3569	Ingen koordinat i {0} omfatter utvalget.
+3570	Ingen av de valgte systemene har en koordinat som omfatter utvalget, så det finnes ingen stedsangivelse å kopiere.
+3571	Kopierte {0}
+3572	En EPUB-kopi er eksportert med referansemarkører fra {1}: {0}, av dem i sidelisten: {2}. Prosjektet og revisjonen er uendret.
+3573	Markører som allerede finnes i boken, og som er beholdt og ikke skrevet på nytt: {0}.
+3574	Utelatte koordinater uten plass i teksten: {0}; gjentatte eller usikre etiketter uten sidesemantikk: {1}; markører som står i begynnelsen av elementet sitt: {2}.
+3575	Boken har allerede en sideliste eller sidemarkører, som er beholdt; referansene er bare lesbare markører.
+3576	{0} er kanonisk for verket og ikke pagineringen i én utgave, så det ble ikke skrevet noen sideliste.
+3577	Boken har ikke noe navigasjonsdokument, så det ble ikke skrevet noen sideliste.
+3578	Sammenlign en kanonisk referanse som 1094a1 eller A19 i revisjonen, originalen og skanningen. Like etiketter i ett system svarer direkte til hverandre; et annet system nås bare gjennom samsvar du har bekreftet, aldri gjennom lignende tekst. Treff som mangler, er gjentatt, usikre, én-til-mange eller i konflikt, føres opp og gjettes ikke. Når et treff vises, flyttes bare ruten til kilden det gjelder.
+3579	Kilder som skal sammenlignes
+3580	Skanning
+3581	Sammenlign
+3582	Velg minst én kilde å sammenligne.
+3583	Nøyaktige: {0}, flertydige: {1}, ufullstendige: {2}, ikke plassert: {3}, mangler: {4}, i konflikt: {5}.
+3584	Én stedsangivelse svarer til flere i: {0}; velg stedet.
+3585	«{0}» er ikke en stedsangivelse i det valgte systemet.
+3586	Registrert: {0} svarer til {1}. Angre fjerner det.
+3587	Fjernet samsvaret {0} = {1}. Angre gjenoppretter det.
+3588	{0} ({1})
+3589	samme etikett
+3590	bekreftet samsvar: {0}
+3591	ikke oppgitt grunnlag
+3592	(omfatter mer eller mindre enn den sammenlignede stedsangivelsen)
+3593	ved «{0}» i {1}
+3594	på de skannede sidene {0}–{1}
+3595	på skannet side {0}
+3596	nøyaktig {0}
+3597	i konflikt med den sammenlignede stedsangivelsen, funnet {0}
+3598	flertydig: steder: {0}, ingen valgt
+3599	ufullstendig: en av områdets grenser er ikke plassert
+3600	kjent, men ikke plassert i denne kilden

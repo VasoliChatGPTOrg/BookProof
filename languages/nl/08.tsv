@@ -1,0 +1,300 @@
+2101	De XPath-expressie “{0}” berekent een getal, tekst of waarheidswaarde in plaats van elementen te selecteren.
+2102	“{0}” is geen geldige XPath 1.0-expressie.
+2103	Een XPath-expressie mag ten hoogste {0} tekens bevatten.
+2104	De XPath-expressie “{0}” roept “{1}” aan, en dat is geen functie van XPath 1.0.
+2105	De XPath-expressie “{0}” komt overeen met meer dan {1} elementen in één document of {2} in het boek. Maak de expressie beperkter voordat de uitvoer die gebruikt.
+2106	De XPath-expressie “{0}” test meer dan {1} verschillende reguliere expressies. Maak de expressie beperkter voordat de uitvoer die gebruikt.
+2107	De XPath-expressie “{0}” geeft “{1}” met de vlaggen “{2}” door aan re:test, en dat is geen reguliere expressie met de vlaggen g en i.
+2108	De XPath-expressie “{0}” is gestopt: de uitvoering van de reguliere expressie “{1}” duurde langer dan {2} ms bij één tekst.
+2109	De XPath-expressie “{0}” gebruikt het voorvoegsel “{1}”, dat niet is gedefinieerd. De gedefinieerde voorvoegsels zijn {2}.
+2110	De XPath-expressie “{0}” selecteert tekst, attributen of andere knooppunten die geen elementen zijn.
+2111	De XPath-expressie “{0}” gebruikt de variabele “{1}”; structuurdetectie kent geen variabelen.
+2112	Kies een .zip-bestand voor de afdrukdiagnose.
+2113	Kies een .pdf-bestand voor de afdruk.
+2114	Kies een .bpprint-bestand voor het afdrukprofiel.
+2115	Kies een .txt-bestand voor het afdrukrapport.
+2116	De vervangende omslagafbeelding “{0}” bestaat niet. De afdruk gebruikt de eigen omslag van het boek.
+2117	De vervangende omslagafbeelding “{0}” is niet met een absoluut pad opgegeven. De afdruk gebruikt de eigen omslag van het boek.
+2118	De vervangende omslagafbeelding “{0}” is geen PNG-, JPEG-, GIF- of WebP-afbeelding. De afdruk gebruikt de eigen omslag van het boek.
+2119	De vervangende omslagafbeelding “{0}” is groter dan {1} MB. De afdruk gebruikt de eigen omslag van het boek.
+2120	De vervangende omslagafbeelding “{0}” kan niet worden gelezen. De afdruk gebruikt de eigen omslag van het boek.
+2121	Afdrukdiagnose van BookProof met de tekst van het boek.\nDe persoon die deze bestanden heeft opgeslagen, heeft ervoor gekozen de tekst van het boek op te nemen: de bevindingen, het rapport en de bewaarde tussenstappen bevatten wat er in het boek staat. Deel ze alleen waar het boek mag worden gedeeld.\n
+2122	Afdrukdiagnose van BookProof zonder de tekst van het boek.\nDeze bestanden bevatten de afdrukinstellingen, de controles van de geschreven PDF, de lettertypen, paginakaders en afbeeldingen ervan en de soorten bevindingen. Instellingen met vrije tekst, de toelichting bij bevindingen, documentpaden en de tekst en attribuutwaarden van de bewaarde tussenstappen zijn weggelaten of vervangen door hun lengte tussen haakjes.\n
+2123	De lettertypefamilie “{0}” is niet geïnstalleerd en het boek bevat die niet. De afdruk gebruikt een vervangend lettertype.
+2124	De licentie van het lettertype “{0}” staat insluiten niet toe (OS/2 fsType {1}).
+2125	De licentie van het lettertype “{0}” staat alleen toe dat het hele lettertype wordt ingesloten (OS/2 fsType {1}), en de PDF sluit lettertypen alleen als subset in.
+2126	De licentie van het lettertype “{0}” staat alleen toe dat bitmaps worden ingesloten (OS/2 fsType {1}), en de PDF sluit contouren in.
+2127	Het bestand is geen OPF-pakketdocument.
+2128	Het OPF-bestand vermeldt geen metadata die een afdruk gebruikt.
+2129	CSS alleen voor afdrukken, regel {0}: @import wordt niet gebruikt, omdat CSS alleen voor afdrukken geen ander stijlblad laadt.
+2130	De CSS alleen voor afdrukken bevat een blok, tekenreeks, opmerking of haakje dat niet wordt gesloten; niets ervan wordt gebruikt.
+2131	CSS alleen voor afdrukken, regel {0}: “{1}” wordt niet gebruikt, omdat CSS alleen voor afdrukken geen bestanden aanroept.
+2132	CSS alleen voor afdrukken, regel {0}: {1} wordt niet gebruikt. CSS alleen voor afdrukken accepteert stijlregels, @media, @supports en @page.
+2133	CSS alleen voor afdrukken, regel {0}: “{1}” wordt niet gebruikt, omdat dit een script kan uitvoeren of de waarde achter een escape verbergt.
+2134	De CSS alleen voor afdrukken is langer dan {0} tekens; niets ervan wordt gebruikt.
+2135	Paginanummerschema, regel {0}: “{1}” is geen uitlijning; schrijf center, outside of inside.
+2136	Paginanummerschema, regel {0}: “{1}” is geen label van een eerste pagina: schrijf none, een getal tot en met {2} of een Romeins cijfer tot en met {3}, eventueel na een voorvoegsel; een voorvoegsel vóór een Romeins cijfer eindigt niet op een letter.
+2137	Paginanummerschema, regel {0}: “{1}” is geen paginabereik: fysieke pagina’s tellen van 1 tot en met {2} en een bereik kan niet eindigen voordat het begint.
+2138	Paginanummerschema, regel {0}: de pagina’s {1} zijn al door een eerdere regel genummerd; dit bereik wordt niet toegepast.
+2139	Paginanummerschema, regel {0}: “{1}” is geen paginabereik, variant van een kop- of voettekst of uitlijning; dit wordt niet toegepast.
+2140	Paginanummerschema, regel {0}: “{1}” herhaalt wat een eerdere regel al bepaalt; dit wordt niet toegepast.
+2141	Het paginanummerschema bevat meer dan {0} opdrachten; de opdrachten daarna worden niet toegepast.
+2142	Het profiel vermeldt PDF/UA-1, maar het bestand claimt dat niet.
+2143	{0} × {1} mm
+2144	Het bestand claimt {0}, maar is daarmee in strijd: {1}
+2145	Het profiel vermeldt {0}, maar het bestand claimt {1}.
+2146	Het bestand claimt {0}. De claim komt van de afdrukengine en is hier alleen op de bovenstaande vereisten gecontroleerd; geen onafhankelijk validatieprogramma zoals veraPDF heeft dit bestand gecontroleerd.
+2147	Figuren zonder alternatieve tekst in het getagde bestand: {0}; de afbeeldingen van het boek hebben een beschrijvende alternatieve tekst nodig.
+2148	Het lettertype {0} is niet in het bestand ingesloten; een viewer of printer vervangt het door een eigen lettertype.
+2149	Lettertypen in het bestand: {0}, ingesloten: {1}, als subset: {2}: {3}.
+2150	Koppen in het getagde bestand die een niveau overslaan: {0}.
+2151	Een afbeelding op pagina {0} wordt afgedrukt met {1} ppi ({2} × {3} px op {4} × {5} mm), minder dan de {6} ppi die het profiel vermeldt: de afbeelding van het boek heeft te weinig pixels.
+2152	Geplaatste afbeeldingen in het bestand: {0}; de laagste resolutie is {1} ppi; van afbeeldingen die kleiner worden geplaatst dan hun aantal pixels, wordt de resolutie aangepast naar {2}.
+2153	niets: ze blijven zoals ze in het boek staan
+2154	het vraagt viewers niet de titel weer te geven.
+2155	niet elk lettertype is ingesloten.
+2156	het vermeldt geen taal.
+2157	het geeft niet aan dat de inhoud is gemarkeerd.
+2158	het vermeldt geen uitvoerintentie.
+2159	het heeft geen structuurboom.
+2160	het heeft geen XMP-metadata.
+2161	Het profiel vermeldt een afloop van {0} mm, maar het bestand heeft geen afloopkader: de pagina’s eindigen op de snijlijn.
+2162	geen
+2163	geen conformiteit
+2164	Het profiel vraagt om een getagde PDF, maar het bestand heeft geen structuurboom.
+2165	Pagina’s in het bestand: {0}; mediakader {1}, snijkader {2}, afloopkader {3}.
+2166	Pagina {0} van het bestand is {1}; het profiel vermeldt {2} × {3} mm.
+2167	Tabellen zonder kopcel in het getagde bestand: {0}.
+2168	Het bestand is getagd; structuurelementen: {0} ({1}).
+2169	De ingesloten omslag moet een geldige bestandsnaam hebben en een ondersteunde afbeelding van ten hoogste 1 MiB zijn.
+2170	De publicatiedatum “{0}” is geen datum zoals 2026-05-01. De PDF vermeldt geen publicatiedatum.
+2171	De geselecteerde pagina’s zijn niet opgegeven. Vermeld ze in het aangepaste paginabereik, bijvoorbeeld 5-9, 12 of 20-, of kies alle pagina’s.
+2172	“{0}” in het aangepaste paginabereik geeft geen pagina’s aan. Vermeld paginanummers en bereiken, bijvoorbeeld 5-9, 12 of 20-.
+2173	Het aangepaste paginabereik “{0}” bevat geen pagina van deze afdruk. De laatste pagina is {1}.
+2174	Het aangepaste paginabereik “{0}” gaat voorbij de laatste pagina, {1}. De uitvoer eindigt met die pagina.
+2175	De waardering “{0}” is geen aantal sterren van 0 tot en met {1}. De PDF vermeldt geen waardering.
+2176	Het profiel laat de omslag weg; daarom wordt de vervangende omslagafbeelding niet afgedrukt.
+2177	Het boek heeft een eigen omslagpagina en het profiel geeft daaraan de voorkeur; daarom wordt de vervangende omslagafbeelding niet afgedrukt. Schakel “Voorkeur voor bronomslag” uit om de vervanging af te drukken.
+2178	Het profiel genereert een titelpagina in plaats van de omslag; daarom wordt de vervangende omslagafbeelding niet afgedrukt.
+2179	Onbekende afdrukinstelling: {0}
+2180	De afdrukinstelling “{0}” accepteert de waarde {1} niet.
+2181	“{0}” in de lijst met te verwijderen CSS-eigenschappen is geen eigenschapsnaam en wordt genegeerd.
+2182	Beschrijving
+2183	ISBN
+2184	Taal
+2185	Publicatiedatum
+2186	Uitgever
+2187	Reeks
+2188	De zijden van een aangepast papierformaat moeten tussen {0} mm en {1} mm lang zijn.
+2189	De afdrukdiagnose moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2190	De afdruk heeft geen pagina’s om te schrijven.
+2191	De geschreven PDF kan niet worden teruggelezen om de inhoud te controleren.
+2192	De PDF moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2193	Het bestand is geen BookProof-afdrukprofiel.
+2194	Het bestand met het afdrukprofiel is groter dan {0} tekens.
+2195	Het afdrukprofiel moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2196	Een afdrukprofiel moet een naam van ten hoogste {0} tekens hebben.
+2197	De transformatieregels van het afdrukprofiel zijn ongeldig.
+2198	Het afdrukrapport moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.
+2199	Er kunnen niet meer dan {0} afdrukprofielen worden bewaard.
+2200	Bestanden met afdrukprofielen van versie {0} worden niet ondersteund.
+2201	Elke aangepaste marge moet tussen 0 en {0} micrometer liggen.
+2202	Deze computer heeft geen afdrukservice.
+2203	De printer heeft de afdruk niet geaccepteerd: {0}
+2204	De printer reageert niet.
+2205	De browser heeft de afdruk niet weergegeven. Sta deze pagina toe tabbladen te openen, of gebruik PDF exporteren en druk het bestand af.
+2206	{0} · {1} × {2} px bij {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, geen vast scherm
+2208	{0} ({1})
+2209	Verplaatsen
+2210	Ook wel {0} genoemd.
+2211	De zijden van uw eigen formaat kunnen {0:0.###} tot {1:0.###} {2} lang zijn.
+2212	Geen papierformaat komt overeen met “{0}”. De afmetingen kunnen hieronder worden getypt.
+2213	Zoek op A5, JIS, ANSI, envelop, afmetingen…
+2214	{0} · catalogus
+2215	Aangepast {0}
+2216	Architectuur (ARCH)
+2217	Boekformaten
+2218	Canada (CAN/CGSB)
+2219	Kaarten
+2220	China (GB/T 148)
+2221	Enveloppen (C-reeks, DL)
+2222	ISO A-reeks
+2223	ISO B-reeks
+2224	ISO onafgesneden papier (RA, SRA)
+2225	Japan (JIS B-reeks)
+2226	Noord-Amerika
+2227	Fotoafdrukken
+2228	Zweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	handelsgebruik
+2232	envelop
+2233	historisch
+2234	onafgesneden
+2235	Aangepaste afmetingen…
+2236	Meer papierformaten…
+2237	Formaat gebruiken
+2238	×
+2239	Aangepaste hoogte
+2240	Aangepaste breedte
+2241	Favoriet papier
+2242	Papierformaat
+2243	Papier zoeken op naam, norm of formaat
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Een handelsgebruik, geen norm: drukkers kunnen het op iets andere afmetingen snijden.
+2247	Uw eigen afmetingen.
+2248	{0}, een ingetrokken norm. {1} beschrijft het formaat nog steeds.
+2249	{0}, een geldende norm.
+2250	{0}, een ingetrokken norm.
+2251	Een envelop, geen pagina van een boek.
+2252	Onafgesneden papier, na het drukken op een kleiner formaat gesneden.
+2253	Toegevoegd voor de afdruk
+2254	Voorbereide uitvoer
+2255	Bron
+2256	In de werkruimte vergelijken
+2257	gewijzigde blokken: {0}
+2258	Als u een wijziging selecteert, wordt de pagina ervan weergegeven. Enter of een dubbelklik opent de bron in de EPUB.
+2259	Wijziging
+2260	Weggelaten uit de afdruk
+2261	Voor de afdruk is geen blok van het boek gewijzigd. Typografie en pagina-instellingen zijn op de pagina’s te zien.
+2262	Alleen in de afdruk; de EPUB blijft zoals die is
+2263	p. {0}
+2264	De wijzigingen worden vermeld zodra de hele afdruk is voorbereid.
+2265	{0}. Bron: {1} Voorbereide uitvoer: {2}
+2266	[vaste spaties: {0}]
+2267	Structuur
+2268	Stijl
+2269	Voor de afdruk gewijzigde blokken van het boek: {0}. De EPUB blijft zoals die is.
+2270	Tekst
+2271	Wijzigingen door voorbereiding
+2272	2 per vel
+2273	Ware grootte
+2274	Alle pagina’s
+2275	ASCII (met verlies)
+2276	Op eigen plaats
+2277	Begin
+2278	Aan de bindzijde
+2279	Boektitel
+2280	Boekje
+2281	Beide
+2282	Onder aan pagina
+2283	Gecentreerd
+2284	Hoofdstuktitel
+2285	cicero
+2286	cm
+2287	Doorlopend
+2288	Huidige pagina
+2289	Aangepast
+2290	Opgegeven / automatisch
+2291	Gedetailleerd
+2292	apparaat-px
+2293	didot
+2294	Einde
+2295	Einde van boek
+2296	Einde van hoofdstuk
+2297	Passend op vel
+2298	XPath-regels afdwingen
+2299	Uit koppen genereren
+2300	Gegenereerde titelpagina
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Uitgevuld
+2305	Liggend
+2306	Links
+2307	Lange zijde
+2308	Handmatig
+2309	mm
+2310	N per vel
+2311	Geen
+2312	Normaal
+2313	Uit
+2314	Weglaten
+2315	Pagina-einde
+2316	Paginanummer
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Per hoofdstuk opnieuw
+2323	Eenvoudige leestekens
+2324	Staand
+2325	Behouden
+2326	pt
+2327	Recto
+2328	Rechts
+2329	Lijn
+2330	Selectie
+2331	Opeenvolgend
+2332	Servisch cyrillisch → Latijn
+2333	Korte zijde
+2334	Katern van 16
+2335	Katern van 32
+2336	Aangepast katern
+2337	Typografische leestekens
+2338	Zoals in het boek
+2339	Bron / bestaand
+2340	Bovenaan
+2341	Tracering
+2342	Bestaande gebruiken
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Ware grootte
+2350	Transformatieregel toevoegen
+2351	Geavanceerde PDF-instellingen
+2352	Afdrukuitlijning: gecentreerd
+2353	Afdrukuitlijning: uitgevuld
+2354	Afdrukuitlijning: links
+2355	Afdrukuitlijning: rechts
+2356	Alle transformatieregels
+2357	Bindzijde
+2358	Afloop en printermarges
+2359	Lange woorden afbreken
+2360	Kolomafstand
+2361	Kolommen
+2362	Voor en na
+2363	Wijzigingen door voorbereiding vergelijken
+2364	Gedrukte inhoudsopgave
+2365	Conversierapport
+2366	Exemplaren
+2367	Omslag afdrukken
+2368	Omslagmodus
+2369	Snijtekens
+2370	Afdruk-CSS
+2371	Afbreekstreepjes verwijderen
+2372	Hoofdstukken detecteren
+2373	Koppen detecteren
+2374	Conversiediagnose
+2375	Afdrukken
+2376	Dubbelzijdig
+2377	PDF exporteren
+2378	Valse marges verwijderen
+2379	Stijlen filteren
+2380	Eerste afbeelding en alternatieve tekst
+2381	Eersteregelinspringing in afdruk
+2382	Hele pagina
+2383	Afdruklettertype
+2384	Afdruktekens vergroten
+2385	Lettertypeschaal, families en insluiting
+2386	Afdruktekens verkleinen
+2387	Tekengrootte in afdruk
+2388	Lopende voettekst
+2389	Voetnoten afdrukken
+2390	Rugmarge
+2391	Lopende koptekst
+2392	Heuristische verwerking
+2393	Heuristische verwerking inschakelen
+2394	Woordafbreking
+2395	Inslagschema
+2396	Gedrukte index
+2397	Invoercodering
+2398	Wijzigingen door voorbereiding bekijken
+2399	Inspector voor afdrukinstellingen
+2400	Bijeenhouden

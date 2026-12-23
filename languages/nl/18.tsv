@@ -1,0 +1,300 @@
+5101	Taal van geselecteerd element…
+5102	Open een EPUB om te beginnen
+5103	Het beeldmerk van BookProof heeft geen vectorpad.
+5104	Het beeldmerk van BookProof moet de canonieke viewBox van 24 eenheden gebruiken.
+5105	De Servische interfacecatalogus ontbreekt in deze build.
+5106	{0} · {1}\n\nDit document heeft een niet-toegepast concept. Project opslaan omvat alle open concepten. Verwerpen geldt alleen voor dit concept. Sluiten verwijdert het boekbestand nooit uit de EPUB.
+5107	Deze bevinding beschrijft vastgelegde inhoud; de bron ervan heeft een openstaand concept. Pas dat concept toe of verwerp het en voer Validatie uit, of gebruik de huidige syntaxisdiagnose van de bron.
+5108	Onverwerkt object dat geen Exception is: {0}
+5109	UTF-8
+5110	UTF-8 bij Toepassen
+5111	Validatieprofiel gewijzigd · validatie en Exporteren gebruiken het · sla het project op om het te behouden
+5112	Validatie: {0}
+5113	Wacht op de huidige hulpmiddel- of documentbewerking.
+5114	XHTML
+5115	Het systeemklembord is niet beschikbaar.
+5116	Deze opdracht is niet beschikbaar voor de geselecteerde bron.
+5117	Vervangen…
+5118	De afbeelding kan niet worden gedecodeerd.
+5119	Hulptekens, alleen in de weergave: · spatie, → tab, ° vaste spatie, ¬ zacht afbreekstreepje, ↵ regeleinde, ¶ alinea-einde. Bij kopiëren en exporteren blijft de originele tekst behouden.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Interfacetaal: {0} · de open werkruimte gebruikt die nu · de taal van het boek is ongewijzigd
+5123	Tag wijzigen
+5124	Tekstlettertype
+5125	Openen…
+5126	Geannuleerd · de werkruimte heeft geen nieuwe resultaten tot de volgende vernieuwing
+5127	Vergelijken en indelen…
+5128	Valideren…
+5129	PDF-pagina weergeven…
+5130	Zoeken…
+5131	de interfaceactie
+5132	Overal zoeken (tweemaal Shift); alleen opdrachten: {0}
+5133	Tekent de eigen gedrukte paginamarkeringen (doc-pagebreak) van het boek met hun paginalabels. BookProof verzint nooit pagina-einden: een boek zonder markeringen toont er geen.
+5134	macOS heeft deze niet-ondertekende kopie van BookProof in quarantaine geplaatst. Als u de bron ervan vertrouwt, wilt u dan toestaan dat alleen deze kopie wordt geopend? [y/N]
+5135	Voer BookProof.sh uit in Terminal om deze gedownloade kopie te beoordelen en toe te staan voordat u die opent.
+5136	Starten van BookProof geannuleerd.
+5137	macOS kon deze kopie van BookProof niet toestaan. Controleer of u de map ervan kunt wijzigen en voer BookProof.sh opnieuw uit.
+5138	De integriteitscontrole van de bestanden in het BookProof-pakket is mislukt. Bekijk de details hierboven en download daarna een nieuwe kopie van de officiële GitHub-release en pak die uit.
+5139	Thema van toepassing
+5140	Categorie
+5141	{0} {1}
+5142	Validatiebevindingen per categorie: {0}
+5143	Validatieproblemen van elke categorie weergeven
+5144	Alleen validatieproblemen in {0} weergeven
+5145	Validatie geannuleerd · het laatste voltooide resultaat blijft behouden
+5146	Concepten ({0})
+5147	Venster minimaliseren
+5148	Venster maximaliseren of herstellen
+5149	Venster sluiten
+5150	Taal: {0}
+5151	Lint
+5152	Geen tekst geselecteerd
+5153	Onderstreept tekst die direct is opgemaakt, met een style-attribuut of een gegenereerde opmaakklasse, in tegenstelling tot tekst die alleen benoemde stijlen overneemt. De markeringen komen nooit in het boek.
+5154	Markeert de tekst die tussen de vergeleken boeken verschilt. Als u de markeringen uitschakelt, blijven de vergelijking, de filters en de geselecteerde wijziging behouden; de markeringen komen nooit in het boek.
+5155	{0} uit het project verwijderen?
+5156	Records bijwerken vanuit Zotero
+5157	Regelhoogte
+5158	Kies een origineel boek of een PDF om de revisie mee te vergelijken
+5159	Bewerken
+5160	Vergelijken
+5161	Lezen
+5162	Afdrukken / Zetwerk
+5163	Structuur
+5164	Beoordelen / Taalcontrole
+5165	Publiceren
+5166	Stijlen / Typografie
+5167	Referenties / Onderzoek
+5168	Toegankelijkheid
+5169	Automatisering
+5170	Werkruimteontwerper
+5171	Werkruimte {0}
+5172	De werkruimte {0} is al geopend.
+5173	Zoeken toont de plaatsen waar de Revisie {0} noemt: {1}.
+5174	Ongeldige of dubbele zoekcategorie {0}.
+5175	Ongeldige of dubbele registratie van het toepassingsmenu voor {0}.
+5176	Ongeldige of dubbele lintregistratie voor {0}.
+5177	De werkruimteregistratie voor {0} ontbreekt, is dubbel of is ongeldig.
+5178	Er is al een werkruimte bewaard met de naam {0} of met dezelfde identiteit. Wilt u die vervangen, of beide behouden onder een genummerde naam?
+5179	Vervangen
+5180	Beide behouden
+5181	Bied XHTML-namen, attributen, klassen, ID’s en koppelingen aan tijdens het typen van een tag. Er wordt niets ingevoegd tot u een suggestie kiest; met {0}+spatiebalk vraagt u altijd suggesties op.
+5182	Eerste keer starten op macOS: voer BookProof.sh uit in Terminal. Deze build heeft geen ondertekening met een Apple Developer ID en is niet genotariseerd. macOS kan een niet-ondertekende gedownloade app als beschadigd omschrijven. Het startprogramma controleert alle toepassingsbestanden in het pakket en vraagt daarna of de quarantaine van alleen deze BookProof.app mag worden opgeheven. Keur alleen een download goed waarvan u de bron vertrouwt. Na goedkeuring kunt u BookProof.app normaal openen.
+5183	Profiel
+5184	Pagina-instelling
+5185	Bindwijze
+5186	Kolommen
+5187	Voorbeeld
+5188	Instellingen
+5189	Lettertypen
+5190	Uitlijning
+5191	Afstand
+5192	Tekstverloop
+5193	CSS en stijlen
+5194	Tekst
+5195	Heuristiek
+5196	Structuur
+5197	Transformeren
+5198	Beoordelen
+5199	Omslag
+5200	Inhoud en index
+5201	Kop- en voetteksten
+5202	Uitvoer
+5203	Vel en bindwijze
+5204	Uitvoerbereik
+5205	Preflight
+5206	Afdrukken
+5207	Kies een vervangende omslagafbeelding
+5208	Afdrukvoorbeeld
+5209	Deze editie bevat geen hulpmiddelen voor referenties.
+5210	Deze editie bevat Zotero niet.
+5211	Ongeldige of dubbele paneelregistratie voor {0}.
+5212	Dit paneel is niet geïnstalleerd in deze editie.
+5213	Edities vergelijken
+5214	Bibliografische bibliotheek importeren
+5215	Vindplaatsen van referenties
+5216	Gebruikte bronnen
+5217	Citaties en bibliografie vernieuwen
+5218	Broncoördinaten
+5219	Zotero-verbinding
+5220	Verbinding met Zotero-web-API
+5221	De interfacecatalogus {0} heeft geen tekst in {1}
+5222	EPUB 2 vereist dat de spine naar een NCX-item in het manifest verwijst.
+5223	De NCX van EPUB 2 moet een navigatieoverzicht met ten minste één item bevatten.
+5224	EPUB 2 ondersteunt deze XHTML-elementen niet: {0}.
+5225	EPUB 3 vereist precies één manifestitem met de eigenschap nav.
+5226	Het navigatiedocument van EPUB 3 moet een navigatie-element toc bevatten.
+5227	Voor deze EPUB-regels is een geldig OPF-pakket nodig.
+5228	De geselecteerde regels vereisen pakketversie {0}. Gevonden: {1}.
+5229	Geïmporteerde stijlbladen moeten apart worden beoordeeld; geneste bestanden worden niet opgehaald.
+5230	Een CSS-URL wijst naar een plaats buiten het boek.
+5231	{0}: bekijk content- en counter-regels los van de tekstuele vergelijking.
+5232	Metadata: {0}
+5233	Gewijzigd
+5234	Geen koppeling terug naar deze verwijzing.
+5235	Ontbrekende href
+5236	(geen ID)
+5237	De pagina kan niet via een ID worden gekoppeld.
+5238	Voeg aria-label of title toe aan de paginamarkering.
+5239	NOOT IN ORIGINEEL\n{0}\n\nNOOT IN REVISIE\n{1}
+5240	Metadata van pakket
+5241	{0} · controleer de positie van de markering
+5242	{0}: markeringen: {1}. Onderscheiden op document en ID.
+5243	Verbroken voetnootverwijzing
+5244	Verbroken interne koppeling
+5245	CSS verbergt inhoud
+5246	CSS-import
+5247	CSS-parsering
+5248	Dubbele ID
+5249	Compatibiliteit van EPUB-inhoud
+5250	EPUB-navigatie
+5251	Versie van EPUB-pakket
+5252	Gebeurtenis-handler
+5253	Uitvoerbare URL
+5254	Extern CSS-bestand
+5255	Extern bestand
+5256	Voetnoot toegevoegd
+5257	Context van voetnootanker gewijzigd
+5258	Voetnootteksten
+5259	Voetnootlabel gewijzigd
+5260	Voetnoot verplaatst
+5261	Voetnoot naar de lopende tekst verplaatst
+5262	Voetnoot uit de lopende tekst verplaatst
+5263	Voetnootverwijzingen
+5264	Voetnoot verwijderd
+5265	Voetnoottekst gewijzigd
+5266	Gegenereerde CSS-inhoud
+5267	Verborgen inhoud
+5268	Import
+5269	Inline-stijl
+5270	Terugverwijzing van voetnoot ontbreekt
+5271	Ontbrekend stijlblad
+5272	Paginacontext gewijzigd
+5273	Pagina-ID ontbreekt
+5274	Paginalabel gewijzigd
+5275	Paginalabel ontbreekt
+5276	Doel in paginalijst is geen paginamarkering
+5277	Paginamarkering toegevoegd
+5278	Paginamarkering verwijderd
+5279	Herhaald paginalabel
+5280	Niet-goedgekeurd attribuut
+5281	Niet-goedgekeurde klasse
+5282	Niet-goedgekeurde CSS-eigenschap
+5283	Niet-goedgekeurd element
+5284	Niet-goedgekeurde metadata
+5285	Voetnoot zonder verwijzing
+5286	VOOR\n{0}\n\nNA\n{1}
+5287	Hele boek
+5288	Ongeldig profiel.
+5289	Het actieve validatieprofiel staat de gekopieerde inline-opmaak niet toe.
+5290	{0} en nog {1}
+5291	Het actieve validatieprofiel staat {0} niet toe. Bewerk de concepten of wijzig het profiel uitdrukkelijk; de concepten zijn behouden.
+5292	Het toepassen van deze concepten zou {0} veroorzaken. Corrigeer de concepten; ze zijn behouden en het boek is ongewijzigd.
+5293	In het validatieprofiel ontbreekt {0}.
+5294	De gekopieerde inline-opmaak bevat een niet-ondersteund opmaakkenmerk.
+5295	Elke vervangingsrij heeft precies drie door tabs gescheiden kolommen nodig.
+5296	Het woord {0} heeft tegenstrijdige vervangingen voor {1}.
+5297	Teken op een alinea om inkt toe te voegen.
+5298	Voer een geldige taal, één bronwoord en een bruikbare vervanging in.
+5299	Woorden die aan elkaar worden gebonden, mogen niet leeg zijn en geen witruimte bevatten.
+5300	Voer een niet-lege term met letters in.
+5301	De instellingen voor typografische correctie zijn ongeldig.
+5302	Voer een niet-leeg letterlijk patroon en een geldige vervanging in, in de vorm oud => nieuw.
+5303	De bevinding biedt deze vervanging niet aan.
+5304	Selecteer eerst de tekst die u wilt annoteren.
+5305	Selecteer uitdrukkelijk ten minste één correctie voordat u het voorbeeld bekijkt.
+5306	Kies een geldige taaltag voor correcties van aanhalingstekens, woordbinding of OCR.
+5307	De opslag voor aanmeldingsgegevens van het systeem heeft het verzoek geweigerd of niet kunnen uitvoeren.
+5308	De opslag voor aanmeldingsgegevens van het systeem heeft niet op tijd geantwoord.
+5309	Een naam voor aanmeldingsgegevens bestaat uit 1 tot 64 ASCII-letters, cijfers, koppeltekens, onderstrepingstekens of punten.
+5310	Dit systeem biedt geen veilige opslag voor aanmeldingsgegevens, dus het geheim is niet bewaard.
+5311	De referentiebibliotheek antwoordde in een vorm die BookProof niet leest.
+5312	De referentiebibliotheek op de desktop wordt alleen vanaf deze computer gelezen.
+5313	De toepassing voor de referentiebibliotheek antwoordt niet op deze computer.
+5314	Mijn bibliotheek
+5315	Deze aanbieder biedt die referentiebibliotheek niet aan.
+5316	De Zotero-API-sleutel mag geen enkele bibliotheek lezen.
+5317	Een Zotero-API-sleutel bestaat alleen uit letters en cijfers.
+5318	Zotero heeft de API-sleutel geweigerd. Die wordt niet opnieuw verzonden tot u verbinding maakt met een geldige sleutel.
+5319	Zotero heeft BookProof gevraagd te wachten met een nieuwe aanvraag. Probeer het over een paar minuten opnieuw.
+5320	De Zotero-web-API is niet bereikbaar. Controleer de internetverbinding.
+5321	Verbinden
+5322	Verbinding verbreken
+5323	Opnieuw controleren
+5324	Zotero wordt op deze computer gezocht…
+5325	Zotero is actief en de bibliotheek kan worden gelezen.
+5326	Zotero is niet actief op deze computer.
+5327	Start Zotero 7 of hoger en controleer opnieuw.
+5328	Zotero is actief, maar staat andere toepassingen niet toe de bibliotheek te lezen.
+5329	Open in Zotero de instellingen, kies Geavanceerd, schakel “Allow other applications on this computer to communicate with Zotero” in en controleer opnieuw.
+5330	Deze versie van Zotero antwoordt op een manier die BookProof niet leest.
+5331	Werk Zotero of BookProof bij en controleer opnieuw.
+5332	Iets anders antwoordde op de plaats waar Zotero luistert.
+5333	Sluit het programma dat poort 23119 gebruikt of start Zotero opnieuw, en controleer opnieuw.
+5334	BookProof leest alleen uit Zotero op deze computer en wijzigt uw bibliotheek nooit. Als u de verbinding verbreekt, blijven alle records en citaties die al in een project staan behouden.
+5335	Zotero is verbonden.
+5336	De verbinding met Zotero is verbroken; opgeslagen citaties zijn ongewijzigd.
+5337	Zotero Desktop kan alleen in de desktoptoepassing worden verbonden.
+5338	Bibliotheek
+5339	Collectie
+5340	Alle items
+5341	Zoek op titel, maker, jaar of identificatie
+5342	Meer laden
+5343	Aan project toevoegen
+5344	Aan project toevoegen: {0}
+5345	Weergegeven records: {0} van {1}.
+5346	Zotero antwoordt niet. Weergegeven eerder gelezen records: {0} van {1}.
+5347	Zotero antwoordt niet, en geen eerder gelezen record komt overeen.
+5348	Geen record komt overeen.
+5349	{0} · in project
+5350	Verbind Zotero eerst.
+5351	Zotero antwoordt niet en de bibliotheken zijn nog niet gelezen. Controleer de verbinding.
+5352	Aan het project toegevoegde records: {0}; al aanwezig: {1}; gewijzigd in Zotero en overgelaten aan Records bijwerken vanuit Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero-web
+5355	{0} ({1})
+5356	Zotero heeft de sleutel geweigerd. Weergegeven eerder gelezen records: {0} van {1}.
+5357	Zotero heeft BookProof gevraagd te wachten. Weergegeven eerder gelezen records: {0} van {1}.
+5358	Zotero kan nu niet worden gelezen, en geen eerder gelezen record komt overeen.
+5359	Maak op zotero.org/settings/keys een sleutel die uw bibliotheek en de groepen waaruit u citeert mag lezen, en plak die hier. Schrijftoegang is niet nodig.
+5360	Zotero-API-sleutel
+5361	Een Zotero-API-sleutel bestaat alleen uit letters en cijfers.
+5362	Zotero wordt gevraagd wat deze sleutel mag lezen…
+5363	De Zotero-web-API is verbonden als {0}.
+5364	Zotero heeft deze sleutel geweigerd: hij is onjuist, ingetrokken of mag geen enkele bibliotheek lezen. Hij wordt niet opnieuw verzonden; maak verbinding met een geldige sleutel.
+5365	Zotero heeft BookProof gevraagd te wachten met een nieuwe aanvraag. Eerder gelezen records blijven beschikbaar; vernieuw over een paar minuten.
+5366	De Zotero-web-API is niet bereikbaar. Eerder gelezen records blijven beschikbaar; vernieuw wanneer de verbinding terug is.
+5367	De Zotero-web-API antwoordde op een manier die BookProof niet leest.
+5368	De Zotero-web-API is niet verbonden.
+5369	Sleutel op dit apparaat onthouden
+5370	Dit apparaat biedt BookProof geen veilige opslag voor aanmeldingsgegevens, dus de sleutel wordt niet onthouden: hij wordt alleen bewaard tot BookProof sluit en nooit naar schijf geschreven.
+5371	Een onthouden sleutel wordt in de veilige opslag voor aanmeldingsgegevens van dit systeem (Referentiebeheer, Sleutelhanger of Secret Service) bewaard tot u de verbinding verbreekt, en wordt alleen naar Zotero verzonden wanneer u vernieuwt. Anders wordt de sleutel alleen bewaard tot BookProof sluit.
+5372	In deze sessie antwoordt geen Secret Service (zoals GNOME Keyring of KWallet) via secret-tool, dus de sleutel wordt niet onthouden: hij wordt alleen bewaard tot BookProof sluit en nooit naar schijf geschreven.
+5373	BookProof leest alleen uw Zotero-bibliotheken. Het verzendt nooit boektekst en wijzigt uw bibliotheek nooit. Als u de verbinding verbreekt, wordt de sleutel verwijderd en blijven alle records en citaties die al in een project staan behouden.
+5374	Op dit apparaat is een sleutel voor de Zotero-web-API onthouden. Vernieuw om er verbinding mee te maken.
+5375	De sleutel wordt op dit apparaat onthouden tot u de verbinding verbreekt.
+5376	De opslag voor aanmeldingsgegevens van het systeem weigerde de sleutel te bewaren, dus die wordt niet onthouden en blijft alleen behouden tot BookProof sluit.
+5377	De opslag voor aanmeldingsgegevens van het systeem weigerde de onthouden sleutel te geven, dus er is niets naar Zotero verzonden. Sta toegang toe en vernieuw opnieuw, of maak verbinding met een sleutel.
+5378	De verbinding met de Zotero-web-API is verbroken, maar de opslag voor aanmeldingsgegevens van het systeem weigerde de sleutel te verwijderen. BookProof gebruikt die niet meer; verwijder daar het item “{0}”.
+5379	De verbinding met de Zotero-web-API is verbroken en de sleutel is verwijderd; opgeslagen citaties zijn ongewijzigd.
+5380	Er is geen sleutel voor de Zotero-web-API opgeslagen. Maak verbinding met een sleutel.
+5381	Verbind eerst de Zotero-web-API.
+5382	De Zotero-web-API kan alleen in de desktoptoepassing worden verbonden.
+5383	Het project heeft geen records die uit Zotero zijn gelezen.
+5384	Gewijzigd in Zotero: {0}; ongewijzigd: {1}; niet meer in de bibliotheek: {2}; niet gelezen: {3}. Bijwerken vervangt alleen de gewijzigde records, als één stap voor Ongedaan maken, en laat de andere zoals ze zijn opgeslagen.
+5385	Projectrecords
+5386	Bijwerken
+5387	Bijwerken: {0}
+5388	gewijzigd in Zotero: {0}
+5389	ongewijzigd
+5390	niet meer in de Zotero-bibliotheek; het opgeslagen record blijft
+5391	niet gelezen omdat de bibliotheek niet kon worden gelezen; het opgeslagen record blijft
+5392	Uit Zotero bijgewerkte records: {0}; daar niet meer aanwezig: {1}, niet gelezen: {2}, beide behouden zoals opgeslagen. Vernieuwen maakt de citaties opnieuw op.
+5393	type
+5394	titel
+5395	datum
+5396	editie
+5397	taal
+5398	container
+5399	makers
+5400	versie

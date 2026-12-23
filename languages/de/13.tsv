@@ -1,0 +1,300 @@
+3601	kein Treffer in dieser Quelle
+3602	{0} · {1} · {2}: {3}
+3603	Entsprechung
+3604	Bestätigen Sie, dass die verglichene Fundstelle der ausgewählten Zeile dieselbe Textstelle bezeichnet wie eine Fundstelle eines anderen Schemas des Werks, und nennen Sie die geprüfte Grundlage. Eine Fundstelle aus dem Schema eines anderen Werks wird als Parallelstelle erfasst und getrennt aufgeführt.
+3605	Entsprechendes Schema
+3606	Entsprechende Fundstelle
+3607	Grundlage (Konkordanz, Ausgabe, Seite)
+3608	Entsprechung bestätigen
+3609	Entsprechung entfernen
+3610	Im zugehörigen Bereich anzeigen
+3611	In jeder Quelle anzeigen
+3612	Wählen Sie zuerst eine Zeile des Vergleichs aus.
+3613	Das Projekt wurde geändert, während der Ausgabenvergleich geöffnet war. Öffnen Sie ihn erneut.
+3614	{0} wurde seit dem Vergleich geändert und blieb unverändert stehen.
+3615	{0} wird nicht angezeigt; blenden Sie den Bereich ein, um den Treffer zu sehen.
+3616	{0} hat dort einen ausstehenden Entwurf; wenden Sie ihn zuerst an oder verwerfen Sie ihn.
+3617	{0} wird in {1} angezeigt.
+3618	Das aktive Validierungsprofil lässt das Element span und das ID-Attribut nicht zu, die eine Zitation benötigt.
+3619	Das aktive Validierungsprofil lässt die Auszeichnung nicht zu, die eine Zitation in einem Anmerkungsstil benötigt: die Elemente a, aside, p und span mit den Attributen id, href, epub:type, role und xmlns:epub.
+3620	Das Buch enthält das erzeugte Literaturverzeichnis bereits in {0}, und ein Buch enthält nur eines. Bearbeiten oder entfernen Sie es, bevor Sie ein weiteres erzeugen.
+3621	Dieses Dokument enthält das erzeugte Literaturverzeichnis bereits, und ein Buch enthält nur eines. Bearbeiten oder entfernen Sie es, bevor Sie ein weiteres erzeugen.
+3622	Ein Literaturverzeichnis steht zwischen Blöcken oder an einer Absatzgrenze, nicht in einer Überschrift, einer Liste, einer Tabelle oder einem Inline-Element.
+3623	Das Buch hat keine aufgelösten Zitationen und keine ausdrücklich aufgenommenen Datensätze. Verknüpfen Sie eine Zitation oder wählen Sie Datensätze in den Einstellungen des Literaturverzeichnisses aus.
+3624	Der Stil gibt jeden zitierten Datensatz als leeren Eintrag aus, daher wurde kein Literaturverzeichnis eingefügt. Vervollständigen Sie die Metadaten der Datensätze oder wählen Sie einen anderen Stil.
+3625	Setzen Sie den Textcursor an die Stelle für das Literaturverzeichnis, statt Text auszuwählen.
+3626	Dieses Dokument schreibt XHTML mit einem Namensraumpräfix; das Literaturverzeichnis kann nur in ein Dokument eingefügt werden, das den Standardnamensraum von XHTML verwendet.
+3627	Das Buch hat kein bearbeitbares Spine-Dokument, das das Literaturverzeichnis aufnehmen könnte.
+3628	Der Zitierstil „{0}“ definiert kein Literaturverzeichnis. Wählen Sie einen Stil mit Literaturverzeichnis.
+3629	Setzen Sie den Textcursor in den Text eines Absatzes oder eines anderen Textblocks, außerhalb von Tags und Links, um eine Zitation hinzuzufügen.
+3630	Der Textcursor steht im Text einer anderen Zitation. Setzen Sie ihn vor oder hinter diese Zitation.
+3631	Dieses Dokument gehört nicht zur Lesereihenfolge (Spine) des Buches, daher würde eine Zitation darin weder nummeriert noch im Literaturverzeichnis aufgeführt. Fügen Sie die Zitation in einem Spine-Dokument hinzu.
+3632	Wenden Sie den Entwurf von {0} an oder verwerfen Sie ihn, bevor Sie die Zitationen aktualisieren; die Aktualisierung schreibt dieses Dokument neu.
+3633	Das Buch hat keine Zitationen in der Lesereihenfolge und kein erzeugtes Literaturverzeichnis, daher gibt es nichts zu aktualisieren. Fügen Sie zuerst Zitationen hinzu oder verknüpfen Sie sie.
+3634	Das Buch oder seine Zitationen wurden nach der Vorschau der Aktualisierung geändert. Aktualisieren Sie erneut, um die jetzigen Änderungen zu prüfen.
+3635	Der Zitierstil gibt für diese Datensätze keinen Text aus. Wählen Sie andere Datensätze oder ergänzen Sie deren Metadaten.
+3636	Nur eine Auswahl innerhalb eines Absatzes, die ganze Inline-Elemente ohne IDs und keinen Zitationstext enthält, kann ersetzt werden. Fügen Sie die Zitation stattdessen am Textcursor hinzu.
+3637	Der Zitierstil „{0}“ des Projekts ist in diesem BookProof nicht verfügbar. Wählen Sie einen anderen Stil; der Zitationstext im Buch ist unverändert.
+3638	Der importierte Zitierstil „{0}“ des Projekts kann nicht gelesen werden: {1} Wählen Sie einen anderen Stil; der Zitationstext im Buch ist unverändert.
+3639	Um die Zitationen eindeutig zu machen, sind mehr als {0} Ausgaben von Zitationen nötig.
+3640	Der Zitierstil oder das Gebietsschema hat mehr als {0} Elemente oder verschachtelt sie tiefer als {1} Ebenen.
+3641	Die bibliografischen Daten enthalten die Eintrags-ID „{0}“ mehrmals.
+3642	„{0}“ ergibt mit diesem Stil eine leere Ausgabe, weil die Metadaten fehlen.
+3643	Kein Zitations-Gebietsschema passt zur Sprache: {0}.
+3644	Kein Zitations-Gebietsschema definiert den Begriff „{0}“; er ergibt keine Ausgabe.
+3645	Eine Zitation verweist auf „{0}“, das in den bibliografischen Daten fehlt; es wird ausgelassen.
+3646	Zeile {1}: Das Stilattribut „{0}“ wird nicht unterstützt und hat keine Wirkung.
+3647	Zeile {1}: Das Stilelement „{0}“ wird nicht unterstützt und ergibt keine Ausgabe.
+3648	Zeile {1}: Die Stileinstellung „{0}“ wird nicht unterstützt; es gilt der Standard.
+3649	Weitere, nicht aufgeführte Zitationsbefunde: {0}.
+3650	Die bibliografischen Daten sind kein gültiges CSL-JSON, oder ein Eintrag hat keine ID.
+3651	Die bibliografischen Daten sind größer als {0} Bytes.
+3652	Das Zitations-Gebietsschema ist keine wohlgeformte CSL-Gebietsschemadatei.
+3653	Das Zitations-Gebietsschema ist länger als {0} Zeichen.
+3654	Der Zitierstil benötigt mehr als {0} Ausgabeschritte für eine Zitation oder einen Eintrag.
+3655	Dies ist ein abhängiger Zitierstil. Installieren Sie den übergeordneten Stil ({0}) und wählen Sie diesen aus.
+3656	Der Zitierstil ruft Makros rekursiv oder tiefer als {0} Ebenen auf.
+3657	Der Zitierstil ist kein wohlgeformter CSL-1.0-Stil.
+3658	Der Zitierstil ist länger als {0} Zeichen.
+3659	Der Zitierstil ruft das Makro „{0}“ auf, das er nicht definiert.
+3660	Die CSL-Version „{0}“ wird nicht unterstützt; wählen Sie einen CSL-1.0-Stil.
+3661	Mehr als {0} zitierte Einträge können nicht auf einmal ausgegeben werden.
+3662	Mehr als {0} bibliografische Einträge können nicht auf einmal ausgegeben werden.
+3663	{0} wird bei „{1}“ auf der PDF-Seite {2} hinzugefügt.
+3664	Aus den Marken des Buches importiert: hinzugefügt: {0}, bereits erfasst: {1}, stimmen mit vorhandenen Stellen überein: {2}, widersprechen ihnen: {3}, nicht zugeordnet: {4}, keine Bezeichnungen des Schemas: {5}.
+3665	Bereiche, die ohne ihr Ende hinzugefügt wurden, weil es nicht verankert werden konnte: {0}.
+3666	Verweismarken, die andere Schemas nennen ({1}): {0}.
+3667	Dieser Text ist nicht geladen.
+3668	Setzen Sie den Textcursor in den Text eines Dokuments der Lesereihenfolge, nicht in ein Tag.
+3669	In diesem Dokument folgt kein Text auf den Textcursor.
+3670	Der Text nach dem Textcursor steht in keinem Element mit einer ID; geben Sie dem Absatz zuerst eine ID.
+3671	Die ID des Elements am Textcursor kommt mehrfach vor, daher kann die Stelle nicht verankert werden.
+3672	Bezeichnungen an derselben Stelle
+3673	Ausgewähltes Paar bestätigen
+3674	An dieser Stelle steht keine andere Bezeichnung
+3675	Parallelstelle zwischen Werken bestätigen
+3676	Parallelstelle entfernen
+3677	Erfasst: {0} ist eine Parallelstelle zu {1} in einem anderen Werk. „Rückgängig“ entfernt sie.
+3678	Parallelstelle zwischen {0} und {1} entfernt. „Rückgängig“ stellt sie wieder her.
+3679	{0} · Parallelstelle zu {1} in {2}: {3}
+3680	{0} = {1} (dieselbe Stelle)
+3681	Diese Bezeichnungen stehen nicht mehr an einer Stelle, oder die Entsprechung ist bereits erfasst.
+3682	Beide Bezeichnungen stehen an derselben Stelle im Text.
+3683	Rechteck auf der Scanseite erfasst
+3684	Mit OCR gelesene Seiten ohne Textebene: {0}; nicht lesbar: {1}.
+3685	Tesseract OCR ist nicht installiert, daher können Seiten ohne Textebene nicht gelesen werden.
+3686	OCR-Sprachen für Seiten ohne Textebene (Tesseract-Codes, etwa deu+lat)
+3687	„{0}“ ist keine Liste von Tesseract-Sprachcodes wie deu+lat; es wurde nichts importiert.
+3688	Tesseract hat keine trainierten Daten für diese OCR-Sprachen: {0}. Installieren Sie die Daten, oder ändern oder leeren Sie die OCR-Sprachen; es wurde nichts importiert.
+3689	Es sind keine OCR-Sprachen angegeben, daher wurden Seiten ohne Textebene nicht gelesen.
+3690	Am Textcursor hinzufügen
+3691	Marken der Revision importieren
+3692	Marken des Originals importieren
+3693	Setzen Sie den Textcursor in Code oder Design in den Text eines Dokuments, und öffnen Sie dann die Quellkoordinaten erneut.
+3694	im Original
+3695	Geben Sie für das Literaturverzeichnis eine Überschrift mit höchstens {0} Zeichen ein.
+3696	Die Überschrift des Literaturverzeichnisses darf keine Zeichen enthalten, die in XHTML ungültig sind.
+3697	Wählen Sie mindestens einen Datensatz aus der Literaturbibliothek des Projekts aus.
+3698	Dieser Text ist bereits mit denselben Datensätzen verknüpft.
+3699	Der ausgewählte Zitationsbereich stimmt nicht mehr mit der Revision überein. Wählen Sie ihn erneut aus.
+3700	Wenden Sie die Bearbeitungen am Dokument der Zitation an oder verwerfen Sie sie, bevor Sie deren Anker ändern.
+3701	Die Zitationsbibliothek wurde geändert. Öffnen Sie sie erneut und versuchen Sie es noch einmal.
+3702	Die Zitationsbibliothek enthält ungültige oder nicht unterstützte Datensätze oder Anker.
+3703	Die Referenzsysteme enthalten ungültige oder nicht unterstützte Werke, Quellen, Schemas, Bezeichnungen oder Koordinaten.
+3704	Die Referenzsysteme des Projekts sind bei {0} fehlerhaft aufgebaut.
+3705	Der Text einer Referenzkoordinate stimmt nicht mehr mit der Revision überein. Wählen Sie ihn erneut aus.
+3706	Wenden Sie die Bearbeitungen am Dokument einer Referenzkoordinate an oder verwerfen Sie sie, bevor Sie deren Anker ändern.
+3707	Vergleichen Sie einen bis {0} verschiedene Textzeugen.
+3708	Diese Entsprechung ist bereits erfasst.
+3709	Eine Entsprechung verbindet Ausgaben eines Werks. Wählen Sie eine Fundstelle aus einem Schema desselben Werks.
+3710	Eine Entsprechung verbindet Fundstellen zweier verschiedener Schemas. Gleiche Bezeichnungen eines Schemas bezeichnen ohnehin dieselbe Textstelle.
+3711	Wählen Sie eine Datei im Format BibTeX (.bib), RIS (.ris) oder CSL-JSON (.json).
+3712	Die Literaturdatei enthält fehlerhafte Daten oder ist nicht in UTF-8 codiert.
+3713	Die Bezeichnung lässt sich in diesem Referenzschema nicht schreiben.
+3714	Das ausgewählte Dokument hat einen ausstehenden Entwurf. Wenden Sie ihn vor dem Zitieren an oder verwerfen Sie ihn, damit die Fundstelle den zitierten Text beschreibt.
+3715	Das Schema kann nicht definiert werden: Sein Name muss reiner Text sein, und sein Präfix muss die Bezeichnungen lesbar lassen.
+3716	Das Referenzschema ist nicht mehr definiert. Öffnen Sie die Quellkoordinaten erneut und versuchen Sie es noch einmal.
+3717	Das Referenzschema ist in diesem Projekt nicht mehr definiert.
+3718	Die Referenzsysteme wurden geändert. Öffnen Sie sie erneut und versuchen Sie es noch einmal.
+3719	Wählen Sie den Zitationstext innerhalb eines Absatzes aus, ohne ein Tag zu zerteilen.
+3720	Wählen Sie den zu zitierenden Text in einem Revisionsdokument der Lesereihenfolge aus, ohne ein Tag zu zerteilen.
+3721	Die Referenzsysteme des Projekts verwenden die Formatversion {0}; dieses BookProof liest Version {1}. Öffnen Sie das Projekt in einem neueren BookProof.
+3722	Eine Parallelstelle verbindet Textstellen zweier verschiedener Werke. Bestätigen Sie für zwei Schemas eines Werks stattdessen eine Entsprechung.
+3723	Der bestätigte Prüfstapel wurde geändert. Rufen Sie die Vorschau seines jetzigen Umfangs erneut auf.
+3724	Wählen Sie eine Quelltextdatei für diesen Prüfstapel aus.
+3725	Öffnen Sie ein Original und eine Revision, bevor Sie eine Änderung prüfen.
+3726	Die Sitzung wurde während der Korrektur des Unterschieds geändert. Ihre jetzige Arbeit bleibt erhalten; vergleichen Sie erneut.
+3727	Diese Änderung reicht über XHTML-Dokumentgrenzen hinweg. Bearbeiten Sie die betroffenen Dokumente einzeln.
+3728	Diese Änderung ist veraltet; vergleichen Sie erneut.
+3729	Diese Änderung betrifft nur erzeugte Blocktrenner. Bearbeiten Sie stattdessen den umgebenden Text.
+3730	Diese Revisionsentscheidungen annehmen
+3731	+
+3732	Alle Arten
+3733	Alle
+3734	Hinzugefügt
+3735	Fußnoten
+3736	Möglicherweise fehlende Wörter
+3737	Gedruckte Seitenumbrüche
+3738	Absatzstruktur
+3739	Zeichensetzung
+3740	Semantische Struktur
+3741	Stil
+3742	Text
+3743	Geändert
+3744	Der zugeordnete Text hat verschiedene Block-Tags. Die semantische Rolle wurde geändert; die Absicht des Autors muss noch geprüft werden.
+3745	Der eingebettete CSS-Quelltext unterscheidet sich in derselben Ressource. Die berechnete Darstellung kann gleichwertig sein.
+3746	Eine Fußnote der Revision hat kein Gegenstück in den Anmerkungen oder im Fließtext des Originals. Die automatische Zuordnung muss geprüft werden.
+3747	Eine Fußnote des Originals hat kein Gegenstück in den Anmerkungen oder im Fließtext der Revision. Die automatische Zuordnung muss geprüft werden.
+3748	Eine Fußnote wurde innerhalb ihrer Datei oder in eine andere Datei verschoben; ihr Gegenstück wird über Text und Verweis gefunden, und jede Textänderung darin wird hier angezeigt. Die automatische Zuordnung muss geprüft werden.
+3749	Eine Fußnote des Originals steht im Fließtext der Revision. Die automatische Zuordnung muss geprüft werden.
+3750	Fließtext des Originals ist in der Revision eine Fußnote. Die automatische Zuordnung muss geprüft werden.
+3751	Der Verweis auf eine zugeordnete Fußnote steht in anderem Text.
+3752	Der Verweis auf eine zugeordnete Fußnote hat eine andere Nummer oder Bezeichnung.
+3753	Der Text einer zugeordneten Fußnote unterscheidet sich.
+3754	Semantische Tags, Sprache, Rollen oder Linkziele unterscheiden sich im zugeordneten Text. Ihre Entsprechung und Bedeutung müssen geprüft werden.
+3755	Die Ausdehnung von Fett, Kursiv, Hochgestellt oder Tiefgestellt unterscheidet sich in identischem zugeordnetem Text.
+3756	Die Revision hat einen gedruckten Seitenumbruch ohne Gegenstück im Original. Die automatische Zuordnung muss geprüft werden.
+3757	Ein gedruckter Seitenumbruch des Originals hat kein Gegenstück in der Revision. Die automatische Zuordnung muss geprüft werden.
+3758	Ein zugeordneter gedruckter Seitenumbruch steht in anderem Text: Der Umbruch wurde verschoben.
+3759	Ein zugeordneter gedruckter Seitenumbruch hat eine andere Seitenbezeichnung.
+3760	Absätze wurden zusammengeführt: Zugeordneter Text überschreitet innerhalb eines Absatzes der Revision eine Absatzgrenze des Originals. Eine bloße Ressourcengrenze zählt nicht.
+3761	Ein Absatz wurde geteilt: Zugeordneter Text überschreitet innerhalb eines Absatzes des Originals eine Absatzgrenze der Revision. Eine bloße Ressourcengrenze zählt nicht.
+3762	In diesem Änderungsblock unterscheidet sich nur die Zeichensetzung. Welche Fassung richtig ist, geht daraus nicht hervor.
+3763	Die Prüfung der Anmerkungen oder Metadaten hat einen Unterschied gefunden. Die automatische Zuordnung und ihre Bedeutung müssen geprüft werden.
+3764	Klassen oder Inline-Stil-Deklarationen unterscheiden sich im zugeordneten Text. Ihre berechnete Darstellung kann gleichwertig sein.
+3765	Der CSS-Quelltext unterscheidet sich. Die berechnete Darstellung kann gleichwertig sein.
+3766	Der Text unterscheidet sich. Ursache und Richtigkeit müssen geprüft werden.
+3767	Wörter kommen nur auf einer Seite des Vergleichs vor. Eine mögliche Auslassung ist ein automatischer Vorschlag; auch eine absichtliche Ergänzung oder Streichung ist möglich.
+3768	{0} · {1}
+3769	{0} · {1} Änderungen
+3770	{0} · {1} Änderung
+3771	 · Zeile {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevision: {1}
+3774	Änderungsübersicht. {0}
+3775	Wählen Sie eine Marke aus, um eine Änderung zu finden.
+3776	Keine sichtbaren Änderungen in der Übersicht.
+3777	Oben: Original. Unten: Revision. Gefüllte Marken decken geänderten Text ab; hohle Marken sind Anker von Einfügungen oder Löschungen. Umrisse verbinden die ausgewählte Änderung. Diagonale Marken sind geprüft. Ein Klick auf eine Spur wählt die nächstgelegene sichtbare Änderung aus. Die Pfeiltasten gehen in der Reihenfolge des Vergleichs weiter; Pos1/Ende springt zur ersten/letzten Änderung; die Eingabetaste kehrt zur ausgewählten Änderung zurück. Dicht stehende Marken können sich überdecken; die Tastatur erreicht jede sichtbare Änderung. Ausstehende Entwürfe sind ausgeschlossen.
+3778	{0} / {1} · {2}
+3779	Änderung {0} von {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
+3780	 · Seite {0}
+3781	{0} · {1} ¶ {2}
+3782	Prüfung ausstehend
+3783	Entfernt
+3784	Geprüft
+3785	Übersprungen
+3786	Änderungsart
+3787	Beobachteter Unterschied
+3788	Vorschlag – Prüfung erforderlich
+3789	Änderungsarten und Belege
+3790	Schreibgeschützte Übersicht der Belege aus den übernommenen Quelltexten. Möglicherweise fehlende Wörter müssen geprüft werden. Änderungen an Inline-Formatierung und CSS-Quelltext belegen keinen sichtbaren Fehler. Absatzbelege lassen Dateigrenzen außer Acht. Text und Struktur folgen dem ausgewählten Vergleichsumfang; Befunde zu Seiten, Anmerkungen und Metadaten sind ebenfalls enthalten. Ausstehende Entwürfe sind ausgeschlossen.
+3791	Beobachtungen: {0} · Textumfang: {1}
+3792	Unbekannte Ressource
+3793	Der Vergleich beschreibt die jetzigen übernommenen Quelltexte.
+3794	Der Vergleich beschreibt übernommene Quelltexte; Entwürfe der Revision stehen aus und wurden nicht verglichen.
+3795	 · übernommen / Entwürfe ausstehend
+3796	Der übernommene Quelltext wurde geändert. Der Vergleich ändert sich beim Aktualisieren.
+3797	 · veraltet
+3798	Inline
+3799	24 Änderungen
+3800	8 von 24 geprüft
+3801	8 geprüft
+3802	Haupttext
+3803	Haupttext + Fußnoten
+3804	Nächste Änderung
+3805	Nächste Datei
+3806	Kein Textanker
+3807	Keine Beobachtungen dieser Art.
+3808	Originalverweis öffnen
+3809	Originalquelltext öffnen
+3810	Revisionsverweis öffnen
+3811	Revisionsquelltext öffnen
+3812	Ausstehend
+3813	Kursivstil
+3814	Fehlendes Wort
+3815	OCR-Korrektur
+3816	Absatzumbruch
+3817	Zeichensetzung
+3818	Vorherige Änderung
+3819	Vorherige Datei
+3820	−
+3821	Auf den Originaltext zurückgesetzt: {0}; dort gibt es keinen Unterschied mehr
+3822	Wiederhergestellt
+3823	Sichtbare Änderungsblöcke: {0}; neue Entscheidungen: {1}; bereits geprüft: {2}; Dateien: {3}; ausgeschlossene Änderungsblöcke: {4}.
+3824	Ausgeschlossene ausstehende Quelltextentwürfe: {0}. „Rückgängig“ folgt den Regeln des gemeinsamen Verlaufs von Entwürfen und Revision.
+3825	{0} · sichtbare Änderungsblöcke: {1} · neue Entscheidungen: {2}
+3826	Dateien in diesem Stapel
+3827	Nur Änderungsblöcke in den aufgeführten Dateien, die den jetzigen Filtern der Änderungen entsprechen, sind enthalten. Dieser Umfang hängt nicht vom sichtbaren Ausschnitt des Editors ab. „Annehmen“ behält den Text der Revision und erfasst die Entscheidungen, ohne Quelltext zu kopieren. Der ganze Stapel ist ein übernommener Schritt; „Rückgängig“ nimmt nur dessen Entscheidungen zurück und lässt spätere Entscheidungen außerhalb des Stapels bestehen.
+3828	Umfang: nur die in der Liste „Änderungen“ ausgewählten Änderungen, die die jetzigen Filter anzeigen.
+3829	Umfang: sichtbare Änderungsblöcke, die in {0} verankert sind. Die Revision bleibt erhalten.
+3830	Vorschau der Revisionsentscheidungen im Stapel
+3831	Umfang: die Liste „Änderungen“ nach den jetzigen Filtern, über alle aufgeführten Dateien.
+3832	Prüfung des ganzen Buches
+3833	Prüffilter
+3834	Geprüft
+3835	Geprüft: {0}
+3836	{0} von {1} geprüft
+3837	Änderungen suchen…
+3838	Nebeneinander
+3839	Übersprungen
+3840	Änderung {0} von {1} · Datei {2} von {3}
+3841	Vergleicht die übernommenen XHTML- und CSS-Quelltexte Zeile für Zeile, getrennt vom Textvergleich. Dateien werden über den Pfad einander zugeordnet, Dokumente mit verschiedenen Namen nach der Lesereihenfolge. Zeilennummern gelten für die jeweilige Seite des Vergleichs.
+3842	{0} · Änderungen: {1}
+3843	Geänderte Datei
+3844	Diese Datei hat keine geänderten Zeilen.
+3845	Quelltextvergleich
+3846	{0} (nur in der Revision)
+3847	{0} → {1}
+3848	{0} (nur im Original)
+3849	Änderungen: {0} von {1}{2}
+3850	Änderung {0} · {1} · {2}
+3851	Korrektur
+3852	Übernommene Änderungsarten werden ausgewertet…
+3853	Der Vergleich wurde geändert. Öffnen Sie die Änderungsarten erneut, bevor Sie navigieren.
+3854	Vergleichsinhalt: {0} · übernommene Quelltexte
+3855	Vergleichsoptionen
+3856	Vergleichsinhalt: {0}. Leerraum ignorieren: {1}. Bedingte Trennzeichen ignorieren: {2}. Verborgener Text: {3}. Übernommene Quelltexte; ausstehende Entwürfe werden nicht verglichen. „Aktuelles HTML“ / „Ganzes EPUB“ steuert nur die Dokumentansicht.
+3857	Vergleichsoptionen aktualisiert · übernommene Quelltexte · Entwürfe bleiben erhalten
+3858	 · Benutzerdefiniert
+3859	Textunterschiede vergleichen jetzt {0}; übernommene Quelltexte und Entwürfe bleiben erhalten.
+3860	Zeichen
+3861	Wörter
+3862	Ausgeschlossen
+3863	Fußnoten/Endnoten
+3864	Änderungen nach Datei gruppieren
+3865	Bedingte Trennzeichen ignorieren
+3866	Bedingte Trennzeichen (U+00AD) beim Textvergleich ignorieren. Gewöhnliche Bindestriche werden weiterhin verglichen. Bedingte Trennzeichen im Quelltext bleiben erhalten.
+3867	Leerraum ignorieren
+3868	Semantische Textteile ohne den Leerraum vergleichen. Wortgrenzen, Groß- und Kleinschreibung, Zeichensetzung und Zahlen werden weiterhin verglichen. Buchtext und exportierter Leerraum ändern sich nicht.
+3869	Verborgenen Text einbeziehen
+3870	Text einbeziehen, den unterstützte CSS- und HTML-Sichtbarkeitsregeln verbergen. Skripte und Stilcode bleiben ausgeschlossen; Ressourcen werden nie ausgeführt oder abgerufen.
+3871	Einbezogen
+3872	Optionen · Gesamter Text
+3873	Optionen · Anmerkungen
+3874	Semantischer Text
+3875	Quelltextunterschiede
+3876	Textinhalt
+3877	Öffnen Sie ein Original und eine Revision, um Änderungsarten zu untersuchen.
+3878	Die Korrektur wurde auf die Revision angewendet.
+3879	Die Korrektur stimmt mit der Revision überein; das Buch ist unverändert.
+3880	Der Originaltext des Änderungsblocks wurde in der Revision wiederhergestellt.
+3881	Ausgewählte Prüfaktion wird verarbeitet…
+3882	Erfasste Revisionsentscheidungen: {0}; bereits geprüft: {1}. Einmal „Rückgängig“ nimmt die Entscheidungen des Stapels zurück.
+3883	Die Änderungsblöcke der Vorschau sind bereits geprüft. Es wurde kein neuer Rückgängig-Schritt hinzugefügt.
+3884	Prüffilter: {0}; Suche: {1}; Textumfang: {2}.
+3885	keine
+3886	Vergleichsinhalt: {0}. Änderungen in der jetzigen Liste: {1}. Dieser Stapel enthält auch Änderungen, die die Filter der Liste ausblenden.
+3887	Revision beibehalten; die Prüfentscheidung ist erfasst.
+3888	Diese Änderung der Revision ist bereits geprüft.
+3889	Manuell mit der PDF-Seite {0} abgeglichen · {1:yyyy-MM-dd HH:mm} UTC
+3890	Der frühere PDF-Abgleich ist für diese Änderung oder ihren Kontext veraltet. Gleichen Sie nach einem Blick auf den Scan erneut ab.
+3891	{0}: {1}
+3892	Vergleich der übernommenen Quelltexte · Entwürfe der Revision nicht zugeordnet
+3893	Änderung {0} · {1} · Übernommen
+3894	Behält den Text der Revision und kennzeichnet die Änderung als geprüft; in keine Richtung wird etwas kopiert.
+3895	Anwenden und weiter
+3896	Schreibt den korrigierten Text in die Revision und wählt die nächste Änderung aus (Korrektur → Revision); das Original ändert sich nie.
+3897	{0} von {1}
+3898	Änderung {0} von {1} · {2} · {3} · {4}
+3899	Als ausstehend kennzeichnen
+3900	Als geprüft kennzeichnen

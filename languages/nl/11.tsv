@@ -1,0 +1,300 @@
+3001	Het project bevat een dubbel archiefitem: {0}
+3002	Het project bevat een niet-canoniek archiefpad: {0}
+3003	Het project overschrijdt de limiet voor de uitgepakte grootte.
+3004	Het projectmanifest bevat een dubbel veld: {0}
+3005	Het projectmanifest is incompatibel of onjuist gevormd bij {0}. Het project is niet geopend of gewijzigd.
+3006	De paginakoppeling van het project bevat een kalibratieanker met de waarde null. Het project is niet geopend of gewijzigd.
+3007	De beoordelingsstatus van het project ontbreekt of is ongeldig (Options, Profile, Mapping of Reviewed). Het project is niet geopend of gewijzigd.
+3008	Het validatieprofiel van het project is ongeldig: {0} Het project is niet geopend of gewijzigd.
+3009	De projectversie ontbreekt of is ongeldig. BookProof ondersteunt projectversies 1 en 2.
+3010	Projectversie {0} wordt niet ondersteund. Deze BookProof ondersteunt versies 1 en 2. Open het project met een compatibele versie van BookProof; het bestand en de huidige werkruimte zijn ongewijzigd.
+3011	De bron is na het voorbeeld gewijzigd. Open een nieuw voorbeeld voordat u bewerkingen toepast.
+3012	Het origineel is alleen-lezen.
+3013	Het projectmanifest moet een JSON-object zijn.
+3014	De revisie is gewijzigd tijdens het toepassen van concepten; probeer het opnieuw met het huidige boek.
+3015	De revisie moet een EPUB zijn.
+3016	De sessie is gewijzigd tijdens het herstellen van de geschiedenis. Uw huidige werk is behouden.
+3017	Niet-ondersteunde koppelinstellingen voor panelen; veilige standaardwaarden zijn hersteld. Sla een compatibiliteitskopie op.
+3018	Niet-ondersteunde opgeslagen werkruimte-indeling; voor die indeling zijn veilige standaardwaarden hersteld.
+3019	Niet-ondersteunde versie van de werkruimte-instellingen; de standaardweergaven zijn hersteld.
+3020	De werkruimte-instellingen kunnen niet volledig worden hersteld. Sla een compatibiliteitskopie met een andere bestandsnaam op; het oorspronkelijke project moet ongewijzigd blijven.
+3021	AutoCorrectie voor getypte woorden inschakelen
+3022	Ook corrigeren vóór getypte leestekens
+3023	Voer één regel per tekstregel in, met taal, bronwoord en vervanging gescheiden door tabs.
+3024	Deze instellingen gelden voor dit project en voor de expliciete vervangingslijst ervan.
+3025	Hoofdlettergebruik behouden bij overeenkomst met een woord
+3026	Ingebouwde OCR-diagnose
+3027	Er is geen grammaticaprovider beschikbaar voor {0}.
+3028	Beoordeel elke suggestie in de context voordat u onbekende namen of termen bewerkt.
+3029	Geen woorden met gemengd schrift gevonden.
+3030	In dit bereik zijn geen mogelijke OCR-fouten gevonden.
+3031	Er zijn geen opgeslagen of tijdelijke negeerregels voor de taalcontrole.
+3032	{0} · {1} · {2} · {3}
+3033	Beoordeel deze mogelijke OCR-fouten in hun broncontext.
+3034	Schakel de OCR-provider in bij Opties voor taalcontrole om OCR-controles uit te voeren.
+3035	Mogelijk regeleinde door OCR
+3036	Mogelijk lijkend teken uit ander schrift
+3037	Mogelijk dubbele tekst
+3038	Controles in een taalcontrole
+3039	Standaardbereik van controle
+3040	Dit woordenboek bevat die term al voor de geselecteerde taal.
+3041	Te exporteren items: {0}.
+3042	Dit woordenboek heeft geen items om te exporteren.
+3043	Dubbele items in bestand: {0}. Bestaande items: {1}. Nieuwe items: {2}.
+3044	Taal {0} · {1} · items: {2}
+3045	Nieuw item
+3046	Item verwijderen
+3047	Bereik van woordenboek
+3048	Term
+3049	Item opslaan
+3050	Selecteer een negeerregel om de bron ervan te zoeken of de regel te verwijderen.
+3051	{0} · Projectitems: {1} · Persoonlijke items: {2}
+3052	Selecteer de taaltags die in de automatische taalcontrole van dit project moeten worden opgenomen.
+3053	Presentatieligaturen
+3054	OCR-provider
+3055	Spelling en grammatica worden overgeslagen als hun providers niet beschikbaar zijn.
+3056	Woordenboeken van providers zijn alleen-lezen.
+3057	Uitgeschakeld
+3058	{0} · {1}\n{2} → {3}
+3059	Alle talen
+3060	Kies welke diagnoseregels in dit project voor alle talen of voor een bepaalde taal worden uitgevoerd.
+3061	Mogelijke problemen: {0}.
+3062	Geselecteerd bereik controleren
+3063	Deze voorkeuren worden bij het project opgeslagen.
+3064	Alle negeerregels verwijderen
+3065	Geselecteerde negeerregel verwijderen
+3066	Mogelijk herhaalde passages ({0})
+3067	Bevinding sluiten
+3068	{0} · Eerste positie {1} · Herhaalde positie {2}
+3069	Naar eerste exemplaar gaan
+3070	Naar herhaalde passage gaan
+3071	Geen bevindingen van dubbele tekst meer
+3072	AutoCorrectie-opties
+3073	Vervangingslijsten van AutoCorrectie
+3074	Controleren
+3075	Ligaturen in bereik opschonen
+3076	Grammatica
+3077	Woordenboeken beheren
+3078	Negeerlijst beheren
+3079	Talen beheren
+3080	Gemengde alfabetten
+3081	OCR-controles
+3082	OCR-fouten
+3083	Persoonlijk woordenboek
+3084	Projectwoordenboek
+3085	Opties voor taalcontrole
+3086	Regels voor taalcontrole
+3087	Herhaalde tekst
+3088	Alle overeenkomende bevindingen vervangen
+3089	Spelling
+3090	{0} · Schriften {1} · Suggestie {2} · Bronpositie {3}
+3091	Geen betrouwbare vervanging
+3092	Geen spellingwoordenboek voor {0}. Plaats een .bookproofdict-bestand voor die taal in {1}.
+3093	Woordenboeken
+3094	Typografie
+3095	Bevindingen filteren
+3096	Toont alleen de bevindingen waarvan de tekst, de onderbouwing, het bestand of de suggestie deze tekst bevat; vorige en volgende volgen de gefilterde lijst.
+3097	Deze bevinding heeft geen automatische vervanging.
+3098	{0} ({1})
+3099	{0} · teken {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Taal {2}\n{3}\nSuggestie: {4}
+3103	regel {0}, kolom {1}
+3104	{0} · taalcontrole van één boek met woordenboeken en regels; er is geen vergelijkingsboek nodig.
+3105	Voer Controleren uit om de taalproblemen van de huidige revisie te vermelden.
+3106	Geaccepteerd
+3107	Genegeerd
+3108	Suggesties
+3109	Kies de vervanging die op de geselecteerde bevinding en op overeenkomende bevindingen wordt toegepast.
+3110	Geen suggestie van de taalcontrole geselecteerd
+3111	Paneel Taalproblemen
+3112	Onopgelost
+3113	Het persoonlijke woordenboek is gewijzigd. Open het opnieuw voordat u bewerkingen opslaat.
+3114	Problemen
+3115	Toegepaste vervangingen van de taalcontrole: {0}.
+3116	Alle vermelde suggesties accepteren
+3117	Suggestie van taalcontrole vervangen
+3118	Broncontext
+3119	Geselecteerde tekst
+3120	De geïmporteerde vervangingslijst moet UTF-8 zijn.
+3121	Alle vermelde negeerregels voor de taalcontrole verwijderen?
+3122	Deze negeerregel voor de taalcontrole verwijderen? {0}
+3123	Voor deze negeerregel is geen huidige bronlocatie gevonden.
+3124	Woordenboek geëxporteerd naar {0}.
+3125	Geïmporteerde woordenboekitems: {0}.
+3126	Term aan het woordenboek toegevoegd.
+3127	De verwijderde bevindingen kunnen bij de volgende controle weer verschijnen.
+3128	{0} · {1} · {2} · {3}
+3129	Sessie · {0} · {1} bij {2}
+3130	Getypt woord corrigeren
+3131	Kies een doelbestand dat eindigt op .bookproofdict.
+3132	Congruentie van onderwerp en werkwoord in “{0}”. Voorgesteld werkwoord: “{1}”.
+3133	Kies een ondersteund BookProof-woordenboekbestand.
+3134	Kies voor het woordenboek een ander doel dan het project en de invoerbestanden ervan.
+3135	Het woordenboekbestand is leeg of overschrijdt de maximale grootte.
+3136	{0} → {1}
+3137	Selecteer één term binnen één taal.
+3138	“{0}” komt niet voor in het geïnstalleerde spellingwoordenboek.
+3139	Dubbele spatie
+3140	{0}: “{1}” → “{2}”
+3141	Ontbrekende vaste spatie vóór leesteken
+3142	Spatie vóór leesteken
+3143	Geen bevindingen van de taalcontrole komen met dit filter overeen.
+3144	Dit exemplaar wordt in deze sessie genegeerd.
+3145	Overeenkomende bevindingen voor “{0}” in {1} binnen {2} negeren?
+3146	De negeerregel is in dit project opgeslagen.
+3147	Live controle van de gewijzigde bron
+3148	Dit bereik van controles uitsluiten
+3149	Dit bereik is in dit project van de taalcontrole uitgesloten.
+3150	Voor dit bereik geldt weer de overgenomen taalcontrole.
+3151	Overgenomen taalcontrole herstellen
+3152	Selectie van taalcontrole uitsluiten
+3153	De live controle is onderbroken omdat het concept ongeldig is.
+3154	Wachten op geldige tekst van de revisie om te controleren.
+3155	Deze bevinding is al geaccepteerd of genegeerd.
+3156	Het origineel en de PDF zijn alleen-lezen. Ga naar de bevinding in de revisie om die te corrigeren of te negeren.
+3157	Alles negeren
+3158	Eén keer negeren
+3159	Selecteer eerst een bevinding van de taalcontrole.
+3160	Live controle
+3161	Vorig probleem
+3162	Volgend probleem
+3163	Typografiecontroles
+3164	Door taalproblemen navigeren
+3165	Inhoudsopgave
+3166	Omslag
+3167	Auteur
+3168	Concepten
+3169	Identificatie
+3170	Revisie
+3171	Titel
+3172	ongeldige concepten: {0}; herstel of verwerp ze
+3173	vermeld in het navigatiedocument
+3174	ontbreekt
+3175	elke wijziging is toegepast
+3176	gewijzigde concepten: {0}; bij het exporteren worden ze toegepast
+3177	de resultaten beschrijven de vastgelegde revisie, niet de gewijzigde concepten: {0}
+3178	fouten die het exporteren blokkeren: {0}
+3179	actueel, zonder fouten of waarschuwingen
+3180	fouten: {0}; het profiel staat het exporteren toe
+3181	mislukt: {0}
+3182	nog niet uitgevoerd
+3183	verouderd; voer de validatie opnieuw uit
+3184	actueel, waarschuwingen: {0}
+3185	Aandacht
+3186	Blokkeert export
+3187	Gereed
+3188	Exporteren is mogelijk. Items die aandacht nodig hebben: {0}.
+3189	Exporteren is geblokkeerd. Blokkerende items: {0}.
+3190	Publicatiecontroles
+3191	Gereedheid voor publicatie
+3192	Wat de revisie heeft en wat voor het exporteren nog nodig is. Blokkerende items houden het exporteren van de EPUB tegen; de andere verdienen aandacht voordat u publiceert. Hier wordt niets gewijzigd.
+3193	De publicatie is gereed om te exporteren.
+3194	{0} · {1}: {2}
+3195	Selectie afhandelen
+3196	Publicatiepaneel
+3197	{0} · {1} · hoofdstukken: {2}. Weergegeven op basis van de vastgelegde revisie; openstaande concepten: {3}. {4}
+3198	Gereedheid voor publicatie: {0}
+3199	Publicatie
+3200	Publiceren
+3201	Preflight
+3202	EPUBCheck
+3203	Afdrukken / PDF
+3204	Exporteren
+3205	Kleur
+3206	Blauw
+3207	Groen
+3208	Roze
+3209	Geel
+3210	Geannoteerde tekst: “{0}”
+3211	Notitie
+3212	Naam van bladwijzer
+3213	Leeg scherm verlaten
+3214	Leeshulpmiddelen
+3215	Naar bronpagina gaan
+3216	Voer een kleur in als #RRGGBB en een breedte van {0} tot {1}.
+3217	De kleur en de breedte kunnen niet worden opgeslagen.
+3218	Amberkleurige inkt
+3219	Blauwe inkt
+3220	Kleur als #RRGGBB
+3221	Groene inkt
+3222	Rode inkt
+3223	Hulpmiddel
+3224	Inkt ({0})
+3225	Markeerstift
+3226	afbeelding
+3227	De inkt op “{0}” is geopend.
+3228	Pen
+3229	Potlood
+3230	De inkt op “{0}” is verwijderd; Ongedaan maken brengt die terug.
+3231	Tekst onder de inkt
+3232	Instellingen voor pen en markeerstift
+3233	Lijndikte
+3234	Naam van bladwijzer wijzigen
+3235	De bladwijzer behoudt zijn plaats in {0}. Bij een lege naam wordt weer de tekst bij de bladwijzer gebruikt.
+3236	Notitie toevoegen
+3237	Inkt
+3238	Paginalabel
+3239	Bronpagina’s
+3240	Het boek heeft geen paginalijst; de pagina’s komen uit de paginamarkeringen.
+3241	De pagina’s komen uit de paginalijst van het boek.
+3242	Items van de paginalijst die nergens heen leiden en niet worden vermeld: {0}.
+3243	Bladwijzers filteren
+3244	Bladwijzers
+3245	“{0}” is geannoteerd; het boek is ongewijzigd.
+3246	De geannoteerde tekst komt meerdere keren voor; het dichtstbijzijnde exemplaar is geselecteerd.
+3247	De annotatie bij “{0}” is bijgewerkt.
+3248	Annotaties zoeken
+3249	De annotatie bij “{0}” is geopend.
+3250	De annotatie bij “{0}” is verwijderd.
+3251	De geannoteerde tekst “{0}” staat niet meer in {1}.
+3252	Bladwijzer toegevoegd: {0}
+3253	meerdere overeenkomsten
+3254	Meerdere plaatsen in {1} komen overeen met “{0}”; de dichtstbijzijnde is geselecteerd en de bladwijzer is ongewijzigd.
+3255	{0}, uit {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	tekst ontbreekt
+3259	verplaatst
+3260	Bladwijzer verwijderd: {0}
+3261	Naam van bladwijzer gewijzigd: {0}
+3262	De tekst bij de bladwijzer “{0}” staat niet meer in {1}.
+3263	{0}%
+3264	Leesvoortgang: {0}% van het boek · {1}
+3265	Leesvoortgang: open een document uit de leesvolgorde
+3266	Bladwijzer toevoegen
+3267	Annotaties
+3268	Annotatie bewerken
+3269	Naar annotatie gaan
+3270	Naar bladwijzer gaan
+3271	Annotatie verwijderen
+3272	Bladwijzer verwijderen
+3273	Annotaties weergeven
+3274	De werkruimte wordt weer weergegeven.
+3275	Leeg scherm: verplaats de aanwijzer naar de bovenrand voor het lint; Esc herstelt de werkruimte.
+3276	Notities in beide marges
+3277	Notities in de linkermarge
+3278	Geen notitiemarge
+3279	Notities in de rechtermarge
+3280	Notitiemarges
+3281	Breedte van notitiemarge
+3282	Kolommen
+3283	Automatische kolommen
+3284	Kolommen: {0}
+3285	Eén kolom
+3286	Kolommen bij bronpagina’s afbreken
+3287	Kies eerst meerdere kolommen of automatische kolommen.
+3288	Terug in inhoud
+3289	Vooruit in inhoud
+3290	Inktstreken wissen
+3291	Tekenen met markeerstift
+3292	Tekenen met pen
+3293	Tekenen met potlood
+3294	Volgende bronpagina
+3295	Vorige bronpagina
+3296	Begin van boek
+3297	Einde van boek
+3298	Volgend hoofdstuk
+3299	Volgende kop
+3300	Volgend scherm

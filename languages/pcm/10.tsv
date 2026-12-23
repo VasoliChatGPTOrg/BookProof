@@ -1,0 +1,300 @@
+2701	If e dey empty, e go take am from di book metadata.
+2702	Your own rating
+2703	If e dey empty, e go take am from di book Calibre rating. Star from 0 to 5, like 4.5.
+2704	Your own series
+2705	If e dey empty, e go take am from di book metadata.
+2706	Your own number for series
+2707	If e dey empty, e go take am from di book metadata.
+2708	Your own tag dem
+2709	If e dey empty, e go take am from di book metadata.
+2710	Your own title
+2711	If e dey empty, e go take am from di book metadata.
+2712	Your own title sort
+2713	If e dey empty, e go take am from di book metadata.
+2714	Smallest line height
+2715	Monospace family
+2716	Monospace size
+2717	Comot space between paragraph
+2718	First number wey go print
+2719	Shift for odd / even page
+2720	Plus value dey carry odd page go right and even page go left.
+2721	e off
+2722	e on
+2723	How page stand
+2724	Smallest line for page bottom
+2725	Oda CSS property dem to comot
+2726	Profile of output device
+2727	Page number map wey deep
+2728	One statement for each line or between semicolon; # dey start comment. Number by real page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variant dem: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. For mirror: align = outside, inside or center. Template dem fit call {{physical}} and {{historical}} too. Nothing inside di map dey run.
+2729	Size afta cutting
+2730	Compress output
+2731	Standard wey output go follow
+2732	Target DPI for image (0 = original)
+2733	JPEG quality of image wey resample
+2734	Keep hyperlink dem
+2735	PDF outline / bookmark dem
+2736	Markup wey you fit read inside conversion
+2737	PDF wit tag
+2738	Use source cover image first
+2739	If e on, di replacement image go print only for book wey no get im own cover page; if e off, e go take di place of di book cover page.
+2740	Keep font size of source
+2741	Make index for print
+2742	Use size of output device
+2743	For PDF wey you make for device, no be for real print.
+2744	Punctuation
+2745	Page range
+2746	Your own page range
+2747	Di page dem wey you select, as di preview dey count dem from 1. 5-9, 12 dey write page 5 to 9 and page 12; 20- dey write page 20 and evritin wey dey afta am; -4 dey write di first four page.
+2748	Wetin Export PDF dey write: all di page dem, di page wey di preview dey show, or di page dem wey you call for your own page range. Di layout and di page number go stay like for di whole print. For sheet, di output na evri sheet wey carry one of di page dem, wit im two side.
+2749	Comot first image
+2750	Repair heading level wey jump
+2751	Sans-serif family
+2752	Make scene break regular
+2753	Replacement for scene break
+2754	Serif family
+2755	How sheet stand
+2756	Real sheet
+2757	Page size for di sheet
+2758	“Fit am to di sheet” dey scale di page dem di same way, up or down, to full di area wey di printer fit print. Di sheet view and di check bifor print dey show di scale. For real size nothing dey scale.
+2759	How many page for one bundle
+2760	Your own bundle dey use am: na number wey four fit divide, becos evri folded sheet dey carry four page.
+2761	Base size
+2762	Scale for font size
+2763	Di size dem wey di logical font step dem dey use.
+2764	Opening page dem without number
+2765	Keep inline style of source
+2766	@page rule
+2767	rule for p
+2768	rule for html or body
+2769	Space afta paragraph
+2770	Space bifor paragraph
+2771	Wia reading go start (XPath)
+2772	E don change from {0}
+2773	E no dey work wit {0}, wey dey on too: di print no dey apply any of di two
+2774	You leave am empty or zero for di profile; e dey replace {0}
+2775	From di book CSS ({1}): {0}
+2776	From di output device: {0}
+2777	From di page direction of di book: {0}
+2778	E take di default ({0})
+2779	E dey change only how di interface dey show value; di print no dey use am
+2780	You set am for di profile; e dey replace {0} from di book CSS
+2781	You set am for di profile; e dey replace {0} from di page direction of di book
+2782	We no accept di profile value {0} and e no dey do anytin. {1}
+2783	You set am for di profile
+2784	E dey work only wen {0} dey on
+2785	E dey work only wen {0} na “{1}”
+2786	From di book CSS: {0}, becos “{1}” dey on. {2} of di profile no dey work.
+2787	From di output device: {0}, becos “{1}” dey on. {2} of di profile no dey work.
+2788	{0}: {1}. E dey inside di print profile; di print of di Revision dey use am.
+2789	Embed only font part wey we use
+2790	Put chapter dem wey we find
+2791	Allow same label for different place
+2792	Leave title dem out (regex)
+2793	XPath for level 1
+2794	XPath for level 2
+2795	XPath for level 3
+2796	Highest fallback link for contents list
+2797	Source of contents list
+2798	Contents list for print
+2799	Limit for fallback link
+2800	Heading for contents list
+2801	Change script
+2802	Unit wey go show
+2803	Join broken line dem
+2804	Factor to join line
+2805	Log level
+2806	Smallest line for page top
+2807	Di book CSS no tok any of dis print setting dem.
+2808	Di book CSS tok {0}. Setting wey di profile no set go take am from there.
+2809	Stylesheet wey long pass {1} character no dey count: {0}.
+2810	Contents list and index
+2811	Cover and metadata
+2812	CSS and style dem
+2813	Diagnostics
+2814	Font dem
+2815	Heuristic dem
+2816	Category of print setting
+2817	Page setup
+2818	Paragraph dem
+2819	PDF setting dem
+2820	Header and footer dem
+2821	Sheet and binding
+2822	Find structure
+2823	Make text regular
+2824	Transform rule dem
+2825	Change {0}
+2826	{0} ({1}): we no accept di value {2}, so di field go take di default
+2827	{0}: we no dey support dis setting; we keep am as e dey
+2828	Dis field dem no dey do anytin here, and export go write dem back as dem dey. Select value wey we no accept to show im field; Enter go carry you go there.
+2829	Finding dem for profile ({0})
+2830	Group of print setting
+2831	Keep dis category wen anoda print ribbon open
+2832	Only setting wey don change
+2833	No book dey open, so setting dem dey take value only from di device and di default.
+2834	No print setting match.
+2835	Di page dem of di book dey run from right to left, so dem go bind am for im right edge unless di profile set di edge.
+2836	Do print setting change again
+2837	Do print setting change again: {0}
+2838	Set category back
+2839	Set {0} back
+2840	Set group back
+2841	{0} transform rule dey inside di profile. You fit edit dem wit di Text, CSS and HTML rule command dem (issue #454–#456).
+2842	Find print setting
+2843	E dey inside di print profile “{0}”. Di print of di Revision dey use dis setting dem, except di ones wey dia field tok say di print neva dey apply dem.
+2844	Undo print setting change
+2845	Undo print setting change: {0}
+2846	{0}: we no dey support am; we keep am as e dey
+2847	Position wey no get page: {0}.
+2848	Di page dem dey print at {0} % of dia size to fit di sheet.
+2849	Di last bundle hold {0} of {1} page.
+2850	Part of book
+2851	Layout of page
+2852	Prepare book
+2853	Output for print
+2854	Typography
+2855	Text regular, heuristic dem and structure detection don go back to default.
+2856	Di project dey use di print profile “{0}” wey you keep.
+2857	We no fit store di print profile.
+2858	Print profile “{0}” na copy of di one wey dey bifor.
+2859	We don keep print profile “{0}” wit your preset dem.
+2860	Print profile
+2861	New print profile “{0}”: all di setting dem dey take di default.
+2862	{0} no change: {1}
+2863	{0} dey inside di inspector for print setting dem.
+2864	Use profile “{0}”
+2865	Bifor: Original
+2866	Bifor: profile bifor “{0}”
+2867	We no fit make di print to compare wit: {0}
+2868	{0} need di Original, or one print setting wey change for dis project, to compare di print wit.
+2869	Nothing dey to compare di print wit: di project no get Original and e no get oda profile wey dey bifor.
+2870	We don save di print diagnostics to {0}.
+2871	We no save di print diagnostics: {0}
+2872	We dey lay out di print…
+2873	Di book, draft dem, print profile or print view don change. Try again.
+2874	Check bifor print get {0} warning.
+2875	We don export di PDF of {0} page to {1}.
+2876	We don export di PDF of {0} side of sheet to {1}.
+2877	We no fit make di print preview: {0}
+2878	To print, you need di desktop application; dis build no get print engine.
+2879	We don save di print report to {0}.
+2880	We no save di print report: {0}
+2881	We don embed {0} inside di print profile.
+2882	We no fit embed di cover. {0}
+2883	Embed cover from file…
+2884	We don export print profile “{0}” to {1}.
+2885	Import profile file…
+2886	We don import print profile “{0}” from {1}.
+2887	We no fit import {0}: {1}
+2888	Di print dey apply di PDF and diagnostics setting dem wey di profile tok: {0}.
+2889	Printer
+2890	Side dem of di paper
+2891	Paper
+2892	Scale
+2893	Fit am to di paper
+2894	Print am
+2895	No printer dey available here. Export PDF go save di same print to one file, and any program fit print am.
+2896	We dey ask di printer wetin e get…
+2897	One side
+2898	Two side, turn am for di long edge
+2899	Two side, turn am for di short edge
+2900	Like di page dem, {0}
+2901	Di paper wey dey di printer
+2902	Di page dem, {0}, big pass di paper and dem go lose dia edge for real size.
+2903	Di page dem, {0}, small pass di paper and dem go print for im middle.
+2904	Dis printer dey leave {0} {2} blank for di edge dem; e pass di {1} {2} wey di profile dey expect.
+2905	Dis printer no dey turn di paper by imsef, so e dey print for one side.
+2906	We still dey send di print wey dey bifor go di printer.
+2907	E no print: {0}
+2908	We don send di print to {0}.
+2909	We don give di print to di print dialog of dis device.
+2910	We dey lay out di print…
+2911	We dey send di print…
+2912	Di layout of di print don stop. E go start again wit di next change for di book or di profile.
+2913	No font get glyph for “{0}” (U+{1}); di page dey show empty box for im place.
+2914	Di profile tok PDF/UA-1, wey need di language of di text, but di book and di profile no tok any; di file get tag but e no claim PDF/UA-1.
+2915	{0} Di print no dey use dis font file of di book; e dey put im text for fallback font.
+2916	We no fit use di font file “{0}” of di book: e don spoil, e dey encrypted, or na kind wey BookProof no dey support. Di print dey put im text for fallback font.
+2917	Di font file “{0}” of di book no tok any embedding right wey BookProof fit read. Di print dey use am, but we no confirm say im license allow to embed am.
+2918	Di contents list entry “{0}” no dey go any place for di printed book; e no get page.
+2919	Di filter for contents list “{0}” no be regular expression wey we fit use; we no leave any entry out.
+2920	Di page label dem for di printed contents list no settle: di page wey some entry call fit different from di page wey dem dey go.
+2921	{0} na Unicode text already; we no apply di input encoding {1} to am.
+2922	We no fit read {0} as {1}; e go print di way e declare imsef.
+2923	Di profile off font embedding or subsetting. Di PDF still dey embed subset of di font dem wey e dey use.
+2924	Di scale for font size must list {0} size for point, di smallest one first. We dey use di default scale.
+2925	Di footnote “{0}” of {1} tall pass di foot of one page, and di print no fit divide am, so e no dey di print. Put di footnote dem afta di chapter, afta di book or for dia source place.
+2926	Di footnote “{0}” inside {1} print for PDF page {2}. Im first reference dey PDF page {3}.
+2927	Divide word dey on, but some text no declare language. Dat word dem go divide only wia di text get soft hyphen.
+2928	Automatic divide word no find any place to break for di word dem wey we test for language {0}.
+2929	Di index list di term “{0}” for {1} entry; di printed index dey join dia page dem under one entry.
+2930	Di printed index dey on, but di book no mark any index term; no index go print.
+2931	Di index entry “{0}” dey call place wey no dey di printed book; e no get page there.
+2932	Di index entry “{0}” dey point again to {1}, wey anoda exact place bifor am don call; di printed index go call dat page only once.
+2933	Di index entry “{0}” dey point to {1}, wia di book no mark any index term; di printed index go leave dat page out.
+2934	Di page label dem for di printed index no settle: di page wey some entry call fit different from di page of dia term.
+2935	Di book no get index section; di printed index dey stand for im own document afta di last one, under di index heading of di profile.
+2936	{0} Di print dey put text for dis installed font, and di engine no fit leave font wey e dey draw wit out of di PDF. Choose anoda font bifor you share di PDF.
+2937	PDF dey carry XMP metadata only if e get publication date, so we no write dis output field dem for di PDF: {0}.
+2938	PDF/A dey allow only di metadata schema dem wey e declare, so we no write dis output field dem for di PDF: {0}.
+2939	Di note reference “{0}” inside {1} no dey go any note for di printed book; im link no dey go anywia.
+2940	Di note reference “{0}” inside {1} dey go one ID wey {2} element of im document carry; di print dey link am to di first one.
+2941	Di output language of di profile no be language tag like “sr-Latn”. We dey use di language of di book.
+2942	Di profile on di two: “no space between paragraph” and “blank line between paragraph”. Dem no fit work together, so none of dem dey work.
+2943	Di print no dey apply di setting “{0}” as di profile tok am: dis version no fit do am.
+2944	CSS rule dem for di print profile need make you keep inline style dem.
+2945	Di heuristic dem no fit read {0}; e go print as dem write am.
+2946	Di indent dem wey dem type go stay for di print as dem write am, becos we no fit set dia CSS indent: {0}
+2947	{0} heuristic proposal no strong reach to apply to di print by imsef; review dem wit Heuristic processing.
+2948	Na only text rule for di print profile dey support regular expression.
+2949	Print rule {0}
+2950	We no apply print rule {0}. {1}
+2951	Di header or footer no fit enta: di margin no get space for am for im offset, or im text wide pass di text area.
+2952	Di header or footer dey call “{0}”, wey no be token; e go print as dem write am.
+2953	We keep {0} shorthand declaration for {1} as dem write am, becos we no sure how to divide dia value.
+2954	We no fit compare {0} line height for {1} wit di smallest line height, so we keep am as dem write am.
+2955	{0} shorthand declaration for {1} keep dia color, becos di color filter no dey comot color from shorthand wey e no open.
+2956	{0}, line {1}
+2957	{0} no link di same stylesheet dem as di first document; for di print layout, evri stylesheet dey work for di whole book.
+2958	Di print layout no fit draw di image {0}.
+2959	Di print layout no fit load {0}; wetin dey use am go print without am.
+2960	We no fit decode {0} wit di encoding wey e declare; e no go print.
+2961	{1} get content wey di print no fit set as di book mean am: <{0}>, {2}×. Compare di printed page dem wit di book.
+2962	One formula inside {0} wide pass im page, and di page cut am off.
+2963	Di text “{0}” don cut off for di box wey hold am.
+2964	Di print layout no dey apply di attribute dem {1} of di root or body element of {0}.
+2965	Di order to read get {0}, wey no dey di book; e no go print.
+2966	We no know di margin preset “{0}”; di page dem dey use di “{1}” margin dem.
+2967	Di shift for odd/even page dey carry di text {0:0.#} pt pass wia dem go cut di page; dat margin go print as zero.
+2968	Contents list
+2969	Index
+2970	Note dem
+2971	Di expression for wia reading go start “{0}” no select any element; di PDF go open for im first page.
+2972	Di identity of di calibration anchor no clear.
+2973	Footnote {0}
+2974	Printed label wey no be number need calibration.
+2975	Di mapping no give real PDF number wey pass zero.
+2976	To waka tru projection, we need one document.
+2977	Di identity of di source marker no clear.
+2978	Di source marker no dey.
+2979	Note {0} wey nobody dey refer to
+2980	One project attachment wey we keep dey fight wit one entry wey dey now: {0}
+2981	Di reader note dem don change since; try again.
+2982	Apply or throw away draft dem bifor you replace book.
+2983	Apply or throw away di draft dem of {0} bifor you use Undo or Redo for change wey don apply.
+2984	Di buffer na for anoda session.
+2985	Save compatibility copy wit different file name. We dey protect di original project make nobody write ontop am.
+2986	Fix source draft dem wey no correct bifor you edit dis content.
+2987	Draft dey fight for {0}; load di draft again or throw am away.
+2988	Di history of di draft no match di source again.
+2989	{0} get draft wey no correct. Fix am or throw am away bifor di Revision change; draft wey correct go apply together wit di change.
+2990	Di ink don change since; try again.
+2991	Project manifest no correct.
+2992	Workspace setting dem no correct; we don bring back di default view dem.
+2993	Dis book no dey: {0}
+2994	No book dey dat side to comot.
+2995	E no be BookProof project.
+2996	Open one book first.
+2997	Open one Revision EPUB first.
+2998	Open one Revision first.
+2999	Di Revision, draft dem or profile don change. See optimization first again.
+3000	We no dey support di compare scope of di project. We neva open di project and we neva change am.

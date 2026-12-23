@@ -1,0 +1,300 @@
+301	La fragmenta identigilo estas plursenca en la aktuala cela fonto: {0}
+302	La fragmenta identigilo mankas en la aktuala cela fonto: {0}
+303	Ĉi tiu rimedo estas nurlega: {0}
+304	La fonto deklaras la signokodon “{0}”, kiun BookProof ne povas legi. Konservu la dosieron kiel UTF-8 aŭ deklaru subtenatan signokodon. Nenio estis importita.
+305	Uzu eksplicitan lokan referencon sen blankspaco komence aŭ fine.
+306	Radiko de XHTML
+307	XHTML-sintakso
+308	XML-sintakso
+309	{0} Linio {1}, pozicio {2}.
+310	La komenca marko ‘{0}’ en linio {1}, pozicio {2}, ne kongruas kun la fina marko de ‘{3}’.
+311	Neatendita fino de dosiero. La jenaj elementoj ne estas fermitaj: {0}.
+312	Neatendita fino de dosiero dum la analizo de {0}.
+313	‘{0}’ estas neatendita signaro. Atendita estas ‘{1}’ aŭ ‘{2}’.
+314	‘{0}’ estas neatendita signaro. Atendita estas ‘{1}’.
+315	‘{0}’ estas neatendita signaro. Atendita estas blankspaco.
+316	‘{0}’, deksesuma valoro {1}, estas nevalida signo en atributo.
+317	‘{0}’, deksesuma valoro {1}, estas nevalida signo.
+318	Nomo ne povas komenciĝi per la signo ‘{0}’, deksesuma valoro {1}.
+319	La signo ‘{0}’, deksesuma valoro {1}, ne povas esti en nomo.
+320	‘]]>’ ne estas permesata en signaj datumoj.
+321	‘{0}’ estas ripetita nomo de atributo.
+322	‘{0}’ estas nedeklarita prefikso.
+323	Referenco al la nedeklarita ento ‘{0}’.
+324	Okazis eraro dum la analizo de EntityName.
+325	Nevalida sintakso de deksesuma nombra enta referenco.
+326	Nevalida sintakso de dekuma nombra enta referenco.
+327	Estas pluraj radikaj elementoj.
+328	La radika elemento mankas.
+329	La datumoj ĉe la radika nivelo estas nevalidaj.
+330	Neatendita fina marko.
+331	Estas nefermita laŭlitera ĉeno.
+332	XML-komento ne povas enhavi ‘--’, kaj ‘-’ ne povas esti la lasta signo.
+333	Neatendita XML-deklaro. La XML-deklaro devas esti la unua nodo en la dokumento, kaj antaŭ ĝi ne rajtas aperi blankspaco.
+334	Pro sekurecaj kialoj DTD estas malpermesita en ĉi tiu XML-dokumento. Por ebligi traktadon de DTD, agordu la econ DtdProcessing de XmlReaderSettings al Parse kaj transdonu la agordojn al la metodo XmlReader.Create.
+335	Nevalida signo en la donita signokodo.
+336	Nevalida deklaro de nomspaco.
+337	La versinumero ‘{0}’ estas nevalida.
+338	La procezo ne povas aliri la dosieron ‘{0}’, ĉar alia procezo uzas ĝin.
+339	La dosiero ‘{0}’ ne troveblas.
+340	Parto de la vojo ‘{0}’ ne troveblas.
+341	Aliro al la vojo ‘{0}’ estas rifuzita.
+342	La dosiero ‘{0}’ jam ekzistas.
+343	La vojo ‘{0}’ estas tro longa, aŭ parto de la donita vojo estas tro longa.
+344	Nurlega dosiersistemo: ‘{0}’
+345	Sur la disko ne estas sufiĉe da spaco por ‘{0}’.
+346	Sur la disko ne estas sufiĉe da spaco.
+347	Ne eblas legi post la fino de la fluo.
+348	Loka dosierkapo en la arkivo estas difektita.
+349	La rikordo pri la fino de la centra dosierujo (End of Central Directory) ne troveblas.
+350	La kontrolsumo CRC32 de la eltiritaj datumoj ne kongruas kun la valoro atendata laŭ la arkivo.
+351	La arkivero estis kunpremita per nesubtenata metodo.
+352	Nevalida ŝablono ‘{0}’ ĉe pozicio {1}. {2}
+353	Mankas ferma krampo ).
+354	Tro da fermaj krampoj ).
+355	La kvantigilo ‘{0}’ sekvas nenion.
+356	Ingita kvantigilo ‘{0}’.
+357	Nefermita signaro [].
+358	La intervalo [x-y] estas en inversa ordo.
+359	La klaso \\{0} ne povas esti en intervalo de signoj.
+360	Nepermesita {{x,y}} kun x > y.
+361	La nombroj de kvantigiloj kaj kaptogrupoj devas esti ne pli grandaj ol Int32.MaxValue.
+362	Nepermesita \\ ĉe la fino de la ŝablono.
+363	Nekonata eskapa sinsekvo \\{0}.
+364	Nesufiĉaj aŭ nevalidaj deksesumaj ciferoj.
+365	Nekonata eco ‘{0}’.
+366	Referenco al nedifinita grupo numero {0}.
+367	Referenco al nedifinita grupo kun la nomo ‘{0}’.
+368	Nevalida grupnomo: grupnomo devas komenciĝi per vorta signo.
+369	Nekonata grupiga konstruaĵo.
+370	La limtempo pasis, dum la motoro de regulaj esprimoj provis trovi la ŝablonon en la eniga ĉeno. Tio povas okazi pro multaj kaŭzoj, inter ili tre granda enigo aŭ troa retropaŝado pro ingitaj kvantigiloj, retroreferencoj kaj aliaj faktoroj.
+371	Ne eblas konverti la bajtojn {0} ĉe indico {1} el la donita kodpaĝo al Unikodo.
+372	Raportite de la sistemo: {0}
+373	La centra dosierujo (Central Directory) estas difektita.
+374	La nombro de eroj atendata laŭ End Of Central Directory ne kongruas kun la nombro de eroj en Central Directory.
+375	La pozicio de Central Directory ne konserveblas en Int64.
+376	Dividitaj arkivoj ne estas subtenataj.
+377	Por ĉifritaj eroj necesas pasvorto.
+378	Komparo
+379	Reen al redaktilo
+380	Duobla
+381	Triobla
+382	Fontoj
+383	Amasa trarigardo
+384	Elekti dosieron…
+385	Ecoj de fonto
+386	Forigi fonton
+387	Originala OCR
+388	Aktuala EPUB
+389	Skanita PDF
+390	Komparo de stiloj
+391	HTML-strukturo
+392	Opcioj de komparo
+393	Unua ŝanĝo
+394	Lasta ŝanĝo
+395	Ĉiuj ŝanĝoj
+396	Konfirmitaj
+397	Restaŭritaj
+398	Preterpasitaj
+399	Stato de ŝanĝo
+400	Formatigo
+401	Tipoj
+402	Videblaj ŝanĝoj
+403	Raporto de trarigardo
+404	Aro
+405	Legado laŭ linioj
+406	Videblaj referencaj fontoj
+407	Montri la originalan referencon
+408	Montri la skanitan PDF-referencon
+409	Lasu almenaŭ unu referencan fonton videbla.
+410	La originalo estas kaŝita. Ĝi restas alligita, kaj la komparo ne ŝanĝiĝis.
+411	La originalo denove estas videbla.
+412	La skanita PDF estas kaŝita. Ĝi restas alligita kun sia vicigo.
+413	La skanita PDF estas videbla.
+414	Alligu originalon antaŭ ol montri ĝin.
+415	Alligu skanitan PDF antaŭ ol montri ĝin.
+416	Malfermu la laborspacon Kompari por elekti ĝiajn videblajn referencajn fontojn.
+417	Nuligi
+418	La aranĝa rimedo devas esti finia pozitiva nombro: {0}
+419	Fermi
+420	Heredita
+421	Antaŭrigardi
+422	Konservi
+423	Iri al
+424	Uzoj de la elektita stilo
+425	Importi…
+426	{0} · {1}
+427	Apliki
+428	[nerompebla spaco]
+429	Elektu la aplikotajn anstataŭigojn
+430	Fonta pozicio {0}: {1} · {2} → {3}
+431	Aktuala HTML
+432	Enmeti
+433	Lingvo
+434	Nespecifita
+435	Aktuala sekcio
+436	Tuta libro
+437	Eksporti…
+438	Proponitaj ŝanĝoj: {0}
+439	Elektaĵo
+440	Centrigi
+441	Ĝisrandigi maldekstren
+442	Ĝisrandigi dekstren
+443	Apliki al malnetoj
+444	Eksporti EPUB
+445	Unue malfermu reviziitan EPUB.
+446	Renomi
+447	Validokontrolo
+448	Ĝisrandigo
+449	Tuŝitaj dosieroj
+450	Eraro
+451	Averto
+452	kursiva
+453	Alglui kun opcioj
+454	Originalo
+455	Revizio
+456	Malneto
+457	Redaktebla
+458	Nurlega
+459	Piednotoj
+460	{0} · {1} · {2} · {3}
+461	Teksto
+462	{0} · {1} · {2}
+463	Nevalidaj malnetoj ne inkluzivitaj ({0})
+464	Opcioj
+465	Ŝanĝoj
+466	Movi elementojn
+467	Transformaj reguloj por CSS
+468	Transformaj reguloj por HTML
+469	Transformaj reguloj por teksto
+470	CSS
+471	Elemento
+472	Formatigo
+473	Alineo
+474	Stilo
+475	Tipografio
+476	Pliaj grupoj
+477	Sekvaj eroj de galerio
+478	Antaŭaj eroj de galerio
+479	Grando de deŝovo en kolumnoj
+480	Maldekstra marĝeno
+481	Linia interspaco
+482	Dekstra marĝeno
+483	{0} {1}
+484	Malŝaltita
+485	Ŝaltita
+486	{0} · {1}
+487	EPUB p. {0}
+488	Trarigardo
+489	Ĉiu HTML-rimedo havas siajn proprajn redaktilon kaj malneton. Elektado, tajpado, algluado kaj redaktado de alineoj restas en tiu dosiero. Kunigo aŭ divido de EPUB-dosieroj postulas apartan strukturan komandon kaj ne disponeblas ĉi tie.
+490	Pliaj langetoj
+491	Malhela
+492	Hela
+493	Enhavo
+494	neniu libro elektita
+495	Adapti al larĝo
+496	Korektoj aplikitaj al la malneto de la Revizio: {0}.
+497	La fonto, la elektaĵo aŭ la profilo ŝanĝiĝis, dum la korektoj estis malfermitaj. Viaj pli novaj redaktoj estas konservitaj.
+498	Elektu la respondan objekton en la dokumento.
+499	Aktuala XHTML
+500	Ŝaltita
+501	Malŝaltita
+502	Neaplikitaj redaktoj ne estas inkluzivitaj.
+503	Serĉi vorton per klako
+504	Klaku vorton por serĉi ĝin, aŭ premu F2 por redakti la tekston.
+505	Per klako
+506	Lingvo de vortaro
+507	Aŭtomate
+508	Serĉi vorton en vortaro
+509	Serĉas la vorton en la vortaroj importitaj por ĝia lingvo. Nur tiuj dosieroj estas legataj; la vorto estas sendata al wiktionary.org nur, kiam vi premas Malfermi en Vikivortaro. Vorto, kiu mankas en vortaro, ne estas eraro. Vortaro, kiun vi aldonas, ricevas la lingvon el la kampo Lingvo.
+510	Vorto
+511	Serĉi
+512	Artikoloj
+513	Importitaj vortaroj
+514	Aldoni vortaron…
+515	Forigi vortaron
+516	Artikoloj trovitaj por “{1}”: {0}.
+517	Neniu importita vortaro de ĉi tiu lingvo havas “{0}”. Tio ne signifas, ke la vorto estas eraro.
+518	La serĉo ne povis kontroli ĉiun vortaron.
+519	Neniu vortaro estas importita por ĉi tiu lingvo ({0}). Aldonu StarDict-vortaron por serĉi vortojn.
+520	lingvo ne agordita
+521	Tajpu vorton, aŭ metu la kursoron en vorton antaŭ ol malfermi la serĉon.
+522	{0} — {1} ({2})\n{3}
+523	ĝusta
+524	alia uskleco
+525	vortoformo
+526	alia skribo
+527	{0} · {1} · kapvortoj: {2}
+528	{0} — ne legebla: {1}
+529	La vortaro “{0}” estis aldonita (kapvortoj: {1}).
+530	{0} estis forigita el la listo de vortaroj; ĝiaj dosieroj restas netuŝitaj.
+531	La elektita vortaro ŝanĝiĝis. Trarigardu la ĝisdatigitan liston kaj provu denove.
+532	La listo de vortaroj ne povis esti konservita.
+533	Importi StarDict-vortaron (.ifo)
+534	La vortaro ne estis aldonita: {0}
+535	Malfermi en Vikivortaro
+536	Malfermas la paĝon de la vorto en wiktionary.org per via retumilo. La vorto estas sendata nur, kiam vi premas ĉi tiun butonon.
+537	La paĝo de la vorto en {0} estis malfermita en la retumilo.
+538	La retumilo ne povis esti malfermita por {0}; nenio estis sendita.
+539	Serĉi vorton apud la teksto
+540	Kolormarko
+541	Serĉi vorton
+542	Agordoj de vortaroj
+543	Aldoni noton
+544	{0} · {1}
+545	Nur la importitaj vortaroj estas legataj. La vorto estas sendata nur, kiam vi malfermas Vikivortaron.
+546	Vortaro
+547	Redaktu ĉi tiun alineon en Kodo por konservi ĝiajn XHTML-markojn.
+548	La elektita alineo ne plu ekzistas.
+549	Anstataŭigo ne povas transiri limojn de XHTML-dosieroj. Anstataŭigu en ĉiu dosiero aparte.
+550	EPUB-paĝo {0}
+551	 · #{0}
+552	Unue malfermu redakteblan reviziitan EPUB.
+553	Interkovrantaj aŭ nevalidaj intervaloj de anstataŭigo en {0}
+554	Interkovrantaj intervaloj de bildigita teksto en {0}
+555	Kaptaj kaj kuntekstaj substituoj de regulaj esprimoj ne estas subtenataj en anstataŭa teksto. Uzu laŭliteran anstataŭaĵon sen $1, ${{name}}, $&, $$ aŭ parenca substitua sintakso.
+556	Serĉo en bildigita teksto
+557	Anstataŭigo ne povas dividi Unikodan signon. Ĝustigu la regulan esprimon, por ke ĝi trafu kompletajn signojn.
+558	Anstataŭigo disponeblas nur por redaktebla enhavo de la revizio.
+559	Unue elektu serĉrezulton en la revizio.
+560	La intervalo de bildigita teksto ne estas sekure ligita al la fonto. Rulu Trovi denove.
+561	La revizio ŝanĝiĝis. Antaŭrigardu la anstataŭigon denove.
+562	La fonto ŝanĝiĝis. Nenio estis anstataŭigita; antaŭrigardu denove: {0}
+563	La fonto ŝanĝiĝis post la serĉo. Rulu Trovi denove: {0}
+564	Ĉi tiu kongruo en bildigita teksto enhavas generitan apartigilon aŭ nesubtenatan/partan tekstlimon. Elektu kompletan tekston en unu dosiero kaj reprovu.
+565	Aktiva fonto.
+566	{0} · {1} · {2} · {3}
+567	Vertikalaj punktitaj linioj markas enhavon sen paro. Horizontalaj punktitaj linioj markas spacon aldonitan por vicigi kongruan tekston.
+568	Bildo de libro
+569	Vidu la bildreferencon por {0} en Kodo.
+570	Ĉi tiu paĝo havas neniun tekston aŭ bildon, sur kiu inko povus stari.
+571	Inko sur la paĝo
+572	Ne eblas montri {0}.
+573	Malfermu la elementon <{0}> en Kodo por vidi ĝian enhavon.
+574	Teksto de la alineo
+575	Intervaloj de rekta formatigo: {0}
+576	Mezurilo de la dokumentvido en CSS-rastrumeroj
+577	Neaplikita malneto.
+578	Klaku tien, kie vi volas tajpi, aŭ premu F2 por redakti la elektitan tekston.
+579	Elektu ĉi tiun bildon, poste uzu Enmeti aŭ redakti bildon por ŝanĝi ĝian fonton kaj alireblan priskribon.
+580	{0} · dikeco {1} · larĝo {2} · {3} · glifoj: {4:N0}
+581	AaBbCc 0123 ĈĉĜĝĤĥĴĵŜŝŬŭ
+582	oblikva
+583	rekta
+584	{0} × {1} rastrumeroj
+585	Nevalida neaplikita malneto.
+586	Neniu antaŭrigardo por ĉi tiu speco de rimedo.
+587	Malfermi en Kodo
+588	Elektu kaj kopiu tekston. Ĉi tiu fonto ne povas esti ŝanĝita.
+589	Regrandigi la fontkolumnojn {0} kaj {1}
+590	Regrandigi la panelojn Kodo kaj Dezajno
+591	Regrandigi la du vidojn de la dokumento
+592	Ŝovu aŭ uzu la sagoklavojn Maldekstren/Dekstren por regrandigi. Home aŭ duobla klako egaligas la panelojn.
+593	Ŝovu aŭ uzu la sagoklavojn Supren/Malsupren por regrandigi. Home aŭ duobla klako egaligas la panelojn.
+594	Ŝovu aŭ uzu la sagoklavojn Maldekstren/Dekstren por regrandigi. Home aŭ duobla klako egaligas ĉiujn fontkolumnojn.
+595	{0} · {1}
+596	Neniu antaŭrigardo: ĉi tiuj bajtoj ne estas legebla tiparo.
+597	Neniu antaŭrigardo: ĉi tiuj bajtoj ne estas legebla bildo.
+598	Redaktoj ŝanĝas la malneton de la revizio. Apliki, Konservi kaj Eksporti neniam anstataŭas la originalan fonton.
+599	Nevalida malneto
+600	Nevalida fonto

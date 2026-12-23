@@ -1,0 +1,300 @@
+2401	Hold sammen med neste
+2402	Linjehøyde i utskrift
+2403	Marghjelpelinjer
+2404	Marger
+2405	Marker PDF-lenker
+2406	Overstyring av metadata
+2407	Metadataside
+2408	Neste utskriftsside
+2409	Normaliser bokens tekst
+2410	Papirretning
+2411	Regler for sideskift
+2412	Sidenummerering
+2413	Sideforskyvninger
+2414	Sideområde
+2415	Avansert sideoppsett
+2416	Papirformat
+2417	Avsnittsinnstillinger for utskrift
+2418	PDF-format
+2419	PDF-alternativer
+2420	Forhåndskontroll
+2421	Forrige utskriftsside
+2422	Skriverkalibrering
+2423	Utskriftsprofil
+2424	Dupliser utskriftsprofil
+2425	Eksporter utskriftsprofil
+2426	Ny utskriftsprofil
+2427	Lagre utskriftsprofil
+2428	Normalisering av tegnsetting
+2429	Tilbakestill konverteringsalternativer
+2430	Maler for topp- og bunntekst
+2431	Kapittel- og seksjonsskift
+2432	Arkretning
+2433	Arkinnstillinger
+2434	Arkstørrelse
+2435	Bevar kildens stiler
+2436	Avstand etter i utskrift
+2437	Avstand før i utskrift
+2438	Gjenkjenning av innhold
+2439	Plassering av innhold
+2440	Translitterasjon
+2441	Slå sammen linjer
+2442	Motstående sider
+2443	Logiske sider
+2444	Flere sider
+2445	Arkvisning
+2446	Enkeltside
+2447	Kontroll av enslige linjer
+2448	Etter: revisjonen
+2449	Før: {0}
+2450	Sider som er forskjellige: {0} av {1}
+2451	Ikke i denne utskriften
+2452	ingen sider er forskjellige
+2453	sidene som vises, er forskjellige
+2454	sidene som vises, er like
+2455	{0}, forskjellig
+2456	Innebygd omslag · {0}
+2457	Forhåndsvisning av erstatningsomslag
+2458	{0} × {1} px, {2}
+2459	Legg til regel
+2460	Kant
+2461	Sammenlign endringer
+2462	Innhold
+2463	Omslag
+2464	CSS
+2465	Slå sammen ord
+2466	Kapitler
+2467	Overskrifter
+2468	Innrykk
+2469	Skrift
+2470	Skriftalternativer
+2471	Størrelse
+2472	Bunntekst
+2473	Topptekst
+2474	Heuristikk
+2475	Slå på
+2476	HTML
+2477	Orddeling
+2478	Inspektør
+2479	Hold med neste
+2480	Linjehøyde
+2481	Metadata
+2482	Skift
+2483	Forskyvninger
+2484	Størrelse
+2485	Tegnsetting
+2486	Maler
+2487	Seksjoner
+2488	Papirretning
+2489	Kildestiler
+2490	Tekst
+2491	Gjenkjenning
+2492	Plassering
+2493	Translitterer
+2494	Slå sammen
+2495	Bok · kompakt
+2496	Bok · romslig
+2497	Uten marg
+2498	Nederst
+2499	Klassiske niendedeler
+2500	Egendefinert
+2501	Egendefinerte marger…
+2502	Egendefinerte marger kan være høyst {0:0.###} {1} brede. Velg en annen forhåndsinnstilling for å redigere kantene.
+2503	Øverst {0:0.###} · høyre {1:0.###} · nederst {2:0.###} · venstre {3:0.###} {4}
+2504	{0:0.###} {1} på alle sider
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Øverst {0}/{4} · ytterst {1}/{4} · nederst {2}/{4} · innerst {3}/{4} av siden
+2507	Øverst {0:0.###} · ytterst {1:0.###} · nederst {2:0.###} · innerst {3:0.###} {4}
+2508	Innerst
+2509	Venstre
+2510	{0} · {1}
+2511	{0} mm
+2512	Speilvend på motstående sider
+2513	Speilvendt bok
+2514	Moderat
+2515	Smal
+2516	Normal
+2517	Øverst / høyre eller ytterst / nederst / venstre eller innerst. Navngitte konvensjoner, ikke papirstandarder: De seks første er de samme som i Words marggalleri.
+2518	Office 2003
+2519	Ytterst
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} av siden
+2521	Forhåndsinnstilte marger
+2522	Høyre
+2523	Avhandling · innbundet
+2524	Øverst
+2525	Bred
+2526	Speilvendt
+2527	Eksportert til {1}: sidene {0}.
+2528	Eksportert til {1}: arkene {0}.
+2529	PDF-en ble ikke skrevet: {0}
+2530	Hindrer utskriften: {0}
+2531	Blokker i boken som er endret for utskriften: {0} (tekst {1}, struktur {2}, stil {3}).
+2532	Ingenting står i veien for denne utskriften.
+2533	Funn i forhåndskontrollen
+2534	Hva utskriften av denne revisjonen med den gjeldende profilen inneholder, og hva som ikke kunne skrives ut slik boken og profilen angir. Ingenting blir endret.
+2535	Ta med bokens tekst i diagnostikken
+2536	Merknad: {0}
+2537	Eksporter PDF skriver sidene i boken.
+2538	Eksporter PDF skriver de utskutte arksidene.
+2539	Sider som skrives: {0} ({1} av {2}).
+2540	Lagre diagnostikk…
+2541	Lagre rapport…
+2542	Ark som skrives: {0} ({1} av {2}).
+2543	Profil {0}: sider: {1}, ark: {2} (arksider: {3}).
+2544	Forhåndskontroll av utskrift
+2545	Advarsel: {0}
+2546	Faktisk størrelse forutsetter at skjermen oppgir riktig oppløsning.
+2547	bakside
+2548	Funn i oppsettet: {0}.
+2549	Falsede ark trenger begge sider, men profilen skriver bare ut på én side.
+2550	forside
+2551	Utskriften har ingen sider.
+2552	Skrivermargene etterlater ikke noe utskrivbart område på arket.
+2553	Skrivermargene, skriverforskyvningene og skjæremerkene gir ikke plass til sidene på dette arket. Velg et større ark eller mindre marger.
+2554	Margene gir ikke plass til teksten.
+2555	Skriverforskyvningene flytter sidene og det utfallende området inn i skrivermargen på arket: Med forskyvningene trenger sidene {0} × {1} mm, men det utskrivbare området er {2} × {3} mm. Reduser forskyvningene eller skrivermargene, eller tilpass sidene til arket; i faktisk størrelse skaleres ingenting.
+2556	Side {0} av {1}
+2557	En side med utfallende område går utenfor det utskrivbare området på arket.
+2558	Arket har ikke plass til disse sidene i full størrelse: Sidene på én arkside trenger {0} × {1} mm med utfallende område, men det utskrivbare området på arket er {2} × {3} mm. Velg et større ark, færre sider per arkside, mindre skrivermarger eller mindre utfallende, eller tilpass sidene til arket; i faktisk størrelse skaleres ingenting.
+2559	Klargjør forhåndsvisning av utskrift…
+2560	{0} %
+2561	Arksidene kan ikke vises: Sidene på én arkside trenger {0} × {1} mm med utfallende område, men det kan bare skrives ut på {2} × {3} mm av arket.
+2562	Ark {0} av {1}, {2}
+2563	Et legg på {0} sider kan ikke settes sammen av hele, falsede ark på fire sider hver. Velg et tall som er delelig med fire.
+2564	Teksten går inn i kanten som skriveren ikke kan skrive på, hvis sidene skrives ut på papir i sitt eget format. Velg bredere marger eller et større ark.
+2565	Forskyvningen av odde/partallssider flytter tekstområdet utenfor kanten av siden.
+2566	Sider i utskriften
+2567	Delvis forhåndsvisning · klargjør hele boken…
+2568	{0}, ikke i resultatet
+2569	oppdaterer…
+2570	resultat: sidene {0}
+2571	resultat: arkene {0}
+2572	resultat: denne siden
+2573	resultat: dette arket
+2574	Bokprofil
+2575	Importer metadata fra OPF-fil…
+2576	Metadata for utskrift er importert fra {0}: {1}.
+2577	Utskriften kan ikke bruke verdien for: {0}.
+2578	Justering
+2579	Fyll ut manglende alt-tekst fra bildemetadata
+2580	Baksideforskyvning vannrett
+2581	Skriverkalibrering av baksiden: Skriv ut et prøveark, mål hvor langt baksiden er forskjøvet i forhold til forsiden, og skriv inn motsatt avstand. Positive verdier flytter mot høyre og nedover, slik baksiden skrives ut.
+2582	Baksideforskyvning loddrett
+2583	Innbindingskant
+2584	Sett inn tom linje mellom avsnitt
+2585	Høyde på tom linje
+2586	Fjern overflødige tomme avsnitt
+2587	Utfallende
+2588	Sett inn skift før (XPath)
+2589	Bla gjennom…
+2590	Velg en fil for {0}
+2591	Kapittelskille
+2592	Finn kapitler (XPath)
+2593	Spalteavstand
+2594	Spalter
+2595	I utskriften: en tom linje på {0} em mellom avsnitt
+2596	I utskriften: bokens egen linjehøyde, {0} × skriftstørrelsen
+2597	I utskriften: nøyaktig {0} pt mellom linjene
+2598	I utskriften: linjehøyde {0} × skriftstørrelsen, hevet til minimum
+2599	I utskriften: ingen avstand mellom avsnitt
+2600	I utskriften: linjehøyde {0} × skriftstørrelsen
+2601	Kortformdeklarasjoner i boken som beholder fargen, fordi utskriften ikke deler dem opp: {0}
+2602	Linjehøyder i boken som ikke er sammenlignet med minimum, fordi de ikke er relative til skriftstørrelsen: {0}
+2603	Linjehøyder i bokens egne regler og stiler som er hevet til minimum: {0}; boken beholder dem
+2604	I utskriften: avstanden før og etter hvert avsnitt
+2605	Style-attributter i boken som utskriften utelater: {0}; boken beholder dem
+2606	Brukes ikke i utskriften mens {0} er på
+2607	Kopier
+2608	Bevar omslagets sideforhold
+2609	Tilpasser erstatningsbildet til tekstområdet uten å endre proporsjonene; når dette er av, fyller bildet hele området. Bokens egen omslagsside skrives ut med bokens stiler.
+2610	Erstatningsbilde for omslaget
+2611	En PNG-, JPEG-, GIF- eller WebP-fil på denne datamaskinen, som bare brukes i utskriften: Profilen husker banen, og bildet kopieres verken inn i prosjektet eller i EPUB-en. Bokomslag i arbeidsområdet Publisering endrer bokens eget omslag.
+2612	Omslag
+2613	Forskyvning per ark
+2614	Skjære- og falsemerker
+2615	Marker lenker i forhåndsvisningen
+2616	Behold mellomtrinnene i konverteringen
+2617	Ukomprimert PDF
+2618	Reparer OCR-bindestreker ved linjeslutt
+2619	Slår sammen ord som er delt med bindestrek ved linjeslutt.
+2620	Finn uformaterte overskrifter
+2621	Bruk @page-margene i dokumentet
+2622	Bokens egne @page-marger går foran; margene i profilen er reserve.
+2623	Tosidig
+2624	Bygg inn alle skrifter som brukes
+2625	Bygg inn angitt skriftfamilie
+2626	Innebygging forutsetter at skriftens lisens tillater det.
+2627	Kildens tegnkoding
+2628	Brukes når en kilde importeres; teksten i en åpen EPUB dekodes aldri på nytt.
+2629	Erstatt entitetsinnrykk med CSS
+2630	Nøyaktig linjehøyde (0 = automatisk)
+2631	Utvid CSS-kortformer i mellomresultatet
+2632	Ekstra CSS (bare for utskrift)
+2633	Gjelder bare utskriften; bokens stilark endres ikke.
+2634	Fjern gjentatte falske marger
+2635	Generisk standardfamilie
+2636	Filtrer farger
+2637	Filtrer float
+2638	Filtrer skriftdeklarasjoner
+2639	Filtrer marger
+2640	Filtrer padding
+2641	Brødskrift
+2642	Ligaturer fra skriften
+2643	Forhåndsinnstilt bunntekst
+2644	Avstand til bunntekst
+2645	Mal for bunntekst
+2646	Fotnotenummerering
+2647	Fotnoter
+2648	Overskrift for noter
+2649	Forsideforskyvning vannrett
+2650	Skriverkalibrering: flytter forsiden av hvert ark ved utskrift for å veie opp for hvor skriveren plasserer den. Positive verdier flytter mot høyre og nedover.
+2651	Forsideforskyvning loddrett
+2652	Romertall i innledende sider
+2653	Sider i bredden
+2654	Brukes av utskytingen N sider per ark: hvor mange sider som står ved siden av hverandre på hver side av et ark.
+2655	Sider i høyden
+2656	Brukes av utskytingen N sider per ark: hvor mange rader med sider som står på hver side av et ark.
+2657	Innbindingsmarg
+2658	Plassering av innbindingsmarg
+2659	Øverst legger innbindingsmargen til toppmargen på hver side, for en bok eller blokk som er bundet inn langs overkanten.
+2660	Skriverens faste marg
+2661	Forhåndsinnstilt topptekst
+2662	Avstand til topptekst
+2663	Mal for topptekst
+2664	Slå på heuristisk behandling
+2665	Orddeling etter språk
+2666	Utskyting
+2667	Førstelinjeinnrykk
+2668	Overskrift for register
+2669	Overskriften for et trykt register som ikke har noen egen registerseksjon i boken, og som står etter det siste dokumentet. Et register i bokens egen seksjon beholder overskriften der. Hvis feltet ikke er angitt, brukes ordet for register på utskriftsspråket. Et tomt felt gir ingen overskrift.
+2670	{0} fra bokens CSS
+2671	standard {0}
+2672	{0} fra utskriftsenheten
+2673	Profil for inndataenhet
+2674	Hvordan enhetsavhengige mål i kilden tolkes.
+2675	Gjenkjenn kursivmønstre
+2676	Bevar Unicode-ligaturer
+2677	Hold overskrifter sammen med neste avsnitt
+2678	Hold avsnitt samlet
+2679	Linjeavstand
+2680	Gjør oppsettstabeller om til løpende tekst
+2681	Datatabeller gjøres aldri om uten at du uttrykkelig velger det.
+2682	Del lange ord
+2683	Forhåndsinnstilt marg
+2684	Forhåndsinnstillingene er konvensjoner, ikke papirstandarder. Når du redigerer en kant, blir margene egendefinerte. Innbindingsmargen legges til den innerste kanten, eller til den øverste når plasseringen sier det.
+2685	Overstyr forfatter
+2686	Et tomt felt arver bokens metadata.
+2687	Overstyr sorteringsnavn for forfatter
+2688	Et tomt felt arver bokens metadata.
+2689	Overstyr beskrivelse
+2690	Et tomt felt arver bokens metadata.
+2691	Overstyr ISBN
+2692	Et tomt felt arver bokens metadata.
+2693	Overstyr språk
+2694	Et tomt felt arver bokens metadata. Angir språket for PDF-en og den genererte tittelsiden; bokens tekst settes og deles på sitt eget språk.
+2695	Sett inn metadataside
+2696	Overstyr produsent
+2697	Et tomt felt arver bokens metadata.
+2698	Overstyr utgivelsesdato
+2699	Et tomt felt arver bokens metadata. En dato som 2026-05-01, 2026-05 eller 2026, som PDF-en oppgir som opprettelsesdato.
+2700	Overstyr forlag

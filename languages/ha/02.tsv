@@ -1,0 +1,300 @@
+301	ID na makoma yana da shakku a tushen makomar na yanzu: {0}
+302	ID na makoma ya ɓace a tushen makomar na yanzu: {0}
+303	Wannan fayil ɗin littafi karatu kawai ne: {0}
+304	Tushen ya bayyana tsarin haruffa “{0}”, wanda BookProof ba zai iya karantawa ba. Ku ajiye fayil ɗin a matsayin UTF-8 ko ku bayyana tsarin haruffa mai goyon baya. Ba a shigo da komai ba.
+305	Yi amfani da cikakkiyar ishara ta cikin littafi, ba tare da tazara a farko ko ƙarshe ba.
+306	Tushen XHTML
+307	Nahawun XHTML
+308	Nahawun XML
+309	{0} Layi {1}, wuri {2}.
+310	Tambarin buɗewa ‘{0}’ a layi {1} wuri {2} bai dace da tambarin rufewa na ‘{3}’ ba.
+311	Fayil ɗin ya ƙare ba zato. Ba a rufe waɗannan ɓangarori ba: {0}.
+312	Fayil ɗin ya ƙare ba zato yayin karanta {0}.
+313	Ba a yi tsammanin ‘{0}’ ba. An yi tsammanin ‘{1}’ ko ‘{2}’.
+314	Ba a yi tsammanin ‘{0}’ ba. An yi tsammanin ‘{1}’.
+315	Ba a yi tsammanin ‘{0}’ ba. An yi tsammanin tazara.
+316	‘{0}’, mai ƙimar hexadecimal {1}, harafi ne mara inganci a siffa.
+317	‘{0}’, mai ƙimar hexadecimal {1}, harafi ne mara inganci.
+318	Suna ba zai iya farawa da harafin ‘{0}’ ba, mai ƙimar hexadecimal {1}.
+319	Ba za a iya saka harafin ‘{0}’, mai ƙimar hexadecimal {1}, a cikin suna ba.
+320	Ba a yarda da ‘]]>’ a cikin bayanan haruffa ba.
+321	‘{0}’ sunan siffa ne da ya maimaitu.
+322	Ba a bayyana gaban suna ‘{0}’ ba.
+323	Ishara zuwa entity da ba a bayyana ba: ‘{0}’.
+324	An sami kuskure yayin karanta EntityName.
+325	Nahawu mara inganci na isharar entity ta lambar hexadecimal.
+326	Nahawu mara inganci na isharar entity ta lambar goma-goma.
+327	Akwai ɓangaren tushe fiye da ɗaya.
+328	Ɓangaren tushe ya ɓace.
+329	Bayanan da ke matsayin tushe ba su da inganci.
+330	Tambarin rufewa da ba a yi tsammani ba.
+331	Akwai rubutu cikin alamomin zance da ba a rufe ba.
+332	Sharhin XML ba zai iya ƙunsar ‘--’ ba, kuma ‘-’ ba zai iya zama harafi na ƙarshe ba.
+333	Bayyanawar XML da ba a yi tsammani ba. Dole bayyanawar XML ta zama abu na farko a takardar, kuma ba a yarda da wata tazara kafin ta ba.
+334	Saboda tsaro an haramta DTD a wannan takardar XML. Don ba da damar sarrafa DTD, saita halayyar DtdProcessing ta XmlReaderSettings zuwa Parse, sannan a miƙa saitunan ga XmlReader.Create.
+335	Harafi mara inganci a tsarin haruffa da aka bayar.
+336	Bayyanawar sararin suna mara inganci.
+337	Lambar siga ‘{0}’ ba ta da inganci.
+338	Ba za a iya isa ga fayil ɗin ‘{0}’ ba domin wani shiri yana amfani da shi.
+339	Ba a iya samun fayil ɗin ‘{0}’ ba.
+340	Ba a iya samun wani ɓangare na hanyar ‘{0}’ ba.
+341	An hana isa ga hanyar ‘{0}’.
+342	Fayil ɗin ‘{0}’ yana nan tuni.
+343	Hanyar ‘{0}’ ta yi tsawo da yawa, ko wani ɓangarenta ya yi tsawo da yawa.
+344	Tsarin fayiloli na karatu kawai: ‘{0}’
+345	Babu isasshen wuri a faifai don ‘{0}’.
+346	Babu isasshen wuri a faifai.
+347	Ba za a iya karantawa bayan ƙarshen bayanan ba.
+348	Bayanin farko na wani fayil a cikin rumbun ya lalace.
+349	Ba a iya samun rikodin ƙarshen babban kundi na rumbun ba.
+350	Lambar bincike ta CRC32 ta bayanan da aka ciro ba ta dace da wadda ake tsammani daga rumbun ba.
+351	An matse wannan fayil na rumbu da hanyar matsewa mara goyon baya.
+352	Samfuri mara inganci ‘{0}’ a wuri {1}. {2}
+353	Alamomin ) ba su isa ba.
+354	Alamomin ) sun yi yawa.
+355	Alamar maimaitawa ‘{0}’ ba ta biyo bayan komai ba.
+356	Alamar maimaitawa ‘{0}’ a kan wata alamar maimaitawa.
+357	Ba a rufe rukunin [] ba.
+358	Kewayon [x-y] yana juye.
+359	Ba za a iya saka ajin \\{0} a kewayon haruffa ba.
+360	{{x,y}} ba daidai ba ne idan x > y.
+361	Dole lambobin maimaitawa da na rukunin kamawa su zama ƙasa da ko daidai da Int32.MaxValue.
+362	\\ ba daidai ba ne a ƙarshen samfuri.
+363	Ba a san jerin gudun hijira \\{0} ba.
+364	Lambobin hexadecimal ba su isa ba ko ba su da inganci.
+365	Ba a san halayyar ‘{0}’ ba.
+366	Ishara zuwa lambar rukuni da ba a bayyana ba: {0}.
+367	Ishara zuwa sunan rukuni da ba a bayyana ba: ‘{0}’.
+368	Sunan rukuni mara inganci: dole sunayen rukuni su fara da harafin kalma.
+369	Ba a san wannan tsarin rukuni ba.
+370	Lokacin injin regex ya ƙare yayin neman abin da ya dace da samfurin a cikin rubutun. Hakan na iya faruwa saboda dalilai da yawa, har da rubutu mai girma sosai ko yawan komawa baya da maimaitawa cikin maimaitawa, isharar baya da sauran abubuwa ke haifarwa.
+371	Ba a iya juya baitoci {0} a wuri {1} daga tsarin haruffan da aka ƙayyade zuwa Unicode ba.
+372	Rahoton tsarin kwamfuta: {0}
+373	Babban kundin rumbun ya lalace.
+374	Adadin fayilolin da ake tsammani a rikodin ƙarshen babban kundi bai dace da adadin da ke cikin babban kundin ba.
+375	Ba za a iya riƙe wurin babban kundin a cikin Int64 ba.
+376	Ba a goyon bayan rumbuna da aka raba gida-gida.
+377	Ana buƙatar kalmar sirri don fayilolin da aka ɓoye da lamba.
+378	Kwatantawa
+379	Koma edita
+380	Hanya 2
+381	Hanya 3
+382	Tushe
+383	Bitar gama-gari
+384	Zaɓi fayil…
+385	Halayen tushe
+386	Cire tushe
+387	OCR na Asali
+388	EPUB na yanzu
+389	PDF na sikan
+390	Kwatanta salo
+391	Tsarin HTML
+392	Zaɓin bambanci
+393	Canji na farko
+394	Canji na ƙarshe
+395	Duk canje-canje
+396	An tabbatar
+397	An maido
+398	An tsallake
+399	Halin canji
+400	Tsara rubutu
+401	Nauʼoʼi
+402	Canje-canjen da ake gani
+403	Rahoton bita
+404	Gama-gari
+405	Karatu layi-layi
+406	Tushen kwatance da ake gani
+407	Nuna asalin kwatance
+408	Nuna PDF na sikan na kwatance
+409	A bar aƙalla tushen kwatance ɗaya a bayyane.
+410	Ba a nuna Asali. Har yanzu yana haɗe kuma kwatantawar ba ta canza ba.
+411	Ana sake nuna Asali.
+412	Ba a nuna PDF na sikan. Har yanzu yana haɗe tare da daidaitawarsa.
+413	Ana nuna PDF na sikan.
+414	Haɗa Asali kafin nuna shi.
+415	Haɗa PDF na sikan kafin nuna shi.
+416	Buɗe filin aiki na Kwatanta don zaɓar tushen kwatance da ake gani.
+417	Soke
+418	Dole ƙimar shimfiɗa ta zama tabbatacciyar lamba sama da sifili: {0}
+419	Rufe
+420	An gada
+421	Samfoti
+422	Ajiye
+423	Je zuwa
+424	Wuraren amfani da salon da aka zaɓa
+425	Shigo da…
+426	{0} · {1}
+427	Aiwatar
+428	[tazara marar yankewa]
+429	Zaɓi maye gurbin da za a aiwatar
+430	Wuri a tushe {0}: {1} · {2} → {3}
+431	HTML na yanzu
+432	Saka
+433	Harshe
+434	Ba a ƙayyade ba
+435	Sashe na yanzu
+436	Littafin gaba ɗaya
+437	Fitar da…
+438	Canje-canjen da aka gabatar: {0}
+439	Abin da aka zaɓa
+440	Daidaita tsakiya
+441	Daidaita hagu
+442	Daidaita dama
+443	Aiwatar a daftarori
+444	Fitar da EPUB
+445	Da farko buɗe EPUB na Gyararre.
+446	Sake suna
+447	Tantancewa
+448	Daidaitawa
+449	Fayilolin da abin ya shafa
+450	Kuskure
+451	Gargaɗi
+452	karkace
+453	Manna da zaɓuɓɓuka
+454	Asali
+455	Gyararre
+456	Daftari
+457	Ana iya gyarawa
+458	Karatu kawai
+459	Bayanan ƙasan shafi
+460	{0} · {1} · {2} · {3}
+461	Rubutu
+462	{0} · {1} · {2}
+463	An ware daftarori marasa inganci ({0})
+464	Zaɓuɓɓuka
+465	Canje-canje
+466	Matsar da ɓangarori
+467	Ƙaʼidodin canza CSS
+468	Ƙaʼidodin canza HTML
+469	Ƙaʼidodin canza rubutu
+470	CSS
+471	Ɓangare
+472	Tsara rubutu
+473	Sakin layi
+474	Salo
+475	Tsarin haruffa
+476	Ƙarin rukunoni
+477	Abubuwan tarin na gaba
+478	Abubuwan tarin na baya
+479	Girman shigar layi a ginshiƙai
+480	Gefen hagu
+481	Tazarar layuka
+482	Gefen dama
+483	{0} {1}
+484	A kashe
+485	A kunne
+486	{0} · {1}
+487	EPUB sh. {0}
+488	Bita
+489	Kowane fayil na HTML yana da editansa da daftarinsa. Zaɓi, bugawa, mannawa da gyaran sakin layi suna zama cikin wannan fayil. Haɗa ko raba fayilolin EPUB yana buƙatar umarnin tsari dabam, kuma babu shi a nan.
+490	Ƙarin tabobi
+491	Duhu
+492	Haske
+493	Abubuwan ciki
+494	ba a zaɓi littafi ba
+495	Dace da faɗi
+496	Gyare-gyaren da aka aiwatar a daftarin Gyararre: {0}.
+497	Tushe, zaɓi ko furofayil ya canza yayin da gyare-gyaren suke buɗe. An kiyaye sababbin gyare-gyarenku.
+498	Zaɓi abin da ya dace da shi a takardar.
+499	XHTML na yanzu
+500	A kunne
+501	A kashe
+502	Ba a haɗa da gyare-gyaren da ba a aiwatar ba.
+503	Nemo kalma idan an danna ta
+504	Danna kalma don neman maʼanarta, ko danna F2 don gyara rubutun.
+505	Idan an danna
+506	Harshen ƙamus
+507	Atomatik
+508	Nemo kalma a ƙamus
+509	Yana neman kalmar a ƙamusoshin da aka shigo da su don harshenta. Waɗannan fayiloli kaɗai ake karantawa; ana aika kalmar zuwa wiktionary.org ne kawai idan kun danna Buɗe a Wiktionary. Kalmar da babu ta a ƙamus ba kuskure ba ce. Ƙamus ɗin da kuka ƙara yana ɗaukar harshen da ke filin Harshe.
+510	Kalma
+511	Nemo maʼana
+512	Bayanan ƙamus
+513	Ƙamusoshin da aka shigo da su
+514	Ƙara ƙamus…
+515	Cire ƙamus
+516	Bayanan da aka samo na “{1}”: {0}.
+517	Babu “{0}” a wani ƙamus na wannan harshe da aka shigo da shi. Hakan bai sa kalmar ta zama kuskure ba.
+518	Neman bai iya duba kowane ƙamus ba.
+519	Ba a shigo da wani ƙamus na wannan harshe ba ({0}). Ƙara ƙamus na StarDict don neman maʼanar kalmomi.
+520	ba a saita harshe ba
+521	Rubuta kalma, ko sanya siginar rubutu a cikin kalma kafin buɗe neman maʼana.
+522	{0} — {1} ({2})\n{3}
+523	daidai
+524	bambancin manya/ƙanana
+525	siffar kalma
+526	wani tsarin rubutu
+527	{0} · {1} · kalmomin ƙamus: {2}
+528	{0} — ba a iya karantawa ba: {1}
+529	An ƙara ƙamus “{0}” (kalmomin ƙamus: {1}).
+530	An cire {0} daga jerin ƙamusoshi; ba a taɓa fayilolinsa ba.
+531	Ƙamus ɗin da aka zaɓa ya canza. Ku duba sabon jerin, ku sake gwadawa.
+532	Ba a iya ajiye jerin ƙamusoshi ba.
+533	Shigo da ƙamus na StarDict (.ifo)
+534	Ba a ƙara ƙamus ɗin ba: {0}
+535	Buɗe a Wiktionary
+536	Yana buɗe shafin kalmar a wiktionary.org a burauzarku. Ana aika kalmar ne kawai idan kun danna wannan maɓalli.
+537	An buɗe shafin kalmar na {0} a burauza.
+538	Ba a iya buɗe burauza don {0} ba; ba a aika komai ba.
+539	Nemo maʼanar kalma a gefen rubutu
+540	Haskaka
+541	Nemo maʼanar kalma
+542	Saitunan ƙamus
+543	Ƙara bayanin kula
+544	{0} · {1}
+545	Ƙamusoshin da aka shigo da su kaɗai ake karantawa. Ana aika kalmar ne kawai idan kun buɗe Wiktionary.
+546	Ƙamus
+547	Gyara wannan sakin layi a Kod don kiyaye tamburansa na XHTML.
+548	Sakin layin da aka zaɓa ba ya nan yanzu.
+549	Maye gurbi ba zai iya ketare iyakar fayilolin XHTML ba. Yi maye gurbi a kowane fayil dabam.
+550	Shafin EPUB {0}
+551	 · #{0}
+552	Da farko buɗe EPUB na Gyararre da ake iya gyarawa.
+553	Kewayon maye gurbi masu hawan juna ko marasa inganci a cikin {0}
+554	Kewayon rubutun da aka nuna masu hawan juna a cikin {0}
+555	Ba a goyon bayan alamomin regex na kamawa ko mahalli a rubutun madadi. Yi amfani da madadi na zahiri ba tare da $1, ${{name}}, $&, $$ ko makamantansu ba.
+556	Bincike a rubutun da aka nuna
+557	Maye gurbi ba zai iya raba harafin Unicode ɗaya ba. Ku gyara regex ɗin ya dace da cikakkun haruffa.
+558	Maye gurbi yana aiki ne kawai a abun cikin Gyararre da ake iya gyarawa.
+559	Da farko zaɓi sakamakon bincike na Gyararre.
+560	Ba a iya danganta kewayon rubutun da aka nuna da tushe cikin aminci ba. Sake yin Nemo.
+561	Gyararre ya canza. Sake yin samfotin maye gurbin.
+562	Tushen ya canza. Ba a maye gurbin komai ba; sake yin samfoti: {0}
+563	Tushen ya canza tun bayan binciken. Sake yin Nemo: {0}
+564	Wannan dacewa a rubutun da aka nuna tana ɗauke da rabe da shirin ya ƙirƙira ko iyakar rubutu mara goyon baya ko mara cika. Zaɓi cikakken rubutu a cikin fayil ɗaya, sannan ku sake gwadawa.
+565	Tushe mai aiki. 
+566	{0} · {1} · {2} · {3}
+567	Layukan ɗigo na tsaye suna nuna abun cikin da ba shi da ɗan uwa. Layukan ɗigo na kwance suna nuna wurin da aka ƙara don daidaita rubutun da suka dace.
+568	Hoton littafi
+569	Duba isharar hoton {0} a Kod.
+570	Wannan shafi ba shi da rubutu ko hoton da tawada za ta zauna a kai.
+571	Tawada a kan shafi
+572	Ba a iya nuna {0} ba.
+573	Buɗe ɓangaren <{0}> a Kod don ganin abun cikinsa.
+574	Rubutun sakin layi
+575	Kewayon tsarawa kai-tsaye: {0}
+576	Magwajin nunin takarda a pikselin CSS
+577	Daftarin da ba a aiwatar ba. 
+578	Danna inda kuke son yin rubutu, ko danna F2 don gyara rubutun da aka zaɓa.
+579	Zaɓi wannan hoto, sannan ku yi amfani da Saka ko gyara hoto don canza tushensa da bayaninsa na samun dama.
+580	{0} · nauyi {1} · faɗi {2} · {3} · siffofin haruffa {4:N0}
+581	AaBbCc 0123 ƁɓƊɗƘƙ ČćĐđŠšŽž
+582	kishingiɗe
+583	a tsaye
+584	Piksel {0} × {1}
+585	Daftari mara inganci da ba a aiwatar ba. 
+586	Babu samfoti don irin wannan fayil.
+587	Buɗe a Kod
+588	Zaɓi rubutu ku kwafa. Ba za a iya canza wannan tushe ba.
+589	Canza girman ginshiƙan tushe na {0} da {1}
+590	Canza girman fanelolin Kod da Zane
+591	Canza girman nunin takardar guda biyu
+592	Ja ko yi amfani da maɓallan kibiyar hagu/dama don canza girma. Home ko dannawa sau biyu yana daidaita fanelolin.
+593	Ja ko yi amfani da maɓallan kibiyar sama/ƙasa don canza girma. Home ko dannawa sau biyu yana daidaita fanelolin.
+594	Ja ko yi amfani da maɓallan kibiyar hagu/dama don canza girma. Home ko dannawa sau biyu yana daidaita duk ginshiƙan tushe.
+595	{0} · {1}
+596	Babu samfoti: waɗannan baitoci ba font mai karantuwa ba ne.
+597	Babu samfoti: waɗannan baitoci ba hoto mai karantuwa ba ne.
+598	Gyare-gyare suna canza daftarin Gyararre. Aiwatar, Ajiye da Fitarwa ba sa taɓa sauya tushen Asali.
+599	Daftari mara inganci
+600	Tushe mara inganci

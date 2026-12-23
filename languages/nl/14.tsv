@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Volgende zichtbare wijziging ({0})
+3903	Geen wijziging geselecteerd
+3904	Openstaand
+3905	Vorige zichtbare wijziging ({0})
+3906	Kopieert de tekst van het Origineel naar de revisie (Origineel → Revisie); het Origineel verandert nooit.
+3907	Origineel herstellen
+3908	Beoordeeld
+3909	Schuiven in Code en Ontwerp koppelen
+3910	Koppel de weergaven binnen deze bron. Als u deze voorkeur wijzigt, blijven beide posities behouden.
+3911	Synchronisatie
+3912	{0} · {1}. {2}
+3913	Nu synchroniseren lijnt uit vanaf het actieve deelvenster. Uitgesloten deelvensters blijven onafhankelijk.
+3914	Vergrendeld
+3915	Handmatig
+3916	Nu synchroniseren
+3917	Lijn de geselecteerde bronnen uit vanaf het actieve deelvenster.
+3918	Synchronisatieopties
+3919	A=A
+3920	Wijzigingen: {0} · lokale verwerking
+3921	De geselecteerde wijziging heeft geen uniek anker meer in het origineel. Selecteer een actuele wijziging.
+3922	Navigatie in een geselecteerde bron wordt automatisch gevolgd.
+3923	Posities blijven onafhankelijk tot Nu synchroniseren.
+3924	Synchronisatie: {0} · {1}
+3925	Synchronisatiegroep: {0} · uitgesloten deelvensters blijven onafhankelijk
+3926	Gesynchroniseerde deelvensters schuiven vloeiend naar de passage van het leidende deelvenster.
+3927	Gesynchroniseerde deelvensters tonen direct de passage van het leidende deelvenster.
+3928	Beoordeeld: {0} / {1}
+3929	Kies een .json-bestemming voor het beoordelingsrapport van de vergelijking.
+3930	Het beoordelingsrapport van de vergelijking moet een ander pad hebben dan het origineel, de revisie, de PDF of het project.
+3931	De vergelijking is gewijzigd tijdens het kiezen van de bestemming; exporteer het beoordelingsrapport opnieuw.
+3932	Beoordelingsrapport geëxporteerd. Verschillen: {0} (onopgelost: {1}, beoordeeld: {2}, overgeslagen: {3}, hersteld: {4}).
+3933	Verschillende bronbestanden: {0}.
+3934	De XHTML- en CSS-bronnen zijn identiek.
+3935	Wijziging 1 van 24 · OCR-correctie
+3936	Tekstdeelvensters omwisselen
+3937	Correctie toepassen en volgende
+3938	Voetnoten en eindnoten vergelijken
+3939	Hoofdtekst vergelijken
+3940	Hoofdtekst en voetnoten vergelijken
+3941	Eerste zichtbare wijziging
+3942	Laatste zichtbare wijziging
+3943	Geen wijzigingen voldoen aan de huidige filters.
+3944	Open een origineel en een revisie om de inhoud te vergelijken.
+3945	Originele tekst herstellen voor geselecteerde wijziging
+3946	Selecteer eerst een zichtbare wijziging.
+3947	Groeperen van Wijzigingen per bestand in-/uitschakelen
+3948	Negeren van zachte afbreekstreepjes bij vergelijking in-/uitschakelen
+3949	Negeren van witruimte bij vergelijking in-/uitschakelen
+3950	Opnemen van verborgen tekst bij vergelijking in-/uitschakelen
+3951	Status Beoordeeld in-/uitschakelen
+3952	XHTML- en CSS-bronnen vergelijken
+3953	Open een Origineel en een revisie om de bronnen te vergelijken.
+3954	Revisie accepteren voor geselecteerde wijziging
+3955	Zichtbare tekstfragmenten in geselecteerd bestand accepteren…
+3956	Zichtbare wachtrij Wijzigingen accepteren…
+3957	Selecteer een zichtbare wijziging met een bronbestand voordat u het voorbeeld van dit bereik bekijkt.
+3958	Pas de openstaande correctie toe of herstel de Revisie-tekst ervan voordat u een batch accepteert.
+3959	De vergelijking of het bereik van de batch is gewijzigd. Open het voorbeeld van de batch opnieuw.
+3960	Tekstniveau
+3961	Wijziging bevestigen
+3962	Handmatig bewerken
+3963	Wijziging overslaan
+3964	Als onopgelost markeren
+3965	Geselecteerde wijzigingen
+3966	Geselecteerde wijzigingen beoordelen
+3967	Beoordelingsrapport van vergelijking
+3968	Wijziging {0} overgeslagen; deze blijft onbeoordeeld en de boeken zijn ongewijzigd.
+3969	De geselecteerde wijziging heeft geen beslissing om te wissen.
+3970	Wijziging {0} is weer onopgelost; de boeken behouden elke bewerking.
+3971	Selecteer een of meer wijzigingen in de lijst Wijzigingen; met Ctrl of Shift breidt u de selectie uit.
+3972	Open beide boeken en laat de vergelijking voltooien voordat u het beoordelingsrapport exporteert.
+3973	Uniforme typografie
+3974	Open Vergelijken om uniforme typografie in beide Ontwerp-deelvensters te gebruiken.
+3975	Kies een .bpworkspace-bestand voor de werkruimte.
+3976	{0} ({1})
+3977	Het werkruimtebestand kan niet worden gelezen.
+3978	Het werkruimtebestand is groter dan {0} tekens.
+3979	Het werkruimtebestand moet een ander pad hebben dan de geopende bronnen.
+3980	Er kunnen niet meer dan {0} aangepaste werkruimten worden bewaard.
+3981	Werkruimtebestanden van versie {0} worden niet ondersteund.
+3982	De werkruimte noemt {0} meer dan eens.
+3983	Het werkruimte-item “{0}” is niet geldig.
+3984	De werkruimte toont geen linttabblad.
+3985	De werkruimte opent met het tabblad “{0}”, dat er niet in wordt weergegeven.
+3986	De indeling van de werkruimte hoort niet bij dit soort werk.
+3987	Een werkruimte, linttabblad of groep heeft een naam van maximaal {0} tekens nodig.
+3988	Concepten toepassen
+3989	HTML opschonen
+3990	Doorlopend
+3991	Donker documentpapier
+3992	Concept verwerpen
+3993	Hele EPUB
+3994	Voetnoot
+3995	HTML
+3996	Afbeelding
+3997	Koppeling
+3998	Presentatie
+3999	Taalcontrole
+4000	Bronkolommen aanpassen…
+4001	Liniaal
+4002	Grootte
+4003	Structuur
+4004	Tabel
+4005	Profiel
+4006	Inhoudsitem
+4007	Referenties
+4008	Hyperlink
+4009	CSS bewerken
+4010	Hele boek
+4011	Bronbereik
+4012	Selectie toepassen
+4013	Alles toepassen
+4014	Inhoud bewerken
+4015	Leesvolgorde
+4016	Taal van boek
+4017	Omslag
+4018	Identificaties
+4019	Pakket
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Rapport exporteren
+4024	Controlebereik
+4025	Controles
+4026	Taal van selectie
+4027	Woord toevoegen
+4028	Negeren
+4029	Vervanglijsten…
+4030	AutoCorrectie
+4031	OCR-fouten herstellen
+4032	Typografie normaliseren
+4033	Opschonen
+4034	Opties…
+4035	Tekst opschonen
+4036	Vorig probleem
+4037	Volgend probleem
+4038	Bevindingen
+4039	Problemen
+4040	Ernst
+4041	Profielen
+4042	EPUBCheck
+4043	Alle problemen
+4044	OCR
+4045	Probleemfilter
+4046	Per pagina
+4047	Blokgrenzen
+4048	Directe opmaak
+4049	OCR-verschillen
+4050	Zoekpaneel
+4051	Zoeken
+4052	Meer panelen
+4053	Bewerken
+4054	Bron bewerken
+4055	Proeflezen
+4056	Volledig vergelijken
+4057	Vaste indeling
+4058	Rij invoegen
+4059	Rij verwijderen
+4060	Kolom invoegen
+4061	Kolom verwijderen
+4062	Rijen en kolommen
+4063	Celeigenschappen
+4064	Cellen
+4065	Koprij
+4066	Tabeleigenschappen
+4067	Afbeelding vervangen
+4068	Alt-tekst
+4069	Indeling
+4070	Naar verwijzing
+4071	Hernummeren
+4072	Verwijzing bewerken
+4073	Koppeling bewerken
+4074	Doel openen
+4075	Concept toepassen
+4076	Zoeken in bron
+4077	Citaties
+4078	Vernieuwen
+4079	Bijschriften en index
+4080	Indexitem markeren
+4081	Zotero
+4082	Verbinden
+4083	Records bijwerken
+4084	Web-API
+4085	Zotero-web-API vernieuwen
+4086	Zotero-web-API verbreken
+4087	Vergelijking starten
+4088	Werkruimte-indelingen
+4089	{0} · huidig
+4090	Drievoudige vergelijking
+4091	Werkruimten
+4092	{0} · huidig
+4093	Werkruimte: {0}. Indeling: {1}.
+4094	Citatie toevoegen
+4095	Bibliografie
+4096	Bibliografie-instellingen
+4097	Citatiestijl
+4098	Citatie bewerken
+4099	Bestaande koppelen
+4100	Citaties ontkoppelen
+4101	Zotero-bibliotheek
+4102	Aan index toevoegen
+4103	Kolom erna toevoegen
+4104	Kolom ervoor toevoegen
+4105	Rij erboven toevoegen
+4106	Rij eronder toevoegen
+4107	Het anker wordt een koppelingsdoel in {0}. De ID moet uniek zijn in dit document; de omringende tekst en ID’s blijven ongewijzigd.
+4108	Anker-ID
+4109	Voetnoot toepassen
+4110	Afbeelding toepassen
+4111	Paginamarkering toepassen
+4112	Afbeelding uit dit boek kiezen
+4113	Eerste rij: {0}
+4114	Eerste rij als kolomkoppen gebruiken
+4115	Rijen: {0} × kolommen: {1}
+4116	De geselecteerde tekst wordt met een relatieve interne verwijzing aan het gekozen doel gekoppeld; de tekst zelf verandert niet.
+4117	Doel
+4118	{0} — {1}
+4119	Tabelkolom verwijderen
+4120	Tabelrij verwijderen
+4121	Figuurbijschrift bewerken
+4122	Tabelbijschrift bewerken
+4123	Label van terugverwijzing
+4124	Voetnoottekst
+4125	Maak of bewerk de nootverwijzing, de noottekst en de wederzijdse terugverwijzingen samen. Geldige openstaande concepten worden eerst toegepast als aparte stap voor Ongedaan maken. Bestaande inline-opmaak en ID’s blijven behouden.
+4126	Nummers volgen de leesvolgorde; een noot waarnaar meermaals wordt verwezen, houdt één nummer en de terugverwijzingen tonen dat. Schakel een rij uit om het label te behouden. Symbolen zonder cijfers worden nooit gewijzigd.
+4127	{0}: {1} → {2} (terugverwijzingen: {3})
+4128	Genummerde verwijzingen in leesvolgorde: {0}; gewijzigde labels: {1}.
+4129	Label van verwijzing
+4130	Verwijzing: {0} · Noot: {1} · Binnenkomende verwijzingen: {2}
+4131	Alternatieve tekst (leeg voor een decoratieve afbeelding)
+4132	Beschrijving (titel)
+4133	Kies een bestaande afbeelding of importeer een PNG-, JPEG-, GIF- of WebP-bestand. Stel de alternatieve tekst, optionele afmetingen en een titelbeschrijving in. Bestaande geregistreerde afbeeldingen gebruiken de gedeelde concept- en bewerkingsgeschiedenis.
+4134	Hoogte in pixels (leeg voor automatisch)
+4135	Het importeren of registreren van een afbeelding werkt het EPUB-manifest bij en past geldige openstaande concepten toe als apart herstelpunt voor Ongedaan maken. Ongeldige concepten blokkeren het importeren en blijven intact.
+4136	Breedte in pixels (leeg voor automatisch)
+4137	Afbeeldingsbestand importeren
+4138	De index in {0} bevat deze term al, met vindplaatsen: {1}; deze plaats wordt de volgende.
+4139	Een nieuw item voor deze term wordt aan de index in {0} toegevoegd.
+4140	Indexterm
+4141	Invoegen
+4142	Tabel invoegen
+4143	Verwijzing invoegen
+4144	Voetnoot invoegen of bewerken
+4145	Afbeelding invoegen of bewerken
+4146	Paginamarkering invoegen of bewerken
+4147	Tabel invoegen of bewerken
+4148	Het boek heeft geen koppen, figuren, tabellen of ankers met een unieke ID.
+4149	Voeg een lege semantische markering in zonder spaties of zichtbare tekst toe te voegen. Bewerk het gedrukte label en de unieke XML-ID. Lokale XML-koppelingen naar een hernoemde ID worden samen bijgewerkt; geldige concepten vormen een aparte stap voor Ongedaan maken.
+4150	Markerings-ID (XML-naam)
+4151	Gedrukt paginalabel
+4152	Het actieve validatieprofiel staat de elementen of attributen die voor deze voetnoot nodig zijn niet toe.
+4153	Het actieve validatieprofiel staat afbeeldingselementen met attributen voor bron en alternatieve tekst niet toe.
+4154	Het actieve profiel staat de elementen of attributen die voor deze paginamarkering nodig zijn niet toe.
+4155	Hernummeren
+4156	Anker
+4157	Kruisverwijzing
+4158	Afbeelding uitlijnen
+4159	Indexitem
+4160	Cellen samenvoegen
+4161	Voetnoten hernummeren
+4162	Cel splitsen
+4163	Tabel van klembord
+4164	Bijschrift
+4165	Kolommen
+4166	Rijen, kolommen, koppen en bijschriften gebruiken de gedeelde conceptgeschiedenis. De inhoud van samengevoegde cellen, rijgroepen en koppelingen met koppen blijven behouden waar cellen overblijven. Als u een rij of kolom verwijdert, verdwijnen de cellen die alleen daarbij horen. Niet-ondersteunde structuren blijven beschikbaar in Code.
+4167	Eerste rij als kolomkoppen gebruiken
+4168	Plaats de cursor in een alinea of kop. Erna wordt een nieuwe semantische XHTML-tabel ingevoegd.
+4169	Tabelbewerking
+4170	Rijen
+4171	Tabel met rijen: {0}, kolommen: {1}; de geselecteerde cel begint op rij {2}, kolom {3}.
+4172	Kopkolom van tabel in-/uitschakelen
+4173	Koprij van tabel in-/uitschakelen
+4174	Bestaande ID-doelen in huidige concepten
+4175	Koppeling invoegen of bewerken
+4176	Kies een bestaande ID of voer een lokale boekverwijzing of een http-, https-, mailto- of tel-URL in. Interne doelen worden aan de huidige concepten getoetst. Wijzigingen gebruiken de gedeelde concept- en bewerkingsgeschiedenis.
+4177	Koppelingsverwijzing
+4178	#bestaande-id, chapter.xhtml#bestaande-id of https://example.com
+4179	Het actieve validatieprofiel staat geen nieuwe of gewijzigde koppelingen toe. U kunt een bestaande koppeling verwijderen met behoud van de tekst en de attributen van de auteur.
+4180	Koppeling verwijderen
+4181	Eindnoot ingevoegd; de noottekst staat in {0}.
+4182	De context van de voetnoot is gewijzigd terwijl de editor open was. Uw nieuwere bewerkingen zijn behouden.
+4183	Voetnootverwijzing, noottekst en terugverwijzingen bijgewerkt.
+4184	“{0}” is toegevoegd aan de index in {1}.
+4185	Index opnieuw gegenereerd in {1}. Items: {0}.
+4186	De index in {1} krijgt items: {0}. Toe te voegen gemarkeerde plaatsen: {2}; te verwijderen vindplaatsen zonder plaats in de tekst: {3}.
+4187	{0}  ({1})
+4188	Naar plaats
+4189	Dit item wijst naar geen gemarkeerde plaats. Het blijft staan zoals het is geschreven.
+4190	Index
+4191	Deze plaats is niet te vinden in het huidige concept van {0}. Corrigeer het concept of pas het toe.
+4192	Gemarkeerde plaatsen
+4193	De index wordt gelezen…
+4194	De index in {1} is bijgewerkt. Items: {0}.
+4195	Indexitems
+4196	Het boek heeft geen gemarkeerde indexterm. Markeer eerst termen met Indexitem markeren.
+4197	Verwijzing {0} verwijderen? Het is de laatste verwijzing naar de noot, dus de noottekst in {1} wordt ook verwijderd: “{2}”. Ongedaan maken herstelt beide.
+4198	Verwijzing {0} en de terugverwijzing verwijderen? De noottekst blijft staan voor de andere verwijzingen: {1}.
+4199	Index invoegen
+4200	Het actieve validatieprofiel staat het gevraagde afbeeldingselement of de attributen ervan niet toe.

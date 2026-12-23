@@ -1,0 +1,300 @@
+4501	Visning
+4502	Sidmärken
+4503	Det finns inga ändrade utkast.
+4504	Exporten blockeras av valideringsfel. Öppna Validering för att granska den tillämpade revisionen.
+4505	Valideringen misslyckades. Rätta profilen eller indata och kör Validering igen: {0}
+4506	Vy
+4507	Vänta tills den pågående filskrivningen är klar.
+4508	Vänta tills EPUB-exporten är klar.
+4509	Vänta tills projektet har sparats.
+4510	Vänta tills rapportexporten är klar.
+4511	Vänta tills exporten av stilbiblioteket är klar.
+4512	Den här utgåvan innehåller inte den arbetsytan.
+4513	Projektet ändrades medan bekräftelsen var öppen. Upprepa åtgärden.
+4514	Automatisk panellayout
+4515	Den automatiska panellayouten återställdes · använd Paneler eller Sök kommandon för att visa ett verktyg
+4516	Jämna ut källkolumnerna
+4517	Panelen Bokutforskare
+4518	Bokens disposition uppdaterades från aktuella utkast
+4519	Panelen Ändringar
+4520	Komprimera eller visa menyflikarna
+4521	Jämförelseläge
+4522	Panelen Rättelse
+4523	Förkasta aktivt utkast
+4524	Docka lossa fäst eller dölj arbetsytans verktyg
+4525	Redigeringsläge
+4526	Panelen Sök i EPUB
+4527	Gå till fel som hindrar Spara eller Exportera
+4528	Dölj Inspektör
+4529	Panelen Inspektör
+4530	Läs in sparad layout för arbetsytan Jämför
+4531	Läs in sparad layout för arbetsytan Redigera
+4532	Läs in sparad layout för arbetsytan PDF, tre vägar
+4533	Det finns ingen ändring i det aktiva utkastet att göra om. Tillämpa eller förkasta utkast innan du gör om en tillämpad transaktion.
+4534	Det finns ingen ändring i det aktiva utkastet att ångra. Tillämpa eller förkasta utkast innan du ångrar en tillämpad transaktion.
+4535	Öppna en bokkälla innan du använder eller sparar en layout för arbetsytan.
+4536	Öppna en EPUB för att använda layouten Redigera.
+4537	Öppna original, revision och PDF för att använda layouten PDF, tre vägar.
+4538	Panelen PDF-justering
+4539	Gör om i aktivt utkast eller tillämpad transaktion
+4540	Uppdatera bokens disposition
+4541	Nollställ arbetsytans aktuella layout till standard
+4542	Ändra källkolumnernas bredd med tangentbordet
+4543	Ta bort aktuell EPUB-källa
+4544	Ta bort originalets OCR-källa
+4545	Spara arbetsytans aktuella layout i projektet
+4546	Visa först minst två källkolumner.
+4547	Den aktiva resursen har inget utkast att förkasta.
+4548	PDF-jämförelse med tre källor
+4549	Tvåvägsjämförelse
+4550	Ångra i aktivt utkast eller tillämpad transaktion
+4551	Panelen Validering
+4552	Standardlayouten {0} återställdes · sparade platser är bevarade
+4553	 (standard)
+4554	Layouten {0}{1} lästes in · utkast och läspositioner är bevarade
+4555	Layouten {0} lagrades i projektet · välj Spara projekt för att behålla den
+4556	Layouten ”{0}” lästes in. Utkast och läspositioner är bevarade
+4557	 (sparad)
+4558	Layouterna kunde inte skrivas till dina inställningar. Inget ändrades
+4559	Layouten ”{0}” är inte längre sparad
+4560	Layouten ”{0}” sparades med dina inställningar
+4561	Sparade layouter uppdaterades: {0}
+4562	Egna arbetsytor uppdaterades: {0}
+4563	Slutför filskrivningen före stängning…
+4564	En filskrivning pågår. Nya ändringar är fortfarande osparade.
+4565	Vänta tills dokumentändringen är klar.
+4566	Uppdatera disposition
+4567	{0} togs bort från projektet. Spara för att behålla ändringen.
+4568	Originalet tas bort från projektet med sin sidkalibrering, och jämförelsen och dess granskningsbeslut gäller inte längre. Revisionen och originalfilen på disken är oförändrade.
+4569	Revisionen tas bort från projektet med sin ändringshistorik, och jämförelsen och dess granskningsbeslut gäller inte längre. Originalet och EPUB-filen på disken är oförändrade. Exportera eller spara först om du vill behålla ändringarna.
+4570	{0} revisionsutkast som inte är tillämpade förkastas.
+4571	Vänta tills filskrivningen är klar innan du ersätter en bok.
+4572	Redigerar EPUB · lokal bearbetning
+4573	Programmeny
+4574	Spara eller öppna ett projekt först.
+4575	Historiken ändrades medan översikten var öppen. Öppna den igen innan du väljer ett steg.
+4576	Återställningsversionen är skadad och kan inte återställas.
+4577	Ljust tema
+4578	Mörkt tema
+4579	Grafit
+4580	Varmt ljus
+4581	Systemtema
+4582	Växla mörkt dokumentpapper
+4583	Gränssnittsspråk: System
+4584	Gränssnittsspråk: English
+4585	Gränssnittsspråk: Srpski (latinica)
+4586	Gränssnittsspråk: Српски (ћирилица)
+4587	{0} utkaständringen i {1} · gemensam historik för Kod och Design · den tillämpade boken är oförändrad
+4588	Gjorde om
+4589	Ångrade
+4590	Komprimera menyflikarna
+4591	{0} ({1})
+4592	Visa menyflikarna
+4593	Det gick inte att slutföra {0}: {1}
+4594	Ett oväntat fel avbröt {0}. En felrapport sparades i {1}.
+4595	Ett oväntat fel avbröt {0}. Felrapporten kunde inte sparas.
+4596	Nollställ layout
+4597	Hantera layouter…
+4598	Hantera arbetsytor…
+4599	Spara aktuell layout…
+4600	Importera arbetsyta…
+4601	Exportera arbetsyta…
+4602	Anpassa arbetsyta och menyflikar…
+4603	Utkasten ändrades medan listan var öppen. Öppna den igen innan du väljer en åtgärd.
+4604	Avbryt pågående åtgärder
+4605	De pågående åtgärderna avbröts · arbetsytan behåller de resultat som visas
+4606	{0} (+{1})
+4607	Licenser och meddelanden för BookProof
+4608	Min arbetsyta
+4609	Arbetsytan {0} exporterades till {1}.
+4610	Arbetsytan är inte längre sparad.
+4611	Jämför
+4612	Kopiera
+4613	Klipp ut
+4614	EPUB
+4615	Redigera
+4616	Fil
+4617	Markera allt
+4618	Källa
+4619	Arbetsyta
+4620	Välj gränssnittsspråk…
+4621	Sök på eget eller engelskt namn
+4622	System ({0})
+4623	{0} · visar gränssnittet på {1}, inte i en egen översättning
+4624	{0} · enheten har inget teckensnitt för den här skriften
+4625	Inget tillgängligt språk har det här namnet.
+4626	Ändringen gäller direkt. Boken, dess språk och dina utkast påverkas inte.
+4627	Länken ”{0}” anger en resurs eller ett fragment som inte finns i boken.
+4628	Bruten länk
+4629	Den exakta källtaggen kan inte hittas. Rensningen avbröts.
+4630	Välj ett XHTML-element eller det aktuella XHTML-dokumentet.
+4631	Välj Tagg, Ärv eller Okänt språk.
+4632	Rensningen skulle ändra textinnehållet. Källkoden behölls.
+4633	CSS-lint
+4634	ID:t ”{0}” används redan i det här dokumentet.
+4635	Dubblett av ID
+4636	CSS-koden kunde inte formateras säkert. Källkoden behölls.
+4637	Formateringen skulle ändra XML-innehållet. Källkoden behölls.
+4638	Ärv språk
+4639	Språkredigering kräver ett enda rotelement i XHTML-dokumentet.
+4640	{0} vid position {1} i källkoden
+4641	Markera text inom ett enda stycke som stöds. Lämna befintliga sidmärken, notlänkar och hela element med ID utanför det område som ersätts.
+4642	Ta bort tomt class-attribut (attributselektorer kan påverkas)
+4643	Ta bort upprepade klassnamn (selektorer med exakt värde kan påverkas)
+4644	Byt namn på {0} till {1} (semantisk betoning; CSS-selektorer kan påverkas)
+4645	Ange språk
+4646	Formatera taggattribut
+4647	Den aktiva profilen tillåter inte båda språkattributen på det här elementet. Ärv kan ta bort befintliga språkattribut.
+4648	Målet för dokumentspråket är inaktuellt.
+4649	Språkmålet är inte längre tillgängligt.
+4650	Källkoden har ändrats. Öppna språkdialogrutan igen för det aktuella målet.
+4651	Okänd CSS-egenskap ”{0}”.
+4652	Attribut som den aktiva profilen tillåter. Ange dess värde själv
+4653	Attributnamn
+4654	Värde för {0}
+4655	Klass från den aktiva profilen, boken eller stilmallen
+4656	Sluttagg
+4657	At-regel
+4658	CSS at-regel. Skriv själv dess inledning och block
+4659	Element som den aktiva profilen tillåter
+4660	ID som används i boken
+4661	CSS-egenskap
+4662	CSS-egenskap eller anpassad egenskap. Ange dess värde själv
+4663	Lokal resurs
+4664	Selektor
+4665	Nyckelord som egenskapen accepterar
+4666	Anpassad egenskap
+4667	Anpassad egenskap som deklareras i bokens stilmallar
+4668	XHTML-taggnamn. Skriv själv resten av taggen
+4669	Elementnamn
+4670	ID i den aktuella resursen
+4671	Lokal EPUB-resurs eller fragmentmål
+4672	Oanvänt ID i den aktuella resursen
+4673	Attribut som formatet definierar för elementet. Ange dess värde själv
+4674	Element som formatet tillåter här. Skriv själv resten av taggen
+4675	Värde som formatet definierar för attributet
+4676	CSS-block
+4677	Lägg till attribut
+4678	Gäller det här målet och dess underordnade element i filen. Språket i EPUB-paketet och andra filer ändras inte.
+4679	Tillämpa attribut
+4680	Tillämpa språk på målet
+4681	Tillämpa på målet
+4682	Ändra, ta bort eller lägg till attribut som den aktiva profilen tillåter. Ett ändrat ID uppdateras i alla länkar och ID-referenser till det. Ett ID som används kan inte tas bort, och ID:n förblir unika. Väntande utkast tillämpas tillsammans med ändringen som ett enda steg, som du kan ångra.
+4683	Attribut för <{0}>
+4684	Språktagg enligt BCP 47
+4685	Välj en språkinställning.
+4686	Rensa HTML · granska innan utkastet ändras
+4687	Konvertera b/i till semantiska strong/em
+4688	Språk för aktuellt HTML-dokument
+4689	Aktuell HTML-fil
+4690	Aktuell XHTML-källkod
+4691	Underlaget räcker inte för att föreslå ett språk.
+4692	{0} ({1}) · {2}
+4693	Markera ett längre textställe för att identifiera språket.
+4694	Markeringen innehåller mer än ett skriftsystem.
+4695	Måttlig säkerhet
+4696	Hög säkerhet
+4697	Elementattribut
+4698	 #{0}
+4699	Elementets språk
+4700	Elementet <{0}>
+4701	Befintliga lang och xml:lang stämmer inte överens. När en tagg tillämpas får båda det valda värdet.
+4702	Ärv från överordnat
+4703	Ärvt XHTML-språk: {0}
+4704	Innehållets språk
+4705	{0} · textområden: {1}
+4706	Deklarerat på elementet
+4707	Innehållet använder flera språk.
+4708	Metadata i EPUB-paketet · {0}
+4709	{0} · Position i källkoden {1} · Längd {2} · {3}
+4710	Språkinställning
+4711	Språktagg
+4712	Fel vid språkvalidering
+4713	Värde
+4714	inget deklarerat
+4715	Förhandsgranska Rensa HTML
+4716	Föreslagna ändringar: {0} · textnoder oförändrade · inga element tas bort eller byter ordning. Class-attribut och betoningstaggar kan påverka CSS-matchning, tillgänglighetssemantik och utseende. Granska den exakta källkoden nedan. Den tillämpade EPUB-filen ändras inte förrän du väljer Tillämpa utkast.
+4717	Föreslagen XHTML-källkod
+4718	Ta bort
+4719	Ta bort tomma class-attribut
+4720	Ta bort {0}
+4721	Ta bort upprepade klassnamn
+4722	Ta bort målets språkattribut och använd det språk som ärvs.
+4723	Bokens språk
+4724	Identifiera språk
+4725	Serbiska (kyrilliska)
+4726	Serbiska (latinska)
+4727	Ange både lang och xml:lang på målet. Språktaggens versaler och gemener normaliseras.
+4728	Gör båda språkattributen tomma, vilket uttryckligen markerar målets språk som okänt.
+4729	{0}{1} · källkod {2}:{3}
+4730	Granska ändringarna innan du tillämpar dem. Löptext i dokument med författarstilar och annat innehåll som är känsligt för blanktecken lämnas orörd.
+4731	Alternativ för källkodsformatering
+4732	Bryt långa källkodsrader
+4733	Dra in med tabbar
+4734	Önskad radbredd i kolumner
+4735	{0} (ändringar: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Den aktiva profilen tillåter inte språkattribut här. Ärv kan ta bort dem.
+4738	okänt
+4739	Okänt språk (tomma attribut)
+4740	Använd förhandsgranskningen som utkast
+4741	En medföljande källkodsgrammatik saknas: {0}
+4742	Klicka för att välja en källkodsrad. Upp/Ned, Page Up/Page Down, Home och End navigerar mellan raderna. Kartan visar inte tryckta sidor eller PDF-sidor.
+4743	Vik ihop källkod
+4744	Kopiera markerad källkod
+4745	Vik ut källkod
+4746	Vikning
+4747	Gå till matchande XML-tagg
+4748	 · skrivskyddad
+4749	Välj resursens källkod
+4750	Vikning/matchning av källkod är inte tillgänglig: {0}
+4751	Attribut…
+4752	Förhandsgranska Rensa HTML…
+4753	Slutför XHTML…
+4754	Språk för aktuellt HTML-dokument…
+4755	Elementets språk…
+4756	Sök i aktuell källkod…
+4757	{0} · {1}: {2}
+4758	Formatera attribut i källkoden
+4759	Gå till rad och kolumn…
+4760	Gå till matchande CSS-parentes
+4761	Öppna lokal referens
+4762	{0} · {1} · källkodsöversikt · rader: {2} · markören på rad {3}
+4763	Byt namn på omslutande element…
+4764	Ersätt i aktuell källkod…
+4765	Vik ihop eller ut här
+4766	Ta bort omslutande inline-element
+4767	Omslut markering…
+4768	 · syntaxfel på rad {0}
+4769	Klistra in
+4770	Matcha målets stil
+4771	Inklistringsläge
+4772	Oformaterad text
+4773	Förhandsgranskning av text i Urklipp
+4774	Oformaterad text använder styckestilen. Formatering som stöds behåller semantisk betoning och säkra externa länkar. Matcha målets stil behåller den aktuella inline-stilen. Skript, händelser, inbäddade objekt, ID:n från Urklipp och importerad CSS tas bort. Klistra in i ett enda stycke. Befintliga sidmärken, notlänkar och ID:n är skyddade.
+4775	Formatering som stöds
+4776	Byt namn på element
+4777	Byt namn på elementet som innehåller markeringen i källkoden. Inline-taggar kan bli andra inline-taggar som stöds. Stycken och rubriker kan bli andra stycke- eller rubriktaggar. ID:n och alla attribut behålls. CSS-matchning och semantik kan påverkas.
+4778	Byt namn på element i källkoden
+4779	Omslut markering
+4780	Omslut helt inline-innehåll i XHTML-dokumentets body. Text och befintlig uppmärkning behålls. Den nya semantiska taggen kan påverka stilen.
+4781	Omslut markering i källkoden
+4782	XHTML-tagg
+4783	Efter
+4784	Efter · {0}
+4785	Före
+4786	Före · {0}
+4787	Träffar: {0} · filer: {1} · Före / Efter · bokstavlig ersättningstext (ingen regex-ersättning)\nÄndringarna förblir källutkast. Ångra ersättning återställer hela omgången. Tillämpa utkast för in den i revisionen.
+4788	Förhandsgranska ersättning
+4789	Ersätt alla kräver fullständiga resultat, utan avkortning, överhoppade resurser eller träffar som går över filer eller saknar plats i källkoden. Begränsa sökningen och försök igen.
+4790	Ersatta träffar: {0}; filer med revisionsutkast: {1} · Ångra ersättning återställer omgången
+4791	Ersättningsomgången ångrades · övriga utkast är bevarade
+4792	Kör Sök i den aktuella sessionen innan du ersätter.
+4793	Rensningsändringar i det aktiva utkastet: {0} · {1} ångrar dem
+4794	Samlar lokala XHTML-förslag…
+4795	Aktuellt HTML-dokument
+4796	Språkändringen avbröts.
+4797	Språkmålet har ändrats. Välj det aktuella målet och försök igen.
+4798	Språket för {0} uppdaterades i det aktiva utkastet · Ångra tar tillbaka det
+4799	{0} · {1} lokala förslag{2} · Retur/Tabb infogar, Esc avbryter
+4800	Inga rensningsändringar valda

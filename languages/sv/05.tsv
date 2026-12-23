@@ -1,0 +1,300 @@
+1201	Valideringsanmärkningar
+1202	Ej validerade utkast som undantagits från rapporten
+1203	Inga valideringsanmärkningar.
+1204	Validerad {0:u} · Kontrollerad projektversion {1} · Exporterad från version {2}
+1205	Valideringsresultaten för tillämpat innehåll är inaktuella.
+1206	Fel: {0} · Varningar: {1}
+1207	BookProof – valideringsrapport
+1208	Validera EPUB
+1209	Redigera valideringsprofil…
+1210	Öppna föregående valideringsproblem i listan
+1211	Öppna nästa valideringsproblem i listan
+1212	Det finns inga valideringsproblem i listan. Kör valideringen eller välj en annan allvarlighetsgrad eller kategori.
+1213	Det finns inga tillgänglighetsanmärkningar i listan. Kör tillgänglighetsgranskningen eller ändra filtren.
+1214	Lista valideringsproblem av alla allvarlighetsgrader
+1215	Lista bara valideringsfel
+1216	Lista bara valideringsvarningar
+1217	Lista bara valideringsförslag
+1218	Kör EPUBCheck
+1219	EPUBCheck ingår inte i den här versionen. BookProofs interna kontroller är inte EPUBCheck och anger aldrig dess resultat. Kör EPUBCheck separat före publicering.
+1220	Avbryt den pågående valideringen
+1221	Ingen validering pågår.
+1222	Tillämpa kopierad teckenformatering
+1223	Fet
+1224	Bokteman
+1225	Rensa direkt teckenformatering
+1226	Kopiera teckenformatering
+1227	Kopiera först teckenformatering från en markör eller markering i text.
+1228	Skapa namngiven stil
+1229	Ta bort stil
+1230	Infoga hårt blanksteg
+1231	Infoga mjukt bindestreck
+1232	Kursiv
+1233	Ändra namngiven stil
+1234	Ett hårt blanksteg infogades i utkastet.
+1235	Optimera stilar
+1236	Ändra skiftläge
+1237	Streck
+1238	Fler streck…
+1239	gemener
+1240	Citatteckenpar…
+1241	Inledande versal
+1242	Specialtecken
+1243	Nedsänkt
+1244	Upphöjt
+1245	VERSALER
+1246	Markera först ett redigerbart stycke i revisionen.
+1247	Markera först den text som ska formateras.
+1248	Ett mjukt bindestreck infogades i utkastet.
+1249	Genomstruken
+1250	Typografiska rättelser
+1251	Understruken
+1252	Uppdatera stil från markering
+1253	Tillämpa stil: {0}
+1254	Tillämpa optimering
+1255	Tillämpa egenskap: {0}
+1256	Tillämpa på markerade stycken
+1257	Tillämpa granskade rättelser
+1258	Bind angivna ord till nästa ord med ett hårt blanksteg
+1259	Tomma fält ärver från boken. Befintliga infogade deklarationer och regler med !important kan åsidosätta en namngiven stil.
+1260	Designens namn
+1261	Vinröd
+1262	Klassiskt bläck
+1263	Skog
+1264	Monokrom
+1265	Hav
+1266	Kontor
+1267	Sandsten
+1268	Skiffer
+1269	Boken eller dess utkast ändrades medan stildialogrutan var öppen. Öppna dialogrutan igen för att granska de aktuella stilarna.
+1270	Bläddra efter teman…
+1271	Ändra…
+1272	{0}   {1} ({2})
+1273	Teckensnittet tillämpades på den markerade texten i revisionen.
+1274	Teckensnittet kunde inte tillämpas: {0}
+1275	Tecknet infogades
+1276	Teckenstilar
+1277	Välj en färg: {0}
+1278	Välj en teckensnittsfamilj
+1279	Dölj galleriet
+1280	Svart
+1281	Mörkblå
+1282	Mörkgrön
+1283	Mörkröd
+1284	Grå
+1285	Den kopierade teckenformateringen tillämpades på den markerade texten i utkastet.
+1286	Skapa en stil
+1287	Skapa bokdesign
+1288	Skapa en stil från markeringen
+1289	Långt tankstreck
+1290	Tankstreck
+1291	Sifferstreck
+1292	Vågrätt streck
+1293	Bindestreck
+1294	Bindestreck-minus
+1295	Minustecken
+1296	Hårt bindestreck
+1297	Mjukt bindestreck
+1298	Dekoration
+1299	Minska {0}
+1300	Ta bort {0}
+1301	Direktformateringen tillämpades på de markerade styckena.
+1302	Markerade stycken: {0}. Bara ikryssade egenskaper ändras. Egenskaper som inte är ikryssade och delade namngivna stilar behåller sina värden. Ange CSS-längder med enhet där det krävs.
+1303	Markeringen av stycken eller dess källkod ändrades medan dialogrutan var öppen. Öppna styckeformateringen igen för den aktuella markeringen.
+1304	Duplicera {0}…
+1305	Långt tankstreck (—)
+1306	Tankstreck (–)
+1307	Engelska böjda citattecken
+1308	Befintliga stilar behåller sin semantiska tagg. Skapa en ny stil för att välja en annan tagg.
+1309	Teckensnittsfamilj
+1310	Storlek (em, pt, px, %)
+1311	Peka för att förhandsgranska · Klicka för att tillämpa
+1312	Gåsögon
+1313	Rubrik
+1314	Överstrykning
+1315	Blå
+1316	Grön
+1317	Ingen överstrykning
+1318	Rosa
+1319	Gul
+1320	{0}\n\nID: {1}\nKlass: {2}
+1321	Öka {0}
+1322	Den direkta teckenformateringen rensades i det aktiva utkastet.
+1323	Teckenformateringen kopierades. Markera måltexten och välj Tillämpa kopierad teckenformatering.
+1324	Teckenformateringen uppdaterades i det delade utkastet. Du kan ångra. Välj Tillämpa för att föra in den i revisionen.
+1325	 · element {0}
+1326	Ange en Unicode-kodpunkt som XHTML kan lagra.
+1327	[osynligt]
+1328	Slå ihop troliga radbrytningar från OCR
+1329	Behåll befintlig tagg
+1330	Vänsterindrag
+1331	Radavståndet i de markerade styckena ändrades · Ångra återställer det
+1332	Dubbelt
+1333	Enkelt
+1334	Låga/höga citattecken
+1335	Hantera stilar
+1336	Blandat
+1337	{0} – blandat: {1}
+1338	Ändra {0}…
+1339	Ändra stil
+1340	Den oanvända namngivna stilen togs bort. Du kan ångra.
+1341	{0} uppdaterades från markeringen. Självständig lokal formatering behålls. Du kan ångra.
+1342	 · ingen namngiven klass
+1343	Inget stycke är markerat.
+1344	Boken har inga oanvända egna stilar.
+1345	Ord som ska bindas, avgränsade med kommatecken
+1346	NFC · Sammansätt tecken
+1347	NFD · Dela upp tecken
+1348	Normalisera uppdelade diakritiska tecken (NFC)
+1349	Ta med hårda blanksteg
+1350	Behåll hårda blanksteg
+1351	Valfria exakta ersättningar, en per rad: gammalt => nytt. Reglerna körs i ordning och skiljer mellan gemener och versaler. Normaliseringen av diakritiska tecken gissar aldrig saknade accenter.
+1352	Exakta OCR-ersättningar
+1353	Efter
+1354	Stiloptimeringen tillämpades. Filer: {0}. Du kan ångra.
+1355	Före
+1356	Försiktig rensning
+1357	Samla genererad formatering
+1358	Hela EPUB-boken
+1359	Förhandsgranska rensningen av genererade stilar i den valda omfattningen. Författarens stilar, semantik och text bevaras. Osäkra fall hoppas över. Omstruktureringsläget föreslår namngivna stilar och ber alltid om godkännande.
+1360	Optimeringsläge
+1361	Förbereder förhandsgranskning av stiloptimering…
+1362	Granska de exakta föreslagna ändringarna i källkoden. Avbryt lämnar revisionen oförändrad. Tillämpa för in allt på en gång. Ångra återställer den föregående revisionen.
+1363	Förslag till omstrukturering
+1364	Välj ett upprepat styckemönster och godkänn namnet på dess nya stil. Förhandsgranskningen visar stilens gemensamma CSS och de exakta XHTML-ändringarna. Importerad CSS lämnas orörd. Tillämpningen skapar en enda ändring som kan ångras.
+1365	Omfattning
+1366	Namn på den godkända stilen
+1367	Borttagna egenskaper: {0} · Borttagna span: {1} · Sammanslagna span: {2} · Borttagna oanvända regler: {3} · Samlade mönster: {4} · Överhoppade: {5}
+1368	De markerade styckena börjar nu på en ny sida i läsprogram med sidindelning. Ångra tar bort brytningen.
+1369	De markerade styckena justerades med en återanvändbar CSS-klass · Ångra återställer dem
+1370	Ändringen av stycket kunde inte tillämpas: {0}
+1371	Styckestilen tillämpades · återanvändbar CSS · Du kan ångra
+1372	Styckestilar
+1373	Styckets tagg
+1374	Taggen för de markerade styckena ändrades · Ångra återställer den
+1375	Förbereder förhandsgranskning av rättelser…
+1376	Förhandsgranska rättelser
+1377	Ärvs från {0}: {1}
+1378	Anges direkt på elementet (attributet style): {0}. Det åsidosätter elementets stilar.
+1379	Anges av {0} i {1}, rad {2}: {3}
+1380	{0} … {1}   {2}
+1381	Citattecken infogades.
+1382	Citatteckenskick
+1383	Engelska dubbla
+1384	Engelska enkla
+1385	Gåsögon
+1386	Låga-höga (centraleuropeiska)
+1387	Låga-höga (serbiska, tyska)
+1388	Omvända gåsögon
+1389	Enkla gåsögon
+1390	Raka dubbla
+1391	Raka enkla
+1392	Använd språkets skick
+1393	Ta bort mjuka bindestreck
+1394	Ta bort mjuka bindestreck
+1395	Ta bort
+1396	Byt namn på design
+1397	Designen behåller sin identitet, sina stilar och sitt tillämpade tillstånd. Bokens färgpalett ändras inte.
+1398	Byt namn på designen ”{0}”
+1399	Byt namn på {0}
+1400	Byt namn
+1401	Det nya namnet ändrar bara hur BookProof visar stilen. Dess selektor {0} och alla referenser till den i boken förblir oförändrade.
+1402	Ersätt raka citattecken
+1403	Bokdesign
+1404	Bokdesigner
+1405	Skapa stil från markering
+1406	Standard
+1407	Exportera stilbibliotek
+1408	Importera stilbibliotek
+1409	Slå ihop liknande stilar
+1410	Fler stilar
+1411	Fler bokdesigner
+1412	Röd
+1413	Ta bort oanvända stilar
+1414	Ersätt stil
+1415	Högerindrag
+1416	Spara aktuell design som tema…
+1417	Spara stil
+1418	Sparad stil: {0} · {1} · återanvändbar CSS
+1419	Markera ett stycke i Design eller placera markören i ett stycke i Kod.
+1420	Markera först ett stycke i den aktiva källan.
+1421	{0} · stycke {1}{2}{3}
+1422	{0} · markerade stycken: {1}
+1423	Markerad text
+1424	[mjukt bindestreck]
+1425	Avstånd efter
+1426	Avstånd före
+1427	Stilen {0} med selektorn {1} skapades. Tillämpa den från galleriet.
+1428	Egenskaper som stilen anger: {0}. Ärvda från boken: {1}.
+1429	Den nya stilen {0} utgår från {1}. Kryssa för de lokala egenskaper som den ska ange. De markerade styckena och de andra stilarna förblir oförändrade.
+1430	{0} – variant
+1431	Importera
+1432	Lägg till
+1433	{0} – krockar med {1}
+1434	Lägg till som kopia
+1435	Varje definition valideras innan något ändras. Definitioner som krockar föreslås som kopior med en ny klass, så att befintliga stilar blir kvar. Ersätt behåller den befintliga klassen och dess referenser. Importen är ett enda steg att ångra.
+1436	Ersätt den befintliga definitionen
+1437	Hoppa över
+1438	Förekomster av {0}
+1439	Klasser
+1440	Effekt vid första användningen
+1441	Boken har inga klasser.
+1442	Sök förekomster…
+1443	Gå till första användningen
+1444	Bokens alla klasser: var de kommer ifrån, vilka regler som nämner dem, hur ofta de används och vad de gör vid första användningen.
+1445	Ändra definition…
+1446	Ingen stilmall i boken definierar den här klassen.
+1447	Stilkatalogen har ingen stil för den här klassen, så den redigeras i sin stilmall.
+1448	Inget element har den här klassen, så det finns ingen effekt att visa.
+1449	Öppna regel
+1450	{0} öppnades från klassförteckningen.
+1451	{0} har ett fel eller har ändrats sedan klasserna lästes, så inget öppnades.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Läser bokens klasser…
+1454	{0} · användningar: {1} · dokument: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · inom {3}
+1457	Regler som nämner klassen
+1458	Exportera
+1459	Ikryssade definitioner skrivs med sina selektorer, enheter och CSS-värden till ett versionerat bibliotek som andra böcker kan importera. Boken ändras inte.
+1460	Exporterade stildefinitioner: {0}, till {1}.
+1461	Slå ihop
+1462	Stilar som definierar samma tagg med samma egenskaper är ikryssade från början. Rubriker, citat och andra roller hålls åtskilda om du inte kryssar för dem.
+1463	Stilar att slå ihop med den
+1464	Referenser som flyttas till den stil som blir kvar: {0}. Definitioner som försvinner ur katalogen: {1}.
+1465	Stil som blir kvar
+1466	Namn
+1467	Används inte i boken ännu.
+1468	Bokens CSS
+1469	Inbyggd stil
+1470	Direktformatering
+1471	Namngiven stil
+1472	Inte definierad
+1473	{0} ¶
+1474	Förhandsgranskning av stil
+1475	Stilen heter nu {0}. Dess selektor {1} är oförändrad.
+1476	Ersatta referenser: {0}, från {1} till {2}. Ångra återställer dem.
+1477	Ersätt
+1478	Aktuellt dokument ({0})
+1479	Bara den valda stilens klass ändras på varje element som träffas. Andra klasser, infogade stilar och lokala avvikelser blir kvar, och ersättningen är ett enda steg att ångra.
+1480	Element som träffas
+1481	Behålls: {0} · stycke {1} · <{2}> {3} (ersättningsstilen kräver en annan tagg)
+1482	Ersätt stil
+1483	Referenser som ersätts: {0}. Referenser som behålls: {1}.
+1484	Med stil
+1485	{0} (den aktuella stilen använder {1})
+1486	Uppdatera den delade stilen {0} ({1}) från markerade stycken: {2}. Så många element i boken använder den: {3}. Bara ikryssade lokala egenskaper förs över till stilen. Fält med blandade värden kräver ett uttryckligt värde. Självständiga lokala avvikelser blir kvar. Avbryt lämnar boken oförändrad.
+1487	Boken ändrades medan stilanvändningen var öppen. Öppna Stilanvändning igen.
+1488	Stycken som använder {0}: {1}
+1489	Räknar alla element i den tillämpade boken som har respektive stils klass, även infogade användningar och element med flera klasser. Ett stycke utan stilklass använder standardstilen för sin tagg.
+1490	Den här stilen används inte i boken.
+1491	{0} – användningar: {1}
+1492	Stilanvändningen i {0}, stycke {1}, öppnades.
+1493	{0} · stycke {1} · <{2}> {3}
+1494	Används av {0} element i den här boken. När du sparar ändras alla.
+1495	Importerade stildefinitioner: {0}, från {1}. Ångra tar bort dem.
+1496	Sammanslagna stilar: {0}, till {1}. Flyttade referenser: {2}. Ångra återställer dem.
+1497	Smakomdömet\nEn namngiven stil håller din bok enhetlig.
+1498	{0} → {1} · {2}
+1499	Ändringar görs först efter Förhandsgranska och Tillämpa. Välj ett språk för citattecken, ordbindning och OCR-regler. Text märkt med andra språk lämnas orörd. Omärkt text använder det valda språket. Engelska, serbiska, tyska och franska har egna citatteckenskick som standard. Kod, referenser och märkning är skyddade.
+1500	Språktagg

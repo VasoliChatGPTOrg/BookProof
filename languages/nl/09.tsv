@@ -1,0 +1,300 @@
+2401	Bij volgende houden
+2402	Regelhoogte in afdruk
+2403	Margehulplijnen
+2404	Marges
+2405	PDF-koppelingen markeren
+2406	Afwijkende metadata
+2407	Metadatapagina
+2408	Volgende afdrukpagina
+2409	Boektekst normaliseren
+2410	Afdrukstand
+2411	Regels voor pagina-einden
+2412	Paginanummering
+2413	Paginaverschuiving
+2414	Paginabereik
+2415	Geavanceerde pagina-instelling
+2416	Papierformaat
+2417	Alinea-instellingen voor afdruk
+2418	PDF-indeling
+2419	PDF-opties
+2420	Preflight
+2421	Vorige afdrukpagina
+2422	Printerkalibratie
+2423	Afdrukprofiel
+2424	Afdrukprofiel dupliceren
+2425	Afdrukprofiel exporteren
+2426	Nieuw afdrukprofiel
+2427	Afdrukprofiel opslaan
+2428	Leestekens normaliseren
+2429	Conversieopties resetten
+2430	Sjablonen voor kop- en voettekst
+2431	Hoofdstuk- en sectie-einden
+2432	Velstand
+2433	Velinstellingen
+2434	Velformaat
+2435	Bronstijlen behouden
+2436	Afstand na in afdruk
+2437	Afstand voor in afdruk
+2438	Inhoud detecteren
+2439	Plaats van inhoud
+2440	Transliteratie
+2441	Regels samenvoegen
+2442	Pagina’s naast elkaar
+2443	Logische pagina’s
+2444	Meerdere pagina’s
+2445	Velvoorbeeld
+2446	Eén pagina
+2447	Weduwe- en weesregels
+2448	Na: Revisie
+2449	Voor: {0}
+2450	Afwijkende pagina’s: {0} van {1}
+2451	Niet in deze afdruk
+2452	geen pagina wijkt af
+2453	de weergegeven pagina’s verschillen
+2454	de weergegeven pagina’s zijn gelijk
+2455	{0}, wijkt af
+2456	Ingesloten omslag · {0}
+2457	Voorbeeld van vervangende omslag
+2458	{0} × {1} px, {2}
+2459	Regel toevoegen
+2460	Zijde
+2461	Wijzigingen vergelijken
+2462	Inhoud
+2463	Omslag
+2464	CSS
+2465	Streepjes weg
+2466	Hoofdstukken
+2467	Koppen
+2468	Inspringen
+2469	Lettertype
+2470	Lettertypeopties
+2471	Grootte
+2472	Voettekst
+2473	Koptekst
+2474	Heuristieken
+2475	Inschakelen
+2476	HTML
+2477	Woordafbreking
+2478	Inspector
+2479	Bij volgende
+2480	Regelhoogte
+2481	Metadata
+2482	Einden
+2483	Verschuiving
+2484	Formaat
+2485	Leestekens
+2486	Sjablonen
+2487	Secties
+2488	Afdrukstand
+2489	Bronstijlen
+2490	Tekst
+2491	Detectie
+2492	Plaatsing
+2493	Translitereren
+2494	Samenvoegen
+2495	Boek · compact
+2496	Boek · ruim
+2497	Zonder marges
+2498	Onder
+2499	Klassieke negendeling
+2500	Aangepast
+2501	Aangepaste marges…
+2502	Aangepaste marges zijn ten hoogste {0:0.###} {1} breed. Kies een andere voorinstelling om de zijden ervan te bewerken.
+2503	Boven {0:0.###} · rechts {1:0.###} · onder {2:0.###} · links {3:0.###} {4}
+2504	{0:0.###} {1} aan elke zijde
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Boven {0}/{4} · buiten {1}/{4} · onder {2}/{4} · binnen {3}/{4} van de pagina
+2507	Boven {0:0.###} · buiten {1:0.###} · onder {2:0.###} · binnen {3:0.###} {4}
+2508	Binnen
+2509	Links
+2510	{0} · {1}
+2511	{0} mm
+2512	Spiegelen op tegenoverliggende pagina’s
+2513	Gespiegeld boek
+2514	Gemiddeld
+2515	Smal
+2516	Normaal
+2517	Boven / rechts of buiten / onder / links of binnen. Conventies met een naam, geen papiernormen: de eerste zes komen uit de margegalerie van Word.
+2518	Office 2003
+2519	Buiten
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} van de pagina
+2521	Voorinstellingen voor marges
+2522	Rechts
+2523	Scriptie · gebonden
+2524	Boven
+2525	Breed
+2526	Gespiegeld
+2527	Geëxporteerd naar {1}: pagina’s {0}.
+2528	Geëxporteerd naar {1}: vellen {0}.
+2529	De PDF is niet geschreven: {0}
+2530	Blokkeert de uitvoer: {0}
+2531	Voor de afdruk gewijzigde blokken van het boek: {0} (tekst {1}, structuur {2}, stijl {3}).
+2532	Niets staat deze afdruk in de weg.
+2533	Bevindingen van preflight
+2534	Wat de afdruk van deze revisie met het huidige profiel bevat, en wat niet kan worden afgedrukt zoals het boek en het profiel het aangeven. Er wordt niets gewijzigd.
+2535	Tekst van het boek in de diagnose opnemen
+2536	Opmerking: {0}
+2537	PDF exporteren schrijft de pagina’s van het boek.
+2538	PDF exporteren schrijft de velzijden volgens het inslagschema.
+2539	Geschreven pagina’s: {0} ({1} van {2}).
+2540	Diagnose opslaan…
+2541	Rapport opslaan…
+2542	Geschreven vellen: {0} ({1} van {2}).
+2543	Profiel {0}: pagina’s: {1}, vellen: {2} (velzijden: {3}).
+2544	Preflight van afdruk
+2545	Waarschuwing: {0}
+2546	De ware grootte klopt alleen als het beeldscherm de juiste pixeldichtheid opgeeft.
+2547	achterzijde
+2548	De indeling heeft bevindingen: {0}.
+2549	Gevouwen vellen hebben beide zijden nodig, maar het profiel drukt slechts één zijde af.
+2550	voorzijde
+2551	De afdruk heeft geen pagina’s.
+2552	De printermarges laten geen afdrukbaar gebied op het vel over.
+2553	De printermarges, de printerverschuiving en de snijtekens laten op dit vel geen ruimte voor de pagina’s over. Kies een groter vel of kleinere marges.
+2554	De marges laten geen gebied voor de tekst over.
+2555	De printerverschuiving verplaatst de pagina’s en hun afloop tot in de printermarge van het vel: met de verschuiving hebben de pagina’s {0} × {1} mm nodig, maar het afdrukbare gebied is {2} × {3} mm. Verklein de verschuiving of de printermarges, of stel de pagina’s passend op het vel in; bij ware grootte wordt niets geschaald.
+2556	Pagina {0} van {1}
+2557	Een pagina met haar afloop komt buiten het afdrukbare gebied van het vel.
+2558	Deze pagina’s passen niet op hun eigen formaat op het vel: de pagina’s van één zijde hebben met hun afloop {0} × {1} mm nodig, maar het afdrukbare gebied van het vel is {2} × {3} mm. Kies een groter vel, minder pagina’s per zijde, kleinere printermarges of minder afloop, of stel de pagina’s passend op het vel in; bij ware grootte wordt niets geschaald.
+2559	Afdrukvoorbeeld voorbereiden…
+2560	{0} %
+2561	De velzijden kunnen niet worden weergegeven: de pagina’s van één zijde hebben met hun afloop {0} × {1} mm nodig, maar het vel drukt {2} × {3} mm af.
+2562	Vel {0} van {1}, {2}
+2563	Een katern van {0} pagina’s kan niet uit hele gevouwen vellen van elk vier pagina’s worden gemaakt. Kies een veelvoud van vier.
+2564	De tekst komt in de rand die de printer niet kan bedrukken, als de pagina’s op papier van hun eigen formaat worden afgedrukt. Kies bredere marges of een groter vel.
+2565	De verschuiving voor oneven/even verplaatst het tekstgebied voorbij de rand van de pagina.
+2566	Pagina’s van de afdruk
+2567	Gedeeltelijk voorbeeld · Volledig boek voorbereiden…
+2568	{0}, niet in de uitvoer
+2569	bijwerken…
+2570	uitvoer: pagina’s {0}
+2571	uitvoer: vellen {0}
+2572	uitvoer: deze pagina
+2573	uitvoer: dit vel
+2574	Boekprofiel
+2575	Metadata importeren uit OPF-bestand…
+2576	Metadata voor de afdruk geïmporteerd uit {0}: {1}.
+2577	De afdruk kan de waarde hiervan niet gebruiken: {0}.
+2578	Uitlijning
+2579	Ontbrekende alternatieve tekst uit afbeeldingsmetadata aanvullen
+2580	Achterzijde horizontaal
+2581	Printerkalibratie van de achterzijde: druk een testvel af, meet hoe ver de achterzijde van de voorzijde afwijkt en voer de tegengestelde afstand in. Positieve waarden verschuiven naar rechts en omlaag, gezien zoals de achterzijde wordt afgedrukt.
+2582	Achterzijde verticaal
+2583	Bindzijde
+2584	Lege regel tussen alinea’s invoegen
+2585	Hoogte van lege regel
+2586	Overbodige lege alinea’s verwijderen
+2587	Afloop
+2588	Einden invoegen voor (XPath)
+2589	Bladeren…
+2590	Kies een bestand voor {0}
+2591	Hoofdstukscheiding
+2592	Hoofdstukken detecteren (XPath)
+2593	Kolomafstand
+2594	Kolommen
+2595	In de afdruk: een lege regel van {0} em tussen alinea’s
+2596	In de afdruk: de eigen regelhoogte van het boek, {0} × de tekengrootte
+2597	In de afdruk: regels op precies {0} pt van elkaar
+2598	In de afdruk: regelhoogte {0} × de tekengrootte, verhoogd tot het minimum
+2599	In de afdruk: geen ruimte tussen alinea’s
+2600	In de afdruk: regelhoogte {0} × de tekengrootte
+2601	Verkorte declaraties van het boek die hun kleur behouden, omdat de afdruk ze niet splitst: {0}
+2602	Regelhoogten van het boek die niet met het minimum zijn vergeleken, omdat ze niet relatief zijn ten opzichte van de tekengrootte: {0}
+2603	Regelhoogten uit de eigen regels en stijlen van het boek die tot het minimum zijn verhoogd: {0}; in het boek blijven ze ongewijzigd
+2604	In de afdruk: de afstand voor en na elke alinea
+2605	Style-attributen van het boek die de afdruk weglaat: {0}; in het boek blijven ze staan
+2606	Niet gebruikt in de afdruk zolang {0} is ingeschakeld
+2607	Exemplaren
+2608	Verhoudingen van omslag behouden
+2609	Past de vervangende afbeelding met behoud van verhoudingen in het tekstgebied; indien uitgeschakeld, vult de afbeelding het gebied. De eigen omslagpagina van het boek wordt afgedrukt zoals het boek die opmaakt.
+2610	Vervangende omslagafbeelding
+2611	Een PNG-, JPEG-, GIF- of WebP-bestand op deze computer, alleen voor de afdruk: het profiel bewaart het pad en de afbeelding wordt niet naar het project of de EPUB gekopieerd. Boekomslag in de werkruimte Publiceren wijzigt de eigen omslag van het boek.
+2612	Omslag
+2613	Verdringing per vel
+2614	Snij- en vouwtekens
+2615	Koppelingen in voorbeeld markeren
+2616	Tussenstappen van conversie bewaren
+2617	Ongecomprimeerde PDF
+2618	OCR-afbreekstreepjes aan regeleinden herstellen
+2619	Voegt woorden samen die aan een regeleinde door een streepje zijn gesplitst.
+2620	Niet-opgemaakte koppen detecteren
+2621	@page-marges van document gebruiken
+2622	De eigen @page-marges van het boek gaan voor; de marges van het profiel dienen als reserve.
+2623	Dubbelzijdig
+2624	Alle gebruikte lettertypen insluiten
+2625	Opgegeven lettertypefamilie insluiten
+2626	Insluiten is afhankelijk van de licentie van het lettertype.
+2627	Tekencodering van bron
+2628	Wordt gebruikt bij het importeren van een bron; tekst van een geopende EPUB wordt nooit opnieuw gedecodeerd.
+2629	Inspringingen met entiteiten vervangen door CSS
+2630	Exacte regelhoogte (0 = automatisch)
+2631	Verkorte CSS in tussenuitvoer uitschrijven
+2632	Extra CSS (alleen afdruk)
+2633	Geldt alleen voor de afgedrukte uitvoer; de stijlbladen van het boek worden niet gewijzigd.
+2634	Herhaalde valse marges verwijderen
+2635	Standaard generieke familie
+2636	Kleuren filteren
+2637	Zwevende elementen filteren
+2638	Lettertypedeclaraties filteren
+2639	Marges filteren
+2640	Opvulling filteren
+2641	Lettertype van hoofdtekst
+2642	Ligaturen van lettertype
+2643	Voorinstelling voettekst
+2644	Afstand van voettekst
+2645	Sjabloon voor voettekst
+2646	Voetnootnummering
+2647	Voetnoten
+2648	Kop boven noten
+2649	Voorzijde horizontaal
+2650	Printerkalibratie: verschuift de voorzijde van elk vel bij het afdrukken, om te corrigeren waar de printer die plaatst. Positieve waarden verschuiven naar rechts en omlaag.
+2651	Voorzijde verticaal
+2652	Voorwerk met Romeinse cijfers
+2653	Pagina’s per rij
+2654	Gebruikt door het inslagschema N per vel: hoeveel pagina’s er op elke zijde van een vel naast elkaar staan.
+2655	Rijen pagina’s
+2656	Gebruikt door het inslagschema N per vel: hoeveel rijen pagina’s er op elke zijde van een vel staan.
+2657	Rugmarge
+2658	Plaats van rugmarge
+2659	Bovenaan voegt de rugmarge toe aan de bovenmarge van elke pagina, voor een boek of blok dat aan de bovenzijde is gebonden.
+2660	Niet-bedrukbare printermarge
+2661	Voorinstelling koptekst
+2662	Afstand van koptekst
+2663	Sjabloon voor koptekst
+2664	Heuristische verwerking inschakelen
+2665	Woordafbreking volgens taal
+2666	Inslagschema
+2667	Eersteregelinspringing
+2668	Kop boven index
+2669	De kop van een gedrukte index die in het boek geen eigen indexsectie heeft en na het laatste document staat. Een index in de sectie van het boek behoudt de kop van die sectie. Als niets is ingesteld, is de kop het woord voor index in de uitvoertaal. Leeg drukt geen kop af.
+2670	{0} uit de CSS van het boek
+2671	standaard {0}
+2672	{0} van het uitvoerapparaat
+2673	Profiel van invoerapparaat
+2674	Hoe apparaatafhankelijke eenheden van de bron worden geïnterpreteerd.
+2675	Cursiefpatronen herkennen
+2676	Unicode-ligaturen behouden
+2677	Koppen bij volgende alinea houden
+2678	Alinea’s bijeenhouden
+2679	Regelafstand
+2680	Opmaaktabellen lineariseren
+2681	Gegevenstabellen worden nooit zonder uitdrukkelijke keuze afgevlakt.
+2682	Lange woorden afbreken
+2683	Voorinstelling marges
+2684	Voorinstellingen zijn conventies, geen papiernormen. Als u een zijde bewerkt, worden de marges aangepast. De rugmarge wordt toegevoegd aan de binnenzijde, of aan de bovenzijde als de plaats ervan dat aangeeft.
+2685	Afwijkende auteur
+2686	Leeg: overgenomen uit de metadata van het boek.
+2687	Afwijkende auteurssortering
+2688	Leeg: overgenomen uit de metadata van het boek.
+2689	Afwijkende beschrijving
+2690	Leeg: overgenomen uit de metadata van het boek.
+2691	Afwijkend ISBN
+2692	Leeg: overgenomen uit de metadata van het boek.
+2693	Afwijkende taal
+2694	Leeg: overgenomen uit de metadata van het boek. Geeft de taal van de PDF en van de gegenereerde titelpagina aan; de tekst van het boek wordt in de eigen taal opgemaakt en afgebroken.
+2695	Metadatapagina invoegen
+2696	Afwijkende producent
+2697	Leeg: overgenomen uit de metadata van het boek.
+2698	Afwijkende publicatiedatum
+2699	Leeg: overgenomen uit de metadata van het boek. Een datum zoals 2026-05-01, 2026-05 of 2026, die de PDF als aanmaakdatum vermeldt.
+2700	Afwijkende uitgever

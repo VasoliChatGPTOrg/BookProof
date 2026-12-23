@@ -1,0 +1,300 @@
+3001	Di project get archive entry wey repeat: {0}
+3002	Di project get archive path wey no dey standard form: {0}
+3003	Di project pass di size limit afta we open di compression.
+3004	Di project manifest get field wey repeat: {0}
+3005	Di project manifest no dey compatible or e no correct for {0}. We neva open di project and we neva change am.
+3006	Di page mapping of di project get calibration anchor wey be null. We neva open di project and we neva change am.
+3007	Di review state of di project no dey or e no correct (Options, Profile, Mapping or Reviewed). We neva open di project and we neva change am.
+3008	Di validation profile of di project no correct: {0} We neva open di project and we neva change am.
+3009	Di project version no dey or e no correct. BookProof dey support project version 1 and 2.
+3010	We no dey support project version {0}. Dis BookProof dey support version 1 and 2. Open am wit BookProof version wey dey compatible; di file and di workspace wey dey now no change.
+3011	Di source don change afta di preview. Open new preview bifor you apply edit dem.
+3012	Di Original dey only to read.
+3013	Di project manifest must be JSON object.
+3014	Di Revision change as we dey apply draft dem; try again wit di book wey dey now.
+3015	Di Revision must be EPUB.
+3016	Di session change as we dey bring back history. We don keep di work wey you get now.
+3017	We no dey support dis docking setting dem; we don bring back safe default for di tool dem. Save compatibility copy.
+3018	We no dey support dis workspace layout wey dem save; we don bring back safe default for dat layout.
+3019	We no dey support dis version of workspace setting dem; we don bring back di default view dem.
+3020	We no fit bring back all di workspace setting dem. Save compatibility copy wit different file name; di original project must stay as e dey.
+3021	On autocorrect for word wey you type
+3022	Correct am too bifor punctuation wey you type
+3023	Enter one rule for each line: language, source word and replacement, wit tab between dem.
+3024	Dis setting dem dey work for dis project and for im own replacement list.
+3025	Keep big letter dem wen word match
+3026	OCR diagnostics wey dey inside
+3027	Grammar provider no dey available for {0}.
+3028	Review each suggestion for im context bifor you edit name or term wey you no sabi.
+3029	We no find word wey mix script.
+3030	We no find anytin wey fit be OCR error for dis scope.
+3031	No text check ignore dey, saved or temporary.
+3032	{0} · {1} · {2} · {3}
+3033	Review dis tin dem wey fit be OCR error for dia source context.
+3034	On di OCR provider for text check option dem if you wan run OCR check.
+3035	E fit be OCR line break
+3036	E fit be letter from anoda script
+3037	E fit be text wey repeat
+3038	Check dem wey dey one text check run
+3039	Default scope for check
+3040	Dis dictionary don get dat term already for di language wey you select.
+3041	Entry dem to export: {0}.
+3042	Dis dictionary no get entry to export.
+3043	Wetin repeat for file: {0}. Entry wey dey already: {1}. New entry: {2}.
+3044	Language {0} · {1} · {2} entry
+3045	New entry
+3046	Comot entry
+3047	Scope of dictionary
+3048	Term
+3049	Save entry
+3050	Select one ignore to find im source or comot am.
+3051	{0} · Project entry: {1} · Personal entry: {2}
+3052	Select di language tag dem wey automatic text check go use for dis project.
+3053	Presentation ligature dem
+3054	OCR provider
+3055	We dey jump spelling and grammar wen dia provider no dey available.
+3056	Di provider dictionary dem dey only to read.
+3057	Don off
+3058	{0} · {1}\n{2} → {3}
+3059	All di language dem
+3060	Choose which diagnostic rule dem go run for all di language dem or for one language for dis project.
+3061	{0} tin wey diagnostics find.
+3062	We dey check di scope wey you select
+3063	Dis preference dem dey save together wit di project.
+3064	Comot all di ignore dem
+3065	Comot ignore wey you select
+3066	Passage wey fit don repeat ({0})
+3067	Throw finding away
+3068	{0} · First offset {1} · Repeat offset {2}
+3069	Go di first place
+3070	Go passage wey repeat
+3071	No finding about repeat remain
+3072	AutoCorrect option dem
+3073	AutoCorrect replacement list dem
+3074	Check am
+3075	Clean ligature dem for scope
+3076	Grammar
+3077	Manage dictionary dem
+3078	Manage ignore list
+3079	Manage language dem
+3080	Alphabet wey mix
+3081	OCR check dem
+3082	OCR error dem
+3083	Personal dictionary
+3084	Project dictionary
+3085	Text check option dem
+3086	Text check rule dem
+3087	Text wey repeat
+3088	Replace all finding wey match
+3089	Spelling
+3090	{0} · Script {1} · Suggestion {2} · Source offset {3}
+3091	No replacement wey we sure of
+3092	No spelling dictionary dey for {0}. Put one .bookproofdict file for dat language inside {1}.
+3093	Dictionary dem
+3094	Typography
+3095	Filter finding dem
+3096	E dey show only finding wey im text, evidence, file or suggestion get dis text; previous and next dey follow di list wey you filter.
+3097	Dis finding no get automatic replacement.
+3098	{0} ({1})
+3099	{0} · character {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Language {2}\n{3}\nSuggestion: {4}
+3103	line {0}, column {1}
+3104	{0} · text check for one book wit dictionary and rule dem; e no need reference book.
+3105	Run Check to fill di text check issue dem for di Revision wey dey now.
+3106	Don accept
+3107	Don ignore
+3108	Suggestion dem
+3109	Choose di replacement wey go apply to di finding wey you select and to di finding dem wey match am.
+3110	You neva select text check suggestion
+3111	Panel for text check issue
+3112	Neva settle
+3113	Di personal dictionary don change. Open am again bifor you save edit dem.
+3114	Issue dem
+3115	Text check replacement wey don apply: {0}.
+3116	Accept all suggestion for list
+3117	Replace text check suggestion
+3118	Source context
+3119	Text wey you select
+3120	Di replacement list wey you import must be UTF-8.
+3121	Comot all di text check ignore dem wey dey di list?
+3122	Comot dis text check ignore? {0}
+3123	We no fit find di source place wey dey now for dis ignore.
+3124	We don export di dictionary to {0}.
+3125	Dictionary entry wey we don import: {0}.
+3126	We don add di term to di dictionary.
+3127	Di finding dem wey you comot fit show again for di next check.
+3128	{0} · {1} · {2} · {3}
+3129	Session · {0} · {1} at {2}
+3130	Correct word wey you type
+3131	Choose place to save wey end wit .bookproofdict.
+3132	Subject and verb no gree for “{0}”. Verb wey we suggest: “{1}”.
+3133	Choose BookProof dictionary file wey we support.
+3134	Choose place to save di dictionary wey different from di project and im input dem.
+3135	Di dictionary file dey empty or e pass di size limit.
+3136	{0} → {1}
+3137	Select one term inside one single language.
+3138	“{0}” no dey inside di spelling dictionary wey dey installed.
+3139	Double space
+3140	{0}: “{1}” → “{2}”
+3141	Hard space no dey bifor punctuation
+3142	Space bifor punctuation
+3143	No text check finding match dis filter.
+3144	We don ignore dis one for dis session.
+3145	Ignore all finding wey match “{0}” for {1} inside {2}?
+3146	We don save di ignore rule to dis project.
+3147	Live check of di source wey change
+3148	Comot dis range from check
+3149	Text check no dey touch dis range for dis project.
+3150	Dis range don dey follow di normal text check again.
+3151	Bring back normal text check
+3152	Comot selection from text check
+3153	Live check don pause becos di draft no correct.
+3154	We dey wait for correct Revision text to check.
+3155	You don accept or ignore dis finding already.
+3156	Di Original and di PDF dey only to read. Go di finding for di Revision to correct am or ignore am.
+3157	Ignore all of dem
+3158	Ignore am once
+3159	Select one text check finding first.
+3160	Live check
+3161	Issue wey dey bifor
+3162	Next issue
+3163	Typography check dem
+3164	Waka tru text check issue dem
+3165	Contents list
+3166	Cover
+3167	Author
+3168	Draft dem
+3169	Identifier
+3170	Revision
+3171	Title
+3172	draft wey no correct: {0}; fix dem or throw dem away
+3173	e dey list for di navigation document
+3174	e no dey
+3175	all di change dem don apply
+3176	draft wey don change: {0}; di export go apply dem
+3177	di result dem dey tok about di Revision wey don apply, no be di draft wey don change: {0}
+3178	error wey dey block di export: {0}
+3179	e dey up to date, no error or warning
+3180	error: {0}; di profile dey allow di export
+3181	e no work: {0}
+3182	e neva run
+3183	e don old; run am again
+3184	e dey up to date, warning: {0}
+3185	E need eye
+3186	E dey block export
+3187	E don ready
+3188	You fit export. Item wey need eye: {0}.
+3189	Export dey blocked. Item wey dey block am: {0}.
+3190	Check dem bifor publishing
+3191	Publication don ready?
+3192	Wetin di Revision get and wetin im export still need. Item wey dey block go stop di EPUB export; make you look di oda ones bifor you publish. Nothing dey change here.
+3193	Di publication don ready to export.
+3194	{0} · {1}: {2}
+3195	Settle di one wey you select
+3196	Panel for publication
+3197	{0} · {1} · {2} chapter. E dey show from di Revision wey don apply; {3} draft dey wait. {4}
+3198	How publication ready reach: {0}
+3199	Publication
+3200	Publish book
+3201	Check bifor print
+3202	EPUBCheck
+3203	Print / PDF
+3204	Export am
+3205	Color
+3206	Blue
+3207	Green
+3208	Pink
+3209	Yellow
+3210	Text wey get note: “{0}”
+3211	Note
+3212	Name of bookmark
+3213	Comot for clean screen
+3214	Tool dem for reading
+3215	Go source page
+3216	Enter color as #RRGGBB and width from {0} to {1}.
+3217	We no fit save di color and di width.
+3218	Amber ink
+3219	Blue ink
+3220	Color as #RRGGBB
+3221	Green ink
+3222	Red ink
+3223	Tool
+3224	Ink ({0})
+3225	Marker
+3226	picture
+3227	We don open di ink for “{0}”.
+3228	Pen
+3229	Pencil
+3230	We don comot di ink for “{0}”; Undo go bring am back.
+3231	Text wey dey under di ink
+3232	Setting for pen and marker
+3233	Width of line
+3234	Change name of bookmark
+3235	Di bookmark go keep im place for {0}. If di name dey empty, e go go back to di text wey you bookmark.
+3236	Add note
+3237	Ink
+3238	Page label
+3239	Source page dem
+3240	Di book no get page list; di page dem dey come from im page marker dem.
+3241	Di page dem dey come from di page list of di book.
+3242	{0} entry of page list no dey go anywia, so dem no dey di list.
+3243	Filter bookmark dem
+3244	Bookmark dem
+3245	We don put note for “{0}”; di book no change.
+3246	Di text wey get note dey plenti place; we don select di one wey near pass.
+3247	We don update di reader note for “{0}”.
+3248	Search reader note dem
+3249	We don open di reader note for “{0}”.
+3250	We don comot di reader note for “{0}”.
+3251	Di text wey get note, “{0}”, no dey inside {1} again.
+3252	We don add bookmark: {0}
+3253	plenti match
+3254	Plenti place inside {1} match “{0}”; we don select di one wey near pass and di bookmark no change.
+3255	{0}, from {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	text no dey
+3259	e don move
+3260	We don comot bookmark: {0}
+3261	We don change name of bookmark: {0}
+3262	Di text wey you bookmark for “{0}” no dey inside {1} again.
+3263	{0}%
+3264	How far you don read: {0}% of di book · {1}
+3265	How far you don read: open one document from di order to read
+3266	Add bookmark
+3267	Reader note dem
+3268	Edit reader note
+3269	Go reader note
+3270	Go bookmark
+3271	Comot reader note
+3272	Comot bookmark
+3273	Show reader note dem
+3274	Di workspace don show again.
+3275	Clean screen: carry di pointer go di top edge to see di ribbon; Escape go bring di workspace back.
+3276	Note for di two margin
+3277	Note for left margin
+3278	No margin for note
+3279	Note for right margin
+3280	Margin for note dem
+3281	Width of note margin
+3282	Column dem
+3283	Automatic column dem
+3284	{0} column
+3285	One column
+3286	Break column for source page
+3287	Choose plenti column or automatic column first.
+3288	Go back for contents list
+3289	Go front for contents list
+3290	Clean ink wey you draw
+3291	Draw wit marker
+3292	Draw wit pen
+3293	Draw wit pencil
+3294	Next source page
+3295	Source page wey dey bifor
+3296	Beginning of di book
+3297	End of di book
+3298	Next chapter
+3299	Next heading
+3300	Next screen

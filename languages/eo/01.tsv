@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Pliaj ŝanĝitaj linioj, kiuj ne estas montrataj: {0}.
+5	Uzi en etapo
+6	Akceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Malakceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Ŝanĝo {0} de la regulo “{1}” en {2} estas {3}. Efika {4} antaŭe: {5}; poste: {6}.
+9	Ŝanĝo {0} de la regulo “{1}” en {2} estas {3}. Efika {4} antaŭe: {5}; poste: {6}. Deklaro en stilfolio, markita per important, superregas la novan deklaron.
+10	{0} ({1})
+11	Stilaj operacioj
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektilo
+14	Proponitaj ŝanĝoj: {0}. Elektitaj elementoj: {1}. Ŝanĝitaj dokumentoj: {2}. Ŝanĝoj superregataj de stilfolio: {3}.
+15	La reguloj ruliĝas laŭ la ordo de la listo. Ĉiu regulo ŝanĝas la atributon style de la elementoj, kiujn ĝia selektilo elektas en la enhavdokumentoj de la Revizio; neniu stilfolio estas redaktata, kaj nenio estas ŝargata aŭ rulata. Provrulo ŝanĝas nenion; Apliki skribas la akceptitajn ŝanĝojn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
+16	La aktiva profilo de validokontrolo ne permesas enliniajn stilojn, do Apliki estos rifuzita; unue permesu ilin en la profilo de validokontrolo.
+17	atributo style
+18	ne deklarita
+19	Akceptita · {0}. {1} · {2} · {3}: {4} → {5}
+20	Ne akceptebla · {0}. {1} · {2} · {3}: ligilo en {5} montras al “{4}”
+21	Malakceptita · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operacio
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektilo aŭ XPath
+25	Proponitaj ŝanĝoj: {0}. Elektitaj elementoj: {1}. Ŝanĝitaj dokumentoj: {2}. Ŝanĝoj, kiuj rompus ligilon: {3}.
+26	La reguloj ruliĝas laŭ la ordo de la listo. Ĉiu regulo elektas elementojn en la korpo de la enhavdokumentoj de la Revizio per CSS-selektilo aŭ per XPath-esprimo, kiu komenciĝas per suprenstreko (la nomoj de elementoj ricevas la prefikson h:), kaj renomas, envolvas, elvolvas aŭ forigas ilin aŭ ŝanĝas unu atributon. La selektiloj legas la dokumentojn tiaj, kiaj ili estas antaŭ ol iu regulo ruliĝas. Skriptoj, eventotraktiloj, enkorpigita enhavo kaj foraj referencoj estas rifuzataj, kaj ŝanĝo, kiu rompus ligilon, ne povas esti akceptita. Provrulo ŝanĝas nenion; Apliki skribas la akceptitajn ŝanĝojn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
+27	(forigita)
+28	Celo
+29	Movi la elementojn, kiujn elektas la fonta selektilo, antaŭ, post aŭ en la solan elementon, kiun elektas la cela selektilo en la sama dokumento. Akcepteblas CSS-selektilo aŭ XPath-esprimo, kiu komenciĝas per / aŭ (. La provrulo ŝanĝas nenion; la identigiloj moviĝas kun siaj elementoj, do la ligiloj plu funkcias.
+30	{0}: {1} ne moveblas: {2}
+31	{0}: {1} → {2}; moviĝantaj identigiloj: {3}
+32	Linioj, el kiuj kaj en kiujn oni movas
+33	neniuj
+34	Rulu la antaŭrigardon por vidi, kio moviĝus.
+35	La selektilo de la movotaj elementoj trafas nenion en la libro.
+36	Pozicio
+37	Post la celo
+38	Antaŭ la celo
+39	Ĉe la komenco de la celo
+40	Ĉe la fino de la celo
+41	Planitaj movoj
+42	Moviĝantaj elementoj: {0}; dokumentoj: {1}.
+43	la cela selektilo elektas pli ol unu elementon
+44	la celo troviĝas en movata elemento
+45	la celo ne estas en ĉi tiu dokumento
+46	la celo ne permesas ĉi tiujn elementojn en tiu loko
+47	Unu dokumento ne permesas la movon; nenio povas esti skribita.
+48	Movotaj elementoj
+49	Akcepti
+50	Akcepti ĉiujn
+51	Akceptitaj: {0} el {1}.
+52	Apliki akceptitajn ŝanĝojn
+53	Akceptita · {0}. {1} · {2}: “{3}” → “{4}”
+54	Malakceptita · {0}. {1} · {2}: “{3}” → “{4}”
+55	akceptita
+56	malakceptita
+57	Proponitaj ŝanĝoj
+58	Fonto kun la akceptitaj ŝanĝoj
+59	Fonto antaŭe
+60	Ŝanĝo {0} de la regulo “{1}” en {2} estas {3}.
+61	Ŝanĝo {0} de la regulo “{1}” en {2} estas {3}. Ĝi legas tekston, kiun skribas la ŝanĝoj {4}, do ĝi estas akceptata nur kune kun ili kaj montrata tie, kie staras ilia originala teksto.
+62	Elektu ŝanĝon por kompari ĝian fonton antaŭe kaj poste.
+63	Fonto kiel skribita
+64	Provrulo
+65	{0} {1}
+66	La provrulo estis rifuzita: {0}
+67	Faru provrulon por listigi la ŝanĝojn, kiujn la reguloj farus. Nenio ŝanĝiĝas, ĝis vi aplikas ilin.
+68	La reguloj ruliĝas sur kopioj de la Revizio…
+69	Ruliĝis nur “{0}”; Apliki skribas nur ĝiajn akceptitajn ŝanĝojn.
+70	Provruli elektitan regulon
+71	La reguloj ŝanĝiĝis post la provrulo. Rulu ĝin denove por listigi la ŝanĝojn de ĉi tiuj reguloj.
+72	Proponitaj ŝanĝoj: {0}. Kongruoj: {1}. Ŝanĝitaj dokumentoj: {2}. Preterpasitaj malplenaj kongruoj: {3}.
+73	↵
+74	Malakcepti
+75	Malakcepti ĉiujn
+76	Aldoni regulon
+77	Regulo {0}
+78	Dokumentoj, kiujn la regulo legas
+79	Regulo ŝaltita
+80	Kongruo
+81	Reguloj
+82	Laŭlitera teksto
+83	Distingi usklecon
+84	Movi malsupren
+85	Movi supren
+86	Nomo
+87	Ankoraŭ estas neniuj reguloj. Aldonu regulon por komenci.
+88	Trovi
+89	Regula esprimo
+90	Forigi regulon
+91	Anstataŭigi per
+92	{0}. {1}
+93	{0} · ŝanĝoj: {1}, kongruoj: {2}
+94	{0} (malŝaltita)
+95	{0} (ne rulebla)
+96	Amplekso
+97	Ĉiu enhavdokumento
+98	Elektitaj dokumentoj
+99	Nur tutaj vortoj
+100	Eksporti regulojn
+101	Reguloj eksportitaj al {1}: {0}.
+102	La reguloj ruliĝas laŭ la ordo de la listo sur la teksto de la enhavdokumentoj de la Revizio, neniam sur ĝiaj markoj. Provrulo ŝanĝas nenion; Apliki skribas la akceptitajn ŝanĝojn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
+103	Importi regulojn
+104	Reguloj importitaj el {1}: {0}; faru la provrulon denove.
+105	La reguloj ne estis eksportitaj: {0}
+106	La reguloj ne estis importitaj: {0}
+107	⇥
+108	{0}. Indicoj: {1}
+109	{0} · {1}
+110	alta certeco
+111	malalta certeco
+112	meza certeco
+113	− {0}
+114	+ {0}
+115	 ·
+116	;
+117	{0}: {1}
+118	Proponas riparojn de OCR-teksto en ĉiu enhavdokumento de la Revizio. Ĉiu regulo estas malŝaltita, ĝis vi ŝaltas ĝin, kaj ĝi proponas ŝanĝon nur tie, kie la indicoj subtenas ĝin. Notoj, ligiloj kaj signifohavaj malplenaj markiloj restas. La antaŭrigardo legas kopiojn de la Revizio kaj de ĝiaj validaj malnetoj. Trarigardu ĉiun proponon kun ĝiaj indicoj, poste apliku la akceptitajn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
+119	ASCII-skribo (kun perdo)
+120	Skribas literojn kun kromsignoj per ASCII, ekzemple đ kiel dj kaj ß kiel ss. Ĉiu ŝanĝo perdas informon kaj portas averton; vorto sen ASCII-skribo, ekzemple cirila vorto, restas kiel skribita.
+121	{0} ⚠
+122	Serba cirila al latina
+123	Normaligas la aŭtoran tekston de ĉiu enhavdokumento de la Revizio, neniam ĝiajn markojn, atributojn, komentojn, kodon aŭ adresojn. La antaŭrigardo legas kopiojn de la Revizio kaj de ĝiaj validaj malnetoj; trarigardu ĉiun ŝanĝon kaj apliku la akceptitajn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
+124	Normaligo
+125	Serba latina al cirila
+126	Ĝi sekvas la dokumentitajn regulojn sen ia dubo.
+127	Skribas ĉiun citilon, tripunkton kaj haltostrekon per ASCII, por sistemoj, kiuj akceptas nenion alian.
+128	Simpla interpunkcio
+129	Konvertas tutajn vortojn de teksto, kies lingvo estas la serba. Teksto en alia lingvo, fremdaj vortoj, romiaj ciferoj, kodo kaj adresoj restas kiel skribitaj; plursenca lj, nj aŭ dž aŭ ebla romia cifero estas konvertata kun averto.
+130	Skribas citilojn, apostrofojn, haltostrekojn kaj tripunktojn tiel, kiel skribas ilin la lingvo de ĉiu teksto: „…“ en la serba, “…” en la angla. Teksto sen lingvo sekvas la lingvon de la libro; citilo sen paro restas kiel skribita.
+131	Tipografia interpunkcio
+132	Konverti ankaŭ tekston, kiu deklaras neniun lingvon
+133	Ŝanĝo {0} ({1}) en {2} estas {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Lasitaj kiel skribitaj
+137	Antaŭrigardi
+138	Antaŭrigardu la ŝanĝojn por listigi ilin. Nenio ŝanĝiĝas, ĝis vi aplikas la akceptitajn.
+139	Legado de kopioj de la Revizio…
+140	La opcioj ŝanĝiĝis post la antaŭrigardo. Antaŭrigardu denove por listigi la ŝanĝojn de ĉi tiuj opcioj.
+141	Proponitaj ŝanĝoj: {0}. Ŝanĝitaj dokumentoj: {1}. Lokoj lasitaj kiel skribitaj: {2}.
+142	Konservi agordojn
+143	neniu salto
+144	paĝosalto antaŭe
+145	komenciĝas sur dekstra paĝo
+146	komenciĝas sur maldekstra paĝo
+147	 /
+148	Kongruo {0}: {1} en {2}, linio {3}, kolumno {4}, elemento <{5}>, ankro #{6}. La fonto estas montrata kiel skribita; la libro ne ŝanĝiĝas.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Antaŭrigardu la agordojn por vidi, kion ili trafas. Antaŭrigardo ŝanĝas nenion.
+151	La agordoj ŝanĝiĝis post la antaŭrigardo. Antaŭrigardu denove por vidi, kion trafas ĉi tiuj agordoj.
+152	Antaŭmontras, kie la presaĵo trovas komencojn de ĉapitroj, paĝosaltojn, la komencon de la legado, la unuan bildon kaj la erojn de la enhavtabelo en ĉiu dokumento de la legordo de la Revizio. La antaŭrigardo legas kopiojn de la Revizio kaj de ĝiaj validaj malnetoj kaj listigas ĉiun kongruon kun ĝiaj dokumento, linio, kolumno kaj elemento. Nenio en la libro ŝanĝiĝas: Konservi agordojn metas ĉi tiujn agordojn en la presprofilon kiel unu paŝon, kiun nuligas Malfari de la inspektilo. La Originalo neniam ŝanĝiĝas.
+153	Rekono de strukturo
+154	Komenco de ĉapitro ({0})
+155	Nivelo {0} de la enhavo
+156	Regulo de salto ({0})
+157	Unua bildo, ellasita el la presaĵo: {0}
+158	La legado komenciĝas ĉi tie
+159	streko supre, {0}
+160	Komencoj de ĉapitroj: {0}. Paĝosaltoj: {1}. Eroj de la enhavo laŭ niveloj: {2}. Nelegitaj dokumentoj: {3}.
+161	Nelegitaj dokumentoj
+162	Aldoni CSS-etapon
+163	Aldoni HTML-etapon
+164	Aldoni movetapon
+165	Aldoni tekstetapon
+166	Aplikitaj etapoj de la plano: {0}; dokumentoj: {1}; ĉio kiel unu paŝo.
+167	Apliki elektitajn etapojn
+168	{0} (baziĝas sur malakceptita ŝanĝo)
+169	{0} (nova)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Dokumentoj, kiujn la plano ŝanĝas
+173	Proponitaj ŝanĝoj
+174	Ne plu proponataj post pli frua malakcepto: {0}
+175	La plano estis rulita denove. Skribataj ŝanĝoj: {0}; malakceptitaj: {1}; ne plu proponataj: {2}.
+176	Ŝanĝitaj linioj de la elektita dokumento
+177	Provruli planon
+178	La provrulo estis nuligita; nenio ŝanĝiĝis.
+179	La plano ne aplikeblas: {0}
+180	La plano ŝanĝiĝis; provrulu ĝin antaŭ ol apliki ĝin.
+181	Provrulo, etapo {0} el {1}: {2}
+182	La provrulo komenciĝas…
+183	Provrulo: rulitaj etapoj: {0}, ŝanĝoj: {1}, dokumentoj: {2}. Ankoraŭ nenio estas aplikita.
+184	Redakti regulojn
+185	Eksporti planon
+186	Importi planon
+187	Movi
+188	Forigi etapon
+189	{0}. {1}: ŝanĝoj {2}, dokumentoj {3}
+190	{0}. {1}: rifuzita — {2}
+191	{0}. {1}: ne ruliĝis
+192	Provrulo laŭ etapoj
+193	Etapo {0} ruliĝas sur ĉiu enhavdokumento.
+194	La reguloj de etapo {0} estis konservitaj; rulu la planon denove.
+195	Etapo {0} nun ruliĝas kiel etapo {1}.
+196	Etapo {0} estas malŝaltita.
+197	Etapo {0} denove ruliĝas.
+198	Etapo {0} estis forigita el la plano.
+199	Kion faris ĉiu etapo; la elektitaj etapoj estas aplikataj
+200	{0}. {1} · {2} · reguloj: {3}
+201	{0}. {1} · {2} · reguloj: {3} · malŝaltita
+202	Dokumentoj, sur kiuj ruliĝas la elektita etapo (neniu elektita: ĉiu enhavdokumento)
+203	Etapo {0} ruliĝas sur elektitaj dokumentoj ({1}).
+204	Etapoj de la plano
+205	Ŝalti aŭ malŝalti
+206	La akceptitaj ŝanĝoj lasas ĉiun dokumenton tia, kia ĝi estis, do nenio estis skribita.
+207	La akceptitaj CSS-ŝanĝoj ({0}) estis aplikitaj al la dokumentoj de la Revizio ({1}) kiel unu paŝo; Malfari nuligas ĝin.
+208	La akceptitaj heŭristikaj proponoj ({0}) estis aplikitaj al la dokumentoj de la Revizio ({1}) kiel unu paŝo; Malfari nuligas ĝin.
+209	La akceptitaj HTML-ŝanĝoj ({0}) estis aplikitaj al la dokumentoj de la Revizio ({1}) kiel unu paŝo; Malfari nuligas ĝin.
+210	Movitaj elementoj: {0}; dokumentoj: {1}.
+211	La akceptitaj ŝanĝoj de normaligo ({0}) estis aplikitaj al la dokumentoj de la Revizio ({1}) kiel unu paŝo; Malfari nuligas ĝin.
+212	La projekto ŝanĝiĝis, dum la trarigardo de strukturo estis malfermita, do ĝiaj agordoj ne estis konservitaj.
+213	La agordoj de strukturo estis konservitaj en la presprofilo; Malfari de la inspektilo nuligas tion. La libro ne ŝanĝiĝis.
+214	La presprofilo jam enhavas ĉi tiujn agordojn de strukturo, do nenio estis konservita.
+215	La akceptitaj ŝanĝoj de la reguloj ({0}) estis aplikitaj al la dokumentoj de la Revizio ({1}) kiel unu paŝo; Malfari nuligas ĝin.
+216	Plano de aŭtomatigo
+217	Etapoj eksportitaj al {1}: {0}.
+218	Etapoj importitaj el {1}: {0}.
+219	{0} ne estis importita: {1}
+220	Aŭtomatigo
+221	Plano
+222	Ruli
+223	La plano de aŭtomatigo ankoraŭ havas neniujn etapojn.
+224	La provrulo de la plano daŭras.
+225	Unue provrulu la planon.
+226	Elektu almenaŭ unu etapon, kiu ruliĝis.
+227	La identigilo {0} estas jam uzata en ĉi tiu dokumento.
+228	La nomo de ankro devas esti valida XML-identigilo: litero aŭ substreko, sekvata de literoj, ciferoj, streketoj, punktoj aŭ substrekoj.
+229	Elektu nemalplenan subtenatan enlinian elementon por elvolvi ĝin.
+230	Elektu subtenatan enlinian envolvilon.
+231	Elektu simplan tekston, subtenatan formatigon aŭ adapton al la cela stilo.
+232	La teksto en la tondujo enhavas signojn, kiuj ne konserveblas en XHTML.
+233	La enhavo de la tondujo superas la limon por algluado. Algluu pli malgrandan elektaĵon.
+234	La tondujo enhavas neniun subtenatan tekston por alglui.
+235	La markoj en la tondujo estas tro profunde ingitaj. Algluu anstataŭe simplan tekston.
+236	Ĉi tiuj elektitaj blokoj ne redakteblas kune sen perdo de sia strukturo aŭ identeco.
+237	Ĉi tiu elektaĵo ne divideblas kaj ne povas ricevi linisalton en Dezajno.
+238	Ĉi tiuj blokoj ne kunigeblas sen perdo de sia strukturo aŭ siaj atributoj.
+239	La unua ero bezonas antaŭan listeron, antaŭ ol ĝi povas esti deŝovita.
+240	Fragmenta celo devas nomi ekzistantan identigilon en XML-rimedo.
+241	Ligiloj povas uzi lokajn rimedojn de la libro aŭ eksplicitajn adresojn http, https, mailto kaj tel. Ruleblaj kaj aliaj adresskemoj estas blokitaj.
+242	Enigu ligilan referencon sen spacoj komence aŭ fine kaj sen stirsignoj.
+243	Ĉi tiu listo enhavas aliajn idojn ol listerojn. Trarigardu ĝian strukturon en Kodo.
+244	Por malpliigi la deŝovon, la ingita listo devas esti la lasta enhavo en sia patra ero. Trarigardu la postan enhavon en Kodo.
+245	Metu la kursoron en la tekston de alineo aŭ intertitolo por enmeti ankron.
+246	Metu la kursoron en XHTML-elementon aŭ elektu ĝian enhavon.
+247	Metu la kursoron en XML-elementon aŭ XML-markon.
+248	Metu la kursoron tien, kien venu la tema interrompo, sen elektaĵo.
+249	La aktiva profilo de validokontrolo ne permesas la algluitan strukturon.
+250	Renomi ferman markon
+251	Renomi malferman markon
+252	Renomu inter subtenataj enliniaj markoj aŭ inter markoj de alineo kaj intertitolo. Strukturaj ujoj kaj fremdaj elementoj postulas eksplicitan redaktadon de la fonto.
+253	Metu la kursoron en elementon de la korpo de la dokumento por redakti ĝiajn atributojn.
+254	Elektu apudajn alineojn aŭ erojn en unu XHTML-listo.
+255	Elektu listerojn por pliigi aŭ malpliigi ilian deŝovon.
+256	Unue elektu la fontan enhavon por envolvi.
+257	{0} estas listigita dufoje.
+258	{0} ne estas valida nomo aŭ valoro de atributo.
+259	La elemento ŝanĝiĝis, antaŭ ol ĝiaj atributoj estis aplikitaj. Malfermu Atributojn denove.
+260	La identigilo {0} estas jam uzata en ĉi tiu dokumento.
+261	{0} ne estas valida identigilo; identigilo estas XML-nomo sen spacoj kaj dupunktoj.
+262	Al {0} ankoraŭ referencas ligiloj aŭ identigilaj referencoj ({1}); ŝanĝu ilin aŭ anstataŭe renomu la identigilon.
+263	Tema interrompo venas en la tekston de alineo aŭ inter blokojn de la korpo aŭ de sekcio, ne en intertitolojn, listojn, tabelojn aŭ enlinian formatigon.
+264	Ĉi tiu elemento enhavas blokan aŭ nesubtenatan enhavon; renomu ĝin eksplicite en la fonto.
+265	Elvolvu nur subtenatan frazan enhavon en kongrua patra elemento.
+266	Elvolvo forigus atributojn kiel identigilojn, lingvon, klasojn aŭ referencojn. Unue redaktu ilin eksplicite en la fonto.
+267	Envolvu nur kompletan frazan enhavon en la korpo de XHTML; blokaj aŭ nesubtenataj elementoj postulas eksplicitan redaktadon de la fonto.
+268	Enhavdokumento de EPUB devas havi radikon html en la nomspaco de XHTML.
+269	XML-marko estas nekompleta.
+270	Elektu kolumnon ene de la elektita fonta linio.
+271	Elektu linion ene de la aktuala fonto.
+272	Elektu EPUB-, HTML- aŭ XHTML-dosieron.
+273	Elektu celdosieron .epub por la trarigardita kopio.
+274	CSS-sintakso
+275	La dokumento superas la limon de 64 MiB.
+276	Duobla EPUB-rimedo: {0}
+277	Duobla rimedo: {0}
+278	La EPUB superas la limon de malkunpremita grando.
+279	La EPUB havas neniujn legeblajn XHTML-dokumentojn en sia legordo.
+280	En la EPUB mankas META-INF/container.xml.
+281	La pakaĵdosiero de la EPUB mankas.
+282	La vojo de la EPUB-pakaĵo mankas.
+283	La fonto de EPUB postulas radikon html en la nomspaco de XHTML.
+284	Por eksporti EPUB necesas reviziita EPUB.
+285	Eksporto devas krei apartan trarigarditan kopion. Elektu alian vojon ol tiun de la originalo, la revizio, la PDF aŭ la projekta enigo.
+286	La dosiero superas la eniglimon de 512 MiB.
+287	Nevalida absoluta EPUB-vojo.
+288	Nevalida CSS-sintakso.
+289	Linio {0}, kolumno {1}: {2}
+290	{0}: {1}
+291	Mankanta dokumento de la legordo: {0}
+292	Redakteblas nur enhavdokumentoj HTML/XHTML.
+293	Ĉi tie malfermeblas nur referencoj al rimedoj en ĉi tiu ŝargita libro.
+294	La celo de la referenco ne estas rimedo en ĉi tiu ŝargita libro: {0}
+295	Ĉi tiu rimedo ne registreblas en la manifesto de la reviziita EPUB.
+296	La enhavo de la rimedo devas esti pravalorizita.
+297	La manifesto havas konfliktajn registrojn por ĉi tiu rimedo. Solvu ilin en Kodo antaŭ ol redakti ĝin.
+298	La rimedo ne plu ekzistas: {0}
+299	La vojo de la rimedo kondukas ekster la libron.
+300	Elektu enhavdokumenton HTML/XHTML.

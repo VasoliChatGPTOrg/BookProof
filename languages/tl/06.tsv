@@ -1,0 +1,300 @@
+1501	Preview ng pagwawasto
+1502	Mga iminumungkahing pagwawasto: {0}
+1503	Hindi tugma ang preview ng pagwawasto sa kasalukuyang draft ng source.
+1504	Hindi ma-preview ang mga pagwawasto: {0}
+1505	I-preview ang mga kasalukuyang setting bago ilapat.
+1506	Saklaw ng pagwawasto
+1507	Bullet
+1508	Unicode code point
+1509	Simbolo ng copyright
+1510	Ellipsis
+1511	Malaking omega ng Greek
+1512	Marka ng talata
+1513	Arrow pakanan
+1514	Maghanap ng mga simbolo
+1515	Simbolo ng seksyon
+1516	Simbolo ng trademark
+1517	{0} ({1})
+1518	Hindi tinutukoy ng anumang XHTML, inline SVG o naka-embed na stylesheet ng aklat ang mga istilo ng user na ito. Ang mga istilong may check lang ang inaalis, sa isang hakbang na mababawi ng I-undo.
+1519	Mga inalis na di-ginagamit na istilo: {0}; nire-restore ang mga ito ng I-undo.
+1520	Hindi mabasa ang mga reference sa {0} at maaaring gumagamit pa ang mga ito ng mga istilong ito. Pinapanatili ang mga ito maliban kung lagyan mo ng check.
+1521	I-update ang bawat talatang gumagamit ng istilong ito. Gumagamit ang pag-export ng magagamit muling CSS class.
+1522	I-update ang pinangalanang istilo
+1523	I-update ang {0} para tumugma sa napili
+1524	Ilapat sa aklat
+1525	Mga available na tema ng aklat
+1526	Accent
+1527	Mga heading
+1528	Maglagay ng anim na digit na hexadecimal na kulay para sa bawat papel.
+1529	Mga link
+1530	Background ng pahina
+1531	Pangunahing teksto
+1532	Inilapat ang mga kulay ng aklat na {0}; pinapanatili ang mga ito ng mga disenyong ilalapat pagkatapos.
+1533	Na-export ang disenyong {0} sa {1}.
+1534	Ginagamit na ang “{0}”, kaya ini-import ang disenyo bilang “{1}”.
+1535	Walang paleta ang file.
+1536	Paleta: {0}
+1537	Ise-save ang disenyong “{0}” bilang bagong kahulugan. Mga istilo nito: {1}. Hindi nagbabago ang mga nailapat na istilo ng aklat.
+1538	Na-import ang disenyong {0}.
+1539	Pinalitan ng {0} ang pangalan ng disenyo.
+1540	Pangalan ng paleta
+1541	Preview ng kulay ng aklat
+1542	Inilapat ang tema ng aklat sa mga pinangalanang istilo ng EPUB. Pinanatili ang lokal na pag-format at ang na-import na CSS ng may-akda. Available ang I-undo.
+1543	Inalis ang na-save na tema ng aklat. Hindi nagbago ang kasalukuyang pag-format ng teksto; available ang I-undo.
+1544	Pangalan para sa na-save na hanay ng istilo
+1545	Mga kahulugan ng istilo sa hanay na ito: {0}. Ina-update ng paglalapat ang mga ibinahaging kahulugang ito sa buong aklat; nananatili ang mga lokal na override at na-import na CSS.
+1546	Na-save sa EPUB na ito ang kasalukuyang hanay ng mga pinangalanang istilo. Available ang I-undo.
+1547	Binabago lang ng mga temang ito ang mga kahulugan ng pinangalanang istilo ng EPUB kapag naglapat ka ng isa. Kinukuha ng I-save ang mga kasalukuyang sariling istilo; nananatiling buo ang nailapat na CSS kapag nag-delete ng na-save na hanay. Hiwalay ang hitsura ng application at ang mga kagustuhan sa pagbasa.
+1548	Inalis ang sariling paleta ng aklat; sinusunod ng mga kulay ang nailapat na disenyo.
+1549	Custom na paleta
+1550	I-delete ang na-save na tema
+1551	Font ng pangunahing teksto
+1552	Pangunahing teksto: {0}
+1553	Layout ng pahina
+1554	Kulay ng papel
+1555	Mga bahagi ng disenyo
+1556	Pumili ng bahagi ng aklat at itakda ang sarili nitong mga value. Ipinauubaya sa aklat ng field na walang laman ang property; itinatago ng pag-save ang disenyo nang hindi ito inilalapat.
+1557	Indent ng unang linya
+1558	Halimbawang talata
+1559	Kabanata I
+1560	1. Talababa
+1561	Isang sipi
+1562	Nabuong CSS
+1563	I-import ang disenyo
+1564	Manahin
+1565	Kopya ng {0}
+1566	Na-save na tema ng aklat
+1567	Bagong istilo
+1568	Na-restore ang orihinal na istilo ng aklat; pinanatili ang mga pag-edit sa teksto na ginawa mula noon.
+1569	I-preview ang disenyo ng aklat
+1570	I-save at ilapat
+1571	I-save ang mga kasalukuyang istilo bilang bagong tema
+1572	Kulay ng teksto
+1573	Weight
+1574	Akademiko
+1575	Mayroon nang paletang may ganitong pangalan.
+1576	Mayroon nang na-save na tema ng aklat na may ganitong pangalan. Pumili ng ibang pangalan o hayagang i-delete ang naunang na-save na hanay.
+1577	Ginagamit na ng isang built-in na disenyo ang pangalang ito.
+1578	Hindi maaaring i-delete o i-overwrite ang mga built-in na tema ng aklat. I-save na lang ang mga kasalukuyang istilo bilang bagong tema.
+1579	Pumili ng .bpdesign na destinasyon para sa disenyo ng aklat.
+1580	Klasiko
+1581	Sira ang rekord ng orihinal na disenyo na {0}.
+1582	Sira ang catalog ng paleta na {0}.
+1583	Sira ang catalog ng mga na-save na tema ng aklat: {0}.
+1584	Kailangan ng tema ng aklat ng valid na pagkakakilanlan, kahit isang istilo at pangalang hindi lalampas sa ganitong bilang ng karakter: {0}.
+1585	May mga hindi valid o naulit na kahulugan ng pinangalanang istilo ang tema ng aklat.
+1586	Pampanitikan
+1587	Minimal
+1588	Moderno
+1589	{0} ({1})
+1590	Teknikal
+1591	Nagbago ang aklat bago nailapat ang mga kulay nito; piliin muli ang mga kulay.
+1592	Hindi mabasa ang file ng disenyo ng aklat.
+1593	Dapat gumamit ang file ng disenyo ng aklat ng path na iba sa orihinal, rebisyon, PDF o input ng proyekto.
+1594	Kailangan ng paleta ng disenyo ng pangalan at limang hexadecimal na kulay.
+1595	Walang inilapat na disenyo mula nang buksan ang aklat sa BookProof, kaya walang orihinal na disenyong mare-restore.
+1596	Ginagamit na ng aklat ang mga kulay ng disenyo nito.
+1597	Hindi sinusuportahan ang mga file ng disenyo ng aklat na may bersyong {0}.
+1598	Pumili ng kapalit na istilong may ibang class.
+1599	Pumili ng .bpstyles na destinasyon para sa library ng istilo.
+1600	Pumili ng kahit isang istilong isasama, bukod sa matitirang istilo.
+1601	{0} ({1})
+1602	Walang element sa piniling saklaw na maaaring gumamit ng kapalit na istilo.
+1603	Pumili ng kahit isang istilong ii-import.
+1604	Hindi mai-import ang {0} sa ganoong paraan; magdagdag ng kopya o laktawan ito.
+1605	Ilapat o i-discard ang mga draft ng {0} bago palitan ang istilo roon.
+1606	Hindi mabasa ang library ng istilo: kailangan nito ng mga kahulugang may natatanging pagkakakilanlan at sinusuportahang CSS.
+1607	Dapat gumamit ang library ng istilo ng path na iba sa orihinal, rebisyon, PDF o input ng proyekto.
+1608	Binabasa ng BookProof na ito ang bersyon 1 ng library ng istilo, hindi ang bersyon {0}.
+1609	Walang nabuong lokal na pagbabago sa istilo ang napili na maisasama. Maglapat muna ng lokal na pag-format.
+1610	Hindi matukoy ng pinangalanang istilo ang {0} sa {1} dahil may umiiral na mas malakas na panuntunan ng may-akda. Walang na-commit na pagbabago.
+1611	Pumili lang ng mga property na iniaalok ng preview ng lokal na pag-format.
+1612	Pumili ng mga talatang gumagamit lahat ng target na pinangalanang istilo bago ito i-update.
+1613	Class ng sariling mga stylesheet ng aklat ang {0}; palitan na lang ang pangalan ng class sa source.
+1614	Mga di-ginagamit na istilong ginawa sa BookProof lang ang maaaring i-delete. I-duplicate ang na-import na istilo para mamahala ng hiwalay na kopya.
+1615	Ginagamit pa sa aklat ang istilong ito. Maglapat ng ibang istilo sa mga talatang iyon bago ito i-delete.
+1616	Hindi mave-verify ang paggamit ng istilo habang maaaring tinutukoy ito ng mga script o ng hindi nababasang XML.
+1617	{0}: {1}
+1618	minanang {0} mula sa {1}
+1619	tinukoy na {0}
+1620	Pag-format ng talata
+1621	I-import ang disenyo ng aklat
+1622	Mga istilo
+1623	Gumawa ng istilo
+1624	Laki ng font
+1625	Istilo ng font
+1626	I-edit ang tema
+1627	Bagong tema
+1628	Stylesheet
+1629	Mga espesyal na karakter…
+1630	I-clear ang pag-format
+1631	Mga kulay
+1632	I-customize ang mga kulay
+1633	Gamitin ang mga kulay ng disenyo
+1634	Mga nakalilitong karakter
+1635	Cyrillic → Latin
+1636	Alisin ang gitling
+1637	Latin → Cyrillic
+1638	Mga ligature
+1639	Mga panipi
+1640	I-transliterate
+1641	Normalisasyon ng Unicode
+1642	Paglilinis ng whitespace
+1643	inilapat: {0} {{ {1} }} · {2}:{3}
+1644	na-override: {0} {{ {1} }} · {2}:{3}
+1645	{0}, kinalkula {1}, tinukoy {2} {3}
+1646	Buksan ang panuntunan: {0}
+1647	Baguhin ang istilo…
+1648	Ilapat ang mga kulay
+1649	Ilapat ang mga kulay ng aklat
+1650	Bawasan ang laki ng font
+1651	Dagdagan ang laki ng font
+1652	Small caps
+1653	Gawing istilo ang isang inaprubahang paulit-ulit na pattern ng talata
+1654	Mga tumutugmang talata: {0}
+1655	Na-optimize na istilo
+1656	Walang paulit-ulit na pattern ng talata na ligtas na magagawang istilo sa saklaw na ito.
+1657	Pumili ng valid na saklaw at mode ng pag-optimize.
+1658	Pumili ng iniaalok na pattern at aprubahan ang pangalan ng bagong istilo nito.
+1659	Pumili ng teksto sa loob ng iisang element, o ilagay ang cursor sa pangunahing teksto, para magdagdag ng mga panipi.
+1660	Heading {0}
+1661	Custom
+1662	I-customize ang mga kulay ng aklat
+1663	I-export ang disenyo ng aklat
+1664	Palitan ang pangalan ng disenyo ng aklat
+1665	I-restore ang orihinal na disenyo ng aklat
+1666	Page break
+1667	Lampas sa sinusuportahang range ng integer ang counter ng listahang ito. Suriin ang pagnunumero nito sa Code.
+1668	Kailangan ng ID ng module.
+1669	Dalawang beses na nakarehistro ang module na “{0}”.
+1670	Paikot na dependency ng mga module: {0}.
+1671	May walang laman o naulit na ID ng dependency ang module na “{0}”.
+1672	May walang laman o naulit na ID ng capability ang module na “{0}”.
+1673	Kailangan ng module na “{0}” ang naka-disable na module na “{1}”.
+1674	Irehistro ang bawat kalahok para sa “{0}” nang may hiwalay na saklaw sa bawat view ng dokumento.
+1675	Kailangan ng module na “{0}” ang nawawalang module na “{1}”.
+1676	Walang handler ang mga command: {0}
+1677	Dobleng command: {0}
+1678	Naipatupad na o hindi na nakalagay ang mga nakabinbing paglalagay ng command: {0}
+1679	Dapat may identifier ang isang command ng nilalaman.
+1680	Dapat may kahulugan sa catalog ng command ang command ng nilalaman na “{0}”.
+1681	Dapat magdeklara ng sinusuportahang capability ng source ang command ng nilalaman na “{0}”.
+1682	Walang handler ang command ng nilalaman na “{0}” para sa isang kinakailangang capability ng source.
+1683	Nagkakapatong ang mga prefix ng command na “{0}” at “{1}”.
+1684	Dapat may identifier ang isang command.
+1685	May inuulit na ID o shortcut ang mga kahulugan ng command: {0}
+1686	Inilalagay ng isang module ang command na “{0}” sa “{1}”, pero hindi kilala ang command o ang paglalagyan.
+1687	Higit sa isang beses na inilagay ng mga module ang command na “{0}” sa “{1}”.
+1688	Pumili ng capability ng dokumento para sa command.
+1689	Higit sa isang handler ang umaangkin sa capability ng dokumento na “{0}” para sa command na ito.
+1690	Anumang teksto
+1691	Istruktura ng aklat
+1692	.NET regex
+1693	Hanapin
+1694	Hanapin…
+1695	Kasalukuyang dokumento
+1696	 · block {0}, teksto {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Mga opsyon sa paghahanap
+1699	Pinapanatili ng literal na pagtutugma ang mga eksaktong karakter ng Unicode. Ginagamit ng Buong salita ang mga titik, marka, numero at underscore ng Unicode bilang mga karakter ng salita. Gumagamit ang Regex ng culture-invariant na .NET UTF-16 na pagtutugma na may mga multiline anchor, walang implicit na single-line dot, at may timeout na {0} ms. Walang pag-aalis ng tuldik o normalisasyong isinasagawa. Gumagamit ang Mga pagbabago ng sarili nitong filter ng excerpt na hindi tumitingin sa laki ng titik.
+1700	raw source kasama ang mga draft · nagbubukas ng Code
+1701	Raw source
+1702	na-render na teksto para sa pag-proofread mula sa mga valid na source/draft · nagbubukas ng aktibong editor (maaaring may kasamang markup ang range ng Code)
+1703	Na-render na teksto
+1704	Mga resulta ng paghahanap
+1705	{0} · mga resulta: {1}{2} · {3}
+1706	Rebisyong EPUB
+1707	{0} · {1} · {2} · Unicode, walang normalisasyon
+1708	 · {0}
+1709	 · mga nilaktawang resource: {0}
+1710	 · mga tugmang tumatawid sa mga hangganan ng file/nabuong hangganan o walang maaasahang range sa source: {0}
+1711	 · mga hindi nababasang resource: {0}
+1712	Balewalain ang laki ng titik
+1713	Literal
+1714	Itugma ang laki ng titik
+1715	Susunod na resulta
+1716	I-preview ang pagpapalit
+1717	I-preview ang pagpapalit ng lahat
+1718	Nakaraang resulta
+1719	Hinahanap ng Raw source ang mga tag, attribute at eksaktong karakter ng source. Hinahanap ng Na-render na teksto ang nakikitang tekstong pang-proofread, hindi kasama ang nakatagong teksto, mga tag, script at label ng pahina/reference; maaaring may kasamang markup sa pagitan ang navigation sa source.
+1720	Regular expression (.NET)
+1721	Palitan…
+1722	Literal na teksto ang kapalit. Hindi sinusuportahan ang mga pagpapalit ng Regex mula sa capture/konteksto. Pinapanatili ng pagpapalit sa na-render ang inline na istruktura at ine-escape nito ang ipinasok na teksto; dapat manatiling valid na XHTML ang raw source.
+1723	Mga tool sa pagpapalit
+1724	Source ng rebisyon
+1725	Mga pagkilos
+1726	Lahat
+1727	Mga file
+1728	Anyo ng paghahanap
+1729	Target ng paghahanap
+1730	Pumili ng target ng paghahanap at maglagay ng teksto.
+1731	I-undo ang pagpapalit
+1732	Unicode · walang pag-aalis ng tuldik o normalisasyon
+1733	Buong salita
+1734	Column
+1735	Pumunta sa linya
+1736	Pumunta sa linya ng source
+1737	Linya
+1738	Column ng source
+1739	Linya ng source
+1740	Lahat ng tala
+1741	Pantulong ·
+1742	Aklat na {0} {1}{2}
+1743	Mula sa mga heading — walang talaan ng nilalaman ang aklat
+1744	{0} (nawawala ang target)
+1745	Walang tumutugmang heading.
+1746	I-expand lahat
+1747	I-collapse lahat
+1748	I-expand ang {0}
+1749	I-collapse ang {0}
+1750	Ipakita ang kasalukuyang kabanata
+1751	Pumunta sa kabanata o seksyon
+1752	Nae-edit na rebisyon
+1753	{0} · {1} · {2} · {3} · mga na-commit na byte: {4:N0}
+1754	I-filter ang mga nilalaman
+1755	Mga font
+1756	Pumunta sa reference
+1757	Pumunta sa tala
+1758	Mga larawan
+1759	Wala nang mas naunang lugar sa history ng mga nilalaman.
+1760	Wala nang mas huling lugar sa history ng mga nilalaman.
+1761	Wala nang mas naunang heading sa aklat na ito.
+1762	Wala nang mas huling heading sa aklat na ito.
+1763	Wala sa aklat ang tala
+1764	Walang identifier ang reference
+1765	Walang reference na papunta sa talang ito
+1766	Talang walang reference
+1767	hindi nakalista ang mga draft na hindi pa nailalapat
+1768	Mga ipinapakitang tala
+1769	Mga ipinapakitang tala: {0} sa {1} · may problema: {2}
+1770	May problema
+1771	Iba pa
+1772	Package at navigation
+1773	Naka-print na label ng EPUB: {0}. Hindi ito sheet ng editor o pisikal na index sa PDF.\n{1} · linya ng source {2}
+1774	, read-only
+1775	 · Read-only
+1776	{0} ({1})
+1777	Mga tala sa dulo
+1778	Mga tala
+1779	Mga resource
+1780	Maghanap ng mga tala
+1781	{0} · {1} · {2} · linya ng source {3} · {4}
+1782	{0}\n{1} · linya ng source {2}
+1783	Mga istilo
+1784	Teksto
+1785	Excerpt ng na-commit na pagbabago
+1786	Mga pagbabago · magbukas muna ng orihinal at rebisyon na paghahambingin.
+1787	Mga pagbabago · filter: {0} · mga resulta: {1} · mga excerpt mula sa na-commit na paghahambing
+1788	Kasalukuyang dokumento · {0} · {1}
+1789	{0} · maglagay ng teksto. Paghahanap: {1} · {2}
+1790	Raw source
+1791	Na-render na teksto para sa pag-proofread
+1792	Rebisyong EPUB
+1793	Nagbago ang mga resulta ng paghahanap; patakbuhing muli ang Hanapin.
+1794	Naghahanap… · lokal na pagproseso
+1795	{0} · {1} · tugma sa na-render na teksto · {2} · source {3}:{4}
+1796	{0} · {1} · tugma sa source {2}:{3}
+1797	Nagbago ang aklat mula noong paghahanap sa na-render. Patakbuhing muli ang Hanapin.
+1798	Nagbago ang source mula noong paghahanap na ito. Patakbuhing muli ang Hanapin.
+1799	Pinapatakbo ng Enter ang napiling command · Nagsasara ang Esc
+1800	Mga tumutugmang command

@@ -1,0 +1,300 @@
+901	Ang {0} ang nag-iisang dokumento sa spine.
+902	Walang {0} element ang package document.
+903	Nagbago ang dokumento ng navigation bago nailapat ang listahan ng pahina; buksan muli ang listahan ng pahina.
+904	Walang ordered list na mae-edit ang page-list navigation.
+905	Nagbago ang dokumento ng navigation bago nailapat ang talaan ng nilalaman. Buksan muli ang Mga nilalaman.
+906	Walang EPUB 3 na dokumento ng navigation na mae-edit ang EPUB na ito.
+907	Maglagay ng identifier; kailangan ito ng isang EPUB.
+908	Maglagay ng pamagat; kailangan ito ng isang EPUB.
+909	Hindi valid na XML ID ang “{0}”.
+910	Ginagamit ng higit sa isang item ang ID na {0}.
+911	Hindi mailalapat ang {0}: {1}
+912	Hindi uri ng media ang “{0}”.
+913	XHTML na item lang ang maaaring maging dokumento ng navigation.
+914	Isang item lang ang maaaring maging dokumento ng navigation.
+915	Walang iisang value na mae-edit ang {0}; pinapanatili itong walang pagbabago.
+916	Hindi maaaring walang laman ang {0}; pinapanatili ng BookProof ang umiiral na metadata sa halip na alisin ito.
+917	May mga karakter ang {0} na hindi maaaring ilagay sa XML.
+918	Mga PNG, JPEG, GIF at WebP na larawan at mga TrueType, OpenType, WOFF at WOFF2 na font lang ang mapapalitan; {1} ang {0}.
+919	Walang element na may ID na “{1}” ang file na {0}.
+920	Wala sa aklat ang file na {0}.
+921	Hindi nakalista sa manifest ang file na ito.
+922	Hindi nababasang XHTML na dokumento ang item sa spine na {0}.
+923	Tinutukoy ng spine ang item na “{0}”, na hindi nakalista sa manifest.
+924	Higit sa isang beses na nakalista sa spine ang {0}.
+925	Hindi pinapayagan ng aktibong profile ng pag-validate ang metadata na {0}.
+926	Nagbago ang package bago nailapat ang pag-edit sa manifest; buksan muli ang manifest.
+927	Nagbago ang metadata ng package bago nailapat ang pag-edit. Buksan muli ang Metadata.
+928	Walang metadata element ang package document.
+929	Hindi dapat lumampas ang kapalit sa limitasyong 64 MiB para sa resource.
+930	{0} ang kapalit, pero {2} ang {1}. Pumili ng file na may parehong format para manatiling tama ang mga reference at entry nito sa manifest.
+931	Pareho ang mga byte ng kapalit sa {0}; walang binago.
+932	Pumili ng PNG, JPEG, GIF o WebP na larawan o ng TrueType, OpenType, WOFF o WOFF2 na font bilang kapalit.
+933	Nagbago ang rebisyon bago napalitan ang {0}. Piliin muli ang kapalit.
+934	Magdagdag ng entry
+935	Magdagdag ng pahina
+936	Ilapat
+937	Ilapat ang manifest
+938	Ilapat ang metadata
+939	Ilapat ang listahan ng pahina
+940	Ilapat ang nilalaman
+941	Inilipat ang nilalaman sa {0} kasama ang mga link nito. Ibinabalik ito ng I-undo.
+942	Ibinibigay sa piniling larawan ang EPUB cover property; hindi nagbabago ang iba pang gamit nito sa teksto at ang mga byte nito.
+943	Larawan sa pabalat
+944	Walang tinutukoy na larawan sa pabalat ang aklat.
+945	Metadata ng aklat
+946	Buuin mula sa mga marker ng pahina
+947	Label
+948	Entry {0}: {1}
+949	Target
+950	(walang label)
+951	{0}, antas {1}, {2}. {3}
+952	{0} · bago ang nakaraang entry sa ayos ng pagbasa
+953	{0}
+954	{0} · spine {1}
+955	Kasalukuyang pabalat: {0}
+956	Pamagat
+957	Idinagdag ang nilalaman ng {0} sa dulo ng {1}, at sumusunod ang bawat link dito. Pinaghihiwalay muli ng I-undo ang mga ito.
+958	I-edit ang talaan ng nilalaman
+959	Pangalan ng file
+960	Gumamit ng mga titik, digit, gitling, underscore at tuldok. Nananatili sa folder nito at pinapanatili ang extension nito ng file na pinalitan ng pangalan, at ina-update sa parehong hakbang ang bawat link dito.
+961	Mag-import ng file ng larawan…
+962	I-indent
+963	I-edit ang mga ID, uri ng media at property. Pinapalitan sa spine at sa iba pang reference ng package ang nabagong ID; palitan ang pangalan ng resource para baguhin ang href nito.
+964	ID
+965	Uri ng media
+966	Mga property
+967	Mga item: {0}; may problema: {1}.
+968	Pagsamahin ang napiling dokumento at ang susunod
+969	Isama sa susunod na dokumento
+970	May-akda
+971	Isinusulat sa package ang mga nabagong value bilang isang hakbang na mababawi ng I-undo. Pinapanatili ang lahat ng iba pang metadata element, attribute at refinement, at walang inaalis.
+972	Identifier
+973	Pinanatiling walang pagbabago: {0}
+974	Wika (BCP 47)
+975	Pamagat
+976	Ilipat sa susunod na dokumento
+977	Ilipat sa nakaraang dokumento
+978	Ilipat pababa
+979	Ilipat pataas
+980	Ilipat ang mga napiling block sa susunod na dokumento
+981	Ilipat ang mga napiling block sa nakaraang dokumento
+982	Iba pang metadata
+983	Bawasan ang indent
+984	Isang beses na pinapangalanan ng bawat row ang isang naka-print na pahina at nagli-link ito sa marker ng pahina sa ayos ng pagbasa. Hindi binabago ang talaan ng nilalaman at ang ayos ng spine.
+985	Label ng pahina
+986	Mga pahina: {0}; may problema: {1}.
+987	Link ng marker ng pahina
+988	Alisin
+989	Alisin
+990	Pabalat ng aklat
+991	Bumuo ng TOC
+992	Manifest
+993	Listahan ng pahina
+994	Hatiin bago ang block na ito
+995	Hatiin ang {0} bago ang piniling block para maging bagong dokumento
+996	Mga block ng dokumento
+997	mga sirang link: {0}
+998	May error ang draft ng {0}. Ipinapakita ang huling valid na teksto nito.
+999	Hindi mabasa ang draft ng package, kaya ipinapakita ang nailapat na istruktura: {0}
+1000	wika {0}
+1001	{0} sa {1}
+1002	Mga link ng file
+1003	Susunod na problema
+1004	Pumili ng dokumento para makita ang mga block nito.
+1005	Walang talaan ng nilalaman ang aklat.
+1006	Walang link na nag-uugnay sa file na ito sa iba pa.
+1007	nasa labas ng linear na ayos ng pagbasa
+1008	Binuksan ang {0}.
+1009	Overview ng istruktura
+1010	Talaan ng nilalaman
+1011	I-edit ang manifest
+1012	Walang mga node ng istruktura ang rebisyon.
+1013	Pumunta sa
+1014	Mga file (manifest)
+1015	{0} — problema: {1}
+1016	Ayos ng pagbasa (spine)
+1017	{0}. {1}
+1018	Mga entry sa nilalaman: {0}; mga dokumento sa ayos ng pagbasa: {1}; mga file: {2}; mga problema: {3}.
+1019	Istruktura
+1020	Nagbago ang {0} mula nang basahin ito, kaya walang binuksan.
+1021	Binabasa ang istruktura ng aklat…
+1022	pamagat “{0}”
+1023	Ginagamit ng {0} ({1})
+1024	Gumagamit ng {0} ({1})
+1025	Talaan ng nilalaman
+1026	Nagli-link ang bawat entry sa isang dokumento sa spine o sa isa sa mga heading nito. Hindi maaaring lumalim ang entry nang higit sa isang antas kaysa sa entry na nauuna rito, at minamarkahan ang mga entry na nauuna sa nakaraang entry sa ayos ng pagbasa. Ang listahan ng toc lang ang muling isinusulat, bilang isang hakbang na mababawi ng I-undo.
+1027	Isama ang mga heading
+1028	Nagmumula ang mga entry sa mga heading ayon sa ayos ng spine at nagbubukas sa editor ng talaan ng nilalaman para masuri. Nananatili ang mga label ng mga umiiral na entry at ang mga valid na manu-manong entry; walang isinusulat hangga’t hindi mo inilalapat.
+1029	Mga heading 1 hanggang {0}
+1030	Gamitin bilang pabalat
+1031	›
+1032	Iba pang element: {0}
+1033	Piliin ang {0}
+1034	Ilapat o i-discard ang draft ng dokumento ng navigation bago i-edit ang talaan ng nilalaman.
+1035	Itinakda ang pabalat sa {0}.
+1036	Nagbago ang rebisyon habang pinipili ang pabalat; piliin itong muli.
+1037	Hindi mabago ang pabalat.
+1038	Na-update ang manifest. Mga nabagong item: {0}.
+1039	Hindi mabago ang manifest.
+1040	Hindi nagbago ang manifest.
+1041	Metadata
+1042	Nabago ang metadata. Mababawi ng I-undo ang pagbabago, at itinatago ito ng I-save sa proyekto.
+1043	Hindi mabago ang metadata: {0}
+1044	Hindi nagbago ang metadata.
+1045	Magbukas ng rebisyong EPUB na may dokumento ng navigation para i-edit ang talaan ng nilalaman nito.
+1046	Inilapat ang listahan ng pahina. Mga pahina: {0}.
+1047	Hindi mabago ang listahan ng pahina.
+1048	Hindi nagbago ang listahan ng pahina.
+1049	Nabago ang talaan ng nilalaman. Mababawi ng I-undo ang pagbabago, at itinatago ito ng I-save sa proyekto.
+1050	Hindi mabago ang talaan ng nilalaman: {0}
+1051	Hindi nagbago ang talaan ng nilalaman.
+1052	{0} Mga nilaktawang heading na walang ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nMga na-commit na byte: {5:N0}\n\n{6}
+1054	Mga PNG, JPEG, GIF at WebP na larawan at mga TrueType, OpenType, WOFF at WOFF2 na font lang ang mapapalitan.
+1055	Read-only ang mga orihinal na resource.
+1056	Palitan ang {0}
+1057	Pinapanatili ng Palitan ang path na ito, ang mga reference dito at ang entry nito sa manifest; nire-restore ng I-undo ang mga dating byte.
+1058	Hindi mapalitan ang resource: {0}
+1059	{0} · {1} · nasa Inspector ang metadata ng resource
+1060	Pinalitan ang {0}. Mga bagong byte: {1:N0}; hindi nagbago ang path, mga reference at entry nito sa manifest. Nire-restore ng I-undo ang mga dating byte.
+1061	Pumili ng larawan o font ng rebisyon sa Aklat para palitan ito.
+1062	Magdagdag ng dokumento
+1063	Hanapin ang mga reference
+1064	Ilipat nang mas maaga sa ayos ng pagbasa
+1065	Ilipat nang mas huli sa ayos ng pagbasa
+1066	Alisin ang file
+1067	Palitan ang pangalan ng file
+1068	Idinagdag ang {0}. Inaalis itong muli ng I-undo.
+1069	Inilipat ang {0} sa ayos ng pagbasa. Ibinabalik ito ng I-undo.
+1070	Hindi nailapat ang operasyon sa file: {0}
+1071	Inalis ang {0} kasama ang entry nito sa manifest. Nire-restore ito ng I-undo.
+1072	Pinalitan ng {1} ang pangalan ng {0} kasama ang bawat link dito. Nire-restore ng I-undo ang dating pangalan.
+1073	Bagong dokumento
+1074	Hatiin ang {0} sa cursor para maging bagong dokumento
+1075	Hinati ang {0}; nagpapatuloy ang natitira sa {1}, kasunod nito sa ayos ng pagbasa, at sumusunod dito ang mga link sa mga inilipat na ID.
+1076	Nagbago ang source o ang cursor habang pinapangalanan ang bagong dokumento; walang hinati.
+1077	Palitan ang napiling larawan o font
+1078	Magbukas ng rebisyong EPUB para i-edit ang metadata ng package nito.
+1079	Ilapat o i-discard ang draft ng package document bago i-edit ang metadata.
+1080	I-edit ang metadata ng aklat
+1081	Magdagdag ng dokumento pagkatapos ng napili
+1082	Palitan ang pangalan ng napiling file
+1083	Alisin ang napiling file
+1084	Ilipat nang mas maaga ang napiling dokumento
+1085	Ilipat nang mas huli ang napiling dokumento
+1086	Magbukas ng rebisyong EPUB para magdagdag, magpalit ng pangalan, mag-alis o mag-ayos ng pagkakasunod-sunod ng mga file nito.
+1087	Pumili muna ng file ng rebisyon sa Aklat.
+1088	Section break
+1089	Hanapin ang mga reference sa napiling file
+1090	Sinasabi ng mga natuklasan kung ano ang kulang at kung saan; walang inimbentong paglalarawan. Sinusuri ang contrast para sa mga kulay na isinasaad ng aklat; itinuturing na itim ang tekstong walang kulay, at puti ang pahina. Suriin sa sariling mata ang tekstong nasa ibabaw ng mga larawan at nasa mga kulay na nakikitaan.
+1091	Audit sa accessibility: mga error: {0}, mga babala: {1}.
+1092	Naulit na heading sa parehong antas
+1093	Heading na walang laman
+1094	{0} · {1} · {2} · {3}
+1095	Larawang walang alternatibong teksto
+1096	Link na walang teksto
+1097	Tekstong kulang sa contrast
+1098	Walang idinedeklarang wika ng aklat ang package
+1099	Walang idinedeklarang wika ang dokumento
+1100	Lumalaktaw ng antas ang heading
+1101	SVG na walang pamagat o label
+1102	Talahanayang walang mga header cell
+1103	Lahat ng kategorya
+1104	Lahat ng kalubhaan
+1105	Payagan ang mga inline style attribute
+1106	Payagan ang mga na-verify na nabuong style class
+1107	Mga attribute
+1108	Mga class
+1109	Mga CSS property
+1110	Mga element
+1111	Metadata
+1112	Mga property ng metadata
+1113	Ilapat ang profile
+1114	I-block ang pag-export habang may iniuulat na mga error ang pag-validate
+1115	Na-commit na rebisyon
+1116	Na-commit na rebisyon + semantikong audit ng orihinal
+1117	Mga detalye
+1118	Hindi nasuri ang draft. {0}
+1119	Preview ng draft · mga pagbabago: {0} · mga error: {1} · mga babala: {2}
+1120	Preview ng draft · mga error: {0} · mga babala: {1}
+1121	Error
+1122	Mga error
+1123	I-filter ang mga problema sa pag-validate ayon sa kategorya
+1124	I-filter ang mga problema sa pag-validate ayon sa kalubhaan
+1125	Kasalukuyan
+1126	Luma na
+1127	Kategorya
+1128	Kalubhaan
+1129	Status
+1130	 · Mga panloob na pagsusuri ng BookProof · hindi pinatakbo ang EPUBCheck
+1131	Walang natuklasan sa accessibility sa XHTML ng aklat.
+1132	Walang na-validate na rebisyon.
+1133	Walang na-validate na rebisyon
+1134	Magbukas ng rebisyon para i-validate ito.
+1135	Buksan ang source ng napiling problema
+1136	Buksan ang source
+1137	May whitespace ang “{0}” sa {1}; magsulat ng isang pangalan sa bawat linya.
+1138	Hindi pa na-validate ang rebisyon.
+1139	Audit sa accessibility
+1140	Maghanap ng mga problema
+1141	I-filter ang talahanayan ayon sa teksto ng natuklasan, panuntunan, kalubhaan, kategorya, status o lokasyon sa source.
+1142	Mungkahi
+1143	Mga mungkahi
+1144	{0}. I-activate para i-validate ang na-commit na nilalaman at buksan ang Pag-validate. Pinapanatili ang mga nakabinbing draft at hindi isinasama sa pagsusuring ito.
+1145	{0} · natuklasan para sa buong aklat
+1146	{0} · bersyon ng proyekto {1} · mga error: {2} · mga babala: {3}
+1147	Mga error: {0} · mga babala: {1}
+1148	Hindi na-validate ang mga draft · huling pagsusuri ng na-commit: {0}
+1149	Hindi na-validate ang mga draft
+1150	Hindi nagtagumpay ang pag-validate
+1151	Hindi nagtagumpay ang pag-validate · hindi available ang mga resulta · {0}
+1152	Hindi nagtagumpay ang pag-validate · hindi available ang mga resulta
+1153	CSS
+1154	Mga link at ID
+1155	Markup
+1156	Mga tala
+1157	Audit ng orihinal
+1158	Iba pa
+1159	Package
+1160	Mga pahina
+1161	 · Hindi na-validate ang mga draft (nakabinbin: {0}, hindi valid: {1})
+1162	Pag-validate: walang rebisyon
+1163	Nakabinbin ang pag-validate
+1164	 · Hindi na-validate ang mga draft (nakabinbin: {0})
+1165	Mga error: {0} · mga babala: {1} · mga mungkahi: {2}
+1166	Mga problema sa pag-validate
+1167	Mga error, babala at mungkahi mula sa na-commit na nilalaman. Pindutin ang Enter o mag-double-click para buksan ang sinuring source. Pinapanatili ang mga nakabinbing draft.
+1168	Profile ng pag-validate
+1169	Sinusuri ng Pag-validate at I-export ang rebisyon batay sa profile na ito. Itinatala sa proyektong ito at sine-save kasama nito ang paglalapat ng pagbabago; isang pangalan sa bawat linya.
+1170	Panuntunan: {0}
+1171	Luma na ang pag-validate
+1172	 · Luma na ang mga resulta; patakbuhin ang Pag-validate
+1173	Luma na ang mga resulta · patakbuhin ang Pag-validate
+1174	Payagan ang mga class mula sa mga hindi nabagong stylesheet na binuo ng BookProof para sa mga pinangalanang istilo at direktang pag-format. Dapat gamitin ng mga declaration ng mga ito ang mga CSS property na pinapayagan ng profile na ito. Hindi sapat ang prefix ng class para maaprubahan.
+1175	Babala
+1176	Mga babala
+1177	Nagbago ang aklat pagkatapos ng audit; patakbuhin itong muli.
+1178	Hindi mabuksan ang problema sa pag-validate: {0}
+1179	Natuklasan ito para sa buong aklat at walang iisang lokasyon sa source. Suriin ang panuntunan at mga detalye nito.
+1180	Luma na ang problema sa pag-validate; patakbuhin ang Pag-validate at piliin ang kasalukuyang natuklasan.
+1181	Nagbago ang source ng pag-validate; patakbuhin ang Pag-validate bago pumunta sa natuklasang ito.
+1182	Walang available na snapshot ng pag-validate. Patakbuhin muna ang Pag-validate.
+1183	 · hindi isinama ang mga draft
+1184	 · tinukoy ang mga lumang resulta ng na-commit
+1185	Na-export ang ulat ng pag-validate bilang HTML
+1186	Na-export ang JSON na ulat ng pag-validate · {0} · nakuhang bersyon ng proyekto {1}{2}{3}
+1187	Nagbago ang source o resulta ng pag-validate habang pinipili ang destinasyon. I-export muli ang ulat.
+1188	Na-export ang ulat ng pag-validate bilang teksto
+1189	{0} {1}. Walang isinulat na file.
+1190	{0} {1}. Walang isinulat na file; nananatiling nakabinbin ang lahat ng draft.
+1191	{0} Suriin ang napiling problema sa pag-validate para sa buong aklat. Walang isinulat na file.
+1192	Nagbago ang draft habang binubuksan ang error nito. Subukan muli ang I-save o I-export gamit ang kasalukuyang source.
+1193	I-export ang HTML na ulat ng pag-validate
+1194	I-export ang tekstong ulat ng pag-validate
+1195	I-export ang nakuhang snapshot ng pag-validate bilang JSON; hayagang nakasaad ang saklaw, bersyon, mga lokasyon, pagiging luma at mga hindi isinamang draft. Hindi nito inilalapat ang mga draft o sine-save ang proyekto.
+1196	Hindi na-export ang ulat: {0} Subukan muli kapag handa na.
+1197	I-export ang JSON na ulat ng pag-validate
+1198	Pumili ng JSON, HTML o tekstong destinasyon para sa ulat ng pag-validate.
+1199	Dapat gumamit ang ulat ng path na iba sa orihinal, rebisyon, PDF o input ng proyekto.
+1200	Kalubhaan|Panuntunan|Lokasyon|Mensahe|Mga detalye

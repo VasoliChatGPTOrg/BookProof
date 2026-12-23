@@ -1,0 +1,300 @@
+601	Only to read · Source wey no correct
+602	{0} — dey inside dis book
+603	{0} — general CSS family
+604	{0} — no dey installed
+605	Only di book source wey dey active. View pixel dey control how reading go look, no be printed page label or di CSS wey you export.
+606	Apply view
+607	Book font
+608	EPUB typography
+609	Bottom margin
+610	Center
+611	Code ontop Design
+612	How you want Code and Split
+613	Code beside Design
+614	Code font size
+615	Code font size · resource wey dey active
+616	Code scale (%) · e dey multiply di document zoom
+617	Code scale percent
+618	CSS color (#RRGGBB)
+619	How you want di document view
+620	Each margin no fit pass 30% of im paper size.
+621	Allow XML/CSS folding
+622	Follow book CSS
+623	Font
+624	Highlight XML tag / CSS bracket dem wey match
+625	Column to indent · Tab / Shift+Tab dey edit di draft
+626	Two side straight
+627	Monospace
+628	Neutral text check
+629	Line map for dis resource, if you want am. Click am or use arrow key to waka through di source line dem without change di text.
+630	Paper height
+631	Paper width
+632	Typography
+633	Font to read
+634	Reading margin dem
+635	Monospace
+636	Pesin wey dey read dey choose di size, di space and di width of di text without change even one byte of di book.
+637	1 Footnote dey small pass di main text.
+638	Di second paragraph dey show di space between paragraph dem and how di line dem dey break for di width and alignment wey you choose.
+639	How page take measure
+640	Sans-serif
+641	Sepia
+642	Serif
+643	Reading setting dem
+644	Reading zoom (%)
+645	Make paper follow pane width
+646	Reflow dey wrap text inside di pane. If paper width dey fixed, you fit scroll from side to side. Code and PDF dey keep dia own layout.
+647	Set paper and zoom back
+648	Reading style
+649	Sans
+650	Serif
+651	Show indent guide dem
+652	Show source overview
+653	Show source overview (line map)
+654	Split layout
+655	Split layout · book source wey dey active
+656	Top margin
+657	Widest text width (px)
+658	Use di same font, zoom and column width for di two Design pane dem. Dotted margin dey mark content wey no get partner. Space dey line up di next match wey sure. Book style dem and di PDF dey keep dia own setting.
+659	Font size (pt)
+660	Setting for same typography
+661	Unit dem
+662	Use space to indent
+663	View pixel dem
+664	How you want {0} view
+665	Wrap source line dem
+666	Zoom
+667	Wetin you select must stay inside one XHTML resource.
+668	Drawing dey on: draw anywia for di page inside Design. Choose di tool again to select text as normal.
+669	Di eraser dey on: click one stroke for Design or drag cross plenti of dem to clean dem complete. Choose di eraser again to stop.
+670	Drawing dey off; di pointer dey select text.
+671	No ink stroke dey here to clean.
+672	We don add one ink stroke; di book no change.
+673	We don clean one ink stroke.
+674	Close second view
+675	Di second view don close.
+676	{0} dey show for second view of di same draft.
+677	No document dey split.
+678	Second view
+679	Code
+680	Design
+681	Second view: {0}
+682	Second view: {0} {1}, same draft
+683	Select book document wey dey open to split am.
+684	Preview dey load…
+685	Preview of {0}
+686	We don find di change wey you select · only for di pane wey dey active
+687	We don find di change wey you select · Locked group
+688	We don keep di Revision draft dem; Apply dem or throw dem away bifor you find change dem wey don apply
+689	{0}: no text wey dey show fit hold am
+690	PDF: we neva find page for dis change
+691	{0}: wetin you select dey go on pass dis source range
+692	Copy text wey you select
+693	Di document don change for anoda view; open dis paragraph again bifor you edit am.
+694	{0} · Di preview dey show di last correct XHTML. Repair di source error dem to continue to edit for Design.
+695	Original wey be only to read · {0}. Select text to copy am wit {1} or di context menu. You no fit edit book content here.
+696	Select paragraph
+697	Document wey dey active.
+698	{0} · {1}
+699	Close {0}
+700	Close document
+701	Close {0} document {1}
+702	You don cancel di close of di document.
+703	Di document no fit close: {0}
+704	Close oda ones
+705	{0} don close · di EPUB resource still dey
+706	Make e float
+707	Draft wey no correct and wey you neva apply. Repair di source bifor Apply, Save or Export.
+708	Make editor big
+709	Carry tab go left
+710	Carry tab go right
+711	We don carry {0} go tab {1} · draft dem still dey
+712	Don pin.
+713	Only to read. Select and copy text.
+714	Show for Resources
+715	Split go down
+716	Split go right
+717	{0} don pin for di start of im tab dem
+718	{0} no dey pinned again
+719	Di document change while di close question dey open. We don cancel di close.
+720	Di project no save complete. Di document still dey open.
+721	Draft wey you neva apply. Apply dey update di book; Save dey keep di project too.
+722	Comot pin from tab
+723	Wait make di document or file operation wey dey go on finish.
+724	You fit edit am. No draft dey wait.
+725	Design dey show di last correct XHTML · Code no correct: {0}
+726	We don keep di draft wey no correct. Design no fit replace am; repair di Code or throw di draft away yourself.
+727	Design preview dey update…
+728	 · Extra HTML · no dey inside di spine
+729	 · Chapter boundary
+730	Choose document
+731	EPUB WEY DEY NOW
+732	EPUB wey dey now
+733	No document dey open. Choose resource from Book.
+734	No {0} don load
+735	Open {0}
+736	ORIGINAL EPUB
+737	ORIGINAL OCR
+738	original
+739	{0} resource boundary: {1}
+740	revision
+741	 · Source document
+742	View wey dey active.
+743	 (dey active)
+744	Show dis resource as source code.
+745	See di book first wit di typography and color wey we support. Open Code or Split for di complete XHTML and CSS. Book script no dey run for Design.
+746	 First select HTML resource.
+747	Show Code and Design wey join for dis HTML.
+748	{0} view{1}
+749	{0}{1} If you change view, draft dem go still dey.{2}
+750	{0}: HTML source no dey available ({1})
+751	{0}: di nearest text boundary wey match
+752	{0}: we don keep di Code draft wey no correct
+753	Go Design or Split to show block boundary dem.
+754	Close dis document tab
+755	Code and Split view don update as you want am
+756	Code view: HTML XML CSS
+757	Compare dey read whole book, from one XHTML file enta anoda. Go Edit to see only dis HTML resource.
+758	Layout wey no break
+759	Dis HTML file
+760	Design view · XHTML preview
+761	Go Design or Split to show direct formatting.
+762	Document paper and zoom don set back
+763	Document view don update as you want am · EPUB content no change
+764	Whole EPUB view
+765	Formatting mark dem
+766	Formatting mark dem don hide; book content no change.
+767	Formatting mark dem dey show; book content no change.
+768	Carry dis document tab go left
+769	Carry dis document tab go right
+770	You fit carry tab only between position wey no dey pinned.
+771	Next document tab
+772	OCR difference mark dey show di compare; go Compare.
+773	Go Design or Split to show OCR difference mark dem.
+774	Open anoda document to change tab.
+775	Hide page break dem
+776	Page break dem as plain line
+777	Page break dem as zigzag line
+778	Page dem
+779	Page dem dey for Design or Split view. Code dey use source line wey no break.
+780	Pin tab
+781	Document tab wey dey bifor
+782	Set document paper and zoom back
+783	First select book source.
+784	First select book resource wey get text.
+785	Select EPUB source to change im editor or how im document dey show. PDF get im own page control.
+786	First select HTML/XHTML book document.
+787	First select HTML/XHTML book source.
+788	Select book document wey dey open to close am.
+789	Select book document wey dey open to change im position.
+790	Wrap line
+791	Split view: Code and Design
+792	Di ruler dey for Design or Split.
+793	On/off document ruler
+794	Use Design or Split for book source.
+795	Empty space
+796	Empty space don hide; book content no change.
+797	Empty space dey show; book content no change.
+798	Data of di preview book no dey.
+799	──── {0} · Chapter boundary ────
+800	{0} dey show for im own window.
+801	{0} don come back to di document pane.
+802	{0} dey show for im own window. Redock go bring am back here.
+803	No document dey im own window.
+804	Put am back
+805	Drag am put ontop di document tab dem to bring di document back to di pane
+806	Select book document wey dey open to make am float.
+807	{0} · {1}{2} · you don select di place
+808	Dis element no get block wey dey show for Design. Use Code to look im source.
+809	On/off make Code and Design scroll together
+810	Code and Design dey scroll together for dis source
+811	Code and Design dey scroll separate for dis source
+812	Use Split for book source to join im Code and Design view.
+813	Code
+814	Design
+815	You no select any document
+816	Split
+817	Select text for Code or Design to copy or cut am.
+818	Open di paragraph to edit am, or use Code, to cut text.
+819	We don cut di text wey you select put for clipboard.
+820	We don copy di text wey you select put for clipboard.
+821	Clipboard
+822	Content
+823	Home
+824	Page marker
+825	Paste as plain text
+826	Special paste…
+827	Copy formatting
+828	Reduce indent
+829	Increase indent
+830	Bifor…
+831	Afta…
+832	Space for paragraph
+833	Block property dem
+834	Update from wetin you select
+835	Style wey dey active
+836	Style gallery
+837	Change am
+838	Find wia e dey
+839	Definition dem
+840	Join di similar ones
+841	Replace am
+842	Comot unused
+843	Wia style dey work
+844	Optimization
+845	Library
+846	Book theme gallery
+847	Apply theme
+848	Theme property dem
+849	Theme definition dem
+850	Import theme
+851	Export theme
+852	Put table…
+853	From clipboard
+854	Unicode…
+855	Symbol
+856	Put marker
+857	Dey count imsef
+858	Use PDF page…
+859	Link dem
+860	Style action dem
+861	List of class dem
+862	{0} don already dey inside dis book.
+863	New document need di .xhtml extension.
+864	Di NCX must get navigation map bifor you fit link bibliography chapter from am.
+865	Di cover must be JPEG, PNG, GIF, WebP or SVG image wey dey inside dis book.
+866	Enta title for di new document.
+867	Enta file name wey no get folder; use letter, digit, hyphen, underscore and dot.
+868	Enta di label of di printed page.
+869	Enta label for di entry.
+870	Choose di document or fragment wey di entry go link to.
+871	Keep di extension {0} so dat di file go keep im type.
+872	Open EPUB revision to add, comot or arrange im file dem or change dia name.
+873	Open EPUB revision to edit im package metadata.
+874	To add page list, you need navigation document and book wey neva get page number.
+875	Page {0} no fit apply: {1}
+876	Page {0} dey di list more than one time.
+877	#{0} for {1} no be page marker.
+878	{0} na di target of more than one page.
+879	Section break dey go between top-level block dem of di body, or for di start or end of one, and content must dey di two side.
+880	Put di cursor for paragraph, heading or oda block, or select plenti, to carry dem go anoda document.
+881	Entry {0} ({1}): {2}
+882	Di entry deep pass di entry wey dey bifor am by more than one level.
+883	{1} no get element wey im ID na {0}.
+884	{0}: “{1}” no get ID wey link fit use
+885	{0} no be content document.
+886	{0} no dey inside di spine, so pipo wey dey read no fit reach am for di order to read.
+887	{0} no fit move pass dis for di spine.
+888	{0} get media overlay wey dey read im content loud, so im content no fit move go document wey no get dat overlay.
+889	{0} no get body wey fit hold content.
+890	{0} no dey inside di spine.
+891	{0} na di first document for di order to read.
+892	{0} na di last document for di order to read.
+893	{0} no dey use {1}, wey di content of {2} need to look and work di same way. First add am there.
+894	At least one block must remain for {0}. Join di document dem together to move all of dem.
+895	Di prefix {0} mean anoda tin for {1}, so dis content no fit move go there.
+896	{0} na part of di EPUB container, so you no fit change im name or comot am.
+897	{1} reference still dey point to {0}, for example from {2}. First change dem or comot dem.
+898	Di file dem of di book don change bifor di operation apply. Try again.
+899	{0} na di navigation document, wey EPUB 3 book need.
+900	Di navigation document no get toc nav wit list of entry.

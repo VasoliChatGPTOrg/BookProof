@@ -1,0 +1,300 @@
+2101	XPath-udtrykket ”{0}” beregner et tal, en tekst eller en sandhedsværdi i stedet for at vælge elementer.
+2102	”{0}” er ikke et gyldigt XPath 1.0-udtryk.
+2103	Et XPath-udtryk kan højst have {0} tegn.
+2104	XPath-udtrykket ”{0}” kalder ”{1}”, som ikke er en XPath 1.0-funktion.
+2105	XPath-udtrykket ”{0}” finder flere elementer end {1} i ét dokument eller {2} i bogen. Indsnævr det, før outputtet bruger det.
+2106	XPath-udtrykket ”{0}” afprøver flere forskellige regulære udtryk end {1}. Indsnævr det, før outputtet bruger det.
+2107	XPath-udtrykket ”{0}” sender ”{1}” med flagene ”{2}” til re:test, hvilket ikke er et regulært udtryk med flagene g og i.
+2108	XPath-udtrykket ”{0}” stoppede: det regulære udtryk ”{1}” kørte længere end {2} ms på én tekst.
+2109	XPath-udtrykket ”{0}” bruger præfikset ”{1}”, som ikke er defineret. De definerede præfikser er {2}.
+2110	XPath-udtrykket ”{0}” vælger tekst, attributter eller andre noder, som ikke er elementer.
+2111	XPath-udtrykket ”{0}” bruger variablen ”{1}”; strukturregistreringen har ingen variabler.
+2112	Vælg en .zip-fil til udskriftsdiagnosticeringen.
+2113	Vælg en .pdf-fil til udskriften.
+2114	Vælg en .bpprint-fil til udskriftsprofilen.
+2115	Vælg en .txt-fil til udskriftsrapporten.
+2116	Erstatningsbilledet til omslaget, ”{0}”, findes ikke. Udskriften bruger bogens eget omslag.
+2117	Erstatningsbilledet til omslaget, ”{0}”, er ikke angivet med en absolut sti. Udskriften bruger bogens eget omslag.
+2118	Erstatningsbilledet til omslaget, ”{0}”, er ikke et PNG-, JPEG-, GIF- eller WebP-billede. Udskriften bruger bogens eget omslag.
+2119	Erstatningsbilledet til omslaget, ”{0}”, er større end {1} MB. Udskriften bruger bogens eget omslag.
+2120	Erstatningsbilledet til omslaget, ”{0}”, kan ikke læses. Udskriften bruger bogens eget omslag.
+2121	BookProof-udskriftsdiagnosticering med bogens tekst.\nDen person, der gemte disse filer, valgte at medtage bogens tekst: fundene, rapporten og de bevarede faser indeholder det, der står i bogen. Del dem kun der, hvor bogen må deles.\n
+2122	BookProof-udskriftsdiagnosticering uden bogens tekst.\nDisse filer indeholder udskriftsindstillingerne, kontrollerne af den skrevne PDF, dens skrifttyper, sidebokse og billeder samt typerne af fund. Indstillinger med fri tekst, forklaringer af fund, dokumentstier samt tekst og attributværdier i de bevarede faser er udeladt eller erstattet af deres længde i parentes.\n
+2123	Skrifttypefamilien ”{0}” er ikke installeret, og bogen indeholder den ikke. Udskriften bruger en reserveskrifttype.
+2124	Licensen til skrifttypen ”{0}” tillader ikke integrering (OS/2 fsType {1}).
+2125	Licensen til skrifttypen ”{0}” tillader kun integrering af hele skrifttypen (OS/2 fsType {1}), og PDF'en integrerer kun skrifttyper som delsæt.
+2126	Licensen til skrifttypen ”{0}” tillader kun integrering af bitmaps (OS/2 fsType {1}), og PDF'en integrerer konturer.
+2127	Filen er ikke et OPF-pakkedokument.
+2128	OPF-filen angiver ingen metadata, som en udskrift bruger.
+2129	CSS kun til udskrift, linje {0}: @import bruges ikke, fordi CSS kun til udskrift ikke indlæser andre stilark.
+2130	CSS'en kun til udskrift har en blok, streng, kommentar eller parentes, der ikke afsluttes; intet af den bruges.
+2131	CSS kun til udskrift, linje {0}: ”{1}” bruges ikke, fordi CSS kun til udskrift ikke må nævne ressourcer.
+2132	CSS kun til udskrift, linje {0}: {1} bruges ikke. CSS kun til udskrift accepterer stilregler, @media, @supports og @page.
+2133	CSS kun til udskrift, linje {0}: ”{1}” bruges ikke, fordi det kunne køre et script eller skjuler sin værdi bag en escape-sekvens.
+2134	CSS'en kun til udskrift er længere end {0} tegn; intet af den bruges.
+2135	Sidetalsoversigt, linje {0}: ”{1}” er ikke en justering; skriv center, outside eller inside.
+2136	Sidetalsoversigt, linje {0}: ”{1}” er ikke betegnelsen på en første side: skriv none, et tal op til {2} eller et romertal op til {3}, eventuelt efter et præfiks; et præfiks før et romertal må ikke ende med et bogstav.
+2137	Sidetalsoversigt, linje {0}: ”{1}” er ikke et sideinterval: fysiske sider tælles fra 1 til {2}, og et interval kan ikke ende, før det begynder.
+2138	Sidetalsoversigt, linje {0}: siderne {1} er allerede nummereret af en tidligere linje; dette interval anvendes ikke.
+2139	Sidetalsoversigt, linje {0}: ”{1}” er ikke et sideinterval, en variant af sidehoved eller sidefod eller en justering; det anvendes ikke.
+2140	Sidetalsoversigt, linje {0}: ”{1}” gentager det, en tidligere linje angiver; det anvendes ikke.
+2141	Sidetalsoversigten har flere angivelser end {0}; angivelserne derefter anvendes ikke.
+2142	Profilen angiver PDF/UA-1, men filen erklærer det ikke.
+2143	{0} × {1} mm
+2144	Filen erklærer {0}, men modsiger det: {1}
+2145	Profilen angiver {0}, men filen erklærer {1}.
+2146	Filen erklærer {0}. Erklæringen er udskriftsprogrammets egen og er her kun kontrolleret for kravene ovenfor; ingen uafhængig validator som veraPDF har kontrolleret filen.
+2147	Figurer i den taggede fil uden alternativ tekst: {0}; bogens billeder skal have en alternativ tekst, der beskriver dem.
+2148	Skrifttypen {0} er ikke integreret i filen; et visningsprogram eller en printer erstatter den med en af sine egne.
+2149	Skrifttyper i filen: {0}, integreret: {1}, som delsæt: {2}: {3}.
+2150	Overskrifter i den taggede fil, der springer et niveau over: {0}.
+2151	Et billede på side {0} udskrives med {1} ppi ({2} × {3} px på {4} × {5} mm), under de {6} ppi, som profilen angiver: bogens billede har for få pixels.
+2152	Billedplaceringer i filen: {0}; den laveste opløsning er {1} ppi; billeder, der gengives mindre end deres pixels, omsamples til {2}.
+2153	intet: de bevares, som de er i bogen
+2154	den beder ikke visningsprogrammer om at vise dens titel.
+2155	ikke alle skrifttyper er integreret.
+2156	den angiver intet sprog.
+2157	den angiver ikke, at dens indhold er mærket.
+2158	den angiver ingen output intent.
+2159	den har intet strukturtræ.
+2160	den har ingen XMP-metadata.
+2161	Profilen angiver et beskæringstillæg på {0} mm, men filen har ingen bleed box: dens sider ender ved beskæringen.
+2162	ingen
+2163	ingen overensstemmelse
+2164	Profilen kræver en tagget PDF, men filen har intet strukturtræ.
+2165	Sider i filen: {0}; media box {1}, trim box {2}, bleed box {3}.
+2166	Side {0} i filen er {1}; profilen angiver {2} × {3} mm.
+2167	Tabeller i den taggede fil uden overskriftscelle: {0}.
+2168	Filen er tagget; strukturelementer: {0} ({1}).
+2169	Det integrerede omslag kræver et gyldigt filnavn og et understøttet billede på højst 1 MiB.
+2170	Udgivelsesdatoen ”{0}” er ikke en dato som 2026-05-01. PDF'en angiver ingen udgivelsesdato.
+2171	De valgte sider er ikke angivet. Angiv dem i det tilpassede sideinterval, f.eks. 5-9, 12 eller 20-, eller vælg alle sider.
+2172	”{0}” i det tilpassede sideinterval angiver ingen sider. Angiv sidetal og intervaller, f.eks. 5-9, 12 eller 20-.
+2173	Det tilpassede sideinterval ”{0}” omfatter ingen side i denne udskrift. Den sidste side er {1}.
+2174	Det tilpassede sideinterval ”{0}” går ud over den sidste side, {1}. Outputtet slutter med den side.
+2175	Vurderingen ”{0}” er ikke et antal stjerner fra 0 til {1}. PDF'en angiver ingen vurdering.
+2176	Profilen udelader omslaget, så erstatningsbilledet til omslaget udskrives ikke.
+2177	Bogen har sin egen omslagsside, og profilen foretrækker den, så erstatningsbilledet til omslaget udskrives ikke. Slå ”Foretræk bogens omslagsbillede” fra for at udskrive erstatningen.
+2178	Profilen genererer en titelside i stedet for omslaget, så erstatningsbilledet til omslaget udskrives ikke.
+2179	Ukendt udskriftsindstilling: {0}
+2180	Udskriftsindstillingen ”{0}” accepterer ikke værdien {1}.
+2181	”{0}” på listen over CSS-egenskaber, der skal fjernes, er ikke et egenskabsnavn; det ignoreres.
+2182	Beskrivelse
+2183	ISBN
+2184	Sprog
+2185	Udgivelsesdato
+2186	Forlag
+2187	Serie
+2188	En tilpasset papirstørrelse skal have kanter fra {0} mm til {1} mm.
+2189	Udskriftsdiagnosticeringen skal gemmes i en anden fil end en åben bog eller kilde.
+2190	Udskriften har ingen sider at skrive.
+2191	Den skrevne PDF kan ikke læses igen, så dens indhold kan ikke kontrolleres.
+2192	PDF'en skal gemmes i en anden fil end en åben bog eller kilde.
+2193	Filen er ikke en BookProof-udskriftsprofil.
+2194	Udskriftsprofilens fil overskrider grænsen på {0} tegn.
+2195	Udskriftsprofilen skal gemmes i en anden fil end en åben bog eller kilde.
+2196	En udskriftsprofil skal have et navn på højst {0} tegn.
+2197	Udskriftsprofilens transformationsregler er ikke gyldige.
+2198	Udskriftsrapporten skal gemmes i en anden fil end en åben bog eller kilde.
+2199	Det største antal udskriftsprofiler, der kan opbevares, er {0}.
+2200	Udskriftsprofiler i version {0} understøttes ikke.
+2201	Hver tilpasset margen skal være mellem 0 og {0} mikrometer.
+2202	Denne computer har ingen udskriftstjeneste.
+2203	Printeren accepterede ikke udskriften: {0}
+2204	Den svarer ikke.
+2205	Browseren viste ikke udskriften. Tillad, at denne side åbner faner, eller brug Eksporter PDF, og udskriv filen.
+2206	{0} · {1} × {2} px ved {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, ingen fast skærm
+2208	{0} ({1})
+2209	Flyt
+2210	Kaldes også {0}.
+2211	Kanterne på din egen størrelse kan være {0:0.###} til {1:0.###} {2} lange.
+2212	Ingen papirstørrelse passer til ”{0}”. Du kan skrive målene nedenfor.
+2213	Søg efter A5, JIS, ANSI, konvolut, mål…
+2214	{0} · katalog
+2215	Tilpasset {0}
+2216	Arkitektformater (ARCH)
+2217	Bogformater
+2218	Canada (CAN/CGSB)
+2219	Kort
+2220	Kina (GB/T 148)
+2221	Konvolutter (C-serien, DL)
+2222	ISO A-serien
+2223	ISO B-serien
+2224	ISO, ubeskåret papir (RA, SRA)
+2225	Japan (JIS B-serien)
+2226	Nordamerika
+2227	Fotoformater
+2228	Sverige (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	branchekonvention
+2232	konvolut
+2233	historisk
+2234	ubeskåret
+2235	Tilpassede mål…
+2236	Flere papirstørrelser…
+2237	Brug størrelse
+2238	×
+2239	Tilpasset højde
+2240	Tilpasset bredde
+2241	Foretrukket papir
+2242	Papirformat
+2243	Find papir efter navn, standard eller størrelse
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	En branchekonvention, ikke en standard: trykkerier kan skære papiret til lidt andre mål.
+2247	Dine egne mål.
+2248	{0}, en tilbagetrukket standard. {1} fastlægger stadig størrelsen.
+2249	{0}, en gældende standard.
+2250	{0}, en tilbagetrukket standard.
+2251	En konvolut, ikke en bogside.
+2252	Ubeskåret papir, der skæres til en mindre størrelse efter trykningen.
+2253	Tilføjet til udskriften
+2254	Forberedt output
+2255	Kilde
+2256	Sammenlign i arbejdsområdet
+2257	ændrede blokke: {0}
+2258	Når du vælger en ændring, vises dens side. Enter eller et dobbeltklik åbner kilden i EPUB'en.
+2259	Ændring
+2260	Udeladt af udskriften
+2261	Ingen blok i bogen blev ændret til udskriften. Typografi og sideindstillinger ses på siderne.
+2262	Kun i udskriften; EPUB'en forbliver, som den er
+2263	s. {0}
+2264	Ændringerne vises, når hele udskriften er forberedt.
+2265	{0}. Kilde: {1} Forberedt output: {2}
+2266	[hårde mellemrum: {0}]
+2267	Struktur
+2268	Stil
+2269	Blokke i bogen, der er ændret til udskriften: {0}. EPUB'en forbliver, som den er.
+2270	Tekst
+2271	Ændringer under forberedelsen
+2272	2 pr. ark
+2273	Faktisk størrelse
+2274	Alle sider
+2275	ASCII (med tab)
+2276	Ved henvisningen
+2277	Begyndelse
+2278	Ved indbindingskanten
+2279	Bogtitel
+2280	Hæfte
+2281	Begge
+2282	Nederst på siden
+2283	Centreret
+2284	Kapiteltitel
+2285	cicero
+2286	cm
+2287	Fortløbende
+2288	Aktuel side
+2289	Tilpasset
+2290	Angivet/automatisk
+2291	Detaljeret
+2292	enheds-px
+2293	didot
+2294	Slutning
+2295	Bogens slutning
+2296	Kapitlets slutning
+2297	Tilpas til arket
+2298	Gennemtving XPath-regler
+2299	Generer ud fra overskrifter
+2300	Genereret titelside
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Lige margener
+2305	Liggende
+2306	Venstre
+2307	Lang kant
+2308	Manuel
+2309	mm
+2310	Flere pr. ark
+2311	Ingen
+2312	Normal
+2313	Fra
+2314	Udelad
+2315	Sideskift
+2316	Sidetal
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Forfra i hvert kapitel
+2323	Enkel tegnsætning
+2324	Stående
+2325	Bevar
+2326	pt
+2327	Højreside
+2328	Højre
+2329	Streg
+2330	Udvalg
+2331	Fortløbende
+2332	Serbisk kyrillisk → latinsk
+2333	Kort kant
+2334	16-siders læg
+2335	32-siders læg
+2336	Tilpasset læg
+2337	Typografisk tegnsætning
+2338	Som i bogen
+2339	Kilde/eksisterende
+2340	Øverst
+2341	Sporing
+2342	Brug eksisterende
+2343	UTF-16
+2344	UTF-8
+2345	Venstreside
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Faktisk størrelse
+2350	Tilføj transformationsregel
+2351	Avancerede PDF-indstillinger
+2352	Justering i udskrift: centreret
+2353	Justering i udskrift: lige margener
+2354	Justering i udskrift: venstre
+2355	Justering i udskrift: højre
+2356	Alle transformationsregler
+2357	Indbindingskant
+2358	Beskæringstillæg og printermargener
+2359	Del lange ord
+2360	Spalteafstand
+2361	Spalter
+2362	Før og efter
+2363	Sammenlign ændringer under forberedelsen
+2364	Trykt indholdsfortegnelse
+2365	Konverteringsrapport
+2366	Kopier
+2367	Omslag i udskrift
+2368	Omslagstilstand
+2369	Skæremærker
+2370	CSS til udskrift
+2371	Fjern bindestreger ved linjeslut
+2372	Find kapitler
+2373	Find overskrifter
+2374	Konverteringsdiagnosticering
+2375	Udskriv
+2376	Dupleks
+2377	Eksporter PDF
+2378	Fjern falske margener
+2379	Filtrer stile
+2380	Første billede og alternativ tekst
+2381	Førstelinjeindrykning i udskrift
+2382	Tilpas side
+2383	Skrifttype i udskrift
+2384	Forøg skriftstørrelse i udskrift
+2385	Skriftskala, familier og integrering
+2386	Formindsk skriftstørrelse i udskrift
+2387	Skriftstørrelse i udskrift
+2388	Løbende sidefod
+2389	Fodnoter i udskrift
+2390	Indbindingsmargen
+2391	Kolumnetitel
+2392	Heuristisk behandling
+2393	Aktivér heuristisk behandling
+2394	Orddeling
+2395	Udskydning
+2396	Trykt indeks
+2397	Inputkodning
+2398	Undersøg ændringer under forberedelsen
+2399	Inspektør til udskriftsindstillinger
+2400	Hold sammen

@@ -1,0 +1,300 @@
+Original	Originalo
+Revision	Revizio
+Draft	Malneto
+Comparison	Komparo
+Changes	Ŝanĝoj
+Correction	Korekto
+Reviewed	Trarigardita
+Synchronization	Sinkronigo
+Code	Kodo
+Design	Dezajno
+Split	Dividita
+Workspace	Laborspaco
+Panels	Paneloj
+Inspector	Inspektilo
+Recovery versions	Restaŭraj versioj
+Annotations	Prinotoj
+Highlight	Kolormarko
+Bookmarks	Legosignoj
+Ink	Inko
+OCR	OCR
+Scan	Skanaĵo
+Source coordinates	Fontkoordinatoj
+Rules	Reguloj
+Dry run	Provrulo
+Accept	Akcepti
+Reject	Malakcepti
+Soft hyphen	Nedeviga dividstreko
+Contents	Enhavo
+Index	Indekso
+Manifest	Manifesto
+Reading order (spine)	Legordo (spino)
+Page list	Paĝolisto
+Page marker	Paĝomarkilo
+Page break	Paĝosalto
+Metadata	Metadatumoj
+Resources	Rimedoj
+Anchor	Ankro
+Footnote	Piednoto
+Endnote	Finnoto
+Caption	Apudskribo
+Heading	Intertitolo
+Styles	Stiloj
+Theme	Etoso
+Proofing	Lingvokontrolo
+Spelling	Literumado
+Grammar	Gramatiko
+Dictionary	Vortaro
+Suggestion	Sugesto
+Validation	Validokontrolo
+Findings	Trovaĵoj
+Problems	Problemoj
+Citations	Citoj
+Bibliography	Bibliografio
+References	Referencoj
+Locator	Lokindiko
+Citation style	Citostilo
+edition	eldono
+Print profile	Presprofilo
+Preflight	Antaŭpresa kontrolo
+Imposition	Impozo
+Signature 16	Kajero 16
+Bleed	Tranĉaldono
+Crop marks	Tranĉmarkoj
+Gutter	Bindomarĝeno
+Creep per sheet	Ŝoviĝo por folio
+Running header	Kolumntitolo
+Duplex	Duflanka presado
+Booklet	Broŝuro
+Hyphenation	Vortdivido
+Minimum widow lines	Minimumo de vidvinaj linioj
+Minimum orphan lines	Minimumo de orfaj linioj
+PDF outline / bookmarks	PDF-skemo / legosignoj
+Transliteration	Transliterumado
+Accessibility	Alirebleco
+Image without alternative text	Bildo sen alternativa teksto
+Text with too little contrast	Teksto kun tro malalta kontrasto
+Language	Lingvo
+Open	Malfermi
+Save	Konservi
+Save as	Konservi kiel
+Close	Fermi
+Cancel	Nuligi
+Apply	Apliki
+OK	Bone
+Yes	Jes
+No	Ne
+Insert	Enmeti
+Delete	Forigi
+Remove	Forigi
+Replace	Anstataŭigi
+Edit	Redakti
+Add	Aldoni
+Undo	Malfari
+Redo	Refari
+Copy	Kopii
+Cut	Eltondi
+Paste	Alglui
+Find	Trovi
+Search	Serĉi
+Filter	Filtri
+Select	Elekti
+Choose	Elekti
+Show	Montri
+Hide	Kaŝi
+Move up	Movi supren
+Move down	Movi malsupren
+Rename	Renomi
+Discard	Forĵeti
+Restore	Restaŭri
+Reset	Restarigi
+Refresh	Refreŝigi
+Update	Ĝisdatigi
+Import	Importi
+Export	Eksporti
+Preview	Antaŭrigardi
+Print	Presi
+Publish	Publikigi
+Run	Ruli
+Stop	Haltigi
+Continue	Daŭrigi
+Retry	Reprovi
+Browse	Foliumi
+New	Nova
+Duplicate	Duobligi
+Merge	Kunfandi
+Undock	Malfiksi
+Zoom	Zomo
+Settings	Agordoj
+Preferences	Preferoj
+Options	Opcioj
+Default	Defaŭlta
+Custom	Propra
+Automatic	Aŭtomata
+None	Neniu
+All	Ĉiuj
+Current	Aktuala
+Previous	Antaŭa
+Next	Sekva
+First	Unua
+Last	Lasta
+File	Dosiero
+Folder	Dosierujo
+Path	Vojo
+Document	Dokumento
+Book	Libro
+Project	Projekto
+Edition	Eldono
+Chapter	Ĉapitro
+Section	Sekcio
+Page	Paĝo
+Paragraph	Alineo
+Sentence	Frazo
+Word	Vorto
+Character	Signo
+Line	Linio
+Column	Kolumno
+Row	Vico
+Cell	Ĉelo
+Table	Tabelo
+List	Listo
+Image	Bildo
+Cover	Kovrilo
+Link	Ligilo
+Target	Celo
+Label	Etikedo
+Note	Noto
+Marker	Markilo
+Selection	Elektaĵo
+Caret	Kursoro
+Range	Intervalo
+Block	Bloko
+Element	Elemento
+Attribute	Atributo
+Property	Eco
+Value	Valoro
+Class	Klaso
+Tag	Marko
+Selector	Selektilo
+Style sheet	Stilfolio
+Source	Fonto
+Text	Teksto
+Font	Tiparo
+Size	Grando
+Spacing	Interspaco
+Margin	Marĝeno
+Indent	Deŝovo
+Alignment	Ĝisrandigo
+Colour	Koloro
+Border	Bordero
+Layout	Aranĝo
+Panel	Panelo
+Tab	Langeto
+Window	Fenestro
+Dialog	Dialogo
+Ribbon	Rubando
+Toolbar	Ilobreto
+Status bar	Statobreto
+Button	Butono
+Field	Kampo
+Shortcut	Klavkombino
+Command	Komando
+View	Vido
+Theme	Etoso
+Light	Hela
+Dark	Malhela
+High contrast	Alta kontrasto
+Error	Eraro
+Warning	Averto
+Message	Mesaĝo
+Valid	Valida
+Invalid	Nevalida
+Unsaved	Nekonservita
+Saved	Konservita
+Applied	Aplikita
+Pending	Atendanta
+Missing	Mankanta
+Empty	Malplena
+Unknown	Nekonata
+Available	Disponebla
+Unavailable	Nedisponebla
+Read only	Nurlega
+Printer	Presilo
+Paper	Papero
+Sheet	Folio
+Header	Paĝokapo
+Footer	Paĝopiedo
+Outline	Skemo
+Profile	Profilo
+Reader	Leganto
+Editor	Redaktilo
+Author	Aŭtoro
+Title	Titolo
+Publisher	Eldonejo
+Year	Jaro
+Language	Lingvo
+Library	Biblioteko
+Collection	Kolekto
+Record	Rikordo
+Item	Ero
+Identifier	Identigilo
+API key	API-ŝlosilo
+Account	Konto
+Password	Pasvorto
+Rule	Regulo
+Pattern	Ŝablono
+Regular expression	Regula esprimo
+Match	Kongruo
+Replacement	Anstataŭaĵo
+History	Historio
+Version	Versio
+Backup	Sekurkopio
+Report	Raporto
+Result	Rezulto
+Quotation marks	Citiloj
+Dash	Haltostreko
+Superscript	Supra indico
+Subscript	Suba indico
+Bold	Grasa
+Italic	Kursiva
+Underline	Substrekita
+! commands	Infinitive for every command and button (Konservi, Aldoni regulon); only the first word has a capital
+! address	Sentences address the reader with the imperative (Elektu dosieron) and, where a pronoun is needed, with vi in lower case
+! command names in sentences	The infinitive with a capital: Malfari nuligas la paŝon. Uzu Apliki. "Undo restores it" = Malfari restaŭras ĝin
+! letters	ĉ ĝ ĥ ĵ ŝ ŭ, never the x-system; no elision with an apostrophe
+! quotation marks	“…”, inside them ‘…’; no space before : ; ? !; ellipsis …
+! number and noun	Noun in the plural, colon, number: Dokumentoj: {0}. In a sentence: “en dokumentoj ({0})”, never “{0} dokumentoj”
+! abbreviations and formats	EPUB, HTML, CSS, PDF stay and join a noun with a hyphen (EPUB-dosiero, CSS-regulo, PDF-paĝo); alone they take no ending (la EPUB). Arguments such as {0} never take an ending; put a noun before them if a case is needed (la dosieron {0})
+! Original, Revision	Capital where English has one for the side: la Originalo, la Revizio; otherwise originalo, revizio
+! Editor	Redaktilo is the tool, redaktoro the person who edits a book
+! Undo reverses	Malfari nuligas
+! review (verb)	trarigardi; check = kontroli; validate = kontroli la validecon
+! committed	aplikita (the applied revision, as opposed to a draft)
+! stale	malaktuala
+! preview (noun)	antaŭrigardo
+! content document	enhavdokumento
+! spine (in a sentence)	legordo
+! stage, plan (automation)	etapo, plano
+! scope	amplekso
+! severity, category, status	graveco, kategorio, stato
+! draft that is unapplied	neaplikita malneto
+! wrap / unwrap (elements)	envolvi / elvolvi
+! override (CSS)	superregi
+! inline	enlinia; inline formatting = enlinia formatigo; direct formatting = rekta formatigo
+! heading (of a table)	kapa ĉelo = header cell
+! table of contents	enhavtabelo
+! clipboard	tondujo
+! whitespace	blankspaco; nonbreaking space = nerompebla spaco
+! hyphen	streketo; discretionary or soft hyphen = nedeviga dividstreko
+! em dash, en dash	longa haltostreko, mallonga haltostreko
+! match case / whole word	Distingi usklecon / Tuta vorto
+! literal	laŭlitera
+! pin / unpin, float / redock	alpingli / depingli, malfiksi / refiksi
+! gallery, palette, theme	galerio, paletro, etoso
+! template	ŝablono
+! language tag (BCP 47)	lingvokodo
+! word wrap	linifaldo
+! rendered text	bildigita teksto
+! snapshot	momentkopio
+! audit	kontrolo (Kontrolo de alirebleco)
+! screen reader	ekranlegilo

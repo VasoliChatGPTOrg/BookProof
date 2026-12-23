@@ -1,0 +1,300 @@
+4201	Das aktive Validierungsprofil lässt keine Ankerelemente und href-Attribute zu.
+4202	Das aktive Validierungsprofil lässt die Tabellenelemente oder Attribute nicht zu, die dieser Befehl benötigt.
+4203	Das aktive Validierungsprofil lässt dieses Beschriftungselement nicht zu.
+4204	Diese Abbildung oder Tabelle hat mehrere Beschriftungen. Korrigieren Sie das XHTML, bevor Sie die Beschriftung bearbeiten.
+4205	Wählen Sie eine Bildressource in diesem geladenen Buch aus.
+4206	Die Zwischenablage enthält keine Tabelle und keinen durch Tabulatoren getrennten Text.
+4207	Die kopierte Tabelle hat verbundene Zellen; kopieren Sie eine Tabelle ohne Zellen über mehrere Zeilen oder Spalten.
+4208	Metadaten der Seitenmarke bearbeiten
+4209	Bildabmessungen müssen positive ganze Pixelzahlen sein oder leer bleiben, um die Größe automatisch zu bestimmen.
+4210	Ein importiertes Bild darf die Ressourcengrenze von 64 MiB nicht überschreiten.
+4211	Wählen Sie ein PNG-, JPEG-, GIF- oder WebP-Bild.
+4212	Setzen Sie den Textcursor in einen Textabsatz oder eine Überschrift. Die neue Tabelle wird nach diesem Block eingefügt.
+4213	Wählen Sie einen vorhandenen Link aus, um ihn zu bearbeiten, oder Inline-Inhalt ohne Link. Verschachtelte und sich überschneidende Links werden nicht unterstützt.
+4214	Setzen Sie einen einzelnen Textcursor in den Fließtext, oder wählen Sie eine vorhandene Seitenmarke aus.
+4215	Die Revision oder ihre Entwürfe wurden geändert, während die Seitenmarke vorbereitet wurde. Versuchen Sie es mit dem jetzigen Quelltext erneut.
+4216	Die Marken-ID muss innerhalb ihres XHTML-Dokuments eindeutig sein.
+4217	Geben Sie als Marken-ID einen gültigen XML-Namen ohne Leerzeichen ein.
+4218	Geben Sie die gedruckte Seitenbezeichnung ein.
+4219	Das aktive Validierungsprofil lässt diese Bearbeitung der Seitenmarke nicht zu.
+4220	Wählen Sie eine Abbildung oder Tabelle aus, um ihre Beschriftung zu bearbeiten.
+4221	Wählen Sie Text zum Verknüpfen aus, oder setzen Sie den Textcursor in einen vorhandenen Link.
+4222	Setzen Sie den Textcursor in eine Zelle, die über mehrere Zeilen oder Spalten reicht, um sie zu teilen.
+4223	Setzen Sie den Textcursor zuerst in eine Tabellenzelle.
+4224	Wählen Sie Text über mindestens zwei Zellen einer Tabelle hinweg aus, um sie zu verbinden.
+4225	Wählen Sie positive Tabellenmaße innerhalb der unterstützten Grenzen für Zeilen, Spalten und Zellen, und setzen Sie den Textcursor ohne Textauswahl an die Einfügestelle.
+4226	Die ausgewählten Zellen unterscheiden sich in Art, Geltungsbereich oder Verweisen der Überschriften; die Tabelle wurde nicht geändert.
+4227	Zum Verbinden ist ein Rechteck aus ganzen Zellen innerhalb einer Zeilengruppe nötig; die Tabelle wurde nicht geändert.
+4228	Eine Tabelle muss mindestens eine Zeile und eine Spalte behalten.
+4229	Diese Tabelle hat eine nicht unterstützte oder unvollständige Struktur aus Zeilen, Spalten oder verbundenen Zellen. Bearbeiten Sie sie in Code, bevor Sie Tabellenbefehle verwenden.
+4230	Das Buch hat keine Abbildung mit Beschriftung.
+4231	Bild im Quelltext aktualisieren
+4232	Link im Quelltext aktualisieren
+4233	Quelltext, Auswahl, Zielentwürfe oder Profil wurden geändert. Öffnen Sie den Linkeditor für den jetzigen Inhalt erneut.
+4234	Link im aktiven Entwurf aktualisiert. „Rückgängig“ stellt die vorherige Auszeichnung wieder her.
+4235	Quelltext, Auswahl, Ressourcen oder Validierungsprofil wurden geändert. Öffnen Sie den Bildeditor für den jetzigen Inhalt erneut.
+4236	Bild und Manifest in einer Transaktion aktualisiert. „Rückgängig“ stellt den vorhergehenden Stand des Quelltexts wieder her.
+4237	Bildattribute im aktiven Entwurf aktualisiert. „Rückgängig“ stellt die vorherige Auszeichnung wieder her.
+4238	Tabelle im aktiven Entwurf aktualisiert. „Rückgängig“ stellt ihren vorherigen Inhalt und Aufbau wieder her.
+4239	Quelltext, Auswahl oder Validierungsprofil wurden geändert. Öffnen Sie den Tabelleneditor für den jetzigen Inhalt erneut.
+4240	Bildausrichtung angewendet.
+4241	Querverweis auf {0} zum Entwurf hinzugefügt.
+4242	Beschriftung angewendet.
+4243	Das Buch hat keine Abbildung mit Beschriftung, daher gibt es nichts aufzuführen.
+4244	Beschriftete Abbildungen, die in Lesereihenfolge aufgeführt werden: {0}.
+4245	Beschriftete Abbildungen, die in Lesereihenfolge aufgeführt werden: {0}. Davon ohne eindeutige Kennung und daher ohne Link: {1}.
+4246	{0}. {1}  ({2})
+4247	Abbildungsverzeichnis erzeugt; Abbildungen: {0}.
+4248	Der Kontext der Seitenmarke wurde geändert, während der Editor geöffnet war. Ihre neueren Bearbeitungen bleiben erhalten.
+4249	Seitenmarke aktualisiert; Text und Wortabstände bleiben erhalten.
+4250	Der Quelltext oder der Textcursor wurde geändert, während der Anker benannt wurde; es wurde nichts eingefügt.
+4251	Anker {0} im Entwurf eingefügt; Links können jetzt darauf zeigen.
+4252	Fußnotenverweis entfernt.
+4253	Fußnoten neu nummeriert; Dokumente: {0}.
+4254	Fußnote entfernen
+4255	Ausgewählte Tabelle einschließlich ihrer Zeilen und Beschriftung löschen?
+4256	Listenstruktur im gemeinsamen Entwurf aktualisiert. Die Änderung kann rückgängig gemacht werden; mit „Anwenden“ wird sie übernommen.
+4257	Öffnen Sie das gescannte PDF und kalibrieren Sie seine Seiten, bevor Sie eine PDF-Seite für eine Marke verwenden.
+4258	Die PDF-Seite {0} hat keine kalibrierte gedruckte Bezeichnung; kalibrieren Sie sie, bevor Sie daraus eine Marke einfügen.
+4259	Mehrere gedruckte Bezeichnungen gehören zur PDF-Seite {0}; wählen Sie die Bezeichnung stattdessen im Markeneditor.
+4260	Ausgewähltes Bild aus diesem Dokument entfernen? Die Bilddatei bleibt im Buch.
+4261	Tabelle löschen
+4262	Beschriftung einfügen
+4263	Abbildungsverzeichnis
+4264	Bild entfernen
+4265	Ausgewähltes Bild entfernt
+4266	Ausgewählte Tabelle gelöscht
+4267	Thematischen Bruch im Entwurf eingefügt; „Rückgängig“ entfernt ihn samt einer Absatzteilung.
+4268	Aufzählungsliste
+4269	Nummerierte Liste
+4270	Listeneinträge einrücken
+4271	Listeneinträge ausrücken
+4272	Endnote
+4273	Thematischer Bruch
+4274	Gedruckte Seite automatisch hochzählen
+4275	PDF-Seite für Marke verwenden
+4276	Zoom der aktiven Quelle
+4277	Buchinhalte werden lokal verarbeitet
+4278	Berechnete Vorschau
+4279	Kaskade
+4280	Unten andocken
+4281	Links andocken
+4282	Rechts andocken
+4283	Angedockte Werkzeuge benötigen ein Steuerelement als Inhalt.
+4284	Ziehen Sie, um diesen Tab zu verschieben; ziehen Sie ihn zum Abdocken aus dem Arbeitsbereich heraus.
+4285	In eigenes Fenster abdocken
+4286	Bedienfeld ausblenden
+4287	Bedienfeld ausblenden (unter „Ansicht“ wieder öffnen)
+4288	DOM
+4289	Ungültiges oder doppeltes Statuselement {0}.
+4290	Lokale Verarbeitung
+4291	Bedienfeld verschieben, abdocken oder ausblenden
+4292	Keine Änderung ausgewählt.
+4293	Optionen ▾
+4294	Bedienfeldoptionen für {0}
+4295	Berechnetes Autoren-CSS für die Auswahl, ohne die Schrift- und Zoomanpassungen der Leseansicht. „Gemischt“ bedeutet, dass die ausgewählten Absätze verschiedene Werte haben.
+4296	Bedienfeld anheften
+4297	Drucken
+4298	Lesen, Bearbeiten, Vergleichen, Validieren und die PDF-Darstellung verarbeiten Buchinhalte lokal.
+4299	Zoom zurücksetzen
+4300	✓ Gespeichert
+4301	Absatz auswählen
+4302	Wählen Sie einen Absatz aus, um seine Struktur zu untersuchen.
+4303	Wählen Sie einen Absatz aus, um ihn zu untersuchen oder zu formatieren.
+4304	Semantik
+4305	Designvorschau · keine Buchaktionen · lokale Verarbeitung
+4306	Entwürfe: {0}
+4307	Probleme: {0}
+4308	Vergrößern
+4309	Verkleinern
+4310	Gruppe hinzufügen
+4311	Tab hinzufügen
+4312	Alle Quelltextentwürfe anwenden
+4313	Befehle
+4314	Befehlsgröße
+4315	Nur Symbol
+4316	Groß
+4317	Klein
+4318	Arbeitsbereich und Menüband anpassen
+4319	Später entscheiden
+4320	Alle Versionen verwerfen
+4321	Eine Entwurfsmarke bedeutet, dass Bearbeitungen am Quelltext noch nicht angewendet sind. „Anwenden“ übernimmt nach der Validierung jeden ausstehenden Entwurf der Revision, auch CSS und inaktive Tabs. „Speichern“ schreibt das Projekt; „Exportieren“ schreibt eine Kopie der Revision. Das Anwenden eines Entwurfs speichert das Projekt nicht.
+4322	Revisionsquelltexte öffnen
+4323	Syntaxfehler
+4324	keine Syntaxfehler
+4325	Duplizieren
+4326	Verlauf
+4327	kein ausstehender Entwurf
+4328	{0} · {1} · Rückgängig: {2} · Wiederholen: {3}
+4329	Aktiver Quelltextentwurf: {0}
+4330	Kein Verlaufsschritt verfügbar.
+4331	Entwurf mit Syntaxfehlern
+4332	Der übernommene Verlauf ist durch offene Entwürfe blockiert.
+4333	Code und Design teilen den Entwurfsverlauf der aktiven Quelle. Übernommene Transaktionen der Revision teilen einen begrenzten Verlauf zum Rückgängigmachen und Wiederholen für Korrekturen, Ersetzungen und strukturelle Bearbeitungen. Klären Sie alle ausstehenden Entwürfe, bevor Sie Schritte im übernommenen Verlauf gehen.
+4334	Übernommene Transaktion der Revision
+4335	verfügbar
+4336	nicht verfügbar
+4337	Transaktionen der Revision: Rückgängig: {0}, Wiederholen: {1} · aufbewahrt: {2:0.0} MiB · entfernte ältere Zwischenstände: {3}.
+4338	Entwurf ohne Syntaxfehler
+4339	Layoutname
+4340	Das Layout bewahrt Bedienfelder, Größen und Quellenansichten. Es wird mit Ihren Einstellungen gespeichert und kann in jedem Projekt verwendet werden.
+4341	Ein gespeichertes Layout hat diesen Namen. Beim Speichern wird es ersetzt.
+4342	Dies ist der Name eines integrierten Layouts. Wählen Sie einen anderen Namen.
+4343	Ein anderes gespeichertes Layout hat diesen Namen.
+4344	Der Name ist zu lang.
+4345	Sie können Ihre gespeicherten Layouts umbenennen, kopieren oder löschen. Integrierte Layouts können nicht geändert werden.
+4346	Layouts verwalten
+4347	Arbeitsbereiche verwalten
+4348	Sie können Ihre eigenen Arbeitsbereiche umbenennen, kopieren oder löschen. Integrierte Arbeitsbereiche können nicht geändert werden.
+4349	Nach vorn verschieben
+4350	Nach hinten verschieben
+4351	Neue Gruppe
+4352	Neuer Tab
+4353	Keine ausstehenden Entwürfe. Übernommene Projektänderungen müssen eventuell noch gespeichert werden.
+4354	Es gibt noch keine gespeicherten Layouts. Mit „Aktuelles Layout speichern“ fügen Sie eines hinzu.
+4355	Es gibt noch keine eigenen Arbeitsbereiche. Mit „Arbeitsbereich und Menüband anpassen“ erstellen Sie einen.
+4356	Keine Syntaxfehler erkannt. Dieser Entwurf muss noch angewendet werden, und das aktive Validierungsprofil muss ihn zulassen.
+4357	Ausgewählten Entwurf öffnen
+4358	{0} · {1} · {2}:{3}
+4359	Ausstehende Entwürfe: {0} · mit Syntaxfehlern: {1}
+4360	Ausstehende Entwürfe
+4361	In ausgewählte Gruppe einfügen
+4362	Projekt gespeichert
+4363	Das Projekt hat nicht gespeicherte Änderungen.
+4364	Nicht gespeicherte Arbeit wiederherstellen
+4365	BookProof wurde beendet, ohne diese Arbeit zu schließen. Wählen Sie eine Version, um sie als nicht gespeicherte Arbeit zu öffnen; das Wiederherstellen speichert das Projekt nicht, geschrieben wird es weiterhin erst, wenn Sie „Speichern“ wählen.
+4366	{0:g} · {1} · Entwürfe: {2} · ungültig: {3}
+4367	Wiederherstellungsversionen
+4368	Wiederholen
+4369	Layout „{0}“ umbenennen
+4370	Ausgewählte Version wiederherstellen
+4371	Ausgewählte Entwürfe anwenden
+4372	Löschen
+4373	Aktuelles Layout speichern
+4374	Befehle suchen…
+4375	Wählen Sie die gültigen Quelltextentwürfe aus, die angewendet werden sollen. Nicht ausgewählte Entwürfe bleiben ausstehend.
+4376	Rückgängig
+4377	Unbekannter Befehl: {0}
+4378	Nicht gespeichertes Projekt
+4379	Name des Tabs oder der Gruppe
+4380	Name des Arbeitsbereichs
+4381	Ein anderer gespeicherter Arbeitsbereich hat bereits diesen Namen.
+4382	Öffnet mit
+4383	Eigene Tabs, Gruppen und Befehle
+4384	Eigene Tabs
+4385	Integrierte Tabs
+4386	Wo der Tab angezeigt wird
+4387	In der Kopfleiste
+4388	Unter „Weitere Tabs“
+4389	Ausgeblendet
+4390	Leer beginnen
+4391	Tabs zurücksetzen
+4392	„Tabs zurücksetzen“ zeigt wieder die Tabs des integrierten Arbeitsbereichs. „Leer beginnen“ entfernt jeden Tab. Beides entfernt auch Ihre eigenen Tabs, und „Rückgängig“ bringt sie zurück.
+4393	Menübandvorschau des ausgewählten Tabs
+4394	Version vom {0:g} wiederhergestellt · nicht gespeichert · „Speichern“ schreibt das Projekt, wenn Sie es wünschen
+4395	Wiederherstellungsversionen verworfen
+4396	Arbeitsbereich „{0}“ geöffnet. Hier unbekannte, deaktiviert angezeigte Befehle: {1}.
+4397	Der Arbeitsbereich konnte nicht mit den Einstellungen gespeichert werden.
+4398	Der Import von {0} wurde abgebrochen; die gespeicherten Arbeitsbereiche sind unverändert.
+4399	{0} wurde nicht importiert: {1}
+4400	Arbeitsbereich „{0}“ aus {1} importiert. Öffnen Sie ihn über die Auswahl der Arbeitsbereiche.
+4401	Arbeitsbereich „{0}“ importiert. Hier unbekannte Befehle, die unaufgelöst in der Definition bleiben: {1} ({2}).
+4402	Arbeitsbereich „{0}“ ist gespeichert und geöffnet. Entwürfe, Verlauf und Lesepositionen sind unverändert.
+4403	Das gespeicherte Layout in {1} wurde als Arbeitsbereich „{0}“ importiert.
+4404	Arbeitsbereich „{0}“ geöffnet. Entwürfe, Verlauf und Lesepositionen sind unverändert.
+4405	Abdocken
+4406	Ausblenden
+4407	Bedienfeld „{0}“ · {1}
+4408	Bedienfeldoptionen
+4409	Anheften
+4410	Anzeigen
+4411	Lösen
+4412	EPUB-Export fehlgeschlagen: {0}
+4413	Export blockiert: Beheben Sie die Validierungsfehler oder ändern Sie das Profil ausdrücklich.
+4414	Speichern des Projekts fehlgeschlagen: {0}
+4415	Wörterbuchexport fehlgeschlagen.
+4416	Berichtsexport fehlgeschlagen: {0}
+4417	Geprüftes EPUB exportiert · das Projekt wird getrennt gespeichert
+4418	Stand des geprüften EPUB exportiert; neuere Änderungen bleiben ungespeichert
+4419	Die Formatbibliothek wurde nicht geschrieben; das Ziel und das Buch sind unverändert.
+4420	Validierung fehlgeschlagen: {0}
+4421	Warten Sie vor dem Exportieren, bis die Datei fertig geschrieben ist.
+4422	Warten Sie den EPUB-Export ab, bevor Sie ein Projekt speichern.
+4423	Warten Sie den Berichtsexport ab, bevor Sie ein Projekt speichern.
+4424	Alt+
+4425	{0} oder {1}
+4426	Strg+
+4427	 in „Buch“
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Umschalt+
+4432	Zoom: {0} · {1}
+4433	Wählen Sie ein Buch oder PDF zum Zoomen aus.
+4434	Das Öffnen wurde abgebrochen, weil sich die aktuelle Sitzung geändert hat oder das Schreiben einer Datei begonnen hat.
+4435	Das Projekt wurde geändert, während das Ersetzen des PDF bestätigt wurde. Öffnen Sie es erneut.
+4436	Die Revision muss ein EPUB sein. Die aktuelle Sitzung wurde nicht geändert.
+4437	Warten Sie, bis die Datei fertig geschrieben ist, bevor Sie ein anderes Projekt öffnen.
+4438	Projekt schließen
+4439	Einstellungen der Dokumentansicht…
+4440	Oberflächensprache
+4441	Anwendung
+4442	Speichern und exportieren
+4443	Quellen
+4444	Neues Projekt
+4445	EPUB öffnen
+4446	Originalbuch öffnen
+4447	Original-PDF öffnen
+4448	Projekt öffnen
+4449	Projekt
+4450	Projekteigenschaften
+4451	Auf gespeichertes Projekt zurücksetzen
+4452	Projekt speichern
+4453	Projekt speichern unter…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Einstellungen
+4457	{0}: {1}
+4458	System
+4459	Farbschema
+4460	BookProof-Projekt
+4461	Keine zuletzt verwendeten Einträge
+4462	Zuletzt verwendete Dateien
+4463	Zuletzt verwendete Projekte
+4464	Bedienfeld „{1}“: {0}
+4465	 Aufbewahrter übernommener Verlauf: Stände: {0}, {1} MiB; entfernte ältere Stände: {2}. Mindestens ein Stand bleibt erhalten, auch wenn er die Größengrenze überschreitet.
+4466	die letzte übernommene Buchtransaktion wiederholen.
+4467	Bearbeitung im Dokumententwurf wiederholen
+4468	die Bearbeitung im aktiven Ressourcenentwurf wiederholen · ein gemeinsamer Verlauf für Code und Design.
+4469	Übernommene Transaktion der Revision wiederholen
+4470	Das Original ist schreibgeschützt; es hat keinen bearbeitbaren Entwurfsverlauf.
+4471	die letzte übernommene Buchtransaktion rückgängig machen.
+4472	Bearbeitung im Dokumententwurf rückgängig machen
+4473	die Bearbeitung im aktiven Ressourcenentwurf rückgängig machen · ein gemeinsamer Verlauf für Code und Design.
+4474	Übernommene Transaktion der Revision rückgängig machen
+4475	Kompatibilitätskopie
+4476	Speichern Sie eine Kompatibilitätskopie unter einem anderen Dateinamen. Die ursprünglichen Projekteinstellungen sind vor dem Überschreiben geschützt.
+4477	Gültige Entwürfe anwenden, validieren und eine eigene Kopie des geprüften EPUB exportieren. Das Projekt wird dabei nicht gespeichert.
+4478	Wird exportiert…
+4479	Der letzte Versuch ist fehlgeschlagen: {0} Versuchen Sie es erneut, sobald Sie bereit sind.
+4480	Ausstehende Entwürfe im Projekt: {0}, davon mit Syntaxfehlern: {1}. Unter „Ausstehende Entwürfe“ können Sie sie untersuchen und ansteuern. „Anwenden“ bestätigt die Änderungen am Quelltext; „Speichern“ schreibt das Projekt.
+4481	Projekt: {0}
+4482	Das portable Projekt speichern und dabei gültige Entwürfe anwenden. Das Exportieren ist eine eigene Aktion.
+4483	Das Projekt hat keine ausstehenden Inhaltsänderungen.
+4484	Export erneut versuchen
+4485	Speichern erneut versuchen
+4486	Speichern fehlgeschlagen
+4487	Wird gespeichert…
+4488	● Nicht gespeichert
+4489	Erscheinungsbild
+4490	Wenden Sie die Entwürfe dieses Buches an oder verwerfen Sie sie, bevor Sie es entfernen.
+4491	Anwenden.
+4492	Exportieren.
+4493	Speichern.
+4494	Dokument
+4495	Im EPUB suchen
+4496	Korrigieren oder verwerfen Sie den ungültigen Entwurf in {0} vor dem {1}
+4497	Es liegt kein blockierender Quelltext- oder Validierungsfehler vor.
+4498	Öffnen Sie ein Buch oder ein Quell-PDF, bevor Sie ein Projekt speichern.
+4499	Öffnen Sie eine Revision und führen Sie die Validierung aus, bevor Sie deren Bericht exportieren.
+4500	Bedienfelder

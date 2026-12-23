@@ -1,0 +1,300 @@
+601	Read-only · Hindi valid na source
+602	{0} — nasa aklat na ito
+603	{0} — generic na CSS family
+604	{0} — hindi naka-install
+605	Aktibong source ng aklat lang. Kinokontrol ng mga pixel ng view ang geometry sa pagbasa, hindi ang mga label ng naka-print na pahina o ang na-export na CSS.
+606	Ilapat ang view
+607	Font ng aklat
+608	Tipograpiya ng EPUB
+609	Margin sa ibaba
+610	Gitna
+611	Code sa itaas ng Disenyo
+612	Mga kagustuhan sa Code at Hati
+613	Code sa tabi ng Disenyo
+614	Laki ng font ng Code
+615	Laki ng font ng Code · aktibong resource
+616	Scale ng Code (%) · pinaparami ang zoom ng dokumento
+617	Porsyento ng scale ng Code
+618	Kulay ng CSS (#RRGGBB)
+619	Mga kagustuhan sa view ng dokumento
+620	Hindi dapat lumampas ang bawat margin sa 30% ng kaukulang sukat ng papel.
+621	I-enable ang pag-fold ng XML/CSS
+622	Sundin ang CSS ng aklat
+623	Font
+624	I-highlight ang magkatugmang XML tag / CSS bracket
+625	Mga column ng indentation · Ine-edit ng Tab / Shift+Tab ang draft
+626	I-justify
+627	Monospace
+628	Neutral na pag-proofread
+629	Opsyonal na mapa ng linya para sa resource na ito. Mag-click o gamitin ang mga arrow key para lumibot sa mga linya ng source nang hindi binabago ang teksto.
+630	Taas ng papel
+631	Lapad ng papel
+632	Tipograpiya
+633	Font sa pagbasa
+634	Mga margin sa pagbasa
+635	Monospace
+636	Pinipili ng mambabasa ang laki, pagitan at lapad ng teksto nang hindi binabago ang kahit isang byte ng aklat.
+637	1 Mas maliit ang talababa kaysa sa pangunahing teksto.
+638	Ipinapakita ng ikalawang talata ang pagitan ng mga talata at kung paano napuputol ang mga linya sa piniling lapad at pagkakahanay.
+639	Ang sukat ng isang pahina
+640	Sans-serif
+641	Sepia
+642	Serif
+643	Mga setting sa pagbasa
+644	Zoom sa pagbasa (%)
+645	I-reflow ang papel sa lapad ng pane
+646	Binabalot ng reflow ang teksto sa loob ng pane. Pinapayagan ng nakapirming lapad ng papel ang pahalang na pag-scroll. Pinapanatili ng Code at PDF ang sariling layout ng mga ito.
+647	I-reset ang papel at zoom
+648	Istilo ng pagbasa
+649	Sans
+650	Serif
+651	Ipakita ang mga gabay sa indentation
+652	Ipakita ang overview ng source
+653	Ipakita ang overview ng source (mapa ng linya)
+654	Hating layout
+655	Hating layout · aktibong source ng aklat
+656	Margin sa itaas
+657	Maximum na lapad ng teksto (px)
+658	Gamitin ang parehong font, zoom at lapad ng column sa dalawang pane ng Disenyo. Minamarkahan ng mga tuldok-tuldok na margin ang nilalamang walang kapares. Inihahanay ng mga espasyo ang susunod na maaasahang tugma. Pinapanatili ng mga istilo ng aklat at ng PDF ang sariling mga setting.
+659	Laki ng font (pt)
+660	Mga setting ng pare-parehong tipograpiya
+661	Mga unit
+662	Gumamit ng mga space sa pag-indent
+663	Mga pixel ng view
+664	Kagustuhan sa view: {0}
+665	I-wrap ang mga linya ng source
+666	Zoom
+667	Dapat manatili sa iisang XHTML resource ang napiling ito.
+668	Naka-on ang pagguhit: gumuhit saanman sa pahina sa Disenyo. Piliin muli ang tool para pumili ng teksto gaya ng dati.
+669	Naka-on ang pambura: mag-click ng guhit sa Disenyo o mag-drag sa ilan para burahin nang buo ang mga ito. Piliin muli ang pambura para huminto.
+670	Naka-off ang pagguhit; pumipili ng teksto ang pointer.
+671	Walang guhit ng tinta rito na mabubura.
+672	Nagdagdag ng isang guhit ng tinta; hindi nagbago ang aklat.
+673	Nagbura ng isang guhit ng tinta.
+674	Isara ang ikalawang view
+675	Sarado ang ikalawang view.
+676	Ipinapakita ang {0} sa ikalawang view ng parehong draft.
+677	Walang nakahating dokumento.
+678	Ikalawang view
+679	Code
+680	Disenyo
+681	Ikalawang view: {0}
+682	Ikalawang view: {0} {1}, parehong draft
+683	Pumili ng nakabukas na dokumento ng aklat na hahatiin.
+684	Nilo-load ang preview…
+685	Preview ng {0}
+686	Nahanap ang napiling pagbabago · aktibong pane lang
+687	Nahanap ang napiling pagbabago · Naka-lock na grupo
+688	Pinanatili ang mga draft ng rebisyon; ilapat o i-discard ang mga ito bago hanapin ang mga na-commit na pagbabago
+689	{0}: walang nakikitang anchor sa teksto
+690	PDF: walang natukoy na anchor ng pahina para sa pagbabagong ito
+691	{0}: nagpapatuloy ang napili lampas sa range ng source na ito
+692	Kopyahin ang napiling teksto
+693	Nagbago ang dokumento sa ibang view; buksan muli ang talatang ito bago mag-edit.
+694	{0} · Ipinapakita ng preview ang huling valid na XHTML. Ayusin ang mga error sa source para ipagpatuloy ang pag-edit sa Disenyo.
+695	Read-only na orihinal · {0}. Pumili ng teksto para kopyahin gamit ang {1} o ang context menu. Hindi mae-edit dito ang nilalaman ng aklat.
+696	Piliin ang talata
+697	Aktibong dokumento.
+698	{0} · {1}
+699	Isara ang {0}
+700	Isara ang dokumento
+701	Isara ang {0} na dokumentong {1}
+702	Kinansela ang pagsasara ng dokumento.
+703	Hindi naisara ang dokumento: {0}
+704	Isara ang iba
+705	Isinara ang {0} · pinanatili ang EPUB resource
+706	Palutangin
+707	Hindi valid na draft na hindi pa nailalapat. Ayusin ang source bago gamitin ang Ilapat, I-save o I-export.
+708	I-maximize ang editor
+709	Ilipat ang tab pakaliwa
+710	Ilipat ang tab pakanan
+711	Inilipat ang {0} sa tab {1} · pinanatili ang mga draft
+712	Naka-pin.
+713	Read-only. Pumili at kumopya ng teksto.
+714	Ipakita sa Mga resource
+715	Hatiin pababa
+716	Hatiin pakanan
+717	Naka-pin ang {0} sa simula ng mga tab nito
+718	Hindi na naka-pin ang {0}
+719	Nagbago ang dokumento habang nakabukas ang tanong sa pagsasara. Kinansela ang pagsasara.
+720	Hindi ganap na na-save ang proyekto. Nananatiling bukas ang dokumento.
+721	Draft na hindi pa nailalapat. Ina-update ng Ilapat ang aklat; sine-save rin ng I-save ang proyekto.
+722	I-unpin ang tab
+723	Hintayin ang kasalukuyang operasyon sa dokumento o file.
+724	Nae-edit. Walang draft na hindi pa nailalapat.
+725	Ipinapakita ng Disenyo ang huling valid na XHTML · hindi valid na Code: {0}
+726	Pinanatili ang hindi valid na draft. Hindi ito mapapalitan ng Disenyo; ayusin ang Code o hayagang i-discard ang draft.
+727	Ina-update ang preview ng Disenyo…
+728	 · Pantulong na HTML · nasa labas ng spine
+729	 · Hangganan ng kabanata
+730	Pumili ng dokumento
+731	KASALUKUYANG EPUB
+732	Kasalukuyang EPUB
+733	Walang nakabukas na dokumento. Pumili ng resource mula sa Aklat.
+734	Walang naka-load na {0}
+735	Buksan ang {0}
+736	ORIHINAL NA EPUB
+737	ORIHINAL NA OCR
+738	orihinal
+739	Hangganan ng resource na {0}: {1}
+740	rebisyon
+741	 · Pinagmulang dokumento
+742	Aktibong view.
+743	 (aktibo)
+744	Ipakita ang kasalukuyang resource bilang source code.
+745	I-preview ang aklat na may sinusuportahang tipograpiya at mga kulay. Buksan ang Code o Hati para sa buong XHTML at CSS. Hindi gumagana ang mga script ng aklat sa Disenyo.
+746	 Pumili muna ng HTML resource.
+747	Ipakita ang magkaugnay na Code at Disenyo para sa kasalukuyang HTML.
+748	View na {0}{1}
+749	{0}{1} Pinapanatili ng mga pagbabago sa view ang mga draft.{2}
+750	{0}: hindi available ang HTML source ({1})
+751	{0}: pinakamalapit na tumugmang hangganan ng teksto
+752	{0}: pinanatili ang hindi valid na draft ng Code
+753	Lumipat sa Disenyo o Hati para ipakita ang mga hangganan ng block.
+754	Isara ang kasalukuyang tab ng dokumento
+755	Na-update ang mga kagustuhan sa view ng Code at Hati
+756	View ng Code: HTML XML CSS
+757	Binabasa ng Paghambingin ang mga buong aklat sa kabila ng mga hangganan ng XHTML file. Lumipat sa I-edit para makita lang ang kasalukuyang HTML resource.
+758	Tuloy-tuloy na layout
+759	Kasalukuyang HTML file
+760	View ng Disenyo · preview ng XHTML
+761	Lumipat sa Disenyo o Hati para ipakita ang direktang pag-format.
+762	Na-reset ang papel at zoom ng dokumento
+763	Na-update ang mga kagustuhan sa view ng dokumento · hindi nagbago ang nilalaman ng EPUB
+764	View ng buong EPUB
+765	Mga marka ng pag-format
+766	Nakatago ang mga marka ng pag-format; hindi nagbago ang nilalaman ng aklat.
+767	Ipinapakita ang mga marka ng pag-format; hindi nagbago ang nilalaman ng aklat.
+768	Ilipat pakaliwa ang kasalukuyang tab ng dokumento
+769	Ilipat pakanan ang kasalukuyang tab ng dokumento
+770	Maglipat lang ng tab sa pagitan ng mga posisyong hindi naka-pin.
+771	Susunod na tab ng dokumento
+772	Ipinapakita ng mga marka ng pagkakaiba sa OCR ang paghahambing; lumipat sa Paghambingin.
+773	Lumipat sa Disenyo o Hati para ipakita ang mga marka ng pagkakaiba sa OCR.
+774	Magbukas ng isa pang dokumento para magpalipat-lipat ng tab.
+775	Itago ang mga page break
+776	Mga page break bilang mga simpleng linya
+777	Mga page break bilang mga zigzag na linya
+778	Mga pahina
+779	Available ang mga pahina sa view na Disenyo o Hati. Gumagamit ang Code ng tuloy-tuloy na mga linya ng source.
+780	I-pin ang tab
+781	Nakaraang tab ng dokumento
+782	I-reset ang papel at zoom ng dokumento
+783	Pumili muna ng source ng aklat.
+784	Pumili muna ng tekstuwal na resource ng aklat.
+785	Pumili ng EPUB source para baguhin ang editor o presentasyon ng dokumento nito. May sariling mga kontrol sa pahina ang PDF.
+786	Pumili muna ng HTML/XHTML na dokumento ng aklat.
+787	Pumili muna ng HTML/XHTML na source ng aklat.
+788	Pumili ng nakabukas na dokumento ng aklat na isasara.
+789	Pumili ng nakabukas na dokumento ng aklat na babaguhin ang puwesto.
+790	Word wrap
+791	Hating view: Code at Disenyo
+792	Available ang ruler sa Disenyo o Hati.
+793	Ipakita o itago ang ruler ng dokumento
+794	Gamitin ang Disenyo o Hati sa isang source ng aklat.
+795	Whitespace
+796	Nakatago ang whitespace; hindi nagbago ang nilalaman ng aklat.
+797	Ipinapakita ang whitespace; hindi nagbago ang nilalaman ng aklat.
+798	Nawawala ang data ng aklat para sa preview.
+799	──── {0} · Hangganan ng kabanata ────
+800	Ipinapakita ang {0} sa sarili nitong window.
+801	Bumalik na ang {0} sa pane ng dokumento.
+802	Ipinapakita ang {0} sa sarili nitong window. Ibinabalik ito rito ng I-redock.
+803	Walang dokumentong nasa sariling window.
+804	I-redock
+805	I-drag sa mga tab ng dokumento para ibalik ang dokumento sa pane
+806	Pumili ng nakabukas na dokumento ng aklat na palulutangin.
+807	{0} · {1}{2} · napili ang lokasyon
+808	Walang nakikitang block sa Disenyo ang element na ito. Gamitin ang Code para siyasatin ang source nito.
+809	I-on o i-off ang magkaugnay na pag-scroll ng Code at Disenyo
+810	Magkaugnay ang pag-scroll ng Code at Disenyo para sa source na ito
+811	Hiwalay ang pag-scroll ng Code at Disenyo para sa source na ito
+812	Gamitin ang Hati sa isang source ng aklat para iugnay ang mga viewport ng Code at Disenyo nito.
+813	Code
+814	Disenyo
+815	Walang napiling dokumento
+816	Hati
+817	Pumili ng teksto sa Code o Disenyo para kopyahin o i-cut ito.
+818	Buksan ang talata para sa pag-edit, o gamitin ang Code, para mag-cut ng teksto.
+819	Na-cut ang napiling teksto papunta sa clipboard.
+820	Nakopya ang napiling teksto sa clipboard.
+821	Clipboard
+822	Nilalaman
+823	Home
+824	Marker ng pahina
+825	I-paste bilang simpleng teksto
+826	Espesyal na pag-paste…
+827	Format painter
+828	Bawasan ang indent
+829	Dagdagan ang indent
+830	Bago…
+831	Pagkatapos…
+832	Pagitan ng talata
+833	Mga property ng block
+834	I-update mula sa napili
+835	Aktibong istilo
+836	Gallery ng istilo
+837	Baguhin
+838	Hanapin ang mga instance
+839	Mga kahulugan
+840	Pagsamahin ang magkakatulad
+841	Palitan
+842	Alisin ang di-ginagamit
+843	Paggamit ng istilo
+844	Pag-optimize
+845	Library
+846	Gallery ng tema ng aklat
+847	Ilapat ang tema
+848	Mga property ng tema
+849	Mga kahulugan ng tema
+850	I-import ang tema
+851	I-export ang tema
+852	Ipasok ang talahanayan…
+853	Mula sa clipboard
+854	Unicode…
+855	Simbolo
+856	Ipasok ang marker
+857	Awtomatikong dagdag
+858	Gamitin ang pahina ng PDF…
+859	Mga link
+860	Mga pagkilos sa istilo
+861	Imbentaryo ng class
+862	Mayroon nang {0} sa aklat na ito.
+863	Kailangan ng bagong dokumento ng extension na .xhtml.
+864	Dapat may navigation map ang NCX bago mai-link mula rito ang isang kabanata ng bibliograpiya.
+865	Dapat na isang JPEG, PNG, GIF, WebP o SVG na larawan sa aklat na ito ang pabalat.
+866	Maglagay ng pamagat para sa bagong dokumento.
+867	Maglagay ng pangalan ng file na walang folder, gamit ang mga titik, digit, gitling, underscore at tuldok.
+868	Ilagay ang label ng naka-print na pahina.
+869	Maglagay ng label para sa entry.
+870	Piliin ang dokumento o fragment na pagli-link-an ng entry.
+871	Panatilihin ang extension na {0} para mapanatili ng file ang uri nito.
+872	Magbukas ng rebisyong EPUB para magdagdag, magpalit ng pangalan, mag-alis o mag-ayos ng pagkakasunod-sunod ng mga file nito.
+873	Magbukas ng rebisyong EPUB para i-edit ang metadata ng package nito.
+874	Kailangan ng dokumento ng navigation at ng aklat na wala pang pagination para makapagdagdag ng listahan ng pahina.
+875	Hindi mailalapat ang pahina {0}: {1}
+876	Higit sa isang beses na nakalista ang pahina {0}.
+877	Hindi marker ng pahina ang #{0} sa {1}.
+878	Target ng higit sa isang pahina ang {0}.
+879	Inilalagay ang section break sa pagitan ng mga block sa pinakamataas na antas ng body, o sa simula o dulo ng isa sa mga ito, na may nilalaman sa magkabilang panig.
+880	Ilagay ang cursor sa isang talata, heading o iba pang block, o pumili ng ilan, para ilipat ang mga ito sa ibang dokumento.
+881	Entry {0} ({1}): {2}
+882	Mahigit isang antas na mas malalim ang entry kaysa sa entry na nauuna rito.
+883	Walang element na may ID na {0} ang {1}.
+884	{0}: walang ID na mapagli-link-an ang “{1}”
+885	Hindi dokumento ng nilalaman ang {0}.
+886	Wala sa spine ang {0}, kaya hindi ito mararating ng mga mambabasa sa ayos ng pagbasa.
+887	Hindi na maililipat pa ang {0} sa spine.
+888	May media overlay ang {0} na bumabasa nang malakas sa nilalaman nito, kaya hindi maililipat ang nilalaman nito sa dokumentong walang ganoong overlay.
+889	Walang body ang {0} na mapaglalagyan ng nilalaman.
+890	Wala sa spine ang {0}.
+891	Ang {0} ang unang dokumento sa ayos ng pagbasa.
+892	Ang {0} ang huling dokumento sa ayos ng pagbasa.
+893	Hindi gumagamit ang {0} ng {1}, na kailangan ng nilalaman ng {2} para manatili ang anyo at paggana nito. Idagdag muna ito roon.
+894	Dapat may matirang kahit isang block sa {0}. Pagsamahin ang mga dokumento para ilipat ang lahat ng ito.
+895	Iba ang kahulugan ng prefix na {0} sa {1}, kaya hindi maililipat doon ang nilalamang ito.
+896	Kabilang ang {0} sa container ng EPUB at hindi ito maaalis o mapapalitan ng pangalan.
+897	Mga reference na tumutukoy pa sa {0}: {1}, halimbawa mula sa {2}. Baguhin o alisin muna ang mga reference na iyon.
+898	Nagbago ang mga file ng aklat bago nailapat ang operasyon. Subukan muli.
+899	Ang {0} ang dokumento ng navigation, na kailangan ng isang EPUB 3 na aklat.
+900	Walang toc nav na may listahan ng mga entry ang dokumento ng navigation.

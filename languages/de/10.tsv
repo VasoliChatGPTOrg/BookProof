@@ -1,0 +1,300 @@
+2701	Leer übernimmt die Metadaten des Buches.
+2702	Bewertung überschreiben
+2703	Leer übernimmt die Calibre-Bewertung des Buches. Sterne von 0 bis 5, etwa 4.5.
+2704	Reihe überschreiben
+2705	Leer übernimmt die Metadaten des Buches.
+2706	Reihenindex überschreiben
+2707	Leer übernimmt die Metadaten des Buches.
+2708	Schlagwörter überschreiben
+2709	Leer übernimmt die Metadaten des Buches.
+2710	Titel überschreiben
+2711	Leer übernimmt die Metadaten des Buches.
+2712	Titelsortierung überschreiben
+2713	Leer übernimmt die Metadaten des Buches.
+2714	Mindestzeilenhöhe
+2715	Festbreitenschrift
+2716	Größe der Festbreitenschrift
+2717	Absatzabstände entfernen
+2718	Erste gedruckte Seitenzahl
+2719	Versatz ungerade/gerade
+2720	Positive Werte verschieben ungerade Seiten nach rechts und gerade Seiten nach links.
+2721	aus
+2722	ein
+2723	Orientierung
+2724	Mindestzeilen (Schusterjungen)
+2725	Weitere zu entfernende CSS-Eigenschaften
+2726	Profil des Ausgabegeräts
+2727	Erweiterte Zuordnung der Seitenzahlen
+2728	Eine Anweisung je Zeile oder zwischen Semikolons; # leitet einen Kommentar ein. Nummerierung nach physischer Seite: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varianten: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Spiegelung: align = outside, inside oder center. Vorlagen können auch {{physical}} und {{historical}} enthalten. Nichts in der Zuordnung wird ausgeführt.
+2729	Endformat
+2730	Ausgabe komprimieren
+2731	Konformität der Ausgabe
+2732	Ziel-DPI für Bilder (0 = Original)
+2733	JPEG-Qualität neu berechneter Bilder
+2734	Hyperlinks beibehalten
+2735	PDF-Gliederung/Lesezeichen
+2736	Lesbares Zwischenmarkup
+2737	Getaggtes PDF
+2738	Coverbild der Quelle bevorzugen
+2739	Eingeschaltet wird das Ersatzbild nur bei einem Buch ohne eigene Coverseite gedruckt; ausgeschaltet tritt es an die Stelle der Coverseite des Buches.
+2740	Schriftgrößen der Quelle beibehalten
+2741	Gedrucktes Register erzeugen
+2742	Maße des Ausgabegeräts verwenden
+2743	Für ein PDF, das für ein Gerät und nicht für den Druck auf Papier bestimmt ist.
+2744	Satzzeichen
+2745	Seitenbereich
+2746	Benutzerdefinierter Seitenbereich
+2747	Die Seiten einer Auswahl, wie die Vorschau sie ab 1 zählt. 5-9, 12 schreibt die Seiten 5 bis 9 und die Seite 12, 20- schreibt die Seite 20 und alles danach, und -4 schreibt die ersten vier Seiten.
+2748	Was „PDF exportieren“ schreibt: alle Seiten, die in der Vorschau angezeigte Seite oder die im benutzerdefinierten Seitenbereich genannten Seiten. Layout und Seitenzahlen bleiben die des gesamten Drucks. Bei Bogen umfasst die Ausgabe jeden Bogen, der eine der Seiten trägt, mit beiden Seiten.
+2749	Erstes Bild entfernen
+2750	Überschriftenebenen lückenlos machen
+2751	Serifenlose Schriftfamilie
+2752	Szenentrenner normalisieren
+2753	Ersatz für Szenentrenner
+2754	Serifenschriftfamilie
+2755	Bogenorientierung
+2756	Physischer Bogen
+2757	Seitengröße auf dem Bogen
+2758	„An Bogen anpassen“ skaliert die Seiten gleichmäßig nach oben oder unten, sodass sie den druckbaren Bereich des Druckers füllen. Bogenansicht und Preflight nennen die Skalierung. In Originalgröße wird nichts skaliert.
+2759	Seiten je Falzbogen
+2760	Gilt für den eigenen Falzbogen: ein Vielfaches von vier, da jeder gefalzte Bogen vier Seiten trägt.
+2761	Grundgröße
+2762	Skala der Schriftgrößen
+2763	Größen, denen die logischen Schriftstufen zugeordnet werden.
+2764	Anfangsseiten ohne Seitenzahl
+2765	Inline-Stile der Quelle beibehalten
+2766	@page-Regel
+2767	Regel für p
+2768	Regel für html oder body
+2769	Abstand nach Absatz
+2770	Abstand vor Absatz
+2771	Anfängliche Lesestelle (XPath)
+2772	Geändert von {0}
+2773	Schließt {0} aus, das ebenfalls eingeschaltet ist: Der Druck wendet keines von beiden an
+2774	Im Profil ausdrücklich leer oder null; ersetzt {0}
+2775	Aus dem CSS des Buches ({1}): {0}
+2776	Vom Ausgabegerät: {0}
+2777	Aus der Seitenrichtung des Buches: {0}
+2778	Geerbt (Standard {0})
+2779	Ändert nur, wie die Oberfläche Werte anzeigt; der Druck verwendet es nicht
+2780	Im Profil festgelegt; ersetzt {0} aus dem CSS des Buches
+2781	Im Profil festgelegt; ersetzt {0} aus der Seitenrichtung des Buches
+2782	Der Wert {0} des Profils wird nicht akzeptiert und hat keine Wirkung. {1}
+2783	Im Profil festgelegt
+2784	Wirkt nur, solange {0} eingeschaltet ist
+2785	Wirkt nur, solange {0} auf „{1}“ steht
+2786	Aus dem CSS des Buches: {0}, weil „{1}“ eingeschaltet ist. Die Angabe {2} des Profils gilt nicht.
+2787	Vom Ausgabegerät: {0}, weil „{1}“ eingeschaltet ist. Die Angabe {2} des Profils gilt nicht.
+2788	{0}: {1}. Im Druckprofil gespeichert; der Druck der Revision verwendet es.
+2789	Eingebettete Schriften auf Untergruppen beschränken
+2790	Erkannte Kapitel aufnehmen
+2791	Gleiche Bezeichnungen mit verschiedenen Zielen zulassen
+2792	Titel ausschließen (Regex)
+2793	XPath für Ebene 1
+2794	XPath für Ebene 2
+2795	XPath für Ebene 3
+2796	Höchstzahl der Ersatzlinks im Inhalt
+2797	Quelle des Inhaltsverzeichnisses
+2798	Druckbares Inhaltsverzeichnis
+2799	Schwellenwert für Ersatzlinks
+2800	Überschrift des Inhalts
+2801	Transliteration
+2802	Anzeigeeinheiten
+2803	Umbrochene Zeilen verbinden
+2804	Faktor für die Zeilenverbindung
+2805	Protokollstufe
+2806	Mindestzeilen (Hurenkinder)
+2807	Das CSS des Buches enthält keine dieser Druckeinstellungen.
+2808	Das CSS des Buches gibt {0} an. Eine Einstellung, die das Profil nicht festlegt, erbt den Wert.
+2809	Stylesheets mit mehr als {1} Zeichen bleiben unberücksichtigt: {0}.
+2810	Inhalt und Register
+2811	Cover und Metadaten
+2812	CSS und Stile
+2813	Diagnose
+2814	Schriften
+2815	Heuristik
+2816	Kategorie der Druckeinstellungen
+2817	Seiteneinrichtung
+2818	Absätze
+2819	PDF-Einstellungen
+2820	Kopf- und Fußzeilen
+2821	Bogen und Bindung
+2822	Strukturerkennung
+2823	Textnormalisierung
+2824	Transformationsregeln
+2825	{0} ändern
+2826	{0} ({1}): Der Wert {2} wird nicht akzeptiert, daher erbt das Feld
+2827	{0}: Einstellung nicht unterstützt, unverändert beibehalten
+2828	Diese Felder haben hier keine Wirkung und werden beim Export unverändert zurückgeschrieben. Wählen Sie einen abgelehnten Wert aus, um sein Feld anzuzeigen; die Eingabetaste wechselt dorthin.
+2829	Profilbefunde ({0})
+2830	Gruppe der Druckeinstellungen
+2831	Diese Kategorie beibehalten, wenn ein anderes Druck-Menüband geöffnet wird
+2832	Nur geänderte Einstellungen
+2833	Es ist kein Buch geöffnet, daher erben Einstellungen nur vom Gerät und von den Standardwerten.
+2834	Keine Druckeinstellung entspricht der Suche.
+2835	Die Seiten des Buches laufen von rechts nach links; es wird daher an der rechten Kante gebunden, sofern das Profil die Kante nicht festlegt.
+2836	Änderung der Druckeinstellung wiederholen
+2837	Änderung der Druckeinstellung wiederholen: {0}
+2838	Kategorie zurücksetzen
+2839	{0} zurücksetzen
+2840	Gruppe zurücksetzen
+2841	Im Profil gespeicherte Transformationsregeln: {0}. Sie werden mit den Befehlen für Text-, CSS- und HTML-Regeln bearbeitet (Issues #454–#456).
+2842	Druckeinstellung suchen
+2843	Im Druckprofil „{0}“ gespeichert. Der Druck der Revision wird mit diesen Einstellungen gesetzt, außer denen, deren Feld angibt, dass der Druck sie noch nicht anwendet.
+2844	Änderung der Druckeinstellung rückgängig machen
+2845	Änderung der Druckeinstellung rückgängig machen: {0}
+2846	{0}: nicht unterstützt, unverändert beibehalten
+2847	Positionen ohne Seite: {0}.
+2848	Die Seiten werden mit {0} % ihrer Größe gedruckt, damit sie auf den Bogen passen.
+2849	Belegte Seiten im letzten Falzbogen: {0} von {1}.
+2850	Buchbestandteile
+2851	Seitenlayout
+2852	Vorbereitung
+2853	Druckausgabe
+2854	Typografie
+2855	Textnormalisierung, Heuristik und Strukturerkennung erben wieder.
+2856	Das Projekt verwendet das aufbewahrte Druckprofil „{0}“.
+2857	Das Druckprofil konnte nicht gespeichert werden.
+2858	Das Druckprofil „{0}“ ist eine Kopie des vorherigen.
+2859	Das Druckprofil „{0}“ wird bei Ihren Vorgaben aufbewahrt.
+2860	Druckprofil
+2861	Neues Druckprofil „{0}“: Alle Einstellungen erben.
+2862	{0} wurde nicht geändert: {1}
+2863	{0} steht im Inspektor für Druckeinstellungen.
+2864	Profil „{0}“ verwenden
+2865	Vorher: Original
+2866	Vorher: Profil vor „{0}“
+2867	Der Druck für den Vergleich konnte nicht erstellt werden: {0}
+2868	{0} benötigt das Original oder eine in diesem Projekt geänderte Druckeinstellung, um den Druck damit zu vergleichen.
+2869	Es gibt nichts, womit der Druck verglichen werden kann: Das Projekt hat weder ein Original noch ein früheres Profil.
+2870	Druckdiagnose in {0} gespeichert.
+2871	Die Druckdiagnose wurde nicht gespeichert: {0}
+2872	Druck wird gesetzt…
+2873	Das Buch, die Entwürfe, das Druckprofil oder die Druckansicht wurden geändert. Versuchen Sie es erneut.
+2874	Warnungen im Preflight: {0}.
+2875	PDF nach {1} exportiert; Seiten: {0}.
+2876	PDF nach {1} exportiert; Bogenseiten: {0}.
+2877	Die Druckvorschau konnte nicht erstellt werden: {0}
+2878	Zum Drucken ist die Desktop-Anwendung erforderlich; diese Version hat keine Druck-Engine.
+2879	Druckbericht in {0} gespeichert.
+2880	Der Druckbericht wurde nicht gespeichert: {0}
+2881	{0} in das Druckprofil eingebettet.
+2882	Das Cover konnte nicht eingebettet werden. {0}
+2883	Cover aus Datei einbetten…
+2884	Druckprofil „{0}“ nach {1} exportiert.
+2885	Profildatei importieren…
+2886	Druckprofil „{0}“ aus {1} importiert.
+2887	{0} konnte nicht importiert werden: {1}
+2888	Der Druck wendet die PDF- und Diagnoseeinstellungen des Profils an: {0}.
+2889	Drucker
+2890	Papierseiten
+2891	Papier
+2892	Skalierung
+2893	An Papier anpassen
+2894	Drucken
+2895	Hier ist kein Drucker verfügbar. „PDF exportieren“ speichert denselben Druck in einer Datei, die jedes Programm drucken kann.
+2896	Funktionen des Druckers werden abgefragt…
+2897	Eine Seite
+2898	Beidseitig, über die lange Kante gewendet
+2899	Beidseitig, über die kurze Kante gewendet
+2900	Wie die Seiten, {0}
+2901	Das Papier im Drucker
+2902	Die Seiten, {0}, sind größer als das Papier und verlieren in Originalgröße ihre Ränder.
+2903	Die Seiten, {0}, sind kleiner als das Papier und werden in dessen Mitte gedruckt.
+2904	Dieser Drucker lässt an den Kanten {0} {2} frei, mehr als die {1} {2}, mit denen das Profil rechnet.
+2905	Dieser Drucker wendet das Papier nicht selbst und druckt daher einseitig.
+2906	Der vorherige Druck wird noch an den Drucker gesendet.
+2907	Nicht gedruckt: {0}
+2908	Der Druck wurde an {0} gesendet.
+2909	Der Druck wurde an den Druckdialog dieses Geräts übergeben.
+2910	Druck wird gesetzt…
+2911	Druck wird gesendet…
+2912	Das Setzen des Drucks wurde gestoppt. Es beginnt mit der nächsten Änderung am Buch oder am Profil erneut.
+2913	Keine Schrift enthält ein Zeichen für „{0}“ (U+{1}); die Seite zeigt an seiner Stelle ein leeres Kästchen.
+2914	Das Profil gibt PDF/UA-1 an, das die Sprache des Textes erfordert, aber weder das Buch noch das Profil nennt eine; die Datei ist getaggt, erklärt aber keine Konformität mit PDF/UA-1.
+2915	{0} Der Druck verwendet diese Schriftdatei des Buches nicht und setzt ihren Text in einer Ersatzschrift.
+2916	Die Schriftdatei „{0}“ des Buches kann nicht verwendet werden: Sie ist beschädigt, verschlüsselt oder von einer Art, die BookProof nicht unterstützt. Der Druck setzt ihren Text in einer Ersatzschrift.
+2917	Die Schriftdatei „{0}“ des Buches enthält keine Einbettungsrechte, die BookProof lesen kann. Der Druck verwendet sie, ohne zu bestätigen, dass ihre Lizenz die Einbettung erlaubt.
+2918	Der Inhaltseintrag „{0}“ führt zu keiner Stelle im gedruckten Buch; er hat keine Seite.
+2919	Der Inhaltsfilter „{0}“ ist kein verwendbarer regulärer Ausdruck; kein Eintrag wurde weggelassen.
+2920	Die Seitenzahlen des gedruckten Inhaltsverzeichnisses sind nicht stabil geworden: Die in einigen Einträgen genannten Seiten können von den Seiten abweichen, zu denen sie führen.
+2921	{0} ist bereits Unicode-Text; die Eingabecodierung {1} wird darauf nicht angewendet.
+2922	{0} kann nicht als {1} gelesen werden; der Druck verwendet die im Dokument deklarierte Codierung.
+2923	Das Profil schaltet die Einbettung von Schriften oder die Bildung von Untergruppen aus. Das PDF bettet weiterhin Untergruppen der verwendeten Schriften ein.
+2924	Die Skala der Schriftgrößen muss {0} Größen in Punkt aufführen, die kleinste zuerst. Die Standardskala wird verwendet.
+2925	Die Fußnote „{0}“ in {1} ist höher als der Fußbereich einer Seite, und der Druck kann sie nicht teilen; sie fehlt daher im Druck. Platzieren Sie die Fußnoten hinter dem Kapitel, hinter dem Buch oder an ihrer Quellstelle.
+2926	Die Fußnote „{0}“ in {1} wurde auf PDF-Seite {2} gedruckt. Der erste Verweis darauf steht auf PDF-Seite {3}.
+2927	Die Silbentrennung ist eingeschaltet, aber für einen Teil des Textes ist keine Sprache deklariert. Diese Wörter werden nur dort getrennt, wo der Text bedingte Trennzeichen enthält.
+2928	Die automatische Silbentrennung hat in den Stichprobenwörtern für die Sprache {0} keine Trennstellen gefunden.
+2929	Einträge des Begriffs „{0}“ im Register: {1}; das gedruckte Register fasst ihre Seiten in einem Eintrag zusammen.
+2930	Das gedruckte Register ist eingeschaltet, im Buch ist aber kein Registerbegriff ausgezeichnet; es wird kein Register gedruckt.
+2931	Der Registereintrag „{0}“ nennt eine Stelle, die nicht im gedruckten Buch steht; er hat dort keine Seite.
+2932	Der Registereintrag „{0}“ verweist erneut auf {1}, das bereits eine frühere Fundstelle nennt; das gedruckte Register nennt diese Seite einmal.
+2933	Der Registereintrag „{0}“ verweist auf {1}, wo im Buch kein Registerbegriff ausgezeichnet ist; das gedruckte Register lässt diese Seite weg.
+2934	Die Seitenzahlen des gedruckten Registers sind nicht stabil geworden: Die in einigen Einträgen genannten Seiten können von den Seiten ihrer Begriffe abweichen.
+2935	Das Buch hat keinen Registerabschnitt; das gedruckte Register steht in einem eigenen Dokument hinter dem letzten, unter der Registerüberschrift des Profils.
+2936	{0} Der Druck setzt Text in dieser installierten Schrift, und die Engine kann eine verwendete Schrift nicht aus dem PDF weglassen. Wählen Sie eine andere Schrift, bevor Sie das PDF weitergeben.
+2937	Ein PDF gibt XMP-Metadaten nur mit einem Erscheinungsdatum an, daher werden diese Ausgabefelder nicht in das PDF geschrieben: {0}.
+2938	PDF/A erlaubt nur die Metadatenschemata, die es deklariert, daher werden diese Ausgabefelder nicht in das PDF geschrieben: {0}.
+2939	Der Anmerkungsverweis „{0}“ in {1} führt zu keiner Anmerkung des gedruckten Buches; sein Link führt ins Leere.
+2940	Der Anmerkungsverweis „{0}“ in {1} führt zu einer ID, die in seinem Dokument mehrfach vorkommt (Elemente: {2}); der Druck verknüpft ihn mit dem ersten davon.
+2941	Die Ausgabesprache des Profils ist kein Sprachkürzel wie „sr-Latn“. Die Sprache des Buches wird verwendet.
+2942	Das Profil schaltet sowohl „Absatzabstände entfernen“ als auch „Leerzeile zwischen Absätzen einfügen“ ein. Beide schließen einander aus, daher gilt keine der Einstellungen.
+2943	Der Druck wendet die Einstellung „{0}“ nicht so an, wie das Profil sie angibt: Diese Version kann das nicht.
+2944	CSS-Regeln im Druckprofil erfordern, dass Inline-Stile beibehalten werden.
+2945	Die Heuristik konnte {0} nicht lesen; das Dokument wird gedruckt, wie es ist.
+2946	Die getippten Einzüge bleiben im Druck, wie sie sind, weil ihr CSS-Einzug nicht festgelegt werden konnte: {0}
+2947	Heuristische Vorschläge, die nicht sicher genug sind, um ungeprüft auf den Druck angewendet zu werden: {0}; prüfen Sie sie mit „Heuristische Verarbeitung“.
+2948	Nur Textregeln im Druckprofil unterstützen reguläre Ausdrücke.
+2949	Druckregel {0}
+2950	Die Druckregel {0} wurde nicht angewendet. {1}
+2951	Die Kopf- oder Fußzeile passt nicht: Der Rand bietet bei ihrem Abstand keinen Platz, oder ihr Text ist breiter als der Textbereich.
+2952	Die Kopf- oder Fußzeile nennt „{0}“, das kein Platzhalter ist; es wird gedruckt, wie es dasteht.
+2953	Kurzschreibweisen in {1}, die unverändert beibehalten wurden, weil sich ihr Wert nicht sicher aufteilen lässt: {0}.
+2954	Zeilenhöhen in {1}, die nicht mit der Mindestzeilenhöhe verglichen werden konnten und unverändert beibehalten wurden: {0}.
+2955	Kurzschreibweisen in {1}, die ihre Farbe behalten, weil der Farbfilter keine Farben aus nicht aufgelösten Kurzschreibweisen entfernt: {0}.
+2956	{0}, Zeilen {1}
+2957	{0} verknüpft nicht dieselben Stylesheets wie das erste Dokument; im Drucklayout gilt jedes Stylesheet für das gesamte Buch.
+2958	Das Drucklayout kann das Bild {0} nicht darstellen.
+2959	Das Drucklayout kann {0} nicht laden; was darauf verweist, wird ohne diese Ressource gedruckt.
+2960	{0} kann mit der deklarierten Codierung nicht decodiert werden; es wird nicht gedruckt.
+2961	{1} enthält Inhalt, den der Druck nicht so setzen kann, wie das Buch ihn meint: <{0}>, {2}×. Vergleichen Sie die gedruckten Seiten mit dem Buch.
+2962	Eine Formel in {0} ist breiter als ihre Seite und wird abgeschnitten.
+2963	Der Text „{0}“ wird von dem Kasten abgeschnitten, in dem er steht.
+2964	Das Drucklayout wendet die Attribute {1} des Wurzel- oder body-Elements von {0} nicht an.
+2965	Die Lesereihenfolge führt {0} auf, das im Buch nicht enthalten ist; es wird nicht gedruckt.
+2966	Die Randvorgabe „{0}“ ist nicht bekannt; die Seiten verwenden die Ränder „{1}“.
+2967	Der Versatz ungerade/gerade schiebt den Text {0:0.#} pt über das Endformat hinaus; dieser Rand wird als null gedruckt.
+2968	Inhalt
+2969	Register
+2970	Anmerkungen
+2971	Der Ausdruck „{0}“ für den Lesebeginn wählt kein Element aus; das PDF öffnet sich auf der ersten Seite.
+2972	Die Identität des Kalibrierungsankers ist mehrdeutig.
+2973	Fußnote {0}
+2974	Eine nicht numerische gedruckte Bezeichnung erfordert eine Kalibrierung.
+2975	Die Zuordnung ergibt keinen positiven physischen PDF-Index.
+2976	Das Durchlaufen der Projektion erfordert ein Dokument.
+2977	Die Identität der Quellmarke ist mehrdeutig.
+2978	Die Quellmarke fehlt.
+2979	Anmerkung {0} ohne Verweis
+2980	Ein beibehaltener Projektanhang steht in Konflikt mit einem aktuellen Eintrag: {0}
+2981	Die Annotationen wurden inzwischen geändert; versuchen Sie es erneut.
+2982	Wenden Sie die Entwürfe an oder verwerfen Sie sie, bevor Sie ein Buch ersetzen.
+2983	Wenden Sie die Entwürfe von {0} an oder verwerfen Sie sie, bevor Sie übernommene Änderungen rückgängig machen oder wiederholen.
+2984	Der Puffer gehört zu einer anderen Sitzung.
+2985	Speichern Sie eine Kompatibilitätskopie unter einem anderen Dateinamen. Das ursprüngliche Projekt ist vor dem Überschreiben geschützt.
+2986	Korrigieren Sie ungültige Quelltextentwürfe, bevor Sie diesen Inhalt bearbeiten.
+2987	Entwurfskonflikt in {0}; laden Sie den Entwurf neu oder verwerfen Sie ihn.
+2988	Der Entwurfsverlauf stimmt nicht mehr mit dem Quelltext überein.
+2989	{0} hat einen ungültigen Entwurf. Korrigieren oder verwerfen Sie ihn, bevor sich die Revision ändert; gültige Entwürfe werden mit der Änderung übernommen.
+2990	Die Freihandzeichnung wurde inzwischen geändert; versuchen Sie es erneut.
+2991	Ungültiges Projektmanifest.
+2992	Ungültige Einstellungen des Arbeitsbereichs; die Standardansichten wurden wiederhergestellt.
+2993	Fehlendes Buch: {0}
+2994	Auf dieser Seite gibt es kein Buch zum Entfernen.
+2995	Kein BookProof-Projekt.
+2996	Öffnen Sie zuerst ein Buch.
+2997	Öffnen Sie zuerst ein Revisions-EPUB.
+2998	Öffnen Sie zuerst eine Revision.
+2999	Die Revision, die Entwürfe oder das Profil wurden geändert. Zeigen Sie die Vorschau der Optimierung erneut an.
+3000	Der Vergleichsbereich des Projekts wird nicht unterstützt. Das Projekt wurde weder geöffnet noch geändert.

@@ -1,0 +1,300 @@
+2401	Keep am wit di next one
+2402	Line height for print
+2403	Guide for margin dem
+2404	Margin dem
+2405	Mark PDF link dem
+2406	Your own metadata
+2407	Metadata page
+2408	Next page for print
+2409	Make book text regular
+2410	How page stand
+2411	Rule dem for page break
+2412	Page numbering
+2413	Page offset dem
+2414	Page range
+2415	Page setup wey deep
+2416	Paper size
+2417	Paragraph setting dem for print
+2418	PDF format
+2419	PDF option dem
+2420	Check bifor print
+2421	Print page wey dey bifor
+2422	Printer calibration
+2423	Print profile
+2424	Make copy of print profile
+2425	Export print profile
+2426	New print profile
+2427	Save print profile
+2428	Make punctuation regular
+2429	Set conversion option dem back
+2430	Template dem for header and footer
+2431	Break for chapter and section
+2432	How sheet stand
+2433	Sheet setting dem
+2434	Sheet size
+2435	Keep source style dem
+2436	Space afta for print
+2437	Space bifor for print
+2438	How to find contents list
+2439	Wia contents list go dey
+2440	Change script
+2441	Join broken line dem
+2442	Page wey face each oda
+2443	Page dem as dem dey read am
+2444	Plenti page
+2445	Preview of sheet
+2446	One page
+2447	Control line wey dey alone
+2448	Afta: Revision
+2449	Bifor: {0}
+2450	{0} of {1} page different
+2451	E no dey dis print
+2452	no page different
+2453	di page dem wey dey show different
+2454	di page dem wey dey show na di same
+2455	{0}, e different
+2456	Embedded cover · {0}
+2457	Preview of replacement cover
+2458	{0} × {1} px, {2}
+2459	Add rule
+2460	Edge
+2461	Compare change dem
+2462	Contents list
+2463	Cover
+2464	CSS
+2465	Comot hyphen
+2466	Chapter dem
+2467	Heading dem
+2468	Indent
+2469	Font
+2470	Font option dem
+2471	Size
+2472	Footer
+2473	Header
+2474	Heuristic dem
+2475	On am
+2476	HTML
+2477	Divide word
+2478	Inspector
+2479	Keep wit next
+2480	Line height
+2481	Metadata
+2482	Break dem
+2483	Offset dem
+2484	Size
+2485	Punctuation
+2486	Template dem
+2487	Section dem
+2488	How e stand
+2489	Source style dem
+2490	Text
+2491	How to find
+2492	Wia e go dey
+2493	Change script
+2494	Join line dem
+2495	Book · small margin
+2496	Book · big margin
+2497	No border
+2498	Bottom side
+2499	Classic nine part
+2500	Your own
+2501	Your own margin dem…
+2502	Your own margin fit wide {0:0.###} {1} at most. Choose anoda preset if you wan edit im edge dem.
+2503	Top {0:0.###} · right {1:0.###} · bottom {2:0.###} · left {3:0.###} {4}
+2504	{0:0.###} {1} for evri side
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Top {0}/{4} · outside {1}/{4} · bottom {2}/{4} · inside {3}/{4} of di page
+2507	Top {0:0.###} · outside {1:0.###} · bottom {2:0.###} · inside {3:0.###} {4}
+2508	Inside
+2509	Left side
+2510	{0} · {1}
+2511	{0} mm
+2512	Mirror for page wey face each oda
+2513	Mirror book
+2514	For middle size
+2515	E narrow
+2516	Normal
+2517	Top / right or outside / bottom / left or inside. Na name wey pipo dey use, no be paper standard: di first six na di ones for Word margin gallery.
+2518	Office 2003
+2519	Outside
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} of di page
+2521	Margin preset dem
+2522	Right side
+2523	Thesis · wit binding
+2524	Top side
+2525	E wide
+2526	Mirror
+2527	We don export to {1}: page {0}.
+2528	We don export to {1}: sheet {0}.
+2529	We no write di PDF: {0}
+2530	E dey block di output: {0}
+2531	Block of di book wey change for di print: {0} (text {1}, structure {2}, style {3}).
+2532	Nothing dey block dis print.
+2533	Finding dem bifor print
+2534	Wetin di print of dis Revision wit di profile wey dey now hold, and wetin we no fit print as di book and di profile tok am. Nothing dey change.
+2535	Put di text of di book inside di diagnostics
+2536	Note: {0}
+2537	Export PDF dey write di page dem of di book.
+2538	Export PDF dey write di side dem of sheet wey don arrange.
+2539	Page dem wey we write: {0} ({1} of {2}).
+2540	Save diagnostics…
+2541	Save report…
+2542	Sheet dem wey we write: {0} ({1} of {2}).
+2543	Profile {0}: {1} page for {2} sheet ({3} side of sheet).
+2544	Check bifor print
+2545	Warning: {0}
+2546	Real size go correct only if di screen dey tok im true density.
+2547	back side
+2548	Di layout get finding dem: {0}.
+2549	Sheet wey dem fold need di two side, but di profile dey print only one side.
+2550	front side
+2551	Di print no get page.
+2552	Di printer margin dem no leave any area to print for di sheet.
+2553	Di printer margin, di printer offset and di mark for cutting no leave space for di page dem for dis sheet. Choose sheet wey big pass or margin wey small pass.
+2554	Di margin dem no leave any area for di text.
+2555	Di printer offset dem dey carry di page and dia bleed enta di printer margin of di sheet: wit di offset, di page dem need {0} × {1} mm, but di area wey fit print na {2} × {3} mm. Reduce di offset or di printer margin, or make di page dem fit di sheet; for real size nothing dey scale.
+2556	Page {0} of {1}
+2557	One page wit im bleed dey pass di area of di sheet wey fit print.
+2558	Di sheet no fit carry dis page dem for dia own size: di page dem of one side need {0} × {1} mm wit dia bleed, but di area of di sheet wey fit print na {2} × {3} mm. Choose sheet wey big pass, less page for each side, small printer margin or less bleed, or make di page dem fit di sheet; for real size nothing dey scale.
+2559	We dey prepare di print preview…
+2560	{0} %
+2561	We no fit show di side dem of sheet: di page dem of one side need {0} × {1} mm wit dia bleed, but di sheet dey print {2} × {3} mm.
+2562	Sheet {0} of {1}, {2}
+2563	Bundle of {0} page no fit come from complete folded sheet wey get four page each. Choose number wey four fit divide.
+2564	Di text go enta di edge wey di printer no fit print, if dem print di page dem for paper of dia own size. Choose wide margin or sheet wey big pass.
+2565	Di shift for odd/even page dey carry di text area pass di edge of di page.
+2566	Page dem of di print
+2567	Part of preview · We dey prepare di full book…
+2568	{0}, e no dey di output
+2569	e dey update…
+2570	output: page {0}
+2571	output: sheet {0}
+2572	output: dis page
+2573	output: dis sheet
+2574	Book profile
+2575	Import metadata from OPF file…
+2576	We don import print metadata from {0}: {1}.
+2577	Di print no fit use di value of: {0}.
+2578	Alignment
+2579	Fill alt wey no dey from image metadata
+2580	Back side offset, across
+2581	Printer calibration for di back side: print one test sheet, measure how far di back dey from di front and enter di opposite distance. Plus value dey carry am go right and down as di back dey print.
+2582	Back side offset, down
+2583	Edge for binding
+2584	Put blank line between paragraph dem
+2585	Height of blank line
+2586	Comot empty paragraph wey nobody need
+2587	Bleed
+2588	Put break bifor (XPath)
+2589	Look round…
+2590	Choose one file for {0}
+2591	Wetin separate chapter
+2592	Find chapter dem (XPath)
+2593	Space between column
+2594	Column dem
+2595	For di print: one blank line of {0} em between paragraph dem
+2596	For di print: di book own line height, {0} × di font size
+2597	For di print: line dem dey exactly {0} pt apart
+2598	For di print: line height {0} × di font size, we carry am reach di minimum
+2599	For di print: no space between paragraph dem
+2600	For di print: line height {0} × di font size
+2601	Shorthand declaration of di book wey keep dia color, becos di print no dey divide dem: {0}
+2602	Line height of di book wey we no compare wit di minimum, becos dem no depend on di font size: {0}
+2603	Line height from di book own rule and style dem wey we carry reach di minimum: {0}; di book go keep am
+2604	For di print: di space bifor and afta each paragraph
+2605	Style attribute of di book wey di print leave out: {0}; di book go keep am
+2606	Di print no dey use am wen {0} dey on
+2607	How many copy
+2608	Keep di shape of di cover
+2609	E dey fit di replacement image inside di text area and keep im shape; if e off, di image go full di area. Di book own cover page dey print as di book style am.
+2610	Replacement cover image
+2611	One PNG, JPEG, GIF or WebP file for dis computer, wey only di print dey use: di profile dey keep im path, and we no dey copy di image enta di project or di EPUB. Book cover for di Publishing workspace dey change di book own cover.
+2612	Cover
+2613	Page shift for each sheet
+2614	Mark for cutting and folding
+2615	Mark link dem for preview
+2616	Keep di stage dem inside conversion
+2617	PDF wey no compress
+2618	Repair OCR hyphen for line end
+2619	E dey join word wey hyphen divide for line end.
+2620	Find heading wey no get format
+2621	Use @page margin of di document
+2622	Di book own @page margin dey win; di profile margin na fallback.
+2623	Print two side
+2624	Embed all di font dem wey di book dey use
+2625	Embed di font family wey you choose
+2626	Embedding must follow di license of di font.
+2627	Character encoding of source
+2628	We dey use am wen you import source; we no dey decode di text of open EPUB again.
+2629	Replace entity indent wit CSS
+2630	Exact line height (0 = automatic)
+2631	Open CSS shorthand for di output inside conversion
+2632	Extra CSS (only for print)
+2633	E dey work only for di print; di stylesheet dem of di book no dey change.
+2634	Comot fake margin wey dey repeat
+2635	Default generic family
+2636	Filter color dem
+2637	Filter float dem
+2638	Filter font declaration dem
+2639	Filter margin dem
+2640	Filter padding
+2641	Font for body text
+2642	Ligature from font shaping
+2643	Footer preset
+2644	Footer distance
+2645	Footer template
+2646	How to number footnote
+2647	Footnote dem
+2648	Heading for note dem
+2649	Front side offset, across
+2650	Printer calibration: e dey move di front of evri sheet as e dey print, to correct wia di printer dey put am. Plus value dey carry am go right and down.
+2651	Front side offset, down
+2652	Roman number for front pages
+2653	Page from left to right
+2654	Na di grid of plenti page dey use am: how many page go stand near each oda for each side of sheet.
+2655	Page from top to bottom
+2656	Na di grid of plenti page dey use am: how many row of page go stand for each side of sheet.
+2657	Space for binding
+2658	Wia space for binding go dey
+2659	“For top” dey add di space for binding to di top margin of evri page, for book or pad wey dem bind for im top edge.
+2660	Margin wey printer no fit print
+2661	Header preset
+2662	Header distance
+2663	Header template
+2664	On heuristic processing
+2665	Divide word as di language want
+2666	Arrange page for sheet
+2667	First-line indent
+2668	Index heading
+2669	Di heading for printed index wey no get im own index section inside di book and wey stand afta di last document. Index wey dey di book own section go keep di heading of dat section. If you no set am, di heading na di word for index for di output language. If e dey empty, no heading go print.
+2670	{0} from di book CSS
+2671	default {0}
+2672	{0} from di output device
+2673	Profile of input device
+2674	How we go read unit for source wey depend on device.
+2675	Sabi pattern for italic
+2676	Keep Unicode ligature dem
+2677	Keep heading wit next paragraph
+2678	Keep paragraph together
+2679	Space between line
+2680	Turn layout table to plain text
+2681	We no dey ever flatten data table unless you choose am yourself.
+2682	Break long word dem
+2683	Margin preset
+2684	Preset na wetin pipo dey usually use, no be paper standard. If you edit one edge, di margin go turn to your own. Space for binding dey enta di inside edge, or di top edge if im position tok so.
+2685	Your own author
+2686	If e dey empty, e go take am from di book metadata.
+2687	Your own author sort
+2688	If e dey empty, e go take am from di book metadata.
+2689	Your own description
+2690	If e dey empty, e go take am from di book metadata.
+2691	Your own ISBN
+2692	If e dey empty, e go take am from di book metadata.
+2693	Your own language
+2694	If e dey empty, e go take am from di book metadata. E dey tok di language of di PDF and of di title page wey we make; di text of di book dey laid out and dey divide word for im own language.
+2695	Put metadata page
+2696	Your own producer
+2697	If e dey empty, e go take am from di book metadata.
+2698	Your own publication date
+2699	If e dey empty, e go take am from di book metadata. One date like 2026-05-01, 2026-05 or 2026, wey di PDF go show as di date wey dem create am.
+2700	Your own publisher

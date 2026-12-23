@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Weitere geänderte Zeilen, nicht angezeigt: {0}.
+5	In Stufe verwenden
+6	Angenommen · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Abgelehnt · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Änderung {0} der Regel „{1}“ in {2} ist {3}. {4} wirksam vorher: {5}; nachher: {6}.
+9	Änderung {0} der Regel „{1}“ in {2} ist {3}. {4} wirksam vorher: {5}; nachher: {6}. Eine als „important“ gekennzeichnete Stylesheet-Deklaration setzt die neue Deklaration außer Kraft.
+10	{0} ({1})
+11	Formatoperationen
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektor
+14	Vorgeschlagene Änderungen: {0}. Ausgewählte Elemente: {1}. Geänderte Dokumente: {2}. Von einem Stylesheet außer Kraft gesetzte Änderungen: {3}.
+15	Regeln werden in der aufgeführten Reihenfolge ausgeführt. Jede Regel ändert das style-Attribut der Elemente, die ihr Selektor in den Inhaltsdokumenten der Revision auswählt; kein Stylesheet wird bearbeitet und nichts wird geladen oder ausgeführt. Ein Probelauf ändert nichts; „Anwenden“ schreibt die angenommenen Änderungen in einem Schritt, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
+16	Das aktive Validierungsprofil lässt keine Inline-Stile zu, daher wird „Anwenden“ abgelehnt; lassen Sie sie zuerst im Validierungsprofil zu.
+17	style-Attribut
+18	nicht deklariert
+19	Angenommen · {0}. {1} · {2} · {3}: {4} → {5}
+20	Annahme nicht möglich · {0}. {1} · {2} · {3}: Ein Link in {5} verweist auf „{4}“
+21	Abgelehnt · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operation
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektor oder XPath
+25	Vorgeschlagene Änderungen: {0}. Ausgewählte Elemente: {1}. Geänderte Dokumente: {2}. Änderungen, die einen Link beschädigen würden: {3}.
+26	Regeln werden in der aufgeführten Reihenfolge ausgeführt. Jede Regel wählt Elemente im Textkörper der Inhaltsdokumente der Revision aus, entweder mit einem CSS-Selektor oder mit einem XPath-Ausdruck, der mit einem Schrägstrich beginnt (Elementnamen erhalten das Präfix h:), und benennt sie um, umschließt sie, löst ihre Umschließung auf, entfernt sie oder ändert ein Attribut. Selektoren lesen die Dokumente in dem Zustand, den sie vor der ersten Regel haben. Skripte, Ereignishandler, eingebettete Inhalte und externe Verweise werden abgelehnt, und eine Änderung, die einen Link beschädigen würde, kann nicht angenommen werden. Ein Probelauf ändert nichts; „Anwenden“ schreibt die angenommenen Änderungen in einem Schritt, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
+27	(entfernt)
+28	Ziel
+29	Verschiebt die Elemente, die der Quellselektor auswählt, vor, hinter oder in das eine Element, das der Zielselektor im selben Dokument auswählt. Zulässig ist ein CSS-Selektor oder ein XPath-Ausdruck, der mit / oder ( beginnt. Der Probelauf ändert nichts; IDs werden mit ihren Elementen verschoben, sodass Links weiterhin funktionieren.
+30	{0}: {1} kann nicht verschoben werden: {2}
+31	{0}: {1} → {2}; mitverschobene IDs: {3}
+32	Zeilen, aus denen entnommen und in die eingefügt wird
+33	keine
+34	Führen Sie „Vorschau“ aus, um zu sehen, was verschoben würde.
+35	Die Angabe der zu verschiebenden Elemente trifft auf nichts im Buch zu.
+36	Position
+37	Hinter dem Ziel
+38	Vor dem Ziel
+39	Am Anfang des Ziels
+40	Am Ende des Ziels
+41	Geplante Verschiebungen
+42	Zu verschiebende Elemente: {0}; Dokumente: {1}.
+43	Das Ziel trifft auf mehr als ein Element zu
+44	Das Ziel liegt innerhalb eines verschobenen Elements
+45	Das Ziel ist in diesem Dokument nicht vorhanden
+46	Das Ziel lässt diese Elemente an dieser Stelle nicht zu
+47	Ein Dokument lässt die Verschiebung nicht zu; es kann nichts geschrieben werden.
+48	Zu verschiebende Elemente
+49	Annehmen
+50	Alle annehmen
+51	Angenommen: {0} von {1}.
+52	Angenommene Änderungen anwenden
+53	Angenommen · {0}. {1} · {2}: „{3}“ → „{4}“
+54	Abgelehnt · {0}. {1} · {2}: „{3}“ → „{4}“
+55	angenommen
+56	abgelehnt
+57	Vorgeschlagene Änderungen
+58	Quelltext mit den angenommenen Änderungen
+59	Quelltext vorher
+60	Änderung {0} der Regel „{1}“ in {2} ist {3}.
+61	Änderung {0} der Regel „{1}“ in {2} ist {3}. Sie liest Text, den die Änderungen {4} schreiben; daher wird sie nur zusammen mit ihnen angenommen und dort angezeigt, wo deren ursprünglicher Text steht.
+62	Wählen Sie eine Änderung aus, um ihren Quelltext vorher und nachher zu vergleichen.
+63	Quelltext wie geschrieben
+64	Probelauf
+65	{0} {1}
+66	Der Probelauf wurde abgelehnt: {0}
+67	Führen Sie einen Probelauf aus, um die Änderungen aufzulisten, die die Regeln vornehmen würden. Bis Sie sie anwenden, ändert sich nichts.
+68	Regeln werden auf Kopien der Revision ausgeführt…
+69	Nur „{0}“ wurde ausgeführt; „Anwenden“ schreibt ausschließlich die angenommenen Änderungen dieser Regel.
+70	Probelauf der ausgewählten Regel
+71	Die Regeln wurden nach dem Probelauf geändert. Führen Sie ihn erneut aus, um die Änderungen dieser Regeln aufzulisten.
+72	Vorgeschlagene Änderungen: {0}. Treffer: {1}. Geänderte Dokumente: {2}. Übersprungene leere Treffer: {3}.
+73	↵
+74	Ablehnen
+75	Alle ablehnen
+76	Regel hinzufügen
+77	Regel {0}
+78	Dokumente, die die Regel liest
+79	Regel ist aktiv
+80	Suchart
+81	Regeln
+82	Wörtlicher Text
+83	Groß-/Kleinschreibung beachten
+84	Nach unten
+85	Nach oben
+86	Name
+87	Es sind noch keine Regeln vorhanden. Fügen Sie eine Regel hinzu, um zu beginnen.
+88	Suchen
+89	Regulärer Ausdruck
+90	Regel entfernen
+91	Ersetzen durch
+92	{0}. {1}
+93	{0} · Änderungen: {1}, Treffer: {2}
+94	{0} (inaktiv)
+95	{0} (nicht ausführbar)
+96	Umfang
+97	Alle Inhaltsdokumente
+98	Ausgewählte Dokumente
+99	Nur ganze Wörter
+100	Regeln exportieren
+101	Exportierte Regeln: {0}; Ziel: {1}.
+102	Regeln werden in der aufgeführten Reihenfolge auf den Text der Inhaltsdokumente der Revision angewendet, nie auf das Markup. Ein Probelauf ändert nichts; „Anwenden“ schreibt die angenommenen Änderungen in einem Schritt, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
+103	Regeln importieren
+104	Importierte Regeln: {0}; Quelle: {1}. Führen Sie den Probelauf erneut aus.
+105	Die Regeln wurden nicht exportiert: {0}
+106	Die Regeln wurden nicht importiert: {0}
+107	⇥
+108	{0}. Anhaltspunkte: {1}
+109	{0} · {1}
+110	hohe Sicherheit
+111	geringe Sicherheit
+112	mittlere Sicherheit
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Schlägt Reparaturen des OCR-Textes in allen Inhaltsdokumenten der Revision vor. Jede Regel ist inaktiv, bis Sie sie einschalten, und schlägt eine Änderung nur dort vor, wo die Anhaltspunkte sie stützen. Anmerkungen, Links und bedeutungstragende leere Marken bleiben erhalten. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe. Prüfen Sie jeden Vorschlag mit seinen Anhaltspunkten und wenden Sie dann die angenommenen in einem Schritt an, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
+119	ASCII-Schreibung (verlustbehaftet)
+120	Schreibt Buchstaben mit Zusatzzeichen in ASCII, etwa đ als dj und ß als ss. Jede Änderung verliert Information und wird mit einer Warnung versehen; ein Wort ohne ASCII-Schreibung, etwa ein kyrillisches, bleibt unverändert.
+121	{0} ⚠
+122	Serbisch: Kyrillisch in Lateinisch
+123	Normalisiert den Autorentext aller Inhaltsdokumente der Revision, nie Markup, Attribute, Kommentare, Code oder Adressen. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe; prüfen Sie jede Änderung und wenden Sie die angenommenen in einem Schritt an, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
+124	Normalisierung
+125	Serbisch: Lateinisch in Kyrillisch
+126	Sie folgt zweifelsfrei den dokumentierten Regeln.
+127	Schreibt alle Anführungszeichen, Auslassungspunkte und Striche in ASCII, für Systeme, die nichts anderes annehmen.
+128	Einfache Zeichensetzung
+129	Wandelt ganze Wörter in Texten um, deren Sprache Serbisch ist. Text in anderen Sprachen, Fremdwörter, römische Zahlen, Code und Adressen bleiben unverändert; ein mehrdeutiges lj, nj oder dž oder eine mögliche römische Zahl wird mit einer Warnung umgewandelt.
+130	Schreibt Anführungszeichen, Apostrophe, Striche und Auslassungspunkte so, wie es in der Sprache des jeweiligen Textes üblich ist: „…“ im Serbischen, “…” im Englischen. Text ohne Sprachangabe folgt der Sprache des Buches; ein Zeichen ohne Gegenstück bleibt unverändert.
+131	Typografische Zeichensetzung
+132	Auch Text ohne Sprachangabe umwandeln
+133	Änderung {0} ({1}) in {2} ist {3}. {4}
+134	{0} · {1}
+135	{0}: „{1}“ · {2}
+136	Unverändert gelassen
+137	Vorschau
+138	Zeigen Sie die Vorschau an, um die Änderungen aufzulisten. Bis Sie die angenommenen anwenden, ändert sich nichts.
+139	Kopien der Revision werden gelesen…
+140	Die Optionen wurden nach der Vorschau geändert. Zeigen Sie die Vorschau erneut an, um die Änderungen dieser Optionen aufzulisten.
+141	Vorgeschlagene Änderungen: {0}. Geänderte Dokumente: {1}. Unverändert gelassene Stellen: {2}.
+142	Einstellungen sichern
+143	kein Umbruch
+144	Seitenumbruch davor
+145	beginnt auf einer rechten Seite
+146	beginnt auf einer linken Seite
+147	 /
+148	Treffer {0}: {1} in {2}, Zeile {3}, Spalte {4}, Element <{5}>, Anker #{6}. Der Quelltext wird wie geschrieben angezeigt; das Buch wird nicht geändert.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Zeigen Sie eine Vorschau der Einstellungen an, um zu sehen, worauf sie zutreffen. Eine Vorschau ändert nichts.
+151	Die Einstellungen wurden nach der Vorschau geändert. Zeigen Sie die Vorschau erneut an, um zu sehen, worauf diese Einstellungen zutreffen.
+152	Zeigt in einer Vorschau, wo die Druckausgabe in den Spine-Dokumenten der Revision Kapitelanfänge, Seitenumbrüche, den Lesebeginn, das erste Bild und die Einträge des Inhaltsverzeichnisses findet. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe und führt jeden Treffer mit Dokument, Zeile, Spalte und Element auf. Im Buch ändert sich nichts: „Einstellungen sichern“ übernimmt diese Einstellungen in einem Schritt in das Druckprofil, den „Rückgängig“ im Inspektor zurücknimmt. Das Original wird nie geändert.
+153	Strukturerkennung
+154	Kapitelanfang ({0})
+155	Inhaltsebene {0}
+156	Umbruchregel ({0})
+157	Erstes Bild, im Druck ausgelassen: {0}
+158	Lesebeginn
+159	Linie darüber, {0}
+160	Kapitelanfänge: {0}. Seitenumbrüche: {1}. Inhaltseinträge nach Ebene: {2}. Nicht gelesene Dokumente: {3}.
+161	Nicht gelesene Dokumente
+162	CSS-Stufe hinzufügen
+163	HTML-Stufe hinzufügen
+164	Verschiebestufe hinzufügen
+165	Textstufe hinzufügen
+166	In einem Schritt angewendete Stufen des Plans: {0}; Dokumente: {1}.
+167	Ausgewählte Stufen anwenden
+168	{0} (baut auf einer abgelehnten Änderung auf)
+169	{0} (neu)
+170	{0}. {1} · {2}: „{3}“ → „{4}“
+171	;
+172	Dokumente, die der Plan ändert
+173	Vorgeschlagene Änderungen
+174	Nach einer früheren Ablehnung nicht mehr vorgeschlagen: {0}
+175	Der Plan wurde erneut ausgeführt. Geschriebene Änderungen: {0}, abgelehnt: {1}, nicht mehr vorgeschlagen: {2}.
+176	Geänderte Zeilen des ausgewählten Dokuments
+177	Probelauf des Plans
+178	Der Probelauf wurde abgebrochen; nichts wurde geändert.
+179	Der Plan kann nicht angewendet werden: {0}
+180	Der Plan wurde geändert; führen Sie einen Probelauf aus, bevor Sie ihn anwenden.
+181	Stufe {0} von {1}: {2}
+182	Probelauf wird gestartet…
+183	Probelauf: ausgeführte Stufen: {0}, Änderungen: {1}, Dokumente: {2}. Es wurde noch nichts angewendet.
+184	Regeln bearbeiten
+185	Plan exportieren
+186	Plan importieren
+187	Verschieben
+188	Stufe entfernen
+189	{0}. {1}: Änderungen {2}, Dokumente {3}
+190	{0}. {1}: abgelehnt – {2}
+191	{0}. {1}: nicht ausgeführt
+192	Probelauf nach Stufen
+193	Stufe {0} wird auf alle Inhaltsdokumente angewendet.
+194	Die Regeln der Stufe {0} wurden übernommen; führen Sie den Plan erneut aus.
+195	Stufe {0} wird jetzt als Stufe {1} ausgeführt.
+196	Stufe {0} ist ausgeschaltet.
+197	Stufe {0} wird wieder ausgeführt.
+198	Stufe {0} wurde aus dem Plan entfernt.
+199	Ergebnis jeder Stufe; die ausgewählten Stufen werden angewendet
+200	{0}. {1} · {2} · Regeln: {3}
+201	{0}. {1} · {2} · Regeln: {3} · aus
+202	Dokumente, auf die die ausgewählte Stufe angewendet wird (keine Auswahl: alle Inhaltsdokumente)
+203	Stufe {0} wird auf ausgewählte Dokumente angewendet; Anzahl: {1}.
+204	Stufen des Plans
+205	Ein- oder ausschalten
+206	Die angenommenen Änderungen lassen jedes Dokument unverändert, daher wurde nichts geschrieben.
+207	Die angenommenen CSS-Änderungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
+208	Die angenommenen heuristischen Vorschläge ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
+209	Die angenommenen HTML-Änderungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
+210	Verschobene Elemente: {0}; Dokumente: {1}.
+211	Die angenommenen Normalisierungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
+212	Das Projekt wurde geändert, während die Strukturprüfung geöffnet war; die Einstellungen wurden daher nicht gesichert.
+213	Die Struktureinstellungen wurden im Druckprofil gesichert; „Rückgängig“ im Inspektor nimmt dies zurück. Das Buch wurde nicht geändert.
+214	Das Druckprofil enthält diese Struktureinstellungen bereits, daher wurde nichts gesichert.
+215	Die angenommenen Umwandlungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
+216	Automatisierungsplan
+217	Exportierte Stufen: {0}; Ziel: {1}.
+218	Importierte Stufen: {0}; Quelle: {1}.
+219	{0} wurde nicht importiert: {1}
+220	Automatisierung
+221	Plan
+222	Ausführen
+223	Der Automatisierungsplan enthält noch keine Stufen.
+224	Der Probelauf des Plans wird ausgeführt.
+225	Führen Sie zuerst einen Probelauf des Plans aus.
+226	Wählen Sie mindestens eine ausgeführte Stufe aus.
+227	Die ID {0} wird in diesem Dokument bereits verwendet.
+228	Ein Ankername muss eine gültige XML-ID sein: ein Buchstabe oder Unterstrich, gefolgt von Buchstaben, Ziffern, Bindestrichen, Punkten oder Unterstrichen.
+229	Wählen Sie ein nicht leeres, unterstütztes Inline-Element aus, dessen Umschließung aufgelöst werden soll.
+230	Wählen Sie ein unterstütztes umschließendes Inline-Element aus.
+231	Wählen Sie „Nur Text“, „Unterstützte Formatierung“ oder „An Zielformat anpassen“ aus.
+232	Der Text der Zwischenablage enthält Zeichen, die in XHTML nicht gespeichert werden können.
+233	Der Inhalt der Zwischenablage überschreitet die Grenze für das Einfügen. Fügen Sie eine kleinere Auswahl ein.
+234	Die Zwischenablage enthält keinen unterstützten Text zum Einfügen.
+235	Das Markup der Zwischenablage ist zu tief verschachtelt. Fügen Sie stattdessen nur Text ein.
+236	Diese ausgewählten Blöcke können nicht gemeinsam bearbeitet werden, ohne ihre Struktur oder Identität zu verlieren.
+237	Diese Auswahl kann in Design nicht geteilt oder mit einem Zeilenumbruch versehen werden.
+238	Diese Blöcke können nicht verbunden werden, ohne ihre Struktur oder Attribute zu verlieren.
+239	Vor dem ersten Eintrag muss ein Listeneintrag stehen, damit er eingerückt werden kann.
+240	Ein Fragmentziel muss eine vorhandene ID in einer XML-Ressource bezeichnen.
+241	Links dürfen lokale Buchressourcen oder ausdrückliche http-, https-, mailto- und tel-URLs verwenden. Ausführbare und andere URL-Schemata werden blockiert.
+242	Geben Sie einen Linkverweis ohne Leerzeichen am Anfang oder Ende und ohne Steuerzeichen ein.
+243	Diese Liste enthält andere untergeordnete Elemente als Listeneinträge. Prüfen Sie ihre Struktur in Code.
+244	Zum Ausrücken muss die verschachtelte Liste der letzte Inhalt ihres übergeordneten Eintrags sein. Prüfen Sie den nachfolgenden Inhalt in Code.
+245	Setzen Sie den Textcursor in den Text eines Absatzes oder einer Überschrift, um einen Anker einzufügen.
+246	Setzen Sie den Textcursor in ein XHTML-Element oder wählen Sie dessen Inhalt aus.
+247	Setzen Sie den Textcursor in ein XML-Element oder XML-Tag.
+248	Setzen Sie den Textcursor ohne Auswahl an die Stelle, an der die thematische Trennung stehen soll.
+249	Das aktive Validierungsprofil lässt die eingefügte Struktur nicht zu.
+250	End-Tag umbenennen
+251	Start-Tag umbenennen
+252	Umbenannt werden kann innerhalb unterstützter Inline-Tags oder innerhalb von Absatz- und Überschrift-Tags. Strukturelle Container und fremde Elemente müssen ausdrücklich im Quelltext bearbeitet werden.
+253	Setzen Sie den Textcursor in ein Element des Dokumentkörpers, um dessen Attribute zu bearbeiten.
+254	Wählen Sie aufeinanderfolgende Absätze oder Einträge einer XHTML-Liste aus.
+255	Wählen Sie Listeneinträge zum Einrücken oder Ausrücken aus.
+256	Wählen Sie zuerst den Quelltext aus, der umschlossen werden soll.
+257	{0} ist zweimal aufgeführt.
+258	{0} ist kein gültiger Attributname oder -wert.
+259	Das Element wurde geändert, bevor seine Attribute angewendet wurden. Öffnen Sie „Attribute“ erneut.
+260	Die ID {0} wird in diesem Dokument bereits verwendet.
+261	{0} ist keine gültige ID; eine ID ist ein XML-Name ohne Leerzeichen und Doppelpunkte.
+262	Auf {0} wird noch verwiesen (Links oder ID-Verweise: {1}); ändern Sie diese oder benennen Sie die ID stattdessen um.
+263	Eine thematische Trennung gehört in Absatztext oder zwischen Blöcke des Textkörpers oder eines Abschnitts, nicht in Überschriften, Listen, Tabellen oder Zeichenformatierungen.
+264	Dieses Element enthält Blockinhalt oder nicht unterstützten Inhalt; benennen Sie es ausdrücklich im Quelltext um.
+265	Lösen Sie nur die Umschließung von unterstütztem Fließinhalt in einem kompatiblen übergeordneten Element auf.
+266	Beim Auflösen der Umschließung gingen Attribute wie IDs, Sprache, Klassen oder Verweise verloren. Bearbeiten Sie diese zuerst ausdrücklich im Quelltext.
+267	Umschließen Sie nur vollständigen Fließinhalt innerhalb des XHTML-Textkörpers; Blockelemente und nicht unterstützte Elemente müssen ausdrücklich im Quelltext bearbeitet werden.
+268	Ein EPUB-Inhaltsdokument muss ein html-Wurzelelement im XHTML-Namensraum haben.
+269	Ein XML-Tag ist unvollständig.
+270	Wählen Sie eine Spalte innerhalb der ausgewählten Quelltextzeile.
+271	Wählen Sie eine Zeile innerhalb des aktuellen Quelltextes.
+272	Wählen Sie eine EPUB-, HTML- oder XHTML-Datei aus.
+273	Wählen Sie ein .epub-Ziel für die geprüfte Kopie aus.
+274	CSS-Syntax
+275	Das Dokument überschreitet die Grenze von 64 MiB.
+276	Doppelte EPUB-Ressource: {0}
+277	Doppelte Ressource: {0}
+278	Das EPUB überschreitet die Größengrenze für entpackte Daten.
+279	Das EPUB hat keine lesbaren XHTML-Dokumente im Spine.
+280	Im EPUB fehlt META-INF/container.xml.
+281	Die Paketdatei des EPUB fehlt.
+282	Der Paketpfad des EPUB fehlt.
+283	Der EPUB-Quelltext benötigt ein html-Wurzelelement im XHTML-Namensraum.
+284	Zum Exportieren eines EPUB ist ein Revisions-EPUB erforderlich.
+285	Der Export muss eine eigene geprüfte Kopie erstellen. Wählen Sie einen anderen Pfad als den des Originals, der Revision, des PDF oder der Projekteingabe.
+286	Die Datei überschreitet die Eingabegrenze von 512 MiB.
+287	Ungültiger absoluter EPUB-Pfad.
+288	Ungültige CSS-Syntax.
+289	Zeile {0}, Spalte {1}: {2}
+290	{0}: {1}
+291	Fehlendes Spine-Dokument: {0}
+292	Nur HTML-/XHTML-Inhaltsdokumente können bearbeitet werden.
+293	Hier können nur Verweise auf Ressourcen in diesem geladenen Buch geöffnet werden.
+294	Das Verweisziel ist keine Ressource in diesem geladenen Buch: {0}
+295	Diese Ressource kann nicht im Manifest des Revisions-EPUB registriert werden.
+296	Der Inhalt der Ressource muss initialisiert sein.
+297	Das Manifest enthält widersprüchliche Registrierungen für diese Ressource. Lösen Sie den Konflikt in Code, bevor Sie sie bearbeiten.
+298	Die Ressource ist nicht mehr vorhanden: {0}
+299	Der Ressourcenpfad führt aus dem Buch hinaus.
+300	Wählen Sie ein HTML-/XHTML-Inhaltsdokument aus.

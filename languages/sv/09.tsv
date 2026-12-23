@@ -1,0 +1,300 @@
+2401	Håll ihop med nästa
+2402	Radhöjd i utskrift
+2403	Marginallinjer
+2404	Marginaler
+2405	Markera PDF-länkar
+2406	Ersätt metadata
+2407	Metadatasida
+2408	Nästa utskriftssida
+2409	Normalisera bokens text
+2410	Orientering
+2411	Regler för sidbrytning
+2412	Sidnumrering
+2413	Sidförskjutning
+2414	Sidintervall
+2415	Avancerat utskriftsformat
+2416	Pappersformat
+2417	Styckeinställningar för utskrift
+2418	PDF-format
+2419	PDF-alternativ
+2420	Förkontroll
+2421	Föregående utskriftssida
+2422	Skrivarkalibrering
+2423	Utskriftsprofil
+2424	Duplicera utskriftsprofil
+2425	Exportera utskriftsprofil
+2426	Ny utskriftsprofil
+2427	Spara utskriftsprofil
+2428	Normalisering av skiljetecken
+2429	Nollställ konverteringsalternativ
+2430	Mallar för sidhuvud och sidfot
+2431	Kapitel- och avsnittsbrytningar
+2432	Arkets orientering
+2433	Arkinställningar
+2434	Arkformat
+2435	Behåll källans stilar
+2436	Avstånd efter i utskrift
+2437	Avstånd före i utskrift
+2438	Identifiering av innehåll
+2439	Innehållets placering
+2440	Translitterering
+2441	Foga ihop rader
+2442	Motstående sidor
+2443	Logiska sidor
+2444	Flera sidor
+2445	Arkvisning
+2446	Enstaka sida
+2447	Kontroll av ensamma rader
+2448	Efter: revisionen
+2449	Före: {0}
+2450	Sidor som skiljer sig: {0} av {1}
+2451	Inte i den här utskriften
+2452	ingen sida skiljer sig
+2453	de visade sidorna skiljer sig
+2454	de visade sidorna är lika
+2455	{0}, skiljer sig
+2456	Inbäddat omslag · {0}
+2457	Förhandsgranskning av ersättningsomslag
+2458	{0} × {1} px, {2}
+2459	Lägg till regel
+2460	Kant
+2461	Jämför ändringar
+2462	Innehåll
+2463	Omslag
+2464	CSS
+2465	Ta bort bindestreck
+2466	Kapitel
+2467	Rubriker
+2468	Indrag
+2469	Teckensnitt
+2470	Teckenalternativ
+2471	Storlek
+2472	Sidfot
+2473	Sidhuvud
+2474	Heuristik
+2475	Aktivera
+2476	HTML
+2477	Avstavning
+2478	Inspektör
+2479	Håll med nästa
+2480	Radhöjd
+2481	Metadata
+2482	Brytningar
+2483	Förskjutning
+2484	Format
+2485	Skiljetecken
+2486	Mallar
+2487	Avsnitt
+2488	Orientering
+2489	Källans stilar
+2490	Text
+2491	Identifiering
+2492	Placering
+2493	Translitterera
+2494	Foga ihop
+2495	Bok · kompakt
+2496	Bok · rymlig
+2497	Utan kanter
+2498	Nederkant
+2499	Klassiska niondelar
+2500	Anpassat
+2501	Anpassade marginaler…
+2502	Anpassade marginaler är högst {0:0.###} {1} breda. Välj en annan förinställning för att redigera dess kanter.
+2503	Överkant {0:0.###} · höger {1:0.###} · nederkant {2:0.###} · vänster {3:0.###} {4}
+2504	{0:0.###} {1} på varje sida
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Överkant {0}/{4} · ytterkant {1}/{4} · nederkant {2}/{4} · innerkant {3}/{4} av sidan
+2507	Överkant {0:0.###} · ytterkant {1:0.###} · nederkant {2:0.###} · innerkant {3:0.###} {4}
+2508	Innerkant
+2509	Vänster
+2510	{0} · {1}
+2511	{0} mm
+2512	Spegla på motstående sidor
+2513	Speglad bok
+2514	Måttlig
+2515	Smal
+2516	Normal
+2517	Överkant/höger eller ytterkant/nederkant/vänster eller innerkant. Namngivna konventioner, inte pappersstandarder: de sex första är de som finns i Words marginalgalleri.
+2518	Office 2003
+2519	Ytterkant
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} av sidan
+2521	Förinställda marginaler
+2522	Höger
+2523	Avhandling · bunden
+2524	Överkant
+2525	Bred
+2526	Speglad
+2527	Exporterat till {1}: sidorna {0}.
+2528	Exporterat till {1}: arken {0}.
+2529	PDF:en skrevs inte: {0}
+2530	Hindrar utdata: {0}
+2531	Block i boken som ändrats för utskriften: {0} (text {1}, struktur {2}, stil {3}).
+2532	Inget hindrar den här utskriften.
+2533	Förkontrollens anmärkningar
+2534	Vad utskriften av den här revisionen med den aktuella profilen innehåller, och vad som inte kunde skrivas ut så som boken och profilen anger. Inget ändras.
+2535	Ta med bokens text i diagnostiken
+2536	Obs! {0}
+2537	Exportera PDF skriver bokens sidor.
+2538	Exportera PDF skriver de utskjutna arksidorna.
+2539	Skrivna sidor: {0} ({1} av {2}).
+2540	Spara diagnostik…
+2541	Spara rapport…
+2542	Skrivna ark: {0} ({1} av {2}).
+2543	Profil {0}. Sidor: {1}, ark: {2} (arksidor: {3}).
+2544	Förkontroll av utskrift
+2545	Varning: {0}
+2546	Verklig storlek förutsätter att skärmen anger sin upplösning korrekt.
+2547	baksida
+2548	Layouten har anmärkningar: {0}.
+2549	Falsade ark behöver båda sidorna, men profilen skriver bara ut en sida.
+2550	framsida
+2551	Utskriften har inga sidor.
+2552	Skrivarmarginalerna lämnar ingen utskrivbar yta på arket.
+2553	Skrivarmarginalerna, skrivarförskjutningen och skärmärkena lämnar inget utrymme för sidorna på det här arket. Välj ett större ark eller mindre marginaler.
+2554	Marginalerna lämnar ingen yta för texten.
+2555	Skrivarförskjutningen flyttar sidorna och deras utfall in i arkets skrivarmarginal: med förskjutningen behöver sidorna {0} × {1} mm, men den utskrivbara ytan är {2} × {3} mm. Minska förskjutningen eller skrivarmarginalerna, eller anpassa sidorna till arket; i verklig storlek skalas inget.
+2556	Sida {0} av {1}
+2557	En sida med sitt utfall når utanför arkets utskrivbara yta.
+2558	Arket rymmer inte sidorna i deras egen storlek: sidorna på en arksida behöver {0} × {1} mm med utfall, men arkets utskrivbara yta är {2} × {3} mm. Välj ett större ark, färre sidor per arksida, smalare skrivarmarginaler eller mindre utfall, eller anpassa sidorna till arket; i verklig storlek skalas inget.
+2559	Förbereder förhandsgranskningen…
+2560	{0} %
+2561	Arksidorna kan inte visas: sidorna på en arksida behöver {0} × {1} mm med utfall, men arket kan skriva ut {2} × {3} mm.
+2562	Ark {0} av {1}, {2}
+2563	Ett falsark på {0} sidor kan inte bestå av hela falsade ark med fyra sidor vardera. Välj en multipel av fyra.
+2564	Texten når in i den kant som skrivaren inte kan skriva ut, om sidorna skrivs ut på papper i sin egen storlek. Välj bredare marginaler eller ett större ark.
+2565	Förskjutningen av udda/jämna sidor flyttar textytan utanför sidans kant.
+2566	Utskriftens sidor
+2567	Delvis förhandsgranskning · Förbereder hela boken…
+2568	{0}, inte i utdata
+2569	uppdaterar…
+2570	utdata: sidorna {0}
+2571	utdata: arken {0}
+2572	utdata: den här sidan
+2573	utdata: det här arket
+2574	Bokprofil
+2575	Importera metadata från OPF-fil…
+2576	Metadata för utskrift importerade från {0}: {1}.
+2577	Utskriften kan inte använda värdet för: {0}.
+2578	Justering
+2579	Fyll i saknad alternativtext från bildens metadata
+2580	Baksidans förskjutning i sidled
+2581	Skrivarkalibrering av baksidan: skriv ut ett testark, mät hur långt baksidan avviker från framsidan och ange det motsatta avståndet. Positiva värden flyttar åt höger och nedåt så som baksidan skrivs ut.
+2582	Baksidans förskjutning nedåt
+2583	Bindkant
+2584	Infoga tom rad mellan stycken
+2585	Tomradens höjd
+2586	Ta bort överflödiga tomma stycken
+2587	Utfall
+2588	Infoga brytningar före (XPath)
+2589	Bläddra…
+2590	Välj en fil för {0}
+2591	Kapitelavskiljare
+2592	Identifiera kapitel (XPath)
+2593	Spaltavstånd
+2594	Spalter
+2595	I utskriften: en tom rad på {0} em mellan stycken
+2596	I utskriften: bokens egen radhöjd, {0} × teckenstorleken
+2597	I utskriften: raderna exakt {0} pt isär
+2598	I utskriften: radhöjd {0} × teckenstorleken, höjd till minimivärdet
+2599	I utskriften: inget avstånd mellan stycken
+2600	I utskriften: radhöjd {0} × teckenstorleken
+2601	Kortformsdeklarationer i boken som behåller sin färg, eftersom utskriften inte delar upp dem: {0}
+2602	Radhöjder i boken som inte jämförts med minimivärdet, eftersom de inte är relativa till teckenstorleken: {0}
+2603	Radhöjder i bokens egna regler och stilar som höjts till minimivärdet: {0}; boken behåller dem
+2604	I utskriften: avståndet före och efter varje stycke
+2605	Stilattribut i boken som utskriften utelämnar: {0}; boken behåller dem
+2606	Används inte i utskriften när {0} är på
+2607	Kopior
+2608	Behåll omslagets proportioner
+2609	Anpassar ersättningsbilden till textytan med bevarade proportioner; när inställningen är av fyller bilden ytan. Bokens egen omslagssida skrivs ut med bokens formatering.
+2610	Ersättningsbild för omslag
+2611	En PNG-, JPEG-, GIF- eller WebP-fil på den här datorn som bara används i utskriften: profilen sparar dess sökväg, och bilden kopieras varken till projektet eller till EPUB-filen. Bokomslag i arbetsytan Publicering ändrar bokens eget omslag.
+2612	Omslag
+2613	Krypning per ark
+2614	Skär- och falsmärken
+2615	Markera länkar i förhandsgranskning
+2616	Behåll konverteringens mellansteg
+2617	Okomprimerad PDF
+2618	Reparera OCR-bindestreck vid radslut
+2619	Fogar ihop ord som delats med bindestreck vid radslut.
+2620	Identifiera oformaterade rubriker
+2621	Använd dokumentets @page-marginaler
+2622	Bokens egna @page-marginaler gäller först; profilens marginaler används som reserv.
+2623	Dubbelsidigt
+2624	Bädda in alla använda teckensnitt
+2625	Bädda in angiven teckensnittsfamilj
+2626	Teckensnittets licens avgör om det får bäddas in.
+2627	Källans teckenkodning
+2628	Används när en källa importeras; text i en öppen EPUB avkodas aldrig på nytt.
+2629	Ersätt indrag av entiteter med CSS
+2630	Exakt radhöjd (0 = automatisk)
+2631	Dela upp CSS-kortformer i mellanutdata
+2632	Extra CSS (endast utskrift)
+2633	Gäller bara de utskrivna sidorna; bokens stilmallar ändras inte.
+2634	Ta bort upprepade falska marginaler
+2635	Generisk standardfamilj
+2636	Filtrera bort färger
+2637	Filtrera bort flytande element
+2638	Filtrera bort teckensnitt
+2639	Filtrera bort marginaler
+2640	Filtrera bort utfyllnad
+2641	Brödtextens teckensnitt
+2642	Teckensnittets ligaturer
+2643	Förinställd sidfot
+2644	Sidfotens avstånd
+2645	Sidfotsmall
+2646	Fotnotsnumrering
+2647	Fotnoter
+2648	Noternas rubrik
+2649	Framsidans förskjutning i sidled
+2650	Skrivarkalibrering: flyttar framsidan på varje ark när det skrivs ut, för att uppväga var skrivaren placerar den. Positiva värden flyttar åt höger och nedåt.
+2651	Framsidans förskjutning nedåt
+2652	Romerska siffror i inledningen
+2653	Sidor i bredd
+2654	Används vid utskjutning med N sidor: hur många sidor som står bredvid varandra på varje arksida.
+2655	Sidor på höjden
+2656	Används vid utskjutning med N sidor: hur många rader med sidor som står på varje arksida.
+2657	Bindmarginal
+2658	Bindmarginalens placering
+2659	Överst lägger till bindmarginalen till den övre marginalen på varje sida, för en bok eller ett block som binds längs överkanten.
+2660	Skrivarens minsta marginal
+2661	Förinställt sidhuvud
+2662	Sidhuvudets avstånd
+2663	Sidhuvudsmall
+2664	Aktivera heuristisk bearbetning
+2665	Språkanpassad avstavning
+2666	Utskjutning
+2667	Förstaradsindrag
+2668	Registrets rubrik
+2669	Rubriken för ett tryckt register som saknar eget registeravsnitt i boken och står efter det sista dokumentet. Ett register i bokens avsnitt behåller avsnittets rubrik. Om inget anges är rubriken ordet för register på utdataspråket. Ett tomt värde ger ingen rubrik.
+2670	{0} från bokens CSS
+2671	standard {0}
+2672	{0} från utenheten
+2673	Profil för indataenhet
+2674	Hur källans enhetsberoende måttenheter tolkas.
+2675	Känn igen kursivmönster
+2676	Behåll Unicode-ligaturer
+2677	Håll rubriker med nästa stycke
+2678	Håll ihop stycken
+2679	Radavstånd
+2680	Linjärisera layouttabeller
+2681	Datatabeller plattas aldrig till utan ett uttryckligt val.
+2682	Bryt långa ord
+2683	Förinställda marginaler
+2684	Förinställningarna är konventioner, inte pappersstandarder. Om du redigerar en kant blir marginalerna anpassade. Bindmarginalen läggs till innerkanten, eller till överkanten om dess placering anger det.
+2685	Ersätt författare
+2686	Tomt ärver bokens metadata.
+2687	Ersätt författarens sorteringsform
+2688	Tomt ärver bokens metadata.
+2689	Ersätt beskrivning
+2690	Tomt ärver bokens metadata.
+2691	Ersätt ISBN
+2692	Tomt ärver bokens metadata.
+2693	Ersätt språk
+2694	Tomt ärver bokens metadata. Anger språket för PDF:en och för den skapade titelsidan; bokens text sätts och avstavas på sitt eget språk.
+2695	Infoga metadatasida
+2696	Ersätt producent
+2697	Tomt ärver bokens metadata.
+2698	Ersätt utgivningsdatum
+2699	Tomt ärver bokens metadata. Ett datum som 2026-05-01, 2026-05 eller 2026, som PDF:en anger som datum då den skapades.
+2700	Ersätt utgivare

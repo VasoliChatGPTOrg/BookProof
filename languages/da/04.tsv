@@ -1,0 +1,300 @@
+901	{0} er det eneste dokument i læserækkefølgen.
+902	Pakkedokumentet har intet {0}-element.
+903	Navigationsdokumentet blev ændret, før sidelisten blev anvendt; åbn sidelisten igen.
+904	Navigationen page-list har ingen ordnet liste at redigere.
+905	Navigationsdokumentet blev ændret, før indholdsfortegnelsen blev anvendt. Åbn Indhold igen.
+906	Denne EPUB har intet EPUB 3-navigationsdokument at redigere.
+907	Skriv en identifikator; en EPUB skal have en.
+908	Skriv en titel; en EPUB skal have en.
+909	”{0}” er ikke et gyldigt XML-ID.
+910	ID'et {0} bruges af mere end én post.
+911	{0} kan ikke anvendes: {1}
+912	”{0}” er ikke en medietype.
+913	Kun en XHTML-post kan være navigationsdokument.
+914	Kun én post kan være navigationsdokument.
+915	{0} har ikke en enkelt værdi, der kan redigeres, og bevares uændret.
+916	{0} må ikke være tom; BookProof bevarer eksisterende metadata i stedet for at fjerne dem.
+917	{0} indeholder tegn, som XML ikke kan rumme.
+918	Kun PNG-, JPEG-, GIF- og WebP-billeder og TrueType-, OpenType-, WOFF- og WOFF2-skrifttyper kan erstattes; {0} er {1}.
+919	Filen {0} har intet element med ID'et ”{1}”.
+920	Filen {0} er ikke i bogen.
+921	Manifestet angiver ikke denne fil.
+922	Posten {0} i læserækkefølgen er ikke et læsbart XHTML-dokument.
+923	Læserækkefølgen nævner posten ”{0}”, som manifestet ikke angiver.
+924	Læserækkefølgen angiver {0} mere end én gang.
+925	Den aktive valideringsprofil tillader ikke metadata af typen {0}.
+926	Pakken blev ændret, før redigeringen af manifestet blev anvendt; åbn manifestet igen.
+927	Pakkens metadata blev ændret, før redigeringen blev anvendt. Åbn Metadata igen.
+928	Pakkedokumentet har intet metadata-element.
+929	En erstatning må ikke overskride grænsen for ressourcer på 64 MiB.
+930	Erstatningen er {0}, men {1} er {2}. Vælg en fil i samme format, så referencerne og manifestposten stadig passer.
+931	Erstatningen har samme byte som {0}; intet blev ændret.
+932	Vælg et PNG-, JPEG-, GIF- eller WebP-billede eller en TrueType-, OpenType-, WOFF- eller WOFF2-skrifttype som erstatning.
+933	Revisionen blev ændret, før {0} blev erstattet. Vælg erstatningen igen.
+934	Tilføj post
+935	Tilføj side
+936	Anvend
+937	Anvend manifest
+938	Anvend metadata
+939	Anvend sideliste
+940	Anvend indhold
+941	Indholdet er flyttet til {0} med sine links. Fortryd flytter det tilbage.
+942	Det valgte billede får EPUB-egenskaben for omslag; dets andre anvendelser i teksten og dets byte er uændrede.
+943	Omslagsbillede
+944	Bogen angiver intet omslagsbillede.
+945	Bogens metadata
+946	Opbyg fra sidemærker
+947	Betegnelse
+948	Post {0}: {1}
+949	Mål
+950	(ingen betegnelse)
+951	{0}, niveau {1}, {2}. {3}
+952	{0} · før den forrige post i læserækkefølgen
+953	{0}
+954	{0} · læserækkefølge {1}
+955	Aktuelt omslag: {0}
+956	Titel
+957	Indholdet af {0} er tilføjet i slutningen af {1}, og alle links til det følger med. Fortryd skiller dem ad igen.
+958	Rediger indholdsfortegnelsen
+959	Filnavn
+960	Brug bogstaver, cifre, bindestreger, understregninger og punktummer. En omdøbt fil bliver i sin mappe og beholder sit filtypenavn, og alle links til den opdateres i samme trin.
+961	Importer billedfil…
+962	Ryk ind
+963	Rediger ID'er, medietyper og egenskaber. Et ændret ID erstattes i læserækkefølgen og i pakkens andre referencer; omdøb en ressource for at ændre dens href.
+964	ID
+965	Medietype
+966	Egenskaber
+967	Poster: {0}; med problemer: {1}.
+968	Flet det valgte dokument med det næste
+969	Flet med næste dokument
+970	Forfatter
+971	Ændrede værdier skrives i pakken som ét trin, der kan fortrydes. Alle andre metadataelementer, attributter og præciseringer bevares, og intet fjernes.
+972	Identifikator
+973	Bevaret uændret: {0}
+974	Sprog (BCP 47)
+975	Titel
+976	Flyt til næste dokument
+977	Flyt til forrige dokument
+978	Flyt ned
+979	Flyt op
+980	Flyt de valgte blokke til det næste dokument
+981	Flyt de valgte blokke til det forrige dokument
+982	Andre metadata
+983	Ryk ud
+984	Hver række nævner en trykt side én gang og linker til dens sidemærke i læserækkefølgen. Indholdsfortegnelsen og dokumenternes rækkefølge ændres ikke.
+985	Sidebetegnelse
+986	Sider: {0}; med problemer: {1}.
+987	Link til sidemærke
+988	Fjern
+989	Fjern
+990	Bogomslag
+991	Generer indhold
+992	Manifest
+993	Sideliste
+994	Del før denne blok
+995	Del {0} før den valgte blok til et nyt dokument
+996	Dokumentets blokke
+997	brudte links: {0}
+998	Kladden til {0} har en fejl. Dens seneste gyldige tekst vises.
+999	Pakkens kladde kan ikke læses, så den anvendte struktur vises: {0}
+1000	sprog {0}
+1001	{0} i {1}
+1002	Filens links
+1003	Næste problem
+1004	Vælg et dokument for at se dets blokke.
+1005	Bogen har ingen indholdsfortegnelse.
+1006	Ingen links forbinder denne fil med en anden.
+1007	uden for den lineære læserækkefølge
+1008	{0} er åbnet.
+1009	Strukturoversigt
+1010	Indholdsfortegnelse
+1011	Rediger manifest
+1012	Revisionen har ingen strukturnoder.
+1013	Gå til
+1014	Filer (manifest)
+1015	{0} – problem: {1}
+1016	Læserækkefølge (spine)
+1017	{0}. {1}
+1018	Indholdsposter: {0}; dokumenter i læserækkefølgen: {1}; filer: {2}; problemer: {3}.
+1019	Struktur
+1020	{0} er ændret, siden det blev læst, så intet blev åbnet.
+1021	Læser bogens struktur…
+1022	titel ”{0}”
+1023	Bruges af {0} ({1})
+1024	Bruger {0} ({1})
+1025	Indholdsfortegnelse
+1026	Hver post linker til et dokument i læserækkefølgen eller en af dets overskrifter. En post må højst ligge ét niveau dybere end posten før den, og poster, der ligger før den forrige i læserækkefølgen, markeres. Kun toc-listen skrives om, som ét trin, der kan fortrydes.
+1027	Medtag overskrifter
+1028	Posterne kommer fra overskrifterne i læserækkefølgen og åbnes til gennemgang i editoren til indholdsfortegnelsen. Eksisterende posters betegnelser og gyldige manuelle poster bevares; intet skrives, før du anvender det.
+1029	Overskrift 1 til {0}
+1030	Brug som omslag
+1031	›
+1032	Flere elementer: {0}
+1033	Vælg {0}
+1034	Anvend eller kassér navigationsdokumentets kladde, før du redigerer indholdsfortegnelsen.
+1035	Omslaget er nu {0}.
+1036	Revisionen blev ændret, mens du valgte omslag; vælg det igen.
+1037	Omslaget kunne ikke ændres.
+1038	Manifestet er opdateret. Ændrede poster: {0}.
+1039	Manifestet kunne ikke ændres.
+1040	Manifestet er uændret.
+1041	Metadata
+1042	Metadata er ændret. Fortryd ophæver ændringen, og Gem bevarer den i projektet.
+1043	Metadata kunne ikke ændres: {0}
+1044	Metadata er uændrede.
+1045	Åbn en revision i EPUB-format med et navigationsdokument for at redigere dens indholdsfortegnelse.
+1046	Sidelisten er anvendt. Sider: {0}.
+1047	Sidelisten kunne ikke ændres.
+1048	Sidelisten er uændret.
+1049	Indholdsfortegnelsen er ændret. Fortryd ophæver ændringen, og Gem bevarer den i projektet.
+1050	Indholdsfortegnelsen kunne ikke ændres: {0}
+1051	Indholdsfortegnelsen er uændret.
+1052	{0} Overskrifter uden ID, der blev sprunget over: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nAnvendte byte: {5:N0}\n\n{6}
+1054	Kun PNG-, JPEG-, GIF- og WebP-billeder og TrueType-, OpenType-, WOFF- og WOFF2-skrifttyper kan erstattes.
+1055	Originalens ressourcer er skrivebeskyttede.
+1056	Erstat {0}
+1057	Erstat bevarer stien, referencerne og manifestposten; Fortryd gendanner de tidligere byte.
+1058	Ressourcen kunne ikke erstattes: {0}
+1059	{0} · {1} · ressourcens metadata vises i Inspektør
+1060	{0} er erstattet (byte: {1:N0}); sti, referencer og manifestpost er uændrede. Fortryd gendanner de tidligere byte.
+1061	Vælg et billede eller en skrifttype i revisionen under Bog for at erstatte det.
+1062	Tilføj dokument
+1063	Find referencer
+1064	Flyt frem i læserækkefølgen
+1065	Flyt tilbage i læserækkefølgen
+1066	Fjern fil
+1067	Omdøb fil
+1068	{0} er tilføjet. Fortryd fjerner det igen.
+1069	{0} er flyttet i læserækkefølgen. Fortryd flytter det tilbage.
+1070	Filhandlingen blev ikke anvendt: {0}
+1071	{0} er fjernet med sin manifestpost. Fortryd gendanner den.
+1072	{0} er omdøbt til {1} sammen med alle links til den. Fortryd gendanner det gamle navn.
+1073	Nyt dokument
+1074	Del {0} ved tekstmarkøren til et nyt dokument
+1075	{0} er delt; resten fortsætter i {1}, der følger efter i læserækkefølgen, og links til flyttede ID'er følger med.
+1076	Kildeteksten eller tekstmarkøren blev ændret, mens det nye dokument fik navn; intet blev delt.
+1077	Erstat det valgte billede eller den valgte skrifttype
+1078	Åbn en revision i EPUB-format for at redigere pakkens metadata.
+1079	Anvend eller kassér pakkedokumentets kladde, før du redigerer metadata.
+1080	Rediger bogens metadata
+1081	Tilføj et dokument efter det valgte
+1082	Omdøb den valgte fil
+1083	Fjern den valgte fil
+1084	Flyt det valgte dokument frem
+1085	Flyt det valgte dokument tilbage
+1086	Åbn en revision i EPUB-format for at tilføje, omdøbe, fjerne eller flytte dens filer.
+1087	Vælg først en fil i revisionen under Bog.
+1088	Afdelingsskift
+1089	Find referencer til den valgte fil
+1090	Fundene angiver, hvad der mangler, og hvor; ingen beskrivelse bliver opfundet. Kontrasten kontrolleres for de farver, som bogen angiver; tekst uden farve regnes for sort, en side for hvid. Kontroller selv tekst hen over billeder og i gennemsigtige farver.
+1091	Tilgængelighedskontrol – fejl: {0}, advarsler: {1}.
+1092	Gentaget overskrift på samme niveau
+1093	Tom overskrift
+1094	{0} · {1} · {2} · {3}
+1095	Billede uden alternativ tekst
+1096	Link uden tekst
+1097	Tekst med for lav kontrast
+1098	Pakken angiver ikke bogens sprog
+1099	Dokumentet angiver ikke noget sprog
+1100	Overskrift springer et niveau over
+1101	SVG uden titel eller betegnelse
+1102	Tabel uden overskriftsceller
+1103	Alle kategorier
+1104	Alle alvorligheder
+1105	Tillad style-attributter på elementer
+1106	Tillad kontrollerede genererede stilklasser
+1107	Attributter
+1108	Klasser
+1109	CSS-egenskaber
+1110	Elementer
+1111	Metadata
+1112	Metadataegenskaber
+1113	Anvend profil
+1114	Bloker eksport, så længe valideringen melder om fejl
+1115	Anvendt revision
+1116	Anvendt revision + semantisk kontrol mod originalen
+1117	Detaljer
+1118	Analysen af kladden mislykkedes. {0}
+1119	Kladdevisning · ændringer: {0} · fejl: {1} · advarsler: {2}
+1120	Kladdevisning · fejl: {0} · advarsler: {1}
+1121	Fejl
+1122	Fejl
+1123	Filtrer valideringsproblemer efter kategori
+1124	Filtrer valideringsproblemer efter alvorlighed
+1125	Aktuel
+1126	Forældet
+1127	Kategori
+1128	Alvorlighed
+1129	Status
+1130	 · BookProofs interne kontrol · EPUBCheck er ikke kørt
+1131	Ingen tilgængelighedsfund i bogens XHTML.
+1132	Ingen revision er valideret.
+1133	Ingen revision er valideret
+1134	Åbn en revision for at validere den.
+1135	Åbn kildeteksten til det valgte problem
+1136	Åbn kildetekst
+1137	”{0}” i {1} indeholder mellemrum; skriv ét navn pr. linje.
+1138	Revisionen er ikke valideret endnu.
+1139	Tilgængelighedskontrol
+1140	Søg i problemer
+1141	Filtrer tabellen efter fundets tekst, regel, alvorlighed, kategori, status eller sted i kildeteksten.
+1142	Forslag
+1143	Forslag
+1144	{0}. Aktivér for at validere anvendt indhold og åbne Validering. Ventende kladder bevares og indgår ikke i kontrollen.
+1145	{0} · fund for hele bogen
+1146	{0} · projektversion {1} · fejl: {2} · advarsler: {3}
+1147	Fejl: {0} · advarsler: {1}
+1148	Kladder er ikke valideret · seneste kontrol af anvendt indhold: {0}
+1149	Kladder ikke valideret
+1150	Validering mislykkedes
+1151	Validering mislykkedes · resultater er ikke tilgængelige · {0}
+1152	Validering mislykkedes · resultater er ikke tilgængelige
+1153	CSS
+1154	Links og ID'er
+1155	Opmærkning
+1156	Noter
+1157	Kontrol mod originalen
+1158	Andet
+1159	Pakke
+1160	Sider
+1161	 · Kladder er ikke valideret (ventende: {0}, ugyldige: {1})
+1162	Validering: ingen revision
+1163	Validering afventer
+1164	 · Kladder er ikke valideret (ventende: {0})
+1165	Fejl: {0} · advarsler: {1} · forslag: {2}
+1166	Valideringsproblemer
+1167	Fejl, advarsler og forslag til anvendt indhold. Tryk på Enter, eller dobbeltklik for at åbne den kontrollerede kildetekst. Ventende kladder bevares.
+1168	Valideringsprofil
+1169	Validering og eksport kontrollerer revisionen mod denne profil. Når en ændring anvendes, registreres den i projektet og gemmes med det; ét navn pr. linje.
+1170	Regel: {0}
+1171	Validering forældet
+1172	 · Forældede resultater; kør Validering
+1173	Forældede resultater · kør Validering
+1174	Tillad klasser fra uændrede stilark, som BookProof har genereret til navngivne stile og direkte formatering. Deres erklæringer skal bruge de CSS-egenskaber, som denne profil tillader. Et klassepræfiks alene giver ikke godkendelse.
+1175	Advarsel
+1176	Advarsler
+1177	Bogen er ændret efter kontrollen; kør den igen.
+1178	Valideringsproblemet kunne ikke åbnes: {0}
+1179	Dette fund gælder hele bogen og har ikke ét bestemt sted i kildeteksten. Gennemgå dets regel og detaljer.
+1180	Valideringsproblemet er forældet; kør Validering, og vælg det aktuelle fund.
+1181	Den validerede kildetekst er ændret; kør Validering, før du går til dette fund.
+1182	Der er intet øjebliksbillede af valideringen. Kør Validering først.
+1183	 · kladder udeladt
+1184	 · forældede resultater er markeret
+1185	Valideringsrapporten er eksporteret som HTML
+1186	Valideringsrapporten er eksporteret som JSON · {0} · kontrolleret projektversion {1}{2}{3}
+1187	Den validerede kildetekst eller resultatet blev ændret, mens du valgte destination. Eksporter rapporten igen.
+1188	Valideringsrapporten er eksporteret som tekst
+1189	{0} {1}. Ingen filer blev skrevet.
+1190	{0} {1}. Ingen filer blev skrevet; alle kladder venter stadig.
+1191	{0} Gennemgå det valgte valideringsproblem, der gælder hele bogen. Ingen filer blev skrevet.
+1192	Kladden blev ændret, mens fejlen blev åbnet. Prøv Gem eller Eksporter igen med den aktuelle kildetekst.
+1193	Eksporter valideringsrapport som HTML
+1194	Eksporter valideringsrapport som tekst
+1195	Eksporter øjebliksbilledet af valideringen som JSON; omfang, version, steder, forældelse og udeladte kladder fremgår tydeligt. Kladder anvendes ikke, og projektet gemmes ikke.
+1196	Rapporten kunne ikke eksporteres: {0} Prøv igen, når du er klar.
+1197	Eksporter valideringsrapport som JSON
+1198	Vælg en JSON-, HTML- eller tekstfil som destination for valideringsrapporten.
+1199	Rapporten skal have en anden sti end originalen, revisionen, PDF-filen og projektfilen.
+1200	Alvorlighed|Regel|Sted|Meddelelse|Detaljer

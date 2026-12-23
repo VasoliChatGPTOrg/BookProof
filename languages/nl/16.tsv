@@ -1,0 +1,300 @@
+4501	Weergave
+4502	Paginamarkeringen
+4503	Er zijn geen gewijzigde concepten.
+4504	Export geblokkeerd door validatiefouten. Open Validatie om de vastgelegde revisie te beoordelen.
+4505	Validatie mislukt. Voer Validatie uit nadat u het profiel of de invoer hebt gecorrigeerd: {0}
+4506	Weergave
+4507	Wacht tot het huidige bestand is geschreven.
+4508	Wacht tot de EPUB-export is voltooid.
+4509	Wacht tot het project is opgeslagen.
+4510	Wacht tot de rapportexport is voltooid.
+4511	Wacht tot de export van de stijlbibliotheek is voltooid.
+4512	Deze editie bevat die werkruimte niet.
+4513	Het project is gewijzigd terwijl de bevestiging open was. Herhaal de bewerking.
+4514	Automatische paneelindeling
+4515	Automatische paneelindeling hersteld · gebruik Panelen of Opdrachten zoeken om een hulpmiddel weer te geven
+4516	Bronkolommen gelijk verdelen
+4517	Paneel Boekverkenner
+4518	Boekoverzicht vernieuwd op basis van huidige concepten
+4519	Paneel Wijzigingen
+4520	Lint samenvouwen of uitvouwen
+4521	Vergelijkingsmodus
+4522	Paneel Correctie
+4523	Actief concept verwerpen
+4524	Hulpmiddelen van werkruimte plaatsen loskoppelen vastmaken of verbergen
+4525	Bewerkingsmodus
+4526	Paneel Zoeken in EPUB
+4527	Naar fout die Opslaan of Exporteren blokkeert
+4528	Inspector verbergen
+4529	Paneel Inspector
+4530	Opgeslagen indeling van werkruimte Vergelijken laden
+4531	Opgeslagen indeling van werkruimte Bewerken laden
+4532	Opgeslagen indeling van werkruimte PDF drievoudig laden
+4533	Geen actieve conceptbewerking om opnieuw uit te voeren; pas concepten toe of verwerp ze voordat u een vastgelegde transactie opnieuw uitvoert.
+4534	Geen actieve conceptbewerking om ongedaan te maken; pas concepten toe of verwerp ze voordat u een vastgelegde transactie ongedaan maakt.
+4535	Open een boekbron voordat u een werkruimte-indeling gebruikt of opslaat.
+4536	Open een EPUB om de indeling Bewerken te gebruiken.
+4537	Open bronnen voor origineel, revisie en PDF voor de indeling PDF drievoudig.
+4538	Paneel PDF-uitlijning
+4539	Actief concept of vastgelegde transactie opnieuw uitvoeren
+4540	Boekoverzicht vernieuwen
+4541	Huidige werkruimte-indeling op standaard terugzetten
+4542	Bronkolommen met toetsenbord aanpassen
+4543	Huidige EPUB-bron verwijderen
+4544	Originele OCR-bron verwijderen
+4545	Huidige werkruimte-indeling in dit project opslaan
+4546	Geef eerst ten minste twee bronkolommen weer.
+4547	Het actieve boekbestand heeft geen concept om te verwerpen.
+4548	Drievoudige PDF-vergelijking
+4549	Tweevoudige vergelijking
+4550	Actief concept of vastgelegde transactie ongedaan maken
+4551	Paneel Validatie
+4552	Standaardindeling {0} hersteld · opgeslagen indelingen behouden
+4553	 (standaard)
+4554	Indeling {0}{1} geladen · concepten en leesposities behouden
+4555	Indeling {0} in dit project bewaard · sla het project op om die te behouden
+4556	Indeling “{0}” geladen; concepten en leesposities behouden
+4557	 (opgeslagen)
+4558	De indelingen konden niet naar uw voorkeuren worden geschreven; er is niets gewijzigd
+4559	Indeling “{0}” is niet meer opgeslagen
+4560	Indeling “{0}” opgeslagen met uw voorkeuren
+4561	Opgeslagen indelingen bijgewerkt: {0}
+4562	Eigen werkruimten bijgewerkt: {0}
+4563	Het bestand wordt vóór het sluiten nog geschreven…
+4564	Er wordt een bestand geschreven. Nieuwe bewerkingen zijn nog niet opgeslagen.
+4565	Wacht tot de documentwijziging is voltooid.
+4566	Overzicht vernieuwen
+4567	Uit het project verwijderd: {0}; sla op om de wijziging te behouden.
+4568	Het origineel verdwijnt met de paginakalibratie uit het project, en de vergelijking en de beoordeelde beslissingen gelden niet meer. De revisie en het originele bestand op schijf blijven ongewijzigd.
+4569	De revisie verdwijnt met de bewerkingsgeschiedenis uit het project, en de vergelijking en de beoordeelde beslissingen gelden niet meer. Het origineel en het EPUB-bestand op schijf blijven ongewijzigd; exporteer of sla eerst op om bewerkingen te behouden.
+4570	Niet-toegepaste revisieconcepten die worden verworpen: {0}.
+4571	Wacht tot het bestand is geschreven voordat u een boek vervangt.
+4572	EPUB bewerken · lokale verwerking
+4573	Toepassingsmenu
+4574	Sla eerst een project op of open er een.
+4575	De geschiedenis is gewijzigd terwijl het overzicht ervan open was. Open het opnieuw voordat u een stap kiest.
+4576	De herstelversie is beschadigd en kan niet worden hersteld.
+4577	Licht thema
+4578	Donker thema
+4579	Grafiet
+4580	Warm licht
+4581	Systeemthema
+4582	Donker documentpapier in-/uitschakelen
+4583	Interfacetaal: Systeem
+4584	Interfacetaal: English
+4585	Interfacetaal: Srpski (latinica)
+4586	Interfacetaal: Српски (ћирилица)
+4587	{0}: conceptbewerking {1} · gedeelde geschiedenis van Code/Ontwerp · vastgelegd boek ongewijzigd
+4588	Opnieuw uitgevoerd
+4589	Ongedaan gemaakt
+4590	Lint samenvouwen
+4591	{0} ({1})
+4592	Lint uitvouwen
+4593	Kan {0} niet voltooien: {1}
+4594	Een onverwachte fout heeft {0} onderbroken. Een diagnostisch rapport is opgeslagen in {1}.
+4595	Een onverwachte fout heeft {0} onderbroken. Het diagnostische rapport kon niet worden opgeslagen.
+4596	Indeling resetten
+4597	Indelingen beheren…
+4598	Werkruimten beheren…
+4599	Huidige indeling opslaan…
+4600	Werkruimte importeren…
+4601	Werkruimte exporteren…
+4602	Werkruimte en lint aanpassen…
+4603	De concepten zijn gewijzigd terwijl de lijst open was. Open die opnieuw voordat u een actie kiest.
+4604	Lopende bewerkingen annuleren
+4605	Lopende bewerkingen geannuleerd · de werkruimte behoudt de getoonde resultaten
+4606	{0} (+{1})
+4607	Licenties en kennisgevingen van BookProof
+4608	Mijn werkruimte
+4609	Werkruimte {0} geëxporteerd naar {1}.
+4610	Die werkruimte wordt niet meer bewaard.
+4611	Vergelijken
+4612	Kopiëren
+4613	Knippen
+4614	EPUB
+4615	Bewerken
+4616	Bestand
+4617	Alles selecteren
+4618	Bron
+4619	Werkruimte
+4620	Interfacetaal kiezen…
+4621	Zoek op eigen of Engelse naam
+4622	Systeem ({0})
+4623	{0} · toont de interface in {1}, niet in een eigen vertaling
+4624	{0} · dit apparaat heeft geen lettertype voor dit schrift
+4625	Geen beschikbare taal heeft deze naam.
+4626	De wijziging geldt direct. Het boek, de taal ervan en uw concepten blijven zoals ze zijn.
+4627	De koppeling “{0}” noemt een boekbestand of fragment dat niet in het boek voorkomt.
+4628	Verbroken koppeling
+4629	Kan de exacte brontag niet vinden; het opschonen is geannuleerd.
+4630	Kies een XHTML-element of het huidige XHTML-document.
+4631	Kies Tag, Overnemen of Onbekende taal.
+4632	Opschonen zou de tekstinhoud wijzigen; de bron is behouden.
+4633	CSS-lint
+4634	De ID “{0}” wordt al gebruikt in dit document.
+4635	Dubbele ID
+4636	De CSS kon niet veilig worden opgemaakt. De bron is behouden.
+4637	Opmaken zou de XML-inhoud wijzigen; de bron is behouden.
+4638	Taal overnemen
+4639	Voor het bewerken van de taal is één hoofdelement van het XHTML-document nodig.
+4640	{0} op bronpositie {1}
+4641	Selecteer tekst binnen één ondersteunde alinea. Houd bestaande paginamarkeringen, nootkoppelingen en volledige elementen met een ID buiten het te vervangen bereik.
+4642	Leeg class-attribuut verwijderen (attribuutselectors kunnen veranderen)
+4643	Herhaalde klassenamen verwijderen (selectors op exacte waarde kunnen veranderen)
+4644	{0} wijzigen in {1} (semantische nadruk; CSS-selectors kunnen veranderen)
+4645	Taal instellen
+4646	Tagattributen opmaken
+4647	Het actieve profiel staat niet beide taalattributen op dit element toe. Met Overnemen kunt u bestaande taalattributen verwijderen.
+4648	Het doel voor de documenttaal is verouderd.
+4649	Het taaldoel is niet meer beschikbaar.
+4650	De bron is gewijzigd. Open het taaldialoogvenster opnieuw voor het huidige doel.
+4651	Onbekende CSS-eigenschap “{0}”.
+4652	Attribuut dat het actieve profiel toestaat; voer de waarde zelf in
+4653	Attribuutnaam
+4654	Waarde van {0}
+4655	Klasse uit het actieve profiel, het boek of het stijlblad
+4656	Sluittag
+4657	At-regel
+4658	CSS-at-regel; vul de aanhef en het blok zelf aan
+4659	Element dat het actieve profiel toestaat
+4660	ID die in het boek wordt gebruikt
+4661	CSS-eigenschap
+4662	CSS-eigenschap of aangepaste eigenschap; voer de waarde zelf in
+4663	Lokaal boekbestand
+4664	Selector
+4665	Trefwoord dat deze eigenschap accepteert
+4666	Aangepaste eigenschap
+4667	Aangepaste eigenschap uit de stijlbladen van het boek
+4668	XHTML-tagnaam; vul de rest van de tagsyntaxis zelf aan
+4669	Elementnaam
+4670	ID in het huidige boekbestand
+4671	Lokaal EPUB-bestand of fragment als doel
+4672	Ongebruikte ID in het huidige boekbestand
+4673	Attribuut dat deze indeling voor het element definieert; voer de waarde zelf in
+4674	Element dat deze indeling hier toestaat; vul de rest van de tagsyntaxis zelf aan
+4675	Waarde die deze indeling voor het attribuut definieert
+4676	CSS-blok
+4677	Attribuut toevoegen
+4678	Geldt voor dit doel en de onderliggende elementen in dit bestand. De taal van het EPUB-pakket en andere bestanden blijven ongewijzigd.
+4679	Attributen toepassen
+4680	Taal op doel toepassen
+4681	Op doel toepassen
+4682	Wijzig, verwijder of voeg attributen toe die het actieve profiel toestaat. Een gewijzigde ID wordt bijgewerkt in elke koppeling en ID-verwijzing ernaar; een ID die nog in gebruik is, kan niet worden verwijderd, en ID’s blijven uniek. Toepassen legt openstaande concepten samen met deze wijziging vast als één stap, die u met Ongedaan maken terugdraait.
+4683	Attributen van <{0}>
+4684	BCP 47-taaltag
+4685	Kies een taalinstelling.
+4686	HTML opschonen · beoordeel voordat u het concept wijzigt
+4687	b/i omzetten in semantisch strong/em
+4688	Taal van huidig HTML-document
+4689	Huidig HTML-bestand
+4690	Huidige XHTML-bron
+4691	Er zijn onvoldoende aanwijzingen om een taal voor te stellen.
+4692	{0} ({1}) · {2}
+4693	Selecteer een langere passage om een taal te herkennen.
+4694	De selectie bevat meer dan één schrift.
+4695	Redelijke zekerheid
+4696	Hoge zekerheid
+4697	Elementattributen
+4698	 #{0}
+4699	Taal van element
+4700	Element <{0}>
+4701	De bestaande lang en xml:lang spreken elkaar tegen; als u een tag toepast, krijgen beide de gekozen waarde.
+4702	Overnemen van bovenliggend element
+4703	Overgenomen XHTML-taal: {0}
+4704	Talen van inhoud
+4705	{0} · tekstbereiken: {1}
+4706	Op element gedeclareerd
+4707	De inhoud gebruikt meerdere talen.
+4708	Metadata van EPUB-pakket · {0}
+4709	{0} · Bronpositie {1} · Lengte {2} · {3}
+4710	Taalinstelling
+4711	Taaltag
+4712	Fout bij taalvalidatie
+4713	Waarde
+4714	geen gedeclareerd
+4715	Voorbeeld van HTML opschonen
+4716	Voorgestelde bewerkingen: {0} · tekstknooppunten ongewijzigd · geen elementen verwijderd of verplaatst. Class-attributen en nadruktags kunnen CSS-overeenkomsten, toegankelijkheidssemantiek en uiterlijk veranderen. Beoordeel hieronder de exacte bron. De vastgelegde EPUB blijft ongewijzigd tot Concepten toepassen.
+4717	Voorgestelde XHTML-bron
+4718	Verwijderen
+4719	Lege class-attributen verwijderen
+4720	{0} verwijderen
+4721	Herhaalde klassenamen verwijderen
+4722	Verwijder de taalattributen van dit doel en gebruik de overgenomen taal.
+4723	Talen van boek
+4724	Taal herkennen
+4725	Servisch (Cyrillisch)
+4726	Servisch (Latijns)
+4727	Stel zowel lang als xml:lang in op dit doel. Hoofdletters en kleine letters in de taaltag worden genormaliseerd.
+4728	Maak beide taalattributen leeg, zodat de taal van dit doel uitdrukkelijk als onbekend is gemarkeerd.
+4729	{0}{1} · bron {2}:{3}
+4730	Beoordeel de wijzigingen voordat u ze toepast. Lopende tekst in documenten met stijlen van de auteur en andere inhoud die gevoelig is voor witruimte blijven intact.
+4731	Opties voor bronopmaak
+4732	Lange bronregels afbreken
+4733	Inspringen met tabs
+4734	Gewenste regelbreedte in kolommen
+4735	{0} (bewerkingen: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Het actieve profiel staat hier geen taalattributen toe. Met Overnemen kunt u ze verwijderen.
+4738	onbekend
+4739	Onbekende taal (lege attributen)
+4740	Voorbeeld als concept gebruiken
+4741	Meegeleverde brongrammatica ontbreekt: {0}
+4742	Klik om een bronregel te selecteren. Met pijl-omhoog/omlaag, Page Up/Page Down, Home en End gaat u door de regels. Dit overzicht is geen kaart van gedrukte pagina’s of van de PDF.
+4743	Bronblokken samenvouwen
+4744	Geselecteerde bron kopiëren
+4745	Bronblokken uitvouwen
+4746	Samenvouwen
+4747	Naar bijbehorende XML-tag
+4748	 · alleen-lezen
+4749	Bron van boekbestand selecteren
+4750	Samenvouwen en zoeken van paren in de bron niet beschikbaar: {0}
+4751	Attributen…
+4752	Voorbeeld van HTML opschonen…
+4753	XHTML aanvullen…
+4754	Taal van huidig HTML-document…
+4755	Taal van element…
+4756	Zoeken in huidige bron…
+4757	{0} · {1}: {2}
+4758	Bronattributen opmaken
+4759	Naar regel en kolom…
+4760	Naar bijbehorend CSS-haakje
+4761	Lokale verwijzing openen
+4762	{0} · {1} · bronoverzicht · regels: {2} · cursorregel {3}
+4763	Naam van omvattend element wijzigen…
+4764	Vervangen in huidige bron…
+4765	Huidig blok samen- of uitvouwen
+4766	Omvattend inline-element opheffen
+4767	Selectie omsluiten…
+4768	 · syntaxisfout op regel {0}
+4769	Plakken
+4770	Stijl van doel overnemen
+4771	Plakmodus
+4772	Platte tekst
+4773	Voorbeeld van klembordtekst
+4774	Platte tekst gebruikt de alineastijl. Ondersteunde opmaak behoudt semantische nadruk en veilige externe koppelingen. Stijl van doel overnemen behoudt de huidige inline-stijl. Scripts, gebeurtenissen, ingesloten objecten, ID’s van het klembord en geïmporteerde CSS worden verwijderd. Plak in één alinea; bestaande paginamarkeringen, nootkoppelingen en ID’s blijven beschermd.
+4775	Ondersteunde opmaak
+4776	Naam van element wijzigen
+4777	Wijzig de naam van het element waarin de bronselectie staat. Inline-tags kunnen andere ondersteunde inline-tags worden; alinea’s en koppen kunnen andere alinea- of koptags worden. ID’s en alle attributen blijven behouden. CSS-overeenkomsten en semantiek kunnen veranderen.
+4778	Naam van bronelement wijzigen
+4779	Selectie omsluiten
+4780	Omsluit volledige inline-inhoud binnen de body van de XHTML. Tekst en bestaande markup blijven behouden. De nieuwe semantische tag kan de stijl veranderen.
+4781	Bronselectie omsluiten
+4782	XHTML-tag
+4783	Na
+4784	Na · {0}
+4785	Voor
+4786	Voor · {0}
+4787	Overeenkomsten: {0} · bestanden: {1} · Voor / Na · letterlijke vervangende tekst (geen regex-vervanging)\nWijzigingen blijven bronconcepten. Vervanging ongedaan maken herstelt deze hele batch; Concepten toepassen legt die vast.
+4788	Voorbeeld van vervanging weergeven
+4789	Alles vervangen vereist volledige resultaten zonder afkapping, overgeslagen boekbestanden of overeenkomsten die bestanden overschrijden of niet te plaatsen zijn. Verklein de zoekopdracht en probeer het opnieuw.
+4790	Vervangen overeenkomsten: {0} · revisieconceptbestanden: {1} · Vervanging ongedaan maken herstelt de batch
+4791	Vervangingsbatch ongedaan gemaakt · andere concepten behouden
+4792	Voer Zoeken uit in de huidige sessie voordat u vervangt.
+4793	Opschoonbewerkingen in het actieve concept geplaatst: {0} · {1} maakt deze bewerking ongedaan
+4794	Lokale XHTML-suggesties verzamelen…
+4795	Huidig HTML-document
+4796	Taalbewerking geannuleerd.
+4797	Taaldoel gewijzigd; selecteer het huidige doel en probeer het opnieuw.
+4798	Taal bijgewerkt in het actieve concept: {0} · Ongedaan maken herstelt die
+4799	{0} · lokale suggesties: {1}{2} · Enter/Tab voegt in, Esc annuleert
+4800	Geen opschoonwijzigingen geselecteerd

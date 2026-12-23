@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Sekva videbla ŝanĝo ({0})
+3903	Neniu elektita ŝanĝo
+3904	Atendanta
+3905	Antaŭa videbla ŝanĝo ({0})
+3906	Kopias la tekston de la Originalo en la revizion (Originalo → Revizio); la Originalo neniam ŝanĝiĝas.
+3907	Restaŭri originalon
+3908	Trarigardita
+3909	Ligi rulumadon de Kodo kaj Dezajno
+3910	Ligi la vidkampojn ene de ĉi tiu fonto. Ŝanĝo de ĉi tiu prefero retenas ambaŭ poziciojn.
+3911	Sinkronigi
+3912	{0} · {1}. {2}
+3913	Sinkronigi nun alĝustigas laŭ la aktiva subfenestro. Ekskluditaj subfenestroj restas sendependaj.
+3914	Ŝlosita
+3915	Mana
+3916	Sinkronigi nun
+3917	Alĝustigi la elektitajn fontojn laŭ la aktiva subfenestro.
+3918	Opcioj de sinkronigo
+3919	A=A
+3920	Ŝanĝoj: {0} · loka traktado
+3921	La elektita ŝanĝo ne plu havas unikan ankron en la originalo. Elektu aktualan ŝanĝon.
+3922	Navigado en elektita fonto estas sekvata aŭtomate.
+3923	Pozicioj restas sendependaj ĝis Sinkronigi nun.
+3924	Sinkronigo: {0} · {1}
+3925	Sinkroniga grupo: {0} · ekskluditaj subfenestroj restas sendependaj
+3926	Sinkronigitaj subfenestroj glitas al la tekstoloko de la gvida subfenestro.
+3927	Sinkronigitaj subfenestroj tuj montras la tekstolokon de la gvida subfenestro.
+3928	Trarigarditaj: {0} / {1}
+3929	Elektu .json-celon por la trarigarda raporto de la komparo.
+3930	La trarigarda raporto de la komparo devas uzi alian vojon ol la originalo, la revizio, la PDF aŭ la projekto.
+3931	La komparo ŝanĝiĝis dum la elekto de la celo; eksportu la trarigardan raporton denove.
+3932	Trarigarda raporto eksportita: diferencoj: {0} (nesolvitaj: {1}, trarigarditaj: {2}, preterlasitaj: {3}, restaŭritaj: {4}).
+3933	Diferencaj fontdosieroj: {0}.
+3934	La fontoj XHTML kaj CSS estas identaj.
+3935	Ŝanĝo 1 el 24 · OCR-korekto
+3936	Interŝanĝi tekstajn subfenestrojn
+3937	Apliki korekton kaj iri al la sekva
+3938	Kompari piednotojn kaj finnotojn
+3939	Kompari ĉefan tekston
+3940	Kompari ĉefan tekston kaj piednotojn
+3941	Unua videbla ŝanĝo
+3942	Lasta videbla ŝanĝo
+3943	Neniuj ŝanĝoj kongruas kun la aktualaj filtriloj.
+3944	Malfermu originalon kaj revizion por kompari la enhavon.
+3945	Restaŭri originalan tekston por la elektita ŝanĝo
+3946	Unue elektu videblan ŝanĝon.
+3947	Baskuligi grupigon de Ŝanĝoj laŭ dosiero
+3948	Baskuligi ignoron de nedevigaj dividstrekoj en la komparo
+3949	Baskuligi ignoron de blankspacoj en la komparo
+3950	Baskuligi inkluzivon de kaŝita teksto en la komparo
+3951	Baskuligi la staton “Trarigardita”
+3952	Kompari fontojn XHTML kaj CSS
+3953	Malfermu Originalon kaj revizion por kompari iliajn fontojn.
+3954	Akcepti Revizion por la elektita ŝanĝo
+3955	Akcepti videblajn ŝanĝerojn en elektita dosiero…
+3956	Akcepti la videblan vicon de Ŝanĝoj…
+3957	Elektu videblan ŝanĝon kun fontdosiero, antaŭ ol antaŭrigardi ĉi tiun amplekson.
+3958	Apliku la atendantan korekton aŭ restaŭru ĝian tekston de la Revizio, antaŭ ol akcepti aron.
+3959	La komparo aŭ la amplekso de la aro ŝanĝiĝis. Remalfermu la antaŭrigardon de la aro.
+3960	Teksta grajneco
+3961	Konfirmi ŝanĝon
+3962	Redakti mane
+3963	Preterlasi ŝanĝon
+3964	Marki nesolvita
+3965	Elektitaj ŝanĝoj
+3966	Trarigardi elektitajn ŝanĝojn
+3967	Trarigarda raporto de komparo
+3968	Ŝanĝo {0} preterlasita; ĝi restas netrarigardita kaj la libroj estas neŝanĝitaj.
+3969	La elektita ŝanĝo havas neniun decidon por forviŝi.
+3970	Ŝanĝo {0} denove estas nesolvita; la libroj retenas ĉiun redakton.
+3971	Elektu unu aŭ pliajn ŝanĝojn en la listo Ŝanĝoj; Ctrl aŭ Shift aldonas al la elektaĵo.
+3972	Malfermu ambaŭ librojn kaj lasu la komparon finiĝi, antaŭ ol eksporti la trarigardan raporton.
+3973	Unueca tipografio
+3974	Malfermu Kompari por uzi unuecan tipografion en ambaŭ subfenestroj de Dezajno.
+3975	Elektu .bpworkspace-dosieron por la laborspaco.
+3976	{0} ({1})
+3977	Ne eblas legi la dosieron de la laborspaco.
+3978	La dosiero de la laborspaco superas la limon de {0} signoj.
+3979	La dosiero de la laborspaco devas uzi alian vojon ol la malfermitaj fontoj.
+3980	Eblas konservi maksimume {0} proprajn laborspacojn.
+3981	Laborspacaj dosieroj de versio {0} ne estas subtenataj.
+3982	La laborspaco nomas {0} pli ol unufoje.
+3983	La laborspaca ero “{0}” ne estas valida.
+3984	La laborspaco montras neniun rubandan langeton.
+3985	La laborspaco malfermiĝas per la langeto “{0}”, kiun ĝi ne montras.
+3986	La aranĝo de la laborspaco ne apartenas al ĝia speco de laboro.
+3987	Laborspaco, rubanda langeto aŭ grupo bezonas nomon kun maksimume {0} signoj.
+3988	Apliki malnetojn
+3989	Purigi HTML
+3990	Kontinua
+3991	Malhela dokumentpapero
+3992	Forĵeti malneton
+3993	Tuta EPUB
+3994	Piednoto
+3995	HTML
+3996	Bildo
+3997	Ligilo
+3998	Prezento
+3999	Lingvokontrolo
+4000	Regrandigi fontkolumnojn…
+4001	Liniilo
+4002	Grando
+4003	Strukturo
+4004	Tabelo
+4005	Profilo
+4006	Ero de enhavtabelo
+4007	Referencoj
+4008	Hiperligilo
+4009	Redakti CSS
+4010	Tuta libro
+4011	Fonta amplekso
+4012	Apliki elektitajn
+4013	Apliki ĉiujn
+4014	Redakti enhavtabelon
+4015	Legordo
+4016	Lingvo de libro
+4017	Kovrilo
+4018	Identigiloj
+4019	Pakaĵo
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Eksporti raporton
+4024	Kontrolamplekso
+4025	Kontroloj
+4026	Lingvo de elektaĵo
+4027	Aldoni vorton
+4028	Ignori
+4029	Anstataŭigaj listoj…
+4030	Aŭtokorekto
+4031	Korekti OCR-erarojn
+4032	Normaligi tipografion
+4033	Purigo
+4034	Opcioj…
+4035	Tekstpurigo
+4036	Antaŭa problemo
+4037	Sekva problemo
+4038	Trovaĵoj
+4039	Problemoj
+4040	Graveco
+4041	Profiloj
+4042	EPUBCheck
+4043	Ĉiuj problemoj
+4044	OCR
+4045	Problemfiltrilo
+4046	Paĝigita
+4047	Bloklimoj
+4048	Rekta formatigo
+4049	OCR-diferencoj
+4050	Serĉpanelo
+4051	Serĉi
+4052	Pliaj paneloj
+4053	Redaktado
+4054	Fontredaktado
+4055	Provlegado
+4056	Plena komparo
+4057	Preta aranĝo
+4058	Enmeti vicon
+4059	Forigi vicon
+4060	Enmeti kolumnon
+4061	Forigi kolumnon
+4062	Vicoj kaj kolumnoj
+4063	Ĉelecoj
+4064	Ĉeloj
+4065	Kapa vico
+4066	Tabelecoj
+4067	Anstataŭigi bildon
+4068	Alt. teksto
+4069	Aranĝo
+4070	Iri al referenco
+4071	Renumeri
+4072	Redakti referencon
+4073	Redakti ligilon
+4074	Malfermi celon
+4075	Apliki malneton
+4076	Trovi en fonto
+4077	Citoj
+4078	Refreŝigi
+4079	Apudskriboj kaj indekso
+4080	Marki indekseron
+4081	Zotero
+4082	Konekti
+4083	Ĝisdatigi rikordojn
+4084	Reta API
+4085	Refreŝigi la retan API de Zotero
+4086	Malkonekti la retan API de Zotero
+4087	Komenci komparon
+4088	Laborspacaj aranĝoj
+4089	{0} · aktuala
+4090	Triopa komparo
+4091	Laborspacoj
+4092	{0} · aktuala
+4093	Laborspaco: {0}. Aranĝo: {1}.
+4094	Aldoni citon
+4095	Bibliografio
+4096	Agordoj de bibliografio
+4097	Citostilo
+4098	Redakti citon
+4099	Ligi ekzistantan
+4100	Malligi citojn
+4101	Biblioteko de Zotero
+4102	Aldoni al indekso
+4103	Aldoni kolumnon poste
+4104	Aldoni kolumnon antaŭe
+4105	Aldoni vicon supre
+4106	Aldoni vicon malsupre
+4107	La ankro fariĝas ligilcelo en {0}. Ĝia ID devas esti unika en ĉi tiu dokumento; la ĉirkaŭa teksto kaj la ID-oj restas neŝanĝitaj.
+4108	Ankra ID
+4109	Apliki piednoton
+4110	Apliki bildon
+4111	Apliki paĝomarkilon
+4112	Elektu bildon en ĉi tiu libro
+4113	Unua vico: {0}
+4114	Uzi la unuan vicon kiel kolumnokapojn
+4115	Vicoj: {0} × kolumnoj: {1}
+4116	La elektita teksto ligiĝas al la elektita celo per relativa interna referenco; la teksto mem ne ŝanĝiĝas.
+4117	Celo
+4118	{0} — {1}
+4119	Forigi tabelkolumnon
+4120	Forigi tabelvicon
+4121	Redakti apudskribon de figuro
+4122	Redakti apudskribon de tabelo
+4123	Etikedo de retroligilo
+4124	Teksto de piednoto
+4125	Kreu aŭ redaktu kune la notoreferencon, la tekston kaj la reciprokajn retroligilojn. Validaj neaplikitaj malnetoj unue estas aplikataj kiel aparta paŝo de Malfari. Ekzistantaj enlinia formatigo kaj ID-oj estas konservataj.
+4126	La numeroj sekvas la legordon; noto referencata plurfoje retenas unu numeron, kaj ĝiaj retroligiloj montras ĝin. Malmarku vicon por reteni ĝian etikedon. Simboloj sen ciferoj neniam estas ŝanĝataj.
+4127	{0}: {1} → {2} (retroligiloj: {3})
+4128	Numeritaj referencoj laŭ legordo: {0}; ŝanĝiĝontaj etikedoj: {1}.
+4129	Referenca etikedo
+4130	Referenco: {0} · Noto: {1} · Envenantaj referencoj: {2}
+4131	Alternativa teksto (malplena por ornama bildo)
+4132	Priskribo (title)
+4133	Elektu ekzistantan bildon aŭ importu dosieron PNG, JPEG, GIF aŭ WebP. Difinu alternativan tekston, nedevigajn dimensiojn kaj titolan priskribon. Jam registritaj bildoj uzas la komunan malneton kaj la historion de Malfari.
+4134	Alto en rastrumeroj (malplena por aŭtomata)
+4135	Importo aŭ registro de bildo ĝisdatigas la EPUB-manifeston kaj aplikas validajn neaplikitajn malnetojn kiel apartan kontrolpunkton de Malfari. Nevalidaj malnetoj blokas la importon kaj restas sendifektaj.
+4136	Larĝo en rastrumeroj (malplena por aŭtomata)
+4137	Importi bildodosieron
+4138	La indekso en {0} jam listigas ĉi tiun terminon (lokindikoj: {1}); ĉi tiu apero fariĝas la sekva.
+4139	Nova ero por ĉi tiu termino estas aldonata al la indekso en {0}.
+4140	Indeksa termino
+4141	Enmeti
+4142	Enmeti tabelon
+4143	Enmeti referencon
+4144	Enmeti aŭ redakti piednoton
+4145	Enmeti aŭ redakti bildon
+4146	Enmeti aŭ redakti paĝomarkilon
+4147	Enmeti aŭ redakti tabelon
+4148	La libro havas neniujn intertitolojn, figurojn, tabelojn aŭ ankrojn kun unika ID.
+4149	Enmetu malplenan semantikan markilon sen aldoni spacojn aŭ videblan tekston. Redaktu ĝian presitan etikedon kaj unikan XML-ID. Lokaj XML-ligiloj al renomita ID estas ĝisdatigataj kune; validaj malnetoj formas apartan paŝon de Malfari.
+4150	ID de markilo (XML-nomo)
+4151	Presita paĝetikedo
+4152	La aktiva validokontrola profilo ne permesas la elementojn aŭ atributojn necesajn por ĉi tiu piednoto.
+4153	La aktiva validokontrola profilo ne permesas bildelementojn kun atributoj por fonto kaj alternativa teksto.
+4154	La aktiva profilo ne permesas la elementojn aŭ atributojn necesajn por ĉi tiu paĝomarkilo.
+4155	Renumeri
+4156	Ankro
+4157	Krucreferenco
+4158	Bildorandigo
+4159	Indeksero
+4160	Kunfandi ĉelojn
+4161	Renumeri piednotojn
+4162	Dividi ĉelon
+4163	Tabelo el tondujo
+4164	Apudskribo
+4165	Kolumnoj
+4166	Vicoj, kolumnoj, kapoj kaj apudskriboj uzas la komunan malnetan historion de Malfari. La enhavo de kunfanditaj ĉeloj, vicogrupoj kaj kapaj asocioj estas retenataj, kie ĉeloj restas. Forigo de vico aŭ kolumno forigas ĝiajn nekomunajn ĉelojn. Nesubtenataj strukturoj restas disponeblaj en Kodo.
+4167	Uzi la unuan vicon kiel kolumnokapojn
+4168	Metu la kursoron en alineon aŭ intertitolon. Nova semantika XHTML-tabelo estos enmetita post ĝi.
+4169	Tabela operacio
+4170	Vicoj
+4171	Tabelo: vicoj: {0}, kolumnoj: {1}; la elektita ĉelo komenciĝas ĉe vico {2}, kolumno {3}.
+4172	Baskuligi kapan kolumnon de tabelo
+4173	Baskuligi kapan vicon de tabelo
+4174	Ekzistantaj ID-celoj en aktualaj malnetoj
+4175	Enmeti aŭ redakti ligilon
+4176	Elektu ekzistantan ID aŭ enigu lokan libroreferencon aŭ URL kun http, https, mailto aŭ tel. La valideco de internaj celoj estas kontrolata laŭ la aktualaj malnetoj. Ŝanĝoj uzas la komunan malneton kaj la historion de Malfari.
+4177	Ligilreferenco
+4178	#ekzistanta-id, chapter.xhtml#ekzistanta-id aŭ https://example.com
+4179	La aktiva validokontrola profilo ne permesas novajn aŭ ŝanĝitajn ligilojn. Vi povas forigi ekzistantan ligilon, konservante ĝian tekston kaj la atributojn de la aŭtoro.
+4180	Forigi ligilon
+4181	Finnoto enmetita; ĝia teksto estas en {0}.
+4182	La kunteksto de la piednoto ŝanĝiĝis, dum la redaktilo estis malfermita. Viaj pli novaj redaktoj estas konservitaj.
+4183	Referenco, teksto kaj retroligiloj de la piednoto ĝisdatigitaj.
+4184	“{0}” aldonita al la indekso en {1}.
+4185	Indekso regenerita: eroj: {0}, en {1}.
+4186	La indekso en {1} enhavos erojn: {0}. Aldonotaj markitaj aperoj: {2}; forigotaj lokindikoj sen apero: {3}.
+4187	{0}  ({1})
+4188	Iri al loko
+4189	Ĉi tiu ero montras al neniu markita loko. Ĝi restas tia, kia ĝi estas skribita.
+4190	Indekso
+4191	Ne eblas trovi ĉi tiun lokon en la aktuala malneto de {0}. Korektu aŭ apliku la malneton.
+4192	Markitaj lokoj
+4193	Legado de la indekso…
+4194	La indekso en {1} estas aktuala; eroj: {0}.
+4195	Indekseroj
+4196	La libro havas neniun markitan indeksan terminon. Unue marku terminojn per Marki indekseron.
+4197	Ĉu forigi la referencon {0}? Ĝi estas la lasta referenco al sia noto, do ankaŭ la teksto de la noto en {1} estos forigita: “{2}”. Malfari restaŭras ambaŭ.
+4198	Ĉu forigi la referencon {0} kaj ĝian retroligilon? La teksto de la noto restas por ĝiaj aliaj referencoj ({1}).
+4199	Enmeti indekson
+4200	La aktiva validokontrola profilo ne permesas la petitan bildelementon aŭ atributojn.

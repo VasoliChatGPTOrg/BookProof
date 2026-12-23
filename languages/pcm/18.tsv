@@ -1,0 +1,300 @@
+5101	Language of element wey you select…
+5102	Open EPUB to start
+5103	Di BookProof mark no get vector path.
+5104	Di BookProof mark must use im standard view box of 24 unit.
+5105	Di Serbian interface catalog no dey for dis build.
+5106	{0} · {1}\n\nDis document get draft wey you neva apply. Save project go carry all open draft join. Throw am away dey touch only dis draft. To close am no dey ever comot di resource from di EPUB.
+5107	Dis finding dey tok about content wey don apply; im source get draft wey dey wait. Apply dat draft or throw am away, den run Validation, or use di syntax report of di source wey dey now.
+5108	Non-Exception object wey nobody handle: {0}
+5109	UTF-8
+5110	UTF-8 wen you apply
+5111	Validation profile don change · validation and Export dey use am · save di project to keep am
+5112	Validation: {0}
+5113	Wait make di tool or document action wey dey run finish.
+5114	XHTML
+5115	Di system clipboard no dey available.
+5116	Dis command no dey available for di source wey you select.
+5117	Replace am…
+5118	We no fit decode di image.
+5119	Guide dem wey dey only for view: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ end of paragraph. Copy and export dey keep di original text.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Language for interface: {0} · di workspace wey dey open don dey use am · di book language no change
+5123	Change tag
+5124	Text font
+5125	We dey open am…
+5126	You don cancel am · di workspace no get new result until di next refresh
+5127	We dey compare and arrange…
+5128	We dey validate…
+5129	We dey render di PDF page…
+5130	We dey search…
+5131	di interface action
+5132	Search Evriwia (press Shift two times); only command dem: {0}
+5133	E dey draw di printed page marker dem of di book (doc-pagebreak) wit dia page label. BookProof no dey ever invent page break: book wey no get marker no go show any.
+5134	macOS don quarantine dis BookProof copy wey no get signature. If you trust wia e come from, make we allow only dis copy open? [y/N]
+5135	Run BookProof.sh for Terminal to review and allow dis copy wey you download bifor you open am.
+5136	You don cancel di start of BookProof.
+5137	macOS no fit allow dis copy of BookProof. Check say you fit change im folder, den run BookProof.sh again.
+5138	Di BookProof package no pass im file integrity check. Look di detail dem wey dey ontop, den download and extract new copy from di official GitHub release.
+5139	Application theme
+5140	Category
+5141	{0} {1}
+5142	Validation finding dem by category: {0}
+5143	List validation problem dem of evri category
+5144	List only validation problem dem for {0}
+5145	You don cancel validation · we keep di last result wey complete
+5146	Draft dem ({0})
+5147	Make window small for taskbar
+5148	Make window big or bring am back
+5149	Close window
+5150	Language {0}
+5151	Ribbon
+5152	You neva select text
+5153	E dey put line under text wey get direct format, by style attribute or formatting class wey we generate, so you go know am from text wey only follow named style. Di mark dem no dey ever enter di book.
+5154	E dey mark text wey different between di book dem wey you compare. If you off di mark dem, di comparison, im filter dem and di change wey you select go remain; di mark dem no dey ever enter di book.
+5155	You wan comot {0} from di project?
+5156	Update record dem from Zotero
+5157	Line height
+5158	Choose Original book or PDF to compare di Revision wit
+5159	Edit am
+5160	Compare
+5161	To read
+5162	Print / Typesetting
+5163	Structure
+5164	Review / Text check
+5165	To publish
+5166	Style dem / Typography
+5167	Reference dem / Research
+5168	Accessibility
+5169	Automatic work
+5170	Workspace Designer
+5171	{0} workspace
+5172	Di {0} workspace don already open.
+5173	Find dey list {1} place wia di Revision call {0}.
+5174	Search category {0} no correct or e dey there two times.
+5175	Application menu registration for {0} no correct or e dey there two times.
+5176	Ribbon registration for {0} no correct or e dey there two times.
+5177	Workspace registration for {0} no dey, no correct, or e dey there two times.
+5178	Workspace wey dem dey call {0}, or wey get di same identity, don already dey. You wan replace am, or keep di two and add number to di name?
+5179	Replace am
+5180	Keep di two
+5181	Offer XHTML name, attribute, class, ID and link wen you dey type tag. We no go put anything until you choose one suggestion; {0}+Space dey always ask for suggestion.
+5182	First start for macOS: run BookProof.sh for Terminal. Dis build no get Apple Developer ID signature and Apple neva notarize am. macOS fit tok say app wey you download and wey no get signature don spoil. Di launcher dey check all application file for di package, den e go ask bifor e comot quarantine from only dis BookProof.app. Approve only download wey you trust wia e come from. Afta you approve am, you fit open BookProof.app as normal.
+5183	Profile
+5184	Page setup
+5185	Binding
+5186	Column dem
+5187	See am first
+5188	Setting dem
+5189	Font dem
+5190	Alignment
+5191	Space between
+5192	How text dey flow
+5193	CSS and style dem
+5194	Text
+5195	Guess rule dem
+5196	Structure
+5197	Transform am
+5198	Review am
+5199	Cover
+5200	Contents and index
+5201	Header and footer
+5202	Output
+5203	Sheet and binding
+5204	Page dem to print
+5205	Check bifor print
+5206	Print am
+5207	Choose image to replace cover
+5208	Print preview
+5209	Dis edition no get tool dem for reference.
+5210	Dis edition no get Zotero.
+5211	Panel registration for {0} no correct or e dey there two times.
+5212	Dis panel no dey installed for dis edition.
+5213	Compare edition dem
+5214	Import bibliography library
+5215	Exact place dem for reference
+5216	Source dem wey you use
+5217	Refresh citation dem and bibliography
+5218	Place for edition
+5219	Zotero connection
+5220	Zotero web API connection
+5221	Di interface catalog {0} no get text for {1}
+5222	For EPUB 2, di spine must point to one NCX item for di manifest.
+5223	Di EPUB 2 NCX must get navigation map wey get at least one entry.
+5224	EPUB 2 no dey support dis XHTML element dem: {0}.
+5225	For EPUB 3, exactly one manifest item must get di nav property.
+5226	Di EPUB 3 navigation document must get one toc navigation element.
+5227	Dis EPUB rule dem need correct OPF package.
+5228	Di rule dem wey you select need package version {0}. We see {1}.
+5229	You need to review stylesheet dem wey e import by yourself; we no dey fetch resource dem wey dey inside dem.
+5230	One CSS URL dey point outside di book.
+5231	{0}: check content/counter rule dem separate from di text difference.
+5232	Metadata: {0}
+5233	E don change
+5234	No link dey wey go back to dis reference.
+5235	href no dey
+5236	(no ID)
+5237	Link no fit go dis page by ID.
+5238	Add aria-label or title to di page marker.
+5239	NOTE FOR ORIGINAL\n{0}\n\nNOTE FOR REVISION\n{1}
+5240	Package metadata
+5241	{0} · check wia di marker dey
+5242	{0}: {1} marker. Document and ID dey show which one be which.
+5243	Footnote reference wey don break
+5244	Link inside book wey don break
+5245	CSS dey hide content
+5246	CSS import
+5247	CSS reading
+5248	ID wey dey two times
+5249	Whether content fit EPUB
+5250	EPUB navigation
+5251	EPUB package version
+5252	Event handler
+5253	URL wey fit run code
+5254	CSS resource outside book
+5255	Resource outside book
+5256	Dem add footnote
+5257	Wetin dey around footnote anchor don change
+5258	Footnote body dem
+5259	Footnote label don change
+5260	Footnote don move
+5261	Footnote don move enter running text
+5262	Footnote don move comot from running text
+5263	Footnote reference dem
+5264	Dem comot footnote
+5265	Footnote text don change
+5266	CSS content wey e generate
+5267	Content wey dem hide
+5268	Import am
+5269	Inline style
+5270	Footnote no get link to go back
+5271	Stylesheet no dey
+5272	Wetin dey around page don change
+5273	Page ID no dey
+5274	Page label don change
+5275	Page label no dey
+5276	Place for page list no be page marker
+5277	Dem add page marker
+5278	Dem comot page marker
+5279	Page label wey repeat
+5280	Attribute wey nobody approve
+5281	Class wey nobody approve
+5282	CSS property wey nobody approve
+5283	Element wey nobody approve
+5284	Metadata wey nobody approve
+5285	Footnote wey nothing dey call
+5286	BIFOR\n{0}\n\nAFTA\n{1}
+5287	Whole book
+5288	Profile no correct.
+5289	Di validation profile wey dey work now no allow di inline mark dem wey you copy.
+5290	{0} and {1} more
+5291	Di validation profile wey dey work now no allow {0}. Edit di draft dem or change di profile by yourself; we keep di draft dem.
+5292	If you apply dis draft dem, e go bring {0}. Fix di draft dem; we keep dem and di book no change.
+5293	Di validation profile no get {0}.
+5294	Di inline formatting wey you copy get mark wey we no dey support.
+5295	Each replacement row need exactly three column wey tab separate.
+5296	Di word {0} get replacement dem for {1} wey no agree.
+5297	Draw for one paragraph to add ink.
+5298	Write correct language, one source word and replacement wey we fit use.
+5299	Word dem wey dey bind must no be empty and must no get whitespace.
+5300	Write term wey no empty and wey get letter.
+5301	Di setting dem for typography correction no correct.
+5302	Write exact pattern wey no empty and correct replacement, like old => new.
+5303	Di finding no offer dis replacement.
+5304	First select di text wey you wan put note for.
+5305	Select at least one correction by yourself bifor you see am first.
+5306	Choose correct language tag for quote, word-binding or OCR correction.
+5307	Di system store for password dem refuse wetin we ask, or e no work.
+5308	Di system store for password dem no answer on time.
+5309	Credential name dey get 1 to 64 ASCII letter, digit, hyphen, underscore or period.
+5310	Dis system no get safe store for password dem, so we no keep di secret.
+5311	Di reference library answer for form wey BookProof no dey read.
+5312	We dey read di desktop reference library only from dis computer.
+5313	Di application for reference library no dey answer for dis computer.
+5314	My Library
+5315	Dat reference library no dey among di one dem wey dis provider dey offer.
+5316	Di Zotero API key no get permission to read any library.
+5317	Zotero API key dey get only letter and digit.
+5318	Zotero refuse di API key. We no go send am again until you connect wit correct key.
+5319	Zotero tell BookProof make e wait bifor e ask again. Try again afta few minutes.
+5320	We no fit reach di Zotero web API. Check di internet connection.
+5321	Connect am
+5322	Disconnect am
+5323	Check am again
+5324	We dey find Zotero for dis computer…
+5325	Zotero dey run and we fit read im library.
+5326	Zotero no dey run for dis computer.
+5327	Start Zotero 7 or newer one, den check again.
+5328	Zotero dey run but e no dey allow oda application read im library.
+5329	For Zotero, open Settings, choose Advanced and on “Allow other applications on this computer to communicate with Zotero”, den check again.
+5330	Dis version of Zotero dey answer for way wey BookProof no dey read.
+5331	Update Zotero or BookProof, den check again.
+5332	Sometin else answer for di place wia Zotero dey listen.
+5333	Close di program wey dey use port 23119 or start Zotero again, den check again.
+5334	BookProof dey only read from Zotero for dis computer and e no dey ever change your library. If you disconnect, evri record and citation wey don dey inside project go remain.
+5335	Zotero don connect.
+5336	Zotero don disconnect; citation dem wey you save no change.
+5337	You fit connect Zotero Desktop only for di desktop application.
+5338	Library
+5339	Collection
+5340	All item
+5341	Search title, creator, year or identifier
+5342	Load more
+5343	Add am to project
+5344	Add {0} to project
+5345	We dey show {0} of {1} record.
+5346	Zotero no dey answer. We dey show {0} of {1} record wey we read bifor.
+5347	Zotero no dey answer, and no record wey we read bifor match.
+5348	No record match.
+5349	{0} · e dey inside project
+5350	First connect Zotero.
+5351	Zotero no dey answer and we neva read im library dem. Check di connection.
+5352	Record wey we add to di project: {0}; wey dey there already: {1}; wey don change for Zotero and dey wait for Update from Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero refuse di key. We dey show {0} of {1} record wey we read bifor.
+5357	Zotero tell BookProof make e wait. We dey show {0} of {1} record wey we read bifor.
+5358	We no fit read Zotero now, and no record wey we read bifor match.
+5359	Create key for zotero.org/settings/keys wey fit read your library and di group dem wey you dey cite from, den paste am here. E no need permission to write.
+5360	Zotero API key
+5361	Zotero API key dey get only letter and digit.
+5362	We dey ask Zotero wetin dis key fit read…
+5363	Zotero web API don connect as {0}.
+5364	Zotero refuse dis key: e no correct, dem don cancel am, or e no fit read any library. We no go send am again; connect wit correct key.
+5365	Zotero tell BookProof make e wait bifor e ask again. Record dem wey we read bifor still dey; refresh afta few minutes.
+5366	We no fit reach di Zotero web API. Record dem wey we read bifor still dey; refresh wen di connection come back.
+5367	Di Zotero web API answer for way wey BookProof no dey read.
+5368	Di Zotero web API neva connect.
+5369	Remember di key for dis device
+5370	Dis device no give BookProof safe store for password dem, so we no go remember di key: we go keep am only until BookProof close, and we no go ever write am for disk.
+5371	If you make us remember di key, we go keep am for di safe password store of dis system (Credential Manager, Keychain or Secret Service) until you disconnect, and we go send am to Zotero only wen you refresh. If not, we go keep di key only until BookProof close.
+5372	No Secret Service (like GNOME Keyring or KWallet) dey answer through secret-tool for dis session, so we no go remember di key: we go keep am only until BookProof close, and we no go ever write am for disk.
+5373	BookProof dey only read your Zotero library dem. E no dey ever send book text and e no dey ever change your library. If you disconnect, di key go comot, but evri record and citation wey don dey inside project go remain.
+5374	Dis device remember one Zotero web API key. Refresh to connect wit am.
+5375	Dis device go remember di key until you disconnect.
+5376	Di system store for password dem refuse to keep di key, so we no go remember am and e go last only until BookProof close.
+5377	Di system store for password dem refuse to give us di key wey e remember, so we no send anything to Zotero. Allow access and refresh again, or connect wit key.
+5378	Zotero web API don disconnect, but di system store for password dem refuse to comot di key. BookProof no go use am again; comot di entry “{0}” there.
+5379	Zotero web API don disconnect and we don comot im key; citation dem wey you save no change.
+5380	We no keep any Zotero web API key. Connect wit key.
+5381	First connect di Zotero web API.
+5382	You fit connect di Zotero web API only for di desktop application.
+5383	Di project no get record wey we read from Zotero.
+5384	Wey don change for Zotero: {0}; wey no change: {1}; wey no dey for dia library again: {2}; wey we no read: {3}. Update dey replace only di record dem wey don change, as one Undo step, and e dey keep di oda one dem as you save dem.
+5385	Record dem of project
+5386	Update am
+5387	Update {0}
+5388	e don change for Zotero: {0}
+5389	e no change
+5390	e no dey for im Zotero library again; di saved record go remain
+5391	we no read am becos we no fit read im library; di saved record go remain
+5392	Record wey don update from Zotero: {0}; wey no dey there again: {1}, wey we no read: {2}; we keep di two as you save dem. Refresh go render di citation dem again.
+5393	type
+5394	title
+5395	date
+5396	edition
+5397	language
+5398	container
+5399	creator dem
+5400	version

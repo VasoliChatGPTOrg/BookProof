@@ -1,0 +1,282 @@
+Original	Original
+Revision	Revision
+Draft	Utkast
+Comparison	Jämförelse
+Changes	Ändringar
+Correction	Rättelse
+Reviewed	Granskad
+Synchronization	Synkronisering
+Code	Kod
+Design	Design
+Split	Delad
+Workspace	Arbetsyta
+Panels	Paneler
+Inspector	Inspektör
+Recovery versions	Återställningsversioner
+Annotations	Annoteringar
+Highlight	Överstrykning
+Bookmarks	Bokmärken
+Ink	Pennanteckningar
+OCR	OCR
+Scan	Skanning
+Source coordinates	Källkoordinater
+Rules	Regler
+Dry run	Testkörning
+Accept	Acceptera
+Reject	Avvisa
+Soft hyphen	Mjukt bindestreck
+Contents	Innehåll
+Index	Register
+Manifest	Manifest
+Reading order (spine)	Läsordning (spine)
+Page list	Sidlista
+Page marker	Sidmärke
+Page break	Sidbrytning
+Metadata	Metadata
+Resources	Resurser
+Anchor	Ankare
+Footnote	Fotnot
+Endnote	Slutnot
+Caption	Tabelltext
+Heading	Rubrik
+Styles	Stilar
+Theme	Tema
+Proofing	Korrektur
+Spelling	Stavning
+Grammar	Grammatik
+Dictionary	Ordbok
+Suggestion	Förslag
+Validation	Validering
+Findings	Anmärkningar
+Problems	Problem
+Citations	Källhänvisningar
+Bibliography	Litteraturförteckning
+References	Referenser
+Locator	Platsangivelse
+Citation style	Referensstil
+edition	upplaga
+Print profile	Utskriftsprofil
+Preflight	Förkontroll
+Imposition	Utskjutning
+Signature 16	16-sidigt falsark
+Bleed	Utfall
+Crop marks	Skärmärken
+Gutter	Bindmarginal
+Creep per sheet	Krypning per ark
+Running header	Kolumntitel
+Duplex	Dubbelsidigt
+Booklet	Häfte
+Hyphenation	Avstavning
+Minimum widow lines	Minst slutrader överst på sida
+Minimum orphan lines	Minst startrader nederst på sida
+PDF outline / bookmarks	PDF-disposition/bokmärken
+Transliteration	Translitterering
+Accessibility	Tillgänglighet
+Image without alternative text	Bild utan alternativtext
+Text with too little contrast	Text med för låg kontrast
+Language	Språk
+Open	Öppna
+Save	Spara
+Save as	Spara som
+Close	Stäng
+Cancel	Avbryt
+Apply	Tillämpa
+OK	OK
+Yes	Ja
+No	Nej
+Insert	Infoga
+Delete	Ta bort
+Remove	Ta bort
+Replace	Ersätt
+Edit	Redigera
+Add	Lägg till
+Undo	Ångra
+Redo	Gör om
+Copy	Kopiera
+Cut	Klipp ut
+Paste	Klistra in
+Find	Sök
+Search	Sök
+Filter	Filter
+Select	Markera
+Choose	Välj
+Show	Visa
+Hide	Dölj
+Move up	Flytta upp
+Move down	Flytta ned
+Rename	Byt namn
+Discard	Förkasta
+Restore	Återställ
+Reset	Nollställ
+Refresh	Uppdatera
+Update	Uppdatera
+Import	Importera
+Export	Exportera
+Preview	Förhandsgranska
+Print	Skriv ut
+Publish	Publicera
+Run	Kör
+Stop	Stoppa
+Continue	Fortsätt
+Retry	Försök igen
+Browse	Bläddra
+New	Ny
+Duplicate	Duplicera
+Merge	Slå ihop
+Undock	Lossa
+Zoom	Zoom
+Settings	Inställningar
+Preferences	Inställningar
+Options	Alternativ
+Default	Standard
+Custom	Anpassat
+Automatic	Automatiskt
+None	Inget
+All	Alla
+Current	Aktuell
+Previous	Föregående
+Next	Nästa
+First	Första
+Last	Sista
+File	Fil
+Folder	Mapp
+Path	Sökväg
+Document	Dokument
+Book	Bok
+Project	Projekt
+Edition	Utgåva
+Chapter	Kapitel
+Section	Avsnitt
+Page	Sida
+Paragraph	Stycke
+Sentence	Mening
+Word	Ord
+Character	Tecken
+Line	Rad
+Column	Kolumn
+Row	Rad
+Cell	Cell
+Table	Tabell
+List	Lista
+Image	Bild
+Cover	Omslag
+Link	Länk
+Target	Mål
+Label	Etikett
+Note	Not
+Marker	Märke
+Selection	Markering
+Caret	Markör
+Range	Område
+Block	Block
+Element	Element
+Attribute	Attribut
+Property	Egenskap
+Value	Värde
+Class	Klass
+Tag	Tagg
+Selector	Selektor
+Style sheet	Stilmall
+Source	Källa
+Text	Text
+Font	Teckensnitt
+Size	Storlek
+Spacing	Avstånd
+Margin	Marginal
+Indent	Indrag
+Alignment	Justering
+Colour	Färg
+Border	Kantlinje
+Layout	Layout
+Panel	Panel
+Tab	Flik
+Window	Fönster
+Dialog	Dialogruta
+Ribbon	Menyflikar
+Toolbar	Verktygsfält
+Status bar	Statusfält
+Button	Knapp
+Field	Fält
+Shortcut	Kortkommando
+Command	Kommando
+View	Vy
+Theme	Tema
+Light	Ljust
+Dark	Mörkt
+High contrast	Hög kontrast
+Error	Fel
+Warning	Varning
+Message	Meddelande
+Valid	Giltig
+Invalid	Ogiltig
+Unsaved	Ej sparad
+Saved	Sparad
+Applied	Tillämpad
+Pending	Väntande
+Missing	Saknas
+Empty	Tom
+Unknown	Okänd
+Available	Tillgänglig
+Unavailable	Inte tillgänglig
+Read only	Skrivskyddad
+Printer	Skrivare
+Paper	Papper
+Sheet	Ark
+Header	Sidhuvud
+Footer	Sidfot
+Outline	Disposition
+Profile	Profil
+Reader	Läsare
+Editor	Redigerare
+Author	Författare
+Title	Titel
+Publisher	Utgivare
+Year	År
+Language	Språk
+Library	Bibliotek
+Collection	Samling
+Record	Post
+Item	Objekt
+Identifier	Identifierare
+API key	API-nyckel
+Account	Konto
+Password	Lösenord
+Rule	Regel
+Pattern	Mönster
+Regular expression	Reguljärt uttryck
+Match	Träff
+Replacement	Ersättning
+History	Historik
+Version	Version
+Backup	Säkerhetskopia
+Report	Rapport
+Result	Resultat
+Quotation marks	Citattecken
+Dash	Streck
+Superscript	Upphöjt
+Subscript	Nedsänkt
+Bold	Fet
+Italic	Kursiv
+Underline	Understruken
+!Commands	Imperative everywhere: Spara, Öppna, Lägg till. A caption that names a state or a group is a noun or adjective (Validering, Fet).
+!Address	du, never Du or ni. Leave the pronoun out where the imperative is enough.
+!Quotation marks	”…” on both sides, also where English has straight or single quotes around text.
+!Punctuation	No space before a colon or the ellipsis: Välj fil…  Range and pause with –. Only the first word of a caption has a capital letter.
+!Numbers	Noun first: Varningar: {0}. Nouns with the same form in the plural may follow the number: {0} fel, {0} dokument, {0} element, {0} utkast, {0} problem, {0} förslag. Never an adjective or participle that must agree with the number.
+!Endings	Hyphen in compounds with abbreviations: EPUB-fil, OCR-text, HTML-dokument, PDF-sidor. No genitive on abbreviations: EPUB-filens. Definite forms of the sides in lower case: originalet, revisionen.
+!Names of views and commands	Capital letter without quotation marks: i Design, i Kod, välj Tillämpa, Ångra. The arrangement Split is Delad (vyn Delad).
+!Select and choose	Select in a document: markera. Choose among options or files: välj.
+!Source	HTML text of a document: källkod. A book beside others (Original, Revision, PDF) or a cited work: källa.
+!Marker and caret	The text cursor is markören. A page marker or other mark in the book is märke (sidmärke, skärmärke).
+!Note	Footnote or endnote of the book: not, noter. A reader's own note: anteckning. All reader's marks: annoteringar.
+!Caption	Of a table: tabelltext. Of an image: bildtext.
+!Spine	In sentences läsordningen; add (spine) only where English shows the term itself.
+!Committed	tillämpad (the applied text, without drafts).
+!Reset and restore	Reset to default: nollställ. Restore something earlier: återställ. Undo reverses it: Ångra tar tillbaka det.
+!Style and stylesheet	stil, styckestil, teckenstil, namngiven stil; CSS stylesheet: stilmall; formatting: formatering.
+!Stage	A stage of an automation plan: etapp. One Undo step: steg.
+!Findings	Result of a check: anmärkning. Search result: träff.
+!Dock	Undock and float: lossa. Redock: docka igen. Pane: ruta. Panel: panel.
+!Batch review	massgranskning
+!Reveal, locate	visa
+!Workspace names	Named without article: arbetsytan Jämför, arbetsytan Redigera.

@@ -1,0 +1,300 @@
+1501	Voorbeeld van correcties
+1502	Voorgestelde correcties: {0}
+1503	Het voorbeeld van de correcties komt niet overeen met het huidige concept van de bron.
+1504	Kan geen voorbeeld van de correcties weergeven: {0}
+1505	Geef een voorbeeld met de huidige instellingen weer voordat u ze toepast.
+1506	Bereik van correcties
+1507	Opsommingsteken
+1508	Unicode-codepunt
+1509	Copyrightteken
+1510	Beletselteken
+1511	Griekse hoofdletter omega
+1512	Alineateken
+1513	Pijl naar rechts
+1514	Symbolen zoeken
+1515	Paragraafteken
+1516	Handelsmerkteken
+1517	{0} ({1})
+1518	Naar deze gebruikersstijlen wordt in geen enkele XHTML, inline SVG of ingesloten stijlblad van het boek verwezen. Alleen de aangevinkte stijlen worden verwijderd, in één stap, die u met Ongedaan maken terugdraait.
+1519	Verwijderde ongebruikte stijlen: {0}; Ongedaan maken herstelt ze.
+1520	De verwijzingen in {0} konden niet worden gelezen en gebruiken deze stijlen misschien nog. De stijlen blijven behouden, tenzij u ze aanvinkt.
+1521	Werk alle alinea’s met deze stijl bij. De export gebruikt een herbruikbare CSS-klasse.
+1522	Benoemde stijl bijwerken
+1523	{0} aan selectie aanpassen
+1524	Op boek toepassen
+1525	Beschikbare boekthema’s
+1526	Accent
+1527	Koppen
+1528	Voer voor elke rol een hexadecimale kleur van zes cijfers in.
+1529	Koppelingen
+1530	Pagina-achtergrond
+1531	Hoofdtekst
+1532	Boekkleuren {0} toegepast; ontwerpen die u later toepast, behouden ze.
+1533	Ontwerp {0} geëxporteerd naar {1}.
+1534	“{0}” is al in gebruik, dus wordt het ontwerp geïmporteerd als “{1}”.
+1535	Het bestand bevat geen palet.
+1536	Palet: {0}
+1537	Ontwerp “{0}” (stijlen: {1}) wordt als nieuwe definitie opgeslagen; de toegepaste stijlen van het boek veranderen niet.
+1538	Ontwerp {0} geïmporteerd.
+1539	De naam van het ontwerp is gewijzigd in {0}.
+1540	Naam van palet
+1541	Voorbeeld van boekkleuren
+1542	Boekthema toegepast op de benoemde stijlen van de EPUB. Lokale opmaak en geïmporteerde CSS van de auteur zijn behouden. U kunt dit ongedaan maken.
+1543	Het opgeslagen boekthema is verwijderd. De huidige tekstopmaak is ongewijzigd; u kunt dit ongedaan maken.
+1544	Naam voor een opgeslagen stijlenset
+1545	Stijldefinities in deze set: {0}. Bij toepassen worden deze gedeelde definities in het hele boek bijgewerkt; lokale afwijkingen en geïmporteerde CSS blijven behouden.
+1546	De huidige set benoemde stijlen is in deze EPUB opgeslagen. U kunt dit ongedaan maken.
+1547	Deze thema’s wijzigen de definities van benoemde stijlen in de EPUB pas wanneer u er een toepast. Bij opslaan worden de huidige eigen stijlen vastgelegd; als u een opgeslagen set verwijdert, blijft de toegepaste CSS intact. Het uiterlijk van de toepassing en de leesvoorkeuren staan hier los van.
+1548	Het eigen palet van het boek is verwijderd; de kleuren volgen het toegepaste ontwerp.
+1549	Aangepast palet
+1550	Opgeslagen thema verwijderen
+1551	Lettertype van hoofdtekst
+1552	Hoofdtekst: {0}
+1553	Pagina-indeling
+1554	Papierkleur
+1555	Onderdelen van het ontwerp
+1556	Kies een onderdeel van het boek en stel eigen waarden in. Een leeg veld laat de eigenschap aan het boek over; bij opslaan wordt het ontwerp bewaard zonder het toe te passen.
+1557	Inspringing van eerste regel
+1558	Voorbeeldalinea
+1559	Hoofdstuk I
+1560	1. Voetnoot
+1561	Een citaat
+1562	Gegenereerde CSS
+1563	Ontwerp importeren
+1564	Overnemen
+1565	Kopie van {0}
+1566	Opgeslagen boekthema
+1567	Nieuwe stijl
+1568	De oorspronkelijke vormgeving van het boek is hersteld; tekstbewerkingen van daarna zijn behouden.
+1569	Voorbeeld van boekontwerp
+1570	Opslaan en toepassen
+1571	Huidige stijlen als nieuw thema opslaan
+1572	Tekstkleur
+1573	Dikte
+1574	Academisch
+1575	Er bestaat al een palet met deze naam.
+1576	Een opgeslagen boekthema heeft deze naam al. Kies een andere naam of verwijder eerst expliciet de eerder opgeslagen set.
+1577	Een ingebouwd ontwerp gebruikt deze naam al.
+1578	Ingebouwde boekthema’s kunnen niet worden verwijderd of overschreven. Sla in plaats daarvan de huidige stijlen op als nieuw thema.
+1579	Kies een .bpdesign-bestemming voor het boekontwerp.
+1580	Klassiek
+1581	De record van het oorspronkelijke ontwerp {0} is beschadigd.
+1582	De paletcatalogus {0} is beschadigd.
+1583	De catalogus met opgeslagen boekthema’s is beschadigd: {0}.
+1584	Een boekthema heeft een geldige identiteit, minstens één stijl en een naam nodig. Maximumaantal tekens van de naam: {0}.
+1585	Het boekthema bevat ongeldige of herhaalde definities van benoemde stijlen.
+1586	Literair
+1587	Minimaal
+1588	Modern
+1589	{0} ({1})
+1590	Technisch
+1591	Het boek is gewijzigd voordat de kleuren zijn toegepast; kies de kleuren opnieuw.
+1592	Het boekontwerpbestand kan niet worden gelezen.
+1593	Het boekontwerpbestand moet een ander pad hebben dan het origineel, de revisie, de PDF of het projectbestand.
+1594	Het palet van het ontwerp heeft een naam en vijf hexadecimale kleuren nodig.
+1595	Sinds het boek in BookProof is geopend, is er geen ontwerp toegepast. Er is dus geen oorspronkelijk ontwerp om te herstellen.
+1596	Het boek gebruikt al de kleuren van het ontwerp.
+1597	Boekontwerpbestanden van versie {0} worden niet ondersteund.
+1598	Kies een vervangende stijl met een andere klasse.
+1599	Kies een .bpstyles-bestemming voor de stijlbibliotheek.
+1600	Kies minstens één andere stijl dan de overblijvende om samen te voegen.
+1601	{0} ({1})
+1602	Geen element in het gekozen bereik kan de vervangende stijl krijgen.
+1603	Kies minstens één stijl om te importeren.
+1604	{0} kan niet op die manier worden geïmporteerd; voeg een kopie toe of sla de stijl over.
+1605	Pas de concepten van {0} toe of verwerp ze voordat u de stijl daar vervangt.
+1606	De stijlbibliotheek kan niet worden gelezen: definities met een unieke identificatie en ondersteunde CSS zijn vereist.
+1607	De stijlbibliotheek moet een ander pad hebben dan het origineel, de revisie, de PDF of het projectbestand.
+1608	Deze BookProof leest versie 1 van de stijlbibliotheek, niet versie {0}.
+1609	De selectie bevat geen gegenereerde lokale stijlwijzigingen om over te nemen. Pas eerst lokale opmaak toe.
+1610	De benoemde stijl kan {0} in {1} niet bepalen omdat er een sterkere regel van de auteur geldt. Er zijn geen wijzigingen vastgelegd.
+1611	Kies alleen eigenschappen die het voorbeeld van de lokale opmaak aanbiedt.
+1612	Selecteer alinea’s die allemaal de benoemde doelstijl gebruiken voordat u die bijwerkt.
+1613	{0} is een klasse uit de eigen stijlbladen van het boek; wijzig de naam van de klasse in de bron.
+1614	Alleen ongebruikte stijlen die in BookProof zijn gemaakt, kunnen worden verwijderd. Dupliceer een geïmporteerde stijl om een afzonderlijke kopie te beheren.
+1615	Deze stijl wordt nog in het boek gebruikt. Pas een andere stijl op die alinea’s toe voordat u deze verwijdert.
+1616	Het gebruik van de stijl kan niet worden geverifieerd zolang scripts of onleesbare XML ernaar kunnen verwijzen.
+1617	{0}: {1}
+1618	{0} overgenomen van {1}
+1619	{0} opgegeven
+1620	Alineaopmaak
+1621	Boekontwerp importeren
+1622	Stijlen
+1623	Stijl maken
+1624	Tekengrootte
+1625	Tekenstijl
+1626	Thema bewerken
+1627	Nieuw thema
+1628	Stijlblad
+1629	Speciale tekens…
+1630	Opmaak wissen
+1631	Kleuren
+1632	Kleuren aanpassen
+1633	Ontwerpkleuren gebruiken
+1634	Verwisselbare tekens
+1635	Cyrillisch → Latijn
+1636	Afbreking opheffen
+1637	Latijn → Cyrillisch
+1638	Ligaturen
+1639	Aanhalingstekens
+1640	Translitereren
+1641	Unicode-normalisatie
+1642	Witruimte opschonen
+1643	toegepast: {0} {{ {1} }} · {2}:{3}
+1644	overschreven: {0} {{ {1} }} · {2}:{3}
+1645	{0}, berekend {1}, opgegeven {2} {3}
+1646	Regel openen: {0}
+1647	Stijl wijzigen…
+1648	Kleuren toepassen
+1649	Boekkleuren toepassen
+1650	Tekengrootte verkleinen
+1651	Tekengrootte vergroten
+1652	Kleinkapitaal
+1653	Een goedgekeurd herhaald alineapatroon tot stijl maken
+1654	Overeenkomende alinea’s: {0}
+1655	Geoptimaliseerde stijl
+1656	In dit bereik kan geen herhaald alineapatroon veilig tot stijl worden gemaakt.
+1657	Kies een geldig bereik en een geldige modus voor de optimalisatie.
+1658	Selecteer een aangeboden patroon en keur een naam voor de nieuwe stijl goed.
+1659	Selecteer tekst binnen één element of plaats de cursor in de hoofdtekst om aanhalingstekens toe te voegen.
+1660	Kop {0}
+1661	Aangepast
+1662	Boekkleuren aanpassen
+1663	Boekontwerp exporteren
+1664	Naam van boekontwerp wijzigen
+1665	Oorspronkelijk boekontwerp herstellen
+1666	Pagina-einde
+1667	De teller van deze lijst overschrijdt het ondersteunde bereik van gehele getallen. Controleer de nummering in Code.
+1668	Een module-ID is vereist.
+1669	Module '{0}' is twee keer geregistreerd.
+1670	Kringafhankelijkheid tussen modules: {0}.
+1671	Module '{0}' heeft een lege of herhaalde afhankelijkheids-ID.
+1672	Module '{0}' heeft een lege of herhaalde functie-ID.
+1673	Module '{0}' vereist de uitgeschakelde module '{1}'.
+1674	Registreer elke deelnemer voor '{0}' met een afzonderlijk bereik per documentweergave.
+1675	Module '{0}' vereist de ontbrekende module '{1}'.
+1676	Opdrachten zonder handler: {0}
+1677	Dubbele opdracht: {0}
+1678	Openstaande plaatsingen van opdrachten zijn al geïmplementeerd of niet meer geplaatst: {0}
+1679	Een inhoudsopdracht moet een identificatie hebben.
+1680	Inhoudsopdracht '{0}' moet een definitie in de opdrachtencatalogus hebben.
+1681	De inhoudsopdracht “{0}” moet een ondersteunde bronfunctie declareren.
+1682	Inhoudsopdracht '{0}' mist een handler voor een vereiste bronfunctie.
+1683	De opdrachtvoorvoegsels '{0}' en '{1}' overlappen.
+1684	Een opdracht moet een identificatie hebben.
+1685	Opdrachtdefinities herhalen een ID of sneltoets: {0}
+1686	Een module plaatst opdracht “{0}” op “{1}”, maar de opdracht of de plaats is onbekend.
+1687	Opdracht “{0}” wordt door modules meer dan één keer op “{1}” geplaatst.
+1688	Kies een documentfunctie voor de opdracht.
+1689	Meer dan één handler claimt de documentfunctie “{0}” voor deze opdracht.
+1690	Alle tekst
+1691	Boekstructuur
+1692	.NET-regex
+1693	Zoeken
+1694	Zoeken…
+1695	Huidig document
+1696	 · blok {0}, tekst {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Zoekopties
+1699	Letterlijk zoeken houdt exact rekening met Unicode-tekens. Bij Heel woord gelden Unicode-letters, diakritische tekens, cijfers en het onderstrepingsteken als woordtekens. Regex gebruikt cultuuronafhankelijke .NET-vergelijking van UTF-16 met ankers per regel, zonder dat een punt vanzelf regeleinden omvat, en met een time-out van {0} ms. Accenten worden niet verwijderd en er wordt niet genormaliseerd. Wijzigingen gebruikt een eigen fragmentfilter dat niet hoofdlettergevoelig is.
+1700	onbewerkte bron met concepten · opent Code
+1701	Onbewerkte bron
+1702	weergegeven tekst voor taalcontrole uit geldige bronnen/concepten · opent de actieve editor (het bereik in Code kan opmaakcode bevatten)
+1703	Weergegeven tekst
+1704	Zoekresultaten
+1705	{0} · {1}resultaten: {2} · {3}
+1706	Revisie-EPUB
+1707	{0} · {1} · {2} · Unicode, geen normalisatie
+1708	 · {0}
+1709	 · overgeslagen boekbestanden: {0}
+1710	 · overeenkomsten over bestandsgrenzen of gegenereerde grenzen heen, of zonder betrouwbaar bronbereik: {0}
+1711	 · onleesbare boekbestanden: {0}
+1712	Hoofdletters negeren
+1713	Letterlijk
+1714	Hoofdlettergevoelig
+1715	Volgend resultaat
+1716	Voorbeeld van vervangen
+1717	Voorbeeld van alles vervangen
+1718	Vorig resultaat
+1719	Onbewerkte bron doorzoekt tags, attributen en exacte brontekens. Weergegeven tekst doorzoekt de zichtbare tekst voor taalcontrole, zonder verborgen tekst, tags, scripts en labels van pagina’s en verwijzingen; bij het openen in de bron kan er tussenliggende opmaakcode bij zitten.
+1720	Reguliere expressie (.NET)
+1721	Vervangen…
+1722	De vervanging is letterlijke tekst. Regex-vervangingen met opnamegroepen of context worden niet ondersteund. Vervangen in weergegeven tekst behoudt de inline structuur en zet speciale tekens in de ingevoegde tekst om; de onbewerkte bron moet geldige XHTML blijven.
+1723	Hulpmiddelen voor vervangen
+1724	Revisiebron
+1725	Acties
+1726	Alle
+1727	Bestanden
+1728	Vorm van doorzochte tekst
+1729	Zoekdoel
+1730	Selecteer een zoekdoel en voer tekst in.
+1731	Vervanging ongedaan maken
+1732	Unicode · accenten blijven behouden, geen normalisatie
+1733	Heel woord
+1734	Kolom
+1735	Ga naar regel
+1736	Ga naar bronregel
+1737	Regel
+1738	Bronkolom
+1739	Bronregel
+1740	Alle noten
+1741	Aanvullend ·
+1742	Boek ({0}) {1}{2}
+1743	Uit koppen — het boek heeft geen inhoudsopgave
+1744	{0} (doel ontbreekt)
+1745	Geen overeenkomende koppen.
+1746	Alles uitvouwen
+1747	Alles samenvouwen
+1748	{0} uitvouwen
+1749	{0} samenvouwen
+1750	Huidig hoofdstuk tonen
+1751	Ga naar hoofdstuk of sectie
+1752	Bewerkbare revisie
+1753	{0} · {1} · {2} · {3} · vastgelegde bytes: {4:N0}
+1754	Inhoud filteren
+1755	Lettertypen
+1756	Ga naar verwijzing
+1757	Ga naar noot
+1758	Afbeeldingen
+1759	Er is geen eerdere plaats in de inhoudsgeschiedenis.
+1760	Er is geen latere plaats in de inhoudsgeschiedenis.
+1761	Er is geen eerdere kop in dit boek.
+1762	Er is geen latere kop in dit boek.
+1763	De noot staat niet in het boek
+1764	De verwijzing heeft geen identificatie
+1765	Geen verwijzing leidt naar deze noot
+1766	Noot zonder verwijzing
+1767	niet-toegepaste concepten staan niet in de lijst
+1768	Weergegeven noten
+1769	Weergegeven noten: {0} van {1} · met problemen: {2}
+1770	Met problemen
+1771	Overige
+1772	Pakket en navigatie
+1773	Gedrukt EPUB-label: {0}. Dit is geen vel van de editor en geen fysieke PDF-index.\n{1} · bronregel {2}
+1774	, alleen-lezen
+1775	 · Alleen-lezen
+1776	{0} ({1})
+1777	Eindnoten
+1778	Noten
+1779	Boekbestanden
+1780	Noten zoeken
+1781	{0} · {1} · {2} · bronregel {3} · {4}
+1782	{0}\n{1} · bronregel {2}
+1783	Stijlen
+1784	Tekst
+1785	Fragment van vastgelegde wijziging
+1786	Wijzigingen · open eerst een origineel en een revisie om te vergelijken.
+1787	Wijzigingen · filter: {0} · resultaten: {1} · fragmenten uit de vastgelegde vergelijking
+1788	Huidig document · {0} · {1}
+1789	{0} · voer tekst in. Zoeken in: {1} · {2}
+1790	Onbewerkte bron
+1791	Weergegeven tekst voor taalcontrole
+1792	Revisie-EPUB
+1793	Zoekresultaten gewijzigd; voer Zoeken opnieuw uit.
+1794	Zoeken… · lokale verwerking
+1795	{0} · {1} · overeenkomst in weergegeven tekst · {2} · bron {3}:{4}
+1796	{0} · {1} · overeenkomst in bron {2}:{3}
+1797	Het boek is gewijzigd sinds in de weergegeven tekst is gezocht. Voer Zoeken opnieuw uit.
+1798	De bron is gewijzigd sinds deze zoekopdracht. Voer Zoeken opnieuw uit.
+1799	Enter voert de geselecteerde opdracht uit · Esc sluit
+1800	Overeenkomende opdrachten

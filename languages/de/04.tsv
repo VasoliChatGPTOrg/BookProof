@@ -1,0 +1,300 @@
+901	{0} ist das einzige Dokument im Spine.
+902	Das Paketdokument hat kein Element {0}.
+903	Das Navigationsdokument wurde geändert, bevor die Seitenliste angewendet wurde; öffnen Sie die Seitenliste erneut.
+904	Die page-list-Navigation enthält keine geordnete Liste zum Bearbeiten.
+905	Das Navigationsdokument wurde geändert, bevor das Inhaltsverzeichnis angewendet wurde. Öffnen Sie „Inhalt“ erneut.
+906	Dieses EPUB hat kein EPUB-3-Navigationsdokument, das bearbeitet werden kann.
+907	Geben Sie eine Kennung ein; ein EPUB benötigt eine.
+908	Geben Sie einen Titel ein; ein EPUB benötigt einen.
+909	„{0}“ ist keine gültige XML-ID.
+910	Die ID {0} wird von mehreren Einträgen verwendet.
+911	{0} kann nicht angewendet werden: {1}
+912	„{0}“ ist kein Medientyp.
+913	Nur ein XHTML-Eintrag kann das Navigationsdokument sein.
+914	Nur ein Eintrag kann das Navigationsdokument sein.
+915	{0} hat keinen einzelnen Wert zum Bearbeiten und bleibt unverändert.
+916	{0} darf nicht leer sein; BookProof behält vorhandene Metadaten bei, statt sie zu entfernen.
+917	{0} enthält Zeichen, die in XML nicht zulässig sind.
+918	Nur PNG-, JPEG-, GIF- und WebP-Bilder sowie TrueType-, OpenType-, WOFF- und WOFF2-Schriften können ersetzt werden; {0} ist {1}.
+919	Die Datei {0} enthält kein Element mit der ID „{1}“.
+920	Die Datei {0} ist nicht im Buch vorhanden.
+921	Das Manifest führt diese Datei nicht auf.
+922	Der Spine-Eintrag {0} ist kein lesbares XHTML-Dokument.
+923	Der Spine nennt den Eintrag „{0}“, den das Manifest nicht aufführt.
+924	Der Spine führt {0} mehrfach auf.
+925	Das aktive Validierungsprofil lässt die Metadaten {0} nicht zu.
+926	Das Paket wurde geändert, bevor die Manifeständerung angewendet wurde; öffnen Sie das Manifest erneut.
+927	Die Paketmetadaten wurden geändert, bevor die Bearbeitung angewendet wurde. Öffnen Sie „Metadaten“ erneut.
+928	Das Paketdokument hat kein metadata-Element.
+929	Eine Ersatzdatei darf die Ressourcengrenze von 64 MiB nicht überschreiten.
+930	Die Ersatzdatei ist {0}, {1} dagegen {2}. Wählen Sie eine Datei im selben Dateiformat aus, damit Verweise und Manifesteintrag korrekt bleiben.
+931	Die Ersatzdatei hat dieselben Bytes wie {0}; es wurde nichts geändert.
+932	Wählen Sie als Ersatz ein PNG-, JPEG-, GIF- oder WebP-Bild oder eine TrueType-, OpenType-, WOFF- oder WOFF2-Schrift aus.
+933	Die Revision wurde geändert, bevor {0} ersetzt wurde. Wählen Sie die Ersatzdatei erneut aus.
+934	Eintrag hinzufügen
+935	Seite hinzufügen
+936	Anwenden
+937	Manifest anwenden
+938	Metadaten anwenden
+939	Seitenliste anwenden
+940	Inhalt anwenden
+941	Der Inhalt wurde mit seinen Links nach {0} verschoben. „Rückgängig“ verschiebt ihn zurück.
+942	Das ausgewählte Bild erhält die EPUB-Cover-Eigenschaft; seine anderen Verwendungen im Text und seine Bytes bleiben unverändert.
+943	Coverbild
+944	Das Buch gibt kein Coverbild an.
+945	Buchmetadaten
+946	Aus Seitenmarken erstellen
+947	Bezeichnung
+948	Eintrag {0}: {1}
+949	Ziel
+950	(keine Bezeichnung)
+951	{0}, Ebene {1}, {2}. {3}
+952	{0} · vor dem vorherigen Eintrag der Lesereihenfolge
+953	{0}
+954	{0} · Spine {1}
+955	Aktuelles Cover: {0}
+956	Titel
+957	Der Inhalt von {0} wurde am Ende von {1} angefügt, und alle Links darauf wurden angepasst. „Rückgängig“ trennt beide wieder.
+958	Inhaltsverzeichnis bearbeiten
+959	Dateiname
+960	Verwenden Sie Buchstaben, Ziffern, Bindestriche, Unterstriche und Punkte. Eine umbenannte Datei bleibt in ihrem Ordner und behält ihre Erweiterung; alle Links darauf werden im selben Schritt aktualisiert.
+961	Bilddatei importieren…
+962	Einrücken
+963	Bearbeiten Sie IDs, Medientypen und Eigenschaften. Eine geänderte ID wird im Spine und in anderen Paketverweisen ersetzt; benennen Sie eine Ressource um, um ihr href zu ändern.
+964	ID
+965	Medientyp
+966	Eigenschaften
+967	Einträge: {0}; mit Problemen: {1}.
+968	Ausgewähltes Dokument mit dem nächsten zusammenführen
+969	Mit dem nächsten Dokument zusammenführen
+970	Autor
+971	Geänderte Werte werden in einem Schritt, den „Rückgängig“ zurücknimmt, in das Paket geschrieben. Alle anderen Metadatenelemente, Attribute und Verfeinerungen bleiben erhalten, und nichts wird entfernt.
+972	Kennung
+973	Unverändert beibehalten: {0}
+974	Sprache (BCP 47)
+975	Titel
+976	In das nächste Dokument verschieben
+977	In das vorherige Dokument verschieben
+978	Nach unten
+979	Nach oben
+980	Ausgewählte Blöcke in das nächste Dokument verschieben
+981	Ausgewählte Blöcke in das vorherige Dokument verschieben
+982	Weitere Metadaten
+983	Ausrücken
+984	Jede Zeile nennt eine gedruckte Seite einmal und verweist in der Lesereihenfolge auf deren Seitenmarke. Inhaltsverzeichnis und Spine-Reihenfolge werden nicht geändert.
+985	Seitenbezeichnung
+986	Seiten: {0}; mit Problemen: {1}.
+987	Link zur Seitenmarke
+988	Entfernen
+989	Entfernen
+990	Buchcover
+991	Inhalt erzeugen
+992	Manifest
+993	Seitenliste
+994	Vor diesem Block teilen
+995	{0} vor dem ausgewählten Block in ein neues Dokument teilen
+996	Blöcke des Dokuments
+997	defekte Links: {0}
+998	Der Entwurf von {0} enthält einen Fehler. Angezeigt wird der letzte gültige Text.
+999	Der Entwurf des Pakets kann nicht gelesen werden, daher wird die angewendete Struktur angezeigt: {0}
+1000	Sprache {0}
+1001	{0} in {1}
+1002	Links der Datei
+1003	Nächstes Problem
+1004	Wählen Sie ein Dokument aus, um seine Blöcke anzuzeigen.
+1005	Das Buch hat kein Inhaltsverzeichnis.
+1006	Kein Link verbindet diese Datei mit einer anderen.
+1007	außerhalb der linearen Lesereihenfolge
+1008	{0} wurde geöffnet.
+1009	Strukturübersicht
+1010	Inhaltsverzeichnis
+1011	Manifest bearbeiten
+1012	Die Revision hat keine Strukturknoten.
+1013	Gehe zu
+1014	Dateien (Manifest)
+1015	{0} – Problem: {1}
+1016	Lesereihenfolge (Spine)
+1017	{0}. {1}
+1018	Inhaltseinträge: {0}; Dokumente in der Lesereihenfolge: {1}; Dateien: {2}; Probleme: {3}.
+1019	Struktur
+1020	{0} wurde seit dem Einlesen geändert, daher wurde nichts geöffnet.
+1021	Struktur des Buches wird gelesen…
+1022	Titel „{0}“
+1023	Verwendet von {0} ({1})
+1024	Verwendet {0} ({1})
+1025	Inhaltsverzeichnis
+1026	Jeder Eintrag verweist auf ein Spine-Dokument oder eine seiner Überschriften. Ein Eintrag darf höchstens eine Ebene tiefer liegen als der Eintrag davor; Einträge, die in der Lesereihenfolge vor dem vorherigen stehen, werden gekennzeichnet. Nur die toc-Liste wird neu geschrieben, in einem Schritt, den „Rückgängig“ zurücknimmt.
+1027	Überschriften einbeziehen
+1028	Die Einträge stammen aus den Überschriften in der Reihenfolge des Spine und werden zur Prüfung im Editor für das Inhaltsverzeichnis geöffnet. Bezeichnungen vorhandener Einträge und gültige manuelle Einträge bleiben erhalten; bis Sie sie anwenden, wird nichts geschrieben.
+1029	Überschriften 1 bis {0}
+1030	Als Cover verwenden
+1031	›
+1032	Weitere Elemente: {0}
+1033	{0} auswählen
+1034	Wenden Sie den Entwurf des Navigationsdokuments an oder verwerfen Sie ihn, bevor Sie das Inhaltsverzeichnis bearbeiten.
+1035	Als Cover festgelegt: {0}.
+1036	Die Revision wurde während der Auswahl des Covers geändert; wählen Sie es erneut aus.
+1037	Das Cover konnte nicht geändert werden.
+1038	Manifest aktualisiert; geänderte Einträge: {0}.
+1039	Das Manifest konnte nicht geändert werden.
+1040	Das Manifest ist unverändert.
+1041	Metadaten
+1042	Metadaten geändert. „Rückgängig“ nimmt die Änderung zurück, „Speichern“ übernimmt sie in das Projekt.
+1043	Die Metadaten konnten nicht geändert werden: {0}
+1044	Metadaten unverändert.
+1045	Öffnen Sie eine EPUB-Revision mit einem Navigationsdokument, um ihr Inhaltsverzeichnis zu bearbeiten.
+1046	Seitenliste angewendet; Seiten: {0}.
+1047	Die Seitenliste konnte nicht geändert werden.
+1048	Die Seitenliste ist unverändert.
+1049	Inhaltsverzeichnis geändert. „Rückgängig“ nimmt die Änderung zurück, „Speichern“ übernimmt sie in das Projekt.
+1050	Das Inhaltsverzeichnis konnte nicht geändert werden: {0}
+1051	Inhaltsverzeichnis unverändert.
+1052	{0} Übersprungene Überschriften ohne ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nÜbernommene Bytes: {5:N0}\n\n{6}
+1054	Nur PNG-, JPEG-, GIF- und WebP-Bilder sowie TrueType-, OpenType-, WOFF- und WOFF2-Schriften können ersetzt werden.
+1055	Ressourcen des Originals sind schreibgeschützt.
+1056	{0} ersetzen
+1057	„Ersetzen“ behält diesen Pfad, seine Verweise und seinen Manifesteintrag bei; „Rückgängig“ stellt die vorherigen Bytes wieder her.
+1058	Die Ressource konnte nicht ersetzt werden: {0}
+1059	{0} · {1} · Ressourcenmetadaten im Inspektor
+1060	{0} wurde ersetzt (Bytes: {1:N0}); Pfad, Verweise und Manifesteintrag sind unverändert. „Rückgängig“ stellt die vorherigen Bytes wieder her.
+1061	Wählen Sie unter „Buch“ ein Bild oder eine Schriftart der Revision aus, um sie zu ersetzen.
+1062	Dokument hinzufügen
+1063	Verweise suchen
+1064	In der Lesereihenfolge nach vorn
+1065	In der Lesereihenfolge nach hinten
+1066	Datei entfernen
+1067	Datei umbenennen
+1068	{0} wurde hinzugefügt. „Rückgängig“ entfernt es wieder.
+1069	{0} wurde in der Lesereihenfolge verschoben. „Rückgängig“ verschiebt es zurück.
+1070	Der Dateivorgang wurde nicht angewendet: {0}
+1071	{0} wurde mit dem Manifesteintrag entfernt. „Rückgängig“ stellt beides wieder her.
+1072	{0} wurde in {1} umbenannt, einschließlich aller Links darauf. „Rückgängig“ stellt den alten Namen wieder her.
+1073	Neues Dokument
+1074	{0} am Textcursor in ein neues Dokument teilen
+1075	{0} wurde geteilt; der Rest steht in {1}, das in der Lesereihenfolge folgt, und Links auf verschobene IDs wurden angepasst.
+1076	Quelltext oder Textcursor wurden geändert, während das neue Dokument benannt wurde; es wurde nichts geteilt.
+1077	Ausgewähltes Bild oder ausgewählte Schriftart ersetzen
+1078	Öffnen Sie eine EPUB-Revision, um ihre Paketmetadaten zu bearbeiten.
+1079	Wenden Sie den Entwurf des Paketdokuments an oder verwerfen Sie ihn, bevor Sie Metadaten bearbeiten.
+1080	Buchmetadaten bearbeiten
+1081	Dokument nach dem ausgewählten hinzufügen
+1082	Ausgewählte Datei umbenennen
+1083	Ausgewählte Datei entfernen
+1084	Ausgewähltes Dokument nach vorn verschieben
+1085	Ausgewähltes Dokument nach hinten verschieben
+1086	Öffnen Sie eine EPUB-Revision, um ihre Dateien hinzuzufügen, umzubenennen, zu entfernen oder umzuordnen.
+1087	Wählen Sie zuerst unter „Buch“ eine Datei der Revision aus.
+1088	Abschnittsumbruch
+1089	Verweise auf die ausgewählte Datei suchen
+1090	Befunde nennen, was wo fehlt; es wird keine Beschreibung erfunden. Der Kontrast wird für die Farben geprüft, die das Buch angibt; Text ohne Farbangabe gilt als schwarz, eine Seite als weiß. Prüfen Sie Text über Bildern und in durchscheinenden Farben mit dem Auge.
+1091	Barrierefreiheitsprüfung: Fehler: {0}, Warnungen: {1}.
+1092	Wiederholte Überschrift auf derselben Ebene
+1093	Leere Überschrift
+1094	{0} · {1} · {2} · {3}
+1095	Bild ohne Alternativtext
+1096	Link ohne Text
+1097	Text mit zu geringem Kontrast
+1098	Das Paket gibt keine Buchsprache an
+1099	Das Dokument gibt keine Sprache an
+1100	Überschrift überspringt eine Ebene
+1101	SVG ohne Titel oder Bezeichnung
+1102	Tabelle ohne Kopfzellen
+1103	Alle Kategorien
+1104	Alle Schweregrade
+1105	Inline-style-Attribute zulassen
+1106	Verifizierte erzeugte Formatklassen zulassen
+1107	Attribute
+1108	Klassen
+1109	CSS-Eigenschaften
+1110	Elemente
+1111	Metadaten
+1112	Metadateneigenschaften
+1113	Profil anwenden
+1114	Export blockieren, solange die Validierung Fehler meldet
+1115	Übernommene Revision
+1116	Übernommene Revision + semantische Prüfung des Originals
+1117	Details
+1118	Fehler bei der Entwurfsanalyse. {0}
+1119	Entwurfsvorschau · Änderungen: {0} · Fehler: {1} · Warnungen: {2}
+1120	Entwurfsvorschau · Fehler: {0} · Warnungen: {1}
+1121	Fehler
+1122	Fehler
+1123	Validierungsprobleme nach Kategorie filtern
+1124	Validierungsprobleme nach Schweregrad filtern
+1125	Aktuell
+1126	Veraltet
+1127	Kategorie
+1128	Schweregrad
+1129	Status
+1130	 · Interne Prüfungen von BookProof · EPUBCheck nicht ausgeführt
+1131	Keine Befunde zur Barrierefreiheit im XHTML des Buches.
+1132	Keine Revision validiert.
+1133	Keine Revision validiert
+1134	Öffnen Sie eine Revision, um sie zu validieren.
+1135	Quelltext des ausgewählten Problems öffnen
+1136	Quelltext öffnen
+1137	„{0}“ in {1} enthält Leerraum; schreiben Sie einen Namen pro Zeile.
+1138	Revision noch nicht validiert.
+1139	Barrierefreiheitsprüfung
+1140	Probleme durchsuchen
+1141	Filtert die Tabelle nach Befundtext, Regel, Schweregrad, Kategorie, Status oder Stelle im Quelltext.
+1142	Vorschlag
+1143	Vorschläge
+1144	{0}. Aktivieren Sie dies, um den übernommenen Inhalt zu validieren und „Validierung“ zu öffnen. Ausstehende Entwürfe bleiben erhalten und werden in diese Prüfung nicht einbezogen.
+1145	{0} · Befund zum gesamten Buch
+1146	{0} · Projektversion {1} · Fehler: {2} · Warnungen: {3}
+1147	Fehler: {0} · Warnungen: {1}
+1148	Entwürfe nicht validiert · letzte Prüfung des übernommenen Stands: {0}
+1149	Entwürfe nicht validiert
+1150	Validierung fehlgeschlagen
+1151	Validierung fehlgeschlagen · Ergebnisse nicht verfügbar · {0}
+1152	Validierung fehlgeschlagen · Ergebnisse nicht verfügbar
+1153	CSS
+1154	Links und IDs
+1155	Markup
+1156	Anmerkungen
+1157	Prüfung des Originals
+1158	Sonstige
+1159	Paket
+1160	Seiten
+1161	 · Entwürfe nicht validiert (ausstehend: {0}, ungültig: {1})
+1162	Validierung: keine Revision
+1163	Validierung ausstehend
+1164	 · Entwürfe nicht validiert (ausstehend: {0})
+1165	Fehler: {0} · Warnungen: {1} · Vorschläge: {2}
+1166	Validierungsprobleme
+1167	Fehler, Warnungen und Vorschläge zum übernommenen Inhalt. Drücken Sie die Eingabetaste oder doppelklicken Sie, um den geprüften Quelltext zu öffnen. Ausstehende Entwürfe bleiben erhalten.
+1168	Validierungsprofil
+1169	Validierung und Export prüfen die Revision anhand dieses Profils. Eine angewendete Änderung wird in diesem Projekt aufgezeichnet und mit ihm gespeichert; ein Name pro Zeile.
+1170	Regel: {0}
+1171	Validierung veraltet
+1172	 · Ergebnisse veraltet; Validierung ausführen
+1173	Ergebnisse veraltet · Validierung ausführen
+1174	Lässt Klassen aus unveränderten, von BookProof erzeugten Stylesheets für benannte Formate und direkte Formatierung zu. Ihre Deklarationen müssen die von diesem Profil zugelassenen CSS-Eigenschaften verwenden. Ein Klassenpräfix allein genügt nicht.
+1175	Warnung
+1176	Warnungen
+1177	Das Buch wurde nach der Prüfung geändert; führen Sie sie erneut aus.
+1178	Das Validierungsproblem konnte nicht geöffnet werden: {0}
+1179	Dieser Befund betrifft das gesamte Buch und hat keine einzelne Stelle im Quelltext. Prüfen Sie seine Regel und die Details.
+1180	Das Validierungsproblem ist veraltet; führen Sie die Validierung aus und wählen Sie den aktuellen Befund aus.
+1181	Der validierte Quelltext wurde geändert; führen Sie die Validierung aus, bevor Sie zu diesem Befund wechseln.
+1182	Keine Momentaufnahme der Validierung verfügbar. Führen Sie zuerst die Validierung aus.
+1183	 · Entwürfe ausgeschlossen
+1184	 · veraltete Ergebnisse des übernommenen Stands gekennzeichnet
+1185	Validierungsbericht als HTML exportiert
+1186	Validierungsbericht als JSON exportiert · {0} · erfasste Projektversion {1}{2}{3}
+1187	Quelltext oder Ergebnis der Validierung wurden während der Auswahl des Ziels geändert. Exportieren Sie den Bericht erneut.
+1188	Validierungsbericht als Text exportiert
+1189	{0} {1}. Es wurden keine Dateien geschrieben.
+1190	{0} {1}. Es wurden keine Dateien geschrieben; alle Entwürfe bleiben ausstehend.
+1191	{0} Prüfen Sie das ausgewählte Validierungsproblem zum gesamten Buch. Es wurden keine Dateien geschrieben.
+1192	Der Entwurf wurde geändert, während sein Fehler geöffnet wurde. Führen Sie „Speichern“ oder „Exportieren“ mit dem aktuellen Quelltext erneut aus.
+1193	Validierungsbericht als HTML exportieren
+1194	Validierungsbericht als Text exportieren
+1195	Exportiert die erfasste Momentaufnahme der Validierung als JSON; Umfang, Version, Stellen, veralteter Zustand und ausgeschlossene Entwürfe werden ausdrücklich angegeben. Entwürfe werden dabei nicht angewendet, und das Projekt wird nicht gespeichert.
+1196	Fehler beim Exportieren des Berichts: {0} Versuchen Sie es erneut, wenn Sie bereit sind.
+1197	Validierungsbericht als JSON exportieren
+1198	Wählen Sie ein JSON-, HTML- oder Textziel für den Validierungsbericht aus.
+1199	Der Bericht muss einen anderen Pfad verwenden als das Original, die Revision, das PDF oder die Projekteingabe.
+1200	Schweregrad|Regel|Stelle|Meldung|Details
