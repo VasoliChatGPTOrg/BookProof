@@ -138,6 +138,7 @@ public static class BookPrintService
                 PrintFlow.TitlePageStyle,
                 PrintFootnotes.Style,
                 PrintFootnotes.CollectedStyle,
+                PrintHiddenNotes.Style,
                 PrintContentsPages.Style,
                 PrintIndexPages.Style,
                 pdfSettings.Style,

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
+using System.Resources;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using HarfBuzzSharp;
@@ -8,6 +9,8 @@ using PDFtoImage;
 using SkiaSharp;
 using Svg.Skia;
 using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preferences;
 using Buffer = HarfBuzzSharp.Buffer;
 using RenderOptions = PDFtoImage.RenderOptions;
 
@@ -71,6 +74,8 @@ internal static partial class DistributionVerification
             throw new InvalidDataException( UiText.TheSerbianInterfaceCatalogIsMissing );
         }
 
+        VerifyInterfaceLanguages();
+
         var assembly = typeof( App ).Assembly;
         var process = Environment.ProcessPath!;
         var file = FileVersionInfo.GetVersionInfo( process );
@@ -85,7 +90,7 @@ internal static partial class DistributionVerification
             image.Width,
             image.Height,
             typeface.FamilyName,
-            [ InterfaceLanguageSetting.EnglishTag, serbian.Name ],
+            [ .. InterfaceLanguageSetting.Available.Select( locale => locale.InterfaceCulture.Name ) ],
             licenses,
             shapedGlyphs ),
             ReportJson.Default.DistributionReport );
@@ -95,6 +100,20 @@ internal static partial class DistributionVerification
         }
 
         Console.WriteLine( report );
+    }
+
+    // #521: a package carries the text of every language it offers for each catalog of the edition, not only for the shell.
+    private static void VerifyInterfaceLanguages()
+    {
+        ResourceManager[] catalogs = [ UiText.Resources, ControlsText.Resources, BookModelErrors.Resources, .. FullStudioModules.Modules.OfType<ILocalizedModule>().Select( module => module.Texts ) ];
+        foreach ( var locale in InterfaceLanguageSetting.Available.Where( locale => locale != InterfaceLocales.English ) )
+        {
+            var missing = catalogs.FirstOrDefault( catalog => catalog.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is null );
+            if ( missing is not null )
+            {
+                throw new InvalidDataException( UiText.Format( UiText.AnInterfaceCatalogIsMissing, missing.BaseName, locale.Name ) );
+            }
+        }
     }
 
     // Issue #516: use the same bundled font through the native HarfBuzz library in the shipped package.

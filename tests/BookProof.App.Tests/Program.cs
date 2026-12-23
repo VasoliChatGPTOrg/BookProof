@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.App.Tests;
 using Xunit.Runner.InProc.SystemConsole;
 
@@ -7,6 +8,14 @@ var root = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../.
 var captures = Path.Combine( root, "artifacts", "gui-captures" );
 
 var baselines = Path.Combine( root, "tests/BookProof.App.Tests/Baselines" );
+
+// #521: pictures in a chosen interface language, as in: --language sr-Cyrl --capture-gui <folder>
+var language = args is [ "--language", var tag, .. ] ? InterfaceLocales.Find( tag ) ?? throw new ArgumentException( "No interface language has the tag " + tag ) : InterfaceLocales.English;
+
+if ( language != InterfaceLocales.English )
+{
+    args = args[ 2 .. ];
+}
 
 return args switch
 {
@@ -38,6 +47,8 @@ int RenderWorkspaces( string path, bool dark )
 int Started( Func<int> command )
 {
     using GuiDataFolder folder = new();
+    CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = language.InterfaceCulture;
     GuiApplication.BuildAvaloniaApp().SetupWithoutStarting();
+    InterfacePresentation.Apply( Application.Current!, language );
     return command();
 }

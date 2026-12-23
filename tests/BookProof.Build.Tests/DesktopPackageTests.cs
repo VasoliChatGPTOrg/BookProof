@@ -109,6 +109,13 @@ public sealed class DesktopPackageTests : IDisposable
         Assert.Equal( Version, properties[ "BookProofBuildVersion" ] );
         Assert.Contains( MacBundle.Messages( Repository.Root, ".sr-Latn" )[ "MacLaunchReadme" ], readme );
         Assert.DoesNotContain( "@Mac", script );
+        // #521: every language with text has its launch messages, Serbian in both scripts. The branch of the more specific
+        // locale stands first, and English takes every other one.
+        string[] branches = [ "        sr_Cyrl*|sr*@cyrillic)\n", "        sr*)\n", "        *)\n" ];
+        string[] suffixes = [ ".sr-Cyrl", ".sr-Latn", "" ];
+        var positions = branches.Zip( suffixes, ( branch, suffix ) => script.IndexOf( $"{branch}            prompt='{MacBundle.Messages( Repository.Root, suffix )[ "MacLaunchPermissionPrompt" ]}'\n", StringComparison.Ordinal ) ).ToArray();
+        Assert.All( positions, position => Assert.True( position > 0 ) );
+        Assert.Equal( positions.Order(), positions );
         var manifest = Path.Combine( root, MacBundle.Manifest );
         Assert.Contains( DesktopPackage.Digest( manifest ), script );
         var expected = Directory.GetFiles( Path.Combine( root, "BookProof.app" ), "*", SearchOption.AllDirectories )

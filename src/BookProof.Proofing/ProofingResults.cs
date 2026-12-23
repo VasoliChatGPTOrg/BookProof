@@ -127,8 +127,8 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
         if ( !ReferenceEquals( request.Session, _ignoredOccurrenceSession ) || _ignoredOccurrences.Count == 0 )
             return [];
         var sources = request.Sources.ToDictionary( source => source.Path, source => source.Text, StringComparer.Ordinal );
-        return _ignoredOccurrences.Where( item => !sources.TryGetValue( item.Finding.Path, out var source ) ||
-            Context( source, item.Finding.Range ) == item.Context ).ToHashSet();
+        return [ .. _ignoredOccurrences.Where( item => !sources.TryGetValue( item.Finding.Path, out var source ) ||
+            Context( source, item.Finding.Range ) == item.Context ) ];
     }
 
     public static string? Context( string source, SourceTextRange range )

@@ -1,6 +1,7 @@
 using Vipl.BookProof.App.Tests;
 using BookProofApp = Vipl.BookProof.App.App;
 using Vipl.BookProof.SingleView.Tests;
+using Vipl.BookProof.View.TestFixtures;
 
 [ assembly: SupportedOSPlatform( "linux" ) ]
 [ assembly: SupportedOSPlatform( "windows" ) ]
@@ -27,11 +28,15 @@ public sealed class SingleViewFixture : IDisposable
         Environment.SetEnvironmentVariable( "XDG_DATA_HOME", _data.FullName );
     }
 
-    public static AppBuilder BuildAvaloniaApp() => BookProofApp.ConfigureFonts( AppBuilder.Configure<BookProofApp>()
-        .UseHeadless( new AvaloniaHeadlessPlatformOptions
-        {
-            UseHeadlessDrawing = false
-        } ).UseSkia() );
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        PseudoLanguage.Install();
+        return BookProofApp.ConfigureFonts( AppBuilder.Configure<BookProofApp>()
+            .UseHeadless( new AvaloniaHeadlessPlatformOptions
+            {
+                UseHeadlessDrawing = false
+            } ).UseSkia() );
+    }
 
     public void Dispose()
     {

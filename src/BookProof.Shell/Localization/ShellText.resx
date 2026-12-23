@@ -498,9 +498,6 @@
   <data name="DocumentViewPreferences" xml:space="preserve">
     <value>Document view preferences…</value>
   </data>
-  <data name="EnglishLanguageName" xml:space="preserve">
-    <value>English</value>
-  </data>
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Interface language</value>
   </data>
@@ -1040,5 +1037,26 @@
   </data>
   <data name="Workspace" xml:space="preserve">
     <value>Workspace</value>
+  </data>
+  <data name="ChooseInterfaceLanguage" xml:space="preserve">
+    <value>Choose interface language…</value>
+  </data>
+  <data name="SearchInterfaceLanguages" xml:space="preserve">
+    <value>Search by own or English name</value>
+  </data>
+  <data name="SystemInterfaceLanguageChoice" xml:space="preserve">
+    <value>System ({0})</value>
+  </data>
+  <data name="InterfaceLanguageAliasNote" xml:space="preserve">
+    <value>{0} · shows the interface in {1}, not in a translation of its own</value>
+  </data>
+  <data name="InterfaceLanguageFontNote" xml:space="preserve">
+    <value>{0} · this device has no font for this script</value>
+  </data>
+  <data name="InterfaceLanguageNoMatch" xml:space="preserve">
+    <value>No available language has this name.</value>
+  </data>
+  <data name="InterfaceLanguageScope" xml:space="preserve">
+    <value>The change applies at once. The book, its language and your drafts stay as they are.</value>
   </data>
 </root>
