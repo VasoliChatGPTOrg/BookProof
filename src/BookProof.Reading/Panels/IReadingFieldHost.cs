@@ -16,6 +16,9 @@ public interface IReadingFieldHost
 
     ScrollViewer? Scroll( BookSide side );
 
+    /// <summary>The reader moves on, so what a jump showed no longer holds the reading place (#414).</summary>
+    void EndReveal( BookSide side );
+
     Task ChooseReadingAsync( ReadingPreferences reading );
 
     Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change );

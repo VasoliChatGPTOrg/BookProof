@@ -55,9 +55,10 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         List<string> status = [];
         NoteNavigator notes = new( () => session,
             _ => throw new InvalidOperationException(),
-            ( location, current ) =>
+            ( location, current, goes ) =>
         {
-            Assert.True( current() );
+            // #414 ("Exact fragment navigation"): the target of a link is a place to go on reading from.
+            Assert.True( current() && goes );
             opened.Add( location );
             return Task.CompletedTask;
         },
@@ -84,9 +85,10 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         List<string> status = [];
         NoteNavigator notes = new( () => reading,
             _ => model,
-            ( location, current ) =>
+            ( location, current, goes ) =>
         {
-            Assert.True( current() );
+            // #414: moving between the note references only shows the next one, so the text around it stays where it can.
+            Assert.True( current() && !goes );
             opened.Add( location );
             reading.SetBook( Revision, replacement );
             Assert.False( current() );

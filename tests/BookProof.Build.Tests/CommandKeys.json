@@ -116,6 +116,8 @@
       "required": [
         "ContentsBack",
         "ContentsForward",
+        "ReadNextHeading",
+        "ReadPreviousHeading",
         "RibbonNextNote",
         "RibbonPreviousNote",
         "ShowBookContents",
@@ -822,7 +824,7 @@
       "sources": [
         "BookProof.Navigation/BookNavigationCommands.cs",
         "BookProof.Navigation/BookPlaces.cs",
-        "BookProof.Navigation/ContentsNavigation.cs",
+        "BookProof.Navigation/Contents/ContentsNavigation.cs",
         "BookProof.Navigation/DocumentPlaceProviders.cs",
         "BookProof.Navigation/FindCommands.cs",
         "BookProof.Navigation/FindSession.cs",

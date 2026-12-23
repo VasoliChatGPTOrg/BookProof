@@ -25,6 +25,9 @@ public interface IPositionStatusHost
 
     ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading );
 
+    /// <summary>The reader has stayed at a place of the book for a moment.</summary>
+    void BookPlaceReached();
+
     void Show( string text, string detail );
 
     string? Failure( Exception exception, string context );
@@ -122,6 +125,11 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
             var physical = Session.Project.PdfPage;
             var reading = !pdfFocused && host.Reading( side );
             var ( path, location, _ ) = DocumentPosition.Resolve( State, side, State.ActivePath, reading );
+            if ( !pdfFocused )
+            {
+                host.BookPlaceReached();
+            }
+
             if ( !pdfFocused && ( location is null || path is null ) )
             {
                 host.Show( NavigationText.EPUBPositionUnknown, NavigationText.SelectTextOrNavigateToASupportedParagraph );

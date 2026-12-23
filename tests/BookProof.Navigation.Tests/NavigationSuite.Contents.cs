@@ -55,7 +55,7 @@ public sealed partial class NavigationSuite
         var unlisted = await ContentsBook( landmarksOnly );
         var headings = BookContents.Read( unlisted );
         Assert.False( BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
-        Assert.True( NavigationRules.Current( headings, "b.xhtml", null ) == 1 && NavigationRules.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2 && NavigationRules.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && NavigationRules.Current( headings, "extra.xhtml", 0 ) == - 1,
+        Assert.True( Current( "b.xhtml", null ) == 1 && Current( "b.xhtml", headings[ 2 ].SourceOffset ) == 2 && Current( "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && Current( "extra.xhtml", 0 ) == - 1,
             "The entry being read is not the last heading at or before the place" );
         var history = new NavigationHistory<string>();
         Assert.True( history is { CanGoBack: false, CanGoForward: false } && history.Back() is null && history.Forward() is null, "An empty history moves" );
@@ -74,5 +74,8 @@ public sealed partial class NavigationSuite
         Assert.True( history.Count == NavigationHistory<string>.Capacity && history.Current == "p" + ( NavigationHistory<string>.Capacity + 4 ), "The history is not bounded" );
         history.Clear();
         Assert.True( history is { Count: 0, Current: null, CanGoBack: false }, "Clear left places" );
+        return;
+
+        int Current( string path, int? place ) => NavigationRules.Current( headings, path, place, index => headings[ index ].SourceOffset );
     }
 }

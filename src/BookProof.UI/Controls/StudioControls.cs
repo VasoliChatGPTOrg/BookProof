@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -98,6 +99,13 @@ public static class StudioControls
         AutomationProperties.SetHelpText( control, help );
         ToolTip.SetTip( control, help );
     }
+
+    /// <summary>How the focus goes on from a control: with a ring when the keyboard had brought it there, and without one after the mouse or a finger.</summary>
+    public static NavigationMethod FocusMethod( object? from ) =>
+        from is StyledElement { Classes: var classes } && classes.Contains( ":focus-visible" ) ? NavigationMethod.Directional : NavigationMethod.Unspecified;
+
+    /// <summary>How the focus goes on from the control of the same window that has it now.</summary>
+    public static NavigationMethod FocusMethodIn( Visual view ) => FocusMethod( TopLevel.GetTopLevel( view )?.FocusManager.GetFocusedElement() );
 
     /// <summary>The caption of a field that has no value to show.</summary>
     public const string NoValue = "—";

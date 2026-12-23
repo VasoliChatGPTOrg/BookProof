@@ -15,7 +15,10 @@ public sealed partial class StudioWindow
                 ReadingControls.ScrollToBoundary,
                 ReadingControls.TurnScreen,
                 message => GlobalStatus.Text = message,
-                () => CleanView.Show( !CleanReading ) ) );
+                () => CleanView.Show( !CleanReading ) )
+            {
+                Go = location => Places.GoAsync( location )
+            } );
     }
 
     private sealed class ReadingFieldHost( StudioWindow window ) : FeatureHost( window ), IReadingFieldHost
@@ -29,6 +32,8 @@ public sealed partial class StudioWindow
         public void RegisterRefresh( Action refresh ) => Window._ribbonChoices.OnRefresh( refresh );
 
         public ScrollViewer? Scroll( BookSide side ) => Window.Views[ side ].DesignScroll;
+
+        public void EndReveal( BookSide side ) => Window.Positions.EndReveal( side );
 
         public Task ChooseReadingAsync( ReadingPreferences reading ) => Window._runtime.Reading.ChooseAsync( reading, Window.RefreshAfterStructureChangeAsync );
 

@@ -320,10 +320,11 @@ public abstract partial class GuiSuite
         studio.UpdateLayout();
     }
 
-    private protected static void ClickAt( Window window, Point point )
+    /// <summary>Clicks a point of a window, or of the popup that stands in front of it.</summary>
+    private protected static void ClickAt( TopLevel owner, Point point )
     {
-        window.MouseDown( point, MouseButton.Left );
-        window.MouseUp( point, MouseButton.Left );
+        owner.MouseDown( point, MouseButton.Left );
+        owner.MouseUp( point, MouseButton.Left );
         Dispatcher.UIThread.RunJobs();
     }
 

@@ -132,7 +132,8 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         }
         if ( Session.BookFor( buffer.Side ) is { } book && State.ScopeFor( buffer.Side, book ) == BookViewScope.EntireEpub )
         {
-            flow.Children.Add( host.ResourceBoundary( buffer ) );
+            document.Opening = host.ResourceBoundary( buffer );
+            flow.Children.Add( document.Opening );
         }
 
         var zoom = host.ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
