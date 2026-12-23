@@ -37,7 +37,7 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     private const string CollectionClass = "bookproof-notes", ChapterClass = "bookproof-notes-chapter", BacklinkClass = "bookproof-note-backlink";
 
     /// <summary>The style of collected footnotes: set apart from the text they follow, the title of each chapter kept with its first note, the backlinks as plain numbers.</summary>
-    internal const string CollectedStyle = "." + CollectionClass + " { margin-top: 2em !important } ." + ChapterClass + " { break-after: avoid !important } ." + BacklinkClass
+    internal const string CollectedStyle = "." + CollectionClass + " { display: block !important; margin-top: 2em !important } ." + ChapterClass + " { break-after: avoid !important } ." + BacklinkClass
         + " { color: inherit; text-decoration: none }";
 
     private const char FragmentStart = '#';
@@ -59,19 +59,25 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
 
     /// <summary>
     /// Numbers the footnotes of a document whose references already point into the flow and, at the foot of the page, sets
-    /// each one just after its first call. Per chapter, the numbers start again with each document.
+    /// each one just after its first call. Per chapter, the numbers start again with each document. The notes that leave their
+    /// place are shown where the source of the document hides them (#689).
     /// </summary>
-    internal void Prepare( IDocument document, string path )
+    internal void Prepare( IDocument document, string path, string source, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
     {
         if ( settings.Numbering != PrintNoteNumbering.Source )
         {
             Number( document );
         }
 
-        if ( settings.Placement != PrintNotePlacement.BottomOfPage )
+        if ( settings.Placement == PrintNotePlacement.AtSource )
             return;
 
-        foreach ( var ( reference, note ) in Called( document ) )
+        var called = Called( document );
+        PrintHiddenNotes.Show( [ .. called.Select( call => call.Note ) ], path, source, resources );
+        if ( settings.Collects )
+            return;
+
+        foreach ( var ( reference, note ) in called )
         {
             note.SetAttribute( FootnoteAttribute, "" );
             reference.After( note );

@@ -217,7 +217,7 @@ internal sealed class PrintFlow
                 continue;
             }
 
-            documents.Add( new( documents.Count, path, PrintSourceElements.Parse( source ) ) );
+            documents.Add( new( documents.Count, path, source, PrintSourceElements.Parse( source ) ) );
         }
         return documents;
     }
@@ -256,7 +256,7 @@ internal sealed class PrintFlow
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
             RewriteReferences( document, sectionIds, repeated );
-            notes.Prepare( document.Dom, document.Path );
+            notes.Prepare( document.Dom, document.Path, document.Source, book.Resources );
             if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )
             {
                 indexPlaced = PrintIndexPages.MakeRoom( document.Dom, indexHolder );
@@ -604,5 +604,5 @@ internal sealed class PrintFlow
     }
 
     /// <summary>A parsed content document of the reading order and its position among the documents that could be read.</summary>
-    internal sealed record SourceDocument( int Index, string Path, IDocument Dom );
+    internal sealed record SourceDocument( int Index, string Path, string Source, IDocument Dom );
 }
