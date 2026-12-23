@@ -61,7 +61,7 @@ public sealed class CommandContractSuite
                 host.Request = null;
                 if ( command == "dictionary-popup" )
                 {
-                    var click = Assert.IsAssignableFrom<ITextClickCommand>( handler );
+                    var click = Assert.IsType<ITextClickCommand>( handler, exactMatch: false );
                     await click.AnswerClickAsync( invocation );
                     Assert.Null( host.Request );
                 }
