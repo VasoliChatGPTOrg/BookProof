@@ -262,7 +262,7 @@
 562	Nguồn đã thay đổi. Chưa thay thế gì; hãy xem trước lại: {0}
 563	Nguồn đã thay đổi kể từ lần tìm kiếm. Hãy chạy Tìm lại: {0}
 564	Kết quả khớp này chứa dấu phân cách được tạo tự động hoặc ranh giới văn bản không được hỗ trợ/không trọn vẹn. Hãy chọn văn bản trọn vẹn trong một tệp rồi thử lại.
-565	Nguồn đang hoạt động.
+565	Nguồn đang hoạt động. 
 566	{0} · {1} · {2} · {3}
 567	Đường chấm dọc đánh dấu nội dung không có cặp. Đường chấm ngang đánh dấu khoảng trống được thêm để căn khớp văn bản tương ứng.
 568	Hình ảnh trong sách
@@ -274,7 +274,7 @@
 574	Văn bản của đoạn
 575	{0} khoảng định dạng trực tiếp
 576	Thước của dạng xem tài liệu, tính bằng pixel CSS
-577	Bản nháp chưa áp dụng.
+577	Bản nháp chưa áp dụng. 
 578	Nhấp vào nơi bạn muốn gõ, hoặc nhấn F2 để chỉnh sửa văn bản đã chọn.
 579	Chọn hình ảnh này, rồi dùng Chèn hoặc chỉnh sửa hình ảnh để thay đổi nguồn và mô tả trợ năng.
 580	{0} · độ đậm {1} · độ rộng {2} · {3} · {4:N0} ký hình
@@ -282,7 +282,7 @@
 582	xiên
 583	đứng
 584	{0} × {1} pixel
-585	Bản nháp chưa áp dụng không hợp lệ.
+585	Bản nháp chưa áp dụng không hợp lệ. 
 586	Không có bản xem trước cho loại tài nguyên này.
 587	Mở trong Mã
 588	Chọn và sao chép văn bản. Không thể thay đổi nguồn này.

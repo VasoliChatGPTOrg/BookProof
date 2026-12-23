@@ -128,7 +128,7 @@
 1928	Verifikasi PDF dihapus
 1929	 {0}.
 1930	Tidak ada PDF yang dimuat. Buka pindaian sumber sebagai rujukan hanya baca.
-1931	Pratinjau PDF hanya baca · halaman fisik {0} dari {1}. {2}.
+1931	Pratinjau PDF hanya baca · halaman fisik {0} dari {1}. {2}. 
 1932	Tidak ada kotak rujukan.
 1933	Kotak rujukan manual; verifikasi tinjauan tidak dicatat.
 1934	{0} · halaman PDF {1} dari {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Kotak bergaris putus-putus menandai tempat label rujukan yang ditampilkan terbaca.
 1939	Kotak rujukan manual. Kotak ini tidak menandai perubahan apa pun sebagai terverifikasi.
 1940	Lapisan teks PDF tidak dapat dibaca; pindaian hanya disinkronkan menurut penanda halaman yang dikalibrasi.
-1941	Halaman PDF hanya baca {0}.
+1941	Halaman PDF hanya baca {0}. 
 1942	PDF berubah atau kotak tidak valid. Pilih kembali area rujukan.
 1943	Verifikasi perubahan terpilih terhadap PDF
 1944	Jangkar eksplisit: {0}. Pilih baris untuk menyesuaikan atau menghapusnya.

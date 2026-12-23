@@ -128,7 +128,7 @@
 3728	Thay đổi này đã cũ; hãy so sánh lại.
 3729	Thay đổi này chỉ ảnh hưởng đến dấu phân cách khối được tạo tự động. Hãy chỉnh sửa văn bản xung quanh.
 3730	Chấp nhận các quyết định này cho Bản hiệu đính
-3731	+
+3731	+ 
 3732	Mọi loại
 3733	Tất cả
 3734	Đã thêm
@@ -217,7 +217,7 @@
 3817	Dấu câu
 3818	Thay đổi trước
 3819	Tệp trước
-3820	−
+3820	− 
 3821	{0} thay đổi đã khôi phục về văn bản gốc; không còn khác biệt
 3822	Đã khôi phục
 3823	Đoạn khác biệt hiển thị: {0}; quyết định mới: {1}; đã duyệt từ trước: {2}; tệp: {3}; đoạn khác biệt bị loại trừ: {4}.

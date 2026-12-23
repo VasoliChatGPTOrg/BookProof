@@ -262,7 +262,7 @@
 562	Sumber berubah. Tidak ada yang diganti; lakukan pratinjau lagi: {0}
 563	Sumber berubah sejak pencarian. Jalankan Temukan lagi: {0}
 564	Kecocokan hasil render ini memuat pemisah buatan atau batas teks yang tidak didukung/tidak utuh. Pilih teks utuh di dalam satu file dan coba lagi.
-565	Sumber aktif.
+565	Sumber aktif. 
 566	{0} · {1} · {2} · {3}
 567	Garis titik-titik vertikal menandai isi tanpa pasangan. Garis titik-titik horizontal menandai ruang yang ditambahkan untuk menyelaraskan teks yang cocok.
 568	Gambar buku
@@ -274,7 +274,7 @@
 574	Teks paragraf
 575	{0} rentang pemformatan langsung
 576	Penggaris tampilan dokumen dalam piksel CSS
-577	Draf belum diterapkan.
+577	Draf belum diterapkan. 
 578	Klik di tempat Anda ingin mengetik, atau tekan F2 untuk mengedit teks yang dipilih.
 579	Pilih gambar ini, lalu gunakan Sisipkan atau edit gambar untuk mengubah sumber dan deskripsi aksesibilitasnya.
 580	{0} · ketebalan {1} · lebar {2} · {3} · {4:N0} glif
@@ -282,7 +282,7 @@
 582	oblik
 583	tegak
 584	{0} × {1} piksel
-585	Draf tidak valid dan belum diterapkan.
+585	Draf tidak valid dan belum diterapkan. 
 586	Tidak ada pratinjau untuk jenis sumber daya ini.
 587	Buka di Kode
 588	Pilih dan salin teks. Sumber ini tidak dapat diubah.

@@ -112,8 +112,8 @@
 112	độ tin cậy trung bình
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Đề xuất cách sửa văn bản OCR trong mọi tài liệu nội dung của Bản hiệu đính. Mỗi quy tắc đều tắt cho đến khi bạn bật, và chỉ đề xuất thay đổi khi có căn cứ. Ghi chú, liên kết và các dấu mốc trống có ý nghĩa được giữ lại. Bản xem trước đọc bản sao của Bản hiệu đính và các bản nháp hợp lệ. Xem lại từng đề xuất cùng căn cứ, rồi áp dụng những đề xuất đã chấp nhận trong một bước có thể hoàn tác. Bản gốc không bao giờ bị thay đổi.
 119	Cách viết ASCII (mất thông tin)
@@ -144,7 +144,7 @@
 144	ngắt trang phía trước
 145	bắt đầu ở trang bên phải
 146	bắt đầu ở trang bên trái
-147	 /
+147	 / 
 148	Kết quả khớp {0}: {1} trong {2}, dòng {3}, cột {4}, phần tử <{5}>, điểm neo #{6}. Mã nguồn được hiển thị nguyên trạng; sách không thay đổi.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Xem trước để biết các cài đặt khớp với những gì. Xem trước không thay đổi gì.
@@ -168,7 +168,7 @@
 168	{0} (dựa trên một thay đổi đã từ chối)
 169	{0} (mới)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Tài liệu mà kế hoạch thay đổi
 173	Thay đổi đề xuất
 174	Không còn được đề xuất sau một lần từ chối trước đó: {0}

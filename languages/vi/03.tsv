@@ -94,7 +94,7 @@
 694	{0} · Bản xem trước hiển thị XHTML hợp lệ gần nhất. Sửa lỗi trong mã nguồn để tiếp tục chỉnh sửa trong Thiết kế.
 695	Bản gốc chỉ đọc · {0}. Chọn văn bản để sao chép bằng {1} hoặc trình đơn ngữ cảnh. Không thể chỉnh sửa nội dung sách ở đây.
 696	Chọn đoạn văn
-697	Tài liệu đang hoạt động.
+697	Tài liệu đang hoạt động. 
 698	{0} · {1}
 699	Đóng {0}
 700	Đóng tài liệu
@@ -109,7 +109,7 @@
 709	Chuyển tab sang trái
 710	Chuyển tab sang phải
 711	Đã chuyển {0} đến tab {1} · bản nháp được giữ lại
-712	Đã ghim.
+712	Đã ghim. 
 713	Chỉ đọc. Chọn và sao chép văn bản.
 714	Hiện trong Tài nguyên
 715	Chia xuống dưới
@@ -139,7 +139,7 @@
 739	Ranh giới tài nguyên {0}: {1}
 740	bản hiệu đính
 741	 · Tài liệu nguồn
-742	Dạng xem đang hoạt động.
+742	Dạng xem đang hoạt động. 
 743	 (đang hoạt động)
 744	Hiện tài nguyên hiện tại dưới dạng mã nguồn.
 745	Xem trước sách với cách trình bày chữ và màu được hỗ trợ. Mở Mã hoặc Chia đôi để xem đầy đủ XHTML và CSS. Tập lệnh của sách không chạy trong Thiết kế.

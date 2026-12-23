@@ -112,8 +112,8 @@
 112	keyakinan sedang
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Mengusulkan perbaikan teks OCR di semua dokumen isi revisi. Setiap aturan nonaktif sampai Anda mengaktifkannya, dan aturan hanya mengusulkan perubahan jika didukung bukti. Catatan, tautan, dan penanda kosong yang bermakna dipertahankan. Pratinjau membaca salinan revisi dan drafnya yang valid. Tinjau setiap usulan beserta buktinya, lalu terapkan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
 119	Ejaan ASCII (ada yang hilang)
@@ -144,7 +144,7 @@
 144	hentian halaman sebelumnya
 145	dimulai di halaman kanan
 146	dimulai di halaman kiri
-147	 /
+147	 / 
 148	Kecocokan {0}: {1} di {2}, baris {3}, kolom {4}, elemen <{5}>, jangkar #{6}. Sumber ditampilkan apa adanya; buku tidak diubah.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Jalankan pratinjau untuk melihat apa yang cocok dengan pengaturan. Pratinjau tidak mengubah apa pun.
@@ -168,7 +168,7 @@
 168	{0} (bergantung pada perubahan yang ditolak)
 169	{0} (baru)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Dokumen yang diubah rencana
 173	Perubahan yang diusulkan
 174	Tidak lagi diusulkan setelah penolakan sebelumnya: {0}

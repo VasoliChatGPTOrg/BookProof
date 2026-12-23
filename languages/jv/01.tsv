@@ -112,8 +112,8 @@
 112	kapitayan sedheng
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Ngusulake perbaikan teks OCR ing saben dokumen konten Revisi. Saben aturan mati nganti diaktifake, lan mung ngusulake owahan yen buktine nyengkuyung. Cathetan, link lan tetenger kosong sing ana tegese dijaga. Pratinjau maca salinan Revisi lan draf sing valid. Tinjau saben usulan bareng buktine, banjur trapake sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
 119	Ejaan ASCII (ana sing ilang)
@@ -144,7 +144,7 @@
 144	pamedhot kaca sadurunge
 145	diwiwiti ing kaca tengen
 146	diwiwiti ing kaca kiwa
-147	 /
+147	 / 
 148	Cocok {0}: {1} ing {2}, baris {3}, kolom {4}, elemen <{5}>, jangkar #{6}. Sumber ditampilake kaya sing ditulis; buku ora diowahi.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Gawe pratinjau setelan kanggo ndeleng apa sing cocok. Pratinjau ora ngowahi apa-apa.
@@ -168,7 +168,7 @@
 168	{0} (adhedhasar owahan sing ditolak)
 169	{0} (anyar)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Dokumen sing diowahi rencana
 173	Owahan sing diusulake
 174	Ora diusulake maneh sawise panolakan sadurunge: {0}
