@@ -104,7 +104,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         }
         catch ( XmlException ex )
         {
-            Error = ErrorText.Format( BookModelErrors.LineColumn, ex.LineNumber, ex.LinePosition, ex.Message );
+            Error = ErrorText.Format( BookModelErrors.LineColumn, ex.LineNumber, ex.LinePosition, FailureReason.Of( ex ) );
             Diagnostic = SourceDiagnostic.Syntax( Draft, ex );
         }
         catch ( InvalidDataException ex )

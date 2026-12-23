@@ -224,6 +224,7 @@ internal sealed partial class SingleViewSuite
             true,
             ( view, _, studio ) =>
     {
+        var known = GuiCaptureReport.Faults( view );
         foreach ( var command in commands )
         {
             var running = studio.ExecuteAsync( command );
@@ -232,7 +233,9 @@ internal sealed partial class SingleViewSuite
             var dialog = Asked()!;
             Assert.True( new Rect( 0, 0, width, height ).Contains( OnScreen( dialog ) ), command + " leaves the view: " + OnScreen( dialog ) );
             CheckTargets( dialog );
-            Assert.True( GuiCaptureReport.Faults( view ).All( fault => !fault.Contains( "unnamed", StringComparison.Ordinal ) ), command + " shows a control without a name" );
+            var faults = GuiCaptureReport.Faults( view ).Except( known ).ToArray();
+            Assert.True( faults.Length == 0, command + ": " + string.Join( "; ", faults ) );
+            CheckReach( dialog, command );
             report?.Add( view, $"single-view-dialog-{command}-{width}", "single-view", "light" );
             dialog.Close();
             Wait( () => running );
@@ -243,6 +246,26 @@ internal sealed partial class SingleViewSuite
 
         Vipl.BookProof.App.Window? Asked() => view.GetVisualDescendants().OfType<Vipl.BookProof.App.Window>().SingleOrDefault( window => window.IsModal );
     } );
+    }
+
+    /// <summary>Checks that each field and button of a dialog comes into view when it takes the focus.</summary>
+    private static void CheckReach( Vipl.BookProof.App.Window dialog, string command )
+    {
+        foreach ( var control in dialog.GetVisualDescendants().OfType<Control>().Where( control => control is Button or TextBox or ComboBox && control is { Focusable: true, IsEffectivelyVisible: true, IsEffectivelyEnabled: true, TemplatedParent: null } ).ToArray() )
+        {
+            control.Focus();
+            Dispatcher.UIThread.RunJobs();
+            dialog.UpdateLayout();
+            var ( place, shown ) = ( OnScreen( control ), OnScreen( dialog ) );
+            foreach ( var scroll in control.GetVisualAncestors().OfType<ScrollViewer>() )
+            {
+                shown = shown.Intersect( OnScreen( scroll ) );
+            }
+
+            // A text field that is higher than its scrolling area only has to begin or end in it.
+            Assert.True( shown.Inflate( TargetTolerance ).Contains( place ) || place.Height > shown.Height && shown.Intersects( place ),
+                $"{command}: {control.Name} at {place} does not come into {shown}" );
+        }
     }
 
     /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
@@ -345,6 +368,14 @@ internal sealed partial class SingleViewSuite
         Settle( view );
         StatusTexts.Check( view, status, "In a comparison", ( TextBlock ) studio.ValidationStatus.Content!, reviewed );
         report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-compare", "single-view", "light" );
+        // #61 and #63: the bar is the only place of the reason of a failure, so a phone shows all of it.
+        studio.ReportEventFailure( new InvalidDataException( "End of Central Directory record could not be found in the file that was chosen." ) );
+        Settle( view );
+        StatusTexts.Check( view, status, "After a failure", ( TextBlock ) studio.ValidationStatus.Content! );
+        var reason = studio.GlobalStatus.TextLayout;
+        Assert.True( reason.TextLines.Sum( line => line.Length ) >= studio.GlobalStatus.Text!.Length && reason.TextLines.All( line => !line.HasCollapsed ),
+            "The reason is cut: " + studio.GlobalStatus.Text );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-failure", "single-view", "light" );
     } );
     }
 

@@ -1303,6 +1303,20 @@ jobs:
       - name: Build the solution
         id: build
         run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Check the native desktop
+        id: native
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node scripts/native-desktop.cjs "$RUNNER_TEMP/native-desktop" samples/revision.epub \
+            dotnet "$GITHUB_WORKSPACE/src/BookProof.App/bin/Release/net11.0/BookProof.dll" --demo
+      - name: Retain native desktop evidence
+        if: ${{ !cancelled() && (steps.native.outcome == 'success' || steps.native.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-desktop-macos
+          path: ${{ runner.temp }}/native-desktop/*.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Build the single-view checks
         if: ${{ !cancelled() }}
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}

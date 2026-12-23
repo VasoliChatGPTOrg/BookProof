@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Automation;
 
@@ -384,7 +385,7 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
         {
-            ShowFileStatus( ControlsText.Format( AutomationText.TransformRulesNotImported, refused.Message ), true );
+            ShowFileStatus( ControlsText.Format( AutomationText.TransformRulesNotImported, FailureReason.Of( refused ) ), true );
         }
     }
 
@@ -400,7 +401,7 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )
         {
-            ShowFileStatus( ControlsText.Format( AutomationText.TransformRulesNotExported, refused.Message ), true );
+            ShowFileStatus( ControlsText.Format( AutomationText.TransformRulesNotExported, FailureReason.Of( refused ) ), true );
         }
     }
 

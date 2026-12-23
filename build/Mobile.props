@@ -6,5 +6,8 @@
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <!-- A trimmed head would otherwise drop the messages of .NET and show their keys, such as Xml_TagMismatchEx, as the reason of an
+         error; the interface recognizes and translates those messages (#521). -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
   </PropertyGroup>
 </Project>

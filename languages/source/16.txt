@@ -1,0 +1,303 @@
+# ShellText
+4501	RibbonDisplay	Display
+4502	RibbonPageMarkers	Page markers
+4503	ThereAreNoModifiedDrafts	There are no modified drafts.
+4504	ValidationExportBlocked	Export blocked by validation errors. Open Validation to review the committed revision.
+4505	ValidationExportRetryRequired	Validation failed. Run Validation after correcting the profile/input: {0}
+4506	View	View
+4507	WaitForTheCurrentFileWriteToFinish	Wait for the current file write to finish.
+4508	WaitForTheEPUBExportToFinish	Wait for the EPUB export to finish.
+4509	WaitForTheProjectSaveToFinish	Wait for the project save to finish.
+4510	WaitForTheReportExportToFinish	Wait for the report export to finish.
+4511	WaitForTheStyleLibraryExportToFinish	Wait for the style library export to finish.
+4512	WorkspaceNotIncluded	This edition does not include that workspace.
+4513	ProjectChangedWhileTheConfirmationWasOpenRepeatThe	Project changed while the confirmation was open. Repeat the operation.
+4514	AutomaticPanelLayout	Automatic panel layout
+4515	AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	Automatic panel layout restored · use Panels or Search commands to reveal a tool
+4516	BalanceSourceColumns	Balance source columns
+4517	BookExplorerPanel	Book explorer panel
+4518	BookOutlineRefreshedFromCurrentDrafts	Book outline refreshed from current drafts
+4519	ChangesPanel	Changes panel
+4520	CollapseOrExpandRibbon	Collapse or expand ribbon
+4521	CompareMode	Compare mode
+4522	CorrectionPanel	Correction panel
+4523	DiscardActiveDraft	Discard active draft
+4524	DockFloatPinOrHideWorkspaceTools	Dock float pin or hide workspace tools
+4525	EditMode	Edit mode
+4526	FindInEPUBPanel	Find in EPUB panel
+4527	GoToBlockingSaveOrExportError	Go to blocking Save or Export error
+4528	HideInspector	Hide Inspector
+4529	InspectorPanel	Inspector panel
+4530	LoadSavedCompareWorkspaceLayout	Load saved Compare workspace layout
+4531	LoadSavedEditWorkspaceLayout	Load saved Edit workspace layout
+4532	LoadSavedPDF3WayWorkspaceLayout	Load saved PDF 3-way workspace layout
+4533	NoActiveDraftEditToRedoApplyDiscardDrafts	No active draft edit to redo; apply/discard drafts before redoing a committed transaction.
+4534	NoActiveDraftEditToUndoApplyDiscardDrafts	No active draft edit to undo; apply/discard drafts before undoing a committed transaction.
+4535	OpenABookSourceBeforeUsingOrSavingA	Open a book source before using or saving a workspace layout.
+4536	OpenARevisionEPUBForTheEditLayout	Open an EPUB to use the Edit layout.
+4537	OpenOriginalRevisionAndPDFSourcesForThePDF	Open original, revision and PDF sources for the PDF 3-way layout.
+4538	PDFAlignmentPanel	PDF alignment panel
+4539	RedoActiveDraftOrCommittedTransaction	Redo active draft or committed transaction
+4540	RefreshBookOutline	Refresh Book outline
+4541	ResetCurrentWorkspaceLayoutToDefaults	Reset current workspace layout to defaults
+4542	ResizeSourceColumnsWithKeyboard	Resize source columns with keyboard
+4543	RibbonRemoveCurrentEpubSource	Remove current EPUB source
+4544	RibbonRemoveOriginalOcrSource	Remove original OCR source
+4545	SaveCurrentWorkspaceLayoutInThisProject	Save current workspace layout in this project
+4546	ShowAtLeastTwoSourceColumnsFirst	Show at least two source columns first.
+4547	TheActiveResourceHasNoDraftToDiscard	The active resource has no draft to discard.
+4548	ThreeWayPDFComparison	Three-way PDF comparison
+4549	TwoWayComparison	Two-way comparison
+4550	UndoActiveDraftOrCommittedTransaction	Undo active draft or committed transaction
+4551	ValidationPanel	Validation panel
+4552	DefaultLayoutRestoredSavedSlotsRetained	{0} default layout restored · saved slots retained
+4553	DefaultLayoutSuffix	 default
+4554	LayoutLoadedDraftsAndReadingPositionsRetained	{0}{1} layout loaded · drafts and reading positions retained
+4555	LayoutStoredInThisProjectSaveProjectToPersist	{0} layout stored in this project · Save project to persist it
+4556	NamedLayoutLoaded	Layout "{0}" loaded; drafts and reading positions retained
+4557	SavedLayoutSuffix	 saved
+4558	LayoutCouldNotBeStored	The layouts could not be written to your preferences; nothing was changed
+4559	LayoutNoLongerSaved	Layout "{0}" is no longer saved
+4560	LayoutSavedAs	Layout "{0}" saved with your preferences
+4561	SavedLayoutsUpdated	Saved layouts updated: {0}
+4562	KeptWorkspacesUpdated	Own workspaces updated: {0}
+4563	FinishingTheFileWriteBeforeClosing	Finishing the file write before closing…
+4564	AFileWriteIsInProgressNewEditsRemain	A file write is in progress. New edits remain unsaved.
+4565	WaitForTheDocumentChangeToFinish	Wait for the document change to finish.
+4566	RefreshOutline	Refresh outline
+4567	BookSourceRemoved	Removed the {0} from the project; save to keep the change.
+4568	RemoveOriginalConsequence	The original leaves the project with its page calibration, and the comparison and its reviewed decisions no longer apply. The revision and the original file on disk stay unchanged.
+4569	RemoveRevisionConsequence	The revision leaves the project with its edit history, and the comparison and its reviewed decisions no longer apply. The original and the EPUB file on disk stay unchanged; export or save first to keep edits.
+4570	RemoveRevisionDiscardsDrafts	{0} unapplied revision drafts are discarded.
+4571	WaitForTheFileWriteBeforeReplacingABook	Wait for the file write before replacing a book.
+4572	EditingEpubLocalProcessing	Editing EPUB · local processing
+4573	ApplicationMenu	Application menu
+4574	NoSavedProject	Save or open a project first.
+4575	HistoryContextChanged	History changed while its overview was open. Reopen it before choosing a step.
+4576	TheRecoveryVersionIsDamaged	The recovery version is damaged and cannot be restored.
+4577	LightTheme	Light theme
+4578	DarkTheme	Dark theme
+4579	Graphite	Graphite
+4580	WarmLight	Warm Light
+4581	SystemTheme	System theme
+4582	ToggleDarkDocumentPaper	Toggle dark document paper
+4583	SystemInterfaceLanguage	Interface language: System
+4584	EnglishInterfaceLanguage	Interface language: English
+4585	SerbianInterfaceLanguage	Interface language: Srpski (latinica)
+4586	SerbianCyrillicInterfaceLanguage	Interface language: Српски (ћирилица)
+4587	DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0} {1} draft edit · shared Code/Design history · committed book unchanged
+4588	Redid	Redid
+4589	Undid	Undid
+4590	CollapseRibbon	Collapse ribbon
+4591	CommandWithShortcut	{0} ({1})
+4592	ExpandRibbon	Expand ribbon
+4593	CommandFailedMessage	Could not complete {0}: {1}
+4594	UnexpectedCommandFailureWithReport	An unexpected error interrupted {0}. A diagnostic report was saved to {1}.
+4595	UnexpectedCommandFailureWithoutReport	An unexpected error interrupted {0}. The diagnostic report could not be saved.
+4596	RibbonResetLayout	Reset layout
+4597	ManageLayoutsCommand	Manage layouts…
+4598	ManageWorkspacesCommand	Manage workspaces…
+4599	SaveCurrentLayoutCommand	Save current layout…
+4600	ImportWorkspaceCommand	Import workspace…
+4601	ExportWorkspaceCommand	Export workspace…
+4602	CustomizeRibbonCommand	Customize workspace and ribbon…
+4603	PendingDraftListChanged	Drafts changed while the list was open. Reopen it before choosing an action.
+4604	CancelRunningWork	Cancel the running operations
+4605	RunningWorkCanceled	Canceled the running operations · the workspace keeps the results it shows
+4606	WorkWithOthers	{0} (+{1})
+4607	BookProofLicensesAndNotices	BookProof licenses and notices
+4608	NewWorkspaceName	My workspace
+4609	WorkspaceExported	Workspace {0} exported to {1}.
+4610	WorkspaceNoLongerKept	That workspace is no longer kept.
+4611	Compare	Compare
+4612	Copy	Copy
+4613	Cut	Cut
+4614	EPUB	EPUB
+4615	Edit	Edit
+4616	File	File
+4617	SelectAll	Select all
+4618	Source	Source
+4619	Workspace	Workspace
+4620	ChooseInterfaceLanguage	Choose interface language…
+4621	SearchInterfaceLanguages	Search by own or English name
+4622	SystemInterfaceLanguageChoice	System ({0})
+4623	InterfaceLanguageAliasNote	{0} · shows the interface in {1}, not in a translation of its own
+4624	InterfaceLanguageFontNote	{0} · this device has no font for this script
+4625	InterfaceLanguageNoMatch	No available language has this name.
+4626	InterfaceLanguageScope	The change applies at once. The book, its language and your drafts stay as they are.
+# SourceEditingErrors
+4627	BrokenLinkMessage	The link “{0}” names a resource or fragment that is not in the book.
+4628	BrokenLinkRule	Broken link
+4629	CannotLocateTheExactSourceTagCleanupWasCancelled	Cannot locate the exact source tag; cleanup was cancelled.
+4630	ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	Choose an XHTML element or the current XHTML document.
+4631	ChooseTagInheritOrUnknownLanguage	Choose Tag, Inherit or Unknown language.
+4632	CleanupWouldChangeTextContentSourceWasRetained	Cleanup would change text content; source was retained.
+4633	CssLintRule	CSS lint
+4634	DuplicateIdMessage	The ID “{0}” is already used in this document.
+4635	DuplicateIdRule	Duplicate ID
+4636	FormattingWouldChangeCssContent	The CSS could not be safely formatted. The source was retained.
+4637	FormattingWouldChangeXMLContentSourceWasRetained	Formatting would change XML content; source was retained.
+4638	InheritSourceLanguage	Inherit language
+4639	LanguageEditingRequiresOneXHTMLDocumentRoot	Language editing requires one XHTML document root.
+4640	LanguageTargetAtOffset	{0} at source offset {1}
+4641	PasteRequiresParagraphText	Select text within one supported paragraph. Keep existing page markers, note links and complete ID owners outside the replaced range.
+4642	RemoveEmptyClass	Remove empty class attribute (attribute selectors may change)
+4643	RemoveRepeatedClassTokens	Remove repeated class tokens (exact-value selectors may change)
+4644	SemanticEmphasisRename	Rename {0} to {1} (semantic emphasis; CSS selectors may change)
+4645	SetSourceLanguage	Set language
+4646	SourceTagAttributesFormatted	Format tag attributes
+4647	TheActiveProfileDoesNotPermitBothLanguageAttributes	The active profile does not permit both language attributes on this element. Inherit can remove existing language attributes.
+4648	TheDocumentLanguageTargetIsOutOfDate	The document-language target is out of date.
+4649	TheLanguageTargetIsNoLongerAvailable	The language target is no longer available.
+4650	TheSourceChangedReopenTheLanguageDialogForThe	The source changed. Reopen the language dialog for the current target.
+4651	UnknownCssProperty	Unknown CSS property “{0}”.
+# SourceEditingText
+4652	CompletionAttributeHelp	Attribute allowed by the active profile; enter its value explicitly
+4653	CompletionAttributeName	Attribute name
+4654	CompletionAttributeValue	{0} value
+4655	CompletionClassHelp	Class from the active profile, book or stylesheet
+4656	CompletionClosingTag	Closing tag
+4657	CompletionCssAtRule	At-rule
+4658	CompletionCssAtRuleHelp	CSS at-rule; complete its prelude and block explicitly
+4659	CompletionCssElementHelp	Element allowed by the active profile
+4660	CompletionCssIdHelp	ID used in the book
+4661	CompletionCssProperty	CSS property
+4662	CompletionCssPropertyHelp	CSS property or custom property; enter its value explicitly
+4663	CompletionCssResource	Local resource
+4664	CompletionCssSelector	Selector
+4665	CompletionCssValueHelp	Keyword this property accepts
+4666	CompletionCssVariable	Custom property
+4667	CompletionCssVariableHelp	Custom property declared in the book’s stylesheets
+4668	CompletionElementHelp	XHTML tag name; complete the remaining tag syntax explicitly
+4669	CompletionElementName	Element name
+4670	CompletionIdHelp	ID in the current resource
+4671	CompletionPathHelp	Local EPUB resource or fragment target
+4672	CompletionUnusedIdHelp	Unused ID in the current resource
+4673	CompletionVocabularyAttributeHelp	Attribute this format defines for the element; enter its value explicitly
+4674	CompletionVocabularyElementHelp	Element this format allows here; complete the remaining tag syntax explicitly
+4675	CompletionVocabularyValueHelp	Value this format defines for the attribute
+4676	CssBlockFold	CSS block
+4677	AddAttribute	Add attribute
+4678	AppliesToThisTargetAndItsDescendantsInThis	Applies to this target and its descendants in this file. EPUB package language and other files remain unchanged.
+4679	ApplyAttributes	Apply attributes
+4680	ApplyLanguageToTarget	Apply language to target
+4681	ApplyToTarget	Apply to target
+4682	AttributesExplanation	Change, remove or add attributes the active profile permits. A changed ID is updated in every link and ID reference to it; an ID still in use cannot be removed, and IDs stay unique. Applying commits pending drafts with this change as one step that Undo reverses.
+4683	AttributesOfElement	Attributes of <{0}>
+4684	BCP47LanguageTag	BCP 47 language tag
+4685	ChooseALanguageSetting	Choose a language setting.
+4686	CleanHTMLReviewBeforeChangingTheDraft	Clean HTML · review before changing the draft
+4687	ConvertBIToSemanticStrongEm	Convert b/i to semantic strong/em
+4688	CurrentHTMLDocumentLanguage	Current HTML document language
+4689	CurrentHtmlFileTarget	Current HTML file
+4690	CurrentXhtmlSource	Current XHTML source
+4691	DetectedLanguageAmbiguous	There is insufficient evidence to suggest a language.
+4692	DetectedLanguageCandidate	{0} ({1}) · {2}
+4693	DetectedLanguageInsufficient	Select a longer passage to identify a language.
+4694	DetectedLanguageMixedScripts	The selection contains more than one writing system.
+4695	DetectedLanguageModerateEvidence	Moderate confidence
+4696	DetectedLanguageStrongEvidence	High confidence
+4697	ElementAttributesTitle	Element attributes
+4698	ElementIdSuffix	 #{0}
+4699	ElementLanguage	Element language
+4700	ElementTarget	Element <{0}>
+4701	ExistingLangAndXmlLangDisagreeApplyingATag	Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.
+4702	InheritFromParent	Inherit from parent
+4703	InheritedXHTMLLanguage	Inherited XHTML language: {0}
+4704	LanguageInventoryContent	Content languages
+4705	LanguageInventoryCount	{0} · {1} text ranges
+4706	LanguageInventoryDeclared	Declared on element
+4707	LanguageInventoryMixed	Content uses multiple languages.
+4708	LanguageInventoryPackage	EPUB package metadata · {0}
+4709	LanguageInventoryRange	{0} · Source offset {1} · Length {2} · {3}
+4710	LanguageSetting	Language setting
+4711	LanguageTagMode	Language tag
+4712	LanguageValidationError	Language validation error
+4713	NewAttributeValue	Value
+4714	NoLanguageDeclared	none declared
+4715	PreviewCleanHTML	Preview Clean HTML
+4716	ProposedEditsTextNodesUnchangedNoElementsRemovedOr	{0} proposed edits · text nodes unchanged · no elements removed or reordered. Class attributes and emphasis tags may change CSS matching, accessibility semantics and appearance. Review the exact source below. Committed EPUB stays unchanged until Apply drafts.
+4717	ProposedXhtmlSource	Proposed XHTML source
+4718	RemoveAttribute	Remove
+4719	RemoveEmptyClassAttributes	Remove empty class attributes
+4720	RemoveNamedAttribute	Remove {0}
+4721	RemoveRepeatedClassTokens	Remove repeated class tokens
+4722	RemoveThisTargetSLanguageAttributesAndUseIts	Remove this target's language attributes and use its inherited language.
+4723	RibbonBookLanguages	Book languages
+4724	RibbonDetectLanguage	Detect language
+4725	SerbianCyrillic	Serbian (Cyrillic)
+4726	SerbianLatin	Serbian (Latin)
+4727	SetBothLangAndXmlLangOnThisTarget	Set both lang and xml:lang on this target. Language tag casing is normalized.
+4728	SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	Set both language attributes to empty, explicitly marking this target's language as unknown.
+4729	Source3	{0}{1} · source {2}:{3}
+4730	SourceFormattingHelp	Review changes before applying. Prose in documents with author styles and other whitespace-sensitive content stays intact.
+4731	SourceFormattingOptions	Format Source Options
+4732	SourceFormattingReflow	Break long source lines
+4733	SourceFormattingUseTabs	Indent with tabs
+4734	SourceFormattingWidth	Preferred line width in columns
+4735	SourceScopeEditsInFile	{0} ({1} edits)
+4736	SrLatnSrCyrlEnGB	sr-Latn, sr-Cyrl, en-GB, …
+4737	TheActiveProfileDoesNotPermitLanguageAttributesHere	The active profile does not permit language attributes here. Inherit can remove them.
+4738	UnknownLanguage	unknown
+4739	UnknownLanguageMode	Unknown language (empty attributes)
+4740	UsePreviewAsDraft	Use preview as draft
+4741	BundledSourceGrammarIsMissing	Bundled source grammar is missing: {0}
+4742	ClickToSelectASourceLineUpDownPage	Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map.
+4743	CollapseSourceFolds	Collapse source folds
+4744	CopySelectedSource	Copy selected source
+4745	ExpandSourceFolds	Expand source folds
+4746	Folding	Folding
+4747	GoToMatchingXMLTag	Go to matching XML tag
+4748	ReadOnlyLowercaseSuffix	 · read-only
+4749	SelectResourceSource	Select resource source
+4750	SourceAnalysisFailed	Source folding/matching unavailable: {0}
+4751	SourceAttributesMenu	Attributes…
+4752	SourceCleanHtmlMenu	Preview Clean HTML…
+4753	SourceCompleteXhtmlMenu	Complete XHTML…
+4754	SourceDocumentLanguageMenu	Current HTML document language…
+4755	SourceElementLanguageMenu	Element language…
+4756	SourceFindMenu	Find in current source…
+4757	SourceFindingTooltip	{0} · {1}: {2}
+4758	SourceFormatAttributesMenu	Format source attributes
+4759	SourceGoToLineMenu	Go to line and column…
+4760	SourceMatchCssBracketMenu	Go to matching CSS bracket
+4761	SourceOpenReferenceMenu	Open local reference
+4762	SourceOverviewDescription	{0} · {1} · source overview · {2} lines · caret line {3}
+4763	SourceRenameMenu	Rename containing element…
+4764	SourceReplaceMenu	Replace in current source…
+4765	SourceToggleFoldMenu	Toggle current fold
+4766	SourceUnwrapMenu	Unwrap containing inline element
+4767	SourceWrapMenu	Wrap selection…
+4768	SyntaxErrorAtLineSuffix	 · syntax error at line {0}
+4769	Paste	Paste
+4770	PasteMatchTargetStyle	Match target style
+4771	PasteMode	Paste mode
+4772	PastePlainText	Plain text
+4773	PastePreview	Clipboard text preview
+4774	PasteSanitizationHelp	Plain text uses the paragraph style. Supported formatting keeps semantic emphasis and safe external links. Matching the target retains the current inline style. Scripts, events, embedded objects, clipboard IDs and imported CSS are removed. Paste into one paragraph; existing page markers, note links and IDs stay protected.
+4775	PasteSupportedFormatting	Supported formatting
+4776	RenameElement	Rename element
+4777	RenameElementHelp	Rename the element containing the source selection. Inline tags can become other supported inline tags; paragraphs and headings can become other paragraph/heading tags. IDs and all attributes are retained. CSS matching and semantics can change.
+4778	RenameSourceElement	Rename source element
+4779	WrapSelection	Wrap selection
+4780	WrapSelectionHelp	Wrap complete phrasing content inside the XHTML body. Text and existing markup are retained. The new semantic tag can change styling.
+4781	WrapSourceSelection	Wrap source selection
+4782	XHTMLTag	XHTML tag
+4783	After	After
+4784	After2	After · {0}
+4785	Before	Before
+4786	Before2	Before · {0}
+4787	MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} matches · {1} files · Before / After · literal replacement text (no regex substitution)\nChanges remain source drafts. Undo replacement restores this entire batch; Apply drafts commits it.
+4788	PreviewReplacement	Preview replacement
+4789	ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.
+4790	ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Replaced {0} matches in {1} revision draft files · Undo replacement restores the batch
+4791	ReplacementBatchUndoneOtherDraftsRetained	Replacement batch undone · other drafts retained
+4792	RunFindInTheCurrentSessionBeforeReplacing	Run Find in the current session before replacing.
+4793	CleanupEditsPlacedInTheActiveDraft	{0} cleanup edits placed in the active draft · {1} undoes this edit
+4794	CollectingLocalXHTMLSuggestions	Collecting local XHTML suggestions…
+4795	LanguageDocumentTarget	Current HTML document
+4796	LanguageEditCanceled	Language edit canceled.
+4797	LanguageTargetChangedSelectTheCurrentTargetAndRetry	Language target changed; select the current target and retry.
+4798	LanguageUpdatedInTheActiveDraftUndoRestoresIt	{0} language updated in the active draft · Undo restores it
+4799	LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · {1} local suggestions{2} · Enter/Tab inserts, Escape cancels
+4800	NoCleanupChangesSelected	No cleanup changes selected

@@ -156,7 +156,7 @@ public sealed class UiTests
         ProbeView view = new();
         List<object?> closed = [];
         view.CloseRequested += closed.Add;
-        var buttons = view.Shell.Children.OfType<StackPanel>().Single( panel => panel.Classes.Contains( StudioClasses.DialogShellActions ) ).Children.OfType<Button>().ToList();
+        var buttons = view.Shell.Children.OfType<WrapPanel>().Single( panel => panel.Classes.Contains( StudioClasses.DialogShellActions ) ).Children.OfType<Button>().ToList();
         Assert.True( view is { Title: "Probe", SizeToContent: SizeToContent.Height }
             && view.FindControl<TextBox>( "ProbeName" ) is { Text: "first" }
             && buttons is [ { IsCancel: true, Content: "Otkaži" }, { IsDefault: true, Content: "Apply" } ]

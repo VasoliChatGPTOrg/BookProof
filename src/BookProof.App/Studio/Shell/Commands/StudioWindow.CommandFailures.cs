@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     {
         if ( OperationFailure( error, operation, expectedContext ) is { } message )
         {
-            GlobalStatus.Text = message;
+            _status.ShowFailure( message );
         }
     }
 

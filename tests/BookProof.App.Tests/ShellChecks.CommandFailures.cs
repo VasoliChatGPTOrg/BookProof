@@ -1,5 +1,6 @@
 using System.Xml;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.BookModel.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -43,7 +44,10 @@ public sealed partial class ShellChecks
                     Execute( studio, "open-revision" );
                     var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "open-revision" ).Title;
                     Assert.True( title == ShellText.OpenEpub, "The command catalog retained another interface language" );
-                    Assert.True( studio.GlobalStatus.Text == UiText.Format( ShellText.CommandFailedMessage, title, error.Message ), "An expected failure lost localized command context" );
+                    // #521 and AGENTS.md ("user-facing errors belong in the owning localization catalog"): a reason that no catalog knows, as
+                    // these invented ones, now stands whole behind words of the interface; a refusal of BookProof stays as it is.
+                    var reason = error is BookOperationRefusedException ? error.Message : UiText.Format( BookModelErrors.SystemReason, error.Message );
+                    Assert.True( studio.GlobalStatus.Text == UiText.Format( ShellText.CommandFailedMessage, title, reason ), "An expected failure lost localized command context" );
                 }
 
                 Assert.True( reports.Items.Count == 0, "An expected command refusal produced a crash report" );

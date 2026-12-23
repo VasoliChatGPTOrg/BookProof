@@ -1,0 +1,301 @@
+# PrintSetupText
+2401	PrintCommandKeepWithNext	Keep with next
+2402	PrintCommandLineHeight	Print line height
+2403	PrintCommandMarginGuides	Margin guides
+2404	PrintCommandMargins	Margins
+2405	PrintCommandMarkLinks	Mark PDF links
+2406	PrintCommandMetadataOverrides	Metadata overrides
+2407	PrintCommandMetadataPage	Metadata page
+2408	PrintCommandNextPage	Next printed page
+2409	PrintCommandNormalizeText	Normalize book text
+2410	PrintCommandOrientation	Orientation
+2411	PrintCommandPageBreakRules	Page break rules
+2412	PrintCommandPageNumbering	Page numbering
+2413	PrintCommandPageOffsets	Page offsets
+2414	PrintCommandPageRange	Page range
+2415	PrintCommandPageSetup	Advanced page setup
+2416	PrintCommandPaper	Paper size
+2417	PrintCommandParagraphSettings	Print paragraph settings
+2418	PrintCommandPdfFormat	PDF format
+2419	PrintCommandPdfOptions	PDF options
+2420	PrintCommandPreflight	Preflight
+2421	PrintCommandPreviousPage	Previous printed page
+2422	PrintCommandPrinterOffsets	Printer calibration
+2423	PrintCommandProfile	Print profile
+2424	PrintCommandProfileDuplicate	Duplicate print profile
+2425	PrintCommandProfileExport	Export print profile
+2426	PrintCommandProfileNew	New print profile
+2427	PrintCommandProfileSave	Save print profile
+2428	PrintCommandPunctuation	Punctuation normalization
+2429	PrintCommandResetPreparation	Reset conversion options
+2430	PrintCommandRunningTemplates	Header and footer templates
+2431	PrintCommandSections	Chapter and section breaks
+2432	PrintCommandSheetOrientation	Sheet orientation
+2433	PrintCommandSheetSettings	Sheet settings
+2434	PrintCommandSheetSize	Sheet size
+2435	PrintCommandSourceStyles	Preserve source styles
+2436	PrintCommandSpaceAfter	Print space after
+2437	PrintCommandSpaceBefore	Print space before
+2438	PrintCommandTocDetection	Contents detection
+2439	PrintCommandTocPlacement	Contents placement
+2440	PrintCommandTransliterate	Transliteration
+2441	PrintCommandUnwrapLines	Unwrap lines
+2442	PrintCommandViewFacing	Facing pages
+2443	PrintCommandViewLogical	Logical pages
+2444	PrintCommandViewMultiple	Multiple pages
+2445	PrintCommandViewSheet	Sheet preview
+2446	PrintCommandViewSingle	Single page
+2447	PrintCommandWidowsOrphans	Widow and orphan control
+2448	PrintCompareAfter	After: Revision
+2449	PrintCompareBeforeUnit	Before: {0}
+2450	PrintCompareDiffers	{0} of {1} pages differ
+2451	PrintCompareNoUnit	Not in this print
+2452	PrintCompareSame	no page differs
+2453	PrintCompareShownDiffer	the pages shown differ
+2454	PrintCompareShownSame	the pages shown are the same
+2455	PrintCompareUnitDiffers	{0}, differs
+2456	PrintCoverEmbedded	Embedded cover · {0}
+2457	PrintCoverPreview	Replacement cover preview
+2458	PrintCoverPreviewDetails	{0} × {1} px, {2}
+2459	PrintLabelAddRule	Add rule
+2460	PrintLabelBindingEdge	Edge
+2461	PrintLabelCompareChanges	Compare changes
+2462	PrintLabelContents	Contents
+2463	PrintLabelCover	Cover
+2464	PrintLabelCssRules	CSS
+2465	PrintLabelDehyphenate	Dehyphenate
+2466	PrintLabelDetectChapters	Chapters
+2467	PrintLabelDetectHeadings	Headings
+2468	PrintLabelFirstLineIndent	Indent
+2469	PrintLabelFontFamily	Font
+2470	PrintLabelFontOptions	Font options
+2471	PrintLabelFontSize	Size
+2472	PrintLabelFooter	Footer
+2473	PrintLabelHeader	Header
+2474	PrintLabelHeuristics	Heuristics
+2475	PrintLabelHeuristicsEnable	Enable
+2476	PrintLabelHtmlRules	HTML
+2477	PrintLabelHyphenation	Hyphenation
+2478	PrintLabelInspector	Inspector
+2479	PrintLabelKeepWithNext	Keep next
+2480	PrintLabelLineHeight	Line height
+2481	PrintLabelMetadataOverrides	Metadata
+2482	PrintLabelPageBreakRules	Breaks
+2483	PrintLabelPageOffsets	Offsets
+2484	PrintLabelPaper	Size
+2485	PrintLabelPunctuation	Punctuation
+2486	PrintLabelRunningTemplates	Templates
+2487	PrintLabelSections	Sections
+2488	PrintLabelSheetOrientation	Orientation
+2489	PrintLabelSourceStyles	Source styles
+2490	PrintLabelTextRules	Text
+2491	PrintLabelTocDetection	Detection
+2492	PrintLabelTocPlacement	Placement
+2493	PrintLabelTransliterate	Transliterate
+2494	PrintLabelUnwrapLines	Unwrap
+2495	PrintMarginBookCompact	Book · compact
+2496	PrintMarginBookGenerous	Book · generous
+2497	PrintMarginBorderless	Borderless
+2498	PrintMarginBottom	Bottom
+2499	PrintMarginClassicalNinths	Classical ninths
+2500	PrintMarginCustom	Custom
+2501	PrintMarginCustomCommand	Custom margins…
+2502	PrintMarginEdgeLimit	Custom margins are at most {0:0.###} {1} wide. Choose another preset to edit its edges.
+2503	PrintMarginEdges	Top {0:0.###} · right {1:0.###} · bottom {2:0.###} · left {3:0.###} {4}
+2504	PrintMarginEdgesEqual	{0:0.###} {1} on every side
+2505	PrintMarginEdgesInOrder	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	PrintMarginEdgesInParts	Top {0}/{4} · outside {1}/{4} · bottom {2}/{4} · inside {3}/{4} of the page
+2507	PrintMarginEdgesMirrored	Top {0:0.###} · outside {1:0.###} · bottom {2:0.###} · inside {3:0.###} {4}
+2508	PrintMarginInside	Inside
+2509	PrintMarginLeft	Left
+2510	PrintMarginListed	{0} · {1}
+2511	PrintMarginMetric	{0} mm
+2512	PrintMarginMirror	Mirror on facing pages
+2513	PrintMarginMirroredBook	Mirrored book
+2514	PrintMarginModerate	Moderate
+2515	PrintMarginNarrow	Narrow
+2516	PrintMarginNormal	Normal
+2517	PrintMarginNote	Top / right or outside / bottom / left or inside. Named conventions, not paper standards: the first six are those of Word's margin gallery.
+2518	PrintMarginOffice2003	Office 2003
+2519	PrintMarginOutside	Outside
+2520	PrintMarginPartsInOrder	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} of the page
+2521	PrintMarginPresets	Margin presets
+2522	PrintMarginRight	Right
+2523	PrintMarginThesisBound	Thesis · bound
+2524	PrintMarginTop	Top
+2525	PrintMarginWide	Wide
+2526	PrintMarginWordMirrored	Mirrored
+2527	PrintPdfExportedPageRange	Exported to {1}: pages {0}.
+2528	PrintPdfExportedSheetRange	Exported to {1}: sheets {0}.
+2529	PrintPdfNotExported	The PDF was not written: {0}
+2530	PrintPreflightBlocking	Blocks the output: {0}
+2531	PrintPreflightChanges	Blocks of the book changed for the print: {0} (text {1}, structure {2}, style {3}).
+2532	PrintPreflightClean	Nothing stands in the way of this print.
+2533	PrintPreflightFindings	Preflight findings
+2534	PrintPreflightHelp	What the print of this revision with the current profile holds, and what could not be printed as the book and the profile state it. Nothing is changed.
+2535	PrintPreflightIncludeBookText	Include the book's text in the diagnostics
+2536	PrintPreflightNote	Note: {0}
+2537	PrintPreflightOutputPages	Export PDF writes the pages of the book.
+2538	PrintPreflightOutputSheets	Export PDF writes the imposed sheet sides.
+2539	PrintPreflightPageRange	Pages written: {0} ({1} of {2}).
+2540	PrintPreflightSaveDiagnostics	Save diagnostics…
+2541	PrintPreflightSaveReport	Save report…
+2542	PrintPreflightSheetRange	Sheets written: {0} ({1} of {2}).
+2543	PrintPreflightSummary	Profile {0}: {1} pages on {2} sheets ({3} sheet sides).
+2544	PrintPreflightTitle	Print preflight
+2545	PrintPreflightWarning	Warning: {0}
+2546	PrintPreviewActualSizeNote	Actual size assumes the display reports its density truthfully.
+2547	PrintPreviewBack	back
+2548	PrintPreviewFindings	The layout has findings: {0}.
+2549	PrintPreviewFoldedNeedBothSides	Folded sheets need both sides, but the profile prints one side only.
+2550	PrintPreviewFront	front
+2551	PrintPreviewNoPages	The print has no pages.
+2552	PrintPreviewNoPrintableArea	The printer margins leave no printable area on the sheet.
+2553	PrintPreviewNoRoomOnSheet	The printer margins, the printer offsets and the crop marks leave no room for the pages on this sheet. Choose a larger sheet or smaller margins.
+2554	PrintPreviewNoTextArea	The margins leave no area for the text.
+2555	PrintPreviewOffsetsLeavePrintableArea	The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins, or set the pages to fit the sheet; at actual size nothing is scaled.
+2556	PrintPreviewPageOf	Page {0} of {1}
+2557	PrintPreviewPageOutsidePrintable	A page with its bleed reaches outside the printable area of the sheet.
+2558	PrintPreviewPagesDoNotFitSheet	The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed, or set the pages to fit the sheet; at actual size nothing is scaled.
+2559	PrintPreviewPreparing	Preparing the print preview…
+2560	PrintPreviewScale	{0} %
+2561	PrintPreviewSheetsDoNotFit	Sheet sides cannot be shown: the pages of one side need {0} × {1} mm with their bleed, but the sheet prints {2} × {3} mm.
+2562	PrintPreviewSideOf	Sheet {0} of {1}, {2}
+2563	PrintPreviewSignatureNotWholeSheets	A signature of {0} pages cannot be made of whole folded sheets of four pages each. Choose a multiple of four.
+2564	PrintPreviewTextInPrinterMargin	The text reaches into the edge the printer cannot print, if the pages are printed on paper of their own size. Choose wider margins or a larger sheet.
+2565	PrintPreviewTextOutsideTrim	The odd/even shift moves the text area past the edge of the page.
+2566	PrintPreviewThumbnails	Pages of the print
+2567	PrintPreviewPartial	Partial preview · Preparing the full book…
+2568	PrintPreviewUnitNotWritten	{0}, not in the output
+2569	PrintPreviewUpdating	updating…
+2570	PrintPreviewWritesPages	output: pages {0}
+2571	PrintPreviewWritesSheets	output: sheets {0}
+2572	PrintPreviewWritesShownPage	output: this page
+2573	PrintPreviewWritesShownSheet	output: this sheet
+2574	PrintProfileDefaultName	Book profile
+2575	PrintProfileImportMetadata	Import metadata from OPF file…
+2576	PrintProfileMetadataImported	Print metadata imported from {0}: {1}.
+2577	PrintProfileMetadataNotUsable	The print cannot use the value of: {0}.
+2578	PrintSettingAlign	Alignment
+2579	PrintSettingAltFromMetadata	Populate missing alt from image metadata
+2580	PrintSettingBackOffsetX	Back offset across
+2581	PrintSettingBackOffsetXHelp	Printer calibration of the back: print a test sheet, measure how far the back stands from the front and enter the opposite distance. Positive values move right and down as the back is printed.
+2582	PrintSettingBackOffsetY	Back offset down
+2583	PrintSettingBinding	Binding edge
+2584	PrintSettingBlankLine	Insert blank line between paragraphs
+2585	PrintSettingBlankLineSize	Blank line height
+2586	PrintSettingBlankParas	Remove redundant empty paragraphs
+2587	PrintSettingBleed	Bleed
+2588	PrintSettingBreakXpath	Insert breaks before (XPath)
+2589	PrintSettingBrowseFile	Browse…
+2590	PrintSettingBrowseFileNamed	Choose a file for {0}
+2591	PrintSettingChapterMark	Chapter separator
+2592	PrintSettingChapterXpath	Detect chapters (XPath)
+2593	PrintSettingColumnGap	Column gap
+2594	PrintSettingColumns	Columns
+2595	PrintSettingComputedBlankLine	In the print: a blank line of {0} em between paragraphs
+2596	PrintSettingComputedBookLine	In the print: the book's own line height, {0} × the font size
+2597	PrintSettingComputedExactLine	In the print: lines exactly {0} pt apart
+2598	PrintSettingComputedMinimumLine	In the print: line height {0} × the font size, raised to the minimum
+2599	PrintSettingComputedNoSpacing	In the print: no space between paragraphs
+2600	PrintSettingComputedNormalLine	In the print: line height {0} × the font size
+2601	PrintSettingComputedNotFiltered	Shorthand declarations of the book that keep their colour, because the print does not split them: {0}
+2602	PrintSettingComputedNotRaised	Line heights of the book not compared with the minimum, because they are not relative to the font size: {0}
+2603	PrintSettingComputedRaised	Line heights of the book's own rules and styles raised to the minimum: {0}; the book keeps them
+2604	PrintSettingComputedStatedSpacing	In the print: the space before and after each paragraph
+2605	PrintSettingComputedStyleAttributesLeftOut	Style attributes of the book that the print leaves out: {0}; the book keeps them
+2606	PrintSettingComputedUnusedWhile	Not used in the print while {0} is on
+2607	PrintSettingCopies	Copies
+2608	PrintSettingCoverAspect	Preserve cover aspect ratio
+2609	PrintSettingCoverAspectHelp	Fits the replacement image into the text area with its proportions; off, the image fills the area. The book’s own cover page prints as the book styles it.
+2610	PrintSettingCoverFile	Replacement cover image
+2611	PrintSettingCoverFileHelp	A PNG, JPEG, GIF or WebP file on this computer, used only in the print: the profile keeps its path, and the image is copied neither into the project nor into the EPUB. Book cover in the Publishing workspace changes the book’s own cover.
+2612	PrintSettingCoverMode	Cover
+2613	PrintSettingCreep	Creep per sheet
+2614	PrintSettingCropMarks	Crop & fold marks
+2615	PrintSettingDebugLinks	Mark links in preview
+2616	PrintSettingDebugStages	Retain intermediate conversion stages
+2617	PrintSettingDebugUncompressed	Uncompressed PDF
+2618	PrintSettingDehyphenate	Repair OCR line-end hyphens
+2619	PrintSettingDehyphenateHelp	Joins words split by a hyphen at a line end.
+2620	PrintSettingDetectHeadings	Detect unformatted headings
+2621	PrintSettingDocMargins	Use document @page margins
+2622	PrintSettingDocMarginsHelp	The book's own @page margins win; the profile's margins are the fallback.
+2623	PrintSettingDuplex	Duplex
+2624	PrintSettingEmbedAll	Embed all referenced fonts
+2625	PrintSettingEmbedFamily	Embed specified font family
+2626	PrintSettingEmbedFamilyHelp	Embedding is subject to the font's license.
+2627	PrintSettingEncoding	Source character encoding
+2628	PrintSettingEncodingHelp	Used when a source is imported; text of an open EPUB is never decoded again.
+2629	PrintSettingEntityIndent	Replace entity indents with CSS
+2630	PrintSettingExactLine	Exact line height (0 = automatic)
+2631	PrintSettingExpandCss	Expand CSS shorthand in intermediate output
+2632	PrintSettingExtraCss	Extra CSS (print only)
+2633	PrintSettingExtraCssHelp	Applies to the printed output only; the book's stylesheets are not changed.
+2634	PrintSettingFakeMargins	Remove repeated fake margins
+2635	PrintSettingFallback	Default generic family
+2636	PrintSettingFilterColors	Filter colors
+2637	PrintSettingFilterFloats	Filter floats
+2638	PrintSettingFilterFonts	Filter font declarations
+2639	PrintSettingFilterMargins	Filter margins
+2640	PrintSettingFilterPadding	Filter padding
+2641	PrintSettingFont	Body font
+2642	PrintSettingFontLigatures	Font shaping ligatures
+2643	PrintSettingFooter	Footer preset
+2644	PrintSettingFooterOffset	Footer distance
+2645	PrintSettingFooterText	Footer template
+2646	PrintSettingFootnoteNumbering	Footnote numbering
+2647	PrintSettingFootnotePlacement	Footnotes
+2648	PrintSettingFootnoteTitle	Notes heading
+2649	PrintSettingFrontOffsetX	Front offset across
+2650	PrintSettingFrontOffsetXHelp	Printer calibration: moves the front of every sheet as it is printed, to make up for where the printer puts it. Positive values move right and down.
+2651	PrintSettingFrontOffsetY	Front offset down
+2652	PrintSettingFrontRoman	Roman front matter
+2653	PrintSettingGridColumns	Pages across
+2654	PrintSettingGridColumnsHelp	Used by the N-up imposition: how many pages stand beside each other on each side of a sheet.
+2655	PrintSettingGridRows	Pages down
+2656	PrintSettingGridRowsHelp	Used by the N-up imposition: how many rows of pages stand on each side of a sheet.
+2657	PrintSettingGutter	Binding gutter
+2658	PrintSettingGutterPosition	Gutter position
+2659	PrintSettingGutterPositionHelp	At the top adds the binding gutter to the top margin of every page, for a book or pad bound along its upper edge.
+2660	PrintSettingHardMargin	Printer hard margin
+2661	PrintSettingHeader	Header preset
+2662	PrintSettingHeaderOffset	Header distance
+2663	PrintSettingHeaderText	Header template
+2664	PrintSettingHeuristics	Enable heuristic processing
+2665	PrintSettingHyphenation	Language-aware hyphenation
+2666	PrintSettingImposition	Imposition
+2667	PrintSettingIndent	First line indent
+2668	PrintSettingIndexTitle	Index heading
+2669	PrintSettingIndexTitleHelp	The heading of a printed index that has no index section of its own in the book and stands behind the last document. An index in the book's section keeps that section's heading. Left unset, the heading is the word for index in the output language. Empty prints no heading.
+2670	PrintSettingInheritedBookCss	{0} from the book's CSS
+2671	PrintSettingInheritedDefault	default {0}
+2672	PrintSettingInheritedDevice	{0} from the output device
+2673	PrintSettingInputProfile	Input device profile
+2674	PrintSettingInputProfileHelp	How device-relative units of the source are interpreted.
+2675	PrintSettingItalicize	Recognize italic patterns
+2676	PrintSettingKeepLigatures	Preserve Unicode ligatures
+2677	PrintSettingKeepNext	Keep headings with next paragraph
+2678	PrintSettingKeepTogether	Keep paragraphs together
+2679	PrintSettingLeading	Line spacing
+2680	PrintSettingLinearizeTables	Linearize layout tables
+2681	PrintSettingLinearizeTablesHelp	Data tables are never flattened without an explicit choice.
+2682	PrintSettingLongWords	Break long words
+2683	PrintSettingMargin	Margin preset
+2684	PrintSettingMarginHelp	Presets are conventions, not paper standards. Editing an edge makes the margins custom. The binding gutter is added to the inside edge, or to the top one where its position says so.
+2685	PrintSettingMetaAuthor	Author override
+2686	PrintSettingMetaAuthorHelp	Empty inherits the book's metadata.
+2687	PrintSettingMetaAuthorSort	Author sort override
+2688	PrintSettingMetaAuthorSortHelp	Empty inherits the book's metadata.
+2689	PrintSettingMetaDescription	Description override
+2690	PrintSettingMetaDescriptionHelp	Empty inherits the book's metadata.
+2691	PrintSettingMetaISBN	ISBN override
+2692	PrintSettingMetaISBNHelp	Empty inherits the book's metadata.
+2693	PrintSettingMetaLanguage	Language override
+2694	PrintSettingMetaLanguageHelp	Empty inherits the book’s metadata. Names the language of the PDF and of the generated title page; the book’s text is laid out and hyphenated in its own language.
+2695	PrintSettingMetaPage	Insert metadata page
+2696	PrintSettingMetaProducer	Producer override
+2697	PrintSettingMetaProducerHelp	Empty inherits the book's metadata.
+2698	PrintSettingMetaPublicationDate	Publication date override
+2699	PrintSettingMetaPublicationDateHelp	Empty inherits the book’s metadata. A date such as 2026-05-01, 2026-05 or 2026, which the PDF states as its creation date.
+2700	PrintSettingMetaPublisher	Publisher override
