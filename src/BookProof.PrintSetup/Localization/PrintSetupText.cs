@@ -9,7 +9,7 @@ namespace Vipl.BookProof.PrintSetup.Localization;
 /// <summary>The interface text of the print inspector, ribbon, preview and preflight.</summary>
 public static partial class PrintSetupText
 {
-    public static ResourceManager Resources { get; } = new( "Vipl.BookProof.PrintSetup.Localization.PrintSetupText", typeof( PrintSetupText ).Assembly );
+    public static ResourceManager Resources { get; } = new PackedTexts( "Vipl.BookProof.PrintSetup.Localization.PrintSetupText", typeof( PrintSetupText ).Assembly );
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key );
 

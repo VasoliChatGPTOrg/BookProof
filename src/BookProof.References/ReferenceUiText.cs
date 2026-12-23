@@ -8,7 +8,7 @@ namespace Vipl.BookProof.References;
 
 public static partial class ReferenceUiText
 {
-    public static ResourceManager Resources { get; } = new( typeof( ReferenceUiText ) );
+    public static ResourceManager Resources { get; } = new PackedTexts( typeof( ReferenceUiText ) );
 
     internal static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
 

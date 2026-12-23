@@ -5,7 +5,7 @@ using Vipl.BookProof.Preferences;
 namespace Vipl.BookProof.Catalogs;
 
 /// <summary>One neutral catalog of the sources, with the path that its satellites share: <c>UiText</c> for <c>UiText.resx</c>.</summary>
-public sealed record InterfaceCatalog( string Name, string Stem )
+public sealed record InterfaceCatalog( string Name, string Stem, LanguageDirectory Languages )
 {
     private const string Extension = ".resx";
 
@@ -13,34 +13,31 @@ public sealed record InterfaceCatalog( string Name, string Stem )
     internal static readonly string[] BuildOutputFolders = [ "bin", "obj" ];
 
     /// <summary>Every neutral catalog under a source directory, in the order of their names.</summary>
-    public static ImmutableArray<InterfaceCatalog> All( string sourceDirectory ) =>
-    [
-        .. Directory.EnumerateFiles( sourceDirectory, "*" + Extension, SearchOption.AllDirectories )
-            .Where( path => !Path.GetRelativePath( sourceDirectory, path ).Split( Path.DirectorySeparatorChar ).Intersect( BuildOutputFolders ).Any() )
-            .Select( path => new InterfaceCatalog( Path.GetFileNameWithoutExtension( path ), path[ .. ^ Extension.Length ] ) )
-            .Where( catalog => !catalog.Name.Contains( '.' ) )
-            .OrderBy( catalog => catalog.Name, StringComparer.Ordinal )
-    ];
+    public static ImmutableArray<InterfaceCatalog> All( string sourceDirectory )
+    {
+        LanguageDirectory languages = new( Path.Combine( sourceDirectory, "..", "languages" ) );
+        return
+        [
+            .. Directory.EnumerateFiles( sourceDirectory, "*" + Extension, SearchOption.AllDirectories )
+                .Where( path => !Path.GetRelativePath( sourceDirectory, path ).Split( Path.DirectorySeparatorChar ).Intersect( BuildOutputFolders ).Any() )
+                .Select( path => new InterfaceCatalog( Path.GetFileNameWithoutExtension( path ), path[ .. ^ Extension.Length ], languages ) )
+                .Where( catalog => !catalog.Name.Contains( '.' ) )
+                .OrderBy( catalog => catalog.Name, StringComparer.Ordinal )
+        ];
+    }
 
     /// <summary>The entries in the order of the file.</summary>
     public ImmutableArray<KeyValuePair<string, string>> English() => Read( Stem + Extension );
 
-    /// <summary>The entries of a language; empty when the catalog has none.</summary>
-    public ImmutableArray<KeyValuePair<string, string>> Entries( InterfaceLocale locale ) => File.Exists( Satellite( locale ) ) ? Read( Satellite( locale ) ) : [];
+    /// <summary>The entries of a language; empty when the catalog has none. Serbian is a resource of the module, as English is.</summary>
+    public ImmutableArray<KeyValuePair<string, string>> Entries( InterfaceLocale locale ) =>
+        locale == InterfaceLocales.English ? English()
+            : Path.Exists( $"{Stem}.{locale.Catalog}{Extension}" ) ? Read( $"{Stem}.{locale.Catalog}{Extension}" )
+            : Languages.Entries( locale, Name );
 
-    public string Satellite( InterfaceLocale locale ) => locale == InterfaceLocales.English ? Stem + Extension : $"{Stem}.{locale.Catalog}{Extension}";
-
-    /// <summary>Writes the satellite of a language in the order of the English entries; one without a translation is left out.</summary>
-    public void Write( InterfaceLocale locale, IReadOnlyDictionary<string, string> translations )
-    {
-        var root = XDocument.Load( Stem + Extension ).Root!;
-        var satellite = new XElement( "root", root.Elements( "resheader" ).Select( header => new XElement( header ) ) );
-        foreach ( var ( key, _ ) in English().Where( entry => translations.ContainsKey( entry.Key ) ) )
-        {
-            satellite.Add( new XElement( "data", new XAttribute( "name", key ), new XAttribute( XNamespace.Xml + "space", "preserve" ), new XElement( "value", translations[ key ] ) ) );
-        }
-        File.WriteAllText( Satellite( locale ), new XDeclaration( "1.0", "utf-8", null ) + "\n" + satellite.ToString().ReplaceLineEndings( "\n" ) + "\n" );
-    }
+    /// <summary>Writes the text of a language in the order of the English entries; one without a translation is left out.</summary>
+    public void Write( InterfaceLocale locale, IReadOnlyDictionary<string, string> translations ) =>
+        Languages.Write( locale, Name, [ .. English().Where( entry => translations.ContainsKey( entry.Key ) ).Select( entry => KeyValuePair.Create( entry.Key, translations[ entry.Key ] ) ) ] );
 
     private static ImmutableArray<KeyValuePair<string, string>> Read( string path ) =>
     [

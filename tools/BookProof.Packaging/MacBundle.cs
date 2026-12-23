@@ -71,6 +71,8 @@ internal sealed class MacBundle( string root, string staging )
         [ "nb" ] = "nb|nb.*|nb_*|no|no.*|no_*"
     };
 
+    private const string LanguageFolder = "languages", LanguageExtension = ".txt";
+
     /// <summary>The catalogs with launch messages, English last, because its branch takes every other locale.</summary>
     private static string[] Languages( string root )
     {
@@ -79,6 +81,7 @@ internal sealed class MacBundle( string root, string staging )
         [
             .. Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App/Localization" ), neutral + ".*" + extension )
                 .Select( file => Path.GetFileName( file )[ neutral.Length .. ^ extension.Length ] )
+                .Concat( Directory.EnumerateFiles( Path.Combine( root, LanguageFolder ), "*" + LanguageExtension ).Select( file => "." + Path.GetFileNameWithoutExtension( file ) ) )
                 .Where( suffix => suffix.Length > 0 )
                 .Order( StringComparer.Ordinal ),
             ""
@@ -94,10 +97,17 @@ internal sealed class MacBundle( string root, string staging )
         return $"        {pattern})\n{string.Concat( assignments )}            ;;";
     }
 
-    internal static Dictionary<string, string> Messages( string root, string suffix ) =>
-        XDocument.Load( Path.Combine( root, "src/BookProof.App/Localization", $"UiText{suffix}.resx" ) )
+    /// <summary>The launch messages of a language, from its language file or, for English and Serbian, from the resources (#521).</summary>
+    internal static Dictionary<string, string> Messages( string root, string suffix )
+    {
+        var file = Path.Combine( root, LanguageFolder, suffix.TrimStart( '.' ) + LanguageExtension );
+        return File.Exists( file )
+            ? File.ReadLines( file ).Where( line => line.StartsWith( "UiText.MacLaunch", StringComparison.Ordinal ) )
+                .Select( line => line.Split( '\t', 2 ) ).ToDictionary( entry => entry[ 0 ][ "UiText.".Length .. ], entry => entry[ 1 ] )
+            : XDocument.Load( Path.Combine( root, "src/BookProof.App/Localization", $"UiText{suffix}.resx" ) )
             .Descendants( "data" ).Where( item => item.Attribute( "name" )!.Value.StartsWith( "MacLaunch", StringComparison.Ordinal ) )
-            .ToDictionary( item => item.Attribute( "name" )!.Value, item => item.Element( "value" )!.Value );
+                .ToDictionary( item => item.Attribute( "name" )!.Value, item => item.Element( "value" )!.Value );
+    }
 
     private string Checksum( string file )
     {

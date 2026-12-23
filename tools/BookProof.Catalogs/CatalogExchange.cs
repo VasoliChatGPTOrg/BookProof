@@ -24,7 +24,7 @@ public static class CatalogExchange
         var list = new StringBuilder( Identity( entries ) ).Append( '\n' );
         foreach ( var ( index, entry ) in entries.Index() )
         {
-            list.Append( CultureInfo.InvariantCulture, $"{index + 1}{Separator}{entry.Catalog.Name}.{entry.Key}{Separator}{Escaped( entry.English )}\n" );
+            list.Append( CultureInfo.InvariantCulture, $"{index + 1}{Separator}{entry.Catalog.Name}.{entry.Key}{Separator}{InterfaceLanguageText.Escaped( entry.English )}\n" );
         }
         return list.ToString();
     }
@@ -52,7 +52,7 @@ public static class CatalogExchange
                 continue;
             }
             var entry = entries[ number - 1 ];
-            var text = Unescaped( parts[ 1 ] );
+            var text = InterfaceLanguageText.Unescaped( parts[ 1 ] );
             text = locale.RightToLeft ? CatalogRules.Isolated( text ) : text;
             if ( string.IsNullOrWhiteSpace( text ) || !translated.TryAdd( entry, text ) )
             {
@@ -84,24 +84,4 @@ public static class CatalogExchange
 
     private static string Identity( ImmutableArray<Entry> entries ) => "#" + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes(
         string.Join( '\n', entries.Select( entry => entry.Catalog.Name + Separator + entry.Key + Separator + entry.English ) ) ) ) )[ .. 16 ];
-
-    private static string Escaped( string text ) => text.Replace( "\\", @"\\", StringComparison.Ordinal ).Replace( "\r", "", StringComparison.Ordinal )
-        .Replace( "\n", "\\n", StringComparison.Ordinal ).Replace( "\t", "\\t", StringComparison.Ordinal );
-
-    private static string Unescaped( string text )
-    {
-        var plain = new StringBuilder();
-        for ( var index = 0; index < text.Length; index ++ )
-        {
-            var next = text[ index ] == '\\' && index + 1 < text.Length ? text[ ++ index ] : ( char? ) null;
-            plain.Append( next switch
-            {
-                null => text[ index ],
-                'n' => '\n',
-                't' => '\t',
-                _ => next.Value
-            } );
-        }
-        return plain.ToString();
-    }
 }

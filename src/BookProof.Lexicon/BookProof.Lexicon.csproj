@@ -16,5 +16,6 @@
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <AdditionalFiles Include="Localization/DictionaryUiText.resx" CatalogNamespace="Vipl.BookProof.Lexicon.Localization" CatalogAccess="public" />
+    <AdditionalFiles Include="Localization/StarDictText.resx" CatalogNamespace="Vipl.BookProof.Lexicon.Localization" CatalogAccess="internal" CatalogResourceManager="true" />
   </ItemGroup>
 </Project>

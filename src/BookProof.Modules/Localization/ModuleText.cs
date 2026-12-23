@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Modules.Localization;
 
 public static partial class ModuleText
 {
-    private static readonly ResourceManager Resources = new( "Vipl.BookProof.Modules.Localization.ModuleText", typeof( ModuleText ).Assembly );
+    private static readonly ResourceManager Resources = new PackedTexts( "Vipl.BookProof.Modules.Localization.ModuleText", typeof( ModuleText ).Assembly );
 
     internal static InvalidOperationException Invalid( string template, params object?[] arguments ) =>
         new( string.Format( CultureInfo.CurrentCulture, template, arguments ) );

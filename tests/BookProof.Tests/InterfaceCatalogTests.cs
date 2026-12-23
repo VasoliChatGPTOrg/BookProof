@@ -9,17 +9,22 @@ public sealed class InterfaceCatalogTests : IDisposable
 {
     private const string Header = "<?xml version=\"1.0\" encoding=\"utf-8\"?><root><resheader name=\"version\"><value>2.0</value></resheader>";
     private static readonly InterfaceLocale Hebrew = InterfaceLocales.Find( "he" )!, Polish = InterfaceLocales.Find( "pl" )!;
-    private readonly DirectoryInfo _sources = Directory.CreateTempSubdirectory( "bookproof-catalogs-" );
+    private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "bookproof-catalogs-" ), _sources;
 
     public InterfaceCatalogTests()
     {
+        _sources = _root.CreateSubdirectory( "src" );
+        _root.CreateSubdirectory( "languages" );
         Directory.CreateDirectory( Path.Combine( _sources.FullName, "obj" ) );
         Write( "One.resx", ( "Open", "Open {0}" ), ( "Page", "{{page}} of {1:N0} in {0}" ), ( "Lines", "First\nsecond\t\\n" ) );
         Write( "Two.resx", ( "Close", "Close" ) );
         Write( "obj/Three.resx", ( "Copy", "Copy" ) );
     }
 
-    public void Dispose() => _sources.Delete( true );
+    public void Dispose() => _root.Delete( true );
+
+    private void WritePolish( params ( string Key, string Text )[] entries ) => File.WriteAllText( Path.Combine( _root.FullName, "languages", "pl.txt" ),
+        string.Concat( entries.Select( entry => $"{entry.Key}\t{entry.Text}\n" ) ) );
 
     private void Write( string file, params ( string Key, string Text )[] entries ) => File.WriteAllText( Path.Combine( _sources.FullName, file ),
         Header + string.Concat( entries.Select( entry => $"<data name=\"{entry.Key}\" xml:space=\"preserve\"><value>{entry.Text}</value></data>" ) ) + "</root>" );
@@ -32,11 +37,13 @@ public sealed class InterfaceCatalogTests : IDisposable
         var source = typeof( InterfaceCatalogTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single( item => item.Key == "SourceDirectory" ).Value!;
         var catalogs = InterfaceCatalog.All( source );
         var cultures = Directory.EnumerateFiles( source, "UiText.*.resx", SearchOption.AllDirectories )
-            .Select( file => Path.GetFileNameWithoutExtension( file )[ "UiText.".Length .. ] ).Distinct();
+            .Select( file => Path.GetFileNameWithoutExtension( file )[ "UiText.".Length .. ] ).Distinct()
+            .Concat( Directory.EnumerateFiles( Path.Combine( source, "../languages" ), "*.txt" ).Select( file => Path.GetFileNameWithoutExtension( file ) ) );
         foreach ( var culture in cultures )
         {
             var locale = Assert.Single( InterfaceLocales.All, locale => locale.Catalog == culture );
             Assert.Empty( catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ) ) );
+            Assert.Empty( catalogs[ 0 ].Languages.Catalogs( locale ).Except( catalogs.Select( catalog => catalog.Name ) ) );
             Assert.DoesNotContain( catalogs.SelectMany( catalog => CatalogRules.Problems( catalog, locale ) ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
         }
     }
@@ -58,13 +65,14 @@ public sealed class InterfaceCatalogTests : IDisposable
         Assert.All( terms, term => Assert.Equal( entries.GetValueOrDefault( term.Entry ), term.English ) );
     }
 
-    // #521: a language without satellites lacks every entry that has English text, and one with a part of them lacks the rest.
+    // #521: a language without a file lacks every entry that has English text, and one with a part of them lacks the rest.
     [ Fact ]
     public void MissingEntriesAreTheUntranslatedOnes()
     {
         var catalogs = InterfaceCatalog.All( _sources.FullName );
         Assert.Equal( [ "Open", "Page", "Lines", "Close" ], catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, Polish ) ).Select( entry => entry.Key ) );
-        Write( "One.pl.resx", ( "Open", "Otwórz {0}" ), ( "Page", "" ) );
+        WritePolish( ( "One.Open", "Otwórz {0}" ), ( "One.Page", "" ) );
+        catalogs = InterfaceCatalog.All( _sources.FullName );
         Assert.Equal( [ "Page", "Lines", "Close" ], catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, Polish ) ).Select( entry => entry.Key ) );
     }
 
@@ -90,7 +98,7 @@ public sealed class InterfaceCatalogTests : IDisposable
         Assert.Throws<InvalidDataException>( () => CatalogExchange.Import( catalogs, Hebrew, list[ 0 ] + "\n1\tסגור" ) );
         CatalogExchange.Import( catalogs, Hebrew, CatalogExchange.Export( catalogs, Hebrew ).Split( '\n' )[ 0 ] + "\n1\tסגור" );
         Assert.Equal( "סגור", Assert.Single( catalogs[ 1 ].Entries( Hebrew ) ).Value );
-        Assert.Equal( one, catalogs[ 0 ].Entries( Hebrew ).ToDictionary() );
+        Assert.Equal( one, InterfaceCatalog.All( _sources.FullName )[ 0 ].Entries( Hebrew ).ToDictionary() );
     }
 
     // #521 and #626: an answer with a changed argument, a broken format, a spelled-out shortcut, an unknown number or an
@@ -107,7 +115,7 @@ public sealed class InterfaceCatalogTests : IDisposable
         var catalogs = InterfaceCatalog.All( _sources.FullName );
         var identity = CatalogExchange.Export( catalogs, Polish ).Split( '\n' )[ 0 ];
         Assert.Contains( problem, Assert.Throws<InvalidDataException>( () => CatalogExchange.Import( catalogs, Polish, $"{identity}\n3\tPierwszy\n{answer}" ) ).Message );
-        Assert.All( catalogs, catalog => Assert.False( File.Exists( catalog.Satellite( Polish ) ) ) );
+        Assert.Empty( Directory.EnumerateFiles( Path.Combine( _root.FullName, "languages" ) ) );
     }
 
     // #521: "No ... untranslated placeholder catalogs": copied English, unknown keys and repeated keys are reported.
@@ -116,7 +124,7 @@ public sealed class InterfaceCatalogTests : IDisposable
     {
         var entries = Enumerable.Range( 1, 30 ).Select( number => ( "Key" + number, "Text " + number ) ).ToArray();
         Write( "Two.resx", entries );
-        Write( "Two.pl.resx", [ .. entries, ( "Key1", "Tekst" ), ( "Other", "Inny" ) ] );
+        WritePolish( [ .. entries.Select( entry => ( "Two." + entry.Item1, entry.Item2 ) ), ( "Two.Key1", "Tekst" ), ( "Two.Other", "Inny" ) ] );
         Assert.Equal( [ "Two.Key1 is repeated", "Two.Other is no key of the English catalog", "Two repeats English in 30 of 32 entries" ],
             CatalogRules.Problems( InterfaceCatalog.All( _sources.FullName )[ 1 ], Polish ) );
     }

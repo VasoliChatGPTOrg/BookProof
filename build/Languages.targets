@@ -1,0 +1,32 @@
+<Project>
+  <!-- #521. A host carries the files of languages/ in one compressed resource, without the lines of catalogs whose module the edition
+       does not reference. No module depends on these files, so a changed language rebuilds the hosts alone. -->
+  <PropertyGroup>
+    <_LanguageFolder>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)languages/</_LanguageFolder>
+    <_LanguageArchive>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)BookProof.Languages.zip</_LanguageArchive>
+    <_LanguageOmissions>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)omitted-catalogs</_LanguageOmissions>
+    <_ModuleSources>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)../src'))</_ModuleSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <_LanguageFile Include="$(MSBuildThisFileDirectory)../languages/*.txt" />
+    <EmbeddedResource Include="$(_LanguageArchive)" LogicalName="BookProof.Languages.zip" WithCulture="false" Visible="false" />
+  </ItemGroup>
+  <Target Name="ListOmittedCatalogs" DependsOnTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <_Catalog Include="$(_ModuleSources)*/*.resx;$(_ModuleSources)*/*/*.resx" Exclude="$(_ModuleSources)*/*/*.*.resx;$(_ModuleSources)*/*.*.resx" />
+      <_CatalogOwner Include="@(_Catalog->'$([System.Text.RegularExpressions.Regex]::Match('%(FullPath)', '(BookProof[^/\\]*)[/\\]([^/\\]*[/\\])?[^/\\]*$').Groups[1].Value)')" Catalog="%(Filename)" />
+      <_CatalogOwner Remove="@(ReferencePath->'%(Filename)');BookProof.App" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_LanguageOmissions)" Lines="@(_CatalogOwner->'%(Catalog)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="PackLanguages" BeforeTargets="CoreCompile" DependsOnTargets="ListOmittedCatalogs" Inputs="@(_LanguageFile);$(_LanguageOmissions);$(MSBuildThisFileFullPath)" Outputs="$(_LanguageArchive)">
+    <PropertyGroup>
+      <_OmittedLines>(?m)^(@(_CatalogOwner->'%(Catalog)', '|'))\.[^\n]*\n</_OmittedLines>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_LanguageFolder)" />
+    <MakeDir Directories="$(_LanguageFolder)" />
+    <WriteLinesToFile File="$(_LanguageFolder)languages" Lines="Interface languages" />
+    <WriteLinesToFile File="$(_LanguageFolder)%(_LanguageFile.Filename).txt" Lines="$([System.Text.RegularExpressions.Regex]::Replace($([System.IO.File]::ReadAllText('%(_LanguageFile.FullPath)')), $(_OmittedLines), ''))" />
+    <ZipDirectory SourceDirectory="$(_LanguageFolder)" DestinationFile="$(_LanguageArchive)" Overwrite="true" />
+  </Target>
+</Project>

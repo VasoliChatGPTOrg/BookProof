@@ -102,7 +102,7 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
         }
     }
 
-    private static bool HasCatalog( InterfaceLocale locale ) => locale == InterfaceLocales.English
+    private static bool HasCatalog( InterfaceLocale locale ) => locale == InterfaceLocales.English || InterfaceLanguageFiles.Cultures.Contains( locale.Catalog )
         || ShellText.Resources.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is not null;
 
     private static bool Finds( CultureInfo culture, CultureInfo wanted )

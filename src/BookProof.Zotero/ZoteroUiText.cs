@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Zotero;
 
 public static partial class ZoteroUiText
 {
-    public static ResourceManager Resources { get; } = new( typeof( ZoteroUiText ) );
+    public static ResourceManager Resources { get; } = new PackedTexts( typeof( ZoteroUiText ) );
 
     /// <summary>What a state means to the reader and what to do about it.</summary>
     public static ( string Status, string Instructions ) DescribeDesktopStatus( ReferenceProviderStatus status ) => status switch

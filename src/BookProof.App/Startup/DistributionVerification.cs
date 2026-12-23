@@ -108,7 +108,8 @@ internal static partial class DistributionVerification
         ResourceManager[] catalogs = [ UiText.Resources, ControlsText.Resources, BookModelErrors.Resources, .. FullStudioModules.Modules.OfType<ILocalizedModule>().Select( module => module.Texts ) ];
         foreach ( var locale in InterfaceLanguageSetting.Available.Where( locale => locale != InterfaceLocales.English ) )
         {
-            var missing = catalogs.FirstOrDefault( catalog => catalog.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is null );
+            var missing = catalogs.FirstOrDefault( catalog => !InterfaceLanguageFiles.Holds( locale.Catalog, catalog.BaseName[ ( catalog.BaseName.LastIndexOf( '.' ) + 1 ) .. ] )
+                && catalog.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is null );
             if ( missing is not null )
             {
                 throw new InvalidDataException( UiText.Format( UiText.AnInterfaceCatalogIsMissing, missing.BaseName, locale.Name ) );

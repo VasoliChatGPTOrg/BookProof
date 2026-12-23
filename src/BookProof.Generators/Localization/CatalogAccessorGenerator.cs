@@ -39,12 +39,12 @@ public sealed class CatalogAccessorGenerator : IIncrementalGenerator
             return null;
         var name = Path.GetFileNameWithoutExtension( file.Path );
         var source = new StringBuilder()
-            .Append( "// Generated from " ).Append( name ).Append( ".resx.\n" )
+            .Append( "// Generated from " ).Append( name ).Append( ".resx.\n#nullable enable\n" )
             .Append( "namespace " ).Append( space ).Append( ";\n\n" )
             .Append( access ).Append( " static partial class " ).Append( name ).Append( "\n{\n" );
         if ( options.TryGetValue( MetadataPrefix + "CatalogResourceManager", out var generate ) && bool.TryParse( generate, out var enabled ) && enabled )
         {
-            source.Append( access ).Append( " static global::System.Resources.ResourceManager Resources { get; } = new( typeof( " )
+            source.Append( access ).Append( " static global::System.Resources.ResourceManager Resources { get; } = new PackedTexts( typeof( " )
                 .Append( name ).Append( " ) );\n" )
                 .Append( """
                     private static string Get( [ global::System.Runtime.CompilerServices.CallerMemberName ] string key = "" ) =>
@@ -53,6 +53,8 @@ public sealed class CatalogAccessorGenerator : IIncrementalGenerator
 
                 """ );
         }
+
+        source.Append( PackedTexts );
 
         XElement[] entries;
         try
@@ -82,6 +84,28 @@ public sealed class CatalogAccessorGenerator : IIncrementalGenerator
 
         return ( name, source.Append( "}\n" ).ToString() );
     }
+
+    /// <summary>
+    /// The resource manager of a catalog (#521). The host offers the texts of its language files as application data; a culture or
+    /// an entry that they lack comes from the resources. Each catalog holds this type itself, because no module lies under all.
+    /// </summary>
+    private const string PackedTexts = """
+            private sealed class PackedTexts : global::System.Resources.ResourceManager
+            {
+                private readonly string _catalog;
+
+                public PackedTexts( string baseName, global::System.Reflection.Assembly assembly ) : base( baseName, assembly ) => _catalog = baseName[ ( baseName.LastIndexOf( '.' ) + 1 ) .. ];
+
+                public PackedTexts( global::System.Type catalog ) : base( catalog ) => _catalog = catalog.Name;
+
+                public override string? GetString( string name, global::System.Globalization.CultureInfo? culture )
+                {
+                    var texts = global::System.AppContext.GetData( "BookProof.InterfaceTexts" ) as global::System.Func<global::System.Globalization.CultureInfo, string, string, string?>;
+                    return texts?.Invoke( culture ?? global::System.Globalization.CultureInfo.CurrentUICulture, _catalog, name ) ?? base.GetString( name, culture );
+                }
+            }
+
+        """;
 
     private static IEnumerable<string> Duplicates( List<string> keys ) => keys
         .GroupBy( key => key, StringComparer.Ordinal )
