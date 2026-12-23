@@ -68,6 +68,7 @@
   <Project Path="tests/BookProof.Build.Tests/BookProof.Build.Tests.csproj" />
   <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
+  <Project Path="tests/BookProof.Document.TestFixtures/BookProof.Document.TestFixtures.csproj" />
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
   <Project Path="tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj" />

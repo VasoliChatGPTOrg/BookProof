@@ -23,8 +23,6 @@ public sealed class SolutionLayoutTests
                 Assert.StartsWith( "tests/", project );
                 Assert.Contains( link, new[]
                 {
-                    "../BookProof.TestFixtures/DocumentFixtures.cs",
-                    "../BookProof.TestFixtures/PortableBookFixtures.cs",
                     "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
                     "../BookProof.SourceEditing.Tests/DesignSelectionHost.cs",
                     "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"

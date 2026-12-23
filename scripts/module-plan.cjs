@@ -55,6 +55,17 @@ function selector(files) {
   };
 }
 
+// #675. Keep the original binary key when a fixture moves from linked source to a test library.
+// Only the production key uses these historical names. Test receipts always use the current paths and bytes.
+function binaryEntry(entry) {
+  const documents = 'tests/BookProof.Document.TestFixtures';
+  if (!entry.inputs?.includes(documents)) return entry;
+  const fixtures = 'tests/BookProof.TestFixtures';
+  const linked = entry.id === 'BookProof.Module.PrintModel' ? ['DocumentFixtures.cs', 'PortableBookFixtures.cs'] : ['DocumentFixtures.cs'];
+  const previous = entry.inputs.includes(fixtures) ? [] : linked.map(file => fixtures + '/' + file);
+  return {...entry, inputs: entry.inputs.flatMap(path => path === documents ? previous : [path])};
+}
+
 function plan(registry, files) {
   if (registry.schema !== 1 || !Array.isArray(registry.modules)) throw new Error('Unsupported module registry schema');
   const select = selector(files);
@@ -112,9 +123,9 @@ function plan(registry, files) {
     const fingerprint = digest({module: entry, files: source, dependencies: resolved});
     // #670. Fixtures and the test host are consumed only by test projects.
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
-    const localInputs = {module: entry, files: select([...shared, ...production])};
+    const localInputs = {module: binaryEntry(entry), files: select([...shared, ...production])};
     const binary = digest({...localInputs, dependencies: resolved});
-    const configuration = digest({module: entry, files: Object.fromEntries(Object.entries(localInputs.files)
+    const configuration = digest({module: localInputs.module, files: Object.fromEntries(Object.entries(localInputs.files)
       .filter(([path]) => !path.startsWith(posix.dirname(entry.project) + '/') || !path.endsWith('.cs')))});
     const item = {...entry, fingerprint, binary, configuration, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};

@@ -180,9 +180,35 @@ test('editing sessions leave portable ribbon layouts reusable', () => {
 test('typography only follows document fixtures while formatting also follows sessions', () => {
   const fingerprint = (result, name) => result.modules.find(entry => entry.id === id(name)).fingerprint;
   for (const file of ['BookFixtureSuite.Sessions.cs', 'DocumentFixtures.cs']) {
-    const path = 'tests/BookProof.TestFixtures/' + file;
+    const path = (file === 'DocumentFixtures.cs' ? 'tests/BookProof.Document.TestFixtures/' : 'tests/BookProof.TestFixtures/') + file;
     const after = plan(registry, {...files, [path]: ['100644', 'edited']});
     assert.notEqual(fingerprint(after, 'Formatting'), fingerprint(original, 'Formatting'), path);
     assert.equal(fingerprint(after, 'Typography') !== fingerprint(original, 'Typography'), file === 'DocumentFixtures.cs', path);
+  }
+});
+
+// #675. Moving linked helpers must not republish production libraries or reuse the old test result.
+test('document fixture library preserves production keys and invalidates all consuming tests', () => {
+  const folder = 'tests/BookProof.Document.TestFixtures';
+  const previous = structuredClone(registry);
+  const consumers = new Set();
+  for (const entry of previous.modules) {
+    if (!entry.inputs?.includes(folder)) continue;
+    consumers.add(entry.id);
+    const links = [];
+    if (!entry.inputs.includes('tests/BookProof.TestFixtures')) links.push('tests/BookProof.TestFixtures/DocumentFixtures.cs');
+    if (entry.id === id('PrintModel')) links.push('tests/BookProof.TestFixtures/PortableBookFixtures.cs');
+    entry.inputs.splice(entry.inputs.indexOf(folder), 1, ...links);
+  }
+  assert.ok(consumers.has(id('BookModel')) && consumers.has(id('PrintModel')) && consumers.has(id('Projects')));
+  const before = plan(previous, files);
+  const edited = plan(registry, {...files, [folder + '/DocumentFixtures.cs']: ['100644', 'edited']});
+  for (const [i, entry] of original.modules.entries()) {
+    for (const field of ['local', 'configuration', 'binary', 'version']) {
+      assert.equal(before.modules[i][field], entry[field], entry.id);
+      assert.equal(edited.modules[i][field], entry[field], entry.id);
+    }
+    assert.equal(before.modules[i].fingerprint !== entry.fingerprint, consumers.has(entry.id), entry.id);
+    assert.equal(edited.modules[i].fingerprint !== entry.fingerprint, consumers.has(entry.id), entry.id);
   }
 });
