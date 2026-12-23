@@ -115,7 +115,7 @@ Never commit per-machine status, licence keys or credentials.
 | Rendering in tests | `Avalonia.Headless` with Skia (`UseHeadlessDrawing = false`) in `tests/BookProof.App.Tests` |
 | Agent instructions | Root `AGENTS.md`; skills in `.agents/skills/` (see [coding skills](CODING-SKILLS.md)) |
 | MCP configuration | `.mcp.json` declares the free Avalonia documentation server |
-| CI | GitHub-hosted `ubuntu-latest` and `windows-latest`; the `linux-checks` job publishes the `gui-captures` artifact |
+| CI | GitHub-hosted Linux, Windows and macOS runners; the `linux-checks` job publishes the `gui-captures` artifact |
 
 ## Tools
 
@@ -130,15 +130,36 @@ on Linux, Windows and macOS. Output in `artifacts/gui-captures/`:
 - `<name>.tree.json` with the bounds, visible bounds, enabled/checked/focused state, classes and
   accessible name of each named or interactive control;
 - `manifest.json` listing every capture with its theme, pixel and logical size, render scaling and the
-  number of clipped and unnamed interactive controls.
+  number of clipped, unnamed, overlapping and empty controls;
+- `component-catalog-<theme>.png`, the shared ribbon and panel controls in every state, in the four application
+  themes and both high-contrast variants.
 
 While one surface is worked on, `--capture-gui <directory> "<part of a description>"` renders only the captures whose
 `PASS` line holds that text, in seconds instead of minutes. The evidence of a change is still the whole set.
 
 The GUI suite applies the same report as a regression: every ribbon tab at the three widths, both
-comparison layouts and the style editor must have no control clipped by a fixed ancestor and no
-command or input without an accessible name. A synthetic fixture proves that the report flags a
-clipped command and an unlabeled input and accepts scrolled content.
+comparison layouts and the style editor must have no control clipped by a fixed ancestor, no command or
+input without an accessible name, no command, input or text that lies over another, and no command
+whose content or icon draws nothing. Two controls overlap when their visible parts share more than two
+pixels in both directions. Children of a plain `Panel` or a `Canvas` and siblings with different z-indexes
+are layers on purpose and are not reported. The phone and tablet checks apply the same report.
+`KnownRibbonFaults` and `KnownCatalogProblems` name the faults whose correction waits for the owner's approval of the changed
+pictures. Any other fault fails, and so does an entry that no longer occurs.
+
+### Which check reports which defect (#399)
+
+| Defect | Reported by |
+|---|---|
+| A label cut off by its container | `clipped` in the layout report, `LayoutReportNamesRepresentativeDefects` |
+| Two commands, or a text and a command, over each other | `overlaps` in the layout report, same check |
+| An icon without geometry, or a command without content | `empty` in the layout report, same check |
+| A misspelled icon id, which silently draws the document icon | `EverySuppliedIconGeometryRepresentsCommand` |
+| A command or input without a name | `unnamed` in the layout report, `LayoutReportFlagsClippedCommand` |
+| A state of a shared control that looks like its normal state, or an icon of another size | `ComponentCatalogShowsDistinctStates` |
+| A visible change of an approved surface | `--compare-gui`, `BaselineComparisonFindsLocalizedChanges` |
+
+A new shared control or variant belongs in `tests/BookProof.App.Tests/ComponentCatalog.cs`. It is a test surface and no
+part of the application.
 
 ### Visual regression baselines
 
@@ -204,17 +225,18 @@ Source: <https://docs.avaloniaui.net/tools/developer-tools/mcp>.
 
 No normal build, test or release depends on a paid tool.
 
-## Status in a cloud session (2 December 2026)
+## Status in a cloud session (23 December 2026)
 
-Verified in a Linux cloud container with `python3 scripts/preflight.py --task gui --deep`:
+Verified in a new Linux cloud container with `node scripts/preflight.cjs --task gui`:
 
 | Capability | Result |
 |---|---|
-| .NET SDK 11.0.100 and runtime 10.0 | Working after the owner allowed the host `builds.dotnet.microsoft.com` |
-| Release build | Working, zero warnings |
-| Headless rendering | Working: real `StudioWindow` captures with manifest and control reports |
+| Fresh checkout | Exit 1 with USER ACTION REQUIRED for the missing submodule, the build and headless rendering, each with its request and cost |
+| After `git submodule update --init --recursive` | Exit 0 without a required request; the two missing optional capabilities are only listed |
+| Release build and headless rendering | Working: the GUI suite built without warnings and `--capture-gui` rendered the window |
+| .NET SDK 11.0.100 and runtime 11.0.0 | Working |
 | Native desktop | Unavailable: the container is headless |
-| Avalonia Build MCP | Working: after the owner allowed `docs-mcp.avaloniaui.net`, a new session loaded `.mcp.json` and the client lists the `avalonia-docs` tools; a documentation search supplied the Avalonia 12 Android lifetime used by the mobile head |
+| Avalonia Build MCP | The server answers and the client lists the `avalonia-docs` tools |
 | Avalonia DevTools MCP | Not installed: paid, awaiting an owner decision |
 
 This table is a dated record, not a claim about any other workspace; run the preflight for the current state.
