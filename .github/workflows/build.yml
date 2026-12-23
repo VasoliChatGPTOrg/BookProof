@@ -1110,6 +1110,13 @@ jobs:
           project: BookProof.SingleView.Tests
           omit: Publishing
           version: ${{ needs.prepare.outputs.version }}
+      - name: Verify the edition without the Print workspace
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/integration-tests
+        with:
+          project: BookProof.SingleView.Tests
+          omit: PrintWorkspace
+          version: ${{ needs.prepare.outputs.version }}
       - name: Verify the edition without Zotero
         if: ${{ !cancelled() }}
         uses: ./.github/actions/integration-tests
