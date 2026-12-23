@@ -27,12 +27,7 @@ internal static partial class CssCompletion
     {
         if ( Locate( source, regionStart, caret, declarationsOnly, cancellationToken ) is not { } position )
             return null;
-        var word = caret;
-        while ( word > position.StatementStart && NameCharacter( source[ word - 1 ] ) )
-        {
-            word --;
-        }
-
+        var word = NameStart( source, caret, position.StatementStart );
         var wordEnd = caret;
         while ( wordEnd < source.Length && NameCharacter( source[ wordEnd ] ) )
         {
@@ -118,7 +113,7 @@ internal static partial class CssCompletion
                     quote = c;
                     break;
                 case '(':
-                    functions.Push( FunctionNameStart( source, i, statement ) );
+                    functions.Push( NameStart( source, i, statement ) );
                     break;
                 case ')' when functions.Count > 0:
                     functions.Pop();
@@ -144,9 +139,9 @@ internal static partial class CssCompletion
         return new( declarations, statement, functions.Count > 0 ? functions.Peek() : - 1, quote );
     }
 
-    private static int FunctionNameStart( string source, int parenthesis, int statement )
+    private static int NameStart( string source, int end, int statement )
     {
-        var start = parenthesis;
+        var start = end;
         while ( start > statement && NameCharacter( source[ start - 1 ] ) )
         {
             start --;
