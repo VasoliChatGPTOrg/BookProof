@@ -60,13 +60,13 @@ public static class ReferenceCaretAnchors
         if ( named is null )
             return new( ReferenceCaretStatus.NoElementId );
 
-        var rest = CitationLinks.Visible( source, text, named.CloseStart );
+        var rest = SourceText.Visible( source, text, named.CloseStart );
         var words = ScanMarkerPlacements.Word().Matches( rest ).Take( ScanMarkerPlacements.PlacementWords ).ToArray();
         var quote = words.Length == 0 ? rest.TrimEnd() : rest[ .. ( words[ ^ 1 ].Index + words[ ^ 1 ].Length ) ];
         if ( quote.Length == 0 )
             return new( ReferenceCaretStatus.NoText );
 
-        CitationAnchor anchor = new( path, named.Id!, quote, CitationLinks.Visible( source, named.OpenEnd, text ).Length );
+        CitationAnchor anchor = new( path, named.Id!, quote, SourceText.Visible( source, named.OpenEnd, text ).Length );
         return CitationAnchors.ResolvesAsSaved( book, anchor ) ? new( ReferenceCaretStatus.Placed, anchor ) : new( ReferenceCaretStatus.Ambiguous );
     }
 
@@ -84,7 +84,7 @@ public static class ReferenceCaretAnchors
         var holders = elements
             .Where( element => element.OpenEnd <= offset && offset <= element.CloseStart )
             .Select( element => ( Element: element, From: Math.Max( element.OpenEnd, floor ) ) )
-            .Select( holder => ( holder.Element, holder.From, Text: CitationLinks.Visible( source, holder.From, offset ).TrimEnd() ) )
+            .Select( holder => ( holder.Element, holder.From, Text: SourceText.Visible( source, holder.From, offset ).TrimEnd() ) )
             .Where( holder => holder.Text.Length > 0 )
             .ToArray();
         if ( holders.Length == 0 )
@@ -97,7 +97,7 @@ public static class ReferenceCaretAnchors
         var ( named, from, text ) = identified.MaxBy( holder => holder.Element.Depth );
         var words = ScanMarkerPlacements.Word().Matches( text );
         var start = words.Count == 0 ? text.Length - text.TrimStart().Length : words[ Math.Max( 0, words.Count - ScanMarkerPlacements.PlacementWords ) ].Index;
-        CitationAnchor anchor = new( path, named.Id!, text[ start .. ], CitationLinks.Visible( source, named.OpenEnd, from ).Length + start );
+        CitationAnchor anchor = new( path, named.Id!, text[ start .. ], SourceText.Visible( source, named.OpenEnd, from ).Length + start );
         return CitationAnchors.ResolvesAsSaved( book, anchor ) ? new( ReferenceCaretStatus.Placed, anchor ) : new( ReferenceCaretStatus.Ambiguous );
     }
 

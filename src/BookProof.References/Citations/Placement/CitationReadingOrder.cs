@@ -148,7 +148,7 @@ public sealed class CitationReadingOrder
             if ( !element.Empty && element.OpenEnd <= caret && caret <= element.CloseStart )
             {
                 enclosing.Add( new( citation.Index, citation.Occurrence, element.OpenEnd, element.CloseStart ) );
-                precedes = anchor.Start < CitationLinks.Visible( source, element.OpenEnd, caret ).Length;
+                precedes = anchor.Start < SourceText.Visible( source, element.OpenEnd, caret ).Length;
             }
             else
             {
