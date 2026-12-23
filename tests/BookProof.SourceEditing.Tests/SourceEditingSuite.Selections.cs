@@ -4,6 +4,30 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
+    // #704. Settings review and cleanup use valid revision drafts, skip invalid ones and read each closed document as stored.
+    [ Fact( DisplayName = "Revision source capture keeps valid drafts and spine order and skips invalid drafts" ) ]
+    public async Task ReadsRevisionDraftsInBookOrder()
+    {
+        const string valid = "z.xhtml";
+        const string invalid = "y.xhtml";
+        const string closed = "a.xhtml";
+        var book = await ChapterBook( ( valid, "<p>Saved</p>" ), ( invalid, "<p>Readable baseline</p>" ), ( closed, "<p>Closed revision</p>" ) );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        session.SetBook( BookSide.Original, await ChapterBook( ( closed, "<p>Original</p>" ) ) );
+        session.Open( BookSide.Original, closed );
+        var edited = session.Open( BookSide.Revision, valid );
+        var damaged = session.Open( BookSide.Revision, invalid );
+        session.UpdateDraft( edited, XhtmlSource( "<p>Pending</p>" ) );
+        session.UpdateDraft( damaged, "<html><p>" );
+        using var host = new DesignSelectionHost( session );
+        Assert.True( edited.Error is null && damaged.Error is not null );
+        Assert.True( host.Selections.ReadRevision( book ).SequenceEqual( [ ( valid, edited.Draft ), ( closed, book.GetDocumentSource( closed ) ) ] ) );
+        Assert.Equal( ( valid, edited.Draft ), Assert.Single( host.Selections.ReadRevision( book, valid ) ) );
+        Assert.Empty( host.Selections.ReadRevision( book, invalid ) );
+        Assert.Null( session.FindBuffer( BookSide.Revision, closed ) );
+    }
+
     // #654. Paste and removal capture a Design position against the same revision buffer.
     private static async Task<( EditingSession Session, SourceBuffer Buffer, DocumentViewState View )> DesignSelectionAsync()
     {
