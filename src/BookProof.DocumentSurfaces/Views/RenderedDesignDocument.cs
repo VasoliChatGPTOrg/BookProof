@@ -89,7 +89,9 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         ( marks, book ) => AnnotationSpan.Project( Model, ReadingAnnotations.In( marks, Buffer.Side, Buffer.Path, book ) ) );
 
     /// <summary>The strokes on the blocks and pictures of this document in the order they were drawn. A stroke whose text is gone is not shown.</summary>
-    public ImmutableArray<PlacedInk> Ink( EditingSession session ) => Projected( ref _ink, session, session.Workspace.Ink,
+    public ImmutableArray<PlacedInk> Ink( EditingSession session ) => Projected( ref _ink,
+        session,
+        session.Workspace.Ink,
         ( marks, book ) => PlacedInk.Project( Model, InkHosts, ReadingInk.In( marks, Buffer.Side, Buffer.Path, book ) ) );
 
     private ImmutableArray<TShown> Projected<TMark, TShown>( ref Projection<TMark, TShown>? projection, EditingSession session, ImmutableArray<TMark> marks,

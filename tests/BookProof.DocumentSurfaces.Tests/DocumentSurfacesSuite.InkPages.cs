@@ -124,14 +124,14 @@ public sealed partial class DocumentSurfacesSuite
             page.Drag( new( place.Left + x, place.Top ), new( place.Left + x, place.Bottom ) );
         }
 
-        page.Drag( new( place.Left + 190, place.Center.Y ), new( place.Left + 210, place.Center.Y ) );
+        Across( 190, 210 );
         var history = page.Session.HistoryCount;
         page.Take( InkMode.Eraser );
         page.Drag( new Point( place.Left + 200, place.Center.Y ) );
         Assert.True( page.Ink().Length == 4 && page.Session.HistoryCount == history + 1, "A click did not take only the stroke drawn last" );
-        page.Drag( new( place.Left + 30, place.Center.Y ), new( place.Left + 130, place.Center.Y ) );
+        Across( 30, 130 );
         Assert.True( Assert.Single( page.Ink() ).Left > place.Left + 190 && page.Session.HistoryCount == history + 4, "The eraser did not take the strokes on its way one by one" );
-        page.Drag( new( place.Left + 30, place.Center.Y ), new( place.Left + 130, place.Center.Y ) );
+        Across( 30, 130 );
         Assert.Equal( DocumentSurfacesText.InkNothingToErase, page.Reports[ ^ 1 ] );
         await page.Session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.Equal( 2, page.Ink().Length );
@@ -140,6 +140,9 @@ public sealed partial class DocumentSurfacesSuite
         page.Settle();
         page.Drag( place.TopLeft + new Point( 1, 5 ), place.TopLeft + new Point( 200, 5 ) );
         Assert.True( page.Block( 0 ).SelectedText.Length > 0 && page.Ink().Length == 2, "Without a tool the pointer did not select text again" );
+        return;
+
+        void Across( double from, double to ) => page.Drag( new( place.Left + from, place.Center.Y ), new( place.Left + to, place.Center.Y ) );
     }
 
     // #439 ("Native mouse/touch/stylus strokes"; "Test draw vs scroll").
@@ -158,7 +161,8 @@ public sealed partial class DocumentSurfacesSuite
         SlideBoth( page.Window, ( new( 200, 300 ), new( 0, - 150 ) ), ( new( 300, 300 ), new( 0, - 150 ) ) );
         Assert.True( Math.Abs( page.Scroll.Offset.Y - 150 ) < 1 && zooms.Count == 0, "Two fingers did not move the page with them" );
         SlideBoth( page.Window, ( new( 200, 300 ), new( - 100, 0 ) ), ( new( 300, 300 ), new( 100, 0 ) ) );
-        Assert.True( zooms.Count > 0 && Math.Abs( zooms[ ^ 1 ] - 3 ) < .01 && ended == 1 && Math.Abs( page.Scroll.Offset.Y - 150 ) < 1, "Two fingers did not zoom the page" );
+        Assert.True( zooms.Count > 0 && Math.Abs( zooms[ ^ 1 ] - 3 ) < .01 && ended == 1 && Math.Abs( page.Scroll.Offset.Y - 150 ) < 1,
+            "Two fingers did not zoom the page" );
         Assert.Single( page.Session.Workspace.Ink );
 
         page.Take( InkMode.Eraser );

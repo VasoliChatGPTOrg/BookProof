@@ -70,7 +70,7 @@ internal sealed class InkContacts( DesignInkController tools )
         InkPageGesture gesture = new();
         layer.GestureRecognizers.Add( gesture );
         layer.PointerPressed += ( _, e ) => Press( layer, gesture, e );
-        layer.PointerMoved += ( _, e ) => Move( e );
+        layer.PointerMoved += ( _, e ) => Continue( e );
         layer.PointerReleased += ( _, e ) => Release( e );
         layer.PointerCaptureLost += ( _, e ) => Lose( e.Pointer );
     }
@@ -123,22 +123,21 @@ internal sealed class InkContacts( DesignInkController tools )
         return true;
     }
 
-    private void Move( PointerEventArgs e )
+    /// <summary>Goes on with the contact that an event belongs to; null when its pointer does not draw or erase.</summary>
+    private Contact? Continue( PointerEventArgs e )
     {
         if ( _contact is not { } contact || contact.Pointer != e.Pointer )
-            return;
+            return null;
         e.PreventGestureRecognition();
         e.Handled = true;
         Follow( contact, e );
+        return contact;
     }
 
     private void Release( PointerReleasedEventArgs e )
     {
-        if ( _contact is not { } contact || contact.Pointer != e.Pointer )
+        if ( Continue( e ) is not { } contact )
             return;
-        e.PreventGestureRecognition();
-        e.Handled = true;
-        Follow( contact, e );
         Drop();
         tools.Finish( contact.Layer, contact.Mode, contact.Samples, contact.HasErased );
     }

@@ -13,10 +13,5 @@ public sealed class ReadingTestApplication : Application
 {
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<ReadingTestApplication>().UseHeadless( new() );
 
-    public override void Initialize()
-    {
-        Styles.Add( new FluentTheme() );
-        Styles.Add( new StudioMetrics() );
-        Styles.Add( new ReadingModule().CreateStyles() );
-    }
+    public override void Initialize() => Styles.AddRange( [ new FluentTheme(), new StudioMetrics(), new ReadingModule().CreateStyles() ] );
 }

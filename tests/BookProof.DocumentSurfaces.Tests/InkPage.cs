@@ -41,11 +41,14 @@ internal sealed class InkPage : IDisposable
         {
             Width = width,
             Height = 480,
-            Styles = { new FluentTheme(), new StudioPalette(), new StudioMetrics(), new DocumentSurfacesModule().CreateStyles() }
+            Styles =
+            {
+                new FluentTheme(), new StudioPalette(), new StudioMetrics(), new DocumentSurfacesModule().CreateStyles()
+            }
         };
         Buffer = new( BookSide.Revision, Path, Source( body ), false );
         Document = new( Buffer, null );
-        Tools = new( () => Session, () => Brushes, () => { }, Reports.Add );
+        Tools = new( () => Session, () => Brushes, Settle, Reports.Add );
         DocumentPresentation presentation = new();
         DesignTextRenderer renderer = new( Window, BookSide.Revision, false, null, presentation, Session.Workspace );
         Flow = DocumentFlowRenderer.CreatePanel( Session.Workspace, null, presentation, renderer, Window );
@@ -66,8 +69,6 @@ internal sealed class InkPage : IDisposable
         {
             _ = Tools.ToggleInkMode( mode );
         }
-
-        Settle();
     }
 
     public void Settle()

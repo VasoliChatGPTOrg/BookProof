@@ -30,8 +30,17 @@ public sealed class InkSuite
 
         // Ink drawn before and after a change of the text around it still belongs to one block. A changed block keeps its ink apart from the block at its place.
         var edited = $"<h1>Critique</h1>{Source.Replace( "sublime", "beautiful", StringComparison.Ordinal )}";
-        var later = ReadingInk.Create( InkTool.Pen, "#000000", 1, BookSide.Revision, "a.xhtml", edited, edited.IndexOf( First, StringComparison.Ordinal ), edited.IndexOf( Picture, StringComparison.Ordinal ), [ new( 0, 0 ) ], null );
-        blocks = BlockInk.Read( [ .. strokes[ ..4 ], later ], ( _, _ ) => edited );
+        var later = ReadingInk.Create( InkTool.Pen,
+            "#000000",
+            1,
+            BookSide.Revision,
+            "a.xhtml",
+            edited,
+            edited.IndexOf( First, StringComparison.Ordinal ),
+            edited.IndexOf( Picture, StringComparison.Ordinal ),
+            [ new( 0, 0 ) ],
+            null );
+        blocks = BlockInk.Read( [ .. strokes[ .. 4 ], later ], ( _, _ ) => edited );
         Assert.True( blocks is [ { Place.State: BookmarkState.Moved, Strokes.Length: 3 }, { Place.State: BookmarkState.Moved }, { Place.State: BookmarkState.Missing, Text: "The sublime follows." } ] );
         Assert.Equal( edited.IndexOf( First, StringComparison.Ordinal ), blocks[ 0 ].Place.Offset );
         Assert.All( BlockInk.Read( strokes, ( _, _ ) => null ), block => Assert.Equal( BookmarkState.Missing, block.Place.State ) );

@@ -257,6 +257,18 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
       reference: {assembly: 'Shared.dll', implementation: sha(bytes), contract}}));
   };
   const previous = modules(), next = modules('src/Shared/S.cs');
+  // #2507. Every real consumer reaches the analyzer-only generator through its graph.
+  const generator = {id: 'BookProof.Module.Generators', version: '1.0.0'};
+  for (const entries of [previous, next]) {
+    entries[0].dependencies = [generator.id];
+    entries.push(generator);
+  }
+  const analyzer = join(folder, 'module-upstream', generator.id + '.' + generator.version + '.nupkg');
+  function generatorReceipt(bytes) {
+    writeFileSync(analyzer, bytes);
+    writeFileSync(analyzer + '.json', JSON.stringify({sha256: sha(bytes), reference: null}));
+  }
+  generatorReceipt('generator');
   function prepare(entries) {
     return impact(root, entries[1], env, join(root, 'jb'), () => {}, entries);
   }
@@ -277,6 +289,11 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
   const calls = [];
   const bind = (policy = 'config') => prepare(next).bind((...args) => calls.push(args), () => ({image, policy}));
   assert.equal(bind('other'), undefined);
+  generatorReceipt('updated generator');
+  assert.equal(bind(), undefined);
+  writeFileSync(analyzer, 'tampered');
+  assert.equal(bind(), undefined);
+  generatorReceipt('generator');
   assert.equal(bind(), env.GITHUB_SHA);
   assert.deepEqual(calls, [['bind', env.GITHUB_SHA, sha('binary')]]);
   upstream(next[0], 'third', digest('overload'));

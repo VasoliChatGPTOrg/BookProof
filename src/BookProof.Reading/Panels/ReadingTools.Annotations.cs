@@ -131,7 +131,8 @@ public sealed partial class ReadingTools
 
     private ImmutableArray<string?> MarkedSources( WorkspaceState state ) =>
     [
-        .. state.Annotations.Select( mark => ( mark.Side, mark.Path ) )
+        .. state.Annotations
+            .Select( mark => ( mark.Side, mark.Path ) )
             .Concat( state.Ink.Select( stroke => ( stroke.Side, stroke.Path ) ) )
             .Distinct()
             .Select( resource => CurrentResourceText( resource.Side, resource.Path ) )
@@ -149,6 +150,7 @@ public sealed partial class ReadingTools
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         } );
         Describe( _annotationList, ReadingText.RibbonAnnotations );
+        TextBlock.SetTextTrimming( _annotationList, TextTrimming.CharacterEllipsis );
         _annotationFilter.TextChanged += ( _, _ ) => ShowAnnotationList( SelectedAnnotation?.Id );
         _annotationList.SelectionChanged += ( _, _ ) => host.UpdateContentCommands();
         _annotationList.DoubleTapped += ( _, _ ) => host.StartCommand( AnnotationCommands.Go );

@@ -40,7 +40,8 @@ public static class InkEraser
     {
         if ( AreApart( first, last, from, to ) && AreApart( from, to, first, last ) )
             return 0;
-        return Math.Min( Math.Min( Distance( first, from, to ), Distance( last, from, to ) ), Math.Min( Distance( from, first, last ), Distance( to, first, last ) ) );
+        return Math.Min( Math.Min( Distance( first, from, to ), Distance( last, from, to ) ),
+            Math.Min( Distance( from, first, last ), Distance( to, first, last ) ) );
     }
 
     /// <summary>Whether two points stand on different sides of the line through the ends of a segment.</summary>

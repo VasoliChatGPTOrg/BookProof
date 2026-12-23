@@ -79,6 +79,8 @@ public sealed partial class ReadingChecks
         var list = Find<ListBox>( studio, "StudioAnnotations" );
         Assert.Equal( [ ( "Kant writes about the beautiful.", BookmarkState.Exact ), ( "The sublime follows.", BookmarkState.Missing ) ],
             list.Items.Cast<ViewChoice<BlockInk>>().Select( row => ( row.Value.Text, row.Value.Place.State ) ) );
+        RenderFrame( studio );
+        Assert.True( list.GetVisualDescendants().OfType<TextBlock>().First().TextLayout.TextLines[ 0 ].HasCollapsed, "The pane cuts the text of a mark off without an ellipsis" );
         list.SelectedIndex = 1;
         Execute( studio, "annotation-remove" );
         Assert.True( studio.State.Ink is [ { Tool: InkTool.Pen } ] && list.Items.Count == 1 );
@@ -120,7 +122,9 @@ public sealed partial class ReadingChecks
         Execute( studio, "ink-pen" );
         Assert.False( Typing(), "The pen left a paragraph open that it covers" );
         var line = ink.BoxOf( words );
-        ink.Drag( ink.OnPage( new( line.Left, line.Bottom ) ), ink.OnPage( new( line.Center.X, line.Bottom ) ), ink.OnPage( new( line.Right, line.Bottom ) ) );
+        ink.Drag( ink.OnPage( new( line.Left, line.Bottom ) ),
+            ink.OnPage( new( line.Center.X, line.Bottom ) ),
+            ink.OnPage( new( line.Right, line.Bottom ) ) );
         var margin = ink.BoxOf( "second chapter" );
         var beside = ink.BlockOf( "second chapter" ).TranslatePoint( default, ink.Page )!.Value.X - 12;
         ink.Drag( ink.OnPage( new( beside, margin.Top ) ), ink.OnPage( new( beside, margin.Bottom ) ) );
@@ -172,7 +176,7 @@ public sealed partial class ReadingChecks
         width.Value = 20;
         Dispatcher.UIThread.RunJobs();
         Assert.Equal( [ "ink-color:green" ], Chosen() );
-        Underline();
+        ink.Underline( "beautiful" );
         Execute( studio, "ink-pen" );
         Assert.True( width.Value == 2 && Chosen().Length == 0, "The ribbon does not show the brush of the pen" );
 
@@ -180,19 +184,13 @@ public sealed partial class ReadingChecks
         Find<TextBox>( dialog, "InkColor" ).Text = "#0B8043";
         Dispatcher.UIThread.RunJobs();
         InvokeTextDialogButton( dialog, ControlsText.Save, closing );
-        Underline();
+        ink.Underline( "beautiful" );
         Assert.True( studio.State.Ink is [ { Tool: InkTool.Marker, Color: "#8DCBAA", Width: 20 }, { Tool: InkTool.Pen, Color: "#0B8043", Width: 2 } ],
             "The strokes were not drawn with the chosen brushes: " + string.Join( "; ", studio.State.Ink.Select( stroke => $"{stroke.Tool} {stroke.Color} {stroke.Width}" ) ) );
         CloseFollowingBook( studio );
         return;
 
         string[] Chosen() => [ .. studio.Commands.Where( command => command.Key.StartsWith( "ink-color:", StringComparison.Ordinal ) && command.Value.OfType<ToggleButton>().Any( swatch => swatch.IsChecked == true ) ).Select( command => command.Key ) ];
-
-        void Underline()
-        {
-            var box = ink.BoxOf( "beautiful" );
-            ink.Drag( ink.OnPage( box.BottomLeft ), ink.OnPage( box.BottomRight ) );
-        }
     }
 
     // #439 ("Mockup location: Annotations · Draw, color/thickness, eraser, Undo, clean toolbar"). #434 owns the clean screen, whose Escape stays the way out.
@@ -209,8 +207,7 @@ public sealed partial class ReadingChecks
         Assert.True( bar.Opacity < .5, "The bar does not stand back while nobody uses it" );
         Press( "ink-marker" );
         Assert.True( ink.Page.TakesInk && Pressed( "ink-marker" ) && bar.IsPointerOver && bar.Opacity == 1 );
-        var box = ink.BoxOf( "beautiful" );
-        ink.Drag( ink.OnPage( new( box.Left, box.Center.Y ) ), ink.OnPage( new( box.Right, box.Center.Y ) ) );
+        ink.Strike( "beautiful" );
         Assert.True( studio.State.Ink is [ { Tool: InkTool.Marker } ] && ink.On( RevisionDesignBlocks( studio )[ 0 ] ) == 1 );
         Press( "undo" );
         Assert.True( studio.State.Ink.IsEmpty && ink.Page.TakesInk, "Undo of the bar did not take the stroke back, or it put the tool away" );
@@ -263,11 +260,9 @@ public sealed partial class ReadingChecks
             "<p>I do not merely conjecture them and seek them as though obscured in darkness or in the transcendent region beyond my horizon: I see them before me.</p>" ) );
         InkProbe ink = new( studio );
         Execute( studio, "view-design", "workspace-reading", "panel-annotations", "ink-marker" );
-        var box = ink.BoxOf( stars );
-        ink.Drag( ink.OnPage( new( box.Left, box.Center.Y ) ), ink.OnPage( new( box.Right, box.Center.Y ) ) );
+        ink.Strike( stars );
         Execute( studio, "ink-pen" );
-        box = ink.BoxOf( law );
-        ink.Drag( ink.OnPage( box.BottomLeft ), ink.OnPage( box.BottomRight ) );
+        ink.Underline( law );
         var margin = new Point( ink.BlockOf( law ).TranslatePoint( default, ink.Page )!.Value.X - 14, ink.BoxOf( "Two things" ).Top );
         Execute( studio, "ink-pencil" );
         ink.Drag( [ .. Enumerable.Range( 0, 25 ).Select( step => ink.OnPage( margin + new Point( - 6 * Math.Sin( step * Math.PI / 24 ), step * 3 ) ) ) ] );
@@ -307,6 +302,24 @@ public sealed partial class ReadingChecks
             Dispatcher.UIThread.RunJobs();
         }
 
+        /// <summary>Draws a line through words, one stroke on every line that they stand on.</summary>
+        internal void Strike( string words )
+        {
+            foreach ( var box in BoxesOf( words ) )
+            {
+                Drag( OnPage( new( box.Left, box.Center.Y ) ), OnPage( new( box.Right, box.Center.Y ) ) );
+            }
+        }
+
+        /// <summary>Draws a line under words, one stroke on every line that they stand on.</summary>
+        internal void Underline( string words )
+        {
+            foreach ( var box in BoxesOf( words ) )
+            {
+                Drag( OnPage( box.BottomLeft ), OnPage( box.BottomRight ) );
+            }
+        }
+
         /// <summary>The points of every stroke that the page shows, on the page.</summary>
         internal Point[][] Lines() =>
         [
@@ -323,11 +336,13 @@ public sealed partial class ReadingChecks
         internal DesignTextBlock BlockOf( string words ) => RevisionDesignBlocks( studio ).Single( block => RenderedParagraphText( block ).Contains( words, StringComparison.Ordinal ) );
 
         /// <summary>The box of words that stand on one line, on the page.</summary>
-        internal Rect BoxOf( string words )
+        internal Rect BoxOf( string words ) => Assert.Single( BoxesOf( words ) );
+
+        private Rect[] BoxesOf( string words )
         {
             var block = BlockOf( words );
-            var box = block.TextLayout.HitTestTextRange( RenderedParagraphText( block ).IndexOf( words, StringComparison.Ordinal ), words.Length ).Single();
-            return new( block.TranslatePoint( new( box.X + block.Padding.Left, box.Y + block.Padding.Top ), Page )!.Value, box.Size );
+            var origin = ( Vector ) block.TranslatePoint( new( block.Padding.Left, block.Padding.Top ), Page )!.Value;
+            return [ .. block.TextLayout.HitTestTextRange( RenderedParagraphText( block ).IndexOf( words, StringComparison.Ordinal ), words.Length ).Select( box => box.Translate( origin ) ) ];
         }
     }
 }

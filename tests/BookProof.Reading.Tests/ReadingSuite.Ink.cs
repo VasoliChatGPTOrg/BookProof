@@ -1,12 +1,14 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.View.TestFixtures;
 using Xunit;
 
@@ -59,8 +61,8 @@ public sealed partial class ReadingSuite
             await File.WriteAllTextAsync( path, "{\"Pen\":{\"Color\":\"red\",\"Width\":2}}", TestContext.Current.CancellationToken );
             Assert.Equal( new(), new InkBrushStore( path ).Current );
             InkBrushStore blocked = new( Path.Combine( path, "ink.json" ) );
-            new InkBrushCommands( blocked, () => tool, () => { }, reports.Add ).Choose( new( "#123456", 3 ) );
-            Assert.True( blocked.Current == new InkBrushes() && reports is [ var report ] && report == ReadingText.InkBrushNotSaved );
+            new InkBrushCommands( blocked, () => tool, () => changes ++, reports.Add ).Choose( new( "#123456", 3 ) );
+            Assert.True( blocked.Current == new InkBrushes() && changes == 4 && reports is [ var report ] && report == ReadingText.InkBrushNotSaved, "The fields do not go back to the brush that stays" );
         }
         finally
         {
@@ -78,6 +80,8 @@ public sealed partial class ReadingSuite
         var window = ViewTestHost.Show( dialog, dialog.Names );
         var ( instrument, color, width, save ) = ( Find<ComboBox>( "InkInstrument" ), Find<TextBox>( "InkColor" ), Find<NumericUpDown>( "InkWidth" ), Find<Button>( "InkSave" ) );
         Assert.True( instrument.SelectedIndex == 1 && color.Text == "#777777" && width.Value == 1.5m );
+        Assert.Equal( [ ReadingText.InkInstrument, ReadingText.InkColorCode, ReadingText.InkWidth ],
+            dialog.GetLogicalDescendants().OfType<TextBlock>().Where( caption => caption.Classes.Contains( StudioClasses.Muted ) ).Select( caption => caption.Text ) );
         Type( "#12345" );
         Assert.False( save.IsEnabled );
         Type( " #123456 " );
@@ -147,7 +151,8 @@ public sealed partial class ReadingSuite
         var draft = buffer.Draft;
         session.UpdateDraft( buffer, draft.Replace( Passage, "Something else", StringComparison.Ordinal ) );
         panel.Refresh( session.Workspace );
-        Assert.True( Rows() is [ _, var lost ] && lost == $"Ink (2) · {Passage} · {End} · {ReadingText.BookmarkMissing}" && list.SelectedIndex == 1, string.Join( "; ", Rows() ) );
+        Assert.True( Rows() is [ _, var lost ] && lost == $"Ink (2) · {Passage} · {End} · {ReadingText.BookmarkMissing}" && list.SelectedIndex == 1,
+            string.Join( "; ", Rows() ) );
         Assert.True( await router.ExecuteAsync( AnnotationCommands.Go ) is null && host.Opened.Count == 1 && host.Reports[ ^ 1 ].Contains( Passage, StringComparison.Ordinal ) );
         var history = session.HistoryCount;
         Assert.True( await router.ExecuteAsync( AnnotationCommands.Remove ) is null );
@@ -167,8 +172,17 @@ public sealed partial class ReadingSuite
         void Draw( SourceBuffer source, string block )
         {
             var start = OffsetOf( source.Draft, block );
-            session.ChangeInk( session.Workspace.Ink,
-                session.Workspace.Ink.Add( ReadingInk.Create( InkTool.Pen, "#1A73E8", 2, Revision, source.Path, source.Draft, start, start + block.Length, [ new( .1, .9 ), new( .9, .9 ) ], null ) ) );
+            var stroke = ReadingInk.Create( InkTool.Pen,
+                "#1A73E8",
+                2,
+                Revision,
+                source.Path,
+                source.Draft,
+                start,
+                start + block.Length,
+                [ new( .1, .9 ), new( .9, .9 ) ],
+                null );
+            session.ChangeInk( session.Workspace.Ink, session.Workspace.Ink.Add( stroke ) );
         }
     }
 

@@ -143,7 +143,17 @@ public sealed partial class ProjectSuite
         Type( "Critique. " );
         Made();
         var drawn = buffer.Draft;
-        session.ChangeInk( [], [ ReadingInk.Create( InkTool.Pen, "#1A73E8", 2, BookSide.Revision, path, drawn, OffsetOf( drawn, "<p>" ), OffsetOf( drawn, "</p>" ) + 4, [ new( 0, 1 ), new( 1, 1 ) ], null ) ] );
+        var stroke = ReadingInk.Create( InkTool.Pen,
+            "#1A73E8",
+            2,
+            BookSide.Revision,
+            path,
+            drawn,
+            OffsetOf( drawn, "<p>" ),
+            OffsetOf( drawn, "</p>" ) + 4,
+            [ new( 0, 1 ), new( 1, 1 ) ],
+            null );
+        session.ChangeInk( [], [ stroke ] );
         Made();
         var word = OffsetOf( buffer.Draft, "beautiful" );
         session.ChangeAnnotations( [], [ ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", BookSide.Revision, path, buffer.Draft, word, word + 9, null, null ) ] );

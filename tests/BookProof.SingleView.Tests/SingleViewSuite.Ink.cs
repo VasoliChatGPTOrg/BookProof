@@ -35,12 +35,18 @@ internal sealed partial class SingleViewSuite
 
         // Two fingers move the page together and zoom it apart, and neither leaves ink. The layout of the page follows the zoom.
         var room = Math.Min( 60, Scroll().Extent.Height - Scroll().Viewport.Height );
-        SlideBoth( view, ( Middle() + new Point( - 30, 20 ), new( 0, - 60 ) ), ( Middle() + new Point( 30, 20 ), new( 0, - 60 ) ) );
-        Assert.True( room > 10 && Scroll().Offset.Y > before.Y + 10 && studio.State.Ink.Length == 2, $"Two fingers moved the page from {before} to {Scroll().Offset} and left {studio.State.Ink.Length} strokes" );
+        SlideBoth( view,
+            ( Middle() + new Point( - 30, 20 ), new( 0, - 60 ) ),
+            ( Middle() + new Point( 30, 20 ), new( 0, - 60 ) ) );
+        Assert.True( room > 10 && Scroll().Offset.Y > before.Y + 10 && studio.State.Ink.Length == 2,
+            $"Two fingers moved the page from {before} to {Scroll().Offset} and left {studio.State.Ink.Length} strokes" );
         var zoom = studio.ZoomSlider.Value;
-        SlideBoth( view, ( Middle() + new Point( - 20, 0 ), new( - 20, 0 ) ), ( Middle() + new Point( 20, 0 ), new( 20, 0 ) ) );
+        SlideBoth( view,
+            ( Middle() + new Point( - 20, 0 ), new( - 20, 0 ) ),
+            ( Middle() + new Point( 20, 0 ), new( 20, 0 ) ) );
         WaitForActiveZoom( view, studio );
-        Assert.True( studio.ZoomSlider.Value > zoom * 1.5 && studio.State.Ink.Length == 2, $"Two fingers zoomed from {zoom} to {studio.ZoomSlider.Value} % and left {studio.State.Ink.Length} strokes" );
+        Assert.True( studio.ZoomSlider.Value > zoom * 1.5 && studio.State.Ink.Length == 2,
+            $"Two fingers zoomed from {zoom} to {studio.ZoomSlider.Value} % and left {studio.State.Ink.Length} strokes" );
         CheckWord();
         Await( studio.ExecuteAsync( "zoom-reset" ) );
 
@@ -85,15 +91,15 @@ internal sealed partial class SingleViewSuite
         {
             var at = PointIn( view, Text(), words );
             var ( stroke, frame, _ ) = Page().Drawn().Single( drawn => drawn.Stroke.Id == studio.State.Ink[ 1 ].Id );
-            var middle = Page().TranslatePoint( new( frame.X + stroke.Points.Average( point => point.X ) * frame.Width, frame.Y + stroke.Points[ 0 ].Y * frame.Height ), view )!.Value;
+            var middle = Page().TranslatePoint( new( frame.X + stroke.Points.Average( point => point.X ) * frame.Width, frame.Y + stroke.Points[ 0 ].Y * frame.Height ),
+                view )!.Value;
             Assert.True( Point.Distance( at, middle ) < 3, $"The ink stands at {middle} and its word at {at}" );
         }
 
         void Press( string id )
         {
-            var tools = studio.Commands[ id ].OfType<Button>().Where( button => Bar().IsVisualAncestorOf( button ) ).ToArray();
-            Assert.True( tools is [ { IsEffectivelyVisible: true } ], $"{id}: {tools.Length} of {studio.Commands[ id ].Count}, " + string.Join( " > ", tools.SelectMany( tool => tool.GetSelfAndVisualAncestors() ).Select( visual => visual.GetType().Name + ":" + visual.IsVisible ) ) );
-            var tool = tools[ 0 ];
+            var tool = studio.Commands[ id ].OfType<Button>().Single( Bar().IsVisualAncestorOf );
+            Assert.True( tool.IsEffectivelyVisible, $"The bar does not show {id}" );
             Tap( view, OnScreen( tool ).Center );
             Await( studio.WhenIdleAsync() );
             Settle( view );

@@ -34,7 +34,11 @@ public sealed class InkBrushDialog : DialogView
         width.ValueChanged += ( _, _ ) => TakeBrush();
         Content = Forms.ScrollingForm( [ DialogTitle( Title ) ],
             save,
-            FormFields( instrument, Row( [ .. InkBrushCommands.Colors.Select( Swatch ), color ] ), width, invalid, paper ) );
+            FormFields( Labeled( ReadingText.InkInstrument, instrument ),
+                Labeled( ReadingText.InkColorCode, Row( [ .. InkBrushCommands.Colors.Select( Swatch ), color ] ) ),
+                Labeled( ReadingText.InkWidth, width ),
+                invalid,
+                paper ) );
         ShowBrush();
         return;
 
