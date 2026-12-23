@@ -14,6 +14,7 @@ public static class StudioClasses
     public const string ApplicationCommand = "studio-application-command";
     public const string ApplicationCommands = "studio-application-commands";
     public const string ApplicationDivider = "studio-application-divider";
+    public const string AnchoredView = "studio-anchored-view";
     public const string ApplicationMenu = "studio-application-menu";
     public const string ApplicationRecent = "studio-application-recent";
     public const string ApplicationRecentItem = "studio-application-recent-item";
@@ -99,8 +100,10 @@ public static class StudioClasses
     public const string DialogShellActions = "studio-dialog-shell-actions";
     public const string DialogTitle = "studio-dialog-title";
     public const string DialogTitleLarge = "studio-dialog-title-large";
+    public const string DictionaryArticle = "studio-dictionary-article";
     public const string DictionaryLookup = "studio-dictionary-lookup";
     public const string DictionaryLookupDialog = "studio-dictionary-lookup-dialog";
+    public const string DictionaryPopup = "studio-dictionary-popup";
     public const string DividerSync = "studio-divider-sync";
     public const string DividerSyncLock = "studio-divider-sync-lock";
     public const string DividerUniform = "studio-divider-uniform";

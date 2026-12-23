@@ -134,20 +134,25 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "The menu of a held row acts on that row" ) ]
     public Task RowMenuByTouch() => _suite.RowMenuByTouch();
 
+    /// <summary>A phone in both orientations and a tablet, with the height that their on-screen keyboards take.</summary>
+    public static TheoryData<string, int, int, int> Keyboards =>
+        [ ( "phone-portrait", 390, 844, 336 ), ( "phone-landscape", 844, 390, 190 ), ( "tablet-landscape", 1280, 800, 400 ) ];
+
     // Issue #573, criterion 3: a keyboard takes up to half of a phone. The workspace gives the rest to the text that takes the typing: the ribbon keeps its tabs, the
     // bottom tools and the status bar fold, the caret stays in view, and closing the keyboard brings everything back as the person had it.
     [ AvaloniaTheory( DisplayName = "The on-screen keyboard leaves its height to the text of Design" ) ]
-    [ InlineData( "phone-portrait", 390, 844, 336 ) ]
-    [ InlineData( "phone-landscape", 844, 390, 190 ) ]
-    [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
+    [ MemberData( nameof( Keyboards ) ) ]
     public void TypingInDesign( string name, int width, int height, int keyboard ) => _suite.TypingInDesign( name, width, height, keyboard );
 
     // Issue #573, criterion 3, as above: Code scrolls the line of the caret above the keyboard.
     [ AvaloniaTheory( DisplayName = "The on-screen keyboard leaves its height to the text of Code" ) ]
-    [ InlineData( "phone-portrait", 390, 844, 336 ) ]
-    [ InlineData( "phone-landscape", 844, 390, 190 ) ]
-    [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
+    [ MemberData( nameof( Keyboards ) ) ]
     public void TypingInCode( string name, int width, int height, int keyboard ) => _suite.TypingInCode( name, width, height, keyboard );
+
+    // Issue #440 ("click/tap word"; "anchored popup keyboard/touch") on tablets and phones, with the targets and the report of #573, criteria 1 and 4.
+    [ AvaloniaTheory( DisplayName = "A tap looks a word up in a popup that stays above the keyboard" ) ]
+    [ MemberData( nameof( Keyboards ) ) ]
+    public void WordByTouch( string name, int width, int height, int keyboard ) => _suite.WordByTouch( name, width, height, keyboard );
 
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]

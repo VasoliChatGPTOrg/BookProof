@@ -335,34 +335,6 @@ public sealed partial class EditingChecks
             studio.EditorHost.GetVisualDescendants().OfType<DesignParagraphTextBox>().Any( editor => editor.IsKeyboardFocusWithin ) );
     }
 
-    private static void DragDesignText( StudioWindow studio, SelectableTextBlock first, string firstMarker, SelectableTextBlock last, string lastMarker )
-    {
-        var from = DesignTextPoint( studio, first, firstMarker );
-        var to = DesignTextPoint( studio, last, lastMarker );
-        studio.MouseDown( from, MouseButton.Left );
-        studio.MouseMove( to );
-        studio.MouseUp( to, MouseButton.Left );
-    }
-
-    private static void ClickDesignText( StudioWindow studio, SelectableTextBlock display, string marker )
-    {
-        var pointer = DesignTextPoint( studio, display, marker );
-        studio.MouseDown( pointer, MouseButton.Left );
-        studio.MouseUp( pointer, MouseButton.Left );
-    }
-
-    private static Point DesignTextPoint( StudioWindow studio, SelectableTextBlock display, string marker )
-    {
-        display.BringIntoView();
-        studio.UpdateLayout();
-        var offset = RenderedParagraphText( display ).IndexOf( marker, StringComparison.Ordinal );
-        var caret = display.TextLayout.HitTestTextPosition( offset );
-        return display.TranslatePoint( new Point( caret.X + display.Padding.Left + 0.1, caret.Y + display.Padding.Top + caret.Height / 2 ), studio )!.Value;
-    }
-
-    private static string RenderedParagraphText( SelectableTextBlock display ) =>
-        display.Inlines?.Text ?? throw new InvalidOperationException( "The Design paragraph has no rendered text" );
-
     private ( StudioWindow Studio, SourceBuffer Buffer, EditableDesignParagraph Paragraph ) OpenDesignInput()
     {
         const string path = "book.xhtml";

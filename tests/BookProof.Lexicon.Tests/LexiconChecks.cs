@@ -3,13 +3,13 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Routing;
-using Vipl.BookProof.View.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.Lexicon.Tests;
@@ -180,19 +180,19 @@ public sealed partial class LexiconChecks
         Task<StarDictDictionary> Load() => ReadDictionaryAsync( path, "en", cancellationToken: TestContext.Current.CancellationToken );
     }
 
-    // #653 and #646: the installed module supplies both the selection handler and its three placements without either host.
+    // #653 and #646: the installed module supplies both the selection handler and its placements without either host. Since #440 the module brings the
+    // Dictionary group of the Reading page itself, so the look-up's third place is in that group (ReadingGroup) and not on a surface of the host.
     [ Fact( DisplayName = "The dictionary module registers one handler for reading and editing" ) ]
     public void DictionaryRegistration()
     {
         var services = new ServiceCollection();
         var module = new DictionaryModule();
         module.Register( services );
-        var command = Assert.Single( module.Definitions );
-        Assert.Equal( "dictionary-lookup", command.Id );
+        var command = Assert.Single( module.Definitions, definition => definition.Id == "dictionary-lookup" );
         Assert.Equal( ContentCommandScope.All, command.RequiredContentScope );
-        Assert.True( services.Single( entry => entry.ServiceType == typeof( IStudioContentCommand ) ).ImplementationType == typeof( DictionaryLookupCommand ) );
+        Assert.Single( services, entry => entry.ServiceType == typeof( IStudioContentCommand ) && entry.ImplementationType == typeof( DictionaryLookupCommand ) );
         Assert.True( module.Placements.All( item => item.Id == command.Id ) );
-        Assert.True( module.Placements.Select( item => item.Surface ).ToHashSet().SetEquals( [ StudioCommandSurface.ReadingDictionaries, StudioCommandSurface.ProofingDictionaries, StudioCommandSurface.DesignText ] ) );
+        Assert.True( module.Placements.Select( item => item.Surface ).ToHashSet().SetEquals( [ StudioCommandSurface.ProofingDictionaries, StudioCommandSurface.DesignText ] ) );
     }
 
     // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
@@ -702,11 +702,10 @@ public sealed partial class LexiconChecks
     }
 
     // #653 and #667: the view must work with only its module layout, without the application resource dictionary.
-    [ Fact( DisplayName = "The standalone dictionary view uses the installed language and disables removal without a selection" ) ]
+    [ AvaloniaFact( DisplayName = "The standalone dictionary view uses the installed language and disables removal without a selection" ) ]
     public void StandaloneDictionaryView()
     {
-        var module = new DictionaryModule();
-        ViewTestHost.Start( module.CreateStyles );
+        UseModuleStyles();
         using var view = new DictionaryLookupView( new( "river", "en", new( [], [] ) ) );
         Assert.True( view.Title == DictionaryUiText.DictionaryLookupCommandTitle );
         Assert.True( view.Names.Find( "DictionaryLookupWord" ) is TextBox { Text: "river" } );

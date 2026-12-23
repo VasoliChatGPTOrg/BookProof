@@ -26,6 +26,7 @@ internal sealed class GuiCaptures
         captures.Capture<ReferenceChecks>( "The Add citation dialog renders a composed cluster with its placement choice and preview in each application theme", ( checks, report ) => checks.CaptureCitationInsertion( report ) );
         captures.Capture<ReferenceChecks>( "The Sources pane renders a chosen record with its places, a lost citation and the bibliography in each application theme", ( checks, report ) => checks.CaptureReferenceSources( report ) );
         captures.Capture<NavigationChecks>( "The Structure pane renders the structure of a book below the text in each application theme", ( checks, report ) => checks.CaptureStructure( report ) );
+        captures.Capture<ProofingChecks>( "The dictionary renders the articles of a word beside the text in each application theme", ( checks, report ) => checks.CaptureDictionary( report ) );
         captures.Capture<ReferenceChecks>( "The Index pane renders the places of a chosen term beside the text in each application theme", ( checks, report ) => checks.CaptureIndex( report ) );
         captures.Capture<ReferenceChecks>( "The Zotero web API connection dialog renders a refused key in each application theme", ( checks, report ) => checks.CaptureZoteroWebConnection( report ) );
         captures.Capture<ReferenceChecks>( "The source coordinates dialog renders imported, misread and ambiguous scan markers in each application theme", ( checks, report ) => checks.CaptureSourceCoordinates( report ) );

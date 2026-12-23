@@ -205,14 +205,13 @@ public sealed class RibbonTests
         // checking pages. Order and language are independent of registration order.
         var proofing = ProofingRibbon.Create( Translate );
         var view = ViewRibbon.Create( Translate );
-        // #671 and #653. Only Full Studio supplies the optional dictionary surface on the Reading page.
+        // #671 and #653. The host leaves the Dictionary group of the Reading page to the installed dictionary module, which brings it since #440
+        // (LexiconChecks.DictionaryRegistration), so an edition without the module has no empty group.
         var full = new ServiceCollection();
         new RibbonCatalog( Translate, () => new HashSet<string>(), InvalidRegistration, id => id, id => id ).RegisterStudioPages( full );
         await using ( var provider = full.BuildServiceProvider() )
         {
-            var dictionaries = provider.GetServices<RibbonSection>().Single( section => section is { Tab: StudioRibbonTab.Reading, Id: "dictionaries" } );
-            Assert.True( dictionaries.Order == 60
-                && dictionaries.Create() is { CommandSurface: StudioCommandSurface.ReadingDictionaries, Items.IsEmpty: true, Priority: 3 }, "Full Studio keeps the Reading dictionary surface after source pages" );
+            Assert.DoesNotContain( provider.GetServices<RibbonSection>(), section => section is { Tab: StudioRibbonTab.Reading, Id: "dictionaries" } );
         }
 
         WorkspaceRibbon[] reversed = [ view, validation, proofing, epub ];

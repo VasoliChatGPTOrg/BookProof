@@ -13,11 +13,7 @@ public sealed record ContextRibbonTab( StudioRibbonTab Tab, int Order, Func<stri
 public sealed record RibbonSection( StudioRibbonTab Tab, string Id, int Order, Func<RibbonGroupContent> Create );
 
 /// <summary>Priority controls fitting on narrow screens. It is independent of the section's placement order.</summary>
-public sealed record RibbonGroupContent( string Caption, int Priority, params ImmutableArray<RibbonItem> Items )
-{
-    /// <summary>Append installed feature commands. A group with no controls stays hidden.</summary>
-    public StudioCommandSurface? CommandSurface { get; init; }
-}
+public sealed record RibbonGroupContent( string Caption, int Priority, params ImmutableArray<RibbonItem> Items );
 
 /// <summary>Features supply presentation and command identities. The editor owns the controls and handlers.</summary>
 public abstract record RibbonItem
@@ -42,6 +38,12 @@ public sealed record RibbonChoiceMenu( string Label, string Icon, params Immutab
 
     public string? ControlName { get; init; }
 }
+
+/// <summary>
+/// One value out of a list, which shows the value in use when it is closed. The feature lists the values anew each time, because they can change
+/// while the window is open, and the host's command router knows the chosen one (#440).
+/// </summary>
+public sealed record RibbonValueList( string Label, Func<IEnumerable<( string Label, string Id )>> ReadValues ) : RibbonItem;
 
 /// <summary>The main action and the menu choices can route to different commands.</summary>
 public sealed record RibbonSplitButton( string Id, string Label, string Icon, params ImmutableArray<( string Label, string Id )> Choices ) : RibbonItem;

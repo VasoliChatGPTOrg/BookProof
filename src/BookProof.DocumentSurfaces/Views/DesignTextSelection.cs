@@ -18,6 +18,13 @@ public static class DesignTextSelection
         return TextOffset( display, display.TextLayout.HitTestPoint( point - new Point( padding.Left, padding.Top ) ).TextPosition );
     }
 
+    /// <summary>Whether a point is on the text itself and not beside or below its lines.</summary>
+    public static bool IsOnText( SelectableTextBlock display, Point point )
+    {
+        var padding = display.Padding;
+        return display.TextLayout.HitTestPoint( point - new Point( padding.Left, padding.Top ) ).IsInside;
+    }
+
     public static int EditorOffset( SelectableTextBlock display, int offset ) =>
         offset - LineBreaks( display ).TakeWhile( item => item.Display < offset ).Count() * ( Environment.NewLine.Length - 1 );
 
