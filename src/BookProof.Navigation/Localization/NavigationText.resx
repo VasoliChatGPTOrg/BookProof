@@ -171,6 +171,27 @@
   <data name="ContentsMissingAnchor" xml:space="preserve">
     <value>{0} (target missing)</value>
   </data>
+  <data name="NoMatchingContents" xml:space="preserve">
+    <value>No matching headings.</value>
+  </data>
+  <data name="ExpandAllContents" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="CollapseAllContents" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="ExpandContentsEntry" xml:space="preserve">
+    <value>Expand {0}</value>
+  </data>
+  <data name="CollapseContentsEntry" xml:space="preserve">
+    <value>Collapse {0}</value>
+  </data>
+  <data name="RevealCurrentContents" xml:space="preserve">
+    <value>Reveal current chapter</value>
+  </data>
+  <data name="GoToContentsEntry" xml:space="preserve">
+    <value>Go to chapter or section</value>
+  </data>
   <data name="EditableRevision" xml:space="preserve">
     <value>Editable revision</value>
   </data>
@@ -197,6 +218,12 @@
   </data>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>There is no later place in the contents history.</value>
+  </data>
+  <data name="NoPreviousHeading" xml:space="preserve">
+    <value>There is no earlier heading in this book.</value>
+  </data>
+  <data name="NoNextHeading" xml:space="preserve">
+    <value>There is no later heading in this book.</value>
   </data>
   <data name="NoteProblemMissing" xml:space="preserve">
     <value>The note is not in the book</value>

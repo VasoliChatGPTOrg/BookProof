@@ -4,7 +4,7 @@ using Vipl.BookProof.EpubNavigation;
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>Lists references, note bodies and broken links for the active side without editing drafts.</summary>
-public sealed class NotesPanel( IBookNavigationHost host )
+public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history )
 {
     private EditingSession Session => host.Session;
 
@@ -108,7 +108,7 @@ public sealed class NotesPanel( IBookNavigationHost host )
             return;
         try
         {
-            await host.OpenAsync( new DocumentLocation( NotesSide, path, id ) );
+            await history.GoAsync( new DocumentLocation( NotesSide, path, id ), goes: false );
         }
         catch ( Exception ex )
         {

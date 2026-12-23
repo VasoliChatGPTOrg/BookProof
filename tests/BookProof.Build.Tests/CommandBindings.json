@@ -458,8 +458,10 @@
     "Register -> router.Register(Book)",
     "Register -> router.Register(Forward)",
     "Register -> router.Register(Next)",
+    "Register -> router.Register(NextHeading)",
     "Register -> router.Register(Notes)",
     "Register -> router.Register(Previous)",
+    "Register -> router.Register(PreviousHeading)",
     "Register -> router.RegisterContentGroup(lambda)",
     "RegisterLinks -> router.Register(\"footnote-go-reference\")",
     "RegisterLinks -> router.Register(\"open-link-target\")"

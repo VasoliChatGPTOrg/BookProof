@@ -77,9 +77,10 @@ public sealed partial class ReferenceChecks
                 "The bibliography contents entry did not point to its revision chapter" );
             Assert.False( ReferenceEquals( list.SelectedItem, entry ), "The contents already marked the bibliography while the source chapter was active" );
             list.SelectedItem = entry;
-            // The active path changes before the contents list rebuilds. Require the refreshed bibliography row as well.
-            WaitForUi( () => studio.State.ActivePath == path && list.SelectedItem is ListBoxItem { Tag: ContentsTarget marked } refreshed &&
-                              !ReferenceEquals( refreshed, entry ) && marked.Location.Path == path );
+            // The active path changes before the contents follow the place. Rows that stay keep their controls (#414), so the jump has arrived once the window is idle.
+            WaitForUi( () => studio.State.ActivePath == path );
+            SettleSynchronization( studio );
+            Assert.True( list.SelectedItem is ListBoxItem { Tag: ContentsTarget marked } && marked.Location.Path == path, "The contents did not mark the bibliography that was opened" );
             Assert.True( studio.State.ActiveWorkspace == workspace && studio.State.ActiveSide == BookSide.Revision && ReferenceEquals( revision, studio.Session.Project.After ),
                 "Opening the bibliography from contents did not stay in the selected workspace and revision" );
         }

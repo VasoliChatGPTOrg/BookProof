@@ -218,7 +218,6 @@
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleEditor.Swatch.Size}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleEditor.Swatch.Size}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
   </Style>
   <Style Selector="Window.studio WrapPanel.studio-style-editor-palette">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Palette.MaxWidth}" />

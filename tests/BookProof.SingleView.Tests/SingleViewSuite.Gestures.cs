@@ -74,8 +74,10 @@ internal sealed partial class SingleViewSuite
         var middle = design.TranslatePoint( new( design.Bounds.Width / 2, design.Bounds.Height / 2 ), view )!.Value;
         Slide( view, middle, new( 0, - 60 ), FastMoves );
         Assert.True( design.Offset.Y > offset && ReferenceEquals( Focused( view ), focused ), "A swipe in Design did not only scroll it" );
+        // The page opens at its very beginning (#414), so the way back ends where it started.
+        var scrolled = design.Offset.Y;
         Slide( view, middle, new( 0, 120 ), FastMoves );
-        Assert.True( design.Offset.Y < offset && ReferenceEquals( Focused( view ), focused ), "A swipe back in Design did not only scroll it" );
+        Assert.True( design.Offset.Y < scrolled && design.Offset.Y <= offset && ReferenceEquals( Focused( view ), focused ), "A swipe back in Design did not only scroll it" );
 
         var paragraph = Paragraph( design, "A small editorial test" );
         // A tap on the held word itself could come soon enough to be the second one of a double tap.

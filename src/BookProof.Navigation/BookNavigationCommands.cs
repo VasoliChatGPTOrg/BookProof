@@ -4,18 +4,25 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>The book and notes panels share navigation with the Reading, References and View tabs.</summary>
-public sealed class BookNavigationCommands( BookContentsPanel contents, NoteNavigator navigator )
+public sealed class BookNavigationCommands( ReadingHistory history, HeadingNavigator headings, NoteNavigator navigator )
 {
     public const string Back = "contents-back";
     public const string Forward = "contents-forward";
     private const string Next = "next-note";
     private const string Previous = "previous-note";
-    private const string Book = "book-contents";
+    private const string NextHeading = "read-next-heading";
+    private const string PreviousHeading = "read-previous-heading";
+    public const string Book = "book-contents";
     private const string Notes = "show-notes";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> History { get; } = [
         ( Back, "ContentsBack", "previous" ),
         ( Forward, "ContentsForward", "next" )
+    ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Headings { get; } = [
+        ( PreviousHeading, "ReadPreviousHeading", "chevron-left" ),
+        ( NextHeading, "ReadNextHeading", "chevron-right" )
     ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> References { get; } = [
@@ -43,10 +50,12 @@ public sealed class BookNavigationCommands( BookContentsPanel contents, NoteNavi
     {
         router.Register( Book, showBook );
         router.Register( Notes, showNotes, notesUnavailable );
-        router.Register( Back, () => contents.NavigateHistoryAsync( true ), () => contents.HistoryUnavailable( true ) );
-        router.Register( Forward, () => contents.NavigateHistoryAsync( false ), () => contents.HistoryUnavailable( false ) );
+        router.Register( Back, () => history.StepAsync( true ), () => history.Unavailable( true ) );
+        router.Register( Forward, () => history.StepAsync( false ), () => history.Unavailable( false ) );
         router.RegisterContentGroup( () =>
         {
+            router.Register( NextHeading, () => headings.MoveAsync( true ), bookUnavailable );
+            router.Register( PreviousHeading, () => headings.MoveAsync( false ), bookUnavailable );
             router.Register( Next, () => navigator.MoveAsync( true ), bookUnavailable );
             router.Register( Previous, () => navigator.MoveAsync( false ), bookUnavailable );
         } );

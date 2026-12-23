@@ -30,9 +30,14 @@ internal static class ReadingRibbon
 
         RibbonGroupContent Chapters() => new( text( "RibbonChapters" ),
             2,
-            new RibbonColumn( new RibbonRow( Icon( "contents-back", text( "ContentsBack" ), "undo" ),
-                Icon( "contents-forward", text( "ContentsForward" ), "redo" ) ),
-                Bookmarks( text ) ) );
+            new RibbonColumn( new RibbonRow( Icon( "read-previous-heading", text( "ReadPreviousHeading" ), "chevron-left" ),
+                new RibbonField( RibbonFieldKind.ReadingContents ),
+                Icon( "read-next-heading", text( "ReadNextHeading" ), "chevron-right" ) ),
+                new RibbonRow( [
+                    Icon( "contents-back", text( "ContentsBack" ), "undo" ),
+                    Icon( "contents-forward", text( "ContentsForward" ), "redo" ),
+                    .. Bookmarks( text ).Items
+                ] ) ) );
 
         RibbonGroupContent Typography() => new( text( "Typography" ),
             1,

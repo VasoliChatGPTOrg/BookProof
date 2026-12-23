@@ -3,8 +3,12 @@ using AngleSharp.Dom;
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>Navigate note references with the active renderer's position model, independently of editing.</summary>
+/// <param name="current">The session that is being read.</param>
+/// <param name="source">The paragraphs of a document in its current revision.</param>
+/// <param name="open">Opens a place while the request holds. The last argument says whether it goes to the top of the view, as the target of a link does.</param>
+/// <param name="report">Tells the reader where a move led.</param>
 public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
-    Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
+    Func<DocumentLocation, Func<bool>, bool, Task> open, Action<string> report )
 {
     private ( EditingSession Session, SourceBuffer Buffer, Book Book )? ActiveDocument() =>
         current() is { ActiveBuffer: { } buffer } session && session.BookFor( buffer.Side ) is { } book ? ( session, buffer, book ) : null;
@@ -38,7 +42,8 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
         {
             ElementId = target.Fragment
         },
-            () => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( buffer.Side ), book ) );
+            () => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( buffer.Side ), book ),
+            true );
     }
 
     /// <summary>
@@ -107,7 +112,7 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
 
         var place = ControlsText.Format( NavigationText.NotePlace, before + 1, total );
         var message = NoteTargetExists( book, path, reference ) ? place : ControlsText.Format( ControlsText.TwoPartDetail, place, NavigationText.NoteTargetMissing );
-        await open( NoteLocation( side, path, reference ), StillCurrent );
+        await open( NoteLocation( side, path, reference ), StillCurrent, false );
         if ( StillCurrent() )
         {
             report( message );

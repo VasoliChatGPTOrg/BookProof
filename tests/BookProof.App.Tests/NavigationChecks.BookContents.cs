@@ -150,7 +150,8 @@ public sealed partial class NavigationChecks
 
         ListBoxItem[] Rows() => [ .. list.Items.OfType<ListBoxItem>() ];
 
-        string[] Labels() => [ .. Rows().Select( row => ( ( TextBlock ) row.Content! ).Text! ) ];
+        // #414 put the mark that folds a branch in front of the label.
+        string[] Labels() => [ .. Rows().Select( row => row.GetLogicalDescendants().OfType<TextBlock>().Single().Text! ) ];
 
         ListBoxItem Row( string label ) => Rows().Single( row => ( ( ContentsTarget ) row.Tag! ).Label == label );
 

@@ -67,6 +67,7 @@ internal sealed class GuiCaptures
         captures.Capture<ReferenceChecks>( "The citation refresh preview with its changes, kept linked text and findings renders in each application theme", ( checks, report ) => checks.CaptureCitationRefresh( report ) );
         captures.Capture<StyleChecks>( "The Classes pane with a class of every origin beside the text renders in each application theme", ( checks, report ) => checks.CaptureStyleInventory( report ) );
         captures.Capture<ReadingChecks>( "Ink over the text and in the margin beside the list of marks, the ink settings and the clean screen render in each application theme", ( checks, report ) => checks.CaptureReadingInk( report ) );
+        captures.Capture<ReadingChecks>( "Contents with levels beside the text, in the picker of the Reading ribbon and on the clean screen render in each application theme", ( checks, report ) => checks.CaptureReadingContents( report ) );
         return captures.Complete();
     }
 
