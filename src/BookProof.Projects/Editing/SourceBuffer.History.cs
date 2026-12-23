@@ -7,7 +7,10 @@ public sealed partial class SourceBuffer
     private const int HistoryLimit = 256;
     private const long HistoryByteLimit = 8 * 1024 * 1024;
 
-    private sealed record DraftEdit( int Offset, string Removed, string Inserted, bool BeforeXhtml, bool AfterXhtml, string? BeforePreview, string? AfterPreview )
+    /// <summary>The order of this buffer's edits among all steps of its session.</summary>
+    internal HistoryClock Clock { private get; init; } = new();
+
+    private sealed record DraftEdit( long Order, int Offset, string Removed, string Inserted, bool BeforeXhtml, bool AfterXhtml, string? BeforePreview, string? AfterPreview )
     {
         internal long Bytes => 2L * ( Removed.Length + Inserted.Length + ( BeforePreview?.Length ?? 0 ) + ( AfterPreview?.Length ?? 0 ) );
     }
@@ -19,6 +22,9 @@ public sealed partial class SourceBuffer
     public bool CanUndo => !ReadOnly && _historyPosition > 0;
 
     public bool CanRedo => !ReadOnly && _historyPosition < _history.Count;
+
+    /// <summary>When the edit was made that Undo would take back or Redo would bring back, or null without such an edit.</summary>
+    internal long? NextStep( bool redo ) => ( redo ? CanRedo : CanUndo ) ? _history[ redo ? _historyPosition : _historyPosition - 1 ].Order : null;
 
     public SourceSpan? LatestDraftChange => _historyPosition == _history.Count && _historyPosition > 0
         ? new( _history[ ^ 1 ].Offset, _history[ ^ 1 ].Inserted.Length ) : null;
@@ -40,14 +46,15 @@ public sealed partial class SourceBuffer
         Draft = source;
         Revision ++;
         ValidateCurrent();
-        RecordDraftEdit( before, edit.BeforeXhtml, edit.BeforePreview );
+        RecordDraftEdit( edit.Order, before, edit.BeforeXhtml, edit.BeforePreview );
         NotifySourceChanged( transformation );
     }
 
-    private static DraftEdit Difference( string before, string after, bool beforeXhtml, bool afterXhtml, string? beforePreview, string? afterPreview )
+    private static DraftEdit Difference( long order, string before, string after, bool beforeXhtml, bool afterXhtml, string? beforePreview, string? afterPreview )
     {
         var range = ChangedRange( before, after );
-        return new( range.Offset,
+        return new( order,
+            range.Offset,
             before.Substring( range.Offset, range.Length + before.Length - after.Length ),
             after.Substring( range.Offset, range.Length ),
             beforeXhtml,
@@ -58,14 +65,14 @@ public sealed partial class SourceBuffer
 
     public static SourceSpan ChangedRange( string before, string after ) => SourceText.ChangedRange( before, after );
 
-    private void RecordDraftEdit( string before, bool beforeXhtml, string? beforePreview )
+    private void RecordDraftEdit( long order, string before, bool beforeXhtml, string? beforePreview )
     {
         for ( var i = _history.Count - 1; i >= _historyPosition; i -- )
         {
             _historyBytes -= _history[ i ].Bytes;
             _history.RemoveAt( i );
         }
-        var edit = Difference( before, Draft, beforeXhtml, RequiresXhtml, beforePreview, Error is null ? null : ValidPreview );
+        var edit = Difference( order, before, Draft, beforeXhtml, RequiresXhtml, beforePreview, Error is null ? null : ValidPreview );
         _history.Add( edit );
         _historyBytes += edit.Bytes;
         _historyPosition ++;
@@ -118,10 +125,11 @@ public sealed partial class SourceBuffer
 
     private void RebaseDraftHistory( string source )
     {
+        var order = NextStep( false ) ?? Clock.Next();
         ClearDraftHistory();
         if ( Draft != source )
         {
-            RecordDraftEdit( source, RequiresXhtml, null );
+            RecordDraftEdit( order, source, RequiresXhtml, null );
         }
     }
 }

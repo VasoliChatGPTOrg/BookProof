@@ -17,7 +17,9 @@ must successfully reload the EPUB. Applying resource drafts refreshes linked
 styles and package metadata in one Undo transaction. Invalid drafts retain exact
 source and the last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not apply
 them. Undo/Redo targets the active draft first; committed transactions require
-pending drafts to be resolved. Cross-file Find replacement is one transaction.
+pending drafts to be resolved. A highlight, a note or an ink stroke that is newer
+than the last edit of the draft is taken back before it. Cross-file Find
+replacement is one transaction.
 
 Double-click text in Design to place the editing caret. Press F2 to edit a
 selection in the rendered paragraph. Clipboard actions operate on text, while
