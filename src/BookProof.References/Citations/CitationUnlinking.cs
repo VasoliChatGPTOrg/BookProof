@@ -34,10 +34,12 @@ public static class CitationUnlinking
     {
         ct.ThrowIfCancellationRequested();
         if ( input is null )
+        {
             return new()
             {
                 [ CitationUnlinkScope.Book ] = library.Occurrences
             };
+        }
 
         var selection = new CitationAnchorSelection( input.Text, input.Anchor, input.Active, ct );
         var selected = ImmutableArray.CreateBuilder<CitationOccurrence>();
