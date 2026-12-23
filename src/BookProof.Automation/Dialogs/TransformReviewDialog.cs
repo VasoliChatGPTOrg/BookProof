@@ -69,6 +69,9 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
     /// <summary>The changes of the kept dry run the reviewer accepts, or null before a dry run and after a refused one.</summary>
     protected TSelection? Selection { get; private set; }
 
+    /// <summary>The kept selection while it matches what the dialog shows.</summary>
+    protected TSelection? CurrentSelection => Selection is { } selection && PreviewCurrent ? selection : null;
+
     /// <summary>Runs the dry run of what the dialog shows now over copies of the Revision; the selection it returns starts with every change accepted.</summary>
     protected abstract Task<TSelection> PreviewAsync( CancellationToken ct );
 
@@ -288,8 +291,9 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
 
     private void RefreshReview( bool previewChanged = false, bool selectionChanged = false )
     {
-        var current = Selection is not null && PreviewCurrent;
-        var count = current ? Selection!.ChangeCount : 0;
+        var selection = CurrentSelection;
+        var count = selection?.ChangeCount ?? 0;
+        var accepted = selection?.Accepted.Count ?? 0;
         var replaceRows = previewChanged || _changeRows.Count != count;
         if ( replaceRows )
         {
@@ -302,16 +306,16 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
 
         _status.Text = Operation.IsRunning ? PreviewRunning
             : _refusal ?? ( Selection is null ? PreviewRequired
-            : !current ? PreviewStale
+            : selection is null ? PreviewStale
             : SummaryNote is { } note ? ControlsText.Format( AutomationText.TransformDryRunNote, Summary, note )
             : Summary );
         _status.Classes.Set( StudioClasses.FileError, _refusal is not null );
-        var reviewing = current && !Operation.IsRunning;
-        _acceptedCount.Text = reviewing && ReviewsChanges ? ControlsText.Format( AutomationText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
+        var reviewing = selection is not null && !Operation.IsRunning;
+        _acceptedCount.Text = reviewing && ReviewsChanges ? ControlsText.Format( AutomationText.TransformAcceptedCount, accepted, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
         _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && count > 0;
-        ApplyButton.IsEnabled = reviewing && ( !RequiresAcceptedChanges || Selection!.Accepted.Count > 0 );
+        ApplyButton.IsEnabled = reviewing && ( !RequiresAcceptedChanges || accepted > 0 );
     }
 
     /// <summary>Accepts or rejects the selected change; the changes it reads, or that read it, follow it, and their rows say so.</summary>

@@ -50,7 +50,7 @@ public abstract class PreparationReviewDialog<TOptions, TFinding> : TransformRev
     private PreparationPreview<TOptions, TFinding> Preview => Selection!.Preview;
 
     /// <summary>The kept preview while it was made with the options shown, else null.</summary>
-    protected PreparationPreview<TOptions, TFinding>? CurrentPreview => Selection is not null && PreviewCurrent ? Preview : null;
+    protected PreparationPreview<TOptions, TFinding>? CurrentPreview => CurrentSelection?.Preview;
 
     protected override bool PreviewCurrent => EqualityComparer<TOptions>.Default.Equals( Preview.Options, Options );
 
