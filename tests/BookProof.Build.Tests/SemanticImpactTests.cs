@@ -32,7 +32,7 @@ public sealed class SemanticImpactTests
             }
             """ ).Fallback );
 
-    // #703, run 2507. PortableStorage has a local catalog. A second generator must still force fallback.
+    // #703, run 2507. PortableStorage has a local catalog. Unknown generators must still force fallback.
     [ Fact ]
     public void CatalogEvidenceRequiresTheExactGeneratedFileSet()
     {
@@ -40,11 +40,36 @@ public sealed class SemanticImpactTests
         var generated = Path.Combine( project, "obj", "generated" );
         var output = Path.Combine( generated, "BookProof.Generators", "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator", "StorageErrors.g.cs" );
         const string catalog = "Localization/StorageErrors.resx";
-        Assert.True( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [ output ] ) );
-        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [] ) );
-        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [ output, "Other.g.cs" ] ) );
-        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ "../Localization/StorageErrors.resx" ], [ output ] ) );
-        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ "Localization/StorageErrors.json" ], [ output ] ) );
+        Assert.True( CompilerIndex.CatalogOutputs( project, generated, [ catalog ], [ output ], [] ) );
+        Assert.False( CompilerIndex.CatalogOutputs( project, generated, [ catalog ], [], [] ) );
+        Assert.False( CompilerIndex.CatalogOutputs( project, generated, [ catalog ], [ output, "Other.g.cs" ], [] ) );
+        Assert.False( CompilerIndex.CatalogOutputs( project, generated, [ "../Localization/StorageErrors.resx" ], [ output ], [] ) );
+        Assert.False( CompilerIndex.CatalogOutputs( project, generated, [ "Localization/StorageErrors.json" ], [ output ], [] ) );
+    }
+
+    // #703 and #675. BookModel in 2606 and BlockEditing in 2596 have both catalog and SDK regex output.
+    [ Fact ]
+    public void RegexOutputRequiresTheSdkProviderAndEveryCatalog()
+    {
+        var project = Path.Combine( Repository.Root, "src", "BookProof.BookModel" );
+        var generated = Path.Combine( project, "obj", "generated" );
+        const string assembly = "System.Text.RegularExpressions.Generator";
+        var analyzer = Path.GetFullPath( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "../../../packs/Microsoft.NETCore.App.Ref",
+            Environment.Version.ToString(), "analyzers/dotnet/cs", assembly + ".dll" ) );
+        var catalog = Path.Combine( generated, "BookProof.Generators", "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator", "BookModelErrors.g.cs" );
+        var regex = Path.Combine( generated, assembly, assembly + ".RegexGenerator", "RegexGenerator.g.cs" );
+        var foreign = Path.Combine( project, assembly + ".dll" );
+
+        bool Accepts( string[] outputs, params string[] providers ) =>
+            CompilerIndex.CatalogOutputs( project, generated, [ "Localization/BookModelErrors.resx" ], outputs, providers );
+
+        Assert.True( Accepts( [ regex, catalog ], analyzer ) );
+        Assert.False( Accepts( [ regex, catalog ] ) );
+        Assert.False( Accepts( [ regex, catalog ], foreign ) );
+        Assert.False( Accepts( [ regex, catalog ], analyzer, foreign ) );
+        Assert.False( Accepts( [ regex ], analyzer ) );
+        Assert.False( Accepts( [ catalog, "RegexGenerator.g.cs" ], analyzer ) );
+        Assert.False( Accepts( [ catalog, regex, "Other.g.cs" ], analyzer ) );
     }
 
     private static readonly string CoreLibraryPath = Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), typeof( object ).Assembly.GetName().Name + ".dll" );

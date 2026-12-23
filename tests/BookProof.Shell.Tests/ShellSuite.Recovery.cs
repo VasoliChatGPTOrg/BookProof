@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Dialogs;
@@ -119,6 +120,103 @@ public sealed partial class ShellSuite
 
         return;
         static Task<RecoveryDecision> Restore( IReadOnlyList<RecoveryVersion> versions ) => Task.FromResult( new RecoveryDecision( RecoveryAction.Restore, versions.Single() ) );
+    }
+
+    // Issues #63 (QUALITY-09, "representative large local documents") and #52 (SAVE-09). Every version held the whole scan. A scan of 400 pages
+    // was written again after each pause in typing, 427 MB each time, and five copies of it stood on the disk.
+    [ AvaloniaFact( DisplayName = "Recovery versions share one copy of the scan, each opens with the scan it was written with, and a save leaves none" ) ]
+    public async Task RecoveryVersionsShareScan()
+    {
+        var token = TestContext.Current.CancellationToken;
+        ImmutableArray<byte> scan = [ .. Enumerable.Range( 0, 100_000 ).Select( index => ( byte ) ( index * 7 ) ) ], replacement = [ .. scan.Reverse() ];
+        var root = Directory.CreateTempSubdirectory( "bookproof-recovery-scan" );
+        try
+        {
+            var session = await GeneratedProjectSession();
+            session.ReplacePdf( scan, "scan.pdf", 1, false );
+            using var recording = RecoverySession.Start( root.FullName );
+            RecoveryVersion[] versions = [ await Write(), await Write(), await Write() ];
+            Assert.Single( Scans() );
+            Assert.All( versions, version => Assert.True( new FileInfo( RecoverySession.ProjectArchive( version ) ).Length < scan.Length, "A version holds the scan itself" ) );
+
+            session.ReplacePdf( replacement, "scan.pdf", 1, false );
+            var changed = await Write();
+            Assert.Equal( 2, Scans().Length );
+            Assert.Equal( scan, ( await RecoverySession.LoadAsync( versions[ 0 ], token ) ).Project.PdfContent );
+            var recovered = ( await RecoverySession.LoadAsync( changed, token ) ).Project;
+            Assert.Equal( replacement, recovered.PdfContent );
+            Assert.Equal( "scan.pdf", recovered.PdfName );
+
+            for ( var version = 0; version < RecoverySession.RetainedVersions; version ++ )
+            {
+                await Write();
+            }
+            Assert.Single( Scans() );
+            recording.Clear();
+            Assert.Empty( Scans() );
+            Assert.Equal( replacement, ( await RecoverySession.LoadAsync( await Write(), token ) ).Project.PdfContent );
+            return;
+
+            Task<RecoveryVersion> Write() => recording.SaveAsync( session, null, token );
+            string[] Scans() => Directory.GetFiles( recording.Directory, "*.pdf" );
+        }
+        finally
+        {
+            root.Delete( true );
+        }
+    }
+
+    // A version of an earlier release holds the scan in its project. It has to open after an update of the program (#52, SAVE-09).
+    [ AvaloniaFact( DisplayName = "A recovery version that holds its scan in the project still opens" ) ]
+    public async Task EarlierRecoveryVersionKeepsScan()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var root = Directory.CreateTempSubdirectory( "bookproof-recovery-earlier" );
+        try
+        {
+            var session = await GeneratedProjectSession();
+            session.ReplacePdf( [ 1, 2, 3 ], "scan.pdf", 1, false );
+            using var recording = RecoverySession.Start( root.FullName );
+            var version = await recording.SaveAsync( session, null, token ) with
+            {
+                Scan = null
+            };
+            await session.Project.SaveAsync( RecoverySession.ProjectArchive( version ), token );
+            Assert.Equal( [ 1, 2, 3 ], ( await RecoverySession.LoadAsync( version, token ) ).Project.PdfContent );
+        }
+        finally
+        {
+            root.Delete( true );
+        }
+    }
+
+    // Issue #63 (QUALITY-09, "representative large local documents"). A program that ended while it wrote its first version left up to a whole
+    // scan that was never offered and never removed.
+    [ AvaloniaFact( DisplayName = "The next start removes what an interrupted first recovery version left, and no folder of a running workspace" ) ]
+    public async Task InterruptedRecoveryIsRemoved()
+    {
+        var root = Directory.CreateTempSubdirectory( "bookproof-recovery-unfinished" );
+        try
+        {
+            using var interrupted = RecoverySession.Start( root.FullName );
+            await File.WriteAllTextAsync( Path.Combine( Directory.CreateDirectory( Path.Combine( interrupted.Directory, "version" ) ).FullName, "project.bookproof" ), "PK",
+                TestContext.Current.CancellationToken );
+            interrupted.Abandon();
+            using var running = RecoverySession.Start( root.FullName );
+            var starting = root.CreateSubdirectory( "starting" );
+            var session = await GeneratedProjectSession();
+            using var recovery = new WorkspaceRecovery( root.FullName, () => session, () => null, () => 1000, error => Assert.Fail( error.Message ) );
+
+            await recovery.OfferAsync( _ => throw new InvalidOperationException( "There is nothing to offer" ), _ => Task.FromResult( false ), Assert.Fail );
+
+            Assert.False( Directory.Exists( interrupted.Directory ), "The unfinished folder is still there" );
+            Assert.True( Directory.Exists( running.Directory ) && Directory.Exists( recovery.Directory ) && Directory.Exists( starting.FullName ),
+                "A folder of another workspace was removed" );
+        }
+        finally
+        {
+            root.Delete( true );
+        }
     }
 
     // TD-75 (#621) and #651: keep the original byte comparison with the recovery writer.

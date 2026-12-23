@@ -95,7 +95,7 @@ public sealed partial class ShellSuite
             reader.OpenBookAsync( BookSide.Revision, token => Book.LoadBytesAsync( "damaged.epub", [ 1, 2, 3 ], ct: token ), "damaged.epub", request ) );
         Assert.NotEmpty( refusal.Message );
         Assert.True( ReferenceEquals( session, host.Session ) && ReferenceEquals( book, session.Project.After ) && draft.Modified && draft.Draft == pending );
-        Assert.True( host.Prompts == 0 && host.Recent is null );
+        Assert.True( host is { Prompts: 0, Recent: null } );
     }
 
     // #651 and #648: loading a book can finish after a session switch or a more recent file picker request.
@@ -140,7 +140,7 @@ public sealed partial class ShellSuite
 
         public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
 
-        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
+        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct ) => throw new NotSupportedException();
 
         internal List<Func<bool>> Closures { get; } = [];
         internal int Prompts { get; private set; }

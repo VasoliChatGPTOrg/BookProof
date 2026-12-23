@@ -45,7 +45,7 @@
       <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">40</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio StackPanel.studio-book-views">
+  <Style Selector="Window.studio WrapPanel.studio-book-views">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Contents.ViewsMargin}" />
   </Style>
   <Style Selector="Window.studio ToggleButton.studio-book-view">

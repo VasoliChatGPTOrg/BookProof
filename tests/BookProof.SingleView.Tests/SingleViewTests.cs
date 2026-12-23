@@ -128,6 +128,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
                 data.Add( "references", [ "notes", "module-index", "module-sources" ], width, height );
                 data.Add( "accessibility", [ "module-structure", "validation" ], width, height );
                 data.Add( "automation", [ "automation" ], width, height );
+                // #471: the workspaces without a pane of their own; Structure is in WorkspacePane, and Compare needs a second book.
+                data.Add( "edit", [], width, height );
+                data.Add( "reading", [], width, height );
+                data.Add( "print", [], width, height );
+                data.Add( "designer", [], width, height );
             }
 
             return data;

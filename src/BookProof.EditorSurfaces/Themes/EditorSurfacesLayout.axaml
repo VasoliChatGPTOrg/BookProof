@@ -4,6 +4,8 @@
   <Styles.Resources>
     <x:String x:Key="Studio.Layout.SourcePane.Rows">30,*</x:String>
     <Thickness x:Key="Studio.Layout.SourcePane.LabelInset">8,0,0,0</Thickness>
+    <x:Double x:Key="Studio.Layout.SourcePane.AllModesFrom">160</x:Double>
+    <Thickness x:Key="Studio.Layout.SourcePane.TitleInset">7,0,0,0</Thickness>
     <Thickness x:Key="Studio.Layout.SourcePane.BadgePadding">5,1</Thickness>
     <x:Double x:Key="Studio.Layout.SourcePane.BookNameMaxWidth">220</x:Double>
     <Thickness x:Key="Studio.Layout.SourcePane.EmptyInset">20</Thickness>
@@ -15,6 +17,7 @@
     <!-- The touch layouts replace the metrics above with these (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
       <x:String x:Key="Studio.Layout.SourcePane.Rows">48,*</x:String>
+      <x:Double x:Key="Studio.Layout.SourcePane.AllModesFrom">250</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio Border.studio-source-badge">
@@ -46,6 +49,9 @@
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-filename, Window.studio TextBlock.studio-source-book">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source TextBlock.studio-strong">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.TitleInset}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-book">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.SourcePane.BookNameMaxWidth}" />

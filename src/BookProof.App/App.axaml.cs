@@ -26,6 +26,7 @@ public partial class App : Application
         Styles.Add( new StudioStates() );
         FluentAccent.Follow( this );
         RowMenus.FollowHeldRows();
+        RemovedViewboxes.ReleaseStyles();
     }
 
     internal static Window CreateMainWindow( string[] args, Action<IServiceCollection>? configure = null )
