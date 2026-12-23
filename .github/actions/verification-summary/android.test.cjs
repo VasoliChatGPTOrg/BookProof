@@ -44,7 +44,7 @@ case "$*" in
     [[ -f $TMPDIR/sim-dialog ]] || exit 1
     touch "$TMPDIR/home" ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
-  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
+  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smoke true')
     if [[ $BOOKPROOF_SMOKE_TEST == cold-* ]]; then
       [[ ! -e $TMPDIR/launched ]] || exit 1
       touch "$TMPDIR/launched"
@@ -77,7 +77,17 @@ case "$*" in
   'logcat -d --pid=42')
     if [[ $BOOKPROOF_SMOKE_TEST != 'demo-not-ready' ]]; then
       printf 'I mono-stdout: BookProof demo loaded.\n'
-    fi ;;
+    fi
+    [[ $BOOKPROOF_SMOKE_TEST == 'workflow-silent' ]] && exit 0
+    printf 'I mono-stdout: BookProof smoke passed: demo: 3 documents\r\n'
+    if [[ $BOOKPROOF_SMOKE_TEST == 'workflow-failed' ]]; then
+      printf 'I mono-stdout: BookProof smoke failed: edit: no paragraph\n'
+      exit 0
+    fi
+    for step in edit reason export reopen scan; do
+      [[ $BOOKPROOF_SMOKE_TEST == 'workflow-incomplete' && $step == scan ]] || printf 'I mono-stdout: BookProof smoke passed: %s: done\n' "$step"
+    done
+    printf 'I mono-stdout: BookProof smoke completed.\n' ;;
   'exec-out screencap -p')
     if [[ $BOOKPROOF_SMOKE_TEST == 'bad-screenshot' ]]; then
       printf 'no framebuffer';
@@ -147,6 +157,8 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.ok(read('play-services.txt').includes('package:com.google.android.gms.test'));
   assert.match(read('launch.log'), /Status: ok/);
   assert.ok(read('demo.log').includes('BookProof demo loaded.'));
+  // #575, acceptance 1: the packaged application edits, exports and reopens the demo and opens a scan.
+  assert.equal(read('workflow.txt').match(/^BookProof smoke passed: (demo|edit|reason|export|reopen|scan): /gm).length, 6);
   assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
   assert.match(read('logcat.txt'), /application logs/);
   assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));
@@ -161,6 +173,10 @@ for (const [scenario, message, file, detail] of [
   ['cold-undrawn', 'did not draw its window', 'windows.txt', 'DRAW_PENDING'],
   ['cold-background', 'did not remain in the foreground', 'activities.txt', 'OtherActivity'],
   ['demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'],
+  // #575, acceptance 1. A failed step names its reason, and a silent or partial report is no success.
+  ['workflow-failed', 'failed: edit: no paragraph', 'workflow.txt', 'passed: demo'],
+  ['workflow-incomplete', 'did not report the step scan', 'workflow.log', 'completed'],
+  ['workflow-silent', 'did not report the step demo', 'workflow.log', 'demo loaded'],
   ['bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer'],
   ['google-play', 'Google Play services'],
   ['exited', 'exited'],
