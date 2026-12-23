@@ -58,20 +58,21 @@ public sealed partial class StudioWindow
     /// <summary>Puts the tool away when the marks are hidden.</summary>
     private void HideInkTool()
     {
-        if ( ActiveInkMode is { } mode && !State.AnnotationDisplay.Shown )
+        if ( !State.AnnotationDisplay.Shown )
         {
-            _ = InkInput.ToggleInkMode( mode );
+            PutInkToolAway();
         }
     }
 
     /// <summary>Escape puts the tool away before it leaves the clean screen, so the next one leaves it.</summary>
-    private void AttachInkKeys() => AddHandler( KeyDownEvent,
-        ( _, e ) =>
-        {
-            if ( e.Key != Key.Escape || ActiveInkMode is not { } mode )
-                return;
-            _ = InkInput.ToggleInkMode( mode );
-            e.Handled = true;
-        },
-        RoutingStrategies.Tunnel );
+    private void AttachInkKeys() => AddHandler( KeyDownEvent, ( _, e ) => e.Handled = e.Key == Key.Escape && PutInkToolAway(), RoutingStrategies.Tunnel );
+
+    /// <summary>Ends drawing and tells whether a tool was in use.</summary>
+    private bool PutInkToolAway()
+    {
+        if ( ActiveInkMode is not { } mode )
+            return false;
+        _ = InkInput.ToggleInkMode( mode );
+        return true;
+    }
 }

@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
         () => Buttons.Keep( () => CleanReadingBar.Create( CommandTitle, ( id, label, icon, checkable ) => IconCommand( id, label, icon, checkable: checkable ) ) ),
         () => EditorMaximized,
         ToggleEditorMaximized,
+        StartCommand,
         ( clean, message ) =>
         {
             ShowCommandToggle( ReadingNavigationCommands.Clean, clean );

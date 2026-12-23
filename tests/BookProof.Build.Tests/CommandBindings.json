@@ -586,6 +586,7 @@
     "RegisterCommands -> router.RegisterGroup(lambda)"
   ],
   "src/BookProof.Reading/ReadingNavigationCommands.cs": [
+    "Register -> router.Register(BreakAtPages)",
     "Register -> router.Register(Clean)",
     "Register -> router.Register(First)",
     "Register -> router.Register(Justify)",

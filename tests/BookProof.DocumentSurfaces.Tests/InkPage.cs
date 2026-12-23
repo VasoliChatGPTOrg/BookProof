@@ -5,7 +5,6 @@ using Avalonia.Input;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.UI.Diagnostics;
 using Vipl.BookProof.UI.Themes;
 using InkMode = Vipl.BookProof.DocumentSurfaces.DesignInkController.InkMode;
 
@@ -91,7 +90,7 @@ internal sealed class InkPage : IDisposable
             .Select( index => ( Text: Block( index ), Start: Document.Model.Blocks[ index ].TextContent.IndexOf( words, StringComparison.Ordinal ) ) )
             .Single( found => found.Start >= 0 );
         var box = text.TextLayout.HitTestTextRange( DesignTextSelection.DisplayOffset( text, start ), words.Length ).Single();
-        return box.Translate( ( Vector ) text.TranslatePoint( new( text.Padding.Left, text.Padding.Top ), Window )!.Value );
+        return box.Translate( text.TranslatePoint( new( text.Padding.Left, text.Padding.Top ), Window )!.Value );
     }
 
     /// <summary>The boxes around the lines of the strokes that the page shows, in the window and in the order they were drawn.</summary>

@@ -59,7 +59,7 @@ public sealed class ReadingFields( IReadingFieldHost host )
         RibbonFieldKind.InkColors => Row( [ .. InkBrushCommands.Colors.Select( color => Swatch( color.Id, color.Label(), Brush.Parse( color.Color ) ) ) ] ),
         RibbonFieldKind.InkWidth => ReadingNumberField( "InkWidthField",
             ReadingText.InkWidth,
-            "line-width",
+            InkBrushCommands.WidthIcon,
             ReadingInk.MinimumWidth,
             ReadingInk.MaximumWidth,
             InkBrushCommands.WidthStep,
@@ -127,7 +127,7 @@ public sealed class ReadingFields( IReadingFieldHost host )
         return field;
     }
 
-    /// <summary>The text columns of the continuous reading flow: automatic, or one to four (#434).</summary>
+    /// <summary>The text columns of the continuous reading flow: automatic, or a number of them (#434).</summary>
     private Control ReadingColumnsField()
     {
         ViewChoice<int>[] columns =
@@ -265,10 +265,19 @@ public sealed class ReadingFields( IReadingFieldHost host )
         Alignment = host.Preferences.Alignment == TextAlignment.Justify ? null : TextAlignment.Justify
     } );
 
-    /// <summary>The checked state of the reading and annotation toggles: justified text and the colors the next mark and the next stroke are made in.</summary>
+    public Task TogglePageBreaksAsync() => host.ChooseReadingAsync( host.Preferences with
+    {
+        BreakAtPages = !host.Preferences.BreakAtPages
+    } );
+
+    /// <summary>Why a printed page cannot begin a column: the reader chose one column.</summary>
+    public string? PageBreaksUnavailable() => host.Preferences.Columns is null ? ReadingText.ReadingBreaksNeedColumns : null;
+
+    /// <summary>The checked state of the reading and annotation toggles: how the text is set and the colors the next mark and the next stroke are made in.</summary>
     public void ShowReadingToggles()
     {
         host.ShowCommandToggle( ReadingNavigationCommands.Justify, host.Preferences.Alignment == TextAlignment.Justify );
+        host.ShowCommandToggle( ReadingNavigationCommands.BreakAtPages, host.Preferences.BreakAtPages );
         host.ShowCommandToggle( AnnotationDisplayCommands.Show, State.AnnotationDisplay.Shown );
         foreach ( var color in ReadingAnnotations.Colors )
         {
@@ -295,18 +304,6 @@ public sealed class ReadingFields( IReadingFieldHost host )
         }
     }
 
-    public bool ReadScreen( BookSide side, int direction )
-    {
-        if ( host.Scroll( side ) is not { } scroll )
-            return false;
-        if ( direction < 0 )
-        {
-            scroll.PageUp();
-        }
-        else
-        {
-            scroll.PageDown();
-        }
-        return true;
-    }
+    public ScreenTurn TurnScreen( BookSide side, int direction ) => host.Scroll( side ) is not { Content: DocumentFlowPanel flow } ? ScreenTurn.NotReading
+        : flow.TurnScreen( direction ) ? ScreenTurn.Turned : ScreenTurn.AtEnd;
 }

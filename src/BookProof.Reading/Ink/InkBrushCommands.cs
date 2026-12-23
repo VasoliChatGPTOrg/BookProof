@@ -7,6 +7,7 @@ public sealed class InkBrushCommands( InkBrushStore store, Func<InkTool> tool, A
 
     /// <summary>The step of the width fields, in pixels.</summary>
     public const decimal WidthStep = .5m;
+    public const string WidthIcon = "line-width";
 
     /// <summary>The colors that the ribbon offers. The settings take any other one.</summary>
     public static ImmutableArray<( string Id, Func<string> Label, string Color )> Colors { get; } =

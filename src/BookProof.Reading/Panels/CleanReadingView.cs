@@ -1,5 +1,8 @@
+using Avalonia;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.Reading;
 
@@ -9,10 +12,10 @@ public sealed record ReadingChrome( Grid Shell, Control Ribbon, Control Status, 
 /// <summary>
 /// Clean screen for reading (#434): the book alone, without the ribbon, panels, tools, document tabs, pane headers or status bar. Moving the pointer to the
 /// top edge reveals the ribbon until the pointer leaves it again, and Escape or the same command restores the workspace as it
-/// was. Nothing about the book, the drafts or the reading position changes.
+/// was. The page keys turn the screens wherever the focus is. Nothing about the book, the drafts or the reading position changes.
 /// </summary>
 public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, Func<Control> createBar, Func<bool> maximized, Action toggleMaximized,
-    Action<bool, string> changed )
+    Action<string> run, Action<bool, string> changed )
 {
     /// <summary>The height of the band at the window's top edge that reveals the ribbon in clean screen.</summary>
     private const double CleanRevealBand = 6;
@@ -33,14 +36,27 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
         root.AddHandler( InputElement.KeyDownEvent,
             ( _, e ) =>
             {
-                if ( e.Key != Key.Escape || !Active )
-                    return;
-                Show( false );
+                switch ( e.Key )
+                {
+                    case Key.Escape when Active:
+                        Show( false );
+                        break;
+                    case Key.PageUp or Key.PageDown when Active && e.KeyModifiers == KeyModifiers.None && IsForBook( e.Source ):
+                        run( e.Key == Key.PageUp ? ReadingNavigationCommands.ScreenBack : ReadingNavigationCommands.ScreenForward );
+                        break;
+                    default:
+                        return;
+                }
+
                 e.Handled = true;
             },
             RoutingStrategies.Tunnel );
         root.AddHandler( InputElement.PointerMovedEvent, ( _, e ) => RevealCleanRibbon( e.GetPosition( root ).Y ), RoutingStrategies.Tunnel, true );
     }
+
+    /// <summary>Whether a key is meant for the pages: nothing has the focus, or a paragraph or the bar has it, but not Code or what stands in front of the book.</summary>
+    private bool IsForBook( object? focused ) => ReferenceEquals( focused, root ) ||
+        focused is Visual visual && ( _bar.Value.IsVisualAncestorOf( visual ) || visual.FindAncestorOfType<DocumentFlowPanel>( true ) is not null );
 
     public void Show( bool clean )
     {

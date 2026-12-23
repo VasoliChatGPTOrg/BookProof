@@ -21,9 +21,8 @@ public static class InkEraser
     {
         var ( stroke, frame, scale ) = ink;
         var previous = stroke.Points[ 0 ].In( frame );
-        foreach ( var point in stroke.Points )
+        foreach ( var next in stroke.Points.Select( point => point.In( frame ) ) )
         {
-            var next = point.In( frame );
             if ( Distance( previous, next, from, to ) <= reach + stroke.Width * scale / 2 )
                 return true;
             previous = next;

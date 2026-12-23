@@ -8,8 +8,14 @@ public sealed partial class StudioWindow
     {
         ReadingNavigationCommands navigation = new( () => _closed ? null : Session, UiText.Lookup );
         navigation.Register( _commandRouter,
-            new( ReadingControls.ToggleJustificationAsync, location => OpenExplorerLocationAsync( location ),
-                ReadingControls.ScrollToBoundary, ReadingControls.ReadScreen, message => GlobalStatus.Text = message, () => CleanView.Show( !CleanReading ) ) );
+            new( ReadingControls.ToggleJustificationAsync,
+                ReadingControls.TogglePageBreaksAsync,
+                ReadingControls.PageBreaksUnavailable,
+                location => OpenExplorerLocationAsync( location ),
+                ReadingControls.ScrollToBoundary,
+                ReadingControls.TurnScreen,
+                message => GlobalStatus.Text = message,
+                () => CleanView.Show( !CleanReading ) ) );
     }
 
     private sealed class ReadingFieldHost( StudioWindow window ) : FeatureHost( window ), IReadingFieldHost

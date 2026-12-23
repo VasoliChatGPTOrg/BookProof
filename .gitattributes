@@ -1,4 +1,0 @@
-# Keep the exact NuGet package documents identical in Linux and Windows checkouts (#663).
-/LICENSE text eol=lf
-/THIRD-PARTY-NOTICES.md text eol=lf
-/build/module-package/README.md text eol=lf

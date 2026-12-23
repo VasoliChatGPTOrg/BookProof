@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Media;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentSurfaces.Localization;
 using Xunit;
 using static Vipl.BookProof.View.TestFixtures.FingerGestures;

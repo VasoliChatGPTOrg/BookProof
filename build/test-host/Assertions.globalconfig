@@ -1,6 +1,0 @@
-is_global = true
-
-# #670. Report the same xUnit assertion diagnostics as InspectCode during local builds.
-dotnet_diagnostic.xUnit2022.severity = warning
-dotnet_diagnostic.xUnit2024.severity = warning
-dotnet_diagnostic.xUnit2025.severity = warning

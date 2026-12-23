@@ -55,6 +55,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - A page that still glided after a swipe moved on under a pen that began to write.
 - *Limits.* A stroke whose text was changed is kept and listed, but not drawn over other words; it is there again when the text is. A scanned or PDF page has no
   text blocks that ink could belong to ("Store ink relative to semantic block/range"), so the tools are for Design.
+- **Checked here.** All 901 checks of the graphical suite: 890 passed, 10 need the private corpus, and one found that the new icon for the width was not named
+  where the check looks for placed icons. It is named now, and the check passes. The 17 approved captures are unchanged. The phone and tablet suite (45), the
+  four reduced editions, the 69 module suites and the inspection of the nine changed modules pass.
 
 ## 2026-12-23 — a word that is clicked while reading opens the dictionary beside it (#440)
 

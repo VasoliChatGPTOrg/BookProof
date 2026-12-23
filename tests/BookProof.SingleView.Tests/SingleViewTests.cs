@@ -94,11 +94,12 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "module-style-inventory", 1280, 800 ) ]
     public void ModulePane( string pane, int width, int height ) => _suite.ModulePane( pane, width, height );
 
+    /// <summary>An upright phone, a phone on its side and a tablet.</summary>
+    public static TheoryData<int, int> SmallScreens => [ ( 390, 844 ), ( 844, 390 ), ( 1280, 800 ) ];
+
     // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
     [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]
-    [ InlineData( 390, 844 ) ]
-    [ InlineData( 844, 390 ) ]
-    [ InlineData( 1280, 800 ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
     public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
 
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
@@ -160,6 +161,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "phone", 390, 844 ) ]
     [ InlineData( "tablet", 1280, 800 ) ]
     public void InkByTouch( string name, int width, int height ) => _suite.InkByTouch( name, width, height );
+
+    // Issue #434 ("Clean mode hides chrome", "no clipping", "tablet/phone", "keyboard/touch") and #414 ("transient toolbar with pen/note/navigation and clear exit").
+    [ AvaloniaTheory( DisplayName = "A finger turns the screens of the book, which show every line whole and lead back to its beginning" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void ScreensByTouch( int width, int height ) => _suite.ScreensByTouch( width, height );
 
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]

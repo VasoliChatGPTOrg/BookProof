@@ -82,8 +82,8 @@ public sealed class ReadingSettingsDialog : DialogView
             form );
         return;
 
-        // The columns are chosen in the Reading ribbon (#434); the dialog keeps them.
-        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment(), value.Columns );
+        // The columns and their breaks are chosen in the Reading ribbon (#434); the dialog keeps them.
+        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment(), value.Columns, value.BreakAtPages );
 
         void AddRow( string label, Control field, Control? state = null )
         {

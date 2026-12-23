@@ -1,4 +1,3 @@
-using Avalonia;
 using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.Reading;

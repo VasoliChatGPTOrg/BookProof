@@ -38,16 +38,17 @@ internal static class InkPlacement
     {
         if ( Shown( host ) is not { } shown )
             return null;
-        var box = new Rect( shown.Bounds.Size );
-        if ( shown is SelectableTextBlock text && place is not null )
-        {
-            var ( size, anchor ) = ( text.FontSize, Anchor( text, place.TextOffset, place.Edge ) );
-            box = new( anchor.X - place.X * size, anchor.Y - place.Y * size, place.Width * size, place.Height * size );
-        }
-
+        var box = shown is SelectableTextBlock text && place is not null ? BoxIn( text, place ) : new( shown.Bounds.Size );
         return box is { Width: > 0, Height: > 0 } && shown.TranslatePoint( box.TopLeft, page ) is { } start && shown.TranslatePoint( box.BottomRight, page ) is { } end
             ? new( start, end )
             : null;
+    }
+
+    /// <summary>The box of ink that has a place in the text, in the coordinates of the text.</summary>
+    private static Rect BoxIn( SelectableTextBlock text, InkPlace place )
+    {
+        var ( size, anchor ) = ( text.FontSize, Anchor( text, place.TextOffset, place.Edge ) );
+        return new( anchor.X - place.X * size, anchor.Y - place.Y * size, place.Width * size, place.Height * size );
     }
 
     /// <summary>The start of a character on its baseline, or the edge of the block at the height of that baseline.</summary>

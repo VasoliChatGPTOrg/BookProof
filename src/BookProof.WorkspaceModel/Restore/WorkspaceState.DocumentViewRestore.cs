@@ -54,6 +54,9 @@ public sealed partial class WorkspaceState
         }
 
         internal ReadingPosition? Reading( ReadingPosition? reading ) => reading?.Location is { } location
-            ? new( Location( location )!, Finite( reading.Fraction, 0, 1, 0 ) ) : null;
+            ? new( Location( location )!, Finite( reading.Fraction, 0, 1, 0 ) )
+            {
+                OffBand = reading.OffBand
+            } : null;
     }
 }
