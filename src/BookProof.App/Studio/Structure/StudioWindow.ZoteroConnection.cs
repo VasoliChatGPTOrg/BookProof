@@ -57,12 +57,10 @@ public sealed partial class StudioWindow
         var result = updateMetadata
             ? new ZoteroMetadataRefreshWorkflow( providers, Current, refresh => _runtime.ZoteroDialogs.UpdateRecordsAsync( this, refresh ) ).RunAsync( work.Token )
             : new ZoteroLibraryWorkflow( providers, Current, ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) ).RunAsync( work.Token );
-        if ( await result is { } message )
-        {
-            UpdateContentCommands();
-            GlobalStatus.Text = message;
-        }
-
+        if ( await result is not { } message )
+            return;
+        UpdateContentCommands();
+        GlobalStatus.Text = message;
         return;
 
         EditingSession? Current() => work.IsCurrent && !_closed ? Session : null;
