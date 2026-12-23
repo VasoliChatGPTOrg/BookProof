@@ -39,7 +39,8 @@ public sealed class InterfaceCatalogTests : IDisposable
             Assert.Empty( catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ) ) );
             Assert.DoesNotContain( catalogs.SelectMany( catalog => CatalogRules.Problems( catalog, locale ) ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
         }
-        Assert.Equal( catalogs.Sum( catalog => catalog.English().Count( entry => entry.Value.Length > 0 ) ), catalogs.Sum( catalog => CatalogRules.Missing( catalog, Polish ).Length ) );
+        Assert.Equal( catalogs.Sum( catalog => catalog.English().Count( entry => entry.Value.Length > 0 ) ),
+            catalogs.Sum( catalog => CatalogRules.Missing( catalog, Polish ).Length ) );
     }
 
     // #521: "Preserve named/positional placeholders ... and newline semantics" on the way to a translator and back, and

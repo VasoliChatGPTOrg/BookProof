@@ -14,7 +14,7 @@ var language = args is [ "--language", var tag, .. ] ? InterfaceLocales.Find( ta
 
 if ( language != InterfaceLocales.English )
 {
-    args = args[ 2.. ];
+    args = args[ 2 .. ];
 }
 
 return args switch

@@ -13,6 +13,9 @@ public sealed partial class ShellChecks
         return ( dialog, Find<ListBox>( dialog, "InterfaceLanguages" ), Find<TextBox>( dialog, "InterfaceLanguageSearch" ), command );
     }
 
+    /// <summary>The caption of the first ribbon page, which the interface language gives.</summary>
+    private static string HomeCaption( StudioWindow studio ) => ( string ) studio.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+
     private static string[] ListedLanguages( ListBox list ) =>
         [ .. list.Items.OfType<ListBoxItem>().Select( item => AutomationProperties.GetName( item )! ) ];
 
@@ -41,7 +44,18 @@ public sealed partial class ShellChecks
         Assert.Equal( [ "English, English", "Italiano, " + ControlsText.Format( ShellText.InterfaceLanguageAliasNote, "Italian", "Latina vulgaris" ), "Latina vulgaris, Vulgar Latin",
             "Srpski (latinica), Serbian (Latin)", "Српски (ћирилица), Serbian (Cyrillic)", "עברית, Modern Hebrew" ], all.Skip( 1 ) );
         Assert.StartsWith( "System (", all[ 0 ], StringComparison.Ordinal );
-        foreach ( var ( text, expected ) in new[] { ( "ćirilica", 0 ), ( "ЋИРИЛИЦА", 1 ), ( "serbian", 2 ), ( "עבר", 1 ), ( "hebrew", 1 ), ( "vulg", 1 ), ( "it", 1 ), ( "deutsch", 0 ), ( " ", 7 ) } )
+        foreach ( var ( text, expected ) in new[]
+        {
+            ( "ćirilica", 0 ),
+            ( "ЋИРИЛИЦА", 1 ),
+            ( "serbian", 2 ),
+            ( "עבר", 1 ),
+            ( "hebrew", 1 ),
+            ( "vulg", 1 ),
+            ( "it", 1 ),
+            ( "deutsch", 0 ),
+            ( " ", 7 )
+        } )
         {
             search.Text = text;
             Dispatcher.UIThread.RunJobs();
@@ -75,7 +89,10 @@ public sealed partial class ShellChecks
             Assert.Equal( FlowDirection.RightToLeft, translated.Ribbon.FlowDirection );
             LanguageCaptures.Add( translated, "rtl-" + mode );
         }
-        foreach ( var ( icon, direction ) in new[] { ( "undo", FlowDirection.RightToLeft ), ( "bold", FlowDirection.LeftToRight ), ( "align-left", FlowDirection.LeftToRight ) } )
+        foreach ( var ( icon, direction ) in new[]
+        {
+            ( "undo", FlowDirection.RightToLeft ), ( "bold", FlowDirection.LeftToRight ), ( "align-left", FlowDirection.LeftToRight )
+        } )
         {
             var glyph = StudioControls.Glyph( icon );
             var host = new Decorator
@@ -102,9 +119,8 @@ public sealed partial class ShellChecks
         var ( studio, _ ) = StudioWithRevisionDraft();
         var ( path, bytes ) = ( studio.UiLanguage.SettingsPath, Snapshot( studio.Session.Project.After! ) );
         var translated = ChooseLanguage( studio, "Italiano" );
-        var home = ( string ) translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
         var english = EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture )!;
-        Assert.Equal( PseudoLanguage.Translate( english, "la-VULGAR" ), home );
+        Assert.Equal( PseudoLanguage.Translate( english, "la-VULGAR" ), HomeCaption( translated ) );
         Assert.Equal( "\"la-x-vulgar\"", File.ReadAllText( path ) );
         Assert.True( Preserved( translated.Session.Project.After!, bytes ), "The interface language changed the book" );
         Execute( translated, "mode-edit" );

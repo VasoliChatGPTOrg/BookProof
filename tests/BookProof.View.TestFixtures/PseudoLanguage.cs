@@ -101,11 +101,13 @@ public static partial class PseudoLanguage
     {
         var translated = new MemoryStream();
         using ( var writer = new ResourceWriter( translated ) )
-        using ( var reader = new ResourceReader( english ) )
         {
-            foreach ( DictionaryEntry entry in reader )
+            using ( var reader = new ResourceReader( english ) )
             {
-                writer.AddResource( ( string ) entry.Key, Translate( ( string ) entry.Value!, culture ) );
+                foreach ( DictionaryEntry entry in reader )
+                {
+                    writer.AddResource( ( string ) entry.Key, Translate( ( string ) entry.Value!, culture ) );
+                }
             }
         }
         return translated.ToArray();

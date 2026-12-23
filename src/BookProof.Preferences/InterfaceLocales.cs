@@ -151,7 +151,10 @@ public static class InterfaceLocales
         {
             // Traditional Chinese is no registered language, so it must not go on to zh, which is zh-Hans.
             if ( TraditionalChinese.Contains( name ) )
+            {
                 yield break;
+            }
+
             // Serbian without a script is Cyrillic, and Latin in Montenegro, as the Unicode CLDR states for every system.
             if ( name.Equals( SerbianTag, StringComparison.OrdinalIgnoreCase ) )
             {

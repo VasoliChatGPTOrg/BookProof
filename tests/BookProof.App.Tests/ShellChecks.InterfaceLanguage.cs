@@ -188,7 +188,7 @@ public sealed partial class ShellChecks
             var setting = studio.UiLanguage;
             var ( session, draft ) = ( studio.Session, buffer.Draft );
             var translated = HandOver( studio, "interface-language-serbian-cyrillic" );
-            var home = ( string ) translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+            var home = HomeCaption( translated );
             Assert.True( setting.Saved == InterfaceLanguage.SerbianCyrillic && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianCyrillicTag
                 && home == EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
                 "The open workspace did not switch to Serbian Cyrillic: " + home );

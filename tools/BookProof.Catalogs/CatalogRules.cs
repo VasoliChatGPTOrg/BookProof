@@ -43,11 +43,15 @@ public static partial class CatalogRules
         foreach ( var ( key, text ) in entries )
         {
             if ( Problem( english.GetValueOrDefault( key ), text, locale ) is { } problem )
+            {
                 yield return $"{catalog.Name}.{key} {problem}";
+            }
         }
         var copied = entries.Count( entry => english.GetValueOrDefault( entry.Key ) == entry.Value );
         if ( locale != InterfaceLocales.English && entries.Length >= SmallCatalog && copied > entries.Length * CopiedLimit )
+        {
             yield return $"{catalog.Name} repeats English in {copied} of {entries.Length} entries";
+        }
     }
 
     /// <summary>What is wrong with one translation, or null.</summary>
