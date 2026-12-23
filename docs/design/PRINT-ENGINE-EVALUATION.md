@@ -7,6 +7,9 @@ assumption. This document is the evidence for the owner's choice. It adds no dep
 the prototypes were throwaway programs outside the repository. Measured on 2026-12-04 with the .NET 11.0.100 SDK and
 the library versions the product already pins.
 
+**Outcome:** the owner chose a fork of PeachPDF. What the print does today, and its limits, are in
+[PRINT-CAPABILITIES.md](PRINT-CAPABILITIES.md); the text below is the evaluation as it was written.
+
 ## Recommendation
 
 Build the engine in BookProof (a `Vipl.BookProof.Print` typesetting module, independent of the UI) on parts the
