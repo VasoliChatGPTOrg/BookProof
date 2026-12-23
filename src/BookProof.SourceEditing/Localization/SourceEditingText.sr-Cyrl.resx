@@ -443,9 +443,6 @@
   <data name="LanguageEditCanceled" xml:space="preserve">
     <value>Измена језика је отказана.</value>
   </data>
-  <data name="LanguageElementTarget" xml:space="preserve">
-    <value>Елемент &lt;{0}&gt;</value>
-  </data>
   <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
     <value>Циљ језика се променио; изаберите тренутни циљ и покушајте поново.</value>
   </data>
