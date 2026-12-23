@@ -79,7 +79,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
         if ( host.Closed || session.Project.After is not { } book )
             return null;
         ImmutableArray<string> documents = [ .. book.AllDocuments.Select( document => document.Path ) ];
-        var name = stage?.Name ?? ControlsText.Format( ControlsText.NumberedName, AutomationPanel.AutomationKindTitle( kind ), stageCount + 1 );
+        var name = stage?.Name ?? ControlsText.Format( ControlsText.NumberedName, AutomationCommands.StageTitle( kind ), stageCount + 1 );
         return kind switch
         {
             AutomationStageKind.Css => await host.CssRulesAsync( new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, files,

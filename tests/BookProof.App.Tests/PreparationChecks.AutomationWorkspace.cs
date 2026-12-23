@@ -216,7 +216,7 @@ public sealed partial class PreparationChecks
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
-        string[] names = [ UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
+        string[] names = [ UiText.Format( ControlsText.NumberedName, ControlsText.Text, 1 ), UiText.Format( ControlsText.NumberedName, ControlsText.Text, 2 ) ];
         Assert.True( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The stage editors did not keep two stages, or they changed the book" );
@@ -252,7 +252,7 @@ public sealed partial class PreparationChecks
         ClickNamed( studio, "StudioAutomationUp" );
         ClickNamed( studio, "StudioAutomationToggle" );
         Assert.True( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
-            && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
+            && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], ControlsText.Text, 1 )
             && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
             "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
 

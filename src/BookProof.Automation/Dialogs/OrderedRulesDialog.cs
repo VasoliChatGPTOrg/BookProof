@@ -202,15 +202,16 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         {
             yield break;
         }
-        ( AutomationStageKind Kind, string Name, string Label )[] kinds =
+        ( AutomationStageKind Kind, string Name )[] kinds =
                 [
-                    ( AutomationStageKind.Text, "TransformRuleKindText", AutomationText.AutomationKindText ),
-                    ( AutomationStageKind.Css, "TransformRuleKindCss", AutomationText.AutomationKindCss ),
-                    ( AutomationStageKind.Html, "TransformRuleKindHtml", AutomationText.AutomationKindHtml )
+                    ( AutomationStageKind.Text, "TransformRuleKindText" ),
+                    ( AutomationStageKind.Css, "TransformRuleKindCss" ),
+                    ( AutomationStageKind.Html, "TransformRuleKindHtml" )
                 ];
         var strip = new WrapPanel();
-        foreach ( var ( kind, name, label ) in kinds )
+        foreach ( var ( kind, name ) in kinds )
         {
+            var label = AutomationCommands.StageTitle( kind );
             var tab = Forms.Register( name, new ToggleButton
             {
                 Content = label,

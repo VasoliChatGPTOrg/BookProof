@@ -59,7 +59,7 @@ public sealed class MoveElementsDialog : DialogView
         _source.TextChanged += ( _, _ ) => Invalidate();
         _destination.TextChanged += ( _, _ ) => Invalidate();
         _position.SelectionChanged += ( _, _ ) => Invalidate();
-        var preview = Forms.ActionButton( "MovePreviewRun", AutomationText.MovePreviewRun, () => _ = PreviewAsync() );
+        var preview = Forms.ActionButton( "MovePreviewRun", ControlsText.Preview, () => _ = PreviewAsync() );
         Content = Forms.PreviewForm(
             [
                 DialogTitle( ControlsText.MoveElements ),
