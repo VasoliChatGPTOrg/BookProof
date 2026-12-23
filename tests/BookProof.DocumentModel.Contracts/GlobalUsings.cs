@@ -1,7 +1,5 @@
-global using System.Collections.Immutable;
 global using System.Text;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Markup;
-global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.Projection;
 global using Vipl.BookProof.BookModel;

@@ -347,10 +347,10 @@ public abstract partial class GuiSuite
     /// </summary>
     private protected static void DoubleClickAt( Window window, Point point )
     {
-        const int MostPresses = 12;
+        const int mostPresses = 12;
         var counted = 0;
         window.AddHandler( InputElement.PointerPressedEvent, Count, RoutingStrategies.Tunnel );
-        for ( var press = 0; press < MostPresses && counted < 2; press ++ )
+        for ( var press = 0; press < mostPresses && counted < 2; press ++ )
         {
             window.MouseDown( point, MouseButton.Left );
             window.MouseUp( point, MouseButton.Left );

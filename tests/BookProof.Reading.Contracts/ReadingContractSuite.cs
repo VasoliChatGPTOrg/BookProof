@@ -19,7 +19,7 @@ using Vipl.BookProof.UI.Localization;
 
 namespace Vipl.BookProof.Reading.Contracts;
 
-internal sealed class ReadingContractSuite : BookFixtureSuite
+internal abstract class ReadingContractSuite : BookFixtureSuite
 {
     private static ServiceProvider OpenReader( EditionText text )
     {

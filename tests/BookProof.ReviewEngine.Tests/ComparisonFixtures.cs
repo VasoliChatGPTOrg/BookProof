@@ -1,9 +1,7 @@
-using Vipl.BookProof.TestFixtures;
-
 namespace Vipl.BookProof.ReviewEngine.Tests;
 
 // #656. Shared only by suites that exercise comparison and review commands.
-public abstract class ComparisonFixtures : BookFixtureSuite
+public abstract class ComparisonFixtures : Vipl.BookProof.TestFixtures.BookFixtureSuite
 {
     public static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 

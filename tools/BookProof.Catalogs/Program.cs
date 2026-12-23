@@ -77,7 +77,8 @@ int Export( InterfaceLocale locale, string file )
 
 int Import( InterfaceLocale locale, string file )
 {
-    Console.WriteLine( $"{CatalogExchange.Import( InterfaceCatalog.All( source ), locale, File.ReadAllText( file ) )} entries written" );
+    var written = CatalogExchange.Import( InterfaceCatalog.All( source ), locale, File.ReadAllText( file ) );
+    Console.WriteLine( "{0} entries written", written );
     return 0;
 }
 
