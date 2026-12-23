@@ -22,10 +22,10 @@ internal sealed partial class SingleViewSuite
 
     internal void PackagedWorkflowFailure() => InScratch( directory =>
     {
-        var report = Path.Combine( Path.GetTempPath(), Workflow.ReportName );
-        File.Delete( report );
+        var file = Path.Combine( Path.GetTempPath(), Workflow.ReportName );
+        File.Delete( file );
         var ( view, _, studio ) = Open( 390, 844, true );
-        Assert.False( File.Exists( report ), "The demo alone started the packaged workflow" );
+        Assert.False( File.Exists( file ), "The demo alone started the packaged workflow" );
         var lines = new List<string>();
         var run = new Workflow( studio, Path.Combine( directory, "missing" ), lines.Add ).RunAsync();
         Await( run );
