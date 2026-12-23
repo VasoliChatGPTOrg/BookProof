@@ -1156,7 +1156,7 @@ FindingsText.ValidationFamilyMarkup	Balisage
 FindingsText.ValidationFamilyNotes	Notes
 FindingsText.ValidationFamilyOriginalAudit	Audit de l’Original
 FindingsText.ValidationFamilyOther	Autres
-FindingsText.ValidationFamilyPackage	Package
+FindingsText.ValidationFamilyPackage	Paquet
 FindingsText.ValidationFamilyPages	Pages
 FindingsText.ValidationInvalidDraftsSuffix	 · Brouillons non validés (en attente : {0}, non valides : {1})
 FindingsText.ValidationNoRevision	Validation : aucune Révision
@@ -4016,7 +4016,7 @@ RibbonText.RibbonSpineOrder	Ordre de lecture
 RibbonText.RibbonBookLanguage	Langue du livre
 RibbonText.RibbonCover	Couverture
 RibbonText.RibbonIdentifiers	Identifiants
-RibbonText.RibbonPackage	Package
+RibbonText.RibbonPackage	Paquet
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
 RibbonText.RibbonJson	JSON
