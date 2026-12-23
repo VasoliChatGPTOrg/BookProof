@@ -57,7 +57,11 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `RibbonTests`, `CommandContractSuite` and the check of duplicate placements name the two surfaces that are left and the group. Their other
   assertions stay. The dictionary files of the checks and the clicks on Design text moved to shared helpers.
 - **Module graph.** Lexicon references WorkspaceModel directly for its page of the ribbon. The generated matrix stays the same.
-- **Checks, all local.** @CHECKS440@
+- **Checks, all local.** Release build of the solution with 0 messages. The 69 module suites and contracts (2,919 cases, where only
+  `MainPushAndExplicitDispatchEnableIntegration` fails, which also fails on the base and is corrected on main), and after the last corrections those of
+  the corrected modules again. The GUI suite in its three parts: 884 passed, 10 skipped without the Kant corpus. 17 of 17 approved pictures. The
+  single-view suite (43) and the editions without Publishing, Lexicon, References and Zotero. Style, clones, catalogs, the command matrix and the 238
+  policy checks. InspectCode on the changed files and with the solution-wide rules for the 12 changed projects with 0 findings.
 - **Open.** A person approves the look of the popup and of the group on the ribbon (`dictionary-popup-*` in light, dark, graphite and warmlight). A real
   finger and the keyboard of a device were not available here.
 
@@ -175,7 +179,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   Text in the text boxes of a dialog without a scroll area stands about 3 px high on the desktop (#431).
 - **Checks, all local, on the final tree of this stack.** The single-view suite with its touch, keyboard and form factor checks (40), the GUI suite
   (878 passed, 10 skipped without the Kant corpus), 579 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode
-  with the solution-wide rules for the changed modules (no finding).
+  with the solution-wide rules for the changed modules (no finding). On a busy machine the first move of a simulated swipe once came later than the
+  platform's time for a hold, and the swipe selected a word. The helper says now that such a finger is not held, so the check does not depend on the clock.
 - **Not verified here.** A real finger, the keyboard of a device and its animation. The container has no Android SDK, and an iPhone needs a hosted Mac.
 
 ## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)

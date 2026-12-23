@@ -45,7 +45,28 @@ public static class FingerGestures
         void Notice( object? sender, TappedEventArgs e ) => taken = true;
     }
 
-    public static void Slide( Window window, Point from, Vector by, int moves = SlowMoves ) => Slide( window, window.TouchBegin( from ), from, by, moves );
+    /// <summary>
+    /// Moves a finger that touches the window. Such a finger moves at once and is never held, so the platform's clock starts no hold here when a busy machine
+    /// reports the first move late.
+    /// </summary>
+    public static void Slide( Window window, Point from, Vector by, int moves = SlowMoves )
+    {
+        InputElement? touched = null;
+        window.AddHandler( InputElement.PointerPressedEvent, Touch, RoutingStrategies.Tunnel );
+        var finger = window.TouchBegin( from );
+        window.RemoveHandler( InputElement.PointerPressedEvent, Touch );
+        Slide( window, finger, from, by, moves );
+        touched?.ClearValue( InputElement.IsHoldingEnabledProperty );
+        return;
+
+        void Touch( object? sender, PointerPressedEventArgs e )
+        {
+            if ( e.Source is not InputElement source || !InputElement.GetIsHoldingEnabled( source ) )
+                return;
+            touched = source;
+            InputElement.SetIsHoldingEnabled( source, false );
+        }
+    }
 
     private static void Slide( Window window, IHeadlessTouchPointer finger, Point from, Vector by, int moves )
     {
