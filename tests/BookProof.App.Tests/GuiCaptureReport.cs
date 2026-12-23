@@ -5,7 +5,6 @@ using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.UI.Themes;
 using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
@@ -234,8 +233,8 @@ internal sealed class GuiCaptureReport
     /// Issue #399, section 4 ("unintended empty icon cells"): a command without any content, or an icon whose geometry draws nothing.
     /// </summary>
     private static bool ShowsNothing( Control control ) => control.TemplatedParent is null && ( control is Button { Content: null or "" }
-        || IsInteractive( control ) && control.GetVisualDescendants().OfType<IconPath>().Any( icon => icon.Classes.Contains( StudioClasses.Icon )
-            && icon.IsEffectivelyVisible && icon.Data is not { Bounds: { Width: > 0 } or { Height: > 0 } } ) );
+        || IsInteractive( control ) && control.GetVisualDescendants().OfType<IconPath>().Any( icon =>
+            icon is { IsEffectivelyVisible: true, Data: not { Bounds: { Width: > 0 } or { Height: > 0 } } } && icon.Classes.Contains( StudioClasses.Icon ) ) );
 
     private static string Label( Control control ) => control.GetType().Name + " " + ( Identity( control ) ?? Text( control ) );
 

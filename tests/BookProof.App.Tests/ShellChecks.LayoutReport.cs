@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using SkiaSharp;
+using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -86,7 +87,7 @@ public sealed partial class ShellChecks
         var second = Command( "Undo", defect == "empty command" ? null : StudioControls.Glyph( "undo" ) );
         if ( defect == "missing icon" )
         {
-            ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) second.Content! ).Child! ).Data = null;
+            ( ( IconPath ) ( ( Viewbox ) second.Content! ).Child! ).Data = null;
         }
 
         var note = StudioControls.Text( "Saved" );
@@ -102,7 +103,7 @@ public sealed partial class ShellChecks
                 Width = 150
             }
         };
-        Panel toolbar = defect == "layers" ? new Panel() : new Grid
+        var toolbar = defect == "layers" ? new Panel() : new Grid
         {
             ColumnDefinitions = new( "40,40,200,*" )
         };

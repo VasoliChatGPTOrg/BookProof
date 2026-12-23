@@ -70,12 +70,12 @@ public sealed partial class ShellChecks
     /// <summary>The pixels of the control with its surroundings, because a focus ring is drawn outside the control.</summary>
     private static byte[] Look( Control sample )
     {
-        const int Ring = 4;
+        const int ring = 4;
         var window = ( Window ) TopLevel.GetTopLevel( sample )!;
         var pixels = RenderPixels( window, 1, out var stride );
         var origin = sample.TranslatePoint( default, window )!.Value;
-        var ( left, top ) = ( ( int ) origin.X - Ring, ( int ) origin.Y - Ring );
-        var ( width, height ) = ( ( int ) sample.Bounds.Width + 2 * Ring, ( int ) sample.Bounds.Height + 2 * Ring );
+        var ( left, top ) = ( ( int ) origin.X - ring, ( int ) origin.Y - ring );
+        var ( width, height ) = ( ( int ) sample.Bounds.Width + 2 * ring, ( int ) sample.Bounds.Height + 2 * ring );
         return [ .. Enumerable.Range( top, height ).SelectMany( row => pixels.AsSpan( row * stride + left * BytesPerPixel, width * BytesPerPixel ).ToArray() ) ];
     }
 
