@@ -88,7 +88,9 @@ public sealed class InterfaceCatalogTests : IDisposable
 
         // The first list is stale now; a later one completes the language without touching what is there.
         Assert.Throws<InvalidDataException>( () => CatalogExchange.Import( catalogs, Hebrew, list[ 0 ] + "\n1\tסגור" ) );
-        CatalogExchange.Import( catalogs, Hebrew, CatalogExchange.Export( catalogs, Hebrew ).Split( '\n' )[ 0 ] + "\n1\tסגור" );
+        // #675. The CLI count covers only this batch, including a header-only answer after completion.
+        Assert.Equal( 1, CatalogExchange.Import( catalogs, Hebrew, CatalogExchange.Export( catalogs, Hebrew ).Split( '\n' )[ 0 ] + "\n1\tסגור" ) );
+        Assert.Equal( 0, CatalogExchange.Import( catalogs, Hebrew, CatalogExchange.Export( catalogs, Hebrew ) ) );
         Assert.Equal( "סגור", Assert.Single( catalogs[ 1 ].Entries( Hebrew ) ).Value );
         Assert.Equal( one, catalogs[ 0 ].Entries( Hebrew ).ToDictionary() );
     }
