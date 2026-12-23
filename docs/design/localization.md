@@ -239,10 +239,38 @@ CatalogTests and InterfaceCatalogTests hold every culture to the same rules, wit
   Cyrillic) is checked through its source.
 - **Registered.** Every culture on disk is the catalog culture of a registered language. Neither Serbian culture may be removed.
 
-MSBuild takes a resource for a satellite only when it knows the culture. It does not know Egyptian Arabic, Wu, the four Latins
-and 17 more of the registered languages, and would embed their text in the main assembly. `build/InterfaceCatalogs.targets`
-states the culture for every catalog, so these languages need it. A package also lists its satellites under `assets` in
-`build/modules.json`.
+### First step for a language that MSBuild does not know
+
+MSBuild makes a satellite only of a culture it knows, and embeds any other text in the main assembly without a warning. It
+does not know 23 of the registered catalog cultures: `arz`, `pnb-Arab`, `wuu`, `grc`, `la-CLASSIC`, `la-ECCLES`,
+`la-NEOLATIN`, `la-VULGAR`, `pi`, `lzh`, `bo-CLASSIC`, `hbo`, `syc`, `arc`, `cu`, `cop`, `akk`, `sux`, `ae`, `pmh`, `io`,
+`jbo` and `tlh`. No shipped language needs this, so the build is unchanged. Before the first of them ships, every project with
+catalogs has to import this target, after which the name of a catalog states its culture:
+
+```xml
+<Project>
+  <Target Name="AssignCatalogCultures" BeforeTargets="AssignTargetPaths;SplitResourcesByCulture">
+    <PropertyGroup>
+      <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
+    </PropertyGroup>
+    <ItemGroup>
+      <_CatalogSatellite Include="@(EmbeddedResource)" Condition="'%(Extension)' == '.resx'" CatalogCulture="$([System.IO.Path]::GetExtension('%(Filename)').TrimStart('.'))" />
+      <_CatalogSatellite Remove="@(_CatalogSatellite)" Condition="'%(CatalogCulture)' == ''" />
+      <_CatalogSatellite Update="@(_CatalogSatellite)">
+        <Culture>%(CatalogCulture)</Culture>
+        <WithCulture>true</WithCulture>
+        <ManifestResourceName>$(RootNamespace).$([System.String]::Copy('%(RelativeDir)').Replace('/', '.').Replace('\', '.'))%(Filename)</ManifestResourceName>
+      </_CatalogSatellite>
+      <EmbeddedResource Remove="@(_CatalogSatellite)" />
+      <EmbeddedResource Include="@(_CatalogSatellite)" />
+    </ItemGroup>
+  </Target>
+</Project>
+```
+
+Measured on 2026-12-23 with SDK 11.0.100 and two temporary catalogs in `BookProof.Modules` (`la-CLASSIC`, `arz`): without the
+target only the two Serbian satellites are built; with it, passed as `CustomAfterMicrosoftCommonTargets`, all four are, under
+the resource names that `ResourceManager` asks for. A package also lists its satellites under `assets` in `build/modules.json`.
 
 The macOS launcher shows its messages in every language with a `UiText` catalog whose name a POSIX locale can state. A locale
 such as `sr_RS` names no script and keeps the Latin messages; `sr_RS@cyrillic` selects the Cyrillic ones.

@@ -32,7 +32,7 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Found and corrected.** After a live language change, later events read their text in the previous language, because the
   culture was set only on the flow of the command. A change's kind stood in English in the correction panel.
 - **Limits.** .NET drops the private part of `la-x-…` and `bo-x-classic`, so their catalogs carry a variant (`la-CLASSIC`).
-  MSBuild needs `build/InterfaceCatalogs.targets` for 23 languages. A browser has no system fonts. The stack of a chapter's
+  MSBuild needs one more target for 23 languages, which the design document holds. A browser has no system fonts. The stack of a chapter's
   source beside its overview (`CodeSurface.Render`) still orders the two from right to left. No expert reviewed the names
   and scripts of the historical languages. Details: [localization](design/localization.md).
 
