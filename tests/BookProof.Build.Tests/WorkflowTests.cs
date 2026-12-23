@@ -96,7 +96,7 @@ public sealed partial class WorkflowTests
             Assert.Contains( "!cancelled() && steps.packages.outcome == 'success'", Field( call, "if" ) );
             Assert.Contains( $"matrix.suites[{index}].module != ''", Field( call, "if" ) );
             Assert.Contains( $"toJSON(matrix.suites[{index}])", Field( call[ "with" ], "suite" ) );
-            Assert.Contains( "!inputs.rebuild_modules", Field( call[ "with" ], "reuse" ) );
+            Assert.Equal( "${{ !inputs.rebuild_modules }}", Field( call[ "with" ], "reuse" ) );
         }
         var native = Assert.Single( steps, step => Field( step, "id" ) == "native" );
         var evidence = Assert.Single( steps, step => Field( step, "id" ) == "evidence" );

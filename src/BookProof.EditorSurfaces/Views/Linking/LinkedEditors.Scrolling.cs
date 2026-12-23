@@ -33,11 +33,10 @@ public sealed partial class LinkedEditors
         using ( host.Restoring.Enter() )
         {
             var followed = from == EditorView.Code ? ShowInDesign( reading, target, scroll, model ) : ShowInCode( reading, buffer, model, target, host.Views[ side ].Editors[ location.Path ] );
-            if ( followed is not null )
-            {
-                host.Store( followed, follower, false );
-                host.UpdateLayout();
-            }
+            if ( followed is null )
+                return;
+            host.Store( followed, follower, false );
+            host.UpdateLayout();
         }
     }
 

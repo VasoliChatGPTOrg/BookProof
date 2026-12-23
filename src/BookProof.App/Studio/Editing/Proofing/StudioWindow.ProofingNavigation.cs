@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
 
     private async Task RevealProofingIssueAsync( ProofingQueue queue, ProofingDiagnostic finding )
     {
-        if ( !ReferenceEquals( queue, CurrentProofingQueue ) )
+        if ( !queue.SameVersion( CurrentProofingQueue ) )
             return;
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, finding.Path )
         {
@@ -103,7 +103,7 @@ public sealed partial class StudioWindow
         ReviewIssues.Select( finding );
         return;
 
-        bool CurrentTarget() => ReferenceEquals( queue, CurrentProofingQueue ) && !PdfFocused &&
+        bool CurrentTarget() => queue.SameVersion( CurrentProofingQueue ) && !PdfFocused &&
             State.ActiveSide == BookSide.Revision && State.ActivePath == finding.Path;
     }
 }

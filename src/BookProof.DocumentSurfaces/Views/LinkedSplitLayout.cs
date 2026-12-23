@@ -21,8 +21,10 @@ public sealed class LinkedSplitLayout : IDisposable
 
     public Grid Grid { get; } = new();
 
-    /// <param name="marker">The class that tells the grid of this split from another one inside it.</param>
-    /// <param name="caption">What the divider resizes; Code and Design unless it is given.</param>
+    /// <summary>
+    /// Two panes with a divider between them. The marker is the class that tells the grid of this split from another one inside it, and the caption says what the divider resizes, which is Code and Design
+    /// unless it is given.
+    /// </summary>
     public LinkedSplitLayout( bool stacked, double ratio, Control firstPane, Control lastPane, Action<double> ratioChanged,
         string marker = StudioClasses.Markers.LinkedSplit, string? caption = null )
     {

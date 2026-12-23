@@ -2,6 +2,7 @@ using System.Text.Json;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Modules.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Synchronization.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -315,6 +316,25 @@ public sealed partial class ShellChecks
 
         // Without any book: every refused command leaves the empty session as it is and says why.
         string[] Refused() => [ .. definitions.Where( definition => studio.CommandUnavailable( definition.Id ) is not null ).Select( definition => definition.Id ) ];
+    }
+
+    // #471 and #704. The shared palette projection keeps the original display and shortcut metadata for each family.
+    [ AvaloniaFact( DisplayName = "The Full catalog keeps localized titles, icons, tones and shortcut scopes across command families" ) ]
+    public void ProjectsTheSameCommandMetadata()
+    {
+        Check( "proof-check", "RibbonCheck", ControlsText.Review, "spelling", tone: CommandTone.Success );
+        Check( "move-tab-right", "MoveCurrentDocumentTabRight", UiText.Documents, "next", new( Key.PageDown, ShortcutKeys.Command | ShortcutKeys.Shift ) );
+        Check( "source-complete", "CompleteXHTMLNamesClassesIDsLinksAndResources", ShellText.EPUB, "code", new( Key.Space, ShortcutKeys.Command, ShortcutScope.Source ) );
+        Check( "sync-now", "SyncNowFromTheActiveSource", SynchronizationText.Synchronization, "sync", new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) );
+        Check( "automation-dry-run", "AutomationDryRun", UiText.WorkspaceAutomationTitle, "skip" );
+        Check( "previous", "PreviousChange", ShellText.Compare, "previous", new( Key.Up, ShortcutKeys.Alt ), CommandTone.Accent );
+        Check( "accept", "AcceptSelectedRevision", ShellText.Compare, "accept", tone: CommandTone.Success );
+        Check( "problem-previous", "PreviousValidationProblem", ShellText.EPUB, "previous", new( Key.F8, ShortcutKeys.Shift ) );
+        Check( "validation-epubcheck", "RunEpubCheck", ControlsText.Validation, "reviewed" );
+        return;
+
+        static void Check( string id, string titleKey, string category, string icon, CommandShortcut? shortcut = null, CommandTone tone = CommandTone.Neutral ) =>
+            Assert.Equal( new CommandDefinition( id, UiText.Lookup( titleKey ), category, shortcut, tone, icon ), StudioCommandCatalog.Find( id ) );
     }
 
     // TD-79 (proposed in #527), "an unknown suffix has no handler and VerifyCatalog rejects it; the matrix lists a handler

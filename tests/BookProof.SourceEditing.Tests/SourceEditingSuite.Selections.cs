@@ -145,16 +145,16 @@ public sealed partial class SourceEditingSuite
         state.Split( buffer.Side, Path, DocumentSplitOrientation.Right );
         var second = state.SplitOf( buffer.Side, Path )!.Second;
         using var host = new DesignSelectionHost( session );
-        Check( inCode: false );
+        CheckCommands( inCode: false );
         state.WorkIn( second );
-        Check( inCode: true );
+        CheckCommands( inCode: true );
         host.SetContentSelection( buffer, new( buffer.Draft, 9, 4 ) );
         Assert.True( second is { SelectionStart: 4, SelectionEnd: 9, Selection.Direction: SelectionDirection.Backward } && state.ViewFor( buffer.Side, Path ).Selection is null );
         state.WorkIn( null );
-        Check( inCode: false );
+        CheckCommands( inCode: false );
         return Task.CompletedTask;
 
-        void Check( bool inCode ) => Assert.Equal( ( inCode, inCode ), ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null ) );
+        void CheckCommands( bool inCode ) => Assert.Equal( ( inCode, inCode ), ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null ) );
     } );
 
     // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction.
@@ -162,21 +162,21 @@ public sealed partial class SourceEditingSuite
     public void SelectionFollowsText()
     {
         const string text = "one two four";
-        Check( "zero one two four", "two" );
-        Check( "two four", "two" );
-        Check( "one two and four", "two" );
-        Check( "one or two four", "two" );
-        Check( "one twofold four", "two" );
-        Check( "one t-w-o four", "t-w-o" );
-        Check( "one ten four", "ten" );
-        Check( "one four", "" );
+        CheckText( "zero one two four", "two" );
+        CheckText( "two four", "two" );
+        CheckText( "one two and four", "two" );
+        CheckText( "one or two four", "two" );
+        CheckText( "one twofold four", "two" );
+        CheckText( "one t-w-o four", "t-w-o" );
+        CheckText( "one ten four", "ten" );
+        CheckText( "one four", "" );
         // Bold around the selected word, a list around the whole text, and Undo of both.
-        Check( "one <b>two</b> four", "two" );
-        Check( "<ul><li>one two four</li></ul>", "two" );
+        CheckText( "one <b>two</b> four", "two" );
+        CheckText( "<ul><li>one two four</li></ul>", "two" );
         Assert.True( new SourceSelection( 4, 4 ).Through( text, "one or two four" ) == new SourceSelection( 4, 4 ) );
         return;
 
-        void Check( string changed, string selected )
+        void CheckText( string changed, string selected )
         {
             foreach ( var selection in new SourceSelection[] { new( 4, 7 ), new( 7, 4 ) } )
             {

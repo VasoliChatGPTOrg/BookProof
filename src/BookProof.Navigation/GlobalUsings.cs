@@ -11,7 +11,6 @@ global using Vipl.BookProof.UI.Themes;
 global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using static Vipl.BookProof.UI.Dialogs.DialogForms;
 global using Vipl.BookProof.DocumentModel;
-global using Vipl.BookProof.ReviewEngine;
 global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.Projection;

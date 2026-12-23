@@ -17,7 +17,9 @@ internal sealed partial class SingleViewSuite
             ( view, _, studio ) =>
     {
         LoadSections( studio );
-        foreach ( var command in new[] { "mode-edit", "current-html", "view-code", height > width ? "split-document-down" : "split-document-right" } )
+        // A phone on its side has room for two views once the ribbon is folded and the document has the place of the panels.
+        string[] room = height < width / 2 ? [ "collapse-ribbon", "maximize-editor" ] : [];
+        foreach ( var command in room.Concat( [ "mode-edit", "current-html", "view-code", height > width ? "split-document-down" : "split-document-right" ] ) )
         {
             Await( studio.ExecuteAsync( command ) );
         }

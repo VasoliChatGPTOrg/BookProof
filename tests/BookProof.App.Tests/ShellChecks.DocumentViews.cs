@@ -44,7 +44,7 @@ public sealed partial class ShellChecks
         var original = draft.Draft;
         Type( $"Paragraph {read}.", "Newly written. " );
         Assert.True( first.Text == draft.Draft && DesignText().Contains( "Newly written.", StringComparison.Ordinal ), "Design did not follow the second view's own Code" );
-        Type( $"<p>Newly", "<broken" );
+        Type( "<p>Newly", "<broken" );
         Assert.True( draft.Error is not null && DesignText().Contains( "Newly written.", StringComparison.Ordinal ) && DesignText().Contains( LongDocument, StringComparison.Ordinal ),
             "The last valid page or the note about the draft is missing: " + DesignText() );
         Execute( studio, "undo", "undo" );
@@ -84,7 +84,8 @@ public sealed partial class ShellChecks
         PlaceCaret( FirstCode( studio ), 22 );
         ScrollTo( studio, FirstCode( studio ), 20 );
         Execute( studio, "split-document-right" );
-        Assert.Equal( ( 20, 22, 20, 22 ), ( TopParagraph( FirstCode( studio ) ), CaretParagraph( FirstCode( studio ) ), TopParagraph( SecondCode( studio ) ), CaretParagraph( SecondCode( studio ) ) ) );
+        Assert.Equal( ( 20, 22, 20, 22 ),
+            ( TopParagraph( FirstCode( studio ) ), CaretParagraph( FirstCode( studio ) ), TopParagraph( SecondCode( studio ) ), CaretParagraph( SecondCode( studio ) ) ) );
 
         PlaceCaret( SecondCode( studio ), 63 );
         SecondCode( studio ).SelectionLength = 5;
@@ -145,14 +146,16 @@ public sealed partial class ShellChecks
         Settle( studio );
         var pane = FirstCode( studio );
         Assert.True( studio.FloatingDocumentWindow is null && studio.State is { FloatingDocument: null, ActivePath: LongDocument } &&
-            studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( [ "second.xhtml", LongDocument ] ), "The document did not return to the place in the strip where it was dropped" );
+            studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( [ "second.xhtml", LongDocument ] ),
+            "The document did not return to the place in the strip where it was dropped" );
         Assert.True( TopParagraph( pane ) == 61 && CaretParagraph( pane ) == 63 && pane.TextArea.IsKeyboardFocusWithin,
             $"The pane shows {TopParagraph( pane )} with the caret in {CaretParagraph( pane )}, focus: {pane.TextArea.IsKeyboardFocusWithin}" );
         Assert.Contains( "Newly written.", pane.Text, StringComparison.Ordinal );
         Execute( studio, "undo" );
         Settle( studio );
         Assert.True( FirstCode( studio ).Text == original && Preserved( studio.Session.Project.After!, revision ) &&
-            studio.Session.CaptureHistory( null ).Drafts.Single( draft => draft.Path == LongDocument ) is { CanUndo: false, CanRedo: true }, "The edit of the window is not the one step of the draft that Undo takes back in the pane" );
+            studio.Session.CaptureHistory( null ).Drafts.Single( draft => draft.Path == LongDocument ) is { CanUndo: false, CanRedo: true },
+            "The edit of the window is not the one step of the draft that Undo takes back in the pane" );
 
         Execute( studio, "float-document" );
         StandsAt( stood, studio.FloatingDocumentWindow! );
@@ -161,7 +164,10 @@ public sealed partial class ShellChecks
 
         void DragBack( PixelPoint place, bool marked )
         {
-            Drag( window, window.GetVisualDescendants().OfType<Border>().Single( border => AutomationProperties.GetName( border ) == LongDocument ), place, () => Assert.Equal( marked, Marked() ) );
+            Drag( window,
+                window.GetVisualDescendants().OfType<Border>().Single( border => AutomationProperties.GetName( border ) == LongDocument ),
+                place,
+                () => Assert.Equal( marked, Marked() ) );
             Pump( studio.WhenIdleAsync() );
         }
 
@@ -198,7 +204,7 @@ public sealed partial class ShellChecks
         Press( Key.V, PhysicalKey.V, "v" );
         Execute( studio, "paste" );
         Settle( studio );
-        Assert.True( draft.Draft == original.Replace( "Paragraph 30.", "Pasted. Pasted. Paragraph 30.", StringComparison.Ordinal ), "The clipboard did not go to the caret of the second view" );
+        Assert.Equal( original.Replace( "Paragraph 30.", "Pasted. Pasted. Paragraph 30.", StringComparison.Ordinal ), draft.Draft );
         CheckPane( "paste" );
 
         // The pane takes the commands back with a click, and what it writes above the caret of the second view moves that caret with its text.
@@ -278,6 +284,47 @@ public sealed partial class ShellChecks
         Settle( studio );
         Assert.True( draft.Draft == original.Replace( "Paragraph 70.", "<b>Paragraph 70.</b>", StringComparison.Ordinal ), "Bold did not act on the text that is selected in the window" );
         studio.CloseTestSession();
+    }
+
+    // #623 ("Verify … compare/read-only boundaries"), as #583 drew them: a comparison shows the two books in its panes and nothing beside them. The original is read only and takes neither a second view
+    // nor a window. The second view comes back with its choice and its place, and the window of a document stays a view of its one draft.
+    [ AvaloniaFact( DisplayName = "A comparison shows the two books without the second view, which comes back with its choice and place, and offers no split or window" ) ]
+    public void SecondViewRestsInComparison()
+    {
+        var studio = OpenLongDocument();
+        var original = LinkBook();
+        Pump( original.ReplaceDocumentSourceAsync( LongDocument, studio.Session.Project.After!.GetDocumentSource( LongDocument ) ) );
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        Execute( studio, "mode-edit", "current-html", "view-code", "split-document-right" );
+        ChooseSecondView( studio, EditorView.Split );
+        PlaceCaret( SecondCode( studio ), 63 );
+        ScrollTo( studio, SecondCode( studio ), 61 );
+
+        Execute( studio, "mode-compare" );
+        Settle( studio );
+        Assert.True( studio.SecondDocumentView is null && ShowsPane( BookSide.Original ) && ShowsPane( BookSide.Revision ) && studio.Session.Open( BookSide.Original, LongDocument ).ReadOnly,
+            "The comparison does not show the two books alone" );
+        Assert.All( [ "split-document-right", "split-document-down", "float-document" ], command => Assert.NotNull( studio.CommandUnavailable( command ) ) );
+
+        Execute( studio, "mode-edit" );
+        Settle( studio );
+        Assert.Equal( ( EditorView.Split, 61, 63 ),
+            ( studio.State.SplitOf( BookSide.Revision, LongDocument )!.View, TopParagraph( SecondCode( studio ) ), CaretParagraph( SecondCode( studio ) ) ) );
+
+        Execute( studio, "float-document" );
+        var window = studio.FloatingDocumentWindow;
+        foreach ( var compared in new[] { true, false } )
+        {
+            Execute( studio, compared ? "mode-compare" : "mode-edit" );
+            Settle( studio );
+            Assert.True( window is { IsVisible: true } && ReferenceEquals( window, studio.FloatingDocumentWindow ) && ShowsPane( BookSide.Revision ) == compared,
+                "The document stands in the pane beside its window: " + ShowsPane( BookSide.Revision ) );
+        }
+
+        studio.CloseTestSession();
+        return;
+
+        bool ShowsPane( BookSide side ) => studio.Views[ side ].Editors.ContainsKey( LongDocument ) || studio.Views[ side ].DesignScroll is not null;
     }
 
     /// <summary>A revision whose first document has 120 paragraphs, one in each line of its source, shown alone in the pane. The end of the document limits no place that the checks read.</summary>

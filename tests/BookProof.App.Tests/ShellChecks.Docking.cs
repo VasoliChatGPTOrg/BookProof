@@ -328,14 +328,19 @@ public sealed partial class ShellChecks
         var window = dock.FloatingWindow( "find" )!;
         PlaceWindow( window, studio.PointToScreen( new( 60, studio.Bounds.Height / 2 ) ) );
         var name = window.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( StudioClasses.DockTitle ) );
-        foreach ( var aside in new[] { window.PointToScreen( new( window.Bounds.Width - 10, window.Bounds.Height - 10 ) ), studio.PointToScreen( new( studio.Bounds.Width + 100, 300 ) ) } )
+        var covered = window.PointToScreen( new( window.Bounds.Width - 10, window.Bounds.Height - 10 ) );
+        var outside = studio.PointToScreen( new( studio.Bounds.Width + 100, 300 ) );
+        foreach ( var aside in new[] { covered, outside } )
         {
             Drag( window, name, aside, () => Assert.Null( dock.DropPreviewRegion ) );
             Assert.True( ReferenceEquals( window, dock.FloatingWindow( "find" ) ), $"A drop at {aside} took the panel out of its window" );
         }
 
         var stood = window.CaptureBounds();
-        Drag( window, name, studio.PointToScreen( new( studio.Bounds.Width - 30, studio.Bounds.Height / 2 ) ), () => Assert.Equal( DockRegion.Right, dock.DropPreviewRegion ) );
+        Drag( window,
+            name,
+            studio.PointToScreen( new( studio.Bounds.Width - 30, studio.Bounds.Height / 2 ) ),
+            () => Assert.Equal( DockRegion.Right, dock.DropPreviewRegion ) );
         Assert.True( !dock.IsFloating( "find" ) && dock.RegionFor( "find" ) == DockRegion.Right && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ), "The panel did not return to the side" );
         Execute( studio, "tool:float:find" );
         StandsAt( stood, dock.FloatingWindow( "find" )! );

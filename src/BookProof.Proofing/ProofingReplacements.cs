@@ -67,7 +67,7 @@ public sealed class ProofingReplacements( ProofingReview review, IProofingReview
         var request = queue.Request;
         var sources = request.Sources.ToDictionary( item => item.Path, item => item.Text, StringComparer.Ordinal );
         var files = await Task.Run( () => ProofingRun.PrepareReplacements( sources, findings, ct ), ct );
-        if ( files.IsEmpty || !ReferenceEquals( queue, review.Queue ) )
+        if ( files.IsEmpty || !queue.SameVersion( review.Queue ) )
             return;
         await request.Session.ApplySourceTransformationsAsync( files, ct );
         if ( !ReferenceEquals( request.Session, host.Current ) || request.Session.Project.After is not { } book )

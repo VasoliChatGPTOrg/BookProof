@@ -36,8 +36,6 @@ public sealed partial class StudioWindow
             return Selections.UsesCode && Session.FindBuffer( location.Side, location.Path ) is { } buffer ? FindEditor( buffer ) : null;
         }
 
-        public void RevealCodeCaret( BookSide side, NativeCodeEditor editor ) => Linked.RevealCodeCaret( side, editor );
-
         public ImmutableArray<SourceDiagnostic> Findings( SourceBuffer buffer ) => Window.CurrentFindings( buffer );
 
         public string? NavigationFailure( Exception failure, string message ) => Window.OperationFailure( failure, ShellText.Source, message );
@@ -53,8 +51,6 @@ public sealed partial class StudioWindow
         }
 
         public NativeCodeEditor EditorFor( SourceBuffer buffer ) => FindEditor( buffer ) ?? throw new KeyNotFoundException( buffer.Path );
-
-        public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
 
         public int Offset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
     }

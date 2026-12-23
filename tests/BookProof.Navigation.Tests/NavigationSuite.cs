@@ -266,9 +266,12 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         var session = await SearchBooksAsync();
         using CancellationTokenSource cancelled = new();
         await cancelled.CancelAsync();
-        using ReviewAnalysis review = new();
+        // #704. Navigation by itself contributes no comparison provider.
+        Assert.DoesNotContain( SearchCategory.Changes, providers.Keys );
         var text = DocumentPlaceProviders.Text( ( _, _, _ ) => throw new InvalidOperationException( "Unexpected scan" ), _ => Chapter );
-        foreach ( var find in providers.Values.Append( text ).Append( Comparisons( review ) ).Select( provider => provider.FindAsync ) )
+        var changes = DocumentPlaceProviders.Changes( _ => throw new InvalidOperationException( "Unexpected comparison" ),
+            ( _, _ ) => throw new InvalidOperationException( "Unexpected change" ) );
+        foreach ( var find in providers.Values.Append( text ).Append( changes ).Select( provider => provider.FindAsync ) )
         {
             Assert.Empty( await find( session, Query( "book" ), 0, CancellationToken.None ) );
             try

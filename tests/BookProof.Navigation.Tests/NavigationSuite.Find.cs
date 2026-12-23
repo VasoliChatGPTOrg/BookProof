@@ -189,44 +189,4 @@ public sealed partial class NavigationSuite
         await find.Pending;
         Assert.True( !displayed && find.Current is null );
     }
-
-    // #648 and #647 (4f142518, 194196f7). A review decision keeps the same comparison, but new inputs retire its hits.
-    [ Fact( DisplayName = "Find accepts review decisions but refuses a changed or replaced comparison across views" ) ]
-    public async Task RechecksComparisons()
-    {
-        await using var host = NavigationHost();
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        var session = await OpenRevisionAsync();
-        session.SetBook( BookSide.Original, await Load( "original.html" ) );
-        using var first = OpenView( factory, session, out var find );
-        using var second = OpenView( factory, session, out var peer );
-        using ReviewAnalysis analysis = new();
-        var project = session.Project;
-        Assert.True( SearchSnapshot.ForChanges( session, analysis, "Changes" ) is null );
-        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        var snapshot = SearchSnapshot.ForChanges( session, analysis, "Changes" );
-        var displayed = 0;
-        find.Queue( _ => Task.FromResult( snapshot ), _ => displayed ++ );
-        await find.Pending;
-        var change = analysis.Comparison!.Changes.First();
-        session.MarkReviewed( change, true );
-        first.OnChanged();
-        Assert.True( displayed == 1 && ReferenceEquals( find.Current, snapshot ) && peer.Current is null );
-        var settings = project.Options;
-        Assert.True( session.ChangeComparisonOptions( settings with
-        {
-            IncludeHidden = !settings.IncludeHidden
-        } ) );
-        Assert.True( find.Current is null && SearchSnapshot.ForChanges( session, analysis, "Changes" ) is null );
-        Assert.True( session.ChangeComparisonOptions( settings ) );
-        analysis.Clear();
-        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        Assert.True( analysis.Comparison!.Changes.First().Fingerprint == change.Fingerprint );
-        peer.Queue( _ => Task.FromResult( snapshot ), _ => displayed ++ );
-        await peer.Pending;
-        Assert.True( peer.Current is null && find.Current is null && displayed == 1 );
-        peer.Queue( _ => Task.FromResult( SearchSnapshot.ForChanges( session, analysis, "Changes" ) ), _ => displayed ++ );
-        await peer.Pending;
-        Assert.True( peer.Current is not null && displayed == 2 && !session.HasDrafts );
-    }
 }

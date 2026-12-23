@@ -44,10 +44,7 @@ public sealed partial class ProjectSuite
     public async Task SecondViewState()
     {
         var book = await ChapterBook( ( SplitChapter, "<p>One</p><p>Two</p><p>Three</p>" ) );
-        WorkspaceState workspace = new();
-        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
-        Show( pane, 5, 0 );
-        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        var ( workspace, pane ) = SplitWorkspace();
         Assert.True( SplitOf( workspace ) is { View: EditorView.Code, Ratio: DocumentViewState.BalancedSplitRatio } split && Shows( split.Second, 5, 0 ) );
 
         Show( SplitOf( workspace ).Second, 9, 2 );
@@ -56,13 +53,13 @@ public sealed partial class ProjectSuite
         workspace.DivideSplit( BookSide.Revision, SplitChapter, .3 );
         SplitOf( workspace ).Second.SplitRatio = .7;
         workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Down );
-        Check( workspace );
+        CheckSecondView( workspace );
         await WithReopenedProjectAsync( new()
         {
             After = book,
             Workspace = workspace
         },
-            loaded => Check( loaded.Workspace ),
+            loaded => CheckSecondView( loaded.Workspace ),
             TestContext.Current.CancellationToken );
 
         workspace.DocumentSplits[ 0 ] = SplitOf( workspace ) with
@@ -73,9 +70,10 @@ public sealed partial class ProjectSuite
         Assert.True( SplitOf( WorkspaceState.Restore( workspace, null, book, false ) ) is { View: EditorView.Code, Ratio: DocumentViewState.BalancedSplitRatio } );
         return;
 
-        static void Check( WorkspaceState state ) =>
+        static void CheckSecondView( WorkspaceState state ) =>
             Assert.True( SplitOf( state ) is { Orientation: DocumentSplitOrientation.Down, View: EditorView.Split, Ratio: .3, Second.SplitRatio: .7 } moved && Shows( moved.Second, 9, 2 )
-                && Shows( state.ViewFor( BookSide.Revision, SplitChapter ), 5, 0 ), "The second view did not keep its own state" );
+                && Shows( state.ViewFor( BookSide.Revision, SplitChapter ), 5, 0 ),
+                "The second view did not keep its own state" );
     }
 
     // Issue #623 ("drag floating window/tab back to strip redocks with focus, geometry and session preserved", "persistence"): a floating document starts where its pane stands, the pane goes on where
@@ -85,10 +83,7 @@ public sealed partial class ProjectSuite
     {
         const string other = "b.xhtml";
         var book = await ChapterBook( ( SplitChapter, "<p>One</p><p>Two</p><p>Three</p>" ), ( other, "<p>B</p>" ) );
-        WorkspaceState workspace = new();
-        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
-        Show( pane, 5, 0 );
-        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        var ( workspace, pane ) = SplitWorkspace();
         workspace.Float( BookSide.Revision, SplitChapter );
         Assert.True( workspace.DocumentSplits.Count == 0 && workspace.FloatingDocument is { Path: SplitChapter, Bounds: null } opened && Shows( opened.View, 5, 0 ) );
 
@@ -169,6 +164,16 @@ public sealed partial class ProjectSuite
     }
 
     private const string SplitChapter = "a.xhtml";
+
+    /// <summary>A workspace whose pane shows the first paragraph with the caret at 5 as a second view opens beside it.</summary>
+    private static ( WorkspaceState Workspace, DocumentViewState Pane ) SplitWorkspace()
+    {
+        WorkspaceState workspace = new();
+        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
+        Show( pane, 5, 0 );
+        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        return ( workspace, pane );
+    }
 
     private static DocumentSplitView SplitOf( WorkspaceState state ) => Assert.Single( state.DocumentSplits );
 

@@ -99,17 +99,7 @@ public sealed class TextTransformPreview : ITransformPreview
             }
         }
 
-        var files = ImmutableArray.CreateBuilder<SourceFileTransformation>();
-        for ( var resource = 0; resource < Resources.Length; resource ++ )
-        {
-            ct.ThrowIfCancellationRequested();
-            if ( changes[ resource ].Count > 0 && Replay( Resources[ resource ], changes[ resource ], ct ) is { } file )
-            {
-                files.Add( file );
-            }
-        }
-
-        return files.ToImmutable();
+        return TransformPipeline.Files( Resources.Length, resource => changes[ resource ].Count == 0 ? null : Replay( Resources[ resource ], changes[ resource ], ct ), ct );
     }
 
     /// <summary>Writes the accepted changes of one resource rule by rule, finding each by the characters it covered in the preview.</summary>

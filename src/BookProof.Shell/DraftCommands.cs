@@ -7,8 +7,13 @@ namespace Vipl.BookProof.Shell;
 public sealed record DraftActions( Func<Task> Open, Func<Task> ApplySelected, Func<Task> ApplyAll, Func<Task> Refresh, Func<bool, Task> History );
 
 /// <summary>All drafts share file write ownership. Discard and draft history can only target the draft that <paramref name="active"/> gives, that of a writable, active book surface.</summary>
-public sealed class DraftCommands( Func<ShellSession?> current, FileWriteState writes, Func<ValidationCheck> validation,
-    FileCommandRules rules, Func<EditingSession, SourceBuffer?> active, Func<string?> selectionUnavailable, Func<string, string> text )
+public sealed class DraftCommands( Func<ShellSession?> current,
+    FileWriteState writes,
+    Func<ValidationCheck> validation,
+    FileCommandRules rules,
+    Func<EditingSession, SourceBuffer?> active,
+    Func<string?> selectionUnavailable,
+    Func<string, string> text )
 {
     public const string Apply = "apply-drafts";
     public const string Selected = "apply-selected-drafts";

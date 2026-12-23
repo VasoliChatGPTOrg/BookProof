@@ -165,7 +165,9 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
             var draft = session.Open( BookSide.Revision, Path ).Draft;
             var start = draft.IndexOf( "After", StringComparison.Ordinal );
             await view.Execute( "source-wrap", "source-rename", "source-unwrap" );
-            Assert.True( view.Tags is [ { Prompt: SourceTagPrompt.Wrap }, { Prompt: SourceTagPrompt.Rename }, { Prompt: SourceTagPrompt.None } ] );
+            // #704. Each catalog ID reaches the tag operation stored in the same command definition.
+            Assert.True( view.Tags is [ { Id: "source-wrap", Prompt: SourceTagPrompt.Wrap }, { Id: "source-rename", Prompt: SourceTagPrompt.Rename },
+            { Id: "source-unwrap", Prompt: SourceTagPrompt.None } ] );
             var wrapped = view.Tags[ 0 ].Apply( draft, start + "After".Length, start, "em" );
             Assert.True( wrapped.Text.Contains( "<em>After</em>" ) && wrapped.Anchor > wrapped.Active );
             var renamed = view.Tags[ 1 ].Apply( wrapped.Text, wrapped.Anchor, wrapped.Active, "strong" );

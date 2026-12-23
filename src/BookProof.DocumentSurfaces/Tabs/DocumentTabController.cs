@@ -439,7 +439,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         if ( point is not { } place || DocumentTabs.Items.OfType<TabItem>().ToArray() is not { Length: > 0 } tabs )
             return;
         var before = TabsBefore( tabs, place );
-        var edge = before < tabs.Length ? tabs[ before ].TranslatePoint( default, DocumentTabs ) : tabs[ ^1 ].TranslatePoint( new( tabs[ ^1 ].Bounds.Width, 0 ), DocumentTabs );
+        var edge = before < tabs.Length ? tabs[ before ].TranslatePoint( default, DocumentTabs ) : tabs[ ^ 1 ].TranslatePoint( new( tabs[ ^ 1 ].Bounds.Width, 0 ), DocumentTabs );
         _dropMark.Margin = new( edge?.X ?? 0, 0, 0, 0 );
     }
 

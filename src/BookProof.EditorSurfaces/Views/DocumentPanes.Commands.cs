@@ -25,7 +25,12 @@ public sealed partial class DocumentPanes
         foreach ( var ( command, titleKey, icon ) in DocumentViewCommands.Editors )
         {
             var view = DocumentViewCommands.EditorFor( command );
-            var choice = EditorChoice( $"Studio{side}Mode{view}", host.Caption( titleKey ), icon, view, path is not null && view == current, () => host.Events.Start( ChooseAsync ) );
+            var choice = EditorChoice( $"Studio{side}Mode{view}",
+                host.Caption( titleKey ),
+                icon,
+                view,
+                path is not null && view == current,
+                () => host.Events.Start( ChooseAsync ) );
             choice.IsEnabled = path is not null && ( designable || view == EditorView.Code );
             row.Children.Add( choice );
             continue;

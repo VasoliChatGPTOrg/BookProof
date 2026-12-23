@@ -34,6 +34,29 @@ public sealed partial class PreparationSuite
         Assert.True( withoutFirst.Files.IsEmpty && withoutFirst.LeftOut.SetEquals( chained.Changes ), "A change that builds on a rejected change was written: " + string.Join( " | ", withoutFirst.LeftOut ) );
     }
 
+    // #598: reject a CSS dependency and an allowed HTML finding without losing the remaining changes.
+    // #456: the HTML stage must preserve linked targets even when the reviewer accepts only a subset.
+    [ Fact( DisplayName = "Reviewing a mixed automation plan preserves linked targets and excludes CSS changes that depend on a rejection" ) ]
+    public void ReviewsCssAndHtmlFindingsTogether()
+    {
+        TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p id='kept'>Keep</p><p id='free'>Free</p><p id='another'>Another</p><a href='#kept'>Link</a>" ) ) ];
+        var setColor = CssRule( "#kept", "color: red" );
+        var replaceColor = CssRule( "#kept", "replace color: red with green" );
+        var unsetId = HtmlRule( "p", "unset id" );
+        var plan = new AutomationPlan( [ AutomationStage.Of( "Color", new CssTransformRuleSet( [ setColor, replaceColor ] ) ),
+            AutomationStage.Of( "IDs", new HtmlTransformRuleSet( [ unsetId ] ) ) ] );
+        var preview = PreviewAutomation( plan, book );
+        var color = Assert.Single( preview.Changes, change => change.RuleId == setColor.Id );
+        var dependent = Assert.Single( preview.Changes, change => change.RuleId == replaceColor.Id );
+        var removeFree = Assert.Single( preview.Changes, change => change.Stage == 2 && change.Before.Contains( "id='free'", StringComparison.Ordinal ) );
+        var reconsidered = preview.Reconsider( [ color, removeFree ], ct: TestContext.Current.CancellationToken );
+
+        Assert.Null( reconsidered.Refusal );
+        Assert.True( reconsidered.LeftOut.SetEquals( [ color, dependent, removeFree ] ) );
+        Assert.Equal( "<p id='kept'>Keep</p><p id='free'>Free</p><p>Another</p><a href='#kept'>Link</a>",
+            BodyOf( Assert.Single( reconsidered.Files ).After ).Trim() );
+    }
+
     // Issue #469 (order/enable/reorder rules; scope resources; invalid rules): each stage reads what the stages before
     // it wrote, so moving, disabling or limiting a stage changes what the later ones find, and a stage that cannot run
     // stops the plan and makes it impossible to apply.

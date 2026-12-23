@@ -124,33 +124,30 @@ public static class TransformPipeline
 
     /// <summary>
     /// Which changes of a preview a list of numbers accepts. A number outside the preview is a caller's error, and an
-    /// accepted change that reads a change left out is refused with the message both kinds of preview name it by.
+    /// accepted change that reads a change left out is refused with the preview's message.
     /// </summary>
-    private static bool[] Accepted( IEnumerable<int> numbers, int count, Func<int, ImmutableArray<int>> dependsOn, string needsEarlierChange )
+    internal static bool[] Accepted<TFinding>( IEnumerable<int> numbers, ImmutableArray<TFinding> findings, string needsEarlierChange )
+        where TFinding : ITransformFinding
     {
         ArgumentNullException.ThrowIfNull( numbers );
-        var accepted = new bool[ count ];
+        var accepted = new bool[ findings.Length ];
         foreach ( var number in numbers )
         {
             ArgumentOutOfRangeException.ThrowIfLessThan( number, 1, nameof( numbers ) );
-            ArgumentOutOfRangeException.ThrowIfGreaterThan( number, count, nameof( numbers ) );
+            ArgumentOutOfRangeException.ThrowIfGreaterThan( number, findings.Length, nameof( numbers ) );
             accepted[ number - 1 ] = true;
         }
 
-        for ( var number = 1; number <= count; number ++ )
+        foreach ( var finding in findings )
         {
-            if ( accepted[ number - 1 ] && dependsOn( number ).FirstOrDefault( earlier => !accepted[ earlier - 1 ] ) is var missing and > 0 )
+            if ( accepted[ finding.Number - 1 ] && finding.DependsOn.FirstOrDefault( earlier => !accepted[ earlier - 1 ] ) is var missing and > 0 )
             {
-                throw new BookOperationRefusedException( ErrorText.Format( needsEarlierChange, number, missing ) );
+                throw new BookOperationRefusedException( ErrorText.Format( needsEarlierChange, finding.Number, missing ) );
             }
         }
 
         return accepted;
     }
-
-    /// <summary>Which changes of a preview a list of numbers accepts, by what each of its findings builds on.</summary>
-    internal static bool[] Accepted<TFinding>( IEnumerable<int> numbers, ImmutableArray<TFinding> findings, string needsEarlierChange )
-        where TFinding : ITransformFinding => Accepted( numbers, findings.Length, number => findings[ number - 1 ].DependsOn, needsEarlierChange );
 
     /// <summary>The numbers of the later changes that build on a change.</summary>
     internal static IEnumerable<int> Readers<TFinding>( ImmutableArray<TFinding> findings, int number )

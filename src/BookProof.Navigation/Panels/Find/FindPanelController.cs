@@ -9,7 +9,10 @@ namespace Vipl.BookProof.Navigation;
 public interface IFindPanelHost : ISearchResultHost
 {
     EditingSession Session { get; }
-    ReviewAnalysis Analysis { get; }
+    bool HasComparison { get; }
+
+    Comparison? CurrentComparison( EditingSession session );
+
     FindSession? ActiveFind { get; }
     bool Closed { get; }
     bool Writing { get; }
@@ -152,9 +155,9 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
             ct.ThrowIfCancellationRequested();
             if ( request.Scope != FindScope.Changes )
                 return await search.FindAsync( Session, request, ct );
-            if ( SearchSnapshot.ForChanges( Session, host.Analysis, ControlsText.Changes ) is not { } snapshot )
+            if ( SearchSnapshot.ForChanges( Session, host.CurrentComparison, ControlsText.Changes ) is not { } snapshot )
             {
-                panel.ShowResults( [], host.Analysis.Comparison is null ? NavigationText.FindChangesNeedComparison : NavigationText.SearchResultsChangedRunFindAgain );
+                panel.ShowResults( [], host.HasComparison ? NavigationText.SearchResultsChangedRunFindAgain : NavigationText.FindChangesNeedComparison );
                 return null;
             }
             _changeQuery.Apply( request.Query, host.FilterChanges );

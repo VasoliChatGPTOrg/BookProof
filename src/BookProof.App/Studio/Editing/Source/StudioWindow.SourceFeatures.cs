@@ -30,8 +30,6 @@ public sealed partial class StudioWindow
 
     private sealed class CodeSurfaceHost( StudioWindow window ) : FeatureHost( window ), ICodeSurfaceHost
     {
-        public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => Window.Views.IsCurrent( buffer, editor );
-
         public Control ThemeHost => Window;
 
         public TimeSpan AnalysisDelay => TimeSpan.FromMilliseconds( Window.Options.Timing.SourceAnalysisMilliseconds );
@@ -72,8 +70,6 @@ public sealed partial class StudioWindow
         public void SelectParagraph( SourceBuffer buffer, int offset ) => Window.StyleInspector.SelectCodeParagraph( buffer, offset );
 
         public void QueueReading( BookSide side ) => Window.Positions.QueueViewportReading( side, EditorView.Code );
-
-        public void RevealCodeCaret( BookSide side, TextEditor editor ) => Window.Linked.RevealCodeCaret( side, editor );
 
         public void CaptureCodeSelection( SourceBuffer buffer, TextEditor editor, DocumentViewState state ) => Window.Linked.CaptureCodeSelection( buffer, editor, state );
 

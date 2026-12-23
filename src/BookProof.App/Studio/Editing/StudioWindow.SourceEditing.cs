@@ -30,16 +30,6 @@ public sealed partial class StudioWindow
     /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
     internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
 
-    private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
-    {
-        if ( Views.CodeInUse( State, buffer ) is null )
-        {
-            await SetActiveEditorAsync( EditorView.Code );
-        }
-
-        SourceSelection.Replace( SourceSelectionHost.EditorFor( buffer ), text, map );
-    }
-
     private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
@@ -138,13 +128,19 @@ public sealed partial class StudioWindow
 
         public void UpdateStyleInspector() => Window.UpdateStyleInspector();
 
-        public NativeEditor? RevisionEditor( string path ) => Session.FindBuffer( BookSide.Revision, path ) is { } buffer ? Window.Views.CodeInUse( State, buffer ) : null;
-
-        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
+        public NativeEditor? RevisionEditor( string path ) => Session.FindBuffer( BookSide.Revision, path ) is { } buffer ? Views.CodeInUse( State, buffer ) : null;
 
         public string Text( string key ) => UiText.Lookup( key );
 
-        public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => Window.ReplaceSourceAsync( buffer, text, map );
+        public async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
+        {
+            if ( Views.CodeInUse( State, buffer ) is null )
+            {
+                await Window.SetActiveEditorAsync( EditorView.Code );
+            }
+
+            SourceSelection.Replace( Window.SourceSelectionHost.EditorFor( buffer ), text, map );
+        }
 
         public Task<SourceCleanupPreview?> CleanupAsync( string source ) => Window.Dialogs.CleanupAsync( Window, source );
 
@@ -153,7 +149,5 @@ public sealed partial class StudioWindow
         public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => Window.Dialogs.LanguageAsync( Window, path, target, canSet );
 
         public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( AttributeDialogRequest request ) => Window.Dialogs.AttributesAsync( Window, request );
-
-        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
     }
 }

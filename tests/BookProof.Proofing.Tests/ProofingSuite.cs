@@ -59,8 +59,7 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         var registry = new FindingsRegistry();
         var published = 0;
         var results = new ProofingResults( registry, () => published ++ );
-        ProofingDiagnostic issue = new( Chapter, new( 2, 1 ), "x" );
-        ProofingScope scope = new( session, session.Project.After!, session.ChangeVersion, ProofingScopeKind.Section, Chapter, null, [ new( Chapter, "abx", 0, 3, [] ) ], "Section" );
+        var ( issue, scope ) = ProofingSection( session );
         var changed = scope with
         {
             Sources = [ new( Chapter, "cdx", 0, 3, [] ) ]
@@ -93,6 +92,38 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
 
         FindingsRun Begin() => registry.Begin( FindingSource.Proofing, scope.Input );
     }
+
+    // #680 and #704. The registry owns published resolutions. Reading it again keeps an unchanged confirmation valid,
+    // while recording a resolution or publishing another run invalidates an earlier confirmation.
+    [ Fact( DisplayName = "Proofing reads resolutions from its published registry run and refuses stale confirmations" ) ]
+    public async Task ReadsOnlyItsPublishedProofingRun()
+    {
+        var session = await Open();
+        var registry = new FindingsRegistry();
+        var results = new ProofingResults( registry );
+        var ( issue, scope ) = ProofingSection( session );
+        var run = registry.Begin( FindingSource.Proofing, scope.Input );
+        Assert.True( results.Publish( run, scope, new(), [ issue ] ) );
+        var previous = Assert.IsType<ProofingQueue>( results.Current( session ) );
+        Assert.True( previous.MatchesConfirmation( results.Current( session ), issue, issue ) );
+
+        var finding = Assert.Single( previous.Findings );
+        var revised = previous.Results.Resolve( [ finding.Id ], FindingResolution.Ignored );
+        Assert.True( registry.Revise( previous.Results, revised ) );
+        var current = Assert.IsType<ProofingQueue>( results.Current( session ) );
+        Assert.Same( revised, current.Results );
+        Assert.Empty( current.Open );
+        Assert.False( previous.MatchesConfirmation( current, issue, issue ) );
+        Assert.False( results.IgnoreOnce( previous, issue ) );
+
+        var foreignRun = registry.Begin( FindingSource.Proofing, scope.Input );
+        Assert.True( registry.Publish( FindingsSnapshot.ForProofing( foreignRun, [ issue ], [] ) ) );
+        Assert.Null( results.Current( session ) );
+    }
+
+    private static ( ProofingDiagnostic Finding, ProofingScope Scope ) ProofingSection( EditingSession session ) =>
+        ( new( Chapter, new( 2, 1 ), "x" ),
+            new( session, session.Project.After!, session.ChangeVersion, ProofingScopeKind.Section, Chapter, null, [ new( Chapter, "abx", 0, 3, [] ) ], "Section" ) );
 
     // #650 and #677: source corrections and dictionary selection must use the same inherited language.
     [ Fact( DisplayName = "Proofing uses the language of the selected text and escapes XHTML corrections" ) ]

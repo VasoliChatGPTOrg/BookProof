@@ -231,12 +231,12 @@ public static class AutomationPipeline
         {
             case AutomationStageKind.Css:
                 var styles = CssTransformPipeline.Run( stage.CssRules!, sources, resources, null, ct );
-                var ( css, cssAccepted ) = AutomationChanges.Select( number,
-                    [ .. styles.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, $"{finding.Element} {finding.Property}: {finding.Before}",
-                        $"{finding.ResultProperty}: {finding.After}", finding.DependsOn ) ) ],
-                    styles.Findings.Select( finding => finding.Number ),
-                    rejected );
-                return ( styles.Findings.Length, css.LeftOut.IsEmpty ? styles.AcceptAll( ct ) : styles.Accept( cssAccepted, ct ), css );
+                return AutomationChanges.Review( number,
+                    styles,
+                    styles.Findings,
+                    finding => ( finding.RuleId, finding.Path, $"{finding.Element} {finding.Property}: {finding.Before}", $"{finding.ResultProperty}: {finding.After}" ),
+                    rejected,
+                    ct );
             case AutomationStageKind.Html:
                 if ( !stage.Scope.IsEmpty && sources.FirstOrDefault( source => source.IsNavigationDocument ) is { } navigation )
                 {
@@ -249,11 +249,8 @@ public static class AutomationPipeline
                     .Select( AsItStands ),
                     .. HtmlTransformPipeline.NavigationSources( resources, manifestNcxPath ) ];
                 var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
-                var ( html, htmlAccepted ) = AutomationChanges.Select( number,
-                    [ .. elements.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, finding.Before, finding.After, finding.DependsOn ) ) ],
-                    elements.Acceptable,
-                    rejected );
-                return ( elements.Findings.Length, html.LeftOut.IsEmpty ? elements.AcceptAll( ct ) : elements.Accept( htmlAccepted, ct ), html );
+                return AutomationChanges.Review( number, elements, elements.Findings,
+                    finding => ( finding.RuleId, finding.Path, finding.Before, finding.After ), rejected, ct, elements.Acceptable );
             case AutomationStageKind.Move:
                 // A move that a document refuses stops the plan there, naming the stage and the document (#601, #598).
                 var moves = HtmlMovePipeline.Run( stage.MoveRule!, sources, null, ct );
@@ -266,11 +263,8 @@ public static class AutomationPipeline
                 return ( moves.Findings.Sum( finding => finding.Moved.Length ), moves.Changes, AutomationStageChanges.None );
             case AutomationStageKind.Text:
                 var text = TransformPipeline.Run( stage.TextRules!, sources, null, ct );
-                var ( texts, textAccepted ) = AutomationChanges.Select( number,
-                    [ .. text.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, finding.Before, finding.After, finding.DependsOn ) ) ],
-                    text.Findings.Select( finding => finding.Number ),
-                    rejected );
-                return ( text.Findings.Length, texts.LeftOut.IsEmpty ? text.AcceptAll( ct ) : text.Accept( textAccepted, ct ), texts );
+                return AutomationChanges.Review( number, text, text.Findings,
+                    finding => ( finding.RuleId, finding.Path, finding.Before, finding.After ), rejected, ct );
             default:
                 throw new UnreachableException();
         }

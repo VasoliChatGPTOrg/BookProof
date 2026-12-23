@@ -30,9 +30,6 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
     private const string Format = "format-source";
     private const string Scope = "source-scope";
     private const string Clean = "clean-html";
-    private const string Wrap = "source-wrap";
-    private const string Unwrap = "source-unwrap";
-    private const string Rename = "source-rename";
     private const string Configure = "source-format-options";
 
     internal static IEnumerable<string> EditorContextCommands => [ Format, Configure, Clean ];
@@ -47,11 +44,13 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
         ( Clean, "PreviewCleanHTMLTransformations", "clean-html" )
     ];
 
-    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Tags { get; } = [
-        ( Wrap, "WrapSourceSelectionInAnInlineTag", "code" ),
-        ( Unwrap, "UnwrapContainingSourceInlineElement", "code" ),
-        ( Rename, "RenameContainingSourceTag", "edit" )
+    private static ImmutableArray<( string Id, string TitleKey, string Icon, SourceTagPrompt Prompt )> TagCommands { get; } = [
+        ( "source-wrap", "WrapSourceSelectionInAnInlineTag", "code", SourceTagPrompt.Wrap ),
+        ( "source-unwrap", "UnwrapContainingSourceInlineElement", "code", SourceTagPrompt.None ),
+        ( "source-rename", "RenameContainingSourceTag", "edit", SourceTagPrompt.Rename )
     ];
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Tags { get; } = [ .. TagCommands.Select( tag => ( tag.Id, tag.TitleKey, tag.Icon ) ) ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Options { get; } = [
         ( Configure, "SourceFormattingOptions", "settings" )
@@ -64,9 +63,10 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
         router.Register( Clean, actions.Clean, () => TransformUnavailable( false ) );
         router.Register( Scope, actions.ChooseScope, ScopeUnavailable );
         router.Register( [ Chapter, Book, Selection ], actions.SelectScope, _ => ScopeUnavailable() );
-        router.Register( Wrap, () => actions.EditTag( new( Wrap, SourceTagPrompt.Wrap ) ), TagUnavailable );
-        router.Register( Unwrap, () => actions.EditTag( new( Unwrap, SourceTagPrompt.None ) ), TagUnavailable );
-        router.Register( Rename, () => actions.EditTag( new( Rename, SourceTagPrompt.Rename ) ), TagUnavailable );
+        foreach ( var tag in TagCommands )
+        {
+            router.Register( tag.Id, () => actions.EditTag( new( tag.Id, tag.Prompt ) ), TagUnavailable );
+        }
     }
 
     private string? ScopeUnavailable() => current()?.Editing is null ? text( "WorkspaceNotIncluded" ) : selectionUnavailable();

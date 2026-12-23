@@ -5,33 +5,37 @@ public sealed record SuppressedProofingOccurrence( ProofingDiagnostic Finding, s
 /// <summary>One view's published check and temporary ignores. Late scans cannot change the active results or their ignore list.</summary>
 public sealed class ProofingResults( FindingsRegistry registry, Action? published = null )
 {
-    private ProofingQueue? _queue;
+    private sealed record Publication( FindingsRun Run, ProofingScope Request, ProofingSettings Settings, bool Live, ProofingProviders? Providers );
+
+    private Publication? _publication;
     private const int ProofingContextCharacters = 16;
 
     private HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
     private EditingSession? _ignoredOccurrenceSession;
 
-    public bool Live => _queue?.Live == true;
+    public bool Live => _publication?.Live == true;
 
     public ProofingQueue? Current( EditingSession session ) =>
-        _queue is { } queue && queue.Request.IsCurrent( session ) && registry.IsCurrent( session, queue.Results ) ? queue : null;
+        _publication is { } publication && publication.Request.IsCurrent( session ) &&
+        registry.Current( session, FindingSource.Proofing ) is { } findings && ReferenceEquals( publication.Run, findings.Run ) &&
+        registry.IsCurrent( session, findings ) ? new( publication.Request, publication.Settings, findings, publication.Live, publication.Providers ) : null;
 
     public void Clear( EditingSession session )
     {
-        _queue = null;
+        _publication = null;
         registry.Withdraw( session, FindingSource.Proofing );
     }
 
     public void ChangeSettings( EditingSession session, Action change )
     {
-        var queue = Current( session );
+        var publication = Current( session ) is null ? null : _publication;
         change();
         session.Touch();
-        if ( queue is not null )
+        if ( publication is not null && ReferenceEquals( publication, _publication ) )
         {
-            _queue = queue with
+            _publication = publication with
             {
-                Request = queue.Request with
+                Request = publication.Request with
                 {
                     Version = session.ChangeVersion
                 }
@@ -56,6 +60,8 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
     public void IgnoreMatching( ProofingQueue queue, ProofingIgnoreRule rule )
     {
         var request = queue.Request;
+        if ( !queue.SameVersion( Current( request.Session ) ) )
+            return;
         var state = request.Session.Workspace;
         state.ProofingIgnoreRules.Add( rule );
         request.Session.Touch();
@@ -83,7 +89,7 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
             return false;
         _ignoredOccurrences = retainedIgnores;
         _ignoredOccurrenceSession = request.Session;
-        _queue = new( request, settings, results, live, providers );
+        _publication = new( run, request, settings, live, providers );
         published?.Invoke();
         return true;
     }
@@ -94,6 +100,8 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
     /// </summary>
     private bool Resolve( ProofingQueue queue, IEnumerable<ProofingDiagnostic> findings, FindingResolution resolution, ProofingScope? request = null )
     {
+        if ( _publication is not { } publication || !ReferenceEquals( publication.Request, queue.Request ) )
+            return false;
         var chosen = findings.ToHashSet();
         var ids = queue.Findings
             .Where( finding => finding.Resolution == FindingResolution.Open && chosen.Contains( finding.Diagnostic ) )
@@ -101,11 +109,13 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
         var revised = queue.Results.Resolve( ids, resolution );
         if ( !registry.Revise( queue.Results, revised ) )
             return false;
-        _queue = queue with
+        if ( request is not null && ReferenceEquals( publication, _publication ) )
         {
-            Request = request ?? queue.Request,
-            Results = revised
-        };
+            _publication = publication with
+            {
+                Request = request
+            };
+        }
         return true;
     }
 

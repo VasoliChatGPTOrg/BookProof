@@ -30,6 +30,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     public bool IsComparisonCurrent( ReviewProject project ) => Comparison is not null && project.Options == _options && IsContentCurrent( project );
 
+    /// <summary>The committed comparison available to read-only consumers of this session.</summary>
+    public Comparison? CurrentComparison( EditingSession session ) => IsComparisonCurrent( session.Project ) ? Comparison : null;
+
     /// <summary>Reconciles imported or externally changed review state only against a current committed comparison.</summary>
     public bool ReconcileReviewDecisions( EditingSession session ) => Comparison is not null && session.Project.Options == _options &&
         _original is not null && _revision is not null && session.RetainReviewed( Comparison, _original, _revision );

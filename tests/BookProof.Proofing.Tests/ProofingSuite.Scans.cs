@@ -118,6 +118,8 @@ public sealed partial class ProofingSuite
 
         Assert.True( runs is [ { CheckOcr: false, CheckSpelling: true, CheckGrammar: false, CheckTypography: false, Live: true }, { CheckOcr: false, CheckSpelling: false, CheckGrammar: true, CheckTypography: false, Live: true }, { CheckOcr: false, CheckSpelling: false, CheckGrammar: false, CheckTypography: true, Live: true }, _ ] );
         Assert.True( runs[ 3 ] == settings && session.Workspace.Proofing == settings && session.ChangeVersion == version );
+        // #704 and #285–287. Only a provider in the owner table can override the project defaults.
+        Assert.Throws<ArgumentOutOfRangeException>( "command", () => ProofingScanCommands.Settings( "proof-check-other", settings ) );
         session.Workspace.Proofing = settings with
         {
             OcrProvider = OcrProofingProvider.Disabled

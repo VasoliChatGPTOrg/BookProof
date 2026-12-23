@@ -50,7 +50,9 @@ public sealed partial class StudioWindow
 
     private sealed class FindHost( StudioWindow window ) : FeatureHost( window ), IFindPanelHost, ISearchEverywhereHost
     {
-        public ReviewAnalysis Analysis => Window._analysis;
+        public bool HasComparison => Window._analysis.Comparison is not null;
+
+        public Comparison? CurrentComparison( EditingSession session ) => Window._analysis.CurrentComparison( session );
 
         public FindSession? ActiveFind => Window.ActiveFind;
 

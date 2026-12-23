@@ -7,9 +7,12 @@
   <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../../src/BookProof.Modules/BookProof.Modules.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Navigation" ProjectPath="../../src/BookProof.Navigation/BookProof.Navigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../../src/BookProof.Projection/BookProof.Projection.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon.Session" ProjectPath="../../src/BookProof.Ribbon.Session/BookProof.Ribbon.Session.csproj" />
     <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <Compile Include="../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs" Link="ComparisonFixtures.cs" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />

@@ -91,7 +91,7 @@ public sealed class DocumentSplitPresenter( IDocumentSplitHost host )
     private DockPanel SecondPane( SecondDocumentView second, bool designable )
     {
         var buffer = second.Buffer;
-        var caption = ChromeText( DocumentSurfacesText.SecondView, StudioClasses.Muted );
+        var caption = DocumentPanes.SourceHeaderLabel( DocumentSurfacesText.SecondView, StudioClasses.SourceFilename );
         TrimmingRow header = new( caption, Glyph( "split" ), caption, Row( DocumentViewCommands.Editors.Select( Choice ) ), host.CloseButton() );
         DockPanel.SetDock( header, Dock.Top );
         return new()

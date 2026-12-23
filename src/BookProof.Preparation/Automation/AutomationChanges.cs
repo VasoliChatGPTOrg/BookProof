@@ -24,38 +24,39 @@ internal sealed record AutomationStageChanges( ImmutableArray<AutomationChange> 
 internal static class AutomationChanges
 {
     /// <summary>
-    /// The identities of a stage's numbered findings, each with the numbers of the earlier findings it builds on, and the
-    /// numbers to accept: every acceptable finding except the rejected ones and those that build on them.
+    /// Reviews and applies one stage's findings. The preview defines what is acceptable; the review excludes rejected
+    /// changes and the changes that build on them. Every finding keeps its identity in the reported result.
     /// </summary>
-    internal static ( AutomationStageChanges Changes, ImmutableArray<int> Accepted ) Select( int stage,
-        IReadOnlyList<( int Number, string RuleId, string Path, string Before, string After, ImmutableArray<int> DependsOn )> findings,
-        IEnumerable<int> acceptable,
-        IReadOnlySet<AutomationChange> rejected )
+    internal static ( int Changes, ImmutableArray<SourceFileTransformation> Files, AutomationStageChanges Listed ) Review<TFinding>( int stage,
+        ITransformPreview preview,
+        ImmutableArray<TFinding> findings,
+        Func<TFinding, ( string RuleId, string Path, string Before, string After )> describe,
+        IReadOnlySet<AutomationChange> rejected,
+        CancellationToken ct,
+        IEnumerable<int>? acceptable = null )
+        where TFinding : ITransformFinding
     {
         var occurrences = new Dictionary<( string, string, string, string ), int>();
-        var identities = new Dictionary<int, AutomationChange>();
+        var identities = ImmutableArray.CreateBuilder<AutomationChange>( findings.Length );
+        var excluded = new HashSet<int>();
         foreach ( var finding in findings )
         {
-            var key = ( finding.RuleId, finding.Path, finding.Before, finding.After );
+            var key = describe( finding );
             var occurrence = occurrences.GetValueOrDefault( key );
             occurrences[ key ] = occurrence + 1;
-            identities[ finding.Number ] = new( stage, finding.RuleId, finding.Path, finding.Before, finding.After, occurrence );
-        }
-
-        var excluded = identities
-            .Where( entry => rejected.Contains( entry.Value ) )
-            .Select( entry => entry.Key )
-            .ToHashSet();
-        foreach ( var finding in findings )
-        {
-            if ( finding.DependsOn.Any( excluded.Contains ) )
+            var identity = new AutomationChange( stage, key.RuleId, key.Path, key.Before, key.After, occurrence );
+            identities.Add( identity );
+            if ( rejected.Contains( identity ) || finding.DependsOn.Any( excluded.Contains ) )
             {
                 excluded.Add( finding.Number );
             }
         }
 
-        var changes = new AutomationStageChanges( [ .. findings.Select( finding => identities[ finding.Number ] ) ],
-            [ .. excluded.Select( number => identities[ number ] ) ] );
-        return ( changes, [ .. acceptable.Where( number => !excluded.Contains( number ) ) ] );
+        var proposed = identities.MoveToImmutable();
+        var changes = new AutomationStageChanges( proposed, [ .. excluded.Select( number => proposed[ number - 1 ] ) ] );
+        var files = excluded.Count == 0 ? preview.AcceptAll( ct ) : preview.Accept( Accepted(), ct );
+        return ( findings.Length, files, changes );
+
+        IEnumerable<int> Accepted() => ( acceptable ?? findings.Select( finding => finding.Number ) ).Where( number => !excluded.Contains( number ) );
     }
 }

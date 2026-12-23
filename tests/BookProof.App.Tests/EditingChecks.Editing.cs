@@ -346,6 +346,26 @@ public sealed partial class EditingChecks
         Assert.True( editor.Text == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );
     }
 
+    // #646 (source commands supplied by the module) and #704. Formatting from Design opens Code and edits the draft.
+    [ AvaloniaFact( DisplayName = "Format source opens the Code editor for the active Design resource and keeps the book unchanged" ) ]
+    public void FormatSourceOpensCodeForDesignResource()
+    {
+        const string path = "book.xhtml";
+        var ( studio, book ) = OpenEditNavigationRevision();
+        Execute( studio, "view-design" );
+        Assert.False( studio.Views[ BookSide.Revision ].Editors.ContainsKey( path ) );
+        var source = book.GetDocumentSource( path );
+
+        Execute( studio, "format-source" );
+
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        Assert.Equal( EditorView.Code, studio.State.Editor );
+        Assert.Equal( buffer.Draft, editor.Text );
+        Assert.NotEqual( source, buffer.Draft );
+        Assert.Equal( source, book.GetDocumentSource( path ) );
+    }
+
     [ AvaloniaFact( DisplayName = "Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo" ) ]
     public void CleanHtmlRequiresExactPreview()
     {

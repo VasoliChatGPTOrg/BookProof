@@ -17,7 +17,6 @@
     <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="../BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
     <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Session" ProjectPath="../BookProof.Ribbon.Session/BookProof.Ribbon.Session.csproj" />
