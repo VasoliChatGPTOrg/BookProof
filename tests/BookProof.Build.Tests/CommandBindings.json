@@ -234,6 +234,7 @@
     "Register -> router.Register(DryRun)",
     "Register -> router.Register(Export)",
     "Register -> router.Register(Import)",
+    "Register -> router.Register(Report)",
     "Register -> router.RegisterGroup(lambda)"
   ],
   "src/BookProof.Automation/Preparation/PreparationReviews.cs": [

@@ -17,7 +17,7 @@ namespace Vipl.BookProof.Preparation;
 internal sealed class StructureXPathContext : XsltContext
 {
     /// <summary>The prefix bound to the EXSLT regular expression namespace, as calibre writes it.</summary>
-    internal const string RegularExpressionPrefix = "re";
+    private const string RegularExpressionPrefix = "re";
 
     /// <summary>The one extension function, by the qualified name an expression calls it with.</summary>
     internal const string TestFunction = RegularExpressionPrefix + ":" + TestName;

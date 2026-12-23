@@ -161,7 +161,9 @@ applications** for the packaged binaries. This path cannot publish a release.
 
 The periodic CodeQL job traces the full solution, the SingleView tests and
 their host, and the browser, Android and iOS heads in separate databases.
-Each starts from source with a distinct code scanning category. The iOS
+Each starts from source with a distinct code scanning category. The browser
+scan requires the managed assembly from the Compile target. The integration
+job publishes the linked WebAssembly site and runs its browser tests. The iOS
 target is the unsigned simulator. The platform scans run only as part of
 the quality review. Periodic Qodana and InspectCode still target the source
 solution, which excludes the platform heads and SingleView projects.
@@ -235,6 +237,12 @@ MSBuild references and filtered solution are passed to all platform jobs as one 
 No platform job rebuilds a registered module from source. The integrated InspectCode gate
 uses the filtered integration solution and the locked binary modules. Qodana and CodeQL use the same scoped source composition and gate platform builds.
 Periodic full-source review remains a separate regression check under #670.
+
+Both integrated and periodic Qodana scans start without a shared Rider index.
+On 23 December 2026, four snapshots used 9.19 GB of the 9.81 GB stored in GitHub Actions caches.
+Keeping these indexes per commit risks evicting module packages, symbol indexes and native test receipts.
+The scans still upload reports and enforce the same gates. Module-local analysis reuse remains keyed
+to verified compiler inputs and policy (#703).
 
 ### Module timings
 

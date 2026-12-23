@@ -67,6 +67,16 @@ No GitHub jobs were skipped in this experiment.
 Node 24 took roughly 10–18 ms per synthetic scenario on the development runner. This measures planner and key
 decisions only. It excludes Roslyn, cache transfers, analyzers and package work.
 
+## Reading a cache miss
+
+The impact receipt counts changed declarations and their consumers in the current module.
+A zero count does not establish that its compiler inputs are identical. The job summary distinguishes
+local inputs, the inspection tool, compiler context and declarations. When the worker compared
+verified upstream receipts, `changedReferences` lists changed, added or removed contracts in the
+dependency graph. An empty list means no contract changed. An absent list means no comparison was
+available. A contract can change without invalidating a consumer, for example when a producer adds
+an unrelated class. The list explains the inputs and never authorizes a cache hit.
+
 ## Server validation
 
 * Compare cold and warm successful runs on main. Record the run and job URLs, revisions, number of affected packages,

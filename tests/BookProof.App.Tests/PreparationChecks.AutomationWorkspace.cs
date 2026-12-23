@@ -206,10 +206,10 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         var revision = Snapshot( studio.Session.Project.After! );
         CheckWorkspaceRibbon( studio, "workspace-automation", StudioRibbonTab.Automation, [ StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply" ] );
+            [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply", "automation-report" ] );
         Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == AutomationText.AutomationPlanEmpty && studio.CommandUnavailable( "automation-export" ) == AutomationText.AutomationPlanEmpty
-            && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
-            "An empty plan offers a dry run, an export or Apply" );
+            && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst && studio.CommandUnavailable( "automation-report" ) == AutomationText.AutomationDryRunFirst,
+            "An empty plan offers a dry run, an export, Apply or a report" );
 
         // Each stage is edited in its kind's rule editor; keeping its rules applies nothing.
         // #421: the workspace opens with the panel, so its toggle is not needed to show it.
@@ -237,6 +237,14 @@ public sealed partial class PreparationChecks
         // The approval captures of 2026-12-22 (#598) showed the heading of the chosen documents cut at the edge of the narrow panel.
         CheckNotCutOff( [ .. studio.GetVisualDescendants().OfType<TextBlock>().Where( text => text.Classes.Contains( StudioClasses.PanelHeading ) && text.IsEffectivelyVisible ) ],
             "A panel heading is cut off at the panel width" );
+
+        // #429, the V17 reference's "Export report": the shown run goes to a file, and the book and the run stay as they are.
+        var reportPath = Path.Combine( TempDirectory, "automation-report.json" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( reportPath );
+        Execute( studio, "automation-report" );
+        Assert.Equal( UiText.Format( AutomationText.AutomationReportExported, 2, "automation-report.json" ), studio.GlobalStatus.Text );
+        Assert.Contains( "\"file\": \"book.xhtml\"", File.ReadAllText( reportPath ), StringComparison.Ordinal );
+        Assert.True( studio.ShownAutomationPreview is not null && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "The report changed the run or the book" );
 
         // Apply writes only the chosen stage as one undoable step.
         results.Selection.Deselect( 1 );

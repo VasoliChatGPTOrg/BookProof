@@ -9,7 +9,7 @@
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
-    <Compile Include="../BookProof.TestFixtures/DocumentFixtures.cs" Link="DocumentFixtures.cs" />
+    <ProjectReference Include="../BookProof.Document.TestFixtures/BookProof.Document.TestFixtures.csproj" />
     <None Include="../../samples/*" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>

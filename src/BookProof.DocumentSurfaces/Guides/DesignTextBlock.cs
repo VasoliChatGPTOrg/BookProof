@@ -15,7 +15,7 @@ public sealed partial class DesignTextBlock : SelectableTextBlock
     public IReadOnlyList<AnnotationMark> Annotations
     {
         get;
-        set
+        private set
         {
             field = value;
             InvalidateVisual();

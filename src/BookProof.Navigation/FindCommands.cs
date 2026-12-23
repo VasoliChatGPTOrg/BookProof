@@ -8,7 +8,7 @@ public sealed record FindReplacementActions( Func<bool, Task> Preview, Func<bool
 /// <summary>Find panel commands use the shared router and always act on the current view.</summary>
 public sealed class FindCommands( Func<FindSession?> current, Func<string, string> text )
 {
-    public const string Focus = "find";
+    private const string Focus = "find";
     public const string Run = "find-run";
     public const string Next = "find-next";
     public const string Previous = "find-previous";

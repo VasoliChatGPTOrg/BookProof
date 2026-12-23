@@ -66,7 +66,7 @@ public sealed class ValidationReports( ReviewAnalysis analysis, Func<EditingSess
         await write( path );
     }
 
-    public static string Confirmation( string path, ValidationReportDocument report ) => Path.GetExtension( path ).ToLowerInvariant() switch
+    private static string Confirmation( string path, ValidationReportDocument report ) => Path.GetExtension( path ).ToLowerInvariant() switch
     {
         ValidationReportExport.HtmlExtension => FindingsText.ValidationHtmlReportExported,
         ValidationReportExport.TextExtension => FindingsText.ValidationTextReportExported,

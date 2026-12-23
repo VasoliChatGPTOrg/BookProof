@@ -96,7 +96,7 @@ public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScop
 
     private void DecisionChanged( object? sender, EventArgs args ) => host.RefreshCommands( _decisions );
 
-    public void RefreshAvailability()
+    private void RefreshAvailability()
     {
         host.RefreshCommands( _navigation );
         host.RefreshCommands( _decisions );

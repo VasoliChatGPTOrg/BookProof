@@ -8,7 +8,6 @@ namespace Vipl.BookProof.Formatting;
 /// <summary>What formatting the selected text needs from the workspace: its selection, its edits and the failures it shows (#581).</summary>
 public interface ICharacterFormattingHost
 {
-    EditingSession Session { get; }
     SourceSelectionState Selections { get; }
     SourceContentEdits ContentEdits { get; }
     IReadOnlyDictionary<string, List<Control>> Commands { get; }
@@ -28,8 +27,6 @@ public interface ICharacterFormattingHost
     bool IsExpected( Exception failure );
 
     void ReportFailure( Exception failure, string operation, string? message );
-
-    void ShowStatus( string message );
 }
 
 /// <summary>Formats the text selected in Code or Design and keeps the format that the painter copied.</summary>

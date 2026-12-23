@@ -101,6 +101,22 @@ public sealed class InterfaceCatalogTests : IDisposable
         Assert.Equal( one, InterfaceCatalog.All( _sources.FullName )[ 0 ].Entries( Hebrew ).ToDictionary() );
     }
 
+    // #521: English texts go on changing while a language is translated. The answer to an earlier list, by number or by name, writes
+    // what is still true, and leaves a changed entry to the next list; a list says what has changed since.
+    [ Theory ]
+    [ InlineData( "{0}\n1\tOtwórz {{0}}\n3\tPierwszy\n4\tZamknij" ) ]
+    [ InlineData( "One.Open\tOtwórz {{0}}\nOne.Lines\tPierwszy\nTwo.Close\tZamknij" ) ]
+    public void AnswerToAnEarlierListWritesWhatIsStillTrue( string answer )
+    {
+        var list = CatalogExchange.Export( InterfaceCatalog.All( _sources.FullName ), Polish );
+        Write( "One.resx", ( "Open", "Open {0}" ), ( "Lines", "One line" ), ( "New", "New" ) );
+        var catalogs = InterfaceCatalog.All( _sources.FullName );
+        Assert.Equal( [ "new One.New", "gone One.Page", "changed One.Lines" ], CatalogExchange.Changes( catalogs, list ) );
+        Assert.Equal( 2, CatalogExchange.Import( catalogs, Polish, string.Format( null, answer, list.Split( '\n' )[ 0 ] ), list ) );
+        Assert.Equal( "One.Open\tOtwórz {0}\nTwo.Close\tZamknij\n", File.ReadAllText( Path.Combine( _root.FullName, "languages", "pl.txt" ) ) );
+        Assert.Throws<InvalidDataException>( () => CatalogExchange.Import( catalogs, Polish, "1\tOtwórz {0}", list ) );
+    }
+
     // #521 and #626: an answer with a changed argument, a broken format, a spelled-out shortcut, an unknown number or an
     // empty text is refused as a whole.
     [ Theory ]

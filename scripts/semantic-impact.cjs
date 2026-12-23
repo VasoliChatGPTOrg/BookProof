@@ -100,7 +100,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     CustomAfterMicrosoftCommonTargets: join(root, 'tools/BookProof.ModuleBuild/Analysis/CompilerInputs.targets')};
   let index, inputs, report, equivalent = false;
   let reason = 'cold cache';
-  let changed;
+  let changed, changedReferences;
   const run = Number(env.GITHUB_RUN_NUMBER);
   const audit = !Number.isSafeInteger(run) || run % 20 === 0;
   let previous, qodana, reusedQodana = false;
@@ -109,15 +109,21 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     if (audit || env.BOOKPROOF_IMPACT !== 'reuse' || !env.IMPACT_MATCH || !entry.dependencies?.length) return;
     try {
       const prior = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
-      if (!hex(prior.reference?.implementation) || !hex(prior.reference.contract) || prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana) ||
-          !compatible(prior.references, references(root, entry, modules), prior.index.identifiers) ||
+      if (!hex(prior.reference?.implementation) || !hex(prior.reference.contract) || prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana)) return;
+      const upstream = references(root, entry, modules);
+      if (prior.references && upstream) {
+        const ids = new Set([...Object.keys(prior.references), ...Object.keys(upstream)]);
+        changedReferences = [...ids].filter(id => prior.references[id]?.contract !== upstream[id]?.contract ||
+          prior.references[id]?.assembly !== upstream[id]?.assembly).sort();
+      }
+      if (!compatible(prior.references, upstream, prior.index.identifiers) ||
           sha256(readFileSync(binary)) !== prior.archive) return;
       const current = policy();
       if (!current.image || digest({model: prior.keys.compile, image: current.image, policy: sha256(current.policy)}) !== prior.keys.qodana) return;
       store('bind', prior.commit, prior.archive);
       writeFileSync(join(root, '.bookproof/modules/rebound.json'), JSON.stringify(prior.reference));
       const decision = {owner, head: env.GITHUB_SHA, base: prior.commit, inspect: 'skip', qodana: 'skip',
-        build: 'skip', reason: 'unchanged source and consumed compiler contracts'};
+        build: 'skip', changedReferences, reason: 'unchanged source and consumed compiler contracts'};
       const folder = join(root, '.bookproof/module-cache');
       mkdirSync(folder, {recursive: true});
       writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decision));
@@ -134,13 +140,20 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
         reason = index.fallback.join(', ') || 'incomplete compiler context';
         return;
       }
-      inputs = keys(entry, index, sha256(readFileSync(tool)));
+      const toolHash = sha256(readFileSync(tool));
+      inputs = keys(entry, index, toolHash);
       if (!env.IMPACT_MATCH) return;
       previous = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
       changed = affected([previous.index], [index]).size;
       equivalent = previous.keys.inspect === inputs.inspect;
-      if (!equivalent) reason = 'source, tool, declarations or reference context changed';
-      else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';
+      if (!equivalent) {
+        const differences = [];
+        if (previous.local !== entry.local) differences.push('local inputs');
+        if (previous.tool !== toolHash) differences.push('InspectCode tool');
+        if (previous.index.context !== index.context) differences.push('compiler context');
+        if (changed) differences.push('declarations');
+        reason = differences.length ? 'Changed: ' + differences.join(', ') : 'inspection key mismatch';
+      } else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';
       else if (audit) reason = 'periodic full comparison';
       else {
         reason = 'identical source and compiler reference contracts';
@@ -165,13 +178,14 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
   }
   function finish(output, archive, elapsed) {
     const decisions = {owner, head: env.GITHUB_SHA, base: previous?.commit, inspect: report ? 'skip' : 'run',
-      qodana: reusedQodana ? 'skip' : 'run', reason, changed};
+      qodana: reusedQodana ? 'skip' : 'run', reason, changed, changedReferences};
     const folder = join(root, '.bookproof/module-cache');
     mkdirSync(folder, {recursive: true});
     writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decisions));
     const message = ['### Scoped InspectCode', '', (report ? 'Restored' : 'Executed') + ' — ' + reason + '.',
       (index?.symbols?.length ?? 0) + ' declarations. ' + (changed === undefined ? 'No comparable index.' :
         changed + ' declarations changed or depend on changes.'),
+      ...(changedReferences?.length ? ['Changed upstream contracts: ' + changedReferences.join(', ') + '.'] : []),
       (equivalent && !report ? 'Matching result verified again in ' + (elapsed / 1000).toFixed(2) + ' s. ' : '') +
       'Scoped Qodana: ' + (reusedQodana ? 'restored' : 'executed') + '.',
       'Mandatory cleanup, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];

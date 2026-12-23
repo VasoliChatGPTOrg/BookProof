@@ -71,6 +71,7 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         Assert.True( results.Publish( Begin(), scope, new(), [ issue ] ) );
         // #680. A rescan can publish the same finding while its confirmation dialog is open.
         var confirmed = results.Current( session )!;
+        Assert.False( confirmed.Live );
         Assert.True( results.Publish( Begin(), scope, new(), [ issue ] ) );
         var queue = results.Current( session )!;
         Assert.False( confirmed.MatchesConfirmation( queue, issue, issue ) );
@@ -107,7 +108,7 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         var results = new ProofingResults( registry );
         var ( issue, scope ) = ProofingSection( session );
         var run = registry.Begin( FindingSource.Proofing, scope.Input );
-        Assert.True( results.Publish( run, scope, new(), [ issue ] ) );
+        Assert.True( results.Publish( run, scope, new(), [ issue ], live: true ) );
         var previous = Assert.IsType<ProofingQueue>( results.Current( session ) );
         Assert.True( previous.MatchesConfirmation( results.Current( session ), issue, issue ) );
 
@@ -116,6 +117,7 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
         Assert.True( registry.Revise( previous.Results, revised ) );
         var current = Assert.IsType<ProofingQueue>( results.Current( session ) );
         Assert.Same( revised, current.Results );
+        Assert.True( current.Live );
         Assert.Empty( current.Open );
         Assert.False( previous.MatchesConfirmation( current, issue, issue ) );
         Assert.False( results.IgnoreOnce( previous, issue ) );

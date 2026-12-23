@@ -95,7 +95,7 @@ public sealed class StructureXPath
     /// </summary>
     /// <exception cref="InvalidDataException">The expression selects text, an attribute or another node that is not an element, or its
     /// re:test pattern is refused.</exception>
-    internal IEnumerable<XPathNavigator> SelectElements( XPathNavigator document )
+    private IEnumerable<XPathNavigator> SelectElements( XPathNavigator document )
     {
         // Only the checked node-set expression reaches the navigator. SelectFirst consumes the
         // same sequence without constructing another XPath expression from the user's text.

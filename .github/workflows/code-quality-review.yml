@@ -177,6 +177,12 @@ jobs:
         env:
           PROJECT: ${{ matrix.project }}
         run: |
+          # #675. Trace C# before the WebAssembly linker. Integration publishes and runs the site.
+          if [[ "$PROJECT" == src/BookProof.Browser ]]; then
+            dotnet build "$PROJECT" -c Release -m:1 -t:Compile
+            test -s "$PROJECT/obj/Release/net11.0-browser/BookProof.Browser.dll"
+            exit 0
+          fi
           args=()
           if [[ "$PROJECT" == src/BookProof.iOS ]]; then
             args=(-r iossimulator-arm64)

@@ -128,7 +128,7 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
     /// reads the text the rules before it leave unchanged. Apply then writes only that rule's accepted changes; the rules kept
     /// are those shown.
     /// </summary>
-    protected ImmutableArray<TRule> PreviewedRules => SoloRule is { } solo
+    private ImmutableArray<TRule> PreviewedRules => SoloRule is { } solo
         ? [ .. Rules.Select( rule => ReferenceEquals( rule, solo ) ? rule : WithHead( rule, Head( rule ) with
         {
             Enabled = false

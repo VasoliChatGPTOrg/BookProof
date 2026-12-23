@@ -31,6 +31,19 @@ public sealed partial class WorkflowTests
         Assert.Equal( "${{ matrix.category }}", Field( analyze[ "with" ], "category" ) );
     }
 
+    // #675. Run 51447963425 linked two HarfBuzz archives during the C# scan. Keep the native link in publish.
+    [ Fact ]
+    public void BrowserSourceScanCompilesManagedCodeAndIntegrationRunsTheLinkedSite()
+    {
+        var trace = Commands( Load( "code-quality-review.yml" )[ "jobs" ][ "global-codeql" ] );
+        Assert.Contains( "src/BookProof.Browser", trace );
+        Assert.Contains( "dotnet build \"$PROJECT\" -c Release -m:1 -t:Compile", trace );
+        Assert.Contains( "test -s \"$PROJECT/obj/Release/net11.0-browser/BookProof.Browser.dll\"", trace );
+        var browser = Commands( Jobs[ "browser" ] );
+        Assert.Contains( "dotnet publish src/BookProof.Browser", browser );
+        Assert.Contains( "node tests/browser/smoke.mjs", browser );
+    }
+
     // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
     [ Fact ]
     public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()

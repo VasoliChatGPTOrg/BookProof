@@ -30,37 +30,76 @@ public static class CatalogExchange
     }
 
     /// <summary>
-    /// Writes the answers, <c>number, tab, translation</c>, into the catalogs and returns how many. Refuses the whole answer
-    /// with every problem in it, so no catalog is half written. A right-to-left language receives its isolates here.
+    /// Writes the answers, <c>number, tab, translation</c>, into the language file and returns how many. Refuses the whole answer
+    /// with every problem in it, so no language is half written. A right-to-left language receives its isolates here.
     /// </summary>
     public static int Import( IEnumerable<InterfaceCatalog> catalogs, InterfaceLocale locale, string answer )
     {
         var entries = Missing( catalogs, locale );
-        var lines = answer.ReplaceLineEndings( "\n" ).Split( '\n', StringSplitOptions.RemoveEmptyEntries );
-        if ( lines.FirstOrDefault() != Identity( entries ) )
+        if ( Lines( answer ).FirstOrDefault() != Identity( entries ) )
         {
             throw new InvalidDataException( "The answer belongs to another list. Export the missing entries again." );
         }
+        return Import( locale, Lines( answer )[ 1.. ], entries.Index().ToDictionary( item => Number( item.Index + 1 ), Entry? ( item ) => item.Item ) );
+    }
+
+    /// <summary>
+    /// The same for an answer to an earlier list, by number or by <c>Catalog.Key</c>. A translation whose English text is gone or
+    /// has changed since is left out, so that the next list asks for it.
+    /// </summary>
+    public static int Import( IEnumerable<InterfaceCatalog> catalogs, InterfaceLocale locale, string answer, string list )
+    {
+        var current = Current( catalogs );
+        var places = new Dictionary<string, Entry?>( StringComparer.Ordinal );
+        foreach ( var listed in Listed( list ) )
+        {
+            places[ listed.Number ] = places[ listed.Name ] = current.GetValueOrDefault( listed.Name ) is { } entry && Same( entry, listed.English ) ? entry : null;
+        }
+        var lines = Lines( answer );
+        var identified = lines is [ [ '#', .. ], .. ];
+        if ( identified ? lines[ 0 ] != Lines( list )[ 0 ] : lines.Any( line => char.IsAsciiDigit( line[ 0 ] ) ) )
+        {
+            throw new InvalidDataException( "The answer belongs to another list." );
+        }
+        return Import( locale, identified ? lines[ 1.. ] : lines, places );
+    }
+
+    /// <summary>What an earlier list no longer says: entries that are new, gone or have another English text.</summary>
+    public static ImmutableArray<string> Changes( IEnumerable<InterfaceCatalog> catalogs, string list )
+    {
+        var current = Current( catalogs );
+        var listed = Listed( list ).ToDictionary( entry => entry.Name, entry => entry.English, StringComparer.Ordinal );
+        return
+        [
+            .. current.Where( entry => !listed.ContainsKey( entry.Key ) && !string.IsNullOrWhiteSpace( entry.Value.English ) ).Select( entry => $"new {entry.Key}" ),
+            .. listed.Keys.Where( name => !current.ContainsKey( name ) ).Select( name => $"gone {name}" ),
+            .. listed.Where( entry => current.TryGetValue( entry.Key, out var now ) && !Same( now, entry.Value ) ).Select( entry => $"changed {entry.Key}" )
+        ];
+    }
+
+    private static int Import( InterfaceLocale locale, IEnumerable<string> lines, Dictionary<string, Entry?> places )
+    {
         List<string> problems = [];
         var translated = new Dictionary<Entry, string>();
-        foreach ( var line in lines.Skip( 1 ) )
+        foreach ( var line in lines )
         {
             var parts = line.Split( Separator, 2 );
-            if ( parts.Length < 2 || !int.TryParse( parts[ 0 ], NumberStyles.None, CultureInfo.InvariantCulture, out var number ) || number < 1 || number > entries.Length )
+            if ( parts.Length < 2 || !places.TryGetValue( parts[ 0 ], out var place ) )
             {
                 problems.Add( "No entry has the number of this line: " + line );
                 continue;
             }
-            var entry = entries[ number - 1 ];
+            if ( place is not { } entry )
+                continue;
             var text = InterfaceLanguageText.Unescaped( parts[ 1 ] );
             text = locale.RightToLeft ? CatalogRules.Isolated( text ) : text;
             if ( string.IsNullOrWhiteSpace( text ) || !translated.TryAdd( entry, text ) )
             {
-                problems.Add( $"{number} is empty or repeated" );
+                problems.Add( $"{parts[ 0 ]} is empty or repeated" );
             }
             else if ( CatalogRules.Problem( entry.English, text, locale ) is { } problem )
             {
-                problems.Add( $"{number} {entry.Catalog.Name}.{entry.Key} {problem}" );
+                problems.Add( $"{parts[ 0 ]} {entry.Catalog.Name}.{entry.Key} {problem}" );
             }
         }
         if ( problems.Count > 0 )
@@ -81,6 +120,19 @@ public static class CatalogExchange
 
     private static ImmutableArray<Entry> Missing( IEnumerable<InterfaceCatalog> catalogs, InterfaceLocale locale ) =>
         [ .. catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ).Select( entry => new Entry( catalog, entry.Key, entry.Value ) ) ) ];
+
+    /// <summary>Every English entry under <c>Catalog.Key</c>.</summary>
+    private static Dictionary<string, Entry> Current( IEnumerable<InterfaceCatalog> catalogs ) =>
+        catalogs.SelectMany( catalog => catalog.English().Select( entry => new Entry( catalog, entry.Key, entry.Value ) ) ).ToDictionary( entry => $"{entry.Catalog.Name}.{entry.Key}", StringComparer.Ordinal );
+
+    private static IEnumerable<( string Number, string Name, string English )> Listed( string list ) =>
+        Lines( list ).Skip( 1 ).Select( line => line.Split( Separator, 3 ) ).Select( parts => ( parts[ 0 ], parts[ 1 ], parts[ 2 ] ) );
+
+    private static bool Same( Entry entry, string escaped ) => InterfaceLanguageText.Escaped( entry.English ) == escaped;
+
+    private static string Number( int number ) => number.ToString( CultureInfo.InvariantCulture );
+
+    private static string[] Lines( string text ) => text.ReplaceLineEndings( "\n" ).Split( '\n', StringSplitOptions.RemoveEmptyEntries );
 
     private static string Identity( ImmutableArray<Entry> entries ) => "#" + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes(
         string.Join( '\n', entries.Select( entry => entry.Catalog.Name + Separator + entry.Key + Separator + entry.English ) ) ) ) )[ .. 16 ];

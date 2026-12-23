@@ -71,6 +71,21 @@ public sealed partial class AutomationSession
     {
         if ( !HasCurrentPlan || Plan.Stages.IsEmpty )
             return null;
+        var plan = Plan;
+        return await ExportAsync( choose, path => write( plan, path ) );
+    }
+
+    /// <summary>Exports the report of the shown dry run (#429). It keeps that run even when the reviewer changes a choice while the file is chosen.</summary>
+    public async Task<AutomationFileResult?> ExportReportAsync( Func<Task<string?>> choose, Func<AutomationRunReport, string, Task> write )
+    {
+        if ( Preview is not { } preview )
+            return null;
+        var report = AutomationRunReports.Create( preview, _session?.Project.After?.Name );
+        return await ExportAsync( choose, path => write( report, path ) );
+    }
+
+    private async Task<AutomationFileResult?> ExportAsync( Func<Task<string?>> choose, Func<string, Task> write )
+    {
         using var work = _export.Begin();
         var plan = Plan;
         if ( await choose() is not { } path || !IsCurrent( work ) )
@@ -78,7 +93,7 @@ public sealed partial class AutomationSession
         var name = Path.GetFileName( path );
         try
         {
-            await write( plan, path );
+            await write( path );
             return IsCurrent( work ) ? new( name, plan ) : null;
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )

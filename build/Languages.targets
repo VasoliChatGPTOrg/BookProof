@@ -2,9 +2,11 @@
   <!-- #521. A host carries the files of languages/ in one compressed resource, without the lines of catalogs whose module the edition
        does not reference. No module depends on these files, so a changed language rebuilds the hosts alone. -->
   <PropertyGroup>
-    <_LanguageFolder>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)languages/</_LanguageFolder>
-    <_LanguageArchive>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)BookProof.Languages.zip</_LanguageArchive>
-    <_LanguageOmissions>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)omitted-catalogs</_LanguageOmissions>
+    <!-- The SDK computes IntermediateOutputPath only after the project body, which declares the resource. -->
+    <_LanguageOutput>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', '$(Configuration)', '$(TargetFramework)', '$(RuntimeIdentifier)', 'languages'))/</_LanguageOutput>
+    <_LanguageFolder>$(_LanguageOutput)files/</_LanguageFolder>
+    <_LanguageArchive>$(_LanguageOutput)BookProof.Languages.zip</_LanguageArchive>
+    <_LanguageOmissions>$(_LanguageOutput)omitted-catalogs</_LanguageOmissions>
     <_ModuleSources>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)../src'))</_ModuleSources>
   </PropertyGroup>
   <ItemGroup>

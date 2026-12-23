@@ -36,7 +36,7 @@ internal sealed record TransformRuleFileEntry( string Kind,
 /// </summary>
 public static class TransformRuleFile
 {
-    public const string FormatName = "bookproof-transform-rules";
+    private const string FormatName = "bookproof-transform-rules";
     public const int CurrentVersion = 1;
 
     /// <summary>The extension of a rules file of any kind; the file names its kind, so a reader refuses a file of another kind.</summary>

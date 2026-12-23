@@ -43,6 +43,10 @@ internal static class FilePatterns
 
     internal const string AutomationPlanFileName = "BookProof-automation" + AutomationPlanFile.FileExtension;
 
+    internal static string AutomationReportPattern { get; } = Pattern( AutomationRunReports.FileExtension );
+
+    internal const string AutomationReportFileName = "BookProof-automation-report" + AutomationRunReports.FileExtension;
+
     internal static string TransformRulesPattern { get; } = Pattern( TransformRuleFile.FileExtension );
 
     internal const string TransformRulesFileName = "BookProof-rules" + TransformRuleFile.FileExtension;
