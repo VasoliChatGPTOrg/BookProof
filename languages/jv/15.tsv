@@ -1,0 +1,300 @@
+4201	Profil validasi aktif ora ngidini elemen jangkar lan atribut href.
+4202	Profil validasi aktif ora ngidini elemen utawa atribut tabel sing dijaluk printah iki.
+4203	Profil validasi aktif ora ngidini elemen katrangan iki.
+4204	Gambar utawa tabel iki nduweni luwih saka siji katrangan. Benerake XHTML-e sadurunge ngedit katrangan.
+4205	Pilih sumber daya gambar ing buku sing dimuat iki.
+4206	Papan klip ora ngemot tabel utawa teks sing dipisah tab.
+4207	Tabel sing disalin nduweni sel gabungan; salin tabel tanpa rentang larik utawa kolom.
+4208	Edit metadata tetenger kaca
+4209	Dimensi gambar kudu cacah piksel wutuh sing positif, utawa kosong kanggo ukuran otomatis.
+4210	Gambar sing diimpor ora kena ngluwihi wates sumber daya 64 MiB.
+4211	Pilih gambar PNG, JPEG, GIF utawa WebP.
+4212	Selehake kursor ing paragraf isi utawa irah-irahan. Tabel anyar disisipake sawise blok kuwi.
+4213	Pilih siji link sing wis ana kanggo ngedit, utawa pilih isi frasa sing durung nduweni link. Link sing susun utawa tumpang tindhih ora didhukung.
+4214	Selehake siji kursor ing teks isi utawa pilih tetenger kaca sing wis ana.
+4215	Revisi utawa drafe owah nalika tetenger kaca disiapake. Coba maneh nganggo sumber saiki.
+4216	ID tetenger kudu unik ing njero dokumen XHTML-e.
+4217	Ketik jeneng XML sing valid kanggo ID tetenger, tanpa spasi.
+4218	Ketik label kaca cetak.
+4219	Profil validasi aktif ora ngidini suntingan tetenger kaca iki.
+4220	Pilih gambar utawa tabel kanggo ngedit katrangane.
+4221	Pilih teks sing arep diwenehi link, utawa selehake kursor ing njero link sing wis ana.
+4222	Selehake kursor ing sel sing nyakup sawetara larik utawa kolom kanggo misah sel kuwi.
+4223	Selehake kursor ing njero siji sel tabel dhisik.
+4224	Pilih teks ing rong sel utawa luwih saka siji tabel kanggo nggabung sel kuwi.
+4225	Pilih dimensi tabel positif ing njero wates larik, kolom lan sel sing didhukung, kanthi kursor sisipan tanpa pilihan.
+4226	Sel sing dipilih beda jinis header, cakupan utawa referensi headere; tabel ora diowahi.
+4227	Panggabungan mbutuhake kothak sel wutuh ing njero siji grup larik; tabel ora diowahi.
+4228	Tabel kudu nduweni paling ora siji larik lan siji kolom.
+4229	Tabel iki nduweni struktur larik, kolom utawa rentang sing ora didhukung utawa ora jangkep. Edit ing Kode sadurunge nggunakake printah tabel.
+4230	Buku iki ora nduweni gambar sing ana katrangane.
+4231	Anyari sumber gambar
+4232	Anyari sumber link
+4233	Sumber, pilihan, draf target utawa profil owah. Bukak maneh editor link kanggo isi saiki.
+4234	Link dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
+4235	Sumber, pilihan, sumber daya utawa profil validasi owah. Bukak maneh editor gambar kanggo isi saiki.
+4236	Gambar lan manifes dianyari ing siji transaksi. “Wurungake” mulihake titik sumber sadurunge.
+4237	Atribut gambar dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
+4238	Tabel dianyari ing draf aktif. “Wurungake” mulihake isi lan struktur sadurunge.
+4239	Sumber, pilihan utawa profil validasi owah. Bukak maneh editor tabel kanggo isi saiki.
+4240	Perataan gambar wis ditrapake.
+4241	Referensi silang menyang {0} ditambahake ing draf.
+4242	Katrangan wis ditrapake.
+4243	Buku iki ora nduweni gambar sing ana katrangane, mula ora ana sing bisa didaptar.
+4244	Gambar kanthi katrangan sing bakal didaptar miturut urutan maca: {0}.
+4245	Gambar kanthi katrangan sing bakal didaptar miturut urutan maca: {0}. Sing ora nduweni pengenal unik lan bakal didaptar tanpa link: {1}.
+4246	{0}. {1}  ({2})
+4247	Daptar gambar wis digawe. Gambar: {0}.
+4248	Konteks tetenger kaca owah nalika editor kabukak. Suntingan sing luwih anyar tetep dijaga.
+4249	Tetenger kaca dianyari; teks lan spasi antarane tembung tetep dijaga.
+4250	Sumber utawa kursor owah nalika jangkar lagi dijenengi; ora ana sing disisipake.
+4251	Jangkar {0} disisipake ing draf; saiki bisa dadi target link.
+4252	Referensi cathetan sikil wis dicopot.
+4253	Dokumen sing cathetan sikile dinomeri ulang: {0}.
+4254	Copot cathetan sikil
+4255	Busak tabel sing dipilih, kalebu larik lan katrangane?
+4256	Struktur daptar dianyari ing draf bebarengan. Bisa diwurungake; trapake kanggo netepake.
+4257	Bukak PDF pindaian lan kalibrasi kacane sadurunge nggunakake kaca PDF kanggo tetenger.
+4258	Kaca PDF {0} ora nduweni label cetak sing wis dikalibrasi; kalibrasi dhisik sadurunge nyisipake tetenger saka kaca kuwi.
+4259	Ana sawetara label cetak sing nuduhake kaca PDF {0}; pilih labele ing editor tetenger wae.
+4260	Copot gambar sing dipilih saka dokumen iki? File gambar tetep ana ing buku.
+4261	Busak tabel
+4262	Sisipake katrangan
+4263	Daptar gambar
+4264	Copot gambar
+4265	Gambar sing dipilih wis dicopot
+4266	Tabel sing dipilih wis dibusak
+4267	Pamedhot tematik disisipake ing draf; “Wurungake” nyopot pamedhot iki bebarengan karo pamisahan paragraf yen ana.
+4268	Daptar poin
+4269	Daptar anomer
+4270	Tambah inden item daptar
+4271	Kurangi inden item daptar
+4272	Cathetan pungkasan
+4273	Pamedhot tematik
+4274	Tambah nomer kaca cetak kanthi otomatis
+4275	Gunakake kaca PDF kanggo tetenger
+4276	Zoom sumber aktif
+4277	Isi buku diolah kanthi lokal
+4278	Pratinjau asil etungan
+4279	Kaskade
+4280	Pasang ing ngisor
+4281	Pasang ing kiwa
+4282	Pasang ing tengen
+4283	Piranti sing dipasang mbutuhake isi kontrol.
+4284	Seret kanggo mindhah tab iki; seret metu saka ruang kerja supaya ngambang.
+4285	Kambangake ing jendhela dhewe
+4286	Dhelikake panel
+4287	Dhelikake panel (bukak maneh saka Tampilan)
+4288	DOM
+4289	Item status {0} ora valid utawa dobel.
+4290	Pangolahan lokal
+4291	Pindhah, kambangake utawa dhelikake panel
+4292	Ora ana owahan sing dipilih.
+4293	Opsi ▾
+4294	Opsi panel kanggo {0}
+4295	CSS panulis asil etungan kanggo pilihan iki, sadurunge ditimpa font lan zoom maca. “Campuran” tegese paragraf sing dipilih nduweni nilai sing beda.
+4296	Sematake panel
+4297	Cetak
+4298	Maca, nyunting, mbandhingake, validasi lan rendher PDF ngolah isi buku kanthi lokal.
+4299	Reset zoom
+4300	✓ Disimpen
+4301	Pilih paragraf
+4302	Pilih paragraf kanggo mriksa strukture.
+4303	Pilih paragraf kanggo mriksa utawa menehi gaya.
+4304	Semantik
+4305	Pratinjau desain · ora ana tindakan buku · pangolahan lokal
+4306	Draf: {0}
+4307	Masalah: {0}
+4308	Gedhekake
+4309	Cilikake
+4310	Tambah grup
+4311	Tambah tab
+4312	Trapake kabeh draf sumber
+4313	Printah
+4314	Ukuran printah
+4315	Mung ikon
+4316	Gedhe
+4317	Cilik
+4318	Setel ruang kerja lan pita
+4319	Putusake mengko
+4320	Buwang kabeh versi
+4321	Tandha draf tegese suntingan sumber durung ditrapake. “Trapake” netepake saben draf Revisi sing ngenteni, kalebu CSS lan tab sing ora aktif, sawise validasi. “Simpen” nulis proyek; “Ekspor” nulis salinan Revisi. Nrapake draf ora nyimpen proyek.
+4322	Bukak sumber Revisi
+4323	ana kesalahan sintaksis
+4324	ora ana kesalahan sintaksis
+4325	Duplikat
+4326	Riwayat
+4327	ora ana draf sing ngenteni
+4328	{0} · {1} · Wurungake: {2} · Baleni: {3}
+4329	Draf sumber aktif: {0}
+4330	Ora ana langkah riwayat sing kasedhiya.
+4331	draf kanthi kesalahan sintaksis
+4332	Riwayat sing ditetepake dialangi draf sing durung diputusake.
+4333	Kode lan Desain nganggo riwayat draf bebarengan kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
+4334	Transaksi Revisi sing ditetepake
+4335	kasedhiya
+4336	ora kasedhiya
+4337	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik lawas sing dibuwang: {3}.
+4338	draf tanpa kesalahan sintaksis
+4339	Jeneng tata letak
+4340	Tata letak nyimpen panel, ukuran lan tampilan sumber. Tata letak disimpen bareng preferensi lan bisa dienggo ing saben proyek.
+4341	Wis ana tata letak kanthi jeneng iki. Nyimpen bakal ngganti tata letak kuwi.
+4342	Iki jeneng tata letak gawan. Pilih jeneng liya.
+4343	Tata letak liya sing disimpen wis nganggo jeneng iki.
+4344	Jenenge kedawan.
+4345	Ganti jeneng, salin utawa busak tata letak sing disimpen. Tata letak gawan ora bisa diowahi.
+4346	Atur tata letak
+4347	Atur ruang kerja
+4348	Ganti jeneng, salin utawa busak ruang kerja panjenengan dhewe. Ruang kerja gawan ora bisa diowahi.
+4349	Pindhah luwih ngarep
+4350	Pindhah luwih mburi
+4351	Grup anyar
+4352	Tab anyar
+4353	Ora ana draf sing ngenteni. Owahan proyek sing wis ditetepake mbokmenawa isih perlu disimpen.
+4354	Durung ana tata letak sing disimpen. Gunakake “Simpen tata letak saiki” kanggo nambah.
+4355	Durung ana ruang kerja panjenengan dhewe. Gunakake “Setel ruang kerja lan pita” kanggo nggawe.
+4356	Ora ana kesalahan sintaksis sing ditemokake. Draf iki isih perlu ditrapake lan kudu diidini profil validasi aktif.
+4357	Bukak draf sing dipilih
+4358	{0} · {1} · {2}:{3}
+4359	Draf sing ngenteni: {0} · kanthi kesalahan sintaksis: {1}
+4360	Draf sing ngenteni
+4361	Selehake ing grup sing dipilih
+4362	Proyek wis disimpen
+4363	Proyek iki nduweni owahan sing durung disimpen.
+4364	Pulihake garapan sing durung disimpen
+4365	BookProof mandheg tanpa nutup garapan iki. Pilih versi kanggo mbukak minangka garapan sing durung disimpen; mulihake ora nyimpen proyek, lan “Simpen” tetep mung nulis proyek yen dipilih.
+4366	{0:g} · {1} · draf: {2} · ora valid: {3}
+4367	Versi pamulihan
+4368	Baleni
+4369	Ganti jeneng tata letak “{0}”
+4370	Pulihake versi sing dipilih
+4371	Trapake draf sing dipilih
+4372	Busak
+4373	Simpen tata letak saiki
+4374	Telusuri printah…
+4375	Pilih draf sumber valid sing arep ditrapake. Draf sing ora dipilih tetep ngenteni.
+4376	Wurungake
+4377	Printah ora dingerteni: {0}
+4378	Proyek durung disimpen
+4379	Jeneng tab utawa grup
+4380	Jeneng ruang kerja
+4381	Ruang kerja liya sing disimpen wis nganggo jeneng iki.
+4382	Kabukak ing
+4383	Tab, grup lan printah dhewe
+4384	Tab dhewe
+4385	Tab gawan
+4386	Panggonan tab ditampilake
+4387	Ing header
+4388	Ing Tab liyane
+4389	Didhelikake
+4390	Wiwiti kosong
+4391	Reset tab
+4392	“Reset tab” nampilake maneh tab ruang kerja gawan. “Wiwiti kosong” nyopot kabeh tab. Loro-lorone uga nyopot tab gaweyan dhewe, lan “Wurungake” mbalekake.
+4393	Pratinjau pita saka tab sing dipilih
+4394	Versi saka {0:g} wis dipulihake · durung disimpen · “Simpen” nulis proyek yen dipilih
+4395	Versi pamulihan wis dibuwang
+4396	Ruang kerja {0} wis dibukak. Printah sing ora dingerteni ing kene lan ditampilake ora aktif: {1}.
+4397	Ruang kerja ora bisa disimpen bareng preferensi.
+4398	Impor {0} dibatalake; ruang kerja sing disimpen ora owah.
+4399	{0} ora diimpor: {1}
+4400	Ruang kerja {0} diimpor saka {1}. Bukak saka pamilih ruang kerja.
+4401	Ruang kerja {0} wis diimpor. Printah sing ora dingerteni ing kene lan tetep ana ing definisi: {1} ({2}).
+4402	Ruang kerja {0} wis disimpen lan kabukak. Draf, riwayat lan posisi maca ora owah.
+4403	Tata letak sing disimpen ing {1} diimpor dadi ruang kerja {0}.
+4404	Ruang kerja {0} wis dibukak. Draf, riwayat lan posisi maca ora owah.
+4405	Kambangake
+4406	Dhelikake
+4407	Panel {0} · {1}
+4408	Opsi panel
+4409	Sematake
+4410	Tampilake
+4411	Copot sematan
+4412	Ekspor EPUB gagal: {0}
+4413	Ekspor dialangi: rampungake kesalahan validasi utawa ganti profil kanthi eksplisit.
+4414	Nyimpen proyek gagal: {0}
+4415	Ekspor kamus gagal.
+4416	Ekspor laporan gagal: {0}
+4417	EPUB sing wis ditinjau wis diekspor · proyek disimpen kapisah
+4418	Potret EPUB sing wis ditinjau wis diekspor; owahan sing luwih anyar durung disimpen
+4419	Pustaka gaya ora ditulis; tujuan lan buku ora owah.
+4420	Validasi gagal: {0}
+4421	Entenana panulisan file saiki sadurunge ngekspor.
+4422	Entenana ekspor EPUB sadurunge nyimpen proyek.
+4423	Entenana ekspor laporan sadurunge nyimpen proyek.
+4424	Alt+
+4425	{0} utawa {1}
+4426	Ctrl+
+4427	 ing Buku
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom {0} · {1}
+4433	Pilih buku utawa PDF kanggo zoom.
+4434	Mbukak input dibatalake amarga sesi saiki owah utawa panulisan file diwiwiti.
+4435	Proyek owah nalika ngonfirmasi panggantian PDF. Bukak maneh.
+4436	Revisi kudu EPUB. Sesi saiki ora owah.
+4437	Entenana panulisan file sadurunge mbukak proyek liya.
+4438	Tutup proyek
+4439	Preferensi tampilan dokumen…
+4440	Basa antarmuka
+4441	Aplikasi
+4442	Simpen & ekspor
+4443	Sumber
+4444	Proyek anyar
+4445	Buka EPUB
+4446	Buka buku asli
+4447	Buka PDF asli
+4448	Buka proyek
+4449	Proyek
+4450	Properti proyek
+4451	Balekake menyang proyek sing disimpen
+4452	Simpen proyek
+4453	Simpen proyek minangka…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Setelan
+4457	{0}: {1}
+4458	Sistem
+4459	Tema
+4460	Proyek BookProof
+4461	Ora ana item anyaran
+4462	File anyaran
+4463	Proyek anyaran
+4464	{0} panel {1}
+4465	 Riwayat sing ditetepake lan disimpen: {0} potret, {1} MiB; potret lawas sing dibuwang: {2}. Paling ora siji potret disimpen, kalebu potret sing kegedhen.
+4466	baleni transaksi buku pungkasan sing ditetepake.
+4467	Baleni suntingan draf dokumen
+4468	baleni suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+4469	Baleni transaksi Revisi sing ditetepake
+4470	Asli mung diwaca; ora nduweni riwayat draf sing bisa diedit.
+4471	wurungake transaksi buku pungkasan sing ditetepake.
+4472	Wurungake suntingan draf dokumen
+4473	wurungake suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+4474	Wurungake transaksi Revisi sing ditetepake
+4475	Salinan kompatibilitas
+4476	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Setelan proyek asli dilindhungi supaya ora ditimpa.
+4477	Trapake draf sing valid, validasi, lan ekspor salinan EPUB sing wis ditinjau kanthi kapisah. Iki ora nyimpen proyek.
+4478	Ngekspor…
+4479	Upaya pungkasan gagal: {0} Coba maneh yen wis siyap.
+4480	Draf sing ngenteni ing proyek: {0}, kalebu sing nduweni kesalahan sintaksis: {1}. Bukak “Draf sing ngenteni” kanggo mriksa utawa nuju draf kuwi. “Trapake” ngonfirmasi owahan sumber; “Simpen” nulis proyek.
+4481	{0} proyek
+4482	Simpen proyek portabel, kanthi nrapake draf sing valid. Ekspor iku tindakan kapisah.
+4483	Proyek iki ora nduweni owahan isi sing ngenteni.
+4484	Coba ekspor maneh
+4485	Coba simpen maneh
+4486	Gagal nyimpen
+4487	Nyimpen…
+4488	● Durung disimpen
+4489	Tampilan rupa
+4490	Trapake utawa buwang draf buku iki sadurunge nyopot buku.
+4491	nrapake.
+4492	ngekspor.
+4493	nyimpen.
+4494	Dokumen
+4495	Golek ing EPUB
+4496	Benerake utawa buwang draf sing ora valid ing {0} sadurunge {1}
+4497	Ora ana kesalahan sumber utawa validasi sing ngalangi.
+4498	Bukak buku utawa PDF sumber sadurunge nyimpen proyek.
+4499	Bukak revisi lan lakokake Validasi sadurunge ngekspor laporane.
+4500	Panel

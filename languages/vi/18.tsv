@@ -30,7 +30,7 @@
 5130	Đang tìm kiếm…
 5131	thao tác giao diện
 5132	Tìm kiếm mọi nơi (nhấn Shift hai lần); chỉ tìm lệnh: {0}
-5133	Vẽ các mốc trang bản in của chính sách (doc-pagebreak) cùng nhãn trang. BookProof không bao giờ tự đặt ra ngắt trang: sách không có mốc trang thì không hiện gì.
+5133	Vẽ các mốc trang bản in của chính cuốn sách (doc-pagebreak) cùng nhãn trang. BookProof không bao giờ tự đặt ra ngắt trang: sách không có mốc trang thì không hiện gì.
 5134	macOS đã cách ly bản BookProof chưa ký này. Nếu bạn tin cậy nguồn của nó, có cho phép chỉ riêng bản này mở không? [y/N]
 5135	Chạy BookProof.sh trong Terminal để xem xét và cho phép bản tải về này trước khi mở.
 5136	Đã hủy khởi chạy BookProof.
@@ -100,7 +100,7 @@
 5200	Mục lục và chỉ mục
 5201	Đầu và chân trang
 5202	Đầu ra
-5203	Tờ và đóng sách
+5203	Tờ in và đóng sách
 5204	Khoảng đầu ra
 5205	Kiểm tra trước in
 5206	In

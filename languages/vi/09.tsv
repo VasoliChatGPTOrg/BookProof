@@ -193,7 +193,7 @@
 2593	Khoảng cách cột
 2594	Cột
 2595	Trong bản in: một dòng trống cao {0} em giữa các đoạn văn
-2596	Trong bản in: chiều cao dòng của chính sách, {0} × cỡ chữ
+2596	Trong bản in: chiều cao dòng của chính cuốn sách, {0} × cỡ chữ
 2597	Trong bản in: các dòng cách nhau đúng {0} pt
 2598	Trong bản in: chiều cao dòng {0} × cỡ chữ, được nâng lên mức tối thiểu
 2599	Trong bản in: không có khoảng cách giữa các đoạn văn
@@ -206,9 +206,9 @@
 2606	Không dùng trong bản in khi {0} đang bật
 2607	Số bản
 2608	Giữ tỷ lệ khung hình của bìa
-2609	Đặt hình ảnh thay thế vừa vùng văn bản mà giữ tỷ lệ; khi tắt, hình ảnh lấp đầy vùng này. Trang bìa của chính sách được in theo kiểu của sách.
+2609	Đặt hình ảnh thay thế vừa vùng văn bản mà giữ tỷ lệ; khi tắt, hình ảnh lấp đầy vùng này. Trang bìa của chính cuốn sách được in theo kiểu của sách.
 2610	Hình ảnh bìa thay thế
-2611	Tệp PNG, JPEG, GIF hoặc WebP trên máy tính này, chỉ dùng cho bản in: cấu hình giữ đường dẫn, còn hình ảnh không được sao chép vào dự án hay EPUB. Bìa sách trong không gian làm việc Xuất bản thay đổi bìa của chính sách.
+2611	Tệp PNG, JPEG, GIF hoặc WebP trên máy tính này, chỉ dùng cho bản in: cấu hình giữ đường dẫn, còn hình ảnh không được sao chép vào dự án hay EPUB. Bìa sách trong không gian làm việc Xuất bản thay đổi bìa của chính cuốn sách.
 2612	Bìa
 2613	Độ trồi mỗi tờ
 2614	Dấu xén và dấu gấp
@@ -219,7 +219,7 @@
 2619	Nối các từ bị gạch nối tách ở cuối dòng.
 2620	Phát hiện đề mục chưa định dạng
 2621	Dùng lề @page của tài liệu
-2622	Lề @page của chính sách được ưu tiên; lề của cấu hình là dự phòng.
+2622	Lề @page của chính cuốn sách được ưu tiên; lề của cấu hình là dự phòng.
 2623	In hai mặt
 2624	Nhúng mọi phông chữ được tham chiếu
 2625	Nhúng họ phông chữ chỉ định
@@ -238,7 +238,7 @@
 2638	Lọc khai báo phông chữ
 2639	Lọc lề
 2640	Lọc padding
-2641	Phông chữ thân bài
+2641	Phông chữ chính
 2642	Chữ ghép của phông chữ
 2643	Chân trang đặt sẵn
 2644	Khoảng cách chân trang

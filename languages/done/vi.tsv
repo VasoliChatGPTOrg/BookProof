@@ -1548,7 +1548,7 @@ FormattingText.BookThemesExplanation	Các chủ đề này chỉ thay đổi đ�
 FormattingText.BookUsesDesignColors	Đã gỡ bỏ bảng màu riêng của sách; màu theo thiết kế đã áp dụng.
 FormattingText.CustomBookPalette	Bảng màu tùy chỉnh
 FormattingText.DeleteBookTheme	Xóa chủ đề đã lưu
-FormattingText.DesignFont	Phông chữ văn bản
+FormattingText.DesignFont	Phông chữ chính
 FormattingText.DesignInheritedValue	Văn bản chính: {0}
 FormattingText.DesignPageLayout	Bố cục trang
 FormattingText.DesignPaper	Màu giấy
@@ -1807,7 +1807,7 @@ NavigationText.SearchEverywhereHint	Enter mở kết quả đã chọn · dải 
 NavigationText.SearchEverywhereNoResults	Không có kết quả phù hợp
 NavigationText.SearchEverywherePrompt	Tìm văn bản, lệnh, đề mục, tệp và thay đổi…
 NavigationText.SearchEverywhereResults	Kết quả tìm kiếm
-NavigationText.SearchEverywhereSearching	Đang tìm…
+NavigationText.SearchEverywhereSearching	Đang tìm kiếm…
 NavigationText.AmbiguousOriginalPrintedPage	Nhiều mốc trang của EPUB gốc cùng ứng với trang vật lý này; không xác định được một vị trí nguồn duy nhất.
 NavigationText.BookSourcePositionDetail	Nguồn {0}: {1}. {2}
 NavigationText.CanonicalReferencePosition	T.chiếu {0}
@@ -2113,11 +2113,11 @@ PrintModelText.ChoosePrintDiagnosticsDestination	Chọn một tệp .zip cho d�
 PrintModelText.ChoosePrintPdfDestination	Chọn một tệp .pdf cho bản in.
 PrintModelText.ChoosePrintProfileDestination	Chọn một tệp .bpprint cho cấu hình in.
 PrintModelText.ChoosePrintReportDestination	Chọn một tệp .txt cho báo cáo in.
-PrintModelText.PrintCoverFileMissing	Hình ảnh bìa thay thế “{0}” không tồn tại. Bản in dùng bìa của chính sách.
-PrintModelText.PrintCoverFileNotAbsolute	Hình ảnh bìa thay thế “{0}” không được chỉ ra bằng đường dẫn tuyệt đối. Bản in dùng bìa của chính sách.
-PrintModelText.PrintCoverFileNotAnImage	Hình ảnh bìa thay thế “{0}” không phải hình ảnh PNG, JPEG, GIF hoặc WebP. Bản in dùng bìa của chính sách.
-PrintModelText.PrintCoverFileTooLarge	Hình ảnh bìa thay thế “{0}” lớn hơn {1} MB. Bản in dùng bìa của chính sách.
-PrintModelText.PrintCoverFileUnreadable	Không đọc được hình ảnh bìa thay thế “{0}”. Bản in dùng bìa của chính sách.
+PrintModelText.PrintCoverFileMissing	Hình ảnh bìa thay thế “{0}” không tồn tại. Bản in dùng bìa của chính cuốn sách.
+PrintModelText.PrintCoverFileNotAbsolute	Hình ảnh bìa thay thế “{0}” không được chỉ ra bằng đường dẫn tuyệt đối. Bản in dùng bìa của chính cuốn sách.
+PrintModelText.PrintCoverFileNotAnImage	Hình ảnh bìa thay thế “{0}” không phải hình ảnh PNG, JPEG, GIF hoặc WebP. Bản in dùng bìa của chính cuốn sách.
+PrintModelText.PrintCoverFileTooLarge	Hình ảnh bìa thay thế “{0}” lớn hơn {1} MB. Bản in dùng bìa của chính cuốn sách.
+PrintModelText.PrintCoverFileUnreadable	Không đọc được hình ảnh bìa thay thế “{0}”. Bản in dùng bìa của chính cuốn sách.
 PrintModelText.PrintDiagnosticsWithBookText	Dữ liệu chẩn đoán in của BookProof, có văn bản của sách.\nNgười lưu các tệp này đã chọn kèm văn bản của sách: các phát hiện, báo cáo và các giai đoạn được giữ lại chứa nội dung của sách. Chỉ chia sẻ các tệp này ở nơi được phép chia sẻ sách.\n
 PrintModelText.PrintDiagnosticsWithoutBookText	Dữ liệu chẩn đoán in của BookProof, không có văn bản của sách.\nCác tệp này chứa cài đặt in, kết quả kiểm tra PDF đã ghi, phông chữ, hộp trang và hình ảnh của PDF, cùng các loại phát hiện. Cài đặt dạng văn bản tự do, phần giải thích phát hiện, đường dẫn tài liệu cùng văn bản và giá trị thuộc tính của các giai đoạn được giữ lại đều bị lược bỏ hoặc thay bằng độ dài đặt trong ngoặc.\n
 PrintModelText.PrintFontFamilyNotAvailable	Họ phông chữ “{0}” chưa được cài đặt và sách không cung cấp. Bản in dùng phông chữ dự phòng.
@@ -2593,7 +2593,7 @@ PrintSetupText.PrintSettingChapterXpath	Phát hiện chương (XPath)
 PrintSetupText.PrintSettingColumnGap	Khoảng cách cột
 PrintSetupText.PrintSettingColumns	Cột
 PrintSetupText.PrintSettingComputedBlankLine	Trong bản in: một dòng trống cao {0} em giữa các đoạn văn
-PrintSetupText.PrintSettingComputedBookLine	Trong bản in: chiều cao dòng của chính sách, {0} × cỡ chữ
+PrintSetupText.PrintSettingComputedBookLine	Trong bản in: chiều cao dòng của chính cuốn sách, {0} × cỡ chữ
 PrintSetupText.PrintSettingComputedExactLine	Trong bản in: các dòng cách nhau đúng {0} pt
 PrintSetupText.PrintSettingComputedMinimumLine	Trong bản in: chiều cao dòng {0} × cỡ chữ, được nâng lên mức tối thiểu
 PrintSetupText.PrintSettingComputedNoSpacing	Trong bản in: không có khoảng cách giữa các đoạn văn
@@ -2606,9 +2606,9 @@ PrintSetupText.PrintSettingComputedStyleAttributesLeftOut	Thuộc tính style c�
 PrintSetupText.PrintSettingComputedUnusedWhile	Không dùng trong bản in khi {0} đang bật
 PrintSetupText.PrintSettingCopies	Số bản
 PrintSetupText.PrintSettingCoverAspect	Giữ tỷ lệ khung hình của bìa
-PrintSetupText.PrintSettingCoverAspectHelp	Đặt hình ảnh thay thế vừa vùng văn bản mà giữ tỷ lệ; khi tắt, hình ảnh lấp đầy vùng này. Trang bìa của chính sách được in theo kiểu của sách.
+PrintSetupText.PrintSettingCoverAspectHelp	Đặt hình ảnh thay thế vừa vùng văn bản mà giữ tỷ lệ; khi tắt, hình ảnh lấp đầy vùng này. Trang bìa của chính cuốn sách được in theo kiểu của sách.
 PrintSetupText.PrintSettingCoverFile	Hình ảnh bìa thay thế
-PrintSetupText.PrintSettingCoverFileHelp	Tệp PNG, JPEG, GIF hoặc WebP trên máy tính này, chỉ dùng cho bản in: cấu hình giữ đường dẫn, còn hình ảnh không được sao chép vào dự án hay EPUB. Bìa sách trong không gian làm việc Xuất bản thay đổi bìa của chính sách.
+PrintSetupText.PrintSettingCoverFileHelp	Tệp PNG, JPEG, GIF hoặc WebP trên máy tính này, chỉ dùng cho bản in: cấu hình giữ đường dẫn, còn hình ảnh không được sao chép vào dự án hay EPUB. Bìa sách trong không gian làm việc Xuất bản thay đổi bìa của chính cuốn sách.
 PrintSetupText.PrintSettingCoverMode	Bìa
 PrintSetupText.PrintSettingCreep	Độ trồi mỗi tờ
 PrintSetupText.PrintSettingCropMarks	Dấu xén và dấu gấp
@@ -2619,7 +2619,7 @@ PrintSetupText.PrintSettingDehyphenate	Sửa gạch nối cuối dòng do OCR
 PrintSetupText.PrintSettingDehyphenateHelp	Nối các từ bị gạch nối tách ở cuối dòng.
 PrintSetupText.PrintSettingDetectHeadings	Phát hiện đề mục chưa định dạng
 PrintSetupText.PrintSettingDocMargins	Dùng lề @page của tài liệu
-PrintSetupText.PrintSettingDocMarginsHelp	Lề @page của chính sách được ưu tiên; lề của cấu hình là dự phòng.
+PrintSetupText.PrintSettingDocMarginsHelp	Lề @page của chính cuốn sách được ưu tiên; lề của cấu hình là dự phòng.
 PrintSetupText.PrintSettingDuplex	In hai mặt
 PrintSetupText.PrintSettingEmbedAll	Nhúng mọi phông chữ được tham chiếu
 PrintSetupText.PrintSettingEmbedFamily	Nhúng họ phông chữ chỉ định
@@ -2638,7 +2638,7 @@ PrintSetupText.PrintSettingFilterFloats	Lọc float
 PrintSetupText.PrintSettingFilterFonts	Lọc khai báo phông chữ
 PrintSetupText.PrintSettingFilterMargins	Lọc lề
 PrintSetupText.PrintSettingFilterPadding	Lọc padding
-PrintSetupText.PrintSettingFont	Phông chữ thân bài
+PrintSetupText.PrintSettingFont	Phông chữ chính
 PrintSetupText.PrintSettingFontLigatures	Chữ ghép của phông chữ
 PrintSetupText.PrintSettingFooter	Chân trang đặt sẵn
 PrintSetupText.PrintSettingFooterOffset	Khoảng cách chân trang
@@ -2817,8 +2817,8 @@ PrintSetupText.PrintSettingsCategoryLabel	Loại cài đặt in
 PrintSetupText.PrintSettingsCategoryPageSetup	Thiết lập trang
 PrintSetupText.PrintSettingsCategoryParagraphs	Đoạn văn
 PrintSetupText.PrintSettingsCategoryPdfSettings	Cài đặt PDF
-PrintSetupText.PrintSettingsCategoryRunningMatter	Đầu trang và chân trang
-PrintSetupText.PrintSettingsCategorySheetAndBinding	Tờ giấy và đóng gáy
+PrintSetupText.PrintSettingsCategoryRunningMatter	Đầu và chân trang
+PrintSetupText.PrintSettingsCategorySheetAndBinding	Tờ in và đóng sách
 PrintSetupText.PrintSettingsCategoryStructureDetection	Phát hiện cấu trúc
 PrintSetupText.PrintSettingsCategoryTextNormalization	Chuẩn hóa văn bản
 PrintSetupText.PrintSettingsCategoryTransformRules	Quy tắc biến đổi
@@ -2994,7 +2994,7 @@ ProjectsErrors.MissingBook	Thiếu sách: {0}
 ProjectsErrors.NoBookToRemove	Không có sách ở bên đó để gỡ bỏ.
 ProjectsErrors.NotABookProofProject	Không phải dự án BookProof.
 ProjectsErrors.OpenABookFirst	Mở một cuốn sách trước.
-ProjectsErrors.OpenARevisionEPUBFirst	Mở một EPUB hiệu đính trước.
+ProjectsErrors.OpenARevisionEPUBFirst	Trước tiên hãy mở một EPUB làm Bản hiệu đính.
 ProjectsErrors.OpenARevisionFirst	Mở một bản hiệu đính trước.
 ProjectsErrors.OptimizationTargetChanged	Bản hiệu đính, bản nháp hoặc cấu hình đã thay đổi. Xem trước lại việc tối ưu hóa.
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	Phạm vi so sánh của dự án không được hỗ trợ. Dự án chưa được mở hay thay đổi.
@@ -3368,8 +3368,8 @@ ReferenceUiText.CitationStyleProjectMarker	{0} · kiểu của dự án
 ReferenceUiText.CitationStyleLocale	Ngôn ngữ trích dẫn
 ReferenceUiText.CitationStyleLocaleDefault	Mặc định của kiểu
 ReferenceUiText.CitationLocaleEnglishUnitedStates	Tiếng Anh (Hoa Kỳ)
-ReferenceUiText.CitationLocaleSerbianLatin	Tiếng Serbia (Latinh)
-ReferenceUiText.CitationLocaleSerbianCyrillic	Tiếng Serbia (Kirin)
+ReferenceUiText.CitationLocaleSerbianLatin	Tiếng Serbia (chữ Latinh)
+ReferenceUiText.CitationLocaleSerbianCyrillic	Tiếng Serbia (chữ Kirin)
 ReferenceUiText.CitationStyleDetails	{0} · {1} · cập nhật {2}
 ReferenceUiText.CitationStyleOriginBundled	Kiểu có sẵn
 ReferenceUiText.CitationStyleOriginImported	Được nhập từ tệp trên máy và giữ trong dự án
@@ -4034,7 +4034,7 @@ RibbonText.RibbonCleanup	Dọn dẹp
 RibbonText.RibbonOptions	Tùy chọn…
 RibbonText.RibbonTextCleanup	Dọn văn bản
 RibbonText.RibbonPreviousProblem	Vấn đề trước
-RibbonText.RibbonNextProblem	Vấn đề tiếp
+RibbonText.RibbonNextProblem	Vấn đề tiếp theo
 RibbonText.RibbonFindings	Phát hiện
 RibbonText.RibbonProblems	Vấn đề
 RibbonText.RibbonProblemSeverity	Mức độ
@@ -4067,7 +4067,7 @@ RibbonText.RibbonTableProperties	Thuộc tính bảng
 RibbonText.RibbonReplaceImage	Thay hình ảnh
 RibbonText.RibbonAltText	Văn bản thay thế
 RibbonText.RibbonLayout	Bố cục
-RibbonText.RibbonGoToReference	Đến tham chiếu
+RibbonText.RibbonGoToReference	Đi đến tham chiếu
 RibbonText.RibbonRenumber	Đánh số lại
 RibbonText.RibbonEditReference	Sửa tham chiếu
 RibbonText.RibbonEditLink	Sửa liên kết
@@ -4097,7 +4097,7 @@ RibbonText.RibbonBibliographySettings	Cài đặt danh mục tham khảo
 RibbonText.RibbonCitationStyle	Kiểu trích dẫn
 RibbonText.RibbonEditCitation	Sửa trích dẫn
 RibbonText.RibbonLinkExistingCitation	Liên kết trích dẫn
-RibbonText.RibbonUnlinkCitations	Bỏ liên kết trích dẫn
+RibbonText.RibbonUnlinkCitations	Hủy liên kết trích dẫn
 RibbonText.RibbonZoteroLibrary	Thư viện Zotero
 RichContentText.AddIndexEntry	Thêm vào chỉ mục
 RichContentText.AddTableColumnAfter	Thêm cột phía sau
@@ -4215,7 +4215,7 @@ RichContentText.PageMarkerCaretRequired	Đặt một con trỏ duy nhất trong 
 RichContentText.PageMarkerContextChanged	Bản hiệu đính hoặc bản nháp của nó đã thay đổi trong khi chuẩn bị mốc trang. Hãy thử lại với nguồn hiện tại.
 RichContentText.PageMarkerIdDuplicate	ID dấu mốc phải là duy nhất trong tài liệu XHTML của nó.
 RichContentText.PageMarkerIdInvalid	Nhập tên XML hợp lệ, không có dấu cách, cho ID dấu mốc.
-RichContentText.PageMarkerLabelRequired	Nhập nhãn trang in.
+RichContentText.PageMarkerLabelRequired	Nhập nhãn của trang in.
 RichContentText.ProfileDisallowsPageMarker	Cấu hình xác thực đang dùng không cho phép chỉnh sửa mốc trang này.
 RichContentText.SelectFigureOrTableForCaption	Chọn một hình hoặc bảng để chỉnh sửa chú thích của nó.
 RichContentText.SelectLinkTextOrExistingAnchor	Chọn văn bản cần liên kết, hoặc đặt con trỏ trong một liên kết hiện có.
@@ -4281,14 +4281,14 @@ ShellText.DockBottom	Gắn xuống dưới
 ShellText.DockLeft	Gắn bên trái
 ShellText.DockRight	Gắn bên phải
 ShellText.DockedToolsRequireControlContent	Công cụ được gắn cần có nội dung điều khiển.
-ShellText.DragToMoveThisTabDragOutsideTheWorkspace	Kéo để di chuyển tab này; kéo ra ngoài không gian làm việc để thả nổi.
-ShellText.FloatInSeparateWindow	Thả nổi trong cửa sổ riêng
+ShellText.DragToMoveThisTabDragOutsideTheWorkspace	Kéo để di chuyển tab này; kéo ra ngoài không gian làm việc để tách thành cửa sổ riêng.
+ShellText.FloatInSeparateWindow	Tách ra cửa sổ riêng
 ShellText.HidePanel	Ẩn ngăn
 ShellText.HidePanelReopenFromView	Ẩn ngăn (mở lại từ Dạng xem)
 ShellText.InspectorDom	DOM
 ShellText.InvalidStatusRegistration	Mục trạng thái {0} không hợp lệ hoặc bị trùng.
 ShellText.LocalProcessing	Xử lý cục bộ
-ShellText.MoveFloatOrHidePanel	Di chuyển, thả nổi hoặc ẩn ngăn
+ShellText.MoveFloatOrHidePanel	Di chuyển, tách ra hoặc ẩn ngăn
 ShellText.NoSelectedChange	Chưa chọn thay đổi.
 ShellText.Options	Tùy chọn ▾
 ShellText.PanelOptionsFor	Tùy chọn ngăn cho {0}
@@ -4396,13 +4396,13 @@ ShellText.RecoveryVersionsDiscarded	Đã bỏ các phiên bản khôi phục
 ShellText.CustomWorkspaceOpenedUnresolved	Đã mở không gian làm việc {0}. {1} lệnh của nó không được nhận biết ở đây và hiện ở trạng thái tắt.
 ShellText.WorkspaceCouldNotBeStored	Không thể lưu không gian làm việc cùng với tùy chọn.
 ShellText.WorkspaceImportCancelled	Đã hủy việc nhập {0}; các không gian làm việc được giữ không thay đổi.
-ShellText.WorkspaceImportRefused	Chưa nhập {0}: {1}
+ShellText.WorkspaceImportRefused	Chưa nhập được {0}: {1}
 ShellText.WorkspaceImported	Đã nhập không gian làm việc {0} từ {1}. Hãy mở nó từ bộ chọn không gian làm việc.
 ShellText.WorkspaceImportedUnresolved	Đã nhập không gian làm việc {0}. {1} lệnh không được nhận biết ở đây và vẫn nằm trong định nghĩa mà chưa xác định được: {2}.
 ShellText.WorkspaceKept	Không gian làm việc {0} đã được giữ và đang mở. Bản nháp, lịch sử và vị trí đọc không thay đổi.
 ShellText.WorkspaceMigrated	Bố cục đã lưu trong {1} được nhập thành không gian làm việc {0}.
 ShellText.WorkspaceOpened	Đã mở không gian làm việc {0}. Bản nháp, lịch sử và vị trí đọc không thay đổi.
-ShellText.Float	Thả nổi
+ShellText.Float	Tách ra
 ShellText.Hide	Ẩn
 ShellText.Panel	Ngăn {0} · {1}
 ShellText.PanelOptions	Tùy chọn ngăn
@@ -4521,7 +4521,7 @@ ShellText.CollapseOrExpandRibbon	Thu gọn hoặc mở rộng dải băng
 ShellText.CompareMode	Chế độ so sánh
 ShellText.CorrectionPanel	Ngăn nội dung sửa
 ShellText.DiscardActiveDraft	Bỏ bản nháp hiện hoạt
-ShellText.DockFloatPinOrHideWorkspaceTools	Gắn, thả nổi, ghim hoặc ẩn công cụ của không gian làm việc
+ShellText.DockFloatPinOrHideWorkspaceTools	Gắn, tách ra, ghim hoặc ẩn công cụ của không gian làm việc
 ShellText.EditMode	Chế độ chỉnh sửa
 ShellText.FindInEPUBPanel	Ngăn tìm trong EPUB
 ShellText.GoToBlockingSaveOrExportError	Đến lỗi chặn Lưu hoặc Xuất
@@ -4913,7 +4913,7 @@ SourceModelErrors.LanguageTagLengthLimit	Thẻ ngôn ngữ dài tối đa {0} k�
 SourceModelErrors.OptimizationNormalizeClasses	Chuẩn hóa các lớp định dạng được tạo
 SourceModelErrors.RemoveClosingTag	Gỡ bỏ thẻ đóng
 SourceModelErrors.RemoveOpeningTag	Gỡ bỏ thẻ mở
-SourceModelErrors.SelectTextForInlineFormatting	Chọn văn bản cần định dạng trước.
+SourceModelErrors.SelectTextForInlineFormatting	Trước tiên hãy chọn văn bản cần định dạng.
 SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	Vùng chọn cắt đôi một ký tự Unicode.
 SourceModelErrors.TheSourceSelectionIsOutOfDate	Vùng chọn nguồn đã cũ.
 SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	Nguồn này khai báo một URI cơ sở. Hãy dùng Sách để đi đến tài nguyên của nó; đường dẫn tương đối không được suy đoán.
@@ -5130,7 +5130,7 @@ UiText.WorkRenderingPdf	Đang kết xuất trang PDF…
 UiText.WorkSearching	Đang tìm kiếm…
 UiText.InterfaceEventOperation	thao tác giao diện
 UiText.SearchEverywhereWithShortcuts	Tìm kiếm mọi nơi (nhấn Shift hai lần); chỉ tìm lệnh: {0}
-UiText.PageBreaksHelp	Vẽ các mốc trang bản in của chính sách (doc-pagebreak) cùng nhãn trang. BookProof không bao giờ tự đặt ra ngắt trang: sách không có mốc trang thì không hiện gì.
+UiText.PageBreaksHelp	Vẽ các mốc trang bản in của chính cuốn sách (doc-pagebreak) cùng nhãn trang. BookProof không bao giờ tự đặt ra ngắt trang: sách không có mốc trang thì không hiện gì.
 UiText.MacLaunchPermissionPrompt	macOS đã cách ly bản BookProof chưa ký này. Nếu bạn tin cậy nguồn của nó, có cho phép chỉ riêng bản này mở không? [y/N]
 UiText.MacLaunchNeedsTerminal	Chạy BookProof.sh trong Terminal để xem xét và cho phép bản tải về này trước khi mở.
 UiText.MacLaunchCanceled	Đã hủy khởi chạy BookProof.
@@ -5200,7 +5200,7 @@ UiText.PrintGroupCover	Bìa
 UiText.PrintGroupContents	Mục lục và chỉ mục
 UiText.PrintGroupRunning	Đầu và chân trang
 UiText.PrintGroupOutput	Đầu ra
-UiText.PrintGroupSheet	Tờ và đóng sách
+UiText.PrintGroupSheet	Tờ in và đóng sách
 UiText.PrintGroupRange	Khoảng đầu ra
 UiText.PrintGroupPreflight	Kiểm tra trước in
 UiText.PrintCategory	In

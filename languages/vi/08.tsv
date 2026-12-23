@@ -13,11 +13,11 @@
 2113	Chọn một tệp .pdf cho bản in.
 2114	Chọn một tệp .bpprint cho cấu hình in.
 2115	Chọn một tệp .txt cho báo cáo in.
-2116	Hình ảnh bìa thay thế “{0}” không tồn tại. Bản in dùng bìa của chính sách.
-2117	Hình ảnh bìa thay thế “{0}” không được chỉ ra bằng đường dẫn tuyệt đối. Bản in dùng bìa của chính sách.
-2118	Hình ảnh bìa thay thế “{0}” không phải hình ảnh PNG, JPEG, GIF hoặc WebP. Bản in dùng bìa của chính sách.
-2119	Hình ảnh bìa thay thế “{0}” lớn hơn {1} MB. Bản in dùng bìa của chính sách.
-2120	Không đọc được hình ảnh bìa thay thế “{0}”. Bản in dùng bìa của chính sách.
+2116	Hình ảnh bìa thay thế “{0}” không tồn tại. Bản in dùng bìa của chính cuốn sách.
+2117	Hình ảnh bìa thay thế “{0}” không được chỉ ra bằng đường dẫn tuyệt đối. Bản in dùng bìa của chính cuốn sách.
+2118	Hình ảnh bìa thay thế “{0}” không phải hình ảnh PNG, JPEG, GIF hoặc WebP. Bản in dùng bìa của chính cuốn sách.
+2119	Hình ảnh bìa thay thế “{0}” lớn hơn {1} MB. Bản in dùng bìa của chính cuốn sách.
+2120	Không đọc được hình ảnh bìa thay thế “{0}”. Bản in dùng bìa của chính cuốn sách.
 2121	Dữ liệu chẩn đoán in của BookProof, có văn bản của sách.\nNgười lưu các tệp này đã chọn kèm văn bản của sách: các phát hiện, báo cáo và các giai đoạn được giữ lại chứa nội dung của sách. Chỉ chia sẻ các tệp này ở nơi được phép chia sẻ sách.\n
 2122	Dữ liệu chẩn đoán in của BookProof, không có văn bản của sách.\nCác tệp này chứa cài đặt in, kết quả kiểm tra PDF đã ghi, phông chữ, hộp trang và hình ảnh của PDF, cùng các loại phát hiện. Cài đặt dạng văn bản tự do, phần giải thích phát hiện, đường dẫn tài liệu cùng văn bản và giá trị thuộc tính của các giai đoạn được giữ lại đều bị lược bỏ hoặc thay bằng độ dài đặt trong ngoặc.\n
 2123	Họ phông chữ “{0}” chưa được cài đặt và sách không cung cấp. Bản in dùng phông chữ dự phòng.

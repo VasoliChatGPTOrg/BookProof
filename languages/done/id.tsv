@@ -128,7 +128,7 @@ AutomationText.NormalizationPlainHelp	Menulis setiap tanda kutip, elipsis, dan t
 AutomationText.NormalizationPlainPunctuation	Tanda baca polos
 AutomationText.NormalizationScriptHelp	Mengonversi kata utuh dari teks yang berbahasa Serbia. Teks dalam bahasa lain, kata asing, angka Romawi, kode, dan alamat tetap apa adanya; lj, nj, atau dž yang ambigu serta huruf yang mungkin merupakan angka Romawi dikonversi dengan peringatan.
 AutomationText.NormalizationSmartHelp	Menulis tanda kutip, apostrof, tanda pisah, dan elipsis sesuai kebiasaan bahasa setiap teks: „…“ dalam bahasa Serbia, “…” dalam bahasa Inggris. Teks tanpa bahasa mengikuti bahasa buku; tanda tanpa pasangan dibiarkan apa adanya.
-AutomationText.NormalizationSmartPunctuation	Tanda baca tipografis
+AutomationText.NormalizationSmartPunctuation	Tanda baca cerdas
 AutomationText.NormalizationUnspecified	Konversi juga teks yang tidak menyatakan bahasa
 AutomationText.PreparationCompareChange	Perubahan {0} ({1}) di {2} berstatus {3}. {4}
 AutomationText.PreparationDocumentNoteRow	{0} · {1}
@@ -703,7 +703,7 @@ DocumentSurfacesText.CloseDocumentCanceled	Penutupan dokumen dibatalkan.
 DocumentSurfacesText.CloseDocumentFailedMessage	Gagal menutup dokumen: {0}
 DocumentSurfacesText.CloseOtherTabs	Tutup yang lain
 DocumentSurfacesText.ClosedEPUBResourceRetained	{0} ditutup · sumber daya EPUB dipertahankan
-DocumentSurfacesText.FloatDocument	Ambangkan
+DocumentSurfacesText.FloatDocument	Apungkan
 DocumentSurfacesText.InvalidDraftTabHelp	Draf tidak valid dan belum diterapkan. Perbaiki sumbernya sebelum Terapkan, Simpan, atau Ekspor.
 DocumentSurfacesText.MaximizeEditor	Maksimalkan editor
 DocumentSurfacesText.MoveTabLeft	Pindahkan tab ke kiri
@@ -803,7 +803,7 @@ DocumentSurfacesText.DocumentShownInItsOwnWindow	{0} ditampilkan di jendelanya s
 DocumentSurfacesText.NoDocumentIsFloating	Tidak ada dokumen di jendela tersendiri.
 DocumentSurfacesText.RedockDocument	Tambatkan lagi
 DocumentSurfacesText.DragToRedock	Seret ke tab dokumen untuk mengembalikan dokumen ke panel
-DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	Pilih dokumen buku yang terbuka untuk diambangkan.
+DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	Pilih dokumen buku yang terbuka untuk diapungkan.
 DocumentSurfacesText.LocationSelected	{0} · {1}{2} · lokasi dipilih
 DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode	Elemen ini tidak memiliki blok yang terlihat di Desain. Gunakan Kode untuk memeriksa sumbernya.
 DocumentSurfacesText.ToggleCodeAndDesignLinkedScrolling	Aktifkan/nonaktifkan pengguliran tertaut Kode dan Desain
@@ -1420,7 +1420,7 @@ FormattingText.SelectAParagraphInDesignOrPlaceTheCode	Pilih paragraf di Desain a
 FormattingText.SelectAParagraphInTheActiveSourceFirst	Pilih paragraf di sumber aktif dahulu.
 FormattingText.SelectedParagraphSummary	{0} · paragraf {1}{2}{3}
 FormattingText.SelectedParagraphsSummary	{0} · {1} paragraf dipilih
-FormattingText.SelectedText	Teks yang dipilih
+FormattingText.SelectedText	Teks terpilih
 FormattingText.SoftHyphenMarker	[tanda hubung lunak]
 FormattingText.SpaceAfter	Spasi sesudah
 FormattingText.SpaceBefore	Spasi sebelum
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	Sesuaikan warna
 FormattingText.RibbonUseDesignColors	Gunakan warna desain
 FormattingText.RibbonConfusableCharacters	Karakter yang mirip
 FormattingText.RibbonCyrillicLatin	Kiril → Latin
-FormattingText.RibbonDehyphenate	Satukan pemenggalan
+FormattingText.RibbonDehyphenate	Satukan penggalan
 FormattingText.RibbonLatinCyrillic	Latin → Kiril
 FormattingText.RibbonLigatures	Ligatur
 FormattingText.RibbonQuotes	Tanda kutip
@@ -2297,7 +2297,7 @@ PrintSetupText.PrintChoiceEndOfChapter	Akhir bab
 PrintSetupText.PrintChoiceFit	Paskan ke lembar
 PrintSetupText.PrintChoiceForceXpathRules	Paksakan aturan XPath
 PrintSetupText.PrintChoiceGenerateFromHeadings	Buat dari judul bagian
-PrintSetupText.PrintChoiceGeneratedTitlePage	Halaman judul buatan
+PrintSetupText.PrintChoiceGeneratedTitlePage	Halaman judul buatan otomatis
 PrintSetupText.PrintChoiceIn	in
 PrintSetupText.PrintChoiceIso88592	ISO-8859-2
 PrintSetupText.PrintChoiceIso88595	ISO-8859-5
@@ -2462,7 +2462,7 @@ PrintSetupText.PrintLabelCompareChanges	Bandingkan perubahan
 PrintSetupText.PrintLabelContents	Daftar isi
 PrintSetupText.PrintLabelCover	Sampul
 PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	Hapus penggalan
+PrintSetupText.PrintLabelDehyphenate	Satukan penggalan
 PrintSetupText.PrintLabelDetectChapters	Bab
 PrintSetupText.PrintLabelDetectHeadings	Judul
 PrintSetupText.PrintLabelFirstLineIndent	Indentasi
@@ -2817,7 +2817,7 @@ PrintSetupText.PrintSettingsCategoryLabel	Kategori pengaturan cetak
 PrintSetupText.PrintSettingsCategoryPageSetup	Penyiapan halaman
 PrintSetupText.PrintSettingsCategoryParagraphs	Paragraf
 PrintSetupText.PrintSettingsCategoryPdfSettings	Pengaturan PDF
-PrintSetupText.PrintSettingsCategoryRunningMatter	Teks berjalan
+PrintSetupText.PrintSettingsCategoryRunningMatter	Header dan footer
 PrintSetupText.PrintSettingsCategorySheetAndBinding	Lembar dan penjilidan
 PrintSetupText.PrintSettingsCategoryStructureDetection	Deteksi struktur
 PrintSetupText.PrintSettingsCategoryTextNormalization	Normalisasi teks
@@ -3347,7 +3347,7 @@ ReferenceUiText.BibliographyPlacement	Penempatan
 ReferenceUiText.BibliographyPlacementCaret	Pada kursor
 ReferenceUiText.BibliographyPlacementEndOfBook	Di akhir buku
 ReferenceUiText.BibliographyPlacementOwnDocument	Dalam dokumen tersendiri
-ReferenceUiText.BibliographySettingsIntro	Pengaturan ini disimpan bersama proyek. Gunakan “Segarkan sitasi” untuk menerapkan perubahan pada daftar pustaka buatan yang ada dan memperbarui sitasinya dalam langkah yang sama.
+ReferenceUiText.BibliographySettingsIntro	Pengaturan ini disimpan bersama proyek. Gunakan “Segarkan sitasi” untuk menerapkan perubahan pada daftar pustaka buatan otomatis yang ada dan memperbarui sitasinya dalam langkah yang sama.
 ReferenceUiText.BibliographyAdditionalItems	Sertakan juga rekaman ini meski tidak disitasi
 ReferenceUiText.BibliographyNeedsRecords	Tautkan sitasi atau pilih rekaman di pengaturan daftar pustaka dahulu.
 ReferenceUiText.BibliographyNeedsReadingOrder	Tempatkan kursor di bab yang termasuk urutan baca buku, atau pilih penempatan lain di pengaturan daftar pustaka.
@@ -3390,9 +3390,9 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Gaya ini tidak mendefinisikan
 ReferenceUiText.CitationStylePreviewFailed	Pratinjau tidak dapat dirender: {0}
 ReferenceUiText.CitationStyleUse	Gunakan gaya
 ReferenceUiText.CitationStyleChanged	Gaya sitasi proyek sekarang {0}. Teks sitasi dalam buku tidak berubah.
-ReferenceUiText.RefreshCitationsIntro	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
+ReferenceUiText.RefreshCitationsIntro	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan otomatis yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
 ReferenceUiText.RefreshCitationsSummary	Perubahan: {0}; dokumen: {1}.
-ReferenceUiText.RefreshCitationsUpToDate	Sitasi dan daftar pustaka buatan sudah sesuai dengan gaya proyek dan urutan baca buku.
+ReferenceUiText.RefreshCitationsUpToDate	Sitasi dan daftar pustaka buatan otomatis sudah sesuai dengan gaya proyek dan urutan baca buku.
 ReferenceUiText.RefreshCitationsCitationLocation	Sitasi {0} · {1}#{2}
 ReferenceUiText.RefreshCitationsEntryLocation	Entri daftar pustaka {0} · {1}#{2}
 ReferenceUiText.RefreshCitationsLanguageLocation	Bahasa daftar pustaka · {0}#{1}
@@ -3404,14 +3404,14 @@ ReferenceUiText.RefreshCitationsBefore	Sebelum: {0}
 ReferenceUiText.RefreshCitationsAfter	Sesudah: {0}
 ReferenceUiText.RefreshCitationsNone	(tidak ada)
 ReferenceUiText.RefreshCitationsKept	Dipertahankan seperti tertulis
-ReferenceUiText.RefreshCitationsNothingKept	Setiap sitasi buatan dan daftar pustaka dapat disegarkan.
+ReferenceUiText.RefreshCitationsNothingKept	Setiap sitasi buatan otomatis dan daftar pustaka dapat disegarkan.
 ReferenceUiText.RefreshCitationsKeptLinked	Teks tertaut di {0}#{1} tetap “{2}”; gaya merender “{3}”.
-ReferenceUiText.RefreshCitationsKeptEdited	Sitasi buatan di {0}#{1} telah diedit menjadi “{2}” dan dipertahankan; gaya merender “{3}”.
-ReferenceUiText.RefreshCitationsKeptInsideLinked	Sitasi buatan di {0}#{1} berada di dalam teks sitasi tertaut dan tetap “{2}”; gaya merender “{3}”.
+ReferenceUiText.RefreshCitationsKeptEdited	Sitasi buatan otomatis di {0}#{1} telah diedit menjadi “{2}” dan dipertahankan; gaya merender “{3}”.
+ReferenceUiText.RefreshCitationsKeptInsideLinked	Sitasi buatan otomatis di {0}#{1} berada di dalam teks sitasi tertaut dan tetap “{2}”; gaya merender “{3}”.
 ReferenceUiText.RefreshCitationsKeptEmpty	Gaya tidak merender teks untuk {0}#{1}, yang tetap seperti tertulis.
-ReferenceUiText.RefreshCitationsKeptBibliography	Daftar pustaka buatan di {0}#{1} memuat konten selain entri buatannya dan tetap seperti tertulis.
-ReferenceUiText.RefreshCitationsKeptHeading	Daftar pustaka buatan di {0}#{1} tidak diawali judul berupa teks biasa, sehingga judulnya “{2}” tetap seperti tertulis dan tidak diganti dengan “{3}” yang tersimpan.
-ReferenceUiText.RefreshCitationsKeptNote	Catatan kaki sitasi buatan di {0}#{1} memuat lebih dari sitasi “{2}” dan tetap seperti tertulis; gaya merender “{3}” dalam teks.
+ReferenceUiText.RefreshCitationsKeptBibliography	Daftar pustaka buatan otomatis di {0}#{1} memuat konten selain entri yang dibuat otomatis dan tetap seperti tertulis.
+ReferenceUiText.RefreshCitationsKeptHeading	Daftar pustaka buatan otomatis di {0}#{1} tidak diawali judul berupa teks biasa, sehingga judulnya “{2}” tetap seperti tertulis dan tidak diganti dengan “{3}” yang tersimpan.
+ReferenceUiText.RefreshCitationsKeptNote	Catatan kaki sitasi buatan otomatis di {0}#{1} memuat lebih dari sitasi “{2}” dan tetap seperti tertulis; gaya merender “{3}” dalam teks.
 ReferenceUiText.RefreshCitationsApply	Terapkan penyegaran
 ReferenceUiText.RefreshCitationsApplied	Sitasi dan entri daftar pustaka yang disegarkan: {0}; dokumen: {1}.
 ReferenceUiText.RefreshCitationsRevisionOnly	“Segarkan” mengubah revisi. Pilih dokumen revisi; teks asli dan PDF hanya baca.
@@ -3492,8 +3492,8 @@ ReferenceUiText.ReferenceUsageCite	Sitasi sumber ini…
 ReferenceUiText.ReferenceUsageEdit	Edit sitasi…
 ReferenceUiText.ReferenceUsageUnlinkHelp	Menghapus tautan antara sitasi dan sumbernya. Teks buku tetap sama.
 ReferenceUiText.BibliographyLabel	Daftar pustaka
-ReferenceUiText.ReferenceUsageBibliographyIn	Daftar pustaka buatan ada di {0}.
-ReferenceUiText.ReferenceUsageNoBibliography	Buku tidak memiliki daftar pustaka buatan.
+ReferenceUiText.ReferenceUsageBibliographyIn	Daftar pustaka buatan otomatis ada di {0}.
+ReferenceUiText.ReferenceUsageNoBibliography	Buku tidak memiliki daftar pustaka buatan otomatis.
 ReferenceUiText.ReferenceUsageGoToBibliography	Buka daftar pustaka
 ReferenceUiText.ReferenceUsageBibliographyOpened	Daftar pustaka di {0} dibuka.
 ReferenceUiText.SourceCoordinatesHelp	Ambil penanda rujukan dari lapisan teks pindaian, bandingkan masing-masing dengan halaman pindaiannya, lalu verifikasi atau koreksi. Label yang teramati dan yang disimpulkan tetap belum dikonfirmasi sampai Anda memverifikasinya; pindaian itu sendiri hanya dibaca.

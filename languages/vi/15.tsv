@@ -15,7 +15,7 @@
 4215	Bản hiệu đính hoặc bản nháp của nó đã thay đổi trong khi chuẩn bị mốc trang. Hãy thử lại với nguồn hiện tại.
 4216	ID dấu mốc phải là duy nhất trong tài liệu XHTML của nó.
 4217	Nhập tên XML hợp lệ, không có dấu cách, cho ID dấu mốc.
-4218	Nhập nhãn trang in.
+4218	Nhập nhãn của trang in.
 4219	Cấu hình xác thực đang dùng không cho phép chỉnh sửa mốc trang này.
 4220	Chọn một hình hoặc bảng để chỉnh sửa chú thích của nó.
 4221	Chọn văn bản cần liên kết, hoặc đặt con trỏ trong một liên kết hiện có.
@@ -81,14 +81,14 @@
 4281	Gắn bên trái
 4282	Gắn bên phải
 4283	Công cụ được gắn cần có nội dung điều khiển.
-4284	Kéo để di chuyển tab này; kéo ra ngoài không gian làm việc để thả nổi.
-4285	Thả nổi trong cửa sổ riêng
+4284	Kéo để di chuyển tab này; kéo ra ngoài không gian làm việc để tách thành cửa sổ riêng.
+4285	Tách ra cửa sổ riêng
 4286	Ẩn ngăn
 4287	Ẩn ngăn (mở lại từ Dạng xem)
 4288	DOM
 4289	Mục trạng thái {0} không hợp lệ hoặc bị trùng.
 4290	Xử lý cục bộ
-4291	Di chuyển, thả nổi hoặc ẩn ngăn
+4291	Di chuyển, tách ra hoặc ẩn ngăn
 4292	Chưa chọn thay đổi.
 4293	Tùy chọn ▾
 4294	Tùy chọn ngăn cho {0}
@@ -196,13 +196,13 @@
 4396	Đã mở không gian làm việc {0}. {1} lệnh của nó không được nhận biết ở đây và hiện ở trạng thái tắt.
 4397	Không thể lưu không gian làm việc cùng với tùy chọn.
 4398	Đã hủy việc nhập {0}; các không gian làm việc được giữ không thay đổi.
-4399	Chưa nhập {0}: {1}
+4399	Chưa nhập được {0}: {1}
 4400	Đã nhập không gian làm việc {0} từ {1}. Hãy mở nó từ bộ chọn không gian làm việc.
 4401	Đã nhập không gian làm việc {0}. {1} lệnh không được nhận biết ở đây và vẫn nằm trong định nghĩa mà chưa xác định được: {2}.
 4402	Không gian làm việc {0} đã được giữ và đang mở. Bản nháp, lịch sử và vị trí đọc không thay đổi.
 4403	Bố cục đã lưu trong {1} được nhập thành không gian làm việc {0}.
 4404	Đã mở không gian làm việc {0}. Bản nháp, lịch sử và vị trí đọc không thay đổi.
-4405	Thả nổi
+4405	Tách ra
 4406	Ẩn
 4407	Ngăn {0} · {1}
 4408	Tùy chọn ngăn
