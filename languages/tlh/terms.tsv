@@ -1,0 +1,278 @@
+Original	mung paq
+Revision	paq chu'
+Draft	ghItlhHom
+Comparison	cha' paq nuDmeH mIw
+Changes	choHmey
+Correction	lughmoHghach
+Reviewed	nuDlu'pu'
+Synchronization	tay'taHghach
+Code	ngoq
+Design	HaSta
+Split	wavlu'
+Workspace	vummeH pa'
+Panels	SeHlawmey
+Inspector	nuDwI'
+Recovery versions	toDmeH velqa'mey
+Annotations	laDwI' QInmey
+Highlight	yIwewmoH
+Bookmarks	Daq Deghmey
+Ink	ghItlhmeH rItlh
+OCR	OCR
+Scan	tenwal mIllogh
+Source coordinates	Hal Quv
+Rules	chutmey
+Dry run	waHmeH mIw
+Accept	yIlaj
+Reject	yIlajQo'
+Soft hyphen	tlheghHom So'lu'bogh
+Contents	'ay' tetlh
+Index	mu' tetlh
+Manifest	jo tetlh
+Reading order (spine)	laDmeH mIr
+Page list	tenwal tetlh
+Page marker	tenwal Degh
+Page break	tenwal wavwI'
+Metadata	paq De'
+Resources	jo
+Anchor	Daq pong
+Footnote	bIng QInHom
+Endnote	bertlham QInHom
+Caption	QIjmeH tlhegh
+Heading	'ay' pong
+Styles	tIghmey
+Theme	rItlh ghom
+Proofing	Hol nuDmeH mIw
+Spelling	mu' ngutlhmey
+Grammar	pab
+Dictionary	mu'ghom
+Suggestion	qeS
+Validation	'olmeH mIw
+Findings	'olwI' QInmey
+Problems	Sengmey
+Citations	Hal permey
+Bibliography	Hal tetlh
+References	Hal De'
+Locator	Hal Daq
+Citation style	Hal per tIgh
+edition	paq Segh
+Print profile	ghItlhmeH DuH ghom
+Preflight	ghItlhpa' nuDmeH mIw
+Imposition	tenwal lanmeH nab
+Signature 16	nav ghom 16
+Bleed	HeH pe'lu'bogh
+Crop marks	pe'meH Deghmey
+Gutter	qoD HeH
+Creep per sheet	nav vIHmoHmeH mI'
+Running header	yor tlhegh
+Duplex	cha' Dop
+Booklet	paqHom
+Hyphenation	mu' wavmeH mIw
+Minimum widow lines	Dung tlhegh mob rav
+Minimum orphan lines	bIng tlhegh mob rav
+PDF outline / bookmarks	PDF 'ay' tetlh / Daq Deghmey
+Transliteration	ngutlh tammeH mIw
+Accessibility	laDlaHghach
+Image without alternative text	mIllogh Delbe'lu'bogh
+Text with too little contrast	mu'mey rItlh chuq machqu'
+Language	Hol
+Open	yIpoSmoH
+Save	yIchoq
+Save as	velqa' yIchoq
+Close	yISoQmoH
+Cancel	yIqIl
+Apply	yIlo'
+OK	luq
+Yes	HIja'
+No	ghobe'
+Insert	yIlan
+Delete	yIQaw'
+Remove	yIteq
+Replace	yItam
+Edit	yIchoH
+Add	yIchel
+Undo	yIta'Ha'
+Redo	yIta'qa'
+Copy	velqa' yItlhap
+Cut	yIpe'
+Paste	velqa' yIlan
+Find	yInej
+Search	yInej
+Filter	tetlh yInupmoH
+Select	yIwIv
+Choose	yIwIv
+Show	yI'ang
+Hide	yISo'
+Move up	yISalmoH
+Move down	yIghIrmoH
+Rename	pong yIchoH
+Discard	yIwoD
+Restore	yIcheghmoH
+Reset	yItaghqa'moH
+Refresh	yIleghqa'
+Update	yIchu'choHmoH
+Import	yIlI'
+Export	yIlab
+Preview	choHpa' yIlegh
+Print	navDaq yIghItlh
+Publish	yImaq
+Run	yIchu'
+Stop	yImev
+Continue	yIruch
+Retry	yInIDqa'
+Browse	tamey tIlegh
+New	chu'
+Duplicate	velqa' yIchenmoH
+Merge	yItay'moH
+Undock	yItlhabmoH
+Zoom	tInmoHmeH mI'
+Settings	DuHmey
+Preferences	DuHmeylIj
+Options	DuHmey
+Default	motlh
+Custom	le'
+Automatic	nIteb
+None	pagh
+All	Hoch
+Current	DaH
+Previous	vorgh
+Next	veb
+First	wa'DIch
+Last	Qav
+File	ta
+Folder	buq
+Path	He
+Document	ghItlh
+Book	paq
+Project	jInmol
+Edition	paq Segh
+Chapter	paq 'ay'
+Section	'ay'
+Page	tenwal
+Paragraph	mu'tlhegh ghom
+Sentence	mu'tlhegh
+Word	mu'
+Character	ngutlh
+Line	tlhegh
+Column	tut
+Row	mIr
+Cell	pa'Hom
+Table	De' 'echlet
+List	tetlh
+Image	mIllogh
+Cover	paq tlhop
+Link	rarwI'
+Target	DoS
+Label	per
+Note	QInHom
+Marker	Degh
+Selection	wIv
+Caret	ghItlhmeH Degh
+Range	chuq
+Block	ngogh
+Element	Doch
+Attribute	Doch De'
+Property	Dotlh
+Value	lo'laHghach
+Class	buv
+Tag	Doch per
+Selector	wIvwI'
+Style sheet	tIgh tetlh
+Source	Hal
+Text	mu'mey
+Font	ngutlh Segh
+Size	juvmeH mI'
+Spacing	Daq chIm
+Margin	HeH
+Indent	yI'elmoH
+Alignment	mu'mey lurgh
+Colour	rItlh
+Border	veH
+Layout	nab
+Panel	SeHlaw
+Tab	'echletHom
+Window	Qorwagh
+Dialog	ghelmeH Qorwagh
+Ribbon	Ha'quj
+Toolbar	jan 'echlet
+Status bar	Dotlh tlhegh
+Button	leQ
+Field	De' Daq
+Shortcut	mIw ngaj
+Command	ra'meH mu'
+View	jIH
+Theme	rItlh ghom
+Light	wov
+Dark	Hurgh
+High contrast	rItlh chuq tIn
+Error	Qagh
+Warning	ghuH
+Message	QIn
+Valid	lugh
+Invalid	muj
+Unsaved	wej choqlu'
+Saved	choqlu'pu'
+Applied	lo'lu'pu'
+Pending	loStaH
+Missing	Dach
+Empty	chIm
+Unknown	Sovbe'lu'
+Available	tu'lu'
+Unavailable	tu'be'lu'
+Read only	laDlu' neH
+Printer	ghItlhmeH jan
+Paper	nav
+Sheet	nav beQ
+Header	yor tlhegh
+Footer	pIrmuS tlhegh
+Outline	'ay' tetlh
+Profile	DuH ghom
+Reader	laDwI'
+Editor	choHwI'
+Author	qonwI'
+Title	pong
+Publisher	maqwI'
+Year	DIS
+Language	Hol
+Library	paq pa'
+Collection	paq ghom
+Record	De'
+Item	Doch
+Identifier	ngu'meH mu'
+API key	API ngaQHa'moHwI'
+Account	lo'wI' De'
+Password	pegh mu'
+Rule	chut
+Pattern	nejmeH chovnatlh
+Regular expression	nejmeH nab
+Match	yIrur
+Replacement	tamwI'
+History	qun
+Version	choH mI'
+Backup	toDmeH velqa'
+Report	ja'meH QIn
+Result	Doch tu'lu'bogh
+Quotation marks	jatlhmeH Deghmey
+Dash	tlheghHom
+Superscript	Dung ngutlh
+Subscript	bIng ngutlh
+Bold	ngutlh pI'
+Italic	tlhe'bogh ngutlh
+Underline	bIng tlhegh
+! Commands	Imperative: yI- with no object or a singular object, tI- with a plural object (choHmey tIlaj); negative yI-…-Qo'. Panels and titles are nouns
+! Address	One reader: bI-, Da-. "Undo reverses it" = Data'Ha'laH
+! Cannot	-lu' and -laH never together: choqlaHbe' BookProof, or DachoqlaHbe'
+! Count	The number stands before the noun without plural suffix: {0} choH. In a summary: choHmey: {0}
+! Number as a name	After the noun: tlhegh {0}, tenwal {0}, mIw {0}
+! Names in {0}	No suffix on the argument or on EPUB, PDF, CSS: {0} ghItlhDaq, {0} taDaq, EPUB paqDaq
+! Reason	After a colon: … BookProof: {0}
+! Relative clause with -lu'	The noun stands first: choH chuplu'bogh (proposed change), choHmey lulajlu'pu'bogh (accepted changes)
+! Current X	Xvam: ghItlhvam, paqvam
+! Quotation marks	“…”; no capitals at the start of a sentence; the apostrophe is always the plain '
+! The Original is never changed.	not mung paq choHlu'.
+! apply / applied	lo' / lo'lu'pu'; unapplied: wej lo'lu'; committed: lo'lu'pu'bogh
+! discard	woD
+! compare (verb)	cha' … nuD
+! as one step	wa' mIw 'oH
+! selected / chosen	wIvlu'pu'bogh (after the noun), plural luwIvlu'pu'bogh
+! failed	luj; damaged: QIHlu'pu'
+! notes.md	holds the other words of the program, with their parts

@@ -1,0 +1,124 @@
+# Akkadian (akk): notes
+
+No native or specialist reader has reviewed this text.
+
+## Orthography and grammar
+
+- Standard Babylonian in normalized transcription: š, ṣ, ṭ, ḫ, ʾ; macron for a long vowel (ā, ē, ī, ū), circumflex for a contracted one (â, ê, î, û). No mimation.
+- Cases: singular -u, -i, -a; masculine plural -ū, oblique -ī; feminine plural -ātu, oblique -āti (contracted -âtu, -âti). Adjectives in the masculine plural: -ūtu, -ūti.
+- A genitive chain puts the first noun in the construct state: `minût pānī`, `nabnīt sadīri`. A longer chain, or one whose first member has an adjective, takes `ša`.
+- Construct states used here: ṭuppi, giṭṭi, iškār, piris, sadīr, riksu → rikis, šiṭru → šiṭir, parṣu → paraṣ, šiknu → šikin, sidru → sidir, nisḫu → nisiḫ, nabnītu → nabnīt, minûtu → minût, minītu → minīt, šimtu → šimat, šinītu → šinīt, ṣimdatu → ṣimdat, ṣalmu → ṣalam, išdu → išid, kibru → kibir, miṣru → miṣir, tamšīlu → tamšīl, tēdīqu → tēdīq, gišḫurru → gišḫur, kunukku → kunuk, nāsiqu → nāsiq, šīmu → šīm, zikru → zikir, zīmu → zīm. Feminine nouns with a cluster take -i: taḫsisti, tāmarti, lubušti, nukkurti, atīt, kišitti, libitti, epišti, piqitti, tasniqti, apti, uṣurti.
+- Infinitives in the construct: naṣār, nasāq, pašāṭ, nasāḫ, nukkur, šūrub, šūluk, puḫḫur; verbs with a weak last radical end in -ê: petê, barê, ruddê, šūṣê, leqê, napê, rubbê, ṭepê.
+- Commands are infinitives (`Naṣāru`, `Naṣār šipri`). Sentences that tell the reader what to do use the masculine singular imperative (`Ṭuppa piti.`). "Again" is the hendiadys with târu: `tūrma amur`.
+- "X was done" is the stative (naṣir, šakin) or the N or Dt preterite; "cannot be done" is `ul` with the N or Dt durative (`ul ippette`, `ul uttakkar`) or an intransitive verb (`ul irrub`, `ul uṣṣi`). Requirements are precatives (`lū šalim`). `ul` negates main clauses, `lā` words and subordinate clauses. The verb stands last.
+- "Only" is the enclitic -ma: `ana šasêma` "for reading only".
+
+## The scribal words
+
+| Word | Use here | Attested sense |
+| --- | --- | --- |
+| ṭuppu | document | tablet |
+| iškāru | book | series of tablets |
+| pirsu | chapter | division of a series, as in colophons |
+| kiṣru | section; folded bundle in print | knot, section, group |
+| sadīru | paragraph | ruled section |
+| šumu | line; item or entry of a list | line, entry (colophons count the *šumū*) |
+| zikru | name | name, mention; chosen because šumu is the line |
+| miḫiṣtu, pl. miḫṣātu | character, letter, sign | wedge, cuneiform sign |
+| labīru | Original | old exemplar (*kīma labīrišu šaṭir*) |
+| gabarû | Revision | copy made from the original |
+| liginnu | Draft | tablet written at dictation in school |
+| barû | review; reviewed: bari | collate; collated |
+| sanāqu, tasniqtu | validate, validation, audit | check, checking |
+| piqittu | proofing | inspection |
+| pašāṭu | delete | erase |
+| nisḫu | citation, excerpt | excerpt |
+| ḫissatu | reference | mention |
+| taḫsistu | note | memorandum |
+| mukallimtu | annotation, comment | commentary |
+| ṣâtu (plural only) | dictionary | word list, vocabulary |
+| girginakku | library | library |
+| ummânu | author | scholar, master |
+| pû | version | mouth, wording |
+| ḫīpu | break (page, line, section) | break in a tablet (*ḫīpi eššu*) |
+
+## Words for modern things
+
+| Word | English | Formation |
+| --- | --- | --- |
+| giṭṭu | file | one-column tablet, later leather document; widened |
+| pisannu | folder, container | tablet box; widened |
+| būšu, pl. būšū | resource | goods, possessions |
+| naruqqu | EPUB package | leather bag |
+| pānu | page | face, obverse of the tablet |
+| kerku | sheet | roll of papyrus |
+| niāru | paper | papyrus, paper; attested |
+| kanāku, kāniku | print, printer | impress a seal; one who impresses a seal |
+| kunukku, pl. kunukkū | tag, markup | seal, sealed tag |
+| santakku | Code | wedge: the bare signs of the text |
+| uṣurtu | Design (view) | drawing, plan |
+| zīzu; zâzu | Split; to split | divided; to divide |
+| išdu | source | foundation, base |
+| lubušti iškāri | book design | clothing of the book |
+| tēdīqu | theme | attire |
+| nabnītu, pl. nabnâtu | style | form, appearance |
+| bunnannû | formatting | outward features |
+| zīmu | font | appearance |
+| qinnu | font family | nest, family |
+| binītu, pl. binâtu | element | member, limb |
+| simtu, pl. simātu | attribute | what belongs to something |
+| šiknu | property, kind | nature, form |
+| kimtu | class | family |
+| nāsiqu | selector | participle of nasāqu "choose" |
+| libittu, pl. libnātu | block | brick |
+| pitqu | structure | brickwork |
+| tarkullu | anchor | mooring post |
+| riksu | link | bond |
+| kišittu | target | what is reached |
+| nēbeḫu | ribbon, bar | sash, frieze |
+| dappu | panel, pane | board |
+| uznu, pl. uznātu | tab | ear |
+| aptu; apti šâli | window; dialog | window; "window of asking" |
+| sikkatu; retû | button; to pin | peg; to drive in a peg |
+| lēʾu | clipboard | writing board |
+| qan ṭuppi | caret, pen | stylus |
+| ubānu | pointer | finger |
+| lapātu; kabāsu; šadādu | click; press a key; drag | touch; tread; pull |
+| šūluku; šūluk tāmarti | run; dry run | make go; "run for viewing" |
+| illak / kali | on / off | "it goes" / "it is held back" |
+| amāru | preview | see |
+| turru; šunnû | undo; redo | bring back; do a second time |
+| ṭepû; muššulu | paste; copy | attach; make alike |
+| parṣu | rule | ordinance |
+| ṣimdatu | profile | set of regulations |
+| têrētu | settings | instructions |
+| gišḫurru | plan, pattern | plan, design |
+| gišḫur miḫṣāti | regular expression | "pattern of signs" |
+| kibsu | stage of a plan | step, track |
+| alāk ramāni | automation | "going of itself" |
+| minût rēšī | contents | "list of headings" |
+| minût giṭṭī | manifest | "list of files" |
+| sidir šasê | reading order, spine | "row of reading" |
+| šimat pāni | page marker | "mark of the page" |
+| ṭēm iškāri | metadata | "information about the book" |
+| petû ana kalāma | accessibility | "open to everyone" |
+| šiṭir pūḫi | alternative text | "text of substitution" |
+| rikis amati; r. amati katmu | hyphen; soft hyphen | "bond of a word"; hidden one |
+| pirku | dash, rule line | cross line |
+| namirtu, nummuru | highlight | brightness, make bright |
+| ṣulmu | ink | blackness |
+| milku | suggestion | advice |
+| šūdûtu | warning | announcement |
+| atītu, pl. atâtu | finding, search result | "what was found", from atû |
+| ḫāʾiṭu; ḫāʾiṭ šēti | inspector; browser | inspector; "inspector of the net" |
+| nēpešu | system, program that runs | implement |
+| kippatu | disk | ring, disc |
+| uṭṭetu, pl. uṭṭētu | byte | grain, the smallest measure |
+| tikpu | pixel | spot, dot |
+| zibbatu | file extension | tail |
+| šuršu | root element | root |
+| ašar zikrī | namespace | "place of names" |
+| rēš zikri | prefix | "head of a name" |
+| paraṣ miḫṣāti | encoding | "rule of signs" |
+| Šum almatti, šum ekî | widow, orphan line | line of the widow, of the orphan |
+| Kirillītu, Latinītu, Serbītu, Anglītu, Germanītu, Frankītu | names of scripts and languages | relational adjective in -ītu, like akkadītu; Greek is the attested stem Jaman- |

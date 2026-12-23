@@ -1,0 +1,275 @@
+Original	lipu mama
+Revision	lipu pona
+Draft	toki pali
+Comparison	lukin poka
+Changes	ante
+Correction	ante pona
+Reviewed	lukin pini
+Synchronization	tawa sama
+Code	toki ilo
+Design	lukin lipu
+Split	lukin tu
+Workspace	tomo pali
+Panels	supa ilo
+Inspector	lukin sona
+Recovery versions	toki awen
+Annotations	toki sina
+Highlight	kule suno
+Bookmarks	ma awen
+Ink	telo sitelen
+OCR	lukin “OCR”
+Scan	sitelen lipu
+Source coordinates	nanpa ma pi lipu sona
+Rules	lawa
+Dry run	pali lukin
+Accept	ken
+Reject	weka
+Soft hyphen	kipisi len
+Contents	linja kipisi
+Index	linja pi nimi ale
+Manifest	linja pi ijo lipu
+Reading order (spine)	nasin lukin
+Page list	linja pi lipu lili
+Page marker	open pi lipu lili
+Page break	lipu lili sin
+Metadata	sona lipu
+Resources	ijo lipu
+Anchor	ma nimi
+Footnote	toki anpa
+Endnote	toki pini
+Caption	nimi sitelen
+Heading	nimi suli
+Styles	nasin sitelen
+Theme	kule ilo
+Proofing	pona toki
+Spelling	sitelen nimi
+Grammar	nasin pi toki wan
+Dictionary	lipu nimi
+Suggestion	ken pona
+Validation	alasa pakala
+Findings	ijo alasa
+Problems	ike
+Citations	nimi pi lipu sona
+Bibliography	linja pi lipu sona
+References	lipu sona
+Locator	ma lon lipu sona
+Citation style	nasin pi lipu sona
+edition	nanpa pana
+Print profile	poki nasin pi lipu walo
+Preflight	alasa pakala pi lipu walo
+Imposition	nasin supa
+Signature 16	kulupu lipu 16
+Bleed	kule selo
+Crop marks	linja selo
+Gutter	ma insa
+Creep per sheet	tawa lipu pi supa wan
+Running header	sewi lipu
+Duplex	sinpin en monsi
+Booklet	lipu tu
+Hyphenation	kipisi nimi
+Minimum widow lines	linja pini wan: nanpa lili
+Minimum orphan lines	linja open wan: nanpa lili
+PDF outline / bookmarks	linja kipisi “PDF”
+Transliteration	sitelen ante
+Accessibility	ken pi jan ale
+Image without alternative text	sitelen pi toki ala
+Text with too little contrast	toki pi ante kule lili
+Language	nasin toki
+Open	open
+Save	awen
+Save as	awen kepeken nimi sin
+Close	pini
+Cancel	pali ala
+Apply	kepeken
+OK	pona
+Yes	lon
+No	ala
+Insert	pana
+Delete	weka ale
+Remove	weka
+Replace	esun
+Edit	ante
+Add	pana sin
+Undo	pali monsi
+Redo	pali sinpin
+Copy	jo sama
+Cut	jo weka
+Paste	pana jo
+Find	alasa
+Search	alasa
+Filter	alasa lili
+Select	wile
+Choose	wile
+Show	lukin
+Hide	len
+Move up	tawa sewi
+Move down	tawa anpa
+Rename	nimi sin
+Discard	weka
+Restore	lon sin
+Reset	tawa open
+Refresh	lukin sin
+Update	sin
+Import	kama jo
+Export	pana weka
+Preview	lukin lili
+Print	pana lon lipu walo
+Publish	pana tawa jan ale
+Run	pali
+Stop	pini pali
+Continue	awen pali
+Retry	pali sin
+Browse	alasa lipu
+New	sin
+Duplicate	pali sama
+Merge	wan
+Undock	weka tan kulupu
+Zoom	suli lukin
+Settings	nasin ilo
+Preferences	wile sina
+Options	ken
+Default	nasin open
+Custom	nasin sina
+Automatic	tan ilo
+None	ala
+All	ale
+Current	tenpo ni
+Previous	monsi
+Next	kama
+First	nanpa wan
+Last	nanpa pini
+File	lipu ilo
+Folder	poki lipu
+Path	nasin poki
+Document	lipu
+Book	lipu suli
+Project	poki pali
+Edition	nanpa pana
+Chapter	kipisi suli
+Section	kipisi
+Page	lipu lili
+Paragraph	leko toki
+Sentence	toki wan
+Word	nimi
+Character	sitelen lili
+Line	linja
+Column	palisa
+Row	linja
+Cell	leko lili
+Table	sitelen leko
+List	linja ijo
+Image	sitelen
+Cover	sinpin lipu
+Link	linja tawa
+Target	ma tawa
+Label	nimi
+Note	toki lili
+Marker	sitelen sona
+Selection	ijo wile
+Caret	palisa sitelen
+Range	kipisi toki
+Block	leko
+Element	ijo ilo
+Attribute	sona ilo
+Property	sona ijo
+Value	sona insa
+Class	nimi kulupu
+Tag	nimi ilo
+Selector	nimi alasa
+Style sheet	lipu nasin
+Source	toki ilo
+Text	toki
+Font	kulupu sitelen
+Size	suli
+Spacing	ma ala
+Margin	ma selo
+Indent	ma open
+Alignment	nasin poka
+Colour	kule
+Border	linja selo
+Layout	nasin leko
+Panel	supa ilo
+Tab	nena lipu
+Window	lupa
+Dialog	lupa toki
+Ribbon	linja ilo
+Toolbar	linja nena
+Status bar	linja lon
+Button	nena
+Field	poki sitelen
+Shortcut	nena wawa
+Command	pali
+View	lukin
+Theme	kule ilo
+Light	walo
+Dark	pimeja
+High contrast	ante kule suli
+Error	pakala
+Warning	ken pakala
+Message	toki
+Valid	pona
+Invalid	pakala
+Unsaved	awen ala
+Saved	awen
+Applied	kepeken pini
+Pending	tenpo kama
+Missing	weka
+Empty	jo ala
+Unknown	sona ala
+Available	ken
+Unavailable	ken ala
+Read only	lukin taso
+Printer	ilo pi lipu walo
+Paper	lipu walo
+Sheet	supa lipu
+Header	sewi lipu
+Footer	anpa lipu
+Outline	linja nimi
+Profile	poki nasin
+Reader	jan lukin
+Editor	ilo sitelen
+Author	jan sitelen
+Title	nimi lipu
+Publisher	kulupu pana
+Year	tenpo sike
+Language	nasin toki
+Library	tomo lipu
+Collection	kulupu
+Record	lipu sona
+Item	ijo
+Identifier	nimi nanpa
+API key	nimi open “API”
+Account	nimi jan
+Password	nimi len
+Rule	lawa
+Pattern	sitelen alasa
+Regular expression	nasin alasa
+Match	sama
+Replacement	ijo esun
+History	tenpo pini
+Version	nanpa ante
+Backup	sama awen
+Report	lipu toki
+Result	kama
+Quotation marks	sitelen toki
+Dash	linja lili
+Superscript	sitelen sewi
+Subscript	sitelen anpa
+Bold	wawa
+Italic	sitelen poka
+Underline	linja anpa
+! commands	bare verb without “o”, small letters: weka e lipu; the verb kepeken takes no “e”: kepeken nasin sitelen
+! requests in sentences	o …: o open e lipu.
+! capitals	none, also at the beginning of a sentence
+! pi	only before two or more words: linja pi lipu lili, but nasin sitelen
+! quotation marks	“…”
+! foreign names	head noun and then the name in quotation marks: lipu “EPUB”, toki “XHTML”, toki “XML”, nasin “CSS”, nimi “ID”, ilo “BookProof”
+! names of commands in a sentence	in quotation marks: “pali monsi” li weka e ni.
+! amounts	number after the noun: ante {0}, ante: {0}; ordinals with nanpa: linja nanpa {0}
+! arguments that are names	stand after a head noun without added quotation marks: lipu {0} li open.
+! languages	toki Inli, toki Sopisi, toki Tosi, toki Kanse; sitelen “Latin”, sitelen “Cyrillic”
+! as one step that Undo reverses	ni li pali wan. “pali monsi” li weka e ona.
+! The Original is never changed.	lipu mama li ante ala.
+! Open an EPUB revision …	o open e lipu pona “EPUB” …
+! project input	lipu open pi poki pali
+! more words	nimi lipu “title”; poki jo clipboard; selo toki formatting; selo nimi inline formatting; selo pi nasin ala direct formatting; pona sitelen typography; selo lipu book design, book theme; kulupu kule palette; lipu tawa navigation document; lipu lawa package document; ma ala whitespace; ma ala awen nonbreaking space; linja lape thematic break; pali ilo automation; nasin pali plan; leko pali stage; lukin pona review; toki sin text that was typed; kulupu lukin gallery; ilo lili script; tan tenpo pini stale; nanpa “byte” bytes; suli ken limit; poka pilin left; poka wawa right; insa centre; sewi top; anpa bottom

@@ -1,0 +1,278 @@
+Original	ኦሪጅናል
+Revision	ክለሳ
+Draft	ረቂቅ
+Comparison	ንጽጽር
+Changes	ለውጦች
+Correction	እርማት
+Reviewed	የተገመገመ
+Synchronization	ማመሳሰል
+Code	ኮድ
+Design	ንድፍ
+Split	ክፍፍል
+Workspace	የሥራ ቦታ
+Panels	ፓነሎች
+Inspector	መርማሪ
+Recovery versions	የመልሶ ማግኛ ስሪቶች
+Annotations	ማብራሪያዎች
+Highlight	ማድመቂያ
+Bookmarks	ዕልባቶች
+Ink	የብዕር ቀለም
+OCR	OCR
+Scan	ቅኝት
+Source coordinates	የምንጭ መጋጠሚያዎች
+Rules	ደንቦች
+Dry run	የሙከራ ሂደት
+Accept	ተቀበል
+Reject	ውድቅ አድርግ
+Soft hyphen	ስውር ጭረት
+Contents	ማውጫ
+Index	የቃላት ማውጫ
+Manifest	ማኒፌስት
+Reading order (spine)	የንባብ ቅደም ተከተል (spine)
+Page list	የገጽ ዝርዝር
+Page marker	የገጽ ምልክት
+Page break	የገጽ መግቻ
+Metadata	ሜታዳታ
+Resources	መርጃዎች
+Anchor	መልህቅ
+Footnote	የግርጌ ማስታወሻ
+Endnote	የመጨረሻ ማስታወሻ
+Caption	መግለጫ ጽሑፍ
+Heading	አርዕስት
+Styles	ቅጦች
+Theme	ገጽታ
+Proofing	የቋንቋ ፍተሻ
+Spelling	ፊደል አጻጻፍ
+Grammar	ሰዋስው
+Dictionary	መዝገበ ቃላት
+Suggestion	ጥቆማ
+Validation	ማረጋገጫ
+Findings	ግኝቶች
+Problems	ችግሮች
+Citations	ማጣቀሻዎች
+Bibliography	ዋቢ መጻሕፍት
+References	ዋቢዎች
+Locator	መገኛ
+Citation style	የማጣቀሻ ቅጥ
+edition	እትም
+Print profile	የህትመት መገለጫ
+Preflight	ቅድመ ፍተሻ
+Imposition	የገጾች አደራደር
+Signature 16	የ16 ገጽ ጥራዝ
+Bleed	የጠርዝ ትርፍ
+Crop marks	የመቁረጫ ምልክቶች
+Gutter	የመጠረዣ ህዳግ
+Creep per sheet	በሉህ የገጽ መንሸራተት
+Running header	ተደጋጋሚ ራስጌ
+Duplex	በሁለቱም ጎን
+Booklet	ቡክሌት
+Hyphenation	በጭረት መክፈል
+Minimum widow lines	በገጽ አናት ዝቅተኛ መስመሮች
+Minimum orphan lines	በገጽ ግርጌ ዝቅተኛ መስመሮች
+PDF outline / bookmarks	የPDF ቢጋር / ዕልባቶች
+Transliteration	የፊደል ቅየራ
+Accessibility	ተደራሽነት
+Image without alternative text	ተለዋጭ ጽሑፍ የሌለው ምስል
+Text with too little contrast	በጣም ዝቅተኛ የቀለም ንጽጽር ያለው ጽሑፍ
+Language	ቋንቋ
+Open	ክፈት
+Save	አስቀምጥ
+Save as	አስቀምጥ እንደ
+Close	ዝጋ
+Cancel	ይቅር
+Apply	ተግብር
+OK	እሺ
+Yes	አዎ
+No	አይ
+Insert	አስገባ
+Delete	ሰርዝ
+Remove	አስወግድ
+Replace	ተካ
+Edit	አርትዕ
+Add	አክል
+Undo	ቀልብስ
+Redo	ድገም
+Copy	ቅዳ
+Cut	ቁረጥ
+Paste	ለጥፍ
+Find	አግኝ
+Search	ፈልግ
+Filter	አጣራ
+Select	ምረጥ
+Choose	ምረጥ
+Show	አሳይ
+Hide	ደብቅ
+Move up	ወደ ላይ ውሰድ
+Move down	ወደ ታች ውሰድ
+Rename	ዳግም ሰይም
+Discard	ጣል
+Restore	ወደነበረበት መልስ
+Reset	ዳግም አስጀምር
+Refresh	አድስ
+Update	አዘምን
+Import	አስመጣ
+Export	ወደ ውጭ ላክ
+Preview	ቅድመ እይታ
+Print	አትም
+Publish	አሳትም
+Run	አሂድ
+Stop	አቁም
+Continue	ቀጥል
+Retry	እንደገና ሞክር
+Browse	አስስ
+New	አዲስ
+Duplicate	አባዛ
+Merge	አዋህድ
+Undock	ንቀል
+Zoom	ማጉላት
+Settings	ቅንብሮች
+Preferences	ምርጫዎች
+Options	አማራጮች
+Default	ነባሪ
+Custom	ብጁ
+Automatic	ራስ-ሰር
+None	ምንም
+All	ሁሉም
+Current	የአሁኑ
+Previous	ቀዳሚ
+Next	ቀጣይ
+First	የመጀመሪያ
+Last	የመጨረሻ
+File	ፋይል
+Folder	አቃፊ
+Path	ዱካ
+Document	ሰነድ
+Book	መጽሐፍ
+Project	ፕሮጀክት
+Edition	እትም
+Chapter	ምዕራፍ
+Section	ክፍል
+Page	ገጽ
+Paragraph	አንቀጽ
+Sentence	ዓረፍተ ነገር
+Word	ቃል
+Character	ቁምፊ
+Line	መስመር
+Column	ዓምድ
+Row	ረድፍ
+Cell	ሕዋስ
+Table	ሰንጠረዥ
+List	ዝርዝር
+Image	ምስል
+Cover	ሽፋን
+Link	አገናኝ
+Target	ዒላማ
+Label	መሰየሚያ
+Note	ማስታወሻ
+Marker	ምልክት
+Selection	የተመረጠው
+Caret	ጠቋሚ
+Range	ክልል
+Block	ብሎክ
+Element	ኤለመንት
+Attribute	ባሕርይ
+Property	ንብረት
+Value	እሴት
+Class	ክላስ
+Tag	ታግ
+Selector	መራጭ
+Style sheet	የቅጥ ሉህ
+Source	ምንጭ
+Text	ጽሑፍ
+Font	ቅርጸ-ቁምፊ
+Size	መጠን
+Spacing	ክፍተት
+Margin	ህዳግ
+Indent	ገብ
+Alignment	አሰላለፍ
+Colour	ቀለም
+Border	ጠርዝ
+Layout	አቀማመጥ
+Panel	ፓነል
+Tab	ትር
+Window	መስኮት
+Dialog	መገናኛ
+Ribbon	ሪባን
+Toolbar	የመሣሪያ አሞሌ
+Status bar	የሁኔታ አሞሌ
+Button	አዝራር
+Field	መስክ
+Shortcut	አቋራጭ
+Command	ትዕዛዝ
+View	እይታ
+Theme	ገጽታ
+Light	ብሩህ
+Dark	ጨለማ
+High contrast	ከፍተኛ ንጽጽር
+Error	ስህተት
+Warning	ማስጠንቀቂያ
+Message	መልዕክት
+Valid	ትክክለኛ
+Invalid	ልክ ያልሆነ
+Unsaved	ያልተቀመጠ
+Saved	ተቀምጧል
+Applied	ተተግብሯል
+Pending	በመጠባበቅ ላይ
+Missing	የጎደለ
+Empty	ባዶ
+Unknown	ያልታወቀ
+Available	የሚገኝ
+Unavailable	የማይገኝ
+Read only	ተነባቢ ብቻ
+Printer	አታሚ
+Paper	ወረቀት
+Sheet	ሉህ
+Header	ራስጌ
+Footer	ግርጌ
+Outline	ቢጋር
+Profile	መገለጫ
+Reader	አንባቢ
+Editor	አርታዒ
+Author	ደራሲ
+Title	ርዕስ
+Publisher	አሳታሚ
+Year	ዓመት
+Language	ቋንቋ
+Library	ቤተ መጻሕፍት
+Collection	ስብስብ
+Record	መዝገብ
+Item	ንጥል
+Identifier	መለያ
+API key	የAPI ቁልፍ
+Account	መለያ
+Password	የይለፍ ቃል
+Rule	ደንብ
+Pattern	ስርዓተ ጥለት
+Regular expression	መደበኛ አገላለጽ
+Match	ተዛማጅ
+Replacement	ምትክ
+History	ታሪክ
+Version	ስሪት
+Backup	ምትኬ
+Report	ሪፖርት
+Result	ውጤት
+Quotation marks	ትዕምርተ ጥቅስ
+Dash	ሰረዝ
+Superscript	ከፍ ያለ ጽሑፍ
+Subscript	ዝቅ ያለ ጽሑፍ
+Bold	ደማቅ
+Italic	ሰያፍ
+Underline	ከስር አስምር
+! Commands	Buttons, menu items and command titles: short imperative, masculine singular, object first (ፋይል ክፈት, ደንብ አክል, አስቀምጥ). Never the polite form on a button.
+! Address	Sentences, help and messages address the reader politely as እርስዎ, with the polite verb: ይምረጡ, ይክፈቱ, ያስቀምጡ, እንደገና ይሞክሩ. Never አንተ or አንቺ in a sentence.
+! Status	What happened: passive perfect (ተቀምጧል, ተወግዷል, አልተቀመጠም). What goes on: በማስቀመጥ ላይ…
+! Quotation marks	«…», also where English has “…” or '…'. Names of commands inside a sentence stand in them: «ተግብር», «ቀልብስ».
+! Punctuation	Sentence ።  comma ፣  semicolon ፤  colon ፦  question ?  No space before the sign, one space after it. The Latin colon stays in code, times and line:column.
+! Ellipsis	… at the end, without a space before it.
+! Numbers	Noun first, then ፦ and the number: ረቂቆች፦ {0}. Inside a sentence put the number in brackets after the noun: ለውጦች ({0}).
+! Foreign words	EPUB, HTML, CSS, PDF stay in Latin letters; Amharic prefixes and endings are joined without a hyphen or space: የEPUB, በXHTML, PDFን. The same with arguments: የ{0}, በ{0}, {0}ን.
+! Spelling	ጽሑፍ, ሥራ, ህትመት, ህዳግ, ስህተት, ቅርጸት, ምዕራፍ, ሰነድ, መጽሐፍ (plural መጻሕፍት), ቁምፊ.
+! ID	መታወቂያ (of an element). Identifier of a book: መለያ.
+! Resource / source	Resource = መርጃ, source = ምንጭ, source code = የምንጭ ኮድ, reference (source to compare with, link reference) = ማመሳከሪያ.
+! Spine	In a sentence only የንባብ ቅደም ተከተል.
+! Review / compare	review = ግምገማ, ገምግም; compare = አነጻጽር; proofread or correct = አርም; edit = አርትዕ.
+! Edition of files	copy (noun) = ቅጂ, folder = አቃፊ, clipboard = ቅንጥብ ሰሌዳ, EPUB package = ጥቅል, archive = ማኅደር, container = መያዣ.
+! Stage / level / step	stage = እርከን, level = ደረጃ, step = እርምጃ, plan = ዕቅድ, automation = ራስ-ሰር ሥራ.
+! Formatting	formatting = ቅርጸት, style = ቅጥ, typography = ታይፖግራፊ, layout = አቀማመጥ, inline = የመስመር ውስጥ, markup = ማርክአፕ, hyphen = ጭረት.
+! Pane / dock / float	pane = ንጣፍ, float = አንሳፍፍ, redock = መልሰህ አያይዝ, pin = ሰካ, pinned = የተሰካ, unpin = መሰካቱን አንሳ.
+! Drafts	apply = ተግብር, unapplied draft = ያልተተገበረ ረቂቅ, discard = ጣል, retained = ተጠብቋል.

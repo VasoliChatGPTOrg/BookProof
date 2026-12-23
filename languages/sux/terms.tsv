@@ -1,0 +1,284 @@
+Original	libir-ra
+Revision	igi-kar₂-ra
+Draft	im-šu
+Comparison	gaba-sa₂
+Changes	niĝ₂-kur₂
+Correction	si-sa₂-a
+Reviewed	en₃-tar-ra
+Synchronization	teš₂-bi-du
+Code	šag₄-dub
+Design	igi-dub
+Split	min₃-dar
+Workspace	ki-kiĝ₂
+Panels	iz-zi
+Inspector	nu-banda₃
+Recovery versions	a-ra₂ nam-ti-la
+Annotations	inim-bar
+Highlight	dadag-ga
+Bookmarks	ki-ĝiskim
+Ink	a-ge₆
+OCR	OCR
+Scan	alan-dub
+Source coordinates	ki ama-sar-ra
+Rules	ĝarza
+Dry run	kiĝ₂ nu-gen₆-na
+Accept	šu ti-ba-ab
+Reject	gur-ra-ab
+Soft hyphen	dal-tur dul-la
+Contents	mu-šid saĝ-ĝa₂
+Index	mu-šid inim-ma
+Manifest	mu-šid im-sar-ra
+Reading order (spine)	us₂-šid-da (spine)
+Page list	mu-šid im-gid₂-da
+Page marker	ĝiskim im-gid₂-da
+Page break	kud im-gid₂-da
+Metadata	niĝ₂-zu
+Resources	niĝ₂-ĝal₂-la
+Anchor	ᵍᵉˢ̌dim-gal
+Footnote	inim-daḫ ki-ta
+Endnote	inim-daḫ til-la
+Caption	inim-saĝ
+Heading	saĝ-sar
+Styles	ulutim₂
+Theme	me-lam₂
+Proofing	kab₂-du₁₁-ga inim-ma
+Spelling	sar-si-sa₂
+Grammar	eme-si-sa₂
+Dictionary	dub-inim-ma
+Suggestion	na-de₅
+Validation	kab₂-du₁₁-ga
+Findings	niĝ₂-pad₃-da
+Problems	niĝ₂-gig-ga
+Citations	mu-pad₃-da
+Bibliography	mu-šid ama-inim-ma
+References	dub-mu-pad₃-da
+Locator	ki-inim-ma
+Citation style	ĝarza mu-pad₃-da
+edition	pa-e₃-a
+Print profile	dub-ĝar-ra kišib₃-ra
+Preflight	kab₂-du₁₁-ga igi kišib₃-ra-še₃
+Imposition	ki-ĝar im-gid₂-da
+Signature 16	im-gurum 16
+Bleed	diri zag-ga
+Crop marks	ĝiskim kud
+Gutter	zag šag₄-ga
+Creep per sheet	bala im-dub-ta
+Running header	saĝ-dub im-gid₂-da
+Duplex	igi u₃ murgu₂
+Booklet	eš₂-gar₃ tur
+Hyphenation	inim-dar
+Minimum widow lines	mu-sar nu-mu-un-su tur-bi
+Minimum orphan lines	mu-sar nu-siki tur-bi
+PDF outline / bookmarks	mu-šid saĝ-ĝa₂ PDF / ki-ĝiskim
+Transliteration	sar-bala
+Accessibility	nam-ku₄-ku₄
+Image without alternative text	alan inim-bi nu-tuku
+Text with too little contrast	sar-ra babbar-ge₆-bi tur-ra
+Language	eme
+Open	ĝal₂ taka₄-ab
+Save	uru₃-ab
+Save as	mu gibil uru₃-ab
+Close	šu₂-ab
+Cancel	taka₄-ab
+Apply	gen₆-na-ab
+OK	ḫe₂-am₃
+Yes	ur₅-am₃
+No	in-nu
+Insert	ĝar-ra-ab
+Delete	šu ur₃-ra-ab
+Remove	zi-ga-ab
+Replace	ki-bi ĝar-ra-ab
+Edit	šu tag-ga-ab
+Add	daḫ-ḫa-ab
+Undo	gi₄-ab
+Redo	gibil ak-ab
+Copy	gaba-ri ak-ab
+Cut	ku₅-ra-ab
+Paste	se₃-ga-ab
+Find	pad₃-da-ab
+Search	kiĝ₂-kiĝ₂-ab
+Filter	sim-ma-ab
+Select	dab₅-ba-ab
+Choose	suḫ₅-ḫa-ab
+Show	dalla e₃-ab
+Hide	dul-la-ab
+Move up	an-še₃ de₆-ab
+Move down	ki-še₃ de₆-ab
+Rename	mu kur₂-ra-ab
+Discard	šub-ba-ab
+Restore	ki-bi-še₃ gi₄-ab
+Reset	saĝ-še₃ gi₄-ab
+Refresh	gibil-la-ab
+Update	šu gibil-ab
+Import	ku₄-ra-ab
+Export	e₃-ab
+Preview	igi-bar-ra
+Print	kišib₃ ra-ab
+Publish	pa e₃-ab
+Run	kiĝ₂ ak-ab
+Stop	gub-ba-ab
+Continue	ĝen-na
+Retry	min₃-kam ak-ab
+Browse	igi niĝin-na-ab
+New	gibil
+Duplicate	tab-ba-ab
+Merge	ḫi-ḫi-ab
+Undock	du₈-ḫa-ab
+Zoom	gur₄-gur₄
+Settings	niĝ₂-ĝar-ra
+Preferences	niĝ₂-šag₄-ga
+Options	niĝ₂-suḫ₅-ḫa
+Default	saĝ-ĝar-ra
+Custom	ni₂-zu-ĝar-ra
+Automatic	ni₂-bi-a
+None	nu-ĝal₂
+All	du₃-a-bi
+Current	u₄-da
+Previous	igi-du
+Next	eĝer-ra
+First	saĝ-ĝa₂
+Last	til-la
+File	im-sar
+Folder	pisan-dub-ba
+Path	kaskal
+Document	dub
+Book	eš₂-gar₃
+Project	kiĝ₂-ĝeš-ḫur
+Edition	pa-e₃-a
+Chapter	ki-ru-gu₂
+Section	sa-gid₂-da
+Page	im-gid₂-da
+Paragraph	sa-ĝar-ra
+Sentence	inim-til-la
+Word	inim
+Character	gu₂-sum
+Line	mu-sar
+Column	us₂-sar
+Row	dal-sar
+Cell	ki-us₂-dal
+Table	us₂-dal
+List	mu-šid
+Image	alan
+Cover	im-dul
+Link	dur
+Target	ki-du
+Label	mu-ĝar-ra
+Note	inim-daḫ
+Marker	ĝiskim
+Selection	niĝ₂-dab₅
+Caret	gi-dub-ba
+Range	saĝ-til
+Block	lagab
+Element	me-dim₂
+Attribute	me-te
+Property	me
+Value	sa₁₀
+Class	im-ri-a
+Tag	zag-šu₄
+Selector	suḫ₅-suḫ₅
+Style sheet	dub-ulutim₂
+Source	ama-sar
+Text	sar-ra
+Font	šu-gu₂-sum
+Size	gal-bi
+Spacing	dal-ba-na
+Margin	zag
+Indent	zag-su₃
+Alignment	zag-sa₂
+Colour	gun₃
+Border	ki-sur-ra
+Layout	ki-ĝar
+Panel	iz-zi
+Tab	zag-dub
+Window	ab-lal₃
+Dialog	ab-inim-ma
+Ribbon	bar-si
+Toolbar	bar-si niĝ₂-šu
+Status bar	bar-si ki-gub-ba
+Button	gag-šu
+Field	gana₂
+Shortcut	ĝiri₃-lugud₂-da
+Command	a₂-aĝ₂-ĝa₂
+View	igi-du₈
+Theme	me-lam₂
+Light	babbar
+Dark	ge₆
+High contrast	babbar-ge₆ maḫ
+Error	nam-tag
+Warning	en-nu-uĝ₃
+Message	inim-šum₂-ma
+Valid	zid
+Invalid	nu-zid
+Unsaved	nu-uru₃-a
+Saved	uru₃-a
+Applied	gen₆-na
+Pending	gub-ba
+Missing	la₂-i₃
+Empty	sug₄-ga
+Unknown	nu-zu-a
+Available	ĝal₂-la
+Unavailable	nu-ĝal₂-la
+Read only	šu nu-tag-ga
+Printer	ᵍᵉˢ̌kišib₃-ra
+Paper	im
+Sheet	im-dub
+Header	saĝ-dub
+Footer	suḫuš-dub
+Outline	mu-šid saĝ-ĝa₂
+Profile	dub-ĝar-ra
+Reader	lu₂-šid
+Editor	lu₂-šu-tag
+Author	dub-sar
+Title	mu-dub-ba
+Publisher	lu₂-pa-e₃
+Year	mu-an-na
+Language	eme
+Library	ĝa₂-dub-ba
+Collection	gu₂-ĝar-ra
+Record	inim-sar
+Item	niĝ₂-dili
+Identifier	mu-dili
+API key	ᵍᵉˢ̌ĝal₂-taka₄ API
+Account	niĝ₂-ka₉
+Password	inim-dul-la
+Rule	ĝarza
+Pattern	ĝeš-ḫur
+Regular expression	ĝeš-ḫur inim-ma
+Match	niĝ₂-sa₂
+Replacement	ki-bi-ĝar-ra
+History	u₄-bi-ta
+Version	a-ra₂
+Backup	gaba-ri uru₃-a
+Report	inim-gi₄-a
+Result	niĝ₂-e₃-a
+Quotation marks	ĝiskim du₁₁-ga
+Dash	dal
+Superscript	an-ta-sar
+Subscript	ki-ta-sar
+Bold	kala-ga
+Italic	gam-ma
+Underline	ḫur ki-ta
+! commands	Always the imperative base + -a- + -ab, as in the lines above, in ribbon, menus, buttons and instructions. Only Continue and Go to are intransitive: ĝen-na. Go to X: X-še₃ ĝen-na
+! address	The reader is “you” singular (-zu); mostly the imperative is enough
+! done	ba- + base: ba-uru₃ saved, ba-gen₆ applied, ba-zi removed, ba-kur₂ changed, ba-ku₄ imported, ba-e₃ exported, šu ur₃-ra → šu ba-ur₃ deleted. Not done: la-ba-
+! states	base + -a: dab₅-ba selected, suḫ₅-ḫa chosen, ĝal₂ taka₄-a open, šu-ti-a accepted, gur-ra rejected, dib-ba skipped, igi-še₃ ĝar-ra proposed, kiĝ₂ nu-tuku unused; negated with nu-
+! cannot, must, needs	nu-ub-da- + marû base; marû base + -dam; X ib₂-kiĝ₂-kiĝ₂. Failed, could not be done: si la-ba-sa₂. All forms: notes.md
+! quotation marks	“…”; a command named in a sentence stands in them: “gi₄-ab”
+! undo	Undo reverses it: “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄
+! number	The noun stands before the number and has no plural: dub {0}, niĝ₂-kur₂: {0}; ordinal {0}-kam
+! foreign words	Endings follow with a hyphen, consonant not doubled: EPUB-a, EPUB-še₃, HTML-ta, BookProof-e, {0}-a
+! genitive	Head noun first: mu dub-ba, dub igi-kar₂-ra; in short captions the ending may be left out after im-ri-a, eme, ĝarza, us₂-dal and foreign words
+! and, or	u₃; A ḫe₂-a B ḫe₂-a (in captions a comma or stroke)
+! on, off	On kiĝ₂-ĝa₂; Off nu-kiĝ₂-ĝa₂
+! source	HTML source: ama-sar; cited source: ama-inim. Citation and reference to a place or file: mu-pad₃-da; record of a source: dub-mu-pad₃-da
+! editor	The person: lu₂-šu-tag; the tool: ki-šu-tag
+! change	Changes: niĝ₂-kur₂; the verb change, modify: kur₂-ra-ab; edit: šu tag-ga-ab; correct, fix: si sa₂-ab; review: en₃ tar-ra-ab; check, validate: kab₂ du₁₁-ga-ab
+! preview	Noun igi-bar-ra; command inside sentences igi bar-ra-ab. View igi-du₈. Read šid-da-ab, reading šid-da
+! design	The view: igi-dub. Design of the book: dim₂-ma. Theme: me-lam₂. Formatting: nam-ulutim₂. Style: ulutim₂. Structure: ĝeš-keše₂
+! plan, stage, step	ĝeš-ḫur; ĝiri₃-gub; as one step: kiĝ₂ dili-še₃. Automation: kiĝ₂-ni₂-ba. Operation: kiĝ₂
+! kinds	Type, kind, category: numun. Severity: nam-dugud. Status: ki-gub. Place, position, location: ki. Scope: daĝal-bi. Level: kun₅. Name: mu. Details: niĝ₂-dili-dili. Tool: niĝ₂-šu
+! space	Space, whitespace: ki-sug₄; nonbreaking: ki-sug₄ nu-ku₅-da. Hyphen: dal-tur
+! input	Press, click: tag-ga-ab; double-click: min₃-še₃ tag-ga-ab; drag: gid₂-da-ab; type, enter, write: sar-ra-ab; key: gag; arrow: ti. Enter, Esc, Home, F2 stay
+! program parts	Pane: ab-tur. Package: pisan. Clipboard: dub-dal-ba-na. Module: sig₄. Disk: ĝa₂-nun. Operating system: ugula. Browser: igi-niĝin-na. Dictionary headword: inim-saĝ-ĝa₂. Quotation: inim-du₁₁-ga
+! other commands	Create: dim₂-ma-ab; join: ḫi-ḫi-ab; split: dar-ra-ab; compare: gaba sa₂-ab; skip: dib-ba-ab; move: de₆-ab; pin: gag du₃-ab; redock: keše₂-da-ab; look up a word: inim kiĝ₂-kiĝ₂-ab; stale: sumun-na
+! languages	eme + land with ᵏⁱ: eme Serbiaᵏⁱ, eme Englandᵏⁱ, eme Germaniaᵏⁱ, eme Franciaᵏⁱ, eme Greciaᵏⁱ; scripts: sar Latin, sar Cyrillic

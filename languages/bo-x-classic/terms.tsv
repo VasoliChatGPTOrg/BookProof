@@ -1,0 +1,293 @@
+Original	མ་དཔེ
+Revision	ཞུས་དཔེ
+Draft	ཟིན་བྲིས
+Comparison	དཔེ་བསྡུར
+Changes	འགྱུར་བ
+Correction	དག་བཅོས
+Reviewed	བརྟགས་པ
+Synchronization	མཉམ་འགྲོས
+Code	བརྡ་ཡིག
+Design	དབྱིབས
+Split	གཉིས་གཤིབ
+Workspace	ལས་གནས
+Panels	པང་ལེབ
+Inspector	ཞིབ་དཔྱོད
+Recovery versions	སླར་གསོའི་དཔེ་རིམ
+Annotations	མཆན་བུ
+Highlight	ཚོན་རྟགས
+Bookmarks	དྲན་རྟགས
+Ink	སྣག་ཚ
+OCR	OCR
+Scan	ཤོག་བརྙན
+Source coordinates	ཁུངས་དཔེའི་གནས་གྲངས
+Rules	བཅའ་ཚིག
+Dry run	ཚོད་ལྟ
+Accept	བླང
+Reject	སྤང
+Soft hyphen	སྦས་པའི་འབྱེད་རྟགས
+Contents	དཀར་ཆག
+Index	ཚིག་ཐོ
+Manifest	ཡིག་ཆའི་ཐོ
+Reading order (spine)	ཀློག་རིམ (spine)
+Page list	ཤོག་ངོས་ཐོ
+Page marker	ཤོག་རྟགས
+Page break	ཤོག་མཚམས
+Metadata	དཔེ་བྱང
+Resources	རྒྱུ་ཆ
+Anchor	འབྲེལ་གཟེར
+Footnote	ཞབས་མཆན
+Endnote	མཇུག་མཆན
+Caption	འགྲེལ་བྱང
+Heading	འགོ་བྱང
+Styles	བྲིས་ལུགས
+Theme	མདངས
+Proofing	ཞུ་དག
+Spelling	དག་ཡིག
+Grammar	བརྡ་སྤྲོད
+Dictionary	ཚིག་མཛོད
+Suggestion	གྲོས་འདེབས
+Validation	རུང་མིན་བརྟག་པ
+Findings	རྙེད་དོན
+Problems	སྐྱོན
+Citations	ལུང་འདྲེན
+Bibliography	དཔེ་ཐོ
+References	ཁུངས་ཐོ
+Locator	གནས་སྟོན
+Citation style	ལུང་འདྲེན་ལུགས
+edition	དཔར་མ
+Print profile	དཔར་གྱི་སྒྲིག་གཞི
+Preflight	དཔར་སྔོན་བརྟག་པ
+Imposition	ཤོག་ངོས་བསྒྲིག་པ
+Signature 16	ལྟེབ་ཚན 16
+Bleed	མཐའ་ལུད
+Crop marks	གཅོད་ཐིག
+Gutter	ཚེམས་སྟོང
+Creep per sheet	ཤོག་ལྷེ་རེའི་ཤུད་ཚད
+Running header	སྟེང་བྱང
+Duplex	ངོས་གཉིས་དཔར
+Booklet	ལྟེབ་དཔེ
+Hyphenation	ཚིག་འབྱེད
+Minimum widow lines	མཇུག་ཕྲེང་ཁེར་བའི་ཉུང་མཐའ
+Minimum orphan lines	མགོ་ཕྲེང་ཁེར་བའི་ཉུང་མཐའ
+PDF outline / bookmarks	PDF ས་བཅད / དྲན་རྟགས
+Transliteration	ཡིག་རིགས་བསྒྱུར་བ
+Accessibility	ཀུན་སྤྱོད་རུང
+Image without alternative text	ཚབ་ཡིག་མེད་པའི་རི་མོ
+Text with too little contrast	གསལ་ཁྱད་ཆུང་དྲགས་པའི་ཡི་གེ
+Language	སྐད
+Open	དབྱེ
+Save	གཞག
+Save as	མིང་གཞན་དུ་གཞག
+Close	བསྡམ
+Cancel	བཤོལ
+Apply	བསྒྲུབ
+OK	ལེགས་སོ
+Yes	དེ་བཞིན
+No	མ་ཡིན
+Insert	གཞུག
+Delete	བསུབ
+Remove	དབྱུང
+Replace	བརྗེ
+Edit	བཅོས
+Add	བསྣན
+Undo	བཟློག
+Redo	སླར་བྱ
+Copy	བཤུ
+Cut	གཅད
+Paste	སྦྱར
+Find	བཙལ
+Search	འཚོལ་བ
+Filter	བཙག
+Select	གདམ
+Choose	གདམ
+Show	བསྟན
+Hide	སྦ
+Move up	ཡར་སྤོ
+Move down	མར་སྤོ
+Rename	མིང་བརྗེ
+Discard	དོར
+Restore	སླར་གསོ
+Reset	སོར་གཞག
+Refresh	གསར་བལྟ
+Update	གསར་བཅོས
+Import	ནང་དུ་དྲང
+Export	ཕྱིར་བསྐྱལ
+Preview	སྔོན་བལྟ
+Print	དཔར་གདབ
+Publish	སྤེལ
+Run	བསྐུལ
+Stop	དགག
+Continue	མུ་མཐུད
+Retry	ཡང་བསྐྱར་བྱ
+Browse	བལྟས་ནས་གདམ
+New	གསར་པ
+Duplicate	ཉིས་བཤུ
+Merge	བསྡེབ
+Undock	དབྲལ
+Zoom	ཆེར་བསྐྱེད
+Settings	བཀོད་པ
+Preferences	འདོད་མོས
+Options	གདམ་ཁ
+Default	སོར་གནས
+Custom	རང་མོས
+Automatic	རང་འགྲུབ
+None	མེད
+All	ཐམས་ཅད
+Current	ད་ལྟ་བ
+Previous	སྔ་མ
+Next	ཕྱི་མ
+First	དང་པོ
+Last	ཐ་མ
+File	ཡིག་ཆ
+Folder	ཡིག་སྣོད
+Path	གནས་ལམ
+Document	ཡིག་ཚགས
+Book	གླེགས་བམ
+Project	ལས་གཞི
+Edition	དཔར་མ
+Chapter	ལེའུ
+Section	ཚན་པ
+Page	ཤོག་ངོས
+Paragraph	དོན་ཚན
+Sentence	ངག
+Word	ཚིག
+Character	ཡིག་འབྲུ
+Line	ཕྲེང
+Column	ཀེར་གྲལ
+Row	འཕྲེད་གྲལ
+Cell	མིག
+Table	རེའུ་མིག
+List	ཐོ
+Image	རི་མོ
+Cover	མདུན་ཤོག
+Link	འབྲེལ་ཐག
+Target	དམིགས་ཡུལ
+Label	ཁ་བྱང
+Note	མཆན
+Marker	རྟགས
+Selection	བདམས་པ
+Caret	འགོད་རྟགས
+Range	ཁྱོན
+Block	དུམ་བུ
+Element	ཆ་ཤས
+Attribute	ཁྱད་ཆོས
+Property	གཤིས
+Value	རིན་ཐང
+Class	རིགས
+Tag	བྱང་བུ
+Selector	འདེམས་བྱེད
+Style sheet	ལུགས་ཤོག
+Source	གཞི་ཡིག
+Text	ཡི་གེ
+Font	ཡིག་གཟུགས
+Size	ཆེ་ཆུང
+Spacing	བར་སྟོང
+Margin	མཐའ་སྟོང
+Indent	ནང་འཐེན
+Alignment	གྲལ་སྒྲིག
+Colour	ཁ་དོག
+Border	མཐའ་ཐིག
+Layout	འགོད་ལུགས
+Panel	པང་ལེབ
+Tab	གདོང་དར
+Window	སྒེའུ་ཁུང
+Dialog	གླེང་སྒེའུ
+Ribbon	དར་ལེབ
+Toolbar	ལག་ཆའི་ཕྲེང
+Status bar	གནས་ཚུལ་ཕྲེང
+Button	མཐེབ་གནོན
+Field	འབྲི་ས
+Shortcut	མྱུར་ལམ
+Command	བསྒོ་ཚིག
+View	བལྟ་ཚུལ
+Theme	མདངས
+Light	སྣང་བ
+Dark	མུན་པ
+High contrast	གསལ་ཁྱད་ཆེ་བ
+Error	ནོར་བ
+Warning	ཉེན་བརྡ
+Message	འཕྲིན
+Valid	རུང་བ
+Invalid	མི་རུང་བ
+Unsaved	མ་བཞག་པ
+Saved	བཞག་པ
+Applied	བསྒྲུབས་པ
+Pending	སྒུག་པ
+Missing	ཆད་པ
+Empty	སྟོང་པ
+Unknown	མི་ཤེས་པ
+Available	རྙེད་རུང
+Unavailable	མི་རྙེད
+Read only	ཀློག་ཙམ
+Printer	དཔར་འཁོར
+Paper	ཤོག་བུ
+Sheet	ཤོག་ལྷེ
+Header	སྟེང་བྱང
+Footer	འོག་བྱང
+Outline	ས་བཅད
+Profile	སྒྲིག་གཞི
+Reader	ཀློག་པ་པོ
+Editor	ཞུ་དག་པ
+Author	རྩོམ་པ་པོ
+Title	མཚན་བྱང
+Publisher	དཔར་སྤེལ་བ
+Year	ལོ
+Language	སྐད
+Library	དཔེ་མཛོད
+Collection	ཕྱོགས་བསྡུས
+Record	འགོད་ཐོ
+Item	ཐོ་ཚན
+Identifier	ངོས་འཛིན་རྟགས
+API key	API ལྡེ་མིག
+Account	བདག་ཐོ
+Password	གསང་ཚིག
+Rule	བཅའ་ཚིག
+Pattern	རིས་དཔེ
+Regular expression	རིས་དཔེའི་བརྗོད་ཚིག
+Match	མཐུན་པ
+Replacement	ཚབ
+History	ལོ་རྒྱུས
+Version	དཔེ་རིམ
+Backup	སྲུང་དཔེ
+Report	སྙན་ཞུ
+Result	འབྲས་བུ
+Quotation marks	འདྲེན་རྟགས
+Dash	འཕྲེད་ཐིག
+Superscript	སྟེང་ཡིག
+Subscript	འོག་ཡིག
+Bold	ཡིག་སྦོམ
+Italic	ཡིག་གསེག
+Underline	འོག་ཐིག
+! Commands and buttons	The bare future stem at the end, object before it, no shad: གླེགས་བམ་དབྱེ, བཅའ་ཚིག་བསྣན, མིང་བརྗེ. Stems: notes.md
+! Instructions in sentences	Imperative stem with ཅིག/ཞིག/ཤིག: ཡིག་ཆ་ཞིག་འདོམས་ཤིག།, སླར་ཚོལ་ཞིག།. No pronoun for the reader, no honorific
+! States and results	Past stem with closing particle in sentences (བསྒྲུབས་སོ།, མ་བསྒྱུར་རོ།); verbal noun in captions (བསྒྲུབས་པ, མ་བཞག་པ)
+! In progress	…བཞིན་ནོ། in a sentence; a caption that ends in … has the present stem and བཞིན་པ…: འབྱེད་བཞིན་པ…
+! Failed, cannot	མ་གྲུབ་བོ། (failed), མི་ནུས་སོ། (cannot), མི་རུང་ངོ་། (not allowed), དགོས་སོ། (must)
+! Sentence end	Closing particle and one shad, then one space before the next sentence. No shad in captions. ང takes a tsheg before the shad: རུང་ངོ་།
+! Quotation marks	“…” around names of commands and inserted text; the particle follows after a space: “{0}” ཞེས་པ
+! Colon, comma, semicolon	A colon directly after the word, then a space: ཡིག་ཆ: {0}. No comma inside Tibetan sentences: use དང, ཞིང, a shad. Keep · → / where English has them
+! Placeholders	The final of {0} is unknown: after it only words that never change, separated by a space: ནི, ལ, ན, ནས, ལས, དང, ཞེས་པ. Never གི/ཀྱི/གྱི, ཏུ/དུ/སུ directly after {0}. Add ཞེས་པ to join more: {0} ཞེས་པའི་ཡིག་ཆ
+! Number and noun	Noun first, without plural རྣམས: ཟིན་བྲིས: {0} in captions, ཟིན་བྲིས {0} བསྒྲུབས་སོ། in sentences
+! Page, line, column	ཤོག་ངོས {0}, ཕྲེང {0}, ཀེར་གྲལ {0}
+! Foreign words	EPUB, HTML, CSS, PDF stay in Latin letters with a space on each side; no particle hangs on them, a Tibetan noun follows: EPUB གླེགས་བམ་གྱི, HTML ཡིག་ཚགས་སུ, CSS བཅའ་ཚིག
+! Digits	0 to 9
+! Undo in sentences	“བཟློག” གིས་ཟློག་ནུས་སོ།; Apply “བསྒྲུབ”, Save “གཞག”, Export “ཕྱིར་བསྐྱལ”, Code བརྡ་ཡིག, Design དབྱིབས, Split གཉིས་གཤིབ
+! On, Off	འཇུག, ལྡོག
+! Source	HTML text གཞི་ཡིག; cited work ཁུངས; a text compared (Original, scan, OCR) ཁུངས་དཔེ
+! Reference	in code སྟོན་བྱེད; bibliographic record ཁུངས་ཐོ; reference text ཁུངས་དཔེ
+! Draft states	unapplied མ་བསྒྲུབས་པའི་ཟིན་བྲིས; invalid མི་རུང་བའི་ཟིན་བྲིས
+! Change, to change	noun འགྱུར་བ; accepted བླངས་པ, rejected སྤངས་པ, proposed གྲོས་སུ་བཏབ་པ
+! Review, check, compare	བརྟག (review), བརྟག (check), བསྡུར (compare); Compare workspace བསྡུར་བའི་ལས་གནས, Edit workspace བཅོས་པའི་ལས་གནས
+! Copy (noun)	བུ་དཔེ
+! Pane, scrolling, ruler	ལྟ་ངོས, འགྲོས, ཐིག་ཤིང
+! Clipboard, clip	སྐབས་སྣོད
+! Program, system, browser, web	ལས་རིམ, མ་ལག, དྲ་བ་ལྟ་བྱེད, དྲ་བ
+! Formatting, typography	ཡིག་བཀོད, ཡིག་བཟོ
+! Stage, plan, automation, step	རིམ་པ, འཆར་གཞི, རང་འགྲུབ, གོམ་པ (གོམ་པ་གཅིག་ཏུ as one step)
+! Chosen, active, visible	བདམས་པ, འཇུག་བཞིན་པ, མངོན་པ
+! Name, description, location, detail	མིང, འགྲེལ་བཤད, གནས, ཞིབ་ཆ
+! Key, click, drag	མཐེབ; མནན (instruction ནོན་ཅིག); དྲུད (instruction དྲུད་ཅིག)
+! Space, nonbreaking space	སྟོང་ཆ, མི་འབྱེད་པའི་སྟོང་ཆ
+! Encoding, byte, pixel, syntax	ཡིག་བརྡ, གྲངས་འབྲུ, རིས་འབྲུ, སྦྱོར་ཚུལ
+! Wrap, unwrap	ཐུམ་གྱིས་གཏུམ, ཐུམ་དབྱུང
+! Pin, float, redock	གཟེར་གདབ, དབྲལ, སླར་སྦྲེལ

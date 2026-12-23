@@ -1,0 +1,279 @@
+Original	ორიგინალი
+Revision	რედაქცია
+Draft	მონახაზი
+Comparison	შედარება
+Changes	ცვლილებები
+Correction	შესწორება
+Reviewed	განხილული
+Synchronization	სინქრონიზაცია
+Code	კოდი
+Design	დიზაინი
+Split	გაყოფილი
+Workspace	სამუშაო სივრცე
+Panels	პანელები
+Inspector	ინსპექტორი
+Recovery versions	აღდგენის ვერსიები
+Annotations	ანოტაციები
+Highlight	გამოკვეთა
+Bookmarks	სანიშნები
+Ink	მელანი
+OCR	OCR
+Scan	სკანი
+Source coordinates	წყაროს კოორდინატები
+Rules	წესები
+Dry run	საცდელი გაშვება
+Accept	მიღება
+Reject	უარყოფა
+Soft hyphen	რბილი დეფისი
+Contents	სარჩევი
+Index	საძიებელი
+Manifest	მანიფესტი
+Reading order (spine)	კითხვის თანმიმდევრობა (spine)
+Page list	გვერდების სია
+Page marker	გვერდის ნიშნული
+Page break	გვერდის წყვეტა
+Metadata	მეტამონაცემები
+Resources	რესურსები
+Anchor	ღუზა
+Footnote	სქოლიო
+Endnote	ბოლო სქოლიო
+Caption	წარწერა
+Heading	სათაური
+Styles	სტილები
+Theme	თემა
+Proofing	კორექტურა
+Spelling	მართლწერა
+Grammar	გრამატიკა
+Dictionary	ლექსიკონი
+Suggestion	შემოთავაზება
+Validation	ვალიდაცია
+Findings	მიგნებები
+Problems	პრობლემები
+Citations	ციტირებები
+Bibliography	ბიბლიოგრაფია
+References	ლიტერატურა
+Locator	ადგილი წყაროში
+Citation style	ციტირების სტილი
+edition	გამოცემა
+Print profile	ბეჭდვის პროფილი
+Preflight	ბეჭდვისწინა შემოწმება
+Imposition	იმპოზიცია
+Signature 16	16-გვერდიანი რვეული
+Bleed	ჩამოსაჭრელი არშია
+Crop marks	ჩამოჭრის ნიშნები
+Gutter	აკინძვის არშია
+Creep per sheet	წანაცვლება ფურცელზე
+Running header	ზედა კოლონტიტული
+Duplex	ორმხრივი ბეჭდვა
+Booklet	ბროშურა
+Hyphenation	დამარცვლა
+Minimum widow lines	აბზაცის ბოლო სტრიქონების მინიმუმი
+Minimum orphan lines	აბზაცის პირველი სტრიქონების მინიმუმი
+PDF outline / bookmarks	PDF-ის სტრუქტურა / სანიშნები
+Transliteration	ტრანსლიტერაცია
+Accessibility	ხელმისაწვდომობა
+Image without alternative text	სურათი ალტერნატიული ტექსტის გარეშე
+Text with too little contrast	მეტისმეტად დაბალი კონტრასტის ტექსტი
+Language	ენა
+Open	გახსნა
+Save	შენახვა
+Save as	შენახვა როგორც
+Close	დახურვა
+Cancel	გაუქმება
+Apply	გამოყენება
+OK	კარგი
+Yes	დიახ
+No	არა
+Insert	ჩამატება
+Delete	წაშლა
+Remove	ამოღება
+Replace	ჩანაცვლება
+Edit	რედაქტირება
+Add	დამატება
+Undo	დაბრუნება
+Redo	გამეორება
+Copy	კოპირება
+Cut	ამოჭრა
+Paste	ჩასმა
+Find	პოვნა
+Search	ძიება
+Filter	ფილტრი
+Select	მონიშვნა
+Choose	არჩევა
+Show	ჩვენება
+Hide	დამალვა
+Move up	ზემოთ გადატანა
+Move down	ქვემოთ გადატანა
+Rename	გადარქმევა
+Discard	მოცილება
+Restore	აღდგენა
+Reset	ჩამოყრა
+Refresh	განახლება
+Update	განახლება
+Import	იმპორტი
+Export	ექსპორტი
+Preview	გადახედვა
+Print	ბეჭდვა
+Publish	გამოქვეყნება
+Run	გაშვება
+Stop	შეჩერება
+Continue	გაგრძელება
+Retry	ხელახლა ცდა
+Browse	დათვალიერება
+New	ახალი
+Duplicate	დუბლირება
+Merge	გაერთიანება
+Undock	გამოცალკევება
+Zoom	მასშტაბი
+Settings	პარამეტრები
+Preferences	პარამეტრები
+Options	პარამეტრები
+Default	ნაგულისხმევი
+Custom	მორგებული
+Automatic	ავტომატური
+None	არცერთი
+All	ყველა
+Current	მიმდინარე
+Previous	წინა
+Next	შემდეგი
+First	პირველი
+Last	ბოლო
+File	ფაილი
+Folder	საქაღალდე
+Path	ბილიკი
+Document	დოკუმენტი
+Book	წიგნი
+Project	პროექტი
+Edition	გამოცემა
+Chapter	თავი
+Section	სექცია
+Page	გვერდი
+Paragraph	აბზაცი
+Sentence	წინადადება
+Word	სიტყვა
+Character	სიმბოლო
+Line	სტრიქონი
+Column	სვეტი
+Row	მწკრივი
+Cell	უჯრა
+Table	ცხრილი
+List	სია
+Image	სურათი
+Cover	ყდა
+Link	ბმული
+Target	სამიზნე
+Label	ჭდე
+Note	შენიშვნა
+Marker	ნიშნული
+Selection	მონიშნული
+Caret	კურსორი
+Range	დიაპაზონი
+Block	ბლოკი
+Element	ელემენტი
+Attribute	ატრიბუტი
+Property	თვისება
+Value	მნიშვნელობა
+Class	კლასი
+Tag	ტეგი
+Selector	სელექტორი
+Style sheet	სტილების ფურცელი
+Source	წყარო
+Text	ტექსტი
+Font	შრიფტი
+Size	ზომა
+Spacing	დაშორება
+Margin	არშია
+Indent	შეწევა
+Alignment	სწორება
+Colour	ფერი
+Border	ჩარჩო
+Layout	განლაგება
+Panel	პანელი
+Tab	ჩანართი
+Window	ფანჯარა
+Dialog	დიალოგი
+Ribbon	ლენტი
+Toolbar	ხელსაწყოთა ზოლი
+Status bar	მდგომარეობის ზოლი
+Button	ღილაკი
+Field	ველი
+Shortcut	მალსახმობი
+Command	ბრძანება
+View	ხედი
+Theme	თემა
+Light	ნათელი
+Dark	მუქი
+High contrast	მაღალი კონტრასტი
+Error	შეცდომა
+Warning	გაფრთხილება
+Message	შეტყობინება
+Valid	მართებული
+Invalid	არამართებული
+Unsaved	შეუნახავი
+Saved	შენახული
+Applied	გამოყენებული
+Pending	მოლოდინში
+Missing	აკლია
+Empty	ცარიელი
+Unknown	უცნობი
+Available	ხელმისაწვდომი
+Unavailable	მიუწვდომელი
+Read only	მხოლოდ წასაკითხი
+Printer	პრინტერი
+Paper	ქაღალდი
+Sheet	ფურცელი
+Header	ზედა კოლონტიტული
+Footer	ქვედა კოლონტიტული
+Outline	სტრუქტურა
+Profile	პროფილი
+Reader	მკითხველი
+Editor	რედაქტორი
+Author	ავტორი
+Title	სათაური
+Publisher	გამომცემელი
+Year	წელი
+Language	ენა
+Library	ბიბლიოთეკა
+Collection	კოლექცია
+Record	ჩანაწერი
+Item	პუნქტი
+Identifier	იდენტიფიკატორი
+API key	API-გასაღები
+Account	ანგარიში
+Password	პაროლი
+Rule	წესი
+Pattern	შაბლონი
+Regular expression	რეგულარული გამოსახულება
+Match	დამთხვევა
+Replacement	ჩანაცვლება
+History	ისტორია
+Version	ვერსია
+Backup	სარეზერვო ასლი
+Report	ანგარიში
+Result	შედეგი
+Quotation marks	ბრჭყალები
+Dash	ტირე
+Superscript	ზედა ინდექსი
+Subscript	ქვედა ინდექსი
+Bold	მსხვილი
+Italic	დახრილი
+Underline	ხაზგასმა
+! Commands, buttons, captions	Verbal noun, object in the genitive before it: „ფაილის გახსნა“, „წესის დამატება“; never the imperative
+! Address and instructions in sentences	Polite plural imperative without the pronoun: „აირჩიეთ“, „მონიშნეთ“, „გახსენით“, „სცადეთ ხელახლა“; if a pronoun is needed, თქვენ
+! Completed action	Impersonal perfect or aorist passive: „შენახულია“, „დამატებულია“, „ცვლილებები გამოყენებულია“; failure: „ვერ მოხერხდა“, „ვერ გაიხსნა“
+! Quotation marks	„…“ everywhere, also where English has '…' or “…”; names of commands and buttons inside sentences also stand in „…“
+! Number and noun	After a number the noun is singular: „{0} დოკუმენტი“, „{0} ცვლილება“; right for every number. Labels with a colon use the plural: „დოკუმენტები: {0}“
+! Foreign names and arguments with endings	Hyphen before the ending: EPUB-ის, PDF-ში, HTML-ის, XHTML-დოკუმენტი, {0}-ში, {0}-ის. The argument in „…“ takes a noun after it: „{0}“ ფაილი
+! Dash and punctuation	Em dash with spaces ( — ) in sentences; … as one character; the decimal comma comes from the program
+! Letters	Only Mkhedruli, no Mtavruli capitals
+! Apply / Applied / Unapplied	გამოყენება / გამოყენებული / გამოუყენებელი; unapplied draft = გამოუყენებელი მონახაზი
+! Source	HTML text of a document = საწყისი კოდი; a cited work or one of the compared books = წყარო
+! Spine in sentences	კითხვის თანმიმდევრობა; „(spine)“ is added only where English writes „Reading order (spine)“
+! Insert and Paste	Insert = ჩამატება, paste from the clipboard = ჩასმა; clipboard = გაცვლის ბუფერი
+! Select and Choose	Select text or objects = მონიშვნა; choose or select from a list = არჩევა; Selection as the selected text = მონიშნული ტექსტი / მონიშნული ფრაგმენტი
+! Content and Contents	Content of a file = შიგთავსი; Contents (table of contents) = სარჩევი; entry of it = სარჩევის ჩანაწერი
+! Reference	Link inside files = მითითება; record of a cited work = ლიტერატურის ჩანაწერი; reference source in the comparison = საცნობარო წყარო
+! Review	განხილვა; Preview = გადახედვა
+! Reader	A person = მკითხველი; a program or device = წამკითხველი პროგრამა; screen reader = ეკრანის წამკითხველი
+! List item	სიის პუნქტი; element = ელემენტი
+! Pane	არე; panel = პანელი; side (Original or Revision) = მხარე; dock = მიმაგრება
