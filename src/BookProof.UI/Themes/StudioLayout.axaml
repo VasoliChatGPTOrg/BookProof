@@ -447,6 +447,18 @@
   <Style Selector="Window.studio.studio-touch Button:not(.studio-gallery-arrow), Window.studio.studio-touch ToggleButton">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
+  <!-- A sweep of every dialog found these below the target: their own styles state the size of a mouse (#573). -->
+  <Style Selector="Window.studio.studio-touch CheckBox, Window.studio.studio-touch RadioButton">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch CheckBox /template/ Grid Grid, Window.studio.studio-touch RadioButton /template/ Grid Grid">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch NumericUpDown /template/ ButtonSpinner /template/ RepeatButton">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
   <!-- A control that is higher than its text would otherwise show it at the top. -->
   <Style Selector="Window.studio.studio-touch TextBox[AcceptsReturn=False]">
     <Setter Property="VerticalContentAlignment" Value="Center" />

@@ -30,7 +30,7 @@ public sealed class ReadingContractTests
     public Task CheckNativeLibraries() => ReadingContractSuite.CheckNativeLibraries();
 
     // #672 ("native/runtime asset closure and localization/fonts/licenses"). The fonts are resources of BookProof.UI and have to survive trimming.
-    [ Fact( DisplayName = "The reader keeps each bundled font in its own resources" ) ]
+    [ Fact( DisplayName = "The reader reads each bundled font from its own resources" ) ]
     public Task CheckFonts() => ReadingContractSuite.CheckFonts();
 
     // #672 and #521. Loading the actual satellite assemblies must work after trimming, with no Full application catalog.

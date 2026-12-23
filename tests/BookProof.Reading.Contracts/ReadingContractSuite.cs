@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Globalization;
-using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
@@ -367,17 +366,25 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         return Task.CompletedTask;
     }
 
+    /// <summary>Reads each font through the index of the Avalonia resources: its length, the TrueType version and the table that maps characters.</summary>
     internal static Task CheckFonts()
     {
-        using var resources = typeof( ControlsText ).Assembly.GetManifestResourceStream( "!AvaloniaResources" )!;
-        var content = new byte[ resources.Length ];
-        resources.ReadExactly( content );
-        foreach ( var font in new[]
+        const int indexVersion = 2;
+        const int directoryLength = 512;
+        using var reader = new BinaryReader( typeof( ControlsText ).Assembly.GetManifestResourceStream( "!AvaloniaResources" )! );
+        var content = reader.ReadInt32() + sizeof( int );
+        Check( reader.ReadInt32() == indexVersion );
+        var entries = Enumerable.Range( 0, reader.ReadInt32() )
+            .Select( _ => ( Path: reader.ReadString(), Offset: reader.ReadInt32(), Size: reader.ReadInt32() ) )
+            .ToDictionary( entry => entry.Path );
+        string[] fonts = [ "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono" ];
+        foreach ( var font in fonts )
         {
-            "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono"
-        } )
-        {
-            Check( content.AsSpan().IndexOf( Encoding.UTF8.GetBytes( $"/Assets/Fonts/{font}.ttf" ) ) >= 0, font );
+            var entry = entries[ $"/Assets/Fonts/{font}.ttf" ];
+            Check( entry.Size > directoryLength, font );
+            reader.BaseStream.Position = content + entry.Offset;
+            var directory = reader.ReadBytes( directoryLength ).AsSpan();
+            Check( directory.StartsWith( "\0\u0001\0\0"u8 ) && directory.IndexOf( "cmap"u8 ) > 0, font );
         }
         return Task.CompletedTask;
     }
