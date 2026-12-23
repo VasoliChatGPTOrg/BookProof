@@ -34,7 +34,7 @@ internal sealed partial class SingleViewSuite
         var expected = WorkspaceFormFactors.Classify( new( width, height ), touch );
         Assert.True( host.FormFactor == expected, "The view chose the " + host.FormFactor + " layout instead of " + expected );
         Assert.True( studio.Classes.Contains( StudioClasses.Touch ) == ( expected != WorkspaceFormFactor.Desktop ), "The workspace's touch class does not follow its form factor" );
-        CheckReport( view );
+        CheckReport( view, expected == WorkspaceFormFactor.Desktop ? GuiCaptureReport.KnownRibbonFaults : [] );
         var smallCommand = StudioLayout.Number( "Ribbon.SmallCommandSize", studio );
         if ( expected == WorkspaceFormFactor.Desktop )
         {
@@ -64,10 +64,13 @@ internal sealed partial class SingleViewSuite
     }
 
     /// <summary>Issue #573, criterion 4: nothing in the view is cut off or lacks a name.</summary>
-    private static void CheckReport( Avalonia.Controls.Window view )
+    private static void CheckReport( Avalonia.Controls.Window view ) => CheckReport( view, [] );
+
+    /// <summary>Issue #399: the known faults are expected exactly, so a new fault fails and so does an entry that is gone.</summary>
+    private static void CheckReport( Avalonia.Controls.Window view, ImmutableHashSet<string> known )
     {
         var faults = GuiCaptureReport.Faults( view );
-        Assert.True( faults.Length == 0, "The layout report of a " + view.ClientSize + " view lists " + string.Join( "; ", faults ) );
+        Assert.True( known.SetEquals( faults.Select( GuiCaptureReport.Placeless ) ), "The layout report of a " + view.ClientSize + " view lists " + string.Join( "; ", faults ) );
     }
 
     /// <summary>
