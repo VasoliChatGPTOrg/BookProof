@@ -121,15 +121,7 @@ public sealed partial class ReferenceChecks
     [ AvaloniaFact( DisplayName = "Add citation refuses the Original, the PDF and an invalid draft and discards a dialog whose caret moved, keeping the Original bytes" ) ]
     public void AddCitationRefusesProtectedSources()
     {
-        var ( originalBook, revisionBook ) = ( Sample( "revision.epub" ), Sample( "revision.epub" ) );
-        foreach ( var book in new[] { originalBook, revisionBook } )
-        {
-            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", CitationInsertSource ) );
-        }
-
-        var baseline = Snapshot( originalBook );
-        var studio = OpenBooks( originalBook, revisionBook );
-        GiveCitationRecords( studio );
+        var ( studio, originalBook, baseline ) = OpenCitedEditions();
         studio.DialogAnswers.CitationInsert = _ => throw new CheckFailedException( "A refused source opened the citation dialog" );
         PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", CitationInsertCaret, 0 );
         Assert.True( AddCitationRefusal( studio ) == SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only Original" );

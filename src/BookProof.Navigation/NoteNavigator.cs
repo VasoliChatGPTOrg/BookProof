@@ -106,8 +106,8 @@ public sealed class NoteNavigator( Func<EditingSession?> current,
             total += ids.Count;
         }
 
-        var place = ControlsText.Format( NavigationText.NotePlace, before + 1, total );
-        var message = NoteTargetExists( book, path, reference ) ? place : ControlsText.Format( ControlsText.TwoPartDetail, place, NavigationText.NoteTargetMissing );
+        var number = ControlsText.Format( NavigationText.NotePlace, before + 1, total );
+        var message = NoteTargetExists( book, path, reference ) ? number : ControlsText.Format( ControlsText.TwoPartDetail, number, NavigationText.NoteTargetMissing );
         await open( NoteLocation( side, path, reference ), StillCurrent, false );
         if ( StillCurrent() )
         {

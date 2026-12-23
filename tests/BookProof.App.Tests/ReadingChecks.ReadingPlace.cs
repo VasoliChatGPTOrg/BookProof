@@ -166,19 +166,19 @@ public sealed partial class ReadingChecks
         var away = FirstLine( probe );
         Assert.True( studio.State.Bookmarks is [ { Excerpt: word, Path: "book.xhtml" }, { Length: 0, Path: "second.xhtml" } ], string.Join( " | ", studio.State.Bookmarks ) );
 
-        Choose( "StudioBookmarks", 0 );
+        SelectIn( "StudioBookmarks", 0 );
         Execute( studio, "bookmark-go" );
         CheckMarked();
         Execute( studio, "contents-back" );
         probe.Settle();
         Assert.Equal( left, probe.Top );
-        Choose( "StudioBookmarks", 1 );
+        SelectIn( "StudioBookmarks", 1 );
         Execute( studio, "bookmark-go" );
         probe.Settle();
         Assert.Equal( away, FirstLine( probe ) );
 
         Execute( studio, "panel-annotations" );
-        Choose( "StudioAnnotations", 0 );
+        SelectIn( "StudioAnnotations", 0 );
         Execute( studio, "annotation-go" );
         CheckMarked();
         Assert.Equal( UiText.Format( ReadingText.AnnotationOpened, word ), studio.GlobalStatus.Text );
@@ -190,7 +190,7 @@ public sealed partial class ReadingChecks
         CloseFollowingBook( studio );
         return;
 
-        void Choose( string list, int index ) => Find<ListBox>( studio, list ).SelectedIndex = index;
+        void SelectIn( string list, int index ) => Find<ListBox>( studio, list ).SelectedIndex = index;
 
         void CheckMarked()
         {

@@ -35,8 +35,7 @@ public sealed class ReadingContents
     private int _chosen = - 1;
     private bool _going;
 
-    private ( string Path, int Revision )? _measured;
-    private readonly Dictionary<int, int?> _starts = [];
+    private Beginnings? _beginnings;
 
     public ReadingContents( IBookNavigationHost host, ReadingHistory history )
     {
@@ -88,7 +87,7 @@ public sealed class ReadingContents
             ( _chosen, _going ) = ( - 1, false );
         }
 
-        ( _entries, _keys, _measured ) = ( entries, keys, null );
+        ( _entries, _keys, _beginnings ) = ( entries, keys, null );
         _missing = entries.IsEmpty ? [] : ContentsNavigation.MissingAnchors( entries, Source );
         HasLevels = Enumerable.Range( 0, entries.Length ).Any( index => ContentsNavigation.HasBranch( entries, index ) );
         Targets = [ .. entries.Select( ( entry, index ) => new ContentsTarget( Location( entry ), entry.Label, session.FindBuffer( Side, entry.Path )?.Revision ?? 0 )
@@ -221,7 +220,7 @@ public sealed class ReadingContents
             return _chosen;
         if ( _book is null || Side != state.ActiveSide )
             return - 1;
-        var ( path, place, _ ) = DocumentPosition.Resolve( state, Side, state.ActivePath, _host.Reading( Side ) );
+        var ( path, place, _ ) = DocumentPosition.Resolve( state, Side, state.ActivePath, _host.IsReading( Side ) );
         if ( path is null )
             return - 1;
         if ( _chosen >= 0 && ReadingHistory.Reaches( Targets[ _chosen ].Location, place ) )
@@ -240,22 +239,24 @@ public sealed class ReadingContents
     private int EntryAt( SourceBuffer buffer, DocumentLocation place )
     {
         var model = _host.Model( buffer );
-        if ( _measured != ( buffer.Path, buffer.Revision ) )
+        if ( _beginnings is not { } beginnings || ( beginnings.Path, beginnings.Revision ) != ( buffer.Path, buffer.Revision ) )
         {
-            _measured = ( buffer.Path, buffer.Revision );
-            _starts.Clear();
+            _beginnings = beginnings = new( buffer.Path, buffer.Revision, [] );
         }
 
         return ContentsNavigation.Current( _entries, buffer.Path, model.BlockToRead( place ), Start );
 
         int? Start( int index )
         {
-            if ( !_starts.TryGetValue( index, out var start ) )
+            if ( !beginnings.Blocks.TryGetValue( index, out var start ) )
             {
-                _starts[ index ] = start = model.BlockToRead( Location( _entries[ index ] ) );
+                beginnings.Blocks[ index ] = start = model.BlockToRead( Location( _entries[ index ] ) );
             }
 
             return start;
         }
     }
+
+    /// <summary>The paragraphs that entries begin with in one revision of a document, as far as they were asked for.</summary>
+    private sealed record Beginnings( string Path, int Revision, Dictionary<int, int?> Blocks );
 }

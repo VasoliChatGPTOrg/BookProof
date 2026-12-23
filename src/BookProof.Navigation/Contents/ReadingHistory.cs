@@ -39,18 +39,18 @@ public sealed class NavigationHistory<T> where T : class
     /// </summary>
     public void Leave( T place )
     {
-        if ( _position < 0 )
+        switch ( _position )
         {
-            Visit( place );
-        }
-        else if ( _position > 0 && Equals( _places[ _position - 1 ], place ) )
-        {
-            _places.RemoveAt( _position );
-            _position --;
-        }
-        else
-        {
-            _places[ _position ] = place;
+            case < 0:
+                Visit( place );
+                break;
+            case > 0 when Equals( _places[ _position - 1 ], place ):
+                _places.RemoveAt( _position );
+                _position --;
+                break;
+            default:
+                _places[ _position ] = place;
+                break;
         }
     }
 
@@ -93,14 +93,12 @@ public sealed class ReadingHistory( IBookNavigationHost host )
         _stepping = false;
         if ( !await jump() )
             return false;
-        if ( request == _request )
-        {
-            Leave( left );
-            _places.Visit( target );
-            host.HistoryChanged();
-            Arrived?.Invoke();
-        }
-
+        if ( request != _request )
+            return true;
+        Leave( left );
+        _places.Visit( target );
+        host.HistoryChanged();
+        Arrived?.Invoke();
         return true;
     }
 
@@ -187,6 +185,6 @@ public sealed class ReadingHistory( IBookNavigationHost host )
             _ => null
         };
         var reached = state.ActivePath is { } path ? state.ViewFor( state.ActiveSide, path ).Position : null;
-        return target is not null && !host.Reading( state.ActiveSide ) && Reaches( target, reached ) ? _places.Current : host.Viewport( state.ActiveSide );
+        return target is not null && !host.IsReading( state.ActiveSide ) && Reaches( target, reached ) ? _places.Current : host.Viewport( state.ActiveSide );
     }
 }

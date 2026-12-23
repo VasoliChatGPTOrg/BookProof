@@ -29,8 +29,9 @@ public sealed partial class SynchronizationChecks
 
         // Going to a page by its label offers the book's own pages; a cancelled choice stays where it was.
         var asked = CancelSourcePageChoice( studio );
+        Assert.NotNull( asked );
         Assert.True( asked is { Set.Origin: SourcePageOrigin.PageList, Set.Unresolved: 1, Current: 0 } && asked.Set.Pages.Select( page => page.Label ).SequenceEqual( [ "v", "1", "1" ] ) && ReadingElement( studio ) == ( "book.xhtml", "pv" ),
-            $"The page choice was not asked with the book's pages: {asked?.Set.Origin} {asked?.Current}" );
+            $"The page choice was not asked with the book's pages: {asked.Set.Origin} {asked.Current}" );
         studio.DialogAnswers.SourcePage = _ => Task.FromResult<int?>( 2 );
         Move( "source-page-go", "second.xhtml", "p1b", "1", 3 );
         Assert.True( DraftAndBookKept( studio, draft, baseline ), "Source page navigation changed a draft or the book" );

@@ -150,7 +150,7 @@ public sealed partial class NavigationSuite
         ReadingContents contents = new( view, new( view ) );
         view.ReadAt( "a.xhtml", "Second part" );
         contents.Refresh();
-        Assert.True( contents is { HasLevels: true, FromHeadings: false, Side: Revision } && contents.Targets.Length == 5 );
+        Assert.True( contents is { HasLevels: true, FromHeadings: false, Side: Revision, Targets.Length: 5 } );
         Assert.Equal( [ "One", "Same" ], contents.CurrentPath );
         Assert.Equal( 3, contents.Current );
         CheckFollows( view, contents, "a.xhtml", "First part", 1 );
@@ -278,13 +278,17 @@ public sealed partial class NavigationSuite
             [ ( "a.xhtml", Document( Levels ) ), ( Continuation, Document( "<p>The first chapter goes on</p>" ) ), ( "c.xhtml", Document( "<h1>Two</h1><p>The end</p>" ) ) ],
             ( "nav.xhtml", Document( "<nav epub:type='toc'><ol><li><a href='a.xhtml'>One</a><ol><li><a href='a.xhtml#first'>Same</a><ol><li><a href='a.xhtml#deep'>Deep</a></li></ol></li>"
                 + "<li><a href='a.xhtml#second'>Same</a></li></ol></li>" + last + "</ol></nav>" ), "nav" ) );
-        EditingSession session = new( new ReviewProject
+        return new( new ReviewProject
         {
             After = book
-        } );
-        session.Workspace.ActiveSide = Revision;
-        session.Workspace.ActivePath = "a.xhtml";
-        return session;
+        } )
+        {
+            Workspace =
+            {
+                ActiveSide = Revision,
+                ActivePath = "a.xhtml"
+            }
+        };
 
         static string Document( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>T</title></head><body>" + body + "</body></html>";
     }
@@ -352,7 +356,7 @@ public sealed partial class NavigationSuite
         /// <summary>The reader scrolls to the paragraph with a text.</summary>
         public void ReadAt( string path, string text ) => Scroll( new( Paragraph( session, path, text ) ) );
 
-        public bool Reading( BookSide side ) => _scrolled;
+        public bool IsReading( BookSide side ) => _scrolled;
 
         public ReadingPosition? Viewport( BookSide side ) => session.Workspace.ViewFor( side, session.Workspace.ReadingResources[ side ] ).Reading;
 

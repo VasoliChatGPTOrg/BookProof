@@ -70,7 +70,7 @@ public sealed partial class ReadingSuite
         SourcePageCommands commands = new( () => session,
             () => place,
             _ => Task.FromResult<int?>( null ),
-            Open,
+            Arrive,
             message => Assert.False( string.IsNullOrEmpty( message ) ) );
         var router = ReadingRouter();
         commands.Register( router, () => null );
@@ -86,7 +86,7 @@ public sealed partial class ReadingSuite
         static string Break( int page ) => $"<span id='p{page}' role='doc-pagebreak' aria-label='{page}'></span>";
 
         // Both marks of a document stand on one screen, so a jump always leaves the beginning at the top.
-        Task Open( DocumentLocation location, Func<bool> current )
+        Task Arrive( DocumentLocation location, Func<bool> current )
         {
             opened.Add( location.ElementId );
             session.Workspace.ActivePath = location.Path;

@@ -17,7 +17,7 @@ public interface IPositionStatusHost
 
     bool UsesCode( BookSide side );
 
-    bool Reading( BookSide side );
+    bool IsReading( BookSide side );
 
     Task<NavigationMap> MapAsync( CancellationToken ct );
 
@@ -126,7 +126,7 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
             var pdfFocused = PdfFocused;
             var side = State.ActiveSide;
             var physical = Session.Project.PdfPage;
-            var reading = !pdfFocused && host.Reading( side );
+            var reading = !pdfFocused && host.IsReading( side );
             var ( path, location, _ ) = DocumentPosition.Resolve( State, side, State.ActivePath, reading );
             if ( !pdfFocused )
             {

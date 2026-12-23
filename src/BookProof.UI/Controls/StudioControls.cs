@@ -104,6 +104,9 @@ public static class StudioControls
     public static NavigationMethod FocusMethod( object? from ) =>
         from is StyledElement { Classes: var classes } && classes.Contains( ":focus-visible" ) ? NavigationMethod.Directional : NavigationMethod.Unspecified;
 
+    /// <summary>How the focus goes on from the control of the same window that has it now.</summary>
+    public static NavigationMethod FocusMethodIn( Visual view ) => FocusMethod( TopLevel.GetTopLevel( view )?.FocusManager.GetFocusedElement() );
+
     /// <summary>The caption of a field that has no value to show.</summary>
     public const string NoValue = "—";
 

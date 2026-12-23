@@ -89,7 +89,7 @@ public sealed class ContentsList
     {
         using ( _filling.Enter() )
         {
-            NavigationMethod? focused = List.IsKeyboardFocusWithin ? FocusMethod( TopLevel.GetTopLevel( List )?.FocusManager.GetFocusedElement() ) : null;
+            NavigationMethod? focused = List.IsKeyboardFocusWithin ? FocusMethodIn( List ) : null;
             // In front of the text the reader looks for a place, so the selection stays with the row that was reached.
             var entry = _close is not null && Selected is { } reached ? reached.Index : _contents.Current;
             var shown = _contents.Shown( Filter.Text );
@@ -256,21 +256,21 @@ public sealed class ContentsList
         if ( e.KeyModifiers != KeyModifiers.None || Selected is not { } target )
             return;
         var row = List.SelectedIndex;
-        switch ( e.Key )
+        switch ( e.Key, _rows[ row ].Folded )
         {
-            case Key.Enter:
+            case ( Key.Enter, _ ):
                 Go( target );
                 break;
-            case Key.Left when _rows[ row ].Folded == false:
+            case ( Key.Left, false ):
                 _contents.Fold( target.Index, true );
                 break;
-            case Key.Right when _rows[ row ].Folded == true:
+            case ( Key.Right, true ):
                 _contents.Fold( target.Index, false );
                 break;
-            case Key.Left when Above( row ) is >= 0 and var above:
+            case ( Key.Left, _ ) when Above( row ) is >= 0 and var above:
                 Select( above );
                 break;
-            case Key.Right when _rows[ row ].Folded == false:
+            case ( Key.Right, false ):
                 Select( row + 1 );
                 break;
             default:

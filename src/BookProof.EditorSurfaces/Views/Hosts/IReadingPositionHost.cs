@@ -16,7 +16,7 @@ public interface IReadingPositionHost
     bool ClicksRead { get; }
 
     /// <summary>Whether the page of a side has moved since the caret or the last jump, so that the screen says where the reader is.</summary>
-    bool Reading( BookSide side );
+    bool IsReading( BookSide side );
 
     void UpdateLayout();
 

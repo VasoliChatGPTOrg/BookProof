@@ -21,7 +21,7 @@ public sealed partial class LinkedEditors
         : ( start < end || IsEdited( SourceLocation( buffer, start ) ) ) && ( PlaceOf( buffer, start, end, code ) ?? PlaceOf( buffer, end, end, code ) ) is not null;
 
     private bool ShowsCodeLine( SourceBuffer buffer, int offset ) =>
-        CodePlace( buffer, offset, offset ) is var ( view, line ) && line.Bottom > 0 && line.Top < view.Bounds.Height;
+        CodePlace( buffer, offset, offset ) is ( var view, { Bottom: > 0 } line ) && line.Top < view.Bounds.Height;
 
     private bool IsEdited( DocumentLocation place ) => place.BlockIndex is { } index &&
         host.Views[ place.Side ].TryGetLaidOutDesignBlock( ( place.Path, index ), out var block ) && block is EditableDesignParagraph { Editor.IsVisible: true };

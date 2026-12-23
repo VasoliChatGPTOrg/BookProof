@@ -81,8 +81,13 @@ public sealed partial class DocumentSurfacesSuite
     public void BeginsWithTheMargin( DocumentFlow flow )
     {
         const int opening = 30;
-        EditingSession session = new();
-        session.Workspace.Flow = flow;
+        EditingSession session = new()
+        {
+            Workspace =
+            {
+                Flow = flow
+            }
+        };
         var paragraphs = Enumerable.Repeat( $"<p>{LongParagraph}</p>", opening ).ToList();
         using InkPage page = new( string.Concat( [ .. paragraphs, $"<p><span role=\"doc-pagebreak\" id=\"p2\" aria-label=\"2\"></span>{LongParagraph}</p>", .. paragraphs ] ), session );
         Assert.Equal( 0, ShownAt( 7, offBand: false ), 1.0 );

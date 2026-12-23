@@ -297,7 +297,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     public ( SourceBuffer Buffer, int Offset )? PlaceRead()
     {
         var side = State.ActiveSide;
-        var ( path, location, share ) = DocumentPosition.Resolve( State, side, State.ActivePath, host.Reading( side ) );
+        var ( path, location, share ) = DocumentPosition.Resolve( State, side, State.ActivePath, host.IsReading( side ) );
         if ( path is null )
             return null;
         var buffer = Session.FindBuffer( side, path ) ?? ( Session.BookFor( side )?.FindDocument( path ) is null ? null : Session.Open( side, path ) );

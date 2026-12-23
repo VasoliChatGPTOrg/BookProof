@@ -16,7 +16,7 @@ public sealed class HeadingNavigator( IBookNavigationHost host, ReadingHistory h
         var side = state.ActiveSide;
         if ( session.BookFor( side ) is not { } book )
             return;
-        var place = DocumentPosition.Resolve( state, side, state.ActivePath, host.Reading( side ) );
+        var place = DocumentPosition.Resolve( state, side, state.ActivePath, host.IsReading( side ) );
         var documents = book.Documents.Select( document => document.Path ).ToList();
         var here = documents.IndexOf( place.Path ?? "" );
         if ( ( here >= 0 ? FromPlace() : null ) is { } near )

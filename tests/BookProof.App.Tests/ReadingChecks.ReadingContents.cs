@@ -125,11 +125,10 @@ public sealed partial class ReadingChecks
             KeyStroke( studio, Key.Down, RawInputModifiers.None, PhysicalKey.ArrowDown, null );
             Pump( studio.WhenIdleAsync() );
             Assert.True( list.SelectedIndex == entry && list.IsKeyboardFocusWithin && studio.State.ActivePath == "second.xhtml", $"{title}: entry {list.SelectedIndex} of {studio.State.ActivePath} is marked" );
-            if ( view == "view-code" && entry > 1 )
-            {
-                var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-                Assert.StartsWith( title + "</h", code.Text[ code.CaretOffset .. ], StringComparison.Ordinal );
-            }
+            if ( view != "view-code" || entry == 1 )
+                continue;
+            var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            Assert.StartsWith( title + "</h", code.Text[ code.CaretOffset .. ], StringComparison.Ordinal );
         }
 
         studio.CloseTestSession();
@@ -262,13 +261,13 @@ public sealed partial class ReadingChecks
         ClickAt( studio, row.TranslatePoint( new( row.Bounds.Width * 0.75, row.Bounds.Height / 2 ), studio )!.Value );
         Pump( studio.WhenIdleAsync() );
         probe.Settle();
-        Assert.True( studio.CleanReading && studio.CleanContents.Shown is null );
+        Assert.True( studio is { CleanReading: true, CleanContents.Shown: null } );
         Assert.Equal( probe.Placed( RevisionDesignParagraph( studio, "camp" ) ).Top, probe.Top, 1.0 );
 
         // Escape closes the contents and only then leaves the clean screen.
         Open();
         Press( Key.Escape, PhysicalKey.Escape );
-        Assert.True( studio.CleanReading && studio.CleanContents.Shown is null );
+        Assert.True( studio is { CleanReading: true, CleanContents.Shown: null } );
 
         // The same button closes them, and so does a press on the page, which still reaches the page. A press on their own edge does not.
         var button = studio.Commands[ "book-contents" ].Single( control => control.IsEffectivelyVisible );
@@ -288,7 +287,7 @@ public sealed partial class ReadingChecks
         // The contents do not outlive the clean screen.
         Open();
         Execute( studio, "reading-clean" );
-        Assert.True( !studio.CleanReading && studio.CleanContents.Shown is null );
+        Assert.True( studio is { CleanReading: false, CleanContents.Shown: null } );
         CloseFollowingBook( studio );
         return;
 
