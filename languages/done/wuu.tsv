@@ -12,7 +12,7 @@ AutomationText.CssRuleOperations	样式操作
 AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 AutomationText.CssRuleSelector	选择器
 AutomationText.CssRulesDryRunSummary	建议个改动：{0}。选中个元素：{1}。有改动个文档：{2}。拨样式表盖脱个改动：{3}。
-AutomationText.CssRulesHelp	规则照列出来个顺序运行。每条规则改动修订本内容文档里拨伊个选择器选中个元素个 style 属性；样式表勿会编辑，也勿会加载或者运行啥物事。试跑啥也勿改；“应用”拿接受个改动当一步写进去，“撤销”可以退回去。原本永远勿会改动。
+AutomationText.CssRulesHelp	规则照列出来个顺序运行。每条规则改动修订本内容文档里拨伊个选择器选中个元素个 style 属性；样式表勿会编辑，也勿会载入或者运行啥物事。试跑啥也勿改；“应用”拿接受个改动当一步写进去，“撤销”可以退回去。原本永远勿会改动。
 AutomationText.CssRulesInlineStylesRefused	当前验证配置勿允许行内样式，所以“应用”通勿过；先辣验证配置里允许行内样式。
 AutomationText.CssSourceStyleAttribute	style 属性
 AutomationText.CssValueNone	呒没声明
@@ -150,7 +150,7 @@ AutomationText.StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 AutomationText.StructurePreviewRequired	预览设置，看看会匹配点啥。预览啥也勿改。
 AutomationText.StructurePreviewStale	预览之后设置改过了。再预览一趟，看看搿眼设置会匹配点啥。
 AutomationText.StructureReviewHelp	预览打印输出辣修订本阅读顺序个每个文档里，会拿阿里搭认作章个开头、分页、阅读开始、第一张图片搭目录条目。预览读个是修订本搭有效草稿个副本，再拿每个匹配项个文档、行、列搭元素列出来。书里啥也勿会改：“存储设置”拿搿眼设置当一步存进打印配置，检查器个“撤销”可以退回去。原本永远勿会改动。
-AutomationText.StructureReviewTitle	结构识别
+AutomationText.StructureReviewTitle	结构检测
 AutomationText.StructureRoleChapter	章个开头（{0}）
 AutomationText.StructureRoleLevel	目录第 {0} 级
 AutomationText.StructureRolePageBreak	分页规则（{0}）
@@ -290,8 +290,8 @@ BookModelErrors.LineColumn	第 {0} 行，第 {1} 列：{2}
 BookModelErrors.Message	{0}：{1}
 BookModelErrors.MissingSpineDocument	阅读顺序里个文档缺脱：{0}
 BookModelErrors.OnlyHTMLXHTMLContentDocumentsCanBeEdited	只好编辑 HTML/XHTML 内容文档。
-BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	搿搭只好打开指到当前加载个书里资源个引用。
-BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	引用目标勿是当前加载个书里个资源：{0}
+BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	搿搭只好打开指到当前载入个书里资源个引用。
+BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	引用目标勿是当前载入个书里个资源：{0}
 BookModelErrors.ResourceCannotBeRegistered	搿个资源登记勿进修订本 EPUB 个清单。
 BookModelErrors.ResourceContentMustBeInitialized	资源内容一定要先初始化。
 BookModelErrors.ResourceManifestConflict	清单里搿个资源个登记有冲突。先到代码里解决，再编辑。
@@ -307,7 +307,7 @@ BookModelErrors.XhtmlRootRule	XHTML 根元素
 BookModelErrors.XhtmlSyntaxRule	XHTML 语法
 BookModelErrors.XmlSyntaxRule	XML 语法
 BookModelErrors.XmlPosition	{0} 第 {1} 行，位置 {2}。
-BookModelErrors.XmlTagMismatch	第 {1} 行位置 {2} 个开始标签“{0}”搭结束标签“{3}”对勿牢。
+BookModelErrors.XmlTagMismatch	第 {1} 行位置 {2} 个开始标签“{0}”搭结束标签“{3}”对勿上。
 BookModelErrors.XmlUnclosedElements	文件意外结束。下头搿眼元素呒没关脱：{0}。
 BookModelErrors.XmlUnexpectedEnd	解析 {0} 个辰光文件意外结束。
 BookModelErrors.XmlUnexpectedTokenOfTwo	“{0}”勿应该出现辣搿搭。应该是“{1}”或者“{2}”。
@@ -345,7 +345,7 @@ BookModelErrors.ReadOnlyDisk	文件系统是只读个：“{0}”
 BookModelErrors.DiskFullForPath	磁盘空间勿够，放勿落“{0}”。
 BookModelErrors.DiskFull	磁盘空间勿够。
 BookModelErrors.StreamEnded	已经到流个末尾，读勿下去了。
-BookModelErrors.ArchiveHeaderDamaged	有一个本地文件头损坏了。
+BookModelErrors.ArchiveHeaderDamaged	有一个本地文件头坏脱了。
 BookModelErrors.ArchiveDirectoryMissing	寻勿着中央目录结束记录。
 BookModelErrors.ArchiveChecksumMismatch	解压出来个数据，CRC32 校验和搭压缩包里个勿一样。
 BookModelErrors.ArchiveCompressionUnsupported	压缩包条目用了勿支持个压缩方法。
@@ -370,7 +370,7 @@ BookModelErrors.PatternUnknownGroup	分组结构认勿出。
 BookModelErrors.PatternTimedOut	正则引擎拿模式搭输入文本匹配个辰光超时了。原因可能有交关，比方输入忒大，或者嵌套量词、反向引用等等造成过多个回溯。
 BookModelErrors.BytesNotReadable	位置 {1} 个字节 {0}，用指定个代码页转勿成 Unicode。
 BookModelErrors.SystemReason	系统报告：{0}
-BookModelErrors.ArchiveDirectoryDamaged	中央目录损坏了。
+BookModelErrors.ArchiveDirectoryDamaged	中央目录坏脱了。
 BookModelErrors.ArchiveCountMismatch	中央目录结束记录里写个条目数，搭中央目录里实际个条目数勿一样。
 BookModelErrors.ArchiveOffsetInvalid	中央目录个偏移量超出 Int64 个范围。
 BookModelErrors.ArchiveSplit	勿支持分卷个压缩包。
@@ -420,7 +420,7 @@ ControlsText.CloseDialog	关脱
 ControlsText.Inherited	继承
 ControlsText.Preview	预览
 ControlsText.Save	保存
-ControlsText.StyleUsageGoTo	转到
+ControlsText.StyleUsageGoTo	跳到
 ControlsText.StyleUsageLocations	选中样式个使用位置
 ControlsText.RibbonImport	导入…
 ControlsText.TwoPartDetail	{0} · {1}
@@ -681,11 +681,11 @@ DocumentSurfacesText.SecondViewDesign	设计
 DocumentSurfacesText.SecondViewShows	第二视图：{0}
 DocumentSurfacesText.SecondViewIdentity	第二视图：{0} {1}，同一份草稿
 DocumentSurfacesText.SelectAnOpenBookDocumentToSplit	选中一个开辣海个书文档来分屏。
-DocumentSurfacesText.LoadingResourcePreview	辣海加载预览…
+DocumentSurfacesText.LoadingResourcePreview	辣海载入预览…
 DocumentSurfacesText.PreviewOfResource	{0} 个预览
 DocumentSurfacesText.ChangeLocatedInActivePane	选中个改动寻着了 · 只辣当前窗格
 DocumentSurfacesText.ChangeLocatedInGroup	选中个改动寻着了 · 锁定个组
-DocumentSurfacesText.ChangeNavigationDraftsRetained	修订本草稿留辣海；先应用或者掼脱，再去寻提交过个改动
+DocumentSurfacesText.ChangeNavigationDraftsRetained	修订本草稿留辣海；先应用或者掼脱，再去寻提交好个改动
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：呒没看得见个文本锚点
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：搿处改动呒没对应个页面锚点
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：选中内容超出搿段源码范围
@@ -731,7 +731,7 @@ DocumentSurfacesText.ChooseADocument	拣一个文档
 DocumentSurfacesText.CurrentEpubSourceHeader	当前 EPUB
 DocumentSurfacesText.CurrentEpubTitle	当前 EPUB
 DocumentSurfacesText.NoDocumentOpenChooseAResourceFromBook	呒没开辣海个文档。从“书”里拣一个资源。
-DocumentSurfacesText.NoLoaded	呒没加载{0}
+DocumentSurfacesText.NoLoaded	呒没载入{0}
 DocumentSurfacesText.Open	打开 {0}
 DocumentSurfacesText.OriginalEpubSourceHeader	原本 EPUB
 DocumentSurfacesText.OriginalOcrSourceHeader	原本 OCR
@@ -1010,7 +1010,7 @@ EpubStructureText.StructureOverviewCommandTitle	结构概览
 EpubStructureText.StructureOverviewContents	目录
 EpubStructureText.StructureOverviewEditManifest	编辑清单
 EpubStructureText.StructureOverviewEmpty	修订本呒没结构节点。
-EpubStructureText.StructureOverviewGoTo	转到
+EpubStructureText.StructureOverviewGoTo	跳到
 EpubStructureText.StructureOverviewManifest	文件（清单）
 EpubStructureText.StructureOverviewProblemRow	{0} — 问题：{1}
 EpubStructureText.StructureOverviewSpine	阅读顺序（spine）
@@ -1050,7 +1050,7 @@ EpubStructureText.TableOfContentsChanged	目录改好了。“撤销”可以退
 EpubStructureText.TableOfContentsCouldNotBeChanged	目录改勿了：{0}
 EpubStructureText.TableOfContentsUnchanged	目录呒没改动。
 EpubStructureText.TocHeadingsSkipped	{0} 跳过了呒没 ID 个标题：{1}
-EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\n提交过个字节：{5:N0}\n\n{6}
+EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\n提交好个字节：{5:N0}\n\n{6}
 EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	只有 PNG、JPEG、GIF 搭 WebP 图片，还有 TrueType、OpenType、WOFF 搭 WOFF2 字体可以替换。
 EpubStructureText.OriginalResourcesAreReadOnly	原本个资源是只读个。
 EpubStructureText.ReplaceResourceTitle	替换 {0}
@@ -1112,8 +1112,8 @@ FindingsText.AllowedMetadata	元数据
 FindingsText.AllowedMetadataProperties	元数据属性
 FindingsText.ApplyValidationProfile	应用配置
 FindingsText.BlockExportOnValidationErrors	验证有错误个辰光勿让导出
-FindingsText.CommittedRevision	提交过个修订本
-FindingsText.CommittedRevisionAudit	提交过个修订本 + 原本语义检查
+FindingsText.CommittedRevision	提交好个修订本
+FindingsText.CommittedRevisionAudit	提交好个修订本 + 原本语义检查
 FindingsText.Details	详情
 FindingsText.DraftAnalysisFailed	草稿分析失败。{0}
 FindingsText.DraftAnalysisSummary	草稿预览 · {0} 处改动 · {1} 个错误 · {2} 条警告
@@ -1141,7 +1141,7 @@ FindingsText.SearchProblems	搜索问题
 FindingsText.SearchProblemsHelp	照问题文本、规则、严重程度、类别、状态或者源码位置筛选表格。
 FindingsText.SuggestionLabel	建议
 FindingsText.SuggestionsFilter	建议
-FindingsText.ValidationActivationHelp	{0}。激活就验证提交过个内容，再打开验证面板。等处理个草稿留辣海，勿包括辣搿趟检查里。
+FindingsText.ValidationActivationHelp	{0}。激活就验证提交好个内容，再打开验证面板。等处理个草稿留辣海，勿包括辣搿趟检查里。
 FindingsText.ValidationBookWideLocation	{0} · 整本书个检查结果
 FindingsText.ValidationCommittedDetail	{0} · 项目版本 {1} · {2} 个错误 · {3} 条警告
 FindingsText.ValidationCounts	{0} 个错误 · {1} 条警告
@@ -1164,7 +1164,7 @@ FindingsText.ValidationPending	等验证
 FindingsText.ValidationPendingDraftsSuffix	 · 草稿呒没验证（{0} 份等处理）
 FindingsText.ValidationProblemCounts	{0} 个错误 · {1} 条警告 · {2} 条建议
 FindingsText.ValidationProblems	验证问题
-FindingsText.ValidationProblemsHelp	提交过个内容里个错误、警告搭建议。按 Enter 或者双击，打开检查过个源码。等处理个草稿留辣海。
+FindingsText.ValidationProblemsHelp	提交好个内容里个错误、警告搭建议。按 Enter 或者双击，打开检查过个源码。等处理个草稿留辣海。
 FindingsText.ValidationProfile	验证配置
 FindingsText.ValidationProfileExplanation	验证搭导出照搿个配置检查修订本。应用个改动记辣搿个项目里，搭项目一道保存；每行写一个名称。
 FindingsText.ValidationRule	规则：{0}
@@ -1178,7 +1178,7 @@ FindingsText.AccessibilityFindingsStale	检查之后书改过了；再运行一�
 FindingsText.CouldNotOpenValidationProblemMessage	验证问题打勿开：{0}
 FindingsText.ThisIsABookWideFindingWithoutOneSource	搿个检查结果是对整本书个，呒没单独个源码位置。看一看伊个规则搭详情。
 FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	验证问题过期了；运行验证，再选中当前个检查结果。
-FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	验证个源码改过了；先运行验证，再转到搿个检查结果。
+FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	验证个源码改过了；先运行验证，再跳到搿个检查结果。
 FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	呒没验证快照。先运行验证。
 FindingsText.ReportExcludedDraftsSuffix	 · 勿包括草稿
 FindingsText.ReportStaleResultsSuffix	 · 标明了提交内容个结果过期
@@ -1440,11 +1440,11 @@ FormattingText.StyleInventoryClasses	类
 FormattingText.StyleInventoryEffect	第一趟用个效果
 FormattingText.StyleInventoryEmpty	书里呒没类。
 FormattingText.StyleInventoryFindInstances	寻使用位置…
-FormattingText.StyleInventoryGoToUse	转到第一趟用个地方
+FormattingText.StyleInventoryGoToUse	跳到第一趟用个地方
 FormattingText.StyleInventoryHelp	书里个每个类：从阿里搭来，阿里眼规则提到伊，用了几趟，第一趟用个地方有啥效果。
 FormattingText.StyleInventoryModify	修改定义…
 FormattingText.StyleInventoryNoRules	书里呒没样式表定义搿个类。
-FormattingText.StyleInventoryNoStyle	样式目录里呒没搿个类个样式，所以要到伊个样式表里编辑。
+FormattingText.StyleInventoryNoStyle	样式名录里呒没搿个类个样式，所以要到伊个样式表里编辑。
 FormattingText.StyleInventoryNoUse	呒没元素用搿个类，所以呒没效果可以显示。
 FormattingText.StyleInventoryOpenRule	打开规则
 FormattingText.StyleInventoryOpened	从类一览里打开了 {0}。
@@ -1461,7 +1461,7 @@ FormattingText.StyleLibraryExported	{0} 个样式定义导出到 {1} 了。
 FormattingText.StyleMergeAction	合并
 FormattingText.StyleMergeHelp	标签一样、属性也一样个样式，一开始就打勾。标题、引文段落搭别个用途侪分开，除非侬自家打勾。
 FormattingText.StyleMergeMembers	要并进去个样式
-FormattingText.StyleMergeSummary	{0} 处引用移到留下来个样式；{1} 个定义从样式目录里拿脱。
+FormattingText.StyleMergeSummary	{0} 处引用移到留下来个样式；{1} 个定义从样式名录里拿脱。
 FormattingText.StyleMergeSurvivor	留下来个样式
 FormattingText.StyleName	名称
 FormattingText.StyleNotUsedYet	搿本书里还呒没用过。
@@ -1486,7 +1486,7 @@ FormattingText.StyleSeedOverrides	{0}（当前样式用 {1}）
 FormattingText.StyleUpdateHelp	照 {2} 个选中段落更新共用样式 {0}（{1}）。整本书里有 {3} 个元素用伊。只有打勾个局部属性会写进样式；勿统一个字段要写明一个值。独立个局部覆盖留辣海。“取消”让书保持勿变。
 FormattingText.StyleUsageContextChanged	样式使用情况开辣海个辰光书改过了；再打开一趟样式使用情况。
 FormattingText.StyleUsageDescription	{1} 个段落用 {0}
-FormattingText.StyleUsageHelp	提交过个书里，带每个样式个类个元素侪算进去，包括行内使用搭有几个类个元素。呒没样式类个段落用伊标签个默认样式。
+FormattingText.StyleUsageHelp	提交好个书里，带每个样式个类个元素侪算进去，包括行内使用搭有几个类个元素。呒没样式类个段落用伊标签个默认样式。
 FormattingText.StyleUsageNone	书里呒没用到搿个样式。
 FormattingText.StyleUsageRow	{0} — 用了 {1} 趟
 FormattingText.StyleUseOpened	打开了 {0} 里第 {1} 段个样式使用位置。
@@ -1500,7 +1500,7 @@ FormattingText.TypographyCorrectionsHelp	只有“预览”搭“应用”之后
 FormattingText.TypographyLanguage	语言标签
 FormattingText.TypographyPreview	更正预览
 FormattingText.TypographyPreviewCount	建议个更正：{0}
-FormattingText.TypographyPreviewDoesNotMatchDraft	更正预览搭当前个源码草稿对勿牢。
+FormattingText.TypographyPreviewDoesNotMatchDraft	更正预览搭当前个源码草稿对勿上。
 FormattingText.TypographyPreviewFailed	更正预览勿了：{0}
 FormattingText.TypographyPreviewRequired	先用当前设置预览，再应用。
 FormattingText.TypographyScope	更正范围
@@ -1578,9 +1578,9 @@ FormattingText.BookThemeNameIsBuiltIn	已经有一个内置设计用搿个名称
 FormattingText.BuiltinBookThemesAreReadOnly	内置书籍主题勿好删脱，也勿好覆盖。拿当前样式存成新主题。
 FormattingText.ChooseBookDesignDestination	为书籍设计拣一个 .bpdesign 保存位置。
 FormattingText.ClassicBookTheme	古典
-FormattingText.DamagedBookDesignOrigin	原来个设计记录 {0} 损坏了。
-FormattingText.DamagedBookPalettes	配色目录 {0} 损坏了。
-FormattingText.DamagedBookThemes	保存个书籍主题目录损坏了：{0}。
+FormattingText.DamagedBookDesignOrigin	原来个设计记录 {0} 坏脱了。
+FormattingText.DamagedBookPalettes	配色名录 {0} 坏脱了。
+FormattingText.DamagedBookThemes	保存个书籍主题名录坏脱了：{0}。
 FormattingText.InvalidBookTheme	书籍主题要有有效个标识、至少一个样式，名称顶多 {0} 个字符。
 FormattingText.InvalidBookThemeStyles	书籍主题里有无效个或者重复个命名样式定义。
 FormattingText.LiteraryBookTheme	文学
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	自定义颜色
 FormattingText.RibbonUseDesignColors	用设计个颜色
 FormattingText.RibbonConfusableCharacters	容易混淆个字符
 FormattingText.RibbonCyrillicLatin	西里尔 → 拉丁
-FormattingText.RibbonDehyphenate	拿脱断字
+FormattingText.RibbonDehyphenate	拿脱连字符
 FormattingText.RibbonLatinCyrillic	拉丁 → 西里尔
 FormattingText.RibbonLigatures	连字
 FormattingText.RibbonQuotes	引号
@@ -1677,7 +1677,7 @@ ModuleText.CommandsLackHandlers	命令缺脱处理程序：{0}
 ModuleText.DuplicateCommand	命令重复：{0}
 ModuleText.PendingCommandPlacementsAreStale	等处理个命令位置已经做好了，或者勿再用了：{0}
 ModuleText.ContentCommandIdRequired	内容命令一定要有标识符。
-ModuleText.ContentCommandDefinitionRequired	内容命令“{0}”辣命令目录里一定要有定义。
+ModuleText.ContentCommandDefinitionRequired	内容命令“{0}”辣命令名录里一定要有定义。
 ModuleText.ContentCommandScopeInvalid	内容命令“{0}”一定要声明一个受支持个来源功能。
 ModuleText.ContentCommandRequiredHandlerMissing	内容命令“{0}”缺脱必需来源功能个处理程序。
 ModuleText.CommandPrefixesOverlap	命令前缀“{0}”搭“{1}”重叠了。
@@ -1716,7 +1716,7 @@ NavigationText.NextResult	下一个结果
 NavigationText.PreviewReplace	预览替换
 NavigationText.PreviewReplaceAll	预览全部替换
 NavigationText.PreviousResult	上一个结果
-NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“原始源码”搜索标签、属性搭确切个源码字符。“显示文本”搜索看得见个校对文本，勿包括囥起来个文本、标签、脚本搭页码／引用标签；转到源码个辰光，当中可能夹牢标记。
+NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“原始源码”搜索标签、属性搭确切个源码字符。“显示文本”搜索看得见个校对文本，勿包括囥起来个文本、标签、脚本搭页码／引用标签；跳到源码个辰光，当中可能夹牢标记。
 NavigationText.RegularExpressionDotNet	正则表达式（.NET）
 NavigationText.Replace	替换…
 NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	替换文本照字面用。勿支持正则捕获／上下文替换。替换显示文本会保留行内结构，插入个文本会转义；原始源码一定要还是有效个 XHTML。
@@ -1732,8 +1732,8 @@ NavigationText.UndoReplacement	撤销替换
 NavigationText.UnicodeNoAccentStrippingOrNormalization	Unicode · 勿去脱变音符号，勿规范化
 NavigationText.WholeWord	整个词
 NavigationText.Column	列
-NavigationText.GoToLine	转到行
-NavigationText.GoToSourceLine	转到源码行
+NavigationText.GoToLine	跳到行
+NavigationText.GoToSourceLine	跳到源码行
 NavigationText.Line	行
 NavigationText.SourceColumn	源码列
 NavigationText.SourceLine	源码行
@@ -1748,13 +1748,13 @@ NavigationText.CollapseAllContents	全部收起
 NavigationText.ExpandContentsEntry	展开 {0}
 NavigationText.CollapseContentsEntry	收起 {0}
 NavigationText.RevealCurrentContents	显示当前章
-NavigationText.GoToContentsEntry	转到章或者节
+NavigationText.GoToContentsEntry	跳到章或者节
 NavigationText.EditableRevision	可以编辑个修订本
-NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · 提交过个字节：{4:N0}
+NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · 提交好个字节：{4:N0}
 NavigationText.FilterContents	筛选目录
 NavigationText.FontResources	字体
-NavigationText.GoToNoteReference	转到引用
-NavigationText.GoToNoteText	转到注释
+NavigationText.GoToNoteReference	跳到引用
+NavigationText.GoToNoteText	跳到注释
 NavigationText.ImageResources	图片
 NavigationText.NoEarlierContentsPlace	目录历史里呒没更加早个位置。
 NavigationText.NoLaterContentsPlace	目录历史里呒没更加晚个位置。
@@ -1782,9 +1782,9 @@ NavigationText.SourceLine2	{0} · {1} · {2} · 源码行 {3} · {4}
 NavigationText.SourceLine3	{0}\n{1} · 源码行 {2}
 NavigationText.StyleResources	样式
 NavigationText.TextResources	文本
-NavigationText.FindChangeExcerptRepresentation	提交过个改动摘录
+NavigationText.FindChangeExcerptRepresentation	提交好个改动摘录
 NavigationText.FindChangesNeedComparison	改动 · 先打开原本搭修订本来对照。
-NavigationText.FindChangesStatus	改动 · 筛选 {0} · {1} 个结果 · 摘录来自提交过个对照
+NavigationText.FindChangesStatus	改动 · 筛选 {0} · {1} 个结果 · 摘录来自提交好个对照
 NavigationText.FindCurrentDocumentTarget	当前文档 · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · 输入文本。{1} 搜索 · {2}
 NavigationText.FindRawRepresentation	原始源码
@@ -1854,8 +1854,8 @@ NavigationText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst	当前文�
 NavigationText.FindNotIncluded	搿个版本勿带查寻功能。
 NavigationText.FindRevisionTarget	修订本 EPUB · {0}
 NavigationText.FindSkippedResource	{0}：{1}
-NavigationText.RenderedSearchInvalidDraft	源码草稿无效；排版文本搜索勿好用。
-NavigationText.RenderedSearchRequiresContent	排版文本搜索要有 HTML/XHTML 内容。
+NavigationText.RenderedSearchInvalidDraft	源码草稿无效；显示文本搜索勿好用。
+NavigationText.RenderedSearchRequiresContent	显示文本搜索要有 HTML/XHTML 内容。
 NavigationText.RevisionEPUBOpenARevisionFirst	修订本 EPUB · 先打开一个修订本。
 NavigationText.NoReplacementToUndo	搿个视图里向呒没可以撤销个替换。
 NavigationText.SearchStructureDetail	{0} · {1} · 第 {2} 行
@@ -1999,10 +1999,10 @@ PdfEvidenceText.ToggleManualVerificationOfSelectedChangeAgainstPDF	切换选中�
 PdfEvidenceText.TogglePDFNightColorsDisplayOnly	切换 PDF 夜间颜色（只影响显示）
 PdfEvidenceText.WaitForTheSelectedPDFPageToRenderSuccessfully	等选中个 PDF 页面渲染好。
 PdfEvidenceText.RibbonRemoveScannedPdf	拿脱扫描 PDF
-PreparationText.AutomationMoveStageRefused	步骤“{0}”个移动辣 {1} 里向拨拒绝了；检查伊个选择器搭位置。
-PreparationText.AutomationPlanHasTooManyStages	一个自动化方案最多可以有 {0} 个步骤。
-PreparationText.AutomationStageScopeIsNoDocument	步骤“{0}”限定辣“{1}”，不过伊勿是书个内容文档。
-PreparationText.ChooseAutomationPlanDestination	拣一个 .bpautomation 文件存自动化方案。
+PreparationText.AutomationMoveStageRefused	{1} 里向拒绝了阶段“{0}”个移动；检查伊个选择器搭位置。
+PreparationText.AutomationPlanHasTooManyStages	一个自动化计划顶多可以有 {0} 个阶段。
+PreparationText.AutomationStageScopeIsNoDocument	阶段“{0}”限定辣“{1}”，不过伊勿是书个内容文档。
+PreparationText.ChooseAutomationPlanDestination	拣一个 .bpautomation 文件存自动化计划。
 PreparationText.ChooseTransformRulesDestination	拣一个 .bprules 文件存规则。
 PreparationText.CssRuleChangeNeedsEarlierChange	改动 {1} 还呒没接受，所以要靠伊个样式改动 {0} 勿好用。
 PreparationText.CssRuleNeedsOperation	规则“{0}”呒没样式操作。
@@ -2063,7 +2063,7 @@ PreparationText.HeuristicRemoveBlankParagraph	拿脱一个空段落
 PreparationText.HeuristicRenumberHeading	拿 {0} 改成级别 {1} 个标题
 PreparationText.HeuristicReplaceEntityIndent	拿打出来个缩进替换成 CSS 缩进 {0}
 PreparationText.HeuristicReplaceSceneBreak	替换场景分隔 {0}
-PreparationText.HeuristicSceneReplacementInvalid	场景分隔个替换文本最多 {0} 个字符，还勿好有控制字符。
+PreparationText.HeuristicSceneReplacementInvalid	场景分隔个替换文本顶多 {0} 个字符，还勿好有控制字符。
 PreparationText.HtmlMoveRefused	搿趟移动写勿进：有文档拒绝，或者呒没物事好移动。
 PreparationText.HtmlRuleChangeBreaksLink	改动 {0} 会拿脱“{1}”，不过 {2} 里向有链接指向伊。先改链接，或者勿要搿个改动。
 PreparationText.HtmlRuleChangeNeedsEarlierChange	改动 {0} 要改个元素，改动 {1} 先改过；改动 {1} 也要接受。
@@ -2072,35 +2072,35 @@ PreparationText.HtmlRuleResultNotWellFormed	接受个改动会让 {0} 格式勿�
 PreparationText.HtmlTransformNavigationCannotBeRead	导航资源 {0} 读勿出。先修好伊，再应用 HTML 规则。
 PreparationText.HtmlTransformNavigationDocumentReadOnly	元素转换勿好改导航文档 {0}。
 PreparationText.PreparationDocumentRefused	{0} 准备勿了：{1}
-PreparationText.TheAutomationPlanFileCannotBeRead	自动化方案文件读勿出。
-PreparationText.TheAutomationPlanFileMustUseADifferentPath	自动化方案要保存到另外一个文件，勿好用打开辣海个书或者来源文件。
+PreparationText.TheAutomationPlanFileCannotBeRead	自动化计划文件读勿出。
+PreparationText.TheAutomationPlanFileMustUseADifferentPath	自动化计划要保存到另外一个文件，勿好用打开辣海个书或者来源文件。
 PreparationText.TheTransformRulesFileCannotBeRead	搿个文件勿是 BookProof 转换规则文件。
 PreparationText.TheTransformRulesFileIsTooLarge	转换规则文件超过 {0} 个字符。
 PreparationText.TheTransformRulesFileMustUseADifferentPath	规则要保存到另外一个文件，勿好用打开辣海个书或者来源文件。
 PreparationText.TransformChangeNeedsEarlierChange	改动 {0} 要读改动 {1} 写个文本。拿改动 {1} 也接受，或者勿要改动 {0}。
 PreparationText.TransformDocumentPathRepeated	每个文档要有自家个路径。
-PreparationText.TransformRuleIdNotValid	每条转换规则要有自家个 id，最多 {0} 个字母、数字、连字符或者下划线。
+PreparationText.TransformRuleIdNotValid	每条转换规则要有自家个 id，顶多 {0} 个字母、数字、连字符或者下划线。
 PreparationText.TransformRuleIdUnknown	呒没 id 是 {0} 个规则
 PreparationText.TransformRuleInvalidRegex	规则“{0}”个正则表达式辣第 {1} 个字符附近无效。
 PreparationText.TransformRuleListsNoResources	规则“{0}”只用于列出来个资源，不过一个也呒没列。
-PreparationText.TransformRuleNameNotValid	转换规则要有名称，最多 {0} 个字符。
+PreparationText.TransformRuleNameNotValid	转换规则要有名称，顶多 {0} 个字符。
 PreparationText.TransformRuleNeedsPattern	规则“{0}”呒没要寻个文本。
 PreparationText.TransformRuleReplacementNotText	规则“{0}”个替换文本里向，有 XHTML 文本放勿了个字符。
 PreparationText.TransformRuleResourceNotContent	规则“{0}”列出了 {1}，伊勿是规则好改个 XHTML 内容文档。
 PreparationText.TransformRuleScopeNotValid	规则“{0}”要末用于全部内容文档，要末列出勿重复个资源路径。
 PreparationText.TransformRuleSplitsCharacter	规则“{0}”会拿 {1} 里向一个 Unicode 字符拆开。让模式匹配完整个字符。
-PreparationText.TransformRuleTextTooLong	规则“{0}”个模式搭替换文本，每个最多 {1} 个字符。
+PreparationText.TransformRuleTextTooLong	规则“{0}”个模式搭替换文本，每个顶多 {1} 个字符。
 PreparationText.TransformRuleTimedOut	规则“{0}”辣 {1} 浪用个时间忒长，已经停脱。拿伊个正则表达式改简单眼。
 PreparationText.TransformRuleTooManyMatches	规则“{0}”个匹配项超过 {1} 处。缩小伊个模式或者范围。
 PreparationText.TransformRuleUnsupportedSubstitution	规则“{0}”个替换文本用了“{1}”，搿个填勿进。模式个分组用 $1 或者 ${{name}}，整个匹配项用 $0，美元符号用 $$。
-PreparationText.UnsupportedAutomationPlanVersion	自动化方案文件是版本 {0}，搿个程序读勿出。
+PreparationText.UnsupportedAutomationPlanVersion	自动化计划文件是版本 {0}，搿个程序读勿出。
 PreparationText.UnsupportedTransformRuleKind	搿个版本个 BookProof 勿支持“{0}”转换规则。
 PreparationText.UnsupportedTransformRulesVersion	勿支持版本 {0} 个转换规则文件。
 PreparationText.XPathDocumentNotReadable	“{0}”勿是格式良好个 XHTML，所以呒没搜索。第 {1} 行，第 {2} 列：{3}
 PreparationText.XPathEvaluationTimedOut	XPath 表达式“{0}”辣“{1}”里向停脱了：辣一个文档里向运行超过 {2} ms。先缩小伊个范围，再用到输出里向。
 PreparationText.XPathExpressionNotNodeSet	XPath 表达式“{0}”算出来个是数字、文本或者真假值，勿是选中元素。
 PreparationText.XPathExpressionNotValid	“{0}”勿是有效个 XPath 1.0 表达式。
-PreparationText.XPathExpressionTooLong	XPath 表达式最多 {0} 个字符。
+PreparationText.XPathExpressionTooLong	XPath 表达式顶多 {0} 个字符。
 PreparationText.XPathFunctionNotSupported	XPath 表达式“{0}”调用了“{1}”，伊勿是 XPath 1.0 函数。
 PreparationText.XPathMatchLimitReached	XPath 表达式“{0}”辣一个文档里向匹配超过 {1} 个元素，或者辣书里向超过 {2} 个。先缩小伊个范围，再用到输出里向。
 PreparationText.XPathPatternLimitReached	XPath 表达式“{0}”要试个正则表达式超过 {1} 个。先缩小伊个范围，再用到输出里向。
@@ -2127,7 +2127,7 @@ PrintModelText.PrintFontLicensePermitsBitmapsOnly	字体“{0}”个许可只允
 PrintModelText.PrintMetadataFileNotPackage	搿个文件勿是 OPF 包文档。
 PrintModelText.PrintMetadataFileStatesNothing	OPF 文件里向呒没打印用得着个元数据。
 PrintModelText.PrintOnlyCssImportRefused	打印专用 CSS，第 {0} 行：@import 勿会用，因为打印专用 CSS 勿载入别个样式表。
-PrintModelText.PrintOnlyCssNotClosed	打印专用 CSS 里向有块、字符串、注释或者括号呒没关好；整段侪勿会用。
+PrintModelText.PrintOnlyCssNotClosed	打印专用 CSS 里向有块、字符串、注解或者括号呒没关好；整段侪勿会用。
 PrintModelText.PrintOnlyCssResourceRefused	打印专用 CSS，第 {0} 行：“{1}”勿会用，因为打印专用 CSS 勿好写资源。
 PrintModelText.PrintOnlyCssRuleNotSupported	打印专用 CSS，第 {0} 行：{1} 勿会用。打印专用 CSS 可以写样式规则、@media、@supports 搭 @page。
 PrintModelText.PrintOnlyCssScriptRefused	打印专用 CSS，第 {0} 行：“{1}”勿会用，因为伊可能运行脚本，或者拿值囥辣转义字符后头。
@@ -2193,10 +2193,10 @@ PrintModelText.ThePrintPdfMustUseADifferentPath	PDF 要保存到另外一个文�
 PrintModelText.ThePrintProfileFileCannotBeRead	搿个文件勿是 BookProof 打印配置。
 PrintModelText.ThePrintProfileFileIsTooLarge	打印配置文件超过 {0} 个字符。
 PrintModelText.ThePrintProfileFileMustUseADifferentPath	打印配置要保存到另外一个文件，勿好用打开辣海个书或者来源文件。
-PrintModelText.ThePrintProfileNameIsNotValid	打印配置要有名称，最多 {0} 个字符。
+PrintModelText.ThePrintProfileNameIsNotValid	打印配置要有名称，顶多 {0} 个字符。
 PrintModelText.ThePrintProfileRulesAreNotValid	打印配置里向个转换规则无效。
 PrintModelText.ThePrintReportMustUseADifferentPath	打印报告要保存到另外一个文件，勿好用打开辣海个书或者来源文件。
-PrintModelText.TooManyPrintProfiles	最多可以保留 {0} 个打印配置。
+PrintModelText.TooManyPrintProfiles	顶多可以保留 {0} 个打印配置。
 PrintModelText.UnsupportedPrintProfileVersion	勿支持版本 {0} 个打印配置文件。
 PrintModelText.CustomMarginRange	每个自定义边距要辣 0 到 {0} 微米当中。
 PrintModelText.NoPrinterService	搿台电脑呒没打印服务。
@@ -2211,7 +2211,7 @@ PrintSetupText.PaperCatalogAliases	也叫 {0}。
 PrintSetupText.PaperCatalogLimits	自定义尺寸个边长可以从 {0:0.###} 到 {1:0.###} {2}。
 PrintSetupText.PaperCatalogNoMatch	呒没纸头尺寸匹配“{0}”。可以辣下头输入尺寸。
 PrintSetupText.PaperCatalogSearch	搜索 A5、JIS、ANSI、信封、尺寸…
-PrintSetupText.PaperCatalogTitle	{0} · 尺寸目录
+PrintSetupText.PaperCatalogTitle	{0} · 尺寸表
 PrintSetupText.PaperCustomName	自定义 {0}
 PrintSetupText.PaperFamilyArchitectural	建筑图纸（ARCH）
 PrintSetupText.PaperFamilyBookTrim	图书成品尺寸
@@ -2233,7 +2233,7 @@ PrintSetupText.PaperMarkEnvelope	信封
 PrintSetupText.PaperMarkHistorical	历史尺寸
 PrintSetupText.PaperMarkUntrimmed	毛边
 PrintSetupText.PaperMenuCustom	自定义尺寸…
-PrintSetupText.PaperMenuMore	更多纸头尺寸…
+PrintSetupText.PaperMenuMore	更加多纸头尺寸…
 PrintSetupText.PaperPickerApplyCustom	用搿个尺寸
 PrintSetupText.PaperPickerBy	×
 PrintSetupText.PaperPickerCustomHeight	自定义高度
@@ -2258,7 +2258,7 @@ PrintSetupText.PrintChangesCount	改过个块：{0}
 PrintSetupText.PrintChangesHelp	选中一个改动就显示伊个页面。按 Enter 或者双击，就辣 EPUB 里向打开伊个来源。
 PrintSetupText.PrintChangesKind	改动
 PrintSetupText.PrintChangesLeftOut	打印里向省脱个
-PrintSetupText.PrintChangesNone	书里向呒没块为打印改过。排版搭页面设置辣页面浪看得出。
+PrintSetupText.PrintChangesNone	书里向呒没块为打印改过。排印搭页面设置辣页面浪看得出。
 PrintSetupText.PrintChangesOutputOnly	只辣打印里向改；EPUB 照原样勿动
 PrintSetupText.PrintChangesPage	第 {0} 页
 PrintSetupText.PrintChangesPartial	整个打印准备好之后，再列出改动。
@@ -2329,7 +2329,7 @@ PrintSetupText.PrintChoiceRight	右
 PrintSetupText.PrintChoiceRule	横线
 PrintSetupText.PrintChoiceSelection	选中内容
 PrintSetupText.PrintChoiceSequential	连续编号
-PrintSetupText.PrintChoiceSerbianCyrillicLatin	塞尔维亚语西里尔字母 → 拉丁字母
+PrintSetupText.PrintChoiceSerbianCyrillicLatin	塞尔维亚文西里尔字母 → 拉丁字母
 PrintSetupText.PrintChoiceShortEdge	短边
 PrintSetupText.PrintChoiceSignature16	16 页书帖
 PrintSetupText.PrintChoiceSignature32	32 页书帖
@@ -2462,7 +2462,7 @@ PrintSetupText.PrintLabelCompareChanges	对照改动
 PrintSetupText.PrintLabelContents	目录
 PrintSetupText.PrintLabelCover	封面
 PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	去连字符
+PrintSetupText.PrintLabelDehyphenate	拿脱连字符
 PrintSetupText.PrintLabelDetectChapters	章
 PrintSetupText.PrintLabelDetectHeadings	标题
 PrintSetupText.PrintLabelFirstLineIndent	缩进
@@ -2531,7 +2531,7 @@ PrintSetupText.PrintPreflightBlocking	挡牢输出：{0}
 PrintSetupText.PrintPreflightChanges	书里向为打印改过个块：{0}（文本 {1}，结构 {2}，样式 {3}）。
 PrintSetupText.PrintPreflightClean	搿趟打印呒没啥问题挡牢。
 PrintSetupText.PrintPreflightFindings	印前检查结果
-PrintSetupText.PrintPreflightHelp	搿个修订本用当前配置打印出来有眼啥，还有啥物事打印勿成书搭配置写明个样子。搿搭勿会改动任何内容。
+PrintSetupText.PrintPreflightHelp	搿个修订本用当前配置打印出来有眼啥，还有啥物事打印勿成书搭配置写明个样子。搿搭啥也勿会改动。
 PrintSetupText.PrintPreflightIncludeBookText	诊断里向带书个文本
 PrintSetupText.PrintPreflightNote	说明：{0}
 PrintSetupText.PrintPreflightOutputPages	“导出 PDF”写出书个页面。
@@ -2725,7 +2725,7 @@ PrintSetupText.PrintSettingOrphans	孤行最少行数
 PrintSetupText.PrintSettingOtherCss	另外要拿脱个 CSS 属性
 PrintSetupText.PrintSettingOutputProfile	输出设备配置
 PrintSetupText.PrintSettingPageMap	高级页码映射
-PrintSetupText.PrintSettingPageMapHelp	每行一条语句，或者用分号隔开；# 开始注释。照物理页编号：1-4 = i, 5 = none, 6- = 1, 200- = A-1。变体：first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}。左右对称：align = outside、inside 或者 center。模板里向还可以写 {{physical}} 搭 {{historical}}。映射里向个内容侪勿会运行。
+PrintSetupText.PrintSettingPageMapHelp	每行一条语句，或者用分号隔开；# 开始注解。照物理页编号：1-4 = i, 5 = none, 6- = 1, 200- = A-1。变体：first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}。左右对称：align = outside、inside 或者 center。模板里向还可以写 {{physical}} 搭 {{historical}}。映射里向个内容侪勿会运行。
 PrintSetupText.PrintSettingPaper	成品尺寸
 PrintSetupText.PrintSettingPdfCompress	压缩输出
 PrintSetupText.PrintSettingPdfFormat	输出合规标准
@@ -2762,7 +2762,7 @@ PrintSetupText.PrintSettingSize	基本字号
 PrintSetupText.PrintSettingSizeMap	字号比例
 PrintSetupText.PrintSettingSizeMapHelp	逻辑字号每一级对应个大小。
 PrintSetupText.PrintSettingSkipNumber	开头勿编号个页数
-PrintSetupText.PrintSettingSourceCss	保留来源内联样式
+PrintSetupText.PrintSettingSourceCss	保留来源行内样式
 PrintSetupText.PrintSettingSourcePageRule	@page 规则
 PrintSetupText.PrintSettingSourceParagraphRule	p 个规则
 PrintSetupText.PrintSettingSourceStyleRule	html 或者 body 个规则
@@ -2817,7 +2817,7 @@ PrintSetupText.PrintSettingsCategoryLabel	打印设置分类
 PrintSetupText.PrintSettingsCategoryPageSetup	页面设置
 PrintSetupText.PrintSettingsCategoryParagraphs	段落
 PrintSetupText.PrintSettingsCategoryPdfSettings	PDF 设置
-PrintSetupText.PrintSettingsCategoryRunningMatter	书眉搭页脚
+PrintSetupText.PrintSettingsCategoryRunningMatter	页眉搭页脚
 PrintSetupText.PrintSettingsCategorySheetAndBinding	印张搭装订
 PrintSetupText.PrintSettingsCategoryStructureDetection	结构检测
 PrintSetupText.PrintSettingsCategoryTextNormalization	文本规范
@@ -2851,7 +2851,7 @@ PrintSetupText.PrintTabBookMatter	辅文
 PrintSetupText.PrintTabPageLayout	页面布局
 PrintSetupText.PrintTabPreparation	打印准备
 PrintSetupText.PrintTabPrintOutput	打印输出
-PrintSetupText.PrintTabTypesetting	排版
+PrintSetupText.PrintTabTypesetting	排印
 PrintSetupText.PrintPreparationReset	文本规范、启发式搭结构检测侪恢复成沿用。
 PrintSetupText.PrintProfileApplied	项目用保留个打印配置“{0}”。
 PrintSetupText.PrintProfileCouldNotBeStored	打印配置保存勿了。
@@ -2878,7 +2878,7 @@ PrintSetupText.PrintPreviewFailed	打印预览做勿出：{0}
 PrintSetupText.PrintPreviewNeedsDesktop	打印要用桌面程序；搿个版本呒没打印引擎。
 PrintSetupText.PrintReportExported	打印报告保存到了 {0}。
 PrintSetupText.PrintReportNotExported	打印报告呒没保存：{0}
-PrintSetupText.PrintProfileCoverAdded	{0} 嵌入打印配置好了。
+PrintSetupText.PrintProfileCoverAdded	{0} 嵌到打印配置里向了。
 PrintSetupText.PrintProfileCoverNotAdded	封面嵌入勿了。{0}
 PrintSetupText.PrintProfileEmbedCover	从文件嵌入封面…
 PrintSetupText.PrintProfileExported	打印配置“{0}”导出到了 {1}。
@@ -2941,7 +2941,7 @@ PrintText.PrintNoteTargetDuplicated	{1} 里向个注释引用“{0}”指向一�
 PrintText.PrintOutputLanguageNotValid	配置个输出语言勿是像“sr-Latn”搿能个语言标签。改用书个语言。
 PrintText.PrintParagraphSpacingModesConflict	配置拿“拿脱段落间距”搭“段落当中插入空行”侪开了。伊拉勿好一道用，所以两个侪勿应用。
 PrintText.PrintPdfSettingNotApplied	打印勿会照配置写明个样子应用设置“{0}”：搿个版本做勿到。
-PrintText.PrintPreparationCssRuleNeedsInlineStyles	打印配置里向个 CSS 规则，要保留内联样式再好用。
+PrintText.PrintPreparationCssRuleNeedsInlineStyles	打印配置里向个 CSS 规则，要保留行内样式再好用。
 PrintText.PrintPreparationDocumentUnreadable	启发式处理读勿出 {0}；照原样打印。
 PrintText.PrintPreparationIndentsKept	打出来个缩进辣打印里向照原样留辣海，因为伊拉个 CSS 缩进设勿了：{0}
 PrintText.PrintPreparationLeftForReview	{0} 条启发式建议把握勿够，勿会自动应用到打印；用“启发式处理”来审。
@@ -2959,7 +2959,7 @@ PrintText.ThePrintLayoutCannotDrawAnImage	打印排版画勿出图片 {0}。
 PrintText.ThePrintLayoutCannotLoadAResource	打印排版载入勿了 {0}；用到伊个地方，打印个辰光侪呒没伊。
 PrintText.ThePrintLayoutCannotReadADocument	{0} 照伊声明个编码解码勿了；勿会打印。
 PrintText.PrintContentNotSupported	{1} 里向有打印排勿成书个原意个内容：<{0}>，{2}×。拿打印页面搭书对照。
-PrintText.PrintFormulaCutOff	{0} 里向有公式比页面宽，边浪拨裁脱了。
+PrintText.PrintFormulaCutOff	{0} 里向有公式比页面宽，边浪裁脱了。
 PrintText.ThePrintLayoutClipsText	文本“{0}”拨外头个框裁脱了一部分。
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	打印排版勿应用 {0} 个 root 或者 body 元素个属性 {1}。
 PrintText.ThePrintLayoutMissesADocument	阅读顺序里向有 {0}，不过书里向呒没搿个文档；勿会打印。
@@ -2994,8 +2994,8 @@ ProjectsErrors.MissingBook	缺脱书：{0}
 ProjectsErrors.NoBookToRemove	伊一边呒没书好拿脱。
 ProjectsErrors.NotABookProofProject	勿是 BookProof 项目。
 ProjectsErrors.OpenABookFirst	先打开一本书。
-ProjectsErrors.OpenARevisionEPUBFirst	先打开一个修订本 EPUB。
-ProjectsErrors.OpenARevisionFirst	先打开一个修订本。
+ProjectsErrors.OpenARevisionEPUBFirst	先打开修订本 EPUB。
+ProjectsErrors.OpenARevisionFirst	先打开修订本。
 ProjectsErrors.OptimizationTargetChanged	修订本、草稿或者配置改过了。再预览一趟优化。
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	项目个对照范围勿支持。项目呒没打开，也呒没改动。
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	项目里向有重复个压缩包条目：{0}
@@ -3091,7 +3091,7 @@ ProofingText.ScriptFinding	{0} · 文字 {1} · 建议 {2} · 源码位置 {3}
 ProofingText.ScriptNoSuggestion	寻勿着有把握个替换
 ProofingText.SpellingProofingUnavailable	{0} 呒没拼写词典。拿伊个语言个 .bookproofdict 文件放到 {1} 里向。
 ProofingText.RibbonDictionaries	词典
-ProofingText.TypographyGroup	排版
+ProofingText.TypographyGroup	排印
 ProofingText.FilterProofingIssues	筛选检查结果
 ProofingText.FilterProofingIssuesHelp	只显示文本、依据、文件或者建议里向有搿段文本个检查结果；上一个搭下一个照筛选好个列表走。
 ProofingText.NoProofingReplacement	搿条检查结果呒没自动替换。
@@ -3160,7 +3160,7 @@ ProofingText.SelectProofingIssueFirst	先选中一条校对结果。
 ProofingText.RibbonLiveCheck	实时检查
 ProofingText.RibbonPreviousIssue	上一个问题
 ProofingText.RibbonNextIssue	下一个问题
-ProofingText.RibbonTypographyChecks	排版检查
+ProofingText.RibbonTypographyChecks	排印检查
 ProofingText.RibbonNavigateProofingIssues	浏览校对问题
 PublishingText.PublicationCheckContents	目录
 PublishingText.PublicationCheckCover	封面
@@ -3186,10 +3186,10 @@ PublishingText.PublicationLevelAttention	要注意
 PublishingText.PublicationLevelBlocking	挡牢导出
 PublishingText.PublicationLevelReady	准备好了
 PublishingText.PublicationReadinessAttention	可以导出。要注意个条目：{0}。
-PublishingText.PublicationReadinessBlocked	导出拨挡牢了。挡牢导出个条目：{0}。
+PublishingText.PublicationReadinessBlocked	导出挡牢了。挡牢导出个条目：{0}。
 PublishingText.PublicationReadinessChecks	发布检查
 PublishingText.PublicationReadinessCommandTitle	发布准备情况
-PublishingText.PublicationReadinessHelp	修订本有眼啥，导出还缺啥。挡牢导出个条目会让 EPUB 导出勿了；别个条目，发布之前最好看一看。搿搭勿会改动任何内容。
+PublishingText.PublicationReadinessHelp	修订本有眼啥，导出还缺啥。挡牢导出个条目会让 EPUB 导出勿了；别个条目，发布之前最好看一看。搿搭啥也勿会改动。
 PublishingText.PublicationReadinessReady	出版物准备好了，可以导出。
 PublishingText.PublicationReadinessRow	{0} · {1}：{2}
 PublishingText.PublicationReadinessSettle	处理选中个
@@ -3203,10 +3203,10 @@ PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	打印/PDF
 PublishingText.RibbonExportGroup	导出
 ReadingText.AnnotationColor	颜色
-ReadingText.AnnotationColorBlue	蓝
-ReadingText.AnnotationColorGreen	绿
+ReadingText.AnnotationColorBlue	蓝色
+ReadingText.AnnotationColorGreen	绿色
 ReadingText.AnnotationColorPink	粉红
-ReadingText.AnnotationColorYellow	黄
+ReadingText.AnnotationColorYellow	黄色
 ReadingText.AnnotationNoteExcerpt	加批注个文本：“{0}”
 ReadingText.AnnotationNoteText	注释
 ReadingText.BookmarkName	书签名称
@@ -3367,9 +3367,9 @@ ReferenceUiText.CitationStyleImported	{0}（导入个）
 ReferenceUiText.CitationStyleProjectMarker	{0} · 项目格式
 ReferenceUiText.CitationStyleLocale	引文语言
 ReferenceUiText.CitationStyleLocaleDefault	格式默认
-ReferenceUiText.CitationLocaleEnglishUnitedStates	英语（美国）
-ReferenceUiText.CitationLocaleSerbianLatin	塞尔维亚语（拉丁字母）
-ReferenceUiText.CitationLocaleSerbianCyrillic	塞尔维亚语（西里尔字母）
+ReferenceUiText.CitationLocaleEnglishUnitedStates	英文（美国）
+ReferenceUiText.CitationLocaleSerbianLatin	塞尔维亚文（拉丁字母）
+ReferenceUiText.CitationLocaleSerbianCyrillic	塞尔维亚文（西里尔字母）
 ReferenceUiText.CitationStyleDetails	{0} · {1} · 更新：{2}
 ReferenceUiText.CitationStyleOriginBundled	自带格式
 ReferenceUiText.CitationStyleOriginImported	从本地文件导入，留辣项目里向
@@ -3456,7 +3456,7 @@ ReferenceUiText.CitationMoveUp	朝上移
 ReferenceUiText.CitationMoveDown	朝下移
 ReferenceUiText.CitationRemoveRecord	拿脱
 ReferenceUiText.CitationAddRecord	添加
-ReferenceUiText.SelectALinkedCitation	选中内容浪勿是正好一处关联个引文。选中伊，或者用“链接现有引文”拿文本关联起来。
+ReferenceUiText.SelectALinkedCitation	选中内容浪勿是正好一处关联个引文。选中伊，或者用“关联已经有个引文”拿文本关联起来。
 ReferenceUiText.CitationEdited	“{0}”更新好了，引用 {1} 条记录；文本呒没改动。
 ReferenceUiText.CitationInsertionPoint	辣 {0} 里向个光标处。引文照伊文本个语言“{1}”排。
 ReferenceUiText.CitationSelectedText	选中个文本：“{0}”
@@ -3530,7 +3530,7 @@ ReferenceUiText.SourceCoordinatesImported	从 {0} 导入：加了 {1} 个，已�
 ReferenceUiText.SourceCoordinatesUnsupported	搿个体系个标签，辣扫描件里向搭普通数字分勿清；辣伊拉个扫描页浪手动加。
 ReferenceUiText.SourceCoordinatesNoText	扫描件呒没文本层，读勿出标记；辣扫描页浪手动加标签。
 ReferenceUiText.SourceCoordinatesVerifiedStatus	{0} 搭扫描件核对好了。
-ReferenceUiText.SourceCoordinatesCorrected	{0} 更正搭核对好了。
+ReferenceUiText.SourceCoordinatesCorrected	{0} 更正好、核对好了。
 ReferenceUiText.SourceCoordinatesAssigned	{0} 加辣 PDF 第 {1} 页浪了。
 ReferenceUiText.SourceCoordinatesDefined	体系 {0} 定义好了。
 ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}”勿是搿个体系个标签。
@@ -3620,7 +3620,7 @@ ReferenceUiText.ActiveProfileDisallowsCitationNote	当前验证配置勿允许�
 ReferenceUiText.BibliographyAlreadyGenerated	书里向个 {0} 已经有自动生成个参考书目，一本书只好有一个。先编辑或者拿脱伊，再生成新个。
 ReferenceUiText.BibliographyAlreadyInDocument	搿个文档已经有自动生成个参考书目，一本书只好有一个。先编辑或者拿脱伊，再生成新个。
 ReferenceUiText.BibliographyBelongsBetweenBlocks	参考书目要放辣块搭块当中，或者段落个边界浪，勿好放辣标题、列表、表格或者行内元素里向。
-ReferenceUiText.BibliographyHasNoCitations	书里向呒没解析好个引文，也呒没指明要收进去个记录。链接一条引文，或者辣参考书目设置里向选中记录。
+ReferenceUiText.BibliographyHasNoCitations	书里向呒没解析好个引文，也呒没指明要收进去个记录。关联一条引文，或者辣参考书目设置里向选中记录。
 ReferenceUiText.BibliographyIsEmpty	搿个格式拿每条引用个记录侪输出成空个条目，所以呒没插入参考书目。补全记录个元数据，或者拣别个格式。
 ReferenceUiText.BibliographyNeedsCaret	勿要选中文本，拿光标放到要插入参考书目个地方。
 ReferenceUiText.BibliographyNeedsDefaultNamespace	搿个文档个 XHTML 用了命名空间前缀；参考书目只好插入到用默认 XHTML 命名空间个文档里向。
@@ -3630,7 +3630,7 @@ ReferenceUiText.CitationCaretRequired	要添加引文，拿光标放到段落或
 ReferenceUiText.CitationInsideCitation	光标辣另外一条引文个文本里向。拿伊放到搿条引文个前头或者后头。
 ReferenceUiText.CitationOutsideReadingOrder	搿个文档勿辣书个阅读顺序（spine）里向，所以里向个引文勿会编号，也勿会列进参考书目。辣阅读顺序里向个文档里添加引文。
 ReferenceUiText.CitationRefreshDraftPending	刷新引文之前，先应用或者掼脱 {0} 个草稿；刷新会改写搿个文档。
-ReferenceUiText.CitationRefreshHasNothing	书个阅读顺序里向呒没引文，也呒没自动生成个参考书目，所以呒没物事好刷新。先添加或者链接引文。
+ReferenceUiText.CitationRefreshHasNothing	书个阅读顺序里向呒没引文，也呒没自动生成个参考书目，所以呒没物事好刷新。先添加或者关联引文。
 ReferenceUiText.CitationRefreshOutOfDate	预览刷新之后，书或者引文改动过了。再刷新一趟，审一审当前个改动。
 ReferenceUiText.CitationRendersNoText	引文格式对搿眼记录输出勿出文本。拣别个记录，或者补全伊拉个元数据。
 ReferenceUiText.CitationReplacementRefused	只有辣一个段落里向、包含完整行内元素、呒没 ID 也呒没引文文本个选中内容，再好替换。勿然就辣光标搿搭添加引文。
@@ -3661,7 +3661,7 @@ ReferenceUiText.CslStyleVersion	勿支持 CSL 版本“{0}”；拣一个 CSL 1.
 ReferenceUiText.CslTooManyCites	引用个条目超过 {0} 个，勿好一趟输出。
 ReferenceUiText.CslTooManyItems	书目条目超过 {0} 个，勿好一趟输出。
 ReferenceUiText.SourceCoordinatesAssignedAtCaret	{0} 添加到 PDF 第 {2} 页个“{1}”搿搭。
-ReferenceUiText.SourceCoordinatesPageMarkersImported	从书个标记导入：添加 {0} 个，已经收录 {1} 个，搭现有位置一致 {2} 个，搭现有位置冲突 {3} 个，呒没定位 {4} 个，勿是搿个体系个标签 {5} 个。
+ReferenceUiText.SourceCoordinatesPageMarkersImported	从书个标记导入：添加 {0} 个，已经收录 {1} 个，搭已经有个位置一致 {2} 个，搭已经有个位置冲突 {3} 个，呒没定位 {4} 个，勿是搿个体系个标签 {5} 个。
 ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced	{0} 个范围添加个辰光呒没终点，因为终点定勿牢锚点。
 ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	{0} 个引证标记属于别个引证体系（{1}）。
 ReferenceUiText.SourceCoordinatesNoSideText	搿个文本还呒没载入。
@@ -3692,10 +3692,10 @@ ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	导入修订本个标
 ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	导入原本个标记
 ReferenceUiText.SourceCoordinatesNoCaret	辣代码或者设计里向，拿光标放到文档个文本里，再打开一趟来源坐标。
 ReferenceUiText.SourceCoordinatesOriginalSide	辣原本里向
-ReferencesErrors.BibliographyHeadingInvalid	输入参考书目个标题，最多 {0} 个字符。
+ReferencesErrors.BibliographyHeadingInvalid	输入参考书目个标题，顶多 {0} 个字符。
 ReferencesErrors.BibliographyHeadingInvalidCharacters	参考书目个标题里向勿好有 XHTML 里向无效个字符。
-ReferencesErrors.ChooseABibliographicRecord	从项目个文献库里向至少拣一条记录。
-ReferencesErrors.CitationAlreadyLinked	搿段文本已经链接到同样个记录了。
+ReferencesErrors.ChooseABibliographicRecord	从项目个书目文库里向至少拣一条记录。
+ReferencesErrors.CitationAlreadyLinked	搿段文本已经关联到同样个记录了。
 ReferencesErrors.CitationAnchorChanged	选中个引文范围搭修订本对勿上了。再选中一趟。
 ReferencesErrors.CitationAnchorDraftPending	改引文个锚点之前，先应用或者掼脱引文搿个文档个编辑。
 ReferencesErrors.CitationLibraryChanged	引文库改动过了。再打开一趟，再试一趟。
@@ -3756,7 +3756,7 @@ ReviewText.ChangeEvidenceInlineStyle	文本一模一样，不过粗体、斜体�
 ReviewText.ChangeEvidencePageBreakAdded	修订本有一处印刷版分页，辣原本里向寻勿着匹配项。自动匹配要人来审。
 ReviewText.ChangeEvidencePageBreakMissing	原本有一处印刷版分页，辣修订本里向寻勿着匹配项。自动匹配要人来审。
 ReviewText.ChangeEvidencePageBreakMoved	匹配个印刷版分页辣勿一样个文本里向：分页移动了。
-ReviewText.ChangeEvidencePageBreakRelabeled	匹配个印刷版分页用了勿一样个页码标签。
+ReviewText.ChangeEvidencePageBreakRelabeled	匹配个印刷版分页用了勿一样个页码。
 ReviewText.ChangeEvidenceParagraphMerged	段落合并了：匹配个文本辣修订本个一个段落里向，跨过了原本个段落分隔。单单是资源边界勿算。
 ReviewText.ChangeEvidenceParagraphSplit	段落拆开了：匹配个文本辣原本个一个段落里向，跨过了修订本个段落分隔。单单是资源边界勿算。
 ReviewText.ChangeEvidencePunctuation	搿个改动块里向只有标点勿一样。搿个勿说明阿里个版本是对个。
@@ -3774,7 +3774,7 @@ ReviewText.ChangeObservationLocations	原本：{0}\n修订本：{1}
 ReviewText.ChangeOverviewAccessible	改动概览。{0}
 ReviewText.ChangeOverviewChoose	拣一个标记来定位改动。
 ReviewText.ChangeOverviewEmpty	概览里向呒没看得到个改动。
-ReviewText.ChangeOverviewHelp	上头：原本。下头：修订本。实心标记盖牢改动个文本；空心标记是插入或者删除个锚点。连线拿选中个改动连起来。斜线标记是审过了个。点一记轨道，就选中最近个看得到个改动。方向键按对照顺序移动；Home/End 跳到第一个/最后一个改动；Enter 回到选中个改动。标记密个辰光可能会叠牢；键盘会走到每个看得到个改动。等处理个草稿勿算辣里向。
+ReviewText.ChangeOverviewHelp	上头：原本。下头：修订本。实心标记盖牢改动个文本；空心标记是插入或者删除个锚点。连线拿选中个改动连起来。斜线标记是审过了个。点一记轨道，就选中最近个看得到个改动。方向键照对照顺序移动；Home/End 跳到第一个/最后一个改动；Enter 回到选中个改动。标记密个辰光可能会叠牢；键盘会走到每个看得到个改动。等处理个草稿勿算辣里向。
 ReviewText.ChangeOverviewPosition	{0} / {1} · {2}
 ReviewText.ChangeOverviewSelection	改动 {0}，共 {1}：{2}；{3}。\n原本：{4}\n修订本：{5}
 ReviewText.ChangePageSuffix	 · 第 {0} 页
@@ -3821,7 +3821,7 @@ ReviewText.RemovedLineMarker	−
 ReviewText.RestoredChangesCount	{0} 处恢复成原本个文本；已经呒没差异了
 ReviewText.RestoredChangesFilter	恢复了
 ReviewText.ReviewBatchCounts	看得到个改动块：{0}；新决定：{1}；已经审过：{2}；文件：{3}；排除个改动块：{4}。
-ReviewText.ReviewBatchDrafts	排除脱个等处理源码草稿：{0}。撤销按照草稿搭修订本共用个历史规则。
+ReviewText.ReviewBatchDrafts	排除脱个等处理源码草稿：{0}。撤销照草稿搭修订本共用个历史规则。
 ReviewText.ReviewBatchFile	{0} · 看得到个改动块：{1} · 新决定：{2}
 ReviewText.ReviewBatchFiles	搿批里向个文件
 ReviewText.ReviewBatchHelp	只包含列出来个文件里向符合当前改动筛选个改动块。搿个范围搭编辑器看得到个区域勿搭界。接受会保留修订本个文本，只记录决定，勿复制源码内容。整批只有一个提交好个撤销步骤；撤销只恢复搿批个决定，搿批外头后来做个决定侪保留。
@@ -3838,7 +3838,7 @@ ReviewText.SearchChanges	搜索改动…
 ReviewText.SideBySide	并排
 ReviewText.SkippedChangesFilter	跳过了
 ReviewText.SourceComparisonChangePosition	改动 {0} / {1} · 文件 {2} / {3}
-ReviewText.SourceComparisonExplanation	一行一行对照提交好个 XHTML 搭 CSS 源码，搭文本对照分开。文件按路径配对，名称勿一样个文档按阅读顺序配对。行号是每一边自家个。
+ReviewText.SourceComparisonExplanation	一行一行对照提交好个 XHTML 搭 CSS 源码，搭文本对照分开。文件照路径配对，名称勿一样个文档照阅读顺序配对。行号是每一边自家个。
 ReviewText.SourceComparisonFileEntry	{0} · {1} 处改动
 ReviewText.SourceComparisonFileLabel	有改动个文件
 ReviewText.SourceComparisonNoChanges	搿个文件呒没改动个行。
@@ -3856,18 +3856,18 @@ ReviewText.ComparisonOptions	对照选项
 ReviewText.ComparisonOptionsSummary	对照内容：{0}。忽略空白：{1}。忽略软连字符：{2}。囥起来个文本：{3}。对照个是提交好个源码；等处理个草稿勿对照。“当前 HTML / 整本 EPUB”只管文档视图。
 ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	对照选项更新好了 · 提交好个源码 · 草稿保留辣海
 ReviewText.CustomOptionsSuffix	 · 自定义
-ReviewText.DiffGranularityChanged	文本差异现在按{0}对照；提交好个源码搭草稿侪保留辣海。
+ReviewText.DiffGranularityChanged	文本差异现在照{0}对照；提交好个源码搭草稿侪保留辣海。
 ReviewText.DiffGranularityCharacters	字符
 ReviewText.DiffGranularityWords	词
 ReviewText.Excluded	勿包含
 ReviewText.FootnotesAndEndnotes	脚注/尾注
-ReviewText.GroupChangesByFile	按文件分组改动
+ReviewText.GroupChangesByFile	照文件分组改动
 ReviewText.IgnoreSoftHyphens	忽略软连字符
 ReviewText.IgnoreSoftHyphensHelp	对照文本个辰光忽略 U+00AD 软连字符。普通连字符还是算差异。源码里向个软连字符保留辣海。
 ReviewText.IgnoreWhitespace	忽略空白
 ReviewText.IgnoreWhitespaceHelp	对照语义文本个辰光，空白勿算。词个边界、大小写、标点搭数字还是算差异。书个文本搭导出个空白侪勿变。
 ReviewText.IncludeHiddenText	包含囥起来个文本
-ReviewText.IncludeHiddenTextHelp	包含按支持个 CSS 搭 HTML 可见性规则囥起来个文本。脚本搭样式代码还是勿包含；资源从来勿会执行，也勿会去下载。
+ReviewText.IncludeHiddenTextHelp	包含照支持个 CSS 搭 HTML 可见性规则囥起来个文本。脚本搭样式代码还是勿包含；资源从来勿会执行，也勿会去下载。
 ReviewText.Included	包含
 ReviewText.OptionsAllText	选项 · 全部文本
 ReviewText.OptionsNotes	选项 · 注释
@@ -3910,11 +3910,11 @@ ReviewText.LinkCodeAndDesignScrolling	代码搭设计一道滚动
 ReviewText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains	拿搿个来源里向个视口连起来。改搿个偏好，两边个位置侪保留。
 ReviewText.Sync	同步
 ReviewText.SyncGroupHelp	{0} · {1}。{2}
-ReviewText.SyncIndependenceHelp	“现在同步”按当前窗格对齐。勿包含个窗格照样独立。
+ReviewText.SyncIndependenceHelp	“现在同步”照当前窗格对齐。勿包含个窗格照样独立。
 ReviewText.SyncLocked	锁定
 ReviewText.SyncManual	手动
 ReviewText.SyncNow	现在同步
-ReviewText.SyncNowHelp	按当前窗格对齐选中个来源。
+ReviewText.SyncNowHelp	照当前窗格对齐选中个来源。
 ReviewText.SynchronizationOptions	同步选项
 ReviewText.UniformTypographyMark	A=A
 ReviewText.ChangesLocalProcessing	{0} 处改动 · 本机处理
@@ -3944,7 +3944,7 @@ ReviewText.NoChangesMatchTheCurrentFilters	呒没改动符合当前筛选。
 ReviewText.OpenAnOriginalAndRevisionToCompareContent	打开原本搭修订本来对照内容。
 ReviewText.RestoreOriginalTextForSelectedChange	恢复选中改动个原本文本
 ReviewText.SelectAVisibleChangeFirst	先选中一处看得到个改动。
-ReviewText.ToggleChangesGroupingByFile	切换改动按文件分组
+ReviewText.ToggleChangesGroupingByFile	切换改动照文件分组
 ReviewText.ToggleIgnoringSoftHyphensInComparison	切换对照忽略软连字符
 ReviewText.ToggleIgnoringWhitespaceInComparison	切换对照忽略空白
 ReviewText.ToggleIncludingHiddenTextInComparison	切换对照包含囥起来个文本
@@ -3970,21 +3970,21 @@ ReviewText.ChangeAlreadyUnresolved	选中个改动呒没决定好清脱。
 ReviewText.ChangeMarkedUnresolved	改动 {0} 又变成呒没解决了；书里向个编辑侪保留。
 ReviewText.ReviewBatchSelectChanges	辣改动列表里向选中一处或者几处改动；按牢 Ctrl 或者 Shift 可以多选。
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	导出审阅报告之前，先打开两本书，等对照做好。
-ReviewText.UniformTypography	统一排版
-ReviewText.UniformTypographyRequiresCompare	打开对照，再好辣两个设计窗格里向用统一排版。
+ReviewText.UniformTypography	统一排印
+ReviewText.UniformTypographyRequiresCompare	打开对照，再好辣两个设计窗格里向用统一排印。
 RibbonContractsErrors.ChooseWorkspaceDestination	拨工作区拣一个 .bpworkspace 文件。
 RibbonContractsErrors.NumberedWorkspaceName	{0}（{1}）
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	工作区文件读勿出。
 RibbonContractsErrors.TheWorkspaceFileIsTooLarge	工作区文件超过 {0} 个字符。
 RibbonContractsErrors.TheWorkspaceFileMustUseADifferentPath	工作区文件个路径，要搭开辣海个来源勿一样。
-RibbonContractsErrors.TooManyCustomWorkspaces	自定义工作区最多保留 {0} 个。
+RibbonContractsErrors.TooManyCustomWorkspaces	自定义工作区顶多保留 {0} 个。
 RibbonContractsErrors.UnsupportedWorkspaceVersion	勿支持版本 {0} 个工作区文件。
 RibbonContractsErrors.WorkspaceDuplicateEntry	工作区里向 {0} 出现了勿止一趟。
 RibbonContractsErrors.WorkspaceEntryIsInvalid	工作区条目“{0}”无效。
 RibbonContractsErrors.WorkspaceHasNoTabs	搿个工作区呒没显示功能区标签页。
 RibbonContractsErrors.WorkspaceInitialTabNotOffered	工作区打开个辰光要显示标签页“{0}”，不过伊里向呒没显示搿个标签页。
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	工作区个布局搭伊个工作类型勿配。
-RibbonContractsErrors.WorkspaceNameIsInvalid	工作区、功能区标签页或者组要有名称，最多 {0} 个字符。
+RibbonContractsErrors.WorkspaceNameIsInvalid	工作区、功能区标签页或者组要有名称，顶多 {0} 个字符。
 RibbonText.ApplyDrafts	应用草稿
 RibbonText.CleanHTML	清理 HTML
 RibbonText.Continuous	连续
@@ -4029,7 +4029,7 @@ RibbonText.RibbonIgnore	忽略
 RibbonText.RibbonReplacementLists	替换列表…
 RibbonText.RibbonAutocorrect	自动更正
 RibbonText.RibbonFixOcrErrors	修正 OCR 错误
-RibbonText.RibbonNormalizeTypography	规范排版
+RibbonText.RibbonNormalizeTypography	规范排印
 RibbonText.RibbonCleanup	清理
 RibbonText.RibbonOptions	选项…
 RibbonText.RibbonTextCleanup	文本清理
@@ -4096,8 +4096,8 @@ RibbonText.RibbonBibliography	参考书目
 RibbonText.RibbonBibliographySettings	参考书目设置
 RibbonText.RibbonCitationStyle	引文格式
 RibbonText.RibbonEditCitation	编辑引文
-RibbonText.RibbonLinkExistingCitation	链接现有引文
-RibbonText.RibbonUnlinkCitations	断开引文链接
+RibbonText.RibbonLinkExistingCitation	关联已经有个引文
+RibbonText.RibbonUnlinkCitations	取消引文关联
 RibbonText.RibbonZoteroLibrary	Zotero 文库
 RichContentText.AddIndexEntry	添加到索引
 RichContentText.AddTableColumnAfter	后头加列
@@ -4122,15 +4122,15 @@ RichContentText.EditFigureCaption	编辑插图题注
 RichContentText.EditTableCaption	编辑表格题注
 RichContentText.FootnoteBacklinkLabel	返回链接标签
 RichContentText.FootnoteBodyText	脚注文本
-RichContentText.FootnoteEditingHelp	注释引用、正文搭互相个返回链接一道新建或者编辑。有效个等处理草稿会先应用，算单独一个撤销步骤。现有个行内格式搭 ID 侪保留。
-RichContentText.FootnoteNumberingHelp	号码按照阅读顺序（spine）排；一条注释拨引用几趟，还是一个号码，伊个返回链接会显示出来。清脱一行个勾选，就保留搿个标签。呒没数字个符号从来勿改。
+RichContentText.FootnoteEditingHelp	注释引用、正文搭互相个返回链接一道新建或者编辑。有效个等处理草稿会先应用，算单独一个撤销步骤。已经有个行内格式搭 ID 侪保留。
+RichContentText.FootnoteNumberingHelp	号码照阅读顺序（spine）排；一条注释引用了几趟，还是一个号码，伊个返回链接会显示出来。清脱一行个勾选，就保留搿个标签。呒没数字个符号从来勿改。
 RichContentText.FootnoteNumberingRow	{0}：{1} → {2}（{3} 个返回链接）
-RichContentText.FootnoteNumberingSummary	按阅读顺序有 {0} 个编号引用；{1} 个标签会改动。
+RichContentText.FootnoteNumberingSummary	照阅读顺序有 {0} 个编号引用；{1} 个标签会改动。
 RichContentText.FootnoteReferenceLabel	引用标签
 RichContentText.FootnoteTargetContext	引用：{0} · 注释：{1} · 指过来个引用：{2}
 RichContentText.ImageAlternativeText	替代文本（装饰图片就空辣海）
 RichContentText.ImageDescriptionTitle	描述（title）
-RichContentText.ImageEditingHelp	拣一张现有个图片，或者导入 PNG、JPEG、GIF 或者 WebP 文件。设置替代文本、可选个尺寸搭 title 描述。已经登记个图片用共用个草稿搭撤销历史。
+RichContentText.ImageEditingHelp	拣一张已经有个图片，或者导入 PNG、JPEG、GIF 或者 WebP 文件。设置替代文本、可选个尺寸搭 title 描述。已经登记个图片用共用个草稿搭撤销历史。
 RichContentText.ImageHeightPixels	高度，像素（空辣海就是自动）
 RichContentText.ImageImportCheckpointHelp	导入或者登记图片会更新 EPUB 个清单，也会应用有效个等处理草稿，算单独一个撤销检查点。无效个草稿会挡牢导入，草稿本身保留勿动。
 RichContentText.ImageWidthPixels	宽度，像素（空辣海就是自动）
@@ -4146,9 +4146,9 @@ RichContentText.InsertOrEditImage	插入或者编辑图片
 RichContentText.InsertOrEditPageMarker	插入或者编辑页码标记
 RichContentText.InsertOrEditTable	插入或者编辑表格
 RichContentText.NoCrossReferenceTargets	书里向呒没带唯一 ID 个标题、插图、表格或者锚点。
-RichContentText.PageMarkerEditingHelp	插入一个空个语义标记，勿添加空格，也勿添加看得到个文本。编辑伊个印刷标签搭唯一个 XML ID。改名之后，本地 XML 链接一道更新；有效个草稿算单独一个撤销步骤。
+RichContentText.PageMarkerEditingHelp	插入一个空个语义标记，勿添加空格，也勿添加看得到个文本。编辑伊个印刷页码搭唯一个 XML ID。改名之后，本地 XML 链接一道更新；有效个草稿算单独一个撤销步骤。
 RichContentText.PageMarkerElementId	标记 ID（XML 名称）
-RichContentText.PrintedPageLabel	印刷页码标签
+RichContentText.PrintedPageLabel	印刷页码
 RichContentText.ProfileDisallowsFootnoteHelp	当前验证配置勿允许搿条脚注需要个元素或者属性。
 RichContentText.ProfileDisallowsImagesHelp	当前验证配置勿允许带来源搭替代文本属性个图片元素。
 RichContentText.ProfileDisallowsPageMarkerHelp	当前配置勿允许搿个页码标记需要个元素或者属性。
@@ -4171,12 +4171,12 @@ RichContentText.TableRows	行
 RichContentText.TableSelectionContext	表格有 {0} 行、{1} 列；选中个单元格从第 {2} 行第 {3} 列开始。
 RichContentText.ToggleTableHeaderColumn	切换表头列
 RichContentText.ToggleTableHeaderRow	切换表头行
-RichContentText.ExistingLinkTargets	当前草稿里向现有个 ID 目标
+RichContentText.ExistingLinkTargets	当前草稿里向已经有个 ID 目标
 RichContentText.InsertOrEditLink	插入或者编辑链接
-RichContentText.LinkEditingHelp	拣一个现有个 ID，或者输入书里向个本地引用，或者 http、https、mailto、tel 个 URL。内部目标会按当前草稿验证。改动用共用个草稿搭撤销历史。
+RichContentText.LinkEditingHelp	拣一个已经有个 ID，或者输入书里向个本地引用，或者 http、https、mailto、tel 个 URL。内部目标会照当前草稿验证。改动用共用个草稿搭撤销历史。
 RichContentText.LinkReference	链接引用
 RichContentText.LinkReferencePlaceholder	#existing-id、chapter.xhtml#existing-id 或者 https://example.com
-RichContentText.ProfileDisallowsLinksHelp	当前验证配置勿允许新个或者改过个链接。侬可以拿脱现有个链接，伊个文本搭作者属性侪保留。
+RichContentText.ProfileDisallowsLinksHelp	当前验证配置勿允许新个或者改过个链接。侬可以拿脱已经有个链接，伊个文本搭作者属性侪保留。
 RichContentText.RemoveLink	拿脱链接
 RichContentText.EndnoteInserted	尾注插入好了；正文辣 {0} 里向。
 RichContentText.FootnoteEditContextChanged	编辑器开辣海个辰光，脚注个上下文改动过了。侬后来个编辑侪保留辣海。
@@ -4210,15 +4210,15 @@ RichContentText.ImageDimensionsMustBePositive	图片尺寸要是正整数像素�
 RichContentText.ImageExceedsResourceLimit	导入个图片勿好超过 64 MiB 个资源上限。
 RichContentText.ImageFormatNotSupported	拣一张 PNG、JPEG、GIF 或者 WebP 图片。
 RichContentText.InsertTableAfterParagraph	拿光标放到正文段落或者标题里向。新表格会插入到搿个块个后头。
-RichContentText.LinkSelectionOverlapsAnchor	要编辑就选中一个现有个链接，或者选中呒没链接个行内内容。勿支持嵌套个搭交叠个链接。
-RichContentText.PageMarkerCaretRequired	拿光标放到正文里向，或者选中一个现有个页码标记。
+RichContentText.LinkSelectionOverlapsAnchor	要编辑就选中一个已经有个链接，或者选中呒没链接个行内内容。勿支持嵌套个搭交叠个链接。
+RichContentText.PageMarkerCaretRequired	拿光标放到正文里向，或者选中一个已经有个页码标记。
 RichContentText.PageMarkerContextChanged	准备页码标记个辰光，修订本或者伊个草稿改动过了。用当前个源码再试一趟。
 RichContentText.PageMarkerIdDuplicate	标记 ID 辣伊个 XHTML 文档里向要唯一。
 RichContentText.PageMarkerIdInvalid	输入有效个 XML 名称当标记 ID，勿要有空格。
-RichContentText.PageMarkerLabelRequired	输入印刷页码标签。
+RichContentText.PageMarkerLabelRequired	输入印刷页码。
 RichContentText.ProfileDisallowsPageMarker	当前验证配置勿允许搿个页码标记编辑。
 RichContentText.SelectFigureOrTableForCaption	选中插图或者表格，再好编辑题注。
-RichContentText.SelectLinkTextOrExistingAnchor	选中要加链接个文本，或者拿光标放到现有个链接里向。
+RichContentText.SelectLinkTextOrExistingAnchor	选中要加链接个文本，或者拿光标放到已经有个链接里向。
 RichContentText.SelectSpanningTableCell	拿光标放到跨几行或者几列个单元格里向，再好拆分伊。
 RichContentText.SelectTableCellFirst	先拿光标放到一个表格单元格里向。
 RichContentText.SelectTableCellsToMerge	辣同一个表格里向，选中两个以上单元格个文本来合并伊拉。
@@ -4241,8 +4241,8 @@ RichContentText.ImageAlignmentApplied	图片对齐应用好了。
 RichContentText.CrossReferenceInserted	到 {0} 个交叉引用添加到草稿了。
 RichContentText.CaptionApplied	题注应用好了。
 RichContentText.NoCaptionedFigures	书里向呒没带题注个插图，所以呒没物事好列。
-RichContentText.FigureListPreview	会按阅读顺序列出 {0} 张带题注个插图。
-RichContentText.FigureListPreviewUnlinked	会按阅读顺序列出 {0} 张带题注个插图。有 {1} 张呒没唯一个标识符，列出来个辰光勿带链接。
+RichContentText.FigureListPreview	会照阅读顺序列出 {0} 张带题注个插图。
+RichContentText.FigureListPreviewUnlinked	会照阅读顺序列出 {0} 张带题注个插图。有 {1} 张呒没唯一个标识符，列出来个辰光勿带链接。
 RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
 RichContentText.FigureListGenerated	插图目录生成好了，有 {0} 张插图。
 RichContentText.PageMarkerEditContextChanged	编辑器开辣海个辰光，页码标记个上下文改动过了。侬后来个编辑侪保留辣海。
@@ -4255,8 +4255,8 @@ RichContentText.RibbonRemoveFootnote	拿脱脚注
 RichContentText.DeleteSelectedTableConfirmation	要勿要删脱选中个表格，连得伊个行搭题注？
 RichContentText.ListStructureUpdatedDraft	列表结构辣共用个草稿里向更新好了。可以撤销；应用之后再算提交。
 RichContentText.PageFromPdfRequiresScan	要用 PDF 页面来做标记，先打开扫描个 PDF，再校准伊个页码。
-RichContentText.PdfPageHasNoPrintedLabel	PDF 第 {0} 页呒没校准过个印刷标签；先校准，再从伊插入标记。
-RichContentText.PdfPageLabelAmbiguous	有几个印刷标签对应 PDF 第 {0} 页；到标记编辑器里向去拣标签。
+RichContentText.PdfPageHasNoPrintedLabel	PDF 第 {0} 页呒没校准过个印刷页码；先校准，再从伊插入标记。
+RichContentText.PdfPageLabelAmbiguous	有几个印刷页码对应 PDF 第 {0} 页；到标记编辑器里向去拣一个。
 RichContentText.RemoveSelectedImageConfirmation	要勿要从搿个文档里向拿脱选中个图片？图片文件还会留辣书里向。
 RichContentText.RibbonDeleteTable	删脱表格
 RichContentText.RibbonInsertCaption	插入题注
@@ -4264,13 +4264,13 @@ RichContentText.RibbonListOfFigures	插图目录
 RichContentText.RibbonRemoveImage	拿脱图片
 RichContentText.SelectedImageRemoved	选中个图片拿脱了
 RichContentText.SelectedTableDeleted	选中个表格删脱了
-RichContentText.ThematicBreakInserted	主题分隔线插入到草稿了；撤销会拿脱伊，拆开个段落也一道恢复。
+RichContentText.ThematicBreakInserted	分隔线插入到草稿了；撤销会拿脱伊，拆开个段落也一道恢复。
 RichContentText.BulletedList	项目符号列表
 RichContentText.NumberedList	编号列表
 RichContentText.IndentListItems	增加列表缩进
 RichContentText.OutdentListItems	减少列表缩进
 RichContentText.RibbonEndnote	尾注
-RichContentText.RibbonThematicBreak	主题分隔线
+RichContentText.RibbonThematicBreak	分隔线
 RichContentText.RibbonAutoIncrementPrintedPage	印刷页码自动加一
 RichContentText.RibbonUsePdfPageForMarker	用 PDF 页面做标记
 ShellText.ActiveSourceZoom	当前来源缩放
@@ -4473,7 +4473,7 @@ ShellText.UndoDocumentDraftEdit	撤销文档草稿编辑
 ShellText.UndoDraftHistoryHelp	撤销当前资源个草稿编辑 · 代码搭设计共用一个历史。
 ShellText.UndoRevisionTransaction	撤销提交好个修订本事务
 ShellText.CompatibilityCopy	兼容副本
-ShellText.CompatibilitySaveHelp	用勿一样个文件名保存一份兼容副本。原来个项目设置有保护，勿会拨覆盖脱。
+ShellText.CompatibilitySaveHelp	用勿一样个文件名保存一份兼容副本。原来个项目设置有保护，勿会覆盖脱。
 ShellText.EpubExportHelp	应用有效个草稿，验证，再另外导出一份审过个 EPUB。搿个勿会保存项目。
 ShellText.ExportingEPUB	辣海导出…
 ShellText.FileWriteRetryHelp	上一趟失败了：{0} 准备好了再试一趟。
@@ -4515,7 +4515,7 @@ ShellText.AutomaticPanelLayout	自动面板布局
 ShellText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	自动面板布局恢复好了 · 用“面板”或者“搜索命令”来显示工具
 ShellText.BalanceSourceColumns	来源栏一样宽
 ShellText.BookExplorerPanel	书浏览面板
-ShellText.BookOutlineRefreshedFromCurrentDrafts	书个大纲按当前草稿刷新好了
+ShellText.BookOutlineRefreshedFromCurrentDrafts	书个大纲照当前草稿刷新好了
 ShellText.ChangesPanel	改动面板
 ShellText.CollapseOrExpandRibbon	收起或者展开功能区
 ShellText.CompareMode	对照模式
@@ -4618,7 +4618,7 @@ ShellText.SelectAll	全选
 ShellText.Source	源码
 ShellText.Workspace	工作区
 ShellText.ChooseInterfaceLanguage	拣界面语言…
-ShellText.SearchInterfaceLanguages	按本名或者英文名搜索
+ShellText.SearchInterfaceLanguages	照本名或者英文名搜索
 ShellText.SystemInterfaceLanguageChoice	系统（{0}）
 ShellText.InterfaceLanguageAliasNote	{0} · 界面用{1}显示，呒没自家个翻译
 ShellText.InterfaceLanguageFontNote	{0} · 搿台设备呒没搿种文字个字体
@@ -4638,13 +4638,13 @@ SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	格式化�
 SourceEditingErrors.InheritSourceLanguage	继承语言
 SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	编辑语言要有一个 XHTML 文档根元素。
 SourceEditingErrors.LanguageTargetAtOffset	{0}，源码偏移 {1}
-SourceEditingErrors.PasteRequiresParagraphText	辣一个支持个段落里向选中文本。现有个页码标记、注释链接搭带 ID 个完整元素，侪要留辣替换范围外头。
+SourceEditingErrors.PasteRequiresParagraphText	辣一个支持个段落里向选中文本。已经有个页码标记、注释链接搭带 ID 个完整元素，侪要留辣替换范围外头。
 SourceEditingErrors.RemoveEmptyClass	拿脱空个 class 属性（属性选择器个结果可能会变）
-SourceEditingErrors.RemoveRepeatedClassTokens	拿脱重复个类名（按完整值匹配个选择器可能会变）
+SourceEditingErrors.RemoveRepeatedClassTokens	拿脱重复个类名（照完整值匹配个选择器可能会变）
 SourceEditingErrors.SemanticEmphasisRename	拿 {0} 改名成 {1}（语义强调；CSS 选择器个结果可能会变）
 SourceEditingErrors.SetSourceLanguage	设置语言
 SourceEditingErrors.SourceTagAttributesFormatted	格式化标签属性
-SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	当前配置勿允许搿个元素用两个语言属性。“继承”可以拿脱现有个语言属性。
+SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	当前配置勿允许搿个元素用两个语言属性。“继承”可以拿脱已经有个语言属性。
 SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate	文档语言个目标过期了。
 SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable	语言个目标已经呒没了。
 SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	源码改动过了。为当前目标再打开一趟语言对话框。
@@ -4669,7 +4669,7 @@ SourceEditingText.CompletionElementHelp	XHTML 标签名称；标签别个部分�
 SourceEditingText.CompletionElementName	元素名称
 SourceEditingText.CompletionIdHelp	当前资源里向个 ID
 SourceEditingText.CompletionPathHelp	本地 EPUB 资源或者片段目标
-SourceEditingText.CompletionUnusedIdHelp	当前资源里向呒没用过个 ID
+SourceEditingText.CompletionUnusedIdHelp	当前资源里向呒没用到个 ID
 SourceEditingText.CompletionVocabularyAttributeHelp	搿种格式拨元素定义个属性；值要自家输入
 SourceEditingText.CompletionVocabularyElementHelp	搿种格式辣搿搭允许个元素；标签别个部分要自家写全
 SourceEditingText.CompletionVocabularyValueHelp	搿种格式拨属性定义个值
@@ -4698,7 +4698,7 @@ SourceEditingText.ElementAttributesTitle	元素属性
 SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	元素语言
 SourceEditingText.ElementTarget	元素 <{0}>
-SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	现有个 lang 搭 xml:lang 勿一致；应用标签会拿两个侪设成拣好个值。
+SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	已经有个 lang 搭 xml:lang 勿一致；应用标签会拿两个侪设成拣好个值。
 SourceEditingText.InheritFromParent	从上级继承
 SourceEditingText.InheritedXHTMLLanguage	继承个 XHTML 语言：{0}
 SourceEditingText.LanguageInventoryContent	内容语言
@@ -4722,8 +4722,8 @@ SourceEditingText.RemoveRepeatedClassTokens	拿脱重复个类名
 SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	拿脱搿个目标个语言属性，用伊继承个语言。
 SourceEditingText.RibbonBookLanguages	书里个语言
 SourceEditingText.RibbonDetectLanguage	检测语言
-SourceEditingText.SerbianCyrillic	塞尔维亚语（西里尔字母）
-SourceEditingText.SerbianLatin	塞尔维亚语（拉丁字母）
+SourceEditingText.SerbianCyrillic	塞尔维亚文（西里尔字母）
+SourceEditingText.SerbianLatin	塞尔维亚文（拉丁字母）
 SourceEditingText.SetBothLangAndXmlLangOnThisTarget	辣搿个目标浪同时设置 lang 搭 xml:lang。语言标签个大小写会统一。
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	拿两个语言属性侪设成空，写明搿个目标个语言勿晓得。
 SourceEditingText.Source3	{0}{1} · 源码 {2}:{3}
@@ -4771,20 +4771,20 @@ SourceEditingText.PasteMatchTargetStyle	匹配目标样式
 SourceEditingText.PasteMode	粘贴方式
 SourceEditingText.PastePlainText	纯文本
 SourceEditingText.PastePreview	剪贴板文本预览
-SourceEditingText.PasteSanitizationHelp	纯文本用段落个样式。支持个格式会保留语义强调搭安全个外部链接。匹配目标会保留当前个行内样式。脚本、事件、嵌入对象、剪贴板 ID 搭导入个 CSS 侪会拿脱。粘贴到一个段落里向；现有个页码标记、注释链接搭 ID 侪有保护。
+SourceEditingText.PasteSanitizationHelp	纯文本用段落个样式。支持个格式会保留语义强调搭安全个外部链接。匹配目标会保留当前个行内样式。脚本、事件、嵌入对象、剪贴板 ID 搭导入个 CSS 侪会拿脱。粘贴到一个段落里向；已经有个页码标记、注释链接搭 ID 侪有保护。
 SourceEditingText.PasteSupportedFormatting	支持个格式
 SourceEditingText.RenameElement	拨元素改名
 SourceEditingText.RenameElementHelp	拨源码选中内容外层个元素改名。行内标签可以变成别个支持个行内标签；段落搭标题可以变成别个段落/标题标签。ID 搭全部属性侪保留。CSS 匹配搭语义可能会变。
 SourceEditingText.RenameSourceElement	拨源码元素改名
 SourceEditingText.WrapSelection	包裹选中内容
-SourceEditingText.WrapSelectionHelp	包裹 XHTML 正文里向完整个行内内容。文本搭现有标记侪保留。新个语义标签可能会改动样式。
+SourceEditingText.WrapSelectionHelp	包裹 XHTML 正文里向完整个行内内容。文本搭已经有个标记侪保留。新个语义标签可能会改动样式。
 SourceEditingText.WrapSourceSelection	包裹源码选中内容
 SourceEditingText.XHTMLTag	XHTML 标签
 SourceEditingText.After	之后
 SourceEditingText.After2	之后 · {0}
 SourceEditingText.Before	之前
 SourceEditingText.Before2	之前 · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} 个匹配项 · {1} 个文件 · 之前 / 之后 · 按字面替换个文本（勿做正则替换）\n改动还是源码草稿。撤销替换会恢复搿一整批；应用草稿会提交伊。
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} 个匹配项 · {1} 个文件 · 之前 / 之后 · 照字面替换个文本（勿做正则替换）\n改动还是源码草稿。撤销替换会恢复搿一整批；应用草稿会提交伊。
 SourceEditingText.PreviewReplacement	预览替换
 SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	全部替换要有完整个结果：呒没截断，呒没跳过个资源，也呒没跨文件个或者定位勿到个匹配项。缩小搜索范围，再试一趟。
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	辣 {1} 个修订本草稿文件里向替换了 {0} 个匹配项 · 撤销替换会恢复搿批
@@ -4815,7 +4815,7 @@ SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	清理预览搭搿个�
 SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget	选中个段落寻勿着准确个源码目标。
 SourceEditingText.ContentSelectionUnchanged	选中个内容呒没改动。
 SourceEditingText.EditableDraft	可以编辑个草稿
-SourceEditingText.ReadOnlyCodeHelpPrefix	只读源码。文本可以选中搭复制；书个内容勿好辣搿搭编辑。 
+SourceEditingText.ReadOnlyCodeHelpPrefix	只读源码。可以选中文本来复制；书个内容勿好辣搿搭编辑。 
 SourceEditingText.SourceEditorIdentity	{0} 源码 · {1} · {2}
 SourceEditingText.SourceLineOverviewNavigation	{0} · {1} · 源码第 {2} 行 · 概览导航
 SourceEditingText.CommittedSource	提交好个源码
@@ -4909,7 +4909,7 @@ SourceModelErrors.InlineFormattingChange	切换行内格式
 SourceModelErrors.InlineFormattingRequiresBodyText	选中支持个 XHTML 正文文本，勿要切断标记。
 SourceModelErrors.InlineFormattingSplitsAnEntity	选中内容切断了一个 XML 字符引用。选中完整个字符。
 SourceModelErrors.InvalidLanguageTag	输入结构正确个 BCP 47 语言标签，比方 sr-Latn、sr-Cyrl 或者 en-GB。要空个语言设置，就用“继承”或者“勿晓得”。
-SourceModelErrors.LanguageTagLengthLimit	语言标签最多 {0} 个字符。
+SourceModelErrors.LanguageTagLengthLimit	语言标签顶多 {0} 个字符。
 SourceModelErrors.OptimizationNormalizeClasses	规范自动生成个格式类
 SourceModelErrors.RemoveClosingTag	拿脱结束标签
 SourceModelErrors.RemoveOpeningTag	拿脱开始标签
@@ -4931,7 +4931,7 @@ StyleEngineErrors.BodyTextStyle	正文
 StyleEngineErrors.DirectFormattingCascadeConflict	{0} 辣 {1} 里向应用勿了：{2}（{3}）里向个声明管牢了选中个内容。调整搿条规则，或者拣别个值。
 StyleEngineErrors.DirectFormattingRequiresRevision	直接格式要有可以编辑个修订本 EPUB。
 StyleEngineErrors.DirectFormattingUnresolvedValue	{1} 里向 {0} 要设个值，用支持个 CSS 模型算勿出。啥也呒没改动。
-StyleEngineErrors.DirectStylesheetChanged	自动生成个直接格式样式表“{0}”，辣格式命令外头拨改动过了。伊现有个 CSS 保留辣海。
+StyleEngineErrors.DirectStylesheetChanged	自动生成个直接格式样式表“{0}”，辣格式命令外头改动过了。伊当前个 CSS 保留辣海。
 StyleEngineErrors.DirectStylesheetDamaged	自动生成个直接格式样式表“{0}”坏脱了。先辣代码里向修好或者恢复伊，再应用别个直接格式。
 StyleEngineErrors.DirectStylesheetLinkChange	直接格式样式表个链接，要放辣书个 head 里向别个样式后头。
 StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle	应用段落样式之前，先修正 XHTML 草稿。
@@ -4942,22 +4942,22 @@ StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} 要有 XHTML head，�
 StyleEngineErrors.OptimizationAppearanceChanged	跳过了算出来个外观保勿牢个转换。
 StyleEngineErrors.OptimizationMergeSpans	合并相邻个、效果一样个自动生成 span
 StyleEngineErrors.OptimizationRemoveSpan	拿脱多余个自动生成 span
-StyleEngineErrors.OptimizationUncertainReferences	呒没用过个规则保留辣海，因为脚本或者读勿出个 XML 可能会引用自动生成个类。
+StyleEngineErrors.OptimizationUncertainReferences	呒没用到个规则保留辣海，因为脚本或者读勿出个 XML 可能会引用自动生成个类。
 StyleEngineErrors.OptimizationUnsupportedCss	跳过了：源码标记、作者个选择器、条件规则或者勿支持个 CSS，让外观是勿是一样呒没办法可靠证明。
 StyleEngineErrors.OptimizationVisualEmphasis	视觉粗体或者斜体标记共用一个自动生成个基础样式
-StyleEngineErrors.PlaceImageCaretOrSelectImage	拿光标放到正文里向来插入图片，或者选中现有个图片来编辑伊个属性。
+StyleEngineErrors.PlaceImageCaretOrSelectImage	拿光标放到正文里向来插入图片，或者选中已经有个图片来编辑伊个属性。
 StyleEngineErrors.QuoteStyle	引用文字
 StyleEngineErrors.SelectAnXHTMLParagraph	选中一个 XHTML 段落。
 StyleEngineErrors.SelectDirectFormattingProperties	至少选中一个有值个、支持个直接格式属性。
 StyleEngineErrors.StyleNameAlreadyUsed	另外一个样式已经叫 {0}。
-StyleEngineErrors.StyleNameAndIdLimits	样式要有一个最多 {0} 个字符个名称，还要有一个固定个 ID。
+StyleEngineErrors.StyleNameAndIdLimits	样式要有一个顶多 {0} 个字符个名称，还要有一个固定个 ID。
 StyleEngineErrors.StyleUpdateAppearanceUnavailable	支持个 CSS 模型呒没办法证明，清理本地覆盖之后外观还是一样个。啥改动也呒没提交。
 StyleEngineErrors.StyleUpdateTargetChanged	准备更新个辰光，选中个内容或者命名样式改动过了。再预览一趟当前选中内容。
 StyleEngineErrors.SubtitleStyle	副标题
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	应用样式个辰光，文档改动过了。侬个草稿保留辣海；选中段落，再试一趟。
-StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	自动生成个命名样式表辣样式编辑器外头拨改动过了；编辑样式之前，留好伊，辣源码里向审一审：{0}
+StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	自动生成个命名样式表辣样式编辑器外头改动过了；编辑样式之前，留好伊，辣源码里向审一审：{0}
 StyleEngineErrors.TheNamedStyleNoLongerExists	搿个命名样式已经呒没了。
-StyleEngineErrors.TheNamedStylesCatalogIsDamaged	命名样式目录坏脱了：{0}
+StyleEngineErrors.TheNamedStylesCatalogIsDamaged	命名样式名录坏脱了：{0}
 StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain	段落选中内容过期了；再选中一趟。
 StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied	应用字符格式之前，文本改动过了。再选中一趟。
 StyleEngineErrors.UnsupportedParagraphStyleTag	勿支持个段落样式标签。
@@ -4968,7 +4968,7 @@ SynchronizationText.ManualSynchronizationKeepIndependentPositions	手动同步�
 SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	当前文档里向呒没语义位置。选中文本，或者滚到一个段落。
 SynchronizationText.OpenADocumentInEachSelectedBookSourceBefore	同步之前，辣每个选中个书来源里向打开一个文档。
 SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	选中个来源对齐好了 · PDF 靠页面锚点来连接
-SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	显示搭载入至少两个选中个来源，再好同步。
+SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	显示、载入至少两个选中个来源，再好同步。
 SynchronizationText.SyncAllLabel	PDF + 原本 + 修订本
 SynchronizationText.SyncBooksLabel	原本 + 修订本
 SynchronizationText.SyncGroupOriginalRevision	同步组：原本 + 修订本
@@ -4981,7 +4981,7 @@ SynchronizationText.SyncNeedsPdfCalibration	PDF：要校准页码
 SynchronizationText.SyncNoPdfMarker	PDF：呒没来源页码标记
 SynchronizationText.SyncNoOriginalAnchor	原本：呒没明确个文本/页面锚点
 SynchronizationText.SyncNoRevisionAnchor	修订本：呒没明确个文本/页面锚点
-SynchronizationText.SyncNowFromTheActiveSource	现在按当前来源同步
+SynchronizationText.SyncNowFromTheActiveSource	现在照当前来源同步
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原本
 SynchronizationText.SyncPdfRevisionLabel	PDF + 修订本
 SynchronizationText.SyncPreparing	辣海拨搿两本书准备同步…
@@ -4991,34 +4991,34 @@ SynchronizationText.SyncScrolling	同步滚动
 SynchronizationText.Synchronization	同步
 SynchronizationText.SynchronizationFailed	同步失败：{0}
 SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	当前窗格勿辣看得到个同步组里向。
-TypographyErrors.ApplyTypographyCorrection	应用审过个排版更正
+TypographyErrors.ApplyTypographyCorrection	应用审过个排印更正
 TypographyErrors.AsciiFoldingChange	ASCII 写法
 TypographyErrors.AsciiFoldingLossy	有损：ASCII 写法会漏脱附加符号或者字母，从伊恢复勿了。
 TypographyErrors.AsciiFoldingNoSpelling	照原样保留：搿个词里向有眼字母呒没 ASCII 写法。
 TypographyErrors.CanonicalNormalizationChange	Unicode 标准等价规范化
 TypographyErrors.ConfusableScriptChange	{0} · {1} 改成 {2}
-TypographyErrors.ExpandPresentationLigature	展开显示用个连字
+TypographyErrors.ExpandPresentationLigature	展开排版连字
 TypographyErrors.JoinOcrLineWrap	接牢可能是 OCR 断开个行
 TypographyErrors.PlaceCaretForAuthorCharacter	拿光标放到 XHTML 正文里向，再好插入搿个字符。
 TypographyErrors.PlainPunctuationChange	普通标点
 TypographyErrors.PunctuationUnknownQuoteConvention	照原样保留：勿晓得搿段文本个语言用啥引号。声明语言，或者拣普通标点。
-TypographyErrors.PunctuationUnpairedQuote	照原样保留：搿个引号呒没配对，或者既可以是前引号，也可以是后引号。
+TypographyErrors.PunctuationUnpairedQuote	照原样保留：搿个引号呒没配对，或者前引号、后引号侪有可能。
 TypographyErrors.RemoveDiscretionaryHyphen	拿脱软连字符
 TypographyErrors.SelectQuoteConvention	拨搿个语言明确拣一种引号写法。
 TypographyErrors.SelectTypographyTextOrCurrentHtml	选中作者个文本，或者拿当前 HTML 资源当更正范围。
-TypographyErrors.SerbianTransliterationChange	塞尔维亚语转写
+TypographyErrors.SerbianTransliterationChange	塞尔维亚文转写
 TypographyErrors.TextCaseChange	文本大小写改动
 TypographyErrors.TextChangeNeedsWellFormedXhtml	文本改勿了，因为 XHTML 辣第 {0} 行第 {1} 列结构勿正确。啥也呒没改动。
 TypographyErrors.TextChangeSplitByMarkup	照原样保留：搿个改动要移动搿段文本里向个标记。
 TypographyErrors.TransliterationAmbiguousDigraph	核对搿个词：前缀个结尾可能辣 lj、nj 或者 dž 当中，不过搿搭当成一个字母来读了。
-TypographyErrors.TransliterationOutsideAlphabet	照原样保留：搿个词有塞尔维亚语字母表外头个字符，比方外来词、公式或者带数字个名称。
+TypographyErrors.TransliterationOutsideAlphabet	照原样保留：搿个词有塞尔维亚文字母表外头个字符，比方外来词、公式或者带数字个名称。
 TypographyErrors.TransliterationPossibleRomanNumeral	核对搿个词：伊可能是罗马数字，罗马数字要保留拉丁字母。
 TypographyErrors.TypographyChangeLimit	预览超过了更正数量上限。选中小一眼个范围。
 TypographyErrors.TypographyHyphenAsDash	连字符当破折号用
 TypographyErrors.TypographyStraightApostrophe	直撇号
 TypographyErrors.TypographyStraightQuote	直引号
 TypographyErrors.TypographyThreeDots	三个点
-TypographyErrors.UnsupportedAuthorCharacter	拣不间断空格或者软连字符。
+TypographyErrors.UnsupportedAuthorCharacter	拣勿断行空格或者软连字符。
 TypographyErrors.WhitespaceNormalizationChange	规范空白
 UiText.ABundledLicenseIsMissing	缺脱一份自带个许可证。
 UiText.AppearanceLocalProcessing	外观：{0} · 本机处理
@@ -5089,20 +5089,20 @@ UiText.SaveFileTitle	另存为
 UiText.SaveProjectThenClose	保存项目，再关脱
 UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	继续之前要勿要保存当前项目？“保存”包括全部源码草稿。“掼脱”会掼脱全部还呒没应用个源码草稿，开辣海个搭勿辣前头个文件侪算。“取消”保留当前会话。
 UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	替换 PDF 之前要勿要保存当前项目？勿保存直接替换，会保留书个全部草稿，不过新扫描件个校准搭 PDF 核对侪会重置。
-UiText.ShowDocumentPages	按书自家个页码标记，拿书分成印刷页面；呒没标记个书就是一整张
+UiText.ShowDocumentPages	照书自家个页码标记，拿书分成印刷页面；呒没标记个书就是一整张
 UiText.ShowTheOptionalRuler	显示可选个标尺
 UiText.SourceAnalysisUnavailableSuffix	 · 折叠/配对勿好用
 UiText.SourceColumnsBalanced	来源栏一样宽了
-UiText.SourceFoldingLimitSuffix	 · 最多 {0} 个区域
+UiText.SourceFoldingLimitSuffix	 · 顶多 {0} 个区域
 UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged	源码折叠更新好了 · 书个文本搭草稿历史勿变{0}
 UiText.SourcePosition	{0} · {1} · 源码 {2}:{3}
-UiText.SourceRegionLimitHelp	\n最多索引 {0} 个折叠区域搭标签/括号对。
+UiText.SourceRegionLimitHelp	\n顶多索引 {0} 个折叠区域搭标签/括号对。
 UiText.SourceRegionLimitSuffix	 · 到了折叠/高亮区域上限
 UiText.SourceSelectedLanguageMenu	选中元素个语言…
 UiText.StartOpenBook	打开一个 EPUB 来开始
 UiText.TheBookProofMarkHasNoVectorPath	BookProof 标志呒没矢量路径。
 UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof 标志要用标准个 24 单位视框。
-UiText.TheSerbianInterfaceCatalogIsMissing	搿个构建里向缺脱塞尔维亚语界面目录。
+UiText.TheSerbianInterfaceCatalogIsMissing	搿个构建里向缺脱塞尔维亚文界面文本。
 UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\n搿个文档有还呒没应用个草稿。“保存项目”包括全部开辣海个草稿。“掼脱”只管搿个草稿。关脱从来勿会从 EPUB 里向拿脱资源。
 UiText.ThisFindingDescribesCommittedContentItsSourceHasA	搿条检查结果讲个是提交好个内容；伊个源码有等处理个草稿。应用或者掼脱搿个草稿，再运行验证，或者看伊当前个源码语法诊断。
 UiText.UnhandledNonExceptionObject	呒没处理个非 Exception 对象：{0}
@@ -5116,7 +5116,7 @@ UiText.ClipboardUnavailable	系统剪贴板勿好用。
 UiText.ContentCommandUnavailableForSource	选中个来源勿好用搿个命令。
 UiText.ReplaceResourceCommand	替换…
 UiText.TheImageCannotBeDecoded	图片解码勿了。
-UiText.EditingGuidesHelp	只用来看个标记：· 空格，→ 制表符，° 不间断空格，¬ 软连字符，↵ 换行，¶ 段落结尾。复制搭导出保留原来个文本。
+UiText.EditingGuidesHelp	只用来看个标记：· 空格，→ 制表符，° 勿断行空格，¬ 软连字符，↵ 换行，¶ 段落结尾。复制搭导出保留原来个文本。
 UiText.AnalyzedSourcePosition	{0} · {1} · {2}:{3}
 UiText.AnalyzedResourcePosition	{0} · {1}
 UiText.InterfaceLanguageApplied	界面语言：{0} · 开辣海个工作区现在就用伊 · 书个语言勿变
@@ -5130,16 +5130,16 @@ UiText.WorkRenderingPdf	辣海渲染 PDF 页面…
 UiText.WorkSearching	辣海搜索…
 UiText.InterfaceEventOperation	界面操作
 UiText.SearchEverywhereWithShortcuts	到处搜索（按两趟 Shift）；只搜命令：{0}
-UiText.PageBreaksHelp	显示书自家个印刷页码标记（doc-pagebreak）搭伊拉个页码标签。BookProof 从来勿会自家编分页：呒没标记个书就啥也勿显示。
+UiText.PageBreaksHelp	显示书自家个印刷页码标记（doc-pagebreak）搭伊拉个页码。BookProof 从来勿会自家编分页：呒没标记个书就啥也勿显示。
 UiText.MacLaunchPermissionPrompt	macOS 拿搿份呒没签名个 BookProof 隔离了。假使侬信任伊个来源，要勿要只允许打开搿一份？ [y/N]
-UiText.MacLaunchNeedsTerminal	打开之前，辣“终端”里向运行 BookProof.sh，查看搭允许搿份下载个程序。
+UiText.MacLaunchNeedsTerminal	打开之前，辣“终端”里向运行 BookProof.sh，查看、允许搿份下载个程序。
 UiText.MacLaunchCanceled	BookProof 启动取消了。
 UiText.MacLaunchPreparationFailed	macOS 呒没办法允许搿份 BookProof。检查侬是勿是可以改动伊个文件夹，再运行一趟 BookProof.sh。
 UiText.MacLaunchIntegrityFailed	BookProof 程序包个文件完整性检查呒没通过。看一看上头个详细内容，再从官方 GitHub 发布页下载一份新个，解压出来。
 UiText.ApplicationTheme	应用程序主题
 UiText.RibbonProblemCategory	类别
 UiText.ValidationFamilyCount	{0} {1}
-UiText.ValidationFamilyCountsName	按类别分个验证检查结果：{0}
+UiText.ValidationFamilyCountsName	照类别分个验证检查结果：{0}
 UiText.ListProblemsOfEveryCategory	列出每个类别个验证问题
 UiText.ListOnlyValidationCategory	只列出{0}个验证问题
 UiText.ValidationCanceled	验证取消了 · 上一趟完成个结果保留辣海
@@ -5163,7 +5163,7 @@ UiText.WorkspacePrintTitle	打印 / 排版
 UiText.WorkspaceStructureTitle	结构
 UiText.WorkspaceReviewTitle	审阅 / 校对
 UiText.WorkspacePublishingTitle	发布
-UiText.WorkspaceStylesTitle	样式 / 字体排印
+UiText.WorkspaceStylesTitle	样式 / 排印
 UiText.WorkspaceReferencesTitle	参考文献 / 研究
 UiText.WorkspaceAccessibilityTitle	无障碍
 UiText.WorkspaceAutomationTitle	自动化
@@ -5198,7 +5198,7 @@ UiText.PrintGroupTransform	转换
 UiText.PrintGroupReview	审阅
 UiText.PrintGroupCover	封面
 UiText.PrintGroupContents	目录搭索引
-UiText.PrintGroupRunning	书眉搭页脚
+UiText.PrintGroupRunning	页眉搭页脚
 UiText.PrintGroupOutput	输出
 UiText.PrintGroupSheet	印张搭装订
 UiText.PrintGroupRange	输出范围
@@ -5211,14 +5211,14 @@ UiText.ZoteroNotIncluded	搿个版本里向呒没 Zotero。
 UiText.InvalidPanelRegistration	{0} 个面板登记无效或者重复。
 UiText.PanelNotInstalled	搿个版本里向呒没安装搿个面板。
 UiText.EditionComparisonTitle	对照版本
-UiText.ImportBibliographicLibrary	导入文献库
+UiText.ImportBibliographicLibrary	导入书目文库
 UiText.ReferenceLocatorsTitle	引文位置
 UiText.ReferenceUsageCommandTitle	用过个文献
 UiText.RefreshCitationsTitle	刷新引文搭参考书目
 UiText.SourceCoordinatesTitle	来源坐标
 UiText.ZoteroConnectionTitle	Zotero 连接
 UiText.ZoteroWebConnectionTitle	Zotero Web API 连接
-UiText.AnInterfaceCatalogIsMissing	界面目录 {0} 呒没 {1} 个文本
+UiText.AnInterfaceCatalogIsMissing	界面文本文件 {0} 呒没 {1} 个文本
 ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 要求 spine 指向清单里向个 NCX 条目。
 ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 个 NCX 里向要有导航图，至少有一个条目。
 ValidationErrors.Epub2UnsupportedContent	EPUB 2 勿支持搿眼 XHTML 元素：{0}。
@@ -5271,12 +5271,12 @@ ValidationErrors.InspectionRuleMissingFootnoteBacklink	缺脱脚注返回链接
 ValidationErrors.InspectionRuleMissingStylesheet	缺脱样式表
 ValidationErrors.InspectionRulePageContextChanged	页面上下文变了
 ValidationErrors.InspectionRulePageIdMissing	缺脱页面 ID
-ValidationErrors.InspectionRulePageLabelChanged	页码标签变了
-ValidationErrors.InspectionRulePageLabelMissing	缺脱页码标签
+ValidationErrors.InspectionRulePageLabelChanged	页码变了
+ValidationErrors.InspectionRulePageLabelMissing	缺脱页码
 ValidationErrors.InspectionRulePageListTargetIsNotAPageMarker	页码表个目标勿是页码标记
 ValidationErrors.InspectionRulePageMarkerAdded	页码标记添加了
 ValidationErrors.InspectionRulePageMarkerRemoved	页码标记拿脱了
-ValidationErrors.InspectionRuleRepeatedPageLabel	重复个页码标签
+ValidationErrors.InspectionRuleRepeatedPageLabel	重复个页码
 ValidationErrors.InspectionRuleUnapprovedAttribute	呒没批准个属性
 ValidationErrors.InspectionRuleUnapprovedClass	呒没批准个类
 ValidationErrors.InspectionRuleUnapprovedCssProperty	呒没批准个 CSS 属性
@@ -5298,7 +5298,7 @@ WorkspaceModelErrors.DrawOnTextToAddInk	辣段落浪画，就可以添加墨迹�
 WorkspaceModelErrors.InvalidAutocorrectRule	输入有效个语言、一个原词搭可以用个替换文本。
 WorkspaceModelErrors.InvalidNonbreakingWord	连牢个词勿好是空个，也勿好有空白。
 WorkspaceModelErrors.InvalidProofingTerm	输入一个有字母个词，勿好空辣海。
-WorkspaceModelErrors.InvalidTypographyOptions	排版更正个设置无效。
+WorkspaceModelErrors.InvalidTypographyOptions	排印更正个设置无效。
 WorkspaceModelErrors.InvalidTypographySubstitution	输入勿是空个字面模式搭有效个替换文本，写成 old => new。
 WorkspaceModelErrors.ProofingReplacementNotOffered	搿条检查结果呒没提供搿个替换文本。
 WorkspaceModelErrors.SelectTextToAnnotate	先选中要加批注个文本。
@@ -5313,7 +5313,7 @@ ZoteroErrors.ReferenceProviderLoopbackOnly	桌面文献库只好从搿台电脑�
 ZoteroErrors.ReferenceProviderNotRunning	文献库程序辣搿台电脑浪呒没回应。
 ZoteroErrors.ReferenceProviderOwnLibrary	我个文库
 ZoteroErrors.ReferenceProviderUnknownLibrary	搿个提供方呒没伊个文献库。
-ZoteroErrors.ZoteroWebKeyCannotRead	搿个 Zotero API 密钥呒没读任何文库个权限。
+ZoteroErrors.ZoteroWebKeyCannotRead	搿个 Zotero API 密钥啥文库也呒没权限读。
 ZoteroErrors.ZoteroWebKeyMalformed	Zotero API 密钥里向只有字母搭数字。
 ZoteroErrors.ZoteroWebKeyRefused	Zotero 拒绝了 API 密钥。侬用有效个密钥连接之前，勿会再发送伊。
 ZoteroErrors.ZoteroWebThrottled	Zotero 要 BookProof 等一歇再问。过几分钟再试一趟。
@@ -5361,7 +5361,7 @@ ZoteroUiText.ZoteroWebKeyLabel	Zotero API 密钥
 ZoteroUiText.ZoteroWebKeyMalformedHint	Zotero API 密钥里向只有字母搭数字。
 ZoteroUiText.ZoteroWebChecking	辣海问 Zotero 搿个密钥可以读啥…
 ZoteroUiText.ZoteroWebStatusConnected	Zotero Web API 用 {0} 个身份连接好了。
-ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒绝了搿个密钥：伊勿对，拨撤销了，或者呒没读任何文库个权限。勿会再发送伊；用有效个密钥来连接。
+ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒绝了搿个密钥：伊勿对，撤销脱了，或者啥文库也呒没权限读。勿会再发送伊；用有效个密钥来连接。
 ZoteroUiText.ZoteroWebStatusThrottled	Zotero 要 BookProof 等一歇再问。之前读过个记录还是可以用；过几分钟再刷新。
 ZoteroUiText.ZoteroWebStatusUnreachable	Zotero Web API 连勿浪。之前读过个记录还是可以用；连接恢复之后再刷新。
 ZoteroUiText.ZoteroWebStatusInvalid	Zotero Web API 回应个格式 BookProof 读勿出。
@@ -5370,7 +5370,7 @@ ZoteroUiText.ZoteroWebRememberKey	辣搿台设备浪记牢密钥
 ZoteroUiText.ZoteroWebSessionOnlyNote	搿台设备呒没拨 BookProof 用个安全凭据存储，所以密钥勿会记牢：伊只保留到 BookProof 关脱为止，从来勿会写到硬盘浪。
 ZoteroUiText.ZoteroWebStoredNote	记牢个密钥放辣系统个安全凭据存储里向（Credential Manager、Keychain 或者 Secret Service），一直到侬断开为止，只有侬刷新个辰光再会发送拨 Zotero。勿记牢个密钥只保留到 BookProof 关脱为止。
 ZoteroUiText.ZoteroWebNoSecretServiceNote	搿趟会话里向，呒没 Secret Service（比方 GNOME Keyring 或者 KWallet）通过 secret-tool 回应，所以密钥勿会记牢：伊只保留到 BookProof 关脱为止，从来勿会写到硬盘浪。
-ZoteroUiText.ZoteroWebPrivacyNote	BookProof 只读侬个 Zotero 文库。伊从来勿会发送书个文本，也从来勿会改侬个文库。断开会拿脱密钥，项目里向已经有个记录搭引文侪保留。
+ZoteroUiText.ZoteroWebPrivacyNote	BookProof 对侬个 Zotero 文库只读勿写。伊从来勿会发送书个文本，也从来勿会改侬个文库。断开会拿脱密钥，项目里向已经有个记录搭引文侪保留。
 ZoteroUiText.ZoteroWebKeyRemembered	搿台设备浪记牢了一个 Zotero Web API 密钥。刷新就用伊连接。
 ZoteroUiText.ZoteroWebKeyKeptOnDevice	密钥记牢辣搿台设备浪，一直到侬断开为止。
 ZoteroUiText.ZoteroWebKeyStoreRefused	系统凭据存储勿肯保留密钥，所以伊勿会记牢，只用到 BookProof 关脱为止。
