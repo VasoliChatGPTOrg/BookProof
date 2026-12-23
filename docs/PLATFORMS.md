@@ -74,8 +74,8 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
 ## Credential storage
 
 Secrets the reader enters, such as a Zotero web API key (#603), are kept only through `ICredentialStore`
-(`src/BookProof.Core/Infrastructure/CredentialStore.cs`). `StudioRuntime` registers the store that
-`PlatformCredentialStores.Create()` chooses (`src/BookProof.App/Startup/Credentials`); creating it asks the platform
+(`src/BookProof.Zotero/CredentialStore.cs`). `StudioRuntime` registers the store that
+`PlatformCredentialStores.Create()` chooses (`src/BookProof.Zotero.Desktop`); creating it asks the platform
 nothing. Every secret is named `BookProof/<service>/<account>`, so a store reads, replaces and removes only BookProof's
 own entries and no provider or account reads another's. A secret is never written to a project, an EPUB, a workspace
 export, a preference file, a log, a crash report or a message, and no store falls back to weaker storage: where none is
@@ -83,9 +83,9 @@ available the key lasts until BookProof closes and the dialog says so.
 
 | Platform | Store | Mechanism | Runtime evidence |
 |---|---|---|---|
-| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet |
-| macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | Compiles; not run on macOS yet. macOS may ask to allow access; a refusal is reported |
-| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is in `/usr/bin`, `/bin` or `/usr/local/bin` and a Secret Service answers on the session bus |
+| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet, because no test job runs there |
+| macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | The round trip below runs in the macOS job of the package. macOS may ask to allow access; a refusal is reported |
+| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | The round trip below passed with GNOME Keyring 46.1 and `secret-tool` 0.21.4. Available only when `secret-tool` is in `/usr/bin`, `/bin` or `/usr/local/bin` and a Secret Service answers on the session bus |
 | Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
 
 No new package or native library is needed: the Windows and macOS stores call system libraries, and the Linux store
@@ -99,15 +99,16 @@ unlock prompt is stopped after two minutes or when cancelled.
 remembered, and the key is read from the store and sent to Zotero first when the reader chooses Refresh. A store that
 refuses to give it is reported and nothing is sent.
 
-**Evidence from the development container (Ubuntu 24.04, 8 December 2026).** No Secret Service is available there:
-`secret-tool` is not installed, `DBUS_SESSION_BUS_ADDRESS` is unset and no keyring daemon is installed. On a private
-session bus started with `dbus-daemon --session`, `NameHasOwner org.freedesktop.secrets` returned false, no activatable
-name provides it, and a call answered `ServiceUnknown: The name org.freedesktop.secrets was not provided by any .service
-files`. The built application's `PlatformCredentialStores.Create()` chose `SecretServiceCredentialStore` and reported
-`SecretServiceMissing`, so the connect dialog explains that the key will not be remembered. The Secret Service store's
-process handling is specified against a fake `secret-tool` (`ZoteroSuite.CredentialStore`), and the connection's storage
-behavior against an in-memory fake store (`ReferenceChecks.ZoteroWebCredentials`). Real Secret Service, Credential Manager and
-Keychain round trips remain to be checked on those systems.
+**Round trip through the real store (#687).** `DesktopStoreSuite.StoreOfThisSystem` asks the store that
+`PlatformCredentialStores.Create()` chooses to keep, replace and remove a secret, reads it with a second store as after a
+restart, and checks that another account keeps its own. It works under two accounts with random names and removes both.
+A system without a store skips it and names the reason. In the test jobs on Linux that is `SecretServiceMissing`, because
+no keyring is installed there. On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private
+session bus, with the keyring and `secret-tool` unpacked into a scratch folder.
+
+Everything around the store is specified without a system: the process handling of the Secret Service store against a
+fake `secret-tool` (`DesktopStoreSuite`), and what the connection does with a store that is available, missing or refuses
+against an in-memory one (`ReferenceChecks.ZoteroWebCredentials`).
 
 ## Browser, Android and iOS
 
