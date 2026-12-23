@@ -154,4 +154,6 @@
   <symbol id="eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l9-9 8 8-10 10H8l-5-5 1-4Z"/><path d="M9 7l8 8M11 21h10"/></symbol>
   <symbol id="palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-2-1-1-4 1-4h3a2 2 0 0 0 2-2c0-5-4-8-9-8Z"/><path d="M6 11h.1M9 7h.1M14 6h.1M17 9h.1"/></symbol>
   <symbol id="line-width" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 10.5h16v1.2H4Z"/><path d="M4 16.5h16v3.4H4ZM4 18.2h16"/></symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12a6 6 0 1 0 12 0 6 6 0 1 0-12 0"/><path d="M12 3v5m0 8v5M3 12h5m8 0h5"/></symbol>
 </defs></svg>

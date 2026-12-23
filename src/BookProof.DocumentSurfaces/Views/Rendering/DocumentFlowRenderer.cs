@@ -103,6 +103,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             RegisterAlignmentAnchors( alignment, flow.FlowItemCount, document, items, positions );
         }
         flow.Children.AddRange( items );
+        document.Opening ??= items.FirstOrDefault();
         AddPrintedPageMarks( flow, document, items );
         return true;
     }

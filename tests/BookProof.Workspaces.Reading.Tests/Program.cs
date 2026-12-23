@@ -39,6 +39,19 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         }, RibbonColumn ] );
     }
 
+    // #414 ("direct chapter/section picker, previous/next chapter distinct from previous/next heading and screen, back/forward navigation history"): the V17 mock-up has the
+    // picker between the two heading buttons, and the history and the bookmarks in the row below it.
+    [ Fact ]
+    public void ContentsStandBetweenTheHeadings()
+    {
+        Assert.True( Pages()[ 0 ].Sections[ 1 ].Create().Items is [ RibbonColumn
+        {
+            Items: [
+                RibbonRow { Items: [ RibbonButton { Id: "read-previous-heading" }, RibbonField { Kind: RibbonFieldKind.ReadingContents }, RibbonButton { Id: "read-next-heading" } ] },
+                RibbonRow { Items: [ RibbonButton { Id: "contents-back" }, RibbonButton { Id: "contents-forward" }, RibbonButton { Id: "bookmark-add" }, .. ] } ]
+        } ] );
+    }
+
     // #441. All ink tools are toggles and the two margin controls remain paired. #439: the color and the width of the ink stand beside its tools
     // ("Mockup location: Annotations · Draw, color/thickness, eraser, Undo").
     [ Fact ]

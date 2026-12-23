@@ -25,9 +25,9 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CleanReading.BarMargin}" />
     <Setter Property="Padding" Value="4" />
     <Setter Property="CornerRadius" Value="4" />
-    <Setter Property="Background" Value="{DynamicResource Studio.Panel}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Canvas}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="Opacity" Value="{DynamicResource Studio.Layout.CleanReading.BarOpacity}" />
   </Style>
   <Style Selector="Border.studio-clean-reading-bar WrapPanel">
@@ -56,7 +56,7 @@
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
     <Setter Property="CornerRadius" Value="2" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
   <Style Selector="Window.studio ToggleButton:checked Border.studio-annotation-swatch">
     <Setter Property="BorderThickness" Value="2" />

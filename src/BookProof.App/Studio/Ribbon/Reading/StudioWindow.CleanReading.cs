@@ -19,6 +19,10 @@ public sealed partial class StudioWindow
                 ShowActiveInkTool();
                 ReadingControls.ShowReadingToggles();
             }
+            else
+            {
+                CleanContents.Close();
+            }
 
             GlobalStatus.Text = message;
         } );

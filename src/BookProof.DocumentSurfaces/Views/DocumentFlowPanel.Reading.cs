@@ -20,6 +20,9 @@ public sealed partial class DocumentFlowPanel
     /// <summary>The tops of the bands of reading columns; none in one column and on sheets.</summary>
     private IReadOnlyList<double> _bands = [];
 
+    /// <summary>Whether the text stands in bands of reading columns, which are always shown whole.</summary>
+    public bool ShowsBands => _bands.Count > 0;
+
     /// <summary>The place that waits for the end of a layout which moved it.</summary>
     private ReadingPlace? _pendingPlace;
 
@@ -149,14 +152,32 @@ public sealed partial class DocumentFlowPanel
 
     /// <summary>
     /// Shows the given share of a block at the top of the viewport. In reading columns the whole band that holds it is shown, unless the reader had left the bands.
+    /// The first place on a sheet is shown from the edge of the sheet, so a reader at the beginning of the book or of a page stays there (#414).
     /// </summary>
     public void ShowBlock( ScrollViewer scroll, Control block, double fraction, bool offBand )
     {
         var item = block.GetSelfAndVisualAncestors().OfType<Control>().Select( Children.IndexOf ).First( index => index >= 0 ) - DecoratorCount;
         if ( item >= _positions.Count )
             return;
+        if ( !offBand && fraction <= 0 && !ShowsBands && SheetEdge( item, block ) is { } edge )
+        {
+            scroll.Offset = scroll.Offset.WithY( edge );
+            return;
+        }
+
         var top = ( block.TranslatePoint( default, this )?.Y ?? 0 ) + fraction * block.Bounds.Height;
         Show( scroll, new( item, ( top - _positions[ item ].Top ) / Math.Max( 1, _positions[ item ].Height ), offBand ? 0 : null ) );
+    }
+
+    /// <summary>The offset that shows a sheet from its edge when this place is the first one on it.</summary>
+    private double? SheetEdge( int item, Control place )
+    {
+        var content = Children[ item + DecoratorCount ];
+        var sheet = _papers.FindLast( paper => paper.Top <= _positions[ item ].Top );
+        if ( item > 0 && _positions[ item - 1 ].Top >= sheet.Top )
+            return null;
+        var first = content.GetSelfAndVisualDescendants().OfType<Control>().Select( control => control.Tag ).FirstOrDefault( tag => tag is DocumentLocation );
+        return ReferenceEquals( content, place ) || Equals( first, place.Tag ) ? sheet.Top - _papers[ 0 ].Top : null;
     }
 
     private void Show( ScrollViewer scroll, ReadingPlace place )
