@@ -30,6 +30,13 @@ public sealed partial class CoreSuite
             Assert.Contains( "Neprestanim", PdfText( output ), StringComparison.Ordinal );
         }
 
+        // #675, #567. The browser passes its fonts through the public engine, not directly to the layout service.
+        var token = TestContext.Current.CancellationToken;
+        var preview = await PrintEngine.RenderAsync( BookSnapshot.Capture( styled, ct: token ), PrintProfileStating( ( "paper", "A6" ) ), [ bundled ], token );
+        Assert.Equal( withBundle.Layout.Pages.Length, preview.PageCount );
+        Assert.Equal( withBundle.Layout.Findings.Select( finding => finding.Message ), preview.Findings );
+        Assert.Contains( "/FontFile", Encoding.Latin1.GetString( preview.PagesPdf.AsSpan() ), StringComparison.Ordinal );
+
         Assert.True( !UsesTestFont( withoutBundle )
             && withoutBundle.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.FontNotAvailable ),
             "Without the bundle the family was used or not reported: " + Faces( withoutBundle ) );
