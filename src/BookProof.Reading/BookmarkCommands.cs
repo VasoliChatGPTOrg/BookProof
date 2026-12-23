@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.Reading;
 
 /// <summary>Resolve the current view on every invocation, including requests from the palette.</summary>
-public sealed class BookmarkCommands( Func<BookmarkSession?> current, Func<BookBookmark?> selected, Func<bool> hasPosition, Func<string, string> text )
+public sealed class BookmarkCommands( Func<BookmarkSession?> current, Func<BookBookmark?> selected, Func<bool> hasResource, Func<string, string> text )
 {
     private readonly ReadingAvailability<BookmarkSession> _availability = new( current, text );
 
@@ -26,7 +26,7 @@ public sealed class BookmarkCommands( Func<BookmarkSession?> current, Func<BookB
         router.Register( Rename, rename, SelectionUnavailable );
     } );
 
-    private string? SourceUnavailable() => _availability.Require( _ => hasPosition(), "OpenATextResourceToAddABookmark" );
+    private string? SourceUnavailable() => _availability.Require( _ => hasResource(), "OpenATextResourceToAddABookmark" );
 
     private string? SelectionUnavailable() => _availability.Require( view => selected() is { } mark && view.Owns( mark ), "SelectABookmark" );
 }

@@ -103,6 +103,25 @@ public sealed partial class DocumentSurfacesSuite
         }
     }
 
+    // #414 ("Reading progress") and #437: a bookmark and the progress name the first line that the screen shows whole. The viewport knows only how much of the paragraph is above the screen.
+    [ AvaloniaFact( DisplayName = "The first whole line below a height of a paragraph is named by its text, and there is none below the last line" ) ]
+    public void FindsTheFirstWholeLine()
+    {
+        using InkPage page = new( $"<p>Kant<br/>{LongParagraph}</p>", width: 320 );
+        var display = page.Block( 0 );
+        var lines = display.TextLayout.TextLines;
+        var top = display.Padding.Top;
+        // The break is a character on the page and none in the text.
+        int?[] offsets = [ .. lines.Select( ( line, index ) => ( int? ) ( index == 0 ? 0 : line.FirstTextSourceIndex - Environment.NewLine.Length ) ), null ];
+        Assert.True( lines.Count > 3 && offsets[ 1 ] == "Kant".Length );
+        for ( var index = 0; index < lines.Count; index ++ )
+        {
+            Assert.Equal( offsets[ index ], DesignTextSelection.LineBelow( display, top ) );
+            Assert.Equal( offsets[ index + 1 ], DesignTextSelection.LineBelow( display, top + lines[ index ].Height / 2 ) );
+            top += lines[ index ].Height;
+        }
+    }
+
     /// <summary>The screens that a reader sees from the beginning of a text to its end, and from its last screen back.</summary>
     private static void CheckTurns( ReadingScreens screens, double[] forth, double[] back )
     {

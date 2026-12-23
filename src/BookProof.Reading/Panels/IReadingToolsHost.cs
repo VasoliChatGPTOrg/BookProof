@@ -13,7 +13,16 @@ public interface IReadingToolsHost
     bool UsesCode { get; }
     INameScope Names { get; }
 
+    /// <summary>The place that is being read: the first whole line on the screen once the page has moved, otherwise the caret or the place of the last jump.</summary>
+    ( SourceBuffer Buffer, int Offset )? Place { get; }
+
+    /// <summary>Whether the last lines of the book stand on the screen.</summary>
+    bool ShowsEnd { get; }
+
     ReadingSelection Peek();
+
+    /// <summary>Whether the reader sees a selection: marked text, or the caret of an editor.</summary>
+    bool Shows( ReadingSelection marked );
 
     bool HasEditor( SourceBuffer buffer );
 

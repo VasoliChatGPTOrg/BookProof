@@ -12,6 +12,20 @@ public sealed partial class LinkedEditors
         ( code ? CodePlace( buffer, start, end ) : DesignPlace( buffer, start, end ) ) is { } place && place.Target.GetTransformedBounds() is { } shown &&
         shown.Clip.Intersects( place.Area.TransformToAABB( shown.Transform ) ) ? place : null;
 
+    /// <summary>
+    /// Whether the reader sees a range marked, at its beginning or at its end: as selected text, or as the caret of an editor. Code is read by lines, so there it is enough that the line of the
+    /// mark is on the screen, however far it is scrolled to the side.
+    /// </summary>
+    public bool ShowsMark( SourceBuffer buffer, int start, int end, bool code ) => code
+        ? ShowsCodeLine( buffer, start ) || ShowsCodeLine( buffer, end )
+        : ( start < end || IsEdited( SourceLocation( buffer, start ) ) ) && ( PlaceOf( buffer, start, end, code ) ?? PlaceOf( buffer, end, end, code ) ) is not null;
+
+    private bool ShowsCodeLine( SourceBuffer buffer, int offset ) =>
+        CodePlace( buffer, offset, offset ) is var ( view, line ) && line.Bottom > 0 && line.Top < view.Bounds.Height;
+
+    private bool IsEdited( DocumentLocation place ) => place.BlockIndex is { } index &&
+        host.Views[ place.Side ].TryGetLaidOutDesignBlock( ( place.Path, index ), out var block ) && block is EditableDesignParagraph { Editor.IsVisible: true };
+
     private ( Control Target, Rect Area )? CodePlace( SourceBuffer buffer, int start, int end )
     {
         if ( !host.Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )

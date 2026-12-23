@@ -12,7 +12,7 @@ public sealed partial class ReadingTools
             AnnotationDisplayCommands display = new( () => ActiveAnnotations, text );
             display.Register( router, RefreshAnnotationDisplayAsync );
 
-            BookmarkCommands bookmarks = new( () => ActiveBookmarks, () => SelectedBookmark, HasReadingPosition, text );
+            BookmarkCommands bookmarks = new( () => ActiveBookmarks, () => SelectedBookmark, () => ActiveBuffer is not null, text );
             bookmarks.Register( router, AddBookmark, RemoveSelectedBookmark, GoToSelectedBookmarkAsync, RenameSelectedBookmarkAsync );
         } );
     }
