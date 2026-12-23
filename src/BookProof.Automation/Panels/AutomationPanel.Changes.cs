@@ -9,8 +9,6 @@ public sealed partial class AutomationPanel
 {
     private ListBox? _automationChanges;
     private TextBlock? _automationNoLongerProposed;
-    private AutomationPreview? _automationChangesShown;
-    private readonly SuppressionScope _showingAutomationChanges = new();
 
     private ( Control Heading, ListBox Changes, TextBlock NoLongerProposed ) AutomationChangeControls()
     {
@@ -35,35 +33,31 @@ public sealed partial class AutomationPanel
         return ( Heading( AutomationText.AutomationChangesHeading ), _automationChanges, _automationNoLongerProposed );
     }
 
-    /// <summary>Lists the shown run's changes, checking those it writes, and what it no longer proposes after a rejection.</summary>
-    private void ShowAutomationChanges( AutomationPreview? preview )
+    /// <summary>Publishes the rows and selected comparison for a new dry run or replay as one refresh.</summary>
+    private void ShowPreview( AutomationPreview? preview )
     {
-        if ( _automationChanges is null || _automationNoLongerProposed is null || ReferenceEquals( preview, _automationChangesShown ) )
+        if ( _automationChanges is null || _automationNoLongerProposed is null || ReferenceEquals( preview, _listedPreview ) )
             return;
-        _automationChangesShown = preview;
-        using ( _showingAutomationChanges.Enter() )
+        _listedPreview = preview;
+        using var showing = _showingPreview.Enter();
+        ShowAutomationResults( preview );
+
+        ViewChoice<AutomationChange>[] rows = [ .. preview?.Changes.Select( change => new ViewChoice<AutomationChange>( change, AutomationChangeRow( preview, change ) ) ) ?? [] ];
+        _automationChanges.ItemsSource = rows;
+        _automationChanges.SelectedItems!.Clear();
+        foreach ( var row in rows.Where( row => preview!.Writes( row.Value ) ) )
         {
-            ViewChoice<AutomationChange>[] rows = [ .. preview?.Changes.Select( change => new ViewChoice<AutomationChange>( change, AutomationChangeRow( preview, change ) ) ) ?? [] ];
-            _automationChanges.ItemsSource = rows;
-            _automationChanges.SelectedItems!.Clear();
-            foreach ( var row in rows.Where( row => preview!.Writes( row.Value ) ) )
-            {
-                _automationChanges.SelectedItems.Add( row );
-            }
+            _automationChanges.SelectedItems.Add( row );
         }
 
         _automationNoLongerProposed.Text = preview?.NoLongerProposed is { IsEmpty: false } gone
             ? ControlsText.Format( AutomationText.AutomationChangesNoLongerProposed, string.Join( AutomationText.AutomationChangeSeparator, gone.Select( change => AutomationChangeRow( preview, change ) ) ) )
             : "";
         _automationNoLongerProposed.IsVisible = _automationNoLongerProposed.Text.Length > 0;
-        ShowAutomationFiles( preview );
-    }
 
-    /// <summary>Lists the documents the shown run changes and chooses the first for the comparison.</summary>
-    private void ShowAutomationFiles( AutomationPreview? preview )
-    {
         _automationFiles!.ItemsSource = preview?.Files.Select( ( file, index ) => new ViewChoice<int>( index, file.Path ) ).ToArray() ?? [];
         _automationFiles.SelectedIndex = preview?.Files.IsEmpty == false ? 0 : - 1;
+        ShowAutomationComparison();
     }
 
     private static string AutomationChangeRow( AutomationPreview preview, AutomationChange change )
@@ -77,7 +71,7 @@ public sealed partial class AutomationPanel
     /// <summary>Rejects the change the reviewer unchecked, or accepts again the one checked, and shows the reconsidered run.</summary>
     private async Task ChooseAutomationChangeAsync()
     {
-        if ( _showingAutomationChanges.Suppressed || _automationChanges?.SelectedItems is not { } selected || Automation is not { } automation
+        if ( _showingPreview.Suppressed || _automationChanges?.SelectedItems is not { } selected || Automation is not { } automation
             || ShownAutomationPreview is not { } preview )
             return;
         var chosen = selected.OfType<ViewChoice<AutomationChange>>().Select( row => row.Value ).ToHashSet();

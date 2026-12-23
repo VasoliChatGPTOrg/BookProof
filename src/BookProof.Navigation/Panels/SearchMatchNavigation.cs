@@ -24,20 +24,12 @@ public sealed class SearchMatchNavigation( Func<EditingSession?> current, Func<D
 
         var state = session.Workspace;
         var view = state.ViewFor( side, path );
-        if ( hit.Selection is not { } selection )
+        var selection = hit.Selection;
+        if ( selection is null )
         {
             view.Editor = EditorView.Code;
-            await open( new( side, path )
-            {
-                SourceOffset = hit.Offset
-            }, Current );
-            if ( !Current() )
-                return null;
-            selectCode( hit );
-            return ControlsText.Format( NavigationText.SourceMatch, side, path, hit.Line, hit.Column );
         }
-
-        if ( view.Editor is null )
+        else if ( view.Editor is null )
         {
             var previous = state.ActiveResources.GetValueOrDefault( side );
             var prior = previous is null ? null : state.ViewFor( side, previous );
@@ -50,9 +42,18 @@ public sealed class SearchMatchNavigation( Func<EditingSession?> current, Func<D
             EditorView.Design => EditorView.Design,
             _ => view.ActiveSubview
         };
-        await open( selection.Anchor, Current );
+        await open( selection?.Anchor ?? new( side, path )
+        {
+            SourceOffset = hit.Offset
+        }, Current );
         if ( !Current() )
             return null;
+        if ( selection is null )
+        {
+            selectCode( hit );
+            return ControlsText.Format( NavigationText.SourceMatch, side, path, hit.Line, hit.Column );
+        }
+
         view.Selection = selection;
         view.Position = selection.Active;
         view.SelectionStart = hit.Offset;
