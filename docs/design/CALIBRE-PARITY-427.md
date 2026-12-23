@@ -163,6 +163,65 @@ option maps to it.
 | `--pdf-odd-even-offset` | 198 | `0.0` | `oddEven` (`0`) | print-page-offsets | Direct | Millimetres instead of points. |
 | `--pdf-no-cover` | 211 | `false` | `coverMode` (`source-existing`) | print-cover-mode | Adapted | `coverMode = omit`. |
 
+## Acceptance audit
+
+The matrix above answers the first acceptance point of #427. This part goes through the others, as of 23 December 2026.
+"Print", "PrintModel", "PrintSetup", "Preparation" and "Automation" are the test projects of these modules; "GUI" is
+`tests/BookProof.App.Tests`, and a name in quotation marks is the start of a test's display name. The captures are those
+of `--capture-gui`.
+
+### The workspace
+
+| Requirement | Where it is | Checked by |
+| --- | --- | --- |
+| Six ribbons with every command placed, no placeholder-only control | `PrintRibbons` (five print ribbons from the setting groups) and the shared View ribbon | PrintModel "The print ribbons are one per setting group…"; GUI "The Print workspace shows the five print ribbons…" at 480 to 1440 DIP; captures `ribbon-printoutput-*` |
+| Fast common controls | Fields and commands of the ribbons, each bound to one registry setting | GUI "Each print ribbon's fields and commands edit the inspector's profile in one undoable step each…"; GUI and PrintSetup checks of the Size and Margins menus |
+| Inspector: categories, search over all settings, changed-only filter, reset of a category | `PrintSettingsPanel` | GUI "…lists every setting by category, searches, filters and resets them, mirrors the ribbon commands…" |
+| Applied, default and inherited status, dependencies, units, help and errors at the field | `PrintSettingStatus`, `PrintSettingText` | PrintModel "Each print setting's status says whether…"; GUI "…resolves each field with the book's CSS…", "…switches off the excluded spacing mode…", "…shows the print's computed line height…" |
+| Named presets, import and export | `PrintProfileLibrary`, `PrintProfileFile` and the profile menu | PrintModel "Kept print profiles replace or keep both…", "A print profile file round-trips every category, rules and settings of a newer application exactly…"; captures `print-profile-findings-*` |
+| Narrow windows and touch devices | Ribbon groups move to More groups; a phone shows one tool panel, below the document when it is held upright | GUI "Ribbon groups stay inside the fixed band from 480 to 1440 DIP"; SingleView "A phone held upright shows a side panel under the document…"; `*-narrow` captures |
+| View state is no part of the profile | `PrintPreviewView` | PrintModel "A print profile holds no view state…" |
+
+### Output-only preparation
+
+| Requirement | Where it is | Checked by |
+| --- | --- | --- |
+| One rule engine for print, Automation, Structure and Styles | `BookProof.Preparation`; a print runs the rules of its profile on a copy | Print "Imported print rules transform chapter text, tags and styles in order without editing the EPUB", "Refused print rules are reported and do not block later compatible rules" |
+| Ordered, unlimited text, CSS and HTML rules with scope, test, import and export | The rule editors of the Automation workspace (#585, #598) | Preparation "An ordered rule set adds, inserts, moves, enables…" and the round trips of the three kinds of rules files |
+| Bounded, cancellable patterns and no script | `TextRuleMatcher`, `StructureXPathContext`, `PrintExtraCss` | Preparation "A catastrophic pattern runs in linear time or is stopped and refused…", "A structure XPath evaluation stops at the per-document time limit…"; Print "Print-only CSS is used as written without the parts that would load or run something…" |
+| Encoding applied when the text is read | `PrintInputEncoding` | Print "Print reads legacy documents in the profile's input encoding and never reinterprets a Unicode document" |
+| Heuristics off by default, with findings of what was left for review | `heuristics` and its toggles | Print "Print applies the profile's normalizations and confident heuristics to the output copy only and reports what it left for review" |
+| Before and after with source anchors | "Compare changes" below the preview pages, "Inspect changes" as a dialog | Print "The changes of a print pair each reworded block…", "Each change of a print leads to its block in the book's source…"; PrintSetup "The preview lists the changes of its print below the pages…"; GUI `PrintChecks.PrintPreparationChanges`; captures `print-preparation-changes-*`, `print-changes-dialog-*` |
+| Reject single changes | **Adapted.** The reviews of the Automation workspace, which change the Revision, accept and reject single changes. A print changes no book, so there a rule or a toggle is switched off instead | Automation "Rejecting one change of the shown dry run reconsiders the plan…"; Preparation "Accepting a subset writes exactly the accepted changes…" |
+| The book is never changed | Every stage works on the output copy | Print "Laying out a book for print leaves its original EPUB bytes and its export unchanged"; the GUI print checks compare the bytes of both books |
+
+### Typography, book matter and output
+
+| Requirement | Checked by |
+| --- | --- |
+| Values stated in the profile hold against the book, and inherited ones are the book's | Print `CoreSuite.PrintPrecedence`, `PrintParagraphs`, `PrintLineHeights`; PrintModel "A print setting resolves from the profile, then the book's CSS…" |
+| Fonts, embedding by license, subsets, ligatures, hyphenation, widows and keeps, layout tables | Print `CoreSuite.PrintFonts`, `PrintFontRights`, `PrintBreaks`, and "Hyphenation breaks Serbian Latin, Serbian Cyrillic and English words by their language…" |
+| Filters of the book's CSS, further properties, the profile's own CSS | Print "A filtered stylesheet loses exactly the filtered declarations…", "Print-only CSS applies after the book's stylesheets…" |
+| Metadata overrides, OPF import, cover, title and metadata page | Print "The output metadata of a print inherits each field from the book…", "A print shows the book's cover page, a generated title page or neither…"; GUI `PrintChecks.PrintMetadata`, `PrintCover` |
+| Contents from navigation, headings or XPath, with final page labels; outline; notes; index; running matter; page map | Print `CoreSuite.PrintContents`, `PrintNotes`, `PrintIndex`, `PrintRunning`; GUI `PrintChecks.PrintPageMap` |
+| Metadata and conformance read back from the written file | Print "The preflight reads the actual page boxes and fonts of the written PDF…", "A file that only claims PDF/A and PDF/UA in its metadata is contradicted…"; `docs/RUNNER-HANDOFF.md` records the external validation with veraPDF |
+| Compression, link marking, image quality, stage diagnostics | Print "A print writes uncompressed page contents on request…", "Marking links outlines every link…", "Images are resampled…", "Diagnostics keep the stages debugStages retains…" |
+| Preview, PDF and sheets come from one prepared copy and one layout | Print "The print PDF is drawn from the layout's pages…", "An imposed PDF holds one sheet side per page with every book page drawn once…"; GUI "Export PDF writes the print the preview shows, with drafts…" |
+| No setting claims an effect it does not have | Print "Every print setting is marked as applied exactly when an engine mapping applies it…" |
+
+### Limits, and what other issues own
+
+The print says these at the place where they matter; none of them is applied in silence.
+
+- A CSS rule of the profile writes into style attributes. It takes effect while the print keeps the book's inline styles
+  (`sourceCss`), and the print says when it was not applied.
+- An `!important` in such a rule does not hold over a value the profile states with a setting. The profile's own CSS
+  (`extraCss`) does.
+- One trim holds for every page. A page size the book states only for its first or for named pages is not used.
+- Cascade layers in the book's CSS have no effect on its `@page` rules.
+- The number of copies and sending a print to a printer belong to #418, further typesetting fidelity to #689, PDF
+  conformance to #688. #415, #416 and #419 own paper, margins and sheets.
+
 ## BookProof settings without a Calibre option
 
 These settings have no counterpart among Calibre's EPUB→PDF options. They come from the physical-book, print and
