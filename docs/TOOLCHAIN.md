@@ -32,6 +32,7 @@ Under `scripts/`, names without an extension below use Node CommonJS.
 | `semantic-impact`, `impact-review` | Check symbol evidence and sample decisions independently for review |
 | `dependency-report`, `integrated-inspection`, `scoped-quality` | Reconcile pins and select integration or module inputs for standard analyzers |
 | `ios-simulator`, `smoke-ios`, `smoke_android.sh` | Drive platform tools and check application startup |
+| `native-desktop`, `native-desktop.ps1` | Use the program on the desktop of each system with the keyboard (#63) |
 | `packaging/macos-launcher.sh`, `packaging/verify-macos` | Launch and verify the distributed macOS bundle |
 
 The two clone allowlists are data. The six composite actions in
