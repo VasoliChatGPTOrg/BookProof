@@ -77,7 +77,7 @@ public sealed partial class CatalogTests
             }
             """ );
         var keys = owner.DescendantNodes().OfType<TupleExpressionSyntax>().Select( tuple => TupleKey( group, tuple ) ).ToArray();
-        Assert.Equal( new string?[] { "CommandCaption", null }, keys );
+        Assert.Collection( keys, key => Assert.Equal( "CommandCaption", key ), Assert.Null );
     }
 
     private static IEnumerable<string> ReadCommands( string group, string path )
@@ -127,8 +127,8 @@ public sealed partial class CatalogTests
             "WorkspaceRibbon" => tuple.Parent?.Parent?.Parent is InvocationExpressionSyntax call && call.Expression.ToString() == "tools.Pair" ? KeyAt( args, 1 ) : null,
             // #646. The shell states the title of a single command beside its category, so the ID is a member of the class that owns the command.
             "ShellCatalog" when args[ 0 ].Expression is MemberAccessExpressionSyntax => KeyAt( args, 1 ),
-            "SourceTransform" or "ProofingScan" when args.Count == 4 && args[ 0 ].Expression is LiteralExpressionSyntax { Token.Value: string } &&
-                args[ 3 ].Expression is MemberAccessExpressionSyntax && IsTypedCommandRow( tuple ) => KeyAt( args, 1 ),
+            "SourceTransform" or "ProofingScan" when args is [ { Expression: LiteralExpressionSyntax { Token.Value: string } }, _, _, { Expression: MemberAccessExpressionSyntax } ]
+                && IsTypedCommandRow( tuple ) => KeyAt( args, 1 ),
             _ when args[ 0 ].Expression is IdentifierNameSyntax && args.Count is 2 or 3 => KeyAt( args, 1 ),
             _ => null
         };
@@ -137,8 +137,15 @@ public sealed partial class CatalogTests
     private static bool IsTypedCommandRow( TupleExpressionSyntax tuple ) =>
         tuple.Parent?.Parent?.Parent?.Parent is PropertyDeclarationSyntax
         {
-            Type: GenericNameSyntax { Identifier.ValueText: "ImmutableArray", TypeArgumentList.Arguments: [ TupleTypeSyntax row ] }
-        } && row.Elements is [ { Identifier.ValueText: "Id" }, { Identifier.ValueText: "TitleKey" }, { Identifier.ValueText: "Icon" }, _ ];
+            Type: GenericNameSyntax
+            {
+                Identifier.ValueText: "ImmutableArray",
+                TypeArgumentList.Arguments:
+                [
+                    TupleTypeSyntax { Elements: [ { Identifier.ValueText: "Id" }, { Identifier.ValueText: "TitleKey" }, { Identifier.ValueText: "Icon" }, _ ] }
+                ]
+            }
+        };
 
     private static string? CreationKey( string group, SeparatedSyntaxList<ArgumentSyntax> args ) => group switch
     {
