@@ -149,15 +149,23 @@ public static partial class ComparisonEngine
         return new TextChange( number, ls, ll, rs, rl, oldText, newText, fingerprint );
     }
 
-    /// <summary>The changed ranges of one word hunk: the hunk itself, or at character granularity its differing grapheme runs.</summary>
+    /// <summary>
+    /// The changed ranges of one word hunk: the hunk itself, or at character granularity its differing grapheme runs. A long passage
+    /// that was replaced by another one stays whole at either granularity.
+    /// </summary>
     private static IEnumerable<( int BeforeStart, int BeforeLength, int AfterStart, int AfterLength )> Refine( string before, int ls, int ll, string after, int rs, int rl,
         DiffGranularity granularity, CancellationToken ct )
     {
         if ( granularity == DiffGranularity.Word || ll == 0 || rl == 0 )
             return [ ( ls, ll, rs, rl ) ];
+        var oldText = before.Substring( ls, ll );
+        var newText = after.Substring( rs, rl );
+        string[] oldGraphemes = SplitGraphemes( oldText ), newGraphemes = SplitGraphemes( newText );
+        if ( !AnchoredTokenDiff.EndsSoon( oldGraphemes, newGraphemes, TokenRegion.Whole( oldGraphemes.Length, newGraphemes.Length ), ct ) )
+            return [ ( ls, ll, rs, rl ) ];
         var oldElements = Graphemes( before, ls, ll );
         var newElements = Graphemes( after, rs, rl );
-        var diff = new Differ().CreateCustomDiffs( before.Substring( ls, ll ), after.Substring( rs, rl ), false, SplitGraphemes );
+        var diff = new Differ().CreateCustomDiffs( oldText, newText, false, text => ReferenceEquals( text, oldText ) ? oldGraphemes : newGraphemes );
         ct.ThrowIfCancellationRequested();
         return diff.DiffBlocks
             .Select( block =>
