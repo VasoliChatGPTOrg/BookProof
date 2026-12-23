@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.Navigation;
@@ -67,5 +68,5 @@ public sealed class BookContentsPanel
     public void ShowBookView( bool resources ) =>
         ( resources ? _resourcesView : _contentsView ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 
-    public void FocusEntry() => _contents.Entries.FocusEntry();
+    public void FocusEntry( NavigationMethod method ) => _contents.Entries.FocusEntry( method );
 }

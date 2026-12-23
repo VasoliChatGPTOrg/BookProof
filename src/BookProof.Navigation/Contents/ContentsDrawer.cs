@@ -57,7 +57,7 @@ public sealed class ContentsDrawer
         place.Children.Add( Shown );
         _contents.Changed += View.Show;
         View.Show();
-        View.Entries.FocusEntry();
+        View.Entries.FocusEntry( FocusMethod( _focused ) );
     }
 
     /// <summary>The focus that the drawer had goes back where it came from.</summary>

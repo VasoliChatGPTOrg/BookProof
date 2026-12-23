@@ -89,7 +89,7 @@ public sealed class ContentsList
     {
         using ( _filling.Enter() )
         {
-            var focused = List.IsKeyboardFocusWithin;
+            NavigationMethod? focused = List.IsKeyboardFocusWithin ? FocusMethod( TopLevel.GetTopLevel( List )?.FocusManager.GetFocusedElement() ) : null;
             // In front of the text the reader looks for a place, so the selection stays with the row that was reached.
             var entry = _close is not null && Selected is { } reached ? reached.Index : _contents.Current;
             var shown = _contents.Shown( Filter.Text );
@@ -102,19 +102,19 @@ public sealed class ContentsList
             }
 
             List.SelectedIndex = shown.IndexOf( _contents.Visible( entry, shown ) );
-            if ( focused && !List.IsKeyboardFocusWithin )
+            if ( focused is { } method && !List.IsKeyboardFocusWithin )
             {
-                FocusEntry();
+                FocusEntry( method );
             }
         }
     }
 
-    /// <summary>The marked entry takes the focus, so that the arrow keys go on from the place that is being read.</summary>
-    public void FocusEntry()
+    /// <summary>The marked entry takes the focus, so that the arrow keys go on from the place that is being read. Like the platform's, they move the selection without a ring.</summary>
+    public void FocusEntry( NavigationMethod method = NavigationMethod.Unspecified )
     {
         List.UpdateLayout();
         var row = List.SelectedItem as ListBoxItem ?? List.Items.OfType<ListBoxItem>().FirstOrDefault();
-        if ( row?.Focus( NavigationMethod.Directional ) != true )
+        if ( row?.Focus( method ) != true )
         {
             List.Focus();
         }
@@ -244,7 +244,7 @@ public sealed class ContentsList
         if ( e is not { Key: Key.Down, KeyModifiers: KeyModifiers.None } )
             return;
         e.Handled = true;
-        FocusEntry();
+        FocusEntry( NavigationMethod.Directional );
     }
 
     private void OnKey( object? sender, KeyEventArgs e )

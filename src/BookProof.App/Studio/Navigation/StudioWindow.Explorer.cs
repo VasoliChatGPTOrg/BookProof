@@ -85,10 +85,11 @@ public sealed partial class StudioWindow
             return;
         }
 
+        var method = FocusMethod( TopLevel.GetTopLevel( this )?.FocusManager.GetFocusedElement() );
         await FocusToolAsync( WorkspaceDockingState.BookPane );
         ContentsPanel.ShowBookView( false );
         UpdateLayout();
-        ContentsPanel.FocusEntry();
+        ContentsPanel.FocusEntry( method );
     }
 
     private async Task ShowNotesAsync()

@@ -207,7 +207,8 @@ public sealed partial class ReadingChecks
         ClickAt( studio, picker.TranslatePoint( new( picker.Bounds.Width / 2, picker.Bounds.Height / 2 ), studio )!.Value );
         probe.Settle();
         var list = ListOf( flyout );
-        Assert.True( flyout.IsOpen && list is { IsKeyboardFocusWithin: true, SelectedIndex: Opening } );
+        // The mouse opened the contents, so the row that has the focus shows no ring.
+        Assert.True( flyout.IsOpen && list is { IsKeyboardFocusWithin: true, SelectedIndex: Opening } && !Ringed( list ) );
 
         // The arrow keys only look for the section, and Enter goes there.
         var top = probe.Top;
@@ -224,10 +225,21 @@ public sealed partial class ReadingChecks
         Assert.Equal( probe.Placed( RevisionDesignParagraph( studio, "bank" ) ).Top, probe.Top, 1.0 );
         Assert.True( Named() == "The far bank" && picker.Bounds.Width == width, $"The picker names {Named()} and is {picker.Bounds.Width} wide instead of {width}" );
         Assert.Equal( Bank, Find<ListBox>( studio, "StudioContentsList" ).SelectedIndex );
+
+        // The keyboard opens them as well, and then the ring shows where it is.
+        Find<Button>( studio, "StudioApplicationMenu" ).Focus();
+        picker.Focus( NavigationMethod.Tab );
+        KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
+        probe.Settle();
+        list = ListOf( flyout );
+        Assert.True( list is { IsKeyboardFocusWithin: true, SelectedIndex: Bank } && Ringed( list ) );
+        flyout.Hide();
         CloseFollowingBook( studio );
         return;
 
         string? Named() => picker.GetVisualDescendants().OfType<TextBlock>().First( text => text.IsEffectivelyVisible ).Text;
+
+        static bool Ringed( ListBox entries ) => ( ( ListBoxItem ) entries.SelectedItem! ).Classes.Contains( ":focus-visible" );
     }
 
     [ AvaloniaFact( DisplayName = "The clean screen opens the contents in front of the book, and a chosen section closes them without bringing a panel back" ) ]
@@ -257,8 +269,9 @@ public sealed partial class ReadingChecks
         var button = studio.Commands[ "book-contents" ].Single( control => control.IsEffectivelyVisible );
         var bar = button.TranslatePoint( new( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
         ClickAt( studio, bar );
-        ClickAt( studio, studio.CleanContents.Shown!.TranslatePoint( new( 3, studio.CleanContents.Shown.Bounds.Height / 2 ), studio )!.Value );
-        Assert.NotNull( studio.CleanContents.Shown );
+        var shown = studio.CleanContents.Shown!;
+        ClickAt( studio, shown.TranslatePoint( new( 3, shown.Bounds.Height / 2 ), studio )!.Value );
+        Assert.Same( shown, studio.CleanContents.Shown );
         ClickAt( studio, bar );
         Assert.Null( studio.CleanContents.Shown );
         Open();

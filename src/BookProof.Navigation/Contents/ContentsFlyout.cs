@@ -25,7 +25,7 @@ public sealed class ContentsFlyout : Flyout
                 Children = { list.Heading, At( list.Body, 1 ) }
             };
         };
-        Opened += ( _, _ ) => list?.FocusEntry();
+        Opened += ( _, _ ) => list?.FocusEntry( FocusMethod( Target ) );
         Closed += ( _, _ ) =>
         {
             if ( list is null )
