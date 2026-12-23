@@ -186,11 +186,19 @@ async function settled(id, condition) {
   return window;
 }
 
-/// The window that is new, and whether the window manager gives it the keyboard in a few seconds.
+/// The window, and whether it has the keyboard or gets it within a few seconds. One without it is then brought to the front, so that the
+/// steps after this one still say something.
+async function keyboard(id) {
+  const window = await settled(id, window => window.active);
+  if (window && !window.active) await system.activate(id);
+  return window;
+}
+
+/// The window that is new, and whether the system gives it the keyboard.
 async function added(what, seconds) {
   const {id} = await until(what, async () => (await windows()).find(window => !known.has(window.id)), seconds);
   known.add(id);
-  return settled(id, window => window.active);
+  return keyboard(id);
 }
 
 async function closed({id, title}) {
@@ -198,9 +206,8 @@ async function closed({id, title}) {
   known.delete(id);
 }
 
-/// The window has the keyboard, or gets it within a few seconds.
 async function hasKeyboard({id}, text) {
-  check((await settled(id, window => window.active)).active, text, await windows());
+  check((await keyboard(id))?.active, text, await windows());
 }
 
 /// Presses a key until its window comes: the program refuses a command while it writes a file or opens a book.
@@ -257,7 +264,7 @@ async function main() {
   const {id} = await until('main window with the demo', async () => (await windows()).find(window => window.title.includes('BookProof')), 90);
   known.add(id);
   // A program that a script starts does not always come to the front. A person clicks on it then.
-  if (!(await settled(id, window => window.active)).active) await system.activate(id);
+  await keyboard(id);
   const main = await settled(id, window => window.active);
   check(main.active, 'The main window has the keyboard', main);
   await wait(3000);

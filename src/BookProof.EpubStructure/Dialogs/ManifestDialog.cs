@@ -14,9 +14,9 @@ public sealed class ManifestDialog : DialogView
     public ManifestDialog( ManifestForm form )
     {
         _items = [ .. form.Items ];
-        Title = EpubStructureText.RibbonManifest;
         CanResize = true;
         Classes.Add( StudioClasses.PackageListDialog );
+        Title = EpubStructureText.RibbonManifest;
         _summary = Forms.Register( "ManifestSummary", WrappedText( string.Empty ) );
         _apply = Forms.Register( "ManifestApply", Forms.PrimaryButton( EpubStructureText.ApplyManifest, () => _items.ToImmutableArray() ) );
         _problems = [ .. _items.Select( ( _, index ) => Forms.Register( "ManifestProblem-" + index, WrappedText( string.Empty ) ) ) ];
@@ -41,7 +41,8 @@ public sealed class ManifestDialog : DialogView
         // The name at the end tells the files of a folder apart.
         href.TextTrimming = TextTrimming.PathSegmentEllipsis;
 
-        return InColumns( "Manifest.Columns", StudioClasses.InlineRow,
+        return InColumns( "Manifest.Columns",
+            StudioClasses.InlineRow,
             Field( "ManifestId", item.Id, EpubStructureText.ManifestId, ( entry, text ) => entry with
             {
                 Id = text

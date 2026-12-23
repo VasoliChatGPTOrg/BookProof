@@ -71,15 +71,16 @@ public partial class App
 
     /// <summary>
     /// Asks with a dialog, which gives the keyboard to <paramref name="owner"/> as it closes. The floating window that had it before takes it
-    /// back, unless the command that asked has moved it within the owner by then (#63).
+    /// back, unless the command that asked has moved it within the owner by then (#63). A dialog of the system belongs to the window that
+    /// <paramref name="ask"/> receives, the one in which the reader works, because a window manager gives the keyboard to no other after it.
     /// </summary>
-    internal static async Task<T> AskAsync<T>( Window owner, Func<Task<T>> ask )
+    internal static async Task<T> AskAsync<T>( Window owner, Func<TopLevel, Task<T>> ask )
     {
         var control = KeyboardBeside( owner );
         owner.ClearValue( KeyboardReturnProperty );
-        var answer = await ask();
         if ( control is null || TopLevel.GetTopLevel( control ) is not Window before )
-            return answer;
+            return await ask( owner );
+        var answer = await ask( before );
         owner.SetValue( KeyboardReturnProperty, control );
         owner.Activated += Return;
         before.Activated += Return;

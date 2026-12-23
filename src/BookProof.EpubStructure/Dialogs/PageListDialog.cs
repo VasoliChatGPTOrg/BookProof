@@ -25,9 +25,9 @@ public sealed class PageListDialog : DialogView
     {
         _request = request;
         _entries = [ .. request.Entries ];
-        Title = EpubStructureText.RibbonPageList;
         CanResize = true;
         Classes.Add( StudioClasses.PackageListDialog );
+        Title = EpubStructureText.RibbonPageList;
         _summary = Forms.Register( "PageListSummary", WrappedText( string.Empty ) );
         _apply = Forms.Register( "PageListApply", Forms.PrimaryButton( EpubStructureText.ApplyPageList, () => _entries.ToImmutableArray() ) );
         var build = Forms.ActionButton( "PageListBuild", EpubStructureText.BuildPageListFromMarkers, () => Replace( _request.Markers ) );

@@ -79,5 +79,5 @@ public partial class App
     };
 
     /// <inheritdoc cref="LeaveKeyboardToOwner" />
-    internal static Task<T> AskAsync<T>( Window _, Func<Task<T>> ask ) => ask();
+    internal static Task<T> AskAsync<T>( Window owner, Func<TopLevel, Task<T>> ask ) => ask( TopLevel.GetTopLevel( owner )! );
 }

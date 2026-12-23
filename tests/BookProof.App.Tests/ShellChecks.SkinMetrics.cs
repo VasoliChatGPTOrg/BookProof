@@ -283,7 +283,8 @@ public sealed partial class ShellChecks
             // #63: the recovery dialog took three quarters of the screen, the width that a system gives to a window without one, and a
             // long path moved the controls after it out of the narrower window.
             Assert.True( dialog.SizeToContent.HasFlag( SizeToContent.Width ) || !double.IsNaN( dialog.Width ), dialog.Title + " has no width of its own." );
-            Assert.DoesNotContain( dialog.GetVisualDescendants().OfType<InputElement>(), control => control is Button or TextBox or ComboBox && control.IsEffectivelyVisible
+            Assert.DoesNotContain( dialog.GetVisualDescendants().OfType<InputElement>(),
+                control => control is Button or TextBox or ComboBox && control.IsEffectivelyVisible
                 && control.TranslatePoint( new( control.Bounds.Width, 0 ), dialog ) is { } end && end.X > dialog.ClientSize.Width );
             return ( dialog, buttons );
         }
