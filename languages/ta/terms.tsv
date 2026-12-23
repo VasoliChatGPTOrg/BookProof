@@ -1,0 +1,294 @@
+Original	அசல்
+Revision	திருத்திய பதிப்பு
+Draft	வரைவு
+Comparison	ஒப்பீடு
+Changes	மாற்றங்கள்
+Correction	திருத்தம்
+Reviewed	மதிப்பாய்வு செய்தது
+Synchronization	ஒத்திசைவு
+Code	குறியீடு
+Design	வடிவமைப்பு
+Split	பிரிப்பு
+Workspace	பணியிடம்
+Panels	பலகங்கள்
+Inspector	ஆய்வி
+Recovery versions	மீட்புப் பதிப்புகள்
+Annotations	சிறுகுறிப்புகள்
+Highlight	தனிப்படுத்து
+Bookmarks	புக்மார்க்குகள்
+Ink	மை
+OCR	OCR
+Scan	ஸ்கேன்
+Source coordinates	மூல இடக்குறிப்புகள்
+Rules	விதிகள்
+Dry run	சோதனை ஓட்டம்
+Accept	ஏற்றுக்கொள்
+Reject	நிராகரி
+Soft hyphen	மென் இணைப்புக்குறி
+Contents	பொருளடக்கம்
+Index	சொல்லடைவு
+Manifest	மேனிஃபெஸ்ட்
+Reading order (spine)	வாசிப்பு வரிசை (ஸ்பைன்)
+Page list	பக்கப் பட்டியல்
+Page marker	பக்கக் குறி
+Page break	பக்க முறிவு
+Metadata	மெட்டாதரவு
+Resources	வளங்கள்
+Anchor	நங்கூரம்
+Footnote	அடிக்குறிப்பு
+Endnote	இறுதிக்குறிப்பு
+Caption	விளக்க வரி
+Heading	தலைப்பு
+Styles	பாணிகள்
+Theme	தீம்
+Proofing	மெய்ப்பு
+Spelling	எழுத்துக்கூட்டல்
+Grammar	இலக்கணம்
+Dictionary	அகராதி
+Suggestion	பரிந்துரை
+Validation	சரிபார்ப்பு
+Findings	கண்டறிவுகள்
+Problems	சிக்கல்கள்
+Citations	மேற்கோள்கள்
+Bibliography	நூற்பட்டியல்
+References	உசாத்துணைகள்
+Locator	இடங்காட்டி
+Citation style	மேற்கோள் பாணி
+edition	பதிப்பு
+Print profile	அச்சுச் சுயவிவரம்
+Preflight	அச்சு முன்சோதனை
+Imposition	பக்க அடுக்கமைப்பு
+Signature 16	16 பக்க மடிப்பு
+Bleed	விளிம்பு மிகை
+Crop marks	வெட்டுக் குறிகள்
+Gutter	பைண்டிங் இடைவெளி
+Creep per sheet	ஒரு தாளுக்கான விலகல்
+Running header	தொடர் மேற்பகுதி
+Duplex	இருபக்க அச்சு
+Booklet	சிற்றேடு
+Hyphenation	சொல் பிரிப்பு
+Minimum widow lines	பக்கத் தொடக்கத்தில் குறைந்தபட்ச வரிகள்
+Minimum orphan lines	பக்க முடிவில் குறைந்தபட்ச வரிகள்
+PDF outline / bookmarks	PDF திட்டவரை / புக்மார்க்குகள்
+Transliteration	எழுத்துப்பெயர்ப்பு
+Accessibility	அணுகல்தன்மை
+Image without alternative text	மாற்று உரை இல்லாத படம்
+Text with too little contrast	மாறுபாடு மிகக் குறைந்த உரை
+Language	மொழி
+Open	திற
+Save	சேமி
+Save as	இவ்வாறு சேமி
+Close	மூடு
+Cancel	ரத்துசெய்
+Apply	செயல்படுத்து
+OK	சரி
+Yes	ஆம்
+No	இல்லை
+Insert	செருகு
+Delete	நீக்கு
+Remove	அகற்று
+Replace	பதிலீடு செய்
+Edit	திருத்து
+Add	சேர்
+Undo	செயல்தவிர்
+Redo	மீண்டும் செய்
+Copy	நகலெடு
+Cut	வெட்டு
+Paste	ஒட்டு
+Find	கண்டுபிடி
+Search	தேடு
+Filter	வடிகட்டு
+Select	தேர்ந்தெடு
+Choose	தேர்வுசெய்
+Show	காட்டு
+Hide	மறை
+Move up	மேலே நகர்த்து
+Move down	கீழே நகர்த்து
+Rename	மறுபெயரிடு
+Discard	கைவிடு
+Restore	மீட்டெடு
+Reset	மீட்டமை
+Refresh	புதுப்பி
+Update	புதுப்பி
+Import	இறக்குமதி செய்
+Export	ஏற்றுமதி செய்
+Preview	முன்னோட்டம்
+Print	அச்சிடு
+Publish	வெளியிடு
+Run	இயக்கு
+Stop	நிறுத்து
+Continue	தொடர்
+Retry	மீண்டும் முயல்
+Browse	உலாவு
+New	புதிது
+Duplicate	பிரதியெடு
+Merge	ஒன்றிணை
+Undock	தனியாக்கு
+Zoom	ஜூம்
+Settings	அமைப்புகள்
+Preferences	விருப்பத்தேர்வுகள்
+Options	விருப்பங்கள்
+Default	இயல்புநிலை
+Custom	தனிப்பயன்
+Automatic	தானியங்கு
+None	எதுவுமில்லை
+All	அனைத்தும்
+Current	தற்போதைய
+Previous	முந்தைய
+Next	அடுத்த
+First	முதல்
+Last	கடைசி
+File	கோப்பு
+Folder	கோப்புறை
+Path	பாதை
+Document	ஆவணம்
+Book	நூல்
+Project	திட்டப்பணி
+Edition	பதிப்பு
+Chapter	அத்தியாயம்
+Section	பிரிவு
+Page	பக்கம்
+Paragraph	பத்தி
+Sentence	வாக்கியம்
+Word	சொல்
+Character	எழுத்துக்குறி
+Line	வரி
+Column	நெடுவரிசை
+Row	வரிசை
+Cell	கலம்
+Table	அட்டவணை
+List	பட்டியல்
+Image	படம்
+Cover	அட்டை
+Link	இணைப்பு
+Target	இலக்கு
+Label	லேபிள்
+Note	குறிப்பு
+Marker	குறி
+Selection	தேர்வு
+Caret	கர்சர்
+Range	வரம்பு
+Block	தொகுதி
+Element	உறுப்பு
+Attribute	பண்புக்கூறு
+Property	பண்பு
+Value	மதிப்பு
+Class	வகுப்பு
+Tag	குறிச்சொல்
+Selector	செலக்டர்
+Style sheet	பாணித்தாள்
+Source	மூலம்
+Text	உரை
+Font	எழுத்துரு
+Size	அளவு
+Spacing	இடைவெளி
+Margin	ஓரம்
+Indent	உள்தள்ளல்
+Alignment	சீரமைப்பு
+Colour	நிறம்
+Border	கரை
+Layout	தளவமைப்பு
+Panel	பலகம்
+Tab	தாவல்
+Window	சாளரம்
+Dialog	உரையாடல்
+Ribbon	ரிப்பன்
+Toolbar	கருவிப்பட்டி
+Status bar	நிலைப்பட்டி
+Button	பொத்தான்
+Field	புலம்
+Shortcut	குறுக்குவழி
+Command	கட்டளை
+View	காட்சி
+Light	வெளிர்
+Dark	அடர்
+High contrast	உயர் மாறுபாடு
+Error	பிழை
+Warning	எச்சரிக்கை
+Message	செய்தி
+Valid	செல்லத்தக்கது
+Invalid	செல்லாதது
+Unsaved	சேமிக்காதது
+Saved	சேமித்தது
+Applied	செயல்படுத்தியது
+Pending	நிலுவையில்
+Missing	விடுபட்டது
+Empty	காலி
+Unknown	தெரியாதது
+Available	கிடைக்கிறது
+Unavailable	கிடைக்கவில்லை
+Read only	படிக்க மட்டும்
+Printer	அச்சுப்பொறி
+Paper	காகிதம்
+Sheet	தாள்
+Header	பக்க மேற்பகுதி
+Footer	பக்க அடிப்பகுதி
+Outline	திட்டவரை
+Profile	சுயவிவரம்
+Reader	வாசகர்
+Editor	திருத்தி
+Author	ஆசிரியர்
+Title	தலைப்பு
+Publisher	பதிப்பாளர்
+Year	ஆண்டு
+Library	நூலகம்
+Collection	தொகுப்பு
+Record	பதிவு
+Item	உருப்படி
+Identifier	அடையாளங்காட்டி
+API key	API விசை
+Account	கணக்கு
+Password	கடவுச்சொல்
+Rule	விதி
+Pattern	தோரணி
+Regular expression	ரெகுலர் எக்ஸ்பிரஷன்
+Match	பொருத்தம்
+Replacement	பதிலீடு
+History	வரலாறு
+Version	பதிப்பு
+Backup	காப்புப்பிரதி
+Report	அறிக்கை
+Result	முடிவு
+Quotation marks	மேற்கோள்குறிகள்
+Dash	கோடு
+Superscript	மேலொட்டு
+Subscript	கீழொட்டு
+Bold	தடிமன்
+Italic	சாய்வு
+Underline	அடிக்கோடு
+!form of commands	Buttons, menus, ribbon captions, command titles: bare imperative (சேமி, திற, செருகு, அகற்று, ஏற்றுமதி செய்). Never -வும் in a caption, never the noun in -தல்
+!sentences and address	Help, tooltips, errors and instructions use the polite -வும் (தேர்ந்தெடுக்கவும், சேமிக்கவும், மீண்டும் முயலவும்). Leave நீங்கள் out where the verb is enough
+!command named in a sentence	Write it as the caption, in quotation marks: “செயல்படுத்து”. Undo reverses it = “செயல்தவிர்” இதைத் திரும்பப் பெறும்
+!view named in a sentence	குறியீட்டுக் காட்சி, வடிவமைப்புக் காட்சி, பிரிப்புக் காட்சி (in Code = குறியீட்டுக் காட்சியில்)
+!quotation marks	“…” everywhere, ‘…’ inside them. Ellipsis is …, full stop is .
+!digits	Western digits (0–9)
+!numbers	Noun in the plural before the number: ஆவணங்கள்: {0}. வரி {0}, பக்கம் {0} for one numbered thing
+!foreign words	Abbreviations, file names and placeholders take a case ending after a hyphen: EPUB-இல், HTML-ஐ, CSS-க்கு, {0}-இல், {0}-ஐ; better is a form that needs no ending ({0} கோப்பில்)
+!states	-ப்பட்டது / -ப்பட்டன for what the program did (சேமிக்கப்பட்டது), -வில்லை for what failed (சேமிக்க முடியவில்லை)
+!unapplied	செயல்படுத்தாத (வரைவு)
+!valid / invalid (before a noun)	செல்லத்தக்க / செல்லாத
+!edits (typing)	திருத்தல்கள்
+!review (noun, verb)	மதிப்பாய்வு, மதிப்பாய்வு செய்
+!turn on / turn off, On / Off	இயக்கு / முடக்கு, ஆன் / ஆஃப்
+!pane	பகுதி (வடிவமைப்புப் பகுதி)
+!spine	ஸ்பைன்
+!resource	வளம்
+!finding	கண்டறிவு
+!stage (automation)	கட்டம்
+!plan (automation)	திட்டம்
+!transform rules	மாற்ற விதிகள்
+!validation profile	சரிபார்ப்புச் சுயவிவரம்
+!content document	உள்ளடக்க ஆவணம்
+!destination	சேருமிடம்
+!wrap / unwrap (element)	உறையிடு / உறையை அகற்று
+!whitespace	வெற்றிடம்
+!fragment	துண்டு
+!reference (to a file or ID)	சுட்டுகை
+!evidence	சான்று
+!formatting	வடிவூட்டல்
+!typography	அச்சுக்கலை
+!structure	கட்டமைப்பு
+!syntax, markup	தொடரியல், மார்க்அப்
+!pointer (mouse)	சுட்டி
+!floating window / redock	தனிச் சாளரம் / மீண்டும் இணை
+!pin / unpin	பின் செய் / பின்னை அகற்று
