@@ -109,6 +109,22 @@ public sealed class DocumentViewState
 
     /// <summary>The state for another view of the document, which starts with the caret and the place of this one.</summary>
     internal DocumentViewState Copy() => ( DocumentViewState ) MemberwiseClone();
+
+    /// <summary>Goes on with the caret, the selection and the line on the screen of a view that showed the document's Code.</summary>
+    internal void GoOnWith( DocumentViewState code )
+    {
+        ( SelectionStart, SelectionEnd, Selection, Position ) = ( code.SelectionStart, code.SelectionEnd, code.Selection, code.Position );
+        ( CodeReading, SourceHorizontalOffset ) = ( code.CodeReading, code.SourceHorizontalOffset );
+        // Code counts the share of a line above the screen and Design the share of a paragraph, so the pane begins with the whole line.
+        Reading = DesignReading = code.CodeReading is { } place ? place with
+        {
+            Fraction = 0
+        } : code.Reading;
+        if ( Editor == EditorView.Split )
+        {
+            ActiveSubview = EditorView.Code;
+        }
+    }
 }
 
 /// <summary>Independent axes: changing a renderer must not change mode, scope or content.</summary>
@@ -339,14 +355,34 @@ public sealed partial class WorkspaceState
     /// <summary>Where the window of the last floating document stood, so that the next one opens there (#623).</summary>
     public FloatingToolBounds? FloatingDocumentBounds { get; set; }
 
-    /// <summary>Shows a document in its own window, which takes the place of the window that floats now or floated last.</summary>
+    /// <summary>
+    /// Shows a document in its own window, which starts with the caret and the place of the pane and opens where the last such window stood. The document that floated until now returns to
+    /// the pane.
+    /// </summary>
     public void Float( BookSide side, string path )
     {
+        Redock();
         Unsplit( side, path );
         FloatingDocument = new( side, path )
         {
-            Bounds = FloatingDocumentBounds
+            Bounds = FloatingDocumentBounds,
+            View = ViewFor( side, path ).Copy()
         };
+    }
+
+    /// <summary>Returns the floating document to the pane, which goes on where its window was left.</summary>
+    public void Redock()
+    {
+        if ( FloatingDocument is not { } floating )
+            return;
+        ViewFor( floating.Side, floating.Path ).GoOnWith( floating.View );
+        foreach ( var resources in new[] { ReadingResources, CodeReadingResources, DesignReadingResources } )
+        {
+            resources[ floating.Side ] = floating.Path;
+        }
+
+        FloatingDocumentBounds = floating.Bounds;
+        FloatingDocument = null;
     }
 
     public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
@@ -412,4 +448,7 @@ public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSpli
 public sealed record FloatingDocumentView( BookSide Side, string Path )
 {
     public FloatingToolBounds? Bounds { get; init; }
+
+    /// <summary>The caret, the selection and the place of the window's view.</summary>
+    public DocumentViewState View { get; init; } = new();
 }

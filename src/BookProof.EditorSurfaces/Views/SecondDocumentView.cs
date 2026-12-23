@@ -53,6 +53,8 @@ internal sealed class SecondDocumentView : IDisposable
 
     public SourceBuffer Buffer { get; }
 
+    public EditorView Shown => _split.View;
+
     public Control Content { get; }
 
     public NativeCodeEditor? Code { get; private set; }
@@ -63,9 +65,6 @@ internal sealed class SecondDocumentView : IDisposable
 
     /// <summary>The same choice links the halves of the pane's own Split.</summary>
     private bool Linked => _host.Session.Workspace.IsSplitScrollLinked( Buffer.Side );
-
-    /// <summary>Whether the keyboard works in this view, so that a new one in its place takes it over.</summary>
-    public bool HasFocus => Content.IsKeyboardFocusWithin;
 
     public void Focus()
     {
@@ -82,6 +81,9 @@ internal sealed class SecondDocumentView : IDisposable
     /// <summary>Remembers the caret, the selection and the place of this view in its split.</summary>
     public void Capture()
     {
+        // The draft of a renamed document or of a project that was closed has no place to remember.
+        if ( !ReferenceEquals( _host.Session.FindBuffer( Buffer.Side, Buffer.Path ), Buffer ) )
+            return;
         if ( Code is { Bounds.Height: > 0 } code )
         {
             _host.Linked.CapturePlace( Buffer, code, Place );

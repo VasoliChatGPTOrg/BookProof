@@ -374,13 +374,21 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         () => Events.Start( () => OpenDocumentTabAsync( location ) ) );
 
     /// <summary>
-    /// The header of a document's own window drags the document back to the strip (#623): its tab then stands where it was dropped, and the document returns to the pane. While two books are compared the strip has
-    /// no tab for the document, so only its window closes.
+    /// The name of a document in its own window, which drags the document back to the strip (#623): its tab then stands where it was dropped, and the document returns to the pane. While two books
+    /// are compared the strip has no tab for the document, so only its window closes.
     /// </summary>
-    public void AttachRedockDrag( Control handle, DocumentLocation location, Func<Visual?> window, Func<Task> redock )
+    public Control RedockHandle( DocumentLocation location, Func<Visual?> window, Func<Task> redock )
     {
+        // Without a background only the letters of the name would take the pointer.
+        Border handle = new()
+        {
+            Background = Brushes.Transparent,
+            Cursor = new( StandardCursorType.SizeAll ),
+            Child = Row( Glyph( "document" ), Text( location.Path, StudioClasses.Strong ) )
+        };
+        Describe( handle, location.Path, DocumentSurfacesText.DragToRedock );
         AttachDrag( handle, Tab, RedockAsync, window: window );
-        return;
+        return handle;
 
         TabItem? Tab() => DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( tab => location.Equals( tab.Tag ) );
 

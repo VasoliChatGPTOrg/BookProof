@@ -185,10 +185,13 @@ public sealed class BookPaneViews
         return block is not null;
     }
 
+    /// <summary>The height in the text of an editor at which the line of a source offset has the given share above it.</summary>
+    public static double CodeLineTop( TextEditor editor, int offset, double fraction ) =>
+        ( editor.Document.GetLineByOffset( offset ).LineNumber - 1 + fraction ) * editor.TextArea.TextView.DefaultLineHeight;
+
     public void ScrollCodeLine( TextEditor editor, int offset, double fraction, double? horizontal = null )
     {
-        var line = editor.Document.GetLineByOffset( offset ).LineNumber;
-        var y = ( line - 1 + fraction ) * editor.TextArea.TextView.DefaultLineHeight;
+        var y = CodeLineTop( editor, offset, fraction );
         if ( CodeScroll is not { Content: Control surface } scroll )
         {
             ScrollNativeCode( editor, horizontal, y );

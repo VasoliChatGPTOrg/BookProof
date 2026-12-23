@@ -74,29 +74,45 @@ public sealed class SplitSurface( ISplitSurfaceHost host, DesignSurface designVi
         {
             Content = designView.Render( buffers, split: true )
         };
-        var validity = new TextBlock
-        {
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { StudioClasses.PreviewState }
-        };
-        var design = new Grid
-        {
-            RowDefinitions = new( "Auto,*" )
-        };
-        design.Children.Add( validity );
-        Place( design, preview, 1 );
+        var validity = ValidityNote();
         UpdateSplitPreviewStatus( buffers, preview, validity );
         AttachSplitPreviewRefresh( buffers, preview, validity );
-        return Arrange( buffers, code, design );
+        return Arrange( buffers, code, Preview( preview, validity ) );
+    }
+
+    internal static TextBlock ValidityNote() => new()
+    {
+        TextWrapping = TextWrapping.Wrap,
+        Classes = { StudioClasses.PreviewState }
+    };
+
+    /// <summary>A Design preview with the note about its draft above it.</summary>
+    internal static Grid Preview( ContentControl preview, TextBlock validity )
+    {
+        var design = new Grid
+        {
+            RowDefinitions = new( "Auto,*" ),
+            Children = { validity }
+        };
+        Place( design, preview, 1 );
+        return design;
+    }
+
+    /// <summary>Names the invalid drafts of a preview, or says that it is behind its draft.</summary>
+    internal static void ShowValidity( TextBlock validity, SourceBuffer[] buffers, bool stale )
+    {
+        var invalid = buffers.Where( b => b.Error is not null ).ToArray();
+        validity.Text = invalid.Length > 0 ? ControlsText.Format( DocumentSurfacesText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) )
+            : stale ? DocumentSurfacesText.UpdatingDesignPreview : "";
+        validity.IsVisible = invalid.Length > 0 || stale;
+        var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + DocumentSurfacesText.InvalidDraftDesignHelp : validity.Text;
+        Describe( validity, validity.Text, help );
     }
 
     /// <summary>Names invalid or stale drafts above the Design preview and keeps their paragraphs read-only.</summary>
     private void UpdateSplitPreviewStatus( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
     {
-        var invalid = buffers.Where( b => b.Error is not null ).ToArray();
-        var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
-        validity.Text = invalid.Length > 0 ? ControlsText.Format( DocumentSurfacesText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? DocumentSurfacesText.UpdatingDesignPreview : "";
-        validity.IsVisible = invalid.Length > 0 || stale;
+        ShowValidity( validity, buffers, buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) ) );
         var disabledPaths = buffers
             .Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
             .Select( buffer => buffer.Path )
@@ -108,9 +124,6 @@ public sealed class SplitSurface( ISplitSurfaceHost host, DesignSurface designVi
                 paragraph.Editor.IsReadOnly = true;
             }
         }
-
-        var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + DocumentSurfacesText.InvalidDraftDesignHelp : validity.Text;
-        Describe( validity, validity.Text, help );
     }
 
     /// <summary>Rebuilds the Design preview after the draft preview delay whenever a draft changes outside Design.</summary>

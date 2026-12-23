@@ -5,12 +5,14 @@ namespace Vipl.BookProof.App.Workspace;
 /// <summary>
 /// A document floated into its own window (#579), owned by the workspace. The window shows a view of the document's one draft and
 /// history, as the second view of a split does (#583). Its bounds are saved with the workspace and kept within the current monitors'
-/// work areas; on single-view platforms the window is an in-app panel.
+/// work areas; on single-view platforms the window is an in-app panel. Its caret and its place are those of the pane when it opens and
+/// go back to the pane with the document (#623).
 /// </summary>
 internal sealed class FloatingDocument( Window owner,
     Func<WorkspaceState> state,
+    Func<LinkedEditors> linked,
     Func<SourceBuffer, Action<Action>, NativeCodeEditor> createView,
-    Func<string, Control> header,
+    Func<DocumentLocation, Control> header,
     Action redock )
 {
     /// <summary>The window while it is open, tagged with the document it shows.</summary>
@@ -33,11 +35,11 @@ internal sealed class FloatingDocument( Window owner,
 
         if ( floating is null || state().Mode != WorkMode.Edit || buffers is not [ var buffer ] || floating.Side != buffer.Side || floating.Path != buffer.Path )
             return false;
-        Open( buffer, floating.Bounds );
+        Open( buffer, floating );
         return true;
     }
 
-    private void Open( SourceBuffer buffer, FloatingToolBounds? bounds )
+    private void Open( SourceBuffer buffer, FloatingDocumentView floating )
     {
         if ( Window is { Tag: DocumentLocation shown } open && shown.Side == buffer.Side && shown.Path == buffer.Path )
         {
@@ -48,16 +50,17 @@ internal sealed class FloatingDocument( Window owner,
         Close();
         List<Action> release = [];
         var view = createView( buffer, release.Add );
-        FloatingToolWindow window = new( owner, buffer.Path, header( buffer.Path ), view )
+        DocumentLocation location = new( buffer.Side, buffer.Path );
+        FloatingToolWindow window = new( owner, buffer.Path, header( location ), view )
         {
-            Tag = new DocumentLocation( buffer.Side, buffer.Path )
+            Tag = location
         };
-        window.Place( bounds );
+        window.Place( floating.Bounds );
         window.Closing += ( _, _ ) =>
         {
             if ( ReferenceEquals( Window, window ) )
             {
-                CaptureBounds();
+                Capture();
             }
         };
         window.Closed += ( _, _ ) =>
@@ -77,6 +80,9 @@ internal sealed class FloatingDocument( Window owner,
         Window = window;
         View = view;
         window.ShowTool();
+        window.UpdateLayout();
+        linked().RestorePlace( buffer, view, floating.View, DocumentViewport.PlaceIn( floating.View, EditorView.Code ) );
+        view.TextArea.Focus();
     }
 
     internal void Close()
@@ -87,15 +93,19 @@ internal sealed class FloatingDocument( Window owner,
         window?.Close();
     }
 
-    /// <summary>Records where the window stands, as the workspace is captured for saving and as the window closes.</summary>
-    internal void CaptureBounds()
+    /// <summary>Records where the window stands and what it shows, as the workspace is captured for saving and as the window closes.</summary>
+    internal void Capture()
     {
-        if ( Window is { } window && state().FloatingDocument is { } floating )
+        if ( Window is not { Tag: DocumentLocation shown } window || View is not { } view || state().FloatingDocument is not { } floating )
+            return;
+        state().FloatingDocument = floating with
         {
-            state().FloatingDocument = floating with
-            {
-                Bounds = window.CaptureBounds()
-            };
-        }
+            Bounds = window.CaptureBounds()
+        };
+        if ( linked().Session.FindBuffer( shown.Side, shown.Path ) is not { } buffer )
+            return;
+        linked().CapturePlace( buffer, view, floating.View );
+        floating.View.Reading = floating.View.CodeReading;
+        floating.View.ActiveSubview = EditorView.Code;
     }
 }

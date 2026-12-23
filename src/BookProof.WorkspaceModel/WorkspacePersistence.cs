@@ -220,7 +220,8 @@ public sealed partial class WorkspaceState
         {
             FloatingDocument = floating with
             {
-                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds )
+                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds ),
+                View = floating.View is { } view ? RestoreDocumentView( view, side, book, floatingPath ) : new()
             };
         }
     }
