@@ -201,6 +201,9 @@
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVIDIRANI EPUB</value>
   </data>
+  <data name="SaveFileTitle" xml:space="preserve">
+    <value>Sačuvaj kao</value>
+  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Sačuvaj projekat, pa zatvori</value>
   </data>

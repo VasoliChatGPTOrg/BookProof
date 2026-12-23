@@ -28,6 +28,7 @@ public sealed partial class StudioWindow
     private SessionViews SessionViews => field ??= new( () => _observation );
 
     private readonly InputGate _inputGate = new();
+    private Control? _keyboardBeside;
 
     private static readonly FileCommandRules FileRules = new();
     private readonly FileWriteState _fileWrites = new();
@@ -91,19 +92,32 @@ public sealed partial class StudioWindow
         ProblemNavigation.RegisterAudit( _commandRouter, _sourceEdits.RunAsync, RevisionUnavailable );
     }
 
-    private void UpdateFileCommands()
+    /// <summary>
+    /// The floating windows wait while the workspace does. What is typed into one of them would miss the save that is running, and the next save
+    /// joins that one. The control that had the keyboard there has it again afterwards (#63).
+    /// </summary>
+    private void UpdateFloatingInput()
     {
-        if ( ToolDock is not null )
+        var waiting = FileWriteInProgress || _inputGate.IsLocked;
+        if ( waiting )
         {
-            foreach ( var id in ToolDock.PaneIds )
-            {
-                if ( ToolDock.FloatingWindow( id ) is { } window )
-                {
-                    window.IsEnabled = !FileWriteInProgress && !_inputGate.IsLocked;
-                }
-            }
+            _keyboardBeside ??= App.KeyboardBeside( this );
         }
 
+        foreach ( var window in ( ToolDock?.PaneIds ?? [] ).Select( id => ToolDock!.FloatingWindow( id ) ).Append( FloatingDocumentWindow ) )
+        {
+            window?.IsEnabled = !waiting;
+        }
+
+        if ( waiting || _keyboardBeside is not { } control )
+            return;
+        _keyboardBeside = null;
+        App.ReturnKeyboard( control );
+    }
+
+    private void UpdateFileCommands()
+    {
+        UpdateFloatingInput();
         Views.UpdateHeaders( Session, PdfFocused );
         TabActions.UpdateDocumentTabStates();
         UpdateZoomStatus();
@@ -122,10 +136,10 @@ public sealed partial class StudioWindow
         _liveProjectPath, Session.Project.CompatibilitySourcePath
     ];
 
-    /// <summary>Returns focus to the editor that was active before the write and performs a close that waited for it.</summary>
+    /// <summary>Returns focus to the editor that was active before the write, unless a floating window has it, and performs a close that waited for it.</summary>
     private void ResumeAfterFileWrite()
     {
-        if ( !_closed && !State.PdfFocused && ActiveCode is { } editor )
+        if ( !_closed && !State.PdfFocused && App.KeyboardBeside( this ) is null && ActiveCode is { } editor )
         {
             editor.TextArea.Focus();
         }
