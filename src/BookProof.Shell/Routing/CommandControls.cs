@@ -1,5 +1,6 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell.Routing;
 
@@ -12,6 +13,18 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
     Action<string> execute,
     Action<Action> onRetire )
 {
+    private readonly SuppressionScope _keeping = new();
+
+    /// <summary>
+    /// Makes controls that stay while the views of the documents are built again, such as those of a ribbon tab or of the clean screen. Everything else that is
+    /// made in an open window belongs to its views, and its commands forget it together with them.
+    /// </summary>
+    public T Keep<T>( Func<T> create )
+    {
+        using var keeping = _keeping.Enter();
+        return create();
+    }
+
     public Button Create( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {
         var command = definition( id );
@@ -58,7 +71,10 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
         if ( !attached() )
             return;
         CommandPlacements.Attach( id, control, execute );
-        onRetire( () => placements[ id ].Remove( control ) );
+        if ( !_keeping.Suppressed )
+        {
+            onRetire( () => placements[ id ].Remove( control ) );
+        }
     }
 
     public static string Tip( CommandDefinition? command, string label ) => command?.Shortcut?.ToString() is { Length: > 0 } shortcut
