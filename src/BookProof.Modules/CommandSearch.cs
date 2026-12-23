@@ -1,3 +1,5 @@
+using Vipl.BookProof.Modules.Localization;
+
 namespace Vipl.BookProof.Modules;
 
 /// <summary>Localized command information used by the palette, including dynamic commands.</summary>
@@ -31,11 +33,12 @@ public static class CommandSearch
         var terms = words
             .Select( text => new Term( text, new( text.Where( char.IsLetterOrDigit ).ToArray() ) ) )
             .ToArray();
+        var captions = InterfaceOrder.Captions;
         return commands
             .Where( command => Matches( command, terms ) )
             .OrderByDescending( command => command.Title.StartsWith( prefix, StringComparison.OrdinalIgnoreCase ) )
-            .ThenBy( command => command.Category, StringComparer.Ordinal )
-            .ThenBy( command => command.Title, StringComparer.Ordinal )
+            .ThenBy( command => command.Category, captions )
+            .ThenBy( command => command.Title, captions )
             .Take( MaximumResults );
     }
 
