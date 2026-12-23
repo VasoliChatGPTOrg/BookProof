@@ -40,13 +40,14 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
 
     private WorkspaceState State => Session.Workspace;
 
-    public bool UsesCode => State.Editor == EditorView.Code ||
-        State is { Editor: EditorView.Split, ActivePath: { } path } && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
+    /// <summary>Whether the reader works in the Code of the active source, in its pane or beside it (#623).</summary>
+    public bool UsesCode => State.Editor == EditorView.Code || State.ActivePath is { } path &&
+        ( State.ViewBeside( State.ActiveSide, path ) is not null || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code );
 
     /// <summary>Keep the direction of the semantic selection and the ordered offsets the Code view restores.</summary>
     public ParagraphSelection? SetResult( SourceBuffer buffer, SourceStructureResult result, Func<SourceBuffer, int, DocumentLocation> locate )
     {
-        var view = State.ViewFor( buffer.Side, buffer.Path );
+        var view = State.ViewInUse( buffer.Side, buffer.Path );
         view.Selection = new( locate( buffer, result.Anchor ), locate( buffer, result.Active ) );
         view.Position = view.Selection.Active;
         view.SelectionStart = Math.Min( result.Anchor, result.Active );

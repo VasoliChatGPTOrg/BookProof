@@ -33,7 +33,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
         if ( host.Session.ActiveBuffer is not { } buffer )
             return null;
         if ( host.UsesCode )
-            return views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0 ? editor : null;
+            return views.CodeInUse( host.Session.Workspace, buffer ) is { SelectionLength: > 0 } editor ? editor : null;
         if ( host.Session.Workspace.ViewFor( buffer.Side, buffer.Path ).Selection?.Active.BlockIndex is not { } index
             || !views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var block ) || block is not EditableDesignParagraph paragraph )
             return null;
@@ -128,7 +128,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
         {
             var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
                 args is { Key: Key.Insert, KeyModifiers: KeyModifiers.Shift };
-            if ( !paste || host.UsesCode || views[ host.Session.Workspace.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
+            if ( !paste || host.UsesCode || !views[ host.Session.Workspace.ActiveSide ].HasKeyboard )
                 return;
             args.Handled = true;
             await host.ExecuteAsync( "paste" );

@@ -15,9 +15,17 @@ public sealed partial class StudioWindow
 
         public bool ClicksRead => Window.WordClick is not null || Window.ActiveInkMode is not null;
 
-        public void CaptureCompanion() => Window.PdfPages.CapturePdfReading();
+        public void CaptureCompanion()
+        {
+            Window.SplitPresenter.Capture();
+            Window.PdfPages.CapturePdfReading();
+        }
 
-        public void RestoreCompanion() => Window.PdfPages.RestorePdfReading();
+        public void RestoreCompanion()
+        {
+            Window.SplitPresenter.Restore();
+            Window.PdfPages.RestorePdfReading();
+        }
 
         public void SelectParagraph( SourceBuffer buffer, int index ) => Window.SelectParagraph( buffer, index );
 

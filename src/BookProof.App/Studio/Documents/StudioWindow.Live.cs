@@ -137,6 +137,8 @@ public sealed partial class StudioWindow
             return;
         Panes.LivePane( side );
         UpdateLayout();
+        SplitPresenter.Restore();
+        UpdateLayout();
     }
 
     private void CleanupLiveViews()

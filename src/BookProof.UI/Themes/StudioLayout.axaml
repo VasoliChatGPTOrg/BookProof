@@ -68,8 +68,6 @@
       <Thickness x:Key="Studio.Layout.Panel.SurfaceBorder">1</Thickness>
       <!-- Panels are flat regions divided by their borders and splitters, as in the V8.2 design. -->
       <CornerRadius x:Key="Studio.Layout.Panel.SurfaceRadius">0</CornerRadius>
-      <x:Double x:Key="Studio.Layout.Paper.OuterInset">8</x:Double>
-      <x:Double x:Key="Studio.Layout.Paper.ParagraphGap">12</x:Double>
       <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,5</Thickness>
       <x:Double x:Key="Studio.Layout.SourcePane.EmptyGap">12</x:Double>
       <!-- A secondary ribbon command is a fixed square; two of them and the stack gap fill a primary command's height. -->
