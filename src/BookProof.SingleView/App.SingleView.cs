@@ -50,4 +50,9 @@ public partial class App
     internal static readonly Action<Window, Window> ReplaceMainWindow = static ( _, _ ) =>
     {
     };
+
+    /// <summary>The host fits every window into the view, so the limits that the desktop application takes from its screen are discarded here.</summary>
+    internal static readonly Action<Window, Window> KeepOnScreen = static ( _, _ ) =>
+    {
+    };
 }

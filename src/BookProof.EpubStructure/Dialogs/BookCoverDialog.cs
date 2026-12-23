@@ -11,6 +11,7 @@ public sealed class BookCoverDialog : DialogView
     public BookCoverDialog( BookCoverState state )
     {
         Title = EpubStructureText.RibbonBookCover;
+        Classes.Add( StudioClasses.FileNameDialog );
         var options = state.Candidates.Select( path => new DialogOption<string>( path, path ) ).ToArray();
         var images = Forms.ChoiceField( "BookCoverImage", options, state.Path ?? state.Candidates.FirstOrDefault() ?? "", EpubStructureText.BookCoverImage );
         var apply = Forms.PrimaryButton( EpubStructureText.UseAsCover, () => images.SelectedItem is DialogOption<string> option ? new BookCoverChoice( option.Value, false ) : null );

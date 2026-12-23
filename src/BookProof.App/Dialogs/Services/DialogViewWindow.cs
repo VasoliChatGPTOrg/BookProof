@@ -34,6 +34,7 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
     internal static async Task<T> ShowAsync<T>( Window owner, DialogView view )
     {
         using DialogViewWindow dialog = new( view );
+        App.KeepOnScreen( dialog, owner );
         return await dialog.ShowDialog<T>( owner );
     }
 

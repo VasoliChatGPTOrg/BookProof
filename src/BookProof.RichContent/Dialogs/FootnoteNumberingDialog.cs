@@ -9,6 +9,8 @@ public sealed class FootnoteNumberingDialog : DialogView
     public FootnoteNumberingDialog( Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )
     {
         Title = RichContentText.RibbonRenumberFootnotes;
+        SizeToContent = SizeToContent.Height;
+        Classes.Add( StudioClasses.FootnoteDialog );
         var excluded = new HashSet<string>( StringComparer.Ordinal );
         var summary = Forms.Register( "FootnoteNumberingSummary", WrappedText( string.Empty ) );
         var apply = Forms.PrimaryButton( RichContentText.RenumberFootnotesAction, () => excluded.ToImmutableHashSet( StringComparer.Ordinal ) );

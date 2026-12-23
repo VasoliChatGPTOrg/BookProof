@@ -18,6 +18,7 @@ public sealed class RecoveryDialog : DialogView
     public RecoveryDialog( IReadOnlyList<RecoveryVersion> versions )
     {
         CanResize = true;
+        Classes.Add( StudioClasses.RecoveryDialog );
         Title = ShellText.RecoverUnsavedWork;
         SizeToContent = SizeToContent.Height;
         var list = Forms.Register( "StudioRecoveryVersions",

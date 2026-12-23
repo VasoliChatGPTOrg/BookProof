@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Vipl.BookProof.EpubNavigation;
 using Path = Avalonia.Controls.Shapes.Path;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -213,6 +214,9 @@ public sealed partial class ShellChecks
     public void SourceInsertionAndPreviewDialogsShareDialogShell()
     {
         const string shellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
+        ImmutableArray<PageListEntry> pages = [ .. Enumerable.Range( 1, 40 ).Select( page => new PageListEntry( $"{page}", $"chapter{page / 8 + 1:00}.xhtml#page-{page}" ) ) ];
+        ImmutableArray<ManifestItem> items = [ .. Enumerable.Range( 1, 20 ).Select( item => new ManifestItem( $"chapter-{item}", $"text/chapter{item:00}.xhtml", null, "application/xhtml+xml", item == 1 ? "nav" : "" ) ) ];
+        ImmutableArray<FootnoteLabel> notes = [ .. Enumerable.Range( 1, 12 ).Select( note => new FootnoteLabel( $"note-{note}", $"chapter{note:00}.xhtml", $"[{note + 1}]", $"[{note}]", 1 ) ) ];
         var owner = OpenStudio();
         ( string Role, Func<Window> Create )[] cases = [
             ( "tag", () => new DialogViewWindow( new SourceTagDialog( true ) ) ),
@@ -226,7 +230,13 @@ public sealed partial class ShellChecks
             ( "validation profile", () => new DialogViewWindow( new ValidationProfileDialog( new() ) ) ),
             ( "clean HTML", () => new DialogViewWindow( new SourceCleanupDialog( shellSource ) ) ),
             ( "typography", () => new DialogViewWindow( new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ) ),
-            ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) )
+            ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) ),
+            // #63: these five had no size of their own.
+            ( "page list", () => new DialogViewWindow( new PageListDialog( new( pages, pages, entries => [ .. entries.Select( entry => new PageListRow( entry, null ) ) ] ) ) ) ),
+            ( "manifest", () => new DialogViewWindow( new ManifestDialog( new( "", items ) ) ) ),
+            ( "book cover", () => new DialogViewWindow( new BookCoverDialog( new( "images/cover.jpg", [ "images/cover.jpg", "images/title-page-of-the-first-edition.png" ] ) ) ) ),
+            ( "footnote numbering", () => new DialogViewWindow( new FootnoteNumberingDialog( _ => new( notes ) ) ) ),
+            ( "move elements", () => new DialogViewWindow( new MoveElementsDialog( new( ( _, _ ) => throw new InvalidOperationException() ) ) ) )
         ];
 
         foreach ( var ( role, create ) in cases )
@@ -270,6 +280,8 @@ public sealed partial class ShellChecks
             Dispatcher.UIThread.RunJobs();
             var ( actions, buttons ) = ShellActions( dialog );
             Assert.True( actions.HorizontalAlignment == HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
+            // #63: the recovery dialog took three quarters of the screen, the width that a system gives to a window without one.
+            Assert.True( dialog.SizeToContent.HasFlag( SizeToContent.Width ) || !double.IsNaN( dialog.Width ), dialog.Title + " has no width of its own." );
             return ( dialog, buttons );
         }
     }
