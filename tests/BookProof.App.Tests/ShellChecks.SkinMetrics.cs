@@ -172,7 +172,7 @@ public sealed partial class ShellChecks
         var offset = source.IndexOf( "Text", StringComparison.Ordinal );
 
         var language = Open( new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) ) );
-        Assert.True( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
+        Assert.True( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<WrapPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
         var view = Open( new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) ) );
         var viewFields = Classed<StackPanel>( view, "studio-dialog-form" );
         Assert.True( viewFields.Spacing == StudioLayout.Number( "Dialog.FormGap" ) && Classed<ScrollViewer>( view, "studio-dialog-scroll" ).Padding == Inset( "Dialog.ScrollInset" ) );

@@ -119,7 +119,9 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
             Classes = { StudioClasses.DialogPanel }
         };
         top.Children.AddRange( heading );
-        var actions = Row( buttons );
+        // The buttons stand at the right edge and take more lines where the dialog is too narrow for them (#573).
+        var actions = WrappingRow( buttons );
+        actions.ItemsAlignment = WrapPanelItemsAlignment.End;
         actions.Classes.Add( StudioClasses.DialogActions );
         actions.Classes.Add( StudioClasses.DialogShellActions );
         var shell = new DockPanel
@@ -127,14 +129,9 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
             Classes = { StudioClasses.DialogPanel }
         };
         shell.Children.Add( Docked( actions, Dock.Bottom ) );
-        // A dialog whose fields name themselves has no heading section and no gap for one.
-        if ( top.Children.Count > 0 && body is not null )
-        {
-            shell.Children.Add( Docked( top, Dock.Top ) );
-        }
-
-        // Without a body the heading is the content and fills the space above the actions.
-        shell.Children.Add( body ?? top );
+        // A dialog whose fields name themselves has no heading section and no gap for one. Without a body the heading is the content and fills the
+        // space above the actions.
+        shell.Children.Add( body is null ? top : top.Children.Count == 0 ? body : new DialogSections( top, body ) );
         return shell;
     }
 
@@ -164,18 +161,8 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     /// </summary>
     public static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
     {
-        var grid = new Grid
-        {
-            ColumnDefinitions = StudioLayout.Columns( columns ),
-            RowDefinitions = new( "Auto,*" ),
-            Classes = { style }
-        };
-        for ( var column = 0; column < panes.Length; column ++ )
-        {
-            Place( grid, Text( panes[ column ].Heading, StudioClasses.Strong ), 0, column );
-            Place( grid, panes[ column ].Pane, 1, column );
-        }
-
+        var grid = new DialogPanes( columns, false, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), pane.Pane ) ) ] );
+        grid.Classes.Add( style );
         return grid;
     }
 
