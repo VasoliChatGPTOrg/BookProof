@@ -55,8 +55,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
 - **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
   opens at another control.
-- **Permanent checks.** `EveryOfferedCommandRuns` runs all offered commands. `scripts/native-desktop.cjs` drives the desktop program: 19 of 19 with Openbox
-  at 100 and 200 %, 18 of 19 with Metacity (a limit of Avalonia's GTK dialog, see [PLATFORMS](PLATFORMS.md)).
+- **Permanent checks.** `EveryOfferedCommandRuns` runs all offered commands. `scripts/native-desktop.cjs` drives the desktop program: 22 of 22 with Openbox
+  at 100 and 200 %, 21 of 22 with Metacity (a limit of Avalonia's GTK dialog, see [PLATFORMS](PLATFORMS.md)).
 - **Limits.** The Windows and macOS parts of the script have run only against stand-ins for the functions of these systems (the real `native-desktop.ps1` under
   PowerShell 7.5, and the JavaScript for System Events in Node). Codex adds them to `build.yml`. No signed bundle was available for the place of the crash
   reports on macOS.

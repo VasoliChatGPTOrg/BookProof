@@ -80,7 +80,9 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   an empty profile, drives it with the keyboard and asks the system about its windows:
   the main window on the screen, a floated panel and document, the open and save
   dialogs of the system, which window has the keyboard after each of them, and the
-  content of the saved project. It refuses a Windows profile that already exists and
+  content of the saved project. Then it kills the program with a text that nobody
+  saved. The next start must offer that text, and a save must bring it into the
+  project. It refuses a Windows profile that already exists and
   ends only its own program. Linux needs `xdotool`, `wmctrl` and a window manager.
   The checks pass on Linux with Openbox. Windows and macOS have the same steps. Their
   parts have run against stand-ins for PowerShell's and System Events' functions, not
@@ -103,7 +105,7 @@ available the key lasts until BookProof closes and the dialog says so.
 
 | Platform | Store | Mechanism | Runtime evidence |
 |---|---|---|---|
-| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet, because no test job runs there |
+| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Windows x64 packaging requires one passing native round trip |
 | macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | The round trip below runs in the macOS job of the package. macOS may ask to allow access; a refusal is reported |
 | Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | The round trip below passed with GNOME Keyring 46.1 and `secret-tool` 0.21.4. Available only when `secret-tool` is in `/usr/bin`, `/bin` or `/usr/local/bin` and a Secret Service answers on the session bus |
 | Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
@@ -122,7 +124,9 @@ refuses to give it is reported and nothing is sent.
 **Round trip through the real store (#687).** `DesktopStoreSuite.StoreOfThisSystem` asks the store that
 `PlatformCredentialStores.Create()` chooses to keep, replace and remove a secret, reads it with a second store as after a
 restart, and checks that another account keeps its own. It works under two accounts with random names and removes both.
-A system without a store skips it and names the reason. In the test jobs on Linux that is `SecretServiceMissing`, because
+The test checks which provider the factory selected on each desktop platform before it checks availability.
+Selecting a session-only fallback fails the test. Windows and macOS call their native stores directly and a refusal
+fails the round trip. A missing Secret Service can skip the Linux module check with `SecretServiceMissing` because
 no keyring is installed in the module job. The Linux x64 packaging job runs the same check on a private D-Bus session
 with an isolated GNOME Keyring and requires one passing result before publishing the executable.
 On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private

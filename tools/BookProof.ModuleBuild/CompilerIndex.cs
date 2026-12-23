@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using Microsoft.CodeAnalysis;
@@ -23,9 +24,9 @@ internal sealed partial class PackageStore
 // #703. Replay only the front end, with inputs captured from the real MSBuild invocation. No restore or emit.
 internal static class CompilerIndex
 {
-    // #703. The catalog generator reads only local RESX and compiler metadata. Both inputs and
-    // the generated sources are hashed below. A different generator or a missing output is not covered.
-    internal static bool OnlyCatalogs( string project, string generated, IEnumerable<string> inputs, string[] outputs )
+    // #703. Both the compiler inputs and the generated source bytes enter the context hash.
+    // Only the SDK regex generator can accompany the exact set of local catalog accessors.
+    internal static bool CatalogOutputs( string project, string generated, IEnumerable<string> inputs, string[] outputs, IEnumerable<string> analyzers )
     {
         const string generator = "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator";
         var expected = new HashSet<string>( StringComparer.Ordinal );
@@ -38,7 +39,23 @@ internal static class CompilerIndex
 
             expected.Add( Path.Combine( generated, "BookProof.Generators", generator, Path.GetFileNameWithoutExtension( path ) + ".g.cs" ) );
         }
-        return expected.Count > 0 && expected.SetEquals( outputs );
+        if ( expected.Count == 0 )
+        {
+            return false;
+        }
+        if ( outputs.Length == expected.Count + 1 )
+        {
+            const string assembly = "System.Text.RegularExpressions.Generator";
+            var pack = Path.GetFullPath( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "packs",
+                "Microsoft.NETCore.App.Ref", Environment.Version.ToString(), "analyzers", "dotnet", "cs" ) );
+            var providers = analyzers.Where( file => Path.GetFileName( file ) == assembly + ".dll" );
+            if ( !providers.SequenceEqual( [ Path.Combine( pack, assembly + ".dll" ) ] ) )
+            {
+                return false;
+            }
+            expected.Add( Path.Combine( generated, assembly, assembly + ".RegexGenerator", "RegexGenerator.g.cs" ) );
+        }
+        return expected.SetEquals( outputs );
     }
 
     internal static SymbolIndex Read( string project, string directory, IReadOnlyDictionary<string, ReferenceProof> references, string revision,
@@ -70,7 +87,8 @@ internal static class CompilerIndex
         }
         var generated = Path.Combine( directory, "generated" );
         var files = Directory.Exists( generated ) ? Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories ) : [];
-        var catalogs = hasCatalogGenerator && OnlyCatalogs( project, generated, arguments.AdditionalFiles.Select( file => file.Path ), files );
+        var catalogs = hasCatalogGenerator && CatalogOutputs( project, generated, arguments.AdditionalFiles.Select( file => file.Path ), files,
+            arguments.AnalyzerReferences.Select( analyzer => analyzer.FilePath ) );
         if ( arguments.AdditionalFiles.Length > 0 && !catalogs || Directory.EnumerateFiles( project, "*.axaml", SearchOption.AllDirectories ).Any()
             || Directory.EnumerateFiles( project, "*.xaml", SearchOption.AllDirectories ).Any() )
         {

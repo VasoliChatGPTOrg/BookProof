@@ -7,13 +7,13 @@
 // It types into the window in front, so nobody can use the desktop meanwhile. Linux needs a running window manager, xdotool, wmctrl, xprop
 // and ImageMagick, macOS the permission to control the computer for the terminal. It ends its own program and nothing else.
 const {spawn, spawnSync} = require('node:child_process');
-const {existsSync, mkdirSync, readFileSync, rmSync} = require('node:fs');
+const {existsSync, mkdirSync, readFileSync, readdirSync, rmSync} = require('node:fs');
 const {basename, dirname, extname, join, resolve} = require('node:path');
 const {createInterface} = require('node:readline');
 const {inflateRawSync} = require('node:zlib');
 
 const LongestRunMinutes = 6;
-const Typed = '<!-- typed in the window of the document -->';
+const Words = 'typed in the window of the document', Typed = `<!-- ${Words} -->`;
 const wait = milliseconds => new Promise(done => setTimeout(done, milliseconds));
 
 function run(command, args) {
@@ -158,15 +158,20 @@ mkdirSync(profile);
 
 // The preferences and recovery copies of a person stay out of it. Linux and macOS take the folder of the user from the environment. Windows
 // does not, so a person who has used the program there gets a refusal, and what the check leaves behind is removed.
-const kept = process.platform === 'win32' ? join(process.env.LOCALAPPDATA, 'BookProof') : undefined;
-if (kept && existsSync(kept)) throw new Error('This user already has preferences of the program, which the check would change: ' + kept);
-const child = spawn(program, args, {
-  cwd: files, stdio: ['ignore', 'inherit', 'inherit'],
-  env: kept ? process.env : {...process.env, HOME: profile, CFFIXED_USER_HOME: profile, XDG_DATA_HOME: '', XDG_CONFIG_HOME: '', XDG_CACHE_HOME: ''}
-});
-let exit;
-child.on('error', error => { exit = error.message; });
-child.on('exit', (code, signal) => { exit = signal ?? code; });
+const userFolder = process.platform === 'win32' ? join(process.env.LOCALAPPDATA, 'BookProof') : undefined;
+if (userFolder && existsSync(userFolder)) throw new Error('This user already has preferences of the program, which the check would change: ' + userFolder);
+let child, exit;
+
+function start(args) {
+  exit = undefined;
+  child = spawn(program, args, {
+    cwd: files, stdio: ['ignore', 'inherit', 'inherit'],
+    env: userFolder ? process.env : {...process.env, HOME: profile, CFFIXED_USER_HOME: profile, XDG_DATA_HOME: '', XDG_CONFIG_HOME: '', XDG_CACHE_HOME: ''}
+  });
+  child.on('error', error => { exit = error.message; });
+  child.on('exit', (code, signal) => { exit = signal ?? code; });
+}
+
 const results = [];
 const windows = async () => await system.windows(child.pid);
 // The windows that the check has met and that are still open.
@@ -275,19 +280,44 @@ function saved() {
   }
 }
 
-const picture = name => system.picture(join(files, name + '.png'));
+/// The unsaved texts of the complete recovery versions, which the program keeps in the folder of the user.
+function kept() {
+  const folder = userFolder ?? profile;
+  return readdirSync(folder, {recursive: true}).filter(file => basename(file) === 'version.json').map(file => readFileSync(join(folder, dirname(file), 'drafts.json'), 'utf8'));
+}
+
+/// Takes a picture of the screen once two in a row are equal, so that none shows a window that is still being drawn.
+async function picture(name) {
+  const file = join(files, name + '.png');
+  for (let before, tries = 0; tries < 10; tries++, await wait(200)) {
+    await system.picture(file);
+    const now = readFileSync(file);
+    if (before?.equals(now)) return;
+    before = now;
+  }
+}
+
+async function mainWindow() {
+  const {id} = await until('main window', async () => (await windows()).find(window => window.title.includes('BookProof')), 90);
+  known.add(id);
+  return id;
+}
+
+async function checkPlace(id, text) {
+  const {window, screen} = await system.place(child.pid, id);
+  check([0, 1].every(edge => window[edge] >= screen[edge] && window[edge + 2] <= screen[edge + 2]), text, {window, screen});
+}
 
 async function main() {
-  const {id} = await until('main window with the demo', async () => (await windows()).find(window => window.title.includes('BookProof')), 90);
-  known.add(id);
+  start(args);
+  const id = await mainWindow();
   // A program that a script starts does not always come to the front. A person clicks on it then.
   await keyboard(id);
   const main = await settled(id, window => window.active);
   check(main.active, 'The main window has the keyboard', main);
   await wait(3000);
   await picture('1-start');
-  const {window, screen} = await system.place(child.pid, id);
-  check([0, 1].every(edge => window[edge] >= screen[edge] && window[edge + 2] <= screen[edge + 2]), 'The main window stands whole on the screen', {window, screen});
+  await checkPlace(id, 'The main window stands whole on the screen');
   if (main.owned !== undefined) check(main.inTaskbar && !main.owned, 'The main window is a window of its own in the taskbar', main);
 
   await search('Float contents panel');
@@ -365,6 +395,34 @@ async function main() {
   check(true, 'An EPUB opened through the dialog of the system replaces the book in the saved project');
   await ready();
 
+  // The program is killed with a text that nobody saved (#52, SAVE-09). The next start opens a dialog together with the main window.
+  await search('Float document');
+  await added('floating document of the opened book');
+  await system.type(Typed);
+  await until('copy of the text that nobody saved', () => kept().some(drafts => drafts.includes(Words)), 60);
+  known.clear();
+  child.kill('SIGKILL');
+  await until('end of the program', () => exit !== undefined);
+  start(args.filter(argument => argument !== '--demo'));
+  const successor = await mainWindow();
+  const offer = await added('dialog that offers the text');
+  await picture('9-recovery');
+  check(offer.title === 'Recover unsaved work' && offer.active, 'After a crash the program offers the text that nobody saved', offer);
+  await checkPlace(successor, 'The main window stands whole on the screen also when a dialog opens with it');
+  await system.key(system.enter);
+  await closed(offer);
+  const recovered = await added('floating document of the recovered book');
+  await ready();
+  // The place of a document belongs to the project, so it returns before the save. The program would ask at its end otherwise.
+  await search('Redock');
+  await closed(recovered);
+  await ready();
+  await system.key(system.save);
+  await until('recovered text in the project', () => saved().some(file => file.includes(Typed)));
+  await picture('10-recovered');
+  check(true, 'The text that nobody saved is in the project after the recovery and a save');
+  await ready();
+
   await system.key(system.quit);
   await until('end of the program', () => exit !== undefined, 30);
   check(exit === 0, 'The program ends without an error', {exit});
@@ -376,9 +434,9 @@ Promise.race([main(), limit]).catch(async error => {
   await Promise.race([Promise.resolve().then(() => picture('failure')), wait(10000)]).catch(() => {});
 }).then(async () => {
   system.end?.();
-  child.kill();
+  child?.kill();
   for (const end = Date.now() + 10000; exit === undefined && Date.now() < end; await wait(100));
-  if (kept) rmSync(kept, {recursive: true, force: true, maxRetries: 5, retryDelay: 200});
+  if (userFolder) rmSync(userFolder, {recursive: true, force: true, maxRetries: 5, retryDelay: 200});
   const passed = results.filter(Boolean).length;
   console.log(`${passed} of ${results.length} checks of the desktop passed.`);
   process.exit(passed === results.length ? 0 : 1);

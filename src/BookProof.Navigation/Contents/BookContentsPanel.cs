@@ -48,7 +48,7 @@ public sealed class BookContentsPanel
             RowDefinitions = new( "Auto,*" ),
             Children =
             {
-                Row( _contentsView, _resourcesView ), At( contents, 1 ), At( resources, 1 )
+                WrappingRow( _contentsView, _resourcesView ), At( contents, 1 ), At( resources, 1 )
             }
         };
         views.Children[ 0 ].Classes.Add( StudioClasses.BookViews );
