@@ -31,7 +31,11 @@ public sealed class MainActivity : AvaloniaMainActivity
 {
     protected override void OnCreate( Bundle? savedInstanceState )
     {
-        BookProofApp.StartupArguments = Intent?.GetBooleanExtra( "org.bookproof.app.demo", false ) == true ? [ "--demo" ] : [];
+        // The smoke check edits, exports and reopens the demo, so it always starts with it (#575).
+        BookProofApp.StartupArguments = Asked( "org.bookproof.app.smoke" ) ? [ "--demo", "--smoke" ] : Asked( "org.bookproof.app.demo" ) ? [ "--demo" ] : [];
         base.OnCreate( savedInstanceState );
+        return;
+
+        bool Asked( string extra ) => Intent?.GetBooleanExtra( extra, false ) == true;
     }
 }

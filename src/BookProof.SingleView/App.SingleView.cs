@@ -36,7 +36,13 @@ public partial class App
             host.AttachedToVisualTree -= Start;
             // The layout metrics of the form factor are in place before the workspace reads them while it is built.
             host.UpdateFormFactor();
-            CreateMainWindow( StartupArguments ).Show();
+            var window = CreateMainWindow( StartupArguments );
+            if ( StartupArguments.Contains( PackagedWorkflow.Argument ) && window is StudioWindow workspace )
+            {
+                workspace.Opened += ( _, _ ) => workspace.Events.Start( () => PackagedWorkflow.RunAsync( workspace ) );
+            }
+
+            window.Show();
         }
 
         host.AttachedToVisualTree += Start;
