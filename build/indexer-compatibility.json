@@ -1,22 +1,10 @@
 {
   "scripts/module-plan.cjs": {
-    "blob": "c65b8dfbcb156173caa51fddf4140ac629c39612",
-    "previous": "18c1e1c9af791eed03a85f25e488aee8edd4c373"
+    "blob": "8b18d26a9fa67ec9d73065077b43b484cea9dc31",
+    "previous": "1480791bd15392b69e0e9f0806b69b8b325869e5"
   },
-  "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
-    "blob": "71db1700fb98c9555fae8d340dc8832d65b3d9cc",
-    "previous": "87a97720f05e8fd79de1fd2c6bc3de1bd34a8fc4"
-  },
-  "tools/BookProof.ModuleBuild/InspectionMetadata.cs": {
-    "blob": "625e1850619963dab0b8769320aeb251639f2a86",
-    "previous": "f2ec5e097367767c422fedfa21c6ff0a70bb58e6"
-  },
-  "tools/BookProof.ModuleBuild/ReferenceProof.cs": {
-    "blob": "4daba707c5ba24d20a27f54eaca8d3690e864b98",
-    "previous": "4daba707c5ba24d20a27f54eaca8d3690e864b98"
-  },
-  "tools/BookProof.ModuleBuild/SymbolIndex.cs": {
-    "blob": "b803da3b4ac9df47da39da9c374d28d8ec54eed5",
-    "previous": "7ea254f83351abf73bc6702e07f51b26c3cc2040"
+  "scripts/semantic-impact.cjs": {
+    "blob": "7f384b57ede14ad9632d2ccbb79e21e97bed5f36",
+    "previous": "7b67c4e04d626a67293b8de2e3a24162b6034dcd"
   }
 }

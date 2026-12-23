@@ -138,23 +138,15 @@ function plan(registry, files) {
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 
-// #703. The indexer moved without changing any compiler, inspection or test policy.
-// Keep one compatibility group for these exact, reviewed tool versions. A new edit
-// to any member, a mode change or an extra file must still invalidate the cache.
+// #703. The additional archive identity is optional metadata for future decisions. It does
+// not change any completed package, mandatory check or source fingerprint. An old receipt
+// without the reference set still falls back to fresh work. Match the reviewed pair only.
 function policyInputs(files, policy) {
-  if (!policy) return files;
-  const result = {...files};
-  for (const [current, prior] of Object.entries(policy)) {
-    if (!(current === 'scripts/module-plan.cjs' ||
-        /^tools\/BookProof\.ModuleBuild\/(CompilerIndex|InspectionMetadata|ReferenceProof|SymbolIndex)\.cs$/.test(current)) ||
-        files[current]?.[0] !== '100644' || files[current][1] !== prior.blob ||
-        !/^[a-f0-9]{40}$/.test(prior.previous)) return files;
-    const original = current.replace('ModuleBuild/', 'ModuleBuild/Analysis/');
-    if (original !== current && Object.hasOwn(files, original)) return files;
-    delete result[current];
-    result[original] = ['100644', prior.previous];
-  }
-  return result;
+  const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs'];
+  if (!policy || Object.keys(policy).length !== paths.length || paths.some(path =>
+    !policy[path] || files[path]?.[0] !== '100644' || files[path][1] !== policy[path].blob ||
+    !/^[a-f0-9]{40}$/.test(policy[path].previous))) return files;
+  return {...files, ...Object.fromEntries(paths.map(path => [path, ['100644', policy[path].previous]]))};
 }
 
 function snapshot(root, revision) {

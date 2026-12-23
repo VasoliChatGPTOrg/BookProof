@@ -38,8 +38,12 @@ function references(root, entry, modules) {
     for (const dependency of parent.dependencies ?? []) required.add(dependency);
     const file = join(root, '.bookproof/module-upstream', id + '.' + parent.version + '.nupkg');
     const {reference, sha256: archive} = JSON.parse(readFileSync(file + '.json'));
-    if (!hex(reference?.contract) || !hex(reference.implementation) || sha256(readFileSync(file)) !== archive) return;
-    result[id] = reference;
+    if (!hex(archive) || sha256(readFileSync(file)) !== archive) return;
+    // #703. Analyzers and native packages have no managed reference assembly. Their only
+    // equivalent input is the same verified archive, including its metadata and build assets.
+    if (reference == null) result[id] = {assembly: 'archive:' + id, contract: archive};
+    else if (hex(reference.contract) && hex(reference.implementation)) result[id] = reference;
+    else return;
   }
   return result;
 }

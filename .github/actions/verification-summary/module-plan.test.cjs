@@ -134,7 +134,7 @@ test('reader packages and the reading contract survive style and review engine c
   }
 });
 
-// #703, run 2498. The indexer refactor is compatible only for the reviewed files.
+// #703, run 2507. Archive evidence capture is compatible only for the reviewed files.
 // Never transfer a cache hit to a changed verifier or substitute application inputs.
 test('indexer compatibility is bounded to exact tool inputs', () => {
   const {policyInputs} = require('../../../scripts/module-plan.cjs');
@@ -145,7 +145,7 @@ test('indexer compatibility is bounded to exact tool inputs', () => {
   const mapped = policyInputs(files, policy);
   assert.deepEqual(mapped[source], files[source]);
   for (const [path, entry] of Object.entries(policy)) {
-    assert.equal(mapped[path.replace('ModuleBuild/', 'ModuleBuild/Analysis/')][1], entry.previous);
+    assert.equal(mapped[path][1], entry.previous);
     const edit = {...files, [path]: ['100644', 'changed']};
     assert.deepEqual(policyInputs(edit, policy), edit);
   }
