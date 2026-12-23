@@ -108,6 +108,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                 _ = refresh();
             }
         };
+        panel.SourceRequested += OpenChangeSource;
         panel.ViewChanged += host.ViewChanged;
         return panel;
     }
@@ -374,6 +375,10 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             {
                 Compare = !view.Compare
             },
+            PrintPreviewCommand.Changes => view with
+            {
+                Changes = !view.Changes
+            },
             _ => plan.Step( view, command == PrintPreviewCommand.Next )
         } );
         if ( command == PrintPreviewCommand.Compare )
@@ -400,6 +405,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             PrintPreviewCommand.Pages => view.Surface == PrintPreviewSurface.Pages,
             PrintPreviewCommand.Sheets => view.Surface == PrintPreviewSurface.Sheets,
             PrintPreviewCommand.Compare => view.Compare,
+            PrintPreviewCommand.Changes => view.Changes,
             _ => false
         };
     }

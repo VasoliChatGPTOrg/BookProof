@@ -35,7 +35,8 @@ public sealed record PrintStyleProblem( PrintStyleProblemKind Kind, int Line, st
 /// <c>src()</c>), that would run script (<c>expression()</c>, <c>javascript:</c>, <c>behavior</c>,
 /// <c>-moz-binding</c>) or that uses a backslash escape outside a string is taken out and reported with its line;
 /// everything else is used exactly as written. CSS that does not close is not used at all, since what it would style
-/// cannot be told.
+/// cannot be told. It is the last word of the profile: an important declaration wins over the values the profile states
+/// with its settings too, for which <see cref="StyleRules"/> stand behind them.
 /// </summary>
 public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem> Problems )
 {
@@ -58,6 +59,12 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
 
     /// <summary>No print-only CSS.</summary>
     public static PrintExtraCss None { get; } = new( "", [] );
+
+    /// <summary>The CSS without its page rules, which do not change the sheet and the margins the print works with.</summary>
+    public string StyleRules => CssSource.Stylesheet( Css ).AtRules
+        .Where( rule => rule.Name == PageRule )
+        .OrderByDescending( rule => rule.Start )
+        .Aggregate( Css, static ( css, rule ) => css.Remove( rule.Start, rule.End - rule.Start ) );
 
     /// <summary>The print-only CSS a profile states.</summary>
     public static PrintExtraCss Read( PrintProfile profile )

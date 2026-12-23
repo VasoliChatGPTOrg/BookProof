@@ -2,7 +2,7 @@
 
 // #703. A cached inspection is evidence about one Debug source model, never about the resulting archive.
 const {createHash} = require('node:crypto');
-const {appendFileSync, mkdirSync, readFileSync, writeFileSync} = require('node:fs');
+const {appendFileSync, copyFileSync, mkdirSync, readFileSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {digest} = require('./module-plan.cjs');
 const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
@@ -10,6 +10,40 @@ const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const hex = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const prefix = owner => 'bookproof-symbols-v1-' + owner + '-';
+// #703. Compare the full transitive reference set, including producers hidden behind an unchanged intermediary.
+function compatible(before, after, identifiers) {
+  if (!before || !after || !Array.isArray(identifiers) || !Object.keys(after).length ||
+      digest(Object.keys(before).sort()) !== digest(Object.keys(after).sort())) return false;
+  const names = new Set(identifiers);
+  return Object.entries(after).every(([id, current]) => {
+    const prior = before[id];
+    if (!hex(current.contract) || current.assembly !== prior.assembly) return false;
+    if (prior.contract === current.contract) return true;
+    const old = prior.surface, next = current.surface;
+    if (!old || !next || !hex(old.configuration) || old.configuration !== next.configuration) return false;
+    if (Object.entries(old.files).some(([path, hash]) => next.files[path] !== hash)) return false;
+    const added = Object.keys(next.files).filter(path => !Object.hasOwn(old.files, path));
+    // A new namespace can shadow an existing type even when the class name is unused.
+    const known = new Set(Object.values(old.namespaces ?? {}));
+    return added.length > 0 && added.every(path => known.has(next.namespaces?.[path]) &&
+      next.classes[path] && !names.has(next.classes[path]));
+  });
+}
+
+function references(root, entry, modules) {
+  const result = {};
+  const required = new Set(entry.dependencies);
+  for (const id of required) {
+    const parent = modules.find(item => item.id === id);
+    for (const dependency of parent.dependencies ?? []) required.add(dependency);
+    const file = join(root, '.bookproof/module-upstream', id + '.' + parent.version + '.nupkg');
+    const {reference, sha256: archive} = JSON.parse(readFileSync(file + '.json'));
+    if (!hex(reference?.contract) || !hex(reference.implementation) || sha256(readFileSync(file)) !== archive) return;
+    result[id] = reference;
+  }
+  return result;
+}
+
 
 // Direction is consumer -> declarations. Combining indexes adds cross-module edges without reloading projects.
 function affected(before, after) {
@@ -50,7 +84,7 @@ function trusted(bytes, matched, owner) {
   return record;
 }
 
-function impact(root, entry, env, tool, compile) {
+function impact(root, entry, env, tool, compile, modules = [entry]) {
   if (!['observe', 'reuse'].includes(env.BOOKPROOF_IMPACT) || env.GITHUB_REF !== 'refs/heads/main' ||
       env.GITHUB_EVENT_NAME !== 'push' || !hex(entry.local)) return null;
 
@@ -66,6 +100,28 @@ function impact(root, entry, env, tool, compile) {
   const run = Number(env.GITHUB_RUN_NUMBER);
   const audit = !Number.isSafeInteger(run) || run % 20 === 0;
   let previous, qodana, reusedQodana = false;
+  const binary = join(cache, 'binary.nupkg');
+  function bind(store, policy) {
+    if (audit || env.BOOKPROOF_IMPACT !== 'reuse' || !env.IMPACT_MATCH || !entry.dependencies?.length) return;
+    try {
+      const prior = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
+      if (!hex(prior.reference?.implementation) || !hex(prior.reference.contract) || prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana) ||
+          !compatible(prior.references, references(root, entry, modules), prior.index.identifiers) ||
+          sha256(readFileSync(binary)) !== prior.archive) return;
+      const current = policy();
+      if (!current.image || digest({model: prior.keys.compile, image: current.image, policy: sha256(current.policy)}) !== prior.keys.qodana) return;
+      store('bind', prior.commit, prior.archive);
+      writeFileSync(join(root, '.bookproof/modules/rebound.json'), JSON.stringify(prior.reference));
+      const decision = {owner, head: env.GITHUB_SHA, base: prior.commit, inspect: 'skip', qodana: 'skip',
+        build: 'skip', reason: 'unchanged source and consumed compiler contracts'};
+      const folder = join(root, '.bookproof/module-cache');
+      mkdirSync(folder, {recursive: true});
+      writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decision));
+      return prior.commit;
+    } catch (error) {
+      console.warn('Building from source: ' + error.message);
+    }
+  }
   function prepare() {
     try {
       compile();
@@ -119,17 +175,26 @@ function impact(root, entry, env, tool, compile) {
     if (!inputs || (equivalent && reusedQodana) || !hex(archive) || !env.GITHUB_OUTPUT) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
-    const record = JSON.stringify({owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
-      success: true, index, keys: inputs, report: result, qodana});
     mkdirSync(cache, {recursive: true});
+    let upstream, reference;
+    if (entry.dependencies?.length && modules.length > 1 && qodana) {
+      upstream = references(root, entry, modules);
+      if (upstream) {
+        const packagePath = join(folder, owner + '.' + entry.version + '.nupkg');
+        reference = JSON.parse(readFileSync(packagePath + '.json')).reference;
+        if (reference) copyFileSync(packagePath, binary);
+      }
+    }
+    const record = JSON.stringify({local: entry.local, tool: sha256(readFileSync(tool)), references: upstream, reference, owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
+      success: true, index, keys: inputs, report: result, qodana});
     writeFileSync(path, record);
     appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner) + sha256(record) + '\n');
   }
-  return {capture, prepare, finish, scanQodana, restore(output) {
+  return {bind, capture, prepare, finish, scanQodana, restore(output) {
     if (!report) return false;
     writeFileSync(output, report);
     return true;
   }};
 }
 
-module.exports = {affected, impact, keys, prefix, trusted};
+module.exports = {affected, compatible, impact, keys, prefix, trusted};

@@ -77,7 +77,7 @@ public sealed partial class ReadingSuite
         dialog.CloseRequested += answer => result = answer;
         var window = ViewTestHost.Show( dialog, dialog.Names );
         var ( instrument, color, width, save ) = ( Find<ComboBox>( "InkInstrument" ), Find<TextBox>( "InkColor" ), Find<NumericUpDown>( "InkWidth" ), Find<Button>( "InkSave" ) );
-        Assert.True( instrument.SelectedIndex == 1 && color.Text == "#444444" && width.Value == 1.5m );
+        Assert.True( instrument.SelectedIndex == 1 && color.Text == "#777777" && width.Value == 1.5m );
         Type( "#12345" );
         Assert.False( save.IsEnabled );
         Type( " #123456 " );

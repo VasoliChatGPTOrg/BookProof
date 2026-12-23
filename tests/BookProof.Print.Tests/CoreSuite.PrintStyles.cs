@@ -249,11 +249,12 @@ public sealed partial class CoreSuite
         string? language = "sr-Latn",
         string rootAttributes = "",
         string bodyAttributes = "",
-        ( string Path, string MediaType, byte[] Bytes )? font = null )
+        ( string Path, string MediaType, byte[] Bytes )? font = null,
+        string spineAttributes = "" )
     {
         var stated = language is null ? "" : $"<dc:language>{language}</dc:language>";
         var fontItem = font is { } face ? $"<item id='font' href='{face.Path}' media-type='{face.MediaType}'/>" : "";
-        var package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>" + $"<dc:identifier id='id'>stilovi</dc:identifier><dc:title>Stilovi</dc:title>{stated}</metadata><manifest>" + fontItem + "<item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/><item id='css' href='knjiga.css' media-type='text/css'/></manifest><spine><itemref idref='glava'/></spine></package>";
+        var package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>" + $"<dc:identifier id='id'>stilovi</dc:identifier><dc:title>Stilovi</dc:title>{stated}</metadata><manifest>" + fontItem + "<item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/><item id='css' href='knjiga.css' media-type='text/css'/></manifest>" + $"<spine{spineAttributes}><itemref idref='glava'/></spine></package>";
         var chapter = $"<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'{rootAttributes}><head><title>Stilovi</title>" + $"<link rel='stylesheet' href='knjiga.css'/><style>{styleElement}</style></head><body{bodyAttributes}>{body}</body></html>";
         var files = new Dictionary<string, byte[]>
         {

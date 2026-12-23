@@ -141,3 +141,61 @@ test('Keep legacy downloads and a verified fallback across a newer checks-only s
   require('./retention.cjs').protectDownloads([run(1), run(2, {conclusion: 'failure'}), run(3)], files, keep);
   assert.deepEqual([...keep], [1, 2]);
 });
+
+// #675. Source packages must survive queue delays, failed packaging, reruns and an explicit child pin.
+test('only a successful application from the current checks attempt releases its inputs', () => {
+  const {protectDownloads} = require('./retention.cjs');
+  const source = run(4, {event: 'push', display_title: 'BookProof checks main build 4',
+    updated_at: '2026-01-02T00:00:00Z'});
+  const child = run(5, {path: '.github/workflows/applications.yml', workflow_id: 33,
+    display_title: 'BookProof applications · main 4', created_at: '2026-01-04T00:00:00Z'});
+  function retained(...apps) {
+    const keep = new Set();
+    protectDownloads([source, ...apps], [], keep);
+    return keep.has(source.id);
+  }
+  assert.ok(retained());
+  assert.ok(retained({...child, conclusion: 'failure'}));
+  assert.ok(retained({...child, created_at: '2026-01-01T00:00:00Z'}));
+  assert.ok(retained({...child, display_title: child.display_title + ' [keep]'}));
+  assert.ok(retained(child, {...child, id: 6, status: 'queued'}));
+  assert.ok(retained(child, {...child, id: 6, status: 'in_progress', display_title: 'Unknown'}));
+  assert.ok(!retained(child));
+});
+
+// #675. A complete composition supersedes its individual packages. Only newer verified partial
+// results can supplement it, and applications, reports and untrusted PRs are never copied.
+test('copy only the latest module packages actually at risk of deletion', () => {
+  const {moduleCopies} = require('./retention.cjs');
+  const runs = new Map([1, 2, 3, 4, 5, 6].map(id => [id, run(id, {event: 'push'})]));
+  runs.get(4).event = 'pull_request';
+  runs.get(5).path = '.github/workflows/clean-builds.yml';
+  runs.get(6).path = '.github/workflows/applications.yml';
+  const file = (id, name) => ({id, workflow_run: {id}, size_in_bytes: 20, name});
+  const core = 'module-package-BookProof.Module.Core';
+  const files = [file(1, core), file(2, 'bookproof-module-composition'), file(3, core), file(4, core),
+    file(5, 'verified-1-composition.zip'), file(3, 'BookProof-win-x64'), file(3, 'module-package-VerifiedBase'),
+    file(3, 'module-package-BookProof.Module.Retired'), file(6, 'BookProof-linux-x64')];
+  const names = ids => moduleCopies(runs, files, new Set(ids), 99).map(item => item.name).sort();
+  assert.deepEqual(names([1, 2, 3, 4, 5, 6]), ['verified-2-composition.zip', 'verified-3-BookProof.Module.Core.zip']);
+  assert.deepEqual(names([1, 4, 5, 6]), []);
+  files[1].expired = true;
+  runs.get(5).conclusion = 'failure'; // A later release cleanup failure does not invalidate an uploaded module.
+  assert.deepEqual(names([5]), ['verified-1-composition.zip']);
+});
+
+// #675. A failed transfer or a changed inventory must not delete any source runs.
+test('confirm the cleanup artifact digest before deleting a source build', async () => {
+  const digest = 'sha256:' + 'a'.repeat(64);
+  const source = run(1, {event: 'push', conclusion: 'failure'});
+  const file = {id: 1, name: 'bookproof-module-composition', workflow_run: {id: 1}, size_in_bytes: 1, digest};
+  const api = fixture({runs: [source, run(2)], artifacts: [file]});
+  api.actions.getWorkflowRun = () => ({data: source});
+  const copy = {...file, name: 'verified-1-composition.zip', digest: 'wrong'};
+  api.actions.listWorkflowRunArtifacts = [copy];
+  await assert.rejects(api.check(true), /Missing verified copy/);
+  assert.deepEqual(api.removed, []);
+  copy.digest = digest;
+  await api.check(true);
+  assert.deepEqual(api.removed, [{run_id: 1}]);
+});

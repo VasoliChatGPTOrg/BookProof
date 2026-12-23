@@ -41,12 +41,14 @@ internal static class PrintIndexPages
     private const double HangingIndentEms = 1.5;
 
     /// <summary>
-    /// The style of the printed index: one entry for each paragraph, its further lines indented, the pages as plain text, a
-    /// bold letter heading kept with the entry after it, and the list an Index structure element of a tagged PDF.
+    /// The style of the printed index: one entry for each paragraph, its further lines indented from the side its language starts
+    /// at (#618), the pages as plain text, a bold letter heading kept with the entry after it, and the list an Index structure
+    /// element of a tagged PDF.
     /// </summary>
     internal static readonly string Style = string.Create( CultureInfo.InvariantCulture,
-        $".{EntryClass} {{ text-indent: -{HangingIndentEms}em; margin: 0 0 0.2em {HangingIndentEms}em; text-align: left; hyphens: none }} .{EntryClass} a {{ color: inherit; text-decoration: none }} "
-        + $".{LetterClass} {{ font-weight: bold; text-indent: 0; text-align: left; margin: 0.8em 0 0.2em 0; break-after: avoid }} .{IndexClass} {{ -peachpdf-pdf-tag-type: Index }} " )
+        $".{EntryClass} {{ text-indent: -{HangingIndentEms}em !important; margin: 0 0 0.2em !important; margin-inline-start: {HangingIndentEms}em !important; text-align: start !important; hyphens: none !important }} "
+        + $".{EntryClass} a {{ color: inherit; text-decoration: none }} .{LetterClass} {{ font-weight: bold; text-indent: 0 !important; text-align: start !important; margin: 0.8em 0 0.2em 0 !important; "
+        + $"break-after: avoid !important }} .{IndexClass} {{ -peachpdf-pdf-tag-type: Index }} " )
         + PrintContentsPages.PageNumberStyle( PageClass, "" );
 
     /// <summary>

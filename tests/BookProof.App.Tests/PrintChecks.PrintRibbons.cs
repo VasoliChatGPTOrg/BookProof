@@ -69,17 +69,15 @@ public sealed partial class PrintChecks
         // and after took its place as the Preview-group example until #591 built the comparison of prints.
         // Issues #418 and #461 (PDF export, preflight): Export PDF and Preflight work on the print now and no longer wait;
         // Print (print-document, which waits for a printer) takes their place as the Print Output example.
-        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): Compare changes and Inspect changes
-        // wait for an output-only preparation, which the print does not apply yet (#454), so each waiting command says so in
-        // search and the status. Issue #591 (before/after print comparison): Before and after compares prints now and left
-        // this list, where 7a2514ab kept it waiting for the comparison.
-        foreach ( var id in new[] { "print-document", "print-compare-changes", "print-inspect-changes" } )
-        {
-            var command = catalog.Single( entry => entry.Id == id );
-            Assert.True( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );
-            Execute( studio, id );
-            Assert.True( studio.GlobalStatus.Text == command.Waiting && !studio.OwnedWindows.Any(), id + " did more than say why it waits: " + studio.GlobalStatus.Text );
-        }
+        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): the command says so in search and the
+        // status too. Issue #591 (before/after print comparison): Before and after compares prints now and left this list, where
+        // 7a2514ab kept it waiting for the comparison. Issue #427 ("before/after inspection"): so did Compare changes and Inspect
+        // changes, which waited for a print that applies its preparation (#454) and list what that changed since there is one.
+        var document = catalog.Single( entry => entry.Id == "print-document" );
+        Assert.True( studio.SearchCommandsFor( document.Title ).Any( match => match.Id == document.Id && match.Category == UiText.PrintCategory && match.DisabledReason == document.Waiting ),
+            "Print is not found by its title with its reason" );
+        Execute( studio, document.Id );
+        Assert.True( studio.GlobalStatus.Text == document.Waiting && !studio.OwnedWindows.Any(), "Print did more than say why it waits: " + studio.GlobalStatus.Text );
 
         Assert.True( studio.State.PrintProfile is null && Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ),
             "A waiting print command changed the profile, the book or a draft" );

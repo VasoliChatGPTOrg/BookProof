@@ -32,6 +32,15 @@ public sealed partial class StudioWindow
 
         public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => Window.Dialogs.PrintPreflightAsync( Window, report );
 
+        public Task<PrintChangesChoice?> InspectChangesAsync( PrintArtifacts print ) => Window.Dialogs.PrintChangesAsync( Window, print );
+
+        public Task ShowPreviewAsync() => PreviewOffered ? Task.CompletedTask : Window.SwitchWorkspaceAsync( WorkspaceKind.Print );
+
+        public void OpenSource( PrintPreparedBlock block ) => Window.Activity.Track( Window.OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, block.Position.Path )
+        {
+            SourceOffset = block.SourceOffset
+        } ) );
+
         public Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request ) => Window.Dialogs.PaperCatalogAsync( Window, request );
 
         public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => input switch

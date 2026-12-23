@@ -51,6 +51,8 @@ internal sealed class GuiCaptures
         captures.Capture<PrintChecks>( "The print inspector's footnote fields with collected notes under a localized heading render in each application theme", ( checks, report ) => checks.CapturePrintCollectedNotes( report ) );
         captures.Capture<PrintChecks>( "The print sheet view with pages set to fit their sheet states their scale beside the inspector's field in each application theme", ( checks, report ) => checks.CapturePrintFittedSheets( report ) );
         captures.Capture<PrintChecks>( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width", ( checks, report ) => checks.CapturePrintComparison( report ) );
+        captures.Capture<PrintChecks>( "What preparing a print changed is listed below its pages and in its dialog in each application theme and width", ( checks, report ) => checks.CapturePrintChanges( report ) );
+        captures.Capture<PrintChecks>( "The facing pages of a right-to-left book render beside its binding edge in each application theme", ( checks, report ) => checks.CapturePrintRightToLeft( report ) );
         captures.Capture<ProofingChecks>( "The proofing findings panel with statuses and suggestion choices renders in each application theme", ( checks, report ) => checks.CaptureProofingFindings( report ) );
         captures.Capture<ProofingChecks>( "The shared Problems table renders accessibility and validation rows across themes and widths", ( checks, report ) => checks.CaptureAccessibilityProblems( report ) );
         captures.Capture<ReferenceChecks>( "The citation style dialog with a note style preview and its findings renders in each application theme", ( checks, report ) => checks.CaptureCitationStyle( report ) );
@@ -58,6 +60,7 @@ internal sealed class GuiCaptures
         captures.Capture<ReferenceChecks>( "The bibliography settings dialog with its preview and the style's citation format renders in each application theme", ( checks, report ) => checks.CaptureBibliographySettings( report ) );
         captures.Capture<ReferenceChecks>( "The citation refresh preview with its changes, kept linked text and findings renders in each application theme", ( checks, report ) => checks.CaptureCitationRefresh( report ) );
         captures.Capture<StyleChecks>( "The Classes pane with a class of every origin beside the text renders in each application theme", ( checks, report ) => checks.CaptureStyleInventory( report ) );
+        captures.Capture<ReadingChecks>( "Ink over the text and in the margin beside the list of marks, the ink settings and the clean screen render in each application theme", ( checks, report ) => checks.CaptureReadingInk( report ) );
         return captures.Complete();
     }
 

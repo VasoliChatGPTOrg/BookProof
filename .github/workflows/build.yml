@@ -644,7 +644,6 @@ jobs:
             require('node:fs').writeFileSync('module-evidence.json', JSON.stringify(evidence));
       - name: Review a sample of impact decisions
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
-        continue-on-error: true
         uses: actions/github-script@v9
         with:
           script: |
@@ -828,12 +827,26 @@ jobs:
             echo "Native libraries — $libraries"
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Verify Reading evidence against the current packages
+        if: matrix.contract.id == 'reading-edition'
+        uses: actions/github-script@v9
+        env:
+          REUSED: ${{ steps.contract-cache.outputs.cache-hit }}
+        with:
+          script: |
+            const file = '.bookproof/contract-reports/reading-edition/reading-composition.json';
+            if (process.env.REUSED !== 'true') require('node:fs').copyFileSync('artifacts/reading-composition.json', file);
+            const receipt = require('./' + file);
+            const {modules} = require('./.bookproof/modules/composition.lock.json');
+            require('./.github/actions/verification-summary/product.cjs').verifyReadingReceipt(receipt, modules, require('./build/modules.json'));
+            await core.summary.addRaw('Reading contract verified at ' + receipt.commit + ' (build ' + receipt.version + ')').write();
       - name: Retain the trimmed Reading composition
-        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        if: matrix.contract.id == 'reading-edition'
         uses: actions/upload-artifact@v7
         with:
           name: BookProof-Reading-contract-linux-x64
-          path: artifacts/reading-composition.json
+          path: .bookproof/contract-reports/reading-edition/reading-composition.json
+          include-hidden-files: true
           if-no-files-found: error
       - name: Save passing contract evidence
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -845,8 +858,8 @@ jobs:
   # Mandatory integrated cleanup after verified module and contract tests.
   autofix:
     name: Integrated source cleanup
-    needs: [prepare, module-builds, intermodule-tests]
-    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
+    needs: [prepare, module-builds, intermodule-tests, source-checks]
+    if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !cancelled() && needs.source-checks.result == 'success' && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     outputs:
@@ -1337,7 +1350,8 @@ jobs:
     name: GUI tests (macOS ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
-    runs-on: macos-15
+    # #675. Both ARM64 GUI jobs expired before acquiring a runner in build 2500. Keep ARM64 in macos-checks.
+    runs-on: macos-15-intel
     timeout-minutes: 90
     strategy:
       fail-fast: false

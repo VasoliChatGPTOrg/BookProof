@@ -39,7 +39,9 @@ public sealed partial class WorkflowTests
         Assert.Null( Field( Workflow[ "on" ], "pull_request_target" ) );
         Assert.DoesNotContain( Workflow.AllNodes.OfType<YamlScalarNode>(), node => node.Value?.Contains( "steps.enabled.outputs.enabled" ) == true );
         var automatic = Jobs[ "autofix" ];
-        Assert.Equal( [ "prepare", "module-builds", "intermodule-tests" ], ( ( YamlSequenceNode ) automatic[ "needs" ] ).Select( item => item.ToString() ) );
+        // #675, run 2497. Retain verified modules but avoid expensive integrated analysis after a policy failure.
+        Assert.Contains( "needs.source-checks.result == 'success'", Field( automatic, "if" ) );
+        Assert.Equal( [ "prepare", "module-builds", "intermodule-tests", "source-checks" ], ( ( YamlSequenceNode ) automatic[ "needs" ] ).Select( item => item.ToString() ) );
         var publish = Assert.Single( Steps( automatic ), step => Field( step, "id" ) == "publish" );
         Assert.Contains( "secrets.AUTOFIX_TOKEN", Field( publish[ "env" ], "GH_TOKEN" ) );
         Assert.Contains( "git push origin \"HEAD:$GITHUB_REF\"", Field( publish, "run" ) );

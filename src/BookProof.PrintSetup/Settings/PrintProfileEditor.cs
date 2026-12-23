@@ -9,6 +9,8 @@ public sealed class PrintProfileEditor( PrintSettingsPanel settings, Action<stri
 
     internal PaperChoice PaperOf( string key ) => settings.PaperOf( key );
 
+    internal PrintPageSize Page => settings.Page;
+
     internal IEnumerable<( PaperFormat Format, bool Favorite )> OfferedPapers => settings.OfferedPapers;
 
     /// <summary>The steps the font size commands move the print base size by, in points.</summary>

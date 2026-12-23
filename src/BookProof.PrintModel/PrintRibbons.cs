@@ -43,25 +43,25 @@ public enum PrintRibbonAction
     Unavailable
 }
 
-/// <summary>What a print preview command changes in the view of the preview (#446), including the before and after comparison (#591).</summary>
+/// <summary>
+/// What a print preview command changes in the view of the preview (#446), including the before and after comparison (#591)
+/// and the list of what preparing the print changed in the book (#427).
+/// </summary>
 public enum PrintPreviewCommand
 {
-    Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets, Compare
+    Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets, Compare, Changes
 }
 
-/// <summary>What a print output command does with the print (#418, #461).</summary>
+/// <summary>What a print output command does with the print (#418, #461), and the dialog of what preparing it changed (#427).</summary>
 public enum PrintOutputCommand
 {
-    ExportPdf, Preflight, Report
+    ExportPdf, Preflight, Report, Changes
 }
 
-/// <summary>
-/// What an unavailable print command waits for: sending a print to a printer, or a print that applies the preparation
-/// settings and transform rules, whose changes could then be compared and inspected.
-/// </summary>
+/// <summary>What an unavailable print command waits for: sending a print to a printer.</summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Printer, Preparation
+    None, Printer
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -132,7 +132,7 @@ public static class PrintRibbons
     private const int ProfileIssue = 444, PaperIssue = 445, PreviewIssue = 446, FontIssue = 447, ParagraphIssue = 448, FlowIssue = 449, CssIssue = 450,
         NormalizationIssue = 451, HeuristicsIssue = 452, StructureIssue = 453, TextRulesIssue = 454, CssRulesIssue = 455, HtmlRulesIssue = 456, MoveIssue = 601,
         CoverIssue = 457, ContentsIssue = 458, RunningIssue = 459, NotesIssue = 460, PdfIssue = 461, SheetIssue = 462, MarginsIssue = 416,
-        InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591, CalibrationIssue = 597;
+        InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591, CalibrationIssue = 597, PreparedCopyIssue = 427;
 
     public static ImmutableArray<PrintRibbonBinding> Commands { get; } =
     [
@@ -202,8 +202,8 @@ public static class PrintRibbons
         new( "print-move-elements", MoveIssue, PrintRibbonAction.Rules ),
         new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
-        Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Preparation ),
-        Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Preparation ),
+        new( "print-compare-changes", PreparedCopyIssue, PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Changes ),
+        Writes( "print-inspect-changes", PreparedCopyIssue, PrintOutputCommand.Changes ),
         Profile( "print-reset-preparation" ),
         Open( "print-diagnostics", PdfIssue, PrintSettingCategory.Diagnostics ),
         Open( "print-cover", CoverIssue, PrintSettingCategory.CoverAndMetadata ),

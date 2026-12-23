@@ -147,7 +147,8 @@ public sealed record PrintSettingDefinition( string Key,
 
 /// <summary>
 /// Where a resolved setting's value comes from, strongest first except where a profile toggle hands the decision over.
-/// The document is the book's author CSS: its style rules and its <c>@page</c> rule (<see cref="PrintAuthorStyle"/>).
+/// The document is the book: the style rules and the <c>@page</c> rule of its author CSS and, for the binding edge, the page
+/// progression of its package (#618; <see cref="PrintAuthorStyle"/>).
 /// </summary>
 public enum PrintSettingOrigin
 {

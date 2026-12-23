@@ -1,7 +1,7 @@
 using System.Xml;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.BookModel;
 
 /// <summary>
 /// The base direction of an element's text (#618), as HTML states it: the <c>dir</c> of the element or of its nearest ancestor
@@ -11,7 +11,10 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// </summary>
 public static class TextDirection
 {
-    private const string RightToLeft = "rtl", LeftToRight = "ltr", Automatic = "auto";
+    /// <summary>The value of <c>dir</c> for text written from right to left.</summary>
+    public const string RightToLeft = "rtl";
+
+    private const string LeftToRight = "ltr", Automatic = "auto";
 
     /// <summary>The primary language subtags written right to left.</summary>
     private static readonly HashSet<string> RightToLeftLanguages = [ with( StringComparer.OrdinalIgnoreCase ), "ar", "arc", "ckb", "dv", "fa", "he", "iw", "ks", "ps", "sd", "syr", "ug", "ur", "yi" ];

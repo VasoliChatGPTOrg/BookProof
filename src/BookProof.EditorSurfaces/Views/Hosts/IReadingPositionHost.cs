@@ -12,7 +12,7 @@ public interface IReadingPositionHost
     bool PdfFocused { get; }
     bool Closed { get; }
 
-    /// <summary>Whether a click reads the book now, so that it leaves a caret in a paragraph that nobody opened for typing (#440).</summary>
+    /// <summary>Whether a click reads the book or draws on it now, so that it leaves a caret in a paragraph that nobody opened for typing (#440, #439).</summary>
     bool ClicksRead { get; }
 
     void UpdateLayout();

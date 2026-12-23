@@ -41,6 +41,9 @@ public sealed record PrintPreviewView( PrintPreviewArrangement Arrangement, Prin
     /// </summary>
     public bool Compare { get; init; }
 
+    /// <summary>Whether what preparing the print changed in the book is listed below the units it shows in (#427).</summary>
+    public bool Changes { get; init; }
+
     /// <summary>The unit the view stands on in its own surface.</summary>
     public int Unit => Surface == PrintPreviewSurface.Sheets ? Side : Page;
 }

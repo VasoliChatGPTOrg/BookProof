@@ -48,6 +48,9 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     /// <summary>The print-only CSS that may be used, which applies after every stylesheet of the book.</summary>
     internal string PrintOnlyCss => printOnly.Css;
 
+    /// <summary>The style rules of the print-only CSS, which stand behind the settings of the profile too.</summary>
+    internal string PrintOnlyRules => printOnly.StyleRules;
+
     /// <summary>Whether a stylesheet of the book is read differently from how the book holds it.</summary>
     private bool ChangesStylesheets => policy.ChangesDeclarations;
 

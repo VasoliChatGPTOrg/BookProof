@@ -69,6 +69,16 @@ public static class PrintPreviewGuides
 {
     private const string DocumentMarginsKey = "docMargins";
 
+    /// <summary>The guides of a page of a print, which has its binding edge from the profile or from its book (#618).</summary>
+    /// <param name="print">The print the page belongs to.</param>
+    /// <param name="profile">The profile the print was made with.</param>
+    /// <param name="pageIndex">The zero-based page.</param>
+    public static PrintPageGuides ForPage( PrintArtifacts print, PrintProfile profile, int pageIndex )
+    {
+        ArgumentNullException.ThrowIfNull( print );
+        return ForPage( PrintMargins.Bound( profile, print.Sheets.Settings.BoundRight ), pageIndex, print.PageWidthMicrometers, print.PageHeightMicrometers );
+    }
+
     /// <param name="profile">The print profile.</param>
     /// <param name="pageIndex">The zero-based page; the first page and every second one after it take the odd margins.</param>
     /// <param name="pageWidthMicrometers">The width of the page in the layout.</param>

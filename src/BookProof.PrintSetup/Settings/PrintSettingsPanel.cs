@@ -238,6 +238,9 @@ public sealed class PrintSettingsPanel
     internal PaperChoice PaperOf( string key ) =>
         new( PaperCatalog.Resolve( StatusOf( key ).Effective.Value.Text )!, PrintPageSizes.IsLandscape( StatusOf( PrintPageSizes.OrientationKeyOf( key ) ).Effective.Value ) );
 
+    /// <summary>The page the profile prints on, whose paper the book's CSS may state.</summary>
+    internal PrintPageSize Page => PrintPageSizes.Trim( Profile, _bookStyle );
+
     /// <summary>The few sizes a paper menu offers (#415): the favorites, those used last and the common formats.</summary>
     internal IEnumerable<( PaperFormat Format, bool Favorite )> OfferedPapers =>
         PaperCatalog.ShortList( _paperFavorites.Ids, _paperRecents?.Ids ?? [] ).Select( format => ( format, _paperFavorites.Contains( format.Id ) ) );
@@ -363,7 +366,7 @@ public sealed class PrintSettingsPanel
         return toggle;
     }
 
-    private static Button IconButton( string glyph, string name )
+    internal static Button IconButton( string glyph, string name )
     {
         var button = new Button
         {
@@ -533,8 +536,8 @@ public sealed class PrintSettingsPanel
     }
 
     /// <summary>
-    /// Names the profile and the book's CSS, lists what the profile keeps without supporting, and offers the resets, undo
-    /// and redo while they would change something.
+    /// Names the profile, what the book's CSS states and that its pages run from right to left (#618), lists what the profile
+    /// keeps without supporting, and offers the resets, undo and redo while they would change something.
     /// </summary>
     private void ShowStatus()
     {
@@ -552,6 +555,11 @@ public sealed class PrintSettingsPanel
         if ( _bookOpen && _bookStyle.TooLargeStylesheets > 0 )
         {
             BookStyle.Text += " " + ControlsText.Format( PrintSetupText.PrintSettingsBookCssTooLarge, _bookStyle.TooLargeStylesheets, PrintAuthorStyle.MaximumStylesheetLength );
+        }
+
+        if ( _bookStyle.Find( PrintMargins.BindingKey ) is not null )
+        {
+            BookStyle.Text += " " + PrintSetupText.PrintSettingsPagesRightToLeft;
         }
 
         Findings.Show( Profile );
@@ -688,7 +696,7 @@ public sealed class PrintSettingsPanel
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
             case PrintSettingKind.Margins:
-                var margins = new MarginPicker( value.Text, UnitOf( Profile ), () => PrintPageSizes.Trim( Profile, _bookStyle ), stated => State( definition, stated ) );
+                var margins = new MarginPicker( value.Text, UnitOf( Profile ), () => Page, stated => State( definition, stated ) );
                 _marginPickers[ definition.Key ] = margins;
                 return margins.Root;
             case PrintSettingKind.File:

@@ -6,7 +6,14 @@ namespace Vipl.BookProof.Print;
 /// What preparing the output copy did: the copy to print, how many edits it holds, how many heuristic proposals were left
 /// for the review because their evidence is not strong enough to apply unattended, and the documents or steps that could not run.
 /// </summary>
-public sealed record PrintPreparationResult( BookSnapshot Book, int Applied, int LeftForReview, ImmutableArray<string> Refusals );
+public sealed record PrintPreparationResult( BookSnapshot Book, int Applied, int LeftForReview, ImmutableArray<string> Refusals )
+{
+    /// <summary>
+    /// The copy after the steps that reword it and before those that join, split, mark up or leave out its blocks: every start tag of
+    /// the book still stands in it, by which <see cref="PrintPreparationChanges"/> follows a block whose letters changed (#427).
+    /// </summary>
+    internal BookSnapshot? Reworded { get; init; }
+}
 
 /// <summary>
 /// Applies ordered profile rules (#444), then punctuation, transliteration and OCR heuristics (#690) to the output copy.
@@ -71,9 +78,11 @@ public static class PrintPreparation
         var transformed = PrintProfileTransforms.Apply( book, profile, sources, refusals, ct );
         var applied = Normalizations( profile ).Aggregate( transformed, ( count, kind ) => count + Normalize( sources, kind, language, refusals, ct ) );
 
+        var reworded = Changed( book, sources, original );
+
         var options = OcrHeuristicOptions.FromProfile( profile );
         if ( !options.AnyEnabled )
-            return new( Changed( book, sources, original ), applied, 0, refusals.ToImmutable() );
+            return Result( reworded, 0, 0 );
 
         var linkPaths = new[] { book.NavigationPath, book.NcxPath }.OfType<string>().Where( path => !book.ReadingOrder.Contains( path ) );
         var linkSources = Documents( ReadSources( book, linkPaths, unreadable, ct ) );
@@ -81,13 +90,13 @@ public static class PrintPreparation
         var normalized = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var heuristics = ApplyHeuristics( Input( sources ), sources, options, refusals, ct );
         if ( !heuristics.Applied.Any( proposal => proposal.Action == HeuristicAction.ReplaceEntityIndent ) )
-            return new( Changed( book, sources, original ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
+            return Result( Changed( book, sources, original ), heuristics.Applied.Length, heuristics.LeftForReview );
 
         try
         {
             var restored = await Changed( book, sources, original ).RestoreAsync( ct ).ConfigureAwait( false );
             await EntityIndentHeuristic.FormatAsync( restored, heuristics.Applied, new(), ct ).ConfigureAwait( false );
-            return new( BookSnapshot.Capture( restored, ct ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
+            return Result( BookSnapshot.Capture( restored, ct ), heuristics.Applied.Length, heuristics.LeftForReview );
         }
         catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException or DecoderFallbackException )
         {
@@ -97,12 +106,17 @@ public static class PrintPreparation
             {
                 EntityIndent = false
             }, refusals, ct );
-            return new( Changed( book, normalized, original ), applied + withoutIndents.Applied.Length, withoutIndents.LeftForReview, refusals.ToImmutable() );
+            return Result( Changed( book, normalized, original ), withoutIndents.Applied.Length, withoutIndents.LeftForReview );
         }
 
         OcrHeuristicInput Input( Dictionary<string, string> content ) => new( Documents( content ), linkSources )
         {
             HasUnreadableSources = unreadable.Count > 0
+        };
+
+        PrintPreparationResult Result( BookSnapshot copy, int heuristicEdits, int leftForReview ) => new( copy, applied + heuristicEdits, leftForReview, refusals.ToImmutable() )
+        {
+            Reworded = reworded
         };
     }
 

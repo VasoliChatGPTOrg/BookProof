@@ -74,6 +74,25 @@ function verifyEdition(platform, targets, registry) {
   }
 }
 
+// #675. A cached Reading run can predate unrelated Full changes. Keep its original commit and
+// lock digest, but require every restored Reading package to match the current verified feed.
+function verifyReadingReceipt(receipt, modules, registry) {
+  if (receipt.schema !== 1 || receipt.edition !== 'Reading' || receipt.platform !== 'Reading.Contracts' ||
+      !receipt.commit || !receipt.version || !Object.keys(receipt.targets).some(name => name.endsWith('/linux-x64'))) {
+    throw Error('Invalid Reading contract evidence');
+  }
+  verifyEdition(receipt.platform, receipt.targets, registry);
+  const packages = new Map(modules.map(entry => [entry.id, entry]));
+  const required = new Set(Object.values(receipt.targets).flat());
+  for (const entry of receipt.modules) {
+    const current = packages.get(entry.id);
+    if (!required.delete(entry.id) || !current || current.sha256 !== entry.sha256 || current.version !== entry.version) {
+      throw Error('Reading receipt mismatch for ' + entry.id);
+    }
+  }
+  if (required.size) throw Error('Incomplete Reading receipt');
+}
+
 async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUILD_VERSION: version}) {
   if (!['App', 'Browser', 'Android', 'iOS', 'Reading.Contracts'].includes(platform)) throw new Error('Unknown platform');
   const reading = platform === 'Reading.Contracts';
@@ -103,4 +122,4 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
       ...Object.entries(targets).map(([target, names]) => [target, String(names.length)])]).write();
 }
 
-module.exports = {resolve, editionModules, verifyEdition, publish};
+module.exports = {resolve, editionModules, verifyEdition, verifyReadingReceipt, publish};

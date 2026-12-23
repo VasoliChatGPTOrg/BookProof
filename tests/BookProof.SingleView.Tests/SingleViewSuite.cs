@@ -323,6 +323,13 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         }
     }
 
+    /// <summary>Waits for work that has been started, and fails with it.</summary>
+    private static void Await( Task? pending )
+    {
+        Wait( () => pending );
+        pending?.GetAwaiter().GetResult();
+    }
+
     private static void Settle( Avalonia.Controls.Window view )
     {
         Dispatcher.UIThread.RunJobs();

@@ -43,7 +43,7 @@ public static class BookPrintService
     /// The output copy with the profile's rules, normalizations and heuristics applied (#444, #690); proposals left for the review and steps
     /// that could not run are findings, so nothing is skipped silently.
     /// </summary>
-    private static async Task<BookSnapshot> PrepareAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings,
+    private static async Task<PrintPreparationResult> PrepareAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings,
         CancellationToken cancellationToken )
     {
         var prepared = await PrintPreparation.PrepareAsync( book, profile, cancellationToken );
@@ -53,13 +53,15 @@ public static class BookPrintService
         }
 
         findings.AddRange( prepared.Refusals.Select( reason => new PrintFinding( PrintFindingKind.PreparationNotApplied, reason ) ) );
-        return prepared.Book;
+        return prepared;
     }
 
     private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
-        book = await PrepareAsync( book, profile, findings, cancellationToken );
+        var prepared = await PrepareAsync( book, profile, findings, cancellationToken );
+        var preparationChanges = PrintPreparationChanges.Between( book, prepared, cancellationToken );
+        book = prepared.Book;
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
@@ -81,7 +83,6 @@ public static class BookPrintService
         var additions = new PrintFlow.Additions( matter, PrintMatterHeadings.Localize( PrintNoteSettings.Read( profile ), profile, output.Language ), entries, contents )
         {
             Index = bookIndex,
-            OuterColumns = PrintColumnStyle.OuterDeclaration( profile ),
             ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
         };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
@@ -141,7 +142,8 @@ public static class BookPrintService
                 PrintFootnotes.CollectedStyle,
                 PrintContentsPages.Style,
                 PrintIndexPages.Style,
-                pdfSettings.Style )
+                pdfSettings.Style,
+                styles.PrintOnlyRules )
         };
         page.Apply( options );
 
@@ -194,7 +196,9 @@ public static class BookPrintService
         }, pdf )
         {
             Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null,
-            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings )
+            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings ),
+            Paper = page.Paper,
+            PreparationChanges = preparationChanges
         };
     }
 
@@ -407,7 +411,13 @@ public static class BookPrintService
             // An image drawn smaller than its pixels is resampled to the resolution the profile states (#596); zero keeps it as the book has it.
             DownscaleImages = settings.ImageResolution > 0,
             MaximumDownscaleMultiplier = settings.ImageResolution > 0 ? settings.ImageResolution / EngineImagePixelsPerInch : 1,
-            DownscaleQuality = settings.ImageQuality
+            DownscaleQuality = settings.ImageQuality,
+            Viewer = settings.ReadsRightToLeft
+                ? new()
+                {
+                    ReadsRightToLeft = true
+                }
+                : null
         };
         if ( settings.IsPdfA )
         {

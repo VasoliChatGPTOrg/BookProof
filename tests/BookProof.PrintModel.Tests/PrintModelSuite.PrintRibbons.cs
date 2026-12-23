@@ -76,17 +76,19 @@ public sealed partial class PrintModelSuite
             && PrintRibbons.Find( "print-page-break-rules" ) is { Action: PrintRibbonAction.Review, Issue: 453, Key: "breakXpath", SettingCategory: PrintSettingCategory.StructureDetection },
             "Detect chapters or Page break rules does not open the structure review" );
         // Issue #442 (no fake effects; separate linked issues for missing operations): with the preview, PDF export,
-        // preflight and every rule editor built, exactly three commands still wait, each for the part that is really
-        // missing and the open issue that owns it: a printer (#418) and a print that applies the preparation, without
-        // which there are no preparation changes to compare or inspect (#454). 7a2514ab listed the before and after
-        // comparison of two prints (#591) as a fourth.
+        // preflight and every rule editor built, one command still waits for the part that is really missing, with the open
+        // issue that owns it: a printer (#418). 7a2514ab listed the before and after comparison of two prints (#591) as well.
         // Issue #591 ("Implement before/after print comparison"): Before and after compares two prints in the preview
         // since that comparison exists, so it is a preview command owned by #591 and no longer waits.
-        Assert.True( waiting.Order( StringComparer.Ordinal ).SequenceEqual( [ "print-compare-changes", "print-document", "print-inspect-changes" ], StringComparer.Ordinal )
+        // Issue #427 ("before/after inspection"; approved V17, Preparation › Review): a print applies the preparation of its
+        // profile (#690) and keeps what that changed in the book, so Compare changes lists it in the preview and Inspect changes
+        // in a dialog. #442 had both wait for such a print, owned by #454.
+        Assert.True( waiting is [ "print-document" ]
             && PrintRibbons.Find( "print-compare" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Compare, Prerequisite: PrintRibbonPrerequisite.None, Issue: 591, Checkable: true }
-            && new[] { "print-compare-changes", "print-inspect-changes" }.All( id => PrintRibbons.Find( id ) is { Prerequisite: PrintRibbonPrerequisite.Preparation, Issue: 454 } ),
-            "The waiting print commands are not exactly the printer and the preparation review, each with its owning issue, or Before and after does not compare: " + string.Join( ", ", waiting ) );
-        Assert.True( new[] { "print-document", "print-compare-changes" }.All( waiting.Contains )
+            && PrintRibbons.Find( "print-compare-changes" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Changes, Issue: 427, Checkable: true }
+            && PrintRibbons.Find( "print-inspect-changes" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Changes, Issue: 427, Checkable: false },
+            "The waiting print command is not exactly the printer with its owning issue, or a comparison is not offered: " + string.Join( ", ", waiting ) );
+        Assert.True( waiting.Contains( "print-document" )
         // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from
         // the workspace, Export PDF, Preflight and Conversion report work on the print and no longer wait;
         // 5d4d26fc (#442) listed them as waiting until then. Print (print-document) still waits, for a printer.
@@ -101,7 +103,12 @@ public sealed partial class PrintModelSuite
         // (print-compare) is the one preview command #591 owns; 3f59a5c0 (#446) left it waiting.
         && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Preview ).Select( command => command.Preview ).Order().SequenceEqual( Enum.GetValues<PrintPreviewCommand>().Cast<PrintPreviewCommand?>() )
         && PrintRibbons.Commands.Where( command => command.Preview is not null ).All( command => command is { Action: PrintRibbonAction.Preview, Key: null }
-        && command.Issue == ( command.Preview == PrintPreviewCommand.Compare ? 591 : 446 ) )
+        && command.Issue == command.Preview switch
+        {
+            PrintPreviewCommand.Compare => 591,
+            PrintPreviewCommand.Changes => 427,
+            _ => 446
+        } )
         && PrintRibbons.Find( "print-next-page" ) is { Checkable: false }
         && PrintRibbons.Find( "print-margin-guides" ) is { Checkable: true }
         && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual( [ "binding",

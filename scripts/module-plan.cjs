@@ -114,7 +114,9 @@ function plan(registry, files) {
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
     const localInputs = {module: entry, files: select([...shared, ...production])};
     const binary = digest({...localInputs, dependencies: resolved});
-    const item = {...entry, fingerprint, binary, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
+    const configuration = digest({module: entry, files: Object.fromEntries(Object.entries(localInputs.files)
+      .filter(([path]) => !path.startsWith(posix.dirname(entry.project) + '/') || !path.endsWith('.cs')))});
+    const item = {...entry, fingerprint, binary, configuration, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};
     result.set(key, item);
     visiting.delete(key);
@@ -136,6 +138,25 @@ function plan(registry, files) {
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 
+// #703. The indexer moved without changing any compiler, inspection or test policy.
+// Keep one compatibility group for these exact, reviewed tool versions. A new edit
+// to any member, a mode change or an extra file must still invalidate the cache.
+function policyInputs(files, policy) {
+  if (!policy) return files;
+  const result = {...files};
+  for (const [current, prior] of Object.entries(policy)) {
+    if (!(current === 'scripts/module-plan.cjs' ||
+        /^tools\/BookProof\.ModuleBuild\/(CompilerIndex|InspectionMetadata|ReferenceProof|SymbolIndex)\.cs$/.test(current)) ||
+        files[current]?.[0] !== '100644' || files[current][1] !== prior.blob ||
+        !/^[a-f0-9]{40}$/.test(prior.previous)) return files;
+    const original = current.replace('ModuleBuild/', 'ModuleBuild/Analysis/');
+    if (original !== current && Object.hasOwn(files, original)) return files;
+    delete result[current];
+    result[original] = ['100644', prior.previous];
+  }
+  return result;
+}
+
 function snapshot(root, revision) {
   const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
   const records = revision ? git('ls-tree', '-rz', '--full-tree', revision) : git('ls-files', '-s', '-z');
@@ -148,7 +169,10 @@ function snapshot(root, revision) {
     files[record.slice(tab + 1)] = [mode, revision ? third : second];
   }
   const registry = JSON.parse(revision ? git('show', revision + ':' + registryPath) : readFileSync(join(root, registryPath), 'utf8'));
-  return plan(registry, files);
+  const compatibility = 'build/indexer-compatibility.json';
+  const policy = files[compatibility] && JSON.parse(revision ? git('show', revision + ':' + compatibility) :
+    readFileSync(join(root, compatibility), 'utf8'));
+  return plan(registry, policyInputs(files, policy));
 }
 
 function outputs(composition) {
@@ -166,5 +190,5 @@ function prepare(core) {
   for (const [name, value] of Object.entries(outputs(composition))) core.setOutput(name, value);
 }
 
-module.exports = {plan, snapshot, outputs, prepare, selector, digest};
+module.exports = {policyInputs, plan, snapshot, outputs, prepare, selector, digest};
 if (require.main === module) console.log(JSON.stringify(snapshot(process.cwd())));

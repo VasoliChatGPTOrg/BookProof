@@ -6,7 +6,10 @@ public enum PrintSettingStatusKind
     /// <summary>Nothing states the setting, so the application default applies.</summary>
     Default,
 
-    /// <summary>The book's CSS states it, in a style rule for the root element, the body or the paragraph, or in the <c>@page</c> rule.</summary>
+    /// <summary>
+    /// The book states it: its CSS, in a style rule for the root element, the body or the paragraph or in the <c>@page</c> rule, or its
+    /// package, for the binding edge (#618).
+    /// </summary>
     BookCss,
 
     /// <summary>The output device supplies it, for a document sized to the device.</summary>
@@ -148,7 +151,7 @@ public static class PrintSettingStatuses
 
     private static PrintSettingDefinition? Toggle( string? key ) => key is null ? null : PrintSettingRegistry.Find( key );
 
-    /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order.</summary>
+    /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order; what its package states is not among them (#618).</summary>
     public static IEnumerable<PrintSettingDefinition> StatedByBookCss( PrintAuthorStyle author ) =>
-        PrintSettingRegistry.All.Where( definition => definition.DocumentCanSupply && author.Find( definition.Key ) is not null );
+        PrintSettingRegistry.All.Where( definition => definition.DocumentCanSupply && author.Find( definition.Key ) is { Source: not PrintAuthorSource.PageProgression } );
 }

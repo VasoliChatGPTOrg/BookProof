@@ -11,7 +11,7 @@ public sealed record InkBrushes
 {
     public InkBrush Pen { get; init; } = new( "#1A73E8", 2 );
 
-    public InkBrush Pencil { get; init; } = new( "#444444", 1.5 );
+    public InkBrush Pencil { get; init; } = new( "#777777", 1.5 );
 
     public InkBrush Marker { get; init; } = new( "#FFD54F", 14 );
 

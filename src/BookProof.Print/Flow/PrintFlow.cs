@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Xml;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
@@ -30,8 +28,12 @@ internal sealed class PrintFlow
     /// </summary>
     internal const string BookDocuments = DocumentElement + "[" + DocumentPathAttribute + "]";
 
-    /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
-    internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
+    /// <summary>
+    /// The style of the flow: every document is a block, and every document after the first starts a new page. What the print
+    /// writes of its own structure is important, here and in the styles of its notes and generated pages, so that neither the
+    /// book nor what the profile states of paragraphs changes it.
+    /// </summary>
+    internal const string Style = DocumentElement + " { display: block !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important }";
 
     private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
     private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";
@@ -45,9 +47,10 @@ internal sealed class PrintFlow
     /// whole text area, which the page style gives the cover page as its height, as the page's background fitted with its
     /// proportions or stretched to fill it, which the engine paints exactly as sized.
     /// </summary>
-    internal const string TitlePageStyle = "." + TitlePageClass + " { text-align: center } ." + TitlePageClass + " h1 { margin-top: 10%; break-after: avoid } ."
-        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 } ." + TitlePageLabelClass + " { font-style: italic } ."
-        + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ." + CoverFilledClass + " { background-size: 100% 100% }";
+    internal const string TitlePageStyle = "." + TitlePageClass + " h1, ." + TitlePageClass + " p { text-align: center !important; text-indent: 0 !important } ."
+        + TitlePageClass + " h1 { margin-top: 10% !important; break-after: avoid !important } ." + TitlePageAuthorClass + " { font-size: 1.2em !important; margin-bottom: 1.5em !important } ."
+        + TitlePageLabelClass + " { font-style: italic } ." + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ."
+        + CoverFilledClass + " { background-size: 100% 100% }";
 
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
@@ -121,8 +124,6 @@ internal sealed class PrintFlow
 
         public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
 
-        public string OuterColumns { get; init; } = "";
-
         /// <summary>The replacement cover image the profile names, read for this print, or null where none is named or it cannot be read (#593).</summary>
         public PrintReplacementCover? ReplacementCover { get; init; }
     }
@@ -192,11 +193,6 @@ internal sealed class PrintFlow
 
     private static List<SourceDocument> Parse( BookSnapshot book, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
-        // Source references tell the elements of the source from those the HTML parser implies, such as a table's tbody.
-        var parser = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        } );
         var documents = new List<SourceDocument>();
         foreach ( var path in book.ReadingOrder )
         {
@@ -218,7 +214,7 @@ internal sealed class PrintFlow
                 continue;
             }
 
-            documents.Add( new( documents.Count, path, parser.ParseDocument( source ) ) );
+            documents.Add( new( documents.Count, path, PrintSourceElements.Parse( source ) ) );
         }
         return documents;
     }
@@ -231,12 +227,6 @@ internal sealed class PrintFlow
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
         root.SetAttribute( MarkupAttributes.XmlnsEpub, XmlNamespaces.Epub );
         root.SetAttribute( XmlnsPrefix + "xlink", XmlNamespaces.Xlink );
-        if ( additions.OuterColumns.Length > 0 )
-        {
-            // PeachPDF lets an important author root rule defeat the user stylesheet. These elements belong to the print copy.
-            root.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
-            flow.Body!.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
-        }
         if ( book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } language )
         {
             root.SetAttribute( MarkupAttributes.Lang, language );
@@ -304,6 +294,7 @@ internal sealed class PrintFlow
         findings.AddRange( targets.Where( target => target.ElementId is null )
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
         AddGeneratedPages( flow, titlePage, additions, targets, ids );
+        DirectGeneratedPages( flow );
 
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
@@ -400,6 +391,18 @@ internal sealed class PrintFlow
         else
         {
             body.AppendChild( page );
+        }
+    }
+
+    /// <summary>
+    /// Gives the pages the print writes itself (title page, contents, collected notes and an index of its own) the direction their
+    /// language is written in (#618), which the layout takes from <c>dir</c> alone. The documents of the book keep what they state.
+    /// </summary>
+    private static void DirectGeneratedPages( IDocument flow )
+    {
+        foreach ( var page in flow.Body!.Children.Where( page => !page.HasAttribute( DocumentPathAttribute ) && TextDirection.IsRightToLeft( page ) ) )
+        {
+            page.SetAttribute( MarkupAttributes.Direction, TextDirection.RightToLeft );
         }
     }
 
@@ -511,22 +514,12 @@ internal sealed class PrintFlow
     /// </summary>
     private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintRepeatedIds repeated, PrintAnchors anchors )
     {
-        var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
         if ( body is null )
             return;
 
-        var unique = document.Dom.All
-            .Select( element => element.Id )
-            .OfType<string>()
-            .GroupBy( id => id, StringComparer.Ordinal )
-            .Where( group => group.Count() == 1 && IsXmlName( group.Key ) )
-            .Select( group => group.Key )
-            .ToHashSet( StringComparer.Ordinal );
-        var path = "/" + root.LocalName;
-        foreach ( var ( element, elementPath ) in Describe( root, path ) )
+        foreach ( var ( element, anchor ) in PrintSourceElements.Anchors( document.Dom, document.Path ) )
         {
-            var anchor = new StructureAnchor( document.Path, element.Id is { } id && unique.Contains( id ) ? id : null, elementPath );
             if ( element == body )
             {
                 anchors.Add( sectionId, document.Index, anchor );
@@ -548,31 +541,6 @@ internal sealed class PrintFlow
             anchors.Add( element.Id, document.Index, anchor );
         }
     }
-
-    /// <summary>
-    /// Every element below <paramref name="parent"/> that the source contains, with its element path: local names and
-    /// positions among the preceding siblings of the same name, counted as the source has them, without the elements the
-    /// HTML parser implies.
-    /// </summary>
-    private static IEnumerable<( IElement Element, string Path )> Describe( IElement parent, string parentPath )
-    {
-        var positions = new Dictionary<string, int>( StringComparer.Ordinal );
-        foreach ( var child in SourceChildren( parent ) )
-        {
-            var position = positions[ child.LocalName ] = positions.GetValueOrDefault( child.LocalName ) + 1;
-            var path = string.Create( CultureInfo.InvariantCulture, $"{parentPath}/{child.LocalName}[{position}]" );
-            yield return ( child, path );
-            foreach ( var descendant in Describe( child, path ) )
-            {
-                yield return descendant;
-            }
-        }
-    }
-
-    private static IEnumerable<IElement> SourceChildren( IElement parent ) =>
-        parent.Children.SelectMany( child => child.SourceReference is null ? SourceChildren( child ) : [ child ] );
-
-    private static bool IsXmlName( string id ) => id.Length > 0 && XmlConvert.IsStartNCNameChar( id[ 0 ] ) && id.All( XmlConvert.IsNCNameChar );
 
     /// <summary>
     /// Points links between the documents into the flow and makes every other reference to a resource of the book an

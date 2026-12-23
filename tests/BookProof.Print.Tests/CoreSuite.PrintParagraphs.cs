@@ -44,12 +44,14 @@ public sealed partial class CoreSuite
     // "reset and invalid ranges"): alignment, indent and spacing override the paragraph only where the profile states
     // them, an explicit zero included; the defaults yield to the book; either spacing mode wins over the stated space and
     // both together apply neither. A value outside a setting's range never reaches the style, and a reset inherits again.
+    // Acceptance audit of #427: the defaults are written without specificity, because a rule for all elements in the book
+    // (* { margin: 0 }) lost to them as they were written before (DefaultsYieldToRulesForAllElements shows it on the page).
     [ Fact( DisplayName = "Paragraph alignment, indent and spacing override the book only where the profile states them, and the two spacing modes exclude each other" ) ]
     public void ParagraphAlignment()
     {
         var book = PrintAuthorStyle.Read( [ "body { line-height: 1.1 } p { margin-bottom: 1em; text-align: justify; text-indent: 12px }" ], cancellationToken: TestContext.Current.CancellationToken );
-        Assert.True( PrintParagraphStyle.Read( PrintProfileStating(), PrintAuthorStyle.None ) is { Spacing: PrintParagraphSpacing.Stated, SpacingModesConflict: false, Css: "html { line-height: 1.45 } p { margin-top: 0 } p { margin-bottom: 0.55em }" }, "The defaults are not normal declarations the book wins over" );
-        Assert.True( PrintParagraphStyle.Read( PrintProfileStating(), book ).Css == "p { margin-top: 0 }", "A value the book states was declared again" );
+        Assert.True( PrintParagraphStyle.Read( PrintProfileStating(), PrintAuthorStyle.None ) is { Spacing: PrintParagraphSpacing.Stated, SpacingModesConflict: false, Css: "html { line-height: 1.45 } :where(p) { margin-top: 0 } :where(p) { margin-bottom: 0.55em }" }, "The defaults are not normal declarations the book wins over" );
+        Assert.True( PrintParagraphStyle.Read( PrintProfileStating(), book ).Css == ":where(p) { margin-top: 0 }", "A value the book states was declared again" );
         var stated = PrintProfileStating( ( "align", "right" ), ( "indent", 24 ), ( "spaceBefore", 0 ), ( "spaceAfter", 1.25 ) );
         const string overrides = "p { text-align: right !important } p { text-indent: 24px !important } p { margin-top: 0 !important } p { margin-bottom: 1.25em !important }";
         Assert.True( PrintParagraphStyle.Read( stated, book ).Css == overrides, "The stated paragraph values do not override the paragraph: " + PrintParagraphStyle.Read( stated, book ).Css );
@@ -61,7 +63,7 @@ public sealed partial class CoreSuite
             && !none.Css.Contains( "1.25em", StringComparison.Ordinal ),
             "No paragraph spacing did not win over the stated space: " + none.Css );
         Assert.True( blank is { Spacing: PrintParagraphSpacing.BlankLine, SpacingModesConflict: false, Css: "p { margin-top: 0 !important } p { margin-bottom: 1.5em !important }" }, "A blank line between paragraphs is not its stated size: " + blank.Css );
-        Assert.True( both is { Spacing: PrintParagraphSpacing.Stated, SpacingModesConflict: true, Css: "p { margin-top: 0 } p { margin-bottom: 3em !important }" }, "Both spacing modes together did not leave the stated space and report the conflict: " + both.Css );
+        Assert.True( both is { Spacing: PrintParagraphSpacing.Stated, SpacingModesConflict: true, Css: ":where(p) { margin-top: 0 } p { margin-bottom: 3em !important }" }, "Both spacing modes together did not leave the stated space and report the conflict: " + both.Css );
         foreach ( var ( key, value ) in new[]
         {
             ( "leading", 0.9m ),

@@ -194,6 +194,10 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         items.AddRange( MarginProblems( print, profile, surface ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
 
         items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
+        if ( print.PreparationChanges is { IsEmpty: false } changes )
+        {
+            items.Add( new( PrintPreflightSeverity.Note, PreparationNote( changes ) ) );
+        }
 
         // The settings that are not applied are findings above; the stated ones that are, are named once (#596).
         if ( PrintPdfSettings.StatedAndApplied( profile ) is { IsEmpty: false } applied )
@@ -220,6 +224,14 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         };
     }
 
+    /// <summary>How many blocks of the book preparing the print changed, in all and by kind (#427), without their text, which a saved report does not hold.</summary>
+    private static string PreparationNote( ImmutableArray<PrintPreparationChange> changes )
+    {
+        return ControlsText.Format( PrintSetupText.PrintPreflightChanges, changes.Length, Count( PrintPreparationChangeKind.Text ), Count( PrintPreparationChangeKind.Structure ), Count( PrintPreparationChangeKind.Style ) );
+
+        int Count( PrintPreparationChangeKind kind ) => changes.Count( change => change.Kind == kind );
+    }
+
     /// <summary>
     /// What the margins make impossible on the odd or the even pages, which the binding gutter and the odd/even shift set
     /// apart (#416: "recto/verso parity"). The edge a printer cannot print concerns pages printed on paper of their own size;
@@ -227,13 +239,13 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
     /// </summary>
     private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
         Enumerable.Range( 0, Math.Min( print.PageCount, OddAndEvenPage ) )
-            .SelectMany( page => PrintPreviewGuides.ForPage( profile, page, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems )
+            .SelectMany( page => PrintPreviewGuides.ForPage( print, profile, page ).Problems )
             .Where( problem => surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
             .Distinct();
 
     /// <summary>
-    /// What the written PDF of the surface holds, against the page size of the profile and its bleed, or the size of its
-    /// sheets; a PDF that cannot be read back is said instead.
+    /// What the written PDF of the surface holds, against the paper the print was asked for and the bleed of the profile, or
+    /// the size of its sheets; a PDF that cannot be read back is said instead.
     /// </summary>
     private static ( PrintPdfInspection? Inspection, ImmutableArray<PrintPdfCheck> Checks ) Inspect( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
     {
@@ -241,7 +253,7 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         if ( pdf.IsDefaultOrEmpty )
             return ( null, [] );
 
-        var trim = PrintPageSizes.Trim( profile );
+        var trim = print.Paper ?? PrintPageSizes.Trim( profile );
         var expected = surface == PrintPreviewSurface.Sheets
             ? new PrintPdfExpectation( print.Sheets.Settings.SheetWidthMicrometers, print.Sheets.Settings.SheetHeightMicrometers, 0 )
             : new PrintPdfExpectation( trim.WidthMicrometers, trim.HeightMicrometers, PrintImpositionSettings.Read( profile ).BleedMicrometers );

@@ -5,7 +5,7 @@ const {execFileSync} = require('node:child_process');
 const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {snapshot, digest} = require('./module-plan.cjs');
-const {stage, gate, analyze} = require('./scoped-quality.cjs');
+const {stage, gate, analyze, inputs, config, pinnedImage} = require('./scoped-quality.cjs');
 const {impact} = require('./semantic-impact.cjs');
 
 const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
@@ -24,7 +24,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
   const run = runWith({});
   const time = (part, name, action) => stage({owner, part}, name, action, env);
   const jb = join(env.RUNNER_TEMP, 'resharper/jb');
-  const analysis = impact(root, entry, env, jb, () => store('index', env.GITHUB_SHA));
+  const analysis = impact(root, entry, env, jb, () => store('index', env.GITHUB_SHA), plan.modules);
   let inspectionTime;
 
   function inspect(part) {
@@ -75,7 +75,10 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       '### ' + owner + ' timings', '', 'Each phase runs on one runner. Setup and cache operations are excluded.', '',
       '| Scope | Phase | Seconds | Runner minutes | Outcome |', '| --- | --- | ---: | ---: | --- |', ''
     ].join('\n'));
-    const reused = store('retest');
+    const reused = store('retest') || analysis?.bind(store, () => {
+      const data = inputs(root);
+      return {image: pinnedImage(data.image), policy: config(data, {owner, part: 'source', solution: '.bookproof/modules/Inspect.source.slnx'})};
+    });
     const flags = ['-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + owner];
     let hash;
     if (reused) {

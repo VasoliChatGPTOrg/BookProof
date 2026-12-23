@@ -2,12 +2,15 @@
   <!-- Looks and geometry of the clean reading view, the annotation colors and the ink settings (#649). The host adds these styles after the shared ones. -->
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.Ribbon.Swatch.Size">16</x:Double>
+    <x:Int32 x:Key="Studio.Layout.CleanReading.BarRow">1</x:Int32>
     <x:Double x:Key="Studio.Layout.CleanReading.BarOpacity">.25</x:Double>
     <Thickness x:Key="Studio.Layout.CleanReading.BarMargin">12,10</Thickness>
     <x:Double x:Key="Studio.Layout.InkSettings.SampleHeight">88</x:Double>
-    <!-- The touch layouts replace the metrics above with these (#573): a finger cannot hover over the bar to bring it forward. -->
+    <!-- The touch layouts replace the metrics above with these (#573): the bar stands in the row of the status bar, where it hides no text from a finger. -->
     <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
-      <x:Double x:Key="Studio.Layout.CleanReading.BarOpacity">.75</x:Double>
+      <x:Int32 x:Key="Studio.Layout.CleanReading.BarRow">2</x:Int32>
+      <x:Double x:Key="Studio.Layout.CleanReading.BarOpacity">1</x:Double>
+      <Thickness x:Key="Studio.Layout.CleanReading.BarMargin">4</Thickness>
     </ResourceDictionary>
   </Styles.Resources>
   <!-- Clean reading screen (#434): the pane headers stand back so only the book shows. -->
@@ -16,6 +19,7 @@
   </Style>
   <!-- The bar of the clean screen (#439) stands back until the pointer or the focus is on it. -->
   <Style Selector="Window.studio Border.studio-clean-reading-bar">
+    <Setter Property="Grid.Row" Value="{DynamicResource Studio.Layout.CleanReading.BarRow}" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CleanReading.BarMargin}" />

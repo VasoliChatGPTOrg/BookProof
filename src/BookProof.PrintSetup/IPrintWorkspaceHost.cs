@@ -39,6 +39,15 @@ public interface IPrintWorkspaceHost
 
     Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report );
 
+    /// <summary>Shows what preparing a print changed in the book (#427); null when it is closed without going on beside the pages.</summary>
+    Task<PrintChangesChoice?> InspectChangesAsync( PrintArtifacts print );
+
+    /// <summary>Opens the workspace that has the preview, where another one is open.</summary>
+    Task ShowPreviewAsync();
+
+    /// <summary>Opens a block of the Revision at its start tag.</summary>
+    void OpenSource( PrintPreparedBlock block );
+
     /// <summary>Shows the paper catalog; null when it is cancelled.</summary>
     Task<PaperChoice?> ChoosePaperAsync( PaperCatalogRequest request );
 

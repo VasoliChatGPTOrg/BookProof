@@ -47,11 +47,13 @@ public static class PrintMargins
     /// <summary>The key of the profile setting that names the preset.</summary>
     public const string SettingKey = "margin";
 
+    /// <summary>The key of the profile setting that names the edge the book is bound on.</summary>
+    public const string BindingKey = "binding";
+
     private const string GutterKey = "gutter";
     private const string GutterPositionKey = "gutterPosition";
-    private const string BindingKey = "binding";
     private const string OddEvenShiftKey = "oddEven";
-    private const string RightBinding = "right";
+    private const string LeftBinding = "left", RightBinding = "right";
     private const string TopPosition = "top";
     private const long MicrometersPerMillimeter = 1_000;
 
@@ -108,6 +110,27 @@ public static class PrintMargins
 
     /// <summary>Whether the profile binds the book on its right edge, so that its first page is a left-hand page.</summary>
     public static bool BoundRight( PrintProfile profile ) => PrintProfiles.Value( profile, BindingKey ).Text == RightBinding;
+
+    /// <summary>
+    /// The binding edge a book states (#618: <c>page-progression-direction="rtl"</c> orders the pages from right to left): the right
+    /// one where the pages of its spine progress from right to left, or null where the book states none.
+    /// </summary>
+    public static PrintSettingValue? BindingOf( bool pagesProgressRightToLeft ) => pagesProgressRightToLeft ? PrintSettingValue.Of( RightBinding ) : null;
+
+    /// <summary>
+    /// The profile as the book is printed with it: the binding edge the book states (<see cref="BindingOf"/>) is stated in it where
+    /// the profile leaves the edge open, so that margins, running texts, sheets and spreads are all bound on the same edge.
+    /// </summary>
+    public static PrintProfile ForBook( PrintProfile profile, BookSnapshot book )
+    {
+        ArgumentNullException.ThrowIfNull( book );
+        var binding = PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( BindingKey )!, BindingOf( book.PagesProgressRightToLeft ) );
+        return Bound( profile, binding.Value.Text == RightBinding );
+    }
+
+    /// <summary>The profile with its binding on the given edge; the same profile where it is bound there already.</summary>
+    internal static PrintProfile Bound( PrintProfile profile, bool right ) =>
+        BoundRight( profile ) == right ? profile : PrintProfiles.Set( profile, BindingKey, PrintSettingValue.Of( right ? RightBinding : LeftBinding ) );
 
     /// <summary>The preset with this identifier, the margins a custom value states, or null.</summary>
     public static PrintMarginPreset? Find( string id ) => All.FirstOrDefault( preset => preset.Id == id ) ?? ParseCustom( id );

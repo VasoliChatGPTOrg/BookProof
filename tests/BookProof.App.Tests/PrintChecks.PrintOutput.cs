@@ -122,8 +122,35 @@ public sealed partial class PrintChecks
         Assert.True( Preserved( studio.Session.Project.After!, revision ) && buffer.Modified && !studio.Session.CanUndo, "Print output changed the book, the draft or the history" );
     }
 
+    // Issue #427 (acceptance audit of the print: "preview from the same prepared snapshot" and preflight without false
+    // reports): the book's own @page rule states the paper while the profile does not (#415, #444), and the print is laid out
+    // on it. The preflight compared the PDF with the paper of the profile alone, so it warned about the size of every such
+    // print. It compares with the paper the print was asked for, and still warns where the file differs from that.
+    [ AvaloniaFact( DisplayName = "A print on the paper the book's own page rule states is not reported as printed on another paper than asked for" ) ]
+    public void PreflightKnowsPaperOfBook()
+    {
+        var ( studio, untouched ) = OpenPrintStyledBook( "@page { size: A4 landscape }" );
+        Execute( studio, "workspace-print" );
+        Pump( studio.WhenIdleAsync() );
+        var print = studio.PrintPreview.Artifacts!;
+        Assert.Equal( 297.0, print.PageWidthMicrometers / 1000.0, 0.1 );
+        Assert.Equal( 210.0, print.PageHeightMicrometers / 1000.0, 0.1 );
+        var differs = ErrorText.Format( PrintModelText.PrintPdfPageSizeDiffers, 1, ErrorText.Format( PrintModelText.PrintPdfBoxSize, 297.0, 210.0 ), 148.0, 210.0 );
+        Assert.DoesNotContain( differs, Messages( print ) );
+        Assert.Contains( differs,
+            Messages( print with
+            {
+                Paper = PrintPageSizes.Trim( studio.PrintSettings.Profile )
+            } ) );
+        CloseUntouchedPrintBook( studio, untouched, "The preflight changed the book or its draft" );
+        return;
+
+        IEnumerable<string> Messages( PrintArtifacts artifacts ) => PrintPreflightReport.Create( artifacts, studio.PrintSettings.Profile, PrintPreviewSurface.Pages ).Items.Select( item => item.Message );
+    }
+
     // Issue #470 (source and version guards in print preflight): a report prepared for an older profile cannot replace the
-    // user's existing file; a change from pages to sheets also requires a retry without changing the revision.
+    // user's existing file; a change from pages to sheets also requires a retry without changing the revision. The print laid
+    // out last serves the next output while nothing changed (#427), so a step that needs a layout under way states a new value first.
     [ AvaloniaFact( DisplayName = "Print preflight refuses a report when the profile or output surface changes" ) ]
     public void PrintOutputStaleChecks()
     {
@@ -138,6 +165,7 @@ public sealed partial class PrintChecks
         Pump( studio.ExportPrintReportToAsync( report ) );
         Assert.True( File.ReadAllText( report ) != previous && Preserved( book, bytes ) );
 
+        StatePrint( studio, ( "blankLine", PrintSettingValue.Of( true ) ) );
         RefusesAfter( () => ChangeSurface( PrintPreviewSurface.Sheets ),
             "The report switched to sheets during layout and replaced the destination" );
         Pump( studio.ExportPrintReportToAsync( report ) );
@@ -178,7 +206,7 @@ public sealed partial class PrintChecks
         {
             File.WriteAllText( report, previous );
             var pending = studio.ExportPrintReportToAsync( report );
-            Assert.False( pending.IsCompleted, "The report did not wait for background layout" );
+            Assert.True( !pending.IsCompleted && studio.GlobalStatus.Text == PrintSetupText.PrintOutputPreparing, "The report did not wait for background layout" );
             change();
             Pump( pending );
             Assert.True( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged, failure );

@@ -13,10 +13,14 @@ public static class PrintEngine
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
     public static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsync( book, profile, [], cancellationToken );
 
-    /// <summary>Lays out and imposes a print like <see cref="RenderAsync(BookSnapshot, PrintProfile, CancellationToken)"/> with the fonts a host bundles for a platform without installed fonts (#567).</summary>
+    /// <summary>
+    /// Lays out and imposes a print like <see cref="RenderAsync(BookSnapshot, PrintProfile, CancellationToken)"/> with the fonts a host bundles for a platform without installed
+    /// fonts (#567). A book whose pages progress from right to left is bound on its right edge, in its pages and on its sheets, unless the profile states the edge (#618).
+    /// </summary>
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
     public static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintBundledFont> bundledFonts, CancellationToken cancellationToken )
     {
+        profile = PrintMargins.ForBook( profile, book );
         var output = await BookPrintService.RenderAsync( book, profile, bundledFonts, cancellationToken ).ConfigureAwait( false );
         var imposed = await PrintImposer.ImposeAsync( output, profile, cancellationToken ).ConfigureAwait( false );
         var pages = output.Layout.Pages;
@@ -32,7 +36,9 @@ public static class PrintEngine
             PageSources = [ .. pages.Select( page => page.TextRuns.Select( run => run.Source ).OfType<StructureAnchor>()
                 .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
-            Stages = output.Stages
+            Stages = output.Stages,
+            Paper = output.Paper,
+            PreparationChanges = output.PreparationChanges
         };
     }
 }

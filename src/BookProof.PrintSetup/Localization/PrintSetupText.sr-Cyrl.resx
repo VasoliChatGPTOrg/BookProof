@@ -148,6 +148,63 @@
   <data name="PaperUseUntrimmed" xml:space="preserve">
     <value>Необрезан табак, који се после штампе сече на мањи формат.</value>
   </data>
+  <data name="PrintChangesAdded" xml:space="preserve">
+    <value>Додато за штампу</value>
+  </data>
+  <data name="PrintChangesAfter" xml:space="preserve">
+    <value>Припремљена штампа</value>
+  </data>
+  <data name="PrintChangesBefore" xml:space="preserve">
+    <value>Извор</value>
+  </data>
+  <data name="PrintChangesCompare" xml:space="preserve">
+    <value>Упореди у радном простору</value>
+  </data>
+  <data name="PrintChangesCount" xml:space="preserve">
+    <value>измењених блокова: {0}</value>
+  </data>
+  <data name="PrintChangesHelp" xml:space="preserve">
+    <value>Избор измене приказује њену страну. Enter или двоструки клик отвара њен извор у EPUB-у.</value>
+  </data>
+  <data name="PrintChangesKind" xml:space="preserve">
+    <value>Измена</value>
+  </data>
+  <data name="PrintChangesLeftOut" xml:space="preserve">
+    <value>Изостављено из штампе</value>
+  </data>
+  <data name="PrintChangesNone" xml:space="preserve">
+    <value>Ниједан блок књиге није измењен за штампу. Типографија и подешавања стране виде се на странама.</value>
+  </data>
+  <data name="PrintChangesOutputOnly" xml:space="preserve">
+    <value>Само у штампи; EPUB остаје какав јесте</value>
+  </data>
+  <data name="PrintChangesPage" xml:space="preserve">
+    <value>стр. {0}</value>
+  </data>
+  <data name="PrintChangesPartial" xml:space="preserve">
+    <value>Измене се наводе када се припреми цела штампа.</value>
+  </data>
+  <data name="PrintChangesRow" xml:space="preserve">
+    <value>{0}. Извор: {1} Припремљена штампа: {2}</value>
+  </data>
+  <data name="PrintChangesSpaces" xml:space="preserve">
+    <value>[нерастављиви размаци: {0}]</value>
+  </data>
+  <data name="PrintChangesStructure" xml:space="preserve">
+    <value>Структура</value>
+  </data>
+  <data name="PrintChangesStyle" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="PrintChangesSummary" xml:space="preserve">
+    <value>Блокови књиге измењени за штампу: {0}. EPUB остаје какав јесте.</value>
+  </data>
+  <data name="PrintChangesText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="PrintChangesTitle" xml:space="preserve">
+    <value>Измене припреме</value>
+  </data>
   <data name="PrintChoice2Up" xml:space="preserve">
     <value>2 на табаку</value>
   </data>
@@ -556,9 +613,6 @@
   <data name="PrintCommandMetadataPage" xml:space="preserve">
     <value>Страна са метаподацима</value>
   </data>
-  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
-    <value>„{0}“ још није доступно: штампа још не примењује подешавања припреме и правила трансформације, па нема измена припреме које би се приказале (GitHub пријава #{1}). Уређивачи правила за текст, CSS и HTML приказују измене својих правила пре примене.</value>
-  </data>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>„{0}“ још није доступно: потребно је слање на штампач, које још не постоји (GitHub пријава #{1}). „Извези PDF“ уписује исту штампу у датотеку.</value>
   </data>
@@ -924,6 +978,9 @@
   </data>
   <data name="PrintPreflightBlocking" xml:space="preserve">
     <value>Спречава излаз: {0}</value>
+  </data>
+  <data name="PrintPreflightChanges" xml:space="preserve">
+    <value>Блокови књиге измењени за штампу: {0} (текст {1}, структура {2}, стил {3}).</value>
   </data>
   <data name="PrintPreflightClean" xml:space="preserve">
     <value>Ништа не стоји на путу овој штампи.</value>
@@ -1636,6 +1693,9 @@
   <data name="PrintSettingStateFromDevice" xml:space="preserve">
     <value>Из излазног уређаја: {0}</value>
   </data>
+  <data name="PrintSettingStateFromPageDirection" xml:space="preserve">
+    <value>Из смера страна књиге: {0}</value>
+  </data>
   <data name="PrintSettingStateInherited" xml:space="preserve">
     <value>Наслеђено (подразумевано {0})</value>
   </data>
@@ -1647,6 +1707,9 @@
   </data>
   <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
     <value>Постављено у профилу; замењује {0} из CSS-а књиге</value>
+  </data>
+  <data name="PrintSettingStateOverridesPageDirection" xml:space="preserve">
+    <value>Постављено у профилу; замењује {0} из смера страна књиге</value>
   </data>
   <data name="PrintSettingStateRefused" xml:space="preserve">
     <value>Вредност {0} из профила није прихваћена и нема дејство. {1}</value>
@@ -1806,6 +1869,9 @@
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>Ниједно подешавање штампе не одговара.</value>
+  </data>
+  <data name="PrintSettingsPagesRightToLeft" xml:space="preserve">
+    <value>Стране књиге иду здесна налево, па се књига повезује на десној ивици ако профил не поставља ивицу.</value>
   </data>
   <data name="PrintSettingsRedo" xml:space="preserve">
     <value>Понови измену подешавања штампе</value>

@@ -17,7 +17,7 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
     /// <summary>The height of the band at the window's top edge that reveals the ribbon in clean screen.</summary>
     private const double CleanRevealBand = 6;
 
-    /// <summary>The bar over the corner of the book, which is made when the clean screen is first shown.</summary>
+    /// <summary>The bar in the corner of the screen, which is made when the clean screen is first shown.</summary>
     private readonly Lazy<Control> _bar = new( createBar );
 
     /// <summary>Whether clean screen maximized the editor itself, so leaving it restores the panels it hid.</summary>
@@ -63,7 +63,7 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
         CollapseRow( ( ( Grid ) view.DocumentHost.Content! ).RowDefinitions[ 0 ], clean );
         if ( clean )
         {
-            Place( view.Shell, _bar.Value, 1 );
+            view.Shell.Children.Add( _bar.Value );
         }
         else
         {

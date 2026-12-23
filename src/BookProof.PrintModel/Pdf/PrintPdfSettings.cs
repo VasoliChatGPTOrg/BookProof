@@ -84,6 +84,12 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
     /// <summary>How much the diagnostics of the print hold (<c>verbose</c>).</summary>
     public PrintDiagnosticsDetail Detail { get; init; }
 
+    /// <summary>
+    /// Whether the file says that it is read from right to left (#618): the book is bound on its right edge, and a viewer that
+    /// shows two pages at once then puts the earlier one on the right.
+    /// </summary>
+    public bool ReadsRightToLeft { get; init; }
+
     /// <summary>Whether the file claims a PDF/A level.</summary>
     public bool IsPdfA => Format is PrintPdfFormat.PdfA2B or PrintPdfFormat.PdfA2U;
 
@@ -114,6 +120,7 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
             ImageQuality = ( int ) PrintProfiles.Value( profile, ImageQualityKey ).Number,
             RetainsStages = retainsStages,
             IndentsStages = retainsStages && On( PrettyKey ),
+            ReadsRightToLeft = PrintMargins.BoundRight( profile ),
             Detail = PrintProfiles.Value( profile, VerboseKey ).Text switch
             {
                 "detailed" => PrintDiagnosticsDetail.Detailed,

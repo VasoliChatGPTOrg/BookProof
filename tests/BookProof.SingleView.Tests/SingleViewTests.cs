@@ -154,6 +154,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( Keyboards ) ) ]
     public void WordByTouch( string name, int width, int height, int keyboard ) => _suite.WordByTouch( name, width, height, keyboard );
 
+    // Issue #439 ("Native mouse/touch/stylus strokes"; "Test draw vs scroll/lookup, eraser hit testing, zoom/rotation"; mock-up "clean toolbar") on a phone and a
+    // tablet that are turned, with the targets and the report of #573, criteria 1 and 4.
+    [ AvaloniaTheory( DisplayName = "One finger draws on the page while two scroll and zoom it, the ink stays at its word when the device turns, and the tools of the clean screen fit a finger" ) ]
+    [ InlineData( "phone", 390, 844 ) ]
+    [ InlineData( "tablet", 1280, 800 ) ]
+    public void InkByTouch( string name, int width, int height ) => _suite.InkByTouch( name, width, height );
+
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]
     public void TypingInTools() => _suite.TypingInTools();

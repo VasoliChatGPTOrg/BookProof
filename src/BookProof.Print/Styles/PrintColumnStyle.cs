@@ -23,19 +23,11 @@ public sealed record PrintColumnStyle( int Columns, string Css )
     /// <summary>The unit the gap setting is kept in, which is also its CSS unit.</summary>
     private const string GapUnit = "mm";
 
+    /// <summary>The elements around the documents, where a book states columns for all of its text.</summary>
+    private const string Outer = HtmlTags.Html + ", " + HtmlTags.Body;
+
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ ColumnsKey, ColumnGapKey ];
-
-    /// <summary>Inline declarations for the generated root and body, so outer columns cannot wrap a stated count.</summary>
-    public static string OuterDeclaration( PrintProfile profile )
-    {
-        if ( profile.Values.ContainsKey( ColumnsKey ) )
-            return $"{CssProperties.Columns}: {CssVocabulary.Auto} !important";
-
-        return profile.Values.TryGetValue( ColumnGapKey, out var gap )
-            ? $"{CssProperties.ColumnGap}: {CssGap( gap )} !important"
-            : "";
-    }
 
     /// <summary>
     /// The column style of a profile for a book whose CSS states what <paramref name="author"/> holds; <paramref name="documents"/>
@@ -50,13 +42,15 @@ public sealed record PrintColumnStyle( int Columns, string Css )
         var gap = PrintUserCss.Resolve( profile, author, ColumnGapKey );
         var count = decimal.ToInt32( columns.Value.Number );
         if ( columns.Origin != PrintSettingOrigin.Profile )
-            return new( count, "" );
+            return new( count, gap.Origin == PrintSettingOrigin.Profile ? PrintUserCss.Rule( Outer, CssProperties.ColumnGap, CssGap( gap.Value ), true ) : "" );
 
+        // Columns of the book around the documents would wrap the stated ones.
         if ( count <= 1 )
-            return new( count, PrintUserCss.Rule( documents, CssProperties.Columns, CssVocabulary.Auto, true ) );
+            return new( count, PrintUserCss.Rule( Outer + ", " + documents, CssProperties.Columns, CssVocabulary.Auto, true ) );
 
         return new( count,
             string.Join( " ",
+                PrintUserCss.Rule( Outer, CssProperties.Columns, CssVocabulary.Auto, true ),
                 PrintUserCss.Rule( documents, CssProperties.Columns, count.ToString( CultureInfo.InvariantCulture ), true ),
                 PrintUserCss.Rule( documents, CssProperties.ColumnGap, CssGap( gap.Value ), true ) ) );
     }

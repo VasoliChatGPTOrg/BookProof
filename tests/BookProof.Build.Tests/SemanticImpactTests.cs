@@ -9,6 +9,29 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed class SemanticImpactTests
 {
+    // #703. Only an independent type declaration is eligible for name-based filtering.
+    [ Theory ]
+    [ InlineData( "namespace A; public class Extra {}", "Extra" ) ]
+    [ InlineData( "namespace A; public static class Extra {}", null ) ]
+    [ InlineData( "namespace A; public partial class Extra {}", null ) ]
+    [ InlineData( "namespace A; public class Extra : Base {}", null ) ]
+    [ InlineData( "global using System; namespace A; public class Extra {}", null ) ]
+    [ InlineData( "namespace A; class Extra {} class Other {}", null ) ]
+    public void OnlyIndependentClassFilesCanBypassRecompilation( string source, string? expected ) =>
+        Assert.Equal( expected, BindingSurface.StandaloneClass( CSharpSyntaxTree.ParseText( source, cancellationToken: TestContext.Current.CancellationToken ) ) );
+
+    // #703. A Debug index cannot prove that a type is unused in a Release-only branch.
+    [ Fact ]
+    public void ConditionalReferencesRequireFreshAnalysis() =>
+        Assert.Contains( "conditional compilation", Index( """
+            class App
+            {
+            #if !DEBUG
+                private Extra field;
+            #endif
+            }
+            """ ).Fallback );
+
     private static readonly string CoreLibraryPath = Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), typeof( object ).Assembly.GetName().Name + ".dll" );
 
     // #703. Expression bodies do not change the declaration. Optional parameter defaults do affect callers.
@@ -22,6 +45,7 @@ public sealed class SemanticImpactTests
         Assert.Equal( before.Contract, body.Contract );
         Assert.NotEqual( before.Implementation, body.Implementation );
         Assert.NotEqual( before.Contract, contract.Contract );
+        return;
 
         static SymbolFingerprint Read( string parameter, string body ) =>
             Assert.Single( Index( $"public class A {{ public int Value(int x = {parameter}) => {body}; }}" ).Symbols,
@@ -92,6 +116,7 @@ public sealed class SemanticImpactTests
         Assert.Equal( Hash( "1", first, first ), Hash( "1", second, second ) );
         Assert.NotEqual( Hash( "1", first, first ), Hash( "2", second, second ) );
         Assert.NotEqual( Hash( "1", first, first ), Hash( "1", first, second ) );
+        return;
 
         static string Hash( string version, string suffix, string revision ) => InspectionMetadata.Source(
             CSharpSyntaxTree.ParseText( $"[assembly: System.Reflection.AssemblyInformationalVersionAttribute(\"{version}+{suffix}\")]" ), revision );
@@ -117,6 +142,15 @@ public sealed class SemanticImpactTests
             }
 
             var proof = ReferenceProof.Read( directory.FullName, module, package, string.Empty );
+            var localized = module with
+            {
+                Assets = [ asset, "lib/net11.0/sr-Latn/Sample.resources.dll", "lib/net11.0/sr-Cyrl/Sample.resources.dll" ]
+            };
+            Assert.NotNull( ReferenceProof.Read( directory.FullName, localized, package, string.Empty ) );
+            Assert.Null( ReferenceProof.Read( directory.FullName, module with
+            {
+                Assets = [ asset, "lib/net11.0/Extra.dll" ]
+            }, package, string.Empty ) );
             Assert.NotNull( proof );
             Assert.Equal( PackageVerifier.Hash( implementation ), proof.Implementation );
             File.WriteAllText( implementation, "changed" );

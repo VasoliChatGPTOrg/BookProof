@@ -95,10 +95,10 @@ public sealed partial class CoreSuite
     {
         var book = PrintAuthorStyle.Read( [ "body { font-family: Verdana, sans-serif; font-size: 9pt }" ], cancellationToken: TestContext.Current.CancellationToken );
         var defaults = PrintFontStyle.Read( PrintProfileStating(), PrintAuthorStyle.None );
-        Assert.True( defaults is { Scale: null, DecomposesLigatures: false, SizeScaleNotValid: false, EmbeddingNotAdjustable: false, StatedFamilies.IsEmpty: true, Css: "html { font-family: \"Georgia\", serif } html { font-size: 11pt } pre, code, kbd, samp, tt { font-size: 10pt }" }
+        Assert.True( defaults is { Scale: null, DecomposesLigatures: false, SizeScaleNotValid: false, EmbeddingNotAdjustable: false, StatedFamilies.IsEmpty: true, Css: "html { font-family: \"Georgia\", serif } html { font-size: 11pt } :where(pre, code, kbd, samp, tt) { font-size: 10pt }" }
             && defaults.GenericFonts.SequenceEqual( [ new( "serif", "Georgia", false ), new( "sans-serif", "Arial", false ) ] ),
             "The defaults are not declarations the book wins over: " + defaults.Css );
-        Assert.True( PrintFontStyle.Read( PrintProfileStating(), book ) is { Scale: null, Css: "pre, code, kbd, samp, tt { font-size: 10pt }" }, "A font or size the book states was declared again" );
+        Assert.True( PrintFontStyle.Read( PrintProfileStating(), book ) is { Scale: null, Css: ":where(pre, code, kbd, samp, tt) { font-size: 10pt }" }, "A font or size the book states was declared again" );
         var stated = PrintFontStyle.Read( PrintProfileStating( ( "font", "Times New Roman" ),
             ( "fallback", "sans-serif" ),
             ( "size", 12.5 ),

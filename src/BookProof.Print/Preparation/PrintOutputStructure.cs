@@ -29,9 +29,9 @@ public static class PrintOutputStructure
     /// <summary>The settings applied here.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ "chapterMark", "breakXpath", StartXPathKey, "removeFirstImage" ];
 
-    /// <summary>The print stylesheet of the structure classes.</summary>
-    public const string Css = $".{PageBreakClass} {{ break-before: page }} .{RectoBreakClass} {{ break-before: recto }} "
-        + $".{VersoBreakClass} {{ break-before: verso }} .{ChapterRuleClass} {{ border-top: 0.5pt solid currentColor; padding-top: 0.5em }}";
+    /// <summary>The print stylesheet of the structure classes, which holds against what the book states of the same elements.</summary>
+    public const string Css = $".{PageBreakClass} {{ break-before: page !important }} .{RectoBreakClass} {{ break-before: recto !important }} "
+        + $".{VersoBreakClass} {{ break-before: verso !important }} .{ChapterRuleClass} {{ border-top: 0.5pt solid currentColor !important; padding-top: 0.5em !important }}";
 
     /// <summary>
     /// The output copy with the profile's chapter marks, breaks, reading start and first-image removal applied, and how many

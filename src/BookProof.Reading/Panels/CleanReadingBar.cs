@@ -4,7 +4,8 @@ namespace Vipl.BookProof.Reading;
 
 /// <summary>
 /// The commands that a reader needs while only the book shows (#439): the marks, a note, the drawing tools, Undo and the way back. The bar stands back in the
-/// corner until the pointer or the focus is on it.
+/// corner of the page until the pointer or the focus is on it. A finger cannot hover, and it reaches for the lines under such a bar, so for touch the bar has a
+/// row of its own under the page, in the place of the status bar.
 /// </summary>
 public static class CleanReadingBar
 {

@@ -47,7 +47,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         Revision ++;
         RequiresXhtml = requireXhtml;
         ValidateCurrent();
-        RecordDraftEdit( before, beforeXhtml, beforePreview );
+        RecordDraftEdit( Clock.Next(), before, beforeXhtml, beforePreview );
         Changed?.Invoke( this, EventArgs.Empty );
     }
 

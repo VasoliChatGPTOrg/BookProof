@@ -16,12 +16,7 @@ public sealed record PrintRibbonCommand( PrintRibbonBinding Binding, string Titl
     public bool Checkable => Binding.Checkable;
 
     /// <summary>Why the command cannot run whatever the project holds: the part it waits for and the issue that builds it.</summary>
-    public string? Waiting => Binding.Prerequisite switch
-    {
-        PrintRibbonPrerequisite.Printer => ControlsText.Format( PrintSetupText.PrintCommandNeedsPrinter, Title, Issue ),
-        PrintRibbonPrerequisite.Preparation => ControlsText.Format( PrintSetupText.PrintCommandNeedsPreparation, Title, Issue ),
-        _ => null
-    };
+    public string? Waiting => Binding.Prerequisite == PrintRibbonPrerequisite.Printer ? ControlsText.Format( PrintSetupText.PrintCommandNeedsPrinter, Title, Issue ) : null;
 }
 
 /// <summary>

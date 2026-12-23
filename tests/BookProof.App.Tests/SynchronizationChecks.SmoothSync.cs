@@ -62,17 +62,13 @@ public sealed partial class SynchronizationChecks
     public void LockedSynchronizationMovesFollower() => SmoothSyncTest( ( studio, leader, follower ) =>
     {
         var start = follower.Offset.Y;
-        var watch = Stopwatch.StartNew();
         var movedDuringScroll = false;
         WheelOver( studio, leader );
         for ( var step = 1; step <= SmoothSyncScrollSteps; step ++ )
         {
             leader.Offset = new( 0, leader.Viewport.Height * .15 * step );
-            while ( watch.Elapsed < SmoothSyncScrollInterval * step )
-            {
-                Dispatcher.UIThread.RunJobs();
-                Thread.Sleep( 1 );
-            }
+            // #675. A slow layout on the first wheel event must not consume every later frame interval.
+            PumpFramesFor( SmoothSyncScrollInterval );
 
             movedDuringScroll |= step < SmoothSyncScrollSteps && Math.Abs( follower.Offset.Y - start ) > 1;
         }

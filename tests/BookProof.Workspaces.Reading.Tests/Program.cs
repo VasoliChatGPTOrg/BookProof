@@ -20,7 +20,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         Assert.Equal( "RibbonReading", pages[ 0 ].Page.Title() );
         Assert.Equal( "RibbonAnnotations", pages[ 1 ].Page.Title() );
         Ordered( pages[ 0 ], "navigation", "chapters", "typography", "flow", "source-pages" );
-        Ordered( pages[ 1 ], "text-marks", "draw", "colors", "margins", "review-marks" );
+        Ordered( pages[ 1 ], "text-marks", "draw", "ink", "colors", "margins", "review-marks" );
     }
 
     // #671 and #441. Standalone Reading omits the dictionary group and retains its fields.
@@ -35,7 +35,8 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         }, RibbonColumn ] );
     }
 
-    // #441. All ink tools are toggles and the two margin controls remain paired.
+    // #441. All ink tools are toggles and the two margin controls remain paired. #439: the color and the width of the ink stand beside its tools
+    // ("Mockup location: Annotations · Draw, color/thickness, eraser, Undo").
     [ Fact ]
     public void AnnotationToolsKeepToggleAndMarginPairs()
     {
@@ -46,7 +47,11 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
                 RibbonRow { Items: [ RibbonButton { Id: "ink-pen", Checkable: true }, RibbonButton { Id: "ink-pencil", Checkable: true } ] },
                 RibbonRow { Items: [ RibbonButton { Id: "ink-marker", Checkable: true }, RibbonButton { Id: "ink-eraser", Checkable: true } ] } ]
         } ] );
-        Assert.True( marks.Sections[ 3 ].Create().Items is [ RibbonColumn
+        Assert.True( marks.Sections[ 2 ].Create().Items is [ RibbonColumn
+        {
+            Items: [ RibbonField { Kind: RibbonFieldKind.InkColors }, RibbonRow { Items: [ RibbonField { Kind: RibbonFieldKind.InkWidth }, RibbonButton { Id: "ink-settings" } ] } ]
+        } ] );
+        Assert.True( marks.Sections[ 4 ].Create().Items is [ RibbonColumn
         {
             Items: [ RibbonField { Kind: RibbonFieldKind.AnnotationMarginSide }, RibbonField { Kind: RibbonFieldKind.AnnotationMarginWidth } ]
         } ] );

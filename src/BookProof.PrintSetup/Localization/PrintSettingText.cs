@@ -37,8 +37,9 @@ public static class PrintSettingText
     };
 
     /// <summary>
-    /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the output device, a
-    /// value the profile sets, or an explicit zero or empty text; and when a hand-over toggle keeps the profile's value from applying.
+    /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the page direction of the
+    /// book for its binding edge (#618), the output device, a value the profile sets, or an explicit zero or empty text; and
+    /// when a hand-over toggle keeps the profile's value from applying.
     /// A value the profile file wrote that this version refused is named first, as written, since the field inherits instead.
     /// Issue #443 (contextual dependencies, engine-not-applied status): what else keeps the value from the print follows: a
     /// toggle it conflicts with, a toggle it waits for, and a print that does not apply the setting yet.
@@ -158,17 +159,20 @@ public static class PrintSettingText
     {
         var definition = status.Definition;
         var effective = Value( definition, status.Effective.Value );
+        var fromPages = status.BookCss?.Source == PrintAuthorSource.PageProgression;
         if ( !status.ProfileYields )
         {
             return status.Kind switch
             {
                 PrintSettingStatusKind.Default => ControlsText.Format( PrintSetupText.PrintSettingStateInherited, effective ),
+                PrintSettingStatusKind.BookCss when fromPages => ControlsText.Format( PrintSetupText.PrintSettingStateFromPageDirection, effective ),
                 PrintSettingStatusKind.BookCss => ControlsText.Format( PrintSetupText.PrintSettingStateFromBookCss, effective, Source( status.BookCss?.Source ?? PrintAuthorSource.StyleRule ) ),
                 PrintSettingStatusKind.Device => ControlsText.Format( PrintSetupText.PrintSettingStateFromDevice, effective ),
                 PrintSettingStatusKind.ExplicitEmpty => ControlsText.Format( PrintSetupText.PrintSettingStateExplicitEmpty, Inherited( status ) ),
                 _ when !status.Overrides => PrintSetupText.PrintSettingStateStated,
                 _ when status.Inherited.Origin == PrintSettingOrigin.Document
-                    => ControlsText.Format( PrintSetupText.PrintSettingStateOverridesBookCss, Value( definition, status.Inherited.Value ) ),
+                    => ControlsText.Format( fromPages ? PrintSetupText.PrintSettingStateOverridesPageDirection : PrintSetupText.PrintSettingStateOverridesBookCss,
+                        Value( definition, status.Inherited.Value ) ),
                 _ => ControlsText.Format( PrintSetupText.PrintSettingStateChanged, Value( definition, status.Inherited.Value ) )
             };
         }
