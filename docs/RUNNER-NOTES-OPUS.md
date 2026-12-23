@@ -27,6 +27,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — one pagination engine, its proof and its limits (#417)
+
+- **Assignment.** Runner Opus-4 checked the whole text of [#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)
+  against main. Most of it was delivered by earlier print tickets.
+- **New checks.** `CoreSuite.PrintGolden.cs` (page model with source elements and offsets, page sides behind a blank page),
+  `PrintWork.cs` (cancellation while the engine works), `PrintCapabilities.cs` (formulas, drawings, content too wide or too
+  tall, pictures) and `PrintArtifactSuite.cs` in the contracts (one layout for every output, exact revision and profile,
+  invalid drafts).
+- **New page.** [PRINT-CAPABILITIES.md](design/PRINT-CAPABILITIES.md) states what the engine sets and its limits.
+- **Limits.** Some content is lost without a finding (`iframe`, `canvas`, parts of MathML, `epub:switch`), and the anchor of
+  a cell in a table without a `tbody` names one. The page lists them; the correction belongs to the owner of the print code.
+- **Not verified.** Windows, macOS and a real printer.
+
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 
 - **Assignment.** #687 collects what the audits of #603, #388 and the citation work left without evidence. Most of its points have checks. Three had none.
