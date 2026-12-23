@@ -58,7 +58,6 @@ internal static class GeneratedEmphasisNormalization
         var preview = SourceCleanupPreview.Apply( inputs.Source, changes, ct );
         if ( changes.Count == 0 )
             return new( preview, new() );
-        SourceText.ValidateXhtml( preview.After );
         var excludedAfter = excludedBefore.Select( preview.MapOffset ).ToHashSet();
         foreach ( var insertion in inserted )
         {

@@ -82,6 +82,8 @@ public sealed partial class FormattingSuite
         await Runs( ( "delete-style", "delete>quote" ), ( "rename-style", "rename>quote" ) );
         // A per-style ID names its own style and keeps the dialog mode of its command.
         await Runs( ( "modify-style:title", "modify-style>title" ), ( "duplicate-style:title", "duplicate-style>title" ), ( "rename-style:title", "rename>title" ), ( "delete-style:title", "delete>title" ), ( "find-style-instances:title", "instances>title" ) );
+        await Runs( ( "rename-style:class:imported", "rename>class:imported" ) );
+        Assert.False( router.HasHandler( "rename-style:" ) );
         await Runs( plain );
         // The selection commands follow only the paragraph rule, in the current locale.
         Speak( "sr-Latn" );

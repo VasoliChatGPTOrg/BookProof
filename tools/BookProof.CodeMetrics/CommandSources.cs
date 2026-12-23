@@ -39,7 +39,8 @@ internal sealed class CommandSources
             var unit = EditionSyntax.Parse( SourceText.From( source ) );
             _files[ name ] = unit;
             IndexConstants( unit );
-            if ( surface )
+            // #704. The Shell menu section "save" shares its name with a command. Only placements count.
+            if ( surface && name != "ShellMenu.cs" )
             {
                 _placements[ name ] = Literals( unit ).ToHashSet();
             }
@@ -184,8 +185,27 @@ internal sealed class CommandSources
         }
     }
 
+    // #704. ShellMenu.Section takes a section ID, rank and caption before its command rows.
+    internal static IEnumerable<ExpressionSyntax> MenuCommands( CompilationUnitSyntax unit ) =>
+        unit.DescendantNodes().OfType<InvocationExpressionSyntax>()
+            .Where( call => call.Expression is IdentifierNameSyntax { Identifier.ValueText: "Section" } )
+            .SelectMany( call => call.ArgumentList.Arguments.Skip( 3 ) )
+            .Select( argument => argument.Expression ).OfType<TupleExpressionSyntax>()
+            .Where( row => row.Arguments.Count == 3 )
+            .Select( row => row.Arguments[ 0 ].Expression );
+
     private void IndexPlacements( string name, CompilationUnitSyntax unit )
     {
+        if ( name == "ShellMenu.cs" )
+        {
+            foreach ( var command in MenuCommands( unit ) )
+            {
+                if ( Resolve( command ) is { } id )
+                {
+                    Add( _placements, name, id );
+                }
+            }
+        }
         foreach ( var creation in unit.DescendantNodes().OfType<ObjectCreationExpressionSyntax>() )
         {
             if ( creation.ArgumentList is not { } arguments )

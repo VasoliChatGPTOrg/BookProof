@@ -20,6 +20,7 @@ using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
 
