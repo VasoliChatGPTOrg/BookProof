@@ -20,8 +20,6 @@ public sealed partial class StudioWindow
 
         public Task<bool> OpenAsync( object target, Func<bool>? mayRestore = null, bool goes = false ) => Window.BookLocations.OpenAsync( target, mayRestore, goes );
 
-        public bool Reading( BookSide side ) => Window.Synchronizer.Reading.GetValueOrDefault( side );
-
         public ReadingPosition? Viewport( BookSide side ) => Window.Positions.Viewport( side );
 
         public DesignDocument Model( SourceBuffer buffer ) => Window.Linked.SourceLocationModel( buffer );
@@ -57,7 +55,7 @@ public sealed partial class StudioWindow
     private void RegisterBookNavigation()
     {
         Action<string> report = message => GlobalStatus.Text = message;
-        NoteNavigator navigator = new( () => _closed ? null : Session, Linked.SourceLocationModel, Places.GoAsync, report );
+        NoteNavigator navigator = new( () => _closed ? null : Session, Positions.PlaceRead, Linked.SourceLocationModel, Places.GoAsync, report );
         BookNavigationCommands commands = new( Places, new( NavigationHost, Places, report ), navigator );
         commands.Register( _commandRouter, ShowBookContentsAsync, ShowNotesAsync, () => PanelUnavailable( PanelToggles.NotesPane ), BookViewUnavailable );
         commands.RegisterLinks( _commandRouter, RibbonElement, ContextUnavailable, () => ControlsText.SelectMatchingDocumentObject );

@@ -15,6 +15,9 @@ public interface IReadingPositionHost
     /// <summary>Whether a click reads the book or draws on it now, so that it leaves a caret in a paragraph that nobody opened for typing (#440, #439).</summary>
     bool ClicksRead { get; }
 
+    /// <summary>Whether the page of a side has moved since the caret or the last jump, so that the screen says where the reader is.</summary>
+    bool IsReading( BookSide side );
+
     void UpdateLayout();
 
     void ShowStatus( string message );

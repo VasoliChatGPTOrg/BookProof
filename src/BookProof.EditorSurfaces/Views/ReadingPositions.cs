@@ -1,4 +1,5 @@
 using Avalonia.Threading;
+using Vipl.BookProof.DocumentNavigation;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.EditorSurfaces;
@@ -255,22 +256,25 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         {
             if ( !Views[ place.Side ].TryGetDesignBlock( ( place.Path, place.BlockIndex!.Value ), out var block ) )
                 return false;
-            block.BringIntoView();
+            // A view that is lower than the paragraph would show its beginning only, so there the line of the place counts.
+            var exceeds = block.Bounds.Height > Views[ place.Side ].DesignScroll?.Viewport.Height;
+            block.BringIntoView( exceeds && LineOf( block, place.TextOffset ) is { } line ? line : new( block.Bounds.Size ) );
             return true;
         }
     }
 
     /// <summary>
-    /// Goes to a place that the reader chose (#414), which then stands at the top of Design. A place that names nothing in the chapter is the chapter's beginning and leaves
-    /// the caret where it was; a named place that the chapter does not have is looked for from there.
+    /// Goes to a place that the reader chose (#414). Its line then stands at the top of Design, and a heading shows whole. A place that names nothing in the chapter is the chapter's
+    /// beginning and leaves the caret where it was; a named place that the chapter does not have is looked for from there.
     /// </summary>
     public void Go( DocumentLocation location, SourceBuffer buffer )
     {
         var ( side, path ) = ( location.Side, location.Path );
         var named = location.ElementId is not null || location.SourceOffset is not null;
-        if ( named && Linked.SourceLocationModel( buffer ).BlockToRead( location ) is { } index )
+        if ( named && Linked.SourceLocationModel( buffer ) is var model && model.BlockToRead( location ) is { } index )
         {
-            Show( location, buffer, index, place => Views[ side ].ScrollDesignBlock( path, index, ShareAbove( place ), offBand: false ) is not null );
+            var heading = HtmlGrammar.Headings.Contains( model.Blocks[ index ].LocalName );
+            Show( location, buffer, index, place => Views[ side ].ScrollDesignBlock( path, index, heading ? 0 : ShareAbove( place ), offBand: false ) is not null );
             return;
         }
 
@@ -284,6 +288,60 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             Views[ side ].ScrollDesignBlock( path, 0, 0, offBand: false );
         } );
         Arrive( named ? location : beginning, beginning, !named );
+    }
+
+    /// <summary>
+    /// The source place that the reader is at (#414), the one that the status bar names: the first whole line on the screen once the page has moved, otherwise the caret or the place of
+    /// the last jump. A document in which nobody has read yet is at its beginning, and an image has no place to name.
+    /// </summary>
+    public ( SourceBuffer Buffer, int Offset )? PlaceRead()
+    {
+        var side = State.ActiveSide;
+        var ( path, location, share ) = DocumentPosition.Resolve( State, side, State.ActivePath, host.IsReading( side ) );
+        if ( path is null )
+            return null;
+        var buffer = Session.FindBuffer( side, path ) ?? ( Session.BookFor( side )?.FindDocument( path ) is null ? null : Session.Open( side, path ) );
+        if ( buffer is null )
+            return null;
+        var place = location is null ? new( side, path )
+        {
+            BlockIndex = 0
+        } : FirstLine( location, share );
+        return ( buffer, Linked.ResolveSourceOffset( buffer, place, 0 ) );
+    }
+
+    /// <summary>Whether the last lines of the book stand on the screen, which is as far as its reader can go.</summary>
+    public bool ShowsEnd()
+    {
+        var side = State.ActiveSide;
+        if ( Linked.ReadingInput( side ) != EditorView.Design || Views[ side ].DesignScroll is not { Viewport.Height: > 0 } scroll || Session.BookFor( side ) is not { } book )
+            return false;
+        return scroll.Offset.Y >= scroll.Extent.Height - scroll.Viewport.Height - ReadingScreens.Tolerance &&
+            ( State.ScopeFor( side, book ) == BookViewScope.EntireEpub || book.Documents is [ .., var last ] && last.Path == State.ResourceFor( side, book ) );
+    }
+
+    /// <summary>
+    /// The viewport stores a page as a paragraph and the share of it above the screen. The text of that place is the first whole line on the screen, which belongs to the next paragraph
+    /// when the last line of this one is cut.
+    /// </summary>
+    private DocumentLocation FirstLine( DocumentLocation place, double share )
+    {
+        var views = Views[ place.Side ];
+        if ( share <= 0 || place is not { SourceOffset: null, BlockIndex: { } index } || !views.TryGetLaidOutDesignBlock( ( place.Path, index ), out var block ) ||
+             EditableDesignParagraph.DisplayOf( block ) is not { IsVisible: true } display || display.TranslatePoint( default, block ) is not { } corner )
+            return place;
+        if ( DesignTextSelection.LineBelow( display, share * block.Bounds.Height - corner.Y ) is { } text )
+        {
+            return place with
+            {
+                TextOffset = text
+            };
+        }
+
+        return !views.TryGetLaidOutDesignBlock( ( place.Path, index + 1 ), out _ ) ? place : new( place.Side, place.Path )
+        {
+            BlockIndex = index + 1
+        };
     }
 
     /// <summary>The viewport of a side as it stands, for <see cref="Return"/>.</summary>
@@ -363,14 +421,17 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         host.ReadingChanged( place.Side, revealed: true );
     }
 
-    /// <summary>The share of a paragraph above the line that holds a place, or none while that line is on the first screen of the paragraph.</summary>
-    private double ShareAbove( DocumentLocation place )
+    /// <summary>The share of a paragraph above the line that holds a place, or none for its first line.</summary>
+    private double ShareAbove( DocumentLocation place ) =>
+        place.BlockIndex is { } index && Views[ place.Side ].TryGetDesignBlock( ( place.Path, index ), out var block ) &&
+        LineOf( block, 0 ) is { } first && LineOf( block, place.TextOffset ) is { } line && line.Top > first.Top ? line.Top / Math.Max( 1, block.Bounds.Height ) : 0;
+
+    /// <summary>The line of a paragraph that holds a text offset, in the coordinates of its block.</summary>
+    private static Rect? LineOf( Control block, int offset )
     {
-        var views = Views[ place.Side ];
-        if ( place.TextOffset == 0 || place.BlockIndex is not { } index || !views.TryGetDesignBlock( ( place.Path, index ), out var block ) || EditableDesignParagraph.DisplayOf( block ) is not { } display )
-            return 0;
-        var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, place.TextOffset ) );
-        return line.Bottom <= views.DesignScroll?.Viewport.Height ? 0 : line.Top / Math.Max( 1, block.Bounds.Height );
+        if ( EditableDesignParagraph.DisplayOf( block ) is not { IsVisible: true } display || display.TranslatePoint( new( display.Padding.Left, display.Padding.Top ), block ) is not { } corner )
+            return null;
+        return display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, offset ) ).Translate( corner );
     }
 
     public void RestoreWorkspaceReading() => Restore( typing: true );

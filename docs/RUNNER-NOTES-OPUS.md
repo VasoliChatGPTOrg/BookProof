@@ -27,6 +27,23 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the page on the screen is the place of the reader (#414)
+
+- **Assignment.** The rest of the claim on #414 (7980459958): its V15 text wants reading progress and bookmarks in the reading workspace, #437 "progress based on actual document not synthetic count".
+- **What was wrong.** Nobody clicks in a book to read it, but four things waited for a click.
+  - *Add bookmark* was refused until somebody clicked in the text. After a click it kept that place, whatever the screen showed.
+  - The progress in the bookmarks panel named no document, and after a jump it stayed at the target of the jump.
+  - *Next source page* counted from the last click or jump. A page mark between two paragraphs did not move the page.
+  - *Go to* a bookmark, an annotation or an ink mark opened the source code, also in the middle of reading.
+- **One place.** `ReadingPositions.PlaceRead` says where the reader is, by the rule that the status bar has (`DocumentPosition.Resolve`): the first whole line on the screen once the page has moved, otherwise
+  the caret or the place of the last jump. Bookmarks, progress, source pages and notes all ask it.
+- **A bookmark** keeps the text that the reader sees selected, or the caret of an open editor. Without them it keeps the page, and going back to it shows the same lines at the top.
+- **Marks open in the view that is being read.** Design shows the line of a mark at the top and selects its text there. Code selects it as before. A draft with an error and a resource that is no
+  chapter open in Code, because they have no page.
+- **At the top** stands the line of the place, as in the approved mock-up, also when it is in the middle of a paragraph. A heading shows whole.
+- **Progress** stands in the status bar of the Reading workspace too, and it is 100 % when the last lines of the book are on the screen. The other workspaces keep their status.
+- *Found by the contract of the reader edition:* that edition has no Navigation module, so the captions of its ribbon have to be in the catalog of Reading, as those of Back and Forward are.
+
 ## 2026-12-23 — the focus ring stands where the platform does not cut it off (#57)
 
 - **Found** in the pictures for #414: a toggle command that had the focus showed a dot at one corner. QUALITY-01 (2beb37dd8) asks for one accent ring at every control.
