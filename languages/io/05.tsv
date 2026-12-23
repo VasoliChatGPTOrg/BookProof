@@ -99,7 +99,7 @@
 1299	Diminutar {0}
 1300	Efacar {0}
 1301	Direta formatizo aplikita al selektita paragrafi.
-1302	Selektita paragrafi: {0}. Nur markizita proprajo chanjas. Nemarkizita proprajo e komuna nomizita stili retenas sua existanta valori. Enskribez CSS-longesi kun unaji ube to bezonesas.
+1302	Selektita paragrafi: {0}. Nur markizita propraji chanjesas. Nemarkizita propraji e komuna nomizita stili retenas sua existanta valori. Enskribez CSS-longesi kun unaji ube to bezonesas.
 1303	La selekto di paragrafi o lua fonto chanjesis dum ke la dialogo esis apertita. Riapertez la paragrafo-formatizo por la nuna selekto.
 1304	Duopligar {0}…
 1305	Longa streko (—)
@@ -164,7 +164,7 @@
 1364	Selektez repetita paragrafo-modelo ed aprobez lua nova stilo-nomo. La prevido montras lua komuna CSS ed exakta XHTML-chanji. Importacita CSS restas netushita. Aplikar kreas un desfacebla transakto.
 1365	Domeno
 1366	Nomo por la aprobita stilo
-1367	Proprajo forigita: {0} · Span forigita: {1} · Span unionita: {2} · Neuzata reguli forigita: {3} · Kunigita modeli: {4} · Omisita: {5}
+1367	Propraji forigita: {0} · Span forigita: {1} · Span unionita: {2} · Neuzata reguli forigita: {3} · Kunigita modeli: {4} · Omisita: {5}
 1368	La selektita paragrafi nun komencas nova pagino en paginizanta lektili; Desfacar forigas la rupto.
 1369	La selektita paragrafi alineesis per riuzebla CSS-klaso · Desfacar restauras oli
 1370	La paragrafo-chanjo ne povis aplikesar: {0}
@@ -222,11 +222,11 @@
 1422	{0} · selektita paragrafi: {1}
 1423	Selektita texto
 1424	[mola streketo]
-1425	Spaco pose
+1425	Spaco dope
 1426	Spaco avane
 1427	La stilo {0} kreesis kun la selektilo {1}; aplikez ol del galerio.
-1428	Proprajo deklarita da ca stilo: {0}. Heredita del libro: {1}.
-1429	La nova stilo {0} komencas de {1}. Markizez la lokala proprajo quin ol devas definar; la selektita paragrafi e la altra stili restas sen chanjo.
+1428	Propraji deklarita da ca stilo: {0}. Heredita del libro: {1}.
+1429	La nova stilo {0} komencas de {1}. Markizez la lokala propraji quin ol devas definar; la selektita paragrafi e la altra stili restas sen chanjo.
 1430	{0}, varianto
 1431	Importacar
 1432	Adjuntar
@@ -259,7 +259,7 @@
 1459	Markizita defini skribesas kun sua selektili, unaji e CSS-valori aden versionizita biblioteko quan altra libri povas importacar. La libro ne chanjesas.
 1460	Exportacita stilo-defini: {0}; arkivo: {1}.
 1461	Unionar
-1462	Stili qui definas la sama balizo kun la sama proprajo esas markizita komence. Rubriki, citaji ed altra roli restas aparta, ecepte se vu markizas oli.
+1462	Stili qui definas la sama balizo kun la sama propraji esas markizita komence. Rubriki, citaji ed altra roli restas aparta, ecepte se vu markizas oli.
 1463	Stili unionenda ad ol
 1464	Referi qui movesos al restanta stilo: {0}; defini qui forigesos del katalogo: {1}.
 1465	Restanta stilo
@@ -276,14 +276,14 @@
 1476	Remplasita referi: {0}; {1} → {2}. Desfacar restauras oli.
 1477	Remplasar
 1478	Nuna dokumento ({0})
-1479	Nur la klaso dil elektita stilo chanjas an singla trovita elemento. Altra klasi, interna stili e lokala chanji restas, e la remplaso esas un pazo di Desfacar.
+1479	Nur la klaso dil elektita stilo chanjesas en singla trovita elemento. Altra klasi, interna stili e lokala chanji restas, e la remplaso esas un pazo di Desfacar.
 1480	Trovita elementi
 1481	Retenita: {0} · paragrafo {1} · <{2}> {3} (la remplasanta stilo bezonas altra balizo)
 1482	Remplasar stilo
 1483	Referi remplasota: {0}; retenota: {1}.
 1484	Per stilo
 1485	{0} (la nuna stilo uzas {1})
-1486	Aktualigez la komuna stilo {0} ({1}) segun la selektita paragrafi: {2}. Elementi qui uzas ol en la tota libro: {3}. Nur markizita lokala proprajo transferesas; mixita feldi postulas explicita valoro. Nedependanta lokala chanji restas. Nuligar lasas la libro sen chanjo.
+1486	Aktualigez la komuna stilo {0} ({1}) segun la selektita paragrafi: {2}. Elementi qui uzas ol en la tota libro: {3}. Nur markizita lokala propraji transferesas; mixita feldi postulas explicita valoro. Nedependanta lokala chanji restas. Nuligar lasas la libro sen chanjo.
 1487	La libro chanjesis dum ke la stilo-uzado esis apertita; riapertez Stilo-uzado.
 1488	Paragrafi qui uzas {0}: {1}
 1489	Kontas omna elemento dil aplikita libro qua portas la klaso di singla stilo, inkluzite interna uzi ed elementi kun plura klasi. Paragrafo sen stilo-klaso uzas la normala stilo di sua balizo.

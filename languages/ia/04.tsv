@@ -9,7 +9,7 @@
 909	“{0}” non es un ID XML valide.
 910	Le ID {0} es usate per plus de un articulo.
 911	{0} non pote esser applicate: {1}
-912	“{0}” non es un typo de medio.
+912	“{0}” non es un genere de medio.
 913	Solmente un articulo XHTML pote esser le documento de navigation.
 914	Solmente un articulo pote esser le documento de navigation.
 915	{0} non ha un sol valor a modificar; illo es conservate sin cambiamento.
@@ -60,9 +60,9 @@
 960	Usa litteras, cifras, tractos de union, tractos basse e punctos. Un file renominate remane in su dossier e retene su extension, e omne ligamine a illo es actualisate in le mesme passo.
 961	Importar file de imagine…
 962	Indentar
-963	Modifica IDs, typos de medio e proprietates. Un ID cambiate es reimplaciate in le spina e in altere referentias del pacchetto; renomina un ressource pro cambiar su href.
+963	Modifica IDs, generes de medio e proprietates. Un ID cambiate es reimplaciate in le spina e in altere referentias del pacchetto; renomina un ressource pro cambiar su href.
 964	ID
-965	Typo de medio
+965	Genere de medio
 966	Proprietates
 967	Articulos: {0}; con problemas: {1}.
 968	Fusionar le documento seligite con le sequente
@@ -161,8 +161,8 @@
 1061	Selige un imagine o typo de character del Revision in Libro pro reimplaciar lo.
 1062	Adder documento
 1063	Trovar referentias
-1064	Mover plus ante in le ordine de lectura
-1065	Mover plus retro in le ordine de lectura
+1064	Mover verso le initio del ordine de lectura
+1065	Mover verso le fin del ordine de lectura
 1066	Remover file
 1067	Renominar file
 1068	{0} addite. Disfacer lo remove de novo.
@@ -181,8 +181,8 @@
 1081	Adder un documento post le seligite
 1082	Renominar le file seligite
 1083	Remover le file seligite
-1084	Mover le documento seligite plus ante
-1085	Mover le documento seligite plus retro
+1084	Mover le documento seligite verso le initio
+1085	Mover le documento seligite verso le fin
 1086	Aperi un EPUB del Revision pro adder, renominar, remover o reordinar su files.
 1087	Selige primo un file del Revision in Libro.
 1088	Salto de section
@@ -235,7 +235,7 @@
 1135	Aperir fonte del problema seligite
 1136	Aperir fonte
 1137	“{0}” in {1} contine spatios; scribe un nomine per linea.
-1138	Revision ancora non validate.
+1138	Revision adhuc non validate.
 1139	Controlo de accessibilitate
 1140	Cercar problemas
 1141	Filtra le tabella per texto del constatation, regula, gravitate, categoria, stato o loco in le fonte.
@@ -245,7 +245,7 @@
 1145	{0} · constatation pro le libro integre
 1146	{0} · version del projecto {1} · errores: {2} · advertimentos: {3}
 1147	Errores: {0} · advertimentos: {1}
-1148	Schizzos non validate · ultime controlo applicate: {0}
+1148	Schizzos non validate · ultime controlo del contento applicate: {0}
 1149	Schizzos non validate
 1150	Validation fallite
 1151	Validation fallite · resultatos non disponibile · {0}
@@ -281,7 +281,7 @@
 1181	Le fonte del validation ha cambiate; executa Validation ante navigar a iste constatation.
 1182	Nulle instantaneo de validation es disponibile. Executa primo Validation.
 1183	 · schizzos excludite
-1184	 · resultatos applicate obsolete identificate
+1184	 · resultatos obsolete del contento applicate identificate
 1185	Reporto de validation exportate como HTML
 1186	Reporto de validation JSON exportate · {0} · version del projecto capturate {1}{2}{3}
 1187	Le fonte o resultato del validation ha cambiate durante le election del destination. Exporta le reporto de novo.

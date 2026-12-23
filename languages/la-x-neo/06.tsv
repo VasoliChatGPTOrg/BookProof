@@ -1,0 +1,300 @@
+1501	Specimen emendationum
+1502	Emendationes propositae: {0}
+1503	Specimen emendationum schedae fontis praesenti non respondet.
+1504	Specimen emendationum ostendi non potuit: {0}
+1505	Specimen constitutorum praesentium posce, antequam applices.
+1506	Ambitus emendationum
+1507	Punctum elenchi
+1508	Numerus Unicode
+1509	Signum juris auctoris
+1510	Puncta omissionis
+1511	Omega Graecum majusculum
+1512	Signum paragraphi
+1513	Sagitta dextra
+1514	Quaere symbola
+1515	Signum sectionis
+1516	Signum notae mercatoriae
+1517	{0} ({1})
+1518	Ad hos stylos usoris nec XHTML nec SVG in linea nec folium stylorum insertum in libro remittit. Soli styli notati tolluntur, uno actu, quem “Revoca” rescindit.
+1519	Styli inusitati sublati: {0}; “Revoca” eos restituit.
+1520	Remissiones in {0} legi non potuerunt et fortasse adhuc his stylis utuntur. Servantur, nisi eos notaveris.
+1521	Renova omnes paragraphos hoc stylo utentes. Exportatio classe CSS iterum adhibenda utitur.
+1522	Renova stylum nominatum
+1523	Renova {0} secundum selectionem
+1524	Applica libro
+1525	Habitus libri qui praesto sunt
+1526	Color accentus
+1527	Rubricae
+1528	Inscribe singulis partibus colorem hexadecimalem sex cifrarum.
+1529	Nexus
+1530	Fundus paginae
+1531	Textus corporis
+1532	Colores libri {0} applicati sunt; ornatus postea applicati eos servant.
+1533	Ornatus {0} in {1} exportatus est.
+1534	Nomen “{0}” jam adhibetur; itaque ornatus ut “{1}” importatur.
+1535	Fasciculus nullum pinacem colorum continet.
+1536	Pinax colorum: {0}
+1537	Ornatus “{0}” (styli: {1}) ut definitio nova servabitur; styli libro applicati non mutantur.
+1538	Ornatus {0} importatus est.
+1539	Nomen ornatus nunc est {0}.
+1540	Nomen pinacis
+1541	Specimen colorum libri
+1542	Habitus libri stylis nominatis EPUB applicatus est. Conformatio localis et CSS auctoris importatum servata sunt. “Revoca” praesto est.
+1543	Habitus libri servatus sublatus est. Conformatio textus praesens non mutata est; “Revoca” praesto est.
+1544	Nomen copiae stylorum servatae
+1545	Definitiones stylorum in hac copia: {0}. Applicatio has definitiones communes toto libro renovat; mutationes locales et CSS importatum manent.
+1546	Copia stylorum nominatorum praesens in hoc EPUB servata est. “Revoca” praesto est.
+1547	Hi habitus definitiones stylorum nominatorum EPUB tum demum mutant, quum unum applicas. “Serva” stylos proprios praesentes excipit; copia servata deleta CSS applicatum intactum relinquit. Species programmatis et praeoptata legendi separata sunt.
+1548	Pinax colorum libri proprius sublatus est; colores ornatum applicatum sequuntur.
+1549	Pinax arbitrarius
+1550	Dele habitum servatum
+1551	Typi corporis
+1552	Textus corporis: {0}
+1553	Dispositio paginae
+1554	Color chartae
+1555	Partes ornatus
+1556	Elige partem libri et proprios ejus valores constitue. Campus vacuus proprietatem libro relinquit; servando ornatus reponitur neque applicatur.
+1557	Recessus primae lineae
+1558	Paragraphus exempli causa
+1559	Caput I
+1560	1. Nota subjecta
+1561	Citatio
+1562	CSS automatice confectum
+1563	Importa ornatum
+1564	Hereditarium
+1565	Apographum: {0}
+1566	Habitus libri servatus
+1567	Stylus novus
+1568	Conformatio libri primitiva restituta est; textus postea redactus servatur.
+1569	Specimen ornatus libri
+1570	Serva et applica
+1571	Serva stylos praesentes ut habitum novum
+1572	Color textus
+1573	Pondus
+1574	Academicus
+1575	Pinax hujus nominis jam exstat.
+1576	Habitus libri servatus hoc nomen jam habet. Elige aliud nomen vel copiam prius servatam ipse dele.
+1577	Ornatus insitus hoc nomine jam utitur.
+1578	Habitus libri insiti neque deleri neque denuo inscribi possunt. Serva potius stylos praesentes ut habitum novum.
+1579	Elige locum .bpdesign, ubi ornatus libri servetur.
+1580	Classicus
+1581	Notitia ornatus primitivi {0} corrupta est.
+1582	Catalogus pinacum {0} corruptus est.
+1583	Catalogus habituum libri servatorum corruptus est: {0}.
+1584	Habitus libri identitatem validam, saltem unum stylum et nomen requirit, cujus characteres numerum {0} non excedant.
+1585	Habitus libri definitiones stylorum nominatorum invalidas vel repetitas continet.
+1586	Literarius
+1587	Minimus
+1588	Modernus
+1589	{0} ({1})
+1590	Technicus
+1591	Liber mutatus est, antequam colores ejus applicarentur; colores iterum elige.
+1592	Fasciculus ornatus libri legi non potest.
+1593	Fasciculus ornatus libri viam ab Archetypo, Recensione, PDF et fonte operis diversam habere debet.
+1594	Pinax ornatus nomen et quinque colores hexadecimales requirit.
+1595	Ex quo liber in BookProof apertus est, nullus ornatus applicatus est; itaque nullus ornatus primitivus est, qui restituatur.
+1596	Liber coloribus ornatus sui jam utitur.
+1597	Fasciculi ornatus libri redactionis {0} non admittuntur.
+1598	Elige stylum substituendum alius classis.
+1599	Elige locum .bpstyles, ubi bibliotheca stylorum servetur.
+1600	Elige saltem unum stylum conjungendum, praeter stylum remanentem.
+1601	{0} ({1})
+1602	Nullum elementum in ambitu electo stylum substituendum recipere potest.
+1603	Elige saltem unum stylum importandum.
+1604	{0} hoc modo importari non potest; apographum adde vel praeteri.
+1605	Applica vel abjice schedas {0}, antequam stylum ibi substituas.
+1606	Bibliotheca stylorum legi non potest: definitiones requirit singulis identificatoribus distinctas, cum CSS admisso.
+1607	Bibliotheca stylorum viam ab Archetypo, Recensione, PDF et fonte operis diversam habere debet.
+1608	Hoc BookProof bibliothecam stylorum redactionis 1 legit, non redactionis {0}.
+1609	Selectio nullas mutationes stylorum locales automaticas habet, quae transferantur. Prius conformationem localem applica.
+1610	Stylus nominatus {0} in {1} definire non potest, quia fortior regula auctoris valet. Nullae mutationes confirmatae sunt.
+1611	Elige solas proprietates in specimine conformationis localis oblatas.
+1612	Selige paragraphos, quae omnes stylo nominato destinato utantur, antequam eum renoves.
+1613	{0} classis est ex ipsius libri foliis stylorum; muta potius nomen classis in fonte.
+1614	Soli styli inusitati in BookProof creati deleri possunt. Duplica stylum importatum, ut apographum separatum administres.
+1615	Hic stylus in libro adhuc adhibetur. Applica illis paragraphis alium stylum, antequam eum deleas.
+1616	Usus stylorum verificari non potest, dum scripta exequenda vel XML illegibile ad eos remittere possunt.
+1617	{0}: {1}
+1618	{0} hereditarium a {1}
+1619	{0} declaratum
+1620	Conformatio paragraphi
+1621	Importa ornatum libri
+1622	Styli
+1623	Crea stylum
+1624	Magnitudo typorum
+1625	Stylus typorum
+1626	Redige habitum
+1627	Novus habitus
+1628	Folium stylorum
+1629	Characteres speciales…
+1630	Tolle conformationem
+1631	Colores
+1632	Muta colores
+1633	Utere coloribus ornatus
+1634	Characteres confusibiles
+1635	Cyrillica → Latina
+1636	Tolle divisiones vocum
+1637	Latina → Cyrillica
+1638	Ligaturae
+1639	Signa citationis
+1640	Transscribe
+1641	Normalisatio Unicode
+1642	Purgatio spatiorum
+1643	applicatum: {0} {{ {1} }} · {2}:{3}
+1644	superatum: {0} {{ {1} }} · {2}:{3}
+1645	{0}, computatum {1}, declaratum {2} {3}
+1646	Aperi regulam: {0}
+1647	Muta stylum…
+1648	Applica colores
+1649	Applica colores libri
+1650	Minue typos
+1651	Auge typos
+1652	Capitales minores
+1653	Transfer in stylum schema paragraphorum repetitum et approbatum
+1654	Paragraphi congruentes: {0}
+1655	Stylus optimatus
+1656	Nullum schema paragraphorum repetitum in hoc ambitu tuto transferri potest.
+1657	Elige ambitum et modum optimationis validum.
+1658	Selige schema oblatum et nomen styli novi approba.
+1659	Selige textum intra unum elementum, vel cursorem in textu corporis pone, ut signa citationis addas.
+1660	Rubrica {0}
+1661	Arbitrarium
+1662	Muta colores libri
+1663	Exporta ornatum libri
+1664	Muta nomen ornatus libri
+1665	Restitue ornatum libri primitivum
+1666	Divisio paginae
+1667	Numerus hujus elenchi intervallum numerorum integrorum admissum excedit. Numerationem ejus in Formulis recognosce.
+1668	Identificator moduli requiritur.
+1669	Modulus “{0}” bis relatus est.
+1670	Moduli in orbem inter se pendent: {0}.
+1671	Modulus “{0}” identificatorem dependentiae vacuum vel repetitum habet.
+1672	Modulus “{0}” identificatorem facultatis vacuum vel repetitum habet.
+1673	Modulus “{0}” modulum “{1}” requirit, qui suspensus est.
+1674	Refer unumquemque participem “{0}” cum ambitu separato pro singulis aspectibus documenti.
+1675	Modulus “{0}” modulum “{1}” requirit, qui desideratur.
+1676	Mandata ministris carent: {0}
+1677	Mandatum geminatum: {0}
+1678	Loci mandatorum pendentium jam impleti vel non jam positi sunt: {0}
+1679	Mandatum contenti identificatorem habere debet.
+1680	Mandatum contenti “{0}” definitionem in catalogo mandatorum habere debet.
+1681	Mandatum contenti “{0}” facultatem fontis admissam declarare debet.
+1682	Mandato contenti “{0}” minister facultatis fontis necessariae deest.
+1683	Praefixa mandatorum “{0}” et “{1}” inter se concurrunt.
+1684	Mandatum identificatorem habere debet.
+1685	Definitiones mandatorum identificatorem vel compendium repetunt: {0}
+1686	Modulus mandatum “{0}” in “{1}” ponit, sed mandatum vel locus ignotus est.
+1687	Mandatum “{0}” a modulis plus semel in “{1}” ponitur.
+1688	Elige facultatem documenti ad hoc mandatum.
+1689	Plures ministri facultatem documenti “{0}” ad hoc mandatum sibi vindicant.
+1690	Quilibet textus
+1691	Structura libri
+1692	Expressio regularis .NET
+1693	Inveni
+1694	Inveni…
+1695	Documentum praesens
+1696	 · segmentum {0}, textus {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Optiones inveniendi
+1699	Congruentia ad literam ipsos characteres Unicode servat. Pro charactere vocis habentur literae, signa, numeri Unicode et lineola infima. Expressio regularis congruentia .NET UTF-16 ab omni consuetudine regionali libera utitur, cum ancoris singularum linearum; punctum finem lineae non transit, et tempus {0} ms non exceditur. Accentus non tolluntur neque normalisatio fit. “Variantes” proprio filtro excerptorum utuntur, quod majusculas non distinguit.
+1700	fons crudus cum schedis · Formulas aperit
+1701	Fons crudus
+1702	textus ostensus ad correcturam ex fontibus et schedis validis · editorem activum aperit (intervallum in Formulis tesseras continere potest)
+1703	Textus ostensus
+1704	Inventa
+1705	{0} · {1}{2} inventa · {3}
+1706	EPUB Recensionis
+1707	{0} · {1} · {2} · Unicode, sine normalisatione
+1708	 · {0}
+1709	 · subsidia praeterita: {0}
+1710	 · loci qui terminos fasciculorum vel automaticos transeunt aut certo intervallo fontis carent: {0}
+1711	 · subsidia illegibilia: {0}
+1712	Neglige majusculas
+1713	Ad literam
+1714	Distingue majusculas
+1715	Inventum sequens
+1716	Specimen substitutionis
+1717	Specimen substitutionis omnium
+1718	Inventum praecedens
+1719	In fonte crudo tesserae, attributa et ipsi characteres fontis quaeruntur. In textu ostenso quaeritur textus visibilis ad correcturam, sine textu occulto, tesseris, scriptis exequendis et notis paginarum vel remissionum; locus in fonte aditus tesseras interjectas continere potest.
+1720	Expressio regularis (.NET)
+1721	Substitue…
+1722	Quod substituitur, textus ad literam est. Remissiones ad syntagmata vel contextum expressionis regularis non admittuntur. Substitutio in textu ostenso structuram in linea servat et signa textus inserti munit; fons crudus XHTML validum manere debet.
+1723	Instrumenta substituendi
+1724	Fons Recensionis
+1725	Actiones
+1726	Omnia
+1727	Fasciculi
+1728	Forma textus quaerendi
+1729	Scopus investigationis
+1730	Selige scopum investigationis et textum inscribe.
+1731	Revoca substitutionem
+1732	Unicode · accentus non tolluntur, normalisatio non fit
+1733	Vox integra
+1734	Columna
+1735	Adi lineam
+1736	Adi lineam fontis
+1737	Linea
+1738	Columna fontis
+1739	Linea fontis
+1740	Omnes notae
+1741	Auxiliare · 
+1742	Liber {0} {1}{2}
+1743	Ex rubricis — liber nullum conspectum capitum habet
+1744	{0} (scopus desideratur)
+1745	Nullae rubricae congruentes.
+1746	Explica omnia
+1747	Contrahe omnia
+1748	Explica {0}
+1749	Contrahe {0}
+1750	Ostende caput praesens
+1751	Adi caput vel sectionem
+1752	Recensio mutabilis
+1753	{0} · {1} · {2} · {3} · octades confirmatae: {4:N0}
+1754	Filtra conspectum
+1755	Typi
+1756	Adi remissionem
+1757	Adi notam
+1758	Imagines
+1759	Nullus locus prior in historia conspectus est.
+1760	Nullus locus posterior in historia conspectus est.
+1761	Nulla rubrica prior in hoc libro est.
+1762	Nulla rubrica posterior in hoc libro est.
+1763	Nota in libro non est
+1764	Remissio identificatore caret
+1765	Nulla remissio ad hanc notam ducit
+1766	Nota sine remissione
+1767	schedae nondum applicatae non enumerantur
+1768	Notae ostensae
+1769	Notae ostensae: {0} ex {1} · cum problematibus: {2}
+1770	Cum problematibus
+1771	Alia
+1772	Fascis et navigatio
+1773	Nota paginae EPUB impressa: {0}. Haec neque plagula editoris neque numerus paginae PDF est.\n{1} · linea fontis {2}
+1774	, non mutandum
+1775	 · Non mutandum
+1776	{0} ({1})
+1777	Notae ad calcem
+1778	Notae
+1779	Subsidia
+1780	Quaere in notis
+1781	{0} · {1} · {2} · linea fontis {3} · {4}
+1782	{0}\n{1} · linea fontis {2}
+1783	Styli
+1784	Textus
+1785	Excerptum variantis confirmatae
+1786	Variantes · aperi prius Archetypum et Recensionem, ut conferantur.
+1787	Variantes · filtrum: {0} · inventa: {1} · excerpta ex collatione confirmata
+1788	Documentum praesens · {0} · {1}
+1789	{0} · inscribe textum. Investigatio: {1} · {2}
+1790	Fons crudus
+1791	Textus ostensus ad correcturam
+1792	EPUB Recensionis
+1793	Inventa mutata sunt; repete “Inveni”.
+1794	Quaeritur… · in hoc computatro
+1795	{0} · {1} · locus congruens textus ostensi · {2} · fons {3}:{4}
+1796	{0} · {1} · locus congruens fontis {2}:{3}
+1797	Liber post investigationem textus ostensi mutatus est. Repete “Inveni”.
+1798	Fons post hanc investigationem mutatus est. Repete “Inveni”.
+1799	Enter mandatum selectum exequitur · Esc claudit
+1800	Mandata congruentia

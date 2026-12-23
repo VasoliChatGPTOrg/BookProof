@@ -1,7 +1,7 @@
 301	ID ancorae in fonte praesenti metae ambiguum est: {0}
 302	ID ancorae in fonte praesenti metae deest: {0}
 303	Haec res legi tantum potest: {0}
-304	Fons rationem notandi “{0}” declarat, quam BookProof legere non potest. Serva fasciculum ut UTF-8 aut declara rationem permissam. Nihil importatum est.
+304	Fons rationem notandi “{0}” declarat, quam BookProof legere non potest. Serva fasciculum ratione UTF-8 aut declara aliam rationem permissam. Nihil importatum est.
 305	Scribe mentionem rei huius libri sine spatiis in initio et in fine.
 306	Radix XHTML
 307	Compositio XHTML
@@ -84,7 +84,7 @@
 384	Delige fasciculum…
 385	Proprietates exempli
 386	Tolle exemplum
-387	OCR exemplar
+387	OCR exemplaris
 388	EPUB praesens
 389	PDF imaginum
 390	Comparatio figurarum
@@ -109,10 +109,10 @@
 409	Relinque saltem unum exemplum in conspectu.
 410	Exemplar e conspectu remotum est. Adiunctum manet, et comparatio eadem est.
 411	Exemplar rursus in conspectu est.
-412	PDF imaginum e conspectu remotus est. Adiunctus manet cum directione sua.
+412	PDF imaginum e conspectu remotum est. Adiunctum manet cum directione sua.
 413	PDF imaginum in conspectu est.
 414	Adiunge exemplar, priusquam id ostendas.
-415	Adiunge PDF imaginum, priusquam eum ostendas.
+415	Adiunge PDF imaginum, priusquam id ostendas.
 416	Aperi officinam comparandi, ut exempla in conspectu ponenda deligas.
 417	Omitte
 418	Mensura dispositionis numerus finitus et maior quam nihil esse debet: {0}
@@ -257,14 +257,14 @@
 557	Substituendo littera Unicode dividi non potest. Muta formulam, ut litteris integris congruat.
 558	Substitui potest solum in recognitione, quae mutari possit.
 559	Prius elige locum in recognitione repertum.
-560	Tractus scripti ostensi fonti non certo respondet. Reperi iterum.
+560	Tractus scripti ostensi fonti non certo respondet. Quaere iterum.
 561	Recognitio mutata est. Prospectum substituendi iterum fac.
 562	Fons mutatus est. Nihil substitutum est; prospectum iterum fac: {0}
-563	Fons, postquam quaesivisti, mutatus est. Reperi iterum: {0}
+563	Fons, postquam quaesivisti, mutatus est. Quaere iterum: {0}
 564	Hic locus scripti ostensi aut signum interpositum aut fines non permissos vel dimidiatos continet. Elige scriptum integrum intra unum fasciculum et iterum tempta.
 565	Fons in usu. 
 566	{0} · {1} · {2} · {3}
-567	Lineae punctatae rectae ea notant, quae parem non habent. Lineae punctatae transversae spatium notant additum, ut scripta congruentia iuxta stent.
+567	Lineae punctatae deorsum ductae ea notant, quae parem non habent. Lineae punctatae transversae spatium notant additum, ut scripta congruentia iuxta stent.
 568	Imago libri
 569	Mentionem imaginis {0} in fonte vide.
 570	Haec pagina nec scriptum nec imaginem habet, in qua atramentum consistat.
@@ -289,12 +289,12 @@
 589	Muta latitudinem columnarum {0} et {1}
 590	Muta magnitudinem fontis et speciei
 591	Muta magnitudinem duorum aspectuum documenti
-592	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavis Home aut bis premendo areae exaequantur.
-593	Trahe aut sagittis superiore et inferiore magnitudinem muta. Clavis Home aut bis premendo areae exaequantur.
-594	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavis Home aut bis premendo omnes columnae exaequantur.
+592	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavi Home aut bis premendo areae exaequantur.
+593	Trahe aut sagittis superiore et inferiore magnitudinem muta. Clavi Home aut bis premendo areae exaequantur.
+594	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavi Home aut bis premendo omnes columnae exaequantur.
 595	{0} · {1}
 596	Prospectus non est: hi octonarii formam litterarum, quae legi possit, non efficiunt.
 597	Prospectus non est: hi octonarii imaginem, quae legi possit, non efficiunt.
-598	Quae mutas, in adversaria recognitionis referuntur. Iussa “Adhibe”, “Serva”, “Exporta” exemplar numquam delent.
+598	Quae mutas, in adversaria recognitionis referuntur. Iussa “Adhibe”, “Serva”, “Exporta” exemplar numquam mutant.
 599	Adversaria vitiosa
 600	Fons vitiosus

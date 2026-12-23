@@ -105,7 +105,7 @@
 1605	Adhibe aut abice adversaria documenti {0}, priusquam ibi figuram substituas.
 1606	Bibliotheca figurarum legi non potest: definitiones suo quamque signo distinctas et CSS permissum habere debet.
 1607	Bibliotheca figurarum aliam viam habere debet atque exemplar, recognitio, PDF, fasciculi incepti.
-1608	Hic BookProof bibliothecam figurarum formae 1 legit, non formae {0}.
+1608	Hoc BookProof bibliothecam figurarum formae 1 legit, non formae {0}.
 1609	Pars electa nullas mutationes figurarum proprias habet, quae in figuram transeant. Prius conformationem propriam adhibe.
 1610	Figura nominata {0} in {1} constituere non potest, quia regula auctoris fortior valet. Nihil receptum est.
 1611	Delige solas proprietates, quas prospectus conformationis propriae praebet.
@@ -171,15 +171,15 @@
 1671	Modulus “{0}” ID vacuum aut iteratum habet eius moduli, ex quo pendet.
 1672	Modulus “{0}” ID facultatis vacuum aut iteratum habet.
 1673	Modulus “{0}” modulum “{1}” poscit, qui non valet.
-1674	Quemque participem “{0}” suis finibus per singulos aspectus documenti refer.
+1674	Quemque participem pro “{0}” suis finibus per singulos aspectus documenti refer.
 1675	Modulus “{0}” modulum “{1}” poscit, qui deest.
 1676	Iussa ministris carent: {0}
 1677	Iussum iteratum: {0}
 1678	Iussa suspensa aut iam perfecta sunt aut loco carent: {0}
-1679	Iussum contenti signum proprium habere debet.
-1680	Iussum contenti “{0}” in indice iussorum definiri debet.
-1681	Iussum contenti “{0}” facultatem fontis permissam declarare debet.
-1682	Iusso contenti “{0}” deest minister facultatis fontis necessariae.
+1679	Iussum scripti signum proprium habere debet.
+1680	Iussum scripti “{0}” in indice iussorum definiri debet.
+1681	Iussum scripti “{0}” facultatem fontis permissam declarare debet.
+1682	Iusso scripti “{0}” deest minister facultatis fontis necessariae.
 1683	Praefixa iussorum “{0}” et “{1}” inter se tegunt.
 1684	Iussum signum proprium habere debet.
 1685	Definitiones iussorum ID aut compendium iterant: {0}
@@ -290,11 +290,11 @@
 1790	Ipse fons
 1791	Scriptum ostensum ad emendandum
 1792	Recognitio EPUB
-1793	Reperta mutata sunt; reperi iterum.
+1793	Reperta mutata sunt; quaere iterum.
 1794	Quaeritur… · in hac machina
 1795	{0} · {1} · locus scripti ostensi · {2} · fons {3}:{4}
 1796	{0} · {1} · locus fontis {2}:{3}
-1797	Liber, postquam in scripto ostenso quaesivisti, mutatus est. Reperi iterum.
-1798	Fons, postquam quaesivisti, mutatus est. Reperi iterum.
+1797	Liber, postquam in scripto ostenso quaesivisti, mutatus est. Quaere iterum.
+1798	Fons, postquam quaesivisti, mutatus est. Quaere iterum.
 1799	Enter iussum electum peragit · Esc claudit
 1800	Iussa congruentia

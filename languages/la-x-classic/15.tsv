@@ -1,0 +1,300 @@
+4201	Norma probandi, quae nunc valet, elementa ancorarum et attributa href non admittit.
+4202	Norma probandi, quae nunc valet, elementa aut attributa tabulae, quae hoc iussum postulat, non admittit.
+4203	Norma probandi, quae nunc valet, hoc elementum subscriptionis non admittit.
+4204	Haec imago aut tabula plures subscriptiones habet. Corrige XHTML eius, priusquam subscriptionem mutes.
+4205	Delige imaginem ex huius libri aperti rebus.
+4206	Pugillares nec tabulam nec scriptum signis Tab divisum continent.
+4207	Tabula exscripta cellas coniunctas habet; exscribe tabulam, cuius cellae per plures ordines aut columnas non pateant.
+4208	Muta notitiam signi paginae
+4209	Mensurae imaginis numeri integri punctorum et maiores quam nihil esse debent, aut vacuae, ut sua sponte constituantur.
+4210	Imago importata maior esse non potest quam 64 MiB, qui finis rerum est.
+4211	Delige imaginem PNG, JPEG, GIF, WebP.
+4212	Pone locum scribendi in particula corporis aut in inscriptione. Nova tabula post id membrum inseritur.
+4213	Elige unum vinculum, quod exstat, ut id mutes, aut scriptum intra versum sine vinculo. Vincula alia in aliis posita aut alia alia tegentia non admittuntur.
+4214	Pone unum locum scribendi in scripto corporis aut elige signum paginae, quod exstat.
+4215	Dum signum paginae paratur, recognitio aut adversaria eius mutata sunt. Tempta iterum in praesenti fonte.
+4216	ID signi in documento suo XHTML unum esse debet.
+4217	Scribe nomen XML rectum ut ID signi, sine spatiis.
+4218	Scribe appellationem paginae impressae.
+4219	Norma probandi, quae nunc valet, hanc signi paginae mutationem non admittit.
+4220	Elige imaginem aut tabulam, ut subscriptionem eius mutes.
+4221	Elige scriptum, quod coniungas, aut pone locum scribendi intra vinculum, quod exstat.
+4222	Pone locum scribendi in cella, quae per plures ordines aut columnas patet, ut eam dividas.
+4223	Prius pone locum scribendi intra unam cellam tabulae.
+4224	Elige scriptum per duas pluresve cellas unius tabulae, ut eas coniungas.
+4225	Delige mensuras tabulae maiores quam nihil intra fines ordinum, columnarum, cellarum permissos; nihil electum sit, sed solus locus scribendi positus.
+4226	Cellae electae genere, finibus, mentionibus titulorum differunt; tabula mutata non est.
+4227	Coniungi possunt solae cellae totae, quae intra unum gregem ordinum quadratum efficiunt; tabula mutata non est.
+4228	Tabula saltem unum ordinem et unam columnam servare debet.
+4229	Structura ordinum, columnarum, cellarum coniunctarum in hac tabula non permissa aut non integra est. Muta eam in fonte, priusquam iussis tabulae utaris.
+4230	Liber nullam imaginem cum subscriptione habet.
+4231	Renova imaginem fontis
+4232	Renova vinculum fontis
+4233	Fons, pars electa, adversaria metae, norma mutata est. Aperi iterum aream vinculi, ut praesentia videas.
+4234	Vinculum in adversariis, quae in usu sunt, renovatum est. Iusso “Rescinde” tesserae priores restituuntur.
+4235	Fons, pars electa, res libri, norma probandi mutata est. Aperi iterum aream imaginis, ut praesentia videas.
+4236	Imago et census una actione renovata sunt. Iusso “Rescinde” fons prior restituitur.
+4237	Attributa imaginis in adversariis, quae in usu sunt, renovata sunt. Iusso “Rescinde” tesserae priores restituuntur.
+4238	Tabula in adversariis, quae in usu sunt, renovata est. Iusso “Rescinde” contenta et structura priora restituuntur.
+4239	Fons, pars electa, norma probandi mutata est. Aperi iterum aream tabulae, ut praesentia videas.
+4240	Directio imaginis adhibita est.
+4241	Mentio mutua ad {0} adversariis addita est.
+4242	Subscriptio adhibita est.
+4243	Liber nullam imaginem cum subscriptione habet; nihil igitur est, quod enumeretur.
+4244	Imagines cum subscriptione, quae ordine legendi enumerabuntur: {0}.
+4245	Imagines cum subscriptione, quae ordine legendi enumerabuntur: {0}. Ex his sine vinculo, quia proprio signo carent: {1}.
+4246	{0}. {1}  ({2})
+4247	Index imaginum factus est (numero {0}).
+4248	Dum area scribendi aperta est, scriptum circa signum paginae mutatum est. Quae postea mutavisti, servata sunt.
+4249	Signum paginae renovatum est; scriptum et spatia inter verba servata sunt.
+4250	Dum ancora nominatur, fons aut locus scribendi mutatus est; nihil insertum est.
+4251	Ancora {0} in adversaria inserta est; iam vincula ad eam ducere possunt.
+4252	Mentio notae imae sublata est.
+4253	Notae imae denuo numeratae sunt. Documenta: {0}.
+4254	Tolle notam imam
+4255	Visne tabulam electam cum ordinibus et subscriptione delere?
+4256	Structura enumerationis in communibus adversariis renovata est. Rescindi potest; adhibe, ut recipiatur.
+4257	Aperi PDF imaginum et paginas eius ad numeros impressos accommoda, priusquam pagina PDF pro signo utaris.
+4258	Pagina PDF {0} nondum ad appellationem impressam accommodata est; accommoda eam, priusquam signum ex ea inseras.
+4259	Plures appellationes impressae ad paginam PDF {0} pertinent; delige potius appellationem in area signi.
+4260	Visne imaginem electam ex hoc documento tollere? Fasciculus imaginis in libro manebit.
+4261	Dele tabulam
+4262	Insere subscriptionem
+4263	Index imaginum
+4264	Tolle imaginem
+4265	Imago electa sublata est
+4266	Tabula electa deleta est
+4267	Intervallum argumenti in adversaria insertum est; iusso “Rescinde” cum divisione particulae, si qua facta est, tollitur.
+4268	Enumeratio punctis notata
+4269	Enumeratio numerata
+4270	Move res introrsum
+4271	Move res extrorsum
+4272	Nota extrema
+4273	Intervallum argumenti
+4274	Auge paginam impressam sua sponte
+4275	Utere pagina PDF pro signo
+4276	Amplitudo fontis in usu
+4277	Contenta libri in hac machina tractantur
+4278	Prospectus computatus
+4279	Ordo figurarum
+4280	Religa infra
+4281	Religa ad sinistram
+4282	Religa ad dextram
+4283	Instrumenta religata contenta idonea habere debent.
+4284	Trahe, ut hanc tabellam moveas; trahe extra officinam, ut eam solvas.
+4285	Solve in fenestram separatam
+4286	Occulta abacum
+4287	Occulta abacum (aperies iterum ex aspectu)
+4288	DOM
+4289	Res versus nuntiorum {0} vitiosa est aut iterata.
+4290	Opus in hac machina fit
+4291	Move, solve, occulta abacum
+4292	Nulla mutatio electa est.
+4293	Optiones ▾
+4294	Optiones abaci {0}
+4295	CSS auctoris ad electa computatum, antequam forma litterarum et amplitudo legendi valent. “Mixtum” significat particulas electas pretia diversa habere.
+4296	Fige abacum
+4297	Imprime
+4298	Contenta libri in hac machina leguntur, mutantur, comparantur, probantur, PDF hic ostenditur.
+4299	Revoca amplitudinem
+4300	✓ Servatum
+4301	Elige particulam
+4302	Elige particulam, ut structuram eius inspicias.
+4303	Elige particulam, ut eam inspicias aut figuram ei des.
+4304	Sententia tesserarum
+4305	Prospectus speciei · iussa libri absunt · opus in hac machina fit
+4306	Adversaria: {0}
+4307	Vitia: {0}
+4308	Amplifica
+4309	Minue
+4310	Adde gregem
+4311	Adde tabellam
+4312	Adhibe omnia adversaria fontis
+4313	Iussa
+4314	Magnitudo iussi
+4315	Sola imago
+4316	Magnum
+4317	Parvum
+4318	Officinam et fasciam tibi accommoda
+4319	Postea statue
+4320	Abice omnia exempla
+4321	Signum adversariorum significat mutationes fontis nondum adhibitas esse. Iusso “Adhibe” omnia recognitionis adversaria suspensa post probationem recipiuntur, etiam CSS et quae in aliis tabellis sunt. Iusso “Serva” inceptum scribitur; iusso “Exporta” exemplum recognitionis. Adversariis adhibendis inceptum non servatur.
+4322	Aperi fontes recognitionis
+4323	menda compositionis
+4324	sine mendis compositionis
+4325	Duplica
+4326	Acta
+4327	nulla adversaria suspensa
+4328	{0} · {1} · Rescinde: {2} · Repete: {3}
+4329	Adversaria fontis in usu: {0}
+4330	In actis nihil praesto est.
+4331	adversaria cum mendis compositionis
+4332	Acta recepta adversariis nondum expeditis impediuntur.
+4333	Fons et species communia adversariorum acta in fonte, qui in usu est, habent. Actiones recognitionis receptae una finita acta habent, unde correctiones, substitutiones, mutationes structurae rescinduntur aut repetuntur. Expedi omnia adversaria suspensa, priusquam in actis receptis progrediaris aut redeas.
+4334	Actio recognitionis recepta
+4335	praesto
+4336	non praesto
+4337	Actiones recognitionis: rescindi possunt {0}, repeti {1} · servantur {2:0.0} MiB · vetustiores resectae: {3}.
+4338	adversaria sine mendis compositionis
+4339	Nomen dispositionis
+4340	Dispositio abacos, magnitudines, aspectus fontium tenet. Cum optatis tuis servatur et in quoque incepto ea uti potes.
+4341	Dispositio servata hoc nomen habet. Si servas, illa substituitur.
+4342	Hoc nomen est dispositionis innatae. Delige aliud.
+4343	Alia dispositio servata hoc nomen habet.
+4344	Nomen nimis longum est.
+4345	Dispositionibus tuis servatis nomen muta, exscribe eas aut dele. Dispositiones innatae mutari non possunt.
+4346	Cura dispositiones
+4347	Cura officinas
+4348	Officinis tuis nomen muta, exscribe eas aut dele. Officinae innatae mutari non possunt.
+4349	Move ante
+4350	Move post
+4351	Novus grex
+4352	Nova tabella
+4353	Nulla adversaria suspensa sunt. Mutationes incepti receptae fortasse adhuc servandae sunt.
+4354	Nondum ulla dispositio servata est. Iusso “Serva praesentem dispositionem” unam addere potes.
+4355	Nondum ullam officinam tuam habes. Iusso “Officinam et fasciam tibi accommoda” unam creare potes.
+4356	Nulla menda compositionis reperta sunt. Haec adversaria tamen adhibenda sunt, idque norma probandi, quae nunc valet, permittere debet.
+4357	Aperi adversaria electa
+4358	{0} · {1} · {2}:{3}
+4359	Adversaria suspensa: {0} · cum mendis compositionis: {1}
+4360	Adversaria suspensa
+4361	Pone in grege electo
+4362	Inceptum servatum est
+4363	Inceptum mutationes non servatas habet.
+4364	Recupera non servata
+4365	BookProof finem fecit, cum hoc opus nondum clausum esset. Delige exemplum, ut id tamquam opus non servatum aperias; restituendo inceptum non servatur, et iusso “Serva” tum demum scribitur, cum ipse vis.
+4366	{0:g} · {1} · adversaria: {2} · vitiosa: {3}
+4367	Exempla subsidiaria
+4368	Repete
+4369	Muta nomen dispositionis “{0}”
+4370	Restitue exemplum electum
+4371	Adhibe adversaria electa
+4372	Dele
+4373	Serva praesentem dispositionem
+4374	Quaere iussa…
+4375	Elige adversaria fontis recta, quae adhibeas. Non electa suspensa manebunt.
+4376	Rescinde
+4377	Iussum ignotum: {0}
+4378	Inceptum non servatum
+4379	Nomen tabellae aut gregis
+4380	Nomen officinae
+4381	Alia officina servata iam hoc nomen habet.
+4382	Incipit a
+4383	Tabellae, greges, iussa propria
+4384	Tabellae propriae
+4385	Tabellae innatae
+4386	Ubi tabella ostendatur
+4387	In parte summa
+4388	Inter plures tabellas
+4389	Occulta
+4390	Incipe a vacuo
+4391	Revoca tabellas
+4392	Iusso “Revoca tabellas” tabellae officinae innatae iterum ostenduntur. Iusso “Incipe a vacuo” omnes tabellae tolluntur. Utroque tuae quoque tabellae tolluntur, quas iusso “Rescinde” recipis.
+4393	Prospectus fasciae in tabella electa
+4394	Exemplum recuperatum: {0:g} · non servatum · iusso “Serva” inceptum scribitur, cum vis
+4395	Exempla subsidiaria abiecta sunt
+4396	Officina {0} aperta est. Iussa eius hic ignota, quae languida ostenduntur: {1}.
+4397	Officina cum optatis servari non potuit.
+4398	{0} importari desitum est; officinae servatae eaedem manent.
+4399	{0} importatum non est: {1}
+4400	Officina {0} ex {1} importata est. Aperi eam ex indice officinarum.
+4401	Officina {0} importata est. Iussa hic ignota, quae in definitione manent: {1}: {2}.
+4402	Officina {0} servata et aperta est. Adversaria, acta, loci legendi eadem manent.
+4403	Dispositio in {1} servata ut officina {0} importata est.
+4404	Officina {0} aperta est. Adversaria, acta, loci legendi eadem manent.
+4405	Solve
+4406	Occulta
+4407	Abacus {0} · {1}
+4408	Optiones abaci
+4409	Fige
+4410	Ostende
+4411	Refige
+4412	EPUB exportari non potuit: {0}
+4413	Exportari non licet: tolle menda probationis aut normam aperte muta.
+4414	Inceptum servari non potuit: {0}
+4415	Verba thesauri exportari non potuerunt.
+4416	Renuntiatio exportari non potuit: {0}
+4417	EPUB iudicatum exportatum est · inceptum separatim servatur
+4418	Imago EPUB iudicati exportata est; mutationes recentiores non servatae manent
+4419	Bibliotheca figurarum scripta non est; locus delectus et liber idem manent.
+4420	Probatio non successit: {0}
+4421	Exspecta, dum fasciculus, qui nunc scribitur, perficiatur, priusquam exportes.
+4422	Exspecta, dum EPUB exportetur, priusquam inceptum serves.
+4423	Exspecta, dum renuntiatio exportetur, priusquam inceptum serves.
+4424	Alt+
+4425	{0} aut {1}
+4426	Ctrl+
+4427	 in libro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Amplitudo {0} · {1}
+4433	Elige librum aut PDF, cuius amplitudinem mutes.
+4434	Res aperiri desita est, quia opus apertum mutatum est aut fasciculus scribi coeptus est.
+4435	Dum de PDF substituendo rogaris, inceptum mutatum est. Aperi iterum.
+4436	Recognitio EPUB esse debet. Opus apertum mutatum non est.
+4437	Exspecta, dum fasciculus scribatur, priusquam aliud inceptum aperias.
+4438	Claude inceptum
+4439	Optata aspectus documenti…
+4440	Lingua instrumenti
+4441	BookProof
+4442	Serva et exporta
+4443	Fontes
+4444	Novum inceptum
+4445	Aperi EPUB
+4446	Aperi librum exemplaris
+4447	Aperi PDF exemplaris
+4448	Aperi inceptum
+4449	Inceptum
+4450	Proprietates incepti
+4451	Redi ad inceptum servatum
+4452	Serva inceptum
+4453	Serva inceptum alio nomine…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Constituta
+4457	{0}: {1}
+4458	Ut in machina
+4459	Habitus
+4460	Inceptum BookProof
+4461	Nihil recens est
+4462	Fasciculi recentes
+4463	Incepta recentia
+4464	{0} abacum {1}
+4465	 Acta recepta servata: imagines {0}, {1} MiB; vetustiores resectae: {2}. Una saltem imago servatur, etiam si iusto maior est.
+4466	repete postremam actionem libri receptam.
+4467	Repete mutationem adversariorum documenti
+4468	repete mutationem adversariorum in re, quae in usu est · fons et species una acta habent.
+4469	Repete actionem recognitionis receptam
+4470	Exemplar legi tantum potest; acta adversariorum non habet.
+4471	rescinde postremam actionem libri receptam.
+4472	Rescinde mutationem adversariorum documenti
+4473	rescinde mutationem adversariorum in re, quae in usu est · fons et species una acta habent.
+4474	Rescinde actionem recognitionis receptam
+4475	Exemplum formae prioris
+4476	Serva exemplum formae prioris alio nomine fasciculi. Constituta incepti primi custodiuntur, ne quid superscribatur.
+4477	Adhibe adversaria recta, proba, exporta separatum exemplum EPUB iudicati. Ita inceptum non servatur.
+4478	Exportatur…
+4479	Postremum non successit: {0} Tempta iterum, cum paratus eris.
+4480	Inceptum adversaria suspensa habet: {0}, ex his cum mendis compositionis: {1}. Aperi adversaria suspensa, ut ea inspicias aut adeas. Iusso “Adhibe” mutationes fontis confirmantur; iusso “Serva” inceptum scribitur.
+4481	{0} inceptum
+4482	Serva inceptum, quod tecum ferre possis, adversariis rectis adhibitis. Exportare alia actio est.
+4483	Inceptum nullas mutationes contentorum suspensas habet.
+4484	Exporta iterum
+4485	Serva iterum
+4486	Non servatum: mendum
+4487	Servatur…
+4488	● Non servatum
+4489	Species externa
+4490	Adhibe aut abice adversaria huius libri, priusquam eum tollas.
+4491	adhibeas.
+4492	exportes.
+4493	serves.
+4494	Documentum
+4495	Reperi in EPUB
+4496	Corrige aut abice adversaria vitiosa in {0}, priusquam {1}
+4497	Nullum mendum fontis aut probationis, quod impediat, praesto est.
+4498	Aperi librum aut PDF fontis, priusquam inceptum serves.
+4499	Aperi recognitionem et perage probationem, priusquam renuntiationem eius exportes.
+4500	Abaci

@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selector o XPath
 25	Cambiamentos proponite: {0}. Elementos seligite: {1}. Documentos cambiate: {2}. Cambiamentos que rumperea un ligamine: {3}.
-26	Le regulas es executate in le ordine del lista. Cata regula selige elementos in le corpore del documentos de contento del Revision, per un selector CSS o per un expression XPath que comencia con un barra oblique (le nomines de elementos prende le prefixo h:), e los renomina, inveloppa, disveloppa o remove, o cambia un attributo. Le selectores lege le documentos como illos es ante le execution de omne regula. Scripts, gestores de eventos, contento incorporate e referentias remote es refusate, e un cambiamento que rumperea un ligamine non pote esser acceptate. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+26	Le regulas es executate in le ordine del lista. Cata regula selige elementos in le corpore del documentos de contento del Revision, per un selector CSS o per un expression XPath que comencia con un barra oblique (le nomines de elementos prende le prefixo h:), e los renomina, inveloppa, disinveloppa o remove, o cambia un attributo. Le selectores lege le documentos como illos es ante le execution de omne regula. Scripts, gestores de eventos, contento incorporate e referentias remote es refusate, e un cambiamento que rumperea un ligamine non pote esser acceptate. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
 27	(removite)
 28	Destination
 29	Move le elementos que le selector del fonte elige ante, post o in le unic elemento que le selector del destination elige in le mesme documento. Un selector CSS o un expression XPath que comencia con / o ( es acceptate. Le simulation cambia nihil; le IDs se move con lor elementos, assi le ligamines remane valide.
@@ -84,7 +84,7 @@
 84	Mover a basso
 85	Mover in alto
 86	Nomine
-87	Il non ha ancora regulas. Adde un regula pro comenciar.
+87	Il non ha adhuc regulas. Adde un regula pro comenciar.
 88	Trovar
 89	Expression regular
 90	Remover regula
@@ -98,10 +98,10 @@
 98	Documentos eligite
 99	Solmente parolas integre
 100	Exportar regulas
-101	Regulas exportate: {0}, a {1}.
+101	Regulas exportate a {1}: {0}.
 102	Le regulas es executate in le ordine del lista super le texto del documentos de contento del Revision, nunquam super lor marcation. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
 103	Importar regulas
-104	Regulas importate: {0}, de {1}; executa le simulation de novo.
+104	Regulas importate de {1}: {0}; executa le simulation de novo.
 105	Le regulas non ha essite exportate: {0}
 106	Le regulas non ha essite importate: {0}
 107	⇥
@@ -115,7 +115,7 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Propone reparationes de texto OCR in omne documento de contento del Revision. Cata regula es inactive usque vos lo activa, e illo propone un cambiamento solmente ubi le indicios lo supporta. Notas, ligamines e marcatores vacue con signification es conservate. Un previsualisation lege copias del Revision e su schizzos valide. Examina cata proposition con su indicios, postea applica le acceptates como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+118	Propone reparationes de texto OCR in omne documento de contento del Revision. Cata regula es inactive usque a que vos lo activa, e illo propone un cambiamento solmente ubi le indicios lo supporta. Notas, ligamines e marcatores vacue con signification es conservate. Un previsualisation lege copias del Revision e su schizzos valide. Examina cata proposition con su indicios, postea applica le acceptates como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
 119	Orthographia ASCII (con perdita)
 120	Scribe in ASCII le litteras con signos, per exemplo đ como dj e ß como ss. Omne cambiamento perde information e porta un advertimento; un parola sin orthographia ASCII, per exemplo un parola cyrillic, remane como scribite.
 121	{0} ⚠
@@ -127,7 +127,7 @@
 127	Scribe omne virguletta, punctos de suspension e tracto in ASCII, pro systemas que accepta nihil altere.
 128	Punctuation simple
 129	Converte parolas integre de texto cuje lingua es serbo. Texto in un altere lingua, parolas estranier, numeros roman, codice e adresses remane como scribite; un lj, nj o dž ambigue o un possibile numero roman es convertite con un advertimento.
-130	Scribe virgulettas, apostrophos, tractos e punctos de suspension secundo le uso del lingua de cata texto: „…“ in serbo, “…” in anglese. Texto sin lingua seque le lingua del libro; un signo sin partner remane como scribite.
+130	Scribe virgulettas, apostrophos, tractos e punctos de suspension secundo le uso del lingua de cata texto: „…“ in serbo, “…” in anglese. Texto sin lingua seque le lingua del libro; un signo sin signo correspondente remane como scribite.
 131	Punctuation typographic
 132	Converter anque texto que non declara un lingua
 133	Le cambiamento {0} ({1}) in {2} es {3}. {4}
@@ -180,7 +180,7 @@
 180	Le plano ha cambiate; simula lo ante applicar lo.
 181	Etape {0} de {1}: {2}
 182	Initio del simulation…
-183	Simulation: etapes executate: {0}, cambiamentos: {1}, documentos: {2}. Ancora nihil es applicate.
+183	Simulation: etapes executate: {0}, cambiamentos: {1}, documentos: {2}. Adhuc nihil es applicate.
 184	Modificar regulas
 185	Exportar plano
 186	Importar plano
@@ -200,7 +200,7 @@
 200	{0}. {1} · {2} · regulas: {3}
 201	{0}. {1} · {2} · regulas: {3} · inactive
 202	Documentos super le quales le etape eligite es executate (nulle eligite: omne documento de contento)
-203	Etape {0}: documentos eligite: {1}.
+203	Le etape {0} es executate super documentos eligite: {1}.
 204	Etapes del plano
 205	Activar o disactivar
 206	Le cambiamentos acceptate lassa omne documento como illo esseva, dunque nihil ha essite scribite.
@@ -214,19 +214,19 @@
 214	Le profilo de impression jam contine iste parametros del structura, dunque nihil ha essite salvate.
 215	Cambiamentos de transformation acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
 216	Plano de automation
-217	Etapes exportate: {0}, a {1}.
-218	Etapes importate: {0}, de {1}.
+217	Etapes exportate a {1}: {0}.
+218	Etapes importate de {1}: {0}.
 219	{0} non ha essite importate: {1}
 220	Automation
 221	Plano
 222	Executar
-223	Le plano de automation non ha ancora etapes.
+223	Le plano de automation non ha adhuc etapes.
 224	Le simulation del plano es in curso.
 225	Executa primo un simulation del plano.
 226	Elige al minus un etape que ha essite executate.
 227	Le ID {0} es jam usate in iste documento.
 228	Le nomine de un ancora debe esser un ID XML valide: un littera o tracto basse, sequite per litteras, cifras, tractos de union, punctos o tractos basse.
-229	Elige un elemento in linea supportate e non vacue pro disveloppar.
+229	Elige un elemento in linea supportate e non vacue pro disinveloppar.
 230	Elige un inveloppe in linea supportate.
 231	Elige texto simple, formatation supportate o adaptation al stilo del destination.
 232	Le texto del area de transferentia contine characteres que non pote esser conservate in XHTML.
@@ -259,11 +259,11 @@
 259	Le elemento ha cambiate ante que su attributos ha essite applicate. Aperi Attributos de novo.
 260	Le ID {0} es jam usate in iste documento.
 261	{0} non es un ID valide; un ID es un nomine XML sin spatios o duo punctos.
-262	{0} es ancora usate per ligamines o referentias ID: {1}; cambia los o renomina le ID.
+262	{0} es adhuc usate per ligamines o referentias ID: {1}; cambia los o renomina le ID.
 263	Un salto thematic va in le texto de un paragrapho o inter blocos del corpore o de un section, non in titulos, listas, tabellas o formatation in linea.
 264	Iste elemento contine blocos o contento non supportate; renomina lo explicitemente in le fonte.
-265	Disveloppa solmente contento phrasal supportate in un elemento superior compatibile.
-266	Disveloppar removerea attributos como IDs, lingua, classes o referentias. Modifica los primo explicitemente in le fonte.
+265	Disinveloppa solmente contento phrasal supportate in un elemento superior compatibile.
+266	Disinveloppar removerea attributos como IDs, lingua, classes o referentias. Modifica los primo explicitemente in le fonte.
 267	Inveloppa solmente contento phrasal complete intra le corpore XHTML; blocos e elementos non supportate require modification explicite in le fonte.
 268	Un documento de contento EPUB debe haber un radice html in le spatio de nomines XHTML.
 269	Un tag XML es incomplete.

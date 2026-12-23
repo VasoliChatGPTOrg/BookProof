@@ -1,8 +1,8 @@
 1201	Constatationes de validation
 1202	Schizzos non validate excludite del reporto
 1203	Nulle constatationes de validation.
-1204	Validate al {0:u} · Version del projecto controlate: {1} · Exportate del version {2}
-1205	Le resultatos de validation applicate es obsolete.
+1204	Validate: {0:u} · Version del projecto controlate: {1} · Exportate del version {2}
+1205	Le resultatos de validation del contento applicate es obsolete.
 1206	Errores: {0} · Advertimentos: {1}
 1207	Reporto de validation de BookProof
 1208	Validar EPUB
@@ -46,7 +46,7 @@
 1246	Selige primo un paragrapho modificabile del Revision.
 1247	Selige primo le texto a formatar.
 1248	Tracto de union conditional inserite in le schizzo.
-1249	Cancellate per un linea
+1249	Barrate
 1250	Correctiones typographic
 1251	Sublineate
 1252	Actualisar stilo ab selection
@@ -241,7 +241,7 @@
 1441	Le libro non ha classes.
 1442	Trovar usos…
 1443	Ir al prime uso
-1444	Omne classe del libro: de ubi illo veni, le regulas que lo nomina, quante vices illo es usate e que illo face a su prime uso.
+1444	Omne classe del libro: de ubi illo veni, le regulas que lo nomina, quante vices illo es usate e lo que illo face a su prime uso.
 1445	Modificar definition…
 1446	Nulle folio de stilo del libro defini iste classe.
 1447	Le catalogo de stilos non ha un stilo pro iste classe, dunque illo es modificate in su folio de stilo.
@@ -257,14 +257,14 @@
 1457	Regulas que nomina le classe
 1458	Exportar
 1459	Le definitiones marcate es scribite con lor selectores, unitates e valores CSS a un bibliotheca con version, que altere libros pote importar. Le libro non cambia.
-1460	Definitiones de stilo exportate: {0}, a {1}.
+1460	Definitiones de stilo exportate a {1}: {0}.
 1461	Fusionar
 1462	Stilos que defini le mesme tag con le mesme proprietates es marcate al initio. Titulos, citationes e altere rolos remane separate si vos non los marca.
 1463	Stilos a fusionar in illo
 1464	Referentias que passa al stilo remanente: {0}; definitiones que quita le catalogo: {1}.
 1465	Stilo remanente
 1466	Nomine
-1467	Ancora non usate in iste libro.
+1467	Adhuc non usate in iste libro.
 1468	CSS del libro
 1469	Stilo integrate
 1470	Formatation directe
@@ -292,7 +292,7 @@
 1492	Uso del stilo aperite in {0}, paragrapho {1}.
 1493	{0} · paragrapho {1} · <{2}> {3}
 1494	Elementos que lo usa in iste libro: {0}; salvar cambia omnes.
-1495	Definitiones de stilo importate: {0}, de {1}; Disfacer los remove.
+1495	Definitiones de stilo importate de {1}: {0}; Disfacer los remove.
 1496	Stilos fusionate in {1}: {0}; referentias movite: {2}. Disfacer los restaura.
 1497	Le judicio del gusto\nUn stilo nominate mantene vostre libro uniforme.
 1498	{0} → {1} · {2}

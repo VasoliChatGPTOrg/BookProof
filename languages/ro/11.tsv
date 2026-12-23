@@ -7,7 +7,7 @@
 3007	Starea de revizuire a proiectului lipsește sau nu este validă (Options, Profile, Mapping sau Reviewed). Proiectul nu a fost deschis sau modificat.
 3008	Profilul de validare al proiectului nu este valid: {0} Proiectul nu a fost deschis sau modificat.
 3009	Versiunea proiectului lipsește sau nu este validă. BookProof acceptă versiunile de proiect 1 și 2.
-3010	Versiunea de proiect {0} nu este acceptată. Acest BookProof acceptă versiunile 1 și 2. Deschideți proiectul cu o versiune BookProof compatibilă; fișierul și spațiul de lucru curent sunt neschimbate.
+3010	Versiunea de proiect {0} nu este acceptată. Această versiune BookProof acceptă versiunile 1 și 2. Deschideți proiectul cu o versiune BookProof compatibilă; fișierul și spațiul de lucru curent sunt neschimbate.
 3011	Sursa s-a schimbat după previzualizare. Deschideți o previzualizare nouă înainte de a aplica editările.
 3012	Originalul este doar în citire.
 3013	Manifestul proiectului trebuie să fie un obiect JSON.

@@ -17,7 +17,7 @@
 1517	{0} ({1})
 1518	Nulle XHTML, SVG in linea o folio de stilo incorporate del libro ha referentias a iste stilos de usator. Solmente le stilos marcate es removite, in un sol passo, que Disfacer annulla.
 1519	Stilos non usate removite: {0}; Disfacer los restaura.
-1520	Le referentias in {0} non poteva esser legite e pote ancora usar iste stilos. Illos es conservate si vos non los marca.
+1520	Le referentias in {0} non poteva esser legite e pote adhuc usar iste stilos. Illos es conservate si vos non los marca.
 1521	Actualisar omne paragrapho que usa iste stilo. Exportar usa un classe CSS reusabile.
 1522	Actualisar stilo nominate
 1523	Actualisar {0} secundo le selection
@@ -112,7 +112,7 @@
 1612	Selige paragraphos que usa omnes le stilo nominate de destination ante actualisar lo.
 1613	{0} es un classe del proprie folios de stilo del libro; renomina le classe in le fonte.
 1614	Solmente stilos non usate create in BookProof pote esser delite. Duplica un stilo importate pro gerer un copia separate.
-1615	Iste stilo es ancora usate in le libro. Applica un altere stilo a ille paragraphos ante deler lo.
+1615	Iste stilo es adhuc usate in le libro. Applica un altere stilo a ille paragraphos ante deler lo.
 1616	Le uso del stilo non pote esser verificate durante que scripts o XML illegibile pote haber referentias a illo.
 1617	{0}: {1}
 1618	{0} hereditate de {1}
@@ -202,7 +202,7 @@
 1702	texto de verification rendite ab fontes/schizzos valide · aperi le editor active (le intervallo in Codice pote includer marcation)
 1703	Texto rendite
 1704	Resultatos de cerca
-1705	{0} · {1}{2} resultatos · {3}
+1705	{0} · resultatos: {1}{2} · {3}
 1706	EPUB del Revision
 1707	{0} · {1} · {2} · Unicode, sin normalisation
 1708	 · {0}

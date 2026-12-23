@@ -182,7 +182,7 @@
 3782	À examiner
 3783	Suppression
 3784	Examiné
-3785	Passé
+3785	Ignorée
 3786	Type de modification
 3787	Différence observée
 3788	Suggestion — à examiner
@@ -236,7 +236,7 @@
 3836	Examinées : {0} sur {1}
 3837	Rechercher des modifications…
 3838	Côte à côte
-3839	Passé
+3839	Ignorées
 3840	Modification {0} sur {1} · fichier {2} sur {3}
 3841	Compare ligne à ligne les sources XHTML et CSS appliquées, séparément de la comparaison du texte. Les fichiers sont appariés par chemin, et les documents de noms différents suivent l’ordre de lecture. Les numéros de ligne sont propres à chaque côté.
 3842	{0} · modifications : {1}

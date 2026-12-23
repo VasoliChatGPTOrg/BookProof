@@ -1,0 +1,300 @@
+3601	nulla concordantia in hoc fonte
+3602	{0} · {1} · {2}: {3}
+3603	Correspondentia
+3604	Confirma quod locus comparatus versus selecti eundem textum nominat ac locus alterius systematis ejusdem operis, et adde fundamentum quod inspexisti. Locus ex systemate alterius operis ut locus parallelus notatur et seorsum enumeratur.
+3605	Systema correspondens
+3606	Locus correspondens
+3607	Fundamentum (concordantiæ, editio, pagina)
+3608	Confirma correspondentiam
+3609	Amove correspondentiam
+3610	Ostende in quadro suo
+3611	Ostende in quoque fonte
+3612	Prius elige versum collationis.
+3613	Inceptum mutatum est dum collatio editionum aperta erat. Iterum eam aperi.
+3614	{0}: hic fons post collationem mutatus est et relictus est sicut est.
+3615	{0}: hic fons non ostenditur; ostende quadrum ejus, ut concordantiam videas.
+3616	{0}: hic fons ibi schema pendens habet; prius illud applica vel abjice.
+3617	Ostenditur {0} in {1}.
+3618	Norma validationis activa non permittit elementum span et attributum ID, quibus citatio indiget.
+3619	Norma validationis activa non permittit notationem notæ, qua citatio in stilo notarum indiget: elementa a, aside, p et span cum attributis id, href, epub:type, role et xmlns:epub.
+3620	Liber jam habet bibliographiam generatam in {0}, et unus liber unam tantum habet. Recense vel amove eam antequam aliam generes.
+3621	Hoc documentum jam habet bibliographiam generatam, et unus liber unam tantum habet. Recense vel amove eam antequam aliam generes.
+3622	Bibliographia stat inter segmenta vel in fine paragraphi, non intra inscriptionem, elenchum, tabulam vel elementum internum.
+3623	Liber nullas citationes solutas nec notitias expresse inclusas habet. Conjunge citationem cum notitia vel selige notitias in statutis bibliographiæ.
+3624	Stilus omnem notitiam citatam ut articulum vacuum reddit; ideo nulla bibliographia inserta est. Comple metadata notitiarum vel elige alium stilum.
+3625	Pone cursorem ubi bibliographia stare debet; noli textum seligere.
+3626	Hoc documentum XHTML cum præfixo spatii nominum scribit; bibliographia inseri potest solum in documento quod spatio nominum XHTML prædefinito utitur.
+3627	Liber nullum documentum mutabile in spina habet, quod bibliographiam capere possit.
+3628	Ratio citandi «{0}» nullam bibliographiam definit. Elige rationem quæ bibliographiam habet.
+3629	Pone cursorem in textu paragraphi vel alterius segmenti textus, extra indicium et nexum, ut citationem addas.
+3630	Cursor est intra textum alterius citationis. Pone eum ante vel post illam citationem.
+3631	Hoc documentum non est in ordine lectionis (spina); ideo citatio in eo nec numerum acciperet nec in bibliographia enumeraretur. Adde citationem in documento spinæ.
+3632	Applica vel abjice schema documenti {0} antequam citationes reficias; refectio enim illud documentum rescribit.
+3633	Liber nec citationes in ordine lectionis nec bibliographiam generatam habet; ideo nihil reficiendum est. Prius adde vel conjunge citationes.
+3634	Liber vel citationes ejus post prævisionem refectionis mutata sunt. Iterum refice, ut mutationes præsentes inspicias.
+3635	Ratio citandi pro his notitiis nullum textum reddit. Elige alias notitias vel adde metadata earum.
+3636	Substitui potest solum selectio intra unam paragraphum, quæ integra elementa interna sine ID et sine textu citationis continet. Adde potius citationem ad cursorem.
+3637	Ratio citandi incepti «{0}» in hoc BookProof præsto non est. Elige aliam rationem; textus citationum in libro non mutatus est.
+3638	Ratio citandi importata incepti «{0}» legi non potest: {1} Elige aliam rationem; textus citationum in libro non mutatus est.
+3639	Ut citationes inter se distinguantur, opus est pluribus redditionibus quam {0}.
+3640	Ratio citandi vel fasciculus linguæ plura elementa habet quam {0} vel ea altius inserit quam {1} gradibus.
+3641	Data bibliographica ID articuli «{0}» plus quam semel continent.
+3642	«{0}» in hac ratione citandi vacuum redditur, quia metadata desunt.
+3643	Nullus fasciculus linguæ citationum huic linguæ respondet: {0}.
+3644	Nullus fasciculus linguæ citationum vocabulum «{0}» definit; nihil redditur.
+3645	Citatio nominat «{0}», quod in datis bibliographicis non est; ideo omittitur.
+3646	Linea {1}: attributum stili «{0}» non admittitur et nullum effectum habet.
+3647	Linea {1}: elementum stili «{0}» non admittitur et nihil reddit.
+3648	Linea {1}: statutum stili «{0}» non admittitur; valor prædefinitus adhibetur.
+3649	Alia reperta citationum non enumerata: {0}.
+3650	Data bibliographica non sunt CSL JSON validum, vel articulus ID non habet.
+3651	Data bibliographica majora sunt quam octeti {0}.
+3652	Fasciculus linguæ citationum non est fasciculus CSL recte formatus.
+3653	Fasciculus linguæ citationum longior est quam characteres {0}.
+3654	Ratio citandi pro una citatione vel uno articulo pluribus actibus reddendi indiget quam {0}.
+3655	Hæc ratio citandi ab alia pendet. Installa rationem principalem ({0}) et illam elige.
+3656	Ratio citandi macros recursive vocat vel altius quam {0} gradibus.
+3657	Ratio citandi non est stilus CSL 1.0 recte formatus.
+3658	Ratio citandi longior est quam characteres {0}.
+3659	Ratio citandi macro «{0}» vocat, quod non definit.
+3660	Versio CSL «{0}» non admittitur; elige stilum CSL 1.0.
+3661	Plures articuli citati quam {0} simul reddi non possunt.
+3662	Plures articuli bibliographici quam {0} simul reddi non possunt.
+3663	{0} additum est ad «{1}» in pagina PDF {2}.
+3664	Ex signis libri importata. Addita: {0}; jam recepta: {1}; cum locis exsistentibus consentientia: {2}; cum eis pugnantia: {3}; non collocata: {4}; quæ non sunt pittacia systematis: {5}.
+3665	Intervalla addita sine fine suo, qui ancoram accipere non potuit: {0}.
+3666	Signa remissionum quæ alia systemata nominant: {0} ({1}).
+3667	Hic textus oneratus non est.
+3668	Pone cursorem in textu documenti ordinis lectionis, non intra indicium.
+3669	Post cursorem in hoc documento nullus textus sequitur.
+3670	Textus post cursorem in nullo elemento cum ID est; prius da paragrapho ID.
+3671	ID elementi ad cursorem repetitur; ideo locus ancoram accipere non potest.
+3672	Pittacia in eodem loco
+3673	Confirma par selectum
+3674	Nullum aliud pittacium in hoc loco stat
+3675	Confirma locum parallelum inter opera
+3676	Amove locum parallelum
+3677	Notatum est: {0} parallelum est ad {1} in alio opere. «Revoca» hoc amovet.
+3678	Parallelismus inter {0} et {1} amotus est. «Revoca» eum restituit.
+3679	{0} · locus parallelus ad {1} in {2}: {3}
+3680	{0} = {1} (idem locus)
+3681	Hæc pittacia non jam in uno loco stant, vel correspondentia jam notata est.
+3682	Ambo pittacia in eodem loco textus stant.
+3683	rectangulum in pagina scansa notatum
+3684	Paginæ sine strato textus ab OCR lectæ: {0}; paginæ quæ legi non potuerunt: {1}.
+3685	Tesseract OCR installatum non est; ideo paginæ sine strato textus legi non possunt.
+3686	Linguæ OCR pro paginis sine strato textus (signa Tesseract, ut deu+lat)
+3687	«{0}» non est elenchus signorum linguarum Tesseract, ut deu+lat; nihil importatum est.
+3688	Tesseract pro his linguis OCR data exercitata non habet: {0}. Installa data, vel muta aut vacua linguas OCR; nihil importatum est.
+3689	Nullæ linguæ OCR datæ sunt; ideo paginæ sine strato textus lectæ non sunt.
+3690	Adde ad cursorem
+3691	Importa signa Recognitionis
+3692	Importa signa Originalis
+3693	Pone cursorem in textu documenti in Codice vel Forma, deinde iterum aperi coordinatas fontis.
+3694	in Originali
+3695	Scribe inscriptionem bibliographiæ, quæ characteres non plures quam {0} habeat.
+3696	Inscriptio bibliographiæ characteres in XHTML invalidos continere non potest.
+3697	Elige saltem unam notitiam ex bibliotheca bibliographica incepti.
+3698	Hic textus jam cum eisdem notitiis conjunctus est.
+3699	Intervallum citationis selectum non jam cum Recognitione congruit. Iterum id selige.
+3700	Applica vel abjice mutationes documenti citationis antequam ancoram ejus mutes.
+3701	Bibliotheca citationum mutata est. Iterum eam aperi et tenta.
+3702	Bibliotheca citationum notitias vel ancoras invalidas aut non admissas continet.
+3703	Apparatus remissionum opera, fontes, systemata, pittacia vel coordinatas invalidas aut non admissas continet.
+3704	Apparatus remissionum incepti male formatus est ad {0}.
+3705	Textus coordinatæ remissionis non jam cum Recognitione congruit. Iterum eum selige.
+3706	Applica vel abjice mutationes documenti coordinatæ remissionis antequam ancoram ejus mutes.
+3707	Compara testes inter se diversos, ab uno usque ad {0}.
+3708	Hæc correspondentia jam notata est.
+3709	Correspondentia editiones unius operis conjungit. Elige locum systematis ejusdem operis.
+3710	Correspondentia locos duorum systematum diversorum conjungit. Pittacia unius systematis, si æqualia sunt, jam eundem textum nominant.
+3711	Elige fasciculum BibTeX (.bib), RIS (.ris) vel CSL JSON (.json).
+3712	Bibliographia data male formata continet vel in UTF-8 codificata non est.
+3713	Pittacium in hoc systemate remissionum scribi non potest.
+3714	Documentum selectum schema pendens habet. Applica vel abjice illud antequam textum cites, ut locus textum citatum describat.
+3715	Systema definiri non potest: nomen ejus debet esse textus simplex, et præfixum pittacia legibilia servare debet.
+3716	Systema remissionum non jam definitum est. Iterum aperi coordinatas fontis et tenta.
+3717	Systema remissionum in hoc incepto non jam definitum est.
+3718	Apparatus remissionum mutatus est. Iterum eum aperi et tenta.
+3719	Selige textum citationis intra unam paragraphum, ita ut nullum indicium scindatur.
+3720	Selige textum citandum in documento Recognitionis quod est in ordine lectionis, ita ut nullum indicium scindatur.
+3721	Apparatus remissionum incepti forma versionis {0} utitur; hoc BookProof versionem {1} legit. Aperi inceptum in BookProof recentiore.
+3722	Parallelismus locos duorum operum diversorum conjungit. Pro duobus systematibus unius operis confirma potius correspondentiam.
+3723	Cumulus examinis approbatus mutatus est. Iterum prævide ambitum ejus præsentem.
+3724	Selige fasciculum fontis pro hoc cumulo examinis.
+3725	Aperi Originale et Recognitionem antequam mutationem examines.
+3726	Sessio mutata est dum differentia corrigebatur. Opus tuum præsens retentum est; iterum confer.
+3727	Hæc mutatio fines documentorum XHTML transit. Recense singillatim documenta ad quæ pertinet.
+3728	Hæc mutatio obsoleta est; iterum confer.
+3729	Hæc mutatio sola separatoria generata segmentorum tangit. Recense potius textum circumstantem.
+3730	Accipe has mutationes Recognitionis
+3731	+ 
+3732	Omnia genera
+3733	Omnes
+3734	Addita
+3735	Notæ in calce
+3736	Verba fortasse omissa
+3737	Interruptiones paginarum impressarum
+3738	Structura paragraphorum
+3739	Interpunctio
+3740	Structura semantica
+3741	Stilus
+3742	Textus
+3743	Mutata
+3744	Textus congruens diversa indicia segmentorum habet. Munus semanticum mutatum est; quid auctor voluerit, adhuc examinandum est.
+3745	Fons CSS inclusus in eodem subsidio differt. Effectus visualis computatus idem esse potest.
+3746	Nota in calce Recognitionis nullum par habet in notis vel textu currente Originalis. Conjunctio automatica examinanda est.
+3747	Nota in calce Originalis nullum par habet in notis vel textu currente Recognitionis. Conjunctio automatica examinanda est.
+3748	Nota in calce intra fasciculum suum vel in alium fasciculum mota est; par ejus per textum et remissionem invenitur, et omnis mutatio textus intra eam hic ostenditur. Conjunctio automatica examinanda est.
+3749	Nota in calce Originalis in textu currente Recognitionis stat. Conjunctio automatica examinanda est.
+3750	Textus currens Originalis in Recognitione est nota in calce. Conjunctio automatica examinanda est.
+3751	Remissio ad notam conjunctam in alio textu stat.
+3752	Remissio ad notam conjunctam alium numerum vel aliud pittacium habet.
+3753	Textus notæ conjunctæ differt.
+3754	Indicia semantica, lingua, munera vel destinationes nexuum in textu congruente differunt. Correspondentia et pondus eorum examinanda sunt.
+3755	Ambitus litterarum crassarum, cursivarum, superscriptarum vel subscriptarum in eodem textu congruente differt.
+3756	Recognitio interruptionem paginæ impressæ habet, cui nihil in Originali respondet. Concordantia automatica examinanda est.
+3757	Interruptioni paginæ impressæ Originalis nihil in Recognitione respondet. Concordantia automatica examinanda est.
+3758	Interruptio paginæ impressæ congruens in alio textu stat: interruptio mota est.
+3759	Interruptio paginæ impressæ congruens aliud pittacium paginæ habet.
+3760	Paragraphi conjunctæ sunt: textus congruens finem paragraphi Originalis transit intra unam paragraphum Recognitionis. Solus finis subsidii non computatur.
+3761	Paragraphus divisa est: textus congruens finem paragraphi Recognitionis transit intra unam paragraphum Originalis. Solus finis subsidii non computatur.
+3762	Sola interpunctio in hac particula textus differt. Ex hoc non constat quæ versio recta sit.
+3763	Examen notarum vel metadatorum differentiam invenit. Concordantia automatica et pondus ejus examinanda sunt.
+3764	Classes vel declarationes stili in elementis scriptæ in textu congruente differunt. Effectus visualis computatus idem esse potest.
+3765	Textus fontis CSS differt. Effectus visualis computatus idem esse potest.
+3766	Textus differt. Causa et veritas ejus examinandæ sunt.
+3767	Verba in uno tantum libro inveniuntur. Omissio quæ suspicatur est consilium automaticum; fieri etiam potest ut verba consulto addita vel deleta sint.
+3768	{0} · {1}
+3769	{0} · mutationes: {1}
+3770	{0} · mutatio: {1}
+3771	 · linea {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Originale: {0}\nRecognitio: {1}
+3774	Summarium mutationum. {0}
+3775	Elige signum, ut mutationem invenias.
+3776	Nullæ mutationes visibiles in summario.
+3777	Supra: Originale. Infra: Recognitio. Signa plena textum mutatum tegunt; signa cava sunt ancoræ insertionis vel deletionis. Lineæ circumductæ mutationem selectam conjungunt. Signa obliqua examinata sunt. Preme in serie, ut proximam mutationem visibilem seligas. Claves sagittarum secundum ordinem collationis movent; Home/End ad primam/ultimam mutationem ducunt; Enter ad mutationem selectam redit. Signa densa se invicem tegere possunt; clavibus omnes mutationes visibiles adeuntur. Schemata pendentia excluduntur.
+3778	{0} / {1} · {2}
+3779	Mutatio {0} ex {1}: {2}; {3}.\nOriginale: {4}\nRecognitio: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	Examen pendet
+3783	Amota
+3784	Examinata
+3785	Omissa
+3786	Genus mutationis
+3787	Differentia observata
+3788	Consilium — examen necessarium est
+3789	Genera mutationum et argumenta
+3790	Summarium argumentorum ratorum, tantum legendum. Verba fortasse omissa examinanda sunt. Mutationes conformationis internæ et fontis CSS errorem visualem non probant. Argumenta paragraphorum fines fasciculorum non respiciunt. Textus et structura ambitum collationis electum sequuntur; reperta paginarum, notarum et metadatorum quoque includuntur. Schemata pendentia excluduntur.
+3791	Observationes: {0} · ambitus textus: {1}
+3792	Subsidium ignotum
+3793	Collatio fontes ratos præsentes describit.
+3794	Collatio fontes ratos describit; schemata Recognitionis pendent et collata non sunt.
+3795	 · ratum / schemata pendentia
+3796	Fons ratus mutatus est. Collatio renovabitur cum refeceris.
+3797	 · obsoleta
+3798	In textu
+3799	Mutationes: 24
+3800	Examinatæ: 8 ex 24
+3801	Examinatæ: 8
+3802	Textus principalis
+3803	Textus principalis + notæ
+3804	Mutatio sequens
+3805	Fasciculus sequens
+3806	Sine ancora textus
+3807	Nullæ observationes hujus generis.
+3808	Aperi remissionem Originalis
+3809	Aperi fontem Originalis
+3810	Aperi remissionem Recognitionis
+3811	Aperi fontem Recognitionis
+3812	Pendentes
+3813	Stilus cursivus
+3814	Verbum omissum
+3815	Correctio OCR
+3816	Finis paragraphi
+3817	Interpunctio
+3818	Mutatio præcedens
+3819	Fasciculus præcedens
+3820	− 
+3821	Ad textum Originalis restitutæ: {0}; non jam differunt
+3822	Restitutæ
+3823	Particulæ visibiles: {0}; judicia nova: {1}; jam examinatæ: {2}; fasciculi: {3}; particulæ exclusæ: {4}.
+3824	Schemata fontis pendentia exclusa: {0}. «Revoca» communem ordinem historiæ schematum et Recognitionis sequitur.
+3825	{0} · particulæ visibiles: {1} · judicia nova: {2}
+3826	Fasciculi in hoc cumulo
+3827	Includuntur solæ particulæ fasciculorum enumeratorum, quæ cum filtris mutationum præsentibus congruunt. Hic ambitus a parte visibili scriptorii non pendet. «Accipe» textum Recognitionis retinet et judicia notat, sed contentum fontis non exscribit. Totus cumulus unum actum ratum in historia habet; «Revoca» sola judicia ejus restituit et judicia posteriora extra cumulum servat.
+3828	Ambitus: solæ mutationes in elencho mutationum selectæ, quas filtra præsentia ostendunt.
+3829	Ambitus: particulæ visibiles, quarum ancora est in {0}. Recognitio retinetur.
+3830	Prævide cumulum judiciorum pro Recognitione
+3831	Ambitus: series mutationum quæ cum filtris præsentibus congruunt, per omnes fasciculos enumeratos.
+3832	Examen totius libri
+3833	Filtrum examinis
+3834	Examinatæ
+3835	Examinatæ: {0}
+3836	Examinatæ: {0} ex {1}
+3837	Quære mutationes…
+3838	Juxta se
+3839	Omissæ
+3840	Mutatio {0} ex {1} · fasciculus {2} ex {3}
+3841	Fontes ratos XHTML et CSS lineam per lineam confert, separatim a collatione textus. Fasciculi secundum semitam conjunguntur, et documenta quæ nomina diversa habent ordinem lectionis sequuntur. Numeri linearum ad utrumque librum proprie pertinent.
+3842	{0} · mutationes: {1}
+3843	Fasciculus mutatus
+3844	Hic fasciculus nullas lineas mutatas habet.
+3845	Collatio fontium
+3846	{0} (in sola Recognitione)
+3847	{0} → {1}
+3848	{0} (in solo Originali)
+3849	Mutationes: {0} ex {1}{2}
+3850	Mutatio {0} · {1} · {2}
+3851	Correctio
+3852	Genera mutationum ratarum examinantur…
+3853	Collatio mutata est. Iterum aperi genera mutationum antequam ad locum eas.
+3854	Contentum collationis: {0} · fontes rati
+3855	Optiones collationis
+3856	Contentum collationis: {0}. Spatia vacua neglecta: {1}. Hyphen mollia neglecta: {2}. Textus absconditus: {3}. Fontes rati; schemata pendentia non conferuntur. «HTML præsens» / «Totum EPUB» solum conspectum documenti regit.
+3857	Optiones collationis renovatæ · fontes rati · schemata retenta
+3858	 · Proprium
+3859	Differentiæ textus nunc secundum hæc conferuntur: {0}; fontes rati et schemata retinentur.
+3860	characteres
+3861	verba
+3862	Exclusum
+3863	Notæ in calce et finales
+3864	Ordina mutationes per fasciculos
+3865	Neglige hyphen mollia
+3866	Neglige hyphen discretionalia U+00AD cum textum confers. Hyphen communia vim suam retinent. Hyphen mollia in fonte servantur.
+3867	Neglige spatia vacua
+3868	Confer partes semanticas textus sine partibus quæ spatia vacua sunt. Fines verborum, litteræ majores et minores, interpunctio et numeri vim suam retinent. Textus libri et spatia vacua exportata non mutantur.
+3869	Include textum absconditum
+3870	Include textum quem regulæ visibilitatis CSS et HTML admissæ abscondunt. Scripta et codex stilorum exclusa manent; subsidia numquam exsecutioni mandantur nec ex interreti petuntur.
+3871	Inclusum
+3872	Optiones · Totus textus
+3873	Optiones · Notæ
+3874	Textus semanticus
+3875	Differentia fontium
+3876	Contentum textus
+3877	Aperi Originale et Recognitionem, ut genera mutationum inspicias.
+3878	Correctio Recognitioni applicata est.
+3879	Correctio cum Recognitione congruit; liber mutatus non est.
+3880	Textus particulæ ex Originali in Recognitionem restitutus est.
+3881	Actio examinis selecta exsequitur…
+3882	Judicia de Recognitione notata: {0}; jam examinatæ: {1}. Unum «Revoca» judicia cumuli restituit.
+3883	Particulæ prævisæ jam examinatæ sunt. Nullus novus actus historiæ additus est.
+3884	Filtrum examinis: {0}; quæsitio: {1}; ambitus textus: {2}.
+3885	nulla
+3886	Contentum collationis: {0}. Mutationes in serie præsenti ostensæ: {1}. Hic cumulus includit etiam mutationes quas filtra seriei abscondunt.
+3887	Recognitio retenta est; judicium examinis notatum est.
+3888	Hæc mutatio Recognitionis jam examinata est.
+3889	Manu comprobata ex pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Comprobatio PDF prior pro hac mutatione vel contextu ejus obsoleta est. Inspice imaginem scansam et iterum comproba.
+3891	{0}: {1}
+3892	Collatio rata · schemata Recognitionis non quæsita
+3893	Mutatio {0} · {1} · Rata
+3894	Textum Recognitionis servat et mutationem ut examinatam notat; nihil in alterutram partem exscribitur.
+3895	Applica et perge
+3896	Textum correctum in Recognitionem scribit et mutationem sequentem seligit (correctio → Recognitio); Originale numquam mutatur.
+3897	{0} ex {1}
+3898	Mutatio {0} ex {1} · {2} · {3} · {4}
+3899	Nota ut pendentem
+3900	Nota ut examinatam

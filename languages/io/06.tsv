@@ -34,7 +34,7 @@
 1534	“{0}” ja uzesas, do la desegno importacesas kom “{1}”.
 1535	La arkivo kontenas nula paletro.
 1536	Paletro: {0}
-1537	La desegno “{0}” konservesos kom nova defino; stili en ol: {1}. La aplikita stili dil libro ne chanjas.
+1537	La desegno “{0}” konservesos kom nova defino; stili en ol: {1}. La aplikita stili dil libro ne chanjesas.
 1538	La desegno {0} importacesis.
 1539	La desegno rinomizesis a {0}.
 1540	Paletro-nomo
@@ -108,7 +108,7 @@
 1608	Ca BookProof lektas stilo-biblioteko di versiono 1, ne di versiono {0}.
 1609	La selekto havas nula genitita lokala stilo-chanji por transferar. Unesme aplikez lokala formatizo.
 1610	La nomizita stilo ne povas determinar {0} en {1}, pro ke plu forta regulo dil autoro aplikesas. Nula chanji fixigesis.
-1611	Elektez nur proprajo propozita en la prevido di lokala formatizo.
+1611	Elektez nur propraji propozita en la prevido di lokala formatizo.
 1612	Selektez paragrafi qui omna uzas la skopo-stilo ante aktualigar ol.
 1613	{0} esas klaso dil propra stilfolii dil libro; vice to rinomizez la klaso en la fonto.
 1614	Nur neuzata stili kreita en BookProof povas efacesar. Duopligez importacita stilo por administrar aparta kopio.
@@ -196,13 +196,13 @@
 1696	 · bloko {0}, texto {1}
 1697	{0} · {1} · {2}:{3} · {4}
 1698	Sercho-opcioni
-1699	Segunlitera serchado retenas exakta Unicode-signi. Tota vorto konsideras Unicode-literi, markizi, nombri e sublineo kom vorto-signi. Regex uzas kulturo-nedependanta .NET UTF-16-serchado kun plurlinea ankri, sen automatala unlinea punto, e kun tempo-limito di {0} ms. Nula acenti forigesas e nula normaligo facesas. Chanji uzas sua propra extraktajo-filtrilo, qua ne distingas mayuskuli.
+1699	Segunlitera serchado retenas exakta Unicode-signi. Tota vorto konsideras Unicode-literi, marki, nombri e sublineo kom vorto-signi. Regex uzas kulturo-nedependanta .NET UTF-16-serchado kun plurlinea ankri, sen automatala unlinea punto, e kun tempo-limito di {0} ms. Nula acenti forigesas e nula normaligo facesas. Chanji uzas sua propra extraktajo-filtrilo, qua ne distingas mayuskuli.
 1700	kruda fonto inkluzite kladi · apertas Kodo
 1701	Kruda fonto
 1702	montrita texto por kontrolo ek valida fonti/kladi · apertas la aktiva redaktilo (la intervalo en Kodo povas inkluzar markizuro)
 1703	Montrita texto
 1704	Sercho-rezulti
-1705	{0} · {1}{2} rezulti · {3}
+1705	{0} · rezulti: {1}{2} · {3}
 1706	EPUB-revizuro
 1707	{0} · {1} · {2} · Unicode, sen normaligo
 1708	 · {0}
@@ -239,7 +239,7 @@
 1739	Fonto-lineo
 1740	Omna noti
 1741	Auxiliara · 
-1742	{0} libro {1}{2}
+1742	Libro {0}: {1}{2}
 1743	De rubriki — la libro havas nula tabelo di kontenajo
 1744	{0} (skopo mankas)
 1745	Nula koincidanta rubriki.

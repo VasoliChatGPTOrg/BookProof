@@ -17,7 +17,7 @@
 617	Scala del codice in percentage
 618	Color CSS (#RRGGBB)
 619	Preferentias del vista del documento
-620	Cata margine debe esser al maximo 30% de su dimension del papiro.
+620	Cata margine debe esser al maximo 30% del dimension correspondente del papiro.
 621	Activar plicatura XML/CSS
 622	Sequer le CSS del libro
 623	Typo
@@ -62,11 +62,11 @@
 662	Usar spatios pro indentar
 663	Pixels del vista
 664	Preferentia de vista {0}
-665	Plicar lineas del fonte
+665	Adaptar lineas del fonte
 666	Zoom
 667	Iste selection debe remaner in un sol ressource XHTML.
 668	Le designo a mano es active: designa ubicunque sur le pagina in Designo. Elige le instrumento de novo pro seliger texto como usual.
-669	Le gumma es active: clicca un tracto in Designo o trahe trans plures pro rader los toto. Elige le gumma de novo pro stoppar.
+669	Le gumma es active: clicca un tracto in Designo o trahe trans plures pro rader los integremente. Elige le gumma de novo pro stoppar.
 670	Le designo a mano es inactive; le punctator selige texto.
 671	Il ha nulle tracto de tinta hic a rader.
 672	Un tracto de tinta addite; le libro non ha cambiate.
@@ -187,7 +187,7 @@
 787	Selige primo un fonte HTML/XHTML del libro.
 788	Selige un documento aperte del libro pro clauder lo.
 789	Selige un documento aperte del libro pro reordinar lo.
-790	Plicatura de lineas
+790	Adaptar lineas
 791	Vista dividite: Codice e Designo
 792	Le regula graduate es disponibile in Designo o Dividite.
 793	Monstrar o celar le regula graduate
@@ -215,7 +215,7 @@
 815	Nulle documento seligite
 816	Dividite
 817	Selige texto in Codice o Designo pro copiar o taliar lo.
-818	Aperi le paragrapho pro modification, o usa Codice, pro taliar texto.
+818	Aperi le paragrapho pro modificar lo, o usa Codice, pro taliar texto.
 819	Texto seligite taliate al area de transferentia.
 820	Texto seligite copiate al area de transferentia.
 821	Area de transferentia
@@ -268,7 +268,7 @@
 868	Scribe le etiquetta del pagina imprimite.
 869	Scribe un etiquetta pro le entrata.
 870	Elige le documento o fragmento al qual le entrata duce.
-871	Conserva le extension {0}, assi le file retene su typo.
+871	Conserva le extension {0}, assi le file retene su genere.
 872	Aperi un EPUB del Revision pro adder, renominar, remover o reordinar su files.
 873	Aperi un EPUB del Revision pro modificar le metadatos de su pacchetto.
 874	Adder un lista de paginas require un documento de navigation e un libro sin pagination existente.
@@ -294,7 +294,7 @@
 894	{0} debe retener al minus un bloco. Fusiona le documentos pro mover omne blocos.
 895	Le prefixo {0} significa un altere cosa in {1}, dunque iste contento non pote esser movite ibi.
 896	{0} pertine al continitor EPUB e non pote esser renominate o removite.
-897	{0} ha ancora referentias: {1}, per exemplo de {2}. Cambia o remove primo iste referentias.
+897	{0} ha adhuc referentias: {1}, per exemplo de {2}. Cambia o remove primo iste referentias.
 898	Le files del libro ha cambiate ante que le operation ha essite applicate. Retenta.
 899	{0} es le documento de navigation, que un libro EPUB 3 require.
 900	Le documento de navigation non ha un nav toc con un lista de entratas.

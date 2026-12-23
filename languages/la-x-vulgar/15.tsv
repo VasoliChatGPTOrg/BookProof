@@ -1,0 +1,300 @@
+4201	Illu profilu activu de validatione non permittet elementos de ancora et attributos href.
+4202	Illu profilu activu de validatione non permittet illos elementos aut attributos de tabla que istu commandu volet.
+4203	Illu profilu activu de validatione non permittet istu elementu de iscriptione.
+4204	Ista figura aut tabla abet plus de una iscriptione. Corrige suu XHTML ante de emendare illa iscriptione.
+4205	Elige una materia de imagine in istu libru carricatu.
+4206	Illa memoria de copias non continet tabla aut testu divisu per tabulatores.
+4207	Illa tabla copiata abet cellas adunatas; copia una tabla sine cellas super plus filas aut colomnas.
+4208	Emendare notitias de segnu de pagina
+4209	Illas mesuras de illa imagine debent essere numeros integros positivos de puntos de tela, aut vacuas per mesura automatica.
+4210	Una imagine importata non debet passare illu limite de 64 MiB pro una materia.
+4211	Elige una imagine PNG, JPEG, GIF aut WebP.
+4212	Pone illu cursore in unu paragrafu aut una rubrica de illu testu. Illa tabla nova se insertat depost illa massa.
+4213	Selige unu ligame presente per emendare illu, aut selige testu in linea sine ligame. Ligames unu intus in altru aut unu super altru non sunt admissos.
+4214	Pone unu solu cursore in illu testu aut selige unu segnu de pagina presente.
+4215	Illa Revisione aut suas minutas fuerunt mutatas dum illu segnu de pagina se parabat. Tenta de novo con illa fonte presente.
+4216	Illu ID de illu segnu debet essere unu solu in suu documentu XHTML.
+4217	Iscribe unu nome XML validu pro illu ID de illu segnu, sine ispatios.
+4218	Iscribe illu pittaciu de pagina impressa.
+4219	Illu profilu activu de validatione non permittet ista emendatione de segnu de pagina.
+4220	Selige una figura aut una tabla per emendare sua iscriptione.
+4221	Selige testu de ligare, aut pone illu cursore intus in unu ligame presente.
+4222	Pone illu cursore in una cella que tenet plus filas aut colomnas per dividere illa.
+4223	Primu pone illu cursore intus in una cella de tabla.
+4224	Selige testu in duas aut plus cellas de una tabla per adunare illas.
+4225	Elige mesuras positivas pro illa tabla, intus in illos limites de filas, colomnas et cellas, con unu cursore sine selectione.
+4226	Illas cellas selectas differunt in genere, ambitu aut referentias de testa; illa tabla non fuit mutata.
+4227	Adunare volet unu quadratu de cellas integras intus in unu gruppu de filas; illa tabla non fuit mutata.
+4228	Una tabla debet conservare ad minus una fila et una colomna.
+4229	Ista tabla abet una istructura de filas, colomnas aut cellas grandes non admissa aut non completa. Emenda illa in Codice ante de usare illos commandos de tabla.
+4230	Illu libru non abet figuras con iscriptione.
+4231	Renovare imagine de fonte
+4232	Renovare ligame de fonte
+4233	Illa fonte, illa selectione, illas minutas de illa meta aut illu profilu fuerunt mutatos. Aperi de novo illu emendatore de ligames pro illu contentu presente.
+4234	Ligame renovatu in illa minuta activa. Disfacere restaurat illas tesseras precedentes.
+4235	Illa fonte, illa selectione, illas materias aut illu profilu de validatione fuerunt mutatos. Aperi de novo illu emendatore de imagines pro illu contentu presente.
+4236	Imagine et manifestu renovatos in una sola transactione. Disfacere restaurat illu puntu precedente de illa fonte.
+4237	Attributos de imagine renovatos in illa minuta activa. Disfacere restaurat illas tesseras precedentes.
+4238	Tabla renovata in illa minuta activa. Disfacere restaurat suu contentu et sua istructura precedentes.
+4239	Illa fonte, illa selectione aut illu profilu de validatione fuerunt mutatos. Aperi de novo illu emendatore de tablas pro illu contentu presente.
+4240	Aliniatura de imagine applicata.
+4241	Referentia interna ad {0} adiunta ad illa minuta.
+4242	Iscriptione applicata.
+4243	Illu libru non abet figuras con iscriptione, et per istu non abet nulla re de mettere in lista.
+4244	Figuras con iscriptione que intrare abent in illa lista in ordine de lectura: {0}.
+4245	Figuras con iscriptione que intrare abent in illa lista in ordine de lectura: {0}. Sine identificatore solu suu, et per istu sine ligame: {1}.
+4246	{0}. {1}  ({2})
+4247	Lista de figuras generata. Figuras: {0}.
+4248	Illu contestu de illu segnu de pagina fuit mutatu dum illu emendatore era apertu. Tuas emendationes plus novas fuerunt conservatas.
+4249	Segnu de pagina renovatu; illu testu et illos ispatios inter parabolas sunt conservatos.
+4250	Illa fonte aut illu cursore fuit mutatu dum illa ancora prendebat nome; nulla re fuit insertata.
+4251	Ancora {0} insertata in illa minuta; ora ligames potent ducere ad illa.
+4252	Referentia de nota de pede tollita.
+4253	Notas de pede renumeratas. Documentos: {0}.
+4254	Tollere nota de pede
+4255	Cancellare illa tabla selecta con suas filas et sua iscriptione?
+4256	Istructura de lista renovata in illa minuta commune. Disfacere est paratu; applica per iscribere illa.
+4257	Aperi illu PDF de imagines et calibra suas paginas ante de usare una pagina PDF pro unu segnu.
+4258	Illa pagina PDF {0} non abet unu pittaciu impressu calibratu; calibra illa ante de insertare unu segnu de illa.
+4259	Plus de unu pittaciu impressu ducet ad illa pagina PDF {0}; elige illu pittaciu in illu emendatore de segnos.
+4260	Tollere illa imagine selecta de istu documentu? Illa carta de illa imagine remanere abet in illu libru.
+4261	Cancellare tabla
+4262	Insertare iscriptione
+4263	Lista de figuras
+4264	Tollere imagine
+4265	Imagine selecta tollita
+4266	Tabla selecta cancellata
+4267	Ruptura de tema insertata in illa minuta; Disfacere tollet illa con illa divisione de illu paragrafu.
+4268	Lista con puntos
+4269	Lista con numeros
+4270	Retragere causas de lista
+4271	Avantiare causas de lista
+4272	Nota de fine
+4273	Ruptura de tema
+4274	Pagina impressa sequente automatica
+4275	Usare pagina PDF pro segnu
+4276	Grandore de fonte activa
+4277	Illu contentu de illu libru remanet in ista machina
+4278	Previsione computata
+4279	Cascata
+4280	Ligare iosu
+4281	Ligare ad sinistra
+4282	Ligare ad destra
+4283	Illos ferramentos ligatos debent abere contentu.
+4284	Trage per movere ista isceda; trage foras de illa officina per disligare illa.
+4285	Aperire in fenestra separata
+4286	Ascondere panellu
+4287	Ascondere panellu (Vista illu aperit de novo)
+4288	DOM
+4289	Causa de istatu non valida aut duplicata: {0}.
+4290	Labore in ista machina
+4291	Movere, liberare aut ascondere panellu
+4292	Nulla mutatione selecta.
+4293	Optiones ▾
+4294	Optiones de panellu pro {0}
+4295	CSS de autore computatu pro illa selectione, ante illas ordinationes de tipu et grandore de lectura. Miscitatu volet dicere que illos paragrafos selectos abent valores differentes.
+4296	Fixare panellu
+4297	Impremere
+4298	Lectura, emendatione, comparatione, validatione et mostra de PDF se facent totas in ista machina.
+4299	Reponere grandore
+4300	✓ Salvatu
+4301	Selige unu paragrafu
+4302	Selige unu paragrafu per videre sua istructura.
+4303	Selige unu paragrafu per videre illu aut dare istilu ad illu.
+4304	Sensu
+4305	Previsione de figura · nulla actione de libru · labore in ista machina
+4306	Minutas: {0}
+4307	Problemas: {0}
+4308	Plus grande
+4309	Plus pittinnu
+4310	Adiungere gruppu
+4311	Adiungere isceda
+4312	Applicare totas illas minutas de fonte
+4313	Commandos
+4314	Mesura de commandu
+4315	Solu figura
+4316	Grande
+4317	Pittinnu
+4318	Adaptare officina et fascia
+4319	Decidere postea
+4320	Iectare totas illas versiones
+4321	Unu segnu de minuta volet dicere que illas emendationes de fonte non sunt aduc applicatas. Applicare iscribet cata minuta pendente de illa Revisione, et CSS et iscedas non activas, depost illa validatione. Salvare iscribet illu proiectu; Esportare iscribet una copia de illa Revisione. Applicare una minuta non salvat illu proiectu.
+4322	Aperire fontes de Revisione
+4323	errores de sintaxe
+4324	nullu errore de sintaxe
+4325	Duplicare
+4326	Istoria
+4327	nulla minuta pendente
+4328	{0} · {1} · Disfacere: {2} · Refacere: {3}
+4329	Minuta de fonte activa: {0}
+4330	Non abet passu in illa istoria.
+4331	minuta con errores de sintaxe
+4332	Illa istoria applicata est clausa per minutas non resolutas.
+4333	Codice et Figura abent una istoria commune de minutas pro illa fonte activa. Illas transactiones applicatas de illa Revisione abent una istoria commune et finita de Disfacere/Refacere pro correctiones, cambios et emendationes de istructura. Resolve totas illas minutas pendentes ante de movere in illa istoria applicata.
+4334	Transactione applicata de Revisione
+4335	paratu
+4336	non paratu
+4337	Transactiones de Revisione: Disfacere {0}, Refacere {1} · conservatos {2:0.0} MiB · puntos veclos tollitos: {3}.
+4338	minuta sine errores de sintaxe
+4339	Nome de dispositione
+4340	Illa dispositione conservat panellos, mesuras et vistas de fonte. Est salvata con tuas preferentias et se potet usare in cata proiectu.
+4341	Una dispositione salvata abet ia istu nome. Salvare cambiat illa.
+4342	Istu est illu nome de una dispositione de illu programma. Elige unu altru nome.
+4343	Una altra dispositione salvata abet istu nome.
+4344	Illu nome est nimis longu.
+4345	Renomina, copia aut cancella tuas dispositiones salvatas. Illas dispositiones de illu programma non se potent mutare.
+4346	Regere dispositiones
+4347	Regere officinas
+4348	Renomina, copia aut cancella tuas officinas proprias. Illas officinas de illu programma non se potent mutare.
+4349	Movere ante
+4350	Movere depost
+4351	Gruppu novu
+4352	Isceda nova
+4353	Nulla minuta pendente. Forsi debes aduc salvare illas mutationes applicatas de illu proiectu.
+4354	Aduc non abet dispositiones salvatas. Usa Salvare dispositione presente per adiungere una.
+4355	Aduc non abet officinas tuas proprias. Usa Adaptare officina et fascia per creare una.
+4356	Nullu errore de sintaxe tropatu. Ista minuta debet aduc essere applicata, et illu profilu activu de validatione illa debet permittere.
+4357	Aperire minuta selecta
+4358	{0} · {1} · {2}:{3}
+4359	Minutas pendentes: {0} · con errores de sintaxe: {1}
+4360	Minutas pendentes
+4361	Ponere in gruppu selectu
+4362	Proiectu salvatu
+4363	Illu proiectu abet mutationes non salvatas.
+4364	Recuperare labore non salvatu
+4365	BookProof abet finitu sine cludere istu labore. Elige una versione per aperire illa como labore non salvatu; restaurare non salvat illu proiectu, et Salvare illu iscribet solu quando tu voles.
+4366	{0:g} · {1} · minutas: {2} · non validas: {3}
+4367	Versiones de recuperatione
+4368	Refacere
+4369	Renominare dispositione "{0}"
+4370	Restaurare versione selecta
+4371	Applicare minutas selectas
+4372	Cancellare
+4373	Salvare dispositione presente
+4374	Circare commandos…
+4375	Selige illas minutas de fonte validas de applicare. Illas minutas non selectas remanere abent pendentes.
+4376	Disfacere
+4377	Commandu incognitu: {0}
+4378	Proiectu non salvatu
+4379	Nome de isceda aut gruppu
+4380	Nome de officina
+4381	Una altra officina conservata abet ia istu nome.
+4382	Se aperit con
+4383	Iscedas, gruppos et commandos proprios
+4384	Iscedas proprias
+4385	Iscedas de illu programma
+4386	Ubi illa isceda se mostrat
+4387	In illa testa
+4388	Suttu Altras iscedas
+4389	Asconsu
+4390	Comintiare vacuu
+4391	Reponere iscedas
+4392	Reponere iscedas mostrat de novo illas iscedas de illa officina de illu programma. Comintiare vacuu tollet totas illas iscedas. Ambos tollent et tuas iscedas proprias, et Disfacere illas portat de novo.
+4393	Previsione de fascia pro isceda selecta
+4394	Versione de {0:g} recuperata · non salvata · Salvare iscribet illu proiectu quando tu voles
+4395	Versiones de recuperatione iectatas
+4396	Officina {0} aperta. Commandos incognitos ic, mostratos como non activos: {1}.
+4397	Illa officina non se potuit conservare con illas preferentias.
+4398	Illa importatione de {0} fuit annullata; illas officinas conservatas non sunt mutatas.
+4399	{0} non fuit importatu: {1}
+4400	Officina {0} importata de {1}. Aperi illa de illa lista de officinas.
+4401	Officina {0} importata. Commandos incognitos ic, que remanent non resolutos in illa definitione: {1}: {2}.
+4402	Officina {0} est conservata et aperta. Minutas, istoria et positiones de lectura non sunt mutatas.
+4403	Illa dispositione salvata in {1} fuit importata como officina {0}.
+4404	Officina {0} aperta. Minutas, istoria et positiones de lectura non sunt mutatas.
+4405	Liberare
+4406	Ascondere
+4407	Panellu {0} · {1}
+4408	Optiones de panellu
+4409	Fixare
+4410	Mostrare
+4411	Disfixare
+4412	Illa esportatione de EPUB abet fallitu: {0}
+4413	Illa esportatione est arrestata: resolve illos errores de validatione aut muta tu ipsu illu profilu.
+4414	Salvare illu proiectu abet fallitu: {0}
+4415	Illa esportatione de illu glossariu abet fallitu.
+4416	Illa esportatione de illa relatione abet fallitu: {0}
+4417	EPUB revisu esportatu · illu proiectu se salvat ad parte
+4418	Copia de EPUB revisu esportata; illas mutationes plus novas remanent non salvatas
+4419	Illa biblioteca de istilos non fuit iscripta; illa meta et illu libru non sunt mutatos.
+4420	Illa validatione abet fallitu: {0}
+4421	Aspecta illa fine de illa iscriptura presente de illa carta ante de esportare.
+4422	Aspecta illa fine de illa esportatione de EPUB ante de salvare unu proiectu.
+4423	Aspecta illa fine de illa esportatione de illa relatione ante de salvare unu proiectu.
+4424	Alt+
+4425	{0} aut {1}
+4426	Ctrl+
+4427	 in Libru
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Grandore de {0} · {1}
+4433	Selige unu libru aut unu PDF per mutare illa grandore.
+4434	Illa apertura fuit annullata, per que illa sessione presente fuit mutata aut una carta comintiat se iscribere.
+4435	Illu proiectu fuit mutatu dum tu confirmas illu cambiu de illu PDF. Aperi de novo.
+4436	Illa revisione debet essere unu EPUB. Illa sessione presente non fuit mutata.
+4437	Aspecta illa fine de illa iscriptura de illa carta ante de aperire unu altru proiectu.
+4438	Cludere proiectu
+4439	Preferentias de vista de documentu…
+4440	Lingua de programma
+4441	Programma
+4442	Salvare et esportare
+4443	Fontes
+4444	Proiectu novu
+4445	Aperire EPUB
+4446	Aperire libru originale
+4447	Aperire PDF originale
+4448	Aperire proiectu
+4449	Proiectu
+4450	Proprietates de proiectu
+4451	Tornare ad proiectu salvatu
+4452	Salvare proiectu
+4453	Salvare proiectu como…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Ordinationes
+4457	{0}: {1}
+4458	Sistema
+4459	Tema
+4460	Proiectu BookProof
+4461	Nulla causa recente
+4462	Cartas recentes
+4463	Proiectos recentes
+4464	Panellu {0} {1}
+4465	 Istoria applicata conservata: copias {0}, MiB {1}; copias veclas tollitas: {2}. Ad minus una copia est conservata, et si est nimis grande.
+4466	refacet illa ultima transactione applicata de illu libru.
+4467	Refacere emendatione de minuta de documentu
+4468	refacet illa emendatione de illa minuta de illa materia activa · una istoria commune pro Codice et Figura.
+4469	Refacere transactione applicata de Revisione
+4470	Illu originale est solu lectura; non abet una istoria de minutas.
+4471	disfacet illa ultima transactione applicata de illu libru.
+4472	Disfacere emendatione de minuta de documentu
+4473	disfacet illa emendatione de illa minuta de illa materia activa · una istoria commune pro Codice et Figura.
+4474	Disfacere transactione applicata de Revisione
+4475	Copia compatibile
+4476	Salva una copia compatibile con unu altru nome de carta. Illas ordinationes de illu proiectu originale sunt protectas et non se cambiant.
+4477	Applica illas minutas validas, proba et esporta una copia EPUB revisa et separata. Istu non salvat illu proiectu.
+4478	Se esportat…
+4479	Illa ultima proba abet fallitu: {0} Tenta de novo quando voles.
+4480	Minutas pendentes in illu proiectu: {0}, con errores de sintaxe: {1}. Aperi Minutas pendentes per videre illas aut vadere ad illas. Applicare confirmat illas mutationes de fonte; Salvare iscribet illu proiectu.
+4481	Proiectu {0}
+4482	Salvat illu proiectu portabile et applicat illas minutas validas. Esportare est una actione separata.
+4483	Illu proiectu non abet mutationes de contentu pendentes.
+4484	Esportare de novo
+4485	Salvare de novo
+4486	Salvare abet fallitu
+4487	Se salvat…
+4488	● Non salvatu
+4489	Aspectu
+4490	Applica aut iecta illas minutas de istu libru ante de tollere illu.
+4491	applicare.
+4492	esportare.
+4493	salvare.
+4494	Documentu
+4495	Tropare in EPUB
+4496	Corrige aut iecta illa minuta non valida in {0} ante de {1}
+4497	Nullu errore de fonte aut de validatione que arrestat est ic.
+4498	Aperi unu libru aut unu PDF de fonte ante de salvare unu proiectu.
+4499	Aperi una revisione et fac illa Validatione ante de esportare sua relatione.
+4500	Panellos

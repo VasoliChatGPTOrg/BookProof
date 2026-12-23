@@ -34,3 +34,4 @@ Grammar words: `sin`, `anque`, `solmente`, `jam`, `adhuc`, `omne`, `cata`, `nihi
 | cliccar, clic | to click, click | International loan with the ending `-ar` |
 | rolamento | scrolling | `rolar` + `-mento` |
 | via breve | shortcut | `via` + `breve`, short way |
+| inveloppar, disinveloppar | to wrap, unwrap (markup) | `dis-` + `inveloppar`; not `disveloppar`, which means *to develop* |

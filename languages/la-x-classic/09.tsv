@@ -1,0 +1,300 @@
+2401	Tene cum proxima
+2402	Altitudo versuum in impressione
+2403	Lineae marginum
+2404	Margines
+2405	Nota vincula PDF
+2406	Notitia substituta
+2407	Pagina notitiae
+2408	Proxima pagina impressa
+2409	Exaequa scriptum libri
+2410	Positio paginae
+2411	Regulae dividendi paginas
+2412	Numeri paginarum
+2413	Declinatio paginarum
+2414	Tractus paginarum
+2415	Subtiliora paginae constituta
+2416	Magnitudo chartae
+2417	Constituta particularum imprimendarum
+2418	Forma PDF
+2419	Optiones PDF
+2420	Exploratio
+2421	Prior pagina impressa
+2422	Accommodatio machinae
+2423	Norma imprimendi
+2424	Duplica normam imprimendi
+2425	Exporta normam imprimendi
+2426	Nova norma imprimendi
+2427	Serva normam imprimendi
+2428	Aequatio interpunctionis
+2429	Revoca optiones conversionis
+2430	Formulae partis summae et imae
+2431	Divisiones capitum et partium
+2432	Positio scidae
+2433	Constituta scidae
+2434	Magnitudo scidae
+2435	Serva figuras fontis
+2436	Spatium post in impressione
+2437	Spatium ante in impressione
+2438	Investigatio indicis capitum
+2439	Locus indicis capitum
+2440	Commutatio litterarum
+2441	Coniunge versus
+2442	Paginae adversae
+2443	Paginae ordine legendi
+2444	Plures paginae
+2445	Prospectus scidarum
+2446	Una pagina
+2447	Cautio versuum relictorum
+2448	Post: recognitio
+2449	Ante: {0}
+2450	Paginae, quae differunt: {0} ex {1}
+2451	In hac impressione non est
+2452	nulla pagina differt
+2453	paginae ostensae differunt
+2454	paginae ostensae eaedem sunt
+2455	{0}, differt
+2456	Involucrum inclusum · {0}
+2457	Prospectus involucri substituti
+2458	{0} × {1} px, {2}
+2459	Adde regulam
+2460	Latus
+2461	Compara mutationes
+2462	Index capitum
+2463	Involucrum
+2464	CSS
+2465	Tolle divisiones verborum
+2466	Capita
+2467	Inscriptiones
+2468	Recessus
+2469	Forma litterarum
+2470	Optiones litterarum
+2471	Magnitudo
+2472	Pars ima
+2473	Pars summa
+2474	Coniecturae
+2475	Permitte
+2476	HTML
+2477	Divisio verborum
+2478	Speculator
+2479	Cum proxima
+2480	Altitudo versuum
+2481	Notitia libri
+2482	Divisiones
+2483	Declinatio
+2484	Magnitudo
+2485	Interpunctio
+2486	Formulae
+2487	Partes
+2488	Positio
+2489	Figurae fontis
+2490	Scriptum
+2491	Investigatio
+2492	Locus
+2493	Commuta litteras
+2494	Coniunge
+2495	Liber · angusti
+2496	Liber · ampli
+2497	Sine marginibus
+2498	Imus
+2499	Nonae partes antiquae
+2500	Proprium
+2501	Margines proprii…
+2502	Margines proprii non latiores sunt quam {0:0.###} {1}. Delige alios margines paratos, ut latera eorum mutes.
+2503	Summus {0:0.###} · dexter {1:0.###} · imus {2:0.###} · sinister {3:0.###} {4}
+2504	{0:0.###} {1} in omni latere
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Summus {0}/{4} · exterior {1}/{4} · imus {2}/{4} · interior {3}/{4} paginae
+2507	Summus {0:0.###} · exterior {1:0.###} · imus {2:0.###} · interior {3:0.###} {4}
+2508	Interior
+2509	Sinister
+2510	{0} · {1}
+2511	{0} mm
+2512	Inverte in paginis adversis
+2513	Liber adversus
+2514	Modici
+2515	Angusti
+2516	Communes
+2517	Summus / dexter aut exterior / imus / sinister aut interior. Haec nomina more recepta sunt, non lege chartarum: prima sex e marginibus instrumenti Word sumpta sunt.
+2518	Office 2003
+2519	Exterior
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} paginae
+2521	Margines parati
+2522	Dexter
+2523	Dissertatio · ligata
+2524	Summus
+2525	Lati
+2526	Adversi
+2527	In {1} exportatum: paginae {0}.
+2528	In {1} exportatum: scidae {0}.
+2529	PDF scriptum non est: {0}
+2530	Impressioni obstat: {0}
+2531	Membra libri impressionis causa mutata: {0} (scriptum {1}, structura {2}, figura {3}).
+2532	Nihil huic impressioni obstat.
+2533	Reperta explorationis
+2534	Quid impressio huius recognitionis cum norma praesenti contineat et quid aliter imprimi debeat, atque liber et norma postulant. Nihil mutatur.
+2535	Adde indiciis scriptum libri
+2536	Nota: {0}
+2537	Iusso “Exporta PDF” paginae libri scribuntur.
+2538	Iusso “Exporta PDF” latera scidarum collocatarum scribuntur.
+2539	Paginae scriptae: {0} ({1} ex {2}).
+2540	Serva indicia…
+2541	Serva renuntiationem…
+2542	Scidae scriptae: {0} ({1} ex {2}).
+2543	Norma {0}: paginae {1}, scidae {2} (latera scidarum: {3}).
+2544	Exploratio impressionis
+2545	Monitum: {0}
+2546	Vera magnitudo recta est, si tabula lucens densitatem suam vere indicat.
+2547	aversa
+2548	Dispositio reperta habet: {0}.
+2549	Scidae plicatae utroque latere egent, sed norma unum tantum latus imprimit.
+2550	prior
+2551	Impressio nullas paginas habet.
+2552	Margines machinae nullum spatium imprimendum in scida relinquunt.
+2553	Margines et declinatio machinae et signa resecandi nullum locum paginis in hac scida relinquunt. Delige scidam maiorem aut margines minores.
+2554	Margines nullum spatium scripto relinquunt.
+2555	Declinatione machinae paginae cum ora resecanda in marginem machinae moventur: paginae cum declinatione {0} × {1} mm poscunt, sed spatium imprimendum est {2} × {3} mm. Minue declinationem aut margines machinae, aut paginas scidae aequa; in vera magnitudine nihil augetur nec minuitur.
+2556	Pagina {0} ex {1}
+2557	Pagina cum ora resecanda spatium scidae imprimendum excedit.
+2558	Scida has paginas magnitudine sua capere non potest: paginae unius lateris cum ora resecanda {0} × {1} mm poscunt, sed spatium imprimendum est {2} × {3} mm. Delige scidam maiorem, paginas in latere pauciores, margines machinae minores aut oram angustiorem, aut paginas scidae aequa; in vera magnitudine nihil augetur nec minuitur.
+2559	Prospectus impressionis paratur…
+2560	{0} %
+2561	Latera scidarum ostendi non possunt: paginae unius lateris cum ora resecanda {0} × {1} mm poscunt, sed scida {2} × {3} mm imprimit.
+2562	Scida {0} ex {1}, {2}
+2563	Fascis {0} paginarum ex integris scidis plicatis, quarum quaeque quattuor paginas habet, confici non potest. Delige numerum, qui per quattuor dividatur.
+2564	Scriptum ad oram pertinet, quam machina imprimere non potest, si paginae in charta suae magnitudinis imprimuntur. Delige margines latiores aut scidam maiorem.
+2565	Declinatione paginarum imparium et parium scriptum oram paginae excedit.
+2566	Paginae impressionis
+2567	Prospectus partis · totus liber paratur…
+2568	{0}, non scribitur
+2569	renovatur…
+2570	scribuntur: paginae {0}
+2571	scribuntur: scidae {0}
+2572	scribitur: haec pagina
+2573	scribitur: haec scida
+2574	Norma libri
+2575	Importa notitiam e fasciculo OPF…
+2576	Notitia imprimendi importata est ex {0}: {1}.
+2577	In impressione adhiberi non potest pretium: {0}.
+2578	Directio
+2579	Imple alt, quod deest, e notitia imaginis
+2580	Declinatio lateris aversi transversa
+2581	Accommodatio lateris aversi: imprime scidam probandi causa, metire, quantum latus aversum a priore distet, et spatium contrarium scribe. Numeri maiores quam 0 latus aversum, ut imprimitur, dextrorsum et deorsum movent.
+2582	Declinatio lateris aversi deorsum
+2583	Latus ligandum
+2584	Insere versum vacuum inter particulas
+2585	Altitudo versus vacui
+2586	Tolle particulas vacuas supervacaneas
+2587	Ora resecanda
+2588	Insere divisiones ante (XPath)
+2589	Perlustra…
+2590	Delige fasciculum: {0}
+2591	Signum inter capita
+2592	Investiga capita (XPath)
+2593	Intervallum columnarum
+2594	Columnae
+2595	In impressione: versus vacuus {0} em inter particulas
+2596	In impressione: altitudo versuum ipsius libri, {0} × magnitudo litterarum
+2597	In impressione: versus inter se distant {0} pt
+2598	In impressione: altitudo versuum {0} × magnitudo litterarum, ad minimum aucta
+2599	In impressione: nullum spatium inter particulas
+2600	In impressione: altitudo versuum {0} × magnitudo litterarum
+2601	Declarationes libri contractae, quae colorem servant, quia in impressione non dividuntur: {0}
+2602	Altitudines versuum libri cum minimo non comparatae, quia e magnitudine litterarum non pendent: {0}
+2603	Altitudines versuum in regulis et figuris ipsius libri ad minimum auctae: {0}; in libro eaedem manent
+2604	In impressione: spatium ante et post quamque particulam
+2605	Attributa style libri, quae in impressione omittuntur: {0}; in libro manent
+2606	In impressione non adhibetur, dum {0} valet
+2607	Exempla
+2608	Serva rationem laterum involucri
+2609	Imaginem substitutam integris rationibus spatio scripti aptat; si non valet, imago totum spatium implet. Pagina involucri ipsius libri ita imprimitur, ut liber eam format.
+2610	Imago involucri substituenda
+2611	Fasciculus PNG, JPEG, GIF aut WebP in hac machina, qui in impressione tantum adhibetur: norma viam eius servat, imago nec in inceptum nec in EPUB transcribitur. Iusso “Involucrum libri” in officina edendi ipsius libri involucrum mutatur.
+2612	Involucrum
+2613	Progressus per scidam
+2614	Signa resecandi et plicandi
+2615	Nota vincula in prospectu
+2616	Serva medios gradus conversionis
+2617	PDF non compressum
+2618	Refice virgulas OCR in fine versuum
+2619	Verba coniungit, quae virgula in fine versus divisa sunt.
+2620	Investiga inscriptiones non notatas
+2621	Utere marginibus @page documenti
+2622	Margines @page ipsius libri vincunt; margines normae subsidio sunt.
+2623	Utraque pagina
+2624	Include omnes formas litterarum commemoratas
+2625	Include genus litterarum nominatum
+2626	Includere licet, quantum licentia formae litterarum sinit.
+2627	Ratio litterarum fontis
+2628	Adhibetur, cum fons importatur; scriptum EPUB aperti numquam iterum explicatur.
+2629	Substitue CSS pro recessibus ex entitatibus factis
+2630	Altitudo versuum certa (0 = sua sponte)
+2631	Explica CSS contractum in scripto medio
+2632	CSS additum (impressionis tantum)
+2633	Ad solam impressionem pertinet; tabulae figurarum libri non mutantur.
+2634	Tolle margines fictos iteratos
+2635	Genus litterarum usitatum
+2636	Tolle colores
+2637	Tolle elementa fluitantia
+2638	Tolle declarationes litterarum
+2639	Tolle margines
+2640	Tolle spatia interiora
+2641	Forma litterarum scripti
+2642	Litterae iunctae
+2643	Pars ima parata
+2644	Distantia partis imae
+2645	Formula partis imae
+2646	Numeri notarum imarum
+2647	Notae imae
+2648	Inscriptio notarum
+2649	Declinatio lateris prioris transversa
+2650	Accommodatio machinae: latus prius cuiusque scidae, ut imprimitur, movet, ut id compenset, quod machina aberrat. Numeri maiores quam 0 dextrorsum et deorsum movent.
+2651	Declinatio lateris prioris deorsum
+2652	Numeri Romani in paginis primis
+2653	Paginae in ordine
+2654	Ad collocationem plurium paginarum pertinet: quot paginae in quoque latere scidae iuxta stent.
+2655	Ordines paginarum
+2656	Ad collocationem plurium paginarum pertinet: quot ordines paginarum in quoque latere scidae stent.
+2657	Spatium interius ligandi
+2658	Locus spatii interioris
+2659	“In summo” spatium ligandi margini summo cuiusque paginae addit, si liber aut codicillus in latere summo ligatur.
+2660	Margo machinae certus
+2661	Pars summa parata
+2662	Distantia partis summae
+2663	Formula partis summae
+2664	Permitte coniecturas
+2665	Divisio verborum secundum linguam
+2666	Collocatio paginarum
+2667	Recessus primi versus
+2668	Inscriptio indicis verborum
+2669	Inscriptio indicis verborum impressi, qui in libro partem suam non habet et post ultimum documentum stat. Index in parte libri suam inscriptionem servat. Si nihil constitutum est, inscriptio est verbum lingua impressionis indicem significans. Vacuum nullam inscriptionem imprimit.
+2670	{0} ex CSS libri
+2671	usitatum {0}
+2672	{0} ex instrumento
+2673	Norma instrumenti fontis
+2674	Quomodo mensurae fontis, quae ex instrumento pendent, intellegantur.
+2675	Agnosce signa litterarum inclinatarum
+2676	Serva litteras iunctas Unicode
+2677	Tene inscriptiones cum particula proxima
+2678	Tene particulas integras
+2679	Intervallum versuum
+2680	Resolve tabulas dispositionis
+2681	Tabulae rerum numquam resolvuntur, nisi diserte iusseris.
+2682	Divide verba longa
+2683	Margines parati
+2684	Margines parati more recepti sunt, non lege chartarum. Latere mutato margines proprii fiunt. Spatium ligandi lateri interiori additur aut summo, ubi locus eius ita iubet.
+2685	Auctor substitutus
+2686	Si vacuum est, notitia libri valet.
+2687	Auctor substitutus ad ordinandum
+2688	Si vacuum est, notitia libri valet.
+2689	Descriptio substituta
+2690	Si vacuum est, notitia libri valet.
+2691	ISBN substitutum
+2692	Si vacuum est, notitia libri valet.
+2693	Lingua substituta
+2694	Si vacuum est, notitia libri valet. Linguam PDF et paginae tituli confectae nominat; scriptum libri secundum suam linguam disponitur et dividitur.
+2695	Insere paginam notitiae
+2696	Confector substitutus
+2697	Si vacuum est, notitia libri valet.
+2698	Dies edendi substitutus
+2699	Si vacuum est, notitia libri valet. Dies talis, qualis 2026-05-01, 2026-05 aut 2026, quem PDF ut diem originis suae declarat.
+2700	Editor substitutus

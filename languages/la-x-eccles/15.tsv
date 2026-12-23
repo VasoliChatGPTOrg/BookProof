@@ -1,0 +1,300 @@
+4201	Norma validationis activa elementa ancoræ et attributa href non permittit.
+4202	Norma validationis activa elementa vel attributa tabulæ non permittit, quæ hoc mandatum postulat.
+4203	Norma validationis activa hoc elementum didascaliæ non permittit.
+4204	Hæc figura vel tabula plures didascalias habet. Corrige XHTML ejus antequam didascaliam recenseas.
+4205	Elige subsidium imaginis in hoc libro onerato.
+4206	Receptaculum nec tabulam nec textum tabulatoribus separatum continet.
+4207	Tabula exscripta cellas conjunctas habet; exscribe tabulam sine cellis quæ per plures versus vel columnas extenduntur.
+4208	Recense metadata signi paginæ
+4209	Mensuræ imaginis debent esse numeri integri et positivi punctorum, vel vacuæ pro magnitudine automatica.
+4210	Imago importata limitem subsidii 64 MiB excedere non debet.
+4211	Elige imaginem PNG, JPEG, GIF vel WebP.
+4212	Pone cursorem in paragrapho textus vel in inscriptione. Nova tabula post illud segmentum inseritur.
+4213	Selige unum nexum exsistentem, ut eum recenseas, vel contentum internum sine nexu. Nexus alii in aliis inserti vel se invicem tegentes non admittuntur.
+4214	Pone cursorem sine selectione in textu principali vel selige signum paginæ exsistens.
+4215	Recognitio vel schemata ejus mutata sunt dum signum paginæ parabatur. Iterum tenta cum fonte præsenti.
+4216	ID signi in documento XHTML suo unicum esse debet.
+4217	Scribe nomen XML validum pro ID signi, sine spatiis.
+4218	Scribe pittacium paginæ impressæ.
+4219	Norma validationis activa hanc mutationem signi paginæ non permittit.
+4220	Selige figuram vel tabulam, ut didascaliam ejus recenseas.
+4221	Selige textum nectendum, vel pone cursorem intra nexum exsistentem.
+4222	Pone cursorem in cella quæ per plures versus vel columnas extenditur, ut eam dividas.
+4223	Prius pone cursorem intra unam cellam tabulæ.
+4224	Selige textum in duabus vel pluribus cellis unius tabulæ, ut eas conjungas.
+4225	Elige mensuras tabulæ positivas intra limites versuum, columnarum et cellarum, et pone cursorem sine selectione.
+4226	Cellæ selectæ genere, ambitu vel remissionibus titulorum differunt; tabula mutata non est.
+4227	Ad conjungendum opus est rectangulo cellarum integrarum intra unum cœtum versuum; tabula mutata non est.
+4228	Tabula saltem unum versum et unam columnam retinere debet.
+4229	Hæc tabula structuram versuum, columnarum vel cellarum extensarum non admissam aut imperfectam habet. Recense eam in Codice antequam mandatis tabulæ utaris.
+4230	Liber nullam figuram cum didascalia habet.
+4231	Renova imaginem in fonte
+4232	Renova nexum in fonte
+4233	Fons, selectio, schemata destinationis vel norma mutata sunt. Iterum aperi scriptorium nexuum pro contento præsenti.
+4234	Nexus in schemate activo renovatus est. «Revoca» notationem priorem restituit.
+4235	Fons, selectio, subsidia vel norma validationis mutata sunt. Iterum aperi scriptorium imaginum pro contento præsenti.
+4236	Imago et inventarium una transactione renovata sunt. «Revoca» statum fontis præcedentem restituit.
+4237	Attributa imaginis in schemate activo renovata sunt. «Revoca» notationem priorem restituit.
+4238	Tabula in schemate activo renovata est. «Revoca» contentum et structuram priorem restituit.
+4239	Fons, selectio vel norma validationis mutata est. Iterum aperi scriptorium tabularum pro contento præsenti.
+4240	Collineatio imaginis applicata est.
+4241	Remissio interna ad {0} schemati addita est.
+4242	Didascalia applicata est.
+4243	Liber nullam figuram cum didascalia habet; ideo nihil enumerandum est.
+4244	Figuræ cum didascalia quæ in ordine lectionis enumerabuntur: {0}.
+4245	Figuræ cum didascalia quæ in ordine lectionis enumerabuntur: {0}. Figuræ sine identificatore unico, quæ sine nexu enumerabuntur: {1}.
+4246	{0}. {1}  ({2})
+4247	Elenchus figurarum generatus est; figuræ: {0}.
+4248	Contextus signi paginæ mutatus est dum scriptorium apertum erat. Mutationes tuæ recentiores servatæ sunt.
+4249	Signum paginæ renovatum est; textus et spatia verborum servata sunt.
+4250	Fons vel cursor mutatus est dum ancora nominabatur; nihil insertum est.
+4251	Ancora {0} in schemate inserta est; nexus nunc ad eam ducere possunt.
+4252	Remissio notæ in calce amota est.
+4253	Notæ in calce renumeratæ sunt; documenta: {0}.
+4254	Amove notam in calce
+4255	Visne tabulam selectam cum versibus et didascalia delere?
+4256	Structura elenchi in schemate communi renovata est. «Revoca» præsto est; applica, ut rata fiat.
+4257	Aperi PDF scansum et calibra paginas ejus antequam pagina PDF pro signo utaris.
+4258	Pagina PDF {0} nullum pittacium impressum calibratum habet; calibra eam antequam signum ex ea inseras.
+4259	Plura pittacia impressa ad paginam PDF {0} pertinent; elige potius pittacium in scriptorio signorum.
+4260	Visne imaginem selectam ex hoc documento amovere? Fasciculus imaginis in libro manebit.
+4261	Dele tabulam
+4262	Insere didascaliam
+4263	Elenchus figurarum
+4264	Amove imaginem
+4265	Imago selecta amota est
+4266	Tabula selecta deleta est
+4267	Interruptio thematica in schemate inserta est; «Revoca» eam cum divisione paragraphi, si facta est, amovet.
+4268	Elenchus cum punctis
+4269	Elenchus numeratus
+4270	Auge recessum articulorum
+4271	Minue recessum articulorum
+4272	Nota finalis
+4273	Interruptio thematica
+4274	Auge automatice numerum paginæ impressæ
+4275	Adhibe paginam PDF pro signo
+4276	Amplificatio fontis activi
+4277	Contentum libri in hoc instrumento tractatur
+4278	Prævisio computata
+4279	Cataracta
+4280	Religa infra
+4281	Religa ad sinistram
+4282	Religa ad dexteram
+4283	Instrumenta religata contento visibili indigent.
+4284	Trahe, ut hanc schedam moveas; trahe extra spatium operis, ut eam solvas.
+4285	Solve in fenestram separatam
+4286	Absconde quadrum
+4287	Absconde quadrum (iterum aperi ex «Conspectus»)
+4288	DOM
+4289	Articulus lineæ status invalidus vel duplicatus: {0}.
+4290	In hoc instrumento
+4291	Move, solve vel absconde quadrum
+4292	Nulla mutatio selecta.
+4293	Optiones ▾
+4294	Optiones quadri: {0}
+4295	CSS auctoris computatum pro selectione, antequam typus et amplificatio lectionis adhibentur. «Mixtum» significat quod paragraphi selectæ valores diversos habent.
+4296	Fige quadrum
+4297	Imprime
+4298	Lectio, recensio, collatio, validatio et redditio PDF contentum libri in hoc instrumento tractant.
+4299	Repone amplificationem
+4300	✓ Servatum
+4301	Selige paragraphum
+4302	Selige paragraphum, ut structuram ejus inspicias.
+4303	Selige paragraphum, ut eam inspicias vel stilum ei des.
+4304	Semantica
+4305	Prævisio Formæ · nullæ actiones libri · in hoc instrumento
+4306	Schemata: {0}
+4307	Problemata: {0}
+4308	Auge
+4309	Minue
+4310	Adde cœtum
+4311	Adde schedam
+4312	Applica omnia schemata fontium
+4313	Mandata
+4314	Magnitudo mandati
+4315	Sola icon
+4316	Magnum
+4317	Parvum
+4318	Accommoda spatium operis et tæniam
+4319	Decerne postea
+4320	Abjice omnes versiones
+4321	Signum schematis significat quod mutationes fontis nondum applicatæ sunt. «Applica» omnia schemata Recognitionis pendentia, etiam CSS et schedas inactivas, post validationem rata facit. «Serva» inceptum scribit; «Exporta» exemplar Recognitionis scribit. Cum schema applicatur, inceptum non servatur.
+4322	Aperi fontes Recognitionis
+4323	errores syntaxis
+4324	sine erroribus syntaxis
+4325	Duplica
+4326	Historia
+4327	nullum schema pendens
+4328	{0} · {1} · Revoca: {2} · Itera: {3}
+4329	Schema fontis activum: {0}
+4330	Nullus actus historiæ præsto est.
+4331	schema cum erroribus syntaxis
+4332	Historia rata propter schemata non soluta impeditur.
+4333	Codex et Forma communem historiam schematis pro fonte activo habent. Transactiones ratæ Recognitionis unam historiam limitatam «Revoca» et «Itera» habent pro correctionibus, substitutionibus et mutationibus structuræ. Solve omnia schemata pendentia antequam per historiam ratam eas.
+4334	Transactio rata Recognitionis
+4335	præsto
+4336	non præsto
+4337	Transactiones Recognitionis: revocandæ {0}, iterandæ {1} · retenta: {2:0.0} MiB · status vetustiores amoti: {3}.
+4338	schema sine erroribus syntaxis
+4339	Nomen dispositionis
+4340	Dispositio quadra, magnitudines et conspectus fontium servat. Cum præferentiis tuis conditur et in omni incepto adhiberi potest.
+4341	Dispositio servata hoc nomen habet. Si servas, ea substituitur.
+4342	Hoc est nomen dispositionis insitæ. Elige aliud nomen.
+4343	Alia dispositio servata hoc nomen habet.
+4344	Nomen nimis longum est.
+4345	Muta nomina dispositionum a te servatarum, exscribe eas vel dele. Dispositiones insitæ mutari non possunt.
+4346	Administra dispositiones
+4347	Administra spatia operis
+4348	Muta nomina spatiorum operis tuorum, exscribe ea vel dele. Spatia operis insita mutari non possunt.
+4349	Move ante
+4350	Move post
+4351	Novus cœtus
+4352	Nova scheda
+4353	Nulla schemata pendentia. Mutationes incepti ratæ fortasse adhuc servandæ sunt.
+4354	Nondum sunt dispositiones servatæ. Elige «Serva dispositionem præsentem», ut unam addas.
+4355	Nondum sunt spatia operis tua. Elige «Accommoda spatium operis et tæniam», ut unum crees.
+4356	Nulli errores syntaxis inventi sunt. Hoc schema adhuc applicandum est, et norma validationis activa id permittere debet.
+4357	Aperi schema selectum
+4358	{0} · {1} · {2}:{3}
+4359	Schemata pendentia: {0} · cum erroribus syntaxis: {1}
+4360	Schemata pendentia
+4361	Pone in cœtu selecto
+4362	Inceptum servatum est
+4363	Inceptum mutationes non servatas habet.
+4364	Recupera opus non servatum
+4365	BookProof finitum est antequam hoc opus clausum est. Elige versionem, ut eam tamquam opus non servatum aperias; restitutio inceptum non servat, et «Serva» illud scribit solum cum tu hoc eligis.
+4366	{0:g} · {1} · schemata: {2} · invalida: {3}
+4367	Versiones recuperandæ
+4368	Itera
+4369	Muta nomen dispositionis «{0}»
+4370	Restitue versionem selectam
+4371	Applica schemata selecta
+4372	Dele
+4373	Serva dispositionem præsentem
+4374	Quære mandata…
+4375	Selige schemata fontium valida quæ applicanda sunt. Schemata non selecta pendentia manebunt.
+4376	Revoca
+4377	Mandatum ignotum: {0}
+4378	Inceptum non servatum
+4379	Nomen schedæ vel cœtus
+4380	Nomen spatii operis
+4381	Aliud spatium operis servatum hoc nomen jam habet.
+4382	Aperitur cum
+4383	Schedæ, cœtus et mandata propria
+4384	Schedæ propriæ
+4385	Schedæ insitæ
+4386	Ubi scheda ostenditur
+4387	In titulo superiore
+4388	Sub «Plures schedæ»
+4389	Abscondita
+4390	Incipe vacuum
+4391	Repone schedas
+4392	«Repone schedas» iterum schedas spatii operis insiti ostendit. «Incipe vacuum» omnes schedas amovet. Utrumque etiam schedas tuas proprias amovet, et «Revoca» eas reducit.
+4393	Prævisio tæniæ schedæ selectæ
+4394	Versio recuperata: {0:g} · non servata · «Serva» inceptum scribit cum elegeris
+4395	Versiones recuperandæ abjectæ sunt
+4396	Spatium operis {0} apertum est. Mandata ejus hic ignota, quæ inactiva ostenduntur: {1}.
+4397	Spatium operis cum præferentiis condi non potuit.
+4398	Importatio {0} omissa est; spatia operis servata non mutata sunt.
+4399	{0}: importatio non est facta: {1}
+4400	Spatium operis {0} ex {1} importatum est. Aperi id ex elencho spatiorum operis.
+4401	Spatium operis {0} importatum est. Mandata hic ignota, quæ in definitione non soluta manent: {1} ({2}).
+4402	Spatium operis {0} servatum et apertum est. Schemata, historia et loci lectionis non mutati sunt.
+4403	Dispositio servata in {1} ut spatium operis {0} importata est.
+4404	Spatium operis {0} apertum est. Schemata, historia et loci lectionis non mutati sunt.
+4405	Solve
+4406	Absconde
+4407	Quadrum: {0} · {1}
+4408	Optiones quadri
+4409	Fige
+4410	Ostende
+4411	Refige
+4412	EPUB exportari non potuit: {0}
+4413	Exportatio impedita est: solve errores validationis vel expresse muta normam.
+4414	Inceptum servari non potuit: {0}
+4415	Lexicon exportari non potuit.
+4416	Relatio exportari non potuit: {0}
+4417	EPUB examinatum exportatum est · inceptum separatim servandum est
+4418	Imago EPUB examinati exportata est; mutationes recentiores nondum servatæ sunt
+4419	Bibliotheca stilorum scripta non est; destinatio et liber non mutata sunt.
+4420	Validatio perfici non potuit: {0}
+4421	Exspecta donec præsens scriptio fasciculi finiatur, antequam exportes.
+4422	Exspecta donec exportatio EPUB finiatur, antequam inceptum serves.
+4423	Exspecta donec exportatio relationis finiatur, antequam inceptum serves.
+4424	Alt+
+4425	{0} vel {1}
+4426	Ctrl+
+4427	 in Libro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Amplificatio: {0} · {1}
+4433	Selige librum vel PDF, ut amplificationem mutes.
+4434	Apertura omissa est, quia sessio præsens mutata est vel scriptio fasciculi incepit.
+4435	Inceptum mutatum est dum substitutio PDF confirmabatur. Iterum aperi.
+4436	Recognitio debet esse EPUB. Sessio præsens mutata non est.
+4437	Exspecta donec scriptio fasciculi finiatur, antequam aliud inceptum aperias.
+4438	Claude inceptum
+4439	Præferentiæ conspectus documenti…
+4440	Lingua programmatis
+4441	Programma
+4442	Serva et exporta
+4443	Fontes
+4444	Novum inceptum
+4445	Aperi EPUB
+4446	Aperi librum Originalem
+4447	Aperi PDF Originale
+4448	Aperi inceptum
+4449	Inceptum
+4450	Proprietates incepti
+4451	Redi ad inceptum servatum
+4452	Serva inceptum
+4453	Serva inceptum ut…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Statuta
+4457	{0}: {1}
+4458	Systema
+4459	Thema
+4460	Inceptum BookProof
+4461	Nulli articuli recentes
+4462	Fasciculi recentes
+4463	Incepta recentia
+4464	{0} quadrum: {1}
+4465	 Historia rata retenta: imagines {0}, {1} MiB; imagines vetustiores amotæ: {2}. Saltem una imago retinetur, etiam si nimis magna est.
+4466	iterat ultimam transactionem libri ratam.
+4467	Itera mutationem schematis documenti
+4468	iterat mutationem schematis subsidii activi · una historia Codici et Formæ communis.
+4469	Itera transactionem ratam Recognitionis
+4470	Originale tantum legendum est; historiam schematis mutabilis non habet.
+4471	revocat ultimam transactionem libri ratam.
+4472	Revoca mutationem schematis documenti
+4473	revocat mutationem schematis subsidii activi · una historia Codici et Formæ communis.
+4474	Revoca transactionem ratam Recognitionis
+4475	Exemplar compatibile
+4476	Serva exemplar compatibile cum alio nomine fasciculi. Statuta incepti originalis proteguntur, ne superscribantur.
+4477	Applica schemata valida, valida librum, et exporta separatum exemplar EPUB examinatum. Hoc inceptum non servat.
+4478	Exportatur…
+4479	Ultimus conatus non successit: {0} Iterum tenta cum paratus eris.
+4480	Inceptum schemata pendentia habet: {0}, inter quæ cum erroribus syntaxis: {1}. Aperi «Schemata pendentia», ut ea inspicias vel ad ea eas. «Applica» mutationes fontis confirmat; «Serva» inceptum scribit.
+4481	{0} inceptum
+4482	Serva inceptum portabile et applica schemata valida. Exportatio est actio separata.
+4483	Inceptum nullas mutationes contenti pendentes habet.
+4484	Iterum exporta
+4485	Iterum serva
+4486	Servari non potuit
+4487	Servatur…
+4488	● Non servatum
+4489	Species
+4490	Applica vel abjice schemata hujus libri antequam eum amoveas.
+4491	applices.
+4492	exportes.
+4493	serves.
+4494	Documentum
+4495	Inveni in EPUB
+4496	Corrige vel abjice schema invalidum in {0} antequam {1}
+4497	Nullus error fontis vel validationis impediens præsto est.
+4498	Aperi librum vel PDF fontis antequam inceptum serves.
+4499	Aperi Recognitionem et exsequere «Validatio» antequam relationem ejus exportes.
+4500	Quadra

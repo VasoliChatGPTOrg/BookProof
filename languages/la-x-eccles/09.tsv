@@ -1,0 +1,300 @@
+2401	Tene cum sequenti
+2402	Altitudo lineæ impressionis
+2403	Lineæ marginum
+2404	Margines
+2405	Signa nexus PDF
+2406	Metadata substituta
+2407	Pagina metadatorum
+2408	Pagina impressa sequens
+2409	Normaliza textum libri
+2410	Directio paginæ
+2411	Regulæ interruptionum paginæ
+2412	Numeratio paginarum
+2413	Translationes paginarum
+2414	Intervallum paginarum
+2415	Dispositio paginæ ulterior
+2416	Magnitudo chartæ
+2417	Statuta paragraphorum impressionis
+2418	Forma PDF
+2419	Optiones PDF
+2420	Examen prævium
+2421	Pagina impressa præcedens
+2422	Adæquatio impressorii
+2423	Norma imprimendi
+2424	Duplica normam imprimendi
+2425	Exporta normam imprimendi
+2426	Nova norma imprimendi
+2427	Serva normam imprimendi
+2428	Normalizatio interpunctionis
+2429	Repone optiones conversionis
+2430	Formularia titulorum currentium
+2431	Interruptiones capitum et sectionum
+2432	Directio folii
+2433	Statuta folii
+2434	Magnitudo folii
+2435	Serva stilos fontis
+2436	Spatium post in impressione
+2437	Spatium ante in impressione
+2438	Detectio indicis capitum
+2439	Locus indicis capitum
+2440	Transliteratio
+2441	Conjunge lineas fractas
+2442	Paginæ oppositæ
+2443	Paginæ logicæ
+2444	Plures paginæ
+2445	Prævisio folii
+2446	Una pagina
+2447	Cura viduarum et orphanarum
+2448	Postea: Recognitio
+2449	Antea: {0}
+2450	Paginæ diversæ: {0} ex {1}
+2451	In hac impressione non est
+2452	nulla pagina differt
+2453	paginæ ostensæ differunt
+2454	paginæ ostensæ eædem sunt
+2455	{0}, differt
+2456	Tegumentum incorporatum · {0}
+2457	Prævisio tegumenti substituti
+2458	{0} × {1} px, {2}
+2459	Adde regulam
+2460	Latus
+2461	Confer mutationes
+2462	Index capitum
+2463	Tegumentum
+2464	CSS
+2465	Tolle hyphen
+2466	Capita
+2467	Inscriptiones
+2468	Recessus
+2469	Typus
+2470	Optiones typorum
+2471	Magnitudo
+2472	Titulus inferior
+2473	Titulus superior
+2474	Heuristica
+2475	Accende
+2476	HTML
+2477	Divisio verborum
+2478	Inspector
+2479	Tene cum seq.
+2480	Altitudo lineæ
+2481	Metadata
+2482	Interruptiones
+2483	Translationes
+2484	Magnitudo
+2485	Interpunctio
+2486	Formularia
+2487	Sectiones
+2488	Directio
+2489	Stili fontis
+2490	Textus
+2491	Detectio
+2492	Locus
+2493	Translittera
+2494	Conjunge
+2495	Liber · angusti
+2496	Liber · ampli
+2497	Sine marginibus
+2498	Infra
+2499	Nonæ partes classicæ
+2500	Proprii
+2501	Margines proprii…
+2502	Margines proprii non latiores esse possunt quam {0:0.###} {1}. Elige alios margines promptos, ut latera eorum mutes.
+2503	Supra {0:0.###} · dextra {1:0.###} · infra {2:0.###} · sinistra {3:0.###} {4}
+2504	{0:0.###} {1} ex omni parte
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Supra {0}/{4} · extra {1}/{4} · infra {2}/{4} · intra {3}/{4} paginæ
+2507	Supra {0:0.###} · extra {1:0.###} · infra {2:0.###} · intra {3:0.###} {4}
+2508	Intra
+2509	Sinistra
+2510	{0} · {1}
+2511	{0} mm
+2512	Ut in speculo in paginis oppositis
+2513	Liber ut in speculo
+2514	Moderati
+2515	Angusti
+2516	Normales
+2517	Supra / dextra vel extra / infra / sinistra vel intra. Consuetudines nominatæ, non normæ chartæ: primæ sex sunt pinacothecæ marginum programmatis Word.
+2518	Office 2003
+2519	Extra
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} paginæ
+2521	Margines prompti
+2522	Dextra
+2523	Thesis · ligata
+2524	Supra
+2525	Lati
+2526	Ut in speculo
+2527	In {1} exportatæ sunt paginæ {0}.
+2528	In {1} exportata sunt folia {0}.
+2529	PDF scriptum non est: {0}
+2530	Productum impedit: {0}
+2531	Segmenta libri pro impressione mutata: {0} (textus {1}, structura {2}, stilus {3}).
+2532	Nihil huic impressioni obstat.
+2533	Reperta examinis prævii
+2534	Quid impressio hujus Recognitionis secundum normam præsentem contineat, et quid imprimi non potuerit sicut liber et norma statuunt. Nihil mutatur.
+2535	Include textum libri in diagnosticis
+2536	Nota: {0}
+2537	«Exporta PDF» paginas libri scribit.
+2538	«Exporta PDF» facies foliorum cum paginis impositis scribit.
+2539	Paginæ scriptæ: {0} ({1} ex {2}).
+2540	Serva diagnostica…
+2541	Serva relationem…
+2542	Folia scripta: {0} ({1} ex {2}).
+2543	Norma {0}; paginæ: {1}, folia: {2} (facies foliorum: {3}).
+2544	Examen prævium impressionis
+2545	Monitum: {0}
+2546	Magnitudo vera supponit quod quadrum visificum densitatem suam vere indicat.
+2547	facies aversa
+2548	Dispositio reperta habet: {0}.
+2549	Folia plicata utramque faciem requirunt, sed norma unam tantum faciem imprimit.
+2550	facies recta
+2551	Impressio nullas paginas habet.
+2552	Margines impressorii nullam aream imprimendam in folio relinquunt.
+2553	Margines impressorii, translationes impressorii et signa resecandi nullum locum paginis in hoc folio relinquunt. Elige folium majus vel margines minores.
+2554	Margines nullam aream textui relinquunt.
+2555	Translationes impressorii paginas et excessum earum in marginem impressorii in folio movent: cum translationibus paginæ {0} × {1} mm requirunt, sed area imprimenda est {2} × {3} mm. Minue translationes vel margines impressorii, vel paginas folio apta; in magnitudine vera nihil ad scalam mutatur.
+2556	Pagina {0} ex {1}
+2557	Pagina cum excessu suo extra aream imprimendam folii procedit.
+2558	Folium has paginas in propria magnitudine ferre non potest: paginæ unius faciei cum excessu suo {0} × {1} mm requirunt, sed area imprimenda folii est {2} × {3} mm. Elige folium majus, pauciores paginas in quaque facie, margines impressorii minores vel excessum minorem, vel paginas folio apta; in magnitudine vera nihil ad scalam mutatur.
+2559	Prævisio impressionis paratur…
+2560	{0} %
+2561	Facies foliorum ostendi non possunt: paginæ unius faciei cum excessu suo {0} × {1} mm requirunt, sed folium {2} × {3} mm imprimit.
+2562	Folium {0} ex {1}, {2}
+2563	Quaternus cum numero paginarum {0} ex integris foliis plicatis quaternarum paginarum fieri non potest. Elige numerum qui per quattuor dividi potest.
+2564	Textus ad oram pervenit, quam impressorium imprimere non potest, si paginæ in charta propriæ magnitudinis imprimuntur. Elige margines latiores vel folium majus.
+2565	Translatio paginarum imparium et parium aream textus ultra latus paginæ movet.
+2566	Paginæ impressionis
+2567	Prævisio ex parte · Totus liber paratur…
+2568	{0}, in producto non est
+2569	renovatur…
+2570	productum: paginæ {0}
+2571	productum: folia {0}
+2572	productum: hæc pagina
+2573	productum: hoc folium
+2574	Norma libri
+2575	Importa metadata ex fasciculo OPF…
+2576	Metadata impressionis ex {0} importata sunt: {1}.
+2577	Impressio valorem adhibere non potest: {0}.
+2578	Collineatio
+2579	Imple textum alternativum absentem ex metadatis imaginis
+2580	Translatio aversæ in latum
+2581	Adæquatio impressorii pro facie aversa: imprime folium ad experimentum, metire quantum facies aversa a recta distet, et scribe distantiam contrariam. Valores positivi dextrorsum et deorsum movent, sicut facies aversa imprimitur.
+2582	Translatio aversæ deorsum
+2583	Latus ligaturæ
+2584	Insere lineam vacuam inter paragraphos
+2585	Altitudo lineæ vacuæ
+2586	Amove paragraphos vacuas superfluas
+2587	Excessus
+2588	Insere interruptiones ante (XPath)
+2589	Perlustra…
+2590	Elige fasciculum pro {0}
+2591	Separator capitum
+2592	Detege capita (XPath)
+2593	Spatium inter columnas
+2594	Columnæ
+2595	In impressione: linea vacua {0} em inter paragraphos
+2596	In impressione: propria altitudo lineæ libri, {0} × magnitudo typi
+2597	In impressione: distantia linearum exacte {0} pt
+2598	In impressione: altitudo lineæ {0} × magnitudo typi, ad minimum elevata
+2599	In impressione: nullum spatium inter paragraphos
+2600	In impressione: altitudo lineæ {0} × magnitudo typi
+2601	Declarationes breviatæ libri, quæ colorem suum retinent, quia impressio eas non dividit: {0}
+2602	Altitudines linearum libri cum minimo non collatæ, quia ad magnitudinem typi non referuntur: {0}
+2603	Altitudines linearum in regulis et stilis libri ad minimum elevatæ: {0}; liber eas servat
+2604	In impressione: spatium ante et post quamque paragraphum
+2605	Attributa style libri, quæ impressio omittit: {0}; liber ea servat
+2606	In impressione non adhibetur dum {0} accensum est
+2607	Exemplaria
+2608	Serva proportionem tegumenti
+2609	Imaginem substitutam cum proportionibus suis areæ textus aptat; si exstinctum est, imago aream implet. Propria pagina tegumenti libri imprimitur ut liber eam conformat.
+2610	Imago tegumenti substituta
+2611	Fasciculus PNG, JPEG, GIF vel WebP in hoc computatro, solum in impressione adhibitus: norma semitam ejus servat, et imago nec in inceptum nec in EPUB exscribitur. «Tegumentum libri» in spatio operis «Publicatio» proprium tegumentum libri mutat.
+2612	Tegumentum
+2613	Protrusio per folium
+2614	Signa resecandi et plicandi
+2615	Signa nexus in prævisione
+2616	Retine gradus conversionis intermedios
+2617	PDF non compressum
+2618	Repara hyphen OCR in fine linearum
+2619	Verba conjungit, quæ hyphen in fine lineæ divisa sunt.
+2620	Detege inscriptiones sine conformatione
+2621	Adhibe margines @page documenti
+2622	Proprii margines @page libri prævalent; margines normæ subsidiarii sunt.
+2623	Utrimque
+2624	Incorpora omnes typos adhibitos
+2625	Incorpora familiam typorum definitam
+2626	Incorporatio a licentia typi pendet.
+2627	Codificatio characterum fontis
+2628	Adhibetur cum fons importatur; textus EPUB aperti numquam iterum decodificatur.
+2629	Substitue recessus ex entitatibus per CSS
+2630	Altitudo lineæ exacta (0 = automatica)
+2631	Expande CSS breviatum in producto intermedio
+2632	CSS additum (solum pro impressione)
+2633	Solum ad productum impressum applicatur; folia stilorum libri non mutantur.
+2634	Amove margines falsos repetitos
+2635	Familia generica prædefinita
+2636	Filtra colores
+2637	Filtra elementa fluitantia
+2638	Filtra declarationes typorum
+2639	Filtra margines
+2640	Filtra spatia interna
+2641	Typus textus principalis
+2642	Ligaturæ typi
+2643	Titulus inferior promptus
+2644	Distantia tituli inferioris
+2645	Formularium tituli inferioris
+2646	Numeratio notarum in calce
+2647	Notæ in calce
+2648	Inscriptio notarum
+2649	Translatio rectæ in latum
+2650	Adæquatio impressorii: faciem rectam cujusque folii movet sicut imprimitur, ut locum corrigat ubi impressorium eam ponit. Valores positivi dextrorsum et deorsum movent.
+2651	Translatio rectæ deorsum
+2652	Partes præviæ numeris Romanis
+2653	Paginæ in latum
+2654	Adhibetur ab impositione «Plures in folio»: quot paginæ in quaque facie folii juxta se stent.
+2655	Paginæ deorsum
+2656	Adhibetur ab impositione «Plures in folio»: quot versus paginarum in quaque facie folii stent.
+2657	Margo ligaturæ
+2658	Locus marginis ligaturæ
+2659	«In summo» marginem ligaturæ margini superiori cujusque paginæ addit, pro libro vel codicillo in latere superiore ligato.
+2660	Margo fixus impressorii
+2661	Titulus superior promptus
+2662	Distantia tituli superioris
+2663	Formularium tituli superioris
+2664	Accende processum heuristicum
+2665	Divisio verborum secundum linguam
+2666	Impositio paginarum
+2667	Recessus primæ lineæ
+2668	Inscriptio indicis rerum
+2669	Inscriptio indicis rerum impressi, qui in libro propriam sectionem non habet et post ultimum documentum stat. Index in sectione libri inscriptionem illius sectionis servat. Si nihil statutum est, inscriptio est verbum pro indice in lingua producti. Si vacuum est, nulla inscriptio imprimitur.
+2670	{0} ex CSS libri
+2671	prædefinitum {0}
+2672	{0} ex instrumento producendi
+2673	Norma instrumenti initialis
+2674	Quomodo unitates fontis, quæ ab instrumento pendent, intellegantur.
+2675	Agnosce formulas cursivi
+2676	Serva ligaturas Unicode
+2677	Tene inscriptiones cum paragrapho sequenti
+2678	Tene paragraphos integras
+2679	Spatia linearum
+2680	Solve tabulas dispositionis in lineas
+2681	Tabulæ datorum numquam sine electione expressa solvuntur.
+2682	Divide verba longa
+2683	Margines prompti
+2684	Margines prompti sunt consuetudines, non normæ chartæ. Cum latus mutatur, margines proprii fiunt. Margo ligaturæ lateri interiori additur, vel superiori ubi locus ejus hoc dicit.
+2685	Auctor substitutus
+2686	Si vacuum est, metadata libri hereditantur.
+2687	Auctor ad ordinandum substitutus
+2688	Si vacuum est, metadata libri hereditantur.
+2689	Descriptio substituta
+2690	Si vacuum est, metadata libri hereditantur.
+2691	ISBN substitutum
+2692	Si vacuum est, metadata libri hereditantur.
+2693	Lingua substituta
+2694	Si vacuum est, metadata libri hereditantur. Linguam PDF et paginæ tituli generatæ nominat; textus libri in propria lingua disponitur et dividitur.
+2695	Insere paginam metadatorum
+2696	Productor substitutus
+2697	Si vacuum est, metadata libri hereditantur.
+2698	Dies publicationis substitutus
+2699	Si vacuum est, metadata libri hereditantur. Dies qualis 2026-05-01, 2026-05 vel 2026, quem PDF ut diem creationis suæ declarat.
+2700	Domus editoria substituta

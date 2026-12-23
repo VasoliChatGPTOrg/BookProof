@@ -17,7 +17,7 @@
 617	Amplitudo fontis in centesimis
 618	Color CSS (#RRGGBB)
 619	Optata aspectus documenti
-620	Nullus margo 30% mensurae suae chartae excedere potest.
+620	Nullus margo plus quam 30% eius mensurae chartae, ad quam pertinet, occupare potest.
 621	Permitte complicationem XML/CSS
 622	Sequere CSS libri
 623	Forma litterarum
@@ -134,7 +134,7 @@
 734	{0}: nihil adhuc apertum est
 735	Aperi: {0}
 736	EXEMPLAR EPUB
-737	OCR EXEMPLAR
+737	OCR EXEMPLARIS
 738	exemplar
 739	Finis rei ({0}): {1}
 740	recognitio
@@ -144,7 +144,7 @@
 744	Rem praesentem ut fontem ostende.
 745	Librum cum litteris et coloribus permissis prospice. Aperi fontem aut utrumque, ut totum XHTML et CSS videas. Mandata libri in specie quiescunt.
 746	 Prius elige rem HTML.
-747	Fontem et speciem coniunctam eiusdem HTML ostende.
+747	Fontem et speciem HTML praesentis inter se coniuncta ostende.
 748	Aspectus: {0}{1}
 749	{0}{1} Aspectu mutato adversaria servantur.{2}
 750	{0}: fons HTML praesto non est ({1})
@@ -219,7 +219,7 @@
 819	Scriptum electum excisum et in pugillares relatum est.
 820	Scriptum electum in pugillares exscriptum est.
 821	Pugillares
-822	Contentum
+822	Quae insunt
 823	Initium
 824	Signum paginae
 825	Appone scriptum simplex

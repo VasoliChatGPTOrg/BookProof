@@ -1,0 +1,300 @@
+2701	Si vacue, usa le metadatos del libro.
+2702	Evalutation substitutive
+2703	Si vacue, usa le evalutation Calibre del libro. Stellas de 0 a 5, per exemplo 4.5.
+2704	Serie substitutive
+2705	Si vacue, usa le metadatos del libro.
+2706	Numero substitutive in le serie
+2707	Si vacue, usa le metadatos del libro.
+2708	Tags substitutive
+2709	Si vacue, usa le metadatos del libro.
+2710	Titulo substitutive
+2711	Si vacue, usa le metadatos del libro.
+2712	Clave de ordination del titulo substitutive
+2713	Si vacue, usa le metadatos del libro.
+2714	Altor de linea minime
+2715	Familia monospatiate
+2716	Dimension monospatiate
+2717	Remover spatio inter paragraphos
+2718	Prime numero imprimite
+2719	Displaciamento impar / par
+2720	Valores positive move paginas impar a dextra e paginas par a sinistra.
+2721	inactive
+2722	active
+2723	Orientation
+2724	Minimo de lineas orphano
+2725	Altere proprietates CSS a remover
+2726	Profilo del apparato de output
+2727	Mappa avantiate de numeros de pagina
+2728	Un instruction in cata linea o inter punctos e virgulas; # comencia un commento. Numeration per pagina physic: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variantes: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Speculo: align = outside, inside o center. Le modellos pote anque nominar {{physical}} e {{historical}}. Nihil in le mappa es executate.
+2729	Formato final
+2730	Comprimer output
+2731	Conformitate del output
+2732	DPI final del imagines (0 = original)
+2733	Qualitate JPEG de imagines reducite
+2734	Conservar hyperligamines
+2735	Schema PDF / marcapaginas
+2736	Marcation intermedie legibile
+2737	PDF con tags
+2738	Preferer le copertura del fonte
+2739	Si active, le imagine substitutive es imprimite solmente pro un libro sin proprie pagina de copertura; si inactive, illo prende le loco del pagina de copertura del libro.
+2740	Conservar dimensiones de typo del fonte
+2741	Generar indice imprimite
+2742	Usar mesuras del apparato de output
+2743	Pro un PDF destinate a un apparato, non al impression physic.
+2744	Punctuation
+2745	Intervallo de paginas
+2746	Intervallo de paginas personalisate
+2747	Le paginas de un selection como le previsualisation los conta, ab 1. 5-9, 12 scribe le paginas de 5 a 9 e le pagina 12, 20- scribe le pagina 20 e toto post illo, e -4 scribe le prime quatro paginas.
+2748	Lo que Exportar PDF scribe: omne paginas, le pagina que le previsualisation monstra, o le paginas nominate in le intervallo de paginas personalisate. Le disposition e le numeros de pagina remane illos del impression integre. Super folios, le output es omne folio que porta un del paginas, con ambe su lateres.
+2749	Remover prime imagine
+2750	Reparar le sequentia de nivellos de titulo
+2751	Familia sin serif
+2752	Normalisar saltos de scena
+2753	Reimplaciamento de saltos de scena
+2754	Familia con serif
+2755	Orientation del folio
+2756	Folio physic
+2757	Dimension del pagina super le folio
+2758	Adaptar al folio aggrandi o reduce le paginas uniformemente pro plenar le area que le imprimitor pote imprimer. Le vista del folio e le controlo preliminar indica le scala. Al dimension real nihil es scalate.
+2759	Paginas per quaterno
+2760	Usate per le quaterno personalisate: un multiplo de quatro, perque cata folio plicate porta quatro paginas.
+2761	Dimension de base
+2762	Scala de dimensiones de typo
+2763	Dimensiones correspondente al grados logic de typo.
+2764	Paginas initial sin numero
+2765	Conservar stilos in linea del fonte
+2766	regula @page
+2767	regula pro p
+2768	regula pro html o body
+2769	Spatio post paragrapho
+2770	Spatio ante paragrapho
+2771	Initio del lectura (XPath)
+2772	Cambiate de {0}
+2773	Exclude {0}, que es anque active: le impression applica ni le un ni le altere
+2774	Explicitemente vacue o zero in le profilo; reimplacia {0}
+2775	Ab le CSS del libro ({1}): {0}
+2776	Ab le apparato de output: {0}
+2777	Ab le direction de paginas del libro: {0}
+2778	Hereditate (predefinite: {0})
+2779	Cambia solmente como le interfacie monstra valores; le impression non lo usa
+2780	Definite in le profilo; reimplacia {0} ab le CSS del libro
+2781	Definite in le profilo; reimplacia {0} ab le direction de paginas del libro
+2782	Le valor {0} del profilo non es acceptate e non ha effecto. {1}
+2783	Definite in le profilo
+2784	Ha effecto solmente durante que {0} es active
+2785	Ha effecto solmente durante que {0} es “{1}”
+2786	Ab le CSS del libro: {0}, perque “{1}” es active. {2} del profilo non se applica.
+2787	Ab le apparato de output: {0}, perque “{1}” es active. {2} del profilo non se applica.
+2788	{0}: {1}. Salvate in le profilo de impression; le impression del revision lo usa.
+2789	Incorporar solmente le characteres usate
+2790	Includer capitulos detegite
+2791	Permitter etiquettas duplicate con destinationes distincte
+2792	Excluder titulos (regex)
+2793	XPath del nivello 1
+2794	XPath del nivello 2
+2795	XPath del nivello 3
+2796	Maximo de ligamines de reserva in le contento
+2797	Fonte del contento
+2798	Contento imprimibile
+2799	Limine de ligamines de reserva
+2800	Titulo del contento
+2801	Transliteration
+2802	Unitates monstrate
+2803	Reunir lineas rupte
+2804	Factor de reunion de lineas
+2805	Nivello de registro
+2806	Minimo de lineas vidua
+2807	Le CSS del libro defini nulle de iste parametros de impression.
+2808	Le CSS del libro defini {0}. Un parametro que le profilo non defini lo heredita.
+2809	Folios de stilo que excede le maximo de characteres ({1}) non es considerate: {0}.
+2810	Contento e indice
+2811	Copertura e metadatos
+2812	CSS e stilos
+2813	Diagnostico
+2814	Typos
+2815	Heuristicas
+2816	Categoria de parametros de impression
+2817	Configuration del pagina
+2818	Paragraphos
+2819	Parametros PDF
+2820	Titulos currente
+2821	Folio e ligatura
+2822	Detection del structura
+2823	Normalisation del texto
+2824	Regulas de transformation
+2825	Cambiar {0}
+2826	{0} ({1}): le valor {2} non es acceptate, dunque le campo heredita
+2827	{0}: parametro non supportate, conservate sin cambiamento
+2828	Iste campos non ha effecto hic e es rescribite sin cambiamento al exportation. Selige un valor refusate pro monstrar su campo; Enter va a illo.
+2829	Constatationes del profilo ({0})
+2830	Gruppo de parametros de impression
+2831	Conservar iste categoria quando un altere banda de impression se aperi
+2832	Solmente parametros cambiate
+2833	Nulle libro es aperte, dunque le parametros heredita solmente del apparato e del valores predefinite.
+2834	Nulle parametro de impression corresponde.
+2835	Le paginas del libro va de dextra a sinistra, dunque illo es ligate al bordo dextre, salvo si le profilo defini le bordo.
+2836	Refacer cambiamento de parametro de impression
+2837	Refacer cambiamento de parametro de impression: {0}
+2838	Reinitialisar categoria
+2839	Reinitialisar {0}
+2840	Reinitialisar gruppo
+2841	Regulas de transformation salvate in le profilo: {0}. Illos es modificate con le commandos de regulas de texto, CSS e HTML (issues #454–#456).
+2842	Trovar parametro de impression
+2843	Salvate in le profilo de impression “{0}”. Le impression del revision es disponite con iste parametros, excepte illos cuje campo dice que le impression non los applica ancora.
+2844	Disfacer cambiamento de parametro de impression
+2845	Disfacer cambiamento de parametro de impression: {0}
+2846	{0}: non supportate, conservate sin cambiamento
+2847	Positiones sin pagina: {0}.
+2848	Le paginas es imprimite a {0} % de lor dimension pro adaptar se al folio.
+2849	Paginas in le ultime quaterno: {0} de {1}.
+2850	Partes del libro
+2851	Disposition del pagina
+2852	Preparation
+2853	Output de impression
+2854	Typographia
+2855	Normalisation del texto, heuristicas e detection del structura heredita de novo.
+2856	Le projecto usa le profilo de impression conservate “{0}”.
+2857	Le profilo de impression non poteva esser salvate.
+2858	Le profilo de impression “{0}” es un copia del precedente.
+2859	Le profilo de impression “{0}” es conservate con vostre predefinitiones.
+2860	Profilo de impression
+2861	Nove profilo de impression “{0}”: omne parametro heredita.
+2862	{0} non ha essite cambiate: {1}
+2863	{0} es in le inspector del parametros de impression.
+2864	Usar profilo “{0}”
+2865	Ante: Original
+2866	Ante: profilo ante “{0}”
+2867	Le impression pro le comparation non poteva esser facite: {0}
+2868	{0} require le Original, o un parametro de impression cambiate in iste projecto, pro comparar le impression con illo.
+2869	Il ha nihil con que comparar le impression: le projecto non ha un Original ni un profilo anterior.
+2870	Diagnostico de impression salvate in {0}.
+2871	Le diagnostico de impression non ha essite salvate: {0}
+2872	Disposition del impression…
+2873	Le libro, le schizzos, le profilo de impression o le vista del impression ha cambiate. Retenta.
+2874	Advertimentos in le controlo preliminar: {0}.
+2875	PDF exportate a {1}. Paginas: {0}.
+2876	PDF exportate a {1}. Lateres de folio: {0}.
+2877	Le previsualisation del impression non poteva esser facite: {0}
+2878	Imprimer require le application de scriptorio; iste version non ha un motor de impression.
+2879	Reporto de impression salvate in {0}.
+2880	Le reporto de impression non ha essite salvate: {0}
+2881	{0} incorporate in le profilo de impression.
+2882	Le copertura non poteva esser incorporate. {0}
+2883	Incorporar copertura ab un file…
+2884	Profilo de impression “{0}” exportate a {1}.
+2885	Importar file de profilo…
+2886	Profilo de impression “{0}” importate ab {1}.
+2887	{0} non poteva esser importate: {1}
+2888	Le impression applica le parametros PDF e de diagnostico que le profilo indica: {0}.
+2889	Imprimitor
+2890	Lateres del papiro
+2891	Papiro
+2892	Scala
+2893	Adaptar al papiro
+2894	Imprimer
+2895	Nulle imprimitor es disponibile hic. Exportar PDF salva le mesme impression in un file, que omne programma pote imprimer.
+2896	Consultation del possibilitates del imprimitor…
+2897	Un latere
+2898	Ambe lateres, tornate al latere longe
+2899	Ambe lateres, tornate al latere curte
+2900	Como le paginas, {0}
+2901	Le papiro in le imprimitor
+2902	Le paginas, {0}, es plus grande que le papiro e perde lor bordos al dimension real.
+2903	Le paginas, {0}, es plus parve que le papiro e es imprimite in su medio.
+2904	Iste imprimitor lassa {0} {2} blanc al bordos, plus que le {1} {2} que le profilo suppone.
+2905	Iste imprimitor non torna le papiro automaticamente, dunque illo imprime super un sol latere.
+2906	Le impression precedente es ancora in curso de invio al imprimitor.
+2907	Non imprimite: {0}
+2908	Le impression ha essite inviate a {0}.
+2909	Le impression ha essite passate al dialogo de impression de iste apparato.
+2910	Disposition del impression…
+2911	Invio del impression…
+2912	Le disposition del impression ha essite stoppate. Illo recomencia con le sequente cambiamento del libro o del profilo.
+2913	Nulle typo ha un glypho pro “{0}” (U+{1}); le pagina monstra un quadro vacue in su loco.
+2914	Le profilo indica PDF/UA-1, que require le lingua del texto, e ni le libro ni le profilo indica un; le file ha tags ma non declara PDF/UA-1.
+2915	{0} Le impression non usa iste file de typo del libro e compone su texto in un typo de reserva.
+2916	Le file de typo “{0}” del libro non pote esser usate: illo es damnificate, cryptate o de un genere que BookProof non supporta. Le impression compone su texto in un typo de reserva.
+2917	Le file de typo “{0}” del libro non indica derectos de incorporation que BookProof pote leger. Le impression lo usa sin confirmar que su licentia permitte le incorporation.
+2918	Le entrata del contento “{0}” duce a nulle loco in le libro imprimite; illo non ha un pagina.
+2919	Le filtro del contento “{0}” non es un expression regular usabile; nulle entrata ha essite omittite.
+2920	Le etiquettas de pagina del contento imprimite non se ha stabilisate: le paginas que alcun entratas nomina pote differer del paginas al quales illos duce.
+2921	{0} es jam texto Unicode; le codification de entrata {1} non es applicate a illo.
+2922	{0} non pote esser legite como {1}; illo es imprimite secundo su proprie declaration.
+2923	Le profilo disactiva le incorporation de typos o lor subinsimules. Le PDF incorpora totevia subinsimules del typos que illo usa.
+2924	Le scala de dimensiones de typo debe listar dimensiones in punctos, le minime primo; numero requirite: {0}. Le scala predefinite es usate.
+2925	Le nota al pede “{0}” de {1} es plus alte que le pede de un pagina, que le impression non pote divider, dunque illo manca in le impression. Placia le notas al pede post le capitulo, post le libro o a lor loco original.
+2926	Le nota al pede “{0}” in {1} ha essite imprimite in le pagina PDF {2}. Su prime referentia es in le pagina PDF {3}.
+2927	Le division de parolas es active, ma un parte del texto non ha un lingua declarate. Ille parolas es dividite solmente ubi le texto contine tractos de union conditional.
+2928	Le division automatic ha trovate nulle punctos de division in le parolas examinate pro le lingua {0}.
+2929	Le indice lista le termino “{0}” in plure entratas ({1}); le indice imprimite uni lor paginas sub un sol entrata.
+2930	Le indice imprimite es active, ma le libro marca nulle termino pro le indice; nulle indice es imprimite.
+2931	Le entrata del indice “{0}” nomina un loco que non es in le libro imprimite; illo non ha un pagina ibi.
+2932	Le entrata del indice “{0}” duce de novo a {1}, que un localisator anterior jam nomina; le indice imprimite nomina ille pagina un sol vice.
+2933	Le entrata del indice “{0}” duce a {1}, ubi le libro marca nulle termino pro le indice; le indice imprimite omitte ille pagina.
+2934	Le etiquettas de pagina del indice imprimite non se ha stabilisate: le paginas que alcun entratas nomina pote differer del paginas de lor terminos.
+2935	Le libro non ha un section de indice; le indice imprimite sta in su proprie documento post le ultime, sub le titulo del indice del profilo.
+2936	{0} Le impression compone texto in iste typo installate, e le motor non pote excluder del PDF un typo con que illo designa. Elige un altere typo ante distribuer le PDF.
+2937	Un PDF contine metadatos XMP solmente con un data de publication, dunque iste campos non es scribite in le PDF: {0}.
+2938	PDF/A permitte solmente le schemas de metadatos que illo declara, dunque iste campos non es scribite in le PDF: {0}.
+2939	Le referentia de nota “{0}” in {1} duce a nulle nota del libro imprimite; su ligamine duce a nulle loco.
+2940	Le referentia de nota “{0}” in {1} duce a un ID que plure elementos de su documento porta ({2}); le impression lo liga al prime de illos.
+2941	Le lingua de output del profilo non es un tag de lingua como “sr-Latn”. Le lingua del libro es usate.
+2942	Le profilo activa e “sin spatio inter paragraphos” e “linea blanc inter paragraphos”. Illos se exclude mutualmente, dunque nulle del duo se applica.
+2943	Le impression non applica le parametro “{0}” como le profilo lo indica: iste version non pote facer lo.
+2944	Regulas CSS in le profilo de impression require que le stilos in linea es conservate.
+2945	Le heuristicas non poteva leger {0}; illo es imprimite como scribite.
+2946	Le indentationes per spatios remane como scribite in le impression, perque lor indentation CSS non poteva esser definite: {0}
+2947	Propositiones heuristic non bastante forte pro applicar los al impression sin controlo: {0}; examina los con Tractamento heuristic.
+2948	Solmente regulas de texto in le profilo de impression supporta expressiones regular.
+2949	Regula de impression {0}
+2950	Le regula de impression {0} non ha essite applicate. {1}
+2951	Le capite o pede de pagina non se adapta: le margine non ha spatio pro illo a su distantia, o su texto es plus large que le area de texto.
+2952	Le capite o pede de pagina nomina “{0}”, que non es un variabile; illo es imprimite como scribite.
+2953	Declarationes abbreviate in {1} conservate como scribite, perque lor valor non pote esser dividite con certitude: {0}.
+2954	Altores de linea in {1} que non poteva esser comparate con le altor de linea minime e ha essite conservate como scribite: {0}.
+2955	Declarationes abbreviate in {1} que conserva lor color, perque le filtro de colores non remove colores de formas abbreviate que illo non expande: {0}.
+2956	{0}, lineas {1}
+2957	{0} non liga le mesme folios de stilo como le prime documento; in le disposition del impression omne folio de stilo se applica a tote le libro.
+2958	Le disposition del impression non pote designar le imagine {0}.
+2959	Le disposition del impression non pote cargar {0}; lo que refere a illo es imprimite sin illo.
+2960	{0} non pote esser decodificate con le codification que illo declara; illo non es imprimite.
+2961	{1} ha contento que le impression non pote componer como le libro lo intende: <{0}>, {2}×. Compara le paginas imprimite con le libro.
+2962	Un formula in {0} es plus large que su pagina, que lo trunca.
+2963	Le texto “{0}” es truncate per le quadro que lo contine.
+2964	Le disposition del impression non applica le attributos {1} del elemento radice o body de {0}.
+2965	Le ordine de lectura lista {0}, que le libro non contine; illo non es imprimite.
+2966	Le margine predefinite “{0}” es incognite; le paginas usa le margines “{1}”.
+2967	Le displaciamento impar/par move le texto {0:0.#} pt ultra le talia; ille margine es imprimite como zero.
+2968	Contento
+2969	Indice
+2970	Notas
+2971	Le expression del initio de lectura “{0}” selige nulle elemento; le PDF se aperi al prime pagina.
+2972	Le identitate del ancora de calibration es ambigue.
+2973	Nota al pede {0}
+2974	Un etiquetta imprimite non numeric require calibration.
+2975	Le correspondentia non produce un indice physic positive del PDF.
+2976	Le percurso del projection require un documento.
+2977	Le identitate del marcator del fonte es ambigue.
+2978	Le marcator del fonte manca.
+2979	Nota sin referentia {0}
+2980	Un attachamento conservate del projecto es in conflicto con un entrata actual: {0}
+2981	Le annotationes ha cambiate intertanto; retenta.
+2982	Applica o abandona le schizzos ante reimplaciar un libro.
+2983	Applica o abandona le schizzos de {0} ante Disfacer o Refacer cambiamentos applicate.
+2984	Le buffer pertine a un altere session.
+2985	Salva un copia de compatibilitate con un altere nomine de file. Le projecto original es protegite contra superscription.
+2986	Corrige le schizzos invalide del fonte ante modificar iste contento.
+2987	Conflicto de schizzo in {0}; recarga o abandona le schizzo.
+2988	Le chronologia del schizzo non plus corresponde al fonte.
+2989	{0} ha un schizzo invalide. Corrige o abandona lo ante que le Revision cambia; schizzos valide es applicate con le cambiamento.
+2990	Le tinta ha cambiate intertanto; retenta.
+2991	Manifesto del projecto invalide.
+2992	Parametros del spatio de labor invalide; le vistas predefinite ha essite restaurate.
+2993	Libro mancante: {0}
+2994	Il ha nulle libro a remover in ille latere.
+2995	Non un projecto de BookProof.
+2996	Aperi primo un libro.
+2997	Aperi primo un EPUB del Revision.
+2998	Aperi primo un revision.
+2999	Le revision, le schizzos o le profilo ha cambiate. Previsualisa de novo le optimisation.
+3000	Le ambito de comparation del projecto non es supportate. Le projecto non ha essite aperite o cambiate.

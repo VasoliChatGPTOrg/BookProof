@@ -283,7 +283,7 @@
 283	EPUB-fonto postulas radiko html en la XHTML-nomo-spaco.
 284	Exportacar EPUB postulas EPUB-revizuro.
 285	La exportaco devas krear separita examenita kopio. Elektez voyo diferanta de la originalo, la revizuro, la PDF o la projeto-arkivo.
-286	La arkivo ecedas la enirala limito di 512 MiB.
+286	La arkivo ecedas la grandeso-limito di 512 MiB.
 287	Nevalida absoluta EPUB-voyo.
 288	Nevalida CSS-sintaxo.
 289	Lineo {0}, kolumno {1}: {2}
@@ -296,5 +296,5 @@
 296	La kontenajo dil rezurso devas iniciesar.
 297	La manifesto havas konfliktanta registragi por ca rezurso. Solvez oli en Kodo ante redaktar ol.
 298	La rezurso ne plus existas: {0}
-299	La rezurso-voyo ekiras la libro.
+299	La rezurso-voyo ekiras ek la libro.
 300	Selektez kontenajo-dokumento HTML/XHTML.

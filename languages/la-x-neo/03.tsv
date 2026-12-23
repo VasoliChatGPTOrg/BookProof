@@ -94,7 +94,7 @@
 694	{0} · Specimen ultimum XHTML validum ostendit. Corrige errata fontis, ut in Compositione redigere pergas.
 695	Archetypum non mutandum · {0}. Selige textum, ut eum per {1} vel per indicem contextus exscribas. Contentum libri hic redigi non potest.
 696	Selige paragraphum
-697	Documentum activum.
+697	Documentum activum. 
 698	{0} · {1}
 699	Claude {0}
 700	Claude documentum
@@ -109,7 +109,7 @@
 709	Move lingulam ad sinistram
 710	Move lingulam ad dextram
 711	{0} ad lingulam {1} motum est · schedae servatae
-712	Fixa.
+712	Fixa. 
 713	Non mutandum. Selige et exscribe textum.
 714	Ostende inter Subsidia
 715	Divide deorsum
@@ -139,10 +139,10 @@
 739	{0}, terminus subsidii: {1}
 740	recensio
 741	 · Documentum fontis
-742	Aspectus activus.
+742	Aspectus activus. 
 743	 (activus)
 744	Ostende subsidium praesens ut formulas fontis.
-745	Specimen libri cum typographia et coloribus admissis. Aperi Formulas vel Bipartitionem, ut totum XHTML et CSS videas. Scripta libri in Compositione non exequuntur.
+745	Specimen libri cum typographia et coloribus admissis. Aperi Formulas vel Bipartitionem, ut totum XHTML et CSS videas. Scripta libri in Compositione non aguntur.
 746	 Selige prius subsidium HTML.
 747	Ostende Formulas et Compositionem HTML praesentis inter se nexas.
 748	Aspectus: {0}{1}
@@ -190,7 +190,7 @@
 790	Frange lineas
 791	Bipartitio: Formulae et Compositio
 792	Regula mensoria in Compositione vel Bipartitione praesto est.
-793	Ostende vel occulta regulam mensoriam documenti
+793	Regula mensoria: ostende/occulta
 794	Utere Compositione vel Bipartitione in fonte libri.
 795	Spatia
 796	Spatia occultata sunt; contentum libri non mutatum est.

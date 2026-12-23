@@ -18,7 +18,7 @@
 618	CSS-koloro (#RRGGBB)
 619	Preferaji di dokumento-vidajo
 620	Singla marjino darfas esar maxime 30% dil koncernata papero-dimensiono.
-621	Permisar faldar XML/CSS
+621	Aktivigar faldado di XML/CSS
 622	Sequar la CSS dil libro
 623	Tiparo
 624	Kolormarkizar korespondanta XML-balizi / CSS-kramponi
@@ -186,7 +186,7 @@
 786	Unesme selektez libro-dokumento HTML/XHTML.
 787	Unesme selektez libro-fonto HTML/XHTML.
 788	Selektez apertita libro-dokumento por klozar.
-789	Selektez apertita libro-dokumento por rimovar.
+789	Selektez apertita libro-dokumento por riordinar.
 790	Faldar linei
 791	Vidajo Dividita: Kodo ed Aspekto
 792	La linealo esas disponebla en Aspekto o Dividita.
@@ -227,10 +227,10 @@
 827	Formatizo-pinselo
 828	Diminutar indento
 829	Augmentar indento
-830	Ante…
-831	Pos…
+830	Avan…
+831	Dop…
 832	Paragrafo-interspaco
-833	Bloko-proprajo
+833	Bloko-propraji
 834	Aktualigar del selekto
 835	Aktiva stilo
 836	Stilo-galerio
@@ -245,7 +245,7 @@
 845	Biblioteko
 846	Galerio di libro-temi
 847	Aplikar temo
-848	Temo-proprajo
+848	Temo-propraji
 849	Temo-defini
 850	Importacar temo
 851	Exportacar temo
@@ -269,7 +269,7 @@
 869	Enskribez etiketo por la enskriburo.
 870	Elektez la dokumento o fragmento a qua la enskriburo ligas.
 871	Retenez la extensajo {0} por ke la arkivo retenez sua tipo.
-872	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o rimovar lua arkivi.
+872	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o riordinar lua arkivi.
 873	Apertez EPUB-revizuro por redaktar la metadonaji di lua pako.
 874	Por adjuntar pagino-listo bezonesas navigo-dokumento e libro sen existanta paginizo.
 875	Pagino {0} ne povas aplikesar: {1}

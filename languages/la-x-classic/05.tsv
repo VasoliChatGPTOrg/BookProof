@@ -63,9 +63,9 @@
 1263	Silva
 1264	Unius coloris
 1265	Oceanus
-1266	Officium
+1266	Tabularium
 1267	Lapis harenaceus
-1268	Ardesia
+1268	Lapis fissilis
 1269	Dum colloquium figurarum apertum est, liber aut adversaria eius mutata sunt. Aperi colloquium iterum, ut figuras praesentes inspicias.
 1270	Perlustra habitus…
 1271	Muta…
@@ -155,7 +155,7 @@
 1355	Ante
 1356	Purgatio cauta
 1357	Coniunge conformationem factam
-1358	Totus EPUB
+1358	Totum EPUB
 1359	Prospice purgationem figurarum a BookProof factarum intra fines delectos. Figurae auctoris, sententia, scriptum servantur. Res dubiae praetermittuntur. Ratio reficiendi figuras nominatas proponit et semper te consulit.
 1360	Ratio purgandi
 1361	Prospectus purgationis figurarum paratur…
@@ -165,7 +165,7 @@
 1365	Fines
 1366	Nomen figurae probatae
 1367	Proprietates sublatae: {0} · Elementa span sublata: {1} · Elementa span coniuncta: {2} · Regulae inutiles sublatae: {3} · Formae coniunctae: {4} · Praetermissa: {5}
-1368	Particulae electae apud lectores paginatos iam novam paginam incipiunt; iusso “Rescinde” divisio tollitur.
+1368	Particulae electae apud lectores, qui paginas dividunt, iam novam paginam incipiunt; iusso “Rescinde” divisio tollitur.
 1369	Particulae electae classe CSS iterum utili directae sunt · iusso “Rescinde” restituuntur
 1370	Mutatio particulae adhiberi non potuit: {0}
 1371	Figura particulae adhibita est · CSS iterum utile · rescindi potest
@@ -190,7 +190,7 @@
 1390	Recta gemina
 1391	Recta simplicia
 1392	Utere more linguae
-1393	Tolle virgulas optabiles
+1393	Tolle virgulas latentes
 1394	Tolle virgulas latentes
 1395	Tolle
 1396	Nomen ornatus muta
@@ -199,7 +199,7 @@
 1399	Nomen muta: {0}
 1400	Nomen muta
 1401	Novum nomen id solum mutat, quo modo BookProof figuram ostendat. Formula eligendi {0} et omnes mentiones eius in libro eaedem manent.
-1402	Substitue pro signis rectis
+1402	Muta signa recta
 1403	Ornatus libri
 1404	Ornatus libri
 1405	Crea figuram ex electis

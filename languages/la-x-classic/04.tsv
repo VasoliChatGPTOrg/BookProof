@@ -3,7 +3,7 @@
 903	Documentum viarum mutatum est, priusquam index paginarum adhiberetur; aperi iterum indicem paginarum.
 904	Elementum page-list enumerationem ordinatam non habet, quae mutari possit.
 905	Documentum viarum mutatum est, priusquam index capitum adhiberetur. Aperi iterum indicem capitum.
-906	Hic EPUB documentum viarum EPUB 3 non habet, quod mutari possit.
+906	Hoc EPUB documentum viarum EPUB 3 non habet, quod mutari possit.
 907	Scribe signum proprium; EPUB eo carere non potest.
 908	Scribe titulum; EPUB eo carere non potest.
 909	“{0}” non est ID XML rectum.
@@ -38,7 +38,7 @@
 938	Adhibe notitiam
 939	Adhibe indicem paginarum
 940	Adhibe indicem
-941	Contentum cum vinculis suis in {0} motum est. Iusso “Rescinde” redit.
+941	Membra cum vinculis suis in {0} mota sunt. Iusso “Rescinde” redeunt.
 942	Imago delecta proprietatem involucri EPUB accipit; ceteri usus eius in scripto et octonarii iidem manent.
 943	Imago involucri
 944	Liber nullam imaginem involucri nominat.
@@ -54,7 +54,7 @@
 954	{0} · ordo legendi {1}
 955	Involucrum praesens: {0}
 956	Titulus
-957	Contentum documenti {0} in fine documenti {1} additum est, et omnia vincula sequuntur. Iusso “Rescinde” iterum separantur.
+957	Scriptum documenti {0} in fine documenti {1} additum est, et omnia vincula sequuntur. Iusso “Rescinde” iterum separantur.
 958	Muta indicem capitum
 959	Nomen fasciculi
 960	Utere litteris, numeris, virgulis, lineis imis, punctis. Fasciculus alio nomine appellatus in capsa sua manet et finem nominis servat, et omnia vincula ad eum eadem actione renovantur.
@@ -126,7 +126,7 @@
 1026	Quaeque res ad documentum ordinis legendi aut ad inscriptionem eius ducit. Res non plus quam uno gradu inferior esse potest quam antecedens; quae in ordine legendi priorem rem antecedunt, notantur. Sola enumeratio toc denuo scribitur una actione, quam iusso “Rescinde” tollere potes.
 1027	Inscriptiones, quae insunt
 1028	Res ex inscriptionibus ordine legendi sumuntur et in area indicis capitum aperiuntur, ut eas inspicias. Appellationes rerum, quae exstant, et res manu recte scriptae manent; nihil scribitur, priusquam adhibueris.
-1029	Inscriptiones 1 ad {0}
+1029	Inscriptiones a 1 ad {0}
 1030	Utere pro involucro
 1031	›
 1032	Plura elementa: {0}
@@ -211,7 +211,7 @@
 1111	Notitia libri
 1112	Proprietates notitiae
 1113	Adhibe normam
-1114	Prohibe exportare, dum probatio menda nuntiat
+1114	Exportationem prohibe, dum probatio menda nuntiat
 1115	Recognitio recepta
 1116	Recognitio recepta + cognitio sententiae exemplaris
 1117	Singula
@@ -293,7 +293,7 @@
 1193	Exporta renuntiationem probationis HTML
 1194	Exporta renuntiationem probationis ut scriptum
 1195	Exporta imaginem probationis ut JSON; fines, forma, loci, eventus obsoleti, adversaria omissa aperte notantur. Ita nec adversaria adhibentur nec inceptum servatur.
-1196	Renuntiatio exportari non potuit: {0} Tempta iterum, cum paratus eris.
+1196	Renuntiatio exportari non potuit: {0} Tempta iterum, cum voles.
 1197	Exporta renuntiationem probationis JSON
 1198	Delige locum renuntiationis probationis: JSON, HTML aut scriptum.
 1199	Renuntiatio aliam viam habere debet atque exemplar, recognitio, PDF, fasciculi incepti.

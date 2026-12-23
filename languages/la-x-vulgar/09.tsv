@@ -1,0 +1,300 @@
+2401	Tenere con sequente
+2402	Altura de linea in impressione
+2403	Lineas de margine
+2404	Margines
+2405	Segnare ligames PDF
+2406	Altras notitias
+2407	Pagina de notitias
+2408	Pagina impressa sequente
+2409	Normalizare testu de libru
+2410	Versu de pagina
+2411	Reglas de ruptura de pagina
+2412	Numeratione de paginas
+2413	Motos de pagina
+2414	Tractu de paginas
+2415	Dispositione avantiata de pagina
+2416	Mesura de papiru
+2417	Ordinationes de paragrafu in impressione
+2418	Formatu PDF
+2419	Optiones PDF
+2420	Proba ante impressione
+2421	Pagina impressa precedente
+2422	Aiustatura de impressore
+2423	Profilu de impressione
+2424	Duplicare profilu de impressione
+2425	Esportare profilu de impressione
+2426	Novu profilu de impressione
+2427	Salvare profilu de impressione
+2428	Normalizatione de puntuatione
+2429	Reponere optiones de conversione
+2430	Modellos de testa et de pede
+2431	Rupturas de capitlu et de sectione
+2432	Versu de folia
+2433	Ordinationes de folia
+2434	Mesura de folia
+2435	Conservare istilos de fonte
+2436	Ispatiu depost in impressione
+2437	Ispatiu ante in impressione
+2438	Tropare contentu
+2439	Locu de contentu
+2440	Trasletteratione
+2441	Iungere lineas
+2442	Paginas iuntas
+2443	Paginas logicas
+2444	Multas paginas
+2445	Previsione de folia
+2446	Una pagina
+2447	Controllu de lineas viduas et orfanas
+2448	Depost: Revisione
+2449	Ante: {0}
+2450	Paginas differentes: {0} de {1}
+2451	Non in ista impressione
+2452	nulla pagina est differente
+2453	illas paginas mostratas sunt differentes
+2454	illas paginas mostratas sunt equales
+2455	{0}, differente
+2456	Coperta incorporata · {0}
+2457	Previsione de coperta de cambiu
+2458	{0} × {1} px, {2}
+2459	Adiungere regla
+2460	Limbu
+2461	Comparare mutationes
+2462	Contentu
+2463	Coperta
+2464	CSS
+2465	Tollere lineolas
+2466	Capitlos
+2467	Rubricas
+2468	Retractu
+2469	Tipu
+2470	Optiones de tipu
+2471	Mesura
+2472	Pede
+2473	Testa
+2474	Euristica
+2475	Activare
+2476	HTML
+2477	Divisione de parabolas
+2478	Inspectore
+2479	Tenere sequente
+2480	Altura de linea
+2481	Notitias
+2482	Rupturas
+2483	Motos
+2484	Mesura
+2485	Puntuatione
+2486	Modellos
+2487	Sectiones
+2488	Versu
+2489	Istilos de fonte
+2490	Testu
+2491	Tropare
+2492	Locu
+2493	Traslettere
+2494	Iungere
+2495	Libru · strictu
+2496	Libru · largu
+2497	Sine margines
+2498	Iosu
+2499	Nove partes classicas
+2500	Propriu
+2501	Margines proprias…
+2502	Illas margines proprias sunt largas ad plus {0:0.###} {1}. Elige altras margines paratas per emendare suos limbos.
+2503	Susu {0:0.###} · destra {1:0.###} · iosu {2:0.###} · sinistra {3:0.###} {4}
+2504	{0:0.###} {1} in cata latu
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Susu {0}/{4} · foras {1}/{4} · iosu {2}/{4} · intus {3}/{4} de illa pagina
+2507	Susu {0:0.###} · foras {1:0.###} · iosu {2:0.###} · intus {3:0.###} {4}
+2508	Intus
+2509	Sinistra
+2510	{0} · {1}
+2511	{0} mm
+2512	Ispeclare in paginas iuntas
+2513	Libru ispeclatu
+2514	Moderatu
+2515	Strictu
+2516	Normale
+2517	Susu / destra aut foras / iosu / sinistra aut intus. Sunt usos con nome, non normas de papiru: illos sex primos sunt illos de illa mostra de margines de Word.
+2518	Office 2003
+2519	Foras
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} de illa pagina
+2521	Margines paratas
+2522	Destra
+2523	Tese · ligata
+2524	Susu
+2525	Largu
+2526	Ispeclatu
+2527	Esportatas ad {1}: paginas {0}.
+2528	Esportatas ad {1}: folias {0}.
+2529	Illu PDF non fuit iscriptu: {0}
+2530	Serrat illu exitu: {0}
+2531	Massas de illu libru mutatas pro illa impressione: {0} (testu {1}, istructura {2}, istilu {3}).
+2532	Nulla re impedit ista impressione.
+2533	Observationes de illa proba ante impressione
+2534	Que continet illa impressione de ista revisione con illu profilu presente, et que non se potet impremere como illu libru et illu profilu illu dicent. Nulla re se mutat.
+2535	Includere illu testu de illu libru in illa diagnostica
+2536	Nota: {0}
+2537	Esportare PDF iscribet illas paginas de illu libru.
+2538	Esportare PDF iscribet illas facies de folia con sua impositione.
+2539	Paginas iscriptas: {0} ({1} de {2}).
+2540	Salvare diagnostica…
+2541	Salvare relatione…
+2542	Folias iscriptas: {0} ({1} de {2}).
+2543	Profilu {0}: paginas {1}, folias {2} (facies de folia {3}).
+2544	Proba ante impressione
+2545	Monitu: {0}
+2546	Illa mesura vera est iusta solu si illa tela dicet illu veru de sua densitate.
+2547	retro
+2548	Illa dispositione abet observationes: {0}.
+2549	Folias plicatas abent opus de ambas illas facies, sed illu profilu impremet solu una.
+2550	ante
+2551	Illa impressione non abet paginas.
+2552	Illas margines de illu impressore non laxant in illa folia locu que se potet impremere.
+2553	Illas margines et illos motos de illu impressore et illos segnos de taliu non laxant locu pro illas paginas in ista folia. Elige una folia plus grande aut margines plus pittinnas.
+2554	Illas margines non laxant locu pro illu testu.
+2555	Illos motos de illu impressore portant illas paginas et suu estra taliu in illa margine de impressore de illa folia: con illos motos illas paginas abent opus de {0} × {1} mm, sed illu locu que se potet impremere est {2} × {3} mm. Fac plus pittinnos illos motos aut illas margines de impressore, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
+2556	Pagina {0} de {1}
+2557	Una pagina con suu estra taliu exit foras de illu locu que se potet impremere in illa folia.
+2558	Illa folia non potet portare istas paginas in sua mesura propria: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, sed illu locu que se potet impremere in illa folia est {2} × {3} mm. Elige una folia plus grande, menus paginas per facie, margines de impressore plus pittinnas aut menus estra taliu, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
+2559	Previsione de impressione se parat…
+2560	{0} %
+2561	Illas facies de folia non se potent mostrare: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, sed illa folia impremet {2} × {3} mm.
+2562	Folia {0} de {1}, {2}
+2563	De unu quaternu de {0} paginas non se potent facere folias plicatas integras de quattor paginas. Elige unu multiplu de quattor.
+2564	Illu testu intrat in illu limbu que illu impressore non potet impremere, si illas paginas sunt impressas in papiru de sua mesura. Elige margines plus largas aut una folia plus grande.
+2565	Illu motu de paginas impares et pares portat illu locu de testu foras de illu limbu de illa pagina.
+2566	Paginas de illa impressione
+2567	Previsione in parte · Totu illu libru se parat…
+2568	{0}, non in illu exitu
+2569	se renovat…
+2570	exitu: paginas {0}
+2571	exitu: folias {0}
+2572	exitu: ista pagina
+2573	exitu: ista folia
+2574	Profilu de libru
+2575	Importare notitias de carta OPF…
+2576	Notitias de impressione importatas de {0}: {1}.
+2577	Illa impressione non potet usare illu valore de: {0}.
+2578	Aliniatura
+2579	Implere testos alternos mancantes de illas notitias de imagine
+2580	Motu de retro in largu
+2581	Aiustatura de illu impressore pro illu retro: impreme una folia de proba, mesura quantu illu retro istat foras de illu ante et iscribe illa distantia contraria. Valores positivos movent ad destra et iosu, como illu retro se impremet.
+2582	Motu de retro in iosu
+2583	Limbu de ligatura
+2584	Insertare linea vacua inter paragrafos
+2585	Altura de linea vacua
+2586	Tollere paragrafos vacuos superfluos
+2587	Estra taliu
+2588	Insertare rupturas ante (XPath)
+2589	Percurrere…
+2590	Eligere una carta pro {0}
+2591	Separatore de capitlos
+2592	Tropare capitlos (XPath)
+2593	Ispatiu inter colomnas
+2594	Colomnas
+2595	In illa impressione: una linea vacua de {0} em inter paragrafos
+2596	In illa impressione: illa altura de linea propria de illu libru, {0} × illa mesura de tipu
+2597	In illa impressione: lineas in distantia exacta de {0} pt
+2598	In illa impressione: altura de linea {0} × illa mesura de tipu, altiata usque ad illu minimu
+2599	In illa impressione: nullu ispatiu inter paragrafos
+2600	In illa impressione: altura de linea {0} × illa mesura de tipu
+2601	Declarationes curtas de illu libru que conservant suu colore, per que illa impressione non illas dividet: {0}
+2602	Alturas de linea de illu libru non comparatas con illu minimu, per que non pendent de illa mesura de tipu: {0}
+2603	Alturas de linea de illas reglas et istilos de illu libru altiatas usque ad illu minimu: {0}; illu libru illas conservat
+2604	In illa impressione: illu ispatiu ante et depost cata paragrafu
+2605	Attributos de istilu de illu libru que illa impressione laxat foras: {0}; illu libru illos conservat
+2606	Non usatu in illa impressione dum {0} est activu
+2607	Copias
+2608	Conservare proportiones de coperta
+2609	Facet capere illa imagine de cambiu in illu locu de testu con suas proportiones; si est disactivatu, illa imagine implet totu illu locu. Illa pagina de coperta propria de illu libru se impremet como illu libru illa format.
+2610	Imagine de coperta de cambiu
+2611	Una carta PNG, JPEG, GIF aut WebP in istu computatore, usata solu in illa impressione: illu profilu conservat sua via, et illa imagine non se copiat nec in illu proiectu nec in illu EPUB. Coperta de libru in illa officina Publicatione mutat illa coperta propria de illu libru.
+2612	Coperta
+2613	Motu per folia
+2614	Segnos de taliu et de plica
+2615	Segnare ligames in previsione
+2616	Conservare grados intermedios de conversione
+2617	PDF non compressu
+2618	Corrigere lineolas OCR de fine de linea
+2619	Adunat parabolas divisas con una lineola ad fine de linea.
+2620	Tropare rubricas sine formatura
+2621	Usare margines @page de documentu
+2622	Illas margines @page proprias de illu libru vincent; illas margines de illu profilu sunt illa reserva.
+2623	Duas facies
+2624	Incorporare totos tipos nominatos
+2625	Incorporare familia de tipos dicta
+2626	Illa incorporatione pendet de illa licentia de illu tipu.
+2627	Codificatione de caracteres de fonte
+2628	Usata quando una fonte est importata; illu testu de unu EPUB apertu numquam se decodificat de novo.
+2629	Cambiare retractos de entitates con CSS
+2630	Altura exacta de linea (0 = automaticu)
+2631	Estendere CSS curtu in exitu intermediu
+2632	CSS adiuntu (solu impressione)
+2633	Valet solu pro illu exitu impressu; illas folias de istilos de illu libru non se mutant.
+2634	Tollere margines falsas repetitas
+2635	Familia generica solita
+2636	Cribrare colores
+2637	Cribrare elementos flottantes
+2638	Cribrare declarationes de tipu
+2639	Cribrare margines
+2640	Cribrare ispatios internos
+2641	Tipu de corpu
+2642	Ligaturas de tipu
+2643	Pede paratu
+2644	Distantia de pede
+2645	Modellu de pede
+2646	Numeratione de notas de pede
+2647	Notas de pede
+2648	Rubrica de notas
+2649	Motu de ante in largu
+2650	Aiustatura de impressore: movet illu ante de cata folia como se impremet, per compensare illu locu ubi illu impressore illu ponet. Valores positivos movent ad destra et iosu.
+2651	Motu de ante in iosu
+2652	Paginas de ante con numeros romanos
+2653	Paginas in largu
+2654	Usatu per illa impositione in reticlu: quantas paginas istant una iuxta altra in cata facie de una folia.
+2655	Paginas in altu
+2656	Usatu per illa impositione in reticlu: quantas filas de paginas istant in cata facie de una folia.
+2657	Margine de ligatura
+2658	Locu de margine de ligatura
+2659	Susu adiunget illa margine de ligatura ad illa margine de susu de cata pagina, pro unu libru aut unu cumulu de folias ligatu in suu limbu altu.
+2660	Margine fixa de impressore
+2661	Testa parata
+2662	Distantia de testa
+2663	Modellu de testa
+2664	Activare labore euristicu
+2665	Divisione de parabolas secundu lingua
+2666	Impositione
+2667	Retractu de prima linea
+2668	Rubrica de indice
+2669	Illa rubrica de unu indice impressu qui non abet sectione de indice propria in illu libru et istat depost illu ultimu documentu. Unu indice in illa sectione de illu libru conservat illa rubrica de ista sectione. Si non est posita, illa rubrica est illa parabola pro indice in illa lingua de illu exitu. Vacua non impremet rubrica.
+2670	{0} de illu CSS de illu libru
+2671	solitu {0}
+2672	{0} de illa machina de exitu
+2673	Profilu de machina de intrata
+2674	Como se legunt illas unitates de illa fonte que pendent de illa machina.
+2675	Cognoscere formas de italicu
+2676	Conservare ligaturas Unicode
+2677	Tenere rubricas con paragrafu sequente
+2678	Tenere paragrafos integros
+2679	Ispatiu inter lineas
+2680	Mutare tablas de dispositione in testu continuu
+2681	Tablas de datos numquam se mutant in testu continuu sine una electione esplicita.
+2682	Rumpere parabolas longas
+2683	Margines paratas
+2684	Illas margines paratas sunt usos, non normas de papiru. Emendare unu limbu facet illas margines proprias. Illa margine de ligatura se adiunget ad illu limbu de intus, aut ad illu de susu ubi suu locu illu dicet.
+2685	Altru autore
+2686	Vacuu ereditat illas notitias de illu libru.
+2687	Altra forma de autore pro ordine
+2688	Vacuu ereditat illas notitias de illu libru.
+2689	Altra descriptione
+2690	Vacuu ereditat illas notitias de illu libru.
+2691	Altru ISBN
+2692	Vacuu ereditat illas notitias de illu libru.
+2693	Altra lingua
+2694	Vacuu ereditat illas notitias de illu libru. Nominat illa lingua de illu PDF et de illa pagina de titlu facta; illu testu de illu libru se disponet et se dividet in sua lingua propria.
+2695	Insertare pagina de notitias
+2696	Altru productore
+2697	Vacuu ereditat illas notitias de illu libru.
+2698	Altra data de publicatione
+2699	Vacuu ereditat illas notitias de illu libru. Una data como 2026-05-01, 2026-05 aut 2026, que illu PDF dicet como sua data de creatione.
+2700	Altru editore

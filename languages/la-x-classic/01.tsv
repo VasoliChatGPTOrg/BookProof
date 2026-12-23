@@ -119,14 +119,14 @@
 119	Litterae ASCII (cum damno)
 120	Litteras signis ornatas litteris ASCII scribit, velut đ per dj, ß per ss. Omnis mutatio aliquid perdit et monitum habet; verbum, quod litteris ASCII scribi non potest, velut verbum Cyrillicum, manet, ut scriptum est.
 121	{0} ⚠
-122	Serbica Cyrillica in Latinas
+122	Serbicae Cyrillicae in Latinas
 123	Scriptum auctoris in omnibus documentis recognitionis exaequat, numquam tesseras, attributa, commentarios, fontem, inscriptiones retis. Prospectus exempla recognitionis et adversaria recta legit; de quaque mutatione iudica et acceptas adhibe una actione, quam iusso “Rescinde” tollere potes. Exemplar numquam mutatur.
 124	Aequatio
-125	Serbica Latina in Cyrillicas
+125	Serbicae Latinae in Cyrillicas
 126	Regulas traditas sine dubio sequitur.
 127	Omnia signa orationis, puncta omissionis et lineas litteris ASCII scribit, in usum machinarum, quae nihil aliud accipiunt.
 128	Interpunctio simplex
-129	Verba integra scripti, cuius lingua Serbica est, in alias litteras convertit. Scriptum alius linguae, verba peregrina, numeri Romani, fons et inscriptiones retis manent, ut scripta sunt; lj, nj, dž ambigua et quod numerus Romanus esse potest cum monito convertuntur.
+129	Verba integra scripti, cuius lingua Serbica est, in alias litteras convertit. Scriptum alterius linguae, verba peregrina, numeri Romani, fons et inscriptiones retis manent, ut scripta sunt; lj, nj, dž ambigua et quod numerus Romanus esse potest cum monito convertuntur.
 130	Signa orationis, apostrophos, lineas, puncta omissionis ita scribit, ut lingua cuiusque scripti poscit: Serbice „…“, Anglice “…”. Scriptum sine lingua linguam libri sequitur; signum sine pari manet, ut scriptum est.
 131	Interpunctio culta
 132	Converte etiam scriptum, cuius lingua non declaratur
@@ -239,13 +239,13 @@
 239	Prima res recedere non potest, nisi alia res enumerationis antecedit.
 240	Ancora petita ID esse debet, quod in re XML exstat.
 241	Vincula aut ad res huius libri aut ad URL cum http, https, mailto, tel aperte scriptis ducere possunt. Cetera genera URL, imprimis quae aliquid peragunt, prohibentur.
-242	Scribe mentionem vinculi, quae nec spatia in initio aut in fine nec litteras imperantes habeat.
+242	Scribe mentionem vinculi, quae nec spatia in initio aut in fine nec litteras moderantes habeat.
 243	Haec enumeratio alia continet praeter res enumerationis. Structuram eius in fonte inspice.
 244	Ut res extrorsum moveatur, enumeratio interior ultima in re sua esse debet. Quae sequuntur, in fonte inspice.
 245	Pone locum scribendi in particula aut inscriptione, ut ancoram inseras.
 246	Pone locum scribendi in elemento XHTML aut elige, quod in eo est.
 247	Pone locum scribendi in elemento XML aut in tessera.
-248	Pone locum scribendi, ubi divisio sententiae futura est, nulla parte electa.
+248	Pone locum scribendi, ubi divisio scaenae futura est, nulla parte electa.
 249	Norma probandi, quae nunc valet, structuram appositam non patitur.
 250	Muta tesseram claudentem
 251	Muta tesseram aperientem
@@ -260,7 +260,7 @@
 260	ID {0} in hoc documento iam adhibetur.
 261	{0} non est ID rectum; ID est nomen XML sine spatiis et sine duobus punctis.
 262	{0} adhuc commemoratur (vincula et mentiones ID: {1}); aut ea muta aut ID nomen muta.
-263	Divisio sententiae in scripto particulae aut inter membra corporis partisve locum habet, non in inscriptionibus, enumerationibus, tabulis, conformatione intra versum.
+263	Divisio scaenae in scripto particulae aut inter membra corporis partisve locum habet, non in inscriptionibus, enumerationibus, tabulis, conformatione intra versum.
 264	Hoc elementum membra aut res non permissas continet; nomen eius in ipso fonte muta.
 265	Involucro exue ea tantum, quae intra versum permissa sunt et in elemento continenti locum habent.
 266	Involucro exuto attributa perirent, velut ID, lingua, classes, mentiones. Prius ea in ipso fonte muta.
@@ -293,7 +293,7 @@
 293	Hic aperiri possunt eae solae mentiones, quae ad res huius libri ducunt.
 294	Mentio ad rem huius libri non ducit: {0}
 295	Haec res in censum recognitionis EPUB referri non potest.
-296	Rei contentum initio dandum est.
+296	Rei initio dandum est, quod contineat.
 297	Census de hac re pugnantia habet. Tolle ea in fonte, priusquam rem mutes.
 298	Res non iam exstat: {0}
 299	Via rei extra librum ducit.

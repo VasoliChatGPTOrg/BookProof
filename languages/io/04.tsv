@@ -1,7 +1,7 @@
 901	{0} esas la unika dokumento en la spino.
 902	La pako-dokumento havas nula elemento {0}.
 903	La navigo-dokumento chanjesis ante ke la pagino-listo aplikesis; riapertez la pagino-listo.
-904	La navigilo page-list havas nula ordinita listo por redaktar.
+904	La navigo page-list havas nula ordinita listo por redaktar.
 905	La navigo-dokumento chanjesis ante ke la tabelo di kontenajo aplikesis. Riapertez Kontenajo.
 906	Ca EPUB havas nula EPUB 3-navigo-dokumento por redaktar.
 907	Enskribez identigilo; EPUB bezonas un.
@@ -60,10 +60,10 @@
 960	Uzez literi, cifri, streketi, sublinei e punti. Rinomizita arkivo restas en sua arkivuyo e retenas sua extensajo, ed omna ligilo ad ol aktualigesas en la sama pazo.
 961	Importacar imajo-arkivo…
 962	Indentar
-963	Redaktez ID, medio-tipi e proprajo. Chanjita ID remplasesas en la spino ed en altra pako-referi; rinomizez rezurso por chanjar lua href.
+963	Redaktez ID, medio-tipi e propraji. Chanjita ID remplasesas en la spino ed en altra pako-referi; rinomizez rezurso por chanjar lua href.
 964	ID
 965	Medio-tipo
-966	Proprajo
+966	Propraji
 967	Artikli: {0}; kun problemi: {1}.
 968	Unionar la selektita dokumento kun la sequanta
 969	Unionar kun la sequanta dokumento
@@ -183,7 +183,7 @@
 1083	Forigar la selektita arkivo
 1084	Movar la selektita dokumento plu frue
 1085	Movar la selektita dokumento plu tarde
-1086	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o rimovar lua arkivi.
+1086	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o riordinar lua arkivi.
 1087	Unesme selektez arkivo dil revizuro en Libro.
 1088	Seciono-rupto
 1089	Trovar referi al selektita arkivo
@@ -206,14 +206,14 @@
 1106	Permisar verifikita genitita stilo-klasi
 1107	Atributi
 1108	Klasi
-1109	CSS-proprajo
+1109	CSS-propraji
 1110	Elementi
 1111	Metadonaji
-1112	Metadonaj-proprajo
+1112	Metadonaj-propraji
 1113	Aplikar profilo
 1114	Blokusar exportaco dum ke la validigo raportas erori
 1115	Aplikita revizuro
-1116	Aplikita revizuro + semantika kontrolo dil originalo
+1116	Aplikita revizuro + semantikala kontrolo dil originalo
 1117	Detali
 1118	La analizo dil klado faliis. {0}
 1119	Klado-prevido · chanji: {0} · erori: {1} · averti: {2}
@@ -245,7 +245,7 @@
 1145	{0} · trovajo pri la tota libro
 1146	{0} · projeto-versiono {1} · erori: {2} · averti: {3}
 1147	Erori: {0} · averti: {1}
-1148	Kladi ne validigita · lasta aplikita kontrolo: {0}
+1148	Kladi ne validigita · lasta kontrolo dil aplikita kontenajo: {0}
 1149	Kladi ne validigita
 1150	Validigo faliis
 1151	Validigo faliis · rezulti nedisponebla · {0}
@@ -271,7 +271,7 @@
 1171	Validigo obsoleta
 1172	 · Obsoleta rezulti; exekutez Validigo
 1173	Obsoleta rezulti · exekutez Validigo
-1174	Permisez klasi ek nechanjita stilfolii quin BookProof genitis por nomizita stili e direta formatizo. Lia deklari devas uzar la CSS-proprajo permisata da ca profilo. Nur klaso-prefixo ne donas aprobo.
+1174	Permisez klasi ek nechanjita stilfolii quin BookProof genitis por nomizita stili e direta formatizo. Lia deklari devas uzar la CSS-propraji permisata da ca profilo. Nur klaso-prefixo ne donas aprobo.
 1175	Averto
 1176	Averti
 1177	La libro chanjesis pos la kontrolo; riexekutez ol.

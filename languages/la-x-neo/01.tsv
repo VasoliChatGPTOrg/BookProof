@@ -12,7 +12,7 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Selector
 14	Mutationes propositae: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quibus folium stylorum praevalet: {3}.
-15	Regulae eo ordine adhibentur, quo enumerantur. Unaquaeque attributum style eorum elementorum mutat, quae selector ejus in documentis Recensionis eligit; nullum folium stylorum redigitur, nihil arcessitur nec exequitur. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+15	Regulae eo ordine adhibentur, quo enumerantur. Unaquaeque attributum style eorum elementorum mutat, quae selector ejus in documentis Recensionis eligit; nullum folium stylorum redigitur, nihil arcessitur nec peragitur. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
 16	Norma examinis nunc valens stylos in linea non admittit, itaque “Applica” recusabitur; prius eos in norma examinis permitte.
 17	attributum style
 18	non declaratur

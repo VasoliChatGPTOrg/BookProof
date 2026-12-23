@@ -318,3 +318,6 @@ Underline	Linea subducta
 ! connect, connection, sign in	coniungere, coniunctio, nomen profiteri
 ! download, upload	depromere, deponere
 ! error message with a reason	what failed: {0} (colon, then the argument)
+! Thematic break / control characters	divisio scaenae / litterae moderantes
+! gender of EPUB, PDF, BookProof	neuter (hoc EPUB, totum EPUB)
+! Original OCR	OCR exemplaris

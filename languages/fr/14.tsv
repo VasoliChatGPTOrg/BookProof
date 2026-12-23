@@ -60,12 +60,12 @@
 3960	Unité de texte
 3961	Confirmer la modification
 3962	Modifier manuellement
-3963	Passer la modification
+3963	Ignorer la modification
 3964	Marquer comme non résolue
 3965	Modifications sélectionnées
 3966	Examiner les modifications sélectionnées
 3967	Rapport d’examen de la comparaison
-3968	Modification {0} passée ; elle reste non examinée et les livres sont inchangés.
+3968	Modification {0} ignorée ; elle reste non examinée et les livres sont inchangés.
 3969	La modification sélectionnée n’a aucune décision à effacer.
 3970	La modification {0} est de nouveau non résolue ; les livres conservent toutes les modifications apportées.
 3971	Sélectionnez une ou plusieurs modifications dans la liste ; Ctrl ou Maj étend la sélection.
@@ -116,7 +116,7 @@
 4016	Langue du livre
 4017	Couverture
 4018	Identifiants
-4019	Paquet
+4019	Package
 4020	EPUB 3
 4021	EPUB 2
 4022	JSON
