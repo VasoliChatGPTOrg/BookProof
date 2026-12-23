@@ -11,4 +11,8 @@ await ReadingContractSuite.FollowPageAsync();
 
 await ReadingContractSuite.CheckOutput();
 
+await ReadingContractSuite.CheckNativeLibraries();
+
+await ReadingContractSuite.CheckFonts();
+
 await ReadingContractSuite.CheckTranslations();

@@ -24,6 +24,15 @@ public sealed class ReadingContractTests
     [ Fact( DisplayName = "The reader output omits authoring, review, print and PDF implementations" ) ]
     public Task CheckOutput() => ReadingContractSuite.CheckOutput();
 
+    // #672 ("Prove EPUB-only Reader contains no unused editor/print/PDF native payload"). The check of the assemblies names what must be absent. This one
+    // names what may be present, so a native library that a new dependency brings along cannot pass unnoticed.
+    [ Fact( DisplayName = "The reader output delivers no native library beside the runtime and the ones that shape and draw text" ) ]
+    public Task CheckNativeLibraries() => ReadingContractSuite.CheckNativeLibraries();
+
+    // #672 ("native/runtime asset closure and localization/fonts/licenses"). The fonts are resources of BookProof.UI and have to survive trimming.
+    [ Fact( DisplayName = "The reader opens each bundled font from its own resources" ) ]
+    public Task CheckFonts() => ReadingContractSuite.CheckFonts();
+
     // #672 and #521. Loading the actual satellite assemblies must work after trimming, with no Full application catalog.
     [ Fact( DisplayName = "Reading and shared controls keep both Serbian scripts" ) ]
     public Task CheckTranslations() => ReadingContractSuite.CheckTranslations();
