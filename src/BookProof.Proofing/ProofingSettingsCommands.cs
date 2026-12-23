@@ -15,18 +15,18 @@ public sealed record ProofingEditors(
 
 public sealed class ProofingSettingsCommands( Func<ProofingSession?> current, Func<bool> writing, Func<string?> selectionUnavailable, Func<string, string> text )
 {
-    public const string Options = "proof-options";
-    public const string Live = "proof-live";
-    public const string Rules = "proof-rules";
-    public const string Replacements = "autocorrect-list";
-    public const string Autocorrect = "autocorrect-options";
-    public const string Languages = "manage-languages";
-    public const string Dictionaries = "manage-dictionaries";
-    public const string Import = "import-dictionary";
-    public const string Export = "export-dictionary";
-    public const string ProjectWord = "add-project-word";
+    private const string Options = "proof-options";
+    private const string Live = "proof-live";
+    private const string Rules = "proof-rules";
+    private const string Replacements = "autocorrect-list";
+    private const string Autocorrect = "autocorrect-options";
+    private const string Languages = "manage-languages";
+    private const string Dictionaries = "manage-dictionaries";
+    private const string Import = "import-dictionary";
+    private const string Export = "export-dictionary";
+    private const string ProjectWord = "add-project-word";
     public const string PersonalWord = "add-personal-word";
-    public const string Ignores = "manage-ignore";
+    private const string Ignores = "manage-ignore";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Preferences { get; } = [
         ( Options, "RibbonProofingOptions", "settings" ),

@@ -18,6 +18,8 @@ public sealed partial class PreparationSuite
         var source = HtmlChapter( MoveChapter );
         var preview = HtmlMovePipeline.Preview( new( "Notes into the section", "aside p", "section#s1", HtmlMovePosition.LastChild ), [ new( "a.xhtml", source ) ], ct: TestContext.Current.CancellationToken );
         var finding = preview.Findings.Single();
+        Assert.Equal( HtmlMovePosition.LastChild, finding.Position );
+        Assert.Equal( "<p id='a'>Alpha</p><p id='b'>Beta <a href='#t'>back</a></p>", finding.MovedMarkup );
         var after = preview.Changes.Single().After;
         Assert.True( preview.CanApply && finding is { Refusal: HtmlMoveRefusal.None, Destination: "section#s1" } && finding.Moved.SequenceEqual( [ "p#a", "p#b" ] ) && finding.MovedIds.SequenceEqual( [ "a", "b" ] ),
             "The finding does not name the moved elements, their ids and the destination" );
