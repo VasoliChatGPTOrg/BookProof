@@ -27,6 +27,9 @@ public sealed partial class ReferenceSuite
         /// <summary>What happens in the workspace while a command waits for it to refresh, to read the scan or to show a page.</summary>
         public Action? Meanwhile { get; set; }
 
+        /// <summary>What the workspace shows again after a command, as the window refreshes its panes (#467).</summary>
+        public Action? ContentChanged { get; set; }
+
         /// <summary>The selection of the workspace as Code or Design gives it to a command.</summary>
         public SelectedContent? Selected { get; set; }
 
@@ -111,7 +114,11 @@ public sealed partial class ReferenceSuite
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => location.SourceOffset ?? 0;
 
-        public void UpdateContentCommands() => _log.Add( "commands" );
+        public void UpdateContentCommands()
+        {
+            _log.Add( "commands" );
+            ContentChanged?.Invoke();
+        }
 
         public void UpdateDocumentStatus() => _log.Add( "document" );
 
@@ -148,6 +155,9 @@ public sealed partial class ReferenceSuite
     {
         public static ScriptedDialogs None { get; } = new( shown => throw new CheckFailedException( "An unexpected dialog showed " + shown ) );
 
+        /// <summary>The record that the last new citation was asked to cite from the start (#467).</summary>
+        public string? Preset { get; private set; }
+
         public string Title( string key ) => key;
 
         public Task<T> ShowAsync<T>( object owner, DialogView view ) => Answer<T>( view );
@@ -166,7 +176,11 @@ public sealed partial class ReferenceSuite
         public Task<BibliographySettings?> BibliographySettingsAsync( object owner, BibliographySettings saved, CitationStyleResolution style, ImmutableArray<BibliographicItem> records ) =>
             Answer<BibliographySettings?>( saved );
 
-        public Task<CitationInsertChoice?> CitationInsertAsync( object owner, CitationInsertionContext context ) => Answer<CitationInsertChoice?>( context );
+        public Task<CitationInsertChoice?> CitationInsertAsync( object owner, CitationInsertionContext context, string? source )
+        {
+            Preset = source;
+            return Answer<CitationInsertChoice?>( context );
+        }
 
         public Task<CitationItem[]?> CitationLinkAsync( object owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records ) => Answer<CitationItem[]?>( target );
 
@@ -174,8 +188,6 @@ public sealed partial class ReferenceSuite
 
         public Task<CitationUnlinkScope?> UnlinkCitationsAsync( object owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial ) =>
             Answer<CitationUnlinkScope?>( scopes );
-
-        public Task<ReferenceLocation?> ReferenceUsageAsync( object owner, ReferenceUsage usage ) => Answer<ReferenceLocation?>( usage );
 
         public Task<Guid?> SourceCoordinatesAsync( object owner, SourceCoordinateWorkbench workbench ) => Answer<Guid?>( workbench );
 

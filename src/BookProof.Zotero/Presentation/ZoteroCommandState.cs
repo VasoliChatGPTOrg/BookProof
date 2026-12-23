@@ -9,7 +9,7 @@ public sealed record ZoteroActions( Func<Task> Browse, Func<Task> UpdateRecords,
 /// </summary>
 public sealed class ZoteroCommandState( ReferenceProviders providers, bool isBrowser )
 {
-    private const string Library = "citation-library";
+    public const string Library = "citation-library";
     public const string UpdateRecords = "zotero-update-records";
     private const string Desktop = "zotero-connect";
     public const string ConnectWeb = "zotero-web-connect";

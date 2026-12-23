@@ -27,6 +27,37 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-22 — the sources and the index of a book are docked panes, and a workspace opens with its own panes (#467, #421)
+
+- **Assignment.** Claimed on #675 (7966049654). The usage model, the search and the exact anchor of a cited place were on main (8c60a4f4, 6abbf4b1,
+  aaccee77, e480dd6f). They were shown in a modal dialog over one reading of the book, and the marked terms of the index had no list at all.
+- **Panes of a workspace.** `WorkspaceDescriptor.Panes` names the panes a workspace opens with, the last one in front, as in the approved V17
+  mock-up. They are a part of the default layout: the first visit and a reset show them, and every other visit restores what the reader left.
+  They are IDs because a layout package knows no feature package. An edition without the module leaves the pane out, and the registry refuses an
+  ID that names no pane. The panes are only offered, so a window without room for them, such as a phone, keeps the text.
+- **One base for the panes.** `DockedPane` in BookProof.UI owns what the panes of #599 and #467 share: it reads only while the pane is shown and
+  only a source that has changed, leaves an unchanged list alone and starts commands by their ID.
+- **Sources.** `module-sources` lists the records of the project's own library, the places that cite the chosen one with their locators, places
+  that were lost, and the generated bibliography. The search stands ready before the library is read. A caret that enters a citation in Code or
+  Design chooses its record and place, and the reader's own choice stays while the caret stays there.
+- **Commands with an argument.** `add-citation:<record>`, `edit-citation:<citation>`, `unlink-citations:<citation>` and `reference-usage:<place>`
+  name their object, so they work away from the caret. Each change is one undoable step, and an unlinked citation keeps its text.
+- **Index.** `module-index` lists the marked terms with their places and the words around them. A place opens where the draft has its mark now. A
+  draft without the mark, or one that is not well-formed, is said so and nothing opens at a wrong place.
+- **Drafts.** Both panes show the committed revision, because the citation and index commands change that one. The Sources pane says when a draft
+  is not included.
+- **Found by the checks.** The search could not take the focus when a library was imported while the pane was hidden. The editor view belongs to
+  the document, so a place opens in Code or Design as its own document is shown.
+- *Test changes (traceability).* The checks of 8c60a4f4, 6abbf4b1 and aaccee77 keep their assertions. They read the lists of the pane and press
+  its buttons where they answered the dialog, because #467 asks for a docked layout.
+- **Checks, all local.** Release build of the solution with 0 messages; GUI suite 875 of 885 with 10 skipped (Kant corpus); 17 of 17
+  approved pictures; single view 29 of 29; the editions without Publishing, Lexicon, References and Zotero; References 243, Formatting 119 and
+  RichContent 51; all 69 module suites and contracts of the stack (2,851 cases), where `MainPushAndExplicitDispatchEnableIntegration` also fails on
+  main (reported on #675 in 7969209873); InspectCode on the 63 changed files and solution-wide analysis of the nine projects with 0 findings.
+- **Open.** A person approves the look of the two panes (`sources-*` and `index-*` in light, dark, graphite and warmlight). The ribbon has no button for
+  the Sources pane, because the approved picture of the References ribbon has none. It opens with the workspace, from the command search
+  (*Used sources*) and from its panel switch.
+
 ## 2026-12-22 — the classes of a book are a docked pane that follows the drafts (#599)
 
 - **Assignment.** Claimed on #675 (7963289203), follow-up to #466. The places of nested rules and the drafts of the class list were on main

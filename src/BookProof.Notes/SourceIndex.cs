@@ -138,5 +138,7 @@ public static partial class SourceIndex
     private static string Locator( string href, int number ) =>
         $"<a {EpubNamespace} epub:type=\"{LocatorType}\" href=\"{SecurityElement.Escape( href )}\">{number.ToString( CultureInfo.InvariantCulture )}</a>";
 
-    private static string Clean( string text ) => string.Join( ' ', WebUtility.HtmlDecode( Tags().Replace( text, "" ) ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
+    private static string Clean( string text ) => string.Join( ' ', Words( text ) );
+
+    private static string[] Words( string text ) => WebUtility.HtmlDecode( Tags().Replace( text, "" ) ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries );
 }

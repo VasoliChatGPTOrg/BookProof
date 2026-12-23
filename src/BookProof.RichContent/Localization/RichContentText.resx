@@ -264,6 +264,30 @@
   <data name="IndexPreviewLine" xml:space="preserve">
     <value>{0}  ({1})</value>
   </data>
+  <data name="IndexGoTo" xml:space="preserve">
+    <value>Go to place</value>
+  </data>
+  <data name="IndexNoPlaces" xml:space="preserve">
+    <value>This entry points to no marked place. It is kept as it is written.</value>
+  </data>
+  <data name="IndexPane" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="IndexPlaceMissing" xml:space="preserve">
+    <value>This place cannot be found in the current draft of {0}. Correct or apply the draft.</value>
+  </data>
+  <data name="IndexPlaces" xml:space="preserve">
+    <value>Marked places</value>
+  </data>
+  <data name="IndexReading" xml:space="preserve">
+    <value>Reading the index…</value>
+  </data>
+  <data name="IndexSummary" xml:space="preserve">
+    <value>The index in {1} is up to date and holds {0} entries.</value>
+  </data>
+  <data name="IndexTerms" xml:space="preserve">
+    <value>Index entries</value>
+  </data>
   <data name="NoIndexTerms" xml:space="preserve">
     <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
   </data>

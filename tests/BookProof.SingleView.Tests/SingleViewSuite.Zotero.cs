@@ -12,6 +12,7 @@ using Vipl.BookProof.Core;
 #if !BOOKPROOF_WITHOUT_REFERENCES
 using Vipl.BookProof.References;
 #endif
+using Vipl.BookProof.Shell.Localization;
 
 namespace Vipl.BookProof.SingleView.Tests;
 
@@ -113,6 +114,9 @@ internal sealed partial class SingleViewSuite
             Wait( () => workspace );
             workspace.GetAwaiter().GetResult();
             Settle( view );
+
+            // #467. The workspace opens with its own panes. An edition leaves out the pane of a module that it does not have.
+            Assert.Equal( UiText.Format( ShellText.WorkspaceOpened, UiText.WorkspaceReferencesTitle ), studio.GlobalStatus.Text );
             verify( studio );
         }
         finally

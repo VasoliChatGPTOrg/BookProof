@@ -442,7 +442,7 @@
     <value>Inserted the citation “{0}” in {1}.</value>
   </data>
   <data name="ReferenceUsageHelp" xml:space="preserve">
-    <value>Lists the records of this project's own library and every place of the revision that cites them. Nothing is read from an online library and nothing is changed.</value>
+    <value>The records of this project's own library. Nothing is read from an online library. A double click goes to the place that cites the record.</value>
   </data>
   <data name="ReferenceUsageSummary" xml:space="preserve">
     <value>Records: {0} · cited: {1} · not cited: {2} · citations: {3} · places not found: {4}</value>
@@ -452,12 +452,6 @@
   </data>
   <data name="ReferenceUsageLocations" xml:space="preserve">
     <value>Places that cite the source</value>
-  </data>
-  <data name="ReferenceUsageSourceRow" xml:space="preserve">
-    <value>{0} · citations: {1}</value>
-  </data>
-  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
-    <value>{0} · not cited</value>
   </data>
   <data name="ReferenceUsageLocationRow" xml:space="preserve">
     <value>{0}. {1} — “{2}”</value>
@@ -494,6 +488,45 @@
   </data>
   <data name="ReferenceUsageOrigin" xml:space="preserve">
     <value>From {0}, library {1}</value>
+  </data>
+  <data name="ReferenceUsageCitations" xml:space="preserve">
+    <value>Citations: {0}</value>
+  </data>
+  <data name="ReferenceUsageNotCited" xml:space="preserve">
+    <value>Not cited</value>
+  </data>
+  <data name="ReferenceUsageReading" xml:space="preserve">
+    <value>Reading the sources of the project…</value>
+  </data>
+  <data name="ReferenceUsageNoMatch" xml:space="preserve">
+    <value>No source matches the search.</value>
+  </data>
+  <data name="ReferenceUsageCite" xml:space="preserve">
+    <value>Cite this source…</value>
+  </data>
+  <data name="ReferenceUsageEdit" xml:space="preserve">
+    <value>Edit citation…</value>
+  </data>
+  <data name="ReferenceUsageUnlink" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="ReferenceUsageUnlinkHelp" xml:space="preserve">
+    <value>Removes the link between the citation and its source. The text of the book stays the same.</value>
+  </data>
+  <data name="ReferenceUsageBibliography" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="ReferenceUsageBibliographyIn" xml:space="preserve">
+    <value>The generated bibliography is in {0}.</value>
+  </data>
+  <data name="ReferenceUsageNoBibliography" xml:space="preserve">
+    <value>The book has no generated bibliography.</value>
+  </data>
+  <data name="ReferenceUsageGoToBibliography" xml:space="preserve">
+    <value>Go to bibliography</value>
+  </data>
+  <data name="ReferenceUsageBibliographyOpened" xml:space="preserve">
+    <value>Opened the bibliography in {0}.</value>
   </data>
   <data name="SourceCoordinatesHelp" xml:space="preserve">
     <value>Capture reference markers from the scan's text layer, compare each with its scan page, then verify or correct it. Observed and inferred labels stay unconfirmed until you verify them; the scan itself is only read.</value>
