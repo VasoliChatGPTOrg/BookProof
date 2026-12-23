@@ -287,7 +287,7 @@ public sealed class WorkspaceDesignerDialog : DialogView
         var query = _search.Text?.Trim() ?? "";
         _catalog.ItemsSource = _request.Catalog
             .Where( definition => query.Length == 0 || definition.Title.Contains( query, StringComparison.CurrentCultureIgnoreCase ) || definition.Id.Contains( query, StringComparison.OrdinalIgnoreCase ) )
-            .OrderBy( definition => definition.Title, StringComparer.CurrentCultureIgnoreCase )
+            .OrderBy( definition => definition.Title, InterfaceOrder.Captions )
             .Select( definition => new DialogOption<string>( definition.Id, ControlsText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) ) )
             .ToArray();
     }

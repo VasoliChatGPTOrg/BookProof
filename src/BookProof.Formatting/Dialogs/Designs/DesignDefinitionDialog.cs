@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Formatting;
@@ -108,7 +109,7 @@ public sealed class DesignDefinitionDialog : DialogView
     {
         var styles = theme.Styles
             .OrderBy( Order )
-            .ThenBy( style => Order( style ) == 1 ? style.Tag : style.ToString(), StringComparer.CurrentCulture )
+            .ThenBy( style => Order( style ) == 1 ? style.Tag : style.ToString(), InterfaceOrder.Captions )
             .Select( style => new Role( style.Id, style.ToString(), TextFields ) );
 
         // The page is not a style of its own: its paper and side margins live in the body style.

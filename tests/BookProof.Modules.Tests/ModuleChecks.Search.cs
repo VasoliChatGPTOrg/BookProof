@@ -1,3 +1,4 @@
+using System.Globalization;
 using Xunit;
 
 namespace Vipl.BookProof.Modules.Tests;
@@ -73,5 +74,29 @@ public sealed partial class ModuleChecks
     {
         Listing item = new( "fixture-action", new string( 'x', 8192 ) + " Find me!", "Tools" );
         Assert.True( CommandSearch.Find( "findmefixture", new[] { item } ).Single() == item );
+    }
+
+    // #521: "sorting where applicable". The palette ordered captions by character code, which put Čisto and Štampaj after Z.
+    // The order is that of the interface language, also when the system's formats are those of another one.
+    [ Theory( DisplayName = "Commands without a better match stand in the alphabetical order of the interface language" ) ]
+    [ InlineData( "sr-Latn-RS", "Citat Čisto Ćirilica Dodaj Džep Đak Luk Ljestvica Nula Njegov Slika Štampaj Zatvori Žig" ) ]
+    [ InlineData( "sr-Cyrl-RS", "Дугме Ђак Језик Лук Љествица Нула Његов Ћирилица Уреди Џеп Штампај" ) ]
+    [ InlineData( "sv", "Avsluta Visa Zooma Ångra Ändra Öppna" ) ]
+    [ InlineData( "de", "Ändern Anzeigen Beenden Öffnen Ordnen Überblick Verlauf" ) ]
+    public void OrdersCaptionsByInterfaceLanguage( string language, string captions )
+    {
+        var ( previous, formats ) = ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture );
+        try
+        {
+            ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture ) = ( CultureInfo.GetCultureInfo( language ), CultureInfo.GetCultureInfo( "en-US" ) );
+            var expected = captions.Split( ' ' );
+            var commands = expected.Reverse().Select( title => new Listing( title, title, "X" ) ).ToArray();
+            Assert.Equal( expected, CommandSearch.Find( "", commands ).Select( command => command.Title ) );
+            Assert.Equal( expected, expected.Reverse().Order( InterfaceOrder.Captions ) );
+        }
+        finally
+        {
+            ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture ) = ( previous, formats );
+        }
     }
 }
