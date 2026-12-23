@@ -66,7 +66,7 @@ public partial class App
 
     /// <summary>The control that has the keyboard in a floating window, or gets it back there from a dialog that has just closed.</summary>
     internal static Control? KeyboardBeside( Window owner ) =>
-        owner.OwnedWindows.FirstOrDefault( window => window.IsKeyboardFocusWithin )?.FocusManager?.GetFocusedElement() as Control ??
+        owner.OwnedWindows.FirstOrDefault( window => window.IsKeyboardFocusWithin )?.FocusManager.GetFocusedElement() as Control ??
         owner.GetValue( KeyboardReturnProperty );
 
     /// <summary>

@@ -84,6 +84,7 @@ public sealed class InspectorPanel : IParagraphFields
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
+            FlowDirection = FlowDirection.LeftToRight,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.InspectorCssPreview }
         } );

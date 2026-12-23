@@ -70,6 +70,7 @@ public sealed partial class DocumentPreview
         }
         return new ScrollViewer
         {
+            FlowDirection = FlowDirection.LeftToRight,
             Content = new Border
             {
                 Classes = { StudioClasses.Paper, StudioClasses.PreviewPaper },
@@ -109,6 +110,7 @@ public sealed partial class DocumentPreview
         AcceptsReturn = true,
         AcceptsTab = true,
         FontFamily = Mono,
+        FlowDirection = FlowDirection.LeftToRight,
         Classes = { StudioClasses.PreviewCode },
         TextWrapping = TextWrapping.NoWrap
     };

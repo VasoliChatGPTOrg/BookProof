@@ -1,3 +1,5 @@
+using System.Globalization;
+using Vipl.BookProof.Shell.Status;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.GestureRecognizers;
@@ -211,26 +213,135 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
-    internal void PhoneStatus()
+    /// <summary>Opens the dialog of each command and checks that it stands in the view, that a finger can press its controls and that they have names.</summary>
+    internal void DialogTargets( string[] commands, int width, int height )
     {
-        TouchTest( 390,
+        TouchTest( width,
+            height,
+            true,
+            ( view, _, studio ) =>
+    {
+        foreach ( var command in commands )
+        {
+            var running = studio.ExecuteAsync( command );
+            WaitForState( () => Asked() is not null, () => command + " opens no dialog: " + studio.GlobalStatus.Text );
+            Settle( view );
+            var dialog = Asked()!;
+            Assert.True( new Rect( 0, 0, width, height ).Contains( OnScreen( dialog ) ), command + " leaves the view: " + OnScreen( dialog ) );
+            CheckTargets( dialog );
+            Assert.True( GuiCaptureReport.Faults( view ).All( fault => !fault.Contains( "unnamed", StringComparison.Ordinal ) ), command + " shows a control without a name" );
+            report?.Add( view, $"single-view-dialog-{command}-{width}", "single-view", "light" );
+            dialog.Close();
+            Wait( () => running );
+            Settle( view );
+        }
+
+        return;
+
+        Vipl.BookProof.App.Window? Asked() => view.GetVisualDescendants().OfType<Vipl.BookProof.App.Window>().SingleOrDefault( window => window.IsModal );
+    } );
+    }
+
+    /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
+    internal void PurposeWorkspace( string workspace, string[] panes, int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, host, studio ) =>
+    {
+        Open( "layout-reset" );
+        Open( "workspace-" + workspace );
+        CheckTouchLayout( view, host, studio, width, height, true );
+        report?.Add( view, $"single-view-{workspace}-{width}", "single-view", "light" );
+        foreach ( var pane in panes )
+        {
+            if ( !Shown( pane ) )
+            {
+                Open( "toggle-panel:" + pane );
+            }
+
+            Assert.True( Shown( pane ), pane + " is not shown: " + studio.GlobalStatus.Text );
+            CheckTouchLayout( view, host, studio, width, height, true );
+            report?.Add( view, $"single-view-{workspace}-{pane}-{width}", "single-view", "light" );
+        }
+
+        return;
+
+        void Open( string command )
+        {
+            Wait( () => studio.ExecuteAsync( command ) );
+            var idle = studio.WhenIdleAsync();
+            Wait( () => idle );
+            Settle( view );
+        }
+
+        bool Shown( string pane ) => studio.ToolDock!.IsSelected( pane ) &&
+            ( studio.ToolDock.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost.IsVisible : studio.InspectorHost.IsVisible );
+    } );
+    }
+
+    /// <summary>Opens each tab that a workspace places in its header and checks the last command of the header, in the current language.</summary>
+    internal void PhoneTabCaptions( int width )
+    {
+        TouchTest( width,
             844,
             true,
             ( view, _, studio ) =>
     {
+        HashSet<string> captions = [];
+        foreach ( var workspace in Enum.GetValues<WorkspaceKind>().Where( kind => kind != WorkspaceKind.Compare ) )
+        {
+            Wait( () => studio.ExecuteAsync( "workspace-" + workspace.ToString().ToLowerInvariant() ) );
+            foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab ).ToArray() )
+            {
+                studio.Ribbon.SelectedItem = tab;
+                Settle( view );
+                // The header hides a tab that the workspace does not offer.
+                if ( !tab.IsVisible )
+                    continue;
+                captions.Add( ( string ) tab.Header! );
+                var collapse = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => Avalonia.Automation.AutomationProperties.GetName( button ) == ShellText.CollapseRibbon );
+                var right = collapse.TranslatePoint( new( collapse.Bounds.Width, 0 ), view )!.Value.X;
+                Assert.True( tab.Bounds.Width > 0 && right <= width + TargetTolerance, $"{workspace}: the tab {tab.Header} pushes the last command to {right} of {width} DIP" );
+            }
+        }
+
+        Assert.True( captions.Count >= 12, "Only these tabs were tried: " + string.Join( ", ", captions ) );
+    } );
+    }
+
+    internal void PhoneStatus( int width )
+    {
+        TouchTest( width,
+            844,
+            true,
+            ( view, _, studio ) =>
+    {
+        // A workspace that opens over the text shows the reading position as well.
+        Wait( () => studio.ExecuteAsync( "workspace-styles" ) );
+        WaitForState( () => studio.PositionStatus is { IsEffectivelyVisible: true, Text.Length: > 0 }, () => "The status bar has no reading position" );
+        Settle( view );
         var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( StudioClasses.Status ) );
-        var texts = status.GetVisualDescendants()
-            .OfType<TextBlock>()
-            .Where( text => text is { IsEffectivelyVisible: true, Text.Length: > 0, Bounds: { Width: > 0, Height: > 0 } } )
-            .Select( text => ( text.Text, Bounds: new Rect( text.TranslatePoint( default, view )!.Value, text.Bounds.Size ) ) )
-            .ToArray();
-        var overlaps = texts.SelectMany( ( first, index ) => texts
-            .Skip( index + 1 )
-            .Where( second => first.Bounds.Intersect( second.Bounds ) is { Width: > TargetTolerance, Height: > TargetTolerance } )
-            .Select( second => first.Text + " / " + second.Text ) )
-            .ToArray();
-        Assert.True( overlaps.Length == 0, "Status texts overlap: " + string.Join( "; ", overlaps ) );
-        Assert.True( texts.All( text => text.Bounds.Right <= 390 + TargetTolerance ), "A status text runs past the phone's edge" );
+        StatusTexts.Check( view, status, "At rest", ( TextBlock ) studio.ValidationStatus.Content! );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}", "single-view", "light" );
+        using var work = studio.Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, () =>
+        {
+        } );
+        Settle( view );
+        StatusTexts.Check( view,
+            status,
+            "With running work",
+            ( TextBlock ) studio.ValidationStatus.Content!,
+            ( TextBlock ) studio.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "StudioWorkCancel" ).Content! );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-work", "single-view", "light" );
+        // A comparison adds the reviewed count, which a sweep of all commands found past the edge at 390 DIP.
+        Wait( () => studio.ExecuteAsync( "two-way" ) );
+        var reviewed = studio.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Name == "StudioStatusReviewed" );
+        WaitForState( () => reviewed is { IsVisible: true, Text.Length: > 0 }, () => "The comparison shows no reviewed count" );
+        Settle( view );
+        StatusTexts.Check( view, status, "In a comparison", ( TextBlock ) studio.ValidationStatus.Content!, reviewed );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-compare", "single-view", "light" );
     } );
     }
 
@@ -302,14 +413,20 @@ internal sealed partial class SingleViewSuite
     /// <summary>Waits until the active document has taken the zoom of the status slider, which applies it in the background.</summary>
     private static void WaitForActiveZoom( Avalonia.Controls.Window view, StudioWindow studio )
     {
+        WaitForState( () => Math.Abs( studio.State.ViewFor( studio.State.ActiveSide, studio.State.ActivePath! ).Zoom * DocumentViewState.PercentScale - studio.ZoomSlider.Value ) < 1,
+            () => "The active document did not take the zoom " + studio.ZoomSlider.Value + "%" );
+        Settle( view );
+    }
+
+    private static void WaitForState( Func<bool> reached, Func<string> missing )
+    {
         var deadline = DateTime.UtcNow.AddSeconds( 30 );
-        while ( Math.Abs( studio.State.ViewFor( studio.State.ActiveSide, studio.State.ActivePath! ).Zoom * DocumentViewState.PercentScale - studio.ZoomSlider.Value ) >= 1 )
+        while ( !reached() )
         {
-            Assert.True( DateTime.UtcNow < deadline, "The active document did not take the zoom " + studio.ZoomSlider.Value + "%" );
+            Assert.True( DateTime.UtcNow < deadline, missing() );
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );
         }
-        Settle( view );
     }
 
     private static void CheckTouchScrolling( Control surface )

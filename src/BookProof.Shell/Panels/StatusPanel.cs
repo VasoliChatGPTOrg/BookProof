@@ -13,10 +13,9 @@ public sealed class StatusPanel
     private readonly SuppressionScope _updatingZoom = new();
 
     public Grid Root { get; }
-    private Grid Messages { get; }
-    private Grid Document { get; }
-    private StackPanel Work { get; }
-    private StackPanel Zoom { get; }
+
+    private readonly StatusLayout _layout;
+
     public Button ValidationStatus { get; }
     public TextBlock SaveState { get; }
     public Button Drafts { get; }
@@ -37,8 +36,6 @@ public sealed class StatusPanel
     {
         Root = new Grid
         {
-            ColumnDefinitions = new( "3*,2*,Auto" ),
-            RowDefinitions = new( "Auto,Auto,Auto,Auto" ),
             Classes = { StudioClasses.Status }
         };
         GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( ShellText.LocalProcessing, StudioClasses.Muted ) );
@@ -54,40 +51,33 @@ public sealed class StatusPanel
         Issues = RegisterControl( names, "StudioStatusIssues", Segment( StudioClasses.StatusIssues ) );
         ShowDrafts( 0 );
         ShowIssues( 0 );
-        // Save state, drafts, issues and validation are separate segments; the transient message takes the rest.
-        var messages = Messages = new Grid
+        // Save state, drafts, issues and validation are separate segments, which take a second line on a small phone (#573).
+        var segments = new WrapPanel
         {
-            ColumnDefinitions = new( "Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ),
-            Classes = { StudioClasses.StatusMessages }
+            Classes = { StudioClasses.StatusMessages },
+            Children =
+            {
+                SaveState, Separator(), Drafts, Separator(), Issues, Separator(), ValidationStatus
+            }
         };
-        Control[] segments = [ SaveState, Drafts, Issues, ValidationStatus ];
-        for ( var index = 0; index < segments.Length; index ++ )
-        {
-            Place( messages, segments[ index ], 0, index * 2 );
-            Place( messages, Separator(), 0, index * 2 + 1 );
-        }
-
-        var transient = new Grid
+        var fields = new Grid
         {
             Classes = { StudioClasses.StatusMessages }
         };
-        foreach ( var control in CreateFields( StatusPosition.BeforeMessage ) )
+        foreach ( var field in CreateFields( StatusPosition.BeforeMessage ).Prepend( Separator() ) )
         {
-            Place( transient, control, 0, transient.ColumnDefinitions.Count );
-            transient.ColumnDefinitions.Add( new( GridLength.Auto ) );
+            Place( fields, field, 0, fields.ColumnDefinitions.Count );
+            fields.ColumnDefinitions.Add( new( GridLength.Auto ) );
         }
-        var messageColumn = transient.ColumnDefinitions.Count;
-        transient.ColumnDefinitions.Add( new( GridLength.Star ) );
-        Place( transient, GlobalStatus, 0, messageColumn );
-        Place( transient, announcer, 0, messageColumn );
-        Place( messages, transient, 0, segments.Length * 2 );
-        Root.Children.Add( messages );
+        var message = new Grid
+        {
+            Children = { GlobalStatus, announcer }
+        };
         DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( "", StudioClasses.Muted ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", StudioClasses.Muted ) );
         SourcePositionStatus.IsVisible = false;
         SourcePositionStatus.Classes.Add( StudioClasses.SourcePosition );
-        Place( Root, Document = BuildDocument( views ), 0, 1 );
         ZoomLabel = RegisterControl( names, "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = RegisterControl( names,
             "StudioZoom",
@@ -112,16 +102,24 @@ public sealed class StatusPanel
         var localProcessing = RegisterControl( names, "StudioLocalProcessing", Text( ShellText.LocalProcessing, StudioClasses.Muted ) );
         AutomationProperties.SetName( localProcessing, ShellText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
-        Place( Root,
-            Work = Row( [ WorkIndicator.Create( names, work, message => GlobalStatus.Text = message ),
-                localProcessing,
-                Separator(),
-                .. CreateFields( StatusPosition.BeforePosition ),
-                PositionStatus,
-                Separator(),
-                Zoom = Row( ZoomStep( "zoom-out", ShellText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", ShellText.ZoomIn, 1 ), ZoomLabel ) ] ),
-            0,
-            2 );
+        localProcessing.TextTrimming = TextTrimming.CharacterEllipsis;
+        var closing = Separator();
+        DockPanel.SetDock( closing, Dock.Right );
+        // The position is last, so it takes the rest of the line and trims there.
+        var reading = new DockPanel
+        {
+            Classes = { StudioClasses.StatusMessages }
+        };
+        reading.Children.AddRange( [ Separator(), closing, .. CreateFields( StatusPosition.BeforePosition ), PositionStatus ] );
+        _layout = new( new( segments,
+            fields,
+            message,
+            BuildDocument( views ),
+            WorkIndicator.Create( names, work, text => GlobalStatus.Text = text ),
+            localProcessing,
+            reading,
+            Row( ZoomStep( "zoom-out", ShellText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", ShellText.ZoomIn, 1 ), ZoomLabel ) ) );
+        Root.Children.Add( _layout );
         return;
 
         IEnumerable<Control> CreateFields( StatusPosition position )
@@ -129,6 +127,7 @@ public sealed class StatusPanel
             foreach ( var entry in contributions.Entries.Where( entry => entry.Position == position ) )
             {
                 var label = RegisterControl( names, entry.Id, Text( "", entry.StyleClass ) );
+                label.TextTrimming = TextTrimming.CharacterEllipsis;
                 var divider = Separator();
                 label.IsVisible = divider.IsVisible = false;
                 _fields.Add( ( entry, label, divider ) );
@@ -200,35 +199,8 @@ public sealed class StatusPanel
         return button;
     }
 
-    /// <summary>
-    /// Gives document context its own row when the full status no longer fits on one row. Below the stacked width the
-    /// messages, the document context, the work state and the zoom each take a full row, so that no segment overlaps
-    /// another (#573).
-    /// </summary>
-    public void Arrange( double width )
-    {
-        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth", Root );
-        var stacked = width < StudioLayout.Number( "Status.StackedBelow", Root );
-        Grid.SetRow( Document, oneRow ? 0 : 1 );
-        Grid.SetColumn( Document, oneRow ? 1 : 0 );
-        Grid.SetColumnSpan( Document, oneRow ? 1 : 3 );
-        Grid.SetColumnSpan( Messages, stacked ? 3 : oneRow ? 1 : 2 );
-        Grid.SetRow( Work, stacked ? 2 : 0 );
-        Grid.SetColumn( Work, stacked ? 0 : 2 );
-        Grid.SetColumnSpan( Work, stacked ? 3 : 1 );
-        if ( stacked == Zoom.Parent is Grid )
-            return;
-        ( ( Panel ) Zoom.Parent! ).Children.Remove( Zoom );
-        if ( stacked )
-        {
-            Place( Root, Zoom, 3 );
-            Grid.SetColumnSpan( Zoom, 3 );
-        }
-        else
-        {
-            Work.Children.Add( Zoom );
-        }
-    }
+    /// <summary>Chooses the rows of the bar for the width of the window (#573).</summary>
+    public void Arrange( double width ) => _layout.WindowWidth = width;
 
     private Grid BuildDocument( Control views )
     {

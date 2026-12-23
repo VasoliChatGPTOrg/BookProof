@@ -66,6 +66,25 @@ public sealed partial class ProjectSuite
             "Invalid or missing print preview widths did not fall back to an even split" );
     }
 
+    // Issue #688, from #591 ("The pane widths are not part of the layout presets"): an Edit layout keeps the widths of the Revision and the print
+    // preview, invalid ones fall back to an even split, and a Compare layout or one saved before leaves the widths alone.
+    [ Fact( DisplayName = "An Edit layout keeps the widths of the print preview while Compare and older layouts leave them alone" ) ]
+    public void LayoutsKeepPrintPreviewWidths()
+    {
+        Assert.Equal( [ .25, .75 ], Kept( [ 1, 3 ], WorkspaceLayoutKind.Edit ) );
+        Assert.Equal( [ .5, .5 ], Kept( [ double.NaN, 3 ], WorkspaceLayoutKind.Edit ) );
+        Assert.Null( Kept( null, WorkspaceLayoutKind.Edit ) );
+        Assert.Null( Kept( [ 1, 3 ], WorkspaceLayoutKind.Compare ) );
+        Assert.Equal( [ .5, .5 ], WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).PrintPreviewWeights );
+        Assert.Null( WorkspaceLayouts.Default( WorkspaceLayoutKind.PdfCompare ).PrintPreviewWeights );
+        return;
+
+        static List<double>? Kept( List<double>? widths, WorkspaceLayoutKind kind ) => WorkspaceLayouts.Normalize( new()
+        {
+            PrintPreviewWeights = widths
+        }, kind ).PrintPreviewWeights;
+    }
+
     // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output"; "Preserve ... canonical
     // EPUB"): the print is made from an immutable snapshot of the Revision as it reads with its valid drafts, and
     // taking it changes neither the book, its drafts nor the history; a draft that cannot be staged is refused.

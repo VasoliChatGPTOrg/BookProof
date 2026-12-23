@@ -1,4 +1,4 @@
-
+using System.Globalization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -22,7 +22,7 @@ public sealed partial class ShellChecks
         var studio = OpenRevision( Sample( "revision.epub" ) );
         var revision = studio.Session.Project.After;
         var opening = studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( RepositoryRoot, "samples", "revision.epub" ) );
-        var work = Find<StackPanel>( studio, "StudioWork" );
+        var work = Find<DockPanel>( studio, "StudioWork" );
         Assert.True( !opening.IsCompleted && work.IsVisible && Find<TextBlock>( studio, "StudioWorkLabel" ).Text == UiText.WorkOpening, "Opening was not reported while it ran" );
         Find<Button>( studio, "StudioWorkCancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( opening );
@@ -30,6 +30,51 @@ public sealed partial class ShellChecks
         Assert.True( ReferenceEquals( revision, studio.Session.Project.After ) && !work.IsVisible && studio.GlobalStatus.Text == ShellText.RunningWorkCanceled,
             "Cancel did not stop the opening without replacing the book, or left its report" );
     }
+
+    // Issue #61 (one status bar), found in a real window of 1480 DIP while a comparison ran: the report of the work took the room of the segments, which
+    // were then drawn over the location of the document. The location gives way, the state of the drafts, the validation and Cancel stay readable.
+    [ AvaloniaTheory( DisplayName = "The texts of the status bar keep apart while work runs, in every interface language and at every width of a desktop window" ) ]
+    [ InlineData( "en" ) ]
+    [ InlineData( "sr-Latn" ) ]
+    [ InlineData( "sr-Cyrl" ) ]
+    public void StatusBarWithRunningWork( string language ) => WithInterfaceLanguageRestored( () =>
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+        var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+        Execute( studio, "mode-compare" );
+        var bar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( StudioClasses.Status ) );
+        var cancel = ( TextBlock ) Find<Button>( studio, "StudioWorkCancel" ).Content!;
+        TextBlock[] state = [ ( TextBlock ) Find<Button>( studio, "StudioStatusDrafts" ).Content!, ( TextBlock ) studio.ValidationStatus.Content! ];
+        foreach ( var width in new[]
+        {
+            1920, 1480, 1280, 1000, 900, 700
+        } )
+        {
+            ResizeStudio( studio, width );
+            StatusTexts.Check( studio, bar, $"{width} DIP at rest", state );
+            using ( studio.Work.Begin( WorkKind.Searching, UiText.WorkSearching, () =>
+            {
+            } ) )
+            {
+                using ( studio.Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, () =>
+                {
+                } ) )
+                {
+                    studio.UpdateLayout();
+                    StatusTexts.Check( studio, bar, $"{width} DIP with running work", [ .. state, cancel ] );
+                    var label = Find<TextBlock>( studio, "StudioWorkLabel" );
+                    Assert.Equal( label.TranslatePoint( default, bar )!.Value.Y + label.Bounds.Height / 2,
+                        cancel.TranslatePoint( default, bar )!.Value.Y + cancel.Bounds.Height / 2,
+                        0.6 );
+                    SaveCapture( studio, $"status-{language}-{width}.png" );
+                }
+            }
+            studio.UpdateLayout();
+        }
+
+        Assert.True( Find<TextBlock>( studio, "StudioStatusReviewed" ).IsVisible, "The comparison shows no reviewed count" );
+        studio.CloseTestSession();
+    } );
 
     // #63 with the Cancel of running work from #61 (a22efc5b2). An opened book belongs to the session before its comparison and
     // validation run. Cancel ends that wait: the page, the change list and the inputs then belong to the opened book and not to the
@@ -56,7 +101,7 @@ public sealed partial class ShellChecks
         Assert.Contains( "OCR mistake", string.Concat( RevisionDesignRuns( studio ).Select( run => run.Text ) ), StringComparison.Ordinal );
         Assert.Equal( ControlsText.Format( ReviewText.VisibleChangeCount, 0, 0, ReviewText.ComparisonStaleSuffix ), Changes() );
         Assert.Equal( UiText.RefreshCanceled, studio.GlobalStatus.Text );
-        Assert.False( Find<StackPanel>( studio, "StudioWork" ).IsVisible );
+        Assert.False( Find<Control>( studio, "StudioWork" ).IsVisible );
         Assert.Null( studio.CommandUnavailable( "open-revision" ) );
 
         gate.Blocked = false;

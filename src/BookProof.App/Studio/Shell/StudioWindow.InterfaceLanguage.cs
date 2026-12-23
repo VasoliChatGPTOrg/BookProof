@@ -14,6 +14,15 @@ public sealed partial class StudioWindow
     /// <summary>The successor's adoption of this window's workspace; tests wait for it.</summary>
     internal Task AdoptionTask { get; private set; } = Task.CompletedTask;
 
+    /// <summary>Offers every interface language this edition has text for and shows the chosen one at once (#521).</summary>
+    private async Task SelectInterfaceLanguageAsync()
+    {
+        if ( await Dialogs.InterfaceLanguageAsync( this, UiLanguage.Request ) is { } chosen )
+        {
+            ChooseInterfaceLanguage( chosen );
+        }
+    }
+
     /// <summary>
     /// Saves the interface language and shows the open workspace in it at once. A window built in the new language adopts this
     /// window's session, workspace, project path and PDF with their drafts, undo history, selections and reading positions;

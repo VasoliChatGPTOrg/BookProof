@@ -1,4 +1,5 @@
 # The Windows side of native-desktop.cjs (#63): one JSON request a line on the standard input, one JSON answer a line.
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
 using System;
@@ -69,5 +70,5 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
       $graphics.Dispose(); $picture.Dispose(); $true
     }
   }
-  [Console]::Out.WriteLine((ConvertTo-Json -InputObject $answer -Compress -Depth 4))
+  [Console]::Out.WriteLine((ConvertTo-Json -InputObject $answer -Compress -Depth 4 -EscapeHandling EscapeNonAscii))
 }

@@ -144,6 +144,9 @@ internal sealed class PrintFlow
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
+    /// <summary>The formulas of the book, whose laid-out width the engine does not report as cut off (#417).</summary>
+    internal ImmutableArray<PrintFormula> Formulas { get; private init; } = [];
+
     /// <param name="book">The snapshot of the book whose documents the flow joins.</param>
     /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
     /// <param name="additions">The front matter, notes and contents the profile adds to the flow.</param>
@@ -214,7 +217,7 @@ internal sealed class PrintFlow
                 continue;
             }
 
-            documents.Add( new( documents.Count, path, PrintSourceElements.Parse( source ) ) );
+            documents.Add( new( documents.Count, path, source, PrintSourceElements.Parse( source ) ) );
         }
         return documents;
     }
@@ -249,10 +252,11 @@ internal sealed class PrintFlow
             styles.ApplyToText( document.Dom );
             PrintHyphenationLanguages.PreserveExplicitResets( document.Dom, cancellationToken );
             head.Add( document, findings );
+            findings.AddRange( PrintUnsupportedContent.Findings( document.Dom, document.Path ) );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
             RewriteReferences( document, sectionIds, repeated );
-            notes.Prepare( document.Dom, document.Path );
+            notes.Prepare( document.Dom, document.Path, document.Source, book.Resources );
             if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )
             {
                 indexPlaced = PrintIndexPages.MakeRoom( document.Dom, indexHolder );
@@ -303,13 +307,17 @@ internal sealed class PrintFlow
         ImmutableArray<PrintContentsTarget> pageBreaks = [ .. flow.Body.Descendants<IElement>()
             .Where( element => Semantics.IsPage( element ) && element.Id is { Length: > 0 } id && order.ContainsKey( id ) )
             .Select( element => new PrintContentsTarget( Semantics.PageLabel( element ), 0, element.Id ) ) ];
+        var formulas = PrintUnsupportedContent.Formulas( flow, ids );
         return new( root.ToHtml( Formatter ),
             baseUri,
             head.Stylesheets,
             anchors,
             findings.ToImmutable(),
             new( targets, printedIndex, order, notes.Placed, pageBreaks, start,
-                titlePage.AfterFirstDocument || titlePage.Cover is not null ) );
+                titlePage.AfterFirstDocument || titlePage.Cover is not null ) )
+        {
+            Formulas = formulas
+        };
     }
 
     /// <summary>The element the output copy marks as where reading starts, given an ID of the flow when it has none, or nothing.</summary>
@@ -596,5 +604,5 @@ internal sealed class PrintFlow
     }
 
     /// <summary>A parsed content document of the reading order and its position among the documents that could be read.</summary>
-    internal sealed record SourceDocument( int Index, string Path, IDocument Dom );
+    internal sealed record SourceDocument( int Index, string Path, string Source, IDocument Dom );
 }

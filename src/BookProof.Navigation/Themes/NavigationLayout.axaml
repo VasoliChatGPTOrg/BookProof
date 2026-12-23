@@ -135,6 +135,7 @@
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-command-palette-shortcut">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Shortcut.Margin}" />
   </Style>
 </Styles>

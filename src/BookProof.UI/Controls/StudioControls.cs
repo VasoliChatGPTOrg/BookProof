@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Frozen;
 using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
@@ -221,10 +222,10 @@ public static class StudioControls
         };
     }
 
-    /// <summary>The caption of a group of property rows.</summary>
     /// <summary>A caption in the capitals of the interface language, as section and source headings show it.</summary>
     public static string Capitals( string caption ) => caption.ToUpper( CultureInfo.CurrentUICulture );
 
+    /// <summary>The caption of a group of property rows.</summary>
     public static TextBlock PropertySection( string caption ) => Text( Capitals( caption ), StudioClasses.PropertySection );
 
     public static Control Labeled( string label, Control control )
@@ -302,7 +303,6 @@ public static class StudioControls
         return s;
     }
 
-    /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
     /// <summary>
     /// The controls in order, one in each column that the layout metric <paramref name="columns"/> states, so a long value is cut in its
     /// own column and moves no control after it out of the window. <paramref name="style"/> gives the space between the columns.
@@ -322,6 +322,7 @@ public static class StudioControls
         return row;
     }
 
+    /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
     public static StackPanel Column( params Control[] controls )
     {
         var panel = new StackPanel
@@ -370,6 +371,12 @@ public static class StudioControls
 
     public static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
 
+    /// <summary>
+    /// The icons that point along the reading direction and so turn round with a right-to-left interface (#521). Every other
+    /// icon shows a letter, an object or a property of the book, such as its alignment, and looks alike in both directions.
+    /// </summary>
+    private static readonly FrozenSet<string> ReadingDirectionIcons = FrozenSet.Create( "previous", "next", "undo", "redo", "chevron-left", "chevron-right", "apply-next" );
+
     public static Viewbox Glyph( string id, string? role = null )
     {
         if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
@@ -393,11 +400,16 @@ public static class StudioControls
             path.Classes.Add( StudioClasses.Prefixes.IconRole + role );
         }
 
-        return new Viewbox
+        var glyph = new Viewbox
         {
             Classes = { StudioClasses.Glyph },
             Child = path
         };
+        if ( !ReadingDirectionIcons.Contains( id ) )
+        {
+            glyph.FlowDirection = FlowDirection.LeftToRight;
+        }
+        return glyph;
     }
 
     public static StreamGeometry IconGeometry( string id ) => Icons.Value.Geometries.GetValueOrDefault( id, Icons.Value.Geometries[ "document" ] );

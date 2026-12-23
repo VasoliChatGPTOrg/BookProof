@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.SingleView.Tests;
@@ -38,6 +39,14 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "phone-landscape", 844, 390, true ) ]
     [ InlineData( "browser-desktop", 1440, 900, false ) ]
     public void WorkspaceSize( string name, int width, int height, bool touch ) => _suite.WorkspaceSize( name, width, height, touch );
+
+    // #521 requires the mirrored layout "across supported targets": the phone and tablet layouts of a right-to-left interface
+    // fill the view, keep the book from left to right, and offer the language selector inside the view.
+    [ AvaloniaTheory ]
+    [ InlineData( "phone-portrait", 390, 844 ) ]
+    [ InlineData( "phone-landscape", 844, 390 ) ]
+    [ InlineData( "tablet-landscape", 1280, 800 ) ]
+    public void RightToLeftWorkspace( string name, int width, int height ) => _suite.RightToLeftWorkspace( name, width, height );
 
     // #399. Cover this behavior in the shared single-view host.
     [ AvaloniaFact( DisplayName = "A dialog opens inside the view above a scrim, stays within its bounds and returns its result" ) ]
@@ -102,9 +111,75 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
 
+    /// <summary>The workspaces of #420 and #421 with their panes, on each small screen.</summary>
+    public static TheoryData<string, string[], int, int> PurposeWorkspaces
+    {
+        get
+        {
+            TheoryData<string, string[], int, int> data = [];
+            foreach ( var ( width, height ) in new[]
+            {
+                ( 390, 844 ), ( 844, 390 ), ( 1280, 800 )
+            } )
+            {
+                data.Add( "review", [ "issues", "annotations" ], width, height );
+                data.Add( "publishing", [ "publication" ], width, height );
+                data.Add( "styles", [ "styles", "module-style-inventory", "inspector" ], width, height );
+                data.Add( "references", [ "notes", "module-index", "module-sources" ], width, height );
+                data.Add( "accessibility", [ "module-structure", "validation" ], width, height );
+                data.Add( "automation", [ "automation" ], width, height );
+            }
+
+            return data;
+        }
+    }
+
+    // #421 ("Validate ... touch/desktop/browser layouts, screenshots") and #420 ("actual screenshots"): each workspace and each of its panes keeps the targets of a finger and cuts nothing off.
+    // A long caption of the open tab used to push the command that collapses the ribbon off a phone in three of these workspaces.
+    [ AvaloniaTheory( DisplayName = "A workspace with a purpose and its panes fit a phone, a phone on its side and a tablet" ) ]
+    [ MemberData( nameof( PurposeWorkspaces ) ) ]
+    public void PurposeWorkspace( string workspace, string[] panes, int width, int height ) => _suite.PurposeWorkspace( workspace, panes, width, height );
+
+    // Issue #573, criterion 1 (touch targets) and criterion 4 (names): a sweep of every command found check boxes of 32 DIP, step buttons of 34 and a
+    // text without a name in these dialogs. The workspace checks above do not open them.
+    [ AvaloniaTheory( DisplayName = "A finger can press the check boxes, the fields and the buttons of a dialog on a small screen" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void DialogTargets( int width, int height ) => _suite.DialogTargets(
+        [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses" ], width, height );
+
+    // #421, found while its workspaces were tried on a phone: the open tab cannot move into More tabs, so its caption gives way to the commands behind it.
+    // The Serbian captions are the longest.
+    [ AvaloniaTheory( DisplayName = "The caption of the open tab leaves room for the last command of a phone's header in both Serbian scripts" ) ]
+    [ InlineData( 390, "sr-Latn" ) ]
+    [ InlineData( 390, "sr-Cyrl" ) ]
+    [ InlineData( 320, "sr-Latn" ) ]
+    [ InlineData( 320, "sr-Cyrl" ) ]
+    public void PhoneTabCaptions( int width, string language ) => InLanguage( language, () => _suite.PhoneTabCaptions( width ) );
+
+    private static void InLanguage( string language, Action check )
+    {
+        // The application passes the language on to the threads that it starts.
+        var ( previous, previousDefault ) = ( CultureInfo.CurrentUICulture, CultureInfo.DefaultThreadCurrentUICulture );
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+        try
+        {
+            check();
+        }
+        finally
+        {
+            CultureInfo.DefaultThreadCurrentUICulture = previousDefault;
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
+
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
-    [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
-    public void PhoneStatus() => _suite.PhoneStatus();
+    // The Serbian counts are longer than the English ones and ran past the edge at 390 DIP.
+    [ AvaloniaTheory( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
+    [ MemberData( nameof( PhoneLanguages ) ) ]
+    public void PhoneStatus( int width, string language ) => InLanguage( language, () => _suite.PhoneStatus( width ) );
+
+    /// <summary>The widths of an ordinary and a small phone with each interface language.</summary>
+    public static MatrixTheoryData<int, string> PhoneLanguages => new( [ 390, 320 ], [ "en", "sr-Latn", "sr-Cyrl" ] );
 
     // Issue #573, criterion 1: a browser tablet starts with the desktop layout and changes to the touch layout at the
     // first touch, through the same metrics and without rebuilding the workspace.

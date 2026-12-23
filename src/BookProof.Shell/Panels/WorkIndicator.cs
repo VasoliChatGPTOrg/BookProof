@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Shell.Panels;
 /// <summary>The status bar's report of the running operation, with the button that cancels every running operation.</summary>
 internal static class WorkIndicator
 {
-    public static StackPanel Create( INameScope names, WorkProgress work, Action<string> report )
+    public static DockPanel Create( INameScope names, WorkProgress work, Action<string> report )
     {
         var progress = RegisterControl( names, "StudioWorkProgress", new ProgressBar
         {
@@ -17,17 +17,23 @@ internal static class WorkIndicator
         var label = RegisterControl( names, "StudioWorkLabel", Text( "", StudioClasses.Muted ) );
         var cancel = RegisterControl( names, "StudioWorkCancel", new Button
         {
-            Content = ControlsText.Cancel,
+            Content = new TextBlock
+            {
+                Text = ControlsText.Cancel,
+                VerticalAlignment = VerticalAlignment.Center
+            },
             Classes = { StudioClasses.StatusAction }
         } );
         AutomationProperties.SetName( cancel, ShellText.CancelRunningWork );
+        DockPanel.SetDock( cancel, Dock.Right );
+        label.TextTrimming = TextTrimming.CharacterEllipsis;
         cancel.Click += ( _, _ ) => Cancel();
-        var root = RegisterControl( names, "StudioWork", new StackPanel
+        var root = RegisterControl( names, "StudioWork", new DockPanel
         {
-            Orientation = Orientation.Horizontal,
             Classes = { StudioClasses.StatusWork },
             IsVisible = false,
-            Children = { progress, label, cancel }
+            // The label is last, so it gives way when the bar is too short for the whole report.
+            Children = { progress, cancel, label }
         } );
         work.Changed += Show;
         return root;

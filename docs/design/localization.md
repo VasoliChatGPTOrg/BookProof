@@ -122,47 +122,165 @@ centralized the strings, [#212](https://github.com/VasoliChatGPTOrg/BookProof/is
 the open workspace at once, and [#521](https://github.com/VasoliChatGPTOrg/BookProof/issues/521) extends the interface to
 further locales. The interface language never changes a book's language, metadata or bytes.
 
-## Locales
+## Interface languages (#521)
 
-| Locale | Catalog | Command | Culture | Name shown in every interface language |
-| --- | --- | --- | --- | --- |
-| English | neutral `*.resx` | `interface-language-english` | `en` | English |
-| Serbian (Latin) | `*.sr-Latn.resx`, translated | `interface-language-serbian` | `sr-Latn-RS` | Srpski (latinica) |
-| Serbian (Cyrillic) | `*.sr-Cyrl.resx`, generated | `interface-language-serbian-cyrillic` | `sr-Cyrl-RS` | Српски (ћирилица) |
+`InterfaceLocales` (src/BookProof.Preferences) registers the 73 languages of #521 in the order of that issue. A row states
+the tag, the name the language gives itself, its English name, its script and the culture of its number and date formats. It
+reads nothing from the operating system. A language is data: its row, and its satellite in every catalog.
 
-`InterfaceLanguage` persists the choice; its members keep their saved numbers, so new locales are appended. *System* follows
-the operating system's interface language and shows Serbian in the script the system culture states (`sr-Cyrl-*`,
-`sr-Latn-*`), otherwise in the script of the culture's own name (ICU names `sr` and `sr-RS` in Cyrillic, Windows' NLS in
-Latin), and Latin when neither tells. Satellite catalogs are ordinary embedded resources, so the desktop, single-view and
-fully trimmed browser builds ([#576](https://github.com/VasoliChatGPTOrg/BookProof/issues/576)) carry them without a
-culture list of their own.
+- **Catalog culture.** A satellite is named after the tag, `UiText.de.resx`, except where .NET would lose a part of it. A
+  .NET culture drops a private-use subtag, so `la-x-classic` and `la-x-vulgar` would both load `la`. The registry gives
+  these catalogs a variant that .NET keeps: `la-CLASSIC`, `la-ECCLES`, `la-NEOLATIN`, `la-VULGAR` and `bo-CLASSIC`.
+- **Offered languages.** The selector lists the languages whose text this edition ships
+  (`InterfaceLanguageSetting.Available`). A language ships in every catalog or in none, which the build checks, so the
+  shell's own catalog speaks for the others. Saving a language without text is refused.
+- **The choice** is saved as its tag. A file from before #521 holds a number from 0 to 3 and still means the same choice.
+- **Meaning of a tag.** `la` is Classical Latin. Serbian without a script (`sr`, `sr-RS`) is Cyrillic and `sr-ME` is Latin, as
+  the Unicode CLDR states, on every system; until #521 the answer came from the name the system's culture data used. `zh` is
+  `zh-Hans`, `no` is `nb`, `fil` is `tl`. Traditional Chinese (`zh-TW`, `zh-HK`) is no registered language and falls back to
+  English.
+- **System** follows the operating system's interface language and shows English when no catalog serves it.
+- **Italian** is an alias of Vulgar Latin at the owner's request, not a translation. The selector says so next to its name,
+  lists it only together with Vulgar Latin and saves `la-x-vulgar`. An Italian operating system has chosen nothing, so System
+  does not turn it into Vulgar Latin.
+- **Formats.** A chosen language brings its number and date formats with it. The system's own culture stays in force when it
+  has the same language and script, so a reader in Austria keeps Austrian formats in German. Until #521 the system's formats
+  applied in every language, which put Serbian month names into an English sentence. System leaves the formats alone.
+- **Live change.** The language becomes the default culture of the process. A culture set on the current thread ends with the
+  command that set it, and the next click would read the previous language again.
 
-`InterfaceLanguage` and `InterfaceLanguageSetting` live in the Shell package (src/BookProof.Shell/Preferences), which owns
-the interface-language preference. The selector's captions are in `ShellText`, and the commands that choose a language are
-in the application's command catalog.
+The commands `interface-language-english`, `-serbian`, `-serbian-cyrillic` and `-system` stay for command search. Every other
+language is chosen in the selector (`interface-language`, in the settings menu), so a new one needs no command.
 
-## Adding an interface locale (#521)
+### Formats of languages without culture data
 
-A satellite catalog is found by its file name (`Catalog.<culture>.resx`), so the source checks in
-`tests/ci/test_localization.py` (`SatelliteCultureTests`, `CompositeFormatTests`) check every culture by the same rules as
-Serbian, without a list of their own:
+| Languages | Formats |
+| --- | --- |
+| Egyptian Arabic, Western Punjabi, Nigerian Pidgin | `ar-EG`, `ur-PK`, `en-NG` |
+| Wu, Cantonese, Classical Chinese | `zh-CN`, `zh-HK`, `zh-TW` |
+| Ancient Greek, Biblical Hebrew, Sanskrit and Prakrit | `el-GR`, `he-IL`, `hi-IN` |
+| Latin, Pali, Tibetan, Syriac, Aramaic, Old Church Slavonic, Coptic, Akkadian, Sumerian, Avestan, Ido, Interlingua, Lojban, Toki Pona, Klingon | `en-GB` |
 
-- **All or nothing.** `ResourceManager` reads a satellite whenever the interface culture matches it, including when *System*
-  follows the operating system. A culture that only some catalogs ship would show a window in two languages, so a culture
-  is shipped by all of the catalogs listed in the test (26 today: about 5,000 entries and 33,000 English words) or by none.
-  That includes the application's `UiText` and Shell's `ShellText`.
+### Script and orthography of the historical languages
+
+These are the choices the registry makes for the first translation. No expert has reviewed them.
+
+| Language | Primary script |
+| --- | --- |
+| Pali | scholarly Latin transliteration |
+| Akkadian, Sumerian, Avestan | scholarly Latin transliteration, because no interface font draws cuneiform or Avestan everywhere |
+| Sanskrit | Devanagari |
+| Prakrit | Maharashtri Prakrit (`pmh`) in Devanagari, the literary variety of the lyric and of the grammarians |
+| Biblical Hebrew, Imperial Aramaic | Hebrew square script |
+| Classical Syriac, Coptic, Classical Tibetan | their own scripts |
+| Old Church Slavonic | Cyrillic |
+| Classical Chinese, Cantonese | Traditional characters |
+| Wu | Simplified characters |
+
+Avestan and Sumerian have no attested name for themselves in this form; their rows use `Avesta` and `Emegir`.
+
+## Right-to-left interface (#521)
+
+`InterfacePresentation` sets the direction as the resource `Studio.Interface.Direction`. The shared theme gives it to every
+window and pop-up, so panels, ribbon, menus and dialogs mirror. These keep a direction of their own:
+
+- the book, its ruler and guides, previews, scans, printed sheets and the paper and margin sketches;
+- source code, the source overview, and fields that hold code, a selector or a regular expression;
+- icons, except the ones that point along the reading direction (`StudioControls.ReadingDirectionIcons`);
+- shortcuts in menus and in command search.
+
+In a right-to-left sentence a file name, a path or a number would take the punctuation beside it to its other end. Every
+argument in a right-to-left catalog therefore stands between directional isolates (U+2068 and U+2069). `import` adds them and
+`problems` reports a missing one.
+
+## Fonts of the interface (#521)
+
+The bundled Inter draws Latin, Cyrillic and Greek on every platform. `InterfaceFonts` names, for every other script, the
+interface fonts of Windows, of macOS and iOS, and of Android and Linux, in that order. A system with none of them is asked for
+any font that has the character. The selector tests every letter of a language's own name. A language this device cannot draw
+stays visible, says why and cannot be chosen, because an interface of empty boxes would also hide the way back.
+
+| Script | Windows | macOS, iOS | Android, Linux |
+| --- | --- | --- | --- |
+| Arabic | Segoe UI | Geeza Pro | Noto Naskh Arabic UI, Noto Sans Arabic, DejaVu Sans |
+| Hebrew | Segoe UI | Arial Hebrew | Noto Sans Hebrew, DejaVu Sans |
+| Armenian, Georgian | Segoe UI | Mshtakan, Helvetica Neue | Noto Sans, DejaVu Sans |
+| Devanagari, Bengali, Gujarati, Tamil, Telugu, Kannada | Nirmala UI | Kohinoor, Sangam MN | Noto Sans |
+| Thai | Leelawadee UI | Thonburi | Noto Sans Thai, Loma |
+| Ethiopic | Ebrima | Kefa | Noto Sans Ethiopic |
+| Tibetan | Microsoft Himalaya | Kailasa | Noto Serif Tibetan |
+| Syriac, Coptic | Segoe UI Historic | system fallback | Noto Sans |
+| Chinese, Japanese, Korean | Microsoft YaHei UI, Microsoft JhengHei UI, Yu Gothic UI, Malgun Gothic | PingFang, Hiragino Sans, Apple SD Gothic Neo | Noto Sans CJK, WenQuanYi Zen Hei, IPAPGothic |
+
+A browser gives a WebAssembly page no system fonts, so there only the bundled fonts draw text and the selector disables the
+other scripts. A batch that brings such a script to the browser has to bundle a font with it.
+
+## Adding an interface language (#521)
+
+The [translation guide](translation-guide.md) has the rules for the text itself.
+
+    dotnet run --project tools/BookProof.Catalogs -c Release -- status                what every language has and lacks
+    dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list
+    dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into the catalogs
+    dotnet run --project tools/BookProof.Catalogs -c Release -- missing <tag>         the keys a language still lacks
+    dotnet run --project tools/BookProof.Catalogs -c Release -- problems <tag>        what is wrong with its text
+
+The list holds a number, the key and the English text in each line. The answer keeps the first line, which identifies the
+list, and then needs only the number, a tab and the translation. An answer with a problem is refused as a whole. A list can be
+translated in parts: the next export holds what is still missing.
+
+CatalogTests and InterfaceCatalogTests hold every culture to the same rules, without a list of their own:
+
+- **All or nothing.** A culture is shipped by every catalog or by none, because `ResourceManager` reads a satellite whenever the
+  interface culture matches it and a window would otherwise mix two languages.
 - **One key schema.** Each satellite has exactly the neutral keys, and has text wherever English has text.
-- **Same arguments.** Every entry of every culture parses as a .NET composite format and takes the same arguments as English
+- **Same arguments.** Every entry parses as a .NET composite format and takes the same arguments as English
   ([#626](https://github.com/VasoliChatGPTOrg/BookProof/issues/626)). Literal braces, such as the page map's `{{page}}`, are
   doubled.
 - **Translated, not copied.** At most 12% of a translated culture's entries may equal English. A generated culture (Serbian
-  Cyrillic) is checked through its source, and a culture is either generated in every catalog or translated in every one.
-- **Well-formed tags.** A culture name is a BCP 47 language tag with an optional script, region and private-use part, such as
-  `zh-Hans`, `pnb-Arab` or `la-x-classic`. Neither Serbian culture may be removed.
+  Cyrillic) is checked through its source.
+- **Registered.** Every culture on disk is the catalog culture of a registered language. Neither Serbian culture may be removed.
 
-A new locale also needs an `InterfaceLanguage` member, appended so that saved numbers keep their meaning, together with its
-culture in `InterfaceLanguageSetting.Culture`, its caption in `ShellText` and its command. The runtime checks of the five
-package hosts (`SerbianCatalogChecks`) still name the two Serbian cultures.
+### First step for a language that MSBuild does not know
+
+MSBuild makes a satellite only of a culture it knows, and embeds any other text in the main assembly without a warning. It
+does not know 23 of the registered catalog cultures: `arz`, `pnb-Arab`, `wuu`, `grc`, `la-CLASSIC`, `la-ECCLES`,
+`la-NEOLATIN`, `la-VULGAR`, `pi`, `lzh`, `bo-CLASSIC`, `hbo`, `syc`, `arc`, `cu`, `cop`, `akk`, `sux`, `ae`, `pmh`, `io`,
+`jbo` and `tlh`. No shipped language needs this, so the build is unchanged. Before the first of them ships, every project with
+catalogs has to import this target, after which the name of a catalog states its culture:
+
+```xml
+<Project>
+  <Target Name="AssignCatalogCultures" BeforeTargets="AssignTargetPaths;SplitResourcesByCulture">
+    <PropertyGroup>
+      <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
+    </PropertyGroup>
+    <ItemGroup>
+      <_CatalogSatellite Include="@(EmbeddedResource)" Condition="'%(Extension)' == '.resx'" CatalogCulture="$([System.IO.Path]::GetExtension('%(Filename)').TrimStart('.'))" />
+      <_CatalogSatellite Remove="@(_CatalogSatellite)" Condition="'%(CatalogCulture)' == ''" />
+      <_CatalogSatellite Update="@(_CatalogSatellite)">
+        <Culture>%(CatalogCulture)</Culture>
+        <WithCulture>true</WithCulture>
+        <ManifestResourceName>$(RootNamespace).$([System.String]::Copy('%(RelativeDir)').Replace('/', '.').Replace('\', '.'))%(Filename)</ManifestResourceName>
+      </_CatalogSatellite>
+      <EmbeddedResource Remove="@(_CatalogSatellite)" />
+      <EmbeddedResource Include="@(_CatalogSatellite)" />
+    </ItemGroup>
+  </Target>
+</Project>
+```
+
+Measured on 2026-12-23 with SDK 11.0.100 and two temporary catalogs in `BookProof.Modules` (`la-CLASSIC`, `arz`): without the
+target only the two Serbian satellites are built; with it, passed as `CustomAfterMicrosoftCommonTargets`, all four are, under
+the resource names that `ResourceManager` asks for. A package also lists its satellites under `assets` in `build/modules.json`.
+
+The macOS launcher shows its messages in every language with a `UiText` catalog whose name a POSIX locale can state. A locale
+such as `sr_RS` names no script and keeps the Latin messages; `sr_RS@cyrillic` selects the Cyrillic ones.
+
+`dotnet run --project tests/BookProof.App.Tests -c Release -- --language <tag> --capture-gui <folder>` renders the pictures in a
+language. The GUI suites contain a pseudo-language for this: complete satellites of Hebrew and Vulgar Latin with longer texts,
+made inside the test process (`PseudoLanguage`). They check the mirrored layout, long texts and the alias before a translation
+exists, and never ship.
 
 ## Serbian Cyrillic is generated from Serbian Latin (#521)
 

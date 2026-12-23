@@ -61,13 +61,13 @@ public partial class App
     internal static readonly Func<Window, Window?> DialogAbove = static _ => null;
 
     /// <summary>The control in a floating window, which is a layer above the workspace here, that has the keyboard.</summary>
-    internal static Control? KeyboardBeside( Window owner ) => TopLevel.GetTopLevel( owner )?.FocusManager?.GetFocusedElement() is Control focused &&
+    internal static Control? KeyboardBeside( Window owner ) => TopLevel.GetTopLevel( owner )?.FocusManager.GetFocusedElement() is Control focused &&
         focused.FindAncestorOfType<Window>( true ) is { } window && !ReferenceEquals( window, owner ) ? focused : null;
 
     /// <summary>Gives the keyboard to a control that lost it while its floating window waited, if nothing else has it.</summary>
     internal static void ReturnKeyboard( Control control )
     {
-        if ( TopLevel.GetTopLevel( control )?.FocusManager?.GetFocusedElement() is null )
+        if ( TopLevel.GetTopLevel( control )?.FocusManager.GetFocusedElement() is null )
         {
             control.Focus();
         }

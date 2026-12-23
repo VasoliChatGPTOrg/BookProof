@@ -8,7 +8,7 @@
 // and ImageMagick, macOS the permission to control the computer for the terminal. It ends its own program and nothing else.
 const {spawn, spawnSync} = require('node:child_process');
 const {existsSync, mkdirSync, readFileSync, rmSync} = require('node:fs');
-const {basename, dirname, join, resolve} = require('node:path');
+const {basename, dirname, extname, join, resolve} = require('node:path');
 const {createInterface} = require('node:readline');
 const {inflateRawSync} = require('node:zlib');
 
@@ -70,10 +70,16 @@ const windowsDesktop = {
   ask(command, value) {
     if (!this.shell) {
       this.shell = spawn('pwsh', ['-NoProfile', '-NonInteractive', '-File', join(__dirname, 'native-desktop.ps1')], {stdio: ['pipe', 'pipe', 'inherit']});
+      this.shell.on('error', error => console.log('PowerShell: ' + error.message));
+      this.shell.stdin.on('error', () => {});
       this.lines = createInterface({input: this.shell.stdout})[Symbol.asyncIterator]();
     }
-    this.shell.stdin.write(JSON.stringify({command, value}) + '\n');
-    return this.lines.next().then(({value: line}) => JSON.parse(line));
+    // Both sides write ASCII, because the console has its own code page.
+    this.shell.stdin.write(JSON.stringify({command, value}).replace(/[\u0080-\uffff]/g, letter => '\\u' + letter.charCodeAt(0).toString(16).padStart(4, '0')) + '\n');
+    return this.lines.next().then(({value: line, done}) => {
+      if (done) throw new Error('PowerShell ended without an answer to ' + command);
+      return JSON.parse(line);
+    });
   },
   key(keys) { return this.ask('keys', keys); },
   type(text) { return this.ask('keys', text.replace(/[+^%~(){}[\]]/g, '{$&}')); },
@@ -91,6 +97,7 @@ const windowsDesktop = {
 };
 
 /// macOS: System Events types and lists the windows. A window has no owner or taskbar entry there to ask for, and its title is its identity.
+/// A file dialog is a sheet in the window that asks. That window has the keyboard again when the sheet is gone.
 const mac = {
   save: ['s'], open: ['o'], search: ['k'], line: ['g'], next: 48, enter: 36, escape: 53, quit: ['q'],
   script: text => run('osascript', ['-l', 'JavaScript', '-e', `const events = Application('System Events');\n${text}`]).trim(),
@@ -103,15 +110,20 @@ const mac = {
   windows(pid) {
     return JSON.parse(this.script(`
       const [program] = events.processes.whose({unixId: ${pid}})();
-      const value = (element, name) => { try { return element.attributes.byName(name).value(); } catch (error) { return null; } };
-      JSON.stringify(!program ? [] : program.windows().map(window => ({id: window.name() ?? '', title: window.name() ?? '', role: window.subrole(),
-        active: program.frontmost() && (value(window, 'AXFocused') === true || value(window, 'AXMain') === true), sheets: window.sheets().length})))`));
+      const read = value => { try { return value(); } catch (error) { return undefined; } };
+      const describe = window => {
+        const title = read(() => window.name()) ?? '', [sheet] = read(() => window.sheets()) ?? [];
+        const front = program.frontmost() && ['AXFocused', 'AXMain'].some(name => read(() => window.attributes.byName(name).value()) === true);
+        const texts = sheet ? [read(() => sheet.name()), ...read(() => sheet.staticTexts.value()) ?? []].filter(Boolean).join(' / ') : '';
+        return [{id: title, title, active: front && !sheet}, ...sheet ? [{id: title + '\\nsheet', title: texts || 'sheet', active: front, sheetOf: title}] : []];
+      };
+      JSON.stringify(program ? program.windows().flatMap(describe) : [])`));
   },
-  activate(title) {
+  activate(id) {
     return this.script(`
       const [program] = events.processes.whose({unixId: ${child.pid}})();
       program.frontmost = true;
-      program.windows.byName(${JSON.stringify(title)}).actions.byName('AXRaise').perform();`);
+      program.windows.byName(${JSON.stringify(id.split('\n')[0])}).actions.byName('AXRaise').perform();`);
   },
   // The screen counts from its lower edge in AppKit and from its upper edge in System Events.
   place(pid, title) {
@@ -121,20 +133,19 @@ const mac = {
       const screen = $.NSScreen.screens.objectAtIndex(0), all = screen.frame, free = screen.visibleFrame, top = all.size.height - free.origin.y - free.size.height;
       JSON.stringify({window: [x, y, x + width, y + height], screen: [free.origin.x, top, free.origin.x + free.size.width, top + free.size.height]})`));
   },
-  // Shift, Command and G open the field for a path. A save dialog takes the folder there and the name in its own field.
+  // A save dialog opens with the name selected up to its extension. Shift, Command and G open the field for a folder or a file.
   async answer(path) {
     const saving = !existsSync(path);
+    if (saving) {
+      this.type(basename(path, extname(path)));
+      await wait(500);
+    }
     this.key(['g', ['command down', 'shift down']]);
     await wait(1000);
     this.type(saving ? dirname(path) : path);
-    await wait(500);
+    await wait(1000);
     this.key(this.enter);
     await wait(1000);
-    if (saving) {
-      this.key(['a']);
-      this.type(basename(path));
-      await wait(300);
-    }
     this.key(this.enter);
   }
 };
@@ -194,9 +205,9 @@ async function keyboard(id) {
   return window;
 }
 
-/// The window that is new, and whether the system gives it the keyboard.
+/// The window that is new, and whether the system gives it the keyboard. A tooltip or menu can be a window too, but it has no title.
 async function added(what, seconds) {
-  const {id} = await until(what, async () => (await windows()).find(window => !known.has(window.id)), seconds);
+  const {id} = await until(what, async () => (await windows()).find(window => window.title && !known.has(window.id)), seconds);
   known.add(id);
   return keyboard(id);
 }
@@ -236,6 +247,12 @@ async function ready() {
   await closed(palette);
 }
 
+/// A file dialog of macOS shows as a sheet which window it belongs to. On the other systems it has a title of its own.
+function checkFileDialog(kind, title, dialog, window) {
+  if (dialog.sheetOf === undefined) check(dialog.title === title && dialog.active, `The ${kind} dialog of the system has a title and the keyboard`, dialog);
+  else check(dialog.sheetOf === window.title && dialog.active, `The ${kind} dialog of the system belongs to the window that asks and has the keyboard`, dialog);
+}
+
 /// The files in a ZIP and in the ZIP files among them, because a project holds its books so.
 function unpacked(zip) {
   const files = [], end = zip.lastIndexOf('PK\x05\x06', undefined, 'latin1');
@@ -269,15 +286,15 @@ async function main() {
   check(main.active, 'The main window has the keyboard', main);
   await wait(3000);
   await picture('1-start');
-  const {window: [left, top, right, bottom], screen} = await system.place(child.pid, id);
-  check(left >= screen[0] && top >= screen[1] && right <= screen[2] && bottom <= screen[3], 'The main window stands whole on the screen', {window: [left, top, right, bottom], screen});
-  check(main.owned === undefined || (main.inTaskbar && !main.owned), 'The main window is a window of its own in the taskbar', main);
+  const {window, screen} = await system.place(child.pid, id);
+  check([0, 1].every(edge => window[edge] >= screen[edge] && window[edge + 2] <= screen[edge + 2]), 'The main window stands whole on the screen', {window, screen});
+  if (main.owned !== undefined) check(main.inTaskbar && !main.owned, 'The main window is a window of its own in the taskbar', main);
 
   await search('Float contents panel');
   const panel = await added('floating panel');
   await picture('2-panel');
   check(panel.active, 'A panel that was just floated has the keyboard', panel);
-  check(panel.owned === undefined || (panel.owned && !panel.inTaskbar), 'A floating panel belongs to the main window and has no entry in the taskbar', panel);
+  if (panel.owned !== undefined) check(panel.owned && !panel.inTaskbar, 'A floating panel belongs to the main window and has no entry in the taskbar', panel);
   await search('Dock contents panel left');
   await closed(panel);
   check(true, 'The panel returns to the workspace');
@@ -296,7 +313,7 @@ async function main() {
 
   const save = await openedBy(system.save, 'save dialog');
   await picture('4-save');
-  check(save.title === 'Save as' && save.active, 'The save dialog of the system has a title and the keyboard', save);
+  checkFileDialog('save', 'Save as', save, page);
   await wait(500);
   await system.answer(project);
   await until('saved project', () => saved().length > 0);
@@ -315,7 +332,7 @@ async function main() {
   await system.type(Typed);
   const picker = await openedBy(system.open, 'open dialog');
   await picture('6-open');
-  check(picker.title !== '' && picker.active, 'The open dialog of the system has a title and the keyboard', picker);
+  checkFileDialog('open', 'Open EPUB', picker, page);
   await wait(500);
   await system.answer(resolve(epub));
   await closed(picker);

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text;
 using Vipl.BookProof.BookModel;
 using Vipl.BookProof.Projection;
 using Xunit;
@@ -56,8 +57,8 @@ public sealed class LongPassageTests
     private static async Task<IReadOnlyList<TextChange>> Changes( string original, string revision, DiffGranularity granularity )
     {
         var token = TestContext.Current.CancellationToken;
-        var before = await Book.LoadBytesAsync( "before.html", System.Text.Encoding.UTF8.GetBytes( original ), ct: token );
-        var after = await Book.LoadBytesAsync( "after.html", System.Text.Encoding.UTF8.GetBytes( revision ), ct: token );
+        var before = await Book.LoadBytesAsync( "before.html", Encoding.UTF8.GetBytes( original ), ct: token );
+        var after = await Book.LoadBytesAsync( "after.html", Encoding.UTF8.GetBytes( revision ), ct: token );
         var options = new CompareOptions
         {
             Granularity = granularity

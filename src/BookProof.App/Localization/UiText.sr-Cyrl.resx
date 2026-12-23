@@ -604,4 +604,7 @@
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Веза са Zotero веб API-јем</value>
   </data>
+  <data name="AnInterfaceCatalogIsMissing" xml:space="preserve">
+    <value>Каталог интерфејса {0} нема текст на језику {1}</value>
+  </data>
 </root>

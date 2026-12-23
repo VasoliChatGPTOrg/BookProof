@@ -162,6 +162,7 @@ public sealed partial class ReadingTools
             {
                 _annotationFilter,
                 _annotationList,
+                host.Command( AnnotationCommands.Note, ReadingText.RibbonAnnotationNote, "plus" ),
                 host.Command( "annotation-go", ReadingText.RibbonGoToAnnotation, "next" ),
                 host.Command( "annotation-edit", ReadingText.RibbonEditAnnotation, "edit" ),
                 host.Command( "annotation-remove", ReadingText.RibbonRemoveAnnotation, "trash" ),

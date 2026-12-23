@@ -118,6 +118,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
             RibbonTab = host.RibbonTab,
             TwoWayWeights = [ .. State.SourcePaneWeights( 2 ) ],
             ThreeWayWeights = [ .. State.SourcePaneWeights( 3 ) ],
+            PrintPreviewWeights = [ .. State.PrintPreviewWeights() ],
             Tools = CaptureToolLayout()
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
@@ -208,6 +209,11 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
         State.InspectorHidden = preset.InspectorHidden;
         State.TwoWayPaneWeights = [ .. preset.TwoWayWeights ];
         State.ThreeWayPaneWeights = [ .. preset.ThreeWayWeights ];
+        if ( preset.PrintPreviewWeights is { } print )
+        {
+            State.PrintPreviewPaneWeights = [ .. print ];
+        }
+
         dock.Restore( preset.Docking );
     }
 

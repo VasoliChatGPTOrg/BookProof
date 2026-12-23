@@ -18,7 +18,7 @@ does today. The checks are in `tests/BookProof.Print.Tests` (`CoreSuite.*`) and 
 | A print canceled while the engine works ends as canceled | `PrintWork.CancelledAtWork` |
 | Printing never changes the book | `PrintLayout.FontFallback` |
 
-Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418). It takes the same PDF.
+The Print command sends the PDF that Export PDF writes ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)).
 
 ## Content
 
@@ -26,7 +26,7 @@ Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/Boo
 | --- | --- | --- |
 | Right-to-left and mixed text | Reading order, joined letters, marks, binding on the right edge | `PrintTextPlacement`, `PrintPageDirection` |
 | Characters no font has | An empty box and a finding with the code point and the page | `PrintLayout.UncoveredCharacter` |
-| Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent` |
+| Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent`, `PrintMathText.StretchedSigns` |
 | SVG, inline or as an image, with text and `foreignObject` | Vector drawing with text | `PrintCapabilities.SupportedContent` |
 | Vertical writing, ruby | Set as text | `PrintCapabilities.SupportedContent` |
 | Text or a table cell wider than the page | Cut off, with a finding that names the lost words | `PrintCapabilities.OverflowingContent` |
@@ -36,13 +36,17 @@ Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/Boo
 
 ## Limits
 
-- **Not reported yet.** This content is lost or changed in the print, and no finding says so:
+- **Reported, not set.** The print names the document and the element in a finding (`PrintUnsupported.UnsupportedContent`):
   - `iframe`, `canvas`, and `video` or `audio` without fallback text or a poster print nothing;
-  - `mfenced` loses its fences and separators, `mlabeledtr` loses its label, content MathML prints nothing, and
-    `mstack` and `mlongdiv` run together on one line;
-  - `epub:switch` prints its case and its default;
-  - a formula wider than the text area is cut off.
-- **Table without a `tbody`.** The anchor of its cells names a `tbody` that the source does not have.
+  - `object` and `embed` print nothing where they hold neither a picture nor fallback text, and so does an `input` picture;
+  - a `select` that shows several choices, groups or labels them prints one choice or none;
+  - `mfenced` loses its fences and separators, `mlabeledtr` its label and `menclose` its enclosure; content MathML
+    prints nothing; `mstack` and `mlongdiv` run together on one line;
+  - `epub:switch` prints its case and its default.
+
+  The finding follows from the source. An element that the book hides with `display: none` is therefore reported too: the
+  layout gives lost media and a hidden element the same empty bounds, so it cannot tell them apart.
+- **A formula that runs past the edge of its page** is cut off, with a finding (`PrintUnsupported.WideFormula`).
 - **No line in the page model** for formulas, drawings and vertical text (`PrintCapabilities.PageModelLimits`). They have
   no source anchor, and a page with nothing else counts as a page without text, so it carries no header or footer. The
   page model has no geometry of pictures either; the PDF holds them.

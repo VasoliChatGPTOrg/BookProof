@@ -72,12 +72,12 @@ public sealed partial class StudioWindow
         var request = ++ _refreshRequests;
         var previous = ReviewActions.CaptureSelection();
         bool canceled = false, shown = false;
-        await ValidationChecks.RefreshAsync( Report, Show );
+        await ValidationChecks.RefreshAsync( Report, ShowWorkspace );
         if ( !canceled || shown || _closed || request != _refreshRequests || !ReferenceEquals( session, Session ) )
             return;
         // Cancel ends the wait for the results. The change that asked for the refresh, such as an opened book, is shown without them (#63).
         _analysis.ForgetOtherBooks( session.Project );
-        await Show();
+        await ShowWorkspace();
         GlobalStatus.Text = UiText.RefreshCanceled;
         return;
 
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
             cancel();
         } );
 
-        Task Show()
+        Task ShowWorkspace()
         {
             shown = true;
             return RefreshWorkspaceAsync( captureLocations, previous );

@@ -17,15 +17,72 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
   - An issue closes on a passing GitHub job that contains its commits. Since 2026-12-22 the owner also accepts a request
     to close an issue on local evidence. The evidence is written on the issue first, with the commit that was tested.
 - **Desktop tooling.** `native-desktop` and `avalonia-devtools` are unavailable in the cloud container. The GUI
-  evidence is the headless suite and the captures.
+  evidence is the headless suite and the captures. For real windows, `scripts/native-desktop.cjs` runs in a virtual
+  X11 screen (Xvfb with a window manager, `xdotool`, `wmctrl`). These packages are not part of the environment.
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
+
+## 2026-12-23: #521, the foundation for 73 interface languages (runner Opus-5)
+
+- **Assignment.** Everything a language needs apart from its text, so that a language is only data. No translation was started.
+- **New.** `InterfaceLocales` registers the 73 languages and the Italian alias. The selector finds a language by its own or its
+  English name and offers only languages with text. The interface mirrors for right-to-left languages, while the book, its
+  source, scans and sketches do not. `InterfaceFonts` names the fonts of each script. `tools/BookProof.Catalogs` has `status`,
+  `missing`, `problems`, `export` and `import`. The macOS launcher takes its messages from every `UiText` catalog, and
+  `--language <tag> --capture-gui <folder>` renders the pictures in a language.
+- **Found and corrected.** After a live language change, later events read their text in the previous language, because the
+  culture was set only on the flow of the command. A change's kind stood in English in the correction panel.
+- **Limits.** .NET drops the private part of `la-x-…` and `bo-x-classic`, so their catalogs carry a variant (`la-CLASSIC`).
+  MSBuild needs one more target for 23 languages, which the design document holds. A browser has no system fonts. No expert
+  reviewed the names and scripts of the historical languages. Details: [localization](design/localization.md).
 
 ## Archive checkpoint — 2026-12-09
 
 All handover entries through the recorded 9 December snapshot have been transferred into their tracked GitHub issues. Verbatim archives: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641) (through 8 December) and [#685](https://github.com/VasoliChatGPTOrg/BookProof/issues/685) (9 December). Owner accepted the closure list; 28 delivered issues were closed, and residual acceptance is tracked in #686–#691 and existing open issues. Original snapshots remain in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+## 2026-12-23 — the program on a real desktop, and long books (#63)
+
+- **Method.** The program ran in a real window system on Linux (Xvfb with Openbox, later with Metacity), driven by keyboard and mouse, at 100, 150 and
+  200 %, with books of up to 840,000 words. Every command that is offered was run in five states, and every button of 12 workspaces was pressed.
+- **Long books.** A long text beside one that shares only common words was compared without an end (`ExactDiffMaximumEdits`). Cancel left the previous book on
+  the screen. The Inspector rebuilt hidden tabs with every key (`ShownContent`). A letter now shows after 0.1 to 0.2 s in most cases, before 0.45 to 0.6 s.
+- **Windows and dialogs.** `App.KeepOnScreen` limits the main window and every dialog to the work area. Six dialogs had no size of their own.
+- **Keyboard.** `App.AskAsync` gives the keyboard back to the floating window that had it. `AttachFloatingKeys` gives the window of a document the shortcuts.
+  `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
+- **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
+  opens at another control.
+- **Permanent checks.** `EveryOfferedCommandRuns` runs all offered commands. `scripts/native-desktop.cjs` drives the desktop program: 19 of 19 with Openbox
+  at 100 and 200 %, 18 of 19 with Metacity (a limit of Avalonia's GTK dialog, see [PLATFORMS](PLATFORMS.md)).
+- **Limits.** The Windows and macOS parts of the script have run only against stand-ins for the functions of these systems (the real `native-desktop.ps1` under
+  PowerShell 7.5, and the JavaScript for System Events in Node). Codex adds them to `build.yml`. No signed bundle was available for the place of the crash
+  reports on macOS.
+
+## 2026-12-23 — a status bar whose texts keep apart (#61, #573)
+
+- **What was wrong.** The parts of the bar stood in columns that did not know their content. On a 390-wide phone the Serbian counts ran past the edge. In a
+  window of 1480 a running comparison pushed the segments under the location of the document.
+- **What is new.** `StatusLayout` shares the width by priority. Zoom, running work, segments and the reviewed count come first, then the location, the reading
+  position and the note on local processing, which trim. When the first ones do not fit, the bar takes another row. The progress bar has its stated 72 DIP
+  (the theme held it at 200) and *Cancel* stands on the line of the texts.
+- **Checks.** `ShellChecks.StatusBarWithRunningWork` (1920 to 700 DIP) and `SingleViewTests.PhoneStatus` (390 and 320 DIP), both in English and both
+  Serbian scripts, at rest and with running work.
+- **Limits.** Pictures and checks are headless. A real window was not tried again.
+
+## 2026-12-23 — four workspaces that open for their purpose (#421)
+
+- **Assignment.** Styles, References, Accessibility and Automation open with the panels and commands of their purpose. Only References did.
+- **Panels.** Styles opens with the gallery, the classes and the Inspector, Accessibility with the structure and Problems, Automation with its
+  plan. All of them existed; each workspace module names them by their IDs. `ShellChecks.PurposeWorkspaces` checks the project, a second window,
+  the exported workspace and the refusals for a read-only book.
+- **Contrast.** The accessibility audit had no contrast check. `ContrastAudit` reads the stated colors through the cascade and reports each pair
+  below WCAG 2.2, 1.4.3 once per document, at its first element. 8,000 paragraphs in #888 under 300 rules took 1.1 s in this container, also
+  nested four deep. The computed size of a text is asked once for each kind of element; asked for every element it took 25 s.
+- **Phone.** The caption of the open tab pushed *Collapse ribbon* off a 390-wide screen in three of the workspaces. The limit that a compact
+  desktop has for that caption now also holds where the application draws no window buttons.
+- **Limits.** A document with a remote, missing or importing stylesheet has no contrast findings. Contrast over images, in see-through colors and under `@media` is not known and not reported. A page without a stated background
+  counts as white. Windows, macOS and real devices were not tried.
 
 ## 2026-12-23 — a second view of its own, and a window that is dragged home (#623)
 
@@ -57,9 +114,22 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   tall, pictures) and `PrintArtifactSuite.cs` in the contracts (one layout for every output, exact revision and profile,
   invalid drafts).
 - **New page.** [PRINT-CAPABILITIES.md](design/PRINT-CAPABILITIES.md) states what the engine sets and its limits.
-- **Limits.** Some content is lost without a finding (`iframe`, `canvas`, parts of MathML, `epub:switch`), and the anchor of
-  a cell in a table without a `tbody` names one. The page lists them; the correction belongs to the owner of the print code.
+- **Corrected.** Content the engine cannot set (`iframe`, `canvas`, parts of MathML, `epub:switch`) and a formula past the
+  edge of its page are findings now (`PrintUnsupportedContent.cs`). The anchor of a cell names no `tbody` the source lacks.
+- **Measured.** The check of 10,000 formulas takes 0.6 s of a 21 s print of 667 pages.
+- **Limits.** The page lists them. An element the book hides with `display: none` is reported too: the scan
+  reads the source, and the layout gives lost media and a hidden element the same empty bounds.
 - **Not verified.** Windows, macOS and a real printer.
+
+## 2026-12-23 — Structure, Review and Publishing open for their purpose (#420)
+
+- **Assignment.** Runner Opus-3. The audit found the commands and panels of the three workspaces on main (#463, #464, #470, #600, #602).
+- **New.** Review opens with Contents, the annotations and, in front, the proofing findings. Publishing opens with the
+  Publication pane. The annotations pane has *Add note*, so a comment starts where the comments are listed.
+- **Check.** `PurposeWorkspacesShareOneSession` takes one session through the three workspaces with a valid and an invalid
+  draft, up to the exported book and back by Undo. The phone and tablet check of #421 also opens Review and Publishing.
+- **Limits.** Where a window has no room beside the text, the Publication pane waits behind its command (#467). The
+  mock-up's own Structure tab stays covered by the EPUB ribbon and the Structure pane. Real devices were not used.
 
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 

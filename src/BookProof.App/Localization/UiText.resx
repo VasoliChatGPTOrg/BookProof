@@ -603,4 +603,7 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Zotero web API connection</value>
   </data>
+  <data name="AnInterfaceCatalogIsMissing" xml:space="preserve">
+    <value>The interface catalog {0} has no text in {1}</value>
+  </data>
 </root>
