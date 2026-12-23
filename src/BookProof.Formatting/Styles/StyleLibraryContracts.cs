@@ -50,11 +50,9 @@ public interface IStyleLibraryDialogs
 /// What the style library needs from the workspace that hosts it beyond a style target: the selected style, the edit
 /// queue, and the files it reads and writes. The host owns the windows, the pickers and the write guard.
 /// </summary>
-public interface IStyleLibraryHost : IStyleTargetHost
+public interface IStyleLibraryHost : IStyleSelectionHost
 {
     Task NavigateAsync( DocumentLocation location );
-
-    string SelectedStyleId { get; set; }
 
     /// <summary>The path of the active document when it is on the revision side.</summary>
     string? ActiveRevisionPath { get; }

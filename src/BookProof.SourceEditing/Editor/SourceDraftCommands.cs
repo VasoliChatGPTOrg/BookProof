@@ -9,7 +9,7 @@ public sealed partial class SourceDraftCommands( ISourceCommandHost host )
 
     private SourceSelectionState Selections => host.Selections;
 
-    public async Task FormatSourceAsync()
+    private async Task FormatSourceAsync()
     {
         if ( host.CommandRefused( "format-source" ) )
             return;
@@ -60,7 +60,7 @@ public sealed partial class SourceDraftCommands( ISourceCommandHost host )
         return ControlsText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, string.Join( ", ", refused ) );
     }
 
-    public async Task CleanSourceAsync()
+    private async Task CleanSourceAsync()
     {
         if ( host.CommandRefused( "clean-html" ) )
             return;
@@ -93,7 +93,7 @@ public sealed partial class SourceDraftCommands( ISourceCommandHost host )
         host.ShowStatus( ControlsText.Format( SourceEditingText.CleanupEditsPlacedInTheActiveDraft, preview.Changes.Count, host.UndoShortcut ) );
     }
 
-    public async Task EditSourceStructureAsync( SourceTagEdit edit )
+    private async Task EditSourceStructureAsync( SourceTagEdit edit )
     {
         var command = edit.Id;
         if ( host.CommandRefused( command ) )

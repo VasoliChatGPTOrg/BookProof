@@ -11,10 +11,10 @@ public sealed class SyncCommands( Action<SynchronizationMode> selectMode, Action
     public const string Locked = "sync-locked";
     public const string Manual = "sync-manual";
     public const string Now = "sync-now";
-    public const string Books = "sync-books";
-    public const string PdfOriginal = "sync-pdf-original";
-    public const string PdfRevision = "sync-pdf-revision";
-    public const string All = "sync-all";
+    private const string Books = "sync-books";
+    private const string PdfOriginal = "sync-pdf-original";
+    private const string PdfRevision = "sync-pdf-revision";
+    private const string All = "sync-all";
     public const string Smooth = "sync-smooth";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Alignment { get; } = [

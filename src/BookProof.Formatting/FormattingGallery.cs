@@ -104,7 +104,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
         }
     }
 
-    public void AttachStylePreview( Button button, NamedStyle style ) => PreviewOn( button, () => PreviewStyle( style ) );
+    private void AttachStylePreview( Button button, NamedStyle style ) => PreviewOn( button, () => PreviewStyle( style ) );
 
     private void PreviewStyle( NamedStyle style )
     {
@@ -213,7 +213,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
     /// The expanded style gallery: every style as a whole card, grouped as paragraph and character styles, and the style
     /// actions as a list below. Hovering previews, a click applies and closes.
     /// </summary>
-    public ScrollViewer ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
+    private ScrollViewer ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
     {
         var panel = GalleryPanel( FormattingText.Styles, flyout );
         foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ) )

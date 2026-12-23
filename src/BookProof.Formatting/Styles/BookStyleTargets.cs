@@ -22,6 +22,12 @@ public interface IStyleTargetHost
     Task RefreshAsync( bool structureChanged );
 }
 
+/// <summary>The style selected by the library or by creating a style from a paragraph.</summary>
+public interface IStyleSelectionHost : IStyleTargetHost
+{
+    string SelectedStyleId { get; set; }
+}
+
 /// <summary>
 /// Captures the book a style operation was asked for, tells whether an answer still belongs to it and shows the
 /// result. Every workflow of the style library and the book designs starts and ends here.
