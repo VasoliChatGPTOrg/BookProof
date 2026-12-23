@@ -157,7 +157,8 @@ public sealed partial class SourceEditingSuite
         void CheckCommands( bool inCode ) => Assert.Equal( ( inCode, inCode ), ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null ) );
     } );
 
-    // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction.
+    // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction. Undo and Redo of a format that takes the place of another one,
+    // or that spans paragraphs, change the markup on both sides of a text (#240: the format painter clears what it painted, also after Undo and Redo).
     [ Fact( DisplayName = "A selection stays at its text when the draft changes before it, inside it, at its ends or behind it" ) ]
     public void SelectionFollowsText()
     {
@@ -173,17 +174,23 @@ public sealed partial class SourceEditingSuite
         // Bold around the selected word, a list around the whole text, and Undo of both.
         CheckText( "one <b>two</b> four", "two" );
         CheckText( "<ul><li>one two four</li></ul>", "two" );
+        CheckMarkup( "one <u id='w'>two</u> four", "one <span id=\"w\"><b><i>two</i></b></span> four", "two", "two" );
+        CheckMarkup( "<p>one</p><p>two</p><p>four</p>", "<p><b>one</b></p><p><b>two</b></p><p><b>four</b></p>", "one</p><p>two", "one</b></p><p><b>two" );
         Assert.True( new SourceSelection( 4, 4 ).Through( text, "one or two four" ) == new SourceSelection( 4, 4 ) );
+        Assert.True( new SourceSelection( 9, 9 ).Through( "one <u>two</u> four", "one <b><i>two</i></b> four" ) == new SourceSelection( 12, 12 ) );
         return;
 
-        void CheckText( string changed, string selected )
+        void CheckText( string changed, string selected ) => CheckMarkup( text, changed, "two", selected );
+
+        static void CheckMarkup( string before, string changed, string selected, string expected )
         {
-            foreach ( var selection in new SourceSelection[] { new( 4, 7 ), new( 7, 4 ) } )
+            var ( start, end ) = ( before.IndexOf( selected, StringComparison.Ordinal ), before.IndexOf( selected, StringComparison.Ordinal ) + selected.Length );
+            foreach ( var selection in new SourceSelection[] { new( start, end ), new( end, start ) } )
             {
-                var ( anchor, active ) = selection.Through( text, changed );
-                Assert.Equal( selected, changed[ Math.Min( anchor, active ) .. Math.Max( anchor, active ) ] );
+                var ( anchor, active ) = selection.Through( before, changed );
+                Assert.Equal( expected, changed[ Math.Min( anchor, active ) .. Math.Max( anchor, active ) ] );
                 Assert.True( anchor == active || anchor < active == selection.Anchor < selection.Active, "The selection changed its direction" );
-                Assert.True( anchor == active || new SourceSelection( anchor, active ).Through( changed, text ) == selection, "The way back leads elsewhere from: " + changed );
+                Assert.True( anchor == active || new SourceSelection( anchor, active ).Through( changed, before ) == selection, "The way back leads elsewhere from: " + changed );
             }
         }
     }

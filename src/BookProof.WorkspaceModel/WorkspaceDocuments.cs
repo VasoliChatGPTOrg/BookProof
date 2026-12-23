@@ -42,12 +42,13 @@ public sealed partial class WorkspaceState
         return !release;
     }
 
-    /// <summary>Follows a renamed resource in the open documents, the active and reading resources, its view state and bookmarks.</summary>
+    /// <summary>Follows a renamed resource in the open documents, the active and reading resources, the state and the places of its views and the bookmarks.</summary>
     public void RenameResource( BookSide side, string from, string to )
     {
         ShowInstead( side, from, to );
         if ( SplitOf( side, from ) is { } split )
         {
+            split.Second.Rename( from, to );
             DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
             {
                 Path = to
@@ -56,6 +57,7 @@ public sealed partial class WorkspaceState
 
         if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == from )
         {
+            floating.View.Rename( from, to );
             FloatingDocument = floating with
             {
                 Path = to
@@ -64,6 +66,7 @@ public sealed partial class WorkspaceState
 
         if ( Documents.Remove( ViewKey( side, from ), out var view ) )
         {
+            view.Rename( from, to );
             Documents[ ViewKey( side, to ) ] = view;
         }
 

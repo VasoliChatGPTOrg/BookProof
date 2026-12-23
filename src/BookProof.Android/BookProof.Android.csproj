@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The Android head: one activity that hosts the single-view build. It uses no Google Play services. -->
+  <Import Project="../../build/Mobile.props" />
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
     <OutputType>Exe</OutputType>

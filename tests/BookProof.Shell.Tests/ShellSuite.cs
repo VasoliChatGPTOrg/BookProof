@@ -32,6 +32,43 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
 
     private static readonly WorkspaceDescriptor EditLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
     private static readonly WorkspaceDescriptor CompareLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Compare );
+
+    [ Fact( DisplayName = "Project menu sections retain their independent placement ranks and localized captions" ) ]
+    public void RegistersProjectMenuPlacements()
+    {
+        Assert.Equal( [ ( "project", 10 ), ( "save", 20 ), ( "sources", 30 ), ( "application", 40 ) ],
+            Services.GetServices<ApplicationMenuSection>().Select( section => ( section.Id, section.Order ) ) );
+        var commands = Services.GetServices<MenuPlacement>().Where( placement => placement.Section != ApplicationMenuSection.Settings ).ToArray();
+        Assert.Equal( [
+            ( "project", "new-project", 10 ),
+            ( "project", "open-project", 20 ),
+            ( "project", "open-revision", 30 ),
+            ( "project", "close-project", 40 ),
+            ( "save", "save", 10 ),
+            ( "save", "save-project-as", 20 ),
+            ( "save", "export", 30 ),
+            ( "sources", "open-original", 10 ),
+            ( "sources", "open-pdf", 20 ),
+            ( "application", "project-properties", 10 ),
+            ( "application", "revert-project", 20 ),
+            ( "application", "settings", 30 ) ],
+            commands.Select( placement => ( placement.Section, placement.Command, placement.Order ) ) );
+        Assert.Equal( [
+            ShellText.NewProject,
+            ShellText.OpenProject,
+            ShellText.OpenEpub,
+            ShellText.CloseProject,
+            ShellText.SaveProject,
+            ShellText.SaveProjectAs,
+            ControlsText.ExportEPUB,
+            ShellText.OpenOriginalBook,
+            ShellText.OpenOriginalPDF,
+            ShellText.ProjectProperties,
+            ShellText.RevertProject,
+            ShellText.Settings ],
+            commands.Select( placement => placement.Label() ) );
+    }
+
     // #647 and #652. A custom menu can outlive a feature. Only installed commands appear, in placement order.
     [ AvaloniaFact( DisplayName = "Context menus retain unavailable definitions but omit absent commands" ) ]
     public void InstalledContextCommands()

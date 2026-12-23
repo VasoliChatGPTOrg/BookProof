@@ -14,35 +14,50 @@ public readonly record struct SourceSelection( int Anchor, int Active )
     public SourceSelection Clamp( int length ) => new( Math.Clamp( Anchor, 0, length ), Math.Clamp( Active, 0, length ) );
 
     /// <summary>
-    /// The same selection after the text changed elsewhere, as by an edit in another view of the draft (#623): it stays at its text. Markup that is written around a text, or taken away from it, leaves
-    /// the text between.
+    /// The same selection after the source changed elsewhere, as by an edit in another view of the draft (#623): it stays at its text. Where an edit changes only the markup around a text, or Undo takes
+    /// such an edit back, every place goes along with its character.
     /// </summary>
     public SourceSelection Through( string before, string after )
     {
         var changed = SourceText.ChangedRange( before, after );
-        var ( offset, written, removed ) = ( changed.Offset, changed.Length, changed.Length + before.Length - after.Length );
-        var wraps = written > removed;
-        var lead = wraps ? after.IndexOf( before.Substring( offset, removed ), offset, written, StringComparison.Ordinal ) - offset :
-            before.IndexOf( after.Substring( offset, written ), offset, removed, StringComparison.Ordinal ) - offset;
-        // From the end of the text to its beginning, so that no edit moves the place of the next one.
-        ( int Offset, int Removed, int Written )[] edits = lead < 0 ? [ ( offset, removed, written ) ] :
-            wraps ? [ ( offset + removed, 0, written - removed - lead ), ( offset, 0, lead ) ] :
-            [ ( offset + lead + written, removed - written - lead, 0 ), ( offset, lead, 0 ) ];
-        var end = Math.Max( Anchor, Active );
+        var ( offset, removed, written ) = ( changed.Offset, changed.Length + before.Length - after.Length, changed.Length );
+        var insideTag = offset > 0 && before.LastIndexOf( '<', offset - 1 ) > before.LastIndexOf( '>', offset - 1 );
+        var ( old, now ) = ( TextIn( before, removed ), TextIn( after, written ) );
+        var sameText = old.Count > 0 && old.Select( place => before[ place ] ).SequenceEqual( now.Select( place => after[ place ] ) );
+        var ( end, isCaret ) = ( Math.Max( Anchor, Active ), Anchor == Active );
         return new( Move( Anchor ), Move( Active ) );
+
+        // The places of the characters in the changed part that are text and not markup.
+        List<int> TextIn( string source, int length )
+        {
+            var ( places, tag ) = ( new List<int>(), insideTag );
+            for ( var place = offset; place < offset + length; place ++ )
+            {
+                tag |= source[ place ] == '<';
+                if ( !tag )
+                {
+                    places.Add( place );
+                }
+
+                tag &= source[ place ] != '>';
+            }
+
+            return places;
+        }
 
         int Move( int place )
         {
-            var at = place;
-            foreach ( var edit in edits )
-            {
-                // A caret stays before text that is written at its place, and a selection does not take that text in at either end.
-                if ( at < edit.Offset || at == edit.Offset && place == end )
-                    continue;
-                at = at >= edit.Offset + edit.Removed ? at - edit.Removed + edit.Written : Math.Min( at, edit.Offset + edit.Written );
-            }
-
-            return at;
+            // A caret stays before text that is written at its place, and a selection does not take that text in at either end.
+            if ( place < offset || !sameText && place == offset && place == end )
+                return place;
+            if ( place > offset + removed || !sameText )
+                return place >= offset + removed ? place - removed + written : Math.Min( place, offset + written );
+            var index = old.BinarySearch( place );
+            var next = index < 0 ? ~ index : index;
+            // The end of a selection belongs to the character before it, as a caret does that stands behind its text, and every other place to the character after it.
+            if ( isCaret ? index < 0 : place == end )
+                return next > 0 ? now[ next - 1 ] + 1 : Math.Min( place, now[ 0 ] );
+            return next < now.Count ? now[ next ] : Math.Max( place - removed + written, now[ ^ 1 ] + 1 );
         }
     }
 

@@ -110,6 +110,25 @@ public sealed class DocumentViewState
     /// <summary>The state for another view of the document, which starts with the caret and the place of this one.</summary>
     internal DocumentViewState Copy() => ( DocumentViewState ) MemberwiseClone();
 
+    /// <summary>The caret, the selection and the places go on in the document under its new name.</summary>
+    internal void Rename( string from, string to )
+    {
+        Position = Position is null ? null : Renamed( Position );
+        Selection = Selection is null ? null : new( Renamed( Selection.Anchor ), Renamed( Selection.Active ) );
+        ( Reading, CodeReading, DesignReading ) = ( Read( Reading ), Read( CodeReading ), Read( DesignReading ) );
+        return;
+
+        DocumentLocation Renamed( DocumentLocation place ) => place.Path == from ? place with
+        {
+            Path = to
+        } : place;
+
+        ReadingPosition? Read( ReadingPosition? reading ) => reading is null ? null : reading with
+        {
+            Location = Renamed( reading.Location )
+        };
+    }
+
     /// <summary>Goes on with the caret, the selection and the line on the screen of a view that showed the document's Code.</summary>
     internal void GoOnWith( DocumentViewState code )
     {

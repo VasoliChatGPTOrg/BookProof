@@ -356,6 +356,38 @@ public sealed partial class PreparationSuite
         string Edited( string from, string to ) => text.Replace( from, to, StringComparison.Ordinal );
     }
 
+    [ Fact( DisplayName = "Text, CSS and HTML use the same version-one scope fields and refuse a null path in any rule file" ) ]
+    public void ValidatesRuleFileScopes()
+    {
+        var scope = TransformScope.Listed( [ TransformChapter ] );
+        ( string Json, Func<string, TransformScope> ReadScope )[] files = [
+            ( TransformRuleFile.Serialize( new( [ LiteralRule( "x", "y" ) with
+            {
+                Scope = scope
+            } ] ) ),
+                json => TransformRuleFile.Parse( json ).Rules.Single().Scope ),
+            ( CssTransformRuleFile.Serialize( new( [ CssRule( "p.note", "text-align: right" ) with
+            {
+                Scope = scope
+            } ] ) ),
+                json => CssTransformRuleFile.Parse( json ).Rules.Single().Scope ),
+            ( HtmlTransformRuleFile.Serialize( new( [ HtmlRule( "h1", "h2" ) with
+            {
+                Scope = scope
+            } ] ) ),
+                json => HtmlTransformRuleFile.Parse( json ).Rules.Single().Scope )
+        ];
+
+        foreach ( var ( json, readScope ) in files )
+        {
+            Assert.Contains( "\"scope\": \"listedResources\"", json, StringComparison.Ordinal );
+            Assert.Equal( scope, readScope( json ) );
+            var damaged = json.Replace( $"\"{TransformChapter}\"", "null", StringComparison.Ordinal );
+            Assert.NotEqual( json, damaged );
+            Assert.Equal( PreparationText.TheTransformRulesFileCannotBeRead, Refusal( () => readScope( damaged ) ) );
+        }
+    }
+
     // Issue #454 (no implicit canonical edit, unchanged original): a session dry run reads the Revision with its valid
     // drafts and leaves every resource byte of both books, every draft and the history as they were; an invalid draft
     // refuses it under the shared draft policy and is kept.

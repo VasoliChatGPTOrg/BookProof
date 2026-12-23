@@ -124,6 +124,31 @@ public sealed partial class ProjectSuite
         static bool Stood( FloatingToolBounds? bounds ) => bounds is { HasPosition: true, X: 40, Y: 60, Width: 520, Height: 360 };
     }
 
+    // Issue #623 ("independent selection/scroll", "session preserved") and #39 (EPUB-03: renaming a file updates what names it): the places in the views of a renamed document named the old file, so
+    // the pane went back to the beginning.
+    [ Theory( DisplayName = "The caret, the selection and the places of every view stay in a document that is renamed" ), InlineData( false ), InlineData( true ) ]
+    public void RenamedDocumentKeepsPlaces( bool window )
+    {
+        const string renamed = "renamed.xhtml";
+        var ( workspace, pane ) = SplitWorkspace();
+        if ( window )
+        {
+            workspace.Float( BookSide.Revision, SplitChapter );
+        }
+
+        var beside = window ? workspace.FloatingDocument!.View : SplitOf( workspace ).Second;
+        Show( beside, 9, 2 );
+        workspace.RenameResource( BookSide.Revision, SplitChapter, renamed );
+        Assert.True( ReferenceEquals( window ? workspace.FloatingDocument!.View : workspace.SplitOf( BookSide.Revision, renamed )!.Second, beside )
+            && ReferenceEquals( workspace.ViewFor( BookSide.Revision, renamed ), pane ) );
+        Assert.True( Shows( pane, 5, 0 ) && Shows( beside, 9, 2 ) );
+        Assert.All( Places( pane ).Concat( Places( beside ) ), place => Assert.Equal( renamed, place?.Path ) );
+        return;
+
+        static DocumentLocation?[] Places( DocumentViewState view ) =>
+            [ view.Position, view.Selection?.Anchor, view.Selection?.Active, view.Reading?.Location, view.CodeReading?.Location, view.DesignReading?.Location ];
+    }
+
     // Issue #623 ("Verify independent selection/scroll, Undo across views, … compare/read-only boundaries"): the commands of a document act in the view that the reader works in. That is a matter of
     // the moment: the page of the second view is for reading, a comparison shows the pane alone, and a project that is opened again begins in its pane.
     [ Fact( DisplayName = "A view beside the pane is in use while the reader works in its Code, and the pane is in use otherwise and after opening the project again" ) ]
@@ -181,7 +206,12 @@ public sealed partial class ProjectSuite
     private static void Show( DocumentViewState view, int caret, int paragraph )
     {
         view.SelectionStart = view.SelectionEnd = caret;
-        view.Reading = view.CodeReading = new( new( BookSide.Revision, SplitChapter )
+        view.Position = new( BookSide.Revision, SplitChapter )
+        {
+            SourceOffset = caret
+        };
+        view.Selection = new( view.Position, view.Position );
+        view.Reading = view.CodeReading = view.DesignReading = new( new( BookSide.Revision, SplitChapter )
         {
             BlockIndex = paragraph
         } );

@@ -33,11 +33,8 @@ public sealed partial class EpubStructureEditor<TOwner>
     /// </summary>
     private async Task GenerateTableOfContentsAsync()
     {
-        if ( ContentsUnavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( ContentsUnavailable() ) )
             return;
-        }
 
         if ( await host.Dialogs.TocLevelAsync( host.Owner ) is not { } level )
             return;
@@ -63,24 +60,13 @@ public sealed partial class EpubStructureEditor<TOwner>
     /// </summary>
     private async Task EditPageListAsync()
     {
-        if ( ContentsUnavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( ContentsUnavailable() ) )
             return;
-        }
 
         var session = Session;
         var revision = session.Project.After!;
-        PageListForm current;
-        try
-        {
-            current = PageList.Read( revision );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, EpubStructureText.RibbonPageList, EpubStructureText.PageListCouldNotBeChanged );
+        if ( ReadForm( () => PageList.Read( revision ), Report ) is not { } current )
             return;
-        }
 
         var request = new PageListDialogRequest( current.Entries, PageList.Markers( revision, current.NavigationPath ),
             entries => PageList.Rows( revision, current.NavigationPath, entries ) );
@@ -92,18 +78,11 @@ public sealed partial class EpubStructureEditor<TOwner>
             return;
         }
 
-        try
-        {
-            await session.EditPageListAsync( current, changed );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, EpubStructureText.RibbonPageList, EpubStructureText.PageListCouldNotBeChanged );
-            return;
-        }
+        await ApplyFormAsync( () => session.EditPageListAsync( current, changed ), Report,
+            () => ControlsText.Format( EpubStructureText.PageListChanged, changed.Length ) );
+        return;
 
-        await host.RefreshAfterStructureChangeAsync();
-        host.Status = ControlsText.Format( EpubStructureText.PageListChanged, changed.Length );
+        void Report( Exception error ) => host.Report( error, EpubStructureText.RibbonPageList, EpubStructureText.PageListCouldNotBeChanged );
     }
 
     // The three navigation commands share one manifest lookup across caret moves.
@@ -129,24 +108,13 @@ public sealed partial class EpubStructureEditor<TOwner>
     /// </summary>
     private async Task EditTableOfContentsAsync( Func<TocForm, TocForm>? propose )
     {
-        if ( ContentsUnavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( ContentsUnavailable() ) )
             return;
-        }
 
         var session = Session;
         var revision = session.Project.After!;
-        TocForm current;
-        try
-        {
-            current = TableOfContents.Read( revision );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, ControlsText.Contents, EpubStructureText.TableOfContentsCouldNotBeChanged );
+        if ( ReadForm( () => TableOfContents.Read( revision ), Report ) is not { } current )
             return;
-        }
 
         var shown = propose?.Invoke( current ) ?? current;
         var request = new TocDialogRequest( shown, entries => TableOfContents.Rows( revision, current, entries ), TableOfContents.Targets( revision, current.NavigationPath ) );
@@ -159,17 +127,9 @@ public sealed partial class EpubStructureEditor<TOwner>
             return;
         }
 
-        try
-        {
-            await session.EditTableOfContentsAsync( changed );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, ControlsText.Contents, EpubStructureText.TableOfContentsCouldNotBeChanged );
-            return;
-        }
+        await ApplyFormAsync( () => session.EditTableOfContentsAsync( changed ), Report, () => EpubStructureText.TableOfContentsChanged );
+        return;
 
-        await host.RefreshAfterStructureChangeAsync();
-        host.Status = EpubStructureText.TableOfContentsChanged;
+        void Report( Exception error ) => host.Report( error, ControlsText.Contents, EpubStructureText.TableOfContentsCouldNotBeChanged );
     }
 }

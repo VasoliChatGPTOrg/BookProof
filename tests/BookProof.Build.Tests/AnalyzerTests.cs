@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -62,6 +63,23 @@ public sealed class AnalyzerTests
             Assert.Contains( $"StartsWith('{tree}/')", condition );
         }
         Assert.Empty( Targets.Descendants( "NoWarn" ) );
+    }
+
+    // #621. The Android and the iOS head have frameworks of their own, which the shared targets do not name. Their platform code gets the same analyzers from the file that only they import, and what
+    // these report stops the build there as well.
+    [ Theory ]
+    [ InlineData( "Android" ) ]
+    [ InlineData( "iOS" ) ]
+    public async Task MobileHeadsEnableAnalysis( string head )
+    {
+        string[] importers = [ .. Files( "*.csproj" ).Where( file => XElement.Load( file ).Descendants( "Import" ).Any( IsMobile ) ).Select( file => Path.GetFileNameWithoutExtension( file ) ).Order( StringComparer.Ordinal ) ];
+        Assert.Equal( [ "BookProof.Android", "BookProof.iOS" ], importers );
+        var output = await RunAsync( Root, 0, "dotnet", "msbuild", "src/BookProof." + head, "-nologo", "-getProperty:EnableTrimAnalyzer,EnableSingleFileAnalyzer,EnableAotAnalyzer,TreatWarningsAsErrors" );
+        using var evaluation = JsonDocument.Parse( output );
+        Assert.All( evaluation.RootElement.GetProperty( "Properties" ).EnumerateObject(), property => Assert.Equal( "true", property.Value.GetString() ) );
+        return;
+
+        static bool IsMobile( XElement import ) => ( ( string? ) import.Attribute( "Project" ) )?.EndsWith( "build/Mobile.props", StringComparison.Ordinal ) == true;
     }
 
     // #621. Check project overrides even when an edition isn't built in this job.

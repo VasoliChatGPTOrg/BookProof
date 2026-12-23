@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.EpubStructure.Localization;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
@@ -10,6 +11,53 @@ namespace Vipl.BookProof.EpubStructure.Tests;
 
 public sealed partial class EpubStructureSuite
 {
+    [ Fact( DisplayName = "Metadata reports read and apply refusals and refreshes once before reporting a committed edit" ) ]
+    public Task ReportsMetadataFormOutcomes() => WithRevision( async ( view, session ) =>
+    {
+        var host = new FileHost( session, view );
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        host.Editor.RegisterPackage( router );
+        var book = session.Project.After!;
+        var path = book.PackagePath!;
+        var original = book.Resources[ path ];
+        var version = session.ChangeVersion;
+        var refusal = $"{EpubStructureText.Metadata}: {EpubStructureText.MetadataCouldNotBeChanged}";
+
+        await Edit( _ => null );
+        Assert.Empty( host.Shown() );
+        await Edit( form => form );
+        Assert.Equal( [ EpubStructureText.MetadataUnchanged ], host.Shown() );
+        await Edit( form => form with
+        {
+            Title = " "
+        } );
+        Assert.Equal( [ refusal ], host.Shown() );
+        Assert.Equal( version, session.ChangeVersion );
+        Assert.False( session.CanUndo );
+
+        await Edit( form => form with
+        {
+            Title = "New title"
+        } );
+        Assert.Equal( [ "refresh", EpubStructureText.MetadataChanged ], host.Shown() );
+        Assert.Equal( "New title", PackageMetadata.Read( session.Project.After! ).Title );
+        Assert.Equal( 1, session.HistoryCount );
+        await session.UndoAsync( TestContext.Current.CancellationToken );
+        Assert.Equal( original.ToArray(), session.Project.After!.Resources[ path ].ToArray() );
+
+        session.Project.After!.Resources[ path ] = [ .. "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'/>"u8 ];
+        await Edit( _ => throw new InvalidOperationException( "An unreadable package must not open the dialog." ) );
+        Assert.Equal( [ refusal ], host.Shown() );
+        Assert.False( session.CanUndo );
+        return;
+
+        async Task Edit( Func<MetadataForm, MetadataForm?> answer )
+        {
+            host.Metadata = answer;
+            Assert.Null( await router.ExecuteAsync( "metadata" ) );
+        }
+    } );
+
     // #39 (fe7d0cf76) and #581. Each file command names its result. Only an added document opens, a refusal is reported with the
     // book unchanged, and Cancel shows nothing.
     [ Fact( DisplayName = "File commands name the changed file, open an added document and report a refusal" ) ]
@@ -134,6 +182,8 @@ public sealed partial class EpubStructureSuite
         /// <summary>Answers the name dialog; no name cancels it.</summary>
         public Func<FileNameRequest, string?> Name { get; set; } = _ => throw new InvalidOperationException();
 
+        public Func<MetadataForm, MetadataForm?> Metadata { get; set; } = _ => throw new InvalidOperationException();
+
         /// <summary>The file that replaces the inspected resource; none cancels the picker.</summary>
         public Func<string?> Pick { get; set; } = () => throw new InvalidOperationException();
 
@@ -145,6 +195,8 @@ public sealed partial class EpubStructureSuite
 
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
             Task.FromResult( Name( request ) is { } name ? new FileNameChoice( name, request.DocumentTitle ) : null );
+
+        public Task<MetadataForm?> MetadataAsync( object owner, MetadataForm current ) => Task.FromResult( Metadata( current ) );
 
         public Task RefreshAfterStructureChangeAsync()
         {

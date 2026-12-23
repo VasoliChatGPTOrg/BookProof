@@ -36,12 +36,15 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **No second engine.** Both views show the one `SourceBuffer` of the document, with its one history. `LinkedEditors` places and reads any Code editor for any view state (`LinkedEditors.Places.cs`).
 - **The view in use.** Commands act where the keyboard was last. The workspace knows it (`WorkspaceState.WorkIn`, `ViewInUse`), and `DocumentViews.CodeInUse` gives its editor. Before, paste, the shortcuts
   and the ribbon acted in the first view while the caret blinked in the second, and Undo in the second view turned a pane in Design into Code.
-- **A caret stays at its text** when the other view writes above it (`SourceSelection.Through`). It stayed at its offset before, so it drifted. Markup that is written around a selected word or taken away
-  leaves the word selected, so Undo of *Bold* does too.
+- **A caret stays at its text** when the other view writes above it (`SourceSelection.Through`). It stayed at its offset before, so it drifted. Where an edit changes only the markup around a text, as a
+  format over several paragraphs and its Undo do, every place goes along with its character.
+- **A renamed document keeps its places.** The caret, the selection and the reading place of each view named the old file, so the pane went back to the beginning (`WorkspaceState.RenameResource`).
 - **A place at the top of a line is that line.** The offset of line 62 is 60.99999999999999 line heights. That was read as the end of line 61, so the pane went on one line off.
 - **Drag home** (`HeaderDrag`, one handle for the window of a document and that of a panel). The name in the header is the handle; what the window covers is no target; a mark shows the place between the
   tabs. The document returns with its caret, place and keyboard, and the next window opens where the last one stood.
 - **A window is a full place to work.** Undo steps its draft beside another chapter in the pane. A jump, a match and a finding go on in it; Find failed there before, because the pane has no editor for it.
+- **Timers in GUI checks.** The headless dispatcher looks at its timers only after a job, so `WaitForUi` and `PumpFramesFor` post an empty one. Before, the drag that scrolls Design went on when the
+  recovery copy was written, ten seconds after the book was opened.
 - **Limits.** The second view has no completion while typing, no context menu and no folding. Shortcuts other than Undo, Redo and those of the editor are not sent from the window to the workspace; the
   ribbon commands act in it while its document is the active one.
 

@@ -138,7 +138,7 @@ public sealed partial class LinkedEditors
         var location = reading.Location;
         var view = State.ViewFor( side, location.Path );
         var semantic = location.BlockIndex is null && location.ElementId is null && view.Position is { BlockIndex: not null } caret ? caret : location;
-        if ( BlockOf( Session.Open( side, location.Path ), semantic ) is { } block )
+        if ( ( semantic.BlockIndex ?? BlockOf( Session.Open( side, location.Path ), semantic ) ) is { } block )
         {
             host.Views[ side ].ScrollDesignBlock( location.Path, block, reading.Fraction, reading.OffBand );
         }

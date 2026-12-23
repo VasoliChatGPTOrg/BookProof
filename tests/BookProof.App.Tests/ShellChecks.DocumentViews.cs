@@ -109,6 +109,34 @@ public sealed partial class ShellChecks
         studio.CloseTestSession();
     }
 
+    // #623 ("independent selection/scroll", "session preserved") and #39 (EPUB-03, renaming a file): the places of the views named the file that was gone, so they went back to the beginning.
+    [ AvaloniaTheory( DisplayName = "Renaming a document leaves its pane and its second view at their places" ), InlineData( "view-code" ), InlineData( "view-design" ) ]
+    public void RenamedDocumentStaysInPlace( string view )
+    {
+        const string renamed = "renamed.xhtml";
+        var studio = OpenLongDocument();
+        SelectRevisionFile( Find<TreeView>( studio, "StudioBookTree" ), LongDocument );
+        Execute( studio, "view-code", "split-document-right" );
+        PlaceCaret( SecondCode( studio ), 63 );
+        ScrollTo( studio, SecondCode( studio ), 61 );
+        ScrollTo( studio, FirstCode( studio ), 20 );
+        Execute( studio, view );
+        Assert.Equal( 20, PaneTop( LongDocument ) );
+
+        studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( renamed, null ) );
+        Execute( studio, "file-rename" );
+        Settle( studio );
+        Assert.Equal( ( renamed, 20, 61, 63 ), ( studio.State.ActivePath, PaneTop( renamed ), TopParagraph( SecondCode( studio ) ), CaretParagraph( SecondCode( studio ) ) ) );
+        studio.CloseTestSession();
+        return;
+
+        int PaneTop( string path )
+        {
+            var pane = studio.Views[ BookSide.Revision ];
+            return view == "view-code" ? TopParagraph( pane.Editors[ path ] ) : TopParagraph( pane.DesignScroll! );
+        }
+    }
+
     // #623 ("drag floating window/tab back to strip redocks with focus, geometry and session preserved", "Verify … native drag"): the name in the header of the window is the handle. What the window
     // covers is no target, a drop beside the strip changes nothing, and a drop on the strip gives the tab the place where it fell. The pane goes on with the caret, the place and the keyboard of the
     // window, the edit stays one step of the history, and the next window opens where this one stood. Line 62 begins at 60.99999999999999 line heights, which was once read as the line above it.

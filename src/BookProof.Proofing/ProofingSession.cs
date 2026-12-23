@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace Vipl.BookProof.Proofing;
 
 public enum ProofingFilter
@@ -29,8 +27,9 @@ public readonly record struct ProofingFilters( ProofingFilter Category, string? 
 /// <summary>Filters belong to one document view. Custom workspaces can share a base layout and still have distinct searches.</summary>
 public sealed class ProofingSession : ISessionParticipant<EditingSession>
 {
-    private readonly ConditionalWeakTable<WorkspaceState, Dictionary<( WorkspaceKind Kind, string? CustomId ), ProofingFilters>> _filters = new();
-    private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _context;
+    // The participant belongs to one session scope, and that session keeps one WorkspaceState.
+    private readonly Dictionary<( WorkspaceKind Kind, string? CustomId ), ProofingFilters> _filters = [];
+    private ( WorkspaceKind Kind, string? CustomId )? _context;
     private EditingSession? _session;
 
     private ( ProofingDiagnostic Finding, string Replacement )? _chosen;
@@ -101,10 +100,10 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
-        if ( ReferenceEquals( _context?.State, _session?.Workspace ) )
-            return;
-        _context = null;
-        ActiveFinding = null;
+        if ( _session is not null && _context is null )
+        {
+            ActiveFinding = null;
+        }
     }
 
     public void Dispose()
@@ -121,7 +120,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     {
         if ( _session?.Workspace is not { } state )
             return false;
-        var context = ( state, state.ActiveWorkspace, customId );
+        var context = ( state.ActiveWorkspace, customId );
         if ( _context == context )
             return false;
         _context = context;
@@ -129,8 +128,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
         return true;
     }
 
-    public ProofingFilters Filters( string? customId ) => _session?.Workspace is { } state && _filters.TryGetValue( state, out var filters )
-        ? filters.GetValueOrDefault( ( state.ActiveWorkspace, customId ) ) : default;
+    public ProofingFilters Filters( string? customId ) => _session?.Workspace is { } state ? _filters.GetValueOrDefault( ( state.ActiveWorkspace, customId ) ) : default;
 
     public void SetSearch( string? customId, string text ) => Set( customId, Filters( customId ) with
     {
@@ -146,7 +144,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     {
         if ( _session?.Workspace is { } state )
         {
-            _filters.GetValue( state, static _ => [] )[ ( state.ActiveWorkspace, customId ) ] = filters;
+            _filters[ ( state.ActiveWorkspace, customId ) ] = filters;
         }
     }
 }
