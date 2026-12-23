@@ -4,6 +4,14 @@ The terms a translator chooses once and then uses everywhere. The *Entry* names 
 term; the translation of that entry is the term of the language. `InterfaceCatalogTests.GlossaryNamesEntriesOfTheInterface`
 checks that every entry exists with the English text given here. The [translation guide](translation-guide.md) has the other rules.
 
+Four words mean something else here than in everyday English:
+
+- **Draft** is what was typed in one document and not yet applied, not an early version of the whole book.
+- **Side** is one of the two books, Original or Revision. Only in the texts about printing is it a side of the paper.
+- **Spine** is the reading order inside an EPUB, not the back of a bound book.
+- **Resource** is a file inside the book, not a source of information. **Source** is the HTML text of a document, or in the texts
+  about citation a cited work.
+
 ## Editing and review
 
 | English text | Meaning | Entry |
