@@ -11,11 +11,14 @@ public sealed record ReadingChrome( Grid Shell, Control Ribbon, Control Status, 
 /// top edge reveals the ribbon until the pointer leaves it again, and Escape or the same command restores the workspace as it
 /// was. Nothing about the book, the drafts or the reading position changes.
 /// </summary>
-public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, Func<bool> maximized, Action toggleMaximized,
+public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, Func<Control> createBar, Func<bool> maximized, Action toggleMaximized,
     Action<bool, string> changed )
 {
     /// <summary>The height of the band at the window's top edge that reveals the ribbon in clean screen.</summary>
     private const double CleanRevealBand = 6;
+
+    /// <summary>The bar in the corner of the screen, which is made when the clean screen is first shown.</summary>
+    private readonly Lazy<Control> _bar = new( createBar );
 
     /// <summary>Whether clean screen maximized the editor itself, so leaving it restores the panels it hid.</summary>
     private bool _cleanMaximized;
@@ -58,6 +61,15 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
         view.Status.IsVisible = !clean;
         view.Tabs.IsVisible = !clean;
         CollapseRow( ( ( Grid ) view.DocumentHost.Content! ).RowDefinitions[ 0 ], clean );
+        if ( clean )
+        {
+            view.Shell.Children.Add( _bar.Value );
+        }
+        else
+        {
+            view.Shell.Children.Remove( _bar.Value );
+        }
+
         root.Classes.Set( StudioClasses.CleanReading, clean );
         changed( clean, clean ? ReadingText.CleanReadingShown : ReadingText.CleanReadingHidden );
     }

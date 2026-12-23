@@ -79,6 +79,26 @@ public static class FingerGestures
         Settle( window );
     }
 
+    /// <summary>Slides two fingers over the window at the same time. The platform reports their moves one after the other.</summary>
+    public static void SlideBoth( Window window, ( Point From, Vector By ) first, ( Point From, Vector By ) second, int moves = SlowMoves )
+    {
+        var fingers = new[] { first, second }.Select( way => ( Pointer: window.TouchBegin( way.From ), Way: way ) ).ToArray();
+        for ( var move = 1; move <= moves; move ++ )
+        {
+            foreach ( var ( finger, way ) in fingers )
+            {
+                window.TouchMove( finger, way.From + way.By * move / moves );
+            }
+        }
+
+        foreach ( var ( finger, way ) in fingers )
+        {
+            window.TouchEnd( finger, way.From + way.By );
+        }
+
+        Settle( window );
+    }
+
     /// <summary>Holds a finger still until the platform's time for a hold has passed, and lifts it there or at the end of a slide.</summary>
     public static async Task HoldAsync( Window window, Point point, Vector by = default )
     {

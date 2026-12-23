@@ -21,6 +21,12 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>Referencu slike za {0} pogledajte u Kodu.</value>
   </data>
+  <data name="InkNeedsText" xml:space="preserve">
+    <value>Na ovoj stranici nema teksta ni slike uz koje bi mastilo stajalo.</value>
+  </data>
+  <data name="InkSurface" xml:space="preserve">
+    <value>Mastilo na stranici</value>
+  </data>
   <data name="MediaUnavailable" xml:space="preserve">
     <value>Nije moguće prikazati {0}.</value>
   </data>
@@ -307,10 +313,10 @@
     <value>Selekcija mora ostati u jednom XHTML resursu.</value>
   </data>
   <data name="InkDrawingOn" xml:space="preserve">
-    <value>Crtanje je uključeno: prevucite preko teksta u prikazu Dizajn da biste crtali. Ponovo izaberite alat da biste birali tekst kao obično.</value>
+    <value>Crtanje je uključeno: crtajte bilo gde na stranici u prikazu Dizajn. Ponovo izaberite alat da biste birali tekst kao obično.</value>
   </data>
   <data name="InkEraserOn" xml:space="preserve">
-    <value>Gumica je uključena: kliknite na potez u prikazu Dizajn da biste ga obrisali celog. Ponovo izaberite gumicu za kraj.</value>
+    <value>Gumica je uključena: kliknite na potez u prikazu Dizajn ili prevucite preko više njih da biste ih obrisali cele. Ponovo izaberite gumicu za kraj.</value>
   </data>
   <data name="InkModeOff" xml:space="preserve">
     <value>Crtanje je isključeno; pokazivač bira tekst.</value>

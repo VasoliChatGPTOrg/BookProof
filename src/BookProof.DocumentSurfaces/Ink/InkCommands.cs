@@ -12,9 +12,9 @@ public sealed class InkCommands( DesignInkController input )
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
         ( Pen, "InkPenCommandTitle", "edit" ),
-        ( Pencil, "InkPencilCommandTitle", "edit" ),
-        ( Marker, "InkMarkerCommandTitle", "text-color" ),
-        ( Eraser, "InkEraserCommandTitle", "trash" )
+        ( Pencil, "InkPencilCommandTitle", "pencil" ),
+        ( Marker, "InkMarkerCommandTitle", "marker" ),
+        ( Eraser, "InkEraserCommandTitle", "eraser" )
     ];
 
     public void Register<T>( CommandRegistry<T> router, Func<string?> unavailable ) where T : ICommandDeclaration

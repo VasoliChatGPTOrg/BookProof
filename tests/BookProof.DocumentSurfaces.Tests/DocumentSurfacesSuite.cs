@@ -456,7 +456,7 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
     {
         List<string> status = [];
         var changes = 0;
-        DesignInkController input = new( () => throw new InvalidOperationException(), () => changes ++, status.Add );
+        DesignInkController input = new( () => throw new InvalidOperationException(), () => throw new InvalidOperationException(), () => changes ++, status.Add );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         new InkCommands( input ).Register( router, () => null );
         foreach ( var entry in InkCommands.Definitions )
@@ -464,7 +464,7 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
             Assert.True( await router.ExecuteAsync( entry.Id ) is null && InkCommands.Active( input.ActiveInkMode ) == entry.Id );
         }
 
-        Assert.True( await router.ExecuteAsync( "ink-eraser" ) is null && input.ActiveInkMode is null );
+        Assert.True( await router.ExecuteAsync( "ink-eraser" ) is null && input is { ActiveInkMode: null, DrawingTool: InkTool.Marker } );
         Assert.True( changes == 5 && status.Count == 5 );
     }
 

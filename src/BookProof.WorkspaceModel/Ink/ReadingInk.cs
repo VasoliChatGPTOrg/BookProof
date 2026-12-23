@@ -11,12 +11,30 @@ public enum InkTool
 
 /// <summary>
 /// One sample of a stroke in the box of the block it is anchored to: X and Y are fractions of the block's width and
-/// height, so the stroke keeps its place and shape when the text reflows. A value below zero or above one lies in the
-/// margin beside or between blocks. Pressure runs from zero to one; a device without pressure reports full pressure.
+/// height. A value below zero or above one lies in the margin beside or between blocks. Pressure runs from zero to
+/// one; a device without pressure reports full pressure.
 /// </summary>
 public readonly record struct InkPoint( double X, double Y, double Pressure = InkPoint.FullPressure )
 {
     public const double FullPressure = 1;
+}
+
+/// <summary>What the horizontal place of a stroke is measured from: the text under it, or the edge of its block when it stands in a margin.</summary>
+public enum InkEdge
+{
+    Text, Left, Right
+}
+
+/// <summary>
+/// The box of a stroke's block when the stroke was drawn, seen from the character nearest to it: X and Y lead from the
+/// box to the baseline of that character, or to the edge of the block for ink in a margin, and Width and Height are the
+/// box, all in units of the block's font size. Ink therefore stays with its words when the text wraps or is set in
+/// another size.
+/// </summary>
+public sealed record InkPlace( int TextOffset, InkEdge Edge, double X, double Y, double Width, double Height )
+{
+    internal bool Valid => TextOffset >= 0 && Enum.IsDefined( Edge ) && double.IsFinite( X ) && double.IsFinite( Y ) &&
+                           double.IsFinite( Width ) && double.IsFinite( Height ) && Width > 0 && Height > 0;
 }
 
 /// <summary>
@@ -29,6 +47,9 @@ public sealed record InkStroke( string Id, InkTool Tool, string Color, double Wi
 {
     /// <summary>The name of the book the stroke was drawn in; it is shown only while that book is open.</summary>
     public string? Book { get; init; }
+
+    /// <summary>Where the block's box stands in its text; without it the stroke takes the box as it is now, as ink on a picture does.</summary>
+    public InkPlace? Place { get; init; }
 
     public InkStroke At( string path, int offset, int length, string excerpt ) => this with
     {
@@ -45,8 +66,11 @@ public static class ReadingInk
     public const double MinimumWidth = 0.5;
     public const double MaximumWidth = 48;
 
-    /// <summary>How far outside its block a point may lie, as a fraction of the block's size; farther points are pulled in.</summary>
-    public const double MarginReach = 1;
+    /// <summary>
+    /// How far outside its block a point may lie, as a multiple of the block's size; farther points are pulled in. A drawing beside
+    /// one short line is many times as high as that line.
+    /// </summary>
+    public const double MarginReach = 100;
 
     /// <summary>The samples kept for one stroke; a longer stroke keeps evenly spaced samples and its two ends.</summary>
     public const int MaximumPoints = 2048;
@@ -55,11 +79,11 @@ public static class ReadingInk
     /// A stroke anchored to the block whose source runs from <paramref name="blockStart"/> to <paramref name="blockEnd"/>.
     /// A single point is a dot. A stroke without points, without a block or with an unusable color or width is refused.
     /// </summary>
-    public static InkStroke Create( InkTool tool, string color, double width, BookSide side, string path, string source, int blockStart, int blockEnd, IReadOnlyList<InkPoint> points, string? book )
+    public static InkStroke Create( InkTool tool, string color, double width, BookSide side, string path, string source, int blockStart, int blockEnd, IReadOnlyList<InkPoint> points, string? book, InkPlace? place = null )
     {
         var offset = Math.Clamp( Math.Min( blockStart, blockEnd ), 0, source.Length );
         var length = Math.Min( Math.Abs( blockEnd - blockStart ), source.Length - offset );
-        if ( length == 0 || points.Count == 0 || !Enum.IsDefined( tool ) || !IsColor( color ) || !double.IsFinite( width ) || points.Any( point => !IsFinite( point ) ) )
+        if ( length == 0 || points.Count == 0 || !Enum.IsDefined( tool ) || !IsColor( color ) || !double.IsFinite( width ) || points.Any( point => !IsFinite( point ) ) || place is { Valid: false } )
         {
             throw new InvalidDataException( WorkspaceModelErrors.DrawOnTextToAddInk );
         }
@@ -75,7 +99,8 @@ public static class ReadingInk
             source.Substring( offset, length ),
             Sampled( points ) )
         {
-            Book = book
+            Book = book,
+            Place = place
         };
     }
 
@@ -101,13 +126,13 @@ public static class ReadingInk
             .Where( stroke => !string.IsNullOrWhiteSpace( stroke.Id ) && Enum.IsDefined( stroke.Tool ) && Enum.IsDefined( stroke.Side ) && IsColor( stroke.Color ) &&
                               double.IsFinite( stroke.Width ) && stroke.Width is >= MinimumWidth and <= MaximumWidth && !string.IsNullOrWhiteSpace( stroke.Path ) &&
                               stroke is { Offset: >= 0, Length: > 0 } && !string.IsNullOrEmpty( stroke.Excerpt ) &&
-                              stroke.Points is { IsDefaultOrEmpty: false, Length: <= MaximumPoints } && stroke.Points.All( IsFinite ) )
+                              stroke is { Points: { IsDefaultOrEmpty: false, Length: <= MaximumPoints }, Place: null or { Valid: true } } && stroke.Points.All( IsFinite ) )
             .DistinctBy( stroke => stroke.Id, StringComparer.Ordinal ) ?? [] ];
 
     public static long HistoryBytes( ImmutableArray<InkStroke> strokes ) =>
         strokes.Sum( stroke => ( long ) ( stroke.Excerpt.Length + stroke.Path.Length + stroke.Color.Length ) * sizeof( char ) + ( long ) stroke.Points.Length * 3 * sizeof( double ) );
 
-    private static bool IsColor( string? color ) => color is [ '#', _, _, _, _, _, _ ] &&
+    public static bool IsColor( string? color ) => color is [ '#', _, _, _, _, _, _ ] &&
                                                     int.TryParse( color.AsSpan( 1 ), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _ );
 
     private static bool IsFinite( InkPoint point ) => double.IsFinite( point.X ) && double.IsFinite( point.Y ) && double.IsFinite( point.Pressure );

@@ -90,7 +90,7 @@
     },
     "InkCommands": {
       "sources": [
-        "BookProof.DocumentSurfaces/InkCommands.cs"
+        "BookProof.DocumentSurfaces/Ink/InkCommands.cs"
       ],
       "required": [
         "InkPenCommandTitle",
@@ -772,6 +772,7 @@
         "BookProof.Reading/BookmarkCommands.cs",
         "BookProof.Reading/AnnotationCommands.cs",
         "BookProof.Reading/AnnotationDisplayCommands.cs",
+        "BookProof.Reading/Ink/InkBrushCommands.cs",
         "BookProof.Reading/ReadingNavigationCommands.cs",
         "BookProof.Reading/SourcePageCommands.cs"
       ],
@@ -783,6 +784,7 @@
         "AnnotationMarginRight",
         "AnnotationMarginWider",
         "GoToSourcePage",
+        "InkSettings",
         "Justify",
         "NextSourcePage",
         "OpenARevisionEPUBFirst",

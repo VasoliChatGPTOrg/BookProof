@@ -10,7 +10,8 @@ public sealed partial class ProjectSuite
     // over-text; no document edits"; "Test ... eraser hit testing, zoom/rotation, restart"): a stroke is anchored to a
     // block's source text with points as fractions of the block's box, each stroke is its own Undo step, the eraser
     // removes the whole stroke it touches at any block size, a stroke whose block is gone is an orphan, and ink is
-    // restored with the project without touching the book.
+    // restored with the project without touching the book. The reach outside a block grew with the ink "in the margin
+    // between blocks or outside a block's box" that the issue still asked for, so the point that is pulled in lies farther out.
     [ Fact( DisplayName = "Ink strokes are anchored to a block with normalized points, change as one Undo step each, are erased whole by identity, follow edits and renames and never touch the book" ) ]
     public async Task ReadingInkChecks()
     {
@@ -25,7 +26,7 @@ public sealed partial class ProjectSuite
         var second = Block( "<p>The sublime follows.</p>" );
         // A stroke keeps its tool, color and width within limits, its block's text and points inside the margin reach.
         var underline = Draw( InkTool.Pen, "#1a73e8", 2, first, new( 0.1, 0.9 ), new( 0.5, 0.9, 0.4 ), new( 0.9, 0.9 ) );
-        var margin = Draw( InkTool.Marker, "#FFD54F", 400, second, new( - 0.2, 0.5, 7 ), new( - 9, 0.5 ) );
+        var margin = Draw( InkTool.Marker, "#FFD54F", 400, second, new( - 0.2, 0.5, 7 ), new( - 900, 0.5 ) );
         var dot = Draw( InkTool.Pencil, "#000000", 0.1, second, new InkPoint( 0.5, 0.5 ) );
         Assert.True( underline is { Tool: InkTool.Pen, Color: "#1A73E8", Width: 2, Offset: var offset, Excerpt: "<p>Kant writes about the beautiful.</p>", Points: [ { X: 0.1, Pressure: InkPoint.FullPressure }, { Pressure: 0.4 }, _ ] }
             && offset == first.Start

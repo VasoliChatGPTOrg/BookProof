@@ -47,6 +47,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( side ), presentation, renderer, host.Theme,
             uniform is null ? null : new( host.QueueUniformComparisonWidth ) );
         DocumentFlowRenderer pages = new( flow, renderer, host.Events );
+        host.InkInput.Attach( flow.InkLayer );
 
         var documents = buffers.Select( buffer => pane.OpenDesign( buffer, Session.BookFor( side ) ) ).ToArray();
         if ( flow.ComparisonAlignment is not null )
@@ -135,6 +136,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         }
 
         var zoom = host.ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
+        host.InkInput.Show( flow.InkLayer, document, renderer.TextScale( zoom ) );
         if ( !pages.Append( document, zoom, virtualize, Decorate,
             element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
             element => SelectDesignImage( document, element ) ) )
@@ -154,7 +156,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             {
                 block.ShowAnnotations( index, document.AnnotationSpans( Session ), AnnotationBrush );
             }
-            host.InkInput.Attach( document, index, display, zoom );
+            flow.InkLayer.InvalidateVisual();
             var paragraph = BindDesignParagraph( document, index, document.Model.Blocks[ index ], display, renderer, positions );
             RestoreDesignSelection( buffer, index, display );
             return paragraph;

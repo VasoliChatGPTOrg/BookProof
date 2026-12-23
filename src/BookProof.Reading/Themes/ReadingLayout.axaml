@@ -1,13 +1,52 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Reading.Themes.ReadingLayout">
-  <!-- Looks and geometry of the clean reading view and the annotation colors (#649). The host adds these styles after the shared ones. -->
+  <!-- Looks and geometry of the clean reading view, the annotation colors and the ink settings (#649). The host adds these styles after the shared ones. -->
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.Ribbon.Swatch.Size">16</x:Double>
+    <x:Int32 x:Key="Studio.Layout.CleanReading.BarRow">1</x:Int32>
+    <x:Double x:Key="Studio.Layout.CleanReading.BarOpacity">.25</x:Double>
+    <Thickness x:Key="Studio.Layout.CleanReading.BarMargin">12,10</Thickness>
+    <x:Double x:Key="Studio.Layout.InkSettings.SampleHeight">88</x:Double>
+    <!-- The touch layouts replace the metrics above with these (#573): the bar stands in the row of the status bar, where it hides no text from a finger. -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:Int32 x:Key="Studio.Layout.CleanReading.BarRow">2</x:Int32>
+      <x:Double x:Key="Studio.Layout.CleanReading.BarOpacity">1</x:Double>
+      <Thickness x:Key="Studio.Layout.CleanReading.BarMargin">4</Thickness>
+    </ResourceDictionary>
   </Styles.Resources>
   <!-- Clean reading screen (#434): the pane headers stand back so only the book shows. -->
   <Style Selector="Window.studio-clean-reading Border.studio-source">
     <Setter Property="IsVisible" Value="False" />
   </Style>
-  <!-- An annotation color swatch of the Annotations ribbon; the color the next mark is made in is outlined in the accent. -->
+  <!-- The bar of the clean screen (#439) stands back until the pointer or the focus is on it. -->
+  <Style Selector="Window.studio Border.studio-clean-reading-bar">
+    <Setter Property="Grid.Row" Value="{DynamicResource Studio.Layout.CleanReading.BarRow}" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CleanReading.BarMargin}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Panel}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+    <Setter Property="Opacity" Value="{DynamicResource Studio.Layout.CleanReading.BarOpacity}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-clean-reading-bar:pointerover, Window.studio Border.studio-clean-reading-bar:focus-within">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <!-- The sample of an ink brush is drawn over a line of text on the white paper of a book, whatever the theme of the application. -->
+  <Style Selector="Border.studio-ink-sample">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.InkSettings.SampleHeight}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Document.LightPaper}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Document.LightEdge}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.studio-ink-sample TextBlock">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Document.LightInk}" />
+  </Style>
+  <!-- A color swatch of the Annotations ribbon or of the ink settings; the color the next mark or stroke is made in is outlined in the accent. -->
   <Style Selector="Window.studio Border.studio-annotation-swatch">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />

@@ -30,8 +30,68 @@
   <data name="BookmarkName" xml:space="preserve">
     <value>Bookmark name</value>
   </data>
+  <data name="CleanReadingLeave" xml:space="preserve">
+    <value>Leave clean screen</value>
+  </data>
+  <data name="CleanReadingTools" xml:space="preserve">
+    <value>Reading tools</value>
+  </data>
   <data name="GoToSourcePage" xml:space="preserve">
     <value>Go to source page</value>
+  </data>
+  <data name="InkBrushInvalid" xml:space="preserve">
+    <value>Enter a color as #RRGGBB and a width from {0} to {1}.</value>
+  </data>
+  <data name="InkBrushNotSaved" xml:space="preserve">
+    <value>The color and the width could not be saved.</value>
+  </data>
+  <data name="InkColorAmber" xml:space="preserve">
+    <value>Amber ink</value>
+  </data>
+  <data name="InkColorBlue" xml:space="preserve">
+    <value>Blue ink</value>
+  </data>
+  <data name="InkColorCode" xml:space="preserve">
+    <value>Color as #RRGGBB</value>
+  </data>
+  <data name="InkColorGreen" xml:space="preserve">
+    <value>Green ink</value>
+  </data>
+  <data name="InkColorRed" xml:space="preserve">
+    <value>Red ink</value>
+  </data>
+  <data name="InkInstrument" xml:space="preserve">
+    <value>Tool</value>
+  </data>
+  <data name="InkListEntry" xml:space="preserve">
+    <value>Ink ({0})</value>
+  </data>
+  <data name="InkMarker" xml:space="preserve">
+    <value>Marker</value>
+  </data>
+  <data name="InkOnPicture" xml:space="preserve">
+    <value>picture</value>
+  </data>
+  <data name="InkOpened" xml:space="preserve">
+    <value>Opened the ink on “{0}”.</value>
+  </data>
+  <data name="InkPen" xml:space="preserve">
+    <value>Pen</value>
+  </data>
+  <data name="InkPencil" xml:space="preserve">
+    <value>Pencil</value>
+  </data>
+  <data name="InkRemoved" xml:space="preserve">
+    <value>Removed the ink on “{0}”; Undo brings it back.</value>
+  </data>
+  <data name="InkSampleText" xml:space="preserve">
+    <value>Text under the ink</value>
+  </data>
+  <data name="InkSettings" xml:space="preserve">
+    <value>Pen and marker settings</value>
+  </data>
+  <data name="InkWidth" xml:space="preserve">
+    <value>Line width</value>
   </data>
   <data name="RenameBookmark" xml:space="preserve">
     <value>Rename bookmark</value>
@@ -41,6 +101,9 @@
   </data>
   <data name="RibbonAnnotationNote" xml:space="preserve">
     <value>Add note</value>
+  </data>
+  <data name="RibbonInk" xml:space="preserve">
+    <value>Ink</value>
   </data>
   <data name="SourcePageLabel" xml:space="preserve">
     <value>Page label</value>

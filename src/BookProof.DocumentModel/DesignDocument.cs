@@ -139,10 +139,6 @@ public sealed partial class DesignDocument : IDisposable
 
     public string Source => _xhtml?.Source ?? ContentDocument.SerializeXhtml( Document, normalizeEncoding: false );
 
-    /// <summary>The source range of a block, from its start tag to the end of its element, or null for a block the parser implied.</summary>
-    public ( int Start, int End )? BlockSourceRange( int index ) =>
-        index >= 0 && index < Blocks.Count && SourceStart( Blocks[ index ] ) is { } start && _sourceEnds.TryGetValue( start, out var end ) && end > start ? ( start, end ) : null;
-
     /// <summary>The source that was read, with the text typed into it since. Marks of the reader are found in it, as they are in the draft.</summary>
     public string CurrentSource => _xhtml?.Source ?? _source;
 

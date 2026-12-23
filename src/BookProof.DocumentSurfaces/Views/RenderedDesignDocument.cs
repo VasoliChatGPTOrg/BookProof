@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -16,6 +17,13 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
     public DesignImages Images { get; } = new( book, buffer.Path );
 
     public Dictionary<int, Control> Blocks { get; } = [];
+
+    /// <summary>The pictures that stand between the blocks.</summary>
+    public Dictionary<IElement, Control> Pictures { get; } = new( ReferenceEqualityComparer.Instance );
+
+    /// <summary>The blocks and pictures of the document with the controls that show them, which are what a reader can draw on.</summary>
+    public IEnumerable<( IElement Element, Control Host )> InkHosts => Blocks.Select( block => ( Model.Blocks[ block.Key ], block.Value ) )
+        .Concat( Pictures.Select( picture => ( picture.Key, picture.Value ) ) );
 
     public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => Blocks.Select( block => ( ( Buffer.Path, block.Key ),
         block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) );
@@ -64,32 +72,47 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
 
     public bool IsCurrent => IsOpen && _revision == Buffer.Revision;
 
-    private sealed record Projection( ImmutableArray<ReadingAnnotation> Annotations, string? BookName, ImmutableArray<AnnotationSpan> Spans );
+    /// <summary>The reader's marks of one kind as this document shows them, kept until the marks, the book or the text changes.</summary>
+    private sealed record Projection<TMark, TShown>( ImmutableArray<TMark> Marks, string? BookName, ImmutableArray<TShown> Shown );
 
-    private Projection? _projection;
+    private Projection<ReadingAnnotation, AnnotationSpan>? _annotations;
+    private Projection<InkStroke, PlacedInk>? _ink;
 
     public void AcceptRevision()
     {
         _revision = Buffer.Revision;
-        _projection = null;
+        ForgetProjections();
     }
 
     /// <summary>Deferred paragraphs and margin notes share the same projection until the draft or annotation list changes.</summary>
-    public ImmutableArray<AnnotationSpan> AnnotationSpans( EditingSession session )
+    public ImmutableArray<AnnotationSpan> AnnotationSpans( EditingSession session ) => Projected( ref _annotations, session, session.Workspace.Annotations,
+        ( marks, book ) => AnnotationSpan.Project( Model, ReadingAnnotations.In( marks, Buffer.Side, Buffer.Path, book ) ) );
+
+    /// <summary>The strokes on the blocks and pictures of this document in the order they were drawn. A stroke whose text is gone is not shown.</summary>
+    public ImmutableArray<PlacedInk> Ink( EditingSession session ) => Projected( ref _ink, session, session.Workspace.Ink,
+        ( marks, book ) => PlacedInk.Project( Model, InkHosts, ReadingInk.In( marks, Buffer.Side, Buffer.Path, book ) ) );
+
+    private ImmutableArray<TShown> Projected<TMark, TShown>( ref Projection<TMark, TShown>? projection, EditingSession session, ImmutableArray<TMark> marks,
+        Func<ImmutableArray<TMark>, string?, IEnumerable<TShown>> project )
     {
-        var workspace = session.Workspace;
-        if ( !workspace.AnnotationDisplay.Shown || workspace.Annotations.IsEmpty )
+        if ( !session.Workspace.AnnotationDisplay.Shown || marks.IsEmpty )
         {
-            _projection = null;
+            projection = null;
             return [];
         }
 
         var name = session.BookFor( Buffer.Side )?.Name;
-        if ( _projection is { } cached && cached.Annotations == workspace.Annotations && cached.BookName == name )
-            return cached.Spans;
-        var marks = ReadingAnnotations.In( workspace.Annotations, Buffer.Side, Buffer.Path, name );
-        _projection = new( workspace.Annotations, name, [ .. AnnotationSpan.Project( Model, marks ) ] );
-        return _projection.Spans;
+        if ( projection is null || projection.Marks != marks || projection.BookName != name )
+        {
+            projection = new( marks, name, [ .. project( marks, name ) ] );
+        }
+        return projection.Shown;
+    }
+
+    private void ForgetProjections()
+    {
+        _annotations = null;
+        _ink = null;
     }
 
     public bool OwnsControl( int index, Control control )
@@ -108,7 +131,7 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         if ( !IsOpen )
             return;
         IsOpen = false;
-        _projection = null;
+        ForgetProjections();
         Images.Dispose();
         Model.Dispose();
     }
