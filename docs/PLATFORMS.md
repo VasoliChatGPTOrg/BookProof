@@ -37,7 +37,9 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
 - **Floating tool windows.** A floated panel is a window owned by its
   workspace: it stays above and with that window and does not add a taskbar
   entry. Closing it redocks the panel, and saved positions are restored inside
-  the current monitors' work areas.
+  the current monitors' work areas. The window of a document behaves the same way.
+- **Window sizes.** The main window starts no larger than the screen. A dialog has
+  a size of its own and is never larger than the screen, also at 200 %.
 - **Crash and error reports.** Reports are written beside the executable on
   Windows and Linux and beside `BookProof.app` on macOS, with the user data and
   temporary folders as fallbacks (see [CRASH-REPORTS.md](CRASH-REPORTS.md)).
@@ -68,8 +70,23 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   The Linux packaging suite uses the real `shasum` to check file integrity and
   substitutes only the macOS platform/quarantine tools. The embedded .NET apphost
   signature predates the generated bundle and cannot establish its resource seal;
-  it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
-  windows retain their separate manual platform checks in #63.
+  it is not the launcher's file-integrity gate.
+- **Native desktop check (#63).** `scripts/native-desktop.cjs` starts the program with
+  an empty profile, drives it with the keyboard and asks the system about its windows:
+  the main window on the screen, a floated panel and document, the open and save
+  dialogs of the system, which window has the keyboard after each of them, and the
+  content of the saved project. Then it kills the program with a text that nobody
+  saved. The next start must offer that text, and a save must bring it into the
+  project. It refuses a Windows profile that already exists and
+  ends only its own program. Linux needs `xdotool`, `wmctrl` and a window manager.
+  The checks pass on Linux with Openbox. Windows and macOS have the same steps. Their
+  parts have run against stand-ins for PowerShell's and System Events' functions, not
+  yet on the systems themselves. On macOS a file dialog is a sheet, and the script
+  cannot ask for the owner of a window or its entry in the Dock.
+- **Known limit on Linux.** Without the file-chooser portal, the open and save dialogs
+  are those of GTK in the program itself. A window manager that protects the keyboard
+  (Metacity) can open the second one without it. The reader then has to click on the
+  dialog. This comes from the user time that Avalonia's GTK dialog keeps.
 
 ## Credential storage
 
