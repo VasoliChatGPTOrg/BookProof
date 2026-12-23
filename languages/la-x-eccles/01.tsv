@@ -112,8 +112,8 @@
 112	media fiducia
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Proponit emendationes textus OCR in omnibus documentis contenti Recognitionis. Quæque regula inactiva est donec eam activaveris, et mutationem proponit solum ubi indicia eam sustinent. Notæ, nexus et signa vacua quæ sensum habent servantur. Prævisio legit exemplaria Recognitionis et schematum validorum. Examina singulas propositiones cum indiciis suis, deinde acceptas applica uno actu, quem «Revoca» rescindit. Originale numquam mutatur.
 119	Scriptura ASCII (cum jactura)
@@ -144,7 +144,7 @@
 144	interruptio paginæ ante
 145	incipit in pagina dextera
 146	incipit in pagina sinistra
-147	 /
+147	 / 
 148	Concordantia {0}: {1} in {2}, linea {3}, columna {4}, elementum <{5}>, ancora #{6}. Fons ostenditur ut scriptus est; liber non mutatur.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Prævide statuta, ut videas quid eis respondeat. Prævisio nihil mutat.
@@ -168,7 +168,7 @@
 168	{0} (mutatione rejecta nititur)
 169	{0} (nova)
 170	{0}. {1} · {2}: «{3}» → «{4}»
-171	;
+171	; 
 172	Documenta quæ propositum mutat
 173	Mutationes propositæ
 174	Jam non proponuntur propter priorem rejectionem: {0}

@@ -128,7 +128,7 @@
 1928	Verificación con el PDF borrada
 1929	 {0}.
 1930	Ningún PDF cargado. Abra el escaneo de origen como referencia de solo lectura.
-1931	Vista previa del PDF de solo lectura · página física {0} de {1}. {2}.
+1931	Vista previa del PDF de solo lectura · página física {0} de {1}. {2}. 
 1932	Sin rectángulo de referencia.
 1933	Rectángulo de referencia manual; no se ha registrado ninguna verificación.
 1934	{0} · Página del PDF {1} de {2} · {3}
@@ -138,7 +138,7 @@
 1938	 El rectángulo discontinuo marca dónde se leyó el rótulo de referencia mostrado.
 1939	Rectángulo de referencia manual. No marca ningún cambio como verificado.
 1940	No se pudo leer la capa de texto del PDF; el escaneo se sincroniza solo mediante marcas de página calibradas.
-1941	Página {0} del PDF, de solo lectura.
+1941	Página {0} del PDF, de solo lectura. 
 1942	El PDF ha cambiado o el rectángulo no es válido. Seleccione de nuevo la zona de referencia.
 1943	Verificar el cambio seleccionado con el PDF
 1944	Anclas explícitas: {0}. Seleccione una fila para ajustarla o quitarla.

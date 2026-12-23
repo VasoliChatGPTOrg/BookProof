@@ -94,7 +94,7 @@
 694	{0} · L’aperçu montre le dernier XHTML valide. Corrigez les erreurs de la source pour reprendre l’édition en vue Visuel.
 695	Original en lecture seule · {0}. Sélectionnez du texte pour le copier avec {1} ou le menu contextuel. Le contenu du livre ne peut pas être modifié ici.
 696	Sélectionner le paragraphe
-697	Document actif.
+697	Document actif. 
 698	{0} · {1}
 699	Fermer {0}
 700	Fermer le document
@@ -109,7 +109,7 @@
 709	Déplacer l’onglet à gauche
 710	Déplacer l’onglet à droite
 711	{0} déplacé vers l’onglet {1} · brouillons conservés
-712	Épinglé.
+712	Épinglé. 
 713	Lecture seule. Sélectionnez et copiez du texte.
 714	Afficher dans Ressources
 715	Fractionner vers le bas
@@ -139,7 +139,7 @@
 739	Limite de ressource {0} : {1}
 740	révision
 741	 · Document source
-742	Vue active.
+742	Vue active. 
 743	 (active)
 744	Affiche la ressource actuelle sous forme de code source.
 745	Affiche un aperçu du livre avec la typographie et les couleurs prises en charge. Ouvrez Code ou Fractionné pour tout le XHTML et le CSS. Les scripts du livre restent inactifs en vue Visuel.

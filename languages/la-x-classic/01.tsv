@@ -112,8 +112,8 @@
 112	fides mediocris
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Correctiones scripti, quod OCR legit, in omnibus documentis recognitionis proponit. Nulla regula valet, priusquam eam excitaveris, neque ulla mutationem proponit nisi argumentis firmatam. Notae, vincula et signa vacua, quae aliquid significant, servantur. Prospectus exempla recognitionis et adversaria recta legit. De quaque re proposita argumentis inspectis iudica, deinde acceptas adhibe una actione, quam iusso “Rescinde” tollere potes. Exemplar numquam mutatur.
 119	Litterae ASCII (cum damno)
@@ -144,7 +144,7 @@
 144	nova pagina ante
 145	incipit in pagina dextra
 146	incipit in pagina sinistra
-147	 /
+147	 / 
 148	Locus congruens {0}: {1} in {2}, versus {3}, columna {4}, elementum <{5}>, ancora #{6}. Fons ostenditur, ut scriptus est; liber non mutatur.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Fac prospectum, ut videas, quibus locis constituta congruant. Prospectus nihil mutat.
@@ -168,7 +168,7 @@
 168	{0} (e mutatione reiecta pendet)
 169	{0} (nova)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Documenta, quae ratio mutat
 173	Mutationes propositae
 174	Propter mutationem prius reiectam non iam proponuntur: {0}

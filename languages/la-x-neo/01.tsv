@@ -112,8 +112,8 @@
 112	fides mediocris
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Emendationes textus OCR in omnibus documentis Recensionis proponit. Nulla regula valet, donec eam excitaveris, neque mutatio proponitur nisi testimoniis confirmata. Notae, nexus et signa vacua, quae aliquid significant, servantur. Specimen apographa Recensionis et schedarum validarum legit. Recognosce singulas propositiones cum testimoniis, deinde receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
 119	Scriptura ASCII (cum jactura)
@@ -144,7 +144,7 @@
 144	divisio paginae ante
 145	incipit in pagina recta
 146	incipit in pagina versa
-147	 /
+147	 / 
 148	Locus congruens {0}: {1} in {2}, linea {3}, columna {4}, elementum <{5}>, ancora #{6}. Fons ostenditur ut scriptus est; liber non mutatur.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Specimen constitutorum posce, ut videas quid iis congruat. Specimen nihil mutat.
@@ -168,7 +168,7 @@
 168	{0} (mutatione rejecta nititur)
 169	{0} (nova)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Documenta quae propositum mutat
 173	Mutationes propositae
 174	Post priorem rejectionem non jam propositae: {0}

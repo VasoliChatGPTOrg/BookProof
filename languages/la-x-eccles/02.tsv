@@ -262,7 +262,7 @@
 562	Fons mutatus est. Nihil substitutum est; iterum prævide: {0}
 563	Fons post quæsitionem mutatus est. Iterum exsequere «Inveni»: {0}
 564	Hæc concordantia textus redditi separatorem generatum vel finem textus non admissum aut imperfectum includit. Selige textum integrum intra unum fasciculum et iterum tenta.
-565	Fons activus.
+565	Fons activus. 
 566	{0} · {1} · {2} · {3}
 567	Lineæ punctatæ verticales contentum sine compari signant. Lineæ punctatæ horizontales spatium signant, quod additum est ut textus congruentes collineentur.
 568	Imago libri
@@ -274,7 +274,7 @@
 574	Textus paragraphi
 575	Intervalla conformationis directæ: {0}
 576	Calamus mensuræ documenti in punctis CSS
-577	Schema non applicatum.
+577	Schema non applicatum. 
 578	Preme ubi scribere vis, vel preme F2, ut textum selectum recenseas.
 579	Selige hanc imaginem, deinde adhibe «Insere vel recense imaginem», ut fontem ejus et descriptionem accessibilem mutes.
 580	{0} · pondus {1} · latitudo {2} · {3} · glyphi: {4:N0}
@@ -282,7 +282,7 @@
 582	obliquum
 583	rectum
 584	{0} × {1} puncta (px)
-585	Schema invalidum non applicatum.
+585	Schema invalidum non applicatum. 
 586	Pro hoc genere subsidii prævisio non est.
 587	Aperi in Codice
 588	Selige et exscribe textum. Hic fons mutari non potest.

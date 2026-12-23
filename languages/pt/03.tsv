@@ -94,7 +94,7 @@
 694	{0} · A prévia mostra o último XHTML válido. Corrija os erros do código-fonte para voltar a editar no modo Visual.
 695	Original somente leitura · {0}. Selecione texto para copiar com {1} ou com o menu de contexto. O conteúdo do livro não pode ser editado aqui.
 696	Selecionar parágrafo
-697	Documento ativo.
+697	Documento ativo. 
 698	{0} · {1}
 699	Fechar {0}
 700	Fechar documento
@@ -109,7 +109,7 @@
 709	Mover guia para a esquerda
 710	Mover guia para a direita
 711	{0} movido para a guia {1} · rascunhos mantidos
-712	Fixada.
+712	Fixada. 
 713	Somente leitura. Selecione e copie texto.
 714	Mostrar em Recursos
 715	Dividir abaixo
@@ -139,7 +139,7 @@
 739	{0}, limite de recurso: {1}
 740	Revisão
 741	 · Documento de origem
-742	Exibição ativa.
+742	Exibição ativa. 
 743	 (ativa)
 744	Mostra o recurso atual como código-fonte.
 745	Mostra uma prévia do livro com a tipografia e as cores compatíveis. Abra Código ou Dividido para ver o XHTML e o CSS completos. Os scripts do livro ficam inativos no modo Visual.

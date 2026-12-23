@@ -94,7 +94,7 @@
 694	{0} · Prospectus postremum XHTML rectum ostendit. Corrige menda fontis, ut in specie scribere pergas.
 695	Exemplar tantum legendum · {0}. Elige scriptum, ut id per {1} aut per indicem iussorum loci exscribas. Liber hic mutari non potest.
 696	Elige particulam
-697	Documentum in usu.
+697	Documentum in usu. 
 698	{0} · {1}
 699	Claude: {0}
 700	Claude documentum
@@ -109,7 +109,7 @@
 709	Move tabellam sinistrorsum
 710	Move tabellam dextrorsum
 711	{0} ad tabellam {1} motum est · adversaria servata
-712	Fixa.
+712	Fixa. 
 713	Tantum legendum. Elige et exscribe scriptum.
 714	Ostende inter res libri
 715	Divide deorsum
@@ -139,7 +139,7 @@
 739	Finis rei ({0}): {1}
 740	recognitio
 741	 · Documentum fontis
-742	Aspectus in usu.
+742	Aspectus in usu. 
 743	 (in usu)
 744	Rem praesentem ut fontem ostende.
 745	Librum cum litteris et coloribus permissis prospice. Aperi fontem aut utrumque, ut totum XHTML et CSS videas. Mandata libri in specie quiescunt.

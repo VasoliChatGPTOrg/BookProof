@@ -112,8 +112,8 @@
 112	medie confidentia
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Propone reparationes de texto OCR in omne documento de contento del Revision. Cata regula es inactive usque vos lo activa, e illo propone un cambiamento solmente ubi le indicios lo supporta. Notas, ligamines e marcatores vacue con signification es conservate. Un previsualisation lege copias del Revision e su schizzos valide. Examina cata proposition con su indicios, postea applica le acceptates como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
 119	Orthographia ASCII (con perdita)
@@ -144,7 +144,7 @@
 144	salto de pagina ante
 145	comencia sur un pagina dextre
 146	comencia sur un pagina sinistre
-147	 /
+147	 / 
 148	Correspondentia {0}: {1} in {2}, linea {3}, columna {4}, elemento <{5}>, ancora #{6}. Le fonte es monstrate como scribite; le libro non es cambiate.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Previsualisa le parametros pro vider lo que illos trova. Un previsualisation cambia nihil.
@@ -168,7 +168,7 @@
 168	{0} (se basa super un cambiamento rejectate)
 169	{0} (nove)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Documentos que le plano cambia
 173	Cambiamentos proponite
 174	Non plus proponite post un rejection precedente: {0}

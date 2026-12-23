@@ -94,7 +94,7 @@
 694	{0} · Le previsualisation monstra le ultime XHTML valide. Corrige le errores del fonte pro reprender le modification in Designo.
 695	Original de sol lectura · {0}. Selige texto pro copiar lo con {1} o con le menu contextual. Le contento del libro non pote esser modificate hic.
 696	Seliger paragrapho
-697	Documento active.
+697	Documento active. 
 698	{0} · {1}
 699	Clauder {0}
 700	Clauder documento
@@ -109,7 +109,7 @@
 709	Mover scheda a sinistra
 710	Mover scheda a dextra
 711	{0} movite al scheda {1} · schizzos conservate
-712	Fixate.
+712	Fixate. 
 713	Sol lectura. Selige e copia texto.
 714	Monstrar in Ressources
 715	Divider a basso
@@ -139,7 +139,7 @@
 739	Limite de ressource de {0}: {1}
 740	revision
 741	 · Documento del fonte
-742	Vista active.
+742	Vista active. 
 743	 (active)
 744	Monstra le ressource actual como codice fonte.
 745	Previsualisa le libro con le typographia e le colores supportate. Aperi Codice o Dividite pro le XHTML e CSS complete. Le scripts del libro remane inerte in Designo.

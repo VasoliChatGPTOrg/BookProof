@@ -112,8 +112,8 @@
 112	confianza media
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Propone reparaciones del texto de OCR en todos los documentos de contenido de la Revisión. Cada regla está desactivada hasta que la active, y propone un cambio solo donde los indicios lo respaldan. Se conservan las notas, los enlaces y las marcas vacías con significado. La vista previa lee copias de la Revisión y de sus borradores válidos. Revise cada propuesta con sus indicios y aplique después las aceptadas en un solo paso que Deshacer revierte. El Original nunca se modifica.
 119	Grafía ASCII (con pérdida)
@@ -144,7 +144,7 @@
 144	salto de página antes
 145	empieza en página derecha
 146	empieza en página izquierda
-147	 /
+147	 / 
 148	Coincidencia {0}: {1} en {2}, línea {3}, columna {4}, elemento <{5}>, ancla #{6}. El código fuente se muestra tal como está escrito; el libro no se modifica.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Genere la vista previa para ver con qué coincide la configuración. La vista previa no modifica nada.
@@ -168,7 +168,7 @@
 168	{0} (se basa en un cambio rechazado)
 169	{0} (nuevo)
 170	{0}. {1} · {2}: «{3}» → «{4}»
-171	;
+171	; 
 172	Documentos que cambia el plan
 173	Cambios propuestos
 174	Ya no se proponen tras un rechazo anterior: {0}

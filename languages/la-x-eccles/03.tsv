@@ -94,7 +94,7 @@
 694	{0} · Prævisio ultimum XHTML validum ostendit. Corrige errores fontis, ut in Forma recensere pergas.
 695	Originale tantum legendum · {0}. Selige textum, ut eum per {1} vel per indicem contextus exscribas. Contentum libri hic recenseri non potest.
 696	Selige paragraphum
-697	Documentum activum.
+697	Documentum activum. 
 698	{0} · {1}
 699	Claude {0}
 700	Claude documentum
@@ -109,7 +109,7 @@
 709	Move schedam sinistrorsum
 710	Move schedam dextrorsum
 711	{0} ad schedam {1} motum est · schemata retenta sunt
-712	Affixa.
+712	Affixa. 
 713	Tantum legendum. Selige et exscribe textum.
 714	Ostende in Subsidiis
 715	Divide deorsum
@@ -139,7 +139,7 @@
 739	{0}, finis subsidii: {1}
 740	recognitio
 741	 · Documentum fontis
-742	Conspectus activus.
+742	Conspectus activus. 
 743	 (activus)
 744	Ostende subsidium præsens ut codicem fontis.
 745	Prævide librum cum typographia et coloribus admissis. Aperi Codicem vel Divisionem, ut totum XHTML et CSS videas. Scripta libri in Forma non exsequuntur.

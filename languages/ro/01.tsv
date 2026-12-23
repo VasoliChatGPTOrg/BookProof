@@ -112,8 +112,8 @@
 112	încredere medie
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Propune reparații ale textului OCR în toate documentele de conținut ale reviziei. Fiecare regulă este dezactivată până când o activați și propune o modificare numai acolo unde indiciile o susțin. Notele, linkurile și marcatorii goi cu semnificație se păstrează. Previzualizarea citește copii ale reviziei și ale ciornelor ei valide. Verificați fiecare propunere împreună cu indiciile ei, apoi aplicați-le pe cele acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
 119	Scriere ASCII (cu pierderi)
@@ -144,7 +144,7 @@
 144	sfârșit de pagină înainte
 145	începe pe o pagină din dreapta
 146	începe pe o pagină din stânga
-147	 /
+147	 / 
 148	Potrivirea {0}: {1} în {2}, linia {3}, coloana {4}, elementul <{5}>, ancora #{6}. Sursa este afișată așa cum este scrisă; cartea nu se modifică.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Previzualizați setările pentru a vedea ce potriviri au. Previzualizarea nu modifică nimic.
@@ -168,7 +168,7 @@
 168	{0} (se bazează pe o modificare respinsă)
 169	{0} (nouă)
 170	{0}. {1} · {2}: „{3}” → „{4}”
-171	;
+171	; 
 172	Documente modificate de plan
 173	Modificări propuse
 174	Nu se mai propun după o respingere anterioară: {0}

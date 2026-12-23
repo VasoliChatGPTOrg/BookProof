@@ -128,7 +128,7 @@
 3728	Cette modification est périmée ; relancez la comparaison.
 3729	Cette modification ne touche que des séparateurs de blocs générés. Modifiez plutôt le texte voisin.
 3730	Accepter ces décisions pour la Révision
-3731	+
+3731	+ 
 3732	Tous les types
 3733	Tout
 3734	Ajout
@@ -217,7 +217,7 @@
 3817	Ponctuation
 3818	Modification précédente
 3819	Fichier précédent
-3820	−
+3820	− 
 3821	Rétablies selon le texte de l’Original et désormais sans différence : {0}
 3822	Restauré
 3823	Segments visibles : {0} ; nouvelles décisions : {1} ; déjà examinés : {2} ; fichiers : {3} ; segments exclus : {4}.

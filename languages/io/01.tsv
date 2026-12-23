@@ -112,8 +112,8 @@
 112	meza certeso
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Propozas repari di OCR-texto en omna kontenajo-dokumenti di la Revizuro. Singla regulo esas neaktiva til ke vu aktivigas ol, e ol propozas chanjo nur ube la indiki suportas ol. Noti, ligili e signifikanta vakua markili retenesas. Previdar lektas kopii di la Revizuro e lua valida kladi. Examenez singla propozo kun lua indiki, pose aplikez la aceptiti kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
 119	ASCII-skribo (kun perdo)
@@ -144,7 +144,7 @@
 144	pagino-rupto avane
 145	komencas sur dextra pagino
 146	komencas sur sinistra pagino
-147	 /
+147	 / 
 148	Koincido {0}: {1} en {2}, lineo {3}, kolumno {4}, elemento <{5}>, ankro #{6}. La fonto montresas quale skribita; la libro ne chanjesas.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Previdez la ajusti por vidar quon oli trovas. Previdar chanjas nulo.
@@ -168,7 +168,7 @@
 168	{0} (bazita sur rejektita chanjo)
 169	{0} (nova)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Dokumenti quin la plano chanjas
 173	Propozita chanji
 174	Ne plus propozata pos antea rejekto: {0}

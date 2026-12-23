@@ -128,7 +128,7 @@
 1928	S-a golit verificarea PDF
 1929	 {0}.
 1930	Niciun PDF încărcat. Deschideți scanarea sursei ca referință doar în citire.
-1931	Previzualizare PDF doar în citire · pagina fizică {0} din {1}. {2}.
+1931	Previzualizare PDF doar în citire · pagina fizică {0} din {1}. {2}. 
 1932	Niciun dreptunghi de referință.
 1933	Dreptunghi de referință manual; nu s-a înregistrat nicio verificare.
 1934	{0} · pagina PDF {1} din {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Dreptunghiul punctat arată unde a fost citită eticheta de referință afișată.
 1939	Dreptunghi de referință manual. Nu marchează nicio modificare ca verificată.
 1940	Stratul de text al PDF-ului nu a putut fi citit; scanarea se sincronizează numai după marcatorii de pagină calibrați.
-1941	Pagina PDF {0}, doar în citire.
+1941	Pagina PDF {0}, doar în citire. 
 1942	PDF-ul s-a schimbat sau dreptunghiul nu este valid. Selectați din nou regiunea de referință.
 1943	Verificare modificare selectată cu PDF-ul
 1944	Ancore explicite: {0}. Selectați un rând pentru a-l ajusta sau elimina.

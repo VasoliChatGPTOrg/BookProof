@@ -262,7 +262,7 @@
 562	O código-fonte mudou. Nada foi substituído; gere a prévia novamente: {0}
 563	O código-fonte mudou desde a pesquisa. Execute Localizar novamente: {0}
 564	Esta correspondência no texto renderizado inclui um separador gerado ou um limite de texto incompatível ou parcial. Selecione texto completo dentro de um arquivo e tente novamente.
-565	Origem ativa.
+565	Origem ativa. 
 566	{0} · {1} · {2} · {3}
 567	Linhas verticais pontilhadas marcam conteúdo sem par. Linhas horizontais pontilhadas marcam o espaço adicionado para alinhar o texto correspondente.
 568	Imagem do livro
@@ -274,7 +274,7 @@
 574	Texto do parágrafo
 575	Intervalos com formatação direta: {0}
 576	Régua da exibição do documento em pixels CSS
-577	Rascunho não aplicado.
+577	Rascunho não aplicado. 
 578	Clique onde deseja digitar ou pressione F2 para editar o texto selecionado.
 579	Selecione esta imagem e use Inserir ou editar imagem para alterar o arquivo e a descrição acessível dela.
 580	{0} · peso {1} · largura {2} · {3} · glifos: {4:N0}
@@ -282,7 +282,7 @@
 582	oblíquo
 583	normal
 584	{0} × {1} pixels
-585	Rascunho inválido não aplicado.
+585	Rascunho inválido não aplicado. 
 586	Não há prévia para este tipo de recurso.
 587	Abrir no modo Código
 588	Selecione e copie texto. Esta origem não pode ser alterada.

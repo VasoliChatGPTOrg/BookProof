@@ -262,7 +262,7 @@
 562	Le fonte ha cambiate. Nihil ha essite reimplaciate; previsualisa de novo: {0}
 563	Le fonte ha cambiate post le cerca. Executa Trovar de novo: {0}
 564	Iste correspondentia rendite include un separator generate o un limite de texto partial o non supportate. Selige texto complete intra un file e retenta.
-565	Fonte active.
+565	Fonte active. 
 566	{0} · {1} · {2} · {3}
 567	Lineas punctate vertical marca contento sin correspondentia. Lineas punctate horizontal marca spatio addite pro alinear texto correspondente.
 568	Imagine del libro
@@ -274,7 +274,7 @@
 574	Texto del paragrapho
 575	Intervallos de formatation directe: {0}
 576	Regula graduate del vista del documento in pixels CSS
-577	Schizzo non applicate.
+577	Schizzo non applicate. 
 578	Clicca ubi vos vole scriber, o preme F2 pro modificar le texto seligite.
 579	Selige iste imagine, postea usa Inserer o modificar imagine pro cambiar su fonte e description accessibile.
 580	{0} · peso {1} · largor {2} · {3} · glyphos: {4:N0}
@@ -282,7 +282,7 @@
 582	oblique
 583	recte
 584	{0} × {1} pixels
-585	Schizzo invalide non applicate.
+585	Schizzo invalide non applicate. 
 586	Nulle previsualisation pro iste genere de ressource.
 587	Aperir in Codice
 588	Selige e copia texto. Iste fonte non pote esser cambiate.

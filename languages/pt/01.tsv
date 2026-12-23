@@ -112,8 +112,8 @@
 112	confiança média
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Propõe reparos do texto de OCR em todos os documentos de conteúdo da Revisão. Cada regra fica desativada até você ativá-la e só propõe uma alteração onde as evidências a sustentam. Notas, links e marcas vazias com significado são mantidos. A prévia lê cópias da Revisão e de seus rascunhos válidos. Confira cada proposta com suas evidências e aplique as aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
 119	Grafia ASCII (com perda)
@@ -144,7 +144,7 @@
 144	quebra de página antes
 145	começa em uma página direita
 146	começa em uma página esquerda
-147	 /
+147	 / 
 148	Correspondência {0}: {1} em {2}, linha {3}, coluna {4}, elemento <{5}>, âncora #{6}. O código-fonte é mostrado como está escrito; o livro não é alterado.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Gere a prévia das configurações para ver a que elas correspondem. A prévia não altera nada.
@@ -168,7 +168,7 @@
 168	{0} (baseia-se em uma alteração rejeitada)
 169	{0} (nova)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Documentos que o plano altera
 173	Alterações propostas
 174	Não são mais propostas após uma rejeição anterior: {0}

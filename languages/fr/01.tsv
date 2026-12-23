@@ -112,8 +112,8 @@
 112	confiance moyenne
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0} : {1}
 118	Propose des réparations du texte OCR dans chaque document de contenu de la Révision. Chaque règle reste désactivée tant que vous ne l’activez pas, et elle ne propose une modification que là où des indices la justifient. Les notes, les liens et les repères vides utiles sont conservés. L’aperçu lit des copies de la Révision et de ses brouillons valides. Examinez chaque proposition et ses indices, puis appliquez celles que vous acceptez en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
 119	Graphie ASCII (avec perte)
@@ -144,7 +144,7 @@
 144	saut de page avant
 145	commence sur une page de droite
 146	commence sur une page de gauche
-147	 /
+147	 / 
 148	Correspondance {0} : {1} dans {2}, ligne {3}, colonne {4}, élément <{5}>, ancre #{6}. La source s’affiche telle qu’elle est écrite ; le livre n’est pas modifié.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Affichez l’aperçu pour voir ce que les paramètres détectent. L’aperçu ne change rien.
@@ -168,7 +168,7 @@
 168	{0} (dépend d’une modification rejetée)
 169	{0} (nouvelle)
 170	{0}. {1} · {2} : « {3} » → « {4} »
-171	;
+171	; 
 172	Documents modifiés par le plan
 173	Modifications proposées
 174	N’est plus proposé après un rejet antérieur : {0}

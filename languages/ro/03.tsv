@@ -94,7 +94,7 @@
 694	{0} · Previzualizarea arată ultimul XHTML valid. Remediați erorile din sursă pentru a relua editarea în „Proiectare”.
 695	Original doar în citire · {0}. Selectați text pentru a-l copia cu {1} sau din meniul contextual. Conținutul cărții nu poate fi editat aici.
 696	Selectare paragraf
-697	Document activ.
+697	Document activ. 
 698	{0} · {1}
 699	Închidere {0}
 700	Închidere document
@@ -109,7 +109,7 @@
 709	Mutare filă la stânga
 710	Mutare filă la dreapta
 711	{0} s-a mutat la fila {1} · ciornele au fost păstrate
-712	Fixat.
+712	Fixat. 
 713	Doar în citire. Selectați și copiați text.
 714	Afișare în Resurse
 715	Scindare în jos
@@ -139,7 +139,7 @@
 739	Limita resursei {0}: {1}
 740	revizie
 741	 · Document sursă
-742	Vizualizare activă.
+742	Vizualizare activă. 
 743	 (activă)
 744	Afișează resursa curentă ca sursă de cod.
 745	Previzualizează cartea cu tipografia și culorile acceptate. Deschideți „Cod” sau „Scindat” pentru XHTML și CSS complet. Scripturile cărții rămân inactive în „Proiectare”.

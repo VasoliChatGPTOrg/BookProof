@@ -128,7 +128,7 @@
 1928	Vérification PDF effacée
 1929	 {0}.
 1930	Aucun PDF chargé. Ouvrez le scan source pour disposer d’une référence en lecture seule.
-1931	Aperçu PDF en lecture seule · page physique {0} sur {1}. {2}.
+1931	Aperçu PDF en lecture seule · page physique {0} sur {1}. {2}. 
 1932	Aucun rectangle de référence.
 1933	Rectangle de référence manuel ; aucune vérification enregistrée.
 1934	{0} · page PDF {1} sur {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Le rectangle en pointillé indique où le libellé de référence affiché a été lu.
 1939	Rectangle de référence manuel. Il ne marque aucune modification comme vérifiée.
 1940	Impossible de lire la couche de texte du PDF ; le scan se synchronise uniquement par les repères de page calibrés.
-1941	Page PDF {0} en lecture seule.
+1941	Page PDF {0} en lecture seule. 
 1942	Le PDF a changé ou le rectangle n’est pas valide. Sélectionnez de nouveau la zone de référence.
 1943	Vérifier la modification sélectionnée avec le PDF
 1944	Ancres explicites : {0}. Sélectionnez une ligne pour l’ajuster ou la supprimer.

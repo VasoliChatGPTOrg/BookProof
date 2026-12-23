@@ -262,7 +262,7 @@
 562	El código fuente cambió. No se reemplazó nada; genere de nuevo la vista previa: {0}
 563	El código fuente cambió después de la búsqueda. Vuelva a buscar: {0}
 564	Esta coincidencia del texto representado incluye un separador generado o un límite de texto parcial o no compatible. Seleccione texto completo dentro de un archivo y reinténtelo.
-565	Origen activo.
+565	Origen activo. 
 566	{0} · {1} · {2} · {3}
 567	Las líneas de puntos verticales marcan el contenido sin pareja. Las líneas de puntos horizontales marcan el espacio añadido para alinear el texto coincidente.
 568	Imagen del libro
@@ -274,7 +274,7 @@
 574	Texto del párrafo
 575	Intervalos con formato directo: {0}
 576	Regla de la vista del documento en píxeles CSS
-577	Borrador sin aplicar.
+577	Borrador sin aplicar. 
 578	Haga clic donde quiera escribir o pulse F2 para editar el texto seleccionado.
 579	Seleccione esta imagen y use después Insertar o editar imagen para cambiar su archivo y su descripción accesible.
 580	{0} · grosor {1} · ancho {2} · {3} · glifos: {4:N0}
@@ -282,7 +282,7 @@
 582	oblicua
 583	redonda
 584	{0} × {1} píxeles
-585	Borrador no válido sin aplicar.
+585	Borrador no válido sin aplicar. 
 586	No hay vista previa para este tipo de recurso.
 587	Abrir en Código
 588	Seleccione y copie texto. Este origen no se puede modificar.

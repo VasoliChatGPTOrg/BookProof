@@ -1,0 +1,300 @@
+3601	nulle correspondentia in iste fonte
+3602	{0} · {1} · {2}: {3}
+3603	Correspondentia
+3604	Confirma que le localisator comparate del fila seligite nomina le mesme passage que un localisator de un altere schema del obra, con le base que vos ha controlate. Un localisator del schema de un altere obra es registrate como parallelo e listate a parte.
+3605	Schema correspondente
+3606	Localisator correspondente
+3607	Base (concordantia, edition, pagina)
+3608	Confirmar correspondentia
+3609	Remover correspondentia
+3610	Monstrar in su pannello
+3611	Monstrar in cata fonte
+3612	Elige primo un fila del comparation.
+3613	Le projecto ha cambiate durante que le comparation de editiones esseva aperte. Aperi lo de novo.
+3614	{0} ha cambiate post le comparation e ha essite lassate como illo es.
+3615	{0} non es monstrate; monstra su pannello pro vider le correspondentia.
+3616	{0} ha un schizzo pendente in ille loco; applica o abandona lo primo.
+3617	{0} es monstrate in {1}.
+3618	Le profilo de validation active non permitte le elemento span e le attributo ID que un citation require.
+3619	Le profilo de validation active non permitte le marcation de nota que un citation in un stilo de notas require: le elementos a, aside, p e span con le attributos id, href, epub:type, role e xmlns:epub.
+3620	Le libro jam contine le bibliographia generate in {0}, e un libro contine solmente un. Modifica o remove lo ante generar un altere.
+3621	Iste documento jam contine le bibliographia generate, e un libro contine solmente un. Modifica o remove lo ante generar un altere.
+3622	Un bibliographia sta inter blocos o al limite de un paragrapho, non intra un titulo, lista, tabella o elemento in linea.
+3623	Le libro non ha citationes resolvite ni registros includite explicitemente. Liga un citation o selige registros in le parametros del bibliographia.
+3624	Le stilo rende omne registro citate como un entrata vacue, dunque nulle bibliographia ha essite inserite. Completa le metadatos del registros o elige un altere stilo.
+3625	Placia le cursor ubi le bibliographia debe star in loco de seliger texto.
+3626	Iste documento scribe XHTML con un prefixo de spatio de nomines; le bibliographia pote esser inserite solmente in un documento que usa le spatio de nomines XHTML predefinite.
+3627	Le libro non ha un documento modificabile in le spina que poterea continer le bibliographia.
+3628	Le stilo de citation “{0}” non defini un bibliographia. Elige un stilo con bibliographia.
+3629	Placia le cursor in le texto de un paragrapho o de un altere bloco de texto, foras de un tag o ligamine, pro adder un citation.
+3630	Le cursor es intra le texto de un altere citation. Placia lo ante o post ille citation.
+3631	Iste documento non es in le ordine de lectura (spina) del libro, dunque un citation in illo non esserea numerate ni listate in le bibliographia. Adde le citation in un documento del spina.
+3632	Applica o abandona le schizzo de {0} ante refrescar le citationes; le refrescamento rescribe ille documento.
+3633	Le libro non ha citationes in su ordine de lectura ni un bibliographia generate, dunque il ha nihil a refrescar. Adde o liga primo citationes.
+3634	Le libro o su citationes ha cambiate post le previsualisation del refrescamento. Refresca de novo pro examinar le cambiamentos actual.
+3635	Le stilo de citation non rende texto pro iste registros. Elige altere registros o adde lor metadatos.
+3636	Solmente un selection intra un sol paragrapho que contine integre elementos in linea sin ID e nulle texto de citation pote esser reimplaciate. Adde le citation al cursor in loco de isto.
+3637	Le stilo de citation “{0}” del projecto non es disponibile in iste BookProof. Elige un altere stilo; le texto de citation in le libro non ha cambiate.
+3638	Le stilo de citation importate “{0}” del projecto non pote esser legite: {1} Elige un altere stilo; le texto de citation in le libro non ha cambiate.
+3639	Le disambiguation del citationes require plus renditiones de citation que le limite de {0}.
+3640	Le stilo de citation o su localisation ha plus de {0} elementos o los imbrica a plus de {1} nivellos.
+3641	Le datos bibliographic contine le ID de articulo “{0}” plus de un vice.
+3642	“{0}” es rendite vacue con iste stilo, proque su metadatos manca.
+3643	Nulle localisation de citation corresponde al lingua: {0}.
+3644	Nulle localisation de citation defini le termino “{0}”; illo rende nihil.
+3645	Un citation cita “{0}”, que non es in le datos bibliographic; illo es omittite.
+3646	Linea {1}: le attributo de stilo “{0}” non es supportate e non ha effecto.
+3647	Linea {1}: le elemento de stilo “{0}” non es supportate e rende nihil.
+3648	Linea {1}: le parametro de stilo “{0}” non es supportate; le valor predefinite es usate.
+3649	Altere constatationes de citation non listate: {0}.
+3650	Le datos bibliographic non es CSL JSON valide, o un articulo non ha un ID.
+3651	Le datos bibliographic excede {0} bytes.
+3652	Le localisation de citation non es un file de localisation CSL ben formate.
+3653	Le localisation de citation excede le limite de characteres: {0}.
+3654	Le stilo de citation require plus passos de rendition pro un citation o entrata que le limite de {0}.
+3655	Isto es un stilo de citation dependente. Installa su stilo genitor ({0}) e elige lo.
+3656	Le stilo de citation appella macros recursivemente o a plus de {0} nivellos.
+3657	Le stilo de citation non es un stilo CSL 1.0 ben formate.
+3658	Le stilo de citation excede le limite de characteres: {0}.
+3659	Le stilo de citation appella le macro “{0}”, que illo non defini.
+3660	Le version CSL “{0}” non es supportate; elige un stilo CSL 1.0.
+3661	Plus de {0} articulos citate non pote esser rendite insimul.
+3662	Plus de {0} articulos bibliographic non pote esser rendite insimul.
+3663	{0} es addite a “{1}” in le pagina PDF {2}.
+3664	Importate ab le marcatores del libro: addite: {0}, jam registrate: {1}, in accordo con locos existente: {2}, in conflicto con illos: {3}, non placiate: {4}, non etiquettas del schema: {5}.
+3665	Intervallos addite sin lor fin, que non poteva esser ancorate: {0}.
+3666	Marcatores de referentia que nomina altere schemas ({1}): {0}.
+3667	Iste texto non es cargate.
+3668	Placia le cursor in le texto de un documento del ordine de lectura, non intra un tag.
+3669	Nulle texto seque le cursor in iste documento.
+3670	Le texto post le cursor non es in un elemento con ID; da primo un ID al paragrapho.
+3671	Le ID del elemento al cursor es repetite, dunque le loco non pote esser ancorate.
+3672	Etiquettas al mesme loco
+3673	Confirmar le par seligite
+3674	Nulle altere etiquetta sta a iste loco
+3675	Confirmar parallelo inter obras
+3676	Remover parallelo
+3677	Registrate: {0} es parallel a {1} in un altere obra. Disfacer lo remove.
+3678	Le parallelo inter {0} e {1} ha essite removite. Disfacer lo restaura.
+3679	{0} · passage parallel de {1} in {2}: {3}
+3680	{0} = {1} (mesme loco)
+3681	Iste etiquettas non sta plus al mesme loco, o le correspondentia es jam registrate.
+3682	Ambe etiquettas sta al mesme loco in le texto.
+3683	rectangulo in le pagina scannate registrate
+3684	Paginas sin strato de texto legite per OCR: {0}; non legibile: {1}.
+3685	Tesseract OCR non es installate, dunque le paginas sin strato de texto non pote esser legite.
+3686	Linguas OCR pro paginas sin strato de texto (codices de Tesseract, como deu+lat)
+3687	“{0}” non es un lista de codices de lingua de Tesseract como deu+lat; nihil ha essite importate.
+3688	Tesseract non ha datos de apprentissage pro iste linguas OCR: {0}. Installa le datos, o cambia o rade le linguas OCR; nihil ha essite importate.
+3689	Nulle lingua OCR es indicate, dunque le paginas sin strato de texto non ha essite legite.
+3690	Adder al cursor
+3691	Importar le marcatores del revision
+3692	Importar le marcatores del original
+3693	Placia le cursor in le texto de un documento in Codice o Designo, postea aperi de novo le coordinatas del fonte.
+3694	in le original
+3695	Scribe un titulo del bibliographia de al maximo {0} characteres.
+3696	Un titulo del bibliographia non pote continer characteres invalide in XHTML.
+3697	Elige al minus un registro del bibliotheca bibliographic del projecto.
+3698	Iste texto es jam ligate al mesme registros.
+3699	Le intervallo de citation seligite non corresponde plus al revision. Selige lo de novo.
+3700	Applica o abandona le modificationes al documento del citation ante cambiar su ancora.
+3701	Le bibliotheca de citationes ha cambiate. Reaperi lo e proba de novo.
+3702	Le bibliotheca de citationes contine registros o ancoras invalide o non supportate.
+3703	Le systemas de referentia contine obras, fontes, schemas, etiquettas o coordinatas invalide o non supportate.
+3704	Le systemas de referentia del projecto es mal formate a {0}.
+3705	Le texto de un coordinata de referentia non corresponde plus al revision. Selige lo de novo.
+3706	Applica o abandona le modificationes al documento de un coordinata de referentia ante cambiar su ancora.
+3707	Compara differente testes textual: de 1 a {0}.
+3708	Iste correspondentia es jam registrate.
+3709	Un correspondentia liga editiones de un sol obra. Elige un localisator de un schema del mesme obra.
+3710	Un correspondentia liga localisatores de duo schemas differente. Etiquettas equal de un sol schema jam nomina le mesme passage.
+3711	Elige un file BibTeX (.bib), RIS (.ris) o CSL JSON (.json).
+3712	Le bibliographia contine datos mal formate o non es codificate in UTF-8.
+3713	Le etiquetta non pote esser scribite in iste schema de referentia.
+3714	Le documento seligite ha un schizzo pendente. Applica o abandona lo ante citar, a fin que le localisator describe le texto citate.
+3715	Le schema non pote esser definite: su nomine debe esser texto simple e su prefixo debe lassar su etiquettas legibile.
+3716	Le schema de referentia non es plus definite. Reaperi le coordinatas del fonte e proba de novo.
+3717	Le schema de referentia non es plus definite in iste projecto.
+3718	Le systemas de referentia ha cambiate. Reaperi los e proba de novo.
+3719	Selige le texto del citation intra un sol paragrapho, sin divider un tag.
+3720	Selige le texto a citar in un documento del revision in le ordine de lectura, sin divider un tag.
+3721	Le systemas de referentia del projecto usa le version de formato {0}; iste BookProof lege le version {1}. Aperi le projecto in un BookProof plus nove.
+3722	Un parallelo liga passages de duo obras differente. Pro duo schemas de un sol obra, confirma un correspondentia.
+3723	Le lot de examine approbate ha cambiate. Previsualisa de novo su ambito actual.
+3724	Selige un file fonte pro iste lot de examine.
+3725	Aperi un Original e un Revision ante examinar un cambiamento.
+3726	Le session ha cambiate durante le correction del differentia. Vostre labor actual es conservate; compara de novo.
+3727	Iste cambiamento transversa limites de documentos XHTML. Modifica separatemente le documentos concernite.
+3728	Iste cambiamento es obsolete; compara de novo.
+3729	Iste cambiamento concerne solmente separatores de blocos generate. Modifica in loco de isto le texto circumstante.
+3730	Acceptar iste decisiones del Revision
+3731	+
+3732	Omne generes
+3733	Omnes
+3734	Addite
+3735	Notas al pede
+3736	Parolas possibilemente mancante
+3737	Saltos de pagina imprimite
+3738	Structura de paragraphos
+3739	Punctuation
+3740	Structura semantic
+3741	Stilo
+3742	Texto
+3743	Cambiate
+3744	Le texto correspondente ha differente tags de bloco. Le rolo semantic ha cambiate; le intention del autor debe ancora esser examinate.
+3745	Le fonte CSS incorporate differe in le mesme ressource. Su effecto visual calculate pote esser equivalente.
+3746	Un nota al pede del Revision non ha un par in le notas o in le texto currente del Original. Le appareamento automatic debe esser examinate.
+3747	Un nota al pede del Original non ha un par in le notas o in le texto currente del Revision. Le appareamento automatic debe esser examinate.
+3748	Un nota al pede ha essite movite intra su file o a un altere file; su par es trovate per su texto e referentia, e omne cambiamento de texto in illo es monstrate hic. Le appareamento automatic debe esser examinate.
+3749	Un nota al pede del Original sta in le texto currente del Revision. Le appareamento automatic debe esser examinate.
+3750	Texto currente del Original es un nota al pede in le Revision. Le appareamento automatic debe esser examinate.
+3751	Le referentia a un nota al pede appareate sta in un texto differente.
+3752	Le referentia a un nota al pede appareate ha un numero o etiquetta differente.
+3753	Le texto de un nota al pede appareate differe.
+3754	Tags semantic, lingua, rolos o destinationes de ligamines differe in le texto correspondente. Lor correspondentia e signification debe esser examinate.
+3755	Le extension de grasse, italic, superscripto o subscripto differe in texto correspondente identic.
+3756	Le Revision ha un salto de pagina imprimite sin correspondentia in le Original. Le correspondentia automatic debe esser examinate.
+3757	Un salto de pagina imprimite del Original non ha un correspondentia in le Revision. Le correspondentia automatic debe esser examinate.
+3758	Un salto de pagina imprimite correspondente sta in un texto differente: le salto ha essite movite.
+3759	Un salto de pagina imprimite correspondente ha un etiquetta de pagina differente.
+3760	Paragraphos ha essite fusionate: le texto correspondente transversa un limite de paragraphos del original intra un sol paragrapho del revision. Un simple limite de ressources es excludite.
+3761	Un paragrapho ha essite dividite: le texto correspondente transversa un limite de paragraphos del revision intra un sol paragrapho del original. Un simple limite de ressources es excludite.
+3762	Solmente le punctuation differe in iste segmento de texto. Isto non determina qual version es correcte.
+3763	Le controlo de notas o metadatos ha trovate un differentia. Le correspondentia automatic e su signification debe esser examinate.
+3764	Classes o declarationes de stilo in linea in le fonte differe in le texto correspondente. Lor effecto visual calculate pote esser equivalente.
+3765	Le texto fonte CSS differe. Su effecto visual calculate pote esser equivalente.
+3766	Le texto differe. Su causa e correctessa debe esser examinate.
+3767	Parolas appare solmente in un del duo libros. Un omission possibile es un suggestion automatic; un addition o deletion intentional es etiam possibile.
+3768	{0} · {1}
+3769	{0} · cambiamentos: {1}
+3770	{0} · cambiamentos: {1}
+3771	 · linea {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevision: {1}
+3774	Panorama del cambiamentos. {0}
+3775	Elige un marca pro localisar un cambiamento.
+3776	Nulle cambiamentos visibile in le panorama.
+3777	In alto: Original. A basso: Revision. Marcas plen coperi texto cambiate; marcas cave es ancoras de insertion o deletion. Contornos connecte le cambiamento seligite. Marcas diagonal es examinate. Clicca un pista pro seliger le plus proxime cambiamento visibile. Le claves de flecha move in le ordine del comparation; Home/End salta al prime/ultime cambiamento; Enter retorna al cambiamento seligite. Marcas dense pote superponer se; le claviero visita omne cambiamento visibile. Schizzos pendente es excludite.
+3778	{0} / {1} · {2}
+3779	Cambiamento {0} de {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	A examinar
+3783	Removite
+3784	Examinate
+3785	Saltate
+3786	Genere de cambiamento
+3787	Differentia observate
+3788	Suggestion — examine necessari
+3789	Generes de cambiamento e evidentia
+3790	Panorama in sol lectura del evidentia applicate. Parolas possibilemente mancante debe esser examinate. Cambiamentos de formatation in linea e del fonte CSS non proba un error visual. Le evidentia de paragraphos ignora limites de files. Texto e structura seque le ambito de comparation seligite; constatationes re paginas, notas e metadatos es anque includite. Schizzos pendente es excludite.
+3791	Observationes: {0} · ambito de texto: {1}
+3792	Ressource incognite
+3793	Le comparation describe le actual fontes applicate.
+3794	Le comparation describe fontes applicate; schizzos del revision es pendente e non ha essite comparate.
+3795	 · applicate / schizzos pendente
+3796	Le fonte applicate ha cambiate. Le comparation essera actualisate al refrescamento.
+3797	 · obsolete
+3798	In linea
+3799	Cambiamentos: 24
+3800	Examinate: 8 de 24
+3801	Examinate: 8
+3802	Texto principal
+3803	Texto principal + notas al pede
+3804	Cambiamento sequente
+3805	File sequente
+3806	Nulle ancora de texto
+3807	Nulle observationes de iste genere.
+3808	Aperir referentia del Original
+3809	Aperir fonte del Original
+3810	Aperir referentia del Revision
+3811	Aperir fonte del Revision
+3812	Pendente
+3813	Stilo italic
+3814	Parola mancante
+3815	Correction OCR
+3816	Salto de paragrapho
+3817	Punctuation
+3818	Cambiamento precedente
+3819	File precedente
+3820	−
+3821	Restaurate al texto original: {0}; illos non differe plus
+3822	Restaurate
+3823	Segmentos visibile: {0}; nove decisiones: {1}; jam examinate: {2}; files: {3}; segmentos excludite: {4}.
+3824	Schizzos de fonte pendente excludite: {0}. Disfacer seque le regulas del chronologia commun de schizzos e Revision.
+3825	{0} · segmentos visibile: {1} · nove decisiones: {2}
+3826	Files in iste lot
+3827	Solmente segmentos in le files listate que corresponde al filtros actual de Cambiamentos es includite. Iste ambito es independente del area visibile del editor. Acceptar conserva le texto del Revision e registra decisiones sin copiar contento del fonte. Tote le lot ha un sol passo de Disfacer applicate; Disfacer restaura solmente su decisiones e preserva decisiones posterior foras del lot.
+3828	Ambito: solmente le cambiamentos seligite in le lista Cambiamentos que le filtros actual monstra.
+3829	Ambito: segmentos visibile ancorate in {0}. Le Revision es conservate.
+3830	Previsualisar decisiones del Revision in lot
+3831	Ambito: le lista Cambiamentos secundo le filtros actual, in le files listate.
+3832	Examine del libro integre
+3833	Filtro de examine
+3834	Examinate
+3835	Examinate: {0}
+3836	Examinate: {0} de {1}
+3837	Cercar cambiamentos…
+3838	Latere a latere
+3839	Saltate
+3840	Cambiamento {0} de {1} · file {2} de {3}
+3841	Compara le fontes XHTML e CSS applicate linea per linea, separatemente del comparation de texto. Le files es appareate per percurso, e documentos con nomines differente seque le ordine de lectura. Le numeros de linea pertine a cata un del duo libros.
+3842	{0} · cambiamentos: {1}
+3843	File cambiate
+3844	Iste file non ha lineas cambiate.
+3845	Comparation de fontes
+3846	{0} (solmente in le revision)
+3847	{0} → {1}
+3848	{0} (solmente in le Original)
+3849	Cambiamentos: {0} de {1}{2}
+3850	Cambiamento {0} · {1} · {2}
+3851	Correction
+3852	Analysa del generes de cambiamentos applicate…
+3853	Le comparation ha cambiate. Reaperi le generes de cambiamento ante navigar.
+3854	Contento del comparation: {0} · fontes applicate
+3855	Optiones de comparation
+3856	Contento del comparation: {0}. Ignorar spatios blanc: {1}. Ignorar tractos de union conditional: {2}. Texto celate: {3}. Fontes applicate; schizzos pendente non es comparate. HTML actual / EPUB integre regula solmente le vista del documento.
+3857	Optiones de comparation actualisate · fontes applicate · schizzos conservate
+3858	 · Personalisate
+3859	Le differentias de texto ora compara {0}; fontes applicate e schizzos es conservate.
+3860	characteres
+3861	parolas
+3862	Excludite
+3863	Notas al pede/final
+3864	Gruppar cambiamentos per file
+3865	Ignorar tractos de union conditional
+3866	Ignorar le tractos de union conditional U+00AD quando on compara texto. Tractos de union ordinari resta significative. Le tractos de union conditional del fonte es preservate.
+3867	Ignorar spatios blanc
+3868	Comparar unitates de texto semantic sin unitates de spatio blanc. Limites de parolas, majusculas, punctuation e numeros resta significative. Le texto del libro e le spatios blanc exportate non cambia.
+3869	Includer texto celate
+3870	Includer texto celate per regulas de visibilitate CSS e HTML supportate. Scripts e codice de stilo resta excludite; ressources nunquam es executate o cargate del rete.
+3871	Includite
+3872	Optiones · Tote le texto
+3873	Optiones · Notas
+3874	Texto semantic
+3875	Differentias de fonte
+3876	Contento de texto
+3877	Aperi un Original e un Revision pro inspectar le generes de cambiamento.
+3878	Le correction ha essite applicate al Revision.
+3879	Le correction es equal al Revision; le libro non ha cambiate.
+3880	Le texto del segmento del Original ha essite restaurate in le Revision.
+3881	Execution del action de examine seligite…
+3882	Decisiones del Revision registrate: {0}; jam examinate: {1}. Un sol Disfacer restaura le decisiones del lot.
+3883	Le segmentos previsualisate es jam examinate. Nulle nove passo de Disfacer ha essite addite.
+3884	Filtro de examine: {0}; cerca: {1}; ambito de texto: {2}.
+3885	nulle
+3886	Contento del comparation: {0}. Cambiamentos in le lista actual: {1}. Iste lot include cambiamentos celate per le filtros del lista.
+3887	Revision conservate; le decision de examine es registrate.
+3888	Iste cambiamento del Revision es jam examinate.
+3889	Verificate manualmente con le pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Le previe verification con le PDF es obsolete pro iste cambiamento o contexto. Verifica de novo post controlar le scannage.
+3891	{0}: {1}
+3892	Comparation applicate · schizzos del revision non localisate
+3893	Cambiamento {0} · {1} · Applicate
+3894	Conserva le texto del revision e marca le cambiamento como examinate; nihil es copiate in alcun direction.
+3895	Applicar e sequer
+3896	Scribe le texto corrigite in le revision e selige le cambiamento sequente (correction → Revision); le Original nunquam cambia.
+3897	{0} de {1}
+3898	Cambiamento {0} de {1} · {2} · {3} · {4}
+3899	Marcar como pendente
+3900	Marcar como examinate

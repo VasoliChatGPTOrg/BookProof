@@ -262,7 +262,7 @@
 562	Sursa s-a modificat. Nu s-a înlocuit nimic; previzualizați din nou: {0}
 563	Sursa s-a modificat după căutare. Repetați găsirea: {0}
 564	Această potrivire din textul redat include un separator generat sau o limită de text neacceptată ori parțială. Selectați text complet dintr-un singur fișier și reîncercați.
-565	Sursă activă.
+565	Sursă activă. 
 566	{0} · {1} · {2} · {3}
 567	Liniile punctate verticale marchează conținutul fără corespondent. Liniile punctate orizontale marchează spațiul adăugat pentru alinierea textului care corespunde.
 568	Imagine din carte
@@ -274,7 +274,7 @@
 574	Textul paragrafului
 575	Intervale cu formatare directă: {0}
 576	Rigla vizualizării documentului, în pixeli CSS
-577	Ciornă neaplicată.
+577	Ciornă neaplicată. 
 578	Faceți clic acolo unde doriți să tastați sau apăsați F2 pentru a edita textul selectat.
 579	Selectați această imagine, apoi folosiți „Inserare sau editare imagine” pentru a-i modifica sursa și descrierea accesibilă.
 580	{0} · grosime {1} · lățime {2} · {3} · glife: {4:N0}
@@ -282,7 +282,7 @@
 582	oblic
 583	drept
 584	{0} × {1} pixeli
-585	Ciornă neaplicată nevalidă.
+585	Ciornă neaplicată nevalidă. 
 586	Nu există previzualizare pentru acest tip de resursă.
 587	Deschidere în Cod
 588	Selectați și copiați text. Această sursă nu poate fi modificată.

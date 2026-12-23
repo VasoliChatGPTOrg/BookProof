@@ -262,7 +262,7 @@
 562	Fons mutatus est. Nihil substitutum est; specimen iterum posce: {0}
 563	Fons post investigationem mutatus est. Repete “Inveni”: {0}
 564	Hic locus textus ostensi separatorem automatice insertum vel terminum textus non admissum aut imperfectum continet. Selige textum integrum intra unum fasciculum et iterum tenta.
-565	Fons activus.
+565	Fons activus. 
 566	{0} · {1} · {2} · {3}
 567	Lineae punctatae verticales contentum sine pari notant. Lineae punctatae horizontales spatium notant additum, ut textus congruentes e regione stent.
 568	Imago libri
@@ -274,7 +274,7 @@
 574	Textus paragraphi
 575	Intervalla conformationis immediatae: {0}
 576	Regula mensoria documenti in punctulis CSS
-577	Scheda nondum applicata.
+577	Scheda nondum applicata. 
 578	Preme ubi scribere vis, vel preme F2, ut textum selectum redigas.
 579	Selige hanc imaginem, deinde per “Insere vel redige imaginem” fontem ejus et descriptionem accessibilem muta.
 580	{0} · pondus {1} · latitudo {2} · {3} · glyphi: {4:N0}
@@ -282,7 +282,7 @@
 582	obliqui
 583	recti
 584	{0} × {1} punctula
-585	Scheda invalida nondum applicata.
+585	Scheda invalida nondum applicata. 
 586	Hujus generis subsidii nullum specimen est.
 587	Aperi in Formulis
 588	Selige et exscribe textum. Hic fons mutari non potest.

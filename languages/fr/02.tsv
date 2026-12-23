@@ -262,7 +262,7 @@
 562	La source a changé. Rien n’a été remplacé ; affichez de nouveau l’aperçu : {0}
 563	La source a changé depuis la recherche. Relancez Rechercher : {0}
 564	Cette correspondance du texte affiché comprend un séparateur généré ou une limite de texte partielle ou non prise en charge. Sélectionnez du texte complet dans un seul fichier et réessayez.
-565	Source active.
+565	Source active. 
 566	{0} · {1} · {2} · {3}
 567	Les pointillés verticaux signalent un contenu sans équivalent. Les pointillés horizontaux signalent l’espace ajouté pour aligner le texte correspondant.
 568	Image du livre
@@ -274,7 +274,7 @@
 574	Texte du paragraphe
 575	Plages de mise en forme directe : {0}
 576	Règle graduée du document en pixels CSS
-577	Brouillon non appliqué.
+577	Brouillon non appliqué. 
 578	Cliquez là où vous voulez écrire, ou appuyez sur F2 pour modifier le texte sélectionné.
 579	Sélectionnez cette image, puis utilisez Insérer ou modifier une image pour changer sa source et sa description accessible.
 580	{0} · graisse {1} · largeur {2} · {3} · glyphes : {4:N0}
@@ -282,7 +282,7 @@
 582	oblique
 583	droit
 584	{0} × {1} pixels
-585	Brouillon non valide, non appliqué.
+585	Brouillon non valide, non appliqué. 
 586	Pas d’aperçu pour ce type de ressource.
 587	Ouvrir en vue Code
 588	Sélectionnez et copiez du texte. Cette source ne peut pas être modifiée.
