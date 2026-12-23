@@ -35,7 +35,7 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
     {
         using DialogViewWindow dialog = new( view );
         App.KeepOnScreen( dialog, owner );
-        return await dialog.ShowDialog<T>( owner );
+        return await App.AskAsync( owner, () => dialog.ShowDialog<T>( owner ) );
     }
 
     public void Dispose() => _view.Dispose();

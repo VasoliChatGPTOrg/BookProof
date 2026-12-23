@@ -6,7 +6,7 @@ public sealed class DocumentTabCommands( Func<DocumentSurfacesSession?> current,
     private const string Next = "next-document-tab";
     private const string Left = "move-tab-left";
     private const string Right = "move-tab-right";
-    private const string Close = "close-document";
+    public const string Close = "close-document";
     private const string Pin = "pin-document-tab";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Navigation { get; } = [

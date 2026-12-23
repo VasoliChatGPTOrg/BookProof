@@ -12,6 +12,7 @@ internal sealed class FloatingDocument( Window owner,
     Func<WorkspaceState> state,
     Func<LinkedEditors> linked,
     Func<SourceBuffer, Action<Action>, NativeCodeEditor> createView,
+    Action<Control, NativeCodeEditor, SourceBuffer> attachKeys,
     Func<DocumentLocation, Control> header,
     Action redock )
 {
@@ -61,6 +62,7 @@ internal sealed class FloatingDocument( Window owner,
         linked().WorkBeside( buffer, view, floating.View, release.Add );
         FloatingToolWindow window = new( owner, buffer.Path, header( new( buffer.Side, buffer.Path ) ), view );
         window.Place( floating.Bounds );
+        attachKeys( window, view, buffer );
         window.Closing += ( _, _ ) =>
         {
             if ( ReferenceEquals( Window, window ) )

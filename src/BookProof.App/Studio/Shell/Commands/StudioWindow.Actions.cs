@@ -33,17 +33,24 @@ public sealed partial class StudioWindow
         StyleInspector.Attach();
         AttachFindActions();
         AttachZoomActions();
-        SearchShortcuts.Attach( this, TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ), key => _commandRouter.Shortcut( key ), StartCommand );
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
         AttachPdfActions();
-        KeyboardEscape.Attach( this );
-        Shortcuts.Attach( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].HasKeyboard || ActiveCode is { IsKeyboardFocusWithin: true } );
+        AttachWorkspaceKeys( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].HasKeyboard || ActiveCode is { IsKeyboardFocusWithin: true } );
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
         _ = RefreshAfterStructureChangeAsync();
+    }
+
+    /// <summary>The keys that work in the main window and in the window of a floating document.</summary>
+    private void AttachWorkspaceKeys( Control window, Control? outline, IReadOnlyCollection<string> documentCommands, Func<bool> enterDocument )
+    {
+        SearchShortcuts.Attach( window, TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ), key => _commandRouter.Shortcut( key ), StartFromKey );
+        KeyboardEscape.Attach( window );
+        FindController.AttachKeys( window, StartFromKey );
+        Shortcuts.Attach( window, outline, documentCommands, enterDocument );
     }
 
     private void AttachDocumentAndReviewEvents()
@@ -56,7 +63,16 @@ public sealed partial class StudioWindow
         ReviewActions.Attach();
     }
 
-    private WorkspaceShortcuts Shortcuts => field ??= new( _commandRouter, StartCommand );
+    private WorkspaceShortcuts Shortcuts => field ??= new( _commandRouter, StartFromKey );
+
+    /// <summary>Starts the command of a key. While a dialog waits for its answer no window of the workspace takes one (#63).</summary>
+    private void StartFromKey( string id )
+    {
+        if ( App.DialogAbove( this ) is null )
+        {
+            StartCommand( id );
+        }
+    }
 
     private void AttachProjectLifecycle()
     {
@@ -166,10 +182,10 @@ public sealed partial class StudioWindow
     }
 
     private Task<string?> PickLiveAsync( string title, string[] patterns )
-        => Storage.PickAsync( StorageProvider, title, patterns );
+        => App.AskAsync( this, () => Storage.PickAsync( StorageProvider, title, patterns ) );
 
     private Task<string?> SaveLivePathAsync( string name, string pattern )
-        => Storage.SavePathAsync( StorageProvider, name, pattern );
+        => App.AskAsync( this, () => Storage.SavePathAsync( StorageProvider, name, pattern ) );
 
     private async Task SaveLiveAsync()
     {

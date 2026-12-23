@@ -214,8 +214,8 @@ public sealed partial class ShellChecks
     public void SourceInsertionAndPreviewDialogsShareDialogShell()
     {
         const string shellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
-        ImmutableArray<PageListEntry> pages = [ .. Enumerable.Range( 1, 40 ).Select( page => new PageListEntry( $"{page}", $"chapter{page / 8 + 1:00}.xhtml#page-{page}" ) ) ];
-        ImmutableArray<ManifestItem> items = [ .. Enumerable.Range( 1, 20 ).Select( item => new ManifestItem( $"chapter-{item}", $"text/chapter{item:00}.xhtml", null, "application/xhtml+xml", item == 1 ? "nav" : "" ) ) ];
+        ImmutableArray<PageListEntry> pages = [ .. Enumerable.Range( 1, 40 ).Select( page => new PageListEntry( $"{page}", $"text/the-first-critique/part-{page / 8 + 1:00}-of-the-second-edition-with-the-remarks-of-the-editor.xhtml#page-{page}" ) ) ];
+        ImmutableArray<ManifestItem> items = [ .. Enumerable.Range( 1, 20 ).Select( item => new ManifestItem( $"chapter-{item}", $"text/the-first-critique/part-{item:00}-of-the-second-edition-with-the-remarks-of-the-editor.xhtml", null, "application/xhtml+xml", item == 1 ? "nav" : "" ) ) ];
         ImmutableArray<FootnoteLabel> notes = [ .. Enumerable.Range( 1, 12 ).Select( note => new FootnoteLabel( $"note-{note}", $"chapter{note:00}.xhtml", $"[{note + 1}]", $"[{note}]", 1 ) ) ];
         var owner = OpenStudio();
         ( string Role, Func<Window> Create )[] cases = [
@@ -234,7 +234,7 @@ public sealed partial class ShellChecks
             // #63: these five had no size of their own.
             ( "page list", () => new DialogViewWindow( new PageListDialog( new( pages, pages, entries => [ .. entries.Select( entry => new PageListRow( entry, null ) ) ] ) ) ) ),
             ( "manifest", () => new DialogViewWindow( new ManifestDialog( new( "", items ) ) ) ),
-            ( "book cover", () => new DialogViewWindow( new BookCoverDialog( new( "images/cover.jpg", [ "images/cover.jpg", "images/title-page-of-the-first-edition.png" ] ) ) ) ),
+            ( "book cover", () => new DialogViewWindow( new BookCoverDialog( new( "images/the-cover-of-the-second-edition-as-the-library-in-riga-had-it-bound-again-in-the-last-century.jpg", [ "images/the-cover-of-the-second-edition-as-the-library-in-riga-had-it-bound-again-in-the-last-century.jpg", "images/the-title-page-of-the-first-edition-with-the-stamp-of-the-library-and-its-shelf-mark.png" ] ) ) ) ),
             ( "footnote numbering", () => new DialogViewWindow( new FootnoteNumberingDialog( _ => new( notes ) ) ) ),
             ( "move elements", () => new DialogViewWindow( new MoveElementsDialog( new( ( _, _ ) => throw new InvalidOperationException() ) ) ) )
         ];
@@ -280,8 +280,11 @@ public sealed partial class ShellChecks
             Dispatcher.UIThread.RunJobs();
             var ( actions, buttons ) = ShellActions( dialog );
             Assert.True( actions.HorizontalAlignment == HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
-            // #63: the recovery dialog took three quarters of the screen, the width that a system gives to a window without one.
+            // #63: the recovery dialog took three quarters of the screen, the width that a system gives to a window without one, and a
+            // long path moved the controls after it out of the narrower window.
             Assert.True( dialog.SizeToContent.HasFlag( SizeToContent.Width ) || !double.IsNaN( dialog.Width ), dialog.Title + " has no width of its own." );
+            Assert.DoesNotContain( dialog.GetVisualDescendants().OfType<InputElement>(), control => control is Button or TextBox or ComboBox && control.IsEffectivelyVisible
+                && control.TranslatePoint( new( control.Bounds.Width, 0 ), dialog ) is { } end && end.X > dialog.ClientSize.Width );
             return ( dialog, buttons );
         }
     }

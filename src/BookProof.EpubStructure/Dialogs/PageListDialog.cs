@@ -71,7 +71,7 @@ public sealed class PageListDialog : DialogView
                 _entries.RemoveAt( position );
                 Rebuild();
             } );
-            _rows.Children.Add( Row( label, target, remove ) );
+            _rows.Children.Add( InColumns( "PageList.Columns", StudioClasses.InlineRow, label, target, remove ) );
             if ( rows[ index ].Problem is { } problem )
             {
                 _rows.Children.Add( Forms.Register( "PageListProblem-" + index, WrappedText( problem ) ) );
