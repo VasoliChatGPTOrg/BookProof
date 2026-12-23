@@ -67,6 +67,32 @@ public sealed partial class CoreSuite
         Assert.True( PrintLeftBook( book, before ), "Writing links changed the book" );
     }
 
+    // Issue #418 ("searchable PDF with ... links, bookmarks, metadata"), found while its parts were tested: one letter outside Latin-1 in
+    // the name of the place a link leads to, or in the stated producer, stopped the whole print, and a web address had a
+    // placeholder for each such letter. A place is found by its name in any script, written as it is or percent-encoded, and an
+    // address is the URI a browser requests: percent-encoded, with the name of its host in ASCII form.
+    [ Theory( DisplayName = "Links to places named in any script, web addresses and the producer in any script reach the PDF" ) ]
+    [ InlineData( "pdf" ) ]
+    [ InlineData( "pdf-a-2b" ) ]
+    [ InlineData( "pdf-ua-1" ) ]
+    public async Task PdfInAnyScript( string format )
+    {
+        const string producer = "Словослагач", encoded = "%D0%B3%D0%BB%D0%B0%D0%B2%D0%B0";
+        var book = await PrintContentsBook( "<nav epub:type='toc'><ol><li><a href='druga.xhtml#глава'>Глава</a></li></ol></nav>",
+            $"<p><a href='druga.xhtml#глава'>glava</a>, <a href='druga.xhtml#{encoded}'>opet</a>, <a href='https://sr.wikipedia.org/wiki/глава?č=1#глава'>članak</a>, <a href='https://пример.срб/'>sajt</a></p>",
+            "<p>Ispred.</p><p id='глава'>Ciljni pasus.</p>" );
+        var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", format ), ( "metaProducer", producer ) ) );
+        Assert.Equal( $"0>1 | 0>1 | 0>https://sr.wikipedia.org/wiki/{encoded}?%C4%8D=1#{encoded} | 0>https://xn--e1afmkfd.xn--90a3ac/", Links( output ) );
+        var pdf = Opened( output );
+        var ( before, target ) = ( Line( "Ispred" ), Line( "Ciljni" ) );
+        Assert.All( pdf.GetLinks( 0 ).Take( 2 ), link => Assert.InRange( link.Destination!.TopPoints, before.Top + before.Height, target.Top + PrintMeasureTolerance ) );
+        Assert.Equal( ( "Глава", 1 ), pdf.GetOutline().Select( entry => ( entry.Title, entry.PageIndex ) ).Single() );
+        Assert.Equal( producer, pdf.GetMetadata().Producer );
+        return;
+
+        PrintRect Line( string text ) => output.Layout.Pages[ 1 ].TextRuns.First( run => run.Text.Contains( text, StringComparison.Ordinal ) ).Bounds;
+    }
+
     // Issue #596 ("pdfPretty/debugLinks/debugStages/verbose"; "Test structure/text/vector fidelity"; Calibre's "mark links"
     // debugging option): marking links draws an outline around each link in the pages the preview shows and the PDF holds,
     // and leaves the text, its place on the pages and the links themselves as they were.
