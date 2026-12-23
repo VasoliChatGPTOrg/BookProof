@@ -30,4 +30,40 @@ public sealed partial class ShellChecks
         Assert.True( ReferenceEquals( revision, studio.Session.Project.After ) && !work.IsVisible && studio.GlobalStatus.Text == ShellText.RunningWorkCanceled,
             "Cancel did not stop the opening without replacing the book, or left its report" );
     }
+
+    // #63 with the Cancel of running work from #61 (a22efc5b2). An opened book belongs to the session before its comparison and
+    // validation run. Cancel ends that wait: the page, the change list and the inputs then belong to the opened book and not to the
+    // one before it, and the next refresh brings the results.
+    [ AvaloniaFact( DisplayName = "Canceling the comparison of an opened book shows the book without results until the next refresh" ) ]
+    public void CancelShowsOpenedBook()
+    {
+        using var gate = new ValidationGate();
+        var studio = Track( new StudioWindow( ScriptedRuntime( gate.Analysis ), "compare" ) );
+        studio.Show();
+        var ( original, revision ) = ReviewBooks();
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+        Assert.Equal( ControlsText.Format( ReviewText.VisibleChangeCount, 0, 0, "" ), Changes() );
+
+        gate.Blocked = true;
+        var opening = studio.LoadBookAsync( BookSide.Revision, revision );
+        WaitForUi( () => gate.Entered.IsSet );
+        Find<Button>( studio, "StudioWorkCancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        gate.Release.Set();
+        Pump( opening );
+        Dispatcher.UIThread.RunJobs();
+        Assert.Same( revision, studio.Session.Project.After );
+        Assert.Contains( "OCR mistake", string.Concat( RevisionDesignRuns( studio ).Select( run => run.Text ) ), StringComparison.Ordinal );
+        Assert.Equal( ControlsText.Format( ReviewText.VisibleChangeCount, 0, 0, ReviewText.ComparisonStaleSuffix ), Changes() );
+        Assert.Equal( UiText.RefreshCanceled, studio.GlobalStatus.Text );
+        Assert.False( Find<StackPanel>( studio, "StudioWork" ).IsVisible );
+        Assert.Null( studio.CommandUnavailable( "open-revision" ) );
+
+        gate.Blocked = false;
+        Pump( studio.RefreshLiveAsync() );
+        Assert.Equal( ControlsText.Format( ReviewText.VisibleChangeCount, 2, 2, "" ), Changes() );
+        return;
+
+        string? Changes() => Find<TextBlock>( studio, "StudioChangeCount" ).Text;
+    }
 }

@@ -83,6 +83,7 @@ internal sealed class FloatingDocument( Window owner,
         };
         _open = new( window, view, buffer );
         window.ShowTool();
+        window.Activate();
         window.UpdateLayout();
         linked().RestorePlace( buffer, view, floating.View, DocumentViewport.PlaceIn( floating.View, EditorView.Code ) );
         view.TextArea.Focus();

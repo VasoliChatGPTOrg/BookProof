@@ -43,6 +43,9 @@ public sealed partial class StudioWindow
     // Session: kept, the replacement shows its workspace through RefreshAfterStructureChangeAsync on this slot, which supersedes an earlier refresh or validation.
     private readonly LatestOperation _reviewRefresh = new();
 
+    /// <summary>Counts the refreshes, so one that was canceled shows nothing after a newer one.</summary>
+    private int _refreshRequests;
+
     /// <summary>
     /// Rebuilds the workspace after a change to the book's structure, content or files, the default reaction to an edit (TD-86,
     /// #639). The reading position of every pane is captured first and restored after the rebuild, as AGENTS.md requires, and
@@ -59,15 +62,36 @@ public sealed partial class StudioWindow
 
     private ValidationWorkflow ValidationChecks => field ??= new( Findings, _analysis, _reviewRefresh, () => _closed ? null : Session );
 
-    internal Task RefreshLiveAsync( bool captureLocations = true )
+    internal async Task RefreshLiveAsync( bool captureLocations = true )
     {
         if ( _closed )
-            return Task.CompletedTask;
+            return;
         PositionIndicator.Cancel();
         CancelSynchronization();
+        var session = Session;
+        var request = ++ _refreshRequests;
         var previous = ReviewActions.CaptureSelection();
-        return ValidationChecks.RefreshAsync( cancel => Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, cancel ),
-            () => RefreshWorkspaceAsync( captureLocations, previous ) );
+        bool canceled = false, shown = false;
+        await ValidationChecks.RefreshAsync( Report, Show );
+        if ( !canceled || shown || _closed || request != _refreshRequests || !ReferenceEquals( session, Session ) )
+            return;
+        // Cancel ends the wait for the results. The change that asked for the refresh, such as an opened book, is shown without them (#63).
+        _analysis.ForgetOtherBooks( session.Project );
+        await Show();
+        GlobalStatus.Text = UiText.RefreshCanceled;
+        return;
+
+        IDisposable Report( Action cancel ) => Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, () =>
+        {
+            canceled = true;
+            cancel();
+        } );
+
+        Task Show()
+        {
+            shown = true;
+            return RefreshWorkspaceAsync( captureLocations, previous );
+        }
     }
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, ComparisonSelection previous )
