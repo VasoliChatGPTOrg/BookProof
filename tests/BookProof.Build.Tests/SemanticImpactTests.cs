@@ -51,7 +51,7 @@ public sealed class SemanticImpactTests
     [ Fact ]
     public void RegexOutputRequiresTheSdkProviderAndEveryCatalog()
     {
-        var project = Path.Combine( Repository.Root, "src", "BookProof.BookModel" );
+        var project = Path.GetFullPath( Path.Combine( Repository.Root, "src", "BookProof.BookModel" ) );
         var generated = Path.Combine( project, "obj", "generated" );
         const string assembly = "System.Text.RegularExpressions.Generator";
         var analyzer = Path.GetFullPath( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "../../../packs/Microsoft.NETCore.App.Ref",
