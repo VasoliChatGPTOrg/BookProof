@@ -4,13 +4,20 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private RichContentCommands<Window> RichContent => field ??= new( new RichContentHost( this ) );
+    private RichContentHost RichContentWork => field ??= new( this );
+
+    private RichContentCommands<Window> RichContent => field ??= new( RichContentWork );
+
+    private IndexPanel BookIndex => field ??= _owned.Add( new IndexPanel( RichContentWork, _names ) );
 
     private void RegisterRichContentCommands()
     {
         RichContent.Register( _commandRouter );
         ContentControlsChanged += RichContent.ShowLists;
+        SessionViews.Add( ResetBookIndex );
     }
+
+    private void ResetBookIndex() => BookIndex.Reset();
 
     private StackPanel ListEditingControls() => Row( ListCommands.Definitions
         .Select( command => IconCommand( command.Id, UiText.Lookup( command.TitleKey ), command.Icon,
@@ -31,7 +38,7 @@ public sealed partial class StudioWindow
         return actions;
     }
 
-    private sealed class RichContentHost( StudioWindow window ) : FeatureHost( window ), IRichContentHost<Window>
+    private sealed class RichContentHost( StudioWindow window ) : FeatureHost( window ), IRichContentHost<Window>, IIndexHost
     {
         public Window Owner => Window;
 
@@ -52,5 +59,7 @@ public sealed partial class StudioWindow
         public void ShowDesignRange( SourceBuffer buffer ) => Linked.HighlightDesignSelection( buffer, expandCaretElement: false );
 
         public void ShowToggle( string command, bool? shown ) => Window.ShowCommandToggle( command, shown );
+
+        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
     }
 }

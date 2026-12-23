@@ -16,6 +16,7 @@
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
     <ProjectReference Include="../BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <ProjectReference Include="../../src/BookProof.App/BookProof.App.csproj" />
     <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
   </ItemGroup>

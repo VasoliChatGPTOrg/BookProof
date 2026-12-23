@@ -262,4 +262,7 @@
   <data name="CommandStateOff" xml:space="preserve">
     <value>Искључено</value>
   </data>
+  <data name="DraftsNotIncluded" xml:space="preserve">
+    <value>Непримењене измене нису укључене.</value>
+  </data>
 </root>

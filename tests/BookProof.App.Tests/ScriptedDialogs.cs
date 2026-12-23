@@ -163,6 +163,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
     public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
     public Func<CitationInsertionContext, Task<CitationInsertChoice?>>? CitationInsert { get; set; }
+    public Func<CitationOccurrence, Task<CitationItem[]?>>? CitationEdit { get; set; }
     public Func<IReadOnlyList<AccessibilityAuditFinding>, Task<AccessibilityAuditFinding?>>? AccessibilityFindings { get; set; }
     public Func<string, string?, string, Task<AnnotationNoteChoice?>>? AnnotationNote { get; set; }
 
@@ -189,8 +190,17 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
         => ReferenceDestination?.Invoke( project ) ?? _references.ImportReferencesAsync( owner, filename, local, project );
 
-    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => CitationInsert?.Invoke( context ) ?? _references.CitationInsertAsync( owner, context );
+    /// <summary>The record that the last new citation was asked to cite from the start (#467).</summary>
+    internal string? CitedSource { get; private set; }
+
+    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context, string? source )
+    {
+        CitedSource = source;
+        return CitationInsert?.Invoke( context ) ?? _references.CitationInsertAsync( owner, context, source );
+    }
+
+    public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
+        => CitationEdit?.Invoke( occurrence ) ?? _references.CitationEditAsync( owner, occurrence, records );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => CitationLink?.Invoke( target, records ) ?? _references.CitationLinkAsync( owner, target, records );
@@ -322,10 +332,6 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>>? DictionaryLookup { get; set; }
 
     public Task<DictionaryLookupChoice?> DictionaryLookupAsync( IContentCommandHost host, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _dictionaryLookup.DictionaryLookupAsync( host, request );
-
-    internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
-
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => ReferenceUsage?.Invoke( usage ) ?? _references.ReferenceUsageAsync( owner, usage );
 
     internal Func<SourceCoordinateWorkbench, Task<Guid?>>? SourceCoordinates { get; set; }
 

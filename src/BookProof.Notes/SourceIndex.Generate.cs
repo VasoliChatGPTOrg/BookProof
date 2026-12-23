@@ -9,11 +9,17 @@ namespace Vipl.BookProof.Notes;
 /// <summary>What regenerating the index would do, for a preview before anything is written.</summary>
 public sealed record IndexPlan( string IndexPath, IReadOnlyList<IndexPlanEntry> Entries, int AddedOccurrences, int RemovedLocators );
 
-/// <summary>One entry of the planned index: its term and how many places it points to.</summary>
-public sealed record IndexPlanEntry( string Term, int Locators );
+/// <summary>One entry of the planned index: its term and the marked places it points to, in the order of its locators.</summary>
+public sealed record IndexPlanEntry( string Term, ImmutableArray<IndexPlace> Places );
+
+/// <summary>A place where a term is marked: its document, the ID of the mark and the words around it.</summary>
+public sealed record IndexPlace( string Path, string Id, string Context );
 
 public static partial class SourceIndex
 {
+    /// <summary>How many words before a marked term, and how many from it on, tell its places apart in a list.</summary>
+    private const int ContextWords = 8;
+
     /// <summary>An entry of the index as regeneration reads it: its term, the links of its occurrences, the markup of a hand-written entry kept as it is, and the language its term is written in.</summary>
     public sealed record PlannedEntry( string Term, List<string> Targets, string? Verbatim, string? Language );
 
@@ -31,15 +37,22 @@ public static partial class SourceIndex
     {
         public ImmutableArray<string> Occurrences { get; init; } = [];
 
+        /// <summary>Every marked occurrence by its link, which is what the targets of the entries are.</summary>
+        internal IReadOnlyDictionary<string, IndexPlace> Places { get; init; } = ImmutableDictionary<string, IndexPlace>.Empty;
+
         public string? Language { get; init; }
     }
+
+    /// <summary>The index of a committed book as it would read after regeneration, sorted for the language of the book.</summary>
+    public static IndexPlan Plan( Book book, CancellationToken ct = default ) =>
+        Plan( FootnoteCatalog.Capture( book ), book.Metadata.FirstOrDefault( entry => entry.Name == EpubElements.Language )?.Value, ct );
 
     /// <summary>The index as it would read after regeneration, without changing the book.</summary>
     public static IndexPlan Plan( FootnoteCatalog catalog, string? language, CancellationToken ct = default )
     {
         var reading = Read( catalog, ct );
         return new( reading.IndexPath,
-            [ .. Sorted( reading.Entries, language ).Select( entry => new IndexPlanEntry( entry.Term, entry.Targets.Count ) ) ],
+            [ .. Sorted( reading.Entries, language ).Select( entry => new IndexPlanEntry( entry.Term, [ .. entry.Targets.Select( target => reading.Places[ target ] ) ] ) ) ],
             reading.Added,
             reading.Unresolved.Count + reading.Repeated.Count );
     }
@@ -97,6 +110,7 @@ public static partial class SourceIndex
         // Every marked occurrence in the book, by the link an index locator would use for it, with its text and language.
         var indexPath = IndexDocument( catalog, ct );
         var occurrences = new Dictionary<string, ( string Text, string? Language )>( StringComparer.Ordinal );
+        var places = new Dictionary<string, IndexPlace>( StringComparer.Ordinal );
         List<string> readingOrder = [];
         var indexSource = catalog.Sources[ indexPath ];
         var indexElements = SourceXml.Read( indexSource, ct ).Where( element => element.InBody ).ToArray();
@@ -105,7 +119,8 @@ public static partial class SourceIndex
         {
             ct.ThrowIfCancellationRequested();
             var text = catalog.Sources[ documentPath ];
-            foreach ( var element in SourceXml.Read( text, ct ) )
+            var elements = SourceXml.Read( text, ct ).ToArray();
+            foreach ( var element in elements )
             {
                 var insideIndex = documentPath == indexPath && section is not null && element.Start >= section.Start && element.End <= section.End;
                 if ( !element.InBody || insideIndex || element.Empty || element.Id is not { Length: > 0 } id || !NoteSemantics.HasType( element.Types, TermType ) )
@@ -117,6 +132,7 @@ public static partial class SourceIndex
                 }
 
                 occurrences[ target ] = ( Clean( text[ element.OpenEnd .. element.CloseStart ] ), element.Effective );
+                places[ target ] = new( documentPath, id, Context( text, elements, element ) );
             }
         }
 
@@ -178,8 +194,21 @@ public static partial class SourceIndex
         return new( indexPath, section is not null, planned, added, unresolved, repeated )
         {
             Occurrences = [ .. readingOrder ],
+            Places = places,
             Language = section?.Effective
         };
+    }
+
+    /// <summary>The words of its paragraph around a marked term.</summary>
+    private static string Context( string text, SourceElement[] elements, SourceElement term )
+    {
+        var paragraph = elements
+            .Where( element => element.Start < term.Start && element.End > term.End && HtmlGrammar.ProjectionBlocks.Contains( element.Local ) )
+            .MaxBy( element => element.Start ) ?? term;
+        var words = Words( text[ paragraph.OpenEnd .. paragraph.CloseStart ] );
+        var position = paragraph == term ? 0 : Words( text[ paragraph.OpenEnd .. term.Start ] ).Length;
+        var ( from, to ) = ( Math.Max( 0, position - ContextWords ), Math.Min( words.Length, position + ContextWords ) );
+        return ( from > 0 ? "… " : "" ) + string.Join( ' ', words[ from .. to ] ) + ( to < words.Length ? " …" : "" );
     }
 
     /// <summary>The entries sorted for the book's language, case aside, then by their exact text.</summary>

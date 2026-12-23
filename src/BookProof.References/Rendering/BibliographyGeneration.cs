@@ -78,16 +78,19 @@ public static partial class BibliographyGeneration
     public static string? GeneratedIn( Book revision ) => GeneratedIn( revision, CancellationToken.None );
 
     /// <summary>Finds the first generated bibliography in reading order, checking for cancellation before each chapter.</summary>
-    public static string? GeneratedIn( Book revision, CancellationToken ct )
+    public static string? GeneratedIn( Book revision, CancellationToken ct ) => PlaceIn( revision, ct )?.Path;
+
+    /// <summary>The document of the first generated bibliography in reading order and the ID of its section.</summary>
+    internal static ( string Path, string? ElementId )? PlaceIn( Book revision, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         foreach ( var document in revision.Documents )
         {
             ct.ThrowIfCancellationRequested();
-            if ( document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
+            if ( document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).FirstOrDefault( section =>
                 BibliographySemantics.IsGeneratedContainer( section.LocalName, section.NamespaceUri, section.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
-                    section.GetAttribute( MarkupAttributes.Class ) ) ) == true )
-                return document.Path;
+                    section.GetAttribute( MarkupAttributes.Class ) ) ) is { } generated )
+                return ( document.Path, generated.Id );
         }
 
         return null;

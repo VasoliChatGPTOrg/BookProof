@@ -4,6 +4,8 @@
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.FootnoteDialog.TextHeight">180</x:Double>
     <x:Double x:Key="Studio.Layout.FootnoteDialog.Width">580</x:Double>
+    <x:Double x:Key="Studio.Layout.IndexPane.PlacesHeight">240</x:Double>
+    <x:Double x:Key="Studio.Layout.IndexPane.TermsHeight">280</x:Double>
     <x:Double x:Key="Studio.Layout.PageMarkerDialog.Width">520</x:Double>
     <x:Double x:Key="Studio.Layout.SourceImageDialog.Width">560</x:Double>
     <x:Double x:Key="Studio.Layout.SourceTableDialog.Width">560</x:Double>

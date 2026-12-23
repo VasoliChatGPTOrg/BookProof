@@ -261,4 +261,7 @@
   <data name="CommandStateOff" xml:space="preserve">
     <value>Off</value>
   </data>
+  <data name="DraftsNotIncluded" xml:space="preserve">
+    <value>Unapplied edits are not included.</value>
+  </data>
 </root>
