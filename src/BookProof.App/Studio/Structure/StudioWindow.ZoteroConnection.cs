@@ -43,29 +43,28 @@ public sealed partial class StudioWindow
     /// Lets the reader search the libraries of the connected sources and adds the chosen records to the project's library as one Undo
     /// step. Records already there are kept; one whose metadata differs from the project's snapshot is left for Update records.
     /// </summary>
-    private Task BrowseZoteroLibraryAsync() => _sourceEdits.RunAsync( async work =>
-    {
-        var workflow = new ZoteroLibraryWorkflow( _runtime.ReferenceProviders, () => work.IsCurrent && !_closed ? Session : null,
-            ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) );
-        if ( await workflow.RunAsync( work.Token ) is { } message )
-        {
-            UpdateContentCommands();
-            GlobalStatus.Text = message;
-        }
-    } );
+    private Task BrowseZoteroLibraryAsync() => RunZoteroRecordsAsync( updateMetadata: false );
 
     /// <summary>
     /// Re-reads the project's Zotero records from the connected sources and, once the reader confirmed the comparison, replaces the changed
     /// snapshots as one Undo step (#687). Citations keep their text until Refresh renders them again.
     /// </summary>
-    private Task UpdateZoteroRecordsAsync() => _sourceEdits.RunAsync( async work =>
+    private Task UpdateZoteroRecordsAsync() => RunZoteroRecordsAsync( updateMetadata: true );
+
+    private Task RunZoteroRecordsAsync( bool updateMetadata ) => _sourceEdits.RunAsync( async work =>
     {
-        var workflow = new ZoteroMetadataRefreshWorkflow( _runtime.ReferenceProviders, () => work.IsCurrent && !_closed ? Session : null,
-            refresh => _runtime.ZoteroDialogs.UpdateRecordsAsync( this, refresh ) );
-        if ( await workflow.RunAsync( work.Token ) is { } message )
+        var providers = _runtime.ReferenceProviders;
+        var result = updateMetadata
+            ? new ZoteroMetadataRefreshWorkflow( providers, Current, refresh => _runtime.ZoteroDialogs.UpdateRecordsAsync( this, refresh ) ).RunAsync( work.Token )
+            : new ZoteroLibraryWorkflow( providers, Current, ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) ).RunAsync( work.Token );
+        if ( await result is { } message )
         {
             UpdateContentCommands();
             GlobalStatus.Text = message;
         }
+
+        return;
+
+        EditingSession? Current() => work.IsCurrent && !_closed ? Session : null;
     } );
 }
