@@ -27,6 +27,38 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — ink over the whole page, for the mouse, a pen and a finger (#439)
+
+- **Assignment.** Claimed on #675 (7977028845). Strokes on a block, the eraser, Undo and the ribbon buttons were on main (1d9c032b, 93bf7e9f, be021e04). The
+  issue listed what was missing: own colours and widths, ink in the margins and on pictures, touch and pen, and a list of the ink whose text is gone.
+- **One layer over the page.** `InkLayer` lies over a Design page and draws all its ink. While a tool is on, the layer takes the pointer, so nothing under it is
+  selected, opened or looked up, and a paragraph that is open for typing closes. Before, every block drew and took its own ink, and nothing could be drawn beside it.
+- **The place of ink.** A stroke belongs to the nearest block or picture. Its points are fractions of the box of that block, as before. New is `InkPlace`: where
+  that box stood, seen from the nearest character or from the edge of the text, in units of the font size. The ink therefore stays with its words when the
+  text is zoomed, typed into, or wraps elsewhere, and ink in a margin stays beside its line. Strokes that were saved without a place are drawn as before.
+- **Touch and pen.** One finger or the pen draws. Two fingers move the page or zoom it, whichever they begin with. Once a pen has touched the page, a single
+  finger scrolls and a resting hand leaves no ink. The pressure of a pen gives the pencil its thickness, and the other end of a pen erases.
+- **Brushes.** Each tool keeps its own colour and width (`InkBrushes`, saved as `ink.json` beside the reading settings). The new group *Ink* on the Annotations
+  ribbon has four colours, the width and a dialog with every tool, a colour as `#RRGGBB` and a sample. New icons: pencil, marker, eraser, palette and line width.
+- **The list of marks.** The Annotations pane also has a row for the ink of every block, with its state. Ink whose text is gone is said to be so there, and the
+  row can remove it as one Undo step.
+- **The clean screen.** A bar in the corner has the marks, a note, the tools, Undo and the way out. It stands back until the pointer or the focus is on it. For a
+  finger, which cannot hover, it has a row of its own under the page: over the page it hid the first lines of a chapter on a phone, and nobody could write there.
+  Escape puts a tool away first and leaves the screen with the next press.
+- **Found by the checks.** Four defects that were on main or in the first version of this work.
+  - Highlights and notes in Design moved off their words while text was typed earlier in the chapter, because a block knew only the source it was opened
+    with (#438, own commit).
+  - Undo took back typed text before a stroke or a highlight that was made later, because a draft has a history of its own. The steps of a session have an
+    order now, and a mark that is newer than the last edit of the draft is taken back first. `docs/EDITING.md` states the rule.
+  - The commands on the tabs of a kept workspace stopped following their state as soon as the views of the documents were built again, for example by another
+    view (#412). The same happened to the bar of the clean screen when a tablet was turned. `CommandControls.Keep` makes controls that outlive the views.
+  - A page that still glided after a swipe moved on under a pen that began to write.
+- *Limits.* A stroke whose text was changed is kept and listed, but not drawn over other words; it is there again when the text is. A scanned or PDF page has no
+  text blocks that ink could belong to ("Store ink relative to semantic block/range"), so the tools are for Design.
+- **Checked here.** All 901 checks of the graphical suite: 890 passed, 10 need the private corpus, and one found that the new icon for the width was not named
+  where the check looks for placed icons. It is named now, and the check passes. The 17 approved captures are unchanged. The phone and tablet suite (45), the
+  four reduced editions, the 69 module suites and the inspection of the nine changed modules pass.
+
 ## 2026-12-23 — a word that is clicked while reading opens the dictionary beside it (#440)
 
 - **Assignment.** Claimed on #675 (7973311208). The dictionaries themselves were on main (08b2af52, 5933ff5d, adc85d53, 453ca201): StarDict files,

@@ -14,6 +14,8 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
         CleanView.Attach();
+        // Of two tunnel handlers of one control, the one that was added last sees a key first.
+        AttachInkKeys();
     }
 
     private sealed class ReadingToolsHost( StudioWindow window ) : FeatureHost( window ), IReadingToolsHost

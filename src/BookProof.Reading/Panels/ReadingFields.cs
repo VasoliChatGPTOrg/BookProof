@@ -56,6 +56,19 @@ public sealed class ReadingFields( IReadingFieldHost host )
         RibbonFieldKind.ReadingColumns => ReadingColumnsField(),
         RibbonFieldKind.AnnotationColors => Column( Row( [ .. ReadingAnnotations.Colors.Take( 2 ).Select( AnnotationSwatch ) ] ),
             Row( [ .. ReadingAnnotations.Colors.Skip( 2 ).Select( AnnotationSwatch ) ] ) ),
+        RibbonFieldKind.InkColors => Row( [ .. InkBrushCommands.Colors.Select( color => Swatch( color.Id, color.Label(), Brush.Parse( color.Color ) ) ) ] ),
+        RibbonFieldKind.InkWidth => ReadingNumberField( "InkWidthField",
+            ReadingText.InkWidth,
+            InkBrushCommands.WidthIcon,
+            ReadingInk.MinimumWidth,
+            ReadingInk.MaximumWidth,
+            InkBrushCommands.WidthStep,
+            () => host.Ink.Current.Width,
+            null,
+            value => host.Ink.Choose( host.Ink.Current with
+            {
+                Width = value
+            } ) ),
         RibbonFieldKind.AnnotationMarginSide => AnnotationMarginSideField(),
         RibbonFieldKind.AnnotationMarginWidth => ReadingNumberField( "AnnotationMarginWidthField",
             ReadingText.AnnotationMarginWidth,
@@ -208,15 +221,14 @@ public sealed class ReadingFields( IReadingFieldHost host )
         }
     }
 
-    /// <summary>A color swatch that makes the next highlight, underline or note in that color.</summary>
-    private Button AnnotationSwatch( string color )
+    private Button AnnotationSwatch( string color ) =>
+        Swatch( AnnotationDisplayCommands.Swatch( color ), AnnotationNoteDialog.AnnotationColorLabel( color ), host.AnnotationBrush( color ) );
+
+    /// <summary>A color swatch that makes the next mark in that color.</summary>
+    private Button Swatch( string id, string label, IBrush color )
     {
-        var button = host.Cmd( AnnotationDisplayCommands.Swatch( color ), AnnotationNoteDialog.AnnotationColorLabel( color ), checkable: true );
-        button.Content = new Border
-        {
-            Background = host.AnnotationBrush( color ),
-            Classes = { StudioClasses.AnnotationSwatch }
-        };
+        var button = host.Cmd( id, label, checkable: true );
+        button.Content = InkBrushCommands.Swatch( color );
         button.Classes.Add( StudioClasses.IconCommand );
         return button;
     }
@@ -253,7 +265,7 @@ public sealed class ReadingFields( IReadingFieldHost host )
         Alignment = host.Preferences.Alignment == TextAlignment.Justify ? null : TextAlignment.Justify
     } );
 
-    /// <summary>The checked state of the reading and annotation toggles: justified text and the color the next mark is made in.</summary>
+    /// <summary>The checked state of the reading and annotation toggles: justified text and the colors the next mark and the next stroke are made in.</summary>
     public void ShowReadingToggles()
     {
         host.ShowCommandToggle( ReadingNavigationCommands.Justify, host.Preferences.Alignment == TextAlignment.Justify );
@@ -261,6 +273,11 @@ public sealed class ReadingFields( IReadingFieldHost host )
         foreach ( var color in ReadingAnnotations.Colors )
         {
             host.ShowCommandToggle( AnnotationDisplayCommands.Swatch( color ), State.AnnotationDisplay.Color == color );
+        }
+
+        foreach ( var ( id, _, color ) in InkBrushCommands.Colors )
+        {
+            host.ShowCommandToggle( id, string.Equals( host.Ink.Current.Color, color, StringComparison.OrdinalIgnoreCase ) );
         }
     }
 

@@ -61,6 +61,7 @@ internal static class ReadingRibbon
         return new( new( tab, 130, () => text( "RibbonAnnotations" ) ),
             new RibbonSection( tab, "text-marks", 10, Marks ),
             new RibbonSection( tab, "draw", 20, Draw ),
+            new RibbonSection( tab, "ink", 25, Ink ),
             new RibbonSection( tab, "colors", 30, Colors ),
             new RibbonSection( tab, "margins", 40, Margins ),
             new RibbonSection( tab, "review-marks", 50, Review ) );
@@ -78,9 +79,14 @@ internal static class ReadingRibbon
         RibbonGroupContent Draw() => ToolGrid( text( "RibbonDraw" ),
             1,
             new RibbonRow( Toggle( "ink-pen", text( "InkPenCommandTitle" ), "edit" ),
-                Toggle( "ink-pencil", text( "InkPencilCommandTitle" ), "draft" ) ),
-            new RibbonRow( Toggle( "ink-marker", text( "InkMarkerCommandTitle" ), "text-color" ),
-                Toggle( "ink-eraser", text( "InkEraserCommandTitle" ), "clear-formatting" ) ) );
+                Toggle( "ink-pencil", text( "InkPencilCommandTitle" ), "pencil" ) ),
+            new RibbonRow( Toggle( "ink-marker", text( "InkMarkerCommandTitle" ), "marker" ),
+                Toggle( "ink-eraser", text( "InkEraserCommandTitle" ), "eraser" ) ) );
+
+        RibbonGroupContent Ink() => new( text( "RibbonInk" ),
+            2,
+            new RibbonColumn( new RibbonField( RibbonFieldKind.InkColors ),
+                new RibbonRow( new RibbonField( RibbonFieldKind.InkWidth ), Icon( "ink-settings", text( "InkSettings" ), "palette" ) ) ) );
 
         RibbonGroupContent Colors() => new( text( "AnnotationColor" ), 2, new RibbonField( RibbonFieldKind.AnnotationColors ) );
 

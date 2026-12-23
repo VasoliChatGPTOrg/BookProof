@@ -963,7 +963,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.Reading.resources.dll"
       ],
       "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.DocumentSurfaces", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Preferences", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.Markup", "BookProof.Module.Validation"],
-      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Reading.Tests/BookProof.Reading.Tests.csproj",

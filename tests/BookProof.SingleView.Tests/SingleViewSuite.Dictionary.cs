@@ -75,11 +75,5 @@ internal sealed partial class SingleViewSuite
         var file = DictionaryFiles.Write( folder, "english", ( "editorial", "an article that gives the opinion of a newspaper" ), ( "editorial", "of the work of an editor" ), ( "test", "a check of something" ) );
         Await( studio.ContentCommands.OfType<DictionaryLookupCommand>().Single().Library.AddAsync( file, "en", CancellationToken.None ) );
     }
-
-    private static void Await( Task? pending )
-    {
-        Wait( () => pending );
-        pending?.GetAwaiter().GetResult();
-    }
 }
 #endif

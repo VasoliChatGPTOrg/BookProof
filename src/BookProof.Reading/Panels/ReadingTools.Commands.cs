@@ -6,8 +6,8 @@ public sealed partial class ReadingTools
     {
         router.RegisterGroup( () =>
         {
-            AnnotationCommands annotations = new( () => ActiveAnnotations, () => SelectedAnnotation, () => ActiveBuffer is not null, text );
-            annotations.Register( router, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedAnnotationAsync, GoToSelectedAnnotationAsync );
+            AnnotationCommands annotations = new( () => ActiveAnnotations, () => SelectedAnnotation, () => SelectedInk, () => ActiveBuffer is not null, text );
+            annotations.Register( router, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedMarkAsync, GoToSelectedMarkAsync );
 
             AnnotationDisplayCommands display = new( () => ActiveAnnotations, text );
             display.Register( router, RefreshAnnotationDisplayAsync );
