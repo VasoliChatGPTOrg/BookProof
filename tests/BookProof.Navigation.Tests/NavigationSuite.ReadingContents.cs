@@ -356,7 +356,7 @@ public sealed partial class NavigationSuite
         /// <summary>The reader scrolls to the paragraph with a text.</summary>
         public void ReadAt( string path, string text ) => Scroll( new( Paragraph( session, path, text ) ) );
 
-        public bool Reading( BookSide side ) => _scrolled;
+        public bool IsReading( BookSide side ) => _scrolled;
 
         public ReadingPosition? Viewport( BookSide side ) => session.Workspace.ViewFor( side, session.Workspace.ReadingResources[ side ] ).Reading;
 

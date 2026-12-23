@@ -32,7 +32,7 @@ public sealed partial class ReadingSuite
         List<DocumentLocation> opened = [];
         List<string> messages = [];
         SourcePageCommands commands = new( () => session,
-            () => 0,
+            () => ( session.ActiveBuffer!, 0 ),
             _ =>
         {
             prompts ++;
@@ -55,6 +55,52 @@ public sealed partial class ReadingSuite
         Assert.True( await pending is null && opened.Count == 0 && messages.Count == 1 );
         Assert.True( await router.ExecuteAsync( "source-page-go" ) is null && prompts == 2 );
         Assert.True( opened is [ { Side: Revision, Path: Start, ElementId: "p1" } ] );
+    }
+
+    // #435 and #414. The commands start from the document and the place on the screen, whatever document is active. After a jump they start from its mark until the reader moves on.
+    [ Fact( DisplayName = "Source pages are counted from the page on the screen and, after a jump, from its mark until the reader moves on" ) ]
+    public async Task PagesFromTheScreen()
+    {
+        var session = new EditingSession();
+        session.SetBook( Revision,
+            await ChapterBook( ( Start, "<p>One " + Break( 1 ) + "two " + Break( 2 ) + "three</p>" ), ( End, "<p>Four " + Break( 3 ) + "five " + Break( 4 ) + "six</p>" ) ) );
+        session.Open( Revision, Start );
+        var place = Before( End, "five" );
+        List<string?> opened = [];
+        SourcePageCommands commands = new( () => session,
+            () => place,
+            _ => Task.FromResult<int?>( null ),
+            Arrive,
+            message => Assert.False( string.IsNullOrEmpty( message ) ) );
+        var router = ReadingRouter();
+        commands.Register( router, () => null );
+        await MoveAsync( "source-page-next" );
+        await MoveAsync( "source-page-previous" );
+        await MoveAsync( "source-page-previous" );
+        Assert.Equal( [ "p4", "p3", "p2" ], opened );
+        place = Before( End, "six" );
+        await MoveAsync( "source-page-previous" );
+        Assert.Equal( "p4", opened[ ^ 1 ] );
+        return;
+
+        static string Break( int page ) => $"<span id='p{page}' role='doc-pagebreak' aria-label='{page}'></span>";
+
+        // Both marks of a document stand on one screen, so a jump always leaves the beginning at the top.
+        Task Arrive( DocumentLocation location, Func<bool> current )
+        {
+            opened.Add( location.ElementId );
+            session.Workspace.ActivePath = location.Path;
+            place = Before( location.Path, "<p>" );
+            return Task.CompletedTask;
+        }
+
+        ( SourceBuffer Buffer, int Offset ) Before( string path, string text )
+        {
+            var buffer = session.Open( Revision, path );
+            return ( buffer, OffsetOf( buffer.Draft, text ) );
+        }
+
+        async Task MoveAsync( string command ) => Assert.True( await router.ExecuteAsync( command ) is null );
     }
 
     // #646, #438 and #632. Only supported swatches may change a saved project. Replaying a limit must not make it dirty.

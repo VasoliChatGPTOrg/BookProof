@@ -38,6 +38,8 @@ public sealed partial class StudioWindow
 
         public bool PdfFocused => Window.PdfFocused;
 
+        public bool IsReading( BookSide side ) => Window.Synchronizer.Reading.GetValueOrDefault( side );
+
         public SyncPanes ActiveSyncPane => Window.ActiveSyncPane;
 
         public IReadOnlyDictionary<string, List<Control>> Commands => Window.Commands;

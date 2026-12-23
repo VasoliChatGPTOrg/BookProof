@@ -101,6 +101,19 @@ public abstract partial class GuiSuite
             $"{command} is at {ReadingElement( studio )} with \"{reported}\" instead of {id} with \"{status}\"" );
     }
 
+    /// <summary>Asks for a source page and cancels the choice; returns what the reader could choose from, or null when nothing was asked.</summary>
+    private protected static SourcePageRequest? CancelSourcePageChoice( StudioWindow studio )
+    {
+        SourcePageRequest? asked = null;
+        studio.DialogAnswers.SourcePage = request =>
+        {
+            asked = request;
+            return Task.FromResult<int?>( null );
+        };
+        Execute( studio, "source-page-go" );
+        return asked;
+    }
+
     /// <summary>Opens the book for editing with a draft typed before a marker of its first document, and the book's bytes at that moment.</summary>
     private protected ( StudioWindow Studio, string Draft, Dictionary<string, byte[]> Baseline ) OpenWithDraft( Book book, string marker, string typed )
     {

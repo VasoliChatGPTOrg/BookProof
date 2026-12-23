@@ -19,7 +19,7 @@ public interface IBookNavigationHost
     Task<bool> OpenAsync( object target, Func<bool>? mayRestore = null, bool goes = false );
 
     /// <summary>Whether the reader has scrolled since the last jump, so that the viewport is the reading place and not the caret.</summary>
-    bool Reading( BookSide side );
+    bool IsReading( BookSide side );
 
     /// <summary>The viewport of a side as it stands now.</summary>
     ReadingPosition? Viewport( BookSide side );

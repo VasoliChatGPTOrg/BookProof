@@ -19,8 +19,6 @@ public sealed partial class StudioWindow
 
         public bool UsesCode( BookSide side ) => Window.Linked.ReadingInput( side ) == EditorView.Code;
 
-        public bool Reading( BookSide side ) => Window.Synchronizer.Reading.GetValueOrDefault( side );
-
         public Task<NavigationMap> MapAsync( CancellationToken ct ) => Window.GetNavigationMapAsync( ct );
 
         public Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct )
@@ -34,7 +32,15 @@ public sealed partial class StudioWindow
 
         public ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading ) => Window.RenderedSheet( location, reading );
 
-        public void BookPlaceReached() => Window.Contents.Follow();
+        public ( string? Caption, string? Detail ) Progress() => Window.ActiveWorkspace.Kind == WorkspaceKind.Reading && Window.Reader.Progress() is { } progress
+            ? ( UiText.Format( ReadingText.ProgressPercent, progress.Percent ), UiText.Format( ReadingText.ReadingProgressStatus, progress.Percent, progress.Path ) )
+            : default;
+
+        public void BookPlaceReached()
+        {
+            Window.Contents.Follow();
+            Window.Reader.ShowReadingProgress();
+        }
 
         public void Show( string text, string detail ) => Window.SetPositionText( text, detail );
 
