@@ -10,13 +10,13 @@ public sealed partial class StudioWindow
 
         public ParagraphSelection Selection => selection;
 
-        public DocumentSelection? Range { get; } = window.State.ViewFor( selection.Side, selection.Path ).Selection;
+        public DocumentSelection? Range { get; } = window.State.ViewInUse( selection.Side, selection.Path ).Selection;
 
         public DesignDocument Model => window.Linked.SourceLocationModel( source.Buffer );
 
         public bool IsCurrent =>
             window.Selections.OwnsSource( source ) && source.DraftUnchanged && window.Session.ChangeVersion == _version && window.StyleSelection == selection &&
-            window.State.ViewFor( selection.Side, selection.Path ).Selection == Range &&
+            window.State.ViewInUse( selection.Side, selection.Path ).Selection == Range &&
             source.Book.GetDocumentSource( source.Buffer.Path ) == _committed;
     }
 

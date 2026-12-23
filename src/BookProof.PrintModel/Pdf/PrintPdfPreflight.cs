@@ -48,11 +48,11 @@ public static class PrintPdfPreflight
             yield return Note( ErrorText.Format( PrintModelText.PrintPdfPageBoxes, group.Count(), group.Key.Media, group.Key.Trim, group.Key.Bleed ) );
         }
 
-        var different = inspection.Pages.FirstOrDefault( page => Math.Abs( page.Media.Width * MicrometersPerPoint - expected.WidthMicrometers ) > SizeToleranceMicrometers
-                                                                 || Math.Abs( page.Media.Height * MicrometersPerPoint - expected.HeightMicrometers ) > SizeToleranceMicrometers );
+        var different = inspection.Pages.FirstOrDefault( page => Math.Abs( page.Shown.Width * MicrometersPerPoint - expected.WidthMicrometers ) > SizeToleranceMicrometers
+                                                                 || Math.Abs( page.Shown.Height * MicrometersPerPoint - expected.HeightMicrometers ) > SizeToleranceMicrometers );
         if ( different is not null )
         {
-            yield return Warning( ErrorText.Format( PrintModelText.PrintPdfPageSizeDiffers, different.Index + 1, Size( different.Media ),
+            yield return Warning( ErrorText.Format( PrintModelText.PrintPdfPageSizeDiffers, different.Index + 1, Size( different.Shown ),
                 Millimetres( expected.WidthMicrometers / MicrometersPerPoint ), Millimetres( expected.HeightMicrometers / MicrometersPerPoint ) ) );
         }
 

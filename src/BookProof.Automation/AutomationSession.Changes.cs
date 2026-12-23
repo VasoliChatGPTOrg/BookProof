@@ -11,21 +11,26 @@ public sealed partial class AutomationSession
     public async Task<AutomationPreview?> ChooseChangeAsync( AutomationChange change, bool accepted )
     {
         ArgumentNullException.ThrowIfNull( change );
-        if ( _session is not { } session || Preview is not { } preview || _apply.IsRunning || !preview.Changes.Contains( change ) && !preview.Rejected.Contains( change ) )
+        if ( CurrentPreview is not { } publication || _apply.IsRunning )
+            return null;
+        var preview = publication.Result;
+        if ( !preview.Changes.Contains( change ) && !preview.Rejected.Contains( change ) )
             return null;
         var rejected = accepted ? preview.Rejected.Remove( change ) : preview.Rejected.Add( change );
         if ( rejected.SetEquals( preview.Rejected ) )
             return preview;
 
-        var revision = _previewRevision;
         using var work = _run.Begin();
         var token = work.Token;
         try
         {
             var next = await Task.Run( () => preview.Reconsider( rejected, token ), token );
-            if ( !work.IsCurrent || !ReferenceEquals( Preview, preview ) || !ReferenceEquals( revision, session.Project.After ) )
+            if ( !work.IsCurrent || !ReferenceEquals( CurrentPreview, publication ) )
                 return null;
-            _preview = next;
+            _publication = publication with
+            {
+                Result = next
+            };
             return next;
         }
         catch ( OperationCanceledException ) when ( token.IsCancellationRequested )

@@ -32,10 +32,10 @@ with its reason and does nothing when chosen. Opening a workspace changes no dra
 | Structure | `workspace-structure` | A revision is open | EPUB, Validation, View (Home, Insert, References, Review) | Validation arrangement of the editor; opens with the Structure pane below the text ([#463](https://github.com/VasoliChatGPTOrg/BookProof/issues/463)) |
 | Review / Proofing | `workspace-review` | A revision is open | Review, Validation, View (Home, Styles, References, EPUB) | Proofreading arrangement of the editor; opens with Contents, the annotations with *Add note*, and the proofing findings in front ([#420](https://github.com/VasoliChatGPTOrg/BookProof/issues/420)) |
 | Publishing | `workspace-publishing` | A revision is open | Publishing, EPUB, Validation, View (Review) | Editor; opens on the Publishing ribbon ([#600](https://github.com/VasoliChatGPTOrg/BookProof/issues/600)): Publication (`metadata`, `book-cover`, `manage-languages`), Preflight (`validation-epubcheck`, `optimize-styles`, `accessibility-audit`), Export (`export` as the primary action, `workspace-print`, `publication-readiness`). It opens with the Publication pane, which stands for the V17 publishing surface ([#420](https://github.com/VasoliChatGPTOrg/BookProof/issues/420)); the owner took store profiles out of scope (#600) |
-| Styles / Typography | `workspace-styles` | A revision is open | Styles, Design, View (Home) | Editor |
-| References / Research | `workspace-references` | A revision is open | References, View (Home, Insert) | Editor |
-| Accessibility | `workspace-accessibility` | A revision is open | Validation (first), Review, EPUB, View | Validation arrangement of the editor |
-| Automation | `workspace-automation` | A revision is open | Automation, Validation, View (EPUB) | Editor; opens on the Automation ribbon ([#598](https://github.com/VasoliChatGPTOrg/BookProof/issues/598)): Plan (`panel-automation`, `automation-import`, `automation-export`), Run (`automation-dry-run` as the primary action, `automation-apply`); the Automation panel edits, reorders and turns stages on or off |
+| Styles / Typography | `workspace-styles` | A revision is open | Styles, Design, View (Home) | Editor with the panes `styles` (gallery), `module-style-inventory` (classes with usage and effect) and, in front, `inspector`, whose CSS tab explains the cascade and the inherited and computed values, [#421](https://github.com/VasoliChatGPTOrg/BookProof/issues/421) |
+| References / Research | `workspace-references` | A revision is open | References, View (Home, Insert) | Editor with the panes `notes`, `module-index` and, in front, `module-sources`, [#421](https://github.com/VasoliChatGPTOrg/BookProof/issues/421), [#467](https://github.com/VasoliChatGPTOrg/BookProof/issues/467) |
+| Accessibility | `workspace-accessibility` | A revision is open | Validation (first), Review, EPUB, View | Validation arrangement of the editor with the panes `module-structure` (reading order, elements) and, in front, `validation`, whose Problems list the audit, [#421](https://github.com/VasoliChatGPTOrg/BookProof/issues/421) |
+| Automation | `workspace-automation` | A revision is open | Automation, Validation, View (EPUB) | Editor; opens on the Automation ribbon ([#598](https://github.com/VasoliChatGPTOrg/BookProof/issues/598)): Plan (`panel-automation`, `automation-import`, `automation-export`), Run (`automation-dry-run` as the primary action, `automation-apply`); the Automation panel edits, reorders and turns stages on or off. The workspace opens with it (`automation`, [#421](https://github.com/VasoliChatGPTOrg/BookProof/issues/421)) |
 | Workspace Designer | `workspace-designer` | A revision is open | View | Editor; ribbon editor `workspace-customize`, #431 |
 
 Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection in every workspace. The header picker
@@ -143,11 +143,13 @@ commands beside the shared registry, Search Everywhere and the annotations tool.
 ## Accessibility
 
 The audit reads the revision's XHTML, including valid drafts, and changes nothing. Its findings name what is missing at an exact
-element; they never invent alternative text. Color contrast is not audited because rendered colors are not computed.
+element; they never invent alternative text. Contrast (WCAG 2, 1.4.3) is audited for the colors that stylesheets and style attributes state. Text over an
+image or in a see-through color has no finding, and the audit says so. Neither has a document with a remote, missing or importing
+stylesheet. Rules under a condition such as `@media` are not read.
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| EPUB / Validation / Accessibility audit: book and document language, image alternatives, SVG names, empty, skipped and repeated headings, links without text, tables without headers; Go to the exact element | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Core/Review/Accessibility/AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468); contrast not computed |
+| EPUB / Validation / Accessibility audit: book and document language, image alternatives, SVG names, empty, skipped and repeated headings, links without text, tables without headers, text with too little contrast; Go to the exact element | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Core/Review/Accessibility/AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468); contrast [#421](https://github.com/VasoliChatGPTOrg/BookProof/issues/421) |
 
 ## Validation ribbon
 
@@ -187,6 +189,7 @@ result and draft are current.
 | Catalog invariants, legacy migration and defensive restore | `CoreSuite.Workspaces` |
 | Own ribbon tab and arrangement per workspace, draft and book bytes unchanged, picker, reopening a project | `ShellChecks.Workspaces` |
 | Mode commands and workspaces stay consistent; unavailable workspaces explain why | `ShellChecks.Workspaces` |
+| Panes of Styles, References, Accessibility and Automation; what the reader closes stays closed in the project, another window and the exported workspace; a read-only book is refused | `ShellChecks.PurposeWorkspaces`, on small screens `SingleViewTests.PurposeWorkspace` |
 | Reference visibility, at least one reference, hidden is not removed, reopening a project | `ReferenceChecks.ReferenceSources` |
 | Contents filter with ancestors, breadcrumb, missing targets, heading fallback, back and forward history | `CoreSuite.Contents`, `NavigationChecks.BookContents` |
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `NavigationChecks.Bookmarks` |

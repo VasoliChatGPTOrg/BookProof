@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Headless.XUnit;
 
 namespace Vipl.BookProof.SingleView.Tests;
@@ -102,11 +103,57 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
 
-    // Issue #420 ("actual screenshots") and #573, criteria 1, 2 and 4: Review and Publishing open on a phone and a tablet with their own panel
-    // ready, at most one panel on a phone, targets for a finger and no cut, overlapping or unnamed control.
-    [ AvaloniaTheory( DisplayName = "Review and Publishing open on a small screen with their own panel, targets for a finger and nothing cut off" ) ]
-    [ MemberData( nameof( SmallScreens ) ) ]
-    public void PurposeWorkspaces( int width, int height ) => _suite.PurposeWorkspaces( width, height );
+    /// <summary>The workspaces of #420 and #421 with their panes, on each small screen.</summary>
+    public static TheoryData<string, string[], int, int> PurposeWorkspaces
+    {
+        get
+        {
+            TheoryData<string, string[], int, int> data = [];
+            foreach ( var ( width, height ) in new[]
+            {
+                ( 390, 844 ), ( 844, 390 ), ( 1280, 800 )
+            } )
+            {
+                data.Add( "review", [ "issues", "annotations" ], width, height );
+                data.Add( "publishing", [ "publication" ], width, height );
+                data.Add( "styles", [ "styles", "module-style-inventory", "inspector" ], width, height );
+                data.Add( "references", [ "notes", "module-index", "module-sources" ], width, height );
+                data.Add( "accessibility", [ "module-structure", "validation" ], width, height );
+                data.Add( "automation", [ "automation" ], width, height );
+            }
+
+            return data;
+        }
+    }
+
+    // #421 ("Validate ... touch/desktop/browser layouts, screenshots") and #420 ("actual screenshots"): each workspace and each of its panes keeps the targets of a finger and cuts nothing off.
+    // A long caption of the open tab used to push the command that collapses the ribbon off a phone in three of these workspaces.
+    [ AvaloniaTheory( DisplayName = "A workspace with a purpose and its panes fit a phone, a phone on its side and a tablet" ) ]
+    [ MemberData( nameof( PurposeWorkspaces ) ) ]
+    public void PurposeWorkspace( string workspace, string[] panes, int width, int height ) => _suite.PurposeWorkspace( workspace, panes, width, height );
+
+    // #421, found while its workspaces were tried on a phone: the open tab cannot move into More tabs, so its caption gives way to the commands behind it.
+    // The Serbian captions are the longest.
+    [ AvaloniaTheory( DisplayName = "The caption of the open tab leaves room for the last command of a phone's header in both Serbian scripts" ) ]
+    [ InlineData( 390, "sr-Latn" ) ]
+    [ InlineData( 390, "sr-Cyrl" ) ]
+    [ InlineData( 320, "sr-Latn" ) ]
+    [ InlineData( 320, "sr-Cyrl" ) ]
+    public void PhoneTabCaptions( int width, string language )
+    {
+        // The application passes the language on to the threads that it starts.
+        var ( previous, previousDefault ) = ( CultureInfo.CurrentUICulture, CultureInfo.DefaultThreadCurrentUICulture );
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+        try
+        {
+            _suite.PhoneTabCaptions( width );
+        }
+        finally
+        {
+            CultureInfo.DefaultThreadCurrentUICulture = previousDefault;
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
 
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
     [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
@@ -177,6 +224,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaTheory( DisplayName = "A finger folds and scrolls the contents in front of the clean screen and beside the text, and a tap goes to the section" ) ]
     [ MemberData( nameof( SmallScreens ) ) ]
     public void ContentsByTouch( int width, int height ) => _suite.ContentsByTouch( width, height );
+
+    // Issue #623 ("secondary view can choose Code/Split/Design independently", "Verify … SingleView behavior"), with the targets and the report of #573, criteria 1 and 4.
+    [ AvaloniaTheory( DisplayName = "A finger chooses what the second view of a document shows and returns a floating document to the pane" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void DocumentViewsByTouch( int width, int height ) => _suite.DocumentViewsByTouch( width, height );
 
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]

@@ -25,13 +25,13 @@ public sealed class CitationRefreshDialog : DialogView
         {
             Classes = { StudioClasses.CitationRefreshList },
             ItemsSource = plan.Changes.Select( ChangeItem ).ToArray()
-        }, ReferenceUiText.RefreshCitationsChanges );
+        }, ControlsText.Changes );
         var kept = plan.Kept.IsEmpty ? ReferenceUiText.RefreshCitationsNothingKept : string.Join( Environment.NewLine, plan.Kept.Select( entry => "• " + KeptText( entry ) ) );
         var apply = Forms.Register( "CitationRefreshApply", Forms.PrimaryButton( ReferenceUiText.RefreshCitationsApply, () => true ) );
         apply.IsEnabled = !plan.Changes.IsEmpty;
 
         var fields = FormFields( Forms.Register( "CitationRefreshSummary", WrappedText( summary ) ),
-            SectionTitle( ReferenceUiText.RefreshCitationsChanges ),
+            SectionTitle( ControlsText.Changes ),
             changes,
             SectionTitle( ReferenceUiText.RefreshCitationsKept ),
             Forms.Register( "CitationRefreshKept", WrappedText( kept ) ),

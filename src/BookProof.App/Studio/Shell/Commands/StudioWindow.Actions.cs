@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         AttachDocumentAndReviewEvents();
         AttachPdfActions();
         KeyboardEscape.Attach( this );
-        Shortcuts.Attach( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin == true );
+        Shortcuts.Attach( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].HasKeyboard || ActiveCode is { IsKeyboardFocusWithin: true } );
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();

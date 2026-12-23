@@ -211,34 +211,72 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
-    internal void PurposeWorkspaces( int width, int height )
+    /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
+    internal void PurposeWorkspace( string workspace, string[] panes, int width, int height )
     {
         TouchTest( width,
             height,
             true,
             ( view, host, studio ) =>
     {
-        foreach ( var ( workspace, pane ) in new[] { ( "review", "issues" ), ( "publishing", "publication" ) } )
+        Open( "layout-reset" );
+        Open( "workspace-" + workspace );
+        CheckTouchLayout( view, host, studio, width, height, true );
+        report?.Add( view, $"single-view-{workspace}-{width}", "single-view", "light" );
+        foreach ( var pane in panes )
         {
-            Wait( () => studio.ExecuteAsync( "workspace-" + workspace ) );
+            if ( !Shown( pane ) )
+            {
+                Open( "toggle-panel:" + pane );
+            }
+
+            Assert.True( Shown( pane ), pane + " is not shown: " + studio.GlobalStatus.Text );
+            CheckTouchLayout( view, host, studio, width, height, true );
+            report?.Add( view, $"single-view-{workspace}-{pane}-{width}", "single-view", "light" );
+        }
+
+        return;
+
+        void Open( string command )
+        {
+            Wait( () => studio.ExecuteAsync( command ) );
             var idle = studio.WhenIdleAsync();
             Wait( () => idle );
             Settle( view );
-            Assert.True( studio.ToolDock!.IsSelected( pane ), "The " + pane + " panel is not in front" );
-            Assert.True( host.FormFactor != WorkspaceFormFactor.Phone || ShownPanels( studio ) <= 1, "The phone shows " + ShownPanels( studio ) + " tool panels" );
-            Assert.True( studio.DocumentHost.IsEffectivelyVisible, "The text is gone" );
-            report?.Add( view, "single-view-" + workspace + "-workspace-" + width, "single-view", "light" );
-            CheckTouchLayout( view, host, studio, width, height, true );
-            if ( studio.InspectorHost.IsVisible )
-                continue;
-
-            // Without room beside the text, the panel waits behind its command, as it does in a narrow window (#467).
-            Wait( () => studio.ExecuteAsync( "panel-" + pane ) );
-            Settle( view );
-            Assert.True( studio.InspectorHost.IsVisible && studio.ToolDock.IsSelected( pane ), "The command does not show the " + pane + " panel" );
-            report?.Add( view, "single-view-" + workspace + "-panel-" + width, "single-view", "light" );
-            CheckTouchLayout( view, host, studio, width, height, true );
         }
+
+        bool Shown( string pane ) => studio.ToolDock!.IsSelected( pane ) &&
+            ( studio.ToolDock.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost.IsVisible : studio.InspectorHost.IsVisible );
+    } );
+    }
+
+    /// <summary>Opens each tab that a workspace places in its header and checks the last command of the header, in the current language.</summary>
+    internal void PhoneTabCaptions( int width )
+    {
+        TouchTest( width,
+            844,
+            true,
+            ( view, _, studio ) =>
+    {
+        HashSet<string> captions = [];
+        foreach ( var workspace in Enum.GetValues<WorkspaceKind>().Where( kind => kind != WorkspaceKind.Compare ) )
+        {
+            Wait( () => studio.ExecuteAsync( "workspace-" + workspace.ToString().ToLowerInvariant() ) );
+            foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab ).ToArray() )
+            {
+                studio.Ribbon.SelectedItem = tab;
+                Settle( view );
+                // The header hides a tab that the workspace does not offer.
+                if ( !tab.IsVisible )
+                    continue;
+                captions.Add( ( string ) tab.Header! );
+                var collapse = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => Avalonia.Automation.AutomationProperties.GetName( button ) == ShellText.CollapseRibbon );
+                var right = collapse.TranslatePoint( new( collapse.Bounds.Width, 0 ), view )!.Value.X;
+                Assert.True( tab.Bounds.Width > 0 && right <= width + TargetTolerance, $"{workspace}: the tab {tab.Header} pushes the last command to {right} of {width} DIP" );
+            }
+        }
+
+        Assert.True( captions.Count >= 12, "Only these tabs were tried: " + string.Join( ", ", captions ) );
     } );
     }
 

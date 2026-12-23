@@ -281,15 +281,15 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
         {
             if ( source.Text == buffer.Draft )
                 return;
-            var selection = SourceSelection.Capture( source );
+            var before = SourceSelection.Capture( source );
             var transformation = buffer.CurrentTransformation is { } mapping && mapping.Before == source.Text ? mapping : null;
-            var anchor = transformation?.MapOffset( selection.Anchor ) ?? selection.Anchor;
-            var caret = transformation?.MapOffset( selection.Active ) ?? selection.Active;
+            var selection = transformation is null ? before.Through( source.Text, buffer.Draft )
+                : new( transformation.MapOffset( before.Anchor ), transformation.MapOffset( before.Active ) );
             syncing = true;
             try
             {
                 source.Text = buffer.Draft;
-                new SourceSelection( Math.Min( anchor, source.Text.Length ), Math.Min( caret, source.Text.Length ) ).Restore( source );
+                selection.Clamp( source.Document.TextLength ).Restore( source );
                 if ( transformation is not null )
                 {
                     host.RestoreCodeViewport( buffer.Side, transformation.MapReading( state.CodeReading ) );

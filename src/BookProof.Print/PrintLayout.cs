@@ -20,6 +20,9 @@ public sealed record PrintPage( int Index, double WidthPoints, double HeightPoin
     /// in its margins. Each is empty where the page has none.
     /// </summary>
     public PrintRunningPage Running { get; init; } = new( "", "", "" );
+
+    /// <summary>Where the engine laid out the content of the page (#688): inside the margins the profile or the book's <c>@page</c> rules gave it.</summary>
+    public PrintRect TextArea { get; init; }
 }
 
 /// <summary>What a finding reports about the print layout of a book.</summary>
@@ -36,6 +39,12 @@ public enum PrintFindingKind
 
     /// <summary>Text is cut off by the container that clips it.</summary>
     ClippedText,
+
+    /// <summary>The engine leaves an element of the book out or sets it as something else than the book says (#417).</summary>
+    ContentNotSupported,
+
+    /// <summary>A formula runs past the edge of its page, which cuts it off (#417).</summary>
+    ContentCutOff,
 
     /// <summary>The profile names a margin preset this version does not know; the default preset is used.</summary>
     UnknownMarginPreset,

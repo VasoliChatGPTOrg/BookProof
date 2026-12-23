@@ -12,7 +12,7 @@ public sealed record PrintJobRequest( IPrinters Printers, ImmutableArray<Printer
 
     /// <summary>The size of the first page or sheet; every page of a print has the same one.</summary>
     public PrinterMediaSize? PageSize => Report.Inspection?.Pages is [ var first, .. ]
-        ? PrinterMediaSize.Of( Micrometers( first.Media.Width ), Micrometers( first.Media.Height ) )
+        ? PrinterMediaSize.Of( Micrometers( first.Shown.Width ), Micrometers( first.Shown.Height ) )
         : null;
 
     private static long Micrometers( double points ) =>

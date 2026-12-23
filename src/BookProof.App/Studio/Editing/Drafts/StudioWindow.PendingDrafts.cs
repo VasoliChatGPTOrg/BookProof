@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private void RegisterDraftActions()
     {
         DraftCommands drafts = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules,
-            () => PdfFocused, ContentEditingUnavailable, UiText.Lookup );
+            _ => ActiveDraftBuffer, ContentEditingUnavailable, UiText.Lookup );
         PendingDraftActions pending = new( new PendingDraftHost( this ) );
         drafts.Register( _commandRouter, new( pending.ReviewAsync, pending.ApplySelectedAsync, pending.ApplyAllAsync, RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
     }

@@ -7,12 +7,16 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
     private readonly LatestOperation _run = new();
     private EditingSession? _session;
     private string? _saved;
-    private Book? _previewRevision;
-    private AutomationPreview? _preview;
+    private PreviewPublication? _publication;
+
+    private sealed record PreviewPublication( Book? Revision, AutomationPreview Result );
 
     public AutomationPlan Plan { get; private set; } = new( [] );
 
-    public AutomationPreview? Preview => HasCurrentPlan && ReferenceEquals( _previewRevision, _session?.Project.After ) ? _preview : null;
+    public AutomationPreview? Preview => CurrentPreview?.Result;
+
+    private PreviewPublication? CurrentPreview => HasCurrentPlan && _publication is { } publication && ReferenceEquals( publication.Revision, _session?.Project.After )
+        ? publication : null;
 
     public bool Running => _run.IsRunning;
 
@@ -25,9 +29,9 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
     void ISessionParticipant<EditingSession>.OnChanged()
     {
         ReadPlan();
-        if ( _preview is null || ReferenceEquals( _previewRevision, _session?.Project.After ) )
+        if ( _publication is not { } publication || ReferenceEquals( publication.Revision, _session?.Project.After ) )
             return;
-        ClearPreview();
+        _publication = null;
         _apply.Cancel();
     }
 
@@ -60,7 +64,7 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
     {
         Plan = plan;
         _saved = text;
-        ClearPreview();
+        _publication = null;
         _apply.Cancel();
         _import.Cancel();
         _export.Cancel();
@@ -79,7 +83,7 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         using var work = _run.Begin();
         if ( !work.IsCurrent )
             return null;
-        ClearPreview();
+        _publication = null;
         started();
         if ( !work.IsCurrent )
             return null;
@@ -97,8 +101,7 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
             var preview = await session.PreviewAutomationAsync( Plan, progress, token );
             if ( !work.IsCurrent || !HasCurrentPlan || !ReferenceEquals( revision, session.Project.After ) )
                 return null;
-            _previewRevision = revision;
-            _preview = preview;
+            _publication = new( revision, preview );
             return preview;
         }
         catch ( OperationCanceledException ) when ( token.IsCancellationRequested )
@@ -111,24 +114,18 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         }
     }
 
-    private void ClearPreview()
-    {
-        _preview = null;
-        _previewRevision = null;
-    }
-
     public void Applied( AutomationPreview preview )
     {
-        if ( ReferenceEquals( _preview, preview ) )
+        if ( ReferenceEquals( _publication?.Result, preview ) )
         {
-            ClearPreview();
+            _publication = null;
         }
     }
 
     public void Dispose()
     {
         _session = null;
-        ClearPreview();
+        _publication = null;
         _apply.Dispose();
         _import.Dispose();
         _export.Dispose();

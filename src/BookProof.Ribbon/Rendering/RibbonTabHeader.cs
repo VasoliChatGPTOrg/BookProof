@@ -144,8 +144,8 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
         return Math.Max( fallback, measured );
     }
 
-    // #647. The active tab cannot move into More tabs. Where the document title is hidden, its caption must leave room for the
-    // actions at the end of the row, including after an interface language change. A phone has the same need without window buttons (#420).
+    // #647 and #421. The active tab cannot move into More tabs. On a compact desktop its caption must leave room for the window
+    // buttons, on a phone for the command that collapses the ribbon, including after an interface language change.
     private double ActiveTabLimit( double width, bool overflow )
     {
         if ( documentTitle.IsVisible || _ribbonIdentity is null || _ribbonActions is null )

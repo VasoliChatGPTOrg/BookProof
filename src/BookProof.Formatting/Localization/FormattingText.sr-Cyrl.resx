@@ -205,9 +205,6 @@
   <data name="CreateBookDesign" xml:space="preserve">
     <value>Направи дизајн књиге</value>
   </data>
-  <data name="CreateStyleAction" xml:space="preserve">
-    <value>Направи стил</value>
-  </data>
   <data name="CreateStyleFromSelection" xml:space="preserve">
     <value>Направи стил од селекције</value>
   </data>
@@ -790,9 +787,6 @@ ID: {1}
   <data name="StyleReplacementMatches" xml:space="preserve">
     <value>Пронађени елементи</value>
   </data>
-  <data name="StyleReplacementRow" xml:space="preserve">
-    <value>{0} · пасус {1} · &lt;{2}&gt; {3}</value>
-  </data>
   <data name="StyleReplacementSkippedRow" xml:space="preserve">
     <value>Задржано: {0} · пасус {1} · &lt;{2}&gt; {3} (заменски стил тражи другу ознаку)</value>
   </data>
@@ -932,9 +926,6 @@ ID: {1}
   <data name="BookColorAccent" xml:space="preserve">
     <value>Акценат</value>
   </data>
-  <data name="BookColorEdit" xml:space="preserve">
-    <value>Прилагоди боје књиге</value>
-  </data>
   <data name="BookColorHeading" xml:space="preserve">
     <value>Наслови</value>
   </data>
@@ -952,12 +943,6 @@ ID: {1}
   </data>
   <data name="BookColorsApplied" xml:space="preserve">
     <value>Боје књиге {0} су примењене; касније примењени дизајни их задржавају.</value>
-  </data>
-  <data name="BookDesignAfter" xml:space="preserve">
-    <value>Размак после</value>
-  </data>
-  <data name="BookDesignBefore" xml:space="preserve">
-    <value>Размак пре</value>
   </data>
   <data name="BookDesignExported" xml:space="preserve">
     <value>Дизајн {0} је извезен у {1}.</value>
@@ -982,9 +967,6 @@ ID: {1}
   </data>
   <data name="BookPaletteName" xml:space="preserve">
     <value>Назив палете</value>
-  </data>
-  <data name="BookPaletteNameTaken" xml:space="preserve">
-    <value>Палета са овим називом већ постоји.</value>
   </data>
   <data name="BookPalettePreview" xml:space="preserve">
     <value>Преглед боја књиге</value>

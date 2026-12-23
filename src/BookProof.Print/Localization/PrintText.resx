@@ -150,6 +150,12 @@
   <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
     <value>{0} cannot be decoded with the encoding it declares; it is not printed.</value>
   </data>
+  <data name="PrintContentNotSupported" xml:space="preserve">
+    <value>{1} has content the print cannot set as the book means it: &lt;{0}&gt;, {2}×. Compare the printed pages with the book.</value>
+  </data>
+  <data name="PrintFormulaCutOff" xml:space="preserve">
+    <value>A formula in {0} is wider than its page, which cuts it off.</value>
+  </data>
   <data name="ThePrintLayoutClipsText" xml:space="preserve">
     <value>The text “{0}” is cut off by the box that holds it.</value>
   </data>

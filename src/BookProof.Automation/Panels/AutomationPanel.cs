@@ -180,7 +180,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         ControlsText.Format( stage.Enabled ? AutomationText.AutomationStageRow : AutomationText.AutomationStageRowOff,
             index + 1,
             stage.Name,
-            AutomationKindTitle( stage.Kind ),
+            AutomationCommands.StageTitle( stage.Kind ),
             stage.Kind switch
             {
                 AutomationStageKind.Css => stage.CssRules!.Rules.Length,
@@ -194,14 +194,6 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         { Refusal: { } refusal } => ControlsText.Format( AutomationText.AutomationResultRefused, stage.Number, stage.Name, refusal ),
         { Ran: false } => ControlsText.Format( AutomationText.AutomationResultSkipped, stage.Number, stage.Name ),
         _ => ControlsText.Format( AutomationText.AutomationResultRan, stage.Number, stage.Name, stage.Changes, stage.ChangedPaths.Length )
-    };
-
-    internal static string AutomationKindTitle( AutomationStageKind kind ) => kind switch
-    {
-        AutomationStageKind.Css => AutomationText.AutomationKindCss,
-        AutomationStageKind.Html => AutomationText.AutomationKindHtml,
-        AutomationStageKind.Move => AutomationText.AutomationKindMove,
-        _ => AutomationText.AutomationKindText
     };
 
     /// <summary>The changed lines of the chosen document as the whole plan leaves it, with their line numbers before and after.</summary>

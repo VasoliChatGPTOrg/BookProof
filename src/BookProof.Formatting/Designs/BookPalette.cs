@@ -74,14 +74,26 @@ public static partial class BookPalette
     {
         var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( FormattingText.TheBookDesignPaletteIsInvalid );
         var ( path, palettes ) = ReadCatalog( book );
-        if ( palettes.Select( entry => entry.Name ).Concat( reserved ).Any( name => Key( name ) == Key( valid.Name ) ) )
+        if ( NameConflict( valid.Name, palettes.Select( entry => entry.Name ).Concat( reserved ) ) is { } refusal )
         {
-            throw new BookOperationRefusedException( FormattingText.BookPaletteNameAlreadyExists );
+            throw new BookOperationRefusedException( refusal );
         }
 
         BookDesignResources.Write( book, path, CatalogId, new Catalog( CatalogFormat, [ .. palettes, valid ] ), PaletteJson.Default.Catalog );
-        return;
-        static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
+    }
+
+    /// <summary>The palette editor and the catalog use the same name check.</summary>
+    internal static string? NameConflict( string name, IEnumerable<string> takenNames )
+    {
+        try
+        {
+            var key = BookThemes.NormalizedName( name );
+            return takenNames.Any( taken => BookThemes.NormalizedName( taken ) == key ) ? FormattingText.BookPaletteNameAlreadyExists : null;
+        }
+        catch ( ArgumentException )
+        {
+            return FormattingText.TheBookDesignPaletteIsInvalid;
+        }
     }
 
     private static ( string? Path, ImmutableArray<BookDesignPalette> Palettes ) ReadCatalog( Book book )

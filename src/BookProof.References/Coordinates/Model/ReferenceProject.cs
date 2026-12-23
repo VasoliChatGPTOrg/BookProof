@@ -36,20 +36,27 @@ public static class ReferenceProject
         if ( expected.Equals( updated ) )
             return;
 
+        RequireCommittedAnchors( session, updated.ChangedAnchors( expected ), ReferencesErrors.ReferenceAnchorDraftPending, ReferencesErrors.ReferenceAnchorChanged );
+        session.ChangeSection( expected, updated, ReferencesErrors.ReferenceSystemsChanged );
+    }
+
+    /// <summary>Checks anchor changes for an edit that commits metadata alone, leaving pending source drafts in place.</summary>
+    internal static void RequireCommittedAnchors( EditingSession session, IEnumerable<( BookSide Side, CitationAnchor Anchor )> changed,
+        string draftMessage, string movedMessage )
+    {
         if ( session.Project.After is null )
         {
             throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         }
-        var anchors = updated.ChangedAnchors( expected ).ToArray();
+        var anchors = changed.ToArray();
         if ( anchors.Any( entry => session.FindBuffer( entry.Side, entry.Anchor.Path )?.Modified == true ) )
         {
-            throw new BookOperationRefusedException( ReferencesErrors.ReferenceAnchorDraftPending );
-        }
-        if ( !anchors.All( entry => session.BookFor( entry.Side ) is { } text && CitationAnchors.ResolvesAsSaved( text, entry.Anchor ) ) )
-        {
-            throw new BookOperationRefusedException( ReferencesErrors.ReferenceAnchorChanged );
+            throw new BookOperationRefusedException( draftMessage );
         }
 
-        session.ChangeSection( expected, updated, ReferencesErrors.ReferenceSystemsChanged );
+        if ( anchors.Any( entry => session.BookFor( entry.Side ) is not { } book || !CitationAnchors.ResolvesAsSaved( book, entry.Anchor ) ) )
+        {
+            throw new BookOperationRefusedException( movedMessage );
+        }
     }
 }

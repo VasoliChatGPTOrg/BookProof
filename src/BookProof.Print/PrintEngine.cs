@@ -5,6 +5,8 @@ namespace Vipl.BookProof.Print;
 /// <summary>The print engine of the desktop application; the single-view heads supply their own member set, which has none.</summary>
 public static class PrintEngine
 {
+    private const int LengthStep = 10;
+
     /// <summary>Whether this platform can lay out and write a print.</summary>
     public static bool IsSupported => true;
 
@@ -35,6 +37,7 @@ public static class PrintEngine
             [ .. output.Layout.Findings.Select( finding => finding.Message ) ],
             [ .. pages.Select( page => string.Join( '\n', page.TextRuns.Select( run => run.Text ) ) ) ] )
         {
+            TextAreas = [ .. pages.Select( page => new PrintBox( Micrometers( page.TextArea.Left ), Micrometers( page.TextArea.Top ), Micrometers( page.TextArea.Width ), Micrometers( page.TextArea.Height ) ) ) ],
             PageSources = [ .. pages.Select( page => page.TextRuns.Select( run => run.Source ).OfType<StructureAnchor>()
                 .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
@@ -44,6 +47,9 @@ public static class PrintEngine
             PreparationChanges = output.PreparationChanges
         };
     }
+
+    /// <summary>A length of the layout to a hundredth of a millimeter: the engine computes in points, and a margin the profile states must come back as it is stated.</summary>
+    private static long Micrometers( double points ) => ( long ) Math.Round( points * PrintArtifacts.MicrometersPerPoint / LengthStep ) * LengthStep;
 
     /// <summary>
     /// The PDF of a part of a print (#418), taken out of the finished PDF of its pages or sheets off the caller's thread; nothing is laid out again.

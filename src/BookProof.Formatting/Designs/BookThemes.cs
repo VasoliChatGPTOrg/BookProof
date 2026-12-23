@@ -67,7 +67,7 @@ public static class BookThemes
             : null;
     }
 
-    private static string NormalizedName( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
+    internal static string NormalizedName( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
 
     private static IEnumerable<string> NormalizedNames( DesignPreset preset ) => new[]
     {

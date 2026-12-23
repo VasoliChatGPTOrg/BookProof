@@ -13,6 +13,7 @@ public static class FindingCaptions
         AccessibilityRule.SkippedHeadingLevel => FindingsText.AccessibilitySkippedHeadingLevel,
         AccessibilityRule.DuplicateHeading => FindingsText.AccessibilityDuplicateHeading,
         AccessibilityRule.LinkWithoutText => FindingsText.AccessibilityLinkWithoutText,
+        AccessibilityRule.LowContrast => FindingsText.AccessibilityLowContrast,
         _ => FindingsText.AccessibilityTableWithoutHeaders
     };
 

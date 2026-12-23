@@ -22,8 +22,8 @@ public sealed class DesignDefinitionDialog : DialogView
         ( CssProperties.TextAlign, () => ControlsText.Alignment ),
         ( CssProperties.LineHeight, () => ControlsText.LineSpacing ),
         ( CssProperties.TextIndent, () => FormattingText.FirstLineIndent ),
-        ( CssProperties.MarginTop, () => FormattingText.BookDesignBefore ),
-        ( CssProperties.MarginBottom, () => FormattingText.BookDesignAfter )
+        ( CssProperties.MarginTop, () => FormattingText.SpaceBefore ),
+        ( CssProperties.MarginBottom, () => FormattingText.SpaceAfter )
     ];
 
     private static readonly ( string Property, Func<string> Label )[] PageFields =

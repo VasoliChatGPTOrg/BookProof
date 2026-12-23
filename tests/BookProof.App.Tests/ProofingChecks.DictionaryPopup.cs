@@ -85,9 +85,13 @@ public sealed partial class ProofingChecks
         DragDesignText( studio, display, "river", display, "wo" );
         Pump( studio.WhenIdleAsync() );
         Assert.True( ShownWord( studio ) is null && display.SelectedText == "river bank was ", "A drag did not only select: " + display.SelectedText );
-        ClickWord( studio, "meadow" );
-        ClickWord( studio, "meadow" );
-        Assert.True( ShownWord( studio ) is null && DesignParagraphWithId( studio, "a" ).Display.SelectedText == "meadow", "A double click did not only select the word" );
+        // The second press comes before the answer to the first or closes the dictionary that shows it. The platform counts two presses as one
+        // double click only within a short time, so a slow machine tries the next word.
+        DoubleClickAt( studio, DesignTextPoint( studio, display, "meadow" ) );
+        Pump( studio.WhenIdleAsync() );
+        Assert.True( ShownWord( studio ) is null && display.SelectedText == "meadow", "A double click did not only select the word" );
+        string[] words = [ "river", "bank", "meadow", "river", "bank" ];
+        Assert.True( words.Any( SecondPressSelects ), "The machine was too slow for a double click" );
 
         Execute( studio, "ink-pen" );
         Assert.Null( ClickWord( studio, "river" ) );
@@ -111,6 +115,22 @@ public sealed partial class ProofingChecks
             text.Focus();
             Dispatcher.UIThread.RunJobs();
             return text;
+        }
+
+        // Says whether the platform took both presses as one double click.
+        bool SecondPressSelects( string text )
+        {
+            var clicks = 0;
+            studio.AddHandler( InputElement.PointerPressedEvent, Count, RoutingStrategies.Tunnel );
+            Assert.Equal( text, ClickWord( studio, text ) );
+            ClickWord( studio, text );
+            studio.RemoveHandler( InputElement.PointerPressedEvent, Count );
+            if ( clicks != 2 )
+                return false;
+            Assert.True( ShownWord( studio ) is null && display.SelectedText == text, "A double click left the dictionary open or did not select " + text );
+            return true;
+
+            void Count( object? sender, PointerPressedEventArgs e ) => clicks = e.ClickCount;
         }
     }
 
