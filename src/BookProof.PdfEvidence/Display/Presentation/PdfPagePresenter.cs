@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -275,7 +276,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         {
             if ( !Current() )
                 return;
-            Scan.FailRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, ex.Message ) );
+            Scan.FailRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, FailureReason.Of( ex ) ) );
             UpdatePdfRenderStatus();
             throw;
         }

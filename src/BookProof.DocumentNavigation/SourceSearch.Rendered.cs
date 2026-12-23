@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
 using Vipl.BookProof.DocumentNavigation.Localization;
@@ -35,7 +36,7 @@ public static partial class SourceSearch
                 }
                 catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
                 {
-                    skipped.Add( document.Path + ": " + ex.Message );
+                    skipped.Add( document.Path + ": " + FailureReason.Of( ex ) );
                 }
             }
             var byPath = valid.ToDictionary( d => d.Path, StringComparer.Ordinal );

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using Vipl.BookProof.Lexicon.Localization;
 
@@ -118,7 +119,7 @@ public static class DictionaryLookup
         }
         catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
         {
-            return string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRefused, error.Message );
+            return string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRefused, FailureReason.Of( error ) );
         }
     }
 }

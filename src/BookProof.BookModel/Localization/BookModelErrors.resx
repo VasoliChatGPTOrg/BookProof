@@ -129,4 +129,211 @@
   <data name="XmlSyntaxRule" xml:space="preserve">
     <value>XML syntax</value>
   </data>
+  <data name="XmlPosition" xml:space="preserve">
+    <value>{0} Line {1}, position {2}.</value>
+  </data>
+  <data name="XmlTagMismatch" xml:space="preserve">
+    <value>The '{0}' start tag on line {1} position {2} does not match the end tag of '{3}'.</value>
+  </data>
+  <data name="XmlUnclosedElements" xml:space="preserve">
+    <value>Unexpected end of file has occurred. The following elements are not closed: {0}.</value>
+  </data>
+  <data name="XmlUnexpectedEnd" xml:space="preserve">
+    <value>Unexpected end of file while parsing {0} has occurred.</value>
+  </data>
+  <data name="XmlUnexpectedTokenOfTwo" xml:space="preserve">
+    <value>'{0}' is an unexpected token. The expected token is '{1}' or '{2}'.</value>
+  </data>
+  <data name="XmlUnexpectedToken" xml:space="preserve">
+    <value>'{0}' is an unexpected token. The expected token is '{1}'.</value>
+  </data>
+  <data name="XmlExpectedSpace" xml:space="preserve">
+    <value>'{0}' is an unexpected token. Expecting whitespace.</value>
+  </data>
+  <data name="XmlInvalidAttributeCharacter" xml:space="preserve">
+    <value>'{0}', hexadecimal value {1}, is an invalid attribute character.</value>
+  </data>
+  <data name="XmlInvalidCharacter" xml:space="preserve">
+    <value>'{0}', hexadecimal value {1}, is an invalid character.</value>
+  </data>
+  <data name="XmlInvalidNameStart" xml:space="preserve">
+    <value>Name cannot begin with the '{0}' character, hexadecimal value {1}.</value>
+  </data>
+  <data name="XmlInvalidNameCharacter" xml:space="preserve">
+    <value>The '{0}' character, hexadecimal value {1}, cannot be included in a name.</value>
+  </data>
+  <data name="XmlCharacterDataEnd" xml:space="preserve">
+    <value>']]&gt;' is not allowed in character data.</value>
+  </data>
+  <data name="XmlDuplicateAttribute" xml:space="preserve">
+    <value>'{0}' is a duplicate attribute name.</value>
+  </data>
+  <data name="XmlUndeclaredPrefix" xml:space="preserve">
+    <value>'{0}' is an undeclared prefix.</value>
+  </data>
+  <data name="XmlUndeclaredEntity" xml:space="preserve">
+    <value>Reference to undeclared entity '{0}'.</value>
+  </data>
+  <data name="XmlInvalidEntityName" xml:space="preserve">
+    <value>An error occurred while parsing EntityName.</value>
+  </data>
+  <data name="XmlInvalidHexadecimalReference" xml:space="preserve">
+    <value>Invalid syntax for a hexadecimal numeric entity reference.</value>
+  </data>
+  <data name="XmlInvalidDecimalReference" xml:space="preserve">
+    <value>Invalid syntax for a decimal numeric entity reference.</value>
+  </data>
+  <data name="XmlMultipleRoots" xml:space="preserve">
+    <value>There are multiple root elements.</value>
+  </data>
+  <data name="XmlMissingRoot" xml:space="preserve">
+    <value>Root element is missing.</value>
+  </data>
+  <data name="XmlInvalidRootData" xml:space="preserve">
+    <value>Data at the root level is invalid.</value>
+  </data>
+  <data name="XmlUnexpectedEndTag" xml:space="preserve">
+    <value>Unexpected end tag.</value>
+  </data>
+  <data name="XmlUnclosedLiteral" xml:space="preserve">
+    <value>There is an unclosed literal string.</value>
+  </data>
+  <data name="XmlInvalidComment" xml:space="preserve">
+    <value>An XML comment cannot contain '--', and '-' cannot be the last character.</value>
+  </data>
+  <data name="XmlDeclarationNotFirst" xml:space="preserve">
+    <value>Unexpected XML declaration. The XML declaration must be the first node in the document, and no whitespace characters are allowed to appear before it.</value>
+  </data>
+  <data name="XmlDtdRefused" xml:space="preserve">
+    <value>For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.</value>
+  </data>
+  <data name="XmlInvalidEncoding" xml:space="preserve">
+    <value>Invalid character in the given encoding.</value>
+  </data>
+  <data name="XmlInvalidNamespace" xml:space="preserve">
+    <value>Invalid namespace declaration.</value>
+  </data>
+  <data name="XmlInvalidVersion" xml:space="preserve">
+    <value>Version number '{0}' is invalid.</value>
+  </data>
+  <data name="FileInUse" xml:space="preserve">
+    <value>The process cannot access the file '{0}' because it is being used by another process.</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>Could not find file '{0}'.</value>
+  </data>
+  <data name="FolderMissing" xml:space="preserve">
+    <value>Could not find a part of the path '{0}'.</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access to the path '{0}' is denied.</value>
+  </data>
+  <data name="FileExists" xml:space="preserve">
+    <value>The file '{0}' already exists.</value>
+  </data>
+  <data name="PathTooLong" xml:space="preserve">
+    <value>The path '{0}' is too long, or a component of the specified path is too long.</value>
+  </data>
+  <data name="ReadOnlyDisk" xml:space="preserve">
+    <value>Read-only file system : '{0}'</value>
+  </data>
+  <data name="DiskFullForPath" xml:space="preserve">
+    <value>There is not enough space on the disk for '{0}'.</value>
+  </data>
+  <data name="DiskFull" xml:space="preserve">
+    <value>There is not enough space on the disk.</value>
+  </data>
+  <data name="StreamEnded" xml:space="preserve">
+    <value>Unable to read beyond the end of the stream.</value>
+  </data>
+  <data name="ArchiveHeaderDamaged" xml:space="preserve">
+    <value>A local file header is corrupt.</value>
+  </data>
+  <data name="ArchiveDirectoryMissing" xml:space="preserve">
+    <value>End of Central Directory record could not be found.</value>
+  </data>
+  <data name="ArchiveChecksumMismatch" xml:space="preserve">
+    <value>The CRC32 checksum of the extracted data does not match the expected value from the archive.</value>
+  </data>
+  <data name="ArchiveCompressionUnsupported" xml:space="preserve">
+    <value>The archive entry was compressed using an unsupported compression method.</value>
+  </data>
+  <data name="PatternInvalid" xml:space="preserve">
+    <value>Invalid pattern '{0}' at offset {1}. {2}</value>
+  </data>
+  <data name="PatternOpenGroup" xml:space="preserve">
+    <value>Not enough )'s.</value>
+  </data>
+  <data name="PatternClosedTwice" xml:space="preserve">
+    <value>Too many )'s.</value>
+  </data>
+  <data name="PatternNothingToRepeat" xml:space="preserve">
+    <value>Quantifier '{0}' following nothing.</value>
+  </data>
+  <data name="PatternNestedRepeat" xml:space="preserve">
+    <value>Nested quantifier '{0}'.</value>
+  </data>
+  <data name="PatternOpenSet" xml:space="preserve">
+    <value>Unterminated [] set.</value>
+  </data>
+  <data name="PatternReversedRange" xml:space="preserve">
+    <value>[x-y] range in reverse order.</value>
+  </data>
+  <data name="PatternClassInRange" xml:space="preserve">
+    <value>Cannot include class \{0} in character range.</value>
+  </data>
+  <data name="PatternReversedCount" xml:space="preserve">
+    <value>Illegal {{x,y}} with x &gt; y.</value>
+  </data>
+  <data name="PatternCountTooLarge" xml:space="preserve">
+    <value>Quantifier and capture group numbers must be less than or equal to Int32.MaxValue.</value>
+  </data>
+  <data name="PatternEndsWithEscape" xml:space="preserve">
+    <value>Illegal \ at end of pattern.</value>
+  </data>
+  <data name="PatternUnknownEscape" xml:space="preserve">
+    <value>Unrecognized escape sequence \{0}.</value>
+  </data>
+  <data name="PatternInvalidHexadecimal" xml:space="preserve">
+    <value>Insufficient or invalid hexadecimal digits.</value>
+  </data>
+  <data name="PatternUnknownProperty" xml:space="preserve">
+    <value>Unknown property '{0}'.</value>
+  </data>
+  <data name="PatternUnknownGroupNumber" xml:space="preserve">
+    <value>Reference to undefined group number {0}.</value>
+  </data>
+  <data name="PatternUnknownGroupName" xml:space="preserve">
+    <value>Reference to undefined group name '{0}'.</value>
+  </data>
+  <data name="PatternInvalidGroupName" xml:space="preserve">
+    <value>Invalid group name: Group names must begin with a word character.</value>
+  </data>
+  <data name="PatternUnknownGroup" xml:space="preserve">
+    <value>Unrecognized grouping construct.</value>
+  </data>
+  <data name="PatternTimedOut" xml:space="preserve">
+    <value>The Regex engine has timed out while trying to match a pattern to an input string. This can occur for many reasons, including very large inputs or excessive backtracking caused by nested quantifiers, back-references and other factors.</value>
+  </data>
+  <data name="BytesNotReadable" xml:space="preserve">
+    <value>Unable to translate bytes {0} at index {1} from specified code page to Unicode.</value>
+  </data>
+  <data name="SystemReason" xml:space="preserve">
+    <value>Reported by the system: {0}</value>
+  </data>
+  <data name="ArchiveDirectoryDamaged" xml:space="preserve">
+    <value>Central Directory corrupt.</value>
+  </data>
+  <data name="ArchiveCountMismatch" xml:space="preserve">
+    <value>Number of entries expected in End Of Central Directory does not correspond to number of entries in Central Directory.</value>
+  </data>
+  <data name="ArchiveOffsetInvalid" xml:space="preserve">
+    <value>Offset to Central Directory cannot be held in an Int64.</value>
+  </data>
+  <data name="ArchiveSplit" xml:space="preserve">
+    <value>Split or spanned archives are not supported.</value>
+  </data>
+  <data name="ArchiveEncrypted" xml:space="preserve">
+    <value>A password is required for encrypted entries.</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -64,7 +65,7 @@ public partial class App : Application
                 }
                 catch ( Exception ex )
                 {
-                    window.GlobalStatus.Text = UiText.Format( UiText.DemoLoadFailed, ex.Message );
+                    window.GlobalStatus.Text = UiText.Format( UiText.DemoLoadFailed, FailureReason.Of( ex ) );
                 }
             } );
         }

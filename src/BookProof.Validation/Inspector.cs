@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
@@ -437,7 +438,7 @@ public static partial class Inspector
                 }
                 catch ( Exception e ) when ( e is not OperationCanceledException )
                 {
-                    Issue( InspectionRule.CssParse, e.Message, source, ErrorSeverity );
+                    Issue( InspectionRule.CssParse, FailureReason.Of( e ), source, ErrorSeverity );
                 }
             }
         }

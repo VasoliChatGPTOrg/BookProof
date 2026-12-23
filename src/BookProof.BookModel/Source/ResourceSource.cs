@@ -33,7 +33,7 @@ public static class ResourceSource
                 }
                 catch ( XmlException error )
                 {
-                    return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, BookModelErrors.XmlSyntaxRule, error.Message );
+                    return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, BookModelErrors.XmlSyntaxRule, FailureReason.Of( error ) );
                 }
                 return null;
             case ResourceSyntax.PlainText:

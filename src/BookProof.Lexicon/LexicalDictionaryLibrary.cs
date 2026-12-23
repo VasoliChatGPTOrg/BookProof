@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Collections.Immutable;
 
 namespace Vipl.BookProof.Lexicon;
@@ -168,7 +169,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
             {
                 if ( assignments.Revision != _sourceRevision )
                     return null;
-                unavailable.Add( ( source, error.Message ) );
+                unavailable.Add( ( source, FailureReason.Of( error ) ) );
             }
         }
 

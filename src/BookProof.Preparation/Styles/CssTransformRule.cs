@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
@@ -71,7 +72,7 @@ public sealed class CssTransformRuleSet : ElementTransformRuleSet<CssTransformRu
         }
         catch ( DomException error )
         {
-            return error.Message;
+            return FailureReason.Of( error );
         }
     }
 }

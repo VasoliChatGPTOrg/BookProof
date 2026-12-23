@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml;
 using Avalonia.Controls.Primitives;
 
@@ -57,7 +58,7 @@ public sealed partial class TypographyDialog
         {
             if ( operation.IsCurrent )
             {
-                _error.Text = ControlsText.Format( FormattingText.TypographyPreviewFailed, error.Message );
+                _error.Text = ControlsText.Format( FormattingText.TypographyPreviewFailed, FailureReason.Of( error ) );
                 _summary.Text = FormattingText.TypographyPreviewRequired;
             }
         }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using Vipl.BookProof.Preparation.Localization;
 
@@ -40,7 +41,7 @@ public sealed partial class AutomationSession
             {
                 if ( IsCurrent( work ) )
                 {
-                    result = new( name, Plan, refused.Message );
+                    result = new( name, Plan, FailureReason.Of( refused ) );
                 }
             }
         } );
@@ -82,7 +83,7 @@ public sealed partial class AutomationSession
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )
         {
-            return IsCurrent( work ) ? new( name, plan, refused.Message ) : null;
+            return IsCurrent( work ) ? new( name, plan, FailureReason.Of( refused ) ) : null;
         }
     }
 }

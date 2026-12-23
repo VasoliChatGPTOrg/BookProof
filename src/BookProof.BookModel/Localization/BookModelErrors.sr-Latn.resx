@@ -129,4 +129,211 @@
   <data name="XmlSyntaxRule" xml:space="preserve">
     <value>XML sintaksa</value>
   </data>
+  <data name="XmlPosition" xml:space="preserve">
+    <value>{0} Red {1}, položaj {2}.</value>
+  </data>
+  <data name="XmlTagMismatch" xml:space="preserve">
+    <value>Početna oznaka „{0}” u redu {1} na položaju {2} ne odgovara završnoj oznaci „{3}”.</value>
+  </data>
+  <data name="XmlUnclosedElements" xml:space="preserve">
+    <value>Datoteka se neočekivano završava. Ovi elementi nisu zatvoreni: {0}.</value>
+  </data>
+  <data name="XmlUnexpectedEnd" xml:space="preserve">
+    <value>Datoteka se neočekivano završava usred dela {0}.</value>
+  </data>
+  <data name="XmlUnexpectedTokenOfTwo" xml:space="preserve">
+    <value>„{0}” se ovde ne očekuje. Očekuje se „{1}” ili „{2}”.</value>
+  </data>
+  <data name="XmlUnexpectedToken" xml:space="preserve">
+    <value>„{0}” se ovde ne očekuje. Očekuje se „{1}”.</value>
+  </data>
+  <data name="XmlExpectedSpace" xml:space="preserve">
+    <value>„{0}” se ovde ne očekuje. Očekuje se razmak.</value>
+  </data>
+  <data name="XmlInvalidAttributeCharacter" xml:space="preserve">
+    <value>Znak „{0}” (heksadecimalno {1}) nije dozvoljen u vrednosti atributa.</value>
+  </data>
+  <data name="XmlInvalidCharacter" xml:space="preserve">
+    <value>Znak „{0}” (heksadecimalno {1}) nije dozvoljen.</value>
+  </data>
+  <data name="XmlInvalidNameStart" xml:space="preserve">
+    <value>Ime ne može da počne znakom „{0}” (heksadecimalno {1}).</value>
+  </data>
+  <data name="XmlInvalidNameCharacter" xml:space="preserve">
+    <value>Znak „{0}” (heksadecimalno {1}) ne može da bude deo imena.</value>
+  </data>
+  <data name="XmlCharacterDataEnd" xml:space="preserve">
+    <value>Niz „]]&gt;” nije dozvoljen u tekstu.</value>
+  </data>
+  <data name="XmlDuplicateAttribute" xml:space="preserve">
+    <value>Atribut „{0}” je naveden dvaput.</value>
+  </data>
+  <data name="XmlUndeclaredPrefix" xml:space="preserve">
+    <value>Prefiks „{0}” nije deklarisan.</value>
+  </data>
+  <data name="XmlUndeclaredEntity" xml:space="preserve">
+    <value>Entitet „{0}” nije deklarisan.</value>
+  </data>
+  <data name="XmlInvalidEntityName" xml:space="preserve">
+    <value>Posle znaka „&amp;” nema ispravnog imena entiteta.</value>
+  </data>
+  <data name="XmlInvalidHexadecimalReference" xml:space="preserve">
+    <value>Heksadecimalni zapis znaka nije ispravan.</value>
+  </data>
+  <data name="XmlInvalidDecimalReference" xml:space="preserve">
+    <value>Decimalni zapis znaka nije ispravan.</value>
+  </data>
+  <data name="XmlMultipleRoots" xml:space="preserve">
+    <value>Dokument ima više korenskih elemenata.</value>
+  </data>
+  <data name="XmlMissingRoot" xml:space="preserve">
+    <value>Nedostaje korenski element.</value>
+  </data>
+  <data name="XmlInvalidRootData" xml:space="preserve">
+    <value>Tekst izvan korenskog elementa nije ispravan.</value>
+  </data>
+  <data name="XmlUnexpectedEndTag" xml:space="preserve">
+    <value>Završna oznaka se ovde ne očekuje.</value>
+  </data>
+  <data name="XmlUnclosedLiteral" xml:space="preserve">
+    <value>Vrednost pod navodnicima nije zatvorena.</value>
+  </data>
+  <data name="XmlInvalidComment" xml:space="preserve">
+    <value>XML komentar ne sme da sadrži „--” niti da se završi znakom „-”.</value>
+  </data>
+  <data name="XmlDeclarationNotFirst" xml:space="preserve">
+    <value>XML deklaracija mora da bude na samom početku dokumenta, bez ijednog znaka ispred nje.</value>
+  </data>
+  <data name="XmlDtdRefused" xml:space="preserve">
+    <value>DTD iz bezbednosnih razloga nije dozvoljen u ovom XML dokumentu.</value>
+  </data>
+  <data name="XmlInvalidEncoding" xml:space="preserve">
+    <value>Znak ne pripada navedenom kodiranju.</value>
+  </data>
+  <data name="XmlInvalidNamespace" xml:space="preserve">
+    <value>Deklaracija prostora imena nije ispravna.</value>
+  </data>
+  <data name="XmlInvalidVersion" xml:space="preserve">
+    <value>Broj verzije „{0}” nije ispravan.</value>
+  </data>
+  <data name="FileInUse" xml:space="preserve">
+    <value>Datoteka „{0}” je otvorena u drugom programu.</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>Datoteka „{0}” ne postoji.</value>
+  </data>
+  <data name="FolderMissing" xml:space="preserve">
+    <value>Fascikla u putanji „{0}” ne postoji.</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Nemate pravo pristupa putanji „{0}”.</value>
+  </data>
+  <data name="FileExists" xml:space="preserve">
+    <value>Datoteka „{0}” već postoji.</value>
+  </data>
+  <data name="PathTooLong" xml:space="preserve">
+    <value>Putanja „{0}” ili neko ime u njoj je predugačko.</value>
+  </data>
+  <data name="ReadOnlyDisk" xml:space="preserve">
+    <value>Disk sa putanjom „{0}” dozvoljava samo čitanje.</value>
+  </data>
+  <data name="DiskFullForPath" xml:space="preserve">
+    <value>Na disku nema dovoljno mesta za „{0}”.</value>
+  </data>
+  <data name="DiskFull" xml:space="preserve">
+    <value>Na disku nema dovoljno mesta.</value>
+  </data>
+  <data name="StreamEnded" xml:space="preserve">
+    <value>Datoteka se završava pre očekivanog kraja.</value>
+  </data>
+  <data name="ArchiveHeaderDamaged" xml:space="preserve">
+    <value>ZIP arhiva je oštećena: zaglavlje datoteke u njoj nije ispravno.</value>
+  </data>
+  <data name="ArchiveDirectoryMissing" xml:space="preserve">
+    <value>ZIP arhiva je oštećena ili nepotpuna: nema spisak svog sadržaja.</value>
+  </data>
+  <data name="ArchiveChecksumMismatch" xml:space="preserve">
+    <value>ZIP arhiva je oštećena: kontrolni zbir (CRC) sadržaja nije ispravan.</value>
+  </data>
+  <data name="ArchiveCompressionUnsupported" xml:space="preserve">
+    <value>Sadržaj ZIP arhive je sažet načinom koji nije podržan, ili je arhiva oštećena.</value>
+  </data>
+  <data name="PatternInvalid" xml:space="preserve">
+    <value>Regularni izraz „{0}” nije ispravan na položaju {1}. {2}</value>
+  </data>
+  <data name="PatternOpenGroup" xml:space="preserve">
+    <value>Nedostaje znak „)”.</value>
+  </data>
+  <data name="PatternClosedTwice" xml:space="preserve">
+    <value>Znak „)” je suvišan.</value>
+  </data>
+  <data name="PatternNothingToRepeat" xml:space="preserve">
+    <value>Ispred znaka ponavljanja „{0}” nema šta da se ponovi.</value>
+  </data>
+  <data name="PatternNestedRepeat" xml:space="preserve">
+    <value>Znak ponavljanja „{0}” stoji odmah iza drugog.</value>
+  </data>
+  <data name="PatternOpenSet" xml:space="preserve">
+    <value>Skup znakova u uglastim zagradama nije zatvoren.</value>
+  </data>
+  <data name="PatternReversedRange" xml:space="preserve">
+    <value>Opseg znakova u uglastim zagradama ide od većeg ka manjem.</value>
+  </data>
+  <data name="PatternClassInRange" xml:space="preserve">
+    <value>Klasa \{0} ne može da bude granica opsega znakova.</value>
+  </data>
+  <data name="PatternReversedCount" xml:space="preserve">
+    <value>U broju ponavljanja {{x,y}} prvi broj je veći od drugog.</value>
+  </data>
+  <data name="PatternCountTooLarge" xml:space="preserve">
+    <value>Broj ponavljanja ili broj grupe je prevelik.</value>
+  </data>
+  <data name="PatternEndsWithEscape" xml:space="preserve">
+    <value>Izraz ne može da se završi znakom „\”.</value>
+  </data>
+  <data name="PatternUnknownEscape" xml:space="preserve">
+    <value>Oznaka \{0} nije poznata.</value>
+  </data>
+  <data name="PatternInvalidHexadecimal" xml:space="preserve">
+    <value>Heksadecimalne cifre nedostaju ili nisu ispravne.</value>
+  </data>
+  <data name="PatternUnknownProperty" xml:space="preserve">
+    <value>Svojstvo „{0}” nije poznato.</value>
+  </data>
+  <data name="PatternUnknownGroupNumber" xml:space="preserve">
+    <value>Izraz se poziva na grupu broj {0}, koja ne postoji.</value>
+  </data>
+  <data name="PatternUnknownGroupName" xml:space="preserve">
+    <value>Izraz se poziva na grupu „{0}”, koja ne postoji.</value>
+  </data>
+  <data name="PatternInvalidGroupName" xml:space="preserve">
+    <value>Ime grupe mora da počne slovom.</value>
+  </data>
+  <data name="PatternUnknownGroup" xml:space="preserve">
+    <value>Zapis posle „(?” nije poznat.</value>
+  </data>
+  <data name="PatternTimedOut" xml:space="preserve">
+    <value>Pretraga po regularnom izrazu je trajala predugo i prekinuta je. Pojednostavite izraz, naročito ugnežđena ponavljanja.</value>
+  </data>
+  <data name="BytesNotReadable" xml:space="preserve">
+    <value>Bajtovi {0} na položaju {1} nisu ispravan tekst u ovom kodiranju.</value>
+  </data>
+  <data name="SystemReason" xml:space="preserve">
+    <value>Sistem javlja (na engleskom): {0}</value>
+  </data>
+  <data name="ArchiveDirectoryDamaged" xml:space="preserve">
+    <value>ZIP arhiva je oštećena: spisak njenog sadržaja nije ispravan.</value>
+  </data>
+  <data name="ArchiveCountMismatch" xml:space="preserve">
+    <value>ZIP arhiva je oštećena: broj datoteka u njoj ne odgovara spisku.</value>
+  </data>
+  <data name="ArchiveOffsetInvalid" xml:space="preserve">
+    <value>ZIP arhiva je oštećena: spisak njenog sadržaja nije na navedenom mestu.</value>
+  </data>
+  <data name="ArchiveSplit" xml:space="preserve">
+    <value>ZIP arhiva iz više delova nije podržana.</value>
+  </data>
+  <data name="ArchiveEncrypted" xml:space="preserve">
+    <value>ZIP arhiva je zaštićena lozinkom.</value>
+  </data>
 </root>

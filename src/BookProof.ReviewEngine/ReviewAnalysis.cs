@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using static Vipl.BookProof.Validation.InspectionRow;
 
 namespace Vipl.BookProof.ReviewEngine;
@@ -242,7 +243,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
-            failure = error.Message;
+            failure = FailureReason.Of( error );
         }
 
         cancellationToken.ThrowIfCancellationRequested();

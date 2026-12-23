@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using System.Text;
 using System.Xml;
@@ -74,7 +75,7 @@ internal sealed class StructureDocument
         }
         catch ( XmlException error )
         {
-            unreadable.Add( new( source.Path, ErrorText.Format( PreparationText.XPathDocumentNotReadable, source.Path, error.LineNumber, error.LinePosition, error.Message ) ) );
+            unreadable.Add( new( source.Path, ErrorText.Format( PreparationText.XPathDocumentNotReadable, source.Path, error.LineNumber, error.LinePosition, FailureReason.Of( error ) ) ) );
             return null;
         }
     }

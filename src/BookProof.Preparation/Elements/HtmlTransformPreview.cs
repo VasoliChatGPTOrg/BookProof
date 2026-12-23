@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using System.Xml;
 
@@ -146,7 +147,7 @@ public sealed class HtmlTransformPreview : ElementTransformPreview<HtmlTransform
         }
         catch ( XmlException error )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( PreparationText.HtmlRuleResultNotWellFormed, Resources[ resource ].Path, error.Message ) );
+            throw new BookOperationRefusedException( ErrorText.Format( PreparationText.HtmlRuleResultNotWellFormed, Resources[ resource ].Path, FailureReason.Of( error ) ) );
         }
 
         return new( Resources[ resource ].Path, source, written, [ new SourceCleanupPreview( source, written, changes ) ] );
