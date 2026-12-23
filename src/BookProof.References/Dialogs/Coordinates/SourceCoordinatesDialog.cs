@@ -63,7 +63,7 @@ public sealed class SourceCoordinatesDialog : DialogView
         var selected = FormFields( new TextBlock
         {
             Text = ReferenceUiText.SourceCoordinatesLabel
-        }, _label, Row( _verify, _correct, _assign ), _assignAtCaret, _show );
+        }, _label, WrappingRow( _verify, _correct, _assign ), _assignAtCaret, _show );
         Control[] ocr = _ocrLanguages is null
             ? []
             : [ new TextBlock

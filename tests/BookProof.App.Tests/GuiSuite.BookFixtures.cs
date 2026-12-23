@@ -638,9 +638,9 @@ public abstract partial class GuiSuite
     }
 
     /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>
-    private protected static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
+    private protected static ( Panel Row, Button[] Buttons ) ShellActions( Window dialog )
     {
-        var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
+        var actions = dialog.GetVisualDescendants().OfType<WrapPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
         return ( actions, [ .. actions.Children.OfType<Button>() ] );
     }
 }

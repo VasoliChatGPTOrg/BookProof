@@ -70,6 +70,24 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the reason of a failure can be read in the status bar (#61, #63)
+
+- **What was wrong.** A command that fails answers only in the status bar, where the message was cut to its first words and looked like any other.
+- **What is new.** `StatusPanel.ShowFailure` owns the state until the next message. The reason takes the room of the position and the note on processing;
+  if that is not enough it gets a row of its own, up to four lines, and it is drawn in the color of a danger.
+- **Checks.** `ShellChecks.StatusBarShowsFailure` (1920 to 480 DIP) and `SingleViewTests.PhoneStatus` (390 and 320), in English and both Serbian scripts.
+- **Limits.** A reason of more than four lines is still cut. What a message says is not part of this change.
+
+## 2026-12-23 — dialogs that a phone can use to their last field (#573)
+
+- **How it was found.** A trial ran every available command and pressed every enabled button of the single view with touch, at 390 × 844, 844 × 390 and 1280 × 800.
+- **What was wrong.** The heading of a dialog does not scroll. On a phone on its side it left the body 20 DIP in *Source coordinates*, whose fields then lay
+  under the buttons. *Citation style* and *Customize workspace* lost fields too, and a long row of the accessibility audit was cut. Check boxes were too small.
+- **What is new.** `DialogSections` scrolls heading and body together when the body gets too little room, `DialogPanes` puts panes under each other on
+  a narrow dialog, and the buttons wrap. The dialogs of References have phone sizes, so a phone shows them unscaled.
+- **Check.** `SingleViewTests.DialogTargets` opens fourteen dialogs at three sizes: touch size, names, nothing cut, every field comes into view.
+- **Limits.** Other dialogs with a stated minimum width over 366 are still scaled down on an upright phone. Dialogs that need a selection were not opened.
+
 ## 2026-12-23 — the program on a real desktop, and long books (#63)
 
 - **Method.** The program ran in a real window system on Linux (Xvfb with Openbox, later with Metacity), driven by keyboard and mouse, at 100, 150 and
