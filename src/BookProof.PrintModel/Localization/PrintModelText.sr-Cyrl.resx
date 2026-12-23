@@ -281,4 +281,16 @@
   <data name="CustomMarginRange" xml:space="preserve">
     <value>Свака прилагођена маргина мора бити између 0 и {0} микрометара.</value>
   </data>
+  <data name="NoPrinterService" xml:space="preserve">
+    <value>Овај рачунар нема сервис за штампање.</value>
+  </data>
+  <data name="PrinterRefusedJob" xml:space="preserve">
+    <value>Штампач није прихватио штампу: {0}</value>
+  </data>
+  <data name="PrinterDoesNotAnswer" xml:space="preserve">
+    <value>Не одговара.</value>
+  </data>
+  <data name="BrowserDoesNotPrint" xml:space="preserve">
+    <value>Прегледач није приказао штампу. Дозволите овој страни да отвара картице или користите Извоз у PDF и одштампајте датотеку.</value>
+  </data>
 </root>

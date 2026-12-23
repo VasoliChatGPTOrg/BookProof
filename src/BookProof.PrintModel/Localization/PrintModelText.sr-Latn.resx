@@ -280,4 +280,16 @@ Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fonto
   <data name="CustomMarginRange" xml:space="preserve">
     <value>Svaka prilagođena margina mora biti između 0 i {0} mikrometara.</value>
   </data>
+  <data name="NoPrinterService" xml:space="preserve">
+    <value>Ovaj računar nema servis za štampanje.</value>
+  </data>
+  <data name="PrinterRefusedJob" xml:space="preserve">
+    <value>Štampač nije prihvatio štampu: {0}</value>
+  </data>
+  <data name="PrinterDoesNotAnswer" xml:space="preserve">
+    <value>Ne odgovara.</value>
+  </data>
+  <data name="BrowserDoesNotPrint" xml:space="preserve">
+    <value>Pregledač nije prikazao štampu. Dozvolite ovoj strani da otvara kartice ili koristite Izvoz u PDF i odštampajte datoteku.</value>
+  </data>
 </root>

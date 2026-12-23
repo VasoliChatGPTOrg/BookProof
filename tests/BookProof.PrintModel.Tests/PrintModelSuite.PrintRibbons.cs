@@ -43,11 +43,9 @@ public sealed partial class PrintModelSuite
                 PrintRibbonAction.Toggle => setting is { Kind: PrintSettingKind.Toggle },
                 PrintRibbonAction.Reveal => setting is not null,
                 PrintRibbonAction.Open => command.Category is not null && command.Key is null,
-                PrintRibbonAction.Unavailable => command.Prerequisite != PrintRibbonPrerequisite.None && command.Key is null && command.Category is null,
                 _ => command.Key is null || setting is not null
             };
             return !bound
-                || command.Prerequisite != PrintRibbonPrerequisite.None != ( command.Action == PrintRibbonAction.Unavailable )
                 || ( sizes.Contains( PrintRibbonSize.Field )
                 && command.Action != PrintRibbonAction.Edit );
         } ).Select( command => command.Id + " is not bound as its action requires" ) );
@@ -55,7 +53,6 @@ public sealed partial class PrintModelSuite
         // The output, preview, preflight and change review wait for the engine; settings the V17 ribbon edits in place are fields.
         // Issue #454 (Transform rules Text tab): since the text rule editor exists, Text rules and Add rule open it, while
         // the CSS and HTML rules still wait for their kinds of rule (#455, #456); 5d4d26fc (#442) listed Add rule as waiting.
-        string[] waiting = [ .. PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Unavailable ).Select( command => command.Id ) ];
         Assert.True( new[] { "print-text-rules", "print-add-rule" }.All( id => PrintRibbons.Find( id ) is { Action: PrintRibbonAction.Rules, Issue: 454 } ), "Text rules and Add rule do not open the text transform rule editor" );
         // Issue #455 (Transform rules CSS tab): the CSS rules command opens its rule editor since that kind of rule exists;
         // #454 listed it as waiting until then, and the HTML rules (#456) still wait.
@@ -83,19 +80,20 @@ public sealed partial class PrintModelSuite
         // Issue #427 ("before/after inspection"; approved V17, Preparation › Review): a print applies the preparation of its
         // profile (#690) and keeps what that changed in the book, so Compare changes lists it in the preview and Inspect changes
         // in a dialog. #442 had both wait for such a print, owned by #454.
-        Assert.True( waiting is [ "print-document" ]
-            && PrintRibbons.Find( "print-compare" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Compare, Prerequisite: PrintRibbonPrerequisite.None, Issue: 591, Checkable: true }
+        // Issue #418 ("native print dialog"): Print works since there are printers, so no print command waits for a part of the application
+        // and the ribbon has no such state any more.
+        Assert.True( PrintRibbons.Find( "print-compare" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Compare, Issue: 591, Checkable: true }
             && PrintRibbons.Find( "print-compare-changes" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Changes, Issue: 427, Checkable: true }
             && PrintRibbons.Find( "print-inspect-changes" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Changes, Issue: 427, Checkable: false },
-            "The waiting print command is not exactly the printer with its owning issue, or a comparison is not offered: " + string.Join( ", ", waiting ) );
-        Assert.True( waiting.Contains( "print-document" )
+            "A comparison is not offered" );
+        Assert.True(
         // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from
         // the workspace, Export PDF, Preflight and Conversion report work on the print and no longer wait;
-        // 5d4d26fc (#442) listed them as waiting until then. Print (print-document) still waits, for a printer.
-        && PrintRibbons.Find( "print-export-pdf" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.ExportPdf, Issue: 418, Key: null }
+        // 5d4d26fc (#442) listed them as waiting until then. Print (print-document) joined them with the printers (#418).
+        PrintRibbons.Find( "print-export-pdf" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.ExportPdf, Issue: 418, Key: null }
         && PrintRibbons.Find( "print-preflight" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Preflight, Issue: 461 }
         && PrintRibbons.Find( "print-conversion-report" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Report, Issue: 461 }
-        && PrintRibbons.Find( "print-document" ) is { Prerequisite: PrintRibbonPrerequisite.Printer }
+        && PrintRibbons.Find( "print-document" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Print, Issue: 418, Key: null }
         && PrintRibbons.Commands.Count( command => command.Output is not null ) == Enum.GetValues<PrintOutputCommand>().Length
         // Issue #446 (print preview controls): since the preview exists, its arrangement, surface, scale, guide and
         // step commands change the view of the preview and no longer wait; 5d4d26fc (#442) listed print-view-single
@@ -135,6 +133,6 @@ public sealed partial class PrintModelSuite
             "tocPlacement",
             "transliterate" ],
             StringComparer.Ordinal ),
-            "The print engine's commands are not waiting, or the ribbon fields are not the V17 direct settings: " + string.Join( ", ", waiting ) );
+            "An output or preview command is missing, or the ribbon fields are not the V17 direct settings" );
     }
 }

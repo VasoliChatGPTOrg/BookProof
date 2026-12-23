@@ -44,9 +44,12 @@ public static partial class PrinterMedia
         PrinterMediaSize.Of( ( long ) xDimension * MicrometersPerHundredthMillimeter, ( long ) yDimension * MicrometersPerHundredthMillimeter );
 
     /// <summary>Whether a sheet of the media has the size of the format, in either orientation.</summary>
-    public static bool Matches( PaperFormat format, PrinterMediaSize media ) =>
-        Math.Abs( format.WidthMicrometers - media.WidthMicrometers ) <= SizeToleranceMicrometers
-        && Math.Abs( format.HeightMicrometers - media.HeightMicrometers ) <= SizeToleranceMicrometers;
+    public static bool Matches( PaperFormat format, PrinterMediaSize media ) => SameSize( PrinterMediaSize.Of( format.WidthMicrometers, format.HeightMicrometers ), media );
+
+    /// <summary>Whether two sizes are of the same paper, stated in units that round differently.</summary>
+    public static bool SameSize( PrinterMediaSize one, PrinterMediaSize other, long toleranceMicrometers = SizeToleranceMicrometers ) =>
+        Math.Abs( one.WidthMicrometers - other.WidthMicrometers ) <= toleranceMicrometers
+        && Math.Abs( one.HeightMicrometers - other.HeightMicrometers ) <= toleranceMicrometers;
 
     /// <summary>The formats, in their order, that one of the printer's media has the size of.</summary>
     public static ImmutableArray<PaperFormat> Supported( IEnumerable<PaperFormat> formats, IReadOnlyCollection<PrinterMediaSize> media ) =>

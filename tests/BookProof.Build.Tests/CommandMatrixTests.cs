@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.CodeAnalysis.CSharp;
 using Vipl.BookProof.CodeMetrics;
 using Xunit;
 
@@ -35,6 +36,19 @@ public sealed class CommandMatrixTests
                 Assert.Contains( "WorkspaceLayoutPicker.cs", sources.Placements( id ) );
             }
         }
+    }
+
+    // #675, #704. The menu's command ID belongs to the first item of each row, not the group or caption.
+    [ Fact ]
+    public void MenuSectionsIdentifyOnlyCommandRows()
+    {
+        var menu = SyntaxFactory.ParseCompilationUnit( """
+            Section( "save", 10, () => Labels.Project,
+                ( Files.Open, 10, () => Labels.Open ),
+                ( Files.Save, 20, () => Labels.Save ) );
+            Other( Groups.View, 20, () => Labels.View, ( Files.Hidden, 30, () => Labels.Hidden ) );
+            """ );
+        Assert.Equal( [ "Files.Open", "Files.Save" ], CommandSources.MenuCommands( menu ).Select( command => command.ToString() ) );
     }
 
     private static readonly Lazy<CommandEvidence> Evidence = new( () => new( Repository.Root ) );

@@ -138,7 +138,7 @@
   {"key": "backOffsetX", "category": "SheetAndBinding", "kind": "Number", "default": 0, "minimum": -10, "maximum": 10, "step": 0.1, "unit": "mm", "help": true},
   {"key": "backOffsetY", "category": "SheetAndBinding", "kind": "Number", "default": 0, "minimum": -10, "maximum": 10, "step": 0.1, "unit": "mm"},
   {"key": "cropMarks", "category": "SheetAndBinding", "kind": "Toggle", "default": false},
-  {"key": "copies", "category": "SheetAndBinding", "kind": "Number", "default": 1, "minimum": 1, "maximum": 100, "step": 1, "notApplied": 418},
+  {"key": "copies", "category": "SheetAndBinding", "kind": "Number", "default": 1, "minimum": 1, "maximum": 100, "step": 1},
   {"key": "pdfFormat", "category": "PdfSettings", "kind": "Choice", "default": "pdf", "choices": ["pdf", "pdf-a-2b", "pdf-a-2u", "pdf-ua-1"]},
   {"key": "pdfLinks", "category": "PdfSettings", "kind": "Toggle", "default": true},
   {"key": "pdfTagged", "category": "PdfSettings", "kind": "Toggle", "default": false},

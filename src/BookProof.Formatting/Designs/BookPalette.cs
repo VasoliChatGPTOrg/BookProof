@@ -17,7 +17,7 @@ public static partial class BookPalette
     private const string Stem = "Styles/bookproof-palette";
     private const string ManifestIdStem = "bookproof-palette";
     private const string CatalogFormat = "BookProof palettes v1";
-    private const string CatalogStem = "Styles/bookproof-palettes";
+    private const string CatalogId = "bookproof-palettes";
 
     private sealed record Catalog( string Format, ImmutableArray<BookDesignPalette> Palettes );
 
@@ -79,16 +79,14 @@ public static partial class BookPalette
             throw new BookOperationRefusedException( FormattingText.BookPaletteNameAlreadyExists );
         }
 
-        path ??= BookAssets.AvailablePath( book, CatalogStem, EpubFormat.JsonExtension );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( new Catalog( CatalogFormat, [ .. palettes, valid ] ), PaletteJson.Default.Catalog ) ];
-        BookAssets.Register( book, path, EpubFormat.Json, CatalogStem.Replace( "Styles/", "", StringComparison.Ordinal ) );
+        BookDesignResources.Write( book, path, CatalogId, new Catalog( CatalogFormat, [ .. palettes, valid ] ), PaletteJson.Default.Catalog );
         return;
         static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
     }
 
     private static ( string? Path, ImmutableArray<BookDesignPalette> Palettes ) ReadCatalog( Book book )
     {
-        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + CatalogFormat + "\"," ) )
+        foreach ( var ( path, bytes ) in BookDesignResources.OfFormat( book, CatalogFormat ) )
         {
             try
             {

@@ -98,10 +98,8 @@ public static class HtmlTransformRuleFile
     private static HtmlTransformRule Rule( HtmlTransformRuleFileEntry entry, TransformScope scope )
     {
         var operation = new HtmlElementOperation( entry.Operation, entry.Target, entry.Value );
-        if ( !HtmlElementOperations.IsValid( operation ) )
-        {
-            throw TransformRuleFile.Unreadable();
-        }
-        return new( entry.Id, entry.Name, entry.Enabled, entry.Selector, operation, scope );
+        return HtmlElementOperations.IsValid( operation )
+            ? new( entry.Id, entry.Name, entry.Enabled, entry.Selector, operation, scope )
+            : throw TransformRuleFile.Unreadable();
     }
 }
