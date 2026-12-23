@@ -22,13 +22,14 @@ public sealed partial class ReferenceSuite
         var earliest = Cited( "one.xhtml", "a", "(A 1)", Item( first, "chapter", "2" ) );
         var removed = Cited( "two.xhtml", "gone", "(B)", Item( second ) );
         var repeated = Cited( "two.xhtml", "c", "(C)", Item( second ) );
+        var edited = Cited( "two.xhtml", "b", "(earlier wording)", Item( second ) );
         var library = new CitationLibrary
         {
             Items = [ first, second, unused ],
-            Occurrences = [ later, middle, earliest, removed, repeated ]
+            Occurrences = [ later, middle, earliest, removed, repeated, edited ]
         };
         var usage = ReferenceUsage.Read( library, book, cancellationToken: TestContext.Current.CancellationToken );
-        Assert.True( usage is { Citations: 5, NotFound: 2, Used: 2, Unused: 1 }
+        Assert.True( usage is { Citations: 6, NotFound: 3, Used: 2, Unused: 1 }
             && usage.References.Select( reference => reference.Item ).SequenceEqual( library.Items )
             && usage.References[ 2 ].Locations.IsEmpty,
             $"The usage does not count the library's records and citations: {usage.Citations}, {usage.NotFound}, {usage.Used}, {usage.Unused}" );
@@ -38,8 +39,11 @@ public sealed partial class ReferenceSuite
             && places[ 0 ].Occurrence.Anchor is { Path: "one.xhtml", ElementId: "a", Start: 6 },
             "The places of a source are not in reading order with their own locators and resolved anchors" );
         var others = usage.References[ 1 ].Locations;
-        Assert.True( others.Select( place => ( place.Occurrence.Id, place.Status, place.Order ) ).SequenceEqual( [ ( later.Id, CitationAnchorStatus.Resolved, 3 ), ( removed.Id, CitationAnchorStatus.Missing, null ), ( repeated.Id, CitationAnchorStatus.Ambiguous, ( int? ) null ) ] )
-            && others[ 1 ].Occurrence.Anchor == removed.Anchor,
+        Assert.True( others.Select( place => ( place.Occurrence.Id, place.Status, place.Order ) ).SequenceEqual( [ ( later.Id, CitationAnchorStatus.Resolved, 3 ),
+            ( removed.Id, CitationAnchorStatus.Missing, null ),
+            ( repeated.Id, CitationAnchorStatus.Ambiguous, null ),
+            ( edited.Id, CitationAnchorStatus.TextChanged, null ) ] )
+            && others[ 1 ].Occurrence.Anchor == removed.Anchor && others[ 3 ].Occurrence.Anchor == edited.Anchor,
             "A place whose text is gone or repeated is not stated with its saved anchor: " + string.Join( ", ", others.Select( place => place.Status ) ) );
         Assert.True( usage.Matching( "  second WORK " ).Select( reference => reference.Item ).SequenceEqual( [ second ] )
             && usage.Matching( "work" ).Length == 3

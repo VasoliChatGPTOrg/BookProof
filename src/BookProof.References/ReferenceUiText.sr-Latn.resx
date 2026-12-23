@@ -201,9 +201,6 @@
   <data name="RefreshCitationsUpToDate" xml:space="preserve">
     <value>Generisani citati i bibliografija već odgovaraju stilu projekta i redosledu čitanja knjige.</value>
   </data>
-  <data name="RefreshCitationsChanges" xml:space="preserve">
-    <value>Izmene</value>
-  </data>
   <data name="RefreshCitationsCitationLocation" xml:space="preserve">
     <value>Citat {0} · {1}#{2}</value>
   </data>
@@ -413,9 +410,6 @@
   </data>
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Zameni ga citatom</value>
-  </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Pregled</value>
   </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
     <value>Dodajte zapis da biste videli citat.</value>
@@ -758,12 +752,6 @@
   </data>
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Izvori za poređenje</value>
-  </data>
-  <data name="EditionComparisonOriginal" xml:space="preserve">
-    <value>Original</value>
-  </data>
-  <data name="EditionComparisonRevision" xml:space="preserve">
-    <value>Revizija</value>
   </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Sken</value>

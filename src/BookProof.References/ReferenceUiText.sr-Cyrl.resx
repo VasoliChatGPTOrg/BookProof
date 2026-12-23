@@ -202,9 +202,6 @@
   <data name="RefreshCitationsUpToDate" xml:space="preserve">
     <value>Генерисани цитати и библиографија већ одговарају стилу пројекта и редоследу читања књиге.</value>
   </data>
-  <data name="RefreshCitationsChanges" xml:space="preserve">
-    <value>Измене</value>
-  </data>
   <data name="RefreshCitationsCitationLocation" xml:space="preserve">
     <value>Цитат {0} · {1}#{2}</value>
   </data>
@@ -414,9 +411,6 @@
   </data>
   <data name="CitationReplaceSelection" xml:space="preserve">
     <value>Замени га цитатом</value>
-  </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Преглед</value>
   </data>
   <data name="CitationPreviewEmpty" xml:space="preserve">
     <value>Додајте запис да бисте видели цитат.</value>
@@ -759,12 +753,6 @@
   </data>
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Извори за поређење</value>
-  </data>
-  <data name="EditionComparisonOriginal" xml:space="preserve">
-    <value>Оригинал</value>
-  </data>
-  <data name="EditionComparisonRevision" xml:space="preserve">
-    <value>Ревизија</value>
   </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Скен</value>
