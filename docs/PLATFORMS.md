@@ -381,8 +381,11 @@ the `android` workload (37.2 for SDK 11.0.100), a JDK (the workflow installs Mic
 Android SDK; `dotnet build src/BookProof.iOS`
 needs macOS with the Xcode release the installed `ios` workload is built for (workload 27.3 requires Xcode 27.3),
 and a device build additionally needs the owner's signing identity. The workflow builds the simulator app on
-GitHub's standard `xcode-27` image and selects the Xcode whose version the installed workload states, so no Xcode
-version check is skipped and a newer workload does not fail against a pinned Xcode.
+GitHub's standard `xcode-27` image. The three platform jobs use workload set `11.0.101.2`
+from [build 2501](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475).
+For the same tools locally, append `--version 11.0.101.2` to the workload install command.
+The iOS job checks the installed workload against Xcode 27.3 and uses that developer directory for
+both the build and simulator launches. Update both pins in `build.yml` together and check all three jobs.
 
 ## Runtime per platform (#518)
 
