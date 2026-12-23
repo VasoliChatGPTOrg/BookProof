@@ -268,13 +268,13 @@ and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simu
 Both must pass. Document pickers, restart persistence and signed device builds remain open in #575.
 
 Both platforms start the application with an explicit smoke argument, which opens the demo and then runs
-`src/BookProof.SingleView/Startup/PackagedWorkflow.cs` inside the installed application. It types into the chapter through the
-editor's text input event, checks that the reason for an unclosed tag names the tag, exports an EPUB, reads it back, opens it in the workspace, opens a scan and checks that the
-rendered page has ink. It uses the bundled samples and its own files in the application's temporary folder. No
-ordinary start reaches it. Each step writes `BookProof smoke passed: <step>: …`. The last line is
-`BookProof smoke completed.` or `BookProof smoke failed: <step>: <reason>`. The jobs keep it as `workflow.txt`, the iOS jobs with
-`exported.epub`. The headless single-view suite runs the same class. It does not use the system's document picker or on-screen
-keyboard.
+`src/BookProof.SingleView/Startup/PackagedWorkflow.cs` inside the installed application. It types into the chapter
+through the editor's text input event, checks that the reason for an unclosed tag names the tag, exports an EPUB,
+reads it back, opens it in the workspace, opens a scan and checks that the rendered page has ink. It uses the
+bundled samples and its own files in the application's temporary folder. No ordinary start reaches it. Each step
+writes `BookProof smoke passed: <step>: …`. The last line is `BookProof smoke completed.` or `BookProof smoke
+failed: <step>: <reason>`. The jobs keep it as `workflow.txt`, the iOS jobs with `exported.epub`. The headless
+single-view suite runs the same class. It does not use the system's document picker or on-screen keyboard.
 
 ### Android without Google services and on Chinese devices (#399)
 
@@ -295,12 +295,13 @@ A result for a device belongs in #575 with its model, system version and build n
 
 ### The published browser site on 23 December 2026 (#399)
 
-The site served version 0.3.0.785 of 6 December (`628b4c82c`, stated in its `SOURCE.txt`), not today's main. The document
-workflow of that commit ran against the live address in local Chromium: an EPUB was opened, edited, undone, exported and
-reopened, and the 41-chapter book came back as an 86,754-byte EPUB. At 1440 × 900, on an iPad Pro 11 in both
-orientations and on a Pixel 7, each as emulated by Playwright, the demo started and the application menu opened by click or tap. Each visit made 232
-requests, all `GET` to the site's own origin and without a body. On the phone, texts of the status bar overlap in that version;
-#573 corrected this later. The next release run brings the site to the state of main.
+The site served version 0.3.0.785 of 6 December (`628b4c82c`, stated in its `SOURCE.txt`), not today's main. The
+document workflow of that commit ran against the live address in local Chromium: an EPUB was opened, edited, undone,
+exported and reopened, and the 41-chapter book came back as an 86,754-byte EPUB. At 1440 × 900, on an iPad Pro 11 in
+both orientations and on a Pixel 7, each as emulated by Playwright, the demo started and the application menu opened
+by click or tap. Each visit made 232 requests, all `GET` to the site's own origin and without a body. On the phone,
+texts of the status bar overlap in that version; #573 corrected this later. The next release run brings the site to
+the state of main.
 
 ### Mobile baseline and browser PDF verification (#691)
 

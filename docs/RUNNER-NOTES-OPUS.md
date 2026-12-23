@@ -22,6 +22,16 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-23 — the document workflow inside the packaged mobile apps (#575)
+
+- **Assignment.** Acceptance 1 and 2 of #575: the installed Android and iOS application itself opens the demo, edits, exports,
+  opens the export and a PDF scan. This is also point 15 of #399.
+- **New.** `PackagedWorkflow` in `BookProof.SingleView`, reached only by the explicit smoke argument. The scripts of the emulator and the
+  simulators wait for its report and keep it as evidence ([platforms](PLATFORMS.md#building-and-checking)).
+- **A step beside the workflow.** "reason" fails when a trimmed build gives message keys instead of sentences (#521).
+- **Limits.** This machine has no KVM and no macOS, so the server jobs `android` and `ios-smoke` run it for the first time. A pass
+  proves neither document pickers and restart (#575, acceptance 3), nor a device or signing.
+
 ## 2026-12-23: #521, the foundation for 73 interface languages (runner Opus-5)
 
 - **Assignment.** Everything a language needs apart from its text, so that a language is only data. No translation was started.
