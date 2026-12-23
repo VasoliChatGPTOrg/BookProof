@@ -205,6 +205,22 @@ public sealed partial class DesignDocument : IDisposable
         return BlockContaining( Blocks, target );
     }
 
+    /// <summary>
+    /// The block where a reader finds a place (#414): the first one when the place names nothing in the chapter, the one that holds the named element or offset, or
+    /// the text that follows an anchor between two blocks. Null when the chapter has no such element, or no text.
+    /// </summary>
+    public int? ReadingBlock( DocumentLocation place )
+    {
+        if ( Blocks.Count == 0 )
+            return null;
+        if ( place is { BlockIndex: null, ElementId: null, SourceOffset: null } )
+            return 0;
+        if ( ( place.BlockIndex is { } known && known < Blocks.Count ? known : BlockAtAnchor( place.ElementId, place.SourceOffset ) ) is { } holder )
+            return holder;
+        var anchor = place.ElementId is { } id && Document.GetElementById( id ) is { } element ? SourceStart( element ) : place.SourceOffset;
+        return anchor is { } offset ? BlockStartingFrom( offset ) ?? Blocks.Count - 1 : null;
+    }
+
     public DocumentLocation LocationAtSource( BookSide side, string path, int sourceOffset )
     {
         var offset = Math.Clamp( sourceOffset, 0, _source.Length );

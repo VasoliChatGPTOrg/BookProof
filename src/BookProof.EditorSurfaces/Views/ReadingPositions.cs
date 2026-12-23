@@ -243,46 +243,117 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         host.ReadingChanged( side, revealed: false );
     }
 
-    /// <summary>Shows a place in every editor that is open for its resource. The place stays the reading position, whatever the editors scroll to.</summary>
-    public void Reveal( DocumentLocation location, SourceBuffer buffer )
+    /// <summary>
+    /// Shows a place in every editor that is open for its resource, with the smallest movement. The place stays the reading position, whatever the editors scroll to.
+    /// </summary>
+    public void Reveal( DocumentLocation location, SourceBuffer buffer ) =>
+        Show( location, buffer, Linked.SourceLocationModel( buffer ).BlockAtAnchor( location.ElementId, location.SourceOffset ), place =>
+        {
+            if ( !Views[ place.Side ].TryGetDesignBlock( ( place.Path, place.BlockIndex!.Value ), out var block ) )
+                return false;
+            block.BringIntoView();
+            return true;
+        } );
+
+    /// <summary>
+    /// Goes to a place that the reader chose (#414), which then stands at the top of Design. A place that names nothing in the chapter is the chapter's beginning and leaves
+    /// the caret where it was; a named place that the chapter does not have is looked for from there.
+    /// </summary>
+    public void Go( DocumentLocation location, SourceBuffer buffer )
     {
         var ( side, path ) = ( location.Side, location.Path );
-        SuppressBookRevealReads( side );
+        var named = location.ElementId is not null || location.SourceOffset is not null;
+        if ( named && Linked.SourceLocationModel( buffer ).ReadingBlock( location ) is { } index )
+        {
+            Show( location, buffer, index, place => Views[ side ].ScrollDesignBlock( path, index, ShareAbove( place ), offBand: false ) is not null );
+            return;
+        }
+
+        DocumentLocation beginning = new( side, path )
+        {
+            BlockIndex = 0
+        };
+        Move( side, () =>
+        {
+            Linked.RestoreCodeViewport( side, new( beginning ) );
+            Views[ side ].ScrollDesignBlock( path, 0, 0, offBand: false );
+        } );
+        Arrive( named ? location : beginning, beginning, !named );
+    }
+
+    /// <summary>Brings back the exact viewport that the reader left (#414). The reading goes on from there with the next scroll.</summary>
+    public void Return( ReadingPosition reading )
+    {
+        var side = reading.Location.Side;
+        Move( side, () =>
+        {
+            StoreReading( reading );
+            RestoreViewports( side );
+        } );
+        EndReveal( side );
+        host.ReadingChanged( side, revealed: false );
+    }
+
+    private void Show( DocumentLocation location, SourceBuffer buffer, int? block, Func<DocumentLocation, bool> showBlock )
+    {
         var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
-        bool found;
+        var found = false;
+        Move( location.Side, () =>
+        {
+            // An invalid draft has no elements, so there only a source offset moves the caret.
+            var caret = location with
+            {
+                SourceOffset = location.SourceOffset ?? ( buffer.Error is null ? reading.SourceOffset : null )
+            };
+            found = State.Editor is EditorView.Code or EditorView.Split && Linked.RevealInCode( caret );
+            if ( State.Editor is not ( EditorView.Design or EditorView.Split ) || block is not { } index )
+                return;
+            var place = reading with
+            {
+                BlockIndex = index
+            };
+            if ( !showBlock( place ) )
+                return;
+            host.SelectParagraph( buffer, index );
+            reading = place;
+            found = true;
+        } );
+        Arrive( location, found ? reading : null, found );
+    }
+
+    /// <summary>Moves the editors of a side without taking their scrolling for the reader's. The place that they show stays in charge until the reader moves on.</summary>
+    private void Move( BookSide side, Action move )
+    {
+        SuppressBookRevealReads( side );
         using ( host.Restoring.Enter() )
         {
             host.UpdateLayout();
-            found = State.Editor is EditorView.Code or EditorView.Split && Linked.RevealInCode( location );
-            if ( State.Editor is EditorView.Design or EditorView.Split && DesignBlockAt( location, buffer ) is var ( index, block ) )
-            {
-                block.BringIntoView();
-                host.SelectParagraph( buffer, index );
-                reading = reading with
-                {
-                    BlockIndex = index
-                };
-                found = true;
-            }
+            move();
             host.UpdateLayout();
         }
+    }
 
-        State.ViewFor( side, path ).Position = location;
-        if ( found )
+    private void Arrive( DocumentLocation place, DocumentLocation? reading, bool found )
+    {
+        State.ViewFor( place.Side, place.Path ).Position = place;
+        if ( reading is not null )
         {
             StoreReading( new( reading ) );
         }
 
-        host.ShowStatus( found ? ControlsText.Format( DocumentSurfacesText.LocationSelected, side, path, location.ElementId is { } id ? " #" + id : "" ) :
+        host.ShowStatus( found ? ControlsText.Format( DocumentSurfacesText.LocationSelected, place.Side, place.Path, place.ElementId is { } id ? " #" + id : "" ) :
             DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode );
-        host.ReadingChanged( side, revealed: true );
+        host.ReadingChanged( place.Side, revealed: true );
     }
 
-    private ( int Index, Control Block )? DesignBlockAt( DocumentLocation location, SourceBuffer buffer )
+    /// <summary>The share of a paragraph above the line that holds a place, or none while that line is on the first screen of the paragraph.</summary>
+    private double ShareAbove( DocumentLocation place )
     {
-        using var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( location.Side ), location.Path );
-        return model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index &&
-            Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var block ) ? ( index, block ) : null;
+        var views = Views[ place.Side ];
+        if ( place.TextOffset == 0 || place.BlockIndex is not { } index || !views.TryGetDesignBlock( ( place.Path, index ), out var block ) || EditableDesignParagraph.DisplayOf( block ) is not { } display )
+            return 0;
+        var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, place.TextOffset ) );
+        return line.Bottom <= views.DesignScroll?.Viewport.Height ? 0 : line.Top / Math.Max( 1, block.Bounds.Height );
     }
 
     public void RestoreWorkspaceReading() => Restore( typing: true );
