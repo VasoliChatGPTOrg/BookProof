@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private void RegisterFileStructureCommands()
     {
         EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
-        commands.Register( _commandRouter, StructureEditor.ChangeFileAsync, FindSelectedFileReferencesAsync, StructureEditor.InsertSectionBreakAsync, ContentEditingUnavailable );
+        commands.Register( _commandRouter, StructureEditor.ChangeFileAsync, FindSelectedFileReferencesAsync, StructureEditor.InsertSectionBreakAsync, StructureEditor.MoveSelectedBlocksAsync, ContentEditingUnavailable );
     }
 
     /// <summary>The revision file selected in Book, or the document of a selected heading.</summary>

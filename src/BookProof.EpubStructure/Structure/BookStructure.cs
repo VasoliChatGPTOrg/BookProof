@@ -18,8 +18,8 @@ public sealed record StructureNode( StructureNodeKind Kind, string Id, string La
 
 /// <summary>
 /// The table of contents, spine and manifest of a revision as three distinct lists whose nodes are linked by the file
-/// they lead to (#463), with the reference that is broken stated on the node that holds it. It reads the committed book
-/// and changes nothing; reordering and editing stay with the operations that own them.
+/// they lead to (#463), with the reference that is broken stated on the node that holds it. It reads a book and changes
+/// nothing; reordering and editing stay with the operations that own them.
 /// </summary>
 public sealed record BookStructure( ImmutableArray<StructureNode> Contents, ImmutableArray<StructureNode> Spine, ImmutableArray<StructureNode> Manifest )
 {
@@ -27,11 +27,12 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
     private static readonly ImmutableHashSet<string> ContainerFiles = [ "mimetype" ];
     private const string ContainerFolder = "META-INF/";
 
+    /// <summary>What <c>linear</c> says of a document that a reader sees only when a link leads to it.</summary>
+    private const string NotLinear = "no";
+
     private static BookStructure Empty { get; } = new( [], [], [] );
 
     public IEnumerable<StructureNode> Nodes => Contents.Concat( Spine ).Concat( Manifest );
-
-    public int Problems => Nodes.Count( node => node.Problem is not null );
 
     public ImmutableArray<StructureNode> Of( StructureNodeKind kind ) => kind switch
     {
@@ -40,12 +41,8 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
         _ => Manifest
     };
 
-    /// <summary>The nodes of the other structures that lead to the same file as <paramref name="node"/>.</summary>
-    public ImmutableArray<StructureNode> Linked( StructureNode node ) => node.Path is null ? [] :
-        [ .. Nodes.Where( other => other.Kind != node.Kind && other.Path == node.Path ) ];
-
-    /// <summary>The first node of <paramref name="kind"/> that leads to <paramref name="path"/>, such as the active document.</summary>
-    public StructureNode? Find( StructureNodeKind kind, string? path ) => path is null ? null : Of( kind ).FirstOrDefault( node => node.Path == path );
+    /// <summary>The nodes of <paramref name="kind"/> that lead to <paramref name="path"/>. They link the structures with each other.</summary>
+    public IEnumerable<StructureNode> Leading( StructureNodeKind kind, string? path ) => path is null ? [] : Of( kind ).Where( node => node.Path == path );
 
     public static BookStructure Read( Book book )
     {
@@ -79,7 +76,8 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
             var problem = item is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotInManifest, idref )
                 : turn > 1 ? ErrorText.Format( EpubStructureErrors.StructureSpineItemRepeated, item.Href )
                 : MissingFile( book, item.Path ) ?? ( item.Path is { } path && book.FindDocument( path ) is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotADocument, item.Href ) : null );
-            nodes.Add( new( StructureNodeKind.Spine, SpinePrefix + idref + ( turn > 1 ? "#" + turn : "" ), item?.Href ?? idref, idref, item?.Path, Problem: problem ) );
+            var detail = ( string? ) reference.Attribute( MarkupAttributes.Linear ) == NotLinear ? EpubStructureText.StructureNotLinear : "";
+            nodes.Add( new( StructureNodeKind.Spine, SpinePrefix + idref + ( turn > 1 ? "#" + turn : "" ), item?.Href ?? idref, detail, item?.Path, Problem: problem ) );
         }
 
         return nodes.ToImmutable();

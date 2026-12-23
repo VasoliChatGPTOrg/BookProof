@@ -75,11 +75,11 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
 
                 var crumb = new Button
                 {
-                    Content = DomLabel( node ),
+                    Content = node.Label,
                     Tag = node,
                     Classes = { StudioClasses.BreadcrumbItem }
                 };
-                Describe( crumb, ControlsText.Format( EpubStructureText.SelectElement, DomLabel( node ) ) );
+                Describe( crumb, ControlsText.Format( EpubStructureText.SelectElement, node.Label ) );
                 crumb.Click += ( _, _ ) => _ = SelectDomNodeAsync( side, path, node );
                 breadcrumb.Children.Add( crumb );
             }
@@ -95,7 +95,7 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
         var node = trail[ level ];
         var item = new TreeViewItem
         {
-            Header = DomLabel( node ),
+            Header = node.Label,
             Tag = node,
             IsExpanded = true
         };
@@ -104,7 +104,7 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
         {
             item.Items.Add( level + 1 < trail.Length && child == trail[ level + 1 ] ? DomItem( nodes, trail, level + 1 ) : new TreeViewItem
             {
-                Header = DomLabel( child ),
+                Header = child.Label,
                 Tag = child
             } );
         }
@@ -131,17 +131,6 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
         _domInspected = null;
         breadcrumb.Children.Clear();
         tree.Items.Clear();
-    }
-
-    private static string DomLabel( DomNode node )
-    {
-        var label = node.Name;
-        if ( node.Id is { Length: > 0 } id )
-        {
-            label += "#" + id;
-        }
-
-        return node.Classes?.Split( ' ', StringSplitOptions.RemoveEmptyEntries ) is { Length: > 0 } classes ? label + "." + string.Join( ".", classes ) : label;
     }
 
     private async Task SelectDomNodeAsync( BookSide side, string path, DomNode node )

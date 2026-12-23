@@ -1933,10 +1933,11 @@ one owner. The editor keeps the three dialogs and the transactions.
 
 EpubStructure registers the table of contents editor, its generation, the
 page list and the structure overview once at window startup. The first
-three depend on the navigation document. The overview depends on the
-package rule that also guards metadata. The host still computes both
-reasons, because the handlers recheck them and metadata registers with
-the session group; those three metadata commands remain in the host.
+three depend on the navigation document. The overview only needs a
+revision since the docked Structure pane replaced its dialog (#463). The
+host still computes both reasons, because the handlers recheck them and
+metadata registers with the session group; those three metadata commands
+remain in the host.
 
 ### Page markers, breaks and anchors (#646, #471, #632)
 
