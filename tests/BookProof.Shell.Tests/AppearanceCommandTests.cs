@@ -17,13 +17,18 @@ public sealed class AppearanceCommandTests
         var themes = new List<AppearancePreference>();
         var languages = new List<InterfaceLanguage>();
         var toggles = 0;
+        var selections = 0;
         AppearanceCommands.Register( router, themes.Add, languages.Add, () =>
+        {
+            selections ++;
+            return Task.CompletedTask;
+        }, () =>
         {
             toggles ++;
             return Task.CompletedTask;
         } );
 
-        string[] ids = [ "theme-light", "theme-dark", "theme-graphite", "theme-warm-light", "theme-system",
+        string[] ids = [ "theme-light", "theme-dark", "theme-graphite", "theme-warm-light", "theme-system", "interface-language",
             "interface-language-system", "interface-language-english", "interface-language-serbian", "interface-language-serbian-cyrillic", "paper-theme" ];
         foreach ( var id in ids )
         {
@@ -36,5 +41,7 @@ public sealed class AppearanceCommandTests
             AppearancePreference.WarmLight, AppearancePreference.System ], themes );
         Assert.Equal( [ InterfaceLanguage.System, InterfaceLanguage.English, InterfaceLanguage.Serbian, InterfaceLanguage.SerbianCyrillic ], languages );
         Assert.Equal( 1, toggles );
+        // #521: the selector offers every language with text, also those without a command of their own.
+        Assert.Equal( 1, selections );
     }
 }

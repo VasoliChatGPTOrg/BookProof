@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Preferences;
 
 namespace Vipl.BookProof.Shell.Dialogs;
 
@@ -8,6 +9,10 @@ public interface IShellDialogs<in TOwner> : IDialogPresenter<TOwner>
 {
     Task<HistoryDirection?> HistoryAsync( TOwner owner, HistoryOverview overview ) =>
         ShowAsync<HistoryDirection?>( owner, new HistoryDialog( overview ) );
+
+    /// <summary>The interface language to show from now on, or null when cancelled (#521).</summary>
+    Task<InterfaceLanguage?> InterfaceLanguageAsync( TOwner owner, InterfaceLanguageRequest request ) =>
+        ShowAsync<InterfaceLanguage?>( owner, new InterfaceLanguageDialog( request ) );
 
     /// <summary>The name for a saved layout, or null when cancelled.</summary>
     Task<string?> LayoutNameAsync( TOwner owner, LayoutNameRequest request ) =>

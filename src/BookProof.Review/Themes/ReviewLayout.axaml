@@ -203,4 +203,8 @@
   <Style Selector="review|ChangeOverview">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.ChangeOverview.Height}" />
   </Style>
+  <!-- The overview draws its own marks beside their source (#521). -->
+  <Style Selector="review|ChangeOverview">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
 </Styles>

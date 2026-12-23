@@ -167,7 +167,8 @@ public sealed class SourceComparisonDialog : DialogView
             Child = new TextBlock
             {
                 Text = line is null ? "" : marker + line.Text,
-                FontFamily = Mono
+                FontFamily = Mono,
+                FlowDirection = FlowDirection.LeftToRight
             }
         };
         border.Classes.Set( StudioClasses.SourceRemoved, marked && changed == SourceLineKind.Removed );

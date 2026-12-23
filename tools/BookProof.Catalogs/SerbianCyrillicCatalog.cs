@@ -28,9 +28,6 @@ public static partial class SerbianCyrillicCatalog
     /// <summary>How to rewrite the generated catalogs, named in their header and in the Core suite's check; an XML comment cannot hold a double hyphen.</summary>
     public const string RegenerateHint = "run the tools/BookProof.Catalogs program from the repository root.";
 
-    /// <summary>Build output folders, whose copies of a catalog are not sources.</summary>
-    private static readonly string[] BuildOutputFolders = [ "bin", "obj" ];
-
     /// <summary>Acronyms and abbreviations in capitals; mixed-case ones such as MiB and XPath need no entry.</summary>
     private const string KeptAcronyms = "AD ANSI API ASCII BCP CGSB CSL CSS DOM DPI EPUB GB GIF GNOME HH HTML ID INF ISBN ISO JIS JPEG JSON MB META MM NCX NET NFC NFD "
         + "OCR OPF OS PDF PNG RIS RRGGBB SIS SVG TOC UA URI URL UTC UTF WOFF XHTML XML XMP";
@@ -144,7 +141,7 @@ public static partial class SerbianCyrillicCatalog
         ImmutableArray<GeneratedCatalog> catalogs =
         [
             .. Directory.EnumerateFiles( sourceDirectory, "*" + LatinSuffix, SearchOption.AllDirectories )
-                .Where( path => !Path.GetRelativePath( sourceDirectory, path ).Split( Path.DirectorySeparatorChar ).Intersect( BuildOutputFolders ).Any() )
+                .Where( path => !Path.GetRelativePath( sourceDirectory, path ).Split( Path.DirectorySeparatorChar ).Intersect( InterfaceCatalog.BuildOutputFolders ).Any() )
                 .Order( StringComparer.Ordinal )
                 .Select( path => new GeneratedCatalog( path[ .. ^ LatinSuffix.Length ] + CyrillicSuffix, Catalog( File.ReadAllText( path ), Path.GetFileName( path ), review ) ) )
         ];
