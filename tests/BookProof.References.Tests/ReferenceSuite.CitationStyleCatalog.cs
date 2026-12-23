@@ -40,6 +40,22 @@ public sealed partial class ReferenceSuite
         SameTexts( notes.Citations.Select( citation => citation.Text ), "Ана Жић, О читању (2024), 12.", "Nada Nikolić, Tipografija (2020).", "Жић, О читању." );
     }
 
+    // #687 ("Preserve official CSL attribution"). THIRD-PARTY-NOTICES.md promises that the files of the CSL project are shipped with their authors and rights, as CC BY-SA 3.0 asks.
+    [ Fact( DisplayName = "Every style and locale of the CSL project in the package names its authors and its licence" ) ]
+    public void BundledAttribution()
+    {
+        var assembly = typeof( CitationStyleCatalog ).Assembly;
+        var names = assembly.GetManifestResourceNames().Where( name => name.StartsWith( "BookProof.Csl.", StringComparison.Ordinal ) && !name.EndsWith( ".bookproof-author-date.csl", StringComparison.Ordinal ) ).ToArray();
+        Assert.Equal( 7, names.Length );
+        foreach ( var name in names )
+        {
+            using var stream = assembly.GetManifestResourceStream( name )!;
+            var elements = XDocument.Load( stream ).Descendants().ToArray();
+            Assert.Contains( elements, element => element.Name.LocalName is "author" or "translator" );
+            Assert.Contains( elements, element => element.Name.LocalName == "rights" && ( string? ) element.Attribute( "license" ) == "http://creativecommons.org/licenses/by-sa/3.0/" );
+        }
+    }
+
     // Issue #392 (test APA/Chicago note/numeric variants): the bundled Chicago styles put their parts in a delimited group through
     // choose; CSL 1.0.2 applies the group's delimiter within the chosen branch, without which every Chicago citation runs together.
     [ Fact( DisplayName = "A group's delimiter separates the outputs of the branch a child choose selects, including nested choices" ) ]

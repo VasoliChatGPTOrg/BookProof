@@ -47,6 +47,7 @@ public sealed class DesktopStoreSuite : IDisposable
     // #659 and #385: preserve GuiSuite.CredentialStores and its fake process, with task awaits instead of pumping Studio.
     private const string Secret = "FakeSecret-Ključ-ž-0001";
     private const string Replacement = "FakeSecret-Replacement-02";
+    private const string OtherSecret = "OtherAccountSecret000001";
     private static readonly CredentialIdentity Key = ZoteroWebConnection.KeyIdentity;
     private readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory( "bookproof-secret-tool" );
 
@@ -108,24 +109,52 @@ public sealed class DesktopStoreSuite : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         var store = CreateStore( "ok" );
-        var other = new CredentialIdentity( Key.Service, "other-account" );
-        const string otherSecret = "OtherAccountSecret000001";
         Assert.Equal( CredentialStoreAvailability.Available, await store.AvailabilityAsync( token ) );
-        Assert.Null( await store.ReadAsync( Key, token ) );
-        await store.WriteAsync( Key, Secret, token );
-        await store.WriteAsync( other, otherSecret, token );
-        Assert.Equal( Secret, await store.ReadAsync( Key, token ) );
-        await store.WriteAsync( Key, Replacement, token );
-        Assert.Equal( Replacement, await store.ReadAsync( Key, token ) );
-        await store.DeleteAsync( Key, token );
-        await store.DeleteAsync( Key, token );
-        Assert.Null( await store.ReadAsync( Key, token ) );
-        Assert.Equal( otherSecret, await store.ReadAsync( other, token ) );
+        await KeepsReplacesAndRemoves( store, () => CreateStore( "ok" ), Key, new( Key.Service, "other-account" ) );
         var arguments = await File.ReadAllTextAsync( Path.Combine( _folder.FullName, "arguments.log" ), token );
         Assert.DoesNotContain( Secret, arguments );
         Assert.DoesNotContain( Replacement, arguments );
-        Assert.DoesNotContain( otherSecret, arguments );
+        Assert.DoesNotContain( OtherSecret, arguments );
         Assert.Contains( "store --label=" + Key.QualifiedName + " application BookProof service zotero-web-api account api-key", arguments );
+    }
+
+    // #687, transferred from #603: "Verify native credential-store runtime on Windows/macOS/Linux" with replacement, removal, a restart and separate accounts. The other checks use a stand-in for one
+    // of the three systems, so a wrong native call would show only at a reader. This one asks the store of the system that runs it, under accounts of its own that it removes again.
+    [ Fact( DisplayName = "The credential store of this system keeps, replaces and removes a secret for one account at a time, also after a restart" ) ]
+    public async Task StoreOfThisSystem()
+    {
+        var store = PlatformCredentialStores.Create();
+        var availability = await store.AvailabilityAsync( TestContext.Current.CancellationToken );
+        Assert.SkipUnless( availability == CredentialStoreAvailability.Available, $"This system offers no credential store: {availability}" );
+        const string service = "bookproof-check";
+        CredentialIdentity account = new( service, Guid.NewGuid().ToString( "N" ) );
+        CredentialIdentity other = new( service, Guid.NewGuid().ToString( "N" ) );
+        try
+        {
+            await KeepsReplacesAndRemoves( store, PlatformCredentialStores.Create, account, other );
+        }
+        finally
+        {
+            await store.DeleteAsync( account, CancellationToken.None );
+            await store.DeleteAsync( other, CancellationToken.None );
+        }
+    }
+
+    /// <summary>What every available store does with the secrets of two accounts; <paramref name="restarted"/> opens the store again.</summary>
+    private static async Task KeepsReplacesAndRemoves( ICredentialStore store, Func<ICredentialStore> restarted, CredentialIdentity account, CredentialIdentity other )
+    {
+        var token = TestContext.Current.CancellationToken;
+        Assert.Null( await store.ReadAsync( account, token ) );
+        await store.WriteAsync( account, Secret, token );
+        await store.WriteAsync( other, OtherSecret, token );
+        Assert.Equal( Secret, await store.ReadAsync( account, token ) );
+        Assert.Equal( Secret, await restarted().ReadAsync( account, token ) );
+        await store.WriteAsync( account, Replacement, token );
+        Assert.Equal( Replacement, await store.ReadAsync( account, token ) );
+        await store.DeleteAsync( account, token );
+        await store.DeleteAsync( account, token );
+        Assert.Null( await store.ReadAsync( account, token ) );
+        Assert.Equal( OtherSecret, await store.ReadAsync( other, token ) );
     }
 
     // #603. An access denial must be distinguishable from a missing item.
