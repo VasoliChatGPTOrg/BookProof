@@ -9,9 +9,11 @@
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
-    <!-- Simulator builds are not linked at all. The shared code publishes fully trimmed in the browser (#576); a linked
-         simulator or device build still has to be built and run on macOS. -->
-    <MtouchLink Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">None</MtouchLink>
+  </PropertyGroup>
+  <!-- #691. Exercise trimming in both Release simulator smoke tests. Keep diagnostic builds untrimmed. -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
+    <TrimMode Condition="'$(Configuration)' == 'Release'">partial</TrimMode>
+    <TrimMode Condition="'$(Configuration)' != 'Release'">copy</TrimMode>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
