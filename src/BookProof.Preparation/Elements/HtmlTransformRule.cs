@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>
@@ -59,12 +57,9 @@ public sealed class HtmlTransformRuleSet : ElementTransformRuleSet<HtmlTransform
     }
 }
 
-/// <summary>An HTML transform rules file: the shared format and version, then the rules in the order they run.</summary>
-internal sealed record HtmlTransformRuleFileContent( string Format, int Version, HtmlTransformRuleFileEntry?[] Rules );
-
 /// <summary>One HTML rule as a file holds it, with the kind that tells it from a text or a CSS rule.</summary>
 internal sealed record HtmlTransformRuleFileEntry( string Kind, string Id, string Name, bool Enabled, string Selector, HtmlElementOperationKind Operation, string Target, string Value,
-    TransformScopeKind Scope, string?[] Paths );
+    TransformScopeKind Scope, string?[] Paths ) : ITransformRuleFileEntry;
 
 /// <summary>
 /// Writes and reads portable HTML transform rules files in the versioned transform rules format, with every rule of the
@@ -80,7 +75,7 @@ public static class HtmlTransformRuleFile
     public static string Serialize( HtmlTransformRuleSet rules )
     {
         ArgumentNullException.ThrowIfNull( rules );
-        HtmlTransformRuleFileEntry[] entries = [ .. rules.Rules.Select( rule => rule.Operation is { } operation
+        var entries = rules.Rules.Select( rule => rule.Operation is { } operation
             ? new HtmlTransformRuleFileEntry( RuleKind,
                 rule.Id,
                 rule.Name,
@@ -91,23 +86,22 @@ public static class HtmlTransformRuleFile
                 operation.Value,
                 rule.Scope.Kind,
                 [ .. rule.Scope.Paths ] )
-            : throw new InvalidDataException( ErrorText.Format( PreparationText.HtmlRuleOperationNotValid, rule.Name ) ) ) ];
-        return JsonSerializer.Serialize( new HtmlTransformRuleFileContent( TransformRuleFile.FormatName, TransformRuleFile.CurrentVersion, entries ), TransformRuleFileJson.Default.HtmlTransformRuleFileContent );
+            : throw new InvalidDataException( ErrorText.Format( PreparationText.HtmlRuleOperationNotValid, rule.Name ) ) );
+        return TransformRuleFile.Serialize( entries, TransformRuleFileJson.Default.HtmlRules );
     }
 
     /// <summary>Reads a rules file as a whole: a malformed, oversized, foreign or newer file, or one with a rule of another kind or an unusable rule, is refused with the reason.</summary>
     /// <exception cref="InvalidDataException">The file is not a usable HTML transform rules file.</exception>
-    public static HtmlTransformRuleSet Parse( string json ) => TransformRuleFile.Read( json, RuleKind, root => new HtmlTransformRuleSet(
-        ( root.Deserialize( TransformRuleFileJson.Default.HtmlTransformRuleFileContent ) ?? throw new InvalidDataException( PreparationText.TheTransformRulesFileCannotBeRead ) ).Rules.Select( Rule ) ) );
+    public static HtmlTransformRuleSet Parse( string json ) =>
+        TransformRuleFile.Read( json, RuleKind, TransformRuleFileJson.Default.HtmlRules, Rule, rules => new HtmlTransformRuleSet( rules ) );
 
-    private static HtmlTransformRule Rule( HtmlTransformRuleFileEntry? entry )
+    private static HtmlTransformRule Rule( HtmlTransformRuleFileEntry entry, TransformScope scope )
     {
-        if ( entry is null || entry.Kind != RuleKind || !Enum.IsDefined( entry.Scope ) || entry.Paths.Any( path => path is null )
-            || new HtmlElementOperation( entry.Operation, entry.Target, entry.Value ) is not { } operation || !HtmlElementOperations.IsValid( operation ) )
+        var operation = new HtmlElementOperation( entry.Operation, entry.Target, entry.Value );
+        if ( !HtmlElementOperations.IsValid( operation ) )
         {
-            throw new InvalidDataException( PreparationText.TheTransformRulesFileCannotBeRead );
+            throw TransformRuleFile.Unreadable();
         }
-
-        return new( entry.Id, entry.Name, entry.Enabled, entry.Selector, operation, new( entry.Scope, [ .. entry.Paths.OfType<string>() ] ) );
+        return new( entry.Id, entry.Name, entry.Enabled, entry.Selector, operation, scope );
     }
 }
