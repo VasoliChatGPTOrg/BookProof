@@ -37,4 +37,113 @@ public sealed partial class ProjectSuite
         Assert.True( restored.SplitOf( BookSide.Revision, "a.xhtml" ) is null
             && restored.DocumentSplits.Count == 2, "Closing a split document did not end only its split" );
     }
+
+    // Issue #623 ("secondary view can choose Code/Split/Design independently", "Verify independent selection/scroll, … persistence"): the second view starts where the first one stands. From then on
+    // it has its own caret, place, choice and share of the pane, which stay when it moves below the first view and come back with the project. A choice that this version does not know is Code.
+    [ Fact( DisplayName = "The second view of a split starts where the first one stands and keeps its own caret, place, choice and size, also when it is moved and in the project" ) ]
+    public async Task SecondViewState()
+    {
+        var book = await ChapterBook( ( SplitChapter, "<p>One</p><p>Two</p><p>Three</p>" ) );
+        WorkspaceState workspace = new();
+        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
+        Show( pane, 5, 0 );
+        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        Assert.True( SplitOf( workspace ) is { View: EditorView.Code, Ratio: DocumentViewState.BalancedSplitRatio } split && Shows( split.Second, 5, 0 ) );
+
+        Show( SplitOf( workspace ).Second, 9, 2 );
+        Assert.True( Shows( pane, 5, 0 ), "The second view moved the first one" );
+        Assert.True( workspace.ShowSecondView( BookSide.Revision, SplitChapter, EditorView.Split ) && !workspace.ShowSecondView( BookSide.Revision, SplitChapter, EditorView.Split ) );
+        workspace.DivideSplit( BookSide.Revision, SplitChapter, .3 );
+        SplitOf( workspace ).Second.SplitRatio = .7;
+        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Down );
+        Check( workspace );
+        await WithReopenedProjectAsync( new()
+        {
+            After = book,
+            Workspace = workspace
+        },
+            loaded => Check( loaded.Workspace ),
+            TestContext.Current.CancellationToken );
+
+        workspace.DocumentSplits[ 0 ] = SplitOf( workspace ) with
+        {
+            View = ( EditorView ) 99,
+            Ratio = double.NaN
+        };
+        Assert.True( SplitOf( WorkspaceState.Restore( workspace, null, book, false ) ) is { View: EditorView.Code, Ratio: DocumentViewState.BalancedSplitRatio } );
+        return;
+
+        static void Check( WorkspaceState state ) =>
+            Assert.True( SplitOf( state ) is { Orientation: DocumentSplitOrientation.Down, View: EditorView.Split, Ratio: .3, Second.SplitRatio: .7 } moved && Shows( moved.Second, 9, 2 )
+                && Shows( state.ViewFor( BookSide.Revision, SplitChapter ), 5, 0 ), "The second view did not keep its own state" );
+    }
+
+    // Issue #623 ("drag floating window/tab back to strip redocks with focus, geometry and session preserved", "persistence"): a floating document starts where its pane stands, the pane goes on where
+    // the window was left, and the next window opens where the last one stood. A document that floats while another one does sends that one back to the pane.
+    [ Fact( DisplayName = "A floating document takes the caret and the place of the pane along and brings its own back, and the next window opens where the last one stood" ) ]
+    public async Task FloatingDocumentState()
+    {
+        const string other = "b.xhtml";
+        var book = await ChapterBook( ( SplitChapter, "<p>One</p><p>Two</p><p>Three</p>" ), ( other, "<p>B</p>" ) );
+        WorkspaceState workspace = new();
+        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
+        Show( pane, 5, 0 );
+        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        workspace.Float( BookSide.Revision, SplitChapter );
+        Assert.True( workspace.DocumentSplits.Count == 0 && workspace.FloatingDocument is { Path: SplitChapter, Bounds: null } opened && Shows( opened.View, 5, 0 ) );
+
+        Show( workspace.FloatingDocument!.View, 9, 2 );
+        workspace.FloatingDocument = workspace.FloatingDocument with
+        {
+            Bounds = new()
+            {
+                HasPosition = true,
+                X = 40,
+                Y = 60,
+                Width = 520,
+                Height = 360
+            }
+        };
+        Assert.True( Shows( pane, 5, 0 ), "The window moved the pane" );
+        await WithReopenedProjectAsync( new()
+        {
+            After = book,
+            Workspace = workspace
+        },
+            loaded =>
+        {
+            Assert.True( loaded.Workspace.FloatingDocument is { Path: SplitChapter } floating && Shows( floating.View, 9, 2 ) && Stood( floating.Bounds ) );
+            loaded.Workspace.Redock();
+            Assert.True( Stood( loaded.Workspace.FloatingDocumentBounds ) );
+        },
+            TestContext.Current.CancellationToken );
+
+        workspace.Float( BookSide.Revision, other );
+        Assert.True( Shows( pane, 9, 2 ) && workspace.FloatingDocument is { Path: other } next && Stood( next.Bounds ), "The document that floated until then did not return to the pane" );
+        workspace.Redock();
+        workspace.Redock();
+        Assert.True( workspace.FloatingDocument is null && Shows( pane, 9, 2 ) );
+        Assert.True( Stood( WorkspaceState.Restore( workspace, null, book, false ).FloatingDocumentBounds ) );
+        return;
+
+        static bool Stood( FloatingToolBounds? bounds ) => bounds is { HasPosition: true, X: 40, Y: 60, Width: 520, Height: 360 };
+    }
+
+    private const string SplitChapter = "a.xhtml";
+
+    private static DocumentSplitView SplitOf( WorkspaceState state ) => Assert.Single( state.DocumentSplits );
+
+    /// <summary>Puts the caret of a view at a source offset and a paragraph at its top.</summary>
+    private static void Show( DocumentViewState view, int caret, int paragraph )
+    {
+        view.SelectionStart = view.SelectionEnd = caret;
+        view.Reading = view.CodeReading = new( new( BookSide.Revision, SplitChapter )
+        {
+            BlockIndex = paragraph
+        } );
+    }
+
+    private static bool Shows( DocumentViewState view, int caret, int paragraph ) =>
+        view is { SelectionStart: var start, SelectionEnd: var end, Reading.Location.BlockIndex: { } read, CodeReading.Location.BlockIndex: { } code } && start == caret && end == caret &&
+        read == paragraph && code == paragraph;
 }

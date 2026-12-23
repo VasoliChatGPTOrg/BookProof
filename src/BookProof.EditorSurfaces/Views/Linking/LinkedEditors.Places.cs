@@ -1,12 +1,56 @@
 using Avalonia.Controls.Presenters;
 using Avalonia.VisualTree;
 using AvaloniaEdit.Rendering;
+using TextEditor = AvaloniaEdit.TextEditor;
 using TextViewPosition = AvaloniaEdit.TextViewPosition;
 
 namespace Vipl.BookProof.EditorSurfaces;
 
 public sealed partial class LinkedEditors
 {
+    /// <summary>A viewport is read slightly below its top edge, so a partly hidden first line is skipped.</summary>
+    private const double ReadingProbeFraction = .1;
+
+    /// <summary>Remembers the caret, the selection and the first line of a Code editor that is no view of the pane: the second view of a split or the one in a window (#623).</summary>
+    public void CapturePlace( SourceBuffer buffer, TextEditor editor, DocumentViewState view )
+    {
+        RememberSelection( buffer, editor, view );
+        view.CodeReading = CodeReading( buffer, editor, new( editor.HorizontalOffset, editor.VerticalOffset ) );
+        view.SourceHorizontalOffset = editor.HorizontalOffset;
+    }
+
+    /// <summary>Shows a remembered caret and selection in such an editor, and a place at its top.</summary>
+    public void RestorePlace( SourceBuffer buffer, TextEditor editor, DocumentViewState view, ReadingPosition? place )
+    {
+        RestoreCodeSelection( buffer, editor, view );
+        if ( place is not null )
+        {
+            BookPaneViews.ScrollNativeCode( editor, view.SourceHorizontalOffset, BookPaneViews.CodeLineTop( editor, ResolveSourceOffset( buffer, place.Location, 0 ), place.Fraction ) );
+        }
+    }
+
+    /// <summary>The source place at the corner of a Code viewport, given in the text of its editor, with the share of the line that is above it.</summary>
+    internal ReadingPosition CodeReading( SourceBuffer buffer, TextEditor editor, Point corner )
+    {
+        var text = editor.TextArea.TextView;
+        var height = Math.Max( 1, text.DefaultLineHeight );
+        var line = editor.Document.GetLineByNumber( Math.Clamp( ( int ) ( corner.Y / height ) + 1, 1, editor.Document.LineCount ) );
+        var raw = text.GetPosition( corner.WithY( corner.Y + height * ReadingProbeFraction ) ) is { } hit && hit.Line == line.LineNumber
+            ? editor.Document.GetOffset( hit.Line, hit.Column ) : line.Offset;
+        var place = SourceLocation( buffer, raw );
+        if ( place.BlockIndex is null && buffer.Error is null && Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is not null &&
+             SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( start => start >= raw && start <= line.EndOffset ) is { } opening )
+        {
+            place = SourceLocation( buffer, opening );
+        }
+
+        return new( place, corner.Y % height / height );
+    }
+
+    /// <summary>The paragraph of Design that holds a place, or none while an invalid draft has no elements.</summary>
+    public int? BlockOf( SourceBuffer buffer, DocumentLocation place ) =>
+        place.BlockIndex ?? ( buffer.Error is null ? SourceLocationModel( buffer ).BlockAtAnchor( place.ElementId, place.SourceOffset ) : null );
+
     /// <summary>Where Code or Design draws the first line of a source range: a control and the area in it. Null when no part of it is in sight.</summary>
     public ( Control Target, Rect Area )? PlaceOf( SourceBuffer buffer, int start, int end, bool code ) =>
         ( code ? CodePlace( buffer, start, end ) : DesignPlace( buffer, start, end ) ) is { } place && place.Target.GetTransformedBounds() is { } shown &&
