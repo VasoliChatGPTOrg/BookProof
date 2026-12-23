@@ -24,7 +24,8 @@ public interface IDockToolHost
 
     Task OpenComparisonAsync();
 
-    void ShowBottomTools();
+    /// <summary>Makes room for a tool that the reader asks for in a region.</summary>
+    void ShowTools( DockRegion region );
 
     void RegionsChanged();
 }
@@ -123,11 +124,12 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                     State.InspectorPinned = true;
                     break;
                 case DockRegion.Bottom:
-                    host.ShowBottomTools();
                     break;
                 default:
                     throw new UnreachableException();
             }
+
+            host.ShowTools( region );
         }
         UpdateDockRegions();
     }
@@ -163,7 +165,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                 break;
             case true when _dockBottomCollapsed:
                 _dockBottomCollapsed = false;
-                host.ShowBottomTools();
+                host.ShowTools( DockRegion.Bottom );
                 break;
         }
         foreach ( var id in Layout.PaneIds )
