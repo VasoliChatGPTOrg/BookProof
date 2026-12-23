@@ -47,7 +47,8 @@ public sealed partial class ShellChecks
         var all = ListedLanguages( languages );
         var alias = "Italiano, " + ControlsText.Format( ShellText.InterfaceLanguageAliasNote, "Italian", "Latina vulgaris" );
         Assert.StartsWith( "System (", all[ 0 ], StringComparison.Ordinal );
-        Assert.Equal( available.Select( locale => $"{locale.Name}, {locale.EnglishName}" ).Append( alias ).Order( StringComparer.Ordinal ), all.Skip( 1 ).Order( StringComparer.Ordinal ) );
+        Assert.Equal( available.Select( locale => $"{locale.Name}, {locale.EnglishName}" ).Append( alias ).Order( StringComparer.Ordinal ),
+            all.Skip( 1 ).Order( StringComparer.Ordinal ) );
         foreach ( var ( text, expected ) in new[]
         {
             ( "ЋИРИЛИЦА", "Српски (ћирилица), Serbian (Cyrillic)" ),
