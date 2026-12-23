@@ -106,10 +106,11 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
                 return AdjacentAsync( actions, direction, turning: true );
             case ScreenTurn.NotReading:
                 actions.Report( text( "ReadOpenDesignFirst" ) );
-                return Task.CompletedTask;
+                break;
             case ScreenTurn.Turned:
-            default:
-                return Task.CompletedTask;
+                break;
         }
+
+        return Task.CompletedTask;
     }
 }

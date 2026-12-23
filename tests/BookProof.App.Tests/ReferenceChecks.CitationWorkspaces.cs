@@ -51,15 +51,16 @@ public sealed partial class ReferenceChecks
             Assert.Equal( SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst, AddCitationRefusal( studio ) );
 
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", word, 0 );
-            var ( start, history ) = ( code.CaretOffset, studio.Session.HistoryCount );
+            var ( start, steps ) = ( code.CaretOffset, studio.Session.CaptureHistory( null ).UndoTransactions );
             code.Select( start, word.Length );
             Dispatcher.UIThread.RunJobs();
             var offered = AnswerCitation( studio, CitationPlacement.AtCaret );
             cite();
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
-            Assert.True( offered() is { SelectedText: word } && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == CitationInsertSource.Insert( start + word.Length, span )
-                && studio.Session.HistoryCount == history + 1 && ( view.SelectionStart, view.SelectionEnd ) == ( start, start + word.Length ),
-                $"{workspace} did not cite at the selection of the revision in one step: {studio.GlobalStatus.Text}" );
+            Assert.Equal( word, offered()?.SelectedText );
+            Assert.Equal( CitationInsertSource.Insert( start + word.Length, span ), studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
+            Assert.Equal( steps + 1, studio.Session.CaptureHistory( null ).UndoTransactions );
+            Assert.Equal( ( start, start + word.Length ), ( view.SelectionStart, view.SelectionEnd ) );
             Execute( studio, "undo" );
             Assert.True( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == CitationInsertSource && studio.Session.Project.Citations.Occurrences.IsEmpty, workspace );
         }
