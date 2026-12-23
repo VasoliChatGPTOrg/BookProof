@@ -39,6 +39,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Limits.** Some content is lost without a finding (`iframe`, `canvas`, parts of MathML, `epub:switch`), and the anchor of
   a cell in a table without a `tbody` names one. The page lists them; the correction belongs to the owner of the print code.
 - **Not verified.** Windows, macOS and a real printer.
+
 ## 2026-12-23 — Structure, Review and Publishing open for their purpose (#420)
 
 - **Assignment.** Runner Opus-3. The audit found the commands and panels of the three workspaces on main (#463, #464, #470, #600, #602).
