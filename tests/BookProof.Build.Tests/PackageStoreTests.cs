@@ -110,6 +110,9 @@ public sealed class PackageStoreTests : IDisposable
             await VerifyAsync( version );
         }
         await VerifyAsync( null, "-p:BookProofUsePrebuiltModules=false" );
+        return;
+
+        bool IsProducer( JsonElement item ) => item.GetProperty( "Identity" ).GetString() == _producer.Id;
 
         async Task VerifyAsync( string? version, params string[] options )
         {
@@ -119,7 +122,6 @@ public sealed class PackageStoreTests : IDisposable
             var items = document.RootElement.GetProperty( "Items" );
             var projects = items.GetProperty( "ProjectReference" ).EnumerateArray();
             var packages = items.GetProperty( "PackageReference" ).EnumerateArray();
-            bool IsProducer( JsonElement item ) => item.GetProperty( "Identity" ).GetString() == _producer.Id;
             if ( version is null )
             {
                 Assert.Equal( producer, Assert.Single( projects ).GetProperty( "FullPath" ).GetString() );

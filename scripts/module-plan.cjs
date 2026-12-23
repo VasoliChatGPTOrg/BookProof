@@ -138,11 +138,12 @@ function plan(registry, files) {
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 
-// #703. Catalog and opaque-reference evidence improve future cache eligibility. This does
+// #703, #675. Catalog and opaque-reference evidence plus syntax-only indexer cleanup. This does
 // not change any completed package, mandatory check or source fingerprint. An old receipt
 // without the reference set still falls back to fresh work. Match the reviewed files only.
 function policyInputs(files, policy) {
-  const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs', 'tools/BookProof.ModuleBuild/CompilerIndex.cs'];
+  const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs', 'tools/BookProof.ModuleBuild/CompilerIndex.cs',
+    'tools/BookProof.ModuleBuild/BindingSurface.cs'];
   if (!policy || Object.keys(policy).length !== paths.length || paths.some(path =>
     !policy[path] || files[path]?.[0] !== '100644' || files[path][1] !== policy[path].blob ||
     !/^[a-f0-9]{40}$/.test(policy[path].previous))) return files;
