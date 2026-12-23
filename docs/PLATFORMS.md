@@ -403,9 +403,10 @@ Consequences:
   interprets IL, which is the slowest start and steady state of the four and is why work that would leave the UI
   thread on the desktop holds the page. Android starts from precompiled ReadyToRun code where the profile covers it.
   No startup time has been measured on any head for this comparison.
-- **Reflection and trim warnings.** The browser uses full trimming and the trim, single-file and AOT
-  analyzers (TD-75). Partial trimming can also expose reflection defects in opted-in libraries on
-  mobile. Neither mobile head is covered by all those analyzers yet. No head uses Native AOT.
+- **Reflection and trim warnings.** The browser uses full trimming. The trim, single-file and AOT analyzers read the
+  code of every head (TD-75, #621): `build/Mobile.props` turns them on for Android and iOS, and `Directory.Build.targets`
+  demands them from every project of `net11.0` and `net11.0-browser`. Partial trimming on mobile can still expose
+  reflection defects in opted-in libraries. No head uses Native AOT.
 - **Changing a choice.** WebAssembly AOT, a fully trimmed Android or iOS build, and Native AOT on any head each need
   their own measured build and run before they replace the defaults above.
 

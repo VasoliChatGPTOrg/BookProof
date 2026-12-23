@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Globalization;
 using System.Security.Cryptography;
 using Avalonia.Automation;
 using Avalonia.Media;
+using Vipl.BookProof.Modules;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -68,6 +70,30 @@ public sealed partial class ShellChecks
         Pump( command );
         Assert.Null( studio.Successor );
         studio.CloseTestSession();
+    }
+
+    // #521: "English fallback remains available for unsupported/corrupt locales". The build refuses a partial catalog; should one
+    // reach a reader all the same, each missing entry shows its English text and no entry shows its key.
+    [ AvaloniaFact( DisplayName = "A partial catalog falls back to English entry by entry and never shows a key" ) ]
+    public void PartialCatalogFallsBackPerEntry()
+    {
+        var partial = CultureInfo.GetCultureInfo( PseudoLanguage.Partial );
+        var catalogs = FullStudioModules.Modules.OfType<ILocalizedModule>().Select( module => module.Texts ).Append( UiText.Resources ).Append( ControlsText.Resources );
+        foreach ( var catalog in catalogs )
+        {
+            var translated = catalog.GetResourceSet( partial, true, false )!;
+            var ( kept, fallbacks ) = ( 0, 0 );
+            foreach ( DictionaryEntry entry in catalog.GetResourceSet( CultureInfo.InvariantCulture, true, false )! )
+            {
+                var ( key, english ) = ( ( string ) entry.Key, ( string ) entry.Value! );
+                var own = translated.GetString( key );
+                Assert.Equal( own ?? english, catalog.GetString( key, partial ) );
+                kept += own is null ? 0 : 1;
+                fallbacks += own is null ? 1 : 0;
+            }
+            Assert.True( kept > 0 && fallbacks >= kept - 1, $"{catalog.BaseName}: {kept} of its own, {fallbacks} from English" );
+        }
+        Assert.DoesNotContain( InterfaceLanguageSetting.Available, locale => locale.Catalog == PseudoLanguage.Partial );
     }
 
     // #521: "Mirror layout where semantically appropriate; do not blindly mirror document content ... or editing panes", and

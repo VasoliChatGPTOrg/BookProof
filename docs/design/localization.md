@@ -217,6 +217,8 @@ other scripts. A batch that brings such a script to the browser has to bundle a 
 
 ## Adding an interface language (#521)
 
+The [translation guide](translation-guide.md) has the rules for the text itself.
+
     dotnet run --project tools/BookProof.Catalogs -c Release -- status                what every language has and lacks
     dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list
     dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into the catalogs
