@@ -22,10 +22,10 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
     public const string Export = "export";
     public const string Readiness = "publication-readiness";
 
-    private const string OpenProject = "open-project";
-    private const string Original = "open-original";
-    private const string Revision = "open-revision";
-    private const string Pdf = "open-pdf";
+    internal const string OpenProject = "open-project";
+    internal const string Original = "open-original";
+    internal const string Revision = "open-revision";
+    internal const string Pdf = "open-pdf";
     private const string RemoveOriginal = "remove-original-source";
     private const string RemoveRevision = "remove-revision-source";
     private const string ShowBlock = "show-blocking-error";

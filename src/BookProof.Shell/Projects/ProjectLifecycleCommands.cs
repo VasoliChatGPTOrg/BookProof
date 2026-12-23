@@ -14,11 +14,11 @@ public sealed record ProjectLifecycleActions( Func<ReviewProject, Task> Present,
 /// <summary>Project menu operations bind each asynchronous choice to the session that opened it.</summary>
 public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func<string?> path, Func<EditingSession, bool> canReplace, Func<Task<bool>> confirm )
 {
-    private const string Create = "new-project";
-    private const string Close = "close-project";
-    private const string SaveAs = "save-project-as";
-    private const string Revert = "revert-project";
-    private const string Properties = "project-properties";
+    internal const string Create = "new-project";
+    internal const string Close = "close-project";
+    internal const string SaveAs = "save-project-as";
+    internal const string Revert = "revert-project";
+    internal const string Properties = "project-properties";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
         ( Create, nameof( ShellText.NewProject ), "plus" ),
