@@ -55,7 +55,8 @@ public sealed partial class ShellSuite
         window.Close();
     }
 
-    // #581 (TD-28), moved from StudioWindow. A floating tool keeps its plain keys; a source shortcut acts on the editor that has it.
+    // #581 (TD-28), moved from StudioWindow. A floating tool keeps its plain keys; a source shortcut acts on the editor that has it. #63: beside a comparison the
+    // window of a document leaves the key to its editor.
     [ AvaloniaFact( DisplayName = "Floating tools pass on command shortcuts and a source editor becomes active before its shortcut runs" ) ]
     public void RoutesToolAndSourceShortcuts()
     {
@@ -88,13 +89,23 @@ public sealed partial class ShellSuite
         Assert.True( save.Handled );
 
         TextBox editor = new();
-        using ( shortcuts.AttachSource( editor, () => started.Add( "activate" ) ) )
+        var entered = true;
+        using ( shortcuts.AttachSource( editor, Enter ) )
         {
             Assert.True( Press( editor, Key.F12 ) );
             Assert.False( Press( editor, Key.F6 ) );
+            entered = false;
+            Assert.False( Press( editor, Key.F12 ) );
         }
         Press( editor, Key.F12 );
-        Assert.Equal( [ "save", "activate", "declaration" ], started );
+        Assert.Equal( [ "save", "enter", "declaration", "enter" ], started );
+        return;
+
+        bool Enter()
+        {
+            started.Add( "enter" );
+            return entered;
+        }
     }
 
     private static CommandRouter ShortcutRouter() => new( () => null,

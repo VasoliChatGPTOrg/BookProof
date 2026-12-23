@@ -103,7 +103,7 @@ public sealed class FindPanel : ToolPanel
             ContextMenu = menu,
             Classes = { StudioClasses.FindOptions }
         } );
-        _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
+        _optionsButton.Click += ( _, _ ) => OpenMenu( menu, _optionsButton );
         Describe( _optionsButton, NavigationText.FindOptions, ControlsText.Format( NavigationText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
         _previous = icon( FindCommands.Previous, NavigationText.PreviousResult, "previous" );
         _next = icon( FindCommands.Next, NavigationText.NextResult, "next" );
