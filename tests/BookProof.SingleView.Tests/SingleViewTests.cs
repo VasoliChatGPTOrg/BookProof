@@ -69,6 +69,15 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "The demo opens with its scan, whose text layer the single view reads" ) ]
     public void DemoScan() => _suite.DemoScan();
 
+    // Issue #575, acceptance 1 and 2: the packaged mobile application opens the demo, edits, exports and opens an EPUB, and opens a scan. The
+    // emulator and simulator jobs run this same workflow, so a defect of the shared code fails here first.
+    [ AvaloniaFact( DisplayName = "The packaged workflow edits the demo, exports it, opens the export and a scan, and reports each step" ) ]
+    public void PackagedWorkflow() => _suite.PackagedWorkflow();
+
+    // Issue #575 (coordination on #675, comment 8000429486): only the explicit argument starts the workflow, and a failed step gives its reason.
+    [ AvaloniaFact( DisplayName = "An ordinary start runs no packaged workflow, and a step that fails is reported with its reason" ) ]
+    public void PackagedWorkflowFailure() => _suite.PackagedWorkflowFailure();
+
     // Issue #572, criterion 1: replacing a scan while the project has unsaved changes asks through a confirmation
     // dialog that names itself in its constructor. The single-view window joined the view, and was styled, before that
     // constructor ran, so Avalonia refused the name and the browser reported an unexpected error instead of asking.
