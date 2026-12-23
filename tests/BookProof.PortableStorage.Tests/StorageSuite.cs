@@ -20,25 +20,24 @@ public sealed class StorageSuite
     }
 
     // #513. The size limits of f19c93bd are checked against the length that an archive declares. They hold only if exactly that many bytes are read.
-    [ Theory( DisplayName = "Content is read only when it is as long as its container declares" ) ]
-    [ InlineData( 4, 4, true ) ]
-    [ InlineData( 0, 0, true ) ]
-    [ InlineData( 5, 4, false ) ]
-    [ InlineData( 3, 4, false ) ]
-    [ InlineData( 1, 0, false ) ]
-    public async Task DeclaredLength( int real, int declared, bool accepted )
+    [ Theory( DisplayName = "Content that is as long as its container declares is read whole" ) ]
+    [ InlineData( 0 ) ]
+    [ InlineData( 4 ) ]
+    public async Task DeclaredLength( int length )
     {
-        var token = TestContext.Current.CancellationToken;
-        byte[] content = [ .. Enumerable.Range( 1, real ).Select( value => ( byte ) value ) ];
-        using var stream = new MemoryStream( content );
-        var reading = DeclaredContent.ReadAsync( stream, declared, "a.css", token );
-        if ( accepted )
-        {
-            Assert.Equal( content, await reading );
-            return;
-        }
+        var content = Enumerable.Range( 1, length ).Select( value => ( byte ) value ).ToArray();
+        Assert.Equal( content, await DeclaredContent.ReadAsync( new MemoryStream( content ), length, "a.css", TestContext.Current.CancellationToken ) );
+    }
 
-        Assert.Equal( ErrorText.Format( StorageErrors.ArchiveEntryLengthDiffers, "a.css" ), ( await Assert.ThrowsAsync<InvalidDataException>( () => reading ) ).Message );
-        Assert.True( stream.Position <= declared + 1, "The content was read past its declared end" );
+    [ Theory( DisplayName = "Content that is longer or shorter than its container declares is refused by name and not read past its declared end" ) ]
+    [ InlineData( 1, 0 ) ]
+    [ InlineData( 5, 4 ) ]
+    [ InlineData( 3, 4 ) ]
+    public async Task OtherLength( int length, int declared )
+    {
+        using var stream = new MemoryStream( new byte[ length ] );
+        var refusal = await Assert.ThrowsAsync<InvalidDataException>( () => DeclaredContent.ReadAsync( stream, declared, "a.css", TestContext.Current.CancellationToken ) );
+        Assert.Equal( ErrorText.Format( StorageErrors.ArchiveEntryLengthDiffers, "a.css" ), refusal.Message );
+        Assert.True( stream.Position <= declared + 1 );
     }
 }
