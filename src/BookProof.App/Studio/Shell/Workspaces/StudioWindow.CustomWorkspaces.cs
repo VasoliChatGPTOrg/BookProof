@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             return null;
         var title = CommandTitle( id );
         var icon = StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Icon ?? "document";
-        return RibbonRenderer.CreateRibbonControl( new RibbonButton( id, title, icon, placement.Size ) );
+        return Buttons.Keep( () => RibbonRenderer.CreateRibbonControl( new RibbonButton( id, title, icon, placement.Size ) ) );
     }
 
     private ImmutableArray<CustomWorkspace> KeptWorkspaces() => _runtime.CustomWorkspaces.Read();
