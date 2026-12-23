@@ -421,6 +421,9 @@
       "required": [
         "AddADocumentAfterTheSelection",
         "FindReferencesToTheSelectedFile",
+        "MergeTheSelectedDocumentWithTheNext",
+        "MoveTheSelectedBlocksToTheNextDocument",
+        "MoveTheSelectedBlocksToThePreviousDocument",
         "MoveTheSelectedDocumentEarlier",
         "MoveTheSelectedDocumentLater",
         "OpenAnEPUBRevisionToChangeItsFiles",

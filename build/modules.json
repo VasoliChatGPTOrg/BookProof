@@ -828,8 +828,8 @@
         "lib/net11.0/sr-Latn/BookProof.EpubStructure.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.EpubStructure.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.WorkspaceModel"],
-      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI", "BookProof.Module.WorkspaceModel"],
+      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.View.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.EpubStructure.Tests/BookProof.EpubStructure.Tests.csproj",

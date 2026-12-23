@@ -3,7 +3,7 @@ using Vipl.BookProof.EpubNavigation;
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Applies the edited package and navigation forms to the session from which they were opened.</summary>
-public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwner> host, PackageCommands package )
+public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwner> host, PackageCommands package ) : IStructureEditor
 {
     private EditingSession Session => host.Session;
 

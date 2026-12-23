@@ -2,14 +2,35 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private EpubStructureEditor<Window> StructureEditor => field ??= new( new StructureHost( this ), new PackageCommands( () => Session, UiText.Lookup ) );
+    private StructureHost StructureWork => field ??= new( this );
+
+    private EpubStructureEditor<Window> StructureEditor => field ??= new( StructureWork, new PackageCommands( () => Session, UiText.Lookup ) );
+
+    private StructurePanel BookNodes => field ??= _owned.Add( new StructurePanel( StructureWork, StructureEditor, _names ) );
 
     private void RegisterMetadataCommands() => StructureEditor.RegisterPackage( _commandRouter );
 
-    private void RegisterContentsCommands() => StructureEditor.RegisterContents( _commandRouter );
-
-    private sealed class StructureHost( StudioWindow window ) : FeatureHost( window ), IEpubStructureHost<Window>
+    private void RegisterContentsCommands()
     {
+        StructureEditor.RegisterContents( _commandRouter, () => FocusToolAsync( EpubStructureModule.StructurePane ) );
+        SessionViews.Add( ResetBookNodes );
+    }
+
+    private void ResetBookNodes() => BookNodes.Reset();
+
+    private sealed class StructureHost( StudioWindow window ) : FeatureHost( window ), IEpubStructureHost<Window>, IStructurePaneHost
+    {
+        /// <summary>The caret is known in a readable document only. Of any other text the pane follows the file.</summary>
+        public StructurePlace? Caret
+        {
+            get
+            {
+                if ( Session.ActiveBuffer is not { Side: BookSide.Revision } buffer )
+                    return null;
+                return new( buffer.Path, buffer.Draft, ContentEdits.Unavailable( false, UiText.Lookup ) is null ? Selections.Peek().Range.Active : 0 );
+            }
+        }
+
         public EpubStructureSession? Files => Window.StructureSession;
 
         public Window Owner => Window;
@@ -17,8 +38,6 @@ public sealed partial class StudioWindow
         public IEpubStructureDialogs<Window> Dialogs => Window.Dialogs;
 
         public string BookTitle => UiText.Book;
-
-        public string? SelectedFile() => Window.SelectedRevisionFile();
 
         public void SelectDocument( string path ) => Window.ActiveDocument.SelectForRebuild( BookSide.Revision, path );
 

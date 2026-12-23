@@ -80,15 +80,37 @@ public sealed partial class StudioWindow
 
     private void ToggleEditorMaximized() => Arrangement.ToggleEditorMaximized();
 
-    private void EnsureBottomToolSpace( string pane, string minimumHeight )
-    {
-        if ( ToolDock is not null && ( ToolDock.IsFloating( pane ) || ToolDock.RegionFor( pane ) != DockRegion.Bottom ) )
-            return;
+    private bool DockedBelowText( string pane ) => ToolDock is not { } dock || !dock.IsFloating( pane ) && dock.RegionFor( pane ) == DockRegion.Bottom;
 
-        var height = StudioLayout.Number( minimumHeight, this );
-        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ DocumentToolRow ].Height.Value < height )
+    private void EnsureBottomToolSpace( string pane, string minimumHeight ) => EnsureBottomToolSpace( pane, StudioLayout.Number( minimumHeight, this ) );
+
+    private void EnsureBottomToolSpace( string pane, double height )
+    {
+        if ( DockedBelowText( pane ) && DocumentHost.Content is Grid document && document.RowDefinitions[ DocumentToolRow ].Height.Value < height )
         {
             document.RowDefinitions[ DocumentToolRow ].Height = new( height );
+        }
+    }
+
+    /// <summary>Gives the pane of a module the height that it asks for, as far as the text keeps half of the room on a small screen.</summary>
+    private void EnsureModulePaneSpace( string pane )
+    {
+        if ( _runtime.Panels.MinimumHeight( pane ) is { } height )
+        {
+            EnsureBottomToolSpace( pane, Math.Min( StudioLayout.Number( height, this ), DocumentHost.Bounds.Height / 2 ) );
+        }
+    }
+
+    /// <summary>
+    /// Offers the panes that the workspace opens with. The region below the text is closed in most default layouts, so it opens for a pane that
+    /// belongs there, with the height that the pane needs.
+    /// </summary>
+    private void OpenWorkspacePanes()
+    {
+        foreach ( var pane in ToolsDocking.Offer( ActiveWorkspace.Panes ).Where( DockedBelowText ) )
+        {
+            ShowTools( DockRegion.Bottom );
+            EnsureModulePaneSpace( pane );
         }
     }
 
@@ -100,7 +122,7 @@ public sealed partial class StudioWindow
         PrepareLayoutChange,
         () => Arrangement.Capture(),
         ( kind, preset ) => Arrangement.ApplyAsync( kind, preset ),
-        () => ToolsDocking.Offer( ActiveWorkspace.Panes ),
+        OpenWorkspacePanes,
         LayoutTitle,
         UiText.Lookup );
 

@@ -42,6 +42,9 @@
   <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
     <value>Mogu da se zamene samo PNG, JPEG, GIF i WebP slike i TrueType, OpenType, WOFF i WOFF2 fontovi; {0} je {1}.</value>
   </data>
+  <data name="StructureElementMissing" xml:space="preserve">
+    <value>Datoteka {0} nema element sa ID-om „{1}“.</value>
+  </data>
   <data name="StructureFileMissing" xml:space="preserve">
     <value>Datoteka {0} nije u knjizi.</value>
   </data>

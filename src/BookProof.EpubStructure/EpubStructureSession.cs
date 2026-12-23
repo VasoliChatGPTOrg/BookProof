@@ -56,6 +56,8 @@ public sealed class EpubStructureSession : ISessionParticipant<EditingSession>
             case EpubFileAction.MoveDown:
                 await session.MoveInSpineAsync( path!, action == EpubFileAction.MoveUp ? - 1 : 1 );
                 break;
+            case EpubFileAction.MergeNext:
+                return new( path!, ( await session.MergeWithNextAsync( path! ) ).From.Path );
             default:
                 throw new ArgumentOutOfRangeException( nameof( action ) );
         }
