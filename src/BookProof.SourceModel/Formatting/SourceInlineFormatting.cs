@@ -48,13 +48,9 @@ public static class SourceInlineFormatting
             ( result, format ) => Change( result.Text, result.Anchor, result.Active, format, true, ct ) );
 
     /// <summary>
-    /// Gives the selected text one class. A span whose whole text the selection covers takes the class in place of the classes
-    /// <paramref name="replaces"/> accepts; any other selected text is wrapped in a new span with the class, inside its marks.
+    /// Gives the selected text classes. A span whose whole text the selection covers has its classes rewritten by
+    /// <paramref name="rewrite"/>; any other selected text is wrapped in a new span with <paramref name="classes"/>, inside its marks.
     /// </summary>
-    public static SourceStructureResult ApplyClass( string source, int anchor, int active, string className, Func<string, bool> replaces, CancellationToken ct = default )
-        => ApplyClasses( source, anchor, active, [ className ], classes => classes
-            .Where( token => token != className && !replaces( token ) ).Append( className ).ToArray(), ct );
-
     public static SourceStructureResult ApplyClasses( string source, int anchor, int active, IReadOnlyList<string> classes,
         Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, CancellationToken ct )
     {
