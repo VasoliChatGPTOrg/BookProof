@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Vipl.BookProof.WorkspaceModel.Localization;
 
 namespace Vipl.BookProof.WorkspaceModel;
@@ -16,13 +17,17 @@ public enum AnnotationMargin
 
 /// <summary>
 /// A reader's mark on a source range of one book resource. It belongs to the project, never to the book's markup: Excerpt is the
-/// marked text used to find the range again after edits, as for bookmarks.
+/// marked source used to find the range again after edits, as for bookmarks.
 /// </summary>
 public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string Color, BookSide Side, string Path, int Offset, int Length, string Excerpt, string? Note )
     : ISourceMark<ReadingAnnotation>
 {
     /// <summary>The name of the book the annotation was made in; it is shown only while that book is open.</summary>
     public string? Book { get; init; }
+
+    /// <summary>The marked text as the page shows it, without the markup between its characters.</summary>
+    [ JsonIgnore ]
+    public string Text => SourceText.Visible( Excerpt, 0, Excerpt.Length );
 
     public ReadingAnnotation At( string path, int offset, int length, string excerpt ) => this with
     {
@@ -90,7 +95,7 @@ public static class ReadingAnnotations
     public static bool Matches( ReadingAnnotation annotation, string? filter ) => string.IsNullOrWhiteSpace( filter ) ||
         new[]
         {
-            annotation.Excerpt, annotation.Note ?? "", annotation.Path, annotation.Color
+            annotation.Text, annotation.Note ?? "", annotation.Path, annotation.Color
         }.Any( text => text.Contains( filter.Trim(), StringComparison.CurrentCultureIgnoreCase ) );
 
     /// <summary>The annotations with one of them replaced by <paramref name="change"/>; the list is unchanged when it is gone.</summary>

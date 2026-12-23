@@ -149,6 +149,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
     public void TypingInCode( string name, int width, int height, int keyboard ) => _suite.TypingInCode( name, width, height, keyboard );
 
+    // Issue #440 ("click/tap word"; "anchored popup keyboard/touch") on tablets and phones, with the targets and the report of #573, criteria 1 and 4.
+    [ AvaloniaTheory( DisplayName = "A tap looks a word up in a popup that stays above the keyboard" ) ]
+    [ InlineData( "phone-portrait", 390, 844, 336 ) ]
+    [ InlineData( "phone-landscape", 844, 390, 190 ) ]
+    [ InlineData( "tablet-landscape", 1280, 800, 400 ) ]
+    public void WordByTouch( string name, int width, int height, int keyboard ) => _suite.WordByTouch( name, width, height, keyboard );
+
     // Issue #573, criterion 3: a tool or the ribbon that has the focus stays, or a person could not see what they type into it.
     [ AvaloniaFact( DisplayName = "The tool that takes the typing keeps its height above the keyboard" ) ]
     public void TypingInTools() => _suite.TypingInTools();

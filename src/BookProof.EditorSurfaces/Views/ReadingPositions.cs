@@ -24,6 +24,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             CaptureWorkspaceReading();
         }
 
+        var typing = !host.ClicksRead || Views.Blocks.Any( block => block.Value is EditableDesignParagraph { Editor.IsKeyboardFocusWithin: true } );
         try
         {
             using ( host.Restoring.Enter() )
@@ -32,7 +33,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
                 {
                     rebuild();
                 }
-                RestoreWorkspaceReading();
+                Restore( typing );
             }
         }
         finally
@@ -284,27 +285,33 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var block ) ? ( index, block ) : null;
     }
 
-    public void RestoreWorkspaceReading()
+    public void RestoreWorkspaceReading() => Restore( typing: true );
+
+    private void RestoreViewports( BookSide side )
+    {
+        if ( Session.BookFor( side ) is not { } book || State.ResourceFor( side, book ) is not { } active )
+            return;
+        var independent = Linked.HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
+        Linked.RestoreCodeViewport( side, DocumentViewport.Restore( State, side, book, active, EditorView.Code, independent ) );
+        var design = DocumentViewport.Restore( State, side, book, active, EditorView.Design, independent );
+        if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
+        {
+            design = State.ViewFor( side, design.Location.Path ).DesignReading;
+        }
+
+        Linked.RestoreDesignViewport( side, design );
+    }
+
+    /// <param name="typing">Whether a paragraph that gets the focus back opens for typing.</param>
+    private void Restore( bool typing )
     {
         host.UpdateLayout();
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
-            var book = Session.BookFor( side );
-            if ( book is null )
-                continue;
-            var active = State.ResourceFor( side, book );
-            if ( active is null )
-                continue;
-            var independent = Linked.HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
-            Linked.RestoreCodeViewport( side, DocumentViewport.Restore( State, side, book, active, EditorView.Code, independent ) );
-            var design = DocumentViewport.Restore( State, side, book, active, EditorView.Design, independent );
-            if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
-            {
-                design = State.ViewFor( side, design.Location.Path ).DesignReading;
-            }
-
-            Linked.RestoreDesignViewport( side, design );
+            RestoreViewports( side );
         }
+
+        SelectableTextBlock? read = null;
         foreach ( var ( key, target ) in Views.Blocks )
         {
             var selection = State.ViewFor( key.Side, key.Path ).Selection;
@@ -317,10 +324,22 @@ public sealed class ReadingPositions( IReadingPositionHost host )
                 continue;
             DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
             var designFocused = State.Editor == EditorView.Design || State.Editor == EditorView.Split && State.ViewFor( key.Side, key.Path ).ActiveSubview == EditorView.Design;
-            if ( FocusDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is EditableDesignParagraph cell )
+            if ( !FocusDocument || State.ActiveSide != key.Side || State.ActivePath != key.Path || !designFocused || target is not EditableDesignParagraph cell )
+                continue;
+            if ( typing )
             {
                 cell.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset, selection.Anchor.SourceOffset, selection.Active.SourceOffset );
             }
+            else
+            {
+                read = display;
+            }
+        }
+        if ( read is not null )
+        {
+            // The focus scrolls its paragraph into sight, and the reader may have read on since the click.
+            read.Focus();
+            RestoreViewports( State.ActiveSide );
         }
         if ( FocusDocument && State.ActivePath is { } selected && ( State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, selected ).ActiveSubview == EditorView.Code ) && Views[ State.ActiveSide ].Editors.TryGetValue( selected, out var activeCode ) )
         {

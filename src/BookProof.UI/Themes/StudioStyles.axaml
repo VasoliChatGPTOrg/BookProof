@@ -434,6 +434,11 @@
   <Style Selector="Window.studio ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
+  <Style Selector="FlyoutPresenter.studio-anchored-view">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
   <Style Selector="Window.studio Button.studio-outline">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

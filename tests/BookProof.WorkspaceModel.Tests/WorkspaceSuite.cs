@@ -1,3 +1,4 @@
+using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.WorkspaceModel.Tests;
@@ -75,5 +76,19 @@ public sealed class WorkspaceSuite
             && !WorkspaceCatalog.Restorable( styleLayout, new() ),
             "A workspace state was restorable in the wrong work mode or without a preset" );
         Assert.True( WorkspaceCatalog.Ribbon( styleLayout, styles.RibbonTab ) == StudioRibbonTab.Styles, "A ribbon the workspace does not offer was selected" );
+    }
+
+    // #438 ("selected text", "search") with #440 ("mark or note selection"): a word can have markup inside. The reader sees and searches its text, and its range is
+    // found again by its source, which a project saved before holds the same way.
+    [ Fact( DisplayName = "An annotation shows and finds its text without the markup between its characters" ) ]
+    public void AnnotationText()
+    {
+        const string source = "<p>It was <em>wo</em>rdless &amp; high.</p>";
+        const string marked = "wo</em>rdless &amp; high";
+        var start = source.IndexOf( marked, StringComparison.Ordinal );
+        var mark = ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", BookSide.Revision, "a.xhtml", source, start, start + marked.Length, null, null );
+        Assert.Equal( ( marked, "wordless & high" ), ( mark.Excerpt, mark.Text ) );
+        Assert.True( ReadingAnnotations.Matches( mark, "WORDLESS &" ) && !ReadingAnnotations.Matches( mark, "</em>" ) );
+        Assert.Equal( start, ReadingAnnotations.Resolve( mark, source ).Offset );
     }
 }

@@ -132,32 +132,17 @@ public sealed class EditableDesignParagraph : Grid
         Children.Add( editor );
         ToolTip.SetTip( this, DocumentSurfacesText.EditDesignParagraphHelp );
         AutomationProperties.SetHelpText( display, DocumentSurfacesText.EditDesignParagraphHelp );
-        ( IPointer Pointer, int Offset )? click = null;
         HoldingRoutedEventArgs? hold = null;
-        display.AddHandler( PointerPressedEvent, RememberPress, RoutingStrategies.Tunnel, true );
-        display.AddHandler( PointerReleasedEvent, EditAtPointer, RoutingStrategies.Bubble, true );
+        DesignTextClick.Attach( display, canEdit, EditAt );
         display.AddHandler( KeyDownEvent, EditSelection, RoutingStrategies.Tunnel, true );
         Holding += EditHeldWord;
         return;
 
-        void RememberPress( object? sender, PointerPressedEventArgs args )
+        bool EditAt( Point point )
         {
-            click = args.KeyModifiers == KeyModifiers.None && args.GetCurrentPoint( display ).Properties.IsLeftButtonPressed && canEdit()
-                ? ( args.Pointer, DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) ) ) : null;
-        }
-
-        void EditAtPointer( object? sender, PointerReleasedEventArgs args )
-        {
-            var press = click;
-            click = null;
-            if ( args.Handled || press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
-                args.KeyModifiers != KeyModifiers.None || args.Pointer.Type == PointerType.Mouse && display.SelectionStart != display.SelectionEnd || !canEdit() )
-                return;
-            var offset = DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) );
-            if ( start.Offset != offset )
-                return;
+            var offset = DesignTextSelection.EditorOffsetAt( display, point );
             OpenAtOffsets( offset, offset );
-            args.Handled = true;
+            return true;
         }
 
         // The display selects a word that a finger holds. When the finger leaves, the paragraph opens, and its text box takes the same gesture, for which it
@@ -166,8 +151,7 @@ public sealed class EditableDesignParagraph : Grid
         {
             if ( args.HoldingState == HoldingState.Started )
             {
-                hold = click is not null && canEdit() ? args : null;
-                click = null;
+                hold = display.IsVisible && canEdit() ? args : null;
                 args.Handled |= hold is not null;
                 return;
             }

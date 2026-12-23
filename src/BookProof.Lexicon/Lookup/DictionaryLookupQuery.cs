@@ -16,7 +16,10 @@ public sealed class DictionaryLookupQuery( string? word, string? language )
     /// <summary>Present every matching article in match order, including the origin and any failures.</summary>
     public ( string Status, ImmutableArray<string> Articles ) LookUp( LexicalDictionaries dictionaries, Func<string, string?> otherSerbianScript )
     {
-        var result = LexicalLookup.Find( dictionaries.Available, Word, Language, otherSerbianScript );
+        var result = Find( dictionaries, otherSerbianScript );
         return ( DictionaryLookupText.Status( result ), [ .. result.Matches.Select( DictionaryLookupText.Row ) ] );
     }
+
+    public LexicalLookupResult Find( LexicalDictionaries dictionaries, Func<string, string?> otherSerbianScript ) =>
+        LexicalLookup.Find( dictionaries.Available, Word, Language, otherSerbianScript );
 }

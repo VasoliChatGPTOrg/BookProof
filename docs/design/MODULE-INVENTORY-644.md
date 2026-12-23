@@ -456,7 +456,7 @@ How to read the table:
 | `pdf` | `Studio/Pdf/*`, `Pdf/*` (rasterizer, page cache, text reader), PDF panels | PDF (14), anchors, verification | Compare (three-way); PDF pane in Print and References tools | `PdfRasterizer`, `PdfPageCache`, `LivePdfScan`; persists scan bytes, page mapping, regions, verifications and the PDF viewport | Review (PdfVerification), Navigation (PdfTextAlignment) | PDFium and PDFtoImage (desktop, browser, Android and iOS packages), SkiaSharp |
 | `print` | `Studio/Print/*` (output, preview, settings), `Ribbon/Print/*`, `Print/*`, `Commands/Print`, print panels, `PrintProfileStore` | 103 print ribbon commands (profile, paper, fonts, flow, matter, output) | Print (PageLayout, Typesetting, BookMatter, PrintOutput) | `PrintEngine` (desktop) or stub (single view); persists `PrintProfile` and preview weights; user presets | Print (55 files, 62.5k tokens) | BookProof.Print + PeachPDF, installed fonts; desktop only |
 | `references` | `Studio/References/*`, citation, reference-import and Zotero partials in `Studio/Structure`, `References/*`, `Dialogs/References`, `Dialogs/Coordinates`, `Startup/Credentials` | RibbonReferences (18): citations, bibliography, Zotero, coordinates, locators, edition comparison | References; References tab in 5 workspaces | `ReferenceProviders`, Zotero local and web connections, credential stores; persists `Citations` and the `references.json` entry | References (62 files, 74.7k tokens: CSL, import, providers, coordinates) | HTTP to local and web Zotero, OS credential stores; desktop-only commands |
-| `lexicon` | `Lexicon/*`, `Editing/Proofing/StudioWindow.DictionaryLookup.cs` | `dictionary-lookup` | Edit and Reading (context command) | `LexicalDictionaryLibrary` (StarDict) | Lexicon | StarDict file import; opens an online look-up address |
+| `lexicon` | `BookProof.Lexicon/*` | `dictionary-lookup`, `dictionary-popup`, `dictionary-on-click`, `dictionary-language:<language>` | Edit and Reading (context command), the Dictionary group of the Reading page | `LexicalDictionaryLibrary` (StarDict), `DictionaryReading` (language and click choice) | Lexicon | StarDict file import; opens an online look-up address when the reader asks |
 | `formatting` | `Documents/Formatting/*`, styles, fonts, paragraph commands, `Editing/Formatting/*`, inline formatting, typography, design gallery, book colors, style and typography dialogs | Font (9), Styles (7), Design (6), Edit (6), Typography (5) | Edit, Styles (Home, Styles and Design tabs) | `DraftStyleOptimizer`, style optimization (background), style galleries; persists `TypographyCorrections` | Editing (Styles, Optimization, DirectFormatting), Source/Typography | none |
 | `richcontent` | Table, image, link, list and footnote editing, page markers, notes panel and navigation; anchor, note, table, image and page dialogs | Insert (8), Paragraph (4), Edit (4), Footnote, Image, Table (12 from a table) | Edit (Insert, Table, Image, Footnote and Link tabs) | — | Source/Structure (tables, notes, pages), Markup | Clipboard tables |
 | `structure` | `Studio/Structure/*` (attributes, contents, CSS cascade, DOM, files, metadata, resources), book contents, explorer, publication-structure dialogs | EPUB (14) | Structure (Epub tab, offered in 7 workspaces) | — | Editing (Contents, Metadata, Files, Resources, Attributes) | none |
@@ -735,7 +735,7 @@ never breaks the UI).
 | **Edit workspace and source editor** (new) | `surfaces`: Code editor, design input, clipboard, content editing | MOD-11 #654 | Surfaces | — | Editable capability for EPUB and XHTML documents, the Edit workspace | AvaloniaEdit | Full |
 | **Reading and annotations** | `reading` | MOD-12 #655 | Surfaces | Lexicon, Navigation | Reader, reading positions, bookmarks, annotations, ink | none | Full, Reading |
 | **Navigation and search providers** | `navigation` | MOD-40 #684 (integration via MOD-11) | Surfaces | Edit (replace), PDF (text provider) | Find providers, navigation map, position status; Search Everywhere stays in the shell | none | Full, Reading |
-| **Lexicon** | `lexicon` | MOD-10 #653 (pilot) | Surfaces (selection) | — | `dictionary-lookup` contribution for Edit and Reading | File import, external links | Full, optional in Reading |
+| **Lexicon** | `lexicon` | MOD-10 #653 (pilot) | Surfaces (selection) | — | `dictionary-lookup` contribution for Edit and Reading, the Dictionary group and popup of Reading | File import, external links | Full, optional in Reading |
 | **PDF evidence** | `pdf` | MOD-14 #657 | Surfaces | — | PDF document capability, page rendering, text layer, anchors and regions | PDFium per head, PDFtoImage | Full; Reading only if selected (#671) |
 | **Compare / OCR proofing** | `compare` | MOD-13 #656 | Surfaces, Edit | PDF, Findings | Two- and three-way comparison, review decisions, synchronization | none | Full |
 | **Print** (UI package plus the existing `BookProof.Print` engine package) | `print` | MOD-15 #658 | Surfaces; engine package (desktop) | Automation (Preparation tab) | Print workspace, profiles, preview, output | BookProof.Print + PeachPDF, installed fonts; desktop | Full (desktop) |
@@ -1650,14 +1650,16 @@ on one page. Omitting a workspace removes all its pages. The shared
 commands remain available on other surfaces and the missing workspace command
 explains the omission.
 
-Reading owns navigation, chapters, typography, flow, source pages and
-the dictionary placement. Annotations owns text marks, drawing tools,
-colors, margins and review. A `RibbonField` identifies a live editor
-control such as the reading scale or annotation margin width. Studio
-binds it to the current window. A `RibbonCheckBox` uses the existing
-command's checked state. A group can also request commands installed on
-a `StudioCommandSurface`. The renderer omits the empty dictionary group
-when Lexicon is absent. Reading has no dependency on Lexicon.
+Reading owns navigation, chapters, typography, flow and source pages.
+Annotations owns text marks, drawing tools, colors, margins and review.
+A `RibbonField` identifies a live editor control such as the reading
+scale or annotation margin width. Studio binds it to the current window.
+A `RibbonCheckBox` uses the existing command's checked state. Lexicon
+adds its own Dictionary group to the Reading page with a
+`RibbonSection` (#440), so the page has no such group when Lexicon is
+absent and Reading has no dependency on Lexicon. A `RibbonValueList`
+shows the choices of an `IStudioChoiceCommand`, here the languages of
+the imported dictionaries.
 
 Print supplies one `RibbonPage<PrintRibbonLayout>` for each setting group.
 The page carries the layout the inspector follows. Each visual group

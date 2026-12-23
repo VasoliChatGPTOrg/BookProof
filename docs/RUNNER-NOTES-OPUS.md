@@ -27,6 +27,40 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — a word that is clicked while reading opens the dictionary beside it (#440)
+
+- **Assignment.** Claimed on #675 (7973311208). The dictionaries themselves were on main (08b2af52, 5933ff5d, adc85d53, 453ca201): StarDict files,
+  words in Unicode text, the nearest language, the forms a dictionary lists, both Serbian scripts, attribution and the explicit online search. A look-up was a
+  modal dialog for the selection, so it took the reader out of the text.
+- **The popup.** `AnchoredView` in BookProof.UI shows a view at a place of the text: under it, above it, or beside it in a window that is too low, and
+  always inside the window. It goes on Escape, with a click elsewhere, and when its text scrolls away, breaks its lines elsewhere, changes or
+  gives way to another document or workspace. Escape gives the focus back to the text. In a low room, such as a phone in landscape with its
+  keyboard, the whole popup scrolls and shows the answer first.
+- **Clicks.** In the Reading workspace a plain click or tap on a word looks it up. `DesignTextClick` says what is one: the pointer goes down and up at
+  the same character, with the main button or a finger and without a key. Links, selections, drags, a held finger, drawing and the other workspaces keep
+  theirs, and so does every click while no dictionary is imported. *On click* on the ribbon turns it off. F4 opens the dictionary for typing at the
+  caret or the selection of Design, of a paragraph that is being edited, and of Code.
+- **Contracts.** A content command can answer clicks (`ITextClickCommand`), show a view beside its place (`ShowBeside`) and start another command for
+  it. `IStudioChoiceCommand` is a choice that a module keeps for every window. The module contributes the whole *Dictionary* group of the Reading
+  ribbon, whose language list is a new kind of ribbon item (`RibbonValueList`). The host names no dictionary, and the surface it kept for the one button
+  is gone.
+- **Word forms.** Most words of a text are not written as headwords, and many dictionaries list none of their forms. A Serbian or English word that a
+  dictionary does not have is looked up as a regular form of its headwords (`WordForms`): *рекама* finds *reka*, *stopped* finds *stop*. The rules propose
+  by the ending, and only a headword of the dictionary counts. Irregular forms, such as *ljudi* or *went*, need a dictionary that lists them.
+- **Marks.** *Highlight* and *Note* start the annotation commands of #438 for the word, or for all the text that is selected.
+- **Privacy.** A look-up reads the files on this computer. The word goes out only when the reader presses *Search online*, as before.
+- **Found by the checks.** An annotation over inline markup was listed, searched and announced with its tags (`wo</em>rdless`); `ReadingAnnotation.Text` is
+  the text as the page shows it. A chapter that came back opened the paragraph of the last click for typing, which on a phone brings up the
+  keyboard; while clicks read, only a paragraph that was open opens again, and the place and the focus of the reader stay. The Escape that closed
+  the dictionary left the clean screen as well.
+- *Test changes (traceability).* The look-up's third place (#653, #646) is in the group that the module brings, so `DictionaryRegistration`,
+  `RibbonTests`, `CommandContractSuite` and the check of duplicate placements name the two surfaces that are left and the group. Their other
+  assertions stay. The dictionary files of the checks and the clicks on Design text moved to shared helpers.
+- **Module graph.** Lexicon references WorkspaceModel directly for its page of the ribbon. The generated matrix stays the same.
+- **Checks, all local.** @CHECKS440@
+- **Open.** A person approves the look of the popup and of the group on the ribbon (`dictionary-popup-*` in light, dark, graphite and warmlight). A real
+  finger and the keyboard of a device were not available here.
+
 ## 2026-12-22 — the structure of a book is a docked pane, and chapters join and exchange blocks (#463)
 
 - **Assignment.** Claimed on #675 (7966049654). The structure model with its overview dialog (2c2a4b08, ed19c85b), the split at a caret, the file

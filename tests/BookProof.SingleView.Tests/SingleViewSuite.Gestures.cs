@@ -128,12 +128,13 @@ internal sealed partial class SingleViewSuite
     internal async Task RowMenuByTouch()
     {
         var ( view, _, studio ) = Open( 1280, 800, true );
-        await HoldRowAsync<TreeViewItem>( "focus-book", studio.FindControl<TreeView>( "StudioBookTree" )! );
-        await HoldRowAsync<ListBoxItem>( "focus-changes", studio.FindControl<ListBox>( "StudioChanges" )! );
+        // The two rows lie at the same height, so a finger that held them in the middle would give the platform a double tap instead of the second hold.
+        await HoldRowAsync<TreeViewItem>( "focus-book", studio.FindControl<TreeView>( "StudioBookTree" )!, 0.25 );
+        await HoldRowAsync<ListBoxItem>( "focus-changes", studio.FindControl<ListBox>( "StudioChanges" )!, 0.75 );
         view.Close();
         return;
 
-        async Task HoldRowAsync<T>( string show, ItemsControl list ) where T : Control, ISelectable
+        async Task HoldRowAsync<T>( string show, ItemsControl list, double across ) where T : Control, ISelectable
         {
             Wait( () => studio.ExecuteAsync( show ) );
             Settle( view );
@@ -143,7 +144,7 @@ internal sealed partial class SingleViewSuite
             Assert.False( held.IsSelected );
             T[] actedOn = [];
             list.ContextMenu!.Opening += ( _, _ ) => actedOn = [ .. Rows().Where( row => row.IsSelected ) ];
-            await HoldAsync( view, held.TranslatePoint( new( held.Bounds.Width / 2, held.Bounds.Height / 2 ), view )!.Value );
+            await HoldAsync( view, held.TranslatePoint( new( held.Bounds.Width * across, held.Bounds.Height / 2 ), view )!.Value );
             Assert.True( list.ContextMenu.IsOpen, "A held row opened no menu" );
             Assert.Equal( [ held ], actedOn );
             list.ContextMenu.Close();

@@ -26,7 +26,9 @@ public sealed class CommandContractSuite
             await using var provider = ModuleComposition.Build( services, modules, registry => registry.AddSingleton<IDictionaryLookupDialogs>( host ) );
             var commands = modules.OfType<IStudioCommandModule>().Single();
             var placements = commands.Placements.Where( placement => placement.Id == Lookup ).Select( placement => placement.Surface ).ToArray();
-            Assert.True( placements.Contains( StudioCommandSurface.ReadingDictionaries ) && placements.Contains( StudioCommandSurface.DesignText ) );
+            Assert.True( placements.Contains( StudioCommandSurface.ProofingDictionaries ) && placements.Contains( StudioCommandSurface.DesignText ) );
+            // Since the popup of #440 the module brings the whole Dictionary group of the Reading page, in place of one button on the host's surface.
+            Assert.Equal( "dictionaries", Assert.Single( provider.GetServices<RibbonSection>() ).Id );
             ContentCommandRegistry<IStudioContentCommand> handlers = new( provider.GetServices<IStudioContentCommand>(), commands.Definitions.ToArray() );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body><p lang='en'>A <em lang='fr'>livre</em>.</p></body></html>";
             var start = source.IndexOf( "livre", StringComparison.Ordinal );
@@ -61,6 +63,7 @@ public sealed class CommandContractSuite
         Assert.Empty( modules.OfType<IStudioCommandModule>() );
         ContentCommandRegistry<IStudioContentCommand> handlers = new( provider.GetServices<IStudioContentCommand>(), [] );
         Assert.True( handlers.Ids.IsEmpty && handlers.Resolve( Lookup, ContentCommandScope.ReadOnly ) is null );
+        Assert.Empty( provider.GetServices<RibbonSection>() );
     }
 
     private sealed class Host( string settingsPath ) : IContentCommandHost, IWorkspacePreferences, IDictionaryLookupDialogs
@@ -80,5 +83,11 @@ public sealed class CommandContractSuite
         public Task<string?> PickAsync( string title, string[] patterns ) => throw new InvalidOperationException();
 
         public Task<bool> OpenAsync( Uri address ) => throw new InvalidOperationException();
+
+        public void ShowBeside( DialogView view, ( int Start, int End ) range ) => throw new InvalidOperationException();
+
+        public bool Offers( string command ) => throw new InvalidOperationException();
+
+        public void Start( string command, ( int Start, int End )? range ) => throw new InvalidOperationException();
     }
 }
