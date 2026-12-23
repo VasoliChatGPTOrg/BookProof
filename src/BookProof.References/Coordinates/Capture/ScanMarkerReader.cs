@@ -61,8 +61,12 @@ public static partial class ScanMarkerReader
     [ GeneratedRegex( "­\\s+" ) ]
     private static partial Regex HyphenatedLineBreak();
 
-    [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
-    private static partial Regex Word();
+    /// <summary>
+    /// A hyphen between a letter at the end of a line and a small letter at the start of the next, as an OCR engine writes a broken word (#428):
+    /// the hyphen, the not sign some engines read for it and the double hyphen of Fraktur; or a soft hyphen, as a PDF text layer has it. It can also belong to the word itself.
+    /// </summary>
+    [ GeneratedRegex( @"(?<=\p{L})[-\u2010\u00AC\u2E17\u00AD][ \t]*(\r\n|\r|\n)\s*(?=\p{Ll})" ) ]
+    private static partial Regex BrokenWord();
 
     [ GeneratedRegex( "^[ivxlcdm]+$", RegexOptions.IgnoreCase ) ]
     private static partial Regex RomanNumeral();
@@ -368,15 +372,21 @@ public static partial class ScanMarkerReader
         static long? Decimal( ScanMarker marker ) => long.TryParse( marker.Label.Values[ 0 ], NumberStyles.None, CultureInfo.InvariantCulture, out var value ) ? value : null;
     }
 
-    private static ScanPage ReadPage( int number, string? text ) => new( number, HyphenatedLineBreak().Replace( text ?? "", "" ) );
+    /// <summary>
+    /// The page with its broken words joined. The marked breaks have no space after them, so the second replacement leaves them; it removes the
+    /// other soft hyphens at line ends, as within a number.
+    /// </summary>
+    private static ScanPage ReadPage( int number, string? text ) =>
+        new( number, HyphenatedLineBreak().Replace( BrokenWord().Replace( text ?? "", ScanMarkerPlacements.WordBreak.ToString() ), "" ) );
 
     /// <summary>
     /// The first <see cref="ContextWords"/> words of a text, separated by single spaces, after the markers that stand directly before it:
-    /// the B75 that follows A51 in a margin, written as one word with a digit or as a short prefix before a number.
+    /// the B75 that follows A51 in a margin, written as one word with a digit or as a short prefix before a number. A word broken at the end
+    /// of a line counts once and keeps a soft hyphen at the break.
     /// </summary>
     internal static string Words( string text )
     {
-        string[] words = [ .. Word().Matches( text ).Select( match => match.Value ) ];
+        string[] words = [ .. ScanMarkerPlacements.ContextWord().Matches( text ).Select( match => match.Value ) ];
         var first = 0;
         while ( first < words.Length && ( words[ first ].Any( char.IsAsciiDigit ) ||
             words[ first ].Length <= MarkerPrefixLength && first + 1 < words.Length && char.IsAsciiDigit( words[ first + 1 ][ 0 ] ) ) )
