@@ -38,7 +38,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **New page.** [PRINT-CAPABILITIES.md](design/PRINT-CAPABILITIES.md) states what the engine sets and its limits.
 - **Corrected.** Content the engine cannot set (`iframe`, `canvas`, parts of MathML, `epub:switch`) and a formula past the
   edge of its page are findings now (`PrintUnsupportedContent.cs`). The anchor of a cell names no `tbody` the source lacks.
-- **Limits.** The page lists them. A `display: none` around such an element is not seen, so it is reported too.
+- **Limits.** The page lists them. An element the book hides with `display: none` is reported too: the scan
+  reads the source, and the layout gives lost media and a hidden element the same empty bounds.
 - **Not verified.** Windows, macOS and a real printer.
 
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)

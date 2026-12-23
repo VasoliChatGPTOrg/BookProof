@@ -18,7 +18,7 @@ does today. The checks are in `tests/BookProof.Print.Tests` (`CoreSuite.*`) and 
 | A print canceled while the engine works ends as canceled | `PrintWork.CancelledAtWork` |
 | Printing never changes the book | `PrintLayout.FontFallback` |
 
-Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418). It takes the same PDF.
+The Print command sends the PDF that Export PDF writes ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)).
 
 ## Content
 
@@ -41,6 +41,9 @@ Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/Boo
   - `mfenced` loses its fences and separators, `mlabeledtr` its label and `menclose` its enclosure; content MathML
     prints nothing; `mstack` and `mlongdiv` run together on one line;
   - `epub:switch` prints its case and its default.
+
+  The finding follows from the source. An element that the book hides with `display: none` is therefore reported too: the
+  layout gives lost media and a hidden element the same empty bounds, so it cannot tell them apart.
 - **A formula that runs past the edge of its page** is cut off, with a finding (`PrintUnsupported.WideFormula`).
 - **No line in the page model** for formulas, drawings and vertical text (`PrintCapabilities.PageModelLimits`). They have
   no source anchor, and a page with nothing else counts as a page without text, so it carries no header or footer. The
