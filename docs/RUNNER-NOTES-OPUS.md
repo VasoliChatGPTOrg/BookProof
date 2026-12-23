@@ -27,6 +27,18 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
+
+- **Assignment.** #687 collects what the audits of #603, #388 and the citation work left without evidence. Most of its points have checks. Three had none.
+- **The store of the system.** Every check of the credential stores used a stand-in, so a wrong native call would show only at a reader. `DesktopStoreSuite.StoreOfThisSystem` asks the real one to keep,
+  replace and remove a secret, also after a restart and beside another account. It uses two accounts with random names and removes both.
+  - Linux: passed against GNOME Keyring 46.1 with `secret-tool` 0.21.4 on a private session bus. Nothing was installed. The test jobs have no keyring, so there the check is skipped with that reason.
+  - macOS: runs in the package job of `BookProof.Zotero.Desktop`. Windows: no test job runs there yet. Codex adds the step under #675.
+- **Citations beside an edition.** *Add citation* is checked in the Compare workspace and from the ribbon of a workspace that the reader imported. It cites at the selection of the revision in one Undo step and
+  refuses the original beside it.
+- **Attribution.** Every style and locale of the CSL project in the package names its authors and its licence, as `THIRD-PARTY-NOTICES.md` says.
+- `docs/PLATFORMS.md` names the projects that own the stores now, and where the round trip has run.
+
 ## 2026-12-23 — the page on the screen is the place of the reader (#414)
 
 - **Assignment.** The rest of the claim on #414 (7980459958): its V15 text wants reading progress and bookmarks in the reading workspace, #437 "progress based on actual document not synthetic count".
