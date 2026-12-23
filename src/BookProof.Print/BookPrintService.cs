@@ -83,7 +83,6 @@ public static class BookPrintService
         var additions = new PrintFlow.Additions( matter, PrintMatterHeadings.Localize( PrintNoteSettings.Read( profile ), profile, output.Language ), entries, contents )
         {
             Index = bookIndex,
-            OuterColumns = PrintColumnStyle.OuterDeclaration( profile ),
             ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
         };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
@@ -143,7 +142,8 @@ public static class BookPrintService
                 PrintFootnotes.CollectedStyle,
                 PrintContentsPages.Style,
                 PrintIndexPages.Style,
-                pdfSettings.Style )
+                pdfSettings.Style,
+                styles.PrintOnlyRules )
         };
         page.Apply( options );
 
@@ -197,6 +197,7 @@ public static class BookPrintService
         {
             Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null,
             CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings ),
+            Paper = page.Paper,
             PreparationChanges = preparationChanges
         };
     }

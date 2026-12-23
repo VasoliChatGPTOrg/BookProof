@@ -37,6 +37,7 @@ public static class PrintEngine
                 .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
             Stages = output.Stages,
+            Paper = output.Paper,
             PreparationChanges = output.PreparationChanges
         };
     }

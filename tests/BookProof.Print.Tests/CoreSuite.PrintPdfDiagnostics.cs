@@ -43,6 +43,35 @@ public sealed partial class CoreSuite
             "The checks did not state the actual boxes, the missing bleed box or the different size: " + string.Join( " | ", checks.Concat( a5 ).Select( check => check.Message ) ) );
     }
 
+    // Issue #427 (acceptance audit): the print says which paper it was asked for, so that a check of the written file knows
+    // it without the book. The book's own @page rule states it while the profile leaves the paper out, and yields to a
+    // profile that states one (the precedence of #444), also where it is important. The paper is the trim of every page
+    // (#415): a rule of the book for single pages, such as its first one, gives no page another size.
+    [ Theory( DisplayName = "A print names the paper it was asked for, the one the book's page rule states or the profile's own, and every page has it" ) ]
+    [ InlineData( "@page { size: A4 landscape }" ) ]
+    [ InlineData( "@page { size: A4 landscape !important } @page :first { size: A5 } @page wide { size: A3 !important } p { page: wide }" ) ]
+    public async Task PrintNamesItsPaper( string pageCss )
+    {
+        var book = await PrintBodyBook( pageCss, "", "<h1>Naslov</h1><p>Jedan pasus.</p>" );
+        Assert.Equal( ( 297_000, 210_000, PrintSettingOrigin.Document ), await Paper() );
+        Assert.Equal( ( 105_000, 148_000, PrintSettingOrigin.Profile ), await Paper( ( "paper", "A6" ), ( "orientation", "portrait" ) ) );
+        return;
+
+        async Task<( long Width, long Height, PrintSettingOrigin Origin )> Paper( params ( string Key, object Value )[] settings )
+        {
+            var print = await PrintEngine.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating( settings ), TestContext.Current.CancellationToken );
+            var paper = print.Paper!.Value;
+            var pages = PdfPageSource.Open( [ .. print.PagesPdf ] );
+            Assert.All( Enumerable.Range( 0, pages.PageCount ).Select( pages.GetPageSize ),
+                page =>
+                {
+                    Assert.Equal( paper.WidthMicrometers / 1000.0, page.Width * 25.4 / 72, 0.1 );
+                    Assert.Equal( paper.HeightMicrometers / 1000.0, page.Height * 25.4 / 72, 0.1 );
+                } );
+            return ( paper.WidthMicrometers, paper.HeightMicrometers, paper.Origin );
+        }
+    }
+
     // Issue #596 ("Do not claim PDF/A solely from metadata or PDF/UA without tags"; "Independent PDF/A validator"): a file
     // whose XMP metadata claims PDF/A-2B and PDF/UA-1 while it has no output intent, an unembedded font and no structure
     // tree is a contradiction the preflight blocks, read from the file and not from any label; and every claim says that no

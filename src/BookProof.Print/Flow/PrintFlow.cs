@@ -28,8 +28,12 @@ internal sealed class PrintFlow
     /// </summary>
     internal const string BookDocuments = DocumentElement + "[" + DocumentPathAttribute + "]";
 
-    /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
-    internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
+    /// <summary>
+    /// The style of the flow: every document is a block, and every document after the first starts a new page. What the print
+    /// writes of its own structure is important, here and in the styles of its notes and generated pages, so that neither the
+    /// book nor what the profile states of paragraphs changes it.
+    /// </summary>
+    internal const string Style = DocumentElement + " { display: block !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important }";
 
     private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
     private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";
@@ -43,9 +47,10 @@ internal sealed class PrintFlow
     /// whole text area, which the page style gives the cover page as its height, as the page's background fitted with its
     /// proportions or stretched to fill it, which the engine paints exactly as sized.
     /// </summary>
-    internal const string TitlePageStyle = "." + TitlePageClass + " { text-align: center } ." + TitlePageClass + " h1 { margin-top: 10%; break-after: avoid } ."
-        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 } ." + TitlePageLabelClass + " { font-style: italic } ."
-        + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ." + CoverFilledClass + " { background-size: 100% 100% }";
+    internal const string TitlePageStyle = "." + TitlePageClass + " h1, ." + TitlePageClass + " p { text-align: center !important; text-indent: 0 !important } ."
+        + TitlePageClass + " h1 { margin-top: 10% !important; break-after: avoid !important } ." + TitlePageAuthorClass + " { font-size: 1.2em !important; margin-bottom: 1.5em !important } ."
+        + TitlePageLabelClass + " { font-style: italic } ." + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ."
+        + CoverFilledClass + " { background-size: 100% 100% }";
 
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
@@ -118,8 +123,6 @@ internal sealed class PrintFlow
         public PrintIndex Index { get; init; } = PrintIndex.None;
 
         public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
-
-        public string OuterColumns { get; init; } = "";
 
         /// <summary>The replacement cover image the profile names, read for this print, or null where none is named or it cannot be read (#593).</summary>
         public PrintReplacementCover? ReplacementCover { get; init; }
@@ -224,12 +227,6 @@ internal sealed class PrintFlow
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
         root.SetAttribute( MarkupAttributes.XmlnsEpub, XmlNamespaces.Epub );
         root.SetAttribute( XmlnsPrefix + "xlink", XmlNamespaces.Xlink );
-        if ( additions.OuterColumns.Length > 0 )
-        {
-            // PeachPDF lets an important author root rule defeat the user stylesheet. These elements belong to the print copy.
-            root.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
-            flow.Body!.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
-        }
         if ( book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } language )
         {
             root.SetAttribute( MarkupAttributes.Lang, language );

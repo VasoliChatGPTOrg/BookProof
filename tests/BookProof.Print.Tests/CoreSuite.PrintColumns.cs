@@ -12,7 +12,8 @@ public sealed partial class CoreSuite
     // book, not the body, in that many columns with the resolved gap and takes the book's own body columns away; one
     // column is no multi-column layout at all; a gap stated alone replaces the gap of the book's body columns; a profile
     // that states neither leaves the book to decide. The book's count is read from column-count and from the columns
-    // shorthand, and neither setting waits for an issue any more.
+    // shorthand, and neither setting waits for an issue any more. Acceptance audit of #427: the declarations for the root
+    // and the body stand in the style of the columns, now that its important declarations win over the book's.
     [ Fact( DisplayName = "The column settings of a print profile put the documents of the book in columns with the resolved gap, and a gap alone replaces the book's" ) ]
     public void ColumnSettings()
     {
@@ -21,21 +22,13 @@ public sealed partial class CoreSuite
             && PrintColumnStyle.Read( PrintProfileStating(), book, PrintColumnDocuments ) is { Columns: 3, Css.Length: 0 },
             "A profile that states no columns declared some, or did not take the book's count" );
         var two = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), book, PrintColumnDocuments );
-        var twoColumnProfile = PrintProfileStating( ( "columns", 2 ) );
-        Assert.True( two == new PrintColumnStyle( 2, $"{PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" )
-            && PrintColumnStyle.OuterDeclaration( twoColumnProfile ) == "columns: auto !important", "Two stated columns are not on the documents with the book's gap: " + two.Css );
+        Assert.Equal( new( 2, $"html, body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" ), two );
         var defaultGap = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 3 ), ( "columnGap", 0 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css;
         Assert.True( defaultGap.EndsWith( $"{PrintColumnDocuments} {{ columns: 3 !important }} {PrintColumnDocuments} {{ column-gap: 0mm !important }}", StringComparison.Ordinal )
             && PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css.EndsWith( "column-gap: 3.175mm !important }", StringComparison.Ordinal ),
             "A stated gap of zero or the default gap is not the gap of the columns: " + defaultGap );
-        var oneColumnProfile = PrintProfileStating( ( "columns", 1 ) );
-        Assert.True( PrintColumnStyle.Read( oneColumnProfile, book, PrintColumnDocuments ).Css == $"{PrintColumnDocuments} {{ columns: auto !important }}"
-            && PrintColumnStyle.OuterDeclaration( oneColumnProfile ) == "columns: auto !important", "One stated column did not take every multi-column layout away" );
-        var gapOnly = PrintProfileStating( ( "columnGap", 6.5 ) );
-        Assert.True( PrintColumnStyle.Read( gapOnly, book, PrintColumnDocuments ) == new PrintColumnStyle( 3, "" )
-            && PrintColumnStyle.OuterDeclaration( gapOnly ) == "column-gap: 6.5mm !important"
-            && PrintColumnStyle.OuterDeclaration( PrintProfileStating() ).Length == 0,
-            "A gap stated alone did not replace the gap of the book's outer columns" );
+        Assert.Equal( new( 1, $"html, body, {PrintColumnDocuments} {{ columns: auto !important }}" ), PrintColumnStyle.Read( PrintProfileStating( ( "columns", 1 ) ), book, PrintColumnDocuments ) );
+        Assert.Equal( new( 3, "html, body { column-gap: 6.5mm !important }" ), PrintColumnStyle.Read( PrintProfileStating( ( "columnGap", 6.5 ) ), book, PrintColumnDocuments ) );
         Assert.True( PrintAuthorStyle.Read( [ "body { columns: 12em 2 }" ], cancellationToken: TestContext.Current.CancellationToken ).Value( "columns" ) == PrintSettingValue.Of( 2 )
             && PrintAuthorStyle.Read( [ "html { columns: 3 }" ], cancellationToken: TestContext.Current.CancellationToken ).Value( "columns" ) == PrintSettingValue.Of( 3 )
             && PrintAuthorStyle.Read( [ "body { columns: 12em }" ], cancellationToken: TestContext.Current.CancellationToken ).Value( "columns" ) is null

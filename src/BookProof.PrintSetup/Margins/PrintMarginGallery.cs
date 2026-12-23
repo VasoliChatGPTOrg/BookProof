@@ -41,7 +41,7 @@ internal sealed class PrintMarginGallery
         var stated = editor.StatusOf( PrintMargins.SettingKey ).Effective.Value.Text;
         _presets.Children.Clear();
         _presets.Children.AddRange( PrintMargins.All.Select( preset => _gallery.Choice( preset.Id,
-            MarginPicker.MarginRow( preset, unit, () => PrintPageSizes.Trim( _editor().Profile ) ),
+            MarginPicker.MarginRow( preset, unit, () => _editor().Page ),
             PrintSettingText.Margins( preset, unit ),
             preset.Id == stated,
             () => _editor().Edit( PrintMargins.SettingKey, PrintSettingValue.Of( preset.Id ) ) ) ) );

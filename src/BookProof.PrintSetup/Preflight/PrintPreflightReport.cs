@@ -244,8 +244,8 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             .Distinct();
 
     /// <summary>
-    /// What the written PDF of the surface holds, against the page size of the profile and its bleed, or the size of its
-    /// sheets; a PDF that cannot be read back is said instead.
+    /// What the written PDF of the surface holds, against the paper the print was asked for and the bleed of the profile, or
+    /// the size of its sheets; a PDF that cannot be read back is said instead.
     /// </summary>
     private static ( PrintPdfInspection? Inspection, ImmutableArray<PrintPdfCheck> Checks ) Inspect( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
     {
@@ -253,7 +253,7 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         if ( pdf.IsDefaultOrEmpty )
             return ( null, [] );
 
-        var trim = PrintPageSizes.Trim( profile );
+        var trim = print.Paper ?? PrintPageSizes.Trim( profile );
         var expected = surface == PrintPreviewSurface.Sheets
             ? new PrintPdfExpectation( print.Sheets.Settings.SheetWidthMicrometers, print.Sheets.Settings.SheetHeightMicrometers, 0 )
             : new PrintPdfExpectation( trim.WidthMicrometers, trim.HeightMicrometers, PrintImpositionSettings.Read( profile ).BleedMicrometers );

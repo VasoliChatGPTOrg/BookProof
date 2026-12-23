@@ -46,8 +46,9 @@ internal static class PrintIndexPages
     /// element of a tagged PDF.
     /// </summary>
     internal static readonly string Style = string.Create( CultureInfo.InvariantCulture,
-        $".{EntryClass} {{ text-indent: -{HangingIndentEms}em; margin: 0 0 0.2em; margin-inline-start: {HangingIndentEms}em; text-align: start; hyphens: none }} .{EntryClass} a {{ color: inherit; text-decoration: none }} "
-        + $".{LetterClass} {{ font-weight: bold; text-indent: 0; text-align: start; margin: 0.8em 0 0.2em 0; break-after: avoid }} .{IndexClass} {{ -peachpdf-pdf-tag-type: Index }} " )
+        $".{EntryClass} {{ text-indent: -{HangingIndentEms}em !important; margin: 0 0 0.2em !important; margin-inline-start: {HangingIndentEms}em !important; text-align: start !important; hyphens: none !important }} "
+        + $".{EntryClass} a {{ color: inherit; text-decoration: none }} .{LetterClass} {{ font-weight: bold; text-indent: 0 !important; text-align: start !important; margin: 0.8em 0 0.2em 0 !important; "
+        + $"break-after: avoid !important }} .{IndexClass} {{ -peachpdf-pdf-tag-type: Index }} " )
         + PrintContentsPages.PageNumberStyle( PageClass, "" );
 
     /// <summary>

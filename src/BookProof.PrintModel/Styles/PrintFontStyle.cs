@@ -184,7 +184,7 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     private static string LegacySizeRule( int size, IEnumerable<string> values, PrintFontScale? scale )
     {
         var keyword = PrintFontScale.Keywords[ size - 1 + LegacySizeKeywordOffset ];
-        var selectors = ":where(" + string.Join( ", ", values.Select( value => $"font[size=\"{value}\"]" ) ) + ")";
+        var selectors = string.Join( ", ", values.Select( value => $"font[size=\"{value}\"]" ) );
         return PrintUserCss.Rule( selectors, CssProperties.FontSize, scale?.Rescale( keyword ) ?? keyword, false );
     }
 

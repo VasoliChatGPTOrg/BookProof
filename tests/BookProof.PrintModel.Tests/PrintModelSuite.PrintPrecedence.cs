@@ -92,7 +92,7 @@ public sealed partial class PrintModelSuite
             && converted.Value( "orphans" ) == Of( 1m ),
             "A value for print did not convert exactly into the setting's unit or choice, or a value the setting refuses was taken" );
         // A rule a print does not use states nothing, and a winning value that cannot convert exactly hides the weaker ones.
-        var excluded = PrintAuthorStyle.Read( [ "@media screen { body { font-size: 8pt } } @media print and (min-width: 10cm) { body { widows: 5 } } @supports (hyphens: auto) { body { hyphens: auto } }" + " div p { text-align: center } p.first { widows: 3 } body.calibre { orphans: 4 } * { line-height: 2 } html body { column-count: 2 } html { font-size: 12pt; line-height: 1.5 }" + " body { font-size: 1.2em; text-indent: 10pt; column-gap: 12pt; font-family: 'Palatino Linotype', Georgia } :root { text-align: start; line-height: 140% }" ], cancellationToken: TestContext.Current.CancellationToken );
+        var excluded = PrintAuthorStyle.Read( [ "@media screen { body { font-size: 8pt } } @media print and (min-width: 10cm) { body { widows: 5 } } @supports (hyphens: auto) { body { hyphens: auto } }" + " div p { text-align: center } p.first { widows: 3 } body.calibre { orphans: 4 } * p { line-height: 2 } html body { column-count: 2 } html { font-size: 12pt; line-height: 1.5 }" + " body { font-size: 1.2em; text-indent: 10pt; column-gap: 12pt; font-family: 'Palatino Linotype', Georgia } :root { text-align: start; line-height: 140% }" ], cancellationToken: TestContext.Current.CancellationToken );
         var shorthand = PrintAuthorStyle.Read( [ "html { line-height: 1.5 } body { line-height: 1.3; font: 10px serif }" ], cancellationToken: TestContext.Current.CancellationToken );
         Assert.True( excluded.Values.IsEmpty
             && shorthand.Value( "size" ) == Of( 7.5m )
@@ -154,6 +154,27 @@ public sealed partial class PrintModelSuite
             "A paragraph value did not resolve between the profile and the default" );
         return;
         bool States( string key, PrintSettingValue value, PrintAuthorSource source = PrintAuthorSource.ParagraphRule ) => paragraph.Find( key ) == new AuthorPrintValue( value, source );
+    }
+
+    // Issues #444 (author CSS in the precedence) and #427 ("applied/default/inherited status"), found by the acceptance audit of #427: a rule
+    // for all elements (* { margin: 0 }), which many books start with, decides the print as a rule for the paragraph, the body or the root
+    // element does, so it states their settings, with the least specificity. The test of the exact selectors listed such a rule among those a
+    // print does not use, although the print always applied it; the inspector then showed a default that did not hold. A value relative to the
+    // size of the text states none, because the print's default size is what it is relative to.
+    [ Fact( DisplayName = "A rule of the book for all elements states the settings of the text, and any rule for an element of its own wins over it" ) ]
+    public void ResolvesRulesForAllElements()
+    {
+        var reset = PrintAuthorStyle.Read( [ "* { margin: 0; padding: 0; line-height: 1.3; font-size: 12pt }" ], cancellationToken: TestContext.Current.CancellationToken );
+        Assert.Equal( [ ( "leading", Of( 1.3m ) ), ( "size", Of( 12m ) ), ( "spaceAfter", Of( 0m ) ), ( "spaceBefore", Of( 0m ) ) ],
+            reset.Values.Select( value => ( value.Key, value.Value.Value ) ).OrderBy( value => value.Key, StringComparer.Ordinal ) );
+        var empty = PrintProfiles.Create( "novel", "Novel" );
+        Assert.Equal( new( Of( 0m ), PrintSettingOrigin.Document ), PrintSettingResolver.Resolve( empty, PrintSettingRegistry.Find( "spaceAfter" )!, reset ) );
+        Assert.Equal( PrintSettingStatusKind.BookCss, PrintSettingStatuses.Of( empty, PrintSettingRegistry.Find( "spaceAfter" )!, reset ).Kind );
+
+        var weaker = PrintAuthorStyle.Read( [ "p { margin-bottom: 1em } body { font-size: 10pt } h1, * { margin: 0; font-size: 12pt; line-height: 2 } html { line-height: 1.5 }" ], cancellationToken: TestContext.Current.CancellationToken );
+        Assert.Equal( ( Of( 1m ), Of( 0m ), Of( 10m ), Of( 2m ) ),
+            ( weaker.Value( "spaceAfter" ), weaker.Value( "spaceBefore" ), weaker.Value( "size" ), weaker.Value( "leading" ) ) );
+        Assert.Empty( PrintAuthorStyle.Read( [ "* { font-size: 100%; font-family: inherit; line-height: inherit } *.x { margin: 0 } *::before { margin: 0 }" ], cancellationToken: TestContext.Current.CancellationToken ).Values );
     }
 
     // Issue #444 (author CSS in the precedence; deterministic): the reader takes whatever a book holds. Malformed CSS is

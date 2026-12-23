@@ -67,6 +67,38 @@ public sealed partial class CoreSuite
             PrintOnA6( book, PrintProfileStating( ( "margin", margin ), ( "gutter", gutter ), ( "gutterPosition", "top" ), ( "footer", "none" ) ) );
     }
 
+    // Issue #444 (an explicit print setting, then the book's own CSS, then the default) for the margins of #416, and Calibre's
+    // "use document margins" (docMargins; audited in #427): the profile's margins are those of every page, whatever the book
+    // states for all or for single pages and however important it makes that; once the margins are left to the book, its own
+    // apply wherever it states them, also with nothing but the plain @page rule every book converted by Calibre has, and the
+    // profile's everywhere else. The engine used to let every page rule of the book that has a selector win in the first
+    // case, and none without one in the second.
+    [ Theory( DisplayName = "The margins of the profile hold against every page rule of the book, and the book's own apply wherever it states them once they are left to it" ) ]
+    [ InlineData( false, "@page { margin: 5mm }", "20 20 | 20 20" ) ]
+    [ InlineData( false, "@page :first { margin: 10mm } @page :left { margin: 11mm !important } @page wide { margin: 12mm } p { page: wide }", "20 20 | 20 20" ) ]
+    [ InlineData( true, "@page :first { margin: 10mm } @page :left { margin: 11mm !important } @page wide { margin: 12mm } p { page: wide }", "12 12 | 11 11" ) ]
+    [ InlineData( true, "@page { margin: 5mm 10mm }", "10 5 | 10 5" ) ]
+    [ InlineData( true, "@page { margin-top: 30mm }", "20 30 | 20 30" ) ]
+    [ InlineData( true, "@page :first { margin-left: 10mm }", "10 20 | 20 20" ) ]
+    [ InlineData( true, "", "20 20 | 20 20" ) ]
+    public async Task PrintsMarginsByPrecedence( bool documentMargins, string pageCss, string margins )
+    {
+        const double pointsPerMillimeter = 72 / 25.4;
+        var plain = await Print( "" );
+        var print = await Print( pageCss );
+        Assert.Equal( margins,
+            string.Join( " | ",
+                new[] { 0, 1 }.Select( page => FormattableString.Invariant(
+                    $"{Math.Round( TextLeft( print, page ) / pointsPerMillimeter, 1 )} {Math.Round( 20 + ( TextTop( print, page ) - TextTop( plain, page ) ) / pointsPerMillimeter, 1 )}" ) ) ) );
+        return;
+
+        async Task<PrintOutput> Print( string css )
+        {
+            var book = await PrintBodyBook( "p { margin: 0; text-indent: 0; text-align: left }" + css, "", string.Concat( Enumerable.Repeat( "<p>Red</p>", 90 ) ) );
+            return await PrintOnA6( book, PrintProfileStating( ( "margin", "metric-20" ), ( "gutter", 0m ), ( "docMargins", documentMargins ) ) );
+        }
+    }
+
     /// <summary>A6 pages of a book with a line at the left margin and one at the right margin, and no binding gutter.</summary>
     private static async Task<PrintOutput> PrintExactMargins( string margin, string bodyCss )
     {

@@ -238,6 +238,9 @@ public sealed class PrintSettingsPanel
     internal PaperChoice PaperOf( string key ) =>
         new( PaperCatalog.Resolve( StatusOf( key ).Effective.Value.Text )!, PrintPageSizes.IsLandscape( StatusOf( PrintPageSizes.OrientationKeyOf( key ) ).Effective.Value ) );
 
+    /// <summary>The page the profile prints on, whose paper the book's CSS may state.</summary>
+    internal PrintPageSize Page => PrintPageSizes.Trim( Profile, _bookStyle );
+
     /// <summary>The few sizes a paper menu offers (#415): the favorites, those used last and the common formats.</summary>
     internal IEnumerable<( PaperFormat Format, bool Favorite )> OfferedPapers =>
         PaperCatalog.ShortList( _paperFavorites.Ids, _paperRecents?.Ids ?? [] ).Select( format => ( format, _paperFavorites.Contains( format.Id ) ) );
@@ -693,7 +696,7 @@ public sealed class PrintSettingsPanel
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
             case PrintSettingKind.Margins:
-                var margins = new MarginPicker( value.Text, UnitOf( Profile ), () => PrintPageSizes.Trim( Profile, _bookStyle ), stated => State( definition, stated ) );
+                var margins = new MarginPicker( value.Text, UnitOf( Profile ), () => Page, stated => State( definition, stated ) );
                 _marginPickers[ definition.Key ] = margins;
                 return margins.Root;
             case PrintSettingKind.File:

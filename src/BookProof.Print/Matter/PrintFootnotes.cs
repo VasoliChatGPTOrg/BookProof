@@ -31,13 +31,13 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// sets a note on the page of its call's box, so the call keeps a box of no size, which shows nothing (#594): an empty
     /// call has no place, and the engine then sets every note on the first page.
     /// </summary>
-    internal const string Style = "[" + FootnoteAttribute + "] { float: footnote } [" + FootnoteAttribute + "]::footnote-call { content: counter(footnote); font-size: 0 } ["
-        + FootnoteAttribute + "]::footnote-marker { content: \"\" }";
+    internal const string Style = "[" + FootnoteAttribute + "] { float: footnote !important } [" + FootnoteAttribute
+        + "]::footnote-call { content: counter(footnote) !important; font-size: 0 !important } [" + FootnoteAttribute + "]::footnote-marker { content: \"\" !important }";
 
     private const string CollectionClass = "bookproof-notes", ChapterClass = "bookproof-notes-chapter", BacklinkClass = "bookproof-note-backlink";
 
     /// <summary>The style of collected footnotes: set apart from the text they follow, the title of each chapter kept with its first note, the backlinks as plain numbers.</summary>
-    internal const string CollectedStyle = "." + CollectionClass + " { margin-top: 2em } ." + ChapterClass + " { break-after: avoid } ." + BacklinkClass
+    internal const string CollectedStyle = "." + CollectionClass + " { margin-top: 2em !important } ." + ChapterClass + " { break-after: avoid !important } ." + BacklinkClass
         + " { color: inherit; text-decoration: none }";
 
     private const char FragmentStart = '#';

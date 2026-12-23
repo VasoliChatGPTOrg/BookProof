@@ -213,6 +213,30 @@ public sealed class MarginPickerTests
             presets.Single( preset => Equals( preset.Tag, value ) ).GetLogicalDescendants().OfType<MarginSketch>().Single().Pages();
     }
 
+    // #416: "visual diagrams"; #427 (acceptance audit): the sketches show the margins on the page that is printed. A book
+    // whose @page rule states the paper prints on it while the profile states none (#444), and the menu sketched the
+    // profile's default paper instead, unlike the inspector's own list.
+    [ AvaloniaFact( DisplayName = "The ribbon's Margins menu sketches the presets on the paper the book's own page rule states" ) ]
+    public void RibbonSketchesPaperOfBook()
+    {
+        PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
+        using RibbonMenu menu = new( panel, "print-margins" );
+        panel.ShowBookStyle( PrintAuthorStyle.Read( [ "@page { size: A4 landscape }" ], cancellationToken: TestContext.Current.CancellationToken ), true );
+        menu.Open();
+        Assert.Equal( 297.0 / 210, Proportion(), 0.001 );
+
+        panel.ShowBookStyle( PrintAuthorStyle.None, true );
+        menu.Open();
+        Assert.Equal( 148.0 / 210, Proportion(), 0.001 );
+        return;
+
+        double Proportion()
+        {
+            var page = menu.Choices.Single( preset => preset.Tag is "moderate" ).GetLogicalDescendants().OfType<MarginSketch>().Single().Pages().Single().Page;
+            return page.Width / page.Height;
+        }
+    }
+
     // #416: "Test page parity"; "printer capability warning". A shift can push only the even pages into the printer's edge,
     // which the preflight of the pages now finds. The same margins on sheets are inside the printable area, so the preflight
     // of the sheets does not repeat it.

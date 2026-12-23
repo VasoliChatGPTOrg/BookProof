@@ -15,6 +15,9 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     private const string DocumentMarginsKey = "docMargins";
     private const double PointsPerInch = 72;
 
+    /// <summary>The paper the profile or the book's <c>@page</c> rule states, which the print names (#427).</summary>
+    public required PrintPageSize Paper { get; init; }
+
     /// <summary>The part of every top margin that a binding along the top takes (#416), where no running text can stand.</summary>
     public long TopGutterMicrometers { get; init; }
 
@@ -34,6 +37,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
             WithinTrim( PrintMargins.ForPage( preset, profile, false ), findings ),
             PrintProfiles.Value( profile, DocumentMarginsKey ).Flag )
         {
+            Paper = trim,
             TopGutterMicrometers = PrintMargins.TopGutter( profile )
         };
     }
@@ -76,7 +80,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         {
             var importance = DocumentMarginsWin ? "" : " !important";
             var coverHeight = HeightPoints - Points( OddPage.Top ) - Points( OddPage.Bottom ) - CoverFitAllowancePoints;
-            return $"body {{ margin: 0 }} @page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
+            return $"{PrintUserCss.Rule( HtmlTags.Body, CssProperties.Margin, "0", false )} @page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
                 + $"@page :right {{ {Margins( OddPage, importance )} }} @page :left {{ {Margins( EvenPage, importance )} }} "
                 + $"@page {CoverPageName} {{ {Margins( OddPage, " !important" )} }} .{PrintFlow.CoverPageClass} {{ page: {CoverPageName}; height: {Number( coverHeight )}pt }}";
         }

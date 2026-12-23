@@ -37,7 +37,7 @@ public readonly record struct AuthorPrintValue( PrintSettingValue Value, PrintAu
 /// states only the orientation; one or two absolute lengths give a catalog or custom format and the orientation of its
 /// edges. <c>auto</c> states nothing, and a size that is not valid takes no part.</item>
 /// <item>The text settings come from style rules whose selector is exactly <c>html</c>, <c>:root</c>, <c>body</c> or
-/// <c>p</c>; a selector list counts for each of these it names. Issue #444 (author CSS in the precedence): the paragraph
+/// <c>p</c>, or is <c>*</c>, which names each of them; a selector list counts for each of these it names. Issue #444 (author CSS in the precedence): the paragraph
 /// element is read because the registry lets the document supply paragraph settings, and the paragraph spacing exists only
 /// there. The font, size and columns come from the body, or the root element where the body states nothing or
 /// <c>inherit</c>; the columns are read from <c>column-count</c> and from the count of the <c>columns</c> shorthand. The paragraph settings that CSS inherits (leading, alignment, indent, hyphenation, widows and orphans)
@@ -68,6 +68,9 @@ public sealed class PrintAuthorStyle
 
     /// <summary>The unit of the paragraph spacing settings, which CSS states relative to the paragraph's font size.</summary>
     private const string EmUnit = "em", RootEmUnit = "rem";
+
+    /// <summary>The selector of a rule for all elements, which many books start with to take the margins of the browser away.</summary>
+    private const string EveryElement = "*";
 
     /// <summary>The elements of a document that bring CSS into a print, in the order they come: stylesheet links and style elements.</summary>
     private const string StyleSources = HtmlGrammar.StylesheetLinks + "," + HtmlTags.Style;
@@ -442,22 +445,25 @@ public sealed class PrintAuthorStyle
             }
         }
 
-        /// <summary>The root element, the body or the paragraph for each selector of the list that names exactly one of them, with that selector's specificity.</summary>
+        /// <summary>The root element, the body or the paragraph for each selector of the list that names exactly one of them, and all three for one that names every element, with that selector's specificity.</summary>
         private IEnumerable<( List<AuthorDeclaration> Into, Priority Specificity )> Targets( ISelector selector )
         {
             var list = selector is IMultiSelector and IEnumerable<ISelector> items ? items : [ selector ];
             foreach ( var item in list )
             {
                 var text = item.Text.Trim();
-                if ( text.Equals( HtmlTags.Body, StringComparison.OrdinalIgnoreCase ) )
+                var every = text == EveryElement;
+                if ( every || text.Equals( HtmlTags.Body, StringComparison.OrdinalIgnoreCase ) )
                 {
                     yield return ( Body, item.Specificity );
                 }
-                else if ( text.Equals( HtmlTags.Paragraph, StringComparison.OrdinalIgnoreCase ) )
+
+                if ( every || text.Equals( HtmlTags.Paragraph, StringComparison.OrdinalIgnoreCase ) )
                 {
                     yield return ( Paragraph, item.Specificity );
                 }
-                else if ( text.Equals( HtmlTags.Html, StringComparison.OrdinalIgnoreCase ) || text.Equals( CssRules.RootPseudoClass, StringComparison.OrdinalIgnoreCase ) )
+
+                if ( every || text.Equals( HtmlTags.Html, StringComparison.OrdinalIgnoreCase ) || text.Equals( CssRules.RootPseudoClass, StringComparison.OrdinalIgnoreCase ) )
                 {
                     yield return ( Root, item.Specificity );
                 }

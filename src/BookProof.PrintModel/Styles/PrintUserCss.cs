@@ -2,8 +2,11 @@ namespace Vipl.BookProof.PrintModel;
 
 /// <summary>
 /// How the settings of a print profile are written for the engine's user stylesheet. The cascade gives the precedence the
-/// settings need: an important user declaration wins over every declaration of the book, and a normal user declaration
-/// loses to every declaration of the book.
+/// settings need. An important declaration there wins over every declaration of the book, its important ones included. A
+/// normal one stands before the rules of the book, which win over it where they are at least as specific: a default of an
+/// element therefore has no specificity, so that a rule for all elements (<c>*</c>) wins over it too. The default of the
+/// root element keeps its own, because it is what the text inherits and what a relative value in such a rule
+/// (<c>* { font-size: 100% }</c>) is relative to.
 /// </summary>
 public static class PrintUserCss
 {
@@ -34,6 +37,13 @@ public static class PrintUserCss
         }
     }
 
-    /// <summary>One rule with one declaration; an override is important, a default is not.</summary>
-    public static string Rule( string selector, string property, string value, bool overridesBook ) => $"{selector} {{ {property}: {value}{( overridesBook ? Important : "" )} }}";
+    /// <summary>One rule with one declaration: an override is important, a default yields to every rule of the book.</summary>
+    public static string Rule( string selector, string property, string value, bool overridesBook )
+    {
+        if ( overridesBook )
+            return $"{selector} {{ {property}: {value}{Important} }}";
+
+        var yielding = selector == Root ? Root : $":where({selector})";
+        return $"{yielding} {{ {property}: {value} }}";
+    }
 }
