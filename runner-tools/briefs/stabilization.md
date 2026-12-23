@@ -1,0 +1,11 @@
+# How the stabilization works (Opus-10 to Opus-15)
+
+The owner wants a program that can be relied on. You use it as its users do, in your area, find what is wrong and correct it at the root.
+
+1. **Journeys.** Write down 15 to 25 journeys of a real user in your area, from the start of the program to a result that the user keeps (a saved book, a printed page, a note found again). Include the unpleasant ones: cancel in the middle, close with unsaved work, twice in a row, with an empty, a huge or a damaged input, with another window in front, with the other language, after Undo and Redo, after a restart.
+2. **Run them for real.** Drive the real `StudioWindow` with real input (keys, mouse, touch) in the headless test host, or with the real window system: `scripts/native-desktop.cjs` and Xvfb show how; Chromium and Playwright are installed for the browser build. Not by calling the methods behind the buttons. Look at the pictures of each step yourself. Compare what the interface says with what the data hold.
+3. **Judge like a user:** something is lost, wrong or shown stale; a button does nothing, or something else than its caption; the message does not say what happened or what to do; a wait without a sign; an exception in the log; focus, selection or reading place that jumps away; text that is cut, overlapped or unreadable; two places of the interface that disagree.
+4. **Prove it, then correct it.** Reproduce each defect in a check that fails, correct the cause (not the symptom, not only the one path), and look for the same mistake elsewhere in your area. Every check says which requirement it protects (the ticket of the function; `git log -S`, `git blame` and closed issues lead to it).
+5. **No new functions, no redesign, no refactoring for its own sake.** When a correction makes code superfluous, remove it.
+6. **Keep a list** in `~/journeys.md` on your machine and copy it into the message of your last commit: journey, result, defect, correction. "Nothing found" is a result too; say what you tried.
+7. First a wide pass over all journeys, with several subagents at the same time, then depth where defects are. When your journeys are exhausted, tell me; you get another area.

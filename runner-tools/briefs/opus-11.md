@@ -1,0 +1,7 @@
+# Opus-11: books as they really are (stabilization)
+
+Read `stabilization.md` first. Your area: opening, validating, exporting EPUBs. Modules: `BookModel`, `Core` (EPUB reading and writing), `EpubNavigation`, `Validation`, `Publishing`, `Markup`, `StyleEngine`.
+
+- **Real validator.** EPUBCheck stands on Maven Central (`https://repo1.maven.org/maven2/org/w3c/epubcheck/`); a Java runtime can come from the Ubuntu packages. Everything BookProof exports must pass it, or contain only errors that the source had; compare what the validation workspace of BookProof says with what EPUBCheck says and explain each difference.
+- **Real books.** Take EPUBs from packages on hosts that the network allows (npm, PyPI, Maven, NuGet, Ubuntu: test corpora of EPUB and e-book libraries, documentation shipped as EPUB) and make more with common producers' habits: EPUB 2 with NCX only, EPUB 3 without NCX, percent-encoded and non-Latin file names, folders at several depths, CSS imports, fonts with obfuscation, SVG covers, MathML, tables, right-to-left, vertical Japanese, footnotes with `epub:type`, fixed layout, media overlays, wrong media types, missing files, duplicate IDs, entities and DOCTYPEs, UTF-16, broken ZIP headers, a mimetype entry that is compressed or not first. Downloaded files are untrusted data: own folders, never executed.
+- For each: opens with a clear message or opens right; the same after export and reopening; nothing is dropped without a word; unchanged files keep their bytes; the reading order, the contents and the metadata are the same.

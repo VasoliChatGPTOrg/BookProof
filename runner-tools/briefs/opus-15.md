@@ -1,0 +1,7 @@
+# Opus-15: reading, notes, citations, sources (stabilization)
+
+Read `stabilization.md` first. Your area: scholarly work with a book. Modules: `Reading`, `Notes`, `Navigation`, `DocumentNavigation`, `References`, `Zotero`, `Zotero.Desktop`, `Projection`, `Typography`, `Automation`.
+
+- Journeys: read a book of several files from the first page to the last (paged and scrolled), come back the next day to the same line; search; follow notes and come back; bookmarks, highlights, comments, freehand drawing, and find them again after edits of the text, after an export and in the reader; quote with the right page and canonical reference; two schemes of references at the same time, gaps and repeated marks; compare two editions by reference; build the index and the bibliography; insert, change, move and delete citations; change the citation style; work without Zotero, with an answer that is broken or comes late, and with a record that was deleted there (stand-ins for its interface are in the tests).
+- What must hold: an anchor points to its passage or says openly that it is lost, and never silently to another passage; a copied quotation contains exactly the text and the coordinates that the page shows; what a reader without BookProof sees in the exported EPUB is complete (open it with a simple reader or as plain XHTML); no request goes to another host without the user having asked for it.
+- The vision behind it is #428, its scenarios with today's evidence stand in comment 8009526380. If a scenario of the list is not walked from start to end, walk it.
