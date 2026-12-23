@@ -256,8 +256,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         // The ribbon places Tool docking in a menu, so the command search can run it with no button to open at (#604).
         var anchor = ( Control? ) commands.OfType<Button>().FirstOrDefault( button => TopLevel.GetTopLevel( button ) is not null ) ?? fallback;
 
-        anchor.ContextMenu = menu;
-        menu.Open( anchor );
+        OpenMenu( menu, anchor );
     }
 
     public void Restore( WorkspaceDockingState? saved )

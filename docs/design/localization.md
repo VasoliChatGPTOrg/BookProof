@@ -94,8 +94,8 @@ missing entry.
 The host still receives keys by name: a command table gives a title key, and a ribbon in another module places a
 command under a caption key. A module that implements `ILocalizedModule` gives the host its `ResourceManager`,
 and `UiText.Lookup` reads the application's catalog first and then the catalogs of the installed modules. An
-entry therefore has one owner: `tests/ci/test_localization.py` fails when a key is in the application's catalog
-and a module's, or in two modules'. Text that several features use (for example *Duplicate*) stays in `UiText`,
+entry therefore has one owner: `CatalogTests.InterfaceKeysHaveExactlyOneOwner` (tests/BookProof.Build.Tests) fails when a key is in the
+application's catalog and a module's, or in two modules'. Text that several features use (for example *Duplicate*) stays in `UiText`,
 and the module names it by its key. A reason that belongs to the shell, such as a file write in progress, is
 passed to the module by the window instead of being looked up there.
 
@@ -146,6 +146,9 @@ reads nothing from the operating system. A language is data: its row, and its sa
 - **Formats.** A chosen language brings its number and date formats with it. The system's own culture stays in force when it
   has the same language and script, so a reader in Austria keeps Austrian formats in German. Until #521 the system's formats
   applied in every language, which put Serbian month names into an English sentence. System leaves the formats alone.
+- **Alphabetical order.** A list of captions stands in the order of the interface language (`InterfaceOrder.Captions`): command
+  search, the command list of the workspace designer and the styles of a design. Paths, CSS classes, identifiers, fonts,
+  printers and the words of a proofing dictionary are data and keep the order they had.
 - **Live change.** The language becomes the default culture of the process. A culture set on the current thread ends with the
   command that set it, and the next click would read the previous language again.
 
@@ -217,7 +220,7 @@ other scripts. A batch that brings such a script to the browser has to bundle a 
 
 ## Adding an interface language (#521)
 
-The [translation guide](translation-guide.md) has the rules for the text itself.
+The [translation guide](translation-guide.md) has the rules for the text itself, and the [glossary](interface-glossary.md) its terms.
 
     dotnet run --project tools/BookProof.Catalogs -c Release -- status                what every language has and lacks
     dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list

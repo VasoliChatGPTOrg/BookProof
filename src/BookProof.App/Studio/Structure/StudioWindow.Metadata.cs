@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
                 return () => session.SetCoverAsync( choice.Path, null );
             }
 
-            var file = await Window.Storage.PickAsync( Window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
+            var file = await Window.PickLiveAsync( EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
             if ( file is null )
                 return null;
             var asset = await Window.Storage.ReadImageAsync( file, CancellationToken.None );

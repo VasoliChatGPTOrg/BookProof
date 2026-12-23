@@ -124,13 +124,13 @@ internal sealed class PrintRunningLayer : IDisposable
     }
 
     /// <summary>Whether a line of the layer reaches beyond the text area of its page, where it is cut off.</summary>
-    private static bool Overflows( HtmlDocument layer, int[] carrying, PrintPageStyle page ) => layer.Pages.Where( sheet => sheet.Index < carrying.Length ).Any( sheet =>
+    private static bool Overflows( HtmlDocument layer, int[] carrying, PrintPageStyle page ) => layer.TextRuns.Where( run => run.PageIndex < carrying.Length ).Any( run =>
     {
         // The engine numbers pages from one, and its odd pages are the right-hand ones.
-        var margins = carrying[ sheet.Index ] % 2 == 0 ? page.OddPage : page.EvenPage;
+        var margins = carrying[ run.PageIndex ] % 2 == 0 ? page.OddPage : page.EvenPage;
         var left = PrintPageStyle.Points( margins.Left ) - WidthTolerancePoints;
         var right = page.WidthPoints - PrintPageStyle.Points( margins.Right ) + WidthTolerancePoints;
-        return layer.GetTextRuns( sheet.Index ).Any( run => run.Bounds.X < left || run.Bounds.X + run.Bounds.Width > right );
+        return run.Bounds.X < left || run.Bounds.X + run.Bounds.Width > right;
     } );
 
     private static async Task<HtmlDocument> LayerAsync( ImmutableArray<PrintRunningPage> pages, int[] carrying, Source source )

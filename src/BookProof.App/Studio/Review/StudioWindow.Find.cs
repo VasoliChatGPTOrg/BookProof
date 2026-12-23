@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
 
     private void AttachFindActions()
     {
-        FindController.Attach( this, _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
+        FindController.Attach( _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
         Activity.WaitWhenIdle( () => FindController.Pending );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>

@@ -39,8 +39,33 @@ public sealed class InterfaceCatalogTests : IDisposable
             Assert.Empty( catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ) ) );
             Assert.DoesNotContain( catalogs.SelectMany( catalog => CatalogRules.Problems( catalog, locale ) ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
         }
-        Assert.Equal( catalogs.Sum( catalog => catalog.English().Count( entry => entry.Value.Length > 0 ) ),
-            catalogs.Sum( catalog => CatalogRules.Missing( catalog, Polish ).Length ) );
+    }
+
+    // #521: "maintain a terminology glossary for academic editing, OCR, EPUB, citation, printing and accessibility". A term whose
+    // entry was renamed or reworded would send a translator to nothing.
+    [ Fact ]
+    public void GlossaryNamesEntriesOfTheInterface()
+    {
+        var source = typeof( InterfaceCatalogTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single( item => item.Key == "SourceDirectory" ).Value!;
+        var entries = InterfaceCatalog.All( source ).SelectMany( catalog => catalog.English().Select( entry => KeyValuePair.Create( $"{catalog.Name}.{entry.Key}", entry.Value ) ) ).ToDictionary();
+        var terms = File.ReadLines( Path.Combine( source, "../docs/design/interface-glossary.md" ) )
+            .Select( line => line.Split( '|', StringSplitOptions.TrimEntries ) )
+            .Where( cells => cells is [ _, _, _, [ '`', .. ], _ ] )
+            .Select( cells => ( English: cells[ 1 ], Entry: cells[ 3 ].Trim( '`' ) ) )
+            .ToArray();
+        Assert.True( terms.Length > 60 );
+        Assert.Equal( terms.Length, terms.Select( term => term.Entry ).Distinct().Count() );
+        Assert.All( terms, term => Assert.Equal( entries.GetValueOrDefault( term.Entry ), term.English ) );
+    }
+
+    // #521: a language without satellites lacks every entry that has English text, and one with a part of them lacks the rest.
+    [ Fact ]
+    public void MissingEntriesAreTheUntranslatedOnes()
+    {
+        var catalogs = InterfaceCatalog.All( _sources.FullName );
+        Assert.Equal( [ "Open", "Page", "Lines", "Close" ], catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, Polish ) ).Select( entry => entry.Key ) );
+        Write( "One.pl.resx", ( "Open", "Otwórz {0}" ), ( "Page", "" ) );
+        Assert.Equal( [ "Page", "Lines", "Close" ], catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, Polish ) ).Select( entry => entry.Key ) );
     }
 
     // #521: "Preserve named/positional placeholders ... and newline semantics" on the way to a translator and back, and

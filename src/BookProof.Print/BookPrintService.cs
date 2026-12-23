@@ -376,10 +376,12 @@ public static class BookPrintService
     {
         var cursor = anchors.Read();
         var pages = ImmutableArray.CreateBuilder<PrintPage>( document.Pages.Count );
+        // Grouped once: asked page by page, the engine goes through every line of the book for each page (#417).
+        var runsByPage = document.TextRuns.ToLookup( run => run.PageIndex );
         foreach ( var page in document.Pages )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var runs = document.GetTextRuns( page.Index )
+            var runs = runsByPage[ page.Index ]
                 .Select( run => new PrintTextRun( run.Text,
                     new( run.Bounds.X, run.Bounds.Y, run.Bounds.Width, run.Bounds.Height ),
                     run.Baseline,

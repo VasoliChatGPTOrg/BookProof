@@ -45,7 +45,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Compile package verifier
         run: dotnet build tools/BookProof.ModuleBuild -c Release -m:1
       - name: Verify upstream packages and compute module cache key

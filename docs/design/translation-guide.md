@@ -35,8 +35,7 @@ Serbian Cyrillic is generated. Edit `*.sr-Latn.resx` and run the catalog program
 - **Length.** A caption of a button, tab or ribbon group should stay within about a third more than the English length, which the layout was looked at with; the interface
   shortens longer ones with an ellipsis. Help texts and messages wrap and have no limit.
 - **Capitals.** The interface makes headings upper case by the rules of the language. Write them in normal case.
-- **Same term, same word.** Take a term of the interface (draft, revision, comparison, finding, note) from the entry that names its
-  command, and use it everywhere.
+- **Same term, same word.** Choose the terms of the [glossary](interface-glossary.md) first and use each one everywhere.
 - **Names of languages** come from the registry and are not translated.
 - **macOS launcher.** `MacLaunchPermissionPrompt` asks for an answer. The launcher accepts `y`, `yes`, `d` and `da`, so end the
   question with `[y/N]` unless one of these is the natural answer.

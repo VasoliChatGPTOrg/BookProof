@@ -7,6 +7,7 @@
     <x:Double x:Key="Studio.Layout.PendingDraftsDialog.ListHeight">220</x:Double>
     <x:Double x:Key="Studio.Layout.HistoryDialog.Width">640</x:Double>
     <x:Double x:Key="Studio.Layout.HistoryDialog.ListHeight">200</x:Double>
+    <x:Double x:Key="Studio.Layout.RecoveryDialog.Width">640</x:Double>
     <x:Double x:Key="Studio.Layout.LicensesDialog.Width">820</x:Double>
     <x:Double x:Key="Studio.Layout.LicensesDialog.Height">640</x:Double>
     <x:Double x:Key="Studio.Layout.LicensesDialog.MinWidth">480</x:Double>
@@ -408,6 +409,9 @@
   </Style>
   <Style Selector="Window.studio-history-dialog ListBox.studio-history-drafts">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.HistoryDialog.ListHeight}" />
+  </Style>
+  <Style Selector="Window.studio-recovery-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.RecoveryDialog.Width}" />
   </Style>
   <Style Selector="Window.studio-licenses-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.LicensesDialog.Width}" />

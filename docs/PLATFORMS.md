@@ -37,7 +37,14 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
 - **Floating tool windows.** A floated panel is a window owned by its
   workspace: it stays above and with that window and does not add a taskbar
   entry. Closing it redocks the panel, and saved positions are restored inside
-  the current monitors' work areas.
+  the current monitors' work areas. The window of a document behaves the same way.
+- **Window sizes.** The main window starts no larger than the screen. A dialog has
+  a size of its own and is never larger than the screen, also at 200 %.
+- **Files of the user.** Preferences, recovery versions and spare reports lie in
+  `BookProof` in the folder of the system for the data of programs:
+  `%LOCALAPPDATA%`, `~/.local/share` or `$XDG_DATA_HOME`, and
+  `~/Library/Application Support`. A folder that a new account does not have yet
+  is created (`UserData`).
 - **Crash and error reports.** Reports are written beside the executable on
   Windows and Linux and beside `BookProof.app` on macOS, with the user data and
   temporary folders as fallbacks (see [CRASH-REPORTS.md](CRASH-REPORTS.md)).
@@ -68,8 +75,21 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   The Linux packaging suite uses the real `shasum` to check file integrity and
   substitutes only the macOS platform/quarantine tools. The embedded .NET apphost
   signature predates the generated bundle and cannot establish its resource seal;
-  it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
-  windows retain their separate manual platform checks in #63.
+  it is not the launcher's file-integrity gate.
+- **Native desktop check (#63).** `scripts/native-desktop.cjs` starts the program with
+  an empty profile, drives it with the keyboard and asks the system about its windows:
+  the main window on the screen, a floated panel and document, the open and save
+  dialogs of the system, which window has the keyboard after each of them, and the
+  content of the saved project. It refuses a Windows profile that already exists and
+  ends only its own program. Linux needs `xdotool`, `wmctrl` and a window manager.
+  The checks pass on Linux with Openbox. Windows and macOS have the same steps. Their
+  parts have run against stand-ins for PowerShell's and System Events' functions, not
+  yet on the systems themselves. On macOS a file dialog is a sheet, and the script
+  cannot ask for the owner of a window or its entry in the Dock.
+- **Known limit on Linux.** Without the file-chooser portal, the open and save dialogs
+  are those of GTK in the program itself. A window manager that protects the keyboard
+  (Metacity) can open the second one without it. The reader then has to click on the
+  dialog. This comes from the user time that Avalonia's GTK dialog keeps.
 
 ## Credential storage
 
@@ -103,7 +123,9 @@ refuses to give it is reported and nothing is sent.
 `PlatformCredentialStores.Create()` chooses to keep, replace and remove a secret, reads it with a second store as after a
 restart, and checks that another account keeps its own. It works under two accounts with random names and removes both.
 A system without a store skips it and names the reason. In the test jobs on Linux that is `SecretServiceMissing`, because
-no keyring is installed there. On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private
+no keyring is installed in the module job. The Linux x64 packaging job runs the same check on a private D-Bus session
+with an isolated GNOME Keyring and requires one passing result before publishing the executable.
+On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private
 session bus, with the keyring and `secret-tool` unpacked into a scratch folder.
 
 Everything around the store is specified without a system: the process handling of the Secret Service store against a
@@ -149,10 +171,10 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 
 | Target | Head project | State on 2 December 2026 |
 |---|---|---|
-| Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
+| Browser (WebAssembly) | `src/BookProof.Browser` | Built and smoke-tested by every full server run; a release run from main publishes it. Live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
 | Android 12+ (arm64, x64) | `src/BookProof.Android` | The mobile workflow builds a debug-signed APK and checks startup on Android 12 AOSP (#575). |
 | iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. The mobile workflow checks simulator startup on both form factors (#575); signed device execution remains in #518. |
-| HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
+| HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#571](https://github.com/VasoliChatGPTOrg/BookProof/issues/571) (first filed as #401); never part of default builds |
 
 ### What differs from the desktop
 
@@ -241,6 +263,32 @@ Each launches with `--demo`, checks that the app remains running, and publishes 
 and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simulator-smoke-iPad`.
 Both must pass. The devices' edit and export workflow,
 document pickers, restart persistence and signed device builds remain open in #575.
+
+### Android without Google services and on Chinese devices (#399)
+
+BookProof uses no Google Play service, Google login or Google file provider. The same APK is meant for every
+Android 12+ device; there is no build of its own for a manufacturer.
+
+| System | State on 23 December 2026 |
+|---|---|
+| Android 12 AOSP, x64 emulator without Google Play services | Starts with the demo in every complete server run. Editing, export and the document picker are not exercised there (#575) |
+| Xiaomi MIUI and HyperOS | Untested, no device |
+| Oppo ColorOS, OnePlus OxygenOS and ColorOS | Untested, no device |
+| Vivo OriginOS and Funtouch OS | Untested, no device |
+| Honor MagicOS | Untested, no device |
+| Huawei EMUI and HarmonyOS releases that still run an APK | Untested, no device |
+| HarmonyOS NEXT and OpenHarmony | The APK does not run there. A native port is blocked (#571); the browser build is untested there |
+
+A result for a device belongs in #575 with its model, system version and build number.
+
+### The published browser site on 23 December 2026 (#399)
+
+The site served version 0.3.0.785 of 6 December (`628b4c82c`, stated in its `SOURCE.txt`), not today's main. The document
+workflow of that commit ran against the live address in local Chromium: an EPUB was opened, edited, undone, exported and
+reopened, and the 41-chapter book came back as an 86,754-byte EPUB. At 1440 × 900, on an iPad Pro 11 in both
+orientations and on a Pixel 7, each as emulated by Playwright, the demo started and the application menu opened by click or tap. Each visit made 232
+requests, all `GET` to the site's own origin and without a body. On the phone, texts of the status bar overlap in that version;
+#573 corrected this later. The next release run brings the site to the state of main.
 
 ### Mobile baseline and browser PDF verification (#691)
 
