@@ -60,7 +60,7 @@ internal sealed class InkPage : IDisposable
         Settle();
     }
 
-    public static string Source( string body ) => $"<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Ink</title></head><body>{body}</body></html>";
+    private static string Source( string body ) => $"<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Ink</title></head><body>{body}</body></html>";
 
     public void Take( InkMode mode )
     {
