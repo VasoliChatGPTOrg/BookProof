@@ -22,7 +22,7 @@ public sealed partial class ReferenceSuite
             var token = TestContext.Current.CancellationToken;
             await project.SaveAsync( path, cancellationToken: token );
             RewriteProjectManifest( path, manifest => manifest[ "Citations" ] = JsonNode.Parse( json ) );
-            await Assert.ThrowsAsync<InvalidDataException>( () => ReferenceProject.LoadAsync( path, token ) );
+            await Assert.ThrowsAsync<InvalidDataException>( () => ReferenceProject.LoadAsync( path, cancellationToken: token ) );
         } );
     }
 
@@ -30,7 +30,7 @@ public sealed partial class ReferenceSuite
     {
         var token = TestContext.Current.CancellationToken;
         await project.SaveAsync( path, cancellationToken: token );
-        return await ReferenceProject.LoadAsync( path, token );
+        return await ReferenceProject.LoadAsync( path, cancellationToken: token );
     }
 
     [ Fact( DisplayName = "An exported EPUB carries the readable citation text but no provider identity, record version or uncited library record" ) ]

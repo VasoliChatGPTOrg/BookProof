@@ -70,6 +70,8 @@ internal sealed partial class SingleViewSuite
     {
         var ( view, _, studio ) = Open( 390, 844, true );
         var design = studio.Views[ BookSide.Revision ].DesignScroll!;
+        // After a swipe the page glides on for as long as the clock says, so on a busy machine the way back would be too short. It stops with the finger here.
+        ScrollViewer.SetIsScrollInertiaEnabled( design, false );
         var ( focused, offset ) = ( Focused( view ), design.Offset.Y );
         var middle = design.TranslatePoint( new( design.Bounds.Width / 2, design.Bounds.Height / 2 ), view )!.Value;
         Slide( view, middle, new( 0, - 60 ), FastMoves );

@@ -4,6 +4,20 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
+    // #670 and #675. Manual reviews and retries must not enqueue another full verification or publish a release.
+    [ Fact ]
+    public void MonthlyReviewRequestsOneCleanVerification()
+    {
+        var review = Load( "code-quality-review.yml" );
+        Assert.Equal( "41 9 1 * *", Field( review[ "on" ][ "schedule" ][ 0 ], "cron" ) );
+        var job = review[ "jobs" ][ "clean-verification" ];
+        Assert.Equal( "github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.run_attempt == '1'", Field( job, "if" ) );
+        Assert.Equal( "write", Field( job[ "permissions" ], "actions" ) );
+        var request = Assert.Single( Steps( job ) );
+        Assert.Equal( "gh workflow run build.yml --repo \"$GITHUB_REPOSITORY\" --ref main -f rebuild_modules=true -f run_integration=true -f verify_only=true -f keep=true",
+            Field( request, "run" ) );
+    }
+
     // #665. A manual rebuild must bypass both package caches and every saved test result in every wave.
     [ Fact ]
     public void FullRebuildBypassesVerificationCachesOnlyOnRequest()

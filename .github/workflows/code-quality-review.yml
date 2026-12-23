@@ -13,6 +13,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # #670 and #675. Only the first scheduled attempt requests a clean build.
+  # Keep the write token away from checkout, dependencies and analysis tools.
+  clean-verification:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Request clean verification without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main
+          -f rebuild_modules=true -f run_integration=true -f verify_only=true -f keep=true
+
   review:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -103,7 +118,29 @@ jobs:
 
   global-codeql:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # #670. Trace each head from source. Separate databases keep platform-specific
+    # builds of the same application sources from replacing each other's results.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: BookProof.slnx
+            category: codeql-csharp-global
+          - project: tests/BookProof.SingleView.Tests
+            category: codeql-csharp-singleview
+          - project: src/BookProof.Browser
+            category: codeql-csharp-browser
+            workload: wasm-tools
+          - project: src/BookProof.Android
+            category: codeql-csharp-android
+            workload: android
+          - project: src/BookProof.iOS
+            category: codeql-csharp-ios
+            workload: ios
+    runs-on: ${{ matrix.workload == 'ios' && 'xcode-27' || 'ubuntu-latest' }}
+    env:
+      BOOKPROOF_WORKLOAD_VERSION: '11.0.101.2'
+      BOOKPROOF_XCODE: '27.3'
     permissions:
       contents: read
       actions: read
@@ -116,6 +153,19 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: actions/setup-java@v6
+        if: matrix.workload == 'android'
+        with:
+          distribution: microsoft
+          java-version: '21'
+      - name: Install platform tools
+        if: matrix.workload
+        env:
+          WORKLOAD: ${{ matrix.workload }}
+        run: dotnet workload install "$WORKLOAD" --version "$BOOKPROOF_WORKLOAD_VERSION"
+      - name: Select the simulator toolchain
+        if: matrix.workload == 'ios'
+        run: sudo xcode-select --switch "/Applications/Xcode_$BOOKPROOF_XCODE.app"
       - uses: github/codeql-action/init@v4
         # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
         env:
@@ -123,10 +173,18 @@ jobs:
         with:
           languages: csharp
           build-mode: manual
-      - run: dotnet build BookProof.slnx -c Release -m:1 -t:Rebuild
+      - name: Trace the source build
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          args=()
+          if [[ "$PROJECT" == src/BookProof.iOS ]]; then
+            args=(-r iossimulator-arm64)
+          fi
+          dotnet build "$PROJECT" -c Release -m:1 -t:Rebuild "${args[@]}"
       - uses: github/codeql-action/analyze@v4
         with:
-          category: codeql-csharp-global
+          category: ${{ matrix.category }}
           output: artifacts/codeql-global
           upload: always
       - uses: ./.github/actions/verification-summary

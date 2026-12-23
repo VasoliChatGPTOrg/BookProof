@@ -10,10 +10,8 @@ public static class ReferenceProject
         public ReferenceSystemLibrary References => project.Section<ReferenceSystemLibrary>();
     }
 
-    public static Task<ReviewProject> LoadAsync( string path, CancellationToken cancellationToken = default ) => LoadAsync( path, null, cancellationToken );
-
     /// <inheritdoc cref="ReviewProject.LoadAsync(string, string?, CancellationToken)"/>
-    public static async Task<ReviewProject> LoadAsync( string path, string? scan, CancellationToken cancellationToken )
+    public static async Task<ReviewProject> LoadAsync( string path, string? scan = null, CancellationToken cancellationToken = default )
     {
         var project = await ReviewProject.LoadAsync( path, scan, cancellationToken ).ConfigureAwait( false );
         _ = project.References;
