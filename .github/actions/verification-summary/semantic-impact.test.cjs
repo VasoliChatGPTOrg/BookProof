@@ -80,6 +80,27 @@ function fixture(t) {
   return {env, read, output, cache: join(root, '.bookproof/semantic-cache/inspection.json')};
 }
 
+// #675, #703. Four workspace modules in 2621 reported zero changed symbols despite rerunning.
+test('inspection misses distinguish compiler context, local inputs, tool and declarations', t => {
+  const {env, read, output} = fixture(t);
+  const root = join(output, '..');
+  const receipt = join(root, '.bookproof/module-cache', consumer.id + '.impact.json');
+  delete env.GITHUB_OUTPUT;
+  const reason = step => {
+    step.finish(output, digest('archive'));
+    const decision = JSON.parse(readFileSync(receipt, 'utf8'));
+    assert.equal(decision.inspect, 'run');
+    assert.equal(decision.changedReferences, undefined);
+    return decision.reason;
+  };
+  assert.equal(reason(read({...index, context: digest('other compiler')})), 'Changed: compiler context');
+  assert.equal(JSON.parse(readFileSync(receipt, 'utf8')).changed, 0);
+  assert.equal(reason(read(index, modules('src/Consumer/C.cs')[1])), 'Changed: local inputs');
+  assert.equal(reason(read({...index, symbols: [symbol('Consumer.New')]})), 'Changed: declarations');
+  writeFileSync(join(root, 'jb'), 'updated inspector');
+  assert.equal(reason(read()), 'Changed: InspectCode tool');
+});
+
 // #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
 test('cached reports require the same inputs, supported model and trusted provenance', t => {
   const {env, read, output, cache} = fixture(t);
@@ -296,8 +317,20 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
   generatorReceipt('generator');
   assert.equal(bind(), env.GITHUB_SHA);
   assert.deepEqual(calls, [['bind', env.GITHUB_SHA, sha('binary')]]);
+  const decision = () => JSON.parse(readFileSync(join(folder, 'module-cache', consumer.id + '.impact.json'), 'utf8'));
+  assert.deepEqual(decision().changedReferences, []);
   upstream(next[0], 'third', digest('overload'));
-  assert.equal(bind(), undefined);
+  const miss = prepare(next);
+  assert.equal(miss.bind(() => assert.fail('reused a changed contract')), undefined);
+  env.GITHUB_STEP_SUMMARY = join(root, 'summary');
+  delete env.GITHUB_OUTPUT;
+  writeFileSync(join(folder, 'impact/index.json'), JSON.stringify({...index, context: digest('overload')}));
+  miss.prepare();
+  miss.finish(output, sha('candidate'));
+  assert.equal(decision().changed, 0);
+  assert.equal(decision().inspect, 'run');
+  assert.deepEqual(decision().changedReferences, [producer.id]);
+  assert.ok(readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8').includes('Changed upstream contracts: ' + producer.id));
   upstream(next[0], 'fourth', digest('api'));
   writeFileSync(join(folder, 'semantic-cache/binary.nupkg'), 'changed');
   assert.equal(bind(), undefined);
