@@ -213,6 +213,35 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
+    /// <summary>Opens the dialog of each command and checks that it stands in the view, that a finger can press its controls and that they have names.</summary>
+    internal void DialogTargets( string[] commands, int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, _, studio ) =>
+    {
+        foreach ( var command in commands )
+        {
+            var running = studio.ExecuteAsync( command );
+            WaitForState( () => Asked() is not null, () => command + " opens no dialog: " + studio.GlobalStatus.Text );
+            Settle( view );
+            var dialog = Asked()!;
+            Assert.True( new Rect( 0, 0, width, height ).Contains( OnScreen( dialog ) ), command + " leaves the view: " + OnScreen( dialog ) );
+            CheckTargets( dialog );
+            Assert.True( GuiCaptureReport.Faults( view ).All( fault => !fault.Contains( "unnamed", StringComparison.Ordinal ) ), command + " shows a control without a name" );
+            report?.Add( view, $"single-view-dialog-{command}-{width}", "single-view", "light" );
+            dialog.Close();
+            Wait( () => running );
+            Settle( view );
+        }
+
+        return;
+
+        Vipl.BookProof.App.Window? Asked() => view.GetVisualDescendants().OfType<Vipl.BookProof.App.Window>().SingleOrDefault( window => window.IsModal );
+    } );
+    }
+
     /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
     internal void PurposeWorkspace( string workspace, string[] panes, int width, int height )
     {
