@@ -1,0 +1,300 @@
+4801	Ora ana pelengkap XHTML lokal ing konteks sumber iki
+4802	Maca target basa…
+4803	Atribut sumber wis diformat
+4804	 saka {0}; terusake ngetik kanggo nyiyutake
+4805	Konteks sumber owah; jaluk pelengkap maneh.
+4806	Sumber/konteks owah nalika pratinjau resik-resik kabukak; gawe pratinjau anyar.
+4807	Sumber utawa pilihan owah; coba maneh printah struktur saka pilihan saiki.
+4808	Sumber, profil utawa pilihan owah; suntingan basa ora ditrapake.
+4809	Struktur sumber ora owah
+4810	Struktur sumber dianyari ing draf aktif · {0} murungake suntingan iki
+4811	Atribut tag sumber wis diformat · spasi teks tetep dijaga · {0} murungake suntingan iki
+4812	Basa target ora owah.
+4813	Profil validasi aktif ora ngidini {0}. Ganti profil kanthi eksplisit kanggo nambah.
+4814	Pratinjau resik-resik ora cocok karo draf iki.
+4815	Paragraf sing dipilih ora nduweni target sumber sing persis.
+4816	Isi sing dipilih ora owah.
+4817	Draf sing bisa diedit
+4818	Sumber mung diwaca. Pilih lan salin teks; isi buku ora bisa diedit ing kene. 
+4819	Kode sumber {0} · {1} · {2}
+4820	{0} · {1} · baris sumber {2} · navigasi ringkesan
+4821	Sumber sing ditetepake
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnostik sintaksis sumber
+4825	Kesalahan lan pepeling sumber · pilih kanggo mbukak rentang sing persis. Label draf/ditetepake nuduhake teks sing dipriksa; pamriksan profil tetep kapisah.
+4826	Draf
+4827	Edit HTML
+4828	Editor sumber
+4829	Preferensi Kode lan Pisah…
+4830	Werna sintaksis sumber ora ana: {0}
+4831	URL sing nganggo escape CSS mbutuhake navigasi sumber daya eksplisit ing Buku.
+4832	Selehake kursor ing njero url(...) CSS sing jangkep utawa referensi @import sing nganggo tandha petik.
+4833	Selehake kursor ing njero nilai atribut href, src, poster utawa data sing jangkep.
+4834	Selehake kursor ing njero nilai referensi sumber daya lokal sing jangkep.
+4835	Atribut referensi dobel; gunakake referensi sing ora ambigu.
+4836	Nggoleki tag utawa kurung sumber pasangane…
+4837	Nggoleki tujuan referensi sumber lokal…
+4838	Sumber utawa kursor owah; coba maneh “Menyang baris” saka editor saiki.
+4839	{0} · {1} · sumber {2}:{3}
+4840	Pangindeksan kurung CSS tekan wates cacah wilayah. Gunakake koordinat sumber eksplisit.
+4841	Selehake kursor ing pamisah CSS sing nduweni pasangan.
+4842	Pasangan kurung CSS
+4843	Sumber utawa kursor owah; navigasi menyang pasangan sumber ora ditrapake.
+4844	Tag nutup dhewe · ora ana tag panutup kapisah
+4845	Pasangan tag XML · {0}
+4846	Sumber utawa kursor owah; navigasi referensi ora ditrapake.
+4847	{0} · {1} · metadata sumber daya mung diwaca
+4848	Sumber target nduweni draf sing ora valid. Benerake sadurunge navigasi menyang fragmen.
+4849	Sumber utawa target owah; navigasi referensi ora ditrapake.
+4850	{0} · {1}{2} · referensi lokal wis dibukak
+4851	Pilih rentang sumber sing arep ditransformasi dhisik.
+4852	Baris sing isih luwih dawa saka {1} kolom sawise diformat: {0}.
+4853	Format wates baris sumber.
+4854	Atribut wis diowahi, kalebu saben referensi menyang ID sing ganti jeneng. Owahan iki bisa diwurungake.
+4855	Pilihan owah sadurunge atribut ditrapake.
+4856	Atribut ora bisa diowahi: {0}
+4857	Atribut ora owah.
+4858	Basa ditrapake ing rentang sing dipilih.
+4859	Buku owah. Bukak maneh inventaris basa kanggo navigasi.
+4860	Ora bisa mbukak diagnostik sumber: {0}
+4861	Diagnostik sumber wis kadaluwarsa; pilih kesalahan saiki.
+4862	{0} · {1} · kesalahan sumber {2}:{3}
+4863	Navigasi sumber ora kasedhiya: {0}
+4864	Pamedhot paragraf wis disisipake.
+4865	Paragraf wis digabung.
+4866	Pamedhot baris wis disisipake.
+4867	Blok sing dipilih wis diedit.
+4868	Edit atribut elemen sing dipilih
+4869	Ora ana diagnostik sumber ing {0}.
+4870	Jangkepi jeneng, kelas, ID, link lan sumber daya XHTML
+4871	Uripake lempitan ing preferensi Kode lan Pisah kanggo sumber daya XML/CSS iki.
+4872	Golek ing sumber mentah saiki
+4873	Benerake draf XHTML aktif sadurunge ngganti basane.
+4874	Benerake draf sumber sing ora valid sadurunge ngowahi struktur.
+4875	Benerake draf sumber sing ora valid sadurunge ditransformasi.
+4876	Format sumber
+4877	Format atribut XHTML tanpa ngowahi teks
+4878	Menyang tag XML utawa kurung CSS pasangane
+4879	Menyang baris lan kolom sumber
+4880	Pamasangan tag mbutuhake sumber XML utawa XHTML.
+4881	Bukak referensi sumber lokal
+4882	Bukak sumber lembar gaya
+4883	Pratinjau transformasi Resiki HTML
+4884	Ganti jeneng tag sumber sing ngemot
+4885	Ganti ing sumber mentah saiki
+4886	Pilih paragraf revisi ing Desain utawa Kode dhisik.
+4887	Pilih paragraf revisi ing Desain, utawa selehake kursor Kode ing elemen.
+4888	Pilih sumber daya XHTML revisi sing bisa ditulis dhisik.
+4889	Pilih XHTML revisi sing bisa ditulis ing Kode utawa Pisah dhisik.
+4890	Setel basa dokumen HTML saiki
+4891	Setel basa elemen XHTML sing dipilih
+4892	Lempitan sumber lagi disegerake; coba maneh sedhela maneh.
+4893	Revisi iki ora nduweni sumber daya lembar gaya.
+4894	Sumber iki ora nduweni wilayah multibaris jangkep sing bisa dilempit.
+4895	Sumber iki mung diwaca. Gunakake Golek kanggo mriksa; panggantian mbutuhake XHTML revisi sing bisa ditulis.
+4896	Bukak/tutup lempitan sumber saiki
+4897	Copot bungkus elemen inline sumber sing ngemot
+4898	Gunakake Kode utawa Pisah ing sumber daya teks buku dhisik.
+4899	Bungkus pilihan sumber nganggo tag inline
+4900	Sumber utawa pilihan owah nalika opsi tempel kabukak. Suntingan sing luwih anyar tetep dijaga.
+4901	Isi papan klip ditambahake ing draf Revisi.
+4902	Pilih paragraf XHTML ing Desain, Kode utawa Pisah.
+4903	Validasi sumber
+4904	Cakupan operasi sumber
+4905	Jangkepi nalika ngetik
+4906	Pelengkap ditawakake nalika ngetik tag lan atribut.
+4907	Pelengkap mung ditawakake yen dijaluk.
+4908	Uripake/pateni format inline
+4909	Pilih teks isi XHTML sing didhukung tanpa medhot markup.
+4910	Pilihan iki medhot referensi karakter XML. Pilih karakter sing wutuh.
+4911	Ketik tag basa BCP 47 sing wujude bener, kayata sr-Latn, sr-Cyrl utawa en-GB. Gunakake “Warisan” utawa “Ora dingerteni” kanggo setelan basa kosong.
+4912	Tag basa paling dawa {0} karakter.
+4913	Normalake kelas format sing digawe otomatis
+4914	Copot tag panutup
+4915	Copot tag pambuka
+4916	Pilih teks sing arep diformat dhisik.
+4917	Pilihan iki medhot karakter Unicode.
+4918	Pilihan sumber wis kadaluwarsa.
+4919	Sumber iki ndeklarasikake URI dhasar. Gunakake Buku kanggo nuju sumber dayane; jalur relatif ora dikira-kira.
+4920	File StarDict {0} ora ana.
+4921	File StarDict {0} luwih gedhe saka {1} MB sing didhukung.
+4922	File StarDict {0} rusak.
+4923	Pilih file .ifo saka kamus StarDict.
+4924	{0} dudu file informasi kamus StarDict.
+4925	StarDict versi “{0}” ora didhukung.
+4926	Jalur ekspor ora bisa ditemtokake: {0}
+4927	File iki rusak: dawane {0} ora padha karo sing disebut arsip.
+4928	Gaya mbutuhake siji token kelas sing valid.
+4929	Gaya liya sing nduweni jeneng wis nganggo kelas iki.
+4930	Teks isi
+4931	Ora bisa nrapake {0} ing {1}: deklarasi ing {2} ({3}) ngatur isi sing dipilih. Owahi aturan kuwi utawa pilih nilai liya.
+4932	Format langsung mbutuhake EPUB Revisi sing bisa diedit.
+4933	Nilai sing dijaluk kanggo {0} ing {1} ora bisa ditemtokake ing model CSS sing didhukung. Ora ana sing diowahi.
+4934	Lembar gaya format langsung sing digawe otomatis ‘{0}’ diowahi ing njaba printah format. CSS sing wis ana tetep dijaga.
+4935	Lembar gaya format langsung sing digawe otomatis ‘{0}’ rusak. Benerake ing Kode utawa pulihake sadurunge nrapake format langsung liyane.
+4936	Sambungake lembar gaya format langsung sawise gaya head liyane ing buku.
+4937	Benerake draf XHTML sadurunge nrapake gaya paragraf.
+4938	Irah-irahan {0}
+4939	Revisi owah nalika ngimpor gambar. Buku lan draf saiki tetep disimpen.
+4940	Gaya sing nduweni jeneng mung bisa ngowahi EPUB revisi.
+4941	{0} mbutuhake head XHTML kanggo link lembar gayane.
+4942	Transformasi sing rupa asil etungane ora bisa dijaga wis dilewati.
+4943	Gabung span otomatis sejajar sing padha
+4944	Copot span otomatis sing ora perlu
+4945	Aturan sing ora dienggo tetep dijaga amarga skrip utawa XML sing ora bisa diwaca mbokmenawa ngrujuk kelas sing digawe otomatis.
+4946	Dilewati: markup sumber, selektor gaweyan panulis, aturan kanthi syarat utawa CSS sing ora didhukung ngalangi bukti rupa sing bisa dipercaya.
+4947	Gunakake dhasar otomatis bebarengan karo markup kandel utawa miring visual
+4948	Selehake kursor ing teks isi kanggo nyisipake gambar, utawa pilih gambar sing wis ana kanggo ngedit atribute.
+4949	Kutipan
+4950	Pilih paragraf XHTML.
+4951	Pilih paling ora siji properti format langsung sing didhukung lan nduweni nilai.
+4952	Gaya liya wis dijenengi {0}.
+4953	Gaya mbutuhake jeneng paling dawa {0} karakter lan ID sing tetep.
+4954	Model CSS sing didhukung ora bisa mbuktekake rupa sing padha nalika ngresiki timpaan lokal. Ora ana owahan sing ditetepake.
+4955	Isi sing dipilih utawa gaya sing nduweni jeneng owah nalika anyarane disiapake. Pratinjau maneh pilihan saiki.
+4956	Subjudhul
+4957	Dokumen owah nalika nrapake gaya. Draf tetep disimpen; pilih paragraf lan coba maneh.
+4958	Lembar gaya otomatis kanggo gaya sing nduweni jeneng diowahi ing njaba editor gaya; jaga lan tinjau ing sumber sadurunge ngedit gaya: {0}
+4959	Gaya sing nduweni jeneng kuwi wis ora ana.
+4960	Katalog gaya sing nduweni jeneng rusak: {0}
+4961	Pilihan paragraf wis kadaluwarsa; pilih maneh.
+4962	Teks owah sadurunge format karaktere ditrapake. Pilih maneh.
+4963	Tag gaya paragraf ora didhukung.
+4964	Nilai {0} ora didhukung: {1}
+4965	Draf sumber aktif ora valid; benerake sadurunge ngratakake saka Kode.
+4966	Sinkronisasi dikunci: tututi navigasi
+4967	Sinkronisasi manual: jaga posisi mandhiri
+4968	Ora ana lokasi semantik ing dokumen aktif. Pilih teks utawa gulung menyang paragraf.
+4969	Bukak dokumen ing saben sumber buku sing dipilih sadurunge nyinkronake.
+4970	Sumber sing dipilih wis diratakake · sambungan PDF nganggo jangkar kaca
+4971	Tampilake lan muat paling ora rong sumber sing dipilih kanggo nyinkronake.
+4972	PDF + Asli + Revisi
+4973	Asli + Revisi
+4974	Grup sinkronisasi: Asli + Revisi
+4975	Grup sinkronisasi: PDF + Asli
+4976	Grup sinkronisasi: PDF + Asli + Revisi
+4977	Grup sinkronisasi: PDF + Revisi
+4978	Dikunci — tututi navigasi
+4979	Manual — ratakake yen dijaluk
+4980	PDF: perlu kalibrasi kaca
+4981	PDF: ora ana tetenger kaca sumber
+4982	Asli: ora ana jangkar teks/kaca sing cetha
+4983	Revisi: ora ana jangkar teks/kaca sing cetha
+4984	Sinkronake saiki saka sumber aktif
+4985	PDF + Asli
+4986	PDF + Revisi
+4987	Nyiapake sinkronisasi kanggo buku iki…
+4988	PDF: ora ana kaca ing teks pindaian sing cocok karo bagean teks iki
+4989	Gulungan sinkron sing alus
+4990	Sinkronake gulungan
+4991	Sinkronisasi
+4992	Sinkronisasi gagal: {0}
+4993	Panel aktif ana ing njaba grup sinkronisasi sing katon.
+4994	Trapake koreksi tipografi sing wis ditinjau
+4995	Ejaan ASCII
+4996	Ana sing ilang: ejaan ASCII mbuwang tandha utawa huruf sing ora bisa dipulihake maneh.
+4997	Ditinggal kaya sing ditulis: tembung iki nduweni huruf tanpa ejaan ASCII.
+4998	Normalisasi Unicode kanonik
+4999	{0} · {1} dadi {2}
+5000	Jabarake ligatur panyajian
+5001	Sambung pedhotan baris OCR sing mbokmenawa
+5002	Selehake siji kursor ing teks isi XHTML kanggo nyisipake karakter iki.
+5003	Tandha wacan biasa
+5004	Ditinggal kaya sing ditulis: tandha petik kanggo basa teks iki ora dingerteni. Deklarasikake basane utawa pilih tandha wacan biasa.
+5005	Ditinggal kaya sing ditulis: tandha petik iki ora nduweni pasangan, utawa bisa mbukak lan uga bisa nutup kutipan.
+5006	Copot tandha hubung alus
+5007	Pilih aturan tandha petik sing eksplisit kanggo basa iki.
+5008	Pilih teks panulis utawa pilih sumber daya HTML saiki minangka cakupan koreksi.
+5009	Transliterasi Serbia
+5010	Owahan huruf gedhe-cilik
+5011	Teks ora bisa diowahi amarga wujud XHTML-e ora bener ing baris {0}, kolom {1}. Ora ana sing diowahi.
+5012	Ditinggal kaya sing ditulis: owahan iki kudu mindhah markup ing njero teks iki.
+5013	Priksa tembung iki: ater-ater bisa rampung ing njero lj, nj utawa dž, sing diwaca minangka siji huruf.
+5014	Ditinggal kaya sing ditulis: tembung iki nduweni karakter ing njaba alfabet Serbia, kayata tembung manca, rumus utawa jeneng kanthi angka.
+5015	Priksa tembung iki: bisa uga angka Romawi, sing tetep nganggo huruf Latin.
+5016	Pratinjau ngluwihi wates koreksi. Pilih rentang sing luwih cilik.
+5017	Tandha hubung dienggo minangka tandha pisah
+5018	Apostrof lurus
+5019	Tandha petik lurus
+5020	Telung titik
+5021	Pilih spasi tanpa pedhot utawa tandha hubung alus.
+5022	Normalake spasi
+5023	Ana lisensi gawan sing ora ana.
+5024	Tampilan rupa: {0} · pangolahan lokal
+5025	BookProof
+5026	Kasedhiya ing tampilan Desain utawa Pisah; kode sumber iku terusan.
+5027	Buku
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Buku gawan ora ngasilake beda editorial sing samesthine.
+5032	Navigasi owahan gagal: {0}
+5033	 · sumber sing dipriksa wis dipilih
+5034	Tampilan sumber mentah. Owahan semantik disebut ing Owahan; gunakake Desain utawa Pisah kanggo tandha beda visual.
+5035	Alur editor terusan ora nduweni nomer lembar rendheran.
+5036	Ora bisa mbukak sumber daya: {0}
+5037	Demo
+5038	Demo ora bisa dimuat: {0}
+5039	Demo wis dimuat · pangolahan lokal
+5040	Desain lan Pisah kasedhiya kanggo dokumen HTML/XHTML. Sumber daya iki nganggo Kode.
+5041	Ing Desain, teks Asli sing dicopot dicoret lan teks Revisi sing disisipake digarisi ngisore. Werna dadi pituduh tambahan. Owahan uga nyebut teks sing Ditambah, Dicopot utawa Diowahi.
+5042	Buwang
+5043	Buwang draf iki
+5044	Tampilake kertas dokumen peteng tanpa ngowahi werna buku utawa pindaian PDF.
+5045	{0} · {1}
+5046	Dokumen
+5047	Panel sing diedit iki nampilake drafe utawa pratinjau valid pungkasan tanpa tandha beda sing ditetepake. Bandhingan lan Owahan nganggo sumber sing wis ditetepake.
+5048	Bisa diedit · draf bebarengan
+5049	Font
+5050	Pitulungan
+5051	SUMBER HTML
+5052	Gambar
+5053	Inspektur
+5054	Inspektur didhelikake · bisa ditampilake maneh saka Panel utawa Telusuri printah
+5055	Basa antarmuka: {0} · ditrapake nalika BookProof diwiwiti maneh · basa buku ora owah
+5056	Konfigurasi Studio ora valid. Dimensi jendhela, tundhan operasi lan wates rendher/cache PDF kudu nilai positif sing valid; debounce oleh nol.
+5057	Basa…
+5058	Lisensi lan kabar pihak katelu
+5059	Kertas dokumen padhang
+5060	Pratinjau gandheng · bisa diedit
+5061	Sumber daya gawan ora ana: {0}
+5062	Verifikasi PDF/gambar/font asli sistem gagal.
+5063	Verifikasi rendher SVG asli sistem gagal.
+5064	Verifikasi pambentukan teks asli sistem gagal.
+5065	Ora ana PDF
+5066	Editor EPUB
+5067	Bukak lembar gaya
+5068	{0} wis dibukak
+5069	PDF asli
+5070	PDF
+5071	Perataan PDF
+5072	Zoom PDF
+5073	package.opf
+5074	PDF · {0} · Mung diwaca · Kaca PDF {1} saka {2} · {3}
+5075	PDF 3 arah
+5076	BookProof · Pratinjau desain
+5077	Potret proyek wis disimpen; owahan sing luwih anyar durung disimpen
+5078	Asli mung diwaca
+5079	Versi pamulihan ora bisa ditulis: {0}
+5080	Versi pamulihan ora bisa dipulihake: {0}
+5081	Lembar editor {0}/{1}
+5082	Lembar editor rendheran: {0} saka {1}; pambagian kaca iki mung kanggo tampilan.
+5083	Ganti tanpa nyimpen
+5084	Ganti PDF sumber
+5085	Ganti ukuran sumber sing katon tanpa ngganti editore.
+5086	 · sumber daya wis dibukak; rentang persis ora dilaporake
+5087	EPUB REVISI
+5088	Simpen minangka
+5089	Simpen proyek, banjur tutup
+5090	Simpen proyek saiki sadurunge nerusake? “Simpen” kalebu kabeh draf sumber. “Buwang” mbuwang kabeh draf sumber sing durung ditrapake ing file sing kabukak lan sing ora aktif. “Batal” njaga sesi saiki.
+5091	Simpen proyek saiki sadurunge ngganti PDF? “Ganti tanpa nyimpen” njaga kabeh draf buku, nanging ngreset kalibrasi lan verifikasi PDF kanggo pindaian anyar.
+5092	Pisah buku dadi kaca cetake ing tetenger kacane dhewe; buku tanpa tetenger tetep dadi siji lembar
+5093	Tampilake garisan opsional
+5094	 · lempitan/pamasangan ora kasedhiya
+5095	Kolom sumber wis diimbangake
+5096	 · diwatesi {0} wilayah
+5097	Lempitan sumber dianyari · teks buku lan riwayat draf ora owah{0}
+5098	{0} · {1} · Sumber {2}:{3}
+5099	\nWilayah lempitan lan pasangan tag/kurung sing diindeks paling akeh {0}.
+5100	 · wates wilayah lempitan/sorotan wis tekan

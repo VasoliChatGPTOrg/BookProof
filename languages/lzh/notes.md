@@ -68,3 +68,32 @@
 | 襯線, 等寬 | serif, monospace | the line that lines the stroke; equal width |
 | 長橫線, 短橫線, 尖引號 | em dash, en dash, guillemets | long line; short line; pointed quotation marks |
 | 副名 | file extension | the secondary name after the dot |
+| 推擬 | heuristic | "infer and propose"; 推擬之議 is its proposal |
+| 印件 | a print, the prepared output | the printed piece |
+| 印件診錄, 歷錄詳略 | print diagnostics, log level | the record of an examination; the record "in full or in brief" |
+| 印書之機 | print engine | "machine that prints"; 印機 is the printer |
+| 成式 | preset | "established form", as in 營造法式 |
+| 掩值 | override | the value that covers another; from 掩 in the terms |
+| 偏移, 遞移 | offset, creep | "shift aside"; "shift by degrees" |
+| 校準 | calibration | "check against the standard" |
+| 實葉 | physical page | the leaf that is really there, against the page that is named |
+| 正面葉, 背面葉, 紙面 | recto, verso, side of a sheet | the front, the back and the face of the paper |
+| 方域, 域 | rectangle, region | a squared field |
+| 節選 | subset of a font | "choose a part" |
+| 約寫 | CSS shorthand | "written in brief" |
+| 浮置, 內白 | float, padding | "set adrift"; the blank within |
+| 合行, 換場 | unwrap lines, scene break | "join the lines"; "change of scene", from the theatre |
+| 結構樹, 結構完整 | structure tree, well-formed | the tree of the structure; "whole in structure" |
+| 溢邊框, 裁框, 紙框 | bleed box, trim box, media box | frames named after 溢邊, 裁, 紙 |
+| 供者 | provider (spelling, OCR) | "the one who supplies" |
+| 略例, 盡略 | ignore rule, ignore all | "precedent for passing over"; "pass over all" |
+| 隨檢 | live check | "checks as one goes" |
+| 易文之列 | replacement list | list of substitute texts |
+| 粗筆, 筆畫 | marker, stroke | "thick brush"; stroke of a character |
+| 指矢 | pointer | "arrow that points" |
+| 淨覽 | clean screen | "unencumbered reading" |
+| 書出 | render a citation | "write out" |
+| 解連 | unlink | "undo the link" |
+| 內具 | bundled, built in | "had within" |
+| 目見, 推得, 來歷 | observed, inferred, provenance | "seen by eye"; "got by inference"; where it came from |
+| 桌上版 | desktop application | the version for the desk |

@@ -255,7 +255,7 @@
 2955	Deklarasi singkatan ing {1} sing tetep duwe werna, amarga saringan werna ora njupuk werna saka singkatan sing ora dijabarake: {0}.
 2956	{0}, baris {1}
 2957	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing kabeh buku.
-2958	Tata letak cetak ora bisa nggambar {0}.
+2958	Tata letak cetak ora bisa nggambar gambar {0}.
 2959	Tata letak cetak ora bisa ngemot {0}; sing ngrujuk mrana dicetak tanpa sumber daya iku.
 2960	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.
 2961	{1} duwe konten sing ora bisa ditata cetakan kaya karepe buku: <{0}>, {2}×. Bandhingake kaca cetak karo buku.
@@ -281,7 +281,7 @@
 2981	Anotasi wis owah; coba maneh.
 2982	Trapake utawa buwang draf sadurunge ngganti buku.
 2983	Trapake utawa buwang draf {0} sadurunge Wurungake utawa Baleni owahan sing ditetepake.
-2984	Buffer kagungane sesi liya.
+2984	Buffer duweke sesi liya.
 2985	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Proyek asli dilindhungi supaya ora ditimpa.
 2986	Dandani draf sumber sing ora valid sadurunge ngedit konten iki.
 2987	Konflik draf ing {0}; muat maneh utawa buwang draf.

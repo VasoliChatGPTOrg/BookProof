@@ -50,7 +50,7 @@
 1850	Owahan iku wis ora ana ing daptar Owahan; telusuri maneh.
 1851	Asil iku wis ora kasedhiya; telusuri maneh.
 1852	Panelusuran gagal: {0}
-1853	Dokumen saiki · pilih dhisik sumber buku asli/revisi. PDF ora bisa ditelusuri teksé.
+1853	Dokumen saiki · pilih dhisik sumber buku asli/revisi. PDF ora bisa digunakake kanggo nelusuri teks.
 1854	Edisi iki ora ngemot Golek.
 1855	EPUB revisi · {0}
 1856	{0}: {1}
@@ -128,7 +128,7 @@
 1928	Verifikasi PDF dibusak
 1929	 {0}.
 1930	Ora ana PDF sing dimuat. Buka pindaian sumber minangka referensi mung diwaca.
-1931	Pratinjau PDF mung diwaca · kaca fisik {0} saka {1}. {2}.
+1931	Pratinjau PDF mung diwaca · kaca fisik {0} saka {1}. {2}. 
 1932	Ora ana kothak referensi.
 1933	Kothak referensi manual; ora ana verifikasi tinjauan sing dicathet.
 1934	{0} · kaca PDF {1} saka {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Kothak garis pedhot nandhani panggonan label referensi sing ditampilake diwaca.
 1939	Kothak referensi manual. Iki ora nandhani owahan apa wae minangka wis diverifikasi.
 1940	Lapisan teks PDF ora bisa diwaca; pindaian mung disinkronake nganggo tetenger kaca sing wis dikalibrasi.
-1941	Kaca PDF mung diwaca {0}.
+1941	Kaca PDF mung diwaca {0}. 
 1942	PDF owah utawa kothake ora valid. Pilih maneh wilayah referensi.
 1943	Verifikasi owahan sing dipilih karo PDF
 1944	Jangkar eksplisit: {0}. Pilih larik kanggo nyetel utawa nyopot.

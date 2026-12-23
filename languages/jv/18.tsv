@@ -1,0 +1,300 @@
+5101	Basa elemen sing dipilih…
+5102	Buka EPUB kanggo miwiti
+5103	Tandha BookProof ora nduweni jalur vektor.
+5104	Tandha BookProof kudu nganggo kothak tampilan kanonik 24 unit.
+5105	Katalog antarmuka Serbia ora ana ing build iki.
+5106	{0} · {1}\n\nDokumen iki nduweni draf sing durung ditrapake. “Simpen proyek” kalebu kabeh draf sing kabukak. “Buwang” mung ngenani draf iki. Nutup ora tau nyopot sumber daya saka EPUB.
+5107	Temuan iki nggambarake isi sing wis ditetepake; sumbere nduweni draf sing ngenteni. Trapake utawa buwang draf kuwi lan lakokake Validasi, utawa gunakake diagnostik sintaksis sumbere saiki.
+5108	Objek non-Exception sing ora ditangani: {0}
+5109	UTF-8
+5110	UTF-8 nalika ditrapake
+5111	Profil validasi diganti · validasi lan Ekspor nganggo profil iki · simpen proyek supaya tetep ana
+5112	Validasi: {0}
+5113	Entenana operasi piranti utawa dokumen saiki.
+5114	XHTML
+5115	Papan klip sistem ora kasedhiya.
+5116	Printah iki ora kasedhiya kanggo sumber sing dipilih.
+5117	Ganti…
+5118	Gambar iki ora bisa didekode.
+5119	Pandhu mung kanggo tampilan: · spasi, → tab, ° spasi tanpa pedhot, ¬ tandha hubung alus, ↵ pamedhot baris, ¶ pungkasan paragraf. Salin lan ekspor njaga teks asli.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Basa antarmuka: {0} · ruang kerja sing kabukak saiki nganggo basa iki · basa buku ora owah
+5123	Owahi tag
+5124	Font teks
+5125	Mbukak…
+5126	Dibatalake · ruang kerja ora nduweni asil anyar nganti disegerake sabanjure
+5127	Mbandhingake lan nata letak…
+5128	Validasi…
+5129	Ngrendher kaca PDF…
+5130	Nelusuri…
+5131	tindakan antarmuka
+5132	Telusuri ing Endi Wae (Shift kaping pindho); mung printah: {0}
+5133	Nggambar tetenger kaca cetak saka buku dhewe (doc-pagebreak) kanthi label kacane. BookProof ora tau ngarang pamedhot kaca: buku tanpa tetenger ora nampilake apa-apa.
+5134	macOS ngarantina salinan BookProof iki sing ora ditandhatangani. Yen sumbere dipercaya, idini mung salinan iki supaya bisa dibukak? [y/N]
+5135	Lakokake BookProof.sh ing Terminal kanggo ninjau lan ngidini salinan undhuhan iki sadurunge dibukak.
+5136	Mbukak BookProof dibatalake.
+5137	macOS ora bisa ngidini salinan BookProof iki. Priksa yen foldere bisa diowahi, banjur lakokake BookProof.sh maneh.
+5138	Paket BookProof gagal ing pamriksan integritas file. Priksa rincian ing ndhuwur, banjur undhuh lan ekstrak salinan anyar saka rilis GitHub resmi.
+5139	Tema aplikasi
+5140	Kategori
+5141	{0} {1}
+5142	Temuan validasi miturut kategori: {0}
+5143	Daptar masalah validasi saka kabeh kategori
+5144	Mung daptar masalah validasi ing {0}
+5145	Validasi dibatalake · asil lengkap pungkasan tetep disimpen
+5146	Draf ({0})
+5147	Cilikake jendhela
+5148	Gedhekake utawa pulihake jendhela
+5149	Tutup jendhela
+5150	Basa {0}
+5151	Pita
+5152	Ora ana teks sing dipilih
+5153	Menehi garis ngisor ing teks sing diformat langsung, nganggo atribut style utawa kelas format otomatis, supaya beda karo teks sing mung marisi gaya sing nduweni jeneng. Tandha iki ora tau mlebu ing buku.
+5154	Nandhani teks sing beda ing antarane buku sing dibandhingake. Mateni tandha tetep njaga bandhingan, saringane lan owahan sing dipilih; tandha iki ora tau mlebu ing buku.
+5155	Copot {0} saka proyek?
+5156	Anyari rekaman saka Zotero
+5157	Dhuwur baris
+5158	Pilih buku asli utawa PDF kanggo dibandhingake karo revisi
+5159	Edit
+5160	Bandhingake
+5161	Maca
+5162	Cetak / Tata huruf
+5163	Struktur
+5164	Tinjauan / Pamriksan basa
+5165	Panerbitan
+5166	Gaya / Tipografi
+5167	Referensi / Riset
+5168	Aksesibilitas
+5169	Otomatisasi
+5170	Perancang ruang kerja
+5171	Ruang kerja {0}
+5172	Ruang kerja {0} wis kabukak.
+5173	Golek ndaptar panggonan ing Revisi sing nyebut {0}: {1}.
+5174	Kategori telusuran {0} ora valid utawa dobel.
+5175	Registrasi menu aplikasi kanggo {0} ora valid utawa dobel.
+5176	Registrasi pita kanggo {0} ora valid utawa dobel.
+5177	Registrasi ruang kerja kanggo {0} ora ana, dobel utawa ora valid.
+5178	Ruang kerja kanthi jeneng {0}, utawa kanthi identitas sing padha, wis disimpen. Ganti, utawa simpen loro-lorone nganggo jeneng anomer?
+5179	Ganti
+5180	Simpen loro-lorone
+5181	Tawakake jeneng, atribut, kelas, ID lan link XHTML nalika ngetik tag. Ora ana sing disisipake nganti saran dipilih; {0}+Spasi mesthi njaluk saran.
+5182	Mbukak pisanan ing macOS: lakokake BookProof.sh ing Terminal. Build iki ora nduweni tandha tangan Apple Developer ID lan ora dinotarisasi. macOS bisa nyebut aplikasi undhuhan sing ora ditandhatangani minangka rusak. Peluncur mriksa kabeh file aplikasi ing paket, banjur takon sadurunge nyopot karantina mung saka BookProof.app iki. Idini mung undhuhan sing sumbere dipercaya. Sawise diidini, BookProof.app bisa dibukak kaya biasane.
+5183	Profil
+5184	Setelan kaca
+5185	Jilidan
+5186	Kolom
+5187	Pratinjau
+5188	Setelan
+5189	Font
+5190	Perataan
+5191	Jarak
+5192	Alur teks
+5193	CSS lan gaya
+5194	Teks
+5195	Heuristik
+5196	Struktur
+5197	Transformasi
+5198	Tinjauan
+5199	Sampul
+5200	Daptar isi lan indeks
+5201	Header lan footer
+5202	Output
+5203	Lembar lan jilidan
+5204	Rentang output
+5205	Priksa pracetak
+5206	Cetak
+5207	Pilih gambar sampul pangganti
+5208	Pratinjau cetak
+5209	Edisi iki ora ngemot piranti referensi.
+5210	Edisi iki ora ngemot Zotero.
+5211	Registrasi panel kanggo {0} ora valid utawa dobel.
+5212	Panel iki ora dipasang ing edisi iki.
+5213	Bandhingake edisi
+5214	Impor pustaka bibliografi
+5215	Lokator referensi
+5216	Sumber sing dienggo
+5217	Segerake sitasi lan daptar pustaka
+5218	Koordinat sumber
+5219	Sambungan Zotero
+5220	Sambungan API web Zotero
+5221	Katalog antarmuka {0} ora nduweni teks ing {1}
+5222	EPUB 2 mbutuhake spine sing nuduhake item NCX ing manifes.
+5223	NCX ing EPUB 2 kudu ngemot peta navigasi kanthi paling ora siji entri.
+5224	EPUB 2 ora ndhukung elemen XHTML iki: {0}.
+5225	EPUB 3 mbutuhake persis siji item manifes kanthi properti nav.
+5226	Dokumen navigasi EPUB 3 kudu ngemot elemen navigasi toc.
+5227	Aturan EPUB iki mbutuhake paket OPF sing valid.
+5228	Aturan sing dipilih mbutuhake paket versi {0}. Sing ditemokake {1}.
+5229	Lembar gaya sing diimpor perlu ditinjau kanthi eksplisit; sumber daya ing njerone ora dijupuk.
+5230	Ana URL CSS sing nuduhake njaba buku.
+5231	{0}: priksa aturan content/counter kapisah saka beda leksikal.
+5232	Metadata: {0}
+5233	Diowahi
+5234	Ora ana link bali menyang referensi iki.
+5235	href ora ana
+5236	(tanpa ID)
+5237	Kaca iki ora bisa disambungake nganggo ID.
+5238	Tambah aria-label utawa title ing tetenger kaca.
+5239	CATHETAN ASLI\n{0}\n\nCATHETAN REVISI\n{1}
+5240	Metadata paket
+5241	{0} · priksa posisi tetenger
+5242	{0}: tetenger {1}. Dibedakake miturut dokumen lan ID.
+5243	Referensi cathetan sikil pedhot
+5244	Link internal pedhot
+5245	CSS ndhelikake isi
+5246	Impor CSS
+5247	Ngurai CSS
+5248	ID dobel
+5249	Kompatibilitas isi EPUB
+5250	Navigasi EPUB
+5251	Versi paket EPUB
+5252	Panangan acara
+5253	URL sing bisa dilakokake
+5254	Sumber daya CSS eksternal
+5255	Sumber daya eksternal
+5256	Cathetan sikil ditambah
+5257	Konteks jangkar cathetan sikil owah
+5258	Isi cathetan sikil
+5259	Label cathetan sikil owah
+5260	Cathetan sikil pindhah
+5261	Cathetan sikil pindhah menyang teks utama
+5262	Cathetan sikil pindhah metu saka teks utama
+5263	Referensi cathetan sikil
+5264	Cathetan sikil dicopot
+5265	Teks cathetan sikil owah
+5266	Isi CSS otomatis
+5267	Isi sing didhelikake
+5268	Impor
+5269	Gaya inline
+5270	Link bali cathetan sikil ora ana
+5271	Lembar gaya ora ana
+5272	Konteks kaca owah
+5273	ID kaca ora ana
+5274	Label kaca owah
+5275	Label kaca ora ana
+5276	Target daptar kaca dudu tetenger kaca
+5277	Tetenger kaca ditambah
+5278	Tetenger kaca dicopot
+5279	Label kaca dobel
+5280	Atribut ora disarujuki
+5281	Kelas ora disarujuki
+5282	Properti CSS ora disarujuki
+5283	Elemen ora disarujuki
+5284	Metadata ora disarujuki
+5285	Cathetan sikil tanpa referensi
+5286	SADURUNGE\n{0}\n\nSAWISE\n{1}
+5287	Buku wutuh
+5288	Profil ora valid.
+5289	Profil validasi aktif ora ngidini tandha inline sing disalin.
+5290	{0} lan {1} liyane
+5291	Profil validasi aktif ora ngidini {0}. Edit draf utawa ganti profil kanthi eksplisit; draf tetep disimpen.
+5292	Nrapake draf iki bakal nuwuhake {0}. Benerake draf; draf tetep disimpen lan buku ora owah.
+5293	Profil validasi ora nduweni {0}.
+5294	Format inline sing disalin ngemot tandha sing ora didhukung.
+5295	Saben larik pangganti mbutuhake persis telung kolom sing dipisah tab.
+5296	Tembung {0} nduweni pangganti sing bentrok kanggo {1}.
+5297	Gambaren ing paragraf kanggo nambah tinta.
+5298	Ketik basa sing valid, siji tembung sumber lan pangganti sing bisa dienggo.
+5299	Tembung pangiket kudu token sing ora kosong lan tanpa spasi.
+5300	Ketik istilah sing ora kosong lan ngemot huruf.
+5301	Setelan koreksi tipografi ora valid.
+5302	Ketik pola harfiah sing ora kosong lan pangganti sing valid nganggo lawas => anyar.
+5303	Temuan iki ora nawakake pangganti kuwi.
+5304	Pilih teks sing arep dianotasi dhisik.
+5305	Pilih paling ora siji koreksi eksplisit sadurunge mratinjau.
+5306	Pilih tag basa sing valid kanggo koreksi tandha petik, pangiket tembung utawa OCR.
+5307	Panyimpenan kredensial sistem nolak utawa gagal ngladeni panjaluk.
+5308	Panyimpenan kredensial sistem ora mangsuli ing wektune.
+5309	Jeneng kredensial kasusun saka 1 nganti 64 huruf ASCII, angka, tandha hubung, garis ngisor utawa titik.
+5310	Sistem iki ora nyedhiyakake panyimpenan kredensial sing aman, mula rahasiane ora disimpen.
+5311	Pustaka referensi mangsuli nganggo wujud sing ora bisa diwaca BookProof.
+5312	Pustaka referensi desktop mung diwaca saka komputer iki.
+5313	Aplikasi pustaka referensi ora mangsuli ing komputer iki.
+5314	Pustakaku
+5315	Pustaka referensi kuwi ora ditawakake panyedhiya iki.
+5316	Kunci API Zotero ora diidini maca pustaka apa wae.
+5317	Kunci API Zotero mung kasusun saka huruf lan angka.
+5318	Zotero nolak kunci API. Kunci ora dikirim maneh nganti disambungake nganggo kunci sing valid.
+5319	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Coba maneh sawetara menit engkas.
+5320	API web Zotero ora bisa digayuh. Priksa sambungan internet.
+5321	Sambungake
+5322	Pedhot
+5323	Priksa maneh
+5324	Nggoleki Zotero ing komputer iki…
+5325	Zotero lagi mlaku lan pustakane bisa diwaca.
+5326	Zotero ora mlaku ing komputer iki.
+5327	Wiwiti Zotero 7 utawa sing luwih anyar, banjur priksa maneh.
+5328	Zotero lagi mlaku nanging ora ngidini aplikasi liya maca pustakane.
+5329	Ing Zotero, bukak Settings, pilih Advanced lan uripake “Allow other applications on this computer to communicate with Zotero”, banjur priksa maneh.
+5330	Zotero versi iki mangsuli nganggo cara sing ora bisa diwaca BookProof.
+5331	Anyari Zotero utawa BookProof, banjur priksa maneh.
+5332	Ana program liya sing mangsuli ing panggonan Zotero ngrungokake.
+5333	Tutup program sing nganggo port 23119 utawa wiwiti maneh Zotero, banjur priksa maneh.
+5334	BookProof mung maca saka Zotero ing komputer iki lan ora tau ngowahi pustaka panjenengan. Medhot sambungan njaga saben rekaman lan sitasi sing wis ana ing proyek.
+5335	Zotero wis kasambung.
+5336	Zotero wis dipedhot; sitasi sing disimpen ora owah.
+5337	Zotero Desktop mung bisa disambungake ing aplikasi desktop.
+5338	Pustaka
+5339	Koleksi
+5340	Kabeh item
+5341	Telusuri judhul, panggawe, taun utawa pengenal
+5342	Muat liyane
+5343	Tambah menyang proyek
+5344	Tambah {0} menyang proyek
+5345	Nampilake {0} saka {1} rekaman.
+5346	Zotero ora mangsuli. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
+5347	Zotero ora mangsuli, lan ora ana rekaman sing wis diwaca sadurunge sing cocok.
+5348	Ora ana rekaman sing cocok.
+5349	{0} · ing proyek
+5350	Sambungake Zotero dhisik.
+5351	Zotero ora mangsuli lan pustakane durung tau diwaca. Priksa sambungan.
+5352	Rekaman sing ditambahake menyang proyek: {0}; wis ana: {1}, owah ing Zotero lan ditinggal kanggo “Anyari saka Zotero”: {2}.
+5353	Zotero Desktop
+5354	Web Zotero
+5355	{0} ({1})
+5356	Zotero nolak kunci iki. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
+5357	Zotero njaluk BookProof ngenteni. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
+5358	Zotero ora bisa diwaca saiki, lan ora ana rekaman sing wis diwaca sadurunge sing cocok.
+5359	Gawe kunci ing zotero.org/settings/keys sing oleh maca pustaka panjenengan lan grup sing disitasi, banjur tempel ing kene. Akses nulis ora dibutuhake.
+5360	Kunci API Zotero
+5361	Kunci API Zotero mung kasusun saka huruf lan angka.
+5362	Takon Zotero apa sing oleh diwaca kunci iki…
+5363	API web Zotero kasambung minangka {0}.
+5364	Zotero nolak kunci iki: kuncine kleru, dicabut utawa ora oleh maca pustaka apa wae. Kunci ora dikirim maneh; sambungake nganggo kunci sing valid.
+5365	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake sawetara menit engkas.
+5366	API web Zotero ora bisa digayuh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake yen sambungan wis bali.
+5367	API web Zotero mangsuli nganggo cara sing ora bisa diwaca BookProof.
+5368	API web Zotero durung kasambung.
+5369	Elinga kunci ing piranti iki
+5370	Piranti iki ora nyedhiyakake panyimpenan kredensial sing aman kanggo BookProof, mula kunci ora bakal dieling: kunci mung disimpen nganti BookProof ditutup lan ora tau ditulis ing disk.
+5371	Kunci sing dieling disimpen ing panyimpenan kredensial aman saka sistem iki (Credential Manager, Keychain utawa Secret Service) nganti sambungan dipedhot, lan mung dikirim menyang Zotero nalika nyegerake. Yen ora, kunci mung disimpen nganti BookProof ditutup.
+5372	Ora ana Secret Service (kayata GNOME Keyring utawa KWallet) sing mangsuli liwat secret-tool ing sesi iki, mula kunci ora bakal dieling: kunci mung disimpen nganti BookProof ditutup lan ora tau ditulis ing disk.
+5373	BookProof mung maca pustaka Zotero panjenengan. BookProof ora tau ngirim teks buku lan ora tau ngowahi pustaka. Medhot sambungan nyopot kunci lan njaga saben rekaman lan sitasi sing wis ana ing proyek.
+5374	Kunci API web Zotero dieling ing piranti iki. Segerake kanggo nyambungake nganggo kunci kuwi.
+5375	Kunci dieling ing piranti iki nganti sambungan dipedhot.
+5376	Panyimpenan kredensial sistem nolak nyimpen kunci, mula kunci ora bakal dieling lan mung tahan nganti BookProof ditutup.
+5377	Panyimpenan kredensial sistem nolak menehake kunci sing dieling, mula ora ana sing dikirim menyang Zotero. Idini akses lan segerake maneh, utawa sambungake nganggo kunci.
+5378	API web Zotero wis dipedhot, nanging panyimpenan kredensial sistem nolak nyopot kunci. BookProof ora bakal nggunakake maneh; copot entri “{0}” ing kana.
+5379	API web Zotero wis dipedhot lan kuncine dicopot; sitasi sing disimpen ora owah.
+5380	Ora ana kunci API web Zotero sing disimpen. Sambungake nganggo kunci.
+5381	Sambungake API web Zotero dhisik.
+5382	API web Zotero mung bisa disambungake ing aplikasi desktop.
+5383	Proyek iki ora nduweni rekaman sing diwaca saka Zotero.
+5384	Owah ing Zotero: {0}; ora owah: {1}; wis ora ana ing pustakane: {2}; ora diwaca: {3}. “Anyari” mung ngganti rekaman sing owah, minangka sawijining langkah sing bisa diwurungake, lan njaga liyane kaya sing disimpen.
+5385	Rekaman proyek
+5386	Anyari
+5387	Anyari {0}
+5388	owah ing Zotero: {0}
+5389	ora owah
+5390	wis ora ana ing pustaka Zotero-ne; rekaman sing disimpen tetep ana
+5391	ora diwaca amarga pustakane ora bisa diwaca; rekaman sing disimpen tetep ana
+5392	Rekaman sing dianyari saka Zotero: {0}; wis ora ana ing kana: {1}, ora diwaca: {2}, loro-lorone tetep kaya sing disimpen. “Segerake” ngrendher sitasi maneh.
+5393	jinis
+5394	judhul
+5395	tanggal
+5396	edisi
+5397	basa
+5398	wadhah
+5399	panggawe
+5400	versi

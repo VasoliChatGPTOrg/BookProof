@@ -258,7 +258,7 @@ Subscript	下標
 Bold	粗體
 Italic	斜體
 Underline	底線
-! language	Write Hong Kong Cantonese 口語, never Mandarin or 書面語. Function words: 嘅 (的, 之), 唔 (不), 冇 (沒有, 無), 未 (還沒), 咗 (了), 緊 (正在), 喺 (在), 係 (是), 嚟 (來), 啲 (些), 呢個／呢啲 (這), 嗰個／嗰啲 (那), 佢／佢哋 (他, 它, 他們), 畀 (給, 被), 俾人／畀…verb (被), 將 (把), 同 (和, 與), 或者 (或), 由…到 (從…至), 都 (也), 仲 (還), 先 (才), 就 (則), 而家 (現在), 之後／跟住 (然後), 點樣 (如何), 邊個／邊度 (哪個, 哪裡), 乜嘢 (什麼), 係咪 (是否), 冇得／唔可以／verb + 唔到 (不能, 無法), 要 (需要, 必須), 唔使 (不必), 唔好 (請勿), 淨係 (僅, 只), 如果 (若), 因為 (由於), 即刻 (立即), 一齊 (一起), 完全冇 (毫無)
+! language	Write Hong Kong Cantonese 口語, never Mandarin or 書面語. Function words: 嘅 (的, 之), 唔 (不), 冇 (沒有, 無), 未 (還沒), 咗 (了), 緊 (正在), 喺 (在), 係 (是), 嚟 (來), 啲 (些), 呢個／呢啲 (這), 嗰個／嗰啲 (那), 佢／佢哋 (他, 它, 他們), 畀 (給; 被 only with an agent named: 畀樣式表蓋過, never 畀拒絕 alone), 將 (把), 同 (和, 與), 或者 (或), 由…到 (從…至), 都 (也), 仲 (還), 先 (才), 就 (則), 而家 (現在), 之後／跟住 (然後), 點樣 (如何), 邊個／邊度 (哪個, 哪裡), 乜嘢 (什麼), 係咪 (是否), 冇得／唔可以／verb + 唔到 (不能, 無法), 要 (需要, 必須), 唔使 (不必), 唔好 (請勿), 淨係 (僅, 只), 如果 (若), 因為 (由於), 即刻 (立即), 一齊 (一起), 完全冇 (毫無)
 ! verbs	揀 (choose), 揀選 (select), 搵 (find, look for), 睇 (look, view), 改 (change), 整 (make), 用 (use), 試 (try), 撳 (press, click), 連按兩下 (double-click), 拖 (drag), 打／輸入 (type), 擺 (place), 執 (fix, tidy), 開 (open, in a sentence), 熄 (turn off), 留低 (keep), 郁 (move, change)
 ! characters to avoid	的 不 沒 了 在 是 這 那 們 和 與 若 該 此 其 及 被 把 也 很 找 選擇. Only inside fixed words of Hong Kong: 選擇器, 目的, 了解, 其他, 及格
 ! commands	Bare verb, verb + object: 開啟檔案, 匯出報告, 移除規則. No 請 and no particle in a caption
