@@ -3,6 +3,8 @@
        #644). The host adds these styles after its own; a view that hosts the workspace may still replace a metric in
        its own resources, as the touch layouts do (#573). -->
   <Styles.Resources>
+    <x:Double x:Key="Studio.Layout.MoveElementsDialog.Height">680</x:Double>
+    <x:Double x:Key="Studio.Layout.MoveElementsDialog.Width">760</x:Double>
     <x:Double x:Key="Studio.Layout.TransformRules.ChangesMinHeight">110</x:Double>
     <x:Double x:Key="Studio.Layout.TransformRules.CompareHeight">150</x:Double>
     <Thickness x:Key="Studio.Layout.TransformRules.CompareInset">8,6</Thickness>
@@ -17,6 +19,10 @@
     <x:Double x:Key="Studio.Layout.TransformRulesDialog.Width">1180</x:Double>
     <x:Double x:Key="Studio.Layout.Automation.ComparisonHeight">240</x:Double>
   </Styles.Resources>
+  <Style Selector="Window.studio-move-elements-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.MoveElementsDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.MoveElementsDialog.Height}" />
+  </Style>
   <Style Selector="Window.studio-transform-rules-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.TransformRulesDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.TransformRulesDialog.Height}" />

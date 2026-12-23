@@ -40,8 +40,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            11.0.100
+          global-json-file: global.json
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
@@ -83,7 +82,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - name: Inspect the complete source solution and its public API usage
         run: |
           dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
@@ -116,7 +115,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.100'
+          global-json-file: global.json
       - uses: github/codeql-action/init@v4
         # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
         env:

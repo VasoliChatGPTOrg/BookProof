@@ -178,7 +178,9 @@ public sealed partial class SourceEditingSuite
         CheckCommands( inCode: false );
         return Task.CompletedTask;
 
-        void CheckCommands( bool inCode ) => Assert.Equal( ( inCode, inCode ), ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null ) );
+        // #63: Go to line was refused in the Code beside a page in Design.
+        void CheckCommands( bool inCode ) => Assert.Equal( ( inCode, inCode, inCode ),
+            ( host.Selections.UsesCode, view.Router.Unavailable( SourceCompletionCommands.Complete ) is null, view.Router.Unavailable( "source-go-line" ) is null ) );
     } );
 
     // #623 (as above). An edit in one view of a draft leaves the caret and the selection of the other at their text, in either direction. Undo and Redo of a format that takes the place of another one,
