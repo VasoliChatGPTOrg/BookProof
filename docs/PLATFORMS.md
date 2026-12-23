@@ -40,6 +40,11 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   the current monitors' work areas. The window of a document behaves the same way.
 - **Window sizes.** The main window starts no larger than the screen. A dialog has
   a size of its own and is never larger than the screen, also at 200 %.
+- **Files of the user.** Preferences, recovery versions and spare reports lie in
+  `BookProof` in the folder of the system for the data of programs:
+  `%LOCALAPPDATA%`, `~/.local/share` or `$XDG_DATA_HOME`, and
+  `~/Library/Application Support`. A folder that a new account does not have yet
+  is created (`UserData`).
 - **Crash and error reports.** Reports are written beside the executable on
   Windows and Linux and beside `BookProof.app` on macOS, with the user data and
   temporary folders as fallbacks (see [CRASH-REPORTS.md](CRASH-REPORTS.md)).

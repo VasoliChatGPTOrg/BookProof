@@ -49,6 +49,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Long books.** A long text beside one that shares only common words was compared without an end (`ExactDiffMaximumEdits`). Cancel left the previous book on
   the screen. The Inspector rebuilt hidden tabs with every key (`ShownContent`). A letter now shows after 0.1 to 0.2 s in most cases, before 0.45 to 0.6 s.
 - **Windows and dialogs.** `App.KeepOnScreen` limits the main window and every dialog to the work area. Six dialogs had no size of their own.
+- **Files of the user.** .NET names no folder for them when it does not exist yet, as on a new Linux account. Recovery versions then went to the folder in
+  which the program was started. `UserData.Folder` is the one owner of that path.
 - **Keyboard.** `App.AskAsync` gives the keyboard back to the floating window that had it. `AttachFloatingKeys` gives the window of a document the shortcuts.
   `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
 - **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
