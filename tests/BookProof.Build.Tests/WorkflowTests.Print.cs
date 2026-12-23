@@ -41,6 +41,10 @@ public sealed partial class WorkflowTests
                 if ( Field( job, "uses" ) is not null )
                     continue;
                 var steps = Steps( job ).ToList();
+                if ( key.ToString() == "module-macos" )
+                {
+                    steps.AddRange( NativeSteps() );
+                }
                 var commands = steps.Select( step => Field( step, "run" ) ?? "" ).ToArray();
                 var count = commands.Sum( command => BuildCommand().Count( command ) );
                 if ( count == 0 )

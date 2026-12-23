@@ -1,0 +1,69 @@
+name: Test one locked macOS package
+description: Verify or reuse a single module with its own fixtures, result archive and pass marker.
+inputs:
+  suite:
+    description: Registered module test and its exact inputs as JSON
+    required: true
+  reuse:
+    description: Allow existing evidence on this runner image
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Identify the native test environment
+      id: native
+      env:
+        SUITE: ${{ inputs.suite }}
+      uses: actions/github-script@v9
+      with:
+        script: |
+          require('node:fs').rmSync('.bookproof/module-macos.pass', {force: true});
+          const {nativeEnvironment, nativeReceipt} = require('./.github/actions/verification-summary/contracts.cjs');
+          const {modules} = require('./.bookproof/modules/composition.lock.json');
+          core.setOutput('key', nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules));
+    - name: Restore verified native module test evidence
+      id: evidence
+      if: ${{ inputs.reuse == 'true' }}
+      uses: actions/cache/restore@v5
+      with:
+        path: .bookproof/module-macos.pass
+        key: ${{ steps.native.outputs.key }}
+    - name: Prepare native test inputs
+      id: native-inputs
+      if: steps.evidence.outputs.cache-hit != 'true'
+      uses: actions/github-script@v9
+      env:
+        MODULE_ID: ${{ fromJSON(inputs.suite).module }}
+        TEST_PROJECT: ${{ fromJSON(inputs.suite).project }}
+        MODULE_SUBMODULES: ${{ toJSON(fromJSON(inputs.suite).submodules) }}
+      with:
+        script: |
+          const owner = require('./build/modules.json').modules.find(item => item.id === process.env.MODULE_ID);
+          const suite = owner.tests.find(item => item.macos && item.project === process.env.TEST_PROJECT);
+          if (suite?.kind !== 'test') throw new Error('Unknown native test project');
+          const paths = JSON.parse(process.env.MODULE_SUBMODULES);
+          if (paths.length) await exec.exec('git', ['submodule', 'update', '--init', '--recursive', '--', ...paths]);
+    - name: Test the exact module package
+      if: steps.evidence.outputs.cache-hit != 'true'
+      env:
+        BookProofBuildingModule: ${{ fromJSON(inputs.suite).module }}
+        TEST_PROJECT: ${{ fromJSON(inputs.suite).project }}
+        BookProofModulePackageTest: 'true'
+      shell: bash
+      run: |
+        dotnet test "$TEST_PROJECT" -c Release
+        touch .bookproof/module-macos.pass
+    - name: Retain native test results
+      if: ${{ !cancelled() && steps.native-inputs.outcome == 'success' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: native-tests-${{ fromJSON(inputs.suite).module }}
+        path: .bookproof/module-reports/${{ fromJSON(inputs.suite).module }}/tests/
+        include-hidden-files: true
+        if-no-files-found: error
+    - name: Save verified native module test evidence
+      if: steps.evidence.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      uses: actions/cache/save@v5
+      with:
+        path: .bookproof/module-macos.pass
+        key: ${{ steps.native.outputs.key }}

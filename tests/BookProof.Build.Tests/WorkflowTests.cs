@@ -76,24 +76,40 @@ public sealed partial class WorkflowTests
         Assert.Equal( "${{ fromJSON(needs.native-plan.outputs.matrix) }}", Field( strategy[ "matrix" ], "include" ) );
     }
 
-    // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
+    private static IEnumerable<YamlNode> NativeSteps() =>
+        Steps( ReadYaml( Path.Combine( Repository.Root, ".github", "actions", "native-suite", "action.yml" ) )[ "runs" ] );
+
+    // #675, #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
     [ Fact ]
     public void NativeChecksUseTheRegisteredTestHost()
     {
-        var steps = Steps( Jobs[ "module-macos" ] ).ToList();
-        var restore = Assert.Single( steps, step => Field( step, "uses" ) == "./.github/actions/restore-module-composition" );
+        var job = Steps( Jobs[ "module-macos" ] ).ToList();
+        var steps = NativeSteps().ToList();
+        var restore = Assert.Single( job, step => Field( step, "uses" ) == RestoreComposition );
+        Assert.Equal( "packages", Field( restore, "id" ) );
+        var calls = job.Where( step => Field( step, "uses" ) == "./.github/actions/native-suite" ).ToArray();
+        Assert.Equal( 4, calls.Length );
+        for ( var index = 0; index < calls.Length; index ++ )
+        {
+            var call = calls[ index ];
+            Assert.True( job.IndexOf( restore ) < job.IndexOf( call ) );
+            Assert.Contains( "!cancelled() && steps.packages.outcome == 'success'", Field( call, "if" ) );
+            Assert.Contains( $"matrix.suites[{index}].module != ''", Field( call, "if" ) );
+            Assert.Contains( $"toJSON(matrix.suites[{index}])", Field( call[ "with" ], "suite" ) );
+            Assert.Contains( "!inputs.rebuild_modules", Field( call[ "with" ], "reuse" ) );
+        }
         var native = Assert.Single( steps, step => Field( step, "id" ) == "native" );
         var evidence = Assert.Single( steps, step => Field( step, "id" ) == "evidence" );
-        Assert.True( steps.IndexOf( restore ) < steps.IndexOf( native ) && steps.IndexOf( native ) < steps.IndexOf( evidence ) );
+        Assert.True( steps.IndexOf( native ) < steps.IndexOf( evidence ) );
         Assert.Contains( "nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules)", Field( native[ "with" ], "script" ) );
         Assert.Contains( "steps.native.outputs.key", Field( evidence[ "with" ], "key" ) );
-        var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        var checkout = Assert.Single( job, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
         Assert.Null( Field( checkout[ "with" ], "submodules" ) );
         var inputs = Assert.Single( steps, step => Field( step, "id" ) == "native-inputs" );
         var tests = Assert.Single( steps, step => Field( step, "name" ) == "Test the exact module package" );
         Assert.True( steps.IndexOf( inputs ) < steps.IndexOf( tests ) );
         Assert.All( new[] { inputs, tests }, step => Assert.Equal( "steps.evidence.outputs.cache-hit != 'true'", Field( step, "if" ) ) );
-        Assert.Equal( "${{ toJSON(matrix.submodules) }}", Field( inputs[ "env" ], "MODULE_SUBMODULES" ) );
+        Assert.Equal( "${{ toJSON(fromJSON(inputs.suite).submodules) }}", Field( inputs[ "env" ], "MODULE_SUBMODULES" ) );
         Assert.Contains( "exec.exec('git', ['submodule', 'update'", Field( inputs[ "with" ], "script" ) );
         Assert.Contains( "suite?.kind !== 'test'", Field( inputs[ "with" ], "script" ) );
         Assert.Contains( "dotnet test \"$TEST_PROJECT\" -c Release", Field( tests, "run" ) );
