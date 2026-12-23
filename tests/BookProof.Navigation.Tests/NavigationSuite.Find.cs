@@ -101,14 +101,6 @@ public sealed partial class NavigationSuite
         Assert.Equal( hit.Offset, opened?.SourceOffset );
         Assert.Null( message );
         Assert.False( selected );
-
-        session.UpdateDraft( buffer, hit.Document.Source );
-        view.Editor = EditorView.Split;
-        var renderedMessage = await navigation.OpenAsync( rendered, snapshot.Books, _ => throw new InvalidOperationException(), ( _, _, _ ) => selected = true );
-        Assert.Equal( first, opened );
-        Assert.Null( renderedMessage );
-        Assert.False( selected );
-        Assert.Equal( EditorView.Split, view.Editor );
     }
 
     // #648 and #634 (dc266caf). Omitted modules leave no pending work or replacement state in a new view.

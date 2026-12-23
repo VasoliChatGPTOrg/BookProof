@@ -33,7 +33,6 @@ internal sealed class StudioRuntime : IDisposable
     internal IStudioDialogs Dialogs { get; }
     internal IWorkspaceClipboard ClipboardService { get; }
     internal IExternalLinks ExternalLinks { get; }
-    internal IPrinters Printers { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
     internal IReadOnlyList<IPresentationCommands> PresentationCommands { get; }
@@ -92,7 +91,6 @@ internal sealed class StudioRuntime : IDisposable
         Dialogs = provider.GetRequiredService<IStudioDialogs>();
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         ExternalLinks = provider.GetRequiredService<IExternalLinks>();
-        Printers = provider.GetRequiredService<IPrinters>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
         PresentationCommands = [ .. provider.GetServices<IPresentationCommands>() ];
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
@@ -172,7 +170,6 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton<IExternalLinks, ExternalLinks>();
-        services.AddSingleton( _ => PlatformPrinters.Create() );
         FullStudioModules.Manifest.RegisterPreferences( services, Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         foreach ( var register in FullStudioModules.HostRegistrations )

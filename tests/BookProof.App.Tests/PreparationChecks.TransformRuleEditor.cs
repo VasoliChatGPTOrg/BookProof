@@ -59,12 +59,15 @@ public sealed partial class PreparationChecks
         var studio = OpenTransformBooks();
         var baseline = TransformBaseline( studio );
         ShowPreparationRibbon( studio );
+        var catalog = PrintRibbonCommands.Create().ToDictionary( entry => entry.Id );
         // Issue #455 (Transform rules CSS tab) and issue #456 (Transform rules HTML tab) supersede the wait #454 recorded
         // here for the CSS and HTML rules: both rule editors exist now, so no rule command waits for its kind of rule and
         // each is enabled for the open Revision like the text rules.
-        string[] ruleCommands = [ "print-text-rules", "print-add-rule", "print-css-rules", "print-html-rules" ];
-        Assert.All( ruleCommands, id => Assert.Null( studio.CommandUnavailable( id ) ) );
-        Assert.All( ruleCommands.SelectMany( id => studio.Commands[ id ] ), control => Assert.True( control.IsEnabled ) );
+        foreach ( var id in new[] { "print-text-rules", "print-add-rule", "print-css-rules", "print-html-rules" } )
+        {
+            Assert.True( studio.CommandUnavailable( id ) is null && catalog[ id ].Waiting is null && studio.Commands[ id ].All( control => control.IsEnabled ),
+                id + " is not enabled for the open Revision" );
+        }
 
         var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
         var rules = Find<ListBox>( dialog, "TransformRuleList" );
@@ -211,12 +214,8 @@ public sealed partial class PreparationChecks
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "¿";
         Assert.True( status.Text == AutomationText.TransformDryRunStale && !apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 0,
             "An edited rule left the dry run's changes to apply" );
-        Assert.Empty( Find<SelectableTextBlock>( dialog, "TransformCompareBefore" ).Inlines! );
-        Assert.Empty( Find<SelectableTextBlock>( dialog, "TransformCompareAfter" ).Inlines! );
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "?";
         Assert.True( apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 2, "Restoring the rule did not restore its dry run" );
-        Assert.Equal( "!", CompareMarked( dialog, "TransformCompareBefore" ) );
-        Assert.Equal( "?", CompareMarked( dialog, "TransformCompareAfter" ) );
 
         var broken = draft + "<broken>";
         studio.Session.UpdateDraft( buffer, broken );

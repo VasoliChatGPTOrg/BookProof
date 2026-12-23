@@ -2,7 +2,7 @@ namespace Vipl.BookProof.Shell.Status;
 
 public enum WorkKind
 {
-    Opening, Refreshing, Validating, RenderingPdf, Searching, OptimizingStyles, LayingOutPrint, Printing
+    Opening, Refreshing, Validating, RenderingPdf, Searching, OptimizingStyles
 }
 
 /// <summary>A long operation the status bar reports, with what cancels it.</summary>

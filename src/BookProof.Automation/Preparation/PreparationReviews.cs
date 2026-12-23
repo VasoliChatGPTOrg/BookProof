@@ -108,7 +108,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// </summary>
     public TransformRuleSet TransformRules
     {
-        get => ReadRules( State.TextTransformRules, library => library.Text, TransformRuleFile.Parse, TransformRuleSet.Empty );
+        get => State.TextTransformRules is { } text ? TransformRuleFile.Parse( text ) : UserRules( library => library.Text, TransformRuleFile.Parse, TransformRuleSet.Empty );
         private set
         {
             State.TextTransformRules = KeepRulesFile( State.TextTransformRules, value.Rules.IsEmpty ? null : TransformRuleFile.Serialize( value ) );
@@ -122,7 +122,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// <summary>The project's CSS transform rules, kept and saved like the text rules.</summary>
     public CssTransformRuleSet CssTransformRules
     {
-        get => ReadRules( State.CssTransformRules, library => library.Css, CssTransformRuleFile.Parse, CssTransformRuleSet.Empty );
+        get => State.CssTransformRules is { } text ? CssTransformRuleFile.Parse( text ) : UserRules( library => library.Css, CssTransformRuleFile.Parse, CssTransformRuleSet.Empty );
         private set
         {
             State.CssTransformRules = KeepRulesFile( State.CssTransformRules, value.Rules.IsEmpty ? null : CssTransformRuleFile.Serialize( value ) );
@@ -136,7 +136,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// <summary>The project's HTML transform rules, kept and saved like the text rules.</summary>
     public HtmlTransformRuleSet HtmlTransformRules
     {
-        get => ReadRules( State.HtmlTransformRules, library => library.Html, HtmlTransformRuleFile.Parse, HtmlTransformRuleSet.Empty );
+        get => State.HtmlTransformRules is { } text ? HtmlTransformRuleFile.Parse( text ) : UserRules( library => library.Html, HtmlTransformRuleFile.Parse, HtmlTransformRuleSet.Empty );
         private set
         {
             State.HtmlTransformRules = KeepRulesFile( State.HtmlTransformRules, value.Rules.IsEmpty ? null : HtmlTransformRuleFile.Serialize( value ) );
@@ -148,12 +148,11 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     }
 
     /// <summary>
-    /// Prefer the project's own rules. A damaged rules file in the user settings reads as no rules (#585).
+    /// The person's kept rules of one kind (#585), or none. A damaged rules file in the user data settings reads as no rules
+    /// rather than failing the editor; the project's own rules are read as before.
     /// </summary>
-    private TRules ReadRules<TRules>( string? projectFile, Func<UserRuleLibrary, string?> kind, Func<string, TRules> parse, TRules empty )
+    private TRules UserRules<TRules>( Func<UserRuleLibrary, string?> kind, Func<string, TRules> parse, TRules empty )
     {
-        if ( projectFile is not null )
-            return parse( projectFile );
         if ( kind( host.ReadRules() ) is not { } text )
             return empty;
         try

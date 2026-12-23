@@ -84,8 +84,9 @@ public readonly record struct PrintSettingValue
 /// state is marked, and may name the profile toggle that lets the document or the output device decide instead.
 /// Choices are invariant tokens the interface translates, unless they are names such as font families; a setting may
 /// have a help text in the interface catalog.
-/// Issue #443 (contextual dependencies, no fake effect): every setting changes the print, except one that only changes how the
-/// interface shows values and says so (<see cref="InterfaceOnly"/>). A toggle may exclude another toggle (<see cref="Excludes"/>), and a
+/// Issue #443 (engine-not-applied status, contextual dependencies, no fake effect): a setting the print does not apply
+/// yet names the issue that builds it (<see cref="NotAppliedIssue"/>), and one that only changes how the interface shows
+/// values says so (<see cref="InterfaceOnly"/>). A toggle may exclude another toggle (<see cref="Excludes"/>), and a
 /// setting may take effect only while a toggle is on (<see cref="AppliesWhen"/>), or while another choice has one stated
 /// value (<see cref="AppliesWhenChoice"/>), as the custom page range does (#418).
 /// Issue #592 (installed-font selection): a choice of names may be open (<see cref="OpenChoices"/>), accepting any name
@@ -105,6 +106,7 @@ public sealed record PrintSettingDefinition( string Key,
     string? YieldsToDeviceWhen = null,
     bool ChoicesAreNames = false,
     bool HasHelp = false,
+    int? NotAppliedIssue = null,
     bool InterfaceOnly = false,
     string? Excludes = null,
     string? AppliesWhen = null,
@@ -117,8 +119,8 @@ public sealed record PrintSettingDefinition( string Key,
     /// <summary>The longest name an open choice accepts, such as the name of an installed font family.</summary>
     public const int MaximumNameLength = 256;
 
-    /// <summary>Whether a print uses the setting, rather than only the interface.</summary>
-    public bool Printed => !InterfaceOnly;
+    /// <summary>Whether a print uses the setting: it changes the print, rather than waiting for an issue or changing only the interface.</summary>
+    public bool Printed => NotAppliedIssue is null && !InterfaceOnly;
 
     public PrintValueKind ValueKind => Kind switch
     {

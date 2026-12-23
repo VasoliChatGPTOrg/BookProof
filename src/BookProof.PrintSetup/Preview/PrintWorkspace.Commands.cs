@@ -22,6 +22,10 @@ public sealed partial class PrintWorkspace
                 case PrintRibbonAction.Output:
                     router.Register( command.Id, () => RunPrintOutputCommandAsync( command.Binding.Output!.Value ), PrintPreviewUnavailable );
                     break;
+                case PrintRibbonAction.Unavailable:
+                    // Nothing runs: the router refuses the command with the reason, which the status line shows.
+                    router.Register( command.Id, () => host.Report( command.Waiting! ), () => command.Waiting );
+                    break;
                 default:
                     router.Register( command.Id, () => editor().Run( command, reveal ), host.RevisionUnavailable );
                     break;

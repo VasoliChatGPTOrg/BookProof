@@ -69,8 +69,11 @@ public sealed partial class CoreSuite
             [ At( serbian, "Uvod", contents ).Left, At( serbian, "Prvi deo", contents ).Left, At( serbian, "3", contents ).Right ],
             NearlyEqual );
 
-        // #675, #689: the comma of the index stands at the left end of "Kant", so the word is not kerned with it and ends at the edge as well.
-        Assert.Equal( [ GeneratedRight, GeneratedRight ], [ At( hebrew, "1", notes ).Right, At( hebrew, "Kant", index ).Right ], NearlyEqual );
+        // #675. Source Sans 3 advances the t in "Kant," by 345 instead of 338 design units (1000 units per em).
+        // The RTL line includes that spacing, while the PDF selection ends at the unadjusted glyph edge.
+        const double beforeComma = ( 345 - 338 ) * GeneratedFontPoints / 1000.0;
+        Assert.Equal( GeneratedRight, At( hebrew, "1", notes ).Right, NearlyEqual );
+        Assert.Equal( GeneratedRight - beforeComma, At( hebrew, "Kant", index ).Right, NearlyEqual );
         Assert.True( At( hebrew, "Napomena", notes ).Right < At( hebrew, "1", notes ).Left && At( hebrew, "3", index ).Right < At( hebrew, "Kant", index ).Left,
             "A note or the pages of a term do not follow on the left" );
         Assert.Equal( [ GeneratedLeft, GeneratedLeft ], [ At( serbian, "1", notes ).Left, At( serbian, "Kant", index ).Left ], NearlyEqual );

@@ -83,9 +83,11 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
         if ( _session is not { } session || session.Project.After is not { IsEpub: true } book )
             return null;
         var version = session.ChangeVersion;
+        var state = session.Workspace;
         return new( session, book, Current );
 
-        bool Current() => ReferenceEquals( session, _session ) && ReferenceEquals( book, session.Project.After ) && version == session.ChangeVersion;
+        bool Current() => ReferenceEquals( session, _session ) && ReferenceEquals( state, session.Workspace ) &&
+            ReferenceEquals( book, session.Project.After ) && version == session.ChangeVersion;
     }
 
     internal bool InvalidDraft => _session?.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Error: not null } ) == true;

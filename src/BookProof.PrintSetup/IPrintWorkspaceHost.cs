@@ -16,12 +16,6 @@ public enum PrintDestination
     Diagnostics
 }
 
-/// <summary>The long work of a print that the status line shows and offers to cancel (#418).</summary>
-public enum PrintWork
-{
-    LayingOut, Printing
-}
-
 /// <summary>Live project, rendering capabilities and protected output destinations supplied by the platform.</summary>
 public interface IPrintWorkspaceHost
 {
@@ -41,19 +35,10 @@ public interface IPrintWorkspaceHost
 
     void Report( string message );
 
-    /// <summary>Shows a long work with the means to cancel it until the result is disposed.</summary>
-    IDisposable BeginWork( PrintWork work, string label, Action cancel );
-
     Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken );
 
     /// <summary>The PDF of a part of a print (#418), taken out of the print as it is.</summary>
     Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken );
-
-    /// <summary>The printers of the platform (#418).</summary>
-    IPrinters Printers { get; }
-
-    /// <summary>Asks for a job on one of the printers (#418); null when it is cancelled.</summary>
-    Task<PrintJobChoice?> ChoosePrinterAsync( PrintJobRequest request );
 
     Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report );
 

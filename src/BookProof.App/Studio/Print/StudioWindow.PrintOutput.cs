@@ -33,13 +33,6 @@ public sealed partial class StudioWindow
         public Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
             PrintEngine.TakeAsync( print, part, cancellationToken );
 
-        public IPrinters Printers => Window._runtime.Printers;
-
-        public Task<PrintJobChoice?> ChoosePrinterAsync( PrintJobRequest request ) => Window.Dialogs.PrintJobAsync( Window, request );
-
-        public IDisposable BeginWork( PrintWork work, string label, Action cancel ) =>
-            Window.Work.Begin( work == PrintWork.Printing ? WorkKind.Printing : WorkKind.LayingOutPrint, label, cancel );
-
         public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => Window.Dialogs.PrintPreflightAsync( Window, report );
 
         public Task<PrintChangesChoice?> InspectChangesAsync( PrintArtifacts print ) => Window.Dialogs.PrintChangesAsync( Window, print );

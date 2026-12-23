@@ -1,21 +1,24 @@
 using System.Runtime.InteropServices;
-using static Vipl.BookProof.PdfEvidence.PdfiumDocument;
 
 namespace Vipl.BookProof.PdfEvidence;
 
 /// <summary>
-/// Reads the text layer of a PDF, page by page, through the PDFium library that renders it (<see cref="PdfiumDocument"/>), taking its lock
-/// for each page.
+/// Reads the text layer of a PDF, page by page, through the PDFium library that renders it. PDFium is not thread-safe:
+/// PDFtoImage serializes every call it makes on one interned lock string, and this reader takes the same lock for each
+/// page, so text reading and background rendering interleave safely.
 /// </summary>
 public static partial class PdfTextReader
 {
+    /// <summary>The interned string on which PDFtoImage locks every PDFium call; interning yields the same object in this process.</summary>
+    private static readonly string PdfiumLock = string.Intern( "e362349b-001d-4cb2-bf55-a71606a3e36f" );
+
     public static PdfTextLayer Read( ImmutableArray<byte> pdf, CancellationToken ct )
     {
         return Opened( pdf, new( [] ), Pages );
 
-        PdfTextLayer Pages( PdfiumDocument document )
+        PdfTextLayer Pages( nint document )
         {
-            var count = document.PageCount;
+            var count = Locked( () => NativeMethods.FPDF_GetPageCount( document ) );
             var pages = ImmutableArray.CreateBuilder<string>( count );
             for ( var index = 0; index < count; index ++ )
             {
@@ -46,9 +49,9 @@ public static partial class PdfTextReader
 
         return [ .. Opened( pdf, rectangles, Measured ) ];
 
-        Rect?[] Measured( PdfiumDocument document )
+        Rect?[] Measured( nint document )
         {
-            var count = document.PageCount;
+            var count = Locked( () => NativeMethods.FPDF_GetPageCount( document ) );
             var pages = Enumerable.Range( 0, runs.Count )
                 .Where( index => runs[ index ].Page >= 1 && runs[ index ].Page <= count )
                 .GroupBy( index => runs[ index ].Page );
@@ -79,19 +82,61 @@ public static partial class PdfTextReader
     /// Runs <paramref name="read"/> on the PDF opened from its own bytes, or answers <paramref name="unreadable"/> when PDFium cannot
     /// open it. The reader takes the lock for each call it makes on the document.
     /// </summary>
-    private static T Opened<T>( ImmutableArray<byte> pdf, T unreadable, Func<PdfiumDocument, T> read )
+    private static T Opened<T>( ImmutableArray<byte> pdf, T unreadable, Func<nint, T> read )
     {
-        using var document = Open( pdf );
-        return document is null ? unreadable : read( document );
+        // PDFium reads the scan's own bytes in place. A browser tab has 2 GiB for everything, and the three copies this
+        // reader used to make of a large scan exhausted it (#572); PDFium never writes to the buffer.
+        var bytes = ImmutableCollectionsMarshal.AsArray( pdf ) ?? [];
+        // Any PDFtoImage call loads and initializes PDFium once per process.
+        using ( var probe = new MemoryStream( bytes, false ) )
+        {
+            PdfRasterizer.PageCount( probe );
+        }
+
+        var pinned = GCHandle.Alloc( bytes, GCHandleType.Pinned );
+        try
+        {
+            var document = Locked( () => NativeMethods.FPDF_LoadMemDocument( pinned.AddrOfPinnedObject(), bytes.Length, 0 ) );
+            if ( document == 0 )
+                return unreadable;
+            try
+            {
+                return read( document );
+            }
+            finally
+            {
+                Locked( () => NativeMethods.FPDF_CloseDocument( document ) );
+            }
+        }
+        finally
+        {
+            pinned.Free();
+        }
+    }
+
+    private static T Locked<T>( Func<T> call )
+    {
+        lock ( PdfiumLock )
+        {
+            return call();
+        }
+    }
+
+    private static void Locked( Action call )
+    {
+        lock ( PdfiumLock )
+        {
+            call();
+        }
     }
 
     /// <summary>
     /// What <paramref name="read"/> answers for the page and its text, or <paramref name="missing"/> for a page PDFium cannot load or
     /// one without text; the caller holds the lock.
     /// </summary>
-    private static T OnTextPage<T>( PdfiumDocument document, int index, T missing, Func<nint, nint, T> read )
+    private static T OnTextPage<T>( nint document, int index, T missing, Func<nint, nint, T> read )
     {
-        var page = PdfiumDocument.NativeMethods.FPDF_LoadPage( document.Handle, index );
+        var page = NativeMethods.FPDF_LoadPage( document, index );
         if ( page == 0 )
             return missing;
         var text = NativeMethods.FPDFText_LoadPage( page );
@@ -106,7 +151,7 @@ public static partial class PdfTextReader
                 NativeMethods.FPDFText_ClosePage( text );
             }
 
-            PdfiumDocument.NativeMethods.FPDF_ClosePage( page );
+            NativeMethods.FPDF_ClosePage( page );
         }
     }
 
@@ -227,6 +272,21 @@ public static partial class PdfTextReader
     private static partial class NativeMethods
     {
         private const string Library = "pdfium";
+
+        [ LibraryImport( Library ) ]
+        public static partial nint FPDF_LoadMemDocument( nint data, int size, nint password );
+
+        [ LibraryImport( Library ) ]
+        public static partial int FPDF_GetPageCount( nint document );
+
+        [ LibraryImport( Library ) ]
+        public static partial void FPDF_CloseDocument( nint document );
+
+        [ LibraryImport( Library ) ]
+        public static partial nint FPDF_LoadPage( nint document, int index );
+
+        [ LibraryImport( Library ) ]
+        public static partial void FPDF_ClosePage( nint page );
 
         [ LibraryImport( Library ) ]
         public static partial nint FPDFText_LoadPage( nint page );

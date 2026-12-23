@@ -612,6 +612,9 @@
   <data name="PrintCommandMetadataPage" xml:space="preserve">
     <value>Strana sa metapodacima</value>
   </data>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potrebno je slanje na štampač, koje još ne postoji (GitHub prijava #{1}). „Izvezi PDF“ upisuje istu štampu u datoteku.</value>
+  </data>
   <data name="PrintCommandNextPage" xml:space="preserve">
     <value>Sledeća štampana strana</value>
   </data>
@@ -1731,6 +1734,9 @@
   <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
     <value>Menja samo prikaz vrednosti u interfejsu; štampa ga ne koristi</value>
   </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Štampa ovo još ne primenjuje (GitHub prijava #{0})</value>
+  </data>
   <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
     <value>Postavljeno u profilu; zamenjuje {0} iz CSS-a knjige</value>
   </data>
@@ -1757,6 +1763,9 @@
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
     <value>{0}: {1}. Sačuvano u profilu štampe; štampa revizije ga koristi.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Sačuvano u profilu štampe; štampa ga još ne primenjuje (GitHub prijava #{2}).</value>
   </data>
   <data name="PrintSettingSubsetFonts" xml:space="preserve">
     <value>Ugradi samo korišćene znakove</value>
@@ -1920,6 +1929,9 @@
   <data name="PrintSettingsSearch" xml:space="preserve">
     <value>Pronađi podešavanje štampe</value>
   </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>Profil navodi podešavanja koja štampa još ne primenjuje ({0}): {1}.</value>
+  </data>
   <data name="PrintSettingsStored" xml:space="preserve">
     <value>Čuva se u profilu štampe „{0}”. Štampa revizije se prelama sa ovim podešavanjima, osim onih za koja polje kaže da ih štampa još ne primenjuje.</value>
   </data>
@@ -2057,77 +2069,5 @@
   </data>
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>Štampa primenjuje PDF i dijagnostička podešavanja koja profil navodi: {0}.</value>
-  </data>
-  <data name="PrintJobPrinter" xml:space="preserve">
-    <value>Štampač</value>
-  </data>
-  <data name="PrintJobSides" xml:space="preserve">
-    <value>Strane papira</value>
-  </data>
-  <data name="PrintJobPaper" xml:space="preserve">
-    <value>Papir</value>
-  </data>
-  <data name="PrintJobScaling" xml:space="preserve">
-    <value>Razmera</value>
-  </data>
-  <data name="PrintJobFitPaper" xml:space="preserve">
-    <value>Uklopi u papir</value>
-  </data>
-  <data name="PrintJobPrint" xml:space="preserve">
-    <value>Štampaj</value>
-  </data>
-  <data name="PrintJobNoPrinters" xml:space="preserve">
-    <value>Ovde nema dostupnog štampača. Izvoz u PDF čuva istu štampu u datoteku, koju može da odštampa svaki program.</value>
-  </data>
-  <data name="PrintJobAsking" xml:space="preserve">
-    <value>Proverava se šta štampač nudi…</value>
-  </data>
-  <data name="PrintJobOneSided" xml:space="preserve">
-    <value>Jedna strana</value>
-  </data>
-  <data name="PrintJobLongEdge" xml:space="preserve">
-    <value>Obe strane, okretanje po dužoj ivici</value>
-  </data>
-  <data name="PrintJobShortEdge" xml:space="preserve">
-    <value>Obe strane, okretanje po kraćoj ivici</value>
-  </data>
-  <data name="PrintJobPaperOfPages" xml:space="preserve">
-    <value>Kao strane, {0}</value>
-  </data>
-  <data name="PrintJobPaperOfPrinter" xml:space="preserve">
-    <value>Papir u štampaču</value>
-  </data>
-  <data name="PrintJobPaperTooSmall" xml:space="preserve">
-    <value>Strane, {0}, veće su od papira i u stvarnoj veličini gube ivice.</value>
-  </data>
-  <data name="PrintJobPaperLarger" xml:space="preserve">
-    <value>Strane, {0}, manje su od papira i štampaju se na njegovoj sredini.</value>
-  </data>
-  <data name="PrintJobEdge" xml:space="preserve">
-    <value>Ovaj štampač ostavlja {0} {2} duž ivica praznim, više od {1} {2} na koliko profil računa.</value>
-  </data>
-  <data name="PrintJobNeedsHand" xml:space="preserve">
-    <value>Ovaj štampač ne okreće papir sam, pa štampa na jednoj strani.</value>
-  </data>
-  <data name="PrintJobBusy" xml:space="preserve">
-    <value>Prethodna štampa se još šalje štampaču.</value>
-  </data>
-  <data name="PrintJobNotPrinted" xml:space="preserve">
-    <value>Nije odštampano: {0}</value>
-  </data>
-  <data name="PrintJobSent" xml:space="preserve">
-    <value>Štampa je poslata na {0}.</value>
-  </data>
-  <data name="PrintJobHandedOver" xml:space="preserve">
-    <value>Štampa je predata dijalogu za štampu ovog uređaja.</value>
-  </data>
-  <data name="PrintWorkLayingOut" xml:space="preserve">
-    <value>Raspoređivanje štampe…</value>
-  </data>
-  <data name="PrintWorkPrinting" xml:space="preserve">
-    <value>Slanje štampe…</value>
-  </data>
-  <data name="PrintPreviewStopped" xml:space="preserve">
-    <value>Raspoređivanje štampe je zaustavljeno. Počinje ponovo sa sledećom izmenom knjige ili profila.</value>
   </data>
 </root>

@@ -30,8 +30,8 @@ option lives in BookProof; it does not claim that a setting reproduces Calibre's
 | Not applicable | The option has no effect in EPUB→PDF conversion. | 1 |
 | Gap | No BookProof setting or feature covers the option. | 0 |
 
-**Outside the conversion.** `copies` is what the print dialog starts with (#418). No Calibre EPUB→PDF option maps
-to it.
+**Not applied in BookProof.** `copies` is registered but marked not applied; #418 owns it. No Calibre EPUB→PDF
+option maps to it.
 
 ## Matrix
 
@@ -219,7 +219,7 @@ The print says these at the place where they matter; none of them is applied in 
   (`extraCss`) does.
 - One trim holds for every page. A page size the book states only for its first or for named pages is not used.
 - Cascade layers in the book's CSS have no effect on its `@page` rules.
-- The number of copies and sending a print to a printer are part of #418, further typesetting fidelity to #689, PDF
+- The number of copies and sending a print to a printer belong to #418, further typesetting fidelity to #689, PDF
   conformance to #688. #415, #416 and #419 own paper, margins and sheets.
 
 ## BookProof settings without a Calibre option

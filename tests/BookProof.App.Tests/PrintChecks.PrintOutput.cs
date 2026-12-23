@@ -122,60 +122,6 @@ public sealed partial class PrintChecks
         Assert.True( Preserved( studio.Session.Project.After!, revision ) && buffer.Modified && !studio.Session.CanUndo, "Print output changed the book, the draft or the history" );
     }
 
-    // Issue #418 ("native print dialog or device capabilities", "UI screenshots"): Print asks for a printer in a dialog of the application that
-    // names the print, starts from the profile and says what the printer would do differently. The request comes from the production command, and
-    // the dialog is shown over printers that answer without a device, so that the picture is the same on every computer.
-    [ AvaloniaFact( DisplayName = "Print opens the print dialog over the print the preview shows, and closing it prints nothing" ) ]
-    public void PrintDialogOpens()
-    {
-        var studio = OpenPrintBook( 12 );
-        Execute( studio, "workspace-print" );
-        StatePrint( studio, ( "copies", PrintSettingValue.Of( 2m ) ) );
-        Pump( studio.WhenIdleAsync() );
-        var revision = Snapshot( studio.Session.Project.After! );
-        PrintJobRequest? asked = null;
-        studio.DialogAnswers.PrintJob = request =>
-        {
-            asked = request;
-            return Task.FromResult<PrintJobChoice?>( null );
-        };
-        Execute( studio, "print-document" );
-        Pump( studio.WhenIdleAsync() );
-        Assert.NotNull( asked );
-        Assert.Equal( ( studio.PrintPreview.Artifacts, studio.Session.Project.After!.Name ), ( asked.Report.Print, asked.Title ) );
-        Assert.Equal( PrinterMediaSize.Of( 148_000, 210_000 ), asked.PageSize );
-
-        SamplePrinters printers = new();
-        using var dialog = new DialogViewWindow( new PrintJobDialog( asked with
-        {
-            Printers = printers,
-            Installed = [ new( "office", "Office laser", IsDefault: true ), new( "labels", "Label printer" ) ]
-        } ) );
-        dialog.Show( studio );
-        Dispatcher.UIThread.RunJobs();
-        dialog.UpdateLayout();
-        Assert.Equal( 2m, dialog.GetVisualDescendants().OfType<NumericUpDown>().Single().Value );
-        Assert.Single( dialog.GetVisualDescendants().OfType<Button>(), button => button is { IsDefault: true, IsEffectivelyEnabled: true } );
-        SaveCapture( dialog, "print-job-dialog.png" );
-        dialog.Close();
-        Assert.True( Preserved( studio.Session.Project.After!, revision ), "Asking for a printer changed the book" );
-        studio.CloseTestSession();
-    }
-
-    /// <summary>Printers with ordinary office capabilities and no device behind them.</summary>
-    private sealed class SamplePrinters : IPrinters
-    {
-        public PrinterAccess Access => PrinterAccess.Listed;
-
-        public Task<PrinterCapabilities> CapabilitiesAsync( Printer printer, CancellationToken cancellationToken ) =>
-            Task.FromResult( new PrinterCapabilities( [ new( "A4", PrinterMediaSize.Of( 210_000, 297_000 ), IsDefault: true ) ], AnyPaper: false, BothSides: true )
-            {
-                UnprintableEdge = 4_200
-            } );
-
-        public Task PrintAsync( PrintJob job, ImmutableArray<byte> pdf, CancellationToken cancellationToken ) => throw new InvalidOperationException();
-    }
-
     // Issue #427 (acceptance audit of the print: "preview from the same prepared snapshot" and preflight without false
     // reports): the book's own @page rule states the paper while the profile does not (#415, #444), and the print is laid out
     // on it. The preflight compared the PDF with the paper of the profile alone, so it warned about the size of every such

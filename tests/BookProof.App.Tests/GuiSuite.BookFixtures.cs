@@ -341,17 +341,6 @@ public abstract partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
     }
 
-    /// <summary>Presses and releases the left button twice at a point, then runs the queued work once.</summary>
-    private protected static void DoubleClickAt( Window window, Point point )
-    {
-        for ( var click = 0; click < 2; click ++ )
-        {
-            window.MouseDown( point, MouseButton.Left );
-            window.MouseUp( point, MouseButton.Left );
-        }
-        Dispatcher.UIThread.RunJobs();
-    }
-
     /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
     private protected static void ClickCommandButton( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
     {

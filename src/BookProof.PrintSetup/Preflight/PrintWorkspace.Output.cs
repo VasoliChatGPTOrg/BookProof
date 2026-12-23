@@ -40,7 +40,6 @@ public sealed partial class PrintWorkspace
         host.Report( PrintSetupText.PrintOutputPreparing );
         await _printOutput.RunAsync( async work =>
         {
-            using var running = host.BeginWork( PrintWork.LayingOut, PrintSetupText.PrintWorkLayingOut, _printOutput.Cancel );
             var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
             var rendered = await host.RenderAsync( snapshot, profile, work.Token );
             if ( !work.IsCurrent || host.Closed || !ReferenceEquals( Session, session ) )
@@ -145,9 +144,6 @@ public sealed partial class PrintWorkspace
                     await ExportPrintPdfToAsync( pdf );
                 }
 
-                break;
-            case PrintOutputCommand.Print:
-                await PrintAsync();
                 break;
             case PrintOutputCommand.Preflight:
                 await ShowPrintPreflightAsync();

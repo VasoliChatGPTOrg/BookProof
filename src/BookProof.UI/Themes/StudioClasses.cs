@@ -249,7 +249,6 @@ public static class StudioClasses
     public const string PrintFieldChoice = "studio-print-field-choice";
     public const string PrintFieldNumber = "studio-print-field-number";
     public const string PrintMenu = "studio-print-menu";
-    public const string PrintJobDialog = "studio-print-job-dialog";
     public const string PrintPreflightDialog = "studio-print-preflight-dialog";
     public const string PrintPreview = "studio-print-preview";
     public const string PrintPreviewProblems = "studio-print-preview-problems";

@@ -48,6 +48,7 @@ public static class PrintSettingRegistry
             Text( row, "yieldsToDeviceWhen" ),
             Flag( row, "choicesAreNames" ),
             Flag( row, "help" ),
+            row.TryGetProperty( "notApplied", out var issue ) ? issue.GetInt32() : null,
             Flag( row, "interfaceOnly" ),
             Text( row, "excludes" ),
             Text( row, "appliesWhen" ),

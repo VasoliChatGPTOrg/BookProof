@@ -612,6 +612,9 @@
   <data name="PrintCommandMetadataPage" xml:space="preserve">
     <value>Metadata page</value>
   </data>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
+  </data>
   <data name="PrintCommandNextPage" xml:space="preserve">
     <value>Next printed page</value>
   </data>
@@ -1731,6 +1734,9 @@
   <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
     <value>Changes only how the interface shows values; the print does not use it</value>
   </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Not applied by the print yet (issue #{0})</value>
+  </data>
   <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
     <value>Set in the profile; replaces {0} from the book's CSS</value>
   </data>
@@ -1757,6 +1763,9 @@
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
     <value>{0}: {1}. Stored in the print profile; the print of the revision uses it.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Stored in the print profile; the print does not apply it yet (issue #{2}).</value>
   </data>
   <data name="PrintSettingSubsetFonts" xml:space="preserve">
     <value>Subset embedded fonts</value>
@@ -1920,6 +1929,9 @@
   <data name="PrintSettingsSearch" xml:space="preserve">
     <value>Find print setting</value>
   </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>The profile states {0} settings that the print does not apply yet: {1}.</value>
+  </data>
   <data name="PrintSettingsStored" xml:space="preserve">
     <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings, except those whose field says the print does not apply them yet.</value>
   </data>
@@ -2057,77 +2069,5 @@
   </data>
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
-  </data>
-  <data name="PrintJobPrinter" xml:space="preserve">
-    <value>Printer</value>
-  </data>
-  <data name="PrintJobSides" xml:space="preserve">
-    <value>Sides of the paper</value>
-  </data>
-  <data name="PrintJobPaper" xml:space="preserve">
-    <value>Paper</value>
-  </data>
-  <data name="PrintJobScaling" xml:space="preserve">
-    <value>Scaling</value>
-  </data>
-  <data name="PrintJobFitPaper" xml:space="preserve">
-    <value>Fit to the paper</value>
-  </data>
-  <data name="PrintJobPrint" xml:space="preserve">
-    <value>Print</value>
-  </data>
-  <data name="PrintJobNoPrinters" xml:space="preserve">
-    <value>No printer is available here. Export PDF saves the same print to a file, which any program can print.</value>
-  </data>
-  <data name="PrintJobAsking" xml:space="preserve">
-    <value>Asking the printer what it offers…</value>
-  </data>
-  <data name="PrintJobOneSided" xml:space="preserve">
-    <value>One side</value>
-  </data>
-  <data name="PrintJobLongEdge" xml:space="preserve">
-    <value>Both sides, turned over the long edge</value>
-  </data>
-  <data name="PrintJobShortEdge" xml:space="preserve">
-    <value>Both sides, turned over the short edge</value>
-  </data>
-  <data name="PrintJobPaperOfPages" xml:space="preserve">
-    <value>As the pages, {0}</value>
-  </data>
-  <data name="PrintJobPaperOfPrinter" xml:space="preserve">
-    <value>The paper in the printer</value>
-  </data>
-  <data name="PrintJobPaperTooSmall" xml:space="preserve">
-    <value>The pages, {0}, are larger than the paper and lose their edges at actual size.</value>
-  </data>
-  <data name="PrintJobPaperLarger" xml:space="preserve">
-    <value>The pages, {0}, are smaller than the paper and are printed in its middle.</value>
-  </data>
-  <data name="PrintJobEdge" xml:space="preserve">
-    <value>This printer leaves {0} {2} along the edges blank, more than the {1} {2} the profile counts on.</value>
-  </data>
-  <data name="PrintJobNeedsHand" xml:space="preserve">
-    <value>This printer does not turn the paper itself, so it prints on one side.</value>
-  </data>
-  <data name="PrintJobBusy" xml:space="preserve">
-    <value>The previous print is still being sent to the printer.</value>
-  </data>
-  <data name="PrintJobNotPrinted" xml:space="preserve">
-    <value>Not printed: {0}</value>
-  </data>
-  <data name="PrintJobSent" xml:space="preserve">
-    <value>The print was sent to {0}.</value>
-  </data>
-  <data name="PrintJobHandedOver" xml:space="preserve">
-    <value>The print was handed to the print dialog of this device.</value>
-  </data>
-  <data name="PrintWorkLayingOut" xml:space="preserve">
-    <value>Laying out the print…</value>
-  </data>
-  <data name="PrintWorkPrinting" xml:space="preserve">
-    <value>Sending the print…</value>
-  </data>
-  <data name="PrintPreviewStopped" xml:space="preserve">
-    <value>The layout of the print was stopped. It starts again with the next change to the book or the profile.</value>
   </data>
 </root>

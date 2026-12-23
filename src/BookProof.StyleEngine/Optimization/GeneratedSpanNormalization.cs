@@ -82,6 +82,7 @@ internal static class GeneratedSpanNormalization
         if ( changes.Count == 0 )
             return new( SourceCleanupPreview.Apply( source, [], ct ), new() );
         var preview = SourceCleanupPreview.Apply( source, changes, ct );
+        SourceText.ValidateXhtml( preview.After );
         var before = GeneratedStyleAppearance.Capture( model, blocks, removed, ct );
         using var after = DesignDocument.WithResources( preview.After, path, resources );
         if ( !before.Matches( GeneratedStyleAppearance.Capture( after, blocks, null, ct ) ) )

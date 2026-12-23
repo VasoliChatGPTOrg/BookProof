@@ -24,12 +24,17 @@ public sealed partial class ProofingSettingsWorkflow
     private Task EditProofingRulesAsync() => RunProofingProjectDialogAsync( "proof-rules",
         async ( _, book, isCurrent, token ) =>
     {
-        var tags = RevisionLanguageTags( book, token );
-        var languages = await Task.Run( () => tags.OfType<string>()
+        var sources = host.ReadRevision( book );
+        var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
+        var languages = await Task.Run( () => sources
+            .SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
+            .Select( use => use.Language )
+            .Concat( metadata )
             .Where( tag => !string.IsNullOrWhiteSpace( tag ) )
-            .Distinct( StringComparer.OrdinalIgnoreCase )
-            .Order( StringComparer.OrdinalIgnoreCase )
-            .ToArray(),
+                .OfType<string>()
+                .Distinct( StringComparer.OrdinalIgnoreCase )
+                .Order( StringComparer.OrdinalIgnoreCase )
+                .ToArray(),
             token );
         if ( !isCurrent() )
             return;
@@ -44,14 +49,17 @@ public sealed partial class ProofingSettingsWorkflow
     private Task EditProofingLanguagesAsync() => RunProofingProjectDialogAsync( "manage-languages",
         async ( _, book, isCurrent, token ) =>
     {
-        var tags = RevisionLanguageTags( book, token );
+        var sources = host.ReadRevision( book );
         var project = State.ProjectDictionary.ToArray();
         var personal = await host.Personal.RefreshAsync( token );
         if ( !isCurrent() )
             return;
         var disabled = State.DisabledProofingLanguages.ToArray();
-        var dictionaryTags = project.Concat( personal ).Select( term => term.Language ).Concat( disabled ).ToArray();
-        var languages = await Task.Run( () => ProofingLanguages.Catalog( tags.Concat( dictionaryTags ) ), token );
+        var packageLanguages = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
+        var languageTags = packageLanguages.Concat( project.Concat( personal ).Select( term => term.Language ) ).Concat( disabled ).ToArray();
+        var languages = await Task.Run( () => ProofingLanguages.Catalog( sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
+                .Select( use => use.Language ).Concat( languageTags ) ),
+            token );
         if ( !isCurrent() )
             return;
         var dialog = new ProofingLanguagesDialog( languages, disabled, project, personal );
@@ -61,12 +69,4 @@ public sealed partial class ProofingSettingsWorkflow
         ChangeProofingSettings( () => State.DisabledProofingLanguages = [ .. excluded ] );
         host.UpdateContentCommands();
     } );
-
-    /// <summary>Captures the current drafts and package languages for the worker to scan.</summary>
-    private IEnumerable<string?> RevisionLanguageTags( Book book, CancellationToken token )
-    {
-        var sources = host.ReadRevision( book );
-        var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
-        return sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) ).Select( use => use.Language ).Concat( metadata );
-    }
 }

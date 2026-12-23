@@ -124,11 +124,9 @@ public sealed class PrintSetupTests
         }
     }
 
-    // #442, #700. Print placements keep accessible titles without a desktop window, and a disabled one can still explain itself. Issue #418
-    // ("native print dialog", "copies"): Print and the copies said here that they wait for a printer until there was one; no command
-    // waits for a missing part of the application now, so the tip is the one the host describes the command with.
+    // #442, #443, #700. Print placements keep accessible titles and refusal details without a desktop window.
     [ AvaloniaFact ]
-    public void PrintRibbonUsesHostButtonsAndDescriptions()
+    public void PrintRibbonUsesHostButtonsAndExplainsUnavailableSettings()
     {
         LoadPrintStyles();
         Dictionary<string, Control> fields = new();
@@ -147,14 +145,14 @@ public sealed class PrintSetupTests
         Assert.Same( small, ribbon.Create( new( "print-toc-detection", PrintRibbonSize.Small ) ) );
         Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
         Assert.Same( icon, ribbon.Create( new( "print-document", PrintRibbonSize.Icon ) ) );
-        Assert.Equal( ribbon.Commands[ "print-document" ].Title, ToolTip.GetTip( icon ) );
+        Assert.Equal( ribbon.Commands[ "print-document" ].Waiting, ToolTip.GetTip( icon ) );
         Assert.True( ToolTip.GetShowOnDisabled( icon ) );
 
         ribbon.Create( new( "print-copies", PrintRibbonSize.Field ) );
         var copies = Assert.IsType<NumericUpDown>( fields[ "print-copies" ] );
         var command = ribbon.Commands[ "print-copies" ];
         Assert.Equal( command.Title, AutomationProperties.GetName( copies ) );
-        Assert.Equal( command.Title, ToolTip.GetTip( copies ) );
+        Assert.EndsWith( PrintSettingText.Effect( command.Binding.Setting! ), Assert.IsType<string>( ToolTip.GetTip( copies ) ), StringComparison.Ordinal );
         Assert.Same( small, ribbon.Decorate( "unrelated", small ) );
         Assert.Equal( ribbon.Commands[ "print-toc-detection" ].Title, AutomationProperties.GetName( small ) );
     }
@@ -448,7 +446,7 @@ public sealed class PrintSetupTests
         return host;
     }
 
-    internal static PrintImpositionPlan PreviewSheets( int pages ) =>
+    private static PrintImpositionPlan PreviewSheets( int pages ) =>
         PrintImpositionPlan.Create( pages, 100, 100, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );
 
     internal static async Task<Book> LongBookAsync()
@@ -717,30 +715,6 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
         Take?.Invoke( part ) ?? throw new NotSupportedException();
-
-    /// <summary>The printers of the platform and the answer of the print dialog (#418).</summary>
-    public IPrinters Printers { get; set; } = new NoPrinters();
-
-    public Func<PrintJobRequest, Task<PrintJobChoice?>>? ChoosePrinter { get; set; }
-
-    public Task<PrintJobChoice?> ChoosePrinterAsync( PrintJobRequest request ) => ChoosePrinter?.Invoke( request ) ?? throw new NotSupportedException();
-
-    /// <summary>The long works the status line showed, in order, with what cancels each, and how many it shows now (#418).</summary>
-    public List<( PrintWork Work, Action Cancel )> Works { get; } = [];
-
-    public int RunningWorks { get; private set; }
-
-    public IDisposable BeginWork( PrintWork work, string label, Action cancel )
-    {
-        Works.Add( ( work, cancel ) );
-        RunningWorks ++;
-        return new Running( this );
-    }
-
-    private sealed class Running( PreviewHost host ) : IDisposable
-    {
-        public void Dispose() => host.RunningWorks --;
-    }
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
 

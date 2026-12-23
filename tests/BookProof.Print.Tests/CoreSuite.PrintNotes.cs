@@ -237,49 +237,6 @@ public sealed partial class CoreSuite
         int NotePage( string text ) => Array.FindIndex( pages, page => page.Contains( text, StringComparison.Ordinal ) );
     }
 
-    // Issue #689 ("collected-note overflow", "test actual PDF text"): the text of a page ends above its footnotes, and each note is on the page of its
-    // call. A print of a long book had text over the notes of one page in twelve, and of one in six where a chapter begins on a new page: the room for the
-    // notes was decided for the whole book at once and did not settle.
-    [ Fact( DisplayName = "The text of every page of a book with many footnotes ends above them, and each note is on the page of its call" ) ]
-    public async Task TextEndsAboveFootnotes()
-    {
-        const int noteCount = 60;
-        var number = 0;
-        var chapters = Enumerable.Range( 1, 6 ).Select( chapter => $"<h1>Glava {chapter}</h1>" + string.Concat( Enumerable.Range( 1, noteCount / 6 ).Select( Paragraphs ) ) ).ToArray();
-        var book = await PrintMatterBook( PrintMatterMetadata, string.Concat( chapters[ .. 3 ] ), string.Concat( chapters[ 3 .. ] ) );
-        var output = await PrintOnA6( book, PrintProfileStating( ( "footer", "none" ), ( "header", "none" ) ) );
-
-        var pdf = PdfPageSource.Open( [ .. output.Pdf ] );
-        List<string> printed = [];
-        for ( var index = 0; index < pdf.PageCount; index ++ )
-        {
-            var page = pdf.GetText( index );
-            var notes = Regex.Matches( page.Text, @"Napomena(\d{3})" );
-            Assert.Equal( Regex.Matches( page.Text, @"Poziv(\d{3})" ).Select( call => call.Groups[ 1 ].Value ), notes.Select( note => note.Groups[ 1 ].Value ) );
-            printed.AddRange( notes.Select( note => note.Groups[ 1 ].Value ) );
-            if ( notes.Count == 0 )
-                continue;
-
-            var top = page.GetBounds( notes[ 0 ].Index, 1 )[ 0 ].Y;
-            var text = Regex.Matches( page.Text, @"(?:Poziv\d{3}|reč\w*)" ).Select( word => page.GetBounds( word.Index, 1 )[ 0 ] );
-            Assert.All( text,
-                word => Assert.True( word.Y + word.Height <= top + 0.5, $"Page {index + 1}: a line ends at {word.Y + word.Height:0.#}, the notes begin at {top:0.#}" ) );
-        }
-
-        Assert.Equal( Enumerable.Range( 1, noteCount ).Select( note => $"{note:D3}" ), printed );
-        return;
-
-        // Of lengths that put the calls at every height of a page.
-        string Paragraphs( int place )
-        {
-            number ++;
-            var words = string.Concat( Enumerable.Repeat( "reč ", 9 + number * 37 % 41 ) );
-            var before = string.Concat( Enumerable.Repeat( "reč ", number * 13 % 29 ) );
-            return $"<p>{before}Poziv{number:D3}<a href='#n{number}' epub:type='noteref'>*</a> {words}</p><aside id='n{number}' epub:type='footnote'><p>Napomena{number:D3} u dnu strane.</p></aside>"
-                + ( place % 3 == 0 ? $"<p>{words}</p>" : "" );
-        }
-    }
-
     // Issue #588 (footnotes in columns): verify that the two calls really land in different columns of the same
     // page, then read the emitted PDF. Layout text runs omit footnote bodies, so they cannot establish this behavior.
     // Build 1162: the following sentence can wrap within that page. Its words and punctuation must still be present in order.

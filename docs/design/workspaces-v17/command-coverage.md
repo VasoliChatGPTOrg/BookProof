@@ -252,7 +252,7 @@ The Print workspace shows five ribbons of its own before View: Page Layout, Typo
 Preparation, Book Matter and Print Output ([#442](https://github.com/VasoliChatGPTOrg/BookProof/issues/442)), one for
 each `PrintSettingGroup` and named after it. Their layout is the print model table `PrintModel/PrintRibbons`: each command's
 stable ID, owning issue and binding (`PrintRibbonBinding`: the registry setting it edits, states, flips or reveals, the
-or the category it opens), and each visual group's large commands and fixed grid of at most two rows of
+category it opens, or what it waits for), and each visual group's large commands and fixed grid of at most two rows of
 small commands, icons and compact fields. `Commands/Print/PrintRibbonCommands` adds the title, short label and icon;
 `Studio/Ribbon/Print/StudioWindow.PrintRibbon` draws the tabs with the ribbon's renderer and its adaptive group sizes,
 and `StudioWindow.PrintRibbonFields` the compact fields. The settings inspector follows the open print ribbon to the
@@ -265,8 +265,9 @@ categories of its group. No workspace other than Print offers them.
 drafts. A command bound to the profile changes only the project's print profile, as one step of the settings
 inspector's undo history (`PrintProfileHistory`), so Undo and Redo in the inspector take back a ribbon edit exactly
 like an inspector edit; successive values of one field are one step, as in the inspector. No command changes a book or
-a draft. No command waits for a missing part any more: Print, the last one, works since
-[#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) reaches the printers of the platform.
+a draft. A command that needs a part that does not exist yet (printing on a printer) is registered, searchable and
+placed, but unavailable: its control is disabled, and its tooltip, its search entry and the status line say what it
+waits for and which issue builds it. It leaves this state in the commit that implements that part.
 
 The settings the V17 reference edits in the ribbon itself are compact fields (orientation, binding edge, gutter,
 columns, column gap, font, size, first-line indent, line height, space before and after, punctuation, transliteration,
@@ -371,7 +372,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Book Matter / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Book Matter / Preview | `print-compare` | Before and after | placed again | #591 |
-| Print Output / Output | `print-document` | Print | Asks for the printer, copies, paper, scaling and sides the chosen printer offers, and sends it the PDF that Export PDF would write; without a printer the dialog leads to Export PDF ([how each platform prints](../../PLATFORMS.md#printing-418)) | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
+| Print Output / Output | `print-document` | Print | Unavailable: waits for printing on a printer; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-export-pdf` | Export PDF | Writes the PDF the preview shows (pages or sheet sides) with the drafts, whole or not at all; refuses with the reason what cannot be written | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print writes PDF, PDF/A-2b or PDF/A-2u and reports PDF/UA-1 as not applied | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector; the print applies links and compression and reports the settings it cannot apply | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
@@ -382,7 +383,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Sheet and binding | `print-sheet-orientation` | Sheet orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-settings` | Sheet settings | Opens the category in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Output range | `print-page-range` | Page range | Compact field: shows the resolved value and edits it in the project print profile; Selection leads to its pages in the Print inspector until they are stated. Export PDF, Preflight and the report take only the named pages, or the sheets that carry them; see [Output range](#output-range) | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461), [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
-| Print Output / Output range | `print-copies` | Copies | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print dialog starts with it | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
+| Print Output / Output range | `print-copies` | Copies | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)), as its inspector field, tooltip and status say | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output range | `print-crop-marks` | Crop marks | Stores the toggle in the project print profile; shown checked | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Output range | `print-bleed` | Bleed and printer margins | Reveals and focuses the setting in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-printer-offsets` | Printer calibration | Reveals and focuses the front offset in the Print inspector, beside the back offsets; the imposed sheets move each side by its offset and report offsets that reach the printer margin | [#597](https://github.com/VasoliChatGPTOrg/BookProof/issues/597) |
@@ -411,7 +412,7 @@ placement agree, accessible names and tooltips, distinct neighbouring glyphs, no
 fields and commands edit the inspector's profile in one undoable step each…" (a field of each ribbon, toggles, choices
 and size steps through the history with undo and redo, inspector edits shown in the field). `CoreSuite.PrintInspector`
 checks the registry marks against the engine mappings, the spacing-mode exclusion and dependencies, and the field
-problems; `PrintChecks.PrintSettings` "…say the same of a setting in the field, the tooltip and the status", "…switches off the excluded
+problems; `PrintChecks.PrintSettings` "…say which settings the print does not apply yet…", "…switches off the excluded
 spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons. `CoreSuite.PrintLineHeights` checks the minimum for the book's own line heights (on the page and in the PDF), escaped names, colour shorthands and the computed status; `PrintChecks.PrintSettingPreview` "…shows the print's computed line height…" checks the computed lines through the inspector and ribbon fields.
 
 ### Output range
@@ -493,8 +494,8 @@ common formats. The paper catalog behind that menu lists every format under the 
 Its search also takes the family names of the interface language. It sketches the paper as it lies beside the outline of an
 A4 page and says which standard or trade convention defines it. Dimensions are typed as printed, so a width that is the
 longer edge makes the paper landscape, and the size and its orientation are stated in one undoable step. The menu and the
-catalog are the same whatever printer is installed; the papers that a
-printer holds are offered by the print dialog ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)).
+catalog are the same whatever printer is installed; a filter for the printer's own media waits for the printer
+capabilities of [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418).
 The input and output device pickers offer
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
 device-sized document, and never changes the sheet or the image resolution. The margins are chosen in a margin picker

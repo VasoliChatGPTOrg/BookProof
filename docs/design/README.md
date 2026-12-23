@@ -120,7 +120,6 @@ these vector paths.
 ## Engine evaluations
 
 - [Paged-layout engine evaluation for print output](PRINT-ENGINE-EVALUATION.md)
-- [What the print engine can set, and its limits](PRINT-CAPABILITIES.md)
   ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)): measured
   candidates, licence and maintenance facts, and the recommended engine for the
   print preview, PDF export and printer output; the owner makes the final choice.

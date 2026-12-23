@@ -17,13 +17,6 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         _printBeforeSource = null;
     }
 
-    /// <summary>Gives up the layout the preview waits for (#418). It starts again with the next change, or when the preview is opened anew.</summary>
-    private void StopLayout()
-    {
-        StopPreview();
-        PrintPreview.ShowMessage( PrintSetupText.PrintPreviewStopped );
-    }
-
     private void StopPreview()
     {
         _awaitedStatus = null;
@@ -38,7 +31,6 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         _priority.Dispose();
         _printPreviewRefresh.Dispose();
         _printOutput.Dispose();
-        _printing.Dispose();
         _printPreview?.Dispose();
     }
 
@@ -195,7 +187,6 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
                 }
                 else
                 {
-                    using var running = host.BeginWork( PrintWork.LayingOut, PrintSetupText.PrintWorkLayingOut, StopLayout );
                     var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
                     if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
                         return;

@@ -82,11 +82,12 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
 
     public void RefreshFields( IReadOnlyDictionary<string, List<Control>> controls ) => Fields.Refresh( Commands.Values, controls );
 
-    public void Refresh( PrintWorkspace workspace, IReadOnlyDictionary<string, List<Control>> controls, Action<string, bool?> showToggle )
+    public void Refresh( PrintWorkspace workspace, IReadOnlyDictionary<string, List<Control>> controls, Action<string, bool?, string?> showToggle )
     {
         foreach ( var command in Commands.Values.Where( command => command.Checkable ) )
         {
-            showToggle( command.Id, workspace.CommandState( command ) );
+            var state = workspace.CommandState( command );
+            showToggle( command.Id, state, SettingTip( command, state ) );
         }
         RefreshFields( controls );
     }
@@ -94,7 +95,15 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     private void DescribeControl( PrintRibbonCommand command, Control control )
     {
         Describe( control, command.Title );
-        ToolTip.SetTip( control, describe( command.Id, command.Title, null ) );
+        ToolTip.SetTip( control, command.Waiting ?? SettingTip( command, null ) ?? describe( command.Id, command.Title, null ) );
         ToolTip.SetShowOnDisabled( control, true );
+    }
+
+    // #442 and #443. A stored setting that the engine ignores must disclose its effect even after a toggle.
+    private string? SettingTip( PrintRibbonCommand command, bool? state )
+    {
+        if ( command.Waiting is not null || command.Binding.Setting is not { } definition || PrintSettingText.Effect( definition ) is not { } effect )
+            return null;
+        return ControlsText.Format( ControlsText.TwoPartDetail, describe( command.Id, command.Title, state ), effect );
     }
 }

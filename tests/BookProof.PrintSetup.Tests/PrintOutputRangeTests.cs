@@ -241,7 +241,7 @@ public sealed class PrintOutputRangeTests
     }
 
     /// <summary>The print workspace of a revision with that print, its preview in a window, and what it asks its host for.</summary>
-    internal sealed class Opened : IDisposable
+    private sealed class Opened : IDisposable
     {
         private readonly Window _window;
 

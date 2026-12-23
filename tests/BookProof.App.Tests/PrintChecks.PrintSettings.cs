@@ -435,7 +435,7 @@ public sealed partial class PrintChecks
         foreach ( var key in new[] { "tocDuplicate", "tocMaxLinks", "tocThreshold" } )
         {
             var definition = PrintSettingRegistry.Find( key )!;
-            Assert.True( definition.Printed && panel.Editor( key ) is { } editor && AutomationProperties.GetItemStatus( editor ) == panel.StateOf( key )
+            Assert.True( definition.NotAppliedIssue is null && panel.Editor( key ) is { } editor && AutomationProperties.GetItemStatus( editor ) == panel.StateOf( key )
                    && panel.StateOf( key ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( definition, definition.Default ) ),
                 $"The contents setting {key} is not shown as applied: {panel.StateOf( key )}" );
         }
@@ -455,7 +455,7 @@ public sealed partial class PrintChecks
     {
         var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
         var label = PrintSettingText.Label( PrintSettingRegistry.Find( "printIndex" )! );
-        Assert.True( PrintSettingRegistry.Find( "printIndex" ) is { Printed: true } && panel.Editor( "printIndex" ) is CheckBox { IsChecked: false }
+        Assert.True( PrintSettingRegistry.Find( "printIndex" ) is { NotAppliedIssue: null } && panel.Editor( "printIndex" ) is CheckBox { IsChecked: false }
                && panel.StateOf( "printIndex" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff ),
             "The printed index field is not shown as an applied setting: " + panel.StateOf( "printIndex" ) );
 
@@ -470,7 +470,7 @@ public sealed partial class PrintChecks
             "Undo did not take back the printed index" );
 
         var heading = PrintSettingRegistry.Find( "indexTitle" )!;
-        Assert.True( panel.ShownKeys.Contains( "indexTitle" ) && heading is { Printed: true } && PrintSettingText.Effect( heading ) is null
+        Assert.True( panel.ShownKeys.Contains( "indexTitle" ) && heading is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( heading ) is null
                && PrintSettingText.Label( heading ) == PrintSetupText.PrintSettingIndexTitle && PrintSettingText.Help( heading ) == PrintSetupText.PrintSettingIndexTitleHelp
                && panel.Editor( "indexTitle" ) is TextBox { Text: "Index" },
             "The index heading is not listed as an applied text field with its default, label and help" );
@@ -497,7 +497,7 @@ public sealed partial class PrintChecks
             "The footnote placement is not revealed with the default at the foot of the page: " + panel.StateOf( "footnotePlacement" ) );
         foreach ( var key in PrintNoteSettings.SettingKeys )
         {
-            Assert.True( panel.ShownKeys.Contains( key ) && PrintSettingRegistry.Find( key ) is { Printed: true } && PrintSettingText.Effect( PrintSettingRegistry.Find( key )! ) is null,
+            Assert.True( panel.ShownKeys.Contains( key ) && PrintSettingRegistry.Find( key ) is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( PrintSettingRegistry.Find( key )! ) is null,
                 $"The footnote setting {key} is not listed as an applied setting" );
         }
 
@@ -518,10 +518,10 @@ public sealed partial class PrintChecks
     }
 
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
-    // effects): a setting the print does not apply said so with its issue in its inspector field, in the tooltip of its ribbon
-    // command and in the status. Issue #418 ("copies") applied the last of them, so what stays is that the field, the tooltip and the
-    // status agree on what is stated, and that the unit says that it changes only the interface. Only the project's profile changes.
-    [ AvaloniaFact( DisplayName = "The print settings inspector and ribbons say the same of a setting in the field, the tooltip and the status" ) ]
+    // effects): a setting the print does not apply yet says so with the issue that builds it in its inspector field, in the
+    // tooltip of the ribbon command that states or reveals it and in the status after the command stores it, and the
+    // inspector names the stated ones; a setting the print applies says none of this. Only the project's profile changes.
+    [ AvaloniaFact( DisplayName = "The print settings inspector and ribbons say which settings the print does not apply yet with their issue, in the field, the tooltip and the status" ) ]
     public void PrintSettingEffects()
     {
         var ( studio, untouched ) = OpenUnstyledPrintSession();
@@ -566,30 +566,30 @@ public sealed partial class PrintChecks
                 PrintSettingText.Value( PrintSettingRegistry.Find( key )!, PrintSettingRegistry.Find( key )!.Default ) ) ),
             "The unit, the gutter or the page offsets do not say how the print uses them: " + panel.StateOf( "unit" ) );
 
-        // The ribbon: a toggle keeps its plain tooltip with its state, and a field and a revealing command their name. Issue #690 (#453 structure items), changing
+        // The ribbon: a toggle the print does not apply says so beside its state, a field in its status tooltip and a
+        // revealing command beside its name; an applied toggle keeps its plain tooltip. Issue #690 (#453 structure items), changing
         // this check: PrintOutputStructure applies the break XPath to the print copy, so the page-break rules command lost its
         // "not applied (#453)" notice, and PrintOutputFakeMargins did the same for fake margins; the PDF link marks (#596) now carry
         // the not-applied toggle coverage. Issue #596 (debugLinks), changing this check again: the print outlines the links now, so
-        // no print toggle waits for an issue. Issue #418 ("copies"), changing it once more: a job on a printer has the copies the profile
-        // states, so the last notice of a setting that is not applied is gone, and every stored setting says that the print uses it.
+        // no print toggle waits for an issue; the copies field (#418) carries the not-applied coverage of the ribbon and the inspector.
         Assert.True( Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), ControlsText.CommandStateOff ) )
             && Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), ControlsText.CommandStateOff ) )
             && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), ControlsText.CommandStateOff ) )
             && Equals( Tip( "print-page-break-rules" ), Title( "print-page-break-rules" ) )
-            && Equals( ToolTip.GetTip( studio.Commands[ "print-copies" ].OfType<NumericUpDown>().Single() ),
-                Joined( Label( "copies" ), PrintSettingText.Status( panel.StatusOf( "copies" ) ) ) )
+            && ( ToolTip.GetTip( studio.Commands[ "print-copies" ].OfType<NumericUpDown>().Single() ) as string )!.EndsWith( NotApplied( 418 ), StringComparison.Ordinal )
             && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), ControlsText.CommandStateOff ) ),
             "A print command does not say whether the print applies its setting: " + Tip( "print-mark-links" ) );
 
-        // Stating copies in the inspector names only the profile, and running the toggles stores them and the status says that the print uses them.
+        // A stated setting the print does not apply is named by the inspector, with the issue a command storing it would give;
+        // running the toggles stores them and the status says that the print uses them.
         var copies = PrintSettingRegistry.Find( "copies" )!;
         panel.Reveal( PrintSettingCategory.SheetAndBinding );
         Dispatcher.UIThread.RunJobs();
         ( ( NumericUpDown ) panel.Editor( copies.Key )! ).Value = 2m;
         Dispatcher.UIThread.RunJobs();
-        Assert.True( panel.Status.Text == UiText.Format( PrintSetupText.PrintSettingsStored, panel.Profile.Name )
-            && PrintSettingText.Stored( copies, PrintSettingValue.Of( 2m ) ) == UiText.Format( PrintSetupText.PrintSettingStored, Label( copies.Key ), PrintSettingText.Value( copies, PrintSettingValue.Of( 2m ) ) ),
-            "Stating copies says that the print does not use them: " + panel.Status.Text );
+        Assert.True( panel.Status.Text == UiText.Format( PrintSetupText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( PrintSetupText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) )
+            && PrintSettingText.Stored( copies, PrintSettingValue.Of( 2m ) ) == UiText.Format( PrintSetupText.PrintSettingStoredNotApplied, Label( copies.Key ), PrintSettingText.Value( copies, PrintSettingValue.Of( 2m ) ), 418 ),
+            "Stating copies did not say that the print does not apply them yet: " + panel.Status.Text );
         foreach ( var ( command, key ) in new[]
         {
             ( "print-mark-links", "debugLinks" ), ( "print-heuristics-enable", "heuristics" ), ( "print-hyphenation", "hyphenation" )
@@ -598,7 +598,7 @@ public sealed partial class PrintChecks
             Execute( studio, command );
             Assert.True( studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, Label( key ), PrintSetupText.PrintSettingOn )
                 && Equals( Tip( command ), Joined( Title( command ), ControlsText.CommandStateOn ) )
-                && panel.Status.Text == UiText.Format( PrintSetupText.PrintSettingsStored, panel.Profile.Name ),
+                && panel.Status.Text!.EndsWith( UiText.Format( PrintSetupText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) ), StringComparison.Ordinal ),
                 $"Storing {key} did not say that the print uses it: " + studio.GlobalStatus.Text );
         }
 
@@ -608,6 +608,7 @@ public sealed partial class PrintChecks
         return;
         string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );
         string Title( string id ) => PrintRibbonCommands.Create().Single( command => command.Id == id ).Title;
+        string NotApplied( int issue ) => UiText.Format( PrintSetupText.PrintSettingStateNotApplied, issue );
         string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( ControlsText.TwoPartDetail, text, part ) );
         object? Tip( string id ) => ToolTip.GetTip( studio.Commands[ id ][ 0 ] );
     }

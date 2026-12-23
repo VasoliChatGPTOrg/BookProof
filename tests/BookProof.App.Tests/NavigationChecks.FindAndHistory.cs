@@ -24,6 +24,17 @@ public sealed partial class NavigationChecks
         .SelectMany( block => block.Inlines?.OfType<Run>() ?? [] )
         ];
 
+    /// <summary>Presses and releases the left button twice at a point, then runs the queued work once.</summary>
+    private static void DoubleClickAt( Window window, Point point )
+    {
+        for ( var click = 0; click < 2; click ++ )
+        {
+            window.MouseDown( point, MouseButton.Left );
+            window.MouseUp( point, MouseButton.Left );
+        }
+        Dispatcher.UIThread.RunJobs();
+    }
+
     // Shared by the manual completion checks: one owner for choosing a suggestion of the open popup, required by the duplicate-code
     // gate (CodeMetrics clones); owner request 2026-12-06 to refactor instead of extending the test clone list.
     private static void InsertCompletion( CompletionWindow popup, string text )
