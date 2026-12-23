@@ -13,7 +13,14 @@ public readonly record struct PrintPdfBox( double Left, double Bottom, double Ri
 }
 
 /// <summary>One page of a written PDF (#596): its media box and, where the file states them, its trim and bleed boxes.</summary>
-public sealed record PrintPdfPage( int Index, PrintPdfBox Media, PrintPdfBox? Trim, PrintPdfBox? Bleed );
+public sealed record PrintPdfPage( int Index, PrintPdfBox Media, PrintPdfBox? Trim, PrintPdfBox? Bleed )
+{
+    /// <summary>The box a viewer shows and a printer prints, where the file states one: the page without its bleed (#688).</summary>
+    public PrintPdfBox? Crop { get; init; }
+
+    /// <summary>The page as it is shown and printed: its crop box, or all of its media.</summary>
+    public PrintPdfBox Shown => Crop ?? Media;
+}
 
 /// <summary>A font of a written PDF (#596): its name, its PDF type, whether its program is in the file and whether only a subset of it is.</summary>
 public sealed record PrintPdfFont( string Name, string Type, bool Embedded, bool Subset );
@@ -66,19 +73,22 @@ public sealed partial record PrintPdfInspection( ImmutableArray<PrintPdfPage> Pa
         var file = PdfFileSyntax.Read( pdf );
         var catalog = file.Catalog ?? throw new InvalidDataException( PrintModelText.ThePrintPdfCannotBeReadBack );
         List<( Dictionary<string, object?> Page, Inherited Inherited )> pages = [];
-        CollectPages( file, file.Dictionary( PdfFileSyntax.Entry( catalog, "Pages" ) ), new( null, null ), pages, [], 0 );
+        CollectPages( file, file.Dictionary( PdfFileSyntax.Entry( catalog, "Pages" ) ), new( null, null, null ), pages, [], 0 );
 
         var pageRecords = pages.Select( ( page, index ) => new PrintPdfPage( index,
             Box( file, PdfFileSyntax.Entry( page.Page, "MediaBox" ) ?? page.Inherited.MediaBox ) ?? new(),
             Box( file, PdfFileSyntax.Entry( page.Page, "TrimBox" ) ),
-            Box( file, PdfFileSyntax.Entry( page.Page, "BleedBox" ) ) ) )
+            Box( file, PdfFileSyntax.Entry( page.Page, "BleedBox" ) ) )
+        {
+            Crop = Box( file, PdfFileSyntax.Entry( page.Page, "CropBox" ) ?? page.Inherited.CropBox )
+        } )
             .ToImmutableArray();
         var images = pages.SelectMany( ( page, index ) => Placements( file, page.Page, page.Inherited, index ) ).ToImmutableArray();
         return new( pageRecords, ReadFonts( file ), images, ReadStructure( file, catalog ), ReadClaims( file, catalog ) );
     }
 
     /// <summary>The attributes a page takes from the page tree above it where it states none itself.</summary>
-    private sealed record Inherited( object? MediaBox, object? Resources );
+    private sealed record Inherited( object? MediaBox, object? CropBox, object? Resources );
 
     private static void CollectPages( PdfFileSyntax file,
         Dictionary<string, object?>? node,
@@ -90,7 +100,9 @@ public sealed partial record PrintPdfInspection( ImmutableArray<PrintPdfPage> Pa
         if ( node is null || depth > MaximumDepth || !seen.Add( node ) )
             return;
 
-        inherited = new( PdfFileSyntax.Entry( node, "MediaBox" ) ?? inherited.MediaBox, PdfFileSyntax.Entry( node, "Resources" ) ?? inherited.Resources );
+        inherited = new( PdfFileSyntax.Entry( node, "MediaBox" ) ?? inherited.MediaBox,
+            PdfFileSyntax.Entry( node, "CropBox" ) ?? inherited.CropBox,
+            PdfFileSyntax.Entry( node, "Resources" ) ?? inherited.Resources );
         if ( file.Name( PdfFileSyntax.Entry( node, "Type" ) ) == "Page" )
         {
             pages.Add( ( node, inherited ) );

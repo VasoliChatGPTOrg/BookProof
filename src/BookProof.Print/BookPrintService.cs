@@ -415,6 +415,12 @@ public static class BookPrintService
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
+            if ( page.HasPrintBoxes )
+            {
+                // The file has the bleed for the print shop (#688), while a viewer and a printer still see the page at its trim.
+                target.SetPrintBoxes( page.BleedPoints, page.MarksPoints, showPageOnly: true );
+            }
+
             tags?.BeginPage( target );
             await document.PaintPageAsync( page.Index, target.Canvas );
             using ( tags?.OpenArtifact( target.Canvas ) )
