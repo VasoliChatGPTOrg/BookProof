@@ -1,0 +1,300 @@
+2701	jo ala la sona li tan lipu suli.
+2702	pilin ante
+2703	jo ala la pilin li tan ilo “Calibre” lon lipu suli. nanpa mun li open lon 0, li pini lon 5, sama 4.5.
+2704	kulupu lipu ante
+2705	jo ala la sona li tan lipu suli.
+2706	nanpa ante lon kulupu lipu
+2707	jo ala la sona li tan lipu suli.
+2708	nimi kulupu ante
+2709	jo ala la sona li tan lipu suli.
+2710	nimi lipu ante
+2711	jo ala la sona li tan lipu suli.
+2712	nimi alasa ante pi nimi lipu
+2713	jo ala la sona li tan lipu suli.
+2714	suli linja lili nanpa wan
+2715	kulupu pi sitelen sama
+2716	suli pi sitelen sama
+2717	weka e ma ala pi leko toki
+2718	nanpa open pi lipu lili
+2719	tawa poka pi lipu lili tu
+2720	nanpa sewi ala la lipu lili nanpa 1, 3, 5 li tawa poka wawa, lipu lili nanpa 2, 4, 6 li tawa poka pilin.
+2721	pini
+2722	open
+2723	nasin lape
+2724	linja open wan: nanpa lili
+2725	sona ijo “CSS” ante tawa weka
+2726	poki nasin pi ilo kama
+2727	linja nanpa pi lipu lili
+2728	linja wan anu insa pi sitelen “;” li jo e toki wan. sitelen # li open e toki lili. nanpa pi lipu lili: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. ante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. jasima: align = outside, inside, center. sitelen mama li ken jo kin e {{physical}} e {{historical}}. ijo ala lon linja nanpa li pali.
+2729	suli pini
+2730	lili e kama
+2731	nasin lipu pi kama
+2732	DPI wile pi sitelen (0 = mama)
+2733	pona “JPEG” pi sitelen ante
+2734	awen e linja tawa
+2735	linja kipisi “PDF”
+2736	toki ilo insa pi ken lukin
+2737	lipu “PDF” pi nimi ilo
+2738	sitelen mama pi sinpin lipu li nanpa wan
+2739	open la sitelen esun li kama tawa ni taso: lipu suli li jo ala e lipu lili ona pi sinpin lipu. pini la sitelen esun li lon ma pi lipu lili ni.
+2740	awen e suli sitelen mama
+2741	pali e linja pi nimi ale lon lipu walo
+2742	kepeken suli pi ilo kama
+2743	ni li tawa lipu “PDF” pi ilo lukin, li tawa ala lipu walo.
+2744	sitelen lili
+2745	kipisi pi lipu lili
+2746	kipisi sina pi lipu lili
+2747	ni li lipu lili wile. nanpa li sama lukin lili, li open lon 1. 5-9, 12 li pana e lipu lili 5 tawa 9, e lipu lili 12. 20- li pana e lipu lili 20 e ale monsi. -4 li pana e lipu lili tu tu nanpa wan.
+2748	“pana weka e lipu “PDF”” li sitelen e ni: lipu lili ale, anu lipu lili pi lukin lili, anu lipu lili pi kipisi sina. nasin leko en nanpa pi lipu lili li awen sama lipu walo ale. supa lipu la kama li jo e supa ale pi lipu lili wile, e sinpin e monsi ona.
+2749	weka e sitelen nanpa wan
+2750	pona e linja pi nanpa suli
+2751	kulupu pi noka ala
+2752	pona e linja lape
+2753	ijo esun pi linja lape
+2754	kulupu noka
+2755	nasin lape supa
+2756	supa lipu lon
+2757	suli pi lipu lili lon supa
+2758	“suli supa” li suli anu li lili e lipu lili ale sama. ni la ona li lon ma pana ale. lukin supa en alasa pakala li toki e nanpa suli. “suli lon” la suli li ante ala.
+2759	lipu lili lon kulupu lipu
+2760	“kulupu lipu sina” li kepeken ni. o kepeken nanpa sama 4, 8, 12, tan ni: supa lipu tu ale li jo e lipu lili tu tu.
+2761	suli open
+2762	linja suli pi kulupu sitelen
+2763	ni li suli tawa nimi suli “CSS”.
+2764	lipu lili open pi nanpa ala
+2765	awen e nasin insa mama
+2766	lawa @page
+2767	lawa tawa p
+2768	lawa tawa html anu body
+2769	monsi pi leko toki
+2770	sinpin pi leko toki
+2771	ma open lukin (XPath)
+2772	ante tan {0}
+2773	ni li ken ala lon poka pi {0}. ona kin li open la lipu walo li kepeken ala tu ni
+2774	poki nasin li toki e jo ala anu ala; ni li esun e {0}
+2775	tan nasin “CSS” pi lipu suli ({1}): {0}
+2776	tan ilo kama: {0}
+2777	tan nasin tawa pi lipu lili lon lipu suli: {0}
+2778	tan mama (nasin open {0})
+2779	ni li ante e lukin pi sona insa lon ilo taso; lipu walo li kepeken ala ona
+2780	tan poki nasin; ni li esun e {0} tan nasin “CSS” pi lipu suli
+2781	tan poki nasin; ni li esun e {0} tan nasin tawa pi lipu lili lon lipu suli
+2782	sona insa {0} pi poki nasin li ken ala, li pali ala. {1}
+2783	tan poki nasin
+2784	ni li pali lon tenpo ni taso: {0} li open
+2785	ni li pali lon tenpo ni taso: {0} li “{1}”
+2786	tan nasin “CSS” pi lipu suli: {0}, tan ni: “{1}” li open. {2} pi poki nasin li pali ala.
+2787	tan ilo kama: {0}, tan ni: “{1}” li open. {2} pi poki nasin li pali ala.
+2788	{0}: {1}. ni li awen lon poki nasin; lipu walo pi lipu pona li kepeken ona.
+2789	kipisi e kulupu sitelen insa
+2790	pana e kipisi suli alasa
+2791	nimi sama li ken, ma tawa li ante la
+2792	weka e nimi (nasin alasa)
+2793	XPath pi nanpa suli 1
+2794	XPath pi nanpa suli 2
+2795	XPath pi nanpa suli 3
+2796	mute ken pi linja tawa open lon linja kipisi
+2797	mama pi linja kipisi
+2798	linja kipisi pi lipu walo
+2799	mute lili pi linja tawa open
+2800	nimi suli pi linja kipisi
+2801	sitelen ante
+2802	nanpa suli lukin
+2803	wan e linja pakala
+2804	nanpa pi wan linja
+2805	mute toki pi lipu pali
+2806	linja pini wan: nanpa lili
+2807	nasin “CSS” pi lipu suli li toki ala e nasin ni pi lipu walo.
+2808	nasin “CSS” pi lipu suli li toki e {0}. poki nasin li toki ala e nasin la nasin ni li kama tan ona.
+2809	lipu nasin suli li kama ala. suli ken li sitelen lili {1}: {0}.
+2810	linja kipisi en linja pi nimi ale
+2811	sinpin en sona lipu
+2812	CSS en nasin sitelen
+2813	sona pakala
+2814	kulupu sitelen
+2815	pilin ilo
+2816	kulupu nasin pi lipu walo
+2817	nasin pi lipu lili
+2818	leko toki
+2819	nasin “PDF”
+2820	sewi lipu en anpa lipu
+2821	supa lipu en selo wan
+2822	alasa pi nasin lipu
+2823	pona toki lipu
+2824	lawa ante
+2825	ante e {0}
+2826	{0} ({1}): sona insa {2} li ken ala, tan ni la ona li kama tan mama
+2827	{0}: nasin li ken ala, li awen sama
+2828	poki sitelen ni li pali ala lon ni. pana weka la ona li awen sama. o wile e sona insa weka tawa lukin pi poki sitelen ona; nena “Enter” li tawa ona.
+2829	ijo alasa pi poki nasin ({0})
+2830	kulupu lili nasin pi lipu walo
+2831	linja ilo ante pi lipu walo li open la kulupu ni o awen
+2832	nasin ante taso
+2833	lipu suli li open ala. tan ni la nasin li kama tan ilo tan nasin open taso.
+2834	nasin sama pi lipu walo li lon ala.
+2835	lipu lili pi lipu suli li tawa tan poka wawa tawa poka pilin. tan ni la selo wan li lon poka wawa. poki nasin li ken ante e ni.
+2836	pali sinpin e ante nasin pi lipu walo
+2837	pali sinpin e ante nasin pi lipu walo: {0}
+2838	tawa open e kulupu
+2839	tawa open e {0}
+2840	tawa open e kulupu lili
+2841	lawa ante lon poki nasin: {0}. pali lawa pi toki, pi nasin “CSS”, pi toki “HTML” li ante e ona (toki pakala #454–#456).
+2842	alasa e nasin pi lipu walo
+2843	ni li awen lon poki nasin "{0}". lipu walo pi lipu pona li kepeken nasin ni. taso poki sitelen li toki e pali ala la lipu walo li kepeken ala ona lon tenpo ni.
+2844	pali monsi e ante nasin pi lipu walo
+2845	pali monsi e ante nasin pi lipu walo: {0}
+2846	{0}: ken ala, awen sama
+2847	ma pi lipu lili ala: {0}.
+2848	suli pi lipu lili li {0} % tawa supa lipu.
+2849	kulupu lipu pini li jo e lipu lili {0} tan {1}.
+2850	ijo pi lipu suli
+2851	nasin pi lipu lili
+2852	pali open
+2853	kama pi lipu walo
+2854	pona sitelen
+2855	pona toki lipu en pilin ilo en alasa pi nasin lipu li kama sin tan mama.
+2856	poki pali li kepeken poki nasin awen "{0}".
+2857	ilo li ken ala awen e poki nasin pi lipu walo.
+2858	poki nasin "{0}" li sama poki nasin monsi.
+2859	poki nasin "{0}" li awen lon poka pi nasin pini sina.
+2860	poki nasin pi lipu walo
+2861	poki nasin sin "{0}": nasin ale li kama tan mama.
+2862	{0} li ante ala: {1}
+2863	{0} li lon lukin sona pi lipu walo.
+2864	kepeken poki nasin “{0}”
+2865	tenpo pini: lipu mama
+2866	tenpo pini: poki nasin lon sinpin pi “{0}”
+2867	ilo li ken ala pali e lipu walo tawa lukin poka: {0}
+2868	{0} li wile e lipu mama, anu e nasin ante pi lipu walo lon poki pali ni. ni la lukin poka li ken.
+2869	ijo ala li lon tawa lukin poka: poki pali li jo ala e lipu mama, li jo ala e poki nasin pi tenpo pini.
+2870	sona pakala pi lipu walo li awen lon {0}.
+2871	sona pakala pi lipu walo li awen ala: {0}
+2872	ilo li pali e nasin leko pi lipu walo…
+2873	lipu suli, anu toki pali, anu poki nasin, anu lukin pi lipu walo li ante. o pali sin.
+2874	alasa pakala li toki e ken pakala {0}.
+2875	pana weka e lipu “PDF” tawa {1} li pini. lipu lili: {0}.
+2876	pana weka e lipu “PDF” tawa {1} li pini. poka supa: {0}.
+2877	ilo li ken ala pali e lukin lili pi lipu walo: {0}
+2878	pana lon lipu walo li wile e ilo “BookProof” pi ilo supa. ilo ni li jo ala e ilo insa pi lipu walo.
+2879	lipu toki pi lipu walo li awen lon {0}.
+2880	lipu toki pi lipu walo li awen ala: {0}
+2881	{0} li lon insa pi poki nasin.
+2882	ilo li ken ala pana insa e sinpin lipu. {0}
+2883	pana insa e sinpin tan lipu ilo…
+2884	pana weka e poki nasin "{0}" tawa {1} li pini.
+2885	kama jo e lipu ilo pi poki nasin…
+2886	poki nasin "{0}" li kama tan {1}.
+2887	ilo li ken ala kama jo e {0}: {1}
+2888	lipu walo li kepeken nasin “PDF” li kepeken nasin pi sona pakala tan poki nasin: {0}.
+2889	ilo pi lipu walo
+2890	poka pi lipu walo
+2891	lipu walo
+2892	ante suli
+2893	suli pi lipu walo
+2894	pana lon lipu walo
+2895	ilo pi lipu walo li lon ala ni. “pana weka e lipu “PDF”” li awen e lipu walo sama lon lipu ilo. ilo ale li ken pana e ona lon lipu walo.
+2896	ilo li toki tawa ilo pi lipu walo: sina ken e seme…
+2897	poka wan
+2898	poka tu, tawa lon poka suli
+2899	poka tu, tawa lon poka lili
+2900	sama lipu lili, {0}
+2901	lipu walo lon ilo pi lipu walo
+2902	lipu lili {0} li suli tawa lipu walo. “suli lon” la selo ona li weka.
+2903	lipu lili {0} li lili tawa lipu walo. ona li kama lon insa ona.
+2904	ilo ni pi lipu walo li pana ala lon selo: {0} {2}. ni li suli tawa {1} {2} pi poki nasin.
+2905	ilo ni pi lipu walo li ken ala tawa e lipu walo tan ona. tan ni la ona li pana lon poka wan.
+2906	lipu walo monsi li awen tawa ilo pi lipu walo.
+2907	lipu walo li kama ala: {0}
+2908	lipu walo li tawa {0}.
+2909	lipu walo li tawa lupa toki pi lipu walo lon ilo ni.
+2910	ilo li pali e nasin leko pi lipu walo…
+2911	ilo li pana e lipu walo…
+2912	nasin leko pi lipu walo li pini. lipu suli anu poki nasin li ante la ona li open sin.
+2913	kulupu sitelen ala li jo e sitelen “{0}” (U+{1}). leko pi jo ala li lon ma ona lon lipu lili.
+2914	poki nasin li toki e nasin “PDF/UA-1”. nasin ni li wile e nasin toki. taso lipu suli en poki nasin li toki ala e ona. lipu ilo li jo e nimi ilo, li toki ala e nasin “PDF/UA-1”.
+2915	{0} lipu walo li kepeken ala lipu ilo ni pi kulupu sitelen, li sitelen e toki ona kepeken kulupu sitelen ante.
+2916	lipu ilo “{0}” pi kulupu sitelen li ken ala: ona li pakala, anu ona li len, anu ilo “BookProof” li sona ala e nasin ona. lipu walo li sitelen e toki ona kepeken kulupu sitelen ante.
+2917	lipu ilo “{0}” pi kulupu sitelen li toki ala e ken pi pana insa. lipu walo li kepeken ona, taso ilo li sona ala e ni: lipu ken ona li ken e pana insa.
+2918	ijo "{0}" pi linja kipisi li tawa ma ala lon lipu walo. ona li jo ala e lipu lili.
+2919	alasa lili "{0}" pi linja kipisi li nasin alasa ken ala. ijo ala li weka.
+2920	nimi pi lipu lili lon linja kipisi li awen ante. ken la ijo li toki e lipu lili ante tan ma tawa ona.
+2921	{0} li toki “Unicode” lon tenpo pini. ilo li kepeken ala nasin nanpa {1} tawa ona.
+2922	ilo li ken ala lukin e {0} kepeken nasin {1}. ona li kama lon lipu walo kepeken nasin pi toki ona.
+2923	poki nasin li pini e pana insa anu e kipisi pi kulupu sitelen. taso lipu “PDF” li awen pana insa e kipisi pi kulupu sitelen ona.
+2924	linja suli pi kulupu sitelen o jo e suli {0} kepeken pt. lili nanpa wan o lon open. ilo li kepeken linja suli open.
+2925	toki anpa "{0}" pi {1} li suli tawa anpa pi lipu lili. lipu walo li ken ala kipisi e ona. tan ni la ona li weka tan lipu walo. o pana e toki anpa lon monsi pi kipisi suli, anu lon monsi pi lipu suli, anu lon ma ona.
+2926	toki anpa "{0}" lon {1} li lon lipu lili “PDF” {2}. nimi tawa nanpa wan ona li lon lipu lili “PDF” {3}.
+2927	kipisi nimi li open. taso toki li lon, nasin toki ona li sona ala. nimi ona li kipisi lon kipisi len taso.
+2928	kipisi nimi tan ilo li alasa ala e ma kipisi lon nimi lukin pi nasin toki {0}.
+2929	linja pi nimi ale li jo e nimi "{0}" lon ijo {1}. lipu walo li wan e lipu lili ona lon ijo wan.
+2930	linja pi nimi ale lon lipu walo li open. taso lipu suli li jo ala e nimi ona. linja ni li kama ala.
+2931	ijo "{0}" pi linja pi nimi ale li toki e ma pi lon ala lipu walo. ona li jo ala e lipu lili lon ni.
+2932	ijo "{0}" pi linja pi nimi ale li tawa sin {1}. ma sinpin ona li toki e ni lon tenpo pini. lipu walo li toki e lipu lili ni lon tenpo wan taso.
+2933	ijo "{0}" pi linja pi nimi ale li tawa {1}. taso lipu suli li jo ala e nimi ona lon ni. lipu walo li weka e lipu lili ni tan linja.
+2934	nimi pi lipu lili lon linja pi nimi ale li awen ante. ken la ijo li toki e lipu lili ante tan lipu lili pi nimi ona.
+2935	lipu suli li jo ala e kipisi tawa linja pi nimi ale. linja ni li lon lipu ona lon monsi pi lipu pini. nimi suli ona li tan poki nasin.
+2936	{0} lipu walo li sitelen e toki kepeken kulupu sitelen ni lon ilo sina. ilo insa li ken ala weka e ona tan lipu “PDF”. o wile e kulupu sitelen ante. pini la o pana e lipu “PDF” tawa jan.
+2937	lipu “PDF” li jo e sona lipu “XMP” lon tenpo ni taso: ona li jo e tenpo pana. tan ni la ijo ni li lon ala lipu “PDF”: {0}.
+2938	nasin “PDF/A” li ken e nasin sona ona taso. tan ni la ijo ni li lon ala lipu “PDF”: {0}.
+2939	nimi tawa "{0}" lon {1} li tawa toki lili ala lon lipu walo. linja tawa ona li tawa ma ala.
+2940	nimi tawa "{0}" lon {1} li tawa nimi “ID” pi ijo ilo {2} lon lipu ona. lipu walo li tawa ijo nanpa wan.
+2941	nasin toki pi poki nasin li nimi pona ala sama “sr-Latn”. ilo li kepeken nasin toki pi lipu suli.
+2942	poki nasin li open e "weka e ma ala pi leko toki", e "pana e linja pi jo ala lon insa pi leko toki tu". tu ni li ken ala lon poka. tan ni la ilo li kepeken ala tu.
+2943	lipu walo li kepeken ala nasin "{0}" sama poki nasin. ilo pi nanpa ante ni li ken ala.
+2944	lawa “CSS” lon poki nasin pi lipu walo li wile e ni: nasin sitelen insa li awen.
+2945	pilin ilo li ken ala lukin e {0}. ona li kama sama lon lipu walo.
+2946	ma open pi ma ala li awen sama lon lipu walo, tan ni: ilo li ken ala pana e ma open “CSS” ona: {0}
+2947	ken pona pi pilin ilo: {0}. ona li wawa ala tawa pali tan ilo. o lukin e ona kepeken “pali pi pilin ilo”.
+2948	lon poki nasin pi lipu walo la lawa toki taso li ken kepeken nasin alasa.
+2949	lawa {0} pi lipu walo
+2950	ilo li kepeken ala lawa {0} pi lipu walo. {1}
+2951	sewi lipu anu anpa lipu li suli mute: ma selo li jo ala e ma tawa ona, anu toki ona li suli tawa ma toki.
+2952	sewi lipu anu anpa lipu li jo e "{0}". ilo li sona ala e nimi ni. ona li kama sama lon lipu walo.
+2953	toki lili “CSS” {0} lon {1} li awen sama, tan ni: kipisi pi sona insa ona li ken pakala.
+2954	suli linja {0} lon {1} li ken ala lon lukin poka tawa suli linja lili nanpa wan, li awen sama.
+2955	toki lili “CSS” {0} lon {1} li awen e kule ona, tan ni: weka kule li weka ala e kule tan toki lili pi suli ala.
+2956	{0}, linja {1}
+2957	{0} li open ala e lipu nasin sama lipu nanpa wan. lipu walo la lipu nasin ale li tawa lipu suli ale.
+2958	lipu walo li ken ala sitelen e sitelen {0}.
+2959	lipu walo li ken ala open e {0}. ijo pi kepeken ona li kama lon lipu walo, taso ona li weka.
+2960	ilo li ken ala lukin e {0} kepeken nasin nanpa pi toki ona. ona li kama ala lon lipu walo.
+2961	{1} li jo e ijo. lipu walo li ken ala pana e ona sama wile pi lipu suli: <{0}>, {2}×. o lukin poka e lipu walo e lipu suli.
+2962	nasin nanpa lon {0} li suli tawa lipu lili ona. selo pi lipu lili li kipisi e ona.
+2963	leko li kipisi e toki “{0}” lon insa ona.
+2964	lipu walo li kepeken ala sona ilo {1} pi ijo ilo “root” anu “body” lon {0}.
+2965	nasin lukin li jo e {0}. taso lipu suli li jo ala e ona. ona li kama ala lon lipu walo.
+2966	ilo li sona ala e nasin pini “{0}” pi ma selo. lipu lili li kepeken ma selo “{1}”.
+2967	tawa poka li tawa e toki weka tan suli pini: {0:0.#} pt. ma selo ni li ala lon lipu walo.
+2968	linja kipisi
+2969	linja pi nimi ale
+2970	toki lili
+2971	nasin “{0}” pi open lukin li wile e ijo ala. lipu “PDF” li open lon lipu lili nanpa wan ona.
+2972	nimi pi ma sama li ken mute.
+2973	toki anpa {0}
+2974	nimi pi lipu lili li nanpa ala la ona li wile e ma sama.
+2975	kama li nanpa ala pi lipu lili “PDF”. nanpa o suli tawa 0.
+2976	tawa insa li wile e lipu.
+2977	nimi pi sitelen sona lon toki ilo li ken mute.
+2978	sitelen sona li weka tan toki ilo.
+2979	toki lili pi nimi tawa ala {0}
+2980	ijo awen pi poki pali li ike tawa ijo pi tenpo ni: {0}
+2981	toki sina li ante lon tenpo ni. o pali sin.
+2982	o kepeken toki pali anu o weka e ona. pini la o esun e lipu suli.
+2983	o kepeken toki pali pi {0} anu o weka e ona. pini la “pali monsi” en “pali sinpin” li ken tawa ante pi kepeken pini.
+2984	poki toki li tan tenpo pali ante.
+2985	o awen e lipu sama kepeken nimi ante. poki pali mama li awen, li ante ala.
+2986	toki pali pi toki ilo li pakala. o pona e ona. pini la o ante e ijo ni.
+2987	toki pali li ike tawa toki ilo lon {0}. o open sin anu o weka e toki pali.
+2988	tenpo pini pi toki pali li sama ala toki ilo.
+2989	{0} li jo e toki pali pakala. o pona e ona anu o weka e ona. pini la lipu pona li ken ante. ante li kepeken toki pali pona kin.
+2990	telo sitelen li ante lon tenpo ni. o pali sin.
+2991	lipu lawa pi poki pali li pakala.
+2992	nasin pi tomo pali li pakala. lukin open li lon sin.
+2993	lipu suli li weka: {0}
+2994	lipu suli li lon ala poka ni. weka li ken ala.
+2995	ni li poki pali ala tan ilo “BookProof”.
+2996	o open e lipu suli.
+2997	o open e lipu pona “EPUB”.
+2998	o open e lipu pona.
+2999	lipu pona anu toki pali anu poki nasin li ante. o lukin lili sin e pona ilo.
+3000	ilo li ken ala e ma pi lukin poka lon poki pali ni. poki pali li open ala, li ante ala.

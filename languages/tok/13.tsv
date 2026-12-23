@@ -1,0 +1,300 @@
+3601	sama ala lon lipu sona ni
+3602	{0} · {1} · {2}: {3}
+3603	ma sama
+3604	linja wile la ma lon lipu sona li ken sama ma pi nasin nanpa ante. sina lukin e ni la o toki e ni: ona li sama. o pana kin e tan. ma li tan lipu sona ante la ilo li awen e ona lon linja ante. ona li toki poka.
+3605	nasin nanpa sama
+3606	ma sama lon lipu sona
+3607	tan (linja nimi, nanpa pana, lipu lili)
+3608	ma li sama lon
+3609	weka e ma sama
+3610	lukin lon supa ona
+3611	lukin lon lipu sona ale
+3612	o wile e linja pi lukin poka. ni li nanpa wan.
+3613	lukin poka pi nanpa pana li open la poki pali li ante. o open sin e ona.
+3614	lukin poka li pini la {0} li ante. ilo li ante ala e ona.
+3615	{0} li len. o lukin e supa ona. ni la sina ken lukin e sama.
+3616	{0} li jo e toki pali lon ma ni. o kepeken ona anu o weka e ona. ni li nanpa wan.
+3617	ilo li pana e {0} lon {1}.
+3618	nimi pi lipu sona li wile e ijo ilo “span” e sona ilo “ID”. poki nasin pi tenpo ni li ken ala e ona.
+3619	nimi pi lipu sona lon toki lili li wile e ijo ilo “a”, “aside”, “p”, “span” e sona ilo “id”, “href”, “epub:type”, “role”, “xmlns:epub”. poki nasin pi tenpo ni li ken ala e ona.
+3620	linja pi lipu sona li lon {0}. lipu suli li ken jo e linja wan taso. o ante e ona anu o weka e ona. ni li pini la o pali e linja sin.
+3621	linja pi lipu sona li lon lipu ni. lipu suli li ken jo e linja wan taso. o ante e ona anu o weka e ona. ni li pini la o pali e linja sin.
+3622	linja pi lipu sona li ken lon insa pi leko tu, li ken lon open leko, li ken lon pini leko. ona li ken ala lon insa pi nimi suli, pi linja ijo, pi sitelen leko, pi ijo ilo lili.
+3623	lipu suli li jo ala e nimi pi lipu sona, li jo ala e lipu sona wile. o pana e linja tawa lipu sona, anu o wile e lipu sona lon nasin pi linja pi lipu sona.
+3624	nasin pi lipu sona li pana e toki ala tan lipu sona ale. tan ni la ilo li pana ala e linja pi lipu sona. o pana e sona lipu ale, anu o wile e nasin ante.
+3625	o wile ala e toki. o pana e palisa sitelen lon ma pi linja pi lipu sona.
+3626	toki “XHTML” pi lipu ni li kepeken open nimi pi kulupu nimi. linja pi lipu sona li ken lon lipu ni taso: ona li kepeken kulupu nimi open pi toki “XHTML”.
+3627	lipu ala pi nasin lukin li ken jo e linja pi lipu sona. sina ken ala ante e ona.
+3628	nasin pi lipu sona “{0}” li jo ala e linja pi lipu sona. o wile e nasin pi jo linja.
+3629	sina wile pana sin e nimi pi lipu sona la o pana e palisa sitelen lon toki pi leko toki anu leko ante. ona o lon ala nimi ilo, o lon ala linja tawa.
+3630	palisa sitelen li lon insa pi nimi ante pi lipu sona. o tawa e ona lon open anu pini pi nimi ni.
+3631	lipu ni li lon ala nasin lukin pi lipu suli. tan ni la nimi pi lipu sona lon ona li kama jo ala e nanpa, li kama ala lon linja pi lipu sona. o pana sin e nimi lon lipu pi nasin lukin.
+3632	lukin sin pi nimi pi lipu sona li ante e lipu {0}. ni li open ala la o kepeken toki pali ona anu o weka e ona.
+3633	nasin lukin pi lipu suli li jo ala e nimi pi lipu sona. linja pi lipu sona li lon ala kin. tan ni la lukin sin li ken pali e ala. o pana sin e nimi pi lipu sona. ni li nanpa wan.
+3634	lukin lili li pini la lipu suli anu nimi pi lipu sona li ante. o lukin sin. ni la sina ken lukin e ante pi tenpo ni.
+3635	nasin pi lipu sona li pana e toki ala tan lipu sona ni. o wile e lipu sona ante anu o pana sin e sona lipu ona.
+3636	esun li ken lon ni taso: toki wile li lon insa pi leko toki wan, li jo e ijo ilo ale lili, li jo ala e nimi “ID”, li jo ala e nimi pi lipu sona. ken ala la o pana sin e nimi pi lipu sona lon palisa sitelen.
+3637	nasin pi lipu sona “{0}” pi poki pali li lon ala ilo “BookProof” ni. o wile e nasin ante. nimi pi lipu sona lon lipu suli li ante ala.
+3638	ilo li ken ala lukin e nasin pi lipu sona “{0}” pi poki pali: {1} o wile e nasin ante. nimi pi lipu sona lon lipu suli li ante ala.
+3639	nimi pi lipu sona o sama ala. ni li wile e pali mute ike. suli ken: {0}.
+3640	nasin pi lipu sona anu lipu ona pi nasin toki li suli ike. suli ken li ijo ilo {0} li supa insa {1}.
+3641	sona pi lipu sona li jo e nimi “ID” “{0}” lon tenpo mute. ona o lon tenpo wan taso.
+3642	nasin ni la “{0}” li pana e toki ala. tan li ni: sona lipu ona li weka.
+3643	nimi pi lipu sona li jo ala e lipu pi nasin toki ni: {0}.
+3644	lipu ala pi nasin toki li toki e nimi “{0}”. ona li pana e ala.
+3645	nimi pi lipu sona li toki e “{0}”. taso ona li lon ala sona pi lipu sona. ilo li weka e ona.
+3646	linja {1}: ilo li sona ala e sona ilo “{0}”. ona li pali e ala.
+3647	linja {1}: ilo li sona ala e ijo ilo “{0}”. ona li pana e ala.
+3648	linja {1}: ilo li sona ala e nasin “{0}”. ilo li kepeken nasin open.
+3649	ijo alasa ante pi lipu sona li lon ala linja ni: {0}.
+3650	sona pi lipu sona li pakala: ona li toki “CSL JSON” ala, anu ijo ona li jo ala e nimi “ID”.
+3651	sona pi lipu sona li suli ike. suli ken li nanpa “byte” {0}.
+3652	lipu pi nasin toki li pakala. nasin ona li sama ala nasin “CSL”.
+3653	lipu pi nasin toki li suli ike. suli ken li sitelen lili {0}.
+3654	nasin pi lipu sona li wile e pali mute ike tawa nimi wan. suli ken: {0}.
+3655	nasin pi lipu sona ni li wile e nasin mama ({0}). o pana e nasin mama lon ilo, o wile e ona.
+3656	nasin pi lipu sona li pali e pali lili lon insa ona, anu supa insa li mute ike. suli ken: {0}.
+3657	nasin pi lipu sona li pakala. ona li sama ala nasin “CSL” 1.0.
+3658	nasin pi lipu sona li suli ike. suli ken li sitelen lili {0}.
+3659	nasin pi lipu sona li wile e pali lili “{0}”. taso ona li jo ala e pali ni.
+3660	ilo li sona ala e nanpa ante “{0}” pi nasin “CSL”. o wile e nasin “CSL” 1.0.
+3661	nimi pi lipu sona li mute ike tawa tenpo wan. suli ken: {0}.
+3662	lipu sona li mute ike tawa tenpo wan. suli ken: {0}.
+3663	{0} li kama lon “{1}” lon lipu lili {2} pi lipu “PDF”.
+3664	kama jo tan sitelen sona pi lipu suli: sin {0}, lon pini {1}, sama ma pini {2}, utala tawa ma pini {3}, ma ala {4}, nimi ike pi nasin nanpa {5}.
+3665	kipisi toki pi pini ala: {0}. ilo li ken ala pana e ma nimi lon pini ona.
+3666	sitelen sona li toki e nasin nanpa ante: {0} ({1}).
+3667	toki ni li open ala.
+3668	o pana e palisa sitelen lon toki pi lipu pi nasin lukin. ona o lon ala nimi ilo.
+3669	lipu ni la toki ala li lon monsi pi palisa sitelen.
+3670	toki lon monsi pi palisa sitelen li lon ala ijo ilo pi nimi “ID”. o pana e nimi “ID” tawa leko toki. ni li nanpa wan.
+3671	nimi “ID” pi ijo ilo lon palisa sitelen li lon tenpo mute. tan ni la ilo li ken ala pana e ma nimi.
+3672	nimi lon ma sama
+3673	nimi tu wile li sama lon
+3674	nimi ante li lon ala ma ni
+3675	toki poka li lon
+3676	weka e toki poka
+3677	awen pini: {0} li toki poka tawa {1} pi lipu ante. “pali monsi” li weka e ni.
+3678	toki poka pi {0} en {1} li weka. “pali monsi” li lon sin e ona.
+3679	{0} · toki poka pi {1} lon {2}: {3}
+3680	{0} = {1} (ma sama)
+3681	nimi ni li lon ala ma wan lon tenpo ni, anu ma sama li awen pini.
+3682	nimi tu li lon ma sama lon toki.
+3683	leko lon sitelen lipu li awen
+3684	lukin “OCR” li lukin e lipu lili pi supa toki ala: {0}. ona li ken ala lukin e lipu lili: {1}.
+3685	ilo “Tesseract OCR” li lon ala. tan ni la ilo li ken ala lukin e lipu lili pi supa toki ala.
+3686	nasin toki pi lukin “OCR” tawa lipu lili pi supa toki ala (nimi pi ilo “Tesseract”, sama ni: deu+lat)
+3687	“{0}” li linja ala pi nasin toki pi ilo “Tesseract”. nasin pona li sama ni: deu+lat. ilo li kama jo e ala.
+3688	ilo “Tesseract” li jo ala e sona pi nasin toki ni: {0}. o pana e sona ni lon ilo, anu o ante e nasin toki, anu o weka e ona. ilo li kama jo e ala.
+3689	nasin toki pi lukin “OCR” li lon ala. tan ni la ilo li lukin ala e lipu lili pi supa toki ala.
+3690	pana sin lon palisa sitelen
+3691	kama jo e sitelen sona tan lipu pona
+3692	kama jo e sitelen sona tan lipu mama
+3693	o pana e palisa sitelen lon toki lipu lon toki ilo anu lukin lipu. ni li pini la o open sin e nanpa ma pi lipu sona.
+3694	lon lipu mama
+3695	o pana e nimi suli tawa linja pi lipu sona. suli ken li sitelen lili {0}.
+3696	nimi suli pi linja pi lipu sona o jo ala e sitelen lili ni: toki “XHTML” li ken ala e ona.
+3697	o wile e lipu sona wan anu mute tan tomo lipu pi poki pali.
+3698	linja tawa li lon pini: toki ni li tawa lipu sona sama.
+3699	kipisi toki wile pi lipu sona li sama ala lipu pona lon tenpo ni. o wile sin e ona.
+3700	sina wile ante e ma nimi pi nimi pi lipu sona la o kepeken ante lipu ona anu o weka e ona. ni li nanpa wan.
+3701	tomo pi lipu sona li ante. o open sin e ona, o pali sin.
+3702	tomo pi lipu sona li jo e lipu sona pakala anu ma nimi pakala. ken la ilo li sona ala e ona.
+3703	kulupu pi nasin nanpa li jo e ijo pakala. ken la ilo li sona ala e lipu, e lipu sona, e nasin nanpa, e nimi, e nanpa ma.
+3704	kulupu pi nasin nanpa pi poki pali li pakala lon {0}.
+3705	toki pi nanpa ma li sama ala lipu pona lon tenpo ni. o wile sin e ona.
+3706	sina wile ante e ma nimi pi nanpa ma la o kepeken ante lipu ona anu o weka e ona. ni li nanpa wan.
+3707	o lukin poka e lipu ante. nanpa ken li tan 1 tawa {0}.
+3708	ma sama ni li awen pini.
+3709	ma sama li wan e nanpa pana pi lipu wan. o wile e ma lon nasin nanpa pi lipu sama.
+3710	ma sama li wan e ma pi nasin nanpa tu. nasin nanpa wan la nimi sama li toki e kipisi toki sama. ni li wile ala e ma sama.
+3711	o wile e lipu ilo “BibTeX” (.bib) anu “RIS” (.ris) anu “CSL JSON” (.json).
+3712	linja pi lipu sona li jo e sona pakala, anu sitelen ona li “UTF-8” ala.
+3713	nasin nanpa ni li ken ala sitelen e nimi ni.
+3714	lipu wile li jo e toki pali. o kepeken ona anu o weka e ona. ni li nanpa wan. ni la ma lon lipu sona li sama toki pi jo sama.
+3715	nasin nanpa li ken ala lon: nimi ona o toki taso, open nimi ona o pakala ala e lukin nimi.
+3716	nasin nanpa ni li lon ala. o open sin e nanpa ma pi lipu sona, o pali sin.
+3717	nasin nanpa ni li lon ala poki pali ni.
+3718	kulupu pi nasin nanpa li ante. o open sin e ona, o pali sin.
+3719	o wile e nimi pi lipu sona lon insa pi leko toki wan. o kipisi ala e nimi ilo.
+3720	sina wile jo sama e toki la o wile e ona lon lipu pona pi nasin lukin. o kipisi ala e nimi ilo.
+3721	kulupu pi nasin nanpa pi poki pali li kepeken nanpa ante {0}. ilo “BookProof” ni li sona e nanpa ante {1}. o open e poki pali lon ilo “BookProof” sin.
+3722	toki poka li wan e kipisi toki pi lipu tu ante. nasin nanpa tu li tan lipu wan la o kepeken ma sama.
+3723	kulupu pi lukin pona li ante. o lukin lili sin e ma pali ona.
+3724	o wile e lipu ilo tawa kulupu ni pi lukin pona.
+3725	o open e lipu mama e lipu pona. ni li pini la sina ken lukin pona e ante.
+3726	ante pona li awen pali la tenpo pali li ante. pali sina li awen. o lukin poka sin.
+3727	ante ni li lon lipu “XHTML” mute. o ante e lipu wan, o ante e lipu ante lon tenpo ante.
+3728	ante ni li tan tenpo pini. o lukin poka sin.
+3729	ante ni li ante taso e ma pi insa leko. ilo li pali e ma ni. o ante e toki poka ona.
+3730	ken e ante ni pi lipu pona
+3731	+ 
+3732	nasin ale
+3733	ale
+3734	sin
+3735	toki anpa
+3736	ken la nimi li weka
+3737	lipu lili sin pi lipu walo
+3738	nasin pi leko toki
+3739	sitelen pi kalama ala
+3740	nasin sona
+3741	nasin sitelen
+3742	toki
+3743	ante
+3744	toki sama li jo e nimi ilo ante pi leko. pali ona li ante. jan o lukin pona: jan sitelen li wile e seme?
+3745	toki “CSS” lon ijo lipu sama li ante. ken la lukin ona li sama.
+3746	toki anpa pi lipu pona li jo ala e sama lon toki lili anu toki suli pi lipu mama. ilo li alasa e sama. jan o lukin pona.
+3747	toki anpa pi lipu mama li jo ala e sama lon toki lili anu toki suli pi lipu pona. ilo li alasa e sama. jan o lukin pona.
+3748	toki anpa li tawa ma ante lon lipu ilo ona anu lipu ilo ante. ilo li alasa e sama ona kepeken toki ona kepeken linja tawa ona. ante insa ona li lon ni. jan o lukin pona.
+3749	toki anpa pi lipu mama li lon toki suli pi lipu pona. ilo li alasa e sama. jan o lukin pona.
+3750	toki suli pi lipu mama li toki anpa lon lipu pona. ilo li alasa e sama. jan o lukin pona.
+3751	sitelen pi toki anpa sama li lon toki ante.
+3752	sitelen pi toki anpa sama li jo e nanpa ante anu nimi ante.
+3753	toki insa pi toki anpa sama li ante.
+3754	toki sama la nimi ilo anu nasin toki anu pali anu ma tawa li ante. jan o lukin pona: ona li sama ala sama? ante li suli ala suli?
+3755	toki li sama. taso ma pi sitelen wawa, pi sitelen poka, pi sitelen sewi, pi sitelen anpa li ante.
+3756	lipu pona li jo e lipu lili sin pi lipu walo. lipu mama li jo ala e sama ona. ilo li alasa e sama. jan o lukin pona.
+3757	lipu mama li jo e lipu lili sin pi lipu walo. lipu pona li jo ala e sama ona. ilo li alasa e sama. jan o lukin pona.
+3758	lipu lili sin sama li lon toki ante: ona li tawa.
+3759	lipu lili sin sama li jo e nimi ante pi lipu lili.
+3760	leko toki li kama wan: lipu mama la toki sama li lon leko toki mute. lipu pona la ona li lon leko toki wan. pini pi ijo lipu taso li ante ala ni.
+3761	leko toki li kipisi: lipu mama la toki sama li lon leko toki wan. lipu pona la ona li lon leko toki mute. pini pi ijo lipu taso li ante ala ni.
+3762	leko ante ni la sitelen pi kalama ala taso li ante. ni li toki ala e ni: lipu seme li pona?
+3763	alasa pi toki lili anu alasa pi sona lipu li lukin e ante. ilo li alasa e sama. jan o lukin pona: ante li suli ala suli?
+3764	toki sama la nimi kulupu anu nasin sitelen insa li ante. ken la lukin ona li sama.
+3765	toki “CSS” li ante. ken la lukin ona li sama.
+3766	toki li ante. jan o lukin pona: tan li seme? toki seme li pona?
+3767	nimi li lon lipu wan taso. ilo li toki e ken: nimi li weka tan pakala. ken la jan li wile pana sin anu wile weka.
+3768	{0} · {1}
+3769	{0} · ante {1}
+3770	{0} · ante {1}
+3771	 · linja {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	lipu mama: {0}\nlipu pona: {1}
+3774	lukin pi ante ale. {0}
+3775	o wile e sitelen sona. ni la sina ken lukin e ante.
+3776	lukin pi ante ale li jo ala e ante.
+3777	sewi: lipu mama. anpa: lipu pona. sitelen sona pi jo insa li toki ante. sitelen sona pi insa ala li ma pi pana sin anu ma weka. linja selo li wan e ante wile. sitelen sona pi linja poka li lukin pini. o luka e linja: ni li wile e ante poka pi len ala. nena tawa li tawa lon nasin pi lukin poka. nena “Home” li tawa ante nanpa wan. nena “End” li tawa ante nanpa pini. nena “Enter” li tawa ante wile. sitelen sona mute li ken lon ma sama. taso nena li ken tawa ante ale pi len ala. toki pali li lon ala ni.
+3778	{0} / {1} · {2}
+3779	ante {0} tan {1}: {2}; {3}.\nlipu mama: {4}\nlipu pona: {5}
+3780	 · lipu lili {0}
+3781	{0} · {1} ¶ {2}
+3782	lukin pona kama
+3783	weka
+3784	lukin pini
+3785	lukin ala
+3786	nasin ante
+3787	ante lukin
+3788	ken pona — jan o lukin pona
+3789	nasin ante en sona ona
+3790	lukin taso: ante ale pi toki awen. ken la nimi li weka: jan o lukin pona. selo nimi en toki “CSS” li ante la ni li toki ala e pakala lukin. sona pi leko toki li lukin ala e pini pi lipu ilo. toki en nasin insa li lon ma pali wile. ijo alasa pi lipu lili, pi toki lili, pi sona lipu li lon kin. toki pali li lon ala ni.
+3791	ijo lukin {0} · ma pali: {1}
+3792	ijo lipu pi sona ala
+3793	lukin poka li toki e toki ilo awen pi tenpo ni.
+3794	lukin poka li toki e toki ilo awen. toki pali pi lipu pona li lon. ilo li lukin poka ala e ona.
+3795	 · awen / toki pali li lon
+3796	toki ilo awen li ante. lukin sin la lukin poka li kama sin.
+3797	 · tan tenpo pini
+3798	lon linja
+3799	ante 24
+3800	lukin pini 8 tan 24
+3801	lukin pini 8
+3802	toki suli
+3803	toki suli + toki anpa
+3804	ante kama
+3805	lipu ilo kama
+3806	ma toki ala
+3807	nasin ni li jo ala e ijo lukin.
+3808	open e ma pi lipu mama
+3809	open e toki ilo pi lipu mama
+3810	open e ma pi lipu pona
+3811	open e toki ilo pi lipu pona
+3812	tenpo kama
+3813	sitelen poka
+3814	nimi weka
+3815	ante pona “OCR”
+3816	leko toki sin
+3817	sitelen pi kalama ala
+3818	ante monsi
+3819	lipu ilo monsi
+3820	− 
+3821	{0} li kama sama toki mama. ante li lon ala
+3822	lon sin
+3823	leko ante pi len ala: {0}; wile sin: {1}; lukin pini: {2}; lipu ilo: {3}; leko ante pi lon ala: {4}.
+3824	toki pali pi lon ala: {0}. “pali monsi” li kepeken tenpo pini wan pi toki pali pi lipu pona.
+3825	{0} · leko ante pi len ala: {1} · wile sin: {2}
+3826	lipu ilo pi kulupu ni
+3827	leko ante li lon ni la ona li lon lipu ilo ni, li sama alasa lili pi linja ante. lupa lukin pi ilo sitelen li ante ala e ni. “ken” li awen e toki pi lipu pona, li awen e wile sina, li jo sama ala e toki. kulupu ale li pali wan tawa “pali monsi”. “pali monsi” li weka e wile pi kulupu ni taso. wile kama pi kulupu ala li awen.
+3828	ma pali: ante wile taso lon linja ante. alasa lili pi tenpo ni li pana e ona.
+3829	ma pali: leko ante pi len ala lon {0}. lipu pona li awen.
+3830	lukin lili e wile kulupu pi lipu pona
+3831	ma pali: linja ante. ona li sama alasa lili pi tenpo ni, li lon lipu ilo ale ni.
+3832	lukin pona pi lipu suli ale
+3833	alasa lili pi lukin pona
+3834	lukin pini
+3835	lukin pini {0}
+3836	lukin pini {0} tan {1}
+3837	alasa e ante…
+3838	poka tu
+3839	lukin ala
+3840	ante {0} tan {1} · lipu ilo {2} tan {3}
+3841	ni li lukin poka e linja ale pi toki ilo awen “XHTML” en “CSS”. ona li ante tan lukin poka toki. lipu ilo li sama tan nasin poki. nimi lipu li ante la ona li kepeken nasin lukin. lipu mama en lipu pona li jo e nanpa linja ona.
+3842	{0} · ante {1}
+3843	lipu ilo ante
+3844	lipu ilo ni li jo ala e linja ante.
+3845	lukin poka pi toki ilo
+3846	{0} (lipu pona taso)
+3847	{0} → {1}
+3848	{0} (lipu mama taso)
+3849	ante {0} tan {1}{2}
+3850	ante {0} · {1} · {2}
+3851	ante pona
+3852	ilo li lukin e nasin ante awen…
+3853	lukin poka li ante. o open sin e nasin ante. ni li pini la sina ken tawa.
+3854	insa pi lukin poka: {0} · toki ilo awen
+3855	ken pi lukin poka
+3856	insa pi lukin poka: {0}. weka lukin pi ma ala: {1}. weka lukin pi kipisi len: {2}. toki len: {3}. toki ilo awen. ilo li lukin poka ala e toki pali. toki “HTML” pi tenpo ni / lipu “EPUB” ale li ante e lukin lipu taso.
+3857	ken pi lukin poka li sin · toki ilo awen · toki pali li awen
+3858	 · nasin sina
+3859	tenpo ni la ante toki li lukin poka e {0}. toki ilo awen en toki pali li awen.
+3860	sitelen lili
+3861	nimi
+3862	lon ala
+3863	toki anpa/toki pini
+3864	kulupu ante pi lipu ilo wan
+3865	lukin ala e kipisi len
+3866	ilo li lukin poka e toki la ona li lukin ala e kipisi len U+00AD. linja lukin pi kipisi nimi li awen suli. kipisi len pi toki ilo li awen.
+3867	lukin ala e ma ala
+3868	ilo li lukin poka e nimi e sitelen, li lukin ala e ma ala. pini nimi en suli sitelen en sitelen pi kalama ala en nanpa li awen suli. toki pi lipu suli en ma ala pi pana weka li ante ala.
+3869	lukin kin e toki len
+3870	lawa pi toki “CSS” en toki “HTML” li ken len e toki. ni li pana e toki ni kin. ilo lili en toki nasin li lon ala. ilo li open ala e ijo lipu, li kama jo ala e ona tan ma ante.
+3871	lon
+3872	ken · toki ale
+3873	ken · toki lili
+3874	toki sona
+3875	ante pi toki ilo
+3876	toki insa
+3877	o open e lipu mama e lipu pona. ni la sina ken lukin e nasin ante.
+3878	ante pona li lon lipu pona.
+3879	ante pona li sama lipu pona. lipu suli li ante ala.
+3880	toki pi lipu mama li lon sin lipu pona.
+3881	ilo li pali e wile pi lukin pona…
+3882	wile awen pi lipu pona: {0}; lukin pini: {1}. “pali monsi” wan li weka e wile pi kulupu ale.
+3883	leko ante pi lukin lili li lukin pini. pali sin li lon ala tawa “pali monsi”.
+3884	alasa lili pi lukin pona: {0}; alasa: {1}; ma pali: {2}.
+3885	ala
+3886	insa pi lukin poka: {0}. linja ante pi tenpo ni li jo e ante {1}. kulupu ni li jo kin e ante ni: alasa lili li len e ona.
+3887	lipu pona li awen. wile pi lukin pona li awen kin.
+3888	ante ni pi lipu pona li lukin pini.
+3889	jan li lukin pona e ni lon lipu lili {0} pi lipu “PDF” · {1:yyyy-MM-dd HH:mm} UTC
+3890	lukin pona pini pi lipu “PDF” li tan tenpo pini tawa ante ni. o lukin e sitelen lipu. ni li pini la o lukin pona sin.
+3891	{0}: {1}
+3892	lukin poka awen · ilo li alasa ala e toki pali pi lipu pona
+3893	ante {0} · {1} · awen
+3894	ni li awen e toki pi lipu pona. ante li kama lukin pini. ilo li jo sama e ala.
+3895	kepeken, tawa kama
+3896	ni li pana e ante pona lon lipu pona, li wile e ante kama (ante pona → lipu pona). lipu mama li ante ala.
+3897	{0} tan {1}
+3898	ante {0} tan {1} · {2} · {3} · {4}
+3899	kama tenpo kama
+3900	kama lukin pini

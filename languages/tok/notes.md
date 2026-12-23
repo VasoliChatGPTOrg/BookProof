@@ -2,7 +2,7 @@
 
 ## Orthography
 
-- Latin letters, the words of *pu* and the usual ones of *ku* (`kipisi`, `leko`, `namako`, `kin`). Small letters everywhere, also at the beginning of a sentence.
+- Latin letters, the words of *pu* and the usual ones of *ku* (`kipisi`, `leko`, `meso`, `namako`, `kin`). Small letters everywhere, also at the beginning of a sentence.
 - Sentences end with a period. Captions have none.
 - `li` after every subject except `mi` and `sina` alone. `e` before every object. `pi` only before two or more words. `en` joins subjects only; objects repeat `e`, predicates repeat `li`.
 - Buttons and commands: the bare verb, without `o`: `weka e lipu`. Sentences that ask the reader for something: `o`: `o open e lipu.`

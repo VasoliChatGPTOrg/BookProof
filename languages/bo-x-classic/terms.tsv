@@ -286,8 +286,13 @@ Underline	འོག་ཐིག
 ! Stage, plan, automation, step	རིམ་པ, འཆར་གཞི, རང་འགྲུབ, གོམ་པ (གོམ་པ་གཅིག་ཏུ as one step)
 ! Chosen, active, visible	བདམས་པ, འཇུག་བཞིན་པ, མངོན་པ
 ! Name, description, location, detail	མིང, འགྲེལ་བཤད, གནས, ཞིབ་ཆ
-! Key, click, drag	མཐེབ; མནན (instruction ནོན་ཅིག); དྲུད (instruction དྲུད་ཅིག)
+! Key, click, drag	མཐེབ; མནན (instruction ནོན་ཞིག); དྲུད (instruction དྲུད་ཅིག)
 ! Space, nonbreaking space	སྟོང་ཆ, མི་འབྱེད་པའི་སྟོང་ཆ
 ! Encoding, byte, pixel, syntax	ཡིག་བརྡ, གྲངས་འབྲུ, རིས་འབྲུ, སྦྱོར་ཚུལ
 ! Wrap, unwrap	ཐུམ་གྱིས་གཏུམ, ཐུམ་དབྱུང
 ! Pin, float, redock	གཟེར་གདབ, དབྲལ, སླར་སྦྲེལ
+! Structure	གྲུབ་ཚུལ (སྒྲིག་གཞི is only a profile)
+! Supported, unsupported	ངོ་ཤེས་པའི, ངོ་མི་ཤེས་པའི
+! Refused, stored, imported, exported	ཁས་མ་བླངས་སོ།, བཞག་གོ།, ནང་དུ་དྲངས་སོ།, ཕྱིར་བསྐྱལ་ལོ།
+! Content document, body, inline	ནང་དོན་གྱི་ཡིག་ཚགས, ལུས, ཕྲེང་ནང་གི
+! After ལ and ར the imperative takes ཞིག	སྐུལ་ཞིག, སྦྱོར་ཞིག, སྣོན་ཞིག, སྒྱུར་ཞིག; after ན too: ནོན་ཞིག; after ད: དྲུད་ཅིག, སྡོམས་ཤིག

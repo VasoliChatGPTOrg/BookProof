@@ -146,3 +146,9 @@
 | ས་རྟགས | landmark | "sign on the ground" |
 | ཀི་རིལ་ཡི་གེ, ལ་ཏིན་ཡི་གེ | Cyrillic, Latin script | the foreign name with ཡི་གེ |
 | སེར་བི་ཡ, དབྱིན་ཇི | Serbian, English | the foreign name; the language with འི་སྐད |
+| གྲུབ་ཚུལ | structure | "way in which it is made up" |
+| ཚད་གཅིག་ཏུ་སྒྲིག་པ | normalization | "bringing to one measure" |
+| ཚེག་ཤད | punctuation | the two marks of Tibetan, for all marks |
+| རྟོག་དཔག | heuristic | "conjecture" |
+| བརྗོད་དོན་གྱི་མཚམས | thematic break | "boundary of the subject" |
+| མིང་གནས, སྔོན་འཇུག | namespace, prefix | "place of names"; the grammarians' word for a prefixed letter |

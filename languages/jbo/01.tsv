@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	{0} linji poi drata gi'e pu cenba cu na se jarco
+5	pilno vi lo ve pruce
+6	se zanru · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	se tolzanru · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy. .i lo vamji be la'o gy. {4} .gy. cu pu du zoi gy. {5} .gy. gi'e ba du zoi gy. {6} .gy.
+9	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy. .i lo vamji be la'o gy. {4} .gy. cu pu du zoi gy. {5} .gy. gi'e ba du zoi gy. {6} .gy. .i lo se ciska pe lo tarmi liste cu se tcita zoi gy. !important .gy. gi'e basti lo cnino
+10	{0} ({1})
+11	tarmi gasnu
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	cu'avla
+14	{0} da nuncne gi'e se stidi .i {1} da tcitypau gi'e se cuxna .i {2} da selci'a gi'e cenba .i {3} da nuncne gi'e se basti lo se ciska pe lo tarmi liste
+15	lo javni cu se pilno lo porsi be lo liste .i ro javni cu galfi la'o gy. style .gy. noi tcita selkai lo tcitypau poi lo cu'avla cu cuxna fi lo cukta selci'a pe lo gafcku .i no tarmi liste cu se gafygau .i no da se nerbei ja se gasnu .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+16	lo cabna javni selcmi pe lo drani cipra na curmi lo nenri tarmi .i lo nu pilno ba na se curmi .i ko pamoi curmi lo nenri tarmi lo javni selcmi
+17	tcita selkai la'o gy. style .gy.
+18	na'e se ciska
+19	se zanru · {0}. {1} · {2} · {3}: {4} → {5}
+20	na ka'e se zanru · {0}. {1} · {2} · {3} .i lo samjo'e pe la'o gy. {5} .gy. cu samjo'e zoi gy. {4} .gy.
+21	se tolzanru · {0}. {1} · {2} · {3}: {4} → {5}
+22	se gasnu
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	cu'avla ja me la'o gy. XPath .gy.
+25	{0} da nuncne gi'e se stidi .i {1} da tcitypau gi'e se cuxna .i {2} da selci'a gi'e cenba .i {3} da nuncne gi'e spofu gasnu lo samjo'e
+26	lo javni cu se pilno lo porsi be lo liste .i ro javni cu cuxna lo tcitypau lo xadni be lo cukta selci'a pe lo gafcku sepi'o lo cu'avla pe la'o gy. CSS .gy. .a lo se ciska pe la'o gy. XPath .gy. noi lo salpo linji cu pamoi ke'a to lo tcitypau cmene cu se lidne zoi gy. h: .gy. toi .i ri cmegau ja gacri ja tolgacri ja vimcu lo tcitypau gi'a galfi pa tcita selkai .i lo cu'avla cu tcidu lo selci'a poi puza'a pilno ro javni .i na curmi lo samselpla .e lo fasnu spuda .e lo se nenri datni .e lo darno samjo'e .i lo nuncne poi spofu gasnu lo samjo'e na ka'e se zanru .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+27	(se vimcu)
+28	te muvgau
+29	muvgau lo tcitypau poi lo krasi cu'avla cu cuxna ku'o lo lidne ja se lidne ja nenri be lo pa tcitypau poi lo stuzi cu'avla cu cuxna fi lo mintu selci'a .i curmi lo cu'avla pe la'o gy. CSS .gy. .e lo se ciska pe la'o gy. XPath .gy. poi zoi gy. / .gy. .a zoi gy. ( .gy. cu pamoi ke'a .i lo nu cipra gasnu cu galfi no da .i lo steci cmene cu kansa lo tcitypau lo nu muvdu .i seki'ubo ro samjo'e za'o drani
+30	la'o gy. {0} .gy. .i la'o gy. {1} .gy. na ka'e muvdu .i {2}
+31	{0}: {1} → {2} · steci cmene poi muvdu: {3}
+32	linji poi krasi ja fanmo lo nu muvdu
+33	no da
+34	ko purja'o tezu'e lo nu viska lo ba muvdu
+35	lo cu'avla be lo tcitypau poi muvdu cu cuxna no da lo cukta
+36	stuzi
+37	se lidne lo te muvgau
+38	lidne lo te muvgau
+39	pamoi vi lo te muvgau
+40	romoi vi lo te muvgau
+41	se platu nu muvdu
+42	{0} tcitypau cu muvdu vi {1} selci'a
+43	lo stuzi cu'avla cu cuxna za'u pa tcitypau
+44	lo te muvgau cu nenri lo tcitypau poi muvdu
+45	lo te muvgau na nenri lo vi selci'a
+46	lo te muvgau na curmi lo vi tcitypau lo bu'u stuzi
+47	lo selci'a na curmi lo nu muvdu .i na ka'e ciska da
+48	tcitypau poi muvdu
+49	zanru
+50	zanru ro da
+51	{0} lo {1} nuncne cu se zanru
+52	pilno lo se zanru nuncne
+53	se zanru · {0}. {1} · {2}: zoi gy. {3} .gy. → zoi gy. {4} .gy.
+54	se tolzanru · {0}. {1} · {2}: zoi gy. {3} .gy. → zoi gy. {4} .gy.
+55	se zanru
+56	se tolzanru
+57	se stidi nuncne
+58	krasi be ba lo nu pilno lo se zanru nuncne
+59	purci krasi
+60	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy.
+61	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy. .i ri tcidu lo lerpoi poi lo nuncne po'u la'o gy. {4} .gy. cu ciska .i seki'ubo ri se zanru po'o lo kansa be ny. gi'e se jarco lo stuzi be lo krasi lerpoi be ny.
+62	ko cuxna lo nuncne tezu'e lo nu karbi lo purci krasi lo balvi krasi
+63	krasi tai lo nu se ciska
+64	cipra gasnu
+65	{0} {1}
+66	na curmi lo nu cipra gasnu .i {0}
+67	ko cipra gasnu tezu'e lo nu liste lo nuncne poi se stidi lo javni .i no da cenba pu lo nu do pilno
+68	ca'o pilno lo javni lo fukpi be lo gafcku…
+69	la'o gy. {0} .gy. po'o pu se pilno .i lo nu pilno cu ciska lo se zanru nuncne be ri po'o
+70	cipra gasnu lo se cuxna javni
+71	lo javni pu cenba ba lo nu cipra gasnu .i ko krefu cipra gasnu tezu'e lo nu liste lo nuncne be lo cabna javni
+72	{0} da nuncne gi'e se stidi .i {1} da mapti .i {2} da selci'a gi'e cenba .i {3} da kunti mapti gi'e na'e se pilno
+73	↵
+74	tolzanru
+75	tolzanru ro da
+76	jmina lo javni
+77	{0} moi javni
+78	selci'a poi lo javni cu tcidu
+79	lo javni ca'o se pilno
+80	mapti
+81	javni
+82	satci lerpoi
+83	mapti lo lerfu nilbra
+84	cnita muvgau
+85	gapru muvgau
+86	cmene
+87	no javni ca zasti .i ko jmina lo javni tezu'e lo nu cfari
+88	sisku
+89	javni morna
+90	vimcu lo javni
+91	basti
+92	{0}. {1}
+93	{0} · nuncne: {1} · mapti: {2}
+94	{0} (na'e se pilno)
+95	{0} (na ka'e se pilno)
+96	kuspe
+97	ro cukta selci'a
+98	se cuxna selci'a
+99	mulno valsi po'o
+100	barbei lo javni
+101	pu barbei {0} javni la'o gy. {1} .gy.
+102	lo javni cu se pilno lo porsi be lo liste gi'e galfi lo lerpoi be lo cukta selci'a pe lo gafcku .i noroi galfi lo tcita .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+103	nerbei lo javni
+104	pu nerbei {0} javni zo'e la'o gy. {1} .gy. .i ko krefu cipra gasnu
+105	na barbei lo javni .i {0}
+106	na nerbei lo javni .i {0}
+107	⇥
+108	{0} .i krinu fa {1}
+109	{0} · {1}
+110	mutce birti
+111	milxe birti
+112	midju birti
+113	− {0}
+114	+ {0}
+115	 
+116	; 
+117	{0}: {1}
+118	stidi lo nu cikre lo se pirtcidu lerpoi be ro cukta selci'a pe lo gafcku .i ro javni na se pilno pu lo nu do cuxna ri .i ri stidi lo nuncne po'o va'o lo nu lo krinu cu banzu .i ralte lo notci .e lo samjo'e .e lo kunti sinxa poi se smuni da .i lo nu purja'o cu tcidu lo fukpi be lo gafcku .e lo drani zaslerpoi be ri .i ko pajni ro se stidi fi'o krinu lo jicmu .ibabo ko pilno lo se zanru ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+119	lerfu la'o gy. ASCII .gy. to cirko datni toi
+120	ciska lo se barna lerfu sepi'o lo lerfu be la'o gy. ASCII .gy. .i mu'a zoi gy. đ .gy. binxo zoi gy. dj .gy. .ije zoi gy. ß .gy. binxo zoi gy. ss .gy. .i ro nuncne cu cirko lo datni gi'e se kajde .i lo valsi poi na se ciska la'o gy. ASCII .gy. to mu'a lo slovo lerfu valsi toi na cenba
+121	{0} ⚠
+122	slovo lerfu la .srpskis. → latmo lerfu
+123	fadgau lo lerpoi be lo finti bei ro cukta selci'a pe lo gafcku .i noroi galfi lo tcita .e lo tcita selkai .e lo pinka .e lo mifra .e lo judri .i lo nu purja'o cu tcidu lo fukpi be lo gafcku .e lo drani zaslerpoi be ri .i ko pajni ro nuncne gi'ebabo pilno lo se zanru ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+124	nu fadgau
+125	latmo lerfu la .srpskis. → slovo lerfu
+126	lo nuncne cu mapti lo se ciska javni secau lo nu senpi
+127	ciska ro sitna sinxa .e ro cimei mokca .e ro sepli linji sepi'o lo lerfu be la'o gy. ASCII .gy. tezu'e lo ciste poi curmi no drata
+128	sampu jufra sinxa
+129	galfi lo mulno valsi be lo lerpoi be bau la .srpskis. .i lo lerpoi be bau lo drata bangu ku .e lo fange valsi .e lo latmo namcu .e lo mifra .e lo judri na cenba .i zoi gy. lj .gy. ja zoi gy. nj .gy. ja zoi gy. dž .gy. poi na satci smuni ku'o .e lo cumki latmo namcu cu cenba gi'e se kajde
+130	ciska lo sitna sinxa .e lo lerfu po'u zoi gy. ’ .gy. .e lo sepli linji .e lo cimei mokca tai lo bangu be lo lerpoi .i mu'a zoi gy. „…“ .gy. mapti la .srpskis. .ije zoi gy. “…” .gy. mapti lo glico .i lo lerpoi poi claxu lo bangu cu pilno lo bangu be lo cukta .i lo sinxa poi claxu lo se remei na cenba
+131	bangu jufra sinxa
+132	ji'a galfi lo lerpoi poi na skicu lo bangu
+133	lo {0} moi nuncne to {1} toi cu {3} vi la'o gy. {2} .gy. .i {4}
+134	{0} · {1}
+135	{0}: zoi gy. {1} .gy. · {2}
+136	na'e se galfi
+137	purja'o
+138	ko purja'o tezu'e lo nu liste lo nuncne .i no da cenba pu lo nu do pilno lo se zanru
+139	ca'o tcidu lo fukpi be lo gafcku…
+140	lo te cuxna pu cenba ba lo nu purja'o .i ko krefu purja'o tezu'e lo nu liste lo nuncne be lo cabna te cuxna
+141	{0} da nuncne gi'e se stidi .i {1} da selci'a gi'e cenba .i {2} da stuzi gi'e na'e se galfi
+142	rejgau lo se stika
+143	no papri sepli
+144	papri sepli pu
+145	krasi vi lo pritu papri
+146	krasi vi lo zunle papri
+147	 / 
+148	lo {0} moi mapti cu {1} gi'e nenri la'o gy. {2} .gy. .i linji li {3} .i kamju li {4} .i tcitypau zoi gy. <{5}> .gy. .i samjo'e stuzi zoi gy. #{6} .gy. .i lo krasi cu se jarco tai lo nu se ciska .i lo cukta na cenba
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	ko purja'o lo se stika tezu'e lo nu viska lo mapti be ri .i lo nu purja'o cu galfi no da
+151	lo se stika pu cenba ba lo nu purja'o .i ko krefu purja'o tezu'e lo nu viska lo mapti be lo cabna se stika
+152	purja'o lo nu lo prina cu facki lo ckupau krasi .e lo papri sepli .e lo tcidu krasi .e lo pamoi pixra .e lo cmima be lo ckupau liste bei ro selci'a pe lo tcidu porsi be lo gafcku .i lo nu purja'o cu tcidu lo fukpi be lo gafcku .e lo drani zaslerpoi be ri gi'e liste ro mapti .e lo selci'a .e lo linji .e lo kamju .e lo tcitypau be ri .i no da cenba lo cukta .i lo nu rejgau lo se stika cu ralte ri lo prina javni selcmi ca pa nu gasnu .i ka'e tolgau ri fi'o tutci lo selkai tanbo .i noroi galfi lo kracku
+153	stura facki
+154	ckupau krasi ({0})
+155	{0} moi senta lo ckupau liste
+156	sepli javni ({0})
+157	lo pamoi pixra na se prina .i {0}
+158	lo nu tcidu cu cfari vi
+159	gapru linji · {0}
+160	{0} da ckupau krasi .i {1} da papri sepli .i lo cmima be lo ckupau liste bei lo ro senta cu klani zoi gy. {2} .gy. .i {3} da selci'a gi'e na se tcidu
+161	selci'a poi na se tcidu
+162	jmina lo ve pruce be CSS
+163	jmina lo ve pruce be HTML
+164	jmina lo muvgau ve pruce
+165	jmina lo lerpoi ve pruce
+166	pu pilno {0} ve pruce pe lo pruce liste {1} selci'a ca pa nu gasnu
+167	pilno lo se cuxna ve pruce
+168	{0} (se jicmu lo se tolzanru nuncne)
+169	{0} (cnino)
+170	{0}. {1} · {2}: zoi gy. {3} .gy. → zoi gy. {4} .gy.
+171	; 
+172	selci'a poi lo pruce liste cu galfi
+173	se stidi nuncne
+174	{0} da ca na se stidi ki'u lo purci nu tolzanru
+175	pu krefu pilno lo pruce liste .i {0} nuncne cu se ciska .i {1} da se tolzanru .i {2} da ca na se stidi
+176	se galfi linji be lo se cuxna selci'a
+177	cipra gasnu lo pruce liste
+178	lo nu cipra gasnu pu se rivbi .i no da pu cenba
+179	na ka'e pilno lo pruce liste .i {0}
+180	lo pruce liste pu cenba .i ko cipra gasnu ri pu lo nu pilno ri
+181	lo {0} moi be lo {1} ve pruce .i {2}
+182	ca'o cfari lo nu cipra gasnu…
+183	pu cipra gasnu .i {0} ve pruce pu se pilno .i {1} nuncne cu nenri {2} selci'a .i no da za'o se pilno
+184	gafygau lo javni
+185	barbei lo pruce liste
+186	nerbei lo pruce liste
+187	muvgau
+188	vimcu lo ve pruce
+189	{0}. {1} · nuncne: {2} · selci'a: {3}
+190	{0}. {1} · na se curmi · {2}
+191	{0}. {1} · na se pilno
+192	cipra gasnu jalge be ro ve pruce
+193	lo {0} moi ve pruce cu se pilno ro cukta selci'a
+194	pu rejgau lo javni be lo {0} moi ve pruce .i ko krefu pilno lo pruce liste
+195	lo {0} moi ve pruce ca {1} moi
+196	lo {0} moi ve pruce ca na se pilno
+197	lo {0} moi ve pruce ca krefu se pilno
+198	lo {0} moi ve pruce pu se vimcu lo pruce liste
+199	jalge be ro ve pruce .i lo se cuxna ve pruce ba se pilno
+200	{0}. {1} · {2} · javni: {3}
+201	{0}. {1} · {2} · javni: {3} · na'e se pilno
+202	selci'a poi lo se cuxna ve pruce cu se pilno ke'a to va'o lo nu cuxna no da kei ro cukta selci'a toi
+203	lo {0} moi ve pruce cu se pilno {1} se cuxna selci'a
+204	ve pruce pe lo pruce liste
+205	cfagau ja sisti
+206	lo se zanru nuncne cu galfi no selci'a .i seki'ubo no da se ciska
+207	pu pilno lo se zanru nuncne be CSS to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
+208	pu pilno lo se zanru se stidi to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
+209	pu pilno lo se zanru nuncne be HTML to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
+210	pu muvgau {0} tcitypau vi {1} selci'a
+211	pu pilno lo se zanru nuncne pe lo nu fadgau to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
+212	lo selgu'a pu cenba ca lo nu pajni lo stura .i seki'ubo na rejgau lo se stika
+213	pu rejgau lo stura se stika lo prina javni selcmi .i ka'e tolgau ri fi'o tutci lo selkai tanbo .i lo cukta na pu cenba
+214	lo prina javni selcmi ca vasru lo mintu stura se stika .i seki'ubo no da pu se rejgau
+215	pu pilno lo se zanru nuncne pe lo javni to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
+216	pruce liste
+217	pu barbei {0} ve pruce la'o gy. {1} .gy.
+218	pu nerbei {0} ve pruce zo'e la'o gy. {1} .gy.
+219	na nerbei la'o gy. {0} .gy. .i {1}
+220	zmiku gasnu
+221	pruce liste
+222	gasnu
+223	lo pruce liste ca vasru no ve pruce
+224	ca'o cipra gasnu lo pruce liste
+225	ko pamoi cipra gasnu lo pruce liste
+226	ko cuxna su'o ve pruce poi pu se pilno
+227	lo steci cmene po'u la'o gy. {0} .gy. ca se pilno vi lo vi selci'a
+228	lo cmene be lo samjo'e stuzi cu nitcu lo nu drani steci cmene la'o gy. XML .gy. .i lo pamoi cu lerfu ja cnita linji .i lo se lidne cu lerfu ja namcu lerfu ja vlajo'e ja mokca ja cnita linji
+229	ko cuxna lo na'e kunti je se curmi nenri tcitypau tezu'e lo nu tolgacri
+230	ko cuxna lo se curmi nenri gacri
+231	ko cuxna lo sampu lerpoi .a lo se curmi se tamgau .a lo tarmi be lo te fukse'a
+232	lo lerpoi pe lo fukpi vasru cu vasru lo lerfu poi na ka'e nenri la'o gy. XHTML .gy.
+233	lo se vasru be lo fukpi vasru cu dukse lo jimte be lo nu fukse'a .i ko fukse'a lo zmadu cmalu
+234	lo fukpi vasru cu vasru no lerpoi poi ka'e se fukse'a
+235	lo tcita pe lo fukpi vasru cu dukse lo ka se nenri .i ko fukse'a lo sampu lerpoi
+236	lo se cuxna bliku na ka'e se gafygau ca pa nu gasnu secau lo nu cirko lo stura .a lo steci cmene
+237	lo se cuxna na ka'e se fendi gi'e na ka'e te setca lo linji sepli vi lo se platu jvinu
+238	lo bliku na ka'e se jongau secau lo nu cirko lo stura .a lo tcita selkai
+239	lo pamoi cmima cu nitcu lo lidne cmima pu lo nu zengau lo cfacanlu
+240	lo se samjo'e stuzi cu nitcu lo nu zasti steci cmene vi lo datnyvei pe la'o gy. XML .gy.
+241	lo samjo'e ka'e pilno lo cukta datnyvei .a lo judri be la'o gy. http .gy. .a la'o gy. https .gy. .a la'o gy. mailto .gy. .a la'o gy. tel .gy. .i na curmi lo samselpla judri .e lo drata judri klesi
+242	ko ciska lo samjo'e judri secau lo kunti lerfu poi pamoi ja romoi ku'o .e lo minde lerfu
+243	lo vi liste cu vasru lo na'e cmima .i ko pajni lo stura be ri vi lo mifra
+244	lo nu jdikygau lo cfacanlu cu nitcu lo nu lo nenri liste cu romoi lo se vasru be lo cmima .i ko pajni lo se lidne vi lo mifra
+245	ko punji lo ci'astu lo lerpoi be lo jufpoi .a lo pagbu cmene tezu'e lo nu setca lo samjo'e stuzi
+246	ko punji lo ci'astu lo nenri be lo tcitypau pe la'o gy. XHTML .gy. gi'a cuxna lo se vasru be ri
+247	ko punji lo ci'astu lo nenri be lo tcitypau .a lo tcita pe la'o gy. XML .gy.
+248	ko punji lo ci'astu lo stuzi be lo jufpoi sepli linji gi'e cuxna no da
+249	lo cabna javni selcmi pe lo drani cipra na curmi lo stura be lo se fukse'a
+250	cmegau fi lo fanmo tcita
+251	cmegau fi lo cfari tcita
+252	ko cmegau lo se curmi nenri tcita .a lo jufpoi tcita .a lo pagbu cmene tcita .i lo stura vasru .e lo fange tcitypau cu nitcu lo nu do gafygau lo krasi
+253	ko punji lo ci'astu lo tcitypau be lo xadni be lo selci'a tezu'e lo nu gafygau lo tcita selkai be ri
+254	ko cuxna lo lamji jufpoi .a lo cmima be pa liste pe la'o gy. XHTML .gy.
+255	ko cuxna lo liste cmima tezu'e lo nu zengau ja jdikygau lo cfacanlu
+256	ko pamoi cuxna lo krasi poi ba se gacri
+257	la'o gy. {0} .gy. cu nenri lo liste reroi
+258	zoi gy. {0} .gy. na drani cmene ja vamji lo tcita selkai
+259	lo tcitypau pu cenba pu lo nu pilno lo tcita selkai be ri .i ko krefu kargau lo tcita selkai
+260	lo steci cmene po'u la'o gy. {0} .gy. ca se pilno vi lo vi selci'a
+261	zoi gy. {0} .gy. na drani steci cmene .i lo steci cmene cu cmene tai la'o gy. XML .gy. gi'e vasru no kunti lerfu .e no relmokca
+262	{1} samjo'e ja steci cmene cu za'o sitna la'o gy. {0} .gy. .i ko galfi ri .a cmegau fi lo steci cmene
+263	lo jufpoi sepli linji cu nenri lo jufpoi lerpoi .a lo jbini be lo bliku be lo xadni .a lo pagbu .i ri na nenri lo pagbu cmene .e lo liste .e lo cartu .e lo nenri se tamgau
+264	lo vi tcitypau cu vasru lo bliku .a lo na'e se curmi .i ko cmegau fi ri lo krasi
+265	ko tolgacri lo se curmi jufra pagbu po'o poi nenri lo mapti tcitypau
+266	lo nu tolgacri cu vimcu lo tcita selkai no'u mu'a lo steci cmene .e lo bangu .e lo klesi .e lo sitna .i ko pamoi gafygau ri lo krasi
+267	ko gacri lo mulno jufra pagbu po'o poi nenri lo xadni pe la'o gy. XHTML .gy. .i lo bliku .e lo na'e se curmi tcitypau cu nitcu lo nu do gafygau lo krasi
+268	lo cukta selci'a pe la'o gy. EPUB .gy. cu nitcu lo jicmu tcitypau po'u la'o gy. html .gy. noi cmima lo cmene selcmi be la'o gy. XHTML .gy.
+269	pa tcita pe la'o gy. XML .gy. na mulno
+270	ko cuxna lo kamju poi nenri lo se cuxna krasi linji
+271	ko cuxna lo linji poi nenri lo cabna krasi
+272	ko cuxna lo datnyvei pe la'o gy. EPUB .gy. .a la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
+273	ko cuxna lo te barbei pe la'o gy. .epub .gy. tezu'e lo se pajni fukpi
+274	gerna CSS
+275	lo selci'a cu dukse lo jimte no'u la'o gy. 64 MiB .gy.
+276	lo cukta datnyvei pe la'o gy. EPUB .gy. cu krefu .i la'o gy. {0} .gy.
+277	lo cukta datnyvei cu krefu .i la'o gy. {0} .gy.
+278	lo mulno nilbra be la'o gy. EPUB .gy. cu dukse lo jimte
+279	lo tcidu porsi be la'o gy. EPUB .gy. cu vasru no selci'a pe la'o gy. XHTML .gy. poi ka'e se tcidu
+280	la'o gy. EPUB .gy. cu claxu la'o gy. META-INF/container.xml .gy.
+281	la'o gy. EPUB .gy. cu claxu lo bakfu datnyvei
+282	la'o gy. EPUB .gy. cu claxu lo pluta be lo bakfu
+283	lo krasi pe la'o gy. EPUB .gy. cu nitcu lo jicmu tcitypau po'u la'o gy. html .gy. noi cmima lo cmene selcmi be la'o gy. XHTML .gy.
+284	lo nu barbei la'o gy. EPUB .gy. cu nitcu lo gafcku pe la'o gy. EPUB .gy.
+285	lo nu barbei cu zbasu lo sepli je se pajni fukpi .i ko cuxna lo pluta poi na du lo pluta be lo kracku .a lo gafcku .a la'o gy. PDF .gy. .a lo krasi datnyvei be lo selgu'a
+286	lo datnyvei cu dukse lo jimte no'u la'o gy. 512 MiB .gy.
+287	lo mulno pluta pe la'o gy. EPUB .gy. na drani
+288	lo gerna be la'o gy. CSS .gy. na drani
+289	lo {0} moi linji lo {1} moi kamju .i {2}
+290	{0}: {1}
+291	lo tcidu porsi cu claxu lo selci'a po'u la'o gy. {0} .gy.
+292	lo cukta selci'a pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy. po'o ka'e se gafygau
+293	lo sitna be lo cukta datnyvei pe lo vi cukta po'o ka'e se kargau vi
+294	lo se sitna na cukta datnyvei lo vi cukta .i la'o gy. {0} .gy.
+295	lo vi cukta datnyvei na ka'e se ciska lo datnyvei liste pe lo gafcku
+296	.ei lo se vasru be lo cukta datnyvei pu se cfagau
+297	lo datnyvei liste cu vasru lo simxu fapro vreji be lo vi cukta datnyvei .i ko cikre ri lo mifra pu lo nu gafygau
+298	lo cukta datnyvei ca na zasti .i la'o gy. {0} .gy.
+299	lo pluta be lo cukta datnyvei cu bartu lo cukta
+300	ko cuxna lo cukta selci'a pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.

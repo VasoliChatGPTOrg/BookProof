@@ -1,0 +1,300 @@
+2101	Dochmey wIvbe' XPath nab “{0}”; mI', mu'mey, vIt lo'laHghach ghap SIm.
+2102	XPath 1.0 nab lugh 'oHbe' “{0}”'e'.
+2103	XPath nab ngutlh 'aqroS: {0}.
+2104	“{1}” lo' XPath nab “{0}”, 'ach XPath 1.0 Qu' 'oHbe'.
+2105	wa' ghItlhDaq {1} Doch juS XPath nab “{0}”, pagh paqDaq {2} Doch juS. nav paqvaD lo'lu'pa' yInupmoH.
+2106	{1} nejmeH nab pIm juS XPath nab “{0}”. nav paqvaD lo'lu'pa' yInupmoH.
+2107	re:test vaD “{1}” nob XPath nab “{0}”; Deghmey: “{2}”. nejmeH nab g i je Deghmey ghajbogh 'oHbe'.
+2108	mev XPath nab “{0}”: wa' mu'mey ghomDaq {2} ms juS nejmeH nab “{1}”.
+2109	moHaq “{1}” lo' XPath nab “{0}”, 'ach QIjbe'lu'pu'. moHaqmey QIjlu'pu'bogh: {2}.
+2110	mu'mey, Doch De', latlh ghap wIv XPath nab “{0}”; Dochmey bIHbe'.
+2111	choHlaHbogh lo'laHghach “{1}” lo' XPath nab “{0}”; 'ay' nejmeH mIw choHlaHbogh lo'laHghach tu'be'lu'.
+2112	nav paq nuDmeH De'vaD .zip ta yIwIv.
+2113	nav paqvaD .pdf ta yIwIv.
+2114	ghItlhmeH DuH ghomvaD .bpprint ta yIwIv.
+2115	nav paq ja'meH QInvaD .txt ta yIwIv.
+2116	paq tlhop tamwI' mIllogh “{0}” tu'be'lu'. paq tlhop motlh lo' nav paq.
+2117	He naQ 'oHbe' paq tlhop tamwI' mIllogh “{0}”'e'. paq tlhop motlh lo' nav paq.
+2118	PNG, JPEG, GIF, WebP mIllogh ghap 'oHbe' paq tlhop tamwI' “{0}”'e'. paq tlhop motlh lo' nav paq.
+2119	{1} MB juS paq tlhop tamwI' mIllogh “{0}”. paq tlhop motlh lo' nav paq.
+2120	paq tlhop tamwI' mIllogh “{0}” laDlaHbe' BookProof. paq tlhop motlh lo' nav paq.
+2121	BookProof nav paq nuDmeH De'; paq mu'mey ngaS.\npaq mu'mey chelmeH wIv ta choqpu'bogh ghot: paq mu'mey ngaS 'olwI' QInmey, ja'meH QIn, mIwmey pollu'pu'bogh je. paq DalIn chaw'lu'chugh neH tamey tIlIn.\n
+2122	BookProof nav paq nuDmeH De'; paq mu'mey Hutlh.\nghItlhmeH DuHmey, PDF ghItlhlu'pu'bogh 'olmeH mIwmey, ngutlh Seghmey, tenwal veHmey, mIlloghmey, 'olwI' QIn Seghmey je ngaS tameyvam. DuH mu'mey, 'olwI' QIn QIjmeH mu'mey, ghItlh Hemey, mIw mu'mey, Doch De' lo'laHghachmey je teqlu'pu', pagh qoDDaq juvmeH mI' lanlu'pu'.\n
+2123	ngutlh Segh ghom “{0}” jombe'lu'pu' 'ej nobbe' paq. ngutlh Segh tam lo' nav paq.
+2124	PDF taDaq ngutlh Segh “{0}” lanlu' 'e' chaw'be' chaw'Daj (OS/2 fsType {1}).
+2125	ngutlh Segh naQ “{0}” neH lanlu' 'e' chaw' chaw'Daj (OS/2 fsType {1}), 'ach ngutlh Segh 'ay'mey neH lan PDF.
+2126	ngutlh Segh “{0}” bitmap neH lanlu' 'e' chaw' chaw'Daj (OS/2 fsType {1}), 'ach ngutlh veHmey lan PDF.
+2127	OPF ngaSwI' ghItlh 'oHbe' tavam'e'.
+2128	OPF taDaq paq De' lo'laHbogh nav paq tu'be'lu'.
+2129	nav paq CSS, tlhegh {0}: @import lo'be'lu'; latlh tIgh tetlh poSmoHbe' nav paq CSS.
+2130	nav paq CSSDaq ngogh, mu'mey, QInHom, () ghap SoQbe'bogh tu'lu'; nav paq CSS 'ay' lo'be'lu'.
+2131	nav paq CSS, tlhegh {0}: “{1}” lo'be'lu'; jo pong ghItlhbe' nav paq CSS.
+2132	nav paq CSS, tlhegh {0}: {1} lo'be'lu'. tIgh chutmey, @media, @supports, @page je neH laj nav paq CSS.
+2133	nav paq CSS, tlhegh {0}: “{1}” lo'be'lu'; chaq script chu'laH pagh lo'laHghachDaj So'.
+2134	{0} ngutlh juS nav paq CSS; 'ay'Daj lo'be'lu'.
+2135	tenwal pu'jIn, tlhegh {0}: mu'mey lurgh 'oHbe' "{1}"'e'; center, outside, inside ghap yIghItlh.
+2136	tenwal pu'jIn, tlhegh {0}: tenwal wa'DIch per 'oHbe' "{1}"'e': none, mI' ('aqroS: {2}), Roman mI' ghap ('aqroS: {3}) yIghItlh; mI' tlhopDaq moHaq DalanlaH; Roman mI' tlhopDaq moHaq bertlham ngutlh 'oHbe'nIS.
+2137	tenwal pu'jIn, tlhegh {0}: tenwal chuq 'oHbe' "{1}"'e': PDF tenwalmey mI'mey: 1 – {2};  taghDaj nungbe' chuq bertlham.
+2138	tenwal pu'jIn, tlhegh {0}: tenwalmeyvaD mI' nobpu' tlhegh vorgh: {1}; chuqvam lo'be'lu'.
+2139	tenwal pu'jIn, tlhegh {0}: tenwal chuq, yor tlhegh pIrmuS tlhegh ghap Segh, mu'mey lurgh ghap 'oHbe' "{1}"'e'; lo'be'lu'.
+2140	tenwal pu'jIn, tlhegh {0}: "{1}" ja'pu' tlhegh vorgh; lo'be'lu'.
+2141	{0} mu'tlhegh juS tenwal pu'jIn; mu'tlheghmey veb lo'be'lu'.
+2142	PDF/UA-1 poQ DuH ghom, 'ach PDF/UA-1 pab 'e' maqbe' ta.
+2143	{0} × {1} mm
+2144	{0} pab 'e' maq ta, 'ach muj: {1}
+2145	{0} poQ DuH ghom, 'ach {1} pab 'e' maq ta.
+2146	{0} pab 'e' maq ta. maqpu' ghItlhmeH jan; Dungvo' Dochmey poQlu'bogh neH 'olpu' BookProof; tavam 'olbe'pu' latlh 'olwI', veraPDF rurbogh.
+2147	mIllogh Delbogh mu'mey Hutlhbogh ta mIlloghmey: {0}; mIllogh Delbogh mu'mey poQ paq mIlloghmey.
+2148	taDaq ngutlh Segh {0} lanbe'lu'pu'; ngutlh Segh tam lo' laDmeH jan ghItlhmeH jan ghap.
+2149	ta ngutlh Seghmey: {0}; lanlu'pu'bogh: {1}; ngutlh Segh 'ay'mey neH: {2}: {3}.
+2150	patlh juSbogh ta 'ay' pongmey: {0}.
+2151	tenwal {0} mIllogh ghItlhlu'DI' {1} ppi 'oH ({2} × {3} px, {4} × {5} mm); {6} ppi poQ DuH ghom: yapbe' paq mIllogh meyrI'Hommey.
+2152	ta mIlloghmey: {0}; ppi rav: {1}; machchoHbogh mIlloghmey meyrI'Hommey choHlu'pu': {2}.
+2153	pagh: choHbe'lu'; paq mIlloghmey bIH
+2154	pongDaj 'anglu' 'e' poQbe'.
+2155	Hoch ngutlh Seghmey lanbe'lu'pu'.
+2156	Hol ja'be'.
+2157	perlu'pu' mu'meyDaj 'e' ja'be'.
+2158	output intent ja'be'.
+2159	Doch Sor Hutlh.
+2160	XMP paq De' Hutlh.
+2161	HeH pe'lu'bogh {0} mm poQ DuH ghom, 'ach HeH pe'lu'bogh veH Hutlh ta: pe'meH veHDaq van tenwalmeyDaj.
+2162	pagh
+2163	pabmeH chut tu'be'lu'
+2164	PDF per ghajbogh poQ DuH ghom, 'ach Doch Sor Hutlh ta.
+2165	ta tenwalmey: {0}; nav veH: {1}, pe'meH veH: {2}, HeH pe'lu'bogh veH: {3}.
+2166	ta tenwal {0}: {1}; DuH ghom: {2} × {3} mm.
+2167	'ay' pong pa'Hom Hutlhbogh ta De' 'echletmey: {0}.
+2168	per ghaj ta: {0} Doch ({1}).
+2169	ta pong lugh mIllogh Segh lajlu'bogh je poQ DuH ghom paq tlhop; 'aqroS: 1 MiB.
+2170	jaj 'oHbe' maqmeH jaj “{0}”'e', 2026-05-01 rurbogh. maqmeH jaj ja'be' PDF.
+2171	tenwalmey wIvlu'pu'bogh ja'be'lu'pu'. tenwal chuq le'Daq tIghItlh, 5-9, 12, 20- joq rurbogh, pagh Hoch tenwalmey tIwIv.
+2172	tenwal chuq le'Daq tenwalmey 'angbe' “{0}”. tenwal mI'mey chuqmey joq tIghItlh, 5-9, 12, 20- joq rurbogh.
+2173	nav paqvam tenwal 'angbe' tenwal chuq le' “{0}”. tenwal Qav: {1}.
+2174	tenwal Qav {1} juS tenwal chuq le' “{0}”. tenwalvetlhDaq van nav paq.
+2175	Hov mI' 'oHbe' “{0}”'e' (0 – {1}). Hov mI' ja'be' PDF.
+2176	paq tlhop teq DuH ghom, vaj paq tlhop tamwI' mIllogh ghItlhbe'lu'.
+2177	paq tlhop ghaj paq 'ej 'oH maS DuH ghom, vaj paq tlhop tamwI' mIllogh ghItlhbe'lu'. tamwI' DaghItlhmeH “paq tlhop motlh yImaS” yImev.
+2178	paq tlhop tam pong tenwal chenmoHbogh DuH ghom, vaj paq tlhop tamwI' mIllogh ghItlhbe'lu'.
+2179	ghItlhmeH DuH Sovbe'lu'bogh: {0}
+2180	lo'laHghach {1} lajbe' ghItlhmeH DuH "{0}".
+2181	CSS Dotlh teqmeH tetlhDaq Dotlh pong 'oHbe' “{0}”'e'; buSHa'lu'.
+2182	Delbogh mu'mey
+2183	ISBN
+2184	Hol
+2185	maqmeH jaj
+2186	maqwI'
+2187	paq mIr
+2188	nav le' HeHmey: {0} mm – {1} mm.
+2189	nav paq nuDmeH De' DachoqmeH ta pIm yIwIv; paq Hal ghap poSbogh yIlo'Qo'.
+2190	tenwal ghItlhlu'bogh Hutlh nav paq.
+2191	Dochmey ngaSbogh PDF ghItlhlu'pu'bogh 'olmeH PDF laDqa'laHbe' BookProof.
+2192	PDF DachoqmeH ta pIm yIwIv; paq Hal ghap poSbogh yIlo'Qo'.
+2193	BookProof ghItlhmeH DuH ghom 'oHbe' tavam'e'.
+2194	{0} ngutlh juS ghItlhmeH DuH ghom ta.
+2195	ghItlhmeH DuH ghom DachoqmeH ta pIm yIwIv; paq Hal ghap poSbogh yIlo'Qo'.
+2196	pong poQ ghItlhmeH DuH ghom; ngutlh 'aqroS: {0}.
+2197	muj ghItlhmeH DuH ghom chutmey.
+2198	nav paq ja'meH QIn DachoqmeH ta pIm yIwIv; paq Hal ghap poSbogh yIlo'Qo'.
+2199	ghItlhmeH DuH ghom pollaHbogh BookProof 'aqroS: {0}.
+2200	ghItlhmeH DuH ghom ta choH mI' {0} lo'laHbe' BookProof.
+2201	Hoch HeH le' chuq: 0 – {0} µm.
+2202	De'wI'vamDaq ghItlhmeH jan Qu' tu'be'lu'.
+2203	nav paq lajbe'pu' ghItlhmeH jan: {0}
+2204	jangbe'.
+2205	nav paq 'angbe'pu' De' leghwI'. 'echletHommey poSmoH tenwalvam 'e' yIchaw', pagh “PDF yIlab” yIlo' 'ej navDaq ta yIghItlh.
+2206	{0} · {1} × {2} px, {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, jIH motlh tu'be'lu'
+2208	{0} ({1})
+2209	yIvIHmoH
+2210	pong latlh: {0}.
+2211	juvmeH mI'lIj HeHmey: {0:0.###} – {1:0.###} {2}.
+2212	“{0}” rurbogh nav juvmeH mI' tu'be'lu'. bIngDaq chuqmey DaghItlhlaH.
+2213	A5, JIS, ANSI, QIn buq, chuqmey joq yInej…
+2214	{0} · tetlh
+2215	{0} le'
+2216	qach nav (ARCH)
+2217	paq tenwal juvmeH mI'mey
+2218	Canada (CAN/CGSB)
+2219	'echlethommey
+2220	China (GB/T 148)
+2221	QIn buqmey (C mIr, DL)
+2222	ISO A mIr
+2223	ISO B mIr
+2224	ISO nav wej pe'lu'bogh (RA, SRA)
+2225	Japan (JIS B mIr)
+2226	North America
+2227	mIllogh nav
+2228	Sweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	malja' tIgh
+2232	QIn buq
+2233	qun
+2234	wej pe'lu'
+2235	chuqmey le'…
+2236	latlh nav juvmeH mI'mey…
+2237	mI'vam yIlo'
+2238	×
+2239	chuq chong le'
+2240	chuq SaS le'
+2241	nav maSlu'bogh
+2242	nav Segh
+2243	nav pong, chut, juvmeH mI' joq yInej
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	malja' tIgh; chut 'oHbe': chaq loQ chuqmey pIm lo' navDaq ghItlhwI'pu'.
+2247	chuqmeylIj.
+2248	{0}, chut ngo'. DaH juvmeH mI' ja' {1}.
+2249	{0}, chut chu'.
+2250	{0}, chut ngo'.
+2251	QIn buq 'oH, paq tenwal 'oHbe'.
+2252	nav wej pe'lu'bogh; ghItlhlu'DI' pe'lu' 'ej machchoH.
+2253	nav paqvaD chellu'pu'
+2254	nav paq ghuHmoHlu'pu'bogh
+2255	Hal
+2256	vummeH pa'Daq cha' tInuD
+2257	ngoghmey choHlu'pu'bogh: {0}
+2258	choH DawIvDI' tenwalDaj 'anglu'. EPUB paqDaq HalDaj DapoSmoHmeH Enter yIlo' pagh cha'logh yI'uy.
+2259	choH
+2260	nav paqvo' teqlu'pu'
+2261	nav paqvaD ngogh choHbe'lu'pu'. tenwalmeyDaq ngutlh nab tenwal DuHmey je leghlu'.
+2262	nav paqDaq neH; EPUB choHbe'lu'
+2263	tenwal {0}
+2264	naQDI' nav paq choHmey tetlh 'anglu'.
+2265	{0}. Hal: {1} nav paq ghuHmoHlu'pu'bogh: {2}
+2266	[ngutlh chIm wavlaHbe'lu'bogh: {0}]
+2267	'ay' nab
+2268	tIgh
+2269	nav paqvaD paq ngoghmey choHlu'pu'bogh: {0}. EPUB choHbe'lu'.
+2270	mu'mey
+2271	ghuHmoHmeH choHmey
+2272	cha' tenwal
+2273	juvmeH mI' teH
+2274	Hoch tenwalmey
+2275	ASCII (De' chIl)
+2276	HalDaq
+2277	tagh
+2278	baghmeH HeHDaq
+2279	paq pong
+2280	paqHom
+2281	cha'
+2282	tenwal pIrmuS
+2283	botlh
+2284	paq 'ay' pong
+2285	cicero
+2286	cm
+2287	mIr
+2288	tenwalvam
+2289	le'
+2290	maqlu'pu' / nIteb
+2291	De' naQ
+2292	jan px
+2293	didot
+2294	bertlham
+2295	paq bertlham
+2296	paq 'ay' bertlham
+2297	nav yIteb
+2298	XPath chutmey neH
+2299	'ay' pongmey yIlo'
+2300	pong tenwal chenmoHlu'bogh
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	cha' HeH
+2305	SaS
+2306	poS
+2307	HeH tIq
+2308	lo'wI'
+2309	mm
+2310	tenwal law'
+2311	pagh
+2312	motlh
+2313	Qapbe'
+2314	yIteq
+2315	tenwal wavwI'
+2316	tenwal mI'
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Hoch paq 'ay'Daq taghqa'
+2323	mu'tlhegh Deghmey nap
+2324	chong
+2325	yIpol
+2326	pt
+2327	nIH tenwal
+2328	nIH
+2329	tlhegh
+2330	wIv
+2331	mIr
+2332	srpski ćirilica → latinica
+2333	HeH ngaj
+2334	nav ghom 16
+2335	nav ghom 32
+2336	nav ghom le'
+2337	mu'tlhegh Deghmey val
+2338	paq rur
+2339	Hal / DaH tu'lu'bogh
+2340	yorDaq
+2341	mIw naQ
+2342	DaH tu'lu'bogh yIlo'
+2343	UTF-16
+2344	UTF-8
+2345	poS tenwal
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	juvmeH mI' teH
+2350	choHmeH chut yIchel
+2351	PDF DuHmey Qatlh
+2352	nav paq mu'mey: botlh
+2353	nav paq mu'mey: cha' HeH
+2354	nav paq mu'mey: poS
+2355	nav paq mu'mey: nIH
+2356	Hoch choHmeH chutmey
+2357	baghmeH HeH
+2358	HeH pe'lu'bogh, ghItlhmeH jan HeHmey je
+2359	mu'mey tIq tIwav
+2360	tut joj chuq
+2361	tutmey
+2362	nungpu'bogh, DaH je
+2363	cha' ghuHmoHmeH choH tInuD
+2364	nav paq 'ay' tetlh
+2365	choHmeH mIw ja'meH QIn
+2366	velqa'mey
+2367	nav paq tlhop
+2368	paq tlhop Segh
+2369	pe'meH Deghmey
+2370	nav paq CSS
+2371	tlhegh bertlham tlheghHommey tIteq
+2372	paq 'ay'mey tInej
+2373	'ay' pongmey tInej
+2374	choHmeH mIw nuDmeH De'
+2375	navDaq yIghItlh
+2376	cha' Dop
+2377	PDF yIlab
+2378	HeHmey nep tIteq
+2379	tIghmey tInupmoH
+2380	mIllogh wa'DIch, Delbogh mu'mey je
+2381	nav paq tlhegh wa'DIch 'elmoHghach
+2382	tenwal naQ
+2383	nav paq ngutlh Segh
+2384	nav paq ngutlh yItInmoH
+2385	ngutlh juvmeH mI'mey, Seghmey, lanmeH mIw je
+2386	nav paq ngutlh yImachmoH
+2387	nav paq ngutlh juvmeH mI'
+2388	pIrmuS tlhegh
+2389	nav paq bIng QInHommey
+2390	qoD HeH
+2391	yor tlhegh
+2392	loymeH mIwmey
+2393	loymeH mIwmey tIchu'
+2394	mu' wavmeH mIw
+2395	tenwal lanmeH nab
+2396	nav paq mu' tetlh
+2397	Hal ngutlh ngoq
+2398	ghuHmoHmeH choHmey tInuD
+2399	ghItlhmeH DuH nuDwI'
+2400	yItay'moH

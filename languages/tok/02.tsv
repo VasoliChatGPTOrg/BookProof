@@ -1,0 +1,300 @@
+301	nimi “ID” li lon tenpo mute lon toki ilo pi ma tawa ni: {0}
+302	nimi “ID” li lon ala toki ilo pi ma tawa ni: {0}
+303	ijo lipu ni li lukin taso: {0}
+304	toki ilo li kepeken nasin sitelen lili “{0}”. ilo “BookProof” li ken ala lukin e ona. o awen e lipu ilo kepeken “UTF-8” anu nasin ken ante. ala li kama.
+305	o kepeken linja tawa lon poki pali. ma ala o lon ala open ona, o lon ala pini ona.
+306	mama “XHTML”
+307	nasin toki “XHTML”
+308	nasin toki “XML”
+309	{0} linja nanpa {1}, palisa nanpa {2}.
+310	nimi ilo open '{0}' lon linja nanpa {1}, palisa nanpa {2} li sama ala nimi ilo pini '{3}'.
+311	lipu ilo li pini lon tenpo ike. ijo ilo ni li pini ala: {0}.
+312	ilo li lukin e {0} la lipu ilo li pini lon tenpo ike.
+313	'{0}' li lon ma ike. '{1}' anu '{2}' li wile lon ni.
+314	'{0}' li lon ma ike. '{1}' li wile lon ni.
+315	'{0}' li lon ma ike. ma ala li wile lon ni.
+316	sitelen lili '{0}', nanpa “hex” {1}, li ken ala lon sona ilo.
+317	sitelen lili '{0}', nanpa “hex” {1}, li ken ala.
+318	nimi li ken ala open kepeken sitelen lili '{0}', nanpa “hex” {1}.
+319	sitelen lili '{0}', nanpa “hex” {1}, li ken ala lon nimi.
+320	']]>' li ken ala lon toki.
+321	sona ilo '{0}' li lon tenpo tu.
+322	toki ala li pana e sona pi nimi open '{0}'.
+323	ijo “entity” '{0}' li lon ala.
+324	ilo li lukin e nimi “EntityName” la pakala li kama.
+325	nanpa “hex” pi ijo “entity” li pakala.
+326	nanpa pi ijo “entity” li pakala.
+327	ijo ilo mama li mute.
+328	ijo ilo mama li weka.
+329	ijo lon anpa mama li pakala.
+330	nimi ilo pini li lon ma ike.
+331	toki lon sitelen toki li pini ala.
+332	toki len “XML” li ken ala jo e '--', li ken ala pini kepeken '-'.
+333	toki nasin “XML” li lon ma ike. ona li wile lon open lipu. ma ala li ken ala lon sinpin ona.
+334	toki “XML” ni li ken ala jo e “DTD” tan awen pona. sina wile kepeken “DTD” la o pana e Parse tawa DtdProcessing lon XmlReaderSettings. o pana e ona tawa XmlReader.Create.
+335	sitelen lili li pakala lon nasin sitelen lili ni.
+336	toki pi kulupu nimi li pakala.
+337	nanpa ante '{0}' li pakala.
+338	ilo ante li kepeken lipu ilo '{0}'. ni la ilo ni li ken ala open e ona.
+339	lipu ilo '{0}' li lon ala.
+340	wan pi nasin poki '{0}' li lon ala.
+341	sina ken ala tawa '{0}'.
+342	lipu ilo '{0}' li lon.
+343	nasin poki '{0}' li suli ike, anu wan ona li suli ike.
+344	poki lipu li lukin taso: '{0}'
+345	poki sona li jo ala e ma tawa '{0}'.
+346	poki sona li jo ala e ma.
+347	toki kama li pini. ilo li ken ala lukin e ijo ante.
+348	open pi lipu ilo li pakala.
+349	pini pi linja poki li lon ala.
+350	nanpa “CRC32” pi ijo ni li sama ala nanpa lon poki “ZIP”.
+351	ijo pi poki “ZIP” li lili kepeken nasin pi ken ala.
+352	sitelen alasa '{0}' li pakala lon ma nanpa {1}. {2}
+353	sitelen “)” li lili ike.
+354	sitelen “)” li mute ike.
+355	sitelen mute '{0}' li lon monsi ala.
+356	sitelen mute '{0}' li lon monsi pi sitelen mute ante.
+357	kulupu [] li pini ala.
+358	kipisi [x-y] li lon nasin monsi.
+359	kulupu \\{0} li ken ala lon kipisi pi sitelen lili.
+360	{{x,y}} li ken ala: x li suli, y li lili.
+361	nanpa mute en nanpa kulupu li ken ala suli tawa Int32.MaxValue.
+362	sitelen \\ li ken ala lon pini pi sitelen alasa.
+363	sitelen \\{0} li sona ala.
+364	nanpa “hex” li lili ike anu pakala.
+365	sona ijo '{0}' li sona ala.
+366	kulupu nanpa {0} li lon ala.
+367	kulupu pi nimi '{0}' li lon ala.
+368	nimi kulupu li pakala. ona li wile open kepeken sitelen lili pi toki jan.
+369	nasin kulupu li sona ala.
+370	ilo “Regex” li alasa lon tenpo suli ike, li pini. tan li ken mute: toki li suli ike, anu sitelen mute li lon insa pi sitelen mute, anu linja monsi li lon, anu ijo ante.
+371	nanpa “byte” {0} lon ma nanpa {1} li ken ala kama sitelen “Unicode” tan nasin sitelen lili ni.
+372	ilo suli li toki e ni: {0}
+373	linja poki li pakala.
+374	nanpa ijo lon pini pi linja poki li sama ala nanpa ijo lon linja poki.
+375	nanpa ma pi linja poki li ken ala lon Int64.
+376	poki “ZIP” pi kipisi mute li ken ala.
+377	ijo len li wile e nimi len.
+378	lukin poka
+379	tawa ilo sitelen
+380	lipu 2
+381	lipu 3
+382	lipu lukin
+383	lukin pona pi ijo mute
+384	wile e lipu ilo…
+385	sona ijo pi lipu lukin
+386	weka e lipu lukin
+387	toki “OCR” mama
+388	lipu “EPUB” ni
+389	sitelen lipu “PDF”
+390	lukin poka pi nasin sitelen
+391	nasin “HTML”
+392	ken pi lukin ante
+393	ante nanpa wan
+394	ante pini
+395	ante ale
+396	pona
+397	lon sin
+398	awen ala lukin
+399	lon pi ante
+400	selo toki
+401	nasin ante
+402	ante lukin
+403	lipu toki pi lukin pona
+404	ijo mute
+405	lukin linja
+406	lipu lukin
+407	lukin e lipu mama
+408	lukin e sitelen lipu “PDF”
+409	lipu lukin wan o awen lon lukin.
+410	lipu mama li len. ona li awen lon poki pali. lukin poka li ante ala.
+411	lipu mama li lon lukin sin.
+412	sitelen lipu “PDF” li len. ona li awen lon poki pali, li awen e nasin poka ona.
+413	sitelen lipu “PDF” li lon lukin.
+414	o pana e lipu mama tawa poki pali. ni li pini la sina ken lukin e ona.
+415	o pana e sitelen lipu “PDF” tawa poki pali. ni li pini la sina ken lukin e ona.
+416	o open e tomo pali “lukin poka”. ni la sina ken wile e lipu lukin.
+417	pali ala
+418	nanpa leko li wile suli tawa ala, li wile jo e pini: {0}
+419	pini
+420	tan mama
+421	lukin lili
+422	awen
+423	tawa
+424	ma pi nasin sitelen wile
+425	kama jo…
+426	{0} · {1}
+427	kepeken
+428	[ma ala awen]
+429	wile e esun kama
+430	ma nanpa {0} lon toki ilo: {1} · {2} → {3}
+431	toki “HTML” ni
+432	pana
+433	nasin toki
+434	toki ala
+435	kipisi ni
+436	lipu suli ale
+437	pana weka…
+438	ante kama: {0}
+439	ijo wile
+440	tawa insa
+441	tawa poka pilin
+442	tawa poka wawa
+443	kepeken lon toki pali
+444	pana weka e lipu “EPUB”
+445	o open e lipu pona “EPUB”.
+446	nimi sin
+447	alasa pakala
+448	nasin poka
+449	lipu ilo ante
+450	pakala
+451	ken pakala
+452	sitelen poka
+453	pana jo kepeken wile
+454	lipu mama
+455	lipu pona
+456	toki pali
+457	ken ante
+458	lukin taso
+459	toki anpa
+460	{0} · {1} · {2} · {3}
+461	toki
+462	{0} · {1} · {2}
+463	toki pali pakala li weka ({0})
+464	ken
+465	ante
+466	tawa e ijo ilo
+467	lawa ante “CSS”
+468	lawa ante “HTML”
+469	lawa ante toki
+470	nasin “CSS”
+471	ijo ilo
+472	selo toki
+473	leko toki
+474	nasin sitelen
+475	pona sitelen
+476	kulupu ante
+477	ijo kama
+478	ijo monsi
+479	suli pi ma open lon palisa
+480	ma selo pi poka pilin
+481	ma linja
+482	ma selo pi poka wawa
+483	{0} {1}
+484	pini
+485	open
+486	{0} · {1}
+487	lipu “EPUB” {0}
+488	lukin pona
+489	ijo lipu “HTML” ale li jo e ilo sitelen ona e toki pali ona. toki wile en toki sin en pana jo en ante pi leko toki li awen lon lipu ilo ona. sina wile wan e lipu ilo “EPUB”, anu wile kipisi e ona la o kepeken pali ante. ni li ken ala lon ni.
+490	nena lipu ante
+491	pimeja
+492	walo
+493	linja kipisi
+494	lipu suli ala li wile
+495	suli pi ma lukin
+496	ante pona li lon toki pali pi lipu pona: {0}.
+497	ante pona li open la toki ilo anu toki wile anu poki nasin li ante. ante sin sina li awen.
+498	wile e ijo sama lon lipu
+499	toki “XHTML” ni
+500	open
+501	pini
+502	ante pi kepeken ala li lon ala.
+503	alasa e nimi lon tenpo luka
+504	o luka e nimi. ni la ilo li alasa e ona. o luka e nena F2. ni la sina ante e toki.
+505	luka la
+506	nasin toki pi lipu nimi
+507	tan ilo
+508	alasa e nimi lon lipu nimi
+509	ilo li alasa e nimi lon lipu nimi pi nasin toki ona. ona li lukin e lipu ilo ni taso. nimi li tawa wiktionary.org lon tenpo wan taso: sina luka e “open lon Wiktionary”. nimi li lon ala lipu nimi la ni li pakala ala. sina pana sin e lipu nimi la ona li kama jo e nasin toki tan poki sitelen “nasin toki”.
+510	nimi
+511	alasa
+512	toki nimi
+513	lipu nimi lon
+514	pana sin e lipu nimi…
+515	weka e lipu nimi
+516	toki pi nimi “{1}”: {0}.
+517	nimi “{0}” li lon ala lipu nimi pi nasin toki ni. taso ni la nimi li pakala ala.
+518	ilo li ken ala alasa lon lipu nimi ale.
+519	nasin toki ni ({0}) li jo ala e lipu nimi. o pana sin e lipu nimi “StarDict”. ni la sina ken alasa e nimi.
+520	nasin toki li lon ala
+521	o sitelen e nimi, anu o pana e palisa sitelen lon nimi. ni li pini la o open e alasa nimi.
+522	{0} — {1} ({2})\n{3}
+523	sama ale
+524	suli sitelen ante
+525	selo nimi ante
+526	sitelen ante
+527	{0} · {1} · nimi: {2}
+528	{0} — ken ala lukin: {1}
+529	lipu nimi “{0}” li kama (nimi: {1}).
+530	lipu nimi {0} li weka tan linja ijo. lipu ilo ona li awen.
+531	lipu nimi wile li ante. o lukin e linja ijo sin. ni li pini la o pali sin.
+532	linja pi lipu nimi li ken ala awen.
+533	kama jo e lipu nimi “StarDict” (.ifo)
+534	lipu nimi li kama ala: {0}
+535	open lon “Wiktionary”
+536	ni li open e lipu pi nimi ni lon wiktionary.org kepeken ilo lukin sina. nimi li tawa lon tenpo wan taso: sina luka e nena ni.
+537	lipu nimi lon {0} li open lon ilo lukin.
+538	ilo lukin li ken ala open tawa {0}. ala li tawa.
+539	alasa e nimi lon poka toki
+540	kule suno
+541	alasa e nimi
+542	nasin pi lipu nimi
+543	pana sin e toki lili
+544	{0} · {1}
+545	ilo li lukin e lipu nimi lon taso. nimi li tawa lon tenpo wan taso: sina open e “Wiktionary”.
+546	lipu nimi
+547	o ante e leko toki ni lon “toki ilo”. ni la toki “XHTML” ona li awen.
+548	leko toki wile li lon ala.
+549	esun li ken ala lon lipu “XHTML” tu. o esun lon lipu wan. ni li pini la o esun lon lipu ante.
+550	lipu lili “EPUB” {0}
+551	 · #{0}
+552	o open e lipu pona “EPUB” pi ken ante.
+553	kipisi toki pi esun li pakala, anu li lon sama lon {0}
+554	kipisi toki lukin li lon sama lon {0}
+555	toki esun li ken ala kepeken kulupu “regex”. o kepeken toki taso. $1 en ${{name}} en $& en $$ en ijo sama li ken ala.
+556	alasa lon toki lukin
+557	esun li ken ala kipisi e sitelen “Unicode” wan. o ante e nasin alasa. ona o sama e sitelen lili ale.
+558	esun li ken lon lipu pona pi ken ante taso.
+559	o wile e ijo alasa lon lipu pona.
+560	ilo li sona pona ala e ma pi toki lukin ni. o alasa sin.
+561	lipu pona li ante. o lukin lili sin e esun.
+562	toki ilo li ante. ala li esun. o lukin lili sin: {0}
+563	alasa li pini la toki ilo li ante. o alasa sin: {0}
+564	toki lukin ni li jo e ma pi pali ilo, anu ona li kipisi pi ken ala. o wile e toki ale lon lipu ilo wan. ni li pini la o pali sin.
+565	ni li toki ilo pi tenpo ni. 
+566	{0} · {1} · {2} · {3}
+567	linja sike tawa sewi li toki e ni: ijo li jo ala e poka. linja sike supa li toki e ni: ma ala li sin. ni la toki sama li lon poka.
+568	sitelen pi lipu suli
+569	o lukin e linja sitelen {0} lon “toki ilo”.
+570	lipu lili ni li jo ala e toki e sitelen. ni la telo sitelen li ken ala lon.
+571	telo sitelen lon lipu lili
+572	{0} li ken ala lon lukin.
+573	o open e ijo ilo <{0}> lon “toki ilo”. ni la sina lukin e insa ona.
+574	toki pi leko toki
+575	selo pi nasin ala: {0}
+576	palisa nanpa pi lukin lipu kepeken nanpa “px”
+577	toki pali pi kepeken ala. 
+578	o luka lon ma pi toki sin. sina wile ante e toki wile la o luka e nena F2.
+579	o wile e sitelen ni. ni li pini la o kepeken pali “pana anu ante e sitelen”. ni la sina ante e lipu ilo ona e toki ona.
+580	{0} · wawa {1} · suli poka {2} · {3} · sitelen lili {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	poka
+583	sewi
+584	{0} × {1} “px”
+585	toki pali pakala pi kepeken ala. 
+586	ijo lipu ni li ken ala jo e lukin lili.
+587	open lon “toki ilo”
+588	o wile e toki, o jo sama e ona. toki ilo ni li ken ala ante.
+589	suli pi palisa {0} en palisa {1}
+590	suli pi toki ilo en lukin lipu
+591	suli pi lukin tu pi lipu ni
+592	o tawa e ni kepeken luka, anu o kepeken nena tawa pi poka pilin, pi poka wawa. nena Home anu luka tu li pana e suli sama tawa poka tu.
+593	o tawa e ni kepeken luka, anu o kepeken nena tawa sewi, nena tawa anpa. nena Home anu luka tu li pana e suli sama tawa poka tu.
+594	o tawa e ni kepeken luka, anu o kepeken nena tawa pi poka pilin, pi poka wawa. nena Home anu luka tu li pana e suli sama tawa palisa ale.
+595	{0} · {1}
+596	lukin lili li lon ala: nanpa “byte” ni li kulupu sitelen ala pi ken lukin.
+597	lukin lili li lon ala: nanpa “byte” ni li sitelen ala pi ken lukin.
+598	ante li lon toki pali pi lipu pona. “kepeken” en “awen” en “pana weka” li ante ala e lipu mama.
+599	toki pali pakala
+600	toki ilo pakala

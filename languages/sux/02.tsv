@@ -1,0 +1,300 @@
+301	ID kud-da ama-sar ki-du u₄-da-ka inim min₃-am₃: {0}
+302	ID kud-da ama-sar ki-du u₄-da-ka la₂-i₃-am₃: {0}
+303	niĝ₂-ĝal₂-la-bi šu nu-tag-ga-am₃: {0}
+304	ama-sar-e gu₂-sum “{0}” ib₂-pad₃-de₃, BookProof-e nu-ub-da-šid-e. im-sar UTF-8-gin₇ uru₃-ab, gu₂-sum zu-a sar-ra-ab ḫe₂-a. niĝ₂-na-me la-ba-ku₄.
+305	mu-pad₃-da ki-ba si-sa₂ sar-ra-ab; saĝ-ba u₃ til-ba ki-sug₄ nu-ĝal₂.
+306	ur₂ XHTML
+307	eme-si-sa₂ XHTML
+308	eme-si-sa₂ XML
+309	{0} mu-sar {1}, ki {2}.
+310	zag-šu₄ saĝ-ĝa₂ “{0}”, mu-sar {1}, ki {2}, zag-šu₄ til-la “{3}”-da nu-ub-sa₂-e.
+311	im-sar igi nu-ĝar-ra ba-til. me-dim₂ nu-šu₂-a: {0}.
+312	u₄ {0} ib₂-šid-e-a im-sar igi nu-ĝar-ra ba-til.
+313	“{0}” ĝiskim igi nu-ĝar-ra-am₃. ĝiskim “{1}” ḫe₂-a “{2}” ḫe₂-a ib₂-kiĝ₂-kiĝ₂.
+314	“{0}” ĝiskim igi nu-ĝar-ra-am₃. ĝiskim “{1}” ib₂-kiĝ₂-kiĝ₂.
+315	“{0}” ĝiskim igi nu-ĝar-ra-am₃. ki-sug₄ ib₂-kiĝ₂-kiĝ₂.
+316	“{0}”, sa₁₀ 16-ta {1}, me-te-a gu₂-sum nu-zid-am₃.
+317	“{0}”, sa₁₀ 16-ta {1}, gu₂-sum nu-zid-am₃.
+318	mu gu₂-sum “{0}”-ta, sa₁₀ 16-ta {1}, saĝ nu-ub-da-du₃-e.
+319	gu₂-sum “{0}”, sa₁₀ 16-ta {1}, šag₄ mu-ka nu-ub-da-ĝa₂-ĝa₂.
+320	“]]>” šag₄ sar-ra-ka šu nu-ba-am₃.
+321	“{0}” mu me-te min₃-tab-ba-am₃.
+322	“{0}” saĝ-mu nu-pad₃-da-am₃.
+323	mu-pad₃-da entity nu-pad₃-da-še₃: “{0}”.
+324	u₄ mu entity ib₂-šid-e-a nam-tag ba-ĝal₂.
+325	eme-si-sa₂ entity šid 16-ta nu-zid.
+326	eme-si-sa₂ entity šid 10-ta nu-zid.
+327	me-dim₂ ur₂-ra 1-ta diri i₃-ĝal₂.
+328	me-dim₂ ur₂-ra la₂-i₃-am₃.
+329	niĝ₂ kun₅ ur₂-ra-ka nu-zid.
+330	zag-šu₄ til-la igi nu-ĝar-ra.
+331	inim ni₂-ba nu-šu₂-a i₃-ĝal₂.
+332	inim-bar XML-ka “--” nu-ub-da-ĝa₂-ĝa₂, “-” gu₂-sum til-la nu-ub-da-me.
+333	inim-pad₃-da XML igi nu-ĝar-ra. inim-pad₃-da XML saĝ dub-ba-ka ḫe₂-ĝal₂; igi-bi-še₃ ki-sug₄ na-me šu nu-ba-am₃.
+334	mu en-nu-uĝ₃-ĝa₂-še₃ DTD dub XML-bi-a šu nu-ba-am₃. DTD kiĝ₂ ak-e-de₃ me DtdProcessing ugu XmlReaderSettings-ka Parse-še₃ ĝar-ra-ab, niĝ₂-ĝar-ra-bi XmlReader.Create-še₃ šum₂-ma-ab.
+335	gu₂-sum nu-zid šag₄ gu₂-sum pad₃-da-ka.
+336	inim-pad₃-da mu-ki nu-zid.
+337	šid a-ra₂ “{0}” nu-zid.
+338	im-sar “{0}” ĝal₂ nu-ub-da-taka₄-taka₄, mu kiĝ₂ kur₂-re šu ib₂-dab₅-be₂-a-še₃.
+339	im-sar “{0}” nu-ub-da-pad₃-de₃.
+340	kaskal “{0}” til-la-bi-še₃ nu-ub-da-pad₃-de₃.
+341	kaskal “{0}”-še₃ ku₄-ku₄ šu nu-ba-am₃.
+342	im-sar “{0}” i₃-ĝal₂-la-am₃.
+343	kaskal “{0}” gid₂-da-bi ib₂-diri, ḫa-la kaskal-la-ka gid₂-da-bi ib₂-diri ḫe₂-a.
+344	ĝa₂-nun šu nu-tag-ga: “{0}”
+345	ĝa₂-nun-na ki sug₄-ga “{0}”-še₃ nu-ub-sa₂-e.
+346	ĝa₂-nun-na ki sug₄-ga nu-ub-sa₂-e.
+347	eĝer til-la-ka nu-ub-da-šid-e.
+348	saĝ-dub im-sar pisan-na-ka ba-ḫul.
+349	til mu-šid pisan-na-ka nu-ub-da-pad₃-de₃.
+350	šid CRC32 niĝ₂ e₃-a šid pisan-ta igi ĝar-ra-da nu-ub-sa₂-e.
+351	niĝ₂-dili pisan-na a-ra₂ nu-zu-a-ta ba-tur.
+352	ĝeš-ḫur “{0}” nu-zid, ki {1}. {2}
+353	“)” la₂-i₃-am₃.
+354	“)” ib₂-diri.
+355	šid-gi₄ “{0}” igi-bi-ta niĝ₂-na-me nu-tuku.
+356	šid-gi₄ šag₄-šag₄-a “{0}”.
+357	gu₂-ĝar-ra [] nu-šu₂-a.
+358	saĝ-til [x-y] eĝer-bi-ta igi-bi-še₃ sar-ra-am₃.
+359	im-ri-a \\{0} šag₄ saĝ-til gu₂-sum-ma-ka nu-ub-da-ĝa₂-ĝa₂.
+360	{{x,y}} nu-zid, x y-ta ib₂-diri.
+361	šid šid-gi₄ u₃ šid gu₂-ĝar-ra Int32.MaxValue-ta diri nu-ub-da-me.
+362	\\ til ĝeš-ḫur-ra-ka nu-zid.
+363	inim \\{0} nu-zu-a.
+364	gu₂-sum šid 16-ta la₂-i₃-am₃ nu-zid ḫe₂-a.
+365	me “{0}” nu-zu-a.
+366	mu-pad₃-da šid gu₂-ĝar-ra nu-pad₃-da-še₃: {0}.
+367	mu-pad₃-da mu gu₂-ĝar-ra nu-pad₃-da-še₃: “{0}”.
+368	mu gu₂-ĝar-ra nu-zid: mu gu₂-ĝar-ra gu₂-sum inim-ma-ta saĝ du₃-e-dam.
+369	ulutim₂ gu₂-ĝar-ra nu-zu-a.
+370	u₄ kiĝ₂ Regex-e ĝeš-ḫur sar-ra-da gaba ib₂-sa₂-e-a, u₄-bi zag-bi ba-diri. mu-bi ib₂-šar₂: sar-ra gal-gal ḫe₂-a, gi₄-gi₄ diri šid-gi₄ šag₄-šag₄-a, mu-pad₃-da eĝer-ra u₃ niĝ₂ kur₂-ta ḫe₂-a.
+371	byte {0}, ki {1}, dub gu₂-sum-ma pad₃-da-ta Unicode-še₃ nu-ub-da-bala-e.
+372	inim ugula: {0}
+373	mu-šid pisan-na ba-ḫul.
+374	šid niĝ₂-dili til mu-šid-da-ka igi ĝar-ra šid niĝ₂-dili mu-šid pisan-na-ka-da nu-ub-sa₂-e.
+375	ki mu-šid pisan-na Int64-a nu-ub-da-ĝa₂-ĝa₂.
+376	pisan dar-ra BookProof-e nu-ub-zu.
+377	niĝ₂-dili dul-la-e inim-dul-la ib₂-kiĝ₂-kiĝ₂.
+378	gaba-sa₂
+379	ki-šu-tag-še₃ gi₄-ab
+380	igi 2
+381	igi 3
+382	ama-sar
+383	en₃-tar teš₂-ba
+384	im-sar suḫ₅-ḫa-ab…
+385	me ama-sar-ra
+386	ama-sar zi-ga-ab
+387	OCR libir-ra
+388	EPUB u₄-da
+389	PDF alan-dub
+390	gaba-sa₂ ulutim₂-ma
+391	ĝeš-keše₂ HTML
+392	niĝ₂-suḫ₅-ḫa gaba-sa₂
+393	niĝ₂-kur₂ saĝ-ĝa₂
+394	niĝ₂-kur₂ til-la
+395	niĝ₂-kur₂ du₃-a-bi
+396	inim-gen₆-na
+397	ki-bi-še₃ gi₄-a
+398	dib-ba
+399	ki-gub niĝ₂-kur₂-ra
+400	nam-ulutim₂
+401	numun
+402	niĝ₂-kur₂ dalla e₃-a
+403	inim-gi₄-a en₃-tar-ra
+404	teš₂-ba
+405	šid-da mu-sar mu-sar-ra
+406	ama-sar gaba-sa₂ dalla e₃-a
+407	libir-ra gaba-sa₂-še₃ dalla e₃-ab
+408	PDF alan-dub gaba-sa₂-še₃ dalla e₃-ab
+409	ama-sar gaba-sa₂ 1 ḫe₂-a diri ḫe₂-a dalla e₃-a taka₄-ab.
+410	libir-ra ba-dul. da-bi-a keše₂-da-am₃; gaba-sa₂ la-ba-kur₂.
+411	libir-ra min₃-kam dalla ba-e₃.
+412	PDF alan-dub ba-dul. da-bi-a zag-sa₂-bi-da keše₂-da-am₃.
+413	PDF alan-dub dalla ba-e₃.
+414	igi dalla e₃-de₃-še₃ libir-ra keše₂-da-ab.
+415	igi dalla e₃-de₃-še₃ PDF alan-dub keše₂-da-ab.
+416	ama-sar gaba-sa₂ dalla e₃-a suḫ₅-ḫe-de₃ ki-kiĝ₂ gaba-sa₂ ĝal₂ taka₄-ab.
+417	taka₄-ab
+418	niĝ₂-ĝal₂-la ki-ĝar šid til-la 0-ta diri ḫe₂-am₃: {0}
+419	šu₂-ab
+420	ama-ta šu-ti-a
+421	igi-bar-ra
+422	uru₃-ab
+423	ki-bi-še₃ ĝen-na
+424	ki kiĝ₂ ulutim₂ dab₅-ba
+425	ku₄-ra-ab…
+426	{0} · {1}
+427	gen₆-na-ab
+428	[ki-sug₄ nu-ku₅-da]
+429	ki-bi-ĝar-ra gen₆-ne₂-dam suḫ₅-ḫa-ab
+430	ki ama-sar-ra {0}: {1} · {2} → {3}
+431	HTML u₄-da
+432	ĝar-ra-ab
+433	eme
+434	nu-pad₃-da
+435	sa-gid₂-da u₄-da
+436	eš₂-gar₃ du₃-a-bi
+437	e₃-ab…
+438	niĝ₂-kur₂ igi-še₃ ĝar-ra: {0}
+439	niĝ₂-dab₅
+440	murub₄-ba sa₂-ab
+441	a₂-gub₃-bu-še₃ sa₂-ab
+442	a₂-zid-da-še₃ sa₂-ab
+443	im-šu-še₃ gen₆-na-ab
+444	EPUB e₃-ab
+445	igi-bi-še₃ igi-kar₂-ra EPUB ĝal₂ taka₄-ab.
+446	mu kur₂-ra-ab
+447	kab₂-du₁₁-ga
+448	zag-sa₂
+449	im-sar šu tag-ga
+450	nam-tag
+451	en-nu-uĝ₃
+452	gam-ma
+453	niĝ₂-suḫ₅-ḫa-ta se₃-ga-ab
+454	libir-ra
+455	igi-kar₂-ra
+456	im-šu
+457	šu-tag-ga
+458	šu nu-tag-ga
+459	inim-daḫ ki-ta
+460	{0} · {1} · {2} · {3}
+461	sar-ra
+462	{0} · {1} · {2}
+463	im-šu nu-zid bar-ta taka₄-a ({0})
+464	niĝ₂-suḫ₅-ḫa
+465	niĝ₂-kur₂
+466	me-dim₂ de₆-ab
+467	ĝarza kur₂-ra CSS
+468	ĝarza kur₂-ra HTML
+469	ĝarza kur₂-ra sar-ra
+470	CSS
+471	me-dim₂
+472	nam-ulutim₂
+473	sa-ĝar-ra
+474	ulutim₂
+475	nam-gu₂-sum
+476	gu₂-ĝar-ra diri
+477	niĝ₂-dili eĝer-ra
+478	niĝ₂-dili igi-du
+479	gal-bi zag-su₃ us₂-sar-ta
+480	zag a₂-gub₃-bu
+481	dal-ba-na mu-sar-ra
+482	zag a₂-zid-da
+483	{0} {1}
+484	nu-kiĝ₂-ĝa₂
+485	kiĝ₂-ĝa₂
+486	{0} · {1}
+487	EPUB im-gid₂-da {0}
+488	en₃-tar
+489	niĝ₂-ĝal₂-la HTML dili-dili-e ki-šu-tag-bi u₃ im-šu-bi ib₂-tuku. niĝ₂-dab₅, sar-ra, se₃-ga u₃ kiĝ₂ sa-ĝar-ra-ka šag₄ im-sar-ba-ka ib₂-taka₄-taka₄. im-sar EPUB ḫi-ḫi-de₃ dar-re-de₃ ḫe₂-a a₂-aĝ₂-ĝa₂ ĝeš-keše₂ kur₂ ib₂-kiĝ₂-kiĝ₂, ki-ta nu-ĝal₂.
+490	zag-dub diri
+491	ge₆
+492	babbar
+493	mu-šid saĝ-ĝa₂
+494	eš₂-gar₃ nu-dab₅-ba
+495	daĝal-ba sa₂-ab
+496	si-sa₂-a im-šu igi-kar₂-ra-še₃ ba-gen₆: {0}.
+497	u₄ si-sa₂-a ĝal₂ ba-taka₄-a ama-sar ḫe₂-a niĝ₂-dab₅ ḫe₂-a dub-ĝar-ra ḫe₂-a ba-kur₂. šu-tag gibil-zu ba-uru₃.
+498	niĝ₂ sa₂-a-bi dub-ba dab₅-ba-ab.
+499	XHTML u₄-da
+500	kiĝ₂-ĝa₂
+501	nu-kiĝ₂-ĝa₂
+502	šu-tag nu-gen₆-na šag₄-ba nu-ĝal₂.
+503	u₄ inim ba-tag-ga-a kiĝ₂-kiĝ₂-ab
+504	inim kiĝ₂-kiĝ₂-de₃ tag-ga-ab; sar-ra šu tag-ge-de₃ F2 tag-ga-ab.
+505	tag-ga-ta
+506	eme dub-inim-ma
+507	ni₂-bi-a
+508	inim dub-inim-ma-ka kiĝ₂-kiĝ₂-ab
+509	inim šag₄ dub-inim-ma eme-bi-še₃ ku₄-ra-ka ib₂-kiĝ₂-kiĝ₂. im-sar-bi dili-bi ib₂-šid-e; u₄ “Wiktionary-a ĝal₂ taka₄-ab” ba-tag-ga-a dili-bi inim wiktionary.org-še₃ ib₂-du. inim dub-inim-ma-ka nu-ĝal₂-la nam-tag in-nu. dub-inim-ma daḫ-ḫa-zu-e eme gana₂ “eme”-ka šu ib₂-te-ĝe₂₆.
+510	inim
+511	kiĝ₂-kiĝ₂-ab
+512	inim-bur₂-ra
+513	dub-inim-ma ku₄-ra
+514	dub-inim-ma daḫ-ḫa-ab…
+515	dub-inim-ma zi-ga-ab
+516	inim-bur₂-ra “{1}”-še₃ pad₃-da: {0}.
+517	dub-inim-ma ku₄-ra eme-bi-a “{0}” nu-ĝal₂. inim-bi mu-bi-še₃ nam-tag in-nu.
+518	dub-inim-ma du₃-a-bi kiĝ₂-kiĝ₂-de₃ si la-ba-sa₂.
+519	eme-bi-še₃ dub-inim-ma la-ba-ku₄ ({0}). inim kiĝ₂-kiĝ₂-de₃ dub-inim-ma StarDict daḫ-ḫa-ab.
+520	eme nu-ĝar-ra
+521	inim sar-ra-ab, igi ĝal₂ taka₄-taka₄-še₃ gi-dub-ba šag₄ inim-ma-ka ĝar-ra-ab ḫe₂-a.
+522	{0} — {1} ({2})\n{3}
+523	sa₂-a
+524	gal-tur kur₂-ra
+525	ulutim₂ inim-ma
+526	sar kur₂-ra
+527	{0} · {1} · inim-saĝ-ĝa₂: {2}
+528	{0} — nu-ub-da-šid-e: {1}
+529	dub-inim-ma “{0}” ba-daḫ (inim-saĝ-ĝa₂: {1}).
+530	{0} mu-šid dub-inim-ma-ta ba-zi; im-sar-bi šu la-ba-tag.
+531	dub-inim-ma dab₅-ba ba-kur₂. mu-šid gibil igi du₈-ab, min₃-kam ak-ab.
+532	mu-šid dub-inim-ma nu-ub-da-uru₃-e.
+533	dub-inim-ma StarDict ku₄-ra-ab (.ifo)
+534	dub-inim-ma la-ba-daḫ: {0}
+535	Wiktionary-a ĝal₂ taka₄-ab
+536	im-gid₂-da inim-ma wiktionary.org-a šag₄ igi-niĝin-na-zu-ka ĝal₂ ib₂-taka₄-taka₄. u₄ gag-šu-bi ba-tag-ga-a dili-bi inim ib₂-du.
+537	im-gid₂-da inim-ma {0}-a igi-niĝin-na-ka ĝal₂ ba-taka₄.
+538	igi-niĝin-na {0}-še₃ ĝal₂ nu-ub-da-taka₄-taka₄; niĝ₂-na-me la-ba-du.
+539	inim da sar-ra-ka kiĝ₂-kiĝ₂-ab
+540	dadag-ga
+541	inim kiĝ₂-kiĝ₂-ab
+542	niĝ₂-ĝar-ra dub-inim-ma
+543	inim-daḫ daḫ-ḫa-ab
+544	{0} · {1}
+545	dub-inim-ma ku₄-ra dili-bi ib₂-šid-e. u₄ Wiktionary ĝal₂ ba-taka₄-a dili-bi inim ib₂-du.
+546	dub-inim-ma
+547	zag-šu₄ XHTML-bi uru₃-e-de₃ sa-ĝar-ra-bi šag₄-dub-ba šu tag-ga-ab.
+548	sa-ĝar-ra dab₅-ba i₃-ne-eš₂ nu-ĝal₂.
+549	ki-bi-ĝar-ra ki-sur-ra im-sar XHTML-ka nu-ub-da-bala-e. im-sar dili-dili ni₂-ba ki-bi ĝar-ra-ab.
+550	im-gid₂-da EPUB {0}
+551	 · #{0}
+552	igi-bi-še₃ igi-kar₂-ra EPUB šu-tag-ga ĝal₂ taka₄-ab.
+553	saĝ-til ki-bi-ĝar-ra {0}-a teš₂-bi-še₃ ib₂-šu₂ nu-zid ḫe₂-a
+554	saĝ-til sar-ra dalla e₃-a {0}-a teš₂-bi-še₃ ib₂-šu₂
+555	ki-bi-ĝar-ra-a mu-pad₃-da niĝ₂ Regex-e in-dab₅-ba BookProof-e nu-ub-zu. ki-bi-ĝar-ra ni₂-ba $1, ${{name}}, $&, $$ u₃ eme-si-sa₂-bi-gin₇ nu-me-a sar-ra-ab.
+556	kiĝ₂-kiĝ₂ sar-ra dalla e₃-a
+557	ki-bi-ĝar-ra gu₂-sum Unicode nu-ub-da-dar-re. ĝeš-ḫur inim-ma si sa₂-ab, gu₂-sum til-la ḫe₂-sa₂.
+558	ki-bi-ĝar-ra šag₄ igi-kar₂-ra šu-tag-ga dili-bi-še₃ i₃-ĝal₂.
+559	igi-bi-še₃ niĝ₂-pad₃-da igi-kar₂-ra dab₅-ba-ab.
+560	saĝ-til sar-ra dalla e₃-a ki-bi zid-de₃-eš₂ nu-zu-am₃. “pad₃-da-ab” min₃-kam kiĝ₂ ak-ab.
+561	igi-kar₂-ra ba-kur₂. ki-bi-ĝar-ra min₃-kam igi bar-ra-ab.
+562	ama-sar ba-kur₂. niĝ₂-na-me ki-bi la-ba-ĝar; min₃-kam igi bar-ra-ab: {0}
+563	eĝer kiĝ₂-kiĝ₂-ka ama-sar ba-kur₂. “pad₃-da-ab” min₃-kam kiĝ₂ ak-ab: {0}
+564	niĝ₂-sa₂ dalla e₃-a-bi-a ĝiskim kud-da ni₂-bi-a dim₂-ma ḫe₂-a, zag sar-ra nu-til-la nu-zu-a ḫe₂-a i₃-ĝal₂. sar-ra til-la šag₄ im-sar dili-a-ka dab₅-ba-ab, min₃-kam ak-ab.
+565	ama-sar kiĝ₂-ĝa₂. 
+566	{0} · {1} · {2} · {3}
+567	mu-sar an-ki-še₃ ĝiskim-ĝiskim-ma-e šag₄ tab-ba nu-tuku ib₂-zu-zu. mu-sar dal-la ĝiskim-ĝiskim-ma-e ki-sug₄ sar-ra sa₂-e-de₃ daḫ-ḫa ib₂-zu-zu.
+568	alan eš₂-gar₃-ra
+569	mu-pad₃-da alan {0} šag₄-dub-ba igi du₈-ab.
+570	im-gid₂-da-bi-a sar-ra nu-ĝal₂ alan nu-ĝal₂, a-ge₆ ki-gub nu-tuku.
+571	a-ge₆ ugu im-gid₂-da-ka
+572	{0} dalla nu-ub-da-e₃-de₃.
+573	šag₄-bi igi du₈-de₃ me-dim₂ <{0}> šag₄-dub-ba ĝal₂ taka₄-ab.
+574	sar-ra sa-ĝar-ra
+575	saĝ-til nam-ulutim₂ šu-ta: {0}
+576	gi-diš-ninda igi-du₈ dub-ba, pixel CSS-ta
+577	im-šu nu-gen₆-na. 
+578	ki sar-re-de₃ šag₄-ge-ka tag-ga-ab, sar-ra dab₅-ba šu tag-ge-de₃ F2 tag-ga-ab ḫe₂-a.
+579	alan-bi dab₅-ba-ab, eĝer-bi-ta ama-sar-bi u₃ inim-bi kur₂-re-de₃ “alan ĝar-ra-ab, šu tag-ga-ab” kiĝ₂ ak-ab.
+580	{0} · dugud {1} · daĝal {2} · {3} · ulutim₂ gu₂-sum-ma {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	gam-gam
+583	gub-ba
+584	{0} × {1} pixel
+585	im-šu nu-zid nu-gen₆-na. 
+586	numun niĝ₂-ĝal₂-la-bi-še₃ igi-bar-ra nu-ĝal₂.
+587	šag₄-dub-ba ĝal₂ taka₄-ab
+588	sar-ra dab₅-ba-ab, gaba-ri ak-ab. ama-sar-bi nu-ub-da-kur₂-re.
+589	daĝal us₂-sar ama-sar {0} u₃ {1} kur₂-ra-ab
+590	daĝal ab-tur šag₄-dub u₃ igi-dub kur₂-ra-ab
+591	gal-bi igi-du₈ min₃ dub-ba kur₂-ra-ab
+592	gal-bi kur₂-re-de₃ gid₂-da-ab, gag ti a₂-gub₃-bu/a₂-zid-da tag-ga-ab ḫe₂-a. Home ḫe₂-a min₃-še₃ tag-ga ḫe₂-a ab-tur ib₂-sa₂-e.
+593	gal-bi kur₂-re-de₃ gid₂-da-ab, gag ti an-ta/ki-ta tag-ga-ab ḫe₂-a. Home ḫe₂-a min₃-še₃ tag-ga ḫe₂-a ab-tur ib₂-sa₂-e.
+594	gal-bi kur₂-re-de₃ gid₂-da-ab, gag ti a₂-gub₃-bu/a₂-zid-da tag-ga-ab ḫe₂-a. Home ḫe₂-a min₃-še₃ tag-ga ḫe₂-a us₂-sar ama-sar du₃-a-bi ib₂-sa₂-e.
+595	{0} · {1}
+596	igi-bar-ra nu-ĝal₂: byte-bi šu-gu₂-sum šid-da in-nu.
+597	igi-bar-ra nu-ĝal₂: byte-bi alan šid-da in-nu.
+598	šu-tag im-šu igi-kar₂-ra ib₂-kur₂-re. “gen₆-na-ab”, “uru₃-ab”, “e₃-ab” ama-sar libir-ra-še₃ u₄-na-me nu-ub-sar-re.
+599	im-šu nu-zid
+600	ama-sar nu-zid
