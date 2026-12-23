@@ -56,7 +56,7 @@ public sealed record RibbonField( RibbonFieldKind Kind ) : RibbonItem;
 
 public enum RibbonFieldKind
 {
-    ReadingGallery, ReadingFont, ReadingScale, ReadingLeading, ReadingWidth, ReadingColumns,
+    ReadingContents, ReadingGallery, ReadingFont, ReadingScale, ReadingLeading, ReadingWidth, ReadingColumns,
     AnnotationColors, AnnotationMarginSide, AnnotationMarginWidth,
     InkColors, InkWidth,
     ComparisonOptions, ChangePosition
