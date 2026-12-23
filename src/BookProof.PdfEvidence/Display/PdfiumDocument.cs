@@ -93,7 +93,7 @@ public sealed partial class PdfiumDocument : IDisposable
         }
     }
 
-    internal static void Locked( Action call )
+    private static void Locked( Action call )
     {
         lock ( PdfiumLock )
         {

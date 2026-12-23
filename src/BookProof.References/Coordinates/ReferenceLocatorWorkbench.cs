@@ -32,8 +32,6 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
 
     public ImmutableArray<ReferenceScheme> Schemes => library.Schemes;
 
-    public bool HasSelection => selection is not null;
-
     public bool ShowStatus { get; set; }
 
     public bool ShowInline { get; set; }

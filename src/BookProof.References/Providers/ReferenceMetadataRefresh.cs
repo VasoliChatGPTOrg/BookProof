@@ -40,7 +40,7 @@ public sealed class ReferenceMetadataRefresh
     }
 
     /// <summary>The project library the records were read for; applying is refused once the project holds another.</summary>
-    public CitationLibrary Library { get; }
+    private CitationLibrary Library { get; }
 
     /// <summary>The selected records in library order with their comparison.</summary>
     public ImmutableArray<ReferenceMetadataChange> Changes { get; }

@@ -51,7 +51,7 @@ public sealed class ReferenceMap
     public ReferenceScheme Scheme { get; }
 
     /// <summary>The text whose coordinates the map places.</summary>
-    public BookSide Side { get; }
+    private BookSide Side { get; }
 
     /// <summary>The placed coordinates ordered by their start, ties in library order.</summary>
     public ImmutableArray<ReferenceExtent> Extents { get; }

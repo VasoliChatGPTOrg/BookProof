@@ -6,7 +6,7 @@ namespace Vipl.BookProof.References;
 /// </summary>
 public sealed record CitationScope( ImmutableArray<CslItemData> Items, ImmutableArray<CitationOccurrence> Occurrences, int Unresolved )
 {
-    internal ImmutableArray<string> UncitedItemIds { get; init; } = [];
+    internal ImmutableArray<string> UncitedItemIds { get; private init; } = [];
 
     /// <summary>The citations in reading order, plus the records selected for the bibliography in the project settings.</summary>
     public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default ) =>

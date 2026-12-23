@@ -137,6 +137,9 @@ public sealed partial class ReferenceSuite
         var definitions = LocatorDefinitions();
         var captured = ReferenceBookMarkers.Capture( definitions, book, BookSide.Revision, MeinerPages.Id, TestContext.Current.CancellationToken );
         var page = Assert.Single( captured.Pages );
+        // #675, #686. Keep the source page identity alongside the new coordinate.
+        Assert.Equal( "p93", page.Page.ElementId );
+        Assert.Equal( "93", page.Page.Label );
         var coordinate = Assert.Single( captured.Library.Coordinates );
         Assert.True( page is { Outcome: ScanMarkerOutcome.Added, Placement: ReferenceCaretStatus.Placed } && page.Coordinate == coordinate.Id, "The page marker was not added at a place" );
         Assert.Equal( new CitationAnchor( LocatorChapterTwo, "d", "Vierter Absatz der zweiten Auflage" ), coordinate.Anchor );

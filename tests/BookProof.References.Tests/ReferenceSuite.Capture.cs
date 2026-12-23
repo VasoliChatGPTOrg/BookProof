@@ -101,6 +101,8 @@ public sealed partial class ReferenceSuite
         var scan = ScanIdentity( CaptureScanBytes );
         var markers = ScanMarkerReader.Read( KantScan, KantA, ct: TestContext.Current.CancellationToken ).Markers.AddRange( ScanMarkerReader.Read( KantScan, KantB, ct: TestContext.Current.CancellationToken ).Markers );
         var imported = ReferenceCapture.Import( CaptureDefinitions(), revision, markers, scan, "kant-kdrv-meiner", ct: TestContext.Current.CancellationToken );
+        // #675, #607. Import outcomes retain their original evidence in scan order.
+        Assert.Equal( markers, imported.Markers.Select( result => result.Marker ) );
         imported.Library.Validate();
         Assert.True( imported.Markers.Select( marker => ( marker.Outcome, marker.Placement ) ).SequenceEqual( [ ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
             ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),

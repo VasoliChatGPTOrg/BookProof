@@ -33,7 +33,7 @@ reported 106 findings at d86f532b5. Counts below describe that report.
 | --- | --- |
 | Codex | [Print (9), PrintSetup (8)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013551604). Fable retains the separate print feature work. |
 | Codex | [PrintModel (36)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013373711), including the cover and setting-mapping assertions in Print.Tests. |
-| Opus | References (19), PdfEvidence (1). Check public provider and native consumers before narrowing access. |
+| Codex | [References (19), PdfEvidence (1)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013614480). Opus retains #521. |
 | Codex | Changes for the other 33 are on main through 46edd41c5. Verify them in the next whole-source review and coordinate #675 integration. |
 
 Work on separate scopes can proceed concurrently. Check the current build before pushing.
