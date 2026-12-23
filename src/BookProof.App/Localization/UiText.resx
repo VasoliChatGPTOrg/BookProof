@@ -201,6 +201,9 @@
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
   </data>
+  <data name="SaveFileTitle" xml:space="preserve">
+    <value>Save as</value>
+  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Save project, then close</value>
   </data>
@@ -314,6 +317,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WorkOpening" xml:space="preserve">
     <value>Opening…</value>
+  </data>
+  <data name="RefreshCanceled" xml:space="preserve">
+    <value>Canceled · the workspace has no new results until the next refresh</value>
   </data>
   <data name="WorkRefreshing" xml:space="preserve">
     <value>Comparing and laying out…</value>

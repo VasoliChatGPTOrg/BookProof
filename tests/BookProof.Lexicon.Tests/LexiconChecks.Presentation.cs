@@ -61,7 +61,7 @@ public sealed partial class LexiconChecks
             <p>co<script>if (a < b) log(a)</script>op<STYLE>body {}</STYLE>erate</p>
             """;
         var start = markup.IndexOf( "co<script>", StringComparison.Ordinal );
-        Assert.True( LexicalLookup.LocateInMarkup( markup, markup.Length, 0 ) == ( "cooperate", start ) );
+        Assert.True( LocateInMarkup( markup, markup.Length, 0 ) == ( "cooperate", start ) );
         foreach ( var hidden in new[]
         {
             "hidden",
@@ -75,14 +75,14 @@ public sealed partial class LexiconChecks
         )
         {
             var offset = markup.IndexOf( hidden, StringComparison.Ordinal );
-            Assert.True( offset >= 0 && LexicalLookup.LocateInMarkup( markup, offset, offset ) is null );
-            Assert.True( LexicalLookup.LocateInMarkup( markup, offset, offset + hidden.Length ) is null );
+            Assert.True( offset >= 0 && LocateInMarkup( markup, offset, offset ) is null );
+            Assert.True( LocateInMarkup( markup, offset, offset + hidden.Length ) is null );
         }
 
         const string after = "<script src='file.js'/><style/><p>&#114;eč</p>";
-        Assert.True( LexicalLookup.LocateInMarkup( after, 0, after.Length ) == ( "reč", after.IndexOf( '&' ) ) );
+        Assert.True( LocateInMarkup( after, 0, after.Length ) == ( "reč", after.IndexOf( '&' ) ) );
         const string draft = "<script>private</scripted>still hidden";
-        Assert.True( LexicalLookup.LocateInMarkup( draft, 0, draft.Length ) is null );
+        Assert.True( LocateInMarkup( draft, 0, draft.Length ) is null );
         LexicalDictionaryInfo info = new( "Test", "en", 1, "", "", "example.ifo" );
         LexicalEntry entry = new( "word", [ new( LexicalTextKind.Html, markup ) ] );
         var row = DictionaryLookupText.Row( new LexicalMatch( info, entry, LexicalMatchKind.Exact ) );

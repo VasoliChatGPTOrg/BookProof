@@ -14,18 +14,7 @@ public sealed partial class ShellSuite
     public void FollowsMonitors()
     {
         var locked = false;
-        TabItem tab = new()
-        {
-            Content = new Border()
-        };
-        TabControl left = new()
-        {
-            Items = { tab }
-        };
-        TestDockLayout layout = new( left, ( FindPane, "Find", tab, DockRegion.Left ) )
-        {
-            CanModifyLayout = () => !locked
-        };
+        var layout = FindLayout( () => !locked );
         layout.Float( FindPane );
         var placed = Assert.IsType<TestFloatingTool>( layout.FloatingWindow( FindPane ) ).Placed;
         placed.Clear();
@@ -39,6 +28,44 @@ public sealed partial class ShellSuite
         locked = false;
         Assert.True( layout.FollowMonitors( () => [ small ] ) );
         Assert.Equal( [ wide, small ], placed );
+    }
+
+    // #63. The palette or menu that asks for a floating window closes at the same time and returns the keyboard to the workspace. The
+    // window that the reader floats is the active one nevertheless. A saved layout opens its windows and leaves the keyboard where it is.
+    [ AvaloniaFact ]
+    public void ActivatesFloatedWindow()
+    {
+        var layout = FindLayout();
+        layout.Float( FindPane );
+        Assert.Equal( 1, Activations( layout ) );
+        layout.Float( FindPane );
+        Assert.Equal( 2, Activations( layout ) );
+        var saved = layout.CaptureProjectState();
+
+        var restored = FindLayout();
+        restored.RestoreProjectState( saved );
+        Assert.True( restored.IsFloating( FindPane ) );
+        Assert.Equal( 0, Activations( restored ) );
+        return;
+
+        static int Activations( TestDockLayout dock ) => Assert.IsType<TestFloatingTool>( dock.FloatingWindow( FindPane ) ).Activations;
+    }
+
+    /// <summary>A layout with one panel in its left region, which may change while <paramref name="unlocked"/> says so.</summary>
+    private static TestDockLayout FindLayout( Func<bool>? unlocked = null )
+    {
+        TabItem tab = new()
+        {
+            Content = new Border()
+        };
+        TabControl left = new()
+        {
+            Items = { tab }
+        };
+        return new( left, ( FindPane, "Find", tab, DockRegion.Left ) )
+        {
+            CanModifyLayout = unlocked
+        };
     }
 
     private sealed class TestDockLayout( TabControl left, params ( string Id, string Title, TabItem Tab, DockRegion Region )[] panes )
@@ -55,9 +82,15 @@ public sealed partial class ShellSuite
         /// <summary>The first monitor of each placement.</summary>
         internal List<MonitorWorkArea?> Placed { get; } = [];
 
+        internal int Activations { get; private set; }
+
         public event EventHandler? Activated;
 
-        public void Activate() => Activated?.Invoke( this, EventArgs.Empty );
+        public void Activate()
+        {
+            Activations ++;
+            Activated?.Invoke( this, EventArgs.Empty );
+        }
 
         public void ShowTool()
         {

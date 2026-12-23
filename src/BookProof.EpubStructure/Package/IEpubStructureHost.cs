@@ -31,8 +31,6 @@ public interface IEpubStructureHost<TOwner> : IContentEditHost
 
     void Report( Exception failure, string operation, string context );
 
-    void FollowUp( string command );
-
     Task OpenAsync( DocumentLocation location );
 
     Task RefreshAfterStructureChangeAsync();

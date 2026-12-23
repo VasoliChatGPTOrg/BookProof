@@ -50,7 +50,6 @@ public sealed partial class TextProjection
                 Blocks = _blocks.AsReadOnly(),
                 Pages = _pages.AsReadOnly(),
                 Tokens = Tokenize( raw, options, cancellationToken ).AsReadOnly(),
-                ReferencePages = new ReadOnlyDictionary<string, PageMarker?>( _referencePages ),
                 ReferencePositions = new ReadOnlyDictionary<string, int>( _referencePositions ),
                 MainTextLength = mainTextLength
             };

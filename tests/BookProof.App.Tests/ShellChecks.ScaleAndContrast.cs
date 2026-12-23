@@ -1,6 +1,7 @@
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -24,6 +25,74 @@ public sealed partial class ShellChecks
     private static readonly double[] IconSizes = [ 16, 20, 24 ];
 
     private static readonly double[] RenderScales = [ 1, 1.5, 2 ];
+
+    // #63 ("Exercise core workflows with keyboard, scaling"): a laptop at 150 % offers 1280 × 672 units to a window that asks for 1480 × 960
+    // and for at least 680, so its status bar would stand behind the taskbar. The window that takes over in another language keeps the limits.
+    [ AvaloniaFact( DisplayName = "The main window stays whole on a screen smaller than the size it asks for, also after a change of the interface language" ) ]
+    public void MainWindowStaysOnScreen() => WithInterfaceLanguageRestored( () =>
+    {
+        var roomy = Track( new StudioWindow( ScriptedRuntime(), "edit" ) );
+        var asked = ( roomy.Width, roomy.Height, roomy.MinWidth, roomy.MinHeight );
+        App.PlaceMainWindow( roomy );
+        roomy.Show();
+        Assert.Equal( asked, ( roomy.Width, roomy.Height, roomy.MinWidth, roomy.MinHeight ) );
+
+        var studio = Track( new StudioWindow( ScriptedRuntime(), "edit" ) );
+        var area = studio.Screens.Primary!.WorkingArea;
+        studio.Width = area.Width + 200;
+        studio.Height = area.Height + 200;
+        studio.MinHeight = area.Height + 100;
+        App.PlaceMainWindow( studio ).Show();
+        Pump( studio.WhenIdleAsync() );
+        AssertWhole( studio );
+        var successor = HandOver( studio, "interface-language-serbian" );
+        AssertWhole( successor );
+        successor.CloseTestSession();
+        return;
+
+        void AssertWhole( StudioWindow window ) => Assert.True( window.MinHeight <= area.Height
+            && new PixelRect( window.Position, PixelSize.FromSize( window.ClientSize, window.RenderScaling ) ) == area,
+            $"The window stands at {window.Position} with {window.ClientSize} and at least {window.MinHeight}, and the screen has {area}" );
+    } );
+
+    // #63 ("Exercise core workflows with keyboard, scaling"): the style editor asks for a height of 740 and a laptop has 728 or, enlarged, 672
+    // units, so the buttons at its lower edge would stand behind the taskbar.
+    [ AvaloniaFact( DisplayName = "A dialog taller than its screen keeps its buttons on the screen, and one with much content too" ) ]
+    public void DialogsStayOnScreen()
+    {
+        var studio = StartupDemo();
+        var area = studio.Screens.Primary!.WorkingArea;
+        var resources = Application.Current!.Resources;
+        const string height = "Studio.Layout.StyleEditorDialog.Height";
+        const string smallest = "Studio.Layout.StyleEditorDialog.MinHeight";
+        try
+        {
+            resources[ height ] = area.Height + 200d;
+            resources[ smallest ] = area.Height + 100d;
+            AssertWhole( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
+        }
+        finally
+        {
+            resources.Remove( height );
+            resources.Remove( smallest );
+        }
+        AssertWhole( new RecoveryDialog( [ .. Enumerable.Range( 0, area.Height / 8 )
+            .Select( hour => new RecoveryVersion( "", DateTimeOffset.UnixEpoch.AddHours( hour ), null, "revision.epub", 2, 1 ) ) ] ) );
+        return;
+
+        void AssertWhole( DialogView view )
+        {
+            var shown = DialogViewWindow.ShowAsync<object?>( studio, view );
+            Dispatcher.UIThread.RunJobs();
+            var dialog = studio.OwnedWindows.OfType<DialogViewWindow>().Single();
+            var ( _, buttons ) = ShellActions( dialog );
+            Assert.All( buttons,
+                button => Assert.True( area.Contains( button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) ) ),
+                    $"{view.Title}: {button.Content} ends at {button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) )} on a screen with {area}" ) );
+            dialog.Close();
+            Pump( shown );
+        }
+    }
 
     [ AvaloniaFact( DisplayName = "OS high contrast selects high-contrast Studio tokens for System, Light and Dark, keeps 7:1 text and leaves book bytes unchanged" ) ]
     public void OSHighContrastSelectsHighContrastStudioTokens()

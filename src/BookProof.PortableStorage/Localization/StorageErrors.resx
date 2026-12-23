@@ -9,4 +9,7 @@
   <data name="CannotResolveTheExportPath" xml:space="preserve">
     <value>Cannot resolve the export path: {0}</value>
   </data>
+  <data name="ArchiveEntryLengthDiffers" xml:space="preserve">
+    <value>The file is damaged: {0} is not as long as the archive states.</value>
+  </data>
 </root>

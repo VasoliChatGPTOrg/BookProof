@@ -20,7 +20,12 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
         Classes.AddRange( view.Classes );
         view.FailureReport = ReportEventFailure;
         view.CloseRequested += Close;
-        Opened += ( _, _ ) => view.ReportOpened();
+        Opened += ( _, _ ) =>
+        {
+            // A dialog of the system or a palette that closes at the same moment can keep the window manager from giving this one the keyboard (#63).
+            Activate();
+            view.ReportOpened();
+        };
         KeyDown += ( _, e ) => view.HandleKeyDown( e );
         Content = view;
     }
@@ -29,7 +34,8 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
     internal static async Task<T> ShowAsync<T>( Window owner, DialogView view )
     {
         using DialogViewWindow dialog = new( view );
-        return await dialog.ShowDialog<T>( owner );
+        App.KeepOnScreen( dialog, owner );
+        return await App.AskAsync( owner, _ => dialog.ShowDialog<T>( owner ) );
     }
 
     public void Dispose() => _view.Dispose();

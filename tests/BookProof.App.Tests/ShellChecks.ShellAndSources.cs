@@ -97,6 +97,29 @@ public sealed partial class ShellChecks
             "Crash reports were not placed beside the macOS bundle or beside the executable elsewhere" );
     }
 
+    // Issues #63 (QUALITY-09) and #52 (SAVE-09). A new Linux account has no ~/.local/share. .NET named no folder for it, so preferences and
+    // recovery versions went to the folder in which the program was started, and the next start from another one did not offer them.
+    [ AvaloniaFact( DisplayName = "The files of the user have a folder of their own also on an account that does not have it yet" ) ]
+    public void UserFilesHaveFolderOnNewAccount()
+    {
+        const string variable = "XDG_DATA_HOME";
+        var before = Environment.GetEnvironmentVariable( variable );
+        var missing = Path.Combine( TempDirectory, "new-account" );
+        try
+        {
+            Environment.SetEnvironmentVariable( variable, missing );
+            Assert.True( Path.IsPathFullyQualified( UserData.Folder ), $"The folder of the user is '{UserData.Folder}'" );
+            if ( OperatingSystem.IsLinux() )
+            {
+                Assert.Equal( missing, UserData.Folder );
+            }
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable( variable, before );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Application assembly no longer contains the legacy GUI" ) ]
     public void ApplicationAssemblyNoLongerContainsLegacyGui()
     {

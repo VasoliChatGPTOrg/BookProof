@@ -61,7 +61,8 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
         new ComboBox
         {
             ItemsSource = options,
-            SelectedItem = options.FirstOrDefault( option => EqualityComparer<T>.Default.Equals( option.Value, current ) ) ?? options[ 0 ],
+            SelectedItem = options.FirstOrDefault( option => EqualityComparer<T>.Default.Equals( option.Value, current ) ) ?? options.FirstOrDefault(),
+            IsEnabled = options.Length > 0,
             HorizontalAlignment = HorizontalAlignment.Stretch
         },
         label );

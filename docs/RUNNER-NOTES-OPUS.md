@@ -17,7 +17,8 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
   - An issue closes on a passing GitHub job that contains its commits. Since 2026-12-22 the owner also accepts a request
     to close an issue on local evidence. The evidence is written on the issue first, with the commit that was tested.
 - **Desktop tooling.** `native-desktop` and `avalonia-devtools` are unavailable in the cloud container. The GUI
-  evidence is the headless suite and the captures.
+  evidence is the headless suite and the captures. For real windows, `scripts/native-desktop.cjs` runs in a virtual
+  X11 screen (Xvfb with a window manager, `xdotool`, `wmctrl`). These packages are not part of the environment.
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
@@ -40,6 +41,25 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 All handover entries through the recorded 9 December snapshot have been transferred into their tracked GitHub issues. Verbatim archives: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641) (through 8 December) and [#685](https://github.com/VasoliChatGPTOrg/BookProof/issues/685) (9 December). Owner accepted the closure list; 28 delivered issues were closed, and residual acceptance is tracked in #686–#691 and existing open issues. Original snapshots remain in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+## 2026-12-23 — the program on a real desktop, and long books (#63)
+
+- **Method.** The program ran in a real window system on Linux (Xvfb with Openbox, later with Metacity), driven by keyboard and mouse, at 100, 150 and
+  200 %, with books of up to 840,000 words. Every command that is offered was run in five states, and every button of 12 workspaces was pressed.
+- **Long books.** A long text beside one that shares only common words was compared without an end (`ExactDiffMaximumEdits`). Cancel left the previous book on
+  the screen. The Inspector rebuilt hidden tabs with every key (`ShownContent`). A letter now shows after 0.1 to 0.2 s in most cases, before 0.45 to 0.6 s.
+- **Windows and dialogs.** `App.KeepOnScreen` limits the main window and every dialog to the work area. Six dialogs had no size of their own.
+- **Files of the user.** .NET names no folder for them when it does not exist yet, as on a new Linux account. Recovery versions then went to the folder in
+  which the program was started. `UserData.Folder` is the one owner of that path.
+- **Keyboard.** `App.AskAsync` gives the keyboard back to the floating window that had it. `AttachFloatingKeys` gives the window of a document the shortcuts.
+  `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
+- **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
+  opens at another control.
+- **Permanent checks.** `EveryOfferedCommandRuns` runs all offered commands. `scripts/native-desktop.cjs` drives the desktop program: 19 of 19 with Openbox
+  at 100 and 200 %, 18 of 19 with Metacity (a limit of Avalonia's GTK dialog, see [PLATFORMS](PLATFORMS.md)).
+- **Limits.** The Windows and macOS parts of the script have run only against stand-ins for the functions of these systems (the real `native-desktop.ps1` under
+  PowerShell 7.5, and the JavaScript for System Events in Node). Codex adds them to `build.yml`. No signed bundle was available for the place of the crash
+  reports on macOS.
 
 ## 2026-12-23 — agent tooling and shared controls audited (#399)
 

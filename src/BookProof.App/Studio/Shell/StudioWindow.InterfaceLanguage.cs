@@ -43,6 +43,8 @@ public sealed partial class StudioWindow
         {
             WindowStartupLocation = WindowStartupLocation.Manual,
             Position = Position,
+            MinWidth = MinWidth,
+            MinHeight = MinHeight,
             Width = Width,
             Height = Height,
             WindowState = WindowState
