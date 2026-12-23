@@ -8,7 +8,7 @@ namespace Vipl.BookProof.ModuleBuild;
 
 internal sealed record SymbolFingerprint( string Id, string Accessibility, string Contract, string Implementation, string[] Dependencies );
 
-internal sealed record SymbolIndex( string Context, SymbolFingerprint[] Symbols, string[] Fallback )
+internal sealed record SymbolIndex( string Context, SymbolFingerprint[] Symbols, string[] Fallback, string[] Identifiers )
 {
     internal static string Hash( string value ) => Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( value ) ) );
 
@@ -19,12 +19,22 @@ internal sealed record SymbolIndex( string Context, SymbolFingerprint[] Symbols,
         foreach ( var tree in compilation.SyntaxTrees )
         {
             var model = compilation.GetSemanticModel( tree );
-            Visit( tree.GetRoot(), model, null, declarations, uncertain );
+            var root = tree.GetRoot();
+            if ( root.ContainsDirectives && root.DescendantTrivia().Any( trivia => trivia.IsKind( SyntaxKind.IfDirectiveTrivia ) ) )
+            {
+                uncertain.Add( "conditional compilation" );
+            }
+            Visit( root, model, null, declarations, uncertain );
         }
         return new SymbolIndex( context,
             [ .. declarations.OrderBy( pair => pair.Key, StringComparer.Ordinal )
             .Select( pair => pair.Value.Fingerprint( pair.Key ) ) ],
-            [ .. uncertain ] );
+            [ .. uncertain ],
+            [ .. compilation.SyntaxTrees
+                .SelectMany( tree => tree.GetRoot().DescendantTokens() )
+                .Where( token => token.IsKind( SyntaxKind.IdentifierToken ) )
+                .Select( token => token.ValueText )
+                .Distinct( StringComparer.Ordinal ).Order( StringComparer.Ordinal ) ] );
     }
 
     // A dependency belongs to the innermost declaration. Avoid attributing every method body to the containing type.

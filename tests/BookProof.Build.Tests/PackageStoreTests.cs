@@ -45,6 +45,33 @@ public sealed class PackageStoreTests : IDisposable
     }
 
     public void Dispose() => _root.Delete( true );
+    // #703. A changed package lock keeps the DLL bytes and source, but cannot reuse an old test receipt.
+    [ Fact ]
+    public void BindUpdatesOnlyPackageMetadata()
+    {
+        PackagePair();
+        var source = Path.Combine( Directory.CreateDirectory( Path.Combine( _root.FullName, ".bookproof", "semantic-cache" ) ).FullName, "binary.nupkg" );
+        File.Copy( Path.Combine( Cache, _consumer.FileName ), source );
+        var current = _consumer with
+        {
+            Version = "1.0.0-ci.h5678",
+            ResolvedDependencies = new Dictionary<string, string>
+            {
+                [ _producer.Id ] = "1.0.0-ci.h9999"
+            }
+        };
+        var feed = Directory.CreateDirectory( Path.Combine( Work, "feed" ) ).FullName;
+        Assert.Throws<InvalidDataException>( () => _store.Bind( current, Commit, "wrong" ) );
+        _store.Bind( current, Commit, PackageVerifier.Hash( source ) );
+        var path = Path.Combine( feed, current.FileName );
+        Assert.False( File.Exists( path + ".json" ) );
+        new PackageVerifier( _root.FullName ).Verify( path, current, Commit );
+        using var archive = ZipFile.OpenRead( path );
+        using var binary = archive.GetEntry( current.Assets.Single() )!.Open();
+        Assert.Equal( 1, binary.ReadByte() );
+        Assert.Equal( - 1, binary.ReadByte() );
+    }
+
 
     // #663. Build metadata applies to the producer alone even if the solution references an external fork.
     [ Fact ]

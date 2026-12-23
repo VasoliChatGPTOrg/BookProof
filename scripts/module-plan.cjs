@@ -114,7 +114,9 @@ function plan(registry, files) {
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
     const localInputs = {module: entry, files: select([...shared, ...production])};
     const binary = digest({...localInputs, dependencies: resolved});
-    const item = {...entry, fingerprint, binary, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
+    const configuration = digest({module: entry, files: Object.fromEntries(Object.entries(localInputs.files)
+      .filter(([path]) => !path.startsWith(posix.dirname(entry.project) + '/') || !path.endsWith('.cs')))});
+    const item = {...entry, fingerprint, binary, configuration, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};
     result.set(key, item);
     visiting.delete(key);

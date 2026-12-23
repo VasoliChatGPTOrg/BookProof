@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {tmpdir} = require('node:os');
-const {affected, impact, keys, prefix, trusted} = require('../../../scripts/semantic-impact.cjs');
+const {affected, compatible, impact, keys, prefix, trusted} = require('../../../scripts/semantic-impact.cjs');
 const {digest, plan} = require('../../../scripts/module-plan.cjs');
 
 const consumer = {id: 'BookProof.Module.Consumer', project: 'src/Consumer/Consumer.csproj',
@@ -216,4 +216,73 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   await review(api, async () => ({ok: false, status: 403}), root);
   assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
   assert.deepEqual(result().prepared, [consumer.id]);
+});
+
+// #703. An independent class in the producer is first mentioned five edges later.
+// All consumers see the transitive producer, including the four unchanged intermediaries.
+test('only the fifth consumer binds the added class', () => {
+  const configuration = digest('SDK');
+  const base = {configuration, namespaces: {'A.cs': 'Existing'}, files: {'A.cs': digest('class A {}')}, classes: {'A.cs': 'A'}};
+  const added = {configuration, namespaces: {...base.namespaces, 'New.cs': 'Existing'}, files: {...base.files, 'New.cs': digest('class New {}')},
+    classes: {...base.classes, 'New.cs': 'New'}};
+  const producer = surface => ({assembly: 'Producer.dll', contract: digest(surface), surface});
+  const before = {Producer: producer(base)}, after = {Producer: producer(added)};
+  for (let level = 1; level <= 5; level++) {
+    assert.equal(compatible(before, after, level === 5 ? ['New'] : ['A']), level < 5);
+    before[level] = after[level] = {assembly: level + '.dll', contract: digest(level)};
+  }
+  for (const unsafe of [{...added, namespaces: {'New.cs': 'Shadow'}},
+    {...added, configuration: digest('new SDK')}, {...added, classes: {}},
+    {...added, files: {...added.files, 'A.cs': digest('changed contract')}}]) {
+    assert.ok(!compatible(before, {...after, Producer: producer(unsafe)}, []));
+  }
+  assert.ok(!compatible(after, before, []));
+  assert.ok(!compatible(before, {}, []));
+});
+
+// #703. Exercise the real cache path before loading Roslyn. A changed upstream archive with equal
+// contracts may supply the old DLL, never the old runtime test receipt or an unchecked archive.
+test('binary reuse requires current tool policy, verified bytes and a matching upstream surface', t => {
+  const {env, cache, output} = fixture(t);
+  const root = join(cache, '../../..');
+  const folder = join(root, '.bookproof');
+  for (const name of ['module-upstream', 'modules']) mkdirSync(join(folder, name), {recursive: true});
+  const sha = data => createHash('sha256').update(data).digest('hex');
+  const source = join(root, 'resharper');
+  const image = 'pinned';
+  const upstream = (shared, bytes, contract) => {
+    const file = join(folder, 'module-upstream', shared.id + '.' + shared.version + '.nupkg');
+    writeFileSync(file, bytes);
+    writeFileSync(file + '.json', JSON.stringify({sha256: sha(bytes),
+      reference: {assembly: 'Shared.dll', implementation: sha(bytes), contract}}));
+  };
+  const previous = modules(), next = modules('src/Shared/S.cs');
+  function prepare(entries) {
+    return impact(root, entries[1], env, join(root, 'jb'), () => {}, entries);
+  }
+  upstream(previous[0], 'first', digest('api'));
+  const archive = join(folder, 'module-cache', consumer.id + '.' + previous[1].version + '.nupkg');
+  writeFileSync(archive, 'binary');
+  writeFileSync(archive + '.json', JSON.stringify({reference: {assembly: 'Consumer.dll',
+    contract: digest('consumer'), implementation: sha('library')}}));
+  writeFileSync(join(folder, 'impact/index.json'), JSON.stringify({...index, identifiers: ['Use']}));
+  writeFileSync(source, 'config');
+  writeFileSync(output, sarif);
+  const step = prepare(previous);
+  step.prepare();
+  step.scanQodana(image, source, output, () => {});
+  step.finish(output, sha('binary'));
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  upstream(next[0], 'second', digest('api'));
+  const calls = [];
+  const bind = (policy = 'config') => prepare(next).bind((...args) => calls.push(args), () => ({image, policy}));
+  assert.equal(bind('other'), undefined);
+  assert.equal(bind(), env.GITHUB_SHA);
+  assert.deepEqual(calls, [['bind', env.GITHUB_SHA, sha('binary')]]);
+  upstream(next[0], 'third', digest('overload'));
+  assert.equal(bind(), undefined);
+  upstream(next[0], 'fourth', digest('api'));
+  writeFileSync(join(folder, 'semantic-cache/binary.nupkg'), 'changed');
+  assert.equal(bind(), undefined);
+  assert.equal(calls.length, 1);
 });

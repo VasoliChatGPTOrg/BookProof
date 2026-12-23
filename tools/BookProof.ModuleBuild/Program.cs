@@ -34,6 +34,9 @@ switch ( args )
     case [ "prepare", _ ]:
         store.Upstream( module, true );
         break;
+    case [ "bind", _, var sourceCommit, var sourceHash ]:
+        store.Bind( module, sourceCommit, sourceHash );
+        break;
     case [ "retest", _ ]:
         Console.WriteLine( store.Retest( module ) );
         break;

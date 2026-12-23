@@ -6,8 +6,15 @@ internal sealed record TestProject( string Project );
 
 internal sealed record Contract( string Id, string Project, string[] Dependencies );
 
-internal sealed record Module( string Id, string Version, string Fingerprint, string Project, string[] Assets,
-    TestProject[] Tests, Dictionary<string, string> ResolvedDependencies, string? Binary = null )
+internal sealed record Module( string Id,
+    string Version,
+    string Fingerprint,
+    string Project,
+    string[] Assets,
+    TestProject[] Tests,
+    Dictionary<string, string> ResolvedDependencies,
+    string? Binary = null,
+    string? Configuration = null )
 {
     internal string FileName => $"{Id}.{Version}.nupkg";
 }
@@ -28,6 +35,7 @@ internal sealed record Composition( int Schema, LockedModule[] Modules );
 [ JsonSerializable( typeof( Dictionary<string, string> ), TypeInfoPropertyName = "PackageHashes" ) ]
 [ JsonSerializable( typeof( ModulePlan ) ) ]
 [ JsonSerializable( typeof( Evidence ) ) ]
+[ JsonSerializable( typeof( ReferenceProof ) ) ]
 [ JsonSerializable( typeof( Composition ) ) ]
 [ JsonSerializable( typeof( SymbolIndex ) ) ]
 internal sealed partial class BuildJson : JsonSerializerContext;
