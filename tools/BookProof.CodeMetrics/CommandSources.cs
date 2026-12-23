@@ -13,6 +13,7 @@ internal sealed class CommandSources
     private readonly Dictionary<string, HashSet<string>> _handlers = [];
     private readonly Dictionary<string, HashSet<string>> _placements = [];
     private readonly Dictionary<string, CompilationUnitSyntax> _files = [];
+    private readonly Dictionary<string, string> _projects = [];
     private static readonly string[] Surfaces = [ "Ribbon", "Menu", "Workspaces", "Toolbar", "HistoryPanel" ];
 
     // #440: a command that also answers clicks, and a choice that a module keeps, state their ID as every other command of a module does.
@@ -38,6 +39,7 @@ internal sealed class CommandSources
                 continue;
             var unit = EditionSyntax.Parse( SourceText.From( source ) );
             _files[ name ] = unit;
+            _projects[ name ] = path.Split( '/' )[ 1 ];
             IndexConstants( unit );
             // #704. The Shell menu section "save" shares its name with a command. Only placements count.
             if ( surface && name != "ShellMenu.cs" )
@@ -66,6 +68,9 @@ internal sealed class CommandSources
     }
 
     internal IEnumerable<string> Handlers( string id ) => Matches( _handlers, id );
+
+    /// <summary>The project that holds a handler file.</summary>
+    internal string Project( string handler ) => _projects[ handler ];
 
     internal IEnumerable<string> Placements( string id ) => Matches( _placements, id );
 
