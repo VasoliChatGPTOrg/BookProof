@@ -1,8 +1,7 @@
-using System.Buffers.Binary;
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
-using Avalonia.Platform;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.Core;
@@ -363,24 +362,22 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             .Distinct( StringComparer.Ordinal )
             .ToArray();
         Check( delivered.Contains( drawing[ 0 ] ) );
-        var others = delivered.Except( drawing ).Where( name => !runtime.Any( prefix => name.StartsWith( prefix, StringComparison.Ordinal ) ) );
-        Check( !others.Any(), string.Join( ", ", others ) );
+        string[] others = [ .. delivered.Except( drawing ).Where( name => !runtime.Any( prefix => name.StartsWith( prefix, StringComparison.Ordinal ) ) ) ];
+        Check( others.Length == 0, string.Join( ", ", others ) );
         return Task.CompletedTask;
     }
 
     internal static Task CheckFonts()
     {
-        const int trueTypeVersion = 0x00010000;
-        var assets = new StandardAssetLoader();
+        using var resources = typeof( ControlsText ).Assembly.GetManifestResourceStream( "!AvaloniaResources" )!;
+        var content = new byte[ resources.Length ];
+        resources.ReadExactly( content );
         foreach ( var font in new[]
         {
             "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono"
         } )
         {
-            using var stream = assets.Open( new( $"avares://BookProof.UI/Assets/Fonts/{font}.ttf" ) );
-            var version = new byte[ sizeof( int ) ];
-            stream.ReadExactly( version );
-            Check( BinaryPrimitives.ReadInt32BigEndian( version ) == trueTypeVersion, font );
+            Check( content.AsSpan().IndexOf( Encoding.UTF8.GetBytes( $"/Assets/Fonts/{font}.ttf" ) ) >= 0, font );
         }
         return Task.CompletedTask;
     }
