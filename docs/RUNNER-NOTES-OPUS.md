@@ -47,9 +47,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **New.** The layout report also names overlapping controls and commands without an icon or text, on the desktop, the tablet and
   the phone. `ComponentCatalog` shows 14 shared controls in up to six states in six themes and is part of `--capture-gui`. Each kind of
   defect has a check, listed in [agent tooling](AGENT-TOOLING.md#which-check-reports-which-defect-399).
-- **Found by them.** Disabled toggles and the icon of a disabled split button look available, and two captions of the Home tab
-  lie 3 DIP under the second row of buttons. The checks list exactly these cases. The correction is on the progress branch and
-  changes nine approved pictures, which only the owner may approve. The 347 captures show no other accidental overlap.
+- **Found by them.** Disabled toggles and the icon of a disabled split button looked available, and two captions of the Home tab
+  lay 3 DIP under the second row of buttons. Both are corrected in the shared styles, with nine new approved pictures. The 347 captures show no other accidental overlap.
 - **Published site.** Checked at its address: version 0.3.0.785 of 6 December works, but is not today's main
   ([platforms](PLATFORMS.md#the-published-browser-site-on-23-december-2026-399)).
 - **Limits.** A divider handle, a layered panel and a window of the single view are no fault by rule. Not verified: real
