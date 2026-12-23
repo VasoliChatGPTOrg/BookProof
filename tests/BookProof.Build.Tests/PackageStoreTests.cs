@@ -90,6 +90,48 @@ public sealed class PackageStoreTests : IDisposable
         new PackageVerifier( _root.FullName ).Verify( Path.Combine( Cache, _producer.FileName ), _producer, Commit );
     }
 
+    // #664. Evaluate the same consumer through the SDK before and after replacing a candidate.
+    // A developer can still select the source project explicitly while the binary lock is present.
+    [ Fact ]
+    public async Task SourceAndLockedModesResolveExactlyOneProducer()
+    {
+        var producer = WriteProject( _producer.Project );
+        var reference = new XElement( "BookProofModuleReference", new XAttribute( "Include", _producer.Id ),
+            new XAttribute( "ProjectPath", _producer.Project ) );
+        var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup", reference ) );
+        await VerifyAsync( null );
+        foreach ( var version in new[] { Version, "1.0.0-ci.h5678" } )
+        {
+            var candidate = _producer with
+            {
+                Version = version
+            };
+            ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ candidate ], [] ) );
+            await VerifyAsync( version );
+        }
+        await VerifyAsync( null, "-p:BookProofUsePrebuiltModules=false" );
+
+        async Task VerifyAsync( string? version, params string[] options )
+        {
+            var output = await Repository.RunAsync( _root.FullName, 0, "dotnet",
+                [ "msbuild", consumer, "-getItem:ProjectReference,PackageReference", .. options ] );
+            using var document = JsonDocument.Parse( output );
+            var items = document.RootElement.GetProperty( "Items" );
+            var projects = items.GetProperty( "ProjectReference" ).EnumerateArray();
+            var packages = items.GetProperty( "PackageReference" ).EnumerateArray();
+            bool IsProducer( JsonElement item ) => item.GetProperty( "Identity" ).GetString() == _producer.Id;
+            if ( version is null )
+            {
+                Assert.Equal( producer, Assert.Single( projects ).GetProperty( "FullPath" ).GetString() );
+                Assert.DoesNotContain( packages, IsProducer );
+                return;
+            }
+
+            Assert.Empty( projects );
+            Assert.Equal( $"[{version}]", Assert.Single( packages, IsProducer ).GetProperty( "Version" ).GetString() );
+        }
+    }
+
     // #664, #667. A direct project or NuGet reference cannot bypass the generated lock, even in a path with spaces.
     [ Theory ]
     [ InlineData( "ProjectReference", "instead of ProjectReference" ) ]
