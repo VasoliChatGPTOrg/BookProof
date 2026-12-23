@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Ribbon.Rendering;
 /// <summary>The active window wires a rendered ribbon to its command router and supplies feature-specific fields.</summary>
 public interface IRibbonControlHost
 {
-    IEnumerable<RibbonButton> Buttons( StudioCommandSurface surface );
+    RibbonChoiceValues Values { get; }
 
     Control Field( RibbonItem item );
 
@@ -34,15 +34,10 @@ public interface IRibbonControlHost
 /// <summary>Builds groups, menus and split buttons without importing a workspace or a feature's command implementation.</summary>
 public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContributions contributions )
 {
-    private RibbonGroup? CreateGroup( RibbonSection section )
+    private RibbonGroup CreateGroup( RibbonSection section )
     {
         var content = section.Create();
-        List<Control> controls = [ .. content.Items.Select( CreateRibbonControl ) ];
-        if ( content.CommandSurface is { } surface )
-        {
-            controls.AddRange( host.Buttons( surface ).Select( CreateRibbonButton ) );
-        }
-        return controls.Count == 0 ? null : Group( content.Caption, content.Priority, [ .. controls ] );
+        return Group( content.Caption, content.Priority, [ .. content.Items.Select( CreateRibbonControl ) ] );
     }
 
     public Control CreateRibbonControl( RibbonItem item ) => item switch
@@ -51,6 +46,7 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
         RibbonButton button => CreateRibbonButton( button ),
         RibbonChoiceMenu menu => CreateRibbonMenu( menu ),
+        RibbonValueList list => CreateValueList( list ),
         RibbonSplitButton split => RibbonSplit( split.Id, split.Label, split.Icon, [ .. split.Choices ] ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         _ => host.Field( item )
@@ -60,6 +56,13 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     {
         var button = RibbonMenuButton( menu.Label, menu.Icon, menu.ShowLabel, [ .. menu.Choices ] );
         return menu.ControlName is { } name ? host.Named( name, button ) : button;
+    }
+
+    private Button CreateValueList( RibbonValueList list )
+    {
+        return host.Values.Trigger( list.Label, ListedChoices( list.ReadValues ), Chosen, showLabel: false );
+
+        string Chosen() => list.ReadValues().FirstOrDefault( value => host.Choice( value.Id )?.Selected == true ).Label ?? "";
     }
 
     private Button CreateRibbonButton( RibbonButton button )
@@ -80,7 +83,7 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     public TabItem Tab( StudioRibbonTab id, string title )
     {
         var strip = new RibbonStrip();
-        strip.Children.AddRange( contributions.Sections( id ).Select( CreateGroup ).OfType<RibbonGroup>() );
+        strip.Children.AddRange( contributions.Sections( id ).Select( CreateGroup ) );
         return new TabItem
         {
             Header = title,
@@ -182,19 +185,43 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
             host.Track( id, item );
             menu.Items.Add( item );
         }
+        menu.Opening += ( _, _ ) => ShowChoices( menu );
+        return menu;
+    }
+
+    /// <summary>A menu whose choices are listed anew each time it opens. The items belong to that opening only.</summary>
+    private MenuFlyout ListedChoices( Func<IEnumerable<( string Label, string Id )>> read )
+    {
+        var menu = new MenuFlyout();
         menu.Opening += ( _, _ ) =>
         {
-            foreach ( var item in menu.Items.OfType<MenuItem>() )
+            menu.Items.Clear();
+            foreach ( var ( label, id ) in read() )
             {
-                var id = ( string ) item.Tag!;
-                ReadAvailability( item );
-                if ( host.Choice( id ) is not { } choice )
-                    continue;
-                item.ToggleType = choice.Independent ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
-                item.IsChecked = choice.Selected;
+                var item = new MenuItem
+                {
+                    Header = label,
+                    Tag = id
+                };
+                item.Click += ( _, _ ) => host.Start( id );
+                menu.Items.Add( item );
             }
+            ShowChoices( menu );
         };
         return menu;
+    }
+
+    private void ShowChoices( MenuFlyout menu )
+    {
+        foreach ( var item in menu.Items.OfType<MenuItem>() )
+        {
+            var id = ( string ) item.Tag!;
+            ReadAvailability( item );
+            if ( host.Choice( id ) is not { } choice )
+                continue;
+            item.ToggleType = choice.Independent ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
+            item.IsChecked = choice.Selected;
+        }
     }
 
     public Button RibbonIconMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonMenuButton( label, icon, false, options );

@@ -150,8 +150,10 @@ The rebuild option does not change release permissions.
 3. Keep the command ID, required document capabilities and handler together.
    Lexicon's `DictionaryModule` contributes definitions and placements.
    `DictionaryLookupCommand` receives the captured selection and a lifetime
-   ticket from Shell. The `command-routing` contract exercises both document
-   scopes and omission. Follow the [Full host export instructions](design/workspaces-v17/command-matrix.md) to refresh
+   ticket from Shell. `DictionaryPopupCommand` also answers a click on a word
+   (`ITextClickCommand`) and shows its view beside the text. The
+   `command-routing` contract exercises both document scopes and omission.
+   Follow the [Full host export instructions](design/workspaces-v17/command-matrix.md) to refresh
    the generated command inventory.
 4. Push to the branch. The module job publishes an immutable package and
    receipt to the current workflow after cleanup, inspections and component

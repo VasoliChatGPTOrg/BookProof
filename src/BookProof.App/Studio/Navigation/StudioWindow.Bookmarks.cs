@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         public Task<string?> RenameAsync( BookBookmark bookmark ) => Window.Dialogs.BookmarkNameAsync( Window, bookmark );
 
         public Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
-            Window.Dialogs.AnnotationNoteAsync( Window, annotation.Excerpt, annotation.Note, annotation.Color );
+            Window.Dialogs.AnnotationNoteAsync( Window, annotation.Text, annotation.Note, annotation.Color );
 
         public Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) =>
             Window.Navigator.RevealAsync( location, length, current );

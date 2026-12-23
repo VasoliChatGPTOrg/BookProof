@@ -6,6 +6,21 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
+  <data name="DictionaryClickCommandTitle" xml:space="preserve">
+    <value>Potraži reč kada se klikne na nju</value>
+  </data>
+  <data name="DictionaryClickHelp" xml:space="preserve">
+    <value>Kliknite na reč da je potražite u rečniku ili pritisnite F2 da uredite tekst.</value>
+  </data>
+  <data name="DictionaryClickLabel" xml:space="preserve">
+    <value>Na klik</value>
+  </data>
+  <data name="DictionaryLanguage" xml:space="preserve">
+    <value>Jezik rečnika</value>
+  </data>
+  <data name="DictionaryLanguageAutomatic" xml:space="preserve">
+    <value>Automatski</value>
+  </data>
   <data name="DictionaryLookupCommandTitle" xml:space="preserve">
     <value>Potraži reč u rečniku</value>
   </data>
@@ -99,5 +114,29 @@
   </data>
   <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
     <value>Pregledač nije mogao da se otvori za {0}; ništa nije poslato.</value>
+  </data>
+  <data name="DictionaryPopupCommandTitle" xml:space="preserve">
+    <value>Potraži reč pored teksta</value>
+  </data>
+  <data name="DictionaryPopupHighlight" xml:space="preserve">
+    <value>Istakni</value>
+  </data>
+  <data name="DictionaryPopupLabel" xml:space="preserve">
+    <value>Potraži reč</value>
+  </data>
+  <data name="DictionaryPopupManage" xml:space="preserve">
+    <value>Podešavanja rečnika</value>
+  </data>
+  <data name="DictionaryPopupNote" xml:space="preserve">
+    <value>Dodaj belešku</value>
+  </data>
+  <data name="DictionaryPopupOrigin" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="DictionaryPopupPrivacy" xml:space="preserve">
+    <value>Čitaju se samo uvezeni rečnici. Reč se šalje samo kada otvorite Vikirečnik.</value>
+  </data>
+  <data name="DictionaryPopupTitle" xml:space="preserve">
+    <value>Rečnik</value>
   </data>
 </root>

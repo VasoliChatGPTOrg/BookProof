@@ -26,6 +26,7 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
 
     public void Attach()
     {
+        // An Escape that closed what stood in front of the book, such as the dictionary, does not leave the clean screen as well.
         root.AddHandler( InputElement.KeyDownEvent,
             ( _, e ) =>
             {
@@ -34,8 +35,7 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
                 Show( false );
                 e.Handled = true;
             },
-            RoutingStrategies.Tunnel,
-            true );
+            RoutingStrategies.Tunnel );
         root.AddHandler( InputElement.PointerMovedEvent, ( _, e ) => RevealCleanRibbon( e.GetPosition( root ).Y ), RoutingStrategies.Tunnel, true );
     }
 

@@ -2,6 +2,9 @@ using AngleSharp.Dom;
 
 namespace Vipl.BookProof.EditorSurfaces;
 
+/// <summary>What a plain click on a word of the book does instead of opening its paragraph for typing, and how the paragraph says so (#440).</summary>
+public sealed record WordClick( string Help, Action Answer );
+
 /// <summary>Live services supplied by the current document host. Reopening a book can replace the session.</summary>
 public interface IDesignSurfaceHost
 {
@@ -56,4 +59,7 @@ public interface IDesignSurfaceHost
     /// none for a text whose offsets it cannot vouch for, such as a draft.
     /// </summary>
     IReadOnlyList<SourceMark> SourceMarks( SourceBuffer buffer ) => [];
+
+    /// <summary>The answer to a click on a word now; none unless a host supplies one.</summary>
+    WordClick? WordClick => null;
 }

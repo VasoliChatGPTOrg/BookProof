@@ -307,10 +307,10 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         return ( view, host, studio );
     }
 
-    /// <summary>The part of the view a window covers, with the scale it is shown at.</summary>
-    private static Rect OnScreen( Vipl.BookProof.App.Window window )
+    /// <summary>The part of the view a window or a popup covers, with the scale it is shown at.</summary>
+    private static Rect OnScreen( Visual visual )
     {
-        var shown = window.GetTransformedBounds()!.Value;
+        var shown = visual.GetTransformedBounds()!.Value;
         return shown.Bounds.TransformToAABB( shown.Transform );
     }
 

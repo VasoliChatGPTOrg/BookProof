@@ -23,7 +23,7 @@ public sealed partial class ReadingTools
         var added = await view.AddAsync( kind, source.Buffer, source.Text, source.Anchor, source.Active, host.PromptForNoteAsync );
         if ( added is not null && view.Owns( added ) )
         {
-            await ReportAnnotationChangeAsync( added.Id, ControlsText.Format( ReadingText.AnnotationAdded, added.Excerpt ) );
+            await ReportAnnotationChangeAsync( added.Id, ControlsText.Format( ReadingText.AnnotationAdded, added.Text ) );
         }
     }
 
@@ -34,7 +34,7 @@ public sealed partial class ReadingTools
         var edited = await view.EditAsync( selected, host.PromptForNoteAsync );
         if ( edited is not null && view.Owns( edited ) )
         {
-            await ReportAnnotationChangeAsync( edited.Id, ControlsText.Format( ReadingText.AnnotationEdited, edited.Excerpt ) );
+            await ReportAnnotationChangeAsync( edited.Id, ControlsText.Format( ReadingText.AnnotationEdited, edited.Text ) );
         }
     }
 
@@ -42,7 +42,7 @@ public sealed partial class ReadingTools
     {
         if ( SelectedAnnotation is { } selected && ActiveAnnotations?.Remove( selected ) == true )
         {
-            await ReportAnnotationChangeAsync( null, ControlsText.Format( ReadingText.AnnotationRemoved, selected.Excerpt ) );
+            await ReportAnnotationChangeAsync( null, ControlsText.Format( ReadingText.AnnotationRemoved, selected.Text ) );
         }
     }
 
@@ -54,7 +54,7 @@ public sealed partial class ReadingTools
         var place = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) );
         if ( place.State == BookmarkState.Missing )
         {
-            host.ShowStatus( ControlsText.Format( ReadingText.AnnotationTextMissing, annotation.Excerpt, annotation.Path ) );
+            host.ShowStatus( ControlsText.Format( ReadingText.AnnotationTextMissing, annotation.Text, annotation.Path ) );
             return;
         }
 
@@ -63,7 +63,7 @@ public sealed partial class ReadingTools
             SourceOffset = place.Offset
         }, place.Length, () => view.Owns( annotation ) ) )
         {
-            host.ShowStatus( place.State == BookmarkState.Ambiguous ? ReadingText.AnnotationAmbiguous : ControlsText.Format( ReadingText.AnnotationOpened, annotation.Excerpt ) );
+            host.ShowStatus( place.State == BookmarkState.Ambiguous ? ReadingText.AnnotationAmbiguous : ControlsText.Format( ReadingText.AnnotationOpened, annotation.Text ) );
         }
     }
 
@@ -168,7 +168,7 @@ public sealed partial class ReadingTools
             BookmarkState.Moved => ReadingText.BookmarkMoved,
             _ => null
         };
-        string?[] parts = [ AnnotationNoteDialog.AnnotationColorLabel( annotation.Color ), annotation.Excerpt, annotation.Note, annotation.Path, state ];
+        string?[] parts = [ AnnotationNoteDialog.AnnotationColorLabel( annotation.Color ), annotation.Text, annotation.Note, annotation.Path, state ];
         return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
     }
 }

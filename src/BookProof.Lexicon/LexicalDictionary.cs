@@ -23,7 +23,7 @@ public sealed record LexicalEntry( string Headword, ImmutableArray<LexicalText> 
 /// </summary>
 public sealed record LexicalDictionaryInfo( string Name, string? Language, int WordCount, string Author, string Description, string Source );
 
-/// <summary>How a word led to an article.</summary>
+/// <summary>How a word led to an article. A dictionary lists some words as forms of a headword, and others are its regular forms (WordForms).</summary>
 public enum LexicalMatchKind
 {
     Exact, CaseFolded, Inflected, Transliterated
@@ -58,13 +58,17 @@ public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Wor
     public ImmutableArray<( LexicalDictionaryInfo Dictionary, string Reason )> Failures { get; init; } = [];
 }
 
+/// <summary>A word of a book and the source range that writes it, with the character references and inline tags inside the word.</summary>
+public readonly record struct LexicalWord( string Word, int Start, int End );
+
 /// <summary>
 /// Looks a word up in the dictionaries of its language. Nothing leaves the process: only the given dictionaries are
-/// read. A Serbian word is also looked up in the other script, because a dictionary is written in one of them.
+/// read. A Serbian word is also looked up in the other script, because a dictionary is written in one of them. A Serbian or English word that a
+/// dictionary does not have is looked up as a regular form of its headwords.
 /// </summary>
 public static partial class LexicalLookup
 {
-    private const string Serbian = "sr";
+    internal const string Serbian = "sr";
     private static readonly char[] InnerWordMarks = [ '\'', '’', '-', '‑' ];
 
     /// <summary>
@@ -113,9 +117,10 @@ public static partial class LexicalLookup
 
     /// <summary>Includes the original source offset of the looked-up word, even when it starts with an XHTML character reference.</summary>
     public static ( string Word, int SourceOffset )? LocateInMarkup( string source, int anchor, int active ) =>
-        LocateInMarkup( source, anchor, active, CancellationToken.None );
+        LocateWord( source, anchor, active, CancellationToken.None ) is { } word ? ( word.Word, word.Start ) : null;
 
-    internal static ( string Word, int SourceOffset )? LocateInMarkup( string source, int anchor, int active, CancellationToken cancellationToken )
+    /// <summary>The word to look up with the range it has in the source, so a view can stand beside it and a command can mark it.</summary>
+    public static LexicalWord? LocateWord( string source, int anchor, int active, CancellationToken cancellationToken )
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
@@ -132,8 +137,8 @@ public static partial class LexicalLookup
 
         return null;
 
-        ( string Word, int SourceOffset )? ResultAt( int offset ) => WordRangeAt( decoded, offset ) is { } range
-            ? ( decoded[ range ].Normalize( NormalizationForm.FormC ), ToSourceOffset( range.Start.Value, references ) )
+        LexicalWord? ResultAt( int offset ) => WordRangeAt( decoded, offset ) is { } range
+            ? new( decoded[ range ].Normalize( NormalizationForm.FormC ), SourceOf( range.Start.Value, references ).Start, SourceOf( range.End.Value - 1, references ).End )
             : null;
     }
 
@@ -231,15 +236,20 @@ public static partial class LexicalLookup
         }
     }
 
-    private static int ToSourceOffset( int offset, List<DecodedReference> references )
+    /// <summary>The source that writes one character of the text; a character reference belongs to each of its characters as a whole.</summary>
+    private static ( int Start, int End ) SourceOf( int offset, List<DecodedReference> references )
     {
         var index = references.FindLastIndex( reference => reference.TextOffset <= offset );
         if ( index < 0 )
-            return offset;
+            return ( offset, offset + 1 );
 
         var preceding = references[ index ];
+        var end = preceding.SourceOffset + preceding.SourceLength;
         var distance = offset - preceding.TextOffset;
-        return distance < preceding.TextLength ? preceding.SourceOffset : preceding.SourceOffset + preceding.SourceLength + distance - preceding.TextLength;
+        if ( distance < preceding.TextLength )
+            return ( preceding.SourceOffset, end );
+        var start = end + distance - preceding.TextLength;
+        return ( start, start + 1 );
     }
 
     [ GeneratedRegex( "&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]
@@ -285,15 +295,7 @@ public static partial class LexicalLookup
             cancellationToken.ThrowIfCancellationRequested();
             try
             {
-                var found = dictionary.Find( query, cancellationToken );
-                if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && otherSerbianScript( query ) is { } other )
-                {
-                    found = [ .. dictionary.Find( other, cancellationToken ).Select( match => match with
-                    {
-                        Kind = LexicalMatchKind.Transliterated
-                    } ) ];
-                }
-                matches.AddRange( found );
+                matches.AddRange( FindIn( dictionary, query, language, otherSerbianScript, cancellationToken ) );
             }
             catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
             {
@@ -312,6 +314,38 @@ public static partial class LexicalLookup
         };
     }
 
+    /// <summary>
+    /// What one dictionary answers: the word as it is written, else in the other Serbian script, else the headwords it may be a regular form of. A
+    /// Serbian headword counts in either script.
+    /// </summary>
+    private static ImmutableArray<LexicalMatch> FindIn( ILexicalDictionary dictionary, string word, string? language, Func<string, string?> otherSerbianScript, CancellationToken cancellationToken )
+    {
+        var written = dictionary.Find( word, cancellationToken );
+        if ( !written.IsEmpty )
+            return written;
+        var spoken = Primary( dictionary.Info.Language ?? language );
+        var other = InOtherScript( word );
+        var transliterated = other.SelectMany( spelling => dictionary.Find( spelling, cancellationToken ) ).ToImmutableArray();
+        if ( !transliterated.IsEmpty )
+            return As( LexicalMatchKind.Transliterated, transliterated );
+        return As( LexicalMatchKind.Inflected, other
+            .Prepend( word )
+            .SelectMany( spelling => WordForms.Proposals( spelling, spoken ) )
+            .SelectMany( form => InOtherScript( form ).Prepend( form ) )
+            .SelectMany( form => dictionary.Find( form, cancellationToken ) )
+            .Where( match => match.Kind is LexicalMatchKind.Exact or LexicalMatchKind.CaseFolded ) );
+
+        IEnumerable<string> InOtherScript( string text ) => spoken == Serbian && otherSerbianScript( text ) is { } spelled ? [ spelled ] : [];
+
+        static ImmutableArray<LexicalMatch> As( LexicalMatchKind kind, IEnumerable<LexicalMatch> matches ) =>
+        [
+            .. matches.Select( match => match with
+            {
+                Kind = kind
+            } )
+        ];
+    }
+
     /// <summary>Recognizes either UTF-16 code unit of a word rune so native caret and selection offsets stay valid.</summary>
     private static bool HasWordRuneAt( string text, int index )
     {
@@ -328,5 +362,6 @@ public static partial class LexicalLookup
     private static bool IsWordRune( Rune rune ) => Rune.IsLetterOrDigit( rune ) ||
         Rune.GetUnicodeCategory( rune ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;
 
-    private static string? Primary( string? language ) => string.IsNullOrWhiteSpace( language ) ? null : language.Split( '-', '_' )[ 0 ].ToLowerInvariant();
+    /// <summary>The primary language of a tag, which is what a dictionary is chosen by; null without a language.</summary>
+    internal static string? Primary( string? language ) => string.IsNullOrWhiteSpace( language ) ? null : language.Split( '-', '_' )[ 0 ].ToLowerInvariant();
 }
