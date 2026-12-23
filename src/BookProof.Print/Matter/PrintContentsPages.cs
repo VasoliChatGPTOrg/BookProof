@@ -116,8 +116,8 @@ internal static class PrintContentsPages
             return [];
 
         // For every position in the flow, the earliest place on the pages of a line at or after it.
-        var lines = document.Pages
-            .SelectMany( page => document.GetTextRuns( page.Index ).Select( run => ( Page: page.Index, Top: run.Bounds.Y, run.ElementId ) ) )
+        var lines = document.TextRuns
+            .Select( run => ( Page: run.PageIndex, Top: run.Bounds.Y, run.ElementId ) )
             .Where( line => line.ElementId is not null && order.ContainsKey( line.ElementId ) )
             .Select( line => ( Position: order[ line.ElementId! ], line.Page, line.Top ) )
             .OrderByDescending( line => line.Position )
