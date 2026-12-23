@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vipl.BookProof.Modules.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Modules.Tests;
@@ -83,20 +84,14 @@ public sealed partial class ModuleChecks
     [ InlineData( "sr-Cyrl-RS", "Дугме Ђак Језик Лук Љествица Нула Његов Ћирилица Уреди Џеп Штампај" ) ]
     [ InlineData( "sv", "Avsluta Visa Zooma Ångra Ändra Öppna" ) ]
     [ InlineData( "de", "Ändern Anzeigen Beenden Öffnen Ordnen Überblick Verlauf" ) ]
-    public void OrdersCaptionsByInterfaceLanguage( string language, string captions )
+    public Task OrdersCaptionsByInterfaceLanguage( string language, string captions ) => Task.Run( () =>
     {
-        var ( previous, formats ) = ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture );
-        try
-        {
-            ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture ) = ( CultureInfo.GetCultureInfo( language ), CultureInfo.GetCultureInfo( "en-US" ) );
-            var expected = captions.Split( ' ' );
-            var commands = expected.Reverse().Select( title => new Listing( title, title, "X" ) ).ToArray();
-            Assert.Equal( expected, CommandSearch.Find( "", commands ).Select( command => command.Title ) );
-            Assert.Equal( expected, expected.Reverse().Order( InterfaceOrder.Captions ) );
-        }
-        finally
-        {
-            ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture ) = ( previous, formats );
-        }
-    }
+        // The cultures end with this task.
+        ( CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture ) = ( CultureInfo.GetCultureInfo( language ), CultureInfo.GetCultureInfo( "en-US" ) );
+        var expected = captions.Split( ' ' );
+        var commands = expected.Reverse().Select( title => new Listing( title, title, "X" ) ).ToArray();
+        Assert.Equal( expected, CommandSearch.Find( "", commands ).Select( command => command.Title ) );
+        Assert.Equal( expected, expected.Reverse().Order( InterfaceOrder.Captions ) );
+    },
+        TestContext.Current.CancellationToken );
 }

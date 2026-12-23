@@ -1,5 +1,5 @@
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.Modules;
+using Vipl.BookProof.Modules.Localization;
 using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Formatting;

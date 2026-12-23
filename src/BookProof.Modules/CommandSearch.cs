@@ -1,3 +1,5 @@
+using Vipl.BookProof.Modules.Localization;
+
 namespace Vipl.BookProof.Modules;
 
 /// <summary>Localized command information used by the palette, including dynamic commands.</summary>

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Modules;
+namespace Vipl.BookProof.Modules.Localization;
 
 /// <summary>
 /// The alphabetical order of captions in a list (#521): that of the interface language, so č follows c in Serbian and å
