@@ -9,4 +9,7 @@
   <data name="CannotResolveTheExportPath" xml:space="preserve">
     <value>Putanja izvoza ne može da se razreši: {0}</value>
   </data>
+  <data name="ArchiveEntryLengthDiffers" xml:space="preserve">
+    <value>Datoteka je oštećena: {0} nema dužinu koju arhiva navodi.</value>
+  </data>
 </root>
