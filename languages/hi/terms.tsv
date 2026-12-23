@@ -1,0 +1,285 @@
+Original	मूल
+Revision	संशोधित
+Draft	ड्राफ़्ट
+Comparison	तुलना
+Changes	परिवर्तन
+Correction	सुधार
+Reviewed	समीक्षित
+Synchronization	सिंक्रनाइज़ेशन
+Code	कोड
+Design	डिज़ाइन
+Split	विभाजित
+Workspace	कार्यस्थान
+Panels	पैनल
+Inspector	इंस्पेक्टर
+Recovery versions	रिकवरी वर्शन
+Annotations	एनोटेशन
+Highlight	हाइलाइट
+Bookmarks	बुकमार्क
+Ink	इंक
+OCR	OCR
+Scan	स्कैन
+Source coordinates	स्रोत निर्देशांक
+Rules	नियम
+Dry run	परीक्षण रन
+Accept	स्वीकार करें
+Reject	अस्वीकार करें
+Soft hyphen	सॉफ़्ट हाइफ़न
+Contents	विषय-सूची
+Index	अनुक्रमणिका
+Manifest	मैनिफ़ेस्ट
+Reading order (spine)	पठन क्रम (स्पाइन)
+Page list	पृष्ठ सूची
+Page marker	पृष्ठ चिह्न
+Page break	पृष्ठ विराम
+Metadata	मेटाडेटा
+Resources	संसाधन
+Anchor	एंकर
+Footnote	फ़ुटनोट
+Endnote	एंडनोट
+Caption	कैप्शन
+Heading	हेडिंग
+Styles	शैलियाँ
+Theme	थीम
+Proofing	प्रूफ़िंग
+Spelling	वर्तनी
+Grammar	व्याकरण
+Dictionary	शब्दकोश
+Suggestion	सुझाव
+Validation	सत्यापन
+Findings	जाँच-परिणाम
+Problems	समस्याएँ
+Citations	उद्धरण
+Bibliography	ग्रंथसूची
+References	संदर्भ
+Locator	लोकेटर
+Citation style	उद्धरण शैली
+edition	संस्करण
+Print profile	प्रिंट प्रोफ़ाइल
+Preflight	प्रीफ़्लाइट
+Imposition	इंपोज़िशन
+Signature 16	16 पृष्ठों का फ़र्मा
+Bleed	ब्लीड
+Crop marks	क्रॉप चिह्न
+Gutter	गटर
+Creep per sheet	प्रति शीट क्रीप
+Running header	चल शीर्षलेख
+Duplex	डुप्लेक्स
+Booklet	पुस्तिका
+Hyphenation	हाइफ़नेशन
+Minimum widow lines	न्यूनतम विडो लाइनें
+Minimum orphan lines	न्यूनतम ऑर्फ़न लाइनें
+PDF outline / bookmarks	PDF आउटलाइन / बुकमार्क
+Transliteration	लिप्यंतरण
+Accessibility	सुलभता
+Image without alternative text	बिना वैकल्पिक पाठ की छवि
+Text with too little contrast	बहुत कम कंट्रास्ट वाला पाठ
+Language	भाषा
+Open	खोलें
+Save	सहेजें
+Save as	इस रूप में सहेजें
+Close	बंद करें
+Cancel	रद्द करें
+Apply	लागू करें
+OK	ठीक
+Yes	हाँ
+No	नहीं
+Insert	डालें
+Delete	मिटाएँ
+Remove	हटाएँ
+Replace	बदलें
+Edit	संपादित करें
+Add	जोड़ें
+Undo	पूर्ववत करें
+Redo	फिर से करें
+Copy	कॉपी करें
+Cut	काटें
+Paste	चिपकाएँ
+Find	ढूँढें
+Search	खोजें
+Filter	फ़िल्टर करें
+Select	चुनें
+Choose	चुनें
+Show	दिखाएँ
+Hide	छिपाएँ
+Move up	ऊपर ले जाएँ
+Move down	नीचे ले जाएँ
+Rename	नाम बदलें
+Discard	त्यागें
+Restore	पुनर्स्थापित करें
+Reset	रीसेट करें
+Refresh	रीफ़्रेश करें
+Update	अपडेट करें
+Import	आयात करें
+Export	निर्यात करें
+Preview	पूर्वावलोकन
+Print	प्रिंट करें
+Publish	प्रकाशित करें
+Run	चलाएँ
+Stop	रोकें
+Continue	जारी रखें
+Retry	पुनः प्रयास करें
+Browse	ब्राउज़ करें
+New	नया
+Duplicate	डुप्लिकेट बनाएँ
+Merge	मर्ज करें
+Undock	अनडॉक करें
+Zoom	ज़ूम
+Settings	सेटिंग
+Preferences	प्राथमिकताएँ
+Options	विकल्प
+Default	डिफ़ॉल्ट
+Custom	कस्टम
+Automatic	स्वचालित
+None	कोई नहीं
+All	सभी
+Current	वर्तमान
+Previous	पिछला
+Next	अगला
+First	पहला
+Last	अंतिम
+File	फ़ाइल
+Folder	फ़ोल्डर
+Path	पथ
+Document	दस्तावेज़
+Book	पुस्तक
+Project	प्रोजेक्ट
+Edition	संस्करण
+Chapter	अध्याय
+Section	अनुभाग
+Page	पृष्ठ
+Paragraph	अनुच्छेद
+Sentence	वाक्य
+Word	शब्द
+Character	वर्ण
+Line	लाइन
+Column	कॉलम
+Row	पंक्ति
+Cell	सेल
+Table	तालिका
+List	सूची
+Image	छवि
+Cover	कवर
+Link	लिंक
+Target	लक्ष्य
+Label	लेबल
+Note	नोट
+Marker	चिह्न
+Selection	चयन
+Caret	कर्सर
+Range	रेंज
+Block	ब्लॉक
+Element	एलिमेंट
+Attribute	एट्रिब्यूट
+Property	गुण
+Value	मान
+Class	क्लास
+Tag	टैग
+Selector	सिलेक्टर
+Style sheet	स्टाइलशीट
+Source	स्रोत
+Text	पाठ
+Font	फ़ॉन्ट
+Size	आकार
+Spacing	अंतराल
+Margin	हाशिया
+Indent	इंडेंट
+Alignment	संरेखण
+Colour	रंग
+Border	बॉर्डर
+Layout	लेआउट
+Panel	पैनल
+Tab	टैब
+Window	विंडो
+Dialog	डायलॉग
+Ribbon	रिबन
+Toolbar	टूलबार
+Status bar	स्थिति पट्टी
+Button	बटन
+Field	फ़ील्ड
+Shortcut	शॉर्टकट
+Command	कमांड
+View	दृश्य
+Theme	थीम
+Light	हल्का
+Dark	गहरा
+High contrast	उच्च कंट्रास्ट
+Error	त्रुटि
+Warning	चेतावनी
+Message	संदेश
+Valid	मान्य
+Invalid	अमान्य
+Unsaved	बिना सहेजा
+Saved	सहेजा गया
+Applied	लागू
+Pending	लंबित
+Missing	अनुपस्थित
+Empty	खाली
+Unknown	अज्ञात
+Available	उपलब्ध
+Unavailable	अनुपलब्ध
+Read only	केवल पढ़ने के लिए
+Printer	प्रिंटर
+Paper	काग़ज़
+Sheet	शीट
+Header	शीर्षलेख
+Footer	पादलेख
+Outline	आउटलाइन
+Profile	प्रोफ़ाइल
+Reader	पाठक
+Editor	संपादक
+Author	लेखक
+Title	शीर्षक
+Publisher	प्रकाशक
+Year	वर्ष
+Language	भाषा
+Library	लाइब्रेरी
+Collection	संग्रह
+Record	रिकॉर्ड
+Item	आइटम
+Identifier	पहचानकर्ता
+API key	API कुंजी
+Account	खाता
+Password	पासवर्ड
+Rule	नियम
+Pattern	पैटर्न
+Regular expression	रेगुलर एक्सप्रेशन
+Match	मिलान
+Replacement	प्रतिस्थापन
+History	इतिहास
+Version	वर्शन
+Backup	बैकअप
+Report	रिपोर्ट
+Result	परिणाम
+Quotation marks	उद्धरण चिह्न
+Dash	डैश
+Superscript	सुपरस्क्रिप्ट
+Subscript	सबस्क्रिप्ट
+Bold	बोल्ड
+Italic	इटैलिक
+Underline	अंडरलाइन
+! Commands, buttons	आदरसूचक आज्ञार्थक, हमेशा: खोलें, सहेजें, लागू करें, हटाएँ (न “खोलना”, न “खोलो”, न “खोलिए”)। बहुत छोटे रिबन कैप्शन में केवल संज्ञा भी चलेगी
+! Address	आप; क्रिया “करें”, “चुनें”। “आप” शब्द तभी लिखें जब ज़रूरी हो। “कृपया” न लिखें
+! Sentence end	पूरे वाक्य के अंत में पूर्ण विराम “।” (पहले खाली स्थान नहीं)। कैप्शन, शीर्षक और लेबल के अंत में कुछ नहीं। प्रश्न में “?”
+! Quotation marks	“…”; भीतर ‘…’। अंग्रेज़ी का सीधा '{0}' भी “{0}” बनता है
+! Colon, semicolon, ellipsis	कोलन और “;” से पहले खाली स्थान नहीं; “…” एक ही वर्ण
+! Digits	0–9 (देवनागरी अंक नहीं)
+! Numbers	गिनती संज्ञा के बाद, कोलन के साथ: “ड्राफ़्ट: {0}”, “बदले गए दस्तावेज़: {1}”। वाक्य के भीतर संज्ञा एकवचन तिर्यक: “{1} दस्तावेज़ में”; संख्या पर निर्भर क्रिया से बचें
+! Original / Revision	कैप्शन में “मूल” और “संशोधित”; वाक्यों में “मूल पाठ” और “संशोधित पाठ” (संशोधित पाठ का ड्राफ़्ट)। EPUB के साथ: “मूल EPUB”, “संशोधित EPUB”
+! Modify, change	“बदलाव करें” / “बदलें”; “संशोधित करें” नहीं, क्योंकि “संशोधित” Revision है
+! Change (noun)	परिवर्तन; Correction सुधार; Replacement प्रतिस्थापन; Replace A with B: “A को B से बदलें”
+! Delete / Remove	Delete मिटाएँ, Remove हटाएँ
+! Find / Search	Find ढूँढें, Search खोजें; Search (noun) खोज; Look up (dictionary) अर्थ देखें
+! Line / Row	पाठ की line लाइन; तालिका की row पंक्ति
+! Heading / Title / Header	Heading हेडिंग; Title शीर्षक; Header शीर्षलेख
+! Edition / Version	Edition संस्करण; Version वर्शन
+! Code / Design / Split	दृश्यों के नाम: कोड, डिज़ाइन, विभाजित; वाक्य में “कोड में”, “डिज़ाइन में”, “विभाजित दृश्य में”
+! Reader	व्यक्ति: पाठक; प्रोग्राम या उपकरण: रीडर; screen reader: स्क्रीन रीडर
+! Source	HTML और फ़ाइल: स्रोत; उद्धृत रचना भी: स्रोत
+! Side (Original/Revision)	पक्ष; काग़ज़ का side: तरफ़
+! Spine	स्पाइन; “पठन क्रम” जहाँ अंग्रेज़ी reading order कहे
+! Style	शैली (बहुवचन शैलियाँ); stylesheet स्टाइलशीट
+! Undo, Apply … in sentences	वाक्य में कमांड का नाम उद्धरण चिह्नों में: “पूर्ववत करें” से, “लागू करें” दबाएँ
+! Automation	स्वचालन; Plan योजना; Stage चरण; Proposal प्रस्ताव
+! Foreign words	EPUB, HTML, CSS, XML, XHTML, PDF, OCR, ID लैटिन में, बिना प्रत्यय, परसर्ग अलग: “EPUB में”, “ID का”। EPUB, HTML, CSS, PDF, OCR, ID, नियम आदि पुल्लिंग; फ़ाइल, लाइन, शैली, सूची, छवि, तालिका, थीम, रेंज स्त्रीलिंग
+! Spelling	नुक़्ता लिखें: फ़ाइल, फ़ॉन्ट, ड्राफ़्ट, दस्तावेज़, ज़ूम, काग़ज़; “हुए, गए, गई, चाहिए”; “चिह्न”; चंद्रबिंदु: हाँ, हाशिया, पंक्तियाँ, सूचियाँ, करें (अनुस्वार)

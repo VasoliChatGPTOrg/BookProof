@@ -1,0 +1,282 @@
+Original	मूळ प्रत
+Revision	सुधारित प्रत
+Draft	मसुदा
+Comparison	तुलना
+Changes	बदल
+Correction	दुरुस्ती
+Reviewed	पुनरावलोकन केलेले
+Synchronization	समक्रमण
+Code	कोड
+Design	डिझाइन
+Split	विभाजित
+Workspace	कार्यक्षेत्र
+Panels	पॅनेल
+Inspector	इन्स्पेक्टर
+Recovery versions	पुनर्प्राप्ती आवृत्त्या
+Annotations	भाष्ये
+Highlight	हायलाइट
+Bookmarks	बुकमार्क
+Ink	शाई
+OCR	OCR
+Scan	स्कॅन
+Source coordinates	स्रोत निर्देशांक
+Rules	नियम
+Dry run	चाचणी रन
+Accept	स्वीकारा
+Reject	नाकारा
+Soft hyphen	सॉफ्ट हायफन
+Contents	अनुक्रमणिका
+Index	शब्दसूची
+Manifest	मॅनिफेस्ट
+Reading order (spine)	वाचनक्रम (स्पाइन)
+Page list	पृष्ठ यादी
+Page marker	पृष्ठ चिन्हक
+Page break	पृष्ठ खंड
+Metadata	मेटाडेटा
+Resources	संसाधने
+Anchor	अँकर
+Footnote	तळटीप
+Endnote	अंत्यटीप
+Caption	कॅप्शन
+Heading	मथळा
+Styles	शैली
+Theme	थीम
+Proofing	मुद्रितशोधन
+Spelling	शुद्धलेखन
+Grammar	व्याकरण
+Dictionary	शब्दकोश
+Suggestion	सूचना
+Validation	वैधता तपासणी
+Findings	निष्कर्ष
+Problems	समस्या
+Citations	उद्धरणे
+Bibliography	ग्रंथसूची
+References	संदर्भ
+Locator	स्थाननिर्देश
+Citation style	उद्धरण शैली
+edition	आवृत्ती
+Print profile	मुद्रण प्रोफाइल
+Preflight	मुद्रणपूर्व तपासणी
+Imposition	इम्पोझिशन
+Signature 16	16 पानी फर्मा
+Bleed	ब्लीड
+Crop marks	क्रॉप खुणा
+Gutter	बांधणी समास
+Creep per sheet	प्रति ताव क्रीप
+Running header	चालू शीर्षलेख
+Duplex	दुहेरी बाजू मुद्रण
+Booklet	पुस्तिका
+Hyphenation	हायफनेशन
+Minimum widow lines	पृष्ठाच्या सुरुवातीला किमान ओळी
+Minimum orphan lines	पृष्ठाच्या शेवटी किमान ओळी
+PDF outline / bookmarks	PDF बाह्यरेखा / बुकमार्क
+Transliteration	लिप्यंतरण
+Accessibility	ॲक्सेसिबिलिटी
+Image without alternative text	पर्यायी मजकूर नसलेली प्रतिमा
+Text with too little contrast	खूप कमी कॉन्ट्रास्ट असलेला मजकूर
+Language	भाषा
+Open	उघडा
+Save	जतन करा
+Save as	म्हणून जतन करा
+Close	बंद करा
+Cancel	रद्द करा
+Apply	लागू करा
+OK	ठीक आहे
+Yes	होय
+No	नाही
+Insert	समाविष्ट करा
+Delete	हटवा
+Remove	काढून टाका
+Replace	पुनर्स्थित करा
+Edit	संपादित करा
+Add	जोडा
+Undo	पूर्ववत करा
+Redo	पुन्हा करा
+Copy	कॉपी करा
+Cut	कट करा
+Paste	पेस्ट करा
+Find	शोधा
+Search	शोध
+Filter	फिल्टर करा
+Select	निवडा
+Choose	निवडा
+Show	दाखवा
+Hide	लपवा
+Move up	वर हलवा
+Move down	खाली हलवा
+Rename	नाव बदला
+Discard	टाकून द्या
+Restore	पुनर्संचयित करा
+Reset	रीसेट करा
+Refresh	रीफ्रेश करा
+Update	अपडेट करा
+Import	आयात करा
+Export	निर्यात करा
+Preview	पूर्वावलोकन
+Print	मुद्रित करा
+Publish	प्रकाशित करा
+Run	चालवा
+Stop	थांबवा
+Continue	सुरू ठेवा
+Retry	पुन्हा प्रयत्न करा
+Browse	ब्राउझ करा
+New	नवीन
+Duplicate	डुप्लिकेट करा
+Merge	विलीन करा
+Undock	अनडॉक करा
+Zoom	झूम
+Settings	सेटिंग्ज
+Preferences	प्राधान्ये
+Options	पर्याय
+Default	डीफॉल्ट
+Custom	सानुकूल
+Automatic	स्वयंचलित
+None	काहीही नाही
+All	सर्व
+Current	सध्याचे
+Previous	मागील
+Next	पुढील
+First	पहिले
+Last	शेवटचे
+File	फाइल
+Folder	फोल्डर
+Path	पथ
+Document	दस्तऐवज
+Book	पुस्तक
+Project	प्रकल्प
+Edition	आवृत्ती
+Chapter	प्रकरण
+Section	विभाग
+Page	पृष्ठ
+Paragraph	परिच्छेद
+Sentence	वाक्य
+Word	शब्द
+Character	वर्ण
+Line	ओळ
+Column	स्तंभ
+Row	पंक्ती
+Cell	सेल
+Table	तक्ता
+List	यादी
+Image	प्रतिमा
+Cover	मुखपृष्ठ
+Link	लिंक
+Target	लक्ष्य
+Label	लेबल
+Note	टीप
+Marker	चिन्हक
+Selection	निवड
+Caret	कर्सर
+Range	श्रेणी
+Block	ब्लॉक
+Element	घटक
+Attribute	ॲट्रिब्यूट
+Property	गुणधर्म
+Value	मूल्य
+Class	क्लास
+Tag	टॅग
+Selector	सिलेक्टर
+Style sheet	स्टाइलशीट
+Source	स्रोत
+Text	मजकूर
+Font	फॉन्ट
+Size	आकार
+Spacing	अंतर
+Margin	समास
+Indent	इंडेंट
+Alignment	संरेखन
+Colour	रंग
+Border	बॉर्डर
+Layout	मांडणी
+Panel	पॅनेल
+Tab	टॅब
+Window	विंडो
+Dialog	डायलॉग
+Ribbon	रिबन
+Toolbar	टूलबार
+Status bar	स्टेटस बार
+Button	बटण
+Field	फील्ड
+Shortcut	शॉर्टकट
+Command	कमांड
+View	दृश्य
+Theme	थीम
+Light	फिकट
+Dark	गडद
+High contrast	उच्च कॉन्ट्रास्ट
+Error	त्रुटी
+Warning	इशारा
+Message	संदेश
+Valid	वैध
+Invalid	अवैध
+Unsaved	जतन न केलेले
+Saved	जतन केले
+Applied	लागू केले
+Pending	प्रलंबित
+Missing	गहाळ
+Empty	रिक्त
+Unknown	अज्ञात
+Available	उपलब्ध
+Unavailable	अनुपलब्ध
+Read only	केवळ वाचनीय
+Printer	प्रिंटर
+Paper	कागद
+Sheet	ताव
+Header	शीर्षलेख
+Footer	तळलेख
+Outline	बाह्यरेखा
+Profile	प्रोफाइल
+Reader	वाचक
+Editor	संपादक
+Author	लेखक
+Title	शीर्षक
+Publisher	प्रकाशक
+Year	वर्ष
+Language	भाषा
+Library	लायब्ररी
+Collection	संग्रह
+Record	नोंद
+Item	आयटम
+Identifier	आयडेंटिफायर
+API key	API की
+Account	खाते
+Password	पासवर्ड
+Rule	नियम
+Pattern	पॅटर्न
+Regular expression	रेग्युलर एक्स्प्रेशन
+Match	जुळणी
+Replacement	बदली मजकूर
+History	इतिहास
+Version	आवृत्ती
+Backup	बॅकअप
+Report	अहवाल
+Result	परिणाम
+Quotation marks	अवतरण चिन्हे
+Dash	डॅश
+Superscript	सुपरस्क्रिप्ट
+Subscript	सबस्क्रिप्ट
+Bold	ठळक
+Italic	तिर्यक
+Underline	अधोरेखित
+! Commands	Commands and buttons take the polite imperative: उघडा, जतन करा, लागू करा. Never the -णे form
+! Address	The reader is addressed as तुम्ही, never तू or आपण; mostly the plain imperative without कृपया
+! Titles	Dialog titles take the same imperative as the command, or a noun
+! Status	What the program has done: passive past without a subject, जतन केले, लागू केले. What is under way: …करत आहे
+! Quotation marks	“…”, inside them ‘…’; also for '{0}' in English
+! Punctuation	Full stop, comma, colon without a space before, ellipsis …; no danda (।)
+! Digits	Western digits 0–9, because the program inserts such numbers
+! Numbers	Noun before the number: मसुदे: {0}. Avoid {0} मसुदे
+! Foreign words	Latin words and arguments keep their script; the ending stands after a space: EPUB मध्ये, HTML चा, {0} मध्ये. Loanwords in Devanagari take the ending directly: फाइलमध्ये, कोडमध्ये, डिझाइनमध्ये
+! Original, Revision	Feminine: मूळ प्रत, सुधारित प्रत; oblique मूळ प्रतीत, सुधारित प्रतीत. A copy of data is नक्कल, not प्रत
+! Spelling of ॲ	Write ॲ (U+0972), as in ॲट्रिब्यूट, not अ‍ॅ
+! Gender	दस्तऐवज, मसुदा, बदल, नियम, घटक, टॅब, परिच्छेद, अँकर are masculine; फाइल, निवड, लिंक, शैली, प्रतिमा feminine; पृष्ठ, संसाधन, पॅनेल neuter
+! Command named in a sentence	In quotation marks: “लागू करा” निवडा; “पूर्ववत करा” ने हा बदल मागे घेता येतो
+! Plan, stage (automation)	योजना, टप्पा
+! Content document	आशय दस्तऐवज; content = आशय
+! Entry (list, contents)	नोंद
+! Whitespace	रिक्त जागा
+! Wrap / unwrap (element)	आवरणात ठेवा / आवरण काढा
+! Fragment, spine, stream	फ्रॅगमेंट, स्पाइन, स्ट्रीम
+! Applied and unapplied draft	लागू केलेला मसुदा, लागू न केलेला मसुदा
+! Look up (dictionary)	अर्थ पाहा for the caption; शब्द शब्दकोशात पाहा in sentences
+! Attach	संलग्न करा

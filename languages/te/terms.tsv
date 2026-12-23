@@ -1,0 +1,285 @@
+Original	అసలు ప్రతి
+Revision	సవరణ ప్రతి
+Draft	డ్రాఫ్ట్
+Comparison	పోలిక
+Changes	మార్పులు
+Correction	దిద్దుబాటు
+Reviewed	సమీక్షించినది
+Synchronization	సమకాలీకరణ
+Code	కోడ్
+Design	డిజైన్
+Split	విభజన
+Workspace	వర్క్‌స్పేస్
+Panels	ప్యానెల్‌లు
+Inspector	ఇన్‌స్పెక్టర్
+Recovery versions	రికవరీ వెర్షన్‌లు
+Annotations	వ్యాఖ్యలు
+Highlight	హైలైట్
+Bookmarks	బుక్‌మార్క్‌లు
+Ink	ఇంక్
+OCR	OCR
+Scan	స్కాన్
+Source coordinates	మూల నిర్దేశాంకాలు
+Rules	నియమాలు
+Dry run	ట్రయల్ రన్
+Accept	ఆమోదించు
+Reject	తిరస్కరించు
+Soft hyphen	సాఫ్ట్ హైఫన్
+Contents	విషయసూచిక
+Index	పదసూచిక
+Manifest	మ్యానిఫెస్ట్
+Reading order (spine)	పఠన క్రమం (స్పైన్)
+Page list	పేజీ జాబితా
+Page marker	పేజీ మార్కర్
+Page break	పేజీ విరామం
+Metadata	మెటాడేటా
+Resources	వనరులు
+Anchor	యాంకర్
+Footnote	ఫుట్‌నోట్
+Endnote	ఎండ్‌నోట్
+Caption	క్యాప్షన్
+Heading	హెడ్డింగ్
+Styles	శైలులు
+Theme	థీమ్
+Proofing	ప్రూఫింగ్
+Spelling	స్పెల్లింగ్
+Grammar	వ్యాకరణం
+Dictionary	నిఘంటువు
+Suggestion	సూచన
+Validation	ధ్రువీకరణ
+Findings	కనుగొన్న అంశాలు
+Problems	సమస్యలు
+Citations	అనులేఖనాలు
+Bibliography	గ్రంథసూచి
+References	రిఫరెన్స్‌లు
+Locator	స్థాన సూచిక
+Citation style	అనులేఖన శైలి
+edition	ఎడిషన్
+Print profile	ప్రింట్ ప్రొఫైల్
+Preflight	ముందస్తు తనిఖీ
+Imposition	ఇంపోజిషన్
+Signature 16	16 పేజీల ఫారమ్
+Bleed	బ్లీడ్
+Crop marks	క్రాప్ గుర్తులు
+Gutter	గట్టర్
+Creep per sheet	ఒక్కో షీట్ జరుగుదల
+Running header	రన్నింగ్ హెడర్
+Duplex	రెండు వైపుల ప్రింట్
+Booklet	బుక్‌లెట్
+Hyphenation	హైఫనేషన్
+Minimum widow lines	పేజీ పైన కనీస పంక్తులు
+Minimum orphan lines	పేజీ దిగువన కనీస పంక్తులు
+PDF outline / bookmarks	PDF రూపురేఖ / బుక్‌మార్క్‌లు
+Transliteration	లిప్యంతరీకరణ
+Accessibility	యాక్సెసిబిలిటీ
+Image without alternative text	ప్రత్యామ్నాయ టెక్స్ట్ లేని చిత్రం
+Text with too little contrast	కాంట్రాస్ట్ మరీ తక్కువగా ఉన్న టెక్స్ట్
+Language	భాష
+Open	తెరువు
+Save	సేవ్ చేయి
+Save as	ఇలా సేవ్ చేయి
+Close	మూసివేయి
+Cancel	రద్దు చేయి
+Apply	వర్తింపజేయి
+OK	సరే
+Yes	అవును
+No	కాదు
+Insert	చొప్పించు
+Delete	తొలగించు
+Remove	తీసివేయి
+Replace	భర్తీ చేయి
+Edit	సవరించు
+Add	జోడించు
+Undo	చర్యరద్దు
+Redo	మళ్లీ చేయి
+Copy	కాపీ చేయి
+Cut	కత్తిరించు
+Paste	అతికించు
+Find	కనుగొను
+Search	వెతుకు
+Filter	ఫిల్టర్
+Select	ఎంచుకో
+Choose	ఎంచుకో
+Show	చూపు
+Hide	దాచు
+Move up	పైకి జరుపు
+Move down	కిందికి జరుపు
+Rename	పేరు మార్చు
+Discard	విస్మరించు
+Restore	పునరుద్ధరించు
+Reset	రీసెట్ చేయి
+Refresh	రిఫ్రెష్ చేయి
+Update	అప్‌డేట్ చేయి
+Import	దిగుమతి చేయి
+Export	ఎగుమతి చేయి
+Preview	ప్రివ్యూ
+Print	ప్రింట్ చేయి
+Publish	ప్రచురించు
+Run	అమలు చేయి
+Stop	ఆపు
+Continue	కొనసాగించు
+Retry	మళ్లీ ప్రయత్నించు
+Browse	బ్రౌజ్ చేయి
+New	కొత్తది
+Duplicate	నకలు చేయి
+Merge	విలీనం చేయి
+Undock	అన్‌డాక్ చేయి
+Zoom	జూమ్
+Settings	సెట్టింగ్‌లు
+Preferences	ప్రాధాన్యతలు
+Options	ఐచ్ఛికాలు
+Default	డిఫాల్ట్
+Custom	అనుకూలం
+Automatic	ఆటోమేటిక్
+None	ఏదీ లేదు
+All	అన్నీ
+Current	ప్రస్తుత
+Previous	మునుపటి
+Next	తదుపరి
+First	మొదటి
+Last	చివరి
+File	ఫైల్
+Folder	ఫోల్డర్
+Path	పాత్
+Document	పత్రం
+Book	పుస్తకం
+Project	ప్రాజెక్ట్
+Edition	ఎడిషన్
+Chapter	అధ్యాయం
+Section	విభాగం
+Page	పేజీ
+Paragraph	పేరా
+Sentence	వాక్యం
+Word	పదం
+Character	అక్షరం
+Line	పంక్తి
+Column	నిలువు వరుస
+Row	అడ్డు వరుస
+Cell	సెల్
+Table	పట్టిక
+List	జాబితా
+Image	చిత్రం
+Cover	కవర్
+Link	లింక్
+Target	గమ్యం
+Label	లేబుల్
+Note	గమనిక
+Marker	మార్కర్
+Selection	ఎంపిక
+Caret	కర్సర్
+Range	పరిధి
+Block	బ్లాక్
+Element	ఎలిమెంట్
+Attribute	ఆట్రిబ్యూట్
+Property	లక్షణం
+Value	విలువ
+Class	క్లాస్
+Tag	ట్యాగ్
+Selector	సెలెక్టర్
+Style sheet	స్టైల్‌షీట్
+Source	మూలం
+Text	టెక్స్ట్
+Font	ఫాంట్
+Size	పరిమాణం
+Spacing	అంతరం
+Margin	మార్జిన్
+Indent	ఇండెంట్
+Alignment	సమలేఖనం
+Colour	రంగు
+Border	సరిహద్దు
+Layout	లేఅవుట్
+Panel	ప్యానెల్
+Tab	ట్యాబ్
+Window	విండో
+Dialog	డైలాగ్
+Ribbon	రిబ్బన్
+Toolbar	టూల్‌బార్
+Status bar	స్థితి పట్టీ
+Button	బటన్
+Field	ఫీల్డ్
+Shortcut	షార్ట్‌కట్
+Command	ఆదేశం
+View	వీక్షణ
+Theme	థీమ్
+Light	లేత
+Dark	ముదురు
+High contrast	అధిక కాంట్రాస్ట్
+Error	లోపం
+Warning	హెచ్చరిక
+Message	సందేశం
+Valid	చెల్లుతుంది
+Invalid	చెల్లదు
+Unsaved	సేవ్ కాలేదు
+Saved	సేవ్ అయింది
+Applied	వర్తింపజేసినది
+Pending	పెండింగ్‌లో ఉంది
+Missing	లేదు
+Empty	ఖాళీ
+Unknown	తెలియదు
+Available	అందుబాటులో ఉంది
+Unavailable	అందుబాటులో లేదు
+Read only	చదవడానికి మాత్రమే
+Printer	ప్రింటర్
+Paper	కాగితం
+Sheet	షీట్
+Header	హెడర్
+Footer	ఫుటర్
+Outline	రూపురేఖ
+Profile	ప్రొఫైల్
+Reader	రీడర్
+Editor	ఎడిటర్
+Author	రచయిత
+Title	శీర్షిక
+Publisher	ప్రచురణకర్త
+Year	సంవత్సరం
+Language	భాష
+Library	లైబ్రరీ
+Collection	సేకరణ
+Record	రికార్డ్
+Item	అంశం
+Identifier	ఐడెంటిఫైయర్
+API key	API కీ
+Account	ఖాతా
+Password	పాస్‌వర్డ్
+Rule	నియమం
+Pattern	నమూనా
+Regular expression	రెగ్యులర్ ఎక్స్‌ప్రెషన్
+Match	సరిపోలిక
+Replacement	భర్తీ
+History	చరిత్ర
+Version	వెర్షన్
+Backup	బ్యాకప్
+Report	నివేదిక
+Result	ఫలితం
+Quotation marks	కొటేషన్ గుర్తులు
+Dash	డాష్
+Superscript	సూపర్‌స్క్రిప్ట్
+Subscript	సబ్‌స్క్రిప్ట్
+Bold	బోల్డ్
+Italic	ఇటాలిక్
+Underline	అండర్‌లైన్
+!form of commands	Buttons, menus, ribbon captions, command titles: short imperative in -చు / -యి (సేవ్ చేయి, తెరువు, చొప్పించు, తీసివేయి, ఎంచుకో). Never the noun -డం, never -ండి in a caption
+!sentences and address	Help, tooltips, errors and instructions address the reader politely as మీరు with -ండి (ఎంచుకోండి, సేవ్ చేయండి, మళ్లీ ప్రయత్నించండి). Leave మీరు out where the verb is enough
+!command named in a sentence	Write it as the caption, without quotation marks: వర్తింపజేయి నొక్కండి. Undo reverses it = చర్యరద్దుతో దీన్ని వెనక్కి తీసుకోవచ్చు
+!quotation marks	“…” everywhere, ‘…’ inside them. Ellipsis is …, full stop is ., no danda
+!digits	Western digits (0–9), as Telugu software does
+!numbers	Noun in the plural before the number: పత్రాలు: {0}. పంక్తి {0}, పేజీ {0} for one numbered thing
+!foreign words	Abbreviations and file names stay in Latin letters and take the case ending directly: EPUBలో, HTMLను, CSSకు, EPUBలు. A placeholder takes it the same way: {0}లో, {0}ను; better is a form that needs no ending
+!joining	English words in Telugu script that end in a consonant take a zero-width non-joiner before the ending: ఫైల్‌లో, ఫాంట్‌లు, ఎలిమెంట్‌ను
+!passive	Prefer active or intransitive (సేవ్ అయింది, మార్పులు వర్తించాయి) to -బడింది
+!spine	స్పైన్
+!stage (automation)	దశ
+!plan (automation)	ప్లాన్
+!pane	పేన్
+!wrap / unwrap (element)	చుట్టు / చుట్టు ఎలిమెంట్ తీసివేయి
+!transform rules	మార్పిడి నియమాలు
+!validation profile	ధ్రువీకరణ ప్రొఫైల్
+!properties	లక్షణాలు
+!invalid (before a noun)	చెల్లని
+!whitespace	ఖాళీ స్థలం
+!destination	గమ్యస్థానం
+!fragment	ఫ్రాగ్మెంట్
+!color theme names	లేత, ముదురు, సెపియా
+!floating window	ప్రత్యేక విండో
+!redock	తిరిగి డాక్ చేయి
+!glyph	గ్లిఫ్

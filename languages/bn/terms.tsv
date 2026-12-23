@@ -1,0 +1,278 @@
+Original	মূল পাঠ
+Revision	সংশোধিত পাঠ
+Draft	খসড়া
+Comparison	তুলনা
+Changes	পরিবর্তন
+Correction	সংশোধন
+Reviewed	পর্যালোচিত
+Synchronization	সিঙ্ক্রোনাইজেশন
+Code	কোড
+Design	ডিজাইন
+Split	বিভক্ত
+Workspace	ওয়ার্কস্পেস
+Panels	প্যানেল
+Inspector	ইন্সপেক্টর
+Recovery versions	পুনরুদ্ধার ভার্সন
+Annotations	টীকা
+Highlight	হাইলাইট
+Bookmarks	বুকমার্ক
+Ink	কালি
+OCR	OCR
+Scan	স্ক্যান
+Source coordinates	উৎস স্থানাঙ্ক
+Rules	নিয়ম
+Dry run	পরীক্ষামূলক চালনা
+Accept	গ্রহণ করুন
+Reject	প্রত্যাখ্যান করুন
+Soft hyphen	সফট হাইফেন
+Contents	সূচিপত্র
+Index	নির্ঘণ্ট
+Manifest	ম্যানিফেস্ট
+Reading order (spine)	পঠনক্রম (স্পাইন)
+Page list	পৃষ্ঠা তালিকা
+Page marker	পৃষ্ঠা চিহ্ন
+Page break	পৃষ্ঠা বিরতি
+Metadata	মেটাডেটা
+Resources	রিসোর্স
+Anchor	অ্যাঙ্কর
+Footnote	পাদটীকা
+Endnote	অন্ত্যটীকা
+Caption	ক্যাপশন
+Heading	হেডিং
+Styles	স্টাইল
+Theme	থিম
+Proofing	প্রুফিং
+Spelling	বানান
+Grammar	ব্যাকরণ
+Dictionary	অভিধান
+Suggestion	পরামর্শ
+Validation	যাচাই
+Findings	শনাক্ত বিষয়
+Problems	সমস্যা
+Citations	উদ্ধৃতি
+Bibliography	গ্রন্থপঞ্জি
+References	তথ্যসূত্র
+Locator	অবস্থান নির্দেশক
+Citation style	উদ্ধৃতির স্টাইল
+edition	সংস্করণ
+Print profile	প্রিন্ট প্রোফাইল
+Preflight	প্রিন্ট-পূর্ব পরীক্ষা
+Imposition	ইম্পোজিশন
+Signature 16	16 পৃষ্ঠার ফর্মা
+Bleed	ব্লিড
+Crop marks	কাটার চিহ্ন
+Gutter	বাঁধাইয়ের মার্জিন
+Creep per sheet	প্রতি শিটে সরণ
+Running header	চলমান হেডার
+Duplex	উভয় পিঠে প্রিন্ট
+Booklet	পুস্তিকা
+Hyphenation	হাইফেনেশন
+Minimum widow lines	পৃষ্ঠার শুরুতে ন্যূনতম লাইন
+Minimum orphan lines	পৃষ্ঠার শেষে ন্যূনতম লাইন
+PDF outline / bookmarks	PDF রূপরেখা / বুকমার্ক
+Transliteration	প্রতিবর্ণীকরণ
+Accessibility	অ্যাক্সেসযোগ্যতা
+Image without alternative text	বিকল্প টেক্সট ছাড়া ছবি
+Text with too little contrast	খুব কম কনট্রাস্টের টেক্সট
+Language	ভাষা
+Open	খুলুন
+Save	সংরক্ষণ করুন
+Save as	নতুন নামে সংরক্ষণ করুন
+Close	বন্ধ করুন
+Cancel	বাতিল করুন
+Apply	প্রয়োগ করুন
+OK	ঠিক আছে
+Yes	হ্যাঁ
+No	না
+Insert	সন্নিবেশ করুন
+Delete	মুছুন
+Remove	সরান
+Replace	প্রতিস্থাপন করুন
+Edit	সম্পাদনা করুন
+Add	যোগ করুন
+Undo	পূর্বাবস্থায় ফেরান
+Redo	আবার করুন
+Copy	কপি করুন
+Cut	কাট করুন
+Paste	পেস্ট করুন
+Find	খুঁজুন
+Search	অনুসন্ধান
+Filter	ফিল্টার
+Select	নির্বাচন করুন
+Choose	বেছে নিন
+Show	দেখান
+Hide	লুকান
+Move up	উপরে সরান
+Move down	নিচে সরান
+Rename	নাম পরিবর্তন করুন
+Discard	বাতিল করে দিন
+Restore	পুনরুদ্ধার করুন
+Reset	রিসেট করুন
+Refresh	রিফ্রেশ করুন
+Update	আপডেট করুন
+Import	আমদানি করুন
+Export	রপ্তানি করুন
+Preview	প্রিভিউ
+Print	প্রিন্ট করুন
+Publish	প্রকাশ করুন
+Run	চালান
+Stop	থামান
+Continue	চালিয়ে যান
+Retry	আবার চেষ্টা করুন
+Browse	ব্রাউজ করুন
+New	নতুন
+Duplicate	অনুলিপি তৈরি করুন
+Merge	একত্র করুন
+Undock	আলাদা করুন
+Zoom	জুম
+Settings	সেটিংস
+Preferences	পছন্দসমূহ
+Options	বিকল্প
+Default	ডিফল্ট
+Custom	কাস্টম
+Automatic	স্বয়ংক্রিয়
+None	কোনোটি নয়
+All	সব
+Current	বর্তমান
+Previous	পূর্ববর্তী
+Next	পরবর্তী
+First	প্রথম
+Last	শেষ
+File	ফাইল
+Folder	ফোল্ডার
+Path	পাথ
+Document	ডকুমেন্ট
+Book	বই
+Project	প্রকল্প
+Edition	সংস্করণ
+Chapter	অধ্যায়
+Section	বিভাগ
+Page	পৃষ্ঠা
+Paragraph	অনুচ্ছেদ
+Sentence	বাক্য
+Word	শব্দ
+Character	অক্ষর
+Line	লাইন
+Column	কলাম
+Row	সারি
+Cell	সেল
+Table	সারণি
+List	তালিকা
+Image	ছবি
+Cover	প্রচ্ছদ
+Link	লিঙ্ক
+Target	গন্তব্য
+Label	লেবেল
+Note	নোট
+Marker	চিহ্ন
+Selection	নির্বাচন
+Caret	কার্সর
+Range	পরিসর
+Block	ব্লক
+Element	এলিমেন্ট
+Attribute	অ্যাট্রিবিউট
+Property	বৈশিষ্ট্য
+Value	মান
+Class	ক্লাস
+Tag	ট্যাগ
+Selector	সিলেক্টর
+Style sheet	স্টাইল শিট
+Source	উৎস
+Text	টেক্সট
+Font	ফন্ট
+Size	আকার
+Spacing	ব্যবধান
+Margin	মার্জিন
+Indent	ইন্ডেন্ট
+Alignment	সারিবদ্ধকরণ
+Colour	রং
+Border	বর্ডার
+Layout	লেআউট
+Panel	প্যানেল
+Tab	ট্যাব
+Window	উইন্ডো
+Dialog	ডায়ালগ
+Ribbon	রিবন
+Toolbar	টুলবার
+Status bar	স্ট্যাটাস বার
+Button	বোতাম
+Field	ক্ষেত্র
+Shortcut	শর্টকাট
+Command	কমান্ড
+View	ভিউ
+Theme	থিম
+Light	হালকা
+Dark	গাঢ়
+High contrast	উচ্চ কনট্রাস্ট
+Error	ত্রুটি
+Warning	সতর্কতা
+Message	বার্তা
+Valid	বৈধ
+Invalid	অবৈধ
+Unsaved	অসংরক্ষিত
+Saved	সংরক্ষিত
+Applied	প্রয়োগ করা হয়েছে
+Pending	অপেক্ষমাণ
+Missing	অনুপস্থিত
+Empty	খালি
+Unknown	অজানা
+Available	উপলভ্য
+Unavailable	অনুপলভ্য
+Read only	শুধু পঠনযোগ্য
+Printer	প্রিন্টার
+Paper	কাগজ
+Sheet	শিট
+Header	হেডার
+Footer	ফুটার
+Outline	রূপরেখা
+Profile	প্রোফাইল
+Reader	পাঠক
+Editor	এডিটর
+Author	লেখক
+Title	শিরোনাম
+Publisher	প্রকাশক
+Year	বছর
+Language	ভাষা
+Library	লাইব্রেরি
+Collection	সংগ্রহ
+Record	রেকর্ড
+Item	আইটেম
+Identifier	শনাক্তকারী
+API key	API কী
+Account	অ্যাকাউন্ট
+Password	পাসওয়ার্ড
+Rule	নিয়ম
+Pattern	প্যাটার্ন
+Regular expression	রেগুলার এক্সপ্রেশন
+Match	মিল
+Replacement	প্রতিস্থাপন
+History	ইতিহাস
+Version	ভার্সন
+Backup	ব্যাকআপ
+Report	প্রতিবেদন
+Result	ফলাফল
+Quotation marks	উদ্ধৃতি চিহ্ন
+Dash	ড্যাশ
+Superscript	সুপারস্ক্রিপ্ট
+Subscript	সাবস্ক্রিপ্ট
+Bold	বোল্ড
+Italic	ইটালিক
+Underline	আন্ডারলাইন
+! Commands	Polite imperative everywhere, also on buttons and in the ribbon: সংরক্ষণ করুন, খুলুন, সরান. A caption that names a thing stays a noun (প্রিভিউ, তুলনা)
+! Address	আপনি, imperative in -উন/-আন; leave the pronoun out where possible
+! Spelling	Standard colloquial (চলিত) spelling: কোনো, নিচে, উপরে, রং, পাদটীকা, তৈরি, ফাঁকা, অনুযায়ী. No সাধু verb forms
+! Punctuation	Sentences end with the danda (।); a semicolon may divide clauses. Colon directly after the word, then a space. Quotation marks “…”. Ellipsis … is one character. Captions and titles have no danda
+! Digits	Write Western digits (0–9), because the program inserts Western digits
+! Number and noun	Noun first, then colon and number: খসড়া: {0}. In a sentence {0}টি is right for every number: {0}টি ডকুমেন্ট; the noun takes no plural ending
+! Endings	Latin names, abbreviations and arguments take a hyphen before the ending: EPUB-এ, EPUB-এর, PDF-টি, {0}-এর, {0}-এ. Loan words in Bengali letters take it directly: ফাইলের, ট্যাবে
+! Original and Revision	মূল পাঠ, সংশোধিত পাঠ. Before a format: মূল EPUB, সংশোধিত EPUB. Not মূল সংস্করণ, because সংস্করণ is only edition; version is ভার্সন
+! Source	HTML source and cited work: উৎস. “Source code” is উৎস কোড
+! Spine	In a sentence স্পাইন (স্পাইনে, স্পাইনের); reading order alone is পঠনক্রম
+! Note, annotation	Note = নোট, annotation = টীকা, footnote = পাদটীকা, endnote = অন্ত্যটীকা
+! Reference	Record of a cited source: তথ্যসূত্র. Reference inside code or to a file: রেফারেন্স
+! Undo reverses it	পূর্বাবস্থায় ফেরালে তা বাতিল হবে; as one step = একটি ধাপ হিসেবে
+! Unapplied	অপ্রয়োগকৃত (অপ্রয়োগকৃত খসড়া)
+! Dry run as a verb	পরীক্ষামূলকভাবে চালান
+! Stage of a plan	পর্যায় (step of Undo is ধাপ)
+! pane	পেন; panel is প্যানেল
+! Untranslated	EPUB, PDF, HTML, XHTML, CSS, XML, OCR, ID, Unicode, BookProof, file names, code
