@@ -8,6 +8,8 @@ public sealed partial class StudioWindow
         {
             control.Classes.Set( StudioClasses.PanelShown, State.AnnotationDisplay.Shown );
         }
+
+        HideInkTool();
     }
 
     private IBrush AnnotationBrush( string color ) => DesignTextBlock.AnnotationBrush( this, color );

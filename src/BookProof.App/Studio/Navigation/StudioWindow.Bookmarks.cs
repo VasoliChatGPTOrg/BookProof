@@ -13,6 +13,7 @@ public sealed partial class StudioWindow
         Reader.RegisterCommands( _commandRouter, UiText.Lookup );
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
+        AttachInkKeys();
         CleanView.Attach();
     }
 

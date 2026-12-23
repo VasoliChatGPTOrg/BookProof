@@ -18,6 +18,9 @@ public sealed class DesignTextRenderer( Control theme,
 
     public bool UsesUniformTypography => uniform is not null;
 
+    /// <summary>How much larger than in the book's own size the reader sees the text at a zoom. The ink on the text follows it.</summary>
+    public double TextScale( double zoom ) => uniform is null ? zoom * ( reading?.Scale ?? 1 ) : zoom;
+
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private ILookup<string, TextSegment>? _segmentsByPath;
     private readonly ( int Start, int End )[] _changes = ( workspace?.ShowOcrDifferences == false ? null : comparison )?.Changes.Select( change => side == BookSide.Original

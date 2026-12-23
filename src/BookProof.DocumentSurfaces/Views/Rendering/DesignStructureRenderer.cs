@@ -224,6 +224,7 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         host.Content = image;
         host.Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id );
         host.HorizontalAlignment = ImageAlignment( element );
+        document.Pictures[ element ] = host;
         AutomationProperties.SetName( host, alt ?? DocumentSurfacesText.DesignBookImage );
         ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? ( activate is null ? alt : DocumentSurfacesText.EditImageHelp ) );
         host.Loaded += ( _, _ ) => events.Start( async () =>

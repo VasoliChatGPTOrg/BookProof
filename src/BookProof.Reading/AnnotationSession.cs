@@ -43,6 +43,8 @@ public sealed class AnnotationSession : ISessionParticipant<EditingSession>
     public bool Owns( ReadingAnnotation annotation ) =>
         _session?.Workspace.Annotations.Any( item => ReferenceEquals( item, annotation ) ) == true;
 
+    public bool Owns( BlockInk ink ) => _session is { } session && ink.Strokes.All( stroke => session.Workspace.Ink.Contains( stroke ) );
+
     /// <summary>Anchor the mark to the selection that opened the dialog, including on a read-only original.</summary>
     public Task<ReadingAnnotation?> AddAsync( AnnotationKind kind, SourceBuffer source, string text, int anchor, int active,
         Func<ReadingAnnotation, Task<AnnotationNoteChoice?>> prompt )
@@ -65,6 +67,15 @@ public sealed class AnnotationSession : ISessionParticipant<EditingSession>
             return false;
         var expected = session.Workspace.Annotations;
         return Commit( session, expected, expected.Remove( annotation ) );
+    }
+
+    /// <summary>Removes all ink of one block as one Undo step.</summary>
+    public bool Remove( BlockInk ink )
+    {
+        if ( _session is not { } session || !Owns( ink ) )
+            return false;
+        session.ChangeInk( session.Workspace.Ink, session.Workspace.Ink.RemoveRange( ink.Strokes ) );
+        return true;
     }
 
     private async Task<ReadingAnnotation?> ApplyAsync( EditingSession session, ReadingAnnotation annotation, SourceBuffer? source,

@@ -231,7 +231,7 @@ public sealed partial class ReadingSuite
             ReadingAnnotation? selected = null;
             var source = false;
             List<AnnotationKind> created = [];
-            AnnotationCommands commands = new( () => view, () => selected, () => source, key => key );
+            AnnotationCommands commands = new( () => view, () => selected, () => null, () => source, key => key );
             var ids = commands.Register( router, kind =>
             {
                 created.Add( kind );
