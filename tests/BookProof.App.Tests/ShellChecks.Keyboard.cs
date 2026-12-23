@@ -1,4 +1,6 @@
+using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
 namespace Vipl.BookProof.App.Tests;
@@ -82,6 +84,61 @@ public sealed partial class ShellChecks
         string TreePath( Control control ) => string.Join( "/",
             control.GetSelfAndVisualAncestors().OfType<Control>().TakeWhile( visual => !ReferenceEquals( visual, studio.Ribbon ) ).Reverse()
                 .Select( visual => visual.GetType().Name + ( visual.Name is { Length: > 0 } name ? "#" + name : "" ) + ( visual.Classes.Count > 0 ? "." + string.Join( ".", visual.Classes ) : "" ) ) );
+    }
+
+    // QUALITY-01 (#57, 2beb37dd8) gives every Studio control one accent focus ring, and #436 asks for contents that serve the keyboard. The platform clips the ring to the bounds of a control that
+    // clips its own content, so a ring around a toggle command, a row, a slider or a splitter was there for the check above and never seen (#414). Fields, tabs and the Code editor mark their focus
+    // in their own way.
+    [ AvaloniaFact( DisplayName = "The focus ring of every kind of control is seen on all four sides" ) ]
+    public void FocusRingIsSeen()
+    {
+        const int ring = 2;
+        const double seen = 0.9;
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "workspace-reading", "book-contents" );
+        var home = Find<Button>( studio, "StudioApplicationMenu" );
+        var kinds = studio.GetVisualDescendants().OfType<Control>()
+            .Where( control => control is { Focusable: true, IsEffectivelyEnabled: true, IsEffectivelyVisible: true, TemplatedParent: null }
+                and not ( TextBox or NumericUpDown or TabItem or SourceTextArea ) && !ReferenceEquals( control, home ) )
+            .DistinctBy( control => ( control.GetType(), control.Classes.Contains( StudioClasses.Command ) ) )
+            .ToArray();
+        Type[] required = [ typeof( Button ), typeof( ToggleButton ), typeof( ListBoxItem ), typeof( Slider ), typeof( GridSplitter ) ];
+        Assert.True( required.All( type => kinds.Any( type.IsInstanceOfType ) ), "Not every kind of control is shown: " + string.Join( ", ", kinds.Select( Name ) ) );
+        foreach ( var control in kinds )
+        {
+            home.Focus( NavigationMethod.Pointer );
+            var before = RenderPixels( studio, 1, out var stride );
+            Assert.True( control.Focus( NavigationMethod.Tab ), Name( control ) + " takes no focus" );
+            studio.UpdateLayout();
+            var after = RenderPixels( studio, 1, out _ );
+            var corner = control.TranslatePoint( default, studio )!.Value;
+            var ( left, top ) = ( ( int ) Math.Round( corner.X ), ( int ) Math.Round( corner.Y ) );
+            var ( width, height ) = ( ( int ) control.Bounds.Width, ( int ) control.Bounds.Height );
+            double[] sides =
+            [
+                Changed( width, ( along, across ) => ( left + along, top + across ) ),
+                Changed( width, ( along, across ) => ( left + along, top + height - 1 - across ) ),
+                Changed( height, ( along, across ) => ( left + across, top + along ) ),
+                Changed( height, ( along, across ) => ( left + width - 1 - across, top + along ) )
+            ];
+            Assert.True( sides.All( side => side >= seen ),
+                $"{Name( control )} shows its focus on {string.Join( ", ", sides.Select( side => side.ToString( "P0", CultureInfo.InvariantCulture ) ) )} of its top, bottom, left and right" );
+            continue;
+
+            // The share of a side where the focus changed a pixel within the width of the ring.
+            double Changed( int length, Func<int, int, ( int X, int Y )> place ) => Enumerable.Range( 0, length )
+                .Count( along => Enumerable.Range( 0, ring ).Any( across => Differs( place( along, across ) ) ) ) / ( double ) length;
+
+            bool Differs( ( int X, int Y ) pixel )
+            {
+                var start = pixel.Y * stride + pixel.X * BytesPerPixel;
+                return !before.AsSpan( start, BytesPerPixel ).SequenceEqual( after.AsSpan( start, BytesPerPixel ) );
+            }
+        }
+
+        return;
+
+        static string Name( Control control ) => $"{control.GetType().Name} {control.Name ?? AutomationProperties.GetName( control )}".Trim();
     }
 
     [ AvaloniaFact( DisplayName = "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard" ) ]
