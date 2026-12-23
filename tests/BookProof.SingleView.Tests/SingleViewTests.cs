@@ -111,7 +111,7 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
 
-    /// <summary>The workspaces of #421 with their panes, on each small screen.</summary>
+    /// <summary>The workspaces of #420 and #421 with their panes, on each small screen.</summary>
     public static TheoryData<string, string[], int, int> PurposeWorkspaces
     {
         get
@@ -122,6 +122,8 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
                 ( 390, 844 ), ( 844, 390 ), ( 1280, 800 )
             } )
             {
+                data.Add( "review", [ "issues", "annotations" ], width, height );
+                data.Add( "publishing", [ "publication" ], width, height );
                 data.Add( "styles", [ "styles", "module-style-inventory", "inspector" ], width, height );
                 data.Add( "references", [ "notes", "module-index", "module-sources" ], width, height );
                 data.Add( "accessibility", [ "module-structure", "validation" ], width, height );
@@ -132,7 +134,7 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
         }
     }
 
-    // #421 ("Validate ... touch/desktop/browser layouts, screenshots"): each workspace and each of its panes keeps the targets of a finger and cuts nothing off.
+    // #421 ("Validate ... touch/desktop/browser layouts, screenshots") and #420 ("actual screenshots"): each workspace and each of its panes keeps the targets of a finger and cuts nothing off.
     // A long caption of the open tab used to push the command that collapses the ribbon off a phone in three of these workspaces.
     [ AvaloniaTheory( DisplayName = "A workspace with a purpose and its panes fit a phone, a phone on its side and a tablet" ) ]
     [ MemberData( nameof( PurposeWorkspaces ) ) ]

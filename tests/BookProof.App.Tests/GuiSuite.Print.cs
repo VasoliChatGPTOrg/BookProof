@@ -13,6 +13,19 @@ public abstract partial class GuiSuite
         return book;
     }
 
+    /// <summary>Exports the validated revision with the button of the open Publication panel (#600, #420) and reads the written file.</summary>
+    private protected static Book ExportFromPublicationPanel( StudioWindow studio, string path )
+    {
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
+        var export = Find<Button>( studio, "StudioPublicationExport" );
+        Assert.True( export.IsEnabled, "The panel does not offer Export for a validated revision: " + studio.CommandUnavailable( "export" ) );
+        export.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        // The export writes through a temporary file and moves it into place, so the file appears only once it is whole.
+        WaitForUi( () => File.Exists( path ), () => studio.GlobalStatus.Text ?? "" );
+        Settle( studio );
+        return Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
+    }
+
     /// <summary>The resource a pane header names; in Compare the label starts with the book's file name.</summary>
     private protected static string ShownResource( TextBlock file ) => file.Text!.Split( " · " )[ ^ 1 ];
 

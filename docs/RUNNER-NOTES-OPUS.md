@@ -92,6 +92,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   reads the source, and the layout gives lost media and a hidden element the same empty bounds.
 - **Not verified.** Windows, macOS and a real printer.
 
+## 2026-12-23 — Structure, Review and Publishing open for their purpose (#420)
+
+- **Assignment.** Runner Opus-3. The audit found the commands and panels of the three workspaces on main (#463, #464, #470, #600, #602).
+- **New.** Review opens with Contents, the annotations and, in front, the proofing findings. Publishing opens with the
+  Publication pane. The annotations pane has *Add note*, so a comment starts where the comments are listed.
+- **Check.** `PurposeWorkspacesShareOneSession` takes one session through the three workspaces with a valid and an invalid
+  draft, up to the exported book and back by Undo. The phone and tablet check of #421 also opens Review and Publishing.
+- **Limits.** Where a window has no room beside the text, the Publication pane waits behind its command (#467). The
+  mock-up's own Structure tab stays covered by the EPUB ribbon and the Structure pane. Real devices were not used.
+
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)
 
 - **Assignment.** #687 collects what the audits of #603, #388 and the citation work left without evidence. Most of its points have checks. Three had none.
