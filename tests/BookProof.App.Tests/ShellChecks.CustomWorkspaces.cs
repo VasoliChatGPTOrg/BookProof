@@ -60,6 +60,9 @@ public sealed partial class ShellChecks
             && placed.Single( button => button.Classes.Contains( "studio-unresolved-command" ) ) is { IsEnabled: false } missing
             && ToolTip.GetTip( missing ) as string == UiText.Format( ShellText.UnresolvedWorkspaceCommand, "future-command" ),
             "The placed commands are not the ribbon's own controls, or the unknown command is not shown disabled" );
+        // The views of the documents are built again while the tab stays, and its commands go on following their state.
+        Execute( studio, "view-code" );
+        Assert.True( studio.Commands[ "paste" ].Contains( paste ), "The placed command was forgotten together with the former views" );
         Assert.True( studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) ).GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == "Proofing desk" ),
             "The picker does not name the open custom workspace" );
         SaveCapture( studio, "custom-workspace-ribbon.png" );
