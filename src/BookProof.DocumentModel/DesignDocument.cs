@@ -143,6 +143,27 @@ public sealed partial class DesignDocument : IDisposable
     public ( int Start, int End )? BlockSourceRange( int index ) =>
         index >= 0 && index < Blocks.Count && SourceStart( Blocks[ index ] ) is { } start && _sourceEnds.TryGetValue( start, out var end ) && end > start ? ( start, end ) : null;
 
+    /// <summary>The source that was read, with the text typed into it since. Marks of the reader are found in it, as they are in the draft.</summary>
+    public string CurrentSource => _xhtml?.Source ?? _source;
+
+    /// <summary>The range of an element in <see cref="CurrentSource"/>, from its start tag to its end, or null for one that the parser implied.</summary>
+    public ( int Start, int End )? CurrentSourceRange( IElement element ) =>
+        SourceStart( element ) is { } start && _sourceEnds.TryGetValue( start, out var end ) && end > start
+            ? ( _xhtml?.CurrentOffset( start ) ?? start, _xhtml?.CurrentOffset( end ) ?? end )
+            : null;
+
+    /// <summary>The block that holds an offset of <see cref="CurrentSource"/> and the length of the block's text before that offset.</summary>
+    public ( int Block, int TextOffset )? TextAtCurrentSource( int offset )
+    {
+        for ( var index = 0; index < Blocks.Count; index ++ )
+        {
+            if ( CurrentSourceRange( Blocks[ index ] ) is { } range && range.Start <= offset && offset < range.End )
+                return ( index, Math.Min( RenderedLength( CurrentSource, range.Start, offset ), Blocks[ index ].TextContent.Length ) );
+        }
+
+        return null;
+    }
+
     public int? BlockAtSourceOffset( int offset )
     {
         for ( var i = 0; i < Blocks.Count; i ++ )
@@ -201,8 +222,7 @@ public sealed partial class DesignDocument : IDisposable
 
         var block = Blocks[ index ];
         var start = block.SourceReference!.Position.Index;
-        using var prefix = new HtmlParser().ParseDocument( _source[ start .. offset ] );
-        var textOffset = Math.Clamp( prefix.Body?.TextContent.Length ?? 0, 0, block.TextContent.Length );
+        var textOffset = Math.Min( RenderedLength( _source, start, offset ), block.TextContent.Length );
         return new( side, path, string.IsNullOrEmpty( block.Id ) ? null : block.Id, textOffset )
         {
             SourceOffset = offset,
@@ -217,7 +237,7 @@ public sealed partial class DesignDocument : IDisposable
         if ( element is null || SourceStart( element ) is not { } start )
             return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ) : null;
         var end = Math.Clamp( ElementSourceEnd( element, start ), start, _source.Length );
-        if ( location.SourceOffset is { } existing && existing >= start && existing <= end && RenderedLength( start, existing ) == location.TextOffset )
+        if ( location.SourceOffset is { } existing && existing >= start && existing <= end && RenderedLength( _source, start, existing ) == location.TextOffset )
             return existing;
         return SourceOffsetForText( start, end, Math.Clamp( location.TextOffset, 0, element.TextContent.Length ), preferPrevious );
     }
@@ -251,13 +271,13 @@ public sealed partial class DesignDocument : IDisposable
         return closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => SourceStart( b ) ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
     }
 
-    private int RenderedLength( int start, int end )
+    private static int RenderedLength( string source, int start, int end )
     {
-        using var prefix = new HtmlParser().ParseDocument( _source[ start .. end ] );
+        using var prefix = new HtmlParser().ParseDocument( source[ start .. end ] );
         return prefix.Body?.TextContent.Length ?? 0;
     }
 
-    public int TextOffsetInElement( int opening, int sourceOffset ) => RenderedLength( opening,
+    public int TextOffsetInElement( int opening, int sourceOffset ) => RenderedLength( _source, opening,
         Math.Clamp( sourceOffset, opening, _sourceEnds.GetValueOrDefault( opening, _source.Length ) ) );
 
     public int SourceOffsetInElement( int opening, int textOffset, bool preferPrevious ) => SourceOffsetForText( opening,
