@@ -211,8 +211,12 @@ public sealed partial class PreparationChecks
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "¿";
         Assert.True( status.Text == AutomationText.TransformDryRunStale && !apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 0,
             "An edited rule left the dry run's changes to apply" );
+        Assert.Empty( Find<SelectableTextBlock>( dialog, "TransformCompareBefore" ).Inlines! );
+        Assert.Empty( Find<SelectableTextBlock>( dialog, "TransformCompareAfter" ).Inlines! );
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "?";
         Assert.True( apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 2, "Restoring the rule did not restore its dry run" );
+        Assert.Equal( "!", CompareMarked( dialog, "TransformCompareBefore" ) );
+        Assert.Equal( "?", CompareMarked( dialog, "TransformCompareAfter" ) );
 
         var broken = draft + "<broken>";
         studio.Session.UpdateDraft( buffer, broken );
