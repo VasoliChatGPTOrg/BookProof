@@ -5,6 +5,20 @@ namespace Vipl.BookProof.Projection.Tests;
 public sealed partial class ProjectionSuite
 {
 
+    // #675. Review compares declared owners by kind and declaring depth, skipping inert wrappers.
+    [ Fact ]
+    public async Task DeclarationIdentity()
+    {
+        var original = DefaultProjection( await Html( "<p class='outer'><span class='inner' lang='en'>word</span></p>" ) );
+        var inert = DefaultProjection( await Html( "<p class='outer'><span><span class='inner' lang='en'>word</span></span></p>" ) );
+        var swapped = DefaultProjection( await Html( "<p class='inner'><span class='outer' role='en'>word</span></p>" ) );
+        var token = original.Tokens.First( item => item.Value == "word" );
+        Assert.True( original.SameDeclaredStyles( token, inert, token ) );
+        Assert.True( original.SameSemantics( token, inert, token ) );
+        Assert.False( original.SameDeclaredStyles( token, swapped, token ) );
+        Assert.False( original.SameSemantics( token, swapped, token ) );
+    }
+
     // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
     // cited): every phase keeps the text offsets, styles, page markers and referenced-first note order for each
     // comparison option. Issue #501 (TD-54) removed the inline annotation list, which nothing has read since the
