@@ -42,7 +42,7 @@ public sealed partial class ReviewEngineSuite
         var rejected = false;
         try
         {
-            await session.ReplaceChangeAsync( comparison, comparison.Changes[ 0 ], "\0", ct: TestContext.Current.CancellationToken );
+            await session.ReviewChangeAsync( comparison, comparison.Changes[ 0 ], ChangeReviewAction.ApplyCorrection, "\0", ct: TestContext.Current.CancellationToken );
         }
         catch ( Exception e ) when ( e is XmlException or ArgumentException or InvalidDataException )
         {
