@@ -5,6 +5,41 @@ namespace Vipl.BookProof.WorkspaceModel.Tests;
 
 public sealed class WorkspaceSuite
 {
+    // #647 and #675. An absent module keeps its saved slot. Invalid IDs cannot claim the next region.
+    [ Fact ]
+    public void RestoresOnlyPortableModulePanes()
+    {
+        var pane = "module-".PadRight( PortableIdentifier.MaximumLength, 'x' );
+        var invalid = pane + "x";
+        var saved = new WorkspaceDockingState
+        {
+            Panes = new( StringComparer.Ordinal )
+            {
+                [ pane ] = new()
+                {
+                    Region = ToolDockRegion.Left,
+                    Pinned = true
+                },
+                [ invalid ] = new()
+                {
+                    Region = ToolDockRegion.Right
+                }
+            },
+            Selected = new()
+            {
+                [ ToolDockRegion.Left ] = pane,
+                [ ToolDockRegion.Right ] = invalid
+            }
+        };
+
+        var restored = WorkspaceDockingState.Normalize( saved );
+        Assert.True( restored.Panes[ pane ].Pinned );
+        Assert.Equal( pane, restored.Selected[ ToolDockRegion.Left ] );
+        Assert.DoesNotContain( invalid, restored.Panes.Keys );
+        Assert.DoesNotContain( ToolDockRegion.Right, restored.Selected.Keys );
+        Assert.Equal( invalid, saved.Selected[ ToolDockRegion.Right ] );
+    }
+
     // #432 and #647: pre-workspace layout files keep their original defaults without loading a Studio package.
     [ Fact( DisplayName = "Legacy layouts keep their original initial tabs and optional ribbons in either mode" ) ]
     public void LegacyLayouts()
