@@ -368,6 +368,14 @@ internal sealed partial class SingleViewSuite
         Settle( view );
         StatusTexts.Check( view, status, "In a comparison", ( TextBlock ) studio.ValidationStatus.Content!, reviewed );
         report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-compare", "single-view", "light" );
+        // #61 and #63: the bar is the only place of the reason of a failure, so a phone shows all of it.
+        studio.ReportEventFailure( new InvalidDataException( "End of Central Directory record could not be found in the file that was chosen." ) );
+        Settle( view );
+        StatusTexts.Check( view, status, "After a failure", ( TextBlock ) studio.ValidationStatus.Content! );
+        var reason = studio.GlobalStatus.TextLayout;
+        Assert.True( reason.TextLines.Sum( line => line.Length ) >= studio.GlobalStatus.Text!.Length && reason.TextLines.All( line => !line.HasCollapsed ),
+            "The reason is cut: " + studio.GlobalStatus.Text );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-failure", "single-view", "light" );
     } );
     }
 

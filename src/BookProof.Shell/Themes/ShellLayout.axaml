@@ -143,6 +143,9 @@
   <Style Selector="Window.studio TextBlock.studio-status-language">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
   </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-failure">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-status-issues">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
   </Style>

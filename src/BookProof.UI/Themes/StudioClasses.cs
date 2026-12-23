@@ -349,6 +349,7 @@ public static class StudioClasses
     public const string StatusAction = "studio-status-action";
     public const string StatusDocument = "studio-status-document";
     public const string StatusDrafts = "studio-status-drafts";
+    public const string StatusFailure = "studio-status-failure";
     public const string StatusIssues = "studio-status-issues";
     public const string StatusLanguage = "studio-status-language";
     public const string StatusMessages = "studio-status-messages";

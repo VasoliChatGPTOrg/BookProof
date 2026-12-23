@@ -70,6 +70,14 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the reason of a failure can be read in the status bar (#61, #63)
+
+- **What was wrong.** A command that fails answers only in the status bar, where the message was cut to its first words and looked like any other.
+- **What is new.** `StatusPanel.ShowFailure` owns the state until the next message. The reason takes the room of the position and the note on processing;
+  if that is not enough it gets a row of its own, up to four lines, and it is drawn in the color of a danger.
+- **Checks.** `ShellChecks.StatusBarShowsFailure` (1920 to 480 DIP) and `SingleViewTests.PhoneStatus` (390 and 320), in English and both Serbian scripts.
+- **Limits.** A reason of more than four lines is still cut. What a message says is not part of this change.
+
 ## 2026-12-23 — dialogs that a phone can use to their last field (#573)
 
 - **How it was found.** A trial ran every available command and pressed every enabled button of the single view with touch, at 390 × 844, 844 × 390 and 1280 × 800.

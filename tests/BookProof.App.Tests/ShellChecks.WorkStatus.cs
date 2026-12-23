@@ -37,12 +37,9 @@ public sealed partial class ShellChecks
     [ InlineData( "en" ) ]
     [ InlineData( "sr-Latn" ) ]
     [ InlineData( "sr-Cyrl" ) ]
-    public void StatusBarWithRunningWork( string language ) => WithInterfaceLanguageRestored( () =>
+    public void StatusBarWithRunningWork( string language ) => WithComparisonBar( language,
+        ( studio, bar ) =>
     {
-        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-        var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-        Execute( studio, "mode-compare" );
-        var bar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( StudioClasses.Status ) );
         var cancel = ( TextBlock ) Find<Button>( studio, "StudioWorkCancel" ).Content!;
         TextBlock[] state = [ ( TextBlock ) Find<Button>( studio, "StudioStatusDrafts" ).Content!, ( TextBlock ) studio.ValidationStatus.Content! ];
         foreach ( var width in new[]
@@ -73,7 +70,6 @@ public sealed partial class ShellChecks
         }
 
         Assert.True( Find<TextBlock>( studio, "StudioStatusReviewed" ).IsVisible, "The comparison shows no reviewed count" );
-        studio.CloseTestSession();
     } );
 
     // #63 with the Cancel of running work from #61 (a22efc5b2). An opened book belongs to the session before its comparison and
@@ -111,4 +107,43 @@ public sealed partial class ShellChecks
 
         string? Changes() => Find<TextBlock>( studio, "StudioChangeCount" ).Text;
     }
+
+    // Issues #61 (one status bar) and #63: in a real window of 1280 DIP a file that is no book was answered by "Could not complete Ope…". The bar is the
+    // only place of the reason, so it must be readable there without a pointer, and it must not look like an ordinary message.
+    [ AvaloniaTheory( DisplayName = "The status bar shows the whole reason of a failure at every width until the next message" ) ]
+    [ InlineData( "en" ) ]
+    [ InlineData( "sr-Latn" ) ]
+    [ InlineData( "sr-Cyrl" ) ]
+    public void StatusBarShowsFailure( string language ) => WithComparisonBar( language,
+        ( studio, bar ) =>
+    {
+        foreach ( var width in new[]
+        {
+            1920, 1480, 1280, 1000, 700, 480
+        } )
+        {
+            ResizeStudio( studio, width );
+            studio.Files.Pick = ( _, _ ) => Task.FromException<string?>( new InvalidDataException( "End of Central Directory record could not be found in the file that was chosen." ) );
+            Execute( studio, "open-revision" );
+            studio.UpdateLayout();
+            var message = studio.GlobalStatus;
+            StatusTexts.Check( studio, bar, $"{width} DIP after a failure", ( TextBlock ) studio.ValidationStatus.Content! );
+            Assert.True( message.Classes.Contains( StudioClasses.StatusFailure ) && message.TextLayout.TextLines.All( line => !line.HasCollapsed ) &&
+                message.TextLayout.TextLines.Sum( line => line.Length ) >= message.Text!.Length && message.TextLayout.Height <= message.Bounds.Height + 1,
+                $"The reason is cut at {width} DIP: {message.Text}" );
+            SaveCapture( studio, $"status-failure-{language}-{width}.png" );
+            studio.GlobalStatus.Text = ShellText.Saved;
+            Assert.False( message.Classes.Contains( StudioClasses.StatusFailure ), "The next message still looks like a failure" );
+        }
+    } );
+
+    /// <summary>Runs a check on the status bar of a comparison in the language, then restores the language of the interface.</summary>
+    private void WithComparisonBar( string language, Action<StudioWindow, Grid> check ) => WithInterfaceLanguageRestored( () =>
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+        var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+        Execute( studio, "mode-compare" );
+        check( studio, studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( StudioClasses.Status ) ) );
+        studio.CloseTestSession();
+    } );
 }
