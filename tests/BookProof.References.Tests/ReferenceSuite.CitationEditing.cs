@@ -49,12 +49,19 @@ public sealed partial class ReferenceSuite
         session.ChangeCitations( session.Project.Citations, library );
         var bytes = session.Project.After!.Resources.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
         var caret = source.IndexOf( "(A, 1)", StringComparison.Ordinal );
-        Assert.True( Count( CitationUnlinkScope.Selection ) == 1
-            && Count( CitationUnlinkScope.Document ) == 2
-            && Count( CitationUnlinkScope.Book ) == 3, "The unlink scopes did not hold the selection's, the document's and the book's citations" );
+        var revision = session.Project.After!;
+        var cancellation = TestContext.Current.CancellationToken;
+        var scopes = CitationUnlinking.Choices( library, revision, new( buffer, source, caret, caret ), cancellation );
+        Assert.Equal( [ CitationUnlinkScope.Selection, CitationUnlinkScope.Document, CitationUnlinkScope.Book ], scopes.Keys );
+        Assert.Equal( [ 1, 2, 3 ], scopes.Values.Select( occurrences => occurrences.Length ) );
+        foreach ( var ( scope, occurrences ) in scopes )
+        {
+            Assert.True( occurrences.SequenceEqual( CitationUnlinking.Select( library, revision, scope, buffer.Path, source, caret, caret, cancellation ) ) );
+        }
+
+        Assert.Equal( CitationUnlinkScope.Book, Assert.Single( CitationUnlinking.Choices( library, revision, null, cancellation ) ).Key );
         var history = session.HistoryCount;
-        var chosen = CitationUnlinking.Select( library, session.Project.After!, CitationUnlinkScope.Document, "a.xhtml", source, caret, caret, ct: TestContext.Current.CancellationToken );
-        session.ChangeCitations( library, CitationUnlinking.Without( library, chosen ) );
+        session.ChangeCitations( library, CitationUnlinking.Without( library, scopes[ CitationUnlinkScope.Document ] ) );
         Assert.True( session.Project.Citations.Occurrences.Single() == library.Occurrences[ 2 ]
             && session.Project.Citations.Items.Length == library.Items.Length
             && session.Project.After!.Resources.All( entry => entry.Value.SequenceEqual( bytes[ entry.Key ] ) )
@@ -64,7 +71,6 @@ public sealed partial class ReferenceSuite
         Assert.True( buffer.Draft == source, "Unlinking touched the open source" );
         return;
         CitationOccurrence Cited( string path, string id, string text, int start ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, id, text, start ), [ new( key ) ] );
-        int Count( CitationUnlinkScope scope ) => CitationUnlinking.Select( library, session.Project.After!, scope, "a.xhtml", source, caret, caret, ct: TestContext.Current.CancellationToken ).Length;
     }
 
     [ Fact( DisplayName = "Editing finds the one linked citation at the caret, keeps its identity and anchor, and refuses a changed anchor or a repeated record" ) ]

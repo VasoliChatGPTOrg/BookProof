@@ -5,11 +5,12 @@ namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// What a content document holds that the engine leaves out or sets as something else (#417): embedded pages and canvases, media
-/// without anything to print in its place, <c>epub:switch</c>, whose cases all print, and the MathML the engine does not lay out.
+/// without anything to print in its place, lists of choices that show several at once, <c>epub:switch</c>, whose cases all print, and the MathML the engine does not lay out.
 /// </summary>
 internal static class PrintUnsupportedContent
 {
-    private const string Canvas = "canvas", Video = "video", Audio = "audio", Poster = "poster", EpubSwitch = "epub:switch";
+    private const string Canvas = "canvas", Video = "video", Audio = "audio", EpubSwitch = "epub:switch";
+    private const string Input = "input", Select = "select", Multiple = "multiple", Size = "size", UnreadOptions = "optgroup, option[label]";
     private const string Math = "math", Annotation = "annotation", AnnotationXml = "annotation-xml", FormulaIdPrefix = "bookproof-formula-";
 
     /// <summary>The elements of a formula the engine sets as they are, and those that only align or describe others.</summary>
@@ -97,10 +98,23 @@ internal static class PrintUnsupportedContent
     private static bool LeavesOut( IElement element ) => element.LocalName switch
     {
         HtmlTags.Iframe or Canvas or EpubSwitch => true,
-        Video => !element.HasAttribute( Poster ) && !HasFallback( element ),
+        HtmlTags.Object or HtmlTags.Embed => !HasFallback( element ) && !IsPicture( element ),
+        Input => string.Equals( element.GetAttribute( MarkupAttributes.Type ), HtmlTags.SvgImage, StringComparison.OrdinalIgnoreCase ),
+        Select => element.HasAttribute( Multiple ) || ( int.TryParse( element.GetAttribute( Size ), out var rows ) && rows > 1 ) || element.QuerySelector( UnreadOptions ) is not null,
+        Video => !element.HasAttribute( MarkupAttributes.Poster ) && !HasFallback( element ),
         Audio => !HasFallback( element ),
         _ => false
     };
+
+    /// <summary>Whether an embedded object is a picture, which the engine draws, by the type it states or the name of its file.</summary>
+    private static bool IsPicture( IElement embedded )
+    {
+        const string picture = "image/", data = "data:";
+        var address = embedded.GetAttribute( MarkupAttributes.Data ) ?? embedded.GetAttribute( MarkupAttributes.Src ) ?? "";
+        return ( embedded.GetAttribute( MarkupAttributes.Type ) ?? "" ).StartsWith( picture, StringComparison.OrdinalIgnoreCase )
+            || address.StartsWith( data + picture, StringComparison.OrdinalIgnoreCase )
+            || EpubFormat.MediaTypeFor( Path.GetExtension( address ).ToLowerInvariant() ).StartsWith( picture, StringComparison.Ordinal );
+    }
 
     /// <summary>Whether media holds text or a picture, which the engine prints in its place.</summary>
     private static bool HasFallback( IElement media ) => !string.IsNullOrWhiteSpace( media.TextContent ) || media.QuerySelector( HtmlTags.Image ) is not null;

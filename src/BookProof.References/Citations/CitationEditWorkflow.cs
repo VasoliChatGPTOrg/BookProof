@@ -85,17 +85,7 @@ internal sealed class CitationEditWorkflow( Func<EditingSession?> current )
     {
         if ( Capture() is not { } target )
             return null;
-        var scopes = await Task.Run( () => ( input is null ? [ CitationUnlinkScope.Book ] : Enum.GetValues<CitationUnlinkScope>() )
-                .ToDictionary( scope => scope,
-                    scope => CitationUnlinking.Select( target.Library,
-                        target.Revision,
-                        scope,
-                        input?.Buffer.Path ?? "",
-                        input?.Text ?? "",
-                        input?.Anchor ?? 0,
-                        input?.Active ?? 0,
-                        ct ) ),
-            ct );
+        var scopes = await Task.Run( () => CitationUnlinking.Choices( target.Library, target.Revision, input, ct ), ct );
         if ( !Current( target ) )
             return null;
         var initial = scopes.First( scope => !scope.Value.IsEmpty ).Key;
@@ -124,5 +114,5 @@ internal sealed class CitationEditWorkflow( Func<EditingSession?> current )
 
     private CitationEditTarget? Capture() => CitationEditTarget.Capture( current() );
 
-    private bool Current( CitationEditTarget target ) => ReferenceEquals( current(), target.Session ) && target.IsCurrent && ReferenceEquals( target.Session.Project.Citations, target.Library );
+    private bool Current( CitationEditTarget target ) => ReferenceEquals( current(), target.Session ) && target.LibraryIsCurrent;
 }

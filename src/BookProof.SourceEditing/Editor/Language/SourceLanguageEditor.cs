@@ -1,5 +1,3 @@
-using NativeEditor = AvaloniaEdit.TextEditor;
-
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Resolves a Code or Design language target and checks it again after each asynchronous operation.</summary>
@@ -11,23 +9,16 @@ public sealed class SourceLanguageEditor( ISourceCommandHost host )
 
     private SourceSelectionState Selections => host.Selections;
 
-    private sealed record LanguageContext( EditingSession Session,
-        Book Book,
-        SourceBuffer Buffer,
-        string Text,
-        int Revision,
-        string Profile,
-        EditorView Editor,
-        int Anchor,
-        int Active,
-        NativeEditor? Code,
-        int Caret,
-        int Start,
-        int Length,
-        ParagraphSelection? Paragraph ) : SourceSnapshot( Session, Book, Buffer, Text, Revision );
+    private sealed record LanguageContext( SourceSnapshot Source, string Profile, EditorView Editor, ParagraphSelection? Paragraph );
 
-    private bool CurrentLanguageContext( LanguageContext context, bool document ) => Selections.OwnsSource( context ) && context.DraftUnchanged && State.Editor == context.Editor && host.ValidationProfileKey() == context.Profile &&
-        ( document || ( context.Code is not null ? Selections.UsesCode && host.IsCurrent( context.Buffer, context.Code ) && SourceSelectionState.SameSelection( context.Code, context.Caret, context.Start, context.Length ) : !Selections.UsesCode && host.StyleSelection == context.Paragraph ) );
+    private bool CurrentLanguageContext( LanguageContext context, bool document )
+    {
+        if ( !Selections.OwnsSource( context.Source ) || !context.Source.DraftUnchanged || State.Editor != context.Editor || host.ValidationProfileKey() != context.Profile )
+            return false;
+        return document || ( context.Source is SourceContext code
+            ? Selections.UsesCode && host.IsCurrent( code.Buffer, code.Editor ) && SourceSelectionState.SameSelection( code.Editor, code.Caret, code.Start, code.Length )
+            : !Selections.UsesCode && host.StyleSelection == context.Paragraph );
+    }
 
     public async Task EditLanguageAsync( bool document, LatestOperation.Ticket work )
     {
@@ -37,92 +28,78 @@ public sealed class SourceLanguageEditor( ISourceCommandHost host )
         var context = CaptureLanguageContext();
         host.ShowStatus( SourceEditingText.ReadingTheLanguageTarget );
         var target = await Task.Run( () => DescribeLanguageTarget( context, document, work.Token ), work.Token );
-        if ( !work.IsCurrent )
+        if ( !Current( SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry ) )
             return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            host.ShowStatus( SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry );
-            return;
-        }
         var profile = ValidationProfile.FromJson( context.Profile );
         var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
-        var choice = await host.LanguageAsync( context.Buffer.Path, target, canSet );
+        var choice = await host.LanguageAsync( context.Source.Buffer.Path, target, canSet );
         if ( choice is null )
         {
             host.ShowStatus( SourceEditingText.LanguageEditCanceled );
             return;
         }
-        if ( !work.IsCurrent )
+        var changed = SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas;
+        if ( !Current( changed ) )
             return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            host.ShowStatus( SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas );
+        var preview = await Task.Run( () => SourceLanguage.Preview( context.Source.Text, target, choice, profile, work.Token ), work.Token );
+        if ( !Current( changed ) )
             return;
-        }
-        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile, work.Token ), work.Token );
-        if ( !work.IsCurrent )
-            return;
-        if ( !CurrentLanguageContext( context, document ) )
-        {
-            host.ShowStatus( SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas );
-            return;
-        }
         if ( preview.Changes.Count == 0 )
         {
             host.ShowStatus( SourceEditingText.TargetLanguageIsUnchanged );
             return;
         }
         ApplyLanguagePreview( context, preview );
-        host.ShowStatus( ControlsText.Format( SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? SourceEditingText.LanguageDocumentTarget : ControlsText.Format( SourceEditingText.LanguageElementTarget, target.Name ) ) );
+        host.ShowStatus( ControlsText.Format( SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? SourceEditingText.LanguageDocumentTarget : ControlsText.Format( SourceEditingText.ElementTarget, target.Name ) ) );
+        return;
+
+        bool Current( string refusal )
+        {
+            if ( !work.IsCurrent )
+                return false;
+            if ( CurrentLanguageContext( context, document ) )
+                return true;
+            host.ShowStatus( refusal );
+            return false;
+        }
     }
 
     /// <summary>The active revision draft, Code selection or Design paragraph and profile that a language edit targets.</summary>
     private LanguageContext CaptureLanguageContext()
     {
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var code = Selections.UsesCode ? host.RevisionEditor( buffer.Path ) : null;
-        var selection = code is null ? default : SourceSelection.Capture( code );
-        return new LanguageContext( Session,
-            Session.Project.After!,
-            buffer,
-            buffer.Draft,
-            buffer.Revision,
-            host.ValidationProfileKey(),
-            State.Editor,
-            selection.Anchor,
-            selection.Active,
-            code,
-            code?.CaretOffset ?? 0,
-            code?.SelectionStart ?? 0,
-            code?.SelectionLength ?? 0,
-            host.StyleSelection );
+        var source = Selections.UsesCode && host.RevisionEditor( buffer.Path ) is { } editor
+            ? Selections.ReadCode( buffer, editor, Session.Project.After! ) : Selections.CaptureSource( buffer );
+        return new( source, host.ValidationProfileKey(), State.Editor, host.StyleSelection );
     }
 
     /// <summary>The document root, the Code selection's element, or the Design paragraph's exact source element.</summary>
     private static SourceLanguageTarget DescribeLanguageTarget( LanguageContext context, bool document, CancellationToken token )
     {
-        if ( document || context.Code is not null )
+        var code = context.Source as SourceContext;
+        var source = context.Source.Text;
+        if ( document || code is not null )
         {
-            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document, token );
+            return SourceLanguage.Describe( source, code?.Anchor ?? 0, code?.Caret ?? 0, document, token );
         }
 
-        using var model = new DesignDocument( context.Text );
+        using var model = new DesignDocument( source );
         if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || DesignDocument.SourceStart( model.Blocks[ context.Paragraph.Index ] ) is not { } offset )
         {
             throw new InvalidDataException( SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget );
         }
 
-        return SourceLanguage.Describe( context.Text, offset, offset, ct: token );
+        return SourceLanguage.Describe( source, offset, offset, ct: token );
     }
 
     /// <summary>Writes the language preview into the draft and keeps the Code selection and Design paragraph on the same target.</summary>
     private void ApplyLanguagePreview( LanguageContext context, SourceCleanupPreview preview )
     {
-        var buffer = context.Buffer;
+        var buffer = context.Source.Buffer;
         Session.UpdateDraft( buffer, preview.After );
-        if ( context.Code is { } editor && host.IsCurrent( buffer, editor ) )
+        if ( context.Source is SourceContext code && host.IsCurrent( buffer, code.Editor ) )
         {
-            new SourceSelection( preview.MapOffset( context.Anchor ), preview.MapOffset( context.Active ) ).Restore( editor, true );
+            new SourceSelection( preview.MapOffset( code.Anchor ), preview.MapOffset( code.Caret ) ).Restore( code.Editor, true );
         }
 
         if ( context.Paragraph is not null )

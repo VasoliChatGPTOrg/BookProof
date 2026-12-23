@@ -38,6 +38,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **New page.** [PRINT-CAPABILITIES.md](design/PRINT-CAPABILITIES.md) states what the engine sets and its limits.
 - **Corrected.** Content the engine cannot set (`iframe`, `canvas`, parts of MathML, `epub:switch`) and a formula past the
   edge of its page are findings now (`PrintUnsupportedContent.cs`). The anchor of a cell names no `tbody` the source lacks.
+- **Measured.** The check of 10,000 formulas takes 0.6 s of a 21 s print of 667 pages.
 - **Limits.** The page lists them. An element the book hides with `display: none` is reported too: the scan
   reads the source, and the layout gives lost media and a hidden element the same empty bounds.
 - **Not verified.** Windows, macOS and a real printer.

@@ -38,6 +38,8 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
 
 - **Reported, not set.** The print names the document and the element in a finding (`PrintUnsupported.UnsupportedContent`):
   - `iframe`, `canvas`, and `video` or `audio` without fallback text or a poster print nothing;
+  - `object` and `embed` print nothing where they hold neither a picture nor fallback text, and so does an `input` picture;
+  - a `select` that shows several choices, groups or labels them prints one choice or none;
   - `mfenced` loses its fences and separators, `mlabeledtr` its label and `menclose` its enclosure; content MathML
     prints nothing; `mstack` and `mlongdiv` run together on one line;
   - `epub:switch` prints its case and its default.

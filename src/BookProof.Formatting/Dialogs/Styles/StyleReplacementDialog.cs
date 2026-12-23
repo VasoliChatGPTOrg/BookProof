@@ -55,7 +55,7 @@ public sealed class StyleReplacementDialog : StyleCatalogDialog
             try
             {
                 var result = preview( from.Id, to.Id, path );
-                matches.ItemsSource = result.Matches.Select( match => ControlsText.Format( match.Replaced ? FormattingText.StyleReplacementRow : FormattingText.StyleReplacementSkippedRow,
+                matches.ItemsSource = result.Matches.Select( match => ControlsText.Format( match.Replaced ? FormattingText.StyleUseRow : FormattingText.StyleReplacementSkippedRow,
                     match.Path, match.BlockIndex + 1, match.Tag, match.Excerpt ) ).ToArray();
                 status.Text = PreviewStatus( result.DraftConflicts, ControlsText.Format( FormattingText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
                 if ( result.DraftConflicts.IsEmpty && result.Replaced > 0 )

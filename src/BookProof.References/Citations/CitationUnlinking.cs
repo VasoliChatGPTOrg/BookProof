@@ -29,6 +29,37 @@ public static class CitationUnlinking
         return [ .. CitationTargets.InDocument( library, revision, path, selection, ct ).Select( target => target.Occurrence ) ];
     }
 
+    /// <summary>Lists all available scopes in priority order, resolving each citation only once.</summary>
+    internal static Dictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> Choices( CitationLibrary library, Book revision, CitationSourceRange? input, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        if ( input is null )
+            return new()
+            {
+                [ CitationUnlinkScope.Book ] = library.Occurrences
+            };
+
+        var selection = new CitationAnchorSelection( input.Text, input.Anchor, input.Active, ct );
+        var selected = ImmutableArray.CreateBuilder<CitationOccurrence>();
+        var document = ImmutableArray.CreateBuilder<CitationOccurrence>();
+        foreach ( var target in CitationTargets.InDocument( library, revision, input.Buffer.Path, null, ct ) )
+        {
+            document.Add( target.Occurrence );
+            if ( target.Overlaps( selection ) )
+            {
+                selected.Add( target.Occurrence );
+            }
+        }
+
+        ct.ThrowIfCancellationRequested();
+        return new()
+        {
+            [ CitationUnlinkScope.Selection ] = selected.ToImmutable(),
+            [ CitationUnlinkScope.Document ] = document.ToImmutable(),
+            [ CitationUnlinkScope.Book ] = library.Occurrences
+        };
+    }
+
     /// <summary>The library without the chosen occurrences; every record and every other occurrence stays.</summary>
     public static CitationLibrary Without( CitationLibrary library, IReadOnlyCollection<CitationOccurrence> occurrences )
     {
