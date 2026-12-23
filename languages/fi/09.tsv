@@ -1,0 +1,300 @@
+2401	Pidä seuraavan kanssa
+2402	Tulosteen rivikorkeus
+2403	Marginaalien apuviivat
+2404	Marginaalit
+2405	Merkitse PDF-linkit
+2406	Korvaavat metatiedot
+2407	Metatietosivu
+2408	Seuraava tulosteen sivu
+2409	Normalisoi kirjan teksti
+2410	Suunta
+2411	Sivunvaihtosäännöt
+2412	Sivunumerointi
+2413	Sivujen siirtymät
+2414	Sivualue
+2415	Sivun lisäasetukset
+2416	Paperikoko
+2417	Tulosteen kappaleasetukset
+2418	PDF-muoto
+2419	PDF-valinnat
+2420	Esitarkistus
+2421	Edellinen tulosteen sivu
+2422	Tulostimen kalibrointi
+2423	Tulostusprofiili
+2424	Monista tulostusprofiili
+2425	Vie tulostusprofiili
+2426	Uusi tulostusprofiili
+2427	Tallenna tulostusprofiili
+2428	Välimerkkien normalisointi
+2429	Palauta muunnoksen oletukset
+2430	Ylä- ja alatunnisteiden mallipohjat
+2431	Lukujen ja osien vaihdot
+2432	Arkin suunta
+2433	Arkin asetukset
+2434	Arkin koko
+2435	Säilytä lähteen tyylit
+2436	Tulosteen väli jälkeen
+2437	Tulosteen väli ennen
+2438	Sisällyksen tunnistus
+2439	Sisällyksen sijainti
+2440	Translitterointi
+2441	Yhdistä katkenneet rivit
+2442	Aukeamat
+2443	Loogiset sivut
+2444	Useita sivuja
+2445	Arkin esikatselu
+2446	Yksi sivu
+2447	Leski- ja orporivien hallinta
+2448	Jälkeen: Revisio
+2449	Ennen: {0}
+2450	Eroavia sivuja: {0}/{1}
+2451	Ei tässä tulosteessa
+2452	mikään sivu ei eroa
+2453	näytetyt sivut eroavat
+2454	näytetyt sivut ovat samat
+2455	{0}, eroaa
+2456	Upotettu kansi · {0}
+2457	Korvaavan kannen esikatselu
+2458	{0} × {1} px, {2}
+2459	Lisää sääntö
+2460	Reuna
+2461	Vertaa muutoksia
+2462	Sisällys
+2463	Kansi
+2464	CSS
+2465	Poista tavuviivat
+2466	Luvut
+2467	Otsikot
+2468	Sisennys
+2469	Fontti
+2470	Fonttivalinnat
+2471	Koko
+2472	Alatunniste
+2473	Ylätunniste
+2474	Heuristiikka
+2475	Ota käyttöön
+2476	HTML
+2477	Tavutus
+2478	Tarkastin
+2479	Pidä seuraavassa
+2480	Rivikorkeus
+2481	Metatiedot
+2482	Vaihdot
+2483	Siirtymät
+2484	Koko
+2485	Välimerkit
+2486	Mallipohjat
+2487	Osat
+2488	Suunta
+2489	Lähteen tyylit
+2490	Teksti
+2491	Tunnistus
+2492	Sijainti
+2493	Translitteroi
+2494	Yhdistä rivit
+2495	Kirja · tiivis
+2496	Kirja · väljä
+2497	Reunaton
+2498	Alareuna
+2499	Klassinen yhdeksännesjako
+2500	Mukautettu
+2501	Mukautetut marginaalit…
+2502	Mukautettujen marginaalien leveys on enintään {0:0.###} {1}. Jos haluat muokata reunoja, valitse toinen esiasetus.
+2503	Ylä {0:0.###} · oikea {1:0.###} · ala {2:0.###} · vasen {3:0.###} {4}
+2504	{0:0.###} {1} joka reunassa
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Ylä {0}/{4} · ulko {1}/{4} · ala {2}/{4} · sisä {3}/{4} sivusta
+2507	Ylä {0:0.###} · ulko {1:0.###} · ala {2:0.###} · sisä {3:0.###} {4}
+2508	Sisäreuna
+2509	Vasen
+2510	{0} · {1}
+2511	{0} mm
+2512	Peilaa aukeaman sivuilla
+2513	Peilattu kirja
+2514	Kohtalainen
+2515	Kapea
+2516	Normaali
+2517	Ylä / oikea tai ulko / ala / vasen tai sisä. Nimettyjä käytäntöjä, ei paperistandardeja: kuusi ensimmäistä ovat Wordin marginaalivalikoimasta.
+2518	Office 2003
+2519	Ulkoreuna
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} sivusta
+2521	Marginaalien esiasetukset
+2522	Oikea
+2523	Opinnäyte · sidottu
+2524	Yläreuna
+2525	Leveä
+2526	Peilattu
+2527	Viety tiedostoon {1}: sivut {0}.
+2528	Viety tiedostoon {1}: arkit {0}.
+2529	PDF:ää ei kirjoitettu: {0}
+2530	Estää tulostuksen: {0}
+2531	Tulostetta varten muutettuja kirjan lohkoja: {0} (teksti {1}, rakenne {2}, tyyli {3}).
+2532	Mikään ei estä tätä tulostusta.
+2533	Esitarkistuksen havainnot
+2534	Mitä tämän revision tuloste sisältää nykyisellä profiililla ja mitä ei voitu tulostaa niin kuin kirja ja profiili määräävät. Mitään ei muuteta.
+2535	Sisällytä kirjan teksti vianmääritystietoihin
+2536	Huomautus: {0}
+2537	Vie PDF kirjoittaa kirjan sivut.
+2538	Vie PDF kirjoittaa asemoidut arkin puolet.
+2539	Kirjoitettavat sivut: {0} ({1}/{2}).
+2540	Tallenna vianmääritystiedot…
+2541	Tallenna raportti…
+2542	Kirjoitettavat arkit: {0} ({1}/{2}).
+2543	Profiili {0}: sivuja {1}, arkkeja {2} (arkin puolia {3}).
+2544	Tulosteen esitarkistus
+2545	Varoitus: {0}
+2546	Todellinen koko edellyttää, että näyttö ilmoittaa tarkkuutensa oikein.
+2547	kääntöpuoli
+2548	Asettelussa on havaintoja: {0}.
+2549	Taitetut arkit tarvitsevat molemmat puolet, mutta profiili tulostaa vain toisen puolen.
+2550	etupuoli
+2551	Tulosteessa ei ole sivuja.
+2552	Tulostimen marginaalit eivät jätä arkille tulostettavaa aluetta.
+2553	Tulostimen marginaalit, tulostimen siirtymät ja leikkuumerkit eivät jätä sivuille tilaa tällä arkilla. Valitse suurempi arkki tai pienemmät marginaalit.
+2554	Marginaalit eivät jätä tilaa tekstille.
+2555	Tulostimen siirtymät siirtävät sivut leikkuuvaroineen arkin tulostinmarginaalin päälle: siirtymien kanssa sivut tarvitsevat {0} × {1} mm, mutta tulostettava alue on {2} × {3} mm. Pienennä siirtymiä tai tulostimen marginaaleja tai sovita sivut arkkiin; todellisessa koossa mitään ei skaalata.
+2556	Sivu {0}/{1}
+2557	Sivu leikkuuvaroineen ulottuu arkin tulostettavan alueen ulkopuolelle.
+2558	Nämä sivut eivät mahdu arkille omassa koossaan: yhden puolen sivut tarvitsevat leikkuuvaroineen {0} × {1} mm, mutta arkin tulostettava alue on {2} × {3} mm. Valitse suurempi arkki, vähemmän sivuja puolta kohti, pienemmät tulostimen marginaalit tai pienempi leikkuuvara tai sovita sivut arkkiin; todellisessa koossa mitään ei skaalata.
+2559	Valmistellaan tulosteen esikatselua…
+2560	{0} %
+2561	Arkin puolia ei voi näyttää: yhden puolen sivut tarvitsevat leikkuuvaroineen {0} × {1} mm, mutta arkille tulostuu {2} × {3} mm.
+2562	Arkki {0}/{1}, {2}
+2563	{0} sivun taitearkkia ei voi koota kokonaisista taitetuista arkeista, joissa on kussakin neljä sivua. Valitse neljällä jaollinen luku.
+2564	Teksti ulottuu reunaan, jota tulostin ei voi tulostaa, jos sivut tulostetaan niiden oman koon paperille. Valitse leveämmät marginaalit tai suurempi arkki.
+2565	Parittomien ja parillisten sivujen siirto vie tekstialueen sivun reunan yli.
+2566	Tulosteen sivut
+2567	Osittainen esikatselu · Valmistellaan koko kirjaa…
+2568	{0}, ei tulosteessa
+2569	päivitetään…
+2570	tuloste: sivut {0}
+2571	tuloste: arkit {0}
+2572	tuloste: tämä sivu
+2573	tuloste: tämä arkki
+2574	Kirjan profiili
+2575	Tuo metatiedot OPF-tiedostosta…
+2576	Tulosteen metatiedot tuotu tiedostosta {0}: {1}.
+2577	Tuloste ei voi käyttää näiden kenttien arvoa: {0}.
+2578	Tasaus
+2579	Täydennä puuttuvat vaihtoehtoiset tekstit kuvien metatiedoista
+2580	Kääntöpuolen siirto sivulle
+2581	Kääntöpuolen tulostinkalibrointi: tulosta koearkki, mittaa, kuinka paljon kääntöpuoli poikkeaa etupuolesta, ja anna vastakkaissuuntainen etäisyys. Positiiviset arvot siirtävät oikealle ja alas kääntöpuolen tulostussuunnassa.
+2582	Kääntöpuolen siirto alas
+2583	Sidontareuna
+2584	Lisää tyhjä rivi kappaleiden väliin
+2585	Tyhjän rivin korkeus
+2586	Poista tarpeettomat tyhjät kappaleet
+2587	Leikkuuvara
+2588	Lisää vaihto ennen (XPath)
+2589	Selaa…
+2590	Valitse tiedosto: {0}
+2591	Lukujen erotin
+2592	Tunnista luvut (XPath)
+2593	Palstaväli
+2594	Palstat
+2595	Tulosteessa: {0} em:n tyhjä rivi kappaleiden välissä
+2596	Tulosteessa: kirjan oma rivikorkeus, {0} × fonttikoko
+2597	Tulosteessa: riviväli täsmälleen {0} pt
+2598	Tulosteessa: rivikorkeus {0} × fonttikoko, nostettu vähimmäisarvoon
+2599	Tulosteessa: ei väliä kappaleiden välissä
+2600	Tulosteessa: rivikorkeus {0} × fonttikoko
+2601	Kirjan lyhennemääritykset, joiden väri säilyy, koska tulostus ei pura niitä osiin: {0}
+2602	Kirjan rivikorkeudet, joita ei verrattu vähimmäisarvoon, koska ne eivät ole suhteessa fonttikokoon: {0}
+2603	Kirjan omien sääntöjen ja tyylien vähimmäisarvoon nostetut rivikorkeudet: {0}; kirjassa ne säilyvät
+2604	Tulosteessa: väli ennen jokaista kappaletta ja sen jälkeen
+2605	Tulosteesta pois jätetyt kirjan style-määritteet: {0}; kirjassa ne säilyvät
+2606	Ei käytetä tulosteessa, kun {0} on käytössä
+2607	Kopiot
+2608	Säilytä kannen kuvasuhde
+2609	Sovittaa korvaavan kuvan tekstialueelle mittasuhteet säilyttäen; kun asetus ei ole käytössä, kuva täyttää alueen. Kirjan oma kansisivu tulostuu kirjan tyylien mukaan.
+2610	Korvaava kansikuva
+2611	Tässä tietokoneessa oleva PNG-, JPEG-, GIF- tai WebP-tiedosto, jota käytetään vain tulosteessa: profiili säilyttää sen polun, eikä kuvaa kopioida projektiin eikä EPUB:hen. Kirjan omaa kantta muutetaan Julkaiseminen-työtilan Kirjan kansi -komennolla.
+2612	Kansi
+2613	Siirtymä arkkia kohti
+2614	Leikkuu- ja taittomerkit
+2615	Merkitse linkit esikatseluun
+2616	Säilytä muunnoksen välivaiheet
+2617	Pakkaamaton PDF
+2618	Korjaa OCR:n rivinlopun tavuviivat
+2619	Yhdistää sanat, jotka tavuviiva katkaisee rivin lopussa.
+2620	Tunnista muotoilemattomat otsikot
+2621	Käytä asiakirjan @page-marginaaleja
+2622	Kirjan omat @page-marginaalit ovat etusijalla; profiilin marginaaleja käytetään, jos niitä ei ole.
+2623	Kaksipuolinen
+2624	Upota kaikki viitatut fontit
+2625	Upota määritetty fonttiperhe
+2626	Upottaminen riippuu fontin käyttöoikeudesta.
+2627	Lähteen merkistökoodaus
+2628	Käytetään lähdettä tuotaessa; avoimen EPUB:n tekstiä ei pureta uudelleen.
+2629	Korvaa entiteettisisennykset CSS:llä
+2630	Tarkka rivikorkeus (0 = automaattinen)
+2631	Pura CSS-lyhenteet välitulosteessa
+2632	Lisä-CSS (vain tulosteeseen)
+2633	Koskee vain tulostetta; kirjan tyylitiedostoja ei muuteta.
+2634	Poista toistuvat valemarginaalit
+2635	Yleinen oletusfonttiperhe
+2636	Suodata värit
+2637	Suodata kelluvat elementit
+2638	Suodata fonttimääritykset
+2639	Suodata marginaalit
+2640	Suodata täytteet
+2641	Leipätekstin fontti
+2642	Fontin muodostamat ligatuurit
+2643	Alatunnisteen esiasetus
+2644	Alatunnisteen etäisyys
+2645	Alatunnisteen mallipohja
+2646	Alaviitteiden numerointi
+2647	Alaviitteet
+2648	Viitteiden otsikko
+2649	Etupuolen siirto sivulle
+2650	Tulostimen kalibrointi: siirtää jokaisen arkin etupuolta tulostettaessa ja korjaa näin tulostimen kohdistusta. Positiiviset arvot siirtävät oikealle ja alas.
+2651	Etupuolen siirto alas
+2652	Alkusivut roomalaisin numeroin
+2653	Sivuja vierekkäin
+2654	Käytetään, kun asemointina on N sivua arkille: montako sivua on vierekkäin arkin kummallakin puolella.
+2655	Sivuja allekkain
+2656	Käytetään, kun asemointina on N sivua arkille: montako sivuriviä on arkin kummallakin puolella.
+2657	Sidontavara
+2658	Sidontavaran sijainti
+2659	Yläreunassa lisää sidontavaran jokaisen sivun ylämarginaaliin, kun kirja tai lehtiö sidotaan yläreunasta.
+2660	Tulostimen kiinteä marginaali
+2661	Ylätunnisteen esiasetus
+2662	Ylätunnisteen etäisyys
+2663	Ylätunnisteen mallipohja
+2664	Ota heuristinen käsittely käyttöön
+2665	Kielen mukainen tavutus
+2666	Asemointi
+2667	Ensimmäisen rivin sisennys
+2668	Hakemiston otsikko
+2669	Otsikko tulostetulle hakemistolle, jolla ei ole kirjassa omaa hakemisto-osaa ja joka on viimeisen asiakirjan jäljessä. Kirjan omassa osassa oleva hakemisto säilyttää osan otsikon. Jos asetusta ei ole annettu, otsikkona on hakemistoa tarkoittava sana tulosteen kielellä. Tyhjä arvo ei tulosta otsikkoa.
+2670	{0} kirjan CSS:stä
+2671	oletus {0}
+2672	{0} tulostelaitteesta
+2673	Syötelaitteen profiili
+2674	Miten lähteen laitekohtaiset yksiköt tulkitaan.
+2675	Tunnista kursivointimerkinnät
+2676	Säilytä Unicode-ligatuurit
+2677	Pidä otsikot seuraavan kappaleen kanssa
+2678	Pidä kappaleet yhdessä
+2679	Riviväli
+2680	Pura asettelutaulukot
+2681	Datataulukoita ei koskaan pureta ilman nimenomaista valintaa.
+2682	Katkaise pitkät sanat
+2683	Marginaalien esiasetus
+2684	Esiasetukset ovat käytäntöjä, eivät paperistandardeja. Reunan muokkaaminen tekee marginaaleista mukautetut. Sidontavara lisätään sisäreunaan tai yläreunaan, jos sen sijainti niin määrää.
+2685	Korvaava tekijä
+2686	Tyhjä perii kirjan metatiedon.
+2687	Korvaava tekijän lajittelumuoto
+2688	Tyhjä perii kirjan metatiedon.
+2689	Korvaava kuvaus
+2690	Tyhjä perii kirjan metatiedon.
+2691	Korvaava ISBN
+2692	Tyhjä perii kirjan metatiedon.
+2693	Korvaava kieli
+2694	Tyhjä perii kirjan metatiedon. Ilmoittaa PDF:n ja luodun nimiösivun kielen; kirjan teksti asetellaan ja tavutetaan sen omalla kielellä.
+2695	Lisää metatietosivu
+2696	Korvaava tuottaja
+2697	Tyhjä perii kirjan metatiedon.
+2698	Korvaava julkaisupäivä
+2699	Tyhjä perii kirjan metatiedon. Päivämäärä muodossa 2026-05-01, 2026-05 tai 2026; se merkitään PDF:n luontipäiväksi.
+2700	Korvaava kustantaja

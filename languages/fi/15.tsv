@@ -1,0 +1,300 @@
+4201	Käytössä oleva validointiprofiili ei salli a-elementtejä ja href-määritteitä.
+4202	Käytössä oleva validointiprofiili ei salli tämän komennon tarvitsemia taulukkoelementtejä tai määritteitä.
+4203	Käytössä oleva validointiprofiili ei salli tätä kuva- tai taulukkotekstin elementtiä.
+4204	Tällä kuvalla tai taulukolla on useita kuva- tai taulukkotekstejä. Korjaa XHTML ennen tekstin muokkaamista.
+4205	Valitse kuvaresurssi tästä avatusta kirjasta.
+4206	Leikepöydällä ei ole taulukkoa eikä sarkaimin eroteltua tekstiä.
+4207	Kopioidussa taulukossa on yhdistettyjä soluja. Kopioi taulukko, jossa solut eivät ulotu usealle riville tai sarakkeelle.
+4208	Muokkaa sivumerkin metatietoja
+4209	Kuvan mittojen on oltava positiivisia kokonaisia pikselimääriä tai tyhjiä, jolloin koko on automaattinen.
+4210	Tuotava kuva ei saa ylittää resurssin 64 MiB:n enimmäiskokoa.
+4211	Valitse PNG-, JPEG-, GIF- tai WebP-kuva.
+4212	Vie kohdistin leipätekstin kappaleeseen tai otsikkoon. Uusi taulukko lisätään sen lohkon perään.
+4213	Muokkaa linkkiä valitsemalla yksi olemassa oleva linkki tai valitse tekstinsisäistä sisältöä, jossa ei ole linkkiä. Sisäkkäisiä ja päällekkäisiä linkkejä ei tueta.
+4214	Vie yksi kohdistin leipätekstiin tai valitse olemassa oleva sivumerkki.
+4215	Revisio tai sen luonnokset muuttuivat sivumerkkiä valmisteltaessa. Yritä uudelleen nykyisellä lähdekoodilla.
+4216	Merkin tunnuksen on oltava yksilöllinen XHTML-asiakirjassaan.
+4217	Anna merkin tunnukseksi kelvollinen XML-nimi ilman välilyöntejä.
+4218	Anna painetun sivun nimiö.
+4219	Käytössä oleva validointiprofiili ei salli tätä sivumerkin muokkausta.
+4220	Valitse kuva tai taulukko, jonka tekstiä haluat muokata.
+4221	Valitse linkitettävä teksti tai vie kohdistin olemassa olevan linkin sisään.
+4222	Jaa solu viemällä kohdistin soluun, joka ulottuu usealle riville tai sarakkeelle.
+4223	Vie kohdistin ensin yhden taulukon solun sisään.
+4224	Yhdistä soluja valitsemalla tekstiä vähintään kahdesta saman taulukon solusta.
+4225	Valitse taulukolle positiiviset mitat, jotka ovat tuettujen rivi-, sarake- ja solurajojen sisällä, ja vie kohdistin lisäyskohtaan valitsematta tekstiä.
+4226	Valittujen solujen otsikkotyyppi, vaikutusalue tai otsikkoviittaukset eroavat. Taulukkoa ei muutettu.
+4227	Yhdistämiseen tarvitaan kokonaisten solujen suorakulmio yhden riviryhmän sisällä. Taulukkoa ei muutettu.
+4228	Taulukossa on säilyttävä vähintään yksi rivi ja yksi sarake.
+4229	Taulukon rivien, sarakkeiden tai solujen yhdistämisen rakenne on puutteellinen tai sitä ei tueta. Muokkaa sitä Koodissa ennen taulukkokomentojen käyttöä.
+4230	Kirjassa ei ole kuvaa, jolla on kuvateksti.
+4231	Päivitä lähdekoodin kuva
+4232	Päivitä lähdekoodin linkki
+4233	Lähdekoodi, valinta, kohteiden luonnokset tai profiili muuttui. Avaa linkkieditori uudelleen nykyiselle sisällölle.
+4234	Linkki päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkinnän.
+4235	Lähdekoodi, valinta, resurssit tai validointiprofiili muuttui. Avaa kuvaeditori uudelleen nykyiselle sisällölle.
+4236	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa palauttaa edeltävän lähdekoodin.
+4237	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkinnän.
+4238	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa palauttaa sen aiemman sisällön ja rakenteen.
+4239	Lähdekoodi, valinta tai validointiprofiili muuttui. Avaa taulukkoeditori uudelleen nykyiselle sisällölle.
+4240	Kuvan tasaus otettu käyttöön.
+4241	Ristiviittaus kohteeseen {0} lisätty luonnokseen.
+4242	Kuva- tai taulukkoteksti otettu käyttöön.
+4243	Kirjassa ei ole kuvaa, jolla on kuvateksti, joten lueteltavaa ei ole.
+4244	Lukemisjärjestyksessä lueteltavia kuvia, joilla on kuvateksti: {0}.
+4245	Lukemisjärjestyksessä lueteltavia kuvia, joilla on kuvateksti: {0}. Niistä ilman yksilöllistä tunnistetta: {1}; ne luetellaan ilman linkkiä.
+4246	{0}. {1}  ({2})
+4247	Kuvaluettelo luotu. Kuvia: {0}.
+4248	Sivumerkin ympäristö muuttui editorin ollessa auki. Uudemmat muokkaukset säilytettiin.
+4249	Sivumerkki päivitetty; teksti ja sanavälit säilyivät.
+4250	Lähdekoodi tai kohdistimen paikka muuttui ankkuria nimettäessä; mitään ei lisätty.
+4251	Ankkuri {0} lisätty luonnokseen; linkit voivat nyt osoittaa siihen.
+4252	Alaviitteen viittaus poistettu.
+4253	Alaviitteet numeroitu uudelleen. Asiakirjoja: {0}.
+4254	Poista alaviite
+4255	Poistetaanko valittu taulukko riveineen ja taulukkoteksteineen?
+4256	Luettelon rakenne päivitetty yhteiseen luonnokseen. Sen voi kumota; vahvista se valitsemalla Käytä.
+4257	Avaa skannattu PDF ja kalibroi sen sivut ennen PDF-sivun käyttämistä merkissä.
+4258	PDF-sivulla {0} ei ole kalibroitua painettua nimiötä. Kalibroi se ennen merkin lisäämistä sivulta.
+4259	PDF-sivua {0} vastaa useita painettuja nimiöitä. Valitse nimiö merkkieditorissa.
+4260	Poistetaanko valittu kuva tästä asiakirjasta? Kuvatiedosto jää kirjaan.
+4261	Poista taulukko
+4262	Lisää kuvateksti
+4263	Kuvaluettelo
+4264	Poista kuva
+4265	Valittu kuva poistettu
+4266	Valittu taulukko poistettu
+4267	Temaattinen katkos lisätty luonnokseen; Kumoa poistaa sen ja mahdollisen kappaleen jaon.
+4268	Luettelomerkit
+4269	Numeroitu luettelo
+4270	Sisennä luettelon kohtia
+4271	Vähennä luettelon kohtien sisennystä
+4272	Loppuviite
+4273	Temaattinen katkos
+4274	Kasvata painettua sivua automaattisesti
+4275	Käytä PDF-sivua merkissä
+4276	Aktiivisen lähteen zoomaus
+4277	Kirjan sisältö käsitellään paikallisesti
+4278	Laskettu esikatselu
+4279	Kaskadi
+4280	Telakoi alas
+4281	Telakoi vasemmalle
+4282	Telakoi oikealle
+4283	Telakoiduilla työkaluilla on oltava ohjainsisältö.
+4284	Siirrä välilehteä vetämällä; irrota se vetämällä työtilan ulkopuolelle.
+4285	Irrota erilliseen ikkunaan
+4286	Piilota paneeli
+4287	Piilota paneeli (avaa uudelleen Näkymä-välilehdeltä)
+4288	DOM
+4289	Virheellinen tai toistuva tilarivin kohde {0}.
+4290	Käsitellään paikallisesti
+4291	Siirrä, irrota tai piilota paneeli
+4292	Ei valittua muutosta.
+4293	Valinnat ▾
+4294	Paneelin {0} valinnat
+4295	Valinnan laskettu tekijän CSS ennen lukemisen fontti- ja zoomausasetuksia. Vaihtelee tarkoittaa, että valittujen kappaleiden arvot eroavat.
+4296	Kiinnitä paneeli
+4297	Tulostus
+4298	Lukeminen, muokkaus, vertailu, validointi ja PDF:n piirto käsittelevät kirjan sisältöä paikallisesti.
+4299	Palauta zoomaus
+4300	✓ Tallennettu
+4301	Valitse kappale
+4302	Tarkastele rakennetta valitsemalla kappale.
+4303	Tarkastele tai muotoile kappaletta valitsemalla se.
+4304	Semantiikka
+4305	Ulkoasun esikatselu · ei kirjatoimintoja · käsitellään paikallisesti
+4306	Luonnoksia: {0}
+4307	Ongelmia: {0}
+4308	Lähennä
+4309	Loitonna
+4310	Lisää ryhmä
+4311	Lisää välilehti
+4312	Käytä kaikkia lähdekoodin luonnoksia
+4313	Komennot
+4314	Komennon koko
+4315	Vain kuvake
+4316	Suuri
+4317	Pieni
+4318	Mukauta työtilaa ja valintanauhaa
+4319	Päätä myöhemmin
+4320	Hylkää kaikki versiot
+4321	Luonnosmerkki tarkoittaa, että lähdekoodin muokkauksia ei ole vielä otettu käyttöön. Käytä vahvistaa validoinnin jälkeen kaikki revision odottavat luonnokset, myös CSS:n ja taustalla olevat välilehdet. Tallenna kirjoittaa projektin, ja Vie kirjoittaa kopion revisiosta. Luonnoksen käyttöönotto ei tallenna projektia.
+4322	Avoimet revision lähdekoodit
+4323	syntaksivirheitä
+4324	ei syntaksivirheitä
+4325	Monista
+4326	Historia
+4327	ei odottavaa luonnosta
+4328	{0} · {1} · Kumoa: {2} · Tee uudelleen: {3}
+4329	Aktiivinen lähdekoodin luonnos: {0}
+4330	Historiassa ei ole käytettävissä olevaa vaihetta.
+4331	luonnos, jossa on syntaksivirheitä
+4332	Ratkaisemattomat luonnokset estävät vahvistetun historian käytön.
+4333	Koodilla ja Taitolla on yhteinen luonnoshistoria aktiivisessa lähdekoodissa. Revision vahvistetuilla toiminnoilla on yksi yhteinen, rajattu kumoamishistoria korjauksille, korvauksille ja rakenteen muokkauksille. Ratkaise kaikki odottavat luonnokset ennen kuin siirryt vahvistetussa historiassa.
+4334	Vahvistettu revision toiminto
+4335	käytettävissä
+4336	ei käytettävissä
+4337	Revision toiminnot: kumottavia {0}, uudelleen tehtäviä {1} · säilytetty {2:0.0} MiB · karsittuja vanhempia vaiheita {3}.
+4338	luonnos ilman syntaksivirheitä
+4339	Asettelun nimi
+4340	Asettelu säilyttää paneelit, koot ja lähdenäkymät. Se tallennetaan omiin asetuksiin, ja sitä voi käyttää kaikissa projekteissa.
+4341	Tallennetulla asettelulla on jo tämä nimi. Tallennus korvaa sen.
+4342	Tämä on valmiin asettelun nimi. Valitse toinen nimi.
+4343	Toisella tallennetulla asettelulla on tämä nimi.
+4344	Nimi on liian pitkä.
+4345	Nimeä uudelleen, kopioi tai poista tallennettuja asetteluja. Valmiita asetteluja ei voi muuttaa.
+4346	Hallitse asetteluja
+4347	Hallitse työtiloja
+4348	Nimeä uudelleen, kopioi tai poista omia työtiloja. Valmiita työtiloja ei voi muuttaa.
+4349	Siirrä aiemmaksi
+4350	Siirrä myöhemmäksi
+4351	Uusi ryhmä
+4352	Uusi välilehti
+4353	Ei odottavia luonnoksia. Vahvistetut projektin muutokset voivat silti olla tallentamatta.
+4354	Tallennettuja asetteluja ei vielä ole. Lisää sellainen valitsemalla Tallenna nykyinen asettelu.
+4355	Omia työtiloja ei vielä ole. Luo sellainen valitsemalla Mukauta työtilaa ja valintanauhaa.
+4356	Syntaksivirheitä ei löytynyt. Tämä luonnos on vielä otettava käyttöön, ja käytössä olevan validointiprofiilin on sallittava se.
+4357	Avaa valittu luonnos
+4358	{0} · {1} · {2}:{3}
+4359	Odottavia luonnoksia: {0} · joissa syntaksivirheitä: {1}
+4360	Odottavat luonnokset
+4361	Sijoita valittuun ryhmään
+4362	Projekti tallennettu
+4363	Projektissa on tallentamattomia muutoksia.
+4364	Palauta tallentamaton työ
+4365	BookProof päättyi ennen kuin tämä työ suljettiin. Avaa versio tallentamattomana työnä valitsemalla se. Palauttaminen ei tallenna projektia; se kirjoitetaan vasta, kun valitset Tallenna.
+4366	{0:g} · {1} · luonnoksia {2} · virheellisiä {3}
+4367	Palautusversiot
+4368	Tee uudelleen
+4369	Nimeä asettelu ”{0}” uudelleen
+4370	Palauta valittu versio
+4371	Käytä valittuja luonnoksia
+4372	Poista
+4373	Tallenna nykyinen asettelu
+4374	Hae komentoja…
+4375	Valitse käyttöön otettavat kelvolliset lähdekoodin luonnokset. Muut jäävät odottamaan.
+4376	Kumoa
+4377	Tuntematon komento: {0}
+4378	Tallentamaton projekti
+4379	Välilehden tai ryhmän nimi
+4380	Työtilan nimi
+4381	Toisella säilytetyllä työtilalla on jo tämä nimi.
+4382	Avautuva välilehti
+4383	Omat välilehdet, ryhmät ja komennot
+4384	Omat välilehdet
+4385	Valmiit välilehdet
+4386	Välilehden paikka
+4387	Ylärivillä
+4388	Lisää välilehtiä -valikossa
+4389	Piilotettu
+4390	Aloita tyhjästä
+4391	Palauta välilehdet
+4392	Palauta välilehdet näyttää taas valmiin työtilan välilehdet. Aloita tyhjästä poistaa kaikki välilehdet. Molemmat poistavat myös omat välilehdet, ja Kumoa palauttaa ne.
+4393	Valitun välilehden valintanauhan esikatselu
+4394	Palautettu versio ajalta {0:g} · tallentamatta · Tallenna kirjoittaa projektin, kun haluat
+4395	Palautusversiot hylätty
+4396	Työtila {0} avattu. Täällä tuntemattomia, käytöstä poistettuina näytettäviä komentoja: {1}.
+4397	Työtilaa ei voitu tallentaa asetuksiin.
+4398	Työtilan {0} tuonti peruutettiin; säilytetyt työtilat eivät muuttuneet.
+4399	Tiedostoa {0} ei tuotu: {1}
+4400	Työtila {0} tuotu tiedostosta {1}. Avaa se työtilavalitsimesta.
+4401	Työtila {0} tuotu. Täällä tuntemattomia komentoja, jotka jäävät määrittelyyn ratkaisematta: {1} ({2}).
+4402	Työtila {0} on säilytetty ja avoinna. Luonnokset, historia ja lukukohdat eivät muuttuneet.
+4403	Tiedoston {1} tallennettu asettelu tuotiin työtilaksi {0}.
+4404	Työtila {0} avattu. Luonnokset, historia ja lukukohdat eivät muuttuneet.
+4405	Irrota
+4406	Piilota
+4407	Paneeli {0} · {1}
+4408	Paneelin valinnat
+4409	Kiinnitä
+4410	Näytä
+4411	Poista kiinnitys
+4412	EPUB:n vienti epäonnistui: {0}
+4413	Vienti estetty: korjaa validointivirheet tai vaihda profiilia itse.
+4414	Projektin tallennus epäonnistui: {0}
+4415	Sanakirjan vienti epäonnistui.
+4416	Raportin vienti epäonnistui: {0}
+4417	Tarkastettu EPUB viety · projekti tallennetaan erikseen
+4418	Tarkastetun EPUB:n tilannekopio viety; uudemmat muutokset ovat tallentamatta
+4419	Tyylikirjastoa ei kirjoitettu; kohde ja kirja eivät muuttuneet.
+4420	Validointi epäonnistui: {0}
+4421	Odota nykyisen tiedoston kirjoituksen valmistumista ennen vientiä.
+4422	Odota EPUB:n viennin valmistumista ennen projektin tallennusta.
+4423	Odota raportin viennin valmistumista ennen projektin tallennusta.
+4424	Alt+
+4425	{0} tai {1}
+4426	Ctrl+
+4427	 Kirja-paneelissa
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoomaus: {0} · {1}
+4433	Valitse zoomattava kirja tai PDF.
+4434	Avaaminen peruutettiin, koska nykyinen istunto muuttui tai tiedoston kirjoitus alkoi.
+4435	Projekti muuttui PDF:n korvaamista vahvistettaessa. Avaa uudelleen.
+4436	Revision on oltava EPUB. Nykyistä istuntoa ei muutettu.
+4437	Odota tiedoston kirjoituksen valmistumista ennen toisen projektin avaamista.
+4438	Sulje projekti
+4439	Asiakirjanäkymän asetukset…
+4440	Käyttöliittymän kieli
+4441	Sovellus
+4442	Tallenna ja vie
+4443	Lähteet
+4444	Uusi projekti
+4445	Avaa EPUB
+4446	Avaa alkuperäinen kirja
+4447	Avaa alkuperäinen PDF
+4448	Avaa projekti
+4449	Projekti
+4450	Projektin ominaisuudet
+4451	Palaa tallennettuun projektiin
+4452	Tallenna projekti
+4453	Tallenna projekti nimellä…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Asetukset
+4457	{0}: {1}
+4458	Järjestelmä
+4459	Teema
+4460	BookProof-projekti
+4461	Ei viimeaikaisia kohteita
+4462	Viimeisimmät tiedostot
+4463	Viimeisimmät projektit
+4464	{0} paneeli {1}
+4465	 Säilytetty vahvistettu historia: tilannekopioita {0}, {1} MiB; karsittuja vanhempia tilannekopioita {2}. Vähintään yksi tilannekopio säilytetään, vaikka se ylittäisi enimmäiskoon.
+4466	tee uudelleen viimeisin vahvistettu kirjan toiminto.
+4467	Tee asiakirjan luonnosmuokkaus uudelleen
+4468	tee aktiivisen resurssin luonnosmuokkaus uudelleen · Koodilla ja Taitolla on yhteinen historia.
+4469	Tee vahvistettu revision toiminto uudelleen
+4470	Alkuperäinen on vain luku -tilassa; sillä ei ole muokattavaa luonnoshistoriaa.
+4471	kumoa viimeisin vahvistettu kirjan toiminto.
+4472	Kumoa asiakirjan luonnosmuokkaus
+4473	kumoa aktiivisen resurssin luonnosmuokkaus · Koodilla ja Taitolla on yhteinen historia.
+4474	Kumoa vahvistettu revision toiminto
+4475	Yhteensopivuuskopio
+4476	Tallenna yhteensopivuuskopio eri tiedostonimellä. Projektin alkuperäiset asetukset on suojattu päällekirjoitukselta.
+4477	Ota kelvolliset luonnokset käyttöön, validoi ja vie erillinen tarkastettu EPUB-kopio. Tämä ei tallenna projektia.
+4478	Viedään…
+4479	Viime yritys epäonnistui: {0} Yritä uudelleen, kun olet valmis.
+4480	Projektissa on odottavia luonnoksia: {0}, joista {1} sisältää syntaksivirheitä. Tarkastele niitä avaamalla Odottavat luonnokset. Käytä vahvistaa lähdekoodin muutokset, ja Tallenna kirjoittaa projektin.
+4481	{0} (projekti)
+4482	Tallenna siirrettävä projekti ja ota kelvolliset luonnokset käyttöön. Vienti on erillinen toiminto.
+4483	Projektissa ei ole odottavia sisällön muutoksia.
+4484	Yritä vientiä uudelleen
+4485	Yritä tallennusta uudelleen
+4486	Tallennus epäonnistui
+4487	Tallennetaan…
+4488	● Tallentamatta
+4489	Ulkoasu
+4490	Ota tämän kirjan luonnokset käyttöön tai hylkää ne ennen kirjan poistamista.
+4491	käyttöönottoa.
+4492	vientiä.
+4493	tallennusta.
+4494	Asiakirja
+4495	Etsi EPUB:sta
+4496	Korjaa tai hylkää tiedoston {0} virheellinen luonnos ennen {1}
+4497	Estävää lähdekoodi- tai validointivirhettä ei ole.
+4498	Avaa kirja tai lähde-PDF ennen projektin tallennusta.
+4499	Avaa revisio ja suorita Validointi ennen raportin vientiä.
+4500	Paneelit

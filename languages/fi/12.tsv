@@ -1,0 +1,300 @@
+3301	Edellinen luku
+3302	Edellinen otsikko
+3303	Edellinen näytöllinen
+3304	Luvut
+3305	Puhdas näyttö
+3306	Piirrä
+3307	Juoksutus
+3308	Korostus
+3309	Marginaalit
+3310	Navigointi
+3311	Lukeminen
+3312	Tarkastus
+3313	Lähdesivut
+3314	Tekstimerkinnät
+3315	Alleviivaus
+3316	Kapeampi muistiinpanomarginaali
+3317	Leveämpi muistiinpanomarginaali
+3318	Avaa tekstiresurssi, jotta voit lisätä kirjanmerkin.
+3319	Tämä on kirjan ensimmäinen luku.
+3320	Tämä on kirjan viimeinen luku.
+3321	Avaa ensin jonkin asiakirjan lukunäkymä.
+3322	Valitse kirjanmerkki.
+3323	Valitse merkintä.
+3324	Valitse ensin teksti, johon merkintä lisätään.
+3325	Kirjassa ei ole myöhempää lähdesivua.
+3326	Kirjassa ei ole aiempaa lähdesivua.
+3327	Tässä kirjassa ei ole sivuluetteloa eikä sivumerkkejä.
+3328	Sivuja, joiden nimiö on {1}: {0}
+3329	Lähdesivu {0} · {1}/{2}
+3330	Lähdesivut muuttuivat; valitse sivu uudelleen.
+3331	Lähdeluettelo
+3332	Otsikko
+3333	Lisää viitatut ja erikseen mukaan valitut tietueet tyylillä {0} kohdistimen kohdalle tiedostoon {1} yhtenä muokkauksena, jonka voi kumota.
+3334	Kohtia: {0} · linkitettyjä lähdeviittauksia: {1}
+3335	Pois jätettyjä linkitettyjä lähdeviittauksia, joiden teksti ei ole enää kirjan lukemisjärjestyksessä (spine): {0}.
+3336	Kohdat
+3337	… ja muita kohtia: {0}.
+3338	Lisää lähdeluettelo
+3339	Lähdeluettelo lisättiin luonnokseen. Kohtia: {0}.
+3340	Asiakirja tai kohdistimen paikka muuttui lähdeluettelon valintaikkunan ollessa auki, joten mitään ei lisätty.
+3341	Lisää viitatut ja erikseen mukaan valitut tietueet tyylillä {0} tiedoston {1} viimeisen lohkon jälkeen yhtenä muutoksena, jonka voi kumota.
+3342	Lisää viitatut ja erikseen mukaan valitut tietueet tyylillä {0} uuteen asiakirjaan tiedoston {1} jälkeen yhtenä muutoksena, jonka voi kumota.
+3343	Lähdeluettelo lisättiin tiedostoon {1}. Kohtia: {0}.
+3344	Otsikkotaso
+3345	Otsikko {0}
+3346	Sijainti
+3347	Kohdistimen kohdalla
+3348	Kirjan lopussa
+3349	Omassa asiakirjassaan
+3350	Nämä asetukset tallennetaan projektin mukana. Päivitä lähdeviittaukset ottaa muutokset käyttöön jo luodussa lähdeluettelossa ja päivittää samalla sen lähdeviittaukset.
+3351	Sisällytä myös nämä tietueet, vaikka niihin ei viitata
+3352	Linkitä ensin lähdeviittaus tai valitse tietueita lähdeluettelon asetuksissa.
+3353	Siirrä kohdistin kirjan lukemisjärjestykseen kuuluvaan lukuun tai valitse lähdeluettelon asetuksissa toinen sijainti.
+3354	Lähdeviittausten muoto: {0}. {1} Tämän määrää projektin tyyli {2}; muuta sitä valitsemalla toinen tyyli kohdassa Viittaustyyli.
+3355	Lähdeviittaukset sijoitetaan alaviitteisiin.
+3356	Lähdeviittaukset pysyvät tekstissä.
+3357	Tyyli {0} ei määrittele lähdeluetteloa, joten lähdeluetteloa ei voi lisätä, kun se on projektin tyylinä.
+3358	Sijainti: {0}
+3359	Käytä asetuksia
+3360	Lähdeluettelon asetukset on tallennettu projektiin. Kirja ei muutu, ennen kuin lähdeluettelo lisätään tai päivitetään niiden mukaan.
+3361	Hae tyylejä
+3362	Viittaustyylit
+3363	Mikään tyyli ei vastaa hakua.
+3364	Tuo CSL-tiedosto…
+3365	Tyylitiedostoa ei voi käyttää: {0}
+3366	{0} (tuotu)
+3367	{0} · projektin tyyli
+3368	Lähdeviittausten kieli
+3369	Tyylin oletus
+3370	Englanti (Yhdysvallat)
+3371	Serbia (latinalainen)
+3372	Serbia (kyrillinen)
+3373	{0} · {1} · päivitetty {2}
+3374	Ohjelman mukana tuleva tyyli
+3375	Tuotu paikallisesta tiedostosta ja säilytetty projektissa
+3376	tekijä–vuosi
+3377	tekijä
+3378	numeerinen
+3379	nimiö
+3380	viitteet
+3381	viittausmuotoa ei ilmoitettu
+3382	Ohjelman mukana tuleva tyyli on muuttunut sen jälkeen, kun se valittiin projektiin (tallennettu versio {0}). Sen valitseminen uudelleen tallentaa nykyisen version.
+3383	Esikatselu muotoilee kaikki käyttämänsä tyylin osat.
+3384	Tyylin osia, joita esikatselu ei muotoile ({0}):
+3385	Valitse tyyli, niin näet lähdeviittausten ja lähdeluettelon esikatselun.
+3386	Kirjan lähdeviittaukset (ensimmäiset {0}/{1})
+3387	Kirjassa ei ole vielä linkitettyjä lähdeviittauksia; lähdeluettelossa näytetään kirjaston ensimmäiset tietueet.
+3388	Projektissa ei ole esikatseltavia lähdetietoja.
+3389	Tämä tyyli ei määrittele lähdeluetteloa.
+3390	Esikatselua ei voitu muodostaa: {0}
+3391	Käytä tyyliä
+3392	Projektin viittaustyyli on nyt {0}. Kirjan lähdeviittausten teksti ei muuttunut.
+3393	Muotoilee BookProofin luomat lähdeviittaukset ja luodun lähdeluettelon uudelleen tyylillä {0} ({1}) kirjan nykyisessä lukemisjärjestyksessä niin, että numerot, sijainnit ja vuosien kirjainpäätteet vastaavat kirjaa. Linkitetty viittausteksti ja itse muokatut luodut lähdeviittaukset säilyvät ennallaan. Mitään ei muutu, ennen kuin päivitys otetaan käyttöön yhtenä muokkauksena, jonka voi kumota.
+3394	Muutoksia: {0}; asiakirjoja: {1}.
+3395	Luodut lähdeviittaukset ja lähdeluettelo vastaavat jo projektin tyyliä ja kirjan lukemisjärjestystä.
+3396	Lähdeviittaus {0} · {1}#{2}
+3397	Lähdeluettelon kohta {0} · {1}#{2}
+3398	Lähdeluettelon kieli · {0}#{1}
+3399	Lähdeluettelon otsikko · {0}#{1}
+3400	Lähdeviittauksen {0} viitenumero · {1}#{2}
+3401	Lähdeviittaus {0} siirtyy alaviitteeseen · {1}#{2}
+3402	Lähdeviittaus {0} siirtyy alaviitteestään tekstiin · {1}#{2}
+3403	Ennen: {0}
+3404	Jälkeen: {0}
+3405	(ei mitään)
+3406	Säilyy ennallaan
+3407	Kaikki luodut lähdeviittaukset ja lähdeluettelo voidaan päivittää.
+3408	Linkitetty teksti kohdassa {0}#{1} on edelleen ”{2}”; tyylin mukainen muoto on ”{3}”.
+3409	Luotu lähdeviittaus kohdassa {0}#{1} on muokattu muotoon ”{2}” ja säilyy; tyylin mukainen muoto on ”{3}”.
+3410	Luotu lähdeviittaus kohdassa {0}#{1} on linkitetyn viittaustekstin sisällä ja on edelleen ”{2}”; tyylin mukainen muoto on ”{3}”.
+3411	Tyyli ei tuota tekstiä kohtaan {0}#{1}, joka säilyy ennallaan.
+3412	Luodussa lähdeluettelossa kohdassa {0}#{1} on muutakin kuin luotuja kohtia, joten se säilyy ennallaan.
+3413	Luotu lähdeluettelo kohdassa {0}#{1} ei ala pelkkää tekstiä olevalla otsikolla, joten sen otsikko ”{2}” säilyy ennallaan eikä vaihdu tallennettuun otsikkoon ”{3}”.
+3414	Luodun lähdeviittauksen alaviitteessä kohdassa {0}#{1} on muutakin kuin lähdeviittaus ”{2}”, joten se säilyy ennallaan; tyylin mukainen muoto tekstissä on ”{3}”.
+3415	Käytä päivitystä
+3416	Päivitettyjä lähdeviittauksia ja lähdeluettelon kohtia: {0}; asiakirjoja: {1}.
+3417	Päivitys muuttaa revisiota. Valitse revision asiakirja; alkuperäinen ja PDF ovat vain luettavissa.
+3418	Lähdekirjaston tuonti on käytettävissä työpöytäsovelluksessa.
+3419	Paikallinen kirjasto
+3420	Projektin kirjasto
+3421	Valitse kohde
+3422	Tuonnin kohde
+3423	Tietueita: {0} · Tuotavia: {1} · Kaksoiskappaleita: {2} · Ristiriitoja: {3} · Virheellisiä: {4}. Vain uudet tietueet tuodaan.
+3424	Tuotuja lähdetietueita: {0}.
+3425	Paikallinen kirjasto muuttui tuonnin ollessa auki. Aloita tuonti uudelleen, niin näet nykyiset tietueet.
+3426	Paikallista lähdekirjastoa ei voitu lukea.
+3427	Tuo ensin lähdekirjasto projektiin.
+3428	Teksti ”{0}” linkitettiin muuttamatta sitä. Tietueita: {1}.
+3429	Etsi tietue
+3430	Lähdetietueet
+3431	Ei kohtaa lähteessä
+3432	Kohta lähteessä
+3433	Kohdan arvo
+3434	Sivu
+3435	Luku
+3436	Osa
+3437	Kappale
+3438	Nide
+3439	Linkitä
+3440	Lähdeviittauksen teksti ”{0}” tiedostossa {1}. Tekstiä ei kirjoiteta uudelleen.
+3441	painos {0}
+3442	Tässä projektissa ei ole linkitettyjä lähdeviittauksia.
+3443	Poista linkitys
+3444	Valinnan lähdeviittaukset
+3445	Tämän asiakirjan lähdeviittaukset
+3446	Kaikki kirjan lähdeviittaukset
+3447	Poista linkitys
+3448	Vain linkit kirjaston tietueisiin poistetaan. Lähdeviittausten teksti, lähdeluettelo, viitteet, tunnukset ja tietueet säilyvät ennallaan.
+3449	Poistettavia lähdeviittausten linkkejä: {0}.
+3450	Poistettuja lähdeviittausten linkkejä: {0}; teksti ei muuttunut.
+3451	Viitatut tietueet järjestyksessä
+3452	Etuliite
+3453	Jälkiliite
+3454	Jätä tekijä pois
+3455	Siirrä ylös
+3456	Siirrä alas
+3457	Poista
+3458	Lisää
+3459	Valinnan kohdalla ei ole yksittäistä linkitettyä lähdeviittausta. Valitse sellainen tai linkitä teksti komennolla Linkitä olemassa oleva.
+3460	Lähdeviittaus ”{0}” päivitettiin; teksti ei muuttunut. Viitattuja tietueita: {1}.
+3461	Kohdistimen kohdalla tiedostossa {0}. Lähdeviittaus muotoillaan tekstinsä kielellä ”{1}”.
+3462	Valittu teksti: ”{0}”
+3463	Valittu teksti
+3464	Säilytä se ja lisää lähdeviittaus kohdistimen kohdalle
+3465	Korvaa se lähdeviittauksella
+3466	Lisää tietue, niin näet lähdeviittauksen.
+3467	Lisää
+3468	Kohdistimen paikka, luonnos tai kirjasto muuttui lähdeviittausta koottaessa. Mitään ei lisätty; lisää viittaus uudelleen.
+3469	Valinta, luonnos tai kirjasto muuttui. Linkitä lähdeviittaus valitsemalla se uudelleen.
+3470	Lähdeviittaus ”{0}” lisättiin tiedostoon {1}.
+3471	Tämän projektin oman kirjaston tietueet. Verkkokirjastosta ei lueta mitään. Kaksoisnapsautus siirtyy kohtaan, jossa tietueeseen viitataan.
+3472	Tietueita: {0} · viitattuja: {1} · viittaamattomia: {2} · lähdeviittauksia: {3} · kohtia ei löytynyt: {4}
+3473	Lähteet
+3474	Kohdat, joissa lähteeseen viitataan
+3475	{0}. {1} – ”{2}”
+3476	{0} · {1} {2}
+3477	{0} – ”{1}” – {2}
+3478	viittausteksti ei ole enää kirjassa
+3479	viittaustekstiä ei voi enää erottaa samasta tekstistä lähistöllä
+3480	viittausteksti on muuttunut
+3481	Siirry lähdeviittaukseen
+3482	Lähdeviittaus avattiin tiedostossa {0}.
+3483	Lähdeviittausta ei löytynyt nykyisestä tekstistä. Tarkista lähdekoodi ja odottavat muokkaukset.
+3484	Tähän lähteeseen ei viitata revisiossa.
+3485	Hae lähteistä
+3486	Lähde {0}, kirjasto {1}
+3487	Lähdeviittauksia: {0}
+3488	Ei viitattu
+3489	Luetaan projektin lähteitä…
+3490	Mikään lähde ei vastaa hakua.
+3491	Viittaa tähän lähteeseen…
+3492	Muokkaa lähdeviittausta…
+3493	Poistaa lähdeviittauksen ja sen lähteen välisen linkin. Kirjan teksti säilyy samana.
+3494	Lähdeluettelo
+3495	Luotu lähdeluettelo on tiedostossa {0}.
+3496	Kirjassa ei ole luotua lähdeluetteloa.
+3497	Siirry lähdeluetteloon
+3498	Lähdeluettelo avattiin tiedostossa {0}.
+3499	Poimi viittausmerkit skannauksen tekstikerroksesta, vertaa jokaista skannattuun sivuun ja varmenna tai korjaa se. Havaitut ja päätellyt nimiöt ovat vahvistamattomia, kunnes ne varmennetaan; skannausta vain luetaan.
+3500	Viittausjärjestelmä
+3501	Määritä ensin skannaukselle järjestelmä: nimi ja numeroiden eteen painettu etuliite (A, B) tai ei etuliitettä, jos käytetään painoksen painettuja sivunumeroita.
+3502	Järjestelmän nimi
+3503	Merkin etuliite
+3504	Määritä järjestelmä
+3505	Tuo skannauksesta
+3506	Varmenna
+3507	Korjaa nimiö
+3508	Lisää tälle skannatulle sivulle
+3509	Nimiö
+3510	Näytä skannauksessa ja tekstissä
+3511	Koordinaatit
+3512	Valittu koordinaatti
+3513	Koordinaatteja: {0}; havaittuja {1}, pääteltyjä {2}, varmennettuja {3}, ilman alkuperätietoa {4} · epävarmoja {5} · sijoittamattomia {6}
+3514	havaittu
+3515	päätelty
+3516	varmennettu
+3517	ilman alkuperätietoa
+3518	PDF-sivu {0}
+3519	painettu {0}
+3520	painettua sivua ei luettu
+3521	ei skannattua sivua
+3522	toisesta skannauksesta
+3523	luettu muodossa ”{0}”
+3524	luettu myös muodossa {0}
+3525	nimiö toistuu
+3526	{0}: ”{1}”
+3527	ei sijoitettu tekstiin
+3528	paikka tekstissä kadonnut
+3529	Tuotu lähteestä {0}: lisättyjä {1}, jo poimittuja {2}, nykyisiä paikkoja vastaavia {3}, niiden kanssa ristiriitaisia {4}, sijoittamattomia {5}.
+3530	Tämän järjestelmän nimiöitä ei voi erottaa skannauksen tavallisista numeroista; lisää ne skannatulla sivullaan.
+3531	Skannauksessa ei ole tekstikerrosta, josta merkit voisi lukea; lisää nimiöt skannatulla sivullaan.
+3532	{0} on varmennettu skannausta vasten.
+3533	{0} on korjattu ja varmennettu.
+3534	{0} on lisätty PDF-sivulle {1}.
+3535	Järjestelmä {0} on määritetty.
+3536	”{0}” ei ole tämän järjestelmän nimiö.
+3537	{0} näytetään PDF-sivulla {1}.
+3538	Kirja, skannaus tai viittausjärjestelmät muuttuivat; mitään ei näytetty.
+3539	Etsi kanoninen viittaus, kuten A51, B75, 514a tai A51–53, tämän projektin viittausjärjestelmistä. Lähdekohdat määräytyvät pelkän tekstin mukaan: rivitys, fontit, zoomaus, lukunäkymä ja tulostusprofiili eivät muuta niitä, eivätkä ne ole kirjan lähdesivujen merkkejä tai tulosteeseen luotuja sivunumeroita. Kopioi valittu lainaus lähdekohtineen tai vie EPUB-kopio, jossa näkyvät yhden järjestelmän viittaukset.
+3540	Järjestelmä
+3541	Kaikki järjestelmät
+3542	Kohta lähteessä
+3543	Etsi
+3544	Tulokset
+3545	Näytä tekstissä
+3546	Lainaus
+3547	Kopioi lainaus
+3548	Näytä kohdistimen kohdan viittaukset tilarivillä
+3549	Tilarivin valintaa ei säilytetty: projektissa on BookProofin uudemman version viittausnäkymän asetuksia.
+3550	Näytä viittausnimiöt tekstin vieressä Koodissa ja Taitossa
+3551	Valintaa näyttää nimiöt tekstin vieressä ei säilytetty: projektissa on BookProofin uudemman version viittausnäkymän asetuksia.
+3552	Kirjoita järjestelmä myös EPUB:n sivuluetteloksi (vain yhden lähdepainoksen sivutus)
+3553	Vie EPUB viittauksineen…
+3554	Mikään valittu viittausjärjestelmä ei tulkitse kohtaa ”{0}” nimiöksi tai alueeksi.
+3555	Löytyneitä {0}, monitulkintaisia {1}, epätäydellisiä {2}, sijoittamattomia {3}, puuttuvia {4}.
+3556	{0} · {1} · löytyi kohdasta ”{2}” tiedostosta {3}
+3557	{0} · {1} · monitulkintainen: {2} kohdassa ”{3}” tiedostossa {4}
+3558	{0} · {1} · epätäydellinen alue: {2} kohdassa ”{3}” tiedostossa {4}
+3559	{0} · {1} · tunnetaan, mutta ei sijoitettu tekstiin ({2})
+3560	{0} · {1} · millään koordinaatilla ei ole tätä nimiötä
+3561	Valinnan kohdalla: {0}
+3562	Mikään viittauskoordinaatti ei kata valintaa.
+3563	Määritä ensin viittausjärjestelmä kohdassa Lähdekoordinaatit.
+3564	Kirja tai sen viittausjärjestelmät muuttuivat lähdekohtien ollessa auki. Avaa ne uudelleen.
+3565	Näytetään {0} tiedostossa {1}.
+3566	”{0}” ({1})
+3567	Valitse revisiosta tekstiä ennen lähdekohtien avaamista, jotta voit lainata sen lähdekohtineen.
+3568	{0} toistuu tai on epävarma järjestelmässään; tarkista se ennen viittaamista.
+3569	Mikään järjestelmän {0} koordinaatti ei kata valintaa.
+3570	Missään valitussa järjestelmässä ei ole valinnan kattavaa koordinaattia, joten kopioitavaa lähdekohtaa ei ole.
+3571	Kopioitu {0}
+3572	EPUB-kopio vietiin. Järjestelmän {1} viittausmerkkejä: {0}, niistä sivuluettelossa: {2}. Projekti ja sen revisio eivät muuttuneet.
+3573	Kirjassa jo olevia merkkejä, jotka säilytettiin eikä kirjoitettu uudelleen: {0}.
+3574	Pois jätettyjä koordinaatteja, joilla ei ole paikkaa tekstissä: {0}; toistuvia tai epävarmoja nimiöitä ilman sivusemantiikkaa: {1}; elementtinsä alkuun sijoitettuja merkkejä: {2}.
+3575	Kirjassa on jo sivuluettelo tai sivumerkkejä, jotka säilytettiin; viittaukset ovat vain luettavia merkkejä.
+3576	{0} on teoksen kanoninen järjestelmä eikä yhden painoksen sivutus, joten sivuluetteloa ei kirjoitettu.
+3577	Kirjassa ei ole navigointiasiakirjaa, joten sivuluetteloa ei kirjoitettu.
+3578	Vertaa kanonista viittausta, kuten 1094a1 tai A19, revisiossa, alkuperäisessä ja skannauksessa. Saman järjestelmän samat nimiöt vastaavat toisiaan suoraan; toiseen järjestelmään päästään vain vahvistettujen vastaavuuksien kautta, ei koskaan samankaltaisen tekstin perusteella. Puuttuvat, toistuvat, epävarmat, yhdestä moneen johtavat ja ristiriitaiset vastaavuudet luetellaan, niitä ei arvata. Vastaavuuden näyttäminen siirtää vain sen lähteen ruutua.
+3579	Vertailtavat lähteet
+3580	Skannaus
+3581	Vertaa
+3582	Valitse vähintään yksi vertailtava lähde.
+3583	Täsmällisiä {0}, monitulkintaisia {1}, epätäydellisiä {2}, sijoittamattomia {3}, puuttuvia {4}, ristiriitaisia {5}.
+3584	Yksi lähdekohta vastaa useita: {0}; valitse paikka.
+3585	”{0}” ei ole valitun järjestelmän lähdekohta.
+3586	Kirjattu: {0} vastaa kohtaa {1}. Kumoa poistaa sen.
+3587	Vastaavuus {0} = {1} poistettiin. Kumoa palauttaa sen.
+3588	{0} ({1})
+3589	sama nimiö
+3590	vahvistettu vastaavuus: {0}
+3591	perustetta ei ilmoitettu
+3592	(kattaa enemmän tai vähemmän kuin verrattu lähdekohta)
+3593	kohdassa ”{0}” tiedostossa {1}
+3594	skannatuilla sivuilla {0}–{1}
+3595	skannatulla sivulla {0}
+3596	täsmällinen {0}
+3597	ristiriidassa verratun lähdekohdan kanssa, löytyi {0}
+3598	monitulkintainen: paikkoja {0}, yhtään ei valittu
+3599	epätäydellinen: alueen rajaa ei ole sijoitettu
+3600	tunnetaan, mutta ei sijoitettu tässä lähteessä

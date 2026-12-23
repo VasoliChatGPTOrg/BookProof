@@ -1,0 +1,300 @@
+2701	Tyhjä perii kirjan metatiedon.
+2702	Korvaava arvio
+2703	Tyhjä perii kirjan Calibre-arvion. Tähtiä 0–5, esimerkiksi 4.5.
+2704	Korvaava sarja
+2705	Tyhjä perii kirjan metatiedon.
+2706	Korvaava sarjan numero
+2707	Tyhjä perii kirjan metatiedon.
+2708	Korvaavat tagit
+2709	Tyhjä perii kirjan metatiedon.
+2710	Korvaava nimi
+2711	Tyhjä perii kirjan metatiedon.
+2712	Korvaava nimen lajittelumuoto
+2713	Tyhjä perii kirjan metatiedon.
+2714	Rivikorkeus vähintään
+2715	Tasalevyinen fonttiperhe
+2716	Tasalevyisen fontin koko
+2717	Poista kappalevälit
+2718	Ensimmäinen painettu numero
+2719	Parittomien/parillisten siirto
+2720	Positiiviset arvot siirtävät parittomia sivuja oikealle ja parillisia vasemmalle.
+2721	ei käytössä
+2722	käytössä
+2723	Suunta
+2724	Orporivejä vähintään
+2725	Muut poistettavat CSS-ominaisuudet
+2726	Tulostelaitteen profiili
+2727	Sivunumeroinnin lisäkartta
+2728	Yksi määritys rivillä tai puolipisteiden välissä; # aloittaa kommentin. Numerointi fyysisen sivun mukaan: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Muunnelmat: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Peilaus: align = outside, inside tai center. Mallipohjissa voi käyttää myös merkintöjä {{physical}} ja {{historical}}. Mitään kartan sisältöä ei suoriteta.
+2729	Leikattu koko
+2730	Pakkaa tuloste
+2731	Tulosteen yhdenmukaisuus
+2732	Kuvien tavoite-DPI (0 = alkuperäinen)
+2733	Uudelleennäytteistettyjen kuvien JPEG-laatu
+2734	Säilytä hyperlinkit
+2735	PDF-jäsennys / kirjanmerkit
+2736	Luettava välivaiheen merkintäkoodi
+2737	Tagattu PDF
+2738	Suosi lähteen kansikuvaa
+2739	Kun asetus on käytössä, korvaava kuva tulostetaan vain, jos kirjassa ei ole omaa kansisivua; muuten se tulee kirjan kansisivun tilalle.
+2740	Säilytä lähteen fonttikoot
+2741	Luo tulostettu hakemisto
+2742	Käytä tulostelaitteen mittoja
+2743	PDF:lle, joka on tarkoitettu laitteella luettavaksi, ei paperille tulostettavaksi.
+2744	Välimerkit
+2745	Sivualue
+2746	Mukautettu sivualue
+2747	Valitut sivut esikatselun numeroinnin mukaan, alkaen 1:stä. 5-9, 12 kirjoittaa sivut 5–9 ja sivun 12, 20- kirjoittaa sivun 20 ja kaiken sen jälkeen, ja -4 kirjoittaa neljä ensimmäistä sivua.
+2748	Mitä Vie PDF kirjoittaa: kaikki sivut, esikatselussa näkyvän sivun tai mukautetun sivualueen sivut. Asettelu ja sivunumerot ovat samat kuin koko tulosteessa. Arkeille tulostettaessa mukaan tulee jokainen arkki, jolla on jokin näistä sivuista, molempine puolineen.
+2749	Poista ensimmäinen kuva
+2750	Korjaa otsikkotasojen järjestys
+2751	Päätteetön fonttiperhe
+2752	Yhtenäistä kohtauksenvaihdot
+2753	Kohtauksenvaihdon korvaus
+2754	Päätteellinen fonttiperhe
+2755	Arkin suunta
+2756	Fyysinen arkki
+2757	Sivun koko arkilla
+2758	Sovita arkkiin skaalaa sivut tasaisesti suuremmiksi tai pienemmiksi niin, että ne täyttävät tulostettavan alueen. Skaalaus ilmoitetaan arkkinäkymässä ja esitarkistuksessa. Todellisessa koossa mitään ei skaalata.
+2759	Sivuja taitearkissa
+2760	Käytetään mukautetussa taitearkissa: neljällä jaollinen luku, koska jokaisessa taitetussa arkissa on neljä sivua.
+2761	Peruskoko
+2762	Fonttikokojen asteikko
+2763	Koot, joita loogiset fonttikoon portaat vastaavat.
+2764	Numeroimattomat aloitussivut
+2765	Säilytä lähteen upotetut tyylit
+2766	@page-sääntö
+2767	p-elementin sääntö
+2768	html- tai body-elementin sääntö
+2769	Väli kappaleen jälkeen
+2770	Väli ennen kappaletta
+2771	Lukemisen aloituskohta (XPath)
+2772	Muutettu, aiemmin {0}
+2773	Ei sovi yhteen asetuksen {0} kanssa, joka on myös käytössä: tuloste ei käytä kumpaakaan
+2774	Profiilissa nimenomaisesti tyhjä tai nolla; korvaa arvon {0}
+2775	Kirjan CSS:stä ({1}): {0}
+2776	Tulostelaitteesta: {0}
+2777	Kirjan sivujen etenemissuunnasta: {0}
+2778	Peritty (oletus {0})
+2779	Muuttaa vain sitä, miten käyttöliittymä näyttää arvot; tuloste ei käytä tätä
+2780	Asetettu profiilissa; korvaa kirjan CSS:stä tulevan arvon {0}
+2781	Asetettu profiilissa; korvaa kirjan sivujen etenemissuunnasta tulevan arvon {0}
+2782	Profiilin arvoa {0} ei hyväksytä, eikä sillä ole vaikutusta. {1}
+2783	Asetettu profiilissa
+2784	Vaikuttaa vain, kun {0} on käytössä
+2785	Vaikuttaa vain, kun asetuksen {0} arvo on ”{1}”
+2786	Kirjan CSS:stä: {0}, koska ”{1}” on käytössä. Profiilin arvoa {2} ei käytetä.
+2787	Tulostelaitteesta: {0}, koska ”{1}” on käytössä. Profiilin arvoa {2} ei käytetä.
+2788	{0}: {1}. Tallennettu tulostusprofiiliin; revision tuloste käyttää sitä.
+2789	Upota fonteista osajoukot
+2790	Sisällytä tunnistetut luvut
+2791	Salli samat nimiöt eri kohteille
+2792	Jätä pois otsikot (säännöllinen lauseke)
+2793	Tason 1 XPath
+2794	Tason 2 XPath
+2795	Tason 3 XPath
+2796	Sisällyksen varalinkkejä enintään
+2797	Sisällyksen lähde
+2798	Tulostettava sisällys
+2799	Varalinkkien kynnysarvo
+2800	Sisällyksen otsikko
+2801	Translitterointi
+2802	Näytettävät yksiköt
+2803	Yhdistä katkenneet rivit
+2804	Rivien yhdistämiskerroin
+2805	Lokin taso
+2806	Leskirivejä vähintään
+2807	Kirjan CSS ei määrää mitään näistä tulostusasetuksista.
+2808	Kirjan CSS määrää: {0}. Asetus, jota profiili ei aseta, perii arvon siitä.
+2809	Tyylitiedostot, joissa on yli {1} merkkiä, eivät ole mukana: {0}.
+2810	Sisällys ja hakemisto
+2811	Kansi ja metatiedot
+2812	CSS ja tyylit
+2813	Vianmääritys
+2814	Fontit
+2815	Heuristiikka
+2816	Tulostusasetusten luokka
+2817	Sivun asetukset
+2818	Kappaleet
+2819	PDF-asetukset
+2820	Ylä- ja alatunnisteet
+2821	Arkki ja sidonta
+2822	Rakenteen tunnistus
+2823	Tekstin normalisointi
+2824	Muunnossäännöt
+2825	Muuta asetusta {0}
+2826	{0} ({1}): arvoa {2} ei hyväksytä, joten kenttä perii arvonsa
+2827	{0}: asetusta ei tueta, säilytetään ennallaan
+2828	Näillä kentillä ei ole tässä vaikutusta, ja ne kirjoitetaan viennissä takaisin muuttamattomina. Hylätyn arvon valitseminen näyttää sen kentän; Enter siirtyy siihen.
+2829	Profiilin havainnot ({0})
+2830	Tulostusasetusten ryhmä
+2831	Säilytä tämä luokka, kun toinen tulostuksen valintanauha avataan
+2832	Vain muutetut asetukset
+2833	Kirjaa ei ole avattu, joten asetukset perivät arvonsa vain laitteesta ja oletuksista.
+2834	Mikään tulostusasetus ei vastaa hakua.
+2835	Kirjan sivut etenevät oikealta vasemmalle, joten se sidotaan oikeasta reunasta, ellei profiili määrää reunaa.
+2836	Tee tulostusasetuksen muutos uudelleen
+2837	Tee tulostusasetuksen muutos uudelleen: {0}
+2838	Palauta luokan oletukset
+2839	Palauta oletus: {0}
+2840	Palauta ryhmän oletukset
+2841	Profiiliin tallennettuja muunnossääntöjä: {0}. Niitä muokataan teksti-, CSS- ja HTML-sääntöjen komennoilla (tehtävät #454–#456).
+2842	Etsi tulostusasetus
+2843	Tallennettu tulostusprofiiliin ”{0}”. Revision tuloste asetellaan näillä asetuksilla, paitsi niillä, joiden kentässä ilmoitetaan, ettei tuloste vielä käytä niitä.
+2844	Kumoa tulostusasetuksen muutos
+2845	Kumoa tulostusasetuksen muutos: {0}
+2846	{0}: ei tueta, säilytetään ennallaan
+2847	Paikkoja ilman sivua: {0}.
+2848	Sivut tulostetaan {0} prosentin koossa, jotta ne sopivat arkkiin.
+2849	Viimeisen taitearkin sivuja: {0}/{1}.
+2850	Kirjan osat
+2851	Sivun asettelu
+2852	Valmistelu
+2853	Tulostus
+2854	Typografia
+2855	Tekstin normalisointi, heuristiikka ja rakenteen tunnistus perivät taas arvonsa.
+2856	Projekti käyttää säilytettyä tulostusprofiilia ”{0}”.
+2857	Tulostusprofiilia ei voitu tallentaa.
+2858	Tulostusprofiili ”{0}” on edellisen kopio.
+2859	Tulostusprofiili ”{0}” säilytetään omien esiasetusten joukossa.
+2860	Tulostusprofiili
+2861	Uusi tulostusprofiili ”{0}”: kaikki asetukset perivät arvonsa.
+2862	Asetusta {0} ei muutettu: {1}
+2863	{0} on tulostusasetusten tarkastimessa.
+2864	Käytä profiilia ”{0}”
+2865	Ennen: Alkuperäinen
+2866	Ennen: profiili ennen muutosta ”{0}”
+2867	Vertailtavaa tulostetta ei voitu tehdä: {0}
+2868	{0} tarvitsee vertailukohdaksi alkuperäisen tai tässä projektissa muutetun tulostusasetuksen.
+2869	Tulosteelle ei ole vertailukohtaa: projektissa ei ole alkuperäistä eikä aiempaa profiilia.
+2870	Tulostuksen vianmääritystiedot tallennettiin tiedostoon {0}.
+2871	Tulostuksen vianmääritystietoja ei tallennettu: {0}
+2872	Asetellaan tulostetta…
+2873	Kirja, luonnokset, tulostusprofiili tai tulostusnäkymä muuttui. Yritä uudelleen.
+2874	Varoituksia esitarkistuksessa: {0}.
+2875	PDF vietiin tiedostoon {1}. Sivuja: {0}.
+2876	PDF vietiin tiedostoon {1}. Arkin puolia: {0}.
+2877	Tulosteen esikatselua ei voitu tehdä: {0}
+2878	Tulostaminen edellyttää työpöytäsovellusta; tässä versiossa ei ole tulostusmoduulia.
+2879	Tulostusraportti tallennettiin tiedostoon {0}.
+2880	Tulostusraporttia ei tallennettu: {0}
+2881	Tulostusprofiiliin upotettiin {0}.
+2882	Kantta ei voitu upottaa. {0}
+2883	Upota kansi tiedostosta…
+2884	Tulostusprofiili ”{0}” vietiin tiedostoon {1}.
+2885	Tuo profiilitiedosto…
+2886	Tulostusprofiili ”{0}” tuotiin tiedostosta {1}.
+2887	Tiedostoa {0} ei voitu tuoda: {1}
+2888	Tuloste käyttää profiilissa määritettyjä PDF- ja vianmääritysasetuksia: {0}.
+2889	Tulostin
+2890	Paperin puolet
+2891	Paperi
+2892	Skaalaus
+2893	Sovita paperiin
+2894	Tulosta
+2895	Tulostimia ei ole käytettävissä. Vie PDF tallentaa saman tulosteen tiedostoon, jonka voi tulostaa millä tahansa ohjelmalla.
+2896	Tiedustellaan tulostimen ominaisuuksia…
+2897	Yksi puoli
+2898	Molemmat puolet, kääntö pitkän reunan yli
+2899	Molemmat puolet, kääntö lyhyen reunan yli
+2900	Sivujen mukaan, {0}
+2901	Tulostimessa oleva paperi
+2902	Sivut ({0}) ovat paperia suurempia, ja niiden reunat jäävät pois todellisessa koossa.
+2903	Sivut ({0}) ovat paperia pienempiä, ja ne tulostetaan sen keskelle.
+2904	Tämä tulostin jättää reunoille tyhjää {0} {2}, enemmän kuin profiilin olettamat {1} {2}.
+2905	Tämä tulostin ei käännä paperia itse, joten se tulostaa yhdelle puolelle.
+2906	Edellistä tulostetta lähetetään vielä tulostimeen.
+2907	Ei tulostettu: {0}
+2908	Tuloste lähetettiin tulostimeen {0}.
+2909	Tuloste siirrettiin tämän laitteen tulostusikkunaan.
+2910	Asetellaan tulostetta…
+2911	Lähetetään tulostetta…
+2912	Tulosteen asettelu pysäytettiin. Se alkaa uudelleen, kun kirja tai profiili seuraavan kerran muuttuu.
+2913	Missään fontissa ei ole glyyfiä merkille ”{0}” (U+{1}); sivulla näkyy sen paikalla tyhjä ruutu.
+2914	Profiilissa on määritetty PDF/UA-1, joka edellyttää tekstin kieltä, mutta kieltä ei ole ilmoitettu kirjassa eikä profiilissa; tiedosto on tagattu, mutta se ei ilmoita noudattavansa PDF/UA-1:tä.
+2915	{0} Tuloste ei käytä tätä kirjan fonttitiedostoa vaan latoo sen tekstin varafontilla.
+2916	Kirjan fonttitiedostoa ”{0}” ei voi käyttää: se on vioittunut tai salattu tai sen laji on sellainen, jota BookProof ei tue. Tuloste latoo sen tekstin varafontilla.
+2917	Kirjan fonttitiedostossa ”{0}” ei ole BookProofin luettavissa olevia upotusoikeuksia. Tuloste käyttää sitä varmistamatta, että käyttöoikeus sallii upottamisen.
+2918	Sisällyksen kohta ”{0}” ei johda mihinkään tulostetun kirjan paikkaan; sillä ei ole sivua.
+2919	Sisällyksen suodatin ”{0}” ei ole käyttökelpoinen säännöllinen lauseke; yhtään kohtaa ei jätetty pois.
+2920	Tulostetun sisällyksen sivunimiöt eivät vakiintuneet: joidenkin kohtien ilmoittamat sivut voivat poiketa sivuista, joille ne johtavat.
+2921	{0} on jo Unicode-tekstiä; syötteen merkistökoodausta {1} ei käytetä siihen.
+2922	Tiedostoa {0} ei voi lukea koodauksella {1}; se tulostetaan ilmoittamansa koodauksen mukaan.
+2923	Profiili poistaa fonttien upotuksen tai osajoukot käytöstä. PDF:ään upotetaan silti osajoukot sen käyttämistä fonteista.
+2924	Fonttikokojen asteikossa on lueteltava {0} kokoa pisteinä pienimmästä alkaen. Käytetään oletusasteikkoa.
+2925	Tiedoston {1} alaviite ”{0}” on korkeampi kuin sivun alaosa, eikä tulostus voi jakaa sitä, joten se puuttuu tulosteesta. Sijoita alaviitteet luvun loppuun, kirjan loppuun tai alkuperäiselle paikalleen.
+2926	Tiedoston {1} alaviite ”{0}” tulostui PDF-sivulle {2}. Ensimmäinen viittaus siihen on PDF-sivulla {3}.
+2927	Tavutus on käytössä, mutta osalla tekstistä ei ole ilmoitettua kieltä. Nämä sanat tavutetaan vain, jos tekstissä on tavutusvihjeitä.
+2928	Automaattinen tavutus ei löytänyt tavurajoja kielen {0} näytesanoista.
+2929	Termi ”{0}” on hakemistossa useina merkintöinä ({1}); tulostetussa hakemistossa niiden sivut yhdistetään yhdeksi merkinnäksi.
+2930	Tulostettu hakemisto on käytössä, mutta kirjassa ei ole merkittyjä hakemistotermejä; hakemistoa ei tulosteta.
+2931	Hakemistomerkintä ”{0}” viittaa paikkaan, jota ei ole tulostetussa kirjassa; sillä ei ole siellä sivua.
+2932	Hakemistomerkintä ”{0}” viittaa uudelleen kohtaan {1}, johon aiempi paikkaviittaus jo osoittaa; sivu mainitaan tulostetussa hakemistossa kerran.
+2933	Hakemistomerkintä ”{0}” viittaa kohtaan {1}, jossa kirjassa ei ole merkittyä hakemistotermiä; sivu jätetään pois tulostetusta hakemistosta.
+2934	Tulostetun hakemiston sivunimiöt eivät vakiintuneet: joidenkin merkintöjen ilmoittamat sivut voivat poiketa termien sivuista.
+2935	Kirjassa ei ole hakemisto-osaa; tulostettu hakemisto on omana asiakirjanaan viimeisen jäljessä profiilin hakemisto-otsikon alla.
+2936	{0} Tuloste latoo tekstiä tällä asennetulla fontilla, eikä tulostusmoduuli voi jättää käyttämäänsä fonttia pois PDF:stä. Valitse toinen fontti ennen PDF:n jakelua.
+2937	PDF:ssä voi olla XMP-metatietoja vain, jos julkaisupäivä on ilmoitettu, joten näitä kenttiä ei kirjoiteta PDF:ään: {0}.
+2938	PDF/A sallii vain siinä ilmoitetut metatietoskeemat, joten näitä kenttiä ei kirjoiteta PDF:ään: {0}.
+2939	Tiedoston {1} viittaus ”{0}” ei johda mihinkään tulostetun kirjan viitteeseen; sen linkki ei johda minnekään.
+2940	Tiedoston {1} viittaus ”{0}” johtaa tunnukseen, joka on sen asiakirjassa usealla elementillä ({2}); tulosteessa linkki johtaa niistä ensimmäiseen.
+2941	Profiilin tulostekieli ei ole kielitagi, kuten ”sr-Latn”. Käytetään kirjan kieltä.
+2942	Profiilissa ovat käytössä sekä ”ei kappaleväliä” että ”tyhjä rivi kappaleiden välissä”. Ne sulkevat toisensa pois, joten kumpaakaan ei käytetä.
+2943	Tuloste ei käytä asetusta ”{0}” niin kuin profiili määrää: tämä versio ei pysty siihen.
+2944	Tulostusprofiilin CSS-säännöt edellyttävät, että upotetut tyylit säilytetään.
+2945	Heuristiikka ei voinut lukea tiedostoa {0}; se tulostetaan sellaisenaan.
+2946	Näppäillyt sisennykset säilyvät tulosteessa sellaisinaan, koska niiden CSS-sisennystä ei voitu asettaa: {0}
+2947	Heuristiikan ehdotuksia, jotka eivät ole riittävän varmoja käytettäviksi tulosteessa ilman tarkastusta: {0}. Tarkasta ne heuristisessa käsittelyssä.
+2948	Tulostusprofiilissa vain tekstisäännöt tukevat säännöllisiä lausekkeita.
+2949	Tulostussääntö {0}
+2950	Tulostussääntöä {0} ei käytetty. {1}
+2951	Ylä- tai alatunniste ei mahdu: marginaalissa ei ole sille tilaa sen etäisyydellä, tai sen teksti on tekstialuetta leveämpi.
+2952	Ylä- tai alatunnisteessa on ”{0}”, joka ei ole tunnettu merkintä; se tulostetaan sellaisenaan.
+2953	Sellaisinaan säilytettyjä lyhennemäärityksiä tiedostossa {1}: {0}; niiden arvoa ei voi jakaa varmasti osiin.
+2954	Rivikorkeuksia, joita ei voitu verrata vähimmäisarvoon ja jotka säilytettiin sellaisinaan tiedostossa {1}: {0}.
+2955	Lyhennemäärityksiä, joiden väri säilyy tiedostossa {1}: {0}; värisuodatin ei poista värejä lyhenteistä, joita se ei pura.
+2956	{0}, rivit {1}
+2957	Tiedosto {0} ei linkitä samoja tyylitiedostoja kuin ensimmäinen asiakirja; tulosteen asettelussa jokainen tyylitiedosto koskee koko kirjaa.
+2958	Tulosteen asetteluun ei voi piirtää kuvaa {0}.
+2959	Tulosteen asetteluun ei voi ladata resurssia {0}; siihen viittaava sisältö tulostetaan ilman sitä.
+2960	Tiedostoa {0} ei voi purkaa sen ilmoittamalla merkistökoodauksella; sitä ei tulosteta.
+2961	Tiedostossa {1} on sisältöä, jota tulostus ei pysty latomaan kirjan tarkoittamalla tavalla: <{0}>, {2}×. Vertaa tulostettuja sivuja kirjaan.
+2962	Kaava tiedostossa {0} on sivuaan leveämpi, ja sivu katkaisee sen.
+2963	Tekstin ”{0}” sisältävä laatikko katkaisee sen.
+2964	Tulosteen asettelu ei käytä tiedoston {0} juuri- tai body-elementin määritteitä {1}.
+2965	Lukemisjärjestyksessä on {0}, jota kirjassa ei ole; sitä ei tulosteta.
+2966	Marginaalien esiasetusta ”{0}” ei tunneta; sivuilla käytetään marginaaleja ”{1}”.
+2967	Parittomien ja parillisten sivujen siirto vie tekstin {0:0.#} pt leikkuureunan yli; tämä marginaali tulostuu nollana.
+2968	Sisällys
+2969	Hakemisto
+2970	Viitteet
+2971	Lukemisen aloituskohdan lauseke ”{0}” ei valitse mitään elementtiä; PDF avautuu ensimmäiseltä sivultaan.
+2972	Kalibrointiankkuria ei voi tunnistaa yksiselitteisesti.
+2973	Alaviite {0}
+2974	Painettu nimiö, joka ei ole numeerinen, edellyttää kalibrointia.
+2975	Kohdistus ei tuota positiivista fyysisen PDF-sivun järjestysnumeroa.
+2976	Projektion läpikäynti edellyttää asiakirjaa.
+2977	Lähteen merkkiä ei voi tunnistaa yksiselitteisesti.
+2978	Lähteen merkki puuttuu.
+2979	Viite ilman viittausta {0}
+2980	Säilytetty projektin liite on ristiriidassa nykyisen kohteen kanssa: {0}
+2981	Merkinnät muuttuivat tällä välin; yritä uudelleen.
+2982	Ota luonnokset käyttöön tai hylkää ne ennen kirjan korvaamista.
+2983	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne ennen vahvistettujen muutosten kumoamista tai tekemistä uudelleen.
+2984	Puskuri kuuluu toiseen istuntoon.
+2985	Tallenna yhteensopivuuskopio eri tiedostonimellä. Alkuperäinen projekti on suojattu korvaamiselta.
+2986	Korjaa virheelliset lähdekoodin luonnokset ennen tämän sisällön muokkaamista.
+2987	Luonnosristiriita tiedostossa {0}; lataa luonnos uudelleen tai hylkää se.
+2988	Luonnoksen historia ei enää vastaa lähdekoodia.
+2989	Tiedostolla {0} on virheellinen luonnos. Korjaa tai hylkää se, ennen kuin revisio muuttuu; kelvolliset luonnokset vahvistetaan muutoksen mukana.
+2990	Muste muuttui tällä välin; yritä uudelleen.
+2991	Projektin manifesti on virheellinen.
+2992	Työtilan asetukset ovat virheellisiä; oletusnäkymät palautettiin.
+2993	Kirja puuttuu: {0}
+2994	Tällä puolella ei ole poistettavaa kirjaa.
+2995	Tämä ei ole BookProof-projekti.
+2996	Avaa ensin kirja.
+2997	Avaa ensin revision EPUB.
+2998	Avaa ensin revisio.
+2999	Revisio, luonnokset tai profiili muuttui. Esikatsele optimointi uudelleen.
+3000	Projektin vertailun laajuutta ei tueta. Projektia ei ole avattu eikä muutettu.

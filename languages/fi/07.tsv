@@ -128,7 +128,7 @@
 1928	PDF-varmennus poistettu
 1929	 {0}.
 1930	PDF:ää ei ole ladattu. Avaa lähteen skannaus vain luettavaksi vertailukohdaksi.
-1931	Vain luettava PDF-esikatselu · fyysinen sivu {0}/{1}. {2}.
+1931	Vain luettava PDF-esikatselu · fyysinen sivu {0}/{1}. {2}. 
 1932	Ei vertailualuetta.
 1933	Käsin asetettu vertailualue; tarkastuksen varmennusta ei ole kirjattu.
 1934	{0} · PDF-sivu {1}/{2} · {3}
@@ -138,7 +138,7 @@
 1938	 Katkoviivalla piirretty suorakulmio osoittaa, mistä näytetty viittausnimiö luettiin.
 1939	Käsin asetettu vertailualue. Se ei merkitse mitään muutosta varmennetuksi.
 1940	PDF:n tekstikerrosta ei voitu lukea; skannaus synkronoituu vain kalibroitujen sivumerkkien mukaan.
-1941	Vain luettava PDF-sivu {0}.
+1941	Vain luettava PDF-sivu {0}. 
 1942	PDF on muuttunut tai suorakulmio on virheellinen. Valitse vertailualue uudelleen.
 1943	Varmenna valittu muutos PDF:ää vasten
 1944	Erikseen asetettuja ankkureita: {0}. Valitse rivi, jos haluat muuttaa ankkuria tai poistaa sen.

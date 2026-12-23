@@ -1,0 +1,300 @@
+4801	Tässä lähdekoodin kohdassa ei ole paikallisia XHTML-täydennyksiä
+4802	Luetaan kielen kohdetta…
+4803	Lähdekoodin määritteet on jo muotoiltu
+4804	 /{0}; rajaa kirjoittamalla lisää
+4805	Lähdekoodin ympäristö muuttui. Pyydä täydennystä uudelleen.
+4806	Lähdekoodi tai sen ympäristö muuttui siivouksen esikatselun ollessa auki. Luo uusi esikatselu.
+4807	Lähdekoodi tai valinta muuttui. Suorita rakennekomento uudelleen nykyisestä valinnasta.
+4808	Lähdekoodi, profiili tai valinta muuttui; kielen muokkausta ei otettu käyttöön.
+4809	Lähdekoodin rakenne ei muuttunut
+4810	Lähdekoodin rakenne päivitetty aktiiviseen luonnokseen · {0} kumoaa tämän muokkauksen
+4811	Lähdekoodin tagien määritteet muotoiltu · tekstin tyhjätila säilyi · {0} kumoaa tämän muokkauksen
+4812	Kohteen kieli ei muuttunut.
+4813	Käytössä oleva validointiprofiili ei salli kohdetta {0}. Jos haluat lisätä sen, muuta profiilia itse.
+4814	Siivouksen esikatselu ei vastaa tätä luonnosta.
+4815	Valitulla kappaleella ei ole tarkkaa kohdetta lähdekoodissa.
+4816	Valittu sisältö ei muuttunut.
+4817	Muokattava luonnos
+4818	Lähdekoodi on vain luku -tilassa. Tekstiä voi valita ja kopioida, mutta kirjan sisältöä ei voi muokata tässä. 
+4819	{0}, lähdekoodi · {1} · {2}
+4820	{0} · {1} · lähdekoodin rivi {2} · siirtyminen yleiskuvassa
+4821	Vahvistettu lähdekoodi
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Lähdekoodin syntaksivirheet
+4825	Lähdekoodin virheet ja varoitukset · avaa tarkka alue valitsemalla. Luonnos- ja Vahvistettu-merkinnät kertovat, mikä teksti tarkistettiin; profiilin tarkistukset ovat erikseen.
+4826	Luonnokset
+4827	Muokkaa HTML:ää
+4828	Lähdekoodieditori
+4829	Koodin ja Jaetun asetukset…
+4830	Lähdekoodin syntaksiväri puuttuu: {0}
+4831	Avaa CSS-koodatun osoitteen resurssi itse Kirja-paneelista.
+4832	Vie kohdistin kokonaisen CSS:n url(...)- tai lainausmerkeissä olevan @import-viittauksen sisään.
+4833	Vie kohdistin kokonaisen href-, src-, poster- tai data-määritteen arvon sisään.
+4834	Vie kohdistin kokonaisen paikallisen resurssiviittauksen arvon sisään.
+4835	Viittausmäärite toistuu. Käytä yksiselitteistä viittausta.
+4836	Etsitään lähdekoodin tagin tai sulkeen paria…
+4837	Selvitetään lähdekoodin paikallista viittausta…
+4838	Lähdekoodi tai kohdistimen paikka muuttui. Siirry riville uudelleen nykyisestä editorista.
+4839	{0} · {1} · lähdekoodi {2}:{3}
+4840	CSS-sulkeiden indeksointi saavutti alueiden enimmäismäärän. Siirry antamalla rivi ja sarake.
+4841	Vie kohdistin CSS-erottimeen, jolla on pari.
+4842	CSS-sulkeen pari
+4843	Lähdekoodi tai kohdistimen paikka muuttui; pariin ei siirrytty.
+4844	Itsesulkeutuva tagi · ei erillistä lopputagia
+4845	XML-tagin pari · {0}
+4846	Lähdekoodi tai kohdistimen paikka muuttui; viittaukseen ei siirrytty.
+4847	{0} · {1} · resurssin metatiedot, vain luku
+4848	Kohteen lähdekoodissa on virheellinen luonnos. Korjaa se ennen tunnusosaan siirtymistä.
+4849	Lähdekoodi tai kohde muuttui; viittaukseen ei siirrytty.
+4850	{0} · {1}{2} · paikallinen viittaus avattu
+4851	Valitse ensin muunnettava lähdekoodin alue.
+4852	Rivejä, joiden pituus on muotoilun jälkeen yhä yli {1} merkkiä: {0}.
+4853	Muotoile lähdekoodin rivinvaihto.
+4854	Määritteet ja kaikki viittaukset uudelleen nimettyyn tunnukseen muutettu. Muutoksen voi kumota.
+4855	Valinta muuttui ennen määritteiden käyttöönottoa.
+4856	Määritteitä ei voitu muuttaa: {0}
+4857	Määritteet eivät muuttuneet.
+4858	Kieli asetettu valitulle alueelle.
+4859	Kirja muuttui. Avaa kieliluettelo uudelleen, jos haluat siirtyä sen kautta.
+4860	Lähdekoodin virhettä ei voitu avata: {0}
+4861	Lähdekoodin virheilmoitus on vanhentunut. Valitse nykyinen virhe.
+4862	{0} · {1} · lähdekoodin virhe {2}:{3}
+4863	Lähdekoodissa siirtyminen ei ole käytettävissä: {0}
+4864	Kappaleenvaihto lisätty.
+4865	Kappaleet yhdistetty.
+4866	Rivinvaihto lisätty.
+4867	Valittuja lohkoja muokattiin.
+4868	Muokkaa valitun elementin määritteitä
+4869	Ei lähdekoodin virheitä: {0}.
+4870	Täydennä XHTML-nimiä, luokkia, tunnuksia, linkkejä ja resursseja
+4871	Ota laskostus käyttöön Koodin ja Jaetun asetuksissa tätä XML- tai CSS-resurssia varten.
+4872	Etsi nykyisestä raakalähdekoodista
+4873	Korjaa aktiivinen XHTML-luonnos ennen sen kielen muuttamista.
+4874	Korjaa lähdekoodin virheellinen luonnos ennen rakenteen muuttamista.
+4875	Korjaa lähdekoodin virheellinen luonnos ennen sen muuntamista.
+4876	Muotoile lähdekoodi
+4877	Muotoile XHTML-määritteet tekstiä muuttamatta
+4878	Siirry vastaavaan XML-tagiin tai CSS-sulkeeseen
+4879	Siirry lähdekoodin riville ja sarakkeeseen
+4880	Tagien parien haku edellyttää XML- tai XHTML-lähdekoodia.
+4881	Avaa lähdekoodin paikallinen viittaus
+4882	Avaa tyylitiedoston lähdekoodi
+4883	Esikatsele HTML:n siivouksen muunnokset
+4884	Nimeä ympäröivä lähdekoodin tagi uudelleen
+4885	Korvaa nykyisessä raakalähdekoodissa
+4886	Valitse ensin revision kappale Taitossa tai Koodissa.
+4887	Valitse revision kappale Taitossa tai vie Koodin kohdistin elementtiin.
+4888	Valitse ensin muokattava revision XHTML-resurssi.
+4889	Valitse ensin muokattava revision XHTML Koodissa tai Jaetussa.
+4890	Aseta nykyisen HTML-asiakirjan kieli
+4891	Aseta valitun XHTML-elementin kieli
+4892	Lähdekoodin laskostusta päivitetään. Yritä hetken kuluttua uudelleen.
+4893	Tässä revisiossa ei ole tyylitiedostoa.
+4894	Tässä lähdekoodissa ei ole kokonaisia monirivisiä laskostettavia alueita.
+4895	Tämä lähdekoodi on vain luku -tilassa. Tarkastele sitä Etsi-toiminnolla; korvaaminen edellyttää muokattavaa revision XHTML:ää.
+4896	Ota nykyisen lähdekoodin laskostus käyttöön tai pois käytöstä
+4897	Poista lähdekoodista ympäröivä tekstinsisäinen elementti
+4898	Avaa ensin kirjan tekstiresurssi Koodissa tai Jaetussa.
+4899	Ympäröi lähdekoodin valinta tekstinsisäisellä tagilla
+4900	Lähdekoodi tai valinta muuttui liittämisvalintojen ollessa auki. Uudemmat muokkaukset säilytettiin.
+4901	Leikepöydän sisältö lisätty revision luonnokseen.
+4902	Valitse XHTML-kappale Taitossa, Koodissa tai Jaetussa.
+4903	Validoi lähdekoodi
+4904	Lähdekooditoiminnon laajuus
+4905	Täydennä kirjoitettaessa
+4906	Täydennyksiä tarjotaan tageja ja määritteitä kirjoitettaessa.
+4907	Täydennyksiä tarjotaan vain pyydettäessä.
+4908	Tekstinsisäisen muotoilun vaihto
+4909	Valitse tuettua XHTML:n leipätekstiä merkintöjä katkaisematta.
+4910	Valinta katkaisee XML-merkkiviittauksen. Valitse koko merkki.
+4911	Anna oikein muodostettu BCP 47 -kielitunnus, esimerkiksi sr-Latn, sr-Cyrl tai en-GB. Jos kieliasetus on tyhjä, käytä valintaa Peri tai Tuntematon.
+4912	Kielitunnuksessa voi olla enintään {0} merkkiä.
+4913	Yhtenäistä luodut muotoiluluokat
+4914	Poista lopputagi
+4915	Poista alkutagi
+4916	Valitse ensin muotoiltava teksti.
+4917	Valinta katkaisee Unicode-merkin.
+4918	Lähdekoodin valinta on vanhentunut.
+4919	Tässä lähdekoodissa on määritelty perus-URI. Siirry sen resursseihin Kirja-paneelista; suhteellisia osoitteita ei tulkita.
+4920	StarDict-tiedosto {0} puuttuu.
+4921	StarDict-tiedosto {0} ylittää tuetun enimmäiskoon {1} Mt.
+4922	StarDict-tiedosto {0} on vaurioitunut.
+4923	Valitse StarDict-sanakirjan .ifo-tiedosto.
+4924	{0} ei ole StarDict-sanakirjan tietotiedosto.
+4925	StarDict-versiota ”{0}” ei tueta.
+4926	Vientipolkua ei voi selvittää: {0}
+4927	Tiedosto on vaurioitunut: kohteen {0} pituus ei ole se, jonka arkisto ilmoittaa.
+4928	Tyyli tarvitsee yhden kelvollisen luokkanimen.
+4929	Tämä luokka kuuluu jo toiselle nimetylle tyylille.
+4930	Leipäteksti
+4931	Ominaisuutta {0} ei voi ottaa käyttöön tiedostossa {1}: valittua sisältöä ohjaa tiedoston {2} määrittely ({3}). Muuta sitä sääntöä tai valitse toinen arvo.
+4932	Suora muotoilu edellyttää muokattavaa revision EPUB:tä.
+4933	Ominaisuudelle {0} pyydettyä arvoa tiedostossa {1} ei voi selvittää tuetussa CSS-mallissa. Mitään ei muutettu.
+4934	Suoran muotoilun luotua tyylitiedostoa ”{0}” on muutettu muotoilukomentojen ulkopuolella. Sen nykyinen CSS säilytettiin.
+4935	Suoran muotoilun luotu tyylitiedosto ”{0}” on vaurioitunut. Korjaa se Koodissa tai palauta se ennen uutta suoraa muotoilua.
+4936	Linkitä suoran muotoilun tyylitiedosto kirjan muiden head-osan tyylien jälkeen.
+4937	Korjaa XHTML-luonnos ennen kappaletyylin käyttöä.
+4938	Otsikko {0}
+4939	Revisio muuttui kuvaa tuotaessa. Nykyinen kirja ja luonnokset säilytettiin.
+4940	Nimetyt tyylit voivat muuttaa vain revision EPUB:tä.
+4941	{0} tarvitsee XHTML:n head-osan tyylitiedoston linkkiä varten.
+4942	Ohitettiin muunnokset, joiden laskettua ulkoasua ei voitu säilyttää.
+4943	Yhdistä samanarvoiset vierekkäiset luodut span-elementit
+4944	Poista tarpeeton luotu span-elementti
+4945	Käyttämättömät säännöt säilytettiin, koska komentosarjat tai lukukelvoton XML voivat viitata luotuihin luokkiin.
+4946	Ohitettu: lähdekoodin merkinnät, tekijän valitsimet, ehdolliset säännöt tai CSS, jota ei tueta, estävät ulkoasun luotettavan varmistamisen.
+4947	Käytä luotua yhteistä perustaa lihavoinnin tai kursivoinnin merkinnän kanssa
+4948	Lisää kuva viemällä kohdistin leipätekstiin tai muokkaa kuvan määritteitä valitsemalla olemassa oleva kuva.
+4949	Lainaus
+4950	Valitse XHTML-kappale.
+4951	Valitse vähintään yksi tuettu suoran muotoilun ominaisuus, jolla on arvo.
+4952	Toisella tyylillä on jo nimi {0}.
+4953	Tyylillä on oltava pysyvä tunnus ja nimi, jossa on enintään {0} merkkiä.
+4954	Tuetulla CSS-mallilla ei voitu varmistaa, että ulkoasu säilyy samana paikallisten ohitusten siivouksessa. Muutoksia ei vahvistettu.
+4955	Valittu sisältö tai nimetty tyyli muuttui päivitystä valmisteltaessa. Esikatsele nykyinen valinta uudelleen.
+4956	Alaotsikko
+4957	Asiakirja muuttui tyyliä käytettäessä. Luonnokset säilytettiin. Valitse kappale ja yritä uudelleen.
+4958	Nimettyjen tyylien luotua tyylitiedostoa on muutettu tyylieditorin ulkopuolella. Säilytä ja tarkasta se lähdekoodissa ennen tyylien muokkaamista: {0}
+4959	Nimettyä tyyliä ei enää ole.
+4960	Nimettyjen tyylien luettelo on vaurioitunut: {0}
+4961	Kappaleen valinta on vanhentunut. Valitse kappale uudelleen.
+4962	Teksti muuttui ennen merkkimuotoilun käyttöönottoa. Valitse se uudelleen.
+4963	Kappaletyylin tagia ei tueta.
+4964	Ominaisuuden {0} arvoa ei tueta: {1}
+4965	Aktiivisen lähdekoodin luonnos on virheellinen. Korjaa se ennen kohdistamista Koodista.
+4966	Lukittu synkronointi: seuraa siirtymistä
+4967	Manuaalinen synkronointi: pidä kohdat itsenäisinä
+4968	Aktiivisessa asiakirjassa ei ole semanttista kohtaa. Valitse tekstiä tai vieritä kappaleeseen.
+4969	Avaa asiakirja jokaisessa valitussa kirjassa ennen synkronointia.
+4970	Valitut lähteet kohdistettu · PDF yhdistetään sivuankkureilla
+4971	Synkronointia varten näytä ja lataa vähintään kaksi valittua lähdettä.
+4972	PDF + alkuperäinen + revisio
+4973	Alkuperäinen + revisio
+4974	Synkronointiryhmä: alkuperäinen + revisio
+4975	Synkronointiryhmä: PDF + alkuperäinen
+4976	Synkronointiryhmä: PDF + alkuperäinen + revisio
+4977	Synkronointiryhmä: PDF + revisio
+4978	Lukittu – seuraa siirtymistä
+4979	Manuaalinen – kohdista pyydettäessä
+4980	PDF: sivut on kalibroitava
+4981	PDF: lähteessä ei ole sivumerkkiä
+4982	Alkuperäinen: ei yksiselitteistä teksti- tai sivuankkuria
+4983	Revisio: ei yksiselitteistä teksti- tai sivuankkuria
+4984	Synkronoi nyt aktiivisesta lähteestä
+4985	PDF + alkuperäinen
+4986	PDF + revisio
+4987	Valmistellaan näiden kirjojen synkronointia…
+4988	PDF: minkään skannatun sivun teksti ei vastaa tätä tekstikohtaa
+4989	Pehmeä synkronoitu vieritys
+4990	Synkronoi vieritys
+4991	Synkronointi
+4992	Synkronointi epäonnistui: {0}
+4993	Aktiivinen ruutu ei kuulu näkyvään synkronointiryhmään.
+4994	Käytä tarkastettua typografiakorjausta
+4995	ASCII-kirjoitusasu
+4996	Häviöllinen: ASCII-kirjoitusasusta jää pois merkkejä tai kirjaimia, joita ei voi palauttaa siitä.
+4997	Jätetty ennalleen: sanassa on kirjaimia, joilla ei ole ASCII-kirjoitusasua.
+4998	Unicoden kanoninen normalisointi
+4999	{0} · {1} → {2}
+5000	Hajota esitysmuotoinen ligatuuri
+5001	Yhdistä todennäköinen OCR-rivinvaihto
+5002	Lisää tämä merkki viemällä yksi kohdistin XHTML:n leipätekstiin.
+5003	Yksinkertaiset välimerkit
+5004	Jätetty ennalleen: tämän tekstin kielen lainausmerkkejä ei tunneta. Määritä kieli tai valitse yksinkertaiset välimerkit.
+5005	Jätetty ennalleen: tällä lainausmerkillä ei ole paria, tai se voisi sekä aloittaa että päättää lainauksen.
+5006	Poista tavutusvihje
+5007	Valitse tälle kielelle lainausmerkkikäytäntö.
+5008	Valitse tekijän tekstiä tai valitse korjauksen laajuudeksi nykyinen HTML-resurssi.
+5009	Serbian translitterointi
+5010	Kirjainkoon muutos
+5011	Tekstiä ei voi muuttaa, koska XHTML ei ole oikein muodostettu rivillä {0}, sarakkeessa {1}. Mitään ei muutettu.
+5012	Jätetty ennalleen: muutos siirtäisi merkintöjä tämän tekstin sisällä.
+5013	Tarkista tämä sana: etuliite voi päättyä sen yhdistelmän lj, nj tai dž sisällä, joka luettiin yhdeksi kirjaimeksi.
+5014	Jätetty ennalleen: sanassa on serbian aakkosiin kuulumattomia merkkejä, kuten vieraassa sanassa, kaavassa tai numeroita sisältävässä nimessä.
+5015	Tarkista tämä sana: se voi olla roomalainen numero, joka säilyy latinalaisin kirjaimin.
+5016	Esikatselu ylittää korjausten enimmäismäärän. Valitse pienempi alue.
+5017	Yhdysmerkki ajatusviivana
+5018	Suora heittomerkki
+5019	Suora lainausmerkki
+5020	Kolme pistettä
+5021	Valitse sitova välilyönti tai tavutusvihje.
+5022	Yhtenäistä tyhjätila
+5023	Mukana toimitettu lisenssi puuttuu.
+5024	Ulkoasu: {0} · käsitellään paikallisesti
+5025	BookProof
+5026	Käytettävissä Taitto- ja Jaettu-näkymässä; lähdekoodi on jatkuvaa.
+5027	Kirja
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Mukana toimitetut kirjat eivät tuottaneet odotettuja toimituksellisia eroja.
+5032	Muutokseen siirtyminen epäonnistui: {0}
+5033	 · tarkistettu lähdekoodi valittu
+5034	Raakalähdekoodin näkymä. Semanttiset muutokset nimetään Muutokset-paneelissa; erot näkyvät merkittyinä Taitto- ja Jaettu-näkymässä.
+5035	Jatkuvassa editorissa ei ole arkkinumeroa.
+5036	Resurssia ei voitu avata: {0}
+5037	Demo
+5038	Demoa ei voitu ladata: {0}
+5039	Demo ladattu · käsitellään paikallisesti
+5040	Taitto ja Jaettu ovat käytettävissä HTML- ja XHTML-asiakirjoissa. Tämä resurssi avautuu Koodissa.
+5041	Taitossa alkuperäisen poistettu teksti on yliviivattu ja revision lisätty teksti alleviivattu. Väri on lisävihje. Muutokset-paneeli kertoo myös, onko teksti lisätty, poistettu vai muutettu.
+5042	Hylkää
+5043	Hylkää tämä luonnos
+5044	Näytä asiakirjan paperi tummana muuttamatta kirjan värejä tai skannattua PDF:ää.
+5045	{0} · {1}
+5046	Asiakirjat
+5047	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman vahvistettuja eromerkintöjä. Vertailu ja Muutokset käyttävät vahvistettuja lähdekoodeja.
+5048	Muokattava · yhteinen luonnos
+5049	Fontit
+5050	Ohje
+5051	HTML-LÄHDEKOODI
+5052	Kuvat
+5053	Tarkastin
+5054	Tarkastin piilotettu · sen saa takaisin Paneelit-valikosta tai komentohaulla
+5055	Käyttöliittymän kieli: {0} · tulee voimaan, kun BookProof käynnistyy uudelleen · kirjan kieli ei muuttunut
+5056	Studion määritys ei kelpaa. Ikkunan mittojen, toimintojen viiveiden sekä PDF:n piirron ja välimuistin rajojen on oltava kelvollisia positiivisia arvoja; syötteen odotusviiveet voivat olla nolla.
+5057	Kieli…
+5058	Lisenssit ja kolmansien osapuolten huomautukset
+5059	Vaalea asiakirjan paperi
+5060	Linkitetty esikatselu · muokattava
+5061	Mukana toimitettu resurssi puuttuu: {0}
+5062	Natiivin PDF-, kuva- ja fonttituen tarkistus epäonnistui.
+5063	Natiivin SVG-piirron tarkistus epäonnistui.
+5064	Natiivin tekstin muotoilun tarkistus epäonnistui.
+5065	Ei PDF:ää
+5066	EPUB-editori
+5067	Avaa tyylitiedosto
+5068	Avattu: {0}
+5069	Alkuperäinen PDF
+5070	PDF
+5071	PDF-kohdistus
+5072	PDF:n zoomaus
+5073	package.opf
+5074	PDF · {0} · Vain luku · PDF-sivu {1}/{2} · {3}
+5075	PDF, 3 näkymää
+5076	BookProof · Ulkoasun esikatselu
+5077	Projektin tilannekopio tallennettu; uudemmat muutokset ovat tallentamatta
+5078	Alkuperäinen, vain luku
+5079	Palautusversiota ei voitu kirjoittaa: {0}
+5080	Palautusversiota ei voitu palauttaa: {0}
+5081	Editorin arkki {0}/{1}
+5082	Editorin piirretty arkki: {0}/{1}; sivutus on vain näkymässä.
+5083	Korvaa tallentamatta
+5084	Korvaa lähde-PDF
+5085	Muuta näkyvien lähteiden kokoa vaihtamatta niiden editoreja.
+5086	 · resurssi avattu; tarkkaa aluetta ei ilmoitettu
+5087	KORJATTU EPUB
+5088	Tallenna nimellä
+5089	Tallenna projekti ja sulje
+5090	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna sisältää kaikki lähdekoodin luonnokset. Hylkää hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta säilyttää nykyisen istunnon.
+5091	Tallennetaanko nykyinen projekti ennen PDF:n korvaamista? Korvaa tallentamatta säilyttää kaikki kirjan luonnokset, mutta nollaa kalibroinnin ja PDF-tarkistukset uutta skannausta varten.
+5092	Jaa kirja painettuihin sivuihin sen omien sivumerkkien kohdalta; kirja, jossa ei ole merkkejä, pysyy yhtenä arkkina
+5093	Näytä valinnainen viivain
+5094	 · laskostus ja parien haku eivät ole käytettävissä
+5095	Lähdepalstat tasattu
+5096	 · alueita enintään {0}
+5097	Lähdekoodin laskostus päivitetty · kirjan teksti ja luonnoshistoria eivät muuttuneet{0}
+5098	{0} · {1} · Lähdekoodi {2}:{3}
+5099	\nLaskosalueita sekä tagi- ja suljepareja indeksoidaan enintään {0}.
+5100	 · laskos- ja korostusalueiden enimmäismäärä saavutettu

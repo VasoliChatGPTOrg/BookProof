@@ -102,3 +102,21 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | извѣстьность | confidence of a proposal | from извѣстьнъ |
 | изглаждало | eraser | from изгладити |
 | кириловица, латиница | the two scripts | from the name of Cyril and from латиньскъ |
+| снопъ | package of an EPUB; грамота снопа is the package document | in the canon a sheaf; doubtful |
+| пѫтевожденіѥ | navigation | пѫть + вожденіѥ, after ὁδηγία |
+| обличіѥ кънигъ | book design | обличіѥ, form, figure; Зракъ is only the Design view |
+| съборъ шаръ | palette | a gathering of colours |
+| възложити | to apply a style, a colour, a design | to lay on, as one lays on a garment; съврьшити stays for changes and drafts |
+| особьноѥ оукрашеніѥ | direct formatting | what belongs to one place only |
+| праздьнꙑѩ оутвари | unused styles | праздьнъ, idle, in the canon |
+| слоужьба | one use of a style or a class | service |
+| испꙑтъ | audit | from испꙑтати |
+| тѧжесть | severity | in the canon weight |
+| ветъхъ | stale | in the canon old, worn |
+| соуровꙑи источьникъ, видимоѥ писаніѥ | raw source, rendered text | соуровъ is unworked, green (Luke 23:31) |
+| неразлѫчьнъ | nonbreaking | inseparable |
+| поустоѥ мѣсто | space between words | an empty place |
+| оулоучьшеніѥ | optimization | from лоучии; doubtful |
+| члѣнъ | module | joint, member |
+| съврьшитель | handler of a command | in the canon the one who completes (Hebrews 12:2) |
+| троѥточіѥ | ellipsis | three points |

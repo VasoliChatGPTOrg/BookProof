@@ -1,0 +1,300 @@
+5101	Valitun elementin kieli…
+5102	Aloita avaamalla EPUB
+5103	BookProof-merkillä ei ole vektoripolkua.
+5104	BookProof-merkin on käytettävä vakiomuotoista 24 yksikön viewBox-aluetta.
+5105	Serbiankielinen käyttöliittymäluettelo puuttuu tästä koontiversiosta.
+5106	{0} · {1}\n\nTässä asiakirjassa on luonnos, jota ei ole otettu käyttöön. Tallenna projekti sisältää kaikki avoimet luonnokset. Hylkää koskee vain tätä luonnosta. Sulkeminen ei koskaan poista resurssia EPUB:stä.
+5107	Tämä havainto kuvaa vahvistettua sisältöä, mutta sen lähdekoodissa on odottava luonnos. Ota luonnos käyttöön tai hylkää se ja suorita Validointi, tai käytä lähdekoodin nykyisiä syntaksivirheitä.
+5108	Käsittelemätön objekti, joka ei ole Exception: {0}
+5109	UTF-8
+5110	UTF-8 käyttöönotossa
+5111	Validointiprofiili vaihdettu · validointi ja vienti käyttävät sitä · säilytä se tallentamalla projekti
+5112	Validointi: {0}
+5113	Odota nykyisen työkalu- tai asiakirjatoiminnon valmistumista.
+5114	XHTML
+5115	Järjestelmän leikepöytä ei ole käytettävissä.
+5116	Tämä komento ei ole käytettävissä valitussa lähteessä.
+5117	Korvaa…
+5118	Kuvaa ei voi purkaa.
+5119	Vain näkymässä olevat apumerkit: · välilyönti, → sarkain, ° sitova välilyönti, ¬ tavutusvihje, ↵ rivinvaihto, ¶ kappaleen loppu. Kopiointi ja vienti säilyttävät alkuperäisen tekstin.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Käyttöliittymän kieli: {0} · avoin työtila käyttää nyt sitä · kirjan kieli ei muuttunut
+5123	Vaihda tagi
+5124	Tekstin fontti
+5125	Avataan…
+5126	Peruutettu · työtila ei saa uusia tuloksia ennen seuraavaa päivitystä
+5127	Vertaillaan ja taitetaan…
+5128	Validoidaan…
+5129	Piirretään PDF-sivua…
+5130	Haetaan…
+5131	käyttöliittymän toiminto
+5132	Hae kaikkialta (Shift kahdesti); vain komennot: {0}
+5133	Näyttää kirjan omat painettujen sivujen merkit (doc-pagebreak) sivunimiöineen. BookProof ei koskaan keksi sivunvaihtoja: jos kirjassa ei ole merkkejä, niitä ei näytetä.
+5134	macOS on asettanut tämän allekirjoittamattoman BookProof-kopion karanteeniin. Jos luotat sen lähteeseen, sallitaanko vain tämän kopion avaaminen? [y/N]
+5135	Suorita BookProof.sh Päätteessä, niin voit tarkastaa ja sallia tämän ladatun kopion ennen avaamista.
+5136	BookProofin käynnistys peruutettu.
+5137	macOS ei voinut sallia tätä BookProof-kopiota. Tarkista, että voit muokata sen kansiota, ja suorita sitten BookProof.sh uudelleen.
+5138	BookProof-paketin tiedostojen eheystarkistus epäonnistui. Lue yllä olevat tiedot ja lataa ja pura sitten uusi kopio virallisesta GitHub-julkaisusta.
+5139	Sovelluksen teema
+5140	Luokka
+5141	{0} {1}
+5142	Validointihavainnot luokittain: {0}
+5143	Näytä kaikkien luokkien validointiongelmat
+5144	Näytä vain luokan {0} validointiongelmat
+5145	Validointi peruutettu · viimeisin valmis tulos säilyy
+5146	Luonnokset ({0})
+5147	Pienennä ikkuna
+5148	Suurenna tai palauta ikkuna
+5149	Sulje ikkuna
+5150	Kieli {0}
+5151	Valintanauha
+5152	Ei valittua tekstiä
+5153	Alleviivaa suoraan muotoillun tekstin, eli tekstin, jolla on style-määrite tai luotu muotoiluluokka, erotuksena tekstistä, joka vain perii nimettyjä tyylejä. Merkinnät eivät koskaan päädy kirjaan.
+5154	Merkitsee tekstin, joka eroaa vertailtavissa kirjoissa. Merkintöjen poistaminen käytöstä säilyttää vertailun, sen suodattimet ja valitun muutoksen; merkinnät eivät koskaan päädy kirjaan.
+5155	Poistetaanko {0} projektista?
+5156	Päivitä tietueet Zoterosta
+5157	Rivikorkeus
+5158	Valitse alkuperäinen kirja tai PDF, johon revisiota verrataan
+5159	Muokkaa
+5160	Vertaa
+5161	Lukeminen
+5162	Tulostus / ladonta
+5163	Rakenne
+5164	Tarkastus / oikoluku
+5165	Julkaiseminen
+5166	Tyylit / typografia
+5167	Lähdetiedot / tutkimus
+5168	Saavutettavuus
+5169	Automaatio
+5170	Työtilan suunnittelu
+5171	Työtila {0}
+5172	Työtila {0} on jo avoinna.
+5173	Etsi luettelee paikat, joissa revisio mainitsee tiedoston {0}. Paikkoja: {1}.
+5174	Virheellinen tai toistuva hakuluokka {0}.
+5175	Virheellinen tai toistuva sovellusvalikon rekisteröinti: {0}.
+5176	Virheellinen tai toistuva valintanauhan rekisteröinti: {0}.
+5177	Työtilan rekisteröinti puuttuu, toistuu tai on virheellinen: {0}.
+5178	Työtila, jonka nimi on {0} tai jolla on sama tunniste, on jo säilytetty. Korvataanko se vai säilytetäänkö molemmat numeroidulla nimellä?
+5179	Korvaa
+5180	Säilytä molemmat
+5181	Tarjoa XHTML-nimiä, määritteitä, luokkia, tunnuksia ja linkkejä tagia kirjoitettaessa. Mitään ei lisätä ennen ehdotuksen valitsemista; {0}+välilyönti pyytää aina ehdotuksia.
+5182	Ensimmäinen käynnistys macOS:ssä: suorita BookProof.sh Päätteessä. Tällä koontiversiolla ei ole Apple Developer ID -allekirjoitusta, eikä Apple ole notarisoinut sitä. macOS voi väittää ladattua allekirjoittamatonta ohjelmaa vaurioituneeksi. Käynnistin tarkistaa kaikki paketin ohjelmatiedostot ja kysyy sitten, poistetaanko karanteeni vain tästä BookProof.app-ohjelmasta. Hyväksy vain lataus, jonka lähteeseen luotat. Hyväksymisen jälkeen BookProof.app avautuu normaalisti.
+5183	Profiili
+5184	Sivun asetukset
+5185	Sidonta
+5186	Palstat
+5187	Esikatselu
+5188	Asetukset
+5189	Fontit
+5190	Tasaus
+5191	Välistys
+5192	Tekstin kulku
+5193	CSS ja tyylit
+5194	Teksti
+5195	Heuristiikat
+5196	Rakenne
+5197	Muunnos
+5198	Tarkastus
+5199	Kansi
+5200	Sisällys ja hakemisto
+5201	Ylä- ja alatunnisteet
+5202	Tuloste
+5203	Arkki ja sidonta
+5204	Tulostusalue
+5205	Esitarkistus
+5206	Tulostus
+5207	Valitse korvaava kansikuva
+5208	Tulostuksen esikatselu
+5209	Tämä ohjelmaversio ei sisällä lähdetietojen työkaluja.
+5210	Tämä ohjelmaversio ei sisällä Zoteroa.
+5211	Virheellinen tai toistuva paneelin rekisteröinti: {0}.
+5212	Tätä paneelia ei ole asennettu tähän ohjelmaversioon.
+5213	Vertaa painoksia
+5214	Tuo lähdekirjasto
+5215	Kohdat lähteissä
+5216	Käytetyt lähteet
+5217	Päivitä lähdeviittaukset ja lähdeluettelo
+5218	Lähdekoordinaatit
+5219	Zotero-yhteys
+5220	Zoteron verkko-API-yhteys
+5221	Käyttöliittymäluettelossa {0} ei ole tekstiä kielellä {1}
+5222	EPUB 2 edellyttää, että spine viittaa manifestin NCX-kohteeseen.
+5223	EPUB 2:n NCX:ssä on oltava navigointikartta, jossa on vähintään yksi kohta.
+5224	EPUB 2 ei tue näitä XHTML-elementtejä: {0}.
+5225	EPUB 3 edellyttää täsmälleen yhtä manifestin kohdetta, jolla on nav-ominaisuus.
+5226	EPUB 3:n navigointiasiakirjassa on oltava toc-navigointielementti.
+5227	Nämä EPUB-säännöt edellyttävät kelvollista OPF-pakettia.
+5228	Valitut säännöt edellyttävät pakettiversiota {0}. Löytyi {1}.
+5229	Tuodut tyylitiedostot on tarkastettava erikseen; sisäkkäisiä resursseja ei noudeta.
+5230	CSS-osoite viittaa kirjan ulkopuolelle.
+5231	{0}: tarkasta content- ja counter-säännöt erillään sanatason vertailusta.
+5232	Metatiedot: {0}
+5233	Muutettu
+5234	Tähän viittaukseen ei ole paluulinkkiä.
+5235	href puuttuu
+5236	(ei tunnusta)
+5237	Sivuun ei voi linkittää tunnuksella.
+5238	Lisää sivumerkkiin aria-label tai title.
+5239	ALKUPERÄINEN VIITE\n{0}\n\nREVISION VIITE\n{1}
+5240	Paketin metatiedot
+5241	{0} · tarkista merkin paikka
+5242	{0}: merkkejä {1}. Erotettu toisistaan asiakirjan ja tunnuksen perusteella.
+5243	Rikkinäinen alaviitteen viittaus
+5244	Rikkinäinen sisäinen linkki
+5245	CSS piilottaa sisältöä
+5246	CSS-tuonti
+5247	CSS:n jäsentäminen
+5248	Toistuva tunnus
+5249	EPUB-sisällön yhteensopivuus
+5250	EPUB-navigointi
+5251	EPUB-paketin versio
+5252	Tapahtumankäsittelijä
+5253	Suoritettava osoite
+5254	Ulkoinen CSS-resurssi
+5255	Ulkoinen resurssi
+5256	Alaviite lisätty
+5257	Alaviitteen ankkurin ympäristö muuttunut
+5258	Alaviitteiden tekstit
+5259	Alaviitteen nimiö muuttunut
+5260	Alaviite siirtynyt
+5261	Alaviite siirtynyt leipätekstiin
+5262	Alaviite siirtynyt pois leipätekstistä
+5263	Alaviitteiden viittaukset
+5264	Alaviite poistettu
+5265	Alaviitteen teksti muuttunut
+5266	Luotu CSS-sisältö
+5267	Piilotettu sisältö
+5268	Tuo
+5269	Tekstinsisäinen tyyli
+5270	Alaviitteen paluulinkki puuttuu
+5271	Tyylitiedosto puuttuu
+5272	Sivun ympäristö muuttunut
+5273	Sivun tunnus puuttuu
+5274	Sivun nimiö muuttunut
+5275	Sivun nimiö puuttuu
+5276	Sivuluettelon kohde ei ole sivumerkki
+5277	Sivumerkki lisätty
+5278	Sivumerkki poistettu
+5279	Toistuva sivun nimiö
+5280	Hyväksymätön määrite
+5281	Hyväksymätön luokka
+5282	Hyväksymätön CSS-ominaisuus
+5283	Hyväksymätön elementti
+5284	Hyväksymättömät metatiedot
+5285	Alaviite, johon ei viitata
+5286	ENNEN\n{0}\n\nJÄLKEEN\n{1}
+5287	Koko kirja
+5288	Profiili ei kelpaa.
+5289	Käytössä oleva validointiprofiili ei salli kopioituja tekstinsisäisiä merkintöjä.
+5290	{0} ja {1} muuta
+5291	Käytössä oleva validointiprofiili ei salli seuraavia: {0}. Muokkaa luonnoksia tai muuta profiilia itse; luonnokset säilytettiin.
+5292	Näiden luonnosten käyttöönotto aiheuttaisi seuraavat virheet: {0}. Korjaa luonnokset; ne säilytettiin, eikä kirja muuttunut.
+5293	Validointiprofiilista puuttuu {0}.
+5294	Kopioidussa tekstinsisäisessä muotoilussa on merkintä, jota ei tueta.
+5295	Jokaisella korvausrivillä on oltava täsmälleen kolme sarkaimin eroteltua saraketta.
+5296	Sanalla {0} on ristiriitaisia korvauksia kielelle {1}.
+5297	Lisää mustetta piirtämällä kappaleen päälle.
+5298	Anna kelvollinen kieli, yksi korvattava sana ja käyttökelpoinen korvaus.
+5299	Sidottavat sanat eivät saa olla tyhjiä eivätkä sisältää tyhjätilaa.
+5300	Anna termi, jossa on kirjaimia.
+5301	Typografian korjausasetukset eivät kelpaa.
+5302	Anna malli, joka ei ole tyhjä, ja kelvollinen korvaus muodossa vanha => uusi.
+5303	Havainto ei tarjoa tätä korvausta.
+5304	Valitse ensin teksti, johon merkintä tulee.
+5305	Valitse vähintään yksi korjaus ennen esikatselua.
+5306	Valitse kelvollinen kielitunnus lainausmerkkien, sanojen sitomisen tai OCR:n korjauksia varten.
+5307	Järjestelmän tunnistetietojen tallennustila hylkäsi pyynnön tai epäonnistui.
+5308	Järjestelmän tunnistetietojen tallennustila ei vastannut ajoissa.
+5309	Tunnistetiedon nimessä on 1–64 ASCII-kirjainta, numeroa, yhdysmerkkiä, alaviivaa tai pistettä.
+5310	Järjestelmässä ei ole suojattua tunnistetietojen tallennustilaa, joten salaisuutta ei säilytetty.
+5311	Lähdekirjasto vastasi muodossa, jota BookProof ei lue.
+5312	Työpöydän lähdekirjastoa luetaan vain tältä tietokoneelta.
+5313	Lähdekirjaston sovellus ei vastaa tällä tietokoneella.
+5314	Oma kirjasto
+5315	Tämä palvelu ei tarjoa kyseistä lähdekirjastoa.
+5316	Zoteron API-avaimella ei ole oikeutta lukea mitään kirjastoa.
+5317	Zoteron API-avaimessa on vain kirjaimia ja numeroita.
+5318	Zotero hylkäsi API-avaimen. Sitä ei lähetetä uudelleen, ennen kuin yhdistät kelvollisella avaimella.
+5319	Zotero pyysi BookProofia odottamaan ennen uutta pyyntöä. Yritä uudelleen muutaman minuutin kuluttua.
+5320	Zoteron verkko-API:in ei saada yhteyttä. Tarkista internetyhteys.
+5321	Yhdistä
+5322	Katkaise yhteys
+5323	Tarkista uudelleen
+5324	Etsitään Zoteroa tältä tietokoneelta…
+5325	Zotero on käynnissä, ja sen kirjastoa voi lukea.
+5326	Zotero ei ole käynnissä tällä tietokoneella.
+5327	Käynnistä Zotero 7 tai uudempi ja tarkista sitten uudelleen.
+5328	Zotero on käynnissä, mutta se ei anna muiden sovellusten lukea kirjastoaan.
+5329	Avaa Zoteron asetukset, valitse lisäasetukset (Advanced) ja ota käyttöön ”Allow other applications on this computer to communicate with Zotero”. Tarkista sitten uudelleen.
+5330	Tämä Zoteron versio vastaa tavalla, jota BookProof ei lue.
+5331	Päivitä Zotero tai BookProof ja tarkista sitten uudelleen.
+5332	Jokin muu vastasi portissa, jota Zotero kuuntelee.
+5333	Sulje porttia 23119 käyttävä ohjelma tai käynnistä Zotero uudelleen ja tarkista sitten uudelleen.
+5334	BookProof vain lukee Zoteroa tällä tietokoneella eikä koskaan muuta kirjastoa. Yhteyden katkaiseminen säilyttää kaikki projektissa jo olevat tietueet ja lähdeviittaukset.
+5335	Zotero on yhdistetty.
+5336	Zotero-yhteys on katkaistu; tallennetut lähdeviittaukset eivät muuttuneet.
+5337	Zotero Desktopin voi yhdistää vain työpöytäsovelluksessa.
+5338	Kirjasto
+5339	Kokoelma
+5340	Kaikki kohteet
+5341	Hae nimellä, tekijällä, vuodella tai tunnisteella
+5342	Lataa lisää
+5343	Lisää projektiin
+5344	Lisää projektiin ({0})
+5345	Näytetään tietueita: {0}/{1}.
+5346	Zotero ei vastaa. Näytetään aiemmin luettuja tietueita: {0}/{1}.
+5347	Zotero ei vastaa, eikä mikään aiemmin luettu tietue vastaa hakua.
+5348	Mikään tietue ei vastaa hakua.
+5349	{0} · projektissa
+5350	Yhdistä ensin Zotero.
+5351	Zotero ei vastaa, eikä sen kirjastoja ole vielä luettu. Tarkista yhteys.
+5352	Projektiin lisättyjä tietueita: {0}; siellä jo olleita: {1}; Zoterossa muuttuneita, jotka odottavat toimintoa Päivitä tietueet Zoterosta: {2}.
+5353	Zotero Desktop
+5354	Zoteron verkkopalvelu
+5355	{0} ({1})
+5356	Zotero hylkäsi avaimen. Näytetään aiemmin luettuja tietueita: {0}/{1}.
+5357	Zotero pyysi BookProofia odottamaan. Näytetään aiemmin luettuja tietueita: {0}/{1}.
+5358	Zoteroa ei voi nyt lukea, eikä mikään aiemmin luettu tietue vastaa hakua.
+5359	Luo osoitteessa zotero.org/settings/keys avain, joka saa lukea kirjastosi ja ne ryhmät, joiden lähteisiin viittaat, ja liitä se tähän. Kirjoitusoikeutta ei tarvita.
+5360	Zoteron API-avain
+5361	Zoteron API-avaimessa on vain kirjaimia ja numeroita.
+5362	Kysytään Zoterolta, mitä tällä avaimella saa lukea…
+5363	Zoteron verkko-API on yhdistetty käyttäjänä {0}.
+5364	Zotero hylkäsi tämän avaimen: se on väärä tai peruttu, tai sillä ei saa lukea mitään kirjastoa. Sitä ei lähetetä uudelleen. Yhdistä kelvollisella avaimella.
+5365	Zotero pyysi BookProofia odottamaan ennen uutta pyyntöä. Aiemmin luetut tietueet ovat yhä käytettävissä. Päivitä muutaman minuutin kuluttua.
+5366	Zoteron verkko-API:in ei saada yhteyttä. Aiemmin luetut tietueet ovat yhä käytettävissä. Päivitä, kun yhteys on palannut.
+5367	Zoteron verkko-API vastasi tavalla, jota BookProof ei lue.
+5368	Zoteron verkko-API ei ole yhdistetty.
+5369	Muista avain tässä laitteessa
+5370	Tämä laite ei tarjoa BookProofille suojattua tunnistetietojen tallennustilaa, joten avainta ei muisteta: se säilyy vain BookProofin sulkemiseen asti, eikä sitä koskaan kirjoiteta levylle.
+5371	Muistettu avain säilyy järjestelmän suojatussa tunnistetietojen tallennustilassa (Credential Manager, Keychain tai Secret Service), kunnes katkaiset yhteyden, ja se lähetetään Zoterolle vain päivitettäessä. Muuten avain säilyy vain BookProofin sulkemiseen asti.
+5372	Mikään Secret Service -palvelu (kuten GNOME Keyring tai KWallet) ei vastaa secret-toolin kautta tässä istunnossa, joten avainta ei muisteta: se säilyy vain BookProofin sulkemiseen asti, eikä sitä koskaan kirjoiteta levylle.
+5373	BookProof vain lukee Zotero-kirjastojasi. Se ei koskaan lähetä kirjan tekstiä eikä muuta kirjastoa. Yhteyden katkaiseminen poistaa avaimen ja säilyttää kaikki projektissa jo olevat tietueet ja lähdeviittaukset.
+5374	Zoteron verkko-API:n avain on muistissa tässä laitteessa. Yhdistä sillä päivittämällä.
+5375	Avain muistetaan tässä laitteessa, kunnes katkaiset yhteyden.
+5376	Järjestelmän tunnistetietojen tallennustila ei suostunut säilyttämään avainta, joten sitä ei muisteta ja se säilyy vain BookProofin sulkemiseen asti.
+5377	Järjestelmän tunnistetietojen tallennustila ei antanut muistettua avainta, joten Zoterolle ei lähetetty mitään. Salli käyttö ja päivitä uudelleen tai yhdistä avaimella.
+5378	Zoteron verkko-API:n yhteys on katkaistu, mutta järjestelmän tunnistetietojen tallennustila ei suostunut poistamaan avainta. BookProof ei käytä sitä enää. Poista sieltä kohta ”{0}”.
+5379	Zoteron verkko-API:n yhteys on katkaistu ja sen avain poistettu; tallennetut lähdeviittaukset eivät muuttuneet.
+5380	Zoteron verkko-API:n avainta ei ole tallennettu. Yhdistä avaimella.
+5381	Yhdistä ensin Zoteron verkko-API.
+5382	Zoteron verkko-API:n voi yhdistää vain työpöytäsovelluksessa.
+5383	Projektissa ei ole Zoterosta luettuja tietueita.
+5384	Muuttunut Zoterossa: {0}; ennallaan: {1}; ei enää kirjastossaan: {2}; lukematta: {3}. Päivitä korvaa vain muuttuneet tietueet yhtenä toimintona, jonka voi kumota, ja säilyttää muut tallennetussa muodossa.
+5385	Projektin tietueet
+5386	Päivitä
+5387	Päivitä ({0})
+5388	muuttunut Zoterossa: {0}
+5389	ennallaan
+5390	ei enää Zotero-kirjastossaan; tallennettu tietue säilyy
+5391	ei luettu, koska sen kirjastoa ei voitu lukea; tallennettu tietue säilyy
+5392	Zoterosta päivitettyjä tietueita: {0}; siellä ei enää olevia: {1}, lukematta: {2}; nämä säilyivät tallennetussa muodossa. Päivitä muodostaa lähdeviittaukset uudelleen.
+5393	tyyppi
+5394	nimi
+5395	päiväys
+5396	painos
+5397	kieli
+5398	julkaisu, johon sisältyy
+5399	tekijät
+5400	versio

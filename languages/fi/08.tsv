@@ -1,0 +1,300 @@
+2101	XPath-lauseke ”{0}” laskee luvun, tekstin tai totuusarvon eikä valitse elementtejä.
+2102	”{0}” ei ole kelvollinen XPath 1.0 -lauseke.
+2103	XPath-lausekkeessa voi olla enintään {0} merkkiä.
+2104	XPath-lauseke ”{0}” kutsuu funktiota ”{1}”, joka ei ole XPath 1.0 -funktio.
+2105	XPath-lauseke ”{0}” vastaa useampaa kuin {1} elementtiä yhdessä asiakirjassa tai {2} elementtiä koko kirjassa. Rajaa sitä, ennen kuin tuloste käyttää sitä.
+2106	XPath-lauseke ”{0}” testaa useampaa kuin {1} eri säännöllistä lauseketta. Rajaa sitä, ennen kuin tuloste käyttää sitä.
+2107	XPath-lauseke ”{0}” välittää funktiolle re:test mallin ”{1}” ja liput ”{2}”; se ei ole säännöllinen lauseke, jonka liput ovat g ja i.
+2108	XPath-lauseke ”{0}” pysäytettiin: säännöllisen lausekkeen ”{1}” suoritus kesti yhdessä tekstissä yli {2} ms.
+2109	XPath-lauseke ”{0}” käyttää etuliitettä ”{1}”, jota ei ole määritelty. Määritellyt etuliitteet ovat {2}.
+2110	XPath-lauseke ”{0}” valitsee tekstiä, määritteitä tai muita solmuja, jotka eivät ole elementtejä.
+2111	XPath-lauseke ”{0}” käyttää muuttujaa ”{1}”; rakenteen tunnistuksessa ei ole muuttujia.
+2112	Valitse tulostuksen vianmääritystiedoille .zip-tiedosto.
+2113	Valitse tulosteelle .pdf-tiedosto.
+2114	Valitse tulostusprofiilille .bpprint-tiedosto.
+2115	Valitse tulostusraportille .txt-tiedosto.
+2116	Korvaavaa kansikuvaa ”{0}” ei ole. Tuloste käyttää kirjan omaa kantta.
+2117	Korvaavan kansikuvan ”{0}” polku ei ole absoluuttinen. Tuloste käyttää kirjan omaa kantta.
+2118	Korvaava kansikuva ”{0}” ei ole PNG-, JPEG-, GIF- eikä WebP-kuva. Tuloste käyttää kirjan omaa kantta.
+2119	Korvaava kansikuva ”{0}” on suurempi kuin {1} Mt. Tuloste käyttää kirjan omaa kantta.
+2120	Korvaavaa kansikuvaa ”{0}” ei voi lukea. Tuloste käyttää kirjan omaa kantta.
+2121	BookProofin tulostuksen vianmääritystiedot, joissa on mukana kirjan teksti.\nTiedostojen tallentaja on valinnut kirjan tekstin mukaan: havainnot, raportti ja säilytetyt vaiheet sisältävät kirjan sisältöä. Jaa niitä vain siellä, missä kirjaa saa jakaa.\n
+2122	BookProofin tulostuksen vianmääritystiedot ilman kirjan tekstiä.\nNäissä tiedostoissa ovat tulostusasetukset, kirjoitetun PDF:n tarkistukset, sen fontit, sivualueet ja kuvat sekä havaintojen lajit. Vapaan tekstin asetukset, havaintojen selitykset, asiakirjojen polut sekä säilytettyjen vaiheiden tekstit ja määritteiden arvot on jätetty pois tai korvattu niiden pituudella hakasulkeissa.\n
+2123	Fonttiperhettä ”{0}” ei ole asennettu, eikä se sisälly kirjaan. Tuloste käyttää varafonttia.
+2124	Fontin ”{0}” käyttöoikeus ei salli upottamista (OS/2 fsType {1}).
+2125	Fontin ”{0}” käyttöoikeus sallii vain koko fontin upottamisen (OS/2 fsType {1}), mutta PDF:ään upotetaan fonteista vain osajoukkoja.
+2126	Fontin ”{0}” käyttöoikeus sallii vain bittikarttojen upottamisen (OS/2 fsType {1}), mutta PDF:ään upotetaan ääriviivoja.
+2127	Tiedosto ei ole OPF-pakkausasiakirja.
+2128	OPF-tiedostossa ei ole tulosteen käyttämiä metatietoja.
+2129	Tulosteen oma CSS, rivi {0}: sääntöä @import ei käytetä, koska tulosteen oma CSS ei lataa muita tyylitiedostoja.
+2130	Tulosteen omassa CSS:ssä on lohko, merkkijono, kommentti tai sulku, jota ei ole suljettu; mitään siitä ei käytetä.
+2131	Tulosteen oma CSS, rivi {0}: kohtaa ”{1}” ei käytetä, koska tulosteen oma CSS ei viittaa resursseihin.
+2132	Tulosteen oma CSS, rivi {0}: kohtaa {1} ei käytetä. Tulosteen omassa CSS:ssä voi olla tyylisääntöjä sekä säännöt @media, @supports ja @page.
+2133	Tulosteen oma CSS, rivi {0}: kohtaa ”{1}” ei käytetä, koska se voisi suorittaa komentosarjan tai piilottaa arvonsa ohjausmerkinnän taakse.
+2134	Tulosteen omassa CSS:ssä on enemmän kuin {0} merkkiä; mitään siitä ei käytetä.
+2135	Sivukartta, rivi {0}: ”{1}” ei ole tasaus; kirjoita center, outside tai inside.
+2136	Sivukartta, rivi {0}: ”{1}” ei ole ensimmäisen sivun nimiö: kirjoita none, luku, joka on enintään {2}, tai roomalainen numero, joka on enintään {3}. Edessä voi olla etuliite; roomalaisen numeron etuliitteen viimeinen merkki ei saa olla kirjain.
+2137	Sivukartta, rivi {0}: ”{1}” ei ole sivualue: fyysiset sivut numeroidaan 1–{2}, eikä alue voi päättyä ennen alkuaan.
+2138	Sivukartta, rivi {0}: sivut {1} on jo numeroitu aiemmalla rivillä; tätä aluetta ei käytetä.
+2139	Sivukartta, rivi {0}: ”{1}” ei ole sivualue, ylä- tai alatunnisteen muunnelma eikä tasaus; sitä ei käytetä.
+2140	Sivukartta, rivi {0}: ”{1}” toistaa aiemman rivin määrityksen; sitä ei käytetä.
+2141	Sivukartassa on enemmän kuin {0} määritystä; niiden jälkeisiä määrityksiä ei käytetä.
+2142	Profiilissa on määritetty PDF/UA-1, mutta tiedosto ei ilmoita noudattavansa sitä.
+2143	{0} × {1} mm
+2144	Tiedosto ilmoittaa noudattavansa määritystä {0}, mutta on sen kanssa ristiriidassa: {1}
+2145	Profiilissa on määritetty {0}, mutta tiedosto ilmoittaa: {1}.
+2146	Tiedosto ilmoittaa noudattavansa määritystä {0}. Ilmoitus on tulostusmoduulin tekemä, ja siitä on tarkistettu tässä vain edellä luetellut vaatimukset; mikään riippumaton validointiohjelma, kuten veraPDF, ei ole tarkistanut tätä tiedostoa.
+2147	Tagatun tiedoston kuvia ilman vaihtoehtoista tekstiä: {0}; kirjan kuvat tarvitsevat niitä kuvaavan vaihtoehtoisen tekstin.
+2148	Fonttia {0} ei ole upotettu tiedostoon; katseluohjelma tai tulostin korvaa sen omalla fontillaan.
+2149	Fontteja tiedostossa: {0}, upotettuja {1}, osajoukkoina {2}: {3}.
+2150	Tason yli hyppääviä otsikoita tagatussa tiedostossa: {0}.
+2151	Sivulla {0} olevan kuvan tulostustarkkuus on {1} ppi ({2} × {3} px alueella {4} × {5} mm), mikä alittaa profiilissa määritetyn arvon {6} ppi: kirjan kuvassa on liian vähän kuvapisteitä.
+2152	Kuvien sijoituksia tiedostossa: {0}; pienin tarkkuus on {1} ppi; kuvapisteitään pienempinä piirrettyjen kuvien uudelleennäytteistys: {2}.
+2153	ei mitään: kuvat säilyvät sellaisina kuin ne ovat kirjassa
+2154	se ei pyydä katseluohjelmia näyttämään nimeään.
+2155	kaikkia fontteja ei ole upotettu.
+2156	siinä ei ole ilmoitettu kieltä.
+2157	siinä ei ilmoiteta, että sen sisältö on merkitty.
+2158	siinä ei ole ilmoitettu tulostustarkoitusta (output intent).
+2159	siinä ei ole rakennepuuta.
+2160	siinä ei ole XMP-metatietoja.
+2161	Profiilissa on määritetty leikkuuvara {0} mm, mutta tiedostossa ei ole leikkuuvara-aluetta: sivut päättyvät leikkuureunaan.
+2162	ei mitään
+2163	ei yhdenmukaisuutta
+2164	Profiili edellyttää tagattua PDF:ää, mutta tiedostossa ei ole rakennepuuta.
+2165	Sivuja tiedostossa: {0}; media-alue {1}, leikattu alue {2}, leikkuuvara-alue {3}.
+2166	Tiedoston sivun {0} koko on {1}; profiilissa on määritetty {2} × {3} mm.
+2167	Tagatun tiedoston taulukoita ilman otsikkosolua: {0}.
+2168	Tiedosto on tagattu: rakenne-elementtejä {0} ({1}).
+2169	Upotettu kansi tarvitsee kelvollisen tiedostonimen ja tuetun kuvan, jonka koko on enintään 1 MiB.
+2170	Julkaisupäivä ”{0}” ei ole esimerkiksi muotoa 2026-05-01 oleva päivämäärä. PDF:ään ei merkitä julkaisupäivää.
+2171	Valittuja sivuja ei ole määritetty. Anna ne mukautettuna sivualueena, esimerkiksi 5-9, 12 tai 20-, tai valitse kaikki sivut.
+2172	Mukautetun sivualueen kohta ”{0}” ei tarkoita mitään sivuja. Anna sivunumeroita ja alueita, esimerkiksi 5-9, 12 tai 20-.
+2173	Mukautettu sivualue ”{0}” ei osu yhdellekään tämän tulosteen sivulle. Viimeinen sivu on {1}.
+2174	Mukautettu sivualue ”{0}” ulottuu viimeisen sivun {1} yli. Tuloste päättyy kyseiseen sivuun.
+2175	Arvio ”{0}” ei ole tähtien määrä väliltä 0–{1}. PDF:ään ei merkitä arviota.
+2176	Profiili jättää kannen pois, joten korvaavaa kansikuvaa ei tulosteta.
+2177	Kirjassa on oma kansisivu ja profiili suosii sitä, joten korvaavaa kansikuvaa ei tulosteta. Jos haluat tulostaa korvaavan kuvan, poista käytöstä ”Suosi lähteen kansikuvaa”.
+2178	Profiili luo kannen tilalle nimiösivun, joten korvaavaa kansikuvaa ei tulosteta.
+2179	Tuntematon tulostusasetus: {0}
+2180	Tulostusasetus ”{0}” ei hyväksy arvoa {1}.
+2181	Poistettavien CSS-ominaisuuksien luettelossa oleva ”{0}” ei ole ominaisuuden nimi; se ohitetaan.
+2182	Kuvaus
+2183	ISBN
+2184	Kieli
+2185	Julkaisupäivä
+2186	Kustantaja
+2187	Sarja
+2188	Mukautetun paperikoon reunojen on oltava {0}–{1} mm.
+2189	Tulostuksen vianmääritystiedot on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2190	Tulosteessa ei ole kirjoitettavia sivuja.
+2191	Kirjoitettua PDF:ää ei voi lukea takaisin sen sisällön tarkistamiseksi.
+2192	PDF on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2193	Tiedosto ei ole BookProofin tulostusprofiili.
+2194	Tulostusprofiilin tiedostossa on enemmän kuin {0} merkkiä.
+2195	Tulostusprofiili on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2196	Tulostusprofiilin nimessä on oltava 1–{0} merkkiä.
+2197	Tulostusprofiilin muunnossäännöt ovat virheellisiä.
+2198	Tulostusraportti on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2199	Tulostusprofiileja voi säilyttää enintään {0}.
+2200	Tulostusprofiilitiedostojen versiota {0} ei tueta.
+2201	Jokaisen mukautetun marginaalin on oltava 0–{0} mikrometriä.
+2202	Tässä tietokoneessa ei ole tulostuspalvelua.
+2203	Tulostin ei hyväksynyt tulostetta: {0}
+2204	Se ei vastaa.
+2205	Selain ei näyttänyt tulostetta. Salli tämän sivun avata välilehtiä tai valitse Vie PDF ja tulosta tiedosto.
+2206	{0} · {1} × {2} px, {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, ei kiinteää näyttöä
+2208	{0} ({1})
+2209	Siirrä
+2210	Muita nimiä: {0}.
+2211	Oman koon reunojen pituus voi olla {0:0.###}–{1:0.###} {2}.
+2212	Mikään paperikoko ei vastaa hakua ”{0}”. Mitat voi kirjoittaa alle.
+2213	Hae: A5, JIS, ANSI, kirjekuori, mitat…
+2214	{0} · luettelo
+2215	Mukautettu {0}
+2216	Arkkitehtuuri (ARCH)
+2217	Kirjojen leikatut koot
+2218	Kanada (CAN/CGSB)
+2219	Kortit
+2220	Kiina (GB/T 148)
+2221	Kirjekuoret (C-sarja, DL)
+2222	ISO A -sarja
+2223	ISO B -sarja
+2224	ISO, leikkaamattomat arkit (RA, SRA)
+2225	Japani (JIS B -sarja)
+2226	Pohjois-Amerikka
+2227	Valokuvat
+2228	Ruotsi (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	alan käytäntö
+2232	kirjekuori
+2233	historiallinen
+2234	leikkaamaton
+2235	Mukautetut mitat…
+2236	Lisää paperikokoja…
+2237	Käytä kokoa
+2238	×
+2239	Mukautettu korkeus
+2240	Mukautettu leveys
+2241	Suosikkipaperi
+2242	Paperikoko
+2243	Etsi paperia nimen, standardin tai koon mukaan
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Alan käytäntö, ei standardi: painot voivat leikata sen hieman eri mittoihin.
+2247	Omat mitat.
+2248	{0}, kumottu standardi. Koko määritellään yhä standardissa {1}.
+2249	{0}, voimassa oleva standardi.
+2250	{0}, kumottu standardi.
+2251	Kirjekuori, ei kirjan sivu.
+2252	Leikkaamaton arkki, joka leikataan tulostuksen jälkeen pienemmäksi.
+2253	Lisätty tulostetta varten
+2254	Valmisteltu tuloste
+2255	Lähde
+2256	Vertaa työtilassa
+2257	muutettuja lohkoja: {0}
+2258	Muutoksen valitseminen näyttää sen sivun. Enter tai kaksoisnapsautus avaa sen lähteen EPUB:ssä.
+2259	Muutos
+2260	Jätetty pois tulosteesta
+2261	Yhtään kirjan lohkoa ei muutettu tulostetta varten. Typografia ja sivuasetukset näkyvät sivuilla.
+2262	Vain tulosteessa; EPUB säilyy ennallaan
+2263	s. {0}
+2264	Muutokset luetellaan, kun koko tuloste on valmisteltu.
+2265	{0}. Lähde: {1} Valmisteltu tuloste: {2}
+2266	[sitovia välilyöntejä: {0}]
+2267	Rakenne
+2268	Tyyli
+2269	Tulostetta varten muutettuja kirjan lohkoja: {0}. EPUB säilyy ennallaan.
+2270	Teksti
+2271	Valmistelun muutokset
+2272	2 sivua arkille
+2273	Todellinen koko
+2274	Kaikki sivut
+2275	ASCII (häviöllinen)
+2276	Alkuperäisellä paikalla
+2277	Alku
+2278	Sidontareunassa
+2279	Kirjan nimi
+2280	Vihkonen
+2281	Molemmat
+2282	Sivun alareuna
+2283	Keskitetty
+2284	Luvun nimi
+2285	cicero
+2286	cm
+2287	Jatkuva
+2288	Nykyinen sivu
+2289	Mukautettu
+2290	Ilmoitettu / automaattinen
+2291	Yksityiskohtainen
+2292	laitteen px
+2293	didot
+2294	Loppu
+2295	Kirjan loppu
+2296	Luvun loppu
+2297	Sovita arkkiin
+2298	Pakota XPath-säännöt
+2299	Luo otsikoista
+2300	Luotu nimiösivu
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Molemmat reunat
+2305	Vaaka
+2306	Vasen
+2307	Pitkä reuna
+2308	Manuaalinen
+2309	mm
+2310	N sivua arkille
+2311	Ei mitään
+2312	Normaali
+2313	Ei käytössä
+2314	Jätä pois
+2315	Sivunvaihto
+2316	Sivunumero
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Alusta joka luvussa
+2323	Yksinkertaiset välimerkit
+2324	Pysty
+2325	Säilytä
+2326	pt
+2327	Oikea sivu (recto)
+2328	Oikea
+2329	Viiva
+2330	Valinta
+2331	Juokseva
+2332	Serbian kyrillinen → latinalainen
+2333	Lyhyt reuna
+2334	Taitearkki 16
+2335	Taitearkki 32
+2336	Mukautettu taitearkki
+2337	Typografiset välimerkit
+2338	Kuten kirjassa
+2339	Lähde / nykyinen
+2340	Yläreunassa
+2341	Jäljitys
+2342	Käytä nykyistä
+2343	UTF-16
+2344	UTF-8
+2345	Vasen sivu (verso)
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Todellinen koko
+2350	Lisää muunnossääntö
+2351	PDF:n lisäasetukset
+2352	Tulosteen tasaus: keskitetty
+2353	Tulosteen tasaus: molemmat reunat
+2354	Tulosteen tasaus: vasen
+2355	Tulosteen tasaus: oikea
+2356	Kaikki muunnossäännöt
+2357	Sidontareuna
+2358	Leikkuuvara ja tulostimen marginaalit
+2359	Katkaise pitkät sanat
+2360	Palstaväli
+2361	Palstat
+2362	Ennen ja jälkeen
+2363	Vertaa valmistelun muutoksia
+2364	Tulostettu sisällys
+2365	Muunnosraportti
+2366	Kopiot
+2367	Tulosteen kansi
+2368	Kannen tila
+2369	Leikkuumerkit
+2370	Tulosteen CSS
+2371	Poista rivinlopun tavuviivat
+2372	Tunnista luvut
+2373	Tunnista otsikot
+2374	Muunnoksen vianmääritys
+2375	Tulosta
+2376	Kaksipuolinen
+2377	Vie PDF
+2378	Poista valemarginaalit
+2379	Suodata tyylejä
+2380	Ensimmäinen kuva ja vaihtoehtoinen teksti
+2381	Tulosteen ensimmäisen rivin sisennys
+2382	Sovita sivu
+2383	Tulosteen fontti
+2384	Suurenna tulosteen fonttikokoa
+2385	Fonttien skaalaus, perheet ja upotus
+2386	Pienennä tulosteen fonttikokoa
+2387	Tulosteen fonttikoko
+2388	Juokseva alatunniste
+2389	Tulosteen alaviitteet
+2390	Sidontavara
+2391	Juokseva otsikko
+2392	Heuristinen käsittely
+2393	Ota heuristinen käsittely käyttöön
+2394	Tavutus
+2395	Asemointi
+2396	Tulostettu hakemisto
+2397	Syötteen merkistökoodaus
+2398	Tarkastele valmistelun muutoksia
+2399	Tulostusasetusten tarkastin
+2400	Pidä yhdessä

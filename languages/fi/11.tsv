@@ -1,0 +1,300 @@
+3001	Projektissa on sama arkistokohde kahteen kertaan: {0}
+3002	Projektissa on arkistopolku, joka ei ole kanonisessa muodossa: {0}
+3003	Projekti ylittää puretun koon rajan.
+3004	Projektin manifestissa on sama kenttä kahteen kertaan: {0}
+3005	Projektin manifesti ei ole yhteensopiva tai on virheellisesti muodostettu kohdassa {0}. Projektia ei ole avattu eikä muutettu.
+3006	Projektin sivujen kohdistuksessa on tyhjä (null) kalibrointiankkuri. Projektia ei ole avattu eikä muutettu.
+3007	Projektin tarkastustila puuttuu tai on virheellinen (Options, Profile, Mapping tai Reviewed). Projektia ei ole avattu eikä muutettu.
+3008	Projektin validointiprofiili on virheellinen: {0} Projektia ei ole avattu eikä muutettu.
+3009	Projektin versio puuttuu tai on virheellinen. BookProof tukee projektiversioita 1 ja 2.
+3010	Projektin versiota {0} ei tueta. Tämä BookProof tukee versioita 1 ja 2. Avaa projekti yhteensopivalla BookProofin versiolla; tiedosto ja nykyinen työtila eivät ole muuttuneet.
+3011	Lähdekoodi muuttui esikatselun jälkeen. Avaa uusi esikatselu ennen muokkausten käyttöönottoa.
+3012	Alkuperäinen on vain luettavissa.
+3013	Projektin manifestin on oltava JSON-objekti.
+3014	Revisio muuttui luonnoksia käyttöön otettaessa; yritä uudelleen nykyisellä kirjalla.
+3015	Revision on oltava EPUB.
+3016	Istunto muuttui historiaa palautettaessa. Nykyinen työ on säilytetty.
+3017	Telakointiasetuksia ei tueta; työkalujen turvalliset oletukset palautettiin. Tallenna yhteensopivuuskopio.
+3018	Tallennettua työtilan asettelua ei tueta; sen turvalliset oletukset palautettiin.
+3019	Työtilan asetusten versiota ei tueta; oletusnäkymät palautettiin.
+3020	Työtilan asetuksia ei voitu palauttaa kokonaan. Tallenna yhteensopivuuskopio eri tiedostonimellä; alkuperäisen projektin on säilyttävä muuttumattomana.
+3021	Korjaa kirjoitetut sanat automaattisesti
+3022	Korjaa myös ennen kirjoitettua välimerkkiä
+3023	Kirjoita jokaiselle riville yksi sääntö: kieli, lähtösana ja korvaus sarkaimilla erotettuina.
+3024	Nämä asetukset koskevat tätä projektia ja sen omaa korvausluetteloa.
+3025	Säilytä kirjainkoko, kun sana täsmää
+3026	Sisäinen OCR-tarkistus
+3027	Kieliopin tarkistus ei ole käytettävissä kielelle {0}.
+3028	Tarkista jokainen ehdotus asiayhteydessään, ennen kuin muokkaat vieraita nimiä tai termejä.
+3029	Useaa kirjoitusjärjestelmää sekoittavia sanoja ei löytynyt.
+3030	Tästä laajuudesta ei löytynyt mahdollisia OCR-virheitä.
+3031	Tallennettuja tai tilapäisiä oikoluvun ohituksia ei ole.
+3032	{0} · {1} · {2} · {3}
+3033	Tarkista nämä mahdolliset OCR-virheet niiden asiayhteydessä.
+3034	Ota OCR-tarkistus käyttöön oikoluvun valinnoissa, jotta voit suorittaa sen.
+3035	Mahdollinen OCR:n rivinvaihto
+3036	Mahdollinen toisen kirjaimiston samannäköinen merkki
+3037	Mahdollisesti kahdentunut teksti
+3038	Oikolukuun sisältyvät tarkistukset
+3039	Tarkistuksen oletuslaajuus
+3040	Sanakirjassa on jo tämä termi valitulla kielellä.
+3041	Vietäviä sanoja: {0}.
+3042	Tässä sanakirjassa ei ole vietäviä sanoja.
+3043	Kaksoiskappaleita tiedostossa: {0}. Jo olemassa olevia sanoja: {1}. Uusia sanoja: {2}.
+3044	Kieli {0} · {1} · sanoja: {2}
+3045	Uusi sana
+3046	Poista sana
+3047	Sanakirjan laajuus
+3048	Termi
+3049	Tallenna sana
+3050	Valitse ohitus, jos haluat etsiä sen lähdekohdan tai poistaa sen.
+3051	{0} · Projektin sanoja: {1} · Omia sanoja: {2}
+3052	Valitse kielitagit, jotka sisältyvät tämän projektin automaattiseen oikolukuun.
+3053	Esitysmuotoiset ligatuurit
+3054	OCR-tarkistuksen palvelu
+3055	Oikeinkirjoitus ja kielioppi ohitetaan, jos niiden palvelut eivät ole käytettävissä.
+3056	Palvelujen sanakirjat ovat vain luettavissa.
+3057	Ei käytössä
+3058	{0} · {1}\n{2} → {3}
+3059	Kaikki kielet
+3060	Valitse, mitkä tarkistussäännöt suoritetaan tässä projektissa kaikille kielille tai tietylle kielelle.
+3061	Mahdollisia havaintoja: {0}.
+3062	Tarkistetaan valittua laajuutta
+3063	Nämä asetukset tallennetaan projektin mukana.
+3064	Poista kaikki ohitukset
+3065	Poista valittu ohitus
+3066	Mahdollisesti toistuvat kohdat ({0})
+3067	Sivuuta havainto
+3068	{0} · Ensimmäinen sijainti {1} · Toiston sijainti {2}
+3069	Siirry ensimmäiseen esiintymään
+3070	Siirry toistuvaan kohtaan
+3071	Toistoja ei ole jäljellä
+3072	Automaattisen korjauksen valinnat
+3073	Automaattisen korjauksen korvausluettelot
+3074	Tarkista
+3075	Korvaa laajuuden ligatuurit
+3076	Kielioppi
+3077	Hallitse sanakirjoja
+3078	Hallitse ohitusluetteloa
+3079	Hallitse kieliä
+3080	Sekakirjaimistot
+3081	OCR-tarkistukset
+3082	OCR-virheet
+3083	Oma sanakirja
+3084	Projektin sanakirja
+3085	Oikoluvun valinnat
+3086	Oikoluvun säännöt
+3087	Toistuva teksti
+3088	Korvaa kaikki vastaavat havainnot
+3089	Oikeinkirjoitus
+3090	{0} · Kirjoitusjärjestelmät {1} · Ehdotus {2} · Sijainti lähdekoodissa {3}
+3091	Ei varmaa korvausta
+3092	Kielelle {0} ei ole oikeinkirjoitussanakirjaa. Sijoita kielen .bookproofdict-tiedosto kansioon {1}.
+3093	Sanakirjat
+3094	Typografia
+3095	Suodata havaintoja
+3096	Näyttää vain havainnot, joiden tekstissä, perusteissa, tiedostossa tai ehdotuksessa on tämä teksti; edellinen ja seuraava noudattavat suodatettua luetteloa.
+3097	Tälle havainnolle ei ole automaattista korvausta.
+3098	{0} ({1})
+3099	{0} · merkki {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Kieli {2}\n{3}\nEhdotus: {4}
+3103	rivi {0}, sarake {1}
+3104	{0} · yhden kirjan oikoluku sanakirjojen ja sääntöjen avulla; vertailukirjaa ei tarvita.
+3105	Hae nykyisen revision oikolukuhavainnot valitsemalla Tarkista.
+3106	Hyväksytty
+3107	Ohitettu
+3108	Ehdotukset
+3109	Valitse korvaus, jota käytetään valittuun havaintoon ja sitä vastaaviin havaintoihin.
+3110	Oikoluvun ehdotusta ei ole valittu
+3111	Oikoluvun havaintojen paneeli
+3112	Ratkaisemattomat
+3113	Oma sanakirja on muuttunut. Avaa se uudelleen ennen muokkausten tallentamista.
+3114	Havainnot
+3115	Käyttöön otettuja oikoluvun korvauksia: {0}.
+3116	Hyväksy kaikki luetellut ehdotukset
+3117	Korvaa oikoluvun ehdotuksella
+3118	Asiayhteys lähteessä
+3119	Valittu teksti
+3120	Tuotavan korvausluettelon on oltava UTF-8-muodossa.
+3121	Poistetaanko kaikki luetellut oikoluvun ohitukset?
+3122	Poistetaanko tämä oikoluvun ohitus? {0}
+3123	Tälle ohitukselle ei löytynyt nykyistä kohtaa lähteestä.
+3124	Sanakirja vietiin tiedostoon {0}.
+3125	Tuotuja sanakirjan sanoja: {0}.
+3126	Termi lisättiin sanakirjaan.
+3127	Poistettujen ohitusten havainnot voivat tulla näkyviin seuraavassa tarkistuksessa.
+3128	{0} · {1} · {2} · {3}
+3129	Istunto · {0} · {1}, sijainti {2}
+3130	Korjaa kirjoitettu sana
+3131	Valitse kohde, jonka pääte on .bookproofdict.
+3132	Subjektin ja predikaatin kongruenssi kohdassa ”{0}”. Ehdotettu verbi: ”{1}”.
+3133	Valitse tuettu BookProof-sanakirjatiedosto.
+3134	Valitse sanakirjalle eri kohde kuin projekti ja sen lähdetiedostot.
+3135	Sanakirjatiedosto on tyhjä tai ylittää kokorajan.
+3136	{0} → {1}
+3137	Valitse yksi termi, joka on kokonaan yhtä kieltä.
+3138	Sanaa ”{0}” ei ole asennetussa oikeinkirjoitussanakirjassa.
+3139	Kaksi välilyöntiä
+3140	{0}: ”{1}” → ”{2}”
+3141	Sitova välilyönti puuttuu ennen välimerkkiä
+3142	Välilyönti ennen välimerkkiä
+3143	Mikään oikoluvun havainto ei vastaa tätä suodatinta.
+3144	Tämä esiintymä ohitettiin tämän istunnon ajaksi.
+3145	Ohitetaanko tekstin ”{0}” vastaavat havainnot (kieli {1}, laajuus {2})?
+3146	Ohitussääntö tallennettiin tähän projektiin.
+3147	Muuttuneen lähdekoodin jatkuva tarkistus
+3148	Jätä tämä alue pois tarkistuksista
+3149	Tämä alue on jätetty pois tämän projektin oikoluvusta.
+3150	Tämä alue noudattaa taas perittyjä oikoluvun asetuksia.
+3151	Palauta peritty oikoluku
+3152	Jätä valinta pois oikoluvusta
+3153	Jatkuva tarkistus on keskeytetty, koska luonnos on virheellinen.
+3154	Odotetaan kelvollista revision tekstiä tarkistettavaksi.
+3155	Tämä havainto on jo hyväksytty tai ohitettu.
+3156	Alkuperäinen ja PDF ovat vain luettavissa. Korjaa tai ohita havainto siirtymällä siihen revisiossa.
+3157	Ohita kaikki
+3158	Ohita kerran
+3159	Valitse ensin oikoluvun havainto.
+3160	Jatkuva tarkistus
+3161	Edellinen havainto
+3162	Seuraava havainto
+3163	Typografian tarkistukset
+3164	Selaa oikoluvun havaintoja
+3165	Sisällysluettelo
+3166	Kansi
+3167	Tekijä
+3168	Luonnokset
+3169	Tunniste
+3170	Revisio
+3171	Nimi
+3172	virheellisiä luonnoksia: {0}; korjaa tai hylkää ne
+3173	lueteltu navigointiasiakirjassa
+3174	puuttuu
+3175	kaikki muutokset on otettu käyttöön
+3176	muutettuja luonnoksia: {0}; vienti ottaa ne käyttöön
+3177	tulokset kuvaavat vahvistettua revisiota, eivät muutettuja luonnoksia: {0}
+3178	viennin estäviä virheitä: {0}
+3179	ajan tasalla, ei virheitä eikä varoituksia
+3180	virheitä: {0}; profiili sallii viennin
+3181	epäonnistui: {0}
+3182	ei vielä suoritettu
+3183	vanhentunut; suorita uudelleen
+3184	ajan tasalla, varoituksia: {0}
+3185	Huomioitavaa
+3186	Estää viennin
+3187	Valmis
+3188	Vienti on mahdollinen. Huomiota vaativia kohtia: {0}.
+3189	Vienti on estetty. Estäviä kohtia: {0}.
+3190	Julkaisun tarkistukset
+3191	Julkaisuvalmius
+3192	Mitä revisiossa on ja mitä sen vienti vielä tarvitsee. Estävät kohdat pysäyttävät EPUB-viennin; muut kannattaa tarkistaa ennen julkaisemista. Mitään ei muuteta tässä.
+3193	Julkaisu on valmis vietäväksi.
+3194	{0} · {1}: {2}
+3195	Selvitä valittu
+3196	Julkaisupaneeli
+3197	{0} · {1} · lukuja: {2}. Näytetään vahvistetusta revisiosta; odottavia luonnoksia: {3}. {4}
+3198	Julkaisuvalmius: {0}
+3199	Julkaisu
+3200	Julkaiseminen
+3201	Esitarkistus
+3202	EPUBCheck
+3203	Tulostus / PDF
+3204	Vienti
+3205	Väri
+3206	Sininen
+3207	Vihreä
+3208	Vaaleanpunainen
+3209	Keltainen
+3210	Merkitty teksti: ”{0}”
+3211	Muistiinpano
+3212	Kirjanmerkin nimi
+3213	Poistu puhtaasta näytöstä
+3214	Lukutyökalut
+3215	Siirry lähdesivulle
+3216	Anna väri muodossa #RRGGBB ja leveys väliltä {0}–{1}.
+3217	Väriä ja leveyttä ei voitu tallentaa.
+3218	Meripihkanvärinen muste
+3219	Sininen muste
+3220	Väri muodossa #RRGGBB
+3221	Vihreä muste
+3222	Punainen muste
+3223	Työkalu
+3224	Muste ({0})
+3225	Tussi
+3226	kuva
+3227	Avattiin kohdan ”{0}” muste.
+3228	Kynä
+3229	Lyijykynä
+3230	Kohdan ”{0}” muste poistettiin; Kumoa palauttaa sen.
+3231	Musteen alla oleva teksti
+3232	Kynän ja tussin asetukset
+3233	Viivan leveys
+3234	Nimeä kirjanmerkki uudelleen
+3235	Kirjanmerkki säilyttää paikkansa tiedostossa {0}. Tyhjä nimi palauttaa nimeksi merkityn tekstin.
+3236	Lisää muistiinpano
+3237	Muste
+3238	Sivun nimiö
+3239	Lähdesivut
+3240	Kirjassa ei ole sivuluetteloa; sivut saadaan sen sivumerkeistä.
+3241	Sivut saadaan kirjan sivuluettelosta.
+3242	Sivuluettelon kohtia, jotka eivät johda minnekään ja puuttuvat luettelosta: {0}.
+3243	Suodata kirjanmerkkejä
+3244	Kirjanmerkit
+3245	Kohtaan ”{0}” lisättiin merkintä; kirja ei muuttunut.
+3246	Merkitty teksti esiintyy useita kertoja; lähin esiintymä on valittu.
+3247	Kohdan ”{0}” merkintä päivitettiin.
+3248	Hae merkintöjä
+3249	Avattiin kohdan ”{0}” merkintä.
+3250	Kohdan ”{0}” merkintä poistettiin.
+3251	Merkittyä tekstiä ”{0}” ei enää ole tiedostossa {1}.
+3252	Kirjanmerkki lisätty: {0}
+3253	useita osumia
+3254	Useat kohdat tiedostossa {1} vastaavat tekstiä ”{0}”; lähin on valittu, eikä kirjanmerkki muuttunut.
+3255	{0}, lähde {1}
+3256	{0} – {1} · {2}
+3257	{0} – {1}
+3258	teksti puuttuu
+3259	siirtynyt
+3260	Kirjanmerkki poistettu: {0}
+3261	Kirjanmerkki nimetty uudelleen: {0}
+3262	Kirjanmerkin ”{0}” tekstiä ei enää ole tiedostossa {1}.
+3263	{0} %
+3264	Lukemisen edistyminen: {0} % kirjasta · {1}
+3265	Lukemisen edistyminen: avaa jokin lukemisjärjestyksen asiakirja
+3266	Lisää kirjanmerkki
+3267	Merkinnät
+3268	Muokkaa merkintää
+3269	Siirry merkintään
+3270	Siirry kirjanmerkkiin
+3271	Poista merkintä
+3272	Poista kirjanmerkki
+3273	Näytä merkinnät
+3274	Työtila näytetään taas.
+3275	Puhdas näyttö: valintanauha tulee näkyviin, kun osoittimen siirtää yläreunaan; Esc palauttaa työtilan.
+3276	Muistiinpanot molemmissa marginaaleissa
+3277	Muistiinpanot vasemmassa marginaalissa
+3278	Ei muistiinpanomarginaalia
+3279	Muistiinpanot oikeassa marginaalissa
+3280	Muistiinpanomarginaalit
+3281	Muistiinpanomarginaalin leveys
+3282	Palstat
+3283	Automaattiset palstat
+3284	Palstoja: {0}
+3285	Yksi palsta
+3286	Vaihda palstaa lähdesivujen kohdalla
+3287	Valitse ensin useita palstoja tai automaattiset palstat.
+3288	Takaisin sisällyksessä
+3289	Eteenpäin sisällyksessä
+3290	Pyyhi mustevetoja
+3291	Piirrä tussilla
+3292	Piirrä kynällä
+3293	Piirrä lyijykynällä
+3294	Seuraava lähdesivu
+3295	Edellinen lähdesivu
+3296	Kirjan alku
+3297	Kirjan loppu
+3298	Seuraava luku
+3299	Seuraava otsikko
+3300	Seuraava näytöllinen

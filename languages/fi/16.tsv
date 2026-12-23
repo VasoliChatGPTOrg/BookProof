@@ -1,0 +1,300 @@
+4501	Näyttö
+4502	Sivumerkit
+4503	Muokattuja luonnoksia ei ole.
+4504	Validointivirheet estävät viennin. Tarkasta vahvistettu revisio avaamalla Validointi.
+4505	Validointi epäonnistui. Suorita Validointi, kun olet korjannut profiilin tai syötteen: {0}
+4506	Näkymä
+4507	Odota nykyisen tiedoston kirjoituksen valmistumista.
+4508	Odota EPUB:n viennin valmistumista.
+4509	Odota projektin tallennuksen valmistumista.
+4510	Odota raportin viennin valmistumista.
+4511	Odota tyylikirjaston viennin valmistumista.
+4512	Tämä ohjelmaversio ei sisällä kyseistä työtilaa.
+4513	Projekti muuttui vahvistuksen ollessa auki. Tee toiminto uudelleen.
+4514	Paneelien automaattinen asettelu
+4515	Paneelien automaattinen asettelu palautettu · tuo työkalu näkyviin Paneelit-valikosta tai komentohaulla
+4516	Tasaa lähdepalstat
+4517	Kirjan selain -paneeli
+4518	Kirjan jäsennys päivitetty nykyisistä luonnoksista
+4519	Muutokset-paneeli
+4520	Pienennä tai laajenna valintanauha
+4521	Vertailutila
+4522	Korjaus-paneeli
+4523	Hylkää aktiivinen luonnos
+4524	Telakoi, irrota, kiinnitä tai piilota työtilan työkaluja
+4525	Muokkaustila
+4526	Etsi EPUB:sta -paneeli
+4527	Siirry tallennuksen tai viennin estävään virheeseen
+4528	Piilota Tarkastin
+4529	Tarkastin-paneeli
+4530	Lataa tallennettu Vertaa-työtilan asettelu
+4531	Lataa tallennettu Muokkaa-työtilan asettelu
+4532	Lataa tallennettu kolmisuuntainen PDF-työtilan asettelu
+4533	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon tekemistä uudelleen.
+4534	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon kumoamista.
+4535	Avaa kirja ennen työtilan asettelun käyttämistä tai tallentamista.
+4536	Käytä Muokkaa-asettelua avaamalla EPUB.
+4537	Käytä kolmisuuntaista PDF-asettelua avaamalla alkuperäinen, revisio ja PDF.
+4538	PDF-kohdistus-paneeli
+4539	Tee aktiivinen luonnos tai vahvistettu toiminto uudelleen
+4540	Päivitä kirjan jäsennys
+4541	Palauta nykyisen työtilan oletusasettelu
+4542	Muuta lähdepalstojen kokoa näppäimistöllä
+4543	Poista nykyinen EPUB-lähde
+4544	Poista alkuperäinen OCR-lähde
+4545	Tallenna nykyisen työtilan asettelu tähän projektiin
+4546	Näytä ensin vähintään kaksi lähdepalstaa.
+4547	Aktiivisella resurssilla ei ole hylättävää luonnosta.
+4548	Kolmisuuntainen PDF-vertailu
+4549	Kaksisuuntainen vertailu
+4550	Kumoa aktiivinen luonnos tai vahvistettu toiminto
+4551	Validointi-paneeli
+4552	Oletusasettelu palautettu: {0} · tallennetut asettelut säilyivät
+4553	 (oletus)
+4554	Asettelu {0}{1} ladattu · luonnokset ja lukukohdat säilyivät
+4555	Asettelu {0} lisätty tähän projektiin · säilytä se tallentamalla projekti
+4556	Asettelu ”{0}” ladattu; luonnokset ja lukukohdat säilyivät
+4557	 (tallennettu)
+4558	Asetteluja ei voitu kirjoittaa asetuksiin; mitään ei muutettu
+4559	Asettelu ”{0}” ei ole enää tallennettuna
+4560	Asettelu ”{0}” tallennettu asetuksiin
+4561	Tallennetut asettelut päivitetty: {0}
+4562	Omat työtilat päivitetty: {0}
+4563	Viimeistellään tiedoston kirjoitus ennen sulkemista…
+4564	Tiedostoa kirjoitetaan parhaillaan. Uudet muokkaukset jäävät tallentamatta.
+4565	Odota asiakirjan muutoksen valmistumista.
+4566	Päivitä jäsennys
+4567	Poistettu projektista: {0}. Säilytä muutos tallentamalla.
+4568	Alkuperäinen poistuu projektista sivukalibrointeineen, eivätkä vertailu ja sen tarkastuspäätökset enää päde. Revisio ja levyllä oleva alkuperäinen tiedosto eivät muutu.
+4569	Revisio poistuu projektista muokkaushistorioineen, eivätkä vertailu ja sen tarkastuspäätökset enää päde. Alkuperäinen ja levyllä oleva EPUB-tiedosto eivät muutu. Jos haluat säilyttää muokkaukset, vie tai tallenna ensin.
+4570	Hylättäviä käyttöön ottamattomia revision luonnoksia: {0}.
+4571	Odota tiedoston kirjoituksen valmistumista ennen kirjan korvaamista.
+4572	Muokataan EPUB-kirjaa · käsitellään paikallisesti
+4573	Sovellusvalikko
+4574	Tallenna tai avaa ensin projekti.
+4575	Historia muuttui sen yleiskuvan ollessa auki. Avaa se uudelleen ennen vaiheen valitsemista.
+4576	Palautusversio on vaurioitunut, eikä sitä voi palauttaa.
+4577	Vaalea teema
+4578	Tumma teema
+4579	Grafiitti
+4580	Lämmin vaalea
+4581	Järjestelmän teema
+4582	Ota tumma asiakirjan paperi käyttöön tai pois käytöstä
+4583	Käyttöliittymän kieli: Järjestelmä
+4584	Käyttöliittymän kieli: English
+4585	Käyttöliittymän kieli: Srpski (latinica)
+4586	Käyttöliittymän kieli: Српски (ћирилица)
+4587	{0}: luonnosmuokkaus, {1} · Koodin ja Taiton yhteinen historia · vahvistettu kirja ei muuttunut
+4588	Tehty uudelleen
+4589	Kumottu
+4590	Pienennä valintanauha
+4591	{0} ({1})
+4592	Laajenna valintanauha
+4593	Toimintoa {0} ei voitu suorittaa: {1}
+4594	Odottamaton virhe keskeytti toiminnon {0}. Vianmääritysraportti tallennettiin: {1}.
+4595	Odottamaton virhe keskeytti toiminnon {0}. Vianmääritysraporttia ei voitu tallentaa.
+4596	Palauta asettelu
+4597	Hallitse asetteluja…
+4598	Hallitse työtiloja…
+4599	Tallenna nykyinen asettelu…
+4600	Tuo työtila…
+4601	Vie työtila…
+4602	Mukauta työtilaa ja valintanauhaa…
+4603	Luonnokset muuttuivat luettelon ollessa auki. Avaa se uudelleen ennen toiminnon valitsemista.
+4604	Peruuta käynnissä olevat toiminnot
+4605	Käynnissä olevat toiminnot peruutettu · työtila säilyttää näkyvissä olevat tulokset
+4606	{0} (+{1})
+4607	BookProofin lisenssit ja huomautukset
+4608	Oma työtila
+4609	Työtila {0} viety tiedostoon {1}.
+4610	Kyseistä työtilaa ei enää säilytetä.
+4611	Vertaa
+4612	Kopioi
+4613	Leikkaa
+4614	EPUB
+4615	Muokkaa
+4616	Tiedosto
+4617	Valitse kaikki
+4618	Lähdekoodi
+4619	Työtila
+4620	Valitse käyttöliittymän kieli…
+4621	Hae kielen omalla tai englanninkielisellä nimellä
+4622	Järjestelmä ({0})
+4623	{0} · näyttää käyttöliittymän kielellä {1}, ei omana käännöksenään
+4624	{0} · tässä laitteessa ei ole fonttia tälle kirjoitusjärjestelmälle
+4625	Käytettävissä ei ole tämännimistä kieltä.
+4626	Muutos tulee voimaan heti. Kirja, sen kieli ja luonnokset pysyvät ennallaan.
+4627	Linkki ”{0}” viittaa resurssiin tai tunnusosaan, jota kirjassa ei ole.
+4628	Rikkinäinen linkki
+4629	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.
+4630	Valitse XHTML-elementti tai nykyinen XHTML-asiakirja.
+4631	Valitse Tunnus, Peri tai Tuntematon kieli.
+4632	Siivous muuttaisi tekstisisältöä, joten lähdekoodi jätettiin ennalleen.
+4633	CSS-tarkistus
+4634	Tunnus ”{0}” on jo käytössä tässä asiakirjassa.
+4635	Toistuva tunnus
+4636	CSS:ää ei voitu muotoilla turvallisesti. Lähdekoodi jätettiin ennalleen.
+4637	Muotoilu muuttaisi XML-sisältöä, joten lähdekoodi jätettiin ennalleen.
+4638	Peri kieli
+4639	Kielen muokkaus edellyttää yhtä XHTML-asiakirjan juurielementtiä.
+4640	{0} lähdekoodin kohdassa {1}
+4641	Valitse tekstiä yhdestä tuetusta kappaleesta. Jätä sivumerkit, viitelinkit ja kokonaiset elementit, joilla on tunnus, korvattavan alueen ulkopuolelle.
+4642	Poista tyhjä class-määrite (määritevalitsimet voivat muuttua)
+4643	Poista toistuvat luokkanimet (tarkan arvon valitsimet voivat muuttua)
+4644	Muuta {0} muotoon {1} (semanttinen korostus; CSS-valitsimet voivat muuttua)
+4645	Aseta kieli
+4646	Muotoile tagin määritteet
+4647	Käytössä oleva profiili ei salli molempia kielimääritteitä tässä elementissä. Peri voi poistaa olemassa olevat kielimääritteet.
+4648	Asiakirjan kielen kohde on vanhentunut.
+4649	Kielen kohde ei ole enää käytettävissä.
+4650	Lähdekoodi muuttui. Avaa kielivalintaikkuna uudelleen nykyiselle kohteelle.
+4651	Tuntematon CSS-ominaisuus ”{0}”.
+4652	Käytössä olevan profiilin sallima määrite; kirjoita arvo itse
+4653	Määritteen nimi
+4654	Määritteen {0} arvo
+4655	Luokka käytössä olevasta profiilista, kirjasta tai tyylitiedostosta
+4656	Lopputagi
+4657	@-sääntö
+4658	CSS:n @-sääntö; täydennä sen alkuosa ja lohko itse
+4659	Käytössä olevan profiilin sallima elementti
+4660	Kirjassa käytetty tunnus
+4661	CSS-ominaisuus
+4662	CSS-ominaisuus tai mukautettu ominaisuus; kirjoita arvo itse
+4663	Paikallinen resurssi
+4664	Valitsin
+4665	Avainsana, jonka tämä ominaisuus hyväksyy
+4666	Mukautettu ominaisuus
+4667	Kirjan tyylitiedostoissa määritelty mukautettu ominaisuus
+4668	XHTML-tagin nimi; täydennä tagin muu syntaksi itse
+4669	Elementin nimi
+4670	Tunnus nykyisessä resurssissa
+4671	Paikallinen EPUB-resurssi tai tunnusosan kohde
+4672	Käyttämätön tunnus nykyisessä resurssissa
+4673	Määrite, jonka tämä muoto määrittelee elementille; kirjoita arvo itse
+4674	Elementti, jonka tämä muoto sallii tässä; täydennä tagin muu syntaksi itse
+4675	Arvo, jonka tämä muoto määrittelee määritteelle
+4676	CSS-lohko
+4677	Lisää määrite
+4678	Koskee tätä kohdetta ja sen jälkeläisiä tässä tiedostossa. EPUB-paketin kieli ja muut tiedostot eivät muutu.
+4679	Käytä määritteitä
+4680	Aseta kieli kohteelle
+4681	Käytä kohteeseen
+4682	Muuta, poista tai lisää määritteitä, jotka käytössä oleva profiili sallii. Muutettu tunnus päivittyy kaikkiin siihen osoittaviin linkkeihin ja viittauksiin. Käytössä olevaa tunnusta ei voi poistaa, ja tunnukset pysyvät yksilöllisinä. Käyttöönotto vahvistaa odottavat luonnokset ja tämän muutoksen yhtenä toimintona, jonka voi kumota.
+4683	Elementin <{0}> määritteet
+4684	BCP 47 -kielitunnus
+4685	Valitse kieliasetus.
+4686	Siivoa HTML · tarkasta ennen luonnoksen muuttamista
+4687	Muunna b/i semanttisiksi strong/em-tageiksi
+4688	Nykyisen HTML-asiakirjan kieli
+4689	Nykyinen HTML-tiedosto
+4690	Nykyinen XHTML-lähdekoodi
+4691	Perusteet eivät riitä kielen ehdottamiseen.
+4692	{0} ({1}) · {2}
+4693	Tunnista kieli valitsemalla pidempi tekstikohta.
+4694	Valinnassa on useampaa kuin yhtä kirjoitusjärjestelmää.
+4695	Kohtalainen varmuus
+4696	Suuri varmuus
+4697	Elementin määritteet
+4698	 #{0}
+4699	Elementin kieli
+4700	Elementti <{0}>
+4701	Nykyiset lang ja xml:lang ovat ristiriidassa. Kielitunnuksen käyttöönotto asettaa molempiin valitun arvon.
+4702	Peri yläelementiltä
+4703	Peritty XHTML-kieli: {0}
+4704	Sisällön kielet
+4705	{0} · tekstialueita {1}
+4706	Määritelty elementissä
+4707	Sisällössä käytetään useita kieliä.
+4708	EPUB-paketin metatiedot · {0}
+4709	{0} · Lähdekoodin kohta {1} · Pituus {2} · {3}
+4710	Kieliasetus
+4711	Kielitunnus
+4712	Kielen validointivirhe
+4713	Arvo
+4714	ei määritelty
+4715	Esikatsele HTML:n siivous
+4716	Ehdotettuja muokkauksia: {0} · tekstisolmut eivät muutu · elementtejä ei poisteta eikä järjestetä uudelleen. Luokkamääritteet ja korostustagit voivat vaikuttaa CSS:n osumiin, saavutettavuuden semantiikkaan ja ulkoasuun. Tarkasta tarkka lähdekoodi alta. Vahvistettu EPUB ei muutu, ennen kuin luonnokset otetaan käyttöön.
+4717	Ehdotettu XHTML-lähdekoodi
+4718	Poista
+4719	Poista tyhjät class-määritteet
+4720	Poista {0}
+4721	Poista toistuvat luokkanimet
+4722	Poista tämän kohteen kielimääritteet ja käytä sen perimää kieltä.
+4723	Kirjan kielet
+4724	Tunnista kieli
+4725	serbia (kyrillinen)
+4726	serbia (latinalainen)
+4727	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko yhtenäistetään.
+4728	Aseta molemmat kielimääritteet tyhjiksi, jolloin kohteen kieli merkitään tuntemattomaksi.
+4729	{0}{1} · lähdekoodi {2}:{3}
+4730	Tarkasta muutokset ennen käyttöönottoa. Tekijän tyylejä käyttävien asiakirjojen teksti ja muu tyhjätilalle herkkä sisältö säilyvät ennallaan.
+4731	Lähdekoodin muotoilun valinnat
+4732	Katkaise pitkät lähdekoodin rivit
+4733	Sisennä sarkaimilla
+4734	Toivottu rivin leveys merkkeinä
+4735	{0} (muokkauksia: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Käytössä oleva profiili ei salli kielimääritteitä tässä. Peri voi poistaa ne.
+4738	tuntematon
+4739	Tuntematon kieli (tyhjät määritteet)
+4740	Käytä esikatselua luonnoksena
+4741	Mukana toimitettu lähdekoodin kielioppi puuttuu: {0}
+4742	Valitse lähdekoodin rivi napsauttamalla. Nuoli ylös/alas, Page Up/Page Down, Home ja End siirtävät riviltä toiselle. Kartta ei kuvaa painettuja sivuja eikä PDF:ää.
+4743	Laskosta lähdekoodi
+4744	Kopioi valittu lähdekoodi
+4745	Avaa lähdekoodin laskokset
+4746	Laskostus
+4747	Siirry vastaavaan XML-tagiin
+4748	 · vain luku
+4749	Valitse resurssin lähdekoodi
+4750	Lähdekoodin laskostus ja parien haku eivät ole käytettävissä: {0}
+4751	Määritteet…
+4752	Esikatsele HTML:n siivous…
+4753	Täydennä XHTML…
+4754	Nykyisen HTML-asiakirjan kieli…
+4755	Elementin kieli…
+4756	Etsi nykyisestä lähdekoodista…
+4757	{0} · {1}: {2}
+4758	Muotoile lähdekoodin määritteet
+4759	Siirry riville ja sarakkeeseen…
+4760	Siirry vastaavaan CSS-sulkeeseen
+4761	Avaa paikallinen viittaus
+4762	{0} · {1} · lähdekoodin yleiskuva · rivejä {2} · kohdistin rivillä {3}
+4763	Nimeä ympäröivä elementti uudelleen…
+4764	Korvaa nykyisessä lähdekoodissa…
+4765	Avaa tai sulje nykyinen laskos
+4766	Poista ympäröivä tekstinsisäinen elementti
+4767	Ympäröi valinta…
+4768	 · syntaksivirhe rivillä {0}
+4769	Liitä
+4770	Käytä kohteen tyyliä
+4771	Liittämistapa
+4772	Pelkkä teksti
+4773	Leikepöydän tekstin esikatselu
+4774	Pelkkä teksti käyttää kappaleen tyyliä. Tuettu muotoilu säilyttää semanttisen korostuksen ja turvalliset ulkoiset linkit. Kohteen tyylin käyttö säilyttää nykyisen tekstinsisäisen tyylin. Komentosarjat, tapahtumat, upotetut objektit, leikepöydän tunnukset ja tuotu CSS poistetaan. Liitä yhteen kappaleeseen; olemassa olevat sivumerkit, viitelinkit ja tunnukset pysyvät suojattuina.
+4775	Tuettu muotoilu
+4776	Nimeä elementti uudelleen
+4777	Nimeä uudelleen elementti, joka sisältää lähdekoodin valinnan. Tekstinsisäinen tagi voi vaihtua toiseen tuettuun tekstinsisäiseen tagiin ja kappale tai otsikko toiseen kappale- tai otsikkotagiin. Tunnukset ja kaikki määritteet säilyvät. CSS:n osumat ja semantiikka voivat muuttua.
+4778	Nimeä lähdekoodin elementti uudelleen
+4779	Ympäröi valinta
+4780	Ympäröi kokonaista tekstinsisäistä sisältöä XHTML:n body-osassa. Teksti ja olemassa olevat merkinnät säilyvät. Uusi semanttinen tagi voi muuttaa tyyliä.
+4781	Ympäröi lähdekoodin valinta
+4782	XHTML-tagi
+4783	Jälkeen
+4784	Jälkeen · {0}
+4785	Ennen
+4786	Ennen · {0}
+4787	Osumia {0} · tiedostoja {1} · Ennen / Jälkeen · korvausteksti sellaisenaan (ei säännöllisen lausekkeen korvauksia)\nMuutokset jäävät lähdekoodin luonnoksiksi. Kumoa korvaus palauttaa koko joukon; Käytä luonnoksia vahvistaa sen.
+4788	Esikatsele korvaus
+4789	Korvaa kaikki edellyttää täydellisiä tuloksia: ei katkaistuja tuloksia, ohitettuja resursseja eikä osumia, jotka ylittävät tiedostojen rajat tai joille ei löydy paikkaa. Rajaa hakua ja yritä uudelleen.
+4790	Korvattuja osumia: {0}, revision luonnostiedostoja: {1} · Kumoa korvaus palauttaa koko joukon
+4791	Joukkokorvaus kumottu · muut luonnokset säilyivät
+4792	Suorita Etsi nykyisessä istunnossa ennen korvaamista.
+4793	Aktiiviseen luonnokseen tehtyjä siivousmuokkauksia: {0} · {1} kumoaa tämän muokkauksen
+4794	Kerätään paikallisia XHTML-ehdotuksia…
+4795	Nykyinen HTML-asiakirja
+4796	Kielen muokkaus peruutettu.
+4797	Kielen kohde muuttui. Valitse nykyinen kohde ja yritä uudelleen.
+4798	{0}: kieli päivitetty aktiiviseen luonnokseen · Kumoa palauttaa sen
+4799	{0} · paikallisia ehdotuksia {1}{2} · Enter/Sarkain lisää, Esc peruuttaa
+4800	Siivousmuutoksia ei ole valittu
