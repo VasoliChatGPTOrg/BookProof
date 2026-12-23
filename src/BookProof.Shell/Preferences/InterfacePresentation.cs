@@ -9,10 +9,10 @@ namespace Vipl.BookProof.Shell.Preferences;
 public static class InterfacePresentation
 {
     /// <summary>The direction that the themes give every window and pop-up.</summary>
-    public const string DirectionResource = "Studio.Interface.Direction";
+    private const string DirectionResource = "Studio.Interface.Direction";
 
     /// <summary>The interface font of the control themes.</summary>
-    public const string FontResource = "ContentControlThemeFontFamily";
+    private const string FontResource = "ContentControlThemeFontFamily";
 
     public static void Apply( Application application, InterfaceLocale locale )
     {

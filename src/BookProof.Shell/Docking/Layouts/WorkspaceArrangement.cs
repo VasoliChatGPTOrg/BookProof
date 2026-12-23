@@ -88,7 +88,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
         return result;
     }
 
-    public void ApplyToolLayout( WorkspaceToolLayout? saved )
+    private void ApplyToolLayout( WorkspaceToolLayout? saved )
     {
         var tools = WorkspaceToolLayout.Normalize( saved ?? new()
         {
