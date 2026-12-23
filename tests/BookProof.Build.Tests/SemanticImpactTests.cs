@@ -32,6 +32,21 @@ public sealed class SemanticImpactTests
             }
             """ ).Fallback );
 
+    // #703, run 2507. PortableStorage has a local catalog. A second generator must still force fallback.
+    [ Fact ]
+    public void CatalogEvidenceRequiresTheExactGeneratedFileSet()
+    {
+        var project = Path.Combine( Repository.Root, "src", "BookProof.PortableStorage" );
+        var generated = Path.Combine( project, "obj", "generated" );
+        var output = Path.Combine( generated, "BookProof.Generators", "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator", "StorageErrors.g.cs" );
+        const string catalog = "Localization/StorageErrors.resx";
+        Assert.True( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [ output ] ) );
+        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [] ) );
+        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ catalog ], [ output, "Other.g.cs" ] ) );
+        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ "../Localization/StorageErrors.resx" ], [ output ] ) );
+        Assert.False( CompilerIndex.OnlyCatalogs( project, generated, [ "Localization/StorageErrors.json" ], [ output ] ) );
+    }
+
     private static readonly string CoreLibraryPath = Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), typeof( object ).Assembly.GetName().Name + ".dll" );
 
     // #703. Expression bodies do not change the declaration. Optional parameter defaults do affect callers.

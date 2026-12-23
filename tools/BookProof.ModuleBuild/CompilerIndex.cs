@@ -15,7 +15,7 @@ internal sealed partial class PackageStore
         var references = plan.Modules.Where( item => verified.ContainsKey( item.Id ) )
             .Select( item => Receipt( Path.Combine( root, ".bookproof", "module-upstream", item.FileName ) ).Reference )
             .OfType<ReferenceProof>().ToDictionary( proof => proof.Assembly, StringComparer.Ordinal );
-        var index = CompilerIndex.Read( project, directory, references, revision );
+        var index = CompilerIndex.Read( project, directory, references, revision, verified.ContainsKey( "BookProof.Module.Generators" ) );
         File.WriteAllBytes( Path.Combine( directory, "index.json" ), JsonSerializer.SerializeToUtf8Bytes( index, BuildJson.Default.SymbolIndex ) );
     }
 }
@@ -23,7 +23,26 @@ internal sealed partial class PackageStore
 // #703. Replay only the front end, with inputs captured from the real MSBuild invocation. No restore or emit.
 internal static class CompilerIndex
 {
-    internal static SymbolIndex Read( string project, string directory, IReadOnlyDictionary<string, ReferenceProof> references, string revision )
+    // #703. The catalog generator reads only local RESX and compiler metadata. Both inputs and
+    // the generated sources are hashed below. A different generator or a missing output is not covered.
+    internal static bool OnlyCatalogs( string project, string generated, IEnumerable<string> inputs, string[] outputs )
+    {
+        const string generator = "Vipl.BookProof.Generators.Localization.CatalogAccessorGenerator";
+        var expected = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var input in inputs )
+        {
+            var path = Path.GetFullPath( input, project );
+            if ( Path.GetDirectoryName( path ) != Path.Combine( project, "Localization" )
+                || Path.GetExtension( path ) != ".resx" )
+                return false;
+
+            expected.Add( Path.Combine( generated, "BookProof.Generators", generator, Path.GetFileNameWithoutExtension( path ) + ".g.cs" ) );
+        }
+        return expected.Count > 0 && expected.SetEquals( outputs );
+    }
+
+    internal static SymbolIndex Read( string project, string directory, IReadOnlyDictionary<string, ReferenceProof> references, string revision,
+        bool hasCatalogGenerator = false )
     {
         var lines = File.ReadAllLines( Path.Combine( directory, "compiler.rsp" ) );
         var arguments = CSharpCommandLineParser.Default.Parse( lines, project, null );
@@ -49,7 +68,10 @@ internal static class CompilerIndex
             var path = Path.GetFullPath( file, project );
             context.Append( '\0' ).Append( path ).Append( '\0' ).Append( PackageVerifier.Hash( path ) );
         }
-        if ( arguments.AdditionalFiles.Length > 0 || Directory.EnumerateFiles( project, "*.axaml", SearchOption.AllDirectories ).Any()
+        var generated = Path.Combine( directory, "generated" );
+        string[] files = Directory.Exists( generated ) ? Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories ) : [];
+        var catalogs = hasCatalogGenerator && OnlyCatalogs( project, generated, arguments.AdditionalFiles.Select( file => file.Path ), files );
+        if ( arguments.AdditionalFiles.Length > 0 && !catalogs || Directory.EnumerateFiles( project, "*.axaml", SearchOption.AllDirectories ).Any()
             || Directory.EnumerateFiles( project, "*.xaml", SearchOption.AllDirectories ).Any() )
         {
             fallback.Add( "additional files or XAML" );
@@ -74,17 +96,12 @@ internal static class CompilerIndex
             }
             metadata.Add( MetadataReference.CreateFromFile( path, reference.Properties ) );
         }
-        var generated = Path.Combine( directory, "generated" );
         var sources = arguments.SourceFiles.Select( file => file.Path ).ToList();
-        if ( Directory.Exists( generated ) )
+        if ( files.Length > 0 && !catalogs )
         {
-            var files = Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories );
-            if ( files.Length > 0 )
-            {
-                fallback.Add( "source generators" );
-                sources.AddRange( files.Order( StringComparer.Ordinal ) );
-            }
+            fallback.Add( "source generators" );
         }
+        sources.AddRange( files.Order( StringComparer.Ordinal ) );
         var trees = new List<SyntaxTree>();
         var generatedDirectory = Path.Combine( project, "obj", "Debug", "net11.0" );
         foreach ( var file in sources )
