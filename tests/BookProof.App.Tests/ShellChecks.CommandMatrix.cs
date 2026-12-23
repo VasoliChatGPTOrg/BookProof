@@ -388,7 +388,8 @@ public sealed partial class ShellChecks
         const string id = "feature-lookup";
         const string unknownId = "feature-Lookup";
         const StudioCommandSurface unknownSurface = ( StudioCommandSurface ) int.MaxValue;
-        var reading = ( Surface: StudioCommandSurface.ReadingDictionaries, Id: id );
+        // Any two surfaces do. The one of the Reading page went with #440, whose module brings its whole group.
+        var proofing = ( Surface: StudioCommandSurface.ProofingDictionaries, Id: id );
         var design = ( Surface: StudioCommandSurface.DesignText, Id: id );
         var shortcut = new CommandShortcut( Key.F8, Scope: ShortcutScope.Source );
         CommandDefinition lookup = new( id, "Lookup", "Fixture", shortcut );
@@ -397,11 +398,11 @@ public sealed partial class ShellChecks
         StudioCommandCatalog.VerifyModuleCatalog( [ lookup, other with
         {
             Shortcut = new( Key.F8, Scope: ShortcutScope.Explorer )
-        } ], [ reading, design ] );
+        } ], [ proofing, design ] );
 
         ( CommandDefinition[] Definitions, ( StudioCommandSurface Surface, string Id ) Placement, string Expected )[] invalid =
         [
-            ( definitions, reading, UiText.Format( ModuleText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
+            ( definitions, proofing, UiText.Format( ModuleText.ModuleCommandPlacementDuplicate, id, proofing.Surface ) ),
             ( definitions, ( design.Surface, unknownId ), UiText.Format( ModuleText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
             ( definitions, ( unknownSurface, id ), UiText.Format( ModuleText.ModuleCommandPlacementInvalid, id, unknownSurface ) ),
             ( [ .. definitions, new( id, "A different label", "Fixture" ) ], design, UiText.Format( ModuleText.CommandDefinitionsRepeatAnIdOrShortcut, id ) ),
@@ -411,7 +412,7 @@ public sealed partial class ShellChecks
         {
             try
             {
-                StudioCommandCatalog.VerifyModuleCatalog( catalog, [ reading, placement ] );
+                StudioCommandCatalog.VerifyModuleCatalog( catalog, [ proofing, placement ] );
             }
             catch ( InvalidOperationException error )
             {

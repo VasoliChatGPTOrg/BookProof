@@ -65,6 +65,13 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
     public Task RunAsync( string command, Func<IContentEdit, Task> edit ) => commands.RunAsync( work =>
         host.CommandRefused( command ) ? Task.CompletedTask : edit( new ContentEdit( this, host, Selections.Capture(), work ) ) );
 
+    /// <summary>Selects a range of the active source in the view the reader works in.</summary>
+    public void SelectRange( int start, int end )
+    {
+        var input = Selections.Peek();
+        RestoreContentResultSelection( input, new( input.Source.Text, start, end ) );
+    }
+
     /// <summary>A transaction already wrote its result. Restore the range only in the originating resource.</summary>
     public async Task ShowTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
     {

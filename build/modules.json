@@ -250,7 +250,8 @@
         "lib/net11.0/sr-Latn/BookProof.Lexicon.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Lexicon.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.SourceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Shell", "BookProof.Module.Preferences", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.SourceModel", "BookProof.Module.Composition", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Shell",
+        "BookProof.Module.WorkspaceModel", "BookProof.Module.Preferences", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {

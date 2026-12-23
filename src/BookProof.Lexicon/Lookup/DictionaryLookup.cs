@@ -40,14 +40,22 @@ public static class DictionaryLookup
         if ( !host.IsCurrent() )
             return;
 
-        var ( word, language ) = await Task.Run( () =>
+        var ( word, language ) = await ReadPlaceAsync( source, anchor, active, languageAt, cancellationToken );
+        await RunAsync( library, host, word?.Word ?? "", language, cancellationToken );
+    }
+
+    /// <summary>The word at a selection and the language of its place, or of the selection when it has no word.</summary>
+    internal static Task<( LexicalWord? Word, string? Language )> ReadPlaceAsync( string source, int anchor, int active,
+        Func<string, int, int, CancellationToken, string?> languageAt, CancellationToken cancellationToken )
+    {
+        return Task.Run( Read, cancellationToken );
+
+        ( LexicalWord? Word, string? Language ) Read()
         {
-            var hit = LexicalLookup.LocateInMarkup( source, anchor, active, cancellationToken );
+            var word = LexicalLookup.LocateWord( source, anchor, active, cancellationToken );
             cancellationToken.ThrowIfCancellationRequested();
-            return ( hit?.Word ?? "", languageAt( source, hit?.SourceOffset ?? anchor, hit?.SourceOffset ?? active, cancellationToken ) );
-        },
-            cancellationToken );
-        await RunAsync( library, host, word, language, cancellationToken );
+            return ( word, languageAt( source, word?.Start ?? anchor, word?.Start ?? active, cancellationToken ) );
+        }
     }
 
     public static async Task RunAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string word, string? language, CancellationToken cancellationToken )
@@ -65,7 +73,7 @@ public static class DictionaryLookup
             var status = choice.Action switch
             {
                 DictionaryLookupAction.RemoveDictionary => Remove( library, dictionaries, choice.Path ),
-                DictionaryLookupAction.OpenOnline => await OpenOnlineAsync( host, word, language ),
+                DictionaryLookupAction.OpenOnline => await OpenOnlineAsync( host.OpenAsync, word, language ),
                 DictionaryLookupAction.AddDictionary => await AddAsync( library, host, dictionaries, language, cancellationToken ),
                 _ => throw new InvalidOperationException()
             };
@@ -76,11 +84,12 @@ public static class DictionaryLookup
         }
     }
 
-    private static async Task<string> OpenOnlineAsync( DictionaryLookupHost host, string word, string? language )
+    /// <summary>Opens the word's online page at the reader's request and says what became of it.</summary>
+    internal static async Task<string> OpenOnlineAsync( Func<Uri, Task<bool>> openAsync, string word, string? language )
     {
         if ( OnlineLexicalLookup.Address( word, language ) is not { } address )
             return DictionaryUiText.DictionaryLookupNoWord;
-        var template = await host.OpenAsync( address ) ? DictionaryUiText.DictionaryLookupOnlineOpened : DictionaryUiText.DictionaryLookupOnlineFailed;
+        var template = await openAsync( address ) ? DictionaryUiText.DictionaryLookupOnlineOpened : DictionaryUiText.DictionaryLookupOnlineFailed;
         return string.Format( CultureInfo.CurrentCulture, template, address.Host );
     }
 

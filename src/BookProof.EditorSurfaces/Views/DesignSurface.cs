@@ -281,11 +281,37 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
                 ActivateDesignParagraph( buffer, blockIndex );
             }
         }, RoutingStrategies.Tunnel, true );
+        // Attached before the paragraph's own click, which then only gets what is left to it.
+        DesignTextClick.Attach( display,
+            () => host.WordClick is not null && host.InkInput.ActiveInkMode is null && buffer.Error is null && document.IsCurrent,
+            point => AnswerWordClick( document, blockIndex, element, display, point ) );
         host.AttachDraftHistory( display, buffer, EditorView.Design );
         if ( buffer.ReadOnly )
         {
             AttachOriginalReading( display, buffer );
         }
+    }
+
+    /// <summary>
+    /// Places the caret where the reader clicked and answers a click on a word (#440). A link keeps its ordinary click. A click beside the words
+    /// has no answer and does not open the paragraph either, so a near miss while reading never starts an edit.
+    /// </summary>
+    private bool AnswerWordClick( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display, Point point )
+    {
+        var buffer = document.Buffer;
+        var offset = DesignTextSelection.TextOffsetAt( display, point );
+        var place = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id, offset )
+        {
+            BlockIndex = blockIndex
+        };
+        if ( document.Model.SourceOffsetAtLocation( place ) is { } source && document.Model.ElementAtSourceOffset( source )?.Closest( HtmlTags.Anchor )?.HasAttribute( MarkupAttributes.Href ) == true )
+            return false;
+        host.Linked.CaptureDesignSelection( buffer, blockIndex, element.Id, offset, offset, element.TextContent.Length );
+        if ( DesignTextSelection.IsOnText( display, point ) )
+        {
+            host.WordClick?.Answer();
+        }
+        return true;
     }
 
     /// <summary>An editable paragraph opens the native text editor on a click and refills the rendered display when it closes.</summary>
@@ -306,6 +332,8 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             () => host.InkInput.ActiveInkMode is null && buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly,
             ( text, source ) => document.Model.EditingOffset( element, text, source ) );
         host.DesignRanges.AttachParagraph( edit, document, element );
+        ToolTip.AddToolTipOpeningHandler( cell, ( _, _ ) => DescribeClick() );
+        display.GotFocus += ( _, _ ) => DescribeClick();
 
         edit.PropertyChanged += ( _, args ) =>
         {
@@ -340,6 +368,14 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             }
         };
         return cell;
+
+        // A click on a word can have another meaning while the book is read, which the reader turns on and off.
+        void DescribeClick()
+        {
+            var help = host.WordClick?.Help ?? DocumentSurfacesText.EditDesignParagraphHelp;
+            ToolTip.SetTip( cell, help );
+            AutomationProperties.SetHelpText( display, help );
+        }
 
         void RememberEditorSelection()
         {

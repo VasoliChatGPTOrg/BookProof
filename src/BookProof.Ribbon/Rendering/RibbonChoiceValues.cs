@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
 using static Vipl.BookProof.UI.Controls.StudioControls;
@@ -112,19 +113,19 @@ public sealed class RibbonChoiceValues
     }
 
     /// <summary>
-    /// A labelled choice of the ribbon that shows its current value like a drop-down list and opens a gallery of the
-    /// alternatives.
+    /// A choice of the ribbon that shows its current value like a drop-down list and opens the alternatives. A label that is not shown still names it.
     /// </summary>
-    public Button Trigger( string label, Flyout flyout, Func<string> current )
+    public Button Trigger( string label, FlyoutBase flyout, Func<string> current, bool showLabel = true )
     {
         var value = ChromeText( current() );
+        var list = new Border
+        {
+            Child = Row( value, Glyph( "chevron-down" ) ),
+            Classes = { StudioClasses.ChoiceValue }
+        };
         var trigger = new Button
         {
-            Content = Row( ChromeText( label, StudioClasses.Muted ), new Border
-            {
-                Child = Row( value, Glyph( "chevron-down" ) ),
-                Classes = { StudioClasses.ChoiceValue }
-            } ),
+            Content = showLabel ? Row( ChromeText( label, StudioClasses.Muted ), list ) : list,
             Flyout = flyout,
             Classes =
             {

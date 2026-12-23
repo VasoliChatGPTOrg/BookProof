@@ -21,22 +21,32 @@ public static class DictionaryLookupText
         return string.Join( Environment.NewLine, result.Failures.Select( failure => Row( failure.Dictionary.Source, failure.Reason ) ).Prepend( status ) );
     }
 
+    /// <summary>The dictionaries that could have answered in a language and could not be read, each with its reason.</summary>
+    public static IEnumerable<string> Unreadable( LexicalDictionaries dictionaries, string? language ) => dictionaries.Unavailable
+        .Where( dictionary => LexicalLookup.Primary( dictionary.Source.Language ) is not { } spoken || LexicalLookup.Primary( language ) is not { } asked || spoken == asked )
+        .Select( dictionary => Row( dictionary.Source.Path, dictionary.Reason ) );
+
     /// <summary>An article with the dictionary it comes from, so every answer carries its attribution.</summary>
     public static string Row( LexicalMatch match ) => string.Format( CultureInfo.CurrentCulture,
         DictionaryUiText.DictionaryLookupMatchRow,
         match.Entry.Headword,
         match.Dictionary.Name,
-        match.Kind switch
-        {
-            LexicalMatchKind.Exact => DictionaryUiText.DictionaryLookupMatchExact,
-            LexicalMatchKind.CaseFolded => DictionaryUiText.DictionaryLookupMatchCase,
-            LexicalMatchKind.Inflected => DictionaryUiText.DictionaryLookupMatchForm,
-            _ => DictionaryUiText.DictionaryLookupMatchScript
-        },
+        Kind( match ),
         Article( match.Entry ) );
 
+    /// <summary>Where an article shown under its own headword comes from and how the word led to it.</summary>
+    public static string Origin( LexicalMatch match ) => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryPopupOrigin, match.Dictionary.Name, Kind( match ) );
+
+    private static string Kind( LexicalMatch match ) => match.Kind switch
+    {
+        LexicalMatchKind.Exact => DictionaryUiText.DictionaryLookupMatchExact,
+        LexicalMatchKind.CaseFolded => DictionaryUiText.DictionaryLookupMatchCase,
+        LexicalMatchKind.Inflected => DictionaryUiText.DictionaryLookupMatchForm,
+        _ => DictionaryUiText.DictionaryLookupMatchScript
+    };
+
     /// <summary>The article as plain text: markup is shown as its text and never interpreted.</summary>
-    private static string Article( LexicalEntry entry ) => string.Join( "\n",
+    public static string Article( LexicalEntry entry ) => string.Join( "\n",
         entry.Parts
             .Select( part => part.Kind switch
             {
