@@ -315,6 +315,9 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="WorkOpening" xml:space="preserve">
     <value>Otvaranje…</value>
   </data>
+  <data name="RefreshCanceled" xml:space="preserve">
+    <value>Otkazano · radni prostor nema nove rezultate do sledećeg osvežavanja</value>
+  </data>
   <data name="WorkRefreshing" xml:space="preserve">
     <value>Poređenje i raspoređivanje…</value>
   </data>
