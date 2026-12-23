@@ -123,7 +123,7 @@ AutomationText.NormalizationCyrillicToLatin	セルビア語キリル文字から
 AutomationText.NormalizationHelp	改訂版のすべてのコンテンツ文書の本文を正規化します。マークアップ、属性、コメント、コード、アドレスは対象外です。プレビューでは、改訂版とその有効な下書きのコピーを読み取ります。各変更を確認し、承諾したものを1つの操作として適用してください。適用した変更は「元に戻す」で取り消せます。原本は変更されません。
 AutomationText.NormalizationKind	正規化
 AutomationText.NormalizationLatinToCyrillic	セルビア語ラテン文字からキリル文字へ
-AutomationText.NormalizationNoWarning	文書化された規則に従っており、疑わしい点はありません。
+AutomationText.NormalizationNoWarning	文書化されたルールに従っており、疑わしい点はありません。
 AutomationText.NormalizationPlainHelp	すべての引用符、省略記号、ダッシュをASCIIで表記します。ASCIIしか受け付けないシステム向けです。
 AutomationText.NormalizationPlainPunctuation	単純な約物
 AutomationText.NormalizationScriptHelp	言語がセルビア語のテキストを単語単位で変換します。ほかの言語のテキスト、外国語の単語、ローマ数字、コード、アドレスはそのまま残ります。あいまいなlj、nj、džや、ローマ数字の可能性がある文字は、警告付きで変換されます。
@@ -1216,7 +1216,7 @@ FindingsText.ListOnlyValidationErrors	検証エラーだけを表示
 FindingsText.ListOnlyValidationWarnings	検証の警告だけを表示
 FindingsText.ListOnlyValidationSuggestions	検証の提案だけを表示
 FindingsText.RunEpubCheck	EPUBCheckを実行
-FindingsText.EpubCheckUnavailable	このビルドにはEPUBCheckが含まれていません。BookProofの内部チェックはEPUBCheckではなく、その結果を報告することもありません。公開する前に、EPUBCheckを別途実行してください。
+FindingsText.EpubCheckUnavailable	このビルドにはEPUBCheckが含まれていません。BookProofの内部チェックはEPUBCheckではなく、その結果を報告することもありません。出版する前に、EPUBCheckを別途実行してください。
 FindingsText.CancelRunningValidation	実行中の検証をキャンセル
 FindingsText.NoValidationRunning	実行中の検証はありません。
 FormattingText.ApplyCopiedInlineFormatting	コピーしたインライン書式を適用
@@ -1554,7 +1554,7 @@ FormattingText.DesignPageLayout	ページレイアウト
 FormattingText.DesignPaper	用紙の色
 FormattingText.DesignRoles	デザインの構成要素
 FormattingText.DesignRolesHelp	書籍の構成要素を選択して、個別の値を設定します。空のフィールドは、書籍側のプロパティに従います。保存すると、デザインは適用されずに保管されます。
-FormattingText.FirstLineIndent	先頭行のインデント
+FormattingText.FirstLineIndent	1行目のインデント
 FormattingText.GalleryBodySample	段落の例
 FormattingText.GalleryChapterSample	第一章
 FormattingText.GalleryNoteSample	1. 脚注
@@ -2462,7 +2462,7 @@ PrintSetupText.PrintLabelCompareChanges	変更を比較
 PrintSetupText.PrintLabelContents	目次
 PrintSetupText.PrintLabelCover	表紙
 PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	ハイフン除去
+PrintSetupText.PrintLabelDehyphenate	ハイフンを除去
 PrintSetupText.PrintLabelDetectChapters	章
 PrintSetupText.PrintLabelDetectHeadings	見出し
 PrintSetupText.PrintLabelFirstLineIndent	インデント
@@ -2638,7 +2638,7 @@ PrintSetupText.PrintSettingFilterFloats	回り込みを除去
 PrintSetupText.PrintSettingFilterFonts	フォント宣言を除去
 PrintSetupText.PrintSettingFilterMargins	余白を除去
 PrintSetupText.PrintSettingFilterPadding	パディングを除去
-PrintSetupText.PrintSettingFont	本文フォント
+PrintSetupText.PrintSettingFont	本文のフォント
 PrintSetupText.PrintSettingFontLigatures	フォントの合字
 PrintSetupText.PrintSettingFooter	フッターのプリセット
 PrintSetupText.PrintSettingFooterOffset	フッターの距離
@@ -2817,7 +2817,7 @@ PrintSetupText.PrintSettingsCategoryLabel	印刷設定のカテゴリ
 PrintSetupText.PrintSettingsCategoryPageSetup	ページ設定
 PrintSetupText.PrintSettingsCategoryParagraphs	段落
 PrintSetupText.PrintSettingsCategoryPdfSettings	PDF設定
-PrintSetupText.PrintSettingsCategoryRunningMatter	ヘッダーとフッター
+PrintSetupText.PrintSettingsCategoryRunningMatter	柱とノンブル
 PrintSetupText.PrintSettingsCategorySheetAndBinding	シートと製本
 PrintSetupText.PrintSettingsCategoryStructureDetection	構造の検出
 PrintSetupText.PrintSettingsCategoryTextNormalization	テキストの正規化
@@ -2994,7 +2994,7 @@ ProjectsErrors.MissingBook	書籍が見つかりません：{0}
 ProjectsErrors.NoBookToRemove	その側には削除する書籍がありません。
 ProjectsErrors.NotABookProofProject	BookProofのプロジェクトではありません。
 ProjectsErrors.OpenABookFirst	先に書籍を開いてください。
-ProjectsErrors.OpenARevisionEPUBFirst	先に改訂版EPUBを開いてください。
+ProjectsErrors.OpenARevisionEPUBFirst	先に改訂版のEPUBを開いてください。
 ProjectsErrors.OpenARevisionFirst	先に改訂版を開いてください。
 ProjectsErrors.OptimizationTargetChanged	改訂版、下書き、またはプロファイルが変更されました。最適化をもう一度プレビューしてください。
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	プロジェクトの比較の対象範囲に対応していません。プロジェクトは開かれておらず、変更もされていません。
@@ -3153,7 +3153,7 @@ ProofingText.RibbonExcludeSelectionFromProofing	選択範囲を校正から除�
 ProofingText.LiveProofingInvalidDraft	下書きが無効なため、ライブチェックは一時停止中です。
 ProofingText.LiveProofingWaiting	チェックできる有効な改訂版のテキストを待っています。
 ProofingText.ProofingFindingResolved	この指摘事項はすでに承諾または無視されています。
-ProofingText.ProofingReadOnlyPane	原本とPDFは読み取り専用です。修正または無視するには、改訂版の指摘箇所へ移動してください。
+ProofingText.ProofingReadOnlyPane	原本とPDFは読み取り専用です。修正または無視するには、改訂版の指摘事項へ移動してください。
 ProofingText.RibbonIgnoreAll	すべて無視
 ProofingText.RibbonIgnoreOnce	今回だけ無視
 ProofingText.SelectProofingIssueFirst	先に校正の指摘事項を選択してください。
@@ -3187,15 +3187,15 @@ PublishingText.PublicationLevelBlocking	エクスポート不可
 PublishingText.PublicationLevelReady	準備完了
 PublishingText.PublicationReadinessAttention	エクスポートできます。注意が必要な項目：{0}。
 PublishingText.PublicationReadinessBlocked	エクスポートできません。妨げている項目：{0}。
-PublishingText.PublicationReadinessChecks	公開前のチェック
-PublishingText.PublicationReadinessCommandTitle	公開の準備状況
-PublishingText.PublicationReadinessHelp	改訂版に備わっているものと、エクスポートにまだ必要なものを示します。エクスポート不可の項目があるとEPUBをエクスポートできません。そのほかの項目も、公開前に確認することをお勧めします。ここでは何も変更されません。
+PublishingText.PublicationReadinessChecks	出版前のチェック
+PublishingText.PublicationReadinessCommandTitle	出版の準備状況
+PublishingText.PublicationReadinessHelp	改訂版に備わっているものと、エクスポートにまだ必要なものを示します。エクスポート不可の項目があるとEPUBをエクスポートできません。そのほかの項目も、出版前に確認することをお勧めします。ここでは何も変更されません。
 PublishingText.PublicationReadinessReady	出版物はエクスポートできる状態です。
 PublishingText.PublicationReadinessRow	{0} · {1}：{2}
 PublishingText.PublicationReadinessSettle	選択した項目を解決
 PublishingText.PublicationPanel	出版物パネル
 PublishingText.PublicationPanelState	{0} · {1} · {2}章。確定済みの改訂版を表示。保留中の下書き：{3}個。{4}
-PublishingText.PublicationReadinessShown	公開の準備状況：{0}
+PublishingText.PublicationReadinessShown	出版の準備状況：{0}
 PublishingText.RibbonPublication	出版物
 PublishingText.RibbonPublishing	出版
 PublishingText.RibbonPreflight	プリフライト
@@ -3211,7 +3211,7 @@ ReadingText.AnnotationNoteExcerpt	注釈を付けたテキスト：「{0}」
 ReadingText.AnnotationNoteText	注
 ReadingText.BookmarkName	ブックマーク名
 ReadingText.CleanReadingLeave	全画面表示を終了
-ReadingText.CleanReadingTools	読書ツール
+ReadingText.CleanReadingTools	閲覧ツール
 ReadingText.GoToSourcePage	原典ページへ移動
 ReadingText.InkBrushInvalid	色を#RRGGBBの形式で、幅を{0}から{1}までで入力してください。
 ReadingText.InkBrushNotSaved	色と幅を保存できませんでした。
@@ -3308,7 +3308,7 @@ ReadingText.RibbonFlow	フロー
 ReadingText.RibbonHighlightText	ハイライト
 ReadingText.RibbonMargins	余白
 ReadingText.RibbonNavigation	ナビゲーション
-ReadingText.RibbonReading	読書
+ReadingText.RibbonReading	閲覧
 ReadingText.RibbonReviewMarks	校閲
 ReadingText.RibbonSourcePages	原典ページ
 ReadingText.RibbonTextMarks	テキストのマーク
@@ -3318,10 +3318,10 @@ ReadingText.AnnotationMarginWider	注の余白を広く
 ReadingText.OpenATextResourceToAddABookmark	ブックマークを追加するには、テキストのリソースを開いてください。
 ReadingText.ReadAtFirstChapter	書籍の最初の章です。
 ReadingText.ReadAtLastChapter	書籍の最後の章です。
-ReadingText.ReadOpenDesignFirst	先に文書の読書ビューを開いてください。
+ReadingText.ReadOpenDesignFirst	先に文書の閲覧ビューを開いてください。
 ReadingText.SelectABookmark	ブックマークを選択してください。
 ReadingText.SelectAnAnnotation	注釈を選択してください。
-ReadingText.SelectTextToAnnotate	先に注釈を付けるテキストを選択してください。
+ReadingText.SelectTextToAnnotate	先に、注釈を付けるテキストを選択してください。
 ReadingText.NoNextSourcePage	この書籍には、これより後の原典ページがありません。
 ReadingText.NoPreviousSourcePage	この書籍には、これより前の原典ページがありません。
 ReadingText.NoSourcePages	この書籍にはページリストもページマーカーもありません。
@@ -3536,7 +3536,7 @@ ReferenceUiText.SourceCoordinatesDefined	体系{0}を定義しました。
 ReferenceUiText.SourceCoordinatesLabelUnreadable	「{0}」はこの体系のラベルではありません。
 ReferenceUiText.SourceCoordinatesShown	{0}をPDFページ{1}に表示しています。
 ReferenceUiText.SourceCoordinatesContextChanged	書籍、スキャン、または参照体系が変更されたため、何も表示しませんでした。
-ReferenceUiText.ReferenceLocatorsHelp	このプロジェクトの参照体系で、A51、B75、514a、A51–53のような標準参照を検索します。引用箇所はテキストだけから決まります。リフロー、フォント、ズーム、読書ビュー、印刷プロファイルの影響は受けず、書籍の原典ページマーカーでも、生成された印刷ページ番号でもありません。選択した引用文を引用箇所と一緒にコピーするか、1つの体系の参照を表示するEPUBのコピーをエクスポートできます。
+ReferenceUiText.ReferenceLocatorsHelp	このプロジェクトの参照体系で、A51、B75、514a、A51–53のような標準参照を検索します。引用箇所はテキストだけから決まります。リフロー、フォント、ズーム、閲覧ビュー、印刷プロファイルの影響は受けず、書籍の原典ページマーカーでも、生成された印刷ページ番号でもありません。選択した引用文を引用箇所と一緒にコピーするか、1つの体系の参照を表示するEPUBのコピーをエクスポートできます。
 ReferenceUiText.ReferenceLocatorScheme	体系
 ReferenceUiText.ReferenceLocatorAllSchemes	すべての体系
 ReferenceUiText.ReferenceLocatorText	引用箇所
@@ -3562,7 +3562,7 @@ ReferenceUiText.ReferenceLocatorAtSelection	選択箇所：{0}
 ReferenceUiText.ReferenceLocatorAtNothing	選択箇所を含む参照位置はありません。
 ReferenceUiText.ReferenceLocatorsNoSchemes	先に「原典の位置」で参照体系を定義してください。
 ReferenceUiText.ReferenceLocatorsContextChanged	引用箇所の画面を開いている間に、書籍またはその参照体系が変更されました。開き直してください。
-ReferenceUiText.ReferenceLocatorShown	{1}の{0}を表示しています。
+ReferenceUiText.ReferenceLocatorShown	「{1}」で「{0}」を表示しています。
 ReferenceUiText.ReferenceQuotationFormat	「{0}」（{1}）
 ReferenceUiText.ReferenceQuotationNoSelection	引用箇所と一緒に引用するには、改訂版でテキストを選択してから引用箇所の画面を開いてください。
 ReferenceUiText.ReferenceQuotationAmbiguous	{0}はこの体系で重複しているか、不確実です。引用する前に確認してください。
@@ -3867,7 +3867,7 @@ ReviewText.IgnoreSoftHyphensHelp	テキストの比較で、任意ハイフン�
 ReviewText.IgnoreWhitespace	空白文字を無視
 ReviewText.IgnoreWhitespaceHelp	空白文字を除いて、意味のあるテキストの単位で比較します。単語の境界、大文字と小文字、約物、数字は区別します。書籍のテキストとエクスポートされる空白文字は変わりません。
 ReviewText.IncludeHiddenText	非表示テキストを含める
-ReviewText.IncludeHiddenTextHelp	対応しているCSSとHTMLの表示規則で隠されたテキストを含めます。スクリプトとスタイルのコードは対象外です。リソースを実行または取得することはありません。
+ReviewText.IncludeHiddenTextHelp	対応しているCSSとHTMLの表示ルールで隠されたテキストを含めます。スクリプトとスタイルのコードは対象外です。リソースを実行または取得することはありません。
 ReviewText.Included	対象
 ReviewText.OptionsAllText	オプション · すべてのテキスト
 ReviewText.OptionsNotes	オプション · 注
@@ -3970,8 +3970,8 @@ ReviewText.ChangeAlreadyUnresolved	選択した変更には、取り消す判定
 ReviewText.ChangeMarkedUnresolved	変更{0}を未解決に戻しました。書籍の編集内容はすべて保持されています。
 ReviewText.ReviewBatchSelectChanges	「変更」リストで変更を1件以上選択してください。CtrlキーまたはShiftキーで選択に追加できます。
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	校閲レポートをエクスポートする前に、両方の書籍を開き、比較が完了するまでお待ちください。
-ReviewText.UniformTypography	統一書体
-ReviewText.UniformTypographyRequiresCompare	両方のデザインペインで統一書体を使用するには、「比較」を開いてください。
+ReviewText.UniformTypography	統一タイポグラフィ
+ReviewText.UniformTypographyRequiresCompare	両方のデザインペインで統一タイポグラフィを使用するには、「比較」を開いてください。
 RibbonContractsErrors.ChooseWorkspaceDestination	ワークスペースの保存先として、.bpworkspaceファイルを選択してください。
 RibbonContractsErrors.NumberedWorkspaceName	{0}（{1}）
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	ワークスペースファイルを読み取れません。
@@ -4029,7 +4029,7 @@ RibbonText.RibbonIgnore	無視
 RibbonText.RibbonReplacementLists	置換リスト…
 RibbonText.RibbonAutocorrect	オートコレクト
 RibbonText.RibbonFixOcrErrors	OCRエラーを修正
-RibbonText.RibbonNormalizeTypography	表記を正規化
+RibbonText.RibbonNormalizeTypography	タイポグラフィを正規化
 RibbonText.RibbonCleanup	整理
 RibbonText.RibbonOptions	オプション…
 RibbonText.RibbonTextCleanup	テキストの整理
@@ -4396,7 +4396,7 @@ ShellText.RecoveryVersionsDiscarded	回復用バージョンを破棄しまし�
 ShellText.CustomWorkspaceOpenedUnresolved	ワークスペース「{0}」を開きました。ここでは不明なコマンドが{1}個あり、無効の状態で表示されます。
 ShellText.WorkspaceCouldNotBeStored	ワークスペースを環境設定とともに保存できませんでした。
 ShellText.WorkspaceImportCancelled	「{0}」のインポートをキャンセルしました。保存済みのワークスペースは変更されていません。
-ShellText.WorkspaceImportRefused	「{0}」をインポートしませんでした：{1}
+ShellText.WorkspaceImportRefused	「{0}」をインポートできませんでした：{1}
 ShellText.WorkspaceImported	ワークスペース「{0}」を「{1}」からインポートしました。ワークスペースの一覧から開いてください。
 ShellText.WorkspaceImportedUnresolved	ワークスペース「{0}」をインポートしました。ここでは不明なコマンドが{1}個あり、未解決のまま定義に残ります：{2}。
 ShellText.WorkspaceKept	ワークスペース「{0}」を保存して開きました。下書き、履歴、読書位置は変わりません。
@@ -4991,7 +4991,7 @@ SynchronizationText.SyncScrolling	スクロールを同期
 SynchronizationText.Synchronization	同期
 SynchronizationText.SynchronizationFailed	同期できませんでした：{0}
 SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	アクティブなペインは、表示中の同期グループに含まれていません。
-TypographyErrors.ApplyTypographyCorrection	確認済みの表記の修正を適用
+TypographyErrors.ApplyTypographyCorrection	確認済みのタイポグラフィの修正を適用
 TypographyErrors.AsciiFoldingChange	ASCII表記
 TypographyErrors.AsciiFoldingLossy	不可逆：ASCII表記では記号や文字が失われ、元に戻せません。
 TypographyErrors.AsciiFoldingNoSpelling	そのまま残しました：ASCII表記のない文字が単語に含まれています。
@@ -5162,7 +5162,7 @@ UiText.WorkspaceReadingTitle	閲覧
 UiText.WorkspacePrintTitle	印刷/組版
 UiText.WorkspaceStructureTitle	構造
 UiText.WorkspaceReviewTitle	校閲/校正
-UiText.WorkspacePublishingTitle	公開
+UiText.WorkspacePublishingTitle	出版
 UiText.WorkspaceStylesTitle	スタイル/タイポグラフィ
 UiText.WorkspaceReferencesTitle	文献/研究
 UiText.WorkspaceAccessibilityTitle	アクセシビリティ
@@ -5213,7 +5213,7 @@ UiText.PanelNotInstalled	このパネルは、このエディションにはイ�
 UiText.EditionComparisonTitle	版を比較
 UiText.ImportBibliographicLibrary	文献ライブラリをインポート
 UiText.ReferenceLocatorsTitle	参照体系の引用箇所
-UiText.ReferenceUsageCommandTitle	使用した文献
+UiText.ReferenceUsageCommandTitle	使用した出典
 UiText.RefreshCitationsTitle	引用と参考文献一覧を更新
 UiText.SourceCoordinatesTitle	原典の位置
 UiText.ZoteroConnectionTitle	Zoteroの接続
@@ -5298,7 +5298,7 @@ WorkspaceModelErrors.DrawOnTextToAddInk	インクを追加するには、段落�
 WorkspaceModelErrors.InvalidAutocorrectRule	有効な言語、元の単語1つ、使用できる置換後の文字列を入力してください。
 WorkspaceModelErrors.InvalidNonbreakingWord	結び付ける単語は、空白文字を含まない空でない文字列にしてください。
 WorkspaceModelErrors.InvalidProofingTerm	文字を含む、空でない用語を入力してください。
-WorkspaceModelErrors.InvalidTypographyOptions	表記の修正の設定が無効です。
+WorkspaceModelErrors.InvalidTypographyOptions	タイポグラフィの修正の設定が無効です。
 WorkspaceModelErrors.InvalidTypographySubstitution	「old => new」の形式で、空でないリテラル文字列と有効な置換後の文字列を入力してください。
 WorkspaceModelErrors.ProofingReplacementNotOffered	この指摘事項には、その置換候補はありません。
 WorkspaceModelErrors.SelectTextToAnnotate	先に、注釈を付けるテキストを選択してください。
