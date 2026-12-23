@@ -152,7 +152,9 @@ internal sealed class ComponentCatalog
         };
         strip.Children.AddRange( [
             RibbonControls.Group( "Search", 1, Ribbon( RibbonCommandSize.Large ), Ribbon( RibbonCommandSize.Icon ) ),
-            RibbonControls.Group( "Gallery", 2, RibbonGallery.Create( cards, "All styles", _ => new Border(), () => { } ) ),
+            RibbonControls.Group( "Gallery", 2, RibbonGallery.Create( cards, "All styles", _ => new Border(), () =>
+            {
+            } ) ),
             RibbonControls.Group( "Insert", 3, _factory.CreateRibbonControl( new RibbonSplitButton( "sample", "Paste", "document", Choices ) ) )
         ] );
         return strip;
@@ -161,7 +163,11 @@ internal sealed class ComponentCatalog
     /// <summary>Builds commands as the application does, without a book, a command router or a saved state.</summary>
     private sealed class SampleHost : IRibbonControlHost
     {
-        private readonly CommandControls _commands = new( [], _ => null, ImmutableHashSet<string>.Empty, "", () => false, _ => { }, _ => { } );
+        private readonly CommandControls _commands = new( [], _ => null, ImmutableHashSet<string>.Empty, "", () => false, _ =>
+        {
+        }, _ =>
+        {
+        } );
 
         public RibbonChoiceValues Values { get; } = new();
 

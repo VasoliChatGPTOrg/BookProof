@@ -7,8 +7,12 @@ public sealed partial class ShellChecks
 {
     private static readonly ( string Name, ThemeVariant Variant )[] CatalogThemes =
     [
-        ( "light", ThemeVariant.Light ), ( "dark", ThemeVariant.Dark ), ( "graphite", StudioThemes.Graphite ), ( "warmlight", StudioThemes.WarmLight ),
-        ( "highcontrastlight", StudioThemes.HighContrastLight ), ( "highcontrastdark", StudioThemes.HighContrastDark )
+        ( "light", ThemeVariant.Light ),
+        ( "dark", ThemeVariant.Dark ),
+        ( "graphite", StudioThemes.Graphite ),
+        ( "warmlight", StudioThemes.WarmLight ),
+        ( "highcontrastlight", StudioThemes.HighContrastLight ),
+        ( "highcontrastdark", StudioThemes.HighContrastDark )
     ];
 
     /// <summary>
