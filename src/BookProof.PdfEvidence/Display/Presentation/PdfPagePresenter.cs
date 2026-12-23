@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.PdfEvidence;
 
@@ -275,7 +276,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         {
             if ( !Current() )
                 return;
-            Scan.FailRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, ex.Message ) );
+            Scan.FailRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, FailureReason.Of( ex ) ) );
             UpdatePdfRenderStatus();
             throw;
         }

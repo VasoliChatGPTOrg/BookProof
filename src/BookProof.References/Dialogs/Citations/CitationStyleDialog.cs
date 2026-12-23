@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.References;
 
@@ -206,7 +207,7 @@ public sealed class CitationStyleDialog : DialogView
         {
             if ( ticket.IsCurrent )
             {
-                _problem.Text = ReferenceUiText.Format( ReferenceUiText.CitationStyleImportFailed, error.Message );
+                _problem.Text = ReferenceUiText.Format( ReferenceUiText.CitationStyleImportFailed, FailureReason.Of( error ) );
             }
             return;
         }

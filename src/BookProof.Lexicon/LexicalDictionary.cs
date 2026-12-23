@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Lexicon;
 
@@ -293,7 +294,7 @@ public static partial class LexicalLookup
             }
             catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
             {
-                failures.Add( ( dictionary.Info, error.Message ) );
+                failures.Add( ( dictionary.Info, FailureReason.Of( error ) ) );
             }
         }
 

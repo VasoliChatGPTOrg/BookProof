@@ -14,7 +14,7 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
     /// <summary>An error blocks the source where it is the authoritative syntax diagnostic; a warning never blocks.</summary>
     public SourceDiagnosticSeverity Severity { get; init; } = SourceDiagnosticSeverity.Error;
 
-    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, BookModelErrors.XhtmlSyntaxRule, error.Message );
+    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, BookModelErrors.XhtmlSyntaxRule, FailureReason.Of( error ) );
 
     public static SourceDiagnostic Root( string source, string message )
     {

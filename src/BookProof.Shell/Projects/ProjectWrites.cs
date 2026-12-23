@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell;
@@ -142,7 +143,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
         }
         catch ( Exception error ) when ( kind != FileWrite.Project || !host.Closed )
         {
-            state.RecordFailure( kind, error.Message );
+            state.RecordFailure( kind, FailureReason.Of( error ) );
             if ( kind == FileWrite.Project )
             {
                 await host.RefreshAfterStructureChangeAsync();
