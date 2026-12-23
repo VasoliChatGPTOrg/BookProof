@@ -103,8 +103,8 @@ that replaces it while the VM is offline. Such a runner needs the guest's preins
 pull requests and arbitrary branch pushes do not execute on personal VMs.
 One active workflow still finishes while the newest pending run batches pushes.
 
-Guests need .NET SDK 11.0.100, which carries the pinned C# 15 compiler and the .NET 11
-runtime the application and tests target. Existing guests must add SDK 11.0.100 before
+Guests need .NET SDK 11.0.101, which carries the pinned C# 15 compiler and the .NET 11
+runtime the application and tests target. Existing guests must add SDK 11.0.101 before
 running the updated workflow; never install runner tooling on the Windows host.
 
 Guests keep no packages. Each desktop job uploads its verified package from the
