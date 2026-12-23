@@ -465,7 +465,7 @@ public sealed partial class ProofingChecks
             WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
             Assert.True( ReferenceEquals( studio.CommandTask, pending ) );
             Assert.True( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
-                && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
+                && !Find<DockPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
             Assert.True( counter.Text == FindingsText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
                 "A cancelled validation presented the result of the earlier profile as current: " + counter.Text );
         }

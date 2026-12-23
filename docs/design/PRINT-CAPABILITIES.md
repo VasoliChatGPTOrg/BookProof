@@ -26,7 +26,7 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
 | --- | --- | --- |
 | Right-to-left and mixed text | Reading order, joined letters, marks, binding on the right edge | `PrintTextPlacement`, `PrintPageDirection` |
 | Characters no font has | An empty box and a finding with the code point and the page | `PrintLayout.UncoveredCharacter` |
-| Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent` |
+| Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent`, `PrintMathText.StretchedSigns` |
 | SVG, inline or as an image, with text and `foreignObject` | Vector drawing with text | `PrintCapabilities.SupportedContent` |
 | Vertical writing, ruby | Set as text | `PrintCapabilities.SupportedContent` |
 | Text or a table cell wider than the page | Cut off, with a finding that names the lost words | `PrintCapabilities.OverflowingContent` |

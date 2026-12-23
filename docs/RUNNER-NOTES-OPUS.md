@@ -41,6 +41,17 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — a status bar whose texts keep apart (#61, #573)
+
+- **What was wrong.** The parts of the bar stood in columns that did not know their content. On a 390-wide phone the Serbian counts ran past the edge. In a
+  window of 1480 a running comparison pushed the segments under the location of the document.
+- **What is new.** `StatusLayout` shares the width by priority. Zoom, running work, segments and the reviewed count come first, then the location, the reading
+  position and the note on local processing, which trim. When the first ones do not fit, the bar takes another row. The progress bar has its stated 72 DIP
+  (the theme held it at 200) and *Cancel* stands on the line of the texts.
+- **Checks.** `ShellChecks.StatusBarWithRunningWork` (1920 to 700 DIP) and `SingleViewTests.PhoneStatus` (390 and 320 DIP), both in English and both
+  Serbian scripts, at rest and with running work.
+- **Limits.** Pictures and checks are headless. A real window was not tried again.
+
 ## 2026-12-23 — four workspaces that open for their purpose (#421)
 
 - **Assignment.** Styles, References, Accessibility and Automation open with the panels and commands of their purpose. Only References did.
