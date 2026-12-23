@@ -124,9 +124,19 @@ public sealed partial class ReadingSuite
             var edges = new List<bool>();
             string? status = null;
             var direction = 0;
+            var turned = ScreenTurn.Turned;
             var justified = false;
+            var breaks = false;
             var clean = false;
-            ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message, () => clean = !clean );
+            string? oneColumn = null;
+            ReadingActions actions = new( () => Toggle( ref justified ),
+                () => Toggle( ref breaks ),
+                () => oneColumn,
+                OpenChapter,
+                ( _, first ) => edges.Add( first ),
+                Turn,
+                message => status = message,
+                () => clean = !clean );
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
             Assert.True( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
             Assert.Equal( "WorkspaceNotIncluded", await router.ExecuteAsync( "read-first" ) );
@@ -151,13 +161,32 @@ public sealed partial class ReadingSuite
             Assert.True( await router.ExecuteAsync( "read-next-chapter" ) is null && status == "ReadAtLastChapter" );
             Assert.True( await router.ExecuteAsync( "read-previous-chapter" ) is null && state.ActivePath == Start );
             Assert.True( await router.ExecuteAsync( "read-last" ) is null && state.ActivePath == End && edges is [ true, false ] );
+            turned = ScreenTurn.NotReading;
             Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && direction == - 1 && status == "ReadOpenDesignFirst" );
             status = null;
-            Assert.True( await router.ExecuteAsync( "read-next-screen" ) is null && direction == 1 && status is null );
+            turned = ScreenTurn.Turned;
+            Assert.True( await router.ExecuteAsync( "read-next-screen" ) is null && direction == 1 && status is null && state.ActivePath == End );
+
+            // #414 ("page-turn navigation", "chapter distinct from ... screen"). The screen after the last one of a chapter is the first one of the next chapter,
+            // and the screen before the first one is the last one of the chapter before it. The whole book in one view, as Compare shows it, has no such edge
+            // between two chapters.
+            turned = ScreenTurn.AtEnd;
+            state.Mode = WorkMode.Edit;
+            Assert.True( await router.ExecuteAsync( "read-next-screen" ) is null && status == "ReadAtLastChapter" && state.ActivePath == End );
+            Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && state.ActivePath == Start && edges is [ .., false ] && edges.Count == 3 );
+            Assert.True( await router.ExecuteAsync( "read-next-screen" ) is null && state.ActivePath == End && edges is [ .., true ] && edges.Count == 4 );
+            state.Scope = BookViewScope.EntireEpub;
+            status = null;
+            Assert.True( await router.ExecuteAsync( "read-previous-screen" ) is null && status == "ReadAtFirstChapter" && state.ActivePath == End && edges.Count == 4 );
+
+            // #414 ("optionally break the next column/reading segment at source page boundaries"). One column has nothing to break.
+            Assert.True( await router.ExecuteAsync( "reading-break-at-pages" ) is null && breaks && justified );
+            oneColumn = "one column";
+            Assert.True( await router.ExecuteAsync( "reading-break-at-pages" ) == oneColumn && breaks );
             return;
-            Task Toggle()
+            static Task Toggle( ref bool value )
             {
-                justified = !justified;
+                value = !value;
                 return Task.CompletedTask;
             }
 
@@ -170,10 +199,11 @@ public sealed partial class ReadingSuite
                 return pending.Task;
             }
 
-            bool Scroll( BookSide side, int step )
+            ScreenTurn Turn( BookSide side, int step )
             {
+                Assert.Equal( BookSide.Original, side );
                 direction = step;
-                return side == BookSide.Original && step > 0;
+                return turned;
             }
         } );
     }

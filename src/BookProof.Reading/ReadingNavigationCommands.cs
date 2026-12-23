@@ -1,19 +1,32 @@
 namespace Vipl.BookProof.Reading;
 
-public sealed record ReadingActions( Func<Task> ToggleJustification, Func<DocumentLocation, Task> Open, Action<BookSide, bool> ScrollToBoundary,
-    Func<BookSide, int, bool> ScrollScreen, Action<string> Report, Action ToggleClean );
+/// <summary>What became of a turn to the next or the previous screen: it was shown, the text ends on this one, or no reading view is open.</summary>
+public enum ScreenTurn
+{
+    Turned, AtEnd, NotReading
+}
+
+public sealed record ReadingActions( Func<Task> ToggleJustification,
+    Func<Task> TogglePageBreaks,
+    Func<string?> PageBreaksUnavailable,
+    Func<DocumentLocation, Task> Open,
+    Action<BookSide, bool> ScrollToBoundary,
+    Func<BookSide, int, ScreenTurn> TurnScreen,
+    Action<string> Report,
+    Action ToggleClean );
 
 /// <summary>Navigate the active book's spine. A delayed open must not scroll a later document or a replacement session.</summary>
 public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Func<string, string> text )
 {
     private const string First = "read-first";
     private const string Last = "read-last";
-    private const string ScreenBack = "read-previous-screen";
-    private const string ScreenForward = "read-next-screen";
+    public const string ScreenBack = "read-previous-screen";
+    public const string ScreenForward = "read-next-screen";
     private const string Previous = "read-previous-chapter";
     private const string Next = "read-next-chapter";
     public const string Clean = "reading-clean";
     public const string Justify = "reading-justify";
+    public const string BreakAtPages = "reading-break-at-pages";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
         ( Clean, nameof( ReadingText.RibbonCleanScreen ), "fit-width" ),
@@ -23,31 +36,40 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
         ( ScreenForward, "ReadNextScreen", "chevron-down" ),
         ( Previous, "ReadPreviousChapter", "previous" ),
         ( Next, "ReadNextChapter", "next" ),
-        ( Justify, "Justify", "justify" )
+        ( Justify, "Justify", "justify" ),
+        ( BreakAtPages, nameof( ReadingText.ReadingBreakAtPages ), "page-break" )
     ];
 
     public void Register<T>( CommandRegistry<T> router, ReadingActions actions ) where T : ICommandDeclaration
     {
         router.Register( Clean, actions.ToggleClean );
         router.Register( Justify, actions.ToggleJustification );
+        router.Register( BreakAtPages, actions.TogglePageBreaks, actions.PageBreaksUnavailable );
         router.Register( First, () => BoundaryAsync( actions, true ), Unavailable );
         router.Register( Last, () => BoundaryAsync( actions, false ), Unavailable );
         router.Register( Previous, () => AdjacentAsync( actions, - 1 ), Unavailable );
         router.Register( Next, () => AdjacentAsync( actions, 1 ), Unavailable );
-        router.Register( ScreenBack, () => Scroll( actions, - 1 ), Unavailable );
-        router.Register( ScreenForward, () => Scroll( actions, 1 ), Unavailable );
+        router.Register( ScreenBack, () => TurnAsync( actions, - 1 ), Unavailable );
+        router.Register( ScreenForward, () => TurnAsync( actions, 1 ), Unavailable );
     }
 
     private string? Unavailable() => current() is not { } session ? text( "WorkspaceNotIncluded" )
         : session.BookFor( session.Workspace.ActiveSide )?.Documents.Count is > 0 ? null : text( "OpenARevisionEPUBFirst" );
 
-    private async Task BoundaryAsync( ReadingActions actions, bool start )
+    private Task BoundaryAsync( ReadingActions actions, bool start )
+    {
+        var session = current()!;
+        var documents = session.BookFor( session.Workspace.ActiveSide )!.Documents;
+        return OpenAsync( actions, start ? documents[ 0 ] : documents[ ^ 1 ], start );
+    }
+
+    /// <summary>Opens a chapter at its beginning or at its end.</summary>
+    private async Task OpenAsync( ReadingActions actions, ContentDocument document, bool start )
     {
         var session = current()!;
         var state = session.Workspace;
         var side = state.ActiveSide;
         var book = session.BookFor( side )!;
-        var document = start ? book.Documents[ 0 ] : book.Documents[ ^ 1 ];
         await actions.Open( new( side, document.Path ) );
         if ( ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( side ), book ) && state.ActiveSide == side && state.ActivePath == document.Path )
         {
@@ -55,25 +77,33 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
         }
     }
 
-    private Task AdjacentAsync( ReadingActions actions, int direction )
+    private Task AdjacentAsync( ReadingActions actions, int direction, bool turning = false )
     {
         var session = current()!;
         var state = session.Workspace;
         var side = state.ActiveSide;
-        var documents = session.BookFor( side )!.Documents;
+        var book = session.BookFor( side )!;
         var reading = state.ReadingResources.GetValueOrDefault( side ) ?? state.ActivePath;
-        var index = documents.Select( document => document.Path ).ToList().IndexOf( reading ?? "" ) + direction;
-        if ( index >= 0 && index < documents.Count )
-            return actions.Open( new( side, documents[ index ].Path ) );
+        var index = book.Documents.Select( document => document.Path ).ToList().IndexOf( reading ?? "" ) + direction;
+
+        // The last screen of the whole book can begin with an earlier chapter than its last one.
+        if ( index >= 0 && index < book.Documents.Count && !( turning && state.ScopeFor( side, book ) == BookViewScope.EntireEpub ) )
+            return turning ? OpenAsync( actions, book.Documents[ index ], direction > 0 ) : actions.Open( new( side, book.Documents[ index ].Path ) );
         actions.Report( direction < 0 ? text( "ReadAtFirstChapter" ) : text( "ReadAtLastChapter" ) );
         return Task.CompletedTask;
     }
 
-    private void Scroll( ReadingActions actions, int direction )
+    /// <summary>Turns to the next screen, which after the last one of a chapter is the beginning of the next chapter, or back in the same way.</summary>
+    private Task TurnAsync( ReadingActions actions, int direction )
     {
-        if ( !actions.ScrollScreen( current()!.Workspace.ActiveSide, direction ) )
+        var turn = actions.TurnScreen( current()!.Workspace.ActiveSide, direction );
+        if ( turn == ScreenTurn.AtEnd )
+            return AdjacentAsync( actions, direction, turning: true );
+        if ( turn == ScreenTurn.NotReading )
         {
             actions.Report( text( "ReadOpenDesignFirst" ) );
         }
+
+        return Task.CompletedTask;
     }
 }

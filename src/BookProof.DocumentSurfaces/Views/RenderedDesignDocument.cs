@@ -42,29 +42,27 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         return block;
     }
 
-    public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction )
+    /// <summary>Scrolls to the given share of a block. Without <paramref name="offBand"/> reading columns show the whole band that holds it (#434).</summary>
+    public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction, bool offBand = true )
     {
-        if ( scroll is null || DesignBlockOffset( scroll, index, fraction ) is not { } offset )
+        if ( ShownBlock( scroll, index ) is not { } target )
             return null;
-        scroll.Offset = new( scroll.Offset.X, offset );
-        var target = RealizeBlock( index );
-        if ( target is not null && scroll.Content is DocumentFlowPanel flow && offset < scroll.Extent.Height - scroll.Viewport.Height )
-        {
-            flow.RememberColumnBlock( target, fraction );
-        }
+        ( ( DocumentFlowPanel ) scroll!.Content! ).ShowBlock( scroll, target, fraction, offBand );
         return target;
     }
 
+    /// <summary>A block in the flow of a viewport. A deferred paragraph is realized, so that it is measured on its laid-out height.</summary>
+    private Control? ShownBlock( ScrollViewer? scroll, int index ) =>
+        scroll is { Content: DocumentFlowPanel flow } && RealizeBlock( index ) is { } target && target.GetVisualAncestors().Contains( flow ) ? target : null;
+
     /// <summary>
-    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable
-    /// range; it realizes a deferred paragraph so the offset is measured on its laid-out height.
+    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable range.
     /// </summary>
     public double? DesignBlockOffset( ScrollViewer? scroll, int index, double fraction )
     {
-        if ( scroll is not { Content: DocumentFlowPanel flow } ||
-             RealizeBlock( index ) is not { } target || !target.GetVisualAncestors().Contains( flow ) )
+        if ( ShownBlock( scroll, index ) is not { } target )
             return null;
-        var offset = ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height;
+        var offset = ( target.TranslatePoint( default, ( Visual ) scroll!.Content! )?.Y ?? 0 ) + fraction * target.Bounds.Height;
         return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
     }
 

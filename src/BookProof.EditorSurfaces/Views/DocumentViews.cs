@@ -207,8 +207,8 @@ public sealed class BookPaneViews
         scroll?.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
     }
 
-    public Control? ScrollDesignBlock( string path, int index, double fraction ) =>
-        _currentDesign.GetValueOrDefault( path )?.ScrollDesignBlock( DesignScroll, index, fraction );
+    public Control? ScrollDesignBlock( string path, int index, double fraction, bool offBand = true ) =>
+        _currentDesign.GetValueOrDefault( path )?.ScrollDesignBlock( DesignScroll, index, fraction, offBand );
 
     public double? DesignBlockOffset( string path, int index, double fraction ) =>
         _currentDesign.GetValueOrDefault( path )?.DesignBlockOffset( DesignScroll, index, fraction );

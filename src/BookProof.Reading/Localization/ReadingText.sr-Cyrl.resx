@@ -250,6 +250,12 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Једна колона</value>
   </data>
+  <data name="ReadingBreakAtPages" xml:space="preserve">
+    <value>Прелом колона на странама извора</value>
+  </data>
+  <data name="ReadingBreaksNeedColumns" xml:space="preserve">
+    <value>Најпре изаберите више колона или аутоматске колоне.</value>
+  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Назад кроз садржај</value>
   </data>

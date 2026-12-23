@@ -71,7 +71,7 @@ public sealed partial class ReadingChecks
         Execute( studio, "read-first", "read-previous-chapter" );
         Assert.True( studio.State.ActivePath == spine[ 0 ] && studio.GlobalStatus.Text == ReadingText.ReadAtFirstChapter, "Previous chapter at the start did not say so" );
 
-        // A screen is one page of the reading view's scroll, which the reading position then follows.
+        // A screen is one page of the reading view's scroll, which the reading position then follows. Going back shows the screen that the reader came from (#434).
         var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
         studio.UpdateLayout();
         var top = scroll.Offset.Y;
@@ -80,7 +80,7 @@ public sealed partial class ReadingChecks
         var paged = scroll.Offset.Y;
         Execute( studio, "read-previous-screen" );
         studio.UpdateLayout();
-        Assert.True( paged > top && scroll.Offset.Y < paged,
+        Assert.True( paged > top && LayoutValue.Unchanged( top, scroll.Offset.Y ),
             $"Next and previous screen did not page the reading view: {top} → {paged} → {scroll.Offset.Y}" );
 
         // Every group fits at desktop, tablet and phone widths, and every control is named and explained.

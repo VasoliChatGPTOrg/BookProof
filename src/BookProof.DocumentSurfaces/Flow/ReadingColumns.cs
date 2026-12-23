@@ -1,31 +1,32 @@
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>
-/// The text columns of the continuous reading flow. Blocks fill a column down to the band height, which is the reading viewport's,
-/// then the next column in page progression, to its right or, for a book whose pages progress from the right (#618), to its
-/// left; when every column of a band is full the next band starts below it. A block taller than the
+/// The text columns of the continuous reading flow. Blocks fill a column down to the end of the band, which holds what the reading viewport shows inside the
+/// paper's insets, then the next column in page progression, to its right or, for a book whose pages progress from the right (#618), to its
+/// left; when every column of a band is full the next band starts one screen lower, so a reader turns from band to band (#434). A block taller than the
 /// band keeps its column and makes that band taller, so no text is clipped and the reading order stays column by column.
 /// </summary>
-public sealed class ReadingColumns
+/// <param name="count">The columns set side by side; one column is the ordinary flow and needs no placement.</param>
+/// <param name="band">The place of the first band: the text width that the columns share, and the height that every band has.</param>
+/// <param name="gap">The space between two columns.</param>
+/// <param name="blockGap">The space between two blocks of a column.</param>
+/// <param name="bandGap">The space between two bands.</param>
+/// <param name="rightToLeft">Whether the first column of a band is the rightmost one.</param>
+public sealed class ReadingColumns( int count, Rect band, double gap, double blockGap, double bandGap, bool rightToLeft )
 {
-    private readonly double _left, _gap, _bandHeight, _blockGap;
-    private readonly bool _rightToLeft;
-    private double _bandTop, _cursor;
+    private readonly List<double> _bands = [ band.Top ];
+    private double _cursor = band.Top;
     private int _column;
 
-    private ReadingColumns( int count, double left, double width, double gap, double top, double bandHeight, double blockGap, bool rightToLeft )
-    {
-        ( Count, _left, ColumnWidth, _gap, _bandHeight, _blockGap, _rightToLeft ) = ( count, left, width, gap, bandHeight, blockGap, rightToLeft );
-        _bandTop = Bottom = _cursor = top;
-    }
+    public int Count => count;
 
-    /// <summary>Columns set side by side; one column is the ordinary flow.</summary>
-    public int Count { get; }
+    public double ColumnWidth { get; } = ( band.Width - ( count - 1 ) * gap ) / count;
 
-    public double ColumnWidth { get; }
+    /// <summary>The tops of the bands in reading order.</summary>
+    public IReadOnlyList<double> Bands => _bands;
 
-    /// <summary>The bottom of the last block placed, where the paper's bottom inset begins.</summary>
-    public double Bottom { get; private set; }
+    /// <summary>The end of the last band, where the paper's bottom inset begins.</summary>
+    public double Bottom { get; private set; } = band.Bottom;
 
     /// <summary>
     /// How many columns of at least <paramref name="minimumWidth"/> fit a text width: a fixed count yields to a narrow pane, and
@@ -38,27 +39,31 @@ public sealed class ReadingColumns
         return Math.Clamp( Math.Min( wanted, fit ), 1, DocumentPresentation.MaximumColumns );
     }
 
-    public static ReadingColumns Start( int count, double left, double textWidth, double gap, double top, double bandHeight, double blockGap, bool rightToLeft ) =>
-        new( count, left, count == 1 ? textWidth : ( textWidth - ( count - 1 ) * gap ) / count, gap, top, Math.Max( 1, bandHeight ), blockGap, rightToLeft );
-
-    /// <summary>Places the next block of <paramref name="height"/> in reading order.</summary>
-    public Rect Place( double height )
+    /// <summary>Places the next block of <paramref name="height"/> in reading order; one that <paramref name="opens"/> a column stands below no other block.</summary>
+    public Rect Place( double height, bool opens = false )
     {
-        if ( Count > 1 && _cursor > _bandTop && _cursor + height > _bandTop + _bandHeight )
+        if ( _cursor > _bands[ ^ 1 ] && ( opens || _cursor + height > _bands[ ^ 1 ] + band.Height ) )
         {
-            _column ++;
-            _cursor = _bandTop;
-            if ( _column == Count )
-            {
-                _column = 0;
-                _bandTop = _cursor = Bottom + _blockGap;
-            }
+            OpenColumn();
         }
 
-        var position = _rightToLeft ? Count - 1 - _column : _column;
-        var placed = new Rect( _left + position * ( ColumnWidth + _gap ), _cursor, ColumnWidth, height );
-        _cursor += height + _blockGap;
+        var position = rightToLeft ? count - 1 - _column : _column;
+        var placed = new Rect( band.Left + position * ( ColumnWidth + gap ), _cursor, ColumnWidth, height );
+        _cursor += height + blockGap;
         Bottom = Math.Max( Bottom, placed.Bottom );
         return placed;
+    }
+
+    /// <summary>Goes on at the top of the next column, which after the last one of a band is the first one of a new band.</summary>
+    private void OpenColumn()
+    {
+        _column = ( _column + 1 ) % count;
+        if ( _column == 0 )
+        {
+            _bands.Add( Bottom + bandGap );
+            Bottom = _bands[ ^ 1 ] + band.Height;
+        }
+
+        _cursor = _bands[ ^ 1 ];
     }
 }

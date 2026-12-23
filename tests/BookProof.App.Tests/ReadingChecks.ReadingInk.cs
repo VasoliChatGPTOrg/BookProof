@@ -203,7 +203,8 @@ public sealed partial class ReadingChecks
         RenderFrame( studio );
         var bar = studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( StudioClasses.CleanReadingBar ) && border.IsEffectivelyVisible );
         var tools = bar.GetVisualDescendants().OfType<Button>().ToArray();
-        Assert.Equal( [ "annotations-show", "annotate-note", "ink-pen", "ink-pencil", "ink-marker", "ink-eraser", "reading-clean" ], Offered() );
+        // #414 ("transient toolbar with pen/note/navigation and clear exit") put the screens in front of them.
+        Assert.Equal( [ "read-previous-screen", "read-next-screen", "annotations-show", "annotate-note", "ink-pen", "ink-pencil", "ink-marker", "ink-eraser", "reading-clean" ], Offered() );
         Assert.True( bar.Opacity < .5, "The bar does not stand back while nobody uses it" );
         Press( "ink-marker" );
         Assert.True( ink.Page.TakesInk && Pressed( "ink-marker" ) && bar is { IsPointerOver: true, Opacity: 1 } );
@@ -278,7 +279,8 @@ public sealed partial class ReadingChecks
         CapturePane( report, studio, "reading-ink-clean" );
     }
 
-    private static string Chapter( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ink</title></head><body>{body}</body></html>";
+    private static string Chapter( string body ) =>
+        $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Reading</title></head><body>{body}</body></html>";
 
     /// <summary>The Design page of the Revision with its ink, for the pointer and for what the page shows (#439).</summary>
     private sealed class InkProbe( StudioWindow studio )

@@ -30,6 +30,10 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
     <Setter Property="Opacity" Value="{DynamicResource Studio.Layout.CleanReading.BarOpacity}" />
   </Style>
+  <Style Selector="Border.studio-clean-reading-bar WrapPanel">
+    <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
+    <Setter Property="LineSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-clean-reading-bar:pointerover, Window.studio Border.studio-clean-reading-bar:focus-within">
     <Setter Property="Opacity" Value="1" />
   </Style>

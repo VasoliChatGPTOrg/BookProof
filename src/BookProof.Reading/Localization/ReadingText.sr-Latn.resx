@@ -249,6 +249,12 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Jedna kolona</value>
   </data>
+  <data name="ReadingBreakAtPages" xml:space="preserve">
+    <value>Prelom kolona na stranama izvora</value>
+  </data>
+  <data name="ReadingBreaksNeedColumns" xml:space="preserve">
+    <value>Najpre izaberite više kolona ili automatske kolone.</value>
+  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Nazad kroz sadržaj</value>
   </data>

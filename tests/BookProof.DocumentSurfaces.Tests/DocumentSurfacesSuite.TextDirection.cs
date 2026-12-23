@@ -11,8 +11,8 @@ public sealed partial class DocumentSurfacesSuite
     [ Fact( DisplayName = "Reading columns of a book whose pages progress from the right start at the right and continue leftwards" ) ]
     public void OrdersColumnsByProgression()
     {
-        var right = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
-        var left = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
+        var right = new ReadingColumns( 2, new( 0, 0, 220, 100 ), 20, 0, 0, true );
+        var left = new ReadingColumns( 2, new( 0, 0, 220, 100 ), 20, 0, 0, false );
         Rect[] rtl = [ right.Place( 60 ), right.Place( 60 ) ];
         Rect[] ltr = [ left.Place( 60 ), left.Place( 60 ) ];
         Assert.True( rtl[ 0 ].X == 120 && rtl[ 1 ] is { X: 0, Y: 0 } && ltr[ 0 ].X == 0 && ltr[ 1 ] is { X: 120, Y: 0 },

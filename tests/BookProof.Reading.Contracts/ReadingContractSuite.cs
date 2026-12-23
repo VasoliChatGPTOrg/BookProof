@@ -228,9 +228,11 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         string? status = null;
         var clean = false;
         ReadingActions actions = new( () => throw new InvalidOperationException(),
+            () => throw new InvalidOperationException(),
+            () => ReadingText.ReadingBreaksNeedColumns,
             _ => throw new InvalidOperationException(),
             ( _, _ ) => throw new InvalidOperationException(),
-            ( _, _ ) => false,
+            ( _, _ ) => ScreenTurn.NotReading,
             message => status = message,
             () => clean = !clean );
         var router = ReaderRouter( text, ReadingNavigationCommands.Definitions, registry => commands.Register( registry, actions ) );
@@ -239,6 +241,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == ReadingText.ReadAtFirstChapter );
         Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == ReadingText.ReadAtLastChapter );
         Check( await router.ExecuteAsync( "read-next-screen" ) is null && status == ReadingText.ReadOpenDesignFirst );
+        // #414. The reason why source pages cannot break the columns has to be readable in every language of the standalone reader as well.
+        Check( await router.ExecuteAsync( ReadingNavigationCommands.BreakAtPages ) == ReadingText.ReadingBreaksNeedColumns );
         var titles = BookmarkCommands.Definitions
             .Select( command => command.TitleKey )
             .Concat( AnnotationCommands.Creation.Select( command => command.TitleKey ) )

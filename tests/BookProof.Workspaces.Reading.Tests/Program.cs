@@ -23,12 +23,16 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         Ordered( pages[ 1 ], "text-marks", "draw", "ink", "colors", "margins", "review-marks" );
     }
 
-    // #671 and #441. Standalone Reading omits the dictionary group and retains its fields.
+    // #671 and #441. Standalone Reading omits the dictionary group and retains its fields. #434: the V17 mock-up has the toggle that breaks the columns at source
+    // pages in the same group ("Start a new reading column at source markers (column mode).").
     [ Fact ]
     public void PageMarkersAndReadingFieldsKeepTheirPositions()
     {
         var reading = Pages()[ 0 ];
-        Assert.True( reading.Sections[ 4 ].Create().Items is [ RibbonColumn { Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow ] } ] );
+        Assert.True( reading.Sections[ 4 ].Create().Items is [ RibbonColumn
+        {
+            Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow { Items: [ .., RibbonButton { Id: "reading-break-at-pages", Checkable: true } ] } ]
+        } ] );
         Assert.True( reading.Sections[ 2 ].Create().Items is [ RibbonColumn, RibbonColumn
         {
             Items: [ RibbonField { Kind: RibbonFieldKind.ReadingScale }, RibbonField { Kind: RibbonFieldKind.ReadingLeading } ]
