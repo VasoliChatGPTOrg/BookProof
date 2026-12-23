@@ -6,6 +6,8 @@ namespace Vipl.BookProof.Shell.Docking;
 /// <summary>Remembers side widths while collapsed and keeps the document and bottom tools within the visible workspace.</summary>
 public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, Control navigator, Control inspector, StyledElement owner )
 {
+    private const int UnderDocumentRow = 2;
+
     private GridLength _navigatorPanelWidth = body.ColumnDefinitions[ 0 ].Width;
     private GridLength _inspectorPanelWidth = body.ColumnDefinitions[ 4 ].Width;
 
@@ -16,8 +18,11 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
     private double Width( int column, GridLength remembered, double fallback ) =>
         body.ColumnDefinitions[ column ].Width.Value > 0 ? body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
 
-    /// <summary>Whether the bottom tools leave their height to the document for now, although they stay open (#573). Asking for one of them unfolds them.</summary>
-    public bool BottomFolded { get; set; }
+    /// <summary>
+    /// Whether the tools leave their height to the document for now, although they stay open (#573). Tools beside the document take none of it.
+    /// Asking for a tool unfolds it.
+    /// </summary>
+    public bool ToolsFolded { get; set; }
 
     /// <summary>Whether a person sees the bottom tools: they are open, and neither folded nor behind the one panel that a phone shows.</summary>
     public bool BottomShown => document.Bottom.IsVisible && document.Root.RowDefinitions[ DocumentToolRow ].MaxHeight > 0;
@@ -37,10 +42,14 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
         ShowBottomDivider( document.Root, visible );
     }
 
-    public void ShowBottom( WorkspaceToolLayout? tools )
+    /// <summary>Makes room for a tool that the reader asks for. The region under the document opens with its saved or default height.</summary>
+    public void Show( DockRegion region, WorkspaceToolLayout? tools )
     {
+        ToolsFolded = false;
+        if ( region != DockRegion.Bottom )
+            return;
+
         var current = document.Root.RowDefinitions[ DocumentToolRow ].Height;
-        BottomFolded = false;
         document.Bottom.IsVisible = true;
         if ( current.Value < WorkspaceToolLayout.MinimumBottomHeight )
         {
@@ -71,10 +80,32 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
             ( hideNavigator, hideInspector, hideBottom ) = OneToolPanel( hideNavigator, hideInspector, dock );
         }
 
-        SuppressBottomTools( hideBottom || BottomFolded );
+        var under = width < StudioLayout.Number( "Shell.StackedBelow", owner );
+        if ( under && ToolsFolded )
+        {
+            hideNavigator = hideInspector = true;
+        }
+
+        SuppressBottomTools( hideBottom || ToolsFolded );
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
-        ApplyPanel( navigator, 0, 1, hideNavigator, ref _navigatorPanelWidth );
-        ApplyPanel( inspector, 4, 3, hideInspector, ref _inspectorPanelWidth );
+        Stack( under && !( hideNavigator && hideInspector ) );
+        ApplyPanel( navigator, 0, 1, hideNavigator, under, ref _navigatorPanelWidth );
+        ApplyPanel( inspector, 4, 3, hideInspector, under, ref _inspectorPanelWidth );
+    }
+
+    /// <summary>
+    /// A phone held upright has no room for the document beside a tool panel. The panel stands under the document there, as wide as the workspace,
+    /// and each of them takes half of its height (#573). The width that the panel has beside the document is kept.
+    /// </summary>
+    private void Stack( bool under )
+    {
+        while ( body.RowDefinitions.Count <= UnderDocumentRow )
+        {
+            body.RowDefinitions.Add( new( GridLength.Star ) );
+        }
+
+        body.RowDefinitions[ UnderDocumentRow - 1 ].Height = new( under ? StudioLayout.Number( "Shell.Divider" ) : 0 );
+        body.RowDefinitions[ UnderDocumentRow ].Height = under ? GridLength.Star : new( 0 );
     }
 
     /// <summary>
@@ -145,10 +176,10 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
         double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
     }
 
-    private void ApplyPanel( Control panel, int column, int gutter, bool hide, ref GridLength remembered )
+    private void ApplyPanel( Control panel, int column, int gutter, bool hide, bool under, ref GridLength remembered )
     {
         var definition = body.ColumnDefinitions[ column ];
-        switch ( hide )
+        switch ( hide || under )
         {
             case true when definition.Width.Value > 0:
                 remembered = definition.Width;
@@ -159,11 +190,15 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
                 break;
         }
 
-        panel.IsVisible = !hide && definition.Width.Value > 0;
-        body.ColumnDefinitions[ gutter ].Width = new( panel.IsVisible ? StudioLayout.Number( "Shell.Divider" ) : 0 );
+        var beside = definition.Width.Value > 0;
+        panel.IsVisible = beside || under && !hide;
+        Grid.SetRow( panel, under ? UnderDocumentRow : 0 );
+        Grid.SetColumn( panel, under ? 0 : column );
+        Grid.SetColumnSpan( panel, under ? body.ColumnDefinitions.Count : 1 );
+        body.ColumnDefinitions[ gutter ].Width = new( beside ? StudioLayout.Number( "Shell.Divider" ) : 0 );
         foreach ( var divider in body.Children.OfType<GridSplitter>().Where( s => Grid.GetColumn( s ) == gutter ) )
         {
-            divider.IsVisible = panel.IsVisible;
+            divider.IsVisible = beside;
         }
     }
 }

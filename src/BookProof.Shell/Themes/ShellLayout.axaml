@@ -55,6 +55,8 @@
     <x:Double x:Key="Studio.Layout.Shell.NavigatorMinimum">160</x:Double>
     <!-- Whether only one tool panel (navigator, inspector or bottom tools) is shown at a time; the phone layout sets it (#573). -->
     <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">False</x:Boolean>
+    <!-- Below this width the navigator or the inspector stands under the document instead of beside it. Only the phone layout has it (#573). -->
+    <x:Double x:Key="Studio.Layout.Shell.StackedBelow">0</x:Double>
     <x:Double x:Key="Studio.Layout.Status.MinHeight">26</x:Double>
     <Thickness x:Key="Studio.Layout.Status.Margin">8,0</Thickness>
     <x:Double x:Key="Studio.Layout.Status.MessageGap">12</x:Double>
@@ -87,6 +89,7 @@
     <!-- The phone layout adds these to the touch metrics (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
       <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">True</x:Boolean>
+      <x:Double x:Key="Studio.Layout.Shell.StackedBelow">600</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">0</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
