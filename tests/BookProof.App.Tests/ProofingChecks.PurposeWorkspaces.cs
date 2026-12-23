@@ -38,8 +38,9 @@ public sealed partial class ProofingChecks
             }
         }
 
-        Execute( studio, "workspace-review", "toggle-panel:annotations", "toggle-panel:annotations" );
-        var add = studio.InspectorHost.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is "annotate-note" );
+        Execute( studio, "workspace-review", "toggle-panel:annotations" );
+        studio.UpdateLayout();
+        var add = studio.Commands[ "annotate-note" ].OfType<Button>().Single( button => studio.InspectorHost.IsVisualAncestorOf( button ) );
         Assert.False( add.IsEnabled, "A comment is offered without a selection" );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "stands", 0 );
         code.Select( code.CaretOffset, "stands".Length );
@@ -92,8 +93,8 @@ public sealed partial class ProofingChecks
         Execute( studio, "workspace-review" );
         Assert.Single( ReadProofingCandidates( studio, "proof-typography" ) );
         Find<ListBox>( studio, "StudioProofingIssues" ).SelectedIndex = 0;
-        Execute( studio, "replace-proof-issue" );
-        Execute( studio, "apply-drafts" );
+        var ( confirmation, replacing ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        InvokeTextDialogButton( confirmation, ControlsText.Apply, replacing );
         CheckTwoChapterSources( studio, valid.Replace( "ﬀ", "ff", StringComparison.Ordinal ), sound.Replace( "Plain", "Simple", StringComparison.Ordinal ) );
 
         // Publishing: validation covers the whole committed book, and the export writes it.
