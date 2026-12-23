@@ -85,8 +85,8 @@ public sealed partial class ProofingChecks
         DragDesignText( studio, display, "river", display, "wo" );
         Pump( studio.WhenIdleAsync() );
         Assert.True( ShownWord( studio ) is null && display.SelectedText == "river bank was ", "A drag did not only select: " + display.SelectedText );
-        // The second press comes before the answer to the first or closes the dictionary that shows it. The platform counts two presses as one
-        // double click only within a short time, so a slow machine tries the next word.
+        // The second press comes before the answer to the first or closes the dictionary that shows it. A machine that is too slow for the
+        // latter tries the next word.
         DoubleClickAt( studio, DesignTextPoint( studio, display, "meadow" ) );
         Pump( studio.WhenIdleAsync() );
         Assert.True( ShownWord( studio ) is null && display.SelectedText == "meadow", "A double click did not only select the word" );

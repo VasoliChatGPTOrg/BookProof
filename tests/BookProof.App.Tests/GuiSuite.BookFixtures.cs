@@ -341,15 +341,27 @@ public abstract partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
     }
 
-    /// <summary>Presses and releases the left button twice at a point, then runs the queued work once.</summary>
+    /// <summary>
+    /// Double-clicks a point, then runs the queued work once. The platform counts two presses as a double click only within a short time, so on a
+    /// slow machine another press follows until it has counted one (#440, #675).
+    /// </summary>
     private protected static void DoubleClickAt( Window window, Point point )
     {
-        for ( var click = 0; click < 2; click ++ )
+        const int MostPresses = 12;
+        var counted = 0;
+        window.AddHandler( InputElement.PointerPressedEvent, Count, RoutingStrategies.Tunnel );
+        for ( var press = 0; press < MostPresses && counted < 2; press ++ )
         {
             window.MouseDown( point, MouseButton.Left );
             window.MouseUp( point, MouseButton.Left );
         }
+
+        window.RemoveHandler( InputElement.PointerPressedEvent, Count );
         Dispatcher.UIThread.RunJobs();
+        Assert.True( counted == 2, "The machine was too slow for a double click" );
+        return;
+
+        void Count( object? sender, PointerPressedEventArgs args ) => counted = args.ClickCount;
     }
 
     /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
