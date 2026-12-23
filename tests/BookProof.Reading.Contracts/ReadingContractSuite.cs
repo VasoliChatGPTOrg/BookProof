@@ -1,6 +1,8 @@
+using System.Buffers.Binary;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
+using Avalonia.Platform;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.Core;
@@ -346,6 +348,39 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             Check( !files.Contains( excluded + ".dll" ), excluded );
         }
         Check( files.All( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) != true ) );
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Beside the .NET runtime of a self-contained output, a reader delivers only the libraries that shape and draw text.</summary>
+    internal static Task CheckNativeLibraries()
+    {
+        string[] drawing = [ "libHarfBuzzSharp", "libSkiaSharp" ];
+        string[] runtime = [ "libSystem.", "libclr", "libcoreclr", "libhostfxr", "libhostpolicy", "libmscor" ];
+        var native = Path.DirectorySeparatorChar + "native" + Path.DirectorySeparatorChar;
+        var delivered = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
+            .Where( file => Path.GetExtension( file ) is ".so" or ".dylib" || file.Contains( native, StringComparison.Ordinal ) )
+            .Select( file => Path.GetFileNameWithoutExtension( file ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
+        Check( delivered.Contains( drawing[ 0 ] ) );
+        var others = delivered.Except( drawing ).Where( name => !runtime.Any( prefix => name.StartsWith( prefix, StringComparison.Ordinal ) ) );
+        Check( !others.Any(), string.Join( ", ", others ) );
+        return Task.CompletedTask;
+    }
+
+    internal static Task CheckFonts()
+    {
+        const int trueTypeVersion = 0x00010000;
+        foreach ( var font in new[]
+        {
+            "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono"
+        } )
+        {
+            using var stream = AssetLoader.Open( new( $"avares://BookProof.UI/Assets/Fonts/{font}.ttf" ) );
+            var version = new byte[ sizeof( int ) ];
+            stream.ReadExactly( version );
+            Check( BinaryPrimitives.ReadInt32BigEndian( version ) == trueTypeVersion, font );
+        }
         return Task.CompletedTask;
     }
 }
