@@ -124,6 +124,19 @@ public sealed class DesktopStoreSuite : IDisposable
     public async Task StoreOfThisSystem()
     {
         var store = PlatformCredentialStores.Create();
+        // #675 and #687. A session-only fallback must not turn a missing native provider into a successful skip.
+        if ( OperatingSystem.IsMacOS() )
+        {
+            Assert.IsType<KeychainCredentialStore>( store );
+        }
+        else if ( OperatingSystem.IsWindows() )
+        {
+            Assert.IsType<WindowsCredentialStore>( store );
+        }
+        else if ( OperatingSystem.IsLinux() )
+        {
+            Assert.IsType<SecretServiceCredentialStore>( store );
+        }
         var availability = await store.AvailabilityAsync( TestContext.Current.CancellationToken );
         Assert.SkipUnless( availability == CredentialStoreAvailability.Available, $"This system offers no credential store: {availability}" );
         const string service = "bookproof-check";
