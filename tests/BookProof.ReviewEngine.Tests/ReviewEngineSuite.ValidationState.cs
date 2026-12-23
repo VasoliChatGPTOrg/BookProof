@@ -186,6 +186,35 @@ public sealed partial class ReviewEngineSuite
         }
     }
 
+    // #63. A canceled preparation leaves the results of the books before it. A workspace that shows the opened books forgets them,
+    // while the results of an earlier state of the same books stay as outdated ones.
+    [ Fact ]
+    public async Task ForgetsOtherBooks()
+    {
+        var original = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
+        var session = RevisionSession( await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        var project = session.Project;
+        session.SetBook( BookSide.Original, original );
+        project.After!.Documents[ 0 ].Dom.Body!.QuerySelector( "p" )!.TextContent += " added";
+        using var analysis = new ReviewAnalysis();
+        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
+        var comparison = analysis.Comparison;
+        Assert.NotEmpty( comparison!.Changes );
+        project.After.Documents[ 0 ].Dom.Body!.QuerySelector( "p" )!.TextContent += " again";
+        analysis.ForgetOtherBooks( project );
+        Assert.Same( comparison, analysis.Comparison );
+        Assert.False( analysis.IsComparisonCurrent( project ) );
+
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        analysis.ForgetOtherBooks( project );
+        Assert.Null( analysis.Comparison );
+        Assert.Null( analysis.Validation.Report );
+        Assert.False( analysis.IsComparisonCurrent( project ) );
+        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
+        Assert.Empty( analysis.Comparison!.Changes );
+        Assert.True( analysis.IsComparisonCurrent( project ) );
+    }
+
     // #648 extends the private snapshot contract from #10 (0bd20d72). A second
     // view must not cancel its peer. Reset and newer drafts still retire both
     // an active snapshot and any stale request waiting to use the same worker.

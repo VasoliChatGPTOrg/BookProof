@@ -71,6 +71,8 @@ The selected Changes item links Code/Design ranges, Correction, Inspector and th
 calibrated PDF page, honoring Manual/Locked groups. Queries, file grouping and
 review filters define the visible queue; Alt+Up/Down moves within it. Unapplied
 drafts keep committed comparisons visibly stale, without guessed range selection.
+Cancel ends a running comparison. A book that was just opened is shown then, and its
+change list stays empty and stale until the next refresh (#63).
 Comparison updates reuse unchanged hunks or recompute uniquely bounded regions,
 falling back to a full diff when repeats/options/baselines make reuse ambiguous.
 
