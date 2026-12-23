@@ -36,13 +36,12 @@ Native printing is the subject of [#418](https://github.com/VasoliChatGPTOrg/Boo
 
 ## Limits
 
-- **Not reported yet.** This content is lost or changed in the print, and no finding says so:
+- **Reported, not set.** The print names the document and the element in a finding (`PrintUnsupported.UnsupportedContent`):
   - `iframe`, `canvas`, and `video` or `audio` without fallback text or a poster print nothing;
-  - `mfenced` loses its fences and separators, `mlabeledtr` loses its label, content MathML prints nothing, and
-    `mstack` and `mlongdiv` run together on one line;
-  - `epub:switch` prints its case and its default;
-  - a formula wider than the text area is cut off.
-- **Table without a `tbody`.** The anchor of its cells names a `tbody` that the source does not have.
+  - `mfenced` loses its fences and separators, `mlabeledtr` its label and `menclose` its enclosure; content MathML
+    prints nothing; `mstack` and `mlongdiv` run together on one line;
+  - `epub:switch` prints its case and its default.
+- **A formula that runs past the edge of its page** is cut off, with a finding (`PrintUnsupported.WideFormula`).
 - **No line in the page model** for formulas, drawings and vertical text (`PrintCapabilities.PageModelLimits`). They have
   no source anchor, and a page with nothing else counts as a page without text, so it carries no header or footer. The
   page model has no geometry of pictures either; the PDF holds them.

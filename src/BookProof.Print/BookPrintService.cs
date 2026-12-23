@@ -182,6 +182,7 @@ public static class BookPrintService
         }
 
         findings.AddRange( EngineFindings( document, context, pages ) );
+        findings.AddRange( FormulaFindings( document, flow.Formulas, cancellationToken ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
         var used = context.UsedFonts();
@@ -457,6 +458,27 @@ public static class BookPrintService
         using var output = new MemoryStream();
         await composer.SaveAsync( output, cancellationToken );
         return [ .. output.ToArray() ];
+    }
+
+    /// <summary>
+    /// The documents with a formula that runs past an edge of its page (#417). The engine reports the words a page cuts off but not the
+    /// signs of a formula; it does know where it set the formula. Every page has the same width.
+    /// </summary>
+    private static IEnumerable<PrintFinding> FormulaFindings( HtmlDocument document, ImmutableArray<PrintFormula> formulas, CancellationToken cancellationToken )
+    {
+        const double tolerance = 0.5;
+        return formulas
+            .Where( IsCutOff )
+            .Select( formula => formula.DocumentPath )
+            .Distinct( StringComparer.Ordinal )
+            .Select( path => new PrintFinding( PrintFindingKind.ContentCutOff, ErrorText.Format( PrintText.PrintFormulaCutOff, path ), path ) );
+
+        bool IsCutOff( PrintFormula formula )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return document.GetElementBounds( formula.ElementId ) is { } bounds
+                && ( bounds.X < - tolerance || bounds.X + bounds.Width > document.Pages[ 0 ].WidthPoints + tolerance );
+        }
     }
 
     /// <summary>What the engine reports after painting: characters without a glyph, resources it could not load, images it could not draw and clipped text.</summary>
