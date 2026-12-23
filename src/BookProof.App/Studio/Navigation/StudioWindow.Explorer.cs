@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The clean screen hides the panels, so there the contents open in front of the book.</summary>
-    internal ContentsFlyout CleanContents => field ??= new( NavigationHost, Contents );
+    internal ContentsDrawer CleanContents => field ??= new( this, NavigationHost, Contents );
 
     /// <summary>The picker of the Reading ribbon names the section that is being read and opens the contents in front of the text.</summary>
     private Button ContentsPicker()
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
     {
         if ( CleanReading )
         {
-            CleanContents.ShowAt( Commands.GetValueOrDefault( BookNavigationCommands.Book )?.FirstOrDefault( control => control.IsEffectivelyVisible ) ?? DocumentHost );
+            CleanContents.Toggle( Shell );
             return;
         }
 

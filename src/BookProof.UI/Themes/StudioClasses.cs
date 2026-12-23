@@ -65,6 +65,7 @@ public static class StudioClasses
     public const string ConfirmChangesDialog = "studio-confirm-changes-dialog";
     public const string ContentsBranch = "studio-contents-branch";
     public const string ContentsDialog = "studio-contents-dialog";
+    public const string ContentsDrawer = "studio-contents-drawer";
     public const string ContentsFlyout = "studio-contents-flyout";
     public const string ContentsList = "studio-contents-list";
     public const string ContentsPicker = "studio-contents-picker";

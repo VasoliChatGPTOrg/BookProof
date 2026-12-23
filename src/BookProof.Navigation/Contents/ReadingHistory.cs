@@ -140,10 +140,13 @@ public sealed class ReadingHistory( IBookNavigationHost host )
     }
 
     /// <summary>Whether a view that stands at <paramref name="place"/> shows a target. The target does not know the paragraph that holds it.</summary>
-    internal static bool Reaches( DocumentLocation target, DocumentLocation? place ) => place is not null && place with
+    internal static bool Reaches( DocumentLocation target, DocumentLocation? place ) => place is not null && !IsUnnamed( place ) && place with
     {
         BlockIndex = target.BlockIndex
     } == target;
+
+    /// <summary>Whether a scroll found only a paragraph without an identifier, which leads to no entry. The first one of a chapter stands for its beginning.</summary>
+    internal static bool IsUnnamed( DocumentLocation place ) => place is { ElementId: null, SourceOffset: null, BlockIndex: > 0 };
 
     public string? Unavailable( bool back ) => back
         ? _places.CanGoBack ? null : NavigationText.NoEarlierContentsPlace

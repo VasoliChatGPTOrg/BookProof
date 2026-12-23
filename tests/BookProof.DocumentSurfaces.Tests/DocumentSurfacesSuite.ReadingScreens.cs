@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Headless.XUnit;
 using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
@@ -70,6 +71,39 @@ public sealed partial class DocumentSurfacesSuite
     {
         ReadingScreens screens = new( [ new( 0, 950 ) ], 250, edge => edge is > 100 and < 900 ? ( 100, 900 ) : null );
         CheckTurns( screens, [ 0, 100, 350, 600, 850 ], [ 850, 650, 400, 150, 0 ] );
+    }
+
+    // #414 ("direct chapter/section picker", "Exact fragment navigation"). A reader who goes to the beginning of the text or of a sheet sees the margin above it, as after opening the book. Every other
+    // place stands at the top itself, and so does the exact place that a reader left.
+    [ AvaloniaTheory( DisplayName = "A place that begins the text or a sheet is shown with the margin above it, and every other one from its first line" ) ]
+    [ InlineData( DocumentFlow.Continuous ) ]
+    [ InlineData( DocumentFlow.Pages ) ]
+    public void BeginsWithTheMargin( DocumentFlow flow )
+    {
+        EditingSession session = new();
+        session.Workspace.Flow = flow;
+        using InkPage page = new( string.Concat( Enumerable.Repeat( $"<p>{LongParagraph}</p>", 60 ) ), session );
+        Assert.Equal( 0, ShownAt( 7, offBand: false ), 1.0 );
+        var margin = ShownAt( 0, offBand: false );
+        Assert.True( margin > 1 && page.Scroll.Offset.Y == 0, $"The text begins {margin} below the top of the screen" );
+        Assert.Equal( 0, ShownAt( 0, offBand: true ), 1.0 );
+        if ( flow == DocumentFlow.Pages )
+        {
+            var opening = Enumerable.Range( 1, 59 ).First( index => page.Flow.SheetAt( Top( index ) ) == 2 );
+            Assert.Equal( margin, ShownAt( opening, offBand: false ), 1.0 );
+            Assert.Equal( 0, ShownAt( opening + 1, offBand: false ), 1.0 );
+        }
+
+        return;
+
+        double Top( int index ) => page.Document.Blocks[ index ].TranslatePoint( default, page.Flow )!.Value.Y;
+
+        double ShownAt( int index, bool offBand )
+        {
+            page.Document.ScrollDesignBlock( page.Scroll, index, 0, offBand );
+            page.Settle();
+            return page.BoxOf( page.Document.Blocks[ index ] ).Top - page.BoxOf( page.Scroll ).Top;
+        }
     }
 
     /// <summary>The screens that a reader sees from the beginning of a text to its end, and from its last screen back.</summary>

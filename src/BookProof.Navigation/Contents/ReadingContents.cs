@@ -226,7 +226,7 @@ public sealed class ReadingContents
             return - 1;
         if ( _chosen >= 0 && ReadingHistory.Reaches( Targets[ _chosen ].Location, place ) )
             return _chosen;
-        if ( place is not null && ContentsNavigation.Find( _entries, path, place.ElementId, place.SourceOffset ) is >= 0 and var exact )
+        if ( place is not null && !ReadingHistory.IsUnnamed( place ) && ContentsNavigation.Find( _entries, path, place.ElementId, place.SourceOffset ) is >= 0 and var exact )
             return exact;
         return _entries.Count( entry => entry.Path == path ) switch
         {

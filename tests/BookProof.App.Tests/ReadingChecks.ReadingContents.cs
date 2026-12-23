@@ -107,7 +107,14 @@ public sealed partial class ReadingChecks
     public void ContentsKeysGoOn( string view )
     {
         var studio = OpenRevision( ChaptersBook() );
-        Execute( studio, view, "book-contents" );
+        // Every document keeps the view that it was last shown in.
+        foreach ( var document in new[] { "second.xhtml", "book.xhtml" } )
+        {
+            studio.ActivateBookSource( BookSide.Revision, document );
+            Execute( studio, view );
+        }
+
+        Execute( studio, "book-contents" );
         var list = Find<ListBox>( studio, "StudioContentsList" );
         foreach ( var ( entry, title, path ) in new[] { ( 1, "The crossing", "second.xhtml" ), ( Ford, "The ford", "second.xhtml" ), ( Stones, "Remarks", "second.xhtml" ), ( Bank, "The far bank", "second.xhtml" ) } )
         {
@@ -116,7 +123,7 @@ public sealed partial class ReadingChecks
             Assert.True( list.SelectedIndex == entry && list.IsKeyboardFocusWithin && studio.State.ActivePath == path, $"{title}: entry {list.SelectedIndex} of {studio.State.ActivePath} is marked" );
             if ( view == "view-code" && entry > 1 )
             {
-                var code = studio.Views[ BookSide.Revision ].Editors.Values.Single();
+                var code = studio.Views[ BookSide.Revision ].Editors[ path ];
                 Assert.StartsWith( title + "</h", code.Text[ code.CaretOffset.. ], StringComparison.Ordinal );
             }
         }
@@ -124,46 +131,43 @@ public sealed partial class ReadingChecks
         studio.CloseTestSession();
     }
 
-    [ AvaloniaFact( DisplayName = "The heading commands go from heading to heading through the chapters, and Back shows the very lines that a jump left" ) ]
-    public void HeadingsAndHistory()
+    [ AvaloniaTheory( DisplayName = "The heading commands go from heading to heading through the chapters, and Back shows the very lines that a jump left" ) ]
+    [ InlineData( 1 ) ]
+    [ InlineData( 2 ) ]
+    public void HeadingsAndHistory( int columns )
     {
         var studio = OpenRevision( ChaptersBook() );
         ReadingColumnsProbe probe = new( studio );
         var list = Find<ListBox>( studio, "StudioContentsList" );
-        foreach ( var columns in new[] { 1, 2 } )
+        probe.Open( columns );
+        Run( "read-next-screen" );
+        Run( "read-next-screen" );
+        var left = probe.Top;
+        foreach ( var entry in new[] { 1, Ford, Stones, Bank } )
         {
-            probe.Open( columns );
-            Execute( studio, "read-first", "read-next-screen", "read-next-screen" );
-            probe.Settle();
-            var left = probe.Top;
-            foreach ( var ( entry, path ) in new[] { ( 1, "second.xhtml" ), ( Ford, "second.xhtml" ), ( Stones, "second.xhtml" ), ( Bank, "second.xhtml" ) } )
-            {
-                Run( "read-next-heading" );
-                Assert.True( list.SelectedIndex == entry && studio.State.ActivePath == path, $"Next heading went to entry {list.SelectedIndex} of {studio.State.ActivePath} and not to {entry}" );
-            }
-
-            // Reading goes on from the heading, and a turn of the page is no jump.
-            Run( "read-next-screen" );
-            var further = probe.Top;
-            Run( "read-previous-heading" );
-            Assert.Equal( Bank, list.SelectedIndex );
-            Run( "contents-back" );
-            Assert.Equal( further, probe.Top, 1.0 );
-            foreach ( var entry in new[] { Stones, Ford, 1 } )
-            {
-                Run( "contents-back" );
-                Assert.Equal( entry, list.SelectedIndex );
-            }
-
-            Run( "contents-back" );
-            Assert.Equal( left, probe.Top, 1.0 );
-            Assert.Equal( Opening, list.SelectedIndex );
-            Assert.Equal( NavigationText.NoEarlierContentsPlace, studio.CommandUnavailable( "contents-back" ) );
-            Run( "contents-forward" );
-            Assert.Equal( 1, list.SelectedIndex );
-            Run( "contents-back" );
+            Run( "read-next-heading" );
+            Assert.True( list.SelectedIndex == entry && studio.State.ActivePath == "second.xhtml", $"Next heading went to entry {list.SelectedIndex} of {studio.State.ActivePath} and not to {entry}" );
         }
 
+        // Reading goes on from the heading, and a turn of the page is no jump.
+        Run( "read-next-screen" );
+        var further = probe.Top;
+        Run( "read-previous-heading" );
+        Assert.Equal( Bank, list.SelectedIndex );
+        Run( "contents-back" );
+        Assert.Equal( further, probe.Top, 1.0 );
+        foreach ( var entry in new[] { Stones, Ford, 1 } )
+        {
+            Run( "contents-back" );
+            Assert.Equal( entry, list.SelectedIndex );
+        }
+
+        Run( "contents-back" );
+        Assert.Equal( left, probe.Top, 1.0 );
+        Assert.Equal( Opening, list.SelectedIndex );
+        Assert.Equal( NavigationText.NoEarlierContentsPlace, studio.CommandUnavailable( "contents-back" ) );
+        Run( "contents-forward" );
+        Assert.Equal( 1, list.SelectedIndex );
         CloseFollowingBook( studio );
         return;
 
@@ -232,29 +236,56 @@ public sealed partial class ReadingChecks
         var studio = OpenRevision( ChaptersBook() );
         ReadingColumnsProbe probe = new( studio );
         probe.Open( 1 );
-        Execute( studio, "reading-clean", "book-contents" );
+        Execute( studio, "reading-clean" );
         probe.Settle();
-        var flyout = studio.CleanContents;
-        var list = ListOf( flyout );
-        Assert.True( flyout.IsOpen && list.IsKeyboardFocusWithin && !Find<ListBox>( studio, "StudioContentsList" ).IsEffectivelyVisible );
+        var text = probe.Scroll.TranslatePoint( default, studio );
+        var list = Open();
+        Assert.True( list.IsKeyboardFocusWithin && !Find<ListBox>( studio, "StudioContentsList" ).IsEffectivelyVisible && probe.Scroll.TranslatePoint( default, studio ) == text );
         var row = ( ListBoxItem ) list.Items[ Camp ]!;
-        var owner = TopLevel.GetTopLevel( row )!;
-        ClickAt( owner, row.TranslatePoint( new( row.Bounds.Width * 0.75, row.Bounds.Height / 2 ), owner )!.Value );
+        ClickAt( studio, row.TranslatePoint( new( row.Bounds.Width * 0.75, row.Bounds.Height / 2 ), studio )!.Value );
         Pump( studio.WhenIdleAsync() );
         probe.Settle();
-        Assert.True( studio.CleanReading && !flyout.IsOpen );
+        Assert.True( studio.CleanReading && studio.CleanContents.Shown is null );
         Assert.Equal( probe.Placed( RevisionDesignParagraph( studio, "camp" ) ).Top, probe.Top, 1.0 );
 
         // Escape closes the contents and only then leaves the clean screen.
-        Execute( studio, "book-contents" );
-        probe.Settle();
-        KeyStroke( TopLevel.GetTopLevel( ListOf( flyout ) )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-        Pump( studio.WhenIdleAsync() );
-        Assert.True( studio.CleanReading && !flyout.IsOpen );
-        KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-        Pump( studio.WhenIdleAsync() );
-        Assert.False( studio.CleanReading );
+        Open();
+        Press( Key.Escape, PhysicalKey.Escape );
+        Assert.True( studio.CleanReading && studio.CleanContents.Shown is null );
+
+        // The same button closes them, and so does a press on the page, which still reaches the page. A press on their own edge does not.
+        var button = studio.Commands[ "book-contents" ].Single( control => control.IsEffectivelyVisible );
+        var bar = button.TranslatePoint( new( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
+        ClickAt( studio, bar );
+        ClickAt( studio, studio.CleanContents.Shown!.TranslatePoint( new( 3, studio.CleanContents.Shown.Bounds.Height / 2 ), studio )!.Value );
+        Assert.NotNull( studio.CleanContents.Shown );
+        ClickAt( studio, bar );
+        Assert.Null( studio.CleanContents.Shown );
+        Open();
+        var pressed = 0;
+        probe.Flow.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) => pressed ++, RoutingStrategies.Tunnel );
+        ClickAt( studio, probe.Scroll.TranslatePoint( new( probe.Scroll.Bounds.Width * 0.75, probe.Scroll.Bounds.Height / 2 ), studio )!.Value );
+        Assert.True( studio.CleanContents.Shown is null && pressed == 1 );
+
+        // The contents do not outlive the clean screen.
+        Open();
+        Execute( studio, "reading-clean" );
+        Assert.True( !studio.CleanReading && studio.CleanContents.Shown is null );
         CloseFollowingBook( studio );
+        return;
+
+        ListBox Open()
+        {
+            Execute( studio, "book-contents" );
+            probe.Settle();
+            return studio.CleanContents.View!.Entries.List;
+        }
+
+        void Press( Key key, PhysicalKey physical )
+        {
+            KeyStroke( studio, key, RawInputModifiers.None, physical, null );
+            Pump( studio.WhenIdleAsync() );
+        }
     }
 
     // #414. A person approves the looks: the contents with levels beside the text, a folded branch, the picker of the Reading ribbon and the contents of the clean screen.
@@ -267,22 +298,17 @@ public sealed partial class ReadingChecks
         Choose( studio, probe, Stones );
         CapturePane( report, studio, "reading-contents" );
         var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( StudioClasses.ContentsPicker ) );
-        CaptureFlyout( ( ContentsFlyout ) picker.Flyout!, picker, "reading-contents-picker" );
-        Execute( studio, "reading-clean" );
-        CaptureFlyout( studio.CleanContents, studio.Commands[ "book-contents" ].First( control => control.IsEffectivelyVisible ), "reading-contents-clean" );
-        return;
-
-        void CaptureFlyout( ContentsFlyout flyout, Control target, string name )
+        var flyout = ( ContentsFlyout ) picker.Flyout!;
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
-            {
-                flyout.ShowAt( target );
-                probe.Settle();
-                var owner = TopLevel.GetTopLevel( ListOf( flyout ) )!;
-                report.Add( owner, name + "-" + theme, "popup-or-dialog", theme );
-                flyout.Hide();
-            }
+            flyout.ShowAt( picker );
+            probe.Settle();
+            report.Add( TopLevel.GetTopLevel( ListOf( flyout ) )!, "reading-contents-picker-" + theme, "popup-or-dialog", theme );
+            flyout.Hide();
         }
+
+        Execute( studio, "reading-clean", "book-contents" );
+        CapturePane( report, studio, "reading-contents-clean" );
     }
 
     private static ListBox ListOf( ContentsFlyout flyout ) => ( ( Control ) flyout.Content! ).GetLogicalDescendants().OfType<ListBox>().Single();

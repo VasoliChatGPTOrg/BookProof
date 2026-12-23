@@ -55,7 +55,8 @@ public sealed class ContentsList
         List.Tapped += OnTapped;
         List.SelectionChanged += ( _, _ ) =>
         {
-            if ( close is null && !_filling.Suppressed && !host.Rendering && Selected is { } target )
+            // In front of the text the keys only look for a place.
+            if ( ( close is null || !_byKey ) && !_filling.Suppressed && !host.Rendering && Selected is { } target )
             {
                 Go( target );
             }
@@ -227,9 +228,9 @@ public sealed class ContentsList
 
     private void OnTapped( object? sender, TappedEventArgs e )
     {
-        // Beside the text the press has already gone to another row; a tap on the marked one goes back to its beginning.
+        // Another row has already become the selected one; a tap on the marked one goes back to its beginning.
         if ( e.Source is Visual hit && hit.FindAncestorOfType<Button>( true ) is null && hit.FindAncestorOfType<ListBoxItem>( true ) is { Tag: ContentsTarget target } row &&
-            ( _close is not null || ReferenceEquals( row, _marked ) ) )
+            ReferenceEquals( row, _marked ) )
         {
             Go( target );
         }

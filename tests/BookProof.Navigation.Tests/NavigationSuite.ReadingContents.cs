@@ -213,6 +213,16 @@ public sealed partial class NavigationSuite
         await contents.GoAsync( contents.Targets[ 4 ] );
         Assert.Equal( [ "The chapter cannot be read" ], view.Refused );
         Assert.Equal( 2, contents.Current );
+
+        // A chosen chapter gives way to its sections when the reader goes on to them.
+        view.Arrival = _ => Task.FromResult( true );
+        await contents.GoAsync( contents.Targets[ 0 ] );
+        view.Scroll( new( Paragraph( session, "a.xhtml", "Start of" ) ) );
+        contents.Follow();
+        Assert.Equal( 0, contents.Current );
+        view.Scroll( new( Paragraph( session, "a.xhtml", "Second part" ) ) );
+        contents.Follow();
+        Assert.Equal( 3, contents.Current );
     }
 
     // #414 ("previous/next chapter distinct from previous/next heading and screen") and #436 ("distinct chapter/heading/screen movement", "Test duplicate titles").
@@ -277,12 +287,15 @@ public sealed partial class NavigationSuite
         static string Document( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>T</title></head><body>" + body + "</body></html>";
     }
 
-    /// <summary>The paragraph with a text, as a scroll finds it.</summary>
+    /// <summary>The paragraph with a text, as a scroll finds it: Design knows the block at the top of the view and the identifier that it has, but no place in the source.</summary>
     private static DocumentLocation Paragraph( EditingSession session, string path, string text )
     {
         var source = session.Open( Revision, path ).Draft;
         using DesignDocument model = new( source );
-        return model.LocationAtSource( Revision, path, OffsetOf( source, text ) );
+        return model.LocationAtSource( Revision, path, OffsetOf( source, text ) ) with
+        {
+            SourceOffset = null, TextOffset = 0
+        };
     }
 
     /// <summary>A reader without a window (#414). It keeps where a jump or a scroll led, and a test decides whether and when a jump arrives.</summary>

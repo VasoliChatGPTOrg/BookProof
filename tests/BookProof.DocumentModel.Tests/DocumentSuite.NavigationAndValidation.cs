@@ -17,6 +17,46 @@ public sealed partial class DocumentSuite
         Assert.True( model.BlockAtAnchor( "hidden", null ) is null && model.BlockAtAnchor( "missing", null ) is null );
     }
 
+    // #414 ("Exact fragment navigation even when two headings are visible in the same screen") and #436 ("missing anchors"). Protects where a reader arrives: an entry without
+    // an anchor means the beginning of its chapter, an anchor between two paragraphs the text after it, and a missing one no block at all, so that the view can say so.
+    [ Fact( DisplayName = "A reader finds a place in the block that holds it or in the text after its anchor, and a missing element in no block" ) ]
+    public void BlockToRead()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Reading</title></head><body><h1>Title</h1><p>First.</p><a id='between'></a><p>Second <span id='inside'>place</span>.</p><hr id='end'/></body></html>";
+        using var model = new DesignDocument( source );
+        Assert.Equal( 0, model.BlockToRead( Place ) );
+        Assert.Equal( 2, Named( "inside" ) );
+        Assert.Equal( 2, Named( "between" ) );
+        Assert.Equal( 2, Named( "end" ) );
+        Assert.Null( Named( "missing" ) );
+        Assert.Equal( 1, At( "First" ) );
+        Assert.Equal( 2, At( "<a id='between'" ) );
+        Assert.Equal( 1, model.BlockToRead( Place with
+        {
+            BlockIndex = 1
+        } ) );
+        Assert.Equal( 2, model.BlockToRead( Place with
+        {
+            BlockIndex = 7, ElementId = "inside"
+        } ) );
+
+        using var pictures = new DesignDocument( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plate</title></head><body><img src='plate.png' alt=''/></body></html>" );
+        Assert.Null( pictures.BlockToRead( Place ) );
+        return;
+
+        int? Named( string id ) => model.BlockToRead( Place with
+        {
+            ElementId = id
+        } );
+
+        int? At( string text ) => model.BlockToRead( Place with
+        {
+            SourceOffset = source.IndexOf( text, StringComparison.Ordinal )
+        } );
+    }
+
+    private static DocumentLocation Place { get; } = new( BookSide.Revision, "text.xhtml" );
+
     // Issue #686 ("inline Design/Code markers"; review of cb7ac93e7, findings 6 and 7): Design draws a module's label at a source
     // offset. Protects the two questions it asks the document: a place that lies in no block, such as the start of a section's
     // content, stands before the block that follows it (and after the last block before none), and offsets are trusted only in a

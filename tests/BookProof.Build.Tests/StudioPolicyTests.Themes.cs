@@ -70,9 +70,7 @@ public sealed partial class StudioPolicyTests
     public void SharedMetricsServeSeveralOwners()
     {
         var styles = Themes.Value
-            .SelectMany( theme => theme.Root.DescendantsAndSelf().Attributes()
-                .SelectMany( attribute => ReadResources().Matches( attribute.Value ) )
-                .Select( match => ( Key: match.Groups[ 1 ].Value, theme.Project ) ) )
+            .SelectMany( theme => theme.Reads.Select( key => ( Key: key, theme.Project ) ) )
             .ToLookup( use => use.Key, use => use.Project, StringComparer.Ordinal );
         var metrics = Themes.Value.SelectMany( theme => theme.Metrics.Keys.Select( key => ( theme.Project, Key: key, Readers: ReadersOf( key ) ) ) ).ToList();
         Assert.Empty( metrics.Where( metric => metric.Readers.Count == 0 ).Select( metric => metric.Key ) );
@@ -87,6 +85,21 @@ public sealed partial class StudioPolicyTests
             string[] texts = [ key, name, name[ .. ( name.LastIndexOf( '.' ) + 1 ) ] ];
             return [ .. styles[ key ].Concat( texts.Where( text => text is not "" ).SelectMany( text => UsedNames.Value[ text ] ) ).Distinct() ];
         }
+    }
+
+    // #414. The bar of the clean screen (#439) named two brushes that no theme has. A style with a missing resource has no effect and reports nothing, so the text of the book showed through the bar.
+    [ Fact ]
+    public void EveryNamedResourceExists()
+    {
+        var defined = Themes.Value
+            .SelectMany( theme => theme.Root.DescendantsAndSelf().Attributes( KeyAttribute ) )
+            .Select( key => key.Value )
+            .ToHashSet( StringComparer.Ordinal );
+        Assert.Empty( Themes.Value.SelectMany( theme => theme.Reads.Where( key => !defined.Contains( key ) ).Select( key => theme.Project + ": " + key ) ) );
+        // Code names a resource whole, or its beginning up to a dot.
+        Assert.Empty( UsedNames.Value
+            .Select( use => use.Key )
+            .Where( name => name.StartsWith( "Studio.", StringComparison.Ordinal ) && !name.EndsWith( '.' ) && !defined.Contains( name ) ) );
     }
 
     // #573. A touch or phone value stands with the metric that it replaces, so neither outlives the other.
@@ -163,6 +176,11 @@ public sealed partial class StudioPolicyTests
     /// <summary>The styles of one project, with its metrics and the values that a form factor puts in their place.</summary>
     private sealed record Theme( string Project, XElement Root )
     {
+        /// <summary>The resources that the styles name.</summary>
+        internal List<string> Reads { get; } = [ .. Root.DescendantsAndSelf().Attributes()
+            .SelectMany( attribute => ReadResources().Matches( attribute.Value ) )
+            .Select( match => match.Groups[ 1 ].Value ) ];
+
         internal Dictionary<string, string> Metrics { get; } = MetricsIn( Root.Descendants()
             .Where( item => item.Name.LocalName != "ResourceDictionary" && item.Ancestors().All( parent => parent.Attribute( KeyAttribute ) is null ) ) );
 
