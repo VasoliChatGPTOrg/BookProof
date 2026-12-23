@@ -14,12 +14,12 @@ public sealed partial class DocumentFlowPanel
     private const double NoteBar = 3;
 
     /// <summary>The reader's notes and the margins that show them; the paper keeps its width, the flow widens to make room.</summary>
-    public List<MarginNote> MarginNotes { get; } = [];
+    private List<MarginNote> MarginNotes { get; } = [];
 
     public ( AnnotationMargin Side, double Width ) NoteMargin
     {
         get;
-        set
+        private set
         {
             field = value;
             InvalidateMeasure();

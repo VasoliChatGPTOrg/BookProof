@@ -48,7 +48,7 @@ public sealed class ToolPanelLayout
             .ToLookup( action => action.Pane, StringComparer.Ordinal );
     }
 
-    public bool Contains( string id ) => _panels.ContainsKey( id );
+    private bool Contains( string id ) => _panels.ContainsKey( id );
 
     public PanelViews<TControl> Views<TControl>() => new( _panels, _invalid );
 

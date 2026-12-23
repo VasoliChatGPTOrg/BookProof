@@ -37,7 +37,7 @@ public sealed class EpubMarkerCopy
     public int PageListEntries => _entries.Count;
 
     /// <summary>Whether the copy's package is EPUB 3, the version whose <c>meta property</c> elements <see cref="AddPackageMetadata"/> writes.</summary>
-    public bool HasEpub3Package => PackageVersion( PackageSource( null ) )?.StartsWith( '3' ) == true;
+    private bool HasEpub3Package => PackageVersion( PackageSource( null ) )?.StartsWith( '3' ) == true;
 
     /// <summary>
     /// Stages a <c>meta</c> element with the property and value in the package metadata of an EPUB 3 copy (#686), unless the package

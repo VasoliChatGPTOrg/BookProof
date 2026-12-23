@@ -17,8 +17,6 @@ public sealed class RuleLibraryStore( string settingsPath )
 
     private readonly PreferenceStore<UserRuleLibrary> _store = new( settingsPath, new(), AutomationPreferenceJson.Default.UserRuleLibrary );
 
-    public string FilePath => _store.FilePath;
-
     public UserRuleLibrary Read() => _store.Read();
 
     /// <summary>Replaces the kept rules of one kind; returns whether the file was written.</summary>

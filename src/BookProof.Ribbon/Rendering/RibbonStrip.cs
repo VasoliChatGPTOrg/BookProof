@@ -265,7 +265,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         return width;
     }
 
-    public double FullWidth
+    private double FullWidth
     {
         get
         {
