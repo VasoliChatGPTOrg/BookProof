@@ -31,10 +31,6 @@ public sealed record RibbonCatalog( Func<string, string> Text, Func<IReadOnlySet
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Epub );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Validation );
         services.AddSingleton<WorkspaceRibbonFactory>( ProofingRibbon.Create );
-        services.AddRibbonGroup( StudioRibbonTab.Reading, "dictionaries", 60, () => new( Text( "RibbonDictionaries" ), 3 )
-        {
-            CommandSurface = StudioCommandSurface.ReadingDictionaries
-        } );
     }
 }
 

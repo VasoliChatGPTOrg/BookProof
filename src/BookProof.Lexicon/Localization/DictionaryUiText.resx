@@ -6,6 +6,21 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
+  <data name="DictionaryClickCommandTitle" xml:space="preserve">
+    <value>Look up a word when it is clicked</value>
+  </data>
+  <data name="DictionaryClickHelp" xml:space="preserve">
+    <value>Click a word to look it up, or press F2 to edit the text.</value>
+  </data>
+  <data name="DictionaryClickLabel" xml:space="preserve">
+    <value>On click</value>
+  </data>
+  <data name="DictionaryLanguage" xml:space="preserve">
+    <value>Dictionary language</value>
+  </data>
+  <data name="DictionaryLanguageAutomatic" xml:space="preserve">
+    <value>Auto</value>
+  </data>
   <data name="DictionaryLookupCommandTitle" xml:space="preserve">
     <value>Look up word in dictionary</value>
   </data>
@@ -99,5 +114,29 @@
   </data>
   <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
     <value>The browser could not be opened for {0}; nothing was sent.</value>
+  </data>
+  <data name="DictionaryPopupCommandTitle" xml:space="preserve">
+    <value>Look up word beside the text</value>
+  </data>
+  <data name="DictionaryPopupHighlight" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="DictionaryPopupLabel" xml:space="preserve">
+    <value>Look up word</value>
+  </data>
+  <data name="DictionaryPopupManage" xml:space="preserve">
+    <value>Dictionary settings</value>
+  </data>
+  <data name="DictionaryPopupNote" xml:space="preserve">
+    <value>Add note</value>
+  </data>
+  <data name="DictionaryPopupOrigin" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="DictionaryPopupPrivacy" xml:space="preserve">
+    <value>Only the imported dictionaries are read. The word is sent only when you open Wiktionary.</value>
+  </data>
+  <data name="DictionaryPopupTitle" xml:space="preserve">
+    <value>Dictionary</value>
   </data>
 </root>

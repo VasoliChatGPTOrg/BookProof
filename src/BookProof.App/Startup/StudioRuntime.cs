@@ -62,6 +62,7 @@ internal sealed class StudioRuntime : IDisposable
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
     internal ContentCommandRegistry<IStudioContentCommand> ContentCommands { get; }
+    internal ImmutableArray<IStudioChoiceCommand> ChoiceCommands { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
 
@@ -113,6 +114,7 @@ internal sealed class StudioRuntime : IDisposable
         var commandDefinitions = StudioCommandCatalog.Definitions;
         StudioCommandCatalog.VerifyModuleCatalog( commandDefinitions );
         ContentCommands = new( provider.GetServices<IStudioContentCommand>(), commandDefinitions );
+        ChoiceCommands = [ .. provider.GetServices<IStudioChoiceCommand>() ];
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();

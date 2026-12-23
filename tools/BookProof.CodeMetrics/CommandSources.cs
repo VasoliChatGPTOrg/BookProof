@@ -15,6 +15,9 @@ internal sealed class CommandSources
     private readonly Dictionary<string, CompilationUnitSyntax> _files = [];
     private static readonly string[] Surfaces = [ "Ribbon", "Menu", "Workspaces", "Toolbar", "HistoryPanel" ];
 
+    // #440: a command that also answers clicks, and a choice that a module keeps, state their ID as every other command of a module does.
+    private static readonly string[] CommandTypes = [ "IStudioContentCommand", "ITextClickCommand", "IStudioChoiceCommand" ];
+
     internal CommandSources( string root )
     {
         var contracts = JsonElement.Parse( File.ReadAllBytes( Path.Combine( root, "tests/BookProof.Build.Tests/CommandBindings.json" ) ) );
@@ -27,7 +30,7 @@ internal sealed class CommandSources
             var name = Path.GetFileName( path );
             var surface = Surfaces.Any( part => path.Split( '/', 3 )[ 2 ].Contains( part, StringComparison.Ordinal ) );
             var source = File.ReadAllText( file );
-            var provider = source.Contains( "IStudioContentCommand", StringComparison.Ordinal ) || source.Contains( "IStudioCommandModule", StringComparison.Ordinal );
+            var provider = CommandTypes.Append( "IStudioCommandModule" ).Any( type => source.Contains( type, StringComparison.Ordinal ) );
             if ( !provider && !owners.Contains( name ) && !surface && !name.EndsWith( "Commands.cs", StringComparison.Ordinal )
                 && !source.Contains( "Placement", StringComparison.Ordinal )
                 && !source.Contains( "RibbonButton", StringComparison.Ordinal ) && !source.Contains( "RibbonChoiceMenu", StringComparison.Ordinal )
@@ -160,12 +163,12 @@ internal sealed class CommandSources
     {
         foreach ( var type in unit.DescendantNodes().OfType<ClassDeclarationSyntax>() )
         {
-            if ( type.BaseList?.Types.Any( item => item.Type.ToString() == "IStudioContentCommand" ) == true )
+            if ( type.BaseList?.Types.Any( item => CommandTypes.Contains( item.Type.ToString() ) ) == true )
             {
                 var property = type.Members.OfType<PropertyDeclarationSyntax>().Single( item => item.Identifier.ValueText == "Id" );
                 if ( Resolve( property.ExpressionBody?.Expression ) is { } command )
                 {
-                    _handlers[ file ] = [ command ];
+                    Add( _handlers, file, command );
                 }
             }
             if ( type.BaseList?.Types.Any( item => item.Type.ToString() == "IStudioCommandModule" ) != true )
@@ -188,11 +191,11 @@ internal sealed class CommandSources
             if ( creation.ArgumentList is not { } arguments )
                 continue;
             var type = creation.Type.ToString();
-            if ( type is "MenuPlacement" or "PanelPlacement" or "RibbonButton" )
+            if ( type is "MenuPlacement" or "PanelPlacement" or "RibbonButton" or "RibbonCheckBox" )
             {
-                if ( Resolve( arguments.Arguments.ElementAtOrDefault( type == "RibbonButton" ? 0 : 1 )?.Expression ) is { } id )
+                if ( Resolve( arguments.Arguments.ElementAtOrDefault( type is "RibbonButton" or "RibbonCheckBox" ? 0 : 1 )?.Expression ) is { } id )
                 {
-                    Place( name, id );
+                    Add( _placements, name, id );
                 }
             }
             if ( type == "RibbonChoiceMenu" )
@@ -201,18 +204,18 @@ internal sealed class CommandSources
                 {
                     if ( Resolve( tuple.Arguments[ 1 ].Expression ) is { } id )
                     {
-                        Place( name, id );
+                        Add( _placements, name, id );
                     }
                 }
             }
         }
     }
 
-    private void Place( string name, string id )
+    private static void Add( Dictionary<string, HashSet<string>> index, string name, string id )
     {
-        if ( !_placements.TryGetValue( name, out var ids ) )
+        if ( !index.TryGetValue( name, out var ids ) )
         {
-            _placements.Add( name, ids = [] );
+            index.Add( name, ids = [] );
         }
         ids.Add( id );
     }
@@ -229,7 +232,7 @@ internal sealed class CommandSources
                     {
                         if ( surface == access.Name.Identifier.ValueText )
                         {
-                            Place( file, id );
+                            Add( _placements, file, id );
                         }
                     }
                 }
@@ -238,7 +241,7 @@ internal sealed class CommandSources
                 {
                     foreach ( var language in languages )
                     {
-                        Place( file, language );
+                        Add( _placements, file, language );
                     }
                 }
                 if ( access.ToString() == "StudioThemes.Choices" && file == "AppearanceCommands.cs" &&

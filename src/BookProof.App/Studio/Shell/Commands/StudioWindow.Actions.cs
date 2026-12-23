@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
         _inputGate.Changed += UpdateFileCommands;
         Appearance.Load();
         PlacedCommands.Attach( StartCommand );
+        AttachBesideText();
         RegisterCommands();
         _actionsAttached = true;
         StyleInspector.Attach();

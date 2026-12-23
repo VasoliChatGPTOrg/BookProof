@@ -6,6 +6,24 @@ public sealed partial class StudioWindow
     {
         _proofingScopes.Register( _commandRouter, () => State, UpdateContentCommands, InlineFormattingUnavailable, RevisionUnavailable );
         ReviewActions.RegisterFilters( _commandRouter, ComparisonContentUnavailable );
+        foreach ( var choice in _runtime.ChoiceCommands )
+        {
+            if ( choice.HasValues )
+            {
+                _commandRouter.RegisterPrefix( choice.Id, id => ChooseAsync( choice, id ) );
+            }
+            else
+            {
+                _commandRouter.Register( choice.Id, () => ChooseAsync( choice, choice.Id ) );
+            }
+        }
+    }
+
+    private Task ChooseAsync( IStudioChoiceCommand choice, string id )
+    {
+        choice.Choose( id );
+        UpdateRibbonAvailability();
+        return Task.CompletedTask;
     }
 
     private bool? RibbonChoiceState( string id )
@@ -20,6 +38,8 @@ public sealed partial class StudioWindow
             return printed;
         if ( ProblemFilterCommands.IsSelected( id, _problems ) is { } listed )
             return listed;
+        if ( _runtime.ChoiceCommands.FirstOrDefault( choice => choice.Owns( id ) ) is { } chosen )
+            return chosen.IsChosen( id );
         return id switch
         {
             "proof-live" => State.Proofing.Live,
@@ -55,6 +75,10 @@ public sealed partial class StudioWindow
         LayoutPicker.Refresh();
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
+        foreach ( var choice in _runtime.ChoiceCommands.Where( choice => !choice.HasValues ) )
+        {
+            ShowCommandToggle( choice.Id, choice.IsChosen( choice.Id ) );
+        }
         _ribbonChoices.Refresh();
         ReadingControls.ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );

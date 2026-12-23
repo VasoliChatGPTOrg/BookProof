@@ -47,11 +47,18 @@ internal sealed partial class SingleViewSuite
         if ( scaled )
             return;
         Assert.True( Math.Abs( studio.Bounds.Width - width ) < 1, "The touch workspace is laid out at " + studio.Bounds.Width + " DIP instead of the view's " + width );
-        var small = TouchTargets( studio )
+        CheckTargets( studio );
+    }
+
+    /// <summary>Issue #573, criterion 1: a finger can press everything that a window or a popup offers.</summary>
+    private static void CheckTargets( Control owner )
+    {
+        var target = StudioLayout.Number( "Target.Minimum", owner );
+        var small = TouchTargets( owner )
             .Where( control => control.Bounds.Width < target - TargetTolerance || control.Bounds.Height < target - TargetTolerance )
             .Select( control => control.GetType().Name + " " + ( Avalonia.Automation.AutomationProperties.GetName( control ) is { Length: > 0 } named ? named : control.Name ) + " " + control.Bounds.Size )
             .ToArray();
-        Assert.True( small.Length == 0, "Touch targets below " + target + " DIP: " + string.Join( "; ", small ) );
+        Assert.True( target > StudioLayout.Number( "Target.Minimum" ) && small.Length == 0, "Touch targets below " + target + " DIP: " + string.Join( "; ", small ) );
     }
 
     /// <summary>Issue #573, criterion 4: nothing in the view is cut off or lacks a name.</summary>
@@ -62,10 +69,10 @@ internal sealed partial class SingleViewSuite
     }
 
     /// <summary>
-    /// The workspace's own commands, inputs and tabs that are on screen. A style gallery's paging arrows stay small on
+    /// The commands, inputs and tabs of a window or a popup that are on screen. A style gallery's paging arrows stay small on
     /// purpose: its expand button and swiping the gallery reach the same styles (StudioLayout.axaml, #573).
     /// </summary>
-    private static IEnumerable<Control> TouchTargets( StudioWindow studio ) => studio.GetVisualDescendants()
+    private static IEnumerable<Control> TouchTargets( Control owner ) => owner.GetVisualDescendants()
         .OfType<Control>()
         .Where( control => control is Button or ComboBox or TabItem or TextBox or SplitButton && control.TemplatedParent is not ComboBox )
         .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } && !control.Classes.Contains( StudioClasses.GalleryPage ) )

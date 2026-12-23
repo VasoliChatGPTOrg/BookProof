@@ -11,8 +11,7 @@ public sealed partial class StudioWindow
 
     private sealed class RibbonControlHost( StudioWindow window ) : FeatureHost( window ), IRibbonControlHost
     {
-        public IEnumerable<RibbonButton> Buttons( StudioCommandSurface surface ) => StudioCommandCatalog.On( surface )
-            .Select( command => new RibbonButton( command.Id, command.Title, command.Icon!, RibbonCommandSize.Small ) );
+        public RibbonChoiceValues Values => Window._ribbonChoices;
 
         public Control Field( RibbonItem item ) => Window.CreateFeatureField( item );
 

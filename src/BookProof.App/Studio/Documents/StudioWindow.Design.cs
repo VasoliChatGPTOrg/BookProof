@@ -78,5 +78,7 @@ public sealed partial class StudioWindow
         public void ActivateEditor( TextBox editor ) => Window._activeText = editor;
 
         void IDesignSurfaceHost.ShowStatus( string message ) => Window.DocumentStatus.Text = message;
+
+        WordClick? IDesignSurfaceHost.WordClick => Window.WordClick;
     }
 }

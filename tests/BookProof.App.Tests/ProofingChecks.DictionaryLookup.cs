@@ -1,5 +1,3 @@
-using System.Buffers.Binary;
-using System.Text;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
 
@@ -72,35 +70,6 @@ public sealed partial class ProofingChecks
         return ( studio, lookup, answer );
     }
 
-    /// <summary>Writes a plain-text StarDict dictionary with the headwords in the given order; returns its information file.</summary>
-    private static string WriteLexicon( string folder, string name, params ( string Headword, string Article )[] entries )
-    {
-        var stem = Path.Combine( folder, name );
-        List<byte> index = [], articles = [];
-        var number = new byte[ sizeof( uint ) ];
-
-        foreach ( var ( headword, article ) in entries )
-        {
-            var text = Encoding.UTF8.GetBytes( article );
-            index.AddRange( [ .. Encoding.UTF8.GetBytes( headword ), 0 ] );
-            Number( articles.Count );
-            Number( text.Length );
-            articles.AddRange( text );
-        }
-
-        File.WriteAllBytes( stem + ".idx", [ .. index ] );
-        File.WriteAllBytes( stem + ".dict", [ .. articles ] );
-        File.WriteAllText( stem + StarDictDictionary.InfoExtension,
-            $"StarDict's dict ifo file\nversion=2.4.2\nbookname={name}\nwordcount={entries.Length}\nidxfilesize={index.Count}\nauthor=Test Lexicographer\nsametypesequence=m\n" );
-        return stem + StarDictDictionary.InfoExtension;
-
-        void Number( int value )
-        {
-            BinaryPrimitives.WriteUInt32BigEndian( number, ( uint ) value );
-            index.AddRange( number );
-        }
-    }
-
     // Issue #440 ("Provider-neutral offline lexical dictionaries distinct from spelling lists; ... Unicode words,
     // language/script, ... definitions/POS/translation and attribution, missing/error states"; "Look up selected/caret
     // word locally without network; ... show nearest matches, source and language"; "Test real dictionary files,
@@ -119,8 +88,8 @@ public sealed partial class ProofingChecks
         var ( buffer, draft, baseline ) = DraftParagraph( studio, "Drafted before the look-up." );
         var version = studio.Session.ChangeVersion;
         var folder = Directory.CreateDirectory( Path.Combine( TempDirectory, "lexicon" ) ).FullName;
-        var english = WriteLexicon( folder, "english", ( "Bank", "a proper name" ), ( "bank", "an institution that keeps money" ), ( "bank", "the land beside a river" ) );
-        var serbian = WriteLexicon( folder, "srpski", ( "reč", "jedinica jezika" ) );
+        var english = DictionaryFiles.Write( folder, "english", ( "Bank", "a proper name" ), ( "bank", "an institution that keeps money" ), ( "bank", "the land beside a river" ) );
+        var serbian = DictionaryFiles.Write( folder, "srpski", ( "reč", "jedinica jezika" ) );
         var damaged = Path.Combine( folder, "damaged" + StarDictDictionary.InfoExtension );
         File.WriteAllText( damaged, "not a dictionary" );
         Assert.True( studio.SearchCommandsFor( DictionaryUiText.DictionaryLookupCommandTitle ).Any( match => match is { Id: "dictionary-lookup", DisabledReason: null } ), "The look-up is not a searchable, available command" );

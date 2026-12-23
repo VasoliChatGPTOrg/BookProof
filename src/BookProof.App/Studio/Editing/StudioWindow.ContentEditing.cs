@@ -2,14 +2,8 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App;
 
-public sealed partial class StudioWindow : IContentCommandHost
+public sealed partial class StudioWindow
 {
-    Task<T> IContentCommandHost.ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( this, view );
-
-    Task<string?> IContentCommandHost.PickAsync( string title, string[] patterns ) => _runtime.Storage.PickAsync( StorageProvider, title, patterns );
-
-    Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
-
     // Subscribers belong to this window and attach once, alongside their commands.
     private event Action? ContentRefreshing;
 
@@ -62,7 +56,7 @@ public sealed partial class StudioWindow : IContentCommandHost
                 edit =>
         {
             if ( commands.Resolve( id, ContentScope( edit.Buffer ) ) is { } command )
-                return command.ExecuteAsync( new( this, edit.Text, edit.Anchor, edit.Active, () => edit.KeepsText, edit.Report, edit.Cancellation ) );
+                return command.ExecuteAsync( Invocation( edit, () => edit.KeepsText ) );
             edit.Report( UiText.ContentCommandUnavailableForSource );
             return Task.CompletedTask;
         } ),
