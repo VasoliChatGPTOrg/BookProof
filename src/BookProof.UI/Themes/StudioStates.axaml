@@ -11,15 +11,14 @@
   <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon, Window.studio Button.studio-panel-shown Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
   </Style>
-  <!-- A toggle and a split button are types of their own for a selector, so each states that its icon and text are off (#399). -->
-  <Style Selector="Window.studio Button:disabled Path.studio-icon, Window.studio ToggleButton:disabled Path.studio-icon, Window.studio SplitButton:disabled Path.studio-icon">
+  <Style Selector="Window.studio Button:disabled Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
   </Style>
   <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
   </Style>
-  <Style Selector="Window.studio Button:disabled TextBlock, Window.studio ToggleButton:disabled TextBlock">
+  <Style Selector="Window.studio Button:disabled TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
   </Style>
   <!-- Selected rows and pressed buttons use the Studio selection surface, where text keeps 4.5:1 and semantic icons 3:1 in every theme. -->

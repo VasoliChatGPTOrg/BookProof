@@ -143,6 +143,8 @@ input without an accessible name, no command, input or text that lies over anoth
 whose content or icon draws nothing. Two controls overlap when their visible parts share more than two
 pixels in both directions. Children of a plain `Panel` or a `Canvas` and siblings with different z-indexes
 are layers on purpose and are not reported. The phone and tablet checks apply the same report.
+`KnownRibbonFaults` and `KnownCatalogProblems` name the faults whose correction waits for the owner's approval of the changed
+pictures. Any other fault fails, and so does an entry that no longer occurs.
 
 ### Which check reports which defect (#399)
 
