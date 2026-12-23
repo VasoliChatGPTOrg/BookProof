@@ -28,7 +28,7 @@ public sealed record ProofingScope( EditingSession Session, Book Book, long Vers
 }
 
 /// <summary>
-/// The parameters of the current proofing check and the registry result it published. The findings and their
+/// A captured view of the current proofing check and the registry result it published. The findings and their
 /// resolutions belong to <see cref="Results"/>: an accepted finding (its range is the replacement's range in the corrected
 /// text) or an ignored one stays listed with its status until the next check. The queue is current only while the
 /// registry still publishes that result.
@@ -37,9 +37,12 @@ public sealed record ProofingQueue( ProofingScope Request, ProofingSettings Sett
 {
     public IEnumerable<ProofingFinding> Findings => Results.Findings.OfType<ProofingFinding>();
 
+    /// <summary>Whether both reads have the same inputs and the same publication, including its resolutions.</summary>
+    public bool SameVersion( ProofingQueue? current ) => current is not null && ReferenceEquals( Request, current.Request ) && ReferenceEquals( Results, current.Results );
+
     /// <summary>A confirmation belongs to the exact scan that opened it. A batch can start without a selected row.</summary>
     public bool MatchesConfirmation( ProofingQueue? current, ProofingDiagnostic? startedFrom, ProofingDiagnostic? active ) =>
-        ReferenceEquals( this, current ) && ( startedFrom is null || active == startedFrom );
+        SameVersion( current ) && ( startedFrom is null || active == startedFrom );
 
     /// <summary>The findings still to correct, in the order the check reported them.</summary>
     public ImmutableArray<ProofingDiagnostic> Open => [ .. Findings.Where( finding => finding.Resolution == FindingResolution.Open ).Select( finding => finding.Diagnostic ) ];
