@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using SkiaSharp;
@@ -244,23 +243,6 @@ public sealed partial class ShellChecks
         }
     }
 
-    /// <summary>
-    /// Issue #399: the lists of the Home tab are 27 DIP high instead of 24, so the second row of commands reaches 3 DIP (68 + 24 - 89) into
-    /// these two captions. The correction moves that row in approved pictures and waits for the owner. Every other fault fails, and
-    /// so does an entry that no longer occurs: the correction removes this list.
-    /// </summary>
-    private static readonly ImmutableHashSet<string> KnownRibbonFaults =
-    [
-        "Home: Button Subscript [x,68,w,24] overlaps TextBlock Font",
-        "Home: TextBlock Font [x,89,w,13] overlaps Button Subscript",
-        "Home: Button Block properties [x,68,w,24] overlaps TextBlock Structure",
-        "Home: TextBlock Structure [x,89,w,13] overlaps Button Block properties"
-    ];
-
-    /// <summary>The place and the width in a fault. They follow the width of the window, the height and the row do not.</summary>
-    [ GeneratedRegex( @"\[[^,]+,([^,]+),[^,]+," ) ]
-    private static partial Regex FaultPlace();
-
     [ AvaloniaFact( DisplayName = "Every ribbon tab, the comparison workspace and the style editor expose no clipped or unnamed controls" ) ]
     public void NoControlIsClippedOrUnnamed()
     {
@@ -273,11 +255,11 @@ public sealed partial class ShellChecks
         {
             foreach ( var kind in ShowEachRibbonTab( studio, width ) )
             {
-                Clean( studio, kind + " at the " + size + " width", kind + ": " );
+                Clean( studio, kind + " at the " + size + " width", kind == StudioRibbonTab.Home );
             }
         }
 
-        Assert.True( KnownRibbonFaults.SetEquals( known ), "These known faults are gone, so their entries must go: " + string.Join( "; ", KnownRibbonFaults.Except( known ) ) );
+        Assert.True( GuiCaptureReport.KnownRibbonFaults.SetEquals( known ), "These known faults are gone, so their entries must go: " + string.Join( "; ", GuiCaptureReport.KnownRibbonFaults.Except( known ) ) );
         ResizeStudio( studio, 1440 );
         Execute( studio, "two-way" );
         Clean( studio, "Two-way comparison" );
@@ -290,17 +272,15 @@ public sealed partial class ShellChecks
         Assert.True( Preserved( studio.Session.Project.After!, initial ) );
         return;
 
-        void Clean( TopLevel surface, string name, string page = "" )
+        void Clean( TopLevel surface, string name, bool home = false )
         {
             Dispatcher.UIThread.RunJobs();
             surface.UpdateLayout();
-            var faults = GuiCaptureReport.Faults( surface ).ToLookup( fault => KnownRibbonFaults.Contains( Placeless( page + fault ) ) );
-            known.UnionWith( faults[ true ].Select( fault => Placeless( page + fault ) ) );
+            var faults = GuiCaptureReport.Faults( surface ).ToLookup( fault => home && GuiCaptureReport.KnownRibbonFaults.Contains( GuiCaptureReport.Placeless( fault ) ) );
+            known.UnionWith( faults[ true ].Select( GuiCaptureReport.Placeless ) );
             var findings = faults[ false ].ToArray();
             Assert.True( findings.Length == 0, name + " has clipped, unnamed, overlapping or empty controls: " + string.Join( "; ", findings ) );
         }
-
-        static string Placeless( string fault ) => FaultPlace().Replace( fault, "[x,$1,w," );
     }
 
     private static SKBitmap WhiteFrame( int width, int height )

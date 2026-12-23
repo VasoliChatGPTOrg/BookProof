@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -10,7 +11,7 @@ using IconPath = Avalonia.Controls.Shapes.Path;
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Writes rendered frames, their control reports and one manifest that an agent can read without a display.</summary>
-internal sealed class GuiCaptureReport
+internal sealed partial class GuiCaptureReport
 {
     private const string ManifestName = "manifest.json";
     private const int SchemaVersion = 1;
@@ -112,6 +113,23 @@ internal sealed class GuiCaptureReport
             .Select( fault => fault.Control[ "type" ] + " " + ( fault.Control[ "name" ] ?? fault.Control[ "automationName" ] ?? fault.Control[ "text" ] ) + " "
                 + fault.Control[ "bounds" ]!.ToJsonString() + " " + fault.Reasons )
     ];
+
+    /// <summary>
+    /// Issue #399: the lists of the Home tab are 27 DIP high instead of 24, so the second row of commands reaches 3 DIP (68 + 24 - 89) into
+    /// these two captions, on the desktop and at the desktop size of the browser. The correction moves that row in approved pictures and
+    /// waits for the owner. Every other fault fails, and so does an entry that no longer occurs: the correction removes this list.
+    /// </summary>
+    internal static readonly ImmutableHashSet<string> KnownRibbonFaults =
+    [
+        "Button Subscript [x,68,w,24] overlaps TextBlock Font", "TextBlock Font [x,89,w,13] overlaps Button Subscript",
+        "Button Block properties [x,68,w,24] overlaps TextBlock Structure", "TextBlock Structure [x,89,w,13] overlaps Button Block properties"
+    ];
+
+    /// <summary>A fault without its place and width. They follow the width of the window, the row and the height do not.</summary>
+    internal static string Placeless( string fault ) => FaultPlace().Replace( fault, "[x,$1,w," );
+
+    [ GeneratedRegex( @"\[[^,]+,([^,]+),[^,]+," ) ]
+    private static partial Regex FaultPlace();
 
     private static IEnumerable<string> Reasons( JsonNode control )
     {

@@ -21,7 +21,7 @@ internal sealed class ComponentCatalog
     private readonly Dictionary<( string Variant, string State ), Control> _samples = [];
     private readonly RibbonControlFactory _factory = new( new SampleHost(), new( [], [], tab => tab.ToString() ) );
 
-    internal static ImmutableArray<string> States { get; } = [ "Normal", "Hover", "Pressed", "Focused", "Checked", "Disabled" ];
+    private static ImmutableArray<string> States { get; } = [ "Normal", "Hover", "Pressed", "Focused", "Checked", "Disabled" ];
 
     internal Window Window { get; }
 
