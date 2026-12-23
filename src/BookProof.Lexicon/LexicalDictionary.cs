@@ -110,16 +110,10 @@ public static partial class LexicalLookup
     }
 
     /// <summary>
-    /// The word to look up in markup <paramref name="source"/> for a caret or selection: the word at a caret outside a
-    /// tag, or the first word of the selected text. Tag and attribute names are never words.
+    /// The word to look up in markup <paramref name="source"/> for a caret or selection: the word at a caret outside a tag, or the
+    /// first word of the selected text. Tag and attribute names are never words. It has the range the word has in the source, also
+    /// where that starts with a character reference, so a view can stand beside it and a command can mark it.
     /// </summary>
-    public static string? WordInMarkup( string source, int anchor, int active ) => LocateInMarkup( source, anchor, active )?.Word;
-
-    /// <summary>Includes the original source offset of the looked-up word, even when it starts with an XHTML character reference.</summary>
-    public static ( string Word, int SourceOffset )? LocateInMarkup( string source, int anchor, int active ) =>
-        LocateWord( source, anchor, active, CancellationToken.None ) is { } word ? ( word.Word, word.Start ) : null;
-
-    /// <summary>The word to look up with the range it has in the source, so a view can stand beside it and a command can mark it.</summary>
     public static LexicalWord? LocateWord( string source, int anchor, int active, CancellationToken cancellationToken )
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );

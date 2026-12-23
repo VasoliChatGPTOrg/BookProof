@@ -37,7 +37,6 @@ public sealed partial class TextProjection
     public required IReadOnlyList<ReadingBlock> Blocks { get; init; }
     public required IReadOnlyList<PageMarker> Pages { get; init; }
     public required IReadOnlyList<TextToken> Tokens { get; init; }
-    public IReadOnlyDictionary<string, PageMarker?> ReferencePages { get; private init; } = ImmutableDictionary<string, PageMarker?>.Empty;
     public IReadOnlyDictionary<string, int> ReferencePositions { get; private init; } = ImmutableDictionary<string, int>.Empty;
 
     /// <summary>Where the running text ends; footnotes projected with it follow.</summary>

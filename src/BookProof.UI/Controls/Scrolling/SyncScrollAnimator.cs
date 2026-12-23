@@ -40,8 +40,6 @@ public sealed class SyncScrollAnimator
     private readonly Stopwatch _clock = new();
     private bool _running;
 
-    public bool IsMoving( object follower ) => _motions.ContainsKey( follower );
-
     /// <summary>
     /// Moves a follower toward the target its function reports for <paramref name="operation"/>, or retargets the motion the
     /// same operation is running without a jump. A motion of an earlier operation ends where the follower is, and the new one
