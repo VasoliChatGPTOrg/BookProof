@@ -43,7 +43,7 @@ public sealed class ReadingChapter : IDisposable
         var buffer = _document.Buffer;
         var paper = preferences.ApplyTo( state.PresentationFor( buffer.Side ) );
         DesignTextRenderer renderer = new( theme, buffer.Side, state.DarkPaper, null, paper, state, BookFontFaces.For( _book ), preferences );
-        var panel = DocumentFlowRenderer.CreatePanel( state, _book, paper, renderer, theme );
+        var panel = DocumentFlowRenderer.CreatePanel( state, _book, paper, renderer );
         DocumentFlowRenderer pages = new( panel, renderer, events );
         var zoom = state.ViewFor( buffer.Side, buffer.Path ).Zoom;
         pages.Append( _document, zoom, BlockCount >= virtualizationThreshold );

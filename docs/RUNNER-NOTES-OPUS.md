@@ -55,6 +55,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `UpdateFloatingInput` lets floating windows wait for a save, because a second save joins the running one and leaves out what was typed meanwhile.
 - **Crash.** The options of a docked panel ended the program: Avalonia opens a context menu only at a control that it belongs to. Use `OpenMenu` for a menu that
   opens at another control.
+- **Memory.** Every new rendering left the pages before it in memory, and with them the whole book, until the window closed. A control that is rebuilt looks
+  its brushes up itself (`control.GetResourceObservable`), never through the window. Avalonia 12.2.1 does not take the styles off the inside of a removed
+  `Viewbox`, which every icon and scroll bar has; `RemovedViewboxes` does. `ReplacedPagesLeaveMemory` fails without either.
 - **Permanent checks.** `EveryOfferedCommandRuns` runs all offered commands. `scripts/native-desktop.cjs` drives the desktop program: 22 of 22 with Openbox
   at 100 and 200 %, 21 of 22 with Metacity (a limit of Avalonia's GTK dialog, see [PLATFORMS](PLATFORMS.md)).
 - **Limits.** The Windows and macOS parts of the script have run only against stand-ins for the functions of these systems (the real `native-desktop.ps1` under
