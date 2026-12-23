@@ -16,7 +16,7 @@ using static Vipl.BookProof.UI.Controls.StudioControls;
 namespace Vipl.BookProof.Ribbon.Rendering;
 
 /// <summary>Places workspace, custom and contextual tabs in one header across template and width changes.</summary>
-public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, Control save, bool drawsWindowChrome,
+public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, Control save,
     Func<double> availableWidth, Func<WorkspaceDescriptor> workspace, Func<TabItem, bool> custom,
     Action<StudioRibbonTab> select, Action reveal )
 {
@@ -144,11 +144,11 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
         return Math.Max( fallback, measured );
     }
 
-    // #647. The active tab cannot move into More tabs. On compact desktops its caption must
-    // leave room for the actual window buttons, including after an interface language change.
+    // #647 and #421. The active tab cannot move into More tabs. On a compact desktop its caption must leave room for the window
+    // buttons, on a phone for the command that collapses the ribbon, including after an interface language change.
     private double ActiveTabLimit( double width, bool overflow )
     {
-        if ( !drawsWindowChrome || documentTitle.IsVisible || _ribbonIdentity is null || _ribbonActions is null )
+        if ( documentTitle.IsVisible || _ribbonIdentity is null || _ribbonActions is null )
             return double.PositiveInfinity;
         return RibbonLayout.ActiveTabLimit( width, _ribbonIdentity.DesiredSize.Width, _ribbonActions.DesiredSize.Width,
             overflow ? _tabOverflow.DesiredSize.Width : null, StudioLayout.Number( "Ribbon.CaptionWidth" ) );

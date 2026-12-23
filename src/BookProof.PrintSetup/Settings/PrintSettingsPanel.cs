@@ -731,14 +731,14 @@ public sealed class PrintSettingsPanel
     private IEnumerable<ViewChoice<string>> ChoicesOf( PrintSettingDefinition definition, PrintSettingValue value )
     {
         var listed = definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) );
-        if ( !definition.OpenChoices )
-            return listed;
-        var installed = PrintFontStyle.NamesFamily( definition ) ? _fonts.Value.Families : [];
-        return listed
-            .Concat( installed.Select( family => new ViewChoice<string>( family, family ) ) )
-            .Append( new( value.Text, value.Text ) )
-            .DistinctBy( choice => choice.Value, StringComparer.Ordinal );
+        return definition.OpenChoices
+            ? listed.Concat( InstalledChoices( definition ) ).Append( new( value.Text, value.Text ) ).DistinctBy( choice => choice.Value, StringComparer.Ordinal )
+            : listed;
     }
+
+    /// <summary>The families the print finds installed, for a setting that names one (#592); none for every other setting. The first call looks for them.</summary>
+    internal IEnumerable<ViewChoice<string>> InstalledChoices( PrintSettingDefinition definition ) =>
+        PrintFontStyle.NamesFamily( definition ) ? _fonts.Value.Families.Select( family => new ViewChoice<string>( family, family ) ) : [];
 
     private ComboBox ChoiceBox( PrintSettingDefinition definition, IEnumerable<ViewChoice<string>> options, PrintSettingValue value )
     {

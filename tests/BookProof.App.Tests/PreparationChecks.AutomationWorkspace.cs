@@ -16,7 +16,7 @@ public sealed partial class PreparationChecks
         var before = Snapshot( studio.Session.Project.After! );
         studio.State.AutomationPlan = AutomationPlanFile.Serialize( new( [ .. stages ] ) );
         studio.Session.Touch();
-        Execute( studio, "workspace-automation", "panel-automation", "automation-dry-run" );
+        Execute( studio, "workspace-automation", "automation-dry-run" );
         Settle( studio );
         return ( studio, before );
     }
@@ -105,7 +105,7 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         try
         {
-            Execute( studio, "workspace-automation", "panel-automation" );
+            Execute( studio, "workspace-automation" );
             Settle( studio );
             AddAutomationTextStage( studio, "Beta", "Delta" );
             var saved = studio.State.AutomationPlan;
@@ -138,7 +138,7 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         try
         {
-            Execute( studio, "workspace-automation", "panel-automation" );
+            Execute( studio, "workspace-automation" );
             Settle( studio );
             AddAutomationTextStage( studio, "Alpha", "Gamma" );
             var project = Path.Combine( directory.FullName, "same" + ReviewProject.FileExtension );
@@ -212,7 +212,8 @@ public sealed partial class PreparationChecks
             "An empty plan offers a dry run, an export or Apply" );
 
         // Each stage is edited in its kind's rule editor; keeping its rules applies nothing.
-        Execute( studio, "panel-automation" );
+        // #421: the workspace opens with the panel, so its toggle is not needed to show it.
+        Assert.True( studio.ToolDock!.IsSelected( "automation" ) && studio.InspectorHost.IsVisible, "The workspace opened without its plan" );
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
@@ -295,7 +296,7 @@ public sealed partial class PreparationChecks
     {
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Move</title></head><body><section id='s'><h2>Title</h2></section><aside><p id='a'>Alpha</p></aside></body></html>" );
         var revision = Snapshot( studio.Session.Project.After! );
-        Execute( studio, "workspace-automation", "panel-automation" );
+        Execute( studio, "workspace-automation" );
         Settle( studio );
         ClickNamed( studio, "StudioAutomationAddMove" );
         WaitForUi( () => ViewWindows<MoveElementsDialog>( studio ).Any() );
@@ -330,7 +331,7 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         try
         {
-            Execute( studio, "workspace-automation", "panel-automation" );
+            Execute( studio, "workspace-automation" );
             Settle( studio );
             var keep = PrepareAutomationTextStage( studio, "Alpha", "Gamma" );
             TransformRuleSet rules = new( [ TextTransformRule.Create( "Other rule", TextMatchKind.Literal, "Beta", "Delta" ) ] );
@@ -382,7 +383,7 @@ public sealed partial class PreparationChecks
     public void AutomationStageScope()
     {
         var studio = OpenRevision( NavigationBook() );
-        Execute( studio, "workspace-automation", "panel-automation" );
+        Execute( studio, "workspace-automation" );
         Settle( studio );
         AddAutomationTextStage( studio, "Paragraph", "Passage" );
         var scope = Find<ListBox>( studio, "StudioAutomationScope" );
@@ -416,7 +417,7 @@ public sealed partial class PreparationChecks
 
         var studio = OpenRevision( book );
         var revision = Snapshot( studio.Session.Project.After! );
-        Execute( studio, "workspace-automation", "panel-automation" );
+        Execute( studio, "workspace-automation" );
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma of", "Delta of" );

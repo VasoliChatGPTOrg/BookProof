@@ -6,12 +6,14 @@ public sealed partial class StudioWindow
 {
     private FloatingDocument FloatingDocument => field ??= new( this,
         () => State,
+        () => Linked,
         SecondCodeView,
-        path => Row( Glyph( "document" ), Text( path, StudioClasses.Strong ), IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) ),
+        location => Row( TabActions.RedockHandle( location, () => FloatingDocument.Window, PaneCommands.RedockAsync ),
+            IconCommand( DocumentPaneCommands.Redock, DocumentSurfacesText.RedockDocument, "dock" ) ),
         () => Events.Start( PaneCommands.RedockAsync ) );
 
     /// <summary>The floating document's window while it is open.</summary>
-    internal Window? FloatingDocumentWindow => FloatingDocument.Window;
+    internal FloatingToolWindow? FloatingDocumentWindow => FloatingDocument.Window;
 
     /// <summary>The floating window's view of the draft.</summary>
     internal NativeCodeEditor? FloatingDocumentView => FloatingDocument.View;

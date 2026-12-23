@@ -6,9 +6,14 @@ namespace Vipl.BookProof.Shell;
 
 public sealed record DraftActions( Func<Task> Open, Func<Task> ApplySelected, Func<Task> ApplyAll, Func<Task> Refresh, Func<bool, Task> History );
 
-/// <summary>All drafts share file write ownership. Discard and draft history can only target a writable, active book surface.</summary>
-public sealed class DraftCommands( Func<ShellSession?> current, FileWriteState writes, Func<ValidationCheck> validation,
-    FileCommandRules rules, Func<bool> pdfFocused, Func<string?> selectionUnavailable, Func<string, string> text )
+/// <summary>All drafts share file write ownership. Discard and draft history can only target the draft that <paramref name="active"/> gives, that of a writable, active book surface.</summary>
+public sealed class DraftCommands( Func<ShellSession?> current,
+    FileWriteState writes,
+    Func<ValidationCheck> validation,
+    FileCommandRules rules,
+    Func<EditingSession, SourceBuffer?> active,
+    Func<string?> selectionUnavailable,
+    Func<string, string> text )
 {
     public const string Apply = "apply-drafts";
     public const string Selected = "apply-selected-drafts";
@@ -80,12 +85,12 @@ public sealed class DraftCommands( Func<ShellSession?> current, FileWriteState w
             return rules.Absent;
         if ( writes.InProgress )
             return text( "WaitForTheCurrentFileWriteToFinish" );
-        return ActiveDraft( session, pdfFocused() )?.Modified == true ? null : text( "TheActiveResourceHasNoDraftToDiscard" );
+        return active( session )?.Modified == true ? null : text( "TheActiveResourceHasNoDraftToDiscard" );
     }
 
     private Task DiscardAsync( Func<Task> refresh )
     {
-        if ( current()?.Editing is not { } session || ActiveDraft( session, pdfFocused() ) is not { Modified: true } buffer )
+        if ( current()?.Editing is not { } session || active( session ) is not { Modified: true } buffer )
             return Task.CompletedTask;
         buffer.Discard();
         return refresh();
@@ -95,7 +100,7 @@ public sealed class DraftCommands( Func<ShellSession?> current, FileWriteState w
     {
         if ( current()?.Editing is not { } session )
             return rules.Absent;
-        var step = session.DescribeHistory( ActiveDraft( session, pdfFocused() ), redo );
+        var step = session.DescribeHistory( active( session ), redo );
         if ( step.CanStep )
             return null;
         if ( step.Scope == HistoryScope.PendingDrafts )

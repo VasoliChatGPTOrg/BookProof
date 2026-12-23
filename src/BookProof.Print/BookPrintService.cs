@@ -1,5 +1,6 @@
 using System.Globalization;
 using PeachBrackets;
+using PeachDrawing.Core;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Print.Localization;
 using Vipl.BookProof.Print.Pdf;
@@ -182,6 +183,7 @@ public static class BookPrintService
         }
 
         findings.AddRange( EngineFindings( document, context, pages ) );
+        findings.AddRange( FormulaFindings( document, flow.Formulas, cancellationToken ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
         var used = context.UsedFonts();
@@ -382,7 +384,10 @@ public static class BookPrintService
                     run.Baseline,
                     cursor.Next( run.ElementId ) ) )
                 .ToImmutableArray();
-            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs ) );
+            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs )
+            {
+                TextArea = new( page.PageArea.X, page.PageArea.Y, page.PageArea.Width, page.PageArea.Height )
+            } );
         }
         return pages.MoveToImmutable();
     }
@@ -415,6 +420,12 @@ public static class BookPrintService
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
+            if ( page.HasPrintBoxes )
+            {
+                // The file has the bleed for the print shop (#688), while a viewer and a printer still see the page at its trim.
+                target.SetPrintBoxes( page.BleedPoints, page.MarksPoints, showPageOnly: true );
+            }
+
             tags?.BeginPage( target );
             await document.PaintPageAsync( page.Index, target.Canvas );
             using ( tags?.OpenArtifact( target.Canvas ) )
@@ -457,6 +468,37 @@ public static class BookPrintService
         using var output = new MemoryStream();
         await composer.SaveAsync( output, cancellationToken );
         return [ .. output.ToArray() ];
+    }
+
+    /// <summary>
+    /// The documents with a formula that runs past an edge of its page (#417). The engine reports the words a page cuts off but not the
+    /// signs of a formula; it does know where it set the formula. Every page has the same width. The engine's accessibility tree gives the
+    /// places of all formulas in one pass; a formula the book keeps out of that tree, such as one with <c>aria-hidden</c>, is asked for alone.
+    /// </summary>
+    private static IEnumerable<PrintFinding> FormulaFindings( HtmlDocument document, ImmutableArray<PrintFormula> formulas, CancellationToken cancellationToken )
+    {
+        const double tolerance = 0.5;
+        if ( formulas.IsEmpty )
+            return [];
+
+        var places = document.GetAccessibilityTree().Nodes
+            .Where( node => node.ElementId is not null )
+            .ToLookup( node => node.ElementId!, StringComparer.OrdinalIgnoreCase );
+        return formulas
+            .GroupBy( formula => formula.DocumentPath, StringComparer.Ordinal )
+            .Where( chapter => chapter.Any( IsCutOff ) )
+            .Select( chapter => chapter.Key )
+            .Select( path => new PrintFinding( PrintFindingKind.ContentCutOff, ErrorText.Format( PrintText.PrintFormulaCutOff, path ), path ) );
+
+        bool IsCutOff( PrintFormula formula )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return places.Contains( formula.ElementId )
+                ? places[ formula.ElementId ].SelectMany( node => node.Bounds ).Any( place => PassesEdge( place.Bounds ) )
+                : document.GetElementBounds( formula.ElementId ) is { } bounds && PassesEdge( bounds );
+        }
+
+        bool PassesEdge( Rect bounds ) => bounds.X < - tolerance || bounds.X + bounds.Width > document.Pages[ 0 ].WidthPoints + tolerance;
     }
 
     /// <summary>What the engine reports after painting: characters without a glyph, resources it could not load, images it could not draw and clipped text.</summary>

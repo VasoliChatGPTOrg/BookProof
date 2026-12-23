@@ -29,6 +29,15 @@ public sealed partial class PreparationChecks
                && Find<Button>( dialog, "TransformApply" ).IsEnabled,
             "The selected rule did not run alone or the review does not say so: " + status.Text );
 
+        var replacement = Find<TextBox>( dialog, "TransformRuleReplacement" );
+        var apply = Find<Button>( dialog, "TransformApply" );
+        replacement.Text = "Epsilon";
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( changes.ItemCount == 0 && !apply.IsEnabled && status.Text == AutomationText.TransformDryRunStale );
+        replacement.Text = "Delta";
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( changes.ItemCount == 1 && apply.IsEnabled && status.Text!.EndsWith( UiText.Format( AutomationText.TransformDryRunSelectedOnly, "Second" ), StringComparison.Ordinal ) );
+
         InvokeTextDialogButton( dialog, AutomationText.TransformApply, closing );
         Settle( studio );
         var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );

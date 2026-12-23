@@ -89,15 +89,17 @@ public sealed class MoveElementsDialog : DialogView
     public async Task PreviewAsync()
     {
         Invalidate();
-        var rule = new HtmlMoveRule( ControlsText.MoveElements, _source.Text ?? "", _destination.Text ?? "", ( ( DialogOption<HtmlMovePosition> ) _position.SelectedItem! ).Value );
+        var rule = ReadRule( ControlsText.MoveElements );
         try
         {
             var preview = await _request.Preview( rule, CancellationToken.None );
-            if ( rule != Current() )
+            if ( rule != ReadRule( rule.Name ) )
                 return;
-            _preview = preview;
+            // Updating the rows can raise SelectionChanged before the first row is selected.
+            _preview = null;
             _findings.ItemsSource = preview.Findings.Select( Row ).ToArray();
             _findings.SelectedIndex = preview.Findings.IsEmpty ? - 1 : 0;
+            _preview = preview;
             ShowLocations();
             _summary.Text = preview.Findings.IsEmpty ? AutomationText.MoveNothingChosen
                 : preview.CanApply ? ControlsText.Format( AutomationText.MoveReady, preview.Findings.Sum( finding => finding.Moved.Length ), preview.Changes.Length )
@@ -108,15 +110,9 @@ public sealed class MoveElementsDialog : DialogView
         {
             _summary.Text = refused.Message;
         }
-        return;
-
-        HtmlMoveRule Current() => rule with
-        {
-            Source = _source.Text ?? "",
-            Destination = _destination.Text ?? "",
-            Position = ( ( DialogOption<HtmlMovePosition> ) _position.SelectedItem! ).Value
-        };
     }
+
+    private HtmlMoveRule ReadRule( string name ) => new( name, _source.Text ?? "", _destination.Text ?? "", ( ( DialogOption<HtmlMovePosition> ) _position.SelectedItem! ).Value );
 
     private void Invalidate()
     {
@@ -131,8 +127,10 @@ public sealed class MoveElementsDialog : DialogView
     /// </summary>
     private void ShowLocations()
     {
-        var finding = _preview is { } preview && _findings.SelectedIndex is >= 0 and var index && index < preview.Findings.Length ? preview.Findings[ index ] : null;
-        _locations.Text = finding is not null && _preview!.Changes.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } change ? ChangedLines.Of( change ) : "";
+        var change = _preview is { } preview && _findings.SelectedIndex is >= 0 and var index && index < preview.Findings.Length
+            ? preview.Changes.FirstOrDefault( candidate => candidate.Path == preview.Findings[ index ].Path )
+            : null;
+        _locations.Text = change is null ? "" : ChangedLines.Of( change );
     }
 
     private static string Row( HtmlMoveFinding finding ) => finding.Refusal == HtmlMoveRefusal.None

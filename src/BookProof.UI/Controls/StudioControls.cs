@@ -60,14 +60,9 @@ public static class StudioControls
         }
     };
 
-    /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
-    private const double DragThreshold = 8;
-
     private sealed record IconSet( IReadOnlyDictionary<string, StreamGeometry> Geometries, double Grid, double StrokeWidth );
 
     private static readonly Lazy<IconSet> Icons = new( ReadIcons );
-
-    public static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
 
     /// <summary>Selects the tab whose tag identifies it, so selection never depends on insertion order.</summary>
     public static void SelectTab( TabControl tabs, object identity )

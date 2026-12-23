@@ -4,7 +4,7 @@ using Avalonia.Input;
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>
-/// Two linked panes side by side or stacked, with a keyboard and mouse divider. It adapts minimum sizes to the space
+/// Code and Design of a document or two views of it, side by side or stacked, with a keyboard and mouse divider. It adapts minimum sizes to the space
 /// available, reports the split ratio the user sets and balances the panes on Home or double-click.
 /// </summary>
 public sealed class LinkedSplitLayout : IDisposable
@@ -19,13 +19,16 @@ public sealed class LinkedSplitLayout : IDisposable
     private readonly StyledProperty<double> _minimumProperty;
     private readonly double _minimumSize, _dividerWidth;
 
-    public Grid Grid { get; } = new()
-    {
-        Classes = { StudioClasses.Markers.LinkedSplit }
-    };
+    public Grid Grid { get; } = new();
 
-    public LinkedSplitLayout( bool stacked, double ratio, Control firstPane, Control lastPane, Action<double> ratioChanged )
+    /// <summary>
+    /// Two panes with a divider between them. The marker is the class that tells the grid of this split from another one inside it, and the caption says what the divider resizes, which is Code and Design
+    /// unless it is given.
+    /// </summary>
+    public LinkedSplitLayout( bool stacked, double ratio, Control firstPane, Control lastPane, Action<double> ratioChanged,
+        string marker = StudioClasses.Markers.LinkedSplit, string? caption = null )
     {
+        Grid.Classes.Add( marker );
         _stacked = stacked;
         _ratioChanged = ratioChanged;
         _lengthProperty = stacked ? RowDefinition.HeightProperty : ColumnDefinition.WidthProperty;
@@ -39,7 +42,7 @@ public sealed class LinkedSplitLayout : IDisposable
         _first.PropertyChanged += Remember;
         _last.PropertyChanged += Remember;
         Place( Grid, firstPane, 0 );
-        Place( Grid, Divider(), stacked ? 1 : 0, stacked ? 0 : 1 );
+        Place( Grid, Divider( caption ?? DocumentSurfacesText.ResizeCodeAndDesignPanes ), stacked ? 1 : 0, stacked ? 0 : 1 );
         Place( Grid, lastPane, stacked ? 2 : 0, stacked ? 0 : 2 );
     }
 
@@ -76,7 +79,7 @@ public sealed class LinkedSplitLayout : IDisposable
         _last.SetValue( _minimumProperty, minimum );
     }
 
-    private GridSplitter Divider()
+    private GridSplitter Divider( string caption )
     {
         var divider = new GridSplitter
         {
@@ -87,7 +90,7 @@ public sealed class LinkedSplitLayout : IDisposable
             DragIncrement = 1,
             Classes = { StudioClasses.LinkedDivider }
         };
-        AutomationProperties.SetName( divider, DocumentSurfacesText.ResizeCodeAndDesignPanes );
+        AutomationProperties.SetName( divider, caption );
         Explain( divider, _stacked ? DocumentSurfacesText.ResizeStackedPanesHelp : DocumentSurfacesText.ResizeSideBySidePanesHelp );
         divider.DoubleTapped += ( _, e ) =>
         {

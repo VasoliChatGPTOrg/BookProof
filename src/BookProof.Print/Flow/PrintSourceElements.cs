@@ -48,7 +48,7 @@ internal static class PrintSourceElements
     }
 
     private static IEnumerable<IElement> SourceChildren( IElement parent ) =>
-        parent.Children.SelectMany( child => child.SourceReference is null ? SourceChildren( child ) : [ child ] );
+        parent.Children.SelectMany( child => DesignDocument.SourceStart( child ) is null ? SourceChildren( child ) : [ child ] );
 
     private static bool IsXmlName( string id ) => id.Length > 0 && XmlConvert.IsStartNCNameChar( id[ 0 ] ) && id.All( XmlConvert.IsNCNameChar );
 }

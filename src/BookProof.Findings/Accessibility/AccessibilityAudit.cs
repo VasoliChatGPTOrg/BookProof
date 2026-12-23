@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Findings;
 
-/// <summary>The accessibility checks the audit makes; contrast is not among them because rendered colors are not computed.</summary>
+/// <summary>The accessibility checks the audit makes.</summary>
 public enum AccessibilityRule
 {
     MissingBookLanguage,
@@ -14,7 +14,8 @@ public enum AccessibilityRule
     SkippedHeadingLevel,
     DuplicateHeading,
     LinkWithoutText,
-    TableWithoutHeaders
+    TableWithoutHeaders,
+    LowContrast
 }
 
 public enum AccessibilitySeverity
@@ -39,10 +40,10 @@ public static partial class AccessibilityAudit
 
     /// <summary>
     /// The findings of the documents in reading order; heading levels continue from one document to the next. A book without a package
-    /// is a single HTML document, whose language its root element declares.
+    /// is a single HTML document, whose language its root element declares. The stylesheets, by path, state the colors of the text.
     /// </summary>
     public static ImmutableArray<AccessibilityFinding> Run( IReadOnlyList<( string Path, string Source )> documents, string? packagePath, string? bookLanguage,
-        CancellationToken ct = default )
+        IReadOnlyDictionary<string, string>? stylesheets = null, CancellationToken ct = default )
     {
         List<AccessibilityFinding> findings = [];
         if ( packagePath is not null && string.IsNullOrWhiteSpace( bookLanguage ) )
@@ -64,6 +65,8 @@ public static partial class AccessibilityAudit
                     findings.Add( finding );
                 }
             }
+
+            findings.AddRange( ContrastAudit.Run( path, source, stylesheets ?? ImmutableDictionary<string, string>.Empty, ct ) );
         }
 
         return [ .. findings ];

@@ -151,6 +151,12 @@
   <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
     <value>{0} не може да се декодира кодним распоредом који наводи; не штампа се.</value>
   </data>
+  <data name="PrintContentNotSupported" xml:space="preserve">
+    <value>{1} има садржај који штампа не може да прикаже како књига тражи: &lt;{0}&gt;, {2}×. Упоредите одштампане стране са књигом.</value>
+  </data>
+  <data name="PrintFormulaCutOff" xml:space="preserve">
+    <value>Формула у документу {0} шира је од стране, која је одсеца.</value>
+  </data>
   <data name="ThePrintLayoutClipsText" xml:space="preserve">
     <value>Текст „{0}” одсеца оквир у којем се налази.</value>
   </data>

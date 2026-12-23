@@ -7,9 +7,13 @@ using Xunit;
 namespace Vipl.BookProof.Workspaces.Automation.Tests;
 
 // #647, #430 and #470 preserve the automation entry tab, shared validation and optional EPUB tools (#598).
+// #421 ("batch operations", "Automation must preview changes") and the approved mock-up open it with the plan and its dry run.
 public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceModule(),
     new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.Automation,
-        [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] ) )
+        [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] )
+    {
+        Panes = [ "automation" ]
+    } )
 {
     private ImmutableArray<RibbonItem> SectionItems( int index, string caption )
     {

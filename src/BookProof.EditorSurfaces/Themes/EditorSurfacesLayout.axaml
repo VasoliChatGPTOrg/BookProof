@@ -74,7 +74,7 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />
   </Style>
   <!-- The second view of the book and a stack of its source keep their own direction in a right-to-left interface (#521). -->
-  <Style Selector="Window.studio ScrollViewer#StudioSecondDesignView, Window.studio StackPanel.studio-resource-stack">
+  <Style Selector="Window.studio :is(Control)#StudioSecondDesignView, Window.studio StackPanel.studio-resource-stack">
     <Setter Property="FlowDirection" Value="LeftToRight" />
   </Style>
 </Styles>

@@ -134,6 +134,9 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         } ) ) ]
         : Rules;
 
+    /// <summary>The ordered rules the preview actually ran must still match the editor and its selected-run scope.</summary>
+    protected bool MatchesPreviewRules( ImmutableArray<TRule> previewed ) => previewed.SequenceEqual( PreviewedRules );
+
     protected override bool RequiresAcceptedChanges { get; }
 
     protected override void PreviewEnded() => ShowRules( false );
@@ -306,9 +309,9 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
         {
             Enabled = _enabled.IsChecked == true
         } );
-        OnText( NameField, text => rule => WithHead( rule, Head( rule ) with
+        NameField.WhenTextChanges( () => EditHead( head => head with
         {
-            Name = text
+            Name = NameField.Text ?? ""
         } ) );
         _scope.SelectionChanged += ( _, _ ) => EditScope();
         _documents.SelectionChanged += ( _, _ ) => EditScope();
@@ -444,7 +447,7 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
     private void ShowRules( bool fill )
     {
         var problems = Problems().ToDictionary( problem => problem.RuleId, problem => problem.Message, StringComparer.Ordinal );
-        var current = Selection is not null && PreviewCurrent;
+        var current = CurrentSelection is not null;
         using ( _showing.Enter() )
         {
             ViewChoice<string>[] rows = [ .. Rules.Select( Head ).Select( ( head, index ) => new ViewChoice<string>( head.Id, RuleCaption( head, index, problems.ContainsKey( head.Id ), current ) ) ) ];

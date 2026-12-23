@@ -54,7 +54,7 @@ public sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Html
 
     private HtmlTransformPreview Preview => Selection!.Preview;
 
-    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
+    protected override bool PreviewCurrent => MatchesPreviewRules( Preview.Rules.Rules );
 
     protected override string Summary => ElementSummary( AutomationText.HtmlRulesDryRunSummary, Preview, finding => finding.Blocked );
 
