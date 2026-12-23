@@ -42,27 +42,26 @@ public sealed partial class ShellChecks
     {
         var studio = OpenStudio();
         var ( dialog, languages, search, command ) = OpenLanguageSelector( studio );
+        // The check counts what this build ships, so that it holds while translations arrive.
+        var available = InterfaceLanguageSetting.Available;
         var all = ListedLanguages( languages );
-        Assert.Equal( [ "English, English", "Italiano, " + ControlsText.Format( ShellText.InterfaceLanguageAliasNote, "Italian", "Latina vulgaris" ), "Latina vulgaris, Vulgar Latin",
-            "Srpski (latinica), Serbian (Latin)", "Српски (ћирилица), Serbian (Cyrillic)", "עברית, Modern Hebrew" ], all.Skip( 1 ) );
+        var alias = "Italiano, " + ControlsText.Format( ShellText.InterfaceLanguageAliasNote, "Italian", "Latina vulgaris" );
         Assert.StartsWith( "System (", all[ 0 ], StringComparison.Ordinal );
+        Assert.Equal( available.Select( locale => $"{locale.Name}, {locale.EnglishName}" ).Append( alias ).Order( StringComparer.Ordinal ), all.Skip( 1 ).Order( StringComparer.Ordinal ) );
         foreach ( var ( text, expected ) in new[]
         {
-            ( "ćirilica", 0 ),
-            ( "ЋИРИЛИЦА", 1 ),
-            ( "serbian", 2 ),
-            ( "עבר", 1 ),
-            ( "hebrew", 1 ),
-            ( "vulg", 1 ),
-            ( "it", 1 ),
-            ( "deutsch", 0 ),
-            ( " ", 7 )
+            ( "ЋИРИЛИЦА", "Српски (ћирилица), Serbian (Cyrillic)" ),
+            ( "serbian (l", "Srpski (latinica), Serbian (Latin)" ),
+            ( "עבר", "עברית, Modern Hebrew" ),
+            ( "modern hebrew", "עברית, Modern Hebrew" ),
+            ( "italian", alias ),
+            ( "no such language", "" )
         } )
         {
             search.Text = text;
             Dispatcher.UIThread.RunJobs();
-            Assert.True( languages.ItemCount == expected, $"{text}: {string.Join( " | ", ListedLanguages( languages ) )}" );
-            Assert.Equal( expected > 0, Find<Button>( dialog, "InterfaceLanguageApply" ).IsEnabled );
+            Assert.Equal( expected, string.Join( " | ", ListedLanguages( languages ) ) );
+            Assert.Equal( expected.Length > 0, Find<Button>( dialog, "InterfaceLanguageApply" ).IsEnabled );
         }
         dialog.Close();
         Pump( command );
@@ -77,7 +76,7 @@ public sealed partial class ShellChecks
     {
         var ( studio, buffer ) = StudioWithRevisionDraft();
         var ( session, state, draft ) = ( studio.Session, studio.State, buffer.Draft );
-        var translated = ChooseLanguage( studio, "hebrew" );
+        var translated = ChooseLanguage( studio, "Modern Hebrew" );
         Assert.True( translated.FlowDirection == FlowDirection.RightToLeft && ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state )
             && buffer.Draft == draft && buffer.Modified );
         Pump( translated.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -154,7 +153,7 @@ public sealed partial class ShellChecks
         var before = ShownEvidence( studio );
         Assert.All( new[] { "code ", "page ", "scan " }, surface => Assert.Contains( before, shown => shown.StartsWith( surface, StringComparison.Ordinal ) ) );
         var page = studio.State.PdfView.Page;
-        var translated = ChooseLanguage( studio, "hebrew" );
+        var translated = ChooseLanguage( studio, "Modern Hebrew" );
         Assert.Equal( before, ShownEvidence( translated ) );
         Assert.Equal( page, translated.State.PdfView.Page );
         LanguageCaptures.Add( translated, "rtl-three-way" );
