@@ -1,8 +1,8 @@
-using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Threading;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
+using Vipl.BookProof.BookModel.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing;

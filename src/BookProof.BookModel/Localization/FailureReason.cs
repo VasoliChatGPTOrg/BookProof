@@ -1,8 +1,8 @@
-using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Vipl.BookProof.BookModel.Localization;
 
@@ -22,7 +22,6 @@ public static class FailureReason
     /// <summary>The entries that quote .NET, the more specific ones first.</summary>
     private static readonly ImmutableArray<string> Quoted =
     [
-        nameof( BookModelErrors.XmlPosition ),
         nameof( BookModelErrors.XmlTagMismatch ),
         nameof( BookModelErrors.XmlUnclosedElements ),
         nameof( BookModelErrors.XmlUnexpectedEnd ),
@@ -52,7 +51,6 @@ public static class FailureReason
         nameof( BookModelErrors.XmlInvalidNamespace ),
         nameof( BookModelErrors.XmlInvalidVersion ),
         nameof( BookModelErrors.FileInUse ),
-        nameof( BookModelErrors.FileMissing ),
         nameof( BookModelErrors.FolderMissing ),
         nameof( BookModelErrors.AccessDenied ),
         nameof( BookModelErrors.FileExists ),
@@ -86,8 +84,7 @@ public static class FailureReason
         nameof( BookModelErrors.PatternUnknownGroupName ),
         nameof( BookModelErrors.PatternInvalidGroupName ),
         nameof( BookModelErrors.PatternUnknownGroup ),
-        nameof( BookModelErrors.PatternTimedOut ),
-        nameof( BookModelErrors.BytesNotReadable )
+        nameof( BookModelErrors.PatternTimedOut )
     ];
 
     /// <summary>The entries whose last or first argument is a message of its own: a position after an XML error, a cause after a pattern.</summary>
@@ -103,9 +100,27 @@ public static class FailureReason
     {
         if ( error is BookOperationRefusedException || error.Source?.StartsWith( OwnAssemblies, StringComparison.Ordinal ) != false )
             return error.Message;
-        if ( error is IOException && DiskFullCodes.Contains( error.HResult ) )
-            return QuotedPath( error.Message ) is { } path ? ErrorText.Format( BookModelErrors.DiskFullForPath, path ) : BookModelErrors.DiskFull;
-        return TryTranslate( error.Message, out var reason ) ? reason : ErrorText.Format( BookModelErrors.SystemReason, error.Message );
+        return error switch
+        {
+            // What an exception states in a property is taken from there; its wording is read for the rest.
+            FileNotFoundException { FileName.Length: > 0 } missing => ErrorText.Format( BookModelErrors.FileMissing, missing.FileName ),
+            IOException when DiskFullCodes.Contains( error.HResult ) =>
+                QuotedPath( error.Message ) is { } path ? ErrorText.Format( BookModelErrors.DiskFullForPath, path ) : BookModelErrors.DiskFull,
+            XmlException { LineNumber: > 0 } xml => ErrorText.Format( BookModelErrors.XmlPosition, Translated( WithoutPosition( xml ) ), xml.LineNumber, xml.LinePosition ),
+            DecoderFallbackException { BytesUnknown.Length: > 0 } bytes => ErrorText.Format( BookModelErrors.BytesNotReadable,
+                string.Concat( bytes.BytesUnknown.Select( value => $"[{value:X2}]" ) ), bytes.Index ),
+            _ => Translated( error.Message )
+        };
+    }
+
+    private static string Translated( string message ) => TryTranslate( message, out var reason ) ? reason : ErrorText.Format( BookModelErrors.SystemReason, message );
+
+    /// <summary>The message without the position that .NET adds at its end, which the exception states in its properties.</summary>
+    private static string WithoutPosition( XmlException error )
+    {
+        var place = string.Format( CultureInfo.InvariantCulture, BookModelErrors.Resources.GetString( nameof( BookModelErrors.XmlPosition ), CultureInfo.InvariantCulture )!, "",
+            error.LineNumber, error.LinePosition );
+        return error.Message.EndsWith( place, StringComparison.Ordinal ) ? error.Message[ .. ^ place.Length ] : error.Message;
     }
 
     private static bool TryTranslate( string message, [ NotNullWhen( true ) ] out string? translated )

@@ -1,6 +1,4 @@
 using System.Globalization;
-using System.IO.Compression;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using Vipl.BookProof.BookModel.Localization;
@@ -203,6 +201,32 @@ public sealed class FailureReasonTests : IDisposable
         await RecognizedAsync( Assert.Throws<DecoderFallbackException>( () => new UTF8Encoding( false, true ).GetString( [ 97, 255, 98 ] ) ), "[FF]", "1" );
         Regex slow = new( "(a+)+$", RegexOptions.None, TimeSpan.FromMilliseconds( 1 ) );
         await RecognizedAsync( Assert.Throws<RegexMatchTimeoutException>( () => slow.IsMatch( new string( 'a', 60 ) + "!" ) ) );
+    }
+
+    // A later .NET may word a reason in another way. The reader then sees it as the system states it, with the place that the
+    // exception still names, and nothing fails.
+    [ Theory ]
+    [ InlineData( "Something {0} new } happened { to '" ) ]
+    [ InlineData( "Invalid pattern without its parts" ) ]
+    [ InlineData( "" ) ]
+    public async Task InventedWordingFallsBack( string wording )
+    {
+        Exception[] errors =
+        [
+            Raised( new InvalidDataException( wording ) ), Raised( new IOException( wording ) ), Raised( new UnauthorizedAccessException( wording ) )
+        ];
+        foreach ( var error in errors )
+        {
+            Assert.Equal( "Sistem javlja (na engleskom): " + wording, await ReasonAsync( error, "sr-Latn" ) );
+        }
+        Assert.Equal( $"Sistem javlja (na engleskom): {wording} Red 7, položaj 3.", await ReasonAsync( Raised( new XmlException( wording, null, 7, 3 ) ), "sr-Latn" ) );
+        return;
+
+        static Exception Raised( Exception error )
+        {
+            error.Source = "System.Private.CoreLib";
+            return error;
+        }
     }
 
     // A reason that no entry knows stays whole behind words of the interface, and text of our own catalogs is left alone.

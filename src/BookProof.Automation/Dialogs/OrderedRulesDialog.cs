@@ -1,6 +1,6 @@
-using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Automation;
 

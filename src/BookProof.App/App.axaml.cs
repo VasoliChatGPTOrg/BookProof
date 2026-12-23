@@ -1,6 +1,6 @@
-using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.App;
 

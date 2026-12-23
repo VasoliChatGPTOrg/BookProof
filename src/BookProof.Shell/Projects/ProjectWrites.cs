@@ -1,5 +1,5 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Diagnostics;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell;

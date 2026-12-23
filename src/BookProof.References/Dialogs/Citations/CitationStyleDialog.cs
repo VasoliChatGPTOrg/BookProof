@@ -1,7 +1,7 @@
-using Vipl.BookProof.BookModel.Localization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.References;
 

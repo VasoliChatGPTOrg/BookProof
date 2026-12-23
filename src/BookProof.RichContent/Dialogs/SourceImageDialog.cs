@@ -1,6 +1,6 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using Avalonia.Platform.Storage;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.RichContent;
 

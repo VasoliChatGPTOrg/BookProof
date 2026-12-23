@@ -1,10 +1,10 @@
-using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.PdfEvidence;
 

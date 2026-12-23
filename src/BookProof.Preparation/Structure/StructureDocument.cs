@@ -1,8 +1,8 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using System.Text;
 using System.Xml;
 using System.Xml.XPath;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.Preparation;
 
