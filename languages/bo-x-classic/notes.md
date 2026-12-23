@@ -152,3 +152,30 @@
 | རྟོག་དཔག | heuristic | "conjecture" |
 | བརྗོད་དོན་གྱི་མཚམས | thematic break | "boundary of the subject" |
 | མིང་གནས, སྔོན་འཇུག | namespace, prefix | "place of names"; the grammarians' word for a prefixed letter |
+| འགྲོ་སྟོན་ཡིག་ཚགས | navigation document | "document that shows the way to go" |
+| མཇུག་སྣེ | file name extension | "end of the tail" |
+| བཀྲམས་ཐོ | gallery | "list spread out" |
+| རྐང་ཅན, རྐང་མེད, ཞེང་མཉམ | serif, sans-serif, monospace | "with feet", "without feet", "equal in width" |
+| ལྟེབ, བསྐུམ | wrap a line, fold code | "fold over", "draw in" |
+| མདུན་ངོས | interface | "front side" that the program turns to the reader |
+| རྩིས་འཁོར, ཡོ་བྱད | computer, device | "calculating wheel", like དཔར་འཁོར; the old word for an implement |
+| ལས་ཐུན | session | "watch of work", from ཐུན, a session of meditation |
+| བྱི་དོར | cleanup, Clean HTML | the old word for sweeping and cleaning |
+| ཁ་སྐོང (ཁ་བསྐང) | completion of code | "supplement", what fills up a gap in a text |
+| ལྟེབ་པ, ལྟེབ་ཁྱོན | folding, fold region | "to fold", "folded extent"; collapse བསྡུ, expand དགྲམ |
+| གུག་རྟགས | bracket | "bent sign" |
+| ཤུལ་འཛིན | inherit | "to take over an estate" |
+| བསྒྲུབས་ཟིན་པའི | committed | "already accomplished", against མ་བསྒྲུབས་པའི |
+| ངོས་ལེན་པའི | supported | "acknowledged" by the program |
+| སྐྱོན་བརྟག | diagnostics, lint | "examining faults" |
+| ཚད་སྒྲིག | calibration | "adjusting the measure" |
+| ཆོག་མཆན | licence | "note of permission" |
+| གསང་ཡིག, གསང་ཡིག་མཛོད | credential, credential storage | "secret writing" and its treasury |
+| སྦྲེལ, འབྲེལ་བ་གཅད | connect, disconnect | "tie", "cut the connection" |
+| ལས་རིམ་གྱི་རྣམ་པ་འདི | this edition of the program | "this form"; དཔར་མ is only the edition of a book |
+| རང་སོར་གནས, རང་སོར་བཞག | retained | "stays in its own place"; སོར་གནས alone is Default |
+| དཔེ་ཚེམས | binding | "sewing of the book" |
+| ཚོད་དཔག | heuristics | "estimating" |
+| ལམ་སྟོན | navigation (EPUB) | "showing the way" |
+| འབྲེལ་ཡིག, བསྡུས་རྟགས, ཚེག་ཤད | ligature, apostrophe, punctuation | "joined letter", "sign of contraction", the two Tibetan marks for all |
+| སྐབས་དཔེ | snapshot | "copy of the moment" |

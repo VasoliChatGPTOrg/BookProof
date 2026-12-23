@@ -296,3 +296,6 @@ Underline	འོག་ཐིག
 ! Refused, stored, imported, exported	ཁས་མ་བླངས་སོ།, བཞག་གོ།, ནང་དུ་དྲངས་སོ།, ཕྱིར་བསྐྱལ་ལོ།
 ! Content document, body, inline	ནང་དོན་གྱི་ཡིག་ཚགས, ལུས, ཕྲེང་ནང་གི
 ! After ལ and ར the imperative takes ཞིག	སྐུལ་ཞིག, སྦྱོར་ཞིག, སྣོན་ཞིག, སྒྱུར་ཞིག; after ན too: ནོན་ཞིག; after ད: དྲུད་ཅིག, སྡོམས་ཤིག
+! Navigation document, extension, code/line wrapping, gallery	འགྲོ་སྟོན་ཡིག་ཚགས, མཇུག་སྣེ, ཕྲེང་ལྟེབ, བཀྲམས་ཐོ
+! Serif, sans-serif, monospace	རྐང་ཅན, རྐང་མེད, ཞེང་མཉམ
+! Package, container (EPUB)	ཐུམ, སྣོད

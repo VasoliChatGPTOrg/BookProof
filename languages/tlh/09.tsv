@@ -150,19 +150,19 @@
 2550	tlhop
 2551	tenwal Hutlh nav paq.
 2552	nav beQDaq ghItlhmeH Daq chImmoH ghItlhmeH jan HeHmey; Daq tu'be'lu'choH.
-2553	nav beQvamDaq tenwalmeyvaD yapbe' Daq: 'oH lo' ghItlhmeH jan HeHmey, vIHmoHmeH mI'mey, pe'meH Deghmey je. nav beQ tIn law' pagh HeHmey mach law' tIwIv.
+2553	nav beQvamDaq tenwalmeyvaD yapbe' Daq: 'oH lo' ghItlhmeH jan HeHmey, vIHmoHmeH mI'mey, pe'meH Deghmey je. nav beQ tInqu' pagh HeHmey machqu' yIwIv.
 2554	mu'meyvaD Daq choqbe' HeHmey.
 2555	nav beQ ghItlhmeH jan HeHDaq tenwalmey HeH pe'lu'bogh je vIHmoH ghItlhmeH jan mI'mey: {0} × {1} mm poQ tenwalmey, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. mI'mey pagh ghItlhmeH jan HeHmey tImachmoH, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
 2556	tenwal {0} / {1}
 2557	nav beQ ghItlhmeH Daq veH juS tenwal HeH pe'lu'bogh je.
-2558	juvmeH mI'chaj lo'taHvIS tenwalmeyvam qenglaHbe' nav beQ: wa' Dop tenwalmey HeH pe'lu'bogh je poQlu' {0} × {1} mm, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. nav beQ tIn law', tenwal puS law', ghItlhmeH jan HeHmey mach law', HeH pe'lu'bogh mach law' ghap yIwIv, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
+2558	juvmeH mI'chaj lo'taHvIS tenwalmeyvam qenglaHbe' nav beQ: wa' Dop tenwalmey HeH pe'lu'bogh je poQlu' {0} × {1} mm, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. nav beQ tInqu', tenwalmey puS, ghItlhmeH jan HeHmey machqu', HeH pe'lu'bogh 'ej machqu'bogh ghap yIwIv, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
 2559	nav paq mIllogh ghuHmoHlI'…
 2560	{0} %
 2561	nav Dopmey 'anglaHbe' BookProof: wa' Dop tenwalmey HeH pe'lu'bogh je poQlu' {0} × {1} mm, 'ach {2} × {3} mm ghItlhlaH nav beQ.
 2562	nav beQ {0} / {1}, {2}
-2563	{0} tenwal ghajbogh nav ghom chenmoHlaHbe' nav beQmey naQ; loS tenwal ghaj Hoch nav beQ. loS boqHa''egh mI' yIwIv.
+2563	{0} tenwal ghajbogh nav ghom chenmoHlaHbe' nav beQmey naQ; loS tenwal ghaj Hoch nav beQ. 4, 8, 12, 16 joq rurbogh mI' yIwIv.
 2564	tenwal juvmeH mI' ghajbogh nav lo'lu'chugh, HeH ghItlhlaHbe'bogh ghItlhmeH janDaq paw mu'mey. HeHmey tIn pagh nav beQ tIn yIwIv.
-2565	tenwal veH juS mu'mey Daq: vIHmoH tenwal mI' romHa' romqa' ghap vIHmoHmeH mI'.
+2565	tenwal veH juSmoH nIH poS je tenwal vIHmoHmeH mI'; HurDaq mu'mey tu'lu'.
 2566	nav paq tenwalmey
 2567	mIllogh naQbe' · paq naQ ghuHmoHlI'…
 2568	{0}, ghItlhbe'lu'
@@ -178,7 +178,7 @@
 2578	mu'mey lurgh
 2579	mIllogh Delbogh mu'mey Dachbogh mIllogh De'vo' yIlan
 2580	Dub vIHmoHmeH mI' SaS
-2581	Dub lughmoHmeH mI': waHmeH nav beQ yIghItlh, tlhop Dub je chuq yIjuv, 'ej lurgh Dopvo' mI'vetlh yIghItlh. nIHDaq bIngDaq je Dub vIHmoH mI' tIn law'bogh pagh tIn puS.
+2581	Dub lughmoHmeH mI': waHmeH nav beQ yIghItlh, tlhop Dub je chuq yIjuv, 'ej lurgh Dopvo' mI'vetlh yIghItlh. nIHDaq bIngDaq je Dub vIHmoH + mI'mey.
 2582	Dub vIHmoHmeH mI' chong
 2583	baghmeH HeH
 2584	mu'tlhegh ghom joj tlhegh chIm yIlan
@@ -203,12 +203,12 @@
 2603	paq chutmey tIghmey je tlhegh chuqmey ravDaq SalmoHlu'pu'bogh: {0}; choHbe'lu' paqDaq
 2604	nav paqDaq: Hoch mu'tlhegh ghom Dung bIng je Daq chIm
 2605	nav paqvo' tIgh Doch De' teqlu'bogh: {0}; choHbe'lu' paqDaq
-2606	Qaptaj {0}, vaj nav paqDaq lo'be'lu'
+2606	QaptaHvIS {0}, nav paqDaq lo'be'lu'
 2607	velqa'mey
 2608	paq tlhop SaS chong je yIpol
 2609	mu'mey DaqDaq tamwI' mIllogh lan 'ej SaSDaj chongDaj je pol; mevlu'chugh, Daq teb mIllogh. paq tlhop motlh ghItlhlu'DI' paq tIgh lo'lu'.
 2610	paq tlhop tamwI' mIllogh
-2611	De'wI'vamDaq PNG, JPEG, GIF, WebP ta ghap; nav paqDaq neH lo'lu': HeDaj pol DuH ghom, 'ach jInmolDaq EPUB paqDaq joq mIllogh lanbe'lu'. paq tlhop motlh choH “paq tlhop”; maqmeH vummeH pa'Daq 'oH tu'lu'.
+2611	De'wI'vamDaq PNG, JPEG, GIF, WebP ta ghap; nav paqDaq neH lo'lu': HeDaj pol DuH ghom, 'ach jInmolDaq EPUB paqDaq joq mIllogh lanbe'lu'. paq tlhop motlh choH “paq tlhop”; maqmeH vummeH pa'Daq tu'lu'.
 2612	paq tlhop
 2613	nav vIHmoHmeH mI'
 2614	pe'meH Deghmey, ghommeH Deghmey je
@@ -247,7 +247,7 @@
 2647	bIng QInHommey
 2648	QInHom 'ay' pong
 2649	tlhop vIHmoHmeH mI' SaS
-2650	ghItlhmeH jan lughmoHmeH mI': ghItlhlu'taHvIS Hoch nav beQ tlhop vIHmoH, Daq muj lo'mo' jan. nIHDaq bIngDaq je vIHmoH mI' tIn law'bogh pagh tIn puS.
+2650	ghItlhmeH jan lughmoHmeH mI': ghItlhlu'taHvIS Hoch nav beQ tlhop vIHmoH, Daq muj lo'mo' jan. nIHDaq bIngDaq je vIHmoH + mI'mey.
 2651	tlhop vIHmoHmeH mI' chong
 2652	paq tlhop 'ay' Roman mI'mey
 2653	mIr tenwalmey

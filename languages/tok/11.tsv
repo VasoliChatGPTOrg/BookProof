@@ -1,0 +1,300 @@
+3001	poki pali li jo e ijo sama tu: {0}
+3002	poki pali li jo e nasin poki pi nasin ala: {0}
+3003	poki pali open li suli mute. ona li suli tawa suli ken.
+3004	lipu lawa pi poki pali li jo e poki sitelen sama tu: {0}
+3005	lipu lawa pi poki pali li ken ala anu li pakala lon {0}. poki pali li open ala, li ante ala.
+3006	ma sama pi lipu lili lon poki pali li jo ala. poki pali li open ala, li ante ala.
+3007	lon pi lukin pona li weka anu li pakala lon poki pali (Options, Profile, Mapping, Reviewed). poki pali li open ala, li ante ala.
+3008	poki nasin pi alasa pakala li pakala lon poki pali: {0} poki pali li open ala, li ante ala.
+3009	nanpa ante pi poki pali li weka anu li pakala. ilo “BookProof” li ken open e poki pali pi nanpa ante 1, pi nanpa ante 2.
+3010	poki pali pi nanpa ante {0} li ken ala. ilo “BookProof” ni li ken open e nanpa ante 1 e nanpa ante 2. o open e ona kepeken ilo “BookProof” pi nanpa ante pona. lipu ilo en tomo pali ni li ante ala.
+3011	toki ilo li ante lon monsi pi lukin lili. o open e lukin lili sin. pini la o kepeken ante.
+3012	lipu mama li lukin taso.
+3013	lipu lawa pi poki pali o ijo “JSON”.
+3014	ilo li kepeken toki pali la lipu pona li ante. o pali sin kepeken lipu suli pi tenpo ni.
+3015	lipu pona o lipu “EPUB”.
+3016	tenpo pini li lon sin la tenpo pali li ante. pali sina pi tenpo ni li awen.
+3017	nasin ni pi kulupu supa li ken ala. nasin open pona pi supa ilo li lon sin. o awen e lipu sama ken.
+3018	nasin leko awen pi tomo pali li ken ala. nasin open pona li lon sin tawa ona.
+3019	nanpa ante pi nasin pi tomo pali li ken ala. lukin open li lon sin.
+3020	nasin ale pi tomo pali li ken ala lon sin. o awen e lipu sama ken kepeken nimi ante. poki pali mama o ante ala.
+3021	open e pona ilo tawa nimi sitelen
+3022	pona kin lon sinpin pi sitelen lili
+3023	o sitelen e lawa wan lon linja wan: nasin toki, nimi mama, ijo esun. nena “Tab” li lon insa ona.
+3024	nasin ni li tawa poki pali ni, li tawa linja esun ona.
+3025	awen e suli pi sitelen lili lon nimi sama
+3026	sona pakala “OCR” insa
+3027	ilo pi nasin pi toki wan li lon ala tawa {0}.
+3028	o lukin e ken pona ale lon poka toki ona. pini la o ante e nimi pi sona ala.
+3029	nimi pi sitelen mute li lon ala.
+3030	pakala ken “OCR” li lon ala ma ni.
+3031	lukin ala pi pona toki li lon ala: awen ala, tenpo ni ala.
+3032	{0} · {1} · {2} · {3}
+3033	o lukin e pakala ken “OCR” ni lon toki ilo ona.
+3034	sina wile alasa e pakala “OCR” la o open e ilo “OCR” lon ken pi pona toki.
+3035	ken la linja sin tan “OCR”
+3036	ken la sitelen powe tan sitelen mute
+3037	ken la toki sama tu
+3038	alasa lon pali pi pona toki
+3039	ma alasa open
+3040	nasin toki wile la lipu nimi ni li jo e nimi ni lon tenpo pini.
+3041	ijo tawa pana weka: {0}.
+3042	lipu nimi ni li jo ala e ijo tawa pana weka.
+3043	sama tu lon lipu ilo: {0}. ijo lon: {1}. ijo sin: {2}.
+3044	nasin toki {0} · {1} · ijo {2}
+3045	ijo sin
+3046	weka e ijo
+3047	ma pi lipu nimi
+3048	nimi
+3049	awen e ijo
+3050	o wile e lukin ala tawa alasa pi toki ilo ona anu weka ona.
+3051	{0} · ijo pi poki pali: {1} · ijo sina: {2}
+3052	o wile e nimi pi nasin toki tawa pona toki tan ilo lon poki pali ni.
+3053	sitelen wan lukin
+3054	ilo “OCR”
+3055	ilo pi sitelen nimi anu ilo pi nasin pi toki wan li lon ala la alasa ona li kama ala.
+3056	lipu nimi pi ilo ni li lukin taso.
+3057	pini
+3058	{0} · {1}\n{2} → {3}
+3059	nasin toki ale
+3060	o wile e lawa alasa tawa nasin toki ale anu tawa nasin toki wan lon poki pali ni.
+3061	pakala ken: {0}.
+3062	ilo li alasa lon ma wile
+3063	wile ni li awen lon poki pali.
+3064	weka e lukin ala ale
+3065	weka e lukin ala wile
+3066	ken la toki sama mute ({0})
+3067	weka e ijo alasa
+3068	{0} · ma nanpa wan {1} · ma sama {2}
+3069	tawa nanpa wan
+3070	tawa toki sama
+3071	toki sama li awen ala
+3072	ken pi pona ilo
+3073	linja esun pi pona ilo
+3074	alasa
+3075	pona e sitelen wan lon ma ni
+3076	nasin pi toki wan
+3077	lawa e lipu nimi
+3078	lawa e linja pi lukin ala
+3079	lawa e nasin toki
+3080	sitelen mute
+3081	alasa “OCR”
+3082	pakala “OCR”
+3083	lipu nimi sina
+3084	lipu nimi pi poki pali
+3085	ken pi pona toki
+3086	lawa pi pona toki
+3087	toki sama
+3088	esun e ijo alasa sama ale
+3089	sitelen nimi
+3090	{0} · sitelen {1} · ken pona {2} · ma lon toki ilo {3}
+3091	ijo esun pi sona pona li lon ala
+3092	lipu nimi pi nasin toki {0} li lon ala. o pana e lipu ilo .bookproofdict pi nasin toki ni lon {1}.
+3093	lipu nimi
+3094	pona sitelen
+3095	alasa lili e ijo alasa
+3096	ni li lukin e ijo alasa ni taso: toki ona, anu tan ona, anu lipu ilo ona, anu ken pona ona li jo e toki ni. “monsi” en “kama” li kepeken linja lili ni.
+3097	ijo alasa ni li jo ala e ijo esun tan ilo.
+3098	{0} ({1})
+3099	{0} · sitelen lili nanpa {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · nasin toki {2}\n{3}\nken pona: {4}
+3103	linja nanpa {0}, palisa nanpa {1}
+3104	{0} · pona toki pi lipu wan kepeken lipu nimi kepeken lawa; lipu ante li wile ala lon.
+3105	o pali e “alasa” tawa ike toki pi lipu pona ni.
+3106	ken
+3107	lukin ala
+3108	ken pona
+3109	o wile e ijo esun tawa ijo alasa wile, tawa ijo alasa sama.
+3110	sina wile ala e ken pona pi pona toki
+3111	supa ilo pi ike toki
+3112	pini ala
+3113	lipu nimi sina li ante. o open sin e ona. pini la o awen e ante.
+3114	ike
+3115	esun pi pona toki li kepeken pini: {0}.
+3116	ken e ken pona ale pi linja ni
+3117	esun e ken pona pi pona toki
+3118	toki poka pi toki ilo
+3119	toki wile
+3120	linja esun tan kama jo o nasin nanpa “UTF-8”.
+3121	sina wile ala wile weka e lukin ala ale pi linja ni?
+3122	sina wile ala wile weka e lukin ala ni? {0}
+3123	ilo li alasa ala e ma pi tenpo ni tawa lukin ala ni.
+3124	pana weka e lipu nimi tawa {0} li pini.
+3125	ijo pi lipu nimi li kama: {0}.
+3126	nimi li lon lipu nimi.
+3127	ijo alasa weka li ken kama sin lon alasa kama.
+3128	{0} · {1} · {2} · {3}
+3129	tenpo pali ni · {0} · {1} lon {2}
+3130	pona e nimi sitelen
+3131	o wile e lipu ilo pi pini .bookproofdict.
+3132	jan pali en pali li ken ike lon poka lon “{0}”. ken pona: “{1}”.
+3133	o wile e lipu nimi ken tan ilo “BookProof”.
+3134	o wile e ma tawa lipu nimi. ma ni li ken ala poki pali, li ken ala lipu open ona.
+3135	lipu nimi li jo ala anu li suli tawa suli ken.
+3136	{0} → {1}
+3137	o wile e nimi wan pi nasin toki wan.
+3138	“{0}” li lon ala lipu nimi pi ilo ni.
+3139	ma ala tu
+3140	{0}: “{1}” → “{2}”
+3141	ma ala awen li weka lon sinpin pi sitelen lili
+3142	ma ala lon sinpin pi sitelen lili
+3143	ijo alasa ala li sama alasa lili ni.
+3144	tenpo pali ni la ilo li lukin ala e ni.
+3145	sina wile ala wile lukin ala e ijo alasa sama pi “{0}” lon {1} lon insa pi {2}?
+3146	lawa pi lukin ala li awen lon poki pali ni.
+3147	alasa awen pi toki ilo ante
+3148	weka e kipisi toki ni tan alasa
+3149	poki pali ni la kipisi toki ni li weka tan pona toki.
+3150	kipisi toki ni li kepeken pona toki mama.
+3151	pona toki mama o lon sin
+3152	weka e ijo wile tan pona toki
+3153	toki pali li pakala. tan ni la alasa awen li lape.
+3154	ilo li awen tawa toki pona tan lipu pona.
+3155	ijo alasa ni li ken anu li lukin ala lon tenpo pini.
+3156	lipu mama en lipu “PDF” li lukin taso. o tawa ijo alasa lon lipu pona tawa pona ona anu lukin ala ona.
+3157	lukin ala e ale
+3158	lukin ala e wan
+3159	o wile e ijo alasa pi pona toki.
+3160	alasa awen
+3161	ike monsi
+3162	ike kama
+3163	alasa pi pona sitelen
+3164	tawa lon ike toki
+3165	linja kipisi
+3166	sinpin lipu
+3167	jan sitelen
+3168	toki pali
+3169	nimi nanpa
+3170	lipu pona
+3171	nimi lipu
+3172	toki pali pakala: {0}; o pona e ona anu o weka e ona
+3173	lon linja pi lipu tawa
+3174	weka
+3175	ante ale li kepeken pini
+3176	toki pali ante: {0}; pana weka li kepeken ona
+3177	kama li toki e lipu pona awen, li toki ala e toki pali ante: {0}
+3178	pakala ni li pini e pana weka: {0}
+3179	tan tenpo ni, pakala ala, ken pakala ala
+3180	pakala: {0}; poki nasin li ken e pana weka
+3181	pakala: {0}
+3182	pali ala lon tenpo ni
+3183	tan tenpo pini; o pali sin
+3184	tan tenpo ni, ken pakala: {0}
+3185	o lukin
+3186	pini pi pana weka
+3187	pona
+3188	pana weka li ken. o lukin e ijo ni: {0}.
+3189	pana weka li ken ala. ijo ni li pini e ona: {0}.
+3190	alasa tawa pana lipu
+3191	ken pi pana lipu
+3192	ni li toki e jo pi lipu pona e wile pi pana weka ona. ijo pini li pini e pana weka “EPUB”. pana tawa jan ale li kama ala la o lukin e ijo ante. ijo ala li ante lon ni.
+3193	lipu li pona tawa pana weka.
+3194	{0} · {1}: {2}
+3195	pona e ijo wile
+3196	supa ilo pi pana lipu
+3197	{0} · {1} · kipisi suli {2}. ni li tan lipu pona awen; toki pali {3} li awen. {4}
+3198	ken pi pana lipu: {0}
+3199	pana lipu
+3200	pana tawa jan ale
+3201	alasa pakala pi lipu walo
+3202	EPUBCheck
+3203	lipu walo / PDF
+3204	pana weka
+3205	kule
+3206	laso sewi
+3207	laso kasi
+3208	loje walo
+3209	jelo
+3210	toki pi toki sina: “{0}”
+3211	toki lili
+3212	nimi pi ma awen
+3213	pini e supa pi ilo ala
+3214	ilo lukin
+3215	tawa lipu lili mama
+3216	o pana e kule sama #RRGGBB, e suli tan {0} tawa {1}.
+3217	ilo li ken ala awen e kule e suli.
+3218	telo sitelen pi jelo loje
+3219	telo sitelen laso sewi
+3220	kule sama #RRGGBB
+3221	telo sitelen laso kasi
+3222	telo sitelen loje
+3223	ilo
+3224	telo sitelen ({0})
+3225	palisa kule
+3226	sitelen
+3227	telo sitelen lon “{0}” li open.
+3228	palisa telo
+3229	palisa kiwen
+3230	telo sitelen lon “{0}” li weka. “pali monsi” li lon sin e ona.
+3231	toki lon anpa pi telo sitelen
+3232	nasin pi palisa telo, pi palisa kule
+3233	suli linja
+3234	nimi sin tawa ma awen
+3235	ma awen li awen lon ma ona lon {0}. nimi li jo ala la toki pi ma awen li kama nimi.
+3236	pana sin e toki lili
+3237	telo sitelen
+3238	nimi pi lipu lili
+3239	lipu lili mama
+3240	lipu suli li jo ala e linja pi lipu lili. lipu lili li tan open pi lipu lili.
+3241	lipu lili li tan linja pi lipu lili lon lipu suli.
+3242	ijo {0} pi linja pi lipu lili li tawa ma ala, li lon ala linja ni.
+3243	alasa lili e ma awen
+3244	ma awen
+3245	toki sina li lon “{0}”; lipu suli li ante ala.
+3246	toki pi toki sina li lon ma mute. ma poka li ma wile.
+3247	toki sina lon “{0}” li sin.
+3248	alasa e toki sina
+3249	toki sina lon “{0}” li open.
+3250	toki sina lon “{0}” li weka.
+3251	toki “{0}” pi toki sina li lon ala {1}.
+3252	ma awen sin: {0}
+3253	ma sama mute
+3254	ma mute lon {1} li sama “{0}”. ma poka li ma wile. ma awen li ante ala.
+3255	{0}, tan {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	toki li weka
+3259	tawa
+3260	ma awen li weka: {0}
+3261	nimi sin pi ma awen: {0}
+3262	toki pi ma awen “{0}” li lon ala {1}.
+3263	{0}%
+3264	tawa lukin: {0}% pi lipu suli · {1}
+3265	tawa lukin: o open e lipu pi nasin lukin
+3266	pana sin e ma awen
+3267	toki sina
+3268	ante e toki sina
+3269	tawa toki sina
+3270	tawa ma awen
+3271	weka e toki sina
+3272	weka e ma awen
+3273	lukin e toki sina
+3274	tomo pali li lon sin lon lukin.
+3275	supa pi ilo ala: o tawa e luka ilo tawa sewi tawa lukin pi linja ilo. nena “Escape” li lon sin e tomo pali.
+3276	toki lili lon ma selo tu
+3277	toki lili lon ma selo pi poka pilin
+3278	ma ala tawa toki lili
+3279	toki lili lon ma selo pi poka wawa
+3280	ma selo pi toki lili
+3281	suli pi ma selo pi toki lili
+3282	palisa
+3283	palisa tan ilo
+3284	palisa {0}
+3285	palisa wan
+3286	kipisi e palisa lon lipu lili mama
+3287	o wile e palisa mute anu palisa tan ilo.
+3288	monsi lon linja kipisi
+3289	sinpin lon linja kipisi
+3290	weka e linja pi telo sitelen
+3291	sitelen kepeken palisa kule
+3292	sitelen kepeken palisa telo
+3293	sitelen kepeken palisa kiwen
+3294	lipu lili mama kama
+3295	lipu lili mama monsi
+3296	open pi lipu suli
+3297	pini pi lipu suli
+3298	kipisi suli kama
+3299	nimi suli kama
+3300	supa kama

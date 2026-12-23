@@ -138,3 +138,28 @@ the books at hand. Words marked (?) should be looked up first by a reviewer.
 | English language | DIvI' Hol | language of the Federation, the canon name |
 
 Names of languages without a canon word stay in their own form: *srpski Hol*; its scripts are *ćirilica* and *latinica*.
+
+## More words, from blocks 01 to 05
+
+| English | Klingon | Parts |
+| --- | --- | --- |
+| Wrap / unwrap | vel / velHa' | cover / uncover |
+| Override | jey | defeat |
+| Inherited | SoSvo' Suqlu'pu' | acquired from the mother, the parent element |
+| Root element | Doch'a' | the main thing |
+| Scope | yoS | district |
+| Confidence | DIch | certainty |
+| Heuristic | loymeH chut | rule for guessing |
+| Dependency / capability / module | wuv (verb) / laH / bobcho' | depend on / ability / module |
+| Pin / unpin | ngaDmoH / ngaDHa'moH | make stable / unstable |
+| Float, undock / redock | tlhabmoH / cheghmoH | set free / return |
+| Source overview (line map) | Hal pu'jIn | map of the source |
+| Serif / sans-serif | qamHom ghaj / qamHom Hutlh | has / lacks little feet |
+| Monospace | ngutlh chuq rap | letters with the same distance |
+| Ruler | juvwI' | measurer |
+| Eraser | teqwI' | remover |
+| Book design | paq HaSta | appearance of the book |
+| Style library | tIgh tetlh | list of styles, the same word as style sheet and gallery |
+| Em dash / en dash | tlheghHom tIq / tlheghHom ngaj | long / short small line |
+| Nonbreaking space | ngutlh chIm rarbogh | empty character that connects |
+| Unused / selected | lo'be'lu'bogh / wIvlu'pu'bogh | |

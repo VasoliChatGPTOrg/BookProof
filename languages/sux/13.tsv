@@ -15,15 +15,15 @@
 3615	{0} dul-la-am₃; niĝ₂-sa₂ igi du₈-de₃ ab-tur-bi dalla e₃-ab.
 3616	{0}-a ki-bi-a im-šu gub-ba i₃-ĝal₂; igi-bi-še₃ gen₆-na-ab ḫe₂-a šub-ba-ab ḫe₂-a.
 3617	{0} {1}-a dalla ib₂-e₃-de₃.
-3618	dub-ĝar-ra kab₂-du₁₁-ga u₄-da-ke₄ me-dim₂ span u₃ me-te ID mu-pad₃-da-a ib₂-kiĝ₂-kiĝ₂-a šu nu-ub-te-ĝe₂₆.
-3619	dub-ĝar-ra kab₂-du₁₁-ga u₄-da-ke₄ zag-šu₄ inim-daḫ šu nu-ub-te-ĝe₂₆; mu-pad₃-da ĝarza inim-daḫ-ka-ke₄ ib₂-kiĝ₂-kiĝ₂: me-dim₂ a, aside, p, span u₃ me-te id, href, epub:type, role, xmlns:epub.
+3618	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e me-dim₂ span u₃ me-te ID mu-pad₃-da-a ib₂-kiĝ₂-kiĝ₂-a šu nu-ub-ba-e.
+3619	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e zag-šu₄ inim-daḫ šu nu-ub-ba-e; mu-pad₃-da ĝarza inim-daḫ-ka-ke₄ ib₂-kiĝ₂-kiĝ₂: me-dim₂ a, aside, p, span u₃ me-te id, href, epub:type, role, xmlns:epub.
 3620	eš₂-gar₃-ra mu-šid ama-inim-ma dim₂-ma {0}-a i₃-ĝal₂, eš₂-gar₃-e dili-bi ib₂-tuku. kur₂-ra dim₂-me-de₃ igi-bi-še₃ šu tag-ga-ab ḫe₂-a zi-ga-ab ḫe₂-a.
 3621	dub-bi-a mu-šid ama-inim-ma dim₂-ma i₃-ĝal₂, eš₂-gar₃-e dili-bi ib₂-tuku. kur₂-ra dim₂-me-de₃ igi-bi-še₃ šu tag-ga-ab ḫe₂-a zi-ga-ab ḫe₂-a.
 3622	mu-šid ama-inim-ma dal-ba-na lagab-ba-ka ḫe₂-a zag sa-ĝar-ra-ka ḫe₂-a ĝa₂-ĝa₂-dam; šag₄ saĝ-sar, mu-šid, us₂-dal, me-dim₂ mu-sar-ra-ka nu-ub-da-ĝa₂-ĝa₂.
 3623	eš₂-gar₃-ra mu-pad₃-da pad₃-da u₃ inim-sar suḫ₅-ḫa nu-ĝal₂. mu-pad₃-da keše₂-da-ab ḫe₂-a, niĝ₂-ĝar-ra mu-šid ama-inim-ma-ka inim-sar dab₅-ba-ab ḫe₂-a.
 3624	ĝarza-e inim-sar mu-pad₃-da du₃-a-bi sug₄-ga ib₂-sar-re, mu-bi-še₃ mu-šid ama-inim-ma la-ba-ĝar. niĝ₂-zu inim-sar-ra til-la-ab ḫe₂-a ĝarza kur₂ suḫ₅-ḫa-ab ḫe₂-a.
 3625	sar-ra na-ab-dab₅-be₂; gi-dub-ba ki mu-šid ama-inim-ma-ka ĝar-ra-ab.
-3626	dub-bi XHTML saĝ-mu namespace-ta sar-ra-am₃; mu-šid ama-inim-ma dub namespace XHTML saĝ-ĝar-ra tuku-a dili-bi ĝa₂-ĝa₂-dam.
+3626	dub-bi XHTML saĝ-mu mu-ki-ta sar-ra-am₃; mu-šid ama-inim-ma dub mu-ki XHTML saĝ-ĝar-ra tuku-a dili-bi ĝa₂-ĝa₂-dam.
 3627	eš₂-gar₃-ra dub us₂-šid-da šu tag-ge-dam nu-ĝal₂, mu-šid ama-inim-ma ki nu-tuku.
 3628	ĝarza mu-pad₃-da “{0}”-e mu-šid ama-inim-ma nu-tuku. ĝarza mu-šid ama-inim-ma tuku-a suḫ₅-ḫa-ab.
 3629	mu-pad₃-da daḫ-ḫe-de₃ gi-dub-ba sar-ra sa-ĝar-ra-ka ḫe₂-a lagab sar-ra kur₂-ra-ka ḫe₂-a ĝar-ra-ab, bar zag-šu₄ u₃ dur-ra-ka.
@@ -49,12 +49,12 @@
 3649	niĝ₂-pad₃-da mu-pad₃-da kur₂-ra mu-šid-da nu-ĝal₂-la: {0}.
 3650	niĝ₂-zu ama-inim-ma CSL JSON zid nu-un-ga-am₃ ḫe₂-a, niĝ₂-dili ID nu-tuku ḫe₂-a.
 3651	niĝ₂-zu ama-inim-ma byte {0}-ta diri.
-3652	dub-eme mu-pad₃-da im-sar CSL locale dim₂-ma-bi zid nu-am₃.
+3652	dub-eme mu-pad₃-da im-sar CSL locale dim₂-ma-bi zid in-nu.
 3653	dub-eme mu-pad₃-da gu₂-sum {0}-ta diri.
 3654	ĝarza mu-pad₃-da-ke₄ mu-pad₃-da dili-še₃ ĝiri₃-gub {0}-ta diri ib₂-kiĝ₂-kiĝ₂.
 3655	ĝarza mu-pad₃-da-bi ĝarza kur₂-ra ib₂-us₂. ĝarza ama-bi ({0}) ĝar-ra-ab, bi₂-suḫ₅-ḫa-ab.
 3656	ĝarza mu-pad₃-da-ke₄ macro ni₂-bi-a ib₂-pad₃-de₃ ḫe₂-a, kun₅ {0}-ta diri ib₂-buru₃ ḫe₂-a.
-3657	ĝarza mu-pad₃-da CSL 1.0 dim₂-ma-bi zid nu-am₃.
+3657	ĝarza mu-pad₃-da CSL 1.0 dim₂-ma-bi zid in-nu.
 3658	ĝarza mu-pad₃-da gu₂-sum {0}-ta diri.
 3659	ĝarza mu-pad₃-da-ke₄ macro “{0}” ib₂-pad₃-de₃, macro-bi šag₄-ba nu-ĝal₂.
 3660	a-ra₂ CSL “{0}” šu nu-ti-a; ĝarza CSL 1.0 suḫ₅-ḫa-ab.
@@ -84,7 +84,7 @@
 3684	OCR-e im-gid₂-da sar-ra nu-tuku {0} ba-šid; nu-ub-da-šid-e: {1}.
 3685	Tesseract OCR la-ba-ĝar, mu-bi-še₃ im-gid₂-da sar-ra nu-tuku nu-ub-da-šid-e.
 3686	eme OCR im-gid₂-da sar-ra nu-tuku-še₃ (ĝiskim Tesseract, deu+lat-gin₇)
-3687	“{0}” mu-šid ĝiskim eme Tesseract, deu+lat-gin₇, nu-am₃; niĝ₂-na-me la-ba-ku₄.
+3687	“{0}” mu-šid ĝiskim eme Tesseract, deu+lat-gin₇, in-nu; niĝ₂-na-me la-ba-ku₄.
 3688	Tesseract niĝ₂-zu eme OCR-bi nu-tuku: {0}. niĝ₂-zu-bi ĝar-ra-ab ḫe₂-a, eme OCR kur₂-ra-ab ḫe₂-a šu ur₃-ra-ab ḫe₂-a; niĝ₂-na-me la-ba-ku₄.
 3689	eme OCR la-ba-šum₂, mu-bi-še₃ im-gid₂-da sar-ra nu-tuku la-ba-šid.
 3690	ki gi-dub-ba-ka daḫ-ḫa-ab
