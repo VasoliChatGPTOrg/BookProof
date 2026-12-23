@@ -47,7 +47,7 @@ public sealed class SharedHistoryTests : BookFixtureSuite
         var change = comparison.Changes.First( change => change.AfterLength > 0 );
         session.MarkReviewed( change, true );
         var reviewed = session.Project.Reviewed.ToArray();
-        await session.ReplaceChangeAsync( comparison, change, change.BeforeText, ct: TestContext.Current.CancellationToken );
+        await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, change.BeforeText, ct: TestContext.Current.CancellationToken );
         snapshots.Add( await HistoryResourcesAsync( session.Project.After! ) );
         for ( var index = snapshots.Count - 2; index >= 0; index -- )
         {

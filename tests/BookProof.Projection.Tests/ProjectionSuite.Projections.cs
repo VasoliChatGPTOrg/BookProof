@@ -9,7 +9,8 @@ public sealed partial class ProjectionSuite
     // cited): every phase keeps the text offsets, styles, page markers and referenced-first note order for each
     // comparison option. Issue #501 (TD-54) removed the inline annotation list, which nothing has read since the
     // MainWindow that drew it was retired (502a5459); page markers and note references stay covered by
-    // ReferencePages and ReferencePositions below.
+    // Pages and ReferencePositions below. Issue #611 removed ReferencePages, which only this check read: the page of a note
+    // reference is the page at its position, and the notes section repeats that page where the note starts.
     [ Fact( DisplayName = "Projection phases preserve offsets styles pages and referenced-first note order across every option" ) ]
     public async Task ProjectionPhases()
     {
@@ -39,13 +40,15 @@ public sealed partial class ProjectionSuite
             Assert.True( projection.Tokens.All( token => projection.Text.Substring( token.Start, token.Length ) == token.Value ) );
             var scalars = projection.Tokens.Where( token => token.Value == "😀" ).ToArray();
             Assert.True( scalars.Length == ( scope == TextScope.All ? 2 : 1 ) && scalars.All( token => token.Length == 2 ) );
-            Assert.True( projection.ReferencePages.Count == 2 && projection.ReferencePages.Values.All( page => page is { Label: "7", Position: 4 } ) );
+            Assert.Equal( ( scope == TextScope.Footnotes ? 0 : 1 ) + ( scope == TextScope.MainText ? 0 : 2 ), projection.Pages.Count );
+            Assert.All( projection.Pages, page => Assert.Equal( "7", page.Label ) );
             if ( scope != TextScope.Footnotes )
             {
                 Assert.Contains( projection.Segments, segment => segment.Node.Data == "A\u0301"
                     && segment.Style.Bold
                     && segment is { Start: 0, Length: 2 } );
                 Assert.True( projection.ReferencePositions.Values.Order().SequenceEqual( new[] { 5, 6 } ) );
+                Assert.All( projection.ReferencePositions.Values, position => Assert.True( projection.PageAt( position ) is { Label: "7", Position: 4 } ) );
             }
 
             if ( scope != TextScope.MainText )
@@ -54,6 +57,8 @@ public sealed partial class ProjectionSuite
                 {
                     "Footnote [2]", "Footnote [1]", "Footnote Unreferenced note nested", "Footnote Unreferenced note orphan"
                 } ) );
+                Assert.Equal( projection.Blocks.Where( block => block.Label is "Footnote [2]" or "Footnote [1]" ).Select( block => block.Start ),
+                    projection.Pages.TakeLast( 2 ).Select( page => page.Position ) );
             }
         }
     }
