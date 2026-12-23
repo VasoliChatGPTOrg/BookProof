@@ -16,22 +16,25 @@ public sealed partial class PreparationChecks
         var ( dialog, operation ) = OpenViewDialog<MoveElementsDialog>( studio, "print-move-elements" );
         PreviewMove( dialog, "aside p", "p" );
         var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Apply ) );
+        var comparison = Find<SelectableTextBlock>( dialog, "MoveLocations" );
         var rows = Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>().ToArray();
         Assert.True( !apply.IsEnabled && rows.Single().Contains( AutomationText.MoveRefusalAmbiguous, StringComparison.Ordinal ), "An ambiguous destination was not refused: " + string.Join( " | ", rows ) );
 
         Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s1";
         Dispatcher.UIThread.RunJobs();
-        Assert.False( apply.IsEnabled, "Apply stayed offered for fields the dry run did not read" );
+        Assert.True( !apply.IsEnabled && string.IsNullOrEmpty( comparison.Text ), "An edited field kept the old preview or Apply" );
         Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
         rows = [ .. Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>() ];
         Assert.True( apply.IsEnabled && rows.Single() == UiText.Format( AutomationText.MoveFindingRow, "book.xhtml", "p#a, p#b", "section#s1", "a, b" ) && Preserved( studio.Session.Project.After!, revision ),
             "The dry run did not list the moved elements, their ids and the destination, or it changed the book: " + string.Join( " | ", rows ) );
         // Both locations of the move read together: the line it takes the elements from and the line it inserts them at.
-        var locations = Find<SelectableTextBlock>( dialog, "MoveLocations" ).Text ?? "";
+        var locations = comparison.Text ?? "";
         Assert.True( locations.StartsWith( UiText.Format( AutomationText.AutomationLineRemoved, 1, "" ), StringComparison.Ordinal )
                && locations.Contains( "\n" + UiText.Format( AutomationText.AutomationLineAdded, 1, "" ), StringComparison.Ordinal )
                && locations.Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal ),
             "The editor did not show the line the move takes from and the line it inserts at: " + locations );
+        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+        Assert.True( apply.IsEnabled && comparison.Text == locations, "Repeating the preview did not restore the comparison for the same selected row" );
         SaveCapture( dialog, "move-elements.png" );
         InvokeTextDialogButton( dialog, ControlsText.Apply, operation );
         Settle( studio );
