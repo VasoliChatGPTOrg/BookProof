@@ -64,17 +64,21 @@ public sealed partial class AutomationSuite
         await WithEditor( async ( session, view, editor ) =>
         {
             editor.Keep( Plan( "scent" ) );
-            Assert.True( await PreviewPlan( editor ) is { Files.Length: 1 } );
+            var first = Assert.IsType<AutomationPreview>( await PreviewPlan( editor ) );
+            Assert.Single( first.Files );
             using SessionScope<EditingSession> peer = new( Factory, session );
             peer.Find<AutomationSession>()!.Keep( Plan( "flavour" ) );
             session.MarkSaved();
+            Assert.Null( await editor.ChooseChangeAsync( first.Changes[ 0 ], accepted: false ) );
             Assert.True( await editor.ApplyAsync( [ 0 ], ct: TestContext.Current.CancellationToken ) is null );
             Assert.True( session is { Dirty: false, CanUndo: false } );
             view.OnChanged();
-            Assert.True( await PreviewPlan( editor ) is { Files.Length: 1 } );
+            var current = Assert.IsType<AutomationPreview>( await PreviewPlan( editor ) );
+            Assert.Single( current.Files );
             var replacement = await RevisionSessionAsync();
             session.SetBook( BookSide.Revision, replacement.Project.After! );
             var version = session.ChangeVersion;
+            Assert.Null( await editor.ChooseChangeAsync( current.Changes[ 0 ], accepted: false ) );
             Assert.True( await editor.ApplyAsync( [ 0 ], ct: TestContext.Current.CancellationToken ) is null && session.ChangeVersion == version && !session.CanUndo );
             Assert.True( editor.Preview is null && ReferenceEquals( session.Project.After, replacement.Project.After ) );
         } );
