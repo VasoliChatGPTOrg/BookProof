@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The iOS and iPadOS head: one scene that hosts the single-view build. A device build needs the owner's signing. -->
+  <Import Project="../../build/Mobile.props" />
   <PropertyGroup>
     <TargetFramework>net11.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
