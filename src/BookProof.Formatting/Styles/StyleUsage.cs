@@ -81,13 +81,13 @@ public static class StyleUsage
                 }
             }
 
-            if ( !named )
+            if ( named )
+                continue;
+
+            var fallback = BookStyles.DefaultIdFor( block.LocalName );
+            if ( hasStyle( fallback ) )
             {
-                var fallback = BookStyles.DefaultIdFor( block.LocalName );
-                if ( hasStyle( fallback ) )
-                {
-                    yield return ( fallback, index, block );
-                }
+                yield return ( fallback, index, block );
             }
         }
     }
