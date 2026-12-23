@@ -121,7 +121,8 @@ public sealed partial class ShellChecks
                 Changed( height, ( along, across ) => ( left + across, top + along ) ),
                 Changed( height, ( along, across ) => ( left + width - 1 - across, top + along ) )
             ];
-            Assert.True( sides.All( side => side >= seen ), $"{Name( control )} shows its focus on {string.Join( ", ", sides.Select( side => side.ToString( "P0", CultureInfo.InvariantCulture ) ) )} of its top, bottom, left and right" );
+            Assert.True( sides.All( side => side >= seen ),
+                $"{Name( control )} shows its focus on {string.Join( ", ", sides.Select( side => side.ToString( "P0", CultureInfo.InvariantCulture ) ) )} of its top, bottom, left and right" );
             continue;
 
             // The share of a side where the focus changed a pixel within the width of the ring.

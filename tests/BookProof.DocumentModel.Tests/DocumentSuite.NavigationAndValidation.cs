@@ -37,7 +37,8 @@ public sealed partial class DocumentSuite
         } ) );
         Assert.Equal( 2, model.BlockToRead( Place with
         {
-            BlockIndex = 7, ElementId = "inside"
+            BlockIndex = 7,
+            ElementId = "inside"
         } ) );
 
         using var pictures = new DesignDocument( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plate</title></head><body><img src='plate.png' alt=''/></body></html>" );

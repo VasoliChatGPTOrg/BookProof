@@ -29,7 +29,8 @@ public sealed partial class EpubNavigationSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Title</title></head><body><h3>The <i>first</i>\n   part</h3><p>Text</p><h5 id='deep'>Deeper</h5><h4 id=''>Between</h4><h3 id='empty'> </h3></body></html>";
         var headings = BookContents.Headings( "text/a.xhtml", source );
-        Assert.Equal( [ ( "The first part", null, 0 ), ( "Deeper", "deep", 2 ), ( "Between", null, 1 ) ], headings.Select( heading => ( heading.Label, heading.ElementId, heading.Depth ) ) );
+        Assert.Equal( [ ( "The first part", null, 0 ), ( "Deeper", "deep", 2 ), ( "Between", null, 1 ) ],
+            headings.Select( heading => ( heading.Label, heading.ElementId, heading.Depth ) ) );
         Assert.Equal( [ "<h3>The", "<h5 id=", "<h4 id=" ], headings.Select( heading => source.Substring( heading.SourceOffset!.Value, 7 ) ) );
         Assert.All( headings, heading => Assert.Equal( "text/a.xhtml", heading.Path ) );
         Assert.Empty( BookContents.Headings( "text/a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Title</title></head><body><p>Text only</p></body></html>" ) );

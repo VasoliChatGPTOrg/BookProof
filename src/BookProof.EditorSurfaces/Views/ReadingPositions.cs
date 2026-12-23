@@ -246,14 +246,19 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     /// <summary>
     /// Shows a place in every editor that is open for its resource, with the smallest movement. The place stays the reading position, whatever the editors scroll to.
     /// </summary>
-    public void Reveal( DocumentLocation location, SourceBuffer buffer ) =>
-        Show( location, buffer, Linked.SourceLocationModel( buffer ).BlockAtAnchor( location.ElementId, location.SourceOffset ), place =>
+    public void Reveal( DocumentLocation location, SourceBuffer buffer )
+    {
+        Show( location, buffer, Linked.SourceLocationModel( buffer ).BlockAtAnchor( location.ElementId, location.SourceOffset ), BringIntoView );
+        return;
+
+        bool BringIntoView( DocumentLocation place )
         {
             if ( !Views[ place.Side ].TryGetDesignBlock( ( place.Path, place.BlockIndex!.Value ), out var block ) )
                 return false;
             block.BringIntoView();
             return true;
-        } );
+        }
+    }
 
     /// <summary>
     /// Goes to a place that the reader chose (#414), which then stands at the top of Design. A place that names nothing in the chapter is the chapter's beginning and leaves
@@ -307,7 +312,11 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     {
         var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
         var found = false;
-        Move( location.Side, () =>
+        Move( location.Side, ShowInEditors );
+        Arrive( location, found ? reading : null, found );
+        return;
+
+        void ShowInEditors()
         {
             // An invalid draft has no elements, so there only a source offset moves the caret.
             var caret = location with
@@ -326,8 +335,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             host.SelectParagraph( buffer, index );
             reading = place;
             found = true;
-        } );
-        Arrive( location, found ? reading : null, found );
+        }
     }
 
     /// <summary>Moves the editors of a side without taking their scrolling for the reader's. The place that they show stays in charge until the reader moves on.</summary>

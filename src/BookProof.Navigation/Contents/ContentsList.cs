@@ -168,7 +168,10 @@ public sealed class ContentsList
             content = new Grid
             {
                 ColumnDefinitions = new( "Auto,*" ),
-                Children = { Branch( item, row ), At( content, 0, 1 ) }
+                Children =
+                {
+                    Branch( item, row ), At( content, 0, 1 )
+                }
             };
         }
 

@@ -55,10 +55,12 @@ public sealed partial class NavigationSuite
 
         // The contents can name the places of a chapter in another order than the chapter has them, and one of them can be missing.
         int?[] starts = [ 0, 5, null, 2, 0 ];
-        Assert.Equal( [ 0, 0, 3, 3, 3, 1 ], Enumerable.Range( 0, 6 ).Select( place => NavigationRules.Current( entries, "a.xhtml", place, index => starts[ index ] ) ) );
+        Assert.Equal( [ 0, 0, 3, 3, 3, 1 ],
+            Enumerable.Range( 0, 6 ).Select( place => NavigationRules.Current( entries, "a.xhtml", place, index => starts[ index ] ) ) );
 
         string[] documents = [ "cover.xhtml", "a.xhtml", "b.xhtml", "c.xhtml" ];
-        Assert.Equal( [ - 1, 3, 4, - 1 ], new[] { "cover.xhtml", "b.xhtml", "end.xhtml", "notes.xhtml" }.Select( path => NavigationRules.Before( entries, [ .. documents, "end.xhtml" ], path ) ) );
+        Assert.Equal( [ - 1, 3, 4, - 1 ],
+            new[] { "cover.xhtml", "b.xhtml", "end.xhtml", "notes.xhtml" }.Select( path => NavigationRules.Before( entries, [ .. documents, "end.xhtml" ], path ) ) );
     }
 
     // #414 ("back/forward navigation history", "preserve selection and scroll"). Only a jump that the view shows is a place in the history.
@@ -146,17 +148,13 @@ public sealed partial class NavigationSuite
         var session = await LeveledSession();
         using BookView view = new( session );
         ReadingContents contents = new( view, new( view ) );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "Second part" ) ) );
+        view.ReadAt( "a.xhtml", "Second part" );
         contents.Refresh();
         Assert.True( contents is { HasLevels: true, FromHeadings: false, Side: Revision } && contents.Targets.Length == 5 );
         Assert.Equal( [ "One", "Same" ], contents.CurrentPath );
         Assert.Equal( 3, contents.Current );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "First part" ) ) );
-        contents.Follow();
-        Assert.Equal( 1, contents.Current );
-        view.Scroll( new( Paragraph( session, Continuation, "goes on" ) ) );
-        contents.Follow();
-        Assert.Equal( 3, contents.Current );
+        CheckFollows( view, contents, "a.xhtml", "First part", 1 );
+        CheckFollows( view, contents, Continuation, "goes on", 3 );
 
         // Reading on leaves a folded branch folded, and a list marks the nearest entry that it shows.
         contents.Fold( 0, true );
@@ -192,7 +190,7 @@ public sealed partial class NavigationSuite
         using BookView view = new( session );
         ReadingHistory history = new( view );
         ReadingContents contents = new( view, history );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "Start of" ) ) );
+        view.ReadAt( "a.xhtml", "Start of" );
         contents.Refresh();
         contents.FoldAll( true );
         await contents.GoAsync( contents.Targets[ 5 ] );
@@ -217,12 +215,8 @@ public sealed partial class NavigationSuite
         // A chosen chapter gives way to its sections when the reader goes on to them.
         view.Arrival = _ => Task.FromResult( true );
         await contents.GoAsync( contents.Targets[ 0 ] );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "Start of" ) ) );
-        contents.Follow();
-        Assert.Equal( 0, contents.Current );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "Second part" ) ) );
-        contents.Follow();
-        Assert.Equal( 3, contents.Current );
+        CheckFollows( view, contents, "a.xhtml", "Start of", 0 );
+        CheckFollows( view, contents, "a.xhtml", "Second part", 3 );
     }
 
     // #414 ("previous/next chapter distinct from previous/next heading and screen") and #436 ("distinct chapter/heading/screen movement", "Test duplicate titles").
@@ -233,7 +227,7 @@ public sealed partial class NavigationSuite
         using BookView view = new( session );
         List<string> reports = [];
         HeadingNavigator headings = new( view, new( view ), reports.Add );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "Start of" ) ) );
+        view.ReadAt( "a.xhtml", "Start of" );
         foreach ( var expected in new[] { "first", "deep", "second", null } )
         {
             await headings.MoveAsync( true );
@@ -257,16 +251,24 @@ public sealed partial class NavigationSuite
         // Between two headings the commands lead to the ones around the place, also when the draft has moved them.
         var buffer = session.Open( Revision, "a.xhtml" );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "Start of", "The very start of", StringComparison.Ordinal ) );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "First part" ) ) );
+        view.ReadAt( "a.xhtml", "First part" );
         await headings.MoveAsync( false );
         Assert.Equal( "first", Reached().ElementId );
-        view.Scroll( new( Paragraph( session, "a.xhtml", "First part" ) ) );
+        view.ReadAt( "a.xhtml", "First part" );
         await headings.MoveAsync( true );
         Assert.Equal( "deep", Reached().ElementId );
         Assert.Equal( buffer.Revision, Assert.IsType<ExplorerHeading>( view.Opened[ ^ 1 ].Target ).Revision );
         return;
 
         DocumentLocation Reached() => ( ( ExplorerHeading ) view.Opened[ ^ 1 ].Target ).Location;
+    }
+
+    /// <summary>The reader goes on to a text by scrolling, and the contents mark the entry that it stands under.</summary>
+    private static void CheckFollows( BookView view, ReadingContents contents, string path, string text, int entry )
+    {
+        view.ReadAt( path, text );
+        contents.Follow();
+        Assert.Equal( entry, contents.Current );
     }
 
     /// <summary>A book with three levels, equal titles and a document that the contents do not name.</summary>
@@ -294,7 +296,8 @@ public sealed partial class NavigationSuite
         using DesignDocument model = new( source );
         return model.LocationAtSource( Revision, path, OffsetOf( source, text ) ) with
         {
-            SourceOffset = null, TextOffset = 0
+            SourceOffset = null,
+            TextOffset = 0
         };
     }
 
@@ -345,6 +348,9 @@ public sealed partial class NavigationSuite
             session.Workspace.ViewFor( side, path ).Reading = viewport;
             _scrolled = true;
         }
+
+        /// <summary>The reader scrolls to the paragraph with a text.</summary>
+        public void ReadAt( string path, string text ) => Scroll( new( Paragraph( session, path, text ) ) );
 
         public bool Reading( BookSide side ) => _scrolled;
 

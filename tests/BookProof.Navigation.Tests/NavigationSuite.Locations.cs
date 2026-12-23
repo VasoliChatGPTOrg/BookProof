@@ -68,7 +68,9 @@ public sealed partial class NavigationSuite
             {
             },
             () => Task.CompletedTask,
-            new PlaceActions( ( place, _ ) => visits.Add( ( "show", place, 0 ) ), ( place, _ ) => visits.Add( ( "go", place, 0 ) ), viewport => visits.Add( ( "return", viewport.Location, viewport.Fraction ) ) ) );
+            new PlaceActions( ( place, _ ) => visits.Add( ( "show", place, 0 ) ),
+                ( place, _ ) => visits.Add( ( "go", place, 0 ) ),
+                viewport => visits.Add( ( "return", viewport.Location, viewport.Fraction ) ) ) );
         ReadingPosition left = new( Beginning with
         {
             BlockIndex = 1
@@ -109,7 +111,10 @@ public sealed partial class NavigationSuite
     };
 
     private static BookLocationNavigator Navigator( EditingSession session, Action capture, Func<Task> refresh, List<DocumentLocation> visits ) =>
-        Navigator( session, capture, refresh, new PlaceActions( ( location, _ ) => visits.Add( location ), ( location, _ ) => visits.Add( location ), _ => throw new InvalidOperationException() ) );
+        Navigator( session,
+            capture,
+            refresh,
+            new PlaceActions( ( location, _ ) => visits.Add( location ), ( location, _ ) => visits.Add( location ), _ => throw new InvalidOperationException() ) );
 
     private static BookLocationNavigator Navigator( EditingSession session, Action capture, Func<Task> refresh, PlaceActions place ) =>
         new( () => session,

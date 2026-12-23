@@ -93,7 +93,9 @@ internal sealed partial class SingleViewSuite
     {
         var book = studio.Session.Project.After!;
         var sections = Enumerable.Range( 1, Sections ).Select( number => ( Id: "section" + number, Title: "Section " + number ) ).ToArray();
-        Rewrite( "book.xhtml", "</body>", string.Concat( sections.Select( section => $"<h2 id='{section.Id}'>{section.Title}</h2>" + string.Concat( Enumerable.Repeat( "<p>The section goes on for some lines, so that the next one begins on another screen.</p>", 12 ) ) ) ) );
+        Rewrite( "book.xhtml",
+            "</body>",
+            string.Concat( sections.Select( section => $"<h2 id='{section.Id}'>{section.Title}</h2>" + string.Concat( Enumerable.Repeat( "<p>The section goes on for some lines, so that the next one begins on another screen.</p>", 12 ) ) ) ) );
         Rewrite( "nav.xhtml", "</li>", "<ol>" + string.Concat( sections.Select( section => $"<li><a href='book.xhtml#{section.Id}'>{section.Title}</a></li>" ) ) + "</ol>" );
         var changed = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) );
         Await( changed );

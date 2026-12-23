@@ -53,7 +53,10 @@ public sealed partial class ReadingChecks
         var list = Find<ListBox>( studio, "StudioContentsList" );
         var breadcrumb = Find<TextBlock>( studio, "StudioContentsBreadcrumb" );
         // The ford and the remarks below it stand on one screen, and both remarks have the same title.
-        foreach ( var ( entry, id, path ) in new[] { ( Ford, "ford", "The crossing › The ford" ), ( Stones, "stones", "The crossing › The ford › Remarks" ), ( Camp, "camp", "The crossing › The far bank › Remarks" ) } )
+        ( int Entry, string Id, string Path )[] chosen = [ ( Ford, "ford", "The crossing › The ford" ),
+            ( Stones, "stones", "The crossing › The ford › Remarks" ),
+            ( Camp, "camp", "The crossing › The far bank › Remarks" ) ];
+        foreach ( var ( entry, id, path ) in chosen )
         {
             Choose( studio, probe, entry );
             CheckMarked( entry, id, path );
@@ -116,15 +119,16 @@ public sealed partial class ReadingChecks
 
         Execute( studio, "book-contents" );
         var list = Find<ListBox>( studio, "StudioContentsList" );
-        foreach ( var ( entry, title, path ) in new[] { ( 1, "The crossing", "second.xhtml" ), ( Ford, "The ford", "second.xhtml" ), ( Stones, "Remarks", "second.xhtml" ), ( Bank, "The far bank", "second.xhtml" ) } )
+        ( int Entry, string Title )[] rows = [ ( 1, "The crossing" ), ( Ford, "The ford" ), ( Stones, "Remarks" ), ( Bank, "The far bank" ) ];
+        foreach ( var ( entry, title ) in rows )
         {
             KeyStroke( studio, Key.Down, RawInputModifiers.None, PhysicalKey.ArrowDown, null );
             Pump( studio.WhenIdleAsync() );
-            Assert.True( list.SelectedIndex == entry && list.IsKeyboardFocusWithin && studio.State.ActivePath == path, $"{title}: entry {list.SelectedIndex} of {studio.State.ActivePath} is marked" );
+            Assert.True( list.SelectedIndex == entry && list.IsKeyboardFocusWithin && studio.State.ActivePath == "second.xhtml", $"{title}: entry {list.SelectedIndex} of {studio.State.ActivePath} is marked" );
             if ( view == "view-code" && entry > 1 )
             {
-                var code = studio.Views[ BookSide.Revision ].Editors[ path ];
-                Assert.StartsWith( title + "</h", code.Text[ code.CaretOffset.. ], StringComparison.Ordinal );
+                var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+                Assert.StartsWith( title + "</h", code.Text[ code.CaretOffset .. ], StringComparison.Ordinal );
             }
         }
 
@@ -190,7 +194,8 @@ public sealed partial class ReadingChecks
         Choose( studio, probe, 1 );
         var paragraph = EditableDesignParagraph.DisplayOf( probe.Blocks()[ 1 ] )!;
         var line = DesignTextPoint( studio, paragraph, "Halfway" ).Y - probe.Scroll.TranslatePoint( default, studio )!.Value.Y;
-        Assert.True( probe.Placed( probe.Blocks()[ 1 ] ).Height > 2 * probe.Scroll.Viewport.Height && line > 0 && line < probe.Scroll.Viewport.Height / 2, $"The place stands at {line} of {probe.Scroll.Viewport.Height}" );
+        Assert.True( probe.Placed( probe.Blocks()[ 1 ] ).Height > 2 * probe.Scroll.Viewport.Height && line > 0 && line < probe.Scroll.Viewport.Height / 2,
+            $"The place stands at {line} of {probe.Scroll.Viewport.Height}" );
         CloseFollowingBook( studio );
     }
 
