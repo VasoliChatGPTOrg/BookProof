@@ -249,6 +249,7 @@ internal sealed class PrintFlow
             styles.ApplyToText( document.Dom );
             PrintHyphenationLanguages.PreserveExplicitResets( document.Dom, cancellationToken );
             head.Add( document, findings );
+            findings.AddRange( PrintUnsupportedContent.Findings( document.Dom, document.Path ) );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
             RewriteReferences( document, sectionIds, repeated );

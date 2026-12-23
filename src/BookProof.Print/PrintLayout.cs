@@ -37,6 +37,9 @@ public enum PrintFindingKind
     /// <summary>Text is cut off by the container that clips it.</summary>
     ClippedText,
 
+    /// <summary>The engine leaves an element of the book out or sets it as something else than the book says (#417).</summary>
+    ContentNotSupported,
+
     /// <summary>The profile names a margin preset this version does not know; the default preset is used.</summary>
     UnknownMarginPreset,
 
