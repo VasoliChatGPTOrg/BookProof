@@ -62,8 +62,6 @@ public sealed partial class StudioWindow
 
         public void FollowUp( string command ) => Window.Activity.Track( Window.RunAfterCurrentCommandAsync( command ) );
 
-        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
-
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
             if ( !choice.Import )

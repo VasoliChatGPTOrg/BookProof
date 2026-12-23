@@ -59,7 +59,5 @@ public sealed partial class StudioWindow
         public void ShowDesignRange( SourceBuffer buffer ) => Linked.HighlightDesignSelection( buffer, expandCaretElement: false );
 
         public void ShowToggle( string command, bool? shown ) => Window.ShowCommandToggle( command, shown );
-
-        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
     }
 }

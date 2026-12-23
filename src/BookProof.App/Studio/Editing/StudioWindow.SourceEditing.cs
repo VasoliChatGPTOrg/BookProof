@@ -30,17 +30,6 @@ public sealed partial class StudioWindow
     /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
     internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
 
-    private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
-    {
-        var editors = Views[ buffer.Side ].Editors;
-        if ( !editors.ContainsKey( buffer.Path ) )
-        {
-            await SetActiveEditorAsync( EditorView.Code );
-        }
-
-        SourceSelection.Replace( editors[ buffer.Path ], text, map );
-    }
-
     private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
@@ -138,11 +127,18 @@ public sealed partial class StudioWindow
 
         public NativeEditor? RevisionEditor( string path ) => Window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
 
-        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
-
         public string Text( string key ) => UiText.Lookup( key );
 
-        public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => Window.ReplaceSourceAsync( buffer, text, map );
+        public async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
+        {
+            var editors = Views[ buffer.Side ].Editors;
+            if ( !editors.ContainsKey( buffer.Path ) )
+            {
+                await Window.SetActiveEditorAsync( EditorView.Code );
+            }
+
+            SourceSelection.Replace( editors[ buffer.Path ], text, map );
+        }
 
         public Task<SourceCleanupPreview?> CleanupAsync( string source ) => Window.Dialogs.CleanupAsync( Window, source );
 
@@ -151,7 +147,5 @@ public sealed partial class StudioWindow
         public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => Window.Dialogs.LanguageAsync( Window, path, target, canSet );
 
         public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( AttributeDialogRequest request ) => Window.Dialogs.AttributesAsync( Window, request );
-
-        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
     }
 }

@@ -1,3 +1,5 @@
+using NativeEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -17,6 +19,10 @@ public sealed partial class StudioWindow
         public DocumentViews Views => Window.Views;
 
         public LinkedEditors Linked => Window.Linked;
+
+        public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Views.IsCurrent( buffer, editor );
+
+        public void RevealCodeCaret( BookSide side, NativeEditor editor ) => Linked.RevealCodeCaret( side, editor );
 
         public EventWork Events => Window.Events;
 
@@ -89,6 +95,8 @@ public sealed partial class StudioWindow
         public void OnDetach( Action cleanup ) => Window.Views.Register( cleanup );
 
         public void ActivateBookSource( BookSide side, string path ) => Window.ActivateBookSource( side, path );
+
+        public Task OpenAsync( DocumentLocation location ) => Window.OpenExplorerLocationAsync( location );
 
         public void CaptureReading() => Window.CaptureWorkspaceReading();
 
