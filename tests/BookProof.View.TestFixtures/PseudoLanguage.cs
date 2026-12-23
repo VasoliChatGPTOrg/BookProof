@@ -106,7 +106,7 @@ public static partial class PseudoLanguage
         {
             using ( var reader = new ResourceReader( english ) )
             {
-                foreach ( DictionaryEntry entry in reader.Cast<DictionaryEntry>().Where( ( _, index ) => culture != Partial || index % 2 == 0 ) )
+                foreach ( var entry in reader.Cast<DictionaryEntry>().Where( ( _, index ) => culture != Partial || index % 2 == 0 ) )
                 {
                     writer.AddResource( ( string ) entry.Key, Translate( ( string ) entry.Value!, culture ) );
                 }
