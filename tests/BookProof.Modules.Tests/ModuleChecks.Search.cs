@@ -77,13 +77,26 @@ public sealed partial class ModuleChecks
         Assert.True( CommandSearch.Find( "findmefixture", new[] { item } ).Single() == item );
     }
 
+    public static TheoryData<string, string> CaptionOrders => new()
+    {
+        {
+            "sr-Latn-RS", "Citat Čisto Ćirilica Dodaj Džep Đak Luk Ljestvica Nula Njegov Slika Štampaj Zatvori Žig"
+        },
+        {
+            "sr-Cyrl-RS", "Дугме Ђак Језик Лук Љествица Нула Његов Ћирилица Уреди Џеп Штампај"
+        },
+        {
+            "sv", "Avsluta Visa Zooma Ångra Ändra Öppna"
+        },
+        {
+            "de", "Ändern Anzeigen Beenden Öffnen Ordnen Überblick Verlauf"
+        }
+    };
+
     // #521: "sorting where applicable". The palette ordered captions by character code, which put Čisto and Štampaj after Z.
     // The order is that of the interface language, also when the system's formats are those of another one.
     [ Theory( DisplayName = "Commands without a better match stand in the alphabetical order of the interface language" ) ]
-    [ InlineData( "sr-Latn-RS", "Citat Čisto Ćirilica Dodaj Džep Đak Luk Ljestvica Nula Njegov Slika Štampaj Zatvori Žig" ) ]
-    [ InlineData( "sr-Cyrl-RS", "Дугме Ђак Језик Лук Љествица Нула Његов Ћирилица Уреди Џеп Штампај" ) ]
-    [ InlineData( "sv", "Avsluta Visa Zooma Ångra Ändra Öppna" ) ]
-    [ InlineData( "de", "Ändern Anzeigen Beenden Öffnen Ordnen Überblick Verlauf" ) ]
+    [ MemberData( nameof( CaptionOrders ) ) ]
     public Task OrdersCaptionsByInterfaceLanguage( string language, string captions ) => Task.Run( () =>
     {
         // The cultures end with this task.
