@@ -27,6 +27,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — a turn shows whole lines, whole bands and every sheet (#434)
+
+- **Assignment.** Claimed on #675 (7980459958) with the rest of #414. Columns, the clean screen and the theme canvas were on main (fe20bdb8, 4e1287e8, 4aba500d).
+  The V13 text of #414 also asks for "adjacent screen-height reading columns" with "keyboard/touch page/column navigation".
+- **What was wrong.** A turn scrolled by the height of the screen, whatever stood at its edge.
+  - The bands of columns were a little further apart than one screen, so every turn stood a little higher over its band. After some turns the last lines of
+    every column were on the next screen.
+  - In one column the edge cut a line in two halves, and on sheets a turn could stop on empty paper.
+  - A resize or a zoom brought the text back at the top of the screen, but not its band.
+- **Bands stand one screen apart.** `ReadingColumns` lays the bands out by the height of the screen, with the space between two of them inside that height. A
+  paragraph that is taller than the screen makes only its own band taller.
+- **`ReadingScreens`** decides what the next screen is: the top of the next band or sheet, or the first line that the screen did not show whole. Turning back
+  shows the same screens again. A picture that is taller than the screen is turned through in steps.
+- **The place in columns.** The first block in reading order holds it, not the highest one, because a later column can start above the first one. A new layout
+  shows the whole band with that text; only a reader who had scrolled off a band gets the exact line back. `ReadingPosition.OffBand` keeps that in a project.
+- **From chapter to chapter.** After the last screen of a chapter the next one begins, and the last one of the book says so. In the clean screen the page keys
+  turn, and the bar has the two buttons for a finger.
+- **Source pages.** *Break columns at source pages* is a reading setting and a command (`reading-break-at-pages`). A page of the source that starts in the middle of
+  the text opens the next column. Without columns there is nothing to break, and the command says that.
+- *Limit.* A paragraph is not divided between two columns. One that is taller than the screen is read by turning through its band.
+
 ## 2026-12-23 — ink over the whole page, for the mouse, a pen and a finger (#439)
 
 - **Assignment.** Claimed on #675 (7977028845). Strokes on a block, the eraser, Undo and the ribbon buttons were on main (1d9c032b, 93bf7e9f, be021e04). The
