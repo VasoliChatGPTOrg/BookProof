@@ -48,8 +48,6 @@ public sealed partial class StudioWindow
 
         public IReadOnlyList<PageMarker> BaselinePages => Window._analysis.OriginalPages;
 
-        public Control Theme => Window;
-
         public bool Synchronizing => Window._synchronizing.Suppressed;
 
         public SyncScrollAnimator Scroll => Window._syncScroll;
