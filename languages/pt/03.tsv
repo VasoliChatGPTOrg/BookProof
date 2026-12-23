@@ -1,0 +1,300 @@
+601	Somente leitura · Código-fonte inválido
+602	{0} — neste livro
+603	{0} — família CSS genérica
+604	{0} — não instalada
+605	Somente a origem ativa do livro. Os pixels de exibição controlam a geometria da leitura, não os rótulos das páginas impressas nem o CSS exportado.
+606	Aplicar exibição
+607	Fonte do livro
+608	Tipografia do EPUB
+609	Margem inferior
+610	Centro
+611	Código acima do Visual
+612	Preferências dos modos Código e Dividido
+613	Código ao lado do Visual
+614	Tamanho da fonte do código
+615	Tamanho da fonte do código · recurso ativo
+616	Escala do código (%) · multiplica o zoom do documento
+617	Escala do código em porcentagem
+618	Cor CSS (#RRGGBB)
+619	Preferências de exibição do documento
+620	Cada margem deve ter no máximo 30% da dimensão correspondente do papel.
+621	Permitir recolher trechos XML/CSS
+622	Seguir o CSS do livro
+623	Fonte
+624	Realçar tags XML / chaves CSS correspondentes
+625	Colunas de recuo · Tab / Shift+Tab editam o rascunho
+626	Justificar
+627	Monoespaçada
+628	Tipografia neutra
+629	Mapa de linhas opcional para este recurso. Clique ou use as setas para navegar pelas linhas do código-fonte sem alterar o texto.
+630	Altura do papel
+631	Largura do papel
+632	Tipografia
+633	Fonte de leitura
+634	Margens de leitura
+635	Monoespaçada
+636	O leitor escolhe o tamanho, o espaçamento e a largura do texto sem alterar um único byte do livro.
+637	1 Uma nota de rodapé é composta em corpo menor que o do texto.
+638	Um segundo parágrafo mostra o espaço entre parágrafos e como as linhas quebram com a largura e o alinhamento escolhidos.
+639	A medida de uma página
+640	Sem serifa
+641	Sépia
+642	Com serifa
+643	Configurações de leitura
+644	Zoom de leitura (%)
+645	Ajustar o papel à largura do painel
+646	O ajuste quebra o texto dentro do painel. A largura fixa do papel permite a rolagem horizontal. Código e PDF mantêm seus próprios layouts.
+647	Redefinir papel e zoom
+648	Estilo de leitura
+649	Sem serifa
+650	Com serifa
+651	Mostrar guias de recuo
+652	Mostrar visão geral do código
+653	Mostrar visão geral do código (mapa de linhas)
+654	Layout dividido
+655	Layout dividido · origem ativa do livro
+656	Margem superior
+657	Largura máxima do texto (px)
+658	Use a mesma fonte, o mesmo zoom e a mesma largura de coluna nos dois painéis Visual. Margens pontilhadas marcam conteúdo sem par. Espaços alinham a próxima correspondência confiável. Os estilos do livro e o PDF mantêm suas próprias configurações.
+659	Tamanho da fonte (pt)
+660	Configurações da tipografia uniforme
+661	Unidades
+662	Usar espaços ao recuar
+663	Pixels de exibição
+664	Preferência de exibição {0}
+665	Quebrar linhas do código-fonte
+666	Zoom
+667	Esta seleção deve ficar dentro de um único recurso XHTML.
+668	O desenho está ativado: desenhe em qualquer lugar da página no modo Visual. Escolha a ferramenta novamente para voltar a selecionar texto.
+669	A borracha está ativada: clique em um traço no modo Visual ou arraste sobre vários para apagá-los por inteiro. Escolha a borracha novamente para parar.
+670	O desenho está desativado; o ponteiro seleciona texto.
+671	Não há nenhum traço de tinta aqui para apagar.
+672	Traço de tinta adicionado; o livro não mudou.
+673	Traço de tinta apagado.
+674	Fechar segunda exibição
+675	A segunda exibição está fechada.
+676	{0} é mostrado em uma segunda exibição do mesmo rascunho.
+677	Nenhum documento está dividido.
+678	Segunda exibição
+679	Código
+680	Visual
+681	Segunda exibição: {0}
+682	Segunda exibição: {0} {1}, mesmo rascunho
+683	Selecione um documento aberto do livro para dividir.
+684	Carregando prévia…
+685	Prévia de {0}
+686	Alteração selecionada localizada · somente no painel ativo
+687	Alteração selecionada localizada · grupo bloqueado
+688	Rascunhos da Revisão mantidos; aplique-os ou descarte-os antes de localizar alterações aplicadas
+689	{0}: nenhuma âncora de texto visível
+690	PDF: nenhuma âncora de página determinada para esta alteração
+691	{0}: a seleção continua além deste intervalo do código-fonte
+692	Copiar texto selecionado
+693	O documento mudou em outra exibição; reabra este parágrafo antes de editar.
+694	{0} · A prévia mostra o último XHTML válido. Corrija os erros do código-fonte para voltar a editar no modo Visual.
+695	Original somente leitura · {0}. Selecione texto para copiar com {1} ou com o menu de contexto. O conteúdo do livro não pode ser editado aqui.
+696	Selecionar parágrafo
+697	Documento ativo.
+698	{0} · {1}
+699	Fechar {0}
+700	Fechar documento
+701	Fechar documento {1} ({0})
+702	O fechamento do documento foi cancelado.
+703	Falha ao fechar o documento: {0}
+704	Fechar outras
+705	{0} fechado · recurso EPUB mantido
+706	Desencaixar
+707	Rascunho inválido não aplicado. Corrija o código-fonte antes de Aplicar, Salvar ou Exportar.
+708	Maximizar editor
+709	Mover guia para a esquerda
+710	Mover guia para a direita
+711	{0} movido para a guia {1} · rascunhos mantidos
+712	Fixada.
+713	Somente leitura. Selecione e copie texto.
+714	Mostrar em Recursos
+715	Dividir abaixo
+716	Dividir à direita
+717	{0} fixado no início de suas guias
+718	{0} não está mais fixado
+719	O documento mudou enquanto a pergunta de fechamento estava aberta. Fechamento cancelado.
+720	O projeto não foi salvo por completo. O documento permanece aberto.
+721	Rascunho não aplicado. Aplicar atualiza o livro; Salvar também grava o projeto.
+722	Desafixar guia
+723	Aguarde a operação atual do documento ou do arquivo.
+724	Editável. Nenhum rascunho não aplicado.
+725	O Visual mostra o último XHTML válido · Código inválido: {0}
+726	O rascunho inválido é mantido. O modo Visual não pode substituí-lo; corrija o código ou descarte o rascunho explicitamente.
+727	Atualizando prévia do Visual…
+728	 · HTML auxiliar · fora do spine
+729	 · Limite de capítulo
+730	Escolha um documento
+731	EPUB ATUAL
+732	EPUB atual
+733	Nenhum documento aberto. Escolha um recurso em Livro.
+734	{0} não carregado
+735	Abrir {0}
+736	EPUB ORIGINAL
+737	OCR ORIGINAL
+738	Original
+739	{0}, limite de recurso: {1}
+740	Revisão
+741	 · Documento de origem
+742	Exibição ativa.
+743	 (ativa)
+744	Mostra o recurso atual como código-fonte.
+745	Mostra uma prévia do livro com a tipografia e as cores compatíveis. Abra Código ou Dividido para ver o XHTML e o CSS completos. Os scripts do livro ficam inativos no modo Visual.
+746	 Selecione primeiro um recurso HTML.
+747	Mostra Código e Visual vinculados para o HTML atual.
+748	Exibição {0}{1}
+749	{0}{1} As mudanças de exibição preservam os rascunhos.{2}
+750	{0}: o código-fonte HTML não está disponível ({1})
+751	{0}: limite de texto correspondente mais próximo
+752	{0}: rascunho inválido do Código mantido
+753	Mude para Visual ou Dividido para mostrar os limites dos blocos.
+754	Fechar a guia do documento atual
+755	Preferências de exibição de Código e Dividido atualizadas
+756	Exibição Código: HTML XML CSS
+757	Comparar lê livros inteiros através dos limites dos arquivos XHTML. Mude para Editar para ver somente o recurso HTML atual.
+758	Layout contínuo
+759	Arquivo HTML atual
+760	Exibição Visual · prévia do XHTML
+761	Mude para Visual ou Dividido para mostrar a formatação direta.
+762	Papel e zoom do documento redefinidos
+763	Preferências de exibição do documento atualizadas · conteúdo do EPUB inalterado
+764	Exibição do EPUB inteiro
+765	Marcas de formatação
+766	Marcas de formatação ocultas; o conteúdo do livro não mudou.
+767	Marcas de formatação visíveis; o conteúdo do livro não mudou.
+768	Mover a guia do documento atual para a esquerda
+769	Mover a guia do documento atual para a direita
+770	Mova uma guia somente entre posições não fixadas.
+771	Próxima guia de documento
+772	As marcas de diferença do OCR mostram a comparação; mude para Comparar.
+773	Mude para Visual ou Dividido para mostrar as marcas de diferença do OCR.
+774	Abra outro documento para alternar entre guias.
+775	Ocultar quebras de página
+776	Quebras de página como linhas simples
+777	Quebras de página em zigue-zague
+778	Páginas
+779	As páginas estão disponíveis nas exibições Visual e Dividido. O modo Código usa linhas contínuas.
+780	Fixar guia
+781	Guia de documento anterior
+782	Redefinir papel e zoom do documento
+783	Selecione primeiro uma origem do livro.
+784	Selecione primeiro um recurso textual do livro.
+785	Selecione uma origem EPUB para alterar o editor ou a apresentação do documento. O PDF tem seus próprios controles de página.
+786	Selecione primeiro um documento HTML/XHTML do livro.
+787	Selecione primeiro uma origem HTML/XHTML do livro.
+788	Selecione um documento aberto do livro para fechar.
+789	Selecione um documento aberto do livro para reordenar.
+790	Quebra de linha
+791	Exibição Dividido: Código e Visual
+792	A régua está disponível nos modos Visual e Dividido.
+793	Mostrar ou ocultar a régua do documento
+794	Use Visual ou Dividido em uma origem do livro.
+795	Espaços em branco
+796	Espaços em branco ocultos; o conteúdo do livro não mudou.
+797	Espaços em branco visíveis; o conteúdo do livro não mudou.
+798	Faltam os dados do livro para a prévia.
+799	──── {0} · Limite de capítulo ────
+800	{0} é mostrado em sua própria janela.
+801	{0} voltou ao painel de documentos.
+802	{0} é mostrado em sua própria janela. Reencaixar o traz de volta para cá.
+803	Nenhum documento está em janela própria.
+804	Reencaixar
+805	Arraste até as guias de documentos para devolver o documento ao painel
+806	Selecione um documento aberto do livro para desencaixar.
+807	{0} · {1}{2} · local selecionado
+808	Este elemento não tem bloco visível no Visual. Use Código para examinar seu código-fonte.
+809	Ativar ou desativar a rolagem vinculada de Código e Visual
+810	Rolagem de Código e Visual vinculada para esta origem
+811	Código e Visual rolam de forma independente para esta origem
+812	Use Dividido em uma origem do livro para vincular as áreas de Código e Visual.
+813	Código
+814	Visual
+815	Nenhum documento selecionado
+816	Dividido
+817	Selecione texto em Código ou Visual para copiá-lo ou recortá-lo.
+818	Abra o parágrafo para edição ou use Código para recortar texto.
+819	Texto selecionado recortado para a área de transferência.
+820	Texto selecionado copiado para a área de transferência.
+821	Área de transferência
+822	Conteúdo
+823	Início
+824	Marca de página
+825	Colar como texto simples
+826	Colar especial…
+827	Pincel de formatação
+828	Diminuir recuo
+829	Aumentar recuo
+830	Antes…
+831	Depois…
+832	Espaço entre parágrafos
+833	Propriedades do bloco
+834	Atualizar da seleção
+835	Estilo ativo
+836	Galeria de estilos
+837	Modificar
+838	Localizar usos
+839	Definições
+840	Mesclar semelhantes
+841	Substituir
+842	Remover não usados
+843	Uso do estilo
+844	Otimização
+845	Biblioteca
+846	Galeria de temas do livro
+847	Aplicar tema
+848	Propriedades do tema
+849	Definições do tema
+850	Importar tema
+851	Exportar tema
+852	Inserir tabela…
+853	Da área de transferência
+854	Unicode…
+855	Símbolo
+856	Inserir marca
+857	Incremento automático
+858	Usar página do PDF…
+859	Links
+860	Ações de estilo
+861	Inventário de classes
+862	{0} já existe neste livro.
+863	Um novo documento precisa da extensão .xhtml.
+864	O NCX deve conter um mapa de navegação para que um capítulo de bibliografia possa ser vinculado a partir dele.
+865	A capa deve ser uma imagem JPEG, PNG, GIF, WebP ou SVG deste livro.
+866	Insira um título para o novo documento.
+867	Insira um nome de arquivo sem pastas, com letras, dígitos, hifens, sublinhados e pontos.
+868	Insira o rótulo da página impressa.
+869	Insira um rótulo para a entrada.
+870	Escolha o documento ou fragmento ao qual a entrada leva.
+871	Mantenha a extensão {0} para que o arquivo conserve seu tipo.
+872	Abra um EPUB da Revisão para adicionar, renomear, remover ou reordenar seus arquivos.
+873	Abra um EPUB da Revisão para editar os metadados do pacote.
+874	Adicionar uma lista de páginas exige um documento de navegação e um livro sem paginação existente.
+875	A página {0} não pode ser aplicada: {1}
+876	A página {0} aparece mais de uma vez na lista.
+877	#{0} em {1} não é uma marca de página.
+878	{0} é o destino de mais de uma página.
+879	Uma quebra de seção fica entre blocos de nível superior do corpo, ou no início ou no fim de um deles, com conteúdo dos dois lados.
+880	Coloque o cursor em um parágrafo, título ou outro bloco, ou selecione vários, para movê-los para outro documento.
+881	Entrada {0} ({1}): {2}
+882	A entrada está mais de um nível abaixo da entrada anterior.
+883	{1} não tem nenhum elemento com o ID {0}.
+884	{0}: “{1}” não tem ID que possa servir de destino
+885	{0} não é um documento de conteúdo.
+886	{0} não está no spine, por isso os leitores não podem chegar a ele pela ordem de leitura.
+887	{0} não pode avançar nem recuar mais no spine.
+888	{0} tem uma sobreposição de mídia que lê seu conteúdo em voz alta, por isso o conteúdo não pode ser movido para um documento sem essa sobreposição.
+889	{0} não tem um corpo que possa receber conteúdo.
+890	{0} não está no spine.
+891	{0} é o primeiro documento na ordem de leitura.
+892	{0} é o último documento na ordem de leitura.
+893	{0} não usa {1}, de que o conteúdo de {2} precisa para manter a aparência e o funcionamento. Adicione-o lá primeiro.
+894	{0} precisa manter pelo menos um bloco. Mescle os documentos para mover todos.
+895	O prefixo {0} significa outra coisa em {1}, por isso este conteúdo não pode ser movido para lá.
+896	{0} pertence ao contêiner EPUB e não pode ser renomeado nem removido.
+897	{0} ainda é referenciado (referências: {1}), por exemplo em {2}. Altere ou remova primeiro essas referências.
+898	Os arquivos do livro mudaram antes que a operação fosse aplicada. Tente novamente.
+899	{0} é o documento de navegação, de que um livro EPUB 3 precisa.
+900	O documento de navegação não tem um nav toc com uma lista de entradas.

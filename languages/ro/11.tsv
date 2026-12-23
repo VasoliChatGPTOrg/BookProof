@@ -1,0 +1,300 @@
+3001	Proiectul conține o intrare de arhivă duplicată: {0}
+3002	Proiectul conține o cale de arhivă necanonică: {0}
+3003	Proiectul depășește limita de dimensiune după decomprimare.
+3004	Manifestul proiectului conține un câmp duplicat: {0}
+3005	Manifestul proiectului este incompatibil sau incorect format la {0}. Proiectul nu a fost deschis sau modificat.
+3006	Asocierea paginilor din proiect conține o ancoră de calibrare nulă. Proiectul nu a fost deschis sau modificat.
+3007	Starea de revizuire a proiectului lipsește sau nu este validă (Options, Profile, Mapping sau Reviewed). Proiectul nu a fost deschis sau modificat.
+3008	Profilul de validare al proiectului nu este valid: {0} Proiectul nu a fost deschis sau modificat.
+3009	Versiunea proiectului lipsește sau nu este validă. BookProof acceptă versiunile de proiect 1 și 2.
+3010	Versiunea de proiect {0} nu este acceptată. Acest BookProof acceptă versiunile 1 și 2. Deschideți proiectul cu o versiune BookProof compatibilă; fișierul și spațiul de lucru curent sunt neschimbate.
+3011	Sursa s-a schimbat după previzualizare. Deschideți o previzualizare nouă înainte de a aplica editările.
+3012	Originalul este doar în citire.
+3013	Manifestul proiectului trebuie să fie un obiect JSON.
+3014	Revizia s-a schimbat în timpul aplicării ciornelor; reîncercați cu cartea curentă.
+3015	Revizia trebuie să fie un EPUB.
+3016	Sesiunea s-a schimbat în timpul restaurării istoricului. Lucrul curent este păstrat.
+3017	Setări de andocare neacceptate; s-au restaurat valorile implicite sigure ale instrumentelor. Salvați o copie de compatibilitate.
+3018	Aspect salvat al spațiului de lucru neacceptat; pentru acest aspect s-au restaurat valorile implicite sigure.
+3019	Versiune neacceptată a setărilor spațiului de lucru; s-au restaurat vizualizările implicite.
+3020	Setările spațiului de lucru nu au putut fi restaurate complet. Salvați o copie de compatibilitate cu alt nume de fișier; proiectul original trebuie să rămână neschimbat.
+3021	Activare corectare automată pentru cuvintele tastate
+3022	Corectare și înainte de punctuația tastată
+3023	Introduceți câte o regulă pe linie: limba, cuvântul sursă și înlocuirea, separate prin taburi.
+3024	Aceste setări se aplică acestui proiect și listei lui explicite de înlocuiri.
+3025	Păstrare majuscule la potrivirea unui cuvânt
+3026	Diagnostic OCR integrat
+3027	Furnizorul de gramatică nu este disponibil pentru {0}.
+3028	Revizuiți fiecare sugestie în context înainte de a edita nume sau termeni necunoscuți.
+3029	Nu s-au găsit cuvinte cu alfabete amestecate.
+3030	Nu s-au găsit posibile erori OCR în acest domeniu.
+3031	Nu există ignorări de corectură salvate sau temporare.
+3032	{0} · {1} · {2} · {3}
+3033	Revizuiți aceste posibile erori OCR în contextul lor din sursă.
+3034	Activați furnizorul OCR în „Opțiuni de corectură” pentru a rula verificările OCR.
+3035	Posibilă întrerupere de rând din OCR
+3036	Posibilă literă asemănătoare din alt alfabet
+3037	Posibil text duplicat
+3038	Verificări incluse într-o rulare a corecturii
+3039	Domeniu de verificare implicit
+3040	Acest dicționar conține deja termenul pentru limba selectată.
+3041	Intrări de exportat: {0}.
+3042	Acest dicționar nu are intrări de exportat.
+3043	Duplicate în fișier: {0}. Intrări existente: {1}. Intrări noi: {2}.
+3044	Limba {0} · {1} · intrări: {2}
+3045	Intrare nouă
+3046	Eliminare intrare
+3047	Domeniul dicționarului
+3048	Termen
+3049	Salvare intrare
+3050	Selectați o ignorare pentru a-i găsi sursa sau a o elimina.
+3051	{0} · Intrări în proiect: {1} · Intrări personale: {2}
+3052	Selectați codurile de limbă de inclus în corectura automată pentru acest proiect.
+3053	Ligaturi de prezentare
+3054	Furnizor OCR
+3055	Ortografia și gramatica sunt omise când furnizorii lor nu sunt disponibili.
+3056	Dicționarele furnizorilor sunt doar în citire.
+3057	Dezactivat
+3058	{0} · {1}\n{2} → {3}
+3059	Toate limbile
+3060	Alegeți ce reguli de diagnosticare rulează în acest proiect pentru toate limbile sau pentru o anumită limbă.
+3061	Posibile probleme: {0}.
+3062	Se verifică domeniul selectat
+3063	Aceste preferințe se salvează cu proiectul.
+3064	Eliminare toate ignorările
+3065	Eliminare ignorare selectată
+3066	Posibile pasaje repetate ({0})
+3067	Respingere constatare
+3068	{0} · Prima poziție {1} · Poziția repetată {2}
+3069	Salt la prima apariție
+3070	Salt la pasajul repetat
+3071	Nu au mai rămas constatări de duplicate
+3072	Opțiuni de corectare automată
+3073	Liste de înlocuiri pentru corectare automată
+3074	Verificare
+3075	Curățare ligaturi în domeniu
+3076	Gramatică
+3077	Gestionare dicționare
+3078	Gestionare listă de ignorări
+3079	Gestionare limbi
+3080	Alfabete amestecate
+3081	Verificări OCR
+3082	Erori OCR
+3083	Dicționar personal
+3084	Dicționarul proiectului
+3085	Opțiuni de corectură
+3086	Reguli de corectură
+3087	Text repetat
+3088	Înlocuire toate constatările similare
+3089	Ortografie
+3090	{0} · Alfabete {1} · Sugestie {2} · Poziție în sursă {3}
+3091	Nicio înlocuire sigură
+3092	Niciun dicționar ortografic pentru {0}. Puneți un fișier .bookproofdict pentru această limbă în {1}.
+3093	Dicționare
+3094	Tipografie
+3095	Filtrare constatări
+3096	Afișează numai constatările al căror text, dovadă, fișier sau sugestie conține acest text; comenzile anterior și următor urmează lista filtrată.
+3097	Această constatare nu are înlocuire automată.
+3098	{0} ({1})
+3099	{0} · caracterul {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Limba {2}\n{3}\nSugestie: {4}
+3103	linia {0}, coloana {1}
+3104	{0} · corectura unei singure cărți după dicționare și reguli; nu este necesară o carte de referință.
+3105	Rulați „Verificare” pentru a afișa problemele de corectură ale reviziei curente.
+3106	Acceptat
+3107	Ignorat
+3108	Sugestii
+3109	Alegeți înlocuirea de aplicat constatării selectate și constatărilor similare.
+3110	Nicio sugestie de corectură selectată
+3111	Panou cu probleme de corectură
+3112	Nerezolvate
+3113	Dicționarul personal s-a schimbat. Redeschideți-l înainte de a salva editările.
+3114	Probleme
+3115	Înlocuiri de corectură aplicate: {0}.
+3116	Acceptare toate sugestiile din listă
+3117	Înlocuire sugestie de corectură
+3118	Context în sursă
+3119	Text selectat
+3120	Lista de înlocuiri importată trebuie să fie UTF-8.
+3121	Eliminați toate ignorările de corectură din listă?
+3122	Eliminați această ignorare de corectură? {0}
+3123	Nu s-a putut găsi o poziție curentă în sursă pentru această ignorare.
+3124	S-a exportat dicționarul în {0}.
+3125	Intrări de dicționar importate: {0}.
+3126	S-a adăugat termenul în dicționar.
+3127	Constatările eliminate pot reapărea la următoarea verificare.
+3128	{0} · {1} · {2} · {3}
+3129	Sesiune · {0} · {1} la {2}
+3130	Corectare cuvânt tastat
+3131	Alegeți o destinație cu extensia .bookproofdict.
+3132	Acordul dintre subiect și predicat în „{0}”. Verb sugerat: „{1}”.
+3133	Alegeți un fișier de dicționar BookProof acceptat.
+3134	Alegeți pentru dicționar o destinație diferită de proiect și de fișierele lui de intrare.
+3135	Fișierul de dicționar este gol sau depășește limita de dimensiune.
+3136	{0} → {1}
+3137	Selectați un singur termen, într-o singură limbă.
+3138	„{0}” lipsește din dicționarul ortografic instalat.
+3139	Spațiu dublu
+3140	{0}: „{1}” → „{2}”
+3141	Spațiu neseparator lipsă înainte de punctuație
+3142	Spațiu înainte de punctuație
+3143	Nicio constatare de corectură nu corespunde filtrului.
+3144	Această apariție a fost ignorată pentru sesiunea curentă.
+3145	Ignorați constatările similare pentru „{0}” în {1}, în domeniul {2}?
+3146	Regula de ignorare a fost salvată în acest proiect.
+3147	Verificare în timp real a sursei modificate
+3148	Excludere interval de la verificări
+3149	Acest interval este exclus de la corectură în acest proiect.
+3150	Acest interval urmează din nou corectura moștenită.
+3151	Restaurare corectură moștenită
+3152	Excludere selecție de la corectură
+3153	Verificarea în timp real este întreruptă, deoarece ciorna nu este validă.
+3154	Se așteaptă un text valid al reviziei pentru verificare.
+3155	Această constatare este deja acceptată sau ignorată.
+3156	Originalul și PDF-ul sunt doar în citire. Mergeți la constatare în revizie pentru a o corecta sau ignora.
+3157	Ignorare toate
+3158	Ignorare o dată
+3159	Selectați mai întâi o constatare de corectură.
+3160	Verificare în timp real
+3161	Problema anterioară
+3162	Problema următoare
+3163	Verificări tipografice
+3164	Navigare prin problemele de corectură
+3165	Cuprins
+3166	Copertă
+3167	Autor
+3168	Ciorne
+3169	Identificator
+3170	Revizie
+3171	Titlu
+3172	ciorne nevalide: {0}; corectați-le sau renunțați la ele
+3173	indicat în documentul de navigare
+3174	lipsește
+3175	toate modificările sunt aplicate
+3176	ciorne modificate: {0}; exportul le aplică
+3177	rezultatele descriu revizia aplicată, nu ciornele modificate: {0}
+3178	erori care blochează exportul: {0}
+3179	la zi, fără erori sau avertismente
+3180	erori: {0}; profilul permite exportul
+3181	nu a reușit: {0}
+3182	nu a fost rulată încă
+3183	învechită; rulați-o din nou
+3184	la zi, avertismente: {0}
+3185	Atenție
+3186	Blochează exportul
+3187	Pregătit
+3188	Exportul este posibil. Elemente care necesită atenție: {0}.
+3189	Exportul este blocat. Elemente care îl blochează: {0}.
+3190	Verificări ale publicației
+3191	Pregătirea publicației
+3192	Ce are revizia și ce îi mai lipsește pentru export. Elementele care blochează opresc exportul EPUB; celelalte merită o privire înainte de publicare. Aici nu se modifică nimic.
+3193	Publicația este pregătită pentru export.
+3194	{0} · {1}: {2}
+3195	Rezolvare element selectat
+3196	Panou de publicație
+3197	{0} · {1} · capitole: {2}. Afișat din revizia aplicată; ciorne în așteptare: {3}. {4}
+3198	Pregătirea publicației: {0}
+3199	Publicație
+3200	Publicare
+3201	Verificare prel.
+3202	EPUBCheck
+3203	Imprimare / PDF
+3204	Export
+3205	Culoare
+3206	Albastru
+3207	Verde
+3208	Roz
+3209	Galben
+3210	Text adnotat: „{0}”
+3211	Notă
+3212	Numele semnului de carte
+3213	Ieșire din ecranul liber
+3214	Instrumente de citire
+3215	Salt la pagina-sursă
+3216	Introduceți o culoare de forma #RRGGBB și o lățime de la {0} la {1}.
+3217	Culoarea și lățimea nu au putut fi salvate.
+3218	Cerneală chihlimbarie
+3219	Cerneală albastră
+3220	Culoare ca #RRGGBB
+3221	Cerneală verde
+3222	Cerneală roșie
+3223	Instrument
+3224	Cerneală ({0})
+3225	Marker
+3226	imagine
+3227	S-a deschis cerneala de pe „{0}”.
+3228	Stilou
+3229	Creion
+3230	S-a eliminat cerneala de pe „{0}”; „Anulare” o readuce.
+3231	Text sub cerneală
+3232	Setări stilou și marker
+3233	Grosimea liniei
+3234	Redenumire semn de carte
+3235	Semnul de carte își păstrează locul în {0}. Un nume gol revine la textul marcat.
+3236	Adăugare notă
+3237	Cerneală
+3238	Etichetă de pagină
+3239	Pagini-sursă
+3240	Cartea nu are listă de pagini; paginile provin din marcatorii ei de pagină.
+3241	Paginile provin din lista de pagini a cărții.
+3242	Intrări din lista de pagini care nu duc nicăieri și nu sunt afișate: {0}.
+3243	Filtrare semne de carte
+3244	Semne de carte
+3245	S-a adnotat „{0}”; cartea este neschimbată.
+3246	Textul adnotat apare de mai multe ori; este selectată cea mai apropiată apariție.
+3247	S-a actualizat adnotarea de pe „{0}”.
+3248	Căutare în adnotări
+3249	S-a deschis adnotarea de pe „{0}”.
+3250	S-a eliminat adnotarea de pe „{0}”.
+3251	Textul adnotat „{0}” nu mai este în {1}.
+3252	S-a adăugat semnul de carte: {0}
+3253	mai multe potriviri
+3254	Mai multe locuri din {1} corespund cu „{0}”; este selectat cel mai apropiat, iar semnul de carte este neschimbat.
+3255	{0}, din {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	text lipsă
+3259	mutat
+3260	S-a eliminat semnul de carte: {0}
+3261	S-a redenumit semnul de carte: {0}
+3262	Textul marcat de semnul de carte „{0}” nu mai este în {1}.
+3263	{0}%
+3264	Progresul citirii: {0}% din carte · {1}
+3265	Progresul citirii: deschideți un document din ordinea de citire
+3266	Adăugare semn de carte
+3267	Adnotări
+3268	Editare adnotare
+3269	Salt la adnotare
+3270	Salt la semnul de carte
+3271	Eliminare adnotare
+3272	Eliminare semn de carte
+3273	Afișare adnotări
+3274	Spațiul de lucru este afișat din nou.
+3275	Ecran liber: mutați indicatorul la marginea de sus pentru panglică; Escape restaurează spațiul de lucru.
+3276	Note în ambele margini
+3277	Note în marginea din stânga
+3278	Fără margine pentru note
+3279	Note în marginea din dreapta
+3280	Margini pentru note
+3281	Lățimea marginii pentru note
+3282	Coloane
+3283	Coloane automate
+3284	Coloane: {0}
+3285	O coloană
+3286	Întrerupere coloane la paginile-sursă
+3287	Alegeți mai întâi mai multe coloane sau coloane automate.
+3288	Înapoi în cuprins
+3289	Înainte în cuprins
+3290	Ștergere linii de cerneală
+3291	Desenare cu markerul
+3292	Desenare cu stiloul
+3293	Desenare cu creionul
+3294	Pagina-sursă următoare
+3295	Pagina-sursă anterioară
+3296	Începutul cărții
+3297	Sfârșitul cărții
+3298	Capitolul următor
+3299	Titlul următor
+3300	Ecranul următor

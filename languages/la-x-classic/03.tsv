@@ -1,0 +1,300 @@
+601	Tantum legendum · Fons vitiosus
+602	{0} — in hoc libro
+603	{0} — genus commune CSS
+604	{0} — in machina deest
+605	Solus fons libri, qui in usu est. Puncta aspectus formam legendi regunt, non numeros paginarum impressarum nec CSS exportatum.
+606	Adhibe aspectum
+607	Litterae libri
+608	Ars typographica EPUB
+609	Margo imus
+610	Medium
+611	Fons supra speciem
+612	Optata fontis et utriusque
+613	Fons iuxta speciem
+614	Magnitudo litterarum fontis
+615	Magnitudo litterarum fontis · res in usu
+616	Amplitudo fontis (%) · amplitudinem documenti multiplicat
+617	Amplitudo fontis in centesimis
+618	Color CSS (#RRGGBB)
+619	Optata aspectus documenti
+620	Nullus margo 30% mensurae suae chartae excedere potest.
+621	Permitte complicationem XML/CSS
+622	Sequere CSS libri
+623	Forma litterarum
+624	Illustra tesseras XML / uncos CSS inter se respondentes
+625	Columnae recessus · Tab / Shift+Tab adversaria mutant
+626	Exaequa
+627	Aequa latitudine
+628	Aequabilis ad emendandum
+629	Conspectus versuum huius rei, si vis. Preme aut sagittis utere, ut per versus fontis eas scripto non mutato.
+630	Altitudo chartae
+631	Latitudo chartae
+632	Ars typographica
+633	Litterae legendi
+634	Margines legendi
+635	Aequa latitudine
+636	Lector magnitudinem, intervalla, latitudinem scripti deligit, neque ullus octonarius libri mutatur.
+637	1 Nota ima minoribus litteris scribitur quam ipsum scriptum.
+638	Altera particula ostendit, quantum inter particulas intersit et quo modo versus latitudine et directione delectis frangantur.
+639	Paginae mensura
+640	Sine apicibus
+641	Fuscus
+642	Cum apicibus
+643	Constituta legendi
+644	Amplitudo legendi (%)
+645	Chartam latitudini areae accommoda
+646	Versus intra aream flectuntur. Si charta certam latitudinem habet, in transversum movere potes. Fons et PDF suam dispositionem servant.
+647	Revoca chartam et amplitudinem
+648	Figura legendi
+649	Sine apicibus
+650	Cum apicibus
+651	Ostende lineas recessuum
+652	Ostende conspectum fontis
+653	Ostende conspectum fontis (versus)
+654	Dispositio utriusque
+655	Dispositio utriusque · fons libri in usu
+656	Margo summus
+657	Latitudo scripti maxima (px)
+658	Eadem forma litterarum, eadem amplitudine, eadem latitudine columnae in utraque area speciei utere. Margines punctati ea notant, quae parem non habent. Spatiis proximus locus certo congruens iuxta ponitur. Figurae libri et PDF sua constituta servant.
+659	Magnitudo litterarum (pt)
+660	Constituta litterarum aequabilium
+661	Mensurae
+662	Recessus spatiis fac
+663	Puncta aspectus
+664	Optata aspectus: {0}
+665	Flecte versus fontis
+666	Amplitudo
+667	Haec pars electa intra unam rem XHTML manere debet.
+668	Iam delineare potes: ubicumque in pagina speciei duc lineas. Instrumentum iterum delige, ut scriptum more solito eligas.
+669	Spongia in usu est: preme lineam in specie aut trahe per plures, ut totas deleas. Spongiam iterum delige, ut desinas.
+670	Delineatio finita est; iam scriptum eligis.
+671	Hic nulla linea atramenti est, quam deleas.
+672	Una linea atramenti addita est; liber idem manet.
+673	Una linea atramenti deleta est.
+674	Claude alterum aspectum
+675	Alter aspectus clausus est.
+676	{0} in altero aspectu eorundem adversariorum ostenditur.
+677	Nullum documentum divisum est.
+678	Alter aspectus
+679	Fons
+680	Species
+681	Alter aspectus: {0}
+682	Alter aspectus: {0} {1}, eadem adversaria
+683	Elige documentum libri apertum, quod dividas.
+684	Prospectus paratur…
+685	Prospectus: {0}
+686	Mutatio electa reperta est · sola area in usu
+687	Mutatio electa reperta est · areae coniunctae
+688	Adversaria recognitionis servata sunt; adhibe ea aut abice, priusquam mutationes receptas quaeras
+689	{0}: in scripto conspicuo nulla ancora est
+690	PDF: huic mutationi nulla pagina certa respondet
+691	{0}: pars electa ultra hunc tractum fontis pergit
+692	Exscribe scriptum electum
+693	Documentum in alio aspectu mutatum est; hanc particulam iterum aperi, priusquam mutes.
+694	{0} · Prospectus postremum XHTML rectum ostendit. Corrige menda fontis, ut in specie scribere pergas.
+695	Exemplar tantum legendum · {0}. Elige scriptum, ut id per {1} aut per indicem iussorum loci exscribas. Liber hic mutari non potest.
+696	Elige particulam
+697	Documentum in usu.
+698	{0} · {1}
+699	Claude: {0}
+700	Claude documentum
+701	Claude ({0}) documentum {1}
+702	Documentum clausum non est.
+703	Documentum claudi non potuit: {0}
+704	Claude ceteras
+705	Clausum: {0} · res EPUB servata
+706	Solve
+707	Adversaria vitiosa nondum adhibita. Corrige fontem, priusquam iussis “Adhibe”, “Serva”, “Exporta” utaris.
+708	Amplifica aream scribendi
+709	Move tabellam sinistrorsum
+710	Move tabellam dextrorsum
+711	{0} ad tabellam {1} motum est · adversaria servata
+712	Fixa.
+713	Tantum legendum. Elige et exscribe scriptum.
+714	Ostende inter res libri
+715	Divide deorsum
+716	Divide dextrorsum
+717	{0} in initio tabellarum suarum fixum est
+718	{0} non iam fixum est
+719	Dum de claudendo rogaris, documentum mutatum est. Clausum non est.
+720	Inceptum non totum servatum est. Documentum apertum manet.
+721	Adversaria nondum adhibita. Iusso “Adhibe” liber renovatur; iusso “Serva” inceptum quoque servatur.
+722	Refige tabellam
+723	Exspecta, dum opus documenti aut fasciculi, quod nunc fit, perficiatur.
+724	Mutari potest. Adversaria nondum adhibita nulla.
+725	Species postremum XHTML rectum ostendit · fons vitiosus: {0}
+726	Adversaria vitiosa servantur. Species ea mutare non potest; corrige fontem aut adversaria ipse abice.
+727	Prospectus speciei renovatur…
+728	 · HTML adiunctum · extra ordinem legendi
+729	 · Finis capitis
+730	Delige documentum
+731	EPUB PRAESENS
+732	EPUB praesens
+733	Nullum documentum apertum est. Delige rem libri.
+734	{0}: nihil adhuc apertum est
+735	Aperi: {0}
+736	EXEMPLAR EPUB
+737	OCR EXEMPLAR
+738	exemplar
+739	Finis rei ({0}): {1}
+740	recognitio
+741	 · Documentum fontis
+742	Aspectus in usu.
+743	 (in usu)
+744	Rem praesentem ut fontem ostende.
+745	Librum cum litteris et coloribus permissis prospice. Aperi fontem aut utrumque, ut totum XHTML et CSS videas. Mandata libri in specie quiescunt.
+746	 Prius elige rem HTML.
+747	Fontem et speciem coniunctam eiusdem HTML ostende.
+748	Aspectus: {0}{1}
+749	{0}{1} Aspectu mutato adversaria servantur.{2}
+750	{0}: fons HTML praesto non est ({1})
+751	{0}: proximus finis scripti congruentis
+752	{0}: adversaria fontis vitiosa servata
+753	Transi ad speciem aut utrumque, ut fines membrorum ostendas.
+754	Claude tabellam praesentem
+755	Optata fontis et utriusque renovata sunt
+756	Aspectus fontis: HTML XML CSS
+757	Comparatio totos libros trans fines fasciculorum XHTML legit. Transi ad officinam scribendi, ut solam rem HTML praesentem videas.
+758	Dispositio continua
+759	Fasciculus HTML praesens
+760	Aspectus speciei · prospectus XHTML
+761	Transi ad speciem aut utrumque, ut separatim conformata ostendas.
+762	Charta et amplitudo documenti revocatae sunt
+763	Optata aspectus documenti renovata sunt · EPUB non mutatum
+764	Aspectus totius EPUB
+765	Signa conformationis
+766	Signa conformationis occultata sunt; liber non mutatus.
+767	Signa conformationis ostenduntur; liber non mutatus.
+768	Move tabellam praesentem sinistrorsum
+769	Move tabellam praesentem dextrorsum
+770	Tabellam solum inter loca non fixa move.
+771	Tabella proxima
+772	Signa discriminum OCR comparationem ostendunt; transi ad comparationem.
+773	Transi ad speciem aut utrumque, ut signa discriminum OCR ostendas.
+774	Aperi aliud documentum, ut tabellam mutes.
+775	Occulta divisiones paginarum
+776	Divisiones paginarum: lineae rectae
+777	Divisiones paginarum: lineae fractae
+778	Paginae
+779	Paginae in specie aut utroque praesto sunt. Fons versus continuos habet.
+780	Fige tabellam
+781	Tabella prior
+782	Revoca chartam et amplitudinem documenti
+783	Prius elige fontem libri.
+784	Prius elige rem libri scriptam.
+785	Elige EPUB, ut aream scribendi aut aspectum documenti mutes. PDF sua paginarum instrumenta habet.
+786	Prius elige documentum libri HTML/XHTML.
+787	Prius elige fontem libri HTML/XHTML.
+788	Elige documentum libri apertum, quod claudas.
+789	Elige documentum libri apertum, quod alio loco ponas.
+790	Flecte versus
+791	Uterque aspectus: fons et species
+792	Amussis in specie aut utroque praesto est.
+793	Ostende aut occulta amussim
+794	Specie aut utroque in fonte libri utere.
+795	Spatia
+796	Spatia occultata sunt; liber non mutatus.
+797	Spatia ostenduntur; liber non mutatus.
+798	Liber prospectus deest.
+799	──── {0} · Finis capitis ────
+800	{0} in sua fenestra ostenditur.
+801	{0} in aream documentorum rediit.
+802	{0} in sua fenestra ostenditur. Iusso “Religa” huc redit.
+803	Nullum documentum in sua fenestra est.
+804	Religa
+805	Trahe ad tabellas documentorum, ut documentum in aream redeat
+806	Elige documentum libri apertum, quod solvas.
+807	{0} · {1}{2} · locus electus
+808	Hoc elementum in specie nullum membrum conspicuum habet. Fontem eius in fonte inspice.
+809	Coniunge aut seiunge motum fontis et speciei
+810	Motus fontis et speciei in hoc fonte coniunctus est
+811	Fons et species in hoc fonte separatim moventur
+812	Utroque in fonte libri utere, ut fontem et speciem coniungas.
+813	Fons
+814	Species
+815	Nullum documentum electum
+816	Utrumque
+817	Elige scriptum in fonte aut specie, ut id exscribas aut excidas.
+818	Aperi particulam ad scribendum aut fonte utere, ut scriptum excidas.
+819	Scriptum electum excisum et in pugillares relatum est.
+820	Scriptum electum in pugillares exscriptum est.
+821	Pugillares
+822	Contentum
+823	Initium
+824	Signum paginae
+825	Appone scriptum simplex
+826	Appone aliter…
+827	Conformationis penicillus
+828	Minue recessum
+829	Auge recessum
+830	Ante…
+831	Post…
+832	Intervallum particularum
+833	Proprietates membri
+834	Renova ex electis
+835	Figura in usu
+836	Pinacotheca figurarum
+837	Muta
+838	Reperi usus
+839	Definitiones
+840	Coniunge similes
+841	Substitue
+842	Tolle inutiles
+843	Usus figurarum
+844	Purgatio figurarum
+845	Bibliotheca
+846	Pinacotheca habituum libri
+847	Adhibe habitum
+848	Proprietates habitus
+849	Definitiones habitus
+850	Importa habitum
+851	Exporta habitum
+852	Insere tabulam…
+853	E pugillaribus
+854	Unicode…
+855	Signum
+856	Insere signum
+857	Numera deinceps
+858	Utere pagina PDF…
+859	Vincula
+860	Opera figurarum
+861	Census classium
+862	{0} in hoc libro iam exstat.
+863	Nomen novi documenti in .xhtml exire debet.
+864	In NCX index itinerum esse debet, priusquam vinculum ad caput indicis operum inde ducatur.
+865	Involucrum imago JPEG, PNG, GIF, WebP aut SVG huius libri esse debet.
+866	Scribe titulum novi documenti.
+867	Scribe nomen fasciculi sine capsis; utere litteris, numeris, virgulis, lineis imis, punctis.
+868	Scribe numerum paginae impressae.
+869	Scribe appellationem rei.
+870	Delige documentum aut ancoram, ad quam res ducat.
+871	Serva finem nominis {0}, ut genus fasciculi idem maneat.
+872	Aperi recognitionem EPUB, ut fasciculos addas, tollas, aliter nomines aut ordines.
+873	Aperi recognitionem EPUB, ut notitiam sarcinae mutes.
+874	Ut index paginarum addatur, opus est documento viarum et libro, qui paginarum numeros nondum habeat.
+875	Pagina {0} adhiberi non potest: {1}
+876	Pagina {0} plus quam semel enumeratur.
+877	#{0} in {1} non est signum paginae.
+878	{0} plurium paginarum meta est.
+879	Divisio partis inter membra summa corporis aut in initio finive eorum ponitur, ita ut utrimque aliquid sit.
+880	Pone locum scribendi in particula, inscriptione aliove membro aut plura elige, ut ea in aliud documentum moveas.
+881	Res {0} ({1}) adhiberi non potest: {2}
+882	Haec res plus quam uno gradu inferior est quam res antecedens.
+883	{1} nullum elementum cum ID {0} habet.
+884	{0}: “{1}” ID non habet, ad quod vinculum ducat
+885	{0} non est documentum scripti.
+886	{0} in ordine legendi non est; itaque lectores ordine legentes eo pervenire non possunt.
+887	{0} in ordine legendi longius moveri non potest.
+888	{0} vocem adiunctam habet, quae scriptum recitat; itaque scriptum eius in documentum sine ea voce moveri non potest.
+889	{0} corpus non habet, quod aliquid continere possit.
+890	{0} in ordine legendi non est.
+891	{0} primum documentum ordinis legendi est.
+892	{0} postremum documentum ordinis legendi est.
+893	{0} non utitur {1}, sine quo scriptum ex {2} aliam speciem aut vim habebit. Prius id ibi adde.
+894	{0} saltem unum membrum retinere debet. Coniunge documenta, ut omnia moveas.
+895	Praefixum {0} in {1} aliud significat; itaque hoc scriptum eo moveri non potest.
+896	{0} ad arcam EPUB pertinet, neque nomen eius mutari neque ipsum tolli potest.
+897	{0} adhuc commemoratur (mentiones: {1}), exempli causa in {2}. Prius has mentiones muta aut tolle.
+898	Fasciculi libri mutati sunt, priusquam opus adhiberetur. Tempta iterum.
+899	{0} documentum viarum est, quo liber EPUB 3 carere non potest.
+900	Documentum viarum elementum nav generis toc cum enumeratione rerum non habet.

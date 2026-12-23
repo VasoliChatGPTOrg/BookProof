@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Próxima alteração visível ({0})
+3903	Nenhuma alteração selecionada
+3904	Pendente
+3905	Alteração visível anterior ({0})
+3906	Copia o texto do Original para a Revisão (Original → Revisão); o Original nunca muda.
+3907	Restaurar original
+3908	Conferida
+3909	Vincular rolagem de Código e Visual
+3910	Vincula as áreas visíveis dentro desta origem. Alterar esta preferência mantém as duas posições.
+3911	Sincronizar
+3912	{0} · {1}. {2}
+3913	Sincronizar agora alinha a partir do painel ativo. Os painéis excluídos continuam independentes.
+3914	Travada
+3915	Manual
+3916	Sincronizar agora
+3917	Alinhar as origens selecionadas a partir do painel ativo.
+3918	Opções de sincronização
+3919	A=A
+3920	Alterações: {0} · processamento local
+3921	A alteração selecionada não tem mais uma âncora única no Original. Selecione uma alteração atual.
+3922	A navegação em uma origem selecionada é acompanhada automaticamente.
+3923	As posições ficam independentes até você usar Sincronizar agora.
+3924	Sincronização {0} · {1}
+3925	Grupo de sincronização: {0} · painéis excluídos continuam independentes
+3926	Os painéis sincronizados deslizam até a passagem do painel principal.
+3927	Os painéis sincronizados mostram de imediato a passagem do painel principal.
+3928	Conferidas: {0} / {1}
+3929	Escolha um destino .json para o relatório de conferência da comparação.
+3930	O relatório de conferência da comparação deve usar um caminho diferente do Original, da Revisão, do PDF e do projeto de entrada.
+3931	A comparação mudou durante a escolha do destino; exporte novamente o relatório de conferência.
+3932	Relatório de conferência exportado. Diferenças: {0} (não resolvidas: {1}, conferidas: {2}, puladas: {3}, restauradas: {4}).
+3933	Arquivos de código-fonte com diferenças: {0}.
+3934	O código-fonte XHTML e CSS é idêntico.
+3935	Alteração 1 de 24 · Correção de OCR
+3936	Trocar painéis de texto
+3937	Aplicar correção e avançar
+3938	Comparar notas de rodapé e notas de fim
+3939	Comparar texto principal
+3940	Comparar texto principal e notas de rodapé
+3941	Primeira alteração visível
+3942	Última alteração visível
+3943	Nenhuma alteração corresponde aos filtros atuais.
+3944	Abra um Original e uma Revisão para comparar o conteúdo.
+3945	Restaurar texto do Original na alteração selecionada
+3946	Selecione primeiro uma alteração visível.
+3947	Alternar agrupamento de Alterações por arquivo
+3948	Alternar hifens opcionais ignorados na comparação
+3949	Alternar espaços em branco ignorados na comparação
+3950	Alternar inclusão de texto oculto na comparação
+3951	Alternar estado de conferência
+3952	Comparar código-fonte XHTML e CSS
+3953	Abra um Original e uma Revisão para comparar o código-fonte deles.
+3954	Aceitar a Revisão na alteração selecionada
+3955	Aceitar trechos visíveis no arquivo selecionado…
+3956	Aceitar fila visível de Alterações…
+3957	Selecione uma alteração visível com arquivo de código-fonte antes de gerar a prévia deste escopo.
+3958	Aplique a correção pendente ou restaure o texto da Revisão antes de aceitar um lote.
+3959	A comparação ou o escopo do lote mudou. Abra novamente a prévia do lote.
+3960	Detalhe do texto
+3961	Confirmar alteração
+3962	Editar manualmente
+3963	Pular alteração
+3964	Marcar não resolvida
+3965	Alterações selecionadas
+3966	Conferir alterações selecionadas
+3967	Relatório de conferência da comparação
+3968	Alteração {0} pulada; ela continua não conferida e os livros não mudaram.
+3969	A alteração selecionada não tem decisão para limpar.
+3970	A alteração {0} voltou a ficar não resolvida; os livros mantêm todas as edições.
+3971	Selecione uma ou mais alterações na lista Alterações; Ctrl ou Shift amplia a seleção.
+3972	Abra os dois livros e aguarde o fim da comparação antes de exportar o relatório de conferência.
+3973	Tipografia uniforme
+3974	Abra Comparar para usar tipografia uniforme nos dois painéis Visual.
+3975	Escolha um arquivo .bpworkspace para o espaço de trabalho.
+3976	{0} ({1})
+3977	Não é possível ler o arquivo do espaço de trabalho.
+3978	O arquivo do espaço de trabalho ultrapassa o limite de caracteres: {0}.
+3979	O arquivo do espaço de trabalho deve usar um caminho diferente das origens abertas.
+3980	O limite de espaços de trabalho personalizados foi atingido: {0}.
+3981	Arquivos de espaço de trabalho da versão {0} não são compatíveis.
+3982	O espaço de trabalho menciona {0} mais de uma vez.
+3983	A entrada “{0}” do espaço de trabalho não é válida.
+3984	O espaço de trabalho não mostra nenhuma guia da faixa de opções.
+3985	O espaço de trabalho abre com a guia “{0}”, que ele não mostra.
+3986	O layout do espaço de trabalho não pertence ao tipo de trabalho dele.
+3987	Um espaço de trabalho, guia ou grupo da faixa de opções precisa de um nome dentro do limite de caracteres: {0}.
+3988	Aplicar rascunhos
+3989	Limpar HTML
+3990	Contínuo
+3991	Papel escuro no documento
+3992	Descartar rascunho
+3993	EPUB inteiro
+3994	Nota de rodapé
+3995	HTML
+3996	Imagem
+3997	Link
+3998	Apresentação
+3999	Revisão de texto
+4000	Redimensionar colunas das origens…
+4001	Régua
+4002	Tamanho
+4003	Estrutura
+4004	Tabela
+4005	Perfil
+4006	Item do sumário
+4007	Referências
+4008	Hiperlink
+4009	Editar CSS
+4010	Livro inteiro
+4011	Escopo do código
+4012	Aplicar seleção
+4013	Aplicar tudo
+4014	Editar sumário
+4015	Ordem do spine
+4016	Idioma do livro
+4017	Capa
+4018	Identificadores
+4019	Pacote
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportar relatório
+4024	Escopo
+4025	Verificações
+4026	Idioma da seleção
+4027	Adicionar palavra
+4028	Ignorar
+4029	Listas de substituição…
+4030	Autocorreção
+4031	Corrigir erros de OCR
+4032	Normalizar tipografia
+4033	Limpeza
+4034	Opções…
+4035	Limpeza de texto
+4036	Problema anterior
+4037	Próximo problema
+4038	Ocorrências
+4039	Problemas
+4040	Gravidade
+4041	Perfis
+4042	EPUBCheck
+4043	Todos os problemas
+4044	OCR
+4045	Filtro de problemas
+4046	Paginado
+4047	Limites dos blocos
+4048	Formatação direta
+4049	Diferenças de OCR
+4050	Painel de pesquisa
+4051	Pesquisar
+4052	Mais painéis
+4053	Edição
+4054	Edição do código
+4055	Revisão de texto
+4056	Comparação completa
+4057	Layout predefinido
+4058	Inserir linha
+4059	Excluir linha
+4060	Inserir coluna
+4061	Excluir coluna
+4062	Linhas e colunas
+4063	Propriedades da célula
+4064	Células
+4065	Linha de cabeçalho
+4066	Propriedades da tabela
+4067	Substituir imagem
+4068	Texto alt.
+4069	Layout
+4070	Ir para referência
+4071	Renumerar
+4072	Editar referência
+4073	Editar link
+4074	Abrir destino
+4075	Aplicar rascunho
+4076	Localizar no código
+4077	Citações
+4078	Atualizar
+4079	Legendas e índice
+4080	Marcar entrada de índice
+4081	Zotero
+4082	Conectar
+4083	Atualizar registros
+4084	API da web
+4085	Atualizar API da web do Zotero
+4086	Desconectar API da web do Zotero
+4087	Iniciar comparação
+4088	Layouts do espaço de trabalho
+4089	{0} · atual
+4090	Comparação tripla
+4091	Espaços de trabalho
+4092	{0} · atual
+4093	Espaço de trabalho: {0}. Layout: {1}.
+4094	Adicionar citação
+4095	Bibliografia
+4096	Configurações da bibliografia
+4097	Estilo de citação
+4098	Editar citação
+4099	Vincular existente
+4100	Desvincular citações
+4101	Biblioteca do Zotero
+4102	Adicionar ao índice
+4103	Adicionar coluna depois
+4104	Adicionar coluna antes
+4105	Adicionar linha acima
+4106	Adicionar linha abaixo
+4107	A âncora se torna um destino de link em {0}. O ID deve ser único neste documento; o texto e os IDs ao redor não mudam.
+4108	ID da âncora
+4109	Aplicar nota
+4110	Aplicar imagem
+4111	Aplicar marca de página
+4112	Escolher uma imagem deste livro
+4113	Primeira linha: {0}
+4114	Usar a primeira linha como cabeçalho das colunas
+4115	Linhas: {0} × colunas: {1}
+4116	O texto selecionado é vinculado ao destino escolhido por uma referência interna relativa; o texto em si não muda.
+4117	Destino
+4118	{0} — {1}
+4119	Excluir coluna da tabela
+4120	Excluir linha da tabela
+4121	Editar legenda da figura
+4122	Editar legenda da tabela
+4123	Rótulo do link de retorno
+4124	Texto da nota de rodapé
+4125	Crie ou edite em conjunto a referência, o corpo e os links de retorno da nota. Rascunhos pendentes válidos são aplicados antes, como uma etapa separada de Desfazer. A formatação em linha e os IDs existentes são preservados.
+4126	Os números seguem a ordem de leitura do spine; uma nota referenciada várias vezes mantém um só número, mostrado também nos links de retorno. Desmarque uma linha para manter o rótulo. Símbolos sem dígitos nunca são alterados.
+4127	{0}: {1} → {2} (links de retorno: {3})
+4128	Referências numeradas em ordem de leitura: {0}; rótulos que mudam: {1}.
+4129	Rótulo da referência
+4130	Referência: {0} · Nota: {1} · Referências recebidas: {2}
+4131	Texto alternativo (vazio para imagem decorativa)
+4132	Descrição (title)
+4133	Escolha uma imagem existente ou importe um arquivo PNG, JPEG, GIF ou WebP. Defina o texto alternativo, dimensões opcionais e uma descrição title. Imagens já registradas usam o rascunho e o histórico de Desfazer compartilhados.
+4134	Altura em pixels (vazio para automática)
+4135	Importar ou registrar uma imagem atualiza o manifesto do EPUB e aplica rascunhos pendentes válidos como um ponto de controle separado de Desfazer. Rascunhos inválidos bloqueiam a importação e permanecem intactos.
+4136	Largura em pixels (vazio para automática)
+4137	Importar arquivo de imagem
+4138	O índice em {0} já lista este termo; localizadores: {1}. Esta ocorrência no texto será o próximo.
+4139	Uma nova entrada para este termo é adicionada ao índice em {0}.
+4140	Termo do índice
+4141	Inserir
+4142	Inserir tabela
+4143	Inserir referência
+4144	Inserir ou editar nota de rodapé
+4145	Inserir ou editar imagem
+4146	Inserir ou editar marca de página
+4147	Inserir ou editar tabela
+4148	O livro não tem títulos, figuras, tabelas nem âncoras com ID único.
+4149	Insira uma marca semântica vazia sem adicionar espaços nem texto visível. Edite o rótulo impresso e o ID XML único dela. Links XML locais renomeados são atualizados em conjunto; rascunhos válidos formam uma etapa separada de Desfazer.
+4150	ID da marca (nome XML)
+4151	Rótulo da página impressa
+4152	O perfil de validação ativo não permite os elementos ou atributos necessários para esta nota de rodapé.
+4153	O perfil de validação ativo não permite elementos de imagem com atributos de origem e texto alternativo.
+4154	O perfil ativo não permite os elementos ou atributos necessários para esta marca de página.
+4155	Renumerar
+4156	Âncora
+4157	Referência cruzada
+4158	Alinhamento da imagem
+4159	Entrada de índice
+4160	Mesclar células
+4161	Renumerar notas de rodapé
+4162	Dividir célula
+4163	Tabela da área de transferência
+4164	Legenda
+4165	Colunas
+4166	Linhas, colunas, cabeçalhos e legendas usam o histórico compartilhado de Desfazer dos rascunhos. O conteúdo de células mescladas, os grupos de linhas e as associações de cabeçalho são mantidos onde restam células. Excluir uma linha ou coluna remove as células que pertencem só a ela. Estruturas incompatíveis continuam disponíveis no modo Código.
+4167	Usar a primeira linha como cabeçalho das colunas
+4168	Posicione o cursor em um parágrafo ou título. Uma nova tabela XHTML semântica é inserida depois dele.
+4169	Operação da tabela
+4170	Linhas
+4171	Tabela com linhas: {0}, colunas: {1}; a célula selecionada começa na linha {2}, coluna {3}.
+4172	Alternar coluna de cabeçalho da tabela
+4173	Alternar linha de cabeçalho da tabela
+4174	Destinos de ID existentes nos rascunhos atuais
+4175	Inserir ou editar link
+4176	Escolha um ID existente ou digite uma referência local do livro ou um URL http, https, mailto ou tel. Destinos internos são validados nos rascunhos atuais. As alterações usam o rascunho e o histórico de Desfazer compartilhados.
+4177	Referência do link
+4178	#id-existente, capitulo.xhtml#id-existente ou https://example.com
+4179	O perfil de validação ativo não permite links novos ou alterados. Você pode remover um link existente preservando o texto e os atributos do autor.
+4180	Remover link
+4181	Nota de fim inserida; o corpo dela está em {0}.
+4182	O contexto da nota de rodapé mudou enquanto o editor estava aberto. Suas edições mais recentes foram preservadas.
+4183	Referência, corpo e links de retorno da nota de rodapé atualizados.
+4184	“{0}” adicionado ao índice em {1}.
+4185	Índice gerado novamente em {1}. Entradas: {0}.
+4186	Entradas que o índice em {1} terá: {0}. Usos marcados adicionados: {2}; localizadores sem uso removidos: {3}.
+4187	{0}  ({1})
+4188	Ir para o lugar
+4189	Esta entrada não aponta para nenhum lugar marcado. Ela é mantida como está escrita.
+4190	Índice
+4191	Não é possível encontrar este lugar no rascunho atual de {0}. Corrija ou aplique o rascunho.
+4192	Lugares marcados
+4193	Lendo o índice…
+4194	O índice em {1} está atualizado. Entradas: {0}.
+4195	Entradas do índice
+4196	O livro não tem nenhum termo de índice marcado. Marque termos primeiro com Marcar entrada de índice.
+4197	Remover a referência {0}? É a última referência à nota, por isso o corpo da nota em {1} também será excluído: “{2}”. Desfazer restaura ambos.
+4198	Remover a referência {0} e o link de retorno dela? O corpo da nota é mantido para as outras referências: {1}.
+4199	Inserir índice
+4200	O perfil de validação ativo não permite o elemento ou os atributos de imagem solicitados.

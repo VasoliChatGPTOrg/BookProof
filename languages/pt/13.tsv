@@ -1,0 +1,300 @@
+3601	sem correspondência nesta fonte
+3602	{0} · {1} · {2}: {3}
+3603	Correspondência
+3604	Confirme que o localizador comparado da linha selecionada indica a mesma passagem que um localizador de outro esquema da obra, com a base que você verificou. Um localizador do esquema de outra obra é registrado como paralelo e listado à parte.
+3605	Esquema correspondente
+3606	Localizador correspondente
+3607	Base (concordância, edição, página)
+3608	Confirmar correspondência
+3609	Remover correspondência
+3610	Mostrar no painel
+3611	Mostrar em cada fonte
+3612	Escolha primeiro uma linha da comparação.
+3613	O projeto mudou enquanto a comparação de edições estava aberta. Abra-a novamente.
+3614	{0} mudou desde a comparação e foi deixado como está.
+3615	{0} não está visível; mostre o painel para ver a correspondência.
+3616	{0} tem um rascunho pendente nesse lugar; aplique-o ou descarte-o primeiro.
+3617	Mostrando {0} em {1}.
+3618	O perfil de validação ativo não permite o elemento span e o atributo ID necessários para uma citação.
+3619	O perfil de validação ativo não permite a marcação de nota necessária para uma citação em estilo de notas: os elementos a, aside, p e span com os atributos id, href, epub:type, role e xmlns:epub.
+3620	O livro já contém a bibliografia gerada em {0}, e cada livro contém só uma. Edite-a ou remova-a antes de gerar outra.
+3621	Este documento já contém a bibliografia gerada, e cada livro contém só uma. Edite-a ou remova-a antes de gerar outra.
+3622	A bibliografia fica entre blocos ou no limite de um parágrafo, não dentro de um título, lista, tabela ou elemento em linha.
+3623	O livro não tem citações resolvidas nem registros incluídos explicitamente. Vincule uma citação ou selecione registros nas configurações da bibliografia.
+3624	O estilo produz uma entrada vazia para cada registro citado, por isso nenhuma bibliografia foi inserida. Complete os metadados dos registros ou escolha outro estilo.
+3625	Posicione o cursor no lugar da bibliografia em vez de selecionar texto.
+3626	Este documento escreve XHTML com um prefixo de namespace; a bibliografia só pode ser inserida em um documento que use o namespace XHTML padrão.
+3627	O livro não tem nenhum documento editável no spine que possa conter a bibliografia.
+3628	O estilo de citação “{0}” não define bibliografia. Escolha um estilo com bibliografia.
+3629	Para adicionar uma citação, posicione o cursor no texto de um parágrafo ou de outro bloco de texto, fora de uma tag ou de um link.
+3630	O cursor está dentro do texto de outra citação. Posicione-o antes ou depois dela.
+3631	Este documento não está na ordem de leitura (spine) do livro, por isso uma citação nele não seria numerada nem listada na bibliografia. Adicione a citação em um documento do spine.
+3632	Aplique ou descarte o rascunho de {0} antes de atualizar as citações; a atualização reescreve esse documento.
+3633	O livro não tem citações na ordem de leitura nem bibliografia gerada, portanto não há nada para atualizar. Adicione ou vincule citações primeiro.
+3634	O livro ou suas citações mudaram depois da prévia da atualização. Atualize novamente para conferir as alterações atuais.
+3635	O estilo de citação não produz texto para estes registros. Escolha outros registros ou adicione os metadados deles.
+3636	Só é possível substituir uma seleção dentro de um parágrafo que contenha elementos em linha completos, sem IDs e sem texto de citação. Adicione a citação na posição do cursor.
+3637	O estilo de citação “{0}” do projeto não está disponível neste BookProof. Escolha outro estilo; o texto das citações no livro não mudou.
+3638	Não é possível ler o estilo de citação importado “{0}” do projeto: {1} Escolha outro estilo; o texto das citações no livro não mudou.
+3639	A desambiguação das citações ultrapassa o limite de composições de citação: {0}.
+3640	O estilo ou a localidade de citação ultrapassa o limite de elementos ({0}) ou de níveis de aninhamento ({1}).
+3641	Os dados bibliográficos contêm o ID de item “{0}” mais de uma vez.
+3642	“{0}” fica vazio com este estilo, porque faltam os metadados.
+3643	Nenhuma localidade de citação corresponde ao idioma: {0}.
+3644	Nenhuma localidade de citação define o termo “{0}”; ele não produz texto.
+3645	Uma citação cita “{0}”, que não está nos dados bibliográficos; o item foi omitido.
+3646	Linha {1}: o atributo de estilo “{0}” não é compatível e não tem efeito.
+3647	Linha {1}: o elemento de estilo “{0}” não é compatível e não produz texto.
+3648	Linha {1}: a configuração de estilo “{0}” não é compatível; vale o padrão.
+3649	Outras ocorrências de citação não listadas: {0}.
+3650	Os dados bibliográficos não são CSL JSON válido, ou um item não tem ID.
+3651	Os dados bibliográficos ultrapassam o limite de bytes: {0}.
+3652	A localidade de citação não é um arquivo de localidade CSL bem formado.
+3653	A localidade de citação ultrapassa o limite de caracteres: {0}.
+3654	O estilo de citação ultrapassa o limite de etapas de composição para uma citação ou entrada: {0}.
+3655	Este é um estilo de citação dependente. Instale o estilo principal ({0}) e escolha-o.
+3656	O estilo de citação chama macros de forma recursiva ou ultrapassa o limite de níveis: {0}.
+3657	O estilo de citação não é um estilo CSL 1.0 bem formado.
+3658	O estilo de citação ultrapassa o limite de caracteres: {0}.
+3659	O estilo de citação chama a macro “{0}”, que ele não define.
+3660	A versão “{0}” do CSL não é compatível; escolha um estilo CSL 1.0.
+3661	Não é possível compor de uma vez mais itens citados do que o limite: {0}.
+3662	Não é possível compor de uma vez mais itens bibliográficos do que o limite: {0}.
+3663	{0} será adicionado em “{1}”, na página {2} do PDF.
+3664	Importado das marcas do livro: adicionadas: {0}; já registradas: {1}; de acordo com lugares existentes: {2}; em conflito com eles: {3}; não posicionadas: {4}; que não são rótulos do esquema: {5}.
+3665	Intervalos adicionados sem o fim, que não pôde ser ancorado: {0}.
+3666	Marcas de referência que indicam outros esquemas: {0} ({1}).
+3667	Este texto não está carregado.
+3668	Posicione o cursor no texto de um documento da ordem de leitura, não dentro de uma tag.
+3669	Não há texto depois do cursor neste documento.
+3670	O texto depois do cursor não está em nenhum elemento com ID; dê primeiro um ID ao parágrafo.
+3671	O ID do elemento na posição do cursor está repetido, por isso não é possível ancorar o lugar.
+3672	Rótulos no mesmo lugar
+3673	Confirmar par selecionado
+3674	Nenhum outro rótulo está neste lugar
+3675	Confirmar paralelo entre obras
+3676	Remover paralelo
+3677	Registrado: {0} é paralelo a {1} em outra obra. Desfazer remove o registro.
+3678	Paralelo entre {0} e {1} removido. Desfazer restaura o registro.
+3679	{0} · passagem paralela a {1} em {2}: {3}
+3680	{0} = {1} (mesmo lugar)
+3681	Estes rótulos não estão mais no mesmo lugar, ou a correspondência já está registrada.
+3682	Os dois rótulos estão no mesmo lugar do texto.
+3683	retângulo na página digitalizada registrado
+3684	Páginas sem camada de texto lidas por OCR: {0}; páginas que não puderam ser lidas: {1}.
+3685	O Tesseract OCR não está instalado, por isso não é possível ler páginas sem camada de texto.
+3686	Idiomas de OCR para páginas sem camada de texto (códigos do Tesseract, como deu+lat)
+3687	“{0}” não é uma lista de códigos de idioma do Tesseract, como deu+lat; nada foi importado.
+3688	O Tesseract não tem dados treinados para estes idiomas de OCR: {0}. Instale os dados, ou altere ou limpe os idiomas de OCR; nada foi importado.
+3689	Nenhum idioma de OCR foi informado, por isso as páginas sem camada de texto não foram lidas.
+3690	Adicionar no cursor
+3691	Importar marcas da Revisão
+3692	Importar marcas do Original
+3693	Posicione o cursor no texto de um documento no modo Código ou Visual e abra novamente as coordenadas da edição.
+3694	no Original
+3695	Digite um título de bibliografia dentro do limite de caracteres: {0}.
+3696	O título da bibliografia não pode conter caracteres inválidos em XHTML.
+3697	Escolha pelo menos um registro da biblioteca bibliográfica do projeto.
+3698	Este texto já está vinculado aos mesmos registros.
+3699	O intervalo de citação selecionado não corresponde mais à Revisão. Selecione-o novamente.
+3700	Aplique ou descarte as edições do documento da citação antes de alterar a âncora dela.
+3701	A biblioteca de citações mudou. Abra-a novamente e tente outra vez.
+3702	A biblioteca de citações contém registros ou âncoras inválidos ou incompatíveis.
+3703	Os sistemas de referência contêm obras, fontes, esquemas, rótulos ou coordenadas inválidos ou incompatíveis.
+3704	Os sistemas de referência do projeto estão malformados em {0}.
+3705	O texto de uma coordenada de referência não corresponde mais à Revisão. Selecione-o novamente.
+3706	Aplique ou descarte as edições do documento de uma coordenada de referência antes de alterar a âncora dela.
+3707	Compare de um a {0} testemunhos diferentes.
+3708	Esta correspondência já está registrada.
+3709	Uma correspondência liga edições de uma mesma obra. Escolha um localizador de um esquema da mesma obra.
+3710	Uma correspondência liga localizadores de dois esquemas diferentes. Rótulos iguais de um mesmo esquema já indicam a mesma passagem.
+3711	Escolha um arquivo BibTeX (.bib), RIS (.ris) ou CSL JSON (.json).
+3712	A bibliografia contém dados malformados ou não está codificada em UTF-8.
+3713	Não é possível escrever o rótulo neste esquema de referência.
+3714	O documento selecionado tem um rascunho pendente. Aplique-o ou descarte-o antes de citar, para que o localizador descreva o texto citado.
+3715	Não é possível definir o esquema: o nome deve ser texto simples e o prefixo deve manter os rótulos legíveis.
+3716	O esquema de referência não está mais definido. Abra novamente as coordenadas da edição e tente outra vez.
+3717	O esquema de referência não está mais definido neste projeto.
+3718	Os sistemas de referência mudaram. Abra-os novamente e tente outra vez.
+3719	Selecione o texto da citação dentro de um único parágrafo, sem dividir uma tag.
+3720	Selecione o texto a citar em um documento da Revisão que esteja na ordem de leitura, sem dividir uma tag.
+3721	Os sistemas de referência do projeto usam a versão de formato {0}; este BookProof lê a versão {1}. Abra o projeto em um BookProof mais recente.
+3722	Um paralelo liga passagens de duas obras diferentes. Para dois esquemas de uma mesma obra, confirme uma correspondência.
+3723	O lote de conferência aprovado mudou. Gere novamente a prévia do escopo atual.
+3724	Selecione um arquivo de código-fonte para este lote de conferência.
+3725	Abra um Original e uma Revisão antes de conferir uma alteração.
+3726	A sessão mudou durante a correção da diferença. Seu trabalho atual foi mantido; compare novamente.
+3727	Esta alteração ultrapassa os limites entre documentos XHTML. Edite os documentos afetados separadamente.
+3728	Esta alteração está desatualizada; compare novamente.
+3729	Esta alteração afeta apenas separadores de bloco gerados. Edite o texto ao redor.
+3730	Aceitar estas decisões da Revisão
+3731	+
+3732	Todos os tipos
+3733	Todas
+3734	Adicionado
+3735	Notas de rodapé
+3736	Possíveis palavras ausentes
+3737	Quebras de página impressas
+3738	Estrutura de parágrafos
+3739	Pontuação
+3740	Estrutura semântica
+3741	Estilo
+3742	Texto
+3743	Alterado
+3744	O texto correspondente tem tags de bloco diferentes. A função semântica mudou; a intenção do autor ainda exige conferência.
+3745	O código-fonte CSS incorporado difere no mesmo recurso. O efeito visual calculado pode ser equivalente.
+3746	Uma nota de rodapé da Revisão não tem par nas notas nem no texto corrido do Original. O pareamento automático exige conferência.
+3747	Uma nota de rodapé do Original não tem par nas notas nem no texto corrido da Revisão. O pareamento automático exige conferência.
+3748	Uma nota de rodapé mudou de lugar no arquivo ou foi para outro arquivo; o par é encontrado pelo texto e pela referência, e qualquer alteração no texto dela aparece aqui. O pareamento automático exige conferência.
+3749	Uma nota de rodapé do Original está no texto corrido da Revisão. O pareamento automático exige conferência.
+3750	Um trecho do texto corrido do Original é nota de rodapé na Revisão. O pareamento automático exige conferência.
+3751	A referência a uma nota de rodapé pareada está em outro texto.
+3752	A referência a uma nota de rodapé pareada tem número ou rótulo diferente.
+3753	O texto de uma nota de rodapé pareada difere.
+3754	Tags semânticas, idioma, funções ou destinos de link diferem no texto correspondente. A correspondência e o significado exigem conferência.
+3755	A extensão do negrito, itálico, sobrescrito ou subscrito difere em texto correspondente idêntico.
+3756	A Revisão tem uma quebra de página impressa sem correspondência no Original. A correspondência automática exige conferência.
+3757	Uma quebra de página impressa do Original não tem correspondência na Revisão. A correspondência automática exige conferência.
+3758	Uma quebra de página impressa correspondente está em outro texto: a quebra mudou de lugar.
+3759	Uma quebra de página impressa correspondente tem um rótulo de página diferente.
+3760	Parágrafos foram mesclados: o texto correspondente atravessa uma quebra de parágrafo do Original dentro de um único parágrafo da Revisão. O simples limite entre recursos não conta.
+3761	Um parágrafo foi dividido: o texto correspondente atravessa uma quebra de parágrafo da Revisão dentro de um único parágrafo do Original. O simples limite entre recursos não conta.
+3762	Só a pontuação difere neste trecho. Isso não determina qual versão está correta.
+3763	A verificação de notas ou metadados encontrou uma diferença. A correspondência automática e o significado exigem conferência.
+3764	Classes ou declarações de estilo em linha diferem no código-fonte do texto correspondente. O efeito visual calculado pode ser equivalente.
+3765	O texto do código-fonte CSS difere. O efeito visual calculado pode ser equivalente.
+3766	O texto difere. A causa e a correção exigem conferência.
+3767	Há palavras em apenas um dos lados. A possível omissão é uma sugestão automática; também pode ser uma adição ou exclusão intencional.
+3768	{0} · {1}
+3769	{0} · alterações: {1}
+3770	{0} · {1} alteração
+3771	 · linha {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevisão: {1}
+3774	Visão geral das alterações. {0}
+3775	Escolha uma marca para localizar uma alteração.
+3776	Nenhuma alteração visível na visão geral.
+3777	Em cima: Original. Embaixo: Revisão. Marcas cheias cobrem o texto alterado; marcas vazadas são âncoras de inserção ou exclusão. Contornos ligam a alteração selecionada. Marcas diagonais já foram conferidas. Clique em uma faixa para selecionar a alteração visível mais próxima. As setas seguem a ordem da comparação; Home/End vão para a primeira/última alteração; Enter volta à alteração selecionada. Marcas muito próximas podem se sobrepor; o teclado percorre todas as alterações visíveis. Rascunhos pendentes não são incluídos.
+3778	{0} / {1} · {2}
+3779	Alteração {0} de {1}: {2}; {3}.\nOriginal: {4}\nRevisão: {5}
+3780	 · página {0}
+3781	{0} · {1} ¶ {2}
+3782	Conferência pendente
+3783	Removido
+3784	Conferida
+3785	Pulada
+3786	Tipo de alteração
+3787	Diferença observada
+3788	Sugestão — exige conferência
+3789	Tipos de alteração e evidências
+3790	Visão geral somente leitura das evidências do conteúdo aplicado. Possíveis palavras ausentes exigem conferência. Alterações na formatação em linha e no código-fonte CSS não comprovam um erro visual. As evidências de parágrafo ignoram os limites dos arquivos. Texto e estrutura seguem o escopo de comparação selecionado; ocorrências de páginas, notas e metadados também são incluídas. Rascunhos pendentes não são incluídos.
+3791	Observações: {0} · escopo do texto: {1}
+3792	Recurso desconhecido
+3793	A comparação descreve o conteúdo aplicado atual.
+3794	A comparação descreve o conteúdo aplicado; há rascunhos da Revisão pendentes que não foram comparados.
+3795	 · aplicado / rascunhos pendentes
+3796	O conteúdo aplicado mudou. A comparação será renovada ao atualizar.
+3797	 · desatualizada
+3798	Em linha
+3799	Alterações: 24
+3800	Conferidas: 8 de 24
+3801	Conferidas: 8
+3802	Texto principal
+3803	Texto principal + notas de rodapé
+3804	Próxima alteração
+3805	Próximo arquivo
+3806	Sem âncora no texto
+3807	Nenhuma observação deste tipo.
+3808	Abrir referência do Original
+3809	Abrir código-fonte do Original
+3810	Abrir referência da Revisão
+3811	Abrir código-fonte da Revisão
+3812	Pendentes
+3813	Estilo itálico
+3814	Palavra ausente
+3815	Correção de OCR
+3816	Quebra de parágrafo
+3817	Pontuação
+3818	Alteração anterior
+3819	Arquivo anterior
+3820	−
+3821	Restauradas para o texto do Original: {0}; não há mais diferença
+3822	Restauradas
+3823	Trechos visíveis: {0}; novas decisões: {1}; já conferidos: {2}; arquivos: {3}; trechos excluídos do lote: {4}.
+3824	Rascunhos de código-fonte pendentes não incluídos: {0}. Desfazer segue a política do histórico compartilhado de rascunhos e Revisão.
+3825	{0} · trechos visíveis: {1} · novas decisões: {2}
+3826	Arquivos deste lote
+3827	Só são incluídos trechos dos arquivos listados que correspondem aos filtros atuais de Alterações. Este escopo não depende da área visível do editor. Aceitar mantém o texto da Revisão e registra as decisões sem copiar conteúdo do código-fonte. O lote inteiro forma uma única etapa de Desfazer; Desfazer restaura apenas as decisões do lote e preserva decisões posteriores fora dele.
+3828	Escopo: apenas as alterações selecionadas na lista Alterações que os filtros atuais mostram.
+3829	Escopo: trechos visíveis ancorados em {0}. A Revisão é mantida.
+3830	Prévia das decisões da Revisão em lote
+3831	Escopo: a fila de Alterações que corresponde aos filtros atuais, em todos os arquivos listados.
+3832	Conferência do livro inteiro
+3833	Filtro de conferência
+3834	Conferidas
+3835	Conferidas: {0}
+3836	Conferidas: {0} de {1}
+3837	Pesquisar alterações…
+3838	Lado a lado
+3839	Puladas
+3840	Alteração {0} de {1} · arquivo {2} de {3}
+3841	Compara linha por linha o código-fonte XHTML e CSS aplicado, separadamente da comparação do texto. Os arquivos são pareados pelo caminho, e documentos com nomes diferentes seguem a ordem de leitura. Os números de linha pertencem a cada lado.
+3842	{0} · alterações: {1}
+3843	Arquivo alterado
+3844	Este arquivo não tem linhas alteradas.
+3845	Comparação do código-fonte
+3846	{0} (só na Revisão)
+3847	{0} → {1}
+3848	{0} (só no Original)
+3849	Alterações: {0} de {1}{2}
+3850	Alteração {0} · {1} · {2}
+3851	Correção
+3852	Analisando tipos de alteração do conteúdo aplicado…
+3853	A comparação mudou. Abra novamente os tipos de alteração antes de navegar.
+3854	Conteúdo da comparação: {0} · conteúdo aplicado
+3855	Opções de comparação
+3856	Conteúdo da comparação: {0}. Ignorar espaços em branco: {1}. Ignorar hifens opcionais: {2}. Texto oculto: {3}. Conteúdo aplicado; rascunhos pendentes não são comparados. HTML atual / EPUB inteiro controla apenas a exibição do documento.
+3857	Opções de comparação atualizadas · conteúdo aplicado · rascunhos mantidos
+3858	 · Personalizado
+3859	As diferenças de texto agora comparam {0}; o conteúdo aplicado e os rascunhos foram mantidos.
+3860	caracteres
+3861	palavras
+3862	Excluído
+3863	Notas de rodapé/de fim
+3864	Agrupar alterações por arquivo
+3865	Ignorar hifens opcionais
+3866	Ignorar hifens opcionais U+00AD ao comparar o texto. Hifens comuns continuam significativos. Os hifens opcionais do código-fonte são preservados.
+3867	Ignorar espaços em branco
+3868	Comparar o texto semântico sem os espaços em branco. Limites de palavras, maiúsculas e minúsculas, pontuação e números continuam significativos. O texto do livro e os espaços exportados não mudam.
+3869	Incluir texto oculto
+3870	Incluir texto oculto por regras de visibilidade de CSS e HTML compatíveis. Scripts e código de estilo continuam excluídos; recursos nunca são executados nem baixados.
+3871	Incluído
+3872	Opções · Todo o texto
+3873	Opções · Notas
+3874	Texto semântico
+3875	Diferenças no código
+3876	Conteúdo de texto
+3877	Abra um Original e uma Revisão para examinar os tipos de alteração.
+3878	A correção foi aplicada à Revisão.
+3879	A correção é igual à Revisão; o livro não mudou.
+3880	O texto do trecho do Original foi restaurado na Revisão.
+3881	Processando a ação de conferência selecionada…
+3882	Decisões da Revisão registradas: {0}; já conferidas: {1}. Um único Desfazer restaura as decisões do lote.
+3883	Os trechos da prévia já foram conferidos. Nenhuma nova etapa de Desfazer foi adicionada.
+3884	Filtro de conferência: {0}; pesquisa: {1}; escopo do texto: {2}.
+3885	nenhuma
+3886	Conteúdo da comparação: {0}. Alterações mostradas na fila atual: {1}. Este lote inclui alterações ocultas pelos filtros da fila.
+3887	Revisão mantida; a decisão de conferência foi registrada.
+3888	Esta alteração da Revisão já foi conferida.
+3889	Verificada manualmente na página {0} do PDF · {1:yyyy-MM-dd HH:mm} UTC
+3890	A verificação anterior no PDF está desatualizada para esta alteração ou contexto. Verifique novamente depois de consultar a digitalização.
+3891	{0}: {1}
+3892	Comparação do conteúdo aplicado · rascunhos da Revisão não localizados
+3893	Alteração {0} · {1} · Aplicada
+3894	Mantém o texto da Revisão e marca a alteração como conferida; nada é copiado em nenhum sentido.
+3895	Aplicar e avançar
+3896	Grava o texto corrigido na Revisão e seleciona a próxima alteração (correção → Revisão); o Original nunca muda.
+3897	{0} de {1}
+3898	Alteração {0} de {1} · {2} · {3} · {4}
+3899	Marcar como pendente
+3900	Marcar como conferida

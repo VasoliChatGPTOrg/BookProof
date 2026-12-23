@@ -1,0 +1,300 @@
+1801	Aucune commande correspondante
+1802	Rechercher par commande, panneau ou style…
+1803	Rechercher dans les catégories
+1804	Rechercher des commandes
+1805	Rechercher partout
+1806	Entrée ouvre le résultat sélectionné · la barre des catégories restreint les résultats · Échap ferme
+1807	Aucun résultat correspondant
+1808	Rechercher texte, commandes, titres, fichiers et modifications…
+1809	Résultats de la recherche
+1810	Recherche en cours…
+1811	Plusieurs repères de l’EPUB d’origine correspondent à cette page physique ; aucun emplacement source unique n’est affirmé.
+1812	Source {0} : {1}. {2}
+1813	Réf. {0}
+1814	Références canoniques à cet endroit (indépendantes des pages source et des pages imprimées) : {0}
+1815	{0} · p. EPUB en cours de recherche
+1816	Position EPUB indisponible · Code non valide
+1817	Position EPUB inconnue
+1818	La position décrit le dernier aperçu Visuel valide ; son brouillon en vue Code n’est pas valide.
+1819	Page PDF physique sélectionnée : {0} sur {1} ; elle peut rester indépendante en mode manuel.
+1820	Aucun repère de l’EPUB d’origine ne correspond à cette page physique.
+1821	Aucun repère de page imprimée de l’EPUB à cet emplacement.
+1822	Aucune position dans le livre.
+1823	Ouvrez un PDF de référence.
+1824	Libellé imprimé de l’EPUB d’origine : {0} ; source : {1} ; repère : {2}
+1825	Source d’origine : {0} ; paragraphe ou bloc pris en charge : {1}.
+1826	¶{0}
+1827	Paragraphe inconnu
+1828	p. EPUB ambiguë
+1829	PDF non chargé
+1830	p. EPUB sans correspondance
+1831	Page PDF {0}/{1}
+1832	Index physique du PDF : {0} sur {1}. {2}
+1833	Échec de la recherche de position : {0}
+1834	Position indisponible
+1835	inconnu
+1836	Libellé imprimé de l’EPUB : {0} ; repère : {1}.
+1837	Lecture {0}
+1838	Sélectionnez du texte ou accédez à un paragraphe pris en charge.
+1839	Le brouillon source n’est pas valide. Les positions des pages imprimées ne sont pas déduites de son dernier aperçu valide.
+1840	Aucun appel de note ne suit dans ce livre.
+1841	Aucun appel de note ne précède dans ce livre.
+1842	Appel de note {0} sur {1}
+1843	sa note n’est pas dans le livre
+1844	Note suivante
+1845	Note précédente
+1846	Afficher les notes
+1847	Sommaire du livre
+1848	Corrigez ou abandonnez le brouillon source non valide avant d’accéder à un titre. Le plan décrit le dernier aperçu valide.
+1849	Ce titre a changé ou est ambigu dans le brouillon actuel. Le plan du livre a été actualisé ; sélectionnez de nouveau le titre actuel.
+1850	Cette modification ne figure plus dans la liste des modifications ; relancez la recherche.
+1851	Ce résultat n’est plus disponible ; relancez la recherche.
+1852	Échec de la recherche : {0}
+1853	Document actuel · sélectionnez d’abord une source de l’Original ou de la Révision. La recherche de texte ne s’applique pas au PDF.
+1854	Cette édition ne comprend pas la recherche.
+1855	EPUB de la Révision · {0}
+1856	{0} : {1}
+1857	Brouillon source non valide ; la recherche dans le texte rendu est indisponible.
+1858	La recherche dans le texte rendu exige un contenu HTML/XHTML.
+1859	EPUB de la Révision · ouvrez d’abord une Révision.
+1860	Aucun remplacement à annuler dans cette vue.
+1861	{0} · {1} · ligne {2}
+1862	livres chargés
+1863	Le profil de validation actif n’autorise pas cette structure de note de bas de page.
+1864	Le profil de validation actif n’autorise pas les éléments nécessaires à une entrée d’index.
+1865	Placez un seul curseur dans le texte d’un paragraphe, hors d’un lien existant, pour insérer une note de bas de page.
+1866	La Révision ou ses brouillons ont changé pendant la préparation de la note de bas de page. Réessayez avec la source actuelle.
+1867	Aucun appel ne renvoie à cette note. Ajoutez d’abord un appel de note valide en vue Code.
+1868	Sélectionnez un appel de note, un corps de note ou un lien de retour valide.
+1869	Un lien de note de bas de page doit cibler un ID unique dans une ressource XHTML locale.
+1870	Saisissez un libellé d’appel, le texte de la note et un libellé de lien de retour.
+1871	La Révision ne contient aucun appel de note numéroté à renuméroter.
+1872	Sélectionnez le terme à indexer.
+1873	Le livre ne contient aucun terme d’index marqué.
+1874	Aucun PDF n’est associé au moteur de rendu.
+1875	Impossible d’allouer l’image d’affichage du PDF.
+1876	Impossible de décoder l’image de la page PDF.
+1877	Choisissez un repère de page imprimée de l’EPUB sans déplacer aucun document. Définir / mettre à jour l’ancre à la page PDF physique actuelle.
+1878	Ancres de calibrage PDF existantes
+1879	Décalage de secours
+1880	Inclure le PDF dans la synchronisation
+1881	Aucun PDF chargé.
+1882	Aucune page source sélectionnée
+1883	Aperçu facultatif en lecture seule de la page PDF physique actuelle. Développez-le pour une référence compacte ou utilisez la comparaison à trois pour la colonne source complète.
+1884	Repère de l’EPUB d’origine pour le calibrage du PDF
+1885	Source PDF
+1886	Aperçu de la source PDF
+1887	Page PDF physique
+1888	Sélectionnez une ancre existante pour l’ajuster ou la supprimer. La sélection conserve toutes les positions des documents.
+1889	Saisissez des pourcentages de la page numérisée, mesurés depuis son coin supérieur gauche. Il s’agit d’une référence manuelle, et non d’un OCR ni d’une preuve d’équivalence des textes.
+1890	Zone de référence du PDF
+1891	Rectangle de référence · page PDF {0}
+1892	Hauteur
+1893	{0} (%)
+1894	{0} en pourcentage de l’image PDF
+1895	Largeur
+1896	X
+1897	Y
+1898	Définir le rectangle de référence
+1899	Utilisez un rectangle non vide, entièrement à l’intérieur de la page.
+1900	Effacer le rectangle de référence
+1901	Affichage PDF continu
+1902	Ajuster la page PDF
+1903	Page PDF suivante
+1904	Aucun PDF chargé
+1905	Ouvrez le PDF numérisé d’origine pour comparer les trois sources.
+1906	Page PDF
+1907	Les pages du PDF s’affichent en une colonne continue.
+1908	Couleurs de nuit (affichage seulement)
+1909	/ {0}
+1910	Impossible d’effectuer le rendu de la page PDF {0}. Utilisez Refaire le rendu de cette page PDF pour réessayer.\n{1}
+1911	Le PDF s’affiche une page à la fois.
+1912	Page PDF précédente
+1913	Rendu de la page PDF {0}…
+1914	Réessayer la page
+1915	Définir le rectangle de référence…
+1916	Zoom avant sur le PDF
+1917	Zoom arrière sur le PDF
+1918	Effacer la vérification PDF
+1919	Supprimer la vérification manuelle par rapport à la page PDF {0}.
+1920	Enregistrer explicitement votre comparaison manuelle de cette modification appliquée avec la page numérisée visible. Cela ne vaut pas acceptation de la Révision.
+1921	Ajuster à la page
+1922	Rectangle de référence PDF manuel défini · aucune vérification enregistrée
+1923	Vérification PDF manuelle enregistrée pour la modification {0} · page PDF physique {1}
+1924	Aucune zone de référence fondée sur des coordonnées.
+1925	Ouvrez d’abord un PDF.
+1926	Couleurs de nuit du PDF · affichage seulement · PDF d’origine inchangé
+1927	Couleurs d’origine du PDF rétablies · PDF d’origine inchangé
+1928	Vérification PDF effacée
+1929	 {0}.
+1930	Aucun PDF chargé. Ouvrez le scan source pour disposer d’une référence en lecture seule.
+1931	Aperçu PDF en lecture seule · page physique {0} sur {1}. {2}.
+1932	Aucun rectangle de référence.
+1933	Rectangle de référence manuel ; aucune vérification enregistrée.
+1934	{0} · page PDF {1} sur {2} · {3}
+1935	Aucun aperçu PDF disponible.
+1936	Couleurs de nuit (affichage seulement ; désactivez-les pour examiner les couleurs d’origine du scan)
+1937	Couleurs d’origine du scan
+1938	 Le rectangle en pointillé indique où le libellé de référence affiché a été lu.
+1939	Rectangle de référence manuel. Il ne marque aucune modification comme vérifiée.
+1940	Impossible de lire la couche de texte du PDF ; le scan se synchronise uniquement par les repères de page calibrés.
+1941	Page PDF {0} en lecture seule.
+1942	Le PDF a changé ou le rectangle n’est pas valide. Sélectionnez de nouveau la zone de référence.
+1943	Vérifier la modification sélectionnée avec le PDF
+1944	Ancres explicites : {0}. Sélectionnez une ligne pour l’ajuster ou la supprimer.
+1945	Décalage de secours pour les libellés EPUB numériques
+1946	Repère d’origine manquant ou ambigu · {0}
+1947	Aucune ancre explicite. Les libellés numériques utilisent le décalage de secours.
+1948	Aucun repère de page source pour cet emplacement ou cette modification. Choisissez un repère de l’EPUB d’origine.
+1949	Échec du rendu du PDF : {0}
+1950	D’après l’emplacement d’origine actuel ou la modification sélectionnée
+1951	p. EPUB {0} → PDF {1} · {2}{3}
+1952	 · repère ambigu
+1953	 · repère manquant
+1954	 · hors du PDF
+1955	Supprimer ce calibrage explicite ; la correspondance de secours peut s’appliquer.
+1956	Supprimer tous les calibrages explicites ; conserver le décalage de secours numérique.
+1957	Lier le repère EPUB sélectionné à la page PDF physique actuelle.
+1958	D’après la p. EPUB {0} · {1} → PDF {2}.
+1959	Ancre calibrée directe.
+1960	→ calibrage nécessaire
+1961	Écart du libellé numérique par rapport à l’ancre calibrée.
+1962	Libellé EPUB numérique + décalage de secours {0:+0;-0;0}.
+1963	Suite des repères dans l’ordre depuis l’ancre calibrée ; les libellés imprimés ne sont pas numériques.
+1964	 · hors du PDF chargé
+1965	→ Page PDF physique {0}
+1966	Aucune correspondance effective sans ambiguïté.
+1967	p. EPUB {0} · {1}
+1968	Repère manquant · {0}
+1969	Page PDF physique pour le calibrage
+1970	Le PDF dépasse la limite de {0} Mio.
+1971	Le PDF ne contient aucune page lisible.
+1972	Ouvrir un PDF
+1973	PDF remplacé · calibrage réinitialisé pour le nouveau scan
+1974	PDF numérisé retiré du projet ; enregistrez pour conserver cette modification.
+1975	Supprimer l’ancre
+1976	Le scan, le calibrage de ses pages, ses rectangles et ses vérifications sont retirés du projet, et la comparaison revient à deux livres. Les deux livres et le fichier PDF sur le disque restent inchangés.
+1977	Réinitialiser les ancres
+1978	Définir / mettre à jour l’ancre
+1979	Vérifier la modification sélectionnée
+1980	Attendez la fin de l’écriture du fichier avant de remplacer le PDF source.
+1981	Appliquez ou abandonnez les brouillons de la Révision avant d’enregistrer une vérification PDF.
+1982	Calibrer l’ancre de page PDF
+1983	Effacer le rectangle de référence PDF
+1984	Ajuster à la largeur du PDF
+1985	Aucune ancre explicite à réinitialiser.
+1986	Ouvrez d’abord un PDF d’origine.
+1987	Supprimer l’ancre de page PDF
+1988	Refaire le rendu de cette page PDF
+1989	Réinitialiser les ancres de page PDF
+1990	Sélectionnez d’abord une modification appliquée.
+1991	Sélectionnez d’abord un repère de page d’origine ou une modification dont la page source est connue.
+1992	Sélectionnez d’abord un repère de page d’origine sans ambiguïté.
+1993	Définir le rectangle de référence PDF
+1994	Affichez d’abord le PDF d’origine dans la comparaison à trois.
+1995	Affichez la page PDF physique trouvée pour la modification sélectionnée, ou calibrez d’abord son ancre de page.
+1996	Passez le PDF en affichage d’une seule page pour définir ou effacer un rectangle de référence.
+1997	Ce repère n’a aucune ancre explicite.
+1998	Activer ou désactiver la vérification manuelle de la modification sélectionnée avec le PDF
+1999	Activer ou désactiver les couleurs de nuit du PDF (affichage seulement)
+2000	Attendez que le rendu de la page PDF sélectionnée aboutisse.
+2001	Retirer le PDF numérisé
+2002	Le déplacement de l’étape « {0} » est refusé dans {1} ; vérifiez ses sélecteurs et sa position.
+2003	Un plan d’automatisation peut contenir au plus {0} étapes.
+2004	L’étape « {0} » est limitée à « {1} », qui n’est pas un document de contenu du livre.
+2005	Choisissez un fichier .bpautomation pour le plan d’automatisation.
+2006	Choisissez un fichier .bprules pour les règles.
+2007	La modification de style {0} s’appuie sur la modification {1}, qui n’est pas acceptée.
+2008	La règle « {0} » n’a aucune opération de style.
+2009	La règle « {0} » n’a pas de sélecteur.
+2010	La règle « {0} » contient une opération sur « {1} » impossible à exécuter : un nom de propriété n’est pas valide, ou une valeur est vide, mal équilibrée, distante ou exécutable.
+2011	La règle « {0} » a un sélecteur illisible : {1}
+2012	La règle « {0} » sélectionne un pseudo-élément, qui n’a pas d’attribut style à modifier.
+2013	Le document n’est pas du XHTML bien formé ; aucune heuristique ne l’a lu et il reste tel quel.
+2014	Le repère {0} est court et peut aussi être du texte ordinaire.
+2015	Les astérisques marquent aussi les notes et les ornements.
+2016	Le repère se trouve entre deux paragraphes de texte.
+2017	Des paragraphes vides séparent {0:P0} des paragraphes voisins dans ce document.
+2018	Du texte courant suit le bloc.
+2019	Le bloc est composé en majuscules.
+2020	{0} est un préfixe qui garde habituellement son trait d’union.
+2021	Le paragraphe vide commence ou termine sa section.
+2022	Aucun titre de ce type n’est encore marqué ; le niveau est donc {0}.
+2023	Le bloc suivant commence par un chiffre ({0}), qui peut aussi ouvrir une liste ou une nouvelle phrase.
+2024	Le paragraphe n’affiche ni texte ni autre contenu.
+2025	Le bloc contient un mot de titre : {0}.
+2026	Les titres de ce type utilisent déjà le niveau {0} dans le livre.
+2027	Le bloc ne contient qu’un numéro de chapitre ({0}).
+2028	La forme avec trait d’union {0} apparaît ailleurs dans le livre (occurrences : {1}).
+2029	La forme avec trait d’union {0} n’apparaît pas ailleurs dans le livre.
+2030	Le paragraphe contient des sauts de ligne ; il peut s’agir de vers alignés par des espaces.
+2031	Le bloc est détaché du texte qui le précède.
+2032	Les mots {0} se trouvent entre deux marques d’italique en texte brut.
+2033	Le mot soudé {0} apparaît ailleurs dans le livre (occurrences : {1}).
+2034	Le mot soudé {0} n’apparaît pas ailleurs dans le livre.
+2035	La ligne se termine par le trait d’union de {0}.
+2036	Le premier bloc atteint {0:P0} de la longueur médiane des blocs ; le facteur de fusion est de {1:P0}.
+2037	Le bloc suivant continue la phrase ({0}).
+2038	Un nombre arabe isolé peut aussi être un numéro de page laissé dans le texte par l’OCR.
+2039	Le repère ne se trouve pas entre deux paragraphes de texte.
+2040	Le bloc suit un texte dont la phrase n’est pas terminée.
+2041	Le premier bloc finit sans terminer sa phrase ({0}).
+2042	Le paragraphe vide est voisin d’un autre paragraphe vide.
+2043	Paragraphes du document en retrait de {0} de cette façon : {1}.
+2044	Expressions du livre marquées de cette façon avec {0} : {1}.
+2045	Le paragraphe ne contient que le séparateur de scènes {0}.
+2046	Le premier bloc n’atteint que {0:P0} de la longueur médiane des blocs, moins que le facteur de fusion de {1:P0}.
+2047	Seul ce paragraphe est en retrait de {0} ; l’alignement peut être voulu.
+2048	Seule cette expression est marquée avec {0}, qui peut être un caractère littéral.
+2049	Le titre dont il dépend est dans un autre document, qui peut avoir sa propre numérotation.
+2050	Le titre de niveau {0} dépend d’un titre de niveau {1} et saute un niveau.
+2051	Un seul paragraphe vide au milieu du texte peut marquer un changement de scène.
+2052	Le paragraphe vide a sa propre mise en forme ({0}) et peut être un espacement voulu.
+2053	Le paragraphe commence par des espaces (nombre : {0}) d’une largeur totale de {1}.
+2054	Il y a trop peu de blocs pour comparer la longueur des lignes.
+2055	Le premier bloc se termine par un deux-points, qui peut aussi introduire un nouveau bloc.
+2056	Mettre {0} en italique sans ses marques
+2057	Réunir les paragraphes coupés par l’OCR : {0}
+2058	Réunir le mot coupé {0}
+2059	Garder le trait d’union de {0} et réunir les deux parties
+2060	Marquer {0} comme titre de niveau {1}
+2061	Les propositions heuristiques acceptées se chevauchent. Relancez les heuristiques.
+2062	Supprimer un paragraphe vide
+2063	Faire de {0} un titre de niveau {1}
+2064	Remplacer le retrait saisi par le retrait CSS {0}
+2065	Remplacer le séparateur de scènes {0}
+2066	Le remplacement d’un séparateur de scènes peut compter au plus {0} caractères, sans caractère de contrôle.
+2067	Impossible d’écrire le déplacement : un document le refuse ou rien ne serait déplacé.
+2068	La modification {0} supprimerait « {1} », cible d’un lien dans {2}. Modifiez d’abord le lien ou écartez cette modification.
+2069	La modification {0} porte sur un élément que la modification {1} change d’abord ; acceptez aussi la modification {1}.
+2070	La règle « {0} » n’a aucune opération exécutable. Saisissez un nom d’élément ou « rename to NAME », « wrap in NAME », « unwrap », « remove », « set NAME=VALUE » ou « unset NAME » ; les scripts, gestionnaires d’événements, contenus incorporés et références distantes sont refusés.
+2071	Avec les modifications acceptées, {0} ne serait plus bien formé : {1}
+2072	Impossible de lire la ressource de navigation {0}. Réparez-la avant d’appliquer des règles HTML.
+2073	Les transformations d’éléments ne peuvent pas modifier le document de navigation {0}.
+2074	Impossible de préparer {0} : {1}
+2075	Impossible de lire le fichier du plan d’automatisation.
+2076	Le plan d’automatisation doit être enregistré dans un autre fichier qu’un livre ou une source ouverts.
+2077	Le fichier n’est pas un fichier de règles de transformation BookProof.
+2078	Le fichier de règles de transformation dépasse {0} caractères.
+2079	Les règles doivent être enregistrées dans un autre fichier qu’un livre ou une source ouverts.
+2080	La modification {0} lit un texte que la modification {1} écrit. Acceptez aussi la modification {1}, ou écartez la modification {0}.
+2081	Chaque document doit avoir son propre chemin.
+2082	Chaque règle de transformation doit avoir son propre identifiant d’au plus {0} lettres, chiffres, traits d’union ou traits de soulignement.
+2083	Aucune règle ne porte l’identifiant {0}
+2084	L’expression régulière de la règle « {0} » n’est pas valide près du caractère {1}.
+2085	La règle « {0} » s’applique seulement aux ressources énumérées, mais n’en énumère aucune.
+2086	Une règle de transformation doit avoir un nom d’au plus {0} caractères.
+2087	La règle « {0} » n’a aucun texte à rechercher.
+2088	Le remplacement de la règle « {0} » contient un caractère interdit dans un texte XHTML.
+2089	La règle « {0} » énumère {1}, qui ne fait pas partie des documents de contenu XHTML qu’elle peut modifier.
+2090	La règle « {0} » doit soit s’appliquer à tous les documents de contenu, soit énumérer des chemins de ressources distincts.
+2091	La règle « {0} » couperait un caractère Unicode dans {1}. Faites en sorte que le motif corresponde à des caractères entiers.
+2092	Le motif et le remplacement de la règle « {0} » peuvent compter chacun au plus {1} caractères.
+2093	La règle « {0} » a pris trop de temps sur {1} et a été arrêtée. Simplifiez son expression régulière.
+2094	La règle « {0} » dépasse {1} correspondances. Restreignez son motif ou sa portée.
+2095	Le remplacement de la règle « {0} » utilise « {1} », impossible à compléter. Utilisez $1 ou ${{name}} pour un groupe du motif, $0 pour toute la correspondance et $$ pour le signe dollar.
+2096	Le fichier du plan d’automatisation est en version {0}, que cette application ne lit pas.
+2097	Cette version de BookProof ne prend pas en charge les règles de transformation « {0} ».
+2098	Les fichiers de règles de transformation de version {0} ne sont pas pris en charge.
+2099	« {0} » n’est pas du XHTML bien formé et n’a pas été parcouru. Ligne {1}, colonne {2} : {3}
+2100	L’expression XPath « {0} » s’est arrêtée dans « {1} » : elle a dépassé {2} ms dans un seul document. Restreignez-la avant de l’utiliser pour la sortie.

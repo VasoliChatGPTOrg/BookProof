@@ -1,0 +1,300 @@
+901	{0} est le seul document de l’ordre de lecture (spine).
+902	Le document de package n’a pas d’élément {0}.
+903	Le document de navigation a changé avant l’application de la liste des pages ; rouvrez la liste des pages.
+904	La navigation page-list n’a pas de liste ordonnée à modifier.
+905	Le document de navigation a changé avant l’application de la table des matières. Rouvrez Sommaire.
+906	Cet EPUB n’a pas de document de navigation EPUB 3 à modifier.
+907	Saisissez un identifiant ; un EPUB doit en avoir un.
+908	Saisissez un titre ; un EPUB doit en avoir un.
+909	« {0} » n’est pas un ID XML valide.
+910	L’ID {0} est utilisé par plusieurs éléments.
+911	{0} ne peut pas être appliqué : {1}
+912	« {0} » n’est pas un type de média.
+913	Seul un élément XHTML peut être le document de navigation.
+914	Un seul élément peut être le document de navigation.
+915	{0} n’a pas de valeur unique à modifier ; l’entrée reste inchangée.
+916	{0} ne peut pas être vide ; BookProof conserve les métadonnées existantes au lieu de les supprimer.
+917	{0} contient des caractères que XML n’admet pas.
+918	Seules les images PNG, JPEG, GIF et WebP et les polices TrueType, OpenType, WOFF et WOFF2 peuvent être remplacées ; {0} est au format {1}.
+919	Le fichier {0} n’a aucun élément avec l’ID « {1} ».
+920	Le fichier {0} n’est pas dans le livre.
+921	Le manifeste ne mentionne pas ce fichier.
+922	L’élément {0} de l’ordre de lecture (spine) n’est pas un document XHTML lisible.
+923	L’ordre de lecture (spine) nomme l’élément « {0} », que le manifeste ne mentionne pas.
+924	{0} figure plusieurs fois dans l’ordre de lecture (spine).
+925	Le profil de validation actif n’autorise pas les métadonnées {0}.
+926	Le package a changé avant l’application des modifications du manifeste ; rouvrez le manifeste.
+927	Les métadonnées du package ont changé avant l’application de la modification. Rouvrez Métadonnées.
+928	Le document de package n’a pas d’élément metadata.
+929	Un fichier de remplacement ne doit pas dépasser la limite de 64 Mio par ressource.
+930	Le fichier de remplacement est au format {0}, mais {1} est au format {2}. Choisissez un fichier du même format pour que ses références et son entrée au manifeste restent correctes.
+931	Le fichier de remplacement a les mêmes octets que {0} ; rien n’a été modifié.
+932	Choisissez comme remplacement une image PNG, JPEG, GIF ou WebP ou une police TrueType, OpenType, WOFF ou WOFF2.
+933	La Révision a changé avant le remplacement de {0}. Choisissez de nouveau le fichier de remplacement.
+934	Ajouter une entrée
+935	Ajouter une page
+936	Appliquer
+937	Appliquer le manifeste
+938	Appliquer les métadonnées
+939	Appliquer la liste des pages
+940	Appliquer le sommaire
+941	Contenu déplacé vers {0} avec ses liens. Annuler le remet en place.
+942	L’image choisie reçoit la propriété de couverture EPUB ; ses autres utilisations dans le texte et ses octets restent inchangés.
+943	Image de couverture
+944	Le livre n’indique aucune image de couverture.
+945	Métadonnées du livre
+946	Créer d’après les repères de page
+947	Libellé
+948	Entrée {0} : {1}
+949	Cible
+950	(sans libellé)
+951	{0}, niveau {1}, {2}. {3}
+952	{0} · avant l’entrée précédente dans l’ordre de lecture
+953	{0}
+954	{0} · ordre de lecture {1}
+955	Couverture actuelle : {0}
+956	Titre
+957	Contenu de {0} ajouté à la fin de {1} ; tous les liens vers ce contenu suivent. Annuler les sépare de nouveau.
+958	Modifier la table des matières
+959	Nom de fichier
+960	Utilisez des lettres, chiffres, traits d’union, traits de soulignement et points. Un fichier renommé reste dans son dossier et garde son extension, et chaque lien vers lui est mis à jour dans la même opération.
+961	Importer un fichier image…
+962	Augmenter le retrait
+963	Modifiez les ID, les types de média et les propriétés. Un ID modifié est remplacé dans l’ordre de lecture (spine) et dans les autres références du package ; renommez une ressource pour changer son href.
+964	ID
+965	Type de média
+966	Propriétés
+967	Éléments : {0} ; avec problèmes : {1}.
+968	Fusionner le document sélectionné avec le suivant
+969	Fusionner avec le document suivant
+970	Auteur
+971	Les valeurs modifiées sont écrites dans le package en une seule opération, réversible avec Annuler. Tous les autres éléments, attributs et précisions des métadonnées sont conservés, et rien n’est supprimé.
+972	Identifiant
+973	Conservé sans changement : {0}
+974	Langue (BCP 47)
+975	Titre
+976	Déplacer vers le document suivant
+977	Déplacer vers le document précédent
+978	Descendre
+979	Monter
+980	Déplacer les blocs sélectionnés vers le document suivant
+981	Déplacer les blocs sélectionnés vers le document précédent
+982	Autres métadonnées
+983	Diminuer le retrait
+984	Chaque ligne nomme une seule fois une page imprimée et la relie à son repère de page dans l’ordre de lecture. La table des matières et l’ordre des documents ne changent pas.
+985	Numéro de page
+986	Pages : {0} ; avec problèmes : {1}.
+987	Lien vers le repère de page
+988	Supprimer
+989	Supprimer
+990	Couverture du livre
+991	Générer la table
+992	Manifeste
+993	Liste des pages
+994	Scinder avant ce bloc
+995	Scinder {0} avant le bloc choisi en un nouveau document
+996	Blocs du document
+997	liens rompus : {0}
+998	Le brouillon de {0} contient une erreur. Son dernier texte valide s’affiche.
+999	Le brouillon du package est illisible ; la structure appliquée s’affiche donc : {0}
+1000	langue {0}
+1001	{0} dans {1}
+1002	Liens du fichier
+1003	Problème suivant
+1004	Choisissez un document pour voir ses blocs.
+1005	Le livre n’a pas de table des matières.
+1006	Aucun lien ne relie ce fichier à un autre.
+1007	hors de l’ordre de lecture linéaire
+1008	Ouvert : {0}.
+1009	Vue d’ensemble de la structure
+1010	Table des matières
+1011	Modifier le manifeste
+1012	La Révision n’a aucun nœud de structure.
+1013	Atteindre
+1014	Fichiers (manifeste)
+1015	{0} — problème : {1}
+1016	Ordre de lecture (spine)
+1017	{0}. {1}
+1018	Entrées du sommaire : {0} ; documents de l’ordre de lecture : {1} ; fichiers : {2} ; problèmes : {3}.
+1019	Structure
+1020	{0} a changé depuis sa lecture ; rien n’a donc été ouvert.
+1021	Lecture de la structure du livre…
+1022	titre « {0} »
+1023	Utilisé par {0} ({1})
+1024	Utilise {0} ({1})
+1025	Table des matières
+1026	Chaque entrée renvoie à un document de l’ordre de lecture (spine) ou à l’un de ses titres. Une entrée peut être au plus un niveau en dessous de celle qui la précède, et les entrées situées avant la précédente dans l’ordre de lecture sont signalées. Seule la liste toc est réécrite, en une seule opération, réversible avec Annuler.
+1027	Inclure les titres
+1028	Les entrées proviennent des titres dans l’ordre de lecture et s’ouvrent dans l’éditeur de la table des matières pour examen. Les libellés des entrées existantes et les entrées manuelles valides restent ; rien n’est écrit avant que vous n’appliquiez.
+1029	Titres 1 à {0}
+1030	Utiliser comme couverture
+1031	›
+1032	Autres éléments : {0}
+1033	Sélectionner {0}
+1034	Appliquez ou abandonnez le brouillon du document de navigation avant de modifier la table des matières.
+1035	Couverture définie : {0}.
+1036	La Révision a changé pendant le choix de la couverture ; choisissez-la de nouveau.
+1037	La couverture n’a pas pu être modifiée.
+1038	Manifeste mis à jour. Éléments modifiés : {0}.
+1039	Le manifeste n’a pas pu être modifié.
+1040	Le manifeste est inchangé.
+1041	Métadonnées
+1042	Métadonnées modifiées. Annuler revient sur la modification, et Enregistrer la conserve dans le projet.
+1043	Les métadonnées n’ont pas pu être modifiées : {0}
+1044	Métadonnées inchangées.
+1045	Ouvrez une Révision EPUB avec un document de navigation pour modifier sa table des matières.
+1046	Liste des pages appliquée. Pages : {0}.
+1047	La liste des pages n’a pas pu être modifiée.
+1048	La liste des pages est inchangée.
+1049	Table des matières modifiée. Annuler revient sur la modification, et Enregistrer la conserve dans le projet.
+1050	La table des matières n’a pas pu être modifiée : {0}
+1051	Table des matières inchangée.
+1052	{0} Titres sans ID ignorés : {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nOctets appliqués : {5:N0}\n\n{6}
+1054	Seules les images PNG, JPEG, GIF et WebP et les polices TrueType, OpenType, WOFF et WOFF2 peuvent être remplacées.
+1055	Les ressources de l’Original sont en lecture seule.
+1056	Remplacer {0}
+1057	Remplacer garde ce chemin, ses références et son entrée au manifeste ; Annuler restaure les octets précédents.
+1058	Impossible de remplacer la ressource : {0}
+1059	{0} · {1} · métadonnées de la ressource dans l’inspecteur
+1060	{0} remplacé. Octets : {1:N0} ; son chemin, ses références et son entrée au manifeste sont inchangés. Annuler restaure les octets précédents.
+1061	Sélectionnez dans Livre une image ou une police de la Révision pour la remplacer.
+1062	Ajouter un document
+1063	Rechercher les références
+1064	Avancer dans l’ordre de lecture
+1065	Reculer dans l’ordre de lecture
+1066	Supprimer le fichier
+1067	Renommer le fichier
+1068	{0} ajouté. Annuler le supprime.
+1069	{0} déplacé dans l’ordre de lecture. Annuler le remet en place.
+1070	L’opération sur le fichier n’a pas été appliquée : {0}
+1071	{0} supprimé avec son entrée au manifeste. Annuler le restaure.
+1072	{0} renommé en {1}, avec tous les liens vers lui. Annuler restaure l’ancien nom.
+1073	Nouveau document
+1074	Scinder {0} au curseur en un nouveau document
+1075	{0} scindé ; la suite continue dans {1}, placé après lui dans l’ordre de lecture, et les liens vers les ID déplacés suivent.
+1076	La source ou le curseur a changé pendant que vous nommiez le nouveau document ; rien n’a été scindé.
+1077	Remplacer l’image ou la police sélectionnée
+1078	Ouvrez une Révision EPUB pour modifier les métadonnées de son package.
+1079	Appliquez ou abandonnez le brouillon du document de package avant de modifier les métadonnées.
+1080	Modifier les métadonnées du livre
+1081	Ajouter un document après celui qui est sélectionné
+1082	Renommer le fichier sélectionné
+1083	Supprimer le fichier sélectionné
+1084	Avancer le document sélectionné
+1085	Reculer le document sélectionné
+1086	Ouvrez une Révision EPUB pour ajouter, renommer, supprimer ou réordonner ses fichiers.
+1087	Sélectionnez d’abord un fichier de la Révision dans Livre.
+1088	Saut de section
+1089	Rechercher les références au fichier sélectionné
+1090	Les constats indiquent ce qui manque et où ; aucune description n’est inventée. Le contraste est contrôlé pour les couleurs que le livre indique ; un texte sans couleur compte comme noir, une page comme blanche. Vérifiez à l’œil le texte placé sur une image ou dans une couleur transparente.
+1091	Audit d’accessibilité. Erreurs : {0} ; avertissements : {1}.
+1092	Titre répété au même niveau
+1093	Titre vide
+1094	{0} · {1} · {2} · {3}
+1095	Image sans texte alternatif
+1096	Lien sans texte
+1097	Texte insuffisamment contrasté
+1098	Le package ne déclare pas la langue du livre
+1099	Le document ne déclare pas de langue
+1100	Titre qui saute un niveau
+1101	SVG sans titre ni libellé
+1102	Tableau sans cellules d’en-tête
+1103	Toutes les catégories
+1104	Toutes les gravités
+1105	Autoriser les attributs de style en ligne
+1106	Autoriser les classes de style générées et vérifiées
+1107	Attributs
+1108	Classes
+1109	Propriétés CSS
+1110	Éléments
+1111	Métadonnées
+1112	Propriétés des métadonnées
+1113	Appliquer le profil
+1114	Bloquer l’exportation tant que la validation signale des erreurs
+1115	Révision appliquée
+1116	Révision appliquée + audit sémantique de l’Original
+1117	Détails
+1118	Échec de l’analyse du brouillon. {0}
+1119	Aperçu du brouillon · modifications : {0} · erreurs : {1} · avertissements : {2}
+1120	Aperçu du brouillon · erreurs : {0} · avertissements : {1}
+1121	Erreur
+1122	Erreurs
+1123	Filtrer les problèmes de validation par catégorie
+1124	Filtrer les problèmes de validation par gravité
+1125	Actuel
+1126	Périmé
+1127	Catégorie
+1128	Gravité
+1129	État
+1130	 · Contrôles internes de BookProof · EPUBCheck non exécuté
+1131	Aucun constat d’accessibilité dans le XHTML du livre.
+1132	Aucune Révision validée.
+1133	Aucune Révision validée
+1134	Ouvrez une Révision pour la valider.
+1135	Ouvrir la source du problème sélectionné
+1136	Ouvrir la source
+1137	« {0} » dans {1} contient un espace ; écrivez un nom par ligne.
+1138	Révision pas encore validée.
+1139	Audit d’accessibilité
+1140	Rechercher des problèmes
+1141	Filtre le tableau par texte du constat, règle, gravité, catégorie, état ou emplacement source.
+1142	Suggestion
+1143	Suggestions
+1144	{0}. Activez pour valider le contenu appliqué et ouvrir Validation. Les brouillons en attente sont conservés et ne font pas partie de ce contrôle.
+1145	{0} · constat portant sur tout le livre
+1146	{0} · version du projet {1} · erreurs : {2} · avertissements : {3}
+1147	Erreurs : {0} · avertissements : {1}
+1148	Brouillons non validés · dernier contrôle du contenu appliqué : {0}
+1149	Brouillons non validés
+1150	Échec de la validation
+1151	Échec de la validation · résultats indisponibles · {0}
+1152	Échec de la validation · résultats indisponibles
+1153	CSS
+1154	Liens et ID
+1155	Balisage
+1156	Notes
+1157	Audit de l’Original
+1158	Autres
+1159	Package
+1160	Pages
+1161	 · Brouillons non validés (en attente : {0}, non valides : {1})
+1162	Validation : aucune Révision
+1163	Validation en attente
+1164	 · Brouillons non validés (en attente : {0})
+1165	Erreurs : {0} · avertissements : {1} · suggestions : {2}
+1166	Problèmes de validation
+1167	Erreurs, avertissements et suggestions du contenu appliqué. Appuyez sur Entrée ou double-cliquez pour ouvrir la source contrôlée. Les brouillons en attente sont conservés.
+1168	Profil de validation
+1169	Validation et Exporter contrôlent la Révision selon ce profil. Toute modification appliquée est consignée dans ce projet et enregistrée avec lui ; un nom par ligne.
+1170	Règle : {0}
+1171	Validation périmée
+1172	 · Résultats périmés ; lancez Validation
+1173	Résultats périmés · lancez Validation
+1174	Autorise les classes des feuilles de style générées par BookProof et inchangées (styles nommés et mise en forme directe). Leurs déclarations doivent utiliser les propriétés CSS autorisées par ce profil. Un préfixe de classe ne suffit pas à lui seul.
+1175	Avertissement
+1176	Avertissements
+1177	Le livre a changé après l’audit ; relancez-le.
+1178	Impossible d’ouvrir le problème de validation : {0}
+1179	Ce constat porte sur tout le livre et n’a pas d’emplacement source unique. Examinez sa règle et ses détails.
+1180	Le problème de validation est périmé ; lancez Validation et sélectionnez le constat actuel.
+1181	La source validée a changé ; lancez Validation avant d’atteindre ce constat.
+1182	Aucun résultat de validation n’est disponible. Lancez d’abord Validation.
+1183	 · brouillons exclus
+1184	 · résultats appliqués périmés signalés
+1185	Rapport de validation exporté en HTML
+1186	Rapport de validation JSON exporté · {0} · version du projet capturée {1}{2}{3}
+1187	La source ou le résultat de la validation a changé pendant le choix de la destination. Exportez de nouveau le rapport.
+1188	Rapport de validation exporté en texte
+1189	{0} {1}. Aucun fichier n’a été écrit.
+1190	{0} {1}. Aucun fichier n’a été écrit ; tous les brouillons restent en attente.
+1191	{0} Examinez le problème de validation sélectionné, qui porte sur tout le livre. Aucun fichier n’a été écrit.
+1192	Le brouillon a changé pendant l’ouverture de son erreur. Réessayez d’enregistrer ou d’exporter avec la source actuelle.
+1193	Exporter le rapport de validation HTML
+1194	Exporter le rapport de validation texte
+1195	Exporte en JSON l’instantané de validation capturé ; la portée, la version, les emplacements, l’état périmé et les brouillons exclus y sont explicites. Cela n’applique pas les brouillons et n’enregistre pas le projet.
+1196	Échec de l’exportation du rapport : {0} Réessayez quand vous êtes prêt.
+1197	Exporter le rapport de validation JSON
+1198	Choisissez une destination JSON, HTML ou texte pour le rapport de validation.
+1199	Le rapport doit avoir un chemin différent de ceux de l’Original, de la Révision, du PDF et du projet.
+1200	Gravité|Règle|Emplacement|Message|Détails

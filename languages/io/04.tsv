@@ -1,0 +1,300 @@
+901	{0} esas la unika dokumento en la spino.
+902	La pako-dokumento havas nula elemento {0}.
+903	La navigo-dokumento chanjesis ante ke la pagino-listo aplikesis; riapertez la pagino-listo.
+904	La navigilo page-list havas nula ordinita listo por redaktar.
+905	La navigo-dokumento chanjesis ante ke la tabelo di kontenajo aplikesis. Riapertez Kontenajo.
+906	Ca EPUB havas nula EPUB 3-navigo-dokumento por redaktar.
+907	Enskribez identigilo; EPUB bezonas un.
+908	Enskribez titolo; EPUB bezonas un.
+909	“{0}” ne esas valida XML-ID.
+910	La ID {0} uzesas da plu kam un artiklo.
+911	{0} ne povas aplikesar: {1}
+912	“{0}” ne esas medio-tipo.
+913	Nur XHTML-artiklo povas esar la navigo-dokumento.
+914	Nur un artiklo povas esar la navigo-dokumento.
+915	{0} havas nula unika valoro por redaktar; ol retenesas sen chanjo.
+916	{0} ne povas esar vakua; BookProof retenas existanta metadonaji vice forigar oli.
+917	{0} kontenas signi quin XML ne povas kontenar.
+918	Nur imaji PNG, JPEG, GIF e WebP e tipari TrueType, OpenType, WOFF e WOFF2 povas remplasesar; {0} esas {1}.
+919	La arkivo {0} havas nula elemento kun la ID “{1}”.
+920	La arkivo {0} ne esas en la libro.
+921	La manifesto ne listigas ca arkivo.
+922	La spino-artiklo {0} ne esas lektebla XHTML-dokumento.
+923	La spino nomas la artiklo “{0}”, quan la manifesto ne listigas.
+924	La spino listigas {0} plu kam unfoye.
+925	La aktiva validigo-profilo ne permisas la metadonaji {0}.
+926	La pako chanjesis ante ke la redakto dil manifesto aplikesis; riapertez la manifesto.
+927	La metadonaji dil pako chanjesis ante ke la redakto aplikesis. Riapertez Metadonaji.
+928	La pako-dokumento havas nula elemento metadata.
+929	Remplaso devas ne ecedar la rezurso-limito di 64 MiB.
+930	La remplaso esas {0}, ma {1} esas {2}. Elektez arkivo en la sama formato por ke lua referi e manifesto-enskriburo restez korekta.
+931	La remplaso havas la sama bayti kam {0}; nulo chanjesis.
+932	Elektez kom remplaso imajo PNG, JPEG, GIF o WebP o tiparo TrueType, OpenType, WOFF o WOFF2.
+933	La revizuro chanjesis ante ke {0} remplasesis. Rielektez la remplaso.
+934	Adjuntar enskriburo
+935	Adjuntar pagino
+936	Aplikar
+937	Aplikar manifesto
+938	Aplikar metadonaji
+939	Aplikar pagino-listo
+940	Aplikar kontenajo
+941	La kontenajo movesis a {0} kun sua ligili. Desfacar retromovas ol.
+942	La elektita imajo recevas la EPUB-proprajo di kovrilo; lua altra uzi en la texto e lua bayti restas sen chanjo.
+943	Kovrilo-imajo
+944	La libro nomas nula kovrilo-imajo.
+945	Metadonaji dil libro
+946	Krear ek pagino-markili
+947	Etiketo
+948	Enskriburo {0}: {1}
+949	Skopo
+950	(sen etiketo)
+951	{0}, nivelo {1}, {2}. {3}
+952	{0} · ante la antea enskriburo en la lekto-ordino
+953	{0}
+954	{0} · spino {1}
+955	Nuna kovrilo: {0}
+956	Titolo
+957	La kontenajo di {0} adjuntesis al fino di {1}, ed omna ligilo ad ol sequas. Desfacar riseparas oli.
+958	Redaktar la tabelo di kontenajo
+959	Arkivo-nomo
+960	Uzez literi, cifri, streketi, sublinei e punti. Rinomizita arkivo restas en sua arkivuyo e retenas sua extensajo, ed omna ligilo ad ol aktualigesas en la sama pazo.
+961	Importacar imajo-arkivo…
+962	Indentar
+963	Redaktez ID, medio-tipi e proprajo. Chanjita ID remplasesas en la spino ed en altra pako-referi; rinomizez rezurso por chanjar lua href.
+964	ID
+965	Medio-tipo
+966	Proprajo
+967	Artikli: {0}; kun problemi: {1}.
+968	Unionar la selektita dokumento kun la sequanta
+969	Unionar kun la sequanta dokumento
+970	Autoro
+971	Chanjita valori skribesas aden la pako kom un pazo, quan Desfacar nuligas. Omna altra metadonaj-elementi, atributi e precizigi retenesas, e nulo forigesas.
+972	Identigilo
+973	Retenita sen chanjo: {0}
+974	Linguo (BCP 47)
+975	Titolo
+976	Movar al sequanta dokumento
+977	Movar al antea dokumento
+978	Movar adinfre
+979	Movar adsupre
+980	Movar la selektita bloki al sequanta dokumento
+981	Movar la selektita bloki al antea dokumento
+982	Altra metadonaji
+983	Desindentar
+984	Singla rango nomas imprimita pagino unfoye e ligas a lua pagino-markilo en la lekto-ordino. La tabelo di kontenajo e la ordino dil spino ne chanjesas.
+985	Pagino-etiketo
+986	Pagini: {0}; kun problemi: {1}.
+987	Ligilo a pagino-markilo
+988	Forigar
+989	Forigar
+990	Libro-kovrilo
+991	Genitar kontenajo
+992	Manifesto
+993	Pagino-listo
+994	Dividar avan ca bloko
+995	Dividar {0} avan la elektita bloko aden nova dokumento
+996	Bloki dil dokumento
+997	ruptita ligili: {0}
+998	La klado di {0} havas eroro. Lua lasta valida texto montresas.
+999	La klado dil pako ne povas lektesar, do la aplikita strukturo montresas: {0}
+1000	linguo {0}
+1001	{0} en {1}
+1002	Ligili dil arkivo
+1003	Sequanta problemo
+1004	Elektez dokumento por vidar lua bloki.
+1005	La libro havas nula tabelo di kontenajo.
+1006	Nula ligilo konektas ca arkivo kun altra.
+1007	exter la lineala lekto-ordino
+1008	{0} apertesis.
+1009	Superregardo di strukturo
+1010	Tabelo di kontenajo
+1011	Redaktar manifesto
+1012	La revizuro havas nula struktur-nodi.
+1013	Irar a
+1014	Arkivi (manifesto)
+1015	{0} — problemo: {1}
+1016	Lekto-ordino (spino)
+1017	{0}. {1}
+1018	Enskriburi di kontenajo: {0}; dokumenti en la lekto-ordino: {1}; arkivi: {2}; problemi: {3}.
+1019	Strukturo
+1020	{0} chanjesis depos ke ol lektesis, do nulo apertesis.
+1021	Lektas la strukturo dil libro…
+1022	titolo “{0}”
+1023	Uzata da {0} ({1})
+1024	Uzas {0} ({1})
+1025	Tabelo di kontenajo
+1026	Singla enskriburo ligas a spino-dokumento od ad un de lua rubriki. Enskriburo darfas esar maxime un nivelo plu profunda kam la antea enskriburo, ed enskriburi qui preiras la antea en la lekto-ordino esas markizita. Nur la listo toc riskribesas, kom un pazo, quan Desfacar nuligas.
+1027	Inkluzar rubriki
+1028	La enskriburi venas del rubriki segun la spino-ordino ed apertesas por exameno en la redaktilo dil tabelo di kontenajo. Etiketi di existanta enskriburi e valida manuala enskriburi restas; nulo skribesas ante ke vu aplikas.
+1029	Rubriki 1 til {0}
+1030	Uzar kom kovrilo
+1031	›
+1032	Plusa elementi: {0}
+1033	Selektar {0}
+1034	Aplikez od abandonez la klado dil navigo-dokumento ante redaktar la tabelo di kontenajo.
+1035	Nova kovrilo: {0}.
+1036	La revizuro chanjesis dum la elekto dil kovrilo; rielektez ol.
+1037	La kovrilo ne povis chanjesar.
+1038	Manifesto aktualigita. Chanjita artikli: {0}.
+1039	La manifesto ne povis chanjesar.
+1040	La manifesto ne chanjesis.
+1041	Metadonaji
+1042	La metadonaji chanjesis. Desfacar nuligas la chanjo, e Konservar retenas ol en la projeto.
+1043	La metadonaji ne povis chanjesar: {0}
+1044	La metadonaji ne chanjesis.
+1045	Apertez EPUB-revizuro kun navigo-dokumento por redaktar lua tabelo di kontenajo.
+1046	Pagino-listo aplikita. Pagini: {0}.
+1047	La pagino-listo ne povis chanjesar.
+1048	La pagino-listo ne chanjesis.
+1049	La tabelo di kontenajo chanjesis. Desfacar nuligas la chanjo, e Konservar retenas ol en la projeto.
+1050	La tabelo di kontenajo ne povis chanjesar: {0}
+1051	La tabelo di kontenajo ne chanjesis.
+1052	{0} Omisita rubriki sen ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nAplikita bayti: {5:N0}\n\n{6}
+1054	Nur imaji PNG, JPEG, GIF e WebP e tipari TrueType, OpenType, WOFF e WOFF2 povas remplasesar.
+1055	La rezursi dil originalo esas nur lektebla.
+1056	Remplasar {0}
+1057	Remplasar retenas ca voyo, lua referi e lua manifesto-enskriburo; Desfacar restauras la antea bayti.
+1058	La rezurso ne povis remplasesar: {0}
+1059	{0} · {1} · metadonaji dil rezurso en Inspektilo
+1060	{0} remplasesis; bayti: {1:N0}. Lua voyo, referi e manifesto-enskriburo ne chanjesis. Desfacar restauras la antea bayti.
+1061	Selektez imajo o tiparo dil revizuro en Libro por remplasar ol.
+1062	Adjuntar dokumento
+1063	Trovar referi
+1064	Movar plu frue en la lekto-ordino
+1065	Movar plu tarde en la lekto-ordino
+1066	Forigar arkivo
+1067	Rinomizar arkivo
+1068	{0} adjuntesis. Desfacar riforigas ol.
+1069	{0} movesis en la lekto-ordino. Desfacar retromovas ol.
+1070	La arkivo-operaco ne aplikesis: {0}
+1071	{0} forigesis kun sua manifesto-enskriburo. Desfacar restauras ol.
+1072	{0} rinomizesis a {1} kun omna ligilo ad ol. Desfacar restauras la olda nomo.
+1073	Nova dokumento
+1074	Dividar {0} ye la kursoro aden nova dokumento
+1075	{0} dividesis; la cetero duras en {1}, qua sequas ol en la lekto-ordino, e ligili a movita ID sequas ol.
+1076	La fonto o la kursoro chanjesis dum la nomizo dil nova dokumento; nulo dividesis.
+1077	Remplasar la selektita imajo o tiparo
+1078	Apertez EPUB-revizuro por redaktar la metadonaji di lua pako.
+1079	Aplikez od abandonez la klado dil pako-dokumento ante redaktar metadonaji.
+1080	Redaktar metadonaji dil libro
+1081	Adjuntar dokumento pos la selektito
+1082	Rinomizar la selektita arkivo
+1083	Forigar la selektita arkivo
+1084	Movar la selektita dokumento plu frue
+1085	Movar la selektita dokumento plu tarde
+1086	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o rimovar lua arkivi.
+1087	Unesme selektez arkivo dil revizuro en Libro.
+1088	Seciono-rupto
+1089	Trovar referi al selektita arkivo
+1090	La trovaji nomas quo mankas ed ube; nula deskripto inventesas. Kontrasto kontrolesas por la kolori quin la libro indikas; texto sen koloro konsideresas kom nigra, pagino kom blanka. Kontrolez per la okuli texto sur imaji ed en travidebla kolori.
+1091	Kontrolo di acesebleso: erori: {0}, averti: {1}.
+1092	Repetita rubriko ye la sama nivelo
+1093	Vakua rubriko
+1094	{0} · {1} · {2} · {3}
+1095	Imajo sen alternativa texto
+1096	Ligilo sen texto
+1097	Texto kun tro mikra kontrasto
+1098	La pako deklaras nula libro-linguo
+1099	La dokumento deklaras nula linguo
+1100	Rubriko omisas nivelo
+1101	SVG sen titolo od etiketo
+1102	Tabelo sen titolo-celuli
+1103	Omna kategorii
+1104	Omna gravesi
+1105	Permisar interna atributi style
+1106	Permisar verifikita genitita stilo-klasi
+1107	Atributi
+1108	Klasi
+1109	CSS-proprajo
+1110	Elementi
+1111	Metadonaji
+1112	Metadonaj-proprajo
+1113	Aplikar profilo
+1114	Blokusar exportaco dum ke la validigo raportas erori
+1115	Aplikita revizuro
+1116	Aplikita revizuro + semantika kontrolo dil originalo
+1117	Detali
+1118	La analizo dil klado faliis. {0}
+1119	Klado-prevido · chanji: {0} · erori: {1} · averti: {2}
+1120	Klado-prevido · erori: {0} · averti: {1}
+1121	Eroro
+1122	Erori
+1123	Filtrar validigo-problemi segun kategorio
+1124	Filtrar validigo-problemi segun graveso
+1125	Nuna
+1126	Obsoleta
+1127	Kategorio
+1128	Graveso
+1129	Stando
+1130	 · Interna kontroli di BookProof · EPUBCheck ne exekutita
+1131	Nula acesebleso-trovaji en la XHTML dil libro.
+1132	Nula revizuro validigita.
+1133	Nula revizuro validigita
+1134	Apertez revizuro por validigar ol.
+1135	Apertar la fonto dil selektita problemo
+1136	Apertar fonto
+1137	“{0}” en {1} kontenas blankajo; skribez un nomo en singla lineo.
+1138	Revizuro ankore ne validigita.
+1139	Acesebleso-kontrolo
+1140	Serchar problemi
+1141	Filtrez la tabelo segun texto di trovajo, regulo, graveso, kategorio, stando o fonto-loko.
+1142	Sugesto
+1143	Sugesti
+1144	{0}. Aktivigez por validigar la aplikita kontenajo ed apertar Validigo. Vartanta kladi retenesas e ne inkluzesas en ca kontrolo.
+1145	{0} · trovajo pri la tota libro
+1146	{0} · projeto-versiono {1} · erori: {2} · averti: {3}
+1147	Erori: {0} · averti: {1}
+1148	Kladi ne validigita · lasta aplikita kontrolo: {0}
+1149	Kladi ne validigita
+1150	Validigo faliis
+1151	Validigo faliis · rezulti nedisponebla · {0}
+1152	Validigo faliis · rezulti nedisponebla
+1153	CSS
+1154	Ligili ed ID
+1155	Markizuro
+1156	Noti
+1157	Kontrolo dil originalo
+1158	Altra
+1159	Pako
+1160	Pagini
+1161	 · Kladi ne validigita (vartanta: {0}, nevalida: {1})
+1162	Validigo: nula revizuro
+1163	Validigo vartanta
+1164	 · Kladi ne validigita (vartanta: {0})
+1165	Erori: {0} · averti: {1} · sugesti: {2}
+1166	Validigo-problemi
+1167	Erori, averti e sugesti ek la aplikita kontenajo. Presez Enter o klikez dufoye por apertar la kontrolita fonto. Vartanta kladi retenesas.
+1168	Validigo-profilo
+1169	Validigo ed Exportacar kontrolas la revizuro segun ca profilo. Aplikita chanjo registragesas en ca projeto e konservesas kun ol; un nomo en singla lineo.
+1170	Regulo: {0}
+1171	Validigo obsoleta
+1172	 · Obsoleta rezulti; exekutez Validigo
+1173	Obsoleta rezulti · exekutez Validigo
+1174	Permisez klasi ek nechanjita stilfolii quin BookProof genitis por nomizita stili e direta formatizo. Lia deklari devas uzar la CSS-proprajo permisata da ca profilo. Nur klaso-prefixo ne donas aprobo.
+1175	Averto
+1176	Averti
+1177	La libro chanjesis pos la kontrolo; riexekutez ol.
+1178	La validigo-problemo ne povis apertesar: {0}
+1179	Ico esas trovajo pri la tota libro, sen unika fonto-loko. Examenez lua regulo e detali.
+1180	La validigo-problemo esas obsoleta; exekutez Validigo e selektez la nuna trovajo.
+1181	La validigo-fonto chanjesis; exekutez Validigo ante irar a ca trovajo.
+1182	Nula validigo-stando esas disponebla. Unesme exekutez Validigo.
+1183	 · kladi exkluzita
+1184	 · obsoleta aplikita rezulti indikita
+1185	Validigo-raporto exportacita kom HTML
+1186	JSON-raporto di validigo exportacita · {0} · kaptita projeto-versiono {1}{2}{3}
+1187	La fonto o rezulto dil validigo chanjesis dum la elekto dil destineyo. Riexportacez la raporto.
+1188	Validigo-raporto exportacita kom texto
+1189	{0} {1}. Nula arkivi skribesis.
+1190	{0} {1}. Nula arkivi skribesis; omna kladi restas vartanta.
+1191	{0} Examenez la selektita validigo-problemo pri la tota libro. Nula arkivi skribesis.
+1192	La klado chanjesis dum la aperto di lua eroro. Riprobez Konservar od Exportacar kun la nuna fonto.
+1193	Exportacar HTML-raporto di validigo
+1194	Exportacar text-raporto di validigo
+1195	Exportacez la kaptita validigo-stando kom JSON; domeno, versiono, loki, obsoleteso ed exkluzita kladi esas explicita. To ne aplikas kladi e ne konservas la projeto.
+1196	La exportaco dil raporto faliis: {0} Riprobez kande vu esas pronta.
+1197	Exportacar JSON-raporto di validigo
+1198	Elektez destineyo JSON, HTML o texto por la validigo-raporto.
+1199	La raporto devas uzar voyo diferanta de la originalo, la revizuro, la PDF o la projeto-arkivo.
+1200	Graveso|Regulo|Loko|Mesajo|Detali

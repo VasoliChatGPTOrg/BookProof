@@ -1,0 +1,300 @@
+2701	Dacă este gol, preia metadatele cărții.
+2702	Înlocuire evaluare
+2703	Dacă este gol, preia evaluarea Calibre a cărții. Stele de la 0 la 5, de exemplu 4.5.
+2704	Înlocuire serie
+2705	Dacă este gol, preia metadatele cărții.
+2706	Înlocuire număr în serie
+2707	Dacă este gol, preia metadatele cărții.
+2708	Înlocuire etichete
+2709	Dacă este gol, preia metadatele cărții.
+2710	Înlocuire titlu
+2711	Dacă este gol, preia metadatele cărții.
+2712	Înlocuire sortare titlu
+2713	Dacă este gol, preia metadatele cărții.
+2714	Înălțime minimă de rând
+2715	Familie monospațiată
+2716	Dimensiune monospațiată
+2717	Eliminare spațiere între paragrafe
+2718	Primul număr imprimat
+2719	Deplasare impare / pare
+2720	Valorile pozitive deplasează paginile impare la dreapta și paginile pare la stânga.
+2721	dezactivat
+2722	activat
+2723	Orientare
+2724	Minimum de rânduri orfane
+2725	Proprietăți CSS suplimentare de eliminat
+2726	Profil dispozitiv de ieșire
+2727	Hartă avansată a numerelor de pagină
+2728	Câte o instrucțiune pe fiecare linie sau între punct și virgulă; # începe un comentariu. Numerotare după pagina fizică: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Oglindire: align = outside, inside sau center. Șabloanele pot folosi și {{physical}} și {{historical}}. Nimic din hartă nu este executat.
+2729	Format finit
+2730	Comprimare ieșire
+2731	Conformitatea ieșirii
+2732	DPI țintă pentru imagini (0 = original)
+2733	Calitate JPEG a imaginilor reeșantionate
+2734	Păstrare hyperlinkuri
+2735	Structură PDF / semne de carte
+2736	Marcaj intermediar lizibil
+2737	PDF cu taguri
+2738	Preferare imagine de copertă din sursă
+2739	Dacă este activat, imaginea înlocuitoare se imprimă numai pentru o carte fără pagină de copertă proprie; dacă este dezactivat, ea ia locul paginii de copertă a cărții.
+2740	Păstrare dimensiuni de font din sursă
+2741	Generare index imprimat
+2742	Folosire dimensiuni ale dispozitivului de ieșire
+2743	Pentru un PDF destinat unui dispozitiv, nu imprimării pe hârtie.
+2744	Punctuație
+2745	Interval de pagini
+2746	Interval de pagini particularizat
+2747	Paginile unei selecții, așa cum le numără previzualizarea, începând cu 1. 5-9, 12 scrie paginile de la 5 la 9 și pagina 12, 20- scrie pagina 20 și tot ce urmează, iar -4 scrie primele patru pagini.
+2748	Ce scrie „Export PDF”: toate paginile, pagina afișată în previzualizare sau paginile din intervalul particularizat. Paginarea și numerele de pagină rămân cele ale întregii imprimări. Pe coli, ieșirea cuprinde fiecare coală care conține una dintre pagini, cu ambele fețe.
+2749	Eliminare prima imagine
+2750	Reparare niveluri succesive de titlu
+2751	Familie sans-serif
+2752	Normalizare separatori de scene
+2753	Înlocuire pentru separatorul de scene
+2754	Familie serif
+2755	Orientare coală
+2756	Coală fizică
+2757	Dimensiunea paginii pe coală
+2758	„Încadrare pe coală” scalează paginile proporțional, în sus sau în jos, pentru a umple zona pe care o poate imprima imprimanta. Vizualizarea colii și verificarea preliminară indică scara. La dimensiunea reală nu se scalează nimic.
+2759	Pagini pe fasciculă
+2760	Se folosește la fascicula particularizată: un multiplu de patru, deoarece fiecare coală pliată are patru pagini.
+2761	Dimensiune de bază
+2762	Scară de dimensiuni ale fontului
+2763	Dimensiunile care corespund treptelor logice ale fontului.
+2764	Pagini inițiale nenumerotate
+2765	Păstrare stiluri inline din sursă
+2766	regula @page
+2767	regula pentru p
+2768	regula pentru html sau body
+2769	După paragraf
+2770	Înainte de paragraf
+2771	Poziția inițială de citire (XPath)
+2772	Modificat de la {0}
+2773	Exclude {0}, care este și ea activă: la imprimare nu se aplică niciuna
+2774	Gol sau zero în mod explicit în profil; înlocuiește {0}
+2775	Din CSS-ul cărții ({1}): {0}
+2776	De la dispozitivul de ieșire: {0}
+2777	Din direcția paginilor cărții: {0}
+2778	Moștenit (implicit {0})
+2779	Schimbă doar modul în care interfața afișează valorile; imprimarea nu îl folosește
+2780	Setat în profil; înlocuiește {0} din CSS-ul cărții
+2781	Setat în profil; înlocuiește {0} din direcția paginilor cărții
+2782	Valoarea {0} din profil nu este acceptată și nu are efect. {1}
+2783	Setat în profil
+2784	Are efect numai cât timp {0} este activ
+2785	Are efect numai cât timp {0} este „{1}”
+2786	Din CSS-ul cărții: {0}, deoarece „{1}” este activ. Valoarea {2} din profil nu se aplică.
+2787	De la dispozitivul de ieșire: {0}, deoarece „{1}” este activ. Valoarea {2} din profil nu se aplică.
+2788	{0}: {1}. Stocat în profilul de imprimare; se folosește la imprimarea reviziei.
+2789	Subseturi pentru fonturile încorporate
+2790	Includere capitole detectate
+2791	Permitere etichete duplicate cu destinații diferite
+2792	Excludere titluri (regex)
+2793	XPath pentru nivelul 1
+2794	XPath pentru nivelul 2
+2795	XPath pentru nivelul 3
+2796	Maximum de linkuri de rezervă în cuprins
+2797	Sursa cuprinsului
+2798	Cuprins imprimabil
+2799	Prag pentru linkurile de rezervă
+2800	Titlul cuprinsului
+2801	Transliterare
+2802	Unități afișate
+2803	Unire rânduri întrerupte
+2804	Factor de unire a rândurilor
+2805	Nivel de jurnalizare
+2806	Minimum de rânduri văduve
+2807	CSS-ul cărții nu indică niciuna dintre aceste setări de imprimare.
+2808	CSS-ul cărții indică {0}. O setare pe care profilul nu o definește preia această valoare.
+2809	Foi de stil ignorate, deoarece depășesc limita de caractere ({1}): {0}.
+2810	Cuprins și index
+2811	Copertă și metadate
+2812	CSS și stiluri
+2813	Diagnostic
+2814	Fonturi
+2815	Euristici
+2816	Categorie de setări de imprimare
+2817	Inițializare pagină
+2818	Paragrafe
+2819	Setări PDF
+2820	Antet și subsol
+2821	Coală și legare
+2822	Detectarea structurii
+2823	Normalizarea textului
+2824	Reguli de transformare
+2825	Modificare {0}
+2826	{0} ({1}): valoarea {2} nu este acceptată, așa că se folosește valoarea moștenită
+2827	{0}: setare neacceptată, păstrată neschimbată
+2828	Aceste câmpuri nu au efect aici și sunt scrise neschimbate la export. Selectați o valoare refuzată pentru a-i afișa câmpul; Enter duce la el.
+2829	Constatări despre profil ({0})
+2830	Grup de setări de imprimare
+2831	Păstrare categorie la deschiderea altei panglici de imprimare
+2832	Doar setările modificate
+2833	Nicio carte nu este deschisă, așa că setările moștenesc doar valori de la dispozitiv și valori implicite.
+2834	Nicio setare de imprimare găsită.
+2835	Paginile cărții merg de la dreapta la stânga, așa că ea este legată pe marginea din dreapta, dacă profilul nu stabilește altă margine.
+2836	Refacere modificare a setării de imprimare
+2837	Refacere modificare a setării de imprimare: {0}
+2838	Resetare categorie
+2839	Resetare {0}
+2840	Resetare grup
+2841	Reguli de transformare stocate în profil: {0}. Ele se editează cu comenzile pentru reguli de text, CSS și HTML (problemele #454–#456).
+2842	Găsire setare de imprimare
+2843	Stocat în profilul de imprimare „{0}”. Imprimarea reviziei este paginată cu aceste setări, cu excepția celor pentru care câmpul arată că nu se aplică încă la imprimare.
+2844	Anulare modificare a setării de imprimare
+2845	Anulare modificare a setării de imprimare: {0}
+2846	{0}: neacceptat, păstrat neschimbat
+2847	Poziții fără pagină: {0}.
+2848	Paginile se imprimă la {0} % din dimensiunea lor, pentru a încăpea pe coală.
+2849	Pagini în ultima fasciculă: {0} din {1}.
+2850	Părțile cărții
+2851	Aspect pagină
+2852	Pregătire
+2853	Ieșire imprimare
+2854	Tipografie
+2855	Normalizarea textului, euristicile și detectarea structurii folosesc din nou valori moștenite.
+2856	Proiectul folosește profilul de imprimare păstrat „{0}”.
+2857	Profilul de imprimare nu a putut fi stocat.
+2858	Profilul de imprimare „{0}” este o copie a celui anterior.
+2859	Profilul de imprimare „{0}” este păstrat printre presetările proprii.
+2860	Profil de imprimare
+2861	Profil de imprimare nou „{0}”: toate setările sunt moștenite.
+2862	{0} nu s-a modificat: {1}
+2863	{0} se află în inspectorul setărilor de imprimare.
+2864	Folosire profil „{0}”
+2865	Înainte: Original
+2866	Înainte: profilul de dinainte de „{0}”
+2867	Imprimarea cu care se compară nu a putut fi creată: {0}
+2868	Pentru a compara imprimarea, {0} are nevoie de original sau de o setare de imprimare modificată în acest proiect.
+2869	Imprimarea nu are cu ce să fie comparată: proiectul nu are original și niciun profil anterior.
+2870	S-a salvat diagnosticul imprimării în {0}.
+2871	Diagnosticul imprimării nu a fost salvat: {0}
+2872	Se paginează imprimarea…
+2873	Cartea, ciornele, profilul de imprimare sau vizualizarea imprimării s-au schimbat. Încercați din nou.
+2874	Avertismente la verificarea preliminară: {0}.
+2875	S-a exportat PDF-ul în {1}. Pagini: {0}.
+2876	S-a exportat PDF-ul în {1}. Fețe de coală: {0}.
+2877	Previzualizarea imprimării nu a putut fi creată: {0}
+2878	Pentru imprimare este necesară aplicația desktop; această versiune nu are motor de imprimare.
+2879	S-a salvat raportul de imprimare în {0}.
+2880	Raportul de imprimare nu a fost salvat: {0}
+2881	S-a încorporat {0} în profilul de imprimare.
+2882	Coperta nu a putut fi încorporată. {0}
+2883	Încorporare copertă din fișier…
+2884	S-a exportat profilul de imprimare „{0}” în {1}.
+2885	Import fișier de profil…
+2886	S-a importat profilul de imprimare „{0}” din {1}.
+2887	{0} nu a putut fi importat: {1}
+2888	La imprimare se aplică setările PDF și de diagnostic indicate în profil: {0}.
+2889	Imprimantă
+2890	Fețele hârtiei
+2891	Hârtie
+2892	Scalare
+2893	Încadrare pe hârtie
+2894	Imprimare
+2895	Nicio imprimantă nu este disponibilă aici. „Export PDF” salvează aceeași imprimare într-un fișier, pe care îl poate imprima orice program.
+2896	Se interoghează imprimanta despre opțiunile ei…
+2897	O singură față
+2898	Ambele fețe, întoarcere pe latura lungă
+2899	Ambele fețe, întoarcere pe latura scurtă
+2900	Ca paginile, {0}
+2901	Hârtia din imprimantă
+2902	Paginile, {0}, sunt mai mari decât hârtia și își pierd marginile la dimensiunea reală.
+2903	Paginile, {0}, sunt mai mici decât hârtia și se imprimă în mijlocul ei.
+2904	Această imprimantă lasă goi {0} {2} de-a lungul marginilor, mai mult decât cei {1} {2} prevăzuți în profil.
+2905	Această imprimantă nu întoarce singură hârtia, așa că imprimă pe o singură față.
+2906	Imprimarea anterioară încă se trimite la imprimantă.
+2907	Nu s-a imprimat: {0}
+2908	Imprimarea a fost trimisă la {0}.
+2909	Imprimarea a fost transmisă dialogului de imprimare al acestui dispozitiv.
+2910	Se paginează imprimarea…
+2911	Se trimite imprimarea…
+2912	Paginarea imprimării a fost oprită. Ea reîncepe la următoarea modificare a cărții sau a profilului.
+2913	Niciun font nu are un semn grafic pentru „{0}” (U+{1}); pe pagină apare în locul lui o casetă goală.
+2914	Profilul indică PDF/UA-1, care necesită limba textului, dar nici cartea, nici profilul nu o indică; fișierul are taguri, dar nu declară PDF/UA-1.
+2915	{0} La imprimare nu se folosește acest fișier de font al cărții, iar textul lui este scris cu un font de rezervă.
+2916	Fișierul de font „{0}” al cărții nu poate fi folosit: este deteriorat, criptat sau de un tip pe care BookProof nu îl acceptă. La imprimare, textul lui este scris cu un font de rezervă.
+2917	Fișierul de font „{0}” al cărții nu indică drepturi de încorporare pe care BookProof să le poată citi. Se folosește la imprimare fără confirmarea că licența lui permite încorporarea.
+2918	Intrarea de cuprins „{0}” nu duce la niciun loc din cartea imprimată; nu are pagină.
+2919	Filtrul de cuprins „{0}” nu este o expresie regulată care poate fi folosită; nu a fost omisă nicio intrare.
+2920	Etichetele de pagină ale cuprinsului imprimat nu s-au stabilizat: paginile indicate de unele intrări pot diferi de cele la care duc.
+2921	{0} este deja text Unicode; codificarea de intrare {1} nu i se aplică.
+2922	{0} nu poate fi citit ca {1}; se imprimă cu codificarea pe care o declară.
+2923	Profilul dezactivează încorporarea fonturilor sau crearea de subseturi. PDF-ul încorporează totuși subseturi ale fonturilor folosite.
+2924	Scara de dimensiuni ale fontului trebuie să enumere dimensiunile în puncte, începând cu cea mai mică; numărul necesar: {0}. Se folosește scara implicită.
+2925	Nota de subsol „{0}” din {1} este mai înaltă decât spațiul din josul unei pagini și nu poate fi împărțită la imprimare, așa că lipsește din imprimare. Amplasați notele de subsol după capitol, după carte sau la sursa lor.
+2926	Nota de subsol „{0}” din {1} s-a imprimat pe pagina PDF {2}. Prima trimitere la ea este pe pagina PDF {3}.
+2927	Despărțirea în silabe este activă, dar o parte din text nu are limba declarată. Acele cuvinte se despart numai unde textul conține cratime opționale.
+2928	Despărțirea automată în silabe nu a găsit puncte de despărțire în cuvintele de probă pentru limba {0}.
+2929	Indexul enumeră termenul „{0}” în mai multe intrări ({1}); indexul imprimat le reunește paginile într-o singură intrare.
+2930	Indexul imprimat este activat, dar cartea nu marchează niciun termen de index; nu se imprimă niciun index.
+2931	Intrarea de index „{0}” indică un loc care nu se află în cartea imprimată; nu are pagină acolo.
+2932	Intrarea de index „{0}” trimite din nou la {1}, indicat deja de un localizator anterior; indexul imprimat menționează pagina o singură dată.
+2933	Intrarea de index „{0}” trimite la {1}, unde cartea nu marchează niciun termen de index; indexul imprimat omite acea pagină.
+2934	Etichetele de pagină ale indexului imprimat nu s-au stabilizat: paginile indicate de unele intrări pot diferi de paginile termenilor lor.
+2935	Cartea nu are secțiune de index; indexul imprimat se află într-un document propriu după ultimul document, sub titlul de index din profil.
+2936	{0} La imprimare, textul este scris cu acest font instalat, iar motorul nu poate lăsa în afara PDF-ului un font pe care îl folosește. Alegeți alt font înainte de a distribui PDF-ul.
+2937	Un PDF conține metadate XMP numai împreună cu data publicării, așa că aceste câmpuri de ieșire nu sunt scrise în PDF: {0}.
+2938	PDF/A permite numai schemele de metadate pe care le declară, așa că aceste câmpuri de ieșire nu sunt scrise în PDF: {0}.
+2939	Trimiterea la notă „{0}” din {1} nu duce la nicio notă din cartea imprimată; linkul ei nu duce nicăieri.
+2940	Trimiterea la notă „{0}” din {1} duce la un ID comun mai multor elemente ale documentului ({2}); la imprimare se leagă de primul dintre ele.
+2941	Limba de ieșire a profilului nu este un cod de limbă precum „sr-Latn”. Se folosește limba cărții.
+2942	Profilul activează atât eliminarea spațierii între paragrafe, cât și rândul gol între paragrafe. Ele se exclud reciproc, așa că nu se aplică niciuna.
+2943	La imprimare nu se aplică setarea „{0}” așa cum o indică profilul: această versiune nu poate face acest lucru.
+2944	Regulile CSS din profilul de imprimare necesită păstrarea stilurilor inline.
+2945	Euristicile nu au putut citi {0}; se imprimă așa cum este scris.
+2946	Indenturile tastate rămân la imprimare așa cum sunt scrise, deoarece indentul lor CSS nu a putut fi setat: {0}
+2947	Propuneri euristice prea nesigure pentru a fi aplicate automat la imprimare: {0}; revizuiți-le cu „Procesare euristică”.
+2948	Numai regulile de text din profilul de imprimare acceptă expresii regulate.
+2949	Regula de imprimare {0}
+2950	Regula de imprimare {0} nu a fost aplicată. {1}
+2951	Antetul sau subsolul nu încape: marginea nu are loc pentru el la distanța setată sau textul lui este mai lat decât zona de text.
+2952	Antetul sau subsolul conține „{0}”, care nu este o variabilă de șablon; se imprimă așa cum este scris.
+2953	Declarații prescurtate din {1} păstrate așa cum sunt scrise, deoarece valoarea lor nu poate fi descompusă cu certitudine: {0}.
+2954	Înălțimi de rând din {1} care nu au putut fi comparate cu înălțimea minimă și au fost păstrate așa cum sunt scrise: {0}.
+2955	Declarații prescurtate din {1} care își păstrează culoarea, deoarece filtrul de culori nu scoate culorile din declarațiile pe care nu le extinde: {0}.
+2956	{0}, liniile {1}
+2957	{0} nu are linkuri către aceleași foi de stil ca primul document; la imprimare, fiecare foaie de stil se aplică întregii cărți.
+2958	Imaginea {0} nu poate fi desenată la imprimare.
+2959	{0} nu poate fi încărcat la imprimare; ce face referire la el se imprimă fără el.
+2960	{0} nu poate fi decodat cu codificarea pe care o declară; nu se imprimă.
+2961	{1} are conținut care nu poate fi imprimat așa cum îl prevede cartea: <{0}>, {2}×. Comparați paginile imprimate cu cartea.
+2962	O formulă din {0} este mai lată decât pagina și este tăiată.
+2963	Textul „{0}” este tăiat de caseta care îl conține.
+2964	La imprimare nu se aplică atributele {1} ale elementului rădăcină sau body din {0}.
+2965	Ordinea de citire enumeră {0}, pe care cartea nu îl conține; nu se imprimă.
+2966	Presetarea de margini „{0}” nu este cunoscută; paginile folosesc marginile „{1}”.
+2967	Deplasarea paginilor impare/pare mută textul cu {0:0.#} pt dincolo de linia de tăiere; acea margine se imprimă ca zero.
+2968	Cuprins
+2969	Index
+2970	Note
+2971	Expresia „{0}” pentru începutul citirii nu selectează niciun element; PDF-ul se deschide la prima pagină.
+2972	Identitatea ancorei de calibrare este ambiguă.
+2973	Nota de subsol {0}
+2974	O etichetă tipărită nenumerică necesită calibrare.
+2975	Asocierea nu produce un index PDF fizic pozitiv.
+2976	Parcurgerea proiecției necesită un document.
+2977	Identitatea marcatorului sursă este ambiguă.
+2978	Marcatorul sursă lipsește.
+2979	Notă fără trimitere {0}
+2980	Un atașament păstrat al proiectului este în conflict cu o intrare curentă: {0}
+2981	Adnotările s-au schimbat între timp; încercați din nou.
+2982	Aplicați ciornele sau renunțați la ele înainte de a înlocui o carte.
+2983	Aplicați ciornele din {0} sau renunțați la ele înainte de anularea sau refacerea modificărilor aplicate.
+2984	Memoria tampon aparține altei sesiuni.
+2985	Salvați o copie de compatibilitate cu alt nume de fișier. Proiectul original este protejat împotriva suprascrierii.
+2986	Corectați ciornele nevalide ale sursei înainte de a edita acest conținut.
+2987	Conflict de ciorne în {0}; reîncărcați ciorna sau renunțați la ea.
+2988	Istoricul ciornei nu mai corespunde sursei.
+2989	{0} are o ciornă nevalidă. Corectați-o sau renunțați la ea înainte ca revizia să se schimbe; ciornele valide se aplică împreună cu modificarea.
+2990	Cerneala s-a schimbat între timp; încercați din nou.
+2991	Manifest de proiect nevalid.
+2992	Setări nevalide ale spațiului de lucru; s-au restaurat vizualizările implicite.
+2993	Carte lipsă: {0}
+2994	Nu există nicio carte de eliminat în acea parte.
+2995	Nu este un proiect BookProof.
+2996	Deschideți mai întâi o carte.
+2997	Deschideți mai întâi un EPUB ca revizie.
+2998	Deschideți mai întâi o revizie.
+2999	Revizia, ciornele sau profilul s-au schimbat. Previzualizați din nou optimizarea.
+3000	Domeniul de comparare al proiectului nu este acceptat. Proiectul nu a fost deschis sau modificat.

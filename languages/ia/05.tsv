@@ -1,0 +1,300 @@
+1201	Constatationes de validation
+1202	Schizzos non validate excludite del reporto
+1203	Nulle constatationes de validation.
+1204	Validate al {0:u} · Version del projecto controlate: {1} · Exportate del version {2}
+1205	Le resultatos de validation applicate es obsolete.
+1206	Errores: {0} · Advertimentos: {1}
+1207	Reporto de validation de BookProof
+1208	Validar EPUB
+1209	Modificar profilo de validation…
+1210	Aperir le precedente problema de validation listate
+1211	Aperir le sequente problema de validation listate
+1212	Nulle problemas de validation es listate. Executa Validation o elige un altere gravitate o categoria.
+1213	Nulle constatationes de accessibilitate es listate. Executa le controlo de accessibilitate o cambia le filtros.
+1214	Listar problemas de validation de omne gravitates
+1215	Listar solmente errores de validation
+1216	Listar solmente advertimentos de validation
+1217	Listar solmente suggestiones de validation
+1218	Executar EPUBCheck
+1219	EPUBCheck non es includite in iste version. Le controlos interne de BookProof non es EPUBCheck e nunquam reporta su resultato; executa EPUBCheck separatemente ante publicar.
+1220	Cancellar le validation in curso
+1221	Nulle validation es in curso.
+1222	Applicar formatation in linea copiate
+1223	Grasse
+1224	Themas del libro
+1225	Rader formatation directe in linea
+1226	Copiar formatation in linea
+1227	Copia primo formatation in linea de un cursor o selection de texto.
+1228	Crear stilo nominate
+1229	Deler stilo
+1230	Inserer spatio insecabile
+1231	Inserer tracto de union conditional
+1232	Italic
+1233	Modificar stilo nominate
+1234	Spatio insecabile inserite in le schizzo.
+1235	Optimisar stilos
+1236	Majusculas/minusculas
+1237	Tracto
+1238	Variantes de tracto…
+1239	minusculas
+1240	Pares de virgulettas…
+1241	Majuscula initial
+1242	Character special
+1243	Subscripto
+1244	Superscripto
+1245	MAJUSCULAS
+1246	Selige primo un paragrapho modificabile del Revision.
+1247	Selige primo le texto a formatar.
+1248	Tracto de union conditional inserite in le schizzo.
+1249	Cancellate per un linea
+1250	Correctiones typographic
+1251	Sublineate
+1252	Actualisar stilo ab selection
+1253	Applicar stilo: {0}
+1254	Applicar optimisation
+1255	Applicar proprietate: {0}
+1256	Applicar al paragraphos seligite
+1257	Applicar correctiones examinate
+1258	Ligar le parolas configurate al parola sequente con un spatio insecabile
+1259	Le campos vacue heredita del libro. Declarationes in linea existente e regulas !important pote haber prioritate super un stilo nominate.
+1260	Nomine del aspecto
+1261	Burgundia
+1262	Tinta classic
+1263	Foreste
+1264	Monochrome
+1265	Oceano
+1266	Officio
+1267	Gres
+1268	Ardesia
+1269	Le libro o su schizzos ha cambiate durante que le dialogo de stilos esseva aperte. Reaperi le dialogo pro examinar le stilos actual.
+1270	Percurrer themas…
+1271	Cambiar…
+1272	{0}   {1} ({2})
+1273	Typo applicate al texto seligite in le revision.
+1274	Le typo non poteva esser applicate: {0}
+1275	Character inserite
+1276	Stilos de character
+1277	Elige un color: {0}
+1278	Elige un familia de typos
+1279	Plicar galeria
+1280	Nigre
+1281	Blau obscur
+1282	Verde obscur
+1283	Rubie obscur
+1284	Gris
+1285	Formatation in linea copiate applicate al texto seligite del schizzo.
+1286	Crear un stilo
+1287	Crear aspecto del libro
+1288	Crear un stilo ab le selection
+1289	Tracto longe
+1290	Tracto medie
+1291	Tracto de cifra
+1292	Barra horizontal
+1293	Tracto de union
+1294	Tracto de union-minus
+1295	Signo minus
+1296	Tracto de union insecabile
+1297	Tracto de union conditional
+1298	Decoration
+1299	Diminuer {0}
+1300	Deler {0}
+1301	Formatation directe applicate al paragraphos seligite.
+1302	Paragraphos seligite: {0}. Solmente le proprietates marcate cambia. Le proprietates non marcate e le stilos nominate commun retene lor valores. Scribe longitudes CSS con unitates ubi necessari.
+1303	Le selection de paragraphos o su fonte ha cambiate durante que le dialogo esseva aperte. Aperi le formatation de paragrapho de novo pro le selection actual.
+1304	Duplicar {0}…
+1305	Tracto longe (—)
+1306	Tracto medie (–)
+1307	Virgulettas anglese curve
+1308	Le stilos existente retene lor tag semantic. Crea un nove stilo pro eliger un altere tag.
+1309	Familia de typos
+1310	Dimension (em, pt, px, %)
+1311	Punctar pro previsualisar · Cliccar pro applicar
+1312	Virgulettas angular
+1313	Titulo
+1314	Evidentiation
+1315	Blau
+1316	Verde
+1317	Sin evidentiation
+1318	Rosate
+1319	Jalne
+1320	{0}\n\nID: {1}\nClasse: {2}
+1321	Augmentar {0}
+1322	Formatation directe in linea radite in le schizzo active.
+1323	Formatation in linea copiate. Selige le texto de destination e elige Applicar formatation in linea copiate.
+1324	Formatation in linea actualisate in le schizzo commun. Disfacer es disponibile; applica pro render lo parte del Revision.
+1325	 · elemento {0}
+1326	Scribe un puncto de codice Unicode que XHTML pote continer.
+1327	[invisibile]
+1328	Unir probabile saltos de linea OCR
+1329	Conservar le tag existente
+1330	Indentation sinistre
+1331	Spatio inter lineas del paragraphos seligite cambiate · Disfacer lo restaura
+1332	Duple
+1333	Simple
+1334	Virgulettas basse/alte
+1335	Gerer stilos
+1336	Mixte
+1337	{0} — mixte: {1}
+1338	Modificar {0}…
+1339	Modificar stilo
+1340	Le stilo nominate non usate ha essite delite. Disfacer es disponibile.
+1341	{0} actualisate ab le selection. Le formatation local independente es conservate. Disfacer es disponibile.
+1342	 · nulle classe nominate
+1343	Nulle paragrapho seligite.
+1344	Le libro non ha stilos de usator non usate.
+1345	Parolas a ligar, separate per commas
+1346	NFC · Componer characteres
+1347	NFD · Decomponer characteres
+1348	Normalisar diacriticos decomponite (NFC)
+1349	Includer spatios insecabile
+1350	Conservar spatios insecabile
+1351	Substitutiones litteral optional, un per linea: ancian => nove. Le regulas es executate in ordine e distingue majusculas exactemente. Le normalisation de diacriticos nunquam divina accentos mancante.
+1352	Substitutiones OCR litteral
+1353	Post
+1354	Optimisation de stilos applicate. Files: {0}. Disfacer es disponibile.
+1355	Ante
+1356	Nettation conservative
+1357	Consolidar formatation generate
+1358	EPUB integre
+1359	Previsualisa le nettation de stilos generate in le ambito eligite. Stilos del autor, semantica e texto es preservate. Casos incerte es saltate. Le modo de refactorisation propone stilos nominate e sempre demanda approbation.
+1360	Modo de optimisation
+1361	Preparation del previsualisation del optimisation de stilos…
+1362	Examina le cambiamentos exacte proponite in le fonte. Cancellar lassa le revision sin cambiamento. Applicar scribe toto in un sol vice; Disfacer restaura le revision precedente.
+1363	Suggestiones de refactorisation
+1364	Selige un patrono repetite de paragrapho e approba le nomine de su nove stilo. Le previsualisation monstra su CSS commun e le cambiamentos XHTML exacte. CSS importate remane intacte. Applicar crea un sol transaction reversibile.
+1365	Ambito
+1366	Nomine pro le stilo approbate
+1367	Proprietates removite: {0} · Spans removite: {1} · Spans fusionate: {2} · Regulas non usate removite: {3} · Patronos consolidate: {4} · Saltate: {5}
+1368	Le paragraphos seligite comencia ora un nove pagina in lectores con paginas; Disfacer remove le salto.
+1369	Paragraphos seligite alineate con un classe CSS reusabile · Disfacer los restaura
+1370	Le cambiamento de paragrapho non poteva esser applicate: {0}
+1371	Stilo de paragrapho applicate · CSS reusabile · Disfacer disponibile
+1372	Stilos de paragrapho
+1373	Tag de paragrapho
+1374	Tag del paragraphos seligite cambiate · Disfacer lo restaura
+1375	Preparation del previsualisation de correctiones…
+1376	Previsualisar correctiones
+1377	Hereditate de {0}: {1}
+1378	Definite in iste elemento mesme (attributo style): {0}. Illo ha prioritate super le stilos del elemento.
+1379	Definite per {0} in {1}, linea {2}: {3}
+1380	{0} … {1}   {2}
+1381	Virgulettas inserite.
+1382	Convention de virgulettas
+1383	Anglese duple
+1384	Anglese simple
+1385	Virgulettas angular
+1386	Basse-alte (Europa central)
+1387	Basse-alte (serbo, germano)
+1388	Virgulettas angular inverse
+1389	Virgulettas angular simple
+1390	Recte duple
+1391	Recte simple
+1392	Usar le convention del lingua
+1393	Remover tractos de union conditional
+1394	Remover tractos de union conditional
+1395	Remover
+1396	Renominar aspecto
+1397	Le aspecto retene su identitate, stilos e stato de application; le paletta de colores del libro non cambia.
+1398	Renominar aspecto “{0}”
+1399	Renominar {0}
+1400	Renominar
+1401	Le nove nomine cambia solmente como BookProof monstra le stilo. Su selector {0} e omne referentia a illo in le libro remane sin cambiamento.
+1402	Reimplaciar virgulettas recte
+1403	Aspecto del libro
+1404	Aspectos del libro
+1405	Crear stilo ab selection
+1406	Predefinite
+1407	Exportar bibliotheca de stilos
+1408	Importar bibliotheca de stilos
+1409	Fusionar stilos simile
+1410	Altere stilos
+1411	Altere aspectos del libro
+1412	Rubie
+1413	Remover stilos non usate
+1414	Reimplaciar stilo
+1415	Indentation dextre
+1416	Salvar aspecto actual como thema…
+1417	Salvar stilo
+1418	Stilo salvate: {0} · {1} · CSS reusabile
+1419	Selige un paragrapho in Designo o placia le cursor de Codice in un paragrapho.
+1420	Selige primo un paragrapho in le fonte active.
+1421	{0} · paragrapho {1}{2}{3}
+1422	{0} · paragraphos seligite: {1}
+1423	Texto seligite
+1424	[tracto de union conditional]
+1425	Spatio post
+1426	Spatio ante
+1427	Stilo {0} create con le selector {1}; applica lo ab le galeria.
+1428	Proprietates declarate per iste stilo: {0}. Hereditate del libro: {1}.
+1429	Le nove stilo {0} se basa super {1}. Marca le proprietates local que illo debe definir; le paragraphos seligite e le altere stilos remane sin cambiamento.
+1430	Variante de {0}
+1431	Importar
+1432	Adder
+1433	{0} — in collision con {1}
+1434	Adder como copia
+1435	Cata definition es validate ante que alique cambia. Definitiones in collision comencia como copias con un nove classe, assi le stilos existente remane; Reimplaciar conserva le classe existente e su referentias. Le importation es un sol passo de Disfacer.
+1436	Reimplaciar le definition existente
+1437	Saltar
+1438	Usos de {0}
+1439	Classes
+1440	Effecto al prime uso
+1441	Le libro non ha classes.
+1442	Trovar usos…
+1443	Ir al prime uso
+1444	Omne classe del libro: de ubi illo veni, le regulas que lo nomina, quante vices illo es usate e que illo face a su prime uso.
+1445	Modificar definition…
+1446	Nulle folio de stilo del libro defini iste classe.
+1447	Le catalogo de stilos non ha un stilo pro iste classe, dunque illo es modificate in su folio de stilo.
+1448	Nulle elemento porta iste classe, dunque illo non ha effecto a monstrar.
+1449	Aperir regula
+1450	{0} aperite ab le inventario de classes.
+1451	{0} ha un error o ha cambiate post le lectura del classes, dunque nihil ha essite aperite.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Lectura del classes del libro…
+1454	{0} · usos: {1} · documentos: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · intra {3}
+1457	Regulas que nomina le classe
+1458	Exportar
+1459	Le definitiones marcate es scribite con lor selectores, unitates e valores CSS a un bibliotheca con version, que altere libros pote importar. Le libro non cambia.
+1460	Definitiones de stilo exportate: {0}, a {1}.
+1461	Fusionar
+1462	Stilos que defini le mesme tag con le mesme proprietates es marcate al initio. Titulos, citationes e altere rolos remane separate si vos non los marca.
+1463	Stilos a fusionar in illo
+1464	Referentias que passa al stilo remanente: {0}; definitiones que quita le catalogo: {1}.
+1465	Stilo remanente
+1466	Nomine
+1467	Ancora non usate in iste libro.
+1468	CSS del libro
+1469	Stilo integrate
+1470	Formatation directe
+1471	Stilo nominate
+1472	Non definite
+1473	{0} ¶
+1474	Previsualisation del stilo
+1475	Stilo renominate a {0}; su selector {1} non ha cambiate.
+1476	Referentias de {1} reimplaciate per {2}: {0}; Disfacer los restaura.
+1477	Reimplaciar
+1478	Documento actual ({0})
+1479	Solmente le classe del stilo eligite cambia in cata elemento correspondente. Altere classes, stilos in linea e exceptiones local remane, e le reimplaciamento es un sol passo de Disfacer.
+1480	Elementos correspondente
+1481	Conservate: {0} · paragrapho {1} · <{2}> {3} (le stilo de reimplaciamento require un altere tag)
+1482	Reimplaciar stilo
+1483	Referentias a reimplaciar: {0}; conservate: {1}.
+1484	Per stilo
+1485	{0} (le stilo actual usa {1})
+1486	Actualisa le stilo commun {0} ({1}) ab le paragraphos seligite: {2}. Elementos que lo usa in le libro: {3}. Solmente le proprietates local marcate es promovite; campos mixte require un valor explicite. Exceptiones local independente remane. Cancellar lassa le libro sin cambiamento.
+1487	Le libro ha cambiate durante que le uso de stilos esseva aperte; aperi Uso de stilos de novo.
+1488	Paragraphos que usa {0}: {1}
+1489	Conta omne elemento del libro applicate que porta le classe de cata stilo, includite usos in linea e elementos con plure classes. Un paragrapho sin classe de stilo usa le stilo predefinite de su tag.
+1490	Iste stilo non es usate in le libro.
+1491	{0} — usos: {1}
+1492	Uso del stilo aperite in {0}, paragrapho {1}.
+1493	{0} · paragrapho {1} · <{2}> {3}
+1494	Elementos que lo usa in iste libro: {0}; salvar cambia omnes.
+1495	Definitiones de stilo importate: {0}, de {1}; Disfacer los remove.
+1496	Stilos fusionate in {1}: {0}; referentias movite: {2}. Disfacer los restaura.
+1497	Le judicio del gusto\nUn stilo nominate mantene vostre libro uniforme.
+1498	{0} → {1} · {2}
+1499	Cambiamentos es facite solmente post Previsualisar e Applicar. Elige un lingua pro virgulettas, ligation de parolas e regulas OCR; texto marcate in altere linguas remane intacte. Texto sin marca usa le lingua eligite. Anglese, serbo, germano e francese ha conventiones predefinite de virgulettas. Codice, referentias e marcation es protegite.
+1500	Codice de lingua

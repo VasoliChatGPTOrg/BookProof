@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Outras linhas alteradas que não são mostradas: {0}.
+5	Usar na etapa
+6	Aceita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Rejeitada · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	A alteração {0} da regra “{1}” em {2} está {3}. Valor efetivo de {4} antes: {5}; depois: {6}.
+9	A alteração {0} da regra “{1}” em {2} está {3}. Valor efetivo de {4} antes: {5}; depois: {6}. Uma declaração da folha de estilo marcada como important prevalece sobre a nova declaração.
+10	{0} ({1})
+11	Operações de estilo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Seletor
+14	Alterações propostas: {0}. Elementos selecionados: {1}. Documentos alterados: {2}. Alterações sobrepostas por uma folha de estilo: {3}.
+15	As regras são executadas na ordem da lista. Cada regra altera o atributo style dos elementos que seu seletor escolhe nos documentos de conteúdo da Revisão; nenhuma folha de estilo é editada e nada é carregado nem executado. Uma simulação não altera nada; Aplicar grava as alterações aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+16	O perfil de validação ativo não permite estilos inline, por isso Aplicar será recusado; permita-os primeiro no perfil de validação.
+17	atributo style
+18	não declarado
+19	Aceita · {0}. {1} · {2} · {3}: {4} → {5}
+20	Não pode ser aceita · {0}. {1} · {2} · {3}: um link em {5} aponta para “{4}”
+21	Rejeitada · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operação
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Seletor ou XPath
+25	Alterações propostas: {0}. Elementos selecionados: {1}. Documentos alterados: {2}. Alterações que quebrariam um link: {3}.
+26	As regras são executadas na ordem da lista. Cada regra seleciona elementos no corpo dos documentos de conteúdo da Revisão, por um seletor CSS ou por uma expressão XPath que começa com uma barra (os nomes de elementos levam o prefixo h:), e os renomeia, envolve, retira mantendo o conteúdo ou remove, ou altera um atributo deles. Os seletores leem os documentos como estão antes da execução de qualquer regra. Scripts, manipuladores de eventos, conteúdo incorporado e referências remotas são recusados, e uma alteração que quebraria um link não pode ser aceita. Uma simulação não altera nada; Aplicar grava as alterações aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+27	(removido)
+28	Destino
+29	Move os elementos que o seletor de origem escolhe para antes, depois ou dentro do único elemento que o seletor de destino escolhe no mesmo documento. É aceito um seletor CSS ou uma expressão XPath que começa com / ou (. A simulação não altera nada; os IDs são movidos com seus elementos, de modo que os links continuam funcionando.
+30	{0}: {1} não pode ser movido: {2}
+31	{0}: {1} → {2}; IDs que são movidos: {3}
+32	Linhas de onde os elementos saem e onde são inseridos
+33	nenhum
+34	Gere a prévia para ver o que seria movido.
+35	O seletor dos elementos a mover não escolhe nada no livro.
+36	Posição
+37	Depois do destino
+38	Antes do destino
+39	No início do destino
+40	No fim do destino
+41	Movimentações planejadas
+42	Elementos a mover: {0}; documentos: {1}.
+43	o destino escolhe mais de um elemento
+44	o destino está dentro de um elemento movido
+45	o destino não está neste documento
+46	o destino não admite esses elementos nesse local
+47	Um documento recusa a movimentação; nada pode ser gravado.
+48	Elementos a mover
+49	Aceitar
+50	Aceitar todas
+51	Aceitas: {0} de {1}.
+52	Aplicar alterações aceitas
+53	Aceita · {0}. {1} · {2}: “{3}” → “{4}”
+54	Rejeitada · {0}. {1} · {2}: “{3}” → “{4}”
+55	aceita
+56	rejeitada
+57	Alterações propostas
+58	Código-fonte com as alterações aceitas
+59	Código-fonte antes
+60	A alteração {0} da regra “{1}” em {2} está {3}.
+61	A alteração {0} da regra “{1}” em {2} está {3}. Ela lê texto gravado pelas alterações {4}; por isso só é aceita junto com elas e é mostrada onde está o texto original delas.
+62	Selecione uma alteração para comparar o código-fonte antes e depois.
+63	Código-fonte como está escrito
+64	Simulação
+65	{0} {1}
+66	A simulação foi recusada: {0}
+67	Execute uma simulação para listar as alterações que as regras fariam. Nada muda até você aplicá-las.
+68	Executando as regras em cópias da Revisão…
+69	Somente “{0}” foi executada; Aplicar grava apenas as alterações aceitas dessa regra.
+70	Simular regra selecionada
+71	As regras mudaram depois da simulação. Execute-a novamente para listar as alterações destas regras.
+72	Alterações propostas: {0}. Correspondências: {1}. Documentos alterados: {2}. Correspondências vazias ignoradas: {3}.
+73	↵
+74	Rejeitar
+75	Rejeitar todas
+76	Adicionar regra
+77	Regra {0}
+78	Documentos que a regra lê
+79	Regra ativada
+80	Correspondência
+81	Regras
+82	Texto literal
+83	Diferenciar maiúsculas
+84	Mover para baixo
+85	Mover para cima
+86	Nome
+87	Ainda não há regras. Adicione uma regra para começar.
+88	Localizar
+89	Expressão regular
+90	Remover regra
+91	Substituir por
+92	{0}. {1}
+93	{0} · alterações: {1}, correspondências: {2}
+94	{0} (desativada)
+95	{0} (não pode ser executada)
+96	Escopo
+97	Todos os documentos de conteúdo
+98	Documentos escolhidos
+99	Somente palavras inteiras
+100	Exportar regras
+101	Regras exportadas para {1}: {0}.
+102	As regras são executadas na ordem da lista sobre o texto dos documentos de conteúdo da Revisão, nunca sobre a marcação. Uma simulação não altera nada; Aplicar grava as alterações aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+103	Importar regras
+104	Regras importadas de {1}: {0}; execute a simulação novamente.
+105	As regras não foram exportadas: {0}
+106	As regras não foram importadas: {0}
+107	⇥
+108	{0}. Evidência: {1}
+109	{0} · {1}
+110	confiança alta
+111	confiança baixa
+112	confiança média
+113	− {0}
+114	+ {0}
+115	 ·
+116	;
+117	{0}: {1}
+118	Propõe reparos do texto de OCR em todos os documentos de conteúdo da Revisão. Cada regra fica desativada até você ativá-la e só propõe uma alteração onde as evidências a sustentam. Notas, links e marcas vazias com significado são mantidos. A prévia lê cópias da Revisão e de seus rascunhos válidos. Confira cada proposta com suas evidências e aplique as aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+119	Grafia ASCII (com perda)
+120	Escreve em ASCII as letras com sinais, como đ em dj e ß em ss. Toda alteração perde informação e traz um aviso; uma palavra sem grafia ASCII, como uma palavra em cirílico, fica como está escrita.
+121	{0} ⚠
+122	Cirílico sérvio para latino
+123	Normaliza o texto do autor em todos os documentos de conteúdo da Revisão, nunca a marcação, os atributos, os comentários, o código ou os endereços. A prévia lê cópias da Revisão e de seus rascunhos válidos; confira cada alteração e aplique as aceitas em uma única etapa, que Desfazer reverte. O Original nunca é alterado.
+124	Normalização
+125	Latino sérvio para cirílico
+126	Segue as regras documentadas sem dúvida.
+127	Escreve todas as aspas, reticências e travessões em ASCII, para sistemas que não aceitam outra coisa.
+128	Pontuação simples
+129	Converte palavras inteiras de textos cujo idioma é o sérvio. Textos em outro idioma, palavras estrangeiras, algarismos romanos, código e endereços ficam como estão escritos; um lj, nj ou dž ambíguo ou um possível algarismo romano é convertido com um aviso.
+130	Escreve aspas, apóstrofos, travessões e reticências como o idioma de cada texto os escreve: „…“ em sérvio, “…” em inglês. Textos sem idioma seguem o idioma do livro; um sinal sem par fica como está escrito.
+131	Pontuação tipográfica
+132	Converter também textos que não declaram idioma
+133	A alteração {0} ({1}) em {2} está {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Mantidos como estão
+137	Prévia
+138	Gere a prévia das alterações para listá-las. Nada muda até você aplicar as aceitas.
+139	Lendo cópias da Revisão…
+140	As opções mudaram depois da prévia. Gere a prévia novamente para listar as alterações destas opções.
+141	Alterações propostas: {0}. Documentos alterados: {1}. Trechos mantidos como estão: {2}.
+142	Gravar configurações
+143	sem quebra
+144	quebra de página antes
+145	começa em uma página direita
+146	começa em uma página esquerda
+147	 /
+148	Correspondência {0}: {1} em {2}, linha {3}, coluna {4}, elemento <{5}>, âncora #{6}. O código-fonte é mostrado como está escrito; o livro não é alterado.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Gere a prévia das configurações para ver a que elas correspondem. A prévia não altera nada.
+151	As configurações mudaram depois da prévia. Gere a prévia novamente para ver a que estas configurações correspondem.
+152	Mostra onde a saída de impressão encontra inícios de capítulo, quebras de página, o início da leitura, a primeira imagem e as entradas do sumário em cada documento do spine da Revisão. A prévia lê cópias da Revisão e de seus rascunhos válidos e lista cada correspondência com documento, linha, coluna e elemento. Nada muda no livro: Gravar configurações guarda estas configurações no perfil de impressão em uma única etapa, que o comando Desfazer do inspetor reverte. O Original nunca é alterado.
+153	Detecção da estrutura
+154	Início de capítulo ({0})
+155	Nível {0} do sumário
+156	Regra de quebra ({0})
+157	Primeira imagem, omitida da impressão: {0}
+158	A leitura começa aqui
+159	fio acima, {0}
+160	Inícios de capítulo: {0}. Quebras de página: {1}. Entradas do sumário por nível: {2}. Documentos não lidos: {3}.
+161	Documentos não lidos
+162	Adicionar etapa CSS
+163	Adicionar etapa HTML
+164	Adicionar etapa mover
+165	Adicionar etapa texto
+166	Etapas do plano aplicadas em um único passo: {0}; documentos: {1}.
+167	Aplicar etapas escolhidas
+168	{0} (baseia-se em uma alteração rejeitada)
+169	{0} (nova)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Documentos que o plano altera
+173	Alterações propostas
+174	Não são mais propostas após uma rejeição anterior: {0}
+175	O plano foi executado novamente. Alterações gravadas: {0}; rejeitadas: {1}; não mais propostas: {2}.
+176	Linhas alteradas do documento escolhido
+177	Simular plano
+178	A simulação foi cancelada; nada mudou.
+179	O plano não pode ser aplicado: {0}
+180	O plano mudou; execute uma simulação antes de aplicá-lo.
+181	Etapa {0} de {1} da simulação: {2}
+182	Iniciando a simulação…
+183	Simulação. Etapas executadas: {0}; alterações: {1}; documentos: {2}. Nada foi aplicado ainda.
+184	Editar regras
+185	Exportar plano
+186	Importar plano
+187	Mover
+188	Remover etapa
+189	{0}. {1}: alterações {2}, documentos {3}
+190	{0}. {1}: recusada — {2}
+191	{0}. {1}: não foi executada
+192	Simulação por etapa
+193	A etapa {0} é executada em todos os documentos de conteúdo.
+194	As regras da etapa {0} foram mantidas; execute o plano novamente.
+195	A etapa {0} agora é executada como etapa {1}.
+196	A etapa {0} está desativada.
+197	A etapa {0} voltou a ser executada.
+198	A etapa {0} foi removida do plano.
+199	O que cada etapa fez; as etapas escolhidas são aplicadas
+200	{0}. {1} · {2} · regras: {3}
+201	{0}. {1} · {2} · regras: {3} · desativada
+202	Documentos em que a etapa escolhida é executada (nenhum escolhido: todos os documentos de conteúdo)
+203	Etapa {0}: executada somente nos documentos escolhidos ({1}).
+204	Etapas do plano
+205	Ativar ou desativar
+206	As alterações aceitas deixam todos os documentos como estavam, por isso nada foi gravado.
+207	Alterações de CSS aceitas ({0}) aplicadas aos documentos da Revisão ({1}) em uma única etapa; Desfazer as reverte.
+208	Propostas heurísticas aceitas ({0}) aplicadas aos documentos da Revisão ({1}) em uma única etapa; Desfazer as reverte.
+209	Alterações de HTML aceitas ({0}) aplicadas aos documentos da Revisão ({1}) em uma única etapa; Desfazer as reverte.
+210	Elementos movidos: {0}; documentos: {1}.
+211	Alterações de normalização aceitas ({0}) aplicadas aos documentos da Revisão ({1}) em uma única etapa; Desfazer as reverte.
+212	O projeto mudou enquanto a conferência da estrutura estava aberta, por isso as configurações não foram gravadas.
+213	Configurações da estrutura gravadas no perfil de impressão; o comando Desfazer do inspetor reverte a gravação. O livro não foi alterado.
+214	O perfil de impressão já contém estas configurações da estrutura, por isso nada foi gravado.
+215	Alterações de transformação aceitas ({0}) aplicadas aos documentos da Revisão ({1}) em uma única etapa; Desfazer as reverte.
+216	Plano de automação
+217	Etapas exportadas para {1}: {0}.
+218	Etapas importadas de {1}: {0}.
+219	{0} não foi importado: {1}
+220	Automação
+221	Plano
+222	Executar
+223	O plano de automação ainda não tem etapas.
+224	A simulação do plano está em execução.
+225	Execute primeiro uma simulação do plano.
+226	Escolha pelo menos uma etapa que tenha sido executada.
+227	O ID {0} já é usado neste documento.
+228	O nome da âncora deve ser um ID XML válido: uma letra ou sublinhado seguido de letras, dígitos, hifens, pontos ou sublinhados.
+229	Escolha um elemento inline compatível e não vazio cuja tag deve ser retirada.
+230	Escolha um elemento inline compatível para envolver.
+231	Escolha texto simples, formatação compatível ou o estilo do destino.
+232	O texto da área de transferência contém caracteres que não podem ser gravados em XHTML.
+233	O conteúdo da área de transferência excede o limite para colar. Cole uma seleção menor.
+234	A área de transferência não tem texto compatível para colar.
+235	A marcação da área de transferência tem níveis demais. Cole como texto simples.
+236	Os blocos selecionados não podem ser editados juntos sem perder a estrutura ou a identidade.
+237	Não é possível dividir esta seleção nem inserir nela uma quebra de linha no modo Visual.
+238	Estes blocos não podem ser unidos sem perder a estrutura ou os atributos.
+239	O primeiro item precisa de um item de lista anterior para poder ser recuado.
+240	O destino de um fragmento deve indicar um ID existente em um recurso XML.
+241	Os links podem usar recursos locais do livro ou URLs explícitos http, https, mailto e tel. Esquemas de URL executáveis e outros são bloqueados.
+242	Insira uma referência de link sem espaços no início ou no fim e sem caracteres de controle.
+243	Esta lista contém filhos que não são itens de lista. Confira a estrutura no modo Código.
+244	Para diminuir o recuo, a lista aninhada deve ser o último conteúdo do item pai. Confira o conteúdo final no modo Código.
+245	Coloque o cursor no texto de um parágrafo ou título para inserir uma âncora.
+246	Coloque o cursor dentro de um elemento XHTML ou selecione o conteúdo dele.
+247	Coloque o cursor dentro de um elemento ou tag XML.
+248	Coloque o cursor onde a quebra temática deve ficar, sem seleção.
+249	O perfil de validação ativo não permite a estrutura colada.
+250	Renomear tag de fechamento
+251	Renomear tag de abertura
+252	Renomeie entre tags inline compatíveis ou entre tags de parágrafo e título. Contêineres estruturais e elementos estranhos ao XHTML exigem edição explícita do código-fonte.
+253	Coloque o cursor em um elemento do corpo do documento para editar seus atributos.
+254	Selecione parágrafos adjacentes ou itens de uma mesma lista XHTML.
+255	Selecione itens de lista para aumentar ou diminuir o recuo.
+256	Selecione primeiro o conteúdo do código-fonte a envolver.
+257	{0} aparece duas vezes na lista.
+258	{0} não é um nome ou valor de atributo válido.
+259	O elemento mudou antes que seus atributos fossem aplicados. Abra Atributos novamente.
+260	O ID {0} já é usado neste documento.
+261	{0} não é um ID válido; um ID é um nome XML sem espaços nem dois-pontos.
+262	{0} ainda é referenciado (links ou referências de ID: {1}); altere essas referências ou renomeie o ID.
+263	Uma quebra temática fica no texto de um parágrafo ou entre blocos do corpo ou de uma seção, não dentro de títulos, listas, tabelas ou formatação inline.
+264	Este elemento contém blocos ou conteúdo não compatível; renomeie-o explicitamente no código-fonte.
+265	Retire a tag somente em torno de conteúdo de texto compatível, dentro de um elemento pai que o aceite.
+266	Retirar a tag removeria atributos como IDs, idioma, classes ou referências. Edite-os primeiro explicitamente no código-fonte.
+267	Envolva somente conteúdo de texto completo dentro do corpo XHTML; blocos ou elementos não compatíveis exigem edição explícita do código-fonte.
+268	Um documento de conteúdo EPUB deve ter uma raiz html no namespace XHTML.
+269	Uma tag XML está incompleta.
+270	Escolha uma coluna dentro da linha selecionada do código-fonte.
+271	Escolha uma linha dentro do código-fonte atual.
+272	Escolha um arquivo EPUB, HTML ou XHTML.
+273	Escolha um destino .epub para a cópia conferida.
+274	Sintaxe CSS
+275	O documento excede o limite de 64 MiB.
+276	Recurso EPUB duplicado: {0}
+277	Recurso duplicado: {0}
+278	O EPUB excede o limite de tamanho descompactado.
+279	O EPUB não tem documentos XHTML legíveis no spine.
+280	Falta META-INF/container.xml no EPUB.
+281	Falta o arquivo do pacote EPUB.
+282	Falta o caminho do pacote EPUB.
+283	O código-fonte EPUB exige uma raiz html no namespace XHTML.
+284	Exportar EPUB exige um EPUB da Revisão.
+285	A exportação deve criar uma cópia conferida separada. Escolha um caminho diferente do Original, da Revisão, do PDF ou do projeto de entrada.
+286	O arquivo excede o limite de entrada de 512 MiB.
+287	Caminho EPUB absoluto inválido.
+288	Sintaxe CSS inválida.
+289	Linha {0}, coluna {1}: {2}
+290	{0}: {1}
+291	Documento do spine ausente: {0}
+292	Somente documentos de conteúdo HTML/XHTML podem ser editados.
+293	Somente referências a recursos deste livro carregado podem ser abertas aqui.
+294	O destino da referência não é um recurso deste livro carregado: {0}
+295	Este recurso não pode ser registrado no manifesto do EPUB da Revisão.
+296	O conteúdo do recurso deve ser inicializado.
+297	O manifesto tem registros conflitantes para este recurso. Resolva-os no modo Código antes de editá-lo.
+298	O recurso não existe mais: {0}
+299	O caminho do recurso sai do livro.
+300	Selecione um documento de conteúdo HTML/XHTML.

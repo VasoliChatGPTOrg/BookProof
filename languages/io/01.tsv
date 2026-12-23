@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Altra chanjita linei, ne montrata: {0}.
+5	Uzar en stadio
+6	Aceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Rejektita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Chanjo {0} di la regulo “{1}” en {2} esas {3}. Efektiva {4} ante: {5}; pos: {6}.
+9	Chanjo {0} di la regulo “{1}” en {2} esas {3}. Efektiva {4} ante: {5}; pos: {6}. Deklaro en stilfolio, markizita kom importanta, dominacas la nova deklaro.
+10	{0} ({1})
+11	Stilala operaci
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selektilo
+14	Propozita chanji: {0}. Selektita elementi: {1}. Chanjita dokumenti: {2}. Chanji dominacata da stilfolio: {3}.
+15	La reguli exekutesas segun la ordino di la listo. Singla regulo chanjas la atributo style di la elementi quin lua selektilo elektas en la kontenajo-dokumenti di la Revizuro; nula stilfolio redaktesas, e nulo charjesas od exekutesas. Proba exekuto chanjas nulo; Aplikar skribas la aceptita chanji kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
+16	La aktiva validigo-profilo ne permisas interna stili, do Aplikar refuzesos; unesme permisez oli en la validigo-profilo.
+17	atributo style
+18	ne deklarita
+19	Aceptita · {0}. {1} · {2} · {3}: {4} → {5}
+20	Ne povas aceptesar · {0}. {1} · {2} · {3}: ligilo en {5} indikas “{4}”
+21	Rejektita · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operaco
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selektilo o XPath
+25	Propozita chanji: {0}. Selektita elementi: {1}. Chanjita dokumenti: {2}. Chanji qui ruptus ligilo: {3}.
+26	La reguli exekutesas segun la ordino di la listo. Singla regulo selektas elementi en la korpo di la kontenajo-dokumenti di la Revizuro, per CSS-selektilo o per XPath-expresuro qua komencas per obliqua streko (la nomi di elementi recevas la prefixo h:), e rinomizas, envelopas, desenvelopas o forigas oli, o chanjas un atributo. La selektili lektas la dokumenti quale oli esas ante la exekuto di irga regulo. Skripti, evento-traktili, inkluzita kontenajo e fora referi refuzesas, e chanjo qua ruptus ligilo ne povas aceptesar. Proba exekuto chanjas nulo; Aplikar skribas la aceptita chanji kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
+27	(forigita)
+28	Destineyo
+29	Movas la elementi quin la fontala selektilo elektas ad avan, dop od en la unika elemento quan la destineyala selektilo elektas en la sama dokumento. CSS-selektilo o XPath-expresuro qua komencas per / o ( aceptesas. La proba exekuto chanjas nulo; la ID movesas kun sua elementi, do la ligili duras funcionar.
+30	{0}: {1} ne povas movesar: {2}
+31	{0}: {1} → {2}; ID movota: {3}
+32	Linei de qui e aden qui la movo efektigesas
+33	nula
+34	Exekutez Previdar por vidar quo movesus.
+35	La selektilo dil elementi movenda elektas nulo en la libro.
+36	Poziciono
+37	Dop la destineyo
+38	Avan la destineyo
+39	Ye la komenco dil destineyo
+40	Ye la fino dil destineyo
+41	Projetita movi
+42	Movota elementi: {0}; dokumenti: {1}.
+43	la destineyo elektas plu kam un elemento
+44	la destineyo jacas interne di movata elemento
+45	la destineyo ne esas en ca dokumento
+46	la destineyo ne admisas ca elementi en ta loko
+47	Un dokumento refuzas la movo; nulo povas skribesar.
+48	Elementi movenda
+49	Aceptar
+50	Aceptar omna
+51	Aceptita: {0} de {1}.
+52	Aplikar la aceptita chanji
+53	Aceptita · {0}. {1} · {2}: “{3}” → “{4}”
+54	Rejektita · {0}. {1} · {2}: “{3}” → “{4}”
+55	aceptita
+56	rejektita
+57	Propozita chanji
+58	Fonto kun la aceptita chanji
+59	Fonto antee
+60	Chanjo {0} di la regulo “{1}” en {2} esas {3}.
+61	Chanjo {0} di la regulo “{1}” en {2} esas {3}. Ol lektas texto quan la chanji {4} skribas, do ol aceptesas nur kun oli e montresas ube lia originala texto jacas.
+62	Selektez chanjo por komparar lua fonto antee e pose.
+63	Fonto quale skribita
+64	Proba exekuto
+65	{0} {1}
+66	La proba exekuto refuzesis: {0}
+67	Facez proba exekuto por listigar la chanji quin la reguli facus. Nulo chanjesas ante ke vu aplikas oli.
+68	La reguli exekutesas sur kopii di la Revizuro…
+69	Nur “{0}” exekutesis; Aplikar skribas nur lua aceptita chanji.
+70	Proba exekuto dil selektita regulo
+71	La reguli chanjesis pos la proba exekuto. Riexekutez ol por listigar la chanji di ca reguli.
+72	Propozita chanji: {0}. Koincidi: {1}. Chanjita dokumenti: {2}. Omisita vakua koincidi: {3}.
+73	↵
+74	Rejektar
+75	Rejektar omna
+76	Adjuntar regulo
+77	Regulo {0}
+78	Dokumenti quin la regulo lektas
+79	La regulo esas aktiva
+80	Koincido
+81	Reguli
+82	Segunlitera texto
+83	Distingar mayuskuli
+84	Movar adinfre
+85	Movar adsupre
+86	Nomo
+87	Ankore ne esas reguli. Adjuntez regulo por komencar.
+88	Trovar
+89	Reguloza expresuro
+90	Forigar regulo
+91	Remplasar per
+92	{0}. {1}
+93	{0} · chanji: {1}, koincidi: {2}
+94	{0} (neaktiva)
+95	{0} (ne povas exekutesar)
+96	Domeno
+97	Omna kontenajo-dokumenti
+98	Elektita dokumenti
+99	Nur tota vorti
+100	Exportacar reguli
+101	Exportacita reguli: {0}; arkivo: {1}.
+102	La reguli exekutesas segun la ordino di la listo sur la texto di la kontenajo-dokumenti di la Revizuro, nulatempe sur lia markizuro. Proba exekuto chanjas nulo; Aplikar skribas la aceptita chanji kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
+103	Importacar reguli
+104	Importacita reguli: {0}; arkivo: {1}. Rifacez la proba exekuto.
+105	La reguli ne exportacesis: {0}
+106	La reguli ne importacesis: {0}
+107	⇥
+108	{0}. Indiki: {1}
+109	{0} · {1}
+110	alta certeso
+111	basa certeso
+112	meza certeso
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Propozas repari di OCR-texto en omna kontenajo-dokumenti di la Revizuro. Singla regulo esas neaktiva til ke vu aktivigas ol, e ol propozas chanjo nur ube la indiki suportas ol. Noti, ligili e signifikanta vakua markili retenesas. Previdar lektas kopii di la Revizuro e lua valida kladi. Examenez singla propozo kun lua indiki, pose aplikez la aceptiti kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
+119	ASCII-skribo (kun perdo)
+120	Skribas literi kun diakritika signi per ASCII, exemple đ kom dj e ß kom ss. Singla chanjo perdas informo e portas averto; vorto sen ASCII-skribo, exemple Cirilika vorto, restas quale skribita.
+121	{0} ⚠
+122	Serbiana Cirilika a Latina
+123	Normaligas la texto dil autoro en omna kontenajo-dokumenti di la Revizuro, nulatempe lua markizuro, atributi, komenti, kodo od adresi. Previdar lektas kopii di la Revizuro e lua valida kladi; examenez singla chanjo ed aplikez la aceptiti kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
+124	Normaligo
+125	Serbiana Latina a Cirilika
+126	Ol sequas la dokumentizita reguli sen dubito.
+127	Skribas omna citosigni, tripunti e streki per ASCII, por sistemi qui aceptas nulo altra.
+128	Simpla puntizado
+129	Konvertas tota vorti di texto di qua la linguo esas la Serbiana. Texto en altra linguo, stranjera vorti, Romana nombri, kodo ed adresi restas quale skribita; ambigua lj, nj o dž o posibla Romana nombro konvertesas kun averto.
+130	Skribas citosigni, apostrofi, streki e tripunti segun la uzado dil linguo di singla texto: „…“ en la Serbiana, “…” en la Angla. Texto sen linguo sequas la linguo dil libro; signo sen partenero restas quale skribita.
+131	Inteligenta puntizado
+132	Konvertar anke texto qua deklaras nula linguo
+133	Chanjo {0} ({1}) en {2} esas {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Lasita quale skribita
+137	Previdar
+138	Previdez la chanji por listigar oli. Nulo chanjesas ante ke vu aplikas la aceptiti.
+139	Lektas kopii di la Revizuro…
+140	La opcioni chanjesis pos la prevido. Riprevidez por listigar la chanji di ca opcioni.
+141	Propozita chanji: {0}. Chanjita dokumenti: {1}. Loki lasita quale skribita: {2}.
+142	Konservar ajusti
+143	sen rupto
+144	pagino-rupto avane
+145	komencas sur dextra pagino
+146	komencas sur sinistra pagino
+147	 /
+148	Koincido {0}: {1} en {2}, lineo {3}, kolumno {4}, elemento <{5}>, ankro #{6}. La fonto montresas quale skribita; la libro ne chanjesas.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Previdez la ajusti por vidar quon oli trovas. Previdar chanjas nulo.
+151	La ajusti chanjesis pos la prevido. Riprevidez por vidar quon ca ajusti trovas.
+152	Previdas ube la imprimuro trovas chapitro-komenci, pagino-rupti, la komenco dil lektado, l’unesma imajo e la enskriburi di kontenajo en omna spino-dokumenti di la Revizuro. Previdar lektas kopii di la Revizuro e lua valida kladi e listigas singla koincido kun lua dokumento, lineo, kolumno ed elemento. Nulo chanjesas en la libro: Konservar ajusti retenas ca ajusti en la imprimo-profilo kom un pazo, quan Desfacar di la inspektilo nuligas. La Originalo nulatempe chanjesas.
+153	Detekto di strukturo
+154	Komenco di chapitro ({0})
+155	Nivelo di kontenajo {0}
+156	Regulo di rupto ({0})
+157	Unesma imajo, omisita en la imprimuro: {0}
+158	La lektado komencas hike
+159	horizontala lineo supere, {0}
+160	Chapitro-komenci: {0}. Pagino-rupti: {1}. Enskriburi di kontenajo segun nivelo: {2}. Dokumenti ne lektita: {3}.
+161	Dokumenti ne lektita
+162	Adjuntar CSS-stadio
+163	Adjuntar HTML-stadio
+164	Adjuntar movo-stadio
+165	Adjuntar texto-stadio
+166	Aplikita stadii di la plano: {0}; dokumenti: {1}. To esis un pazo.
+167	Aplikar elektita stadii
+168	{0} (bazita sur rejektita chanjo)
+169	{0} (nova)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Dokumenti quin la plano chanjas
+173	Propozita chanji
+174	Ne plus propozata pos antea rejekto: {0}
+175	La plano riexekutesis: chanji skribita: {0}, rejektita: {1}, ne plus propozata: {2}.
+176	Chanjita linei di la elektita dokumento
+177	Proba exekuto dil plano
+178	La proba exekuto nuligesis; nulo chanjesis.
+179	La plano ne povas aplikesar: {0}
+180	La plano chanjesis; facez proba exekuto ante aplikar ol.
+181	Proba exekuto, stadio {0} de {1}: {2}
+182	Komencas la proba exekuto…
+183	Proba exekuto: stadii exekutita: {0}, chanji: {1}, dokumenti: {2}. Nulo aplikesis til nun.
+184	Redaktar reguli
+185	Exportacar plano
+186	Importacar plano
+187	Movar
+188	Forigar stadio
+189	{0}. {1}: chanji {2}, dokumenti {3}
+190	{0}. {1}: refuzita — {2}
+191	{0}. {1}: ne exekutita
+192	Proba exekuto segun stadio
+193	Stadio {0} exekutesas sur omna kontenajo-dokumenti.
+194	La reguli di stadio {0} retenesis; riexekutez la plano.
+195	Stadio {0} nun exekutesas kom stadio {1}.
+196	Stadio {0} esas desaktivigita.
+197	Stadio {0} itere exekutesas.
+198	Stadio {0} forigesis de la plano.
+199	Quon singla stadio facis; la elektita stadii aplikesas
+200	{0}. {1} · {2} · reguli: {3}
+201	{0}. {1} · {2} · reguli: {3} · neaktiva
+202	Dokumenti sur qui la elektita stadio exekutesas (nula elektita: omna kontenajo-dokumenti)
+203	Stadio {0} exekutesas sur elektita dokumenti: {1}.
+204	Stadii di la plano
+205	Aktivigar o desaktivigar
+206	La aceptita chanji lasas omna dokumenti quale oli esis, do nulo skribesis.
+207	La aceptita CSS-chanji ({0}) aplikesis a la dokumenti di la Revizuro ({1}) kom un pazo; Desfacar nuligas ol.
+208	La aceptita heuristika propozi ({0}) aplikesis a la dokumenti di la Revizuro ({1}) kom un pazo; Desfacar nuligas ol.
+209	La aceptita HTML-chanji ({0}) aplikesis a la dokumenti di la Revizuro ({1}) kom un pazo; Desfacar nuligas ol.
+210	Movita elementi: {0}; dokumenti: {1}.
+211	La aceptita normaligo-chanji ({0}) aplikesis a la dokumenti di la Revizuro ({1}) kom un pazo; Desfacar nuligas ol.
+212	La projeto chanjesis dum ke la examenado di strukturo esis apertita, do lua ajusti ne konservesis.
+213	La struktur-ajusti konservesis en la imprimo-profilo; Desfacar di la inspektilo nuligas to. La libro ne chanjesis.
+214	La imprimo-profilo ja kontenas ca struktur-ajusti, do nulo konservesis.
+215	La aceptita transformo-chanji ({0}) aplikesis a la dokumenti di la Revizuro ({1}) kom un pazo; Desfacar nuligas ol.
+216	Automatigo-plano
+217	Exportacita stadii: {0}; arkivo: {1}.
+218	Importacita stadii: {0}; arkivo: {1}.
+219	{0} ne importacesis: {1}
+220	Automatigo
+221	Plano
+222	Exekutar
+223	La automatigo-plano ankore ne havas stadii.
+224	La proba exekuto di la plano duras.
+225	Unesme facez proba exekuto di la plano.
+226	Elektez adminime un stadio qua exekutesis.
+227	La ID {0} ja uzesas en ca dokumento.
+228	Ankro-nomo devas esar valida XML-ID: litero o sublineo, sequata da literi, cifri, streketi, punti o sublinei.
+229	Elektez nevakua suportata interna elemento por desenvelopar.
+230	Elektez suportata interna envelopilo.
+231	Elektez simpla texto, suportata formatizo od adapto al stilo dil skopo.
+232	La texto dil klemtabulo kontenas signi qui ne povas konservesar en XHTML.
+233	La kontenajo dil klemtabulo ecedas la limito por glutinar. Glutinez plu mikra selekto.
+234	La klemtabulo havas nula suportata texto por glutinar.
+235	La markizuro en la klemtabulo esas inkastrita tro profunde. Vice to glutinez simpla texto.
+236	Ca selektita bloki ne povas redaktesar kune sen perdar sua strukturo od identeso.
+237	Ca selekto ne povas dividesar o recevar lineo-rupto en Aspekto.
+238	Ca bloki ne povas juntesar sen perdar sua strukturo od atributi.
+239	L’unesma artiklo bezonas antea listo-artiklo ante ke ol povas indentesar.
+240	Fragmento-skopo devas indikar existanta ID en XML-rezurso.
+241	Ligili darfas uzar lokala rezursi dil libro od explicita URL http, https, mailto e tel. Exekutebla ed altra URL-skemi blokusesas.
+242	Enskribez ligilo-refero sen spaci avane o dope e sen kontrol-signi.
+243	Ca listo kontenas filii altra kam listo-artikli. Examenez lua strukturo en Kodo.
+244	Por desindentar, la inkastrita listo devas esar la lasta kontenajo en sua genitora artiklo. Examenez la sequanta kontenajo en Kodo.
+245	Pozez la kursoro en texto di paragrafo o rubriko por insertar ankro.
+246	Pozez la kursoro en XHTML-elemento o selektez lua kontenajo.
+247	Pozez la kursoro en XML-elemento o balizo.
+248	Pozez la kursoro ube la temala rupto devas esar, sen selekto.
+249	La aktiva validigo-profilo ne permisas la glutinita strukturo.
+250	Rinomizar klozanta balizo
+251	Rinomizar apertanta balizo
+252	Rinomizez inter suportata interna balizi od inter balizi di paragrafo e rubriko. Struktural kontenili e stranjera elementi postulas explicita redakto dil fonto.
+253	Pozez la kursoro en elemento di la dokumento-korpo por redaktar lua atributi.
+254	Selektez apuda paragrafi od artikli en un XHTML-listo.
+255	Selektez listo-artikli por indentar o desindentar.
+256	Unesme selektez fontala kontenajo por envelopar.
+257	{0} listigesas dufoye.
+258	{0} ne esas valida nomo o valoro di atributo.
+259	La elemento chanjesis ante ke lua atributi aplikesis. Riapertez Atributi.
+260	La ID {0} ja uzesas en ca dokumento.
+261	{0} ne esas valida ID; ID esas XML-nomo sen spaci o dupunti.
+262	Ligili od ID-referi qui ankore uzas {0}: {1}. Chanjez oli, o vice to rinomizez la ID.
+263	Temala rupto devas esar en texto di paragrafo od inter bloki dil korpo o di seciono, ne interne di rubriki, listi, tabeli od interna formatizo.
+264	Ca elemento kontenas bloki o nesuportata kontenajo; rinomizez ol explicite en la fonto.
+265	Desenvelopez nur suportata frazala kontenajo en konciliebla genitoro.
+266	Desenvelopar forigus atributi, exemple ID, linguo, klasi o referi. Unesme redaktez oli explicite en la fonto.
+267	Envelopez nur kompleta frazala kontenajo en la XHTML-korpo; bloki o nesuportata elementi postulas explicita redakto dil fonto.
+268	EPUB-kontenajo-dokumento devas havar radiko html en la XHTML-nomo-spaco.
+269	XML-balizo esas nekompleta.
+270	Elektez kolumno interne dil selektita fonto-lineo.
+271	Elektez lineo interne dil nuna fonto.
+272	Elektez arkivo EPUB, HTML o XHTML.
+273	Elektez destineyo .epub por la examenita kopio.
+274	CSS-sintaxo
+275	La dokumento ecedas la limito di 64 MiB.
+276	Duopla EPUB-rezurso: {0}
+277	Duopla rezurso: {0}
+278	La EPUB ecedas la limito di deskompresita grandeso.
+279	La EPUB havas nula lektebla XHTML-dokumento en sua spino.
+280	En la EPUB mankas META-INF/container.xml.
+281	La EPUB-pako-arkivo mankas.
+282	La voyo dil EPUB-pako mankas.
+283	EPUB-fonto postulas radiko html en la XHTML-nomo-spaco.
+284	Exportacar EPUB postulas EPUB-revizuro.
+285	La exportaco devas krear separita examenita kopio. Elektez voyo diferanta de la originalo, la revizuro, la PDF o la projeto-arkivo.
+286	La arkivo ecedas la enirala limito di 512 MiB.
+287	Nevalida absoluta EPUB-voyo.
+288	Nevalida CSS-sintaxo.
+289	Lineo {0}, kolumno {1}: {2}
+290	{0}: {1}
+291	Mankanta spino-dokumento: {0}
+292	Nur kontenajo-dokumenti HTML/XHTML povas redaktesar.
+293	Hike povas apertesar nur referi a rezursi en ca charjita libro.
+294	La skopo dil refero ne esas rezurso en ca charjita libro: {0}
+295	Ca rezurso ne povas registragesar en la EPUB-manifesto dil Revizuro.
+296	La kontenajo dil rezurso devas iniciesar.
+297	La manifesto havas konfliktanta registragi por ca rezurso. Solvez oli en Kodo ante redaktar ol.
+298	La rezurso ne plus existas: {0}
+299	La rezurso-voyo ekiras la libro.
+300	Selektez kontenajo-dokumento HTML/XHTML.

@@ -1,0 +1,300 @@
+3601	nicio potrivire în această sursă
+3602	{0} · {1} · {2}: {3}
+3603	Corespondență
+3604	Confirmați că localizatorul comparat al rândului selectat indică același pasaj ca un localizator din altă schemă a operei, cu temeiul pe care l-ați verificat. Un localizator din schema altei opere se înregistrează ca paralelă și apare separat.
+3605	Schemă corespondentă
+3606	Localizator corespondent
+3607	Temei (concordanță, ediție, pagină)
+3608	Confirmare corespondență
+3609	Eliminare corespondență
+3610	Afișare în panoul său
+3611	Afișare în fiecare sursă
+3612	Alegeți mai întâi un rând al comparației.
+3613	Proiectul s-a modificat cât timp comparația edițiilor era deschisă. Deschideți-o din nou.
+3614	{0} s-a modificat după comparație și a rămas neschimbat.
+3615	{0} nu este afișat; afișați panoul respectiv pentru a vedea potrivirea.
+3616	{0} are acolo o ciornă în așteptare; mai întâi aplicați-o sau renunțați la ea.
+3617	Se afișează {0} în {1}.
+3618	Profilul de validare activ nu permite elementul span și atributul ID de care are nevoie o citare.
+3619	Profilul de validare activ nu permite marcajul de notă de care are nevoie o citare într-un stil cu note: elementele a, aside, p și span cu atributele id, href, epub:type, role și xmlns:epub.
+3620	Cartea conține deja bibliografia generată, în {0}, iar o carte poate avea una singură. Editați-o sau eliminați-o înainte de a genera alta.
+3621	Acest document conține deja bibliografia generată, iar o carte poate avea una singură. Editați-o sau eliminați-o înainte de a genera alta.
+3622	Locul unei bibliografii este între blocuri sau la limita unui paragraf, nu în interiorul unui titlu, al unei liste, al unui tabel sau al unui element inline.
+3623	Cartea nu are citări rezolvate și nici înregistrări incluse explicit. Legați o citare sau selectați înregistrări în setările bibliografiei.
+3624	Stilul redă fiecare înregistrare citată ca intrare goală, așa că nu s-a inserat nicio bibliografie. Completați metadatele înregistrărilor sau alegeți alt stil.
+3625	Plasați cursorul acolo unde trebuie să stea bibliografia, în loc să selectați text.
+3626	Acest document scrie XHTML cu un prefix de spațiu de nume; bibliografia poate fi inserată numai într-un document care folosește spațiul de nume XHTML implicit.
+3627	Cartea nu are în ordinea de citire niciun document editabil care să poată conține bibliografia.
+3628	Stilul de citare „{0}” nu definește o bibliografie. Alegeți un stil cu bibliografie.
+3629	Pentru a adăuga o citare, plasați cursorul în textul unui paragraf sau al altui bloc de text, în afara unui tag sau a unui link.
+3630	Cursorul se află în textul altei citări. Plasați-l înaintea sau după acea citare.
+3631	Acest document nu face parte din ordinea de citire a cărții (spine), așa că o citare din el nu ar fi nici numerotată, nici inclusă în bibliografie. Adăugați citarea într-un document din ordinea de citire.
+3632	Aplicați ciorna documentului {0} sau renunțați la ea înainte de a reîmprospăta citările; reîmprospătarea rescrie acel document.
+3633	Cartea nu are citări în ordinea de citire și nici bibliografie generată, deci nu este nimic de reîmprospătat. Mai întâi adăugați sau legați citări.
+3634	Cartea sau citările ei s-au modificat după previzualizarea reîmprospătării. Reîmprospătați din nou pentru a verifica modificările curente.
+3635	Stilul de citare nu redă niciun text pentru aceste înregistrări. Alegeți alte înregistrări sau adăugați-le metadatele.
+3636	Poate fi înlocuită numai o selecție din interiorul unui singur paragraf, care conține elemente inline întregi, fără ID-uri și fără text de citare. Adăugați în schimb citarea la cursor.
+3637	Stilul de citare al proiectului, „{0}”, nu este disponibil în acest BookProof. Alegeți alt stil; textul citărilor din carte este neschimbat.
+3638	Stilul de citare importat al proiectului, „{0}”, nu poate fi citit: {1} Alegeți alt stil; textul citărilor din carte este neschimbat.
+3639	Dezambiguizarea citărilor depășește limita de redări ale citărilor: {0}.
+3640	Stilul de citare sau setul regional are prea multe elemente (limita: {0}) sau prea multe niveluri de imbricare (limita: {1}).
+3641	Datele bibliografice conțin de mai multe ori ID-ul de element „{0}”.
+3642	„{0}” este redat gol cu acest stil, deoarece îi lipsesc metadatele.
+3643	Niciun set regional de citare nu se potrivește cu limba: {0}.
+3644	Niciun set regional de citare nu definește termenul „{0}”; acesta nu redă nimic.
+3645	O citare trimite la „{0}”, care nu există în datele bibliografice; este omisă.
+3646	Linia {1}: atributul de stil „{0}” nu este acceptat și nu are efect.
+3647	Linia {1}: elementul de stil „{0}” nu este acceptat și nu redă nimic.
+3648	Linia {1}: setarea de stil „{0}” nu este acceptată; se aplică valoarea implicită.
+3649	Alte constatări despre citări, nelistate: {0}.
+3650	Datele bibliografice nu sunt CSL JSON valid sau un element nu are ID.
+3651	Datele bibliografice depășesc dimensiunea maximă în octeți: {0}.
+3652	Setul regional de citare nu este un fișier CSL de set regional bine format.
+3653	Setul regional de citare depășește numărul maxim de caractere: {0}.
+3654	Stilul de citare depășește numărul maxim de pași de redare pentru o citare sau o intrare: {0}.
+3655	Acesta este un stil de citare dependent. Instalați stilul părinte ({0}) și alegeți-l pe acela.
+3656	Stilul de citare apelează macrocomenzi recursiv sau depășește numărul maxim de niveluri: {0}.
+3657	Stilul de citare nu este un stil CSL 1.0 bine format.
+3658	Stilul de citare depășește numărul maxim de caractere: {0}.
+3659	Stilul de citare apelează macrocomanda „{0}”, pe care nu o definește.
+3660	Versiunea CSL „{0}” nu este acceptată; alegeți un stil CSL 1.0.
+3661	Numărul maxim de elemente citate care pot fi redate odată este depășit: {0}.
+3662	Numărul maxim de elemente bibliografice care pot fi redate odată este depășit: {0}.
+3663	{0} s-a adăugat la „{1}”, pe pagina PDF {2}.
+3664	Importate din marcatorii cărții: adăugate: {0}, deja înregistrate: {1}, concordante cu locurile existente: {2}, în conflict cu ele: {3}, neplasate: {4}, care nu sunt etichete ale schemei: {5}.
+3665	Intervale adăugate fără sfârșit, deoarece acesta nu a putut fi ancorat: {0}.
+3666	Marcatori de referință care indică alte scheme: {0} ({1}).
+3667	Acest text nu este încărcat.
+3668	Plasați cursorul în textul unui document din ordinea de citire, nu în interiorul unui tag.
+3669	După cursor nu urmează text în acest document.
+3670	Textul de după cursor nu se află într-un element cu ID; dați mai întâi un ID paragrafului.
+3671	ID-ul elementului de la cursor se repetă, așa că locul nu poate fi ancorat.
+3672	Etichete în același loc
+3673	Confirmare pereche selectată
+3674	Nicio altă etichetă nu se află în acest loc
+3675	Confirmare paralelă între opere
+3676	Eliminare paralelă
+3677	Înregistrat: {0} este paralel cu {1} din altă operă. „Anulare” elimină paralela.
+3678	S-a eliminat paralela dintre {0} și {1}. „Anulare” o restaurează.
+3679	{0} · pasaj paralel cu {1} în {2}: {3}
+3680	{0} = {1} (același loc)
+3681	Aceste etichete nu se mai află în același loc sau corespondența este deja înregistrată.
+3682	Ambele etichete se află în același loc din text.
+3683	dreptunghi înregistrat pe pagina scanată
+3684	Pagini fără strat de text citite prin OCR: {0}; pagini care nu au putut fi citite: {1}.
+3685	Tesseract OCR nu este instalat, așa că paginile fără strat de text nu pot fi citite.
+3686	Limbi OCR pentru paginile fără strat de text (coduri Tesseract, de exemplu deu+lat)
+3687	„{0}” nu este o listă de coduri de limbă Tesseract, de exemplu deu+lat; nu s-a importat nimic.
+3688	Tesseract nu are date antrenate pentru aceste limbi OCR: {0}. Instalați datele ori schimbați sau goliți limbile OCR; nu s-a importat nimic.
+3689	Nu sunt indicate limbi OCR, așa că paginile fără strat de text nu au fost citite.
+3690	Adăugare la cursor
+3691	Import marcatori din revizie
+3692	Import marcatori din original
+3693	Plasați cursorul în textul unui document în Cod sau Proiectare, apoi deschideți din nou coordonatele în sursă.
+3694	în original
+3695	Introduceți un titlu pentru bibliografie. Număr maxim de caractere: {0}.
+3696	Titlul bibliografiei nu poate conține caractere nevalide în XHTML.
+3697	Alegeți cel puțin o înregistrare din biblioteca bibliografică a proiectului.
+3698	Acest text este deja legat de aceleași înregistrări.
+3699	Intervalul de citare selectat nu mai corespunde reviziei. Selectați-l din nou.
+3700	Aplicați editările din documentul citării sau renunțați la ele înainte de a-i schimba ancora.
+3701	Biblioteca de citări s-a modificat. Redeschideți-o și încercați din nou.
+3702	Biblioteca de citări conține înregistrări sau ancore nevalide ori neacceptate.
+3703	Sistemele de referință conțin opere, surse, scheme, etichete sau coordonate nevalide ori neacceptate.
+3704	Sistemele de referință ale proiectului sunt formate incorect la {0}.
+3705	Textul unei coordonate de referință nu mai corespunde reviziei. Selectați-l din nou.
+3706	Aplicați editările din documentul unei coordonate de referință sau renunțați la ele înainte de a-i schimba ancora.
+3707	Alegeți pentru comparație martori diferiți: cel puțin unul, cel mult {0}.
+3708	Această corespondență este deja înregistrată.
+3709	O corespondență leagă ediții ale aceleiași opere. Alegeți un localizator dintr-o schemă a aceleiași opere.
+3710	O corespondență leagă localizatori din două scheme diferite. Etichetele aceleiași scheme indică deja același pasaj când sunt egale.
+3711	Alegeți un fișier BibTeX (.bib), RIS (.ris) sau CSL JSON (.json).
+3712	Bibliografia conține date formate incorect sau nu este codificată în UTF-8.
+3713	Eticheta nu poate fi scrisă în această schemă de referință.
+3714	Documentul selectat are o ciornă în așteptare. Aplicați-o sau renunțați la ea înainte de a cita, pentru ca localizatorul să descrie textul citat.
+3715	Schema nu poate fi definită: numele ei trebuie să fie text simplu, iar prefixul trebuie să-i păstreze etichetele lizibile.
+3716	Schema de referință nu mai este definită. Redeschideți coordonatele în sursă și încercați din nou.
+3717	Schema de referință nu mai este definită în acest proiect.
+3718	Sistemele de referință s-au modificat. Redeschideți-le și încercați din nou.
+3719	Selectați textul citării în interiorul unui singur paragraf, fără a împărți un tag.
+3720	Selectați textul de citat într-un document al reviziei din ordinea de citire, fără a împărți un tag.
+3721	Sistemele de referință ale proiectului folosesc versiunea de format {0}; acest BookProof citește versiunea {1}. Deschideți proiectul într-un BookProof mai nou.
+3722	O paralelă leagă pasaje din două opere diferite. Pentru două scheme ale aceleiași opere, confirmați în schimb o corespondență.
+3723	Lotul de revizuire aprobat s-a modificat. Previzualizați din nou domeniul lui curent.
+3724	Selectați un fișier sursă pentru acest lot de revizuire.
+3725	Deschideți un Original și o Revizie înainte de a revizui o modificare.
+3726	Sesiunea s-a modificat în timpul corectării diferenței. Lucrarea curentă s-a păstrat; comparați din nou.
+3727	Această modificare depășește limitele unui document XHTML. Editați separat documentele afectate.
+3728	Această modificare este învechită; comparați din nou.
+3729	Această modificare afectează doar separatori de bloc generați. Editați în schimb textul din jur.
+3730	Acceptare decizii pentru Revizie
+3731	+
+3732	Toate tipurile
+3733	Toate
+3734	Adăugat
+3735	Note de subsol
+3736	Posibile cuvinte lipsă
+3737	Sfârșituri de pagină tipărită
+3738	Structura paragrafelor
+3739	Punctuație
+3740	Structură semantică
+3741	Stil
+3742	Text
+3743	Modificat
+3744	Textul potrivit are taguri de bloc diferite. Rolul semantic s-a schimbat; intenția autorului trebuie verificată.
+3745	Sursa CSS încorporată diferă în aceeași resursă. Efectul vizual calculat poate fi echivalent.
+3746	O notă de subsol din Revizie nu are pereche în notele sau în textul principal al Originalului. Asocierea automată trebuie verificată.
+3747	O notă de subsol din Original nu are pereche în notele sau în textul principal al Reviziei. Asocierea automată trebuie verificată.
+3748	O notă de subsol a fost mutată în fișierul ei sau în alt fișier; perechea este găsită după text și referință, iar orice modificare a textului ei apare aici. Asocierea automată trebuie verificată.
+3749	O notă de subsol din Original se află în textul principal al Reviziei. Asocierea automată trebuie verificată.
+3750	Text principal din Original este notă de subsol în Revizie. Asocierea automată trebuie verificată.
+3751	Referința la o notă de subsol asociată se află în alt text.
+3752	Referința la o notă de subsol asociată are alt număr sau altă etichetă.
+3753	Textul unei note de subsol asociate diferă.
+3754	Tagurile semantice, limba, rolurile sau destinațiile linkurilor diferă în textul potrivit. Corespondența și importanța lor trebuie verificate.
+3755	Întinderea formatării aldine, cursive, ca exponent sau ca indice diferă în text potrivit identic.
+3756	Revizia are un sfârșit de pagină tipărită fără corespondent în Original. Potrivirea automată trebuie verificată.
+3757	Un sfârșit de pagină tipărită din Original nu are corespondent în Revizie. Potrivirea automată trebuie verificată.
+3758	Un sfârșit de pagină tipărită cu corespondent se află în alt text: a fost mutat.
+3759	Un sfârșit de pagină tipărită cu corespondent are altă etichetă de pagină.
+3760	S-au îmbinat paragrafe: textul potrivit trece peste o limită de paragraf din original în interiorul unui singur paragraf din revizie. O simplă limită între resurse nu se ia în considerare.
+3761	Un paragraf a fost scindat: textul potrivit trece peste o limită de paragraf din revizie în interiorul unui singur paragraf din original. O simplă limită între resurse nu se ia în considerare.
+3762	În acest fragment de text diferă doar punctuația. Aceasta nu arată care versiune este corectă.
+3763	Auditul notelor sau al metadatelor a găsit o diferență. Potrivirea automată și importanța ei trebuie verificate.
+3764	Clasele sau declarațiile de stil inline diferă în textul potrivit. Efectul lor vizual calculat poate fi echivalent.
+3765	Textul sursei CSS diferă. Efectul lui vizual calculat poate fi echivalent.
+3766	Textul diferă. Cauza și corectitudinea trebuie verificate.
+3767	Unele cuvinte apar doar într-una dintre cărți. O posibilă omisiune este o sugestie automată; poate fi și o adăugare sau o ștergere intenționată.
+3768	{0} · {1}
+3769	{0} · modificări: {1}
+3770	{0} · {1} modificare
+3771	 · linia {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Original: {0}\nRevizie: {1}
+3774	Ansamblul modificărilor. {0}
+3775	Alegeți un semn pentru a localiza o modificare.
+3776	Nicio modificare vizibilă în vederea de ansamblu.
+3777	Sus: Original. Jos: Revizie. Semnele pline acoperă textul modificat; semnele goale sunt ancore de inserare sau de ștergere. Contururile leagă modificarea selectată. Semnele în diagonală sunt revizuite. Faceți clic pe o pistă pentru a selecta cea mai apropiată modificare vizibilă. Tastele săgeți se deplasează în ordinea comparației; Home/End sar la prima/ultima modificare; Enter revine la modificarea selectată. Semnele dese se pot suprapune; tastatura trece prin fiecare modificare vizibilă. Ciornele în așteptare sunt excluse.
+3778	{0} / {1} · {2}
+3779	Modificarea {0} din {1}: {2}; {3}.\nOriginal: {4}\nRevizie: {5}
+3780	 · pagina {0}
+3781	{0} · {1} ¶ {2}
+3782	În așteptarea revizuirii
+3783	Eliminat
+3784	Revizuit
+3785	Omis
+3786	Tip de modificare
+3787	Diferență observată
+3788	Sugestie — necesită revizuire
+3789	Tipuri de modificări și dovezi
+3790	Prezentare doar în citire a dovezilor din conținutul aplicat. Posibilele cuvinte lipsă trebuie verificate. Modificările de formatare inline și de sursă CSS nu dovedesc o eroare vizuală. Dovezile despre paragrafe ignoră limitele fișierelor. Textul și structura urmează domeniul de comparație selectat; sunt incluse și constatările despre pagini, note și metadate. Ciornele în așteptare sunt excluse.
+3791	Observații: {0} · domeniul textului: {1}
+3792	Resursă necunoscută
+3793	Comparația descrie sursele curente aplicate.
+3794	Comparația descrie sursele aplicate; există ciorne ale reviziei în așteptare, care nu au fost comparate.
+3795	 · aplicat / ciorne în așteptare
+3796	Sursa aplicată s-a modificat. Comparația se va actualiza la reîmprospătare.
+3797	 · învechit
+3798	În linie
+3799	24 de modificări
+3800	8 din 24 revizuite
+3801	8 revizuite
+3802	Text principal
+3803	Text principal + note de subsol
+3804	Modificarea următoare
+3805	Fișierul următor
+3806	Nicio ancoră în text
+3807	Nicio observație de acest tip.
+3808	Deschidere referință în Original
+3809	Deschidere sursă Original
+3810	Deschidere referință în Revizie
+3811	Deschidere sursă Revizie
+3812	În așteptare
+3813	Stil cursiv
+3814	Cuvânt lipsă
+3815	Corecție OCR
+3816	Sfârșit de paragraf
+3817	Punctuație
+3818	Modificarea anterioară
+3819	Fișierul anterior
+3820	−
+3821	Restaurate la textul original: {0}; nu mai diferă
+3822	Restaurate
+3823	Fragmente vizibile: {0}; decizii noi: {1}; deja revizuite: {2}; fișiere: {3}; fragmente excluse: {4}.
+3824	Ciorne de sursă în așteptare excluse: {0}. Anularea urmează politica de istoric comună pentru ciorne și Revizie.
+3825	{0} · fragmente vizibile: {1} · decizii noi: {2}
+3826	Fișiere din acest lot
+3827	Sunt incluse numai fragmentele din fișierele listate care corespund filtrelor curente din Modificări. Domeniul nu depinde de zona vizibilă a editorului. Acceptarea păstrează textul Reviziei și înregistrează deciziile fără a copia conținut sursă. Întregul lot are un singur pas aplicat de anulare; „Anulare” îi restabilește doar deciziile și păstrează deciziile ulterioare din afara lotului.
+3828	Domeniu: numai modificările selectate în lista Modificări pe care filtrele curente le afișează.
+3829	Domeniu: fragmentele vizibile ancorate în {0}. Revizia se păstrează.
+3830	Previzualizare decizii în lot pentru Revizie
+3831	Domeniu: coada Modificări care corespunde filtrelor curente, în toate fișierele listate.
+3832	Revizuirea întregii cărți
+3833	Filtru de revizuire
+3834	Revizuite
+3835	Revizuite: {0}
+3836	Revizuite: {0} din {1}
+3837	Căutare modificări…
+3838	Alăturat
+3839	Omise
+3840	Modificarea {0} din {1} · fișierul {2} din {3}
+3841	Compară linie cu linie sursele XHTML și CSS aplicate, separat de comparația textului. Fișierele se asociază după cale, iar documentele cu nume diferite urmează ordinea de citire. Numerele de linie aparțin fiecărei cărți.
+3842	{0} · modificări: {1}
+3843	Fișier modificat
+3844	Acest fișier nu are linii modificate.
+3845	Comparația surselor
+3846	{0} (numai în revizie)
+3847	{0} → {1}
+3848	{0} (numai în Original)
+3849	Modificări: {0} din {1}{2}
+3850	Modificarea {0} · {1} · {2}
+3851	Corecție
+3852	Se analizează tipurile de modificări aplicate…
+3853	Comparația s-a modificat. Redeschideți tipurile de modificări înainte de a naviga.
+3854	Conținutul comparației: {0} · surse aplicate
+3855	Opțiuni de comparație
+3856	Conținutul comparației: {0}. Ignorare spații albe: {1}. Ignorare cratime opționale: {2}. Text ascuns: {3}. Surse aplicate; ciornele în așteptare nu se compară. „HTML curent / Tot EPUB-ul” controlează doar afișarea documentului.
+3857	Opțiuni de comparație actualizate · surse aplicate · ciorne păstrate
+3858	 · Particularizat
+3859	Diferențele de text compară acum {0}; sursele aplicate și ciornele s-au păstrat.
+3860	caractere
+3861	cuvinte
+3862	Exclus
+3863	Note de subsol/de final
+3864	Grupare modificări după fișier
+3865	Ignorare cratime opționale
+3866	Ignoră cratimele opționale U+00AD la compararea textului. Cratimele obișnuite rămân semnificative. Cratimele opționale din sursă se păstrează.
+3867	Ignorare spații albe
+3868	Compară unitățile semantice de text fără cele de spațiu alb. Limitele cuvintelor, majusculele, punctuația și numerele rămân semnificative. Textul cărții și spațiile albe exportate nu se modifică.
+3869	Includere text ascuns
+3870	Include textul ascuns prin regulile de vizibilitate CSS și HTML acceptate. Scripturile și codul de stil rămân excluse; resursele nu sunt niciodată executate sau descărcate.
+3871	Inclus
+3872	Opțiuni · Tot textul
+3873	Opțiuni · Note
+3874	Text semantic
+3875	Diferențe în sursă
+3876	Conținut text
+3877	Deschideți un Original și o Revizie pentru a examina tipurile de modificări.
+3878	Corecția a fost aplicată în Revizie.
+3879	Corecția este identică cu Revizia; cartea este neschimbată.
+3880	Textul fragmentului din Original a fost restaurat în Revizie.
+3881	Se procesează acțiunea de revizuire selectată…
+3882	Decizii pentru Revizie înregistrate: {0}; deja revizuite: {1}. O singură anulare restabilește deciziile lotului.
+3883	Fragmentele previzualizate sunt deja revizuite. Nu s-a adăugat niciun pas de anulare nou.
+3884	Filtru de revizuire: {0}; căutare: {1}; domeniul textului: {2}.
+3885	niciuna
+3886	Conținutul comparației: {0}. Modificări afișate în coada curentă: {1}. Acest lot include și modificările ascunse de filtrele cozii.
+3887	Revizia s-a păstrat; decizia de revizuire este înregistrată.
+3888	Această modificare din Revizie este deja revizuită.
+3889	Verificat manual cu pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Verificarea PDF anterioară este învechită pentru această modificare sau acest context. Verificați din nou după consultarea scanării.
+3891	{0}: {1}
+3892	Comparația conținutului aplicat · ciornele reviziei nu sunt localizate
+3893	Modificarea {0} · {1} · Aplicată
+3894	Păstrează textul reviziei și marchează modificarea ca revizuită; nu se copiază nimic în nicio direcție.
+3895	Aplicare și următoarea
+3896	Scrie textul corectat în revizie și selectează modificarea următoare (corecție → Revizie); Originalul nu se modifică niciodată.
+3897	{0} din {1}
+3898	Modificarea {0} din {1} · {2} · {3} · {4}
+3899	Marcare în așteptare
+3900	Marcare ca revizuit

@@ -1,0 +1,300 @@
+2701	Vazio, usa os metadados do livro.
+2702	Substituição da classificação
+2703	Vazio, usa a classificação do Calibre do livro. Estrelas de 0 a 5, como 4.5.
+2704	Substituição da série
+2705	Vazio, usa os metadados do livro.
+2706	Substituição do número na série
+2707	Vazio, usa os metadados do livro.
+2708	Substituição das tags
+2709	Vazio, usa os metadados do livro.
+2710	Substituição do título
+2711	Vazio, usa os metadados do livro.
+2712	Substituição da ordenação do título
+2713	Vazio, usa os metadados do livro.
+2714	Altura mínima da linha
+2715	Família monoespaçada
+2716	Tamanho da monoespaçada
+2717	Remover espaçamento entre parágrafos
+2718	Primeiro número impresso
+2719	Deslocamento ímpar / par
+2720	Valores positivos movem as páginas ímpares para a direita e as pares para a esquerda.
+2721	desativado
+2722	ativado
+2723	Orientação
+2724	Mínimo de linhas órfãs
+2725	Outras propriedades CSS a remover
+2726	Perfil do dispositivo de saída
+2727	Mapa avançado de números de página
+2728	Uma instrução por linha ou entre pontos e vírgulas; # inicia um comentário. Numeração por página física: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variantes: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Espelhamento: align = outside, inside ou center. Os modelos também podem indicar {{physical}} e {{historical}}. Nada no mapa é executado.
+2729	Formato final
+2730	Compactar saída
+2731	Conformidade da saída
+2732	DPI desejado das imagens (0 = original)
+2733	Qualidade JPEG das imagens reamostradas
+2734	Preservar hiperlinks
+2735	Estrutura / marcadores do PDF
+2736	Marcação intermediária legível
+2737	PDF com tags
+2738	Preferir a imagem de capa do livro
+2739	Ativado, a imagem substituta é impressa somente se o livro não tiver página de capa própria; desativado, ela ocupa o lugar da página de capa do livro.
+2740	Preservar tamanhos de fonte de origem
+2741	Gerar índice impresso
+2742	Usar dimensões do dispositivo de saída
+2743	Para um PDF destinado a um dispositivo, não à impressão em papel.
+2744	Pontuação
+2745	Intervalo de páginas
+2746	Intervalo de páginas personalizado
+2747	As páginas de uma seleção como a prévia as conta, a partir de 1. 5-9, 12 grava as páginas de 5 a 9 e a página 12; 20- grava a página 20 e tudo o que vem depois; e -4 grava as quatro primeiras páginas.
+2748	O que Exportar PDF grava: todas as páginas, a página que a prévia mostra ou as páginas indicadas no intervalo personalizado. O layout e os números de página continuam os da impressão inteira. Em folhas, a saída inclui cada folha que contém uma das páginas, com os dois lados.
+2749	Remover primeira imagem
+2750	Reparar a sequência dos níveis de título
+2751	Família sem serifa
+2752	Normalizar quebras de cena
+2753	Substituição das quebras de cena
+2754	Família com serifa
+2755	Orientação da folha
+2756	Folha física
+2757	Tamanho da página na folha
+2758	Ajustar à folha amplia ou reduz as páginas proporcionalmente para preencher a área que a impressora consegue imprimir. A exibição das folhas e a comprovação indicam a escala. No tamanho real, nada é redimensionado.
+2759	Páginas por caderno
+2760	Usado pelo caderno personalizado: um múltiplo de quatro, pois cada folha dobrada leva quatro páginas.
+2761	Tamanho base
+2762	Escala de tamanhos de fonte
+2763	Tamanhos aos quais correspondem os níveis lógicos de fonte.
+2764	Páginas iniciais sem número
+2765	Preservar estilos embutidos de origem
+2766	regra @page
+2767	regra para p
+2768	regra para html ou body
+2769	Depois do parágrafo
+2770	Antes do parágrafo
+2771	Local inicial de leitura (XPath)
+2772	Alterado de {0}
+2773	Exclui {0}, que também está ativado: a impressão não aplica nenhum dos dois
+2774	Explicitamente vazio ou zero no perfil; substitui {0}
+2775	Do CSS do livro ({1}): {0}
+2776	Do dispositivo de saída: {0}
+2777	Do sentido das páginas do livro: {0}
+2778	Herdado (padrão {0})
+2779	Altera apenas como a interface mostra os valores; a impressão não o usa
+2780	Definido no perfil; substitui {0} do CSS do livro
+2781	Definido no perfil; substitui {0} do sentido das páginas do livro
+2782	O valor {0} do perfil não é aceito e não tem efeito. {1}
+2783	Definido no perfil
+2784	Só tem efeito enquanto {0} estiver ativado
+2785	Só tem efeito enquanto {0} for “{1}”
+2786	Do CSS do livro: {0}, porque “{1}” está ativado. O valor {2} do perfil não se aplica.
+2787	Do dispositivo de saída: {0}, porque “{1}” está ativado. O valor {2} do perfil não se aplica.
+2788	{0}: {1}. Armazenado no perfil de impressão; a impressão da Revisão o usa.
+2789	Criar subconjuntos das fontes incorporadas
+2790	Incluir capítulos detectados
+2791	Permitir rótulos repetidos com destinos distintos
+2792	Excluir títulos (regex)
+2793	XPath do nível 1
+2794	XPath do nível 2
+2795	XPath do nível 3
+2796	Máximo de links alternativos do sumário
+2797	Origem do sumário
+2798	Sumário para impressão
+2799	Limite de links alternativos
+2800	Título do sumário
+2801	Transliteração
+2802	Unidades de exibição
+2803	Juntar linhas quebradas
+2804	Fator de junção de linhas
+2805	Nível do log
+2806	Mínimo de linhas viúvas
+2807	O CSS do livro não define nenhuma destas configurações de impressão.
+2808	O CSS do livro define {0}. Uma configuração que o perfil não define herda esse valor.
+2809	Folhas de estilo que excedem o limite de caracteres ({1}) não são consideradas: {0}.
+2810	Sumário e índice
+2811	Capa e metadados
+2812	CSS e estilos
+2813	Diagnóstico
+2814	Fontes
+2815	Heurísticas
+2816	Categoria de configurações de impressão
+2817	Configuração de página
+2818	Parágrafos
+2819	Configurações do PDF
+2820	Cabeçalhos e rodapés
+2821	Folha e encadernação
+2822	Detecção de estrutura
+2823	Normalização do texto
+2824	Regras de transformação
+2825	Alterar {0}
+2826	{0} ({1}): o valor {2} não é aceito; por isso, o campo herda
+2827	{0}: configuração sem suporte, mantida inalterada
+2828	Estes campos não têm efeito aqui e são gravados sem alteração na exportação. Selecione um valor recusado para mostrar o campo; Enter leva até ele.
+2829	Ocorrências do perfil ({0})
+2830	Grupo de configurações de impressão
+2831	Manter esta categoria quando outra faixa de impressão for aberta
+2832	Somente configurações alteradas
+2833	Nenhum livro está aberto; por isso, as configurações herdam apenas do dispositivo e dos padrões.
+2834	Nenhuma configuração de impressão corresponde.
+2835	As páginas do livro seguem da direita para a esquerda; por isso, ele é encadernado na borda direita, a menos que o perfil defina a borda.
+2836	Refazer alteração da configuração de impressão
+2837	Refazer alteração da configuração de impressão: {0}
+2838	Redefinir categoria
+2839	Redefinir {0}
+2840	Redefinir grupo
+2841	Regras de transformação armazenadas no perfil: {0}. Elas são editadas pelos comandos de regras de Texto, CSS e HTML (issues #454–#456).
+2842	Localizar configuração de impressão
+2843	Armazenado no perfil de impressão “{0}”. A impressão da Revisão é composta com estas configurações, exceto aquelas cujo campo informa que a impressão ainda não as aplica.
+2844	Desfazer alteração da configuração de impressão
+2845	Desfazer alteração da configuração de impressão: {0}
+2846	{0}: sem suporte, mantido inalterado
+2847	Posições sem página: {0}.
+2848	As páginas são impressas a {0} % do tamanho para se ajustarem à folha.
+2849	Páginas no último caderno: {0} de {1}.
+2850	Partes do livro
+2851	Layout da página
+2852	Preparação
+2853	Saída da impressão
+2854	Tipografia
+2855	A normalização do texto, as heurísticas e a detecção de estrutura voltam a herdar.
+2856	O projeto usa o perfil de impressão mantido “{0}”.
+2857	Não foi possível armazenar o perfil de impressão.
+2858	O perfil de impressão “{0}” é uma cópia do anterior.
+2859	O perfil de impressão “{0}” é mantido com suas predefinições.
+2860	Perfil de impressão
+2861	Novo perfil de impressão “{0}”: todas as configurações herdam.
+2862	{0} não foi alterado: {1}
+2863	{0} está no inspetor de configurações de impressão.
+2864	Usar perfil “{0}”
+2865	Antes: Original
+2866	Antes: perfil anterior a “{0}”
+2867	Não foi possível criar a impressão para comparação: {0}
+2868	{0} precisa do Original ou de uma configuração de impressão alterada neste projeto para ter com o que comparar a impressão.
+2869	Não há com o que comparar a impressão: o projeto não tem Original nem perfil anterior.
+2870	Diagnóstico de impressão salvo em {0}.
+2871	O diagnóstico de impressão não foi salvo: {0}
+2872	Compondo a impressão…
+2873	O livro, os rascunhos, o perfil de impressão ou a exibição da impressão mudaram. Tente novamente.
+2874	Avisos listados pela comprovação: {0}.
+2875	PDF exportado para {1}. Páginas: {0}.
+2876	PDF exportado para {1}. Lados de folha: {0}.
+2877	Não foi possível criar a prévia da impressão: {0}
+2878	A impressão requer o aplicativo para desktop; esta versão não tem mecanismo de impressão.
+2879	Relatório de impressão salvo em {0}.
+2880	O relatório de impressão não foi salvo: {0}
+2881	{0} foi incorporado ao perfil de impressão.
+2882	Não foi possível incorporar a capa. {0}
+2883	Incorporar capa de arquivo…
+2884	Perfil de impressão “{0}” exportado para {1}.
+2885	Importar arquivo de perfil…
+2886	Perfil de impressão “{0}” importado de {1}.
+2887	Não foi possível importar {0}: {1}
+2888	A impressão aplica as configurações de PDF e de diagnóstico que o perfil indica: {0}.
+2889	Impressora
+2890	Lados do papel
+2891	Papel
+2892	Escala
+2893	Ajustar ao papel
+2894	Imprimir
+2895	Nenhuma impressora está disponível aqui. Exportar PDF salva a mesma impressão em um arquivo, que qualquer programa pode imprimir.
+2896	Consultando os recursos da impressora…
+2897	Um lado
+2898	Dois lados, virando pela borda longa
+2899	Dois lados, virando pela borda curta
+2900	Como as páginas, {0}
+2901	O papel que está na impressora
+2902	As páginas, {0}, são maiores que o papel e perdem as bordas no tamanho real.
+2903	As páginas, {0}, são menores que o papel e são impressas no centro dele.
+2904	Esta impressora deixa {0} {2} em branco ao longo das bordas, mais que os {1} {2} previstos no perfil.
+2905	Esta impressora não vira o papel sozinha; por isso, imprime em um só lado.
+2906	A impressão anterior ainda está sendo enviada à impressora.
+2907	Não impresso: {0}
+2908	A impressão foi enviada para {0}.
+2909	A impressão foi passada para a caixa de diálogo de impressão deste dispositivo.
+2910	Compondo a impressão…
+2911	Enviando a impressão…
+2912	A composição da impressão foi interrompida. Ela recomeça na próxima alteração do livro ou do perfil.
+2913	Nenhuma fonte tem um glifo para “{0}” (U+{1}); a página mostra um quadro vazio no lugar.
+2914	O perfil indica PDF/UA-1, que requer o idioma do texto, mas nem o livro nem o perfil indicam um idioma; o arquivo tem tags, mas não declara PDF/UA-1.
+2915	{0} A impressão não usa este arquivo de fonte do livro e compõe o texto em uma fonte alternativa.
+2916	Não é possível usar o arquivo de fonte “{0}” do livro: está danificado, criptografado ou é de um tipo sem suporte no BookProof. A impressão compõe o texto em uma fonte alternativa.
+2917	O arquivo de fonte “{0}” do livro não indica direitos de incorporação que o BookProof consiga ler. A impressão o usa sem confirmar que a licença permite a incorporação.
+2918	A entrada do sumário “{0}” não leva a nenhum lugar no livro impresso e não tem página.
+2919	O filtro do sumário “{0}” não é uma expressão regular utilizável; nenhuma entrada foi omitida.
+2920	Os rótulos de página do sumário impresso não se estabilizaram: as páginas indicadas em algumas entradas podem diferir das páginas a que levam.
+2921	{0} já é texto Unicode; a codificação de entrada {1} não é aplicada.
+2922	Não é possível ler {0} como {1}; é impresso com a codificação que declara.
+2923	O perfil desativa a incorporação ou os subconjuntos de fontes. Mesmo assim, o PDF incorpora subconjuntos das fontes que usa.
+2924	A escala de tamanhos de fonte deve listar tamanhos em pontos, do menor para o maior. Quantidade necessária: {0}. A escala padrão é usada.
+2925	A nota de rodapé “{0}” de {1} é mais alta que o pé de uma página, que a impressão não consegue dividir; por isso, ela falta na impressão. Coloque as notas de rodapé depois do capítulo, depois do livro ou no local de origem.
+2926	A nota de rodapé “{0}” em {1} foi impressa na página {2} do PDF. A primeira referência está na página {3} do PDF.
+2927	A hifenização está ativada, mas parte do texto não tem idioma declarado. Essas palavras são hifenizadas somente onde o texto contém hifens opcionais.
+2928	A hifenização automática não encontrou pontos de quebra nas palavras de amostra para o idioma {0}.
+2929	O índice lista o termo “{0}” em mais de uma entrada (total: {1}); o índice impresso reúne as páginas em uma única entrada.
+2930	O índice impresso está ativado, mas o livro não marca nenhum termo de índice; nenhum índice é impresso.
+2931	A entrada de índice “{0}” indica um lugar que não está no livro impresso e não tem página ali.
+2932	A entrada de índice “{0}” aponta novamente para {1}, já indicado por um localizador anterior; o índice impresso mostra essa página uma só vez.
+2933	A entrada de índice “{0}” aponta para {1}, onde o livro não marca nenhum termo de índice; o índice impresso omite essa página.
+2934	Os rótulos de página do índice impresso não se estabilizaram: as páginas indicadas em algumas entradas podem diferir das páginas dos termos.
+2935	O livro não tem seção de índice; o índice impresso fica em um documento próprio depois do último, com o título de índice do perfil.
+2936	{0} A impressão compõe texto nesta fonte instalada, e o mecanismo não consegue deixar fora do PDF uma fonte que usa. Escolha outra fonte antes de distribuir o PDF.
+2937	Um PDF só contém metadados XMP quando há uma data de publicação; por isso, estes campos de saída não são gravados no PDF: {0}.
+2938	O PDF/A permite somente os esquemas de metadados que declara; por isso, estes campos de saída não são gravados no PDF: {0}.
+2939	A referência de nota “{0}” em {1} não corresponde a nenhuma nota do livro impresso; o link não leva a lugar nenhum.
+2940	A referência de nota “{0}” em {1} leva a um ID repetido em elementos do documento (total: {2}); a impressão a vincula ao primeiro deles.
+2941	O idioma de saída do perfil não é uma tag de idioma como “sr-Latn”. O idioma do livro é usado.
+2942	O perfil ativa tanto “nenhum espaçamento entre parágrafos” quanto “linha em branco entre parágrafos”. Uma opção exclui a outra; por isso, nenhuma se aplica.
+2943	A impressão não aplica a configuração “{0}” como o perfil a define: esta versão não oferece suporte a isso.
+2944	As regras CSS do perfil de impressão exigem que os estilos embutidos sejam mantidos.
+2945	As heurísticas não conseguiram ler {0}; o documento é impresso como está.
+2946	Os recuos digitados permanecem como estão na impressão, porque não foi possível definir o recuo CSS: {0}
+2947	Propostas heurísticas sem força suficiente para serem aplicadas à impressão automaticamente: {0}. Confira-as com Processamento heurístico.
+2948	No perfil de impressão, somente regras de texto oferecem suporte a expressões regulares.
+2949	Regra de impressão {0}
+2950	A regra de impressão {0} não foi aplicada. {1}
+2951	O cabeçalho ou rodapé não cabe: a margem não tem espaço para ele nessa distância, ou o texto é mais largo que a área de texto.
+2952	O cabeçalho ou rodapé indica “{0}”, que não é um campo de modelo; é impresso como está.
+2953	Declarações abreviadas mantidas como estão em {1}, porque não é possível dividir o valor com certeza: {0}.
+2954	Alturas de linha mantidas como estão em {1}, porque não foi possível compará-las com a altura mínima da linha: {0}.
+2955	Declarações abreviadas que mantêm a cor em {1}, porque o filtro de cores não retira cores de abreviações que não expande: {0}.
+2956	{0}, linhas {1}
+2957	{0} não vincula as mesmas folhas de estilo que o primeiro documento; no layout de impressão, cada folha de estilo se aplica ao livro inteiro.
+2958	O layout de impressão não consegue desenhar a imagem {0}.
+2959	O layout de impressão não consegue carregar {0}; o que se refere a esse recurso é impresso sem ele.
+2960	Não é possível decodificar {0} com a codificação que declara; o documento não é impresso.
+2961	{1} tem conteúdo que a impressão não consegue compor como o livro pretende: <{0}>, {2}×. Compare as páginas impressas com o livro.
+2962	Uma fórmula em {0} é mais larga que a página e aparece cortada.
+2963	O texto “{0}” é cortado pela caixa que o contém.
+2964	O layout de impressão não aplica os atributos {1} do elemento raiz ou body de {0}.
+2965	A ordem de leitura lista {0}, que o livro não contém; o documento não é impresso.
+2966	A predefinição de margem “{0}” é desconhecida; as páginas usam as margens “{1}”.
+2967	O deslocamento ímpar/par move o texto {0:0.#} pt para além do corte; essa margem é impressa como zero.
+2968	Sumário
+2969	Índice
+2970	Notas
+2971	A expressão de início da leitura “{0}” não seleciona nenhum elemento; o PDF abre na primeira página.
+2972	A identidade da âncora de calibração é ambígua.
+2973	Nota de rodapé {0}
+2974	Um rótulo impresso não numérico requer calibração.
+2975	O mapeamento não produz um índice físico positivo do PDF.
+2976	A travessia da projeção requer um documento.
+2977	A identidade da marca de origem é ambígua.
+2978	A marca de origem está ausente.
+2979	Nota sem referência {0}
+2980	Um anexo mantido do projeto está em conflito com uma entrada atual: {0}
+2981	As anotações mudaram nesse meio-tempo; tente novamente.
+2982	Aplique ou descarte os rascunhos antes de substituir um livro.
+2983	Aplique ou descarte os rascunhos de {0} antes de desfazer ou refazer alterações aplicadas.
+2984	O buffer pertence a outra sessão.
+2985	Salve uma cópia de compatibilidade com outro nome de arquivo. O projeto original está protegido contra substituição.
+2986	Corrija os rascunhos inválidos do código-fonte antes de editar este conteúdo.
+2987	Conflito de rascunho em {0}; recarregue ou descarte o rascunho.
+2988	O histórico do rascunho não corresponde mais ao código-fonte.
+2989	{0} tem um rascunho inválido. Corrija-o ou descarte-o antes que a Revisão seja alterada; rascunhos válidos são aplicados com a alteração.
+2990	A tinta mudou nesse meio-tempo; tente novamente.
+2991	Manifesto do projeto inválido.
+2992	Configurações do espaço de trabalho inválidas; as exibições padrão foram restauradas.
+2993	Livro ausente: {0}
+2994	Não há livro desse lado para remover.
+2995	Não é um projeto do BookProof.
+2996	Abra um livro primeiro.
+2997	Abra primeiro um EPUB da Revisão.
+2998	Abra primeiro uma Revisão.
+2999	A Revisão, os rascunhos ou o perfil mudaram. Gere a prévia da otimização novamente.
+3000	Não há suporte ao escopo de comparação do projeto. O projeto não foi aberto nem alterado.

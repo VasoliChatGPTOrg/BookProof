@@ -1,0 +1,283 @@
+Original	Originale
+Revision	Revisione
+Draft	Minuta
+Comparison	Comparatione
+Changes	Mutationes
+Correction	Correctione
+Reviewed	Revisu
+Synchronization	Motu pare
+Code	Codice
+Design	Figura
+Split	Divisu
+Workspace	Officina
+Panels	Panellos
+Inspector	Inspectore
+Recovery versions	Versiones de recuperatione
+Annotations	Annotationes
+Highlight	Lumine
+Bookmarks	Segnaclos
+Ink	Incaustu
+OCR	OCR
+Scan	Imagine de pagina
+Source coordinates	Locos de fonte
+Rules	Reglas
+Dry run	Cursu de proba
+Accept	Acceptare
+Reject	Refutare
+Soft hyphen	Lineola asconsa
+Contents	Contentu
+Index	Indice
+Manifest	Manifestu
+Reading order (spine)	Ordine de lectura (ispina)
+Page list	Lista de paginas
+Page marker	Segnu de pagina
+Page break	Ruptura de pagina
+Metadata	Notitias
+Resources	Materias
+Anchor	Ancora
+Footnote	Nota de pede
+Endnote	Nota de fine
+Caption	Iscriptione
+Heading	Rubrica
+Styles	Istilos
+Theme	Tema
+Proofing	Proba de lingua
+Spelling	Ortografia
+Grammar	Grammatica
+Dictionary	Glossariu
+Suggestion	Consiliu
+Validation	Validatione
+Findings	Observationes
+Problems	Problemas
+Citations	Citationes
+Bibliography	Bibliografia
+References	Referentias
+Locator	Locu citatu
+Citation style	Istilu de citatione
+edition	editione
+Print profile	Profilu de impressione
+Preflight	Proba ante impressione
+Imposition	Impositione
+Signature 16	Quaternu de 16
+Bleed	Estra taliu
+Crop marks	Segnos de taliu
+Gutter	Margine de ligatura
+Creep per sheet	Motu per folia
+Running header	Testa de pagina
+Duplex	Duas facies
+Booklet	Libellu
+Hyphenation	Divisione de parabolas
+Minimum widow lines	Minimu de lineas viduas
+Minimum orphan lines	Minimu de lineas orfanas
+PDF outline / bookmarks	Summariu PDF / segnaclos
+Transliteration	Trasletteratione
+Accessibility	Accessu pro totos
+Image without alternative text	Imagine sine testu alternu
+Text with too little contrast	Testu con nimis paucu contrastu
+Language	Lingua
+Open	Aperire
+Save	Salvare
+Save as	Salvare como
+Close	Cludere
+Cancel	Annullare
+Apply	Applicare
+OK	Bene
+Yes	Sic
+No	Non
+Insert	Insertare
+Delete	Cancellare
+Remove	Tollere
+Replace	Cambiare
+Edit	Emendare
+Add	Adiungere
+Undo	Disfacere
+Redo	Refacere
+Copy	Copiare
+Cut	Taliare
+Paste	Incollare
+Find	Tropare
+Search	Circare
+Filter	Cribru
+Select	Seligere
+Choose	Eligere
+Show	Mostrare
+Hide	Ascondere
+Move up	Movere susu
+Move down	Movere iosu
+Rename	Renominare
+Discard	Iectare
+Restore	Restaurare
+Reset	Reponere
+Refresh	Relegere
+Update	Renovare
+Import	Importare
+Export	Esportare
+Preview	Previsione
+Print	Impremere
+Publish	Publicare
+Run	Currere
+Stop	Arrestare
+Continue	Continuare
+Retry	Tentare de novo
+Browse	Percurrere
+New	Novu
+Duplicate	Duplicare
+Merge	Adunare
+Undock	Disligare
+Zoom	Grandore
+Settings	Ordinationes
+Preferences	Preferentias
+Options	Optiones
+Default	Solitu
+Custom	Propriu
+Automatic	Automaticu
+None	Nullu
+All	Totos
+Current	Presente
+Previous	Precedente
+Next	Sequente
+First	Primu
+Last	Ultimu
+File	Carta
+Folder	Teca
+Path	Via
+Document	Documentu
+Book	Libru
+Project	Proiectu
+Edition	Editione
+Chapter	Capitlu
+Section	Sectione
+Page	Pagina
+Paragraph	Paragrafu
+Sentence	Sententia
+Word	Parabola
+Character	Caractere
+Line	Linea
+Column	Colomna
+Row	Fila
+Cell	Cella
+Table	Tabla
+List	Lista
+Image	Imagine
+Cover	Coperta
+Link	Ligame
+Target	Meta
+Label	Pittaciu
+Note	Nota
+Marker	Segnu
+Selection	Selectione
+Caret	Cursore
+Range	Tractu
+Block	Massa
+Element	Elementu
+Attribute	Attributu
+Property	Proprietate
+Value	Valore
+Class	Classe
+Tag	Tessera
+Selector	Selectore
+Style sheet	Folia de istilos
+Source	Fonte
+Text	Testu
+Font	Tipu
+Size	Mesura
+Spacing	Ispatiu
+Margin	Margine
+Indent	Retractu
+Alignment	Aliniatura
+Colour	Colore
+Border	Limbu
+Layout	Dispositione
+Panel	Panellu
+Tab	Isceda
+Window	Fenestra
+Dialog	Dialogu
+Ribbon	Fascia
+Toolbar	Barra de ferramentos
+Status bar	Barra de istatu
+Button	Bulla
+Field	Campu
+Shortcut	Via curta
+Command	Commandu
+View	Vista
+Light	Claru
+Dark	Oscuru
+High contrast	Altu contrastu
+Error	Errore
+Warning	Monitu
+Message	Nuntiu
+Valid	Validu
+Invalid	Invalidu
+Unsaved	Non salvatu
+Saved	Salvatu
+Applied	Applicatu
+Pending	Pendente
+Missing	Mancante
+Empty	Vacuu
+Unknown	Incognitu
+Available	Paratu
+Unavailable	Non paratu
+Read only	Solu lectura
+Printer	Impressore
+Paper	Papiru
+Sheet	Folia
+Header	Testa
+Footer	Pede
+Outline	Summariu
+Profile	Profilu
+Reader	Lectore
+Editor	Emendatore
+Author	Autore
+Title	Titlu
+Publisher	Editore
+Year	Annu
+Library	Biblioteca
+Collection	Collectione
+Record	Registru
+Item	Causa
+Identifier	Identificatore
+API key	Clave API
+Account	Contu
+Password	Parabola secreta
+Rule	Regla
+Pattern	Forma
+Regular expression	Espressione regulare
+Match	Concordantia
+Replacement	Cambiu
+History	Istoria
+Version	Versione
+Backup	Copia secura
+Report	Relatione
+Result	Resultatu
+Quotation marks	Virgulettas
+Dash	Lineola longa
+Superscript	Letteras in altu
+Subscript	Letteras in bassu
+Bold	Grassu
+Italic	Italicu
+Underline	Sublineare
+! commands	Always the infinitive in -are, -ere, -ire (Salvare, Aperire). Labels and captions carry no article: Aperire libru, Lista de paginas
+! address	tu. Instructions inside a sentence are the singular imperative: Elige, Aperi, Salva, Clude, Iscribe, Usa, Proba. A forbidden thing is non + infinitive: Non cludere illa fenestra. Your = tuu, tua, tuos, tuas
+! article	In sentences ille stands before the noun: illu libru, illa pagina, illos libros, illas paginas. A/an = unu, una. This = istu, ista, istos, istas. The same = illu ipsu. That one = illu
+! cases	One form in the singular (the old accusative without -m) and one in the plural: libru libros, pagina paginas, editione editiones, imagine imagines, nome nomes. No genitive, dative or ablative: de illu libru, ad illu lectore, con illa clave, in illa carta. There is no neuter: elementu elementos, but folia folias (feminine)
+! prepositions	de (of, from, about), ad (to), in, con, sine, per (by means of, through; per + infinitive = in order to), pro (for the benefit of), super (on), suttu (under), ante, depost (after), inter, usque ad, foras de (outside), in locu de (instead of)
+! perfect	abere + participle, which agrees with the object: BookProof abet salvatu illu libru; abes mutatas illas reglas. Never salvavit. Short state labels: the bare participle, Salvatu
+! passive	essere + participle: est salvatu = is saved (now), fuit salvatu = was saved, essere abet salvatu = will be saved. For a general rule se + active: illa carta se aperit. Never the endings -tur, -ntur
+! future	infinitive + abet, abent, abes: salvare abet = will save. Never salvabit
+! verbs	Third person: salvat salvant, debet debent, leget legunt, aperit aperiunt (-et, not -it, in the third conjugation). essere: est sunt fuit era erant siat siant. can = potet potent potes, potere; want = volet voles; must = debet; need = abet opus de. No deponents: usare, sequire
+! negation	non before the verb; no + noun = nullu, nulla; nothing = nulla re; never = numquam; no longer = non plus; not yet = non aduc; there is, there are = abet; there is no = Non abet: Non abet errores. Cannot be opened = non se potet aperire
+! clauses	that = que with the indicative, never accusative with infinitive: Proba que illa carta est clausa. Relative qui (subject), que (object). if si, when quando, while dum, before ante que + indicative, because per que, but magis, or aut, and et, how como, where ubi
+! word order	Subject, verb, object, as in early Romance. The adjective follows the noun: libru novu, pagina presente
+! comparison	plus + adjective: plus grande, plus altu; less = menus; too = nimis; very = multu
+! small words	all = totu tota totos totas; each, every = cata (does not change); any, some = alicunu alicuna alicunos; other = altru; both = ambos; only = solu; now = ora; again = de novo; already = ia; still = aduc; also = et; here = ic; then = postea; up susu; down iosu; left sinistra; right destra; large grande; small pittinnu; old, stale veclu
+! spelling h, ae, oe, y	h is never written: abere, ora, istoria, ic. ae, oe are e: Grecu, seclu, pena. y is i, ph f, th t, ch c: istilu, paragrafu, biblioteca, caractere
+! spelling endings	No final -m and no nominative -us, -um: libru, documentu, novu. -men is -me: nome, ligame
+! spelling s + consonant	At the beginning takes i-: istilu, ispatiu, iscribere, iscriptu, istatu, istructura. ex- before a consonant is es-: esportare, estra, esternu. x between vowels stays: exemplu, exitu
+! spelling groups	ns is s: mostrare, mesura, trasferire; only the prefixes in- and con- keep n (insertare, conservare). nct is nt: puntu, iuntu. Between consonant and l the u falls: titlu, capitlu, tabla, regla, articlu, vocablu, veclu. No j; v only as consonant, u as vowel
+! quotation marks	«…» without spaces inside. Colon, semicolon and question mark without a space before them. Ellipsis …
+! numbers	The noun in the plural before the number: Capitlos: {0}. Paginas: {0} de {1}
+! foreign words	EPUB, HTML, CSS, PDF, OCR do not change and follow the noun: libru EPUB, carta PDF, codice HTML. Gender masculine: illu EPUB
+! more verbs	load carricare; download discarricare; check probare; try tentare; keep conservare; leave laxare; use usare; click pulsare; press premere; drag tragere; type, write iscribere; go to vadere ad; create, make facere; compare comparare; convert convertere; enable activare; disable disactivare; fail fallire (abet fallitu); confirm confirmare; expand estendere; collapse plicare; resize mutare mesura; sort ordinare; split dividere; join adunare; highlight illuminare; change mutare; synchronize movere in pare; correct corrigere; select seligere (selectu); choose eligere (electu); hide ascondere (asconsu); print impremere (impressu); close cludere (clausu); show mostrare; find tropare (tropatu); contain continere; begin comintiare; end finire; need abere opus de
+! more nouns	name nome; type, kind genere; number numeru; order ordine; place, location locu; side latu; pane quadru; state istatu; details detalios; width largura; height altura; length longura; weight pesu; tool ferramentu; key clave; keyboard tabla de claves; clipboard memoria de copias; screen tela; pixel puntu de tela; device machina; computer computatore; program programma; server servitore; web, network rete; browser navigatore; edit (one change by the user) emendatione; severity gravitate; stage gradu; warning monitu; information informatione; letter lettera; sign segnu; spread paginas iuntas; navigation navigatione; structure istructura; script (writing) iscriptura; destination meta; job, task labore; permission permissu; suffix, ending fine; example exemplu; reference referentia; quotation, quote citatu
+! further nouns	proposed change mutatione proposita; scope ambitu; package sarcina; table of contents tabla de contentu; body corpu; ruler regla mesurata; formatting formatura; typography tipografia; book design (its look) aspectu de libru; palette tabla de colores; gallery mostra; usage usu; instance casu; inventory inventariu; audit examine; category categoria; module modulu; plan planu; step passu; root radice; namespace ispatiu de nomes; whitespace ispatios vacuos; pair pariu; dictionary article articlu; arrow sagitta; digit numeru; hyphen lineola; scanned PDF PDF de imagines; batch cumulu; script (code) programma; serif con gratias; sans-serif sine gratias; monospace largura equale; uppercase letteras grandes; lowercase letteras pittinnas; match case Grande ≠ pittinnu; ignore case Grande = pittinnu; whole word parabola integra; literal text testu exactu
+! further verbs	skip saltare; committed confirmatu; override vincere (vincet, victu); preview (verb) previdere; undo reverses it = Disfacere illu tollet / illu refacet; undo is available = Disfacere est paratu; double-click pulsare duas vices; pin fixare, unpin disfixare; float disligare, redock religare; indent retragere, outdent avantiare; wrap involvere, unwrap disvolvere; look up circare; validate validare; changed (past) fuit mutatu; stay remanere (remanet, remanent); is missing mancat; attach adligare; imported importatu

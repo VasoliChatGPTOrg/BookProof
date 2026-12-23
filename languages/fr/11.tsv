@@ -1,0 +1,300 @@
+3001	Le projet contient une entrée d’archive en double : {0}
+3002	Le projet contient un chemin d’archive non canonique : {0}
+3003	Le projet dépasse la taille décompressée autorisée.
+3004	Le manifeste du projet contient un champ en double : {0}
+3005	Le manifeste du projet est incompatible ou mal formé à l’emplacement {0}. Le projet n’a été ni ouvert ni modifié.
+3006	La correspondance des pages du projet contient une ancre de calibrage nulle. Le projet n’a été ni ouvert ni modifié.
+3007	L’état d’examen du projet est manquant ou non valide (Options, Profile, Mapping ou Reviewed). Le projet n’a été ni ouvert ni modifié.
+3008	Le profil de validation du projet n’est pas valide : {0} Le projet n’a été ni ouvert ni modifié.
+3009	La version du projet est manquante ou non valide. BookProof prend en charge les versions 1 et 2.
+3010	La version de projet {0} n’est pas prise en charge. Ce BookProof prend en charge les versions 1 et 2. Ouvrez le projet avec une version compatible de BookProof ; le fichier et l’espace de travail actuel restent inchangés.
+3011	La source a changé après l’aperçu. Ouvrez un nouvel aperçu avant d’appliquer les modifications.
+3012	L’Original est en lecture seule.
+3013	Le manifeste du projet doit être un objet JSON.
+3014	La Révision a changé pendant l’application des brouillons ; réessayez avec le livre actuel.
+3015	La Révision doit être un EPUB.
+3016	La session a changé pendant la restauration de l’historique. Votre travail actuel est conservé.
+3017	Paramètres d’ancrage des panneaux non pris en charge ; des valeurs par défaut sûres ont été restaurées. Enregistrez une copie de compatibilité.
+3018	Disposition enregistrée de l’espace de travail non prise en charge ; des valeurs par défaut sûres ont été restaurées pour cette disposition.
+3019	Version des paramètres de l’espace de travail non prise en charge ; les vues par défaut ont été restaurées.
+3020	Impossible de restaurer entièrement les paramètres de l’espace de travail. Enregistrez une copie de compatibilité sous un autre nom de fichier ; le projet d’origine doit rester inchangé.
+3021	Activer la correction automatique des mots saisis
+3022	Corriger aussi avant la ponctuation saisie
+3023	Saisissez une règle par ligne : langue, mot source et remplacement, séparés par des tabulations.
+3024	Ces paramètres s’appliquent à ce projet et à sa propre liste de remplacements.
+3025	Conserver la casse du mot correspondant
+3026	Diagnostics OCR intégrés
+3027	Aucun service de grammaire disponible pour {0}.
+3028	Examinez chaque suggestion dans son contexte avant de modifier des noms ou des termes inhabituels.
+3029	Aucun mot mêlant plusieurs écritures.
+3030	Aucune erreur OCR possible dans cette portée.
+3031	Aucun élément ignoré, enregistré ou temporaire, pour la vérification.
+3032	{0} · {1} · {2} · {3}
+3033	Examinez ces erreurs OCR possibles dans leur contexte source.
+3034	Activez le service OCR dans les options de vérification pour lancer les contrôles OCR.
+3035	Coupure de ligne OCR possible
+3036	Sosie possible d’une autre écriture
+3037	Texte en double possible
+3038	Contrôles inclus dans une vérification
+3039	Portée de vérification par défaut
+3040	Ce dictionnaire contient déjà ce terme pour la langue sélectionnée.
+3041	Entrées à exporter : {0}.
+3042	Ce dictionnaire n’a aucune entrée à exporter.
+3043	Doublons dans le fichier : {0}. Entrées existantes : {1}. Nouvelles entrées : {2}.
+3044	Langue {0} · {1} · entrées : {2}
+3045	Nouvelle entrée
+3046	Supprimer l’entrée
+3047	Portée du dictionnaire
+3048	Terme
+3049	Enregistrer l’entrée
+3050	Sélectionnez un élément ignoré pour retrouver sa source ou le supprimer.
+3051	{0} · Entrées du projet : {1} · Entrées personnelles : {2}
+3052	Sélectionnez les balises de langue à inclure dans la vérification automatique de ce projet.
+3053	Ligatures de présentation
+3054	Service OCR
+3055	L’orthographe et la grammaire sont ignorées lorsque leurs services sont indisponibles.
+3056	Les dictionnaires des services sont en lecture seule.
+3057	Désactivé
+3058	{0} · {1}\n{2} → {3}
+3059	Toutes les langues
+3060	Choisissez les règles de diagnostic à exécuter pour toutes les langues ou pour une langue précise dans ce projet.
+3061	Diagnostics possibles : {0}.
+3062	Vérification de la portée sélectionnée
+3063	Ces préférences sont enregistrées avec le projet.
+3064	Supprimer tous les éléments ignorés
+3065	Supprimer l’élément ignoré sélectionné
+3066	Passages répétés possibles ({0})
+3067	Écarter le constat
+3068	{0} · Première position {1} · Position répétée {2}
+3069	Aller à la première occurrence
+3070	Aller au passage répété
+3071	Aucun autre doublon constaté
+3072	Options de correction automatique
+3073	Listes de remplacements automatiques
+3074	Vérifier
+3075	Nettoyer les ligatures dans la portée
+3076	Grammaire
+3077	Gérer les dictionnaires
+3078	Gérer les éléments ignorés
+3079	Gérer les langues
+3080	Alphabets mêlés
+3081	Contrôles OCR
+3082	Erreurs OCR
+3083	Dictionnaire personnel
+3084	Dictionnaire du projet
+3085	Options de vérification
+3086	Règles de vérification
+3087	Texte répété
+3088	Remplacer tous les constats identiques
+3089	Orthographe
+3090	{0} · Écritures {1} · Suggestion {2} · Position source {3}
+3091	Aucun remplacement sûr
+3092	Aucun dictionnaire orthographique pour {0}. Placez un fichier .bookproofdict pour cette langue dans {1}.
+3093	Dictionnaires
+3094	Typographie
+3095	Filtrer les constats
+3096	Affiche seulement les constats dont le texte, l’indice, le fichier ou la suggestion contient ce texte ; précédent et suivant parcourent la liste filtrée.
+3097	Ce constat n’a pas de remplacement automatique.
+3098	{0} ({1})
+3099	{0} · caractère {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Langue {2}\n{3}\nSuggestion : {4}
+3103	ligne {0}, colonne {1}
+3104	{0} · vérification d’un seul livre d’après les dictionnaires et les règles ; aucun livre de référence n’est nécessaire.
+3105	Lancez Vérifier pour afficher les problèmes de vérification de la Révision actuelle.
+3106	Accepté
+3107	Ignoré
+3108	Suggestions
+3109	Choisissez le remplacement à appliquer au constat sélectionné et aux constats identiques.
+3110	Aucune suggestion de vérification sélectionnée
+3111	Panneau des problèmes de vérification
+3112	Non résolus
+3113	Le dictionnaire personnel a changé. Rouvrez-le avant d’enregistrer des modifications.
+3114	Problèmes
+3115	Remplacements de vérification appliqués : {0}.
+3116	Accepter toutes les suggestions de la liste
+3117	Remplacer par la suggestion
+3118	Contexte source
+3119	Texte sélectionné
+3120	La liste de remplacements importée doit être en UTF-8.
+3121	Supprimer tous les éléments ignorés de la liste ?
+3122	Supprimer cet élément ignoré ? {0}
+3123	Aucun emplacement source actuel n’a été trouvé pour cet élément ignoré.
+3124	Dictionnaire exporté vers {0}.
+3125	Entrées de dictionnaire importées : {0}.
+3126	Terme ajouté au dictionnaire.
+3127	Les constats rétablis peuvent réapparaître à la prochaine vérification.
+3128	{0} · {1} · {2} · {3}
+3129	Session · {0} · {1} à {2}
+3130	Corriger un mot saisi
+3131	Choisissez une destination se terminant par .bookproofdict.
+3132	Accord du sujet et du verbe dans « {0} ». Verbe suggéré : « {1} ».
+3133	Choisissez un fichier de dictionnaire BookProof pris en charge.
+3134	Choisissez pour le dictionnaire une destination différente du projet et de ses fichiers d’entrée.
+3135	Le fichier de dictionnaire est vide ou dépasse la taille autorisée.
+3136	{0} → {1}
+3137	Sélectionnez un seul terme dans une seule langue.
+3138	« {0} » est absent du dictionnaire orthographique installé.
+3139	Espace double
+3140	{0} : « {1} » → « {2} »
+3141	Espace insécable manquante avant la ponctuation
+3142	Espace avant la ponctuation
+3143	Aucun constat de vérification ne correspond à ce filtre.
+3144	Cette occurrence est ignorée pour cette session.
+3145	Ignorer les constats identiques pour « {0} » en {1} dans {2} ?
+3146	La règle d’exclusion a été enregistrée dans ce projet.
+3147	Vérification en direct de la source modifiée
+3148	Exclure cette plage des contrôles
+3149	Cette plage est exclue de la vérification dans ce projet.
+3150	Cette plage suit de nouveau la vérification héritée.
+3151	Rétablir la vérification héritée
+3152	Exclure la sélection de la vérification
+3153	La vérification en direct est suspendue, car le brouillon n’est pas valide.
+3154	En attente d’un texte valide de la Révision à vérifier.
+3155	Ce constat est déjà accepté ou ignoré.
+3156	L’Original et le PDF sont en lecture seule. Accédez au constat dans la Révision pour le corriger ou l’ignorer.
+3157	Ignorer tout
+3158	Ignorer une fois
+3159	Sélectionnez d’abord un constat de vérification.
+3160	Vérification en direct
+3161	Problème précédent
+3162	Problème suivant
+3163	Contrôles typographiques
+3164	Parcourir les problèmes de vérification
+3165	Sommaire
+3166	Couverture
+3167	Auteur
+3168	Brouillons
+3169	Identifiant
+3170	Révision
+3171	Titre
+3172	brouillons non valides : {0} ; corrigez-les ou abandonnez-les
+3173	présent dans le document de navigation
+3174	manquant
+3175	toutes les modifications sont appliquées
+3176	brouillons modifiés : {0} ; l’exportation les applique
+3177	les résultats décrivent la Révision appliquée, pas les brouillons modifiés : {0}
+3178	erreurs qui bloquent l’exportation : {0}
+3179	à jour, sans erreur ni avertissement
+3180	erreurs : {0} ; le profil autorise l’exportation
+3181	échec : {0}
+3182	pas encore exécuté
+3183	périmé ; relancez le contrôle
+3184	à jour, avertissements : {0}
+3185	Attention
+3186	Bloque l’exportation
+3187	Prêt
+3188	L’exportation est possible. Éléments à examiner : {0}.
+3189	L’exportation est bloquée. Éléments bloquants : {0}.
+3190	Contrôles de publication
+3191	État de la publication
+3192	Ce que contient la Révision et ce qu’il manque encore pour l’exporter. Les éléments bloquants empêchent l’exportation EPUB ; les autres méritent un coup d’œil avant la publication. Rien n’est modifié ici.
+3193	La publication est prête à être exportée.
+3194	{0} · {1} : {2}
+3195	Régler la sélection
+3196	Panneau de publication
+3197	{0} · {1} · chapitres : {2}. Affiché d’après la Révision appliquée ; brouillons en attente : {3}. {4}
+3198	État de la publication : {0}
+3199	Publication
+3200	Publication
+3201	Contrôle en amont
+3202	EPUBCheck
+3203	Impression / PDF
+3204	Exporter
+3205	Couleur
+3206	Bleu
+3207	Vert
+3208	Rose
+3209	Jaune
+3210	Texte annoté : « {0} »
+3211	Note
+3212	Nom du signet
+3213	Quitter l’écran épuré
+3214	Outils de lecture
+3215	Aller à la page source
+3216	Saisissez une couleur au format #RRGGBB et une largeur de {0} à {1}.
+3217	Impossible d’enregistrer la couleur et la largeur.
+3218	Encre ambre
+3219	Encre bleue
+3220	Couleur au format #RRGGBB
+3221	Encre verte
+3222	Encre rouge
+3223	Outil
+3224	Encre ({0})
+3225	Marqueur
+3226	image
+3227	Encre sur « {0} » ouverte.
+3228	Stylo
+3229	Crayon
+3230	Encre sur « {0} » supprimée ; utilisez Annuler pour la rétablir.
+3231	Texte sous l’encre
+3232	Paramètres du stylo et du marqueur
+3233	Épaisseur du trait
+3234	Renommer le signet
+3235	Le signet garde sa place dans {0}. Un nom vide revient au texte marqué.
+3236	Ajouter une note
+3237	Encre
+3238	Libellé de page
+3239	Pages source
+3240	Le livre n’a pas de liste des pages ; les pages viennent de ses repères de page.
+3241	Les pages viennent de la liste des pages du livre.
+3242	Entrées de la liste des pages qui ne mènent nulle part et ne sont pas affichées : {0}.
+3243	Filtrer les signets
+3244	Signets
+3245	« {0} » annoté ; le livre est inchangé.
+3246	Le texte annoté apparaît plusieurs fois ; l’occurrence la plus proche est sélectionnée.
+3247	Annotation sur « {0} » mise à jour.
+3248	Rechercher dans les annotations
+3249	Annotation sur « {0} » ouverte.
+3250	Annotation sur « {0} » supprimée.
+3251	Le texte annoté « {0} » n’est plus dans {1}.
+3252	Signet ajouté : {0}
+3253	plusieurs correspondances
+3254	Plusieurs endroits de {1} correspondent à « {0} » ; le plus proche est sélectionné et le signet est inchangé.
+3255	{0}, de {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	texte manquant
+3259	déplacé
+3260	Signet supprimé : {0}
+3261	Signet renommé : {0}
+3262	Le texte marqué par « {0} » n’est plus dans {1}.
+3263	{0} %
+3264	Progression de la lecture : {0} % du livre · {1}
+3265	Progression de la lecture : ouvrez un document de l’ordre de lecture
+3266	Ajouter un signet
+3267	Annotations
+3268	Modifier l’annotation
+3269	Aller à l’annotation
+3270	Aller au signet
+3271	Supprimer l’annotation
+3272	Supprimer le signet
+3273	Afficher les annotations
+3274	L’espace de travail est de nouveau affiché.
+3275	Écran épuré : placez le pointeur au bord supérieur pour afficher le ruban ; Échap rétablit l’espace de travail.
+3276	Notes dans les deux marges
+3277	Notes dans la marge gauche
+3278	Aucune marge de notes
+3279	Notes dans la marge droite
+3280	Marges de notes
+3281	Largeur de la marge de notes
+3282	Colonnes
+3283	Colonnes automatiques
+3284	Colonnes : {0}
+3285	Une colonne
+3286	Changer de colonne aux pages source
+3287	Choisissez d’abord plusieurs colonnes ou les colonnes automatiques.
+3288	Reculer dans le sommaire
+3289	Avancer dans le sommaire
+3290	Effacer des traits d’encre
+3291	Dessiner au marqueur
+3292	Dessiner au stylo
+3293	Dessiner au crayon
+3294	Page source suivante
+3295	Page source précédente
+3296	Début du livre
+3297	Fin du livre
+3298	Chapitre suivant
+3299	Titre suivant
+3300	Écran suivant

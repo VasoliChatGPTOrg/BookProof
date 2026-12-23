@@ -1,0 +1,300 @@
+1201	Validigo-trovaji
+1202	Nevalidigita kladi exkluzita del raporto
+1203	Nula validigo-trovaji.
+1204	Validigita ye {0:u} · Kontrolita projeto-versiono {1} · Exportacita de versiono {2}
+1205	La aplikita validigo-rezulti esas obsoleta.
+1206	Erori: {0} · Averti: {1}
+1207	Validigo-raporto di BookProof
+1208	Validigar EPUB
+1209	Redaktar validigo-profilo…
+1210	Apertar la antea listigita validigo-problemo
+1211	Apertar la sequanta listigita validigo-problemo
+1212	Nula validigo-problemi esas listigita. Exekutez Validigo od elektez altra graveso o kategorio.
+1213	Nula acesebleso-trovaji esas listigita. Exekutez la acesebleso-kontrolo o chanjez la filtrili.
+1214	Listigar validigo-problemi di omna gravesi
+1215	Listigar nur validigo-erori
+1216	Listigar nur validigo-averti
+1217	Listigar nur validigo-sugesti
+1218	Exekutar EPUBCheck
+1219	EPUBCheck ne esas inkluzita en ca versiono. La interna kontroli di BookProof ne esas EPUBCheck e nulatempe raportas lua rezulto; exekutez EPUBCheck aparte ante publikigar.
+1220	Nuligar la exekutata validigo
+1221	Nula validigo exekutesas.
+1222	Aplikar kopiita interna formatizo
+1223	Grasa
+1224	Libro-temi
+1225	Efacar direta interna formatizo
+1226	Kopiar interna formatizo
+1227	Unesme kopiez interna formatizo de texto-kursoro o selekto.
+1228	Krear nomizita stilo
+1229	Efacar stilo
+1230	Insertar neruptebla spaco
+1231	Insertar libervola mola streketo
+1232	Kursiva
+1233	Modifikar nomizita stilo
+1234	Neruptebla spaco insertita en la klado.
+1235	Optimigar stili
+1236	Mayuskuli/minuskuli
+1237	Streko
+1238	Streko-varianti…
+1239	minuskuli
+1240	Pari di citosigni…
+1241	Quale en frazo
+1242	Speciala signo
+1243	Basigita
+1244	Altigita
+1245	MAYUSKULI
+1246	Unesme selektez redaktebla paragrafo dil revizuro.
+1247	Unesme selektez texto por formatizar.
+1248	Libervola mola streketo insertita en la klado.
+1249	Trastrekizar
+1250	Tipografiala korektigi
+1251	Sublineizar
+1252	Aktualigar stilo del selekto
+1253	Aplikar stilo: {0}
+1254	Aplikar optimigo
+1255	Aplikar proprajo: {0}
+1256	Aplikar al selektita paragrafi
+1257	Aplikar examenita korektigi
+1258	Ligar ajustita vorti al sequanta vorto per neruptebla spaco
+1259	Vakua feldi heredas del libro. Existanta interna deklari e reguli !important povas dominacar nomizita stilo.
+1260	Desegno-nomo
+1261	Burgonia
+1262	Klasika inko
+1263	Foresto
+1264	Unkolora
+1265	Oceano
+1266	Kontoro
+1267	Greso
+1268	Ardezo
+1269	La libro o lua kladi chanjesis dum ke la stilo-dialogo esis apertita. Riapertez la dialogo por examenar la nuna stili.
+1270	Explorar temi…
+1271	Chanjar…
+1272	{0}   {1} ({2})
+1273	La tiparo aplikesis al selektita texto en la revizuro.
+1274	La tiparo ne povis aplikesar: {0}
+1275	Signo insertita
+1276	Signo-stili
+1277	Elektar koloro: {0}
+1278	Elektar tiparo-familio
+1279	Faldar galerio
+1280	Nigra
+1281	Obskure blua
+1282	Obskure verda
+1283	Obskure reda
+1284	Griza
+1285	Kopiita interna formatizo aplikita al selektita texto dil klado.
+1286	Krear stilo
+1287	Krear libro-desegno
+1288	Krear stilo del selekto
+1289	Longa streko
+1290	Mezlonga streko
+1291	Cifro-streko
+1292	Horizontala bastono
+1293	Streketo
+1294	Streketo-minuso
+1295	Minus-signo
+1296	Neruptebla streketo
+1297	Mola streketo
+1298	Dekoro
+1299	Diminutar {0}
+1300	Efacar {0}
+1301	Direta formatizo aplikita al selektita paragrafi.
+1302	Selektita paragrafi: {0}. Nur markizita proprajo chanjas. Nemarkizita proprajo e komuna nomizita stili retenas sua existanta valori. Enskribez CSS-longesi kun unaji ube to bezonesas.
+1303	La selekto di paragrafi o lua fonto chanjesis dum ke la dialogo esis apertita. Riapertez la paragrafo-formatizo por la nuna selekto.
+1304	Duopligar {0}…
+1305	Longa streko (—)
+1306	Mezlonga streko (–)
+1307	Angla kurva citosigni
+1308	Existanta stili retenas sua semantikala balizo. Kreez nova stilo por elektar altra balizo.
+1309	Tiparo-familio
+1310	Grandeso (em, pt, px, %)
+1311	Pozez la indikilo por previdar · Klikez por aplikar
+1312	Angulala citosigni
+1313	Rubriko
+1314	Kolormarko
+1315	Blua
+1316	Verda
+1317	Sen kolormarko
+1318	Rozea
+1319	Flava
+1320	{0}\n\nID: {1}\nKlaso: {2}
+1321	Augmentar {0}
+1322	Direta interna formatizo efacita en la aktiva klado.
+1323	Interna formatizo kopiita. Selektez la skopo-texto ed elektez Aplikar kopiita interna formatizo.
+1324	Interna formatizo aktualigita en la komuna klado. Desfacar esas disponebla; aplikez por fixigar.
+1325	 · elemento {0}
+1326	Enskribez Unicode-kodopunto quan XHTML povas konservar.
+1327	[nevidebla]
+1328	Juntar probabla OCR-lineo-rupti
+1329	Retenar existanta balizo
+1330	Sinistra indento
+1331	La lineo-interspaco dil selektita paragrafi chanjesis · Desfacar restauras ol
+1332	Duopla
+1333	Simpla
+1334	Citosigni basa/alta
+1335	Administrar stili
+1336	Mixita
+1337	{0} — mixita: {1}
+1338	Modifikar {0}…
+1339	Modifikar stilo
+1340	La neuzata nomizita stilo efacesis. Desfacar esas disponebla.
+1341	{0} aktualigesis del selekto. Nedependanta lokala formatizo retenesas. Desfacar esas disponebla.
+1342	 · nula nomizita klaso
+1343	Nula paragrafo selektita.
+1344	La libro havas nula neuzata uzero-stili.
+1345	Vorti ligenda, separita per komi
+1346	NFC · Kompozar signi
+1347	NFD · Deskompozar signi
+1348	Normaligar deskompozita diakritika signi (NFC)
+1349	Inkluzar neruptebla spaci
+1350	Retenar neruptebla spaci
+1351	Neobligata segunlitera substituci, un en singla lineo: olda => nova. La reguli exekutesas segun ordino e distingas mayuskuli exakte. Normaligo di diakritika signi nulatempe konjektas mankanta acenti.
+1352	Segunlitera OCR-substituci
+1353	Pose
+1354	Optimigo di stili aplikita. Arkivi: {0}. Desfacar esas disponebla.
+1355	Antee
+1356	Prudenta netigo
+1357	Kunigar genitita formatizo
+1358	Tota EPUB
+1359	Previdez la netigo di genitita stili en la elektita domeno. Stili dil autoro, semantiko e texto retenesas. Necerta kazi omisesas. La modo di rifacado propozas nomizita stili e sempre demandas aprobo.
+1360	Optimigo-modo
+1361	Preparas la prevido dil stilo-optimigo…
+1362	Examenez la exakta propozita chanji dil fonto. Nuligar lasas la revizuro sen chanjo. Aplikar fixigas omno kom un pazo; Desfacar restauras la antea revizuro.
+1363	Sugesti por rifacar
+1364	Selektez repetita paragrafo-modelo ed aprobez lua nova stilo-nomo. La prevido montras lua komuna CSS ed exakta XHTML-chanji. Importacita CSS restas netushita. Aplikar kreas un desfacebla transakto.
+1365	Domeno
+1366	Nomo por la aprobita stilo
+1367	Proprajo forigita: {0} · Span forigita: {1} · Span unionita: {2} · Neuzata reguli forigita: {3} · Kunigita modeli: {4} · Omisita: {5}
+1368	La selektita paragrafi nun komencas nova pagino en paginizanta lektili; Desfacar forigas la rupto.
+1369	La selektita paragrafi alineesis per riuzebla CSS-klaso · Desfacar restauras oli
+1370	La paragrafo-chanjo ne povis aplikesar: {0}
+1371	Paragrafo-stilo aplikita · riuzebla CSS · Desfacar disponebla
+1372	Paragrafo-stili
+1373	Paragrafo-balizo
+1374	La balizo dil selektita paragrafi chanjesis · Desfacar restauras ol
+1375	Preparas la prevido dil korektigi…
+1376	Previdar korektigi
+1377	Heredita de {0}: {1}
+1378	Fixigita an ca elemento ipsa (atributo style): {0}. Ol dominacas la stili dil elemento.
+1379	Fixigita da {0} en {1}, lineo {2}: {3}
+1380	{0} … {1}   {2}
+1381	Citosigni insertita.
+1382	Citosigno-uzado
+1383	Angla duopla
+1384	Angla simpla
+1385	Angulala citosigni
+1386	Basa-alta (Centro-Europana)
+1387	Basa-alta (Serbiana, Germana)
+1388	Inversa angulala citosigni
+1389	Simpla angulala citosigni
+1390	Rekta duopla
+1391	Rekta simpla
+1392	Uzar la uzado dil linguo
+1393	Forigar libervola streketi
+1394	Forigar libervola mola streketi
+1395	Forigar
+1396	Rinomizar desegno
+1397	La desegno retenas sua identeso, stili ed aplikita stando; la kolor-paletro dil libro ne chanjesas.
+1398	Rinomizar desegno “{0}”
+1399	Rinomizar {0}
+1400	Rinomizar
+1401	La nova nomo chanjas nur quale BookProof montras la stilo. Lua selektilo {0} ed omna refero ad ol en la libro restas sen chanjo.
+1402	Remplasar rekta citosigni
+1403	Libro-desegno
+1404	Libro-desegni
+1405	Krear stilo del selekto
+1406	Normala
+1407	Exportacar stilo-biblioteko
+1408	Importacar stilo-biblioteko
+1409	Unionar simila stili
+1410	Plusa stili
+1411	Plusa libro-desegni
+1412	Reda
+1413	Forigar neuzata stili
+1414	Remplasar stilo
+1415	Dextra indento
+1416	Konservar nuna desegno kom temo…
+1417	Konservar stilo
+1418	Konservita stilo: {0} · {1} · riuzebla CSS
+1419	Selektez paragrafo en Aspekto o pozez la kursoro di Kodo en un.
+1420	Unesme selektez paragrafo en la aktiva fonto.
+1421	{0} · paragrafo {1}{2}{3}
+1422	{0} · selektita paragrafi: {1}
+1423	Selektita texto
+1424	[mola streketo]
+1425	Spaco pose
+1426	Spaco avane
+1427	La stilo {0} kreesis kun la selektilo {1}; aplikez ol del galerio.
+1428	Proprajo deklarita da ca stilo: {0}. Heredita del libro: {1}.
+1429	La nova stilo {0} komencas de {1}. Markizez la lokala proprajo quin ol devas definar; la selektita paragrafi e la altra stili restas sen chanjo.
+1430	{0}, varianto
+1431	Importacar
+1432	Adjuntar
+1433	{0} — kolizionas kun {1}
+1434	Adjuntar kom kopio
+1435	Singla defino validigesas ante ke irgo chanjesas. Kolizionanta defini komence propozesas kom kopii kun nova klaso, do existanta stili restas; Remplasar retenas la existanta klaso e lua referi. La importaco esas un pazo di Desfacar.
+1436	Remplasar la existanta defino
+1437	Omisar
+1438	Uzi di {0}
+1439	Klasi
+1440	Efekto ye l’unesma uzo
+1441	La libro havas nula klasi.
+1442	Trovar uzi…
+1443	Irar al unesma uzo
+1444	Omna klaso dil libro: de ube ol venas, la reguli qui nomas ol, quante ofte ol uzesas e quon ol facas ye sua unesma uzo.
+1445	Modifikar defino…
+1446	Nula stilfolio dil libro definas ca klaso.
+1447	La stilo-katalogo havas nula stilo por ca klaso, do ol redaktesas en sua stilfolio.
+1448	Nula elemento portas ca klaso, do ol havas nula efekto por montrar.
+1449	Apertar regulo
+1450	{0} apertesis del klaso-inventario.
+1451	{0} havas eroro o chanjesis depos ke la klasi lektesis, do nulo apertesis.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Lektas la klasi dil libro…
+1454	{0} · uzi: {1} · dokumenti: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · en {3}
+1457	Reguli qui nomas la klaso
+1458	Exportacar
+1459	Markizita defini skribesas kun sua selektili, unaji e CSS-valori aden versionizita biblioteko quan altra libri povas importacar. La libro ne chanjesas.
+1460	Exportacita stilo-defini: {0}; arkivo: {1}.
+1461	Unionar
+1462	Stili qui definas la sama balizo kun la sama proprajo esas markizita komence. Rubriki, citaji ed altra roli restas aparta, ecepte se vu markizas oli.
+1463	Stili unionenda ad ol
+1464	Referi qui movesos al restanta stilo: {0}; defini qui forigesos del katalogo: {1}.
+1465	Restanta stilo
+1466	Nomo
+1467	Ankore ne uzata en ca libro.
+1468	CSS dil libro
+1469	Inkluzita stilo
+1470	Direta formatizo
+1471	Nomizita stilo
+1472	Ne definita
+1473	{0} ¶
+1474	Stilo-prevido
+1475	La stilo rinomizesis a {0}; lua selektilo {1} ne chanjesis.
+1476	Remplasita referi: {0}; {1} → {2}. Desfacar restauras oli.
+1477	Remplasar
+1478	Nuna dokumento ({0})
+1479	Nur la klaso dil elektita stilo chanjas an singla trovita elemento. Altra klasi, interna stili e lokala chanji restas, e la remplaso esas un pazo di Desfacar.
+1480	Trovita elementi
+1481	Retenita: {0} · paragrafo {1} · <{2}> {3} (la remplasanta stilo bezonas altra balizo)
+1482	Remplasar stilo
+1483	Referi remplasota: {0}; retenota: {1}.
+1484	Per stilo
+1485	{0} (la nuna stilo uzas {1})
+1486	Aktualigez la komuna stilo {0} ({1}) segun la selektita paragrafi: {2}. Elementi qui uzas ol en la tota libro: {3}. Nur markizita lokala proprajo transferesas; mixita feldi postulas explicita valoro. Nedependanta lokala chanji restas. Nuligar lasas la libro sen chanjo.
+1487	La libro chanjesis dum ke la stilo-uzado esis apertita; riapertez Stilo-uzado.
+1488	Paragrafi qui uzas {0}: {1}
+1489	Kontas omna elemento dil aplikita libro qua portas la klaso di singla stilo, inkluzite interna uzi ed elementi kun plura klasi. Paragrafo sen stilo-klaso uzas la normala stilo di sua balizo.
+1490	Ca stilo ne uzesas en la libro.
+1491	{0} — uzi: {1}
+1492	La stilo-uzo en {0}, paragrafo {1}, apertesis.
+1493	{0} · paragrafo {1} · <{2}> {3}
+1494	Elementi qui uzas ol en ca libro: {0}; konservar chanjas omna de oli.
+1495	Importacita stilo-defini: {0}; arkivo: {1}. Desfacar forigas oli.
+1496	Unionita stili: {0}; restanta stilo: {1}; movita referi: {2}. Desfacar restauras oli.
+1497	La judiko pri gusto\nNomizita stilo igas vua libro konsequanta.
+1498	{0} → {1} · {2}
+1499	Chanji efektigesas nur pos Previdar ed Aplikar. Elektez linguo por citosigni, vorto-ligo ed OCR-reguli; altra indikita lingui restas netushita. Texto sen linguo-indiko uzas la elektita linguo. La Angla, Serbiana, Germana e Franca havas normala citosigno-uzadi. Kodo, referi e markizuro esas protektita.
+1500	Linguo-kodo

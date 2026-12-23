@@ -1,0 +1,300 @@
+2401	Conservar con el siguiente
+2402	Alto de línea de impresión
+2403	Guías de márgenes
+2404	Márgenes
+2405	Marcar enlaces del PDF
+2406	Ajustes locales de metadatos
+2407	Página de metadatos
+2408	Página impresa siguiente
+2409	Normalizar texto del libro
+2410	Orientación
+2411	Reglas de saltos de página
+2412	Numeración de páginas
+2413	Desplazamientos de página
+2414	Intervalo de páginas
+2415	Configuración de página avanzada
+2416	Tamaño del papel
+2417	Configuración de párrafo de impresión
+2418	Formato de PDF
+2419	Opciones de PDF
+2420	Comprobación previa
+2421	Página impresa anterior
+2422	Calibración de la impresora
+2423	Perfil de impresión
+2424	Duplicar perfil de impresión
+2425	Exportar perfil de impresión
+2426	Nuevo perfil de impresión
+2427	Guardar perfil de impresión
+2428	Normalización de la puntuación
+2429	Restablecer opciones de conversión
+2430	Plantillas de cabecera y pie de página
+2431	Saltos de capítulo y sección
+2432	Orientación de la hoja
+2433	Configuración de la hoja
+2434	Tamaño de la hoja
+2435	Conservar estilos de origen
+2436	Espacio posterior de impresión
+2437	Espacio anterior de impresión
+2438	Detección del contenido
+2439	Ubicación del contenido
+2440	Transliteración
+2441	Unir líneas
+2442	Páginas enfrentadas
+2443	Páginas lógicas
+2444	Varias páginas
+2445	Vista previa de hojas
+2446	Una página
+2447	Control de líneas viudas y huérfanas
+2448	Después: Revisión
+2449	Antes: {0}
+2450	Páginas que difieren: {0} de {1}
+2451	No está en esta impresión
+2452	ninguna página difiere
+2453	las páginas mostradas difieren
+2454	las páginas mostradas son iguales
+2455	{0}, difiere
+2456	Cubierta incrustada · {0}
+2457	Vista previa de la cubierta de reemplazo
+2458	{0} × {1} px, {2}
+2459	Añadir regla
+2460	Borde
+2461	Comparar cambios
+2462	Contenido
+2463	Cubierta
+2464	CSS
+2465	Quitar guiones
+2466	Capítulos
+2467	Encabezados
+2468	Sangría
+2469	Fuente
+2470	Opciones de fuente
+2471	Tamaño
+2472	Pie de página
+2473	Cabecera
+2474	Heurísticas
+2475	Activar
+2476	HTML
+2477	División de palabras
+2478	Inspector
+2479	Con el siguiente
+2480	Alto de línea
+2481	Metadatos
+2482	Saltos
+2483	Desplazamientos
+2484	Tamaño
+2485	Puntuación
+2486	Plantillas
+2487	Secciones
+2488	Orientación
+2489	Estilos de origen
+2490	Texto
+2491	Detección
+2492	Ubicación
+2493	Transliterar
+2494	Unir líneas
+2495	Libro · compacto
+2496	Libro · amplio
+2497	Sin bordes
+2498	Inferior
+2499	Novenos clásicos
+2500	Personalizado
+2501	Márgenes personalizados…
+2502	Los márgenes personalizados pueden medir como máximo {0:0.###} {1}. Elija otro preajuste para editar sus bordes.
+2503	Superior {0:0.###} · derecho {1:0.###} · inferior {2:0.###} · izquierdo {3:0.###} {4}
+2504	{0:0.###} {1} en cada lado
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Superior {0}/{4} · exterior {1}/{4} · inferior {2}/{4} · interior {3}/{4} de la página
+2507	Superior {0:0.###} · exterior {1:0.###} · inferior {2:0.###} · interior {3:0.###} {4}
+2508	Interior
+2509	Izquierdo
+2510	{0} · {1}
+2511	{0} mm
+2512	Reflejar en páginas enfrentadas
+2513	Libro reflejado
+2514	Moderado
+2515	Estrecho
+2516	Normal
+2517	Superior / derecho o exterior / inferior / izquierdo o interior. Son convenciones con nombre, no normas de papel: las seis primeras son las de la galería de márgenes de Word.
+2518	Office 2003
+2519	Exterior
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} de la página
+2521	Preajustes de márgenes
+2522	Derecho
+2523	Tesis · encuadernada
+2524	Superior
+2525	Ancho
+2526	Reflejado
+2527	Exportado a {1}: páginas {0}.
+2528	Exportado a {1}: hojas {0}.
+2529	No se escribió el PDF: {0}
+2530	Bloquea la salida: {0}
+2531	Bloques del libro cambiados para la impresión: {0} (texto {1}, estructura {2}, estilo {3}).
+2532	Nada impide esta impresión.
+2533	Hallazgos de la comprobación previa
+2534	Lo que contiene la impresión de esta Revisión con el perfil actual y lo que no se pudo imprimir como indican el libro y el perfil. No se cambia nada.
+2535	Incluir el texto del libro en los diagnósticos
+2536	Nota: {0}
+2537	Exportar PDF escribe las páginas del libro.
+2538	Exportar PDF escribe las caras de las hojas impuestas.
+2539	Páginas escritas: {0} ({1} de {2}).
+2540	Guardar diagnósticos…
+2541	Guardar informe…
+2542	Hojas escritas: {0} ({1} de {2}).
+2543	Perfil {0}: páginas: {1}, hojas: {2} (caras de hoja: {3}).
+2544	Comprobación previa de la impresión
+2545	Advertencia: {0}
+2546	El tamaño real supone que la pantalla comunica correctamente su densidad.
+2547	dorso
+2548	La disposición tiene hallazgos: {0}.
+2549	Las hojas plegadas necesitan ambas caras, pero el perfil imprime solo una.
+2550	anverso
+2551	La impresión no tiene páginas.
+2552	Los márgenes de la impresora no dejan área imprimible en la hoja.
+2553	Los márgenes y los desplazamientos de la impresora y las marcas de corte no dejan sitio para las páginas en esta hoja. Elija una hoja mayor o márgenes menores.
+2554	Los márgenes no dejan espacio para el texto.
+2555	Los desplazamientos de la impresora llevan las páginas y su sangrado al margen de impresora de la hoja: con ellos las páginas necesitan {0} × {1} mm, pero el área imprimible mide {2} × {3} mm. Reduzca los desplazamientos o los márgenes de la impresora, o ajuste las páginas a la hoja; a tamaño real no se escala nada.
+2556	Página {0} de {1}
+2557	Una página con su sangrado sobresale del área imprimible de la hoja.
+2558	Estas páginas no caben en la hoja a su propio tamaño: las páginas de una cara necesitan {0} × {1} mm con su sangrado, pero el área imprimible de la hoja mide {2} × {3} mm. Elija una hoja mayor, menos páginas por cara, márgenes de impresora menores o menos sangrado, o ajuste las páginas a la hoja; a tamaño real no se escala nada.
+2559	Preparando la vista previa de impresión…
+2560	{0} %
+2561	No se pueden mostrar las caras de las hojas: las páginas de una cara necesitan {0} × {1} mm con su sangrado, pero la hoja imprime {2} × {3} mm.
+2562	Hoja {0} de {1}, {2}
+2563	Un pliego de {0} páginas no se puede formar con hojas plegadas completas de cuatro páginas cada una. Elija un múltiplo de cuatro.
+2564	El texto entra en el borde que la impresora no puede imprimir, si las páginas se imprimen en papel de su mismo tamaño. Elija márgenes más anchos o una hoja mayor.
+2565	El desplazamiento de páginas pares e impares lleva el área de texto más allá del borde de la página.
+2566	Páginas de la impresión
+2567	Vista previa parcial · Preparando el libro completo…
+2568	{0}, no está en la salida
+2569	actualizando…
+2570	salida: páginas {0}
+2571	salida: hojas {0}
+2572	salida: esta página
+2573	salida: esta hoja
+2574	Perfil del libro
+2575	Importar metadatos de un archivo OPF…
+2576	Metadatos de impresión importados de {0}: {1}.
+2577	La impresión no puede usar el valor de: {0}.
+2578	Alineación
+2579	Completar el texto alternativo que falta con los metadatos de la imagen
+2580	Desplazamiento horizontal del dorso
+2581	Calibración del dorso en la impresora: imprima una hoja de prueba, mida cuánto se aparta el dorso del anverso y escriba la distancia opuesta. Los valores positivos desplazan hacia la derecha y hacia abajo, tal como se imprime el dorso.
+2582	Desplazamiento vertical del dorso
+2583	Borde de encuadernación
+2584	Insertar línea en blanco entre párrafos
+2585	Alto de la línea en blanco
+2586	Quitar párrafos vacíos sobrantes
+2587	Sangrado
+2588	Insertar saltos antes de (XPath)
+2589	Examinar…
+2590	Elegir un archivo para {0}
+2591	Separador de capítulos
+2592	Detectar capítulos (XPath)
+2593	Separación entre columnas
+2594	Columnas
+2595	En la impresión: una línea en blanco de {0} em entre párrafos
+2596	En la impresión: el alto de línea propio del libro, {0} × el tamaño de fuente
+2597	En la impresión: líneas separadas exactamente {0} pt
+2598	En la impresión: alto de línea {0} × el tamaño de fuente, elevado al mínimo
+2599	En la impresión: sin espacio entre párrafos
+2600	En la impresión: alto de línea {0} × el tamaño de fuente
+2601	Declaraciones abreviadas del libro que conservan su color, porque la impresión no las divide: {0}
+2602	Altos de línea del libro no comparados con el mínimo, porque no son relativos al tamaño de fuente: {0}
+2603	Altos de línea de las reglas y los estilos propios del libro elevados al mínimo: {0}; el libro los conserva
+2604	En la impresión: el espacio antes y después de cada párrafo
+2605	Atributos de estilo del libro que la impresión omite: {0}; el libro los conserva
+2606	No se usa en la impresión mientras {0} esté activado
+2607	Copias
+2608	Conservar proporciones de la cubierta
+2609	Encaja la imagen de reemplazo en el área de texto con sus proporciones; si está desactivado, la imagen llena el área. La página de cubierta propia del libro se imprime con el estilo que le da el libro.
+2610	Imagen de cubierta de reemplazo
+2611	Un archivo PNG, JPEG, GIF o WebP de este equipo que se usa solo en la impresión: el perfil conserva su ruta, y la imagen no se copia ni en el proyecto ni en el EPUB. Cubierta del libro, en el espacio de trabajo Publicación, cambia la cubierta propia del libro.
+2612	Cubierta
+2613	Desplazamiento por hoja
+2614	Marcas de corte y plegado
+2615	Marcar enlaces en la vista previa
+2616	Conservar etapas intermedias de la conversión
+2617	PDF sin comprimir
+2618	Reparar guiones de fin de línea del OCR
+2619	Une las palabras divididas con un guion al final de una línea.
+2620	Detectar encabezados sin formato
+2621	Usar márgenes @page del documento
+2622	Prevalecen los márgenes @page propios del libro; los del perfil quedan como reserva.
+2623	Doble cara
+2624	Incrustar todas las fuentes usadas
+2625	Incrustar familia de fuentes indicada
+2626	La incrustación depende de la licencia de la fuente.
+2627	Codificación de caracteres de origen
+2628	Se usa al importar un origen; el texto de un EPUB abierto nunca se vuelve a descodificar.
+2629	Reemplazar sangrías de entidades por CSS
+2630	Alto de línea exacto (0 = automático)
+2631	Expandir CSS abreviado en la salida intermedia
+2632	CSS adicional (solo impresión)
+2633	Se aplica solo a la salida impresa; las hojas de estilo del libro no cambian.
+2634	Quitar márgenes falsos repetidos
+2635	Familia genérica predeterminada
+2636	Filtrar colores
+2637	Filtrar elementos flotantes
+2638	Filtrar declaraciones de fuente
+2639	Filtrar márgenes
+2640	Filtrar relleno
+2641	Fuente del texto
+2642	Ligaduras de la fuente
+2643	Preajuste de pie de página
+2644	Distancia del pie de página
+2645	Plantilla de pie de página
+2646	Numeración de notas al pie
+2647	Notas al pie
+2648	Encabezado de las notas
+2649	Desplazamiento horizontal del anverso
+2650	Calibración de la impresora: desplaza el anverso de cada hoja, tal como se imprime, para compensar dónde lo coloca la impresora. Los valores positivos desplazan hacia la derecha y hacia abajo.
+2651	Desplazamiento vertical del anverso
+2652	Preliminares en números romanos
+2653	Páginas a lo ancho
+2654	Se usa en la imposición N por cara: cuántas páginas hay una junto a otra en cada cara de una hoja.
+2655	Páginas a lo alto
+2656	Se usa en la imposición N por cara: cuántas filas de páginas hay en cada cara de una hoja.
+2657	Margen de encuadernación
+2658	Posición de la encuadernación
+2659	Arriba añade el margen de encuadernación al margen superior de cada página, para un libro o bloc encuadernado por el borde superior.
+2660	Margen no imprimible de la impresora
+2661	Preajuste de cabecera
+2662	Distancia de la cabecera
+2663	Plantilla de cabecera
+2664	Activar procesamiento heurístico
+2665	División de palabras según el idioma
+2666	Imposición
+2667	Sangría de primera línea
+2668	Encabezado del índice alfabético
+2669	El encabezado de un índice alfabético impreso que no tiene sección propia en el libro y se coloca tras el último documento. Un índice situado en la sección del libro conserva el encabezado de esa sección. Si no se define, el encabezado es la palabra «índice» en el idioma de salida. Vacío no imprime ningún encabezado.
+2670	{0} del CSS del libro
+2671	predeterminado {0}
+2672	{0} del dispositivo de salida
+2673	Perfil del dispositivo de entrada
+2674	Cómo se interpretan las unidades del origen relativas al dispositivo.
+2675	Reconocer patrones de cursiva
+2676	Conservar ligaduras Unicode
+2677	Conservar encabezados con el párrafo siguiente
+2678	No dividir los párrafos
+2679	Interlineado
+2680	Linealizar tablas de maquetación
+2681	Las tablas de datos nunca se convierten en texto lineal sin una elección expresa.
+2682	Dividir palabras largas
+2683	Preajuste de márgenes
+2684	Los preajustes son convenciones, no normas de papel. Al editar un borde, los márgenes pasan a ser personalizados. El margen de encuadernación se añade al borde interior, o al superior cuando así lo indica su posición.
+2685	Autor (ajuste local)
+2686	Vacío hereda los metadatos del libro.
+2687	Autor para ordenar (ajuste local)
+2688	Vacío hereda los metadatos del libro.
+2689	Descripción (ajuste local)
+2690	Vacío hereda los metadatos del libro.
+2691	ISBN (ajuste local)
+2692	Vacío hereda los metadatos del libro.
+2693	Idioma (ajuste local)
+2694	Vacío hereda los metadatos del libro. Indica el idioma del PDF y de la portada generada; el texto del libro se maqueta y se divide en su propio idioma.
+2695	Insertar página de metadatos
+2696	Productor (ajuste local)
+2697	Vacío hereda los metadatos del libro.
+2698	Fecha de publicación (ajuste local)
+2699	Vacío hereda los metadatos del libro. Una fecha como 2026-05-01, 2026-05 o 2026, que el PDF indica como fecha de creación.
+2700	Editorial (ajuste local)

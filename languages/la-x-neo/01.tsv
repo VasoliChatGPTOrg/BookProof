@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Lineae mutatae praeterea non ostensae: {0}.
+5	In gradu adhibe
+6	Recepta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Rejecta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Mutatio {0} regulae “{1}” in {2}: {3}. {4}, valor efficax antea: {5}; postea: {6}.
+9	Mutatio {0} regulae “{1}” in {2}: {3}. {4}, valor efficax antea: {5}; postea: {6}. Declaratio folii stylorum nota “important” insignita novae declarationi praevalet.
+10	{0} ({1})
+11	Operationes stylorum
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Mutationes propositae: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quibus folium stylorum praevalet: {3}.
+15	Regulae eo ordine adhibentur, quo enumerantur. Unaquaeque attributum style eorum elementorum mutat, quae selector ejus in documentis Recensionis eligit; nullum folium stylorum redigitur, nihil arcessitur nec exequitur. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+16	Norma examinis nunc valens stylos in linea non admittit, itaque “Applica” recusabitur; prius eos in norma examinis permitte.
+17	attributum style
+18	non declaratur
+19	Recepta · {0}. {1} · {2} · {3}: {4} → {5}
+20	Recipi non potest · {0}. {1} · {2} · {3}: nexus in {5} ad “{4}” spectat
+21	Rejecta · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operatio
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector vel XPath
+25	Mutationes propositae: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quae nexum rumperent: {3}.
+26	Regulae eo ordine adhibentur, quo enumerantur. Unaquaeque elementa in corpore documentorum Recensionis seligit, sive selectore CSS sive expressione XPath a virgula obliqua incipiente (nominibus elementorum praefigitur h:), eaque aut alio nomine appellat, aut includit, aut involucro solvit, aut tollit, aut unum attributum mutat. Selectores documenta legunt qualia sunt, antequam ulla regula adhibeatur. Scripta exequenda, ministri eventuum, contenta inserta et remissiones externae recusantur, neque recipi potest mutatio quae nexum rumperet. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+27	(sublata)
+28	Locus destinatus
+29	Move elementa a selectore fontis electa ante, post vel in illud unum elementum, quod selector loci destinati in eodem documento eligit. Admittitur selector CSS vel expressio XPath a / vel ( incipiens. Experimentum nihil mutat; identificatores cum elementis suis moventur, ita ut nexus integri maneant.
+30	{0}: {1} moveri non potest: {2}
+31	{0}: {1} → {2}; identificatores qui moventur: {3}
+32	Lineae unde motus sumit et ubi inserit
+33	nulli
+34	Specimen posce, ut videas quid moveatur.
+35	Selector elementorum movendorum nihil in libro eligit.
+36	Positio
+37	Post locum destinatum
+38	Ante locum destinatum
+39	In initio loci destinati
+40	In fine loci destinati
+41	Motus propositi
+42	Elementa movenda: {0}; documenta: {1}.
+43	locus destinatus plus uno elemento continet
+44	locus destinatus intra elementum motum jacet
+45	locus destinatus in hoc documento non est
+46	locus destinatus haec elementa ibi non admittit
+47	Documentum motum recusat; nihil inscribi potest.
+48	Elementa movenda
+49	Recipe
+50	Recipe omnes
+51	Receptae: {0} ex {1}.
+52	Applica mutationes receptas
+53	Recepta · {0}. {1} · {2}: “{3}” → “{4}”
+54	Rejecta · {0}. {1} · {2}: “{3}” → “{4}”
+55	recepta
+56	rejecta
+57	Mutationes propositae
+58	Fons cum mutationibus receptis
+59	Fons antea
+60	Mutatio {0} regulae “{1}” in {2}: {3}.
+61	Mutatio {0} regulae “{1}” in {2}: {3}. Textum legit a mutationibus {4} scriptum; ideo cum illis tantum recipitur et ibi ostenditur, ubi textus earum primitivus jacet.
+62	Selige mutationem, ut fontem ejus priorem cum posteriore conferas.
+63	Fons ut scriptus est
+64	Experimentum
+65	{0} {1}
+66	Experimentum recusatum est: {0}
+67	Fac experimentum, ut mutationes a regulis faciendae enumerentur. Nihil mutatur, donec eas applices.
+68	Regulae in apographis Recensionis adhibentur…
+69	Sola “{0}” adhibita est; “Applica” solas ejus mutationes receptas inscribit.
+70	Experire regulam selectam
+71	Regulae post experimentum mutatae sunt. Itera experimentum, ut harum regularum mutationes enumerentur.
+72	Mutationes propositae: {0}. Loci congruentes: {1}. Documenta mutata: {2}. Loci vacui praeteriti: {3}.
+73	↵
+74	Rejice
+75	Rejice omnes
+76	Adde regulam
+77	Regula {0}
+78	Documenta quae regula legit
+79	Regula valet
+80	Congruentia
+81	Regulae
+82	Textus ad literam
+83	Distingue majusculas
+84	Move deorsum
+85	Move sursum
+86	Nomen
+87	Nullae adhuc regulae sunt. Adde regulam, ut incipias.
+88	Inveni
+89	Expressio regularis
+90	Tolle regulam
+91	Substitue
+92	{0}. {1}
+93	{0} · mutationes: {1}, loci congruentes: {2}
+94	{0} (non valet)
+95	{0} (adhiberi non potest)
+96	Ambitus
+97	Omnia documenta textus
+98	Documenta electa
+99	Voces integrae tantum
+100	Exporta regulas
+101	Regulae exportatae: {0}, in {1}.
+102	Regulae eo ordine, quo enumerantur, in textu documentorum Recensionis adhibentur, nunquam in tesseris ejus. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+103	Importa regulas
+104	Regulae importatae: {0}, ex {1}; itera experimentum.
+105	Regulae exportatae non sunt: {0}
+106	Regulae importatae non sunt: {0}
+107	⇥
+108	{0}. Testimonia: {1}
+109	{0} · {1}
+110	fides magna
+111	fides parva
+112	fides mediocris
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Emendationes textus OCR in omnibus documentis Recensionis proponit. Nulla regula valet, donec eam excitaveris, neque mutatio proponitur nisi testimoniis confirmata. Notae, nexus et signa vacua, quae aliquid significant, servantur. Specimen apographa Recensionis et schedarum validarum legit. Recognosce singulas propositiones cum testimoniis, deinde receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+119	Scriptura ASCII (cum jactura)
+120	Literas signis instructas per ASCII scribit, ut đ per dj et ß per ss. Omni mutatione aliquid perit, ideoque monitum additur; vox quae per ASCII scribi nequit, velut Cyrillica, relinquitur ut scripta est.
+121	{0} ⚠
+122	Ex Serbica Cyrillica in Latinam
+123	Textum auctoris in omnibus documentis Recensionis ad normam redigit, nunquam tesseras, attributa, commentarios, formulas aut inscriptiones interretiales. Specimen apographa Recensionis et schedarum validarum legit; recognosce singulas mutationes et receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+124	Normalisatio
+125	Ex Serbica Latina in Cyrillicam
+126	Regulas descriptas sine ulla dubitatione sequitur.
+127	Omnia signa citationis, puncta omissionis et lineolas per ASCII scribit, propter systemata quae nihil aliud admittunt.
+128	Interpunctio simplex
+129	Integras voces textus Serbici convertit. Textus alius linguae, voces peregrinae, numeri Romani, formulae et inscriptiones interretiales manent ut scripta sunt; ambigua lj, nj vel dž et quod numerus Romanus esse potest cum monito convertuntur.
+130	Signa citationis, apostrophos, lineolas et puncta omissionis ita scribit, ut lingua cujusque textus postulat: „…“ Serbice, “…” Anglice. Textus sine lingua linguam libri sequitur; signum sine pari relinquitur ut scriptum est.
+131	Interpunctio typographica
+132	Converte etiam textum cujus lingua non declaratur
+133	Mutatio {0} ({1}) in {2}: {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Relicta ut scripta sunt
+137	Specimen
+138	Specimen mutationum posce, ut enumerentur. Nihil mutatur, donec receptas applices.
+139	Apographa Recensionis leguntur…
+140	Optiones post specimen mutatae sunt. Specimen iterum posce, ut harum optionum mutationes enumerentur.
+141	Mutationes propositae: {0}. Documenta mutata: {1}. Loci relicti ut scripti sunt: {2}.
+142	Serva constituta
+143	nulla divisio
+144	divisio paginae ante
+145	incipit in pagina recta
+146	incipit in pagina versa
+147	 /
+148	Locus congruens {0}: {1} in {2}, linea {3}, columna {4}, elementum <{5}>, ancora #{6}. Fons ostenditur ut scriptus est; liber non mutatur.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Specimen constitutorum posce, ut videas quid iis congruat. Specimen nihil mutat.
+151	Constituta post specimen mutata sunt. Specimen iterum posce, ut videas quid iis congruat.
+152	Ostendit ubi in libro imprimendo initia capitum, divisiones paginarum, initium legendi, prima imago et membra conspectus in singulis documentis spinae Recensionis inveniantur. Specimen apographa Recensionis et schedarum validarum legit et omnes locos congruentes cum documento, linea, columna et elemento enumerat. Nihil in libro mutatur: “Serva constituta” haec in norma imprimendi uno actu servat, quem “Revoca” in Inspectore rescindit. Archetypum nunquam mutatur.
+153	Investigatio structurae
+154	Initium capitis ({0})
+155	Gradus conspectus {0}
+156	Regula divisionis ({0})
+157	Prima imago, ab impressione omissa: {0}
+158	Hic legendi initium
+159	linea supra, {0}
+160	Initia capitum: {0}. Divisiones paginarum: {1}. Membra conspectus per gradus: {2}. Documenta non lecta: {3}.
+161	Documenta non lecta
+162	Adde gradum CSS
+163	Adde gradum HTML
+164	Adde gradum movendi
+165	Adde gradum textus
+166	Gradus propositi uno actu applicati: {0}; documenta: {1}.
+167	Applica gradus electos
+168	{0} (mutatione rejecta nititur)
+169	{0} (nova)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Documenta quae propositum mutat
+173	Mutationes propositae
+174	Post priorem rejectionem non jam propositae: {0}
+175	Propositum iterum peractum est; mutationes inscriptae: {0}, rejectae: {1}, non jam propositae: {2}.
+176	Lineae mutatae documenti electi
+177	Experire propositum
+178	Experimentum cancellatum est; nihil mutatum est.
+179	Propositum applicari non potest: {0}
+180	Propositum mutatum est; fac experimentum, antequam applices.
+181	Gradus {0} ex {1}: {2}
+182	Experimentum incipit…
+183	Experimentum: gradus peracti: {0}, mutationes: {1}, documenta: {2}. Nihil adhuc applicatum est.
+184	Redige regulas
+185	Exporta propositum
+186	Importa propositum
+187	Motus
+188	Tolle gradum
+189	{0}. {1}: mutationes {2}, documenta {3}
+190	{0}. {1}: recusatus — {2}
+191	{0}. {1}: non peractus
+192	Experimentum per gradus
+193	Gradus {0} in omnibus documentis textus peragitur.
+194	Regulae gradus {0} servatae sunt; propositum iterum exequere.
+195	Gradus {0} nunc ut gradus {1} peragitur.
+196	Gradus {0} suspensus est.
+197	Gradus {0} iterum valet.
+198	Gradus {0} ex proposito sublatus est.
+199	Quid quisque gradus effecerit; electi applicantur
+200	{0}. {1} · {2} · regulae: {3}
+201	{0}. {1} · {2} · regulae: {3} · suspensus
+202	Documenta in quibus gradus electus peragitur (nullo electo: omnia documenta textus)
+203	Gradus {0} in documentis electis peragitur (numero {1}).
+204	Gradus propositi
+205	Excita vel suspende
+206	Mutationes receptae nullum documentum aliter quam erat reddunt; itaque nihil inscriptum est.
+207	Mutationes CSS receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
+208	Propositiones heuristicae receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
+209	Mutationes HTML receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
+210	Elementa mota: {0}; documenta: {1}.
+211	Mutationes normalisationis receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
+212	Opus mutatum est, dum recognitio structurae aperta erat; itaque constituta ejus servata non sunt.
+213	Constituta structurae in norma imprimendi servata sunt; “Revoca” in Inspectore id rescindit. Liber mutatus non est.
+214	Norma imprimendi haec structurae constituta jam continet; itaque nihil servatum est.
+215	Mutationes regularum receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
+216	Propositum automatismi
+217	Gradus exportati: {0}, in {1}.
+218	Gradus importati: {0}, ex {1}.
+219	{0} importatum non est: {1}
+220	Automatismus
+221	Propositum
+222	Exequere
+223	Propositum automatismi nullos adhuc gradus habet.
+224	Experimentum propositi peragitur.
+225	Prius propositum experire.
+226	Elige saltem unum gradum ex peractis.
+227	Identificator {0} in hoc documento jam adhibetur.
+228	Nomen ancorae identificator XML validus esse debet: litera vel lineola infima, quam sequuntur literae, cifrae, hyphen, puncta vel lineolae infimae.
+229	Elige elementum in linea non vacuum et admissum, quod involucro solvas.
+230	Elige involucrum in linea admissum.
+231	Elige textum nudum, conformationem admissam vel stylum loci destinati.
+232	Textus loculi characteres continet, qui in XHTML servari nequeunt.
+233	Contentum loculi modum agglutinandi excedit. Selectionem minorem agglutina.
+234	Loculus nullum textum admissum ad agglutinandum continet.
+235	Tesserae in loculo nimis alte invicem insertae sunt. Agglutina potius textum nudum.
+236	Haec segmenta selecta simul redigi nequeunt, quin structuram vel identitatem amittant.
+237	Haec selectio in Compositione dividi vel linea nova rumpi non potest.
+238	Haec segmenta conjungi nequeunt, quin structuram vel attributa amittant.
+239	Primum membrum recedere non potest, nisi aliud membrum elenchi praecedat.
+240	Scopus partis identificatorem in subsidio XML exstantem designare debet.
+241	Nexibus licet subsidiis libri propriis vel integris inscriptionibus http, https, mailto et tel uti. Schemata URL exequenda caeteraque omnia prohibentur.
+242	Inscribe remissionem nexus sine spatiis initialibus vel finalibus et sine characteribus regiminis.
+243	Hic elenchus alia praeter membra elenchi continet. Structuram ejus in Formulis recognosce.
+244	Ut recessus minuatur, elenchus insertus ultimus in membro suo esse debet. Quae sequuntur, in Formulis recognosce.
+245	Pone cursorem in textu paragraphi vel rubricae, ut ancoram inseras.
+246	Pone cursorem intra elementum XHTML vel contentum ejus selige.
+247	Pone cursorem intra elementum vel tesseram XML.
+248	Pone cursorem ubi divisio thematica fiat, nulla facta selectione.
+249	Norma examinis nunc valens structuram agglutinatam non admittit.
+250	Muta tesseram claudentem
+251	Muta tesseram aperientem
+252	Nomen muta intra tesseras in linea admissas vel intra tesseras paragraphi et rubricae. Elementa structuralia et aliena in fonte redigenda sunt.
+253	Pone cursorem in elemento corporis documenti, ut attributa ejus redigas.
+254	Selige paragraphos contiguas vel membra unius elenchi XHTML.
+255	Selige membra elenchi, quorum recessum augeas vel minuas.
+256	Prius selige in fonte, quod includendum est.
+257	{0} bis enumeratur.
+258	{0} nomen vel valor attributi validus non est.
+259	Elementum mutatum est, antequam attributa ejus applicarentur. Attributa iterum aperi.
+260	Identificator {0} in hoc documento jam adhibetur.
+261	{0} identificator validus non est; identificator est nomen XML sine spatiis et colis.
+262	Ad {0} adhuc remittunt nexus vel remissiones (numero {1}); eas muta vel identificatori nomen aliud da.
+263	Divisio thematica in textu paragraphi vel inter segmenta corporis aut sectionis ponitur, non intra rubricas, elenchos, tabulas vel conformationem in linea.
+264	Hoc elementum segmenta vel contentum non admissum continet; nomen ejus in ipso fonte muta.
+265	Involucro solve solum contentum in linea admissum, cujus parens id recipiat.
+266	Solutio involucri attributa tolleret, ut identificatores, linguam, classes vel remissiones. Haec prius in ipso fonte redige.
+267	Include solum contentum in linea integrum intra corpus XHTML; segmenta vel elementa non admissa in ipso fonte redigenda sunt.
+268	Documentum textus EPUB radicem html in spatio nominum XHTML habere debet.
+269	Tessera XML imperfecta est.
+270	Elige columnam intra lineam fontis selectam.
+271	Elige lineam intra fontem praesentem.
+272	Elige fasciculum EPUB, HTML vel XHTML.
+273	Elige locum .epub, ubi apographum recognitum servetur.
+274	Syntaxis CSS
+275	Documentum modum 64 MiB excedit.
+276	Subsidium EPUB geminatum: {0}
+277	Subsidium geminatum: {0}
+278	EPUB magnitudinem post explicationem permissam excedit.
+279	EPUB nulla documenta XHTML legibilia in spina habet.
+280	In EPUB desideratur META-INF/container.xml.
+281	Fasciculus fascis EPUB desideratur.
+282	Via fascis EPUB desideratur.
+283	Fons EPUB radicem html in spatio nominum XHTML requirit.
+284	Ut EPUB exportetur, Recensione EPUB opus est.
+285	Exportatio apographum recognitum separatum creare debet. Elige viam ab Archetypo, Recensione, PDF et fonte operis diversam.
+286	Fasciculus modum 512 MiB excedit.
+287	Via EPUB absoluta invalida est.
+288	Syntaxis CSS invalida est.
+289	Linea {0}, columna {1}: {2}
+290	{0}: {1}
+291	Documentum spinae desideratur: {0}
+292	Sola documenta textus HTML/XHTML redigi possunt.
+293	Hic aperiri possunt solae remissiones ad subsidia hujus libri aperti.
+294	Scopus remissionis inter subsidia hujus libri aperti non est: {0}
+295	Hoc subsidium in inventarium EPUB Recensionis referri non potest.
+296	Contentum subsidii prius constituendum est.
+297	Inventarium de hoc subsidio inter se pugnantia tradit. Ea prius in Formulis compone, quam subsidium redigas.
+298	Subsidium non jam exstat: {0}
+299	Via subsidii extra librum ducit.
+300	Selige documentum textus HTML/XHTML.

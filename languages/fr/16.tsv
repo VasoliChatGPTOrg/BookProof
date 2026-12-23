@@ -1,0 +1,300 @@
+4501	Affichage
+4502	Repères de page
+4503	Il n’y a aucun brouillon modifié.
+4504	Exportation bloquée par des erreurs de validation. Ouvrez Validation pour examiner la Révision appliquée.
+4505	Échec de la validation. Exécutez Validation après avoir corrigé le profil ou les données : {0}
+4506	Affichage
+4507	Attendez la fin de l’écriture du fichier.
+4508	Attendez la fin de l’exportation EPUB.
+4509	Attendez la fin de l’enregistrement du projet.
+4510	Attendez la fin de l’exportation du rapport.
+4511	Attendez la fin de l’exportation de la bibliothèque de styles.
+4512	Cette édition du programme ne comprend pas cet espace de travail.
+4513	Le projet a changé pendant que la confirmation était ouverte. Recommencez l’opération.
+4514	Disposition automatique des panneaux
+4515	Disposition automatique des panneaux rétablie · utilisez Panneaux ou Rechercher des commandes pour afficher un outil
+4516	Équilibrer les colonnes source
+4517	Panneau Explorateur du livre
+4518	Plan du livre actualisé d’après les brouillons actuels
+4519	Panneau Modifications
+4520	Réduire ou développer le ruban
+4521	Mode Comparer
+4522	Panneau Correction
+4523	Abandonner le brouillon actif
+4524	Ancrer, détacher, épingler ou masquer les outils de l’espace de travail
+4525	Mode Modifier
+4526	Panneau Rechercher dans l’EPUB
+4527	Atteindre l’erreur qui bloque l’enregistrement ou l’exportation
+4528	Masquer l’Inspecteur
+4529	Panneau Inspecteur
+4530	Charger la disposition enregistrée de l’espace Comparer
+4531	Charger la disposition enregistrée de l’espace Modifier
+4532	Charger la disposition enregistrée de l’espace PDF à trois
+4533	Aucune modification du brouillon actif à rétablir ; appliquez ou abandonnez les brouillons avant de rétablir une transaction appliquée.
+4534	Aucune modification du brouillon actif à annuler ; appliquez ou abandonnez les brouillons avant d’annuler une transaction appliquée.
+4535	Ouvrez une source du livre avant d’utiliser ou d’enregistrer une disposition d’espace de travail.
+4536	Ouvrez un EPUB pour utiliser la disposition Modifier.
+4537	Ouvrez les sources Original, Révision et PDF pour la disposition PDF à trois.
+4538	Panneau Alignement PDF
+4539	Rétablir le brouillon actif ou la transaction appliquée
+4540	Actualiser le plan du livre
+4541	Rétablir la disposition par défaut de l’espace de travail actuel
+4542	Redimensionner les colonnes source au clavier
+4543	Retirer l’EPUB source actuel
+4544	Retirer la source OCR de l’Original
+4545	Enregistrer la disposition actuelle de l’espace de travail dans ce projet
+4546	Affichez d’abord au moins deux colonnes source.
+4547	La ressource active n’a aucun brouillon à abandonner.
+4548	Comparaison à trois avec PDF
+4549	Comparaison à deux
+4550	Annuler le brouillon actif ou la transaction appliquée
+4551	Panneau Validation
+4552	Disposition par défaut {0} rétablie · emplacements enregistrés conservés
+4553	 par défaut
+4554	Disposition {0}{1} chargée · brouillons et positions de lecture conservés
+4555	Disposition {0} placée dans ce projet · enregistrez le projet pour la conserver
+4556	Disposition « {0} » chargée ; brouillons et positions de lecture conservés
+4557	 enregistrée
+4558	Les dispositions n’ont pas pu être écrites dans vos préférences ; rien n’a été modifié
+4559	La disposition « {0} » n’est plus enregistrée
+4560	Disposition « {0} » enregistrée avec vos préférences
+4561	Dispositions enregistrées mises à jour : {0}
+4562	Espaces de travail personnels mis à jour : {0}
+4563	Fin de l’écriture du fichier avant la fermeture…
+4564	L’écriture d’un fichier est en cours. Les nouvelles modifications restent non enregistrées.
+4565	Attendez la fin de la modification du document.
+4566	Actualiser le plan
+4567	Source retirée du projet : {0} ; enregistrez pour conserver ce changement.
+4568	L’Original quitte le projet avec son calibrage des pages ; la comparaison et ses décisions d’examen ne s’appliquent plus. La Révision et le fichier de l’Original sur le disque restent inchangés.
+4569	La Révision quitte le projet avec son historique de modifications ; la comparaison et ses décisions d’examen ne s’appliquent plus. L’Original et le fichier EPUB sur le disque restent inchangés ; exportez ou enregistrez d’abord pour garder les modifications.
+4570	Brouillons non appliqués de la Révision qui seront abandonnés : {0}.
+4571	Attendez la fin de l’écriture du fichier avant de remplacer un livre.
+4572	Modification d’un EPUB · traitement local
+4573	Menu de l’application
+4574	Enregistrez ou ouvrez d’abord un projet.
+4575	L’historique a changé pendant que sa vue d’ensemble était ouverte. Rouvrez-la avant de choisir une étape.
+4576	La version de récupération est endommagée et ne peut pas être restaurée.
+4577	Thème clair
+4578	Thème sombre
+4579	Graphite
+4580	Clair chaud
+4581	Thème du système
+4582	Activer ou désactiver le papier du document sombre
+4583	Langue de l’interface : Système
+4584	Langue de l’interface : English
+4585	Langue de l’interface : Srpski (latinica)
+4586	Langue de l’interface : Српски (ћирилица)
+4587	{0} : modification du brouillon {1} · historique Code/Visuel partagé · livre appliqué inchangé
+4588	Rétabli
+4589	Annulé
+4590	Réduire le ruban
+4591	{0} ({1})
+4592	Développer le ruban
+4593	Impossible d’exécuter « {0} » : {1}
+4594	Une erreur inattendue a interrompu l’opération « {0} ». Un rapport de diagnostic a été enregistré dans {1}.
+4595	Une erreur inattendue a interrompu l’opération « {0} ». Le rapport de diagnostic n’a pas pu être enregistré.
+4596	Réinitialiser la disposition
+4597	Gérer les dispositions…
+4598	Gérer les espaces de travail…
+4599	Enregistrer la disposition actuelle…
+4600	Importer un espace de travail…
+4601	Exporter l’espace de travail…
+4602	Personnaliser l’espace de travail et le ruban…
+4603	Les brouillons ont changé pendant que la liste était ouverte. Rouvrez-la avant de choisir une action.
+4604	Annuler les opérations en cours
+4605	Opérations en cours annulées · l’espace de travail garde les résultats affichés
+4606	{0} (+{1})
+4607	Licences et mentions de BookProof
+4608	Mon espace de travail
+4609	Espace de travail {0} exporté vers {1}.
+4610	Cet espace de travail n’est plus conservé.
+4611	Comparer
+4612	Copier
+4613	Couper
+4614	EPUB
+4615	Modifier
+4616	Fichier
+4617	Tout sélectionner
+4618	Source
+4619	Espace de travail
+4620	Choisir la langue de l’interface…
+4621	Rechercher par nom d’origine ou anglais
+4622	Système ({0})
+4623	{0} · affiche l’interface en {1}, sans traduction propre
+4624	{0} · cet appareil n’a pas de police pour cette écriture
+4625	Aucune langue disponible ne porte ce nom.
+4626	Le changement s’applique aussitôt. Le livre, sa langue et vos brouillons restent tels quels.
+4627	Le lien « {0} » désigne une ressource ou un fragment absent du livre.
+4628	Lien rompu
+4629	Impossible de localiser la balise exacte dans la source ; le nettoyage a été annulé.
+4630	Choisissez un élément XHTML ou le document XHTML actuel.
+4631	Choisissez Balise, Hériter ou Langue inconnue.
+4632	Le nettoyage modifierait le contenu du texte ; la source a été conservée.
+4633	Contrôle CSS
+4634	L’ID « {0} » est déjà utilisé dans ce document.
+4635	ID en double
+4636	Le CSS n’a pas pu être mis en forme sans risque. La source a été conservée.
+4637	La mise en forme modifierait le contenu XML ; la source a été conservée.
+4638	Hériter la langue
+4639	La modification de la langue exige une seule racine de document XHTML.
+4640	{0} à la position source {1}
+4641	Sélectionnez du texte dans un seul paragraphe pris en charge. Laissez hors de la plage remplacée les repères de page, les liens de note et les éléments entiers porteurs d’un ID.
+4642	Supprimer l’attribut class vide (les sélecteurs d’attribut peuvent changer)
+4643	Supprimer les noms de classe répétés (les sélecteurs de valeur exacte peuvent changer)
+4644	Renommer {0} en {1} (emphase sémantique ; les sélecteurs CSS peuvent changer)
+4645	Définir la langue
+4646	Mettre en forme les attributs de la balise
+4647	Le profil actif n’autorise pas les deux attributs de langue sur cet élément. Hériter peut supprimer les attributs de langue existants.
+4648	La cible de langue du document n’est plus à jour.
+4649	La cible de langue n’est plus disponible.
+4650	La source a changé. Rouvrez la boîte de dialogue de langue pour la cible actuelle.
+4651	Propriété CSS « {0} » inconnue.
+4652	Attribut autorisé par le profil actif ; saisissez explicitement sa valeur
+4653	Nom d’attribut
+4654	Valeur de {0}
+4655	Classe du profil actif, du livre ou de la feuille de style
+4656	Balise fermante
+4657	Règle @
+4658	Règle @ CSS ; complétez explicitement son prélude et son bloc
+4659	Élément autorisé par le profil actif
+4660	ID utilisé dans le livre
+4661	Propriété CSS
+4662	Propriété CSS ou propriété personnalisée ; saisissez explicitement sa valeur
+4663	Ressource locale
+4664	Sélecteur
+4665	Mot-clé accepté par cette propriété
+4666	Propriété personnalisée
+4667	Propriété personnalisée déclarée dans les feuilles de style du livre
+4668	Nom de balise XHTML ; complétez explicitement le reste de la balise
+4669	Nom d’élément
+4670	ID de la ressource actuelle
+4671	Ressource EPUB locale ou fragment cible
+4672	ID inutilisé de la ressource actuelle
+4673	Attribut que ce format définit pour l’élément ; saisissez explicitement sa valeur
+4674	Élément que ce format autorise ici ; complétez explicitement le reste de la balise
+4675	Valeur que ce format définit pour l’attribut
+4676	Bloc CSS
+4677	Ajouter un attribut
+4678	S’applique à cette cible et à ses descendants dans ce fichier. La langue du paquet EPUB et les autres fichiers restent inchangés.
+4679	Appliquer les attributs
+4680	Appliquer la langue à la cible
+4681	Appliquer à la cible
+4682	Modifiez, supprimez ou ajoutez les attributs autorisés par le profil actif. Un ID modifié est mis à jour dans tous les liens et références qui le visent ; un ID encore utilisé ne peut pas être supprimé, et les ID restent uniques. L’application valide les brouillons en attente avec cette modification en une seule étape, qu’Annuler inverse.
+4683	Attributs de <{0}>
+4684	Balise de langue BCP 47
+4685	Choisissez un réglage de langue.
+4686	Nettoyer le HTML · examen avant de modifier le brouillon
+4687	Convertir b/i en strong/em sémantiques
+4688	Langue du document HTML actuel
+4689	Fichier HTML actuel
+4690	Source XHTML actuelle
+4691	Les indices ne suffisent pas pour suggérer une langue.
+4692	{0} ({1}) · {2}
+4693	Sélectionnez un passage plus long pour identifier la langue.
+4694	La sélection contient plusieurs systèmes d’écriture.
+4695	Confiance moyenne
+4696	Confiance élevée
+4697	Attributs de l’élément
+4698	 #{0}
+4699	Langue de l’élément
+4700	Élément <{0}>
+4701	Les attributs lang et xml:lang existants divergent ; appliquer une balise donne aux deux la valeur choisie.
+4702	Hériter du parent
+4703	Langue XHTML héritée : {0}
+4704	Langues du contenu
+4705	{0} · plages de texte : {1}
+4706	Déclarée sur l’élément
+4707	Le contenu utilise plusieurs langues.
+4708	Métadonnées du paquet EPUB · {0}
+4709	{0} · Position source {1} · Longueur {2} · {3}
+4710	Réglage de la langue
+4711	Balise de langue
+4712	Erreur de validation de la langue
+4713	Valeur
+4714	aucune déclarée
+4715	Aperçu du nettoyage HTML
+4716	Modifications proposées : {0} · nœuds de texte inchangés · aucun élément supprimé ni déplacé. Les attributs class et les balises d’emphase peuvent modifier la correspondance CSS, la sémantique d’accessibilité et l’apparence. Examinez la source exacte ci-dessous. L’EPUB appliqué reste inchangé jusqu’à Appliquer les brouillons.
+4717	Source XHTML proposée
+4718	Supprimer
+4719	Supprimer les attributs class vides
+4720	Supprimer {0}
+4721	Supprimer les noms de classe répétés
+4722	Supprimer les attributs de langue de cette cible et utiliser sa langue héritée.
+4723	Langues du livre
+4724	Détecter la langue
+4725	Serbe (cyrillique)
+4726	Serbe (latin)
+4727	Définir lang et xml:lang sur cette cible. La casse de la balise de langue est normalisée.
+4728	Laisser vides les deux attributs de langue, ce qui marque explicitement la langue de cette cible comme inconnue.
+4729	{0}{1} · source {2}:{3}
+4730	Examinez les modifications avant de les appliquer. La prose des documents avec styles d’auteur et les autres contenus sensibles aux espaces restent intacts.
+4731	Options de mise en forme de la source
+4732	Couper les longues lignes source
+4733	Mettre en retrait avec des tabulations
+4734	Largeur de ligne souhaitée en colonnes
+4735	{0} (modifications : {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Le profil actif n’autorise pas les attributs de langue ici. Hériter peut les supprimer.
+4738	inconnue
+4739	Langue inconnue (attributs vides)
+4740	Utiliser l’aperçu comme brouillon
+4741	La grammaire source fournie est manquante : {0}
+4742	Cliquez pour sélectionner une ligne source. Haut/Bas, Page préc./Page suiv., Origine et Fin parcourent les lignes. Cette carte ne représente ni les pages imprimées ni le PDF.
+4743	Replier le code source
+4744	Copier la source sélectionnée
+4745	Déplier le code source
+4746	Repli du code
+4747	Atteindre la balise XML correspondante
+4748	 · lecture seule
+4749	Sélectionner la source de la ressource
+4750	Repli et correspondances de la source indisponibles : {0}
+4751	Attributs…
+4752	Aperçu du nettoyage HTML…
+4753	Compléter le XHTML…
+4754	Langue du document HTML actuel…
+4755	Langue de l’élément…
+4756	Rechercher dans la source actuelle…
+4757	{0} · {1} : {2}
+4758	Mettre en forme les attributs source
+4759	Atteindre la ligne et la colonne…
+4760	Atteindre l’accolade CSS correspondante
+4761	Ouvrir la référence locale
+4762	{0} · {1} · vue d’ensemble de la source · lignes : {2} · ligne du curseur : {3}
+4763	Renommer l’élément conteneur…
+4764	Remplacer dans la source actuelle…
+4765	Replier ou déplier la zone actuelle
+4766	Retirer l’élément en ligne conteneur
+4767	Entourer la sélection…
+4768	 · erreur de syntaxe à la ligne {0}
+4769	Coller
+4770	Adopter le style de la cible
+4771	Mode de collage
+4772	Texte brut
+4773	Aperçu du texte du presse-papiers
+4774	Texte brut utilise le style du paragraphe. Mise en forme prise en charge garde l’emphase sémantique et les liens externes sûrs. Adopter le style de la cible conserve le style en ligne actuel. Les scripts, événements, objets incorporés, ID du presse-papiers et CSS importés sont supprimés. Collez dans un seul paragraphe ; les repères de page, liens de note et ID existants restent protégés.
+4775	Mise en forme prise en charge
+4776	Renommer l’élément
+4777	Renommez l’élément qui contient la sélection source. Les balises en ligne peuvent devenir d’autres balises en ligne prises en charge ; les paragraphes et les titres peuvent devenir d’autres balises de paragraphe ou de titre. Les ID et tous les attributs sont conservés. La correspondance CSS et la sémantique peuvent changer.
+4778	Renommer l’élément source
+4779	Entourer la sélection
+4780	Entourez un contenu en ligne entier dans le corps du XHTML. Le texte et le balisage existant sont conservés. La nouvelle balise sémantique peut changer le style.
+4781	Entourer la sélection source
+4782	Balise XHTML
+4783	Après
+4784	Après · {0}
+4785	Avant
+4786	Avant · {0}
+4787	Correspondances : {0} · fichiers : {1} · Avant / Après · texte de remplacement littéral (sans substitution d’expression régulière)\nLes modifications restent des brouillons source. Annuler le remplacement rétablit tout ce lot ; Appliquer les brouillons le valide.
+4788	Aperçu du remplacement
+4789	Tout remplacer exige des résultats complets, sans troncature, sans ressource ignorée ni correspondance entre fichiers ou non localisée. Affinez la recherche et réessayez.
+4790	Correspondances remplacées : {0}, dans les fichiers de brouillon de la Révision : {1} · Annuler le remplacement rétablit le lot
+4791	Lot de remplacement annulé · autres brouillons conservés
+4792	Exécutez Rechercher dans la session actuelle avant de remplacer.
+4793	Modifications de nettoyage placées dans le brouillon actif : {0} · {1} annule cette opération
+4794	Collecte des suggestions XHTML locales…
+4795	Document HTML actuel
+4796	Modification de la langue annulée.
+4797	La cible de langue a changé ; sélectionnez la cible actuelle et réessayez.
+4798	{0} : langue mise à jour dans le brouillon actif · Annuler la rétablit
+4799	{0} · suggestions locales : {1}{2} · Entrée/Tab insère, Échap annule
+4800	Aucune modification de nettoyage sélectionnée

@@ -1,0 +1,282 @@
+Original	Original
+Revision	Révision
+Draft	Brouillon
+Comparison	Comparaison
+Changes	Modifications
+Correction	Correction
+Reviewed	Examiné
+Synchronization	Synchronisation
+Code	Code
+Design	Visuel
+Split	Fractionné
+Workspace	Espace de travail
+Panels	Panneaux
+Inspector	Inspecteur
+Recovery versions	Versions de récupération
+Annotations	Annotations
+Highlight	Surlignage
+Bookmarks	Signets
+Ink	Encre
+OCR	OCR
+Scan	Scan
+Source coordinates	Coordonnées source
+Rules	Règles
+Dry run	Simulation
+Accept	Accepter
+Reject	Rejeter
+Soft hyphen	Trait d’union conditionnel
+Contents	Sommaire
+Index	Index
+Manifest	Manifeste
+Reading order (spine)	Ordre de lecture (spine)
+Page list	Liste des pages
+Page marker	Repère de page
+Page break	Saut de page
+Metadata	Métadonnées
+Resources	Ressources
+Anchor	Ancre
+Footnote	Note de bas de page
+Endnote	Note de fin
+Caption	Légende
+Heading	Titre
+Styles	Styles
+Theme	Thème
+Proofing	Vérification
+Spelling	Orthographe
+Grammar	Grammaire
+Dictionary	Dictionnaire
+Suggestion	Suggestion
+Validation	Validation
+Findings	Constats
+Problems	Problèmes
+Citations	Citations
+Bibliography	Bibliographie
+References	Références
+Locator	Localisateur
+Citation style	Style de citation
+edition	édition
+Print profile	Profil d’impression
+Preflight	Contrôle en amont
+Imposition	Imposition
+Signature 16	Cahier de 16
+Bleed	Fond perdu
+Crop marks	Traits de coupe
+Gutter	Marge de reliure
+Creep per sheet	Chasse par feuille
+Running header	Titre courant
+Duplex	Recto verso
+Booklet	Livret
+Hyphenation	Césure
+Minimum widow lines	Minimum de lignes veuves
+Minimum orphan lines	Minimum de lignes orphelines
+PDF outline / bookmarks	Plan / signets PDF
+Transliteration	Translittération
+Accessibility	Accessibilité
+Image without alternative text	Image sans texte alternatif
+Text with too little contrast	Texte insuffisamment contrasté
+Language	Langue
+Open	Ouvrir
+Save	Enregistrer
+Save as	Enregistrer sous
+Close	Fermer
+Cancel	Annuler
+Apply	Appliquer
+OK	OK
+Yes	Oui
+No	Non
+Insert	Insérer
+Delete	Supprimer
+Remove	Supprimer
+Replace	Remplacer
+Edit	Modifier
+Add	Ajouter
+Undo	Annuler
+Redo	Rétablir
+Copy	Copier
+Cut	Couper
+Paste	Coller
+Find	Rechercher
+Search	Rechercher
+Filter	Filtrer
+Select	Sélectionner
+Choose	Choisir
+Show	Afficher
+Hide	Masquer
+Move up	Monter
+Move down	Descendre
+Rename	Renommer
+Discard	Abandonner
+Restore	Restaurer
+Reset	Réinitialiser
+Refresh	Actualiser
+Update	Mettre à jour
+Import	Importer
+Export	Exporter
+Preview	Aperçu
+Print	Imprimer
+Publish	Publier
+Run	Exécuter
+Stop	Arrêter
+Continue	Continuer
+Retry	Réessayer
+Browse	Parcourir
+New	Nouveau
+Duplicate	Dupliquer
+Merge	Fusionner
+Undock	Détacher
+Zoom	Zoom
+Settings	Paramètres
+Preferences	Préférences
+Options	Options
+Default	Par défaut
+Custom	Personnalisé
+Automatic	Automatique
+None	Aucun
+All	Tout
+Current	Actuel
+Previous	Précédent
+Next	Suivant
+First	Premier
+Last	Dernier
+File	Fichier
+Folder	Dossier
+Path	Chemin
+Document	Document
+Book	Livre
+Project	Projet
+Edition	Édition
+Chapter	Chapitre
+Section	Section
+Page	Page
+Paragraph	Paragraphe
+Sentence	Phrase
+Word	Mot
+Character	Caractère
+Line	Ligne
+Column	Colonne
+Row	Ligne
+Cell	Cellule
+Table	Tableau
+List	Liste
+Image	Image
+Cover	Couverture
+Link	Lien
+Target	Cible
+Label	Libellé
+Note	Note
+Marker	Repère
+Selection	Sélection
+Caret	Curseur
+Range	Plage
+Block	Bloc
+Element	Élément
+Attribute	Attribut
+Property	Propriété
+Value	Valeur
+Class	Classe
+Tag	Balise
+Selector	Sélecteur
+Style sheet	Feuille de style
+Source	Source
+Text	Texte
+Font	Police
+Size	Taille
+Spacing	Espacement
+Margin	Marge
+Indent	Retrait
+Alignment	Alignement
+Colour	Couleur
+Border	Bordure
+Layout	Disposition
+Panel	Panneau
+Tab	Onglet
+Window	Fenêtre
+Dialog	Boîte de dialogue
+Ribbon	Ruban
+Toolbar	Barre d’outils
+Status bar	Barre d’état
+Button	Bouton
+Field	Champ
+Shortcut	Raccourci
+Command	Commande
+View	Affichage
+Theme	Thème
+Light	Clair
+Dark	Sombre
+High contrast	Contraste élevé
+Error	Erreur
+Warning	Avertissement
+Message	Message
+Valid	Valide
+Invalid	Non valide
+Unsaved	Non enregistré
+Saved	Enregistré
+Applied	Appliqué
+Pending	En attente
+Missing	Manquant
+Empty	Vide
+Unknown	Inconnu
+Available	Disponible
+Unavailable	Indisponible
+Read only	Lecture seule
+Printer	Imprimante
+Paper	Papier
+Sheet	Feuille
+Header	En-tête
+Footer	Pied de page
+Outline	Plan
+Profile	Profil
+Reader	Lecteur
+Editor	Éditeur
+Author	Auteur
+Title	Titre
+Publisher	Maison d’édition
+Year	Année
+Language	Langue
+Library	Bibliothèque
+Collection	Collection
+Record	Notice
+Item	Élément
+Identifier	Identifiant
+API key	Clé API
+Account	Compte
+Password	Mot de passe
+Rule	Règle
+Pattern	Motif
+Regular expression	Expression régulière
+Match	Correspondance
+Replacement	Remplacement
+History	Historique
+Version	Version
+Backup	Sauvegarde
+Report	Rapport
+Result	Résultat
+Quotation marks	Guillemets
+Dash	Tiret
+Superscript	Exposant
+Subscript	Indice
+Bold	Gras
+Italic	Italique
+Underline	Souligné
+! Commands	Infinitif partout, sans article dans les légendes courtes : Ouvrir, Insérer un tableau, Exporter le rapport
+! Address	Vous. Consigne dans une phrase ou un message d’erreur : impératif de politesse (Choisissez…, Ouvrez…). Pas de « Veuillez »
+! Quotation marks	« … » avec espace fine insécable (U+202F) à l’intérieur ; apostrophe typographique ’ partout
+! Punctuation	Espace fine insécable (U+202F) avant ; : ! ? et avant %. Pas d’espace dans les positions {0}:{1} ni dans le code. Points de suspension : …
+! Capitals	Majuscule au premier mot seulement ; majuscules accentuées (Édition, À)
+! Numbers	Nom au pluriel puis deux-points et nombre : Brouillons : {0}. Éviter {0} brouillons
+! Foreign words	EPUB, PDF, CSS, OCR invariables, masculins, sans marque de pluriel : un EPUB, des EPUB ; feuille de style, pas stylesheet
+! Agreement	{0} peut être un nom de l’un ou l’autre genre : tourner la phrase pour éviter l’accord, ou écrire « le fichier {0} »
+! Undo	La commande Annuler s’écrit en toutes lettres avec majuscule : Annuler rétablit l’état précédent. Cancel dans une boîte de dialogue : aussi Annuler
+! Original / Revision	Majuscule quand il s’agit du côté : l’Original, la Révision
+! Code / Design / Split	« vue Code », « vue Visuel », « vue Fractionné » ; dans une phrase : en vue Visuel. Book design (apparence du livre) : modèle du livre
+! Book theme	thème du livre ; book design : modèle du livre ; palette : palette
+! Remove	Supprimer ; Retirer seulement quand l’objet disparaît d’une liste et que le fichier reste
+! Dry run	une simulation ; stage : étape ; plan : plan ; rule : règle ; match : correspondance
+! Review	examen, examiner (jamais révision, réservé à Revision) ; proofreading : relecture
+! Spine	ordre de lecture ; le mot spine reste entre parenthèses là où il aide
+! Target	cible ; destination pour un déplacement ou un fichier à écrire
+! Finding	constat ; severity : gravité ; stale : périmé ; pending : en attente ; committed : appliqué (contenu appliqué, par opposition au brouillon)
+! Direct formatting	mise en forme directe ; inline : en ligne ; named style : style nommé ; override : remplacer, valeur locale
+! Float / Redock	détacher / rattacher un document
+! Caret	curseur ; pointer : pointeur
+! Style sheet / stylesheet	feuille de style

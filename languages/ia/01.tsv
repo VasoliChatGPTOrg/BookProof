@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Altere lineas cambiate, non monstrate: {0}.
+5	Usar in etape
+6	Acceptate · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Rejectate · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Le cambiamento {0} del regula “{1}” in {2} es {3}. {4} effective ante: {5}; post: {6}.
+9	Le cambiamento {0} del regula “{1}” in {2} es {3}. {4} effective ante: {5}; post: {6}. Un declaration marcate como importante in un folio de stilo ha prioritate super le nove declaration.
+10	{0} ({1})
+11	Operationes de stilo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Cambiamentos proponite: {0}. Elementos seligite: {1}. Documentos cambiate: {2}. Cambiamentos annullate per un folio de stilo: {3}.
+15	Le regulas es executate in le ordine del lista. Cata regula cambia le attributo style del elementos que su selector elige in le documentos de contento del Revision; nulle folio de stilo es modificate e nihil es cargate o executate. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+16	Le profilo de validation active non permitte stilos in linea, dunque Applicar essera refusate; permitte los primo in le profilo de validation.
+17	attributo style
+18	non declarate
+19	Acceptate · {0}. {1} · {2} · {3}: {4} → {5}
+20	Non acceptabile · {0}. {1} · {2} · {3}: un ligamine in {5} duce a “{4}”
+21	Rejectate · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operation
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector o XPath
+25	Cambiamentos proponite: {0}. Elementos seligite: {1}. Documentos cambiate: {2}. Cambiamentos que rumperea un ligamine: {3}.
+26	Le regulas es executate in le ordine del lista. Cata regula selige elementos in le corpore del documentos de contento del Revision, per un selector CSS o per un expression XPath que comencia con un barra oblique (le nomines de elementos prende le prefixo h:), e los renomina, inveloppa, disveloppa o remove, o cambia un attributo. Le selectores lege le documentos como illos es ante le execution de omne regula. Scripts, gestores de eventos, contento incorporate e referentias remote es refusate, e un cambiamento que rumperea un ligamine non pote esser acceptate. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+27	(removite)
+28	Destination
+29	Move le elementos que le selector del fonte elige ante, post o in le unic elemento que le selector del destination elige in le mesme documento. Un selector CSS o un expression XPath que comencia con / o ( es acceptate. Le simulation cambia nihil; le IDs se move con lor elementos, assi le ligamines remane valide.
+30	{0}: {1} non pote esser movite: {2}
+31	{0}: {1} → {2}; IDs que se move: {3}
+32	Lineas de ubi le displaciamento prende e ubi illo insere
+33	nulle
+34	Executa Previsualisar pro vider lo que se moverea.
+35	Le selector del elementos a mover elige nihil in le libro.
+36	Position
+37	Post le destination
+38	Ante le destination
+39	Al initio del destination
+40	Al fin del destination
+41	Displaciamentos planate
+42	Elementos a mover: {0}; documentos: {1}.
+43	le destination elige plus de un elemento
+44	le destination es intra un elemento movite
+45	le destination non es in iste documento
+46	le destination non admitte iste elementos in ille loco
+47	Un documento refusa le displaciamento; nihil pote esser scribite.
+48	Elementos a mover
+49	Acceptar
+50	Acceptar omnes
+51	Acceptate: {0} de {1}.
+52	Applicar cambiamentos acceptate
+53	Acceptate · {0}. {1} · {2}: “{3}” → “{4}”
+54	Rejectate · {0}. {1} · {2}: “{3}” → “{4}”
+55	acceptate
+56	rejectate
+57	Cambiamentos proponite
+58	Fonte con le cambiamentos acceptate
+59	Fonte ante
+60	Le cambiamento {0} del regula “{1}” in {2} es {3}.
+61	Le cambiamento {0} del regula “{1}” in {2} es {3}. Illo lege texto scribite per le cambiamentos {4}; dunque illo es acceptate solmente con illos e monstrate ubi lor texto original se trova.
+62	Selige un cambiamento pro comparar su fonte ante e post.
+63	Fonte como scribite
+64	Simulation
+65	{0} {1}
+66	Le simulation ha essite refusate: {0}
+67	Executa un simulation pro listar le cambiamentos que le regulas facerea. Nihil cambia ante que vos los applica.
+68	Execution del regulas super copias del Revision…
+69	Solmente “{0}” ha essite executate; Applicar scribe solmente su cambiamentos acceptate.
+70	Simular le regula seligite
+71	Le regulas ha cambiate post le simulation. Executa lo de novo pro listar le cambiamentos de iste regulas.
+72	Cambiamentos proponite: {0}. Correspondentias: {1}. Documentos cambiate: {2}. Correspondentias vacue saltate: {3}.
+73	↵
+74	Rejectar
+75	Rejectar omnes
+76	Adder regula
+77	Regula {0}
+78	Documentos que le regula lege
+79	Regula active
+80	Correspondentia
+81	Regulas
+82	Texto litteral
+83	Distinguer majusculas
+84	Mover a basso
+85	Mover in alto
+86	Nomine
+87	Il non ha ancora regulas. Adde un regula pro comenciar.
+88	Trovar
+89	Expression regular
+90	Remover regula
+91	Reimplaciar per
+92	{0}. {1}
+93	{0} · cambiamentos: {1}, correspondentias: {2}
+94	{0} (inactive)
+95	{0} (non executabile)
+96	Ambito
+97	Omne documento de contento
+98	Documentos eligite
+99	Solmente parolas integre
+100	Exportar regulas
+101	Regulas exportate: {0}, a {1}.
+102	Le regulas es executate in le ordine del lista super le texto del documentos de contento del Revision, nunquam super lor marcation. Un simulation cambia nihil; Applicar scribe le cambiamentos acceptate como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+103	Importar regulas
+104	Regulas importate: {0}, de {1}; executa le simulation de novo.
+105	Le regulas non ha essite exportate: {0}
+106	Le regulas non ha essite importate: {0}
+107	⇥
+108	{0}. Indicios: {1}
+109	{0} · {1}
+110	alte confidentia
+111	basse confidentia
+112	medie confidentia
+113	− {0}
+114	+ {0}
+115	 ·
+116	;
+117	{0}: {1}
+118	Propone reparationes de texto OCR in omne documento de contento del Revision. Cata regula es inactive usque vos lo activa, e illo propone un cambiamento solmente ubi le indicios lo supporta. Notas, ligamines e marcatores vacue con signification es conservate. Un previsualisation lege copias del Revision e su schizzos valide. Examina cata proposition con su indicios, postea applica le acceptates como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+119	Orthographia ASCII (con perdita)
+120	Scribe in ASCII le litteras con signos, per exemplo đ como dj e ß como ss. Omne cambiamento perde information e porta un advertimento; un parola sin orthographia ASCII, per exemplo un parola cyrillic, remane como scribite.
+121	{0} ⚠
+122	Serbo cyrillic a latin
+123	Normalisa le texto del autor in omne documento de contento del Revision, nunquam su marcation, attributos, commentos, codice o adresses. Un previsualisation lege copias del Revision e su schizzos valide; examina cata cambiamento e applica le acceptates como un sol passo, que Disfacer annulla. Le Original nunquam es cambiate.
+124	Normalisation
+125	Serbo latin a cyrillic
+126	Illo seque sin dubita le regulas documentate.
+127	Scribe omne virguletta, punctos de suspension e tracto in ASCII, pro systemas que accepta nihil altere.
+128	Punctuation simple
+129	Converte parolas integre de texto cuje lingua es serbo. Texto in un altere lingua, parolas estranier, numeros roman, codice e adresses remane como scribite; un lj, nj o dž ambigue o un possibile numero roman es convertite con un advertimento.
+130	Scribe virgulettas, apostrophos, tractos e punctos de suspension secundo le uso del lingua de cata texto: „…“ in serbo, “…” in anglese. Texto sin lingua seque le lingua del libro; un signo sin partner remane como scribite.
+131	Punctuation typographic
+132	Converter anque texto que non declara un lingua
+133	Le cambiamento {0} ({1}) in {2} es {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Lassate como scribite
+137	Previsualisar
+138	Previsualisa le cambiamentos pro listar los. Nihil cambia ante que vos applica le acceptates.
+139	Lectura de copias del Revision…
+140	Le optiones ha cambiate post le previsualisation. Previsualisa de novo pro listar le cambiamentos de iste optiones.
+141	Cambiamentos proponite: {0}. Documentos cambiate: {1}. Locos lassate como scribite: {2}.
+142	Salvar parametros
+143	nulle salto
+144	salto de pagina ante
+145	comencia sur un pagina dextre
+146	comencia sur un pagina sinistre
+147	 /
+148	Correspondentia {0}: {1} in {2}, linea {3}, columna {4}, elemento <{5}>, ancora #{6}. Le fonte es monstrate como scribite; le libro non es cambiate.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Previsualisa le parametros pro vider lo que illos trova. Un previsualisation cambia nihil.
+151	Le parametros ha cambiate post le previsualisation. Previsualisa de novo pro vider lo que iste parametros trova.
+152	Previsualisa ubi le impression trova initios de capitulo, saltos de pagina, le initio del lectura, le prime imagine e le entratas del contento in omne documento del spina del Revision. Un previsualisation lege copias del Revision e su schizzos valide e lista cata correspondentia con su documento, linea, columna e elemento. Nihil cambia in le libro: Salvar parametros conserva iste parametros in le profilo de impression como un sol passo, que le Disfacer del inspector annulla. Le Original nunquam es cambiate.
+153	Detection del structura
+154	Initio de capitulo ({0})
+155	Nivello {0} del contento
+156	Regula de salto ({0})
+157	Prime imagine, omittite in le impression: {0}
+158	Le lectura comencia hic
+159	filetto supra, {0}
+160	Initios de capitulo: {0}. Saltos de pagina: {1}. Entratas del contento per nivello: {2}. Documentos non legite: {3}.
+161	Documentos non legite
+162	Adder etape CSS
+163	Adder etape HTML
+164	Adder etape de displaciamento
+165	Adder etape de texto
+166	Etapes del plano applicate: {0}; documentos: {1}; toto como un sol passo.
+167	Applicar etapes eligite
+168	{0} (se basa super un cambiamento rejectate)
+169	{0} (nove)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Documentos que le plano cambia
+173	Cambiamentos proponite
+174	Non plus proponite post un rejection precedente: {0}
+175	Le plano ha essite executate de novo. Cambiamentos scribite: {0}, rejectate: {1}, non plus proponite: {2}.
+176	Lineas cambiate del documento eligite
+177	Simular plano
+178	Le simulation ha essite cancellate; nihil ha cambiate.
+179	Le plano non pote esser applicate: {0}
+180	Le plano ha cambiate; simula lo ante applicar lo.
+181	Etape {0} de {1}: {2}
+182	Initio del simulation…
+183	Simulation: etapes executate: {0}, cambiamentos: {1}, documentos: {2}. Ancora nihil es applicate.
+184	Modificar regulas
+185	Exportar plano
+186	Importar plano
+187	Displaciamento
+188	Remover etape
+189	{0}. {1}: cambiamentos {2}, documentos {3}
+190	{0}. {1}: refusate — {2}
+191	{0}. {1}: non executate
+192	Simulation per etape
+193	Le etape {0} es executate super omne documento de contento.
+194	Le regulas del etape {0} ha essite conservate; executa le plano de novo.
+195	Le etape {0} es ora executate como etape {1}.
+196	Le etape {0} es disactivate.
+197	Le etape {0} es de novo active.
+198	Le etape {0} ha essite removite del plano.
+199	Lo que cata etape ha facite; le etapes eligite es applicate
+200	{0}. {1} · {2} · regulas: {3}
+201	{0}. {1} · {2} · regulas: {3} · inactive
+202	Documentos super le quales le etape eligite es executate (nulle eligite: omne documento de contento)
+203	Etape {0}: documentos eligite: {1}.
+204	Etapes del plano
+205	Activar o disactivar
+206	Le cambiamentos acceptate lassa omne documento como illo esseva, dunque nihil ha essite scribite.
+207	Cambiamentos CSS acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
+208	Propositiones heuristic acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
+209	Cambiamentos HTML acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
+210	Elementos movite: {0}; documentos: {1}.
+211	Cambiamentos de normalisation acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
+212	Le projecto ha cambiate durante que le examine del structura esseva aperte, dunque su parametros non ha essite salvate.
+213	Parametros del structura salvate in le profilo de impression; le Disfacer del inspector lo annulla. Le libro non ha essite cambiate.
+214	Le profilo de impression jam contine iste parametros del structura, dunque nihil ha essite salvate.
+215	Cambiamentos de transformation acceptate ({0}) applicate al documentos del Revision ({1}) como un sol passo; Disfacer lo annulla.
+216	Plano de automation
+217	Etapes exportate: {0}, a {1}.
+218	Etapes importate: {0}, de {1}.
+219	{0} non ha essite importate: {1}
+220	Automation
+221	Plano
+222	Executar
+223	Le plano de automation non ha ancora etapes.
+224	Le simulation del plano es in curso.
+225	Executa primo un simulation del plano.
+226	Elige al minus un etape que ha essite executate.
+227	Le ID {0} es jam usate in iste documento.
+228	Le nomine de un ancora debe esser un ID XML valide: un littera o tracto basse, sequite per litteras, cifras, tractos de union, punctos o tractos basse.
+229	Elige un elemento in linea supportate e non vacue pro disveloppar.
+230	Elige un inveloppe in linea supportate.
+231	Elige texto simple, formatation supportate o adaptation al stilo del destination.
+232	Le texto del area de transferentia contine characteres que non pote esser conservate in XHTML.
+233	Le contento del area de transferentia excede le limite pro collar. Colla un selection plus parve.
+234	Le area de transferentia non ha texto supportate pro collar.
+235	Le marcation in le area de transferentia es nidificate troppo profundemente. Colla texto simple in su loco.
+236	Iste blocos seligite non pote esser modificate insimul sin perder lor structura o identitate.
+237	Iste selection non pote esser dividite o reciper un salto de linea in Designo.
+238	Iste blocos non pote esser unite sin perder lor structura o attributos.
+239	Le prime articulo require un articulo de lista precedente ante que illo pote esser indentate.
+240	Un destination de fragmento debe identificar un ID existente in un ressource XML.
+241	Le ligamines pote usar ressources local del libro o URLs explicite http, https, mailto e tel. Schemas de URL executabile e altere es blocate.
+242	Scribe un referentia de ligamine sin spatios al initio o al fin e sin characteres de controlo.
+243	Iste lista contine altere elementos que articulos de lista. Examina su structura in Codice.
+244	Pro reducer le indentation, le lista nidificate debe esser le ultime contento in su articulo superior. Examina le contento sequente in Codice.
+245	Placia le cursor in le texto de un paragrapho o titulo pro inserer un ancora.
+246	Placia le cursor intra un elemento XHTML o selige su contento.
+247	Placia le cursor intra un elemento o tag XML.
+248	Placia le cursor ubi le salto thematic debe ir, sin selection.
+249	Le profilo de validation active non permitte le structura collate.
+250	Renominar tag de clausura
+251	Renominar tag de apertura
+252	Renomina solmente inter tags in linea supportate o inter tags de paragrapho e titulo. Continitores structural e elementos estranier require modification explicite in le fonte.
+253	Placia le cursor in un elemento del corpore del documento pro modificar su attributos.
+254	Selige paragraphos adjacente o articulos in un sol lista XHTML.
+255	Selige articulos de lista pro augmentar o reducer lor indentation.
+256	Selige primo contento del fonte pro inveloppar.
+257	{0} es listate duo vices.
+258	{0} non es un nomine o valor de attributo valide.
+259	Le elemento ha cambiate ante que su attributos ha essite applicate. Aperi Attributos de novo.
+260	Le ID {0} es jam usate in iste documento.
+261	{0} non es un ID valide; un ID es un nomine XML sin spatios o duo punctos.
+262	{0} es ancora usate per ligamines o referentias ID: {1}; cambia los o renomina le ID.
+263	Un salto thematic va in le texto de un paragrapho o inter blocos del corpore o de un section, non in titulos, listas, tabellas o formatation in linea.
+264	Iste elemento contine blocos o contento non supportate; renomina lo explicitemente in le fonte.
+265	Disveloppa solmente contento phrasal supportate in un elemento superior compatibile.
+266	Disveloppar removerea attributos como IDs, lingua, classes o referentias. Modifica los primo explicitemente in le fonte.
+267	Inveloppa solmente contento phrasal complete intra le corpore XHTML; blocos e elementos non supportate require modification explicite in le fonte.
+268	Un documento de contento EPUB debe haber un radice html in le spatio de nomines XHTML.
+269	Un tag XML es incomplete.
+270	Elige un columna intra le linea seligite del fonte.
+271	Elige un linea intra le fonte actual.
+272	Elige un file EPUB, HTML o XHTML.
+273	Elige un destination .epub pro le copia examinate.
+274	Syntaxe CSS
+275	Le documento excede le limite de 64 MiB.
+276	Ressource EPUB duplicate: {0}
+277	Ressource duplicate: {0}
+278	Le EPUB excede le limite de dimension discomprimite.
+279	Le EPUB non ha documentos XHTML legibile in su spina.
+280	In le EPUB manca META-INF/container.xml.
+281	Le file del pacchetto EPUB manca.
+282	Le percurso del pacchetto EPUB manca.
+283	Un fonte EPUB require un radice html in le spatio de nomines XHTML.
+284	Exportar EPUB require un EPUB del Revision.
+285	Exportar debe crear un copia examinate separate. Elige un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+286	Le file excede le limite de entrata de 512 MiB.
+287	Percurso EPUB absolute invalide.
+288	Syntaxe CSS invalide.
+289	Linea {0}, columna {1}: {2}
+290	{0}: {1}
+291	Documento del spina mancante: {0}
+292	Solmente documentos de contento HTML/XHTML pote esser modificate.
+293	Hic on pote aperir solmente referentias a ressources in iste libro cargate.
+294	Le destination del referentia non es un ressource in iste libro cargate: {0}
+295	Iste ressource non pote esser registrate in le manifesto EPUB del Revision.
+296	Le contento del ressource debe esser initialisate.
+297	Le manifesto ha registrationes in conflicto pro iste ressource. Resolve los in Codice ante modificar lo.
+298	Le ressource non existe plus: {0}
+299	Le percurso del ressource exi del libro.
+300	Selige un documento de contento HTML/XHTML.

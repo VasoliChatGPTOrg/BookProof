@@ -1,0 +1,305 @@
+Original	Originale
+Revision	Recognitio
+Draft	Schema
+Comparison	Collatio
+Changes	Mutationes
+Correction	Correctio
+Reviewed	Examinata
+Synchronization	Synchronizatio
+Code	Codex
+Design	Forma
+Split	Divisio
+Workspace	Spatium operis
+Panels	Quadra
+Inspector	Inspector
+Recovery versions	Versiones recuperandæ
+Annotations	Annotationes
+Highlight	Signum coloris
+Bookmarks	Signacula
+Ink	Atramentum
+OCR	OCR
+Scan	Imago scansa
+Source coordinates	Coordinatæ fontis
+Rules	Regulæ
+Dry run	Experimentum
+Accept	Accipe
+Reject	Rejice
+Soft hyphen	Hyphen molle
+Contents	Index capitum
+Index	Index rerum
+Manifest	Inventarium
+Reading order (spine)	Ordo lectionis (spina)
+Page list	Elenchus paginarum
+Page marker	Signum paginæ
+Page break	Interruptio paginæ
+Metadata	Metadata
+Resources	Subsidia
+Anchor	Ancora
+Footnote	Nota in calce
+Endnote	Nota finalis
+Caption	Didascalia
+Heading	Inscriptio
+Styles	Stili
+Theme	Thema
+Proofing	Examen textus
+Spelling	Orthographia
+Grammar	Grammatica
+Dictionary	Lexicon
+Suggestion	Consilium
+Validation	Validatio
+Findings	Reperta
+Problems	Problemata
+Citations	Citationes
+Bibliography	Bibliographia
+References	Fontes citati
+Locator	Locus
+Citation style	Ratio citandi
+edition	editio
+Print profile	Norma imprimendi
+Preflight	Examen prævium
+Imposition	Impositio paginarum
+Signature 16	Quaternus 16
+Bleed	Excessus
+Crop marks	Signa resecandi
+Gutter	Margo ligaturæ
+Creep per sheet	Protrusio per folium
+Running header	Titulus currens
+Duplex	Utrimque
+Booklet	Libellus
+Hyphenation	Divisio verborum
+Minimum widow lines	Minimum linearum viduarum
+Minimum orphan lines	Minimum linearum orphanarum
+PDF outline / bookmarks	Summarium PDF / signacula
+Transliteration	Transliteratio
+Accessibility	Accessibilitas
+Image without alternative text	Imago sine textu alternativo
+Text with too little contrast	Textus cum nimis parvo discrimine colorum
+Language	Lingua
+Open	Aperi
+Save	Serva
+Save as	Serva ut
+Close	Claude
+Cancel	Desiste
+Apply	Applica
+OK	Placet
+Yes	Ita
+No	Non
+Insert	Insere
+Delete	Dele
+Remove	Amove
+Replace	Substitue
+Edit	Recense
+Add	Adde
+Undo	Revoca
+Redo	Itera
+Copy	Exscribe
+Cut	Excide
+Paste	Agglutina
+Find	Inveni
+Search	Quære
+Filter	Filtrum
+Select	Selige
+Choose	Elige
+Show	Ostende
+Hide	Absconde
+Move up	Move sursum
+Move down	Move deorsum
+Rename	Muta nomen
+Discard	Abjice
+Restore	Restitue
+Reset	Repone
+Refresh	Refice
+Update	Renova
+Import	Importa
+Export	Exporta
+Preview	Prævide
+Print	Imprime
+Publish	Publica
+Run	Exsequere
+Stop	Siste
+Continue	Perge
+Retry	Iterum tenta
+Browse	Perlustra
+New	Novum
+Duplicate	Duplica
+Merge	Conjunge
+Undock	Solve
+Zoom	Amplificatio
+Settings	Statuta
+Preferences	Præferentiæ
+Options	Optiones
+Default	Prædefinitum
+Custom	Proprium
+Automatic	Automaticum
+None	Nullum
+All	Omnia
+Current	Præsens
+Previous	Præcedens
+Next	Sequens
+First	Primum
+Last	Ultimum
+File	Fasciculus
+Folder	Scrinium
+Path	Semita
+Document	Documentum
+Book	Liber
+Project	Inceptum
+Edition	Editio
+Chapter	Caput
+Section	Sectio
+Page	Pagina
+Paragraph	Paragraphus
+Sentence	Sententia
+Word	Verbum
+Character	Character
+Line	Linea
+Column	Columna
+Row	Versus
+Cell	Cella
+Table	Tabula
+List	Elenchus
+Image	Imago
+Cover	Tegumentum
+Link	Nexus
+Target	Destinatio
+Label	Pittacium
+Note	Nota
+Marker	Signum
+Selection	Selectio
+Caret	Cursor
+Range	Intervallum
+Block	Segmentum
+Element	Elementum
+Attribute	Attributum
+Property	Proprietas
+Value	Valor
+Class	Classis
+Tag	Indicium
+Selector	Selector
+Style sheet	Folium stilorum
+Source	Fons
+Text	Textus
+Font	Typus
+Size	Magnitudo
+Spacing	Spatia
+Margin	Margo
+Indent	Recessus
+Alignment	Collineatio
+Colour	Color
+Border	Ora
+Layout	Dispositio
+Panel	Quadrum
+Tab	Scheda
+Window	Fenestra
+Dialog	Colloquium
+Ribbon	Tænia
+Toolbar	Series instrumentorum
+Status bar	Linea status
+Button	Pulsabulum
+Field	Campus
+Shortcut	Compendium clavium
+Command	Mandatum
+View	Conspectus
+Theme	Thema
+Light	Clarum
+Dark	Obscurum
+High contrast	Magnum discrimen
+Error	Error
+Warning	Monitum
+Message	Nuntius
+Valid	Validum
+Invalid	Invalidum
+Unsaved	Non servatum
+Saved	Servatum
+Applied	Applicatum
+Pending	Pendens
+Missing	Deest
+Empty	Vacuum
+Unknown	Ignotum
+Available	Præsto
+Unavailable	Non præsto
+Read only	Tantum legendum
+Printer	Impressorium
+Paper	Charta
+Sheet	Folium
+Header	Titulus superior
+Footer	Titulus inferior
+Outline	Summarium
+Profile	Norma
+Reader	Lector
+Editor	Scriptorium
+Author	Auctor
+Title	Titulus
+Publisher	Domus editoria
+Year	Annus
+Language	Lingua
+Library	Bibliotheca
+Collection	Collectio
+Record	Notitia
+Item	Articulus
+Identifier	Identificator
+API key	Clavis API
+Account	Ratio usoris
+Password	Tessera
+Rule	Regula
+Pattern	Formula
+Regular expression	Expressio regularis
+Match	Concordantia
+Replacement	Substitutio
+History	Historia
+Version	Versio
+Backup	Exemplar tutum
+Report	Relatio
+Result	Exitus
+Quotation marks	Signa citationis
+Dash	Lineola
+Superscript	Superscriptum
+Subscript	Subscriptum
+Bold	Crassum
+Italic	Cursivum
+Underline	Sublineatum
+! Orthography	j for consonantal i everywhere (ejus, jam, adjungere, objectum, subjicere, major, conjungere, rejicere, abjicere), v for consonantal u, ligatures æ and œ always (quæ, præ-, pœna), exs- (exsequi, exspectare, exsistere). No accents, no macrons.
+! Commands	Second person singular of the imperative: Aperi, Serva, Muta, Exsequere. The reader is addressed as tu.
+! Syntax	Plain order as in the Vulgate and canon law: "quod" or "quia" clauses instead of the accusative with infinitive (Monet quod…), "debet" with the infinitive, "potest", "ut", "ne", "si", "antequam", "postquam", "ita ut". Prohibitions: Noli with the infinitive. Reports in the perfect: Documentum servatum est; Regulæ exportatæ sunt.
+! Quotation marks	«…» without inner spaces, inside them ‘…’. A command named in a sentence stands in them where it could be misread: per «Revoca».
+! Punctuation	No space before : ; ! ? — ellipsis is the single sign …
+! Numbers	The noun in the plural stands before the number with a colon: Schemata: {0}; Documenta mutata: {0}.
+! Foreign words	EPUB, HTML, CSS, XML, PDF, OCR, ID are indeclinable neuters: fasciculus EPUB, in EPUB, ID validum. No endings and no hyphens.
+! Labels alone	Neuter singular when no noun is understood (Novum, Vacuum, Nullum); otherwise the gender of the noun (mutatio: Accepta, Rejecta, Examinata).
+! Genders	schema, schematis n.; thema, thematis n.; paragraphus f.; margo m.; nexus m. (4th); exitus m. (4th); lexicon, lexici n., pl. lexica; metadata, metadatorum n. pl.; hyphen n. indeclinable; character, characteris m.; subsidium n.; stilus m.; typus m.; quadrum n.
+! Resource	subsidium
+! Reference (link, ID)	remissio; to refer: remittere ad
+! Entry, item	articulus
+! Contents, table of contents	index capitum
+! Committed	ratus, -a, -um (Recognitio rata, contentum ratum); to commit: ratum facere
+! Pending (draft)	pendens; stale: obsoletus
+! Stage (of a plan)	gradus m. (4th); plan: propositum
+! Copy (noun)	exemplar, exemplaris n.
+! Modify, change	muta; edit as a work in the editor: recense; editable: mutabilis
+! Store	conde
+! Destination	destinatio
+! Position, location	locus
+! Scope	ambitus
+! Package (OPF)	involucrum; container: capsa; namespace: spatium nominum
+! Pane	quadrum
+! Markup	notatio; syntax: syntaxis; encoding: codificatio
+! Script (program)	scriptum; script (writing): scriptura
+! Clipboard	receptaculum
+! Gallery	pinacotheca; palette: tabula colorum
+! Book design (look of the book)	ornatus libri; book theme: thema libri
+! Formatting	conformatio
+! Formatting marks	signa conformationis
+! Whitespace	spatia vacua; nonbreaking: indivisibilis
+! Ruler	calamus mensuræ
+! Pixels	puncta (px)
+! Browser	navigatrum; internet: interrete
+! Audit, check	examen
+! Severity	gravitas; category: categoria; details: singula; status: status
+! Module	modulus; capability: facultas; handler: minister
+! Click, press	preme; double-click: bis preme; drag: trahe; key: clavis
+! Preview (noun)	prævisio
+! Problem, finding	problema, problematis; repertum
+! Undock, float	solve; dock again: religa
+! Skip	omitte; skipped: omissus
+! Operation	operatio
+! Canceled	omissus; an interrupted run: interruptus

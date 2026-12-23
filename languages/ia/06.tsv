@@ -1,0 +1,300 @@
+1501	Previsualisation del correctiones
+1502	Correctiones proponite: {0}
+1503	Le previsualisation del correctiones non corresponde al schizzo actual del fonte.
+1504	Impossibile previsualisar correctiones: {0}
+1505	Previsualisa le parametros actual ante applicar.
+1506	Ambito del correctiones
+1507	Puncto de lista
+1508	Puncto de codice Unicode
+1509	Signo de copyright
+1510	Punctos de suspension
+1511	Omega grec majuscule
+1512	Signo de paragrapho
+1513	Sagitta dextre
+1514	Cercar symbolos
+1515	Signo de section
+1516	Signo de marca commercial
+1517	{0} ({1})
+1518	Nulle XHTML, SVG in linea o folio de stilo incorporate del libro ha referentias a iste stilos de usator. Solmente le stilos marcate es removite, in un sol passo, que Disfacer annulla.
+1519	Stilos non usate removite: {0}; Disfacer los restaura.
+1520	Le referentias in {0} non poteva esser legite e pote ancora usar iste stilos. Illos es conservate si vos non los marca.
+1521	Actualisar omne paragrapho que usa iste stilo. Exportar usa un classe CSS reusabile.
+1522	Actualisar stilo nominate
+1523	Actualisar {0} secundo le selection
+1524	Applicar al libro
+1525	Themas del libro disponibile
+1526	Accento
+1527	Titulos
+1528	Scribe un color hexadecimal de sex cifras pro cata rolo.
+1529	Ligamines
+1530	Fundo del pagina
+1531	Texto principal
+1532	Colores del libro {0} applicate; aspectos applicate plus tarde los conserva.
+1533	Aspecto {0} exportate a {1}.
+1534	“{0}” es jam usate, dunque le aspecto es importate como “{1}”.
+1535	Le file non contine un paletta.
+1536	Paletta: {0}
+1537	Le aspecto “{0}” (stilos: {1}) essera salvate como un nove definition; le stilos applicate del libro non cambia.
+1538	Aspecto {0} importate.
+1539	Aspecto renominate a {0}.
+1540	Nomine del paletta
+1541	Previsualisation del colores del libro
+1542	Thema del libro applicate al stilos nominate del EPUB. Formatation local e CSS de autor importate ha essite conservate. Disfacer es disponibile.
+1543	Le thema del libro salvate ha essite removite. Le formatation actual del texto non ha cambiate; Disfacer es disponibile.
+1544	Nomine pro un gruppo de stilos salvate
+1545	Definitiones de stilo in iste gruppo: {0}. Applicar actualisa iste definitiones commun in tote le libro; exceptiones local e CSS importate remane.
+1546	Le gruppo actual de stilos nominate ha essite salvate in iste EPUB. Disfacer es disponibile.
+1547	Iste themas cambia definitiones de stilos nominate del EPUB solmente quando vos applica un de illos. Salvar captura le stilos proprie actual; deler un gruppo salvate lassa le CSS applicate intacte. Le apparentia del application e le preferentias de lectura es separate.
+1548	Le paletta proprie del libro ha essite removite; le colores seque le aspecto applicate.
+1549	Paletta personalisate
+1550	Deler thema salvate
+1551	Typo del texto
+1552	Texto principal: {0}
+1553	Disposition del pagina
+1554	Color del papiro
+1555	Partes del aspecto
+1556	Elige un parte del libro e defini su proprie valores. Un campo vacue lassa le proprietate al libro; salvar conserva le aspecto sin applicar lo.
+1557	Indentation del prime linea
+1558	Paragrapho de exemplo
+1559	Capitulo I
+1560	1. Nota al pede
+1561	Un citation
+1562	CSS generate
+1563	Importar aspecto
+1564	Hereditar
+1565	Copia de {0}
+1566	Thema del libro salvate
+1567	Nove stilo
+1568	Le stilos original del libro ha essite restaurate; modificationes de texto facite depost tunc es conservate.
+1569	Previsualisar aspecto del libro
+1570	Salvar e applicar
+1571	Salvar stilos actual como nove thema
+1572	Color del texto
+1573	Peso
+1574	Academic
+1575	Un paletta con iste nomine jam existe.
+1576	Un thema del libro salvate jam ha iste nomine. Elige un altere nomine o dele explicitemente le gruppo salvate anterior.
+1577	Un aspecto integrate jam usa iste nomine.
+1578	Themas del libro integrate non pote esser delite o superscribite. Salva le stilos actual como un nove thema.
+1579	Elige un destination .bpdesign pro le aspecto del libro.
+1580	Classic
+1581	Le registro del aspecto original {0} es damnificate.
+1582	Le catalogo de palettas {0} es damnificate.
+1583	Le catalogo de themas del libro salvate es damnificate: {0}.
+1584	Un thema del libro require un identitate valide, al minus un stilo e un nomine con al maximo iste numero de characteres: {0}.
+1585	Le thema del libro contine definitiones de stilos nominate invalide o repetite.
+1586	Litterari
+1587	Minimal
+1588	Moderne
+1589	{0} ({1})
+1590	Technic
+1591	Le libro ha cambiate ante que su colores ha essite applicate; elige le colores de novo.
+1592	Le file de aspecto del libro non pote esser legite.
+1593	Le file de aspecto del libro debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1594	Le paletta del aspecto require un nomine e cinque colores hexadecimal.
+1595	Nulle aspecto ha essite applicate depost que le libro ha essite aperite in BookProof, dunque il non ha un aspecto original a restaurar.
+1596	Le libro jam usa le colores de su aspecto.
+1597	Files de aspecto del libro del version {0} non es supportate.
+1598	Elige un stilo de reimplaciamento con un altere classe.
+1599	Elige un destination .bpstyles pro le bibliotheca de stilos.
+1600	Elige al minus un stilo a fusionar, altere que le stilo remanente.
+1601	{0} ({1})
+1602	Nulle elemento in le ambito eligite pote prender le stilo de reimplaciamento.
+1603	Elige al minus un stilo a importar.
+1604	{0} non pote esser importate in iste maniera; adde un copia o salta lo.
+1605	Applica o abandona le schizzos de {0} ante reimplaciar le stilo ibi.
+1606	Le bibliotheca de stilos non pote esser legite: illo require definitiones con identificatores unic e CSS supportate.
+1607	Le bibliotheca de stilos debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1608	Iste BookProof lege le version 1 de bibliothecas de stilos, non le version {0}.
+1609	Le selection non ha cambiamentos de stilo local generate a promover. Applica primo formatation local.
+1610	Le stilo nominate non pote determinar {0} in {1} perque un regula plus forte del autor ha prioritate. Nulle cambiamento ha essite applicate.
+1611	Elige solmente proprietates offerite per le previsualisation del formatation local.
+1612	Selige paragraphos que usa omnes le stilo nominate de destination ante actualisar lo.
+1613	{0} es un classe del proprie folios de stilo del libro; renomina le classe in le fonte.
+1614	Solmente stilos non usate create in BookProof pote esser delite. Duplica un stilo importate pro gerer un copia separate.
+1615	Iste stilo es ancora usate in le libro. Applica un altere stilo a ille paragraphos ante deler lo.
+1616	Le uso del stilo non pote esser verificate durante que scripts o XML illegibile pote haber referentias a illo.
+1617	{0}: {1}
+1618	{0} hereditate de {1}
+1619	{0} specificate
+1620	Formatation de paragrapho
+1621	Importar aspecto del libro
+1622	Stilos
+1623	Crear stilo
+1624	Dimension del typo
+1625	Stilo del typo
+1626	Modificar thema
+1627	Nove thema
+1628	Folio de stilo
+1629	Characteres special…
+1630	Rader formatation
+1631	Colores
+1632	Personalisar colores
+1633	Usar colores del aspecto
+1634	Characteres confundibile
+1635	Cyrillic → latin
+1636	Remover divisiones
+1637	Latin → cyrillic
+1638	Ligaturas
+1639	Virgulettas
+1640	Transliterar
+1641	Normalisation Unicode
+1642	Nettar spatios blanc
+1643	applicate: {0} {{ {1} }} · {2}:{3}
+1644	supplantate: {0} {{ {1} }} · {2}:{3}
+1645	{0}, calculate {1}, specificate {2} {3}
+1646	Aperir le regula: {0}
+1647	Modificar stilo…
+1648	Applicar colores
+1649	Applicar colores del libro
+1650	Diminuer dimension del typo
+1651	Augmentar dimension del typo
+1652	Parve majusculas
+1653	Promover un patrono repetite approbate de paragrapho
+1654	Paragraphos correspondente: {0}
+1655	Stilo optimisate
+1656	Nulle patrono repetite de paragrapho pote esser promovite con securitate in iste ambito.
+1657	Elige un ambito e un modo de optimisation valide.
+1658	Selige un patrono offerite e approba un nomine pro su nove stilo.
+1659	Selige texto intra un sol elemento, o placia le cursor in le texto principal, pro adder virgulettas.
+1660	Titulo {0}
+1661	Personalisate
+1662	Personalisar colores del libro
+1663	Exportar aspecto del libro
+1664	Renominar aspecto del libro
+1665	Restaurar aspecto original del libro
+1666	Salto de pagina
+1667	Le contator de iste lista excede le intervallo supportate de numeros integre. Examina su numeration in Codice.
+1668	Un ID de modulo es necessari.
+1669	Le modulo ‘{0}’ es registrate duo vices.
+1670	Cyclo de dependentias de modulos: {0}.
+1671	Le modulo ‘{0}’ ha un ID de dependentia vacue o repetite.
+1672	Le modulo ‘{0}’ ha un ID de capacitate vacue o repetite.
+1673	Le modulo ‘{0}’ require le modulo disactivate ‘{1}’.
+1674	Registra cata participante pro ‘{0}’ con un ambito separate pro cata vista de documento.
+1675	Le modulo ‘{0}’ require le modulo mancante ‘{1}’.
+1676	Commandos sin gestores: {0}
+1677	Commando duplicate: {0}
+1678	Placiamentos pendente de commandos es implementate o non plus placiate: {0}
+1679	Un commando de contento debe haber un identificator.
+1680	Le commando de contento ‘{0}’ debe haber un definition in le catalogo de commandos.
+1681	Le commando de contento “{0}” debe declarar un capacitate de fonte supportate.
+1682	Al commando de contento ‘{0}’ manca un gestor pro un capacitate de fonte necessari.
+1683	Le prefixos de commandos ‘{0}’ e ‘{1}’ se superpone.
+1684	Un commando debe haber un identificator.
+1685	Definitiones de commandos repete un ID o via breve: {0}
+1686	Un modulo placia le commando “{0}” in “{1}”, ma le commando o le superficie es incognite.
+1687	Le commando “{0}” es placiate plus de un vice in “{1}” per modulos.
+1688	Elige un capacitate de documento pro le commando.
+1689	Plus de un gestor reclama le capacitate de documento “{0}” pro iste commando.
+1690	Omne texto
+1691	Structura del libro
+1692	Regex .NET
+1693	Trovar
+1694	Trovar…
+1695	Documento actual
+1696	 · bloco {0}, texto {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Optiones de cerca
+1699	Le cerca litteral preserva le characteres Unicode exacte. Parola integre usa litteras, signos e numeros Unicode e le tracto basse como characteres de parola. Regex usa correspondentia .NET UTF-16 independente del cultura, con ancoras multilinear, sin modo implicite ubi le puncto include saltos de linea, e con un limite de {0} ms. Nulle accento es removite e nihil es normalisate. Cambiamentos usa su proprie filtro de extractos sin distinction de majusculas.
+1700	fonte brute con schizzos · aperi Codice
+1701	Fonte brute
+1702	texto de verification rendite ab fontes/schizzos valide · aperi le editor active (le intervallo in Codice pote includer marcation)
+1703	Texto rendite
+1704	Resultatos de cerca
+1705	{0} · {1}{2} resultatos · {3}
+1706	EPUB del Revision
+1707	{0} · {1} · {2} · Unicode, sin normalisation
+1708	 · {0}
+1709	 · ressources saltate: {0}
+1710	 · correspondentias que transi limites de files o de contento generate, o sin intervallo secur in le fonte: {0}
+1711	 · ressources illegibile: {0}
+1712	Ignorar majusculas
+1713	Litteral
+1714	Distinguer majusculas
+1715	Resultato sequente
+1716	Previsualisar reimplaciamento
+1717	Previsualisar omne reimplaciamentos
+1718	Resultato precedente
+1719	Fonte brute cerca in tags, attributos e characteres exacte del fonte. Texto rendite cerca in le texto visibile de verification, sin texto celate, tags, scripts e etiquettas de pagina o referentia; le navigation al fonte pote includer marcation intermedie.
+1720	Expression regular (.NET)
+1721	Reimplaciar…
+1722	Le reimplaciamento es texto litteral. Substitutiones de captura o contexto de Regex non es supportate. Reimplaciar in texto rendite preserva le structura in linea e escappa le texto inserite; le fonte brute debe remaner XHTML valide.
+1723	Instrumentos de reimplaciamento
+1724	Fonte del Revision
+1725	Actiones
+1726	Omnes
+1727	Files
+1728	Representation pro le cerca
+1729	Ambito de cerca
+1730	Selige un ambito de cerca e scribe un texto.
+1731	Disfacer reimplaciamento
+1732	Unicode · sin remotion de accentos o normalisation
+1733	Parola integre
+1734	Columna
+1735	Ir al linea
+1736	Ir al linea del fonte
+1737	Linea
+1738	Columna del fonte
+1739	Linea del fonte
+1740	Omne notas
+1741	Auxiliar ·
+1742	Libro {0} {1}{2}
+1743	Ab titulos — le libro non ha un tabula de contento
+1744	{0} (destination mancante)
+1745	Nulle titulos correspondente.
+1746	Displicar omnes
+1747	Plicar omnes
+1748	Displicar {0}
+1749	Plicar {0}
+1750	Monstrar capitulo actual
+1751	Ir al capitulo o section
+1752	Revision modificabile
+1753	{0} · {1} · {2} · {3} · bytes applicate: {4:N0}
+1754	Filtrar contento
+1755	Typos
+1756	Ir al referentia
+1757	Ir al nota
+1758	Imagines
+1759	Il non ha un loco anterior in le chronologia del contento.
+1760	Il non ha un loco posterior in le chronologia del contento.
+1761	Il non ha un titulo anterior in iste libro.
+1762	Il non ha un titulo posterior in iste libro.
+1763	Le nota non es in le libro
+1764	Le referentia non ha un identificator
+1765	Nulle referentia duce a iste nota
+1766	Nota sin referentia
+1767	schizzos non applicate non es listate
+1768	Notas monstrate
+1769	Notas monstrate: {0} de {1} · con problemas: {2}
+1770	Con problemas
+1771	Altere
+1772	Pacchetto e navigation
+1773	Etiquetta EPUB imprimite: {0}. Isto non es un folio del editor o un indice physic del PDF.\n{1} · linea del fonte {2}
+1774	, sol lectura
+1775	 · Sol lectura
+1776	{0} ({1})
+1777	Notas final
+1778	Notas
+1779	Ressources
+1780	Cercar notas
+1781	{0} · {1} · {2} · linea del fonte {3} · {4}
+1782	{0}\n{1} · linea del fonte {2}
+1783	Stilos
+1784	Texto
+1785	Extracto de cambiamento applicate
+1786	Cambiamentos · aperi primo un original e un revision pro comparar los.
+1787	Cambiamentos · filtro {0} · resultatos: {1} · extractos del comparation applicate
+1788	Documento actual · {0} · {1}
+1789	{0} · scribe un texto. Cerca {1} · {2}
+1790	Fonte brute
+1791	Texto de verification rendite
+1792	EPUB del Revision
+1793	Le resultatos de cerca ha cambiate; executa Trovar de novo.
+1794	Cerca in curso… · processamento local
+1795	{0} · {1} · correspondentia in texto rendite · {2} · fonte {3}:{4}
+1796	{0} · {1} · correspondentia in fonte {2}:{3}
+1797	Le libro ha cambiate post le cerca in texto rendite. Executa Trovar de novo.
+1798	Le fonte ha cambiate post iste cerca. Executa Trovar de novo.
+1799	Enter executa le commando seligite · Esc claude
+1800	Commandos correspondente

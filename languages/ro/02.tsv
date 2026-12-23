@@ -1,0 +1,300 @@
+301	ID-ul fragmentului este ambiguu în sursa curentă a destinației: {0}
+302	ID-ul fragmentului lipsește din sursa curentă a destinației: {0}
+303	Această resursă este doar în citire: {0}
+304	Sursa declară codificarea „{0}”, pe care BookProof nu o poate citi. Salvați fișierul ca UTF-8 sau declarați o codificare acceptată. Nu s-a importat nimic.
+305	Folosiți o referință locală explicită, fără spații la început sau la sfârșit.
+306	Rădăcină XHTML
+307	Sintaxă XHTML
+308	Sintaxă XML
+309	{0} Linia {1}, poziția {2}.
+310	Tagul de început „{0}” de pe linia {1}, poziția {2}, nu corespunde cu tagul de sfârșit „{3}”.
+311	Sfârșit neașteptat al fișierului. Următoarele elemente nu sunt închise: {0}.
+312	Sfârșit neașteptat al fișierului la analizarea {0}.
+313	„{0}” este un simbol neașteptat. Simbolul așteptat este „{1}” sau „{2}”.
+314	„{0}” este un simbol neașteptat. Simbolul așteptat este „{1}”.
+315	„{0}” este un simbol neașteptat. Se aștepta un spațiu alb.
+316	„{0}”, valoarea hexazecimală {1}, este un caracter nevalid într-un atribut.
+317	„{0}”, valoarea hexazecimală {1}, este un caracter nevalid.
+318	Un nume nu poate începe cu caracterul „{0}”, valoarea hexazecimală {1}.
+319	Caracterul „{0}”, valoarea hexazecimală {1}, nu poate face parte dintr-un nume.
+320	„]]>” nu este permis în datele de tip caracter.
+321	„{0}” este un nume de atribut duplicat.
+322	„{0}” este un prefix nedeclarat.
+323	Referință la entitatea nedeclarată „{0}”.
+324	A apărut o eroare la analizarea numelui entității (EntityName).
+325	Sintaxă nevalidă pentru o referință de entitate numerică hexazecimală.
+326	Sintaxă nevalidă pentru o referință de entitate numerică zecimală.
+327	Există mai multe elemente rădăcină.
+328	Elementul rădăcină lipsește.
+329	Datele de la nivelul rădăcinii nu sunt valide.
+330	Tag de sfârșit neașteptat.
+331	Există un șir literal neînchis.
+332	Un comentariu XML nu poate conține „--”, iar „-” nu poate fi ultimul caracter.
+333	Declarație XML neașteptată. Declarația XML trebuie să fie primul nod din document, iar înaintea ei nu sunt permise spații albe.
+334	Din motive de securitate, DTD este interzis în acest document XML. Pentru a activa procesarea DTD, setați proprietatea DtdProcessing din XmlReaderSettings la Parse și transmiteți setările metodei XmlReader.Create.
+335	Caracter nevalid în codificarea dată.
+336	Declarație nevalidă a spațiului de nume.
+337	Numărul de versiune „{0}” nu este valid.
+338	Procesul nu poate accesa fișierul „{0}”, deoarece este folosit de alt proces.
+339	Fișierul „{0}” nu a fost găsit.
+340	O parte a căii „{0}” nu a fost găsită.
+341	Accesul la calea „{0}” este refuzat.
+342	Fișierul „{0}” există deja.
+343	Calea „{0}” este prea lungă sau o componentă a căii specificate este prea lungă.
+344	Sistem de fișiere doar în citire: „{0}”
+345	Nu există suficient spațiu pe disc pentru „{0}”.
+346	Nu există suficient spațiu pe disc.
+347	Nu se poate citi dincolo de sfârșitul fluxului.
+348	Un antet local de fișier este deteriorat.
+349	Înregistrarea End of Central Directory nu a fost găsită.
+350	Suma de control CRC32 a datelor extrase nu corespunde cu valoarea așteptată din arhivă.
+351	Intrarea din arhivă a fost comprimată cu o metodă de comprimare neacceptată.
+352	Model nevalid „{0}” la poziția {1}. {2}
+353	Prea puține paranteze ).
+354	Prea multe paranteze ).
+355	Cuantificatorul „{0}” nu urmează după nimic.
+356	Cuantificator imbricat „{0}”.
+357	Set [] neterminat.
+358	Intervalul [x-y] este în ordine inversă.
+359	Clasa \\{0} nu poate fi inclusă într-un interval de caractere.
+360	{{x,y}} nepermis, cu x > y.
+361	Numerele din cuantificatori și ale grupurilor de captură trebuie să fie mai mici sau egale cu Int32.MaxValue.
+362	\\ nepermis la sfârșitul modelului.
+363	Secvență escape necunoscută \\{0}.
+364	Cifre hexazecimale insuficiente sau nevalide.
+365	Proprietate necunoscută „{0}”.
+366	Referință la numărul de grup nedefinit {0}.
+367	Referință la numele de grup nedefinit „{0}”.
+368	Nume de grup nevalid: numele grupurilor trebuie să înceapă cu un caracter de cuvânt.
+369	Construcție de grupare necunoscută.
+370	Motorul de expresii regulate a depășit timpul permis la potrivirea unui model cu un șir de intrare. Motivele pot fi multiple, printre care intrări foarte mari sau reveniri excesive cauzate de cuantificatori imbricați, de referințe inverse și de alți factori.
+371	Octeții {0} de la indexul {1} nu pot fi convertiți din pagina de cod specificată în Unicode.
+372	Raportat de sistem: {0}
+373	Directorul central (Central Directory) este deteriorat.
+374	Numărul de intrări așteptat în End Of Central Directory nu corespunde cu numărul de intrări din Central Directory.
+375	Decalajul până la Central Directory nu încape într-un Int64.
+376	Arhivele divizate sau pe mai multe volume nu sunt acceptate.
+377	Pentru intrările criptate este necesară o parolă.
+378	Comparație
+379	Revenire la editor
+380	2 surse
+381	3 surse
+382	Surse
+383	Revizuire în lot
+384	Alegere fișier…
+385	Proprietăți sursă
+386	Eliminare sursă
+387	OCR original
+388	EPUB curent
+389	PDF scanat
+390	Comparație stiluri
+391	Structură HTML
+392	Opțiuni diferențe
+393	Prima modificare
+394	Ultima modificare
+395	Toate modificările
+396	Confirmate
+397	Restaurate
+398	Omise
+399	Stare modificări
+400	Formatare
+401	Tipuri
+402	Modificări vizibile
+403	Raport de revizuire
+404	Lot
+405	Citire linie cu linie
+406	Surse de referință vizibile
+407	Afișare original de referință
+408	Afișare PDF scanat de referință
+409	Păstrați vizibilă cel puțin o sursă de referință.
+410	Originalul nu mai este afișat. Rămâne atașat, iar comparația nu se modifică.
+411	Originalul este afișat din nou.
+412	Fișierul PDF scanat nu mai este afișat. Rămâne atașat, împreună cu alinierea lui.
+413	Fișierul PDF scanat este afișat.
+414	Atașați un original înainte de a-l afișa.
+415	Atașați un fișier PDF scanat înainte de a-l afișa.
+416	Deschideți spațiul de lucru „Comparație” pentru a alege sursele de referință vizibile.
+417	Revocare
+418	Resursa de aspect trebuie să fie un număr pozitiv finit: {0}
+419	Închidere
+420	Moștenit
+421	Previzualizare
+422	Salvare
+423	Salt la
+424	Utilizările stilului selectat
+425	Import…
+426	{0} · {1}
+427	Aplicare
+428	[spațiu neseparator]
+429	Alegeți înlocuirile de aplicat
+430	Poziția în sursă {0}: {1} · {2} → {3}
+431	HTML curent
+432	Inserare
+433	Limbă
+434	Nespecificat
+435	Secțiunea curentă
+436	Toată cartea
+437	Export…
+438	Modificări propuse: {0}
+439	Selecție
+440	Aliniere la centru
+441	Aliniere la stânga
+442	Aliniere la dreapta
+443	Aplicare în ciorne
+444	Export EPUB
+445	Deschideți mai întâi un fișier EPUB ca revizie.
+446	Redenumire
+447	Validare
+448	Aliniere
+449	Fișiere afectate
+450	Eroare
+451	Avertisment
+452	cursiv
+453	Lipire cu opțiuni
+454	Original
+455	Revizie
+456	Ciornă
+457	Editabil
+458	Doar în citire
+459	Note de subsol
+460	{0} · {1} · {2} · {3}
+461	Text
+462	{0} · {1} · {2}
+463	Ciorne nevalide excluse ({0})
+464	Opțiuni
+465	Modificări
+466	Mutare elemente
+467	Reguli de transformare CSS
+468	Reguli de transformare HTML
+469	Reguli de transformare a textului
+470	CSS
+471	Element
+472	Formatare
+473	Paragraf
+474	Stil
+475	Tipografie
+476	Mai multe grupuri
+477	Elementele următoare din galerie
+478	Elementele anterioare din galerie
+479	Dimensiunea indentării în coloane
+480	Margine stânga
+481	Interlinie
+482	Margine dreapta
+483	{0} {1}
+484	Dezactivat
+485	Activat
+486	{0} · {1}
+487	EPUB p. {0}
+488	Revizuire
+489	Fiecare resursă HTML are propriul editor și propria ciornă. Selecția, tastarea, lipirea și editarea paragrafelor rămân în fișierul respectiv. Unirea sau împărțirea fișierelor EPUB necesită o comandă structurală separată și nu este disponibilă aici.
+490	Mai multe file
+491	Întunecat
+492	Luminos
+493	Cuprins
+494	nicio carte selectată
+495	Potrivire la lățime
+496	Corecții aplicate în ciorna reviziei: {0}.
+497	Sursa, selecția sau profilul s-a modificat cât timp corecțiile erau deschise. Editările mai noi au fost păstrate.
+498	Selectați obiectul corespunzător din document.
+499	XHTML curent
+500	Activat
+501	Dezactivat
+502	Editările neaplicate nu sunt incluse.
+503	Căutarea unui cuvânt în dicționar la clic
+504	Faceți clic pe un cuvânt pentru a-l căuta sau apăsați F2 pentru a edita textul.
+505	La clic
+506	Limba dicționarului
+507	Automat
+508	Căutare cuvânt în dicționar
+509	Caută cuvântul în dicționarele importate pentru limba lui. Se citesc numai aceste fișiere; cuvântul este trimis la wiktionary.org numai când apăsați „Deschidere în Wiktionary”. Un cuvânt care lipsește dintr-un dicționar nu este o greșeală. Dicționarul pe care îl adăugați primește limba din câmpul „Limbă”.
+510	Cuvânt
+511	Căutare
+512	Articole
+513	Dicționare importate
+514	Adăugare dicționar…
+515	Eliminare dicționar
+516	Articole găsite pentru „{1}”: {0}.
+517	Niciun dicționar importat pentru această limbă nu conține „{0}”. Aceasta nu înseamnă că este o greșeală.
+518	Căutarea nu a putut verifica toate dicționarele.
+519	Nu este importat niciun dicționar pentru această limbă ({0}). Adăugați un dicționar StarDict pentru a căuta cuvinte.
+520	limba nu este setată
+521	Tastați un cuvânt sau plasați cursorul într-un cuvânt înainte de a deschide căutarea.
+522	{0} — {1} ({2})\n{3}
+523	exact
+524	diferă literele mari/mici
+525	formă flexionată
+526	altă scriere
+527	{0} · {1} · cuvinte-titlu: {2}
+528	{0} — nu poate fi citit: {1}
+529	S-a adăugat dicționarul „{0}” (cuvinte-titlu: {1}).
+530	{0} a fost eliminat din lista de dicționare; fișierele lui au rămas neatinse.
+531	Dicționarul selectat s-a modificat. Verificați lista actualizată și încercați din nou.
+532	Lista de dicționare nu a putut fi salvată.
+533	Import dicționar StarDict (.ifo)
+534	Dicționarul nu a fost adăugat: {0}
+535	Deschidere în Wiktionary
+536	Deschide în browser pagina cuvântului de pe wiktionary.org. Cuvântul este trimis numai când apăsați acest buton.
+537	Pagina cuvântului de pe {0} a fost deschisă în browser.
+538	Browserul nu a putut fi deschis pentru {0}; nu s-a trimis nimic.
+539	Căutare cuvânt lângă text
+540	Evidențiere
+541	Căutare cuvânt
+542	Setări dicționar
+543	Adăugare notă
+544	{0} · {1}
+545	Se citesc numai dicționarele importate. Cuvântul este trimis numai când deschideți Wiktionary.
+546	Dicționar
+547	Editați acest paragraf în „Cod” pentru a-i păstra marcajul XHTML.
+548	Paragraful selectat nu mai există.
+549	O înlocuire nu poate trece de limita unui fișier XHTML. Înlocuiți separat în fiecare fișier.
+550	Pagina EPUB {0}
+551	 · #{0}
+552	Deschideți mai întâi un fișier EPUB editabil ca revizie.
+553	Intervale de înlocuire suprapuse sau nevalide în {0}
+554	Intervale de text redat suprapuse în {0}
+555	Substituțiile regex de captură sau de context nu sunt acceptate în textul de înlocuire. Folosiți un text literal fără $1, ${{name}}, $&, $$ sau alte substituții asemănătoare.
+556	Căutare în textul redat
+557	Înlocuirea nu poate împărți un scalar Unicode. Ajustați expresia regulată astfel încât să se potrivească cu caractere complete.
+558	Înlocuirea este disponibilă numai pentru conținutul editabil al reviziei.
+559	Selectați mai întâi un rezultat al căutării din revizie.
+560	Intervalul de text redat nu are o corespondență sigură. Repetați găsirea.
+561	Revizia s-a modificat. Previzualizați din nou înlocuirea.
+562	Sursa s-a modificat. Nu s-a înlocuit nimic; previzualizați din nou: {0}
+563	Sursa s-a modificat după căutare. Repetați găsirea: {0}
+564	Această potrivire din textul redat include un separator generat sau o limită de text neacceptată ori parțială. Selectați text complet dintr-un singur fișier și reîncercați.
+565	Sursă activă.
+566	{0} · {1} · {2} · {3}
+567	Liniile punctate verticale marchează conținutul fără corespondent. Liniile punctate orizontale marchează spațiul adăugat pentru alinierea textului care corespunde.
+568	Imagine din carte
+569	Vedeți în „Cod” referința imaginii {0}.
+570	Această pagină nu are text sau imagini pe care să se poată așeza cerneala.
+571	Cerneală pe pagină
+572	{0} nu se poate afișa.
+573	Deschideți elementul <{0}> în „Cod” pentru a-i vedea conținutul.
+574	Textul paragrafului
+575	Intervale cu formatare directă: {0}
+576	Rigla vizualizării documentului, în pixeli CSS
+577	Ciornă neaplicată.
+578	Faceți clic acolo unde doriți să tastați sau apăsați F2 pentru a edita textul selectat.
+579	Selectați această imagine, apoi folosiți „Inserare sau editare imagine” pentru a-i modifica sursa și descrierea accesibilă.
+580	{0} · grosime {1} · lățime {2} · {3} · glife: {4:N0}
+581	AaBbCc 0123 ĂăÂâÎîȘșȚț
+582	oblic
+583	drept
+584	{0} × {1} pixeli
+585	Ciornă neaplicată nevalidă.
+586	Nu există previzualizare pentru acest tip de resursă.
+587	Deschidere în Cod
+588	Selectați și copiați text. Această sursă nu poate fi modificată.
+589	Redimensionare coloane sursă {0} și {1}
+590	Redimensionare panouri Cod și Proiectare
+591	Redimensionare a celor două vizualizări ale documentului
+592	Trageți sau folosiți tastele săgeată stânga/dreapta pentru a redimensiona. Tasta Home sau dublu clic egalizează panourile.
+593	Trageți sau folosiți tastele săgeată sus/jos pentru a redimensiona. Tasta Home sau dublu clic egalizează panourile.
+594	Trageți sau folosiți tastele săgeată stânga/dreapta pentru a redimensiona. Tasta Home sau dublu clic egalizează toate coloanele sursă.
+595	{0} · {1}
+596	Fără previzualizare: acești octeți nu formează un font lizibil.
+597	Fără previzualizare: acești octeți nu formează o imagine lizibilă.
+598	Editările modifică ciorna reviziei. Aplicarea, salvarea și exportul nu suprascriu niciodată sursa originală.
+599	Ciornă nevalidă
+600	Sursă nevalidă

@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Alte linii modificate care nu sunt afișate: {0}.
+5	Folosire în etapă
+6	Acceptată · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Respinsă · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Modificarea {0} a regulii „{1}” din {2} este {3}. Valoarea efectivă {4} înainte: {5}; după: {6}.
+9	Modificarea {0} a regulii „{1}” din {2} este {3}. Valoarea efectivă {4} înainte: {5}; după: {6}. O declarație din foaia de stil marcată ca importantă are prioritate față de noua declarație.
+10	{0} ({1})
+11	Operații de stil
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Modificări propuse: {0}. Elemente selectate: {1}. Documente modificate: {2}. Modificări fără efect din cauza unei foi de stil: {3}.
+15	Regulile rulează în ordinea din listă. Fiecare regulă modifică atributul style al elementelor alese de selectorul ei în documentele de conținut ale reviziei; nu se editează nicio foaie de stil și nu se încarcă sau execută nimic. O rulare de probă nu modifică nimic; „Aplicare” scrie modificările acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
+16	Profilul de validare activ nu permite stiluri inline, așa că aplicarea va fi refuzată; permiteți-le mai întâi în profilul de validare.
+17	atributul style
+18	nedeclarat
+19	Acceptată · {0}. {1} · {2} · {3}: {4} → {5}
+20	Nu poate fi acceptată · {0}. {1} · {2} · {3}: un link din {5} duce la „{4}”
+21	Respinsă · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operație
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector sau XPath
+25	Modificări propuse: {0}. Elemente selectate: {1}. Documente modificate: {2}. Modificări care ar rupe un link: {3}.
+26	Regulile rulează în ordinea din listă. Fiecare regulă selectează elemente din corpul documentelor de conținut ale reviziei, printr-un selector CSS sau printr-o expresie XPath care începe cu o bară oblică (numele elementelor primesc prefixul h:), și le redenumește, le încadrează, le desface sau le elimină ori modifică un atribut. Selectorii citesc documentele așa cum sunt înainte de rularea regulilor. Scripturile, rutinele de tratare a evenimentelor, conținutul încorporat și referințele la distanță sunt refuzate, iar o modificare care ar rupe un link nu poate fi acceptată. O rulare de probă nu modifică nimic; „Aplicare” scrie modificările acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
+27	(eliminat)
+28	Destinație
+29	Mutați elementele alese de selectorul sursă înaintea, după sau în interiorul singurului element ales de selectorul destinației în același document. Se acceptă un selector CSS sau o expresie XPath care începe cu / sau (. Rularea de probă nu modifică nimic; ID-urile se mută împreună cu elementele lor, astfel încât linkurile rămân funcționale.
+30	{0}: {1} nu se poate muta: {2}
+31	{0}: {1} → {2}; ID-uri care se mută: {3}
+32	Liniile de unde se mută și unde se inserează
+33	niciunul
+34	Rulați previzualizarea pentru a vedea ce s-ar muta.
+35	Selectorul elementelor de mutat nu alege nimic în carte.
+36	Poziție
+37	După destinație
+38	Înaintea destinației
+39	La începutul destinației
+40	La sfârșitul destinației
+41	Mutări planificate
+42	Elemente care se mută: {0}; documente: {1}.
+43	destinația alege mai multe elemente
+44	destinația se află în interiorul unui element mutat
+45	destinația nu este în acest document
+46	destinația nu admite aceste elemente în acel loc
+47	Un document refuză mutarea; nu se poate scrie nimic.
+48	Elemente de mutat
+49	Acceptare
+50	Acceptare toate
+51	Acceptate: {0} din {1}.
+52	Aplicare modificări acceptate
+53	Acceptată · {0}. {1} · {2}: „{3}” → „{4}”
+54	Respinsă · {0}. {1} · {2}: „{3}” → „{4}”
+55	acceptată
+56	respinsă
+57	Modificări propuse
+58	Sursa cu modificările acceptate
+59	Sursa înainte
+60	Modificarea {0} a regulii „{1}” din {2} este {3}.
+61	Modificarea {0} a regulii „{1}” din {2} este {3}. Citește text scris de modificările {4}, așa că este acceptată numai împreună cu ele și este afișată acolo unde se află textul lor inițial.
+62	Selectați o modificare pentru a-i compara sursa înainte și după.
+63	Sursa așa cum este scrisă
+64	Rulare de probă
+65	{0} {1}
+66	Rularea de probă a fost refuzată: {0}
+67	Faceți o rulare de probă pentru a vedea lista modificărilor pe care le-ar face regulile. Nimic nu se modifică până când nu le aplicați.
+68	Se rulează regulile pe copii ale reviziei…
+69	A rulat numai „{0}”; „Aplicare” scrie doar modificările ei acceptate.
+70	Rulare de probă a regulii selectate
+71	Regulile s-au modificat după rularea de probă. Repetați-o pentru a vedea modificările acestor reguli.
+72	Modificări propuse: {0}. Potriviri: {1}. Documente modificate: {2}. Potriviri goale omise: {3}.
+73	↵
+74	Respingere
+75	Respingere toate
+76	Adăugare regulă
+77	Regula {0}
+78	Documentele citite de regulă
+79	Regulă activată
+80	Potrivire
+81	Reguli
+82	Text literal
+83	Potrivire litere mari și mici
+84	Mutare în jos
+85	Mutare în sus
+86	Nume
+87	Încă nu există reguli. Adăugați o regulă pentru a începe.
+88	Găsire
+89	Expresie regulată
+90	Eliminare regulă
+91	Înlocuire cu
+92	{0}. {1}
+93	{0} · modificări: {1}, potriviri: {2}
+94	{0} (dezactivată)
+95	{0} (nu poate rula)
+96	Domeniu
+97	Toate documentele de conținut
+98	Documente alese
+99	Numai cuvinte întregi
+100	Export reguli
+101	Reguli exportate în {1}: {0}.
+102	Regulile rulează în ordinea din listă pe textul documentelor de conținut ale reviziei, niciodată pe marcajul lor. O rulare de probă nu modifică nimic; „Aplicare” scrie modificările acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
+103	Import reguli
+104	Reguli importate din {1}: {0}; repetați rularea de probă.
+105	Regulile nu au fost exportate: {0}
+106	Regulile nu au fost importate: {0}
+107	⇥
+108	{0}. Indicii: {1}
+109	{0} · {1}
+110	încredere ridicată
+111	încredere scăzută
+112	încredere medie
+113	− {0}
+114	+ {0}
+115	 ·
+116	;
+117	{0}: {1}
+118	Propune reparații ale textului OCR în toate documentele de conținut ale reviziei. Fiecare regulă este dezactivată până când o activați și propune o modificare numai acolo unde indiciile o susțin. Notele, linkurile și marcatorii goi cu semnificație se păstrează. Previzualizarea citește copii ale reviziei și ale ciornelor ei valide. Verificați fiecare propunere împreună cu indiciile ei, apoi aplicați-le pe cele acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
+119	Scriere ASCII (cu pierderi)
+120	Scrie în ASCII literele cu semne diacritice, de exemplu đ ca dj și ß ca ss. Fiecare modificare pierde informații și poartă un avertisment; un cuvânt fără scriere ASCII, de exemplu unul chirilic, rămâne așa cum este scris.
+121	{0} ⚠
+122	Chirilică sârbă în latină
+123	Normalizează textul autorului din toate documentele de conținut ale reviziei, niciodată marcajul, atributele, comentariile, codul sau adresele. Previzualizarea citește copii ale reviziei și ale ciornelor ei valide; verificați fiecare modificare și aplicați-le pe cele acceptate într-un singur pas, pe care „Anulare” îl desface. Originalul nu se modifică niciodată.
+124	Normalizare
+125	Latină sârbă în chirilică
+126	Respectă regulile documentate, fără niciun dubiu.
+127	Scrie toate ghilimelele, punctele de suspensie și liniuțele în ASCII, pentru sistemele care nu acceptă altceva.
+128	Punctuație simplă
+129	Convertește cuvinte întregi din textul în limba sârbă. Textul în altă limbă, cuvintele străine, cifrele romane, codul și adresele rămân așa cum sunt scrise; un lj, nj sau dž ambiguu ori o posibilă cifră romană se convertește cu un avertisment.
+130	Scrie ghilimelele, apostrofurile, liniuțele și punctele de suspensie așa cum le scrie limba fiecărui text: „…“ în sârbă, “…” în engleză. Textul fără limbă urmează limba cărții; un semn fără pereche rămâne așa cum este scris.
+131	Punctuație tipografică
+132	Se convertește și textul care nu declară o limbă
+133	Modificarea {0} ({1}) din {2} este {3}. {4}
+134	{0} · {1}
+135	{0}: „{1}” · {2}
+136	Lăsate așa cum sunt scrise
+137	Previzualizare
+138	Previzualizați modificările pentru a le vedea în listă. Nimic nu se modifică până când nu le aplicați pe cele acceptate.
+139	Se citesc copii ale reviziei…
+140	Opțiunile s-au modificat după previzualizare. Previzualizați din nou pentru a vedea modificările acestor opțiuni.
+141	Modificări propuse: {0}. Documente modificate: {1}. Locuri lăsate așa cum sunt scrise: {2}.
+142	Stocare setări
+143	fără sfârșit de pagină
+144	sfârșit de pagină înainte
+145	începe pe o pagină din dreapta
+146	începe pe o pagină din stânga
+147	 /
+148	Potrivirea {0}: {1} în {2}, linia {3}, coloana {4}, elementul <{5}>, ancora #{6}. Sursa este afișată așa cum este scrisă; cartea nu se modifică.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Previzualizați setările pentru a vedea ce potriviri au. Previzualizarea nu modifică nimic.
+151	Setările s-au modificat după previzualizare. Previzualizați din nou pentru a vedea ce potriviri au aceste setări.
+152	Previzualizează unde găsește imprimarea începuturile de capitol, sfârșiturile de pagină, începutul lecturii, prima imagine și intrările din cuprins în fiecare document din ordinea de citire a reviziei. Previzualizarea citește copii ale reviziei și ale ciornelor ei valide și afișează fiecare potrivire cu documentul, linia, coloana și elementul ei. Nimic nu se modifică în carte: „Stocare setări” păstrează aceste setări în profilul de imprimare într-un singur pas, pe care comanda „Anulare” din inspector îl desface. Originalul nu se modifică niciodată.
+153	Detectare structură
+154	Început de capitol ({0})
+155	Nivel de cuprins {0}
+156	Regulă de sfârșit de pagină ({0})
+157	Prima imagine, omisă la imprimare: {0}
+158	Lectura începe aici
+159	linie deasupra, {0}
+160	Începuturi de capitol: {0}. Sfârșituri de pagină: {1}. Intrări din cuprins pe niveluri: {2}. Documente necitite: {3}.
+161	Documente necitite
+162	Adăugare etapă CSS
+163	Adăugare etapă HTML
+164	Adăugare etapă de mutare
+165	Adăugare etapă de text
+166	S-a aplicat planul într-un singur pas. Etape: {0}; documente: {1}.
+167	Aplicare etape alese
+168	{0} (se bazează pe o modificare respinsă)
+169	{0} (nouă)
+170	{0}. {1} · {2}: „{3}” → „{4}”
+171	;
+172	Documente modificate de plan
+173	Modificări propuse
+174	Nu se mai propun după o respingere anterioară: {0}
+175	Planul a rulat din nou. Modificări scrise: {0}, respinse: {1}, care nu se mai propun: {2}.
+176	Liniile modificate din documentul ales
+177	Rulare de probă a planului
+178	Rularea de probă a fost oprită; nu s-a modificat nimic.
+179	Planul nu poate fi aplicat: {0}
+180	Planul s-a modificat; faceți o rulare de probă înainte de a-l aplica.
+181	Rulare de probă, etapa {0} din {1}: {2}
+182	Se pornește rularea de probă…
+183	Rulare de probă. Etape rulate: {0}; modificări: {1}; documente: {2}. Încă nu s-a aplicat nimic.
+184	Editare reguli
+185	Export plan
+186	Import plan
+187	Mutare
+188	Eliminare etapă
+189	{0}. {1}: modificări {2}, documente {3}
+190	{0}. {1}: refuzată — {2}
+191	{0}. {1}: nu a rulat
+192	Rulare de probă pe etape
+193	Etapa {0} rulează pe toate documentele de conținut.
+194	Regulile etapei {0} au fost păstrate; rulați planul din nou.
+195	Etapa {0} rulează acum ca etapa {1}.
+196	Etapa {0} este dezactivată.
+197	Etapa {0} rulează din nou.
+198	Etapa {0} a fost eliminată din plan.
+199	Ce a făcut fiecare etapă; se aplică etapele alese
+200	{0}. {1} · {2} · reguli: {3}
+201	{0}. {1} · {2} · reguli: {3} · dezactivată
+202	Documentele pe care rulează etapa aleasă (niciunul ales: toate documentele de conținut)
+203	Documente alese pe care rulează etapa {0}: {1}.
+204	Etapele planului
+205	Activare sau dezactivare
+206	Modificările acceptate lasă toate documentele așa cum erau, prin urmare nu s-a scris nimic.
+207	S-au aplicat într-un singur pas modificările CSS acceptate ({0}) în documentele reviziei ({1}); „Anulare” le desface.
+208	S-au aplicat într-un singur pas propunerile euristice acceptate ({0}) în documentele reviziei ({1}); „Anulare” le desface.
+209	S-au aplicat într-un singur pas modificările HTML acceptate ({0}) în documentele reviziei ({1}); „Anulare” le desface.
+210	Elemente mutate: {0}; documente: {1}.
+211	S-au aplicat într-un singur pas modificările de normalizare acceptate ({0}) în documentele reviziei ({1}); „Anulare” le desface.
+212	Proiectul s-a modificat cât timp verificarea structurii era deschisă, așa că setările ei nu au fost stocate.
+213	Setările de structură au fost stocate în profilul de imprimare; comanda „Anulare” din inspector desface acest pas. Cartea nu a fost modificată.
+214	Profilul de imprimare conține deja aceste setări de structură, așa că nu s-a stocat nimic.
+215	S-au aplicat într-un singur pas modificările de transformare acceptate ({0}) în documentele reviziei ({1}); „Anulare” le desface.
+216	Plan de automatizare
+217	Etape exportate în {1}: {0}.
+218	Etape importate din {1}: {0}.
+219	{0} nu a fost importat: {1}
+220	Automatizare
+221	Plan
+222	Rulare
+223	Planul de automatizare nu are încă nicio etapă.
+224	Rularea de probă a planului este în curs.
+225	Faceți mai întâi o rulare de probă a planului.
+226	Alegeți cel puțin o etapă care a rulat.
+227	ID-ul {0} este deja folosit în acest document.
+228	Numele unei ancore trebuie să fie un ID XML valid: o literă sau o liniuță de subliniere urmată de litere, cifre, cratime, puncte sau liniuțe de subliniere.
+229	Alegeți un element inline acceptat, care nu este gol, pentru a-l desface.
+230	Alegeți un element inline acceptat pentru încadrare.
+231	Alegeți text simplu, formatare acceptată sau potrivire cu stilul destinației.
+232	Textul din clipboard conține caractere care nu pot fi stocate în XHTML.
+233	Conținutul din clipboard depășește limita de lipire. Lipiți o selecție mai mică.
+234	Clipboardul nu conține text acceptat care să poată fi lipit.
+235	Marcajul din clipboard are prea multe niveluri imbricate. Lipiți-l ca text simplu.
+236	Blocurile selectate nu pot fi editate împreună fără a-și pierde structura sau identitatea.
+237	Această selecție nu poate fi împărțită și nu poate primi un sfârșit de linie în „Proiectare”.
+238	Aceste blocuri nu pot fi unite fără a-și pierde structura sau atributele.
+239	Primul element nu poate fi indentat, deoarece nu are înaintea lui un alt element de listă.
+240	Destinația unui fragment trebuie să indice un ID existent într-o resursă XML.
+241	Linkurile pot folosi resurse locale ale cărții sau adrese URL explicite http, https, mailto și tel. Schemele URL executabile și celelalte scheme sunt blocate.
+242	Introduceți o referință de link fără spații la început sau la sfârșit și fără caractere de control.
+243	Această listă conține și alte elemente decât cele de listă. Verificați-i structura în „Cod”.
+244	Pentru micșorarea indentului, lista imbricată trebuie să fie ultimul conținut din elementul ei părinte. Verificați în „Cod” conținutul care urmează după ea.
+245	Plasați cursorul în textul unui paragraf sau al unui titlu pentru a insera o ancoră.
+246	Plasați cursorul într-un element XHTML sau selectați-i conținutul.
+247	Plasați cursorul într-un element sau tag XML.
+248	Plasați cursorul acolo unde trebuie să apară separatorul tematic, fără nicio selecție.
+249	Profilul de validare activ nu permite structura lipită.
+250	Redenumire tag de închidere
+251	Redenumire tag de deschidere
+252	Redenumiți numai între tagurile inline acceptate sau între tagurile de paragraf și de titlu. Containerele structurale și elementele străine trebuie editate explicit în sursă.
+253	Plasați cursorul într-un element din corpul documentului pentru a-i edita atributele.
+254	Selectați paragrafe alăturate sau elemente alăturate din aceeași listă XHTML.
+255	Selectați elemente de listă pentru a le mări sau micșora indentul.
+256	Selectați mai întâi conținutul din sursă care trebuie încadrat.
+257	{0} apare de două ori.
+258	{0} nu este un nume sau o valoare de atribut validă.
+259	Elementul s-a modificat înainte de aplicarea atributelor. Deschideți din nou „Atribute”.
+260	ID-ul {0} este deja folosit în acest document.
+261	{0} nu este un ID valid; un ID este un nume XML fără spații și fără două puncte.
+262	Încă există linkuri sau referințe la ID-ul {0} (număr: {1}); modificați-le sau redenumiți ID-ul.
+263	Un separator tematic se plasează în textul unui paragraf sau între blocurile corpului ori ale unei secțiuni, nu în titluri, liste, tabele sau formatare inline.
+264	Acest element conține blocuri sau conținut neacceptat; redenumiți-l explicit în sursă.
+265	Desfaceți numai conținut de tip frază acceptat, aflat într-un părinte compatibil.
+266	Desfacerea ar elimina atribute precum ID-uri, limbă, clase sau referințe. Editați-le mai întâi explicit în sursă.
+267	Încadrați numai conținut complet de tip frază din corpul XHTML; blocurile și elementele neacceptate trebuie editate explicit în sursă.
+268	Un document de conținut EPUB trebuie să aibă o rădăcină html în spațiul de nume XHTML.
+269	Un tag XML este incomplet.
+270	Alegeți o coloană din linia sursă selectată.
+271	Alegeți o linie din sursa curentă.
+272	Alegeți un fișier EPUB, HTML sau XHTML.
+273	Alegeți o destinație .epub pentru copia revizuită.
+274	Sintaxă CSS
+275	Documentul depășește limita de 64 MiB.
+276	Resursă EPUB duplicată: {0}
+277	Resursă duplicată: {0}
+278	Fișierul EPUB depășește limita de dimensiune după decomprimare.
+279	Fișierul EPUB nu are niciun document XHTML lizibil în ordinea de citire.
+280	Din fișierul EPUB lipsește META-INF/container.xml.
+281	Fișierul de pachet EPUB lipsește.
+282	Calea pachetului EPUB lipsește.
+283	Sursa EPUB trebuie să aibă o rădăcină html în spațiul de nume XHTML.
+284	Exportul EPUB necesită un fișier EPUB ca revizie.
+285	Exportul trebuie să creeze o copie revizuită separată. Alegeți altă cale decât cea a originalului, a reviziei, a fișierului PDF sau a proiectului.
+286	Fișierul depășește limita de intrare de 512 MiB.
+287	Cale EPUB absolută nevalidă.
+288	Sintaxă CSS nevalidă.
+289	Linia {0}, coloana {1}: {2}
+290	{0}: {1}
+291	Document lipsă din ordinea de citire: {0}
+292	Se pot edita numai documente de conținut HTML/XHTML.
+293	Aici se pot deschide numai referințe la resurse din cartea încărcată.
+294	Destinația referinței nu este o resursă din cartea încărcată: {0}
+295	Această resursă nu poate fi înregistrată în manifestul EPUB al reviziei.
+296	Conținutul resursei trebuie inițializat.
+297	Manifestul are înregistrări contradictorii pentru această resursă. Rezolvați-le în „Cod” înainte de a o edita.
+298	Resursa nu mai există: {0}
+299	Calea resursei iese în afara cărții.
+300	Selectați un document de conținut HTML/XHTML.

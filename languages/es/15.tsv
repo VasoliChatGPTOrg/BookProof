@@ -1,0 +1,300 @@
+4201	El perfil de validación activo no permite elementos de ancla ni atributos href.
+4202	El perfil de validación activo no permite los elementos o atributos de tabla que requiere este comando.
+4203	El perfil de validación activo no permite este elemento de leyenda.
+4204	Esta figura o tabla tiene varias leyendas. Corrija su XHTML antes de editar la leyenda.
+4205	Elija un recurso de imagen del libro cargado.
+4206	El portapapeles no contiene ninguna tabla ni texto separado por tabulaciones.
+4207	La tabla copiada tiene celdas combinadas; copie una tabla sin celdas que ocupen varias filas o columnas.
+4208	Editar metadatos de la marca de página
+4209	Las dimensiones de la imagen deben ser números enteros positivos de píxeles, o estar vacías para el tamaño automático.
+4210	Una imagen importada no debe superar el límite de 64 MiB por recurso.
+4211	Elija una imagen PNG, JPEG, GIF o WebP.
+4212	Coloque el cursor en un párrafo del cuerpo o en un encabezado. La nueva tabla se inserta después de ese bloque.
+4213	Seleccione un solo enlace existente para editarlo, o contenido de texto sin enlaces. No se admiten enlaces anidados ni superpuestos.
+4214	Coloque un solo cursor en el texto del cuerpo o seleccione una marca de página existente.
+4215	La Revisión o sus borradores cambiaron mientras se preparaba la marca de página. Vuelva a intentarlo con el código fuente actual.
+4216	El ID de la marca debe ser único en su documento XHTML.
+4217	Escriba un nombre XML válido para el ID de la marca, sin espacios.
+4218	Escriba el rótulo de la página impresa.
+4219	El perfil de validación activo no permite este cambio de la marca de página.
+4220	Seleccione una figura o tabla para editar su leyenda.
+4221	Seleccione el texto que quiere enlazar o coloque el cursor dentro de un enlace existente.
+4222	Para dividir una celda, coloque el cursor en una que ocupe varias filas o columnas.
+4223	Coloque primero el cursor dentro de una celda de tabla.
+4224	Para combinar celdas, seleccione texto en dos o más celdas de una misma tabla.
+4225	Elija dimensiones de tabla positivas dentro de los límites admitidos de filas, columnas y celdas, y coloque el cursor sin seleccionar texto.
+4226	Las celdas seleccionadas difieren en el tipo, el ámbito o las referencias de encabezado; la tabla no cambió.
+4227	Para combinar hace falta un rectángulo de celdas completas dentro de un mismo grupo de filas; la tabla no cambió.
+4228	Una tabla debe conservar al menos una fila y una columna.
+4229	Esta tabla tiene una estructura de filas, columnas o celdas combinadas incompleta o no admitida. Edítela en Código antes de usar los comandos de tabla.
+4230	El libro no tiene ninguna figura con leyenda.
+4231	Actualizar imagen en el código fuente
+4232	Actualizar enlace en el código fuente
+4233	Cambió el código fuente, la selección, los borradores de destino o el perfil. Abra de nuevo el editor de enlaces para el contenido actual.
+4234	Enlace actualizado en el borrador activo. Deshacer restaura el marcado anterior.
+4235	Cambió el código fuente, la selección, los recursos o el perfil de validación. Abra de nuevo el editor de imágenes para el contenido actual.
+4236	La imagen y el manifiesto se actualizaron en una sola transacción. Deshacer restaura el punto anterior del código fuente.
+4237	Atributos de la imagen actualizados en el borrador activo. Deshacer restaura el marcado anterior.
+4238	Tabla actualizada en el borrador activo. Deshacer restaura su contenido y estructura anteriores.
+4239	Cambió el código fuente, la selección o el perfil de validación. Abra de nuevo el editor de tablas para el contenido actual.
+4240	Alineación de la imagen aplicada.
+4241	Referencia cruzada a {0} añadida al borrador.
+4242	Leyenda aplicada.
+4243	El libro no tiene ninguna figura con leyenda, así que no hay nada que incluir en la lista.
+4244	Figuras con leyenda que se incluirán en orden de lectura: {0}.
+4245	Figuras con leyenda que se incluirán en orden de lectura: {0}. Sin identificador único, se incluirán sin enlace: {1}.
+4246	{0}. {1}  ({2})
+4247	Lista de figuras generada; figuras: {0}.
+4248	El contexto de la marca de página cambió mientras el editor estaba abierto. Sus cambios más recientes se conservaron.
+4249	Marca de página actualizada; el texto y los espacios entre palabras se conservan.
+4250	El código fuente o el cursor cambió mientras se nombraba el ancla; no se insertó nada.
+4251	Se insertó el ancla {0} en el borrador; los enlaces ya pueden apuntar a ella.
+4252	Referencia de la nota al pie quitada.
+4253	Notas al pie renumeradas; documentos: {0}.
+4254	Quitar nota al pie
+4255	¿Eliminar la tabla seleccionada, incluidas sus filas y su leyenda?
+4256	Estructura de la lista actualizada en el borrador compartido. Puede deshacer el cambio; use Aplicar para llevarlo a la Revisión.
+4257	Abra el PDF escaneado y calibre sus páginas antes de usar una página del PDF para una marca.
+4258	La página {0} del PDF no tiene un rótulo impreso calibrado; calíbrela antes de insertar una marca a partir de ella.
+4259	Varios rótulos impresos corresponden a la página {0} del PDF; elija el rótulo en el editor de marcas.
+4260	¿Quitar la imagen seleccionada de este documento? El archivo de imagen seguirá en el libro.
+4261	Eliminar tabla
+4262	Insertar leyenda
+4263	Lista de figuras
+4264	Quitar imagen
+4265	Imagen seleccionada quitada
+4266	Tabla seleccionada eliminada
+4267	Se insertó un corte temático en el borrador; Deshacer lo quita junto con la posible división del párrafo.
+4268	Lista con viñetas
+4269	Lista numerada
+4270	Aumentar sangría de la lista
+4271	Reducir sangría de la lista
+4272	Nota al final
+4273	Corte temático
+4274	Avanzar página impresa
+4275	Usar página del PDF para la marca
+4276	Zoom del origen activo
+4277	El contenido del libro se procesa localmente
+4278	Vista previa calculada
+4279	Cascada
+4280	Acoplar abajo
+4281	Acoplar a la izquierda
+4282	Acoplar a la derecha
+4283	Las herramientas acopladas requieren contenido de control.
+4284	Arrastre para mover esta pestaña; arrástrela fuera del espacio de trabajo para ponerla en una ventana flotante.
+4285	Poner en ventana flotante
+4286	Ocultar panel
+4287	Ocultar panel (se vuelve a abrir desde Vista)
+4288	DOM
+4289	Elemento de estado {0} no válido o duplicado.
+4290	Procesamiento local
+4291	Mover, poner en ventana flotante u ocultar panel
+4292	Ningún cambio seleccionado.
+4293	Opciones ▾
+4294	Opciones del panel {0}
+4295	CSS del autor calculado para la selección, antes de los ajustes locales de fuente y zoom de lectura. Mixto significa que los párrafos seleccionados tienen valores diferentes.
+4296	Fijar panel
+4297	Imprimir
+4298	La lectura, la edición, la comparación, la validación y la representación del PDF procesan localmente el contenido del libro.
+4299	Restablecer zoom
+4300	✓ Guardado
+4301	Seleccione un párrafo
+4302	Seleccione un párrafo para examinar su estructura.
+4303	Seleccione un párrafo para examinarlo o aplicarle un estilo.
+4304	Semántica
+4305	Vista previa de diseño · sin acciones sobre el libro · procesamiento local
+4306	Borradores: {0}
+4307	Problemas: {0}
+4308	Acercar
+4309	Alejar
+4310	Añadir grupo
+4311	Añadir pestaña
+4312	Aplicar todos los borradores de código fuente
+4313	Comandos
+4314	Tamaño del comando
+4315	Solo icono
+4316	Grande
+4317	Pequeño
+4318	Personalizar espacio de trabajo y cinta
+4319	Decidir más tarde
+4320	Descartar todas las versiones
+4321	Una marca de borrador indica que hay cambios del código fuente aún sin aplicar. Aplicar lleva a la Revisión todos los borradores pendientes, incluidos los de CSS y los de pestañas inactivas, después de validarlos. Guardar escribe el proyecto; Exportar escribe una copia de la Revisión. Aplicar un borrador no guarda el proyecto.
+4322	Código fuente abierto de la Revisión
+4323	errores de sintaxis
+4324	sin errores de sintaxis
+4325	Duplicar
+4326	Historial
+4327	sin borrador pendiente
+4328	{0} · {1} · Deshacer: {2} · Rehacer: {3}
+4329	Borrador del código fuente activo: {0}
+4330	No hay ningún paso disponible en el historial.
+4331	borrador con errores de sintaxis
+4332	Hay borradores sin resolver que bloquean el historial aplicado.
+4333	Código y Diseño comparten el historial del borrador del código fuente activo. Las transacciones aplicadas de la Revisión comparten un historial limitado de Deshacer y Rehacer para correcciones, reemplazos y cambios de estructura. Resuelva todos los borradores pendientes antes de recorrer el historial aplicado.
+4334	Transacción aplicada de la Revisión
+4335	disponible
+4336	no disponible
+4337	Transacciones de la Revisión. Deshacer: {0}; Rehacer: {1} · conservado: {2:0.0} MiB · puntos antiguos descartados: {3}.
+4338	borrador sin errores de sintaxis
+4339	Nombre de la disposición
+4340	La disposición guarda los paneles, los tamaños y las vistas de los orígenes. Se guarda con sus preferencias y se puede usar en todos los proyectos.
+4341	Una disposición guardada tiene este nombre. Al guardar, se reemplaza.
+4342	Este es el nombre de una disposición integrada. Elija otro nombre.
+4343	Otra disposición guardada tiene este nombre.
+4344	El nombre es demasiado largo.
+4345	Cambie el nombre de sus disposiciones guardadas, cópielas o elimínelas. Las disposiciones integradas no se pueden cambiar.
+4346	Administrar disposiciones
+4347	Administrar espacios de trabajo
+4348	Cambie el nombre de sus propios espacios de trabajo, cópielos o elimínelos. Los espacios de trabajo integrados no se pueden cambiar.
+4349	Mover antes
+4350	Mover después
+4351	Grupo nuevo
+4352	Pestaña nueva
+4353	No hay borradores pendientes. Puede que aún haya que guardar cambios aplicados del proyecto.
+4354	Aún no hay disposiciones guardadas. Use Guardar disposición actual para añadir una.
+4355	Aún no tiene espacios de trabajo propios. Use Personalizar espacio de trabajo y cinta para crear uno.
+4356	No se detectaron errores de sintaxis. Este borrador aún debe aplicarse, y el perfil de validación activo debe permitirlo.
+4357	Abrir borrador seleccionado
+4358	{0} · {1} · {2}:{3}
+4359	Borradores pendientes: {0} · con errores de sintaxis: {1}
+4360	Borradores pendientes
+4361	Colocar en el grupo seleccionado
+4362	Proyecto guardado
+4363	El proyecto tiene cambios sin guardar.
+4364	Recuperar trabajo sin guardar
+4365	BookProof terminó sin cerrar este trabajo. Elija una versión para abrirla como trabajo sin guardar; restaurarla no guarda el proyecto, que solo se escribe cuando usted elija Guardar.
+4366	{0:g} · {1} · borradores: {2} · no válidos: {3}
+4367	Versiones de recuperación
+4368	Rehacer
+4369	Cambiar nombre de la disposición «{0}»
+4370	Restaurar versión seleccionada
+4371	Aplicar borradores seleccionados
+4372	Eliminar
+4373	Guardar disposición actual
+4374	Buscar comandos…
+4375	Seleccione los borradores de código fuente válidos que quiere aplicar. Los no seleccionados seguirán pendientes.
+4376	Deshacer
+4377	Comando desconocido: {0}
+4378	Proyecto sin guardar
+4379	Nombre de la pestaña o del grupo
+4380	Nombre del espacio de trabajo
+4381	Otro espacio de trabajo conservado ya tiene este nombre.
+4382	Se abre con
+4383	Pestañas, grupos y comandos propios
+4384	Pestañas propias
+4385	Pestañas integradas
+4386	Dónde se muestra la pestaña
+4387	En la cabecera
+4388	En Más pestañas
+4389	Oculta
+4390	Empezar en blanco
+4391	Restablecer pestañas
+4392	Restablecer pestañas vuelve a mostrar las pestañas del espacio de trabajo integrado. Empezar en blanco quita todas las pestañas. Ambos quitan también sus propias pestañas, y Deshacer las recupera.
+4393	Vista previa de la cinta con la pestaña seleccionada
+4394	Se recuperó la versión de {0:g} · sin guardar · Guardar escribe el proyecto cuando usted lo elija
+4395	Versiones de recuperación descartadas
+4396	Espacio de trabajo {0} abierto. Comandos desconocidos aquí, que se muestran desactivados: {1}.
+4397	No se pudo guardar el espacio de trabajo con las preferencias.
+4398	Se canceló la importación de {0}; los espacios de trabajo conservados no cambian.
+4399	No se importó {0}: {1}
+4400	Espacio de trabajo {0} importado de {1}. Ábralo desde el selector de espacios de trabajo.
+4401	Espacio de trabajo {0} importado. Comandos desconocidos aquí, que quedan sin resolver en la definición: {1}: {2}.
+4402	El espacio de trabajo {0} está conservado y abierto. Los borradores, el historial y las posiciones de lectura no cambian.
+4403	La disposición guardada en {1} se importó como espacio de trabajo {0}.
+4404	Espacio de trabajo {0} abierto. Los borradores, el historial y las posiciones de lectura no cambian.
+4405	Flotante
+4406	Ocultar
+4407	Panel {0} · {1}
+4408	Opciones del panel
+4409	Fijar
+4410	Mostrar
+4411	Desfijar
+4412	No se pudo exportar el EPUB: {0}
+4413	Exportación bloqueada: resuelva los errores de validación o cambie expresamente el perfil.
+4414	No se pudo guardar el proyecto: {0}
+4415	No se pudo exportar el diccionario.
+4416	No se pudo exportar el informe: {0}
+4417	EPUB revisado exportado · el proyecto se guarda aparte
+4418	Instantánea del EPUB revisado exportada; los cambios más recientes siguen sin guardar
+4419	No se escribió la biblioteca de estilos; el destino y el libro no cambian.
+4420	No se pudo validar: {0}
+4421	Espere a que termine la escritura del archivo actual antes de exportar.
+4422	Espere a que termine la exportación del EPUB antes de guardar un proyecto.
+4423	Espere a que termine la exportación del informe antes de guardar un proyecto.
+4424	Alt+
+4425	{0} o {1}
+4426	Ctrl+
+4427	 en Libro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Mayús+
+4432	Zoom de {0} · {1}
+4433	Seleccione un libro o un PDF para usar el zoom.
+4434	Se canceló la apertura porque la sesión actual cambió o empezó la escritura de un archivo.
+4435	El proyecto cambió mientras se confirmaba el reemplazo del PDF. Ábralo de nuevo.
+4436	La Revisión debe ser un EPUB. La sesión actual no ha cambiado.
+4437	Espere a que termine la escritura del archivo antes de abrir otro proyecto.
+4438	Cerrar proyecto
+4439	Preferencias de vista del documento…
+4440	Idioma de la interfaz
+4441	Aplicación
+4442	Guardar y exportar
+4443	Orígenes
+4444	Proyecto nuevo
+4445	Abrir EPUB
+4446	Abrir libro original
+4447	Abrir PDF original
+4448	Abrir proyecto
+4449	Proyecto
+4450	Propiedades del proyecto
+4451	Volver al proyecto guardado
+4452	Guardar proyecto
+4453	Guardar proyecto como…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Configuración
+4457	{0}: {1}
+4458	Sistema
+4459	Tema
+4460	Proyecto de BookProof
+4461	No hay elementos recientes
+4462	Archivos recientes
+4463	Proyectos recientes
+4464	{0} panel {1}
+4465	 Historial aplicado conservado: instantáneas: {0}, {1} MiB; instantáneas antiguas descartadas: {2}. Siempre se conserva al menos una instantánea, aunque supere el tamaño límite.
+4466	rehacer la última transacción aplicada del libro.
+4467	Rehacer cambio del borrador del documento
+4468	rehacer el cambio del borrador del recurso activo · un solo historial compartido por Código y Diseño.
+4469	Rehacer transacción aplicada de la Revisión
+4470	El Original es de solo lectura; no tiene historial de borradores editable.
+4471	deshacer la última transacción aplicada del libro.
+4472	Deshacer cambio del borrador del documento
+4473	deshacer el cambio del borrador del recurso activo · un solo historial compartido por Código y Diseño.
+4474	Deshacer transacción aplicada de la Revisión
+4475	Copia de compatibilidad
+4476	Guarde una copia de compatibilidad con otro nombre de archivo. La configuración original del proyecto está protegida para que no se sobrescriba.
+4477	Aplica los borradores válidos, valida y exporta una copia aparte del EPUB revisado. Esto no guarda el proyecto.
+4478	Exportando…
+4479	El último intento falló: {0} Reinténtelo cuando esté listo.
+4480	Borradores pendientes en el proyecto: {0}; con errores de sintaxis: {1}. Abra Borradores pendientes para examinarlos o ir a ellos. Aplicar confirma los cambios del código fuente; Guardar escribe el proyecto.
+4481	{0} proyecto
+4482	Guarda el proyecto portátil y aplica los borradores válidos. Exportar es una acción aparte.
+4483	El proyecto no tiene cambios de contenido pendientes.
+4484	Reintentar exportación
+4485	Reintentar guardado
+4486	No se pudo guardar
+4487	Guardando…
+4488	● Sin guardar
+4489	Apariencia
+4490	Aplique o descarte los borradores de este libro antes de quitarlo.
+4491	aplicar.
+4492	exportar.
+4493	guardar.
+4494	Documento
+4495	Buscar en el EPUB
+4496	Corrija o descarte el borrador no válido de {0} antes de {1}
+4497	No hay ningún error de código fuente o validación que bloquee la operación.
+4498	Abra un libro o un PDF de origen antes de guardar un proyecto.
+4499	Abra una Revisión y ejecute Validación antes de exportar su informe.
+4500	Paneles

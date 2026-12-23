@@ -1,0 +1,300 @@
+2401	Păstrare cu următorul
+2402	Înălțime de rând la imprimare
+2403	Ghidaje de margine
+2404	Margini
+2405	Marcare linkuri PDF
+2406	Înlocuiri de metadate
+2407	Pagină de metadate
+2408	Pagina imprimată următoare
+2409	Normalizare text al cărții
+2410	Orientare
+2411	Reguli pentru sfârșit de pagină
+2412	Numerotarea paginilor
+2413	Decalaje de pagină
+2414	Interval de pagini
+2415	Inițializare pagină avansată
+2416	Dimensiune hârtie
+2417	Setări de paragraf la imprimare
+2418	Format PDF
+2419	Opțiuni PDF
+2420	Verificare preliminară
+2421	Pagina imprimată anterioară
+2422	Calibrare imprimantă
+2423	Profil de imprimare
+2424	Duplicare profil de imprimare
+2425	Export profil de imprimare
+2426	Profil de imprimare nou
+2427	Salvare profil de imprimare
+2428	Normalizare punctuație
+2429	Resetare opțiuni de conversie
+2430	Șabloane de antet și subsol
+2431	Întreruperi de capitol și secțiune
+2432	Orientare coală
+2433	Setări coală
+2434	Dimensiune coală
+2435	Păstrare stiluri din sursă
+2436	Spațiu după, la imprimare
+2437	Spațiu înainte, la imprimare
+2438	Detectare cuprins
+2439	Amplasare cuprins
+2440	Transliterare
+2441	Unire rânduri
+2442	Pagini față în față
+2443	Pagini logice
+2444	Pagini multiple
+2445	Previzualizare coală
+2446	O singură pagină
+2447	Control rânduri văduve și orfane
+2448	După: Revizie
+2449	Înainte: {0}
+2450	Pagini diferite: {0} din {1}
+2451	Nu apare în această imprimare
+2452	nicio pagină nu diferă
+2453	paginile afișate diferă
+2454	paginile afișate sunt identice
+2455	{0}, diferă
+2456	Copertă încorporată · {0}
+2457	Previzualizare copertă înlocuitoare
+2458	{0} × {1} px, {2}
+2459	Adăugare regulă
+2460	Margine
+2461	Comparare modificări
+2462	Cuprins
+2463	Copertă
+2464	CSS
+2465	Fără cratime
+2466	Capitole
+2467	Titluri
+2468	Indent
+2469	Font
+2470	Opțiuni font
+2471	Dimensiune
+2472	Subsol
+2473	Antet
+2474	Euristici
+2475	Activare
+2476	HTML
+2477	Despărțire
+2478	Inspector
+2479	Cu următorul
+2480	Înălțime rând
+2481	Metadate
+2482	Întreruperi
+2483	Decalaje
+2484	Dimensiune
+2485	Punctuație
+2486	Șabloane
+2487	Secțiuni
+2488	Orientare
+2489	Stiluri sursă
+2490	Text
+2491	Detectare
+2492	Amplasare
+2493	Transliterare
+2494	Unire
+2495	Carte · compact
+2496	Carte · generos
+2497	Fără margini
+2498	Jos
+2499	Noimi clasice
+2500	Particularizat
+2501	Margini particularizate…
+2502	Marginile particularizate au cel mult {0:0.###} {1}. Alegeți altă presetare pentru a-i edita marginile.
+2503	Sus {0:0.###} · dreapta {1:0.###} · jos {2:0.###} · stânga {3:0.###} {4}
+2504	{0:0.###} {1} pe fiecare latură
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Sus {0}/{4} · exterior {1}/{4} · jos {2}/{4} · interior {3}/{4} din pagină
+2507	Sus {0:0.###} · exterior {1:0.###} · jos {2:0.###} · interior {3:0.###} {4}
+2508	Interior
+2509	Stânga
+2510	{0} · {1}
+2511	{0} mm
+2512	În oglindă pe paginile față în față
+2513	Carte în oglindă
+2514	Moderat
+2515	Îngust
+2516	Normal
+2517	Sus / dreapta sau exterior / jos / stânga sau interior. Convenții cu nume, nu standarde de hârtie: primele șase sunt cele din galeria de margini Word.
+2518	Office 2003
+2519	Exterior
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} din pagină
+2521	Presetări de margini
+2522	Dreapta
+2523	Teză · legată
+2524	Sus
+2525	Lat
+2526	În oglindă
+2527	S-a exportat în {1}: paginile {0}.
+2528	S-a exportat în {1}: colile {0}.
+2529	PDF-ul nu a fost scris: {0}
+2530	Blochează ieșirea: {0}
+2531	Blocuri ale cărții modificate pentru imprimare: {0} (text: {1}, structură: {2}, stil: {3}).
+2532	Nimic nu împiedică această imprimare.
+2533	Constatări ale verificării preliminare
+2534	Ce conține imprimarea acestei revizii cu profilul curent și ce nu a putut fi imprimat așa cum indică cartea și profilul. Nu se modifică nimic.
+2535	Includere text al cărții în diagnostic
+2536	Notă: {0}
+2537	„Export PDF” scrie paginile cărții.
+2538	„Export PDF” scrie fețele de coală cu impoziția aplicată.
+2539	Pagini scrise: {0} ({1} din {2}).
+2540	Salvare diagnostic…
+2541	Salvare raport…
+2542	Coli scrise: {0} ({1} din {2}).
+2543	Profil {0}: pagini: {1}, coli: {2} (fețe de coală: {3}).
+2544	Verificare preliminară a imprimării
+2545	Avertisment: {0}
+2546	Dimensiunea reală presupune că ecranul își raportează corect densitatea.
+2547	verso
+2548	Paginarea are constatări: {0}.
+2549	Colile pliate au nevoie de ambele fețe, dar profilul imprimă numai pe una.
+2550	față
+2551	Imprimarea nu are pagini.
+2552	Marginile imprimantei nu lasă pe coală nicio zonă imprimabilă.
+2553	Marginile imprimantei, decalajele imprimantei și semnele de tăiere nu lasă loc pentru pagini pe această coală. Alegeți o coală mai mare sau margini mai mici.
+2554	Marginile nu lasă nicio zonă pentru text.
+2555	Decalajele imprimantei deplasează paginile și adaosul lor de tăiere în marginea imprimantei de pe coală: cu decalaje, paginile au nevoie de {0} × {1} mm, dar zona imprimabilă este de {2} × {3} mm. Reduceți decalajele sau marginile imprimantei ori încadrați paginile pe coală; la dimensiunea reală nu se scalează nimic.
+2556	Pagina {0} din {1}
+2557	O pagină împreună cu adaosul ei de tăiere depășește zona imprimabilă a colii.
+2558	Coala nu poate cuprinde aceste pagini la dimensiunea lor: paginile de pe o față au nevoie de {0} × {1} mm cu adaosul de tăiere, dar zona imprimabilă a colii este de {2} × {3} mm. Alegeți o coală mai mare, mai puține pagini pe față, margini mai mici ale imprimantei sau un adaos mai mic ori încadrați paginile pe coală; la dimensiunea reală nu se scalează nimic.
+2559	Se pregătește previzualizarea imprimării…
+2560	{0} %
+2561	Fețele de coală nu pot fi afișate: paginile de pe o față au nevoie de {0} × {1} mm cu adaosul de tăiere, dar pe coală se pot imprima {2} × {3} mm.
+2562	Coala {0} din {1}, {2}
+2563	O fasciculă cu numărul de pagini {0} nu poate fi formată din coli pliate întregi de câte patru pagini. Alegeți un multiplu de patru.
+2564	Dacă paginile se imprimă pe hârtie de dimensiunea lor, textul ajunge în marginea pe care imprimanta nu o poate imprima. Alegeți margini mai late sau o coală mai mare.
+2565	Deplasarea paginilor impare/pare mută zona de text dincolo de marginea paginii.
+2566	Paginile imprimării
+2567	Previzualizare parțială · Se pregătește cartea întreagă…
+2568	{0}, nu apare la ieșire
+2569	se actualizează…
+2570	ieșire: paginile {0}
+2571	ieșire: colile {0}
+2572	ieșire: această pagină
+2573	ieșire: această coală
+2574	Profil de carte
+2575	Import metadate din fișier OPF…
+2576	Metadate de imprimare importate din {0}: {1}.
+2577	Imprimarea nu poate folosi valoarea pentru: {0}.
+2578	Aliniere
+2579	Completare text alternativ lipsă din metadatele imaginii
+2580	Decalaj verso pe orizontală
+2581	Calibrarea imprimantei pentru verso: imprimați o coală de probă, măsurați cu cât este deplasat versoul față de față și introduceți distanța opusă. Valorile pozitive deplasează la dreapta și în jos, așa cum se imprimă versoul.
+2582	Decalaj verso pe verticală
+2583	Margine de legare
+2584	Inserare rând gol între paragrafe
+2585	Înălțimea rândului gol
+2586	Eliminare paragrafe goale redundante
+2587	Adaos de tăiere
+2588	Inserare întreruperi înainte de (XPath)
+2589	Răsfoire…
+2590	Alegeți un fișier pentru {0}
+2591	Separator de capitole
+2592	Detectare capitole (XPath)
+2593	Spațiu între coloane
+2594	Coloane
+2595	La imprimare: un rând gol de {0} em între paragrafe
+2596	La imprimare: înălțimea de rând proprie a cărții, {0} × dimensiunea fontului
+2597	La imprimare: rânduri la distanța exactă de {0} pt
+2598	La imprimare: înălțimea de rând {0} × dimensiunea fontului, ridicată la minimum
+2599	La imprimare: niciun spațiu între paragrafe
+2600	La imprimare: înălțimea de rând {0} × dimensiunea fontului
+2601	Declarații prescurtate ale cărții care își păstrează culoarea, deoarece nu sunt descompuse la imprimare: {0}
+2602	Înălțimi de rând ale cărții care nu au fost comparate cu minimul, deoarece nu sunt relative la dimensiunea fontului: {0}
+2603	Înălțimi de rând din regulile și stilurile cărții ridicate la minimum: {0}; în carte rămân neschimbate
+2604	La imprimare: spațiul dinainte și de după fiecare paragraf
+2605	Atribute style ale cărții omise la imprimare: {0}; în carte rămân neschimbate
+2606	Nu se folosește la imprimare cât timp {0} este activ
+2607	Exemplare
+2608	Păstrare proporții copertă
+2609	Încadrează imaginea înlocuitoare în zona de text cu proporțiile ei; dacă este dezactivată, imaginea umple zona. Pagina de copertă proprie a cărții se imprimă cu stilurile cărții.
+2610	Imagine de copertă înlocuitoare
+2611	Un fișier PNG, JPEG, GIF sau WebP de pe acest computer, folosit numai la imprimare: profilul îi păstrează calea, iar imaginea nu este copiată nici în proiect, nici în fișierul EPUB. Comanda pentru coperta cărții din spațiul de lucru „Publicare” schimbă coperta proprie a cărții.
+2612	Copertă
+2613	Deplasare pe coală
+2614	Semne de tăiere și pliere
+2615	Marcare linkuri în previzualizare
+2616	Păstrare etape intermediare ale conversiei
+2617	PDF necomprimat
+2618	Reparare cratime OCR de la capăt de rând
+2619	Unește cuvintele despărțite prin cratimă la capăt de rând.
+2620	Detectare titluri neformatate
+2621	Folosire margini @page ale documentului
+2622	Marginile @page proprii ale cărții au prioritate; marginile profilului sunt rezerva.
+2623	Față-verso
+2624	Încorporare toate fonturile la care se face referire
+2625	Încorporare familie de fonturi specificată
+2626	Încorporarea depinde de licența fontului.
+2627	Codificarea caracterelor din sursă
+2628	Se folosește la importul unei surse; textul unui EPUB deschis nu este decodat din nou niciodată.
+2629	Înlocuire indenturi din entități cu CSS
+2630	Înălțime de rând exactă (0 = automat)
+2631	Extindere CSS prescurtat în ieșirea intermediară
+2632	CSS suplimentar (doar la imprimare)
+2633	Se aplică numai la ieșirea imprimată; foile de stil ale cărții nu se modifică.
+2634	Eliminare margini false repetate
+2635	Familie generică implicită
+2636	Filtrare culori
+2637	Filtrare elemente flotante
+2638	Filtrare declarații de font
+2639	Filtrare margini
+2640	Filtrare spațieri interne
+2641	Font pentru textul de bază
+2642	Ligaturi la modelarea fontului
+2643	Presetare subsol
+2644	Distanță subsol
+2645	Șablon subsol
+2646	Numerotarea notelor de subsol
+2647	Note de subsol
+2648	Titlul notelor
+2649	Decalaj față pe orizontală
+2650	Calibrarea imprimantei: deplasează fața fiecărei coli la imprimare, pentru a compensa locul în care o pune imprimanta. Valorile pozitive deplasează la dreapta și în jos.
+2651	Decalaj față pe verticală
+2652	Cifre romane la paginile introductive
+2653	Pagini pe orizontală
+2654	Se folosește la impoziția N pe coală: câte pagini stau una lângă alta pe fiecare față a unei coli.
+2655	Pagini pe verticală
+2656	Se folosește la impoziția N pe coală: câte rânduri de pagini stau pe fiecare față a unei coli.
+2657	Spațiu la cotor
+2658	Poziția spațiului la cotor
+2659	„Sus” adaugă spațiul la cotor la marginea de sus a fiecărei pagini, pentru o carte sau un bloc legat pe latura de sus.
+2660	Margine neimprimabilă a imprimantei
+2661	Presetare antet
+2662	Distanță antet
+2663	Șablon antet
+2664	Activare procesare euristică
+2665	Despărțire în silabe după limbă
+2666	Impoziție
+2667	Indentul primului rând
+2668	Titlul indexului
+2669	Titlul unui index imprimat care nu are secțiune proprie în carte și se află după ultimul document. Un index din secțiunea cărții păstrează titlul acelei secțiuni. Dacă nu este setat, titlul este cuvântul pentru index în limba de ieșire. Dacă este gol, nu se imprimă niciun titlu.
+2670	{0} din CSS-ul cărții
+2671	implicit {0}
+2672	{0} de la dispozitivul de ieșire
+2673	Profil dispozitiv de intrare
+2674	Cum se interpretează unitățile din sursă care depind de dispozitiv.
+2675	Recunoaștere modele de cursive
+2676	Păstrare ligaturi Unicode
+2677	Păstrare titluri cu paragraful următor
+2678	Păstrare paragrafe neîntrerupte
+2679	Spațiere între rânduri
+2680	Liniarizare tabele de aspect
+2681	Tabelele de date nu sunt niciodată aplatizate fără o alegere explicită.
+2682	Divizare cuvinte lungi
+2683	Presetare margini
+2684	Presetările sunt convenții, nu standarde de hârtie. Dacă editați o latură, marginile devin particularizate. Spațiul la cotor se adaugă la marginea interioară sau la cea de sus, dacă poziția lui o cere.
+2685	Înlocuire autor
+2686	Dacă este gol, preia metadatele cărții.
+2687	Înlocuire sortare autor
+2688	Dacă este gol, preia metadatele cărții.
+2689	Înlocuire descriere
+2690	Dacă este gol, preia metadatele cărții.
+2691	Înlocuire ISBN
+2692	Dacă este gol, preia metadatele cărții.
+2693	Înlocuire limbă
+2694	Dacă este gol, preia metadatele cărții. Indică limba PDF-ului și a paginii de titlu generate; textul cărții este paginat și despărțit în silabe în limba proprie.
+2695	Inserare pagină de metadate
+2696	Înlocuire producător
+2697	Dacă este gol, preia metadatele cărții.
+2698	Înlocuire dată a publicării
+2699	Dacă este gol, preia metadatele cărții. O dată precum 2026-05-01, 2026-05 sau 2026, pe care PDF-ul o indică drept dată a creării.
+2700	Înlocuire editură

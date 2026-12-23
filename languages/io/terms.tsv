@@ -1,0 +1,292 @@
+Original	Originalo
+Revision	Revizuro
+Draft	Klado
+Comparison	Komparo
+Changes	Chanji
+Correction	Korektigo
+Reviewed	Examenita
+Synchronization	Sinkronigo
+Code	Kodo
+Design	Aspekto
+Split	Dividita
+Workspace	Laboreyo
+Panels	Paneli
+Inspector	Inspektilo
+Recovery versions	Restauro-versioni
+Annotations	Anotaji
+Highlight	Kolormarko
+Bookmarks	Libromarki
+Ink	Inko
+OCR	OCR
+Scan	Skanuro
+Source coordinates	Fonto-koordinati
+Rules	Reguli
+Dry run	Proba exekuto
+Accept	Aceptar
+Reject	Rejektar
+Soft hyphen	Mola streketo
+Contents	Kontenajo
+Index	Indexo
+Manifest	Manifesto
+Reading order (spine)	Lekto-ordino (spino)
+Page list	Pagino-listo
+Page marker	Pagino-markilo
+Page break	Pagino-rupto
+Metadata	Metadonaji
+Resources	Rezursi
+Anchor	Ankro
+Footnote	Pednoto
+Endnote	Finnoto
+Caption	Legendo
+Heading	Rubriko
+Styles	Stili
+Theme	Temo
+Proofing	Linguo-kontrolo
+Spelling	Ortografio
+Grammar	Gramatiko
+Dictionary	Dicionario
+Suggestion	Sugesto
+Validation	Validigo
+Findings	Trovaji
+Problems	Problemi
+Citations	Citaji
+Bibliography	Bibliografio
+References	Referi
+Locator	Lokizilo
+Citation style	Cito-stilo
+edition	edituro
+Print profile	Imprimo-profilo
+Preflight	Antekontrolo
+Imposition	Impozo
+Signature 16	Kayero 16
+Bleed	Bordo-ecedo
+Crop marks	Trancho-marki
+Gutter	Bindo-marjino
+Creep per sheet	Glito ye singla folio
+Running header	Kuranta titolo
+Duplex	Dulatera
+Booklet	Broshuro
+Hyphenation	Vorto-divido
+Minimum widow lines	Minimo di vidva linei
+Minimum orphan lines	Minimo di orfana linei
+PDF outline / bookmarks	PDF-skemo / libromarki
+Transliteration	Translitero
+Accessibility	Acesebleso
+Image without alternative text	Imajo sen alternativa texto
+Text with too little contrast	Texto kun tro mikra kontrasto
+Language	Linguo
+Open	Apertar
+Save	Konservar
+Save as	Konservar kom
+Close	Klozar
+Cancel	Nuligar
+Apply	Aplikar
+OK	OK
+Yes	Yes
+No	No
+Insert	Insertar
+Delete	Efacar
+Remove	Forigar
+Replace	Remplasar
+Edit	Redaktar
+Add	Adjuntar
+Undo	Desfacar
+Redo	Rifacar
+Copy	Kopiar
+Cut	Tranchar
+Paste	Glutinar
+Find	Trovar
+Search	Serchar
+Filter	Filtrilo
+Select	Selektar
+Choose	Elektar
+Show	Montrar
+Hide	Celar
+Move up	Movar adsupre
+Move down	Movar adinfre
+Rename	Rinomizar
+Discard	Abandonar
+Restore	Restaurar
+Reset	Ristablisar
+Refresh	Rifreshigar
+Update	Aktualigar
+Import	Importacar
+Export	Exportacar
+Preview	Previdar
+Print	Imprimar
+Publish	Publikigar
+Run	Exekutar
+Stop	Haltigar
+Continue	Durigar
+Retry	Riprobar
+Browse	Explorar
+New	Nova
+Duplicate	Duopligar
+Merge	Unionar
+Undock	Desdokizar
+Zoom	Zoomo
+Settings	Ajusti
+Preferences	Preferaji
+Options	Opcioni
+Default	Normala
+Custom	Personala
+Automatic	Automatala
+None	Nula
+All	Omna
+Current	Nuna
+Previous	Antea
+Next	Sequanta
+First	Unesma
+Last	Lasta
+File	Arkivo
+Folder	Arkivuyo
+Path	Voyo
+Document	Dokumento
+Book	Libro
+Project	Projeto
+Edition	Edituro
+Chapter	Chapitro
+Section	Seciono
+Page	Pagino
+Paragraph	Paragrafo
+Sentence	Frazo
+Word	Vorto
+Character	Signo
+Line	Lineo
+Column	Kolumno
+Row	Rango
+Cell	Celulo
+Table	Tabelo
+List	Listo
+Image	Imajo
+Cover	Kovrilo
+Link	Ligilo
+Target	Skopo
+Label	Etiketo
+Note	Noto
+Marker	Markilo
+Selection	Selekto
+Caret	Kursoro
+Range	Intervalo
+Block	Bloko
+Element	Elemento
+Attribute	Atributo
+Property	Proprajo
+Value	Valoro
+Class	Klaso
+Tag	Balizo
+Selector	Selektilo
+Style sheet	Stilfolio
+Source	Fonto
+Text	Texto
+Font	Tiparo
+Size	Grandeso
+Spacing	Interspaco
+Margin	Marjino
+Indent	Indentar
+Alignment	Alineo
+Colour	Koloro
+Border	Bordo
+Layout	Aranjo
+Panel	Panelo
+Tab	Langeto
+Window	Fenestro
+Dialog	Dialogo
+Ribbon	Rubando
+Toolbar	Utensilaro
+Status bar	Stando-strio
+Button	Butono
+Field	Feldo
+Shortcut	Klavo-kombino
+Command	Komando
+View	Vidajo
+Theme	Temo
+Light	Klara
+Dark	Obskura
+High contrast	Alta kontrasto
+Error	Eroro
+Warning	Averto
+Message	Mesajo
+Valid	Valida
+Invalid	Nevalida
+Unsaved	Nekonservita
+Saved	Konservita
+Applied	Aplikita
+Pending	Vartanta
+Missing	Mankanta
+Empty	Vakua
+Unknown	Nekonocata
+Available	Disponebla
+Unavailable	Nedisponebla
+Read only	Nur lektebla
+Printer	Imprimilo
+Paper	Papero
+Sheet	Folio
+Header	Paginokapo
+Footer	Paginopedo
+Outline	Skemo
+Profile	Profilo
+Reader	Lektero
+Editor	Redaktero
+Author	Autoro
+Title	Titolo
+Publisher	Editero
+Year	Yaro
+Language	Linguo
+Library	Biblioteko
+Collection	Kolektajo
+Record	Registrajo
+Item	Artiklo
+Identifier	Identigilo
+API key	API-klefo
+Account	Konto
+Password	Pasovorto
+Rule	Regulo
+Pattern	Modelo
+Regular expression	Reguloza expresuro
+Match	Koincido
+Replacement	Remplaso
+History	Historio
+Version	Versiono
+Backup	Rezerva kopio
+Report	Raporto
+Result	Rezulto
+Quotation marks	Citosigni
+Dash	Streko
+Superscript	Altigita
+Subscript	Basigita
+Bold	Grasa
+Italic	Kursiva
+Underline	Sublineizar
+! Commands	Infinitive in -ar for every command, button, menu and dialog title that acts: Apertar, Konservar, Aplikar
+! Address	Instructions in sentences use the imperative in -ez (Elektez, Apertez). The pronoun is vu, vua; avoid it where possible
+! Quotation marks	“…” everywhere, also where English has '…' or "…" around an argument. Names of commands stand without quotes when capitalised (Desfacar, Aplikar)
+! Numbers	Noun in the plural before the number with a colon: Chanji: {0}. Never “{0} chanji”, because 1 needs the singular
+! Reports of finished work	Passive past in -esis (Dokumento adjuntesis) or participle in -ita (Paragrafo selektita)
+! Foreign words	EPUB, PDF, CSS, HTML, XHTML, XML, OCR, ID stay without endings; compounds take a hyphen: EPUB-arkivo, CSS-regulo. Plural is shown by the article or the noun: la ID
+! Spelling	26 letters without accents; sh, ch, qu, x, y; adjectives do not change in the plural; the accusative -n only when the object stands before the subject (quan, quin)
+! Save / Keep / Store	Save and Store = konservar; keep, retain = retenar; restore = restaurar; reset = ristablisar
+! Select / Choose	Select = selektar; choose = elektar
+! Review / Check / Audit	Review = examenar; check, audit = kontrolar, kontrolo; validate = validigar
+! Editor, Reader	Person: redaktero, lektero. Program: redaktilo, lektilo
+! Design	The view = Aspekto; the look of a book (book design) = desegno
+! Committed / pending / stale	aplikita / vartanta / obsoleta
+! Tag / Label	HTML tag = balizo; label = etiketo
+! Font / Source	Font = tiparo, because fonto means source
+! Scope	Domeno
+! Entry (of a list)	Enskriburo
+! Clipboard	Klemtabulo
+! Table of contents	Tabelo di kontenajo; Contents alone and content = kontenajo
+! On / Off	Aktiva / Neaktiva; turn on = aktivigar; turn off = desaktivigar
+! Whitespace	Blankaji; a single space = spaco; nonbreaking space = neruptebla spaco
+! Pin / Float / Redock	Pinglagar / Flotacigar / Ridokizar
+! Side	latero; left = sinistra; right = dextra
+! Override	dominacar
+! Stage (automation)	stadio; plan = plano
+! Supported	suportata; unsupported = nesuportata
+! Rendered text / Raw source	Montrita texto / Kruda fonto
+! Literal	Segunlitera
+! Batch	Serio
+! Byte, pixel	bayto, pixelo
+! Click, press, drag	klikar, presar, tirar
+! Package, media type, spine	pako, medio-tipo, spino

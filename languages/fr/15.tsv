@@ -1,0 +1,300 @@
+4201	Le profil de validation actif n’autorise pas les éléments d’ancre ni les attributs href.
+4202	Le profil de validation actif n’autorise pas les éléments ou attributs de tableau demandés par cette commande.
+4203	Le profil de validation actif n’autorise pas cet élément de légende.
+4204	Cette figure ou ce tableau a plusieurs légendes. Corrigez son XHTML avant de modifier la légende.
+4205	Choisissez une ressource image de ce livre chargé.
+4206	Le presse-papiers ne contient ni tableau ni texte séparé par des tabulations.
+4207	Le tableau copié a des cellules fusionnées ; copiez un tableau sans fusion de lignes ni de colonnes.
+4208	Modifier les métadonnées du repère de page
+4209	Les dimensions de l’image doivent être des nombres entiers positifs de pixels, ou rester vides pour une taille automatique.
+4210	Une image importée ne doit pas dépasser la limite de 64 Mio par ressource.
+4211	Choisissez une image PNG, JPEG, GIF ou WebP.
+4212	Placez le curseur dans un paragraphe ou un titre du corps du texte. Le nouveau tableau est inséré après ce bloc.
+4213	Sélectionnez un seul lien existant pour le modifier, ou un contenu en ligne sans lien. Les liens imbriqués ou qui se chevauchent ne sont pas pris en charge.
+4214	Placez un seul curseur dans le corps du texte ou sélectionnez un repère de page existant.
+4215	La Révision ou ses brouillons ont changé pendant la préparation du repère de page. Réessayez avec la source actuelle.
+4216	L’ID du repère doit être unique dans son document XHTML.
+4217	Saisissez un nom XML valide, sans espaces, pour l’ID du repère.
+4218	Saisissez le libellé de la page imprimée.
+4219	Le profil de validation actif n’autorise pas cette modification du repère de page.
+4220	Sélectionnez une figure ou un tableau pour modifier sa légende.
+4221	Sélectionnez le texte à lier, ou placez le curseur dans un lien existant.
+4222	Placez le curseur dans une cellule qui s’étend sur plusieurs lignes ou colonnes pour la fractionner.
+4223	Placez d’abord le curseur dans une cellule de tableau.
+4224	Sélectionnez du texte sur au moins deux cellules d’un même tableau pour les fusionner.
+4225	Choisissez pour le tableau des dimensions positives dans les limites de lignes, de colonnes et de cellules prises en charge, avec un curseur d’insertion sans sélection.
+4226	Les cellules sélectionnées diffèrent par leur type d’en-tête, leur portée ou leurs références d’en-tête ; le tableau n’a pas été modifié.
+4227	La fusion exige un rectangle de cellules entières dans un seul groupe de lignes ; le tableau n’a pas été modifié.
+4228	Un tableau doit conserver au moins une ligne et une colonne.
+4229	La structure de lignes, de colonnes ou de fusions de ce tableau est incomplète ou non prise en charge. Modifiez-la en vue Code avant d’utiliser les commandes de tableau.
+4230	Le livre n’a aucune figure avec légende.
+4231	Mettre à jour l’image source
+4232	Mettre à jour le lien source
+4233	La source, la sélection, les brouillons cibles ou le profil ont changé. Rouvrez l’éditeur de lien pour le contenu actuel.
+4234	Lien mis à jour dans le brouillon actif. Annuler rétablit le balisage précédent.
+4235	La source, la sélection, les ressources ou le profil de validation ont changé. Rouvrez l’éditeur d’image pour le contenu actuel.
+4236	Image et manifeste mis à jour en une seule transaction. Annuler rétablit l’état précédent de la source.
+4237	Attributs de l’image mis à jour dans le brouillon actif. Annuler rétablit le balisage précédent.
+4238	Tableau mis à jour dans le brouillon actif. Annuler rétablit son contenu et sa structure précédents.
+4239	La source, la sélection ou le profil de validation ont changé. Rouvrez l’éditeur de tableau pour le contenu actuel.
+4240	Alignement de l’image appliqué.
+4241	Renvoi vers {0} ajouté au brouillon.
+4242	Légende appliquée.
+4243	Le livre n’a aucune figure avec légende ; il n’y a donc rien à lister.
+4244	Figures avec légende à lister dans l’ordre de lecture : {0}.
+4245	Figures avec légende à lister dans l’ordre de lecture : {0}. Sans identifiant unique, donc listées sans lien : {1}.
+4246	{0}. {1}  ({2})
+4247	Liste des figures générée. Figures : {0}.
+4248	Le contexte du repère de page a changé pendant que l’éditeur était ouvert. Vos modifications plus récentes ont été conservées.
+4249	Repère de page mis à jour ; texte et espaces entre les mots conservés.
+4250	La source ou le curseur a changé pendant que vous nommiez l’ancre ; rien n’a été inséré.
+4251	Ancre {0} insérée dans le brouillon ; des liens peuvent maintenant la cibler.
+4252	Appel de note supprimé.
+4253	Notes de bas de page renumérotées. Documents : {0}.
+4254	Supprimer la note
+4255	Supprimer le tableau sélectionné, avec ses lignes et sa légende ?
+4256	Structure de la liste mise à jour dans le brouillon partagé. Annuler est disponible ; Appliquer la valide.
+4257	Ouvrez le PDF scanné et calibrez ses pages avant d’utiliser une page PDF pour un repère.
+4258	La page PDF {0} n’a pas de libellé imprimé calibré ; calibrez-la avant d’en tirer un repère.
+4259	Plusieurs libellés imprimés correspondent à la page PDF {0} ; choisissez plutôt le libellé dans l’éditeur de repère.
+4260	Supprimer l’image sélectionnée de ce document ? Le fichier image restera dans le livre.
+4261	Supprimer le tableau
+4262	Insérer une légende
+4263	Liste des figures
+4264	Supprimer l’image
+4265	Image sélectionnée supprimée
+4266	Tableau sélectionné supprimé
+4267	Séparation thématique insérée dans le brouillon ; Annuler la supprime ainsi que la division éventuelle du paragraphe.
+4268	Liste à puces
+4269	Liste numérotée
+4270	Augmenter le retrait des éléments
+4271	Diminuer le retrait des éléments
+4272	Note de fin
+4273	Séparation thématique
+4274	Incrémenter la page imprimée
+4275	Repère depuis la page PDF
+4276	Zoom de la source active
+4277	Le contenu du livre est traité localement
+4278	Aperçu calculé
+4279	Cascade
+4280	Ancrer en bas
+4281	Ancrer à gauche
+4282	Ancrer à droite
+4283	Les outils ancrés doivent contenir un contrôle.
+4284	Glissez pour déplacer cet onglet ; glissez-le hors de l’espace de travail pour le détacher.
+4285	Détacher dans une fenêtre séparée
+4286	Masquer le panneau
+4287	Masquer le panneau (à rouvrir depuis Affichage)
+4288	DOM
+4289	Élément d’état {0} non valide ou en double.
+4290	Traitement local
+4291	Déplacer, détacher ou masquer le panneau
+4292	Aucune modification sélectionnée.
+4293	Options ▾
+4294	Options du panneau {0}
+4295	CSS d’auteur calculé pour la sélection, avant la police de lecture et le zoom. Mixte signifie que les paragraphes sélectionnés ont des valeurs différentes.
+4296	Épingler le panneau
+4297	Imprimer
+4298	La lecture, la modification, la comparaison, la validation et le rendu PDF traitent le contenu du livre localement.
+4299	Réinitialiser le zoom
+4300	✓ Enregistré
+4301	Sélectionnez un paragraphe
+4302	Sélectionnez un paragraphe pour inspecter sa structure.
+4303	Sélectionnez un paragraphe pour l’inspecter ou lui donner un style.
+4304	Sémantique
+4305	Aperçu de l’interface · aucune action sur le livre · traitement local
+4306	Brouillons : {0}
+4307	Problèmes : {0}
+4308	Zoom avant
+4309	Zoom arrière
+4310	Ajouter un groupe
+4311	Ajouter un onglet
+4312	Appliquer tous les brouillons source
+4313	Commandes
+4314	Taille de la commande
+4315	Icône seule
+4316	Grande
+4317	Petite
+4318	Personnaliser l’espace de travail et le ruban
+4319	Décider plus tard
+4320	Abandonner toutes les versions
+4321	Un repère de brouillon signale des modifications de la source pas encore appliquées. Appliquer valide puis applique tous les brouillons en attente de la Révision, y compris le CSS et les onglets inactifs. Enregistrer écrit le projet ; Exporter écrit une copie de la Révision. Appliquer un brouillon n’enregistre pas le projet.
+4322	Ouvrir les sources de la Révision
+4323	erreurs de syntaxe
+4324	aucune erreur de syntaxe
+4325	Dupliquer
+4326	Historique
+4327	aucun brouillon en attente
+4328	{0} · {1} · Annuler : {2} · Rétablir : {3}
+4329	Brouillon source actif : {0}
+4330	Aucune étape d’historique disponible.
+4331	brouillon avec erreurs de syntaxe
+4332	L’historique appliqué est bloqué par des brouillons non résolus.
+4333	Code et Visuel partagent l’historique du brouillon de la source active. Les transactions appliquées à la Révision partagent un seul historique limité d’annulation et de rétablissement pour les corrections, les remplacements et les modifications de structure. Réglez tous les brouillons en attente avant de parcourir l’historique appliqué.
+4334	Transaction appliquée à la Révision
+4335	disponible
+4336	indisponible
+4337	Transactions de la Révision – à annuler : {0}, à rétablir : {1} · {2:0.0} Mio conservés · anciens points supprimés : {3}.
+4338	brouillon sans erreur de syntaxe
+4339	Nom de la disposition
+4340	La disposition conserve les panneaux, les tailles et les vues des sources. Elle est enregistrée avec vos préférences et utilisable dans tous les projets.
+4341	Une disposition enregistrée porte ce nom. L’enregistrement la remplace.
+4342	Ce nom est celui d’une disposition intégrée. Choisissez un autre nom.
+4343	Une autre disposition enregistrée porte ce nom.
+4344	Le nom est trop long.
+4345	Renommez, copiez ou supprimez vos dispositions enregistrées. Les dispositions intégrées ne peuvent pas être modifiées.
+4346	Gérer les dispositions
+4347	Gérer les espaces de travail
+4348	Renommez, copiez ou supprimez vos propres espaces de travail. Les espaces de travail intégrés ne peuvent pas être modifiés.
+4349	Avancer
+4350	Reculer
+4351	Nouveau groupe
+4352	Nouvel onglet
+4353	Aucun brouillon en attente. Des modifications appliquées au projet peuvent encore être à enregistrer.
+4354	Il n’y a pas encore de disposition enregistrée. Utilisez Enregistrer la disposition actuelle pour en ajouter une.
+4355	Vous n’avez pas encore d’espace de travail personnel. Utilisez Personnaliser l’espace de travail et le ruban pour en créer un.
+4356	Aucune erreur de syntaxe détectée. Ce brouillon doit encore être appliqué, et le profil de validation actif doit l’autoriser.
+4357	Ouvrir le brouillon sélectionné
+4358	{0} · {1} · {2}:{3}
+4359	Brouillons en attente : {0} · avec erreurs de syntaxe : {1}
+4360	Brouillons en attente
+4361	Placer dans le groupe sélectionné
+4362	Projet enregistré
+4363	Le projet a des modifications non enregistrées.
+4364	Récupérer le travail non enregistré
+4365	BookProof s’est arrêté sans fermer ce travail. Choisissez une version pour l’ouvrir comme travail non enregistré ; la restauration n’enregistre pas le projet, et Enregistrer ne l’écrit que lorsque vous le décidez.
+4366	{0:g} · {1} · brouillons : {2} · non valides : {3}
+4367	Versions de récupération
+4368	Rétablir
+4369	Renommer la disposition « {0} »
+4370	Restaurer la version sélectionnée
+4371	Appliquer les brouillons sélectionnés
+4372	Supprimer
+4373	Enregistrer la disposition actuelle
+4374	Rechercher des commandes…
+4375	Sélectionnez les brouillons source valides à appliquer. Les brouillons non sélectionnés resteront en attente.
+4376	Annuler
+4377	Commande inconnue : {0}
+4378	Projet non enregistré
+4379	Nom de l’onglet ou du groupe
+4380	Nom de l’espace de travail
+4381	Un autre espace de travail conservé porte déjà ce nom.
+4382	S’ouvre sur
+4383	Onglets, groupes et commandes personnels
+4384	Onglets personnels
+4385	Onglets intégrés
+4386	Emplacement de l’onglet
+4387	Dans l’en-tête
+4388	Sous Autres onglets
+4389	Masqué
+4390	Partir de zéro
+4391	Réinitialiser les onglets
+4392	Réinitialiser les onglets affiche de nouveau les onglets de l’espace de travail intégré. Partir de zéro supprime tous les onglets. Les deux suppriment aussi vos onglets personnels, et Annuler les rétablit.
+4393	Aperçu du ruban pour l’onglet sélectionné
+4394	Version du {0:g} récupérée · non enregistrée · Enregistrer écrit le projet lorsque vous le décidez
+4395	Versions de récupération abandonnées
+4396	Espace de travail {0} ouvert. Commandes inconnues ici et affichées désactivées : {1}.
+4397	L’espace de travail n’a pas pu être enregistré avec les préférences.
+4398	L’import de {0} a été annulé ; les espaces de travail conservés sont inchangés.
+4399	{0} : import refusé. {1}
+4400	Espace de travail {0} importé de {1}. Ouvrez-le depuis le sélecteur d’espaces de travail.
+4401	Espace de travail {0} importé. Commandes inconnues ici, laissées non résolues dans la définition : {1} ({2}).
+4402	L’espace de travail {0} est conservé et ouvert. Les brouillons, l’historique et les positions de lecture sont inchangés.
+4403	La disposition enregistrée dans {1} a été importée comme espace de travail {0}.
+4404	Espace de travail {0} ouvert. Les brouillons, l’historique et les positions de lecture sont inchangés.
+4405	Détacher
+4406	Masquer
+4407	Panneau {0} · {1}
+4408	Options du panneau
+4409	Épingler
+4410	Afficher
+4411	Désépingler
+4412	Échec de l’exportation EPUB : {0}
+4413	Exportation bloquée : corrigez les erreurs de validation ou changez explicitement de profil.
+4414	Échec de l’enregistrement du projet : {0}
+4415	Échec de l’exportation du dictionnaire.
+4416	Échec de l’exportation du rapport : {0}
+4417	EPUB examiné exporté · le projet s’enregistre séparément
+4418	Instantané de l’EPUB examiné exporté ; les modifications plus récentes restent non enregistrées
+4419	La bibliothèque de styles n’a pas été écrite ; la destination et le livre sont inchangés.
+4420	Échec de la validation : {0}
+4421	Attendez la fin de l’écriture du fichier avant d’exporter.
+4422	Attendez la fin de l’exportation EPUB avant d’enregistrer un projet.
+4423	Attendez la fin de l’exportation du rapport avant d’enregistrer un projet.
+4424	Alt+
+4425	{0} ou {1}
+4426	Ctrl+
+4427	 dans Livre
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Maj+
+4432	Zoom {0} · {1}
+4433	Sélectionnez un livre ou un PDF pour le zoom.
+4434	Ouverture annulée, car la session a changé ou l’écriture d’un fichier a commencé.
+4435	Le projet a changé pendant la confirmation du remplacement du PDF. Ouvrez-le de nouveau.
+4436	La Révision doit être un EPUB. La session actuelle n’a pas été modifiée.
+4437	Attendez la fin de l’écriture du fichier avant d’ouvrir un autre projet.
+4438	Fermer le projet
+4439	Préférences d’affichage du document…
+4440	Langue de l’interface
+4441	Application
+4442	Enregistrer et exporter
+4443	Sources
+4444	Nouveau projet
+4445	Ouvrir un EPUB
+4446	Ouvrir le livre Original
+4447	Ouvrir le PDF Original
+4448	Ouvrir un projet
+4449	Projet
+4450	Propriétés du projet
+4451	Revenir au projet enregistré
+4452	Enregistrer le projet
+4453	Enregistrer le projet sous…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Paramètres
+4457	{0} : {1}
+4458	Système
+4459	Thème
+4460	Projet BookProof
+4461	Aucun élément récent
+4462	Fichiers récents
+4463	Projets récents
+4464	{0} le panneau {1}
+4465	 Historique appliqué conservé – instantanés : {0}, {1} Mio ; anciens instantanés supprimés : {2}. Au moins un instantané est conservé, même s’il dépasse la limite de taille.
+4466	rétablir la dernière transaction appliquée au livre.
+4467	Rétablir la modification du brouillon
+4468	rétablir la modification du brouillon de la ressource active · un seul historique partagé par Code et Visuel.
+4469	Rétablir la transaction appliquée à la Révision
+4470	L’Original est en lecture seule ; il n’a pas d’historique de brouillon modifiable.
+4471	annuler la dernière transaction appliquée au livre.
+4472	Annuler la modification du brouillon
+4473	annuler la modification du brouillon de la ressource active · un seul historique partagé par Code et Visuel.
+4474	Annuler la transaction appliquée à la Révision
+4475	Copie de compatibilité
+4476	Enregistrez une copie de compatibilité sous un autre nom de fichier. Les paramètres du projet d’origine sont protégés contre l’écrasement.
+4477	Appliquer les brouillons valides, valider et exporter une copie EPUB examinée distincte. Le projet n’est pas enregistré.
+4478	Exportation…
+4479	Échec de la dernière tentative : {0} Réessayez quand vous êtes prêt.
+4480	Brouillons en attente dans le projet : {0}, dont {1} avec erreurs de syntaxe. Ouvrez Brouillons en attente pour les inspecter ou les parcourir. Appliquer confirme les modifications des sources ; Enregistrer écrit le projet.
+4481	Projet : {0}
+4482	Enregistrer le projet portable en appliquant les brouillons valides. L’exportation est une action distincte.
+4483	Le projet n’a aucune modification de contenu en attente.
+4484	Réessayer l’exportation
+4485	Réessayer l’enregistrement
+4486	Échec de l’enregistrement
+4487	Enregistrement…
+4488	● Non enregistré
+4489	Apparence
+4490	Appliquez ou abandonnez les brouillons de ce livre avant de le retirer.
+4491	l’application.
+4492	l’exportation.
+4493	l’enregistrement.
+4494	Document
+4495	Rechercher dans l’EPUB
+4496	Corrigez ou abandonnez le brouillon non valide dans {0} avant {1}
+4497	Aucune erreur bloquante de source ou de validation.
+4498	Ouvrez un livre ou un PDF source avant d’enregistrer un projet.
+4499	Ouvrez une Révision et exécutez Validation avant d’exporter son rapport.
+4500	Panneaux

@@ -1,0 +1,300 @@
+4801	Aucune suggestion XHTML locale dans ce contexte source
+4802	Lecture de la cible de langue…
+4803	Les attributs source sont déjà mis en forme
+4804	 sur {0} ; continuez la saisie pour affiner
+4805	Le contexte source a changé ; demandez de nouveau les suggestions.
+4806	La source ou le contexte a changé pendant que l’aperçu du nettoyage était ouvert ; générez un nouvel aperçu.
+4807	La source ou la sélection a changé ; relancez la commande de structure depuis la sélection actuelle.
+4808	La source, le profil ou la sélection a changé ; la modification de la langue n’a pas été appliquée.
+4809	La structure de la source est inchangée
+4810	Structure de la source mise à jour dans le brouillon actif · {0} annule cette modification
+4811	Attributs des balises source mis en forme · espaces du texte conservés · {0} annule cette modification
+4812	La langue de la cible est inchangée.
+4813	Le profil de validation actif n’autorise pas {0}. Changez explicitement le profil pour l’ajouter.
+4814	L’aperçu du nettoyage ne correspond pas à ce brouillon.
+4815	Le paragraphe sélectionné n’a pas de cible source exacte.
+4816	Le contenu sélectionné est inchangé.
+4817	Brouillon modifiable
+4818	Source en lecture seule. Sélectionnez et copiez du texte ; le contenu du livre ne peut pas être modifié ici.
+4819	Code source de {0} · {1} · {2}
+4820	{0} · {1} · ligne source {2} · navigation par vue d’ensemble
+4821	Source appliquée
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnostics de syntaxe de la source
+4825	Erreurs et avertissements de la source · sélectionnez pour ouvrir la plage exacte. Les mentions brouillon/appliqué indiquent le texte contrôlé ; les contrôles du profil restent distincts.
+4826	Brouillons
+4827	Modifier le HTML
+4828	Éditeur de source
+4829	Préférences de Code et de Fractionné…
+4830	Couleur de syntaxe source manquante : {0}
+4831	Les URL échappées en CSS exigent une navigation explicite vers la ressource dans Livre.
+4832	Placez le curseur dans une référence CSS url(...) complète ou une référence @import entre guillemets.
+4833	Placez le curseur dans une valeur complète d’attribut href, src, poster ou data.
+4834	Placez le curseur dans une valeur complète de référence à une ressource locale.
+4835	L’attribut de référence est en double ; utilisez une référence sans ambiguïté.
+4836	Recherche de la balise ou de l’accolade associée…
+4837	Résolution d’une référence source locale…
+4838	La source ou le curseur a changé ; relancez Atteindre la ligne depuis l’éditeur actuel.
+4839	{0} · {1} · source {2}:{3}
+4840	L’indexation des accolades CSS a atteint sa limite de zones. Utilisez des coordonnées source explicites.
+4841	Placez le curseur sur un délimiteur CSS apparié.
+4842	Accolade CSS associée
+4843	La source ou le curseur a changé ; la navigation vers l’élément associé n’a pas eu lieu.
+4844	Balise auto-fermante · pas de balise fermante distincte
+4845	Balise XML associée · {0}
+4846	La source ou le curseur a changé ; la navigation vers la référence n’a pas eu lieu.
+4847	{0} · {1} · métadonnées de la ressource en lecture seule
+4848	La source cible a un brouillon non valide. Corrigez-le avant d’atteindre un fragment.
+4849	La source ou la cible a changé ; la navigation vers la référence n’a pas eu lieu.
+4850	{0} · {1}{2} · référence locale ouverte
+4851	Sélectionnez d’abord la plage source à transformer.
+4852	Lignes dépassant encore {1} colonnes après la mise en forme : {0}.
+4853	Mettre en forme la limite de ligne source.
+4854	Attributs modifiés, ainsi que toutes les références à un ID renommé. Annuler inverse la modification.
+4855	La sélection a changé avant l’application des attributs.
+4856	Les attributs n’ont pas pu être modifiés : {0}
+4857	Attributs inchangés.
+4858	Langue appliquée à la plage sélectionnée.
+4859	Le livre a changé. Rouvrez l’inventaire des langues pour naviguer.
+4860	Impossible d’ouvrir le diagnostic de la source : {0}
+4861	Le diagnostic de la source est périmé ; sélectionnez l’erreur actuelle.
+4862	{0} · {1} · erreur source {2}:{3}
+4863	Navigation dans la source indisponible : {0}
+4864	Saut de paragraphe inséré.
+4865	Paragraphes réunis.
+4866	Saut de ligne inséré.
+4867	Les blocs sélectionnés ont été modifiés.
+4868	Modifier les attributs de l’élément sélectionné
+4869	Aucun diagnostic de source dans {0}.
+4870	Compléter les noms, classes, ID, liens et ressources XHTML
+4871	Activez le repli du code pour cette ressource XML/CSS dans les préférences de Code et de Fractionné.
+4872	Rechercher dans la source brute actuelle
+4873	Corrigez le brouillon XHTML actif avant de changer sa langue.
+4874	Corrigez le brouillon source non valide avant de modifier la structure.
+4875	Corrigez le brouillon source non valide avant de le transformer.
+4876	Mettre en forme la source
+4877	Mettre en forme les attributs XHTML sans modifier le texte
+4878	Atteindre la balise XML ou l’accolade CSS correspondante
+4879	Atteindre la ligne et la colonne de la source
+4880	La recherche de balises correspondantes exige une source XML ou XHTML.
+4881	Ouvrir la référence source locale
+4882	Ouvrir la source de la feuille de style
+4883	Aperçu des transformations du nettoyage HTML
+4884	Renommer la balise source conteneur
+4885	Remplacer dans la source brute actuelle
+4886	Sélectionnez d’abord un paragraphe de la Révision en vue Visuel ou Code.
+4887	Sélectionnez un paragraphe de la Révision en vue Visuel, ou placez le curseur de Code dans un élément.
+4888	Sélectionnez d’abord une ressource XHTML modifiable de la Révision.
+4889	Sélectionnez d’abord un XHTML modifiable de la Révision en vue Code ou Fractionné.
+4890	Définir la langue du document HTML actuel
+4891	Définir la langue de l’élément XHTML sélectionné
+4892	Le repli de la source est en cours d’actualisation ; réessayez dans un instant.
+4893	Cette Révision n’a aucune feuille de style.
+4894	Cette source n’a aucune zone complète de plusieurs lignes à replier.
+4895	Cette source est en lecture seule. Utilisez Rechercher pour l’inspecter ; le remplacement exige un XHTML modifiable de la Révision.
+4896	Activer ou désactiver le repli de la source actuelle
+4897	Retirer l’élément en ligne conteneur de la source
+4898	Utilisez d’abord Code ou Fractionné dans une ressource textuelle du livre.
+4899	Entourer la sélection source d’une balise en ligne
+4900	La source ou la sélection a changé pendant que les options de collage étaient ouvertes. Vos modifications plus récentes ont été conservées.
+4901	Contenu du presse-papiers ajouté au brouillon de la Révision.
+4902	Sélectionnez un paragraphe XHTML en vue Visuel, Code ou Fractionné.
+4903	Valider la source
+4904	Portée de l’opération source
+4905	Compléter pendant la saisie
+4906	Des suggestions sont proposées pendant la saisie des balises et des attributs.
+4907	Des suggestions ne sont proposées que sur demande.
+4908	Activer ou désactiver la mise en forme en ligne
+4909	Sélectionnez un texte du corps XHTML pris en charge, sans couper le balisage.
+4910	La sélection coupe une référence de caractère XML. Sélectionnez le caractère entier.
+4911	Saisissez une balise de langue BCP 47 bien formée, par exemple sr-Latn, sr-Cyrl ou en-GB. Utilisez Hériter ou Inconnue pour un réglage de langue vide.
+4912	Les balises de langue sont limitées à {0} caractères.
+4913	Normaliser les classes de mise en forme générées
+4914	Supprimer la balise fermante
+4915	Supprimer la balise ouvrante
+4916	Sélectionnez d’abord le texte à mettre en forme.
+4917	La sélection coupe un caractère Unicode.
+4918	La sélection source n’est plus à jour.
+4919	Cette source déclare un URI de base. Utilisez Livre pour parcourir ses ressources ; la résolution relative n’est pas présumée.
+4920	Le fichier StarDict {0} est manquant.
+4921	Le fichier StarDict {0} dépasse la limite prise en charge de {1} Mo.
+4922	Le fichier StarDict {0} est endommagé.
+4923	Choisissez le fichier .ifo d’un dictionnaire StarDict.
+4924	{0} n’est pas un fichier d’information de dictionnaire StarDict.
+4925	La version « {0} » de StarDict n’est pas prise en charge.
+4926	Impossible de résoudre le chemin d’exportation : {0}
+4927	Le fichier est endommagé : la longueur de {0} ne correspond pas à celle indiquée dans l’archive.
+4928	Un style exige un seul nom de classe valide.
+4929	Un autre style nommé possède déjà cette classe.
+4930	Corps du texte
+4931	Impossible d’appliquer {0} dans {1} : la déclaration dans {2} ({3}) détermine le contenu sélectionné. Modifiez cette règle ou choisissez une autre valeur.
+4932	La mise en forme directe exige un EPUB Révision modifiable.
+4933	La valeur demandée pour {0} dans {1} ne peut pas être résolue avec le modèle CSS pris en charge. Rien n’a été modifié.
+4934	La feuille de style générée « {0} » pour la mise en forme directe a été modifiée hors des commandes de mise en forme. Son CSS existant a été conservé.
+4935	La feuille de style générée « {0} » pour la mise en forme directe est endommagée. Réparez-la en vue Code ou restaurez-la avant d’appliquer d’autres mises en forme directes.
+4936	Liez la feuille de style de mise en forme directe après les autres styles de l’en-tête du livre.
+4937	Corrigez le brouillon XHTML avant d’appliquer un style de paragraphe.
+4938	Titre {0}
+4939	La Révision a changé pendant l’import d’une image. Votre livre et vos brouillons actuels ont été conservés.
+4940	Les styles nommés ne peuvent modifier que l’EPUB Révision.
+4941	{0} doit avoir un élément head XHTML pour le lien vers sa feuille de style.
+4942	Transformations ignorées, car leur apparence calculée n’a pas pu être conservée.
+4943	Fusionner les span générés équivalents et adjacents
+4944	Supprimer un span généré redondant
+4945	Les règles inutilisées ont été conservées, car des scripts ou un XML illisible peuvent faire référence à des classes générées.
+4946	Ignoré : le balisage source, des sélecteurs d’auteur, des règles conditionnelles ou un CSS non pris en charge empêchent de prouver que l’apparence est conservée.
+4947	Partager une base générée avec le balisage visuel gras ou italique
+4948	Placez le curseur dans le corps du texte pour insérer une image, ou sélectionnez une image existante pour modifier ses attributs.
+4949	Citation
+4950	Sélectionnez un paragraphe XHTML.
+4951	Sélectionnez au moins une propriété de mise en forme directe prise en charge et dotée d’une valeur.
+4952	Un autre style porte déjà le nom {0}.
+4953	Un style doit avoir un nom de {0} caractères au maximum et un ID stable.
+4954	Le modèle CSS pris en charge n’a pas pu établir une apparence équivalente pour le nettoyage des valeurs locales. Aucune modification n’a été appliquée.
+4955	Le contenu sélectionné ou le style nommé a changé pendant la préparation de sa mise à jour. Affichez de nouveau l’aperçu de la sélection actuelle.
+4956	Sous-titre
+4957	Le document a changé pendant l’application du style. Vos brouillons sont conservés ; sélectionnez le paragraphe et réessayez.
+4958	La feuille de style nommée générée a été modifiée hors de l’éditeur de styles ; conservez-la et examinez-la dans la source avant de modifier des styles : {0}
+4959	Le style nommé n’existe plus.
+4960	Le catalogue des styles nommés est endommagé : {0}
+4961	La sélection du paragraphe est périmée ; sélectionnez-le de nouveau.
+4962	Le texte a changé avant l’application de la mise en forme des caractères. Sélectionnez-le de nouveau.
+4963	Balise de style de paragraphe non prise en charge.
+4964	Valeur de {0} non prise en charge : {1}
+4965	Le brouillon source actif n’est pas valide ; corrigez-le avant d’aligner depuis Code.
+4966	Synchronisation verrouillée : suivre la navigation
+4967	Synchronisation manuelle : garder des positions indépendantes
+4968	Aucun emplacement sémantique dans le document actif. Sélectionnez du texte ou faites défiler jusqu’à un paragraphe.
+4969	Ouvrez un document dans chaque source de livre sélectionnée avant de synchroniser.
+4970	Sources sélectionnées alignées · la liaison du PDF utilise des ancres de page
+4971	Affichez et chargez au moins deux sources sélectionnées pour synchroniser.
+4972	PDF + Original + Révision
+4973	Original + Révision
+4974	Groupe de synchronisation : Original + Révision
+4975	Groupe de synchronisation : PDF + Original
+4976	Groupe de synchronisation : PDF + Original + Révision
+4977	Groupe de synchronisation : PDF + Révision
+4978	Verrouillé — suivre la navigation
+4979	Manuel — aligner à la demande
+4980	PDF : calibrage des pages requis
+4981	PDF : aucun repère de page source
+4982	Original : aucune ancre de texte/page sans ambiguïté
+4983	Révision : aucune ancre de texte/page sans ambiguïté
+4984	Synchroniser maintenant depuis la source active
+4985	PDF + Original
+4986	PDF + Révision
+4987	Préparation de la synchronisation de ces livres…
+4988	PDF : aucune page du texte du scan ne correspond à ce passage
+4989	Défilement synchronisé fluide
+4990	Synchroniser le défilement
+4991	Synchronisation
+4992	Échec de la synchronisation : {0}
+4993	Le volet actif est hors du groupe de synchronisation visible.
+4994	Appliquer la correction typographique examinée
+4995	Graphie ASCII
+4996	Avec perte : la graphie ASCII supprime des signes ou des lettres qu’elle ne permet pas de rétablir.
+4997	Laissé tel quel : le mot a des lettres sans graphie ASCII.
+4998	Normalisation Unicode canonique
+4999	{0} · {1} vers {2}
+5000	Décomposer la ligature de présentation
+5001	Joindre une coupure de ligne probable d’OCR
+5002	Placez un seul curseur dans le corps du texte XHTML pour insérer ce caractère.
+5003	Ponctuation simple
+5004	Laissé tel quel : les guillemets de la langue de ce texte ne sont pas connus. Déclarez la langue ou choisissez la ponctuation simple.
+5005	Laissé tel quel : ce guillemet n’a pas de pendant, ou il pourrait aussi bien ouvrir que fermer une citation.
+5006	Supprimer le trait d’union conditionnel
+5007	Choisissez une convention explicite de guillemets pour cette langue.
+5008	Sélectionnez du texte d’auteur ou choisissez la ressource HTML actuelle comme portée de la correction.
+5009	Translittération serbe
+5010	Changement de casse du texte
+5011	Le texte ne peut pas être modifié, car le XHTML n’est pas bien formé à la ligne {0}, colonne {1}. Rien n’a été modifié.
+5012	Laissé tel quel : la modification devrait déplacer du balisage à l’intérieur de ce texte.
+5013	Vérifiez ce mot : un préfixe peut se terminer à l’intérieur de lj, nj ou dž, lu comme une seule lettre.
+5014	Laissé tel quel : le mot a des caractères étrangers à l’alphabet serbe, comme un mot étranger, une formule ou un nom avec des chiffres.
+5015	Vérifiez ce mot : il peut s’agir d’un chiffre romain, qui reste en lettres latines.
+5016	L’aperçu dépasse la limite de corrections. Sélectionnez une plage plus petite.
+5017	Trait d’union employé comme tiret
+5018	Apostrophe droite
+5019	Guillemet droit
+5020	Trois points
+5021	Choisissez une espace insécable ou un trait d’union conditionnel.
+5022	Normaliser les espaces
+5023	Une licence fournie est manquante.
+5024	Apparence : {0} · traitement local
+5025	BookProof
+5026	Disponible en vue Visuel ou Fractionné ; le code source est continu.
+5027	Livre
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Les livres fournis n’ont pas produit les différences éditoriales attendues.
+5032	Échec de la navigation vers la modification : {0}
+5033	 · source contrôlée sélectionnée
+5034	Vue de la source brute. Les changements sémantiques sont nommés dans Modifications ; utilisez Visuel ou Fractionné pour les marques visuelles de différence.
+5035	Le texte continu de l’éditeur n’a pas de numéro de feuille rendu.
+5036	Impossible d’ouvrir la ressource : {0}
+5037	Démo
+5038	Impossible de charger la démo : {0}
+5039	Démo chargée · traitement local
+5040	Visuel et Fractionné sont disponibles pour les documents HTML/XHTML. Cette ressource utilise Code.
+5041	En vue Visuel, le texte supprimé de l’Original est barré et le texte inséré dans la Révision est souligné. La couleur est un indice supplémentaire. Modifications indique aussi s’il s’agit d’un ajout, d’une suppression ou d’une modification.
+5042	Abandonner
+5043	Abandonner ce brouillon
+5044	Afficher le papier du document en sombre sans changer les couleurs du livre ni le scan PDF.
+5045	{0} · {1}
+5046	Documents
+5047	Ce volet modifié affiche son brouillon ou le dernier aperçu valide, sans les marques de différence du contenu appliqué. Comparaison et Modifications utilisent les sources appliquées.
+5048	Modifiable · brouillon partagé
+5049	Polices
+5050	Aide
+5051	SOURCE HTML
+5052	Images
+5053	Inspecteur
+5054	Inspecteur masqué · Panneaux ou Rechercher des commandes permet de l’afficher de nouveau
+5055	Langue de l’interface : {0} · s’appliquera au prochain démarrage de BookProof · la langue du livre est inchangée
+5056	Configuration de Studio non valide. Les dimensions de la fenêtre, les délais des opérations et les limites de rendu et de cache PDF doivent être des valeurs positives valides ; les temporisations peuvent être nulles.
+5057	Langue…
+5058	Licences et mentions de tiers
+5059	Papier du document clair
+5060	Aperçu lié · modifiable
+5061	Ressource fournie manquante : {0}
+5062	Échec de la vérification native des PDF, images et polices.
+5063	Échec de la vérification native du rendu SVG.
+5064	Échec de la vérification native de la composition du texte.
+5065	Aucun PDF
+5066	Éditeur EPUB
+5067	Ouvrir la feuille de style
+5068	Ouverture effectuée : {0}
+5069	PDF Original
+5070	PDF
+5071	Alignement PDF
+5072	Zoom PDF
+5073	package.opf
+5074	PDF · {0} · Lecture seule · page PDF {1} sur {2} · {3}
+5075	PDF à trois
+5076	BookProof · Aperçu de l’interface
+5077	Instantané du projet enregistré ; les modifications plus récentes restent non enregistrées
+5078	Original en lecture seule
+5079	La version de récupération n’a pas pu être écrite : {0}
+5080	La version de récupération n’a pas pu être restaurée : {0}
+5081	Feuille de l’éditeur {0}/{1}
+5082	Feuille rendue de l’éditeur : {0} sur {1} ; cette pagination ne concerne que l’affichage.
+5083	Remplacer sans enregistrer
+5084	Remplacer le PDF source
+5085	Redimensionnez les sources visibles sans remplacer leurs éditeurs.
+5086	 · ressource ouverte ; aucune plage exacte signalée
+5087	EPUB RÉVISÉ
+5088	Enregistrer sous
+5089	Enregistrer le projet, puis fermer
+5090	Enregistrer le projet actuel avant de continuer ? Enregistrer inclut tous les brouillons source. Abandonner supprime tous les brouillons source non appliqués des fichiers ouverts et inactifs. Annuler garde la session actuelle.
+5091	Enregistrer le projet actuel avant de remplacer le PDF ? Remplacer sans enregistrer conserve tous les brouillons du livre, mais réinitialise le calibrage et la vérification PDF pour le nouveau scan.
+5092	Diviser le livre en pages imprimées selon ses propres repères de page ; un livre sans repères reste d’un seul tenant
+5093	Afficher la règle graduée facultative
+5094	 · repli et correspondances indisponibles
+5095	Colonnes source équilibrées
+5096	 · limité à {0} zones
+5097	Repli de la source mis à jour · texte du livre et historique du brouillon inchangés{0}
+5098	{0} · {1} · Source {2}:{3}
+5099	\nZones repliables et paires de balises/accolades indexées : {0} au maximum.
+5100	 · limite de zones de repli/surlignage atteinte

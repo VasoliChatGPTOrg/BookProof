@@ -1,0 +1,300 @@
+901	{0} este singurul document din ordinea de citire.
+902	Documentul de pachet nu are elementul {0}.
+903	Documentul de navigare s-a modificat înainte de aplicarea listei de pagini; deschideți din nou lista de pagini.
+904	Navigarea page-list nu are o listă ordonată care să poată fi editată.
+905	Documentul de navigare s-a modificat înainte de aplicarea cuprinsului. Deschideți din nou „Cuprins”.
+906	Acest fișier EPUB nu are un document de navigare EPUB 3 care să poată fi editat.
+907	Introduceți un identificator; un fișier EPUB are nevoie de unul.
+908	Introduceți un titlu; un fișier EPUB are nevoie de unul.
+909	„{0}” nu este un ID XML valid.
+910	ID-ul {0} este folosit de mai multe elemente.
+911	{0} nu poate fi aplicat: {1}
+912	„{0}” nu este un tip media.
+913	Numai un element XHTML poate fi document de navigare.
+914	Numai un element poate fi document de navigare.
+915	{0} nu are o valoare unică de editat; rămâne neschimbat.
+916	{0} nu poate fi gol; BookProof păstrează metadatele existente în loc să le elimine.
+917	{0} conține caractere pe care XML nu le poate stoca.
+918	Se pot înlocui numai imagini PNG, JPEG, GIF și WebP și fonturi TrueType, OpenType, WOFF și WOFF2; {0} este {1}.
+919	Fișierul {0} nu are niciun element cu ID-ul „{1}”.
+920	Fișierul {0} nu este în carte.
+921	Acest fișier nu apare în manifest.
+922	Elementul din spine {0} nu este un document XHTML lizibil.
+923	Elementul „{0}” este numit în spine, dar nu apare în manifest.
+924	{0} apare de mai multe ori în spine.
+925	Profilul de validare activ nu permite metadatele {0}.
+926	Pachetul s-a modificat înainte de aplicarea editării manifestului; deschideți din nou manifestul.
+927	Metadatele pachetului s-au modificat înainte de aplicarea editării. Deschideți din nou „Metadate”.
+928	Documentul de pachet nu are elementul metadata.
+929	Un fișier de înlocuire nu poate depăși limita de 64 MiB pentru resurse.
+930	Fișierul de înlocuire este {0}, dar {1} este {2}. Alegeți un fișier în același format, pentru ca referințele și intrarea din manifest să rămână corecte.
+931	Fișierul de înlocuire are aceiași octeți ca {0}; nu s-a modificat nimic.
+932	Alegeți ca înlocuire o imagine PNG, JPEG, GIF sau WebP ori un font TrueType, OpenType, WOFF sau WOFF2.
+933	Revizia s-a modificat înainte ca {0} să fie înlocuit. Alegeți din nou fișierul de înlocuire.
+934	Adăugare intrare
+935	Adăugare pagină
+936	Aplicare
+937	Aplicare manifest
+938	Aplicare metadate
+939	Aplicare listă de pagini
+940	Aplicare cuprins
+941	Conținutul a fost mutat în {0} împreună cu linkurile sale. „Anulare” îl mută înapoi.
+942	Imaginea aleasă primește proprietatea EPUB de copertă; celelalte utilizări ale ei în text și octeții ei rămân neschimbați.
+943	Imagine de copertă
+944	Cartea nu indică nicio imagine de copertă.
+945	Metadatele cărții
+946	Creare din marcatorii de pagină
+947	Etichetă
+948	Intrarea {0}: {1}
+949	Destinație
+950	(fără etichetă)
+951	{0}, nivelul {1}, {2}. {3}
+952	{0} · înaintea intrării anterioare în ordinea de citire
+953	{0}
+954	{0} · spine {1}
+955	Coperta curentă: {0}
+956	Titlu
+957	Conținutul din {0} a fost adăugat la sfârșitul documentului {1}, iar toate linkurile către el au fost actualizate. „Anulare” le separă din nou.
+958	Editare cuprins
+959	Nume fișier
+960	Folosiți litere, cifre, cratime, liniuțe de subliniere și puncte. Un fișier redenumit rămâne în folderul lui și își păstrează extensia, iar toate linkurile către el se actualizează în același pas.
+961	Import fișier imagine…
+962	Mărire indent
+963	Editați ID-uri, tipuri media și proprietăți. Un ID modificat se înlocuiește în spine și în celelalte referințe din pachet; redenumiți o resursă pentru a-i modifica href.
+964	ID
+965	Tip media
+966	Proprietăți
+967	Elemente: {0}; cu probleme: {1}.
+968	Îmbinare a documentului selectat cu următorul
+969	Îmbinare cu documentul următor
+970	Autor
+971	Valorile modificate se scriu în pachet într-un singur pas, pe care „Anulare” îl desface. Toate celelalte elemente de metadate, atribute și rafinări se păstrează și nu se elimină nimic.
+972	Identificator
+973	Păstrate neschimbate: {0}
+974	Limbă (BCP 47)
+975	Titlu
+976	Mutare în documentul următor
+977	Mutare în documentul anterior
+978	Mutare în jos
+979	Mutare în sus
+980	Mutare blocuri selectate în documentul următor
+981	Mutare blocuri selectate în documentul anterior
+982	Alte metadate
+983	Micșorare indent
+984	Fiecare rând numește o singură dată o pagină tipărită și are un link către marcatorul ei de pagină, în ordinea de citire. Cuprinsul și ordinea de citire nu se modifică.
+985	Etichetă pagină
+986	Pagini: {0}; cu probleme: {1}.
+987	Link către marcatorul de pagină
+988	Eliminare
+989	Eliminare
+990	Copertă carte
+991	Generare cuprins
+992	Manifest
+993	Listă de pagini
+994	Împărțire înaintea acestui bloc
+995	Împărțire {0} înaintea blocului ales, într-un document nou
+996	Blocurile documentului
+997	linkuri întrerupte: {0}
+998	Ciorna pentru {0} are o eroare. Se afișează ultimul ei text valid.
+999	Ciorna pachetului nu poate fi citită, așa că se afișează structura aplicată: {0}
+1000	limba {0}
+1001	{0} în {1}
+1002	Linkurile fișierului
+1003	Problema următoare
+1004	Alegeți un document pentru a-i vedea blocurile.
+1005	Cartea nu are cuprins.
+1006	Niciun link nu leagă acest fișier de altul.
+1007	în afara ordinii liniare de citire
+1008	S-a deschis {0}.
+1009	Prezentare generală a structurii
+1010	Cuprins
+1011	Editare manifest
+1012	Revizia nu are noduri de structură.
+1013	Salt la
+1014	Fișiere (manifest)
+1015	{0} — problemă: {1}
+1016	Ordine de citire (spine)
+1017	{0}. {1}
+1018	Intrări din cuprins: {0}; documente în ordinea de citire: {1}; fișiere: {2}; probleme: {3}.
+1019	Structură
+1020	{0} s-a modificat după ce a fost citit, așa că nu s-a deschis nimic.
+1021	Se citește structura cărții…
+1022	titlul „{0}”
+1023	Folosit de {0} ({1})
+1024	Folosește {0} ({1})
+1025	Cuprins
+1026	Fiecare intrare are un link către un document din ordinea de citire sau către unul dintre titlurile lui. O intrare poate fi cu cel mult un nivel mai adâncă decât cea dinaintea ei, iar intrările aflate înaintea celei anterioare în ordinea de citire sunt marcate. Se rescrie numai lista toc, într-un singur pas, pe care „Anulare” îl desface.
+1027	Includere titluri
+1028	Intrările provin din titlurile din text, în ordinea de citire, și se deschid pentru verificare în editorul cuprinsului. Etichetele intrărilor existente și intrările manuale valide se păstrează; nu se scrie nimic până la aplicare.
+1029	Titluri de la 1 la {0}
+1030	Folosire ca copertă
+1031	›
+1032	Alte elemente: {0}
+1033	Selectare {0}
+1034	Aplicați ciorna documentului de navigare sau renunțați la ea înainte de a edita cuprinsul.
+1035	Coperta setată este {0}.
+1036	Revizia s-a modificat în timpul alegerii copertei; alegeți-o din nou.
+1037	Coperta nu a putut fi schimbată.
+1038	Manifest actualizat. Elemente modificate: {0}.
+1039	Manifestul nu a putut fi modificat.
+1040	Manifestul este neschimbat.
+1041	Metadate
+1042	Metadatele au fost modificate. „Anulare” desface modificarea, iar „Salvare” o păstrează în proiect.
+1043	Metadatele nu au putut fi modificate: {0}
+1044	Metadate neschimbate.
+1045	Deschideți ca revizie un fișier EPUB cu document de navigare pentru a-i edita cuprinsul.
+1046	Lista de pagini a fost aplicată. Pagini: {0}.
+1047	Lista de pagini nu a putut fi modificată.
+1048	Lista de pagini este neschimbată.
+1049	Cuprinsul a fost modificat. „Anulare” desface modificarea, iar „Salvare” o păstrează în proiect.
+1050	Cuprinsul nu a putut fi modificat: {0}
+1051	Cuprins neschimbat.
+1052	{0} Titluri omise, fără ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nOcteți aplicați: {5:N0}\n\n{6}
+1054	Se pot înlocui numai imagini PNG, JPEG, GIF și WebP și fonturi TrueType, OpenType, WOFF și WOFF2.
+1055	Resursele originalului sunt doar în citire.
+1056	Înlocuire {0}
+1057	Înlocuirea păstrează această cale, referințele ei și intrarea din manifest; „Anulare” restaurează octeții anteriori.
+1058	Resursa nu a putut fi înlocuită: {0}
+1059	{0} · {1} · metadatele resursei în Inspector
+1060	{0} a fost înlocuit. Octeți noi: {1:N0}; calea, referințele și intrarea din manifest sunt neschimbate. „Anulare” restaurează octeții anteriori.
+1061	Selectați în „Carte” o imagine sau un font din revizie pentru a-l înlocui.
+1062	Adăugare document
+1063	Găsire referințe
+1064	Mutare mai devreme în ordinea de citire
+1065	Mutare mai târziu în ordinea de citire
+1066	Eliminare fișier
+1067	Redenumire fișier
+1068	S-a adăugat {0}. „Anulare” îl elimină din nou.
+1069	{0} a fost mutat în ordinea de citire. „Anulare” îl mută înapoi.
+1070	Operația cu fișierul nu a fost aplicată: {0}
+1071	{0} a fost eliminat împreună cu intrarea lui din manifest. „Anulare” îl restaurează.
+1072	{0} a fost redenumit în {1}, împreună cu toate linkurile către el. „Anulare” restaurează numele vechi.
+1073	Document nou
+1074	Împărțire {0} la cursor, într-un document nou
+1075	{0} a fost împărțit; restul continuă în {1}, care îi urmează în ordinea de citire, iar linkurile către ID-urile mutate au fost actualizate.
+1076	Sursa sau cursorul s-a modificat în timp ce se alegea numele documentului nou; nu s-a împărțit nimic.
+1077	Înlocuire imagine sau font selectat
+1078	Deschideți un fișier EPUB ca revizie pentru a-i edita metadatele pachetului.
+1079	Aplicați ciorna documentului de pachet sau renunțați la ea înainte de a edita metadatele.
+1080	Editare metadate carte
+1081	Adăugare document după cel selectat
+1082	Redenumire fișier selectat
+1083	Eliminare fișier selectat
+1084	Mutare mai devreme a documentului selectat
+1085	Mutare mai târziu a documentului selectat
+1086	Deschideți un fișier EPUB ca revizie pentru a-i adăuga, redenumi, elimina sau reordona fișierele.
+1087	Selectați mai întâi în „Carte” un fișier din revizie.
+1088	Sfârșit de secțiune
+1089	Găsire referințe la fișierul selectat
+1090	Constatările arată ce lipsește și unde; nu se inventează nicio descriere. Contrastul se verifică pentru culorile pe care le precizează cartea; textul fără culoare se consideră negru, iar pagina albă. Verificați cu ochiul liber textul de peste imagini și cel în culori transparente.
+1091	Audit de accesibilitate. Erori: {0}; avertismente: {1}.
+1092	Titlu repetat la același nivel
+1093	Titlu gol
+1094	{0} · {1} · {2} · {3}
+1095	Imagine fără text alternativ
+1096	Link fără text
+1097	Text cu contrast prea slab
+1098	Pachetul nu declară limba cărții
+1099	Documentul nu declară limba
+1100	Titlul sare peste un nivel
+1101	SVG fără titlu sau etichetă
+1102	Tabel fără celule de antet
+1103	Toate categoriile
+1104	Toate severitățile
+1105	Permitere atribute de stil inline
+1106	Permitere clase de stil generate și verificate
+1107	Atribute
+1108	Clase
+1109	Proprietăți CSS
+1110	Elemente
+1111	Metadate
+1112	Proprietăți de metadate
+1113	Aplicare profil
+1114	Blocare export cât timp validarea raportează erori
+1115	Revizie aplicată
+1116	Revizie aplicată + audit semantic al originalului
+1117	Detalii
+1118	Analiza ciornei nu a reușit. {0}
+1119	Previzualizare ciornă · modificări: {0} · erori: {1} · avertismente: {2}
+1120	Previzualizare ciornă · erori: {0} · avertismente: {1}
+1121	Eroare
+1122	Erori
+1123	Filtrare probleme de validare după categorie
+1124	Filtrare probleme de validare după severitate
+1125	Actual
+1126	Învechit
+1127	Categorie
+1128	Severitate
+1129	Stare
+1130	 · Verificări interne BookProof · EPUBCheck nu a rulat
+1131	Nicio constatare de accesibilitate în documentele XHTML ale cărții.
+1132	Nicio revizie validată.
+1133	Nicio revizie validată
+1134	Deschideți o revizie pentru a o valida.
+1135	Deschidere sursă a problemei selectate
+1136	Deschidere sursă
+1137	„{0}” din {1} conține spații albe; scrieți câte un nume pe linie.
+1138	Revizia nu a fost încă validată.
+1139	Audit de accesibilitate
+1140	Căutare probleme
+1141	Filtrați tabelul după textul constatării, regulă, severitate, categorie, stare sau locul din sursă.
+1142	Sugestie
+1143	Sugestii
+1144	{0}. Activați pentru a valida conținutul aplicat și a deschide „Validare”. Ciornele în așteptare se păstrează și nu sunt incluse în această verificare.
+1145	{0} · constatare pentru întreaga carte
+1146	{0} · versiunea proiectului {1} · erori: {2} · avertismente: {3}
+1147	Erori: {0} · avertismente: {1}
+1148	Ciorne nevalidate · ultima verificare a conținutului aplicat: {0}
+1149	Ciorne nevalidate
+1150	Validarea nu a reușit
+1151	Validarea nu a reușit · rezultate indisponibile · {0}
+1152	Validarea nu a reușit · rezultate indisponibile
+1153	CSS
+1154	Linkuri și ID-uri
+1155	Marcaj
+1156	Note
+1157	Auditul originalului
+1158	Altele
+1159	Pachet
+1160	Pagini
+1161	 · Ciorne nevalidate (în așteptare: {0}, nevalide: {1})
+1162	Validare: nicio revizie
+1163	Validare în așteptare
+1164	 · Ciorne nevalidate (în așteptare: {0})
+1165	Erori: {0} · avertismente: {1} · sugestii: {2}
+1166	Probleme de validare
+1167	Erori, avertismente și sugestii din conținutul aplicat. Apăsați Enter sau faceți dublu clic pentru a deschide sursa verificată. Ciornele în așteptare se păstrează.
+1168	Profil de validare
+1169	Validarea și exportul verifică revizia după acest profil. Aplicarea unei modificări se înregistrează în acest proiect și se salvează împreună cu el; câte un nume pe linie.
+1170	Regulă: {0}
+1171	Validare învechită
+1172	 · Rezultate învechite; rulați validarea
+1173	Rezultate învechite · rulați validarea
+1174	Permite clase din foile de stil denumite și cu formatare directă generate de BookProof și nemodificate. Declarațiile lor trebuie să folosească proprietățile CSS permise de acest profil. Prefixul clasei nu este suficient pentru aprobare.
+1175	Avertisment
+1176	Avertismente
+1177	Cartea s-a modificat după audit; rulați-l din nou.
+1178	Problema de validare nu a putut fi deschisă: {0}
+1179	Aceasta este o constatare pentru întreaga carte, fără un loc anume în sursă. Verificați-i regula și detaliile.
+1180	Problema de validare este învechită; rulați validarea și selectați constatarea actuală.
+1181	Sursa validării s-a modificat; rulați validarea înainte de a merge la această constatare.
+1182	Nu este disponibil niciun instantaneu de validare. Rulați mai întâi validarea.
+1183	 · ciorne excluse
+1184	 · rezultate învechite ale conținutului aplicat, semnalate
+1185	Raportul de validare a fost exportat ca HTML
+1186	Raportul de validare JSON a fost exportat · {0} · versiunea capturată a proiectului {1}{2}{3}
+1187	Sursa sau rezultatul validării s-a modificat în timpul alegerii destinației. Exportați raportul din nou.
+1188	Raportul de validare a fost exportat ca text
+1189	{0} {1}. Nu s-a scris niciun fișier.
+1190	{0} {1}. Nu s-a scris niciun fișier; toate ciornele rămân în așteptare.
+1191	{0} Verificați problema de validare selectată, care privește întreaga carte. Nu s-a scris niciun fișier.
+1192	Ciorna s-a modificat în timpul deschiderii erorii ei. Reîncercați salvarea sau exportul cu sursa curentă.
+1193	Export raport de validare HTML
+1194	Export raport de validare text
+1195	Exportă ca JSON instantaneul de validare capturat; domeniul, versiunea, locurile, starea învechită și ciornele excluse sunt indicate explicit. Nu se aplică ciornele și nu se salvează proiectul.
+1196	Exportul raportului nu a reușit: {0} Reîncercați când sunteți gata.
+1197	Export raport de validare JSON
+1198	Alegeți o destinație JSON, HTML sau text pentru raportul de validare.
+1199	Raportul trebuie să folosească altă cale decât cea a originalului, a reviziei, a fișierului PDF sau a proiectului.
+1200	Severitate|Regulă|Loc|Mesaj|Detalii

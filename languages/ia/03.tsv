@@ -1,0 +1,300 @@
+601	Sol lectura · Fonte invalide
+602	{0} — in iste libro
+603	{0} — familia CSS generic
+604	{0} — non installate
+605	Solmente le fonte active del libro. Le pixels del vista regula le geometria de lectura, non le etiquettas de paginas imprimite o le CSS exportate.
+606	Applicar vista
+607	Typo del libro
+608	Typographia EPUB
+609	Margine inferior
+610	Centro
+611	Codice supra Designo
+612	Preferentias de Codice e Dividite
+613	Codice al latere de Designo
+614	Dimension del typo de codice
+615	Dimension del typo de codice · ressource active
+616	Scala del codice (%) · multiplica le zoom del documento
+617	Scala del codice in percentage
+618	Color CSS (#RRGGBB)
+619	Preferentias del vista del documento
+620	Cata margine debe esser al maximo 30% de su dimension del papiro.
+621	Activar plicatura XML/CSS
+622	Sequer le CSS del libro
+623	Typo
+624	Evidentiar tags XML / parentheses CSS correspondente
+625	Columnas de indentation · Tab / Shift+Tab modifica le schizzo
+626	Justificar
+627	Monospatial
+628	Verification neutral
+629	Mappa de lineas optional pro iste ressource. Clicca o usa le claves sagitta pro navigar inter lineas del fonte sin cambiar texto.
+630	Altor del papiro
+631	Largor del papiro
+632	Typographia
+633	Typo de lectura
+634	Margines de lectura
+635	Monospatial
+636	Un lector elige le dimension, le spatiamento e le largor del texto sin cambiar un sol byte del libro.
+637	1 Un nota al pede es componite plus parve que le texto principal.
+638	Un secunde paragrapho monstra le spatio inter paragraphos e como le lineas se rumpe con le largor e alineamento eligite.
+639	Le mesura de un pagina
+640	Sin serifes
+641	Sepia
+642	Con serifes
+643	Parametros de lectura
+644	Zoom de lectura (%)
+645	Refluer le papiro al largor del pannello
+646	Le refluxo adapta le texto al largor del pannello. Un largor fixe del papiro permitte rolamento horizontal. Codice e PDF retene lor proprie dispositiones.
+647	Reinitialisar papiro e zoom
+648	Stilo de lectura
+649	Sin serifes
+650	Con serifes
+651	Monstrar guidas de indentation
+652	Monstrar summario del fonte
+653	Monstrar summario del fonte (mappa de lineas)
+654	Disposition dividite
+655	Disposition dividite · fonte active del libro
+656	Margine superior
+657	Largor maximal del texto (px)
+658	Usa le mesme typo, zoom e largor de columna in ambe pannellos Designo. Margines punctate marca contento sin correspondentia. Spatios alinea le sequente correspondentia secur. Le stilos del libro e le PDF retene lor proprie parametros.
+659	Dimension del typo (pt)
+660	Parametros de typographia uniforme
+661	Unitates
+662	Usar spatios pro indentar
+663	Pixels del vista
+664	Preferentia de vista {0}
+665	Plicar lineas del fonte
+666	Zoom
+667	Iste selection debe remaner in un sol ressource XHTML.
+668	Le designo a mano es active: designa ubicunque sur le pagina in Designo. Elige le instrumento de novo pro seliger texto como usual.
+669	Le gumma es active: clicca un tracto in Designo o trahe trans plures pro rader los toto. Elige le gumma de novo pro stoppar.
+670	Le designo a mano es inactive; le punctator selige texto.
+671	Il ha nulle tracto de tinta hic a rader.
+672	Un tracto de tinta addite; le libro non ha cambiate.
+673	Un tracto de tinta radite.
+674	Clauder secunde vista
+675	Le secunde vista es claudite.
+676	{0} es monstrate in un secunde vista del mesme schizzo.
+677	Nulle documento es dividite.
+678	Secunde vista
+679	Codice
+680	Designo
+681	Secunde vista: {0}
+682	Secunde vista: {0} {1}, mesme schizzo
+683	Selige un documento aperte del libro pro divider lo.
+684	Cargamento del previsualisation…
+685	Previsualisation de {0}
+686	Cambiamento seligite localisate · solmente pannello active
+687	Cambiamento seligite localisate · gruppo blocate
+688	Schizzos del Revision conservate; applica o abandona los ante localisar cambiamentos applicate
+689	{0}: nulle ancora de texto visibile
+690	PDF: nulle ancora de pagina resolvite pro iste cambiamento
+691	{0}: le selection continua ultra iste intervallo del fonte
+692	Copiar texto seligite
+693	Le documento ha cambiate in un altere vista; reaperi iste paragrapho ante modificar lo.
+694	{0} · Le previsualisation monstra le ultime XHTML valide. Corrige le errores del fonte pro reprender le modification in Designo.
+695	Original de sol lectura · {0}. Selige texto pro copiar lo con {1} o con le menu contextual. Le contento del libro non pote esser modificate hic.
+696	Seliger paragrapho
+697	Documento active.
+698	{0} · {1}
+699	Clauder {0}
+700	Clauder documento
+701	Clauder le documento {1} de {0}
+702	Clausura del documento cancellate.
+703	Le clausura del documento ha fallite: {0}
+704	Clauder le alteres
+705	{0} claudite · ressource EPUB conservate
+706	Distachar
+707	Schizzo invalide non applicate. Corrige le fonte ante Applicar, Salvar o Exportar.
+708	Maximisar editor
+709	Mover scheda a sinistra
+710	Mover scheda a dextra
+711	{0} movite al scheda {1} · schizzos conservate
+712	Fixate.
+713	Sol lectura. Selige e copia texto.
+714	Monstrar in Ressources
+715	Divider a basso
+716	Divider a dextra
+717	{0} fixate al initio de su schedas
+718	{0} non es plus fixate
+719	Le documento ha cambiate durante que le question de clausura esseva aperte. Clausura cancellate.
+720	Le projecto non ha essite salvate completemente. Le documento remane aperte.
+721	Schizzo non applicate. Applicar actualisa le libro; Salvar conserva anque le projecto.
+722	Disfixar scheda
+723	Attende le fin del operation actual de documento o de file.
+724	Modificabile. Nulle schizzo non applicate.
+725	Designo monstra le ultime XHTML valide · Codice invalide: {0}
+726	Le schizzo invalide es conservate. Designo non pote reimplaciar lo; corrige Codice o abandona explicitemente le schizzo.
+727	Actualisation del previsualisation de Designo…
+728	 · HTML auxiliar · foras del spina
+729	 · Limite de capitulo
+730	Elige un documento
+731	EPUB ACTUAL
+732	EPUB actual
+733	Nulle documento aperte. Elige un ressource de Libro.
+734	Nulle {0} cargate
+735	Aperir {0}
+736	EPUB ORIGINAL
+737	OCR ORIGINAL
+738	original
+739	Limite de ressource de {0}: {1}
+740	revision
+741	 · Documento del fonte
+742	Vista active.
+743	 (active)
+744	Monstra le ressource actual como codice fonte.
+745	Previsualisa le libro con le typographia e le colores supportate. Aperi Codice o Dividite pro le XHTML e CSS complete. Le scripts del libro remane inerte in Designo.
+746	 Selige primo un ressource HTML.
+747	Monstra Codice e Designo ligate pro le HTML actual.
+748	Vista {0}{1}
+749	{0}{1} Cambiar le vista preserva le schizzos.{2}
+750	{0}: le fonte HTML non es disponibile ({1})
+751	{0}: le plus proxime limite de texto correspondente
+752	{0}: schizzo invalide de Codice conservate
+753	Passa a Designo o Dividite pro monstrar le limites de blocos.
+754	Clauder scheda del documento actual
+755	Preferentias del vistas Codice e Dividite actualisate
+756	Vista Codice: HTML XML CSS
+757	Comparation lege libros integre trans le limites de files XHTML. Passa a Modification pro vider solmente le ressource HTML actual.
+758	Disposition continue
+759	File HTML actual
+760	Vista Designo · previsualisation XHTML
+761	Passa a Designo o Dividite pro monstrar formatation directe.
+762	Papiro e zoom del documento reinitialisate
+763	Preferentias del vista del documento actualisate · contento EPUB non cambiate
+764	Vista del EPUB integre
+765	Marcas de formatation
+766	Marcas de formatation celate; contento del libro non cambiate.
+767	Marcas de formatation monstrate; contento del libro non cambiate.
+768	Mover scheda del documento actual a sinistra
+769	Mover scheda del documento actual a dextra
+770	Move un scheda solmente inter positiones non fixate.
+771	Scheda del documento sequente
+772	Le marcas de differentias OCR monstra le comparation; passa a Comparation.
+773	Passa a Designo o Dividite pro monstrar le marcas de differentias OCR.
+774	Aperi un altere documento pro cambiar de scheda.
+775	Celar saltos de pagina
+776	Saltos de pagina como lineas simple
+777	Saltos de pagina como lineas in zigzag
+778	Paginas
+779	Paginas es disponibile in le vista Designo o Dividite. Codice usa lineas continue del fonte.
+780	Fixar scheda
+781	Scheda del documento precedente
+782	Reinitialisar papiro e zoom del documento
+783	Selige primo un fonte del libro.
+784	Selige primo un ressource textual del libro.
+785	Selige un fonte EPUB pro cambiar le presentation de su editor o documento. PDF ha su proprie controlos de pagina.
+786	Selige primo un documento HTML/XHTML del libro.
+787	Selige primo un fonte HTML/XHTML del libro.
+788	Selige un documento aperte del libro pro clauder lo.
+789	Selige un documento aperte del libro pro reordinar lo.
+790	Plicatura de lineas
+791	Vista dividite: Codice e Designo
+792	Le regula graduate es disponibile in Designo o Dividite.
+793	Monstrar o celar le regula graduate
+794	Usa Designo o Dividite in un fonte del libro.
+795	Spatios blanc
+796	Spatios blanc celate; contento del libro non cambiate.
+797	Spatios blanc monstrate; contento del libro non cambiate.
+798	Le datos del libro pro le previsualisation manca.
+799	──── {0} · Limite de capitulo ────
+800	{0} es monstrate in su proprie fenestra.
+801	{0} es de novo in le pannello de documentos.
+802	{0} es monstrate in su proprie fenestra. Reattachar lo retorna hic.
+803	Nulle documento es in su proprie fenestra.
+804	Reattachar
+805	Trahe super le schedas de documentos pro retornar le documento al pannello
+806	Selige un documento aperte del libro pro distachar lo.
+807	{0} · {1}{2} · loco seligite
+808	Iste elemento non ha un bloco visibile in Designo. Usa Codice pro inspectar su fonte.
+809	Ligar o disligar le rolamento de Codice e Designo
+810	Rolamento de Codice e Designo ligate pro iste fonte
+811	Rolamento independente de Codice e Designo pro iste fonte
+812	Usa Dividite in un fonte del libro pro ligar su vistas Codice e Designo.
+813	Codice
+814	Designo
+815	Nulle documento seligite
+816	Dividite
+817	Selige texto in Codice o Designo pro copiar o taliar lo.
+818	Aperi le paragrapho pro modification, o usa Codice, pro taliar texto.
+819	Texto seligite taliate al area de transferentia.
+820	Texto seligite copiate al area de transferentia.
+821	Area de transferentia
+822	Contento
+823	Initio
+824	Marcator de pagina
+825	Collar como texto simple
+826	Collage special…
+827	Copiar formato
+828	Reducer indentation
+829	Augmentar indentation
+830	Ante…
+831	Post…
+832	Spatio de paragraphos
+833	Proprietates del bloco
+834	Actualisar ab selection
+835	Stilo active
+836	Galeria de stilos
+837	Modificar
+838	Trovar usos
+839	Definitiones
+840	Fusionar similes
+841	Reimplaciar
+842	Remover non usates
+843	Uso de stilos
+844	Optimisation
+845	Bibliotheca
+846	Galeria de themas del libro
+847	Applicar thema
+848	Proprietates del thema
+849	Definitiones del thema
+850	Importar thema
+851	Exportar thema
+852	Inserer tabella…
+853	Ab area de transferentia
+854	Unicode…
+855	Symbolo
+856	Inserer marcator
+857	Auto-incremento
+858	Usar pagina PDF…
+859	Ligamines
+860	Actiones de stilo
+861	Inventario de classes
+862	{0} jam existe in iste libro.
+863	Un nove documento require le extension .xhtml.
+864	Le NCX debe continer un mappa de navigation ante que un capitulo de bibliographia pote esser ligate ab illo.
+865	Le copertura debe esser un imagine JPEG, PNG, GIF, WebP o SVG in iste libro.
+866	Scribe un titulo pro le nove documento.
+867	Scribe un nomine de file sin dossiers, con litteras, cifras, tractos de union, tractos basse e punctos.
+868	Scribe le etiquetta del pagina imprimite.
+869	Scribe un etiquetta pro le entrata.
+870	Elige le documento o fragmento al qual le entrata duce.
+871	Conserva le extension {0}, assi le file retene su typo.
+872	Aperi un EPUB del Revision pro adder, renominar, remover o reordinar su files.
+873	Aperi un EPUB del Revision pro modificar le metadatos de su pacchetto.
+874	Adder un lista de paginas require un documento de navigation e un libro sin pagination existente.
+875	Le pagina {0} non pote esser applicate: {1}
+876	Le pagina {0} es listate plus de un vice.
+877	#{0} in {1} non es un marcator de pagina.
+878	{0} es le destination de plus de un pagina.
+879	Un salto de section va inter blocos de nivello superior del corpore, o al initio o al fin de un tal bloco, con contento in ambe lateres.
+880	Placia le cursor in un paragrapho, titulo o altere bloco, o selige plures, pro mover los a un altere documento.
+881	Entrata {0} ({1}): {2}
+882	Le entrata es plus de un nivello plus profunde que le entrata precedente.
+883	{1} non ha un elemento con le ID {0}.
+884	{0}: “{1}” non ha un ID al qual un ligamine pote ducer
+885	{0} non es un documento de contento.
+886	{0} non es in le spina, dunque le lectores non pote attinger lo in le ordine de lectura.
+887	{0} non pote esser movite plus in le spina.
+888	{0} ha un media overlay que lege su contento a alte voce, dunque su contento non pote esser movite a un documento sin ille overlay.
+889	{0} non ha un corpore que pote continer contento.
+890	{0} non es in le spina.
+891	{0} es le prime documento in le ordine de lectura.
+892	{0} es le ultime documento in le ordine de lectura.
+893	{0} non usa {1}, que le contento de {2} require pro monstrar se e functionar equalmente. Adde lo ibi primo.
+894	{0} debe retener al minus un bloco. Fusiona le documentos pro mover omne blocos.
+895	Le prefixo {0} significa un altere cosa in {1}, dunque iste contento non pote esser movite ibi.
+896	{0} pertine al continitor EPUB e non pote esser renominate o removite.
+897	{0} ha ancora referentias: {1}, per exemplo de {2}. Cambia o remove primo iste referentias.
+898	Le files del libro ha cambiate ante que le operation ha essite applicate. Retenta.
+899	{0} es le documento de navigation, que un libro EPUB 3 require.
+900	Le documento de navigation non ha un nav toc con un lista de entratas.

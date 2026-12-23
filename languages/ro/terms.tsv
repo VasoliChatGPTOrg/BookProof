@@ -1,0 +1,283 @@
+Original	Original
+Revision	Revizie
+Draft	Ciornă
+Comparison	Comparație
+Changes	Modificări
+Correction	Corecție
+Reviewed	Revizuit
+Synchronization	Sincronizare
+Code	Cod
+Design	Proiectare
+Split	Scindat
+Workspace	Spațiu de lucru
+Panels	Panouri
+Inspector	Inspector
+Recovery versions	Versiuni de recuperare
+Annotations	Adnotări
+Highlight	Evidențiere
+Bookmarks	Semne de carte
+Ink	Cerneală
+OCR	OCR
+Scan	Scanare
+Source coordinates	Coordonate în sursă
+Rules	Reguli
+Dry run	Rulare de probă
+Accept	Acceptare
+Reject	Respingere
+Soft hyphen	Cratimă opțională
+Contents	Cuprins
+Index	Index
+Manifest	Manifest
+Reading order (spine)	Ordine de citire (spine)
+Page list	Listă de pagini
+Page marker	Marcator de pagină
+Page break	Sfârșit de pagină
+Metadata	Metadate
+Resources	Resurse
+Anchor	Ancoră
+Footnote	Notă de subsol
+Endnote	Notă de final
+Caption	Legendă
+Heading	Titlu
+Styles	Stiluri
+Theme	Temă
+Proofing	Corectură
+Spelling	Ortografie
+Grammar	Gramatică
+Dictionary	Dicționar
+Suggestion	Sugestie
+Validation	Validare
+Findings	Constatări
+Problems	Probleme
+Citations	Citări
+Bibliography	Bibliografie
+References	Referințe
+Locator	Localizator
+Citation style	Stil de citare
+edition	ediție
+Print profile	Profil de imprimare
+Preflight	Verificare preliminară
+Imposition	Impoziție
+Signature 16	Fasciculă de 16
+Bleed	Adaos de tăiere
+Crop marks	Semne de tăiere
+Gutter	Spațiu la cotor
+Creep per sheet	Deplasare pe coală
+Running header	Colontitlu
+Duplex	Față-verso
+Booklet	Broșură
+Hyphenation	Despărțire în silabe
+Minimum widow lines	Minimum de rânduri văduve
+Minimum orphan lines	Minimum de rânduri orfane
+PDF outline / bookmarks	Structură PDF / semne de carte
+Transliteration	Transliterare
+Accessibility	Accesibilitate
+Image without alternative text	Imagine fără text alternativ
+Text with too little contrast	Text cu contrast prea slab
+Language	Limbă
+Open	Deschidere
+Save	Salvare
+Save as	Salvare ca
+Close	Închidere
+Cancel	Revocare
+Apply	Aplicare
+OK	OK
+Yes	Da
+No	Nu
+Insert	Inserare
+Delete	Ștergere
+Remove	Eliminare
+Replace	Înlocuire
+Edit	Editare
+Add	Adăugare
+Undo	Anulare
+Redo	Refacere
+Copy	Copiere
+Cut	Decupare
+Paste	Lipire
+Find	Găsire
+Search	Căutare
+Filter	Filtru
+Select	Selectare
+Choose	Alegere
+Show	Afișare
+Hide	Ascundere
+Move up	Mutare în sus
+Move down	Mutare în jos
+Rename	Redenumire
+Discard	Renunțare
+Restore	Restaurare
+Reset	Resetare
+Refresh	Reîmprospătare
+Update	Actualizare
+Import	Import
+Export	Export
+Preview	Previzualizare
+Print	Imprimare
+Publish	Publicare
+Run	Rulare
+Stop	Oprire
+Continue	Continuare
+Retry	Reîncercare
+Browse	Răsfoire
+New	Nou
+Duplicate	Duplicare
+Merge	Îmbinare
+Undock	Detașare
+Zoom	Zoom
+Settings	Setări
+Preferences	Preferințe
+Options	Opțiuni
+Default	Implicit
+Custom	Particularizat
+Automatic	Automat
+None	Niciunul
+All	Toate
+Current	Curent
+Previous	Anterior
+Next	Următor
+First	Primul
+Last	Ultimul
+File	Fișier
+Folder	Folder
+Path	Cale
+Document	Document
+Book	Carte
+Project	Proiect
+Edition	Ediție
+Chapter	Capitol
+Section	Secțiune
+Page	Pagină
+Paragraph	Paragraf
+Sentence	Propoziție
+Word	Cuvânt
+Character	Caracter
+Line	Linie
+Column	Coloană
+Row	Rând
+Cell	Celulă
+Table	Tabel
+List	Listă
+Image	Imagine
+Cover	Copertă
+Link	Link
+Target	Destinație
+Label	Etichetă
+Note	Notă
+Marker	Marcator
+Selection	Selecție
+Caret	Cursor
+Range	Interval
+Block	Bloc
+Element	Element
+Attribute	Atribut
+Property	Proprietate
+Value	Valoare
+Class	Clasă
+Tag	Tag
+Selector	Selector
+Style sheet	Foaie de stil
+Source	Sursă
+Text	Text
+Font	Font
+Size	Dimensiune
+Spacing	Spațiere
+Margin	Margine
+Indent	Indent
+Alignment	Aliniere
+Colour	Culoare
+Border	Bordură
+Layout	Aspect
+Panel	Panou
+Tab	Filă
+Window	Fereastră
+Dialog	Dialog
+Ribbon	Panglică
+Toolbar	Bară de instrumente
+Status bar	Bară de stare
+Button	Buton
+Field	Câmp
+Shortcut	Comandă rapidă
+Command	Comandă
+View	Vizualizare
+Theme	Temă
+Light	Luminos
+Dark	Întunecat
+High contrast	Contrast ridicat
+Error	Eroare
+Warning	Avertisment
+Message	Mesaj
+Valid	Valid
+Invalid	Nevalid
+Unsaved	Nesalvat
+Saved	Salvat
+Applied	Aplicat
+Pending	În așteptare
+Missing	Lipsă
+Empty	Gol
+Unknown	Necunoscut
+Available	Disponibil
+Unavailable	Indisponibil
+Read only	Doar în citire
+Printer	Imprimantă
+Paper	Hârtie
+Sheet	Coală
+Header	Antet
+Footer	Subsol
+Outline	Structură
+Profile	Profil
+Reader	Cititor
+Editor	Editor
+Author	Autor
+Title	Titlu
+Publisher	Editură
+Year	An
+Language	Limbă
+Library	Bibliotecă
+Collection	Colecție
+Record	Înregistrare
+Item	Element
+Identifier	Identificator
+API key	Cheie API
+Account	Cont
+Password	Parolă
+Rule	Regulă
+Pattern	Model
+Regular expression	Expresie regulată
+Match	Potrivire
+Replacement	Înlocuire
+History	Istoric
+Version	Versiune
+Backup	Copie de rezervă
+Report	Raport
+Result	Rezultat
+Quotation marks	Ghilimele
+Dash	Liniuță
+Superscript	Exponent
+Subscript	Indice
+Bold	Aldin
+Italic	Cursiv
+Underline	Subliniat
+! Commands and buttons	Noun in -re, never an imperative: Salvare, Inserare tabel, Ștergere stil, Mutare în sus. The object follows without an article (Adăugare regulă, not Adăugarea regulii)
+! Address	Polite plural in sentences, without a pronoun: Alegeți un fișier. Verificați sursa.
+! Reports of what happened	Impersonal passive: S-a salvat proiectul. / Regulile nu au fost importate.
+! Quotation marks	„…”, inside them «…». Commands named in a sentence stand in quotation marks: „Anulare” restabilește starea anterioară
+! Undo and Cancel	Undo = Anulare, Cancel = Revocare. Never swap them. Undo reverses it = „Anulare” o desface; Undo is available = Se poate anula
+! Punctuation	No space before : ; ? !. A decimal comma. The ellipsis is the one character …
+! Letters	ș and ț with comma below, never with cedilla. â inside words, î at the beginning and end; sunt
+! Numbers	Noun before the number, with a colon: Pagini: {0}. Never {0} pagini, because 20 and above need „de”
+! Foreign words	Abbreviations take endings with a hyphen: ID-ul, ID-uri, URL-uri, EPUB-ul; better with a noun before them: fișierul EPUB, codul CSS. Assimilated words without a hyphen: linkuri, taguri, fonturi
+! Heading and Title	Both are Titlu. Where they could be confused: titlul cărții, titlul documentului; titluri din text, nivel de titlu for headings
+! Label and Tag	Label = Etichetă; the HTML/XML tag = tag, taguri
+! Markup and Marker	markup = marcaj; marker = marcator; bookmark = semn de carte
+! Spine	ordinea de citire in sentences; the word spine only in „Ordine de citire (spine)” and where the EPUB element itself is meant
+! Design	The view is „Proiectare”, Code „Cod”, Split „Scindat”. The look of a book (book design) is design: designul cărții
+! Commit, committed	aplicat: conținut aplicat, revizia aplicată. Draft is feminine: ciornă, ciorne, ciornă neaplicată; to discard a draft = a renunța la ciornă
+! Stale	învechit (rezultate învechite)
+! Rendered text	text redat; raw source = sursă brută
+! Nonbreaking space	spațiu neseparator; nonbreaking hyphen = cratimă neseparatoare
+! Em dash, en dash	Liniuță lungă (—), Liniuță medie (–)
+! Preview	previzualizare; as a verb: previzualizați
+! Float, redock	Float = Detașare, redock = Reatașare
+! Finding	constatare, constatări; audit = audit
+! Navigation document, package	document de navigare, pachet; content document = document de conținut

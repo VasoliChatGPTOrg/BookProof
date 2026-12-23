@@ -1,0 +1,300 @@
+1501	Previzualizarea corecțiilor
+1502	Corecții propuse: {0}
+1503	Previzualizarea corecțiilor nu corespunde ciornei curente a sursei.
+1504	Corecțiile nu pot fi previzualizate: {0}
+1505	Previzualizați setările curente înainte de aplicare.
+1506	Domeniul corecțiilor
+1507	Marcator de listă
+1508	Punct de cod Unicode
+1509	Simbol copyright
+1510	Puncte de suspensie
+1511	Omega grecesc majuscul
+1512	Semn de paragraf
+1513	Săgeată la dreapta
+1514	Căutare simboluri
+1515	Semn de secțiune
+1516	Simbol marcă comercială
+1517	{0} ({1})
+1518	Aceste stiluri de utilizator nu sunt folosite în niciun document XHTML, SVG inline sau foaie de stil încorporată din carte. Se elimină numai stilurile bifate, într-un singur pas, pe care „Anulare” îl desface.
+1519	Stiluri nefolosite eliminate: {0}; „Anulare” le restaurează.
+1520	Referințele din {0} nu au putut fi citite și este posibil să folosească încă aceste stiluri. Ele se păstrează, dacă nu le bifați.
+1521	Actualizează toate paragrafele care folosesc acest stil. Exportul folosește o clasă CSS reutilizabilă.
+1522	Actualizare stil denumit
+1523	Actualizare {0} pentru a corespunde selecției
+1524	Aplicare la carte
+1525	Teme disponibile pentru carte
+1526	Accent
+1527	Titluri
+1528	Introduceți pentru fiecare rol o culoare hexazecimală din șase cifre.
+1529	Linkuri
+1530	Fundalul paginii
+1531	Text de bază
+1532	Culorile {0} au fost aplicate cărții; designurile aplicate ulterior le păstrează.
+1533	Designul {0} a fost exportat în {1}.
+1534	„{0}” este deja folosit, așa că designul se importă ca „{1}”.
+1535	Fișierul nu conține nicio paletă.
+1536	Paletă: {0}
+1537	Designul „{0}” (stiluri: {1}) va fi salvat ca definiție nouă; stilurile aplicate ale cărții nu se modifică.
+1538	Designul {0} a fost importat.
+1539	Designul a fost redenumit în {0}.
+1540	Nume paletă
+1541	Previzualizarea culorilor cărții
+1542	Tema a fost aplicată stilurilor denumite din fișierul EPUB. Formatarea locală și codul CSS importat al autorului s-au păstrat. Se poate anula.
+1543	Tema de carte salvată a fost eliminată. Formatarea curentă a textului este neschimbată; se poate anula.
+1544	Nume pentru setul de stiluri salvat
+1545	Definiții de stil în acest set: {0}. Aplicarea actualizează aceste definiții comune în toată cartea; formatările locale și codul CSS importat se păstrează.
+1546	Setul curent de stiluri denumite a fost salvat în acest fișier EPUB. Se poate anula.
+1547	Aceste teme modifică definițiile stilurilor denumite din EPUB numai când aplicați una. Salvarea reține stilurile proprii curente; ștergerea unui set salvat lasă intact codul CSS aplicat. Aspectul aplicației și preferințele de citire sunt separate.
+1548	Paleta proprie a cărții a fost eliminată; culorile urmează designul aplicat.
+1549	Paletă particularizată
+1550	Ștergere temă salvată
+1551	Font text de bază
+1552	Text de bază: {0}
+1553	Aspect pagină
+1554	Culoarea hârtiei
+1555	Părțile designului
+1556	Alegeți o parte a cărții și setați-i valorile proprii. Un câmp gol lasă proprietatea în seama cărții; salvarea stochează designul fără a-l aplica.
+1557	Indent prima linie
+1558	Paragraf exemplu
+1559	Capitolul I
+1560	1. Notă de subsol
+1561	Un citat
+1562	CSS generat
+1563	Import design
+1564	Moștenire
+1565	Copie a {0}
+1566	Temă de carte salvată
+1567	Stil nou
+1568	Stilizarea originală a cărții a fost restaurată; editările de text făcute între timp se păstrează.
+1569	Previzualizare design de carte
+1570	Salvare și aplicare
+1571	Salvare stiluri curente ca temă nouă
+1572	Culoare text
+1573	Grosime
+1574	Academic
+1575	Există deja o paletă cu acest nume.
+1576	O temă de carte salvată are deja acest nume. Alegeți alt nume sau ștergeți explicit setul salvat anterior.
+1577	Un design predefinit folosește deja acest nume.
+1578	Temele de carte predefinite nu pot fi șterse sau suprascrise. Salvați în schimb stilurile curente ca temă nouă.
+1579	Alegeți o destinație .bpdesign pentru designul cărții.
+1580	Clasic
+1581	Înregistrarea designului original {0} este deteriorată.
+1582	Catalogul de palete {0} este deteriorat.
+1583	Catalogul temelor de carte salvate este deteriorat: {0}.
+1584	O temă de carte necesită o identitate validă, cel puțin un stil și un nume. Numărul maxim de caractere din nume: {0}.
+1585	Tema de carte conține definiții de stiluri denumite nevalide sau repetate.
+1586	Literar
+1587	Minimalist
+1588	Modern
+1589	{0} ({1})
+1590	Tehnic
+1591	Cartea s-a modificat înainte de aplicarea culorilor; alegeți din nou culorile.
+1592	Fișierul de design al cărții nu poate fi citit.
+1593	Fișierul de design al cărții trebuie să folosească altă cale decât cea a originalului, a reviziei, a fișierului PDF sau a proiectului.
+1594	Paleta designului necesită un nume și cinci culori hexazecimale.
+1595	Nu s-a aplicat niciun design de când cartea a fost deschisă în BookProof, așa că nu există un design original de restaurat.
+1596	Cartea folosește deja culorile designului ei.
+1597	Fișierele de design de carte cu versiunea {0} nu sunt acceptate.
+1598	Alegeți un stil de înlocuire cu altă clasă.
+1599	Alegeți o destinație .bpstyles pentru biblioteca de stiluri.
+1600	Alegeți cel puțin un stil de îmbinat, altul decât stilul păstrat.
+1601	{0} ({1})
+1602	Niciun element din domeniul ales nu poate primi stilul de înlocuire.
+1603	Alegeți cel puțin un stil de importat.
+1604	{0} nu poate fi importat astfel; adăugați o copie sau omiteți-l.
+1605	Aplicați ciornele pentru {0} sau renunțați la ele înainte de a înlocui stilul acolo.
+1606	Biblioteca de stiluri nu poate fi citită: are nevoie de definiții cu identificatori unici și cu CSS acceptat.
+1607	Biblioteca de stiluri trebuie să folosească altă cale decât cea a originalului, a reviziei, a fișierului PDF sau a proiectului.
+1608	Această versiune BookProof citește biblioteci de stiluri cu versiunea 1, nu cu versiunea {0}.
+1609	Selecția nu are modificări locale de stil generate care să poată fi preluate. Aplicați mai întâi formatare locală.
+1610	Stilul denumit nu poate determina {0} în {1}, deoarece se aplică o regulă mai puternică a autorului. Nu s-a aplicat nicio modificare.
+1611	Alegeți numai proprietăți oferite de previzualizarea formatării locale.
+1612	Selectați numai paragrafe care folosesc stilul denumit de destinație înainte de a-l actualiza.
+1613	{0} este o clasă din foile de stil proprii ale cărții; redenumiți clasa în sursă.
+1614	Se pot șterge numai stilurile nefolosite create în BookProof. Duplicați un stil importat pentru a gestiona o copie separată.
+1615	Acest stil este încă folosit în carte. Aplicați alt stil acelor paragrafe înainte de a-l șterge.
+1616	Utilizarea stilului nu poate fi verificată cât timp scripturi sau fișiere XML ilizibile ar putea face referire la el.
+1617	{0}: {1}
+1618	moștenit {0} de la {1}
+1619	specificat {0}
+1620	Formatare paragraf
+1621	Import design de carte
+1622	Stiluri
+1623	Creare stil
+1624	Dimensiune font
+1625	Stil font
+1626	Editare temă
+1627	Temă nouă
+1628	Foaie de stil
+1629	Caractere speciale…
+1630	Golire formatare
+1631	Culori
+1632	Particularizare culori
+1633	Folosire culori design
+1634	Caractere confundabile
+1635	Chirilic → Latin
+1636	Eliminare despărțiri
+1637	Latin → Chirilic
+1638	Ligaturi
+1639	Ghilimele
+1640	Transliterare
+1641	Normalizare Unicode
+1642	Curățare spații albe
+1643	aplicată: {0} {{ {1} }} · {2}:{3}
+1644	înlocuită: {0} {{ {1} }} · {2}:{3}
+1645	{0}, calculat {1}, specificat {2} {3}
+1646	Deschidere regulă: {0}
+1647	Modificare stil…
+1648	Aplicare culori
+1649	Aplicare culori la carte
+1650	Micșorare font
+1651	Mărire font
+1652	Majuscule reduse
+1653	Transformare a unui model repetat de paragraf, după aprobare, în stil
+1654	Paragrafe potrivite: {0}
+1655	Stil optimizat
+1656	În acest domeniu niciun model repetat de paragraf nu poate fi transformat în siguranță în stil.
+1657	Alegeți un domeniu și un mod de optimizare valide.
+1658	Selectați un model oferit și aprobați un nume pentru noul lui stil.
+1659	Selectați text dintr-un singur element sau plasați cursorul în textul de bază pentru a adăuga ghilimele.
+1660	Titlu {0}
+1661	Particularizat
+1662	Particularizare culori carte
+1663	Export design de carte
+1664	Redenumire design de carte
+1665	Restaurare design original al cărții
+1666	Sfârșit de pagină
+1667	Contorul acestei liste depășește intervalul acceptat de numere întregi. Verificați-i numerotarea în „Cod”.
+1668	Este necesar un ID de modul.
+1669	Modulul „{0}” este înregistrat de două ori.
+1670	Ciclu de dependențe între module: {0}.
+1671	Modulul „{0}” are un ID de dependență gol sau repetat.
+1672	Modulul „{0}” are un ID de capabilitate gol sau repetat.
+1673	Modulul „{0}” necesită modulul dezactivat „{1}”.
+1674	Înregistrați fiecare participant pentru „{0}” cu un domeniu separat pentru fiecare vizualizare de document.
+1675	Modulul „{0}” necesită modulul lipsă „{1}”.
+1676	Comenzi fără rutine de tratare: {0}
+1677	Comandă duplicată: {0}
+1678	Plasări de comenzi în așteptare care sunt deja implementate sau nu mai sunt plasate: {0}
+1679	O comandă de conținut trebuie să aibă un identificator.
+1680	Comanda de conținut „{0}” trebuie să aibă o definiție în catalogul de comenzi.
+1681	Comanda de conținut „{0}” trebuie să declare o capabilitate de sursă acceptată.
+1682	Comenzii de conținut „{0}” îi lipsește rutina de tratare pentru o capabilitate de sursă obligatorie.
+1683	Prefixele de comandă „{0}” și „{1}” se suprapun.
+1684	O comandă trebuie să aibă un identificator.
+1685	Definițiile de comenzi repetă un ID sau o comandă rapidă: {0}
+1686	Un modul plasează comanda „{0}” în „{1}”, dar comanda sau suprafața este necunoscută.
+1687	Comanda „{0}” este plasată de module de mai multe ori în „{1}”.
+1688	Alegeți o capabilitate de document pentru comandă.
+1689	Mai multe rutine de tratare revendică pentru această comandă capabilitatea de document „{0}”.
+1690	Orice text
+1691	Structura cărții
+1692	Regex .NET
+1693	Găsire
+1694	Găsire…
+1695	Documentul curent
+1696	 · blocul {0}, textul {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Opțiuni de găsire
+1699	Potrivirea literală păstrează caracterele Unicode exacte. „Cuvânt întreg” consideră drept caractere de cuvânt literele, semnele și cifrele Unicode și liniuța de subliniere. Regex folosește potrivirea .NET UTF-16 independentă de cultură, cu ancore pe mai multe linii, fără modul implicit în care punctul include sfârșitul de linie, și cu o limită de timp de {0} ms. Nu se elimină accente și nu se face normalizare. „Modificări” folosește propriul filtru de fragmente, care ignoră diferența dintre literele mari și mici.
+1700	sursă brută, inclusiv ciornele · deschide „Cod”
+1701	Sursă brută
+1702	text redat pentru corectură din surse/ciorne valide · deschide editorul activ (intervalul din „Cod” poate include marcaj)
+1703	Text redat
+1704	Rezultatele găsirii
+1705	{0} · {1}rezultate: {2} · {3}
+1706	EPUB-ul reviziei
+1707	{0} · {1} · {2} · Unicode, fără normalizare
+1708	 · {0}
+1709	 · resurse omise: {0}
+1710	 · potriviri care trec peste limite de fișier sau generate ori nu au intervale sigure în sursă: {0}
+1711	 · resurse ilizibile: {0}
+1712	Fără diferență între litere mari și mici
+1713	Literal
+1714	Potrivire litere mari și mici
+1715	Rezultatul următor
+1716	Previzualizare înlocuire
+1717	Previzualizare înlocuire toate
+1718	Rezultatul anterior
+1719	„Sursă brută” caută în taguri, în atribute și în caracterele exacte ale sursei. „Text redat” caută în textul vizibil pentru corectură, fără textul ascuns, taguri, scripturi și etichete de pagină sau de referință; navigarea în sursă poate include marcajul aflat între ele.
+1720	Expresie regulată (.NET)
+1721	Înlocuire…
+1722	Înlocuirea este text literal. Substituțiile regex de captură sau de context nu sunt acceptate. Înlocuirea în textul redat păstrează structura inline și codifică textul inserat pentru XHTML; sursa brută trebuie să rămână XHTML valid.
+1723	Instrumente de înlocuire
+1724	Sursa reviziei
+1725	Acțiuni
+1726	Toate
+1727	Fișiere
+1728	Reprezentare pentru căutare
+1729	Domeniu de căutare
+1730	Selectați un domeniu de căutare și introduceți text.
+1731	Anulare înlocuire
+1732	Unicode · fără eliminarea accentelor sau normalizare
+1733	Cuvânt întreg
+1734	Coloană
+1735	Salt la linie
+1736	Salt la linia sursă
+1737	Linie
+1738	Coloană sursă
+1739	Linie sursă
+1740	Toate notele
+1741	Auxiliar ·
+1742	Carte {0} {1}{2}
+1743	Din titluri — cartea nu are cuprins
+1744	{0} (destinația lipsește)
+1745	Niciun titlu potrivit.
+1746	Extindere toate
+1747	Restrângere toate
+1748	Extindere {0}
+1749	Restrângere {0}
+1750	Afișare capitol curent
+1751	Salt la capitol sau secțiune
+1752	Revizie editabilă
+1753	{0} · {1} · {2} · {3} · octeți aplicați: {4:N0}
+1754	Filtrare cuprins
+1755	Fonturi
+1756	Salt la referință
+1757	Salt la notă
+1758	Imagini
+1759	Nu există un loc anterior în istoricul cuprinsului.
+1760	Nu există un loc ulterior în istoricul cuprinsului.
+1761	Nu există un titlu anterior în această carte.
+1762	Nu există un titlu ulterior în această carte.
+1763	Nota nu este în carte
+1764	Referința nu are identificator
+1765	Nicio referință nu duce la această notă
+1766	Notă fără referință
+1767	ciornele neaplicate nu apar în listă
+1768	Note afișate
+1769	Note afișate: {0} din {1} · cu probleme: {2}
+1770	Cu probleme
+1771	Altele
+1772	Pachet și navigare
+1773	Etichetă EPUB tipărită: {0}. Nu este o coală de editor sau un index fizic din PDF.\n{1} · linia sursă {2}
+1774	, doar în citire
+1775	 · Doar în citire
+1776	{0} ({1})
+1777	Note de final
+1778	Note
+1779	Resurse
+1780	Căutare note
+1781	{0} · {1} · {2} · linia sursă {3} · {4}
+1782	{0}\n{1} · linia sursă {2}
+1783	Stiluri
+1784	Text
+1785	Fragment de modificare aplicată
+1786	Modificări · deschideți mai întâi un original și o revizie pentru a le compara.
+1787	Modificări · filtru: {0} · rezultate: {1} · fragmente din comparația conținutului aplicat
+1788	Documentul curent · {0} · {1}
+1789	{0} · introduceți text. Căutare: {1} · {2}
+1790	Sursă brută
+1791	Text redat pentru corectură
+1792	EPUB-ul reviziei
+1793	Rezultatele căutării s-au modificat; repetați găsirea.
+1794	Se caută… · procesare locală
+1795	{0} · {1} · potrivire în textul redat · {2} · sursa {3}:{4}
+1796	{0} · {1} · potrivire în sursă {2}:{3}
+1797	Cartea s-a modificat după căutarea în textul redat. Repetați găsirea.
+1798	Sursa s-a modificat după această căutare. Repetați găsirea.
+1799	Enter rulează comanda selectată · Esc închide
+1800	Comenzi potrivite

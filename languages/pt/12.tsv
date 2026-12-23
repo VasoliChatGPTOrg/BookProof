@@ -1,0 +1,300 @@
+3301	Capítulo anterior
+3302	Título anterior
+3303	Tela anterior
+3304	Capítulos
+3305	Tela limpa
+3306	Desenhar
+3307	Fluxo
+3308	Realçar
+3309	Margens
+3310	Navegação
+3311	Leitura
+3312	Conferência
+3313	Páginas da edição
+3314	Marcas no texto
+3315	Sublinhar
+3316	Estreitar margem de notas
+3317	Alargar margem de notas
+3318	Abra um recurso de texto para adicionar um marcador.
+3319	Este é o primeiro capítulo do livro.
+3320	Este é o último capítulo do livro.
+3321	Abra primeiro a exibição de leitura de um documento.
+3322	Selecione um marcador.
+3323	Selecione uma anotação.
+3324	Selecione primeiro o texto a anotar.
+3325	Não há página da edição posterior no livro.
+3326	Não há página da edição anterior no livro.
+3327	Este livro não tem lista de páginas nem marcas de página.
+3328	Páginas com o rótulo {1}: {0}
+3329	Página da edição {0} · {1} de {2}
+3330	As páginas da edição mudaram; escolha a página novamente.
+3331	Bibliografia
+3332	Título
+3333	Insere os registros citados e os incluídos explicitamente, renderizados em {0}, no cursor em {1}, como uma única edição que pode ser desfeita.
+3334	Entradas: {0} · Citações vinculadas: {1}
+3335	Citações vinculadas omitidas porque o texto não está mais na ordem de leitura (spine) do livro: {0}.
+3336	Entradas
+3337	… e mais entradas: {0}.
+3338	Inserir bibliografia
+3339	Bibliografia inserida no rascunho. Entradas: {0}.
+3340	O documento ou o cursor mudou enquanto a caixa de diálogo da bibliografia estava aberta; por isso, nada foi inserido.
+3341	Insere os registros citados e os incluídos explicitamente, renderizados em {0}, depois do último bloco de {1}, como uma única alteração que pode ser desfeita.
+3342	Insere os registros citados e os incluídos explicitamente, renderizados em {0}, em um novo documento depois de {1}, como uma única alteração que pode ser desfeita.
+3343	Bibliografia inserida em {1}. Entradas: {0}.
+3344	Nível do título
+3345	Título {0}
+3346	Posição
+3347	No cursor
+3348	No fim do livro
+3349	Em um documento próprio
+3350	Estas configurações são salvas com o projeto. Use Atualizar citações para aplicar as alterações à bibliografia gerada existente e atualizar as citações na mesma etapa.
+3351	Incluir também estes registros quando não citados
+3352	Vincule uma citação ou selecione registros nas configurações da bibliografia primeiro.
+3353	Posicione o cursor em um capítulo da ordem de leitura do livro ou escolha outra posição nas configurações da bibliografia.
+3354	Formato de citação: {0}. {1} O estilo do projeto, {2}, determina isso; escolha outro em Estilo de citação para alterá-lo.
+3355	As citações vão para notas de rodapé.
+3356	As citações ficam no texto.
+3357	{0} não define bibliografia; por isso, Inserir bibliografia é recusado enquanto esse for o estilo do projeto.
+3358	Posição: {0}
+3359	Usar configurações
+3360	As configurações da bibliografia foram salvas no projeto. O livro não muda até que Inserir bibliografia ou Atualizar as use.
+3361	Pesquisar estilos
+3362	Estilos de citação
+3363	Nenhum estilo corresponde à pesquisa.
+3364	Importar arquivo CSL…
+3365	Não é possível usar o arquivo de estilo: {0}
+3366	{0} (importado)
+3367	{0} · estilo do projeto
+3368	Idioma das citações
+3369	Padrão do estilo
+3370	Inglês (Estados Unidos)
+3371	Sérvio (latino)
+3372	Sérvio (cirílico)
+3373	{0} · {1} · atualizado em {2}
+3374	Estilo incluído no programa
+3375	Importado de um arquivo local e mantido no projeto
+3376	autor-data
+3377	autor
+3378	numérico
+3379	rótulo
+3380	notas
+3381	formato de citação não indicado
+3382	O estilo incluído no programa mudou desde que o projeto o escolheu (versão salva {0}). Usá-lo novamente salva a versão atual.
+3383	A prévia renderiza todas as partes do estilo que utiliza.
+3384	Itens que a prévia não renderiza ({0}):
+3385	Escolha um estilo para ver a prévia das citações e da bibliografia.
+3386	Citações no livro (primeiras {0} de {1})
+3387	O livro ainda não tem citações vinculadas; a bibliografia mostra os primeiros registros da biblioteca.
+3388	O projeto não tem referências para mostrar na prévia.
+3389	Este estilo não define bibliografia.
+3390	Não foi possível renderizar a prévia: {0}
+3391	Usar estilo
+3392	O estilo de citação do projeto agora é {0}. O texto das citações no livro não foi alterado.
+3393	Renderiza novamente em {0} ({1}) as citações geradas pelo BookProof e a bibliografia gerada, na ordem de leitura atual do livro, para que números, posições e sufixos de ano acompanhem o livro. O texto de citações vinculadas e as citações geradas que você editou permanecem como estão. Nada muda até que você aplique a atualização, que é uma única edição que pode ser desfeita.
+3394	Alterações: {0}; documentos: {1}.
+3395	As citações e a bibliografia geradas já correspondem ao estilo do projeto e à ordem de leitura do livro.
+3396	Citação {0} · {1}#{2}
+3397	Entrada da bibliografia {0} · {1}#{2}
+3398	Idioma da bibliografia · {0}#{1}
+3399	Título da bibliografia · {0}#{1}
+3400	Número da nota da citação {0} · {1}#{2}
+3401	A citação {0} passa para uma nota de rodapé · {1}#{2}
+3402	A citação {0} passa da nota de rodapé para o texto · {1}#{2}
+3403	Antes: {0}
+3404	Depois: {0}
+3405	(nenhum)
+3406	Mantidas como estão
+3407	Todas as citações geradas e a bibliografia podem ser atualizadas.
+3408	O texto vinculado em {0}#{1} permanece “{2}”; o estilo renderiza “{3}”.
+3409	A citação gerada em {0}#{1} foi editada para “{2}” e permanece assim; o estilo renderiza “{3}”.
+3410	A citação gerada em {0}#{1} está dentro do texto de uma citação vinculada e permanece “{2}”; o estilo renderiza “{3}”.
+3411	O estilo não renderiza texto para {0}#{1}, que permanece como está.
+3412	A bibliografia gerada em {0}#{1} contém conteúdo além das entradas geradas e permanece como está.
+3413	A bibliografia gerada em {0}#{1} não começa com um título de texto simples; por isso, o título “{2}” permanece como está, em vez do título salvo “{3}”.
+3414	A nota de rodapé da citação gerada em {0}#{1} contém mais do que a citação “{2}” e permanece como está; o estilo renderiza “{3}” no texto.
+3415	Aplicar atualização
+3416	Citações e entradas da bibliografia atualizadas: {0}; documentos: {1}.
+3417	Atualizar altera a Revisão. Selecione um documento da Revisão; o Original e o PDF são somente leitura.
+3418	A importação de bibliotecas bibliográficas está disponível no aplicativo para desktop.
+3419	Biblioteca local
+3420	Biblioteca do projeto
+3421	Escolher um destino
+3422	Destino da importação
+3423	Registros: {0} · A importar: {1} · Duplicatas: {2} · Conflitos: {3} · Inválidos: {4}. Somente registros novos serão importados.
+3424	Registros bibliográficos importados: {0}.
+3425	A biblioteca local mudou enquanto a importação estava aberta. Inicie a importação novamente para ver os registros atuais.
+3426	Não foi possível ler a biblioteca bibliográfica local.
+3427	Importe primeiro uma biblioteca bibliográfica para o projeto.
+3428	“{0}” foi vinculado sem alteração do texto. Registros: {1}.
+3429	Localizar um registro
+3430	Registros bibliográficos
+3431	Sem localizador
+3432	Localizador
+3433	Valor do localizador
+3434	Página
+3435	Capítulo
+3436	Seção
+3437	Parágrafo
+3438	Volume
+3439	Vincular
+3440	Texto da citação “{0}” em {1}. O texto não é reescrito.
+3441	edição {0}
+3442	Nenhuma citação está vinculada neste projeto.
+3443	Desvincular
+3444	Citações na seleção
+3445	Citações neste documento
+3446	Todas as citações do livro
+3447	Desvincular
+3448	Somente os vínculos com os registros da biblioteca são removidos. O texto das citações, a bibliografia, as notas, os IDs e os registros permanecem como estão.
+3449	Vínculos de citação a remover: {0}.
+3450	Vínculos de citação removidos: {0}. O texto não foi alterado.
+3451	Registros citados, em ordem
+3452	Prefixo
+3453	Sufixo
+3454	Omitir autor
+3455	Mover para cima
+3456	Mover para baixo
+3457	Remover
+3458	Adicionar
+3459	Não há uma única citação vinculada na seleção. Selecione-a ou vincule o texto com Vincular existente.
+3460	“{0}” foi atualizada; o texto não foi alterado. Registros citados: {1}.
+3461	No cursor em {0}. A citação é renderizada no idioma “{1}” do texto.
+3462	Texto selecionado: “{0}”
+3463	Texto selecionado
+3464	Manter e adicionar a citação no cursor
+3465	Substituir pela citação
+3466	Adicione um registro para ver a citação.
+3467	Inserir
+3468	O cursor, o rascunho ou a biblioteca mudou enquanto a citação era composta. Nada foi inserido; adicione-a novamente.
+3469	A seleção, o rascunho ou a biblioteca mudou. Selecione a citação novamente para vinculá-la.
+3470	Citação “{0}” inserida em {1}.
+3471	Os registros da biblioteca deste projeto. Nada é lido de bibliotecas on-line. Um clique duplo leva ao local que cita o registro.
+3472	Registros: {0} · citados: {1} · não citados: {2} · citações: {3} · locais não encontrados: {4}
+3473	Fontes
+3474	Locais que citam a fonte
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	o texto citado não está mais no livro
+3479	não é mais possível distinguir o texto citado de outro igual nas proximidades
+3480	o texto citado foi alterado
+3481	Ir para citação
+3482	Citação aberta em {0}.
+3483	Não foi possível localizar a citação no texto atual. Verifique a fonte e as edições pendentes.
+3484	Esta fonte não é citada na Revisão.
+3485	Pesquisar as fontes
+3486	De {0}, biblioteca {1}
+3487	Citações: {0}
+3488	Não citada
+3489	Lendo as fontes do projeto…
+3490	Nenhuma fonte corresponde à pesquisa.
+3491	Citar esta fonte…
+3492	Editar citação…
+3493	Remove o vínculo entre a citação e a fonte. O texto do livro permanece o mesmo.
+3494	Bibliografia
+3495	A bibliografia gerada está em {0}.
+3496	O livro não tem bibliografia gerada.
+3497	Ir para bibliografia
+3498	Bibliografia aberta em {0}.
+3499	Capture as marcas de referência da camada de texto da digitalização, compare cada uma com a página digitalizada e verifique-a ou corrija-a. Rótulos observados e inferidos permanecem não confirmados até que você os verifique; a digitalização em si é somente lida.
+3500	Esquema de referência
+3501	Defina primeiro um esquema para a digitalização: um nome e o prefixo impresso antes dos números (A, B), ou nenhum prefixo para os números de página impressos da edição.
+3502	Nome do esquema
+3503	Prefixo da marca
+3504	Definir esquema
+3505	Importar da digitalização
+3506	Verificar
+3507	Corrigir rótulo
+3508	Adicionar nesta página digitalizada
+3509	Rótulo
+3510	Mostrar na digitalização e no texto
+3511	Coordenadas
+3512	Coordenada selecionada
+3513	Coordenadas: {0} · observadas: {1} · inferidas: {2} · verificadas: {3} · sem proveniência: {4} · incertas: {5} · não posicionadas: {6}
+3514	observada
+3515	inferida
+3516	verificada
+3517	sem proveniência
+3518	Página do PDF {0}
+3519	impresso {0}
+3520	nenhuma página impressa lida
+3521	nenhuma página digitalizada
+3522	de outra digitalização
+3523	lido como “{0}”
+3524	também lido como {0}
+3525	rótulo repetido
+3526	{0}: “{1}”
+3527	não posicionada no texto
+3528	lugar perdido no texto
+3529	Importado de {0}. Adicionadas: {1}; já capturadas: {2}; de acordo com lugares existentes: {3}; em conflito com eles: {4}; não posicionadas: {5}.
+3530	Não é possível distinguir os rótulos deste esquema de números comuns na digitalização; adicione-os na página digitalizada correspondente.
+3531	A digitalização não tem camada de texto da qual ler marcas; adicione os rótulos na página digitalizada correspondente.
+3532	{0} foi verificada com a digitalização.
+3533	{0} foi corrigida e verificada.
+3534	{0} foi adicionada na página {1} do PDF.
+3535	O esquema {0} foi definido.
+3536	“{0}” não é um rótulo deste esquema.
+3537	{0} é mostrada na página {1} do PDF.
+3538	O livro, a digitalização ou os sistemas de referência mudaram; nada foi mostrado.
+3539	Localize uma referência canônica, como A51, B75, 514a ou A51–53, nos esquemas de referência deste projeto. Os localizadores vêm somente do texto: refluxo, fontes, zoom, a exibição de leitura e o perfil de impressão não os alteram, e eles não são as marcas de página de origem do livro nem os números de página gerados na impressão. Copie a citação selecionada com o localizador ou exporte uma cópia do EPUB que mostre as referências de um esquema.
+3540	Esquema
+3541	Todos os esquemas
+3542	Localizador
+3543	Localizar
+3544	Resultados
+3545	Mostrar no texto
+3546	Trecho citado
+3547	Copiar trecho citado
+3548	Mostrar as referências do cursor na barra de status
+3549	A opção da barra de status não foi mantida: este projeto contém configurações de exibição de referências de uma versão mais recente do BookProof.
+3550	Mostrar os rótulos de referência ao lado do texto em Código e Visual
+3551	A opção de mostrar rótulos ao lado do texto não foi mantida: este projeto contém configurações de exibição de referências de uma versão mais recente do BookProof.
+3552	Gravar também o esquema como lista de páginas do EPUB (paginação de uma única edição de origem)
+3553	Exportar EPUB com referências…
+3554	Nenhum esquema de referência escolhido lê “{0}” como rótulo ou intervalo.
+3555	Encontradas: {0}; ambíguas: {1}; incompletas: {2}; não posicionadas: {3}; ausentes: {4}.
+3556	{0} · {1} · encontrada em “{2}” em {3}
+3557	{0} · {1} · ambígua: {2} em “{3}” em {4}
+3558	{0} · {1} · intervalo incompleto: {2} em “{3}” em {4}
+3559	{0} · {1} · conhecida, mas não posicionada no texto ({2})
+3560	{0} · {1} · nenhuma coordenada tem este rótulo
+3561	Na seleção: {0}
+3562	Nenhuma coordenada de referência contém a seleção.
+3563	Defina primeiro um esquema de referência em Coordenadas da edição.
+3564	O livro ou seus sistemas de referência mudaram enquanto os localizadores de referência estavam abertos. Abra-os novamente.
+3565	Mostrando {0} em {1}.
+3566	“{0}” ({1})
+3567	Para citar um texto com o localizador, selecione-o na Revisão antes de abrir os localizadores de referência.
+3568	{0} é repetida ou incerta no esquema; verifique-a antes de citar.
+3569	Nenhuma coordenada de {0} contém a seleção.
+3570	Nenhum esquema escolhido tem uma coordenada que contenha a seleção; por isso, não há localizador a copiar.
+3571	Copiado: {0}
+3572	Cópia do EPUB exportada com marcas de referência de {1}: {0}; na lista de páginas: {2}. O projeto e a Revisão não foram alterados.
+3573	Marcas já existentes no livro, mantidas e não gravadas novamente: {0}.
+3574	Coordenadas omitidas por não terem lugar no texto: {0}; rótulos repetidos ou incertos sem semântica de página: {1}; marcas no início do elemento: {2}.
+3575	O livro já tem uma lista de páginas ou marcas de página, que foram mantidas; as referências são somente marcas legíveis.
+3576	{0} é canônico para a obra, e não a paginação de uma edição; por isso, nenhuma lista de páginas foi gravada.
+3577	O livro não tem documento de navegação; por isso, nenhuma lista de páginas foi gravada.
+3578	Compare uma referência canônica, como 1094a1 ou A19, na Revisão, no Original e na digitalização. Rótulos iguais de um mesmo esquema correspondem diretamente; outro esquema só é alcançado por correspondências que você confirmou, nunca por texto semelhante. Correspondências ausentes, repetidas, incertas, de um para muitos e conflitantes são listadas, não deduzidas. Mostrar uma correspondência move somente o painel da origem dela.
+3579	Origens a comparar
+3580	Digitalização
+3581	Comparar
+3582	Escolha pelo menos uma origem para comparar.
+3583	Exatas: {0}; ambíguas: {1}; incompletas: {2}; não posicionadas: {3}; ausentes: {4}; conflitantes: {5}.
+3584	Um localizador corresponde a vários em: {0}; escolha o lugar.
+3585	“{0}” não é um localizador do esquema escolhido.
+3586	Registrado: {0} corresponde a {1}. Desfazer remove a correspondência.
+3587	Correspondência {0} = {1} removida. Desfazer a restaura.
+3588	{0} ({1})
+3589	mesmo rótulo
+3590	correspondência confirmada: {0}
+3591	nenhuma base indicada
+3592	(abrange mais ou menos que o localizador comparado)
+3593	em “{0}” em {1}
+3594	nas páginas digitalizadas {0}–{1}
+3595	na página digitalizada {0}
+3596	exata {0}
+3597	em conflito com o localizador comparado, encontrada {0}
+3598	ambígua: nenhum lugar escolhido, lugares: {0}
+3599	incompleta: um limite do intervalo não está posicionado
+3600	conhecida, mas não posicionada nesta origem

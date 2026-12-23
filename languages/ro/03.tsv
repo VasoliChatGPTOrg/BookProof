@@ -1,0 +1,300 @@
+601	Doar în citire · Sursă nevalidă
+602	{0} — din această carte
+603	{0} — familie CSS generică
+604	{0} — neinstalat
+605	Numai sursa activă a cărții. Pixelii vizualizării controlează geometria citirii, nu etichetele paginilor tipărite sau codul CSS exportat.
+606	Aplicare vizualizare
+607	Fontul cărții
+608	Tipografie EPUB
+609	Margine de jos
+610	Centru
+611	Cod deasupra Proiectării
+612	Preferințe pentru Cod și Scindat
+613	Cod lângă Proiectare
+614	Dimensiune font cod
+615	Dimensiune font cod · resursa activă
+616	Scară cod (%) · se înmulțește cu zoomul documentului
+617	Scară cod în procente
+618	Culoare CSS (#RRGGBB)
+619	Preferințe de vizualizare a documentului
+620	Fiecare margine poate avea cel mult 30% din dimensiunea corespunzătoare a hârtiei.
+621	Activare pliere XML/CSS
+622	Conform CSS-ului cărții
+623	Font
+624	Evidențiere taguri XML / paranteze CSS pereche
+625	Coloane de indentare · Tab / Shift+Tab editează ciorna
+626	Aliniere stânga-dreapta
+627	Monospațiat
+628	Corectură neutră
+629	Hartă opțională a liniilor pentru această resursă. Faceți clic sau folosiți tastele săgeată pentru a parcurge liniile sursei fără a modifica textul.
+630	Înălțimea hârtiei
+631	Lățimea hârtiei
+632	Tipografie
+633	Font de citire
+634	Margini de citire
+635	Monospațiat
+636	Cititorul alege dimensiunea, spațierea și lățimea textului fără a modifica niciun octet din carte.
+637	1 O notă de subsol este culeasă cu litere mai mici decât textul de bază.
+638	Al doilea paragraf arată spațiul dintre paragrafe și felul în care se rup rândurile la lățimea și alinierea alese.
+639	Măsura unei pagini
+640	Fără serife
+641	Sepia
+642	Cu serife
+643	Setări de citire
+644	Zoom de citire (%)
+645	Rearanjare a hârtiei la lățimea panoului
+646	Rearanjarea încadrează textul în panou. Lățimea fixă a hârtiei permite derularea orizontală. „Cod” și PDF își păstrează aspectele proprii.
+647	Resetare hârtie și zoom
+648	Stil de citire
+649	Fără serife
+650	Cu serife
+651	Afișare ghidaje de indentare
+652	Afișare prezentare sursă
+653	Afișare prezentare sursă (hartă a liniilor)
+654	Aspect scindat
+655	Aspect scindat · sursa activă a cărții
+656	Margine de sus
+657	Lățime maximă a textului (px)
+658	Folosiți același font, zoom și aceeași lățime a coloanei în ambele panouri „Proiectare”. Marginile punctate marchează conținutul fără corespondent. Spațiile aliniază următoarea potrivire sigură. Stilurile cărții și fișierul PDF își păstrează setările proprii.
+659	Dimensiune font (pt)
+660	Setări de tipografie uniformă
+661	Unități
+662	Folosire spații la indentare
+663	Pixeli de vizualizare
+664	Preferință de vizualizare: {0}
+665	Încadrare linii sursă
+666	Zoom
+667	Această selecție trebuie să rămână într-o singură resursă XHTML.
+668	Desenarea este activată: desenați oriunde pe pagină în „Proiectare”. Alegeți din nou instrumentul pentru a selecta text ca de obicei.
+669	Radiera este activată: faceți clic pe o linie în „Proiectare” sau trageți peste mai multe pentru a le șterge în întregime. Alegeți din nou radiera pentru a opri.
+670	Desenarea este dezactivată; indicatorul selectează text.
+671	Aici nu există nicio linie de cerneală de șters.
+672	S-a adăugat o linie de cerneală; cartea este neschimbată.
+673	S-a șters o linie de cerneală.
+674	Închidere a doua vizualizare
+675	A doua vizualizare este închisă.
+676	{0} este afișat într-o a doua vizualizare a aceleiași ciorne.
+677	Niciun document nu este scindat.
+678	A doua vizualizare
+679	Cod
+680	Proiectare
+681	A doua vizualizare: {0}
+682	A doua vizualizare: {0} {1}, aceeași ciornă
+683	Selectați un document deschis al cărții pentru a-l scinda.
+684	Se încarcă previzualizarea…
+685	Previzualizare: {0}
+686	Modificarea selectată a fost localizată · numai panoul activ
+687	Modificarea selectată a fost localizată · grup blocat
+688	Ciornele reviziei au fost păstrate; aplicați-le sau renunțați la ele înainte de a localiza modificările aplicate
+689	{0}: nicio ancoră de text vizibilă
+690	PDF: nicio ancoră de pagină determinată pentru această modificare
+691	{0}: selecția continuă dincolo de acest interval al sursei
+692	Copiere text selectat
+693	Documentul s-a modificat în altă vizualizare; redeschideți acest paragraf înainte de a-l edita.
+694	{0} · Previzualizarea arată ultimul XHTML valid. Remediați erorile din sursă pentru a relua editarea în „Proiectare”.
+695	Original doar în citire · {0}. Selectați text pentru a-l copia cu {1} sau din meniul contextual. Conținutul cărții nu poate fi editat aici.
+696	Selectare paragraf
+697	Document activ.
+698	{0} · {1}
+699	Închidere {0}
+700	Închidere document
+701	Închidere {0}, documentul {1}
+702	Închiderea documentului a fost revocată.
+703	Închiderea documentului nu a reușit: {0}
+704	Închidere celelalte
+705	S-a închis {0} · resursa EPUB a fost păstrată
+706	Detașare
+707	Ciornă neaplicată nevalidă. Remediați sursa înainte de aplicare, salvare sau export.
+708	Maximizare editor
+709	Mutare filă la stânga
+710	Mutare filă la dreapta
+711	{0} s-a mutat la fila {1} · ciornele au fost păstrate
+712	Fixat.
+713	Doar în citire. Selectați și copiați text.
+714	Afișare în Resurse
+715	Scindare în jos
+716	Scindare la dreapta
+717	{0} este fixat la începutul filelor sale
+718	{0} nu mai este fixat
+719	Documentul s-a modificat cât timp era deschisă întrebarea de închidere. Închiderea a fost revocată.
+720	Proiectul nu a fost salvat complet. Documentul rămâne deschis.
+721	Ciornă neaplicată. „Aplicare” actualizează cartea; „Salvare” păstrează și proiectul.
+722	Anulare fixare filă
+723	Așteptați încheierea operației curente cu documentul sau fișierul.
+724	Editabil. Nicio ciornă neaplicată.
+725	„Proiectare” arată ultimul XHTML valid · cod nevalid: {0}
+726	Ciorna nevalidă a fost păstrată. „Proiectare” nu o poate înlocui; remediați codul sau renunțați explicit la ciornă.
+727	Se actualizează previzualizarea în Proiectare…
+728	 · HTML auxiliar · în afara ordinii de citire
+729	 · Limită de capitol
+730	Alegeți un document
+731	EPUB CURENT
+732	EPUB curent
+733	Niciun document deschis. Alegeți o resursă din „Carte”.
+734	Nu este încărcat: {0}
+735	Deschidere {0}
+736	EPUB ORIGINAL
+737	OCR ORIGINAL
+738	original
+739	Limita resursei {0}: {1}
+740	revizie
+741	 · Document sursă
+742	Vizualizare activă.
+743	 (activă)
+744	Afișează resursa curentă ca sursă de cod.
+745	Previzualizează cartea cu tipografia și culorile acceptate. Deschideți „Cod” sau „Scindat” pentru XHTML și CSS complet. Scripturile cărții rămân inactive în „Proiectare”.
+746	 Selectați mai întâi o resursă HTML.
+747	Afișează „Cod” și „Proiectare” corelate pentru resursa HTML curentă.
+748	Vizualizare {0}{1}
+749	{0}{1} Schimbarea vizualizării păstrează ciornele.{2}
+750	{0}: sursa HTML nu este disponibilă ({1})
+751	{0}: cea mai apropiată limită de text potrivită
+752	{0}: ciorna nevalidă din „Cod” a fost păstrată
+753	Comutați la „Proiectare” sau „Scindat” pentru a afișa limitele blocurilor.
+754	Închidere fila documentului curent
+755	Preferințele vizualizărilor „Cod” și „Scindat” au fost actualizate
+756	Vizualizare cod: HTML XML CSS
+757	„Comparație” citește cărți întregi, dincolo de limitele fișierelor XHTML. Comutați la „Editare” pentru a vedea numai resursa HTML curentă.
+758	Aspect continuu
+759	Fișierul HTML curent
+760	Vizualizare Proiectare · previzualizare XHTML
+761	Comutați la „Proiectare” sau „Scindat” pentru a afișa formatarea directă.
+762	Hârtia și zoomul documentului au fost resetate
+763	Preferințele de vizualizare a documentului au fost actualizate · conținutul EPUB este neschimbat
+764	Vizualizare EPUB întreg
+765	Marcaje de formatare
+766	Marcajele de formatare sunt ascunse; conținutul cărții este neschimbat.
+767	Marcajele de formatare sunt afișate; conținutul cărții este neschimbat.
+768	Mutare la stânga a filei documentului curent
+769	Mutare la dreapta a filei documentului curent
+770	Mutați o filă numai între poziții nefixate.
+771	Fila de document următoare
+772	Marcajele diferențelor OCR arată comparația; comutați la „Comparație”.
+773	Comutați la „Proiectare” sau „Scindat” pentru a afișa marcajele diferențelor OCR.
+774	Deschideți alt document pentru a comuta între file.
+775	Ascundere sfârșituri de pagină
+776	Sfârșituri de pagină ca linii simple
+777	Sfârșituri de pagină ca linii în zigzag
+778	Pagini
+779	Paginile sunt disponibile în vizualizarea „Proiectare” sau „Scindat”. „Cod” folosește linii sursă continue.
+780	Fixare filă
+781	Fila de document anterioară
+782	Resetare hârtie și zoom ale documentului
+783	Selectați mai întâi o sursă a cărții.
+784	Selectați mai întâi o resursă text a cărții.
+785	Selectați o sursă EPUB pentru a-i modifica editorul sau prezentarea documentului. Fișierul PDF are propriile comenzi de pagină.
+786	Selectați mai întâi un document HTML/XHTML al cărții.
+787	Selectați mai întâi o sursă HTML/XHTML a cărții.
+788	Selectați un document deschis al cărții pentru a-l închide.
+789	Selectați un document deschis al cărții pentru a-i schimba ordinea.
+790	Încadrare text
+791	Vizualizare scindată: Cod și Proiectare
+792	Rigla este disponibilă în „Proiectare” sau „Scindat”.
+793	Comutare riglă document
+794	Folosiți „Proiectare” sau „Scindat” într-o sursă a cărții.
+795	Spații albe
+796	Spațiile albe sunt ascunse; conținutul cărții este neschimbat.
+797	Spațiile albe sunt afișate; conținutul cărții este neschimbat.
+798	Datele cărții pentru previzualizare lipsesc.
+799	──── {0} · Limită de capitol ────
+800	{0} este afișat în propria fereastră.
+801	{0} a revenit în panoul de documente.
+802	{0} este afișat în propria fereastră. „Reatașare” îl readuce aici.
+803	Niciun document nu este în propria fereastră.
+804	Reatașare
+805	Trageți peste filele de documente pentru a readuce documentul în panou
+806	Selectați un document deschis al cărții pentru a-l detașa.
+807	{0} · {1}{2} · locație selectată
+808	Acest element nu are un bloc vizibil în „Proiectare”. Folosiți „Cod” pentru a-i examina sursa.
+809	Comutare derulare corelată Cod și Proiectare
+810	Derularea în „Cod” și „Proiectare” este corelată pentru această sursă
+811	„Cod” și „Proiectare” se derulează independent pentru această sursă
+812	Folosiți „Scindat” într-o sursă a cărții pentru a corela vizualizările „Cod” și „Proiectare”.
+813	Cod
+814	Proiectare
+815	Niciun document selectat
+816	Scindat
+817	Selectați text în „Cod” sau „Proiectare” pentru a-l copia sau decupa.
+818	Deschideți paragraful pentru editare sau folosiți „Cod” pentru a decupa text.
+819	Textul selectat a fost decupat în clipboard.
+820	Textul selectat a fost copiat în clipboard.
+821	Clipboard
+822	Conținut
+823	Pornire
+824	Marcator de pagină
+825	Lipire ca text simplu
+826	Lipire specială…
+827	Descriptor de formate
+828	Micșorare indent
+829	Mărire indent
+830	Înainte…
+831	După…
+832	Spațiere paragrafe
+833	Proprietăți bloc
+834	Actualizare din selecție
+835	Stil activ
+836	Galerie de stiluri
+837	Modificare
+838	Găsire apariții
+839	Definiții
+840	Îmbinare similare
+841	Înlocuire
+842	Eliminare nefolosite
+843	Utilizare stiluri
+844	Optimizare
+845	Bibliotecă
+846	Galerie de teme pentru carte
+847	Aplicare temă
+848	Proprietăți temă
+849	Definiții temă
+850	Import temă
+851	Export temă
+852	Inserare tabel…
+853	Din clipboard
+854	Unicode…
+855	Simbol
+856	Inserare marcator
+857	Incrementare automată
+858	Folosire pagină PDF…
+859	Linkuri
+860	Acțiuni pentru stiluri
+861	Inventar de clase
+862	{0} există deja în această carte.
+863	Un document nou trebuie să aibă extensia .xhtml.
+864	NCX trebuie să conțină o hartă de navigare înainte ca un capitol de bibliografie să poată primi un link din el.
+865	Coperta trebuie să fie o imagine JPEG, PNG, GIF, WebP sau SVG din această carte.
+866	Introduceți un titlu pentru documentul nou.
+867	Introduceți un nume de fișier fără foldere, folosind litere, cifre, cratime, liniuțe de subliniere și puncte.
+868	Introduceți eticheta paginii tipărite.
+869	Introduceți o etichetă pentru intrare.
+870	Alegeți documentul sau fragmentul la care duce linkul intrării.
+871	Păstrați extensia {0}, pentru ca fișierul să-și păstreze tipul.
+872	Deschideți un fișier EPUB ca revizie pentru a-i adăuga, redenumi, elimina sau reordona fișierele.
+873	Deschideți un fișier EPUB ca revizie pentru a-i edita metadatele pachetului.
+874	Adăugarea unei liste de pagini necesită un document de navigare și o carte fără paginație existentă.
+875	Pagina {0} nu poate fi aplicată: {1}
+876	Pagina {0} apare de mai multe ori în listă.
+877	#{0} din {1} nu este un marcator de pagină.
+878	{0} este destinația mai multor pagini.
+879	Un sfârșit de secțiune se plasează între blocurile de nivel superior ale corpului sau la începutul ori la sfârșitul unuia dintre ele, cu conținut de ambele părți.
+880	Plasați cursorul într-un paragraf, titlu sau alt bloc ori selectați mai multe, pentru a le muta în alt document.
+881	Intrarea {0} ({1}): {2}
+882	Intrarea este cu mai mult de un nivel mai adâncă decât intrarea dinaintea ei.
+883	{1} nu are niciun element cu ID-ul {0}.
+884	{0}: „{1}” nu are un ID la care să ducă un link
+885	{0} nu este un document de conținut.
+886	{0} nu este în spine, așa că cititorii nu pot ajunge la el în ordinea de citire.
+887	{0} nu poate fi mutat mai departe în ordinea de citire.
+888	{0} are o suprapunere media care îi citește conținutul cu voce tare, așa că acest conținut nu poate fi mutat într-un document fără acea suprapunere.
+889	{0} nu are un corp care să poată primi conținut.
+890	{0} nu este în ordinea de citire.
+891	{0} este primul document din ordinea de citire.
+892	{0} este ultimul document din ordinea de citire.
+893	{0} nu folosește {1}, de care conținutul din {2} are nevoie pentru a arăta și a funcționa la fel. Adăugați-l acolo mai întâi.
+894	{0} trebuie să păstreze cel puțin un bloc. Îmbinați documentele pentru a le muta pe toate.
+895	Prefixul {0} înseamnă altceva în {1}, așa că acest conținut nu poate fi mutat acolo.
+896	{0} aparține containerului EPUB și nu poate fi redenumit sau eliminat.
+897	Încă există referințe la {0} (număr: {1}), de exemplu din {2}. Modificați sau eliminați mai întâi aceste referințe.
+898	Fișierele cărții s-au modificat înainte de aplicarea operației. Încercați din nou.
+899	{0} este documentul de navigare, necesar oricărei cărți EPUB 3.
+900	Documentul de navigare nu are un element nav de tip toc cu o listă de intrări.

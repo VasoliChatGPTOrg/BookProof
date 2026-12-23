@@ -1,0 +1,300 @@
+3901	{0} : {1}
+3902	Modification visible suivante ({0})
+3903	Aucune modification sélectionnée
+3904	En attente
+3905	Modification visible précédente ({0})
+3906	Copie le texte de l’Original dans la Révision (Original → Révision) ; l’Original ne change jamais.
+3907	Rétablir l’Original
+3908	Examiné
+3909	Lier le défilement de Code et de Visuel
+3910	Lier les zones visibles à l’intérieur de cette source. Changer cette préférence conserve les deux positions.
+3911	Synchro
+3912	{0} · {1}. {2}
+3913	Synchroniser maintenant aligne à partir du volet actif. Les volets exclus restent indépendants.
+3914	Verrouillé
+3915	Manuel
+3916	Synchroniser maintenant
+3917	Aligner les sources sélectionnées à partir du volet actif.
+3918	Options de synchronisation
+3919	A=A
+3920	Modifications : {0} · traitement local
+3921	La modification sélectionnée n’a plus d’ancre unique dans l’Original. Sélectionnez une modification actuelle.
+3922	La navigation dans une source sélectionnée est suivie automatiquement.
+3923	Les positions restent indépendantes jusqu’à Synchroniser maintenant.
+3924	Synchro {0} · {1}
+3925	Groupe de synchronisation : {0} · les volets exclus restent indépendants
+3926	Les volets synchronisés glissent jusqu’au passage du volet de référence.
+3927	Les volets synchronisés affichent aussitôt le passage du volet de référence.
+3928	Examinées : {0} / {1}
+3929	Choisissez un fichier .json de destination pour le rapport d’examen de la comparaison.
+3930	Le chemin du rapport d’examen de la comparaison doit différer de ceux de l’Original, de la Révision, du PDF et du projet.
+3931	La comparaison a changé pendant le choix de la destination ; exportez de nouveau le rapport d’examen.
+3932	Rapport d’examen exporté – différences : {0} (non résolues : {1}, examinées : {2}, passées : {3}, restaurées : {4}).
+3933	Fichiers source différents : {0}.
+3934	Les sources XHTML et CSS sont identiques.
+3935	Modification 1 sur 24 · correction d’OCR
+3936	Permuter les volets de texte
+3937	Appliquer la correction et passer à la suivante
+3938	Comparer les notes de bas de page et de fin
+3939	Comparer le texte principal
+3940	Comparer le texte principal et les notes de bas de page
+3941	Première modification visible
+3942	Dernière modification visible
+3943	Aucune modification ne répond aux filtres actuels.
+3944	Ouvrez un Original et une Révision pour comparer leur contenu.
+3945	Rétablir le texte de l’Original pour la modification sélectionnée
+3946	Sélectionnez d’abord une modification visible.
+3947	Activer ou désactiver le groupement des modifications par fichier
+3948	Ignorer ou non les traits d’union conditionnels dans la comparaison
+3949	Ignorer ou non les espaces dans la comparaison
+3950	Inclure ou non le texte masqué dans la comparaison
+3951	Basculer l’état d’examen
+3952	Comparer les sources XHTML et CSS
+3953	Ouvrez un Original et une Révision pour comparer leurs sources.
+3954	Accepter la Révision pour la modification sélectionnée
+3955	Accepter les segments visibles du fichier sélectionné…
+3956	Accepter la file des modifications visibles…
+3957	Sélectionnez une modification visible dotée d’un fichier source avant l’aperçu de cette portée.
+3958	Appliquez la correction en attente ou rétablissez son texte de la Révision avant d’accepter un lot.
+3959	La comparaison ou la portée du lot a changé. Rouvrez l’aperçu du lot.
+3960	Unité de texte
+3961	Confirmer la modification
+3962	Modifier manuellement
+3963	Passer la modification
+3964	Marquer comme non résolue
+3965	Modifications sélectionnées
+3966	Examiner les modifications sélectionnées
+3967	Rapport d’examen de la comparaison
+3968	Modification {0} passée ; elle reste non examinée et les livres sont inchangés.
+3969	La modification sélectionnée n’a aucune décision à effacer.
+3970	La modification {0} est de nouveau non résolue ; les livres gardent toutes leurs corrections.
+3971	Sélectionnez une ou plusieurs modifications dans la liste ; Ctrl ou Maj étend la sélection.
+3972	Ouvrez les deux livres et attendez la fin de la comparaison avant d’exporter le rapport d’examen.
+3973	Typographie uniforme
+3974	Ouvrez Comparer pour utiliser une typographie uniforme dans les deux volets Visuel.
+3975	Choisissez un fichier .bpworkspace pour l’espace de travail.
+3976	{0} ({1})
+3977	Le fichier d’espace de travail est illisible.
+3978	Le fichier d’espace de travail dépasse {0} caractères.
+3979	Le chemin du fichier d’espace de travail doit différer de ceux des sources ouvertes.
+3980	Le nombre d’espaces de travail personnalisés est limité à {0}.
+3981	Les fichiers d’espace de travail de version {0} ne sont pas pris en charge.
+3982	L’espace de travail nomme {0} plusieurs fois.
+3983	L’entrée d’espace de travail « {0} » n’est pas valide.
+3984	L’espace de travail n’affiche aucun onglet du ruban.
+3985	L’espace de travail s’ouvre sur l’onglet « {0} », qu’il n’affiche pas.
+3986	La disposition de l’espace de travail ne convient pas à son type de travail.
+3987	Un espace de travail, un onglet du ruban ou un groupe doit avoir un nom de {0} caractères au maximum.
+3988	Appliquer les brouillons
+3989	Nettoyer le HTML
+3990	Continu
+3991	Papier du document sombre
+3992	Abandonner le brouillon
+3993	EPUB entier
+3994	Note de bas de page
+3995	HTML
+3996	Image
+3997	Lien
+3998	Présentation
+3999	Vérification
+4000	Redimensionner les colonnes source…
+4001	Règle graduée
+4002	Taille
+4003	Structure
+4004	Tableau
+4005	Profil
+4006	Entrée du sommaire
+4007	Références
+4008	Lien hypertexte
+4009	Modifier le CSS
+4010	Livre entier
+4011	Portée source
+4012	Appliquer la sélection
+4013	Tout appliquer
+4014	Modifier le sommaire
+4015	Ordre de lecture
+4016	Langue du livre
+4017	Couverture
+4018	Identifiants
+4019	Paquet
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exporter le rapport
+4024	Portée du contrôle
+4025	Contrôles
+4026	Langue de la sélection
+4027	Ajouter le mot
+4028	Ignorer
+4029	Listes de remplacement…
+4030	Correction auto
+4031	Corriger les erreurs d’OCR
+4032	Normaliser la typographie
+4033	Nettoyage
+4034	Options…
+4035	Nettoyage du texte
+4036	Problème précédent
+4037	Problème suivant
+4038	Constats
+4039	Problèmes
+4040	Gravité
+4041	Profils
+4042	EPUBCheck
+4043	Tous les problèmes
+4044	OCR
+4045	Filtre des problèmes
+4046	Paginé
+4047	Limites des blocs
+4048	Mise en forme directe
+4049	Différences d’OCR
+4050	Panneau de recherche
+4051	Rechercher
+4052	Autres panneaux
+4053	Modification
+4054	Modification du code
+4055	Relecture
+4056	Comparaison complète
+4057	Disposition prédéfinie
+4058	Insérer une ligne
+4059	Supprimer la ligne
+4060	Insérer une colonne
+4061	Supprimer la colonne
+4062	Lignes et colonnes
+4063	Propriétés de la cellule
+4064	Cellules
+4065	Ligne d’en-tête
+4066	Propriétés du tableau
+4067	Remplacer l’image
+4068	Texte alternatif
+4069	Disposition
+4070	Atteindre l’appel
+4071	Renuméroter
+4072	Modifier la référence
+4073	Modifier le lien
+4074	Ouvrir la cible
+4075	Appliquer le brouillon
+4076	Rechercher dans la source
+4077	Citations
+4078	Actualiser
+4079	Légendes et index
+4080	Marquer une entrée d’index
+4081	Zotero
+4082	Connecter
+4083	Mettre à jour les notices
+4084	API web
+4085	Actualiser l’API web de Zotero
+4086	Déconnecter l’API web de Zotero
+4087	Lancer la comparaison
+4088	Dispositions de l’espace
+4089	{0} · actuelle
+4090	Comparaison à trois
+4091	Espaces de travail
+4092	{0} · actuel
+4093	Espace de travail : {0}. Disposition : {1}.
+4094	Ajouter une citation
+4095	Bibliographie
+4096	Paramètres de la bibliographie
+4097	Style de citation
+4098	Modifier la citation
+4099	Lier l’existante
+4100	Délier les citations
+4101	Bibliothèque Zotero
+4102	Ajouter à l’index
+4103	Ajouter une colonne après
+4104	Ajouter une colonne avant
+4105	Ajouter une ligne au-dessus
+4106	Ajouter une ligne au-dessous
+4107	L’ancre devient une cible de lien dans {0}. Son ID doit être unique dans ce document ; le texte voisin et les autres ID restent inchangés.
+4108	ID de l’ancre
+4109	Appliquer la note
+4110	Appliquer l’image
+4111	Appliquer le repère de page
+4112	Choisir une image de ce livre
+4113	Première ligne : {0}
+4114	Utiliser la première ligne comme en-têtes de colonnes
+4115	{0} lignes × {1} colonnes
+4116	Le texte sélectionné est lié à la cible choisie par une référence interne relative ; le texte lui-même ne change pas.
+4117	Cible
+4118	{0} — {1}
+4119	Supprimer la colonne du tableau
+4120	Supprimer la ligne du tableau
+4121	Modifier la légende de la figure
+4122	Modifier la légende du tableau
+4123	Libellé du lien de retour
+4124	Texte de la note
+4125	Créez ou modifiez ensemble l’appel de note, le corps et les liens de retour réciproques. Les brouillons valides en attente sont d’abord appliqués, dans une étape d’annulation distincte. La mise en forme en ligne et les ID existants sont conservés.
+4126	Les numéros suivent l’ordre de lecture ; une note appelée plusieurs fois garde un seul numéro, que ses liens de retour affichent. Décochez une ligne pour garder son libellé. Les symboles sans chiffre ne sont jamais modifiés.
+4127	{0} : {1} → {2} (liens de retour : {3})
+4128	Appels numérotés dans l’ordre de lecture : {0} ; libellés modifiés : {1}.
+4129	Libellé de l’appel
+4130	Appel : {0} · Note : {1} · Références entrantes : {2}
+4131	Texte alternatif (vide pour une image décorative)
+4132	Description (title)
+4133	Choisissez une image existante ou importez un fichier PNG, JPEG, GIF ou WebP. Définissez le texte alternatif, des dimensions facultatives et une description (title). Les images déjà déclarées utilisent le brouillon partagé et l’historique d’annulation.
+4134	Hauteur en pixels (vide : automatique)
+4135	Importer ou déclarer une image met à jour le manifeste EPUB et applique les brouillons valides en attente dans un point d’annulation distinct. Les brouillons non valides bloquent l’import et restent intacts.
+4136	Largeur en pixels (vide : automatique)
+4137	Importer un fichier image
+4138	L’index dans {0} contient déjà ce terme ; localisateurs : {1}. Cette occurrence devient le suivant.
+4139	Une nouvelle entrée pour ce terme est ajoutée à l’index dans {0}.
+4140	Terme d’index
+4141	Insérer
+4142	Insérer le tableau
+4143	Insérer le renvoi
+4144	Insérer ou modifier une note de bas de page
+4145	Insérer ou modifier une image
+4146	Insérer ou modifier un repère de page
+4147	Insérer ou modifier un tableau
+4148	Le livre n’a ni titre, ni figure, ni tableau, ni ancre doté d’un ID unique.
+4149	Insérez un repère sémantique vide sans ajouter d’espaces ni de texte visible. Modifiez son libellé imprimé et son ID XML unique. Les liens XML locaux renommés sont mis à jour ensemble ; les brouillons valides forment une étape d’annulation distincte.
+4150	ID du repère (nom XML)
+4151	Libellé de la page imprimée
+4152	Le profil de validation actif n’autorise pas les éléments ou attributs nécessaires à cette note de bas de page.
+4153	Le profil de validation actif n’autorise pas les éléments d’image avec attributs de source et de texte alternatif.
+4154	Le profil actif n’autorise pas les éléments ou attributs nécessaires à ce repère de page.
+4155	Renuméroter
+4156	Ancre
+4157	Renvoi
+4158	Alignement de l’image
+4159	Entrée d’index
+4160	Fusionner les cellules
+4161	Renuméroter les notes
+4162	Fractionner la cellule
+4163	Tableau du presse-papiers
+4164	Légende
+4165	Colonnes
+4166	Les lignes, colonnes, en-têtes et légendes utilisent l’historique d’annulation du brouillon partagé. Le contenu des cellules fusionnées, les groupes de lignes et les associations d’en-têtes sont conservés là où des cellules subsistent. Supprimer une ligne ou une colonne supprime ses cellules non partagées. Les structures non prises en charge restent accessibles en vue Code.
+4167	Utiliser la première ligne comme en-têtes de colonnes
+4168	Placez le curseur dans un paragraphe ou un titre. Un nouveau tableau XHTML sémantique est inséré après ce bloc.
+4169	Opération sur le tableau
+4170	Lignes
+4171	Tableau – lignes : {0}, colonnes : {1} ; la cellule sélectionnée commence à la ligne {2}, colonne {3}.
+4172	Activer ou désactiver la colonne d’en-tête du tableau
+4173	Activer ou désactiver la ligne d’en-tête du tableau
+4174	Cibles ID existantes dans les brouillons actuels
+4175	Insérer ou modifier un lien
+4176	Choisissez un ID existant ou saisissez une référence locale du livre ou une URL http, https, mailto ou tel. Les cibles internes sont validées d’après les brouillons actuels. Les modifications utilisent le brouillon partagé et l’historique d’annulation.
+4177	Référence du lien
+4178	#id-existant, chapitre.xhtml#id-existant ou https://example.com
+4179	Le profil de validation actif n’autorise pas les liens nouveaux ou modifiés. Vous pouvez supprimer un lien existant en conservant son texte et ses attributs d’auteur.
+4180	Supprimer le lien
+4181	Note de fin insérée ; son corps se trouve dans {0}.
+4182	Le contexte de la note de bas de page a changé pendant que l’éditeur était ouvert. Vos modifications plus récentes ont été conservées.
+4183	Appel, corps et liens de retour de la note de bas de page mis à jour.
+4184	« {0} » ajouté à l’index dans {1}.
+4185	Index régénéré dans {1} – entrées : {0}.
+4186	L’index dans {1} contiendra {0} entrées. Occurrences marquées ajoutées : {2} ; localisateurs sans occurrence supprimés : {3}.
+4187	{0}  ({1})
+4188	Atteindre l’endroit
+4189	Cette entrée ne renvoie à aucun endroit marqué. Elle est conservée telle qu’elle est écrite.
+4190	Index
+4191	Cet endroit est introuvable dans le brouillon actuel de {0}. Corrigez ou appliquez le brouillon.
+4192	Endroits marqués
+4193	Lecture de l’index…
+4194	L’index dans {1} est à jour. Entrées : {0}.
+4195	Entrées d’index
+4196	Le livre n’a aucun terme d’index marqué. Marquez d’abord des termes avec Marquer une entrée d’index.
+4197	Supprimer l’appel {0} ? C’est le dernier appel de sa note ; le corps de la note dans {1} est donc aussi supprimé : « {2} ». Annuler rétablit les deux.
+4198	Supprimer l’appel {0} et son lien de retour ? Le corps de la note reste pour ses autres appels ({1}).
+4199	Insérer l’index
+4200	Le profil de validation actif n’autorise pas l’élément ou les attributs d’image demandés.

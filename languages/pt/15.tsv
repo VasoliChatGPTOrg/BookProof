@@ -1,0 +1,300 @@
+4201	O perfil de validação ativo não permite elementos de âncora e atributos href.
+4202	O perfil de validação ativo não permite os elementos ou atributos de tabela solicitados por este comando.
+4203	O perfil de validação ativo não permite este elemento de legenda.
+4204	Esta figura ou tabela tem várias legendas. Corrija o XHTML antes de editar a legenda.
+4205	Escolha um recurso de imagem deste livro carregado.
+4206	A área de transferência não contém tabela nem texto separado por tabulações.
+4207	A tabela copiada tem células mescladas; copie uma tabela sem células que ocupem várias linhas ou colunas.
+4208	Editar metadados da marca de página
+4209	As dimensões da imagem devem ser números inteiros positivos de pixels, ou ficar vazias para o tamanho automático.
+4210	Uma imagem importada não pode ultrapassar o limite de 64 MiB por recurso.
+4211	Escolha uma imagem PNG, JPEG, GIF ou WebP.
+4212	Posicione o cursor em um parágrafo ou título do corpo do texto. A nova tabela é inserida depois desse bloco.
+4213	Selecione um único link existente para editá-lo ou selecione conteúdo em linha sem link. Links aninhados e sobrepostos não são compatíveis.
+4214	Posicione um único cursor no corpo do texto ou selecione uma marca de página existente.
+4215	A Revisão ou os rascunhos dela mudaram durante a preparação da marca de página. Tente novamente com o código-fonte atual.
+4216	O ID da marca deve ser único no documento XHTML.
+4217	Digite um nome XML válido para o ID da marca, sem espaços.
+4218	Digite o rótulo da página impressa.
+4219	O perfil de validação ativo não permite esta edição da marca de página.
+4220	Selecione uma figura ou tabela para editar a legenda dela.
+4221	Selecione o texto a vincular ou posicione o cursor dentro de um link existente.
+4222	Para dividir uma célula, posicione o cursor em uma que ocupe várias linhas ou colunas.
+4223	Posicione primeiro o cursor dentro de uma célula de tabela.
+4224	Para mesclar, selecione texto em duas ou mais células da mesma tabela.
+4225	Escolha dimensões positivas para a tabela, dentro dos limites de linhas, colunas e células, com o cursor sem seleção.
+4226	As células selecionadas diferem no tipo de cabeçalho, no escopo ou nas referências de cabeçalho; a tabela não mudou.
+4227	A mesclagem exige um retângulo de células inteiras dentro de um único grupo de linhas; a tabela não mudou.
+4228	Uma tabela deve manter pelo menos uma linha e uma coluna.
+4229	A estrutura de linhas, colunas ou células mescladas desta tabela é incompatível ou incompleta. Edite-a no modo Código antes de usar comandos de tabela.
+4230	O livro não tem nenhuma figura com legenda.
+4231	Atualizar imagem no código-fonte
+4232	Atualizar link no código-fonte
+4233	O código-fonte, a seleção, os rascunhos de destino ou o perfil mudaram. Abra novamente o editor de links para o conteúdo atual.
+4234	Link atualizado no rascunho ativo. Desfazer restaura a marcação anterior.
+4235	O código-fonte, a seleção, os recursos ou o perfil de validação mudaram. Abra novamente o editor de imagens para o conteúdo atual.
+4236	Imagem e manifesto atualizados em uma única transação. Desfazer restaura o ponto de controle anterior do código-fonte.
+4237	Atributos da imagem atualizados no rascunho ativo. Desfazer restaura a marcação anterior.
+4238	Tabela atualizada no rascunho ativo. Desfazer restaura o conteúdo e a estrutura anteriores.
+4239	O código-fonte, a seleção ou o perfil de validação mudou. Abra novamente o editor de tabelas para o conteúdo atual.
+4240	Alinhamento da imagem aplicado.
+4241	Referência cruzada a {0} adicionada ao rascunho.
+4242	Legenda aplicada.
+4243	O livro não tem nenhuma figura com legenda, portanto não há nada para listar.
+4244	Figuras com legenda que serão listadas em ordem de leitura: {0}.
+4245	Figuras com legenda que serão listadas em ordem de leitura: {0}. Sem identificador único, listadas sem link: {1}.
+4246	{0}. {1}  ({2})
+4247	Lista de figuras gerada. Figuras: {0}.
+4248	O contexto da marca de página mudou enquanto o editor estava aberto. Suas edições mais recentes foram preservadas.
+4249	Marca de página atualizada; texto e espaçamento entre palavras preservados.
+4250	O código-fonte ou o cursor mudou enquanto a âncora era nomeada; nada foi inserido.
+4251	Âncora {0} inserida no rascunho; links já podem apontar para ela.
+4252	Referência da nota de rodapé removida.
+4253	Notas de rodapé renumeradas. Documentos: {0}.
+4254	Remover nota de rodapé
+4255	Excluir a tabela selecionada, incluindo as linhas e a legenda?
+4256	Estrutura da lista atualizada no rascunho compartilhado. Você pode usar Desfazer; para levar a mudança à Revisão, aplique o rascunho.
+4257	Abra o PDF digitalizado e calibre as páginas antes de usar uma página do PDF em uma marca.
+4258	A página {0} do PDF não tem rótulo impresso calibrado; calibre-a antes de inserir uma marca a partir dela.
+4259	Vários rótulos impressos correspondem à página {0} do PDF; escolha o rótulo no editor de marcas.
+4260	Remover a imagem selecionada deste documento? O arquivo de imagem permanece no livro.
+4261	Excluir tabela
+4262	Inserir legenda
+4263	Lista de figuras
+4264	Remover imagem
+4265	Imagem selecionada removida
+4266	Tabela selecionada excluída
+4267	Quebra temática inserida no rascunho; Desfazer a remove junto com a eventual divisão do parágrafo.
+4268	Lista com marcadores
+4269	Lista numerada
+4270	Aumentar recuo dos itens da lista
+4271	Diminuir recuo dos itens da lista
+4272	Nota de fim
+4273	Quebra temática
+4274	Avançar página impressa automaticamente
+4275	Usar página do PDF na marca
+4276	Zoom da origem ativa
+4277	O conteúdo do livro é processado localmente
+4278	Prévia calculada
+4279	Cascata
+4280	Encaixar embaixo
+4281	Encaixar à esquerda
+4282	Encaixar à direita
+4283	Ferramentas encaixadas exigem conteúdo de controle.
+4284	Arraste para mover esta guia; arraste para fora do espaço de trabalho para deixá-la flutuante.
+4285	Flutuar em janela separada
+4286	Ocultar painel
+4287	Ocultar painel (reabrir em Exibição)
+4288	DOM
+4289	Item de status {0} inválido ou duplicado.
+4290	Processamento local
+4291	Mover, flutuar ou ocultar painel
+4292	Nenhuma alteração selecionada.
+4293	Opções ▾
+4294	Opções do painel {0}
+4295	CSS do autor calculado para a seleção, antes das substituições de fonte e zoom da leitura. Misto significa que os parágrafos selecionados têm valores diferentes.
+4296	Fixar painel
+4297	Impressão
+4298	Leitura, edição, comparação, validação e renderização de PDF processam o conteúdo do livro localmente.
+4299	Redefinir zoom
+4300	✓ Salvo
+4301	Selecione um parágrafo
+4302	Selecione um parágrafo para examinar a estrutura dele.
+4303	Selecione um parágrafo para examiná-lo ou aplicar um estilo.
+4304	Semântica
+4305	Prévia do design · sem ações no livro · processamento local
+4306	Rascunhos: {0}
+4307	Problemas: {0}
+4308	Ampliar
+4309	Reduzir
+4310	Adicionar grupo
+4311	Adicionar guia
+4312	Aplicar todos os rascunhos de código-fonte
+4313	Comandos
+4314	Tamanho do comando
+4315	Só ícone
+4316	Grande
+4317	Pequeno
+4318	Personalizar espaço de trabalho e faixa de opções
+4319	Decidir depois
+4320	Descartar todas as versões
+4321	A marca de rascunho indica edições do código-fonte ainda não aplicadas. Aplicar leva à Revisão todos os rascunhos pendentes, inclusive CSS e guias inativas, depois da validação. Salvar grava o projeto; Exportar grava uma cópia da Revisão. Aplicar um rascunho não salva o projeto.
+4322	Arquivos abertos da Revisão
+4323	erros de sintaxe
+4324	sem erros de sintaxe
+4325	Duplicar
+4326	Histórico
+4327	sem rascunho pendente
+4328	{0} · {1} · Desfazer: {2} · Refazer: {3}
+4329	Rascunho de código-fonte ativo: {0}
+4330	Nenhuma etapa disponível no histórico.
+4331	rascunho com erros de sintaxe
+4332	O histórico aplicado está bloqueado por rascunhos não resolvidos.
+4333	Código e Visual compartilham o histórico de rascunhos do código-fonte ativo. As transações aplicadas da Revisão compartilham um histórico limitado de Desfazer/Refazer para correções, substituições e edições de estrutura. Resolva todos os rascunhos pendentes antes de percorrer o histórico aplicado.
+4334	Transação aplicada da Revisão
+4335	disponível
+4336	indisponível
+4337	Transações da Revisão: Desfazer: {0}, Refazer: {1} · mantidos: {2:0.0} MiB · pontos de controle antigos removidos: {3}.
+4338	rascunho sem erros de sintaxe
+4339	Nome do layout
+4340	O layout guarda painéis, tamanhos e exibições das origens. Ele é salvo com suas preferências e pode ser usado em todos os projetos.
+4341	Já existe um layout salvo com este nome. Salvar o substitui.
+4342	Este é o nome de um layout interno. Escolha outro nome.
+4343	Outro layout salvo já tem este nome.
+4344	O nome é longo demais.
+4345	Renomeie, copie ou exclua seus layouts salvos. Os layouts internos não podem ser alterados.
+4346	Gerenciar layouts
+4347	Gerenciar espaços de trabalho
+4348	Renomeie, copie ou exclua seus próprios espaços de trabalho. Os espaços internos não podem ser alterados.
+4349	Mover para antes
+4350	Mover para depois
+4351	Novo grupo
+4352	Nova guia
+4353	Nenhum rascunho pendente. As alterações aplicadas ao projeto talvez ainda precisem ser salvas.
+4354	Ainda não há layouts salvos. Use Salvar layout atual para adicionar um.
+4355	Ainda não há espaços de trabalho seus. Use Personalizar espaço de trabalho e faixa de opções para criar um.
+4356	Nenhum erro de sintaxe detectado. Este rascunho ainda precisa ser aplicado, e o perfil de validação ativo deve permiti-lo.
+4357	Abrir rascunho selecionado
+4358	{0} · {1} · {2}:{3}
+4359	Rascunhos pendentes: {0} · com erros de sintaxe: {1}
+4360	Rascunhos pendentes
+4361	Colocar no grupo selecionado
+4362	Projeto salvo
+4363	O projeto tem alterações não salvas.
+4364	Recuperar trabalho não salvo
+4365	O BookProof foi encerrado sem fechar este trabalho. Escolha uma versão para abri-la como trabalho não salvo; restaurar não salva o projeto, que só é gravado quando você escolhe Salvar.
+4366	{0:g} · {1} · rascunhos: {2} · inválidos: {3}
+4367	Versões de recuperação
+4368	Refazer
+4369	Renomear o layout “{0}”
+4370	Restaurar versão selecionada
+4371	Aplicar rascunhos selecionados
+4372	Excluir
+4373	Salvar layout atual
+4374	Pesquisar comandos…
+4375	Selecione os rascunhos de código-fonte válidos a aplicar. Os não selecionados continuam pendentes.
+4376	Desfazer
+4377	Comando desconhecido: {0}
+4378	Projeto não salvo
+4379	Nome da guia ou do grupo
+4380	Nome do espaço de trabalho
+4381	Outro espaço de trabalho guardado já tem este nome.
+4382	Abre com
+4383	Guias, grupos e comandos próprios
+4384	Guias próprias
+4385	Guias internas
+4386	Onde a guia aparece
+4387	No cabeçalho
+4388	Em Mais guias
+4389	Oculta
+4390	Começar vazio
+4391	Redefinir guias
+4392	Redefinir guias mostra novamente as guias do espaço de trabalho interno. Começar vazio remove todas as guias. As duas opções também removem suas guias próprias, e Desfazer as traz de volta.
+4393	Prévia da faixa de opções da guia selecionada
+4394	Versão de {0:g} recuperada · não salva · use Salvar para gravar o projeto quando quiser
+4395	Versões de recuperação descartadas
+4396	Espaço de trabalho {0} aberto. Comandos desconhecidos aqui, mostrados desativados: {1}.
+4397	Não foi possível armazenar o espaço de trabalho com as preferências.
+4398	A importação de {0} foi cancelada; os espaços de trabalho guardados não mudaram.
+4399	{0} não foi importado: {1}
+4400	Espaço de trabalho {0} importado de {1}. Abra-o no seletor de espaços de trabalho.
+4401	Espaço de trabalho {0} importado. Comandos desconhecidos aqui, mantidos na definição sem resolução: {1} ({2}).
+4402	O espaço de trabalho {0} está guardado e aberto. Rascunhos, histórico e posições de leitura não mudaram.
+4403	O layout salvo em {1} foi importado como espaço de trabalho {0}.
+4404	Espaço de trabalho {0} aberto. Rascunhos, histórico e posições de leitura não mudaram.
+4405	Flutuar
+4406	Ocultar
+4407	Painel {0} · {1}
+4408	Opções do painel
+4409	Fixar
+4410	Mostrar
+4411	Desafixar
+4412	Falha ao exportar o EPUB: {0}
+4413	Exportação bloqueada: resolva os erros de validação ou altere explicitamente o perfil.
+4414	Falha ao salvar o projeto: {0}
+4415	Falha ao exportar o dicionário.
+4416	Falha ao exportar o relatório: {0}
+4417	EPUB conferido exportado · o projeto é salvo separadamente
+4418	Cópia do EPUB conferido exportada; alterações mais recentes continuam não salvas
+4419	A biblioteca de estilos não foi gravada; o destino e o livro não mudaram.
+4420	Falha na validação: {0}
+4421	Aguarde a gravação do arquivo atual antes de exportar.
+4422	Aguarde a exportação do EPUB antes de salvar um projeto.
+4423	Aguarde a exportação do relatório antes de salvar um projeto.
+4424	Alt+
+4425	{0} ou {1}
+4426	Ctrl+
+4427	 no Livro
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom de {0} · {1}
+4433	Selecione um livro ou PDF para aplicar zoom.
+4434	Abertura cancelada porque a sessão atual mudou ou a gravação de um arquivo começou.
+4435	O projeto mudou durante a confirmação da substituição do PDF. Abra novamente.
+4436	A Revisão deve ser um EPUB. A sessão atual não mudou.
+4437	Aguarde a gravação do arquivo antes de abrir outro projeto.
+4438	Fechar projeto
+4439	Preferências de exibição do documento…
+4440	Idioma da interface
+4441	Aplicativo
+4442	Salvar e exportar
+4443	Origens
+4444	Novo projeto
+4445	Abrir EPUB
+4446	Abrir livro original
+4447	Abrir PDF original
+4448	Abrir projeto
+4449	Projeto
+4450	Propriedades do projeto
+4451	Reverter para o projeto salvo
+4452	Salvar projeto
+4453	Salvar projeto como…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Configurações
+4457	{0}: {1}
+4458	Sistema
+4459	Tema
+4460	Projeto do BookProof
+4461	Nenhum item recente
+4462	Arquivos recentes
+4463	Projetos recentes
+4464	{0} painel {1}
+4465	 Histórico aplicado mantido: cópias: {0}, {1} MiB; cópias antigas removidas: {2}. Pelo menos uma cópia é mantida, mesmo que exceda o tamanho.
+4466	refazer a última transação aplicada do livro.
+4467	Refazer edição do rascunho do documento
+4468	refazer a edição do rascunho do recurso ativo · um histórico compartilhado por Código e Visual.
+4469	Refazer transação aplicada da Revisão
+4470	O Original é somente leitura; não tem histórico de rascunhos editável.
+4471	desfazer a última transação aplicada do livro.
+4472	Desfazer edição do rascunho do documento
+4473	desfazer a edição do rascunho do recurso ativo · um histórico compartilhado por Código e Visual.
+4474	Desfazer transação aplicada da Revisão
+4475	Cópia de compatibilidade
+4476	Salve uma cópia de compatibilidade com outro nome de arquivo. As configurações originais do projeto são protegidas contra substituição.
+4477	Aplica rascunhos válidos, valida e exporta uma cópia separada do EPUB conferido. Isso não salva o projeto.
+4478	Exportando…
+4479	A última tentativa falhou: {0} Tente novamente quando quiser.
+4480	Rascunhos pendentes no projeto: {0}; com erros de sintaxe: {1}. Abra Rascunhos pendentes para examiná-los ou navegar entre eles. Aplicar confirma as alterações do código-fonte; Salvar grava o projeto.
+4481	{0} projeto
+4482	Salva o projeto portátil e aplica rascunhos válidos. Exportar é uma ação separada.
+4483	O projeto não tem alterações de conteúdo pendentes.
+4484	Tentar exportar novamente
+4485	Tentar salvar novamente
+4486	Falha ao salvar
+4487	Salvando…
+4488	● Não salvo
+4489	Aparência
+4490	Aplique ou descarte os rascunhos deste livro antes de removê-lo.
+4491	aplicar.
+4492	exportar.
+4493	salvar.
+4494	Documento
+4495	Localizar no EPUB
+4496	Corrija ou descarte o rascunho inválido em {0} antes de {1}
+4497	Nenhum erro bloqueante de código-fonte ou de validação disponível.
+4498	Abra um livro ou PDF de origem antes de salvar um projeto.
+4499	Abra uma Revisão e execute a Validação antes de exportar o relatório dela.
+4500	Painéis

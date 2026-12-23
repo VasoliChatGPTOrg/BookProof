@@ -1,0 +1,300 @@
+1201	Reperta probationis
+1202	Adversaria non probata, quae in renuntiatione omissa sunt
+1203	Probando nihil repertum est.
+1204	Probatum: {0:u} · Forma incepti inspecta: {1} · Exportatum ex forma {2}
+1205	Eventus probationis recepti obsoleti sunt.
+1206	Menda: {0} · Monita: {1}
+1207	Renuntiatio probationis BookProof
+1208	Proba EPUB
+1209	Muta normam probandi…
+1210	Aperi prius vitium probationis enumeratum
+1211	Aperi proximum vitium probationis enumeratum
+1212	Nullum vitium probationis enumeratur. Perage probationem aut delige aliam gravitatem genusve.
+1213	Nihil de aditu enumeratur. Perage cognitionem aditus aut aliter secerne.
+1214	Enumera vitia probationis omnium gravitatum
+1215	Enumera sola menda probationis
+1216	Enumera sola monita probationis
+1217	Enumera sola consilia probationis
+1218	Perage EPUBCheck
+1219	EPUBCheck in hac forma non inest. Cognitio ipsius BookProof non est EPUBCheck neque umquam eventum eius nuntiat; perage EPUBCheck separatim, priusquam librum edas.
+1220	Omitte probationem, quae nunc fit
+1221	Nulla probatio nunc fit.
+1222	Adhibe conformationem exscriptam
+1223	Crassum
+1224	Habitus libri
+1225	Tolle conformationem intra versum
+1226	Exscribe conformationem intra versum
+1227	Prius exscribe conformationem e loco scribendi aut parte electa.
+1228	Crea figuram nominatam
+1229	Dele figuram
+1230	Insere spatium individuum
+1231	Insere virgulam latentem
+1232	Inclinatum
+1233	Muta figuram nominatam
+1234	Spatium individuum in adversaria insertum est.
+1235	Purga figuras
+1236	Muta capitales
+1237	Linea
+1238	Genera linearum…
+1239	minusculae
+1240	Paria signorum orationis…
+1241	Ut in sententia
+1242	Littera singularis
+1243	Infra scriptum
+1244	Supra scriptum
+1245	CAPITALES
+1246	Prius elige particulam recognitionis, quae mutari possit.
+1247	Prius elige scriptum, quod conformes.
+1248	Virgula latens in adversaria inserta est.
+1249	Linea inducta
+1250	Correctiones typographicae
+1251	Linea subducta
+1252	Renova figuram ex electis
+1253	Adhibe figuram: {0}
+1254	Adhibe purgationem
+1255	Adhibe proprietatem: {0}
+1256	Adhibe in particulis electis
+1257	Adhibe correctiones iudicatas
+1258	Verba constituta cum verbo proximo spatio individuo coniunge
+1259	Campi vacui a libro hereditatem accipiunt. Declarationes in ipso elemento scriptae et regulae !important figuram nominatam vincere possunt.
+1260	Nomen ornatus
+1261	Vinosus
+1262	Atramentum vetus
+1263	Silva
+1264	Unius coloris
+1265	Oceanus
+1266	Officium
+1267	Lapis harenaceus
+1268	Ardesia
+1269	Dum colloquium figurarum apertum est, liber aut adversaria eius mutata sunt. Aperi colloquium iterum, ut figuras praesentes inspicias.
+1270	Perlustra habitus…
+1271	Muta…
+1272	{0}   {1} ({2})
+1273	Forma litterarum in scripto electo recognitionis adhibita est.
+1274	Forma litterarum adhiberi non potuit: {0}
+1275	Littera inserta est
+1276	Figurae litterarum
+1277	Delige colorem: {0}
+1278	Delige genus litterarum
+1279	Contrahe pinacothecam
+1280	Niger
+1281	Caeruleus obscurus
+1282	Viridis obscurus
+1283	Ruber obscurus
+1284	Cinereus
+1285	Conformatio exscripta in scripto electo adversariorum adhibita est.
+1286	Crea figuram
+1287	Crea ornatum libri
+1288	Crea figuram ex electis
+1289	Linea longa
+1290	Linea media
+1291	Linea numerorum
+1292	Linea transversa
+1293	Virgula
+1294	Virgula ASCII
+1295	Signum deminuendi
+1296	Virgula individua
+1297	Virgula latens
+1298	Ornamentum
+1299	Minue: {0}
+1300	Dele {0}
+1301	Conformatio in particulis electis separatim adhibita est.
+1302	Particulae electae: {0}. Solae proprietates notatae mutantur. Ceterae proprietates et figurae communes, quod habent, servant. Mensuras CSS, ubi opus est, cum unitatibus scribe.
+1303	Dum colloquium apertum est, particulae electae aut fons earum mutatus est. Aperi iterum conformationem particularum nunc electarum.
+1304	Duplica {0}…
+1305	Linea longa (—)
+1306	Linea media (–)
+1307	Signa curva Anglica
+1308	Figurae, quae exstant, tesseram suam servant. Crea novam figuram, ut aliam tesseram deligas.
+1309	Genus litterarum
+1310	Magnitudo (em, pt, px, %)
+1311	Tange, ut prospicias · Preme, ut adhibeas
+1312	Signa angulata
+1313	Inscriptio
+1314	Cerula
+1315	Caeruleus
+1316	Viridis
+1317	Sine cerula
+1318	Roseus
+1319	Flavus
+1320	{0}\n\nID: {1}\nClassis: {2}
+1321	Auge: {0}
+1322	Conformatio intra versum ex adversariis in usu sublata est.
+1323	Conformatio intra versum exscripta est. Elige scriptum et iusso “Adhibe conformationem exscriptam” utere.
+1324	Conformatio intra versum in adversariis communibus renovata est. Rescindi potest; adhibe adversaria, ut recipiatur.
+1325	 · elementum {0}
+1326	Scribe numerum Unicode, quem XHTML servare possit.
+1327	[non conspicuum]
+1328	Coniunge versus, quos OCR fregisse videtur
+1329	Serva tesseram, quae exstat
+1330	Recessus sinister
+1331	Intervallum versuum in particulis electis mutatum est · iusso “Rescinde” restituitur
+1332	Duplex
+1333	Simplex
+1334	Signa ima et summa
+1335	Administra figuras
+1336	Mixtum
+1337	{0} — mixtum: {1}
+1338	Muta {0}…
+1339	Muta figuram
+1340	Figura nominata, quae in usu non erat, deleta est. Rescindi potest.
+1341	{0} ex electis renovata est. Conformatio propria singulorum locorum servatur. Rescindi potest.
+1342	 · nulla classis nominata
+1343	Nulla particula electa est.
+1344	Liber nullas figuras tuas inutiles habet.
+1345	Verba coniungenda, signo “,” separata
+1346	NFC · Litteras cum signis coniunge
+1347	NFD · Litteras a signis separa
+1348	Litteras a signis suis separatas coniunge (NFC)
+1349	Etiam spatia individua
+1350	Serva spatia individua
+1351	Permutationes ad litteram, si vis, singulae in singulis versibus: vetus => novum. Regulae ex ordine peraguntur et capitales discernunt. Aequatio signorum numquam conicit, quae signa desint.
+1352	Permutationes OCR ad litteram
+1353	Post
+1354	Purgatio figurarum adhibita est. Fasciculi: {0}. Rescindi potest.
+1355	Ante
+1356	Purgatio cauta
+1357	Coniunge conformationem factam
+1358	Totus EPUB
+1359	Prospice purgationem figurarum a BookProof factarum intra fines delectos. Figurae auctoris, sententia, scriptum servantur. Res dubiae praetermittuntur. Ratio reficiendi figuras nominatas proponit et semper te consulit.
+1360	Ratio purgandi
+1361	Prospectus purgationis figurarum paratur…
+1362	Inspice ipsas mutationes fontis propositas. Iusso “Omitte” recognitio eadem manet. Iusso “Adhibe” omnia simul recipiuntur; iusso “Rescinde” recognitio prior restituitur.
+1363	Consilia reficiendi
+1364	Elige formam particularum iteratam et nomen novae figurae proba. Prospectus CSS commune et ipsas mutationes XHTML ostendit. CSS importatum integrum manet. Adhibendo una actio fit, quae rescindi potest.
+1365	Fines
+1366	Nomen figurae probatae
+1367	Proprietates sublatae: {0} · Elementa span sublata: {1} · Elementa span coniuncta: {2} · Regulae inutiles sublatae: {3} · Formae coniunctae: {4} · Praetermissa: {5}
+1368	Particulae electae apud lectores paginatos iam novam paginam incipiunt; iusso “Rescinde” divisio tollitur.
+1369	Particulae electae classe CSS iterum utili directae sunt · iusso “Rescinde” restituuntur
+1370	Mutatio particulae adhiberi non potuit: {0}
+1371	Figura particulae adhibita est · CSS iterum utile · rescindi potest
+1372	Figurae particularum
+1373	Tessera particulae
+1374	Tessera particularum electarum mutata est · iusso “Rescinde” restituitur
+1375	Prospectus correctionum paratur…
+1376	Prospice correctiones
+1377	A {0} hereditate acceptum: {1}
+1378	In ipso hoc elemento constitutum (attributum style): {0}. Figuras elementi vincit.
+1379	Constitutum a {0} in {1}, versu {2}: {3}
+1380	{0} … {1}   {2}
+1381	Signa orationis inserta sunt.
+1382	Mos signorum orationis
+1383	Anglica gemina
+1384	Anglica simplicia
+1385	Signa angulata
+1386	Ima et summa (Europae mediae)
+1387	Ima et summa (Serbica, Germanica)
+1388	Angulata inversa
+1389	Angulata simplicia
+1390	Recta gemina
+1391	Recta simplicia
+1392	Utere more linguae
+1393	Tolle virgulas optabiles
+1394	Tolle virgulas latentes
+1395	Tolle
+1396	Nomen ornatus muta
+1397	Ornatus naturam, figuras, statum suum servat; delectus colorum libri non mutatur.
+1398	Nomen ornatus “{0}” muta
+1399	Nomen muta: {0}
+1400	Nomen muta
+1401	Novum nomen id solum mutat, quo modo BookProof figuram ostendat. Formula eligendi {0} et omnes mentiones eius in libro eaedem manent.
+1402	Substitue pro signis rectis
+1403	Ornatus libri
+1404	Ornatus libri
+1405	Crea figuram ex electis
+1406	Usitatum
+1407	Exporta bibliothecam figurarum
+1408	Importa bibliothecam figurarum
+1409	Coniunge figuras similes
+1410	Plures figurae
+1411	Plures ornatus libri
+1412	Ruber
+1413	Tolle figuras inutiles
+1414	Substitue figuram
+1415	Recessus dexter
+1416	Serva ornatum praesentem ut habitum…
+1417	Serva figuram
+1418	Figura servata: {0} · {1} · CSS iterum utile
+1419	Elige particulam in specie aut pone in ea locum scribendi fontis.
+1420	Prius elige particulam in fonte, qui in usu est.
+1421	{0} · particula {1}{2}{3}
+1422	{0} · particulae electae: {1}
+1423	Scriptum electum
+1424	[virgula latens]
+1425	Spatium post
+1426	Spatium ante
+1427	Figura {0} cum formula eligendi {1} creata est; adhibe eam e pinacotheca.
+1428	Proprietates ab hac figura declaratae: {0}. A libro hereditate acceptae: {1}.
+1429	Nova figura {0} a {1} incipit. Nota proprietates proprias, quas definire debeat; particulae electae et ceterae figurae eaedem manent.
+1430	{0}, varietas
+1431	Importa
+1432	Adde
+1433	{0} — pugnat cum {1}
+1434	Adde ut exemplum
+1435	Quaeque definitio probatur, priusquam quicquam mutetur. Definitiones pugnantes primo ut exempla cum nova classe proponuntur, ut figurae, quae exstant, maneant; iusso “Substitue” classis, quae exstat, et mentiones eius servantur. Totum una actione importatur, quae rescindi potest.
+1436	Substitue pro definitione, quae exstat
+1437	Praetermitte
+1438	Usus figurae {0}
+1439	Classes
+1440	Vis in primo usu
+1441	Liber classes non habet.
+1442	Reperi usus…
+1443	Adi primum usum
+1444	Omnes classes libri: unde sint, quae regulae eas nominent, quotiens adhibeantur, quid in primo usu efficiant.
+1445	Muta definitionem…
+1446	Nulla tabula figurarum libri hanc classem definit.
+1447	Index figurarum huic classi nullam figuram habet; itaque in sua tabula figurarum mutatur.
+1448	Nullum elementum hanc classem habet; itaque vis eius ostendi non potest.
+1449	Aperi regulam
+1450	{0} e censu classium apertum est.
+1451	{0} aut mendum habet aut mutatum est, postquam classes lectae sunt; itaque nihil apertum est.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Classes libri leguntur…
+1454	{0} · usus: {1} · documenta: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · intra {3}
+1457	Regulae, quae classem nominant
+1458	Exporta
+1459	Definitiones notatae cum formulis eligendi, unitatibus, pretiis CSS in bibliothecam forma notatam scribuntur, quam alii libri importare possunt. Liber non mutatur.
+1460	Definitiones figurarum exportatae: {0}. Locus: {1}.
+1461	Coniunge
+1462	Figurae, quae eandem tesseram iisdem proprietatibus definiunt, ab initio notatae sunt. Inscriptiones, orationes alienae, cetera genera separata manent, nisi ipse ea notaveris.
+1463	Figurae cum ea coniungendae
+1464	Mentiones ad figuram mansuram transeunt: {0}; definitiones ex indice tolluntur: {1}.
+1465	Figura mansura
+1466	Nomen
+1467	In hoc libro nondum in usu est.
+1468	CSS libri
+1469	Figura insita
+1470	Separatim conformatum
+1471	Figura nominata
+1472	Non definitum
+1473	{0} ¶
+1474	Prospectus figurae
+1475	Figura iam appellatur {0}; formula eligendi {1} eadem manet.
+1476	Mentiones mutatae: {0}. Pro {1} substituta est {2}; iusso “Rescinde” restituuntur.
+1477	Substitue
+1478	Documentum praesens ({0})
+1479	In quoque elemento congruenti sola classis figurae delectae mutatur. Ceterae classes, figurae in ipsis elementis scriptae, conformationes propriae manent; omnia una actione substituuntur, quae rescindi potest.
+1480	Elementa congruentia
+1481	Servatum: {0} · particula {1} · <{2}> {3} (figura substituenda aliam tesseram poscit)
+1482	Figura mutanda
+1483	Mentiones mutandae: {0}; servandae: {1}.
+1484	Figura substituenda
+1485	{0} (figura praesens habet {1})
+1486	Renova figuram communem {0} ({1}) ex particulis electis (numero {2}). Elementa totius libri, quae ea utuntur: {3}. Solae proprietates propriae notatae in figuram transeunt; campis mixtis pretium ipse scribe. Ceterae conformationes propriae manent. Iusso “Omitte” liber idem manet.
+1487	Dum usus figurarum apertus est, liber mutatus est; aperi eum iterum.
+1488	{0} · particulae, quae ea utuntur: {1}
+1489	Omnia elementa libri recepti numerat, quae classem cuiusque figurae habent, etiam intra versum et ea, quae plures classes habent. Particula sine classe figurae figura usitata tesserae suae utitur.
+1490	Haec figura in libro in usu non est.
+1491	{0} — usus: {1}
+1492	Usus figurae in {0}, particula {1}, apertus est.
+1493	{0} · particula {1} · <{2}> {3}
+1494	Elementa huius libri, quae ea utuntur: {0}; servando omnia mutantur.
+1495	Definitiones figurarum importatae: {0}. Origo: {1}. Iusso “Rescinde” tolluntur.
+1496	Figurae coniunctae: {0}, in figuram {1}. Mentiones translatae: {2}. Iusso “Rescinde” restituuntur.
+1497	De iudicio elegantiae\nFigura nominata librum tuum sibi constantem servat.
+1498	{0} → {1} · {2}
+1499	Nihil mutatur, priusquam prospexeris et adhibueris. Delige linguam signis orationis, verbis coniungendis, regulis OCR; quae alia lingua notata sunt, integra manent. Scriptum sine lingua linguam delectam sequitur. Anglica, Serbica, Germanica, Gallica lingua morem usitatum signorum orationis habent. Fons, mentiones, tesserae tuta sunt.
+1500	Nota linguae

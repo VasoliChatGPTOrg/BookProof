@@ -1,0 +1,300 @@
+4801	No hay opciones XHTML locales para completar en este punto del código fuente
+4802	Leyendo el destino del idioma…
+4803	Los atributos del código fuente ya tienen formato
+4804	 de {0}; siga escribiendo para acotar
+4805	El contexto del código fuente cambió; solicite de nuevo el completado.
+4806	El código fuente o el contexto cambió mientras la vista previa de la limpieza estaba abierta; genere una vista previa nueva.
+4807	El código fuente o la selección cambió; repita el comando de estructura desde la selección actual.
+4808	El código fuente, el perfil o la selección cambió; el cambio de idioma no se aplicó.
+4809	La estructura del código fuente no cambia
+4810	Estructura del código fuente actualizada en el borrador activo · {0} deshace este cambio
+4811	Atributos de la etiqueta con formato · espacios en blanco del texto conservados · {0} deshace este cambio
+4812	El idioma del destino no cambia.
+4813	El perfil de validación activo no permite {0}. Cambie expresamente el perfil para añadirlo.
+4814	La vista previa de la limpieza no corresponde a este borrador.
+4815	El párrafo seleccionado no tiene un destino exacto en el código fuente.
+4816	El contenido seleccionado no cambia.
+4817	Borrador editable
+4818	Código fuente de solo lectura. Seleccione y copie texto; el contenido del libro no se puede editar aquí.
+4819	Código fuente de {0} · {1} · {2}
+4820	{0} · {1} · línea del código fuente {2} · navegación por el mapa
+4821	Código fuente aplicado
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnóstico de sintaxis del código fuente
+4825	Errores y advertencias del código fuente · seleccione uno para abrir el intervalo exacto. Los rótulos de borrador y aplicado indican qué texto se comprobó; las comprobaciones del perfil van aparte.
+4826	Borradores
+4827	Editar HTML
+4828	Editor de código
+4829	Preferencias de Código y Dividida…
+4830	Falta el color de sintaxis del código fuente: {0}
+4831	Las URL con secuencias de escape de CSS requieren ir expresamente al recurso en Libro.
+4832	Coloque el cursor dentro de una referencia CSS completa url(...) o @import entre comillas.
+4833	Coloque el cursor dentro del valor completo de un atributo href, src, poster o data.
+4834	Coloque el cursor dentro del valor completo de una referencia a un recurso local.
+4835	El atributo de referencia está duplicado; use una referencia inequívoca.
+4836	Buscando la etiqueta o llave correspondiente en el código fuente…
+4837	Resolviendo una referencia local del código fuente…
+4838	El código fuente o el cursor cambió; repita Ir a línea desde el editor actual.
+4839	{0} · {1} · código fuente {2}:{3}
+4840	La indexación de llaves CSS alcanzó su límite de regiones. Use coordenadas expresas del código fuente.
+4841	Coloque el cursor en un delimitador CSS emparejado.
+4842	Llave CSS emparejada
+4843	El código fuente o el cursor cambió; no se pasó al elemento emparejado.
+4844	Etiqueta de cierre automático · sin etiqueta de cierre aparte
+4845	Etiqueta XML emparejada · {0}
+4846	El código fuente o el cursor cambió; no se siguió la referencia.
+4847	{0} · {1} · metadatos del recurso de solo lectura
+4848	El código fuente de destino tiene un borrador no válido. Corríjalo antes de ir a un fragmento.
+4849	El código fuente o el destino cambió; no se siguió la referencia.
+4850	{0} · {1}{2} · referencia local abierta
+4851	Seleccione primero el intervalo del código fuente que quiere transformar.
+4852	Líneas que siguen superando {1} columnas después de dar formato: {0}.
+4853	Dar formato al límite de línea del código fuente.
+4854	Atributos modificados, junto con todas las referencias a un ID renombrado. Deshacer revierte el cambio.
+4855	La selección cambió antes de aplicar los atributos.
+4856	No se pudieron cambiar los atributos: {0}
+4857	Los atributos no cambian.
+4858	Idioma aplicado al intervalo seleccionado.
+4859	El libro cambió. Abra de nuevo el inventario de idiomas para navegar.
+4860	No se pudo abrir el diagnóstico del código fuente: {0}
+4861	El diagnóstico del código fuente está desactualizado; seleccione el error actual.
+4862	{0} · {1} · error del código fuente {2}:{3}
+4863	Navegación por el código fuente no disponible: {0}
+4864	Salto de párrafo insertado.
+4865	Párrafos unidos.
+4866	Salto de línea insertado.
+4867	Se editaron los bloques seleccionados.
+4868	Editar atributos del elemento seleccionado
+4869	No hay diagnósticos del código fuente en {0}.
+4870	Completar nombres, clases, ID, enlaces y recursos XHTML
+4871	Active el plegado en las preferencias de Código y Dividida para este recurso XML/CSS.
+4872	Buscar en el código fuente actual sin procesar
+4873	Corrija el borrador XHTML activo antes de cambiar su idioma.
+4874	Corrija el borrador de código fuente no válido antes de cambiar la estructura.
+4875	Corrija el borrador de código fuente no válido antes de transformarlo.
+4876	Dar formato al código
+4877	Dar formato a los atributos XHTML sin cambiar el texto
+4878	Ir a la etiqueta XML o llave CSS correspondiente
+4879	Ir a línea y columna del código fuente
+4880	La correspondencia de etiquetas requiere código fuente XML o XHTML.
+4881	Abrir referencia local del código fuente
+4882	Abrir código fuente de la hoja de estilo
+4883	Vista previa de las transformaciones de Limpiar HTML
+4884	Cambiar nombre de la etiqueta contenedora
+4885	Reemplazar en el código fuente actual sin procesar
+4886	Seleccione primero un párrafo de la Revisión en Diseño o Código.
+4887	Seleccione un párrafo de la Revisión en Diseño, o coloque el cursor de Código en un elemento.
+4888	Seleccione primero un recurso XHTML editable de la Revisión.
+4889	Seleccione primero XHTML editable de la Revisión en Código o Dividida.
+4890	Definir idioma del documento HTML actual
+4891	Definir idioma del elemento XHTML seleccionado
+4892	El plegado del código fuente se está actualizando; vuelva a intentarlo en unos instantes.
+4893	Esta Revisión no tiene ningún recurso de hoja de estilo.
+4894	Este código fuente no tiene regiones completas de varias líneas que se puedan contraer.
+4895	Este código fuente es de solo lectura. Use Buscar para examinarlo; para reemplazar hace falta XHTML editable de la Revisión.
+4896	Contraer o expandir el bloque actual del código fuente
+4897	Quitar elemento en línea contenedor del código fuente
+4898	Use primero Código o Dividida en un recurso de texto del libro.
+4899	Envolver la selección del código fuente en una etiqueta en línea
+4900	El código fuente o la selección cambió mientras las opciones de pegado estaban abiertas. Sus cambios más recientes se conservaron.
+4901	Contenido del portapapeles añadido al borrador de la Revisión.
+4902	Seleccione un párrafo XHTML en Diseño, Código o Dividida.
+4903	Validar código
+4904	Alcance de la operación
+4905	Completar al escribir
+4906	Se ofrecen opciones para completar al escribir etiquetas y atributos.
+4907	Las opciones para completar se ofrecen solo a petición.
+4908	Activar o desactivar formato en línea
+4909	Seleccione texto admitido del cuerpo XHTML sin cortar el marcado.
+4910	La selección divide una referencia de carácter XML. Seleccione el carácter completo.
+4911	Escriba una etiqueta de idioma BCP 47 bien formada, como sr-Latn, sr-Cyrl o en-GB. Use Heredar o Desconocido para dejar vacío el idioma.
+4912	Las etiquetas de idioma tienen un límite de {0} caracteres.
+4913	Normalizar las clases de formato generadas
+4914	Quitar etiqueta de cierre
+4915	Quitar etiqueta de apertura
+4916	Seleccione primero el texto al que quiere dar formato.
+4917	La selección divide un carácter Unicode.
+4918	La selección del código fuente está desactualizada.
+4919	Este código fuente declara un URI base. Use Libro para recorrer sus recursos; no se presupone cómo se resuelven las rutas relativas.
+4920	Falta el archivo StarDict {0}.
+4921	El archivo StarDict {0} supera el límite admitido de {1} MB.
+4922	El archivo StarDict {0} está dañado.
+4923	Elija el archivo .ifo de un diccionario StarDict.
+4924	{0} no es un archivo de información de un diccionario StarDict.
+4925	La versión «{0}» de StarDict no se admite.
+4926	No se puede resolver la ruta de exportación: {0}
+4927	El archivo está dañado: la longitud de {0} no es la que indica el archivo comprimido.
+4928	Un estilo necesita un solo nombre de clase válido.
+4929	Otro estilo con nombre ya usa esta clase.
+4930	Texto del cuerpo
+4931	No se puede aplicar {0} en {1}: la declaración de {2} ({3}) controla el contenido seleccionado. Ajuste esa regla o elija otro valor.
+4932	El formato directo requiere un EPUB de la Revisión editable.
+4933	El valor solicitado de {0} en {1} no se puede resolver en el modelo CSS admitido. No se cambió nada.
+4934	La hoja de estilo generada para el formato directo, «{0}», se modificó fuera de los comandos de formato. Su CSS existente se ha conservado.
+4935	La hoja de estilo generada para el formato directo, «{0}», está dañada. Repárela en Código o restáurela antes de aplicar más formato directo.
+4936	Enlazar la hoja de estilo del formato directo después de los demás estilos de head del libro.
+4937	Corrija el borrador XHTML antes de aplicar un estilo de párrafo.
+4938	Encabezado {0}
+4939	La Revisión cambió mientras se importaba una imagen. Su libro y sus borradores actuales se han conservado.
+4940	Los estilos con nombre solo pueden cambiar el EPUB de la Revisión.
+4941	{0} necesita un elemento head de XHTML para el enlace de su hoja de estilo.
+4942	Se omitieron transformaciones cuya apariencia calculada no se podía conservar.
+4943	Combinar elementos span generados contiguos y equivalentes
+4944	Quitar un elemento span generado redundante
+4945	Se conservaron reglas sin usar porque scripts o XML ilegible pueden remitir a clases generadas.
+4946	Omitido: el marcado, los selectores del autor, las reglas condicionales o el CSS no admitido impiden demostrar con fiabilidad que la apariencia no cambia.
+4947	Compartir una base generada con el marcado visual de negrita o cursiva
+4948	Coloque el cursor en el texto del cuerpo para insertar una imagen, o seleccione una imagen existente para editar sus atributos.
+4949	Cita
+4950	Seleccione un párrafo XHTML.
+4951	Seleccione al menos una propiedad de formato directo admitida con un valor.
+4952	Otro estilo ya se llama {0}.
+4953	Un estilo necesita un nombre de {0} caracteres como máximo y un ID estable.
+4954	El modelo CSS admitido no pudo demostrar una apariencia equivalente al limpiar los ajustes locales. No se aplicó ningún cambio.
+4955	El contenido seleccionado o el estilo con nombre cambió mientras se preparaba su actualización. Genere de nuevo la vista previa de la selección actual.
+4956	Subtítulo
+4957	El documento cambió mientras se aplicaba el estilo. Sus borradores se conservan; seleccione el párrafo y vuelva a intentarlo.
+4958	La hoja de estilo generada para los estilos con nombre se modificó fuera del editor de estilos; consérvela y revísela en el código fuente antes de editar estilos: {0}
+4959	El estilo con nombre ya no existe.
+4960	El catálogo de estilos con nombre está dañado: {0}
+4961	La selección del párrafo está desactualizada; selecciónelo de nuevo.
+4962	El texto cambió antes de aplicar su formato de caracteres. Selecciónelo de nuevo.
+4963	Etiqueta de estilo de párrafo no admitida.
+4964	Valor de {0} no admitido: {1}
+4965	El borrador del origen activo no es válido; corríjalo antes de alinear desde Código.
+4966	Sincronización vinculada: seguir la navegación
+4967	Sincronización manual: mantener posiciones independientes
+4968	No hay ninguna ubicación semántica en el documento activo. Seleccione texto o desplácese hasta un párrafo.
+4969	Abra un documento en cada libro seleccionado antes de sincronizar.
+4970	Orígenes seleccionados alineados · el vínculo con el PDF usa anclas de página
+4971	Muestre y cargue al menos dos orígenes seleccionados para sincronizar.
+4972	PDF + Original + Revisión
+4973	Original + Revisión
+4974	Grupo de sincronización: Original + Revisión
+4975	Grupo de sincronización: PDF + Original
+4976	Grupo de sincronización: PDF + Original + Revisión
+4977	Grupo de sincronización: PDF + Revisión
+4978	Vinculada: seguir la navegación
+4979	Manual: alinear a petición
+4980	PDF: hay que calibrar las páginas
+4981	PDF: sin marca de página en el origen
+4982	Original: sin ancla inequívoca de texto o página
+4983	Revisión: sin ancla inequívoca de texto o página
+4984	Sincronizar ahora desde el origen activo
+4985	PDF + Original
+4986	PDF + Revisión
+4987	Preparando la sincronización de estos libros…
+4988	PDF: ninguna página del texto del escaneo coincide con este pasaje
+4989	Desplazamiento sincronizado suave
+4990	Sincronizar desplazamiento
+4991	Sincronización
+4992	No se pudo sincronizar: {0}
+4993	El panel activo está fuera del grupo de sincronización visible.
+4994	Aplicar corrección tipográfica revisada
+4995	Escritura ASCII
+4996	Con pérdida: la escritura ASCII elimina signos o letras que no se pueden restaurar a partir de ella.
+4997	Se deja como está: la palabra tiene letras sin equivalente ASCII.
+4998	Normalización canónica de Unicode
+4999	{0} · {1} a {2}
+5000	Descomponer ligadura de presentación
+5001	Unir probable corte de línea de OCR
+5002	Coloque un solo cursor en el texto del cuerpo XHTML para insertar este carácter.
+5003	Puntuación simple
+5004	Se deja como está: no se conocen las comillas del idioma de este texto. Declare el idioma o elija la puntuación simple.
+5005	Se deja como está: estas comillas no tienen pareja, o podrían tanto abrir como cerrar una cita.
+5006	Quitar guion opcional
+5007	Elija expresamente una convención de comillas para este idioma.
+5008	Seleccione texto del autor o elija el recurso HTML actual como alcance de la corrección.
+5009	Transliteración serbia
+5010	Cambio de mayúsculas y minúsculas
+5011	El texto no se puede cambiar porque el XHTML no está bien formado en la línea {0}, columna {1}. No se cambió nada.
+5012	Se deja como está: el cambio tendría que mover marcado dentro de este texto.
+5013	Compruebe esta palabra: puede que un prefijo termine dentro de su lj, nj o dž, que se leyó como una sola letra.
+5014	Se deja como está: la palabra tiene caracteres ajenos al alfabeto serbio, como una palabra extranjera, una fórmula o un nombre con cifras.
+5015	Compruebe esta palabra: puede ser un número romano, que se mantiene en letras latinas.
+5016	La vista previa supera el límite de correcciones. Seleccione un intervalo más pequeño.
+5017	Guion usado como raya
+5018	Apóstrofo recto
+5019	Comilla recta
+5020	Tres puntos
+5021	Elija un espacio de no separación o un guion opcional.
+5022	Normalizar espacios en blanco
+5023	Falta una licencia incluida.
+5024	Apariencia: {0} · procesamiento local
+5025	BookProof
+5026	Disponible en la vista Diseño o Dividida; el código fuente es continuo.
+5027	Libro
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Los libros incluidos no produjeron las diferencias editoriales esperadas.
+5032	No se pudo ir al cambio: {0}
+5033	 · código fuente comprobado seleccionado
+5034	Vista del código fuente sin procesar. Los cambios semánticos se nombran en Cambios; use Diseño o Dividida para ver las marcas de diferencia.
+5035	El flujo continuo del editor no tiene número de hoja.
+5036	No se pudo abrir el recurso: {0}
+5037	Demostración
+5038	No se pudo cargar la demostración: {0}
+5039	Demostración cargada · procesamiento local
+5040	Diseño y Dividida están disponibles para documentos HTML/XHTML. Este recurso usa Código.
+5041	En Diseño, el texto eliminado del Original aparece tachado y el texto insertado en la Revisión, subrayado. El color es un indicio adicional. Cambios también indica si el texto es Añadido, Eliminado o Modificado.
+5042	Descartar
+5043	Descartar este borrador
+5044	Muestra el papel oscuro del documento sin cambiar los colores del libro ni el escaneo del PDF.
+5045	{0} · {1}
+5046	Documentos
+5047	Este panel editado muestra su borrador o la última vista previa válida, sin marcas de diferencia aplicadas. Comparación y Cambios usan el código fuente aplicado.
+5048	Editable · borrador compartido
+5049	Fuentes
+5050	Ayuda
+5051	CÓDIGO FUENTE HTML
+5052	Imágenes
+5053	Inspector
+5054	Inspector oculto · Paneles o Buscar comandos puede mostrarlo de nuevo
+5055	Idioma de la interfaz: {0} · se aplica cuando BookProof se inicie de nuevo · el idioma del libro no cambia
+5056	Configuración de Studio no válida. Las dimensiones de la ventana, los retardos de las operaciones y los límites de representación y caché del PDF deben ser valores positivos válidos; los retardos de agrupación pueden ser cero.
+5057	Idioma…
+5058	Licencias y avisos de terceros
+5059	Papel claro del documento
+5060	Vista previa vinculada · editable
+5061	Falta un recurso incluido: {0}
+5062	No se pudo verificar el componente nativo de PDF, imágenes y fuentes.
+5063	No se pudo verificar la representación nativa de SVG.
+5064	No se pudo verificar la composición nativa del texto.
+5065	Sin PDF
+5066	Editor de EPUB
+5067	Abrir hoja de estilo
+5068	{0}: abierto
+5069	PDF original
+5070	PDF
+5071	Alineación del PDF
+5072	Zoom del PDF
+5073	package.opf
+5074	PDF · {0} · Solo lectura · página {1} de {2} del PDF · {3}
+5075	Tres bandas con PDF
+5076	BookProof · Vista previa de diseño
+5077	Instantánea del proyecto guardada; los cambios más recientes siguen sin guardar
+5078	Original de solo lectura
+5079	No se pudo escribir la versión de recuperación: {0}
+5080	No se pudo restaurar la versión de recuperación: {0}
+5081	Hoja del editor {0}/{1}
+5082	Hoja representada en el editor: {0} de {1}; esta paginación es solo de la vista.
+5083	Reemplazar sin guardar
+5084	Reemplazar PDF de origen
+5085	Ajusta el tamaño de los orígenes visibles sin reemplazar sus editores.
+5086	 · recurso abierto; no se indicó un intervalo exacto
+5087	EPUB REVISADO
+5088	Guardar como
+5089	Guardar proyecto y cerrar
+5090	¿Guardar el proyecto actual antes de continuar? Guardar incluye todos los borradores de código fuente. Descartar elimina todos los borradores sin aplicar, tanto de archivos abiertos como inactivos. Cancelar mantiene la sesión actual.
+5091	¿Guardar el proyecto actual antes de reemplazar el PDF? Reemplazar sin guardar conserva todos los borradores del libro, pero restablece la calibración y la verificación del PDF para el nuevo escaneo.
+5092	Divide el libro en sus páginas impresas según sus propias marcas de página; un libro sin marcas queda en una sola hoja
+5093	Muestra la regla opcional
+5094	 · plegado y correspondencias no disponibles
+5095	Columnas de orígenes igualadas
+5096	 · límite de regiones: {0}
+5097	Plegado del código fuente actualizado · texto del libro e historial del borrador sin cambios{0}
+5098	{0} · {1} · Código fuente {2}:{3}
+5099	\nSe indexan como máximo {0} regiones de plegado y pares de etiquetas o llaves.
+5100	 · límite de regiones de plegado y resaltado alcanzado

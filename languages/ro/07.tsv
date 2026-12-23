@@ -1,0 +1,300 @@
+1801	Nicio comandă găsită
+1802	Căutați o comandă, un panou sau un stil…
+1803	Categorii de căutare
+1804	Căutare comenzi
+1805	Căutare peste tot
+1806	Enter deschide rezultatul selectat · banda de categorii restrânge rezultatele · Esc închide
+1807	Niciun rezultat găsit
+1808	Căutați text, comenzi, titluri, fișiere și modificări…
+1809	Rezultatele căutării
+1810	Se caută…
+1811	Mai mulți marcatori din fișierul EPUB original corespund acestei pagini fizice; nu se indică o poziție unică în sursă.
+1812	Sursa {0}: {1}. {2}
+1813	Ref. {0}
+1814	Referințe canonice în acest loc (independente de paginile sursei și de cele imprimate): {0}
+1815	{0} · p. EPUB se determină
+1816	Poziție EPUB indisponibilă · Cod nevalid
+1817	Poziție EPUB necunoscută
+1818	Poziția descrie ultima previzualizare validă din Proiectare; ciorna din Cod nu este validă.
+1819	Pagina PDF fizică selectată: {0} din {1}; în modul manual poate rămâne independentă.
+1820	Niciun marcator din fișierul EPUB original nu corespunde acestei pagini fizice.
+1821	Niciun marcator EPUB de pagină tipărită în acest loc.
+1822	Nicio poziție în carte.
+1823	Deschideți un PDF de referință.
+1824	Eticheta tipărită din fișierul EPUB original: {0}; sursă: {1}; marcator: {2}
+1825	Sursa originalului: {0}; paragraf/bloc acceptat: {1}.
+1826	¶{0}
+1827	Paragraf necunoscut
+1828	P. EPUB ambiguă
+1829	PDF neîncărcat
+1830	P. EPUB neasociată
+1831	Pagina PDF {0}/{1}
+1832	Index PDF fizic: {0} din {1}. {2}
+1833	Determinarea poziției nu a reușit: {0}
+1834	Poziție indisponibilă
+1835	necunoscută
+1836	Etichetă EPUB tipărită: {0}; marcator: {1}.
+1837	Citire {0}
+1838	Selectați text sau mergeți la un paragraf acceptat.
+1839	Ciorna sursei nu este validă. Pozițiile paginilor tipărite nu se deduc din ultima previzualizare validă.
+1840	Nu există nicio trimitere la notă mai departe în această carte.
+1841	Nu există nicio trimitere la notă mai devreme în această carte.
+1842	Trimiterea la notă {0} din {1}
+1843	nota ei nu se află în carte
+1844	Nota următoare
+1845	Nota anterioară
+1846	Afișare note
+1847	Cuprinsul cărții
+1848	Corectați ciorna nevalidă a sursei sau renunțați la ea înainte de a merge la un titlu. Structura descrie ultima previzualizare validă.
+1849	Acest titlu s-a schimbat sau este ambiguu în ciorna curentă. Structura cărții a fost reîmprospătată; selectați din nou titlul curent.
+1850	Modificarea nu mai apare în Modificări; căutați din nou.
+1851	Acest rezultat nu mai este disponibil; căutați din nou.
+1852	Căutarea nu a reușit: {0}
+1853	Documentul curent · selectați mai întâi o sursă din original sau din revizie. În PDF nu se poate căuta text.
+1854	Această ediție a programului nu include funcția Găsire.
+1855	EPUB revizie · {0}
+1856	{0}: {1}
+1857	Ciornă nevalidă a sursei; căutarea în textul redat nu este disponibilă.
+1858	Căutarea în textul redat necesită conținut HTML/XHTML.
+1859	EPUB revizie · deschideți mai întâi o revizie.
+1860	Nu există nicio înlocuire de anulat în această vizualizare.
+1861	{0} · {1} · linia {2}
+1862	cărțile încărcate
+1863	Profilul de validare activ nu permite această structură de notă de subsol.
+1864	Profilul de validare activ nu permite elementele necesare unei intrări de index.
+1865	Pentru a insera o notă de subsol, plasați un singur cursor în textul unui paragraf, în afara unui link existent.
+1866	Revizia sau ciornele ei s-au schimbat în timp ce se pregătea nota de subsol. Reîncercați cu sursa curentă.
+1867	Nicio trimitere nu duce la această notă. Adăugați mai întâi în Cod o trimitere validă la notă.
+1868	Selectați o trimitere validă la notă, textul unei note de subsol sau linkul ei de întoarcere.
+1869	Linkul unei note de subsol trebuie să ducă la un ID unic dintr-o resursă XHTML locală.
+1870	Introduceți eticheta trimiterii, textul notei de subsol și eticheta linkului de întoarcere.
+1871	Revizia nu are trimiteri numerotate la note care să poată fi renumerotate.
+1872	Selectați termenul de adăugat în index.
+1873	Cartea nu are niciun termen de index marcat.
+1874	Niciun PDF nu este asociat cu motorul de redare.
+1875	Imaginea de afișare a PDF-ului nu poate fi alocată.
+1876	Imaginea paginii PDF nu poate fi decodată.
+1877	Alegeți un marcator EPUB de pagină tipărită fără a deplasa vreun document. „Setare / actualizare” îl ancorează la pagina PDF fizică curentă.
+1878	Ancore existente de calibrare PDF
+1879	Decalaj de rezervă
+1880	Includere PDF în grupul de sincronizare
+1881	Niciun PDF încărcat.
+1882	Nicio pagină-sursă selectată
+1883	Previzualizare opțională, doar în citire, a paginii PDF fizice curente. Extindeți-o pentru o referință compactă sau folosiți comparația în trei pentru coloana întreagă a sursei.
+1884	Marcator din EPUB-ul original pentru calibrarea PDF
+1885	Sursă PDF
+1886	Previzualizare sursă PDF
+1887	Pagină PDF fizică
+1888	Selectați o ancoră existentă pentru a o ajusta sau elimina. Selectarea păstrează toate pozițiile din documente.
+1889	Introduceți procente din pagina scanată, măsurate din colțul din stânga sus. Aceasta este o referință manuală, nu OCR și nici o dovadă că textele sunt identice.
+1890	Regiune de referință PDF
+1891	Dreptunghi de referință · pagina PDF {0}
+1892	Înălțime
+1893	{0} (%)
+1894	{0}, în procente din imaginea PDF
+1895	Lățime
+1896	X
+1897	Y
+1898	Setare dreptunghi de referință
+1899	Folosiți un dreptunghi care nu este gol și se află în întregime în pagină.
+1900	Golire dreptunghi de referință
+1901	Vizualizare PDF continuă
+1902	Încadrare pagină PDF
+1903	Pagina PDF următoare
+1904	Niciun PDF încărcat
+1905	Deschideți PDF-ul original scanat pentru a compara toate cele trei surse.
+1906	Pagină PDF
+1907	Paginile PDF sunt afișate într-o singură coloană continuă.
+1908	Culori de noapte (doar la afișare)
+1909	/ {0}
+1910	Pagina PDF {0} nu a putut fi redată. Pentru a reîncerca, folosiți „Redare din nou a acestei pagini PDF”.\n{1}
+1911	PDF-ul este afișat pagină cu pagină.
+1912	Pagina PDF anterioară
+1913	Se redă pagina PDF {0}…
+1914	Reîncercare pagină
+1915	Setare dreptunghi de referință…
+1916	Mărire PDF
+1917	Micșorare PDF
+1918	Golire verificare PDF
+1919	Elimină verificarea manuală cu pagina PDF {0}.
+1920	Înregistrează explicit comparația făcută manual între această modificare aplicată și pagina scanată vizibilă. Revizia nu este acceptată prin aceasta.
+1921	Încadrare pagină
+1922	S-a setat manual dreptunghiul de referință PDF · nu s-a înregistrat nicio verificare
+1923	S-a înregistrat verificarea manuală cu PDF-ul pentru modificarea {0} · pagina PDF fizică {1}
+1924	Nicio regiune de referință bazată pe coordonate.
+1925	Deschideți mai întâi un PDF.
+1926	Culori de noapte PDF · doar la afișare · PDF-ul original este neschimbat
+1927	S-au restaurat culorile originale ale PDF-ului · PDF-ul original este neschimbat
+1928	S-a golit verificarea PDF
+1929	 {0}.
+1930	Niciun PDF încărcat. Deschideți scanarea sursei ca referință doar în citire.
+1931	Previzualizare PDF doar în citire · pagina fizică {0} din {1}. {2}.
+1932	Niciun dreptunghi de referință.
+1933	Dreptunghi de referință manual; nu s-a înregistrat nicio verificare.
+1934	{0} · pagina PDF {1} din {2} · {3}
+1935	Nicio previzualizare PDF disponibilă.
+1936	Culori de noapte (doar la afișare; dezactivați-le pentru a examina culorile originale ale scanării)
+1937	Culorile originale ale scanării
+1938	 Dreptunghiul punctat arată unde a fost citită eticheta de referință afișată.
+1939	Dreptunghi de referință manual. Nu marchează nicio modificare ca verificată.
+1940	Stratul de text al PDF-ului nu a putut fi citit; scanarea se sincronizează numai după marcatorii de pagină calibrați.
+1941	Pagina PDF {0}, doar în citire.
+1942	PDF-ul s-a schimbat sau dreptunghiul nu este valid. Selectați din nou regiunea de referință.
+1943	Verificare modificare selectată cu PDF-ul
+1944	Ancore explicite: {0}. Selectați un rând pentru a-l ajusta sau elimina.
+1945	Decalaj de rezervă pentru etichetele EPUB numerice
+1946	Marcator original lipsă sau ambiguu · {0}
+1947	Nicio ancoră explicită. Etichetele numerice folosesc decalajul de rezervă.
+1948	Niciun marcator de pagină-sursă la această poziție/modificare. Alegeți un marcator din EPUB-ul original.
+1949	Redarea PDF-ului nu a reușit: {0}
+1950	Din poziția curentă în original / modificarea selectată
+1951	p. EPUB {0} → PDF {1} · {2}{3}
+1952	 · marcator ambiguu
+1953	 · marcator lipsă
+1954	 · în afara PDF-ului
+1955	Elimină această calibrare explicită; se poate aplica asocierea de rezervă.
+1956	Elimină toate calibrările explicite; păstrează decalajul numeric de rezervă.
+1957	Leagă marcatorul EPUB selectat de pagina PDF fizică curentă.
+1958	Pe baza p. EPUB {0} · {1} → PDF {2}.
+1959	Ancoră calibrată direct.
+1960	→ calibrare necesară
+1961	Diferența numerică a etichetei față de ancora calibrată.
+1962	Etichetă EPUB numerică + decalaj de rezervă {0:+0;-0;0}.
+1963	Continuare în ordinea marcatorilor de la ancora calibrată; etichetele tipărite nu sunt numerice.
+1964	 · în afara PDF-ului încărcat
+1965	→ Pagina PDF fizică {0}
+1966	Nicio asociere efectivă fără ambiguitate.
+1967	p. EPUB {0} · {1}
+1968	Marcator lipsă · {0}
+1969	Pagină PDF fizică pentru calibrare
+1970	PDF-ul depășește limita de {0} MiB.
+1971	PDF-ul nu are pagini care pot fi citite.
+1972	Deschidere PDF
+1973	PDF înlocuit · calibrarea a fost resetată pentru noua scanare
+1974	PDF-ul scanat a fost eliminat din proiect; salvați pentru a păstra modificarea.
+1975	Eliminare ancoră
+1976	Scanarea, calibrarea paginilor, dreptunghiurile și verificările ei sunt scoase din proiect, iar comparația revine la două cărți. Ambele cărți și fișierul PDF de pe disc rămân neschimbate.
+1977	Resetare ancore
+1978	Setare / actualizare ancoră
+1979	Verificare modificare selectată
+1980	Așteptați încheierea scrierii fișierului înainte de a înlocui PDF-ul sursă.
+1981	Aplicați ciornele reviziei sau renunțați la ele înainte de a înregistra verificarea PDF.
+1982	Calibrare ancoră de pagină PDF
+1983	Golire dreptunghi de referință PDF
+1984	Încadrare pe lățimea PDF
+1985	Nicio ancoră explicită de resetat.
+1986	Deschideți mai întâi un PDF original.
+1987	Eliminare ancoră de pagină PDF
+1988	Redare din nou a acestei pagini PDF
+1989	Resetare ancore de pagină PDF
+1990	Selectați mai întâi o modificare aplicată.
+1991	Selectați mai întâi un marcator de pagină din original sau o modificare cu pagina-sursă cunoscută.
+1992	Selectați mai întâi un marcator de pagină din original care nu este ambiguu.
+1993	Setare dreptunghi de referință PDF
+1994	Afișați mai întâi PDF-ul original în comparația în trei.
+1995	Afișați pagina PDF fizică determinată pentru modificarea selectată sau calibrați mai întâi ancora ei de pagină.
+1996	Pentru a seta sau a goli un dreptunghi de referință, comutați PDF-ul la vizualizarea pagină cu pagină.
+1997	Acest marcator nu are nicio ancoră explicită.
+1998	Comutare verificare manuală cu PDF-ul a modificării selectate
+1999	Comutare culori de noapte PDF (doar la afișare)
+2000	Așteptați ca pagina PDF selectată să fie redată cu succes.
+2001	Eliminare PDF scanat
+2002	Mutarea din etapa „{0}” este refuzată în {1}; verificați-i selectorii și poziția.
+2003	Un plan de automatizare are o limită de etape: {0}.
+2004	Etapa „{0}” este limitată la „{1}”, care nu este un document de conținut al cărții.
+2005	Alegeți un fișier .bpautomation pentru planul de automatizare.
+2006	Alegeți un fișier .bprules pentru reguli.
+2007	Modificarea de stil {0} se bazează pe modificarea {1}, care nu este acceptată.
+2008	Regula „{0}” nu are nicio operație de stil.
+2009	Regula „{0}” nu are selector.
+2010	Regula „{0}” are pentru „{1}” o operație care nu poate fi rulată: un nume de proprietate nu este valid sau o valoare este goală, are delimitatori nepereche, este la distanță ori este executabilă.
+2011	Regula „{0}” are un selector care nu poate fi citit: {1}
+2012	Regula „{0}” selectează un pseudoelement, care nu are un atribut style de modificat.
+2013	Documentul nu este XHTML bine format, așa că nicio euristică nu l-a citit și rămâne așa cum este scris.
+2014	Marcatorul {0} este scurt și poate fi și text obișnuit.
+2015	Asteriscurile marchează și note sau ornamente.
+2016	Marcatorul se află între două paragrafe de text.
+2017	Paragrafe goale separă {0:P0} dintre paragrafele învecinate ale acestui document.
+2018	După bloc urmează text de bază.
+2019	Blocul este scris cu majuscule.
+2020	{0} este un prefix care își păstrează de obicei cratima.
+2021	Paragraful gol începe sau încheie secțiunea.
+2022	Niciun titlu de acest fel nu este marcat încă, așa că nivelul este {0}.
+2023	Blocul următor începe cu o cifră ({0}), care poate începe și o listă sau o propoziție nouă.
+2024	Paragraful nu afișează text sau alt conținut.
+2025	Blocul denumește un titlu: {0}.
+2026	Titlurile de acest fel folosesc deja nivelul {0} în carte.
+2027	Blocul conține doar un număr de capitol ({0}).
+2028	Forma cu cratimă {0} apare și în altă parte a cărții (apariții: {1}).
+2029	Forma cu cratimă {0} nu apare în altă parte a cărții.
+2030	Paragraful conține sfârșituri de rând și poate fi alcătuit din versuri aliniate cu spații.
+2031	Blocul este separat de textul dinaintea lui.
+2032	Cuvintele {0} se află între doi marcatori de cursive din text simplu.
+2033	Cuvântul unit {0} apare și în altă parte a cărții (apariții: {1}).
+2034	Cuvântul unit {0} nu apare în altă parte a cărții.
+2035	Rândul se termină cu cratima din {0}.
+2036	Primul bloc atinge {0:P0} din lungimea mediană a blocurilor; factorul de unire este {1:P0}.
+2037	Blocul următor continuă propoziția ({0}).
+2038	Un număr arab izolat poate fi și un număr de pagină lăsat de OCR în text.
+2039	Marcatorul nu se află între două paragrafe de text.
+2040	Blocul urmează după un text a cărui propoziție nu este încheiată.
+2041	Primul bloc se termină fără a-și încheia propoziția ({0}).
+2042	Paragraful gol se află lângă un alt paragraf gol.
+2043	Paragrafe indentate astfel în document cu {0}: {1}.
+2044	Expresii marcate astfel în carte cu {0}: {1}.
+2045	Paragraful conține doar separatorul de scene {0}.
+2046	Primul bloc atinge doar {0:P0} din lungimea mediană a blocurilor, sub factorul de unire de {1:P0}.
+2047	Doar acest paragraf este indentat cu {0}, ceea ce poate fi o aliniere intenționată.
+2048	Doar această expresie este marcată cu {0}, care poate fi un caracter propriu-zis.
+2049	Titlul căruia îi este subordonat se află în alt document, care poate avea numerotare proprie.
+2050	Titlul de nivel {0} este subordonat unui titlu de nivel {1} și sare un nivel.
+2051	Un singur paragraf gol în interiorul textului poate marca o schimbare de scenă.
+2052	Paragraful gol are formatare proprie ({0}) și poate fi un spațiu intenționat.
+2053	Spații la începutul paragrafului: {0}; lățimea lor este {1}.
+2054	Sunt prea puține blocuri pentru a compara lungimile rândurilor.
+2055	Primul bloc se termină cu două puncte, care pot introduce și un bloc nou.
+2056	Scriere cu cursive pentru {0}, fără marcatori
+2057	Unire paragrafe separate de OCR: {0}
+2058	Unire cuvânt despărțit {0}
+2059	Păstrare cratimă în {0} și unire
+2060	Marcare {0} ca titlu de nivel {1}
+2061	Propunerile euristice acceptate se suprapun. Rulați din nou euristicile.
+2062	Eliminare paragraf gol
+2063	Transformare {0} în titlu de nivel {1}
+2064	Înlocuire indent tastat cu indentul CSS {0}
+2065	Înlocuire separator de scene {0}
+2066	Înlocuirea unui separator de scene nu poate conține caractere de control și are o limită de caractere: {0}.
+2067	Mutarea nu poate fi scrisă: un document o refuză sau nu s-ar muta nimic.
+2068	Modificarea {0} ar elimina „{1}”, destinația unui link din {2}. Schimbați mai întâi linkul sau lăsați deoparte această modificare.
+2069	Modificarea {0} schimbă un element pe care îl schimbă mai întâi modificarea {1}; acceptați și modificarea {1}.
+2070	Regula „{0}” nu are nicio operație pe care să o poată rula. Scrieți un nume de element sau „rename to NAME”, „wrap in NAME”, „unwrap”, „remove”, „set NAME=VALUE” ori „unset NAME”; scripturile, handlerele de evenimente, conținutul încorporat și referințele la distanță sunt refuzate.
+2071	Cu modificările acceptate, {0} nu ar mai fi bine format: {1}
+2072	Resursa de navigare {0} nu poate fi citită. Reparați-o înainte de a aplica reguli HTML.
+2073	Transformările de elemente nu pot modifica documentul de navigare {0}.
+2074	{0} nu a putut fi pregătit: {1}
+2075	Fișierul planului de automatizare nu poate fi citit.
+2076	Planul de automatizare trebuie salvat în alt fișier decât o carte sau o sursă deschisă.
+2077	Fișierul nu este un fișier BookProof cu reguli de transformare.
+2078	Fișierul cu reguli de transformare depășește limita de caractere: {0}.
+2079	Regulile trebuie salvate în alt fișier decât o carte sau o sursă deschisă.
+2080	Modificarea {0} citește text scris de modificarea {1}. Acceptați și modificarea {1} sau lăsați deoparte modificarea {0}.
+2081	Fiecare document are nevoie de o cale proprie.
+2082	Fiecare regulă de transformare are nevoie de un ID propriu din litere, cifre, cratime sau caractere de subliniere; limita de caractere: {0}.
+2083	Nicio regulă nu are ID-ul {0}
+2084	Expresia regulată a regulii „{0}” nu este validă în apropierea caracterului {1}.
+2085	Regula „{0}” se aplică numai resurselor enumerate, dar nu enumeră niciuna.
+2086	O regulă de transformare are nevoie de un nume; limita de caractere: {0}.
+2087	Regula „{0}” nu are text de găsit.
+2088	Înlocuirea din regula „{0}” conține un caracter nepermis în textul XHTML.
+2089	Regula „{0}” enumeră {1}, care nu este unul dintre documentele de conținut XHTML pe care le poate modifica.
+2090	Regula „{0}” trebuie fie să se aplice tuturor documentelor de conținut, fie să enumere căi de resurse distincte.
+2091	Regula „{0}” ar diviza un caracter Unicode în {1}. Schimbați modelul astfel încât să corespundă unor caractere întregi.
+2092	Modelul sau înlocuirea din regula „{0}” depășește limita de caractere pentru fiecare: {1}.
+2093	Regula „{0}” a durat prea mult pentru {1} și a fost oprită. Simplificați-i expresia regulată.
+2094	Regula „{0}” depășește limita de potriviri: {1}. Restrângeți-i modelul sau domeniul.
+2095	Înlocuirea din regula „{0}” folosește „{1}”, pe care nu îl poate completa. Folosiți $1 sau ${{name}} pentru un grup din model, $0 pentru întreaga potrivire și $$ pentru semnul dolar.
+2096	Fișierul planului de automatizare are versiunea {0}, pe care această aplicație nu o citește.
+2097	Această versiune BookProof nu acceptă reguli de transformare de tipul „{0}”.
+2098	Fișierele cu reguli de transformare de versiunea {0} nu sunt acceptate.
+2099	„{0}” nu este XHTML bine format și nu a fost căutat. Linia {1}, coloana {2}: {3}
+2100	Expresia XPath „{0}” s-a oprit în „{1}”: a rulat mai mult de {2} ms într-un singur document. Restrângeți-o înainte de a fi folosită la ieșire.

@@ -1,0 +1,300 @@
+1501	Prevido di korektigi
+1502	Propozita korektigi: {0}
+1503	La prevido di korektigi ne koincidas kun la nuna fonto-klado.
+1504	Ne esas posibla previdar la korektigi: {0}
+1505	Previdez la nuna ajusti ante aplikar.
+1506	Domeno di korektigi
+1507	Listo-punto
+1508	Unicode-kodopunto
+1509	Signo di autoroyuro
+1510	Tripunto
+1511	Greka mayuskula omega
+1512	Paragrafo-signo
+1513	Flecho addextre
+1514	Serchar simboli
+1515	Seciono-signo
+1516	Signo di komercala marko
+1517	{0} ({1})
+1518	Nula XHTML, interna SVG od inkluzita stilfolio dil libro referas ca uzero-stili. Nur la markizita stili forigesas, en un pazo, quan Desfacar nuligas.
+1519	Forigita neuzata stili: {0}. Desfacar restauras oli.
+1520	Referi en {0} ne povis lektesar e posible ankore uzas ca stili. Oli retenesas, ecepte se vu markizas oli.
+1521	Aktualigez omna paragrafo qua uzas ca stilo. La exportaco uzas riuzebla CSS-klaso.
+1522	Aktualigar nomizita stilo
+1523	Aktualigar {0} segun la selekto
+1524	Aplikar al libro
+1525	Disponebla libro-temi
+1526	Acento
+1527	Rubriki
+1528	Enskribez sis-cifra hexadecimala koloro por singla rolo.
+1529	Ligili
+1530	Pagino-fundo
+1531	Chefa texto
+1532	Libro-kolori {0} aplikita; desegni aplikita pose retenas oli.
+1533	La desegno {0} exportacesis a {1}.
+1534	“{0}” ja uzesas, do la desegno importacesas kom “{1}”.
+1535	La arkivo kontenas nula paletro.
+1536	Paletro: {0}
+1537	La desegno “{0}” konservesos kom nova defino; stili en ol: {1}. La aplikita stili dil libro ne chanjas.
+1538	La desegno {0} importacesis.
+1539	La desegno rinomizesis a {0}.
+1540	Paletro-nomo
+1541	Prevido di libro-kolori
+1542	La libro-temo aplikesis al nomizita stili dil EPUB. Lokala formatizo ed importacita CSS dil autoro retenesis. Desfacar esas disponebla.
+1543	La konservita libro-temo forigesis. La nuna texto-formatizo ne chanjesis; Desfacar esas disponebla.
+1544	Nomo por konservita stilaro
+1545	Stilo-defini en ca stilaro: {0}. Aplikar aktualigas ca komuna defini en la tota libro; lokala chanji ed importacita CSS restas.
+1546	La nuna stilaro di nomizita stili konservesis en ca EPUB. Desfacar esas disponebla.
+1547	Ca temi chanjas la defini di nomizita stili dil EPUB nur kande vu aplikas un. Konservar kaptas la nuna propra stili; efacar konservita stilaro lasas la aplikita CSS netushita. La aspekto dil programo e la lekto-preferaji esas aparta.
+1548	La propra paletro dil libro forigesis; la kolori sequas la aplikita desegno.
+1549	Personala paletro
+1550	Efacar konservita temo
+1551	Tiparo di chefa texto
+1552	Chefa texto: {0}
+1553	Pagino-aranjo
+1554	Papero-koloro
+1555	Parti dil desegno
+1556	Elektez parto dil libro e fixigez lua propra valori. Vakua feldo lasas la proprajo al libro; konservar retenas la desegno sen aplikar ol.
+1557	Indento di unesma lineo
+1558	Exempla paragrafo
+1559	Chapitro I
+1560	1. Pednoto
+1561	Citajo
+1562	Genitita CSS
+1563	Importacar desegno
+1564	Heredar
+1565	Kopio di {0}
+1566	Konservita libro-temo
+1567	Nova stilo
+1568	La originala stilizo dil libro restauresis; texto-redakti facita depos lore retenesas.
+1569	Previdar libro-desegno
+1570	Konservar ed aplikar
+1571	Konservar nuna stili kom nova temo
+1572	Texto-koloro
+1573	Dikeso
+1574	Akademiala
+1575	Paletro kun ca nomo ja existas.
+1576	Konservita libro-temo ja havas ca nomo. Elektez altra nomo od explicite efacez la antea konservita stilaro.
+1577	Inkluzita desegno ja uzas ca nomo.
+1578	Inkluzita libro-temi ne povas efacesar o remplasesar. Vice to konservez la nuna stili kom nova temo.
+1579	Elektez destineyo .bpdesign por la libro-desegno.
+1580	Klasika
+1581	La registrajo dil originala desegno {0} esas domajita.
+1582	La paletro-katalogo {0} esas domajita.
+1583	La katalogo di konservita libro-temi esas domajita: {0}.
+1584	Libro-temo bezonas valida identeso, adminime un stilo e nomo kun maxime {0} signi.
+1585	La libro-temo kontenas nevalida o repetita defini di nomizita stili.
+1586	Literaturala
+1587	Minimala
+1588	Moderna
+1589	{0} ({1})
+1590	Teknikala
+1591	La libro chanjesis ante ke lua kolori aplikesis; rielektez la kolori.
+1592	La arkivo dil libro-desegno ne povas lektesar.
+1593	La arkivo dil libro-desegno devas uzar voyo diferanta de la originalo, la revizuro, la PDF o la projeto-arkivo.
+1594	La paletro dil desegno bezonas nomo e kin hexadecimala kolori.
+1595	Nula desegno aplikesis depos ke la libro apertesis en BookProof, do ne esas originala desegno por restaurar.
+1596	La libro ja uzas la kolori di sua desegno.
+1597	Libro-desegno-arkivi di versiono {0} ne esas suportata.
+1598	Elektez remplasanta stilo kun altra klaso.
+1599	Elektez destineyo .bpstyles por la stilo-biblioteko.
+1600	Elektez adminime un stilo unionenda, altra kam la restanta stilo.
+1601	{0} ({1})
+1602	Nula elemento en la elektita domeno povas recevar la remplasanta stilo.
+1603	Elektez adminime un stilo por importacar.
+1604	{0} ne povas importacesar tale; adjuntez kopio od omisez ol.
+1605	Aplikez od abandonez la kladi di {0} ante remplasar la stilo ibe.
+1606	La stilo-biblioteko ne povas lektesar: ol bezonas unike identigita defini kun suportata CSS.
+1607	La stilo-biblioteko devas uzar voyo diferanta de la originalo, la revizuro, la PDF o la projeto-arkivo.
+1608	Ca BookProof lektas stilo-biblioteko di versiono 1, ne di versiono {0}.
+1609	La selekto havas nula genitita lokala stilo-chanji por transferar. Unesme aplikez lokala formatizo.
+1610	La nomizita stilo ne povas determinar {0} en {1}, pro ke plu forta regulo dil autoro aplikesas. Nula chanji fixigesis.
+1611	Elektez nur proprajo propozita en la prevido di lokala formatizo.
+1612	Selektez paragrafi qui omna uzas la skopo-stilo ante aktualigar ol.
+1613	{0} esas klaso dil propra stilfolii dil libro; vice to rinomizez la klaso en la fonto.
+1614	Nur neuzata stili kreita en BookProof povas efacesar. Duopligez importacita stilo por administrar aparta kopio.
+1615	Ca stilo ankore uzesas en la libro. Aplikez altra stilo a ta paragrafi ante efacar ol.
+1616	La stilo-uzado ne povas verifikesar tam longe kam skripti o nelektebla XML posible referas ol.
+1617	{0}: {1}
+1618	{0} heredita de {1}
+1619	indikita: {0}
+1620	Paragrafo-formatizo
+1621	Importacar libro-desegno
+1622	Stili
+1623	Krear stilo
+1624	Tipo-grandeso
+1625	Tiparo-stilo
+1626	Redaktar temo
+1627	Nova temo
+1628	Stilfolio
+1629	Speciala signi…
+1630	Efacar formatizo
+1631	Kolori
+1632	Personaligar kolori
+1633	Uzar desegno-kolori
+1634	Konfundebla signi
+1635	Cirilika → Latina
+1636	Forigar vorto-dividi
+1637	Latina → Cirilika
+1638	Ligaturi
+1639	Citosigni
+1640	Transliterar
+1641	Unicode-normaligo
+1642	Netigo di blankaji
+1643	aplikita: {0} {{ {1} }} · {2}:{3}
+1644	dominacita: {0} {{ {1} }} · {2}:{3}
+1645	{0}, kalkulita {1}, indikita {2} {3}
+1646	Apertar la regulo: {0}
+1647	Modifikar stilo…
+1648	Aplikar kolori
+1649	Aplikar libro-kolori
+1650	Diminutar tipo-grandeso
+1651	Augmentar tipo-grandeso
+1652	Mikra mayuskuli
+1653	Transformar aprobita repetita paragrafo-modelo a stilo
+1654	Koincidanta paragrafi: {0}
+1655	Optimigita stilo
+1656	Nula repetita paragrafo-modelo povas sekure divenar stilo en ca domeno.
+1657	Elektez valida domeno e modo di optimigo.
+1658	Selektez propozita modelo ed aprobez nomo por lua nova stilo.
+1659	Selektez texto en un elemento, o pozez la kursoro en chefa texto, por adjuntar citosigni.
+1660	Rubriko {0}
+1661	Personala
+1662	Personaligar libro-kolori
+1663	Exportacar libro-desegno
+1664	Rinomizar libro-desegno
+1665	Restaurar originala libro-desegno
+1666	Pagino-rupto
+1667	La kontilo di ca listo ecedas la suportata intervalo di integra nombri. Examenez lua numerizo en Kodo.
+1668	Modulo-ID bezonesas.
+1669	La modulo “{0}” esas registragita dufoye.
+1670	Ciklo di modulo-dependi: {0}.
+1671	La modulo “{0}” havas vakua o repetita dependo-ID.
+1672	La modulo “{0}” havas vakua o repetita kapableso-ID.
+1673	La modulo “{0}” bezonas la neaktiva modulo “{1}”.
+1674	Registragez singla partoprenanto por “{0}” kun aparta domeno por singla dokumento-vidajo.
+1675	La modulo “{0}” bezonas la mankanta modulo “{1}”.
+1676	Komandi sen traktilo: {0}
+1677	Duopla komando: {0}
+1678	Vartanta komando-pozi esas ja realigita o ne plus pozita: {0}
+1679	Kontenajo-komando devas havar identigilo.
+1680	La kontenajo-komando “{0}” devas havar defino en la komando-katalogo.
+1681	La kontenajo-komando “{0}” devas deklarar suportata fonto-kapableso.
+1682	Che la kontenajo-komando “{0}” mankas traktilo por bezonata fonto-kapableso.
+1683	La komando-prefixi “{0}” e “{1}” intersekas.
+1684	Komando devas havar identigilo.
+1685	Komando-defini repetas ID o klavo-kombino: {0}
+1686	Modulo pozas la komando “{0}” sur “{1}”, ma la komando o la surfaco esas nekonocata.
+1687	Moduli pozas la komando “{0}” plu kam unfoye sur “{1}”.
+1688	Elektez dokumento-kapableso por la komando.
+1689	Plu kam un traktilo pretendas la dokumento-kapableso “{0}” por ca komando.
+1690	Irga texto
+1691	Libro-strukturo
+1692	.NET-regex
+1693	Trovar
+1694	Trovar…
+1695	Nuna dokumento
+1696	 · bloko {0}, texto {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Sercho-opcioni
+1699	Segunlitera serchado retenas exakta Unicode-signi. Tota vorto konsideras Unicode-literi, markizi, nombri e sublineo kom vorto-signi. Regex uzas kulturo-nedependanta .NET UTF-16-serchado kun plurlinea ankri, sen automatala unlinea punto, e kun tempo-limito di {0} ms. Nula acenti forigesas e nula normaligo facesas. Chanji uzas sua propra extraktajo-filtrilo, qua ne distingas mayuskuli.
+1700	kruda fonto inkluzite kladi · apertas Kodo
+1701	Kruda fonto
+1702	montrita texto por kontrolo ek valida fonti/kladi · apertas la aktiva redaktilo (la intervalo en Kodo povas inkluzar markizuro)
+1703	Montrita texto
+1704	Sercho-rezulti
+1705	{0} · {1}{2} rezulti · {3}
+1706	EPUB-revizuro
+1707	{0} · {1} · {2} · Unicode, sen normaligo
+1708	 · {0}
+1709	 · omisita rezursi: {0}
+1710	 · koincidi qui transiras limiti di arkivi o genitita limiti, o ne havas fidinda fonto-intervali: {0}
+1711	 · nelektebla rezursi: {0}
+1712	Ignorar mayuskuli
+1713	Segunlitera
+1714	Distingar mayuskuli
+1715	Sequanta rezulto
+1716	Previdar remplaso
+1717	Previdar omna remplasi
+1718	Antea rezulto
+1719	Kruda fonto serchas en balizi, atributi ed exakta fonto-signi. Montrita texto serchas en la videbla texto por kontrolo, sen celita texto, balizi, skripti ed etiketi di pagini e referi; irar al fonto povas inkluzar intervenanta markizuro.
+1720	Reguloza expresuro (.NET)
+1721	Remplasar…
+1722	La remplaso esas segunlitera texto. Substituci di kapto o kuntexto di reguloza expresuro ne esas suportata. Remplaso en montrita texto retenas la interna strukturo e protektas la insertita texto; kruda fonto devas restar valida XHTML.
+1723	Remplaso-utensili
+1724	Fonto dil revizuro
+1725	Agi
+1726	Omna
+1727	Arkivi
+1728	Sercho-reprizento
+1729	Sercho-skopo
+1730	Selektez sercho-skopo ed enskribez texto.
+1731	Desfacar remplaso
+1732	Unicode · sen forigo di acenti e sen normaligo
+1733	Tota vorto
+1734	Kolumno
+1735	Irar a lineo
+1736	Irar a fonto-lineo
+1737	Lineo
+1738	Fonto-kolumno
+1739	Fonto-lineo
+1740	Omna noti
+1741	Auxiliara ·
+1742	{0} libro {1}{2}
+1743	De rubriki — la libro havas nula tabelo di kontenajo
+1744	{0} (skopo mankas)
+1745	Nula koincidanta rubriki.
+1746	Desfaldar omna
+1747	Faldar omna
+1748	Desfaldar {0}
+1749	Faldar {0}
+1750	Montrar nuna chapitro
+1751	Irar a chapitro o seciono
+1752	Redaktebla revizuro
+1753	{0} · {1} · {2} · {3} · aplikita bayti: {4:N0}
+1754	Filtrar kontenajo
+1755	Tipari
+1756	Irar a refero
+1757	Irar a noto
+1758	Imaji
+1759	Ne esas antea loko en la historio di kontenajo.
+1760	Ne esas sequanta loko en la historio di kontenajo.
+1761	Ne esas antea rubriko en ca libro.
+1762	Ne esas sequanta rubriko en ca libro.
+1763	La noto ne esas en la libro
+1764	La refero havas nula identigilo
+1765	Nula refero duktas a ca noto
+1766	Noto sen refero
+1767	neaplikita kladi ne listigesas
+1768	Montrita noti
+1769	Montrita noti: {0} de {1} · kun problemi: {2}
+1770	Kun problemi
+1771	Altra
+1772	Pako e navigo
+1773	Imprimita EPUB-etiketo: {0}. To ne esas folio dil redaktilo o fizikala PDF-indexo.\n{1} · fonto-lineo {2}
+1774	, nur lektebla
+1775	 · Nur lektebla
+1776	{0} ({1})
+1777	Finnoti
+1778	Noti
+1779	Rezursi
+1780	Serchar noti
+1781	{0} · {1} · {2} · fonto-lineo {3} · {4}
+1782	{0}\n{1} · fonto-lineo {2}
+1783	Stili
+1784	Texto
+1785	Extraktajo di aplikita chanjo
+1786	Chanji · unesme apertez originalo e revizuro por komparar.
+1787	Chanji · filtrilo {0} · rezulti: {1} · extraktaji ek la aplikita komparo
+1788	Nuna dokumento · {0} · {1}
+1789	{0} · enskribez texto. Serchado: {1} · {2}
+1790	Kruda fonto
+1791	Montrita texto por kontrolo
+1792	EPUB-revizuro
+1793	La sercho-rezulti chanjesis; riexekutez Trovar.
+1794	Serchas… · lokala traktado
+1795	{0} · {1} · koincido en montrita texto · {2} · fonto {3}:{4}
+1796	{0} · {1} · koincido en fonto {2}:{3}
+1797	La libro chanjesis depos la serchado en montrita texto. Riexekutez Trovar.
+1798	La fonto chanjesis depos ca serchado. Riexekutez Trovar.
+1799	Enter exekutas la selektita komando · Esc klozas
+1800	Koincidanta komandi

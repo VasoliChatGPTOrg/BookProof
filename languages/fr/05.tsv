@@ -1,0 +1,300 @@
+1201	Constats de validation
+1202	Brouillons non validés exclus du rapport
+1203	Aucun constat de validation.
+1204	Validé le {0:u} · Version du projet contrôlée {1} · Exporté depuis la version {2}
+1205	Les résultats de validation du contenu appliqué sont périmés.
+1206	Erreurs : {0} · Avertissements : {1}
+1207	Rapport de validation BookProof
+1208	Valider l’EPUB
+1209	Modifier le profil de validation…
+1210	Ouvrir le problème de validation précédent de la liste
+1211	Ouvrir le problème de validation suivant de la liste
+1212	Aucun problème de validation dans la liste. Lancez Validation ou choisissez une autre gravité ou catégorie.
+1213	Aucun constat d’accessibilité dans la liste. Lancez l’audit d’accessibilité ou changez les filtres.
+1214	Lister les problèmes de validation de toutes les gravités
+1215	Lister seulement les erreurs de validation
+1216	Lister seulement les avertissements de validation
+1217	Lister seulement les suggestions de validation
+1218	Exécuter EPUBCheck
+1219	EPUBCheck n’est pas inclus dans cette version. Les contrôles internes de BookProof ne sont pas EPUBCheck et n’indiquent jamais son résultat ; exécutez EPUBCheck séparément avant de publier.
+1220	Annuler la validation en cours
+1221	Aucune validation n’est en cours.
+1222	Appliquer la mise en forme en ligne copiée
+1223	Gras
+1224	Thèmes du livre
+1225	Effacer la mise en forme en ligne directe
+1226	Copier la mise en forme en ligne
+1227	Copiez d’abord la mise en forme en ligne au curseur ou depuis une sélection de texte.
+1228	Créer un style nommé
+1229	Supprimer le style
+1230	Insérer une espace insécable
+1231	Insérer un trait d’union conditionnel
+1232	Italique
+1233	Modifier le style nommé
+1234	Espace insécable insérée dans le brouillon.
+1235	Optimiser les styles
+1236	Modifier la casse
+1237	Tiret
+1238	Variantes de tiret…
+1239	minuscules
+1240	Paires de guillemets…
+1241	Majuscule en début de phrase
+1242	Caractère spécial
+1243	Indice
+1244	Exposant
+1245	MAJUSCULES
+1246	Sélectionnez d’abord un paragraphe modifiable de la Révision.
+1247	Sélectionnez d’abord le texte à mettre en forme.
+1248	Trait d’union conditionnel inséré dans le brouillon.
+1249	Barré
+1250	Corrections typographiques
+1251	Souligné
+1252	Mettre à jour le style selon la sélection
+1253	Appliquer le style : {0}
+1254	Appliquer l’optimisation
+1255	Appliquer la propriété : {0}
+1256	Appliquer aux paragraphes sélectionnés
+1257	Appliquer les corrections examinées
+1258	Lier les mots configurés au mot suivant par une espace insécable
+1259	Les champs vides héritent du livre. Les déclarations en ligne existantes et les règles !important peuvent l’emporter sur un style nommé.
+1260	Nom du modèle
+1261	Bordeaux
+1262	Encre classique
+1263	Forêt
+1264	Monochrome
+1265	Océan
+1266	Bureau
+1267	Grès
+1268	Ardoise
+1269	Le livre ou ses brouillons ont changé pendant que la boîte de dialogue des styles était ouverte. Rouvrez-la pour examiner les styles actuels.
+1270	Parcourir les thèmes…
+1271	Changer…
+1272	{0}   {1} ({2})
+1273	Police appliquée au texte sélectionné de la Révision.
+1274	La police n’a pas pu être appliquée : {0}
+1275	Caractère inséré
+1276	Styles de caractère
+1277	Choisir une couleur : {0}
+1278	Choisir une famille de polices
+1279	Réduire la galerie
+1280	Noir
+1281	Bleu foncé
+1282	Vert foncé
+1283	Rouge foncé
+1284	Gris
+1285	Mise en forme en ligne copiée appliquée au texte sélectionné du brouillon.
+1286	Créer un style
+1287	Créer un modèle de livre
+1288	Créer un style d’après la sélection
+1289	Tiret cadratin
+1290	Tiret demi-cadratin
+1291	Tiret numérique
+1292	Barre horizontale
+1293	Trait d’union
+1294	Trait d’union-signe moins
+1295	Signe moins
+1296	Trait d’union insécable
+1297	Trait d’union conditionnel
+1298	Décoration
+1299	Diminuer {0}
+1300	Supprimer {0}
+1301	Mise en forme directe appliquée aux paragraphes sélectionnés.
+1302	Paragraphes sélectionnés : {0}. Seules les propriétés cochées changent. Les propriétés non cochées et les styles nommés partagés gardent leurs valeurs. Saisissez les longueurs CSS avec leur unité si nécessaire.
+1303	La sélection de paragraphes ou sa source a changé pendant que la boîte de dialogue était ouverte. Rouvrez la mise en forme des paragraphes pour la sélection actuelle.
+1304	Dupliquer {0}…
+1305	Tiret cadratin (—)
+1306	Tiret demi-cadratin (–)
+1307	Guillemets anglais
+1308	Les styles existants gardent leur balise sémantique. Créez un nouveau style pour choisir une autre balise.
+1309	Famille de polices
+1310	Taille (em, pt, px, %)
+1311	Survoler pour un aperçu · Cliquer pour appliquer
+1312	Guillemets français
+1313	Titre
+1314	Surlignage
+1315	Bleu
+1316	Vert
+1317	Aucun surlignage
+1318	Rose
+1319	Jaune
+1320	{0}\n\nID : {1}\nClasse : {2}
+1321	Augmenter {0}
+1322	Mise en forme en ligne directe effacée dans le brouillon actif.
+1323	Mise en forme en ligne copiée. Sélectionnez le texte cible et choisissez Appliquer la mise en forme en ligne copiée.
+1324	Mise en forme en ligne mise à jour dans le brouillon partagé. Annuler est disponible ; appliquez pour valider.
+1325	 · élément {0}
+1326	Saisissez un point de code Unicode que XHTML peut stocker.
+1327	[invisible]
+1328	Joindre les coupures de ligne OCR probables
+1329	Garder la balise existante
+1330	Retrait à gauche
+1331	Interligne des paragraphes sélectionnés modifié · Annuler le rétablit
+1332	Double
+1333	Simple
+1334	Guillemets bas/hauts
+1335	Gérer les styles
+1336	Mixte
+1337	{0} — mixte : {1}
+1338	Modifier {0}…
+1339	Modifier le style
+1340	Le style nommé inutilisé a été supprimé. Annuler est disponible.
+1341	{0} mis à jour d’après la sélection. La mise en forme locale indépendante est conservée. Annuler est disponible.
+1342	 · aucune classe nommée
+1343	Aucun paragraphe sélectionné.
+1344	Le livre n’a aucun style utilisateur inutilisé.
+1345	Mots à lier, séparés par des virgules
+1346	NFC · Composer les caractères
+1347	NFD · Décomposer les caractères
+1348	Normaliser les diacritiques décomposés (NFC)
+1349	Inclure les espaces insécables
+1350	Garder les espaces insécables
+1351	Substitutions littérales facultatives, une par ligne : ancien => nouveau. Les règles s’exécutent dans l’ordre et respectent exactement la casse. La normalisation des diacritiques ne devine jamais les accents manquants.
+1352	Substitutions OCR littérales
+1353	Après
+1354	Optimisation des styles appliquée. Fichiers : {0}. Annuler est disponible.
+1355	Avant
+1356	Nettoyage prudent
+1357	Regrouper la mise en forme générée
+1358	EPUB entier
+1359	Affichez l’aperçu du nettoyage des styles générés dans la portée choisie. Les styles d’auteur, la sémantique et le texte sont préservés. Les cas incertains sont ignorés. Le mode de restructuration propose des styles nommés et demande toujours votre accord.
+1360	Mode d’optimisation
+1361	Préparation de l’aperçu de l’optimisation des styles…
+1362	Examinez les modifications exactes proposées pour la source. Annuler laisse la Révision inchangée. Appliquer écrit tout en une seule opération ; la commande Annuler restaure ensuite la Révision précédente.
+1363	Suggestions de restructuration
+1364	Sélectionnez un motif de paragraphe répété et approuvez le nom de son nouveau style. L’aperçu montre son CSS partagé et les modifications XHTML exactes. Le CSS importé reste intact. L’application crée une seule opération réversible.
+1365	Portée
+1366	Nom du style approuvé
+1367	Propriétés supprimées : {0} · Balises span supprimées : {1} · Balises span fusionnées : {2} · Règles inutilisées supprimées : {3} · Motifs regroupés : {4} · Ignorés : {5}
+1368	Les paragraphes sélectionnés commencent désormais une nouvelle page dans les lecteurs paginés ; Annuler supprime le saut.
+1369	Paragraphes sélectionnés alignés avec une classe CSS réutilisable · Annuler les rétablit
+1370	La modification du paragraphe n’a pas pu être appliquée : {0}
+1371	Style de paragraphe appliqué · CSS réutilisable · Annuler disponible
+1372	Styles de paragraphe
+1373	Balise de paragraphe
+1374	Balise des paragraphes sélectionnés modifiée · Annuler la rétablit
+1375	Préparation de l’aperçu des corrections…
+1376	Aperçu des corrections
+1377	Hérité de {0} : {1}
+1378	Défini sur cet élément même (attribut style) : {0}. Cette valeur l’emporte sur les styles de l’élément.
+1379	Défini par {0} dans {1}, ligne {2} : {3}
+1380	{0} … {1}   {2}
+1381	Guillemets insérés.
+1382	Convention de guillemets
+1383	Anglais doubles
+1384	Anglais simples
+1385	Guillemets français
+1386	Bas-hauts (Europe centrale)
+1387	Bas-hauts (serbe, allemand)
+1388	Guillemets français inversés
+1389	Guillemets français simples
+1390	Droits doubles
+1391	Droits simples
+1392	Suivre la convention de la langue
+1393	Supprimer les traits d’union conditionnels
+1394	Supprimer les traits d’union conditionnels
+1395	Supprimer
+1396	Renommer le modèle
+1397	Le modèle garde son identité, ses styles et son état d’application ; la palette de couleurs du livre ne change pas.
+1398	Renommer le modèle « {0} »
+1399	Renommer {0}
+1400	Renommer
+1401	Le nouveau nom change seulement la façon dont BookProof affiche le style. Son sélecteur {0} et toutes les références à celui-ci dans le livre restent inchangés.
+1402	Remplacer les guillemets droits
+1403	Modèle du livre
+1404	Modèles du livre
+1405	Créer un style d’après la sélection
+1406	Par défaut
+1407	Exporter la bibliothèque de styles
+1408	Importer une bibliothèque de styles
+1409	Fusionner les styles similaires
+1410	Autres styles
+1411	Autres modèles du livre
+1412	Rouge
+1413	Supprimer les styles inutilisés
+1414	Remplacer le style
+1415	Retrait à droite
+1416	Enregistrer le modèle actuel comme thème…
+1417	Enregistrer le style
+1418	Style enregistré : {0} · {1} · CSS réutilisable
+1419	Sélectionnez un paragraphe en vue Visuel ou placez le curseur de la vue Code dans un paragraphe.
+1420	Sélectionnez d’abord un paragraphe dans la source active.
+1421	{0} · paragraphe {1}{2}{3}
+1422	{0} · paragraphes sélectionnés : {1}
+1423	Texte sélectionné
+1424	[trait d’union conditionnel]
+1425	Espace après
+1426	Espace avant
+1427	Style {0} créé avec le sélecteur {1} ; appliquez-le depuis la galerie.
+1428	Propriétés déclarées par ce style : {0}. Héritées du livre : {1}.
+1429	Le nouveau style {0} part de {1}. Cochez les propriétés locales qu’il doit définir ; les paragraphes sélectionnés et les autres styles restent inchangés.
+1430	Variante de {0}
+1431	Importer
+1432	Ajouter
+1433	{0} — en conflit avec {1}
+1434	Ajouter en tant que copie
+1435	Chaque définition est validée avant toute modification. Les définitions en conflit sont d’abord des copies avec une nouvelle classe, les styles existants restent donc ; Remplacer garde la classe existante et ses références. L’importation est une seule opération pour Annuler.
+1436	Remplacer la définition existante
+1437	Ignorer
+1438	Occurrences de {0}
+1439	Classes
+1440	Effet à la première utilisation
+1441	Le livre n’a pas de classe.
+1442	Rechercher les occurrences…
+1443	Aller à la première utilisation
+1444	Toutes les classes du livre : leur provenance, les règles qui les nomment, leur nombre d’utilisations et leur effet à la première utilisation.
+1445	Modifier la définition…
+1446	Aucune feuille de style du livre ne définit cette classe.
+1447	Le catalogue de styles n’a pas de style pour cette classe ; elle se modifie donc dans sa feuille de style.
+1448	Aucun élément ne porte cette classe ; elle n’a donc aucun effet à montrer.
+1449	Ouvrir la règle
+1450	{0} ouvert depuis l’inventaire des classes.
+1451	{0} contient une erreur ou a changé depuis la lecture des classes ; rien n’a donc été ouvert.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Lecture des classes du livre…
+1454	{0} · utilisations : {1} · documents : {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · dans {3}
+1457	Règles qui nomment la classe
+1458	Exporter
+1459	Les définitions cochées sont écrites avec leurs sélecteurs, unités et valeurs CSS dans une bibliothèque versionnée que d’autres livres peuvent importer. Le livre ne change pas.
+1460	Définitions de style exportées vers {1} : {0}.
+1461	Fusionner
+1462	Les styles qui définissent la même balise avec les mêmes propriétés sont cochés au départ. Les titres, les citations et les autres rôles restent séparés sauf si vous les cochez.
+1463	Styles à y fusionner
+1464	Références transférées au style conservé : {0} ; définitions retirées du catalogue : {1}.
+1465	Style conservé
+1466	Nom
+1467	Pas encore utilisé dans ce livre.
+1468	CSS du livre
+1469	Style intégré
+1470	Mise en forme directe
+1471	Style nommé
+1472	Non défini
+1473	{0} ¶
+1474	Aperçu du style
+1475	Style renommé en {0} ; son sélecteur {1} est inchangé.
+1476	Références de {1} remplacées par {2} : {0} ; Annuler les restaure.
+1477	Remplacer
+1478	Document actuel ({0})
+1479	Seule la classe du style choisi change sur chaque élément trouvé. Les autres classes, les styles en ligne et les valeurs locales restent, et le remplacement est une seule opération pour Annuler.
+1480	Éléments trouvés
+1481	Conservé : {0} · paragraphe {1} · <{2}> {3} (le style de remplacement exige une autre balise)
+1482	Remplacer le style
+1483	Références à remplacer : {0} ; conservées : {1}.
+1484	Par le style
+1485	{0} (le style actuel utilise {1})
+1486	Met à jour le style partagé {0} ({1}) d’après les paragraphes sélectionnés ({2}). Éléments qui l’utilisent dans le livre : {3}. Seules les propriétés locales cochées sont intégrées au style ; les champs mixtes exigent une valeur explicite. Les valeurs locales indépendantes restent. Annuler laisse le livre inchangé.
+1487	Le livre a changé pendant que l’utilisation des styles était ouverte ; rouvrez Utilisation des styles.
+1488	Paragraphes qui utilisent {0} : {1}
+1489	Compte tous les éléments du livre appliqué qui portent la classe de chaque style, y compris les utilisations en ligne et les éléments à plusieurs classes. Un paragraphe sans classe de style utilise le style par défaut de sa balise.
+1490	Ce style n’est pas utilisé dans le livre.
+1491	{0} — utilisations : {1}
+1492	Utilisation du style ouverte dans {0}, paragraphe {1}.
+1493	{0} · paragraphe {1} · <{2}> {3}
+1494	Éléments de ce livre qui l’utilisent : {0} ; l’enregistrement les modifie tous.
+1495	Définitions de style importées de {1} : {0} ; Annuler les supprime.
+1496	Styles fusionnés dans {1} : {0} ; références transférées : {2}. Annuler les restaure.
+1497	Le jugement de goût\nUn style nommé garde votre livre cohérent.
+1498	{0} → {1} · {2}
+1499	Les modifications ne s’exécutent qu’après Aperçu et Appliquer. Choisissez une langue pour les guillemets, la liaison des mots et les règles OCR ; les passages marqués dans une autre langue restent intacts. Le texte sans indication utilise la langue choisie. L’anglais, le serbe, l’allemand et le français ont des conventions de guillemets par défaut. Le code, les références et le balisage sont protégés.
+1500	Balise de langue

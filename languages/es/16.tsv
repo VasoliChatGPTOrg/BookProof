@@ -1,0 +1,300 @@
+4501	Presentación
+4502	Marcas de página
+4503	No hay borradores modificados.
+4504	Exportación bloqueada por errores de validación. Abra Validación para examinar la Revisión aplicada.
+4505	No se pudo validar. Ejecute Validación después de corregir el perfil o los datos de entrada: {0}
+4506	Vista
+4507	Espere a que termine la escritura del archivo actual.
+4508	Espere a que termine la exportación del EPUB.
+4509	Espere a que termine de guardarse el proyecto.
+4510	Espere a que termine la exportación del informe.
+4511	Espere a que termine la exportación de la biblioteca de estilos.
+4512	Esta edición no incluye ese espacio de trabajo.
+4513	El proyecto cambió mientras la confirmación estaba abierta. Repita la operación.
+4514	Disposición automática de paneles
+4515	Disposición automática de paneles restaurada · use Paneles o Buscar comandos para mostrar una herramienta
+4516	Igualar columnas de orígenes
+4517	Panel del explorador del libro
+4518	Esquema del libro actualizado con los borradores actuales
+4519	Panel de cambios
+4520	Contraer o expandir la cinta
+4521	Modo de comparación
+4522	Panel de corrección
+4523	Descartar borrador activo
+4524	Acoplar, poner en ventana flotante, fijar u ocultar herramientas
+4525	Modo de edición
+4526	Panel Buscar en el EPUB
+4527	Ir al error que impide guardar o exportar
+4528	Ocultar Inspector
+4529	Panel Inspector
+4530	Cargar disposición guardada de Comparar
+4531	Cargar disposición guardada de Editar
+4532	Cargar disposición guardada de tres bandas con PDF
+4533	No hay cambios del borrador activo que rehacer; aplique o descarte los borradores antes de rehacer una transacción aplicada.
+4534	No hay cambios del borrador activo que deshacer; aplique o descarte los borradores antes de deshacer una transacción aplicada.
+4535	Abra un libro antes de usar o guardar una disposición del espacio de trabajo.
+4536	Abra un EPUB para usar la disposición Editar.
+4537	Abra el Original, la Revisión y el PDF para usar la disposición de tres bandas con PDF.
+4538	Panel de alineación del PDF
+4539	Rehacer borrador activo o transacción aplicada
+4540	Actualizar esquema del libro
+4541	Restablecer la disposición actual del espacio de trabajo
+4542	Ajustar columnas de orígenes con el teclado
+4543	Quitar origen EPUB actual
+4544	Quitar origen de OCR original
+4545	Guardar la disposición actual en este proyecto
+4546	Muestre primero al menos dos columnas de orígenes.
+4547	El recurso activo no tiene ningún borrador que descartar.
+4548	Comparación a tres bandas con PDF
+4549	Comparación a dos bandas
+4550	Deshacer borrador activo o transacción aplicada
+4551	Panel de validación
+4552	Disposición predeterminada de {0} restaurada · las guardadas se conservan
+4553	 predeterminada
+4554	Disposición {0}{1} cargada · borradores y posiciones de lectura conservados
+4555	Disposición {0} guardada en este proyecto · guarde el proyecto para conservarla
+4556	Disposición «{0}» cargada; borradores y posiciones de lectura conservados
+4557	 guardada
+4558	No se pudieron escribir las disposiciones en sus preferencias; no se cambió nada
+4559	La disposición «{0}» ya no está guardada
+4560	Disposición «{0}» guardada con sus preferencias
+4561	Disposiciones guardadas actualizadas: {0}
+4562	Espacios de trabajo propios actualizados: {0}
+4563	Terminando la escritura del archivo antes de cerrar…
+4564	Se está escribiendo un archivo. Los cambios nuevos siguen sin guardar.
+4565	Espere a que termine el cambio del documento.
+4566	Actualizar esquema
+4567	Quitado del proyecto: {0}; guarde para conservar el cambio.
+4568	El Original sale del proyecto con su calibración de páginas, y la comparación y sus decisiones de revisión dejan de aplicarse. La Revisión y el archivo original del disco no cambian.
+4569	La Revisión sale del proyecto con su historial de edición, y la comparación y sus decisiones de revisión dejan de aplicarse. El Original y el archivo EPUB del disco no cambian; exporte o guarde primero para conservar los cambios.
+4570	Borradores de la Revisión sin aplicar que se descartan: {0}.
+4571	Espere a que termine la escritura del archivo antes de reemplazar un libro.
+4572	Editando EPUB · procesamiento local
+4573	Menú de la aplicación
+4574	Guarde o abra primero un proyecto.
+4575	El historial cambió mientras su resumen estaba abierto. Ábralo de nuevo antes de elegir un paso.
+4576	La versión de recuperación está dañada y no se puede restaurar.
+4577	Tema claro
+4578	Tema oscuro
+4579	Grafito
+4580	Claro cálido
+4581	Tema del sistema
+4582	Activar o desactivar el papel oscuro del documento
+4583	Idioma de la interfaz: Sistema
+4584	Idioma de la interfaz: English
+4585	Idioma de la interfaz: Srpski (latinica)
+4586	Idioma de la interfaz: Српски (ћирилица)
+4587	{0} un cambio del borrador de {1} · historial compartido de Código y Diseño · el libro aplicado no cambia
+4588	Se rehízo
+4589	Se deshizo
+4590	Contraer la cinta
+4591	{0} ({1})
+4592	Expandir la cinta
+4593	No se pudo completar {0}: {1}
+4594	Un error inesperado interrumpió {0}. Se guardó un informe de diagnóstico en {1}.
+4595	Un error inesperado interrumpió {0}. No se pudo guardar el informe de diagnóstico.
+4596	Restablecer disposición
+4597	Administrar disposiciones…
+4598	Administrar espacios de trabajo…
+4599	Guardar disposición actual…
+4600	Importar espacio de trabajo…
+4601	Exportar espacio de trabajo…
+4602	Personalizar espacio de trabajo y cinta…
+4603	Los borradores cambiaron mientras la lista estaba abierta. Ábrala de nuevo antes de elegir una acción.
+4604	Cancelar las operaciones en curso
+4605	Operaciones en curso canceladas · el espacio de trabajo conserva los resultados que muestra
+4606	{0} (+{1})
+4607	Licencias y avisos de BookProof
+4608	Mi espacio de trabajo
+4609	Espacio de trabajo {0} exportado a {1}.
+4610	Ese espacio de trabajo ya no se conserva.
+4611	Comparar
+4612	Copiar
+4613	Cortar
+4614	EPUB
+4615	Editar
+4616	Archivo
+4617	Seleccionar todo
+4618	Código fuente
+4619	Espacio de trabajo
+4620	Elegir idioma de la interfaz…
+4621	Buscar por el nombre propio o en inglés
+4622	Sistema ({0})
+4623	{0} · muestra la interfaz en {1}, no en una traducción propia
+4624	{0} · este dispositivo no tiene ninguna fuente para esta escritura
+4625	Ningún idioma disponible tiene este nombre.
+4626	El cambio se aplica de inmediato. El libro, su idioma y sus borradores no cambian.
+4627	El enlace «{0}» nombra un recurso o fragmento que no está en el libro.
+4628	Enlace roto
+4629	No se encuentra la etiqueta exacta en el código fuente; la limpieza se canceló.
+4630	Elija un elemento XHTML o el documento XHTML actual.
+4631	Elija Etiqueta, Heredar o Idioma desconocido.
+4632	La limpieza cambiaría el contenido del texto; el código fuente se conservó.
+4633	Análisis de CSS
+4634	El ID «{0}» ya se usa en este documento.
+4635	ID duplicado
+4636	No se pudo dar formato al CSS de forma segura. El código fuente se conservó.
+4637	Dar formato cambiaría el contenido XML; el código fuente se conservó.
+4638	Heredar idioma
+4639	Para editar el idioma hace falta un solo elemento raíz de documento XHTML.
+4640	{0} en la posición {1} del código fuente
+4641	Seleccione texto dentro de un solo párrafo admitido. Deje fuera del intervalo reemplazado las marcas de página, los enlaces de notas y los elementos completos con ID.
+4642	Quitar atributo class vacío (los selectores de atributo pueden cambiar)
+4643	Quitar clases repetidas (los selectores de valor exacto pueden cambiar)
+4644	Cambiar {0} por {1} (énfasis semántico; los selectores CSS pueden cambiar)
+4645	Definir idioma
+4646	Dar formato a los atributos de la etiqueta
+4647	El perfil activo no permite ambos atributos de idioma en este elemento. Heredar puede quitar los atributos de idioma existentes.
+4648	El destino del idioma del documento está desactualizado.
+4649	El destino del idioma ya no está disponible.
+4650	El código fuente cambió. Abra de nuevo el cuadro de diálogo de idioma para el destino actual.
+4651	Propiedad CSS desconocida: «{0}».
+4652	Atributo permitido por el perfil activo; escriba su valor expresamente
+4653	Nombre del atributo
+4654	Valor de {0}
+4655	Clase del perfil activo, del libro o de la hoja de estilo
+4656	Etiqueta de cierre
+4657	Regla @
+4658	Regla @ de CSS; complete expresamente su preludio y su bloque
+4659	Elemento permitido por el perfil activo
+4660	ID usado en el libro
+4661	Propiedad CSS
+4662	Propiedad CSS o propiedad personalizada; escriba su valor expresamente
+4663	Recurso local
+4664	Selector
+4665	Palabra clave que acepta esta propiedad
+4666	Propiedad personalizada
+4667	Propiedad personalizada declarada en las hojas de estilo del libro
+4668	Nombre de etiqueta XHTML; complete expresamente el resto de la sintaxis de la etiqueta
+4669	Nombre del elemento
+4670	ID del recurso actual
+4671	Recurso local del EPUB o fragmento de destino
+4672	ID sin usar en el recurso actual
+4673	Atributo que este formato define para el elemento; escriba su valor expresamente
+4674	Elemento que este formato permite aquí; complete expresamente el resto de la sintaxis de la etiqueta
+4675	Valor que este formato define para el atributo
+4676	Bloque CSS
+4677	Añadir atributo
+4678	Se aplica a este destino y a sus descendientes en este archivo. El idioma del paquete EPUB y los demás archivos no cambian.
+4679	Aplicar atributos
+4680	Aplicar idioma al destino
+4681	Aplicar al destino
+4682	Cambie, quite o añada atributos que permita el perfil activo. Un ID modificado se actualiza en todos los enlaces y referencias a él; un ID en uso no se puede quitar, y los ID siguen siendo únicos. Al aplicar, los borradores pendientes se aplican junto con este cambio en un solo paso que Deshacer revierte.
+4683	Atributos de <{0}>
+4684	Etiqueta de idioma BCP 47
+4685	Elija un ajuste de idioma.
+4686	Limpiar HTML · revise antes de cambiar el borrador
+4687	Convertir b/i en strong/em semánticos
+4688	Idioma del documento HTML actual
+4689	Archivo HTML actual
+4690	Código fuente XHTML actual
+4691	No hay indicios suficientes para sugerir un idioma.
+4692	{0} ({1}) · {2}
+4693	Seleccione un pasaje más largo para identificar un idioma.
+4694	La selección contiene más de un sistema de escritura.
+4695	Confianza media
+4696	Confianza alta
+4697	Atributos del elemento
+4698	 #{0}
+4699	Idioma del elemento
+4700	Elemento <{0}>
+4701	Los atributos lang y xml:lang existentes no coinciden; al aplicar una etiqueta, ambos reciben el valor elegido.
+4702	Heredar del elemento superior
+4703	Idioma XHTML heredado: {0}
+4704	Idiomas del contenido
+4705	{0} · intervalos de texto: {1}
+4706	Declarado en el elemento
+4707	El contenido usa varios idiomas.
+4708	Metadatos del paquete EPUB · {0}
+4709	{0} · Posición en el código fuente: {1} · Longitud: {2} · {3}
+4710	Ajuste de idioma
+4711	Etiqueta de idioma
+4712	Error de validación del idioma
+4713	Valor
+4714	ninguno declarado
+4715	Vista previa de Limpiar HTML
+4716	Cambios propuestos: {0} · nodos de texto sin cambios · ningún elemento quitado ni reordenado. Los atributos class y las etiquetas de énfasis pueden cambiar la coincidencia de CSS, la semántica de accesibilidad y la apariencia. Revise abajo el código fuente exacto. El EPUB aplicado no cambia hasta usar Aplicar borradores.
+4717	Código fuente XHTML propuesto
+4718	Quitar
+4719	Quitar atributos class vacíos
+4720	Quitar {0}
+4721	Quitar clases repetidas
+4722	Quita los atributos de idioma de este destino y usa su idioma heredado.
+4723	Idiomas del libro
+4724	Detectar idioma
+4725	Serbio (cirílico)
+4726	Serbio (latino)
+4727	Define lang y xml:lang en este destino. Se normalizan las mayúsculas y minúsculas de la etiqueta de idioma.
+4728	Deja vacíos ambos atributos de idioma y marca así expresamente como desconocido el idioma de este destino.
+4729	{0}{1} · código fuente {2}:{3}
+4730	Revise los cambios antes de aplicarlos. El texto de los documentos con estilos del autor y otros contenidos sensibles a los espacios en blanco quedan intactos.
+4731	Opciones para dar formato al código fuente
+4732	Dividir líneas largas del código
+4733	Sangrar con tabulaciones
+4734	Ancho de línea preferido en columnas
+4735	{0} (cambios: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	El perfil activo no permite aquí atributos de idioma. Heredar puede quitarlos.
+4738	desconocido
+4739	Idioma desconocido (atributos vacíos)
+4740	Usar vista previa como borrador
+4741	Falta la gramática de código fuente incluida: {0}
+4742	Haga clic para seleccionar una línea del código fuente. Arriba/Abajo, Re Pág/Av Pág, Inicio y Fin recorren las líneas. El mapa no representa páginas impresas ni un PDF.
+4743	Contraer bloques del código
+4744	Copiar código seleccionado
+4745	Expandir bloques del código
+4746	Plegado
+4747	Ir a la etiqueta XML correspondiente
+4748	 · solo lectura
+4749	Seleccionar código fuente del recurso
+4750	El plegado y las correspondencias del código fuente no están disponibles: {0}
+4751	Atributos…
+4752	Vista previa de Limpiar HTML…
+4753	Completar XHTML…
+4754	Idioma del documento HTML actual…
+4755	Idioma del elemento…
+4756	Buscar en el código fuente actual…
+4757	{0} · {1}: {2}
+4758	Dar formato a los atributos del código
+4759	Ir a línea y columna…
+4760	Ir a la llave CSS correspondiente
+4761	Abrir referencia local
+4762	{0} · {1} · mapa del código fuente · líneas: {2} · línea del cursor: {3}
+4763	Cambiar nombre del elemento contenedor…
+4764	Reemplazar en el código fuente actual…
+4765	Contraer o expandir el bloque actual
+4766	Quitar elemento en línea contenedor
+4767	Envolver selección…
+4768	 · error de sintaxis en la línea {0}
+4769	Pegar
+4770	Coincidir con el destino
+4771	Modo de pegado
+4772	Texto sin formato
+4773	Vista previa del texto del portapapeles
+4774	Texto sin formato usa el estilo del párrafo. Formato admitido conserva el énfasis semántico y los enlaces externos seguros. Coincidir con el destino conserva el estilo en línea actual. Se quitan los scripts, eventos, objetos incrustados, ID del portapapeles y CSS importado. Pegue en un solo párrafo; las marcas de página, los enlaces de notas y los ID existentes quedan protegidos.
+4775	Formato admitido
+4776	Cambiar nombre del elemento
+4777	Cambia el nombre del elemento que contiene la selección del código fuente. Las etiquetas en línea pueden convertirse en otras etiquetas en línea admitidas; los párrafos y encabezados, en otras etiquetas de párrafo o encabezado. Los ID y todos los atributos se conservan. La coincidencia de CSS y la semántica pueden cambiar.
+4778	Cambiar nombre del elemento del código fuente
+4779	Envolver selección
+4780	Envuelve contenido de texto completo dentro del cuerpo XHTML. El texto y el marcado existente se conservan. La nueva etiqueta semántica puede cambiar el estilo.
+4781	Envolver selección del código fuente
+4782	Etiqueta XHTML
+4783	Después
+4784	Después · {0}
+4785	Antes
+4786	Antes · {0}
+4787	Coincidencias: {0} · archivos: {1} · Antes / Después · texto de reemplazo literal (sin sustitución de expresiones regulares)\nLos cambios quedan como borradores del código fuente. Deshacer reemplazo restaura todo el lote; Aplicar borradores lo aplica.
+4788	Vista previa del reemplazo
+4789	Reemplazar todo requiere resultados completos, sin truncar, sin recursos omitidos y sin coincidencias entre archivos o sin ubicar. Acote la búsqueda y vuelva a intentarlo.
+4790	Coincidencias reemplazadas: {0}; archivos de borrador de la Revisión: {1} · Deshacer reemplazo restaura el lote
+4791	Lote de reemplazos deshecho · los demás borradores se conservan
+4792	Ejecute Buscar en la sesión actual antes de reemplazar.
+4793	Cambios de limpieza añadidos al borrador activo: {0} · {1} deshace este cambio
+4794	Reuniendo sugerencias XHTML locales…
+4795	Documento HTML actual
+4796	Cambio de idioma cancelado.
+4797	El destino del idioma cambió; seleccione el destino actual y vuelva a intentarlo.
+4798	Idioma actualizado en el borrador activo: {0} · Deshacer lo restaura
+4799	{0} · sugerencias locales: {1}{2} · Intro o Tab inserta, Esc cancela
+4800	Ningún cambio de limpieza seleccionado

@@ -1,0 +1,300 @@
+901	{0} unicum documentum ordinis legendi est.
+902	Documentum sarcinae elementum {0} non habet.
+903	Documentum viarum mutatum est, priusquam index paginarum adhiberetur; aperi iterum indicem paginarum.
+904	Elementum page-list enumerationem ordinatam non habet, quae mutari possit.
+905	Documentum viarum mutatum est, priusquam index capitum adhiberetur. Aperi iterum indicem capitum.
+906	Hic EPUB documentum viarum EPUB 3 non habet, quod mutari possit.
+907	Scribe signum proprium; EPUB eo carere non potest.
+908	Scribe titulum; EPUB eo carere non potest.
+909	“{0}” non est ID XML rectum.
+910	ID {0} plus quam una res habet.
+911	{0} adhiberi non potest: {1}
+912	“{0}” non est genus rei.
+913	Sola res XHTML documentum viarum esse potest.
+914	Una tantum res documentum viarum esse potest.
+915	{0} non unum pretium habet, quod mutari possit; idem servatur.
+916	{0} vacuum esse non potest; BookProof notitiam, quae exstat, servat potius quam tollit.
+917	{0} litteras continet, quas XML capere non potest.
+918	Solae imagines PNG, JPEG, GIF, WebP et formae litterarum TrueType, OpenType, WOFF, WOFF2 substitui possunt; {0} est {1}.
+919	Fasciculus {0} nullum elementum cum ID “{1}” habet.
+920	Fasciculus {0} in libro non est.
+921	Census hunc fasciculum non habet.
+922	Res ordinis legendi {0} non est documentum XHTML, quod legi possit.
+923	Ordo legendi rem “{0}” nominat, quam census non habet.
+924	Ordo legendi {0} plus quam semel habet.
+925	Norma probandi, quae nunc valet, notitiam {0} non patitur.
+926	Sarcina mutata est, priusquam mutatio census adhiberetur; aperi iterum censum.
+927	Notitia sarcinae mutata est, priusquam mutatio adhiberetur. Aperi iterum notitiam libri.
+928	Documentum sarcinae elementum metadata non habet.
+929	Res substituta modum 64 MiB excedere non potest.
+930	Res substituta est {0}, sed {1} est {2}. Delige fasciculum eiusdem generis, ut mentiones eius et res census rectae maneant.
+931	Res substituta eosdem octonarios habet quos {0}; nihil mutatum est.
+932	Delige imaginem PNG, JPEG, GIF, WebP aut formam litterarum TrueType, OpenType, WOFF, WOFF2, quae substituatur.
+933	Recognitio mutata est, priusquam in locum {0} res substitueretur. Delige rem iterum.
+934	Adde rem
+935	Adde paginam
+936	Adhibe
+937	Adhibe censum
+938	Adhibe notitiam
+939	Adhibe indicem paginarum
+940	Adhibe indicem
+941	Contentum cum vinculis suis in {0} motum est. Iusso “Rescinde” redit.
+942	Imago delecta proprietatem involucri EPUB accipit; ceteri usus eius in scripto et octonarii iidem manent.
+943	Imago involucri
+944	Liber nullam imaginem involucri nominat.
+945	Notitia libri
+946	Confice e signis paginarum
+947	Appellatio
+948	Res {0}: {1}
+949	Meta
+950	(sine appellatione)
+951	{0}, gradus {1}, {2}. {3}
+952	{0} · in ordine legendi ante rem priorem
+953	{0}
+954	{0} · ordo legendi {1}
+955	Involucrum praesens: {0}
+956	Titulus
+957	Contentum documenti {0} in fine documenti {1} additum est, et omnia vincula sequuntur. Iusso “Rescinde” iterum separantur.
+958	Muta indicem capitum
+959	Nomen fasciculi
+960	Utere litteris, numeris, virgulis, lineis imis, punctis. Fasciculus alio nomine appellatus in capsa sua manet et finem nominis servat, et omnia vincula ad eum eadem actione renovantur.
+961	Importa imaginem…
+962	Introrsum move
+963	Muta ID, genera rerum, proprietates. ID mutatum etiam in ordine legendi et ceteris mentionibus sarcinae substituitur; ut href mutes, rei nomen muta.
+964	ID
+965	Genus rei
+966	Proprietates
+967	Res: {0}; vitiosae: {1}.
+968	Coniunge documentum electum cum proximo
+969	Coniunge cum proximo documento
+970	Auctor
+971	Pretia mutata in sarcinam una actione scribuntur, quam iusso “Rescinde” tollere potes. Cetera elementa notitiae, attributa, additamenta servantur, neque quicquam tollitur.
+972	Signum proprium
+973	Servata, ut erant: {0}
+974	Lingua (BCP 47)
+975	Titulus
+976	Move in proximum documentum
+977	Move in prius documentum
+978	Move deorsum
+979	Move sursum
+980	Move membra electa in proximum documentum
+981	Move membra electa in prius documentum
+982	Cetera notitia
+983	Extrorsum move
+984	Quisque ordo unam paginam impressam semel nominat et ad signum eius ducit ordine legendi. Index capitum et ordo legendi non mutantur.
+985	Numerus paginae
+986	Paginae: {0}; vitiosae: {1}.
+987	Vinculum ad signum paginae
+988	Tolle
+989	Tolle
+990	Involucrum
+991	Confice indicem
+992	Census
+993	Index paginarum
+994	Divide ante hoc membrum
+995	Divide {0} ante membrum delectum in novum documentum
+996	Membra documenti
+997	vincula rupta: {0}
+998	Adversaria documenti {0} mendum habent. Postremum scriptum rectum ostenditur.
+999	Adversaria sarcinae legi non possunt; itaque structura adhibita ostenditur: {0}
+1000	lingua {0}
+1001	{0} in {1}
+1002	Vincula fasciculi
+1003	Vitium proximum
+1004	Delige documentum, ut membra eius videas.
+1005	Liber indicem capitum non habet.
+1006	Nullum vinculum hunc fasciculum cum alio coniungit.
+1007	extra ordinem legendi continuum
+1008	Apertum: {0}.
+1009	Conspectus structurae
+1010	Index capitum
+1011	Muta censum
+1012	Recognitio structuram non habet.
+1013	Adi
+1014	Fasciculi (census)
+1015	{0} — vitium: {1}
+1016	Ordo legendi (spina)
+1017	{0}. {1}
+1018	Res indicis capitum: {0}; documenta in ordine legendi: {1}; fasciculi: {2}; vitia: {3}.
+1019	Structura
+1020	{0} mutatum est, postquam lectum est; itaque nihil apertum est.
+1021	Structura libri legitur…
+1022	titulus “{0}”
+1023	In usu apud {0} ({1})
+1024	Utitur {0} ({1})
+1025	Index capitum
+1026	Quaeque res ad documentum ordinis legendi aut ad inscriptionem eius ducit. Res non plus quam uno gradu inferior esse potest quam antecedens; quae in ordine legendi priorem rem antecedunt, notantur. Sola enumeratio toc denuo scribitur una actione, quam iusso “Rescinde” tollere potes.
+1027	Inscriptiones, quae insunt
+1028	Res ex inscriptionibus ordine legendi sumuntur et in area indicis capitum aperiuntur, ut eas inspicias. Appellationes rerum, quae exstant, et res manu recte scriptae manent; nihil scribitur, priusquam adhibueris.
+1029	Inscriptiones 1 ad {0}
+1030	Utere pro involucro
+1031	›
+1032	Plura elementa: {0}
+1033	Elige: {0}
+1034	Adhibe aut abice adversaria documenti viarum, priusquam indicem capitum mutes.
+1035	Involucrum constitutum est: {0}.
+1036	Dum involucrum deligitur, recognitio mutata est; delige id iterum.
+1037	Involucrum mutari non potuit.
+1038	Census renovatus est. Res mutatae: {0}.
+1039	Census mutari non potuit.
+1040	Census idem manet.
+1041	Notitia libri
+1042	Notitia libri mutata est. Iusso “Rescinde” mutatio tollitur, iusso “Serva” in incepto servatur.
+1043	Notitia libri mutari non potuit: {0}
+1044	Notitia libri eadem manet.
+1045	Aperi recognitionem EPUB cum documento viarum, ut indicem capitum eius mutes.
+1046	Index paginarum adhibitus est. Paginae: {0}.
+1047	Index paginarum mutari non potuit.
+1048	Index paginarum idem manet.
+1049	Index capitum mutatus est. Iusso “Rescinde” mutatio tollitur, iusso “Serva” in incepto servatur.
+1050	Index capitum mutari non potuit: {0}
+1051	Index capitum idem manet.
+1052	{0} Inscriptiones sine ID praetermissae: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nOctonarii recepti: {5:N0}\n\n{6}
+1054	Solae imagines PNG, JPEG, GIF, WebP et formae litterarum TrueType, OpenType, WOFF, WOFF2 substitui possunt.
+1055	Res exemplaris legi tantum possunt.
+1056	Substitue aliud pro {0}
+1057	Substituendo via, mentiones, res census eaedem manent; iusso “Rescinde” priores octonarii restituuntur.
+1058	Res substitui non potuit: {0}
+1059	{0} · {1} · notitia rei in speculatore
+1060	In locum {0} res nova substituta est (octonarii: {1:N0}); via, mentiones, res census eaedem manent. Iusso “Rescinde” priores octonarii restituuntur.
+1061	Elige in libro imaginem aut formam litterarum recognitionis, pro qua aliam substituas.
+1062	Adde documentum
+1063	Reperi mentiones
+1064	Move prius in ordine legendi
+1065	Move posterius in ordine legendi
+1066	Tolle fasciculum
+1067	Nomen fasciculi muta
+1068	Additum: {0}. Iusso “Rescinde” iterum tollitur.
+1069	{0} in ordine legendi motum est. Iusso “Rescinde” redit.
+1070	Opus in fasciculis adhibitum non est: {0}
+1071	{0} cum re census sublatum est. Iusso “Rescinde” restituitur.
+1072	{0} iam appellatur {1}, omnibus vinculis renovatis. Iusso “Rescinde” nomen prius restituitur.
+1073	Novum documentum
+1074	Divide {0} in loco scribendi in novum documentum
+1075	{0} divisum est; reliqua in {1} pergunt, quod in ordine legendi sequitur, et vincula ad ID mota sequuntur.
+1076	Dum novum documentum nominatur, fons aut locus scribendi mutatus est; nihil divisum est.
+1077	Substitue aliam imaginem aut formam litterarum
+1078	Aperi recognitionem EPUB, ut notitiam sarcinae mutes.
+1079	Adhibe aut abice adversaria documenti sarcinae, priusquam notitiam libri mutes.
+1080	Muta notitiam libri
+1081	Adde documentum post electum
+1082	Nomen fasciculi electi muta
+1083	Tolle fasciculum electum
+1084	Move documentum electum prius
+1085	Move documentum electum posterius
+1086	Aperi recognitionem EPUB, ut fasciculos addas, tollas, aliter nomines aut ordines.
+1087	Prius elige in libro fasciculum recognitionis.
+1088	Divisio partis
+1089	Reperi mentiones fasciculi electi
+1090	Reperta dicunt, quid et ubi desit; nulla descriptio fingitur. Distantia colorum in iis coloribus spectatur, quos liber dicit; scriptum sine colore pro nigro, pagina pro alba habetur. Scriptum super imagines et colores perlucidos oculis ipse inspice.
+1091	Cognitio aditus: menda {0}, monita {1}.
+1092	Inscriptio eodem gradu iterata
+1093	Inscriptio vacua
+1094	{0} · {1} · {2} · {3}
+1095	Imago sine verbis vicariis
+1096	Vinculum sine scripto
+1097	Scriptum colore parum distincto
+1098	Sarcina linguam libri non declarat
+1099	Documentum linguam non declarat
+1100	Inscriptio gradum transilit
+1101	SVG sine titulo aut appellatione
+1102	Tabula sine cellis summis
+1103	Omnia genera
+1104	Omnes gravitates
+1105	Permitte attributa style
+1106	Permitte classes figurarum factas et probatas
+1107	Attributa
+1108	Classes
+1109	Proprietates CSS
+1110	Elementa
+1111	Notitia libri
+1112	Proprietates notitiae
+1113	Adhibe normam
+1114	Prohibe exportare, dum probatio menda nuntiat
+1115	Recognitio recepta
+1116	Recognitio recepta + cognitio sententiae exemplaris
+1117	Singula
+1118	Adversaria explorari non potuerunt. {0}
+1119	Prospectus adversariorum · mutationes: {0} · menda: {1} · monita: {2}
+1120	Prospectus adversariorum · menda: {0} · monita: {1}
+1121	Mendum
+1122	Menda
+1123	Secerne vitia probationis per genera
+1124	Secerne vitia probationis per gravitatem
+1125	Praesens
+1126	Obsoletum
+1127	Genus
+1128	Gravitas
+1129	Status
+1130	 · cognitio ipsius BookProof · EPUBCheck non peractum
+1131	In XHTML libri nihil de aditu repertum est.
+1132	Nulla recognitio probata est.
+1133	Nulla recognitio probata
+1134	Aperi recognitionem, ut eam probes.
+1135	Aperi fontem vitii electi
+1136	Aperi fontem
+1137	“{0}” in {1} spatia continet; scribe singula nomina in singulis versibus.
+1138	Recognitio nondum probata est.
+1139	Cognitio aditus
+1140	Quaere vitia
+1141	Secerne tabulam ex scripto, regula, gravitate, genere, statu, loco fontis.
+1142	Consilium
+1143	Consilia
+1144	{0}. Preme, ut recepta probes et probationem aperias. Adversaria suspensa servantur neque in hac cognitione insunt.
+1145	{0} · ad totum librum pertinet
+1146	{0} · forma incepti {1} · menda: {2} · monita: {3}
+1147	Menda: {0} · monita: {1}
+1148	Adversaria non probata · postrema cognitio recepti: {0}
+1149	Adversaria non probata
+1150	Probatio non successit
+1151	Probatio non successit · eventus praesto non sunt · {0}
+1152	Probatio non successit · eventus praesto non sunt
+1153	CSS
+1154	Vincula et ID
+1155	Tesserae
+1156	Notae
+1157	Cognitio exemplaris
+1158	Cetera
+1159	Sarcina
+1160	Paginae
+1161	 · Adversaria non probata (suspensa: {0}, vitiosa: {1})
+1162	Probatio: nulla recognitio
+1163	Probatio suspensa
+1164	 · Adversaria non probata (suspensa: {0})
+1165	Menda: {0} · monita: {1} · consilia: {2}
+1166	Vitia probationis
+1167	Menda, monita, consilia de receptis. Preme Enter aut bis preme, ut fontem inspectum aperias. Adversaria suspensa servantur.
+1168	Norma probandi
+1169	Probatio et exportatio recognitionem ad hanc normam exigunt. Mutatio adhibita in hoc incepto notatur et cum eo servatur; singula nomina in singulis versibus scribe.
+1170	Regula: {0}
+1171	Probatio obsoleta
+1172	 · Eventus obsoleti; perage probationem
+1173	Eventus obsoleti · perage probationem
+1174	Permitte classes e tabulis figurarum a BookProof factis et non mutatis, sive nominatis sive separatim conformatis. Declarationes earum proprietatibus CSS uti debent, quas haec norma permittit. Solum praefixum classis nihil probat.
+1175	Monitum
+1176	Monita
+1177	Liber post cognitionem mutatus est; perage eam iterum.
+1178	Vitium probationis aperiri non potuit: {0}
+1179	Hoc ad totum librum pertinet neque unum locum fontis habet. Inspice regulam et singula.
+1180	Vitium probationis obsoletum est; perage probationem et elige praesens.
+1181	Fons probationis mutatus est; perage probationem, priusquam hoc repertum adeas.
+1182	Imago probationis praesto non est. Prius perage probationem.
+1183	 · adversariis omissis
+1184	 · eventibus obsoletis notatis
+1185	Renuntiatio probationis ut HTML exportata est
+1186	Renuntiatio probationis JSON exportata est · {0} · forma incepti {1}{2}{3}
+1187	Dum locus deligitur, fons aut eventus probationis mutatus est. Exporta renuntiationem iterum.
+1188	Renuntiatio probationis ut scriptum exportata est
+1189	{0} {1}. Nulli fasciculi scripti sunt.
+1190	{0} {1}. Nulli fasciculi scripti sunt; omnia adversaria suspensa manent.
+1191	{0} Inspice vitium probationis electum, quod ad totum librum pertinet. Nulli fasciculi scripti sunt.
+1192	Dum mendum aperitur, adversaria mutata sunt. Iterum serva aut exporta cum fonte praesenti.
+1193	Exporta renuntiationem probationis HTML
+1194	Exporta renuntiationem probationis ut scriptum
+1195	Exporta imaginem probationis ut JSON; fines, forma, loci, eventus obsoleti, adversaria omissa aperte notantur. Ita nec adversaria adhibentur nec inceptum servatur.
+1196	Renuntiatio exportari non potuit: {0} Tempta iterum, cum paratus eris.
+1197	Exporta renuntiationem probationis JSON
+1198	Delige locum renuntiationis probationis: JSON, HTML aut scriptum.
+1199	Renuntiatio aliam viam habere debet atque exemplar, recognitio, PDF, fasciculi incepti.
+1200	Gravitas|Regula|Locus|Nuntius|Singula

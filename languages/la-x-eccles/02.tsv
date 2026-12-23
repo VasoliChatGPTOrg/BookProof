@@ -1,0 +1,300 @@
+301	ID fragmenti in fonte præsenti destinationis ambiguum est: {0}
+302	ID fragmenti in fonte præsenti destinationis deest: {0}
+303	Hoc subsidium tantum legendum est: {0}
+304	Fons codificationem «{0}» declarat, quam BookProof legere non potest. Serva fasciculum ut UTF-8 vel declara codificationem admissam. Nihil importatum est.
+305	Adhibe remissionem localem expressam sine spatiis vacuis in initio vel in fine.
+306	Radix XHTML
+307	Syntaxis XHTML
+308	Syntaxis XML
+309	{0} Linea {1}, locus {2}.
+310	Indicium aperiens «{0}» in linea {1}, loco {2}, non congruit cum indicio claudente «{3}».
+311	Fasciculus inopinato finitus est. Hæc elementa clausa non sunt: {0}.
+312	Fasciculus inopinato finitus est dum legitur: {0}.
+313	«{0}» est signum inexspectatum. Exspectabatur «{1}» vel «{2}».
+314	«{0}» est signum inexspectatum. Exspectabatur «{1}».
+315	«{0}» est signum inexspectatum. Exspectabatur spatium vacuum.
+316	«{0}», valor hexadecimalis {1}, est character in attributo invalidus.
+317	«{0}», valor hexadecimalis {1}, est character invalidus.
+318	Nomen a charactere «{0}», valor hexadecimalis {1}, incipere non potest.
+319	Character «{0}», valor hexadecimalis {1}, in nomine contineri non potest.
+320	«]]>» in datis characterum non permittitur.
+321	«{0}» est nomen attributi duplicatum.
+322	«{0}» est præfixum non declaratum.
+323	Remissio ad entitatem non declaratam «{0}».
+324	Error factus est dum EntityName legitur.
+325	Syntaxis remissionis hexadecimalis ad entitatem numericam invalida est.
+326	Syntaxis remissionis decimalis ad entitatem numericam invalida est.
+327	Plura sunt elementa radicis.
+328	Elementum radicis deest.
+329	Data in gradu radicis invalida sunt.
+330	Indicium claudens inexspectatum.
+331	Series characterum clausa non est.
+332	Commentarium XML «--» continere non potest, et «-» ultimus character esse non potest.
+333	Declaratio XML inexspectata. Declaratio XML debet esse primus nodus documenti, et nulla spatia vacua ante eam stare possunt.
+334	Propter securitatem DTD in hoc documento XML prohibetur. Ut DTD tractetur, pone proprietatem DtdProcessing in XmlReaderSettings ad Parse et hæc statuta trade methodo XmlReader.Create.
+335	Character in codificatione data invalidus est.
+336	Declaratio spatii nominum invalida est.
+337	Numerus versionis «{0}» invalidus est.
+338	Ad fasciculum «{0}» accedi non potest, quia alius processus eo utitur.
+339	Fasciculus «{0}» inveniri non potuit.
+340	Pars semitæ «{0}» inveniri non potuit.
+341	Accessus ad semitam «{0}» negatus est.
+342	Fasciculus «{0}» jam exsistit.
+343	Semita «{0}» nimis longa est, vel aliqua pars ejus nimis longa est.
+344	Systema fasciculorum tantum legendum: «{0}»
+345	In disco non est satis spatii pro «{0}».
+346	In disco non est satis spatii.
+347	Ultra finem fluminis datorum legi non potest.
+348	Caput localis fasciculi corruptum est.
+349	Notitia «End of Central Directory» inveniri non potuit.
+350	Summa CRC32 datorum extractorum non congruit cum valore qui ex archivo exspectatur.
+351	Articulus archivi compressus est ratione quæ non admittitur.
+352	Formula invalida «{0}» in loco {1}. {2}
+353	Desunt signa ).
+354	Nimis multa sunt signa ).
+355	Quantificator «{0}» nihil ante se habet.
+356	Quantificator insertus «{0}».
+357	Copia [] clausa non est.
+358	Intervallum [x-y] ordine inverso scriptum est.
+359	Classis \\{0} in intervallo characterum includi non potest.
+360	{{x,y}} illicitum est, cum x > y.
+361	Numeri quantificatorum et gregum captorum debent esse minores quam Int32.MaxValue vel ei æquales.
+362	Signum \\ in fine formulæ illicitum est.
+363	Series evadendi ignota \\{0}.
+364	Cifræ hexadecimales desunt vel invalidæ sunt.
+365	Proprietas ignota «{0}».
+366	Remissio ad gregem non definitum numero {0}.
+367	Remissio ad gregem non definitum nomine «{0}».
+368	Nomen gregis invalidum est: nomina gregum a charactere verbi incipere debent.
+369	Constructio gregis ignota.
+370	Tempus machinæ Regex exhaustum est dum formula cum textu confertur. Hoc multis de causis fieri potest, ut propter textum valde magnum vel nimios regressus, quos quantificatores inserti, remissiones retro et alia efficiunt.
+371	Octeti {0} in loco {1} ex pagina codicum data in Unicode converti non possunt.
+372	Systema nuntiat: {0}
+373	Index centralis archivi corruptus est.
+374	Numerus articulorum qui in End Of Central Directory exspectatur non congruit cum numero articulorum in Central Directory.
+375	Distantia ad Central Directory in Int64 contineri non potest.
+376	Archiva divisa vel per plures partes extensa non admittuntur.
+377	Pro articulis cryptatis tessera requiritur.
+378	Collatio
+379	Redi ad scriptorium
+380	Bipartita
+381	Tripartita
+382	Fontes
+383	Examen cumulatum
+384	Elige fasciculum…
+385	Proprietates fontis
+386	Amove fontem
+387	OCR originale
+388	EPUB præsens
+389	PDF scansum
+390	Collatio stilorum
+391	Structura HTML
+392	Optiones collationis
+393	Prima mutatio
+394	Ultima mutatio
+395	Omnes mutationes
+396	Confirmata
+397	Restituta
+398	Omissa
+399	Status mutationis
+400	Conformatio
+401	Genera
+402	Mutationes visibiles
+403	Relatio examinis
+404	Cumulus
+405	Lectio per lineas
+406	Fontes comparandi visibiles
+407	Ostende fontem Originalis
+408	Ostende fontem PDF scansum
+409	Saltem unum fontem comparandum visibilem retine.
+410	Originale extra conspectum est. Adjunctum manet, et collatio non mutatur.
+411	Originale iterum in conspectu est.
+412	PDF scansum extra conspectum est. Adjunctum manet cum collineatione sua.
+413	PDF scansum in conspectu est.
+414	Adjunge Originale antequam illud ostendas.
+415	Adjunge PDF scansum antequam illud ostendas.
+416	Aperi spatium operis «Confer», ut fontes comparandos visibiles eligas.
+417	Desiste
+418	Valor dispositionis debet esse numerus finitus et positivus: {0}
+419	Claude
+420	Hereditarium
+421	Prævide
+422	Serva
+423	Vade ad
+424	Usus stili selecti
+425	Importa…
+426	{0} · {1}
+427	Applica
+428	[spatium indivisibile]
+429	Elige substitutiones applicandas
+430	Distantia in fonte {0}: {1} · {2} → {3}
+431	HTML præsens
+432	Insere
+433	Lingua
+434	Non definitum
+435	Sectio præsens
+436	Liber totus
+437	Exporta…
+438	Mutationes propositæ: {0}
+439	Selectio
+440	Collinea in medio
+441	Collinea ad sinistram
+442	Collinea ad dexteram
+443	Applica schematibus
+444	Exporta EPUB
+445	Prius aperi Recognitionem EPUB.
+446	Muta nomen
+447	Validatio
+448	Collineatio
+449	Fasciculi affecti
+450	Error
+451	Monitum
+452	cursivum
+453	Agglutina cum optionibus
+454	Originale
+455	Recognitio
+456	Schema
+457	Mutabile
+458	Tantum legendum
+459	Notæ in calce
+460	{0} · {1} · {2} · {3}
+461	Textus
+462	{0} · {1} · {2}
+463	Schemata invalida exclusa ({0})
+464	Optiones
+465	Mutationes
+466	Move elementa
+467	Regulæ transformandi CSS
+468	Regulæ transformandi HTML
+469	Regulæ transformandi textum
+470	CSS
+471	Elementum
+472	Conformatio
+473	Paragraphus
+474	Stilus
+475	Typographia
+476	Alii greges
+477	Articuli pinacothecæ sequentes
+478	Articuli pinacothecæ præcedentes
+479	Magnitudo recessus in columnis
+480	Margo sinister
+481	Spatia linearum
+482	Margo dexter
+483	{0} {1}
+484	Inactivum
+485	Activum
+486	{0} · {1}
+487	EPUB p. {0}
+488	Examen
+489	Quodque subsidium HTML proprium scriptorium et proprium schema habet. Selectio, scriptura, agglutinatio et mutationes paragraphorum intra illum fasciculum manent. Ad fasciculos EPUB conjungendos vel dividendos mandatum structuræ separatum requiritur, quod hic non præsto est.
+490	Plures schedæ
+491	Obscurum
+492	Clarum
+493	Index capitum
+494	nullus liber selectus
+495	Apta latitudini
+496	Correctiones schemati Recognitionis applicatæ: {0}.
+497	Fons, selectio vel norma mutata est dum correctiones apertæ erant. Mutationes tuæ recentiores servatæ sunt.
+498	Selige in documento objectum respondens.
+499	XHTML præsens
+500	Activum
+501	Inactivum
+502	Mutationes non applicatæ non includuntur.
+503	Quære verbum cum premitur
+504	Preme verbum, ut illud in lexico quæras, vel preme F2, ut textum recenseas.
+505	Cum premitur
+506	Lingua lexici
+507	Autom.
+508	Quære verbum in lexico
+509	Verbum quærit in lexicis quæ pro lingua ejus importata sunt. Soli hi fasciculi leguntur; verbum ad wiktionary.org mittitur solum cum premis «Aperi in Wiktionary». Verbum quod in lexico deest non ideo est error. Lexico quod addis assignatur lingua quæ in campo «Lingua» scripta est.
+510	Verbum
+511	Quære
+512	Lemmata
+513	Lexica importata
+514	Adde lexicon…
+515	Amove lexicon
+516	Lemmata pro «{1}» inventa: {0}.
+517	Nullum lexicon importatum hujus linguæ habet «{0}». Non ideo verbum est error.
+518	Non omnia lexica inspici potuerunt.
+519	Pro hac lingua ({0}) nullum lexicon importatum est. Adde lexicon StarDict, ut verba quæras.
+520	lingua non statuta
+521	Scribe verbum, vel pone cursorem in verbo antequam quæsitionem aperias.
+522	{0} — {1} ({2})\n{3}
+523	exacte
+524	aliæ majusculæ
+525	forma verbi
+526	alia scriptura
+527	{0} · {1} · lemmata: {2}
+528	{0} — legi non potest: {1}
+529	Lexicon «{0}» additum est (lemmata: {1}).
+530	{0} ex elencho lexicorum amotum est; fasciculi ejus intacti manent.
+531	Lexicon selectum mutatum est. Inspice elenchum renovatum et iterum tenta.
+532	Elenchus lexicorum servari non potuit.
+533	Importa lexicon StarDict (.ifo)
+534	Lexicon additum non est: {0}
+535	Aperi in Wiktionary
+536	Aperit paginam verbi in wiktionary.org in navigatro tuo. Verbum mittitur solum cum hoc pulsabulum premis.
+537	Pagina verbi in {0} aperta est in navigatro.
+538	Navigatrum pro {0} aperiri non potuit; nihil missum est.
+539	Quære verbum juxta textum
+540	Signum coloris
+541	Quære verbum
+542	Statuta lexicorum
+543	Adde notam
+544	{0} · {1}
+545	Sola lexica importata leguntur. Verbum mittitur solum cum Wiktionary aperis.
+546	Lexicon
+547	Recense hanc paragraphum in Codice, ut notatio XHTML ejus servetur.
+548	Paragraphus selecta jam non exsistit.
+549	Substitutio fines fasciculorum XHTML transire non potest. Substitue in singulis fasciculis separatim.
+550	Pagina EPUB {0}
+551	 · #{0}
+552	Prius aperi Recognitionem EPUB mutabilem.
+553	Intervalla substitutionis invalida vel sibi superposita in {0}
+554	Intervalla textus redditi sibi superposita in {0}
+555	Substitutiones Regex ex gregibus captis vel ex contextu in textu substituto non admittuntur. Adhibe textum ad litteram sine $1, ${{name}}, $&, $$ vel simili syntaxi.
+556	Quæsitio in textu reddito
+557	Substitutio valorem scalarem Unicode dividere non potest. Muta expressionem regularem, ut characteribus integris respondeat.
+558	Substitutio præsto est solum pro contento mutabili Recognitionis.
+559	Prius selige exitum quæsitionis in Recognitione.
+560	Intervallum textus redditi ad fontem tuto referri non potest. Iterum exsequere «Inveni».
+561	Recognitio mutata est. Iterum prævide substitutionem.
+562	Fons mutatus est. Nihil substitutum est; iterum prævide: {0}
+563	Fons post quæsitionem mutatus est. Iterum exsequere «Inveni»: {0}
+564	Hæc concordantia textus redditi separatorem generatum vel finem textus non admissum aut imperfectum includit. Selige textum integrum intra unum fasciculum et iterum tenta.
+565	Fons activus.
+566	{0} · {1} · {2} · {3}
+567	Lineæ punctatæ verticales contentum sine compari signant. Lineæ punctatæ horizontales spatium signant, quod additum est ut textus congruentes collineentur.
+568	Imago libri
+569	Vide in Codice remissionem imaginis pro {0}.
+570	Hæc pagina nec textum nec imaginem habet, in qua atramentum stare possit.
+571	Atramentum in pagina
+572	{0} ostendi non potest.
+573	Aperi elementum <{0}> in Codice, ut contentum ejus videas.
+574	Textus paragraphi
+575	Intervalla conformationis directæ: {0}
+576	Calamus mensuræ documenti in punctis CSS
+577	Schema non applicatum.
+578	Preme ubi scribere vis, vel preme F2, ut textum selectum recenseas.
+579	Selige hanc imaginem, deinde adhibe «Insere vel recense imaginem», ut fontem ejus et descriptionem accessibilem mutes.
+580	{0} · pondus {1} · latitudo {2} · {3} · glyphi: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	obliquum
+583	rectum
+584	{0} × {1} puncta (px)
+585	Schema invalidum non applicatum.
+586	Pro hoc genere subsidii prævisio non est.
+587	Aperi in Codice
+588	Selige et exscribe textum. Hic fons mutari non potest.
+589	Muta latitudinem columnarum fontium {0} et {1}
+590	Muta magnitudinem quadrorum Codicis et Formæ
+591	Muta magnitudinem duorum conspectuum documenti
+592	Trahe vel preme claves sagittarum sinistram et dexteram, ut magnitudinem mutes. Clavis Home vel bis premere quadra exæquat.
+593	Trahe vel preme claves sagittarum superiorem et inferiorem, ut magnitudinem mutes. Clavis Home vel bis premere quadra exæquat.
+594	Trahe vel preme claves sagittarum sinistram et dexteram, ut magnitudinem mutes. Clavis Home vel bis premere omnes columnas fontium exæquat.
+595	{0} · {1}
+596	Prævisio non est: hi octeti non sunt typus legibilis.
+597	Prævisio non est: hi octeti non sunt imago legibilis.
+598	Mutationes schema Recognitionis mutant. «Applica», «Serva» et «Exporta» fontem originalem numquam superscribunt.
+599	Schema invalidum
+600	Fons invalidus

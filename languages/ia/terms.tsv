@@ -1,0 +1,307 @@
+Original	Original
+Revision	Revision
+Draft	Schizzo
+Comparison	Comparation
+Changes	Cambiamentos
+Correction	Correction
+Reviewed	Examinate
+Synchronization	Synchronisation
+Code	Codice
+Design	Designo
+Split	Dividite
+Workspace	Spatio de labor
+Panels	Pannellos
+Inspector	Inspector
+Recovery versions	Versiones de recuperation
+Annotations	Annotationes
+Highlight	Evidentiation
+Bookmarks	Marcapaginas
+Ink	Tinta
+OCR	OCR
+Scan	Scannage
+Source coordinates	Coordinatas del fonte
+Rules	Regulas
+Dry run	Simulation
+Accept	Acceptar
+Reject	Rejectar
+Soft hyphen	Tracto de union conditional
+Contents	Contento
+Index	Indice
+Manifest	Manifesto
+Reading order (spine)	Ordine de lectura (spina)
+Page list	Lista de paginas
+Page marker	Marcator de pagina
+Page break	Salto de pagina
+Metadata	Metadatos
+Resources	Ressources
+Anchor	Ancora
+Footnote	Nota al pede
+Endnote	Nota final
+Caption	Legenda
+Heading	Titulo
+Styles	Stilos
+Theme	Thema
+Proofing	Verification
+Spelling	Orthographia
+Grammar	Grammatica
+Dictionary	Dictionario
+Suggestion	Suggestion
+Validation	Validation
+Findings	Constatationes
+Problems	Problemas
+Citations	Citationes
+Bibliography	Bibliographia
+References	Referentias
+Locator	Localisator
+Citation style	Stilo de citation
+edition	edition
+Print profile	Profilo de impression
+Preflight	Controlo preliminar
+Imposition	Imposition
+Signature 16	Quaterno de 16
+Bleed	Bordo perdite
+Crop marks	Marcas de talia
+Gutter	Margine de ligatura
+Creep per sheet	Displaciamento per folio
+Running header	Titulo currente
+Duplex	Recto verso
+Booklet	Libretto
+Hyphenation	Division de parolas
+Minimum widow lines	Minimo de lineas vidua
+Minimum orphan lines	Minimo de lineas orphano
+PDF outline / bookmarks	Schema PDF / marcapaginas
+Transliteration	Transliteration
+Accessibility	Accessibilitate
+Image without alternative text	Imagine sin texto alternative
+Text with too little contrast	Texto con contrasto insufficiente
+Language	Lingua
+Open	Aperir
+Save	Salvar
+Save as	Salvar como
+Close	Clauder
+Cancel	Cancellar
+Apply	Applicar
+OK	OK
+Yes	Si
+No	No
+Insert	Inserer
+Delete	Deler
+Remove	Remover
+Replace	Reimplaciar
+Edit	Modificar
+Add	Adder
+Undo	Disfacer
+Redo	Refacer
+Copy	Copiar
+Cut	Taliar
+Paste	Collar
+Find	Trovar
+Search	Cercar
+Filter	Filtrar
+Select	Seliger
+Choose	Eliger
+Show	Monstrar
+Hide	Celar
+Move up	Mover in alto
+Move down	Mover a basso
+Rename	Renominar
+Discard	Abandonar
+Restore	Restaurar
+Reset	Reinitialisar
+Refresh	Refrescar
+Update	Actualisar
+Import	Importar
+Export	Exportar
+Preview	Previsualisar
+Print	Imprimer
+Publish	Publicar
+Run	Executar
+Stop	Stoppar
+Continue	Continuar
+Retry	Retentar
+Browse	Percurrer
+New	Nove
+Duplicate	Duplicar
+Merge	Fusionar
+Undock	Distachar
+Zoom	Zoom
+Settings	Parametros
+Preferences	Preferentias
+Options	Optiones
+Default	Predefinite
+Custom	Personalisate
+Automatic	Automatic
+None	Nulle
+All	Omnes
+Current	Actual
+Previous	Precedente
+Next	Sequente
+First	Prime
+Last	Ultime
+File	File
+Folder	Dossier
+Path	Percurso
+Document	Documento
+Book	Libro
+Project	Projecto
+Edition	Edition
+Chapter	Capitulo
+Section	Section
+Page	Pagina
+Paragraph	Paragrapho
+Sentence	Phrase
+Word	Parola
+Character	Character
+Line	Linea
+Column	Columna
+Row	Fila
+Cell	Cellula
+Table	Tabella
+List	Lista
+Image	Imagine
+Cover	Copertura
+Link	Ligamine
+Target	Destination
+Label	Etiquetta
+Note	Nota
+Marker	Marcator
+Selection	Selection
+Caret	Cursor
+Range	Intervallo
+Block	Bloco
+Element	Elemento
+Attribute	Attributo
+Property	Proprietate
+Value	Valor
+Class	Classe
+Tag	Tag
+Selector	Selector
+Style sheet	Folio de stilo
+Source	Fonte
+Text	Texto
+Font	Typo
+Size	Dimension
+Spacing	Spatiamento
+Margin	Margine
+Indent	Indentar
+Alignment	Alineamento
+Colour	Color
+Border	Bordo
+Layout	Disposition
+Panel	Pannello
+Tab	Scheda
+Window	Fenestra
+Dialog	Dialogo
+Ribbon	Banda
+Toolbar	Barra de instrumentos
+Status bar	Barra de stato
+Button	Button
+Field	Campo
+Shortcut	Via breve
+Command	Commando
+View	Vista
+Theme	Thema
+Light	Clar
+Dark	Obscur
+High contrast	Alte contrasto
+Error	Error
+Warning	Advertimento
+Message	Message
+Valid	Valide
+Invalid	Invalide
+Unsaved	Non salvate
+Saved	Salvate
+Applied	Applicate
+Pending	Pendente
+Missing	Mancante
+Empty	Vacue
+Unknown	Incognite
+Available	Disponibile
+Unavailable	Non disponibile
+Read only	Sol lectura
+Printer	Imprimitor
+Paper	Papiro
+Sheet	Folio
+Header	Capite de pagina
+Footer	Pede de pagina
+Outline	Schema
+Profile	Profilo
+Reader	Lector
+Editor	Editor
+Author	Autor
+Title	Titulo
+Publisher	Casa editorial
+Year	Anno
+Language	Lingua
+Library	Bibliotheca
+Collection	Collection
+Record	Registro
+Item	Articulo
+Identifier	Identificator
+API key	Clave API
+Account	Conto
+Password	Contrasigno
+Rule	Regula
+Pattern	Patrono
+Regular expression	Expression regular
+Match	Correspondentia
+Replacement	Reimplaciamento
+History	Chronologia
+Version	Version
+Backup	Copia de reserva
+Report	Reporto
+Result	Resultato
+Quotation marks	Virgulettas
+Dash	Tracto
+Superscript	Superscripto
+Subscript	Subscripto
+Bold	Grasse
+Italic	Italic
+Underline	Sublineate
+! Form of commands	Commands, buttons and command titles stand in the infinitive (Salvar, Aperir le libro). Instructions inside sentences stand in the imperative, which is the present form: Elige un file. Aperi le projecto. Adde un nota. Selige un paragrapho.
+! Address	The reader is vos, possessive vostre; use it only where the sentence needs it.
+! Reports of what happened	Participle or es/ha: Stilo applicate. Nihil ha cambiate. Le file non poteva esser legite. No esseva where a participle is enough.
+! Participles	-ar gives -ate, -er and -ir give -ite: salvate, seligite, eligite, movite, addite, aperite, claudite, legite. Never agree in number: files salvate, cambiamentos proponite.
+! Plural	After a vowel -s, after a consonant -es: libros, versiones, errores, characteres, valores, buttones. Files, tags, ressources, etapes, messages take -s. Adjectives never change.
+! Quotation marks	“…”, inside them ‘…’. No space before : ; ? !  Ellipsis … without a space before it.
+! Numbers	The noun comes first in the plural, then colon and number: Schizzos: {0}. Paginas: {0}; con problemas: {1}.
+! Foreign words	EPUB, PDF, CSS, HTML, XHTML, OCR and XPath stand unchanged, without article ending or plural ending, after the noun: file EPUB, regula CSS, documento XHTML, le EPUB.
+! Capitals	Sentence case. Original, Revision, Codice, Designo, Dividite, Applicar, Disfacer, Validation stand capitalized when they name the side, the view or the command.
+! Contraction	de le = del, a le = al; not with other prepositions: in le, con le.
+! Undo reverses it	Disfacer lo annulla.
+! Review, to review	examine, examinar (never revider, because Revision is a side)
+! Committed	applicate
+! Stale	obsolete
+! Retained, kept	conservate
+! Package	pacchetto
+! Content document	documento de contento
+! Table of contents	tabula de contento
+! Entry	entrata
+! Plan, stage	plano, etape
+! Preview (noun)	previsualisation
+! Rendered	rendite
+! Raw source	fonte brute
+! Clipboard	area de transferentia
+! Line break, section break	salto de linea, salto de section
+! Hyphen, en dash, em dash	tracto de union, tracto medie, tracto longe
+! Nonbreaking space	spatio insecabile
+! Whitespace	spatios blanc
+! Formatting	formatation; inline formatting: formatation in linea; direct formatting: formatation directe
+! Named style	stilo nominate
+! Book design (look of the book)	aspecto del libro (never designo, which is the view)
+! Book theme	thema del libro
+! Font	typo in captions; typo de character where typo alone could be misread
+! Types, kinds	generes
+! Severity, category, status	gravitate, categoria, stato
+! Float, own window; redock	distachar; reattachar
+! Attach a file to the project	attachar
+! Drag, click, double-click, press	traher, cliccar, duple clic, premer
+! Scrolling	rolamento
+! Match case, whole word	distinguer majusculas, parola integre
+! Proofreading text	texto de verification
+! Workspace names: Edit, Compare, Review	Modification, Comparation, Examine
+! On, off	Active, Inactive
+! Enter, type	scriber (Scribe un nomine)
+! Snapshot	instantaneo
+! Built-in	integrate
+! Library of styles	bibliotheca de stilos

@@ -1,0 +1,291 @@
+Original	Original
+Revision	Revisión
+Draft	Borrador
+Comparison	Comparación
+Changes	Cambios
+Correction	Corrección
+Reviewed	Revisado
+Synchronization	Sincronización
+Code	Código
+Design	Diseño
+Split	Dividida
+Workspace	Espacio de trabajo
+Panels	Paneles
+Inspector	Inspector
+Recovery versions	Versiones de recuperación
+Annotations	Anotaciones
+Highlight	Resaltado
+Bookmarks	Marcadores
+Ink	Tinta
+OCR	OCR
+Scan	Escaneo
+Source coordinates	Coordenadas de la fuente
+Rules	Reglas
+Dry run	Simulación
+Accept	Aceptar
+Reject	Rechazar
+Soft hyphen	Guion opcional
+Contents	Contenido
+Index	Índice alfabético
+Manifest	Manifiesto
+Reading order (spine)	Orden de lectura (spine)
+Page list	Lista de páginas
+Page marker	Marca de página
+Page break	Salto de página
+Metadata	Metadatos
+Resources	Recursos
+Anchor	Ancla
+Footnote	Nota al pie
+Endnote	Nota al final
+Caption	Leyenda
+Heading	Encabezado
+Styles	Estilos
+Theme	Tema
+Proofing	Corrección
+Spelling	Ortografía
+Grammar	Gramática
+Dictionary	Diccionario
+Suggestion	Sugerencia
+Validation	Validación
+Findings	Hallazgos
+Problems	Problemas
+Citations	Citas
+Bibliography	Bibliografía
+References	Referencias
+Locator	Localizador
+Citation style	Estilo de cita
+edition	edición
+Print profile	Perfil de impresión
+Preflight	Comprobación previa
+Imposition	Imposición
+Signature 16	Pliego de 16
+Bleed	Sangrado
+Crop marks	Marcas de corte
+Gutter	Encuadernación
+Creep per sheet	Desplazamiento por hoja
+Running header	Cabecera
+Duplex	Doble cara
+Booklet	Folleto
+Hyphenation	División de palabras
+Minimum widow lines	Mínimo de líneas viudas
+Minimum orphan lines	Mínimo de líneas huérfanas
+PDF outline / bookmarks	Esquema / marcadores del PDF
+Transliteration	Transliteración
+Accessibility	Accesibilidad
+Image without alternative text	Imagen sin texto alternativo
+Text with too little contrast	Texto con contraste insuficiente
+Language	Idioma
+Open	Abrir
+Save	Guardar
+Save as	Guardar como
+Close	Cerrar
+Cancel	Cancelar
+Apply	Aplicar
+OK	Aceptar
+Yes	Sí
+No	No
+Insert	Insertar
+Delete	Eliminar
+Remove	Quitar
+Replace	Reemplazar
+Edit	Editar
+Add	Añadir
+Undo	Deshacer
+Redo	Rehacer
+Copy	Copiar
+Cut	Cortar
+Paste	Pegar
+Find	Buscar
+Search	Buscar
+Filter	Filtrar
+Select	Seleccionar
+Choose	Elegir
+Show	Mostrar
+Hide	Ocultar
+Move up	Subir
+Move down	Bajar
+Rename	Cambiar nombre
+Discard	Descartar
+Restore	Restaurar
+Reset	Restablecer
+Refresh	Actualizar
+Update	Actualizar
+Import	Importar
+Export	Exportar
+Preview	Vista previa
+Print	Imprimir
+Publish	Publicar
+Run	Ejecutar
+Stop	Detener
+Continue	Continuar
+Retry	Reintentar
+Browse	Examinar
+New	Nuevo
+Duplicate	Duplicar
+Merge	Combinar
+Undock	Desacoplar
+Zoom	Zoom
+Settings	Configuración
+Preferences	Preferencias
+Options	Opciones
+Default	Predeterminado
+Custom	Personalizado
+Automatic	Automático
+None	Ninguno
+All	Todo
+Current	Actual
+Previous	Anterior
+Next	Siguiente
+First	Primero
+Last	Último
+File	Archivo
+Folder	Carpeta
+Path	Ruta
+Document	Documento
+Book	Libro
+Project	Proyecto
+Edition	Edición
+Chapter	Capítulo
+Section	Sección
+Page	Página
+Paragraph	Párrafo
+Sentence	Oración
+Word	Palabra
+Character	Carácter
+Line	Línea
+Column	Columna
+Row	Fila
+Cell	Celda
+Table	Tabla
+List	Lista
+Image	Imagen
+Cover	Cubierta
+Link	Enlace
+Target	Destino
+Label	Rótulo
+Note	Nota
+Marker	Marca
+Selection	Selección
+Caret	Cursor
+Range	Intervalo
+Block	Bloque
+Element	Elemento
+Attribute	Atributo
+Property	Propiedad
+Value	Valor
+Class	Clase
+Tag	Etiqueta
+Selector	Selector
+Style sheet	Hoja de estilo
+Source	Código fuente
+Text	Texto
+Font	Fuente
+Size	Tamaño
+Spacing	Espaciado
+Margin	Margen
+Indent	Sangría
+Alignment	Alineación
+Colour	Color
+Border	Borde
+Layout	Disposición
+Panel	Panel
+Tab	Pestaña
+Window	Ventana
+Dialog	Cuadro de diálogo
+Ribbon	Cinta de opciones
+Toolbar	Barra de herramientas
+Status bar	Barra de estado
+Button	Botón
+Field	Campo
+Shortcut	Atajo
+Command	Comando
+View	Vista
+Theme	Tema
+Light	Claro
+Dark	Oscuro
+High contrast	Contraste alto
+Error	Error
+Warning	Advertencia
+Message	Mensaje
+Valid	Válido
+Invalid	No válido
+Unsaved	Sin guardar
+Saved	Guardado
+Applied	Aplicado
+Pending	Pendiente
+Missing	Falta
+Empty	Vacío
+Unknown	Desconocido
+Available	Disponible
+Unavailable	No disponible
+Read only	Solo lectura
+Printer	Impresora
+Paper	Papel
+Sheet	Hoja
+Header	Cabecera
+Footer	Pie de página
+Outline	Esquema
+Profile	Perfil
+Reader	Lector
+Editor	Editor
+Author	Autor
+Title	Título
+Publisher	Editorial
+Year	Año
+Library	Biblioteca
+Collection	Colección
+Record	Registro
+Item	Elemento
+Identifier	Identificador
+API key	Clave de API
+Account	Cuenta
+Password	Contraseña
+Rule	Regla
+Pattern	Patrón
+Regular expression	Expresión regular
+Match	Coincidencia
+Replacement	Reemplazo
+History	Historial
+Version	Versión
+Backup	Copia de seguridad
+Report	Informe
+Result	Resultado
+Quotation marks	Comillas
+Dash	Raya
+Superscript	Superíndice
+Subscript	Subíndice
+Bold	Negrita
+Italic	Cursiva
+Underline	Subrayado
+! Commands	Infinitive everywhere: Abrir, Guardar como, Aplicar perfil. Menu and dialog titles in sentence case
+! Address	Usted without the pronoun, imperative in sentences: Seleccione un párrafo. Never tú or vosotros
+! Quotation marks	«…» everywhere, also where English has '…'; inner marks “…”. Quotation marks that English shows as an example of characters stay
+! Numbers	Noun before the number: Borradores: {0}; Páginas con problemas: {0}. Never {0} borradores
+! Orthography	guion, solo, este without accent; colon without a space before it; % with a space before it (100 %); no capital after a colon
+! Foreign words	EPUB, XHTML, CSS, PDF, ID take no endings: el EPUB, los EPUB, los ID; masculine
+! Revision / Review	Revision (the edited text) = la Revisión; Review (the activity) = Revisar as a caption, revise in sentences; the panel or group is never called Revisión
+! Source, HTML text	código fuente; Source line = línea del código fuente
+! Source, a book or PDF in a pane	origen: Active source = Origen activo; Reference sources = Orígenes de referencia
+! Source, a cited work	fuente
+! Font	fuente; Typeface family = familia de fuentes
+! Label / Tag	Label = rótulo; Tag (markup) = etiqueta
+! Heading / Header	Heading = encabezado; Header of a page = cabecera; Title = título
+! Spine	orden de lectura; (spine) is added only where the term is explained
+! Table of contents	tabla de contenido
+! Cover	cubierta
+! Pane, Panel	panel
+! Caret	cursor
+! Committed	aplicado: committed revision = revisión aplicada; committed content = contenido aplicado
+! Finding	hallazgo; Severity = gravedad; Stale = desactualizado
+! Stage	etapa; Plan = plan; Dry run = simulación, to run a dry run = simular / ejecutar una simulación
+! Preview, verb in a sentence	ver la vista previa / genere la vista previa; caption Vista previa
+! Invalid	no válido, never inválido
+! Failed, could not	No se pudo + infinitive
+! Undo in a sentence	Deshacer, with the capital, names the command: Deshacer lo revierte
+! Read-only	de solo lectura; as a state Solo lectura
+! Float / Redock / Undock	Poner en ventana flotante (short: Flotante) / Acoplar de nuevo / Desacoplar
+! Stylesheet	hoja de estilo, plural hojas de estilo
+! Inline formatting / style	formato en línea / estilo en línea; Direct formatting = formato directo; Named style = estilo con nombre
+! Override	prevalecer sobre; an override = ajuste local
+! Reader	lector (person); aplicación de lectura (program)
+! Decimal, arguments	Keep {0:N0} as it is; the program formats the number

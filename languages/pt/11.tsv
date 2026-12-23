@@ -1,0 +1,300 @@
+3001	O projeto contém uma entrada duplicada no arquivo compactado: {0}
+3002	O projeto contém um caminho não canônico no arquivo compactado: {0}
+3003	O projeto excede o limite de tamanho descompactado.
+3004	O manifesto do projeto contém um campo duplicado: {0}
+3005	O manifesto do projeto é incompatível ou malformado em {0}. O projeto não foi aberto nem alterado.
+3006	O mapeamento de páginas do projeto contém uma âncora de calibração nula. O projeto não foi aberto nem alterado.
+3007	O estado de conferência do projeto está ausente ou é inválido (Options, Profile, Mapping ou Reviewed). O projeto não foi aberto nem alterado.
+3008	O perfil de validação do projeto é inválido: {0} O projeto não foi aberto nem alterado.
+3009	A versão do projeto está ausente ou é inválida. O BookProof oferece suporte às versões de projeto 1 e 2.
+3010	Não há suporte à versão de projeto {0}. Este BookProof oferece suporte às versões 1 e 2. Abra o projeto com uma versão compatível do BookProof; o arquivo e o espaço de trabalho atual permanecem inalterados.
+3011	O código-fonte mudou depois da prévia. Abra uma nova prévia antes de aplicar as edições.
+3012	O Original é somente leitura.
+3013	O manifesto do projeto deve ser um objeto JSON.
+3014	A Revisão mudou durante a aplicação dos rascunhos; tente novamente com o livro atual.
+3015	A Revisão deve ser um EPUB.
+3016	A sessão mudou durante a restauração do histórico. Seu trabalho atual foi mantido.
+3017	Configurações de encaixe sem suporte; os padrões seguros das ferramentas foram restaurados. Salve uma cópia de compatibilidade.
+3018	Layout salvo do espaço de trabalho sem suporte; os padrões seguros desse layout foram restaurados.
+3019	Versão das configurações do espaço de trabalho sem suporte; as exibições padrão foram restauradas.
+3020	Não foi possível restaurar totalmente as configurações do espaço de trabalho. Salve uma cópia de compatibilidade com outro nome de arquivo; o projeto original deve permanecer inalterado.
+3021	Ativar autocorreção das palavras digitadas
+3022	Corrigir também antes da pontuação digitada
+3023	Insira uma regra por linha, com idioma, palavra de origem e substituição separados por tabulações.
+3024	Estas configurações se aplicam a este projeto e à sua lista explícita de substituições.
+3025	Preservar maiúsculas ao corresponder uma palavra
+3026	Diagnóstico de OCR integrado
+3027	O provedor de gramática está indisponível para {0}.
+3028	Confira cada sugestão no contexto antes de editar nomes ou termos desconhecidos.
+3029	Nenhuma palavra com escritas misturadas encontrada.
+3030	Nenhum possível erro de OCR foi encontrado neste escopo.
+3031	Não há itens ignorados, salvos ou temporários, na revisão de texto.
+3032	{0} · {1} · {2} · {3}
+3033	Confira estes possíveis erros de OCR no contexto de origem.
+3034	Ative o provedor de OCR nas opções de revisão de texto para executar as verificações de OCR.
+3035	Possível quebra de linha do OCR
+3036	Possível caractere semelhante de outra escrita
+3037	Possível texto duplicado
+3038	Verificações incluídas na revisão de texto
+3039	Escopo padrão da verificação
+3040	Este dicionário já contém esse termo no idioma selecionado.
+3041	Entradas a exportar: {0}.
+3042	Este dicionário não tem entradas para exportar.
+3043	Duplicatas no arquivo: {0}. Entradas existentes: {1}. Entradas novas: {2}.
+3044	Idioma {0} · {1} · entradas: {2}
+3045	Nova entrada
+3046	Remover entrada
+3047	Escopo do dicionário
+3048	Termo
+3049	Salvar entrada
+3050	Selecione um item ignorado para localizar sua origem ou removê-lo.
+3051	{0} · Entradas do projeto: {1} · Entradas pessoais: {2}
+3052	Selecione as tags de idioma a incluir na revisão de texto automática deste projeto.
+3053	Ligaduras de apresentação
+3054	Provedor de OCR
+3055	A ortografia e a gramática são ignoradas quando seus provedores estão indisponíveis.
+3056	Os dicionários do provedor são somente leitura.
+3057	Desativado
+3058	{0} · {1}\n{2} → {3}
+3059	Todos os idiomas
+3060	Escolha quais regras de diagnóstico são executadas para todos os idiomas ou para um idioma específico neste projeto.
+3061	Possíveis ocorrências: {0}.
+3062	Verificando o escopo selecionado
+3063	Estas preferências são salvas com o projeto.
+3064	Remover todos os ignorados
+3065	Remover ignorado selecionado
+3066	Possíveis trechos repetidos ({0})
+3067	Dispensar ocorrência
+3068	{0} · Primeira posição {1} · Posição repetida {2}
+3069	Ir para a primeira ocorrência
+3070	Ir para o trecho repetido
+3071	Não há mais ocorrências de duplicação
+3072	Opções de autocorreção
+3073	Listas de substituição da autocorreção
+3074	Verificar
+3075	Limpar ligaduras no escopo
+3076	Gramática
+3077	Gerenciar dicionários
+3078	Gerenciar lista de ignorados
+3079	Gerenciar idiomas
+3080	Alfabetos misturados
+3081	Verificações de OCR
+3082	Erros de OCR
+3083	Dicionário pessoal
+3084	Dicionário do projeto
+3085	Opções de revisão de texto
+3086	Regras de revisão de texto
+3087	Texto repetido
+3088	Substituir todas as ocorrências correspondentes
+3089	Ortografia
+3090	{0} · Escritas {1} · Sugestão {2} · Posição no código-fonte {3}
+3091	Nenhuma substituição segura
+3092	Não há dicionário ortográfico para {0}. Coloque um arquivo .bookproofdict desse idioma em {1}.
+3093	Dicionários
+3094	Tipografia
+3095	Filtrar ocorrências
+3096	Mostra somente as ocorrências cujo texto, evidência, arquivo ou sugestão contém este texto; anterior e próxima seguem a lista filtrada.
+3097	Esta ocorrência não tem substituição automática.
+3098	{0} ({1})
+3099	{0} · caractere {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Idioma {2}\n{3}\nSugestão: {4}
+3103	linha {0}, coluna {1}
+3104	{0} · revisão de texto de um único livro com dicionários e regras; nenhum livro de referência é necessário.
+3105	Execute Verificar para preencher a lista de ocorrências de texto da Revisão atual.
+3106	Aceita
+3107	Ignorada
+3108	Sugestões
+3109	Escolha a substituição a aplicar à ocorrência selecionada e às ocorrências correspondentes.
+3110	Nenhuma sugestão de revisão de texto selecionada
+3111	Painel de ocorrências de texto
+3112	Não resolvidas
+3113	O dicionário pessoal mudou. Reabra-o antes de salvar as edições.
+3114	Ocorrências
+3115	Substituições da revisão de texto aplicadas: {0}.
+3116	Aceitar todas as sugestões listadas
+3117	Substituir pela sugestão
+3118	Contexto de origem
+3119	Texto selecionado
+3120	A lista de substituições importada deve estar em UTF-8.
+3121	Remover todos os itens ignorados listados na revisão de texto?
+3122	Remover este item ignorado na revisão de texto? {0}
+3123	Não foi possível encontrar um local de origem atual para este item ignorado.
+3124	Dicionário exportado para {0}.
+3125	Entradas de dicionário importadas: {0}.
+3126	Termo adicionado ao dicionário.
+3127	As ocorrências removidas podem reaparecer na próxima verificação.
+3128	{0} · {1} · {2} · {3}
+3129	Sessão · {0} · {1} em {2}
+3130	Corrigir uma palavra digitada
+3131	Escolha um destino com a extensão .bookproofdict.
+3132	Concordância entre sujeito e verbo em “{0}”. Verbo sugerido: “{1}”.
+3133	Escolha um arquivo de dicionário do BookProof compatível.
+3134	Escolha para o dicionário um destino diferente do projeto e de seus arquivos de entrada.
+3135	O arquivo de dicionário está vazio ou excede o limite de tamanho.
+3136	{0} → {1}
+3137	Selecione um termo em um único idioma.
+3138	“{0}” não consta do dicionário ortográfico instalado.
+3139	Espaço duplo
+3140	{0}: “{1}” → “{2}”
+3141	Falta espaço não separável antes da pontuação
+3142	Espaço antes da pontuação
+3143	Nenhuma ocorrência da revisão de texto corresponde a este filtro.
+3144	Este caso foi ignorado nesta sessão.
+3145	Ignorar as ocorrências correspondentes a “{0}” em {1}, no escopo {2}?
+3146	A regra para ignorar foi salva neste projeto.
+3147	Verificação em tempo real do código-fonte alterado
+3148	Excluir este intervalo das verificações
+3149	Este intervalo está excluído da revisão de texto neste projeto.
+3150	Este intervalo volta a seguir a revisão de texto herdada.
+3151	Restaurar revisão de texto herdada
+3152	Excluir seleção da revisão de texto
+3153	A verificação em tempo real está em pausa porque o rascunho é inválido.
+3154	Aguardando texto válido da Revisão para verificar.
+3155	Esta ocorrência já foi aceita ou ignorada.
+3156	O Original e o PDF são somente leitura. Vá para a ocorrência na Revisão para corrigi-la ou ignorá-la.
+3157	Ignorar todas
+3158	Ignorar uma vez
+3159	Selecione primeiro uma ocorrência da revisão de texto.
+3160	Verificação em tempo real
+3161	Ocorrência anterior
+3162	Próxima ocorrência
+3163	Verificações de tipografia
+3164	Navegar pelas ocorrências de texto
+3165	Sumário
+3166	Capa
+3167	Autor
+3168	Rascunhos
+3169	Identificador
+3170	Revisão
+3171	Título
+3172	rascunhos inválidos: {0}; corrija-os ou descarte-os
+3173	listado no documento de navegação
+3174	ausente
+3175	todas as alterações estão aplicadas
+3176	rascunhos modificados: {0}; a exportação os aplica
+3177	os resultados descrevem a Revisão aplicada, não os rascunhos modificados: {0}
+3178	erros que bloqueiam a exportação: {0}
+3179	atual, sem erros nem avisos
+3180	erros: {0}; o perfil permite a exportação
+3181	falhou: {0}
+3182	ainda não executada
+3183	desatualizada; execute-a novamente
+3184	atual, avisos: {0}
+3185	Atenção
+3186	Bloqueia a exportação
+3187	Pronto
+3188	A exportação é possível. Itens que precisam de atenção: {0}.
+3189	A exportação está bloqueada. Itens que bloqueiam: {0}.
+3190	Verificações da publicação
+3191	Prontidão para publicação
+3192	O que a Revisão tem e o que ainda falta para exportá-la. Itens bloqueadores impedem a exportação do EPUB; os demais merecem atenção antes da publicação. Nada é alterado aqui.
+3193	A publicação está pronta para ser exportada.
+3194	{0} · {1}: {2}
+3195	Resolver selecionado
+3196	Painel de publicação
+3197	{0} · {1} · capítulos: {2}. Mostrado a partir da Revisão aplicada; rascunhos pendentes: {3}. {4}
+3198	Prontidão para publicação: {0}
+3199	Publicação
+3200	Publicação
+3201	Comprovação
+3202	EPUBCheck
+3203	Impressão / PDF
+3204	Exportar
+3205	Cor
+3206	Azul
+3207	Verde
+3208	Rosa
+3209	Amarelo
+3210	Texto anotado: “{0}”
+3211	Nota
+3212	Nome do marcador
+3213	Sair da tela limpa
+3214	Ferramentas de leitura
+3215	Ir para página da edição
+3216	Insira uma cor no formato #RRGGBB e uma largura de {0} a {1}.
+3217	Não foi possível salvar a cor e a largura.
+3218	Tinta âmbar
+3219	Tinta azul
+3220	Cor em #RRGGBB
+3221	Tinta verde
+3222	Tinta vermelha
+3223	Ferramenta
+3224	Tinta ({0})
+3225	Marca-texto
+3226	imagem
+3227	Tinta em “{0}” aberta.
+3228	Caneta
+3229	Lápis
+3230	Tinta em “{0}” removida; Desfazer a traz de volta.
+3231	Texto sob a tinta
+3232	Configurações de caneta e marca-texto
+3233	Largura do traço
+3234	Renomear marcador
+3235	O marcador mantém o lugar em {0}. Um nome vazio volta ao texto marcado.
+3236	Adicionar nota
+3237	Tinta
+3238	Rótulo da página
+3239	Páginas da edição
+3240	O livro não tem lista de páginas; as páginas vêm das marcas de página.
+3241	As páginas vêm da lista de páginas do livro.
+3242	Entradas da lista de páginas que não levam a lugar nenhum e não são listadas: {0}.
+3243	Filtrar marcadores
+3244	Marcadores
+3245	Anotação adicionada em “{0}”; o livro não foi alterado.
+3246	O texto anotado aparece várias vezes; a ocorrência mais próxima foi selecionada.
+3247	Anotação em “{0}” atualizada.
+3248	Pesquisar anotações
+3249	Anotação em “{0}” aberta.
+3250	Anotação em “{0}” removida.
+3251	O texto anotado “{0}” não está mais em {1}.
+3252	Marcador adicionado: {0}
+3253	várias correspondências
+3254	Vários lugares em {1} correspondem a “{0}”; o mais próximo foi selecionado e o marcador não foi alterado.
+3255	{0}, de {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	texto ausente
+3259	movido
+3260	Marcador removido: {0}
+3261	Marcador renomeado: {0}
+3262	O texto marcado de “{0}” não está mais em {1}.
+3263	{0}%
+3264	Progresso de leitura: {0}% do livro · {1}
+3265	Progresso de leitura: abra um documento da ordem de leitura
+3266	Adicionar marcador
+3267	Anotações
+3268	Editar anotação
+3269	Ir para anotação
+3270	Ir para marcador
+3271	Remover anotação
+3272	Remover marcador
+3273	Mostrar anotações
+3274	O espaço de trabalho está visível novamente.
+3275	Tela limpa: mova o ponteiro até a borda superior para ver a faixa de opções; Escape restaura o espaço de trabalho.
+3276	Notas nas duas margens
+3277	Notas na margem esquerda
+3278	Sem margem de notas
+3279	Notas na margem direita
+3280	Margens de notas
+3281	Largura da margem de notas
+3282	Colunas
+3283	Colunas automáticas
+3284	Colunas: {0}
+3285	Uma coluna
+3286	Quebrar colunas nas páginas da edição
+3287	Escolha primeiro várias colunas ou colunas automáticas.
+3288	Voltar no sumário
+3289	Avançar no sumário
+3290	Apagar traços de tinta
+3291	Desenhar com marca-texto
+3292	Desenhar com caneta
+3293	Desenhar com lápis
+3294	Próxima página da edição
+3295	Página da edição anterior
+3296	Início do livro
+3297	Fim do livro
+3298	Próximo capítulo
+3299	Próximo título
+3300	Próxima tela

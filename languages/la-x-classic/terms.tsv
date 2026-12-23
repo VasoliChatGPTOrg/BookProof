@@ -1,0 +1,320 @@
+Original	Exemplar
+Revision	Recognitio
+Draft	Adversaria
+Comparison	Comparatio
+Changes	Mutationes
+Correction	Correctio
+Reviewed	Iudicatum
+Synchronization	Motus communis
+Code	Fons
+Design	Species
+Split	Utrumque
+Workspace	Officina
+Panels	Abaci
+Inspector	Speculator
+Recovery versions	Exempla subsidiaria
+Annotations	Adnotationes
+Highlight	Cerula
+Bookmarks	Loca notata
+Ink	Atramentum
+OCR	OCR
+Scan	Imago paginae
+Source coordinates	Numeri editionis
+Rules	Regulae
+Dry run	Prolusio
+Accept	Accipe
+Reject	Reice
+Soft hyphen	Virgula latens
+Contents	Index capitum
+Index	Index verborum
+Manifest	Census
+Reading order (spine)	Ordo legendi (spina)
+Page list	Index paginarum
+Page marker	Signum paginae
+Page break	Divisio paginae
+Metadata	Notitia libri
+Resources	Res libri
+Anchor	Ancora
+Footnote	Nota ima
+Endnote	Nota extrema
+Caption	Subscriptio
+Heading	Inscriptio
+Styles	Figurae
+Theme	Habitus
+Proofing	Emendatio
+Spelling	Ratio scribendi
+Grammar	Grammatica
+Dictionary	Thesaurus
+Suggestion	Consilium
+Validation	Probatio
+Findings	Reperta
+Problems	Vitia
+Citations	Testimonia
+Bibliography	Index operum
+References	Opera laudata
+Locator	Locus operis
+Citation style	Ratio testimoniorum
+edition	editio
+Print profile	Norma imprimendi
+Preflight	Exploratio
+Imposition	Collocatio paginarum
+Signature 16	Fascis 16
+Bleed	Ora resecanda
+Crop marks	Signa resecandi
+Gutter	Spatium interius
+Creep per sheet	Progressus per scidam
+Running header	Titulus summae paginae
+Duplex	Utraque pagina
+Booklet	Libellus
+Hyphenation	Divisio verborum
+Minimum widow lines	Versus extremi relicti (minimum)
+Minimum orphan lines	Versus primi relicti (minimum)
+PDF outline / bookmarks	Adumbratio PDF / loca notata
+Transliteration	Commutatio litterarum
+Accessibility	Aditus facilis
+Image without alternative text	Imago sine verbis vicariis
+Text with too little contrast	Scriptum colore parum distincto
+Language	Lingua
+Open	Aperi
+Save	Serva
+Save as	Serva alio nomine
+Close	Claude
+Cancel	Omitte
+Apply	Adhibe
+OK	Esto
+Yes	Ita
+No	Non
+Insert	Insere
+Delete	Dele
+Remove	Tolle
+Replace	Substitue
+Edit	Muta
+Add	Adde
+Undo	Rescinde
+Redo	Repete
+Copy	Exscribe
+Cut	Excide
+Paste	Appone
+Find	Reperi
+Search	Quaere
+Filter	Secerne
+Select	Elige
+Choose	Delige
+Show	Ostende
+Hide	Occulta
+Move up	Move sursum
+Move down	Move deorsum
+Rename	Nomen muta
+Discard	Abice
+Restore	Restitue
+Reset	Revoca
+Refresh	Redintegra
+Update	Renova
+Import	Importa
+Export	Exporta
+Preview	Prospectus
+Print	Imprime
+Publish	Ede
+Run	Perage
+Stop	Siste
+Continue	Perge
+Retry	Tempta iterum
+Browse	Perlustra
+New	Novum
+Duplicate	Duplica
+Merge	Coniunge
+Undock	Solve
+Zoom	Amplitudo
+Settings	Constituta
+Preferences	Optata
+Options	Optiones
+Default	Usitatum
+Custom	Proprium
+Automatic	Sua sponte
+None	Nullum
+All	Omnia
+Current	Praesens
+Previous	Prius
+Next	Proximum
+First	Primum
+Last	Postremum
+File	Fasciculus
+Folder	Capsa
+Path	Via
+Document	Documentum
+Book	Liber
+Project	Inceptum
+Edition	Editio
+Chapter	Caput
+Section	Pars
+Page	Pagina
+Paragraph	Particula
+Sentence	Sententia
+Word	Verbum
+Character	Littera
+Line	Versus
+Column	Columna
+Row	Ordo
+Cell	Cella
+Table	Tabula
+List	Enumeratio
+Image	Imago
+Cover	Involucrum
+Link	Vinculum
+Target	Meta
+Label	Appellatio
+Note	Nota
+Marker	Signum
+Selection	Pars electa
+Caret	Locus scribendi
+Range	Tractus
+Block	Membrum
+Element	Elementum
+Attribute	Attributum
+Property	Proprietas
+Value	Pretium
+Class	Classis
+Tag	Tessera
+Selector	Formula eligendi
+Style sheet	Tabula figurarum
+Source	Fons
+Text	Scriptum
+Font	Forma litterarum
+Size	Magnitudo
+Spacing	Intervallum
+Margin	Margo
+Indent	Recessus
+Alignment	Directio
+Colour	Color
+Border	Saeptum
+Layout	Dispositio
+Panel	Abacus
+Tab	Tabella
+Window	Fenestra
+Dialog	Colloquium
+Ribbon	Fascia
+Toolbar	Ordo instrumentorum
+Status bar	Versus nuntiorum
+Button	Bulla
+Field	Campus
+Shortcut	Compendium
+Command	Iussum
+View	Aspectus
+Light	Clarus
+Dark	Obscurus
+High contrast	Distinctissimus
+Error	Mendum
+Warning	Monitum
+Message	Nuntius
+Valid	Rectum
+Invalid	Vitiosum
+Unsaved	Non servatum
+Saved	Servatum
+Applied	Adhibitum
+Pending	Suspensum
+Missing	Deest
+Empty	Vacuum
+Unknown	Ignotum
+Available	Praesto
+Unavailable	Non praesto
+Read only	Tantum legendum
+Printer	Machina imprimendi
+Paper	Charta
+Sheet	Scida
+Header	Pars summa
+Footer	Pars ima
+Outline	Adumbratio
+Profile	Norma
+Reader	Lector
+Editor	Area scribendi
+Author	Auctor
+Title	Titulus
+Publisher	Editor
+Year	Annus
+Library	Bibliotheca
+Collection	Collectio
+Record	Notatio
+Item	Res
+Identifier	Signum proprium
+API key	Clavis API
+Account	Ratio
+Password	Verbum arcanum
+Rule	Regula
+Pattern	Formula
+Regular expression	Formula quaerendi
+Match	Locus congruens
+Replacement	Verba substituta
+History	Acta
+Version	Forma
+Backup	Subsidium
+Report	Renuntiatio
+Result	Eventus
+Quotation marks	Signa orationis
+Dash	Linea
+Superscript	Supra scriptum
+Subscript	Infra scriptum
+Bold	Crassum
+Italic	Inclinatum
+Underline	Linea subducta
+! Commands and buttons	second person singular of the imperative: Aperi, Serva, Exporta. Verb first (Aperi librum), but Nomen muta. Where English has a noun, write a noun
+! Address	the reader is tu, without Domine or vos; in sentences a plain imperative (Elige particulam) or potes, vis
+! Prohibition	noli with the infinitive, never non with an imperative
+! Orthography	u and v, never j; no macrons; no æ, œ; reice, abice; caelum, litterae, adnotatio; proper names and the first word of a sentence have capitals
+! Syntax	accusative with infinitive after dico, puto, video, scio; ut/ne with the subjunctive; ablative absolute (recognitione mutata); gerundive for what must be done. Never quod or quia for indirect statement
+! Quotation marks	“…”, inside ‘…’. Quote a name of a command in a sentence: Iusso “Rescinde” uti potes
+! Punctuation	no space before : ; ? !; ellipsis …
+! Number and noun	noun first in the nominative plural, colon, number: Mutationes: {0}. In a sentence use numero {0}: documenta (numero {0})
+! Foreign names	EPUB, PDF, HTML, XHTML, CSS, SVG, XML, ID, URL, Unicode, BookProof are neuter and never take endings; a Latin noun may carry the case: libri EPUB, elementi XML
+! Languages	adverbs or adjectives: Serbice, Latine; lingua Serbica, litterae Cyrillicae
+! Gender of loose participles	neuter singular where the noun is unknown (Servatum); of a mutatio feminine: Accepta, Reiecta; of adversaria neuter plural
+! Adversaria	neuter plural only, for one draft or many: adversaria vitiosa, adversaria nondum adhibita
+! Original EPUB, Revision EPUB, Current EPUB	Exemplar EPUB, Recognitio EPUB, EPUB praesens
+! draft is applied, Apply is refused	adversaria adhibentur; use adhibere everywhere for Apply
+! committed	receptus: recognitio recepta, octonarii recepti
+! review (verb, noun)	iudicare, iudicium; to look something over: inspice
+! check, audit	cognitio; accessibility audit: cognitio aditus
+! run (verb)	peragere; dry run: prolusio, prolusionem facere
+! step (one Undo step)	una actio: una actione, quam iusso “Rescinde” tollere potes
+! stage of a plan, plan, automation	gradus, ratio, machinatio
+! heuristic, evidence, confidence	coniectura, argumenta, fides
+! normalization	aequatio, exaequare
+! structure, syntax	structura, compositio
+! markup, opening tag, closing tag	tesserae, tessera aperiens, tessera claudens
+! script (alphabet), script (program)	litterae, mandata
+! byte, pixel	octonarius (-i), punctum (-i); units MB, MiB, px, pt, mm stay
+! clipboard	pugillares (masculine plural): in pugillares exscribere, ex pugillaribus apponere
+! browser, web, online	explorator retis, rete, in rete
+! computer, system, device, screen	machina, machina, instrumentum, tabula lucens
+! program, module, handler	programma is avoided: instrumentum for a foreign program, BookProof by name; modulus; minister
+! click, double-click, press, drag	preme, bis preme, preme, trahe
+! arrow keys, key	sagittae, clavis; names of keys (Enter, Home, F2, Tab, Esc) stay
+! menu, context menu	index iussorum, index iussorum loci
+! pane	area; reading pane: area legendi
+! scrolling	motus; to scroll: movere
+! linked, locked together	coniunctus
+! package, container, navigation document	sarcina, arca, documentum viarum
+! spine alone	ordo legendi
+! folder path, relative path	via, via relativa is avoided: via ab hoc loco ducta
+! reference (to a file or ID)	mentio
+! source that is cited	opus; to cite: laudare
+! source that is compared	exemplum
+! resource alone	res (res libri)
+! scope	fines
+! whitespace, space, nonbreaking space	spatia, spatium, spatium individuum
+! hyphen, dash, minus	virgula, linea, signum deminuendi
+! symbol, special character	signum, littera singularis
+! strikethrough, small caps	linea inducta, capitales minores
+! serif, sans serif, monospace	cum apicibus, sine apicibus, aequa latitudine
+! ruler	amussis (-is, feminine)
+! gallery, palette	pinacotheca, delectus colorum
+! category, severity, status	genus, gravitas, status
+! stale	obsoletus
+! failed, could not be …	non successit; … non potuit
+! warning about loss	cum damno
+! scan, scanned PDF	imago paginae, PDF imaginum
+! annotation, bookmark (one)	adnotatio, locus notatus
+! printing, print (noun), printed	impressio, impressus; proof before printing: exploratio
+! citation record	notatio; field: campus
+! connect, connection, sign in	coniungere, coniunctio, nomen profiteri
+! download, upload	depromere, deponere
+! error message with a reason	what failed: {0} (colon, then the argument)

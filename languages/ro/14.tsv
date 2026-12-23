@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Modificarea vizibilă următoare ({0})
+3903	Nicio modificare selectată
+3904	În așteptare
+3905	Modificarea vizibilă anterioară ({0})
+3906	Copiază textul din Original în revizie (Original → Revizie); Originalul nu se modifică niciodată.
+3907	Restaurare original
+3908	Revizuit
+3909	Legare derulare Cod și Proiectare
+3910	Leagă zonele vizibile din interiorul acestei surse. Schimbarea preferinței păstrează ambele poziții.
+3911	Sincronizare
+3912	{0} · {1}. {2}
+3913	„Sincronizare acum” aliniază după panoul activ. Panourile excluse rămân independente.
+3914	Blocată
+3915	Manuală
+3916	Sincronizare acum
+3917	Aliniază sursele selectate după panoul activ.
+3918	Opțiuni de sincronizare
+3919	A=A
+3920	Modificări: {0} · procesare locală
+3921	Modificarea selectată nu mai are o ancoră unică în original. Selectați o modificare curentă.
+3922	Navigarea într-o sursă selectată este urmată automat.
+3923	Pozițiile rămân independente până la „Sincronizare acum”.
+3924	Sincronizare {0} · {1}
+3925	Grup de sincronizare: {0} · panourile excluse rămân independente
+3926	Panourile sincronizate alunecă lin până la pasajul panoului conducător.
+3927	Panourile sincronizate afișează imediat pasajul panoului conducător.
+3928	Revizuite: {0} / {1}
+3929	Alegeți o destinație .json pentru raportul de revizuire a comparației.
+3930	Raportul de revizuire a comparației trebuie să folosească altă cale decât originalul, revizia, fișierul PDF sau proiectul de intrare.
+3931	Comparația s-a modificat în timpul alegerii destinației; exportați din nou raportul de revizuire.
+3932	Raport de revizuire exportat. Diferențe: {0} (nerezolvate: {1}, revizuite: {2}, omise: {3}, restaurate: {4}).
+3933	Fișiere sursă care diferă: {0}.
+3934	Sursele XHTML și CSS sunt identice.
+3935	Modificarea 1 din 24 · Corecție OCR
+3936	Schimbare între ele a panourilor de text
+3937	Aplicare corecție și trecere la următoarea
+3938	Comparare note de subsol și de final
+3939	Comparare text principal
+3940	Comparare text principal și note de subsol
+3941	Prima modificare vizibilă
+3942	Ultima modificare vizibilă
+3943	Nicio modificare nu corespunde filtrelor curente.
+3944	Deschideți un original și o revizie pentru a compara conținutul.
+3945	Restaurare text original pentru modificarea selectată
+3946	Selectați mai întâi o modificare vizibilă.
+3947	Comutare grupare modificări după fișier
+3948	Comutare ignorare cratime opționale la comparare
+3949	Comutare ignorare spații albe la comparare
+3950	Comutare includere text ascuns la comparare
+3951	Comutare stare de revizuire
+3952	Comparare surse XHTML și CSS
+3953	Deschideți un Original și o revizie pentru a le compara sursele.
+3954	Acceptare Revizie pentru modificarea selectată
+3955	Acceptare fragmente vizibile din fișierul selectat…
+3956	Acceptare coadă vizibilă de modificări…
+3957	Selectați o modificare vizibilă cu un fișier sursă înainte de a previzualiza acest domeniu.
+3958	Aplicați corecția în așteptare sau restaurați-i textul din Revizie înainte de a accepta un lot.
+3959	Comparația sau domeniul lotului s-a modificat. Redeschideți previzualizarea lotului.
+3960	Granularitate text
+3961	Confirmare modificare
+3962	Editare manuală
+3963	Omitere modificare
+3964	Marcare ca nerezolvat
+3965	Modificări selectate
+3966	Revizuire modificări selectate
+3967	Raport de revizuire a comparației
+3968	Modificarea {0} a fost omisă; rămâne nerevizuită, iar cărțile sunt neschimbate.
+3969	Modificarea selectată nu are nicio decizie de șters.
+3970	Modificarea {0} este din nou nerezolvată; cărțile păstrează toate editările.
+3971	Selectați una sau mai multe modificări în lista Modificări; Ctrl sau Shift adaugă la selecție.
+3972	Deschideți ambele cărți și lăsați comparația să se încheie înainte de a exporta raportul de revizuire.
+3973	Tipografie uniformă
+3974	Deschideți Comparare pentru a folosi tipografia uniformă în ambele panouri Proiectare.
+3975	Alegeți un fișier .bpworkspace pentru spațiul de lucru.
+3976	{0} ({1})
+3977	Fișierul spațiului de lucru nu poate fi citit.
+3978	Fișierul spațiului de lucru depășește numărul maxim de caractere: {0}.
+3979	Fișierul spațiului de lucru trebuie să folosească altă cale decât sursele deschise.
+3980	Numărul maxim de spații de lucru particularizate care pot fi păstrate: {0}.
+3981	Fișierele de spațiu de lucru cu versiunea {0} nu sunt acceptate.
+3982	Spațiul de lucru conține {0} de mai multe ori.
+3983	Intrarea „{0}” din spațiul de lucru nu este validă.
+3984	Spațiul de lucru nu afișează nicio filă a panglicii.
+3985	Spațiul de lucru se deschide cu fila „{0}”, pe care nu o afișează.
+3986	Aspectul spațiului de lucru nu corespunde tipului său de activitate.
+3987	Un spațiu de lucru, o filă a panglicii sau un grup are nevoie de un nume. Număr maxim de caractere: {0}.
+3988	Aplicare ciorne
+3989	Curățare HTML
+3990	Continuu
+3991	Hârtie întunecată
+3992	Renunțare la ciornă
+3993	Tot EPUB-ul
+3994	Notă de subsol
+3995	HTML
+3996	Imagine
+3997	Link
+3998	Prezentare
+3999	Corectură
+4000	Redimensionare coloane surse…
+4001	Riglă
+4002	Dimensiune
+4003	Structură
+4004	Tabel
+4005	Profil
+4006	Intrare în cuprins
+4007	Referințe
+4008	Hyperlink
+4009	Editare CSS
+4010	Toată cartea
+4011	Domeniu sursă
+4012	Aplicare selecție
+4013	Aplicare totală
+4014	Editare cuprins
+4015	Ordine de citire
+4016	Limba cărții
+4017	Copertă
+4018	Identificatori
+4019	Pachet
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Export raport
+4024	Domeniu verificat
+4025	Verificări
+4026	Limba selecției
+4027	Adăugare cuvânt
+4028	Ignorare
+4029	Liste de înlocuire…
+4030	AutoCorecție
+4031	Corectare erori OCR
+4032	Normalizare tipografie
+4033	Curățare
+4034	Opțiuni…
+4035	Curățare text
+4036	Problema anterioară
+4037	Problema următoare
+4038	Constatări
+4039	Probleme
+4040	Severitate
+4041	Profiluri
+4042	EPUBCheck
+4043	Toate problemele
+4044	OCR
+4045	Filtru de probleme
+4046	Paginat
+4047	Limite de blocuri
+4048	Formatare directă
+4049	Diferențe OCR
+4050	Panou de căutare
+4051	Căutare
+4052	Mai multe panouri
+4053	Editare
+4054	Editare sursă
+4055	Corectură
+4056	Comparație completă
+4057	Aspect predefinit
+4058	Inserare rând
+4059	Ștergere rând
+4060	Inserare coloană
+4061	Ștergere coloană
+4062	Rânduri și coloane
+4063	Proprietăți celulă
+4064	Celule
+4065	Rând antet
+4066	Proprietăți tabel
+4067	Înlocuire imagine
+4068	Text alternativ
+4069	Aspect
+4070	Salt la referință
+4071	Renumerotare
+4072	Editare referință
+4073	Editare link
+4074	Deschidere destinație
+4075	Aplicare ciornă
+4076	Găsire în sursă
+4077	Citări
+4078	Reîmprospătare
+4079	Legende și index
+4080	Marcare intrare index
+4081	Zotero
+4082	Conectare
+4083	Actualizare înregistrări
+4084	API web
+4085	Reîmprospătare API web Zotero
+4086	Deconectare API web Zotero
+4087	Pornire comparație
+4088	Aspecte spațiu de lucru
+4089	{0} · curent
+4090	Comparație în trei
+4091	Spații de lucru
+4092	{0} · curent
+4093	Spațiu de lucru: {0}. Aspect: {1}.
+4094	Adăugare citare
+4095	Bibliografie
+4096	Setări bibliografie
+4097	Stil de citare
+4098	Editare citare
+4099	Legare existentă
+4100	Dezlegare citări
+4101	Bibliotecă Zotero
+4102	Adăugare la index
+4103	Adăugare coloană după
+4104	Adăugare coloană înainte
+4105	Adăugare rând deasupra
+4106	Adăugare rând dedesubt
+4107	Ancora devine destinație de link în {0}. ID-ul ei trebuie să fie unic în acest document; textul și ID-urile din jur rămân neschimbate.
+4108	ID ancoră
+4109	Aplicare notă de subsol
+4110	Aplicare imagine
+4111	Aplicare marcator de pagină
+4112	Alegeți o imagine din această carte
+4113	Primul rând: {0}
+4114	Utilizare prim rând ca antete de coloană
+4115	Rânduri: {0} × coloane: {1}
+4116	Textul selectat se leagă de destinația aleasă printr-o referință internă relativă; textul în sine nu se modifică.
+4117	Destinație
+4118	{0} — {1}
+4119	Ștergere coloană de tabel
+4120	Ștergere rând de tabel
+4121	Editare legendă figură
+4122	Editare legendă tabel
+4123	Etichetă link de revenire
+4124	Textul notei de subsol
+4125	Creați sau editați împreună referința notei, conținutul ei și linkurile de revenire reciproce. Ciornele valide în așteptare se aplică mai întâi, ca pas de anulare separat. Formatarea inline și ID-urile existente se păstrează.
+4126	Numerele urmează ordinea de citire; o notă cu mai multe referințe păstrează un singur număr, iar linkurile ei de revenire îl afișează. Goliți un rând pentru a-i păstra eticheta. Simbolurile fără cifre nu se modifică niciodată.
+4127	{0}: {1} → {2} (linkuri de revenire: {3})
+4128	Referințe numerotate în ordinea de citire: {0}; etichete care se modifică: {1}.
+4129	Etichetă referință
+4130	Referință: {0} · Notă: {1} · Referințe de intrare: {2}
+4131	Text alternativ (gol pentru o imagine decorativă)
+4132	Descriere (title)
+4133	Alegeți o imagine existentă sau importați un fișier PNG, JPEG, GIF sau WebP. Stabiliți textul alternativ, dimensiunile opționale și o descriere title. Imaginile existente înregistrate folosesc ciorna și istoricul de anulare comune.
+4134	Înălțime în pixeli (gol pentru automat)
+4135	Importul sau înregistrarea unei imagini actualizează manifestul EPUB și aplică ciornele valide în așteptare ca punct de anulare separat. Ciornele nevalide blochează importul și rămân intacte.
+4136	Lățime în pixeli (gol pentru automat)
+4137	Import fișier imagine
+4138	Indexul din {0} conține deja acest termen; localizatori: {1}. Această apariție devine următorul.
+4139	În indexul din {0} se adaugă o intrare nouă pentru acest termen.
+4140	Termen de index
+4141	Inserare
+4142	Inserare tabel
+4143	Inserare referință
+4144	Inserare sau editare notă de subsol
+4145	Inserare sau editare imagine
+4146	Inserare sau editare marcator de pagină
+4147	Inserare sau editare tabel
+4148	Cartea nu are titluri, figuri, tabele sau ancore cu ID unic.
+4149	Inserează un marcator semantic gol, fără a adăuga spații sau text vizibil. Editați-i eticheta tipărită și ID-ul XML unic. Linkurile XML locale redenumite se actualizează împreună; ciornele valide formează un pas de anulare separat.
+4150	ID marcator (nume XML)
+4151	Etichetă de pagină tipărită
+4152	Profilul de validare activ nu permite elementele sau atributele necesare pentru această notă de subsol.
+4153	Profilul de validare activ nu permite elemente imagine cu atribute pentru sursă și text alternativ.
+4154	Profilul activ nu permite elementele sau atributele necesare pentru acest marcator de pagină.
+4155	Renumerotare
+4156	Ancoră
+4157	Referință încrucișată
+4158	Aliniere imagine
+4159	Intrare de index
+4160	Îmbinare celule
+4161	Renumerotare note de subsol
+4162	Scindare celulă
+4163	Tabel din clipboard
+4164	Legendă
+4165	Coloane
+4166	Rândurile, coloanele, antetele și legendele folosesc istoricul de anulare comun al ciornei. Conținutul celulelor îmbinate, grupurile de rânduri și asocierile antetelor se păstrează acolo unde rămân celule. Ștergerea unui rând sau a unei coloane elimină celulele care nu sunt comune cu altele. Structurile neacceptate rămân disponibile în Cod.
+4167	Utilizare prim rând ca antete de coloană
+4168	Plasați cursorul într-un paragraf sau într-un titlu. După acesta se inserează un tabel XHTML semantic nou.
+4169	Operație de tabel
+4170	Rânduri
+4171	Tabel cu rânduri: {0} și coloane: {1}; celula selectată începe la rândul {2}, coloana {3}.
+4172	Comutare coloană antet a tabelului
+4173	Comutare rând antet al tabelului
+4174	Destinații ID existente în ciornele curente
+4175	Inserare sau editare link
+4176	Alegeți un ID existent sau introduceți o referință locală din carte ori un URL http, https, mailto sau tel. Destinațiile interne se validează după ciornele curente. Modificările folosesc ciorna și istoricul de anulare comune.
+4177	Referința linkului
+4178	#id-existent, capitol.xhtml#id-existent sau https://example.com
+4179	Profilul de validare activ nu permite linkuri noi sau modificate. Puteți elimina un link existent, păstrându-i textul și atributele autorului.
+4180	Eliminare link
+4181	Nota de final a fost inserată; conținutul ei se află în {0}.
+4182	Contextul notei de subsol s-a modificat cât timp editorul era deschis. Editările mai noi s-au păstrat.
+4183	S-au actualizat referința, conținutul și linkurile de revenire ale notei de subsol.
+4184	„{0}” s-a adăugat la indexul din {1}.
+4185	Index regenerat. Intrări: {0}, în {1}.
+4186	Indexul din {1} va conține intrări: {0}. Apariții marcate care se adaugă: {2}; localizatori fără apariție care se elimină: {3}.
+4187	{0}  ({1})
+4188	Salt la loc
+4189	Această intrare nu indică niciun loc marcat. Se păstrează așa cum este scrisă.
+4190	Index
+4191	Acest loc nu poate fi găsit în ciorna curentă a documentului {0}. Corectați sau aplicați ciorna.
+4192	Locuri marcate
+4193	Se citește indexul…
+4194	Indexul din {1} este actualizat. Intrări: {0}.
+4195	Intrări de index
+4196	Cartea nu are niciun termen de index marcat. Mai întâi marcați termeni cu „Marcare intrare index”.
+4197	Eliminați referința {0}? Este ultima referință la nota ei, așa că se șterge și conținutul notei din {1}: „{2}”. „Anulare” le restaurează pe amândouă.
+4198	Eliminați referința {0} și linkul ei de revenire? Conținutul notei rămâne pentru celelalte referințe: {1}.
+4199	Inserare index
+4200	Profilul de validare activ nu permite elementul imagine sau atributele solicitate.

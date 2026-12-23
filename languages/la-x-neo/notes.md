@@ -1,0 +1,77 @@
+# Neo-Latin (la-x-neo)
+
+The Latin of scholars and printers from 1500 to 1900. No expert has reviewed the text.
+
+## Orthography
+
+- *j* and *v* are written: *ejus, rejicere, subjecta, Conjunge*. No accents and no ligatures (*ae*, not *æ*).
+- Spellings common in the prints of the period: *litera, caeteri, quum* (conjunction, beside the preposition *cum*), *quoties, nunquam, stylus, exequi, praelum, transscriptio*.
+- Names of languages and peoples have a capital. Quotation marks are “…”.
+- Commands are imperatives of the singular, as the correctors wrote *dele, adde, lege, vide, confer*.
+
+## Terms of printers, critics and libraries used in their own or a near sense
+
+| Word | For | Remark |
+| --- | --- | --- |
+| Archetypum | Original | The text from which the copy was made, as humanists used it; not the lost ancestor of a stemma |
+| Recensio | Revision | The text as constituted by an editor |
+| Scheda | Draft | *ex schedis*: papers not yet published |
+| Collatio | Comparison | Comparison of witnesses |
+| Variantes | Changes | *lectiones variantes* |
+| receptus, rejectus | accepted, rejected | As of readings (*textus receptus*) |
+| Emendatio | Correction | |
+| Correctura | Proofing | The work of the corrector in a printing house |
+| Erratum, Monitum, Observatio | Error, Warning, Finding | *Errata*, *Monitum ad lectorem*, *Observationes criticae* |
+| Redactio | Version | *versio* meant a translation |
+| Plagula, Impositio, Signatura | Sheet, Imposition, Signature | Printing house |
+| Typi | Font | *typis* on title pages |
+| Apographum | Copy of a file or text | |
+| Nota subjecta, Nota ad calcem | Footnote, Endnote | |
+| Conspectus | Contents | Heading of tables of contents in the 19th century |
+| Bibliopola | Publisher | |
+| Praelum | Printer (the machine) | The press |
+| Synopsis | Overview | |
+| Opisthographice | Duplex | Greek *opisthographos*, written on both sides |
+
+## Words in a transferred sense or newly formed
+
+| Word | For | How it is formed |
+| --- | --- | --- |
+| Formulae | Code | Written symbols with a fixed meaning; *codex* would be a manuscript. Doubtful |
+| Compositio | Design (view) | The compositor's work: text as it is set |
+| Bipartitio | Split | Division into two parts |
+| Officina | Workspace | The workshop of a printer |
+| Pluteus | Panel | Desk or shelf of a library |
+| Taenia | Ribbon | Greek and Latin for a band |
+| Lingula | Tab | Small tongue |
+| Globulus | Button | The Neo-Latin word for a button of clothes |
+| Loculus | Clipboard | Small compartment |
+| Fasciculus | File | A bundle of papers; *capsa*, its case, for a folder |
+| Subsidium | Resource | *subsidia*, the aids of an edition. Doubtful |
+| Fascis, Theca | Package, Container | Bundle and case |
+| Inventarium | Manifest | The inventory of a library |
+| Spina | Spine | The backbone, here the technical term of EPUB |
+| Tessera | Tag | A small mark or token |
+| Segmentum | Block | |
+| Nexus | Link | Connection |
+| Phototypum | Scan | Greek *phos* and *typos*, as *phototypice* on facsimiles of the 19th century |
+| Synchronismus, Automatismus | Synchronization, Automation | Greek formations; the first is attested in chronology |
+| Metadata | Metadata | Greek *meta* and Latin *data*, a modern hybrid |
+| Identificator | Identifier | From the scholastic *identificare* |
+| Accessibilitas | Accessibility | From late Latin *accessibilis* |
+| Syllabicatio | Hyphenation | From *syllaba* |
+| Octas, -adis | Byte | Greek for a group of eight. Doubtful |
+| Punctulum | Pixel | Small point, distinct from the typographic *punctum* |
+| Codificatio | Encoding | Modern formation from *codex*. Doubtful |
+| Navigator | Web browser | |
+| Illuminatio | Highlight | The painting of manuscripts with colour |
+| Textus vicarius | Alternative text | Text in place of the image |
+| Pinax colorum | Palette | Greek for a board |
+| Experimentum | Dry run | Trial |
+| Specimen | Preview | The sample sheet of a publisher |
+| Filtrum, filtrare | Filter | A word of the chemists |
+| Hyphen latens, spatium indivisibile | Soft hyphen, nonbreaking space | |
+| Quantificator, syntagma | Quantifier, group (regular expressions) | Learned formations |
+| Lineae viduae, orphanae | Widows, orphans | The image of French and English printers |
+| Habitus, Ornatus libri | Theme, Book design | Outward appearance |
+| Fiat | OK | Approval, as *imprimatur* |

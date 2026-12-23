@@ -1,0 +1,300 @@
+1501	Aperçu des corrections
+1502	Corrections proposées : {0}
+1503	L’aperçu des corrections ne correspond pas au brouillon actuel de la source.
+1504	Impossible d’afficher l’aperçu des corrections : {0}
+1505	Affichez l’aperçu des paramètres actuels avant d’appliquer.
+1506	Portée des corrections
+1507	Puce
+1508	Point de code Unicode
+1509	Symbole copyright
+1510	Points de suspension
+1511	Oméga majuscule grec
+1512	Pied-de-mouche
+1513	Flèche droite
+1514	Rechercher des symboles
+1515	Signe paragraphe (§)
+1516	Symbole de marque
+1517	{0} ({1})
+1518	Aucun XHTML, SVG en ligne ni feuille de style incorporée du livre ne fait référence à ces styles utilisateur. Seuls les styles cochés sont supprimés, en une seule opération, réversible avec Annuler.
+1519	Styles inutilisés supprimés : {0} ; Annuler les restaure.
+1520	Les références dans {0} n’ont pas pu être lues et utilisent peut-être encore ces styles. Ils sont conservés sauf si vous les cochez.
+1521	Met à jour tous les paragraphes qui utilisent ce style. L’exportation utilise une classe CSS réutilisable.
+1522	Mettre à jour le style nommé
+1523	Mettre à jour {0} selon la sélection
+1524	Appliquer au livre
+1525	Thèmes du livre disponibles
+1526	Accentuation
+1527	Titres
+1528	Saisissez une couleur hexadécimale à six chiffres pour chaque rôle.
+1529	Liens
+1530	Fond de page
+1531	Corps du texte
+1532	Couleurs du livre {0} appliquées ; les modèles appliqués plus tard les conservent.
+1533	Modèle {0} exporté vers {1}.
+1534	« {0} » est déjà utilisé ; le modèle est donc importé sous le nom « {1} ».
+1535	Le fichier ne contient pas de palette.
+1536	Palette : {0}
+1537	Le modèle « {0} » (styles : {1}) sera enregistré comme nouvelle définition ; les styles appliqués du livre ne changent pas.
+1538	Modèle {0} importé.
+1539	Modèle renommé en {0}.
+1540	Nom de la palette
+1541	Aperçu des couleurs du livre
+1542	Thème du livre appliqué aux styles nommés de l’EPUB. La mise en forme locale et le CSS d’auteur importé ont été conservés. Annuler est disponible.
+1543	Le thème du livre enregistré a été supprimé. La mise en forme actuelle du texte est inchangée ; Annuler est disponible.
+1544	Nom du jeu de styles à enregistrer
+1545	Définitions de style dans ce jeu : {0}. L’application met à jour ces définitions partagées dans tout le livre ; les valeurs locales et le CSS importé restent.
+1546	Le jeu actuel de styles nommés a été enregistré dans cet EPUB. Annuler est disponible.
+1547	Ces thèmes ne changent les définitions des styles nommés de l’EPUB que lorsque vous en appliquez un. Enregistrer capture les styles actuels créés dans BookProof ; supprimer un jeu enregistré laisse intact le CSS appliqué. L’apparence de l’application et les préférences de lecture sont indépendantes.
+1548	La palette propre au livre a été supprimée ; les couleurs suivent le modèle appliqué.
+1549	Palette personnalisée
+1550	Supprimer le thème enregistré
+1551	Police du corps
+1552	Corps du texte : {0}
+1553	Mise en page
+1554	Couleur du papier
+1555	Parties du modèle
+1556	Choisissez une partie du livre et définissez ses propres valeurs. Un champ vide laisse la propriété au livre ; l’enregistrement conserve le modèle sans l’appliquer.
+1557	Retrait de première ligne
+1558	Exemple de paragraphe
+1559	Chapitre I
+1560	1. Note de bas de page
+1561	Une citation
+1562	CSS généré
+1563	Importer un modèle
+1564	Hériter
+1565	Copie de {0}
+1566	Thème du livre enregistré
+1567	Nouveau style
+1568	Le style d’origine du livre a été restauré ; les modifications du texte faites depuis sont conservées.
+1569	Aperçu du modèle du livre
+1570	Enregistrer et appliquer
+1571	Enregistrer les styles actuels comme nouveau thème
+1572	Couleur du texte
+1573	Graisse
+1574	Universitaire
+1575	Une palette de ce nom existe déjà.
+1576	Un thème du livre enregistré porte déjà ce nom. Choisissez un autre nom ou supprimez explicitement le jeu enregistré auparavant.
+1577	Un modèle intégré porte déjà ce nom.
+1578	Les thèmes du livre intégrés ne peuvent être ni supprimés ni écrasés. Enregistrez plutôt les styles actuels comme nouveau thème.
+1579	Choisissez une destination .bpdesign pour le modèle du livre.
+1580	Classique
+1581	L’enregistrement du modèle d’origine {0} est endommagé.
+1582	Le catalogue de palettes {0} est endommagé.
+1583	Le catalogue des thèmes du livre enregistrés est endommagé : {0}.
+1584	Un thème du livre exige une identité valide, au moins un style et un nom dont la longueur ne dépasse pas la limite (caractères : {0}).
+1585	Le thème du livre contient des définitions de styles nommés non valides ou répétées.
+1586	Littéraire
+1587	Minimaliste
+1588	Moderne
+1589	{0} ({1})
+1590	Technique
+1591	Le livre a changé avant l’application de ses couleurs ; choisissez-les de nouveau.
+1592	Le fichier du modèle du livre est illisible.
+1593	Le fichier du modèle du livre doit avoir un chemin différent de ceux de l’Original, de la Révision, du PDF et du projet.
+1594	La palette du modèle exige un nom et cinq couleurs hexadécimales.
+1595	Aucun modèle n’a été appliqué depuis l’ouverture du livre dans BookProof ; il n’y a donc pas de modèle d’origine à restaurer.
+1596	Le livre utilise déjà les couleurs de son modèle.
+1597	Les fichiers de modèle du livre de version {0} ne sont pas pris en charge.
+1598	Choisissez un style de remplacement d’une autre classe.
+1599	Choisissez une destination .bpstyles pour la bibliothèque de styles.
+1600	Choisissez au moins un style à fusionner, autre que le style conservé.
+1601	{0} ({1})
+1602	Aucun élément de la portée choisie ne peut recevoir le style de remplacement.
+1603	Choisissez au moins un style à importer.
+1604	{0} ne peut pas être importé de cette façon ; ajoutez une copie ou ignorez-le.
+1605	Appliquez ou abandonnez les brouillons de {0} avant d’y remplacer le style.
+1606	La bibliothèque de styles est illisible : elle doit contenir des définitions à identifiant unique et du CSS pris en charge.
+1607	La bibliothèque de styles doit avoir un chemin différent de ceux de l’Original, de la Révision, du PDF et du projet.
+1608	Cette version de BookProof lit la version 1 des bibliothèques de styles, pas la version {0}.
+1609	La sélection n’a aucune modification locale de style générée à intégrer. Appliquez d’abord une mise en forme locale.
+1610	Le style nommé ne peut pas déterminer {0} dans {1}, car une règle d’auteur plus forte s’applique. Aucune modification n’a été appliquée.
+1611	Choisissez uniquement des propriétés offertes par l’aperçu de la mise en forme locale.
+1612	Sélectionnez des paragraphes qui utilisent tous le style nommé cible avant de le mettre à jour.
+1613	{0} est une classe des feuilles de style propres au livre ; renommez plutôt la classe dans la source.
+1614	Seuls les styles inutilisés créés dans BookProof peuvent être supprimés. Dupliquez un style importé pour gérer une copie distincte.
+1615	Ce style est encore utilisé dans le livre. Appliquez un autre style à ces paragraphes avant de le supprimer.
+1616	L’utilisation des styles ne peut pas être vérifiée tant que des scripts ou du XML illisible peuvent y faire référence.
+1617	{0} : {1}
+1618	{0} hérité de {1}
+1619	{0} spécifié
+1620	Mise en forme des paragraphes
+1621	Importer un modèle du livre
+1622	Styles
+1623	Créer un style
+1624	Taille de police
+1625	Style de police
+1626	Modifier le thème
+1627	Nouveau thème
+1628	Feuille de style
+1629	Caractères spéciaux…
+1630	Effacer la mise en forme
+1631	Couleurs
+1632	Personnaliser les couleurs
+1633	Utiliser les couleurs du modèle
+1634	Caractères similaires
+1635	Cyrillique → latin
+1636	Joindre les mots coupés
+1637	Latin → cyrillique
+1638	Ligatures
+1639	Guillemets
+1640	Translittérer
+1641	Normalisation Unicode
+1642	Nettoyage des espaces
+1643	appliquée : {0} {{ {1} }} · {2}:{3}
+1644	remplacée : {0} {{ {1} }} · {2}:{3}
+1645	{0}, valeur calculée {1}, valeur spécifiée {2} {3}
+1646	Ouvrir la règle : {0}
+1647	Modifier le style…
+1648	Appliquer les couleurs
+1649	Appliquer les couleurs du livre
+1650	Réduire la police
+1651	Agrandir la police
+1652	Petites majuscules
+1653	Convertir en style un motif de paragraphe répété et approuvé
+1654	Paragraphes correspondants : {0}
+1655	Style optimisé
+1656	Aucun motif de paragraphe répété ne peut être converti en style de façon sûre dans cette portée.
+1657	Choisissez une portée et un mode d’optimisation valides.
+1658	Sélectionnez un motif proposé et approuvez un nom pour son nouveau style.
+1659	Sélectionnez du texte dans un seul élément, ou placez le curseur dans le corps du texte, pour ajouter des guillemets.
+1660	Titre {0}
+1661	Personnalisé
+1662	Personnaliser les couleurs du livre
+1663	Exporter le modèle du livre
+1664	Renommer le modèle du livre
+1665	Restaurer le modèle d’origine du livre
+1666	Saut de page
+1667	Le compteur de cette liste dépasse la plage d’entiers prise en charge. Vérifiez sa numérotation en vue Code.
+1668	Un ID de module est requis.
+1669	Le module « {0} » est inscrit deux fois.
+1670	Cycle de dépendances entre modules : {0}.
+1671	Le module « {0} » a un ID de dépendance vide ou répété.
+1672	Le module « {0} » a un ID de capacité vide ou répété.
+1673	Le module « {0} » exige le module désactivé « {1} ».
+1674	Inscrivez chaque participant de « {0} » avec une portée distincte par vue de document.
+1675	Le module « {0} » exige le module manquant « {1} ».
+1676	Commandes sans gestionnaire : {0}
+1677	Commande en double : {0}
+1678	Des emplacements de commande en attente sont déjà réalisés ou ne sont plus placés : {0}
+1679	Une commande de contenu doit avoir un identifiant.
+1680	La commande de contenu « {0} » doit avoir une définition dans le catalogue des commandes.
+1681	La commande de contenu « {0} » doit déclarer une capacité de source prise en charge.
+1682	Il manque à la commande de contenu « {0} » un gestionnaire pour une capacité de source requise.
+1683	Les préfixes de commande « {0} » et « {1} » se chevauchent.
+1684	Une commande doit avoir un identifiant.
+1685	Des définitions de commande répètent un ID ou un raccourci : {0}
+1686	Un module place la commande « {0} » sur « {1} », mais la commande ou la surface est inconnue.
+1687	Des modules placent plusieurs fois la commande « {0} » sur « {1} ».
+1688	Choisissez une capacité de document pour la commande.
+1689	Plusieurs gestionnaires revendiquent la capacité de document « {0} » pour cette commande.
+1690	Tout texte
+1691	Structure du livre
+1692	Regex .NET
+1693	Rechercher
+1694	Rechercher…
+1695	Document actuel
+1696	 · bloc {0}, texte {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Options de recherche
+1699	La recherche littérale respecte exactement les caractères Unicode. Mot entier traite les lettres, marques et chiffres Unicode et le trait de soulignement comme des caractères de mot. Regex utilise la correspondance UTF-16 de .NET, indépendante de la culture, avec des ancres multilignes, sans point monoligne implicite, et un délai maximal de {0} ms. Aucun accent n’est retiré et aucune normalisation n’est faite. Modifications utilise son propre filtre d’extraits, qui ignore la casse.
+1700	source brute, brouillons compris · ouvre la vue Code
+1701	Source brute
+1702	texte de relecture affiché, issu des sources et brouillons valides · ouvre l’éditeur actif (la plage en vue Code peut inclure du balisage)
+1703	Texte affiché
+1704	Résultats de la recherche
+1705	{0} · résultats : {1}{2} · {3}
+1706	EPUB de la Révision
+1707	{0} · {1} · {2} · Unicode, sans normalisation
+1708	 · {0}
+1709	 · ressources ignorées : {0}
+1710	 · correspondances qui franchissent un fichier ou un contenu généré, ou sans plage source fiable : {0}
+1711	 · ressources illisibles : {0}
+1712	Ignorer la casse
+1713	Littéral
+1714	Respecter la casse
+1715	Résultat suivant
+1716	Aperçu du remplacement
+1717	Aperçu de tous les remplacements
+1718	Résultat précédent
+1719	Source brute recherche dans les balises, les attributs et les caractères exacts de la source. Texte affiché recherche dans le texte de relecture visible, sans le texte masqué, les balises, les scripts ni les numéros de page et de référence ; la plage atteinte dans la source peut inclure du balisage intermédiaire.
+1720	Expression régulière (.NET)
+1721	Remplacer…
+1722	Le remplacement est du texte littéral. Les substitutions regex de capture ou de contexte ne sont pas prises en charge. Le remplacement dans le texte affiché préserve la structure en ligne et échappe le texte inséré ; la source brute doit rester du XHTML valide.
+1723	Outils de remplacement
+1724	Source de la Révision
+1725	Actions
+1726	Tout
+1727	Fichiers
+1728	Représentation recherchée
+1729	Cible de la recherche
+1730	Sélectionnez une cible de recherche et saisissez du texte.
+1731	Annuler le remplacement
+1732	Unicode · accents conservés, sans normalisation
+1733	Mot entier
+1734	Colonne
+1735	Atteindre la ligne
+1736	Atteindre la ligne source
+1737	Ligne
+1738	Colonne source
+1739	Ligne source
+1740	Toutes les notes
+1741	Auxiliaire ·
+1742	Livre {0} {1}{2}
+1743	D’après les titres — le livre n’a pas de table des matières
+1744	{0} (cible manquante)
+1745	Aucun titre correspondant.
+1746	Tout développer
+1747	Tout réduire
+1748	Développer {0}
+1749	Réduire {0}
+1750	Afficher le chapitre actuel
+1751	Atteindre le chapitre ou la section
+1752	Révision modifiable
+1753	{0} · {1} · {2} · {3} · octets appliqués : {4:N0}
+1754	Filtrer le sommaire
+1755	Polices
+1756	Atteindre l’appel de note
+1757	Atteindre la note
+1758	Images
+1759	Il n’y a pas d’endroit antérieur dans l’historique du sommaire.
+1760	Il n’y a pas d’endroit ultérieur dans l’historique du sommaire.
+1761	Il n’y a pas de titre précédent dans ce livre.
+1762	Il n’y a pas de titre suivant dans ce livre.
+1763	La note n’est pas dans le livre
+1764	L’appel de note n’a pas d’identifiant
+1765	Aucun appel ne mène à cette note
+1766	Note sans appel
+1767	les brouillons non appliqués ne sont pas listés
+1768	Notes affichées
+1769	Notes affichées : {0} sur {1} · avec problèmes : {2}
+1770	Avec problèmes
+1771	Autres
+1772	Package et navigation
+1773	Numéro de page imprimé de l’EPUB : {0}. Il ne s’agit ni d’une feuille de l’éditeur ni de l’index physique du PDF.\n{1} · ligne source {2}
+1774	, lecture seule
+1775	 · Lecture seule
+1776	{0} ({1})
+1777	Notes de fin
+1778	Notes
+1779	Ressources
+1780	Rechercher des notes
+1781	{0} · {1} · {2} · ligne source {3} · {4}
+1782	{0}\n{1} · ligne source {2}
+1783	Styles
+1784	Texte
+1785	Extrait de modification appliquée
+1786	Modifications · ouvrez d’abord un Original et une Révision à comparer.
+1787	Modifications · filtre {0} · résultats : {1} · extraits de la comparaison appliquée
+1788	Document actuel · {0} · {1}
+1789	{0} · saisissez du texte. Recherche {1} · {2}
+1790	Source brute
+1791	Texte de relecture affiché
+1792	EPUB de la Révision
+1793	Les résultats ont changé ; relancez Rechercher.
+1794	Recherche… · traitement local
+1795	{0} · {1} · correspondance dans le texte affiché · {2} · source {3}:{4}
+1796	{0} · {1} · correspondance dans la source {2}:{3}
+1797	Le livre a changé depuis la recherche dans le texte affiché. Relancez Rechercher.
+1798	La source a changé depuis cette recherche. Relancez Rechercher.
+1799	Entrée exécute la commande sélectionnée · Échap ferme
+1800	Commandes correspondantes

@@ -1,0 +1,300 @@
+1201	Constatări de validare
+1202	Ciorne nevalidate, excluse din raport
+1203	Nicio constatare de validare.
+1204	Validat la {0:u} · Versiunea verificată a proiectului: {1} · Exportat din versiunea {2}
+1205	Rezultatele validării conținutului aplicat sunt învechite.
+1206	Erori: {0} · Avertismente: {1}
+1207	Raport de validare BookProof
+1208	Validare EPUB
+1209	Editare profil de validare…
+1210	Deschidere problemă de validare anterioară din listă
+1211	Deschidere problemă de validare următoare din listă
+1212	Nu este afișată nicio problemă de validare. Rulați validarea sau alegeți altă severitate ori categorie.
+1213	Nu este afișată nicio constatare de accesibilitate. Rulați auditul de accesibilitate sau modificați filtrele.
+1214	Afișare probleme de validare de orice severitate
+1215	Afișare numai erori de validare
+1216	Afișare numai avertismente de validare
+1217	Afișare numai sugestii de validare
+1218	Rulare EPUBCheck
+1219	EPUBCheck nu este inclus în această versiune. Verificările interne BookProof nu sunt EPUBCheck și nu raportează niciodată rezultatul acestuia; rulați EPUBCheck separat înainte de publicare.
+1220	Oprire validare în curs
+1221	Nu rulează nicio validare.
+1222	Aplicare formatare inline copiată
+1223	Aldin
+1224	Teme pentru carte
+1225	Golire formatare inline directă
+1226	Copiere formatare inline
+1227	Copiați mai întâi formatarea inline de la un cursor sau dintr-o selecție de text.
+1228	Creare stil denumit
+1229	Ștergere stil
+1230	Inserare spațiu neseparator
+1231	Inserare cratimă opțională
+1232	Cursiv
+1233	Modificare stil denumit
+1234	Spațiul neseparator a fost inserat în ciornă.
+1235	Optimizare stiluri
+1236	Litere mari/mici
+1237	Liniuță
+1238	Variante de liniuță…
+1239	litere mici
+1240	Perechi de ghilimele…
+1241	Ca în propoziție
+1242	Caracter special
+1243	Indice
+1244	Exponent
+1245	MAJUSCULE
+1246	Selectați mai întâi un paragraf editabil din revizie.
+1247	Selectați mai întâi textul de formatat.
+1248	Cratima opțională a fost inserată în ciornă.
+1249	Tăiat
+1250	Corecții tipografice
+1251	Subliniat
+1252	Actualizare stil din selecție
+1253	Aplicare stil: {0}
+1254	Aplicare optimizare
+1255	Aplicare proprietate: {0}
+1256	Aplicare la paragrafele selectate
+1257	Aplicare corecții revizuite
+1258	Legarea cuvintelor configurate de cuvântul următor printr-un spațiu neseparator
+1259	Câmpurile goale moștenesc valorile cărții. Declarațiile inline existente și regulile !important pot avea prioritate față de un stil denumit.
+1260	Nume design
+1261	Burgund
+1262	Cerneală clasică
+1263	Pădure
+1264	Monocrom
+1265	Ocean
+1266	Birou
+1267	Gresie
+1268	Ardezie
+1269	Cartea sau ciornele ei s-au modificat cât timp dialogul de stil era deschis. Redeschideți dialogul pentru a verifica stilurile curente.
+1270	Răsfoire teme…
+1271	Schimbare…
+1272	{0}   {1} ({2})
+1273	Fontul a fost aplicat textului selectat din revizie.
+1274	Fontul nu a putut fi aplicat: {0}
+1275	Caracter inserat
+1276	Stiluri de caracter
+1277	Alegeți o culoare: {0}
+1278	Alegeți o familie de fonturi
+1279	Restrângere galerie
+1280	Negru
+1281	Albastru închis
+1282	Verde închis
+1283	Roșu închis
+1284	Gri
+1285	Formatarea inline copiată a fost aplicată textului selectat din ciornă.
+1286	Creare stil
+1287	Creare design de carte
+1288	Creare stil din selecție
+1289	Liniuță lungă
+1290	Liniuță medie
+1291	Liniuță pentru cifre
+1292	Bară orizontală
+1293	Cratimă
+1294	Cratimă-minus
+1295	Semnul minus
+1296	Cratimă neseparatoare
+1297	Cratimă opțională
+1298	Decorare
+1299	Micșorare {0}
+1300	Ștergere {0}
+1301	Formatarea directă a fost aplicată paragrafelor selectate.
+1302	Paragrafe selectate: {0}. Se modifică numai proprietățile bifate. Proprietățile nebifate și stilurile denumite comune își păstrează valorile existente. Introduceți lungimile CSS cu unități acolo unde sunt necesare.
+1303	Selecția de paragrafe sau sursa ei s-a modificat cât timp dialogul era deschis. Deschideți din nou formatarea paragrafelor pentru selecția curentă.
+1304	Duplicare {0}…
+1305	Liniuță lungă (—)
+1306	Liniuță medie (–)
+1307	Ghilimele englezești
+1308	Stilurile existente își păstrează tagul semantic. Creați un stil nou pentru a alege alt tag.
+1309	Familie de fonturi
+1310	Dimensiune (em, pt, px, %)
+1311	Treceți cu indicatorul pentru previzualizare · Clic pentru aplicare
+1312	Ghilimele unghiulare
+1313	Titlu
+1314	Evidențiere
+1315	Albastru
+1316	Verde
+1317	Fără evidențiere
+1318	Roz
+1319	Galben
+1320	{0}\n\nID: {1}\nClasă: {2}
+1321	Mărire {0}
+1322	Formatarea inline directă a fost golită în ciorna activă.
+1323	Formatarea inline a fost copiată. Selectați textul de destinație și alegeți „Aplicare formatare inline copiată”.
+1324	Formatarea inline a fost actualizată în ciorna comună. Se poate anula; aplicați ciorna pentru a o trece în revizie.
+1325	 · elementul {0}
+1326	Introduceți un punct de cod Unicode pe care XHTML îl poate stoca.
+1327	[invizibil]
+1328	Unire a rândurilor probabil rupte de OCR
+1329	Păstrare tag existent
+1330	Indent la stânga
+1331	Interlinia paragrafelor selectate a fost modificată · „Anulare” o restaurează
+1332	Dublă
+1333	Simplă
+1334	Ghilimele jos/sus
+1335	Gestionare stiluri
+1336	Mixt
+1337	{0} — mixt: {1}
+1338	Modificare {0}…
+1339	Modificare stil
+1340	Stilul denumit nefolosit a fost șters. Se poate anula.
+1341	{0} a fost actualizat din selecție. Formatarea locală independentă s-a păstrat. Se poate anula.
+1342	 · nicio clasă denumită
+1343	Niciun paragraf selectat.
+1344	Cartea nu are stiluri de utilizator nefolosite.
+1345	Cuvinte de legat, separate prin virgulă
+1346	NFC · Compunere caractere
+1347	NFD · Descompunere caractere
+1348	Normalizare diacritice descompuse (NFC)
+1349	Includere spații neseparatoare
+1350	Păstrare spații neseparatoare
+1351	Substituții literale opționale, câte una pe linie: vechi => nou. Regulile rulează în ordine și țin seama exact de literele mari și mici. Normalizarea diacriticelor nu ghicește niciodată accentele lipsă.
+1352	Substituții OCR literale
+1353	După
+1354	Optimizarea stilurilor a fost aplicată. Fișiere: {0}. Se poate anula.
+1355	Înainte
+1356	Curățare prudentă
+1357	Consolidare formatare generată
+1358	Tot fișierul EPUB
+1359	Previzualizați curățarea stilurilor generate în domeniul ales. Stilurile autorului, semantica și textul se păstrează. Cazurile nesigure sunt omise. Modul de refactorizare propune stiluri denumite și cere întotdeauna aprobarea.
+1360	Mod de optimizare
+1361	Se pregătește previzualizarea optimizării stilurilor…
+1362	Verificați modificările exacte propuse în sursă. „Revocare” lasă revizia neschimbată. „Aplicare” le scrie pe toate deodată; „Anulare” restaurează revizia precedentă.
+1363	Sugestii de refactorizare
+1364	Selectați un model de paragraf care se repetă și aprobați numele noului stil. Previzualizarea arată codul CSS comun și modificările exacte din XHTML. Codul CSS importat rămâne intact. Aplicarea creează o singură tranzacție reversibilă.
+1365	Domeniu
+1366	Numele stilului aprobat
+1367	Proprietăți eliminate: {0} · Elemente span eliminate: {1} · Elemente span îmbinate: {2} · Reguli nefolosite eliminate: {3} · Modele consolidate: {4} · Omise: {5}
+1368	Paragrafele selectate încep acum pe o pagină nouă în cititoarele cu paginație; „Anulare” elimină sfârșitul de pagină.
+1369	Paragrafele selectate au fost aliniate cu o clasă CSS reutilizabilă · „Anulare” le restaurează
+1370	Modificarea paragrafului nu a putut fi aplicată: {0}
+1371	Stilul de paragraf a fost aplicat · CSS reutilizabil · Se poate anula
+1372	Stiluri de paragraf
+1373	Tag de paragraf
+1374	Tagul paragrafelor selectate a fost modificat · „Anulare” îl restaurează
+1375	Se pregătește previzualizarea corecțiilor…
+1376	Previzualizare corecții
+1377	Moștenit de la {0}: {1}
+1378	Setat direct pe acest element (atributul style): {0}. Are prioritate față de stilurile elementului.
+1379	Setat de {0} în {1}, linia {2}: {3}
+1380	{0} … {1}   {2}
+1381	Ghilimelele au fost inserate.
+1382	Convenție pentru ghilimele
+1383	Englezești duble
+1384	Englezești simple
+1385	Ghilimele unghiulare
+1386	Jos-sus (Europa Centrală)
+1387	Jos-sus (sârbă, germană)
+1388	Ghilimele unghiulare inversate
+1389	Ghilimele unghiulare simple
+1390	Drepte duble
+1391	Drepte simple
+1392	Folosire convenție a limbii
+1393	Eliminare cratime opționale
+1394	Eliminare cratime opționale
+1395	Eliminare
+1396	Redenumire design
+1397	Designul își păstrează identitatea, stilurile și starea aplicată; paleta de culori a cărții nu se modifică.
+1398	Redenumire design „{0}”
+1399	Redenumire {0}
+1400	Redenumire
+1401	Noul nume schimbă numai felul în care BookProof afișează stilul. Selectorul lui {0} și toate referințele la el din carte rămân neschimbate.
+1402	Înlocuire ghilimele drepte
+1403	Design de carte
+1404	Designuri de carte
+1405	Creare stil din selecție
+1406	Implicit
+1407	Export bibliotecă de stiluri
+1408	Import bibliotecă de stiluri
+1409	Îmbinare stiluri similare
+1410	Mai multe stiluri
+1411	Mai multe designuri de carte
+1412	Roșu
+1413	Eliminare stiluri nefolosite
+1414	Înlocuire stil
+1415	Indent la dreapta
+1416	Salvare design curent ca temă…
+1417	Salvare stil
+1418	Stil salvat: {0} · {1} · CSS reutilizabil
+1419	Selectați un paragraf în „Proiectare” sau plasați cursorul din „Cod” într-un paragraf.
+1420	Selectați mai întâi un paragraf din sursa activă.
+1421	{0} · paragraful {1}{2}{3}
+1422	{0} · paragrafe selectate: {1}
+1423	Text selectat
+1424	[cratimă opțională]
+1425	Spațiu după
+1426	Spațiu înainte
+1427	S-a creat stilul {0} cu selectorul {1}; aplicați-l din galerie.
+1428	Proprietăți declarate de acest stil: {0}. Moștenite de la carte: {1}.
+1429	Noul stil {0} pornește de la {1}. Bifați proprietățile locale pe care să le definească; paragrafele selectate și celelalte stiluri rămân neschimbate.
+1430	{0} variantă
+1431	Import
+1432	Adăugare
+1433	{0} — intră în conflict cu {1}
+1434	Adăugare ca copie
+1435	Fiecare definiție este validată înainte de orice modificare. Definițiile aflate în conflict sunt propuse inițial drept copii cu o clasă nouă, așa că stilurile existente rămân; „Înlocuire” păstrează clasa existentă și referințele ei. Importul este un singur pas pentru „Anulare”.
+1436	Înlocuire definiție existentă
+1437	Omitere
+1438	Apariții ale stilului {0}
+1439	Clase
+1440	Efectul la prima utilizare
+1441	Cartea nu are clase.
+1442	Găsire apariții…
+1443	Salt la prima utilizare
+1444	Toate clasele cărții: de unde provin, ce reguli le numesc, cât de des sunt folosite și ce efect au la prima utilizare.
+1445	Modificare definiție…
+1446	Nicio foaie de stil a cărții nu definește această clasă.
+1447	Catalogul de stiluri nu are un stil pentru această clasă, așa că ea se editează în foaia ei de stil.
+1448	Niciun element nu poartă această clasă, așa că nu există niciun efect de afișat.
+1449	Deschidere regulă
+1450	S-a deschis {0} din inventarul de clase.
+1451	{0} are o eroare sau s-a modificat după citirea claselor, așa că nu s-a deschis nimic.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Se citesc clasele cărții…
+1454	{0} · utilizări: {1} · documente: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · în interiorul {3}
+1457	Reguli care numesc clasa
+1458	Export
+1459	Definițiile bifate se scriu, cu selectorii, unitățile și valorile lor CSS, într-o bibliotecă versionată pe care o pot importa și alte cărți. Cartea nu se modifică.
+1460	Definiții de stil exportate în {1}: {0}.
+1461	Îmbinare
+1462	Stilurile care definesc același tag cu aceleași proprietăți sunt bifate inițial. Titlurile, citatele și alte roluri rămân separate, dacă nu le bifați.
+1463	Stiluri de îmbinat în acesta
+1464	Referințe care trec la stilul păstrat: {0}; definiții care ies din catalog: {1}.
+1465	Stilul păstrat
+1466	Nume
+1467	Încă nefolosit în această carte.
+1468	CSS-ul cărții
+1469	Stil predefinit
+1470	Formatare directă
+1471	Stil denumit
+1472	Nedefinit
+1473	{0} ¶
+1474	Previzualizare stil
+1475	Stilul a fost redenumit în {0}; selectorul lui {1} este neschimbat.
+1476	Referințe la {1} înlocuite cu {2}: {0}; „Anulare” le restaurează.
+1477	Înlocuire
+1478	Documentul curent ({0})
+1479	La fiecare element potrivit se modifică numai clasa stilului ales. Celelalte clase, stilurile inline și formatările locale se păstrează, iar înlocuirea este un singur pas pentru „Anulare”.
+1480	Elemente potrivite
+1481	Păstrat: {0} · paragraful {1} · <{2}> {3} (stilul de înlocuire necesită alt tag)
+1482	Stil de înlocuit
+1483	Referințe care vor fi înlocuite: {0}; păstrate: {1}.
+1484	Cu stilul
+1485	{0} (stilul curent folosește {1})
+1486	Actualizați stilul comun {0} ({1}) din paragrafele selectate ({2}). Numărul elementelor din carte care îl folosesc: {3}. Se preiau numai proprietățile locale bifate; câmpurile mixte necesită o valoare explicită. Formatările locale independente se păstrează. „Revocare” lasă cartea neschimbată.
+1487	Cartea s-a modificat cât timp utilizarea stilurilor era deschisă; deschideți din nou „Utilizare stiluri”.
+1488	Paragrafe care folosesc {0}: {1}
+1489	Numără toate elementele cărții aplicate care poartă clasa fiecărui stil, inclusiv utilizările inline și elementele cu mai multe clase. Un paragraf fără clasă de stil folosește stilul implicit al tagului său.
+1490	Acest stil nu este folosit în carte.
+1491	{0} — utilizări: {1}
+1492	S-a deschis utilizarea stilului din {0}, paragraful {1}.
+1493	{0} · paragraful {1} · <{2}> {3}
+1494	Elemente din această carte care îl folosesc: {0}; salvarea le modifică pe toate.
+1495	Definiții de stil importate din {1}: {0}; „Anulare” le elimină.
+1496	Stiluri îmbinate în {1}: {0}; referințe mutate: {2}. „Anulare” le restaurează.
+1497	Judecata de gust\nUn stil denumit păstrează unitatea cărții.
+1498	{0} → {1} · {2}
+1499	Modificările se fac numai după previzualizare și aplicare. Alegeți o limbă pentru ghilimele, legarea cuvintelor și regulile OCR; textele marcate cu altă limbă rămân intacte. Textul fără limbă folosește limba aleasă. Engleza, sârba, germana și franceza au convenții implicite pentru ghilimele. Codul, referințele și marcajul sunt protejate.
+1500	Eticheta limbii

@@ -1,0 +1,300 @@
+4501	Afișaj
+4502	Marcatori de pagină
+4503	Nu există ciorne modificate.
+4504	Export blocat de erori de validare. Deschideți Validare pentru a verifica revizia aplicată.
+4505	Validarea nu a reușit. Rulați Validare după corectarea profilului sau a datelor de intrare: {0}
+4506	Vizualizare
+4507	Așteptați să se încheie scrierea fișierului curent.
+4508	Așteptați să se încheie exportul EPUB.
+4509	Așteptați să se încheie salvarea proiectului.
+4510	Așteptați să se încheie exportul raportului.
+4511	Așteptați să se încheie exportul bibliotecii de stiluri.
+4512	Această ediție nu include acel spațiu de lucru.
+4513	Proiectul s-a modificat cât timp confirmarea era deschisă. Repetați operația.
+4514	Aspect automat al panourilor
+4515	S-a restaurat aspectul automat al panourilor · folosiți Panouri sau Căutare comenzi pentru a afișa un instrument
+4516	Echilibrare coloane surse
+4517	Panou explorator carte
+4518	Structura cărții a fost reîmprospătată din ciornele curente
+4519	Panou modificări
+4520	Restrângere sau extindere panglică
+4521	Mod comparare
+4522	Panou corecție
+4523	Renunțare la ciorna activă
+4524	Andocare, detașare, fixare sau ascundere instrumente ale spațiului de lucru
+4525	Mod editare
+4526	Panou Găsire în EPUB
+4527	Salt la eroarea care blochează salvarea sau exportul
+4528	Ascundere inspector
+4529	Panou inspector
+4530	Încărcare aspect salvat al spațiului de lucru Comparare
+4531	Încărcare aspect salvat al spațiului de lucru Editare
+4532	Încărcare aspect salvat al spațiului de lucru PDF în trei
+4533	Nicio editare de refăcut în ciorna activă; aplicați ciornele sau renunțați la ele înainte de a reface o tranzacție aplicată.
+4534	Nicio editare de anulat în ciorna activă; aplicați ciornele sau renunțați la ele înainte de a anula o tranzacție aplicată.
+4535	Deschideți o sursă de carte înainte de a folosi sau a salva un aspect al spațiului de lucru.
+4536	Deschideți un EPUB pentru a folosi aspectul Editare.
+4537	Deschideți originalul, revizia și PDF-ul pentru aspectul PDF în trei.
+4538	Panou aliniere PDF
+4539	Refacere în ciorna activă sau a tranzacției aplicate
+4540	Reîmprospătare structură carte
+4541	Resetare aspect curent al spațiului de lucru la valorile implicite
+4542	Redimensionare coloane surse de la tastatură
+4543	Eliminare sursă EPUB curentă
+4544	Eliminare sursă OCR originală
+4545	Salvare aspect curent al spațiului de lucru în acest proiect
+4546	Afișați mai întâi cel puțin două coloane surse.
+4547	Resursa activă nu are nicio ciornă la care să se renunțe.
+4548	Comparație PDF în trei
+4549	Comparație în doi
+4550	Anulare în ciorna activă sau a tranzacției aplicate
+4551	Panou validare
+4552	S-a restaurat aspectul implicit {0} · sloturile salvate s-au păstrat
+4553	 (implicit)
+4554	S-a încărcat aspectul {0}{1} · ciornele și pozițiile de citire s-au păstrat
+4555	Aspectul {0} a fost stocat în acest proiect · salvați proiectul pentru a-l păstra
+4556	S-a încărcat aspectul „{0}”; ciornele și pozițiile de citire s-au păstrat
+4557	 (salvat)
+4558	Aspectele nu au putut fi scrise în preferințe; nu s-a modificat nimic
+4559	Aspectul „{0}” nu mai este salvat
+4560	Aspectul „{0}” a fost salvat cu preferințele
+4561	Aspecte salvate actualizate: {0}
+4562	Spații de lucru proprii actualizate: {0}
+4563	Se încheie scrierea fișierului înainte de închidere…
+4564	Se scrie un fișier. Editările noi rămân nesalvate.
+4565	Așteptați să se încheie modificarea documentului.
+4566	Reîmprospătare structură
+4567	Eliminat din proiect: {0}; salvați pentru a păstra modificarea.
+4568	Originalul iese din proiect împreună cu calibrarea paginilor, iar comparația și deciziile de revizuire nu mai sunt valabile. Revizia și fișierul original de pe disc rămân neschimbate.
+4569	Revizia iese din proiect împreună cu istoricul de editare, iar comparația și deciziile de revizuire nu mai sunt valabile. Originalul și fișierul EPUB de pe disc rămân neschimbate; exportați sau salvați mai întâi pentru a păstra editările.
+4570	Ciorne neaplicate ale reviziei la care se renunță: {0}.
+4571	Așteptați să se încheie scrierea fișierului înainte de a înlocui o carte.
+4572	Editare EPUB · procesare locală
+4573	Meniul aplicației
+4574	Salvați sau deschideți mai întâi un proiect.
+4575	Istoricul s-a modificat cât timp prezentarea lui era deschisă. Redeschideți-o înainte de a alege un pas.
+4576	Versiunea de recuperare este deteriorată și nu poate fi restaurată.
+4577	Temă luminoasă
+4578	Temă întunecată
+4579	Grafit
+4580	Luminos cald
+4581	Tema sistemului
+4582	Comutare hârtie întunecată a documentului
+4583	Limba interfeței: Sistem
+4584	Limba interfeței: English
+4585	Limba interfeței: Srpski (latinica)
+4586	Limba interfeței: Српски (ћирилица)
+4587	{0} editarea ciornei {1} · istoric comun Cod/Proiectare · cartea aplicată este neschimbată
+4588	S-a refăcut
+4589	S-a anulat
+4590	Restrângere panglică
+4591	{0} ({1})
+4592	Extindere panglică
+4593	Nu s-a putut finaliza {0}: {1}
+4594	O eroare neașteptată a întrerupt {0}. S-a salvat un raport de diagnosticare în {1}.
+4595	O eroare neașteptată a întrerupt {0}. Raportul de diagnosticare nu a putut fi salvat.
+4596	Resetare aspect
+4597	Gestionare aspecte…
+4598	Gestionare spații de lucru…
+4599	Salvare aspect curent…
+4600	Import spațiu de lucru…
+4601	Export spațiu de lucru…
+4602	Particularizare spațiu de lucru și panglică…
+4603	Ciornele s-au modificat cât timp lista era deschisă. Redeschideți-o înainte de a alege o acțiune.
+4604	Revocare operații în curs
+4605	Operațiile în curs au fost revocate · spațiul de lucru păstrează rezultatele afișate
+4606	{0} (+{1})
+4607	Licențe și notificări BookProof
+4608	Spațiul meu de lucru
+4609	Spațiul de lucru {0} a fost exportat în {1}.
+4610	Acel spațiu de lucru nu mai este păstrat.
+4611	Comparare
+4612	Copiere
+4613	Decupare
+4614	EPUB
+4615	Editare
+4616	Fișier
+4617	Selectare totală
+4618	Sursă
+4619	Spațiu de lucru
+4620	Alegere limbă a interfeței…
+4621	Căutare după numele propriu sau englezesc
+4622	Sistem ({0})
+4623	{0} · afișează interfața în {1}, nu într-o traducere proprie
+4624	{0} · acest dispozitiv nu are niciun font pentru această scriere
+4625	Nicio limbă disponibilă nu are acest nume.
+4626	Schimbarea se aplică imediat. Cartea, limba ei și ciornele rămân așa cum sunt.
+4627	Linkul „{0}” indică o resursă sau un fragment care nu există în carte.
+4628	Link întrerupt
+4629	Tagul exact din sursă nu poate fi localizat; curățarea a fost revocată.
+4630	Alegeți un element XHTML sau documentul XHTML curent.
+4631	Alegeți Tag, Moștenire sau Limbă necunoscută.
+4632	Curățarea ar modifica conținutul text; sursa s-a păstrat.
+4633	Verificare CSS
+4634	ID-ul „{0}” este deja folosit în acest document.
+4635	ID duplicat
+4636	Codul CSS nu a putut fi formatat în siguranță. Sursa s-a păstrat.
+4637	Formatarea ar modifica conținutul XML; sursa s-a păstrat.
+4638	Moștenire limbă
+4639	Editarea limbii necesită o singură rădăcină de document XHTML.
+4640	{0} la poziția {1} din sursă
+4641	Selectați text în interiorul unui singur paragraf acceptat. Lăsați în afara intervalului înlocuit marcatorii de pagină, linkurile notelor și elementele întregi cu ID.
+4642	Eliminare atribut class gol (selectorii de atribut se pot schimba)
+4643	Eliminare nume de clase repetate (selectorii după valoarea exactă se pot schimba)
+4644	Redenumire {0} în {1} (accentuare semantică; selectorii CSS se pot schimba)
+4645	Setare limbă
+4646	Formatare atribute tag
+4647	Profilul activ nu permite ambele atribute de limbă la acest element. „Moștenire” poate elimina atributele de limbă existente.
+4648	Destinația pentru limba documentului este învechită.
+4649	Destinația pentru limbă nu mai este disponibilă.
+4650	Sursa s-a modificat. Redeschideți dialogul de limbă pentru destinația curentă.
+4651	Proprietate CSS necunoscută: „{0}”.
+4652	Atribut permis de profilul activ; introduceți explicit valoarea
+4653	Nume de atribut
+4654	Valoare {0}
+4655	Clasă din profilul activ, din carte sau din foaia de stil
+4656	Tag de închidere
+4657	Regulă at
+4658	Regulă at CSS; completați explicit preludiul și blocul
+4659	Element permis de profilul activ
+4660	ID folosit în carte
+4661	Proprietate CSS
+4662	Proprietate CSS sau particularizată; introduceți explicit valoarea
+4663	Resursă locală
+4664	Selector
+4665	Cuvânt-cheie acceptat de această proprietate
+4666	Proprietate particularizată
+4667	Proprietate particularizată declarată în foile de stil ale cărții
+4668	Nume de tag XHTML; completați explicit restul sintaxei tagului
+4669	Nume de element
+4670	ID din resursa curentă
+4671	Resursă EPUB locală sau fragment ca destinație
+4672	ID nefolosit din resursa curentă
+4673	Atribut definit de acest format pentru element; introduceți explicit valoarea
+4674	Element permis aici de acest format; completați explicit restul sintaxei tagului
+4675	Valoare definită de acest format pentru atribut
+4676	Bloc CSS
+4677	Adăugare atribut
+4678	Se aplică acestei destinații și descendenților ei din acest fișier. Limba pachetului EPUB și celelalte fișiere rămân neschimbate.
+4679	Aplicare atribute
+4680	Aplicare limbă la destinație
+4681	Aplicare la destinație
+4682	Modificați, eliminați sau adăugați atribute permise de profilul activ. Un ID modificat se actualizează în toate linkurile și referințele la el; un ID încă folosit nu poate fi eliminat, iar ID-urile rămân unice. Aplicarea confirmă ciornele în așteptare împreună cu această modificare, ca un singur pas pe care „Anulare” îl desface.
+4683	Atributele elementului <{0}>
+4684	Etichetă de limbă BCP 47
+4685	Alegeți o setare de limbă.
+4686	Curățare HTML · verificați înainte de a modifica ciorna
+4687	Conversie b/i în strong/em semantice
+4688	Limba documentului HTML curent
+4689	Fișierul HTML curent
+4690	Sursa XHTML curentă
+4691	Nu există suficiente dovezi pentru a sugera o limbă.
+4692	{0} ({1}) · {2}
+4693	Selectați un pasaj mai lung pentru a identifica limba.
+4694	Selecția conține mai multe sisteme de scriere.
+4695	Încredere medie
+4696	Încredere ridicată
+4697	Atribute element
+4698	 #{0}
+4699	Limba elementului
+4700	Element <{0}>
+4701	Atributele lang și xml:lang existente diferă; aplicarea unei etichete le setează pe amândouă la valoarea aleasă.
+4702	Moștenire de la părinte
+4703	Limbă XHTML moștenită: {0}
+4704	Limbile conținutului
+4705	{0} · intervale de text: {1}
+4706	Declarată la element
+4707	Conținutul folosește mai multe limbi.
+4708	Metadatele pachetului EPUB · {0}
+4709	{0} · Poziție în sursă {1} · Lungime {2} · {3}
+4710	Setare de limbă
+4711	Etichetă de limbă
+4712	Eroare de validare a limbii
+4713	Valoare
+4714	nedeclarată
+4715	Previzualizare Curățare HTML
+4716	Editări propuse: {0} · nodurile de text neschimbate · niciun element eliminat sau reordonat. Atributele class și tagurile de accentuare pot schimba potrivirea CSS, semantica de accesibilitate și aspectul. Verificați mai jos sursa exactă. EPUB-ul aplicat rămâne neschimbat până la „Aplicare ciorne”.
+4717	Sursă XHTML propusă
+4718	Eliminare
+4719	Eliminare atribute class goale
+4720	Eliminare {0}
+4721	Eliminare nume de clase repetate
+4722	Elimină atributele de limbă ale acestei destinații și folosește limba moștenită.
+4723	Limbile cărții
+4724	Detectare limbă
+4725	Sârbă (chirilică)
+4726	Sârbă (latină)
+4727	Setează atât lang, cât și xml:lang la această destinație. Majusculele etichetei de limbă se normalizează.
+4728	Golește ambele atribute de limbă și marchează astfel explicit limba acestei destinații ca necunoscută.
+4729	{0}{1} · sursă {2}:{3}
+4730	Verificați modificările înainte de a le aplica. Proza din documentele cu stiluri de autor și alt conținut sensibil la spații albe rămân intacte.
+4731	Opțiuni de formatare a sursei
+4732	Împărțire linii lungi din sursă
+4733	Indentare cu tabulatori
+4734	Lățime preferată a liniei, în coloane
+4735	{0} (editări: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Profilul activ nu permite aici atribute de limbă. „Moștenire” le poate elimina.
+4738	necunoscută
+4739	Limbă necunoscută (atribute goale)
+4740	Utilizare previzualizare ca ciornă
+4741	Lipsește gramatica de sursă inclusă: {0}
+4742	Faceți clic pentru a selecta o linie din sursă. Sus/Jos, Page Up/Page Down, Home și End navighează între linii. Harta nu este una a paginilor tipărite sau PDF.
+4743	Pliere regiuni din sursă
+4744	Copiere sursă selectată
+4745	Depliere regiuni din sursă
+4746	Pliere
+4747	Salt la tagul XML pereche
+4748	 · doar în citire
+4749	Selectare sursă resursă
+4750	Plierea și potrivirea în sursă sunt indisponibile: {0}
+4751	Atribute…
+4752	Previzualizare Curățare HTML…
+4753	Completare XHTML…
+4754	Limba documentului HTML curent…
+4755	Limba elementului…
+4756	Găsire în sursa curentă…
+4757	{0} · {1}: {2}
+4758	Formatare atribute din sursă
+4759	Salt la linie și coloană…
+4760	Salt la paranteza CSS pereche
+4761	Deschidere referință locală
+4762	{0} · {1} · ansamblul sursei · linii: {2} · linia cursorului {3}
+4763	Redenumire element conținător…
+4764	Înlocuire în sursa curentă…
+4765	Comutare pliere curentă
+4766	Desfacere element inline conținător
+4767	Încadrare selecție…
+4768	 · eroare de sintaxă la linia {0}
+4769	Lipire
+4770	Potrivire cu stilul destinației
+4771	Mod de lipire
+4772	Text simplu
+4773	Previzualizare text din clipboard
+4774	Textul simplu folosește stilul paragrafului. Formatarea acceptată păstrează accentuarea semantică și linkurile externe sigure. Potrivirea cu destinația păstrează stilul inline curent. Scripturile, evenimentele, obiectele încorporate, ID-urile din clipboard și codul CSS importat se elimină. Lipiți într-un singur paragraf; marcatorii de pagină, linkurile notelor și ID-urile existente rămân protejate.
+4775	Formatare acceptată
+4776	Redenumire element
+4777	Redenumiți elementul care conține selecția din sursă. Tagurile inline pot deveni alte taguri inline acceptate; paragrafele și titlurile pot deveni alte taguri de paragraf sau de titlu. ID-urile și toate atributele se păstrează. Potrivirea CSS și semantica se pot schimba.
+4778	Redenumire element sursă
+4779	Încadrare selecție
+4780	Încadrați conținut de frază întreg din interiorul elementului body XHTML. Textul și marcajul existent se păstrează. Noul tag semantic poate schimba stilul.
+4781	Încadrare selecție din sursă
+4782	Tag XHTML
+4783	După
+4784	După · {0}
+4785	Înainte
+4786	Înainte · {0}
+4787	Potriviri: {0} · fișiere: {1} · Înainte / După · text de înlocuire literal (fără substituție regex)\nModificările rămân ciorne de sursă. „Anulare înlocuire” restabilește tot acest lot; „Aplicare ciorne” îl aplică.
+4788	Previzualizare înlocuire
+4789	„Înlocuire peste tot” necesită rezultate complete, fără trunchiere, resurse omise sau potriviri între fișiere ori nelocalizate. Restrângeți căutarea și reîncercați.
+4790	Potriviri înlocuite: {0}, în fișiere ciornă ale reviziei: {1} · „Anulare înlocuire” restabilește lotul
+4791	Lotul de înlocuiri a fost anulat · celelalte ciorne s-au păstrat
+4792	Rulați Găsire în sesiunea curentă înainte de a înlocui.
+4793	Editări de curățare introduse în ciorna activă: {0} · {1} anulează această editare
+4794	Se colectează sugestiile XHTML locale…
+4795	Documentul HTML curent
+4796	Editarea limbii a fost revocată.
+4797	Destinația limbii s-a modificat; selectați destinația curentă și reîncercați.
+4798	Limba a fost actualizată în ciorna activă: {0} · „Anulare” o restaurează
+4799	{0} · sugestii locale: {1}{2} · Enter/Tab inserează, Escape revocă
+4800	Nicio modificare de curățare selectată

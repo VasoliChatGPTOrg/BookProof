@@ -1,0 +1,300 @@
+601	Nur lektebla · Nevalida fonto
+602	{0} — en ca libro
+603	{0} — generala CSS-familio
+604	{0} — ne instalita
+605	Nur la aktiva libro-fonto. Vidajo-pixeli regulas la geometrio dil lektado, ne la imprimita pagino-etiketi o la exportacita CSS.
+606	Aplikar vidajo
+607	Libro-tiparo
+608	EPUB-tipografio
+609	Infra marjino
+610	Centro
+611	Kodo super Aspekto
+612	Preferaji di Kodo e Dividita
+613	Kodo apud Aspekto
+614	Tipo-grandeso di Kodo
+615	Tipo-grandeso di Kodo · aktiva rezurso
+616	Skalo di Kodo (%) · multiplikas la dokumento-zoomo
+617	Procento dil skalo di Kodo
+618	CSS-koloro (#RRGGBB)
+619	Preferaji di dokumento-vidajo
+620	Singla marjino darfas esar maxime 30% dil koncernata papero-dimensiono.
+621	Permisar faldar XML/CSS
+622	Sequar la CSS dil libro
+623	Tiparo
+624	Kolormarkizar korespondanta XML-balizi / CSS-kramponi
+625	Indento-kolumni · Tab / Shift+Tab redaktas la klado
+626	Justifikar
+627	Egallarja
+628	Neutra por kontrolo
+629	Neobligata lineo-mapo por ca rezurso. Klikez o uzez flecho-klavi por irar tra la fonto-linei sen chanjar la texto.
+630	Papero-alteso
+631	Papero-larjeso
+632	Tipografio
+633	Lekto-tiparo
+634	Lekto-marjini
+635	Egallarja
+636	Lektero elektas la grandeso, la interspaco e la larjeso dil texto sen chanjar mem un bayto dil libro.
+637	1 Pednoto kompostesas plu mikre kam la chefa texto.
+638	Duesma paragrafo montras la spaco inter paragrafi e quale la linei ruptesas ye la elektita larjeso ed alineo.
+639	La mezuro di pagino
+640	Sen serifi
+641	Sepia
+642	Kun serifi
+643	Lekto-ajusti
+644	Lekto-zoomo (%)
+645	Rifluigar segun la panelo
+646	Rifluigo faldas la texto en la panelo. Fixa papero-larjeso permisas horizontala rulado. Kodo e PDF retenas sua propra aranji.
+647	Ristablisar papero e zoomo
+648	Lekto-stilo
+649	Sen serifi
+650	Kun serifi
+651	Montrar indento-linei
+652	Montrar fonto-superregardo
+653	Montrar fonto-superregardo (lineo-mapo)
+654	Aranjo di Dividita
+655	Aranjo di Dividita · aktiva libro-fonto
+656	Supra marjino
+657	Maxima larjeso di texto (px)
+658	Uzas la sama tiparo, zoomo e kolumno-larjeso en amba paneli Aspekto. Punktizita marjini markizas kontenajo sen paro. Spaci alineas la sequanta fidinda koincido. La stili dil libro e la PDF retenas sua propra ajusti.
+659	Tipo-grandeso (pt)
+660	Ajusti di uniforma tipografio
+661	Unaji
+662	Uzar spaci por indentar
+663	Vidajo-pixeli
+664	Preferajo di vidajo {0}
+665	Faldar fonto-linei
+666	Zoomo
+667	Ca selekto devas restar en un XHTML-rezurso.
+668	Desegnado esas aktiva: desegnez irgaloke sur la pagino en Aspekto. Rielektez la utensilo por selektar texto quale kustumale.
+669	La efacilo esas aktiva: klikez inkostreko en Aspekto o tirez trans plura por efacar oli tote. Rielektez la efacilo por haltigar.
+670	Desegnado esas neaktiva; la indikilo selektas texto.
+671	Hike ne esas inkostreko por efacar.
+672	Un inkostreko adjuntesis; la libro ne chanjesis.
+673	Un inkostreko efacesis.
+674	Klozar duesma vidajo
+675	La duesma vidajo esas klozita.
+676	{0} montresas en duesma vidajo dil sama klado.
+677	Nula dokumento esas dividita.
+678	Duesma vidajo
+679	Kodo
+680	Aspekto
+681	Duesma vidajo: {0}
+682	Duesma vidajo: {0} {1}, sama klado
+683	Selektez apertita libro-dokumento por dividar.
+684	Charjas prevido…
+685	Prevido di {0}
+686	Selektita chanjo trovita · nur aktiva panelo
+687	Selektita chanjo trovita · Ligita grupo
+688	Kladi dil revizuro retenita; aplikez od abandonez oli ante serchar aplikita chanji
+689	{0}: nula videbla texto-ankro
+690	PDF: nula trovita pagino-ankro por ca chanjo
+691	{0}: la selekto duras ultre ca fonto-intervalo
+692	Kopiar selektita texto
+693	La dokumento chanjesis en altra vidajo; riapertez ca paragrafo ante redaktar.
+694	{0} · La prevido montras la lasta valida XHTML. Korektigez la fonto-erori por durigar la redakto en Aspekto.
+695	Nur lektebla originalo · {0}. Selektez texto por kopiar per {1} o per la kuntexto-menuo. La libro-kontenajo ne povas redaktesar hike.
+696	Selektar paragrafo
+697	Aktiva dokumento.
+698	{0} · {1}
+699	Klozar {0}
+700	Klozar dokumento
+701	Klozar dokumento {1} ({0})
+702	Klozo dil dokumento nuligita.
+703	La dokumento ne povis klozesar: {0}
+704	Klozar la ceteri
+705	{0} klozita · EPUB-rezurso retenita
+706	Flotacigar
+707	Nevalida neaplikita klado. Korektigez la fonto ante Aplikar, Konservar od Exportacar.
+708	Maximigar redaktilo
+709	Movar langeto sinistre
+710	Movar langeto dextre
+711	{0} movita a langeto {1} · kladi retenita
+712	Pinglagita.
+713	Nur lektebla. Selektez e kopiez texto.
+714	Montrar en Rezursi
+715	Dividar adinfre
+716	Dividar addextre
+717	{0} pinglagesis ye la komenco di sua langeti
+718	{0} ne plus esas pinglagita
+719	La dokumento chanjesis dum ke la klozo-questiono esis apertita. La klozo nuligesis.
+720	La projeto ne konservesis tote. La dokumento restas apertita.
+721	Neaplikita klado. Aplikar aktualigas la libro; Konservar konservas anke la projeto.
+722	Despinglagar langeto
+723	Vartez til la fino dil nuna operaco kun dokumento od arkivo.
+724	Redaktebla. Nula neaplikita klado.
+725	Aspekto montras la lasta valida XHTML · nevalida Kodo: {0}
+726	La nevalida klado retenesas. Aspekto ne povas remplasar ol; korektigez Kodo od explicite abandonez la klado.
+727	Aktualigas la prevido di Aspekto…
+728	 · Auxiliara HTML · exter la spino
+729	 · Limito di chapitro
+730	Elektar dokumento
+731	NUNA EPUB
+732	Nuna EPUB
+733	Nula dokumento apertita. Elektez rezurso ek Libro.
+734	Nula {0} charjita
+735	Apertar {0}
+736	ORIGINALA EPUB
+737	ORIGINALA OCR
+738	originalo
+739	Limito di rezurso ({0}): {1}
+740	revizuro
+741	 · Fonto-dokumento
+742	Aktiva vidajo.
+743	 (aktiva)
+744	Montrar la nuna rezurso kom fonto-kodo.
+745	Previdar la libro kun suportata tipografio e kolori. Apertez Kodo o Dividita por la kompleta XHTML e CSS. Skripti dil libro restas neaktiva en Aspekto.
+746	 Unesme selektez HTML-rezurso.
+747	Montrar ligita Kodo ed Aspekto por la nuna HTML.
+748	Vidajo {0}{1}
+749	{0}{1} Chanji di vidajo retenas la kladi.{2}
+750	{0}: HTML-fonto ne esas disponebla ({1})
+751	{0}: maxim proxima korespondanta texto-limito
+752	{0}: nevalida klado di Kodo retenita
+753	Irez ad Aspekto o Dividita por montrar la limiti di bloki.
+754	Klozar langeto dil nuna dokumento
+755	Preferaji di la vidaji Kodo e Dividita aktualigita
+756	Vidajo Kodo: HTML XML CSS
+757	Komparar lektas tota libri trans la limiti di XHTML-arkivi. Irez a Redaktar por vidar nur la nuna HTML-rezurso.
+758	Kontinua aranjo
+759	Nuna HTML-arkivo
+760	Vidajo Aspekto · XHTML-prevido
+761	Irez ad Aspekto o Dividita por montrar direta formatizo.
+762	Papero e zoomo dil dokumento ristablisita
+763	Preferaji di dokumento-vidajo aktualigita · EPUB-kontenajo ne chanjita
+764	Vidajo dil tota EPUB
+765	Formatizo-marki
+766	Formatizo-marki celita; libro-kontenajo ne chanjita.
+767	Formatizo-marki montrita; libro-kontenajo ne chanjita.
+768	Movar langeto dil nuna dokumento sinistre
+769	Movar langeto dil nuna dokumento dextre
+770	Movez langeto nur inter nepinglagita pozicioni.
+771	Sequanta dokumento-langeto
+772	OCR-difero-marki montras la komparo; irez a Komparar.
+773	Irez ad Aspekto o Dividita por montrar OCR-difero-marki.
+774	Apertez altra dokumento por chanjar inter langeti.
+775	Celar pagino-rupti
+776	Pagino-rupti kom simpla linei
+777	Pagino-rupti kom zigzaga linei
+778	Pagini
+779	Pagini esas disponebla en la vidajo Aspekto o Dividita. Kodo uzas kontinua fonto-linei.
+780	Pinglagar langeto
+781	Antea dokumento-langeto
+782	Ristablisar papero e zoomo dil dokumento
+783	Unesme selektez libro-fonto.
+784	Unesme selektez textala libro-rezurso.
+785	Selektez EPUB-fonto por chanjar lua redaktilo o la prizento dil dokumento. PDF havas sua propra pagino-regulili.
+786	Unesme selektez libro-dokumento HTML/XHTML.
+787	Unesme selektez libro-fonto HTML/XHTML.
+788	Selektez apertita libro-dokumento por klozar.
+789	Selektez apertita libro-dokumento por rimovar.
+790	Faldar linei
+791	Vidajo Dividita: Kodo ed Aspekto
+792	La linealo esas disponebla en Aspekto o Dividita.
+793	Montrar o celar linealo
+794	Uzez Aspekto o Dividita en libro-fonto.
+795	Blankaji
+796	Blankaji celita; libro-kontenajo ne chanjita.
+797	Blankaji montrita; libro-kontenajo ne chanjita.
+798	Donaji por la libro-prevido mankas.
+799	──── {0} · Limito di chapitro ────
+800	{0} montresas en sua propra fenestro.
+801	{0} esas itere en la dokumento-panelo.
+802	{0} montresas en sua propra fenestro. Ridokizar retrosendas ol adhike.
+803	Nula dokumento esas en propra fenestro.
+804	Ridokizar
+805	Tirez sur la dokumento-langeti por retrosendar la dokumento al panelo
+806	Selektez apertita libro-dokumento por flotacigar.
+807	{0} · {1}{2} · loko selektita
+808	Ca elemento havas nula videbla bloko en Aspekto. Uzez Kodo por inspektar lua fonto.
+809	Ligar o desligar la rulado di Kodo ed Aspekto
+810	La rulado di Kodo ed Aspekto esas ligita por ca fonto
+811	Kodo ed Aspekto rulas nedependante por ca fonto
+812	Uzez Dividita en libro-fonto por ligar lua Kodo ed Aspekto.
+813	Kodo
+814	Aspekto
+815	Nula dokumento selektita
+816	Dividita
+817	Selektez texto en Kodo od Aspekto por kopiar o tranchar ol.
+818	Apertez la paragrafo por redaktar, od uzez Kodo, por tranchar texto.
+819	La selektita texto tranchesis aden la klemtabulo.
+820	La selektita texto kopiesis aden la klemtabulo.
+821	Klemtabulo
+822	Kontenajo
+823	Hemo
+824	Pagino-markilo
+825	Glutinar kom simpla texto
+826	Glutinar speciale…
+827	Formatizo-pinselo
+828	Diminutar indento
+829	Augmentar indento
+830	Ante…
+831	Pos…
+832	Paragrafo-interspaco
+833	Bloko-proprajo
+834	Aktualigar del selekto
+835	Aktiva stilo
+836	Stilo-galerio
+837	Modifikar
+838	Trovar uzi
+839	Defini
+840	Unionar simili
+841	Remplasar
+842	Forigar neuzati
+843	Stilo-uzado
+844	Optimigo
+845	Biblioteko
+846	Galerio di libro-temi
+847	Aplikar temo
+848	Temo-proprajo
+849	Temo-defini
+850	Importacar temo
+851	Exportacar temo
+852	Insertar tabelo…
+853	De klemtabulo
+854	Unicode…
+855	Simbolo
+856	Insertar markilo
+857	Automatala augmento
+858	Uzar PDF-pagino…
+859	Ligili
+860	Stilo-agi
+861	Klaso-inventario
+862	{0} ja existas en ca libro.
+863	Nova dokumento bezonas la extensajo .xhtml.
+864	La NCX devas kontenar navigo-mapo ante ke bibliografio-chapitro povas ligesar de ol.
+865	La kovrilo devas esar imajo JPEG, PNG, GIF, WebP o SVG en ca libro.
+866	Enskribez titolo por la nova dokumento.
+867	Enskribez arkivo-nomo sen arkivuyi, per literi, cifri, streketi, sublinei e punti.
+868	Enskribez la imprimita pagino-etiketo.
+869	Enskribez etiketo por la enskriburo.
+870	Elektez la dokumento o fragmento a qua la enskriburo ligas.
+871	Retenez la extensajo {0} por ke la arkivo retenez sua tipo.
+872	Apertez EPUB-revizuro por adjuntar, rinomizar, forigar o rimovar lua arkivi.
+873	Apertez EPUB-revizuro por redaktar la metadonaji di lua pako.
+874	Por adjuntar pagino-listo bezonesas navigo-dokumento e libro sen existanta paginizo.
+875	Pagino {0} ne povas aplikesar: {1}
+876	Pagino {0} listigesas plu kam unfoye.
+877	#{0} en {1} ne esas pagino-markilo.
+878	{0} esas la skopo di plu kam un pagino.
+879	Seciono-rupto devas esar inter chefa bloki dil korpo, od ye la komenco o fino di un de oli, kun kontenajo ye amba lateri.
+880	Pozez la kursoro en paragrafo, rubriko od altra bloko, o selektez plura, por movar oli ad altra dokumento.
+881	Enskriburo {0} ({1}): {2}
+882	La enskriburo esas plu kam un nivelo plu profunda kam la antea enskriburo.
+883	{1} havas nula elemento kun la ID {0}.
+884	{0}: “{1}” havas nula ID a qua onu povus ligar
+885	{0} ne esas kontenajo-dokumento.
+886	{0} ne esas en la spino, do lekteri ne povas atingar ol en la lekto-ordino.
+887	{0} ne povas movesar plu fore en la spino.
+888	{0} havas mediala superpozuro qua lektas lua kontenajo laute, do lua kontenajo ne povas movesar a dokumento sen ta superpozuro.
+889	{0} havas nula korpo qua povas kontenar kontenajo.
+890	{0} ne esas en la spino.
+891	{0} esas l’unesma dokumento en la lekto-ordino.
+892	{0} esas la lasta dokumento en la lekto-ordino.
+893	{0} ne uzas {1}, quan la kontenajo di {2} bezonas por aspektar e funcionar same. Unesme adjuntez ol ibe.
+894	{0} devas retenar adminime un bloko. Unionez la dokumenti por movar omna de oli.
+895	La prefixo {0} signifikas ulo altra en {1}, do ca kontenajo ne povas movesar adibe.
+896	{0} apartenas al EPUB-kontenilo e ne povas rinomizesar o forigesar.
+897	Referi qui ankore uzas {0}: {1}, exemple de {2}. Unesme chanjez o forigez ta referi.
+898	La arkivi dil libro chanjesis ante ke la operaco aplikesis. Riprobez.
+899	{0} esas la navigo-dokumento, quan EPUB 3-libro bezonas.
+900	La navigo-dokumento havas nula toc nav kun listo di enskriburi.

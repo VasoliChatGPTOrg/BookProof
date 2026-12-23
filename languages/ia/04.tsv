@@ -1,0 +1,300 @@
+901	{0} es le unic documento in le spina.
+902	Le documento del pacchetto non ha un elemento {0}.
+903	Le documento de navigation ha cambiate ante que le lista de paginas ha essite applicate; aperi le lista de paginas de novo.
+904	Le navigation page-list non ha un lista ordinate a modificar.
+905	Le documento de navigation ha cambiate ante que le tabula de contento ha essite applicate. Aperi Contento de novo.
+906	Iste EPUB non ha un documento de navigation EPUB 3 a modificar.
+907	Scribe un identificator; un EPUB lo require.
+908	Scribe un titulo; un EPUB lo require.
+909	“{0}” non es un ID XML valide.
+910	Le ID {0} es usate per plus de un articulo.
+911	{0} non pote esser applicate: {1}
+912	“{0}” non es un typo de medio.
+913	Solmente un articulo XHTML pote esser le documento de navigation.
+914	Solmente un articulo pote esser le documento de navigation.
+915	{0} non ha un sol valor a modificar; illo es conservate sin cambiamento.
+916	{0} non pote esser vacue; BookProof conserva le metadatos existente in vice de remover los.
+917	{0} contine characteres que XML non pote continer.
+918	Solmente imagines PNG, JPEG, GIF e WebP e typos de character TrueType, OpenType, WOFF e WOFF2 pote esser reimplaciate; {0} es {1}.
+919	Le file {0} non ha un elemento con le ID “{1}”.
+920	Le file {0} non es in le libro.
+921	Le manifesto non lista iste file.
+922	Le articulo del spina {0} non es un documento XHTML legibile.
+923	Le spina nomina le articulo “{0}”, que le manifesto non lista.
+924	Le spina lista {0} plus de un vice.
+925	Le profilo de validation active non permitte metadatos {0}.
+926	Le pacchetto ha cambiate ante que le modification del manifesto ha essite applicate; aperi le manifesto de novo.
+927	Le metadatos del pacchetto ha cambiate ante que le modification ha essite applicate. Aperi Metadatos de novo.
+928	Le documento del pacchetto non ha un elemento metadata.
+929	Un reimplaciamento non debe exceder le limite de 64 MiB pro ressources.
+930	Le reimplaciamento es {0}, ma {1} es {2}. Elige un file in le mesme formato, assi su referentias e su entrata in le manifesto remane correcte.
+931	Le reimplaciamento ha le mesme bytes que {0}; nihil ha essite cambiate.
+932	Elige un imagine PNG, JPEG, GIF o WebP o un typo de character TrueType, OpenType, WOFF o WOFF2 como reimplaciamento.
+933	Le revision ha cambiate ante que {0} ha essite reimplaciate. Elige le reimplaciamento de novo.
+934	Adder entrata
+935	Adder pagina
+936	Applicar
+937	Applicar manifesto
+938	Applicar metadatos
+939	Applicar lista de paginas
+940	Applicar contento
+941	Contento movite a {0} con su ligamines. Disfacer lo retorna.
+942	Le imagine eligite recipe le proprietate EPUB de copertura; su altere usos in le texto e su bytes remane sin cambiamento.
+943	Imagine de copertura
+944	Le libro non nomina un imagine de copertura.
+945	Metadatos del libro
+946	Construer ab marcatores de pagina
+947	Etiquetta
+948	Entrata {0}: {1}
+949	Destination
+950	(sin etiquetta)
+951	{0}, nivello {1}, {2}. {3}
+952	{0} · ante le entrata precedente in le ordine de lectura
+953	{0}
+954	{0} · spina {1}
+955	Copertura actual: {0}
+956	Titulo
+957	Le contento de {0} ha essite addite al fin de {1}, e omne ligamine a illo lo seque. Disfacer los separa de novo.
+958	Modificar le tabula de contento
+959	Nomine del file
+960	Usa litteras, cifras, tractos de union, tractos basse e punctos. Un file renominate remane in su dossier e retene su extension, e omne ligamine a illo es actualisate in le mesme passo.
+961	Importar file de imagine…
+962	Indentar
+963	Modifica IDs, typos de medio e proprietates. Un ID cambiate es reimplaciate in le spina e in altere referentias del pacchetto; renomina un ressource pro cambiar su href.
+964	ID
+965	Typo de medio
+966	Proprietates
+967	Articulos: {0}; con problemas: {1}.
+968	Fusionar le documento seligite con le sequente
+969	Fusionar con le documento sequente
+970	Autor
+971	Le valores cambiate es scribite al pacchetto como un sol passo, que Disfacer annulla. Omne altere elemento, attributo e refinamento de metadatos es conservate, e nihil es removite.
+972	Identificator
+973	Conservate sin cambiamento: {0}
+974	Lingua (BCP 47)
+975	Titulo
+976	Mover al documento sequente
+977	Mover al documento precedente
+978	Mover a basso
+979	Mover in alto
+980	Mover le blocos seligite al documento sequente
+981	Mover le blocos seligite al documento precedente
+982	Altere metadatos
+983	Disindentar
+984	Cata fila nomina un pagina imprimite un vice e duce a su marcator de pagina in le ordine de lectura. Le tabula de contento e le ordine del spina non es cambiate.
+985	Etiquetta del pagina
+986	Paginas: {0}; con problemas: {1}.
+987	Ligamine al marcator de pagina
+988	Remover
+989	Remover
+990	Copertura del libro
+991	Generar contento
+992	Manifesto
+993	Lista de paginas
+994	Divider ante iste bloco
+995	Divider {0} ante le bloco eligite in un nove documento
+996	Blocos del documento
+997	ligamines rupte: {0}
+998	Le schizzo de {0} ha un error. Su ultime texto valide es monstrate.
+999	Le schizzo del pacchetto non pote esser legite, dunque le structura applicate es monstrate: {0}
+1000	lingua {0}
+1001	{0} in {1}
+1002	Ligamines del file
+1003	Problema sequente
+1004	Elige un documento pro vider su blocos.
+1005	Le libro non ha un tabula de contento.
+1006	Nulle ligamine connecte iste file con un altere.
+1007	foras del ordine de lectura linear
+1008	{0} aperite.
+1009	Summario del structura
+1010	Tabula de contento
+1011	Modificar manifesto
+1012	Le revision non ha nodos de structura.
+1013	Ir a
+1014	Files (manifesto)
+1015	{0} — problema: {1}
+1016	Ordine de lectura (spina)
+1017	{0}. {1}
+1018	Entratas del contento: {0}; documentos in le ordine de lectura: {1}; files: {2}; problemas: {3}.
+1019	Structura
+1020	{0} ha cambiate post su lectura, dunque nihil ha essite aperite.
+1021	Lectura del structura del libro…
+1022	titulo “{0}”
+1023	Usate per {0} ({1})
+1024	Usa {0} ({1})
+1025	Tabula de contento
+1026	Cata entrata duce a un documento del spina o a un de su titulos. Un entrata pote esser al maximo un nivello plus profunde que le entrata precedente, e entratas ante le precedente in le ordine de lectura es marcate. Solmente le lista toc es rescribite, como un sol passo, que Disfacer annulla.
+1027	Includer titulos
+1028	Le entratas veni del titulos in le ordine del spina e se aperi in le editor del tabula de contento pro examine. Le etiquettas de entratas existente e le entratas manual valide remane; nihil es scribite ante que vos applica.
+1029	Titulos 1 a {0}
+1030	Usar como copertura
+1031	›
+1032	Altere elementos: {0}
+1033	Seliger {0}
+1034	Applica o abandona le schizzo del documento de navigation ante modificar le tabula de contento.
+1035	Copertura definite: {0}.
+1036	Le revision ha cambiate durante le election del copertura; elige lo de novo.
+1037	Le copertura non poteva esser cambiate.
+1038	Manifesto actualisate. Articulos cambiate: {0}.
+1039	Le manifesto non poteva esser cambiate.
+1040	Le manifesto non ha cambiate.
+1041	Metadatos
+1042	Metadatos cambiate. Disfacer annulla le cambiamento, e Salvar lo conserva in le projecto.
+1043	Le metadatos non poteva esser cambiate: {0}
+1044	Metadatos non cambiate.
+1045	Aperi un EPUB del Revision con un documento de navigation pro modificar su tabula de contento.
+1046	Lista de paginas applicate. Paginas: {0}.
+1047	Le lista de paginas non poteva esser cambiate.
+1048	Le lista de paginas non ha cambiate.
+1049	Tabula de contento cambiate. Disfacer annulla le cambiamento, e Salvar lo conserva in le projecto.
+1050	Le tabula de contento non poteva esser cambiate: {0}
+1051	Tabula de contento non cambiate.
+1052	{0} Titulos sin ID saltate: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nBytes applicate: {5:N0}\n\n{6}
+1054	Solmente imagines PNG, JPEG, GIF e WebP e typos de character TrueType, OpenType, WOFF e WOFF2 pote esser reimplaciate.
+1055	Le ressources del Original es de sol lectura.
+1056	Reimplaciar {0}
+1057	Reimplaciar conserva iste percurso, su referentias e su entrata in le manifesto; Disfacer restaura le bytes precedente.
+1058	Le ressource non poteva esser reimplaciate: {0}
+1059	{0} · {1} · metadatos del ressource in le Inspector
+1060	{0} reimplaciate. Bytes: {1:N0}; su percurso, referentias e entrata in le manifesto non ha cambiate. Disfacer restaura le bytes precedente.
+1061	Selige un imagine o typo de character del Revision in Libro pro reimplaciar lo.
+1062	Adder documento
+1063	Trovar referentias
+1064	Mover plus ante in le ordine de lectura
+1065	Mover plus retro in le ordine de lectura
+1066	Remover file
+1067	Renominar file
+1068	{0} addite. Disfacer lo remove de novo.
+1069	{0} movite in le ordine de lectura. Disfacer lo retorna.
+1070	Le operation de file non ha essite applicate: {0}
+1071	{0} removite con su entrata in le manifesto. Disfacer lo restaura.
+1072	{0} renominate a {1} con omne ligamine a illo. Disfacer restaura le ancian nomine.
+1073	Nove documento
+1074	Divider {0} al cursor in un nove documento
+1075	{0} dividite; le resto continua in {1}, post illo in le ordine de lectura, e le ligamines al IDs movite lo seque.
+1076	Le fonte o cursor ha cambiate durante que le nove documento recipeva su nomine; nihil ha essite dividite.
+1077	Reimplaciar le imagine o typo seligite
+1078	Aperi un EPUB del Revision pro modificar le metadatos de su pacchetto.
+1079	Applica o abandona le schizzo del documento del pacchetto ante modificar le metadatos.
+1080	Modificar metadatos del libro
+1081	Adder un documento post le seligite
+1082	Renominar le file seligite
+1083	Remover le file seligite
+1084	Mover le documento seligite plus ante
+1085	Mover le documento seligite plus retro
+1086	Aperi un EPUB del Revision pro adder, renominar, remover o reordinar su files.
+1087	Selige primo un file del Revision in Libro.
+1088	Salto de section
+1089	Trovar referentias al file seligite
+1090	Le constatationes nomina lo que manca e ubi; nulle description es inventate. Le contrasto es verificate pro le colores que le libro declara; texto sin color conta como nigre, un pagina como blanc. Verifica visualmente texto super imagines e in colores transparente.
+1091	Controlo de accessibilitate: errores: {0}, advertimentos: {1}.
+1092	Titulo repetite al mesme nivello
+1093	Titulo vacue
+1094	{0} · {1} · {2} · {3}
+1095	Imagine sin texto alternative
+1096	Ligamine sin texto
+1097	Texto con contrasto insufficiente
+1098	Le pacchetto non declara un lingua del libro
+1099	Le documento non declara un lingua
+1100	Titulo salta un nivello
+1101	SVG sin titulo o etiquetta
+1102	Tabella sin cellulas de titulo
+1103	Omne categorias
+1104	Omne gravitates
+1105	Permitter attributos style in linea
+1106	Permitter classes de stilo generate e verificate
+1107	Attributos
+1108	Classes
+1109	Proprietates CSS
+1110	Elementos
+1111	Metadatos
+1112	Proprietates de metadatos
+1113	Applicar profilo
+1114	Blocar exportation si le validation signala errores
+1115	Revision applicate
+1116	Revision applicate + controlo semantic del original
+1117	Detalios
+1118	Le analyse del schizzo ha fallite. {0}
+1119	Previsualisation del schizzo · cambiamentos: {0} · errores: {1} · advertimentos: {2}
+1120	Previsualisation del schizzo · errores: {0} · advertimentos: {1}
+1121	Error
+1122	Errores
+1123	Filtrar problemas de validation per categoria
+1124	Filtrar problemas de validation per gravitate
+1125	Actual
+1126	Obsolete
+1127	Categoria
+1128	Gravitate
+1129	Stato
+1130	 · Controlos interne de BookProof · EPUBCheck non executate
+1131	Nulle constatationes de accessibilitate in le XHTML del libro.
+1132	Nulle revision validate.
+1133	Nulle revision validate
+1134	Aperi un revision pro validar lo.
+1135	Aperir fonte del problema seligite
+1136	Aperir fonte
+1137	“{0}” in {1} contine spatios; scribe un nomine per linea.
+1138	Revision ancora non validate.
+1139	Controlo de accessibilitate
+1140	Cercar problemas
+1141	Filtra le tabella per texto del constatation, regula, gravitate, categoria, stato o loco in le fonte.
+1142	Suggestion
+1143	Suggestiones
+1144	{0}. Activa pro validar le contento applicate e aperir Validation. Schizzos pendente es conservate e non includite in iste controlo.
+1145	{0} · constatation pro le libro integre
+1146	{0} · version del projecto {1} · errores: {2} · advertimentos: {3}
+1147	Errores: {0} · advertimentos: {1}
+1148	Schizzos non validate · ultime controlo applicate: {0}
+1149	Schizzos non validate
+1150	Validation fallite
+1151	Validation fallite · resultatos non disponibile · {0}
+1152	Validation fallite · resultatos non disponibile
+1153	CSS
+1154	Ligamines e IDs
+1155	Marcation
+1156	Notas
+1157	Controlo del original
+1158	Altere
+1159	Pacchetto
+1160	Paginas
+1161	 · Schizzos non validate (pendente: {0}, invalide: {1})
+1162	Validation: nulle revision
+1163	Validation pendente
+1164	 · Schizzos non validate (pendente: {0})
+1165	Errores: {0} · advertimentos: {1} · suggestiones: {2}
+1166	Problemas de validation
+1167	Errores, advertimentos e suggestiones del contento applicate. Preme Enter o face duple clic pro aperir le fonte controlate. Schizzos pendente es conservate.
+1168	Profilo de validation
+1169	Validation e Exportar controla le revision con iste profilo. Applicar un cambiamento es registrate in iste projecto e salvate con illo; un nomine per linea.
+1170	Regula: {0}
+1171	Validation obsolete
+1172	 · Resultatos obsolete; executa Validation
+1173	Resultatos obsolete · executa Validation
+1174	Permitte classes de folios de stilo non cambiate que BookProof ha generate pro stilos nominate e formatation directe. Lor declarationes debe usar le proprietates CSS permittite per iste profilo. Un prefixo de classe sol non da approbation.
+1175	Advertimento
+1176	Advertimentos
+1177	Le libro ha cambiate post le controlo; executa lo de novo.
+1178	Le problema de validation non poteva esser aperite: {0}
+1179	Iste constatation concerne le libro integre e non ha un sol loco in le fonte. Examina su regula e detalios.
+1180	Le problema de validation es obsolete; executa Validation e selige le constatation actual.
+1181	Le fonte del validation ha cambiate; executa Validation ante navigar a iste constatation.
+1182	Nulle instantaneo de validation es disponibile. Executa primo Validation.
+1183	 · schizzos excludite
+1184	 · resultatos applicate obsolete identificate
+1185	Reporto de validation exportate como HTML
+1186	Reporto de validation JSON exportate · {0} · version del projecto capturate {1}{2}{3}
+1187	Le fonte o resultato del validation ha cambiate durante le election del destination. Exporta le reporto de novo.
+1188	Reporto de validation exportate como texto
+1189	{0} {1}. Nulle file ha essite scribite.
+1190	{0} {1}. Nulle file ha essite scribite; omne schizzos remane pendente.
+1191	{0} Examina le problema de validation seligite, que concerne le libro integre. Nulle file ha essite scribite.
+1192	Le schizzo ha cambiate durante le apertura de su error. Retenta Salvar o Exportar con le fonte actual.
+1193	Exportar reporto de validation HTML
+1194	Exportar reporto de validation in texto
+1195	Exporta le instantaneo de validation capturate como JSON; ambito, version, locos, obsolescentia e schizzos excludite es explicite. Isto non applica schizzos ni salva le projecto.
+1196	Le exportation del reporto ha fallite: {0} Retenta quando preste.
+1197	Exportar reporto de validation JSON
+1198	Elige un destination JSON, HTML o de texto pro le reporto de validation.
+1199	Le reporto debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1200	Gravitate|Regula|Loco|Message|Detalios

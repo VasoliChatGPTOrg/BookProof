@@ -1,0 +1,300 @@
+301	Le ID de fragmento es ambigue in le fonte actual del destination: {0}
+302	Le ID de fragmento manca in le fonte actual del destination: {0}
+303	Iste ressource es de sol lectura: {0}
+304	Le fonte declara le codification “{0}”, que BookProof non pote leger. Salva le file como UTF-8 o declara un codification supportate. Nihil ha essite importate.
+305	Usa un referentia local explicite sin spatios al initio o al fin.
+306	Radice XHTML
+307	Syntaxe XHTML
+308	Syntaxe XML
+309	{0} Linea {1}, position {2}.
+310	Le tag de apertura ‘{0}’ in le linea {1}, position {2}, non corresponde al tag de clausura de ‘{3}’.
+311	Le file fini inexpectatemente. Le sequente elementos non es claudite: {0}.
+312	Le file fini inexpectatemente durante le analyse de {0}.
+313	‘{0}’ es un signo inexpectate. Le signo expectate es ‘{1}’ o ‘{2}’.
+314	‘{0}’ es un signo inexpectate. Le signo expectate es ‘{1}’.
+315	‘{0}’ es un signo inexpectate. Un spatio blanc es expectate.
+316	‘{0}’, valor hexadecimal {1}, es un character de attributo invalide.
+317	‘{0}’, valor hexadecimal {1}, es un character invalide.
+318	Un nomine non pote comenciar con le character ‘{0}’, valor hexadecimal {1}.
+319	Le character ‘{0}’, valor hexadecimal {1}, non pote esser usate in un nomine.
+320	‘]]>’ non es permittite in datos de characteres.
+321	‘{0}’ es un nomine de attributo duplicate.
+322	‘{0}’ es un prefixo non declarate.
+323	Referentia al entitate non declarate ‘{0}’.
+324	Un error ha occurrite durante le analyse de EntityName.
+325	Syntaxe invalide pro un referentia numeric hexadecimal de entitate.
+326	Syntaxe invalide pro un referentia numeric decimal de entitate.
+327	Il ha plure elementos radice.
+328	Le elemento radice manca.
+329	Le datos al nivello del radice es invalide.
+330	Tag de clausura inexpectate.
+331	Il ha un texto litteral non claudite.
+332	Un commento XML non pote continer ‘--’, e ‘-’ non pote esser le ultime character.
+333	Declaration XML inexpectate. Le declaration XML debe esser le prime nodo in le documento, e nulle spatio blanc es permittite ante illo.
+334	Pro rationes de securitate, DTD es prohibite in iste documento XML. Pro activar le tractamento de DTD, da al proprietate DtdProcessing de XmlReaderSettings le valor Parse e passa le parametros al methodo XmlReader.Create.
+335	Character invalide in le codification date.
+336	Declaration de spatio de nomines invalide.
+337	Le numero de version ‘{0}’ es invalide.
+338	Le processo non pote acceder al file ‘{0}’ perque un altere processo lo usa.
+339	Le file ‘{0}’ non ha essite trovate.
+340	Un parte del percurso ‘{0}’ non ha essite trovate.
+341	Le accesso al percurso ‘{0}’ es refusate.
+342	Le file ‘{0}’ jam existe.
+343	Le percurso ‘{0}’ es troppo longe, o un parte del percurso indicate es troppo longe.
+344	Systema de files de sol lectura: ‘{0}’
+345	Il non ha satis de spatio sur le disco pro ‘{0}’.
+346	Il non ha satis de spatio sur le disco.
+347	Impossibile leger ultra le fin del fluxo.
+348	Un capite local de file es corrupte.
+349	Le registro End of Central Directory non ha essite trovate.
+350	Le summa de controlo CRC32 del datos extrahite non corresponde al valor expectate del archivo.
+351	Le entrata del archivo ha essite comprimite con un methodo de compression non supportate.
+352	Patrono ‘{0}’ invalide al position {1}. {2}
+353	Il manca “)”.
+354	Il ha troppo de “)”.
+355	Le quantificator ‘{0}’ seque nihil.
+356	Quantificator nidificate ‘{0}’.
+357	Insimul [] non terminate.
+358	Intervallo [x-y] in ordine inverse.
+359	Impossibile includer le classe \\{0} in un intervallo de characteres.
+360	{{x,y}} non permittite con x > y.
+361	Le numeros de quantificatores e de gruppos de captura non debe exceder Int32.MaxValue.
+362	\\ non permittite al fin del patrono.
+363	Sequentia de escappamento non recognoscite \\{0}.
+364	Cifras hexadecimal insufficiente o invalide.
+365	Proprietate incognite ‘{0}’.
+366	Referentia al numero de gruppo non definite {0}.
+367	Referentia al nomine de gruppo non definite ‘{0}’.
+368	Nomine de gruppo invalide: un nomine de gruppo debe comenciar con un character de parola.
+369	Construction de gruppamento non recognoscite.
+370	Le motor Regex ha excedite le limite de tempore durante le comparation de un patrono con un texto. Isto pote occurrer pro multe rationes, inter illos textos multo longe o retornos excessive causate per quantificatores nidificate, retroreferentias e altere factores.
+371	Impossibile converter le bytes {0} al indice {1} del pagina de codices indicate a Unicode.
+372	Signalate per le systema: {0}
+373	Le Central Directory es corrupte.
+374	Le numero de entratas expectate in End Of Central Directory non corresponde al numero de entratas in Central Directory.
+375	Le position de Central Directory non pote esser continite in un Int64.
+376	Archivos dividite in partes non es supportate.
+377	Un contrasigno es necessari pro entratas cryptate.
+378	Comparation
+379	Retornar al editor
+380	2 vias
+381	3 vias
+382	Fontes
+383	Examine in lot
+384	Eliger file…
+385	Proprietates del fonte
+386	Remover fonte
+387	OCR original
+388	EPUB actual
+389	PDF scannate
+390	Comparation de stilos
+391	Structura HTML
+392	Optiones de comparation
+393	Prime cambiamento
+394	Ultime cambiamento
+395	Omne cambiamentos
+396	Confirmate
+397	Restaurate
+398	Saltate
+399	Stato del cambiamento
+400	Formatation
+401	Generes
+402	Cambiamentos visibile
+403	Reporto de examine
+404	Lot
+405	Lectura linea a linea
+406	Fontes de referentia visibile
+407	Monstrar le referentia original
+408	Monstrar le referentia PDF scannate
+409	Lassa visibile al minus un fonte de referentia.
+410	Le original es celate. Illo remane attachate e le comparation non cambia.
+411	Le original es de novo visibile.
+412	Le PDF scannate es celate. Illo remane attachate con su alineamento.
+413	Le PDF scannate es visibile.
+414	Attacha un original ante monstrar lo.
+415	Attacha un PDF scannate ante monstrar lo.
+416	Aperi le spatio de labor Comparation pro eliger su fontes de referentia visibile.
+417	Cancellar
+418	Le ressource de disposition debe esser un numero finite e positive: {0}
+419	Clauder
+420	Hereditate
+421	Previsualisar
+422	Salvar
+423	Ir a
+424	Usos del stilo seligite
+425	Importar…
+426	{0} · {1}
+427	Applicar
+428	[spatio insecabile]
+429	Eliger le reimplaciamentos a applicar
+430	Position {0} del fonte: {1} · {2} → {3}
+431	HTML actual
+432	Inserer
+433	Lingua
+434	Non specificate
+435	Section actual
+436	Libro integre
+437	Exportar…
+438	Cambiamentos proponite: {0}
+439	Selection
+440	Centrar
+441	Alinear a sinistra
+442	Alinear a dextra
+443	Applicar al schizzos
+444	Exportar EPUB
+445	Aperi primo un EPUB del Revision.
+446	Renominar
+447	Validation
+448	Alineamento
+449	Files concernite
+450	Error
+451	Advertimento
+452	italic
+453	Collar con optiones
+454	Original
+455	Revision
+456	Schizzo
+457	Modificabile
+458	Sol lectura
+459	Notas al pede
+460	{0} · {1} · {2} · {3}
+461	Texto
+462	{0} · {1} · {2}
+463	Schizzos invalide excludite ({0})
+464	Optiones
+465	Cambiamentos
+466	Mover elementos
+467	Regulas de transformation CSS
+468	Regulas de transformation HTML
+469	Regulas de transformation de texto
+470	CSS
+471	Elemento
+472	Formatation
+473	Paragrapho
+474	Stilo
+475	Typographia
+476	Altere gruppos
+477	Sequente articulos del galeria
+478	Precedente articulos del galeria
+479	Indentation in columnas
+480	Margine sinistre
+481	Spatio inter lineas
+482	Margine dextre
+483	{0} {1}
+484	Inactive
+485	Active
+486	{0} · {1}
+487	EPUB p. {0}
+488	Examine
+489	Cata ressource HTML ha su proprie editor e schizzo. Selection, scriptura, collage e modificationes de paragrapho remane intra ille file. Unir o divider files EPUB require un commando structural separate e non es disponibile hic.
+490	Altere schedas
+491	Obscur
+492	Clar
+493	Contento
+494	nulle libro seligite
+495	Adaptar al largor
+496	Correctiones applicate al schizzo del Revision: {0}.
+497	Le fonte, selection o profilo ha cambiate durante que le correctiones esseva aperte. Vostre modificationes plus recente es conservate.
+498	Selige le objecto correspondente in le documento.
+499	XHTML actual
+500	Active
+501	Inactive
+502	Modificationes non applicate non es includite.
+503	Consultar un parola quando on lo clicca
+504	Clicca un parola pro consultar lo, o preme F2 pro modificar le texto.
+505	Per clic
+506	Lingua del dictionario
+507	Automatic
+508	Consultar parola in dictionario
+509	Cerca le parola in le dictionarios importate pro su lingua. Solmente ille files es legite; le parola es inviate a wiktionary.org solmente quando vos preme Aperir in Wiktionary. Un parola que manca in un dictionario non es un error. Un dictionario que vos adde recipe le lingua del campo Lingua.
+510	Parola
+511	Consultar
+512	Articulos
+513	Dictionarios importate
+514	Adder dictionario…
+515	Remover dictionario
+516	Articulos trovate pro “{1}”: {0}.
+517	Nulle dictionario importate de iste lingua contine “{0}”. Isto non significa que le parola es un error.
+518	Le consultation non poteva verificar omne dictionarios.
+519	Nulle dictionario es importate pro iste lingua ({0}). Adde un dictionario StarDict pro consultar parolas.
+520	lingua non definite
+521	Scribe un parola, o placia le cursor in un parola ante aperir le consultation.
+522	{0} — {1} ({2})\n{3}
+523	exacte
+524	altere majusculas
+525	forma del parola
+526	altere scriptura
+527	{0} · {1} · parolas-titulo: {2}
+528	{0} — non pote esser legite: {1}
+529	Dictionario “{0}” addite (parolas-titulo: {1}).
+530	{0} ha essite removite del lista de dictionarios; su files remane intacte.
+531	Le dictionario seligite ha cambiate. Examina le lista actualisate e retenta.
+532	Le lista de dictionarios non poteva esser salvate.
+533	Importar un dictionario StarDict (.ifo)
+534	Le dictionario non ha essite addite: {0}
+535	Aperir in Wiktionary
+536	Aperi le pagina del parola in wiktionary.org in vostre navigator. Le parola es inviate solmente quando vos preme iste button.
+537	Le pagina del parola in {0} ha essite aperite in le navigator.
+538	Le navigator non poteva esser aperite pro {0}; nihil ha essite inviate.
+539	Consultar parola al latere del texto
+540	Evidentiation
+541	Consultar parola
+542	Parametros de dictionarios
+543	Adder nota
+544	{0} · {1}
+545	Solmente le dictionarios importate es legite. Le parola es inviate solmente quando vos aperi Wiktionary.
+546	Dictionario
+547	Modifica iste paragrapho in Codice pro preservar su marcation XHTML.
+548	Le paragrapho seligite non existe plus.
+549	Un reimplaciamento non pote transir le limites de files XHTML. Reimplacia separatemente in cata file.
+550	Pagina EPUB {0}
+551	 · #{0}
+552	Aperi primo un EPUB del Revision modificabile.
+553	Intervallos de reimplaciamento superponite o invalide in {0}
+554	Intervallos de texto rendite superponite in {0}
+555	Substitutiones de captura o contexto de Regex non es supportate in le texto de reimplaciamento. Usa un reimplaciamento litteral sin $1, ${{name}}, $&, $$ o syntaxe de substitution simile.
+556	Cerca in texto rendite
+557	Un reimplaciamento non pote divider un scalar Unicode. Adjusta le expression regular pro corresponder a characteres complete.
+558	Le reimplaciamento es disponibile solmente pro contento modificabile del Revision.
+559	Selige primo un resultato de cerca in le Revision.
+560	Le intervallo de texto rendite non ha un correspondentia secur in le fonte. Executa Trovar de novo.
+561	Le revision ha cambiate. Previsualisa le reimplaciamento de novo.
+562	Le fonte ha cambiate. Nihil ha essite reimplaciate; previsualisa de novo: {0}
+563	Le fonte ha cambiate post le cerca. Executa Trovar de novo: {0}
+564	Iste correspondentia rendite include un separator generate o un limite de texto partial o non supportate. Selige texto complete intra un file e retenta.
+565	Fonte active.
+566	{0} · {1} · {2} · {3}
+567	Lineas punctate vertical marca contento sin correspondentia. Lineas punctate horizontal marca spatio addite pro alinear texto correspondente.
+568	Imagine del libro
+569	Vide le referentia de imagine pro {0} in Codice.
+570	Iste pagina non ha texto o imagine super le qual le tinta pote star.
+571	Tinta sur le pagina
+572	Impossibile monstrar {0}.
+573	Aperi le elemento <{0}> in Codice pro vider su contento.
+574	Texto del paragrapho
+575	Intervallos de formatation directe: {0}
+576	Regula graduate del vista del documento in pixels CSS
+577	Schizzo non applicate.
+578	Clicca ubi vos vole scriber, o preme F2 pro modificar le texto seligite.
+579	Selige iste imagine, postea usa Inserer o modificar imagine pro cambiar su fonte e description accessibile.
+580	{0} · peso {1} · largor {2} · {3} · glyphos: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	oblique
+583	recte
+584	{0} × {1} pixels
+585	Schizzo invalide non applicate.
+586	Nulle previsualisation pro iste genere de ressource.
+587	Aperir in Codice
+588	Selige e copia texto. Iste fonte non pote esser cambiate.
+589	Redimensionar le columnas de fonte {0} e {1}
+590	Redimensionar le pannellos Codice e Designo
+591	Redimensionar le duo vistas del documento
+592	Trahe o usa le claves sagitta sinistre/dextre pro redimensionar. Home o duple clic equilibra le pannellos.
+593	Trahe o usa le claves sagitta in alto/a basso pro redimensionar. Home o duple clic equilibra le pannellos.
+594	Trahe o usa le claves sagitta sinistre/dextre pro redimensionar. Home o duple clic equilibra omne columnas de fonte.
+595	{0} · {1}
+596	Nulle previsualisation: iste bytes non es un typo de character legibile.
+597	Nulle previsualisation: iste bytes non es un imagine legibile.
+598	Le modificationes cambia le schizzo del Revision. Applicar, Salvar e Exportar nunquam superscribe le fonte original.
+599	Schizzo invalide
+600	Fonte invalide

@@ -1,0 +1,300 @@
+4801	Nicio completare XHTML locală în acest context al sursei
+4802	Se citește destinația limbii…
+4803	Atributele din sursă sunt deja formatate
+4804	 din {0}; tastați mai mult pentru a restrânge
+4805	Contextul sursei s-a modificat; cereți din nou completarea.
+4806	Sursa sau contextul s-a modificat cât timp previzualizarea curățării era deschisă; generați o previzualizare nouă.
+4807	Sursa sau selecția s-a modificat; reîncercați comanda de structură din selecția curentă.
+4808	Sursa, profilul sau selecția s-a modificat; editarea limbii nu a fost aplicată.
+4809	Structura sursei este neschimbată
+4810	Structura sursei a fost actualizată în ciorna activă · {0} anulează această editare
+4811	S-au formatat atributele tagurilor din sursă · spațiile albe din text s-au păstrat · {0} anulează această editare
+4812	Limba destinației este neschimbată.
+4813	Profilul de validare activ nu permite {0}. Pentru a adăuga, schimbați explicit profilul.
+4814	Previzualizarea curățării nu corespunde acestei ciorne.
+4815	Paragraful selectat nu are o destinație exactă în sursă.
+4816	Conținutul selectat este neschimbat.
+4817	Ciornă editabilă
+4818	Sursă doar în citire. Selectați și copiați text; conținutul cărții nu poate fi editat aici.
+4819	Cod sursă {0} · {1} · {2}
+4820	{0} · {1} · linia sursă {2} · navigare în ansamblu
+4821	Sursă aplicată
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnosticare sintaxă sursă
+4825	Erori și avertismente din sursă · selectați pentru a deschide intervalul exact. Etichetele ciornă/aplicat arată ce text s-a verificat; verificările de profil rămân separate.
+4826	Ciorne
+4827	Editare HTML
+4828	Editor de sursă
+4829	Preferințe Cod și Scindat…
+4830	Lipsește culoarea de sintaxă a sursei: {0}
+4831	URL-urile cu secvențe escape CSS necesită navigare explicită la resursă în Carte.
+4832	Plasați cursorul într-o referință CSS completă url(...) sau @import între ghilimele.
+4833	Plasați cursorul într-o valoare completă a unui atribut href, src, poster sau data.
+4834	Plasați cursorul într-o valoare completă de referință la o resursă locală.
+4835	Atributul de referință este duplicat; folosiți o referință fără ambiguități.
+4836	Se caută tagul sau paranteza pereche din sursă…
+4837	Se rezolvă o referință locală din sursă…
+4838	Sursa sau cursorul s-a modificat; reîncercați saltul la linie din editorul curent.
+4839	{0} · {1} · sursă {2}:{3}
+4840	Indexarea parantezelor CSS a atins limita de regiuni. Folosiți coordonate explicite în sursă.
+4841	Plasați cursorul pe un delimitator CSS cu pereche.
+4842	Paranteză CSS pereche
+4843	Sursa sau cursorul s-a modificat; navigarea la pereche nu a fost aplicată.
+4844	Tag cu închidere automată · fără tag de închidere separat
+4845	Tag XML pereche · {0}
+4846	Sursa sau cursorul s-a modificat; navigarea la referință nu a fost aplicată.
+4847	{0} · {1} · metadate de resursă doar în citire
+4848	Sursa destinație are o ciornă nevalidă. Remediați-o înainte de a naviga la un fragment.
+4849	Sursa sau destinația s-a modificat; navigarea la referință nu a fost aplicată.
+4850	{0} · {1}{2} · referință locală deschisă
+4851	Selectați mai întâi intervalul din sursă de transformat.
+4852	Linii care depășesc și după formatare lățimea de {1} coloane: {0}.
+4853	Formatare limită de linie în sursă.
+4854	S-au modificat atributele, împreună cu toate referințele la un ID redenumit. „Anulare” desface modificarea.
+4855	Selecția s-a modificat înainte de aplicarea atributelor.
+4856	Atributele nu au putut fi modificate: {0}
+4857	Atribute neschimbate.
+4858	Limba a fost aplicată intervalului selectat.
+4859	Cartea s-a modificat. Redeschideți inventarul limbilor pentru a naviga.
+4860	Diagnosticul sursei nu a putut fi deschis: {0}
+4861	Diagnosticul sursei este învechit; selectați eroarea curentă.
+4862	{0} · {1} · eroare în sursă {2}:{3}
+4863	Navigarea în sursă este indisponibilă: {0}
+4864	S-a inserat un sfârșit de paragraf.
+4865	S-au unit paragrafele.
+4866	S-a inserat un sfârșit de linie.
+4867	S-au editat blocurile selectate.
+4868	Editare atribute ale elementului selectat
+4869	Niciun diagnostic al sursei în {0}.
+4870	Completare nume, clase, ID-uri, linkuri și resurse XHTML
+4871	Activați plierea în preferințele Cod și Scindat pentru această resursă XML/CSS.
+4872	Găsire în sursa brută curentă
+4873	Remediați ciorna XHTML activă înainte de a-i schimba limba.
+4874	Remediați ciorna de sursă nevalidă înainte de a schimba structura.
+4875	Remediați ciorna de sursă nevalidă înainte de a o transforma.
+4876	Formatare sursă
+4877	Formatare atribute XHTML fără modificarea textului
+4878	Salt la tagul XML sau la paranteza CSS pereche
+4879	Salt la linie și coloană în sursă
+4880	Potrivirea tagurilor necesită o sursă XML sau XHTML.
+4881	Deschidere referință locală din sursă
+4882	Deschidere sursă foaie de stil
+4883	Previzualizare transformări Curățare HTML
+4884	Redenumire tag conținător din sursă
+4885	Înlocuire în sursa brută curentă
+4886	Selectați mai întâi un paragraf al reviziei în Proiectare sau Cod.
+4887	Selectați un paragraf al reviziei în Proiectare sau plasați cursorul din Cod într-un element.
+4888	Selectați mai întâi o resursă XHTML a reviziei care poate fi scrisă.
+4889	Selectați mai întâi în Cod sau Scindat XHTML al reviziei care poate fi scris.
+4890	Setare limbă a documentului HTML curent
+4891	Setare limbă a elementului XHTML selectat
+4892	Plierea sursei se reîmprospătează; reîncercați în scurt timp.
+4893	Această revizie nu are nicio resursă foaie de stil.
+4894	Această sursă nu are regiuni complete pe mai multe linii care să poată fi pliate.
+4895	Această sursă este doar în citire. Folosiți Găsire pentru a o examina; înlocuirea necesită XHTML al reviziei care poate fi scris.
+4896	Comutare pliere sursă curentă
+4897	Desfacere element inline conținător din sursă
+4898	Folosiți mai întâi Cod sau Scindat într-o resursă text a cărții.
+4899	Încadrare selecție din sursă într-un tag inline
+4900	Sursa sau selecția s-a modificat cât timp opțiunile de lipire erau deschise. Editările mai noi s-au păstrat.
+4901	Conținutul din clipboard s-a adăugat în ciorna Reviziei.
+4902	Selectați un paragraf XHTML în Proiectare, Cod sau Scindat.
+4903	Validare sursă
+4904	Domeniul operației în sursă
+4905	Completare în timpul tastării
+4906	Completarea se oferă în timpul tastării tagurilor și atributelor.
+4907	Completarea se oferă numai la cerere.
+4908	Comutare formatare inline
+4909	Selectați text acceptat din corpul XHTML, fără a tăia marcajul.
+4910	Selecția împarte o referință de caracter XML. Selectați caracterul întreg.
+4911	Introduceți o etichetă de limbă BCP 47 bine formată, de exemplu sr-Latn, sr-Cyrl sau en-GB. Folosiți „Moștenire” sau „Limbă necunoscută” pentru o setare de limbă goală.
+4912	Etichetele de limbă au o lungime limitată. Număr maxim de caractere: {0}.
+4913	Normalizare clase de formatare generate
+4914	Eliminare tag de închidere
+4915	Eliminare tag de deschidere
+4916	Selectați mai întâi textul de formatat.
+4917	Selecția împarte un caracter Unicode.
+4918	Selecția din sursă este învechită.
+4919	Această sursă declară un URI de bază. Folosiți Carte pentru a naviga la resursele ei; rezolvarea relativă nu se presupune.
+4920	Lipsește fișierul StarDict {0}.
+4921	Fișierul StarDict {0} depășește dimensiunea acceptată de {1} MB.
+4922	Fișierul StarDict {0} este deteriorat.
+4923	Alegeți fișierul .ifo al unui dicționar StarDict.
+4924	{0} nu este un fișier de informații al unui dicționar StarDict.
+4925	Versiunea StarDict „{0}” nu este acceptată.
+4926	Calea de export nu poate fi rezolvată: {0}
+4927	Fișierul este deteriorat: {0} nu are lungimea indicată de arhivă.
+4928	Un stil are nevoie de un singur nume de clasă valid.
+4929	Alt stil denumit folosește deja această clasă.
+4930	Corp de text
+4931	{0} nu poate fi aplicat în {1}: declarația din {2} ({3}) controlează conținutul selectat. Ajustați acea regulă sau alegeți altă valoare.
+4932	Formatarea directă necesită un EPUB Revizie editabil.
+4933	Valoarea cerută pentru {0} în {1} nu poate fi rezolvată în modelul CSS acceptat. Nu s-a modificat nimic.
+4934	Foaia de stil generată pentru formatarea directă, „{0}”, a fost modificată în afara comenzilor de formatare. Codul CSS existent s-a păstrat.
+4935	Foaia de stil generată pentru formatarea directă, „{0}”, este deteriorată. Reparați-o în Cod sau restaurați-o înainte de a aplica altă formatare directă.
+4936	Legare foaie de stil pentru formatarea directă după celelalte stiluri din head ale cărții.
+4937	Remediați ciorna XHTML înainte de a aplica un stil de paragraf.
+4938	Titlu {0}
+4939	Revizia s-a modificat în timpul importului unei imagini. Cartea curentă și ciornele s-au păstrat.
+4940	Stilurile denumite pot modifica numai EPUB-ul reviziei.
+4941	{0} are nevoie de un element head XHTML pentru linkul la foaia de stil.
+4942	S-au omis transformările al căror aspect calculat nu a putut fi păstrat.
+4943	Îmbinare elemente span generate, alăturate și echivalente
+4944	Eliminare element span generat redundant
+4945	Regulile nefolosite s-au păstrat, deoarece scripturi sau cod XML care nu poate fi citit pot face referire la clasele generate.
+4946	Omis: marcajul sursei, selectorii autorului, regulile condiționale sau codul CSS neacceptat împiedică o dovadă sigură a aspectului.
+4947	Folosire în comun a unei baze generate cu marcajul vizual aldin sau cursiv
+4948	Plasați cursorul în corpul textului pentru a insera o imagine sau selectați o imagine existentă pentru a-i edita atributele.
+4949	Citat
+4950	Selectați un paragraf XHTML.
+4951	Selectați cel puțin o proprietate acceptată de formatare directă, cu o valoare.
+4952	Alt stil are deja numele {0}.
+4953	Un stil are nevoie de un nume și de un ID stabil. Număr maxim de caractere în nume: {0}.
+4954	Modelul CSS acceptat nu a putut stabili un aspect echivalent pentru curățarea suprascrierilor locale. Nu s-a aplicat nicio modificare.
+4955	Conținutul selectat sau stilul denumit s-a modificat în timpul pregătirii actualizării. Previzualizați din nou selecția curentă.
+4956	Subtitlu
+4957	Documentul s-a modificat în timpul aplicării stilului. Ciornele s-au păstrat; selectați paragraful și reîncercați.
+4958	Foaia de stil generată pentru stilurile denumite a fost modificată în afara editorului de stiluri; păstrați-o și verificați-o în sursă înainte de a edita stiluri: {0}
+4959	Stilul denumit nu mai există.
+4960	Catalogul stilurilor denumite este deteriorat: {0}
+4961	Selecția paragrafului este învechită; selectați-l din nou.
+4962	Textul s-a modificat înainte de aplicarea formatării de caracter. Selectați-l din nou.
+4963	Tag de stil de paragraf neacceptat.
+4964	Valoare neacceptată pentru {0}: {1}
+4965	Ciorna sursei active este nevalidă; remediați-o înainte de a alinia din Cod.
+4966	Sincronizare blocată: urmează navigarea
+4967	Sincronizare manuală: păstrează poziții independente
+4968	Nicio poziție semantică în documentul activ. Selectați text sau derulați până la un paragraf.
+4969	Deschideți un document în fiecare carte sursă selectată înainte de a sincroniza.
+4970	Sursele selectate au fost aliniate · legătura cu PDF-ul folosește ancore de pagină
+4971	Pentru sincronizare, afișați și încărcați cel puțin două surse selectate.
+4972	PDF + Original + Revizie
+4973	Original + Revizie
+4974	Grup de sincronizare: Original + Revizie
+4975	Grup de sincronizare: PDF + Original
+4976	Grup de sincronizare: PDF + Original + Revizie
+4977	Grup de sincronizare: PDF + Revizie
+4978	Blocată — urmează navigarea
+4979	Manuală — aliniere la cerere
+4980	PDF: este necesară calibrarea paginilor
+4981	PDF: niciun marcator de pagină în sursă
+4982	Original: nicio ancoră neambiguă de text sau pagină
+4983	Revizie: nicio ancoră neambiguă de text sau pagină
+4984	Sincronizare acum după sursa activă
+4985	PDF + Original
+4986	PDF + Revizie
+4987	Se pregătește sincronizarea pentru aceste cărți…
+4988	PDF: nicio pagină din textul scanării nu corespunde acestui pasaj
+4989	Derulare sincronizată lină
+4990	Sincronizare derulare
+4991	Sincronizare
+4992	Sincronizarea nu a reușit: {0}
+4993	Panoul activ se află în afara grupului de sincronizare vizibil.
+4994	Aplicare corecție tipografică revizuită
+4995	Scriere ASCII
+4996	Cu pierderi: scrierea ASCII elimină semne sau litere care nu mai pot fi restabilite din ea.
+4997	Lăsat cum este scris: cuvântul are litere fără scriere ASCII.
+4998	Normalizare Unicode canonică
+4999	{0} · {1} în {2}
+5000	Descompunere ligatură de prezentare
+5001	Unire despărțire probabilă de rând OCR
+5002	Plasați un singur cursor în corpul de text XHTML pentru a insera acest caracter.
+5003	Punctuație simplă
+5004	Lăsat cum este scris: ghilimelele limbii acestui text nu sunt cunoscute. Declarați limba sau alegeți punctuația simplă.
+5005	Lăsat cum este scris: această ghilimea nu are pereche sau ar putea fie să deschidă, fie să închidă un citat.
+5006	Eliminare cratimă opțională
+5007	Alegeți explicit o convenție de ghilimele pentru această limbă.
+5008	Selectați text al autorului sau alegeți resursa HTML curentă ca domeniu al corecțiilor.
+5009	Transliterare sârbă
+5010	Schimbare majuscule/minuscule
+5011	Textul nu poate fi modificat deoarece codul XHTML nu este bine format la linia {0}, coloana {1}. Nu s-a modificat nimic.
+5012	Lăsat cum este scris: modificarea ar trebui să mute marcaj din interiorul acestui text.
+5013	Verificați acest cuvânt: un prefix se poate termina în interiorul grupului lj, nj sau dž, care a fost citit ca o singură literă.
+5014	Lăsat cum este scris: cuvântul are caractere din afara alfabetului sârb, ca un cuvânt străin, o formulă sau un nume cu cifre.
+5015	Verificați acest cuvânt: poate fi un numeral roman, care rămâne cu litere latine.
+5016	Previzualizarea depășește limita de corecții. Selectați un interval mai mic.
+5017	Cratimă folosită ca liniuță
+5018	Apostrof drept
+5019	Ghilimele drepte
+5020	Trei puncte
+5021	Alegeți un spațiu neseparator sau o cratimă opțională.
+5022	Normalizare spații albe
+5023	Lipsește o licență inclusă.
+5024	Aspect vizual: {0} · procesare locală
+5025	BookProof
+5026	Disponibil în vizualizarea Proiectare sau Scindat; codul sursă este continuu.
+5027	Carte
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Cărțile incluse nu au produs diferențele editoriale așteptate.
+5032	Navigarea la modificare nu a reușit: {0}
+5033	 · sursa verificată este selectată
+5034	Vizualizare a sursei brute. Modificările semantice sunt numite în Modificări; folosiți Proiectare sau Scindat pentru semnele vizuale ale diferențelor.
+5035	Fluxul continuu al editorului nu are număr de coală redată.
+5036	Resursa nu a putut fi deschisă: {0}
+5037	Demonstrație
+5038	Demonstrația nu a putut fi încărcată: {0}
+5039	Demonstrație încărcată · procesare locală
+5040	Proiectare și Scindat sunt disponibile pentru documente HTML/XHTML. Această resursă folosește Cod.
+5041	În Proiectare, textul eliminat din Original este tăiat, iar textul inserat în Revizie este subliniat. Culoarea este un indiciu suplimentar. Modificări arată și ce text este adăugat, eliminat sau modificat.
+5042	Renunțare
+5043	Renunțare la această ciornă
+5044	Afișează documentul pe hârtie întunecată, fără a schimba culorile cărții sau scanarea PDF.
+5045	{0} · {1}
+5046	Documente
+5047	Acest panou editat își afișează ciorna sau ultima previzualizare validă, fără semnele diferențelor aplicate. Comparația și Modificări folosesc sursele aplicate.
+5048	Editabil · ciornă comună
+5049	Fonturi
+5050	Ajutor
+5051	SURSĂ HTML
+5052	Imagini
+5053	Inspector
+5054	Inspectorul este ascuns · Panouri sau Căutare comenzi îl poate afișa din nou
+5055	Limba interfeței: {0} · se aplică la următoarea pornire a BookProof · limba cărții este neschimbată
+5056	Configurație Studio nevalidă. Dimensiunile ferestrei, întârzierile operațiilor și limitele de redare și de cache PDF trebuie să fie valori pozitive valide; intervalele de temporizare pot fi zero.
+5057	Limbă…
+5058	Licențe și notificări ale terților
+5059	Hârtie luminoasă a documentului
+5060	Previzualizare legată · editabilă
+5061	Resursă inclusă lipsă: {0}
+5062	Verificarea nativă pentru PDF, imagini și fonturi nu a reușit.
+5063	Verificarea redării SVG native nu a reușit.
+5064	Verificarea nativă a modelării textului nu a reușit.
+5065	Niciun PDF
+5066	Editor EPUB
+5067	Deschidere foaie de stil
+5068	Deschis: {0}
+5069	PDF original
+5070	PDF
+5071	Aliniere PDF
+5072	Zoom PDF
+5073	package.opf
+5074	PDF · {0} · Doar în citire · pagina PDF {1} din {2} · {3}
+5075	PDF în trei
+5076	BookProof · Previzualizare de design
+5077	Instantaneul proiectului a fost salvat; modificările mai noi rămân nesalvate
+5078	Original doar în citire
+5079	Versiunea de recuperare nu a putut fi scrisă: {0}
+5080	Versiunea de recuperare nu a putut fi restaurată: {0}
+5081	Coala editorului {0}/{1}
+5082	Coala redată a editorului: {0} din {1}; paginarea este doar pentru vizualizare.
+5083	Înlocuire fără salvare
+5084	Înlocuire PDF sursă
+5085	Redimensionează sursele vizibile fără a le înlocui editoarele.
+5086	 · resursă deschisă; nu s-a raportat un interval exact
+5087	EPUB REVIZUIT
+5088	Salvare ca
+5089	Salvare proiect, apoi închidere
+5090	Salvați proiectul curent înainte de a continua? „Salvare” include toate ciornele de sursă. „Renunțare” elimină toate ciornele de sursă neaplicate, din fișierele deschise și inactive. „Revocare” păstrează sesiunea curentă.
+5091	Salvați proiectul curent înainte de a înlocui PDF-ul? „Înlocuire fără salvare” păstrează toate ciornele cărții, dar resetează calibrarea și verificarea PDF pentru noua scanare.
+5092	Împarte cartea în paginile tipărite, la propriii marcatori de pagină; o carte fără marcatori rămâne o singură coală
+5093	Afișare riglă opțională
+5094	 · pliere/potrivire indisponibilă
+5095	Coloanele surselor au fost echilibrate
+5096	 · limită de regiuni: {0}
+5097	Plierea sursei a fost actualizată · textul cărții și istoricul ciornei sunt neschimbate{0}
+5098	{0} · {1} · Sursă {2}:{3}
+5099	\nNumăr maxim de regiuni pliabile și de perechi de taguri sau paranteze indexate: {0}.
+5100	 · s-a atins limita de regiuni pentru pliere/evidențiere

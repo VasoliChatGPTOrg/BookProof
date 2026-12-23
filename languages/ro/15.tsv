@@ -1,0 +1,300 @@
+4201	Profilul de validare activ nu permite elemente ancoră și atribute href.
+4202	Profilul de validare activ nu permite elementele sau atributele de tabel cerute de această comandă.
+4203	Profilul de validare activ nu permite acest element de legendă.
+4204	Această figură sau acest tabel are mai multe legende. Corectați codul XHTML înainte de a edita legenda.
+4205	Alegeți o resursă imagine din această carte încărcată.
+4206	Clipboardul nu conține niciun tabel sau text separat prin tabulatori.
+4207	Tabelul copiat are celule îmbinate; copiați un tabel fără celule extinse pe mai multe rânduri sau coloane.
+4208	Editare metadate marcator de pagină
+4209	Dimensiunile imaginii trebuie să fie numere întregi pozitive de pixeli sau goale pentru dimensionare automată.
+4210	O imagine importată nu poate depăși limita de resursă de 64 MiB.
+4211	Alegeți o imagine PNG, JPEG, GIF sau WebP.
+4212	Plasați cursorul într-un paragraf sau într-un titlu din corpul textului. Tabelul nou se inserează după acel bloc.
+4213	Selectați un singur link existent pentru a-l edita sau selectați conținut de frază fără linkuri. Linkurile imbricate sau suprapuse nu sunt acceptate.
+4214	Plasați un singur cursor în corpul textului sau selectați un marcator de pagină existent.
+4215	Revizia sau ciornele ei s-au modificat în timpul pregătirii marcatorului de pagină. Reîncercați cu sursa curentă.
+4216	ID-ul marcatorului trebuie să fie unic în documentul său XHTML.
+4217	Introduceți un nume XML valid, fără spații, pentru ID-ul marcatorului.
+4218	Introduceți eticheta paginii tipărite.
+4219	Profilul de validare activ nu permite această editare a marcatorului de pagină.
+4220	Selectați o figură sau un tabel pentru a-i edita legenda.
+4221	Selectați textul de legat sau plasați cursorul într-un link existent.
+4222	Pentru scindare, plasați cursorul într-o celulă care se întinde pe mai multe rânduri sau coloane.
+4223	Plasați mai întâi cursorul într-o celulă de tabel.
+4224	Pentru îmbinare, selectați text din două sau mai multe celule ale aceluiași tabel.
+4225	Alegeți dimensiuni pozitive ale tabelului, în limitele acceptate de rânduri, coloane și celule, cu un cursor de inserare fără selecție.
+4226	Celulele selectate diferă prin tipul antetului, domeniu sau referințele la antete; tabelul nu a fost modificat.
+4227	Îmbinarea necesită un dreptunghi de celule întregi într-un singur grup de rânduri; tabelul nu a fost modificat.
+4228	Un tabel trebuie să păstreze cel puțin un rând și o coloană.
+4229	Structura de rânduri, coloane sau celule extinse a acestui tabel este neacceptată ori incompletă. Editați-l în Cod înainte de a folosi comenzile de tabel.
+4230	Cartea nu are nicio figură cu legendă.
+4231	Actualizare imagine în sursă
+4232	Actualizare link în sursă
+4233	Sursa, selecția, ciornele destinație sau profilul s-au modificat. Redeschideți editorul de linkuri pentru conținutul curent.
+4234	Linkul a fost actualizat în ciorna activă. „Anulare” restaurează marcajul anterior.
+4235	Sursa, selecția, resursele sau profilul de validare s-au modificat. Redeschideți editorul de imagini pentru conținutul curent.
+4236	Imaginea și manifestul au fost actualizate într-o singură tranzacție. „Anulare” restaurează punctul de control anterior al sursei.
+4237	Atributele imaginii au fost actualizate în ciorna activă. „Anulare” restaurează marcajul anterior.
+4238	Tabelul a fost actualizat în ciorna activă. „Anulare” îi restaurează conținutul și structura anterioare.
+4239	Sursa, selecția sau profilul de validare s-au modificat. Redeschideți editorul de tabele pentru conținutul curent.
+4240	S-a aplicat alinierea imaginii.
+4241	Referința încrucișată la {0} s-a adăugat în ciornă.
+4242	S-a aplicat legenda.
+4243	Cartea nu are nicio figură cu legendă, așa că nu este nimic de listat.
+4244	Figuri cu legendă care vor fi listate în ordinea de citire: {0}.
+4245	Figuri cu legendă care vor fi listate în ordinea de citire: {0}. Fără identificator unic, listate fără link: {1}.
+4246	{0}. {1}  ({2})
+4247	S-a generat lista de figuri. Figuri: {0}.
+4248	Contextul marcatorului de pagină s-a modificat cât timp editorul era deschis. Editările mai noi s-au păstrat.
+4249	Marcatorul de pagină a fost actualizat; textul și spațierea cuvintelor s-au păstrat.
+4250	Sursa sau cursorul s-a modificat în timpul denumirii ancorei; nu s-a inserat nimic.
+4251	Ancora {0} a fost inserată în ciornă; acum poate fi destinația unor linkuri.
+4252	S-a eliminat referința notei de subsol.
+4253	Notele de subsol au fost renumerotate. Documente: {0}.
+4254	Eliminare notă de subsol
+4255	Ștergeți tabelul selectat, inclusiv rândurile și legenda?
+4256	Structura listei a fost actualizată în ciorna comună. Se poate anula; aplicați ciorna pentru a o confirma.
+4257	Deschideți PDF-ul scanat și calibrați-i paginile înainte de a folosi o pagină PDF pentru un marcator.
+4258	Pagina PDF {0} nu are o etichetă tipărită calibrată; calibrați-o înainte de a insera un marcator pornind de la ea.
+4259	Mai multe etichete tipărite corespund paginii PDF {0}; alegeți eticheta în editorul de marcatori.
+4260	Eliminați imaginea selectată din acest document? Fișierul imaginii va rămâne în carte.
+4261	Ștergere tabel
+4262	Inserare legendă
+4263	Listă de figuri
+4264	Eliminare imagine
+4265	S-a eliminat imaginea selectată
+4266	S-a șters tabelul selectat
+4267	S-a inserat un separator tematic în ciornă; „Anulare” îl elimină împreună cu eventuala scindare a paragrafului.
+4268	Listă cu marcatori
+4269	Listă numerotată
+4270	Mărire indent elemente de listă
+4271	Micșorare indent elemente de listă
+4272	Notă de final
+4273	Separator tematic
+4274	Incrementare automată pagină tipărită
+4275	Utilizare pagină PDF pentru marcator
+4276	Zoom sursă activă
+4277	Conținutul cărții se procesează local
+4278	Previzualizare calculată
+4279	Cascadă
+4280	Andocare jos
+4281	Andocare la stânga
+4282	Andocare la dreapta
+4283	Instrumentele andocate necesită conținut de tip control.
+4284	Glisați pentru a muta această filă; glisați în afara spațiului de lucru pentru a o detașa.
+4285	Detașare în fereastră separată
+4286	Ascundere panou
+4287	Ascundere panou (redeschidere din Vizualizare)
+4288	DOM
+4289	Element de stare nevalid sau duplicat: {0}.
+4290	Procesare locală
+4291	Mutare, detașare sau ascundere panou
+4292	Nicio modificare selectată.
+4293	Opțiuni ▾
+4294	Opțiuni de panou pentru {0}
+4295	CSS-ul calculat al autorului pentru selecție, înaintea ajustărilor de font și zoom pentru citire. „Mixt” înseamnă că paragrafele selectate au valori diferite.
+4296	Fixare panou
+4297	Imprimare
+4298	Citirea, editarea, comparația, validarea și redarea PDF procesează local conținutul cărții.
+4299	Resetare zoom
+4300	✓ Salvat
+4301	Selectați un paragraf
+4302	Selectați un paragraf pentru a-i examina structura.
+4303	Selectați un paragraf pentru a-l examina sau a-i aplica un stil.
+4304	Semantică
+4305	Previzualizare de design · fără acțiuni asupra cărții · procesare locală
+4306	Ciorne: {0}
+4307	Probleme: {0}
+4308	Mărire
+4309	Micșorare
+4310	Adăugare grup
+4311	Adăugare filă
+4312	Aplicare toate ciornele de sursă
+4313	Comenzi
+4314	Dimensiune comandă
+4315	Numai pictogramă
+4316	Mare
+4317	Mică
+4318	Particularizare spațiu de lucru și panglică
+4319	Decizie ulterioară
+4320	Renunțare la toate versiunile
+4321	Un marcator de ciornă arată că editările sursei nu sunt încă aplicate. „Aplicare” aplică, după validare, toate ciornele Reviziei în așteptare, inclusiv CSS și filele inactive. „Salvare” scrie proiectul; „Export” scrie o copie a Reviziei. Aplicarea unei ciorne nu salvează proiectul.
+4322	Deschidere surse Revizie
+4323	erori de sintaxă
+4324	fără erori de sintaxă
+4325	Duplicare
+4326	Istoric
+4327	nicio ciornă în așteptare
+4328	{0} · {1} · Anulare: {2} · Refacere: {3}
+4329	Ciorna sursei active: {0}
+4330	Niciun pas de istoric disponibil.
+4331	ciornă cu erori de sintaxă
+4332	Istoricul aplicat este blocat de ciorne nerezolvate.
+4333	Cod și Proiectare au un istoric comun al ciornei pentru sursa activă. Tranzacțiile aplicate în Revizie au un istoric comun și limitat de anulare și refacere pentru corecții, înlocuiri și editări de structură. Rezolvați toate ciornele în așteptare înainte de a parcurge istoricul aplicat.
+4334	Tranzacție aplicată în Revizie
+4335	disponibil
+4336	indisponibil
+4337	Tranzacții în Revizie: {0} de anulat, {1} de refăcut · păstrat: {2:0.0} MiB · puncte de control mai vechi eliminate: {3}.
+4338	ciornă fără erori de sintaxă
+4339	Nume aspect
+4340	Aspectul păstrează panourile, dimensiunile și vizualizările surselor. Se salvează cu preferințele și poate fi folosit în orice proiect.
+4341	Un aspect salvat are acest nume. Salvarea îl înlocuiește.
+4342	Acesta este numele unui aspect încorporat. Alegeți alt nume.
+4343	Alt aspect salvat are acest nume.
+4344	Numele este prea lung.
+4345	Redenumiți, copiați sau ștergeți aspectele salvate. Aspectele încorporate nu pot fi modificate.
+4346	Gestionare aspecte
+4347	Gestionare spații de lucru
+4348	Redenumiți, copiați sau ștergeți spațiile de lucru proprii. Spațiile de lucru încorporate nu pot fi modificate.
+4349	Mutare mai devreme
+4350	Mutare mai târziu
+4351	Grup nou
+4352	Filă nouă
+4353	Nicio ciornă în așteptare. Este posibil ca modificările aplicate ale proiectului să mai trebuiască salvate.
+4354	Nu există încă aspecte salvate. Folosiți „Salvare aspect curent” pentru a adăuga unul.
+4355	Nu aveți încă spații de lucru proprii. Folosiți „Particularizare spațiu de lucru și panglică” pentru a crea unul.
+4356	Nu s-au detectat erori de sintaxă. Ciorna mai trebuie aplicată, iar profilul de validare activ trebuie să o permită.
+4357	Deschidere ciornă selectată
+4358	{0} · {1} · {2}:{3}
+4359	Ciorne în așteptare: {0} · cu erori de sintaxă: {1}
+4360	Ciorne în așteptare
+4361	Plasare în grupul selectat
+4362	Proiect salvat
+4363	Proiectul are modificări nesalvate.
+4364	Recuperare lucrări nesalvate
+4365	BookProof s-a încheiat fără a închide această lucrare. Alegeți o versiune pentru a o deschide ca lucrare nesalvată; restaurarea nu salvează proiectul, iar „Salvare” îl scrie numai atunci când hotărâți.
+4366	{0:g} · {1} · ciorne: {2} · nevalide: {3}
+4367	Versiuni de recuperare
+4368	Refacere
+4369	Redenumire aspect „{0}”
+4370	Restaurare versiune selectată
+4371	Aplicare ciorne selectate
+4372	Ștergere
+4373	Salvare aspect curent
+4374	Căutare comenzi…
+4375	Selectați ciornele de sursă valide care trebuie aplicate. Ciornele neselectate rămân în așteptare.
+4376	Anulare
+4377	Comandă necunoscută: {0}
+4378	Proiect nesalvat
+4379	Nume filă sau grup
+4380	Nume spațiu de lucru
+4381	Alt spațiu de lucru păstrat are deja acest nume.
+4382	Se deschide cu
+4383	File, grupuri și comenzi proprii
+4384	File proprii
+4385	File încorporate
+4386	Unde se afișează fila
+4387	În antet
+4388	În „Mai multe file”
+4389	Ascunsă
+4390	Pornire de la zero
+4391	Resetare file
+4392	„Resetare file” afișează din nou filele spațiului de lucru încorporat. „Pornire de la zero” elimină toate filele. Ambele elimină și filele proprii, iar „Anulare” le readuce.
+4393	Previzualizarea panglicii pentru fila selectată
+4394	S-a recuperat versiunea din {0:g} · nesalvată · „Salvare” scrie proiectul când hotărâți
+4395	S-a renunțat la versiunile de recuperare
+4396	S-a deschis spațiul de lucru {0}. Comenzi necunoscute aici, afișate dezactivate: {1}.
+4397	Spațiul de lucru nu a putut fi stocat cu preferințele.
+4398	Importul pentru {0} a fost revocat; spațiile de lucru păstrate sunt neschimbate.
+4399	{0} nu a fost importat: {1}
+4400	Spațiul de lucru {0} a fost importat din {1}. Deschideți-l din selectorul de spații de lucru.
+4401	S-a importat spațiul de lucru {0}. Comenzi necunoscute aici, care rămân nerezolvate în definiție: {1} ({2}).
+4402	Spațiul de lucru {0} este păstrat și deschis. Ciornele, istoricul și pozițiile de citire sunt neschimbate.
+4403	Aspectul salvat din {1} a fost importat ca spațiu de lucru {0}.
+4404	S-a deschis spațiul de lucru {0}. Ciornele, istoricul și pozițiile de citire sunt neschimbate.
+4405	Detașare
+4406	Ascundere
+4407	Panou {0} · {1}
+4408	Opțiuni de panou
+4409	Fixare
+4410	Afișare
+4411	Anulare fixare
+4412	Exportul EPUB nu a reușit: {0}
+4413	Export blocat: rezolvați erorile de validare sau schimbați explicit profilul.
+4414	Salvarea proiectului nu a reușit: {0}
+4415	Exportul dicționarului nu a reușit.
+4416	Exportul raportului nu a reușit: {0}
+4417	S-a exportat EPUB-ul revizuit · proiectul se salvează separat
+4418	S-a exportat instantaneul EPUB revizuit; modificările mai noi rămân nesalvate
+4419	Biblioteca de stiluri nu a fost scrisă; destinația și cartea sunt neschimbate.
+4420	Validarea nu a reușit: {0}
+4421	Așteptați să se încheie scrierea fișierului curent înainte de a exporta.
+4422	Așteptați să se încheie exportul EPUB înainte de a salva un proiect.
+4423	Așteptați să se încheie exportul raportului înainte de a salva un proiect.
+4424	Alt+
+4425	{0} sau {1}
+4426	Ctrl+
+4427	 în Carte
+4428	⌘
+4429	⌥
+4430	⇧
+4431	Shift+
+4432	Zoom {0} · {1}
+4433	Selectați o carte sau un PDF pentru zoom.
+4434	Deschiderea a fost revocată deoarece sesiunea curentă s-a modificat sau a început scrierea unui fișier.
+4435	Proiectul s-a modificat în timpul confirmării înlocuirii PDF-ului. Deschideți din nou.
+4436	Revizia trebuie să fie un EPUB. Sesiunea curentă nu a fost modificată.
+4437	Așteptați să se încheie scrierea fișierului înainte de a deschide alt proiect.
+4438	Închidere proiect
+4439	Preferințe de vizualizare a documentului…
+4440	Limba interfeței
+4441	Aplicație
+4442	Salvare și export
+4443	Surse
+4444	Proiect nou
+4445	Deschidere EPUB
+4446	Deschidere carte originală
+4447	Deschidere PDF original
+4448	Deschidere proiect
+4449	Proiect
+4450	Proprietăți proiect
+4451	Revenire la proiectul salvat
+4452	Salvare proiect
+4453	Salvare proiect ca…
+4454	Српски (ћирилица)
+4455	Srpski (latinica)
+4456	Setări
+4457	{0}: {1}
+4458	Sistem
+4459	Temă
+4460	Proiect BookProof
+4461	Niciun element recent
+4462	Fișiere recente
+4463	Proiecte recente
+4464	{0} panou: {1}
+4465	 Istoric aplicat păstrat: instantanee: {0}, {1} MiB; instantanee mai vechi eliminate: {2}. Se păstrează cel puțin un instantaneu, chiar dacă depășește dimensiunea.
+4466	reface ultima tranzacție aplicată a cărții.
+4467	Refacere editare în ciorna documentului
+4468	reface editarea ciornei resursei active · un singur istoric comun pentru Cod și Proiectare.
+4469	Refacere tranzacție aplicată în Revizie
+4470	Originalul este doar în citire; nu are istoric de ciornă editabilă.
+4471	anulează ultima tranzacție aplicată a cărții.
+4472	Anulare editare în ciorna documentului
+4473	anulează editarea ciornei resursei active · un singur istoric comun pentru Cod și Proiectare.
+4474	Anulare tranzacție aplicată în Revizie
+4475	Copie de compatibilitate
+4476	Salvați o copie de compatibilitate cu alt nume de fișier. Setările proiectului original sunt protejate la suprascriere.
+4477	Aplică ciornele valide, validează și exportă o copie EPUB revizuită separată. Proiectul nu se salvează.
+4478	Se exportă…
+4479	Ultima încercare nu a reușit: {0} Reîncercați când sunteți gata.
+4480	Ciorne în așteptare în proiect: {0}, dintre care cu erori de sintaxă: {1}. Deschideți „Ciorne în așteptare” pentru a le examina sau a naviga la ele. „Aplicare” confirmă modificările sursei; „Salvare” scrie proiectul.
+4481	{0}: proiect
+4482	Salvează proiectul portabil și aplică ciornele valide. Exportul este o acțiune separată.
+4483	Proiectul nu are modificări de conținut în așteptare.
+4484	Reîncercare export
+4485	Reîncercare salvare
+4486	Salvare nereușită
+4487	Se salvează…
+4488	● Nesalvat
+4489	Aspect vizual
+4490	Aplicați ciornele acestei cărți sau renunțați la ele înainte de a o elimina.
+4491	aplicare.
+4492	export.
+4493	salvare.
+4494	Document
+4495	Găsire în EPUB
+4496	Remediați ciorna nevalidă din {0} sau renunțați la ea înainte de {1}
+4497	Nu există nicio eroare de sursă sau de validare care să blocheze.
+4498	Deschideți o carte sau un PDF sursă înainte de a salva un proiect.
+4499	Deschideți o revizie și rulați Validare înainte de a-i exporta raportul.
+4500	Panouri

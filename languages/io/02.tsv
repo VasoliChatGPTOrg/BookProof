@@ -1,0 +1,300 @@
+301	La fragmento-ID esas ambigua en la nuna skopo-fonto: {0}
+302	La fragmento-ID mankas en la nuna skopo-fonto: {0}
+303	Ca rezurso esas nur lektebla: {0}
+304	La fonto deklaras la kodizo “{0}”, quan BookProof ne povas lektar. Konservez la arkivo kom UTF-8 o deklarez suportata kodizo. Nulo importacesis.
+305	Uzez explicita lokala refero sen blankaji avane o dope.
+306	XHTML-radiko
+307	XHTML-sintaxo
+308	XML-sintaxo
+309	{0} Lineo {1}, poziciono {2}.
+310	La komenco-balizo “{0}” ye lineo {1}, poziciono {2} ne koincidas kun la fino-balizo di “{3}”.
+311	Neexpektita fino di arkivo. La sequanta elementi ne esas klozita: {0}.
+312	Neexpektita fino di arkivo dum la analizo di {0}.
+313	“{0}” esas neexpektita simbolo. La expektita simbolo esas “{1}” o “{2}”.
+314	“{0}” esas neexpektita simbolo. La expektita simbolo esas “{1}”.
+315	“{0}” esas neexpektita simbolo. Blankajo expektesis.
+316	“{0}”, hexadecimala valoro {1}, esas nevalida signo en atributo.
+317	“{0}”, hexadecimala valoro {1}, esas nevalida signo.
+318	Nomo ne povas komencar per la signo “{0}”, hexadecimala valoro {1}.
+319	La signo “{0}”, hexadecimala valoro {1}, ne povas esar en nomo.
+320	“]]>” ne esas permisata en signo-donaji.
+321	“{0}” esas repetita atributo-nomo.
+322	“{0}” esas nedeklarita prefixo.
+323	Refero a nedeklarita ento “{0}”.
+324	Eroro eventis dum la analizo di ento-nomo.
+325	Nevalida sintaxo di hexadecimala ento-refero.
+326	Nevalida sintaxo di decimala ento-refero.
+327	Esas plura radikala elementi.
+328	La radikala elemento mankas.
+329	Donaji ye la radikala nivelo esas nevalida.
+330	Neexpektita fino-balizo.
+331	Esas neklozita segunlitera texto.
+332	XML-komento ne povas kontenar “--”, e “-” ne povas esar la lasta signo.
+333	Neexpektita XML-deklaro. La XML-deklaro devas esar l’unesma nodo en la dokumento, e nula blankaji darfas aparar avan ol.
+334	Pro sekureso, DTD esas interdiktita en ca XML-dokumento. Por aktivigar la traktado di DTD, donez a la proprajo DtdProcessing di XmlReaderSettings la valoro Parse e pasigez la ajusti a la metodo XmlReader.Create.
+335	Nevalida signo en la donita kodizo.
+336	Nevalida deklaro di nomo-spaco.
+337	La versiono-numero “{0}” esas nevalida.
+338	La proceso ne povas acesar la arkivo “{0}”, pro ke altra proceso uzas ol.
+339	La arkivo “{0}” ne trovesis.
+340	Parto dil voyo “{0}” ne trovesis.
+341	La aceso al voyo “{0}” esas refuzita.
+342	La arkivo “{0}” ja existas.
+343	La voyo “{0}” esas tro longa, od un parto dil indikita voyo esas tro longa.
+344	Nur lektebla arkivo-sistemo: “{0}”
+345	Ne esas suficanta spaco sur la disko por “{0}”.
+346	Ne esas suficanta spaco sur la disko.
+347	Ne esas posibla lektar ultre la fino dil fluo.
+348	Lokala arkivo-kapo esas domajita.
+349	La registrajo End of Central Directory ne trovesis.
+350	La kontrolo-sumo CRC32 dil extraktita donaji ne koincidas kun la valoro expektita da la pako-arkivo.
+351	La enskriburo dil pako-arkivo kompresesis per nesuportata metodo di kompreso.
+352	Nevalida modelo “{0}” ye poziciono {1}. {2}
+353	Mankas klozanta parentezi “)”.
+354	Tro multa klozanta parentezi “)”.
+355	La quantigilo “{0}” sequas nulo.
+356	Inkastrita quantigilo “{0}”.
+357	Neklozita grupo [].
+358	La intervalo [x-y] esas en inversa ordino.
+359	La klaso \\{0} ne povas esar en signo-intervalo.
+360	Nepermisata {{x,y}} kun x > y.
+361	Nombri di quantigili e kapto-grupi devas ne superirar Int32.MaxValue.
+362	Nepermisata \\ ye la fino dil modelo.
+363	Nekonocata eskapo-sequo \\{0}.
+364	Nesuficanta o nevalida hexadecimala cifri.
+365	Nekonocata proprajo “{0}”.
+366	Refero a nedefinita grupo-numero {0}.
+367	Refero a nedefinita grupo-nomo “{0}”.
+368	Nevalida grupo-nomo: grupo-nomi devas komencar per vorto-signo.
+369	Nekonocata grupiganta konstrukturo.
+370	La motoro di reguloza expresuri ecedis la tempo-limito dum serchar koincido en la texto. To povas havar multa kauzi, exemple tre granda texti od ecesiva retroiro pro inkastrita quantigili, retroreferi ed altra faktori.
+371	Ne esas posibla konvertar la bayti {0} ye indexo {1} de la indikita kodo-pagino ad Unicode.
+372	Raportita dal sistemo: {0}
+373	La registrajo Central Directory esas domajita.
+374	La nombro di enskriburi expektita en End Of Central Directory ne koincidas kun la nombro di enskriburi en Central Directory.
+375	La poziciono di Central Directory ne povas konservesar en Int64.
+376	Dividita o plurparta pako-arkivi ne esas suportata.
+377	Pasovorto bezonesas por chifrita enskriburi.
+378	Komparo
+379	Retrovenar a la redaktilo
+380	Dupla
+381	Tripla
+382	Fonti
+383	Seriala exameno
+384	Elektar arkivo…
+385	Proprajo di fonto
+386	Forigar fonto
+387	Originala OCR
+388	Nuna EPUB
+389	Skanita PDF
+390	Komparo di stili
+391	HTML-strukturo
+392	Opcioni di difero
+393	Unesma chanjo
+394	Lasta chanjo
+395	Omna chanji
+396	Konfirmita
+397	Restaurita
+398	Omisita
+399	Stando di chanjo
+400	Formatizo
+401	Tipi
+402	Videbla chanji
+403	Examen-raporto
+404	Serio
+405	Lektado lineo po lineo
+406	Videbla refero-fonti
+407	Montrar la originala refero
+408	Montrar la skanita PDF kom refero
+409	Lasez adminime un refero-fonto videbla.
+410	La originalo esas celita. Ol restas adjuntita, e la komparo ne chanjesis.
+411	La originalo esas itere videbla.
+412	La skanita PDF esas celita. Ol restas adjuntita kun sua alineo.
+413	La skanita PDF esas videbla.
+414	Adjuntez originalo ante montrar ol.
+415	Adjuntez skanita PDF ante montrar ol.
+416	Apertez la laboreyo Komparar por elektar lua videbla refero-fonti.
+417	Nuligar
+418	La aranjo-rezurso devas esar finita pozitiva nombro: {0}
+419	Klozar
+420	Heredita
+421	Previdar
+422	Konservar
+423	Irar a
+424	Uzi dil selektita stilo
+425	Importacar…
+426	{0} · {1}
+427	Aplikar
+428	[neruptebla spaco]
+429	Elektez la remplasi aplikenda
+430	Fonto-poziciono {0}: {1} · {2} → {3}
+431	Nuna HTML
+432	Insertar
+433	Linguo
+434	Ne indikita
+435	Nuna seciono
+436	Tota libro
+437	Exportacar…
+438	Propozita chanji: {0}
+439	Selekto
+440	Centrigar
+441	Alinear sinistre
+442	Alinear dextre
+443	Aplikar a kladi
+444	Exportacar EPUB
+445	Unesme apertez EPUB-revizuro.
+446	Rinomizar
+447	Validigo
+448	Alineo
+449	Tushata arkivi
+450	Eroro
+451	Averto
+452	kursiva
+453	Glutinar kun opcioni
+454	Originalo
+455	Revizuro
+456	Klado
+457	Redaktebla
+458	Nur lektebla
+459	Pednoti
+460	{0} · {1} · {2} · {3}
+461	Texto
+462	{0} · {1} · {2}
+463	Nevalida kladi exkluzita ({0})
+464	Opcioni
+465	Chanji
+466	Movar elementi
+467	Reguli por transformar CSS
+468	Reguli por transformar HTML
+469	Reguli por transformar texto
+470	CSS
+471	Elemento
+472	Formatizo
+473	Paragrafo
+474	Stilo
+475	Tipografio
+476	Plusa grupi
+477	Sequanta galerio-artikli
+478	Antea galerio-artikli
+479	Grandeso di indento en kolumni
+480	Sinistra marjino
+481	Lineo-interspaco
+482	Dextra marjino
+483	{0} {1}
+484	Neaktiva
+485	Aktiva
+486	{0} · {1}
+487	EPUB p. {0}
+488	Examenar
+489	Singla HTML-rezurso havas sua propra redaktilo e klado. Selekto, skribado, glutino e chanji di paragrafi restas en ta arkivo. Unionar o dividar EPUB-arkivi postulas aparta struktural komando e ne esas posibla hike.
+490	Plusa langeti
+491	Obskura
+492	Klara
+493	Kontenajo
+494	nula libro selektita
+495	Adaptar al larjeso
+496	Korektigi aplikita al klado dil Revizuro: {0}.
+497	La fonto, la selekto o la profilo chanjesis dum ke la korektigi esis apertita. Vua plu nova redakti retenesis.
+498	Selektez la korespondanta objekto en la dokumento.
+499	Nuna XHTML
+500	Aktiva
+501	Neaktiva
+502	Neaplikita chanji ne esas inkluzita.
+503	Serchar vorto kande ol klikesas
+504	Klikez vorto por serchar ol, o presez F2 por redaktar la texto.
+505	Ye kliko
+506	Linguo di dicionario
+507	Automatala
+508	Serchar vorto en dicionario
+509	Serchas la vorto en la dicionarii importacita por lua linguo. Nur ta arkivi lektesas; la vorto sendesas a wiktionary.org nur kande vu presas Apertar en Wiktionary. Vorto qua mankas en dicionario ne esas eroro. Dicionario quan vu adjuntas recevas la linguo dil feldo Linguo.
+510	Vorto
+511	Serchar
+512	Artikli
+513	Importacita dicionarii
+514	Adjuntar dicionario…
+515	Forigar dicionario
+516	Artikli trovita por “{1}”: {0}.
+517	Nula importacita dicionario di ca linguo havas “{0}”. To ne igas la vorto eroro.
+518	La serchado ne povis kontrolar omna dicionarii.
+519	Nula dicionario esas importacita por ca linguo ({0}). Adjuntez StarDict-dicionario por serchar vorti.
+520	linguo ne indikita
+521	Skribez vorto, o pozez la kursoro en vorto ante apertar la serchado.
+522	{0} — {1} ({2})\n{3}
+523	exakta
+524	altra mayuskuli
+525	vorto-formo
+526	altra skribo-sistemo
+527	{0} · {1} · chef-vorti: {2}
+528	{0} — ne povas lektesar: {1}
+529	La dicionario “{0}” adjuntesis (chef-vorti: {1}).
+530	{0} forigesis del dicionario-listo; lua arkivi ne tushesis.
+531	La selektita dicionario chanjesis. Examenez la aktualigita listo e riprobez.
+532	La dicionario-listo ne povis konservesar.
+533	Importacar StarDict-dicionario (.ifo)
+534	La dicionario ne adjuntesis: {0}
+535	Apertar en Wiktionary
+536	Apertas la pagino dil vorto che wiktionary.org en vua navigilo. La vorto sendesas nur kande vu presas ca butono.
+537	La pagino dil vorto che {0} apertesis en la navigilo.
+538	La navigilo ne povis apertesar por {0}; nulo sendesis.
+539	Serchar vorto apud la texto
+540	Kolormarko
+541	Serchar vorto
+542	Ajusti di dicionario
+543	Adjuntar noto
+544	{0} · {1}
+545	Nur la importacita dicionarii lektesas. La vorto sendesas nur kande vu apertas Wiktionary.
+546	Dicionario
+547	Redaktez ca paragrafo en Kodo por retenar lua XHTML-markizuro.
+548	La selektita paragrafo ne plus existas.
+549	Remplaso ne povas transirar la limiti di XHTML-arkivi. Remplasez en singla arkivo aparte.
+550	EPUB-pagino {0}
+551	 · #{0}
+552	Unesme apertez redaktebla EPUB-revizuro.
+553	Intersekanta o nevalida remplaso-intervali en {0}
+554	Intersekanta intervali di montrita texto en {0}
+555	Substituci di kapto o kuntexto di reguloza expresuro ne esas suportata en la remplaso-texto. Uzez segunlitera remplaso sen $1, ${{name}}, $&, $$ o simila sintaxo.
+556	Serchado en montrita texto
+557	Remplaso ne povas dividar Unicode-skalaro. Adaptez la reguloza expresuro por trovar kompleta signi.
+558	Remplaso esas posibla nur por redaktebla kontenajo dil revizuro.
+559	Unesme selektez sercho-rezulto en la revizuro.
+560	La intervalo di montrita texto ne esas sekure lokizita. Riexekutez Trovar.
+561	La revizuro chanjesis. Riprevidez la remplaso.
+562	La fonto chanjesis. Nulo remplasesis; riprevidez: {0}
+563	La fonto chanjesis depos la serchado. Riexekutez Trovar: {0}
+564	Ca koincido en montrita texto inkluzas genitita separilo o nesuportata/parta texto-limito. Selektez kompleta texto en un arkivo e riprobez.
+565	Aktiva fonto.
+566	{0} · {1} · {2} · {3}
+567	Vertikala punktizita linei markizas kontenajo sen paro. Horizontala punktizita linei markizas spaco adjuntita por alinear korespondanta texto.
+568	Libro-imajo
+569	Videz la imajo-refero por {0} en Kodo.
+570	Ca pagino havas nula texto od imajo sur qua inko povus stacar.
+571	Inko sur la pagino
+572	Ne esas posibla montrar {0}.
+573	Apertez la elemento <{0}> en Kodo por vidar lua kontenajo.
+574	Texto dil paragrafo
+575	Intervali di direta formatizo: {0}
+576	Linealo dil dokumento-vidajo en CSS-pixeli
+577	Neaplikita klado.
+578	Klikez ube vu volas skribar, o presez F2 por redaktar la selektita texto.
+579	Selektez ca imajo, pose uzez Insertar o redaktar imajo por chanjar lua fonto ed acesebla deskripto.
+580	{0} · dikeso {1} · larjeso {2} · {3} · glifi: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	obliqua
+583	rekta
+584	{0} × {1} pixeli
+585	Nevalida neaplikita klado.
+586	Nula prevido por ca speco di rezurso.
+587	Apertar en Kodo
+588	Selektez e kopiez texto. Ca fonto ne povas chanjesar.
+589	Chanjar la larjeso dil fonto-kolumni {0} e {1}
+590	Chanjar la grandeso di Kodo ed Aspekto
+591	Chanjar la grandeso dil du vidaji di la dokumento
+592	Tirez o uzez la flecho-klavi Sinistre/Dextre por chanjar la grandeso. Home o dufoya kliko egaligas la paneli.
+593	Tirez o uzez la flecho-klavi Supre/Infre por chanjar la grandeso. Home o dufoya kliko egaligas la paneli.
+594	Tirez o uzez la flecho-klavi Sinistre/Dextre por chanjar la larjeso. Home o dufoya kliko egaligas omna fonto-kolumni.
+595	{0} · {1}
+596	Nula prevido: ca bayti ne esas lektebla tiparo.
+597	Nula prevido: ca bayti ne esas lektebla imajo.
+598	Redakti chanjas la klado dil revizuro. Aplikar, Konservar ed Exportacar nulatempe remplasas la originala fonto.
+599	Nevalida klado
+600	Nevalida fonto

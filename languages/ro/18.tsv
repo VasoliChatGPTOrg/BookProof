@@ -1,0 +1,300 @@
+5101	Limba elementului selectat…
+5102	Deschideți un EPUB pentru a începe
+5103	Sigla BookProof nu are nicio cale vectorială.
+5104	Sigla BookProof trebuie să folosească zona de vizualizare canonică de 24 de unități.
+5105	Catalogul sârb al interfeței lipsește din această versiune.
+5106	{0} · {1}\n\nAcest document are o ciornă neaplicată. „Salvare proiect” include toate ciornele deschise. „Renunțare” afectează numai această ciornă. Închiderea nu elimină niciodată resursa din EPUB.
+5107	Această constatare descrie conținutul aplicat; sursa ei are o ciornă în așteptare. Aplicați ciorna sau renunțați la ea și rulați Validare ori folosiți diagnosticele de sintaxă ale sursei curente.
+5108	Obiect netratat care nu este de tip Exception: {0}
+5109	UTF-8
+5110	UTF-8 la aplicare
+5111	Profilul de validare s-a schimbat · validarea și exportul îl folosesc · salvați proiectul pentru a-l păstra
+5112	Validare: {0}
+5113	Așteptați să se încheie operația curentă a instrumentului sau a documentului.
+5114	XHTML
+5115	Clipboardul sistemului este indisponibil.
+5116	Această comandă este indisponibilă pentru sursa selectată.
+5117	Înlocuire…
+5118	Imaginea nu poate fi decodificată.
+5119	Repere doar pentru vizualizare: · spațiu, → tabulator, ° spațiu neseparator, ¬ cratimă opțională, ↵ sfârșit de linie, ¶ sfârșit de paragraf. Copierea și exportul păstrează textul original.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Limba interfeței: {0} · spațiul de lucru deschis o folosește acum · limba cărții este neschimbată
+5123	Schimbare tag
+5124	Font text
+5125	Se deschide…
+5126	Revocat · spațiul de lucru nu are rezultate noi până la următoarea reîmprospătare
+5127	Se compară și se așază în pagină…
+5128	Se validează…
+5129	Se redă pagina PDF…
+5130	Se caută…
+5131	acțiunea interfeței
+5132	Căutare peste tot (Shift de două ori); numai comenzi: {0}
+5133	Desenează marcatorii de pagină tipărită ai cărții (doc-pagebreak), cu etichetele lor. BookProof nu inventează niciodată sfârșituri de pagină: o carte fără marcatori nu afișează niciunul.
+5134	macOS a pus în carantină această copie nesemnată a BookProof. Dacă aveți încredere în sursa ei, permiteți deschiderea numai a acestei copii? [y/N]
+5135	Rulați BookProof.sh în Terminal pentru a verifica și a permite această copie descărcată înainte de a o deschide.
+5136	Lansarea BookProof a fost revocată.
+5137	macOS nu a putut permite această copie a BookProof. Verificați că puteți modifica folderul ei, apoi rulați din nou BookProof.sh.
+5138	Pachetul BookProof nu a trecut verificarea integrității fișierelor. Consultați detaliile de mai sus, apoi descărcați și extrageți o copie nouă din versiunea oficială de pe GitHub.
+5139	Tema aplicației
+5140	Categorie
+5141	{0} {1}
+5142	Constatări de validare pe categorii: {0}
+5143	Listare probleme de validare din toate categoriile
+5144	Listare numai a problemelor de validare din {0}
+5145	Validare revocată · s-a păstrat ultimul rezultat complet
+5146	Ciorne ({0})
+5147	Minimizare fereastră
+5148	Maximizare sau restabilire fereastră
+5149	Închidere fereastră
+5150	Limbă: {0}
+5151	Panglică
+5152	Niciun text selectat
+5153	Subliniază textul formatat direct, printr-un atribut style sau o clasă de formatare generată, spre deosebire de textul care doar moștenește stiluri denumite. Semnele nu intră niciodată în carte.
+5154	Marchează textul care diferă între cărțile comparate. Dezactivarea semnelor păstrează comparația, filtrele ei și modificarea selectată; semnele nu intră niciodată în carte.
+5155	Eliminați {0} din proiect?
+5156	Actualizare înregistrări din Zotero
+5157	Înălțime rând
+5158	Alegeți o carte originală sau un PDF cu care să comparați revizia
+5159	Editare
+5160	Comparare
+5161	Citire
+5162	Imprimare / Tehnoredactare
+5163	Structură
+5164	Revizuire / Corectură
+5165	Publicare
+5166	Stiluri / Tipografie
+5167	Referințe / Cercetare
+5168	Accesibilitate
+5169	Automatizare
+5170	Designer de spații de lucru
+5171	Spațiu de lucru {0}
+5172	Spațiul de lucru {0} este deja deschis.
+5173	Găsire listează locurile în care Revizia menționează {0}: {1}.
+5174	Categorie de căutare nevalidă sau duplicată: {0}.
+5175	Înregistrare nevalidă sau duplicată în meniul aplicației pentru {0}.
+5176	Înregistrare nevalidă sau duplicată în panglică pentru {0}.
+5177	Înregistrarea spațiului de lucru pentru {0} lipsește, este duplicată sau nevalidă.
+5178	Un spațiu de lucru cu numele {0} sau cu aceeași identitate este deja păstrat. Îl înlocuiți sau le păstrați pe amândouă, sub un nume numerotat?
+5179	Înlocuire
+5180	Păstrare ambele
+5181	Oferă nume, atribute, clase, ID-uri și linkuri XHTML în timpul tastării unui tag. Nu se inserează nimic până nu alegeți o sugestie; {0}+Spațiu cere oricând sugestii.
+5182	Prima lansare pe macOS: rulați BookProof.sh în Terminal. Această versiune nu are semnătură Apple Developer ID și nu este legalizată de Apple. macOS poate descrie o aplicație descărcată nesemnată ca fiind deteriorată. Lansatorul verifică toate fișierele împachetate ale aplicației, apoi întreabă înainte de a elimina carantina numai pentru acest BookProof.app. Aprobați numai o descărcare în a cărei sursă aveți încredere. După aprobare, BookProof.app se poate deschide normal.
+5183	Profil
+5184	Inițializare pagină
+5185	Legare
+5186	Coloane
+5187	Previzualizare
+5188	Setări
+5189	Fonturi
+5190	Aliniere
+5191	Spațiere
+5192	Flux text
+5193	CSS și stiluri
+5194	Text
+5195	Euristici
+5196	Structură
+5197	Transformare
+5198	Revizuire
+5199	Copertă
+5200	Cuprins și index
+5201	Colontitluri
+5202	Ieșire
+5203	Coală și legare
+5204	Interval de ieșire
+5205	Verificare preliminară
+5206	Imprimare
+5207	Alegeți o imagine de copertă înlocuitoare
+5208	Previzualizare imprimare
+5209	Această ediție nu include instrumente pentru referințe.
+5210	Această ediție nu include Zotero.
+5211	Înregistrare nevalidă sau duplicată de panou pentru {0}.
+5212	Acest panou nu este instalat în această ediție.
+5213	Comparare ediții
+5214	Import bibliotecă bibliografică
+5215	Localizatori de referință
+5216	Surse folosite
+5217	Reîmprospătare citări și bibliografie
+5218	Coordonate în sursă
+5219	Conexiune Zotero
+5220	Conexiune la API-ul web Zotero
+5221	Catalogul interfeței {0} nu are text în {1}
+5222	EPUB 2 cere ca elementul spine să indice un element NCX din manifest.
+5223	Fișierul NCX din EPUB 2 trebuie să conțină o hartă de navigare cu cel puțin o intrare.
+5224	EPUB 2 nu acceptă aceste elemente XHTML: {0}.
+5225	EPUB 3 cere exact un element de manifest cu proprietatea nav.
+5226	Documentul de navigare EPUB 3 trebuie să conțină un element de navigare toc.
+5227	Aceste reguli EPUB necesită un pachet OPF valid.
+5228	Regulile selectate necesită versiunea de pachet {0}. S-a găsit {1}.
+5229	Foile de stil importate trebuie verificate explicit; resursele imbricate nu se descarcă.
+5230	Un URL CSS indică în afara cărții.
+5231	{0}: examinați regulile content/counter separat de diferențele lexicale.
+5232	Metadate: {0}
+5233	Modificat
+5234	Niciun link înapoi la această referință.
+5235	Lipsește href
+5236	(fără ID)
+5237	Pagina nu poate fi legată după ID.
+5238	Adăugați aria-label sau title la marcatorul de pagină.
+5239	NOTA DIN ORIGINAL\n{0}\n\nNOTA DIN REVIZIE\n{1}
+5240	Metadatele pachetului
+5241	{0} · verificați poziția marcatorului
+5242	{0}: marcatori: {1}. Diferențiați după document și ID.
+5243	Referință întreruptă la notă de subsol
+5244	Link intern întrerupt
+5245	CSS ascunde conținut
+5246	Import CSS
+5247	Analiză CSS
+5248	ID duplicat
+5249	Compatibilitatea conținutului EPUB
+5250	Navigare EPUB
+5251	Versiunea pachetului EPUB
+5252	Handler de eveniment
+5253	URL executabil
+5254	Resursă CSS externă
+5255	Resursă externă
+5256	Notă de subsol adăugată
+5257	Contextul ancorei notei de subsol modificat
+5258	Conținutul notelor de subsol
+5259	Etichetă de notă de subsol modificată
+5260	Notă de subsol mutată
+5261	Notă de subsol mutată în textul principal
+5262	Notă de subsol scoasă din textul principal
+5263	Referințe la note de subsol
+5264	Notă de subsol eliminată
+5265	Text de notă de subsol modificat
+5266	Conținut CSS generat
+5267	Conținut ascuns
+5268	Import
+5269	Stil inline
+5270	Link de revenire lipsă la nota de subsol
+5271	Foaie de stil lipsă
+5272	Contextul paginii modificat
+5273	ID de pagină lipsă
+5274	Etichetă de pagină modificată
+5275	Etichetă de pagină lipsă
+5276	Destinația din lista de pagini nu este un marcator de pagină
+5277	Marcator de pagină adăugat
+5278	Marcator de pagină eliminat
+5279	Etichetă de pagină repetată
+5280	Atribut neaprobat
+5281	Clasă neaprobată
+5282	Proprietate CSS neaprobată
+5283	Element neaprobat
+5284	Metadate neaprobate
+5285	Notă de subsol fără referință
+5286	ÎNAINTE\n{0}\n\nDUPĂ\n{1}
+5287	Toată cartea
+5288	Profil nevalid.
+5289	Profilul de validare activ nu permite marcajele inline copiate.
+5290	{0} și încă {1}
+5291	Profilul de validare activ nu permite {0}. Editați ciornele sau schimbați explicit profilul; ciornele s-au păstrat.
+5292	Aplicarea acestor ciorne ar introduce {0}. Remediați ciornele; ele s-au păstrat, iar cartea este neschimbată.
+5293	Din profilul de validare lipsește {0}.
+5294	Formatarea inline copiată conține un marcaj neacceptat.
+5295	Fiecare rând de înlocuire are nevoie de exact trei coloane separate prin tabulatori.
+5296	Cuvântul {0} are înlocuiri contradictorii pentru {1}.
+5297	Desenați pe un paragraf pentru a adăuga cerneală.
+5298	Introduceți o limbă validă, un cuvânt sursă și o înlocuire utilizabilă.
+5299	Cuvintele de legat trebuie să fie nevide și fără spații albe.
+5300	Introduceți un termen nevid care conține litere.
+5301	Setările de corectare tipografică sunt nevalide.
+5302	Introduceți un model literal nevid și o înlocuire validă în forma vechi => nou.
+5303	Constatarea nu oferă această înlocuire.
+5304	Selectați mai întâi textul de adnotat.
+5305	Selectați cel puțin o corecție explicită înainte de previzualizare.
+5306	Alegeți o etichetă de limbă validă pentru corecțiile de ghilimele, de legare a cuvintelor sau OCR.
+5307	Spațiul de stocare a acreditărilor din sistem a refuzat cererea sau nu a putut-o îndeplini.
+5308	Spațiul de stocare a acreditărilor din sistem nu a răspuns la timp.
+5309	Numele unei acreditări constă din 1 până la 64 de litere ASCII, cifre, cratime, caractere de subliniere sau puncte.
+5310	Acest sistem nu oferă stocare securizată a acreditărilor, așa că secretul nu a fost păstrat.
+5311	Biblioteca de referințe a răspuns într-o formă pe care BookProof nu o citește.
+5312	Biblioteca de referințe desktop se citește numai de pe acest computer.
+5313	Aplicația bibliotecii de referințe nu răspunde pe acest computer.
+5314	Biblioteca mea
+5315	Acea bibliotecă de referințe nu este oferită de acest furnizor.
+5316	Cheia API Zotero nu are permisiunea de a citi nicio bibliotecă.
+5317	O cheie API Zotero constă numai din litere și cifre.
+5318	Zotero a refuzat cheia API. Nu se mai trimite până nu vă conectați cu o cheie validă.
+5319	Zotero a cerut ca BookProof să aștepte înainte de o nouă solicitare. Încercați din nou peste câteva minute.
+5320	API-ul web Zotero nu poate fi contactat. Verificați conexiunea la internet.
+5321	Conectare
+5322	Deconectare
+5323	Verificare din nou
+5324	Se caută Zotero pe acest computer…
+5325	Zotero rulează și biblioteca lui poate fi citită.
+5326	Zotero nu rulează pe acest computer.
+5327	Porniți Zotero 7 sau o versiune ulterioară, apoi verificați din nou.
+5328	Zotero rulează, dar nu permite altor aplicații să-i citească biblioteca.
+5329	În Zotero, deschideți Setări, alegeți Avansat și activați „Allow other applications on this computer to communicate with Zotero”, apoi verificați din nou.
+5330	Această versiune de Zotero răspunde într-un mod pe care BookProof nu îl citește.
+5331	Actualizați Zotero sau BookProof, apoi verificați din nou.
+5332	Altceva a răspuns la adresa la care ascultă Zotero.
+5333	Închideți programul care folosește portul 23119 sau reporniți Zotero, apoi verificați din nou.
+5334	BookProof doar citește din Zotero pe acest computer și nu vă modifică niciodată biblioteca. Deconectarea păstrează toate înregistrările și citările aflate deja într-un proiect.
+5335	Zotero este conectat.
+5336	Zotero este deconectat; citările salvate sunt neschimbate.
+5337	Zotero Desktop poate fi conectat numai în aplicația desktop.
+5338	Bibliotecă
+5339	Colecție
+5340	Toate elementele
+5341	Căutare după titlu, creator, an sau identificator
+5342	Încărcare mai multe
+5343	Adăugare la proiect
+5344	Adăugare la proiect: {0}
+5345	Înregistrări afișate: {0} din {1}.
+5346	Zotero nu răspunde. Înregistrări citite anterior, afișate: {0} din {1}.
+5347	Zotero nu răspunde și nicio înregistrare citită anterior nu corespunde.
+5348	Nicio înregistrare nu corespunde.
+5349	{0} · în proiect
+5350	Conectați mai întâi Zotero.
+5351	Zotero nu răspunde, iar bibliotecile lui nu au fost încă citite. Verificați conexiunea.
+5352	Înregistrări adăugate la proiect: {0}; deja existente: {1}; modificate în Zotero și lăsate pentru „Actualizare înregistrări din Zotero”: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero a refuzat cheia. Înregistrări citite anterior, afișate: {0} din {1}.
+5357	Zotero a cerut ca BookProof să aștepte. Înregistrări citite anterior, afișate: {0} din {1}.
+5358	Zotero nu poate fi citit acum și nicio înregistrare citită anterior nu corespunde.
+5359	Creați la zotero.org/settings/keys o cheie care poate citi biblioteca dvs. și grupurile din care citați, apoi lipiți-o aici. Accesul la scriere nu este necesar.
+5360	Cheie API Zotero
+5361	O cheie API Zotero constă numai din litere și cifre.
+5362	Se întreabă Zotero ce poate citi această cheie…
+5363	API-ul web Zotero este conectat ca {0}.
+5364	Zotero a refuzat această cheie: este greșită, revocată sau nu poate citi nicio bibliotecă. Nu se mai trimite; conectați-vă cu o cheie validă.
+5365	Zotero a cerut ca BookProof să aștepte înainte de o nouă solicitare. Înregistrările citite anterior rămân disponibile; reîmprospătați peste câteva minute.
+5366	API-ul web Zotero nu poate fi contactat. Înregistrările citite anterior rămân disponibile; reîmprospătați când conexiunea revine.
+5367	API-ul web Zotero a răspuns într-un mod pe care BookProof nu îl citește.
+5368	API-ul web Zotero nu este conectat.
+5369	Memorare cheie pe acest dispozitiv
+5370	Acest dispozitiv nu oferă pentru BookProof stocare securizată a acreditărilor, așa că cheia nu va fi memorată: se păstrează numai până la închiderea BookProof și nu se scrie niciodată pe disc.
+5371	O cheie memorată se păstrează în spațiul securizat de stocare a acreditărilor din acest sistem (Credential Manager, Keychain sau Secret Service) până la deconectare și se trimite la Zotero numai când reîmprospătați. Altfel, cheia se păstrează numai până la închiderea BookProof.
+5372	Niciun Secret Service (precum GNOME Keyring sau KWallet) nu răspunde prin secret-tool în această sesiune, așa că cheia nu va fi memorată: se păstrează numai până la închiderea BookProof și nu se scrie niciodată pe disc.
+5373	BookProof doar citește bibliotecile dvs. Zotero. Nu trimite niciodată text din carte și nu vă modifică niciodată biblioteca. Deconectarea elimină cheia și păstrează toate înregistrările și citările aflate deja într-un proiect.
+5374	O cheie pentru API-ul web Zotero este memorată pe acest dispozitiv. Reîmprospătați pentru a vă conecta cu ea.
+5375	Cheia este memorată pe acest dispozitiv până la deconectare.
+5376	Spațiul de stocare a acreditărilor din sistem a refuzat să păstreze cheia, așa că aceasta nu va fi memorată și este valabilă numai până la închiderea BookProof.
+5377	Spațiul de stocare a acreditărilor din sistem a refuzat să ofere cheia memorată, așa că nu s-a trimis nimic la Zotero. Permiteți accesul și reîmprospătați din nou sau conectați-vă cu o cheie.
+5378	API-ul web Zotero este deconectat, dar spațiul de stocare a acreditărilor din sistem a refuzat să elimine cheia. BookProof nu o va mai folosi; eliminați de acolo intrarea „{0}”.
+5379	API-ul web Zotero este deconectat, iar cheia lui a fost eliminată; citările salvate sunt neschimbate.
+5380	Nu este stocată nicio cheie pentru API-ul web Zotero. Conectați-vă cu o cheie.
+5381	Conectați mai întâi API-ul web Zotero.
+5382	API-ul web Zotero poate fi conectat numai în aplicația desktop.
+5383	Proiectul nu are înregistrări citite din Zotero.
+5384	Modificate în Zotero: {0}; neschimbate: {1}; care nu mai sunt în biblioteca lor: {2}; necitite: {3}. „Actualizare” înlocuiește numai înregistrările modificate, ca un singur pas de anulare, și le păstrează pe celelalte așa cum sunt salvate.
+5385	Înregistrările proiectului
+5386	Actualizare
+5387	Actualizare: {0}
+5388	modificat în Zotero: {0}
+5389	neschimbat
+5390	nu mai este în biblioteca sa Zotero; înregistrarea salvată rămâne
+5391	necitit, deoarece biblioteca sa nu a putut fi citită; înregistrarea salvată rămâne
+5392	Înregistrări actualizate din Zotero: {0}; care nu mai există acolo: {1}, necitite: {2}, ambele categorii păstrate așa cum sunt salvate. „Reîmprospătare” redă din nou citările.
+5393	tip
+5394	titlu
+5395	dată
+5396	ediție
+5397	limbă
+5398	container
+5399	creatori
+5400	versiune

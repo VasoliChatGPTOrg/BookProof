@@ -1,0 +1,300 @@
+901	{0} es el único documento del orden de lectura.
+902	El documento del paquete no tiene ningún elemento {0}.
+903	El documento de navegación cambió antes de que se aplicara la lista de páginas; ábrala de nuevo.
+904	La navegación page-list no tiene una lista ordenada que editar.
+905	El documento de navegación cambió antes de que se aplicara la tabla de contenido. Abra de nuevo Contenido.
+906	Este EPUB no tiene un documento de navegación EPUB 3 que editar.
+907	Escriba un identificador; un EPUB lo necesita.
+908	Escriba un título; un EPUB lo necesita.
+909	«{0}» no es un ID de XML válido.
+910	Más de un elemento usa el ID {0}.
+911	No se puede aplicar {0}: {1}
+912	«{0}» no es un tipo de medio.
+913	Solo un elemento XHTML puede ser el documento de navegación.
+914	Solo un elemento puede ser el documento de navegación.
+915	{0} no tiene un valor único que editar; se conserva sin cambios.
+916	{0} no puede quedar vacío; BookProof conserva los metadatos existentes en lugar de quitarlos.
+917	{0} contiene caracteres que XML no admite.
+918	Solo se pueden reemplazar imágenes PNG, JPEG, GIF y WebP y fuentes TrueType, OpenType, WOFF y WOFF2; {0} es {1}.
+919	El archivo {0} no tiene ningún elemento con el ID «{1}».
+920	El archivo {0} no está en el libro.
+921	El manifiesto no incluye este archivo.
+922	El elemento {0} del orden de lectura no es un documento XHTML legible.
+923	El orden de lectura nombra el elemento «{0}», que el manifiesto no incluye.
+924	El orden de lectura incluye {0} más de una vez.
+925	El perfil de validación activo no permite el metadato {0}.
+926	El paquete cambió antes de que se aplicara la edición del manifiesto; abra de nuevo el manifiesto.
+927	Los metadatos del paquete cambiaron antes de que se aplicara la edición. Abra de nuevo Metadatos.
+928	El documento del paquete no tiene ningún elemento metadata.
+929	Un reemplazo no debe superar el límite de 64 MiB por recurso.
+930	El reemplazo es {0}, pero {1} es {2}. Elija un archivo del mismo formato para que sus referencias y su entrada en el manifiesto sigan siendo correctas.
+931	El reemplazo tiene los mismos bytes que {0}; no se cambió nada.
+932	Elija como reemplazo una imagen PNG, JPEG, GIF o WebP o una fuente TrueType, OpenType, WOFF o WOFF2.
+933	La revisión cambió antes de que se reemplazara {0}. Elija de nuevo el reemplazo.
+934	Añadir entrada
+935	Añadir página
+936	Aplicar
+937	Aplicar manifiesto
+938	Aplicar metadatos
+939	Aplicar lista de páginas
+940	Aplicar contenido
+941	El contenido se movió a {0} con sus enlaces. Deshacer lo devuelve a su lugar.
+942	La imagen elegida recibe la propiedad de cubierta de EPUB; sus demás usos en el texto y sus bytes no cambian.
+943	Imagen de cubierta
+944	El libro no indica ninguna imagen de cubierta.
+945	Metadatos del libro
+946	Crear a partir de las marcas de página
+947	Rótulo
+948	Entrada {0}: {1}
+949	Destino
+950	(sin rótulo)
+951	{0}, nivel {1}, {2}. {3}
+952	{0} · antes de la entrada anterior en el orden de lectura
+953	{0}
+954	{0} · orden de lectura {1}
+955	Cubierta actual: {0}
+956	Título
+957	El contenido de {0} se añadió al final de {1}, y todos los enlaces a él lo siguen. Deshacer los separa de nuevo.
+958	Editar la tabla de contenido
+959	Nombre de archivo
+960	Use letras, dígitos, guiones, guiones bajos y puntos. El archivo con el nombre nuevo permanece en su carpeta y conserva su extensión, y todos los enlaces a él se actualizan en el mismo paso.
+961	Importar archivo de imagen…
+962	Aumentar sangría
+963	Edite los ID, los tipos de medio y las propiedades. Un ID modificado se reemplaza en el orden de lectura y en las demás referencias del paquete; cambie el nombre de un recurso para modificar su href.
+964	ID
+965	Tipo de medio
+966	Propiedades
+967	Elementos: {0}; con problemas: {1}.
+968	Combinar el documento seleccionado con el siguiente
+969	Combinar con el documento siguiente
+970	Autor
+971	Los valores modificados se escriben en el paquete en un solo paso que Deshacer revierte. Se conservan todos los demás elementos, atributos y refinamientos de los metadatos, y no se quita nada.
+972	Identificador
+973	Se conserva sin cambios: {0}
+974	Idioma (BCP 47)
+975	Título
+976	Mover al documento siguiente
+977	Mover al documento anterior
+978	Bajar
+979	Subir
+980	Mover los bloques seleccionados al documento siguiente
+981	Mover los bloques seleccionados al documento anterior
+982	Otros metadatos
+983	Reducir sangría
+984	Cada fila nombra una sola vez una página impresa y enlaza a su marca de página en el orden de lectura. La tabla de contenido y el orden de lectura no cambian.
+985	Rótulo de página
+986	Páginas: {0}; con problemas: {1}.
+987	Enlace a la marca de página
+988	Quitar
+989	Quitar
+990	Cubierta del libro
+991	Generar contenido
+992	Manifiesto
+993	Lista de páginas
+994	Dividir antes de este bloque
+995	Dividir {0} antes del bloque elegido en un documento nuevo
+996	Bloques del documento
+997	enlaces rotos: {0}
+998	El borrador de {0} tiene un error. Se muestra su último texto válido.
+999	No se puede leer el borrador del paquete, así que se muestra la estructura aplicada: {0}
+1000	idioma {0}
+1001	{0} en {1}
+1002	Enlaces del archivo
+1003	Problema siguiente
+1004	Elija un documento para ver sus bloques.
+1005	El libro no tiene tabla de contenido.
+1006	Ningún enlace conecta este archivo con otro.
+1007	fuera del orden de lectura lineal
+1008	Se abrió {0}.
+1009	Vista general de la estructura
+1010	Tabla de contenido
+1011	Editar manifiesto
+1012	La revisión no tiene nodos de estructura.
+1013	Ir a
+1014	Archivos (manifiesto)
+1015	{0} — problema: {1}
+1016	Orden de lectura (spine)
+1017	{0}. {1}
+1018	Entradas del contenido: {0}; documentos en el orden de lectura: {1}; archivos: {2}; problemas: {3}.
+1019	Estructura
+1020	{0} ha cambiado desde que se leyó, así que no se abrió nada.
+1021	Leyendo la estructura del libro…
+1022	título «{0}»
+1023	Lo usa {0} ({1})
+1024	Usa {0} ({1})
+1025	Tabla de contenido
+1026	Cada entrada enlaza a un documento del orden de lectura o a uno de sus encabezados. Una entrada puede estar como máximo un nivel por debajo de la anterior, y se marcan las entradas que preceden a la anterior en el orden de lectura. Solo se reescribe la lista toc, en un solo paso que Deshacer revierte.
+1027	Incluir encabezados
+1028	Las entradas proceden de los encabezados según el orden de lectura y se abren en el editor de la tabla de contenido para que las revise. Se conservan los rótulos de las entradas existentes y las entradas manuales válidas; no se escribe nada hasta que lo aplique.
+1029	Encabezados de 1 a {0}
+1030	Usar como cubierta
+1031	›
+1032	Elementos adicionales: {0}
+1033	Seleccionar {0}
+1034	Aplique o descarte el borrador del documento de navegación antes de editar la tabla de contenido.
+1035	La cubierta es ahora {0}.
+1036	La revisión cambió mientras se elegía la cubierta; elíjala de nuevo.
+1037	No se pudo cambiar la cubierta.
+1038	Manifiesto actualizado. Elementos modificados: {0}.
+1039	No se pudo cambiar el manifiesto.
+1040	El manifiesto no ha cambiado.
+1041	Metadatos
+1042	Se cambiaron los metadatos. Deshacer revierte el cambio y Guardar lo conserva en el proyecto.
+1043	No se pudieron cambiar los metadatos: {0}
+1044	Los metadatos no han cambiado.
+1045	Abra un EPUB de revisión con un documento de navegación para editar su tabla de contenido.
+1046	Lista de páginas aplicada. Páginas: {0}.
+1047	No se pudo cambiar la lista de páginas.
+1048	La lista de páginas no ha cambiado.
+1049	Se cambió la tabla de contenido. Deshacer revierte el cambio y Guardar lo conserva en el proyecto.
+1050	No se pudo cambiar la tabla de contenido: {0}
+1051	La tabla de contenido no ha cambiado.
+1052	{0} Encabezados omitidos por no tener ID: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nBytes aplicados: {5:N0}\n\n{6}
+1054	Solo se pueden reemplazar imágenes PNG, JPEG, GIF y WebP y fuentes TrueType, OpenType, WOFF y WOFF2.
+1055	Los recursos del Original son de solo lectura.
+1056	Reemplazar {0}
+1057	Reemplazar conserva esta ruta, sus referencias y su entrada en el manifiesto; Deshacer restaura los bytes anteriores.
+1058	No se pudo reemplazar el recurso: {0}
+1059	{0} · {1} · metadatos del recurso en el Inspector
+1060	Se reemplazó {0}. Bytes nuevos: {1:N0}; su ruta, sus referencias y su entrada en el manifiesto no cambian. Deshacer restaura los bytes anteriores.
+1061	Seleccione en Libro una imagen o fuente de la revisión para reemplazarla.
+1062	Añadir documento
+1063	Buscar referencias
+1064	Adelantar en el orden de lectura
+1065	Retrasar en el orden de lectura
+1066	Quitar archivo
+1067	Cambiar nombre de archivo
+1068	Se añadió {0}. Deshacer lo quita de nuevo.
+1069	Se movió {0} en el orden de lectura. Deshacer lo devuelve a su lugar.
+1070	No se aplicó la operación con archivos: {0}
+1071	Se quitó {0} con su entrada en el manifiesto. Deshacer lo restaura.
+1072	El nombre de {0} se cambió a {1}, junto con todos los enlaces a él. Deshacer restaura el nombre anterior.
+1073	Documento nuevo
+1074	Dividir {0} en el cursor en un documento nuevo
+1075	Se dividió {0}; el resto continúa en {1}, a continuación en el orden de lectura, y los enlaces a los ID movidos lo siguen.
+1076	El código fuente o el cursor cambiaron mientras se daba nombre al documento nuevo; no se dividió nada.
+1077	Reemplazar la imagen o fuente seleccionada
+1078	Abra un EPUB de revisión para editar los metadatos de su paquete.
+1079	Aplique o descarte el borrador del documento del paquete antes de editar los metadatos.
+1080	Editar los metadatos del libro
+1081	Añadir un documento después del seleccionado
+1082	Cambiar el nombre del archivo seleccionado
+1083	Quitar el archivo seleccionado
+1084	Adelantar el documento seleccionado
+1085	Retrasar el documento seleccionado
+1086	Abra un EPUB de revisión para añadir archivos, cambiarles el nombre, quitarlos o cambiar su orden.
+1087	Seleccione primero un archivo de la revisión en Libro.
+1088	Salto de sección
+1089	Buscar referencias al archivo seleccionado
+1090	Los hallazgos indican qué falta y dónde; no se inventa ninguna descripción. El contraste se comprueba con los colores que declara el libro; el texto sin color cuenta como negro y la página, como blanca. Compruebe a simple vista el texto sobre imágenes y con colores transparentes.
+1091	Auditoría de accesibilidad. Errores: {0}; advertencias: {1}.
+1092	Encabezado repetido en el mismo nivel
+1093	Encabezado vacío
+1094	{0} · {1} · {2} · {3}
+1095	Imagen sin texto alternativo
+1096	Enlace sin texto
+1097	Texto con contraste insuficiente
+1098	El paquete no declara el idioma del libro
+1099	El documento no declara ningún idioma
+1100	El encabezado se salta un nivel
+1101	SVG sin título ni rótulo
+1102	Tabla sin celdas de encabezado
+1103	Todas las categorías
+1104	Todas las gravedades
+1105	Permitir atributos de estilo en línea
+1106	Permitir clases de estilo generadas y verificadas
+1107	Atributos
+1108	Clases
+1109	Propiedades CSS
+1110	Elementos
+1111	Metadatos
+1112	Propiedades de metadatos
+1113	Aplicar perfil
+1114	Bloquear la exportación mientras la validación notifique errores
+1115	Revisión aplicada
+1116	Revisión aplicada + auditoría semántica del original
+1117	Detalles
+1118	No se pudo analizar el borrador. {0}
+1119	Vista previa del borrador · Cambios: {0} · Errores: {1} · Advertencias: {2}
+1120	Vista previa del borrador · Errores: {0} · Advertencias: {1}
+1121	Error
+1122	Errores
+1123	Filtrar los problemas de validación por categoría
+1124	Filtrar los problemas de validación por gravedad
+1125	Actual
+1126	Desactualizado
+1127	Categoría
+1128	Gravedad
+1129	Estado
+1130	 · Comprobaciones internas de BookProof · EPUBCheck no ejecutado
+1131	No hay hallazgos de accesibilidad en el XHTML del libro.
+1132	No se ha validado ninguna revisión.
+1133	Ninguna revisión validada
+1134	Abra una revisión para validarla.
+1135	Abrir el código fuente del problema seleccionado
+1136	Abrir código fuente
+1137	«{0}» en {1} contiene espacios en blanco; escriba un nombre por línea.
+1138	La revisión aún no se ha validado.
+1139	Auditoría de accesibilidad
+1140	Buscar problemas
+1141	Filtre la tabla por texto del hallazgo, regla, gravedad, categoría, estado o ubicación en el código fuente.
+1142	Sugerencia
+1143	Sugerencias
+1144	{0}. Actívelo para validar el contenido aplicado y abrir Validación. Los borradores pendientes se conservan y no se incluyen en esta comprobación.
+1145	{0} · hallazgo de todo el libro
+1146	{0} · versión del proyecto {1} · Errores: {2} · Advertencias: {3}
+1147	Errores: {0} · Advertencias: {1}
+1148	Borradores no validados · última comprobación aplicada: {0}
+1149	Borradores no validados
+1150	No se pudo validar
+1151	No se pudo validar · resultados no disponibles · {0}
+1152	No se pudo validar · resultados no disponibles
+1153	CSS
+1154	Enlaces e ID
+1155	Marcado
+1156	Notas
+1157	Auditoría del original
+1158	Otros
+1159	Paquete
+1160	Páginas
+1161	 · Borradores no validados (pendientes: {0}, no válidos: {1})
+1162	Validación: ninguna revisión
+1163	Validación pendiente
+1164	 · Borradores no validados (pendientes: {0})
+1165	Errores: {0} · Advertencias: {1} · Sugerencias: {2}
+1166	Problemas de validación
+1167	Errores, advertencias y sugerencias del contenido aplicado. Pulse Entrar o haga doble clic para abrir el código fuente comprobado. Los borradores pendientes se conservan.
+1168	Perfil de validación
+1169	Validación y Exportar comprueban la revisión según este perfil. Al aplicar un cambio, se registra en este proyecto y se guarda con él; escriba un nombre por línea.
+1170	Regla: {0}
+1171	Validación desactualizada
+1172	 · Resultados desactualizados; ejecute Validación
+1173	Resultados desactualizados · ejecute Validación
+1174	Permita las clases de las hojas de estilo con nombre y de formato directo generadas por BookProof que no se han modificado. Sus declaraciones deben usar las propiedades CSS que permite este perfil. El prefijo de una clase no basta para aprobarla.
+1175	Advertencia
+1176	Advertencias
+1177	El libro cambió después de la auditoría; ejecútela de nuevo.
+1178	No se pudo abrir el problema de validación: {0}
+1179	Es un hallazgo de todo el libro, sin una ubicación única en el código fuente. Revise su regla y sus detalles.
+1180	El problema de validación está desactualizado; ejecute Validación y seleccione el hallazgo actual.
+1181	El código fuente validado cambió; ejecute Validación antes de ir a este hallazgo.
+1182	No hay ninguna instantánea de validación disponible. Ejecute primero Validación.
+1183	 · borradores excluidos
+1184	 · resultados aplicados desactualizados, señalados
+1185	Informe de validación exportado como HTML
+1186	Informe de validación JSON exportado · {0} · versión del proyecto capturada {1}{2}{3}
+1187	El código fuente o el resultado de la validación cambió mientras se elegía el destino. Exporte de nuevo el informe.
+1188	Informe de validación exportado como texto
+1189	{0} {1}. No se escribió ningún archivo.
+1190	{0} {1}. No se escribió ningún archivo; todos los borradores siguen pendientes.
+1191	{0} Revise el problema de validación de todo el libro seleccionado. No se escribió ningún archivo.
+1192	El borrador cambió mientras se abría su error. Reintente Guardar o Exportar con el código fuente actual.
+1193	Exportar informe de validación HTML
+1194	Exportar informe de validación de texto
+1195	Exporte como JSON la instantánea de validación capturada; el ámbito, la versión, las ubicaciones, el estado desactualizado y los borradores excluidos constan de forma explícita. No se aplican borradores ni se guarda el proyecto.
+1196	No se pudo exportar el informe: {0} Reinténtelo cuando quiera.
+1197	Exportar informe de validación JSON
+1198	Elija un destino JSON, HTML o de texto para el informe de validación.
+1199	El informe debe usar una ruta distinta de la del original, la revisión, el PDF o el proyecto de entrada.
+1200	Gravedad|Regla|Ubicación|Mensaje|Detalles

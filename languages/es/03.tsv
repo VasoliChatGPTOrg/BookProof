@@ -1,0 +1,300 @@
+601	Solo lectura · Código fuente no válido
+602	{0} — en este libro
+603	{0} — familia genérica de CSS
+604	{0} — no instalada
+605	Solo el origen de libro activo. Los píxeles de vista controlan la geometría de lectura, no los rótulos de página impresos ni el CSS exportado.
+606	Aplicar vista
+607	Fuente del libro
+608	Tipografía del EPUB
+609	Margen inferior
+610	Centrar
+611	Código sobre Diseño
+612	Preferencias de Código y Dividida
+613	Código junto a Diseño
+614	Tamaño de fuente del código
+615	Tamaño de fuente del código · recurso activo
+616	Escala del código (%) · multiplica el zoom del documento
+617	Porcentaje de escala del código
+618	Color CSS (#RRGGBB)
+619	Preferencias de la vista del documento
+620	Cada margen debe ocupar como máximo el 30 % de la dimensión correspondiente del papel.
+621	Activar el plegado de XML/CSS
+622	Seguir el CSS del libro
+623	Fuente
+624	Resaltar etiquetas XML / llaves CSS emparejadas
+625	Columnas de sangría · Tab / Mayús+Tab editan el borrador
+626	Justificar
+627	Monoespaciada
+628	Corrección neutra
+629	Mapa de líneas opcional para este recurso. Haga clic o use las teclas de flecha para recorrer las líneas del código fuente sin modificar el texto.
+630	Alto del papel
+631	Ancho del papel
+632	Tipografía
+633	Fuente de lectura
+634	Márgenes de lectura
+635	Monoespaciada
+636	El lector elige el tamaño, el espaciado y el ancho del texto sin cambiar un solo byte del libro.
+637	1 Una nota al pie se compone en un cuerpo menor que el texto principal.
+638	Un segundo párrafo muestra el espacio entre párrafos y cómo se dividen las líneas con el ancho y la alineación elegidos.
+639	La medida de una página
+640	Sin serifa
+641	Sepia
+642	Con serifa
+643	Configuración de lectura
+644	Zoom de lectura (%)
+645	Ajustar el papel al ancho del panel
+646	El ajuste distribuye el texto dentro del panel. El ancho de papel fijo permite el desplazamiento horizontal. Código y PDF conservan su propia disposición.
+647	Restablecer papel y zoom
+648	Estilo de lectura
+649	Sin serifa
+650	Con serifa
+651	Mostrar guías de sangría
+652	Mostrar vista general del código
+653	Mostrar vista general del código (mapa de líneas)
+654	Disposición dividida
+655	Disposición dividida · origen de libro activo
+656	Margen superior
+657	Ancho máximo del texto (px)
+658	Use la misma fuente, el mismo zoom y el mismo ancho de columna en ambos paneles de Diseño. Los márgenes de puntos marcan el contenido sin pareja. Los espacios alinean la siguiente coincidencia fiable. Los estilos del libro y el PDF conservan su propia configuración.
+659	Tamaño de fuente (pt)
+660	Configuración de tipografía uniforme
+661	Unidades
+662	Usar espacios para la sangría
+663	Píxeles de vista
+664	Preferencia de vista: {0}
+665	Ajustar las líneas del código
+666	Zoom
+667	Esta selección debe quedar dentro de un solo recurso XHTML.
+668	El dibujo está activado: dibuje en cualquier parte de la página en Diseño. Elija de nuevo la herramienta para seleccionar texto como siempre.
+669	El borrador de tinta está activado: haga clic en un trazo en Diseño o arrastre sobre varios para borrarlos enteros. Elija de nuevo la herramienta para terminar.
+670	El dibujo está desactivado; el puntero selecciona texto.
+671	Aquí no hay ningún trazo de tinta que borrar.
+672	Se añadió un trazo de tinta; el libro no cambia.
+673	Se borró un trazo de tinta.
+674	Cerrar la segunda vista
+675	La segunda vista está cerrada.
+676	{0} se muestra en una segunda vista del mismo borrador.
+677	No hay ningún documento dividido.
+678	Segunda vista
+679	Código
+680	Diseño
+681	Segunda vista: {0}
+682	Segunda vista: {0} {1}, mismo borrador
+683	Seleccione un documento abierto del libro para dividirlo.
+684	Cargando vista previa…
+685	Vista previa de {0}
+686	Cambio seleccionado localizado · solo panel activo
+687	Cambio seleccionado localizado · Grupo bloqueado
+688	Se conservan los borradores de la revisión; aplíquelos o descártelos antes de localizar cambios aplicados
+689	{0}: sin ancla en el texto visible
+690	PDF: no hay ancla de página resuelta para este cambio
+691	{0}: la selección continúa más allá de este intervalo del código fuente
+692	Copiar texto seleccionado
+693	El documento cambió en otra vista; vuelva a abrir este párrafo antes de editarlo.
+694	{0} · La vista previa muestra el último XHTML válido. Corrija los errores del código fuente para seguir editando en Diseño.
+695	Original de solo lectura · {0}. Seleccione texto para copiarlo con {1} o con el menú contextual. El contenido del libro no se puede editar aquí.
+696	Seleccionar párrafo
+697	Documento activo.
+698	{0} · {1}
+699	Cerrar {0}
+700	Cerrar documento
+701	Cerrar {0}, documento {1}
+702	Se canceló el cierre del documento.
+703	No se pudo cerrar el documento: {0}
+704	Cerrar las demás
+705	{0} se cerró · se conserva el recurso EPUB
+706	Flotante
+707	Borrador no válido sin aplicar. Corrija el código fuente antes de Aplicar, Guardar o Exportar.
+708	Maximizar editor
+709	Mover pestaña a la izquierda
+710	Mover pestaña a la derecha
+711	{0} se movió a la pestaña {1} · se conservan los borradores
+712	Fijada.
+713	Solo lectura. Seleccione y copie texto.
+714	Mostrar en Recursos
+715	Dividir abajo
+716	Dividir a la derecha
+717	{0} se fijó al principio de sus pestañas
+718	{0} ya no está fijada
+719	El documento cambió mientras se pedía confirmar el cierre. Se canceló el cierre.
+720	El proyecto no se guardó por completo. El documento sigue abierto.
+721	Borrador sin aplicar. Aplicar actualiza el libro; Guardar conserva además el proyecto.
+722	Desfijar pestaña
+723	Espere a que termine la operación actual del documento o archivo.
+724	Editable. No hay borrador sin aplicar.
+725	Diseño muestra el último XHTML válido · Código no válido: {0}
+726	El borrador no válido se conserva. Diseño no puede reemplazarlo; corrija el código o descarte el borrador de forma explícita.
+727	Actualizando la vista previa de Diseño…
+728	 · HTML auxiliar · fuera del orden de lectura
+729	 · Límite de capítulo
+730	Elija un documento
+731	EPUB ACTUAL
+732	EPUB actual
+733	No hay ningún documento abierto. Elija un recurso en Libro.
+734	No se ha cargado: {0}
+735	Abrir {0}
+736	EPUB ORIGINAL
+737	OCR ORIGINAL
+738	original
+739	Límite del recurso {0}: {1}
+740	revisión
+741	 · Documento de origen
+742	Vista activa.
+743	 (activa)
+744	Muestra el recurso actual como código fuente.
+745	Vista previa del libro con la tipografía y los colores compatibles. Abra Código o Dividida para ver el XHTML y el CSS completos. Los scripts del libro permanecen inactivos en Diseño.
+746	 Seleccione primero un recurso HTML.
+747	Muestra Código y Diseño vinculados para el HTML actual.
+748	Vista {0}{1}
+749	{0}{1} Los cambios de vista conservan los borradores.{2}
+750	{0}: el código fuente HTML no está disponible ({1})
+751	{0}: límite de texto coincidente más cercano
+752	{0}: se conserva el borrador no válido de Código
+753	Cambie a Diseño o Dividida para mostrar los límites de los bloques.
+754	Cerrar la pestaña del documento actual
+755	Preferencias de las vistas Código y Dividida actualizadas
+756	Vista Código: HTML XML CSS
+757	Comparar lee libros enteros a través de los límites de los archivos XHTML. Cambie a Editar para ver solo el recurso HTML actual.
+758	Disposición continua
+759	Archivo HTML actual
+760	Vista Diseño · vista previa de XHTML
+761	Cambie a Diseño o Dividida para mostrar el formato directo.
+762	Papel y zoom del documento restablecidos
+763	Preferencias de la vista del documento actualizadas · el contenido del EPUB no cambia
+764	Vista de todo el EPUB
+765	Marcas de formato
+766	Marcas de formato ocultas; el contenido del libro no cambia.
+767	Marcas de formato visibles; el contenido del libro no cambia.
+768	Mover la pestaña del documento actual a la izquierda
+769	Mover la pestaña del documento actual a la derecha
+770	Mueva una pestaña solo entre posiciones no fijadas.
+771	Pestaña de documento siguiente
+772	Las marcas de diferencias de OCR muestran la comparación; cambie a Comparar.
+773	Cambie a Diseño o Dividida para mostrar las marcas de diferencias de OCR.
+774	Abra otro documento para cambiar de pestaña.
+775	Ocultar saltos de página
+776	Saltos de página como líneas simples
+777	Saltos de página como líneas en zigzag
+778	Páginas
+779	Las páginas están disponibles en la vista Diseño o Dividida. Código usa líneas de código fuente continuas.
+780	Fijar pestaña
+781	Pestaña de documento anterior
+782	Restablecer papel y zoom del documento
+783	Seleccione primero un origen de libro.
+784	Seleccione primero un recurso de texto del libro.
+785	Seleccione un origen EPUB para cambiar su editor o la presentación del documento. El PDF tiene sus propios controles de página.
+786	Seleccione primero un documento HTML/XHTML del libro.
+787	Seleccione primero un origen de libro HTML/XHTML.
+788	Seleccione un documento abierto del libro para cerrarlo.
+789	Seleccione un documento abierto del libro para cambiar su orden.
+790	Ajuste de línea
+791	Vista Dividida: Código y Diseño
+792	La regla está disponible en Diseño o Dividida.
+793	Mostrar u ocultar la regla del documento
+794	Use Diseño o Dividida en un origen de libro.
+795	Espacios en blanco
+796	Espacios en blanco ocultos; el contenido del libro no cambia.
+797	Espacios en blanco visibles; el contenido del libro no cambia.
+798	Faltan los datos del libro para la vista previa.
+799	──── {0} · Límite de capítulo ────
+800	{0} se muestra en su propia ventana.
+801	{0} ha vuelto al panel del documento.
+802	{0} se muestra en su propia ventana. Acoplar de nuevo lo devuelve aquí.
+803	Ningún documento está en su propia ventana.
+804	Acoplar de nuevo
+805	Arrastre hasta las pestañas de documentos para devolver el documento al panel
+806	Seleccione un documento abierto del libro para ponerlo en una ventana flotante.
+807	{0} · {1}{2} · ubicación seleccionada
+808	Este elemento no tiene un bloque visible en Diseño. Use Código para examinar su código fuente.
+809	Activar o desactivar el desplazamiento vinculado de Código y Diseño
+810	Desplazamiento de Código y Diseño vinculado para este origen
+811	Código y Diseño se desplazan por separado para este origen
+812	Use Dividida en un origen de libro para vincular sus vistas Código y Diseño.
+813	Código
+814	Diseño
+815	Ningún documento seleccionado
+816	Dividida
+817	Seleccione texto en Código o Diseño para copiarlo o cortarlo.
+818	Abra el párrafo para editarlo, o use Código, para cortar texto.
+819	El texto seleccionado se cortó al portapapeles.
+820	El texto seleccionado se copió al portapapeles.
+821	Portapapeles
+822	Contenido
+823	Inicio
+824	Marca de página
+825	Pegar como texto sin formato
+826	Pegado especial…
+827	Copiar formato
+828	Reducir sangría
+829	Aumentar sangría
+830	Antes…
+831	Después…
+832	Espaciado de párrafo
+833	Propiedades del bloque
+834	Actualizar con la selección
+835	Estilo activo
+836	Galería de estilos
+837	Modificar
+838	Buscar apariciones
+839	Definiciones
+840	Combinar similares
+841	Reemplazar
+842	Quitar no usados
+843	Uso de estilos
+844	Optimización
+845	Biblioteca
+846	Galería de temas del libro
+847	Aplicar tema
+848	Propiedades del tema
+849	Definiciones del tema
+850	Importar tema
+851	Exportar tema
+852	Insertar tabla…
+853	Del portapapeles
+854	Unicode…
+855	Símbolo
+856	Insertar marca
+857	Incremento automático
+858	Usar página del PDF…
+859	Enlaces
+860	Acciones de estilo
+861	Inventario de clases
+862	{0} ya existe en este libro.
+863	Un documento nuevo necesita la extensión .xhtml.
+864	El NCX debe contener un mapa de navegación para poder enlazar desde él un capítulo de bibliografía.
+865	La cubierta debe ser una imagen JPEG, PNG, GIF, WebP o SVG de este libro.
+866	Escriba un título para el documento nuevo.
+867	Escriba un nombre de archivo sin carpetas, con letras, dígitos, guiones, guiones bajos y puntos.
+868	Escriba el rótulo de la página impresa.
+869	Escriba un rótulo para la entrada.
+870	Elija el documento o fragmento al que enlaza la entrada.
+871	Conserve la extensión {0} para que el archivo mantenga su tipo.
+872	Abra un EPUB de revisión para añadir archivos, cambiarles el nombre, quitarlos o cambiar su orden.
+873	Abra un EPUB de revisión para editar los metadatos de su paquete.
+874	Para añadir una lista de páginas se necesita un documento de navegación y un libro sin paginación previa.
+875	No se puede aplicar la página {0}: {1}
+876	La página {0} aparece más de una vez en la lista.
+877	#{0} en {1} no es una marca de página.
+878	{0} es el destino de más de una página.
+879	Un salto de sección va entre bloques de nivel superior del cuerpo, o al principio o al final de uno, con contenido a ambos lados.
+880	Coloque el cursor en un párrafo, encabezado u otro bloque, o seleccione varios, para moverlos a otro documento.
+881	Entrada {0} ({1}): {2}
+882	La entrada está más de un nivel por debajo de la entrada anterior.
+883	{1} no tiene ningún elemento con el ID {0}.
+884	{0}: «{1}» no tiene un ID al que enlazar
+885	{0} no es un documento de contenido.
+886	{0} no está en el orden de lectura, así que los lectores no pueden llegar a él al leer de forma continua.
+887	{0} no se puede mover más en el orden de lectura.
+888	{0} tiene una superposición multimedia que lee su contenido en voz alta, por lo que su contenido no se puede mover a un documento sin ella.
+889	{0} no tiene un cuerpo que pueda albergar contenido.
+890	{0} no está en el orden de lectura.
+891	{0} es el primer documento del orden de lectura.
+892	{0} es el último documento del orden de lectura.
+893	{0} no usa {1}, que el contenido de {2} necesita para verse y funcionar igual. Añádalo allí primero.
+894	{0} debe conservar al menos un bloque. Combine los documentos para moverlos todos.
+895	El prefijo {0} significa otra cosa en {1}, por lo que este contenido no se puede mover allí.
+896	{0} pertenece al contenedor EPUB; no se puede cambiar su nombre ni quitarlo.
+897	{0} todavía tiene referencias ({1}), por ejemplo desde {2}. Cambie o quite antes esas referencias.
+898	Los archivos del libro cambiaron antes de que se aplicara la operación. Inténtelo de nuevo.
+899	{0} es el documento de navegación, que un libro EPUB 3 necesita.
+900	El documento de navegación no tiene un elemento nav de tipo toc con una lista de entradas.

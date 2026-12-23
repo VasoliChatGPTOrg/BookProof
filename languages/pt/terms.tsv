@@ -1,0 +1,284 @@
+Original	Original
+Revision	Revisão
+Draft	Rascunho
+Comparison	Comparação
+Changes	Alterações
+Correction	Correção
+Reviewed	Conferida
+Synchronization	Sincronização
+Code	Código
+Design	Visual
+Split	Dividido
+Workspace	Espaço de trabalho
+Panels	Painéis
+Inspector	Inspetor
+Recovery versions	Versões de recuperação
+Annotations	Anotações
+Highlight	Realce
+Bookmarks	Marcadores
+Ink	Tinta
+OCR	OCR
+Scan	Digitalização
+Source coordinates	Coordenadas da edição
+Rules	Regras
+Dry run	Simulação
+Accept	Aceitar
+Reject	Rejeitar
+Soft hyphen	Hífen opcional
+Contents	Sumário
+Index	Índice
+Manifest	Manifesto
+Reading order (spine)	Ordem de leitura (spine)
+Page list	Lista de páginas
+Page marker	Marca de página
+Page break	Quebra de página
+Metadata	Metadados
+Resources	Recursos
+Anchor	Âncora
+Footnote	Nota de rodapé
+Endnote	Nota de fim
+Caption	Legenda
+Heading	Título
+Styles	Estilos
+Theme	Tema
+Proofing	Revisão de texto
+Spelling	Ortografia
+Grammar	Gramática
+Dictionary	Dicionário
+Suggestion	Sugestão
+Validation	Validação
+Findings	Ocorrências
+Problems	Problemas
+Citations	Citações
+Bibliography	Bibliografia
+References	Referências
+Locator	Localizador
+Citation style	Estilo de citação
+edition	edição
+Print profile	Perfil de impressão
+Preflight	Comprovação
+Imposition	Imposição
+Signature 16	Caderno de 16
+Bleed	Sangria
+Crop marks	Marcas de corte
+Gutter	Medianiz
+Creep per sheet	Deslocamento por folha
+Running header	Cabeçalho corrente
+Duplex	Frente e verso
+Booklet	Livreto
+Hyphenation	Hifenização
+Minimum widow lines	Mínimo de linhas viúvas
+Minimum orphan lines	Mínimo de linhas órfãs
+PDF outline / bookmarks	Estrutura / marcadores do PDF
+Transliteration	Transliteração
+Accessibility	Acessibilidade
+Image without alternative text	Imagem sem texto alternativo
+Text with too little contrast	Texto com pouco contraste
+Language	Idioma
+Open	Abrir
+Save	Salvar
+Save as	Salvar como
+Close	Fechar
+Cancel	Cancelar
+Apply	Aplicar
+OK	OK
+Yes	Sim
+No	Não
+Insert	Inserir
+Delete	Excluir
+Remove	Remover
+Replace	Substituir
+Edit	Editar
+Add	Adicionar
+Undo	Desfazer
+Redo	Refazer
+Copy	Copiar
+Cut	Recortar
+Paste	Colar
+Find	Localizar
+Search	Pesquisar
+Filter	Filtrar
+Select	Selecionar
+Choose	Escolher
+Show	Mostrar
+Hide	Ocultar
+Move up	Mover para cima
+Move down	Mover para baixo
+Rename	Renomear
+Discard	Descartar
+Restore	Restaurar
+Reset	Redefinir
+Refresh	Atualizar
+Update	Atualizar
+Import	Importar
+Export	Exportar
+Preview	Prévia
+Print	Imprimir
+Publish	Publicar
+Run	Executar
+Stop	Parar
+Continue	Continuar
+Retry	Tentar novamente
+Browse	Procurar
+New	Novo
+Duplicate	Duplicar
+Merge	Mesclar
+Undock	Desencaixar
+Zoom	Zoom
+Settings	Configurações
+Preferences	Preferências
+Options	Opções
+Default	Padrão
+Custom	Personalizado
+Automatic	Automático
+None	Nenhum
+All	Todos
+Current	Atual
+Previous	Anterior
+Next	Próximo
+First	Primeiro
+Last	Último
+File	Arquivo
+Folder	Pasta
+Path	Caminho
+Document	Documento
+Book	Livro
+Project	Projeto
+Edition	Edição
+Chapter	Capítulo
+Section	Seção
+Page	Página
+Paragraph	Parágrafo
+Sentence	Frase
+Word	Palavra
+Character	Caractere
+Line	Linha
+Column	Coluna
+Row	Linha
+Cell	Célula
+Table	Tabela
+List	Lista
+Image	Imagem
+Cover	Capa
+Link	Link
+Target	Destino
+Label	Rótulo
+Note	Nota
+Marker	Marca
+Selection	Seleção
+Caret	Cursor
+Range	Intervalo
+Block	Bloco
+Element	Elemento
+Attribute	Atributo
+Property	Propriedade
+Value	Valor
+Class	Classe
+Tag	Tag
+Selector	Seletor
+Style sheet	Folha de estilo
+Source	Código-fonte
+Text	Texto
+Font	Fonte
+Size	Tamanho
+Spacing	Espaçamento
+Margin	Margem
+Indent	Recuo
+Alignment	Alinhamento
+Colour	Cor
+Border	Borda
+Layout	Layout
+Panel	Painel
+Tab	Guia
+Window	Janela
+Dialog	Caixa de diálogo
+Ribbon	Faixa de opções
+Toolbar	Barra de ferramentas
+Status bar	Barra de status
+Button	Botão
+Field	Campo
+Shortcut	Atalho
+Command	Comando
+View	Exibição
+Theme	Tema
+Light	Claro
+Dark	Escuro
+High contrast	Alto contraste
+Error	Erro
+Warning	Aviso
+Message	Mensagem
+Valid	Válido
+Invalid	Inválido
+Unsaved	Não salvo
+Saved	Salvo
+Applied	Aplicado
+Pending	Pendente
+Missing	Ausente
+Empty	Vazio
+Unknown	Desconhecido
+Available	Disponível
+Unavailable	Indisponível
+Read only	Somente leitura
+Printer	Impressora
+Paper	Papel
+Sheet	Folha
+Header	Cabeçalho
+Footer	Rodapé
+Outline	Estrutura
+Profile	Perfil
+Reader	Leitor
+Editor	Editor
+Author	Autor
+Title	Título
+Publisher	Editora
+Year	Ano
+Language	Idioma
+Library	Biblioteca
+Collection	Coleção
+Record	Registro
+Item	Item
+Identifier	Identificador
+API key	Chave de API
+Account	Conta
+Password	Senha
+Rule	Regra
+Pattern	Padrão
+Regular expression	Expressão regular
+Match	Correspondência
+Replacement	Substituição
+History	Histórico
+Version	Versão
+Backup	Backup
+Report	Relatório
+Result	Resultado
+Quotation marks	Aspas
+Dash	Travessão
+Superscript	Sobrescrito
+Subscript	Subscrito
+Bold	Negrito
+Italic	Itálico
+Underline	Sublinhado
+! Form of commands	Buttons, captions, menu commands and command titles in the infinitive (Salvar, Abrir, Inserir tabela), never the imperative. Sentence case: only the first word is capitalized.
+! Address	você, usually left out. Instructions in help texts and error messages in the imperative (Selecione, Abra, Escolha). No “por favor”. The program reports in the passive or with a participle (Estilo criado. / Não foi possível abrir…).
+! Orthography	Brazilian spelling after the 2009 agreement: arquivo, salvar, tela, usuário, caractere, registro, ideia, ação, contato.
+! Quotation marks	“…”, inside them ‘…’. Straight '…' of the English .NET messages also becomes “…”, except where the quoted thing is a literal straight mark.
+! Punctuation	Colon and semicolon without a space before them; ellipsis …; separators such as · → − stay as in English.
+! Number and noun	Noun first, then a colon and the number: Alterações: {0}. Inside a sentence use parentheses: nos documentos da Revisão ({1}). Never {0} alterações, never “(s)”.
+! Revision and Original	The two books are written with a capital: a Revisão, o Original, o EPUB da Revisão. This keeps them apart from revisão de texto (Proofing).
+! Review	To review and Review are conferir and Conferência (Conferência em lote, Relatório de conferência), because Revisão is the book. Reviewed is Conferida (alteração).
+! Design	The view is Visual: no modo Visual, painel Visual. Code is no modo Código, Split is no modo Dividido. The look of the book (Book design) is Design do livro.
+! Source	HTML text of a document: código-fonte. Cited work: fonte. A book or file that is compared or attached: origem (Sources: Origens). Font is always fonte.
+! Spine	In sentences: spine, masculine (no spine), or ordem de leitura where English says reading order.
+! Contents	The table of contents is Sumário, never Índice (Índice is Index). The content of a file is conteúdo.
+! Preview	The noun is prévia (Gerar a prévia, Gere a prévia novamente); the command alone is Prévia.
+! Dry run	The noun is simulação; to run a dry run is simular / executar a simulação.
+! Find and Search	Find is Localizar, Search is Pesquisar (noun: pesquisa). A match is correspondência. Go to is Ir para.
+! Findings and instances	Finding is ocorrência only for results of a check. Instances or uses of a style are usos.
+! Default and Pattern	Both are padrão. Where they could be confused: valor padrão / padrão de pesquisa, padrão de parágrafo.
+! Dashes	Em dash: travessão. En dash: meia-risca. Hyphen: hífen. Nonbreaking space: espaço não separável.
+! Committed, applied	What is already in the Revision and no longer in a draft is aplicado (conteúdo aplicado, Revisão aplicada). Retained is mantido.
+! Pane and panel	Both are painel. Tab is guia, tag is tag (feminine: a tag), widget-like terms such as layout, link, zoom, pixel stay.
+! Foreign words	EPUB, PDF, HTML, CSS, XHTML, OCR, ID are masculine and take no ending; the plural is shown by the article: os IDs, os PDFs. Articles with them: o EPUB, o CSS, o OCR.
+! Inline and embedded	Inline stays inline (formatação inline, elemento inline, estilo inline). Embedded is incorporado.
+! Wrap and unwrap	Wrap an element is envolver; unwrap is retirar a tag (mantendo o conteúdo). Wrap lines is quebrar linhas.
+! Agreement	A state that stands alone agrees with the noun it describes: alteração aceita, rascunho inválido. Without a noun use the masculine singular.

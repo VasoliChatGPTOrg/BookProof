@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Otras líneas modificadas que no se muestran: {0}.
+5	Usar en la etapa
+6	Aceptado · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Rechazado · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	El cambio {0} de la regla «{1}» en {2} está {3}. Valor efectivo de {4} antes: {5}; después: {6}.
+9	El cambio {0} de la regla «{1}» en {2} está {3}. Valor efectivo de {4} antes: {5}; después: {6}. Una declaración de la hoja de estilo marcada como important prevalece sobre la nueva declaración.
+10	{0} ({1})
+11	Operaciones de estilo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selector
+14	Cambios propuestos: {0}. Elementos seleccionados: {1}. Documentos modificados: {2}. Cambios anulados por una hoja de estilo: {3}.
+15	Las reglas se ejecutan en el orden de la lista. Cada regla modifica el atributo style de los elementos que su selector elige en los documentos de contenido de la Revisión; no se edita ninguna hoja de estilo y no se carga ni se ejecuta nada. Una simulación no modifica nada; Aplicar escribe los cambios aceptados en un solo paso que Deshacer revierte. El Original nunca se modifica.
+16	El perfil de validación activo no permite estilos en línea, por lo que Aplicar se rechazará; permítalos antes en el perfil de validación.
+17	atributo style
+18	sin declarar
+19	Aceptado · {0}. {1} · {2} · {3}: {4} → {5}
+20	No se puede aceptar · {0}. {1} · {2} · {3}: un enlace de {5} apunta a «{4}»
+21	Rechazado · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operación
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selector o XPath
+25	Cambios propuestos: {0}. Elementos seleccionados: {1}. Documentos modificados: {2}. Cambios que romperían un enlace: {3}.
+26	Las reglas se ejecutan en el orden de la lista. Cada regla selecciona elementos del cuerpo de los documentos de contenido de la Revisión, mediante un selector CSS o una expresión XPath que empieza por una barra (los nombres de elemento llevan el prefijo h:), y les cambia el nombre, los envuelve, los desenvuelve o los quita, o cambia un atributo. Los selectores leen los documentos tal como están antes de ejecutar ninguna regla. Se rechazan los scripts, los controladores de eventos, el contenido incrustado y las referencias remotas, y no se puede aceptar un cambio que rompería un enlace. Una simulación no modifica nada; Aplicar escribe los cambios aceptados en un solo paso que Deshacer revierte. El Original nunca se modifica.
+27	(quitado)
+28	Destino
+29	Mueva los elementos que elige el selector de origen antes, después o dentro del único elemento que elige el selector de destino en el mismo documento. Se acepta un selector CSS o una expresión XPath que empiece por / o (. La simulación no modifica nada; los ID se mueven con sus elementos, de modo que los enlaces siguen funcionando.
+30	{0}: no se puede mover {1}: {2}
+31	{0}: {1} → {2}; ID que se mueven: {3}
+32	Líneas de las que se toma y en las que se inserta
+33	ninguno
+34	Ejecute Vista previa para ver qué se movería.
+35	El selector de los elementos que se van a mover no elige nada en el libro.
+36	Posición
+37	Después del destino
+38	Antes del destino
+39	Al principio del destino
+40	Al final del destino
+41	Movimientos previstos
+42	Elementos que se mueven: {0}; documentos: {1}.
+43	el destino elige más de un elemento
+44	el destino está dentro de un elemento que se mueve
+45	el destino no está en este documento
+46	el destino no admite estos elementos en ese lugar
+47	Un documento rechaza el movimiento; no se puede escribir nada.
+48	Elementos que mover
+49	Aceptar
+50	Aceptar todo
+51	Aceptados: {0} de {1}.
+52	Aplicar los cambios aceptados
+53	Aceptado · {0}. {1} · {2}: «{3}» → «{4}»
+54	Rechazado · {0}. {1} · {2}: «{3}» → «{4}»
+55	aceptado
+56	rechazado
+57	Cambios propuestos
+58	Código fuente con los cambios aceptados
+59	Código fuente anterior
+60	El cambio {0} de la regla «{1}» en {2} está {3}.
+61	El cambio {0} de la regla «{1}» en {2} está {3}. Lee texto que escriben los cambios {4}, por lo que solo se acepta junto con ellos y se muestra donde está su texto original.
+62	Seleccione un cambio para comparar su código fuente antes y después.
+63	Código fuente tal como está escrito
+64	Simulación
+65	{0} {1}
+66	Se rechazó la simulación: {0}
+67	Ejecute una simulación para ver la lista de los cambios que harían las reglas. Nada cambia hasta que los aplique.
+68	Ejecutando las reglas en copias de la Revisión…
+69	Solo se ejecutó «{0}»; Aplicar escribe únicamente sus cambios aceptados.
+70	Simular la regla seleccionada
+71	Las reglas cambiaron después de la simulación. Ejecútela de nuevo para ver los cambios de estas reglas.
+72	Cambios propuestos: {0}. Coincidencias: {1}. Documentos modificados: {2}. Coincidencias vacías omitidas: {3}.
+73	↵
+74	Rechazar
+75	Rechazar todo
+76	Añadir regla
+77	Regla {0}
+78	Documentos que lee la regla
+79	Regla activada
+80	Coincidencia
+81	Reglas
+82	Texto literal
+83	Distinguir mayúsculas
+84	Bajar
+85	Subir
+86	Nombre
+87	Todavía no hay reglas. Añada una regla para empezar.
+88	Buscar
+89	Expresión regular
+90	Quitar regla
+91	Reemplazar por
+92	{0}. {1}
+93	{0} · cambios: {1}, coincidencias: {2}
+94	{0} (desactivada)
+95	{0} (no se puede ejecutar)
+96	Ámbito
+97	Todos los documentos de contenido
+98	Documentos elegidos
+99	Solo palabras completas
+100	Exportar reglas
+101	Reglas exportadas a {1}: {0}.
+102	Las reglas se ejecutan en el orden de la lista sobre el texto de los documentos de contenido de la Revisión, nunca sobre su marcado. Una simulación no modifica nada; Aplicar escribe los cambios aceptados en un solo paso que Deshacer revierte. El Original nunca se modifica.
+103	Importar reglas
+104	Reglas importadas de {1}: {0}; ejecute de nuevo la simulación.
+105	No se exportaron las reglas: {0}
+106	No se importaron las reglas: {0}
+107	⇥
+108	{0}. Indicios: {1}
+109	{0} · {1}
+110	confianza alta
+111	confianza baja
+112	confianza media
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Propone reparaciones del texto de OCR en todos los documentos de contenido de la Revisión. Cada regla está desactivada hasta que la active, y propone un cambio solo donde los indicios lo respaldan. Se conservan las notas, los enlaces y las marcas vacías con significado. La vista previa lee copias de la Revisión y de sus borradores válidos. Revise cada propuesta con sus indicios y aplique después las aceptadas en un solo paso que Deshacer revierte. El Original nunca se modifica.
+119	Grafía ASCII (con pérdida)
+120	Escribe en ASCII las letras con signos diacríticos, por ejemplo đ como dj y ß como ss. Cada cambio pierde información y lleva una advertencia; una palabra sin grafía ASCII, como una palabra en cirílico, se deja tal como está escrita.
+121	{0} ⚠
+122	Serbio cirílico a latino
+123	Normaliza el texto del autor en todos los documentos de contenido de la Revisión, nunca su marcado, atributos, comentarios, código o direcciones. La vista previa lee copias de la Revisión y de sus borradores válidos; revise cada cambio y aplique los aceptados en un solo paso que Deshacer revierte. El Original nunca se modifica.
+124	Normalización
+125	Serbio latino a cirílico
+126	Sigue las reglas documentadas sin ninguna duda.
+127	Escribe todas las comillas, los puntos suspensivos y las rayas en ASCII, para sistemas que no aceptan otra cosa.
+128	Puntuación simple
+129	Convierte palabras completas del texto cuyo idioma es el serbio. El texto en otro idioma, las palabras extranjeras, los números romanos, el código y las direcciones quedan como están escritos; una lj, nj o dž ambigua o un posible número romano se convierte con una advertencia.
+130	Escribe las comillas, los apóstrofos, las rayas y los puntos suspensivos como se escriben en el idioma de cada texto: „…“ en serbio, “…” en inglés. El texto sin idioma sigue el idioma del libro; un signo sin pareja se deja como está escrito.
+131	Puntuación tipográfica
+132	Convertir también el texto que no declara idioma
+133	El cambio {0} ({1}) en {2} está {3}. {4}
+134	{0} · {1}
+135	{0}: «{1}» · {2}
+136	Sin modificar
+137	Vista previa
+138	Genere la vista previa para ver la lista de cambios. Nada cambia hasta que aplique los aceptados.
+139	Leyendo copias de la Revisión…
+140	Las opciones cambiaron después de la vista previa. Genérela de nuevo para ver los cambios de estas opciones.
+141	Cambios propuestos: {0}. Documentos modificados: {1}. Lugares sin modificar: {2}.
+142	Guardar configuración
+143	sin salto
+144	salto de página antes
+145	empieza en página derecha
+146	empieza en página izquierda
+147	 /
+148	Coincidencia {0}: {1} en {2}, línea {3}, columna {4}, elemento <{5}>, ancla #{6}. El código fuente se muestra tal como está escrito; el libro no se modifica.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Genere la vista previa para ver con qué coincide la configuración. La vista previa no modifica nada.
+151	La configuración cambió después de la vista previa. Genérela de nuevo para ver con qué coincide esta configuración.
+152	Muestra dónde encuentra la salida impresa los inicios de capítulo, los saltos de página, el inicio de la lectura, la primera imagen y las entradas del contenido en cada documento del orden de lectura de la Revisión. La vista previa lee copias de la Revisión y de sus borradores válidos, e indica el documento, la línea, la columna y el elemento de cada coincidencia. Nada cambia en el libro: Guardar configuración conserva estos valores en el perfil de impresión en un solo paso que el comando Deshacer del inspector revierte. El Original nunca se modifica.
+153	Detección de la estructura
+154	Inicio de capítulo ({0})
+155	Nivel {0} del contenido
+156	Regla de salto ({0})
+157	Primera imagen, excluida de la impresión: {0}
+158	La lectura empieza aquí
+159	filete encima, {0}
+160	Inicios de capítulo: {0}. Saltos de página: {1}. Entradas del contenido por nivel: {2}. Documentos no leídos: {3}.
+161	Documentos no leídos
+162	Añadir etapa CSS
+163	Añadir etapa HTML
+164	Añadir etapa de mover
+165	Añadir etapa de texto
+166	Etapas del plan aplicadas en un solo paso: {0}; documentos: {1}.
+167	Aplicar etapas elegidas
+168	{0} (se basa en un cambio rechazado)
+169	{0} (nuevo)
+170	{0}. {1} · {2}: «{3}» → «{4}»
+171	;
+172	Documentos que cambia el plan
+173	Cambios propuestos
+174	Ya no se proponen tras un rechazo anterior: {0}
+175	El plan se ejecutó de nuevo. Cambios escritos: {0}; rechazados: {1}; ya no propuestos: {2}.
+176	Líneas modificadas del documento elegido
+177	Simular el plan
+178	Se canceló la simulación; nada ha cambiado.
+179	No se puede aplicar el plan: {0}
+180	El plan ha cambiado; ejecute una simulación antes de aplicarlo.
+181	Etapa {0} de {1}: {2}
+182	Iniciando la simulación…
+183	Simulación. Etapas ejecutadas: {0}; cambios: {1}; documentos: {2}. Todavía no se ha aplicado nada.
+184	Editar reglas
+185	Exportar plan
+186	Importar plan
+187	Mover
+188	Quitar etapa
+189	{0}. {1}: cambios: {2}, documentos: {3}
+190	{0}. {1}: rechazada — {2}
+191	{0}. {1}: no se ejecutó
+192	Simulación por etapa
+193	La etapa {0} se ejecuta en todos los documentos de contenido.
+194	Se conservaron las reglas de la etapa {0}; ejecute de nuevo el plan.
+195	La etapa {0} se ejecuta ahora como etapa {1}.
+196	La etapa {0} está desactivada.
+197	La etapa {0} vuelve a ejecutarse.
+198	La etapa {0} se quitó del plan.
+199	Qué hizo cada etapa; se aplican las etapas elegidas
+200	{0}. {1} · {2} · reglas: {3}
+201	{0}. {1} · {2} · reglas: {3} · desactivada
+202	Documentos en los que se ejecuta la etapa elegida (si no se elige ninguno: todos los documentos de contenido)
+203	Documentos elegidos en los que se ejecuta la etapa {0}: {1}.
+204	Etapas del plan
+205	Activar o desactivar
+206	Los cambios aceptados dejan todos los documentos como estaban, así que no se escribió nada.
+207	Cambios de CSS aceptados ({0}) aplicados a los documentos de la Revisión ({1}) en un solo paso; Deshacer lo revierte.
+208	Propuestas heurísticas aceptadas ({0}) aplicadas a los documentos de la Revisión ({1}) en un solo paso; Deshacer lo revierte.
+209	Cambios de HTML aceptados ({0}) aplicados a los documentos de la Revisión ({1}) en un solo paso; Deshacer lo revierte.
+210	Elementos movidos: {0}; documentos: {1}.
+211	Cambios de normalización aceptados ({0}) aplicados a los documentos de la Revisión ({1}) en un solo paso; Deshacer lo revierte.
+212	El proyecto cambió mientras la revisión de la estructura estaba abierta, así que no se guardó su configuración.
+213	La configuración de la estructura se guardó en el perfil de impresión; el comando Deshacer del inspector lo revierte. El libro no se modificó.
+214	El perfil de impresión ya contiene esta configuración de la estructura, así que no se guardó nada.
+215	Cambios de transformación aceptados ({0}) aplicados a los documentos de la Revisión ({1}) en un solo paso; Deshacer lo revierte.
+216	Plan de automatización
+217	Etapas exportadas a {1}: {0}.
+218	Etapas importadas de {1}: {0}.
+219	No se importó {0}: {1}
+220	Automatización
+221	Plan
+222	Ejecutar
+223	El plan de automatización todavía no tiene etapas.
+224	La simulación del plan se está ejecutando.
+225	Ejecute antes una simulación del plan.
+226	Elija al menos una etapa que se haya ejecutado.
+227	El ID {0} ya se usa en este documento.
+228	El nombre de un ancla debe ser un ID de XML válido: una letra o un guion bajo, seguidos de letras, dígitos, guiones, puntos o guiones bajos.
+229	Elija un elemento en línea compatible y no vacío para desenvolverlo.
+230	Elija un elemento envolvente en línea compatible.
+231	Elija texto sin formato, formato compatible o el estilo del destino.
+232	El texto del portapapeles contiene caracteres que no se pueden guardar en XHTML.
+233	El contenido del portapapeles supera el límite para pegar. Pegue una selección más pequeña.
+234	El portapapeles no contiene texto compatible que se pueda pegar.
+235	El marcado del portapapeles tiene demasiados niveles de anidamiento. Péguelo como texto sin formato.
+236	Estos bloques seleccionados no se pueden editar juntos sin perder su estructura o identidad.
+237	Esta selección no se puede dividir ni admite un salto de línea en Diseño.
+238	Estos bloques no se pueden unir sin perder su estructura o sus atributos.
+239	El primer elemento necesita otro elemento de lista delante para poder aumentar su sangría.
+240	Un destino con fragmento debe indicar un ID existente en un recurso XML.
+241	Los enlaces pueden usar recursos locales del libro o direcciones URL http, https, mailto y tel explícitas. Los esquemas de URL ejecutables y de otro tipo están bloqueados.
+242	Escriba una referencia de enlace sin espacios al principio o al final ni caracteres de control.
+243	Esta lista contiene hijos que no son elementos de lista. Revise su estructura en Código.
+244	Para reducir la sangría, la lista anidada debe ser el último contenido de su elemento superior. Revise en Código el contenido que la sigue.
+245	Coloque el cursor en el texto de un párrafo o encabezado para insertar un ancla.
+246	Coloque el cursor dentro de un elemento XHTML o seleccione su contenido.
+247	Coloque el cursor dentro de un elemento o una etiqueta XML.
+248	Coloque el cursor donde deba ir la separación temática, sin seleccionar nada.
+249	El perfil de validación activo no permite la estructura pegada.
+250	Cambiar etiqueta de cierre
+251	Cambiar etiqueta de apertura
+252	Cambie el nombre solo entre etiquetas en línea compatibles o entre etiquetas de párrafo y encabezado. Los contenedores estructurales y los elementos externos deben editarse de forma explícita en el código fuente.
+253	Coloque el cursor en un elemento del cuerpo del documento para editar sus atributos.
+254	Seleccione párrafos contiguos o elementos contiguos de una misma lista XHTML.
+255	Seleccione elementos de lista para aumentar o reducir su sangría.
+256	Seleccione primero el contenido del código fuente que quiere envolver.
+257	{0} aparece dos veces.
+258	{0} no es un nombre o valor de atributo válido.
+259	El elemento cambió antes de que se aplicaran sus atributos. Abra de nuevo Atributos.
+260	El ID {0} ya se usa en este documento.
+261	{0} no es un ID válido; un ID es un nombre XML sin espacios ni dos puntos.
+262	{0} todavía tiene referencias desde enlaces o ID ({1}); cámbielas o cambie el nombre del ID.
+263	Una separación temática va en el texto de un párrafo o entre bloques del cuerpo o de una sección, no dentro de encabezados, listas, tablas o formato en línea.
+264	Este elemento contiene bloques o contenido no compatible; cambie su nombre de forma explícita en el código fuente.
+265	Desenvuelva solo contenido de texto compatible dentro de un elemento superior compatible.
+266	Al desenvolver se quitarían atributos como ID, idioma, clases o referencias. Edítelos antes de forma explícita en el código fuente.
+267	Envuelva solo contenido de texto completo dentro del cuerpo XHTML; los elementos de bloque o no compatibles deben editarse de forma explícita en el código fuente.
+268	Un documento de contenido EPUB debe tener una raíz html en el espacio de nombres XHTML.
+269	Una etiqueta XML está incompleta.
+270	Elija una columna dentro de la línea seleccionada del código fuente.
+271	Elija una línea dentro del código fuente actual.
+272	Elija un archivo EPUB, HTML o XHTML.
+273	Elija un destino .epub para la copia revisada.
+274	Sintaxis CSS
+275	El documento supera el límite de 64 MiB.
+276	Recurso EPUB duplicado: {0}
+277	Recurso duplicado: {0}
+278	El EPUB supera el límite de tamaño descomprimido.
+279	El EPUB no tiene documentos XHTML legibles en su orden de lectura.
+280	Al EPUB le falta META-INF/container.xml.
+281	Falta el archivo de paquete del EPUB.
+282	Falta la ruta del paquete del EPUB.
+283	El código fuente de un EPUB requiere una raíz html en el espacio de nombres XHTML.
+284	Para exportar un EPUB se necesita un EPUB de revisión.
+285	La exportación debe crear una copia revisada independiente. Elija una ruta distinta de la del original, la revisión, el PDF o el proyecto de entrada.
+286	El archivo supera el límite de entrada de 512 MiB.
+287	Ruta EPUB absoluta no válida.
+288	Sintaxis CSS no válida.
+289	Línea {0}, columna {1}: {2}
+290	{0}: {1}
+291	Falta un documento del orden de lectura: {0}
+292	Solo se pueden editar documentos de contenido HTML/XHTML.
+293	Aquí solo se pueden abrir referencias a recursos de este libro cargado.
+294	El destino de la referencia no es un recurso de este libro cargado: {0}
+295	Este recurso no se puede registrar en el manifiesto del EPUB de revisión.
+296	El contenido del recurso debe estar inicializado.
+297	El manifiesto tiene registros contradictorios de este recurso. Resuélvalos en Código antes de editarlo.
+298	El recurso ya no existe: {0}
+299	La ruta del recurso sale del libro.
+300	Seleccione un documento de contenido HTML/XHTML.

@@ -1,0 +1,300 @@
+301	Illu ID de fragmentu est plus de una vice in illa fonte presente de illa meta: {0}
+302	Illu ID de fragmentu mancat in illa fonte presente de illa meta: {0}
+303	Ista materia est solu pro lectura: {0}
+304	Illa fonte declarat illa codificatione «{0}», que BookProof non potet legere. Salva illa carta como UTF-8 aut declara una codificatione sustenta. Nulla re fuit importata.
+305	Usa una referentia locale esplicita sine ispatios ad initiu aut ad fine.
+306	Radice XHTML
+307	Sintaxe XHTML
+308	Sintaxe XML
+309	{0} Linea {1}, positione {2}.
+310	Illa tessera de initiu «{0}» in illa linea {1}, positione {2}, non concordat con illa tessera de fine de «{3}».
+311	Illa carta finit ante tempus. Istos elementos non sunt clausos: {0}.
+312	Illa carta finit ante tempus dum BookProof leget {0}.
+313	«{0}» non era attesu ic. Era attesu «{1}» aut «{2}».
+314	«{0}» non era attesu ic. Era attesu «{1}».
+315	«{0}» non era attesu ic. Era attesu unu ispatiu.
+316	«{0}», valore esadecimale {1}, non est unu caractere validu in unu attributu.
+317	«{0}», valore esadecimale {1}, non est unu caractere validu.
+318	Unu nome non potet comintiare con illu caractere «{0}», valore esadecimale {1}.
+319	Illu caractere «{0}», valore esadecimale {1}, non potet essere in unu nome.
+320	«]]>» non est permissu in illos datos de caracteres.
+321	«{0}» est unu nome de attributu duplicatu.
+322	«{0}» est unu prefixu non declaratu.
+323	Referentia ad una entitate non declarata «{0}».
+324	Unu errore in illa lectura de EntityName.
+325	Sintaxe non valida de una referentia numerica esadecimale.
+326	Sintaxe non valida de una referentia numerica decimale.
+327	Abet plus de unu elementu de radice.
+328	Illu elementu de radice mancat.
+329	Illos datos in illu gradu de radice non sunt validos.
+330	Tessera de fine non attesa.
+331	Una serie de testu non est clausa.
+332	Unu commentariu XML non potet continere «--», et «-» non potet essere illu ultimu caractere.
+333	Declaratione XML non attesa. Illa declaratione XML debet essere illu primu nodu de illu documentu, et ante illa non potent essere ispatios vacuos.
+334	Per securitate DTD est vetatu in istu documentu XML. Per permittere DTD, pone illa proprietate DtdProcessing de XmlReaderSettings ad Parse et da istas ordinationes ad illu metodu XmlReader.Create.
+335	Caractere non validu in illa codificatione data.
+336	Declaratione non valida de ispatiu de nomes.
+337	Illu numeru de versione «{0}» non est validu.
+338	Illu programma non potet aperire illa carta «{0}», per que unu altru programma illa usat.
+339	Illa carta «{0}» non fuit tropata.
+340	Una parte de illa via «{0}» non fuit tropata.
+341	Illu accessu ad illa via «{0}» est negatu.
+342	Illa carta «{0}» ia est.
+343	Illa via «{0}» est nimis longa, aut una sua parte est nimis longa.
+344	Sistema de cartas solu pro lectura: «{0}»
+345	Illu discu non abet satis ispatiu pro «{0}».
+346	Illu discu non abet satis ispatiu.
+347	Non se potet legere depost illa fine de illu flumine.
+348	Una testa locale de carta est corrupta.
+349	Illu registru End of Central Directory non fuit tropatu.
+350	Illa summa CRC32 de illos datos estractos non concordat con illu valore attesu de illu archivu.
+351	Illa voce de illu archivu fuit compressa con unu metodu non sustentu.
+352	Forma non valida «{0}» in positione {1}. {2}
+353	Mancant parenteses ).
+354	Abet nimis parenteses ).
+355	Illu quantificatore «{0}» non abet nulla re ante se.
+356	Quantificatore depost quantificatore «{0}».
+357	Unu gruppu [] non est clausu.
+358	Tractu [x-y] in ordine reversu.
+359	Illa classe \\{0} non potet essere in unu tractu de caracteres.
+360	{{x,y}} non validu con x > y.
+361	Illos numeros de quantificatores et de gruppos debent essere menus aut equales ad Int32.MaxValue.
+362	\\ non validu ad fine de illa forma.
+363	Serie de escape incognita \\{0}.
+364	Numeros esadecimales paucos aut non validos.
+365	Proprietate incognita «{0}».
+366	Referentia ad unu numeru de gruppu non definitu {0}.
+367	Referentia ad unu nome de gruppu non definitu «{0}».
+368	Nome de gruppu non validu: illos nomes de gruppu debent comintiare con unu caractere de parabola.
+369	Istructura de gruppu incognita.
+370	Illu motore Regex abet passatu suu tempus dum circabat concordantias de una forma. Istu potet venire per multas causas, como testos multu grandes aut nimis reversiones per quantificatores unu in altru, referentias ad retro et altras causas.
+371	Illos bytes {0} in positione {1} non se potent convertere de illa pagina de codices data ad Unicode.
+372	Illu sistema dicet: {0}
+373	Central Directory corruptu.
+374	Illu numeru de voces attesu in End Of Central Directory non concordat con illu numeru de voces in Central Directory.
+375	Illa positione de Central Directory non capet in unu Int64.
+376	Archivos divisos in partes non sunt sustentos.
+377	Pro voces cifratas abet opus de una parabola secreta.
+378	Comparatione
+379	Tornare ad emendatore
+380	De duos
+381	De tres
+382	Fontes
+383	Revisione in cumulu
+384	Eligere carta…
+385	Proprietates de fonte
+386	Tollere fonte
+387	OCR originale
+388	EPUB presente
+389	PDF de imagines
+390	Comparatione de istilos
+391	Istructura HTML
+392	Optiones de diff
+393	Prima mutatione
+394	Ultima mutatione
+395	Totas mutationes
+396	Confirmatas
+397	Restauratas
+398	Saltatas
+399	Istatu de mutatione
+400	Formatura
+401	Generes
+402	Mutationes visibiles
+403	Relatione de revisione
+404	Cumulu
+405	Lectura linea per linea
+406	Fontes de referentia visibiles
+407	Mostrare illu originale de referentia
+408	Mostrare illu PDF de imagines de referentia
+409	Conserva visibile ad menus una fonte de referentia.
+410	Illu originale est foras de vista. Remanet adligatu et illa comparatione non fuit mutata.
+411	Illu originale est de novo in vista.
+412	Illu PDF de imagines est foras de vista. Remanet adligatu con sua aliniatura.
+413	Illu PDF de imagines est in vista.
+414	Adliga unu originale ante de mostrare illu.
+415	Adliga unu PDF de imagines ante de mostrare illu.
+416	Aperi illa officina Comparare per eligere suas fontes de referentia visibiles.
+417	Annullare
+418	Illa materia de dispositione debet essere unu numeru finitu et positivu: {0}
+419	Cludere
+420	Ereditatu
+421	Previsione
+422	Salvare
+423	Vadere ad
+424	Usos de illu istilu selectu
+425	Importare…
+426	{0} · {1}
+427	Applicare
+428	[ispatiu non rumpente]
+429	Eligere cambios de applicare
+430	Positione in fonte {0}: {1} · {2} → {3}
+431	HTML presente
+432	Insertare
+433	Lingua
+434	Non declaratu
+435	Sectione presente
+436	Totu illu libru
+437	Esportare…
+438	Mutationes propositas: {0}
+439	Selectione
+440	Aliniare ad centru
+441	Aliniare ad sinistra
+442	Aliniare ad destra
+443	Applicare ad minutas
+444	Esportare EPUB
+445	Primu aperi unu EPUB de revisione.
+446	Renominare
+447	Validatione
+448	Aliniatura
+449	Cartas tactas
+450	Errore
+451	Monitu
+452	italicu
+453	Incollare con optiones
+454	Originale
+455	Revisione
+456	Minuta
+457	Se potet emendare
+458	Solu lectura
+459	Notas de pede
+460	{0} · {1} · {2} · {3}
+461	Testu
+462	{0} · {1} · {2}
+463	Minutas non validas, esclusas ({0})
+464	Optiones
+465	Mutationes
+466	Movere elementos
+467	Reglas de mutatione CSS
+468	Reglas de mutatione HTML
+469	Reglas de mutatione de testu
+470	CSS
+471	Elementu
+472	Formatura
+473	Paragrafu
+474	Istilu
+475	Tipografia
+476	Altros gruppos
+477	Causas sequentes de mostra
+478	Causas precedentes de mostra
+479	Mesura de retractu in colomnas
+480	Margine sinistra
+481	Ispatiu inter lineas
+482	Margine destra
+483	{0} {1}
+484	Non activu
+485	Activu
+486	{0} · {1}
+487	EPUB p. {0}
+488	Revisione
+489	Cata materia HTML abet suu emendatore et sua minuta. Selectione, iscriptura, incollatura et emendationes de paragrafu remanent in illa ipsa carta. Adunare aut dividere cartas EPUB abet opus de unu commandu de istructura separatu et non est paratu ic.
+490	Altras iscedas
+491	Oscuru
+492	Claru
+493	Contentu
+494	nullu libru selectu
+495	Ad largura
+496	Correctiones applicatas ad illa minuta de illa Revisione: {0}.
+497	Illa fonte, illa selectione aut illu profilu fuit mutatu dum illas correctiones erant apertas. Tuas emendationes novas fuerunt conservatas.
+498	Selige illa causa correspondente in illu documentu.
+499	XHTML presente
+500	Activu
+501	Non activu
+502	Illas emendationes non applicatas non sunt inclusas.
+503	Circare una parabola quando se pulsat
+504	Pulsa una parabola per circare illa, aut preme F2 per emendare illu testu.
+505	Con pulsu
+506	Lingua de glossariu
+507	Auto
+508	Circare parabola in glossariu
+509	Circat illa parabola in illos glossarios importatos pro sua lingua. Solu istas cartas se legunt; illa parabola est missa ad wiktionary.org solu quando premes Aperire in Wiktionary. Una parabola que mancat in unu glossariu non est unu errore. Unu glossariu que adiunges prendet illa lingua de illu campu Lingua.
+510	Parabola
+511	Circare
+512	Articlos
+513	Glossarios importatos
+514	Adiungere glossariu…
+515	Tollere glossariu
+516	Articlos tropatos pro «{1}»: {0}.
+517	Nullu glossariu importatu de ista lingua abet «{0}». Istu non facet de illa parabola unu errore.
+518	Non fuit possibile probare totos illos glossarios.
+519	Nullu glossariu est importatu pro ista lingua ({0}). Adiunge unu glossariu StarDict per circare parabolas.
+520	lingua non declarata
+521	Iscribe una parabola, aut pone illu cursore in una parabola ante de circare.
+522	{0} — {1} ({2})\n{3}
+523	exacta
+524	altra grandetia de letteras
+525	forma de parabola
+526	altra iscriptura
+527	{0} · {1} · parabolas: {2}
+528	{0} — non se potet legere: {1}
+529	Glossariu adiuntu: «{0}» (parabolas: {1}).
+530	{0} fuit tollitu de illa lista de glossarios; suas cartas non sunt tactas.
+531	Illu glossariu selectu fuit mutatu. Revide illa lista renovata et tenta de novo.
+532	Illa lista de glossarios non se potet salvare.
+533	Importare unu glossariu StarDict (.ifo)
+534	Illu glossariu non fuit adiuntu: {0}
+535	Aperire in Wiktionary
+536	Aperit illa pagina de illa parabola in wiktionary.org con tuu navigatore. Illa parabola est missa solu quando premes ista bulla.
+537	Illa pagina de illa parabola in {0} fuit aperta in illu navigatore.
+538	Illu navigatore non se potet aperire pro {0}; nulla re fuit missa.
+539	Circare parabola iuxta illu testu
+540	Lumine
+541	Circare parabola
+542	Ordinationes de glossariu
+543	Adiungere nota
+544	{0} · {1}
+545	Se legunt solu illos glossarios importatos. Illa parabola est missa solu quando aperis Wiktionary.
+546	Glossariu
+547	Emenda istu paragrafu in Codice per conservare suas tesseras XHTML.
+548	Illu paragrafu selectu non est plus.
+549	Unu cambiu non potet passare illos limites de una carta XHTML. Cambia in cata carta separatamente.
+550	Pagina EPUB {0}
+551	 · #{0}
+552	Primu aperi unu EPUB de revisione que se potet emendare.
+553	Tractos de cambiu non validos aut unu super altru in {0}
+554	Tractos de testu mostratu unu super altru in {0}
+555	Substitutiones de captura aut de contestu Regex non sunt sustentas in illu testu de cambiu. Usa unu cambiu exactu sine $1, ${{name}}, $&, $$ et formas similes.
+556	Circare in testu mostratu
+557	Unu cambiu non potet dividere unu caractere Unicode. Muta illa espressione regulare per prendere caracteres integros.
+558	Illu cambiu est paratu solu pro contentu de revisione que se potet emendare.
+559	Primu selige unu resultatu de illa revisione.
+560	Illu tractu de testu mostratu non abet unu locu securu in illa fonte. Curre Tropare de novo.
+561	Illa revisione fuit mutata. Previde illu cambiu de novo.
+562	Illa fonte fuit mutata. Nulla re fuit cambiata; previde de novo: {0}
+563	Illa fonte fuit mutata depost illa circatura. Curre Tropare de novo: {0}
+564	Ista concordantia in illu testu mostratu includet unu separatore generatu aut unu limite de testu non sustentu aut partiale. Selige testu integru intus in una carta et tenta de novo.
+565	Fonte activa. 
+566	{0} · {1} · {2} · {3}
+567	Lineas de puntos altas mostrant contentu sine pariu. Lineas de puntos iacentes mostrant ispatiu adiuntu per aliniare illos testos qui concordant.
+568	Imagine de libru
+569	Vide illa referentia de imagine pro {0} in Codice.
+570	Ista pagina non abet testu aut imagine ubi illu incaustu potet stare.
+571	Incaustu super illa pagina
+572	Non se potet mostrare {0}.
+573	Aperi illu elementu <{0}> in Codice per videre suu contentu.
+574	Testu de illu paragrafu
+575	Tractos con formatura directa: {0}
+576	Regla mesurata de documentu in pixel CSS
+577	Minuta non applicata. 
+578	Pulsa ubi voles iscribere, aut preme F2 per emendare illu testu selectu.
+579	Selige ista imagine, et postea usa Insertare aut emendare imagine per mutare sua fonte et sua descriptione pro accessu.
+580	{0} · pesu {1} · largura {2} · {3} · figuras de lettera: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	inclinatu
+583	directu
+584	Puntos de tela: {0} × {1}
+585	Minuta non valida, non applicata. 
+586	Non abet previsione pro istu genere de materia.
+587	Aperire in Codice
+588	Selige et copia testu. Ista fonte non se potet mutare.
+589	Mutare mesura de illas colomnas de fonte {0} et {1}
+590	Mutare mesura de illos quadros Codice et Figura
+591	Mutare mesura de illas duas vistas de illu documentu
+592	Trage aut usa illas sagittas sinistra et destra per mutare illa mesura. Home aut duos pulsos facent illos quadros equales.
+593	Trage aut usa illas sagittas susu et iosu per mutare illa mesura. Home aut duos pulsos facent illos quadros equales.
+594	Trage aut usa illas sagittas sinistra et destra per mutare illa mesura. Home aut duos pulsos facent totas illas colomnas de fonte equales.
+595	{0} · {1}
+596	Non abet previsione: istos bytes non sunt unu tipu que se potet legere.
+597	Non abet previsione: istos bytes non sunt una imagine que se potet legere.
+598	Illas emendationes mutant illa minuta de revisione. Applicare, Salvare et Esportare numquam iscribunt super illa fonte originale.
+599	Minuta non valida
+600	Fonte non valida

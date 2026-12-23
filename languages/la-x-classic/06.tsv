@@ -1,0 +1,300 @@
+1501	Prospectus correctionum
+1502	Correctiones propositae: {0}
+1503	Prospectus correctionum adversariis fontis praesentibus non respondet.
+1504	Correctiones prospici non possunt: {0}
+1505	Prospectum constitutorum praesentium fac, priusquam adhibeas.
+1506	Fines corrigendi
+1507	Punctum crassum
+1508	Numerus Unicode
+1509	Signum iuris auctoris
+1510	Puncta omissionis
+1511	Omega Graeca capitalis
+1512	Signum particulae
+1513	Sagitta dextra
+1514	Quaere signa
+1515	Signum partis
+1516	Signum mercatoris
+1517	{0} ({1})
+1518	Has figuras tuas nec XHTML nec SVG insertum nec tabula figurarum in documento scripta commemorat. Solae figurae notatae una actione tolluntur, quae rescindi potest.
+1519	Figurae inutiles sublatae: {0}. Iusso “Rescinde” restituuntur.
+1520	Mentiones in {0} legi non potuerunt; fortasse his figuris adhuc utuntur. Servantur, nisi eas notaveris.
+1521	Renova omnes particulas, quae hac figura utuntur. In exportando classis CSS iterum utilis adhibetur.
+1522	Renova figuram nominatam
+1523	Renova {0} ex electis
+1524	Adhibe in libro
+1525	Habitus libri, qui praesto sunt
+1526	Color insignis
+1527	Inscriptiones
+1528	Scribe cuique generi colorem sex notis sedecimalibus.
+1529	Vincula
+1530	Color paginae
+1531	Scriptum
+1532	Colores libri {0} adhibiti sunt; ornatus postea adhibiti eos servant.
+1533	Ornatus {0} exportatus est. Locus: {1}.
+1534	“{0}” iam in usu est; itaque ornatus nomine “{1}” importatur.
+1535	Fasciculus delectum colorum non habet.
+1536	Delectus colorum: {0}
+1537	Ornatus “{0}” (figurae: {1}) ut nova definitio servabitur; figurae in libro adhibitae non mutantur.
+1538	Ornatus {0} importatus est.
+1539	Ornatus iam appellatur {0}.
+1540	Nomen delectus colorum
+1541	Prospectus colorum libri
+1542	Habitus libri in figuris nominatis EPUB adhibitus est. Conformatio propria et CSS auctoris importatum servata sunt. Rescindi potest.
+1543	Habitus libri servatus sublatus est. Conformatio scripti eadem manet; rescindi potest.
+1544	Nomen gregis figurarum servati
+1545	Definitiones figurarum in hoc grege: {0}. Adhibendo hae definitiones communes in toto libro renovantur; conformationes propriae et CSS importatum manent.
+1546	Grex praesens figurarum nominatarum in hoc EPUB servatus est. Rescindi potest.
+1547	Hi habitus definitiones figurarum nominatarum EPUB non mutant, nisi cum aliquem adhibes. Servando figurae tuae praesentes capiuntur; grege servato deleto CSS adhibitum integrum manet. Species ipsius BookProof et optata legendi res aliae sunt.
+1548	Proprius delectus colorum libri sublatus est; colores ornatum adhibitum sequuntur.
+1549	Proprius delectus colorum
+1550	Dele habitum servatum
+1551	Forma litterarum scripti
+1552	Scriptum: {0}
+1553	Dispositio paginae
+1554	Color chartae
+1555	Partes ornatus
+1556	Delige partem libri et da ei sua pretia. Campus vacuus proprietatem libro relinquit; servando ornatus servatur neque adhibetur.
+1557	Recessus primi versus
+1558	Particula exempli causa
+1559	Caput I
+1560	1. Nota ima
+1561	Oratio aliena
+1562	CSS factum
+1563	Importa ornatum
+1564	Hereditate accipe
+1565	Exemplum figurae {0}
+1566	Habitus libri servatus
+1567	Nova figura
+1568	Pristinus ornatus libri restitutus est; quae postea in scripto mutavisti, servantur.
+1569	Prospice ornatum libri
+1570	Serva et adhibe
+1571	Serva figuras praesentes ut novum habitum
+1572	Color scripti
+1573	Crassitudo
+1574	Academicus
+1575	Delectus colorum huius nominis iam exstat.
+1576	Habitus libri servatus hoc nomen iam habet. Delige aliud nomen aut priorem gregem ipse dele.
+1577	Ornatus insitus hoc nomen iam habet.
+1578	Habitus libri insiti nec deleri nec mutari possunt. Serva potius figuras praesentes ut novum habitum.
+1579	Delige locum .bpdesign, in quo ornatus libri servetur.
+1580	Antiquus
+1581	Notatio ornatus pristini {0} corrupta est.
+1582	Index delectuum colorum {0} corruptus est.
+1583	Index habituum libri servatorum corruptus est: {0}.
+1584	Habitus libri signum proprium rectum, saltem unam figuram, nomen non longius (litterae: {0}) habere debet.
+1585	Habitus libri definitiones figurarum nominatarum vitiosas aut iteratas continet.
+1586	Litteratus
+1587	Parcus
+1588	Novus
+1589	{0} ({1})
+1590	Fabrilis
+1591	Liber mutatus est, priusquam colores eius adhiberentur; delige colores iterum.
+1592	Fasciculus ornatus libri legi non potest.
+1593	Fasciculus ornatus libri aliam viam habere debet atque exemplar, recognitio, PDF, fasciculi incepti.
+1594	Delectus colorum ornatus nomen et quinque colores sedecimales habere debet.
+1595	Nullus ornatus adhibitus est, ex quo liber in BookProof apertus est; itaque nullus ornatus pristinus est, qui restituatur.
+1596	Liber iam coloribus ornatus sui utitur.
+1597	Fasciculi ornatus libri formae {0} legi non possunt.
+1598	Delige figuram substituendam, quae aliam classem habeat.
+1599	Delige locum .bpstyles, in quo bibliotheca figurarum servetur.
+1600	Delige saltem unam figuram coniungendam praeter mansuram.
+1601	{0} ({1})
+1602	Nullum elementum intra fines delectos figuram substituendam accipere potest.
+1603	Delige saltem unam figuram, quam importes.
+1604	{0} eo modo importari non potest; adde exemplum aut praetermitte.
+1605	Adhibe aut abice adversaria documenti {0}, priusquam ibi figuram substituas.
+1606	Bibliotheca figurarum legi non potest: definitiones suo quamque signo distinctas et CSS permissum habere debet.
+1607	Bibliotheca figurarum aliam viam habere debet atque exemplar, recognitio, PDF, fasciculi incepti.
+1608	Hic BookProof bibliothecam figurarum formae 1 legit, non formae {0}.
+1609	Pars electa nullas mutationes figurarum proprias habet, quae in figuram transeant. Prius conformationem propriam adhibe.
+1610	Figura nominata {0} in {1} constituere non potest, quia regula auctoris fortior valet. Nihil receptum est.
+1611	Delige solas proprietates, quas prospectus conformationis propriae praebet.
+1612	Elige particulas, quae omnes figura nominata petita utantur, priusquam eam renoves.
+1613	{0} classis est in ipsius libri tabulis figurarum; nomen classis in fonte muta.
+1614	Solae figurae inutiles in BookProof creatae deleri possunt. Duplica figuram importatam, ut exemplum separatum administres.
+1615	Haec figura in libro adhuc in usu est. Adhibe in illis particulis aliam figuram, priusquam hanc deleas.
+1616	Usus figurarum cognosci non potest, dum mandata aut XML, quod legi non possit, eas fortasse commemorant.
+1617	{0}: {1}
+1618	{0} hereditate acceptum a {1}
+1619	scriptum {0}
+1620	Conformatio particulae
+1621	Importa ornatum libri
+1622	Figurae
+1623	Crea figuram
+1624	Magnitudo litterarum
+1625	Figura litterarum
+1626	Muta habitum
+1627	Novus habitus
+1628	Tabula figurarum
+1629	Litterae singulares…
+1630	Tolle conformationem
+1631	Colores
+1632	Muta colores
+1633	Colores ornatus
+1634	Litterae fallaces
+1635	Cyrillicae → Latinae
+1636	Tolle divisiones verborum
+1637	Latinae → Cyrillicae
+1638	Litterae iunctae
+1639	Signa orationis
+1640	Commuta litteras
+1641	Aequatio Unicode
+1642	Purgatio spatiorum
+1643	adhibitum: {0} {{ {1} }} · {2}:{3}
+1644	victum: {0} {{ {1} }} · {2}:{3}
+1645	{0}, computatum {1}, scriptum {2} {3}
+1646	Aperi regulam: {0}
+1647	Muta figuram…
+1648	Adhibe colores
+1649	Adhibe colores libri
+1650	Minue litteras
+1651	Auge litteras
+1652	Capitales minores
+1653	Muta formam particularum iteratam et probatam in figuram
+1654	Particulae congruentes: {0}
+1655	Figura purgata
+1656	Nulla forma particularum iterata intra hos fines tuto in figuram mutari potest.
+1657	Delige fines et rationem purgandi rectam.
+1658	Elige formam propositam et proba nomen novae figurae.
+1659	Elige scriptum intra unum elementum aut pone locum scribendi in scripto, ut signa orationis addas.
+1660	Inscriptio {0}
+1661	Proprium
+1662	Muta colores libri
+1663	Exporta ornatum libri
+1664	Nomen ornatus libri muta
+1665	Restitue pristinum ornatum libri
+1666	Divisio paginae
+1667	Numerus huius enumerationis maior est quam ut computari possit. Inspice numeros eius in fonte.
+1668	Moduli ID deest.
+1669	Modulus “{0}” bis relatus est.
+1670	Moduli in orbem alius ex alio pendent: {0}.
+1671	Modulus “{0}” ID vacuum aut iteratum habet eius moduli, ex quo pendet.
+1672	Modulus “{0}” ID facultatis vacuum aut iteratum habet.
+1673	Modulus “{0}” modulum “{1}” poscit, qui non valet.
+1674	Quemque participem “{0}” suis finibus per singulos aspectus documenti refer.
+1675	Modulus “{0}” modulum “{1}” poscit, qui deest.
+1676	Iussa ministris carent: {0}
+1677	Iussum iteratum: {0}
+1678	Iussa suspensa aut iam perfecta sunt aut loco carent: {0}
+1679	Iussum contenti signum proprium habere debet.
+1680	Iussum contenti “{0}” in indice iussorum definiri debet.
+1681	Iussum contenti “{0}” facultatem fontis permissam declarare debet.
+1682	Iusso contenti “{0}” deest minister facultatis fontis necessariae.
+1683	Praefixa iussorum “{0}” et “{1}” inter se tegunt.
+1684	Iussum signum proprium habere debet.
+1685	Definitiones iussorum ID aut compendium iterant: {0}
+1686	Modulus iussum “{0}” in “{1}” ponit, sed aut iussum aut locus ignotus est.
+1687	Iussum “{0}” a modulis plus quam semel in “{1}” ponitur.
+1688	Delige facultatem documenti, quam iussum habeat.
+1689	Plures ministri huius iussi facultatem documenti “{0}” sibi vindicant.
+1690	Quodlibet scriptum
+1691	Structura libri
+1692	Formula .NET
+1693	Reperi
+1694	Reperi…
+1695	Documentum praesens
+1696	 · membrum {0}, scriptum {1}
+1697	{0} · {1} · {2}:{3} · {4}
+1698	Optiones quaerendi
+1699	Ad litteram quaerendo ipsae litterae Unicode servantur. Verbum integrum litteras, signa, numeros Unicode et lineam imam pro litteris verbi habet. Formula quaerendi rationem .NET UTF-16 sequitur nullius gentis more: ancorae ad singulos versus pertinent, punctum finem versus non transit, tempus finitum est ({0} ms). Signa litterarum nec tolluntur nec exaequantur. Mutationes suum habent delectum excerptorum, qui capitales non discernit.
+1700	ipse fons cum adversariis · fontem aperit
+1701	Ipse fons
+1702	scriptum ostensum ad emendandum, e fontibus et adversariis rectis · aream in usu aperit (tractus fontis tesseras continere potest)
+1703	Scriptum ostensum
+1704	Reperta
+1705	{0} · {1}{2} reperta · {3}
+1706	Recognitio EPUB
+1707	{0} · {1} · {2} · Unicode, sine aequatione
+1708	 · {0}
+1709	 · res praetermissae: {0}
+1710	 · loci, qui fines fasciculorum aut signa interposita transeunt aut tractum fontis certum non habent: {0}
+1711	 · res, quae legi non possunt: {0}
+1712	Capitales neglege
+1713	Ad litteram
+1714	Capitales discerne
+1715	Proximum repertum
+1716	Prospectus substituendi
+1717	Prospectus omnium substituendorum
+1718	Prius repertum
+1719	In ipso fonte tesserae, attributa, ipsae litterae fontis quaeruntur. In scripto ostenso id quaeritur, quod emendanti conspicuum est, exceptis scripto occulto, tesseris, mandatis, numeris paginarum et mentionum; cum fontem adis, tesserae interpositae inesse possunt.
+1720	Formula quaerendi (.NET)
+1721	Substitue…
+1722	Verba substituta ad litteram scribuntur. Mentiones gregum et contextus non permittuntur. In scripto ostenso structura intra versum servatur et verba inserta tuto notantur; ipse fons XHTML rectum manere debet.
+1723	Instrumenta substituendi
+1724	Fons recognitionis
+1725	Opera
+1726	Omnia
+1727	Fasciculi
+1728	Quid quaeratur
+1729	Ubi quaeratur
+1730	Elige, ubi quaeras, et scribe, quid quaeras.
+1731	Rescinde substituta
+1732	Unicode · signa litterarum nec tolluntur nec exaequantur
+1733	Verbum integrum
+1734	Columna
+1735	Adi versum
+1736	Adi versum fontis
+1737	Versus
+1738	Columna fontis
+1739	Versus fontis
+1740	Omnes notae
+1741	Adiunctum ·
+1742	{0} liber {1}{2}
+1743	Ex inscriptionibus — liber indicem capitum non habet
+1744	{0} (meta deest)
+1745	Nullae inscriptiones congruunt.
+1746	Explica omnia
+1747	Contrahe omnia
+1748	Explica {0}
+1749	Contrahe {0}
+1750	Ostende caput praesens
+1751	Adi caput aut partem
+1752	Recognitio mutabilis
+1753	{0} · {1} · {2} · {3} · octonarii recepti: {4:N0}
+1754	Secerne indicem capitum
+1755	Formae litterarum
+1756	Adi mentionem
+1757	Adi notam
+1758	Imagines
+1759	In actis indicis capitum nullus locus prior est.
+1760	In actis indicis capitum nullus locus posterior est.
+1761	In hoc libro nulla inscriptio prior est.
+1762	In hoc libro nulla inscriptio posterior est.
+1763	Nota in libro non est
+1764	Mentio signum proprium non habet
+1765	Nulla mentio ad hanc notam ducit
+1766	Nota sine mentione
+1767	adversaria nondum adhibita non enumerantur
+1768	Notae ostensae
+1769	Notae ostensae: {0} ex {1} · vitiosae: {2}
+1770	Vitiosae
+1771	Cetera
+1772	Sarcina et viae
+1773	Numerus paginae EPUB impressus: {0}. Nec scida areae scribendi est nec numerus paginae PDF.\n{1} · versus fontis {2}
+1774	, tantum legendum
+1775	 · Tantum legendum
+1776	{0} ({1})
+1777	Notae extremae
+1778	Notae
+1779	Res libri
+1780	Quaere notas
+1781	{0} · {1} · {2} · versus fontis {3} · {4}
+1782	{0}\n{1} · versus fontis {2}
+1783	Figurae
+1784	Scriptum
+1785	Excerptum mutationis receptae
+1786	Mutationes · prius aperi exemplar et recognitionem, ut compares.
+1787	Mutationes · delectus: {0} · reperta: {1} · excerpta e comparatione recepta
+1788	Documentum praesens · {0} · {1}
+1789	{0} · scribe, quid quaeras. Quaestio: {1} · {2}
+1790	Ipse fons
+1791	Scriptum ostensum ad emendandum
+1792	Recognitio EPUB
+1793	Reperta mutata sunt; reperi iterum.
+1794	Quaeritur… · in hac machina
+1795	{0} · {1} · locus scripti ostensi · {2} · fons {3}:{4}
+1796	{0} · {1} · locus fontis {2}:{3}
+1797	Liber, postquam in scripto ostenso quaesivisti, mutatus est. Reperi iterum.
+1798	Fons, postquam quaesivisti, mutatus est. Reperi iterum.
+1799	Enter iussum electum peragit · Esc claudit
+1800	Iussa congruentia

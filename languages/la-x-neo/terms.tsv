@@ -1,0 +1,287 @@
+Original	Archetypum
+Revision	Recensio
+Draft	Scheda
+Comparison	Collatio
+Changes	Variantes
+Correction	Emendatio
+Reviewed	Recognita
+Synchronization	Synchronismus
+Code	Formulae
+Design	Compositio
+Split	Bipartitio
+Workspace	Officina
+Panels	Plutei
+Inspector	Inspector
+Recovery versions	Redactiones recuperandae
+Annotations	Annotationes
+Highlight	Illuminatio
+Bookmarks	Signacula
+Ink	Atramentum
+OCR	OCR
+Scan	Phototypum
+Source coordinates	Loci editionis
+Rules	Regulae
+Dry run	Experimentum
+Accept	Recipe
+Reject	Rejice
+Soft hyphen	Hyphen latens
+Contents	Conspectus
+Index	Index
+Manifest	Inventarium
+Reading order (spine)	Ordo legendi (spina)
+Page list	Elenchus paginarum
+Page marker	Signum paginae
+Page break	Divisio paginae
+Metadata	Metadata
+Resources	Subsidia
+Anchor	Ancora
+Footnote	Nota subjecta
+Endnote	Nota ad calcem
+Caption	Subscriptio
+Heading	Rubrica
+Styles	Styli
+Theme	Habitus
+Proofing	Correctura
+Spelling	Orthographia
+Grammar	Grammatica
+Dictionary	Lexicon
+Suggestion	Suggestio
+Validation	Examen
+Findings	Observationes
+Problems	Problemata
+Citations	Citationes
+Bibliography	Bibliographia
+References	Opera citata
+Locator	Locus
+Citation style	Stylus citandi
+edition	editio
+Print profile	Norma imprimendi
+Preflight	Examen praeli
+Imposition	Impositio
+Signature 16	Signatura 16
+Bleed	Excessus marginis
+Crop marks	Signa resecandi
+Gutter	Margo interior
+Creep per sheet	Progressio per plagulam
+Running header	Titulus currens
+Duplex	Opisthographice
+Booklet	Libellus
+Hyphenation	Syllabicatio
+Minimum widow lines	Lineae viduae (minimum)
+Minimum orphan lines	Lineae orphanae (minimum)
+PDF outline / bookmarks	Adumbratio PDF / signacula
+Transliteration	Transscriptio
+Accessibility	Accessibilitas
+Image without alternative text	Imago sine textu vicario
+Text with too little contrast	Textus a fundo parum distinctus
+Language	Lingua
+Open	Aperi
+Save	Serva
+Save as	Serva ut
+Close	Claude
+Cancel	Cancella
+Apply	Applica
+OK	Fiat
+Yes	Ita
+No	Non
+Insert	Insere
+Delete	Dele
+Remove	Tolle
+Replace	Substitue
+Edit	Redige
+Add	Adde
+Undo	Revoca
+Redo	Repete
+Copy	Exscribe
+Cut	Excide
+Paste	Agglutina
+Find	Inveni
+Search	Quaere
+Filter	Filtra
+Select	Selige
+Choose	Elige
+Show	Ostende
+Hide	Occulta
+Move up	Move sursum
+Move down	Move deorsum
+Rename	Nomen muta
+Discard	Abjice
+Restore	Restitue
+Reset	Repone
+Refresh	Relege
+Update	Renova
+Import	Importa
+Export	Exporta
+Preview	Specimen
+Print	Imprime
+Publish	Ede
+Run	Exequere
+Stop	Siste
+Continue	Perge
+Retry	Iterum tenta
+Browse	Perlustra
+New	Novum
+Duplicate	Duplica
+Merge	Conjunge
+Undock	Sejunge
+Zoom	Amplificatio
+Settings	Constituta
+Preferences	Praeoptata
+Options	Optiones
+Default	Usitatum
+Custom	Arbitrarium
+Automatic	Automaticum
+None	Nihil
+All	Omnia
+Current	Praesens
+Previous	Praecedens
+Next	Sequens
+First	Primum
+Last	Ultimum
+File	Fasciculus
+Folder	Capsa
+Path	Via
+Document	Documentum
+Book	Liber
+Project	Opus
+Edition	Editio
+Chapter	Caput
+Section	Sectio
+Page	Pagina
+Paragraph	Paragraphus
+Sentence	Periodus
+Word	Vox
+Character	Character
+Line	Linea
+Column	Columna
+Row	Series
+Cell	Cellula
+Table	Tabula
+List	Elenchus
+Image	Imago
+Cover	Involucrum
+Link	Nexus
+Target	Scopus
+Label	Inscriptio
+Note	Nota
+Marker	Signum
+Selection	Selectio
+Caret	Cursor
+Range	Intervallum
+Block	Segmentum
+Element	Elementum
+Attribute	Attributum
+Property	Proprietas
+Value	Valor
+Class	Classis
+Tag	Tessera
+Selector	Selector
+Style sheet	Folium stylorum
+Source	Fons
+Text	Textus
+Font	Typi
+Size	Magnitudo
+Spacing	Interstitium
+Margin	Margo
+Indent	Recessus
+Alignment	Directio
+Colour	Color
+Border	Limbus
+Layout	Dispositio
+Panel	Pluteus
+Tab	Lingula
+Window	Fenestra
+Dialog	Colloquium
+Ribbon	Taenia
+Toolbar	Series instrumentorum
+Status bar	Linea status
+Button	Globulus
+Field	Campus
+Shortcut	Compendium
+Command	Mandatum
+View	Aspectus
+Theme	Habitus
+Light	Lucidus
+Dark	Obscurus
+High contrast	Summa distinctio
+Error	Erratum
+Warning	Monitum
+Message	Nuntius
+Valid	Validum
+Invalid	Invalidum
+Unsaved	Non servatum
+Saved	Servatum
+Applied	Applicatum
+Pending	Pendens
+Missing	Desideratur
+Empty	Vacuum
+Unknown	Ignotum
+Available	Praesto est
+Unavailable	Praesto non est
+Read only	Non mutandum
+Printer	Praelum
+Paper	Charta
+Sheet	Plagula
+Header	Caput paginae
+Footer	Calx paginae
+Outline	Adumbratio
+Profile	Norma
+Reader	Lector
+Editor	Editor
+Author	Auctor
+Title	Titulus
+Publisher	Bibliopola
+Year	Annus
+Language	Lingua
+Library	Bibliotheca
+Collection	Collectio
+Record	Notitia
+Item	Membrum
+Identifier	Identificator
+API key	Clavis API
+Account	Ratio
+Password	Vox secreta
+Rule	Regula
+Pattern	Schema
+Regular expression	Expressio regularis
+Match	Locus congruens
+Replacement	Substitutio
+History	Historia
+Version	Redactio
+Backup	Apographum tutelare
+Report	Relatio
+Result	Resultatum
+Quotation marks	Signa citationis
+Dash	Lineola
+Superscript	Superscriptum
+Subscript	Subscriptum
+Bold	Crassi
+Italic	Cursivi
+Underline	Sublineatum
+! commands	The imperative singular, as in the margins of proofs and in critical notes (dele, adde, vide, confer): Aperi, Serva, Dele. Dialog titles that name an action use the same imperative.
+! address	The reader is addressed with tu and the imperative singular. The program speaks in the passive or in the third person.
+! quotation marks	“…”; an inner quotation ‘…’. No space before : ; ? !
+! orthography	j and v are written (ejus, subjicere, juxta, Recensio nova). litera, caeteri, quum (conjunction; cum is the preposition), quoties, nunquam, stylus, exequi, transscriptio, praelum. No accents, no ligatures. Names of languages and peoples have a capital (Latinus, Serbicus).
+! number	The noun stands before the number, in the nominative plural: Schedae: {0}. After a preposition or in a sentence: (numero {0}).
+! foreign words	EPUB, HTML, XHTML, CSS, PDF, XML, Unicode, NFC and the like are indeclinable; add a Latin noun where the case has to be seen: libri EPUB, documento XHTML, regulae CSS. EPUB alone is neuter.
+! abbreviations	p. = pagina, lin. = linea, col. = columna, cap. = caput, not. = nota.
+! Changes	Variantes (f., sc. lectiones; singular varians) are the differences between Archetypum and Recensio. What a rule, the user or a command changes is a mutatio.
+! Accept, Reject	receptus, rejectus: said of a proposed change (mutatio recepta), as of a reading taken into the text. Reviewed is recognitus, Review Recognitio, to review recognoscere.
+! Apply	applicare; Applied applicatus; unapplied nondum applicatus. Committed (what already stands in the Revision) confirmatus.
+! Undo reverses it	id Revoca rescindit; as one step: uno actu.
+! Code, Design, Split	Names of views, with a capital, declined: in Formulis, in Compositione, in Bipartitione.
+! Highlight	As a noun Illuminatio, as a command Illumina.
+! Font	Typi (plural); size Magnitudo typorum. Bold and Italic agree with typi: Crassi, Cursivi.
+! Styles	Stylus, folium stylorum; formatting conformatio, direct formatting conformatio immediata, inline in linea. Book design Ornatus libri, book theme Habitus libri, palette Pinax colorum.
+! Validation	Examen, to validate examinare, valid validus. Accessibility audit Censura accessibilitatis. Severity Gravitas, category Categoria, stale obsoletus.
+! Search	Find Inveni, Search Quaere, Look up (dictionary) Consule. Scope Ambitus, case minuscula et majuscula, whole word vox integra.
+! Links	A link is nexus (4th decl., m.); a reference of a file, an ID or a note remissio; its target scopus. Broken nexus ruptus.
+! Files	Fasciculus is every file, subsidium a file inside the book; package fascis, container theca, byte octas (f., octades), pixel punctulum, encoding codificatio, extension extensio.
+! Copy	To the clipboard (loculus) Exscribe, a copy apographum.
+! Read-only	non mutandus, agreeing with its noun; editable mutabilis.
+! Undock, Float, Redock	Sejunge, Sejunge, Readjunge; pin Fige, unpin Refige; pane area.
+! Automation	Automatismus, plan propositum, stage gradus (4th decl.).
+! Break	divisio; section break Divisio sectionis, line break divisio lineae, thematic break divisio thematica.
+! Keyboard and mouse	click preme, double-click bis preme, drag trahe, key clavis, arrow keys claves sagittarum.
+! Overview	Synopsis; catalog, inventory of classes catalogus; table of contents Conspectus capitum.
+! Spaces	nonbreaking space spatium indivisibile, whitespace spatia, spacing interstitium.

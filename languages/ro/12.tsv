@@ -1,0 +1,300 @@
+3301	Capitolul anterior
+3302	Titlul anterior
+3303	Ecranul anterior
+3304	Capitole
+3305	Ecran liber
+3306	Desenare
+3307	Flux
+3308	Evidențiere
+3309	Margini
+3310	Navigare
+3311	Citire
+3312	Revizuire
+3313	Pagini-sursă
+3314	Marcaje în text
+3315	Subliniere
+3316	Margine pentru note mai îngustă
+3317	Margine pentru note mai lată
+3318	Deschideți o resursă de text pentru a adăuga un semn de carte.
+3319	Acesta este primul capitol al cărții.
+3320	Acesta este ultimul capitol al cărții.
+3321	Deschideți mai întâi vizualizarea de citire a unui document.
+3322	Selectați un semn de carte.
+3323	Selectați o adnotare.
+3324	Selectați mai întâi textul de adnotat.
+3325	Nu există nicio pagină-sursă mai departe în carte.
+3326	Nu există nicio pagină-sursă mai devreme în carte.
+3327	Această carte nu are listă de pagini și nici marcatori de pagină.
+3328	Pagini cu eticheta {1}: {0}
+3329	Pagina-sursă {0} · {1} din {2}
+3330	Paginile-sursă s-au schimbat; alegeți din nou pagina.
+3331	Bibliografie
+3332	Titlu
+3333	Inserează înregistrările citate și cele incluse explicit, redate în {0}, la cursorul din {1}, ca o singură editare care se poate anula.
+3334	Intrări: {0} · Citări legate: {1}
+3335	Citări legate omise, deoarece textul lor nu mai este în ordinea de citire a cărții: {0}.
+3336	Intrări
+3337	… și alte intrări: {0}.
+3338	Inserare bibliografie
+3339	S-a inserat bibliografia în ciornă. Intrări: {0}.
+3340	Documentul sau cursorul s-a schimbat cât timp dialogul bibliografiei era deschis, așa că nu s-a inserat nimic.
+3341	Inserează înregistrările citate și cele incluse explicit, redate în {0}, după ultimul bloc din {1}, ca o singură modificare care se poate anula.
+3342	Inserează înregistrările citate și cele incluse explicit, redate în {0}, într-un document nou după {1}, ca o singură modificare care se poate anula.
+3343	S-a inserat bibliografia în {1}. Intrări: {0}.
+3344	Nivel de titlu
+3345	Titlu {0}
+3346	Amplasare
+3347	La cursor
+3348	La sfârșitul cărții
+3349	În document propriu
+3350	Aceste setări se salvează cu proiectul. Folosiți „Reîmprospătare citări” pentru a aplica modificările la bibliografia generată existentă și a-i actualiza citările în același pas.
+3351	Includere și a acestor înregistrări când nu sunt citate
+3352	Legați mai întâi o citare sau selectați înregistrări în setările bibliografiei.
+3353	Plasați cursorul într-un capitol din ordinea de citire a cărții sau alegeți altă amplasare în setările bibliografiei.
+3354	Format de citare: {0}. {1} Îl decide stilul proiectului, {2}; pentru a-l schimba, alegeți alt stil la „Stil de citare”.
+3355	Citările se pun în note de subsol.
+3356	Citările rămân în text.
+3357	{0} nu definește o bibliografie, așa că „Inserare bibliografie” este refuzată cât timp acesta este stilul proiectului.
+3358	Amplasare: {0}
+3359	Folosire setări
+3360	Setările bibliografiei sunt salvate în proiect. Cartea rămâne neschimbată până când sunt folosite de „Inserare bibliografie” sau de reîmprospătare.
+3361	Căutare stiluri
+3362	Stiluri de citare
+3363	Niciun stil nu corespunde căutării.
+3364	Import fișier CSL…
+3365	Fișierul de stil nu poate fi folosit: {0}
+3366	{0} (importat)
+3367	{0} · stilul proiectului
+3368	Limba citărilor
+3369	Implicită în stil
+3370	Engleză (Statele Unite)
+3371	Sârbă (latină)
+3372	Sârbă (chirilică)
+3373	{0} · {1} · actualizat {2}
+3374	Stil inclus în program
+3375	Importat dintr-un fișier local și păstrat în proiect
+3376	autor-dată
+3377	autor
+3378	numeric
+3379	etichetă
+3380	note
+3381	format de citare neindicat
+3382	Stilul inclus s-a schimbat de când a fost ales în proiect (versiunea salvată: {0}). Dacă îl folosiți din nou, se salvează versiunea curentă.
+3383	Previzualizarea redă toate părțile stilului pe care le folosește.
+3384	Elemente pe care previzualizarea nu le redă: {0}
+3385	Alegeți un stil pentru a previzualiza citările și bibliografia.
+3386	Citări în carte (primele {0} din {1})
+3387	Cartea nu are încă citări legate; bibliografia afișează primele înregistrări din bibliotecă.
+3388	Proiectul nu are referințe de previzualizat.
+3389	Acest stil nu definește o bibliografie.
+3390	Previzualizarea nu a putut fi redată: {0}
+3391	Folosire stil
+3392	Stilul de citare al proiectului este acum {0}. Textul citărilor din carte este neschimbat.
+3393	Redă din nou în {0} ({1}) citările și bibliografia generate de BookProof, în ordinea de citire curentă a cărții, astfel încât numerele, pozițiile și sufixele anilor să urmeze cartea. Textul citărilor legate și citările generate pe care le-ați editat rămân așa cum sunt scrise. Nimic nu se schimbă până când aplicați reîmprospătarea, care este o singură editare ce se poate anula.
+3394	Modificări: {0}; documente: {1}.
+3395	Citările și bibliografia generate corespund deja stilului proiectului și ordinii de citire a cărții.
+3396	Citarea {0} · {1}#{2}
+3397	Intrarea bibliografică {0} · {1}#{2}
+3398	Limba bibliografiei · {0}#{1}
+3399	Titlul bibliografiei · {0}#{1}
+3400	Numărul notei pentru citarea {0} · {1}#{2}
+3401	Citarea {0} trece într-o notă de subsol · {1}#{2}
+3402	Citarea {0} trece din nota ei de subsol în text · {1}#{2}
+3403	Înainte: {0}
+3404	După: {0}
+3405	(niciuna)
+3406	Păstrate așa cum sunt scrise
+3407	Toate citările generate și bibliografia pot fi reîmprospătate.
+3408	Textul legat de la {0}#{1} rămâne „{2}”; stilul redă „{3}”.
+3409	Citarea generată de la {0}#{1} a fost editată ca „{2}” și rămâne; stilul redă „{3}”.
+3410	Citarea generată de la {0}#{1} se află în textul unei citări legate și rămâne „{2}”; stilul redă „{3}”.
+3411	Stilul nu redă niciun text pentru {0}#{1}, care rămâne așa cum este scris.
+3412	Bibliografia generată de la {0}#{1} conține și altceva decât intrările generate și rămâne așa cum este scrisă.
+3413	Bibliografia generată de la {0}#{1} nu începe cu un titlu din text simplu, așa că titlul ei „{2}” rămâne așa cum este scris, în locul celui salvat, „{3}”.
+3414	Nota de subsol a citării generate de la {0}#{1} conține mai mult decât citarea „{2}” și rămâne așa cum este scrisă; stilul redă „{3}” în text.
+3415	Aplicare reîmprospătare
+3416	Citări și intrări bibliografice reîmprospătate: {0}; documente: {1}.
+3417	Reîmprospătarea modifică revizia. Selectați un document din revizie; originalul și PDF-ul sunt doar în citire.
+3418	Importul bibliotecii bibliografice este disponibil în aplicația desktop.
+3419	Bibliotecă locală
+3420	Biblioteca proiectului
+3421	Alegeți o destinație
+3422	Destinația importului
+3423	Înregistrări: {0} · De importat: {1} · Duplicate: {2} · Conflicte: {3} · Nevalide: {4}. Se importă numai înregistrările noi.
+3424	Înregistrări bibliografice importate: {0}.
+3425	Biblioteca locală s-a schimbat cât timp importul era deschis. Porniți din nou importul pentru a vedea înregistrările curente.
+3426	Biblioteca bibliografică locală nu a putut fi citită.
+3427	Importați mai întâi în proiect o bibliotecă bibliografică.
+3428	S-a legat „{0}” fără a-i modifica textul. Înregistrări: {1}.
+3429	Găsire înregistrare
+3430	Înregistrări bibliografice
+3431	Fără localizator
+3432	Localizator
+3433	Valoarea localizatorului
+3434	Pagină
+3435	Capitol
+3436	Secțiune
+3437	Paragraf
+3438	Volum
+3439	Legare
+3440	Textul citării „{0}” din {1}. Textul nu este rescris.
+3441	ediția {0}
+3442	Nicio citare nu este legată în acest proiect.
+3443	Dezlegare
+3444	Citările din selecție
+3445	Citările din acest document
+3446	Toate citările din carte
+3447	Dezlegare
+3448	Se elimină numai legăturile cu înregistrările din bibliotecă. Textul citărilor, bibliografia, notele, ID-urile și înregistrările rămân așa cum sunt.
+3449	Legături de citare care vor fi eliminate: {0}.
+3450	Legături de citare eliminate: {0}; textul este neschimbat.
+3451	Înregistrările citate, în ordine
+3452	Prefix
+3453	Sufix
+3454	Omitere autor
+3455	Mutare în sus
+3456	Mutare în jos
+3457	Eliminare
+3458	Adăugare
+3459	Selecția nu conține o singură citare legată. Selectați citarea sau legați textul cu „Legare text existent”.
+3460	S-a actualizat „{0}”; textul este neschimbat. Înregistrări citate: {1}.
+3461	La cursorul din {0}. Citarea este redată în limba „{1}” a textului.
+3462	Text selectat: „{0}”
+3463	Text selectat
+3464	Păstrare și adăugare citare la cursor
+3465	Înlocuire cu citarea
+3466	Adăugați o înregistrare pentru a vedea citarea.
+3467	Inserare
+3468	Cursorul, ciorna sau biblioteca s-a schimbat în timp ce se compunea citarea. Nu s-a inserat nimic; adăugați-o din nou.
+3469	Selecția, ciorna sau biblioteca s-a schimbat. Selectați din nou citarea pentru a o lega.
+3470	S-a inserat citarea „{0}” în {1}.
+3471	Înregistrările din biblioteca proprie a acestui proiect. Nu se citește nimic dintr-o bibliotecă online. Un dublu clic duce la locul care citează înregistrarea.
+3472	Înregistrări: {0} · citate: {1} · necitate: {2} · citări: {3} · locuri negăsite: {4}
+3473	Surse
+3474	Locuri care citează sursa
+3475	{0}. {1} — „{2}”
+3476	{0} · {1} {2}
+3477	{0} — „{1}” — {2}
+3478	textul citat nu mai este în carte
+3479	textul citat nu mai poate fi deosebit de același text din apropiere
+3480	textul citat a fost modificat
+3481	Salt la citare
+3482	S-a deschis citarea din {0}.
+3483	Citarea nu a putut fi localizată în textul curent. Verificați sursa și eventualele editări în așteptare.
+3484	Această sursă nu este citată în revizie.
+3485	Căutare în surse
+3486	Din {0}, biblioteca {1}
+3487	Citări: {0}
+3488	Necitată
+3489	Se citesc sursele proiectului…
+3490	Nicio sursă nu corespunde căutării.
+3491	Citare a acestei surse…
+3492	Editare citare…
+3493	Elimină legătura dintre citare și sursa ei. Textul cărții rămâne același.
+3494	Bibliografie
+3495	Bibliografia generată se află în {0}.
+3496	Cartea nu are bibliografie generată.
+3497	Salt la bibliografie
+3498	S-a deschis bibliografia din {0}.
+3499	Preluați marcatorii de referință din stratul de text al scanării, comparați-l pe fiecare cu pagina lui scanată, apoi verificați-l sau corectați-l. Etichetele observate și cele deduse rămân neconfirmate până când le verificați; scanarea este doar citită.
+3500	Schemă de referințe
+3501	Definiți mai întâi o schemă pentru scanare: un nume și prefixul tipărit înaintea numerelor (A, B) sau niciun prefix pentru numerele de pagină tipărite ale ediției.
+3502	Numele schemei
+3503	Prefixul marcatorului
+3504	Definire schemă
+3505	Import din scanare
+3506	Verificare
+3507	Corectare etichetă
+3508	Adăugare pe această pagină scanată
+3509	Etichetă
+3510	Afișare în scanare și în text
+3511	Coordonate
+3512	Coordonata selectată
+3513	Coordonate: {0}; observate: {1}, deduse: {2}, verificate: {3}, fără proveniență: {4} · incerte: {5} · neamplasate: {6}
+3514	observată
+3515	dedusă
+3516	verificată
+3517	fără proveniență
+3518	Pagina PDF {0}
+3519	tipărită {0}
+3520	nicio pagină tipărită citită
+3521	nicio pagină scanată
+3522	din altă scanare
+3523	citită ca „{0}”
+3524	citită și ca {0}
+3525	etichetă repetată
+3526	{0}: „{1}”
+3527	neamplasată în text
+3528	loc pierdut în text
+3529	Import din {0}: adăugate: {1}, preluate deja: {2}, în acord cu locurile existente: {3}, în conflict cu ele: {4}, neamplasate: {5}.
+3530	Etichetele acestei scheme nu pot fi deosebite de numerele obișnuite din scanare; adăugați-le pe pagina lor scanată.
+3531	Scanarea nu are strat de text din care să se citească marcatorii; adăugați etichetele pe pagina lor scanată.
+3532	{0} este verificată cu scanarea.
+3533	{0} este corectată și verificată.
+3534	{0} este adăugată pe pagina PDF {1}.
+3535	Schema {0} este definită.
+3536	„{0}” nu este o etichetă a acestei scheme.
+3537	{0} este afișată pe pagina PDF {1}.
+3538	Cartea, scanarea sau sistemele de referință s-au schimbat; nu s-a afișat nimic.
+3539	Găsiți o referință canonică, precum A51, B75, 514a sau A51–53, în schemele de referințe ale acestui proiect. Localizatorii provin numai din text: rearanjarea textului, fonturile, zoomul, vizualizarea de citire și profilul de imprimare nu îi schimbă, iar ei nu sunt nici marcatorii de pagini-sursă ai cărții, nici numere generate ale paginilor imprimate. Copiați citatul selectat împreună cu localizatorul lui sau exportați o copie EPUB care arată referințele unei scheme.
+3540	Schemă
+3541	Toate schemele
+3542	Localizator
+3543	Găsire
+3544	Rezultate
+3545	Afișare în text
+3546	Citat
+3547	Copiere citat
+3548	Afișare referințe de la cursor în bara de stare
+3549	Alegerea pentru bara de stare nu a fost păstrată: acest proiect conține setări de afișare a referințelor dintr-o versiune BookProof mai nouă.
+3550	Afișare etichete de referință lângă text în Cod și Proiectare
+3551	Alegerea de a afișa etichetele lângă text nu a fost păstrată: acest proiect conține setări de afișare a referințelor dintr-o versiune BookProof mai nouă.
+3552	Scriere schemă și ca listă de pagini EPUB (doar paginația unei singure ediții-sursă)
+3553	Export EPUB cu referințe…
+3554	Nicio schemă de referințe aleasă nu recunoaște „{0}” ca etichetă sau interval.
+3555	Găsite: {0}, ambigue: {1}, incomplete: {2}, neamplasate: {3}, lipsă: {4}.
+3556	{0} · {1} · găsit la „{2}” în {3}
+3557	{0} · {1} · ambiguu: {2} la „{3}” în {4}
+3558	{0} · {1} · interval incomplet: {2} la „{3}” în {4}
+3559	{0} · {1} · cunoscut, dar neamplasat în text ({2})
+3560	{0} · {1} · nicio coordonată nu are această etichetă
+3561	La selecție: {0}
+3562	Nicio coordonată de referință nu cuprinde selecția.
+3563	Definiți mai întâi o schemă de referințe în „Coordonate în sursă”.
+3564	Cartea sau sistemele ei de referință s-au schimbat cât timp localizatorii de referință erau deschiși. Deschideți-i din nou.
+3565	Se afișează {0} în {1}.
+3566	„{0}” ({1})
+3567	Pentru a cita un text cu localizatorul lui, selectați-l în revizie înainte de a deschide localizatorii de referință.
+3568	{0} este repetat sau incert în schema lui; verificați-l înainte de a cita.
+3569	Nicio coordonată din {0} nu cuprinde selecția.
+3570	Nicio schemă aleasă nu are o coordonată care să cuprindă selecția, așa că nu există un localizator de copiat.
+3571	S-a copiat {0}
+3572	S-a exportat o copie EPUB cu marcatori de referință din {1}: {0}, dintre care în lista de pagini: {2}. Proiectul și revizia lui sunt neschimbate.
+3573	Marcatori existenți deja în carte, păstrați și nescriși din nou: {0}.
+3574	Coordonate fără loc în text, omise: {0}; etichete repetate sau incerte, fără semantică de pagină: {1}; marcatori aflați la începutul elementului lor: {2}.
+3575	Cartea are deja o listă de pagini sau marcatori de pagină, care au fost păstrați; referințele sunt doar marcatori lizibili.
+3576	{0} este o schemă canonică pentru operă, nu paginația unei singure ediții, așa că nu s-a scris nicio listă de pagini.
+3577	Cartea nu are document de navigare, așa că nu s-a scris nicio listă de pagini.
+3578	Comparați o referință canonică, precum 1094a1 sau A19, în revizie, original și scanare. Etichetele egale ale unei scheme se potrivesc direct; la altă schemă se ajunge numai prin corespondențe pe care le-ați confirmat, niciodată prin text asemănător. Potrivirile lipsă, repetate, incerte, unu-la-mai-multe și contradictorii sunt enumerate, nu ghicite. Afișarea unei potriviri deplasează numai panoul sursei ei.
+3579	Surse de comparat
+3580	Scanare
+3581	Comparare
+3582	Alegeți cel puțin o sursă de comparat.
+3583	Exacte: {0}, ambigue: {1}, incomplete: {2}, neamplasate: {3}, lipsă: {4}, contradictorii: {5}.
+3584	Un localizator corespunde mai multora în: {0}; alegeți locul.
+3585	„{0}” nu este un localizator al schemei alese.
+3586	S-a înregistrat: {0} corespunde cu {1}. „Anulare” elimină corespondența.
+3587	S-a eliminat corespondența {0} = {1}. „Anulare” o restaurează.
+3588	{0} ({1})
+3589	aceeași etichetă
+3590	corespondență confirmată: {0}
+3591	niciun temei indicat
+3592	(cuprinde mai mult sau mai puțin decât localizatorul comparat)
+3593	la „{0}” în {1}
+3594	pe paginile scanate {0}–{1}
+3595	pe pagina scanată {0}
+3596	exact {0}
+3597	în contradicție cu localizatorul comparat, găsit {0}
+3598	ambiguu, niciun loc ales; locuri: {0}
+3599	incomplet: o limită a intervalului nu este amplasată
+3600	cunoscut, dar neamplasat în această sursă

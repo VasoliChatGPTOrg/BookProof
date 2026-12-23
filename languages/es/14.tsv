@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Cambio visible siguiente ({0})
+3903	Ningún cambio seleccionado
+3904	Pendiente
+3905	Cambio visible anterior ({0})
+3906	Copia el texto del Original en la Revisión (Original → Revisión); el Original nunca cambia.
+3907	Restaurar original
+3908	Revisado
+3909	Vincular el desplazamiento de Código y Diseño
+3910	Vincula las vistas de este origen. Al cambiar esta preferencia se conservan ambas posiciones.
+3911	Sincronizar
+3912	{0} · {1}. {2}
+3913	Sincronizar ahora alinea desde el panel activo. Los paneles excluidos siguen siendo independientes.
+3914	Vinculada
+3915	Manual
+3916	Sincronizar ahora
+3917	Alinea los orígenes seleccionados desde el panel activo.
+3918	Opciones de sincronización
+3919	A=A
+3920	Cambios: {0} · procesamiento local
+3921	El cambio seleccionado ya no tiene un ancla única en el Original. Seleccione un cambio actual.
+3922	La navegación en un origen seleccionado se sigue automáticamente.
+3923	Las posiciones son independientes hasta que se use Sincronizar ahora.
+3924	Sincronización {0} · {1}
+3925	Grupo de sincronización: {0} · los paneles excluidos siguen siendo independientes
+3926	Los paneles sincronizados se deslizan hasta el pasaje del panel principal.
+3927	Los paneles sincronizados muestran de inmediato el pasaje del panel principal.
+3928	Revisados: {0} / {1}
+3929	Elija un destino .json para el informe de revisión de la comparación.
+3930	El informe de revisión de la comparación debe usar una ruta distinta de las del Original, la Revisión, el PDF y el proyecto.
+3931	La comparación cambió mientras se elegía el destino; exporte de nuevo el informe de revisión.
+3932	Informe de revisión exportado. Diferencias: {0} (sin resolver: {1}, revisadas: {2}, omitidas: {3}, restauradas: {4}).
+3933	Archivos de código fuente que difieren: {0}.
+3934	Los códigos fuente XHTML y CSS son idénticos.
+3935	Cambio 1 de 24 · Corrección de OCR
+3936	Intercambiar paneles de texto
+3937	Aplicar corrección y seguir
+3938	Comparar notas al pie y al final
+3939	Comparar texto principal
+3940	Comparar texto principal y notas al pie
+3941	Primer cambio visible
+3942	Último cambio visible
+3943	Ningún cambio coincide con los filtros actuales.
+3944	Abra un Original y una Revisión para comparar el contenido.
+3945	Restaurar el texto del Original en el cambio seleccionado
+3946	Seleccione primero un cambio visible.
+3947	Activar o desactivar la agrupación de Cambios por archivo
+3948	Ignorar o no los guiones opcionales en la comparación
+3949	Ignorar o no los espacios en blanco en la comparación
+3950	Incluir o no el texto oculto en la comparación
+3951	Alternar el estado de revisado
+3952	Comparar código fuente XHTML y CSS
+3953	Abra un Original y una Revisión para comparar su código fuente.
+3954	Aceptar la Revisión en el cambio seleccionado
+3955	Aceptar fragmentos visibles del archivo seleccionado…
+3956	Aceptar la cola de Cambios visible…
+3957	Seleccione un cambio visible que tenga archivo de código fuente antes de ver la vista previa de este alcance.
+3958	Aplique la corrección pendiente o restaure su texto de la Revisión antes de aceptar un lote.
+3959	La comparación o el alcance del lote cambió. Abra de nuevo la vista previa del lote.
+3960	Nivel de detalle
+3961	Confirmar cambio
+3962	Editar a mano
+3963	Omitir cambio
+3964	Marcar sin resolver
+3965	Cambios seleccionados
+3966	Revisar cambios seleccionados
+3967	Informe de revisión de la comparación
+3968	Cambio {0} omitido; sigue sin revisar y los libros no cambian.
+3969	El cambio seleccionado no tiene ninguna decisión que borrar.
+3970	El cambio {0} vuelve a estar sin resolver; los libros conservan todas las ediciones.
+3971	Seleccione uno o más cambios en la lista Cambios; Ctrl o Mayús amplía la selección.
+3972	Abra ambos libros y deje que termine la comparación antes de exportar el informe de revisión.
+3973	Tipografía uniforme
+3974	Abra Comparar para usar una tipografía uniforme en ambos paneles de Diseño.
+3975	Elija un archivo .bpworkspace para el espacio de trabajo.
+3976	{0} ({1})
+3977	No se puede leer el archivo del espacio de trabajo.
+3978	El archivo del espacio de trabajo supera el límite de {0} caracteres.
+3979	El archivo del espacio de trabajo debe usar una ruta distinta de las de los orígenes abiertos.
+3980	No se pueden conservar más de {0} espacios de trabajo personalizados.
+3981	No se admiten archivos de espacio de trabajo de la versión {0}.
+3982	El espacio de trabajo nombra {0} más de una vez.
+3983	La entrada «{0}» del espacio de trabajo no es válida.
+3984	El espacio de trabajo no muestra ninguna pestaña de la cinta.
+3985	El espacio de trabajo se abre con la pestaña «{0}», que no muestra.
+3986	La disposición del espacio de trabajo no corresponde a su tipo de trabajo.
+3987	Un espacio de trabajo, una pestaña o un grupo de la cinta necesita un nombre de {0} caracteres como máximo.
+3988	Aplicar borradores
+3989	Limpiar HTML
+3990	Continuo
+3991	Papel oscuro del documento
+3992	Descartar borrador
+3993	Todo el EPUB
+3994	Nota al pie
+3995	HTML
+3996	Imagen
+3997	Enlace
+3998	Presentación
+3999	Corrección
+4000	Ajustar columnas de orígenes…
+4001	Regla
+4002	Tamaño
+4003	Estructura
+4004	Tabla
+4005	Perfil
+4006	Entrada de tabla
+4007	Referencias
+4008	Hipervínculo
+4009	Editar CSS
+4010	Todo el libro
+4011	Alcance del código
+4012	Aplicar selección
+4013	Aplicar todo
+4014	Editar contenido
+4015	Orden de lectura
+4016	Idioma del libro
+4017	Cubierta
+4018	Identificadores
+4019	Paquete
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Exportar informe
+4024	Alcance
+4025	Comprobaciones
+4026	Idioma de la selección
+4027	Añadir palabra
+4028	Ignorar
+4029	Listas de reemplazos…
+4030	Autocorrección
+4031	Corregir errores de OCR
+4032	Normalizar tipografía
+4033	Limpieza
+4034	Opciones…
+4035	Limpieza de texto
+4036	Problema anterior
+4037	Problema siguiente
+4038	Hallazgos
+4039	Problemas
+4040	Gravedad
+4041	Perfiles
+4042	EPUBCheck
+4043	Todos los problemas
+4044	OCR
+4045	Filtro de problemas
+4046	Paginado
+4047	Límites de bloque
+4048	Formato directo
+4049	Diferencias de OCR
+4050	Panel de búsqueda
+4051	Buscar
+4052	Más paneles
+4053	Edición
+4054	Edición de código
+4055	Corrección de pruebas
+4056	Comparación completa
+4057	Disposición predefinida
+4058	Insertar fila
+4059	Eliminar fila
+4060	Insertar columna
+4061	Eliminar columna
+4062	Filas y columnas
+4063	Propiedades de celda
+4064	Celdas
+4065	Fila de encabezado
+4066	Propiedades de tabla
+4067	Reemplazar imagen
+4068	Texto alternativo
+4069	Disposición
+4070	Ir a la referencia
+4071	Renumerar
+4072	Editar referencia
+4073	Editar enlace
+4074	Abrir destino
+4075	Aplicar borrador
+4076	Buscar en el código
+4077	Citas
+4078	Actualizar
+4079	Leyendas e índice
+4080	Marcar entrada de índice
+4081	Zotero
+4082	Conectar
+4083	Actualizar registros
+4084	API web
+4085	Actualizar API web de Zotero
+4086	Desconectar API web de Zotero
+4087	Iniciar comparación
+4088	Disposiciones del espacio
+4089	{0} · actual
+4090	Comparación a tres bandas
+4091	Espacios de trabajo
+4092	{0} · actual
+4093	Espacio de trabajo: {0}. Disposición: {1}.
+4094	Añadir cita
+4095	Bibliografía
+4096	Configuración de la bibliografía
+4097	Estilo de cita
+4098	Editar cita
+4099	Vincular existente
+4100	Desvincular citas
+4101	Biblioteca de Zotero
+4102	Añadir al índice
+4103	Añadir columna después
+4104	Añadir columna antes
+4105	Añadir fila encima
+4106	Añadir fila debajo
+4107	El ancla se convierte en destino de enlaces en {0}. Su ID debe ser único en este documento; el texto contiguo y los demás ID no cambian.
+4108	ID del ancla
+4109	Aplicar nota al pie
+4110	Aplicar imagen
+4111	Aplicar marca de página
+4112	Elija una imagen de este libro
+4113	Primera fila: {0}
+4114	Usar la primera fila como encabezados de columna
+4115	Filas: {0} × columnas: {1}
+4116	El texto seleccionado enlaza con el destino elegido mediante una referencia interna relativa; el texto en sí no cambia.
+4117	Destino
+4118	{0} — {1}
+4119	Eliminar columna de la tabla
+4120	Eliminar fila de la tabla
+4121	Editar leyenda de la figura
+4122	Editar leyenda de la tabla
+4123	Rótulo del enlace de retorno
+4124	Texto de la nota al pie
+4125	Cree o edite a la vez la referencia de la nota, su texto y los enlaces de retorno recíprocos. Los borradores pendientes válidos se aplican primero como un paso de Deshacer aparte. El formato en línea y los ID existentes se conservan.
+4126	Los números siguen el orden de lectura; una nota con varias referencias conserva un solo número, que muestran sus enlaces de retorno. Desmarque una fila para conservar su rótulo. Los símbolos sin cifras nunca se cambian.
+4127	{0}: {1} → {2} (enlaces de retorno: {3})
+4128	Referencias numeradas en orden de lectura: {0}; rótulos que cambian: {1}.
+4129	Rótulo de la referencia
+4130	Referencia: {0} · Nota: {1} · Referencias entrantes: {2}
+4131	Texto alternativo (vacío si la imagen es decorativa)
+4132	Descripción (title)
+4133	Elija una imagen existente o importe un archivo PNG, JPEG, GIF o WebP. Defina el texto alternativo y, si lo desea, las dimensiones y una descripción title. Las imágenes ya registradas usan el borrador y el historial de Deshacer compartidos.
+4134	Alto en píxeles (vacío para automático)
+4135	Importar o registrar una imagen actualiza el manifiesto del EPUB y aplica los borradores pendientes válidos como un punto de Deshacer aparte. Los borradores no válidos impiden la importación y quedan intactos.
+4136	Ancho en píxeles (vacío para automático)
+4137	Importar archivo de imagen
+4138	El índice de {0} ya incluye este término; localizadores: {1}. Esta aparición será la siguiente.
+4139	Se añade una nueva entrada para este término al índice de {0}.
+4140	Término del índice
+4141	Insertar
+4142	Insertar tabla
+4143	Insertar referencia
+4144	Insertar o editar nota al pie
+4145	Insertar o editar imagen
+4146	Insertar o editar marca de página
+4147	Insertar o editar tabla
+4148	El libro no tiene encabezados, figuras, tablas ni anclas con un ID único.
+4149	Inserte una marca semántica vacía sin añadir espacios ni texto visible. Edite su rótulo impreso y su ID de XML único. Los enlaces XML locales a un ID renombrado se actualizan a la vez; los borradores válidos forman un paso de Deshacer aparte.
+4150	ID de la marca (nombre XML)
+4151	Rótulo de la página impresa
+4152	El perfil de validación activo no permite los elementos o atributos que necesita esta nota al pie.
+4153	El perfil de validación activo no permite elementos de imagen con atributos de origen y texto alternativo.
+4154	El perfil activo no permite los elementos o atributos que necesita esta marca de página.
+4155	Renumerar
+4156	Ancla
+4157	Referencia cruzada
+4158	Alineación de imagen
+4159	Entrada de índice
+4160	Combinar celdas
+4161	Renumerar notas al pie
+4162	Dividir celda
+4163	Tabla del portapapeles
+4164	Leyenda
+4165	Columnas
+4166	Las filas, columnas, encabezados y leyendas usan el historial de Deshacer compartido del borrador. El contenido de las celdas combinadas, los grupos de filas y las asociaciones de encabezados se conservan donde quedan celdas. Al eliminar una fila o columna se quitan sus celdas no compartidas. Las estructuras no admitidas siguen disponibles en Código.
+4167	Usar la primera fila como encabezados de columna
+4168	Coloque el cursor en un párrafo o encabezado. A continuación se inserta una nueva tabla XHTML semántica.
+4169	Operación de tabla
+4170	Filas
+4171	Tabla con filas: {0} y columnas: {1}; la celda seleccionada empieza en la fila {2}, columna {3}.
+4172	Activar o desactivar la columna de encabezado
+4173	Activar o desactivar la fila de encabezado
+4174	Destinos con ID en los borradores actuales
+4175	Insertar o editar enlace
+4176	Elija un ID existente o escriba una referencia local del libro o una URL http, https, mailto o tel. Los destinos internos se validan con los borradores actuales. Los cambios usan el borrador y el historial de Deshacer compartidos.
+4177	Referencia del enlace
+4178	#id-existente, chapter.xhtml#id-existente o https://example.com
+4179	El perfil de validación activo no permite enlaces nuevos ni modificados. Puede quitar un enlace existente y conservar su texto y los atributos del autor.
+4180	Quitar enlace
+4181	Nota al final insertada; su texto está en {0}.
+4182	El contexto de la nota al pie cambió mientras el editor estaba abierto. Sus cambios más recientes se conservaron.
+4183	Referencia, texto y enlaces de retorno de la nota al pie actualizados.
+4184	«{0}» se añadió al índice de {1}.
+4185	Índice generado de nuevo en {1}; entradas: {0}.
+4186	Entradas que tendrá el índice de {1}: {0}. Apariciones marcadas que se añaden: {2}; localizadores sin aparición que se quitan: {3}.
+4187	{0}  ({1})
+4188	Ir al lugar
+4189	Esta entrada no apunta a ningún lugar marcado. Se conserva tal como está escrita.
+4190	Índice alfabético
+4191	No se encuentra este lugar en el borrador actual de {0}. Corrija o aplique el borrador.
+4192	Lugares marcados
+4193	Leyendo el índice…
+4194	El índice de {1} está al día; entradas: {0}.
+4195	Entradas del índice
+4196	El libro no tiene ningún término de índice marcado. Marque primero términos con Marcar entrada de índice.
+4197	¿Quitar la referencia {0}? Es la última referencia a su nota, así que también se elimina el texto de la nota en {1}: «{2}». Deshacer restaura ambos.
+4198	¿Quitar la referencia {0} y su enlace de retorno? El texto de la nota se conserva para sus otras referencias: {1}.
+4199	Insertar índice
+4200	El perfil de validación activo no permite el elemento de imagen o los atributos solicitados.

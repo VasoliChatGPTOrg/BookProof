@@ -1,0 +1,300 @@
+2101	A expressão XPath “{0}” calcula um número, um texto ou um valor lógico em vez de selecionar elementos.
+2102	“{0}” não é uma expressão XPath 1.0 válida.
+2103	Número máximo de caracteres em uma expressão XPath: {0}.
+2104	A expressão XPath “{0}” chama “{1}”, que não é uma função XPath 1.0.
+2105	A expressão XPath “{0}” excede o limite de elementos correspondentes ({1} em um documento ou {2} no livro). Restrinja-a antes de usá-la na saída.
+2106	A expressão XPath “{0}” excede o limite de expressões regulares diferentes: {1}. Restrinja-a antes de usá-la na saída.
+2107	A expressão XPath “{0}” passa “{1}” com os sinalizadores “{2}” para re:test, o que não é uma expressão regular com os sinalizadores g e i.
+2108	A expressão XPath “{0}” foi interrompida: a expressão regular “{1}” passou de {2} ms em um texto.
+2109	A expressão XPath “{0}” usa o prefixo “{1}”, que não está definido. Prefixos definidos: {2}.
+2110	A expressão XPath “{0}” seleciona texto, atributos ou outros nós que não são elementos.
+2111	A expressão XPath “{0}” usa a variável “{1}”; a detecção de estrutura não tem variáveis.
+2112	Escolha um arquivo .zip para o diagnóstico da impressão.
+2113	Escolha um arquivo .pdf para a impressão.
+2114	Escolha um arquivo .bpprint para o perfil de impressão.
+2115	Escolha um arquivo .txt para o relatório de impressão.
+2116	A imagem de capa substituta “{0}” não existe. A impressão usa a capa do próprio livro.
+2117	A imagem de capa substituta “{0}” não é indicada por um caminho absoluto. A impressão usa a capa do próprio livro.
+2118	A imagem de capa substituta “{0}” não é uma imagem PNG, JPEG, GIF ou WebP. A impressão usa a capa do próprio livro.
+2119	A imagem de capa substituta “{0}” é maior que {1} MB. A impressão usa a capa do próprio livro.
+2120	Não é possível ler a imagem de capa substituta “{0}”. A impressão usa a capa do próprio livro.
+2121	Diagnóstico de impressão do BookProof com o texto do livro.\nQuem salvou estes arquivos optou por incluir o texto do livro: as ocorrências, o relatório e as etapas mantidas contêm o que o livro diz. Compartilhe-os somente onde o livro pode ser compartilhado.\n
+2122	Diagnóstico de impressão do BookProof sem o texto do livro.\nEstes arquivos contêm as configurações de impressão, as verificações do PDF gravado, suas fontes, caixas de página e imagens, e os tipos de ocorrência. Configurações de texto livre, explicações das ocorrências, caminhos de documentos e os valores de texto e de atributos das etapas mantidas são omitidos ou substituídos pelo seu comprimento entre colchetes.\n
+2123	A família de fontes “{0}” não está instalada e o livro não a fornece. A impressão usa uma fonte alternativa.
+2124	A licença da fonte “{0}” não permite a incorporação (OS/2 fsType {1}).
+2125	A licença da fonte “{0}” permite incorporar somente a fonte inteira (OS/2 fsType {1}), e o PDF incorpora fontes apenas como subconjuntos.
+2126	A licença da fonte “{0}” permite incorporar somente bitmaps (OS/2 fsType {1}), e o PDF incorpora contornos.
+2127	O arquivo não é um documento de pacote OPF.
+2128	O arquivo OPF não contém metadados que a impressão use.
+2129	CSS só para impressão, linha {0}: @import não é usado, porque o CSS só para impressão não carrega outra folha de estilo.
+2130	O CSS só para impressão tem um bloco, uma cadeia de caracteres, um comentário ou um parêntese que não se fecha; nada dele é usado.
+2131	CSS só para impressão, linha {0}: “{1}” não é usado, porque o CSS só para impressão não indica recursos.
+2132	CSS só para impressão, linha {0}: {1} não é usado. O CSS só para impressão aceita regras de estilo, @media, @supports e @page.
+2133	CSS só para impressão, linha {0}: “{1}” não é usado, porque poderia executar um script ou esconde o valor atrás de um escape.
+2134	O CSS só para impressão excede o limite de caracteres ({0}); nada dele é usado.
+2135	Mapa de páginas, linha {0}: “{1}” não é um alinhamento; escreva center, outside ou inside.
+2136	Mapa de páginas, linha {0}: “{1}” não é o rótulo de uma primeira página: escreva none, um número até {2} ou um numeral romano até {3}, opcionalmente após um prefixo; um prefixo antes de um numeral romano não termina em letra.
+2137	Mapa de páginas, linha {0}: “{1}” não é um intervalo de páginas: as páginas físicas são contadas de 1 a {2}, e um intervalo não pode terminar antes de começar.
+2138	Mapa de páginas, linha {0}: as páginas {1} já são numeradas por uma linha anterior; este intervalo não é aplicado.
+2139	Mapa de páginas, linha {0}: “{1}” não é um intervalo de páginas, uma variante de cabeçalho ou rodapé nem um alinhamento; não é aplicado.
+2140	Mapa de páginas, linha {0}: “{1}” repete o que uma linha anterior já declara; não é aplicado.
+2141	O mapa de páginas excede o limite de instruções: {0}. As instruções seguintes não são aplicadas.
+2142	O perfil indica PDF/UA-1, mas o arquivo não declara essa conformidade.
+2143	{0} × {1} mm
+2144	O arquivo declara {0}, mas contradiz a declaração: {1}
+2145	O perfil indica {0}, mas o arquivo declara {1}.
+2146	O arquivo declara {0}. A declaração é do mecanismo de impressão e foi verificada aqui somente quanto aos requisitos listados acima; nenhum validador independente, como o veraPDF, verificou este arquivo.
+2147	Figuras sem texto alternativo no arquivo com tags: {0}. As imagens do livro precisam de um texto alternativo que as descreva.
+2148	A fonte {0} não está incorporada ao arquivo; um visualizador ou uma impressora a substitui por uma fonte própria.
+2149	Fontes no arquivo: {0}, incorporadas: {1}, como subconjuntos: {2}: {3}.
+2150	Títulos que pulam um nível no arquivo com tags: {0}.
+2151	Uma imagem na página {0} é impressa a {1} ppi ({2} × {3} px em {4} × {5} mm), abaixo dos {6} ppi que o perfil indica: a imagem do livro tem poucos pixels.
+2152	Imagens posicionadas no arquivo: {0}; a menor resolução é de {1} ppi; imagens desenhadas em tamanho menor que o de seus pixels são reamostradas para {2}.
+2153	nada: são mantidas como estão no livro
+2154	não pede aos visualizadores que mostrem o título.
+2155	nem todas as fontes estão incorporadas.
+2156	não indica nenhum idioma.
+2157	não indica que o conteúdo está marcado.
+2158	não indica uma intenção de saída.
+2159	não tem árvore de estrutura.
+2160	não tem metadados XMP.
+2161	O perfil indica uma sangria de {0} mm, mas o arquivo não tem caixa de sangria: as páginas terminam no corte.
+2162	nenhuma
+2163	nenhuma conformidade
+2164	O perfil pede um PDF com tags, mas o arquivo não tem árvore de estrutura.
+2165	Páginas no arquivo: {0}; caixa de mídia {1}, caixa de corte {2}, caixa de sangria {3}.
+2166	A página {0} do arquivo tem {1}; o perfil indica {2} × {3} mm.
+2167	Tabelas sem célula de cabeçalho no arquivo com tags: {0}.
+2168	O arquivo tem tags. Elementos de estrutura: {0} ({1}).
+2169	A capa incorporada precisa de um nome de arquivo válido e de uma imagem compatível de no máximo 1 MiB.
+2170	A data de publicação “{0}” não é uma data como 2026-05-01. O PDF não indica data de publicação.
+2171	As páginas selecionadas não foram indicadas. Indique-as no intervalo de páginas personalizado, como 5-9, 12 ou 20-, ou escolha todas as páginas.
+2172	“{0}” no intervalo de páginas personalizado não indica nenhuma página. Indique números e intervalos de páginas, como 5-9, 12 ou 20-.
+2173	O intervalo de páginas personalizado “{0}” não indica nenhuma página desta impressão. A última página é {1}.
+2174	O intervalo de páginas personalizado “{0}” passa da última página, {1}. A saída termina nessa página.
+2175	A classificação “{0}” não é um número de estrelas de 0 a {1}. O PDF não indica classificação.
+2176	O perfil omite a capa; por isso, a imagem de capa substituta não é impressa.
+2177	O livro tem sua própria página de capa e o perfil dá preferência a ela; por isso, a imagem de capa substituta não é impressa. Desative “Preferir a imagem de capa do livro” para imprimir a substituta.
+2178	O perfil gera uma folha de rosto no lugar da capa; por isso, a imagem de capa substituta não é impressa.
+2179	Configuração de impressão desconhecida: {0}
+2180	A configuração de impressão “{0}” não aceita o valor {1}.
+2181	“{0}”, na lista de propriedades CSS a remover, não é um nome de propriedade e é ignorado.
+2182	Descrição
+2183	ISBN
+2184	Idioma
+2185	Data de publicação
+2186	Editora
+2187	Série
+2188	Um tamanho de papel personalizado precisa de lados de {0} mm a {1} mm.
+2189	O diagnóstico de impressão deve ser salvo em um arquivo diferente dos livros e origens abertos.
+2190	A impressão não tem páginas a gravar.
+2191	Não é possível reler o PDF gravado para verificar seu conteúdo.
+2192	O PDF deve ser salvo em um arquivo diferente dos livros e origens abertos.
+2193	O arquivo não é um perfil de impressão do BookProof.
+2194	O arquivo do perfil de impressão excede o limite de caracteres: {0}.
+2195	O perfil de impressão deve ser salvo em um arquivo diferente dos livros e origens abertos.
+2196	Um perfil de impressão precisa de um nome. Número máximo de caracteres: {0}.
+2197	As regras de transformação do perfil de impressão não são válidas.
+2198	O relatório de impressão deve ser salvo em um arquivo diferente dos livros e origens abertos.
+2199	Número máximo de perfis de impressão que podem ser mantidos: {0}.
+2200	Não há suporte a arquivos de perfil de impressão da versão {0}.
+2201	Cada margem personalizada deve estar entre 0 e {0} micrômetros.
+2202	Este computador não tem serviço de impressão.
+2203	A impressora não aceitou a impressão: {0}
+2204	Ela não responde.
+2205	O navegador não mostrou a impressão. Permita que esta página abra guias ou use Exportar PDF e imprima o arquivo.
+2206	{0} · {1} × {2} px a {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, sem tela fixa
+2208	{0} ({1})
+2209	Mover
+2210	Também chamado de {0}.
+2211	Os lados de um tamanho próprio podem ter de {0:0.###} a {1:0.###} {2}.
+2212	Nenhum tamanho de papel corresponde a “{0}”. As dimensões podem ser digitadas abaixo.
+2213	Pesquisar A5, JIS, ANSI, envelope, dimensões…
+2214	{0} · catálogo
+2215	Personalizado {0}
+2216	Arquitetura (ARCH)
+2217	Formatos de livro
+2218	Canadá (CAN/CGSB)
+2219	Cartões
+2220	China (GB/T 148)
+2221	Envelopes (série C, DL)
+2222	Série ISO A
+2223	Série ISO B
+2224	Papel ISO não refilado (RA, SRA)
+2225	Japão (série JIS B)
+2226	América do Norte
+2227	Cópias fotográficas
+2228	Suécia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	convenção do setor
+2232	envelope
+2233	histórico
+2234	não refilado
+2235	Dimensões personalizadas…
+2236	Mais tamanhos de papel…
+2237	Usar tamanho
+2238	×
+2239	Altura personalizada
+2240	Largura personalizada
+2241	Papel favorito
+2242	Formato do papel
+2243	Localizar papel por nome, norma ou tamanho
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Uma convenção do setor, não uma norma: as gráficas podem cortar com dimensões um pouco diferentes.
+2247	Suas próprias dimensões.
+2248	{0}, uma norma cancelada. {1} ainda especifica o tamanho.
+2249	{0}, uma norma vigente.
+2250	{0}, uma norma cancelada.
+2251	Um envelope, não uma página de livro.
+2252	Papel não refilado, cortado em um tamanho menor após a impressão.
+2253	Adicionado para a impressão
+2254	Saída preparada
+2255	Origem
+2256	Comparar no espaço de trabalho
+2257	blocos alterados: {0}
+2258	Selecionar uma alteração mostra a página dela. Enter ou um clique duplo abre a origem no EPUB.
+2259	Alteração
+2260	Omitido da impressão
+2261	Nenhum bloco do livro foi alterado para a impressão. A tipografia e as configurações de página aparecem nas páginas.
+2262	Somente na impressão; o EPUB permanece como está
+2263	p. {0}
+2264	As alterações são listadas quando toda a impressão estiver preparada.
+2265	{0}. Origem: {1} Saída preparada: {2}
+2266	[espaços não separáveis: {0}]
+2267	Estrutura
+2268	Estilo
+2269	Blocos do livro alterados para a impressão: {0}. O EPUB permanece como está.
+2270	Texto
+2271	Alterações da preparação
+2272	2 por folha
+2273	Tamanho real
+2274	Todas as páginas
+2275	ASCII (com perdas)
+2276	No local de origem
+2277	Início
+2278	Na borda de encadernação
+2279	Título do livro
+2280	Livreto
+2281	Ambos
+2282	Pé da página
+2283	Centralizar
+2284	Título do capítulo
+2285	cícero
+2286	cm
+2287	Contínua
+2288	Página atual
+2289	Personalizado
+2290	Declarado / automático
+2291	Detalhado
+2292	px do dispositivo
+2293	didot
+2294	Fim
+2295	Fim do livro
+2296	Fim do capítulo
+2297	Ajustar à folha
+2298	Forçar regras XPath
+2299	Gerar a partir dos títulos
+2300	Folha de rosto gerada
+2301	pol
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Justificar
+2305	Paisagem
+2306	Esquerda
+2307	Borda longa
+2308	Manual
+2309	mm
+2310	Grade N por folha
+2311	Nenhum
+2312	Normal
+2313	Desativado
+2314	Omitir
+2315	Quebra de página
+2316	Número da página
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Reiniciar a cada capítulo
+2323	Pontuação simples
+2324	Retrato
+2325	Preservar
+2326	pt
+2327	Página ímpar
+2328	Direita
+2329	Fio
+2330	Seleção
+2331	Sequencial
+2332	Sérvio cirílico → latino
+2333	Borda curta
+2334	Caderno de 16
+2335	Caderno de 32
+2336	Caderno personalizado
+2337	Pontuação tipográfica
+2338	Como no livro
+2339	Origem / existente
+2340	No topo
+2341	Rastreamento
+2342	Usar existente
+2343	UTF-16
+2344	UTF-8
+2345	Página par
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Tamanho real
+2350	Adicionar regra de transformação
+2351	Configurações avançadas do PDF
+2352	Alinhamento da impressão: centralizar
+2353	Alinhamento da impressão: justificar
+2354	Alinhamento da impressão: esquerda
+2355	Alinhamento da impressão: direita
+2356	Todas as regras de transformação
+2357	Borda de encadernação
+2358	Sangria e margens da impressora
+2359	Quebrar palavras longas
+2360	Espaço entre colunas
+2361	Colunas
+2362	Antes e depois
+2363	Comparar alterações da preparação
+2364	Sumário impresso
+2365	Relatório de conversão
+2366	Cópias
+2367	Capa da impressão
+2368	Modo da capa
+2369	Marcas de corte
+2370	CSS de impressão
+2371	Remover hifens de fim de linha
+2372	Detectar capítulos
+2373	Detectar títulos
+2374	Diagnóstico da conversão
+2375	Imprimir
+2376	Frente e verso
+2377	Exportar PDF
+2378	Remover margens falsas
+2379	Filtrar estilos
+2380	Primeira imagem e texto alternativo
+2381	Recuo da primeira linha na impressão
+2382	Ajustar página
+2383	Fonte da impressão
+2384	Aumentar fonte da impressão
+2385	Escala, famílias e incorporação de fontes
+2386	Diminuir fonte da impressão
+2387	Tamanho da fonte da impressão
+2388	Rodapé corrente
+2389	Notas de rodapé da impressão
+2390	Medianiz
+2391	Cabeçalho corrente
+2392	Processamento heurístico
+2393	Ativar processamento heurístico
+2394	Hifenização
+2395	Imposição
+2396	Índice impresso
+2397	Codificação de entrada
+2398	Examinar alterações da preparação
+2399	Inspetor de configurações de impressão
+2400	Manter junto

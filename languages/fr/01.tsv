@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Autres lignes modifiées, non affichées : {0}.
+5	Utiliser dans l’étape
+6	Acceptée · {0}. {1} · {2} · {3} · {4} : {5} → {6}
+7	Rejetée · {0}. {1} · {2} · {3} · {4} : {5} → {6}
+8	La modification {0} de la règle « {1} » dans {2} est {3}. Valeur effective de {4} avant : {5} ; après : {6}.
+9	La modification {0} de la règle « {1} » dans {2} est {3}. Valeur effective de {4} avant : {5} ; après : {6}. Une déclaration marquée comme importante dans une feuille de style l’emporte sur la nouvelle déclaration.
+10	{0} ({1})
+11	Opérations de style
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Sélecteur
+14	Modifications proposées : {0}. Éléments sélectionnés : {1}. Documents modifiés : {2}. Modifications neutralisées par une feuille de style : {3}.
+15	Les règles s’exécutent dans l’ordre de la liste. Chacune modifie l’attribut style des éléments que son sélecteur choisit dans les documents de contenu de la Révision ; aucune feuille de style n’est modifiée, rien n’est chargé ni exécuté. Une simulation ne change rien ; Appliquer écrit les modifications acceptées en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
+16	Le profil de validation actif n’autorise pas les styles en ligne : Appliquer sera refusé. Autorisez-les d’abord dans le profil de validation.
+17	attribut style
+18	non déclaré
+19	Acceptée · {0}. {1} · {2} · {3} : {4} → {5}
+20	Ne peut pas être acceptée · {0}. {1} · {2} · {3} : un lien dans {5} pointe vers « {4} »
+21	Rejetée · {0}. {1} · {2} · {3} : {4} → {5}
+22	Opération
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Sélecteur ou XPath
+25	Modifications proposées : {0}. Éléments sélectionnés : {1}. Documents modifiés : {2}. Modifications qui casseraient un lien : {3}.
+26	Les règles s’exécutent dans l’ordre de la liste. Chacune sélectionne des éléments dans le corps des documents de contenu de la Révision, par un sélecteur CSS ou par une expression XPath commençant par une barre oblique (les noms d’éléments prennent le préfixe h:), puis les renomme, les entoure, les désencapsule, les supprime ou modifie un attribut. Les sélecteurs lisent les documents tels qu’ils sont avant l’exécution de toute règle. Les scripts, les gestionnaires d’événements, les contenus incorporés et les références distantes sont refusés, et une modification qui casserait un lien ne peut pas être acceptée. Une simulation ne change rien ; Appliquer écrit les modifications acceptées en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
+27	(supprimé)
+28	Destination
+29	Déplace les éléments choisis par le sélecteur source avant, après ou dans l’unique élément que le sélecteur de destination choisit dans le même document. Un sélecteur CSS ou une expression XPath commençant par / ou ( est accepté. La simulation ne change rien ; les ID suivent leurs éléments, les liens restent donc valides.
+30	{0} : {1} ne peut pas être déplacé : {2}
+31	{0} : {1} → {2} ; ID déplacés : {3}
+32	Lignes de départ et d’insertion du déplacement
+33	aucun
+34	Lancez Aperçu pour voir ce qui serait déplacé.
+35	Le sélecteur des éléments à déplacer ne trouve rien dans le livre.
+36	Position
+37	Après la destination
+38	Avant la destination
+39	Au début de la destination
+40	À la fin de la destination
+41	Déplacements prévus
+42	Éléments à déplacer : {0} ; documents : {1}.
+43	la destination désigne plusieurs éléments
+44	la destination se trouve dans un élément déplacé
+45	la destination n’est pas dans ce document
+46	la destination n’admet pas ces éléments à cet endroit
+47	Un document refuse le déplacement ; rien ne peut être écrit.
+48	Éléments à déplacer
+49	Accepter
+50	Tout accepter
+51	Acceptées : {0} sur {1}.
+52	Appliquer les modifications acceptées
+53	Acceptée · {0}. {1} · {2} : « {3} » → « {4} »
+54	Rejetée · {0}. {1} · {2} : « {3} » → « {4} »
+55	acceptée
+56	rejetée
+57	Modifications proposées
+58	Source avec les modifications acceptées
+59	Source avant
+60	La modification {0} de la règle « {1} » dans {2} est {3}.
+61	La modification {0} de la règle « {1} » dans {2} est {3}. Elle lit du texte écrit par les modifications {4} ; elle n’est donc acceptée qu’avec elles et s’affiche à l’endroit de leur texte d’origine.
+62	Sélectionnez une modification pour comparer sa source avant et après.
+63	Source telle qu’elle est écrite
+64	Simulation
+65	{0} {1}
+66	La simulation a été refusée : {0}
+67	Lancez une simulation pour lister les modifications que feraient les règles. Rien ne change tant que vous ne les appliquez pas.
+68	Exécution des règles sur des copies de la Révision…
+69	Seule la règle « {0} » a été exécutée ; Appliquer n’écrit que ses modifications acceptées.
+70	Simuler la règle sélectionnée
+71	Les règles ont changé après la simulation. Relancez-la pour lister les modifications des règles actuelles.
+72	Modifications proposées : {0}. Correspondances : {1}. Documents modifiés : {2}. Correspondances vides ignorées : {3}.
+73	↵
+74	Rejeter
+75	Tout rejeter
+76	Ajouter une règle
+77	Règle {0}
+78	Documents lus par la règle
+79	Règle activée
+80	Correspondance
+81	Règles
+82	Texte littéral
+83	Respecter la casse
+84	Descendre
+85	Monter
+86	Nom
+87	Il n’y a pas encore de règle. Ajoutez-en une pour commencer.
+88	Rechercher
+89	Expression régulière
+90	Supprimer la règle
+91	Remplacer par
+92	{0}. {1}
+93	{0} · modifications : {1}, correspondances : {2}
+94	{0} (désactivée)
+95	{0} (exécution impossible)
+96	Portée
+97	Tous les documents de contenu
+98	Documents choisis
+99	Mots entiers uniquement
+100	Exporter les règles
+101	Règles exportées vers {1} : {0}.
+102	Les règles s’exécutent dans l’ordre de la liste sur le texte des documents de contenu de la Révision, jamais sur son balisage. Une simulation ne change rien ; Appliquer écrit les modifications acceptées en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
+103	Importer des règles
+104	Règles importées de {1} : {0} ; relancez la simulation.
+105	Les règles n’ont pas été exportées : {0}
+106	Les règles n’ont pas été importées : {0}
+107	⇥
+108	{0}. Indices : {1}
+109	{0} · {1}
+110	confiance élevée
+111	confiance faible
+112	confiance moyenne
+113	− {0}
+114	+ {0}
+115	 ·
+116	;
+117	{0} : {1}
+118	Propose des réparations du texte OCR dans chaque document de contenu de la Révision. Chaque règle reste désactivée tant que vous ne l’activez pas, et elle ne propose une modification que là où des indices la justifient. Les notes, les liens et les repères vides utiles sont conservés. L’aperçu lit des copies de la Révision et de ses brouillons valides. Examinez chaque proposition et ses indices, puis appliquez celles que vous acceptez en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
+119	Graphie ASCII (avec perte)
+120	Écrit en ASCII les lettres à signe diacritique, par exemple đ en dj et ß en ss. Chaque modification perd de l’information et porte un avertissement ; un mot sans graphie ASCII, comme un mot cyrillique, reste tel quel.
+121	{0} ⚠
+122	Serbe : cyrillique vers latin
+123	Normalise le texte de l’auteur dans chaque document de contenu de la Révision, jamais le balisage, les attributs, les commentaires, le code ni les adresses. L’aperçu lit des copies de la Révision et de ses brouillons valides ; examinez chaque modification et appliquez celles que vous acceptez en une seule opération, réversible avec Annuler. L’Original n’est jamais modifié.
+124	Normalisation
+125	Serbe : latin vers cyrillique
+126	Conforme aux règles documentées, sans aucun doute.
+127	Écrit tous les guillemets, points de suspension et tirets en ASCII, pour les systèmes qui n’acceptent rien d’autre.
+128	Ponctuation simple
+129	Convertit les mots entiers du texte dont la langue est le serbe. Le texte dans une autre langue, les mots étrangers, les chiffres romains, le code et les adresses restent tels quels ; un lj, nj ou dž ambigu ou un possible chiffre romain est converti avec un avertissement.
+130	Écrit les guillemets, apostrophes, tirets et points de suspension selon l’usage de la langue de chaque texte : „…“ en serbe, “…” en anglais. Un texte sans langue suit la langue du livre ; un signe sans son pendant reste tel quel.
+131	Ponctuation typographique
+132	Convertir aussi le texte sans langue déclarée
+133	La modification {0} ({1}) dans {2} est {3}. {4}
+134	{0} · {1}
+135	{0} : « {1} » · {2}
+136	Laissé tel quel
+137	Aperçu
+138	Affichez l’aperçu pour lister les modifications. Rien ne change tant que vous n’appliquez pas celles que vous acceptez.
+139	Lecture de copies de la Révision…
+140	Les options ont changé après l’aperçu. Relancez-le pour lister les modifications des options actuelles.
+141	Modifications proposées : {0}. Documents modifiés : {1}. Endroits laissés tels quels : {2}.
+142	Enregistrer les paramètres
+143	aucun saut
+144	saut de page avant
+145	commence sur une page de droite
+146	commence sur une page de gauche
+147	 /
+148	Correspondance {0} : {1} dans {2}, ligne {3}, colonne {4}, élément <{5}>, ancre #{6}. La source s’affiche telle qu’elle est écrite ; le livre n’est pas modifié.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Affichez l’aperçu pour voir ce que les paramètres détectent. L’aperçu ne change rien.
+151	Les paramètres ont changé après l’aperçu. Relancez-le pour voir ce que les paramètres actuels détectent.
+152	Montre où l’impression trouve les débuts de chapitre, les sauts de page, le début de la lecture, la première image et les entrées du sommaire dans chaque document de l’ordre de lecture de la Révision. L’aperçu lit des copies de la Révision et de ses brouillons valides et liste chaque correspondance avec son document, sa ligne, sa colonne et son élément. Rien ne change dans le livre : Enregistrer les paramètres les conserve dans le profil d’impression en une seule opération, réversible avec la commande Annuler de l’inspecteur. L’Original n’est jamais modifié.
+153	Détection de la structure
+154	Début de chapitre ({0})
+155	Niveau {0} du sommaire
+156	Règle de saut ({0})
+157	Première image, exclue de l’impression : {0}
+158	La lecture commence ici
+159	filet au-dessus, {0}
+160	Débuts de chapitre : {0}. Sauts de page : {1}. Entrées du sommaire par niveau : {2}. Documents non lus : {3}.
+161	Documents non lus
+162	Ajouter une étape CSS
+163	Ajouter une étape HTML
+164	Ajouter un déplacement
+165	Ajouter une étape texte
+166	Étapes du plan appliquées en une seule opération : {0} ; documents : {1}.
+167	Appliquer les étapes choisies
+168	{0} (dépend d’une modification rejetée)
+169	{0} (nouvelle)
+170	{0}. {1} · {2} : « {3} » → « {4} »
+171	;
+172	Documents modifiés par le plan
+173	Modifications proposées
+174	N’est plus proposé après un rejet antérieur : {0}
+175	Le plan a été réexécuté. Modifications écrites : {0} ; rejetées : {1} ; plus proposées : {2}.
+176	Lignes modifiées du document choisi
+177	Simuler le plan
+178	La simulation a été annulée ; rien n’a changé.
+179	Le plan ne peut pas être appliqué : {0}
+180	Le plan a changé ; lancez une simulation avant de l’appliquer.
+181	Simulation, étape {0} sur {1} : {2}
+182	Démarrage de la simulation…
+183	Simulation terminée. Étapes exécutées : {0} ; modifications : {1} ; documents : {2}. Rien n’est encore appliqué.
+184	Modifier les règles
+185	Exporter le plan
+186	Importer un plan
+187	Déplacement
+188	Supprimer l’étape
+189	{0}. {1} : modifications {2}, documents {3}
+190	{0}. {1} : refusée — {2}
+191	{0}. {1} : non exécutée
+192	Simulation par étape
+193	L’étape {0} s’exécute sur tous les documents de contenu.
+194	Les règles de l’étape {0} ont été conservées ; réexécutez le plan.
+195	L’étape {0} s’exécute désormais comme étape {1}.
+196	L’étape {0} est désactivée.
+197	L’étape {0} s’exécute de nouveau.
+198	L’étape {0} a été supprimée du plan.
+199	Effet de chaque étape ; les étapes choisies sont appliquées
+200	{0}. {1} · {2} · règles : {3}
+201	{0}. {1} · {2} · règles : {3} · désactivée
+202	Documents traités par l’étape choisie (aucun choisi : tous les documents de contenu)
+203	Documents choisis pour l’étape {0} : {1}.
+204	Étapes du plan
+205	Activer ou désactiver
+206	Les modifications acceptées laissent chaque document inchangé ; rien n’a donc été écrit.
+207	Modifications CSS acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
+208	Propositions heuristiques acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
+209	Modifications HTML acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
+210	Éléments déplacés : {0} ; documents : {1}.
+211	Normalisations acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
+212	Le projet a changé pendant l’examen de la structure ; les paramètres n’ont donc pas été enregistrés.
+213	Paramètres de structure enregistrés dans le profil d’impression ; la commande Annuler de l’inspecteur les rétablit. Le livre n’a pas été modifié.
+214	Le profil d’impression contient déjà ces paramètres de structure ; rien n’a donc été enregistré.
+215	Transformations acceptées ({0}) appliquées aux documents de la Révision ({1}) en une seule opération, réversible avec Annuler.
+216	Plan d’automatisation
+217	Étapes exportées vers {1} : {0}.
+218	Étapes importées de {1} : {0}.
+219	{0} n’a pas été importé : {1}
+220	Automatisation
+221	Plan
+222	Exécuter
+223	Le plan d’automatisation n’a pas encore d’étape.
+224	La simulation du plan est en cours.
+225	Lancez d’abord une simulation du plan.
+226	Choisissez au moins une étape exécutée.
+227	L’ID {0} est déjà utilisé dans ce document.
+228	Un nom d’ancre doit être un ID XML valide : une lettre ou un trait de soulignement, suivi de lettres, chiffres, traits d’union, points ou traits de soulignement.
+229	Choisissez un élément en ligne pris en charge et non vide à désencapsuler.
+230	Choisissez un élément en ligne pris en charge pour entourer le texte.
+231	Choisissez le texte brut, la mise en forme prise en charge ou le style de destination.
+232	Le texte du presse-papiers contient des caractères qui ne peuvent pas être stockés en XHTML.
+233	Le contenu du presse-papiers dépasse la limite de collage. Collez une sélection plus petite.
+234	Le presse-papiers ne contient aucun texte pris en charge à coller.
+235	Le balisage du presse-papiers est trop imbriqué. Collez plutôt du texte brut.
+236	Ces blocs sélectionnés ne peuvent pas être modifiés ensemble sans perdre leur structure ou leur identité.
+237	Cette sélection ne peut pas être scindée ni recevoir de saut de ligne en vue Visuel.
+238	Ces blocs ne peuvent pas être joints sans perdre leur structure ou leurs attributs.
+239	Le premier élément ne peut pas être mis en retrait : il doit suivre un autre élément de liste.
+240	La cible d’un fragment doit correspondre à un ID existant dans une ressource XML.
+241	Les liens peuvent utiliser des ressources locales du livre ou des URL explicites http, https, mailto et tel. Les schémas exécutables et les autres schémas d’URL sont bloqués.
+242	Saisissez une référence de lien sans espace au début ni à la fin et sans caractère de contrôle.
+243	Cette liste contient autre chose que des éléments de liste. Vérifiez sa structure en vue Code.
+244	Pour diminuer le retrait, la liste imbriquée doit être le dernier contenu de son élément parent. Vérifiez le contenu qui la suit en vue Code.
+245	Placez le curseur dans le texte d’un paragraphe ou d’un titre pour insérer une ancre.
+246	Placez le curseur dans un élément XHTML ou sélectionnez son contenu.
+247	Placez le curseur dans un élément ou une balise XML.
+248	Placez le curseur à l’endroit de la séparation thématique, sans sélection.
+249	Le profil de validation actif n’autorise pas la structure collée.
+250	Renommer la balise fermante
+251	Renommer la balise ouvrante
+252	Renommez entre balises en ligne prises en charge ou entre balises de paragraphe et de titre. Les conteneurs structurels et les éléments étrangers doivent être modifiés directement dans la source.
+253	Placez le curseur dans un élément du corps du document pour modifier ses attributs.
+254	Sélectionnez des paragraphes adjacents ou des éléments adjacents d’une même liste XHTML.
+255	Sélectionnez des éléments de liste pour augmenter ou diminuer leur retrait.
+256	Sélectionnez d’abord le contenu source à entourer.
+257	{0} figure deux fois dans la liste.
+258	{0} n’est pas un nom ou une valeur d’attribut valide.
+259	L’élément a changé avant l’application de ses attributs. Rouvrez Attributs.
+260	L’ID {0} est déjà utilisé dans ce document.
+261	{0} n’est pas un ID valide ; un ID est un nom XML sans espace ni deux-points.
+262	{0} est encore la cible de liens ou de références d’ID ({1}) ; modifiez-les ou renommez plutôt l’ID.
+263	Une séparation thématique se place dans le texte d’un paragraphe ou entre des blocs du corps ou d’une section, pas dans un titre, une liste, un tableau ou une mise en forme en ligne.
+264	Cet élément contient des blocs ou du contenu non pris en charge ; renommez-le directement dans la source.
+265	Ne désencapsulez que du contenu en ligne pris en charge, dans un parent compatible.
+266	Désencapsuler supprimerait des attributs tels que des ID, la langue, des classes ou des références. Modifiez-les d’abord directement dans la source.
+267	N’entourez que du contenu en ligne complet dans le corps XHTML ; les blocs et les éléments non pris en charge doivent être modifiés directement dans la source.
+268	Un document de contenu EPUB doit avoir une racine html dans l’espace de noms XHTML.
+269	Une balise XML est incomplète.
+270	Choisissez une colonne comprise dans la ligne source sélectionnée.
+271	Choisissez une ligne comprise dans la source actuelle.
+272	Choisissez un fichier EPUB, HTML ou XHTML.
+273	Choisissez une destination .epub pour la copie examinée.
+274	Syntaxe CSS
+275	Le document dépasse la limite de 64 Mio.
+276	Ressource EPUB en double : {0}
+277	Ressource en double : {0}
+278	L’EPUB dépasse la limite de taille décompressée.
+279	L’EPUB n’a aucun document XHTML lisible dans son ordre de lecture (spine).
+280	Il manque META-INF/container.xml dans l’EPUB.
+281	Le fichier de package de l’EPUB est manquant.
+282	Le chemin du package de l’EPUB est manquant.
+283	La source EPUB exige une racine html dans l’espace de noms XHTML.
+284	L’exportation EPUB exige une Révision au format EPUB.
+285	L’exportation doit créer une copie examinée distincte. Choisissez un chemin différent de ceux de l’Original, de la Révision, du PDF et du projet.
+286	Le fichier dépasse la limite d’entrée de 512 Mio.
+287	Chemin EPUB absolu non valide.
+288	Syntaxe CSS non valide.
+289	Ligne {0}, colonne {1} : {2}
+290	{0} : {1}
+291	Document de l’ordre de lecture (spine) manquant : {0}
+292	Seuls les documents de contenu HTML/XHTML peuvent être modifiés.
+293	Seules les références à des ressources de ce livre peuvent être ouvertes ici.
+294	La cible de la référence n’est pas une ressource de ce livre : {0}
+295	Cette ressource ne peut pas être inscrite au manifeste EPUB de la Révision.
+296	Le contenu de la ressource doit être initialisé.
+297	Le manifeste contient des inscriptions contradictoires pour cette ressource. Corrigez-les en vue Code avant de la modifier.
+298	La ressource n’existe plus : {0}
+299	Le chemin de la ressource sort du livre.
+300	Sélectionnez un document de contenu HTML/XHTML.

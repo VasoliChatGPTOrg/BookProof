@@ -1,0 +1,300 @@
+1201	Ocorrências da validação
+1202	Rascunhos não validados excluídos do relatório
+1203	Nenhuma ocorrência na validação.
+1204	Validado em {0:u} · Versão verificada do projeto: {1} · Exportado da versão {2}
+1205	Os resultados da validação do conteúdo aplicado estão desatualizados.
+1206	Erros: {0} · Avisos: {1}
+1207	Relatório de validação do BookProof
+1208	Validar EPUB
+1209	Editar perfil de validação…
+1210	Abrir o problema de validação anterior da lista
+1211	Abrir o próximo problema de validação da lista
+1212	Nenhum problema de validação na lista. Execute a Validação ou escolha outra gravidade ou categoria.
+1213	Nenhuma ocorrência de acessibilidade na lista. Execute a auditoria de acessibilidade ou altere os filtros.
+1214	Listar problemas de validação de todas as gravidades
+1215	Listar somente erros de validação
+1216	Listar somente avisos de validação
+1217	Listar somente sugestões de validação
+1218	Executar EPUBCheck
+1219	O EPUBCheck não está incluído nesta compilação. As verificações internas do BookProof não são o EPUBCheck e nunca informam o resultado dele; execute o EPUBCheck separadamente antes de publicar.
+1220	Cancelar a validação em execução
+1221	Nenhuma validação está em execução.
+1222	Aplicar formatação inline copiada
+1223	Negrito
+1224	Temas do livro
+1225	Limpar formatação inline direta
+1226	Copiar formatação inline
+1227	Copie primeiro a formatação inline do cursor ou de uma seleção de texto.
+1228	Criar estilo nomeado
+1229	Excluir estilo
+1230	Inserir espaço não separável
+1231	Inserir hífen opcional
+1232	Itálico
+1233	Modificar estilo nomeado
+1234	Espaço não separável inserido no rascunho.
+1235	Otimizar estilos
+1236	Maiúsculas e minúsculas
+1237	Travessão
+1238	Variantes de travessão…
+1239	minúsculas
+1240	Pares de aspas…
+1241	Primeira maiúscula
+1242	Caractere especial
+1243	Subscrito
+1244	Sobrescrito
+1245	MAIÚSCULAS
+1246	Selecione primeiro um parágrafo editável da Revisão.
+1247	Selecione primeiro o texto a formatar.
+1248	Hífen opcional inserido no rascunho.
+1249	Tachado
+1250	Correções tipográficas
+1251	Sublinhado
+1252	Atualizar estilo a partir da seleção
+1253	Aplicar estilo: {0}
+1254	Aplicar otimização
+1255	Aplicar propriedade: {0}
+1256	Aplicar aos parágrafos selecionados
+1257	Aplicar correções conferidas
+1258	Ligar as palavras configuradas à palavra seguinte com um espaço não separável
+1259	Os campos em branco herdam do livro. Declarações inline existentes e regras !important podem prevalecer sobre um estilo nomeado.
+1260	Nome do design
+1261	Bordô
+1262	Tinta clássica
+1263	Floresta
+1264	Monocromática
+1265	Oceano
+1266	Office
+1267	Arenito
+1268	Ardósia
+1269	O livro ou seus rascunhos mudaram enquanto a caixa de diálogo de estilo estava aberta. Reabra-a para conferir os estilos atuais.
+1270	Procurar temas…
+1271	Alterar…
+1272	{0}   {1} ({2})
+1273	Fonte aplicada ao texto selecionado na Revisão.
+1274	Não foi possível aplicar a fonte: {0}
+1275	Caractere inserido
+1276	Estilos de caractere
+1277	Escolher uma cor: {0}
+1278	Escolha uma família de fontes
+1279	Recolher galeria
+1280	Preto
+1281	Azul-escuro
+1282	Verde-escuro
+1283	Vermelho-escuro
+1284	Cinza
+1285	Formatação inline copiada aplicada ao texto selecionado do rascunho.
+1286	Criar um estilo
+1287	Criar design do livro
+1288	Criar um estilo a partir da seleção
+1289	Travessão
+1290	Meia-risca
+1291	Traço de algarismo
+1292	Barra horizontal
+1293	Hífen
+1294	Hífen-menos
+1295	Sinal de menos
+1296	Hífen não separável
+1297	Hífen opcional
+1298	Decoração
+1299	Diminuir {0}
+1300	Excluir {0}
+1301	Formatação direta aplicada aos parágrafos selecionados.
+1302	Parágrafos selecionados: {0}. Somente as propriedades marcadas mudam. As propriedades não marcadas e os estilos nomeados compartilhados mantêm seus valores. Insira comprimentos CSS com unidades onde for necessário.
+1303	A seleção de parágrafos ou seu código-fonte mudou enquanto a caixa de diálogo estava aberta. Abra novamente a formatação de parágrafo para a seleção atual.
+1304	Duplicar {0}…
+1305	Travessão (—)
+1306	Meia-risca (–)
+1307	Aspas curvas inglesas
+1308	Os estilos existentes mantêm sua tag semântica. Crie um novo estilo para escolher outra tag.
+1309	Família de fontes
+1310	Tamanho (em, pt, px, %)
+1311	Aponte para ver a prévia · Clique para aplicar
+1312	Aspas angulares
+1313	Título
+1314	Realce
+1315	Azul
+1316	Verde
+1317	Sem realce
+1318	Rosa
+1319	Amarelo
+1320	{0}\n\nID: {1}\nClasse: {2}
+1321	Aumentar {0}
+1322	Formatação inline direta removida do rascunho ativo.
+1323	Formatação inline copiada. Selecione o texto de destino e escolha Aplicar formatação inline copiada.
+1324	Formatação inline atualizada no rascunho compartilhado. Desfazer está disponível; aplique para gravar na Revisão.
+1325	 · elemento {0}
+1326	Insira um ponto de código Unicode que possa ser gravado em XHTML.
+1327	[invisível]
+1328	Unir prováveis quebras de linha do OCR
+1329	Manter tag existente
+1330	Recuo à esquerda
+1331	Entrelinha dos parágrafos selecionados alterada · Desfazer a restaura
+1332	Dupla
+1333	Simples
+1334	Aspas baixas/altas
+1335	Gerenciar estilos
+1336	Misto
+1337	{0} — misto: {1}
+1338	Modificar {0}…
+1339	Modificar estilo
+1340	O estilo nomeado não usado foi excluído. Desfazer está disponível.
+1341	{0} atualizado a partir da seleção. A formatação local independente é mantida. Desfazer está disponível.
+1342	 · sem classe nomeada
+1343	Nenhum parágrafo selecionado.
+1344	O livro não tem estilos do usuário não usados.
+1345	Palavras a ligar, separadas por vírgulas
+1346	NFC · Compor caracteres
+1347	NFD · Decompor caracteres
+1348	Normalizar diacríticos decompostos (NFC)
+1349	Incluir espaços não separáveis
+1350	Manter espaços não separáveis
+1351	Substituições literais opcionais, uma por linha: antigo => novo. As regras são executadas na ordem e diferenciam maiúsculas de minúsculas. A normalização de diacríticos nunca adivinha acentos ausentes.
+1352	Substituições literais do OCR
+1353	Depois
+1354	Otimização de estilos aplicada; arquivos: {0}. Desfazer está disponível.
+1355	Antes
+1356	Limpeza conservadora
+1357	Consolidar formatação gerada
+1358	EPUB inteiro
+1359	Mostra uma prévia da limpeza dos estilos gerados no escopo escolhido. Os estilos do autor, a semântica e o texto são preservados. Casos incertos são ignorados. O modo de refatoração propõe estilos nomeados e sempre pede aprovação.
+1360	Modo de otimização
+1361	Preparando a prévia da otimização de estilos…
+1362	Confira as alterações exatas propostas para o código-fonte. Cancelar mantém a Revisão inalterada. Aplicar grava tudo de uma só vez; Desfazer restaura a Revisão anterior.
+1363	Sugestões de refatoração
+1364	Selecione um padrão de parágrafo repetido e aprove o nome de seu novo estilo. A prévia mostra o CSS compartilhado e as alterações exatas no XHTML. O CSS importado fica intacto. A aplicação cria uma única transação reversível.
+1365	Escopo
+1366	Nome do estilo aprovado
+1367	Propriedades removidas: {0} · Spans removidos: {1} · Spans mesclados: {2} · Regras não usadas removidas: {3} · Padrões consolidados: {4} · Ignorados: {5}
+1368	Os parágrafos selecionados agora começam em uma nova página nos leitores paginados; Desfazer remove a quebra.
+1369	Parágrafos selecionados alinhados com uma classe CSS reutilizável · Desfazer os restaura
+1370	Não foi possível aplicar a alteração de parágrafo: {0}
+1371	Estilo de parágrafo aplicado · CSS reutilizável · Desfazer disponível
+1372	Estilos de parágrafo
+1373	Tag do parágrafo
+1374	Tag dos parágrafos selecionados alterada · Desfazer a restaura
+1375	Preparando a prévia das correções…
+1376	Prévia das correções
+1377	Herdado de {0}: {1}
+1378	Definido no próprio elemento (atributo style): {0}. Prevalece sobre os estilos do elemento.
+1379	Definido por {0} em {1}, linha {2}: {3}
+1380	{0} … {1}   {2}
+1381	Aspas inseridas.
+1382	Convenção de aspas
+1383	Inglesas duplas
+1384	Inglesas simples
+1385	Aspas angulares
+1386	Baixas-altas (Europa Central)
+1387	Baixas-altas (sérvio, alemão)
+1388	Aspas angulares invertidas
+1389	Aspas angulares simples
+1390	Retas duplas
+1391	Retas simples
+1392	Usar a convenção do idioma
+1393	Remover hifens opcionais
+1394	Remover hifens opcionais
+1395	Remover
+1396	Renomear design
+1397	O design mantém sua identidade, seus estilos e seu estado de aplicação; a paleta de cores do livro não é alterada.
+1398	Renomear o design “{0}”
+1399	Renomear {0}
+1400	Renomear
+1401	O novo nome só muda a forma como o BookProof mostra o estilo. O seletor {0} e todas as referências a ele no livro não mudam.
+1402	Substituir aspas retas
+1403	Design do livro
+1404	Designs do livro
+1405	Criar estilo da seleção
+1406	Padrão
+1407	Exportar biblioteca de estilos
+1408	Importar biblioteca de estilos
+1409	Mesclar estilos semelhantes
+1410	Mais estilos
+1411	Mais designs do livro
+1412	Vermelho
+1413	Remover estilos não usados
+1414	Substituir estilo
+1415	Recuo à direita
+1416	Salvar design atual como tema…
+1417	Salvar estilo
+1418	Estilo salvo: {0} · {1} · CSS reutilizável
+1419	Selecione um parágrafo no modo Visual ou coloque o cursor do Código dentro de um.
+1420	Selecione primeiro um parágrafo na origem ativa.
+1421	{0} · parágrafo {1}{2}{3}
+1422	{0} · parágrafos selecionados: {1}
+1423	Texto selecionado
+1424	[hífen opcional]
+1425	Espaço depois
+1426	Espaço antes
+1427	Estilo {0} criado com o seletor {1}; aplique-o pela galeria.
+1428	Propriedades declaradas por este estilo: {0}. Herdadas do livro: {1}.
+1429	O novo estilo {0} parte de {1}. Marque as propriedades locais que ele deve definir; os parágrafos selecionados e os outros estilos não mudam.
+1430	Variante de {0}
+1431	Importar
+1432	Adicionar
+1433	{0} — conflita com {1}
+1434	Adicionar como cópia
+1435	Cada definição é validada antes de qualquer alteração. As definições em conflito começam como cópias com uma nova classe, de modo que os estilos existentes são mantidos; Substituir mantém a classe existente e suas referências. A importação é uma única etapa de Desfazer.
+1436	Substituir a definição existente
+1437	Ignorar
+1438	Usos de {0}
+1439	Classes
+1440	Efeito no primeiro uso
+1441	O livro não tem classes.
+1442	Localizar usos…
+1443	Ir para o primeiro uso
+1444	Todas as classes do livro: de onde vêm, as regras que as citam, com que frequência são usadas e o que fazem em seu primeiro uso.
+1445	Modificar definição…
+1446	Nenhuma folha de estilo do livro define esta classe.
+1447	O catálogo de estilos não tem estilo para esta classe, por isso ela é editada em sua folha de estilo.
+1448	Nenhum elemento tem esta classe, por isso não há efeito a mostrar.
+1449	Abrir regra
+1450	{0} aberto a partir do inventário de classes.
+1451	{0} tem um erro ou mudou desde que as classes foram lidas, por isso nada foi aberto.
+1452	{0} · {1} · {2} · {3}:{4}
+1453	Lendo as classes do livro…
+1454	{0} · usos: {1} · documentos: {2}
+1455	{0} · {1}:{2}
+1456	{0} · {1}:{2} · dentro de {3}
+1457	Regras que citam a classe
+1458	Exportar
+1459	As definições marcadas são gravadas com seus seletores, unidades e valores CSS em uma biblioteca com versão que outros livros podem importar. O livro não muda.
+1460	Definições de estilo exportadas para {1}: {0}.
+1461	Mesclar
+1462	Os estilos que definem a mesma tag com as mesmas propriedades começam marcados. Títulos, citações e outras funções ficam separados, a menos que você os marque.
+1463	Estilos a mesclar nele
+1464	Referências que passam para o estilo mantido: {0}; definições que saem do catálogo: {1}.
+1465	Estilo mantido
+1466	Nome
+1467	Ainda não usado neste livro.
+1468	CSS do livro
+1469	Estilo interno
+1470	Formatação direta
+1471	Estilo nomeado
+1472	Não definido
+1473	{0} ¶
+1474	Prévia do estilo
+1475	Estilo renomeado para {0}; o seletor {1} não mudou.
+1476	Referências de {1} substituídas por {2}: {0}; Desfazer as restaura.
+1477	Substituir
+1478	Documento atual ({0})
+1479	Somente a classe do estilo escolhido muda em cada elemento correspondente. Outras classes, estilos inline e substituições locais são mantidos, e a substituição é uma única etapa de Desfazer.
+1480	Elementos correspondentes
+1481	Mantido: {0} · parágrafo {1} · <{2}> {3} (o estilo substituto precisa de outra tag)
+1482	Substituir estilo
+1483	Referências a substituir: {0}; mantidas: {1}.
+1484	Pelo estilo
+1485	{0} (o estilo atual usa {1})
+1486	Atualize o estilo compartilhado {0} ({1}) a partir dos parágrafos selecionados ({2}). Elementos que o usam em todo o livro: {3}. Somente as propriedades locais marcadas passam para o estilo; campos mistos exigem um valor explícito. As formatações locais independentes são mantidas. Cancelar deixa o livro inalterado.
+1487	O livro mudou enquanto o uso do estilo estava aberto; abra Uso do estilo novamente.
+1488	Parágrafos que usam {0}: {1}
+1489	Conta todos os elementos do livro aplicado que têm a classe de cada estilo, inclusive usos inline e elementos com várias classes. Um parágrafo sem classe de estilo usa o estilo padrão de sua tag.
+1490	Este estilo não é usado no livro.
+1491	{0} — usos: {1}
+1492	Uso do estilo aberto em {0}, parágrafo {1}.
+1493	{0} · parágrafo {1} · <{2}> {3}
+1494	Elementos deste livro que o usam: {0}; salvar altera todos eles.
+1495	Definições de estilo importadas de {1}: {0}; Desfazer as remove.
+1496	Estilos mesclados em {1}: {0}; referências movidas: {2}. Desfazer os restaura.
+1497	O juízo de gosto\nUm estilo nomeado mantém seu livro consistente.
+1498	{0} → {1} · {2}
+1499	As alterações só são feitas depois de Prévia e Aplicar. Escolha um idioma para as aspas, a ligação de palavras e as regras de OCR; textos marcados com outros idiomas ficam intactos. Textos sem marcação usam o idioma escolhido. Inglês, sérvio, alemão e francês têm convenções de aspas padrão. Código, referências e marcação são protegidos.
+1500	Tag de idioma

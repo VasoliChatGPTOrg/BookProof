@@ -1,0 +1,300 @@
+301	ID ancorae in fonte praesenti metae ambiguum est: {0}
+302	ID ancorae in fonte praesenti metae deest: {0}
+303	Haec res legi tantum potest: {0}
+304	Fons rationem notandi “{0}” declarat, quam BookProof legere non potest. Serva fasciculum ut UTF-8 aut declara rationem permissam. Nihil importatum est.
+305	Scribe mentionem rei huius libri sine spatiis in initio et in fine.
+306	Radix XHTML
+307	Compositio XHTML
+308	Compositio XML
+309	{0} Versus {1}, locus {2}.
+310	Tessera aperiens “{0}” in versu {1}, loco {2}, tesserae claudenti “{3}” non respondet.
+311	Fasciculus ante tempus finitus est. Haec elementa clausa non sunt: {0}.
+312	Fasciculus finitus est, dum {0} legitur.
+313	“{0}” praeter exspectationem positum est. Exspectabatur “{1}” aut “{2}”.
+314	“{0}” praeter exspectationem positum est. Exspectabatur “{1}”.
+315	“{0}” praeter exspectationem positum est. Exspectabatur spatium.
+316	“{0}”, numero sedecimali {1}, in attributo scribi non licet.
+317	“{0}”, numero sedecimali {1}, littera vitiosa est.
+318	Nomen a littera “{0}”, numero sedecimali {1}, incipere non potest.
+319	Littera “{0}”, numero sedecimali {1}, in nomine esse non potest.
+320	“]]>” inter litteras scripti non licet.
+321	Nomen attributi “{0}” iteratum est.
+322	Praefixum “{0}” declaratum non est.
+323	Entitas “{0}” commemoratur, quae declarata non est.
+324	In legendo EntityName erratum est.
+325	Entitas numero sedecimali male scripta est.
+326	Entitas numero decimali male scripta est.
+327	Plura sunt elementa, quae radices sint.
+328	Elementum, quod radix sit, deest.
+329	Quae in radice scripta sunt, vitiosa sunt.
+330	Tessera claudens praeter exspectationem posita est.
+331	Litterarum ordo clausus non est.
+332	Commentarius XML “--” continere non potest, neque “-” ultima littera esse potest.
+333	Declaratio XML loco non suo posita est. Declaratio XML prima in documento esse debet, neque ante eam ullum spatium licet.
+334	Salutis causa DTD in hoc documento XML prohibetur. Ut DTD legatur, proprietati DtdProcessing in XmlReaderSettings da Parse et haec constituta trade XmlReader.Create.
+335	Littera rationi notandi datae non convenit.
+336	Declaratio spatii nominum vitiosa est.
+337	Numerus formae “{0}” vitiosus est.
+338	Fasciculus “{0}” adiri non potest, quia alii operi in usu est.
+339	Fasciculus “{0}” inveniri non potuit.
+340	Pars viae “{0}” inveniri non potuit.
+341	Aditus ad viam “{0}” negatur.
+342	Fasciculus “{0}” iam exstat.
+343	Via “{0}” aut pars eius nimis longa est.
+344	In hoc disco legere tantum licet: “{0}”
+345	Discus spatium non habet, quod sufficiat fasciculo “{0}”.
+346	Discus satis spatii non habet.
+347	Ultra finem fasciculi legi non potest.
+348	Titulus fasciculi in arca corruptus est.
+349	Finis indicis arcae inveniri non potuit.
+350	Summa CRC32 rerum explicatarum summae in arca scriptae non respondet.
+351	Res in arca ratione non permissa compressa est.
+352	Formula “{0}” vitiosa est in loco {1}. {2}
+353	Uncus ) deest.
+354	Uncus ) supervacuus est.
+355	Signum iterandi “{0}” nihil ante se habet.
+356	Signum iterandi “{0}” aliud signum iterandi sequitur.
+357	Copia [] clausa non est.
+358	Tractus [x-y] ordine inverso scriptus est.
+359	Classis \\{0} in tractu litterarum esse non potest.
+360	{{x,y}} non licet, cum x maior sit quam y.
+361	Numeri iterandi et gregum Int32.MaxValue excedere non possunt.
+362	In fine formulae \\ non licet.
+363	Signa \\{0} ignota sunt.
+364	Numeri sedecimales aut pauciores sunt aut vitiosi.
+365	Proprietas “{0}” ignota est.
+366	Grex numeri {0} commemoratur, qui definitus non est.
+367	Grex nominis “{0}” commemoratur, qui definitus non est.
+368	Nomen gregis vitiosum est: a littera verbi incipere debet.
+369	Forma gregis ignota est.
+370	Formula nimis diu quaesivit neque ad finem pervenit. Causae multae sunt, velut scriptum longissimum aut nimis multi reditus, qui signis iterandi aliis in aliis positis aut mentionibus gregum fiunt.
+371	Octonarii {0} in loco {1} e tabula notarum data in Unicode converti non possunt.
+372	Machina nuntiat: {0}
+373	Index arcae corruptus est.
+374	Numerus rerum in fine indicis arcae scriptus numero rerum in ipso indice non respondet.
+375	Locus indicis arcae Int64 excedit.
+376	Arcae in partes divisae legi non possunt.
+377	Res arcanis notis scriptae verbum arcanum poscunt.
+378	Comparatio
+379	Redi ad scribendum
+380	Bina
+381	Terna
+382	Exempla
+383	Iudicium universum
+384	Delige fasciculum…
+385	Proprietates exempli
+386	Tolle exemplum
+387	OCR exemplar
+388	EPUB praesens
+389	PDF imaginum
+390	Comparatio figurarum
+391	Structura HTML
+392	Optiones comparandi
+393	Prima mutatio
+394	Postrema mutatio
+395	Omnes mutationes
+396	Confirmatae
+397	Restitutae
+398	Praetermissae
+399	Status mutationis
+400	Conformatio
+401	Genera
+402	Mutationes ostensae
+403	Renuntiatio iudicii
+404	Universa
+405	Lectio per versus
+406	Exempla in conspectu
+407	Ostende exemplar
+408	Ostende PDF imaginum
+409	Relinque saltem unum exemplum in conspectu.
+410	Exemplar e conspectu remotum est. Adiunctum manet, et comparatio eadem est.
+411	Exemplar rursus in conspectu est.
+412	PDF imaginum e conspectu remotus est. Adiunctus manet cum directione sua.
+413	PDF imaginum in conspectu est.
+414	Adiunge exemplar, priusquam id ostendas.
+415	Adiunge PDF imaginum, priusquam eum ostendas.
+416	Aperi officinam comparandi, ut exempla in conspectu ponenda deligas.
+417	Omitte
+418	Mensura dispositionis numerus finitus et maior quam nihil esse debet: {0}
+419	Claude
+420	Hereditarium
+421	Prospectus
+422	Serva
+423	Adi
+424	Usus figurae electae
+425	Importa…
+426	{0} · {1}
+427	Adhibe
+428	[spatium individuum]
+429	Delige, quae substituenda sint
+430	Locus fontis {0}: {1} · {2} → {3}
+431	HTML praesens
+432	Insere
+433	Lingua
+434	Non dictum
+435	Pars praesens
+436	Totus liber
+437	Exporta…
+438	Mutationes propositae: {0}
+439	Pars electa
+440	Dirige ad medium
+441	Dirige ad sinistram
+442	Dirige ad dextram
+443	Adhibe in adversariis
+444	Exporta EPUB
+445	Prius aperi recognitionem EPUB.
+446	Nomen muta
+447	Probatio
+448	Directio
+449	Fasciculi, ad quos pertinet
+450	Mendum
+451	Monitum
+452	inclinatum
+453	Appone cum optionibus
+454	Exemplar
+455	Recognitio
+456	Adversaria
+457	Mutabile
+458	Tantum legendum
+459	Notae imae
+460	{0} · {1} · {2} · {3}
+461	Scriptum
+462	{0} · {1} · {2}
+463	Adversaria vitiosa omissa ({0})
+464	Optiones
+465	Mutationes
+466	Move elementa
+467	Regulae mutandi CSS
+468	Regulae mutandi HTML
+469	Regulae mutandi scripti
+470	CSS
+471	Elementum
+472	Conformatio
+473	Particula
+474	Figura
+475	Ars typographica
+476	Plures greges
+477	Pinacothecae proxima
+478	Pinacothecae priora
+479	Magnitudo recessus in columnis
+480	Margo sinister
+481	Intervallum versuum
+482	Margo dexter
+483	{0} {1}
+484	Non valet
+485	Valet
+486	{0} · {1}
+487	EPUB pag. {0}
+488	Iudicium
+489	Quaeque res HTML suam aream scribendi et sua adversaria habet. Quidquid eligis, scribis, apponis, in particulis mutas, intra eum fasciculum manet. Ut fasciculi EPUB coniungantur aut dividantur, alio iusso opus est, quod hic praesto non est.
+490	Plures tabellae
+491	Obscurus
+492	Clarus
+493	Index capitum
+494	nullus liber electus
+495	Latitudini aequa
+496	Correctiones in adversariis recognitionis adhibitae: {0}.
+497	Dum correctiones apertae sunt, fons aut pars electa aut norma mutata est. Quae postea mutavisti, servata sunt.
+498	Elige rem respondentem in documento.
+499	XHTML praesens
+500	Valet
+501	Non valet
+502	Mutationes nondum adhibitae non insunt.
+503	Quaere verbum, cum premitur
+504	Preme verbum, ut id quaeras, aut F2, ut scriptum mutes.
+505	Premendo
+506	Lingua thesauri
+507	Sua sponte
+508	Quaere verbum in thesauro
+509	Verbum in thesauris quaerit, qui linguae eius importati sunt. Soli hi fasciculi leguntur; verbum ad wiktionary.org non mittitur, nisi cum “Aperi in Wiktionary” premis. Verbum, quod in thesauro deest, non ideo mendosum est. Thesauro, quem addis, ea lingua datur, quae in campo linguae scripta est.
+510	Verbum
+511	Quaere
+512	Explicationes
+513	Thesauri importati
+514	Adde thesaurum…
+515	Tolle thesaurum
+516	Explicationes verbi “{1}” repertae: {0}.
+517	Nullus thesaurus importatus huius linguae “{0}” habet. Verbum non ideo mendosum est.
+518	Non omnes thesauri inspici potuerunt.
+519	Huic linguae nullus thesaurus importatus est ({0}). Adde thesaurum StarDict, ut verba quaeras.
+520	lingua non constituta
+521	Scribe verbum aut pone in verbo locum scribendi, priusquam quaerere incipias.
+522	{0} — {1} ({2})\n{3}
+523	idem
+524	aliae capitales
+525	forma verbi
+526	aliae litterae
+527	{0} · {1} · verba: {2}
+528	{0} — legi non potest: {1}
+529	Thesaurus “{0}” additus est (verba: {1}).
+530	{0} ex indice thesaurorum sublatus est; fasciculi eius integri manent.
+531	Thesaurus electus mutatus est. Inspice indicem renovatum et iterum tempta.
+532	Index thesaurorum servari non potuit.
+533	Importa thesaurum StarDict (.ifo)
+534	Thesaurus additus non est: {0}
+535	Aperi in Wiktionary
+536	Paginam verbi in wiktionary.org exploratore retis aperit. Verbum non mittitur, nisi cum hanc bullam premis.
+537	Pagina verbi in {0} exploratore retis aperta est.
+538	Explorator retis ad {0} aperiri non potuit; nihil missum est.
+539	Quaere verbum iuxta scriptum
+540	Cerula
+541	Quaere verbum
+542	Constituta thesaurorum
+543	Adde notam
+544	{0} · {1}
+545	Soli thesauri importati leguntur. Verbum non mittitur, nisi cum Wiktionary aperis.
+546	Thesaurus
+547	Hanc particulam in fonte muta, ut tesserae eius XHTML serventur.
+548	Particula electa non iam exstat.
+549	Substituendo fines fasciculorum XHTML transire non licet. In quoque fasciculo separatim substitue.
+550	Pagina EPUB {0}
+551	 · #{0}
+552	Prius aperi recognitionem EPUB, quae mutari possit.
+553	Tractus substituendi aut vitiosi sunt aut alius alium tegit in {0}
+554	Tractus scripti ostensi alius alium tegunt in {0}
+555	In verbis substitutis mentiones gregum et contextus non permittuntur. Scribe verba ad litteram sine $1, ${{name}}, $&, $$ aut similibus.
+556	Quaestio in scripto ostenso
+557	Substituendo littera Unicode dividi non potest. Muta formulam, ut litteris integris congruat.
+558	Substitui potest solum in recognitione, quae mutari possit.
+559	Prius elige locum in recognitione repertum.
+560	Tractus scripti ostensi fonti non certo respondet. Reperi iterum.
+561	Recognitio mutata est. Prospectum substituendi iterum fac.
+562	Fons mutatus est. Nihil substitutum est; prospectum iterum fac: {0}
+563	Fons, postquam quaesivisti, mutatus est. Reperi iterum: {0}
+564	Hic locus scripti ostensi aut signum interpositum aut fines non permissos vel dimidiatos continet. Elige scriptum integrum intra unum fasciculum et iterum tempta.
+565	Fons in usu.
+566	{0} · {1} · {2} · {3}
+567	Lineae punctatae rectae ea notant, quae parem non habent. Lineae punctatae transversae spatium notant additum, ut scripta congruentia iuxta stent.
+568	Imago libri
+569	Mentionem imaginis {0} in fonte vide.
+570	Haec pagina nec scriptum nec imaginem habet, in qua atramentum consistat.
+571	Atramentum in pagina
+572	{0} ostendi non potest.
+573	Aperi elementum <{0}> in fonte, ut videas, quid contineat.
+574	Scriptum particulae
+575	Tractus separatim conformati: {0}
+576	Amussis documenti in punctis CSS
+577	Adversaria nondum adhibita.
+578	Preme, ubi scribere vis, aut preme F2, ut scriptum electum mutes.
+579	Elige hanc imaginem, deinde iusso imaginis inserendae aut mutandae fontem eius et verba vicaria muta.
+580	{0} · crassitudo {1} · latitudo {2} · {3} · figurae litterarum: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	obliquum
+583	rectum
+584	{0} × {1} puncta
+585	Adversaria vitiosa nondum adhibita.
+586	Huius generis rerum prospectus non est.
+587	Aperi in fonte
+588	Elige et exscribe scriptum. Hic fons mutari non potest.
+589	Muta latitudinem columnarum {0} et {1}
+590	Muta magnitudinem fontis et speciei
+591	Muta magnitudinem duorum aspectuum documenti
+592	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavis Home aut bis premendo areae exaequantur.
+593	Trahe aut sagittis superiore et inferiore magnitudinem muta. Clavis Home aut bis premendo areae exaequantur.
+594	Trahe aut sagittis sinistra et dextra magnitudinem muta. Clavis Home aut bis premendo omnes columnae exaequantur.
+595	{0} · {1}
+596	Prospectus non est: hi octonarii formam litterarum, quae legi possit, non efficiunt.
+597	Prospectus non est: hi octonarii imaginem, quae legi possit, non efficiunt.
+598	Quae mutas, in adversaria recognitionis referuntur. Iussa “Adhibe”, “Serva”, “Exporta” exemplar numquam delent.
+599	Adversaria vitiosa
+600	Fons vitiosus

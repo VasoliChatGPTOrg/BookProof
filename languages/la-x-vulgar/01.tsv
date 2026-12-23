@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Altras lineas mutatas, non mostratas: {0}.
+5	Usare in gradu
+6	Acceptatu · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Refutatu · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Illa mutatione {0} de illa regla «{1}» in {2} est {3}. Valore de {4} ante: {5}; depost: {6}.
+9	Illa mutatione {0} de illa regla «{1}» in {2} est {3}. Valore de {4} ante: {5}; depost: {6}. Una declaratione «important» de una folia de istilos vincet illa declaratione nova.
+10	{0} ({1})
+11	Operationes de istilu
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Selectore
+14	Mutationes propositas: {0}. Elementos selectos: {1}. Documentos mutatos: {2}. Mutationes que una folia de istilos vincet: {3}.
+15	Illas reglas currunt in ordine de illa lista. Cata regla mutat illu attributu «style» de illos elementos que suu selectore eliget in illos documentos de contentu de illa Revisione; nulla folia de istilos se emendat et nulla re se carricat aut curret. Unu cursu de proba non mutat nulla re; Applicare iscribet illas mutationes acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+16	Illu profilu activu de validatione non permittet istilos in linea, et Applicare essere abet refutatu; primu permitte illos in illu profilu de validatione.
+17	attributu «style»
+18	non declaratu
+19	Acceptatu · {0}. {1} · {2} · {3}: {4} → {5}
+20	Non se potet acceptare · {0}. {1} · {2} · {3}: unu ligame in {5} ducet ad «{4}»
+21	Refutatu · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operatione
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Selectore aut XPath
+25	Mutationes propositas: {0}. Elementos selectos: {1}. Documentos mutatos: {2}. Mutationes que rumpere abent unu ligame: {3}.
+26	Illas reglas currunt in ordine de illa lista. Cata regla seliget elementos in illu corpu de illos documentos de contentu de illa Revisione, con unu selectore CSS aut con una espressione XPath que comintiat con una barra (illos nomes de elementos prendunt illu prefixu h:), et illos renominat, involvet, disvolvet aut tollet, aut mutat unu attributu. Illos selectores legunt illos documentos como sunt ante cata regla. Programmas, attributos de eventu, contentu incorporatu et referentias ad foras sunt refutatos, et una mutatione que rumpere abet unu ligame non se potet acceptare. Unu cursu de proba non mutat nulla re; Applicare iscribet illas mutationes acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+27	(tollitu)
+28	Meta
+29	Move illos elementos que illu selectore de fonte eliget ante, depost aut intus in illu solu elementu que illu selectore de meta eliget in illu ipsu documentu. Unu selectore CSS aut una espressione XPath que comintiat con / aut ( est acceptatu. Illu cursu de proba non mutat nulla re; illos id se movent con illos elementos, et illos ligames remanent bonos.
+30	{0}: {1} non se potet movere: {2}
+31	{0}: {1} → {2}; id que se movent: {3}
+32	Lineas de ubi illu motu prendet et ubi insertat
+33	nullu
+34	Curre Previsione per videre que se movere abet.
+35	Illa electione de elementos de movere non tropat nulla re in illu libru.
+36	Positione
+37	Depost illa meta
+38	Ante illa meta
+39	Ad initiu de illa meta
+40	Ad fine de illa meta
+41	Motos in planu
+42	Elementos que se movent: {0}, in documentos: {1}.
+43	illa meta eliget plus de unu elementu
+44	illa meta est intus in unu elementu que se movet
+45	illa meta non est in istu documentu
+46	illa meta non admittet istos elementos in illu locu
+47	Unu documentu refutat illu motu; nulla re se potet iscribere.
+48	Elementos de movere
+49	Acceptare
+50	Acceptare totos
+51	Acceptatas: {0} de {1}.
+52	Applicare mutationes acceptatas
+53	Acceptatu · {0}. {1} · {2}: «{3}» → «{4}»
+54	Refutatu · {0}. {1} · {2}: «{3}» → «{4}»
+55	acceptata
+56	refutata
+57	Mutationes propositas
+58	Fonte con illas mutationes acceptatas
+59	Fonte ante
+60	Illa mutatione {0} de illa regla «{1}» in {2} est {3}.
+61	Illa mutatione {0} de illa regla «{1}» in {2} est {3}. Leget testu que illas mutationes {4} iscribunt: est acceptata solu con illas, et se mostrat ubi est illu testu originale.
+62	Selige una mutatione per comparare sua fonte ante et depost.
+63	Fonte como iscripta
+64	Cursu de proba
+65	{0} {1}
+66	Illu cursu de proba fuit refutatu: {0}
+67	Fac unu cursu de proba per videre illa lista de mutationes que illas reglas facere abent. Nulla re se mutat ante que illas applicas.
+68	Illas reglas currunt super copias de illa Revisione…
+69	Solu «{0}» abet cursu; Applicare iscribet solu suas mutationes acceptatas.
+70	Proba de regla selecta
+71	Illas reglas fuerunt mutatas depost illu cursu de proba. Fac illu de novo per videre illas mutationes de istas reglas.
+72	Mutationes propositas: {0}. Concordantias: {1}. Documentos mutatos: {2}. Concordantias vacuas saltatas: {3}.
+73	↵
+74	Refutare
+75	Refutare totos
+76	Adiungere regla
+77	Regla {0}
+78	Documentos que illa regla leget
+79	Regla activa
+80	Concordantia
+81	Reglas
+82	Testu exactu
+83	Grande ≠ pittinnu
+84	Movere iosu
+85	Movere susu
+86	Nome
+87	Aduc non abet reglas. Adiunge una regla per comintiare.
+88	Tropare
+89	Espressione regulare
+90	Tollere regla
+91	Cambiare con
+92	{0}. {1}
+93	{0} · mutationes: {1}, concordantias: {2}
+94	{0} (non activa)
+95	{0} (non potet currere)
+96	Ambitu
+97	Cata documentu de contentu
+98	Documentos electos
+99	Solu parabolas integras
+100	Esportare reglas
+101	Reglas esportatas ad {1}: {0}.
+102	Illas reglas currunt in ordine de illa lista super illu testu de illos documentos de contentu de illa Revisione, numquam super suas tesseras. Unu cursu de proba non mutat nulla re; Applicare iscribet illas mutationes acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+103	Importare reglas
+104	Reglas importatas de {1}: {0}; fac de novo illu cursu de proba.
+105	Illas reglas non fuerunt esportatas: {0}
+106	Illas reglas non fuerunt importatas: {0}
+107	⇥
+108	{0}. Probas: {1}
+109	{0} · {1}
+110	fiducia alta
+111	fiducia bassa
+112	fiducia media
+113	− {0}
+114	+ {0}
+115	 
+116	; 
+117	{0}: {1}
+118	Proponet correctiones de testu OCR in cata documentu de contentu de illa Revisione. Cata regla dormit usque ad quando tu illa activas, et proponet una mutatione solu ubi illas probas illa sustinent. Notas, ligames et segnos vacuos con sensu se conservant. Una previsione leget copias de illa Revisione et de suas minutas validas. Revide cata proposta con suas probas, et postea applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+119	Iscriptura ASCII (con perdita)
+120	Iscribet in ASCII illas letteras con segnos, como đ per dj et ß per ss. Cata mutatione perdet informatione et portat unu monitu; una parabola sine iscriptura ASCII, como una parabola cirillica, remanet como est iscripta.
+121	{0} ⚠
+122	Serbicu: cirillicu ad latinu
+123	Normalizat illu testu de autore de cata documentu de contentu de illa Revisione, numquam suas tesseras, attributos, commentarios, codice aut indiritios. Una previsione leget copias de illa Revisione et de suas minutas validas; revide cata mutatione et applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+124	Normalizatione
+125	Serbicu: latinu ad cirillicu
+126	Sequit illas reglas documentatas sine dubiu.
+127	Iscribet in ASCII cata virguletta, cata segnu … et cata lineola, pro sistemas que non acceptant altra re.
+128	Puntuatione simplice
+129	Convertet parabolas integras de testu in lingua serbica. Testu in altra lingua, parabolas esternas, numeros romanos, codice et indiritios remanent como sunt iscriptos; unu lj, nj aut dž dubiosu aut unu possibile numeru romanu se convertet con unu monitu.
+130	Iscribet virgulettas, apostrofos, lineolas et puntos suspensos como illos iscribet illa lingua de cata testu: „…“ in serbicu, “…” in anglicu. Testu sine lingua sequit illa lingua de illu libru; unu segnu sine suu pariu remanet como est iscriptu.
+131	Puntuatione docta
+132	Convertere et testu sine lingua declarata
+133	Illa mutatione {0} ({1}) in {2} est {3}. {4}
+134	{0} · {1}
+135	{0}: «{1}» · {2}
+136	Laxatos como iscriptos
+137	Previsione
+138	Previde illas mutationes per videre illa lista. Nulla re se mutat ante que applicas illas acceptatas.
+139	Lectura de copias de illa Revisione…
+140	Illas optiones fuerunt mutatas depost illa previsione. Previde de novo per videre illas mutationes de istas optiones.
+141	Mutationes propositas: {0}. Documentos mutatos: {1}. Locos laxatos como iscriptos: {2}.
+142	Conservare ordines
+143	sine ruptura
+144	ruptura de pagina ante
+145	comintiat in pagina destra
+146	comintiat in pagina sinistra
+147	 / 
+148	Concordantia {0}: {1} in {2}, linea {3}, colomna {4}, elementu <{5}>, ancora #{6}. Illa fonte se mostrat como est iscripta; illu libru non est mutatu.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Previde illas ordinationes per videre que tropant. Una previsione non mutat nulla re.
+151	Illas ordinationes fuerunt mutatas depost illa previsione. Previde de novo per videre que tropant istas ordinationes.
+152	Previdet ubi illa impressione tropat initios de capitlos, rupturas de pagina, illu initiu de lectura, illa prima imagine et illas voces de contentu in cata documentu de illa ispina de illa Revisione. Una previsione leget copias de illa Revisione et de suas minutas validas et mostrat cata concordantia con suu documentu, linea, colomna et elementu. Nulla re in illu libru se mutat: Conservare ordines tenet istas ordinationes in illu profilu de impressione in unu passu, que illu Disfacere de illu inspectore tollet. Illu Originale numquam se mutat.
+153	Tropare istructura
+154	Initiu de capitlu ({0})
+155	Contentu, gradu {0}
+156	Regla de ruptura ({0})
+157	Prima imagine, laxata foras de illa impressione: {0}
+158	Illa lectura comintiat ic
+159	linea de super, {0}
+160	Initios de capitlos: {0}. Rupturas de pagina: {1}. Voces de contentu per gradu: {2}. Documentos non lectos: {3}.
+161	Documentos non lectos
+162	Adiungere gradu CSS
+163	Adiungere gradu HTML
+164	Adiungere gradu de motu
+165	Adiungere gradu de testu
+166	Grados de illu planu applicatos: {0}, ad documentos: {1}, in unu passu.
+167	Applicare grados electos
+168	{0} (pendet de una mutatione refutata)
+169	{0} (nova)
+170	{0}. {1} · {2}: «{3}» → «{4}»
+171	; 
+172	Documentos que illu planu mutat
+173	Mutationes propositas
+174	Non plus propositas depost una refutatione de ante: {0}
+175	Illu planu abet cursu de novo: mutationes iscriptas {0}, refutatas {1}, non plus propositas {2}.
+176	Lineas mutatas de illu documentu electu
+177	Proba de planu
+178	Illu cursu de proba fuit annullatu; nulla re fuit mutata.
+179	Illu planu non se potet applicare: {0}
+180	Illu planu fuit mutatu; fac unu cursu de proba ante de applicare illu.
+181	Gradu {0} de {1}: {2}
+182	Illu cursu de proba comintiat…
+183	Cursu de proba: grados {0}, mutationes {1}, documentos {2}. Aduc nulla re est applicata.
+184	Emendare reglas
+185	Esportare planu
+186	Importare planu
+187	Movere
+188	Tollere gradu
+189	{0}. {1}: mutationes {2}, documentos {3}
+190	{0}. {1}: refutatu — {2}
+191	{0}. {1}: non abet cursu
+192	Cursu de proba per gradu
+193	Illu gradu {0} curret super cata documentu de contentu.
+194	Illas reglas de illu gradu {0} fuerunt conservatas; curre illu planu de novo.
+195	Illu gradu {0} ora curret como gradu {1}.
+196	Illu gradu {0} est disactivatu.
+197	Illu gradu {0} curret de novo.
+198	Illu gradu {0} fuit tollitu de illu planu.
+199	Que abet factu cata gradu; illos grados electos se applicant
+200	{0}. {1} · {2} · reglas: {3}
+201	{0}. {1} · {2} · reglas: {3} · non activu
+202	Documentos de illu gradu electu (nullu electu: cata documentu de contentu)
+203	Illu gradu {0} curret super documentos electos: {1}.
+204	Grados de illu planu
+205	Activare aut disactivare
+206	Illas mutationes acceptatas laxant cata documentu como erat: nulla re fuit iscripta.
+207	Mutationes CSS acceptatas ({0}) applicatas ad illos documentos de illa Revisione ({1}) in unu passu; Disfacere illu tollet.
+208	Propostas euristicas acceptatas ({0}) applicatas ad illos documentos de illa Revisione ({1}) in unu passu; Disfacere illu tollet.
+209	Mutationes HTML acceptatas ({0}) applicatas ad illos documentos de illa Revisione ({1}) in unu passu; Disfacere illu tollet.
+210	Elementos motos: {0}, in documentos: {1}.
+211	Mutationes de normalizatione acceptatas ({0}) applicatas ad illos documentos de illa Revisione ({1}) in unu passu; Disfacere illu tollet.
+212	Illu proiectu fuit mutatu dum illa revisione de istructura erat aperta: suas ordinationes non fuerunt conservatas.
+213	Illas ordinationes de istructura fuerunt conservatas in illu profilu de impressione; illu Disfacere de illu inspectore illu tollet. Illu libru non fuit mutatu.
+214	Illu profilu de impressione ia abet istas ordinationes de istructura: nulla re fuit conservata.
+215	Mutationes de reglas acceptatas ({0}) applicatas ad illos documentos de illa Revisione ({1}) in unu passu; Disfacere illu tollet.
+216	Planu de automatione
+217	Grados esportatos ad {1}: {0}.
+218	Grados importatos de {1}: {0}.
+219	{0} non fuit importatu: {1}
+220	Automatione
+221	Planu
+222	Currere
+223	Illu planu de automatione aduc non abet grados.
+224	Illu cursu de proba de illu planu curret.
+225	Primu fac unu cursu de proba de illu planu.
+226	Elige ad menus unu gradu qui abet cursu.
+227	Illu ID {0} ia est usatu in istu documentu.
+228	Illu nome de una ancora debet essere unu ID XML validu: una lettera aut una linea bassa, et postea letteras, numeros, lineolas, puntos aut lineas bassas.
+229	Elige unu elementu in linea non vacuu et sustentu per disvolvere illu.
+230	Elige unu involucru in linea sustentu.
+231	Elige testu simplice, formatura sustenta aut illu istilu de illa meta.
+232	Illu testu in illa memoria de copias continet caracteres que non se potent conservare in XHTML.
+233	Illu contentu de illa memoria de copias est plus grande de illu limite. Incolla una selectione plus pittinna.
+234	Illa memoria de copias non abet testu sustentu de incollare.
+235	Illas tesseras in illa memoria de copias sunt nimis profundas. Incolla testu simplice.
+236	Istas massas selectas non se potent emendare iuntas sine perdere sua istructura aut identitate.
+237	Ista selectione non se potet dividere aut rumpere in lineas in Figura.
+238	Istas massas non se potent adunare sine perdere sua istructura aut suos attributos.
+239	Illa prima causa abet opus de una causa de lista ante illa per essere retracta.
+240	Illa meta de unu fragmentu debet nominare unu ID qui est in una materia XML.
+241	Illos ligames potent usare materias de illu libru aut URL esplicitos http, https, mailto et tel. URL esecutabiles et de altros generes sunt serratos.
+242	Iscribe una referentia de ligame sine ispatios ad initiu aut ad fine et sine caracteres de controllu.
+243	Ista lista continet altros elementos foras de causas de lista. Revide sua istructura in Codice.
+244	Per avantiare, illa lista de intus debet essere illu ultimu contentu de sua causa. Revide illu contentu depost illa in Codice.
+245	Pone illu cursore in testu de paragrafu aut de rubrica per insertare una ancora.
+246	Pone illu cursore intus in unu elementu XHTML aut selige suu contentu.
+247	Pone illu cursore intus in unu elementu aut una tessera XML.
+248	Pone illu cursore ubi vadet illa ruptura de tema, sine selectione.
+249	Illu profilu activu de validatione non permittet illa istructura incollata.
+250	Renominare tessera de fine
+251	Renominare tessera de initiu
+252	Renomina inter tesseras in linea sustentas aut inter tesseras de paragrafu et de rubrica. Elementos de istructura et elementos esternos se emendant solu in illa fonte.
+253	Pone illu cursore in unu elementu de illu corpu de illu documentu per emendare suos attributos.
+254	Selige paragrafos vicinos aut causas de una sola lista XHTML.
+255	Selige causas de lista per retragere aut avantiare illas.
+256	Primu selige illu contentu de fonte de involvere.
+257	{0} est duas vices in illa lista.
+258	{0} non est unu nome aut unu valore de attributu validu.
+259	Illu elementu fuit mutatu ante que suos attributos erant applicatos. Aperi Attributos de novo.
+260	Illu ID {0} ia est usatu in istu documentu.
+261	{0} non est unu ID validu; unu ID est unu nome XML sine ispatios et sine duos puntos.
+262	Ligames aut referentias de ID que aduc nominant {0}: {1}; muta illos, aut renomina illu ID.
+263	Una ruptura de tema vadet in testu de paragrafu aut inter massas de illu corpu aut de una sectione, non intus in rubricas, listas, tablas aut formatura in linea.
+264	Istu elementu continet massas aut contentu non sustentu; renomina illu in illa fonte.
+265	Disvolve solu contentu de frase sustentu intus in unu elementu qui illu potet tenere.
+266	Disvolvere tollere abet attributos como ID, lingua, classes aut referentias. Primu emenda illos in illa fonte.
+267	Involve solu contentu de frase completu intus in illu corpu XHTML; massas aut elementos non sustentos se emendant in illa fonte.
+268	Unu documentu de contentu EPUB debet abere una radice html in illu ispatiu de nomes XHTML.
+269	Una tessera XML non est completa.
+270	Elige una colomna intus in illa linea de fonte selecta.
+271	Elige una linea intus in illa fonte presente.
+272	Elige una carta EPUB, HTML aut XHTML.
+273	Elige una meta .epub pro illa copia revisa.
+274	Sintaxe CSS
+275	Illu documentu est plus grande de illu limite de 64 MiB.
+276	Materia EPUB duplicata: {0}
+277	Materia duplicata: {0}
+278	Illu EPUB apertu est plus grande de illu limite de mesura.
+279	Illu EPUB non abet in sua ispina documentos XHTML que se potent legere.
+280	In illu EPUB mancat META-INF/container.xml.
+281	In illu EPUB mancat illa carta de sarcina.
+282	In illu EPUB mancat illa via de illa sarcina.
+283	Illa fonte EPUB abet opus de una radice html in illu ispatiu de nomes XHTML.
+284	Esportare EPUB abet opus de unu EPUB de revisione.
+285	Esportare debet facere una copia revisa separata. Elige una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+286	Illa carta est plus grande de illu limite de 512 MiB.
+287	Via EPUB absoluta non valida.
+288	Sintaxe CSS non valida.
+289	Linea {0}, colomna {1}: {2}
+290	{0}: {1}
+291	Documentu mancante in illa ispina: {0}
+292	Solu documentos de contentu HTML/XHTML se potent emendare.
+293	Ic se potent aperire solu referentias ad materias de istu libru carricatu.
+294	Illa meta de illa referentia non est una materia de istu libru carricatu: {0}
+295	Ista materia non se potet registrare in illu manifestu de illu EPUB de revisione.
+296	Illu contentu de illa materia debet essere initiatu.
+297	Illu manifestu abet pro ista materia registros qui pugnant inter se. Solve illos in Codice ante de emendare illa.
+298	Illa materia non est plus: {0}
+299	Illa via de illa materia exit foras de illu libru.
+300	Selige unu documentu de contentu HTML/XHTML.

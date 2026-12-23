@@ -1,0 +1,300 @@
+2101	Expresia XPath „{0}” calculează un număr, un text sau o valoare de adevăr în loc să selecteze elemente.
+2102	„{0}” nu este o expresie XPath 1.0 validă.
+2103	Expresia XPath depășește limita de caractere: {0}.
+2104	Expresia XPath „{0}” apelează „{1}”, care nu este o funcție XPath 1.0.
+2105	Expresia XPath „{0}” depășește limita de elemente găsite: {1} într-un document sau {2} în carte. Restrângeți-o înainte de a fi folosită la ieșire.
+2106	Expresia XPath „{0}” depășește limita de expresii regulate diferite: {1}. Restrângeți-o înainte de a fi folosită la ieșire.
+2107	Expresia XPath „{0}” transmite către re:test „{1}” cu indicatorii „{2}”, ceea ce nu este o expresie regulată cu indicatorii g și i.
+2108	Expresia XPath „{0}” s-a oprit: expresia regulată „{1}” a rulat mai mult de {2} ms pentru un singur text.
+2109	Expresia XPath „{0}” folosește prefixul „{1}”, care nu este definit. Prefixele definite sunt {2}.
+2110	Expresia XPath „{0}” selectează text, atribute sau alte noduri care nu sunt elemente.
+2111	Expresia XPath „{0}” folosește variabila „{1}”; detectarea structurii nu are variabile.
+2112	Alegeți un fișier .zip pentru diagnosticul imprimării.
+2113	Alegeți un fișier .pdf pentru imprimare.
+2114	Alegeți un fișier .bpprint pentru profilul de imprimare.
+2115	Alegeți un fișier .txt pentru raportul de imprimare.
+2116	Imaginea de copertă înlocuitoare „{0}” nu există. La imprimare se folosește coperta proprie a cărții.
+2117	Imaginea de copertă înlocuitoare „{0}” nu este indicată printr-o cale absolută. La imprimare se folosește coperta proprie a cărții.
+2118	Imaginea de copertă înlocuitoare „{0}” nu este o imagine PNG, JPEG, GIF sau WebP. La imprimare se folosește coperta proprie a cărții.
+2119	Imaginea de copertă înlocuitoare „{0}” depășește {1} MB. La imprimare se folosește coperta proprie a cărții.
+2120	Imaginea de copertă înlocuitoare „{0}” nu poate fi citită. La imprimare se folosește coperta proprie a cărții.
+2121	Diagnosticul imprimării BookProof, cu textul cărții.\nPersoana care a salvat aceste fișiere a ales să includă textul cărții: constatările, raportul și etapele păstrate conțin ce scrie în carte. Partajați-le numai acolo unde cartea poate fi partajată.\n
+2122	Diagnosticul imprimării BookProof, fără textul cărții.\nAceste fișiere conțin setările de imprimare, verificările PDF-ului scris, fonturile, casetele de pagină și imaginile lui, precum și tipurile constatărilor. Setările cu text liber, explicațiile constatărilor, căile documentelor, precum și textul și valorile atributelor din etapele păstrate sunt omise sau înlocuite cu lungimea lor între paranteze.\n
+2123	Familia de fonturi „{0}” nu este instalată și cartea nu o furnizează. La imprimare se folosește un font de rezervă.
+2124	Licența fontului „{0}” nu permite încorporarea (OS/2 fsType {1}).
+2125	Licența fontului „{0}” permite numai încorporarea fontului întreg (OS/2 fsType {1}), iar PDF-ul încorporează fonturile doar ca subseturi.
+2126	Licența fontului „{0}” permite numai încorporarea bitmapurilor (OS/2 fsType {1}), iar PDF-ul încorporează contururi.
+2127	Fișierul nu este un document de pachet OPF.
+2128	Fișierul OPF nu conține metadate folosite la imprimare.
+2129	CSS doar pentru imprimare, linia {0}: @import nu este folosit, deoarece acest CSS nu încarcă alte foi de stil.
+2130	CSS-ul doar pentru imprimare are un bloc, un șir, un comentariu sau o paranteză care nu se închide; nu se folosește nimic din el.
+2131	CSS doar pentru imprimare, linia {0}: „{1}” nu este folosit, deoarece acest CSS nu indică resurse.
+2132	CSS doar pentru imprimare, linia {0}: {1} nu este folosit. Acest CSS acceptă reguli de stil, @media, @supports și @page.
+2133	CSS doar pentru imprimare, linia {0}: „{1}” nu este folosit, deoarece ar putea rula un script sau își ascunde valoarea printr-o secvență escape.
+2134	CSS-ul doar pentru imprimare depășește limita de caractere: {0}; nu se folosește nimic din el.
+2135	Harta paginilor, linia {0}: „{1}” nu este o aliniere; scrieți center, outside sau inside.
+2136	Harta paginilor, linia {0}: „{1}” nu este eticheta unei prime pagini: scrieți none, un număr până la {2} sau un număr roman până la {3}, opțional după un prefix; prefixul dinaintea unui număr roman se termină cu altceva decât o literă.
+2137	Harta paginilor, linia {0}: „{1}” nu este un interval de pagini: paginile fizice se numără de la 1 la {2}, iar un interval nu se poate termina înainte de a începe.
+2138	Harta paginilor, linia {0}: paginile {1} sunt deja numerotate de o linie anterioară; acest interval nu se aplică.
+2139	Harta paginilor, linia {0}: „{1}” nu este un interval de pagini, o variantă de antet sau subsol ori o aliniere; nu se aplică.
+2140	Harta paginilor, linia {0}: „{1}” repetă ce indică o linie anterioară; nu se aplică.
+2141	Harta paginilor depășește limita de instrucțiuni: {0}; instrucțiunile de după această limită nu se aplică.
+2142	Profilul indică PDF/UA-1, dar fișierul nu declară conformitatea.
+2143	{0} × {1} mm
+2144	Fișierul declară {0}, dar contrazice acest lucru: {1}
+2145	Profilul indică {0}, dar fișierul declară {1}.
+2146	Fișierul declară {0}. Declarația aparține motorului de imprimare și este verificată aici numai pentru cerințele de mai sus; niciun validator independent, precum veraPDF, nu a verificat acest fișier.
+2147	Figuri din fișierul cu taguri fără text alternativ: {0}; imaginile cărții au nevoie de un text alternativ care să le descrie.
+2148	Fontul {0} nu este încorporat în fișier; un vizualizator sau o imprimantă îl înlocuiește cu un font propriu.
+2149	Fonturi în fișier: {0}, încorporate: {1}, ca subseturi: {2}: {3}.
+2150	Titluri din fișierul cu taguri care sar un nivel: {0}.
+2151	O imagine de pe pagina {0} se imprimă la {1} ppi ({2} × {3} px pe {4} × {5} mm), sub cei {6} ppi indicați în profil: imaginea din carte are prea puțini pixeli.
+2152	Imagini plasate în fișier: {0}; cea mai mică rezoluție este de {1} ppi; imaginile desenate mai mici decât pixelii lor sunt reeșantionate la {2}.
+2153	nimic: se păstrează așa cum sunt în carte
+2154	nu cere vizualizatoarelor să îi afișeze titlul.
+2155	nu toate fonturile sunt încorporate.
+2156	nu indică nicio limbă.
+2157	nu indică faptul că are conținutul marcat.
+2158	nu indică nicio intenție de ieșire.
+2159	nu are arbore de structură.
+2160	nu are metadate XMP.
+2161	Profilul indică un adaos de tăiere de {0} mm, dar fișierul nu are casetă de adaos: paginile lui se termină la linia de tăiere.
+2162	niciuna
+2163	nicio conformitate
+2164	Profilul cere un PDF cu taguri, dar fișierul nu are arbore de structură.
+2165	Pagini în fișier: {0}; casetă media {1}, casetă de format finit {2}, casetă de adaos {3}.
+2166	Pagina {0} a fișierului are {1}; profilul indică {2} × {3} mm.
+2167	Tabele din fișierul cu taguri fără celulă de antet: {0}.
+2168	Fișierul are taguri; elemente de structură: {0} ({1}).
+2169	Coperta încorporată are nevoie de un nume de fișier valid și de o imagine acceptată de cel mult 1 MiB.
+2170	Data publicării „{0}” nu este o dată precum 2026-05-01. PDF-ul nu indică nicio dată a publicării.
+2171	Paginile selectate nu sunt indicate. Scrieți-le în intervalul de pagini particularizat, de exemplu 5-9, 12 sau 20-, ori alegeți toate paginile.
+2172	„{0}” din intervalul de pagini particularizat nu indică nicio pagină. Scrieți numere de pagină și intervale, de exemplu 5-9, 12 sau 20-.
+2173	Intervalul de pagini particularizat „{0}” nu indică nicio pagină a acestei imprimări. Ultima ei pagină este {1}.
+2174	Intervalul de pagini particularizat „{0}” trece de ultima pagină, {1}. Ieșirea se încheie cu acea pagină.
+2175	Evaluarea „{0}” nu este un număr de stele de la 0 la {1}. PDF-ul nu indică nicio evaluare.
+2176	Profilul omite coperta, așa că imaginea de copertă înlocuitoare nu se imprimă.
+2177	Cartea are propria pagină de copertă și profilul o preferă, așa că imaginea de copertă înlocuitoare nu se imprimă. Dezactivați „Preferare imagine de copertă din sursă” pentru a imprima înlocuitoarea.
+2178	Profilul generează o pagină de titlu în locul copertei, așa că imaginea de copertă înlocuitoare nu se imprimă.
+2179	Setare de imprimare necunoscută: {0}
+2180	Setarea de imprimare „{0}” nu acceptă valoarea {1}.
+2181	„{0}” din lista proprietăților CSS de eliminat nu este un nume de proprietate; este ignorat.
+2182	Descriere
+2183	ISBN
+2184	Limbă
+2185	Data publicării
+2186	Editură
+2187	Serie
+2188	O dimensiune de hârtie particularizată are nevoie de laturi între {0} mm și {1} mm.
+2189	Diagnosticul imprimării trebuie salvat în alt fișier decât o carte sau o sursă deschisă.
+2190	Imprimarea nu are pagini de scris.
+2191	PDF-ul scris nu poate fi recitit pentru a-i verifica conținutul.
+2192	PDF-ul trebuie salvat în alt fișier decât o carte sau o sursă deschisă.
+2193	Fișierul nu este un profil de imprimare BookProof.
+2194	Fișierul profilului de imprimare depășește limita de caractere: {0}.
+2195	Profilul de imprimare trebuie salvat în alt fișier decât o carte sau o sursă deschisă.
+2196	Un profil de imprimare are nevoie de un nume; limita de caractere: {0}.
+2197	Regulile de transformare ale profilului de imprimare nu sunt valide.
+2198	Raportul de imprimare trebuie salvat în alt fișier decât o carte sau o sursă deschisă.
+2199	Numărul maxim de profiluri de imprimare care pot fi păstrate: {0}.
+2200	Fișierele de profil de imprimare cu versiunea {0} nu sunt acceptate.
+2201	Fiecare margine particularizată trebuie să fie între 0 și {0} µm.
+2202	Acest computer nu are un serviciu de imprimare.
+2203	Imprimanta nu a acceptat imprimarea: {0}
+2204	Nu răspunde.
+2205	Browserul nu a afișat imprimarea. Permiteți acestei pagini să deschidă file sau folosiți „Export PDF” și imprimați fișierul.
+2206	{0} · {1} × {2} px la {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, fără ecran fix
+2208	{0} ({1})
+2209	Mutare
+2210	Numită și {0}.
+2211	Laturile dimensiunii proprii pot avea între {0:0.###} și {1:0.###} {2}.
+2212	Nicio dimensiune de hârtie nu corespunde cu „{0}”. Dimensiunile pot fi tastate mai jos.
+2213	Căutați A5, JIS, ANSI, plic, dimensiuni…
+2214	{0} · catalog
+2215	{0} particularizat
+2216	Arhitectură (ARCH)
+2217	Formate finite de carte
+2218	Canada (CAN/CGSB)
+2219	Carduri
+2220	China (GB/T 148)
+2221	Plicuri (seria C, DL)
+2222	Seria ISO A
+2223	Seria ISO B
+2224	Formate ISO netăiate (RA, SRA)
+2225	Japonia (seria JIS B)
+2226	America de Nord
+2227	Fotografii
+2228	Suedia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	convenție comercială
+2232	plic
+2233	istoric
+2234	netăiat
+2235	Dimensiuni particularizate…
+2236	Mai multe dimensiuni de hârtie…
+2237	Folosire dimensiune
+2238	×
+2239	Înălțime particularizată
+2240	Lățime particularizată
+2241	Hârtie favorită
+2242	Format de hârtie
+2243	Găsire hârtie după nume, standard sau dimensiune
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Convenție comercială, nu standard: tipografiile o pot tăia la dimensiuni ușor diferite.
+2247	Dimensiuni proprii.
+2248	{0}, standard retras. {1} specifică în continuare dimensiunea.
+2249	{0}, standard în vigoare.
+2250	{0}, standard retras.
+2251	Un plic, nu o pagină de carte.
+2252	Hârtie netăiată, care se taie la o dimensiune mai mică după imprimare.
+2253	Adăugat pentru imprimare
+2254	Ieșire pregătită
+2255	Sursă
+2256	Comparare în spațiul de lucru
+2257	blocuri modificate: {0}
+2258	Selectarea unei modificări îi afișează pagina. Enter sau un dublu clic îi deschide sursa în EPUB.
+2259	Modificare
+2260	Omis de la imprimare
+2261	Niciun bloc al cărții nu a fost modificat pentru imprimare. Tipografia și setările de pagină se văd pe pagini.
+2262	Doar la imprimare; fișierul EPUB rămâne așa cum este
+2263	p. {0}
+2264	Modificările sunt enumerate după ce este pregătită întreaga imprimare.
+2265	{0}. Sursă: {1} Ieșire pregătită: {2}
+2266	[spații neseparatoare: {0}]
+2267	Structură
+2268	Stil
+2269	Blocuri ale cărții modificate pentru imprimare: {0}. Fișierul EPUB rămâne așa cum este.
+2270	Text
+2271	Modificări de pregătire
+2272	2 pe coală
+2273	Dimensiune reală
+2274	Toate paginile
+2275	ASCII (cu pierderi)
+2276	La sursă
+2277	Început
+2278	La marginea de legare
+2279	Titlul cărții
+2280	Broșură
+2281	Ambele
+2282	Josul paginii
+2283	Centru
+2284	Titlul capitolului
+2285	cicero
+2286	cm
+2287	Continuu
+2288	Pagina curentă
+2289	Particularizat
+2290	Declarat / automat
+2291	Detaliat
+2292	px de dispozitiv
+2293	didot
+2294	Sfârșit
+2295	Sfârșitul cărții
+2296	Sfârșitul capitolului
+2297	Încadrare pe coală
+2298	Forțare reguli XPath
+2299	Generare din titluri
+2300	Pagină de titlu generată
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Stânga-dreapta
+2305	Vedere
+2306	Stânga
+2307	Latura lungă
+2308	Manual
+2309	mm
+2310	Grilă N pe coală
+2311	Niciunul
+2312	Normal
+2313	Dezactivat
+2314	Omitere
+2315	Sfârșit de pagină
+2316	Număr de pagină
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Reluare la fiecare capitol
+2323	Punctuație simplă
+2324	Portret
+2325	Păstrare
+2326	pt
+2327	Recto
+2328	Dreapta
+2329	Linie
+2330	Selecție
+2331	Secvențial
+2332	Sârbă, chirilic → latin
+2333	Latura scurtă
+2334	Fasciculă de 16
+2335	Fasciculă de 32
+2336	Fasciculă particularizată
+2337	Punctuație tipografică
+2338	Ca în carte
+2339	Sursă / existent
+2340	Sus
+2341	Urmărire
+2342	Folosire existent
+2343	UTF-16
+2344	UTF-8
+2345	Verso
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Dimensiune reală
+2350	Adăugare regulă de transformare
+2351	Setări PDF avansate
+2352	Aliniere la imprimare: centru
+2353	Aliniere la imprimare: stânga-dreapta
+2354	Aliniere la imprimare: stânga
+2355	Aliniere la imprimare: dreapta
+2356	Toate regulile de transformare
+2357	Margine de legare
+2358	Adaos de tăiere și margini ale imprimantei
+2359	Divizare cuvinte lungi
+2360	Spațiu între coloane
+2361	Coloane
+2362	Înainte și după
+2363	Comparare modificări de pregătire
+2364	Cuprins imprimat
+2365	Raport de conversie
+2366	Exemplare
+2367	Imprimare copertă
+2368	Mod copertă
+2369	Semne de tăiere
+2370	CSS de imprimare
+2371	Eliminare cratime de la capăt de rând
+2372	Detectare capitole
+2373	Detectare titluri
+2374	Diagnostic de conversie
+2375	Imprimare
+2376	Față-verso
+2377	Export PDF
+2378	Eliminare margini false
+2379	Filtrare stiluri
+2380	Prima imagine și textul alternativ
+2381	Indentul primului rând la imprimare
+2382	Încadrare pagină
+2383	Font de imprimare
+2384	Mărire font de imprimare
+2385	Scară, familii și încorporare fonturi
+2386	Micșorare font de imprimare
+2387	Dimensiune font de imprimare
+2388	Colontitlu inferior
+2389	Note de subsol la imprimare
+2390	Spațiu la cotor
+2391	Colontitlu
+2392	Procesare euristică
+2393	Activare procesare euristică
+2394	Despărțire în silabe
+2395	Impoziție
+2396	Index imprimat
+2397	Codificare de intrare
+2398	Examinare modificări de pregătire
+2399	Inspector setări de imprimare
+2400	Păstrare împreună
