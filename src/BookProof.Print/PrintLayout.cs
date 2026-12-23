@@ -218,11 +218,11 @@ public sealed record PrintFontUse( string Family, string Face, FontEmbeddingRigh
 /// <summary>A print layout and the PDF drawn from it.</summary>
 public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf )
 {
+    /// <summary>What the PDF says of itself, which the sheets imposed from it (#688) and a part taken out of either (#418) say too.</summary>
+    public required PrintPdfIdentity PdfIdentity { get; init; }
+
     /// <summary>The stages of the conversion where <c>debugStages</c> keeps them for the diagnostics (#596); null otherwise.</summary>
     public PrintStages? Stages { get; init; }
-
-    /// <summary>The creation date the PDF states, null where it states none; imposed sheets of the PDF state it too (#688).</summary>
-    public DateTimeOffset? CreationDate { get; init; }
 
     /// <summary>The paper the pages were asked for (#427).</summary>
     public PrintPageSize? Paper { get; init; }

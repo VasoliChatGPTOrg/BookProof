@@ -24,7 +24,14 @@ internal sealed class RibbonMenu : IDisposable
         {
         }, Nothing, Nothing );
         Dictionary<string, Control> tracked = [];
-        Ribbon = new( () => editor, tracked.Add, Host, Host, Host, openCatalog ?? ( ( _, _ ) => throw new NotSupportedException() ), ( _, title, _ ) => title );
+        Ribbon = new( () => editor,
+            tracked.Add,
+            Host,
+            Host,
+            Host,
+            openCatalog ?? ( ( _, _ ) => throw new NotSupportedException() ),
+            ( _, _ ) => throw new NotSupportedException(),
+            ( _, title, _ ) => title );
         Opener = Assert.IsType<SplitButton>( Ribbon.Create( new( command, PrintRibbonSize.Large ) ) );
         Assert.Same( Opener, tracked[ command ] );
         Assert.Equal( command, Opener.Tag );

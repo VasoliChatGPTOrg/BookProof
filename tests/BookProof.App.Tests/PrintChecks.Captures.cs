@@ -270,12 +270,12 @@ public sealed partial class PrintChecks
         } );
 
     /// <summary>
-    /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>
-    /// runs once, <paramref name="show"/> before each capture.
+    /// Renders the print settings inspector in the Print workspace in every theme: <paramref name="prepare"/> runs once,
+    /// <paramref name="show"/> before each capture. The book is the demo book, whose print is one page, unless <paramref name="open"/> opens another.
     /// </summary>
-    private void CapturePrintInspector( GuiCaptureReport report, string name, Action<StudioWindow> prepare, Action<StudioWindow> show )
+    private void CapturePrintInspector( GuiCaptureReport report, string name, Action<StudioWindow> prepare, Action<StudioWindow> show, Func<StudioWindow>? open = null )
     {
-        var studio = OpenDemoDesign();
+        var studio = ( open ?? OpenDemoDesign )();
         Execute( studio, "workspace-print" );
         prepare( studio );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )

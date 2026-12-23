@@ -187,6 +187,18 @@ Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fonto
   <data name="PrintPublicationDateNotValid" xml:space="preserve">
     <value>Datum izdanja „{0}“ nije datum kao što je 2026-05-01. PDF ne navodi datum izdanja.</value>
   </data>
+  <data name="PrintRangeEmpty" xml:space="preserve">
+    <value>Izabrane strane nisu navedene. Navedite ih u prilagođenom opsegu strana, na primer 5-9, 12 ili 20-, ili izaberite sve strane.</value>
+  </data>
+  <data name="PrintRangeNotReadable" xml:space="preserve">
+    <value>„{0}“ u prilagođenom opsegu strana ne navodi strane. Navedite brojeve strana i opsege, na primer 5-9, 12 ili 20-.</value>
+  </data>
+  <data name="PrintRangeOutsidePrint" xml:space="preserve">
+    <value>Prilagođeni opseg strana „{0}“ ne navodi nijednu stranu ove štampe. Poslednja strana je {1}.</value>
+  </data>
+  <data name="PrintRangePastEnd" xml:space="preserve">
+    <value>Prilagođeni opseg strana „{0}“ prelazi poslednju stranu, {1}. Izlaz se završava tom stranom.</value>
+  </data>
   <data name="PrintRatingNotValid" xml:space="preserve">
     <value>Ocena „{0}“ nije broj zvezdica od 0 do {1}. PDF ne navodi ocenu.</value>
   </data>

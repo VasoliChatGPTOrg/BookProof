@@ -182,8 +182,11 @@ public sealed class PrintSettingsPanel
     /// <summary>The profile as edited so far.</summary>
     public PrintProfile Profile { get; private set; }
 
-    /// <summary>The last change of the profile that undo would return, whose profile before it the print can be compared with (#591).</summary>
+    /// <summary>The last change of the profile that undo would return.</summary>
     public PrintProfileChange? LastChange => _history.NextUndo;
+
+    /// <summary>The last change of the profile that changed the print, which can be compared with the print of the profile before it (#591).</summary>
+    public PrintProfileChange? LastLayoutChange => _history.LastLayoutChange;
 
     /// <summary>
     /// Raised once with the profile after each committed change: a field's edit or reset, a category or group reset, a

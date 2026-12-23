@@ -7,6 +7,7 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     Func<PrintRibbonCommand, Button> small,
     Func<PrintRibbonCommand, Button> icon,
     Action<string, PaperCatalogStart> openPaperCatalog,
+    Action<PrintSettingCategory, string?> reveal,
     Func<string, string, bool?, string> describe )
 {
     public IReadOnlyDictionary<string, PrintRibbonCommand> Commands { get; } =
@@ -16,7 +17,7 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     {
         track( id, control );
         DescribeControl( Commands[ id ], control );
-    } );
+    }, reveal );
 
     public Control Create( PrintRibbonPlacement placement )
     {

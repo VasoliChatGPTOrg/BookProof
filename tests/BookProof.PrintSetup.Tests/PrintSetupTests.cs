@@ -139,6 +139,7 @@ public sealed class PrintSetupTests
             _ => small,
             _ => icon,
             ( _, _ ) => throw new InvalidOperationException(),
+            ( _, _ ) => throw new InvalidOperationException(),
             ( _, title, _ ) => title );
         Assert.Same( large, ribbon.Create( new( "print-contents", PrintRibbonSize.Large ) ) );
         Assert.Same( small, ribbon.Create( new( "print-toc-detection", PrintRibbonSize.Small ) ) );
@@ -557,7 +558,7 @@ public sealed class PrintSetupTests
         {
         } );
         Dictionary<string, List<Control>> fields = new( StringComparer.Ordinal );
-        PrintRibbonFields ribbon = new( () => editor, ( id, control ) => fields.Add( id, [ control ] ) );
+        PrintRibbonFields ribbon = new( () => editor, ( id, control ) => fields.Add( id, [ control ] ), ( _, _ ) => throw new InvalidOperationException() );
         var gutter = PrintRibbonCommands.Create().Single( command => command.Id == "print-gutter" );
         ribbon.Create( gutter );
         ribbon.Refresh( [ gutter ], fields );
@@ -686,7 +687,8 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public PrintPreviewOptions Options { get; } = new();
 
-    public bool PreviewOffered => true;
+    /// <summary>Whether the workspace that shows the preview is open, as the Print workspace is.</summary>
+    public bool PreviewOffered { get; set; } = true;
 
     public Func<BookSnapshot, PrintArtifacts>? Render { get; set; }
 
@@ -707,6 +709,12 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
     public void Report( string message ) => Status = message;
 
     public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
+
+    /// <summary>Answers for a part of a print (#418).</summary>
+    public Func<PrintOutputPart, Task<ImmutableArray<byte>>>? Take { get; set; }
+
+    public Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
+        Take?.Invoke( part ) ?? throw new NotSupportedException();
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
 
@@ -735,9 +743,18 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public Task WriteProfileAsync( PrintProfile profile, string path ) => throw new NotSupportedException();
 
-    public Task<string?> SavePathAsync( PrintDestination destination ) => throw new NotSupportedException();
+    public Func<Task<string?>>? PickOutput { get; set; }
 
-    public Task WritePdfAsync( ImmutableArray<byte> pdf, string path ) => throw new NotSupportedException();
+    public Task<string?> SavePathAsync( PrintDestination destination ) => PickOutput?.Invoke() ?? throw new NotSupportedException();
+
+    /// <summary>The PDFs an export wrote, in order.</summary>
+    public List<ImmutableArray<byte>> Written { get; } = [];
+
+    public Task WritePdfAsync( ImmutableArray<byte> pdf, string path )
+    {
+        Written.Add( pdf );
+        return Task.CompletedTask;
+    }
 
     public Task WriteReportAsync( string report, string path ) => throw new NotSupportedException();
 

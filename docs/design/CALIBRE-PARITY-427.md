@@ -30,8 +30,8 @@ option lives in BookProof; it does not claim that a setting reproduces Calibre's
 | Not applicable | The option has no effect in EPUB→PDF conversion. | 1 |
 | Gap | No BookProof setting or feature covers the option. | 0 |
 
-**Not applied in BookProof.** `range`, `rangeCustom` and `copies` are registered but marked not applied; #418
-owns them. No Calibre EPUB→PDF option maps to them.
+**Not applied in BookProof.** `copies` is registered but marked not applied; #418 owns it. No Calibre EPUB→PDF
+option maps to it.
 
 ## Matrix
 

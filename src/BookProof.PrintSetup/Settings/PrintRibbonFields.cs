@@ -3,7 +3,10 @@ using Avalonia.Automation;
 namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>Binds the visible ribbon fields to the same effective values and undo history as the inspector.</summary>
-public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<string, Control> track )
+/// <param name="current">The profile the fields show and edit.</param>
+/// <param name="track">Takes each field the ribbon shows, by its command.</param>
+/// <param name="reveal">Shows a setting in the inspector.</param>
+public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<string, Control> track, Action<PrintSettingCategory, string?> reveal )
 {
     /// <summary>Set while the print ribbon fields show the profile, so that what they are given is not taken as an edit.</summary>
     private readonly SuppressionScope _showingPrintFields = new();
@@ -72,6 +75,17 @@ public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<
         if ( _showingPrintFields.Suppressed || current().StatusOf( definition.Key ).Effective.Value == value )
             return;
         current().Edit( definition.Key, value, definition.Key );
+        RevealNeeded( definition, value );
+    }
+
+    /// <summary>Leads to what a choice needs and nobody has stated yet, as "Selection" needs the pages it stands for (#418): the ribbon has no field for them.</summary>
+    private void RevealNeeded( PrintSettingDefinition definition, PrintSettingValue value )
+    {
+        var needed = PrintSettingRegistry.All.FirstOrDefault( setting => setting.AppliesWhen == definition.Key && setting.AppliesWhenChoice is { } choice && choice == value.Text );
+        if ( needed is not null && current().StatusOf( needed.Key ).Effective.Value.Text is not { Length: > 0 } )
+        {
+            reveal( needed.Category, needed.Key );
+        }
     }
 
     /// <summary>Shows each print ribbon field's resolved value, and where it comes from in its tooltip and item status.</summary>

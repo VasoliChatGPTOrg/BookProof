@@ -43,7 +43,10 @@ public static class PrintProblemText
     /// positions that hold no page, and how much of its count a short last signature holds. Sheets with a problem are not
     /// printed, so nothing is said of them.
     /// </summary>
-    public static IEnumerable<string> SheetFacts( PrintArtifacts print )
+    public static IEnumerable<string> SheetFacts( PrintArtifacts print ) => SheetFacts( print, PrintOutputPart.All( print, PrintPreviewSurface.Sheets ) );
+
+    /// <summary>What the sheets of a part of a print (#418) add to its pages or change about them; what concerns only the other sheets is left out.</summary>
+    public static IEnumerable<string> SheetFacts( PrintArtifacts print, PrintOutputPart part )
     {
         var sheets = print.Sheets;
         if ( !sheets.Problems.IsEmpty )
@@ -56,12 +59,12 @@ public static class PrintProblemText
             yield return ControlsText.Format( PrintSetupText.PrintSheetScaled, ( sheets.Scale.Factor * Percent ).ToString( ScaleFormat, CultureInfo.CurrentCulture ) );
         }
 
-        if ( sheets.BlankPages is var blanks and > 0 )
+        if ( part.Units.Sum( side => sheets.Sides[ side ].Pages.Count( page => page is null ) ) is var blanks and > 0 )
         {
             yield return ControlsText.Format( PrintSetupText.PrintSheetBlankPages, blanks );
         }
 
-        if ( sheets.SignatureRemainder( print.PageCount ) is { } remainder )
+        if ( part.Prints( print.PageCount - 1 ) && sheets.SignatureRemainder( print.PageCount ) is { } remainder )
         {
             yield return ControlsText.Format( PrintSetupText.PrintSheetSignatureRemainder, remainder, sheets.Settings.SignaturePages );
         }
@@ -125,9 +128,16 @@ public sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string
 /// printed as the book and the profile state it. Beside the findings of the layout it states what the written PDF
 /// actually holds, read back from its bytes (<see cref="PrintPdfInspection"/>): its page boxes against the size and bleed
 /// of the profile, its fonts, the resolution of its images, its tagged structure and the conformance it claims, a claim
-/// the file contradicts blocking the output. The report reads the print; it changes neither the print nor the book.
+/// the file contradicts blocking the output. An output that writes only a part of the print (#418) is described by that part:
+/// it is named, its own PDF is read, and what the layout found on other pages is left out. The report reads the print; it changes
+/// neither the print nor the book.
 /// </summary>
-public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
+/// <param name="Print">The whole print.</param>
+/// <param name="Profile">The profile the print was laid out with.</param>
+/// <param name="Part">The pages of the book, or the sides of its sheets, that the output writes.</param>
+/// <param name="Pdf">The PDF the output writes; empty where it cannot be written.</param>
+/// <param name="Items">What the report states.</param>
+public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintOutputPart Part, ImmutableArray<byte> Pdf, ImmutableArray<PrintPreflightItem> Items )
 {
     /// <summary>An odd and an even page: every other page repeats the margins of one of them.</summary>
     private const int OddAndEvenPage = 2;
@@ -138,11 +148,11 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
     /// <summary>The statements about the written PDF, which the items include.</summary>
     public ImmutableArray<PrintPdfCheck> Checks { get; private init; } = [];
 
-    /// <summary>The PDF the output of this surface writes: the pages of the book, or the sides of its sheets.</summary>
-    public ImmutableArray<byte> Pdf => Print.Pdf( Surface );
+    /// <summary>Whether the output writes the pages of the book, or the sides of its sheets.</summary>
+    public PrintPreviewSurface Surface => Part.Surface;
 
     /// <summary>The count of PDF pages the output writes.</summary>
-    public int OutputPages => Surface == PrintPreviewSurface.Sheets ? Print.Sheets.Sides.Length : Print.PageCount;
+    public int OutputPages => Part.Units.Length;
 
     public bool CanWrite => Items.All( item => item.Severity != PrintPreflightSeverity.Blocking );
 
@@ -175,25 +185,37 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         ToText() ),
         includesBookText );
 
-    public static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
+    /// <summary>The preflight of the output of a whole print.</summary>
+    public static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
+        Create( print, profile, PrintOutputPart.All( print, surface ), print.Pdf( surface ) );
+
+    /// <summary>The preflight of the output of a part of a print.</summary>
+    /// <param name="print">The whole print.</param>
+    /// <param name="profile">The profile it was laid out with.</param>
+    /// <param name="part">The part the output writes.</param>
+    /// <param name="pdf">The PDF of that part; empty where there is none.</param>
+    public static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintOutputPart part, ImmutableArray<byte> pdf )
     {
+        var surface = part.Surface;
         List<PrintPreflightItem> items = [];
         if ( print.PageCount == 0 )
         {
             items.Add( new( PrintPreflightSeverity.Blocking, PrintSetupText.PrintPreviewNoPages ) );
         }
 
+        items.AddRange( RangeItems( part ) );
+
         // Sheets that cannot be imposed stop the output of sheets; the pages of the book can still be written.
         var sheetSeverity = surface == PrintPreviewSurface.Sheets ? PrintPreflightSeverity.Blocking : PrintPreflightSeverity.Note;
         items.AddRange( print.Sheets.Problems.Select( problem => new PrintPreflightItem( sheetSeverity, PrintProblemText.Of( problem, print ) ) ) );
         if ( surface == PrintPreviewSurface.Sheets )
         {
-            items.AddRange( PrintProblemText.SheetFacts( print ).Select( fact => new PrintPreflightItem( PrintPreflightSeverity.Note, fact ) ) );
+            items.AddRange( PrintProblemText.SheetFacts( print, part ).Select( fact => new PrintPreflightItem( PrintPreflightSeverity.Note, fact ) ) );
         }
 
-        items.AddRange( MarginProblems( print, profile, surface ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
+        items.AddRange( MarginProblems( print, profile, part ).Select( problem => new PrintPreflightItem( PrintPreflightSeverity.Warning, PrintProblemText.Of( problem ) ) ) );
 
-        items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
+        items.AddRange( Findings( print, part ).Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
         if ( print.PreparationChanges is { IsEmpty: false } changes )
         {
             items.Add( new( PrintPreflightSeverity.Note, PreparationNote( changes ) ) );
@@ -205,8 +227,8 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             items.Add( new( PrintPreflightSeverity.Note, ErrorText.Format( PrintSetupText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
         }
 
-        var ( inspection, checks ) = Inspect( print, profile, surface );
-        if ( print.Pdf( surface ).IsDefaultOrEmpty && items.All( item => item.Severity != PrintPreflightSeverity.Blocking ) )
+        var ( inspection, checks ) = Inspect( print, profile, surface, pdf );
+        if ( pdf.IsDefaultOrEmpty && items.All( item => item.Severity != PrintPreflightSeverity.Blocking ) )
         {
             items.Add( new( PrintPreflightSeverity.Blocking, PrintModelText.ThePrintHasNothingToWrite ) );
         }
@@ -217,11 +239,44 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
             PrintPdfCheckSeverity.Warning => PrintPreflightSeverity.Warning,
             _ => PrintPreflightSeverity.Note
         }, check.Message ) ) );
-        return new( print, profile, surface, [ .. items ] )
+        return new( print, profile, part, pdf, [ .. items ] )
         {
             Inspection = inspection,
             Checks = checks
         };
+    }
+
+    /// <summary>
+    /// What a range of pages (#418) means for the output: why it writes nothing, that it names pages the print does not have, or
+    /// which pages or sheets are written. A whole print needs no word of it.
+    /// </summary>
+    private static IEnumerable<PrintPreflightItem> RangeItems( PrintOutputPart part )
+    {
+        if ( part.Problem is { } problem )
+        {
+            yield return new( PrintPreflightSeverity.Blocking, problem );
+            yield break;
+        }
+
+        if ( part.PastEnd is { } pastEnd )
+        {
+            yield return new( PrintPreflightSeverity.Warning, pastEnd );
+        }
+
+        if ( part.Whole )
+        {
+            yield break;
+        }
+
+        var note = part.Surface == PrintPreviewSurface.Sheets ? PrintSetupText.PrintPreflightSheetRange : PrintSetupText.PrintPreflightPageRange;
+        yield return new( PrintPreflightSeverity.Note, ControlsText.Format( note, part.Numbers, part.Named.Length, part.Count ) );
+    }
+
+    /// <summary>What the layout found, without what it found only on pages the part does not write.</summary>
+    private static IEnumerable<string> Findings( PrintArtifacts print, PrintOutputPart part )
+    {
+        var places = print.FindingRecords.ToLookup( record => record.Message, record => record.PageIndex );
+        return print.Findings.Where( finding => !places.Contains( finding ) || places[ finding ].Any( page => page is not { } place || part.Prints( place ) ) );
     }
 
     /// <summary>How many blocks of the book preparing the print changed, in all and by kind (#427), without their text, which a saved report does not hold.</summary>
@@ -237,19 +292,20 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
     /// apart (#416: "recto/verso parity"). The edge a printer cannot print concerns pages printed on paper of their own size;
     /// on a sheet the page stands inside the printable area or the sheet has a problem of its own.
     /// </summary>
-    private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface ) =>
-        Enumerable.Range( 0, Math.Min( print.PageCount, OddAndEvenPage ) )
+    private static IEnumerable<PrintGuideProblem> MarginProblems( PrintArtifacts print, PrintProfile profile, PrintOutputPart part ) =>
+        part.PrintedPages
+            .DistinctBy( page => page % OddAndEvenPage )
             .SelectMany( page => PrintPreviewGuides.ForPage( print, profile, page ).Problems )
-            .Where( problem => surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
+            .Where( problem => part.Surface == PrintPreviewSurface.Pages || problem != PrintGuideProblem.TextAreaInPrinterMargin )
             .Distinct();
 
     /// <summary>
     /// What the written PDF of the surface holds, against the paper the print was asked for and the bleed of the profile, or
     /// the size of its sheets; a PDF that cannot be read back is said instead.
     /// </summary>
-    private static ( PrintPdfInspection? Inspection, ImmutableArray<PrintPdfCheck> Checks ) Inspect( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
+    private static ( PrintPdfInspection? Inspection, ImmutableArray<PrintPdfCheck> Checks ) Inspect( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface,
+        ImmutableArray<byte> pdf )
     {
-        var pdf = print.Pdf( surface );
         if ( pdf.IsDefaultOrEmpty )
             return ( null, [] );
 

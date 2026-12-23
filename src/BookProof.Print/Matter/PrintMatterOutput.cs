@@ -84,17 +84,12 @@ internal static class PrintMatterOutput
     internal static void Describe( PdfComposerOptions options, PrintOutputMetadata metadata, PrintPdfSettings settings )
     {
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
-        options.CreationDate = CreationDate( pdf, settings );
+
+        // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
+        options.CreationDate = pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUa1 ? PrintPdfMetadata.UndatedCreation : null );
         if ( pdf.Xmp is { } xmp )
         {
             options.CustomXmpProperties.Add( xmp );
         }
     }
-
-    /// <summary>The creation date the PDF of an output states, which its imposed sheets state too (#688); null where it states none.</summary>
-    internal static DateTimeOffset? CreationDate( PrintOutputMetadata metadata, PrintPdfSettings settings ) => CreationDate( PrintPdfMetadata.Map( metadata, settings.IsPdfA ), settings );
-
-    // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
-    private static DateTimeOffset? CreationDate( PrintPdfMetadata pdf, PrintPdfSettings settings ) =>
-        pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUa1 ? PrintPdfMetadata.UndatedCreation : null );
 }

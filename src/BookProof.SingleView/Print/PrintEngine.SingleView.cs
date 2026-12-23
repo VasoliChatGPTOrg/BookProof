@@ -40,6 +40,12 @@ internal static class PrintEngine
         return Vipl.BookProof.Print.PrintEngine.RenderAsync( book, profile, BundledFonts.Value, cancellationToken );
     }
 
+    internal static Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken )
+    {
+        _ = ManagedBrotli.Value;
+        return Vipl.BookProof.Print.PrintEngine.TakeAsync( print, part, cancellationToken );
+    }
+
     private static ImmutableArray<PrintBundledFont> ReadBundledFonts()
     {
         using var stream = typeof( PrintEngine ).Assembly.GetManifestResourceStream( BundledFontResource )
@@ -59,6 +65,9 @@ internal static class PrintEngine
     internal static PrintFontCatalog InstalledFonts => PrintFontCatalog.Empty;
 
     internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
+        throw new PlatformNotSupportedException( PrintSetupText.PrintPreviewNeedsDesktop );
+
+    internal static Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
         throw new PlatformNotSupportedException( PrintSetupText.PrintPreviewNeedsDesktop );
 }
 #endif

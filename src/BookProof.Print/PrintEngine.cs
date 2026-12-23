@@ -1,3 +1,5 @@
+using Vipl.BookProof.Print.Pdf;
+
 namespace Vipl.BookProof.Print;
 
 /// <summary>The print engine of the desktop application; the single-view heads supply their own member set, which has none.</summary>
@@ -37,8 +39,19 @@ public static class PrintEngine
                 .Select( source => new PrintPosition( source.Path, source.Fragment ) ).Distinct().ToImmutableArray() ) ],
             FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
             Stages = output.Stages,
+            PdfIdentity = output.PdfIdentity,
             Paper = output.Paper,
             PreparationChanges = output.PreparationChanges
         };
     }
+
+    /// <summary>
+    /// The PDF of a part of a print (#418), taken out of the finished PDF of its pages or sheets off the caller's thread; nothing is laid out again.
+    /// </summary>
+    /// <param name="print">A print this engine laid out, whose surface has a PDF.</param>
+    /// <param name="part">The units to take, at least one.</param>
+    /// <param name="cancellationToken">Stops the work.</param>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    public static Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
+        Task.Run( () => PrintPdfPart.WriteAsync( print, part, cancellationToken ), cancellationToken );
 }

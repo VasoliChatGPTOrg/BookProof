@@ -972,6 +972,12 @@
   <data name="PrintMarginWordMirrored" xml:space="preserve">
     <value>Mirrored</value>
   </data>
+  <data name="PrintPdfExportedPageRange" xml:space="preserve">
+    <value>Exported to {1}: pages {0}.</value>
+  </data>
+  <data name="PrintPdfExportedSheetRange" xml:space="preserve">
+    <value>Exported to {1}: sheets {0}.</value>
+  </data>
   <data name="PrintPdfNotExported" xml:space="preserve">
     <value>The PDF was not written: {0}</value>
   </data>
@@ -1002,11 +1008,17 @@
   <data name="PrintPreflightOutputSheets" xml:space="preserve">
     <value>Export PDF writes the imposed sheet sides.</value>
   </data>
+  <data name="PrintPreflightPageRange" xml:space="preserve">
+    <value>Pages written: {0} ({1} of {2}).</value>
+  </data>
   <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
     <value>Save diagnostics…</value>
   </data>
   <data name="PrintPreflightSaveReport" xml:space="preserve">
     <value>Save report…</value>
+  </data>
+  <data name="PrintPreflightSheetRange" xml:space="preserve">
+    <value>Sheets written: {0} ({1} of {2}).</value>
   </data>
   <data name="PrintPreflightSummary" xml:space="preserve">
     <value>Profile {0}: {1} pages on {2} sheets ({3} sheet sides).</value>
@@ -1086,8 +1098,23 @@
   <data name="PrintPreviewPartial" xml:space="preserve">
     <value>Partial preview · Preparing the full book…</value>
   </data>
+  <data name="PrintPreviewUnitNotWritten" xml:space="preserve">
+    <value>{0}, not in the output</value>
+  </data>
   <data name="PrintPreviewUpdating" xml:space="preserve">
     <value>updating…</value>
+  </data>
+  <data name="PrintPreviewWritesPages" xml:space="preserve">
+    <value>output: pages {0}</value>
+  </data>
+  <data name="PrintPreviewWritesSheets" xml:space="preserve">
+    <value>output: sheets {0}</value>
+  </data>
+  <data name="PrintPreviewWritesShownPage" xml:space="preserve">
+    <value>output: this page</value>
+  </data>
+  <data name="PrintPreviewWritesShownSheet" xml:space="preserve">
+    <value>output: this sheet</value>
   </data>
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Book profile</value>
@@ -1608,6 +1635,12 @@
   <data name="PrintSettingRangeCustom" xml:space="preserve">
     <value>Custom page range</value>
   </data>
+  <data name="PrintSettingRangeCustomHelp" xml:space="preserve">
+    <value>The pages of a selection as the preview counts them, from 1. 5-9, 12 writes the pages from 5 to 9 and page 12, 20- writes page 20 and everything after it, and -4 writes the first four pages.</value>
+  </data>
+  <data name="PrintSettingRangeHelp" xml:space="preserve">
+    <value>What Export PDF writes: all pages, the page the preview shows, or the pages named in the custom page range. The layout and the page numbers stay those of the whole print. On sheets the output is every sheet that carries one of the pages, with both of its sides.</value>
+  </data>
   <data name="PrintSettingRemoveFirstImage" xml:space="preserve">
     <value>Remove first image</value>
   </data>
@@ -1718,6 +1751,9 @@
   </data>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Takes effect only while {0} is on</value>
+  </data>
+  <data name="PrintSettingStateWaitsForChoice" xml:space="preserve">
+    <value>Takes effect only while {0} is “{1}”</value>
   </data>
   <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
     <value>From the book's CSS: {0}, because “{1}” is on. The profile's {2} does not apply.</value>

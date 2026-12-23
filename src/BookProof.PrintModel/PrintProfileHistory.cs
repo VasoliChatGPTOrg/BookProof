@@ -23,6 +23,9 @@ public sealed class PrintProfileHistory
 
     public int UndoCount => _undo.Count;
 
+    /// <summary>The last step undo can go back over that changed what a print is laid out from, and not only which of its pages an output writes (#418); null where none did.</summary>
+    public PrintProfileChange? LastLayoutChange => _undo.Reverse().FirstOrDefault( change => PrintOutputRange.Without( change.Before ) != PrintOutputRange.Without( change.After ) );
+
     /// <summary>
     /// Records a change; a change that changes nothing is not a step. A new change clears the redo steps. A change with
     /// the merge key of the last step that continues from it extends that step instead of adding one, and removes it when

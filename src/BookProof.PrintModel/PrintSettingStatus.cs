@@ -37,8 +37,14 @@ public sealed record PrintSettingStatus( PrintSettingDefinition Definition, Reso
     /// </summary>
     public PrintSettingDefinition? Conflict { get; init; }
 
-    /// <summary>Issue #443 (contextual dependencies): the first toggle the setting takes effect under that is off, or null while nothing holds it back.</summary>
+    /// <summary>
+    /// Issue #443 (contextual dependencies): the first setting the setting takes effect under that holds it back, a toggle that is
+    /// off or a choice with another value (#418), or null while nothing does.
+    /// </summary>
     public PrintSettingDefinition? WaitingFor { get; init; }
+
+    /// <summary>The value of the choice <see cref="WaitingFor"/> under which the setting takes effect; null for a toggle, which must be on.</summary>
+    public string? WaitingForChoice { get; init; }
 
     /// <summary>Issue #443 (diagnostics at the field): the parts of the stated value the print takes no part of, each as the print reports it.</summary>
     public ImmutableArray<string> Problems { get; init; } = [];
@@ -98,10 +104,12 @@ public static class PrintSettingStatuses
         var inherited = PrintSettingResolver.Resolve( PrintProfiles.Reset( profile, definition.Key ), definition, author, device );
         var bookCss = definition.DocumentCanSupply ? author.Find( definition.Key ) : null;
         PrintSettingValue? stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value : null;
+        var ( waitingFor, choice ) = WaitingFor( profile, definition, author );
         return new( definition, effective, inherited, stated, bookCss, profile.RefusedSettings.GetValueOrDefault( definition.Key ) )
         {
-            Conflict = definition.Excludes is { } excluded && IsOn( profile, definition, author ) && IsOn( profile, Toggle( excluded )!, author ) ? Toggle( excluded ) : null,
-            WaitingFor = WaitingFor( profile, definition, author ),
+            Conflict = definition.Excludes is { } excluded && IsOn( profile, definition, author ) && IsOn( profile, Named( excluded )!, author ) ? Named( excluded ) : null,
+            WaitingFor = waitingFor,
+            WaitingForChoice = choice,
             Problems = ProblemsOf( profile, definition, fonts ),
             Paragraph = PrintParagraphStyle.LineHeightKeys.Contains( definition.Key ) || PrintParagraphStyle.SpacingKeys.Contains( definition.Key )
                 ? PrintParagraphStyle.Read( profile, author )
@@ -110,16 +118,18 @@ public static class PrintSettingStatuses
         };
     }
 
-    /// <summary>The first toggle of the chain the setting takes effect under that resolves to off.</summary>
-    private static PrintSettingDefinition? WaitingFor( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author )
+    /// <summary>The first setting of the chain the setting takes effect under that resolves to off or, for a choice, to another value than the one it needs.</summary>
+    private static ( PrintSettingDefinition? Setting, string? Choice ) WaitingFor( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author )
     {
-        for ( var toggle = Toggle( definition.AppliesWhen ); toggle is not null; toggle = Toggle( toggle.AppliesWhen ) )
+        while ( Named( definition.AppliesWhen ) is { } condition )
         {
-            if ( !IsOn( profile, toggle, author ) )
-                return toggle;
+            var value = Resolved( profile, condition, author );
+            if ( definition.AppliesWhenChoice is { } choice ? value.Text != choice : !value.Flag )
+                return ( condition, definition.AppliesWhenChoice );
+            definition = condition;
         }
 
-        return null;
+        return ( null, null );
     }
 
     /// <summary>
@@ -127,7 +137,7 @@ public static class PrintSettingStatuses
     /// property names; the statements of the page map it leaves out (#590); and, issue #593 (file/type validation), a
     /// replacement cover file it cannot read and an output date or rating it cannot state in the PDF; issue #592 (missing
     /// font warning, license-aware embedding), a stated font family that is not installed or whose license does not permit
-    /// the PDF's subset embedding.
+    /// the PDF's subset embedding; and issue #418 (print ranges), a page range that names no pages.
     /// </summary>
     private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition, PrintFontCatalog? fonts )
     {
@@ -139,6 +149,7 @@ public static class PrintSettingStatuses
             PrintRunningSettings.PageMapKey => PrintPageMap.Parse( stated ).Problems,
             PrintFrontMatter.CoverFileKey when stated.Length > 0 && PrintReplacementCover.Inspect( stated ) is { } problem => [ PrintReplacementCover.Message( problem, stated ) ],
             PrintOutputMetadata.DateKey when stated.Length > 0 && PrintPublicationDate.Parse( stated ) is null => [ ErrorText.Format( PrintModelText.PrintPublicationDateNotValid, stated ) ],
+            PrintOutputRange.SelectionKey when PrintOutputRange.Read( profile ) is var range && ( range.Unreadable ?? range.Problem ) is { } unknown => [ unknown ],
             PrintOutputMetadata.RatingKey when stated.Length > 0 && !PrintOutputMetadata.IsRating( stated ) =>
                 [ ErrorText.Format( PrintModelText.PrintRatingNotValid, stated, PrintOutputMetadata.MaximumRating ) ],
             _ when fonts is not null && stated.Length > 0 && PrintFontStyle.NamesFamily( definition ) => fonts.Problems( stated ),
@@ -146,10 +157,12 @@ public static class PrintSettingStatuses
         };
     }
 
-    private static bool IsOn( PrintProfile profile, PrintSettingDefinition toggle, PrintAuthorStyle author ) =>
-        PrintSettingResolver.Resolve( profile, toggle, author, PrintPageSizes.DeviceOffer( profile, toggle ) ).Value.Flag;
+    private static bool IsOn( PrintProfile profile, PrintSettingDefinition toggle, PrintAuthorStyle author ) => Resolved( profile, toggle, author ).Flag;
 
-    private static PrintSettingDefinition? Toggle( string? key ) => key is null ? null : PrintSettingRegistry.Find( key );
+    private static PrintSettingValue Resolved( PrintProfile profile, PrintSettingDefinition setting, PrintAuthorStyle author ) =>
+        PrintSettingResolver.Resolve( profile, setting, author, PrintPageSizes.DeviceOffer( profile, setting ) ).Value;
+
+    private static PrintSettingDefinition? Named( string? key ) => key is null ? null : PrintSettingRegistry.Find( key );
 
     /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order; what its package states is not among them (#618).</summary>
     public static IEnumerable<PrintSettingDefinition> StatedByBookCss( PrintAuthorStyle author ) =>

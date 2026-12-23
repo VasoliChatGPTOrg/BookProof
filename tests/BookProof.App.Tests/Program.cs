@@ -19,6 +19,7 @@ return args switch
     [ "--capture-ribbon", var path ] => Started( () => GuiCaptures.RenderRibbon( path ) ),
     [ "--capture-gui" ] => Started( () => GuiCaptures.RenderAll( captures ) ),
     [ "--capture-gui", var path ] => Started( () => GuiCaptures.RenderAll( path ) ),
+    [ "--capture-gui", var path, var only ] => Started( () => GuiCaptures.RenderAll( path, only ) ),
     _ => await ConsoleRunner.Run( args )
 };
 

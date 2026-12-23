@@ -16,9 +16,6 @@ namespace Vipl.BookProof.Print;
 /// </summary>
 public static class BookPrintService
 {
-    /// <summary>The application named as the PDF's creator.</summary>
-    private const string Creator = "BookProof";
-
     /// <summary>The engine resamples an image to the size it is drawn at in CSS pixels, 96 to the inch, times its multiplier (#596).</summary>
     private const double EngineImagePixelsPerInch = 96;
 
@@ -175,10 +172,11 @@ public static class BookPrintService
             return new PrintIndexLine( target.Term, occurrences );
         } ).ToImmutableArray();
         var readingStart = PrintContentsPages.Locate( document, flow.ReadingStart, flow.ElementOrder ).FirstOrDefault();
-        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages, readingStart ), cancellationToken );
+        var identity = new PrintPdfIdentity( output, pdfSettings );
+        var pdf = await WritePdfAsync( document, context, new( identity, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages, readingStart ), cancellationToken );
         findings.AddRange( PrintFootnotes.PlacementFindings( flow.Footnotes, document, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( PrintText.PrintPdfSettingNotApplied, key ) ) ) );
-        if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( output, pdfSettings ) )
+        if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( identity ) )
         {
             findings.Add( new( PrintFindingKind.PdfAccessibilityNotClaimed, PrintText.PrintAccessibilityNeedsLanguage ) );
         }
@@ -196,7 +194,7 @@ public static class BookPrintService
         }, pdf )
         {
             Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null,
-            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings ),
+            PdfIdentity = identity,
             Paper = page.Paper,
             PreparationChanges = preparationChanges
         };
@@ -219,8 +217,8 @@ public static class BookPrintService
     /// Whether the PDF claims PDF/UA-1 (#596): the profile states it, and the output has the title and language the claim
     /// requires. Without them the file is still tagged, and the print reports why it does not claim more.
     /// </summary>
-    private static bool ClaimsAccessibility( PrintOutputMetadata metadata, PrintPdfSettings settings ) =>
-        settings.Format == PrintPdfFormat.PdfUa1 && metadata.Title.Length > 0 && metadata.Language.Length > 0;
+    private static bool ClaimsAccessibility( PrintPdfIdentity identity ) =>
+        identity is { Settings.Format: PrintPdfFormat.PdfUa1, Metadata: { Title.Length: > 0, Language.Length: > 0 } };
 
     /// <summary>
     /// A font file of the book that could not be loaded (#688), and what the licenses of the fonts say against the PDF's subset
@@ -389,52 +387,23 @@ public static class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, whether each page states its label, and where reading starts, which the file opens at.</summary>
-    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels,
+    /// <summary>What a PDF is written with: what it says of itself, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, whether each page states its label, and where reading starts, which the file opens at.</summary>
+    private sealed record PdfContent( PrintPdfIdentity Identity, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels,
         PrintContentsLine? ReadingStart );
 
     private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
-        var ( metadata, settings, outline, running, writesPageLabels, readingStart ) = content;
+        var ( identity, outline, running, writesPageLabels, readingStart ) = content;
+        var settings = identity.Settings;
+        var options = PrintPdfOptions.OfPages( identity );
 
-        var options = new PdfComposerOptions
-        {
-            Title = metadata.Title,
-            Author = Stated( metadata.Author ),
-            Subject = Stated( metadata.Description ),
-            Keywords = Stated( metadata.Tags ),
-            Language = Stated( metadata.Language ),
-            Creator = Creator,
-            // The same book and profile give the same PDF bytes: no random document ID or font subset tag, no clock time.
-            Deterministic = true,
-            CompressContentStreams = settings.Compresses,
-            // An image drawn smaller than its pixels is resampled to the resolution the profile states (#596); zero keeps it as the book has it.
-            DownscaleImages = settings.ImageResolution > 0,
-            MaximumDownscaleMultiplier = settings.ImageResolution > 0 ? settings.ImageResolution / EngineImagePixelsPerInch : 1,
-            DownscaleQuality = settings.ImageQuality,
-            Viewer = settings.ReadsRightToLeft
-                ? new()
-                {
-                    ReadsRightToLeft = true
-                }
-                : null
-        };
-        if ( settings.IsPdfA )
-        {
-            options.Conformance = settings.Format == PrintPdfFormat.PdfA2U ? PdfAConformance.PdfA2U : PdfAConformance.PdfA2B;
-        }
-
-        if ( ClaimsAccessibility( metadata, settings ) )
+        // An image drawn smaller than its pixels is resampled to the resolution the profile states (#596); zero keeps it as the book has it.
+        options.DownscaleImages = settings.ImageResolution > 0;
+        options.MaximumDownscaleMultiplier = settings.ImageResolution > 0 ? settings.ImageResolution / EngineImagePixelsPerInch : 1;
+        options.DownscaleQuality = settings.ImageQuality;
+        if ( ClaimsAccessibility( identity ) )
         {
             options.UAConformance = PdfUAConformance.UA1;
-        }
-
-        // The publication date dates the PDF, and the fields the document information has no place for go to its XMP metadata (#593).
-        PrintMatterOutput.Describe( options, metadata, settings );
-
-        if ( metadata.Producer.Length > 0 )
-        {
-            options.Producer = metadata.Producer;
         }
 
         using var composer = new PdfComposer( context, options );
@@ -488,8 +457,6 @@ public static class BookPrintService
         using var output = new MemoryStream();
         await composer.SaveAsync( output, cancellationToken );
         return [ .. output.ToArray() ];
-
-        static string? Stated( string field ) => field.Length > 0 ? field : null;
     }
 
     /// <summary>What the engine reports after painting: characters without a glyph, resources it could not load, images it could not draw and clipped text.</summary>

@@ -13,7 +13,8 @@ namespace Vipl.BookProof.PrintSetup;
 /// The print preview (#446): the units of one print as thumbnails and, beside them, the group the view stands in, at the
 /// view's scale with its guides. Comparing (#591), the same group of the print it is compared with stands before it, at
 /// the same scale, and a frame marks the units that differ, there and among the thumbnails (#688). Below them it lists, where
-/// the view asks for it, what preparing the print changed in the book (#427); a change selected there leads to its page. It
+/// the view asks for it, what preparing the print changed in the book (#427); a change selected there leads to its page. Where the
+/// output writes only named pages (#418), the thumbnails of the others are dimmed and say so. It
 /// shows the artifacts it is given and holds only the view; the profile, the book and the artifacts are never changed here. Page images are
 /// rendered on workers from the same PDFs an output writes, again at a sharper resolution once the view is zoomed beyond
 /// the preview's own, and kept in bounded caches; an image that arrives for a print, a group or a resolution no longer
@@ -21,7 +22,7 @@ namespace Vipl.BookProof.PrintSetup;
 /// </summary>
 public sealed class PrintPreviewPanel : Border, IDisposable
 {
-    private sealed record Thumbnail( int Unit, string Name, bool Differs );
+    private sealed record Thumbnail( int Unit, string Name, bool Differs, bool Written );
 
     /// <summary>
     /// The units of one print in the group the stage shows, with the print they come from and the resolution of their
@@ -185,6 +186,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// <summary>What preparing the shown print changed in the book, listed below its units while the view asks for it (#427).</summary>
     public PrintChangesTable Changes { get; } = new();
 
+    /// <summary>The pages the profile has the output write (#418).</summary>
+    public PrintOutputRange Range { get; private set; } = PrintOutputRange.Everything;
+
     /// <summary>What the list of changes is headed with, or null while it is not shown.</summary>
     public string? ChangesHeading => _changesSection.IsVisible ? _changesHeading.Text : null;
 
@@ -242,6 +246,20 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         Say( _sheets, [] );
         Say( _problems, [] );
         ShowText( text );
+        ViewChanged?.Invoke();
+    }
+
+    /// <summary>Marks what the output writes of the shown print, which stays as it is.</summary>
+    public void ShowRange( PrintOutputRange range )
+    {
+        if ( range == Range )
+            return;
+        Range = range;
+        if ( Artifacts is not { } artifacts || !_viewport.IsVisible )
+            return;
+        ListThumbnails( artifacts, Plan! );
+        SelectThumbnail();
+        ShowStatus();
         ViewChanged?.Invoke();
     }
 
@@ -337,15 +355,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var pdf = artifacts.Pdf( View.Surface );
         if ( _images.Bind( pdf ) || thumbnailsChanged )
         {
-            // Another PDF: every image asked for so far belongs to the one before it.
-            _generation ++;
-            _showing = true;
-            _thumbnails.ItemsSource = pdf.IsDefaultOrEmpty
-                ? null
-                : Enumerable.Range( 0, plan.UnitCount( View.Surface ) )
-                    .Select( unit => new Thumbnail( unit, UnitName( artifacts, unit ), Differs( artifacts, unit ) ) )
-                    .ToArray();
-            _showing = false;
+            ListThumbnails( artifacts, plan );
         }
 
         ClearStage();
@@ -358,16 +368,45 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             _message.IsVisible = false;
             _viewport.IsVisible = true;
             FillStage( artifacts, plan );
-            _showing = true;
-            _thumbnails.SelectedIndex = View.Unit;
-            _thumbnails.ScrollIntoView( View.Unit );
-            _showing = false;
+            SelectThumbnail();
         }
 
         ShowChanges();
         ShowStatus();
         ViewChanged?.Invoke();
     }
+
+    /// <summary>Lists the units of the view's surface anew. Every image asked for so far belongs to the list before it.</summary>
+    private void ListThumbnails( PrintArtifacts artifacts, PrintPreviewPlan plan )
+    {
+        var written = SelectedPart( artifacts );
+        _generation ++;
+        _showing = true;
+        _thumbnails.ItemsSource = artifacts.Pdf( View.Surface ).IsDefaultOrEmpty
+            ? null
+            : Enumerable.Range( 0, plan.UnitCount( View.Surface ) )
+                .Select( unit => Listed( unit, written is null or { Problem: not null } || written.Units.BinarySearch( unit ) >= 0 ) )
+                .ToArray();
+        _showing = false;
+        return;
+
+        Thumbnail Listed( int unit, bool isWritten )
+        {
+            var name = UnitName( artifacts, unit );
+            return new( unit, isWritten ? name : ControlsText.Format( PrintSetupText.PrintPreviewUnitNotWritten, name ), Differs( artifacts, unit ), isWritten );
+        }
+    }
+
+    private void SelectThumbnail()
+    {
+        _showing = true;
+        _thumbnails.SelectedIndex = View.Unit;
+        _thumbnails.ScrollIntoView( View.Unit );
+        _showing = false;
+    }
+
+    /// <summary>The units of the pages the profile names; null while the output writes the whole print or the page shown, and while the shown pages are only a part of the print.</summary>
+    private PrintOutputPart? SelectedPart( PrintArtifacts artifacts ) => PartialPreview || Range.Pages != PrintOutputPages.Selected ? null : Range.Of( artifacts, View );
 
     /// <summary>The list of changes under its heading, with a button that hides it as its ribbon command does.</summary>
     private DockPanel ChangesSection()
@@ -663,7 +702,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var scale = ControlsText.Format( PrintSetupText.PrintPreviewScale, ShownPercent );
         _status.Text = string.Join( " · ", new[]
         {
-            place, scale, ComparisonStatus(), ChangesStatus( artifacts ), Stale ? PrintSetupText.PrintPreviewUpdating : null
+            place, scale, OutputStatus( artifacts ), ComparisonStatus(), ChangesStatus( artifacts ), Stale ? PrintSetupText.PrintPreviewUpdating : null
         }.OfType<string>() );
         Say( _sheets, View.Surface == PrintPreviewSurface.Sheets ? PrintProblemText.SheetFacts( artifacts ) : [] );
 
@@ -673,6 +712,11 @@ public sealed class PrintPreviewPanel : Border, IDisposable
                 .Distinct()
                 .Select( PrintProblemText.Of )
         ];
+
+        if ( SelectedPart( artifacts ) is { } part && ( part.Problem ?? part.PastEnd ) is { } unwritten )
+        {
+            problems.Add( unwritten );
+        }
 
         if ( View.Compare && BeforeNote is { } note )
         {
@@ -708,6 +752,19 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     {
         line.Text = string.Join( " ", sentences );
         line.IsVisible = line.Text.Length > 0;
+    }
+
+    /// <summary>What an output writes where it does not write the whole print: the page or the sheet shown, or the named ones; null where nothing can be written.</summary>
+    private string? OutputStatus( PrintArtifacts artifacts )
+    {
+        var sheets = View.Surface == PrintPreviewSurface.Sheets;
+        return Range.Pages switch
+        {
+            PrintOutputPages.Current => sheets ? PrintSetupText.PrintPreviewWritesShownSheet : PrintSetupText.PrintPreviewWritesShownPage,
+            PrintOutputPages.Selected when Range.Of( artifacts, View ) is { Problem: null } part =>
+                ControlsText.Format( sheets ? PrintSetupText.PrintPreviewWritesSheets : PrintSetupText.PrintPreviewWritesPages, part.Numbers ),
+            _ => null
+        };
     }
 
     /// <summary>What the comparison finds: how many pages differ in all, and whether the units shown differ; null while the view does not compare.</summary>
@@ -788,7 +845,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
             ( image.Source as IDisposable )?.Dispose();
             image.Source = bitmap;
-            paper.Opacity = 1;
+            paper.Opacity = thumbnail.Written ? 1 : StudioLayout.Number( "PrintPreview.NotWrittenOpacity" );
         }
     }
 

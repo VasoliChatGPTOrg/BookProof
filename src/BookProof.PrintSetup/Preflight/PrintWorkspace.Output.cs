@@ -55,7 +55,10 @@ public sealed partial class PrintWorkspace
         return print is null ? null : ( print, profile );
     }
 
-    /// <summary>The preflight of the current print for the surface the preview shows; null with the reason in the status when there is no print.</summary>
+    /// <summary>
+    /// The preflight of what an output of the current print writes: on the surface the preview shows, the pages the profile names (#418).
+    /// Null with the reason in the status when there is no print, or when it is no longer the one that was asked for.
+    /// </summary>
     private async Task<PrintPreflightReport?> PreflightPrintAsync()
     {
         if ( PrintPreviewUnavailable() is { } reason )
@@ -64,23 +67,53 @@ public sealed partial class PrintWorkspace
             return null;
         }
 
-        var surface = PrintPreview.View.Surface;
-        return await FromCurrentPrintAsync( ( print, profile ) =>
+        var current = CapturePrintOutputGuard();
+        return await FromCurrentPrintAsync( async ( print, profile ) =>
         {
-            if ( surface == PrintPreview.View.Surface )
-                return PrintPreflightReport.Create( print, profile, surface );
-
-            host.Report( PrintSetupText.PrintOutputSourceChanged );
-            return null;
+            if ( !current() )
+                return null;
+            var part = PrintOutputRange.Read( profile ).Of( print, OutputView( print ) );
+            return await PartPdfAsync( print, part ) is { } pdf && current() ? PrintPreflightReport.Create( print, profile, part, pdf ) : null;
         } );
     }
 
+    /// <summary>
+    /// Where the output of a print stands, which is what its current page means (#418): where the preview does or, in another workspace,
+    /// on the page with the reader's place in the Revision.
+    /// </summary>
+    private PrintPreviewView OutputView( PrintArtifacts print )
+    {
+        var view = PrintPreview.View;
+        return !PrintPreviewOffered && print.PageFor( EditorPosition( Session ) ) is { } page ? PrintPreviewPlan.Create( print.PageCount, print.Sheets ).GoToPage( view, page ) : view;
+    }
+
+    /// <summary>The PDF an output writes: the finished one for a whole print, a part taken out of it, or none where the part cannot be written; null when newer work replaced it.</summary>
+    private async Task<ImmutableArray<byte>?> PartPdfAsync( PrintArtifacts print, PrintOutputPart part )
+    {
+        var whole = print.Pdf( part.Surface );
+        if ( part.Whole || whole.IsDefaultOrEmpty )
+            return whole;
+        if ( part.Problem is not null || part.Units.IsEmpty )
+            return ImmutableArray<byte>.Empty;
+
+        ImmutableArray<byte>? taken = null;
+        await _printOutput.RunAsync( async work =>
+        {
+            var pdf = await host.TakeAsync( print, part, work.Token );
+            if ( work.IsCurrent )
+            {
+                taken = pdf;
+            }
+        } );
+        return taken;
+    }
+
     /// <summary>Reads something from the current print; null with the reason in the status when there is no print or it cannot be read.</summary>
-    private async Task<T?> FromCurrentPrintAsync<T>( Func<PrintArtifacts, PrintProfile, T?> read ) where T : class
+    private async Task<T?> FromCurrentPrintAsync<T>( Func<PrintArtifacts, PrintProfile, Task<T?>> read ) where T : class
     {
         try
         {
-            return await CurrentPrintAsync() is { } current && !host.Closed ? read( current.Print, current.Profile ) : null;
+            return await CurrentPrintAsync() is { } current && !host.Closed ? await read( current.Print, current.Profile ) : null;
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -101,6 +134,10 @@ public sealed partial class PrintWorkspace
 
         switch ( command )
         {
+            // A range that names no pages is known before there is a print, so nobody is asked where to write it.
+            case PrintOutputCommand.ExportPdf when PrintOutputRange.Read( PrintSettings.Profile ).Problem is { } problem:
+                host.Report( ControlsText.Format( PrintSetupText.PrintPdfNotExported, problem ) );
+                break;
             case PrintOutputCommand.ExportPdf:
                 if ( await PickCurrentPrintPathAsync( PrintDestination.Pdf ) is { } pdf )
                 {
@@ -129,7 +166,7 @@ public sealed partial class PrintWorkspace
     /// <summary>Shows what preparing the current print changed in the book (#427), and lists it below the pages of the preview when the reader goes on there.</summary>
     private async Task InspectChangesAsync()
     {
-        if ( await FromCurrentPrintAsync( ( print, _ ) => print ) is not { } inspected || await host.InspectChangesAsync( inspected ) is not { } choice || host.Closed )
+        if ( await FromCurrentPrintAsync( ( print, _ ) => Task.FromResult<PrintArtifacts?>( print ) ) is not { } inspected || await host.InspectChangesAsync( inspected ) is not { } choice || host.Closed )
             return;
 
         await host.ShowPreviewAsync();
@@ -168,20 +205,18 @@ public sealed partial class PrintWorkspace
 
     private async Task<string?> PickCurrentPrintPathAsync( PrintDestination destination )
     {
-        var current = CapturePrintOutputGuard( PrintPreview.View.Surface );
+        var current = CapturePrintOutputGuard();
         var path = await host.SavePathAsync( destination );
         return path is not null && current() ? path : null;
     }
 
-    /// <summary>Saves the report the reader reviewed only while the print and surface it describes are still current.</summary>
+    /// <summary>Saves the report the reader reviewed only while the print and the output it describes are still current.</summary>
     private async Task ShowPrintPreflightAsync()
     {
         if ( await PreflightPrintAsync() is not { } report || host.Closed )
             return;
 
-        var current = CapturePrintOutputGuard( report.Surface );
-        if ( !current() )
-            return;
+        var current = CapturePrintOutputGuard();
         var choice = await host.ReviewAsync( report );
         if ( choice.Action == PrintPreflightAction.Close || !current() )
             return;
@@ -203,20 +238,23 @@ public sealed partial class PrintWorkspace
         }
     }
 
-    /// <summary>Checks that a pending output still has the source and surface that opened its dialog.</summary>
-    private Func<bool> CapturePrintOutputGuard( PrintPreviewSurface surface )
+    /// <summary>Checks that a pending output is still the one that was asked for: of the same book and drafts, with the same profile, its range included, and on the same surface.</summary>
+    private Func<bool> CapturePrintOutputGuard()
     {
-        var source = PrintSourceStamp();
+        var asked = Asked();
 
         return () =>
         {
             if ( host.Closed )
                 return false;
-            if ( source == PrintSourceStamp() && surface == PrintPreview.View.Surface )
+            if ( asked == Asked() )
                 return true;
             host.Report( PrintSetupText.PrintOutputSourceChanged );
             return false;
         };
+
+        ( ( EditingSession?, Book?, long, long, int, string? ) Source, string? Profile, PrintPreviewSurface Surface ) Asked() =>
+            ( PrintSourceStamp(), Session.Workspace.PrintProfile, PrintPreview.View.Surface );
     }
 
     /// <summary>
@@ -235,8 +273,17 @@ public sealed partial class PrintWorkspace
 
         if ( !await WritePrintOutputAsync( () => host.WritePdfAsync( report.Pdf, path ), PrintSetupText.PrintPdfNotExported ) )
             return;
-        var written = ControlsText.Format( report.Surface == PrintPreviewSurface.Sheets ? PrintSetupText.PrintPdfExportedSheets : PrintSetupText.PrintPdfExportedPages, report.OutputPages, Path.GetFileName( path ) );
+        var written = Written( report, Path.GetFileName( path ) );
         host.Report( report.Warnings == 0 ? written : written + " " + ControlsText.Format( PrintSetupText.PrintOutputWarnings, report.Warnings ) );
+    }
+
+    /// <summary>What was written where: how many pages or sides of a whole print, or the pages or sheets of a part by their numbers.</summary>
+    private static string Written( PrintPreflightReport report, string file )
+    {
+        var sheets = report.Surface == PrintPreviewSurface.Sheets;
+        return report.Part.Whole
+            ? ControlsText.Format( sheets ? PrintSetupText.PrintPdfExportedSheets : PrintSetupText.PrintPdfExportedPages, report.OutputPages, file )
+            : ControlsText.Format( sheets ? PrintSetupText.PrintPdfExportedSheetRange : PrintSetupText.PrintPdfExportedPageRange, report.Part.Numbers, file );
     }
 
     /// <summary>Writes the preflight of the current print as text.</summary>
