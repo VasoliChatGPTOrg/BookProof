@@ -211,6 +211,31 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
+    internal void PurposeWorkspaces( int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, host, studio ) =>
+    {
+        foreach ( var ( workspace, pane ) in new[]
+        {
+            ( "review", "issues" ), ( "publishing", "publication" )
+        } )
+        {
+            Wait( () => studio.ExecuteAsync( "workspace-" + workspace ) );
+            var idle = studio.WhenIdleAsync();
+            Wait( () => idle );
+            Settle( view );
+            Assert.True( studio.ToolDock!.IsSelected( pane ), "The " + pane + " panel is not in front" );
+            Assert.True( host.FormFactor != WorkspaceFormFactor.Phone || ShownPanels( studio ) <= 1, "The phone shows " + ShownPanels( studio ) + " tool panels" );
+            Assert.True( studio.DocumentHost.IsEffectivelyVisible, "The text is gone" );
+            report?.Add( view, "single-view-" + workspace + "-workspace-" + width, "single-view", "light" );
+            CheckTouchLayout( view, host, studio, width, height, true );
+        }
+    } );
+    }
+
     internal void PhoneStatus()
     {
         TouchTest( 390,
