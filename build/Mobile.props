@@ -1,0 +1,10 @@
+<Project>
+  <!-- Trim, single-file and AOT analysis for the code of the Android and the iOS head (TD-75, #621). Directory.Build.targets
+       demands the same analyzers from every project of net11.0 and net11.0-browser. The heads alone target net11.0-android
+       and net11.0-ios and import this file, so a change of it rebuilds no module. Each head states itself what it trims. -->
+  <PropertyGroup>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+  </PropertyGroup>
+</Project>
