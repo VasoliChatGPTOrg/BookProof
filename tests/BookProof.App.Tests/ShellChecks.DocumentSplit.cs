@@ -146,18 +146,18 @@ public sealed partial class ShellChecks
 
         void ClickToggle( string name )
         {
-            Named<ToggleButton>( name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            InEditors<ToggleButton>( name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.RefreshLiveAsync() );
             Settle( studio );
             studio.UpdateLayout();
         }
 
-        T Named<T>( string name ) where T : Control => studio.EditorHost.GetVisualDescendants().OfType<T>().First( control => control.Name == name );
+        T InEditors<T>( string name ) where T : Control => studio.EditorHost.GetVisualDescendants().OfType<T>().First( control => control.Name == name );
 
         string DesignText() => studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.View != EditorView.Design
             ? ""
-            : string.Join( "\n", Named<ScrollViewer>( "StudioSecondDesignView" ).GetVisualDescendants().OfType<TextBlock>().Select( block => block.Inlines?.Text ?? block.Text ) );
+            : string.Join( "\n", InEditors<ScrollViewer>( "StudioSecondDesignView" ).GetVisualDescendants().OfType<TextBlock>().Select( block => block.Inlines?.Text ?? block.Text ) );
     }
 
     // Issue #579 (float a document in its own window: float and redock, closing the window redocks instead of closing the
