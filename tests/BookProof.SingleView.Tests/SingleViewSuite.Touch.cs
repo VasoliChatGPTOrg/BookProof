@@ -211,6 +211,75 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
+    /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
+    internal void PurposeWorkspace( string workspace, string[] panes, int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, host, studio ) =>
+    {
+        Open( "layout-reset" );
+        Open( "workspace-" + workspace );
+        CheckTouchLayout( view, host, studio, width, height, true );
+        report?.Add( view, $"single-view-{workspace}-{width}", "single-view", "light" );
+        foreach ( var pane in panes )
+        {
+            if ( !Shown( pane ) )
+            {
+                Open( "toggle-panel:" + pane );
+            }
+
+            Assert.True( Shown( pane ), pane + " is not shown: " + studio.GlobalStatus.Text );
+            CheckTouchLayout( view, host, studio, width, height, true );
+            report?.Add( view, $"single-view-{workspace}-{pane}-{width}", "single-view", "light" );
+        }
+
+        return;
+
+        void Open( string command )
+        {
+            Wait( () => studio.ExecuteAsync( command ) );
+            var idle = studio.WhenIdleAsync();
+            Wait( () => idle );
+            Settle( view );
+        }
+
+        bool Shown( string pane ) => studio.ToolDock!.IsSelected( pane ) &&
+            ( studio.ToolDock.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost.IsVisible : studio.InspectorHost.IsVisible );
+    } );
+    }
+
+    /// <summary>Opens each tab that a workspace places in its header and checks the last command of the header, in the current language.</summary>
+    internal void PhoneTabCaptions( int width )
+    {
+        TouchTest( width,
+            844,
+            true,
+            ( view, _, studio ) =>
+    {
+        HashSet<string> captions = [];
+        foreach ( var workspace in Enum.GetValues<WorkspaceKind>().Where( kind => kind != WorkspaceKind.Compare ) )
+        {
+            Wait( () => studio.ExecuteAsync( "workspace-" + workspace.ToString().ToLowerInvariant() ) );
+            foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab ).ToArray() )
+            {
+                studio.Ribbon.SelectedItem = tab;
+                Settle( view );
+                // The header hides a tab that the workspace does not offer.
+                if ( !tab.IsVisible )
+                    continue;
+                captions.Add( ( string ) tab.Header! );
+                var collapse = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => Avalonia.Automation.AutomationProperties.GetName( button ) == ShellText.CollapseRibbon );
+                var right = collapse.TranslatePoint( new( collapse.Bounds.Width, 0 ), view )!.Value.X;
+                Assert.True( tab.Bounds.Width > 0 && right <= width + TargetTolerance, $"{workspace}: the tab {tab.Header} pushes the last command to {right} of {width} DIP" );
+            }
+        }
+
+        Assert.True( captions.Count >= 12, "Only these tabs were tried: " + string.Join( ", ", captions ) );
+    } );
+    }
+
     internal void PhoneStatus()
     {
         TouchTest( 390,

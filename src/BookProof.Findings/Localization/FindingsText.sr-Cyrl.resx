@@ -8,7 +8,7 @@
     <value>2.0</value>
   </resheader>
   <data name="AccessibilityAuditLimits" xml:space="preserve">
-    <value>Налази наводе шта недостаје и где; ниједан опис се не измишља. Контраст боја се не проверава.</value>
+    <value>Налази наводе шта недостаје и где; ниједан опис се не измишља. Контраст се проверава за боје које књига наводи; текст без боје се рачуна као црн, а страна као бела. Текст преко слика и у провидним бојама проверите оком.</value>
   </data>
   <data name="AccessibilityAuditSummary" xml:space="preserve">
     <value>Провера приступачности: грешака {0}, упозорења {1}.</value>
@@ -27,6 +27,9 @@
   </data>
   <data name="AccessibilityLinkWithoutText" xml:space="preserve">
     <value>Веза без текста</value>
+  </data>
+  <data name="AccessibilityLowContrast" xml:space="preserve">
+    <value>Текст са премалим контрастом</value>
   </data>
   <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
     <value>Пакет не наводи језик књиге</value>

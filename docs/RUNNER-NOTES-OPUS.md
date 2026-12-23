@@ -27,6 +27,20 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — four workspaces that open for their purpose (#421)
+
+- **Assignment.** Styles, References, Accessibility and Automation open with the panels and commands of their purpose. Only References did.
+- **Panels.** Styles opens with the gallery, the classes and the Inspector, Accessibility with the structure and Problems, Automation with its
+  plan. All of them existed; each workspace module names them by their IDs. `ShellChecks.PurposeWorkspaces` checks the project, a second window,
+  the exported workspace and the refusals for a read-only book.
+- **Contrast.** The accessibility audit had no contrast check. `ContrastAudit` reads the stated colors through the cascade and reports each pair
+  below WCAG 2.2, 1.4.3 once per document, at its first element. 8,000 paragraphs in #888 under 300 rules took 1.1 s in this container, also
+  nested four deep. The computed size of a text is asked once for each kind of element; asked for every element it took 25 s.
+- **Phone.** The caption of the open tab pushed *Collapse ribbon* off a 390-wide screen in three of the workspaces. The limit that a compact
+  desktop has for that caption now also holds where the application draws no window buttons.
+- **Limits.** A document with a remote, missing or importing stylesheet has no contrast findings. Contrast over images, in see-through colors and under `@media` is not known and not reported. A page without a stated background
+  counts as white. Windows, macOS and real devices were not tried.
+
 ## 2026-12-23 — a second view of its own, and a window that is dragged home (#623)
 
 - **Assignment.** #578 and #579 gave a document one second Code view and one window; ebe628c6, 1b1420c0 and 14149312 added its Design, a split for every open document and the scope of the whole book.
