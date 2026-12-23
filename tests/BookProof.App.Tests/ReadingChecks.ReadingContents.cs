@@ -263,9 +263,9 @@ public sealed partial class ReadingChecks
         Assert.Null( studio.CleanContents.Shown );
         Open();
         var pressed = 0;
-        probe.Flow.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) => pressed ++, RoutingStrategies.Tunnel );
+        probe.Scroll.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) => pressed ++, RoutingStrategies.Tunnel );
         ClickAt( studio, probe.Scroll.TranslatePoint( new( probe.Scroll.Bounds.Width * 0.75, probe.Scroll.Bounds.Height / 2 ), studio )!.Value );
-        Assert.True( studio.CleanContents.Shown is null && pressed == 1 );
+        Assert.True( studio.CleanContents.Shown is null && pressed == 1, $"The page took {pressed} presses" );
 
         // The contents do not outlive the clean screen.
         Open();

@@ -80,23 +80,20 @@ public sealed partial class DocumentSurfacesSuite
     [ InlineData( DocumentFlow.Pages ) ]
     public void BeginsWithTheMargin( DocumentFlow flow )
     {
+        const int opening = 30;
         EditingSession session = new();
         session.Workspace.Flow = flow;
-        using InkPage page = new( string.Concat( Enumerable.Repeat( $"<p>{LongParagraph}</p>", 60 ) ), session );
+        var paragraphs = Enumerable.Repeat( $"<p>{LongParagraph}</p>", opening ).ToList();
+        using InkPage page = new( string.Concat( [ .. paragraphs, $"<p><span role=\"doc-pagebreak\" id=\"p2\" aria-label=\"2\"></span>{LongParagraph}</p>", .. paragraphs ] ), session );
         Assert.Equal( 0, ShownAt( 7, offBand: false ), 1.0 );
         var margin = ShownAt( 0, offBand: false );
         Assert.True( margin > 1 && page.Scroll.Offset.Y == 0, $"The text begins {margin} below the top of the screen" );
         Assert.Equal( 0, ShownAt( 0, offBand: true ), 1.0 );
-        if ( flow == DocumentFlow.Pages )
-        {
-            var opening = Enumerable.Range( 1, 59 ).First( index => page.Flow.SheetAt( Top( index ) ) == 2 );
-            Assert.Equal( margin, ShownAt( opening, offBand: false ), 1.0 );
-            Assert.Equal( 0, ShownAt( opening + 1, offBand: false ), 1.0 );
-        }
-
+        // A sheet begins with the paragraph that carries the mark of a source page.
+        Assert.Equal( flow == DocumentFlow.Pages ? 2 : 1, page.Flow.PageCount );
+        Assert.Equal( flow == DocumentFlow.Pages ? margin : 0, ShownAt( opening, offBand: false ), 1.0 );
+        Assert.Equal( 0, ShownAt( opening + 1, offBand: false ), 1.0 );
         return;
-
-        double Top( int index ) => page.Document.Blocks[ index ].TranslatePoint( default, page.Flow )!.Value.Y;
 
         double ShownAt( int index, bool offBand )
         {

@@ -114,7 +114,7 @@ public sealed partial class NavigationSuite
         }
     }
 
-    [ AvaloniaFact( DisplayName = "In front of the text the arrow keys only look for a place, and Enter or a tap closes the contents and goes there" ) ]
+    [ AvaloniaFact( DisplayName = "In front of the text the arrow keys only look for a place, and Enter, a tap or a click closes the contents and goes there" ) ]
     public async Task PicksFromContents()
     {
         var session = await LeveledSession();
@@ -137,6 +137,16 @@ public sealed partial class NavigationSuite
         Assert.True( closed == 1 && ( ( DocumentLocation ) Assert.Single( view.Opened ).Target ).ElementId == "second" );
         await TapAsync( window, view, RowOf( list, 3 ) );
         Assert.True( closed == 2 && session.Workspace.ActivePath == "c.xhtml" );
+        // The mouse chooses with the release, so a press that leaves its row takes the choice back, and the fold of a branch is none.
+        var row = RowOf( list, 0 ).TranslatePoint( new( 200, 10 ), window )!.Value;
+        window.MouseDown( row, MouseButton.Left );
+        window.MouseUp( new( row.X, window.Height - 10 ), MouseButton.Left );
+        await TapAsync( window, view, Marks( list )[ 0 ] );
+        Assert.True( closed == 2 && Labels( list ).SequenceEqual( [ "One", "Two" ] ) );
+        window.MouseDown( row, MouseButton.Left );
+        window.MouseUp( row, MouseButton.Left );
+        await SettleAsync( window, view );
+        Assert.True( closed == 3 && session.Workspace.ActivePath == "a.xhtml" );
         window.Close();
     }
 

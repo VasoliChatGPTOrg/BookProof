@@ -42,13 +42,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   controls, and with them the focus and the scroll position.
 - **The mark.** It goes with the reading. A scroll knows only the paragraph at the top of the view, so an entry is found by the paragraph that it begins with. The entry that the
   reader chose stays marked as long as the view stands at its place, also when two entries lead there or its anchor is missing.
-- **Keys and fingers.** Beside the text the arrow keys go from entry to entry and the text follows. In front of the text they only look for a place, and Enter or a tap goes there. Left and
+- **Keys and fingers.** Beside the text the arrow keys go from entry to entry and the text follows. In front of the text they only look for a place, and Enter, a tap or a click goes there. Left and
   Right fold and open. The list takes the focus and not the filter, which would bring up the keyboard of a tablet.
 - **`ReadingHistory`** keeps where the reader really was: the place that a jump led to while it is still on the screen, otherwise the viewport itself. Chapters, headings, entries, source pages,
   bookmarks, notes and links are jumps. The turn of a page is none.
 - **Arriving.** `ReadingPositions` tells three ways apart. *Go* puts a place at the top of the view, and the beginning of a chapter with the line that names it. *Reveal* only brings a result into
   sight. *Return* restores a viewport. Reading on by a turn, the wheel or a key ends the stay at the place.
 - **`HeadingNavigator`** goes through the headings of the drafts in reading order, across the chapters, whether the contents name them or not.
+- **Names without a colour.** The bar of the clean screen (#439) and the swatches of the style editor named `Studio.Panel` and `Studio.Line`, which no theme has. Avalonia reports nothing then:
+  the book showed through the bar, and neither had a border. The bar now has its colours, and a policy (`EveryNamedResourceExists`) compares every name in the styles and in the code with the
+  themes. The swatches keep the look that the approved picture of the style editor shows.
 - *Limits.* A chapter that has only pictures has no paragraph to go to. The folded branches are not saved with the project.
 
 ## 2026-12-23 — a turn shows whole lines, whole bands and every sheet (#434)

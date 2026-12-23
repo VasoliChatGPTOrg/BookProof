@@ -52,11 +52,10 @@ public sealed class ContentsList
         Filter.AddHandler( InputElement.KeyDownEvent, OnFilterKey, RoutingStrategies.Tunnel );
         List.AddHandler( InputElement.KeyDownEvent, OnKey, RoutingStrategies.Tunnel );
         List.AddHandler( InputElement.PointerPressedEvent, ( _, _ ) => ( _byKey, _marked ) = ( false, List.SelectedItem ), RoutingStrategies.Tunnel, true );
-        List.Tapped += OnTapped;
+        List.AddHandler( InputElement.PointerReleasedEvent, OnReleased, RoutingStrategies.Bubble, true );
         List.SelectionChanged += ( _, _ ) =>
         {
-            // In front of the text the keys only look for a place.
-            if ( ( close is null || !_byKey ) && !_filling.Suppressed && !host.Rendering && Selected is { } target )
+            if ( close is null && !_filling.Suppressed && !host.Rendering && Selected is { } target )
             {
                 Go( target );
             }
@@ -226,11 +225,15 @@ public sealed class ContentsList
         List.ScrollIntoView( List.SelectedIndex );
     }
 
-    private void OnTapped( object? sender, TappedEventArgs e )
+    /// <summary>
+    /// Beside the text a press has already gone to another row, and one on the marked row goes back to the beginning of its entry. In front of the text every press waits for its
+    /// release. A tap does not serve here: the platform reports none for a press that soon follows a swipe from the same place.
+    /// </summary>
+    private void OnReleased( object? sender, PointerReleasedEventArgs e )
     {
-        // Another row has already become the selected one; a tap on the marked one goes back to its beginning.
-        if ( e.Source is Visual hit && hit.FindAncestorOfType<Button>( true ) is null && hit.FindAncestorOfType<ListBoxItem>( true ) is { Tag: ContentsTarget target } row &&
-            ReferenceEquals( row, _marked ) )
+        if ( e is { InitialPressMouseButton: MouseButton.Left, Source: Visual hit } && hit.FindAncestorOfType<Button>( true ) is null &&
+            hit.FindAncestorOfType<ListBoxItem>( true ) is { IsSelected: true, Tag: ContentsTarget target } row && ( _close is not null || ReferenceEquals( row, _marked ) ) &&
+            new Rect( row.Bounds.Size ).Contains( e.GetPosition( row ) ) )
         {
             Go( target );
         }

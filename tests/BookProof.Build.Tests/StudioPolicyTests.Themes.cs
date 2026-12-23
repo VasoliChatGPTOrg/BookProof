@@ -97,9 +97,7 @@ public sealed partial class StudioPolicyTests
             .ToHashSet( StringComparer.Ordinal );
         Assert.Empty( Themes.Value.SelectMany( theme => theme.Reads.Where( key => !defined.Contains( key ) ).Select( key => theme.Project + ": " + key ) ) );
         // Code names a resource whole, or its beginning up to a dot.
-        Assert.Empty( UsedNames.Value
-            .Select( use => use.Key )
-            .Where( name => name.StartsWith( "Studio.", StringComparison.Ordinal ) && !name.EndsWith( '.' ) && !defined.Contains( name ) ) );
+        Assert.DoesNotContain( UsedNames.Value, use => use.Key.StartsWith( "Studio.", StringComparison.Ordinal ) && !use.Key.EndsWith( '.' ) && !defined.Contains( use.Key ) );
     }
 
     // #573. A touch or phone value stands with the metric that it replaces, so neither outlives the other.
