@@ -230,7 +230,7 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
     }
 
     /// <summary>Opens a panel's docking options at a control other than its tab, such as the region header.</summary>
-    public void OpenPaneMenu( string id, Control anchor ) => _panes[ id ].OriginalTab.ContextMenu?.Open( anchor );
+    public void OpenPaneMenu( string id, Control anchor ) => OpenMenu( _panes[ id ].OriginalTab.ContextMenu!, anchor );
 
     private ContextMenu PaneContextMenu( Pane pane )
     {
