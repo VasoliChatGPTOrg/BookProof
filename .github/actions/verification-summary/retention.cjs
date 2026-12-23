@@ -93,23 +93,88 @@ function protectDownloads(runs, artifacts, keep) {
       available.get(run.id)?.has('BookProof-win-x64'));
     for (const build of [integrated, windows]) if (build) keep.add(build.id);
   }
-  const parents = new Set(applications.filter(run => run.status !== 'completed' || keep.has(run.id))
-    .map(run => Number(run.display_title?.match(/· main (\d+)\b/)?.[1])).filter(Boolean));
+  // #675. A queued workflow_run may arrive long after its parent. A previous attempt's
+  // application cannot acknowledge a newer attempt of checks with the same run number.
+  const children = Map.groupBy(applications, run => Number(run.display_title?.match(/· main (\d+)\b/)?.[1]));
+  const protectedChild = run => run.status !== 'completed' || marked(run, keep);
+  const unknown = children.get(NaN)?.some(protectedChild);
   for (const run of main) {
     if (run.path !== '.github/workflows/build.yml') continue;
-    if (parents.has(run.run_number)) keep.add(run.id);
-    // Allow a completed push to reach the workflow_run queue before any concurrent cleanup.
-    if (['push', 'workflow_dispatch'].includes(run.event) && run.conclusion === 'success' &&
-        Date.now() - Date.parse(run.updated_at) < 3600000) keep.add(run.id);
+    const consumers = children.get(run.run_number) ?? [];
+    if (unknown || consumers.some(protectedChild)) keep.add(run.id);
+    const expectsDownloads = run.conclusion === 'success' &&
+      run.display_title?.startsWith('BookProof checks main build ') &&
+      (run.event === 'push' || (run.event === 'workflow_dispatch' && run.display_title.includes('[verify-only]')));
+    if (!expectsDownloads) continue;
+    const delivered = consumers.some(child => child.status === 'completed' && child.conclusion === 'success' &&
+      Date.parse(child.created_at) >= Date.parse(run.updated_at));
+    if (!delivered) keep.add(run.id);
   }
 }
 
-async function clean({github, context, core}, apply, extra, pause = delay) {
+// #675. Only copy the newest verified composition and newer individual packages from partial
+// builds. Use the original build number even when carrying a previous cleanup copy forward.
+function moduleCopies(runs, artifacts, eligible, current) {
+  const registry = new Set(require('../../../build/modules.json').modules.map(entry => entry.id));
+  const latest = new Map();
+  for (const file of artifacts) {
+    const run = runs.get(file.workflow_run?.id);
+    if (!run || run.id === current || run.status !== 'completed' || run.head_branch !== 'main' ||
+        file.expired || !file.size_in_bytes) continue;
+    let number = run.run_number, key;
+    if (run.path === '.github/workflows/build.yml' && ['push', 'workflow_dispatch'].includes(run.event)) {
+      if (file.name === 'bookproof-module-composition') key = 'composition';
+      else if (file.name.startsWith('module-package-BookProof.Module.')) key = file.name.slice('module-package-'.length);
+    } else if (run.path === '.github/workflows/clean-builds.yml') {
+      const match = /^verified-(\d+)-(composition|BookProof\.Module\.[\w.]+)\.zip$/.exec(file.name);
+      if (!match) continue;
+      number = Number(match[1]);
+      key = match[2];
+    }
+    if (key !== 'composition' && !registry.has(key)) continue;
+    const previous = latest.get(key);
+    if (!previous || previous.number < number || (previous.number === number && previous.id < file.id)) {
+      latest.set(key, {key, number, id: file.id, source: run.id, digest: file.digest,
+        name: 'verified-' + number + '-' + key + '.zip'});
+    }
+  }
+  const full = latest.get('composition')?.number ?? 0;
+  return [...latest.values()].filter(item => (item.key === 'composition' || item.number > full) &&
+    eligible.has(item.source));
+}
+
+async function inventory({github, context}, extra) {
   const keep = protectedIds(context.runId, extra);
-  const active = activeWorkflows();
   const {actions, repos} = github.rest;
   const list = endpoint => github.paginate(endpoint, {...context.repo, per_page: 100});
   const runs = new Map((await list(actions.listWorkflowRunsForRepo)).map(run => [run.id, run]));
+  const artifacts = await list(actions.listArtifactsForRepo);
+  protectDownloads([...runs.values()], artifacts, keep);
+  const expired = candidates([...runs.values()], keep, activeWorkflows());
+  const copies = moduleCopies(runs, artifacts, new Set(expired.map(run => run.id)), context.runId);
+  return {keep, actions, repos, list, runs, artifacts, expired, copies};
+}
+
+async function planCopies(api, extra) {
+  const {copies} = await inventory(api, extra);
+  for (const item of copies) {
+    if (!Number.isSafeInteger(item.id) || !Number.isSafeInteger(item.number) || !/^sha256:[0-9a-f]{64}$/.test(item.digest)) {
+      throw Error('No verifiable module digest for ' + item.name);
+    }
+  }
+  return copies;
+}
+
+async function clean({github, context, core}, apply, extra, pause = delay) {
+  const {keep, actions, repos, list, runs, artifacts, expired, copies} = await inventory({github, context}, extra);
+  // Recompute immediately before deletion. A new candidate or a changed digest stops cleanup.
+  if (apply && copies.length) {
+    const saved = await github.paginate(actions.listWorkflowRunArtifacts, {...context.repo, run_id: context.runId, per_page: 100});
+    for (const item of copies) {
+      if (!item.digest || !saved.some(file => file.name === item.name && !file.expired &&
+          file.size_in_bytes > 0 && file.digest === item.digest)) throw Error('Missing verified copy: ' + item.name);
+    }
+  }
   const rows = [['Resource', 'Eligible', 'Deleted'].map(data => ({data, header: true}))];
 
   async function remove(label, items, endpoint, verify) {
@@ -127,10 +192,7 @@ async function clean({github, context, core}, apply, extra, pause = delay) {
     rows.push([label, String(eligible), String(deleted)]);
   }
 
-  const artifacts = await list(actions.listArtifactsForRepo);
-  protectDownloads([...runs.values()], artifacts, keep);
-  const expired = candidates([...runs.values()], keep, active).map(run => [{run_id: run.id}, run]);
-  await remove('Runs', expired, actions.deleteWorkflowRun, async (args, run) => {
+  await remove('Runs', expired.map(run => [{run_id: run.id}, run]), actions.deleteWorkflowRun, async (args, run) => {
     const current = apply ? await existing(actions.getWorkflowRun, args) : run;
     return current?.status === 'completed' && current.workflow_id === run.workflow_id &&
       current.run_attempt === run.run_attempt && !marked(current, keep);
@@ -150,4 +212,4 @@ async function clean({github, context, core}, apply, extra, pause = delay) {
   await core.summary.addHeading(apply ? 'CI retention' : 'CI retention preview', 2).addTable(rows).write();
 }
 
-module.exports = {protectDownloads, activeWorkflows, protectedIds, candidates, oldReleases, clean};
+module.exports = {moduleCopies, planCopies, protectDownloads, activeWorkflows, protectedIds, candidates, oldReleases, clean};

@@ -27,8 +27,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  clean:
+  plan:
     if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    outputs:
+      copies: ${{ steps.plan.outputs.result }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: plan
+        uses: actions/github-script@v9
+        env:
+          BOOKPROOF_KEEP_RUNS: ${{ vars.BOOKPROOF_KEEP_RUNS }}
+        with:
+          script: |
+            const {planCopies} = require('./.github/actions/verification-summary/retention.cjs');
+            return planCopies({github, context}, process.env.BOOKPROOF_KEEP_RUNS);
+
+  preserve:
+    needs: plan
+    if: needs.plan.outputs.copies != '[]'
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.copies) }}
+    steps:
+      - name: Verify original module archive without extracting or executing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_ID: ${{ matrix.id }}
+          FILE: ${{ matrix.name }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SOURCE_ID/zip" > "$FILE"
+          echo "${DIGEST#sha256:}  $FILE" | sha256sum --check --strict
+      - name: Preserve the original ZIP without another wrapper
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ matrix.name }}
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+      - name: Record the original build and digest
+        env:
+          SOURCE: ${{ matrix.source }}
+          FILE: ${{ matrix.name }}
+          DIGEST: ${{ matrix.digest }}
+        run: echo "[$FILE]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$SOURCE) — $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+
+  clean:
+    needs: [plan, preserve]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.plan.result == 'success' &&
+      (needs.preserve.result == 'success' || (needs.plan.outputs.copies == '[]' && needs.preserve.result == 'skipped'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
