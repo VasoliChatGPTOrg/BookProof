@@ -348,4 +348,44 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( files.All( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) != true ) );
         return Task.CompletedTask;
     }
+
+    /// <summary>Beside the .NET runtime of a self-contained output, a reader delivers only the libraries that shape and draw text.</summary>
+    internal static Task CheckNativeLibraries()
+    {
+        string[] drawing = [ "libHarfBuzzSharp", "libSkiaSharp" ];
+        string[] runtime = [ "libSystem.", "libclr", "libcoreclr", "libhostfxr", "libhostpolicy", "libmscor" ];
+        var native = Path.DirectorySeparatorChar + "native" + Path.DirectorySeparatorChar;
+        var delivered = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
+            .Where( file => Path.GetExtension( file ) is ".so" or ".dylib" || file.Contains( native, StringComparison.Ordinal ) )
+            .Select( file => Path.GetFileNameWithoutExtension( file ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
+        Check( delivered.Contains( drawing[ 0 ] ) );
+        string[] others = [ .. delivered.Except( drawing ).Where( name => !runtime.Any( prefix => name.StartsWith( prefix, StringComparison.Ordinal ) ) ) ];
+        Check( others.Length == 0, string.Join( ", ", others ) );
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Reads each font through the index of the Avalonia resources: its length, the TrueType version and the table that maps characters.</summary>
+    internal static Task CheckFonts()
+    {
+        const int indexVersion = 2;
+        const int directoryLength = 512;
+        using var reader = new BinaryReader( typeof( ControlsText ).Assembly.GetManifestResourceStream( "!AvaloniaResources" )! );
+        var content = reader.ReadInt32() + sizeof( int );
+        Check( reader.ReadInt32() == indexVersion );
+        var entries = Enumerable.Range( 0, reader.ReadInt32() )
+            .Select( _ => ( Path: reader.ReadString(), Offset: reader.ReadInt32(), Size: reader.ReadInt32() ) )
+            .ToDictionary( entry => entry.Path );
+        string[] fonts = [ "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono" ];
+        foreach ( var font in fonts )
+        {
+            var entry = entries[ $"/Assets/Fonts/{font}.ttf" ];
+            Check( entry.Size > directoryLength, font );
+            reader.BaseStream.Position = content + entry.Offset;
+            var directory = reader.ReadBytes( directoryLength ).AsSpan();
+            Check( directory.StartsWith( "\0\u0001\0\0"u8 ) && directory.IndexOf( "cmap"u8 ) > 0, font );
+        }
+        return Task.CompletedTask;
+    }
 }

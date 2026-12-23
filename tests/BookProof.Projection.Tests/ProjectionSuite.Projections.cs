@@ -51,15 +51,15 @@ public sealed partial class ProjectionSuite
                 Assert.All( projection.ReferencePositions.Values, position => Assert.True( projection.PageAt( position ) is { Label: "7", Position: 4 } ) );
             }
 
-            if ( scope != TextScope.MainText )
+            if ( scope == TextScope.MainText )
+                continue;
+
+            Assert.True( projection.Blocks.Where( block => block.Label.Length > 0 ).Select( block => block.Label ).Distinct().SequenceEqual( new[]
             {
-                Assert.True( projection.Blocks.Where( block => block.Label.Length > 0 ).Select( block => block.Label ).Distinct().SequenceEqual( new[]
-                {
-                    "Footnote [2]", "Footnote [1]", "Footnote Unreferenced note nested", "Footnote Unreferenced note orphan"
-                } ) );
-                Assert.Equal( projection.Blocks.Where( block => block.Label is "Footnote [2]" or "Footnote [1]" ).Select( block => block.Start ),
-                    projection.Pages.TakeLast( 2 ).Select( page => page.Position ) );
-            }
+                "Footnote [2]", "Footnote [1]", "Footnote Unreferenced note nested", "Footnote Unreferenced note orphan"
+            } ) );
+            Assert.Equal( projection.Blocks.Where( block => block.Label is "Footnote [2]" or "Footnote [1]" ).Select( block => block.Start ),
+                projection.Pages.TakeLast( 2 ).Select( page => page.Position ) );
         }
     }
 
