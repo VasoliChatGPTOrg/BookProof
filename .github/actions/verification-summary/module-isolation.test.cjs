@@ -30,7 +30,7 @@ define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces 
 define('Generators', '');
 define('Lexicon', 'Composition Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI WorkspaceModel');
 define('Markup', 'Generators');
-define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts Ribbon.Session SourceModel TextComparison UI Validation WorkspaceModel');
+define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects Ribbon.Contracts Ribbon.Session SourceModel TextComparison UI Validation WorkspaceModel');
 define('Notes', 'BlockEditing BookModel Core Generators Markup Projects SourceModel Validation WorkspaceModel');
 define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
 define('PortableStorage', 'Core Generators');

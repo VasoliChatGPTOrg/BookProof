@@ -13,11 +13,8 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
     /// <summary>Edits manifest IDs, media types and properties; a renamed ID moves its package references in the same undoable transaction.</summary>
     private async Task EditManifestAsync()
     {
-        if ( package.Unavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( package.Unavailable() ) )
             return;
-        }
 
         var session = Session;
         var form = PackageManifest.Read( session.Project.After! );
@@ -29,18 +26,9 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
-        try
-        {
-            await session.EditManifestAsync( form, items );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, EpubStructureText.RibbonManifest, EpubStructureText.ManifestCouldNotBeChanged );
-            return;
-        }
-
-        await host.RefreshAfterStructureChangeAsync();
-        host.Status = ControlsText.Format( EpubStructureText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
+        await ApplyFormAsync( () => session.EditManifestAsync( form, items ),
+            error => host.Report( error, EpubStructureText.RibbonManifest, EpubStructureText.ManifestCouldNotBeChanged ),
+            () => ControlsText.Format( EpubStructureText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) ) );
     }
 
     /// <summary>
@@ -49,11 +37,8 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
     /// </summary>
     private async Task ChooseBookCoverAsync()
     {
-        if ( package.Unavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( package.Unavailable() ) )
             return;
-        }
 
         var session = Session;
         var version = session.ChangeVersion;
@@ -67,18 +52,9 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
-        try
-        {
-            await apply();
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, EpubStructureText.RibbonBookCover, EpubStructureText.BookCoverCouldNotBeChanged );
-            return;
-        }
-
-        await host.RefreshAfterStructureChangeAsync();
-        host.Status = ControlsText.Format( EpubStructureText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
+        await ApplyFormAsync( apply,
+            error => host.Report( error, EpubStructureText.RibbonBookCover, EpubStructureText.BookCoverCouldNotBeChanged ),
+            () => ControlsText.Format( EpubStructureText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path ) );
     }
 
     /// <summary>
@@ -87,23 +63,12 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
     /// </summary>
     private async Task EditMetadataAsync()
     {
-        if ( package.Unavailable() is { } reason )
-        {
-            host.Status = reason;
+        if ( !CanOpen( package.Unavailable() ) )
             return;
-        }
 
         var session = Session;
-        MetadataForm current;
-        try
-        {
-            current = PackageMetadata.Read( session.Project.After! );
-        }
-        catch ( Exception error ) when ( host.IsExpected( error ) )
-        {
-            host.Report( error, EpubStructureText.Metadata, EpubStructureText.MetadataCouldNotBeChanged );
+        if ( ReadForm( () => PackageMetadata.Read( session.Project.After! ), Report ) is not { } current )
             return;
-        }
 
         var changed = await host.Dialogs.MetadataAsync( host.Owner, current );
         if ( changed is null || !ReferenceEquals( session, Session ) )
@@ -114,17 +79,48 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
             return;
         }
 
+        await ApplyFormAsync( () => session.EditMetadataAsync( changed ), Report, () => EpubStructureText.MetadataChanged );
+        return;
+
+        void Report( Exception error ) => host.Report( error, EpubStructureText.Metadata, EpubStructureText.MetadataCouldNotBeChanged );
+    }
+
+    private bool CanOpen( string? refusal )
+    {
+        if ( refusal is null )
+            return true;
+
+        host.Status = refusal;
+        return false;
+    }
+
+    private TForm? ReadForm<TForm>( Func<TForm> read, Action<Exception> report ) where TForm : class
+    {
         try
         {
-            await session.EditMetadataAsync( changed );
+            return read();
         }
         catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            host.Report( error, EpubStructureText.Metadata, EpubStructureText.MetadataCouldNotBeChanged );
+            report( error );
+            return null;
+        }
+    }
+
+    /// <summary>Applies a confirmed edit, reporting its success only after the workspace has refreshed.</summary>
+    private async Task ApplyFormAsync( Func<Task> apply, Action<Exception> report, Func<string> changed )
+    {
+        try
+        {
+            await apply();
+        }
+        catch ( Exception error ) when ( host.IsExpected( error ) )
+        {
+            report( error );
             return;
         }
 
         await host.RefreshAfterStructureChangeAsync();
-        host.Status = EpubStructureText.MetadataChanged;
+        host.Status = changed();
     }
 }

@@ -202,6 +202,12 @@ public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>
             view.SetSearch( "first", "term" );
             Assert.True( view.EnterWorkspace( "second" ) && view.Filters( "second" ) == default );
             Assert.True( view.EnterWorkspace( "first" ) && view.Filters( "first" ).Search == "term" );
+
+            using var reopened = new SessionScope<EditingSession>( Factory, session );
+            var later = reopened.Find<ProofingSession>()!;
+            Assert.True( later.EnterWorkspace( "first" ) && later.Filters( "first" ) == default );
+            later.SetSearch( "first", "new window" );
+            Assert.Equal( "term", view.Filters( "first" ).Search );
             Assert.True( session.ChangeVersion == version && !session.CanUndo );
         } );
     }
