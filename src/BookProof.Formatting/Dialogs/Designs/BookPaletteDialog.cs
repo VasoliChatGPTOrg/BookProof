@@ -8,7 +8,7 @@ public sealed class BookPaletteDialog : DialogView
 {
     public BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
     {
-        Title = FormattingText.BookColorEdit;
+        Title = FormattingText.RibbonCustomizeBookColors;
         Classes.Add( StudioClasses.PresentationDialog );
         var sample = new StackPanel
         {
@@ -51,10 +51,10 @@ public sealed class BookPaletteDialog : DialogView
         void Refresh()
         {
             var values = inputs.Select( field => field.Text ).ToArray();
-            var colorsValid = values.All( text => text is [ '#', _, _, _, _, _, _ ] && Color.TryParse( text, out _ ) );
-            var nameTaken = takenNames.Contains( name.Text?.Trim() ?? "", StringComparer.CurrentCultureIgnoreCase );
-            apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && !nameTaken;
-            error.Text = nameTaken ? FormattingText.BookPaletteNameTaken : FormattingText.BookColorInvalid;
+            var colorsValid = values.All( text => text is { Length: 7 } && BookDesignFile.IsHexColor( text ) );
+            var conflict = BookPalette.NameConflict( name.Text ?? "", takenNames );
+            apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && conflict is null;
+            error.Text = conflict ?? FormattingText.BookColorInvalid;
             error.IsVisible = !apply.IsEnabled;
             if ( !colorsValid )
                 return;

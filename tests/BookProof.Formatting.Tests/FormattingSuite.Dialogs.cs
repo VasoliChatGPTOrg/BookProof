@@ -84,6 +84,26 @@ public sealed partial class FormattingSuite
         Assert.True( closed is [ "Other" ], "The prompt did not close with the trimmed name" );
     }
 
+    [ AvaloniaFact( DisplayName = "The palette editor refuses a compatible spelling of a saved name before the save" ) ]
+    public void PaletteNameConflict()
+    {
+        BookPaletteDialog view = new( BookColorPresets.All[ 0 ].Colors, [ "House" ] );
+        var closed = Results( view );
+        var name = Named<TextBox>( view, "BookPaletteName" );
+        var apply = Named<Button>( view, "BookPaletteSave" );
+        name.Text = " Ｈouse ";
+        Assert.False( apply.IsEnabled );
+
+        name.Text = "  Other ";
+        var paper = Named<TextBox>( view, "BookColor0" );
+        paper.Text = "#fff";
+        Assert.False( apply.IsEnabled );
+        paper.Text = "#ffffff";
+        Assert.True( apply.IsEnabled );
+        Click( apply );
+        Assert.True( closed is [ BookDesignPalette { Name: "Other" } ] );
+    }
+
     // Issue #218 (74f19d1a, "Direct editing ... must not mutate a shared named style"): only the checked properties
     // become the candidate of local overrides, an unsupported CSS value is refused with its reason, and the dialog
     // speaks the interface language (#649: from the module's own catalog). The check moved here from the application's

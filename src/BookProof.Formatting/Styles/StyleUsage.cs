@@ -32,9 +32,10 @@ public static class StyleUsage
     public static IReadOnlyDictionary<string, int> Counts( Book book, IReadOnlyList<NamedStyle> catalog )
     {
         var counts = catalog.ToDictionary( style => style.Id, _ => 0, StringComparer.Ordinal );
+        var classes = Classes( catalog );
         foreach ( var document in book.AllDocuments )
         {
-            foreach ( var ( id, _, _ ) in Uses( DocumentBlocks.GetBlocks( document.Dom ), catalog ) )
+            foreach ( var ( id, _, _ ) in Uses( DocumentBlocks.GetBlocks( document.Dom ), classes, counts.ContainsKey ) )
             {
                 counts[ id ] ++;
             }
@@ -50,10 +51,11 @@ public static class StyleUsage
     public static ImmutableArray<StyleUsageEntry> Locate( Book book, IReadOnlyList<NamedStyle> catalog, Func<string, string>? sourceOf = null )
     {
         var uses = catalog.ToDictionary( style => style.Id, _ => ImmutableArray.CreateBuilder<StyleUse>(), StringComparer.Ordinal );
+        var classes = Classes( catalog );
         foreach ( var document in book.AllDocuments )
         {
             using var model = new DesignDocument( sourceOf?.Invoke( document.Path ) ?? book.GetDocumentSource( document.Path ), book, document.Path );
-            foreach ( var ( id, block, element ) in Uses( model.Blocks, catalog ) )
+            foreach ( var ( id, block, element ) in Uses( model.Blocks, classes, uses.ContainsKey ) )
             {
                 uses[ id ].Add( new( document.Path, block, element.LocalName, Excerpt( element ), model.CurrentSourceOffset( element ) ) );
             }
@@ -62,7 +64,9 @@ public static class StyleUsage
         return [ .. catalog.Select( style => new StyleUsageEntry( style, uses[ style.Id ].ToImmutable() ) ) ];
     }
 
-    private static IEnumerable<( string StyleId, int Block, IElement Element )> Uses( IReadOnlyList<IElement> blocks, IReadOnlyList<NamedStyle> catalog )
+    private static ILookup<string, string> Classes( IReadOnlyList<NamedStyle> catalog ) => catalog.ToLookup( style => style.ClassName, style => style.Id, StringComparer.Ordinal );
+
+    private static IEnumerable<( string StyleId, int Block, IElement Element )> Uses( IReadOnlyList<IElement> blocks, ILookup<string, string> classes, Func<string, bool> hasStyle )
     {
         for ( var index = 0; index < blocks.Count; index ++ )
         {
@@ -70,16 +74,20 @@ public static class StyleUsage
             var named = false;
             foreach ( var element in block.Descendants<IElement>().Prepend( block ) )
             {
-                foreach ( var style in catalog.Where( style => element.ClassList.Contains( style.ClassName ) ) )
+                foreach ( var id in element.ClassList.SelectMany( name => classes[ name ] ) )
                 {
                     named |= element == block;
-                    yield return ( style.Id, index, element );
+                    yield return ( id, index, element );
                 }
             }
 
-            if ( !named && catalog.FirstOrDefault( style => style.Id == BookStyles.DefaultIdFor( block.LocalName ) ) is { } fallback )
+            if ( !named )
             {
-                yield return ( fallback.Id, index, block );
+                var fallback = BookStyles.DefaultIdFor( block.LocalName );
+                if ( hasStyle( fallback ) )
+                {
+                    yield return ( fallback, index, block );
+                }
             }
         }
     }

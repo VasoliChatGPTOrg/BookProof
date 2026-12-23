@@ -204,9 +204,6 @@
   <data name="CreateBookDesign" xml:space="preserve">
     <value>Create book design</value>
   </data>
-  <data name="CreateStyleAction" xml:space="preserve">
-    <value>Create style</value>
-  </data>
   <data name="CreateStyleFromSelection" xml:space="preserve">
     <value>Create a style from the selection</value>
   </data>
@@ -789,9 +786,6 @@ Class: {2}</value>
   <data name="StyleReplacementMatches" xml:space="preserve">
     <value>Matched elements</value>
   </data>
-  <data name="StyleReplacementRow" xml:space="preserve">
-    <value>{0} · paragraph {1} · &lt;{2}&gt; {3}</value>
-  </data>
   <data name="StyleReplacementSkippedRow" xml:space="preserve">
     <value>Kept: {0} · paragraph {1} · &lt;{2}&gt; {3} (the replacement style needs another tag)</value>
   </data>
@@ -931,9 +925,6 @@ A named style keeps your book consistent.</value>
   <data name="BookColorAccent" xml:space="preserve">
     <value>Accent</value>
   </data>
-  <data name="BookColorEdit" xml:space="preserve">
-    <value>Customize book colors</value>
-  </data>
   <data name="BookColorHeading" xml:space="preserve">
     <value>Headings</value>
   </data>
@@ -951,12 +942,6 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="BookColorsApplied" xml:space="preserve">
     <value>Book colors {0} applied; designs applied later keep them.</value>
-  </data>
-  <data name="BookDesignAfter" xml:space="preserve">
-    <value>Space after</value>
-  </data>
-  <data name="BookDesignBefore" xml:space="preserve">
-    <value>Space before</value>
   </data>
   <data name="BookDesignExported" xml:space="preserve">
     <value>Design {0} exported to {1}.</value>
@@ -981,9 +966,6 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="BookPaletteName" xml:space="preserve">
     <value>Palette name</value>
-  </data>
-  <data name="BookPaletteNameTaken" xml:space="preserve">
-    <value>A palette with this name already exists.</value>
   </data>
   <data name="BookPalettePreview" xml:space="preserve">
     <value>Book color preview</value>
