@@ -1,3 +1,9 @@
+using Vipl.BookProof.BookModel;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Projects;
+using Vipl.BookProof.Projection;
+using Vipl.BookProof.TextComparison;
+
 namespace Vipl.BookProof.ReviewEngine.Tests;
 
 // #656. Shared only by suites that exercise comparison and review commands.

@@ -59,11 +59,20 @@ function selector(files) {
 // Only the production key uses these historical names. Test receipts always use the current paths and bytes.
 function binaryEntry(entry) {
   const documents = 'tests/BookProof.Document.TestFixtures';
-  if (!entry.inputs?.includes(documents)) return entry;
+  if (!entry.inputs) return entry;
+  const previousLinks = new Map([
+    ['tests/BookProof.ReviewEngine.TestFixtures', ['ReviewEngine', 'ComparisonFixtures.cs']],
+    ['tests/BookProof.SourceEditing.TestFixtures', ['SourceEditing', 'DesignSelectionHost.cs']]
+  ]);
   const fixtures = 'tests/BookProof.TestFixtures';
   const linked = entry.id === 'BookProof.Module.PrintModel' ? ['DocumentFixtures.cs', 'PortableBookFixtures.cs'] : ['DocumentFixtures.cs'];
   const previous = entry.inputs.includes(fixtures) ? [] : linked.map(file => fixtures + '/' + file);
-  return {...entry, inputs: entry.inputs.flatMap(path => path === documents ? previous : [path])};
+  return {...entry, inputs: entry.inputs.flatMap(path => {
+    if (path === documents) return previous;
+    if (!previousLinks.has(path)) return [path];
+    const [owner, file] = previousLinks.get(path);
+    return entry.id === 'BookProof.Module.' + owner ? [] : ['tests/BookProof.' + owner + '.Tests/' + file];
+  })};
 }
 
 function plan(registry, files) {

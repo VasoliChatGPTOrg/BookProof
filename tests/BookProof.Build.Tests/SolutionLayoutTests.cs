@@ -21,12 +21,7 @@ public sealed class SolutionLayoutTests
             foreach ( var link in LinkedSources( project ) )
             {
                 Assert.StartsWith( "tests/", project );
-                Assert.Contains( link, new[]
-                {
-                    "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
-                    "../BookProof.SourceEditing.Tests/DesignSelectionHost.cs",
-                    "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"
-                } );
+                Assert.Equal( "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs", link );
                 var owner = Assert.Single( modules,
                     module => module.TryGetProperty( "tests", out var tests )
                     ? tests.EnumerateArray().Any( test => test.GetProperty( "project" ).GetString() == project )

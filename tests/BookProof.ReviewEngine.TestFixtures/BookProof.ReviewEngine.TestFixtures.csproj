@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Vipl.BookProof.ReviewEngine.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../../src/BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+  </ItemGroup>
+</Project>

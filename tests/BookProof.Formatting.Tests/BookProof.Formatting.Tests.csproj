@@ -14,7 +14,7 @@
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <Compile Include="../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs" Link="StyleFixtureSuite.cs" />
-    <Compile Include="../BookProof.SourceEditing.Tests/DesignSelectionHost.cs" Link="DesignSelectionHost.cs" />
+    <ProjectReference Include="../BookProof.SourceEditing.TestFixtures/BookProof.SourceEditing.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Formatting" ProjectPath="../../src/BookProof.Formatting/BookProof.Formatting.csproj" />
     <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
