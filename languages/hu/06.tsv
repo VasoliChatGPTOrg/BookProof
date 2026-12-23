@@ -81,7 +81,7 @@
 1581	Az eredeti terv rekordja sérült: {0}.
 1582	A palettakatalógus sérült: {0}.
 1583	A mentett könyvtémák katalógusa sérült: {0}.
-1584	A könyvtémához érvényes azonosság, legalább egy stílus és legfeljebb {0} karakteres név szükséges.
+1584	A könyvtémához érvényes azonosító, legalább egy stílus és legfeljebb {0} karakteres név szükséges.
 1585	A könyvtéma érvénytelen vagy ismétlődő elnevezettstílus-definíciókat tartalmaz.
 1586	Irodalmi
 1587	Minimalista
@@ -109,7 +109,7 @@
 1609	A kijelölésben nincsenek stílusba átvehető generált helyi stílusváltozások. Előbb alkalmazzon helyi formázást.
 1610	Az elnevezett stílus nem határozhatja meg a(z) {0} tulajdonságot itt: {1}, mert egy erősebb szerzői szabály érvényes. Semmilyen változás nem lett véglegesítve.
 1611	Csak a helyi formázás előnézetében felkínált tulajdonságokat válasszon.
-1612	Frissítés előtt olyan bekezdéseket jelöljön ki, amelyek mind a cél elnevezett stílust használják.
+1612	Frissítés előtt olyan bekezdéseket jelöljön ki, amelyek mind az elnevezett célstílust használják.
 1613	{0} a könyv saját stíluslapjainak osztálya; az osztályt a forrásban nevezze át.
 1614	Csak a BookProofban létrehozott, nem használt stílusok törölhetők. Az importált stílust duplikálja, ha külön másolatot szeretne kezelni.
 1615	Ez a stílus még használatban van a könyvben. Törlés előtt alkalmazzon másik stílust az érintett bekezdésekre.
@@ -207,7 +207,7 @@
 1707	{0} · {1} · {2} · Unicode, normalizálás nélkül
 1708	 · {0}
 1709	 · {0} kihagyott erőforrás
-1710	 · {0} egyezés fájl- vagy generált határt lép át, vagy nincs megbízható forrástartománya
+1710	 · {0} egyezés fájlhatárt vagy generált határt lép át, vagy nincs megbízható forrástartománya
 1711	 · {0} olvashatatlan erőforrás
 1712	Kis- és nagybetű mindegy
 1713	Szó szerinti

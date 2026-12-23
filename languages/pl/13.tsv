@@ -1,0 +1,300 @@
+3601	brak dopasowania w tym źródle
+3602	{0} · {1} · {2}: {3}
+3603	Odpowiedniość
+3604	Potwierdź, że porównywany lokalizator zaznaczonego wiersza wskazuje ten sam fragment co lokalizator innego schematu tego dzieła, i podaj sprawdzoną podstawę. Lokalizator schematu innego dzieła jest zapisywany jako miejsce paralelne i wymieniany osobno.
+3605	Odpowiadający schemat
+3606	Odpowiadający lokalizator
+3607	Podstawa (konkordancja, wydanie, strona)
+3608	Potwierdź odpowiedniość
+3609	Usuń odpowiedniość
+3610	Pokaż w jego okienku
+3611	Pokaż w każdym źródle
+3612	Najpierw wybierz wiersz porównania.
+3613	Projekt zmienił się, gdy porównanie wydań było otwarte. Otwórz je ponownie.
+3614	{0}: tekst zmienił się od czasu porównania; okienko pozostawiono bez zmian.
+3615	{0}: okienko jest ukryte; pokaż je, aby zobaczyć dopasowanie.
+3616	{0}: w tym miejscu jest oczekujący szkic; najpierw go zastosuj lub porzuć.
+3617	Pokazano {0} w {1}.
+3618	Aktywny profil walidacji nie zezwala na element span i atrybut ID, których wymaga cytowanie.
+3619	Aktywny profil walidacji nie zezwala na kod znaczników przypisu, którego wymaga cytowanie w stylu przypisowym: elementy a, aside, p i span z atrybutami id, href, epub:type, role i xmlns:epub.
+3620	Książka zawiera już wygenerowaną bibliografię w {0}, a może mieć tylko jedną. Edytuj ją lub usuń przed wygenerowaniem kolejnej.
+3621	Ten dokument zawiera już wygenerowaną bibliografię, a książka może mieć tylko jedną. Edytuj ją lub usuń przed wygenerowaniem kolejnej.
+3622	Bibliografię można wstawić między blokami lub na granicy akapitu, a nie wewnątrz nagłówka, listy, tabeli ani elementu wbudowanego.
+3623	Książka nie ma rozpoznanych cytowań ani jawnie dołączonych rekordów. Połącz cytowanie lub wybierz rekordy w ustawieniach bibliografii.
+3624	Styl daje pustą pozycję dla każdego cytowanego rekordu, więc nie wstawiono bibliografii. Uzupełnij metadane rekordów lub wybierz inny styl.
+3625	Zamiast zaznaczać tekst, umieść kursor w miejscu, w którym ma się znaleźć bibliografia.
+3626	Ten dokument zapisuje XHTML z prefiksem przestrzeni nazw; bibliografię można wstawić tylko do dokumentu, który używa domyślnej przestrzeni nazw XHTML.
+3627	Książka nie ma w kolejności czytania edytowalnego dokumentu, który mógłby zawierać bibliografię.
+3628	Styl cytowania „{0}” nie definiuje bibliografii. Wybierz styl z bibliografią.
+3629	Aby dodać cytowanie, umieść kursor w tekście akapitu lub innego bloku tekstu, poza tagiem i linkiem.
+3630	Kursor znajduje się wewnątrz tekstu innego cytowania. Umieść go przed tym cytowaniem lub za nim.
+3631	Tego dokumentu nie ma w kolejności czytania książki (spine), więc cytowanie w nim nie zostałoby ponumerowane ani ujęte w bibliografii. Dodaj cytowanie w dokumencie z kolejności czytania.
+3632	Przed odświeżeniem cytowań zastosuj lub porzuć szkic dokumentu {0}; odświeżenie zapisuje ten dokument na nowo.
+3633	Książka nie ma cytowań w kolejności czytania ani wygenerowanej bibliografii, więc nie ma czego odświeżać. Najpierw dodaj lub połącz cytowania.
+3634	Książka lub jej cytowania zmieniły się po wyświetleniu podglądu odświeżenia. Odśwież ponownie, aby przejrzeć bieżące zmiany.
+3635	Styl cytowania nie tworzy tekstu dla tych rekordów. Wybierz inne rekordy lub uzupełnij ich metadane.
+3636	Zamienić można tylko zaznaczenie wewnątrz jednego akapitu, które obejmuje całe elementy wbudowane bez identyfikatorów i nie zawiera tekstu cytowania. Zamiast tego dodaj cytowanie w miejscu kursora.
+3637	Styl cytowania projektu „{0}” nie jest dostępny w tej wersji programu BookProof. Wybierz inny styl; tekst cytowań w książce pozostaje bez zmian.
+3638	Nie można odczytać zaimportowanego stylu cytowania projektu „{0}”: {1} Wybierz inny styl; tekst cytowań w książce pozostaje bez zmian.
+3639	Ujednoznacznienie cytowań wymaga większej liczby operacji tworzenia cytowań niż {0}.
+3640	Styl cytowania lub plik ustawień językowych przekracza limit elementów ({0}) lub poziomów zagnieżdżenia ({1}).
+3641	Dane bibliograficzne zawierają identyfikator pozycji „{0}” więcej niż raz.
+3642	„{0}” daje w tym stylu pusty tekst, ponieważ brakuje metadanych.
+3643	Żadne ustawienia językowe cytowań nie pasują do języka: {0}.
+3644	Żadne ustawienia językowe cytowań nie definiują terminu „{0}”; w jego miejscu nic się nie pojawia.
+3645	Cytowanie odwołuje się do „{0}”, czego nie ma w danych bibliograficznych; pominięto je.
+3646	Wiersz {1}: atrybut stylu „{0}” nie jest obsługiwany i nie działa.
+3647	Wiersz {1}: element stylu „{0}” nie jest obsługiwany i nie tworzy tekstu.
+3648	Wiersz {1}: ustawienie stylu „{0}” nie jest obsługiwane; obowiązuje wartość domyślna.
+3649	Uwagi o cytowaniach, których nie wymieniono: {0}.
+3650	Dane bibliograficzne nie są prawidłowym kodem CSL JSON lub któraś pozycja nie ma identyfikatora.
+3651	Dane bibliograficzne przekraczają limit bajtów: {0}.
+3652	Plik ustawień językowych cytowań nie jest poprawnie sformułowanym plikiem ustawień językowych CSL.
+3653	Plik ustawień językowych cytowań przekracza limit znaków: {0}.
+3654	Styl cytowania przekracza limit kroków przetwarzania jednego cytowania lub jednej pozycji: {0}.
+3655	To jest zależny styl cytowania. Zainstaluj jego styl nadrzędny ({0}) i wybierz go.
+3656	Styl cytowania wywołuje makra rekurencyjnie lub przekracza limit poziomów zagnieżdżenia: {0}.
+3657	Styl cytowania nie jest poprawnie sformułowanym stylem CSL 1.0.
+3658	Styl cytowania przekracza limit znaków: {0}.
+3659	Styl cytowania wywołuje makro „{0}”, którego nie definiuje.
+3660	Wersja CSL „{0}” nie jest obsługiwana; wybierz styl CSL 1.0.
+3661	Przekroczono limit cytowanych pozycji przetwarzanych jednocześnie: {0}.
+3662	Przekroczono limit pozycji bibliograficznych przetwarzanych jednocześnie: {0}.
+3663	{0} zostanie dodane przy „{1}” na stronie PDF {2}.
+3664	Zaimportowano ze znaczników książki. Dodane: {0}, już pobrane: {1}, zgodne z istniejącymi miejscami: {2}, sprzeczne z nimi: {3}, nieumieszczone: {4}, niebędące etykietami schematu: {5}.
+3665	Zakresy dodane bez końca, którego nie można było zakotwiczyć: {0}.
+3666	Znaczniki odwołań wskazujące inne schematy ({1}): {0}.
+3667	Ten tekst nie jest wczytany.
+3668	Umieść kursor w tekście dokumentu z kolejności czytania, a nie wewnątrz tagu.
+3669	W tym dokumencie za kursorem nie ma tekstu.
+3670	Tekst za kursorem nie leży w żadnym elemencie z identyfikatorem; najpierw nadaj identyfikator akapitowi.
+3671	Identyfikator elementu przy kursorze się powtarza, więc nie można zakotwiczyć tego miejsca.
+3672	Etykiety w tym samym miejscu
+3673	Potwierdź wybraną parę
+3674	W tym miejscu nie ma innej etykiety
+3675	Potwierdź paralelę między dziełami
+3676	Usuń paralelę
+3677	Zapisano: {0} jest miejscem paralelnym do {1} w innym dziele. Polecenie „Cofnij” to usunie.
+3678	Usunięto paralelę między {0} i {1}. Polecenie „Cofnij” ją przywróci.
+3679	{0} · miejsce paralelne do {1} w {2}: {3}
+3680	{0} = {1} (to samo miejsce)
+3681	Te etykiety nie znajdują się już w jednym miejscu lub odpowiedniość jest już zapisana.
+3682	Obie etykiety znajdują się w tym samym miejscu tekstu.
+3683	zapisano prostokąt na stronie skanu
+3684	Strony bez warstwy tekstowej odczytane przez OCR: {0}; strony, których nie udało się odczytać: {1}.
+3685	Program Tesseract OCR nie jest zainstalowany, więc nie można odczytać stron bez warstwy tekstowej.
+3686	Języki OCR dla stron bez warstwy tekstowej (kody Tesseract, np. deu+lat)
+3687	„{0}” nie jest listą kodów języków Tesseract, taką jak deu+lat; nic nie zaimportowano.
+3688	Tesseract nie ma wytrenowanych danych dla tych języków OCR: {0}. Zainstaluj dane albo zmień lub wyczyść języki OCR; nic nie zaimportowano.
+3689	Nie podano języków OCR, więc nie odczytano stron bez warstwy tekstowej.
+3690	Dodaj przy kursorze
+3691	Importuj znaczniki wersji poprawionej
+3692	Importuj znaczniki oryginału
+3693	Umieść kursor w tekście dokumentu w widoku kodu lub w widoku wizualnym, a potem ponownie otwórz współrzędne źródłowe.
+3694	w oryginale
+3695	Wpisz nagłówek bibliografii. Maksymalna liczba znaków: {0}.
+3696	Nagłówek bibliografii nie może zawierać znaków niedozwolonych w XHTML.
+3697	Wybierz co najmniej jeden rekord z biblioteki bibliograficznej projektu.
+3698	Ten tekst jest już połączony z tymi samymi rekordami.
+3699	Zaznaczony zakres cytowania nie odpowiada już wersji poprawionej. Zaznacz go ponownie.
+3700	Przed zmianą kotwicy cytowania zastosuj lub porzuć zmiany w jego dokumencie.
+3701	Biblioteka cytowań uległa zmianie. Otwórz ją ponownie i spróbuj jeszcze raz.
+3702	Biblioteka cytowań zawiera nieprawidłowe lub nieobsługiwane rekordy albo kotwice.
+3703	Systemy odwołań zawierają nieprawidłowe lub nieobsługiwane dzieła, źródła, schematy, etykiety albo współrzędne.
+3704	Systemy odwołań projektu mają błędną budowę w miejscu {0}.
+3705	Tekst współrzędnej odwołań nie odpowiada już wersji poprawionej. Zaznacz go ponownie.
+3706	Przed zmianą kotwicy współrzędnej odwołań zastosuj lub porzuć zmiany w jej dokumencie.
+3707	Wybierz do porównania różne świadectwa tekstu; ich liczba musi wynosić od 1 do {0}.
+3708	Ta odpowiedniość jest już zapisana.
+3709	Odpowiedniość łączy wydania jednego dzieła. Wybierz lokalizator schematu tego samego dzieła.
+3710	Odpowiedniość łączy lokalizatory dwóch różnych schematów. Równe etykiety jednego schematu już wskazują ten sam fragment.
+3711	Wybierz plik BibTeX (.bib), RIS (.ris) lub CSL JSON (.json).
+3712	Bibliografia zawiera błędnie zbudowane dane lub nie jest zakodowana w UTF-8.
+3713	Tej etykiety nie można zapisać w tym schemacie odwołań.
+3714	Wybrany dokument ma oczekujący szkic. Zastosuj go lub porzuć przed cytowaniem, aby lokalizator opisywał cytowany tekst.
+3715	Nie można zdefiniować schematu: jego nazwa musi być zwykłym tekstem, a prefiks musi pozwalać na odczytanie etykiet.
+3716	Schemat odwołań nie jest już zdefiniowany. Otwórz ponownie współrzędne źródłowe i spróbuj jeszcze raz.
+3717	Schemat odwołań nie jest już zdefiniowany w tym projekcie.
+3718	Systemy odwołań uległy zmianie. Otwórz je ponownie i spróbuj jeszcze raz.
+3719	Zaznacz tekst cytowania wewnątrz jednego akapitu, nie rozdzielając tagu.
+3720	Zaznacz tekst do zacytowania w dokumencie wersji poprawionej należącym do kolejności czytania, nie rozdzielając tagu.
+3721	Systemy odwołań projektu używają formatu w wersji {0}; ten program BookProof odczytuje wersję {1}. Otwórz projekt w nowszej wersji programu BookProof.
+3722	Paralela łączy fragmenty dwóch różnych dzieł. Dla dwóch schematów jednego dzieła potwierdź odpowiedniość.
+3723	Zatwierdzona grupa zmian uległa zmianie. Ponownie wyświetl podgląd jej bieżącego zakresu.
+3724	Wybierz plik źródłowy dla tej grupy zmian.
+3725	Przed przeglądem zmiany otwórz oryginał i wersję poprawioną.
+3726	Sesja zmieniła się podczas poprawiania różnicy. Bieżąca praca jest zachowana; porównaj ponownie.
+3727	Ta zmiana przekracza granice dokumentów XHTML. Edytuj każdy z tych dokumentów osobno.
+3728	Ta zmiana jest nieaktualna; porównaj ponownie.
+3729	Ta zmiana dotyczy tylko wygenerowanych separatorów bloków. Zamiast niej edytuj otaczający tekst.
+3730	Zaakceptuj te decyzje dotyczące wersji poprawionej
+3731	+ 
+3732	Wszystkie typy
+3733	Wszystkie
+3734	Dodane
+3735	Przypisy dolne
+3736	Możliwe brakujące wyrazy
+3737	Podziały stron druku
+3738	Struktura akapitów
+3739	Interpunkcja
+3740	Struktura semantyczna
+3741	Styl
+3742	Tekst
+3743	Zmienione
+3744	Dopasowany tekst ma inne tagi bloków. Zmieniła się rola semantyczna; zamiar autora nadal wymaga sprawdzenia.
+3745	Kod źródłowy osadzonego CSS różni się w tym samym zasobie. Jego obliczony efekt wizualny może być równoważny.
+3746	Przypis dolny wersji poprawionej nie ma pary w przypisach ani w tekście głównym oryginału. Automatyczne łączenie w pary wymaga sprawdzenia.
+3747	Przypis dolny oryginału nie ma pary w przypisach ani w tekście głównym wersji poprawionej. Automatyczne łączenie w pary wymaga sprawdzenia.
+3748	Przypis dolny przeniesiono w obrębie pliku lub do innego pliku; jego parę odnaleziono według tekstu i odsyłacza, a zmiany tekstu wewnątrz przypisu są pokazane tutaj. Automatyczne łączenie w pary wymaga sprawdzenia.
+3749	Przypis dolny oryginału znajduje się w tekście głównym wersji poprawionej. Automatyczne łączenie w pary wymaga sprawdzenia.
+3750	Fragment tekstu głównego oryginału jest w wersji poprawionej przypisem dolnym. Automatyczne łączenie w pary wymaga sprawdzenia.
+3751	Odsyłacz do przypisu dolnego, który ma parę, znajduje się w innym tekście.
+3752	Odsyłacz do przypisu dolnego, który ma parę, ma inny numer lub inną etykietę.
+3753	Tekst przypisu dolnego różni się od tekstu jego pary.
+3754	Tagi semantyczne, język, role lub cele linków różnią się w dopasowanym tekście. Ich odpowiedniość i znaczenie wymagają sprawdzenia.
+3755	Zasięg pogrubienia, kursywy, indeksu górnego lub dolnego różni się w identycznym dopasowanym tekście.
+3756	Wersja poprawiona ma podział strony druku bez odpowiednika w oryginale. Automatyczne dopasowanie wymaga sprawdzenia.
+3757	Podział strony druku z oryginału nie ma odpowiednika w wersji poprawionej. Automatyczne dopasowanie wymaga sprawdzenia.
+3758	Dopasowany podział strony druku znajduje się w innym tekście: podział przeniesiono.
+3759	Dopasowany podział strony druku ma inną etykietę strony.
+3760	Scalono akapity: dopasowany tekst przekracza granicę akapitu oryginału wewnątrz jednego akapitu wersji poprawionej. Sama granica zasobu nie jest brana pod uwagę.
+3761	Podzielono akapit: dopasowany tekst przekracza granicę akapitu wersji poprawionej wewnątrz jednego akapitu oryginału. Sama granica zasobu nie jest brana pod uwagę.
+3762	W tej zmianie tekstu różni się tylko interpunkcja. Nie rozstrzyga to, która wersja jest poprawna.
+3763	Audyt przypisów lub metadanych wykrył różnicę. Automatyczne dopasowanie i jego znaczenie wymagają sprawdzenia.
+3764	Klasy lub źródłowe deklaracje stylów wbudowanych różnią się w dopasowanym tekście. Ich obliczony efekt wizualny może być równoważny.
+3765	Tekst źródłowy CSS się różni. Jego obliczony efekt wizualny może być równoważny.
+3766	Tekst się różni. Przyczyna i poprawność wymagają sprawdzenia.
+3767	Wyrazy występują tylko po jednej stronie porównania. Możliwe pominięcie to automatyczna sugestia; mogło to być także celowe dodanie lub usunięcie.
+3768	{0} · {1}
+3769	{0} · zmiany: {1}
+3770	{0} · zmiany: {1}
+3771	 · wiersz {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Oryginał: {0}\nWersja poprawiona: {1}
+3774	Przegląd zmian. {0}
+3775	Wybierz znacznik, aby przejść do zmiany.
+3776	Brak widocznych zmian w przeglądzie.
+3777	Góra: oryginał. Dół: wersja poprawiona. Wypełnione znaczniki obejmują zmieniony tekst; puste znaczniki to miejsca wstawienia lub usunięcia. Kontury łączą wybraną zmianę. Ukośne znaczniki oznaczają zmiany przejrzane. Kliknij ścieżkę, aby wybrać najbliższą widoczną zmianę. Klawisze strzałek przechodzą w kolejności porównania; klawisze Home i End prowadzą do pierwszej i ostatniej zmiany; klawisz Enter wraca do wybranej zmiany. Gęsto położone znaczniki mogą się nakładać; klawiatura pozwala dojść do każdej widocznej zmiany. Oczekujące szkice są pominięte.
+3778	{0} / {1} · {2}
+3779	Zmiana {0} z {1}: {2}; {3}.\nOryginał: {4}\nWersja poprawiona: {5}
+3780	 · strona {0}
+3781	{0} · {1} ¶ {2}
+3782	Oczekuje na przegląd
+3783	Usunięte
+3784	Przejrzane
+3785	Pominięte
+3786	Typ zmiany
+3787	Zaobserwowana różnica
+3788	Sugestia – wymaga sprawdzenia
+3789	Typy zmian i przesłanki
+3790	Przegląd przesłanek z zatwierdzonej treści, tylko do odczytu. Możliwe brakujące wyrazy wymagają sprawdzenia. Zmiany formatowania wbudowanego i kodu źródłowego CSS nie dowodzą błędu wizualnego. Przesłanki dotyczące akapitów pomijają granice plików. Tekst i struktura odpowiadają wybranemu zakresowi porównania; uwzględniono także uwagi o stronach, przypisach i metadanych. Oczekujące szkice są pominięte.
+3791	Obserwacje: {0} · zakres tekstu: {1}
+3792	Nieznany zasób
+3793	Porównanie opisuje bieżące zatwierdzone źródła.
+3794	Porównanie opisuje zatwierdzone źródła; szkice wersji poprawionej oczekują i nie zostały porównane.
+3795	 · zatwierdzone / szkice oczekują
+3796	Zatwierdzone źródło uległo zmianie. Porównanie zaktualizuje się po odświeżeniu.
+3797	 · nieaktualne
+3798	W tekście
+3799	Zmiany: 24
+3800	Przejrzane: 8 z 24
+3801	Przejrzane: 8
+3802	Tekst główny
+3803	Tekst główny + przypisy dolne
+3804	Następna zmiana
+3805	Następny plik
+3806	Brak kotwicy w tekście
+3807	Brak obserwacji tego typu.
+3808	Otwórz odwołanie w oryginale
+3809	Otwórz źródło oryginału
+3810	Otwórz odwołanie w wersji poprawionej
+3811	Otwórz źródło wersji poprawionej
+3812	Oczekujące
+3813	Kursywa
+3814	Brakujący wyraz
+3815	Poprawka OCR
+3816	Podział akapitu
+3817	Interpunkcja
+3818	Poprzednia zmiana
+3819	Poprzedni plik
+3820	− 
+3821	Przywrócone do tekstu oryginału: {0}; te miejsca już się nie różnią
+3822	Przywrócone
+3823	Widoczne zmiany: {0}; nowe decyzje: {1}; już przejrzane: {2}; pliki: {3}; wykluczone zmiany: {4}.
+3824	Pominięte oczekujące szkice źródeł: {0}. Cofanie podlega zasadom wspólnej historii szkiców i wersji poprawionej.
+3825	{0} · widoczne zmiany: {1} · nowe decyzje: {2}
+3826	Pliki w tej grupie
+3827	Grupa obejmuje tylko zmiany w wymienionych plikach, które pasują do bieżących filtrów panelu zmian. Zakres nie zależy od widocznego obszaru edytora. Zaakceptowanie zachowuje tekst wersji poprawionej i zapisuje decyzje bez kopiowania treści źródłowej. Cała grupa to jeden zatwierdzony krok, który można cofnąć; cofnięcie usuwa tylko jej decyzje i zachowuje późniejsze decyzje spoza grupy.
+3828	Zakres: tylko zmiany wybrane na liście zmian, które pokazują bieżące filtry.
+3829	Zakres: widoczne zmiany zakotwiczone w {0}. Tekst wersji poprawionej zostaje zachowany.
+3830	Podgląd grupy decyzji dotyczących wersji poprawionej
+3831	Zakres: kolejka zmian pasujących do bieżących filtrów we wszystkich wymienionych plikach.
+3832	Przegląd całej książki
+3833	Filtr przeglądu
+3834	Przejrzane
+3835	Przejrzane: {0}
+3836	Przejrzane: {0} z {1}
+3837	Szukaj zmian…
+3838	Obok siebie
+3839	Pominięte
+3840	Zmiana {0} z {1} · plik {2} z {3}
+3841	Porównuje zatwierdzone źródła XHTML i CSS wiersz po wierszu, niezależnie od porównania tekstu. Pliki są łączone w pary według ścieżki, a dokumenty o różnych nazwach według kolejności czytania. Numery wierszy dotyczą każdej strony porównania osobno.
+3842	{0} · zmiany: {1}
+3843	Zmieniony plik
+3844	Ten plik nie ma zmienionych wierszy.
+3845	Porównanie kodu źródłowego
+3846	{0} (tylko w wersji poprawionej)
+3847	{0} → {1}
+3848	{0} (tylko w oryginale)
+3849	Zmiany: {0} z {1}{2}
+3850	Zmiana {0} · {1} · {2}
+3851	Poprawka
+3852	Analizowanie typów zatwierdzonych zmian…
+3853	Porównanie uległo zmianie. Przed nawigacją ponownie otwórz typy zmian.
+3854	Zakres porównania: {0} · zatwierdzone źródła
+3855	Opcje porównania
+3856	Zakres porównania: {0}. Ignorowanie białych znaków: {1}. Ignorowanie miękkich łączników: {2}. Ukryty tekst: {3}. Zatwierdzone źródła; oczekujące szkice nie są porównywane. Wybór bieżącego pliku HTML lub całego pliku EPUB wpływa tylko na widok dokumentu.
+3857	Zaktualizowano opcje porównania · zatwierdzone źródła · szkice zachowane
+3858	 · Niestandardowe
+3859	Jednostka porównania różnic w tekście: {0}; zatwierdzone źródła i szkice są zachowane.
+3860	znaki
+3861	wyrazy
+3862	Pominięty
+3863	Przypisy dolne/końcowe
+3864	Grupuj zmiany według plików
+3865	Ignoruj miękkie łączniki
+3866	Ignoruj miękkie łączniki U+00AD podczas porównywania tekstu. Zwykłe łączniki nadal mają znaczenie. Miękkie łączniki w kodzie źródłowym są zachowywane.
+3867	Ignoruj białe znaki
+3868	Porównuj semantyczne tokeny tekstu bez tokenów białych znaków. Granice wyrazów, wielkość liter, interpunkcja i liczby nadal mają znaczenie. Tekst książki i eksportowane białe znaki się nie zmieniają.
+3869	Uwzględnij ukryty tekst
+3870	Uwzględnij tekst ukryty przez obsługiwane reguły widoczności CSS i HTML. Skrypty i kod stylów pozostają pominięte; zasoby nigdy nie są wykonywane ani pobierane.
+3871	Uwzględniony
+3872	Opcje · Cały tekst
+3873	Opcje · Przypisy
+3874	Tekst semantyczny
+3875	Różnice w kodzie
+3876	Treść tekstowa
+3877	Otwórz oryginał i wersję poprawioną, aby sprawdzić typy zmian.
+3878	Zastosowano poprawkę w wersji poprawionej.
+3879	Poprawka jest zgodna z wersją poprawioną; książka pozostaje bez zmian.
+3880	Przywrócono w wersji poprawionej tekst oryginału dla tej zmiany.
+3881	Przetwarzanie wybranej czynności przeglądu…
+3882	Zapisane decyzje dotyczące wersji poprawionej: {0}; już przejrzane: {1}. Jedno użycie polecenia „Cofnij” cofa decyzje całej grupy.
+3883	Zmiany z podglądu są już przejrzane. Nie dodano nowego kroku, który można cofnąć.
+3884	Filtr przeglądu: {0}; wyszukiwanie: {1}; zakres tekstu: {2}.
+3885	brak
+3886	Zakres porównania: {0}. Zmiany w bieżącej kolejce: {1}. Ta grupa obejmuje także zmiany ukryte przez filtry kolejki.
+3887	Zachowano wersję poprawioną; decyzja przeglądu jest zapisana.
+3888	Ta zmiana w wersji poprawionej jest już przejrzana.
+3889	Zweryfikowano ręcznie ze stroną PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Poprzednia weryfikacja z plikiem PDF jest nieaktualna dla tej zmiany lub jej kontekstu. Sprawdź skan i zweryfikuj ponownie.
+3891	{0}: {1}
+3892	Porównanie zatwierdzonej treści · bez lokalizowania szkiców wersji poprawionej
+3893	Zmiana {0} · {1} · Zatwierdzona
+3894	Zachowuje tekst wersji poprawionej i oznacza zmianę jako przejrzaną; nic nie jest kopiowane w żadnym kierunku.
+3895	Zastosuj i dalej
+3896	Zapisuje poprawiony tekst w wersji poprawionej i wybiera następną zmianę (poprawka → wersja poprawiona); oryginał nigdy się nie zmienia.
+3897	{0} z {1}
+3898	Zmiana {0} z {1} · {2} · {3} · {4}
+3899	Oznacz: oczekujące
+3900	Oznacz: przejrzane

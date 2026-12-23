@@ -61,7 +61,7 @@
 661	Mértékegységek
 662	Szóközök használata behúzáskor
 663	Nézetképpont
-664	{0} nézetbeállítás
+664	Nézetbeállítás: {0}
 665	Forrássorok tördelése
 666	Nagyítás
 667	A kijelölésnek egyetlen XHTML-erőforráson belül kell maradnia.
@@ -105,7 +105,7 @@
 705	{0} bezárva · az EPUB-erőforrás megmaradt
 706	Lebegtetés
 707	Érvénytelen, nem alkalmazott piszkozat. Alkalmazás, mentés vagy exportálás előtt javítsa a forrást.
-708	Szerkesztő teljes mérete
+708	Szerkesztő teljes méretre
 709	Lap mozgatása balra
 710	Lap mozgatása jobbra
 711	{0} áthelyezve a(z) {1}. lapra · a piszkozatok megmaradtak
@@ -274,7 +274,7 @@
 874	Oldallista hozzáadásához navigációs dokumentum és meglévő oldalszámozás nélküli könyv szükséges.
 875	A(z) {0}. oldal nem alkalmazható: {1}
 876	A(z) {0}. oldal többször szerepel a listában.
-877	#{0} itt: {1} nem oldaljelölő.
+877	A(z) {1} fájlban a(z) #{0} nem oldaljelölő.
 878	{0} több oldalnak is célja.
 879	Szakasztörés a törzs legfelső szintű blokkjai közé, vagy egy ilyen blokk elejére vagy végére kerülhet, és mindkét oldalán tartalomnak kell lennie.
 880	Ha blokkokat szeretne másik dokumentumba áthelyezni, helyezze a kurzort egy bekezdésbe, címsorba vagy más blokkba, vagy jelöljön ki többet.

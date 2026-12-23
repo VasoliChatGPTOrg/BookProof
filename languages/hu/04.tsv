@@ -26,11 +26,11 @@
 926	A csomag a manifest szerkesztésének alkalmazása előtt módosult; nyissa meg újra a manifestet.
 927	A csomag metaadatai a szerkesztés alkalmazása előtt módosultak. Nyissa meg újra a Metaadatokat.
 928	A csomagdokumentumban nincs metadata elem.
-929	A csere nem haladhatja meg az erőforrások 64 MiB-os korlátját.
+929	A cserefájl nem haladhatja meg az erőforrások 64 MiB-os korlátját.
 930	A cserefájl típusa {0}, de {1} típusa {2}. Válasszon azonos formátumú fájlt, hogy a hivatkozásai és a manifestbejegyzése helyes maradjon.
-931	A csere bájtjai megegyeznek a következőével: {0}; semmi sem módosult.
+931	A cserefájl bájtjai megegyeznek a következőével: {0}; semmi sem módosult.
 932	Cserének PNG-, JPEG-, GIF- vagy WebP-képet, illetve TrueType, OpenType, WOFF vagy WOFF2 betűtípust válasszon.
-933	A revízió módosult {0} cseréje előtt. Válassza ki újra a cserét.
+933	A revízió módosult {0} cseréje előtt. Válassza ki újra a cserefájlt.
 934	Bejegyzés hozzáadása
 935	Oldal hozzáadása
 936	Alkalmazás
@@ -126,7 +126,7 @@
 1026	Mindegyik bejegyzés az olvasási sorrend egyik dokumentumára vagy annak egy címsorára mutat. Egy bejegyzés legfeljebb egy szinttel lehet mélyebb az előtte állónál, és meg vannak jelölve azok, amelyek az olvasási sorrendben megelőzik az előző bejegyzést. Csak a toc lista íródik újra, egyetlen, visszavonható lépésben.
 1027	Címsorok bevonása
 1028	A bejegyzések a címsorokból készülnek az olvasási sorrend szerint, és átnézésre megnyílnak a tartalomjegyzék szerkesztőjében. A meglévő bejegyzések címkéi és az érvényes kézi bejegyzések megmaradnak; az alkalmazásig semmi sem íródik be.
-1029	Címsorok 1–{0}. szintig
+1029	1–{0}. szintű címsorok
 1030	Használat borítóként
 1031	›
 1032	További {0} elem
@@ -139,14 +139,14 @@
 1039	A manifest módosítása nem sikerült.
 1040	A manifest nem változott.
 1041	Metaadatok
-1042	A metaadatok módosultak. A Visszavonás visszaállítja, a Mentés a projektben is megőrzi a változást.
+1042	A metaadatok módosultak. A változás visszavonható, a Mentés pedig a projektben is megőrzi.
 1043	A metaadatok módosítása nem sikerült: {0}
 1044	A metaadatok nem változtak.
 1045	Nyisson meg egy navigációs dokumentumot tartalmazó EPUB-revíziót a tartalomjegyzéke szerkesztéséhez.
 1046	Oldallista alkalmazva, {0} oldallal.
 1047	Az oldallista módosítása nem sikerült.
 1048	Az oldallista nem változott.
-1049	A tartalomjegyzék módosult. A Visszavonás visszaállítja, a Mentés a projektben is megőrzi a változást.
+1049	A tartalomjegyzék módosult. A változás visszavonható, a Mentés pedig a projektben is megőrzi.
 1050	A tartalomjegyzék módosítása nem sikerült: {0}
 1051	A tartalomjegyzék nem változott.
 1052	{0} Azonosító nélküli, kihagyott címsorok: {1}
@@ -234,7 +234,7 @@
 1134	A validáláshoz nyisson meg egy revíziót.
 1135	A kijelölt probléma forrásának megnyitása
 1136	Forrás megnyitása
-1137	„{0}” itt: {1} szóközt tartalmaz; soronként egy nevet írjon.
+1137	{1}: a(z) „{0}” szóközt tartalmaz; soronként egy nevet írjon.
 1138	A revízió még nincs validálva.
 1139	Akadálymentességi vizsgálat
 1140	Keresés a problémákban
@@ -290,11 +290,11 @@
 1190	{0} {1}. Egyetlen fájl sem lett kiírva; minden piszkozat függőben marad.
 1191	{0} Nézze át a kijelölt, az egész könyvre vonatkozó validálási problémát. Egyetlen fájl sem lett kiírva.
 1192	A piszkozat a hibája megnyitása közben módosult. Próbálja újra a mentést vagy az exportálást az aktuális forrással.
-1193	HTML validálási jelentés exportálása
-1194	Szöveges validálási jelentés exportálása
+1193	Validálási jelentés exportálása HTML-ként
+1194	Validálási jelentés exportálása szövegként
 1195	A rögzített validálási pillanatkép exportálása JSON-ként; a hatókör, a verzió, a helyek, az elavultság és a kihagyott piszkozatok külön szerepelnek benne. Ez nem alkalmazza a piszkozatokat, és nem menti a projektet.
 1196	A jelentés exportálása nem sikerült: {0} Próbálja újra, ha készen áll.
-1197	JSON validálási jelentés exportálása
+1197	Validálási jelentés exportálása JSON-ként
 1198	Válasszon JSON-, HTML- vagy szöveges célfájlt a validálási jelentésnek.
 1199	A jelentésnek az eredetitől, a revíziótól, a PDF-től és a projekt bemeneti fájljától eltérő elérési utat kell használnia.
 1200	Súlyosság|Szabály|Hely|Üzenet|Részletek

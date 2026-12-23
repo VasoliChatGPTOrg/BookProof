@@ -4,14 +4,14 @@
 3604	Potvrďte, že porovnávaný lokátor vybraného řádku označuje totéž místo jako lokátor jiného schématu téhož díla, a uveďte podklad, který jste ověřili. Lokátor ze schématu jiného díla se zaznamená jako paralela a uvádí se zvlášť.
 3605	Odpovídající schéma
 3606	Odpovídající lokátor
-3607	Podklad (konkordance, vydání, strana)
+3607	Podklad (konkordance, vydání, stránka)
 3608	Potvrdit souvztažnost
 3609	Odebrat souvztažnost
 3610	Zobrazit v jeho panelu
 3611	Zobrazit v každém zdroji
 3612	Nejprve zvolte řádek porovnání.
 3613	Projekt se změnil, zatímco bylo otevřené porovnání vydání. Otevřete je znovu.
-3614	Zdroj {0} se od porovnání změnil a zůstal beze změny.
+3614	Zdroj {0} se od porovnání změnil a byl ponechán tak, jak je.
 3615	Zdroj {0} není zobrazený; shodu uvidíte, když zobrazíte jeho panel.
 3616	Zdroj {0} tam má nepoužitý koncept; nejprve ho použijte nebo zahoďte.
 3617	Zobrazuje se {0} ve zdroji {1}.
@@ -61,7 +61,7 @@
 3661	Najednou nelze vykreslit tolik citovaných položek (limit: {0}).
 3662	Najednou nelze vykreslit tolik bibliografických položek (limit: {0}).
 3663	Souřadnice {0} se přidá u textu „{1}“ na stránce PDF {2}.
-3664	Import ze značek knihy: přidáno {0}, už zaznamenáno {1}, v souladu se stávajícími místy {2}, v rozporu s nimi {3}, neumístěno {4}, mimo popisky schématu {5}.
+3664	Import ze značek knihy: přidáno {0}, už zaznamenáno {1}, v souladu se stávajícími místy {2}, v rozporu s nimi {3}, neumístěno {4}, bez platného popisku schématu {5}.
 3665	Rozsahy přidané bez konce, který nebylo možné ukotvit: {0}.
 3666	Referenční značky jiných schémat ({1}): {0}.
 3667	Tento text není načtený.
@@ -85,7 +85,7 @@
 3685	Tesseract OCR není nainstalován, takže stránky bez textové vrstvy nelze přečíst.
 3686	Jazyky OCR pro stránky bez textové vrstvy (kódy Tesseract, například deu+lat)
 3687	„{0}“ není seznam kódů jazyků Tesseract, například deu+lat; nic se neimportovalo.
-3688	Tesseract nemá trénovaná data pro tyto jazyky OCR: {0}. Nainstalujte je, nebo jazyky OCR změňte či vymažte; nic se neimportovalo.
+3688	Tesseract nemá natrénovaná data pro tyto jazyky OCR: {0}. Nainstalujte je, nebo jazyky OCR změňte či vymažte; nic se neimportovalo.
 3689	Nejsou zadány žádné jazyky OCR, proto se stránky bez textové vrstvy nečetly.
 3690	Přidat u kurzoru
 3691	Importovat značky revize
@@ -160,7 +160,7 @@
 3760	Odstavce byly sloučeny: shodný text překračuje konec odstavce originálu uvnitř jednoho odstavce revize. Samotná hranice prostředku se nepočítá.
 3761	Odstavec byl rozdělen: shodný text překračuje konec odstavce revize uvnitř jednoho odstavce originálu. Samotná hranice prostředku se nepočítá.
 3762	V tomto úseku textu se liší jen interpunkce. Neplyne z toho, která verze je správná.
-3763	Kontrola poznámek nebo metadat našla rozdíl. Automatické párování a jeho význam je třeba zkontrolovat.
+3763	Kontrola poznámek nebo metadat našla rozdíl. Automatické párování i význam rozdílu je třeba zkontrolovat.
 3764	Ve shodném textu se liší třídy nebo deklarace vložených stylů. Výsledný vzhled může být shodný.
 3765	Zdrojový text CSS se liší. Výsledný vzhled může být shodný.
 3766	Text se liší. Příčinu a správnost je třeba zkontrolovat.

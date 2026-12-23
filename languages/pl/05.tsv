@@ -134,7 +134,7 @@
 1334	Dolny/górny cudzysłów
 1335	Zarządzaj stylami
 1336	Różne
-1337	{0} — różne: {1}
+1337	{0} – różne: {1}
 1338	Modyfikuj {0}…
 1339	Modyfikuj styl
 1340	Usunięto nieużywany styl nazwany. Można to cofnąć.
@@ -230,7 +230,7 @@
 1430	{0} – wariant
 1431	Importuj
 1432	Dodaj
-1433	{0} — koliduje z {1}
+1433	{0} – koliduje z {1}
 1434	Dodaj jako kopię
 1435	Każda definicja jest sprawdzana, zanim cokolwiek się zmieni. Kolidujące definicje są domyślnie dodawane jako kopie z nową klasą, więc istniejące style pozostają; zamiana zachowuje istniejącą klasę i jej odwołania. Import to jeden krok, który można cofnąć.
 1436	Zamień istniejącą definicję
@@ -288,7 +288,7 @@
 1488	Akapity używające stylu {0}: {1}
 1489	Zlicza wszystkie elementy zatwierdzonej książki, które mają klasę danego stylu, łącznie z użyciami wewnątrz tekstu i elementami z kilkoma klasami. Akapit bez klasy stylu używa domyślnego stylu swojego tagu.
 1490	Ten styl nie jest używany w książce.
-1491	{0} — użycia: {1}
+1491	{0} – użycia: {1}
 1492	Otwarto użycie stylu w {0}, akapit {1}.
 1493	{0} · akapit {1} · <{2}> {3}
 1494	Elementy używające stylu w tej książce: {0}; zapisanie zmieni je wszystkie.

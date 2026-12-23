@@ -1,0 +1,300 @@
+3601	ei vastinetta tässä lähteessä
+3602	{0} · {1} · {2}: {3}
+3603	Vastaavuus
+3604	Vahvista, että valitun rivin verrattu kohta tarkoittaa samaa tekstikohtaa kuin teoksen toisen viittausjärjestelmän kohta, ja ilmoita tarkistamasi peruste. Toisen teoksen järjestelmän kohta kirjataan rinnakkaiskohdaksi, joka luetellaan erikseen.
+3605	Vastaava järjestelmä
+3606	Vastaava kohta
+3607	Peruste (konkordanssi, painos, sivu)
+3608	Vahvista vastaavuus
+3609	Poista vastaavuus
+3610	Näytä omassa ruudussaan
+3611	Näytä kussakin lähteessä
+3612	Valitse ensin vertailun rivi.
+3613	Projekti muuttui painosvertailun ollessa auki. Avaa vertailu uudelleen.
+3614	{0} on muuttunut vertailun jälkeen, ja se jätettiin ennalleen.
+3615	{0} ei ole näkyvissä. Näet vastineen, kun tuot sen ruudun näkyviin.
+3616	Lähteen {0} kyseisessä kohdassa on odottava luonnos. Ota se ensin käyttöön tai hylkää se.
+3617	Näytetään {0} lähteessä {1}.
+3618	Käytössä oleva validointiprofiili ei salli span-elementtiä ja id-määritettä, joita lähdeviittaus tarvitsee.
+3619	Käytössä oleva validointiprofiili ei salli viitemerkintöjä, joita viitetyylin lähdeviittaus tarvitsee: elementtejä a, aside, p ja span sekä määritteitä id, href, epub:type, role ja xmlns:epub.
+3620	Kirjassa on jo luotu lähdeluettelo tiedostossa {0}, ja kirjassa voi olla vain yksi. Muokkaa sitä tai poista se ennen uuden luomista.
+3621	Tässä asiakirjassa on jo luotu lähdeluettelo, ja kirjassa voi olla vain yksi. Muokkaa sitä tai poista se ennen uuden luomista.
+3622	Lähdeluettelo sijoitetaan lohkojen väliin tai kappaleen rajalle, ei otsikon, luettelon, taulukon tai tekstinsisäisen elementin sisään.
+3623	Kirjassa ei ole tunnistettuja lähdeviittauksia eikä erikseen mukaan otettuja tietueita. Linkitä lähdeviittaus tai valitse tietueita lähdeluettelon asetuksissa.
+3624	Tyyli tuottaa jokaisesta viitatusta tietueesta tyhjän kohdan, joten lähdeluetteloa ei lisätty. Täydennä tietueiden metatietoja tai valitse toinen tyyli.
+3625	Vie kohdistin paikkaan, johon lähdeluettelo tulee, äläkä valitse tekstiä.
+3626	Tämä asiakirja käyttää XHTML:n nimiavaruusetuliitettä. Lähdeluettelon voi lisätä vain asiakirjaan, joka käyttää XHTML:n oletusnimiavaruutta.
+3627	Kirjan lukemisjärjestyksessä ei ole muokattavaa asiakirjaa, johon lähdeluettelon voisi sijoittaa.
+3628	Viittaustyyli ”{0}” ei määritä lähdeluetteloa. Valitse tyyli, jossa on lähdeluettelo.
+3629	Lisää lähdeviittaus viemällä kohdistin kappaleen tai muun tekstilohkon tekstiin, tagin tai linkin ulkopuolelle.
+3630	Kohdistin on toisen lähdeviittauksen tekstin sisällä. Vie se viittauksen eteen tai perään.
+3631	Tämä asiakirja ei ole kirjan lukemisjärjestyksessä (spine), joten siinä olevaa lähdeviittausta ei numeroitaisi eikä otettaisi lähdeluetteloon. Lisää lähdeviittaus lukemisjärjestyksen asiakirjaan.
+3632	Ota asiakirjan {0} luonnos käyttöön tai hylkää se ennen lähdeviittausten päivitystä, sillä päivitys kirjoittaa asiakirjan uudelleen.
+3633	Kirjan lukemisjärjestyksessä ei ole lähdeviittauksia eikä kirjassa ole luotua lähdeluetteloa, joten päivitettävää ei ole. Lisää tai linkitä ensin lähdeviittauksia.
+3634	Kirja tai sen lähdeviittaukset muuttuivat päivityksen esikatselun jälkeen. Tarkasta nykyiset muutokset päivittämällä uudelleen.
+3635	Viittaustyyli ei tuota tekstiä näistä tietueista. Valitse muita tietueita tai lisää niiden metatiedot.
+3636	Korvata voi vain valinnan, joka on yhden kappaleen sisällä ja sisältää kokonaisia tekstinsisäisiä elementtejä ilman tunnuksia ja lähdeviittaustekstiä. Lisää lähdeviittaus sen sijaan kohdistimen kohdalle.
+3637	Projektin viittaustyyli ”{0}” ei ole käytettävissä tässä BookProofissa. Valitse toinen tyyli. Kirjan lähdeviittausten teksti ei muuttunut.
+3638	Projektiin tuotua viittaustyyliä ”{0}” ei voi lukea: {1} Valitse toinen tyyli. Kirjan lähdeviittausten teksti ei muuttunut.
+3639	Lähdeviittausten erottaminen toisistaan vaatii enemmän muodostuskertoja kuin sallitaan ({0}).
+3640	Viittaustyylissä tai sen kielitiedostossa on yli {0} elementtiä tai yli {1} sisäkkäistä tasoa.
+3641	Bibliografisissa tiedoissa on kohteen tunnus ”{0}” useammin kuin kerran.
+3642	”{0}” jää tässä tyylissä tyhjäksi, koska sen metatiedot puuttuvat.
+3643	Mikään viittausten kielitiedosto ei vastaa kieltä: {0}.
+3644	Mikään viittausten kielitiedosto ei määritä termiä ”{0}”, joten siitä ei tule tekstiä.
+3645	Lähdeviittaus viittaa kohteeseen ”{0}”, jota ei ole bibliografisissa tiedoissa. Se jätetään pois.
+3646	Rivi {1}: tyylin määritettä ”{0}” ei tueta, eikä se vaikuta mihinkään.
+3647	Rivi {1}: tyylin elementtiä ”{0}” ei tueta, eikä siitä tule tekstiä.
+3648	Rivi {1}: tyylin asetusta ”{0}” ei tueta, joten käytetään oletusta.
+3649	Lähdeviittausten havaintoja, joita ei luetella: {0}.
+3650	Bibliografiset tiedot eivät ole kelvollista CSL JSON -muotoa, tai jokin kohde on ilman tunnusta.
+3651	Bibliografisten tietojen koko ylittää rajan (tavuja: {0}).
+3652	Viittausten kielitiedosto ei ole oikein muodostettu CSL-kielitiedosto.
+3653	Viittausten kielitiedosto on liian suuri (merkkejä enintään {0}).
+3654	Viittaustyyli vaatii yli {0} muodostusvaihetta yhtä lähdeviittausta tai luettelon kohtaa varten.
+3655	Tämä viittaustyyli on riippuvainen toisesta tyylistä. Asenna sen päätyyli ({0}) ja valitse se.
+3656	Viittaustyyli kutsuu makroja rekursiivisesti tai yli {0} tason syvyydeltä.
+3657	Viittaustyyli ei ole oikein muodostettu CSL 1.0 -tyyli.
+3658	Viittaustyyli on liian suuri (merkkejä enintään {0}).
+3659	Viittaustyyli kutsuu makroa ”{0}”, jota se ei määritä.
+3660	CSL-versiota ”{0}” ei tueta. Valitse CSL 1.0 -tyyli.
+3661	Yli {0} viitattua kohdetta ei voi muodostaa kerralla.
+3662	Yli {0} bibliografista kohdetta ei voi muodostaa kerralla.
+3663	{0} lisätään kohtaan ”{1}” PDF-sivulle {2}.
+3664	Tuotu kirjan merkeistä. Lisätty: {0}, jo tallennettu: {1}, yhtäpitäviä nykyisten paikkojen kanssa: {2}, ristiriidassa niiden kanssa: {3}, sijoittamatta: {4}, muita kuin järjestelmän nimiöitä: {5}.
+3665	Ilman loppukohtaa lisättyjä alueita: {0}. Niiden loppua ei voitu ankkuroida.
+3666	Muihin järjestelmiin ({1}) kuuluvia viittausmerkkejä: {0}.
+3667	Tätä tekstiä ei ole ladattu.
+3668	Vie kohdistin lukemisjärjestyksen asiakirjan tekstiin, ei tagin sisään.
+3669	Kohdistimen jälkeen ei ole tekstiä tässä asiakirjassa.
+3670	Kohdistimen jälkeinen teksti ei ole missään elementissä, jolla on tunnus. Anna ensin kappaleelle tunnus.
+3671	Kohdistimen kohdalla olevan elementin tunnus toistuu, joten paikkaa ei voi ankkuroida.
+3672	Nimiöt samassa paikassa
+3673	Vahvista valittu pari
+3674	Tässä paikassa ei ole muuta nimiötä
+3675	Vahvista teosten rinnakkaiskohta
+3676	Poista rinnakkaiskohta
+3677	Kirjattu: {0} on rinnakkainen toisen teoksen kohdan {1} kanssa. Kumoa poistaa sen.
+3678	Kohtien {0} ja {1} rinnakkaisuus poistettiin. Kumoa palauttaa sen.
+3679	{0} · kohdan {1} rinnakkaiskohta teoksessa {2}: {3}
+3680	{0} = {1} (sama paikka)
+3681	Nämä nimiöt eivät enää ole samassa paikassa, tai vastaavuus on jo kirjattu.
+3682	Molemmat nimiöt ovat samassa paikassa tekstissä.
+3683	skannatun sivun suorakulmio tallennettu
+3684	OCR:llä luettuja sivuja ilman tekstikerrosta: {0}; sivuja, joita ei voitu lukea: {1}.
+3685	Tesseract OCR:ää ei ole asennettu, joten sivuja ilman tekstikerrosta ei voi lukea.
+3686	OCR-kielet sivuille, joilla ei ole tekstikerrosta (Tesseractin koodit, esimerkiksi deu+lat)
+3687	”{0}” ei ole luettelo Tesseractin kielikoodeista, kuten deu+lat. Mitään ei tuotu.
+3688	Tesseractilla ei ole opetusdataa näille OCR-kielille: {0}. Asenna data tai muuta OCR-kieliä tai tyhjennä ne. Mitään ei tuotu.
+3689	OCR-kieliä ei ole annettu, joten sivuja ilman tekstikerrosta ei luettu.
+3690	Lisää kohdistimen kohdalle
+3691	Tuo revision merkit
+3692	Tuo alkuperäisen merkit
+3693	Vie kohdistin asiakirjan tekstiin Koodissa tai Taitossa ja avaa lähdekoordinaatit uudelleen.
+3694	alkuperäisessä
+3695	Anna lähdeluettelon otsikko, jossa on enintään {0} merkkiä.
+3696	Lähdeluettelon otsikossa ei voi olla merkkejä, jotka eivät kelpaa XHTML:ään.
+3697	Valitse vähintään yksi tietue projektin lähdekirjastosta.
+3698	Tämä teksti on jo linkitetty samoihin tietueisiin.
+3699	Valittu lähdeviittauksen alue ei enää vastaa revisiota. Valitse se uudelleen.
+3700	Ota lähdeviittauksen asiakirjan muokkaukset käyttöön tai hylkää ne ennen ankkurin muuttamista.
+3701	Lähdekirjasto muuttui. Avaa se uudelleen ja yritä uudelleen.
+3702	Lähdekirjastossa on virheellisiä tietueita tai ankkureita tai sellaisia, joita ei tueta.
+3703	Viittausjärjestelmien tiedoissa on virheellisiä teoksia, lähteitä, järjestelmiä, nimiöitä tai koordinaatteja tai sellaisia, joita ei tueta.
+3704	Projektin viittausjärjestelmien tiedot ovat virheellisiä kohdassa {0}.
+3705	Viittauskoordinaatin teksti ei enää vastaa revisiota. Valitse se uudelleen.
+3706	Ota viittauskoordinaatin asiakirjan muokkaukset käyttöön tai hylkää ne ennen ankkurin muuttamista.
+3707	Vertaa eri tekstitodisteita; niitä voi olla 1–{0}.
+3708	Tämä vastaavuus on jo kirjattu.
+3709	Vastaavuus yhdistää saman teoksen painoksia. Valitse kohta saman teoksen viittausjärjestelmästä.
+3710	Vastaavuus yhdistää kahden eri viittausjärjestelmän kohtia. Saman järjestelmän samat nimiöt tarkoittavat jo samaa tekstikohtaa.
+3711	Valitse BibTeX- (.bib), RIS- (.ris) tai CSL JSON -tiedosto (.json).
+3712	Lähdeluettelossa on virheellisiä tietoja, tai sen merkistökoodaus ei ole UTF-8.
+3713	Nimiötä ei voi kirjoittaa tässä viittausjärjestelmässä.
+3714	Valitussa asiakirjassa on odottava luonnos. Ota se käyttöön tai hylkää se ennen lainaamista, jotta kohta kuvaa lainattua tekstiä.
+3715	Viittausjärjestelmää ei voi määrittää: sen nimen on oltava pelkkää tekstiä, ja nimiöiden on pysyttävä luettavina etuliitteen kanssa.
+3716	Viittausjärjestelmää ei enää ole määritetty. Avaa lähdekoordinaatit uudelleen ja yritä uudelleen.
+3717	Viittausjärjestelmää ei enää ole määritetty tässä projektissa.
+3718	Viittausjärjestelmät muuttuivat. Avaa ne uudelleen ja yritä uudelleen.
+3719	Valitse lähdeviittauksen teksti yhden kappaleen sisältä tagia katkaisematta.
+3720	Valitse lainattava teksti lukemisjärjestykseen kuuluvasta revision asiakirjasta tagia katkaisematta.
+3721	Projektin viittausjärjestelmien tiedot ovat muotoversiota {0}, mutta tämä BookProof lukee versiota {1}. Avaa projekti uudemmassa BookProofissa.
+3722	Rinnakkaiskohta yhdistää kahden eri teoksen tekstikohtia. Jos kyse on saman teoksen kahdesta järjestelmästä, vahvista sen sijaan vastaavuus.
+3723	Hyväksytty tarkastusjoukko muuttui. Esikatsele sen nykyinen laajuus uudelleen.
+3724	Valitse lähdetiedosto tälle tarkastusjoukolle.
+3725	Avaa alkuperäinen ja revisio ennen muutoksen tarkastamista.
+3726	Istunto muuttui eroa korjattaessa. Nykyinen työ säilytettiin. Vertaa uudelleen.
+3727	Tämä muutos ylittää XHTML-asiakirjojen rajan. Muokkaa asiakirjoja erikseen.
+3728	Tämä muutos on vanhentunut. Vertaa uudelleen.
+3729	Tämä muutos koskee vain luotuja lohkoerottimia. Muokkaa sen sijaan ympäröivää tekstiä.
+3730	Hyväksy nämä revision päätökset
+3731	+
+3732	Kaikki tyypit
+3733	Kaikki
+3734	Lisätty
+3735	Alaviitteet
+3736	Mahdollisesti puuttuvat sanat
+3737	Painetut sivunvaihdot
+3738	Kappalerakenne
+3739	Välimerkit
+3740	Semanttinen rakenne
+3741	Tyyli
+3742	Teksti
+3743	Muutettu
+3744	Vastaavilla teksteillä on eri lohkotagit. Semanttinen rooli muuttui; tekijän tarkoitus on silti tarkastettava.
+3745	Upotettu CSS-lähdekoodi on erilainen samassa resurssissa. Laskettu ulkoasu voi silti olla sama.
+3746	Revision alaviitteellä ei ole paria alkuperäisen viitteissä eikä leipätekstissä. Automaattinen paritus on tarkastettava.
+3747	Alkuperäisen alaviitteellä ei ole paria revision viitteissä eikä leipätekstissä. Automaattinen paritus on tarkastettava.
+3748	Alaviite siirtyi tiedostossaan tai toiseen tiedostoon. Sen pari löytyi tekstin ja viittauksen perusteella, ja mahdolliset tekstimuutokset näkyvät tässä. Automaattinen paritus on tarkastettava.
+3749	Alkuperäisen alaviite on revision leipätekstissä. Automaattinen paritus on tarkastettava.
+3750	Alkuperäisen leipäteksti on revisiossa alaviitteenä. Automaattinen paritus on tarkastettava.
+3751	Paritetun alaviitteen viittaus on eri tekstissä.
+3752	Paritetun alaviitteen viittauksella on eri numero tai nimiö.
+3753	Paritetun alaviitteen teksti on erilainen.
+3754	Semanttiset tagit, kieli, roolit tai linkkien kohteet eroavat vastaavissa teksteissä. Niiden vastaavuus ja merkitys on tarkastettava.
+3755	Lihavoinnin, kursivoinnin, ylä- tai alaindeksin kattavuus on erilainen samassa tekstissä.
+3756	Revisiossa on painettu sivunvaihto, jolla ei ole vastinetta alkuperäisessä. Automaattinen vastaavuus on tarkastettava.
+3757	Alkuperäisen painetulla sivunvaihdolla ei ole vastinetta revisiossa. Automaattinen vastaavuus on tarkastettava.
+3758	Vastaava painettu sivunvaihto on eri tekstin kohdalla: sivunvaihto siirtyi.
+3759	Vastaavalla painetulla sivunvaihdolla on eri sivunimiö.
+3760	Kappaleita yhdistettiin: vastaava teksti ylittää alkuperäisen kappalerajan yhden revision kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
+3761	Kappale jaettiin: vastaava teksti ylittää revision kappalerajan yhden alkuperäisen kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
+3762	Tässä tekstikohdassa vain välimerkit eroavat. Tämä ei osoita, kumpi versio on oikea.
+3763	Viitteiden tai metatietojen tarkistus löysi eron. Automaattinen vastaavuus ja eron merkitys on tarkastettava.
+3764	Luokat tai style-määritteen määrittelyt eroavat vastaavissa teksteissä. Laskettu ulkoasu voi silti olla sama.
+3765	CSS-lähdekoodi on erilainen. Laskettu ulkoasu voi silti olla sama.
+3766	Teksti on erilainen. Eron syy ja oikeellisuus on tarkastettava.
+3767	Sanoja on vain toisessa kirjassa. Mahdollinen puute on automaattinen ehdotus; kyse voi olla myös tarkoituksellisesta lisäyksestä tai poistosta.
+3768	{0} · {1}
+3769	{0} · muutoksia {1}
+3770	{0} · muutoksia {1}
+3771	 · rivi {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Alkuperäinen: {0}\nRevisio: {1}
+3774	Muutosten yleiskuva. {0}
+3775	Paikanna muutos valitsemalla merkki.
+3776	Yleiskuvassa ei ole näkyviä muutoksia.
+3777	Ylhäällä: alkuperäinen. Alhaalla: revisio. Täytetyt merkit kattavat muuttuneen tekstin, ontot merkit ovat lisäysten tai poistojen ankkureita. Ääriviivat yhdistävät valitun muutoksen. Vinoviivoitetut merkit on tarkastettu. Napsauta uraa, niin lähin näkyvä muutos valitaan. Nuolinäppäimet siirtyvät vertailun järjestyksessä, Home/End ensimmäiseen/viimeiseen muutokseen ja Enter takaisin valittuun muutokseen. Tiheässä olevat merkit voivat mennä päällekkäin, mutta näppäimistöllä pääsee jokaiseen näkyvään muutokseen. Odottavat luonnokset eivät ole mukana.
+3778	{0} / {1} · {2}
+3779	Muutos {0}/{1}: {2}; {3}.\nAlkuperäinen: {4}\nRevisio: {5}
+3780	 · sivu {0}
+3781	{0} · {1} ¶ {2}
+3782	Odottaa tarkastusta
+3783	Poistettu
+3784	Tarkastettu
+3785	Ohitettu
+3786	Muutoksen tyyppi
+3787	Havaittu ero
+3788	Ehdotus – tarkastettava
+3789	Muutostyypit ja perusteet
+3790	Yleiskuva vahvistetun sisällön havainnoista, vain luku. Mahdollisesti puuttuvat sanat on tarkastettava. Tekstinsisäisen muotoilun ja CSS-lähdekoodin muutokset eivät osoita ulkoasun virhettä. Kappaleiden vertailu ei huomioi tiedostojen rajoja. Teksti ja rakenne noudattavat valittua vertailun laajuutta; mukana ovat myös sivujen, viitteiden ja metatietojen havainnot. Odottavat luonnokset eivät ole mukana.
+3791	Havaintoja: {0} · tekstin laajuus: {1}
+3792	Tuntematon resurssi
+3793	Vertailu kuvaa nykyisiä vahvistettuja lähdekoodeja.
+3794	Vertailu kuvaa vahvistettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
+3795	 · vahvistettu / luonnoksia odottaa
+3796	Vahvistettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
+3797	 · vanhentunut
+3798	Tekstissä
+3799	24 muutosta
+3800	Tarkastettu 8/24
+3801	Tarkastettu: 8
+3802	Leipäteksti
+3803	Leipäteksti + alaviitteet
+3804	Seuraava muutos
+3805	Seuraava tiedosto
+3806	Ei tekstiankkuria
+3807	Ei tämän tyypin havaintoja.
+3808	Avaa alkuperäisen viittaus
+3809	Avaa alkuperäisen lähdekoodi
+3810	Avaa revision viittaus
+3811	Avaa revision lähdekoodi
+3812	Odottaa
+3813	Kursiivi
+3814	Puuttuva sana
+3815	OCR-korjaus
+3816	Kappaleenvaihto
+3817	Välimerkit
+3818	Edellinen muutos
+3819	Edellinen tiedosto
+3820	−
+3821	Palautettu alkuperäiseen tekstiin: {0}; nämä eivät enää eroa
+3822	Palautettu
+3823	Näkyviä muutoskohtia: {0}; uusia päätöksiä: {1}; jo tarkastettu: {2}; tiedostoja: {3}; pois jätettyjä muutoskohtia: {4}.
+3824	Pois jätettyjä odottavia luonnoksia: {0}. Kumoaminen noudattaa luonnosten ja revision yhteisen historian periaatteita.
+3825	{0} · näkyviä muutoskohtia: {1} · uusia päätöksiä: {2}
+3826	Joukon tiedostot
+3827	Mukana ovat vain lueteltujen tiedostojen muutoskohdat, jotka vastaavat nykyisiä Muutokset-suodattimia. Laajuus ei riipu siitä, mikä editorissa on näkyvissä. Hyväksy säilyttää revision tekstin ja kirjaa päätökset kopioimatta sisältöä. Koko joukko kumotaan yhtenä vahvistettuna toimintona. Kumoa palauttaa vain sen päätökset ja säilyttää myöhemmät päätökset joukon ulkopuolella.
+3828	Laajuus: vain Muutokset-luettelossa valitut muutokset, jotka nykyiset suodattimet näyttävät.
+3829	Laajuus: näkyvät muutoskohdat, joiden ankkuri on tiedostossa {0}. Revisio säilyy.
+3830	Esikatsele revision joukkopäätökset
+3831	Laajuus: nykyisiä suodattimia vastaava Muutokset-jono kaikissa luetelluissa tiedostoissa.
+3832	Koko kirjan tarkastus
+3833	Tarkastussuodatin
+3834	Tarkastettu
+3835	Tarkastettu: {0}
+3836	Tarkastettu {0}/{1}
+3837	Hae muutoksista…
+3838	Rinnakkain
+3839	Ohitettu
+3840	Muutos {0}/{1} · tiedosto {2}/{3}
+3841	Vertaa vahvistettuja XHTML- ja CSS-lähdekoodeja rivi riviltä erillään tekstin vertailusta. Tiedostot paritetaan polun perusteella, ja erinimiset asiakirjat lukemisjärjestyksen mukaan. Kummallakin kirjalla on omat rivinumeronsa.
+3842	{0} · muutoksia {1}
+3843	Muuttunut tiedosto
+3844	Tässä tiedostossa ei ole muuttuneita rivejä.
+3845	Lähdekoodin vertailu
+3846	{0} (vain revisiossa)
+3847	{0} → {1}
+3848	{0} (vain alkuperäisessä)
+3849	Muutoksia {0}/{1}{2}
+3850	Muutos {0} · {1} · {2}
+3851	Korjaus
+3852	Analysoidaan vahvistettuja muutostyyppejä…
+3853	Vertailu muuttui. Avaa muutostyypit uudelleen ennen siirtymistä.
+3854	Vertailun sisältö: {0} · vahvistetut lähdekoodit
+3855	Vertailun valinnat
+3856	Vertailun sisältö: {0}. Ohita tyhjätila: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Vahvistetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
+3857	Vertailun valinnat päivitetty · vahvistetut lähdekoodit · luonnokset säilyivät
+3858	 · mukautettu
+3859	Tekstierot näytetään nyt tarkkuudella: {0}. Vahvistetut lähdekoodit ja luonnokset säilyivät.
+3860	merkit
+3861	sanat
+3862	Ei mukana
+3863	Ala-/loppuviitteet
+3864	Ryhmittele muutokset tiedostoittain
+3865	Ohita tavutusvihjeet
+3866	Ohita U+00AD-tavutusvihjeet tekstiä vertailtaessa. Tavalliset yhdysmerkit ovat yhä merkitseviä. Lähdekoodin tavutusvihjeet säilyvät.
+3867	Ohita tyhjätila
+3868	Vertaa tekstin semanttisia yksiköitä ilman tyhjätilaa. Sanarajat, kirjainkoko, välimerkit ja numerot ovat yhä merkitseviä. Kirjan teksti ja viety tyhjätila eivät muutu.
+3869	Sisällytä piilotettu teksti
+3870	Sisällytä teksti, joka on piilotettu tuetuilla CSS:n ja HTML:n näkyvyyssäännöillä. Komentosarjat ja tyylikoodi jäävät pois; resursseja ei koskaan suoriteta eikä noudeta.
+3871	Mukana
+3872	Valinnat · Koko teksti
+3873	Valinnat · Viitteet
+3874	Semanttinen teksti
+3875	Lähdekoodin erot
+3876	Tekstisisältö
+3877	Tarkastele muutostyyppejä avaamalla alkuperäinen ja revisio.
+3878	Korjaus tehtiin revisioon.
+3879	Korjaus vastaa revisiota, joten kirja ei muuttunut.
+3880	Muutoskohdan alkuperäinen teksti palautettiin revisioon.
+3881	Käsitellään valittua tarkastustoimintoa…
+3882	Kirjattuja revision päätöksiä: {0}; jo tarkastettu: {1}. Yksi kumoaminen palauttaa koko joukon päätökset.
+3883	Esikatsellut muutoskohdat on jo tarkastettu. Uutta kumottavaa toimintoa ei lisätty.
+3884	Tarkastussuodatin: {0}; haku: {1}; tekstin laajuus: {2}.
+3885	ei mitään
+3886	Vertailun sisältö: {0}. Nykyisessä jonossa näkyviä muutoksia: {1}. Tähän joukkoon kuuluvat myös jonon suodattimien piilottamat muutokset.
+3887	Revisio säilytettiin, ja tarkastuspäätös kirjattiin.
+3888	Tämä revision muutos on jo tarkastettu.
+3889	Tarkistettu käsin PDF-sivulta {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Aiempi PDF-tarkistus on vanhentunut tämän muutoksen tai sen ympäristön osalta. Vahvista uudelleen, kun olet katsonut skannauksen.
+3891	{0}: {1}
+3892	Vahvistettu vertailu · revision luonnoksia ei paikannettu
+3893	Muutos {0} · {1} · Vahvistettu
+3894	Säilyttää revision tekstin ja merkitsee muutoksen tarkastetuksi; mitään ei kopioida kumpaankaan suuntaan.
+3895	Käytä ja seuraava
+3896	Kirjoittaa korjatun tekstin revisioon ja valitsee seuraavan muutoksen (korjaus → revisio); alkuperäinen ei koskaan muutu.
+3897	{0}/{1}
+3898	Muutos {0}/{1} · {2} · {3} · {4}
+3899	Merkitse odottavaksi
+3900	Merkitse tarkastetuksi

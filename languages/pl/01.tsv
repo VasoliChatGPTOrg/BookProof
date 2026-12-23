@@ -63,7 +63,7 @@
 63	Kod źródłowy w obecnej postaci
 64	Przebieg próbny
 65	{0} {1}
-66	Odmówiono przebiegu próbnego: {0}
+66	Nie można wykonać przebiegu próbnego: {0}
 67	Uruchom przebieg próbny, aby zobaczyć listę zmian, które wprowadziłyby reguły. Nic się nie zmieni, dopóki ich nie zastosujesz.
 68	Wykonywanie reguł na kopiach wersji poprawionej…
 69	Wykonano tylko „{0}”; polecenie „Zastosuj” zapisze wyłącznie jej zaakceptowane zmiany.
@@ -149,7 +149,7 @@
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Wyświetl podgląd ustawień, aby zobaczyć, co do nich pasuje. Podgląd niczego nie zmienia.
 151	Ustawienia zmieniły się po wyświetleniu podglądu. Wyświetl podgląd ponownie, aby zobaczyć, co pasuje do tych ustawień.
-152	Pokazuje, gdzie wydruk znajduje początki rozdziałów, podziały stron, początek lektury, pierwszy obraz i pozycje spisu treści we wszystkich dokumentach z kolejności czytania wersji poprawionej. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców oraz podaje dla każdego dopasowania dokument, wiersz, kolumnę i element. W książce nic się nie zmienia: polecenie „Zachowaj ustawienia” zapisuje te ustawienia w profilu drukowania jako jeden krok, który można cofnąć w inspektorze. Oryginał nigdy nie jest zmieniany.
+152	Pokazuje, gdzie podczas drukowania są wykrywane początki rozdziałów, podziały stron, początek lektury, pierwszy obraz i pozycje spisu treści we wszystkich dokumentach z kolejności czytania wersji poprawionej. Podgląd odczytuje kopie wersji poprawionej i jej prawidłowych szkiców oraz podaje dla każdego dopasowania dokument, wiersz, kolumnę i element. W książce nic się nie zmienia: polecenie „Zachowaj ustawienia” zapisuje te ustawienia w profilu drukowania jako jeden krok, który można cofnąć w inspektorze. Oryginał nigdy nie jest zmieniany.
 153	Wykrywanie struktury
 154	Początek rozdziału ({0})
 155	Poziom spisu treści {0}
@@ -180,14 +180,14 @@
 180	Plan się zmienił; przed zastosowaniem uruchom przebieg próbny.
 181	Etap {0} z {1}: {2}
 182	Rozpoczynanie przebiegu próbnego…
-183	Przebieg próbny: wykonane etapy: {0}, zmiany: {1}, dokumenty: {2}. Niczego jeszcze nie zastosowano.
+183	Przebieg próbny. Wykonane etapy: {0}, zmiany: {1}, dokumenty: {2}. Niczego jeszcze nie zastosowano.
 184	Edytuj reguły
 185	Eksportuj plan
 186	Importuj plan
 187	Przeniesienie
 188	Usuń etap
-189	{0}. {1}: zmiany {2}, dokumenty {3}
-190	{0}. {1}: odmowa — {2}
+189	{0}. {1}: zmiany: {2}, dokumenty: {3}
+190	{0}. {1}: odmowa – {2}
 191	{0}. {1}: nie wykonano
 192	Przebieg próbny według etapów
 193	Etap {0} obejmuje wszystkie dokumenty treści.
@@ -230,7 +230,7 @@
 230	Wybierz obsługiwany element wbudowany do otoczenia tekstu.
 231	Wybierz zwykły tekst, obsługiwane formatowanie lub dopasowanie do stylu docelowego.
 232	Tekst w schowku zawiera znaki, których nie można zapisać w XHTML.
-233	Zawartość schowka przekracza limit wklejania. Wklej mniejsze zaznaczenie.
+233	Zawartość schowka przekracza limit wklejania. Wklej mniejszy fragment.
 234	Schowek nie zawiera obsługiwanego tekstu do wklejenia.
 235	Kod znaczników w schowku jest zbyt głęboko zagnieżdżony. Wklej zwykły tekst.
 236	Zaznaczonych bloków nie można edytować razem bez utraty ich struktury lub tożsamości.

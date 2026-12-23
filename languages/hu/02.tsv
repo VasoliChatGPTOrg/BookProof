@@ -73,12 +73,12 @@
 373	A központi könyvtár (Central Directory) sérült.
 374	Az End Of Central Directory rekordban várt bejegyzésszám nem egyezik a központi könyvtár bejegyzéseinek számával.
 375	A központi könyvtár eltolása nem fér el Int64 típusban.
-376	A felosztott vagy több kötetes archívumok nem támogatottak.
+376	A felosztott vagy többkötetes archívumok nem támogatottak.
 377	A titkosított bejegyzésekhez jelszó szükséges.
 378	Összehasonlítás
 379	Vissza a szerkesztőbe
-380	Kétirányú
-381	Háromirányú
+380	Kétutas
+381	Háromutas
 382	Források
 383	Kötegelt átnézés
 384	Fájl választása…
@@ -206,14 +206,14 @@
 506	Szótár nyelve
 507	Automatikus
 508	Szó keresése a szótárban
-509	A szó nyelvéhez importált szótárakban keres. Csak ezeket a fájlokat olvassa; a szó csak akkor kerül elküldésre a wiktionary.org oldalra, ha a Megnyitás a Wikiszótárban gombot választja. A szótárból hiányzó szó nem hiba. A hozzáadott szótár a Nyelv mezőben megadott nyelvet kapja.
+509	A szó nyelvéhez importált szótárakban keres. Csak ezeket a fájlokat olvassa; a szót csak akkor küldi el a wiktionary.org webhelyre, ha a Megnyitás a Wikiszótárban gombot választja. A szótárból hiányzó szó nem hiba. A hozzáadott szótár a Nyelv mezőben megadott nyelvet kapja.
 510	Szó
 511	Keresés
 512	Szócikkek
 513	Importált szótárak
 514	Szótár hozzáadása…
 515	Szótár eltávolítása
-516	Szócikkek a következőhöz: „{1}”: {0}.
+516	A(z) „{1}” szóhoz talált szócikkek: {0}.
 517	Ennek a nyelvnek egyik importált szótárában sem szerepel: „{0}”. Ettől a szó még nem hibás.
 518	A keresés nem tudott minden szótárt ellenőrizni.
 519	Ehhez a nyelvhez ({0}) nincs importált szótár. A kereséshez adjon hozzá egy StarDict-szótárt.
@@ -223,7 +223,7 @@
 523	pontos
 524	eltérő kis-/nagybetű
 525	szóalak
-526	más írás
+526	más írásrendszer
 527	{0} · {1} · címszavak: {2}
 528	{0} — nem olvasható: {1}
 529	A szótár hozzáadva: „{0}” (címszavak: {1}).
@@ -233,7 +233,7 @@
 533	StarDict-szótár importálása (.ifo)
 534	A szótár nem lett hozzáadva: {0}
 535	Megnyitás a Wikiszótárban
-536	Megnyitja a szó oldalát a wiktionary.org webhelyen a böngészőben. A szó csak a gomb megnyomásakor kerül elküldésre.
+536	Megnyitja a szó oldalát a wiktionary.org webhelyen a böngészőben. A szót csak a gomb megnyomásakor küldi el.
 537	A szó oldala megnyílt a böngészőben: {0}.
 538	A böngésző nem nyitható meg ehhez: {0}; semmi sem lett elküldve.
 539	Szó keresése a szöveg mellett
@@ -242,7 +242,7 @@
 542	Szótár beállításai
 543	Jegyzet hozzáadása
 544	{0} · {1}
-545	Csak az importált szótárakat olvassa. A szó csak a Wikiszótár megnyitásakor kerül elküldésre.
+545	Csak az importált szótárakat olvassa. A szót csak a Wikiszótár megnyitásakor küldi el.
 546	Szótár
 547	Az XHTML-jelölések megőrzéséhez ezt a bekezdést a Kód nézetben szerkessze.
 548	A kijelölt bekezdés már nem létezik.
@@ -266,7 +266,7 @@
 566	{0} · {1} · {2} · {3}
 567	A függőleges pontozott vonalak a pár nélküli tartalmat jelölik. A vízszintes pontozott vonalak az egyező szövegek igazításához beszúrt helyet jelölik.
 568	Kép a könyvben
-569	A képhivatkozás megtekintése a Kód nézetben: {0}.
+569	A(z) {0} képhivatkozását a Kód nézetben tekintheti meg.
 570	Ezen az oldalon nincs szöveg vagy kép, amelyhez a szabadkézi rajz kapcsolódhatna.
 571	Szabadkézi rajz az oldalon
 572	Nem jeleníthető meg: {0}.

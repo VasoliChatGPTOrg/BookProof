@@ -1,0 +1,300 @@
+1801	Nincs egyező parancs
+1802	Keresés parancs, panel vagy stílus szerint…
+1803	Keresési kategóriák
+1804	Parancsok keresése
+1805	Keresés mindenhol
+1806	Az Enter megnyitja a kijelölt találatot · a kategóriasáv szűkíti a találatokat · az Esc bezárja az ablakot
+1807	Nincs találat
+1808	Szöveg, parancsok, címsorok, fájlok és változások keresése…
+1809	Keresési találatok
+1810	Keresés…
+1811	Ehhez a fizikai oldalhoz az eredeti EPUB több jelölője is tartozik; a forráshely nem állapítható meg egyértelműen.
+1812	{0} forrása: {1}. {2}
+1813	Hiv. {0}
+1814	Kanonikus hivatkozások ezen a helyen (a forrás- és a nyomtatási oldalaktól függetlenül): {0}
+1815	{0} · EPUB-oldal meghatározása
+1816	Az EPUB-pozíció nem érhető el · érvénytelen kód
+1817	Ismeretlen EPUB-pozíció
+1818	A pozíció a Tervező utolsó érvényes előnézetére vonatkozik; a kód piszkozata érvénytelen.
+1819	Kiválasztott fizikai PDF-oldal: {0} / {1}; Kézi módban független maradhat.
+1820	Ehhez a fizikai oldalhoz az eredeti EPUB egyetlen jelölője sem tartozik.
+1821	Ezen a helyen nincs nyomtatott oldalt jelző EPUB-oldaljelölő.
+1822	Nincs könyvbeli pozíció.
+1823	Nyisson meg egy PDF-referenciát.
+1824	Az eredeti EPUB nyomtatott oldalszáma: {0}; forrás: {1}; jelölő: {2}
+1825	Eredeti forrás: {0}; támogatott bekezdés/blokk: {1}.
+1826	¶{0}
+1827	Ismeretlen bekezdés
+1828	Nem egyértelmű EPUB-oldal
+1829	Nincs betöltve PDF
+1830	Hozzárendeletlen EPUB-oldal
+1831	PDF-oldal: {0}/{1}
+1832	Fizikai PDF-oldalindex: {0} / {1}. {2}
+1833	A pozíció keresése nem sikerült: {0}
+1834	A pozíció nem érhető el
+1835	ismeretlen
+1836	Nyomtatott EPUB-oldalszám: {0}; jelölő: {1}.
+1837	Olvasás: {0}
+1838	Jelöljön ki szöveget, vagy lépjen egy támogatott bekezdéshez.
+1839	A forráspiszkozat érvénytelen. A program nem becsüli meg a nyomtatott oldalak helyét az utolsó érvényes előnézetből.
+1840	Ebben a könyvben nincs későbbi jegyzethivatkozás.
+1841	Ebben a könyvben nincs korábbi jegyzethivatkozás.
+1842	Jegyzethivatkozás: {0} / {1}
+1843	a jegyzete nincs a könyvben
+1844	Következő jegyzet
+1845	Előző jegyzet
+1846	Jegyzetek megjelenítése
+1847	Könyv tartalomjegyzéke
+1848	Mielőtt címsorra ugrana, javítsa vagy vesse el az érvénytelen forráspiszkozatot. A vázlat az utolsó érvényes előnézetet írja le.
+1849	Ez a címsor megváltozott vagy nem egyértelmű az aktuális piszkozatban. A könyv vázlata frissült; jelölje ki újra az aktuális címsort.
+1850	A változás már nem szerepel a Változások listájában; keressen újra.
+1851	Ez a találat már nem érhető el; keressen újra.
+1852	A keresés nem sikerült: {0}
+1853	Aktuális dokumentum · előbb válasszon eredeti vagy revíziós könyvforrást. A PDF-ben nem lehet szöveget keresni.
+1854	Ez a kiadás nem tartalmazza a Keresés funkciót.
+1855	EPUB-revízió · {0}
+1856	{0}: {1}
+1857	Érvénytelen forráspiszkozat; a megjelenített szövegben nem lehet keresni.
+1858	A megjelenített szövegben való kereséshez HTML/XHTML-tartalom szükséges.
+1859	EPUB-revízió · előbb nyisson meg egy revíziót.
+1860	Ebben a nézetben nincs visszavonható csere.
+1861	{0} · {1} · {2}. sor
+1862	betöltött könyvek
+1863	Az aktív validálási profil nem engedélyezi ezt a lábjegyzet-szerkezetet.
+1864	Az aktív validálási profil nem engedélyezi a mutatótételhez szükséges elemeket.
+1865	Lábjegyzet beszúrásához helyezzen egyetlen kurzort egy bekezdés szövegébe, meglévő linken kívülre.
+1866	A Revízió vagy a piszkozatai a lábjegyzet előkészítése közben módosultak. Próbálja újra az aktuális forrással.
+1867	Erre a jegyzetre nem mutat hivatkozás. Előbb adjon hozzá érvényes jegyzethivatkozást a Kód nézetben.
+1868	Jelöljön ki egy érvényes jegyzethivatkozást, lábjegyzetszöveget vagy kölcsönös visszamutató linket.
+1869	A lábjegyzet linkjének egy helyi XHTML-erőforrás egyedi azonosítójára kell mutatnia.
+1870	Adja meg a hivatkozás címkéjét, a lábjegyzet szövegét és a visszamutató link címkéjét.
+1871	A revízióban nincs újraszámozható számozott jegyzethivatkozás.
+1872	Jelölje ki a tárgymutatóba felveendő kifejezést.
+1873	A könyvben nincs jelölt mutatókifejezés.
+1874	A megjelenítőhöz nincs PDF társítva.
+1875	Nem foglalható le memória a PDF megjelenítési képéhez.
+1876	A PDF-oldal képe nem dekódolható.
+1877	Válasszon egy nyomtatott oldalt jelző EPUB-jelölőt; közben egyik dokumentum sem mozdul el. A Beállítás / frissítés az aktuális fizikai PDF-oldalhoz horgonyozza.
+1878	Meglévő PDF-kalibrációs horgonyok
+1879	Tartalék eltolás
+1880	PDF felvétele a szinkroncsoportba
+1881	Nincs betöltve PDF.
+1882	Nincs kijelölt forrásoldal
+1883	Az aktuális fizikai PDF-oldal választható, írásvédett előnézete. Tömör referenciához bontsa ki, a teljes forrásoszlophoz használja a háromutas nézetet.
+1884	Az eredeti EPUB jelölője a PDF kalibrálásához
+1885	PDF-forrás
+1886	PDF-forrás előnézete
+1887	Fizikai PDF-oldal
+1888	Módosításhoz vagy eltávolításhoz jelöljön ki egy meglévő horgonyt. A kijelölés minden dokumentumpozíciót megőriz.
+1889	A szkennelt oldal százalékában, a bal felső saroktól mérve adja meg az értékeket. Ez kézi referencia, nem OCR, és nem bizonyítja a szövegek egyezését.
+1890	PDF-referenciaterület
+1891	Referenciatéglalap · {0}. PDF-oldal
+1892	Magasság
+1893	{0} (%)
+1894	{0} a PDF-kép százalékában
+1895	Szélesség
+1896	X
+1897	Y
+1898	Referenciatéglalap beállítása
+1899	Olyan nem üres téglalapot adjon meg, amely teljes egészében az oldalon belül van.
+1900	Referenciatéglalap törlése
+1901	Folyamatos PDF-nézet
+1902	PDF-oldalhoz igazítás
+1903	Következő PDF-oldal
+1904	Nincs betöltve PDF
+1905	Mindhárom forrás összehasonlításához nyissa meg az eredeti szkennelt PDF-et.
+1906	PDF-oldal
+1907	A PDF-oldalak egyetlen folyamatos oszlopban láthatók.
+1908	Éjszakai színek (csak megjelenítés)
+1909	/ {0}
+1910	A(z) {0}. PDF-oldal nem jeleníthető meg. Az újrapróbáláshoz használja a PDF-oldal újbóli megjelenítése parancsot.\n{1}
+1911	A PDF egyszerre egy oldalt mutat.
+1912	Előző PDF-oldal
+1913	{0}. PDF-oldal megjelenítése…
+1914	Oldal újrapróbálása
+1915	Referenciatéglalap beállítása…
+1916	PDF nagyítása
+1917	PDF kicsinyítése
+1918	PDF-ellenőrzés törlése
+1919	A(z) {0}. PDF-oldal alapján végzett kézi ellenőrzés eltávolítása.
+1920	Kifejezetten rögzíti, hogy ezt a véglegesített változást kézzel összevetette a látható szkennelt oldallal. Ez nem jelenti a revízió elfogadását.
+1921	Oldalhoz igazítás
+1922	Kézi PDF-referenciatéglalap beállítva · nincs rögzített ellenőrzés
+1923	Kézi PDF-ellenőrzés rögzítve · {0}. változás · {1}. fizikai PDF-oldal
+1924	Nincs koordinátákkal megadott referenciaterület.
+1925	Előbb nyisson meg egy PDF-et.
+1926	PDF éjszakai színei · csak megjelenítés · az eredeti PDF változatlan
+1927	PDF eredeti színei visszaállítva · az eredeti PDF változatlan
+1928	PDF-ellenőrzés törölve
+1929	 {0}.
+1930	Nincs betöltve PDF. Írásvédett referenciához nyissa meg a forrás szkennelt képét.
+1931	Írásvédett PDF-előnézet · fizikai oldal: {0} / {1}. {2}. 
+1932	Nincs referenciatéglalap.
+1933	Kézi referenciatéglalap; nincs rögzített ellenőrzés.
+1934	{0} · PDF-oldal: {1} / {2} · {3}
+1935	Nem érhető el PDF-előnézet.
+1936	Éjszakai színek (csak megjelenítés; az eredeti szkennelt színek vizsgálatához kapcsolja ki)
+1937	Eredeti szkennelt színek
+1938	 A szaggatott téglalap azt a helyet jelöli, ahonnan a megjelenített hivatkozási címke származik.
+1939	Kézi referenciatéglalap. Ettől egyetlen változás sem számít ellenőrzöttnek.
+1940	A PDF szövegrétege nem olvasható; a szkennelt kép csak a kalibrált oldaljelölők szerint szinkronizálódik.
+1941	Írásvédett PDF, {0}. oldal. 
+1942	A PDF megváltozott, vagy a téglalap érvénytelen. Jelölje ki újra a referenciaterületet.
+1943	Kijelölt változás ellenőrzése a PDF alapján
+1944	Közvetlen horgonyok: {0}. Módosításhoz vagy eltávolításhoz jelöljön ki egy sort.
+1945	Numerikus EPUB-oldalszámok tartalék eltolása
+1946	Hiányzó vagy nem egyértelmű eredeti jelölő · {0}
+1947	Nincs közvetlen horgony. A numerikus oldalszámokra a tartalék eltolás érvényes.
+1948	Ennél a helynél vagy változásnál nincs forrásoldal-jelölő. Válasszon egy jelölőt az eredeti EPUB-ból.
+1949	A PDF megjelenítése nem sikerült: {0}
+1950	Az aktuális eredeti hely / kijelölt változás alapján
+1951	EPUB, {0}. o. → PDF {1} · {2}{3}
+1952	 · nem egyértelmű jelölő
+1953	 · hiányzó jelölő
+1954	 · a PDF-en kívül
+1955	E közvetlen kalibráció eltávolítása; a tartalék leképezés léphet érvénybe.
+1956	Minden közvetlen kalibráció eltávolítása; a numerikus tartalék eltolás megmarad.
+1957	A kijelölt EPUB-jelölő összekapcsolása az aktuális fizikai PDF-oldallal.
+1958	Alapja: EPUB, {0}. o. · {1} → PDF {2}.
+1959	Közvetlenül kalibrált horgony.
+1960	→ kalibrálás szükséges
+1961	Numerikus oldalszám-különbség a kalibrált horgonyhoz képest.
+1962	Numerikus EPUB-oldalszám + tartalék eltolás: {0:+0;-0;0}.
+1963	Folytatás a jelölők sorrendjében a kalibrált horgonytól; a nyomtatott oldalszámok nem numerikusak.
+1964	 · a betöltött PDF-en kívül
+1965	→ {0}. fizikai PDF-oldal
+1966	Nincs egyértelmű érvényes leképezés.
+1967	EPUB, {0}. o. · {1}
+1968	Hiányzó jelölő · {0}
+1969	Fizikai PDF-oldal a kalibráláshoz
+1970	A PDF meghaladja a(z) {0} MiB méretkorlátot.
+1971	A PDF-ben nincs olvasható oldal.
+1972	PDF megnyitása
+1973	PDF lecserélve · a kalibráció alaphelyzetbe állt az új szkennelt képhez
+1974	A szkennelt PDF eltávolítva a projektből; a változás megőrzéséhez mentsen.
+1975	Horgony eltávolítása
+1976	A szkennelt PDF, oldalainak kalibrációja, a téglalapok és az ellenőrzések kikerülnek a projektből, az összehasonlítás pedig ismét két könyvre vonatkozik. Mindkét könyv és a lemezen lévő PDF-fájl változatlan marad.
+1977	Horgonyok alaphelyzetbe
+1978	Horgony beállítása / frissítése
+1979	Kijelölt változás ellenőrzése
+1980	A forrás-PDF cseréje előtt várja meg a fájl írásának végét.
+1981	A PDF-ellenőrzés rögzítése előtt alkalmazza vagy vesse el a revízió piszkozatait.
+1982	PDF-oldalhorgony kalibrálása
+1983	PDF-referenciatéglalap törlése
+1984	PDF szélességéhez igazítás
+1985	Nincs alaphelyzetbe állítható közvetlen horgony.
+1986	Előbb nyisson meg egy eredeti PDF-et.
+1987	PDF-oldalhorgony eltávolítása
+1988	PDF-oldal újbóli megjelenítése
+1989	PDF-oldalhorgonyok alaphelyzetbe állítása
+1990	Előbb jelöljön ki egy véglegesített változást.
+1991	Előbb jelöljön ki egy eredeti oldaljelölőt vagy egy ismert forrásoldalú változást.
+1992	Előbb jelöljön ki egy egyértelmű eredeti oldaljelölőt.
+1993	PDF-referenciatéglalap beállítása
+1994	Előbb jelenítse meg az eredeti PDF-et a háromutas összehasonlításban.
+1995	Előbb jelenítse meg a kijelölt változáshoz tartozó fizikai PDF-oldalt, vagy kalibrálja az oldalhorgonyát.
+1996	Referenciatéglalap beállításához vagy törléséhez váltsa a PDF-et egyoldalas nézetre.
+1997	Ennek a jelölőnek nincs közvetlen horgonya.
+1998	A kijelölt változás PDF alapján végzett kézi ellenőrzésének be- és kikapcsolása
+1999	PDF éjszakai színeinek be- és kikapcsolása (csak megjelenítés)
+2000	Várja meg, amíg a kiválasztott PDF-oldal sikeresen megjelenik.
+2001	Szkennelt PDF eltávolítása
+2002	A(z) „{0}” fázis áthelyezése itt nem hajtható végre: {1}; ellenőrizze a szelektorait és a pozícióját.
+2003	Egy automatizálási terv legfeljebb {0} fázist tartalmazhat.
+2004	A(z) „{0}” fázis erre korlátozódik: „{1}”, ez azonban nem tartalomdokumentuma a könyvnek.
+2005	Válasszon .bpautomation fájlt az automatizálási tervhez.
+2006	Válasszon .bprules fájlt a szabályokhoz.
+2007	A(z) {0}. stílusváltozás a(z) {1}. változásra épül, amely nincs elfogadva.
+2008	A(z) „{0}” szabálynak nincs stílusművelete.
+2009	A(z) „{0}” szabálynak nincs szelektora.
+2010	A(z) „{0}” szabály egyik művelete nem futtatható (érintett tulajdonság: „{1}”): egy tulajdonságnév érvénytelen, vagy egy érték üres, párosítatlan jelet tartalmaz, távoli vagy végrehajtható.
+2011	A(z) „{0}” szabály szelektora nem értelmezhető: {1}
+2012	A(z) „{0}” szabály pszeudoelemet jelöl ki, amelynek nincs módosítható style attribútuma.
+2013	A dokumentum nem jól formált XHTML, ezért a heurisztikák nem dolgozták fel, és változatlan marad.
+2014	A(z) {0} jelölő rövid, és közönséges szöveg is lehet.
+2015	A csillagok jegyzeteket és díszeket is jelölnek.
+2016	A jelölő két szöveges bekezdés között áll.
+2017	Ebben a dokumentumban a szomszédos bekezdések {0:P0} arányban üres bekezdéssel vannak elválasztva.
+2018	A blokk után törzsszöveg következik.
+2019	A blokk nagybetűvel van szedve.
+2020	A(z) {0} olyan előtag, amely általában megtartja a kötőjelét.
+2021	Az üres bekezdés a szakasza elején vagy végén áll.
+2022	Ilyen címsor még nincs megjelölve, ezért a szint: {0}.
+2023	A következő blokk számjeggyel kezdődik ({0}), amely listát vagy új mondatot is kezdhet.
+2024	A bekezdésben nem látható szöveg vagy más tartalom.
+2025	A blokk címsort nevez meg: {0}.
+2026	Az ilyen címsorok a könyvben már a(z) {0}. szintet használják.
+2027	A blokk csak egy fejezetszámot tartalmaz ({0}).
+2028	A kötőjeles {0} alak a könyvben máshol is előfordul (előfordulások: {1}).
+2029	A kötőjeles {0} alak a könyvben máshol nem fordul elő.
+2030	A bekezdés sortöréseket tartalmaz, és szóközökkel igazított vers lehet.
+2031	A blokk elkülönül az előtte álló szövegtől.
+2032	A következő szavak két egyszerű szöveges dőltjelölő között állnak: {0}.
+2033	Az egybeírt {0} szó a könyvben máshol is előfordul (előfordulások: {1}).
+2034	Az egybeírt {0} szó a könyvben máshol nem fordul elő.
+2035	A sor a következő szó kötőjelével végződik: {0}.
+2036	Az első blokk hossza eléri a medián blokkhossz {0:P0} értékét; a sorok egyesítési tényezője {1:P0}.
+2037	A következő blokk folytatja a mondatot ({0}).
+2038	Egy magában álló arab szám olyan oldalszám is lehet, amelyet az OCR a szövegben hagyott.
+2039	A jelölő nem két szöveges bekezdés között áll.
+2040	A blokk olyan szöveg után áll, amelynek a mondata még nincs lezárva.
+2041	Az első blokk a mondat lezárása nélkül ér véget ({0}).
+2042	Az üres bekezdés egy másik üres bekezdés mellett áll.
+2043	A dokumentum több helyen is így húz be bekezdést: {0} (bekezdések: {1}).
+2044	A könyv több helyen is így jelöl kifejezést: {0} (kifejezések: {1}).
+2045	A bekezdés csak a jelenetváltás jelölőjét tartalmazza: {0}.
+2046	Az első blokk hossza csak a medián blokkhossz {0:P0} értékét éri el, ami kisebb a sorok {1:P0} egyesítési tényezőjénél.
+2047	Csak ennek a bekezdésnek a behúzása {0}, ami szándékos igazítás is lehet.
+2048	Csak ezt a kifejezést jelöli {0}, ami szó szerinti karakter is lehet.
+2049	A fölérendelt címsor egy másik dokumentumban van, amelynek önálló számozása lehet.
+2050	A(z) {0}. szintű címsor egy {1}. szintű címsor alatt áll, és kihagy egy szintet.
+2051	A szövegek között álló egyetlen üres bekezdés jelenetváltást jelölhet.
+2052	Az üres bekezdésnek saját formázása van ({0}), és szándékos térköz lehet.
+2053	A bekezdés {0} szóköz karakterrel kezdődik, amelyek együttes szélessége {1}.
+2054	Túl kevés blokk van a sorhosszak összehasonlításához.
+2055	Az első blokk kettősponttal végződik, amely új blokkot is bevezethet.
+2056	{0} dőltre állítása a jelölők nélkül
+2057	Az OCR által kettévágott bekezdések egyesítése: {0}
+2058	A kettévágott {0} szó egyesítése
+2059	Kötőjel megtartása és a kettévágott szó egyesítése: {0}
+2060	{0} megjelölése {1}. szintű címsorként
+2061	Az elfogadott heurisztikus javaslatok átfedik egymást. Futtassa újra a heurisztikákat.
+2062	Üres bekezdés eltávolítása
+2063	{0} átállítása {1}. szintű címsorra
+2064	A begépelt behúzás cseréje erre a CSS-behúzásra: {0}
+2065	Jelenetváltás cseréje: {0}
+2066	A jelenetváltás cseréje legfeljebb {0} karakterből állhat, és nem tartalmazhat vezérlőkaraktert.
+2067	Az áthelyezés nem írható ki: egy dokumentum nem engedi, vagy semmi sem kerülne át.
+2068	A(z) {0}. változás eltávolítaná ezt: „{1}”, pedig egy link mutat rá itt: {2}. Előbb módosítsa a linket, vagy hagyja ki ezt a változást.
+2069	A(z) {0}. változás olyan elemet módosít, amelyet előbb a(z) {1}. változás módosít; fogadja el a(z) {1}. változást is.
+2070	A(z) „{0}” szabálynak nincs futtatható művelete. Írjon be egy elemnevet vagy a következők egyikét: „rename to NAME”, „wrap in NAME”, „unwrap”, „remove”, „set NAME=VALUE” vagy „unset NAME”; a szkriptek, az eseménykezelők, a beágyazott tartalmak és a távoli hivatkozások nem engedélyezettek.
+2071	Az elfogadott változások után a(z) {0} fájl nem lenne jól formált: {1}
+2072	A(z) {0} navigációs erőforrás nem olvasható. A HTML-szabályok alkalmazása előtt javítsa ki.
+2073	Az elemátalakítások nem módosíthatják a(z) {0} navigációs dokumentumot.
+2074	Nem készíthető elő: {0}. {1}
+2075	Az automatizálási terv fájlja nem olvasható.
+2076	Az automatizálási tervet más fájlba kell menteni, mint egy megnyitott könyv vagy forrás.
+2077	A fájl nem BookProof átalakítási szabályfájl.
+2078	Az átalakítási szabályfájl hosszabb {0} karakternél.
+2079	A szabályokat más fájlba kell menteni, mint egy megnyitott könyv vagy forrás.
+2080	A(z) {0}. változás olyan szöveget olvas, amelyet a(z) {1}. változás ír. Fogadja el a(z) {1}. változást is, vagy hagyja ki a(z) {0}. változást.
+2081	Minden dokumentumnak saját elérési útra van szüksége.
+2082	Minden átalakítási szabálynak saját azonosítóra van szüksége, amely legfeljebb {0} betűből, számjegyből, kötőjelből vagy aláhúzásjelből áll.
+2083	Nincs ilyen azonosítójú szabály: {0}
+2084	A(z) „{0}” szabály reguláris kifejezése érvénytelen a(z) {1}. karakter közelében.
+2085	A(z) „{0}” szabály csak a felsorolt erőforrásokra vonatkozik, de egyet sem sorol fel.
+2086	Az átalakítási szabályhoz legfeljebb {0} karakteres név szükséges.
+2087	A(z) „{0}” szabályban nincs keresendő szöveg.
+2088	A(z) „{0}” szabály csereszövege olyan karaktert tartalmaz, amely XHTML-szövegben nem szerepelhet.
+2089	A(z) „{0}” szabály olyan erőforrást sorol fel, amely nem tartozik az általa módosítható XHTML-tartalomdokumentumok közé: {1}.
+2090	A(z) „{0}” szabálynak vagy minden tartalomdokumentumra kell vonatkoznia, vagy egymástól különböző erőforrás-elérési utakat kell felsorolnia.
+2091	A(z) „{0}” szabály kettévágna egy Unicode-karaktert itt: {1}. Módosítsa úgy a mintát, hogy egész karaktereknek feleljen meg.
+2092	A(z) „{0}” szabály mintája és csereszövege egyenként legfeljebb {1} karakterből állhat.
+2093	A(z) „{0}” szabály túl sokáig futott, ezért leállt itt: {1}. Egyszerűsítse a reguláris kifejezését.
+2094	A(z) „{0}” szabálynak több mint {1} egyezése van. Szűkítse a mintáját vagy a hatókörét.
+2095	A(z) „{0}” szabály csereszövege olyan behelyettesítést használ, amely nem tölthető ki: „{1}”. A minta egy csoportjához a $1 vagy a ${{name}}, a teljes egyezéshez a $0, a dollárjelhez a $$ jelölést használja.
+2096	Az automatizálási terv fájljának verziója {0}, amelyet ez az alkalmazás nem tud olvasni.
+2097	A BookProof e verziója nem támogatja az ilyen típusú átalakítási szabályokat: „{0}”.
+2098	Az átalakítási szabályfájlok {0} verziója nem támogatott.
+2099	„{0}” nem jól formált XHTML, ezért a keresés kihagyta. {1}. sor, {2}. oszlop: {3}
+2100	A(z) „{0}” XPath-kifejezés leállt itt: „{1}”; egyetlen dokumentumban {2} ms-nál tovább futott. Szűkítse, mielőtt a kimenet használná.

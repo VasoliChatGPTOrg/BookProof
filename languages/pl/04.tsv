@@ -112,7 +112,7 @@
 1012	Wersja poprawiona nie ma węzłów struktury.
 1013	Przejdź do
 1014	Pliki (manifest)
-1015	{0} — problem: {1}
+1015	{0} – problem: {1}
 1016	Kolejność czytania (spine)
 1017	{0}. {1}
 1018	Pozycje spisu treści: {0}; dokumenty w kolejności czytania: {1}; pliki: {2}; problemy: {3}.
@@ -188,7 +188,7 @@
 1088	Podział sekcji
 1089	Znajdź odwołania do wybranego pliku
 1090	Uwagi wskazują, czego brakuje i gdzie; żadne opisy nie są wymyślane. Kontrast jest sprawdzany dla kolorów podanych w książce; tekst bez koloru jest uznawany za czarny, a strona za białą. Tekst na obrazach i w kolorach półprzezroczystych sprawdź wzrokowo.
-1091	Audyt dostępności: błędy: {0}, ostrzeżenia: {1}.
+1091	Audyt dostępności. Błędy: {0}, ostrzeżenia: {1}.
 1092	Powtórzony nagłówek tego samego poziomu
 1093	Pusty nagłówek
 1094	{0} · {1} · {2} · {3}
@@ -283,18 +283,18 @@
 1183	 · bez szkiców
 1184	 · oznaczono nieaktualne wyniki zatwierdzonej treści
 1185	Wyeksportowano raport z walidacji w formacie HTML
-1186	Wyeksportowano raport z walidacji JSON · {0} · ujęta wersja projektu {1}{2}{3}
+1186	Wyeksportowano raport z walidacji w formacie JSON · {0} · stan z wersji projektu {1}{2}{3}
 1187	Kod źródłowy lub wynik walidacji zmienił się podczas wybierania miejsca docelowego. Wyeksportuj raport ponownie.
 1188	Wyeksportowano raport z walidacji w formacie tekstowym
 1189	{0} {1}. Nie zapisano żadnych plików.
 1190	{0} {1}. Nie zapisano żadnych plików; wszystkie szkice nadal oczekują.
 1191	{0} Zapoznaj się z wybranym problemem walidacji dotyczącym całej książki. Nie zapisano żadnych plików.
 1192	Szkic zmienił się podczas otwierania jego błędu. Ponów zapis lub eksport z bieżącym kodem źródłowym.
-1193	Eksportuj raport z walidacji HTML
+1193	Eksportuj raport z walidacji w formacie HTML
 1194	Eksportuj raport z walidacji w formacie tekstowym
-1195	Eksportuje ujęty wynik walidacji w formacie JSON; zakres, wersja, miejsca, nieaktualność i pominięte szkice są jawnie podane. Nie stosuje szkiców ani nie zapisuje projektu.
-1196	Eksport raportu nie powiódł się: {0} Spróbuj ponownie w dogodnej chwili.
-1197	Eksportuj raport z walidacji JSON
+1195	Eksportuje zapamiętany wynik walidacji w formacie JSON; zakres, wersja, miejsca, nieaktualność i pominięte szkice są jawnie podane. Nie stosuje szkiców ani nie zapisuje projektu.
+1196	Eksport raportu nie powiódł się: {0} Ponów próbę, gdy będzie to możliwe.
+1197	Eksportuj raport z walidacji w formacie JSON
 1198	Wybierz plik docelowy JSON, HTML lub tekstowy dla raportu z walidacji.
 1199	Raport musi mieć ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
 1200	Ważność|Reguła|Miejsce|Komunikat|Szczegóły

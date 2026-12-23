@@ -17,7 +17,7 @@
 17	style attribútum
 18	nincs deklarálva
 19	Elfogadva · {0}. {1} · {2} · {3}: {4} → {5}
-20	Nem fogadható el · {0}. {1} · {2} · {3}: egy link itt: {5} erre mutat: „{4}”
+20	Nem fogadható el · {0}. {1} · {2} · {3}: a(z) {5} egyik linkje erre mutat: „{4}”
 21	Elutasítva · {0}. {1} · {2} · {3}: {4} → {5}
 22	Művelet
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
@@ -32,7 +32,7 @@
 32	Az áthelyezés kiinduló és beszúrási sorai
 33	nincs
 34	Az áthelyezendők megtekintéséhez futtassa az Előnézetet.
-35	Az áthelyezendő elemek megadása semmit sem választ ki a könyvben.
+35	Az áthelyezendő elemek szelektora semmit sem választ ki a könyvben.
 36	Pozíció
 37	A cél után
 38	A cél elé
@@ -56,7 +56,7 @@
 56	elutasítva
 57	Javasolt változások
 58	Forrás az elfogadott változásokkal
-59	Eredeti állapotú forrás
+59	Forrás a módosítás előtt
 60	{0}. változás („{1}” szabály, {2}): {3}.
 61	{0}. változás („{1}” szabály, {2}): {3}. Olyan szöveget olvas, amelyet más változások ({4}) írnak, ezért csak velük együtt fogadható el, és az eredeti szövegük helyén látható.
 62	Jelöljön ki egy változást a korábbi és az új forrás összehasonlításához.
@@ -123,7 +123,7 @@
 123	Normalizálja a szerzői szöveget a Revízió minden tartalomdokumentumában; a jelöléseket, attribútumokat, megjegyzéseket, kódot és címeket soha. Az előnézet a Revízió és érvényes piszkozatai másolatát olvassa; nézze át az egyes változásokat, és alkalmazza az elfogadottakat egyetlen, visszavonható lépésben. Az Eredeti soha nem módosul.
 124	Normalizálás
 125	Szerb latinról cirillre
-126	Kétség nélkül követi a dokumentált szabályokat.
+126	Egyértelműen követi a dokumentált szabályokat.
 127	Minden idézőjelet, hármaspontot és gondolatjelet ASCII-karakterekkel ír azokhoz a rendszerekhez, amelyek mást nem fogadnak el.
 128	Egyszerű írásjelek
 129	A szerb nyelvű szöveg egész szavait írja át. A más nyelvű szöveg, az idegen szavak, a római számok, a kód és a címek változatlanok maradnak; a kétértelmű lj, nj vagy dž, illetve a lehetséges római szám átírása figyelmeztetést kap.
@@ -156,7 +156,7 @@
 156	Törési szabály ({0})
 157	A nyomtatásból kihagyott első kép: {0}
 158	Itt kezdődik az olvasás
-159	fenti vonal, {0}
+159	vonal fölötte, {0}
 160	Fejezetkezdetek: {0}. Oldaltörések: {1}. Tartalomjegyzék-bejegyzések szintenként: {2}. Nem beolvasott dokumentumok: {3}.
 161	Nem beolvasott dokumentumok
 162	CSS-fázis hozzáadása
@@ -204,15 +204,15 @@
 204	A terv fázisai
 205	Be- vagy kikapcsolás
 206	Az elfogadott változások minden dokumentumot változatlanul hagynak, ezért semmi sem lett beírva.
-207	Az elfogadott CSS-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
-208	Az elfogadott heurisztikus javaslatok ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
-209	Az elfogadott HTML-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+207	Az elfogadott CSS-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás paranccsal visszavonhatók.
+208	Az elfogadott heurisztikus javaslatok ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás paranccsal visszavonhatók.
+209	Az elfogadott HTML-változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás paranccsal visszavonhatók.
 210	{0} elem áthelyezve {1} dokumentumban.
-211	Az elfogadott normalizálási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+211	Az elfogadott normalizálási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás paranccsal visszavonhatók.
 212	A projekt módosult a szerkezet átnézése közben, ezért a beállítások nem lettek tárolva.
-213	A szerkezeti beállítások tárolva a nyomtatási profilban; a Vizsgáló Visszavonás parancsával visszavonható. A könyv nem módosult.
+213	A szerkezeti beállítások tárolva a nyomtatási profilban; a Vizsgáló Visszavonás parancsával visszavonhatók. A könyv nem módosult.
 214	A nyomtatási profil már tartalmazza ezeket a szerkezeti beállításokat, ezért semmi sem lett tárolva.
-215	Az elfogadott átalakítási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás visszaállítja őket.
+215	Az elfogadott átalakítási változások ({0}) egy lépésben alkalmazva a Revízió dokumentumaira ({1}); a Visszavonás paranccsal visszavonhatók.
 216	Automatizálási terv
 217	{0} fázis exportálva ide: {1}.
 218	{0} fázis importálva innen: {1}.

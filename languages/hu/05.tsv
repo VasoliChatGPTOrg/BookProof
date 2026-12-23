@@ -88,7 +88,7 @@
 1288	Stílus létrehozása a kijelölésből
 1289	Kvirtmínusz
 1290	Félkvirtmínusz
-1291	Számjegy széles vonás
+1291	Számjegyszélességű vonás
 1292	Vízszintes vonal
 1293	Kötőjel
 1294	Kötőjel-mínusz
@@ -125,7 +125,7 @@
 1325	 · {0} elem
 1326	Adjon meg egy XHTML-ben tárolható Unicode-kódpontot.
 1327	[láthatatlan]
-1328	Valószínű OCR-sortörések összevonása
+1328	Valószínű OCR-sortörések megszüntetése
 1329	Meglévő tag megtartása
 1330	Bal behúzás
 1331	A kijelölt bekezdések sorköze módosítva · a Visszavonás visszaállítja
@@ -179,7 +179,7 @@
 1379	Megadja: {0} itt: {1}, {2}. sor: {3}
 1380	{0} … {1}   {2}
 1381	Idézőjelek beszúrva.
-1382	Idézőjel-szokás
+1382	Idézőjel-használat
 1383	Angol dupla
 1384	Angol szimpla
 1385	Csúcsos
@@ -189,7 +189,7 @@
 1389	Szimpla csúcsos
 1390	Egyenes dupla
 1391	Egyenes szimpla
-1392	A nyelv szokásának követése
+1392	A nyelv szerinti használat követése
 1393	Feltételes elválasztójelek eltávolítása
 1394	Feltételes elválasztójelek eltávolítása
 1395	Eltávolítás
@@ -296,5 +296,5 @@
 1496	{0} stílus egyesítve ebbe: {1}; {2} hivatkozás áthelyezve, a Visszavonás visszaállítja őket.
 1497	Az ízlésítélet\nAz elnevezett stílus egységessé teszi a könyvet.
 1498	{0} → {1} · {2}
-1499	A módosítások csak az Előnézet és az Alkalmazás után hajtódnak végre. Válasszon nyelvet az idézőjelek, a szavak összekötése és az OCR-szabályok számára; a más nyelvűként megjelölt szövegek érintetlenek maradnak. A jelöletlen szöveg a választott nyelvet használja. Az angol, a szerb, a német és a francia nyelvnek alapértelmezett idézőjel-szokása van. A kód, a hivatkozások és a jelölések védettek.
+1499	A módosítások csak az Előnézet és az Alkalmazás után hajtódnak végre. Válasszon nyelvet az idézőjelek, a szavak összekötése és az OCR-szabályok számára; a más nyelvűként megjelölt szövegek érintetlenek maradnak. A jelöletlen szöveg a választott nyelvet használja. Az angol, a szerb, a német és a francia nyelvhez alapértelmezett idézőjel-használat tartozik. A kód, a hivatkozások és a jelölések védettek.
 1500	Nyelvkód

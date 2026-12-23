@@ -1,7 +1,7 @@
 601	Tylko do odczytu · Nieprawidłowy kod źródłowy
-602	{0} — w tej książce
-603	{0} — ogólna rodzina CSS
-604	{0} — niezainstalowana
+602	{0} – w tej książce
+603	{0} – ogólna rodzina CSS
+604	{0} – niezainstalowana
 605	Tylko aktywne źródło książki. Piksele widoku określają geometrię czytania, a nie etykiety stron drukowanych ani eksportowany kod CSS.
 606	Zastosuj widok
 607	Czcionka książki
@@ -25,7 +25,7 @@
 625	Kolumny wcięcia · Tab / Shift+Tab zmienia szkic
 626	Wyjustuj
 627	Stałopozycyjna
-628	Neutralna korekta
+628	Neutralna do korekty
 629	Opcjonalna mapa wierszy tego zasobu. Kliknij ją lub użyj klawiszy strzałek, aby przechodzić między wierszami kodu bez zmiany tekstu.
 630	Wysokość papieru
 631	Szerokość papieru
@@ -188,7 +188,7 @@
 788	Wybierz otwarty dokument książki do zamknięcia.
 789	Wybierz otwarty dokument książki, aby zmienić jego kolejność.
 790	Zawijanie wierszy
-791	Widok podzielony: kod i wizualny
+791	Widok podzielony: kod i widok wizualny
 792	Linijka jest dostępna w widoku wizualnym i podzielonym.
 793	Pokaż lub ukryj linijkę dokumentu
 794	Użyj widoku wizualnego lub podzielonego w źródle książki.

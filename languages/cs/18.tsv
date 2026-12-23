@@ -196,7 +196,7 @@
 5296	Slovo {0} má pro {1} náhrady, které si odporují.
 5297	Kresbu přidáte kreslením na odstavec.
 5298	Zadejte platný jazyk, jedno zdrojové slovo a použitelnou náhradu.
-5299	Vázaná slova musí být neprázdné tokeny bez prázdných znaků.
+5299	Slova vázaná pevnou mezerou musí být neprázdné tokeny bez prázdných znaků.
 5300	Zadejte neprázdný výraz, který obsahuje písmena.
 5301	Nastavení typografických oprav je neplatné.
 5302	Zadejte neprázdný doslovný vzor a platnou náhradu ve tvaru staré => nové.

@@ -71,7 +71,7 @@
 4271	Zmenšit odsazení položek seznamu
 4272	Vysvětlivka
 4273	Tematický předěl
-4274	Automaticky zvyšovat tištěnou stránku
+4274	Automaticky zvyšovat číslo stránky
 4275	Použít stránku PDF pro značku
 4276	Měřítko aktivního zdroje
 4277	Obsah knihy se zpracovává místně
@@ -84,7 +84,7 @@
 4284	Přetažením kartu přesunete; přetažením mimo pracovní prostor ji uvolníte.
 4285	Uvolnit do samostatného okna
 4286	Skrýt panel
-4287	Skrýt panel (znovu otevřít v nabídce Zobrazení)
+4287	Skrýt panel (znovu otevřít na kartě Zobrazení)
 4288	DOM
 4289	Neplatná nebo duplicitní položka stavového řádku {0}.
 4290	Místní zpracování
@@ -99,8 +99,8 @@
 4299	Resetovat měřítko
 4300	✓ Uloženo
 4301	Vyberte odstavec
-4302	Vyberte odstavec, jehož strukturu chcete prohlížet.
-4303	Vyberte odstavec, který chcete prohlížet nebo mu nastavit styl.
+4302	Vyberte odstavec, jehož strukturu si chcete prohlédnout.
+4303	Vyberte odstavec, který chcete prohlédnout nebo naformátovat stylem.
 4304	Sémantika
 4305	Náhled rozhraní · bez akcí s knihou · místní zpracování
 4306	Koncepty: {0}
@@ -146,8 +146,8 @@
 4346	Správa rozložení
 4347	Správa pracovních prostorů
 4348	Přejmenujte, zkopírujte nebo odstraňte vlastní pracovní prostory. Vestavěné pracovní prostory nelze změnit.
-4349	Posunout dříve
-4350	Posunout později
+4349	Posunout dopředu
+4350	Posunout dozadu
 4351	Nová skupina
 4352	Nová karta
 4353	Žádné nepoužité koncepty. Použité změny projektu může být ještě třeba uložit.
@@ -214,8 +214,8 @@
 4414	Projekt se nepodařilo uložit: {0}
 4415	Export slovníku se nezdařil.
 4416	Export protokolu se nezdařil: {0}
-4417	Zkontrolovaný EPUB exportován · projekt se ukládá zvlášť
-4418	Snímek zkontrolovaného EPUB exportován; novější změny zůstávají neuložené
+4417	Zkontrolovaný soubor EPUB exportován · projekt se ukládá zvlášť
+4418	Snímek zkontrolovaného souboru EPUB exportován; novější změny zůstávají neuložené
 4419	Knihovna stylů nebyla zapsána; cíl ani kniha se nezměnily.
 4420	Validace se nezdařila: {0}
 4421	Před exportem počkejte na dokončení probíhajícího zápisu souboru.
@@ -233,7 +233,7 @@
 4433	Vyberte knihu nebo PDF, u kterých chcete změnit měřítko.
 4434	Otevírání vstupu bylo zrušeno, protože se změnila aktuální relace nebo začal zápis souboru.
 4435	Projekt se během potvrzování náhrady PDF změnil. Otevřete PDF znovu.
-4436	Revize musí být EPUB. Aktuální relace se nezměnila.
+4436	Revize musí být soubor EPUB. Aktuální relace se nezměnila.
 4437	Před otevřením jiného projektu počkejte na dokončení zápisu souboru.
 4438	Zavřít projekt
 4439	Předvolby zobrazení dokumentu…
@@ -262,7 +262,7 @@
 4462	Nedávné soubory
 4463	Nedávné projekty
 4464	{0} panel {1}
-4465	 Uchovaná historie použitých změn: snímky {0}, {1} MiB; vyřazené starší snímky: {2}. Uchovává se vždy aspoň jeden snímek, i kdyby překročil limit velikosti.
+4465	 Uchovaná historie použitých změn, snímky: {0}, velikost: {1} MiB; vyřazené starší snímky: {2}. Uchovává se vždy aspoň jeden snímek, i kdyby překročil limit velikosti.
 4466	zopakovat poslední použitou transakci knihy.
 4467	Zopakovat úpravu konceptu dokumentu
 4468	zopakovat úpravu konceptu aktivního prostředku · Kód a Návrh sdílejí jednu historii.

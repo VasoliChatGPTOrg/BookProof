@@ -105,7 +105,7 @@
 1605	Zastosuj lub porzuć szkice {0}, zanim zamienisz tam styl.
 1606	Nie można odczytać biblioteki stylów: wymaga ona definicji o niepowtarzalnych identyfikatorach i z obsługiwanym CSS.
 1607	Biblioteka stylów musi mieć ścieżkę inną niż ścieżki oryginału, wersji poprawionej, pliku PDF i projektu.
-1608	Ten program BookProof odczytuje bibliotekę stylów w wersji 1, a nie w wersji {0}.
+1608	Ta wersja programu BookProof odczytuje bibliotekę stylów w wersji 1, a nie w wersji {0}.
 1609	Zaznaczenie nie ma wygenerowanych lokalnych zmian stylu do przejęcia. Najpierw zastosuj formatowanie lokalne.
 1610	Styl nazwany nie może określić {0} w {1}, ponieważ obowiązuje silniejsza reguła autora. Nie zatwierdzono żadnych zmian.
 1611	Wybierz tylko właściwości zaproponowane w podglądzie formatowania lokalnego.
@@ -131,7 +131,7 @@
 1631	Kolory
 1632	Dostosuj kolory
 1633	Użyj kolorów szaty
-1634	Mylone znaki
+1634	Podobne znaki
 1635	Cyrylica → łacinka
 1636	Usuń dzielenie wyrazów
 1637	Łacinka → cyrylica
@@ -202,7 +202,7 @@
 1702	wyświetlany tekst do korekty z prawidłowych źródeł i szkiców · otwiera aktywny edytor (zakres kodu może obejmować znaczniki)
 1703	Wyświetlany tekst
 1704	Wyniki wyszukiwania
-1705	{0} · {1}wyniki: {2} · {3}
+1705	{0} · wyniki: {1}{2} · {3}
 1706	EPUB wersji poprawionej
 1707	{0} · {1} · {2} · Unicode, bez normalizacji
 1708	 · {0}
@@ -216,7 +216,7 @@
 1716	Podgląd zamiany
 1717	Podgląd zamiany wszystkich
 1718	Poprzedni wynik
-1719	Surowy kod źródłowy przeszukuje tagi, atrybuty i dokładne znaki kodu. Wyświetlany tekst przeszukuje widoczny tekst do korekty, bez ukrytego tekstu, tagów, skryptów oraz etykiet stron i odwołań; przejście do kodu źródłowego może obejmować znaczniki leżące pośrodku.
+1719	Opcja „Surowy kod źródłowy” przeszukuje tagi, atrybuty i dokładne znaki kodu. Opcja „Wyświetlany tekst” przeszukuje widoczny tekst do korekty, bez ukrytego tekstu, tagów, skryptów oraz etykiet stron i odwołań; przejście do kodu źródłowego może obejmować znaczniki leżące pośrodku.
 1720	Wyrażenie regularne (.NET)
 1721	Zamień…
 1722	Zamiennik jest tekstem dosłownym. Podstawienia grup i kontekstu wyrażeń regularnych nie są obsługiwane. Zamiana w wyświetlanym tekście zachowuje strukturę elementów wbudowanych i koduje znaki specjalne we wstawianym tekście; surowy kod źródłowy musi pozostać prawidłowym XHTML.
@@ -240,7 +240,7 @@
 1740	Wszystkie przypisy
 1741	Pomocniczy · 
 1742	Książka: {0} {1}{2}
-1743	Z nagłówków — książka nie ma spisu treści
+1743	Z nagłówków – książka nie ma spisu treści
 1744	{0} (brak celu)
 1745	Brak pasujących nagłówków.
 1746	Rozwiń wszystko
@@ -284,7 +284,7 @@
 1784	Tekst
 1785	Fragment zatwierdzonej zmiany
 1786	Zmiany · najpierw otwórz oryginał i wersję poprawioną do porównania.
-1787	Zmiany · filtr {0} · wyniki: {1} · fragmenty zatwierdzonego porównania
+1787	Zmiany · filtr: {0} · wyniki: {1} · fragmenty zatwierdzonego porównania
 1788	Bieżący dokument · {0} · {1}
 1789	{0} · wpisz tekst. Wyszukiwanie: {1} · {2}
 1790	Surowy kod źródłowy

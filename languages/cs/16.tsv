@@ -1,7 +1,7 @@
 4501	Zobrazení
 4502	Značky stránek
 4503	Nejsou žádné změněné koncepty.
-4504	Export blokují chyby validace. Otevřete Validaci a zkontrolujte použitou revizi.
+4504	Export blokují chyby validace. Otevřete Validaci a zkontrolujte použitý obsah revize.
 4505	Validace se nezdařila. Opravte profil nebo vstup a spusťte ji znovu: {0}
 4506	Zobrazení
 4507	Počkejte na dokončení probíhajícího zápisu souboru.
@@ -29,25 +29,25 @@
 4529	Panel Inspektor
 4530	Načíst uložené rozložení prostoru Porovnání
 4531	Načíst uložené rozložení prostoru Úpravy
-4532	Načíst uložené rozložení trojcestného prostoru s PDF
+4532	Načíst uložené rozložení třícestného prostoru s PDF
 4533	V aktivním konceptu není žádná úprava, kterou lze zopakovat; před zopakováním použité transakce použijte nebo zahoďte koncepty.
 4534	V aktivním konceptu není žádná úprava, kterou lze vrátit; před vrácením použité transakce použijte nebo zahoďte koncepty.
 4535	Než použijete nebo uložíte rozložení pracovního prostoru, otevřete zdroj knihy.
-4536	Chcete-li použít rozložení Úpravy, otevřete EPUB.
-4537	Pro trojcestné rozložení s PDF otevřete originál, revizi a PDF.
+4536	Chcete-li použít rozložení Úpravy, otevřete soubor EPUB.
+4537	Pro třícestné rozložení s PDF otevřete originál, revizi a PDF.
 4538	Panel zarovnání PDF
-4539	Zopakovat aktivní koncept nebo použitou transakci
+4539	Zopakovat úpravu aktivního konceptu nebo použitou transakci
 4540	Načíst znovu osnovu knihy
 4541	Resetovat aktuální rozložení pracovního prostoru na výchozí
 4542	Změnit šířku sloupců zdrojů klávesnicí
 4543	Odebrat aktuální zdroj EPUB
-4544	Odebrat originální zdroj OCR
+4544	Odebrat zdroj OCR originálu
 4545	Uložit aktuální rozložení pracovního prostoru do tohoto projektu
 4546	Nejprve zobrazte aspoň dva sloupce zdrojů.
 4547	Aktivní prostředek nemá žádný koncept, který by šlo zahodit.
-4548	Trojcestné porovnání s PDF
-4549	Dvojcestné porovnání
-4550	Vrátit aktivní koncept nebo použitou transakci
+4548	Třícestné porovnání s PDF
+4549	Dvoucestné porovnání
+4550	Vrátit úpravu aktivního konceptu nebo použitou transakci
 4551	Panel validace
 4552	Obnoveno výchozí rozložení {0} · uložená rozložení zachována
 4553	 (výchozí)
@@ -84,7 +84,7 @@
 4584	Jazyk rozhraní: English
 4585	Jazyk rozhraní: Srpski (latinica)
 4586	Jazyk rozhraní: Српски (ћирилица)
-4587	{0}: úprava konceptu {1} · společná historie Kódu a Návrhu · použitá kniha se nezměnila
+4587	{0}: úprava konceptu {1} · společná historie Kódu a Návrhu · použitý obsah knihy se nezměnil
 4588	Zopakováno
 4589	Vráceno
 4590	Sbalit pás karet
@@ -137,7 +137,7 @@
 4637	Formátování by změnilo obsah XML; zdroj zůstal zachován.
 4638	Zdědit jazyk
 4639	Úprava jazyka vyžaduje jediný kořen dokumentu XHTML.
-4640	{0} na pozici zdroje {1}
+4640	{0} na pozici {1} ve zdroji
 4641	Vyberte text v jednom podporovaném odstavci. Stávající značky stránek, odkazy na poznámky a celé prvky s ID ponechte mimo nahrazovaný rozsah.
 4642	Odebrat prázdný atribut class (selektory atributů se mohou změnit)
 4643	Odebrat opakované tokeny tříd (selektory přesné hodnoty se mohou změnit)
@@ -213,7 +213,7 @@
 4713	Hodnota
 4714	žádný deklarovaný
 4715	Náhled čištění HTML
-4716	Navržené úpravy: {0} · textové uzly se nemění · žádné prvky se neodebírají ani nepřesouvají. Atributy class a tagy zdůraznění mohou změnit shody CSS, sémantiku přístupnosti a vzhled. Zkontrolujte přesný zdroj níže. Použitý EPUB se nezmění, dokud nepoužijete koncepty.
+4716	Navržené úpravy: {0} · textové uzly se nemění · žádné prvky se neodebírají ani nepřesouvají. Atributy class a tagy zdůraznění mohou změnit shody CSS, sémantiku přístupnosti a vzhled. Zkontrolujte přesný zdroj níže. Použitý obsah EPUB se nezmění, dokud nepoužijete koncepty.
 4717	Navržený zdroj XHTML
 4718	Odebrat
 4719	Odebrat prázdné atributy class
