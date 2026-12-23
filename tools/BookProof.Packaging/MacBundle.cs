@@ -39,23 +39,59 @@ internal sealed class MacBundle( string root, string staging )
         var script = File.ReadAllText( Path.Combine( root, "scripts/packaging/macos-launcher.sh" ) )
             .Replace( "@MacIntegrityManifest@", Manifest, StringComparison.Ordinal )
             .Replace( "@MacIntegrityDigest@", DesktopPackage.Digest( manifest ), StringComparison.Ordinal );
-        List<string> instructions = [];
-        foreach ( var ( language, suffix ) in new[] { ( "en", "" ), ( "sr", ".sr-Latn" ) } )
-        {
-            var messages = Messages( root, suffix );
-            instructions.Add( messages[ "MacLaunchReadme" ] );
-            foreach ( var ( key, message ) in messages )
-            {
-                var quoted = "'" + message.Replace( "'", "'\"'\"'", StringComparison.Ordinal ) + "'";
-                script = script.Replace( $"@{key}_{language}@", quoted, StringComparison.Ordinal );
-            }
-        }
+        var languages = Languages( root ).Select( suffix => ( Suffix: suffix, Messages: Messages( root, suffix ) ) ).ToArray();
+        script = script.Replace( "@MacLaunchLanguages@", string.Join( '\n', languages.Select( language => Branch( language.Suffix, language.Messages ) ) ), StringComparison.Ordinal );
         if ( script.Contains( "@Mac", StringComparison.Ordinal ) )
         {
             throw new InvalidDataException( "A macOS launch message is missing." );
         }
         File.WriteAllText( Path.Combine( staging, "BookProof.sh" ), script );
-        return string.Join( "\n\n", instructions );
+        return string.Join( "\n\n", languages.Reverse().Select( language => language.Messages[ "MacLaunchReadme" ] ) );
+    }
+
+    /// <summary>The variables of the launcher and the message each one holds.</summary>
+    private static readonly ( string Variable, string Key )[] Variables =
+    [
+        ( "prompt", "MacLaunchPermissionPrompt" ), ( "terminal", "MacLaunchNeedsTerminal" ), ( "canceled", "MacLaunchCanceled" ),
+        ( "failed", "MacLaunchPreparationFailed" ), ( "damaged", "MacLaunchIntegrityFailed" )
+    ];
+
+    /// <summary>
+    /// The locale names of a catalog that names more than a language. A POSIX locale states no script, so sr means the Latin
+    /// messages as before #521 unless it asks for Cyrillic, and a Chinese region stands for its script.
+    /// </summary>
+    private static readonly Dictionary<string, string> LocalePatterns = new( StringComparer.Ordinal )
+    {
+        [ "sr-Cyrl" ] = "sr_Cyrl*|sr*@cyrillic",
+        [ "sr-Latn" ] = "sr*",
+        [ "zh-Hans" ] = "zh|zh.*|zh_CN*|zh_SG*|zh_Hans*",
+        [ "yue-Hant" ] = "yue*",
+        [ "pnb-Arab" ] = "pnb*",
+        [ "la-CLASSIC" ] = "la|la.*|la_*",
+        [ "nb" ] = "nb|nb.*|nb_*|no|no.*|no_*"
+    };
+
+    /// <summary>The catalogs with launch messages, English last, because its branch takes every other locale.</summary>
+    private static string[] Languages( string root )
+    {
+        const string Neutral = "UiText", Extension = ".resx";
+        return
+        [
+            .. Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App/Localization" ), Neutral + ".*" + Extension )
+                .Select( file => Path.GetFileName( file )[ Neutral.Length .. ^ Extension.Length ] )
+                .Where( suffix => suffix.Length > 0 )
+                .Order( StringComparer.Ordinal ),
+            ""
+        ];
+    }
+
+    /// <summary>One branch of the launcher's choice of language, or nothing for a language that no macOS locale names.</summary>
+    private static string Branch( string suffix, Dictionary<string, string> messages )
+    {
+        var culture = suffix.TrimStart( '.' );
+        var pattern = culture.Length == 0 ? "*" : LocalePatterns.GetValueOrDefault( culture, $"{culture}|{culture}.*|{culture}_*" );
+        var assignments = Variables.Select( message => $"            {message.Variable}='{messages[ message.Key ].Replace( "'", "'\"'\"'", StringComparison.Ordinal )}'\n" );
+        return $"        {pattern})\n{string.Concat( assignments )}            ;;";
     }
 
     internal static Dictionary<string, string> Messages( string root, string suffix ) =>

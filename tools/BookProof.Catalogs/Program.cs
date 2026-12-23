@@ -1,28 +1,94 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using Vipl.BookProof.Catalogs;
+using Vipl.BookProof.Preferences;
 
-// Rewrites every generated Serbian Cyrillic catalog under src/ from its Serbian Latin catalog, issue #521:
-//     dotnet run --project tools/BookProof.Catalogs -c Release             rewrite the catalogs that differ
-//     dotnet run --project tools/BookProof.Catalogs -c Release -- --check  exit 1 when one differs, writing nothing
-var check = args.Contains( "--check" );
-
+// The interface catalogs under src/, issue #521 (docs/design/localization.md):
+//     dotnet run --project tools/BookProof.Catalogs -c Release                          rewrite the generated Serbian Cyrillic catalogs that differ
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- --check               exit 1 when one differs, writing nothing
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- status                what every registered language has and lacks
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- missing <tag>         the keys a language lacks; exit 1 when there are any
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- problems <tag>        what is wrong with its text; exit 1 when anything is
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list
+//     dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into the catalogs
 var root = Directory.GetCurrentDirectory();
 
 while ( !File.Exists( Path.Combine( root, "BookProof.slnx" ) ) )
 {
-    root = Path.GetDirectoryName( root ) ?? throw new DirectoryNotFoundException( "Run the catalog generator inside the BookProof repository." );
+    root = Path.GetDirectoryName( root ) ?? throw new DirectoryNotFoundException( "Run the catalog program inside the BookProof repository." );
 }
 
-var stale = 0;
+var source = Path.Combine( root, "src" );
 
-foreach ( var catalog in SerbianCyrillicCatalog.Generate( Path.Combine( root, "src" ) )
-    .Where( generated => !File.Exists( generated.CyrillicPath ) || File.ReadAllText( generated.CyrillicPath ) != generated.Text ) )
+try
 {
-    stale ++;
-    Console.WriteLine( ( check ? "Out of date: " : "Wrote " ) + Path.GetRelativePath( root, catalog.CyrillicPath ) );
-    if ( !check )
+    return args switch
     {
-        File.WriteAllText( catalog.CyrillicPath, catalog.Text );
-    }
+        [] or [ "--check" ] => Generate( args.Length > 0 ),
+        [ "status" ] => Status(),
+        [ "missing", var tag ] => Report( InterfaceCatalog.All( source ).SelectMany( catalog => CatalogRules.Missing( catalog, Locale( tag ) ).Select( entry => $"{catalog.Name}.{entry.Key}" ) ) ),
+        [ "problems", var tag ] => Report( InterfaceCatalog.All( source ).SelectMany( catalog => CatalogRules.Problems( catalog, Locale( tag ) ) ) ),
+        [ "export", var tag, var file ] => Export( Locale( tag ), file ),
+        [ "import", var tag, var file ] => Import( Locale( tag ), file ),
+        _ => throw new InvalidDataException( "Unknown command: " + string.Join( ' ', args ) )
+    };
+}
+catch ( InvalidDataException refusal )
+{
+    Console.Error.WriteLine( refusal.Message );
+    return 2;
 }
 
-return check && stale > 0 ? 1 : 0;
+int Generate( bool check )
+{
+    var stale = SerbianCyrillicCatalog.Generate( source )
+        .Where( generated => !File.Exists( generated.CyrillicPath ) || File.ReadAllText( generated.CyrillicPath ) != generated.Text )
+        .ToArray();
+    foreach ( var catalog in stale )
+    {
+        Console.WriteLine( ( check ? "Out of date: " : "Wrote " ) + Path.GetRelativePath( root, catalog.CyrillicPath ) );
+        if ( !check )
+        {
+            File.WriteAllText( catalog.CyrillicPath, catalog.Text );
+        }
+    }
+    return check && stale.Length > 0 ? 1 : 0;
+}
+
+int Status()
+{
+    var catalogs = InterfaceCatalog.All( source );
+    var total = catalogs.Sum( catalog => catalog.English().Length );
+    foreach ( var locale in InterfaceLocales.All )
+    {
+        var missing = catalogs.Sum( catalog => CatalogRules.Missing( catalog, locale ).Length );
+        var state = missing == 0 ? "complete" : missing == total ? "none" : $"{missing} of {total} entries missing";
+        Console.WriteLine( string.Create( CultureInfo.InvariantCulture, $"{locale.Tag,-14}{locale.EnglishName,-32}{state}" ) );
+    }
+    return 0;
+}
+
+int Export( InterfaceLocale locale, string file )
+{
+    File.WriteAllText( file, CatalogExchange.Export( InterfaceCatalog.All( source ), locale ) );
+    return 0;
+}
+
+int Import( InterfaceLocale locale, string file )
+{
+    Console.WriteLine( $"{CatalogExchange.Import( InterfaceCatalog.All( source ), locale, File.ReadAllText( file ) )} entries written" );
+    return 0;
+}
+
+static int Report( IEnumerable<string> findings )
+{
+    ImmutableArray<string> lines = [ .. findings ];
+    foreach ( var line in lines )
+    {
+        Console.WriteLine( line );
+    }
+    return lines.Length > 0 ? 1 : 0;
+}
+
+static InterfaceLocale Locale( string tag ) =>
+    InterfaceLocales.All.FirstOrDefault( locale => locale.Tag == tag ) ?? throw new InvalidDataException( "No registered interface language has the tag " + tag );

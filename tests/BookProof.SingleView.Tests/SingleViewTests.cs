@@ -39,6 +39,14 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "browser-desktop", 1440, 900, false ) ]
     public void WorkspaceSize( string name, int width, int height, bool touch ) => _suite.WorkspaceSize( name, width, height, touch );
 
+    // #521 requires the mirrored layout "across supported targets": the phone and tablet layouts of a right-to-left interface
+    // fill the view, keep the book from left to right, and offer the language selector inside the view.
+    [ AvaloniaTheory ]
+    [ InlineData( "phone-portrait", 390, 844 ) ]
+    [ InlineData( "phone-landscape", 844, 390 ) ]
+    [ InlineData( "tablet-landscape", 1280, 800 ) ]
+    public void RightToLeftWorkspace( string name, int width, int height ) => _suite.RightToLeftWorkspace( name, width, height );
+
     // #399. Cover this behavior in the shared single-view host.
     [ AvaloniaFact( DisplayName = "A dialog opens inside the view above a scrim, stays within its bounds and returns its result" ) ]
     public void InViewDialog() => _suite.InViewDialog();

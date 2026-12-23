@@ -6,20 +6,7 @@ executable="$app/Contents/MacOS/BookProof"
 
 if [ "$(uname -s)" = Darwin ]; then
     case "${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}" in
-        sr*)
-            prompt=@MacLaunchPermissionPrompt_sr@
-            terminal=@MacLaunchNeedsTerminal_sr@
-            canceled=@MacLaunchCanceled_sr@
-            failed=@MacLaunchPreparationFailed_sr@
-            damaged=@MacLaunchIntegrityFailed_sr@
-            ;;
-        *)
-            prompt=@MacLaunchPermissionPrompt_en@
-            terminal=@MacLaunchNeedsTerminal_en@
-            canceled=@MacLaunchCanceled_en@
-            failed=@MacLaunchPreparationFailed_en@
-            damaged=@MacLaunchIntegrityFailed_en@
-            ;;
+@MacLaunchLanguages@
     esac
     verify_checksums() {
         LC_ALL=C shasum -a 256 --check --quiet --strict "$@"

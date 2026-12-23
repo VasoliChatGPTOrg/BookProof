@@ -15,7 +15,7 @@ namespace Vipl.BookProof.View.TestFixtures;
 /// <summary>
 /// Issue #521 requires right-to-left, long-text and alias checks before any such translation exists, and an incomplete
 /// language is refused. This gives a test process complete satellite assemblies of registered languages: every English entry
-/// a third longer, in Hebrew letters for Hebrew and with doubled vowels for Vulgar Latin, with its arguments and technical
+/// a third longer, in Hebrew letters for Hebrew and with accented vowels for Vulgar Latin, with its arguments and technical
 /// words kept. .NET asks for them as for real satellites, so the product needs no hook and never ships them.
 /// </summary>
 public static partial class PseudoLanguage
@@ -28,6 +28,8 @@ public static partial class PseudoLanguage
     private const string AliasCatalog = "la-VULGAR";
 
     private const string Letters = "אבגדהוזחטיכלמנסעפצקרשת";
+    private const string Vowels = "aeiouAEIOU";
+    private const string Accented = "áéíóúÁÉÍÓÚ";
     private const double Growth = 0.35;
     private const string Extension = ".resources";
     private static bool _installed;
@@ -72,7 +74,7 @@ public static partial class PseudoLanguage
 
     private static string Converted( string text, string culture ) => culture == RightToLeft
         ? string.Concat( text.Select( letter => char.IsAsciiLetter( letter ) ? Letters[ ( char.ToLowerInvariant( letter ) - 'a' ) % Letters.Length ] : letter ) )
-        : Regex.Replace( text, "[aeiou]", "$0$0" );
+        : string.Concat( text.Select( letter => Vowels.IndexOf( letter ) is var vowel and >= 0 ? Accented[ vowel ] : letter ) );
 
     /// <summary>An assembly without code that holds the translated resources of <paramref name="neutral"/>, as the compiler writes a satellite.</summary>
     private static MemoryStream Satellite( Assembly neutral, AssemblyName name )

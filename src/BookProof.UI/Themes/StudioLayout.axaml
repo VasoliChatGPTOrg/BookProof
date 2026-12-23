@@ -283,6 +283,7 @@
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Inspector.SectionFontSize}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="LetterSpacing" Value="0.4" />
+    <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="Window.studio :is(Control).studio-inspector-detail">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Inspector.DetailInset}" />

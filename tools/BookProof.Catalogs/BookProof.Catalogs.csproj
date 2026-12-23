@@ -6,6 +6,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../../src/BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../../src/BookProof.Typography/BookProof.Typography.csproj" />
   </ItemGroup>
 </Project>

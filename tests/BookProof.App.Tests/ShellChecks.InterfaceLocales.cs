@@ -1,29 +1,11 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Media;
-using Vipl.BookProof.Preferences;
-using Vipl.BookProof.Shell.Dialogs;
-using Vipl.BookProof.Shell.Preferences;
 
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
-    /// <summary>Runs a check that may leave the application in another language or direction, then returns it to English from left to right.</summary>
-    private void WithInterfaceRestored( Action check )
-    {
-        var ( formatting, defaultFormatting ) = ( CultureInfo.CurrentCulture, CultureInfo.DefaultThreadCurrentCulture );
-        try
-        {
-            WithInterfaceLanguageRestored( check );
-        }
-        finally
-        {
-            ( CultureInfo.CurrentCulture, CultureInfo.DefaultThreadCurrentCulture ) = ( formatting, defaultFormatting );
-            InterfacePresentation.Apply( Application.Current!, InterfaceLocales.English );
-        }
-    }
-
     /// <summary>Opens the language selector of a workspace as its command does.</summary>
     private static ( Window Dialog, ListBox Languages, TextBox Search, Task Command ) OpenLanguageSelector( StudioWindow studio )
     {
@@ -75,7 +57,7 @@ public sealed partial class ShellChecks
     // #521: "Mirror layout where semantically appropriate; do not blindly mirror document content ... or editing panes", and
     // #212: the change is immediate and keeps the session, the draft and the selection.
     [ AvaloniaFact( DisplayName = "A right-to-left interface mirrors the workspace at once and leaves the book, its source and the draft as they were" ) ]
-    public void RightToLeftInterfaceMirrorsWorkspace() => WithInterfaceRestored( () =>
+    public void RightToLeftInterfaceMirrorsWorkspace() => WithInterfaceLanguageRestored( () =>
     {
         var ( studio, buffer ) = StudioWithRevisionDraft();
         var ( session, state, draft ) = ( studio.Session, studio.State, buffer.Draft );
@@ -115,7 +97,7 @@ public sealed partial class ShellChecks
     // Vulgar Latin", "including after restart", "never Classical, Ecclesiastical, Neo-Latin or English, and does not change
     // the book's language".
     [ AvaloniaFact( DisplayName = "Choosing Italian shows and saves Vulgar Latin, also after a restart, and leaves the book's language and bytes" ) ]
-    public void ItalianIsVulgarLatin() => WithInterfaceRestored( () =>
+    public void ItalianIsVulgarLatin() => WithInterfaceLanguageRestored( () =>
     {
         var ( studio, _ ) = StudioWithRevisionDraft();
         var ( path, bytes ) = ( studio.UiLanguage.SettingsPath, Snapshot( studio.Session.Project.After! ) );

@@ -498,9 +498,6 @@
   <data name="DocumentViewPreferences" xml:space="preserve">
     <value>Podešavanja prikaza dokumenta…</value>
   </data>
-  <data name="EnglishLanguageName" xml:space="preserve">
-    <value>English</value>
-  </data>
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Jezik interfejsa</value>
   </data>

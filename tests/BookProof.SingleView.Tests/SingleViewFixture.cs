@@ -1,6 +1,7 @@
 using Vipl.BookProof.App.Tests;
 using BookProofApp = Vipl.BookProof.App.App;
 using Vipl.BookProof.SingleView.Tests;
+using Vipl.BookProof.View.TestFixtures;
 
 [ assembly: SupportedOSPlatform( "linux" ) ]
 [ assembly: SupportedOSPlatform( "windows" ) ]

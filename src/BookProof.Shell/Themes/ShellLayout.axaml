@@ -210,6 +210,8 @@
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Status.ValidationPadding}" />
   </Style>
   <Style Selector="Window.studio Grid.studio-status-messages">
+    <!-- Longer translations end at the document status instead of running over it (#521). -->
+    <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.SegmentGap}" />
   </Style>
   <Style Selector="Window.studio Border.studio-status-separator">
@@ -239,6 +241,7 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Title.Margin}" />
   </Style>
   <Style Selector="Window.studio Grid.studio-status-document">
+    <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-position">

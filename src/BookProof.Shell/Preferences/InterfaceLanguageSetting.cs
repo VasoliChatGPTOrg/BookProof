@@ -83,8 +83,19 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
     /// <summary>Applies the saved language to the cultures of this process and to the direction and font of the running application.</summary>
     public void Apply()
     {
-        CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture = SavedCulture;
-        CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = Formatting( Saved, SystemFormatting );
+        // A culture set on the current thread belongs to the running command: it ends with that command's asynchronous flow, and
+        // the next click would read the previous language again. The process-wide default reaches every later event, and the
+        // flow's own culture changes only where something has set one.
+        var ( language, formatting ) = ( SavedCulture, Formatting( Saved, SystemFormatting ) );
+        ( CultureInfo.DefaultThreadCurrentUICulture, CultureInfo.DefaultThreadCurrentCulture ) = ( language, formatting );
+        if ( !CultureInfo.CurrentUICulture.Equals( language ) )
+        {
+            CultureInfo.CurrentUICulture = language;
+        }
+        if ( !CultureInfo.CurrentCulture.Equals( formatting ) )
+        {
+            CultureInfo.CurrentCulture = formatting;
+        }
         if ( Application.Current is { } application )
         {
             InterfacePresentation.Apply( application, ShownLocale );
