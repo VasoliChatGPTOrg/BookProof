@@ -62,7 +62,7 @@
 2462	Daftar isi
 2463	Sampul
 2464	CSS
-2465	Hapus penggalan
+2465	Satukan penggalan
 2466	Bab
 2467	Judul
 2468	Indentasi
@@ -141,7 +141,7 @@
 2541	Simpan laporan…
 2542	Lembar yang ditulis: {0} ({1} dari {2}).
 2543	Profil {0}: {1} halaman pada {2} lembar ({3} sisi lembar).
-2544	Pemeriksaan pracetak cetakan
+2544	Pemeriksaan pracetak
 2545	Peringatan: {0}
 2546	Ukuran sebenarnya mengandaikan layar melaporkan kerapatannya dengan benar.
 2547	belakang
@@ -206,9 +206,9 @@
 2606	Tidak digunakan dalam cetakan selama {0} aktif
 2607	Salinan
 2608	Pertahankan rasio aspek sampul
-2609	Memaskan gambar pengganti ke area teks dengan proporsinya; jika nonaktif, gambar mengisi seluruh area. Halaman sampul buku sendiri dicetak sesuai gaya buku.
+2609	Menyesuaikan gambar pengganti dengan area teks tanpa mengubah proporsinya; jika nonaktif, gambar mengisi seluruh area. Halaman sampul buku sendiri dicetak sesuai gaya buku.
 2610	Gambar sampul pengganti
-2611	File PNG, JPEG, GIF, atau WebP di komputer ini, yang hanya digunakan dalam cetakan: profil menyimpan jalurnya, dan gambar tidak disalin ke proyek maupun ke EPUB. Sampul buku di ruang kerja Penerbitan mengubah sampul buku itu sendiri.
+2611	File PNG, JPEG, GIF, atau WebP di komputer ini, yang hanya digunakan dalam cetakan: profil menyimpan jalurnya, dan gambar tidak disalin ke proyek maupun ke EPUB. Perintah “Sampul buku” di ruang kerja Penerbitan mengubah sampul buku itu sendiri.
 2612	Sampul
 2613	Geseran per lembar
 2614	Tanda potong & lipat
@@ -233,11 +233,11 @@
 2633	Hanya berlaku untuk keluaran cetak; lembar gaya buku tidak diubah.
 2634	Hapus margin palsu yang berulang
 2635	Keluarga generik default
-2636	Saring warna
-2637	Saring float
-2638	Saring deklarasi font
-2639	Saring margin
-2640	Saring padding
+2636	Filter warna
+2637	Filter float
+2638	Filter deklarasi font
+2639	Filter margin
+2640	Filter padding
 2641	Font isi
 2642	Ligatur pembentukan font
 2643	Prasetel footer

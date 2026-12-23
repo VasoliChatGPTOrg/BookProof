@@ -5,8 +5,8 @@
 5	Dùng trong giai đoạn
 6	Đã chấp nhận · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 7	Đã từ chối · {0}. {1} · {2} · {3} · {4}: {5} → {6}
-8	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. {4} có hiệu lực trước: {5}; sau: {6}.
-9	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. {4} có hiệu lực trước: {5}; sau: {6}. Một khai báo được đánh dấu important trong biểu định kiểu ghi đè khai báo mới.
+8	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. Giá trị hiệu lực của {4} trước: {5}; sau: {6}.
+9	Thay đổi {0} của quy tắc “{1}” trong {2}: {3}. Giá trị hiệu lực của {4} trước: {5}; sau: {6}. Một khai báo được đánh dấu important trong biểu định kiểu ghi đè khai báo mới.
 10	{0} ({1})
 11	Thao tác kiểu
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
@@ -75,7 +75,7 @@
 75	Từ chối tất cả
 76	Thêm quy tắc
 77	Quy tắc {0}
-78	Tài liệu quy tắc đọc
+78	Tài liệu mà quy tắc đọc
 79	Bật quy tắc
 80	Cách khớp
 81	Quy tắc

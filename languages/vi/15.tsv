@@ -11,7 +11,7 @@
 4211	Chọn hình ảnh PNG, JPEG, GIF hoặc WebP.
 4212	Đặt con trỏ trong một đoạn văn hoặc đề mục của phần thân. Bảng mới được chèn vào sau khối đó.
 4213	Chọn một liên kết hiện có để chỉnh sửa, hoặc chọn nội dung nội tuyến chưa có liên kết. Liên kết lồng nhau và chồng lấn không được hỗ trợ.
-4214	Đặt một con trỏ duy nhất trong văn bản thân hoặc chọn một mốc trang hiện có.
+4214	Đặt một con trỏ duy nhất trong văn bản chính hoặc chọn một mốc trang hiện có.
 4215	Bản hiệu đính hoặc bản nháp của nó đã thay đổi trong khi chuẩn bị mốc trang. Hãy thử lại với nguồn hiện tại.
 4216	ID dấu mốc phải là duy nhất trong tài liệu XHTML của nó.
 4217	Nhập tên XML hợp lệ, không có dấu cách, cho ID dấu mốc.
@@ -214,7 +214,7 @@
 4414	Lưu dự án thất bại: {0}
 4415	Xuất từ điển thất bại.
 4416	Xuất báo cáo thất bại: {0}
-4417	Đã xuất EPUB đã duyệt · việc lưu dự án là riêng
+4417	Đã xuất EPUB đã duyệt · dự án phải được lưu riêng
 4418	Đã xuất bản chụp EPUB đã duyệt; các thay đổi mới hơn vẫn chưa lưu
 4419	Chưa ghi thư viện kiểu; nơi lưu và sách không thay đổi.
 4420	Xác thực thất bại: {0}
@@ -279,7 +279,7 @@
 4479	Lần thử cuối thất bại: {0} Hãy thử lại khi sẵn sàng.
 4480	Dự án có {0} bản nháp đang chờ, trong đó {1} bản có lỗi cú pháp. Mở Bản nháp đang chờ để xem hoặc đi đến chúng. Áp dụng xác nhận các thay đổi nguồn; Lưu ghi dự án.
 4481	{0} dự án
-4482	Lưu dự án di động và áp dụng các bản nháp hợp lệ. Xuất là thao tác riêng.
+4482	Lưu dự án thành tệp có thể mang đi, đồng thời áp dụng các bản nháp hợp lệ. Xuất là thao tác riêng.
 4483	Dự án không có thay đổi nội dung đang chờ.
 4484	Thử xuất lại
 4485	Thử lưu lại

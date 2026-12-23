@@ -25,7 +25,7 @@
 2725	Properti CSS lain yang dihapus
 2726	Profil perangkat keluaran
 2727	Peta nomor halaman lanjutan
-2728	Satu pernyataan pada setiap baris atau di antara titik koma; # mengawali komentar. Penomoran menurut halaman fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside atau center. Templat juga dapat menyebut {{physical}} dan {{historical}}. Tidak ada isi peta yang dijalankan sebagai kode.
+2728	Satu pernyataan pada setiap baris atau di antara titik koma; # mengawali komentar. Penomoran menurut halaman fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside, atau center. Templat juga dapat menyebut {{physical}} dan {{historical}}. Tidak ada isi peta yang dijalankan sebagai kode.
 2729	Ukuran potong
 2730	Kompres keluaran
 2731	Kesesuaian keluaran
@@ -55,12 +55,12 @@
 2755	Orientasi lembar
 2756	Lembar fisik
 2757	Ukuran halaman pada lembar
-2758	Paskan ke lembar menskalakan halaman secara merata, membesar atau mengecil, untuk mengisi area yang dapat dicetak printer. Tampilan lembar dan pemeriksaan pracetak menyatakan skalanya. Pada ukuran sebenarnya tidak ada yang diskalakan.
+2758	“Paskan ke lembar” menskalakan halaman secara merata, membesar atau mengecil, untuk mengisi area yang dapat dicetak printer. Tampilan lembar dan pemeriksaan pracetak menyatakan skalanya. Pada ukuran sebenarnya tidak ada yang diskalakan.
 2759	Halaman per katern
 2760	Digunakan oleh katern kustom: kelipatan empat, karena setiap lembar lipat memuat empat halaman.
 2761	Ukuran dasar
 2762	Skala ukuran font
-2763	Ukuran yang dipetakan dari tingkat font logis.
+2763	Ukuran untuk setiap tingkat font logis.
 2764	Halaman pembuka tanpa nomor
 2765	Pertahankan gaya inline sumber
 2766	aturan @page
@@ -82,11 +82,11 @@
 2782	Nilai {0} pada profil tidak diterima dan tidak berpengaruh. {1}
 2783	Diatur dalam profil
 2784	Hanya berlaku selama {0} aktif
-2785	Hanya berlaku selama {0} adalah “{1}”
+2785	Hanya berlaku selama {0} bernilai “{1}”
 2786	Dari CSS buku: {0}, karena “{1}” aktif. {2} pada profil tidak berlaku.
 2787	Dari perangkat keluaran: {0}, karena “{1}” aktif. {2} pada profil tidak berlaku.
 2788	{0}: {1}. Disimpan dalam profil cetak; cetakan revisi menggunakannya.
-2789	Jadikan font tersemat subset
+2789	Sematkan font sebagai subset
 2790	Sertakan bab yang terdeteksi
 2791	Izinkan label ganda, target berbeda
 2792	Kecualikan judul (regex)
@@ -117,7 +117,7 @@
 2817	Penyiapan halaman
 2818	Paragraf
 2819	Pengaturan PDF
-2820	Teks berjalan
+2820	Header dan footer
 2821	Lembar dan penjilidan
 2822	Deteksi struktur
 2823	Normalisasi teks
@@ -252,11 +252,11 @@
 2952	Header atau footer menyebut “{0}”, yang bukan token; dicetak seperti tertulis.
 2953	{0} deklarasi ringkas di {1} dipertahankan seperti tertulis, karena nilainya tidak dapat diuraikan dengan pasti.
 2954	{0} tinggi baris di {1} tidak dapat dibandingkan dengan tinggi baris minimum dan dipertahankan seperti tertulis.
-2955	{0} deklarasi ringkas di {1} mempertahankan warnanya, karena filter warna tidak mengambil warna dari penulisan ringkas yang tidak diuraikannya.
+2955	{0} deklarasi ringkas di {1} mempertahankan warnanya, karena filter warna tidak menghapus warna dari penulisan ringkas yang tidak diuraikannya.
 2956	{0}, baris {1}
 2957	{0} tidak menautkan lembar gaya yang sama dengan dokumen pertama; dalam tata letak cetak setiap lembar gaya berlaku untuk seluruh buku.
-2958	Tata letak cetak tidak dapat menggambar gambar {0}.
-2959	Tata letak cetak tidak dapat memuat {0}; yang merujuk kepadanya dicetak tanpanya.
+2958	Tata letak cetak tidak dapat menampilkan gambar {0}.
+2959	Tata letak cetak tidak dapat memuat {0}; bagian yang merujuknya dicetak tanpa sumber daya itu.
 2960	{0} tidak dapat didekode dengan pengodean yang dinyatakannya; dokumen ini tidak dicetak.
 2961	{1} memiliki konten yang tidak dapat ditata cetakan sebagaimana dimaksud buku: <{0}>, {2}×. Bandingkan halaman cetak dengan buku.
 2962	Rumus di {0} lebih lebar dari halamannya, sehingga terpotong.

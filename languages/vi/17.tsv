@@ -2,7 +2,7 @@
 4802	Đang đọc đích ngôn ngữ…
 4803	Các thuộc tính trong nguồn đã được định dạng
 4804	 trên tổng số {0}; gõ thêm để thu hẹp
-4805	Ngữ cảnh nguồn đã thay đổi; hãy yêu cầu hoàn thành lại.
+4805	Ngữ cảnh nguồn đã thay đổi; hãy yêu cầu lại gợi ý hoàn thành.
 4806	Nguồn/ngữ cảnh đã thay đổi trong khi bản xem trước dọn dẹp đang mở; hãy tạo bản xem trước mới.
 4807	Nguồn hoặc vùng chọn đã thay đổi; hãy thử lại lệnh cấu trúc từ vùng chọn hiện tại.
 4808	Nguồn, cấu hình hoặc vùng chọn đã thay đổi; chỉnh sửa ngôn ngữ chưa được áp dụng.
@@ -67,7 +67,7 @@
 4867	Đã chỉnh sửa các khối đã chọn.
 4868	Sửa thuộc tính của phần tử đã chọn
 4869	Không có chẩn đoán nguồn trong {0}.
-4870	Hoàn thành tên lớp ID liên kết và tài nguyên XHTML
+4870	Hoàn thành tên, lớp, ID, liên kết và tài nguyên XHTML
 4871	Bật thu gọn mã trong tùy chọn Mã và Chia đôi cho tài nguyên XML/CSS này.
 4872	Tìm trong nguồn thô hiện tại
 4873	Sửa bản nháp XHTML hiện hoạt trước khi thay đổi ngôn ngữ của nó.
@@ -81,7 +81,7 @@
 4881	Mở tham chiếu nội bộ trong nguồn
 4882	Mở nguồn biểu định kiểu
 4883	Xem trước các biến đổi Dọn HTML
-4884	Đổi tên thẻ nguồn chứa
+4884	Đổi tên thẻ nguồn bao quanh
 4885	Thay thế trong nguồn thô hiện tại
 4886	Chọn một đoạn văn của bản hiệu đính trong Thiết kế hoặc Mã trước.
 4887	Chọn một đoạn văn của bản hiệu đính trong Thiết kế, hoặc đặt con trỏ của Mã trong một phần tử.
@@ -94,7 +94,7 @@
 4894	Nguồn này không có vùng nhiều dòng hoàn chỉnh nào để thu gọn.
 4895	Nguồn này chỉ đọc. Dùng Tìm để xem; việc thay thế cần XHTML ghi được của bản hiệu đính.
 4896	Bật/tắt thu gọn mã của nguồn hiện tại
-4897	Bỏ bọc phần tử nội tuyến chứa trong nguồn
+4897	Bỏ bọc phần tử nội tuyến bao quanh trong nguồn
 4898	Dùng Mã hoặc Chia đôi trong một tài nguyên văn bản của sách trước.
 4899	Bọc vùng chọn nguồn trong thẻ nội tuyến
 4900	Nguồn hoặc vùng chọn đã thay đổi trong khi tùy chọn dán đang mở. Các chỉnh sửa mới hơn của bạn được giữ lại.
@@ -106,7 +106,7 @@
 4906	Gợi ý hoàn thành được đưa ra khi gõ thẻ và thuộc tính.
 4907	Gợi ý hoàn thành chỉ được đưa ra khi yêu cầu.
 4908	Bật/tắt định dạng nội tuyến
-4909	Chọn văn bản thân XHTML được hỗ trợ mà không cắt ngang mã đánh dấu.
+4909	Chọn văn bản chính XHTML được hỗ trợ mà không cắt ngang mã đánh dấu.
 4910	Vùng chọn cắt đôi một tham chiếu ký tự XML. Hãy chọn trọn ký tự.
 4911	Nhập thẻ ngôn ngữ BCP 47 đúng cú pháp, chẳng hạn sr-Latn, sr-Cyrl hoặc en-GB. Dùng Kế thừa hoặc Không rõ cho thiết lập ngôn ngữ trống.
 4912	Thẻ ngôn ngữ dài tối đa {0} ký tự.
@@ -127,7 +127,7 @@
 4927	Tệp bị hỏng: độ dài của {0} không đúng như kho nén ghi.
 4928	Kiểu cần một tên lớp hợp lệ duy nhất.
 4929	Một kiểu có tên khác đã sở hữu lớp này.
-4930	Văn bản thân
+4930	Văn bản chính
 4931	Không thể áp dụng {0} trong {1}: khai báo trong {2} ({3}) điều khiển nội dung đã chọn. Hãy điều chỉnh quy tắc đó hoặc chọn giá trị khác.
 4932	Định dạng trực tiếp cần một EPUB Bản hiệu đính chỉnh sửa được.
 4933	Không thể xác định giá trị được yêu cầu cho {0} trong {1} theo mô hình CSS được hỗ trợ. Chưa thay đổi gì.
@@ -145,7 +145,7 @@
 4945	Các quy tắc không dùng được giữ lại vì script hoặc XML không đọc được có thể tham chiếu đến các lớp được tạo.
 4946	Đã bỏ qua: mã đánh dấu nguồn, bộ chọn của tác giả, quy tắc có điều kiện hoặc CSS không được hỗ trợ khiến không thể chứng minh chắc chắn hình thức được giữ nguyên.
 4947	Dùng chung một lớp nền được tạo với mã đánh dấu đậm hoặc nghiêng
-4948	Đặt con trỏ trong văn bản thân để chèn hình ảnh, hoặc chọn một hình ảnh hiện có để chỉnh sửa thuộc tính của nó.
+4948	Đặt con trỏ trong văn bản chính để chèn hình ảnh, hoặc chọn một hình ảnh hiện có để chỉnh sửa thuộc tính của nó.
 4949	Trích dẫn khối
 4950	Chọn một đoạn văn XHTML.
 4951	Chọn ít nhất một thuộc tính định dạng trực tiếp được hỗ trợ và có giá trị.
@@ -199,7 +199,7 @@
 4999	{0} · {1} thành {2}
 5000	Tách chữ ghép trình bày
 5001	Nối chỗ xuống dòng có thể do OCR
-5002	Đặt một con trỏ duy nhất trong văn bản thân XHTML để chèn ký tự này.
+5002	Đặt một con trỏ duy nhất trong văn bản chính XHTML để chèn ký tự này.
 5003	Dấu câu đơn giản
 5004	Giữ nguyên như đã viết: không biết dấu ngoặc kép của ngôn ngữ văn bản này. Hãy khai báo ngôn ngữ hoặc chọn dấu câu đơn giản.
 5005	Giữ nguyên như đã viết: dấu ngoặc kép này không có cặp, hoặc có thể là dấu mở hay dấu đóng.
@@ -232,11 +232,11 @@
 5032	Chuyển đến thay đổi thất bại: {0}
 5033	 · đã chọn nguồn được kiểm tra
 5034	Dạng xem nguồn thô. Các thay đổi ngữ nghĩa được nêu trong Thay đổi; dùng Thiết kế hoặc Chia đôi để xem dấu khác biệt trực quan.
-5035	Dòng soạn thảo liên tục không có số tờ hiển thị.
+5035	Chế độ soạn thảo liên tục không có số tờ hiển thị.
 5036	Không thể mở tài nguyên: {0}
-5037	Bản dùng thử
-5038	Không thể tải bản dùng thử: {0}
-5039	Đã tải bản dùng thử · xử lý cục bộ
+5037	Bản demo
+5038	Không thể tải bản demo: {0}
+5039	Đã tải bản demo · xử lý cục bộ
 5040	Thiết kế và Chia đôi có cho tài liệu HTML/XHTML. Tài nguyên này dùng Mã.
 5041	Trong Thiết kế, văn bản Bản gốc bị gỡ bỏ được gạch ngang và văn bản Bản hiệu đính được chèn được gạch chân. Màu sắc là dấu hiệu bổ sung. Thay đổi cũng nêu rõ văn bản Đã thêm, Đã gỡ bỏ hoặc Đã đổi.
 5042	Bỏ

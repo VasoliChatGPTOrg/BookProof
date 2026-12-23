@@ -14,14 +14,14 @@
 4514	Bố cục ngăn tự động
 4515	Đã khôi phục bố cục ngăn tự động · dùng Ngăn hoặc Tìm kiếm lệnh để hiện một công cụ
 4516	Cân bằng các cột nguồn
-4517	Ngăn trình duyệt sách
+4517	Ngăn trình khám phá sách
 4518	Đã làm mới dàn ý sách từ các bản nháp hiện tại
 4519	Ngăn Thay đổi
 4520	Thu gọn hoặc mở rộng dải băng
 4521	Chế độ so sánh
 4522	Ngăn nội dung sửa
 4523	Bỏ bản nháp hiện hoạt
-4524	Gắn thả nổi ghim hoặc ẩn công cụ của không gian làm việc
+4524	Gắn, thả nổi, ghim hoặc ẩn công cụ của không gian làm việc
 4525	Chế độ chỉnh sửa
 4526	Ngăn tìm trong EPUB
 4527	Đến lỗi chặn Lưu hoặc Xuất
@@ -260,10 +260,10 @@
 4760	Đến dấu ngoặc CSS tương ứng
 4761	Mở tham chiếu nội bộ
 4762	{0} · {1} · tổng quan nguồn · {2} dòng · con trỏ ở dòng {3}
-4763	Đổi tên phần tử chứa…
+4763	Đổi tên phần tử bao quanh…
 4764	Thay thế trong nguồn hiện tại…
 4765	Thu gọn/mở rộng vùng hiện tại
-4766	Bỏ bọc phần tử nội tuyến chứa
+4766	Bỏ bọc phần tử nội tuyến bao quanh
 4767	Bọc vùng chọn…
 4768	 · lỗi cú pháp tại dòng {0}
 4769	Dán
@@ -274,7 +274,7 @@
 4774	Văn bản thuần dùng kiểu của đoạn văn. Định dạng được hỗ trợ giữ nhấn mạnh ngữ nghĩa và các liên kết ngoài an toàn. Theo kiểu của đích giữ kiểu nội tuyến hiện tại. Script, sự kiện, đối tượng nhúng, ID từ bảng nhớ tạm và CSS nhập vào đều bị gỡ bỏ. Dán vào một đoạn văn; các mốc trang, liên kết chú thích và ID hiện có luôn được bảo vệ.
 4775	Định dạng được hỗ trợ
 4776	Đổi tên phần tử
-4777	Đổi tên phần tử chứa vùng chọn trong nguồn. Thẻ nội tuyến có thể đổi thành thẻ nội tuyến khác được hỗ trợ; đoạn văn và đề mục có thể đổi thành thẻ đoạn văn/đề mục khác. ID và mọi thuộc tính được giữ lại. Việc khớp CSS và ngữ nghĩa có thể thay đổi.
+4777	Đổi tên phần tử bao quanh vùng chọn trong nguồn. Thẻ nội tuyến có thể đổi thành thẻ nội tuyến khác được hỗ trợ; đoạn văn và đề mục có thể đổi thành thẻ đoạn văn/đề mục khác. ID và mọi thuộc tính được giữ lại. Việc khớp CSS và ngữ nghĩa có thể thay đổi.
 4778	Đổi tên phần tử nguồn
 4779	Bọc vùng chọn
 4780	Bọc nội dung nội tuyến trọn vẹn trong phần thân XHTML. Văn bản và mã đánh dấu hiện có được giữ lại. Thẻ ngữ nghĩa mới có thể làm thay đổi kiểu hiển thị.

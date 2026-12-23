@@ -20,7 +20,7 @@
 320	“]]>” tidak diizinkan dalam data karakter.
 321	“{0}” adalah nama atribut ganda.
 322	“{0}” adalah awalan yang belum dideklarasikan.
-323	Referensi ke entitas yang belum dideklarasikan “{0}”.
+323	Referensi ke entitas “{0}” yang belum dideklarasikan.
 324	Terjadi kesalahan saat mengurai EntityName.
 325	Sintaks referensi entitas numerik heksadesimal tidak valid.
 326	Sintaks referensi entitas numerik desimal tidak valid.
@@ -58,7 +58,7 @@
 358	Rentang [x-y] berurutan terbalik.
 359	Tidak dapat menyertakan kelas \\{0} dalam rentang karakter.
 360	{{x,y}} tidak sah dengan x > y.
-361	Nomor kuantor dan grup tangkapan harus kurang dari atau sama dengan Int32.MaxValue.
+361	Angka kuantor dan nomor grup tangkapan harus kurang dari atau sama dengan Int32.MaxValue.
 362	\\ tidak sah di akhir pola.
 363	Urutan escape \\{0} tidak dikenali.
 364	Digit heksadesimal kurang atau tidak valid.
@@ -214,7 +214,7 @@
 514	Tambah kamus…
 515	Hapus kamus
 516	Artikel yang ditemukan untuk “{1}”: {0}.
-517	Tidak ada kamus yang diimpor untuk bahasa ini yang memuat “{0}”. Itu tidak berarti katanya salah.
+517	Tidak ada kamus yang diimpor untuk bahasa ini yang memuat “{0}”. Itu tidak berarti kata tersebut salah.
 518	Pencarian tidak dapat memeriksa semua kamus.
 519	Belum ada kamus yang diimpor untuk bahasa ini ({0}). Tambahkan kamus StarDict untuk mencari kata.
 520	bahasa belum diatur
@@ -249,7 +249,7 @@
 549	Penggantian tidak dapat melintasi batas file XHTML. Ganti di setiap file secara terpisah.
 550	Halaman EPUB {0}
 551	 · #{0}
-552	Buka EPUB revisi yang dapat diedit dahulu.
+552	Buka dahulu EPUB revisi yang dapat diedit.
 553	Rentang penggantian tumpang tindih atau tidak valid di {0}
 554	Rentang teks hasil render tumpang tindih di {0}
 555	Substitusi tangkapan/konteks regex tidak didukung dalam teks pengganti. Gunakan pengganti literal tanpa $1, ${{name}}, $&, $$, atau sintaks substitusi sejenis.
@@ -261,7 +261,7 @@
 561	Revisi berubah. Lakukan pratinjau penggantian lagi.
 562	Sumber berubah. Tidak ada yang diganti; lakukan pratinjau lagi: {0}
 563	Sumber berubah sejak pencarian. Jalankan Temukan lagi: {0}
-564	Kecocokan hasil render ini memuat pemisah buatan atau batas teks yang tidak didukung/tidak utuh. Pilih teks utuh di dalam satu file dan coba lagi.
+564	Kecocokan hasil render ini memuat pemisah buatan otomatis atau batas teks yang tidak didukung/tidak utuh. Pilih teks utuh di dalam satu file dan coba lagi.
 565	Sumber aktif. 
 566	{0} · {1} · {2} · {3}
 567	Garis titik-titik vertikal menandai isi tanpa pasangan. Garis titik-titik horizontal menandai ruang yang ditambahkan untuk menyelaraskan teks yang cocok.

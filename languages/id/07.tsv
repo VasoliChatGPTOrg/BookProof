@@ -51,7 +51,7 @@
 1851	Hasil itu tidak lagi tersedia; cari lagi.
 1852	Gagal mencari: {0}
 1853	Dokumen saat ini · pilih dahulu sumber buku asli/revisi. PDF bukan target pencarian teks.
-1854	Edisi ini tidak menyertakan Temukan.
+1854	Edisi ini tidak menyertakan fitur Temukan.
 1855	EPUB revisi · {0}
 1856	{0}: {1}
 1857	Draf sumber tidak valid; pencarian dalam teks tertata tidak tersedia.
@@ -107,8 +107,8 @@
 1907	Halaman PDF ditampilkan dalam satu kolom bersambung.
 1908	Warna malam (hanya tampilan)
 1909	/ {0}
-1910	Halaman PDF {0} tidak dapat dirender. Gunakan Render ulang halaman PDF ini untuk mencoba lagi.\n{1}
-1911	PDF ditampilkan satu halaman setiap kali.
+1910	Halaman PDF {0} tidak dapat dirender. Gunakan “Render ulang halaman PDF ini” untuk mencoba lagi.\n{1}
+1911	PDF ditampilkan halaman demi halaman.
 1912	Halaman PDF sebelumnya
 1913	Merender halaman PDF {0}…
 1914	Coba lagi halaman
@@ -230,8 +230,8 @@
 2030	Paragraf memuat hentian baris dan mungkin berupa sajak yang diratakan dengan spasi.
 2031	Blok terpisah dari teks sebelumnya.
 2032	Kata {0} berada di antara dua penanda miring teks biasa.
-2033	Kata gabungan {0} muncul di tempat lain dalam buku (kemunculan: {1}).
-2034	Kata gabungan {0} tidak muncul di tempat lain dalam buku.
+2033	Bentuk tersambung {0} muncul di tempat lain dalam buku (kemunculan: {1}).
+2034	Bentuk tersambung {0} tidak muncul di tempat lain dalam buku.
 2035	Baris berakhir dengan tanda hubung pada {0}.
 2036	Blok pertama mencapai {0:P0} dari median panjang blok; faktor penggabungan baris adalah {1:P0}.
 2037	Blok berikutnya melanjutkan kalimat ({0}).
@@ -241,7 +241,7 @@
 2041	Blok pertama berakhir tanpa menutup kalimatnya ({0}).
 2042	Paragraf kosong berada di sebelah paragraf kosong lain.
 2043	Dokumen mengindentasi {1} paragraf sebesar {0} dengan cara ini.
-2044	Buku menandai {1} frasa dengan {0} dengan cara ini.
+2044	Buku ini menandai {1} frasa dengan {0} seperti ini.
 2045	Paragraf hanya memuat penanda jeda adegan {0}.
 2046	Blok pertama hanya mencapai {0:P0} dari median panjang blok, di bawah faktor penggabungan baris {1:P0}.
 2047	Hanya paragraf ini yang diindentasi sebesar {0}, yang mungkin merupakan perataan yang disengaja.
@@ -282,12 +282,12 @@
 2082	Setiap aturan transformasi memerlukan id sendiri yang terdiri dari paling banyak {0} huruf, angka, tanda hubung, atau garis bawah.
 2083	Tidak ada aturan dengan id {0}
 2084	Ekspresi reguler aturan “{0}” tidak valid di dekat karakter {1}.
-2085	Aturan “{0}” hanya berlaku untuk sumber daya yang didaftarkan, tetapi tidak mendaftarkan apa pun.
+2085	Aturan “{0}” hanya berlaku untuk sumber daya yang dicantumkan, tetapi tidak mencantumkan apa pun.
 2086	Aturan transformasi memerlukan nama dengan paling banyak {0} karakter.
-2087	Aturan “{0}” tidak memiliki teks untuk ditemukan.
+2087	Aturan “{0}” tidak memiliki teks yang dicari.
 2088	Pengganti pada aturan “{0}” memuat karakter yang tidak boleh ada dalam teks XHTML.
-2089	Aturan “{0}” mendaftarkan {1}, yang bukan salah satu dokumen konten XHTML yang dapat diubahnya.
-2090	Aturan “{0}” harus berlaku untuk setiap dokumen konten atau mendaftarkan jalur sumber daya yang berbeda-beda.
+2089	Aturan “{0}” mencantumkan {1}, yang bukan salah satu dokumen konten XHTML yang dapat diubahnya.
+2090	Aturan “{0}” harus berlaku untuk setiap dokumen konten atau mencantumkan jalur sumber daya yang berbeda-beda.
 2091	Aturan “{0}” akan membelah karakter Unicode di {1}. Buat polanya cocok dengan karakter utuh.
 2092	Pola dan pengganti pada aturan “{0}” masing-masing boleh memuat paling banyak {1} karakter.
 2093	Aturan “{0}” terlalu lama memproses {1} dan dihentikan. Sederhanakan ekspresi regulernya.
@@ -297,4 +297,4 @@
 2097	Versi BookProof ini tidak mendukung aturan transformasi “{0}”.
 2098	File aturan transformasi versi {0} tidak didukung.
 2099	“{0}” bukan XHTML yang tersusun benar dan tidak ditelusuri. Baris {1}, kolom {2}: {3}
-2100	Ekspresi XPath “{0}” berhenti di “{1}”: berjalan lebih dari {2} md dalam satu dokumen. Persempit sebelum digunakan untuk keluaran.
+2100	Ekspresi XPath “{0}” berhenti di “{1}”: berjalan lebih dari {2} ms dalam satu dokumen. Persempit sebelum digunakan untuk keluaran.

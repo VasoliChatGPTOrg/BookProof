@@ -1,0 +1,300 @@
+2101	Ekspresi XPath “{0}” ngetung angka, teks utawa nilai bener/salah, dudu milih elemen.
+2102	“{0}” dudu ekspresi XPath 1.0 sing valid.
+2103	Ekspresi XPath bisa paling akeh {0} karakter.
+2104	Ekspresi XPath “{0}” nyeluk “{1}”, sing dudu fungsi XPath 1.0.
+2105	Ekspresi XPath “{0}” cocok karo luwih saka {1} elemen ing siji dokumen utawa {2} ing buku. Ciutake sadurunge digunakake kanggo output.
+2106	Ekspresi XPath “{0}” nguji luwih saka {1} ekspresi reguler sing beda. Ciutake sadurunge digunakake kanggo output.
+2107	Ekspresi XPath “{0}” ngirim “{1}” nganggo flag “{2}” menyang re:test, sing dudu ekspresi reguler nganggo flag g lan i.
+2108	Ekspresi XPath “{0}” mandheg: ekspresi reguler “{1}” lumaku luwih saka {2} ms ing siji teks.
+2109	Ekspresi XPath “{0}” nggunakake prefiks “{1}”, sing ora ditemtokake. Prefiks sing ditemtokake yaiku {2}.
+2110	Ekspresi XPath “{0}” milih teks, atribut utawa simpul liyane sing dudu elemen.
+2111	Ekspresi XPath “{0}” nggunakake variabel “{1}”; deteksi struktur ora duwe variabel.
+2112	Pilih file .zip kanggo diagnostik cetak.
+2113	Pilih file .pdf kanggo cetakan.
+2114	Pilih file .bpprint kanggo profil cetak.
+2115	Pilih file .txt kanggo laporan cetak.
+2116	Gambar sampul pangganti “{0}” ora ana. Cetakan nggunakake sampul buku dhewe.
+2117	Gambar sampul pangganti “{0}” ora disebut nganggo jalur absolut. Cetakan nggunakake sampul buku dhewe.
+2118	Gambar sampul pangganti “{0}” dudu gambar PNG, JPEG, GIF utawa WebP. Cetakan nggunakake sampul buku dhewe.
+2119	Gambar sampul pangganti “{0}” luwih gedhe tinimbang {1} MB. Cetakan nggunakake sampul buku dhewe.
+2120	Gambar sampul pangganti “{0}” ora bisa diwaca. Cetakan nggunakake sampul buku dhewe.
+2121	Diagnostik cetak BookProof nganggo teks buku.\nWong sing nyimpen file iki milih nyertakake teks buku: temuan, laporan lan tahap sing disimpen ngemot isi buku. Bagekake mung ing panggonan sing ngidini buku iki dibagekake.\n
+2122	Diagnostik cetak BookProof tanpa teks buku.\nFile iki ngemot setelan cetak, pamriksan PDF sing ditulis, font, kothak kaca lan gambare, sarta jinis temuan. Setelan teks bebas, panjelasan temuan, jalur dokumen sarta teks lan nilai atribut ing tahap sing disimpen ora disertakake utawa diganti nganggo dawane ing kurung kothak.\n
+2123	Kulawarga font “{0}” ora diinstal lan ora disedhiyakake buku. Cetakan nggunakake font cadangan.
+2124	Lisensi font “{0}” ora ngidini nempelake font (OS/2 fsType {1}).
+2125	Lisensi font “{0}” mung ngidini nempelake font wutuh (OS/2 fsType {1}), dene PDF mung nempelake font minangka subset.
+2126	Lisensi font “{0}” mung ngidini nempelake bitmap (OS/2 fsType {1}), dene PDF nempelake outline.
+2127	File iki dudu dokumen paket OPF.
+2128	File OPF ora nyebut metadata sing digunakake cetakan.
+2129	CSS khusus cetak, baris {0}: @import ora digunakake, amarga CSS khusus cetak ora ngemot lembar gaya liyane.
+2130	CSS khusus cetak duwe blok, string, komentar utawa kurung sing ora ditutup; kabeh isine ora digunakake.
+2131	CSS khusus cetak, baris {0}: “{1}” ora digunakake, amarga CSS khusus cetak ora nyebut sumber daya.
+2132	CSS khusus cetak, baris {0}: {1} ora digunakake. CSS khusus cetak nampa aturan gaya, @media, @supports lan @page.
+2133	CSS khusus cetak, baris {0}: “{1}” ora digunakake, amarga bisa nglakokake skrip utawa ndhelikake nilaine nganggo escape.
+2134	CSS khusus cetak luwih dawa tinimbang {0} karakter; kabeh isine ora digunakake.
+2135	Peta kaca, baris {0}: “{1}” dudu perataan; tulis center, outside utawa inside.
+2136	Peta kaca, baris {0}: “{1}” dudu label kaca pisanan: tulis none, angka nganti {2} utawa angka Romawi nganti {3}, bisa nganggo prefiks; prefiks sadurunge angka Romawi kudu dipungkasi nganggo karakter sing dudu aksara.
+2137	Peta kaca, baris {0}: “{1}” dudu rentang kaca: kaca fisik dietung saka 1 nganti {2}, lan rentang ora bisa rampung sadurunge wiwitane.
+2138	Peta kaca, baris {0}: kaca {1} wis dinomeri baris sadurunge; rentang iki ora ditrapake.
+2139	Peta kaca, baris {0}: “{1}” dudu rentang kaca, varian header utawa footer, utawa perataan; ora ditrapake.
+2140	Peta kaca, baris {0}: “{1}” mbaleni sing wis disebut baris sadurunge; ora ditrapake.
+2141	Peta kaca ngemot luwih saka {0} pranyatan; pranyatan sawise iku ora ditrapake.
+2142	Profil nyebut PDF/UA-1, nanging file ora ngaku PDF/UA-1.
+2143	{0} × {1} mm
+2144	File ngaku {0} nanging isine ora cocok: {1}
+2145	Profil nyebut {0}, nanging file ngaku {1}.
+2146	File ngaku {0}. Iku pangakune mesin cetak, sing dipriksa ing kene mung kanggo syarat ing dhuwur; durung ana validator mandhiri kaya veraPDF sing mriksa file iki.
+2147	Gambar ing file kanthi tag sing ora duwe teks alternatif: {0}; gambar buku mbutuhake teks alternatif sing njlentrehake.
+2148	Font {0} ora ditempelake ing file; panampil utawa printer ngganti nganggo font dhewe.
+2149	Font ing file: {0}, ditempelake {1}, minangka subset {2}: {3}.
+2150	Irah-irahan ing file kanthi tag sing nglangkahi tingkat: {0}.
+2151	Gambar ing kaca {0} dicetak {1} ppi ({2} × {3} px ing {4} × {5} mm), kurang saka {6} ppi sing disebut profil: piksel gambar buku kurang.
+2152	Panempatan gambar ing file: {0}; resolusi paling endhek {1} ppi; gambar sing digambar luwih cilik tinimbang piksele disampel ulang dadi {2}.
+2153	ora ana: gambar dijaga kaya ing buku
+2154	ora njaluk panampil nampilake judhule.
+2155	ora kabeh font ditempelake.
+2156	ora nyebut basa.
+2157	ora nyebut yen isine ditandhani.
+2158	ora nyebut output intent.
+2159	ora duwe wit struktur.
+2160	ora duwe metadata XMP.
+2161	Profil nyebut luwihan kethok {0} mm, nanging file ora duwe kothak luwihan: kacane rampung ing garis kethokan.
+2162	ora ana
+2163	tanpa kesesuaian
+2164	Profil njaluk PDF kanthi tag, nanging file ora duwe wit struktur.
+2165	Kaca ing file: {0}; kothak media {1}, kothak kethokan {2}, kothak luwihan {3}.
+2166	Kaca {0} ing file ukurane {1}; profil nyebut {2} × {3} mm.
+2167	Tabel ing file kanthi tag sing ora duwe sel header: {0}.
+2168	File duwe tag: {0} elemen struktur ({1}).
+2169	Sampul sing ditempelake mbutuhake jeneng file sing valid lan gambar sing didhukung kanthi ukuran paling gedhe 1 MiB.
+2170	Tanggal terbit “{0}” dudu tanggal kaya 2026-05-01. PDF ora nyebut tanggal terbit.
+2171	Kaca sing dipilih ora disebut. Sebutna ing rentang kaca khusus, kaya 5-9, 12 utawa 20-, utawa pilih kabeh kaca.
+2172	“{0}” ing rentang kaca khusus ora nyebut kaca. Tulis nomer lan rentang kaca, kaya 5-9, 12 utawa 20-.
+2173	Rentang kaca khusus “{0}” ora nyebut kaca ing cetakan iki. Kaca pungkasane {1}.
+2174	Rentang kaca khusus “{0}” ngliwati kaca pungkasan, {1}. Output rampung ing kaca iku.
+2175	Rating “{0}” dudu cacah lintang saka 0 nganti {1}. PDF ora nyebut rating.
+2176	Profil ora nyertakake sampul, mula gambar sampul pangganti ora dicetak.
+2177	Buku duwe kaca sampul dhewe lan profil ngutamakake iku, mula gambar sampul pangganti ora dicetak. Pateni “Utamakake gambar sampul sumber” kanggo nyetak panggantine.
+2178	Profil nggawe kaca judhul kanggo ngganti sampul, mula gambar sampul pangganti ora dicetak.
+2179	Setelan cetak ora dingerteni: {0}
+2180	Setelan cetak “{0}” ora nampa nilai {1}.
+2181	“{0}” ing daptar properti CSS sing dicopot dudu jeneng properti; diabaikan.
+2182	Katrangan
+2183	ISBN
+2184	Basa
+2185	Tanggal terbit
+2186	Panerbit
+2187	Seri
+2188	Ukuran kertas khusus mbutuhake pinggir saka {0} mm nganti {1} mm.
+2189	Diagnostik cetak kudu disimpen ing file sing beda saka buku utawa sumber sing kabukak.
+2190	Cetakan ora duwe kaca sing bisa ditulis.
+2191	PDF sing ditulis ora bisa diwaca maneh kanggo mriksa isine.
+2192	PDF kudu disimpen ing file sing beda saka buku utawa sumber sing kabukak.
+2193	File iki dudu profil cetak BookProof.
+2194	File profil cetak luwih gedhe tinimbang {0} karakter.
+2195	Profil cetak kudu disimpen ing file sing beda saka buku utawa sumber sing kabukak.
+2196	Profil cetak mbutuhake jeneng sing dawane paling akeh {0} karakter.
+2197	Aturan transformasi ing profil cetak ora valid.
+2198	Laporan cetak kudu disimpen ing file sing beda saka buku utawa sumber sing kabukak.
+2199	Profil cetak sing bisa disimpen paling akeh {0}.
+2200	File profil cetak versi {0} ora didhukung.
+2201	Saben margin khusus kudu antarane 0 lan {0} mikrometer.
+2202	Komputer iki ora duwe layanan printer.
+2203	Printer ora nampa cetakan: {0}
+2204	Ora ana wangsulan.
+2205	Browser ora nampilake cetakan. Idinana kaca iki mbukak tab, utawa gunakake Ekspor PDF banjur cetak file iku.
+2206	{0} · {1} × {2} px ing {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, tanpa layar tetep
+2208	{0} ({1})
+2209	Pindhah
+2210	Uga diarani {0}.
+2211	Dawane pinggir ukuran dhewe bisa {0:0.###} nganti {1:0.###} {2}.
+2212	Ora ana ukuran kertas sing cocok karo “{0}”. Ukurane bisa diketik ing ngisor.
+2213	Telusuri A5, JIS, ANSI, amplop, ukuran…
+2214	{0} · katalog
+2215	{0} khusus
+2216	Arsitektur (ARCH)
+2217	Ukuran kethok buku
+2218	Kanada (CAN/CGSB)
+2219	Kertu
+2220	Tiongkok (GB/T 148)
+2221	Amplop (seri C, DL)
+2222	Seri ISO A
+2223	Seri ISO B
+2224	Kertas ISO durung dikethok (RA, SRA)
+2225	Jepang (seri JIS B)
+2226	Amerika Lor
+2227	Cetakan foto
+2228	Swedia (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	pakulinan dagang
+2232	amplop
+2233	historis
+2234	durung dikethok
+2235	Ukuran khusus…
+2236	Ukuran kertas liyane…
+2237	Gunakake ukuran
+2238	×
+2239	Dhuwur khusus
+2240	Amba khusus
+2241	Kertas favorit
+2242	Format kertas
+2243	Golek kertas miturut jeneng, standar utawa ukuran
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Pakulinan dagang, dudu standar: percetakan bisa ngethok kanthi ukuran sing rada beda.
+2247	Ukuran panjenengan dhewe.
+2248	{0}, standar sing wis dicabut. {1} isih nemtokake ukuran iki.
+2249	{0}, standar sing isih ditrapake.
+2250	{0}, standar sing wis dicabut.
+2251	Amplop, dudu kaca buku.
+2252	Kertas durung dikethok, dikethok dadi luwih cilik sawise dicetak.
+2253	Ditambah kanggo cetakan
+2254	Output sing disiapake
+2255	Sumber
+2256	Bandhingake ing ruang kerja
+2257	blok sing diowahi: {0}
+2258	Milih owahan bakal nampilake kacane. Enter utawa klik ping pindho mbukak sumbere ing EPUB.
+2259	Owahan
+2260	Ora disertakake ing cetakan
+2261	Ora ana blok buku sing diowahi kanggo cetakan. Tipografi lan setelan kaca katon ing kacane.
+2262	Mung ing cetakan; EPUB tetep kaya saiki
+2263	kc. {0}
+2264	Owahan didhaptar sawise kabeh cetakan rampung disiapake.
+2265	{0}. Sumber: {1} Output sing disiapake: {2}
+2266	[spasi tanpa pedhot: {0}]
+2267	Struktur
+2268	Gaya
+2269	Blok buku sing diowahi kanggo cetakan: {0}. EPUB tetep kaya saiki.
+2270	Teks
+2271	Owahan panyiapan
+2272	2 kaca
+2273	Ukuran nyata
+2274	Kabeh kaca
+2275	ASCII (ana sing ilang)
+2276	Ing sumber
+2277	Wiwitan
+2278	Ing pinggir jilidan
+2279	Judhul buku
+2280	Buklet
+2281	Loro-lorone
+2282	Ngisor kaca
+2283	Tengah
+2284	Judhul bab
+2285	cicero
+2286	cm
+2287	Terus-terusan
+2288	Kaca saiki
+2289	Khusus
+2290	Sing disebut / otomatis
+2291	Rinci
+2292	px piranti
+2293	didot
+2294	Pungkasan
+2295	Pungkasan buku
+2296	Pungkasan bab
+2297	Paske karo lembar
+2298	Peksa aturan XPath
+2299	Gawe saka irah-irahan
+2300	Kaca judhul gaweyan
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Rata kiwa-tengen
+2305	Lanskap
+2306	Kiwa
+2307	Pinggir dawa
+2308	Manual
+2309	mm
+2310	Kothakan N kaca
+2311	Ora ana
+2312	Normal
+2313	Mati
+2314	Ora disertakake
+2315	Pamedhot kaca
+2316	Nomer kaca
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Wiwiti maneh saben bab
+2323	Tandha waca polos
+2324	Potret
+2325	Jaga
+2326	pt
+2327	Kaca tengen
+2328	Tengen
+2329	Garis
+2330	Pilihan
+2331	Urut
+2332	Sirilik Serbia → Latin
+2333	Pinggir cendhak
+2334	Kateren 16
+2335	Kateren 32
+2336	Kateren khusus
+2337	Tandha waca pinter
+2338	Kaya ing buku
+2339	Sumber / sing wis ana
+2340	Ing ndhuwur
+2341	Lacak
+2342	Gunakake sing wis ana
+2343	UTF-16
+2344	UTF-8
+2345	Kaca kiwa
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Ukuran nyata
+2350	Tambah aturan transformasi
+2351	Setelan PDF lanjutan
+2352	Perataan cetak: tengah
+2353	Perataan cetak: rata kiwa-tengen
+2354	Perataan cetak: kiwa
+2355	Perataan cetak: tengen
+2356	Kabeh aturan transformasi
+2357	Pinggir jilidan
+2358	Luwihan kethok lan margin printer
+2359	Pedhot tembung dawa
+2360	Jarak kolom
+2361	Kolom
+2362	Sadurunge lan sawise
+2363	Bandhingake owahan panyiapan
+2364	Daptar isi cetak
+2365	Laporan konversi
+2366	Salinan
+2367	Cetak sampul
+2368	Mode sampul
+2369	Tandha kethok
+2370	CSS cetak
+2371	Copot tandha hubung pungkasan baris
+2372	Deteksi bab
+2373	Deteksi irah-irahan
+2374	Diagnostik konversi
+2375	Cetak
+2376	Bolak-balik
+2377	Ekspor PDF
+2378	Copot margin palsu
+2379	Saring gaya
+2380	Gambar pisanan lan teks alternatif
+2381	Inden baris pisanan cetakan
+2382	Paske kaca
+2383	Font cetak
+2384	Gedhekake ukuran font cetak
+2385	Skala, kulawarga lan panempelan font
+2386	Cilikake ukuran font cetak
+2387	Ukuran font cetak
+2388	Footer kaca
+2389	Cathetan sikil cetak
+2390	Pinggir jilid
+2391	Header kaca
+2392	Pangolahan heuristik
+2393	Aktifake pangolahan heuristik
+2394	Pamedhotan tembung
+2395	Imposisi
+2396	Indeks cetak
+2397	Enkoding input
+2398	Priksa owahan panyiapan
+2399	Inspektur setelan cetak
+2400	Jaga tetep bareng

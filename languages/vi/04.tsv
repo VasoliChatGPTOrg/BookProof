@@ -1,7 +1,7 @@
 901	{0} là tài liệu duy nhất trong thứ tự đọc.
 902	Tài liệu gói không có phần tử {0}.
 903	Tài liệu điều hướng đã thay đổi trước khi danh sách trang được áp dụng; hãy mở lại danh sách trang.
-904	Phần điều hướng page-list không có danh sách đánh số để chỉnh sửa.
+904	Phần điều hướng page-list không có danh sách có thứ tự để chỉnh sửa.
 905	Tài liệu điều hướng đã thay đổi trước khi mục lục được áp dụng. Hãy mở lại Mục lục.
 906	EPUB này không có tài liệu điều hướng EPUB 3 để chỉnh sửa.
 907	Nhập mã định danh; EPUB bắt buộc phải có.
@@ -120,7 +120,7 @@
 1020	{0} đã thay đổi kể từ khi được đọc nên không có gì được mở.
 1021	Đang đọc cấu trúc của sách…
 1022	tiêu đề “{0}”
-1023	Được dùng bởi {0} ({1})
+1023	Được {0} dùng ({1})
 1024	Dùng {0} ({1})
 1025	Mục lục
 1026	Mỗi mục liên kết đến một tài liệu trong thứ tự đọc hoặc một đề mục của tài liệu đó. Một mục chỉ được sâu hơn mục đứng trước tối đa một cấp; những mục đứng trước mục liền trên trong thứ tự đọc sẽ được đánh dấu. Chỉ danh sách toc được ghi lại, trong một bước có thể hoàn tác.
@@ -152,7 +152,7 @@
 1052	{0} Đề mục bị bỏ qua vì không có ID: {1}
 1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte đã áp dụng\n\n{6}
 1054	Chỉ có thể thay thế hình ảnh PNG, JPEG, GIF và WebP cùng phông chữ TrueType, OpenType, WOFF và WOFF2.
-1055	Tài nguyên của bản gốc chỉ đọc.
+1055	Tài nguyên của bản gốc ở chế độ chỉ đọc.
 1056	Thay thế {0}
 1057	Thay thế sẽ giữ đường dẫn này, các tham chiếu và mục trong bản kê khai; Hoàn tác sẽ khôi phục các byte trước đó.
 1058	Không thể thay thế tài nguyên: {0}
@@ -222,7 +222,7 @@
 1122	Lỗi
 1123	Lọc vấn đề xác thực theo loại
 1124	Lọc vấn đề xác thực theo mức độ
-1125	Hiện tại
+1125	Hiện hành
 1126	Đã cũ
 1127	Loại
 1128	Mức độ
@@ -277,7 +277,7 @@
 1177	Sách đã thay đổi sau lần kiểm tra; hãy chạy lại.
 1178	Không thể mở vấn đề xác thực: {0}
 1179	Đây là phát hiện cho toàn bộ sách, không có một vị trí nguồn riêng. Hãy xem quy tắc và chi tiết của nó.
-1180	Vấn đề xác thực đã cũ; hãy chạy Xác thực và chọn phát hiện hiện tại.
+1180	Vấn đề xác thực đã cũ; hãy chạy Xác thực và chọn phát hiện hiện hành.
 1181	Nguồn xác thực đã thay đổi; hãy chạy Xác thực trước khi đi đến phát hiện này.
 1182	Chưa có bản chụp xác thực. Trước tiên hãy chạy Xác thực.
 1183	 · không gồm bản nháp

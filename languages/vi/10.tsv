@@ -228,9 +228,9 @@
 2928	Gạch nối từ tự động không tìm thấy điểm ngắt nào trong các từ mẫu của ngôn ngữ {0}.
 2929	Chỉ mục liệt kê thuật ngữ “{0}” trong {1} mục; chỉ mục in gộp các trang của chúng vào một mục.
 2930	Chỉ mục in đang bật, nhưng sách không đánh dấu thuật ngữ chỉ mục nào; không có chỉ mục nào được in.
-2931	Mục chỉ mục “{0}” nêu một nơi không có trong sách in; mục này không có số trang ở đó.
-2932	Mục chỉ mục “{0}” lại trỏ đến {1}, nơi một vị trí trước đó đã nêu; chỉ mục in chỉ nêu trang đó một lần.
-2933	Mục chỉ mục “{0}” trỏ đến {1}, nơi sách không đánh dấu thuật ngữ chỉ mục nào; chỉ mục in lược bỏ trang đó.
+2931	Mục “{0}” trong chỉ mục nêu một nơi không có trong sách in; mục này không có số trang ở đó.
+2932	Mục “{0}” trong chỉ mục lại trỏ đến {1}, nơi một vị trí trước đó đã nêu; chỉ mục in chỉ nêu trang đó một lần.
+2933	Mục “{0}” trong chỉ mục trỏ đến {1}, nơi sách không đánh dấu thuật ngữ chỉ mục nào; chỉ mục in lược bỏ trang đó.
 2934	Nhãn trang của chỉ mục in không ổn định: số trang mà một số mục nêu có thể khác với trang chứa thuật ngữ.
 2935	Sách không có phần chỉ mục; chỉ mục in nằm trong một tài liệu riêng sau tài liệu cuối, dưới đề mục chỉ mục của cấu hình.
 2936	{0} Bản in trình bày văn bản bằng phông chữ đã cài đặt này, và bộ máy in không thể loại khỏi PDF phông chữ mà nó dùng để vẽ. Chọn phông chữ khác trước khi phân phối PDF.
@@ -269,12 +269,12 @@
 2969	Chỉ mục
 2970	Ghi chú
 2971	Biểu thức vị trí bắt đầu đọc “{0}” không chọn phần tử nào; PDF mở ở trang đầu.
-2972	Danh tính của điểm neo hiệu chuẩn không rõ ràng.
+2972	Không xác định được duy nhất một điểm neo hiệu chuẩn.
 2973	Cước chú {0}
 2974	Nhãn trang in không phải dạng số cần được hiệu chuẩn.
 2975	Ánh xạ không cho ra số thứ tự trang PDF vật lý dương.
 2976	Việc duyệt phép chiếu cần có tài liệu.
-2977	Danh tính của mốc trang nguồn không rõ ràng.
+2977	Không xác định được duy nhất một mốc trang nguồn.
 2978	Thiếu mốc trang nguồn.
 2979	Ghi chú không được tham chiếu {0}
 2980	Một tệp đính kèm được giữ lại của dự án xung đột với mục hiện tại: {0}

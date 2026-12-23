@@ -35,7 +35,7 @@
 4835	Atribut referensi terduplikasi; gunakan referensi yang tidak ambigu.
 4836	Mencari tag atau kurung sumber pasangan…
 4837	Menelusuri referensi sumber lokal…
-4838	Sumber atau kursor berubah; coba lagi Lompat ke baris dari editor saat ini.
+4838	Sumber atau kursor berubah; coba lagi Buka baris dari editor saat ini.
 4839	{0} · {1} · sumber {2}:{3}
 4840	Pengindeksan kurung CSS mencapai batas wilayahnya. Gunakan koordinat sumber eksplisit.
 4841	Tempatkan kursor pada pembatas CSS yang berpasangan.
@@ -72,11 +72,11 @@
 4872	Temukan di sumber mentah saat ini
 4873	Perbaiki draf XHTML aktif sebelum mengubah bahasanya.
 4874	Perbaiki draf sumber yang tidak valid sebelum mengubah struktur.
-4875	Perbaiki draf sumber yang tidak valid sebelum mentransformasikannya.
+4875	Perbaiki draf sumber yang tidak valid sebelum mengubahnya.
 4876	Format sumber
 4877	Format atribut XHTML tanpa mengubah teks
-4878	Lompat ke tag XML atau kurung CSS pasangan
-4879	Lompat ke baris dan kolom sumber
+4878	Buka tag XML atau kurung CSS pasangan
+4879	Buka baris dan kolom sumber
 4880	Pencocokan tag memerlukan sumber XML atau XHTML.
 4881	Buka referensi sumber lokal
 4882	Buka sumber lembar gaya
@@ -113,7 +113,7 @@
 4913	Normalkan kelas pemformatan yang dibuat otomatis
 4914	Hapus tag penutup
 4915	Hapus tag pembuka
-4916	Pilih teks yang akan diformat terlebih dahulu.
+4916	Pilih teks yang akan diformat dahulu.
 4917	Pilihan memotong karakter Unicode.
 4918	Pilihan sumber sudah usang.
 4919	Sumber ini mendeklarasikan URI dasar. Gunakan Buku untuk menavigasi sumber dayanya; resolusi relatif tidak diasumsikan.
@@ -198,19 +198,19 @@
 4998	Normalisasi Unicode kanonis
 4999	{0} · {1} menjadi {2}
 5000	Uraikan ligatur presentasi
-5001	Gabungkan baris yang tampaknya dipecah OCR
+5001	Gabungkan baris yang kemungkinan terputus oleh OCR
 5002	Tempatkan satu kursor dalam teks isi XHTML untuk menyisipkan karakter ini.
-5003	Tanda baca sederhana
-5004	Dibiarkan seperti tertulis: tanda kutip untuk bahasa teks ini tidak diketahui. Deklarasikan bahasanya atau pilih tanda baca sederhana.
+5003	Tanda baca polos
+5004	Dibiarkan seperti tertulis: tanda kutip untuk bahasa teks ini tidak diketahui. Deklarasikan bahasanya atau pilih tanda baca polos.
 5005	Dibiarkan seperti tertulis: tanda kutip ini tidak memiliki pasangan, atau dapat membuka maupun menutup kutipan.
-5006	Hapus tanda hubung diskresioner
+5006	Hapus tanda hubung opsional
 5007	Pilih konvensi tanda kutip yang eksplisit untuk bahasa ini.
 5008	Pilih teks penulis atau pilih sumber daya HTML saat ini sebagai cakupan koreksi.
 5009	Transliterasi Serbia
 5010	Perubahan huruf besar/kecil
 5011	Teks tidak dapat diubah karena XHTML tidak tersusun dengan benar di baris {0}, kolom {1}. Tidak ada yang diubah.
 5012	Dibiarkan seperti tertulis: perubahan akan memindahkan markup di dalam teks ini.
-5013	Periksa kata ini: sebuah prefiks mungkin berakhir di dalam lj, nj, atau dž, yang dibaca sebagai satu huruf.
+5013	Periksa kata ini: sebuah awalan mungkin berakhir di dalam lj, nj, atau dž, yang dibaca sebagai satu huruf.
 5014	Dibiarkan seperti tertulis: kata ini memiliki karakter di luar alfabet Serbia, seperti kata asing, rumus, atau nama dengan angka.
 5015	Periksa kata ini: mungkin angka Romawi, yang tetap ditulis dengan huruf Latin.
 5016	Pratinjau melebihi batas koreksi. Pilih rentang yang lebih kecil.
@@ -218,12 +218,12 @@
 5018	Apostrof lurus
 5019	Tanda kutip lurus
 5020	Tiga titik
-5021	Pilih spasi tanpa putus atau tanda hubung lunak diskresioner.
+5021	Pilih spasi tanpa putus atau tanda hubung lunak opsional.
 5022	Normalkan spasi kosong
 5023	Lisensi yang disertakan hilang.
 5024	Penampilan: {0} · pemrosesan lokal
 5025	BookProof
-5026	Tersedia di tampilan Desain atau Terbagi; kode sumber bersifat kontinu.
+5026	Tersedia di tampilan Desain atau Terbagi; kode sumber bersambung.
 5027	Buku
 5028	book.css
 5029	{0} · {1} · {2} · {3} · {4}
@@ -232,7 +232,7 @@
 5032	Navigasi perubahan gagal: {0}
 5033	 · sumber yang diperiksa terpilih
 5034	Tampilan sumber mentah. Perubahan semantik disebutkan di Perubahan; gunakan Desain atau Terbagi untuk tanda perbedaan visual.
-5035	Alur editor kontinu tidak memiliki nomor lembar hasil render.
+5035	Alur editor bersambung tidak memiliki nomor lembar hasil render.
 5036	Tidak dapat membuka sumber daya: {0}
 5037	Demo
 5038	Demo tidak dapat dimuat: {0}
@@ -244,7 +244,7 @@
 5044	Tampilkan kertas dokumen gelap tanpa mengubah warna buku atau pindaian PDF.
 5045	{0} · {1}
 5046	Dokumen
-5047	Panel yang diedit ini menampilkan drafnya atau pratinjau valid terakhir tanpa tanda perbedaan yang diterapkan. Perbandingan dan Perubahan memakai sumber yang diterapkan.
+5047	Panel yang diedit ini menampilkan drafnya atau pratinjau valid terakhir tanpa tanda perbedaan dari teks yang diterapkan. Perbandingan dan Perubahan memakai sumber yang diterapkan.
 5048	Dapat diedit · draf bersama
 5049	Font
 5050	Bantuan

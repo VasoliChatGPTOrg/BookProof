@@ -161,7 +161,7 @@
 1361	Đang chuẩn bị bản xem trước tối ưu hóa kiểu…
 1362	Xem lại chính xác các thay đổi mã nguồn được đề xuất. Hủy giữ nguyên bản hiệu đính. Áp dụng ghi tất cả trong một lần; Hoàn tác sẽ khôi phục bản hiệu đính trước đó.
 1363	Gợi ý tái cấu trúc
-1364	Chọn một mẫu đoạn văn lặp lại và chấp thuận tên kiểu mới cho mẫu đó. Bản xem trước hiển thị CSS dùng chung và chính xác các thay đổi XHTML. CSS đã nhập được giữ nguyên. Việc áp dụng tạo một giao dịch duy nhất có thể đảo lại.
+1364	Chọn một mẫu đoạn văn lặp lại và chấp thuận tên kiểu mới cho mẫu đó. Bản xem trước hiển thị CSS dùng chung và chính xác các thay đổi XHTML. CSS đã nhập được giữ nguyên. Việc áp dụng là một bước duy nhất có thể hoàn tác.
 1365	Phạm vi
 1366	Tên cho kiểu được chấp thuận
 1367	Thuộc tính đã gỡ bỏ: {0} · Span đã gỡ bỏ: {1} · Span đã gộp: {2} · Quy tắc thừa đã gỡ bỏ: {3} · Mẫu đã hợp nhất: {4} · Đã bỏ qua: {5}
@@ -181,14 +181,14 @@
 1381	Đã chèn dấu ngoặc kép.
 1382	Quy ước ngoặc kép
 1383	Ngoặc kép kiểu Anh
-1384	Ngoặc đơn kiểu Anh
+1384	Nháy đơn kiểu Anh
 1385	Ngoặc kép góc
 1386	Dưới-trên (Trung Âu)
 1387	Dưới-trên (Serbia, Đức)
 1388	Ngoặc kép góc đảo
 1389	Ngoặc góc đơn
 1390	Ngoặc kép thẳng
-1391	Ngoặc đơn thẳng
+1391	Nháy đơn thẳng
 1392	Dùng quy ước của ngôn ngữ
 1393	Gỡ bỏ gạch nối tùy chọn
 1394	Gỡ bỏ gạch nối mềm tùy chọn
@@ -237,7 +237,7 @@
 1437	Bỏ qua
 1438	Nơi dùng {0}
 1439	Lớp
-1440	Hiệu quả ở lần dùng đầu tiên
+1440	Tác dụng ở lần dùng đầu tiên
 1441	Sách không có lớp nào.
 1442	Tìm nơi dùng…
 1443	Đi đến lần dùng đầu
@@ -245,7 +245,7 @@
 1445	Sửa đổi định nghĩa…
 1446	Không biểu định kiểu nào của sách định nghĩa lớp này.
 1447	Danh mục kiểu không có kiểu cho lớp này nên lớp được chỉnh sửa trong biểu định kiểu của nó.
-1448	Không phần tử nào mang lớp này nên không có hiệu quả để hiển thị.
+1448	Không phần tử nào mang lớp này nên không có tác dụng nào để hiển thị.
 1449	Mở quy tắc
 1450	Đã mở {0} từ danh mục lớp.
 1451	{0} có lỗi hoặc đã thay đổi kể từ khi các lớp được đọc, nên không có gì được mở.
@@ -294,7 +294,7 @@
 1494	Được {0} phần tử trong sách này sử dụng; khi lưu, tất cả đều thay đổi.
 1495	Đã nhập {0} định nghĩa kiểu từ {1}; Hoàn tác sẽ gỡ bỏ chúng.
 1496	Đã gộp {0} kiểu vào {1}; {2} tham chiếu đã chuyển, và Hoàn tác sẽ khôi phục.
-1497	Phán đoán về sở thích\nKiểu có tên giữ cho sách của bạn nhất quán.
+1497	Phán đoán sở thích\nKiểu có tên giữ cho sách của bạn nhất quán.
 1498	{0} → {1} · {2}
 1499	Thay đổi chỉ chạy sau Xem trước và Áp dụng. Chọn ngôn ngữ cho dấu ngoặc kép, việc gắn từ và quy tắc OCR; văn bản gắn thẻ ngôn ngữ khác được giữ nguyên. Văn bản không gắn nhãn dùng ngôn ngữ đã chọn. Tiếng Anh, Serbia, Đức và Pháp có quy ước ngoặc kép mặc định. Mã, tham chiếu và mã đánh dấu được bảo vệ.
 1500	Thẻ ngôn ngữ

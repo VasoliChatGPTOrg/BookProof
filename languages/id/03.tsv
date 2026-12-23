@@ -103,7 +103,7 @@
 703	Gagal menutup dokumen: {0}
 704	Tutup yang lain
 705	{0} ditutup · sumber daya EPUB dipertahankan
-706	Ambangkan
+706	Apungkan
 707	Draf tidak valid dan belum diterapkan. Perbaiki sumbernya sebelum Terapkan, Simpan, atau Ekspor.
 708	Maksimalkan editor
 709	Pindahkan tab ke kiri
@@ -154,7 +154,7 @@
 754	Tutup tab dokumen saat ini
 755	Preferensi tampilan Kode dan Terbagi diperbarui
 756	Tampilan Kode: HTML XML CSS
-757	Bandingkan membaca seluruh buku melintasi batas file XHTML. Beralih ke Edit untuk melihat hanya sumber daya HTML saat ini.
+757	Ruang kerja Bandingkan membaca seluruh buku melintasi batas file XHTML. Beralih ke Edit untuk melihat hanya sumber daya HTML saat ini.
 758	Tata letak berkelanjutan
 759	File HTML saat ini
 760	Tampilan Desain · pratinjau XHTML
@@ -203,7 +203,7 @@
 803	Tidak ada dokumen di jendela tersendiri.
 804	Tambatkan lagi
 805	Seret ke tab dokumen untuk mengembalikan dokumen ke panel
-806	Pilih dokumen buku yang terbuka untuk diambangkan.
+806	Pilih dokumen buku yang terbuka untuk diapungkan.
 807	{0} · {1}{2} · lokasi dipilih
 808	Elemen ini tidak memiliki blok yang terlihat di Desain. Gunakan Kode untuk memeriksa sumbernya.
 809	Aktifkan/nonaktifkan pengguliran tertaut Kode dan Desain
@@ -267,7 +267,7 @@
 867	Masukkan nama file tanpa folder, dengan huruf, angka, tanda hubung, garis bawah, dan titik.
 868	Masukkan label halaman cetak.
 869	Masukkan label untuk entri.
-870	Pilih dokumen atau fragmen yang ditautkan entri.
+870	Pilih dokumen atau fragmen yang dituju entri ini.
 871	Pertahankan ekstensi {0} agar jenis file tidak berubah.
 872	Buka revisi EPUB untuk menambah, mengganti nama, menghapus, atau mengubah urutan filenya.
 873	Buka revisi EPUB untuk mengedit metadata paketnya.
@@ -293,7 +293,7 @@
 893	{0} tidak memakai {1}, yang diperlukan isi {2} agar tampak dan berfungsi sama. Tambahkan dahulu di sana.
 894	{0} harus menyisakan setidaknya satu blok. Gabungkan dokumen untuk memindahkan semuanya.
 895	Awalan {0} memiliki arti lain di {1}, sehingga isi ini tidak dapat dipindahkan ke sana.
-896	{0} adalah bagian dari kontainer EPUB dan tidak dapat diganti nama atau dihapus.
+896	{0} adalah bagian dari kontainer EPUB dan tidak dapat diganti namanya atau dihapus.
 897	{0} masih dirujuk {1} kali, misalnya dari {2}. Ubah atau hapus dahulu referensi itu.
 898	File buku berubah sebelum operasi diterapkan. Coba lagi.
 899	{0} adalah dokumen navigasi, yang diperlukan buku EPUB 3.

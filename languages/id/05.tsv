@@ -11,10 +11,10 @@
 1211	Buka masalah validasi berikutnya dalam daftar
 1212	Tidak ada masalah validasi dalam daftar. Jalankan Validasi atau pilih keparahan atau kategori lain.
 1213	Tidak ada temuan aksesibilitas dalam daftar. Jalankan audit aksesibilitas atau ubah filter.
-1214	Daftar masalah validasi dengan semua tingkat keparahan
-1215	Daftar kesalahan validasi saja
-1216	Daftar peringatan validasi saja
-1217	Daftar saran validasi saja
+1214	Tampilkan masalah validasi dari semua tingkat keparahan
+1215	Tampilkan kesalahan validasi saja
+1216	Tampilkan peringatan validasi saja
+1217	Tampilkan saran validasi saja
 1218	Jalankan EPUBCheck
 1219	EPUBCheck tidak disertakan dalam build ini. Pemeriksaan internal BookProof bukan EPUBCheck dan tidak pernah melaporkan hasilnya; jalankan EPUBCheck secara terpisah sebelum menerbitkan.
 1220	Batalkan validasi yang sedang berjalan
@@ -154,18 +154,18 @@
 1354	Optimalisasi gaya diterapkan pada {0} file. Urungkan tersedia.
 1355	Sebelum
 1356	Pembersihan konservatif
-1357	Konsolidasikan pemformatan buatan
+1357	Konsolidasikan pemformatan buatan otomatis
 1358	Seluruh EPUB
-1359	Lihat pratinjau pembersihan gaya buatan dalam cakupan yang dipilih. Gaya penulis, semantik, dan teks dipertahankan. Kasus yang tidak pasti dilewati. Mode refaktor mengusulkan gaya bernama dan selalu meminta persetujuan.
+1359	Lihat pratinjau pembersihan gaya buatan otomatis dalam cakupan yang dipilih. Gaya penulis, semantik, dan teks dipertahankan. Kasus yang tidak pasti dilewati. Mode refaktor mengusulkan gaya bernama dan selalu meminta persetujuan.
 1360	Mode optimalisasi
 1361	Menyiapkan pratinjau optimalisasi gaya…
-1362	Tinjau perubahan sumber persis yang diusulkan. Batal membiarkan revisi tidak berubah. Terapkan memasukkan semuanya sekaligus; Urungkan memulihkan revisi sebelumnya.
+1362	Tinjau perubahan persis yang diusulkan pada sumber. Batal membiarkan revisi tidak berubah. Terapkan memasukkan semuanya sekaligus; Urungkan memulihkan revisi sebelumnya.
 1363	Saran refaktor
 1364	Pilih pola paragraf yang berulang dan setujui nama gaya barunya. Pratinjau menampilkan CSS bersama dan perubahan XHTML yang persis. CSS yang diimpor tetap utuh. Penerapannya membuat satu transaksi yang dapat dibatalkan.
 1365	Cakupan
 1366	Nama gaya yang disetujui
 1367	Properti dihapus: {0} · Span dihapus: {1} · Span digabungkan: {2} · Aturan tak terpakai dihapus: {3} · Pola dikonsolidasikan: {4} · Dilewati: {5}
-1368	Paragraf yang dipilih kini memulai halaman baru di pembaca berhalaman; Urungkan menghapus hentian ini.
+1368	Paragraf yang dipilih kini memulai halaman baru di aplikasi pembaca dengan tampilan berhalaman; Urungkan menghapus hentian ini.
 1369	Paragraf yang dipilih diratakan dengan kelas CSS yang dapat dipakai ulang · Urungkan memulihkannya
 1370	Perubahan paragraf tidak dapat diterapkan: {0}
 1371	Gaya paragraf diterapkan · CSS dapat dipakai ulang · Urungkan tersedia
@@ -220,7 +220,7 @@
 1420	Pilih paragraf di sumber aktif dahulu.
 1421	{0} · paragraf {1}{2}{3}
 1422	{0} · {1} paragraf dipilih
-1423	Teks yang dipilih
+1423	Teks terpilih
 1424	[tanda hubung lunak]
 1425	Spasi sesudah
 1426	Spasi sebelum
@@ -232,7 +232,7 @@
 1432	Tambah
 1433	{0} — bentrok dengan {1}
 1434	Tambah sebagai salinan
-1435	Setiap definisi divalidasi sebelum ada yang berubah. Definisi yang bentrok awalnya diatur sebagai salinan dengan kelas baru sehingga gaya yang ada tetap; Ganti mempertahankan kelas yang ada dan referensinya. Impor ini satu langkah Urungkan.
+1435	Setiap definisi divalidasi sebelum ada yang berubah. Definisi yang bentrok awalnya diatur sebagai salinan dengan kelas baru sehingga gaya yang ada tetap; Ganti mempertahankan kelas yang ada dan referensinya. Seluruh impor menjadi satu langkah Urungkan.
 1436	Ganti definisi yang ada
 1437	Lewati
 1438	Kemunculan {0}
@@ -276,7 +276,7 @@
 1476	{0} referensi {1} diganti dengan {2}; Urungkan memulihkannya.
 1477	Ganti
 1478	Dokumen saat ini ({0})
-1479	Hanya kelas gaya yang dipilih yang berubah pada setiap elemen yang cocok. Kelas lain, gaya sebaris, dan penyesuaian lokal dipertahankan, dan penggantian ini satu langkah Urungkan.
+1479	Hanya kelas gaya yang dipilih yang berubah pada setiap elemen yang cocok. Kelas lain, gaya sebaris, dan penyesuaian lokal dipertahankan, dan seluruh penggantian menjadi satu langkah Urungkan.
 1480	Elemen yang cocok
 1481	Dipertahankan: {0} · paragraf {1} · <{2}> {3} (gaya pengganti memerlukan tag lain)
 1482	Ganti gaya
@@ -286,7 +286,7 @@
 1486	Perbarui gaya bersama {0} ({1}) dari {2} paragraf yang dipilih. Gaya ini dipakai oleh {3} elemen di seluruh buku. Hanya properti lokal yang dicentang yang dipindahkan ke gaya; bidang campuran memerlukan nilai eksplisit. Penyesuaian lokal yang independen dipertahankan. Batal membiarkan buku tidak berubah.
 1487	Buku berubah saat penggunaan gaya terbuka; buka Penggunaan gaya lagi.
 1488	{0} dipakai oleh {1} paragraf
-1489	Menghitung setiap elemen buku yang diterapkan yang memakai kelas setiap gaya, termasuk pemakaian sebaris dan elemen dengan beberapa kelas. Paragraf tanpa kelas gaya memakai gaya default tagnya.
+1489	Menghitung semua elemen yang memakai kelas setiap gaya dalam isi buku yang telah diterapkan, termasuk pemakaian sebaris dan elemen dengan beberapa kelas. Paragraf tanpa kelas gaya memakai gaya default tagnya.
 1490	Gaya ini tidak dipakai di buku.
 1491	{0} — {1} pemakaian
 1492	Pemakaian gaya di {0}, paragraf {1}, dibuka.

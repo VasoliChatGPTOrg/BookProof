@@ -1,6 +1,6 @@
 301	ID phân đoạn không rõ ràng trong mã nguồn đích hiện tại: {0}
 302	Thiếu ID phân đoạn trong mã nguồn đích hiện tại: {0}
-303	Tài nguyên này chỉ đọc: {0}
+303	Tài nguyên này ở chế độ chỉ đọc: {0}
 304	Mã nguồn khai báo bảng mã “{0}” mà BookProof không đọc được. Hãy lưu tệp dưới dạng UTF-8 hoặc khai báo bảng mã được hỗ trợ. Chưa nhập gì.
 305	Dùng tham chiếu cục bộ viết đầy đủ, không có khoảng trắng ở đầu hay cuối.
 306	Phần tử gốc XHTML
@@ -10,9 +10,9 @@
 310	Thẻ mở “{0}” ở dòng {1} vị trí {2} không khớp với thẻ đóng “{3}”.
 311	Tệp kết thúc đột ngột. Các phần tử sau chưa được đóng: {0}.
 312	Tệp kết thúc đột ngột khi đang phân tích {0}.
-313	Không chờ đợi “{0}” ở đây. Cần có “{1}” hoặc “{2}”.
-314	Không chờ đợi “{0}” ở đây. Cần có “{1}”.
-315	Không chờ đợi “{0}” ở đây. Cần có khoảng trắng.
+313	“{0}” không đúng chỗ. Cần có “{1}” hoặc “{2}”.
+314	“{0}” không đúng chỗ. Cần có “{1}”.
+315	“{0}” không đúng chỗ. Cần có khoảng trắng.
 316	“{0}”, giá trị thập lục phân {1}, là ký tự không hợp lệ trong thuộc tính.
 317	“{0}”, giá trị thập lục phân {1}, là ký tự không hợp lệ.
 318	Tên không thể bắt đầu bằng ký tự “{0}”, giá trị thập lục phân {1}.
@@ -45,7 +45,7 @@
 345	Không đủ dung lượng đĩa cho “{0}”.
 346	Không đủ dung lượng đĩa.
 347	Không thể đọc quá điểm cuối của luồng.
-348	Một phần đầu tệp cục bộ bị hỏng.
+348	Phần đầu tệp cục bộ (local file header) bị hỏng.
 349	Không tìm thấy bản ghi cuối thư mục trung tâm (End of Central Directory).
 350	Tổng kiểm CRC32 của dữ liệu đã giải nén không khớp với giá trị trong tệp lưu trữ.
 351	Mục trong tệp lưu trữ được nén bằng phương pháp không được hỗ trợ.
@@ -63,8 +63,8 @@
 363	Không nhận ra chuỗi thoát \\{0}.
 364	Chữ số thập lục phân thiếu hoặc không hợp lệ.
 365	Thuộc tính không rõ “{0}”.
-366	Tham chiếu đến số nhóm chưa xác định {0}.
-367	Tham chiếu đến tên nhóm chưa xác định “{0}”.
+366	Tham chiếu đến số nhóm chưa được định nghĩa {0}.
+367	Tham chiếu đến tên nhóm chưa được định nghĩa “{0}”.
 368	Tên nhóm không hợp lệ: tên nhóm phải bắt đầu bằng một ký tự từ.
 369	Không nhận ra cấu trúc nhóm.
 370	Bộ máy biểu thức chính quy đã hết thời gian chờ khi khớp mẫu với chuỗi đầu vào. Có nhiều nguyên nhân, chẳng hạn đầu vào rất lớn hoặc quay lui quá nhiều do lượng từ lồng nhau, tham chiếu ngược và các yếu tố khác.
@@ -126,12 +126,12 @@
 426	{0} · {1}
 427	Áp dụng
 428	[dấu cách không ngắt]
-429	Chọn các thay thế để áp dụng
+429	Chọn các mục thay thế để áp dụng
 430	Vị trí nguồn {0}: {1} · {2} → {3}
 431	HTML hiện tại
 432	Chèn
 433	Ngôn ngữ
-434	Chưa xác định
+434	Chưa chỉ định
 435	Phần hiện tại
 436	Toàn bộ sách
 437	Xuất…
@@ -214,7 +214,7 @@
 514	Thêm từ điển…
 515	Gỡ bỏ từ điển
 516	Số mục từ tìm thấy cho “{1}”: {0}.
-517	Không từ điển đã nhập nào của ngôn ngữ này có “{0}”. Điều đó không có nghĩa từ này là lỗi.
+517	Không có từ điển đã nhập nào của ngôn ngữ này chứa “{0}”. Điều đó không có nghĩa từ này là lỗi.
 518	Không thể tra trong tất cả các từ điển.
 519	Chưa nhập từ điển nào cho ngôn ngữ này ({0}). Thêm một từ điển StarDict để tra từ.
 520	chưa đặt ngôn ngữ

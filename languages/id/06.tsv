@@ -116,7 +116,7 @@
 1616	Penggunaan gaya tidak dapat diverifikasi selama skrip atau XML yang tidak terbaca mungkin merujuknya.
 1617	{0}: {1}
 1618	{0} diwarisi dari {1}
-1619	{0} ditentukan
+1619	ditentukan {0}
 1620	Pemformatan paragraf
 1621	Impor desain buku
 1622	Gaya
@@ -133,7 +133,7 @@
 1633	Gunakan warna desain
 1634	Karakter yang mirip
 1635	Kiril → Latin
-1636	Satukan pemenggalan
+1636	Satukan penggalan
 1637	Latin → Kiril
 1638	Ligatur
 1639	Tanda kutip
@@ -142,7 +142,7 @@
 1642	Pembersihan spasi kosong
 1643	diterapkan: {0} {{ {1} }} · {2}:{3}
 1644	dikalahkan: {0} {{ {1} }} · {2}:{3}
-1645	{0}, dihitung {1}, ditentukan {2} {3}
+1645	{0}, terhitung {1}, ditentukan {2} {3}
 1646	Buka aturan: {0}
 1647	Ubah gaya…
 1648	Terapkan warna
@@ -196,7 +196,7 @@
 1696	 · blok {0}, teks {1}
 1697	{0} · {1} · {2}:{3} · {4}
 1698	Opsi pencarian
-1699	Pencocokan literal mempertahankan karakter Unicode secara persis. Kata utuh menganggap huruf, tanda, angka, dan garis bawah Unicode sebagai karakter kata. Regex memakai pencocokan UTF-16 .NET yang tidak bergantung budaya dengan jangkar multibaris, tanpa titik satu baris implisit, dan batas waktu {0} ms. Aksen tidak dihapus dan normalisasi tidak dilakukan. Perubahan memakai filter cuplikannya sendiri yang mengabaikan kapitalisasi.
+1699	Pencocokan literal mempertahankan karakter Unicode secara persis. Kata utuh menganggap huruf, tanda, angka, dan garis bawah Unicode sebagai karakter kata. Regex memakai pencocokan UTF-16 .NET yang tidak bergantung pada budaya dengan jangkar multibaris, titik yang tidak otomatis mencocokkan ganti baris, dan batas waktu {0} ms. Aksen tidak dihapus dan normalisasi tidak dilakukan. Perubahan memakai filter cuplikannya sendiri yang mengabaikan kapitalisasi.
 1700	sumber mentah termasuk draf · membuka Kode
 1701	Sumber mentah
 1702	teks koreksi hasil render dari sumber/draf yang valid · membuka editor aktif (rentang Kode dapat memuat markup)
@@ -207,7 +207,7 @@
 1707	{0} · {1} · {2} · Unicode, tanpa normalisasi
 1708	 · {0}
 1709	 · {0} sumber daya dilewati
-1710	 · {0} kecocokan melintasi batas file/batas buatan atau tidak memiliki rentang sumber yang andal
+1710	 · {0} kecocokan melintasi batas file/batas buatan otomatis atau tidak memiliki rentang sumber yang andal
 1711	 · {0} sumber daya tidak terbaca
 1712	Abaikan kapitalisasi
 1713	Literal

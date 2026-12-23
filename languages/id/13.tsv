@@ -23,7 +23,7 @@
 3623	Buku ini tidak memiliki sitasi yang teridentifikasi atau rekaman yang disertakan secara eksplisit. Tautkan sitasi atau pilih rekaman di Pengaturan daftar pustaka.
 3624	Gaya ini menghasilkan entri kosong untuk setiap rekaman yang disitasi, sehingga daftar pustaka tidak disisipkan. Lengkapi metadata rekaman atau pilih gaya lain.
 3625	Tempatkan kursor di lokasi daftar pustaka, jangan memilih teks.
-3626	Dokumen ini menulis XHTML dengan prefiks namespace; daftar pustaka hanya dapat disisipkan dalam dokumen yang memakai namespace XHTML default.
+3626	Dokumen ini menulis XHTML dengan awalan namespace; daftar pustaka hanya dapat disisipkan dalam dokumen yang memakai namespace XHTML default.
 3627	Buku ini tidak memiliki dokumen spine yang dapat diedit untuk memuat daftar pustaka.
 3628	Gaya sitasi “{0}” tidak mendefinisikan daftar pustaka. Pilih gaya yang memiliki daftar pustaka.
 3629	Untuk menambah sitasi, tempatkan kursor dalam teks paragraf atau blok teks lain, di luar tag atau tautan.
@@ -42,7 +42,7 @@
 3642	“{0}” menghasilkan teks kosong dengan gaya ini karena metadatanya tidak ada.
 3643	Tidak ada lokal sitasi yang cocok dengan bahasa: {0}.
 3644	Tidak ada lokal sitasi yang mendefinisikan istilah “{0}”; istilah itu tidak menghasilkan teks.
-3645	Sebuah sitasi merujuk “{0}”, yang tidak ada dalam data bibliografi; rujukan itu dilewatkan.
+3645	Sebuah sitasi merujuk ke “{0}”, yang tidak ada dalam data bibliografi; rujukan itu tidak disertakan.
 3646	Baris {1}: atribut gaya “{0}” tidak didukung dan tidak berpengaruh.
 3647	Baris {1}: elemen gaya “{0}” tidak didukung dan tidak menghasilkan teks.
 3648	Baris {1}: setelan gaya “{0}” tidak didukung; nilai default berlaku.
@@ -62,7 +62,7 @@
 3662	Lebih dari {0} item bibliografi tidak dapat dirender sekaligus.
 3663	{0} ditambahkan pada “{1}” di halaman PDF {2}.
 3664	Diimpor dari penanda buku: {0} ditambahkan, {1} sudah tercatat, {2} sesuai dengan lokasi yang ada, {3} bertentangan dengannya, {4} tidak ditempatkan, {5} bukan label skema.
-3665	{0} rentang ditambahkan tanpa akhirnya, yang tidak dapat dijangkarkan.
+3665	{0} rentang ditambahkan tanpa titik akhirnya, yang tidak dapat dijangkarkan.
 3666	{0} penanda referensi menyebut skema lain ({1}).
 3667	Teks ini tidak dimuat.
 3668	Tempatkan kursor dalam teks dokumen yang termasuk urutan baca, bukan di dalam tag.
@@ -80,7 +80,7 @@
 3680	{0} = {1} (lokasi sama)
 3681	Label ini tidak lagi berada di satu lokasi, atau padanannya sudah dicatat.
 3682	Kedua label berada di lokasi yang sama dalam teks.
-3683	persegi pada halaman pindaian dicatat
+3683	persegi panjang pada halaman pindaian dicatat
 3684	OCR membaca {0} halaman tanpa lapisan teks; {1} tidak dapat dibaca.
 3685	Tesseract OCR tidak terpasang, sehingga halaman tanpa lapisan teks tidak dapat dibaca.
 3686	Bahasa OCR untuk halaman tanpa lapisan teks (kode Tesseract, seperti deu+lat)
@@ -112,7 +112,7 @@
 3712	Daftar pustaka memuat data yang rusak atau tidak dikodekan sebagai UTF-8.
 3713	Label tidak dapat ditulis dalam skema referensi ini.
 3714	Dokumen terpilih memiliki draf tertunda. Terapkan atau buang draf itu sebelum mengutip, agar penunjuk lokasi sesuai dengan teks yang disitasi.
-3715	Skema tidak dapat didefinisikan: namanya harus berupa teks biasa dan prefiksnya harus menjaga label tetap terbaca.
+3715	Skema tidak dapat didefinisikan: namanya harus berupa teks biasa dan awalannya harus menjaga label tetap terbaca.
 3716	Skema referensi tidak lagi didefinisikan. Buka kembali koordinat sumber dan coba lagi.
 3717	Skema referensi tidak lagi didefinisikan dalam proyek ini.
 3718	Sistem referensi berubah. Buka kembali dan coba lagi.
@@ -263,7 +263,7 @@
 3863	Catatan kaki/akhir
 3864	Kelompokkan perubahan menurut file
 3865	Abaikan tanda hubung lunak
-3866	Abaikan tanda hubung diskresioner U+00AD saat membandingkan teks. Tanda hubung biasa tetap diperhitungkan. Tanda hubung lunak dalam sumber dipertahankan.
+3866	Abaikan tanda hubung opsional U+00AD saat membandingkan teks. Tanda hubung biasa tetap diperhitungkan. Tanda hubung lunak dalam sumber dipertahankan.
 3867	Abaikan spasi kosong
 3868	Bandingkan token teks semantik tanpa token spasi kosong. Batas kata, huruf besar/kecil, tanda baca, dan angka tetap diperhitungkan. Teks buku dan spasi kosong yang diekspor tidak berubah.
 3869	Sertakan teks tersembunyi
@@ -289,7 +289,7 @@
 3889	Diverifikasi manual dengan halaman PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
 3890	Verifikasi PDF sebelumnya usang untuk perubahan/konteks ini. Verifikasi lagi setelah memeriksa pindaian.
 3891	{0}: {1}
-3892	Perbandingan yang diterapkan · draf revisi tidak dilokalisasi
+3892	Perbandingan yang diterapkan · lokasi draf revisi tidak ditentukan
 3893	Perubahan {0} · {1} · Diterapkan
 3894	Mempertahankan teks revisi dan menandai perubahan sebagai ditinjau; tidak ada yang disalin ke arah mana pun.
 3895	Terapkan & lanjut

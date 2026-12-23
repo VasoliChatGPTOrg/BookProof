@@ -5,7 +5,7 @@
 2105	Ekspresi XPath “{0}” cocok dengan lebih dari {1} elemen dalam satu dokumen atau {2} dalam buku. Persempit sebelum digunakan untuk keluaran.
 2106	Ekspresi XPath “{0}” menguji lebih dari {1} ekspresi reguler yang berbeda. Persempit sebelum digunakan untuk keluaran.
 2107	Ekspresi XPath “{0}” meneruskan “{1}” dengan flag “{2}” ke re:test, yang bukan ekspresi reguler dengan flag g dan i.
-2108	Ekspresi XPath “{0}” berhenti: ekspresi reguler “{1}” berjalan lebih dari {2} md pada satu teks.
+2108	Ekspresi XPath “{0}” berhenti: ekspresi reguler “{1}” berjalan lebih dari {2} ms pada satu teks.
 2109	Ekspresi XPath “{0}” menggunakan awalan “{1}”, yang tidak didefinisikan. Awalan yang didefinisikan adalah {2}.
 2110	Ekspresi XPath “{0}” memilih teks, atribut, atau simpul lain yang bukan elemen.
 2111	Ekspresi XPath “{0}” menggunakan variabel “{1}”; deteksi struktur tidak memiliki variabel.
@@ -68,8 +68,8 @@
 2168	File bertag: {0} elemen struktur ({1}).
 2169	Sampul tersemat memerlukan nama file yang valid dan gambar yang didukung berukuran paling besar 1 MiB.
 2170	Tanggal terbit “{0}” bukan tanggal seperti 2026-05-01. PDF tidak menyatakan tanggal terbit.
-2171	Halaman yang dipilih tidak dinyatakan. Sebutkan dalam rentang halaman kustom, seperti 5-9, 12 atau 20-, atau pilih semua halaman.
-2172	“{0}” dalam rentang halaman kustom tidak menyebut halaman. Nyatakan nomor dan rentang halaman, seperti 5-9, 12 atau 20-.
+2171	Halaman yang dipilih tidak dinyatakan. Sebutkan dalam rentang halaman kustom, seperti 5-9, 12, atau 20-, atau pilih semua halaman.
+2172	“{0}” dalam rentang halaman kustom tidak menyebut halaman. Nyatakan nomor dan rentang halaman, seperti 5-9, 12, atau 20-.
 2173	Rentang halaman kustom “{0}” tidak menyebut halaman dari cetakan ini. Halaman terakhirnya adalah {1}.
 2174	Rentang halaman kustom “{0}” melewati halaman terakhir, {1}. Keluaran berakhir di halaman tersebut.
 2175	Peringkat “{0}” bukan jumlah bintang dari 0 sampai {1}. PDF tidak menyatakan peringkat.
@@ -96,7 +96,7 @@
 2196	Profil cetak memerlukan nama dengan paling banyak {0} karakter.
 2197	Aturan transformasi pada profil cetak tidak valid.
 2198	Laporan cetak harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.
-2199	Tidak lebih dari {0} profil cetak dapat disimpan.
+2199	Paling banyak {0} profil cetak dapat disimpan.
 2200	File profil cetak versi {0} tidak didukung.
 2201	Setiap margin kustom harus antara 0 dan {0} mikrometer.
 2202	Komputer ini tidak memiliki layanan printer.
@@ -161,9 +161,9 @@
 2261	Tidak ada blok buku yang diubah untuk cetakan. Tipografi dan pengaturan halaman terlihat pada halaman.
 2262	Hanya dalam cetakan; EPUB tetap seperti adanya
 2263	hlm. {0}
-2264	Perubahan akan didaftarkan setelah seluruh cetakan disiapkan.
+2264	Perubahan akan dicantumkan setelah seluruh cetakan disiapkan.
 2265	{0}. Sumber: {1} Keluaran yang disiapkan: {2}
-2266	[spasi tak terpisah: {0}]
+2266	[spasi tanpa putus: {0}]
 2267	Struktur
 2268	Gaya
 2269	Blok buku yang diubah untuk cetakan: {0}. EPUB tetap seperti adanya.
@@ -197,7 +197,7 @@
 2297	Paskan ke lembar
 2298	Paksakan aturan XPath
 2299	Buat dari judul bagian
-2300	Halaman judul buatan
+2300	Halaman judul buatan otomatis
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
@@ -229,7 +229,7 @@
 2329	Garis
 2330	Pilihan
 2331	Berurutan
-2332	Serbia Kiril → Latin
+2332	Kiril Serbia → Latin
 2333	Sisi pendek
 2334	Katern 16
 2335	Katern 32
@@ -276,7 +276,7 @@
 2376	Dupleks
 2377	Ekspor PDF
 2378	Hapus margin palsu
-2379	Saring gaya
+2379	Filter gaya
 2380	Gambar pertama dan teks alternatif
 2381	Indentasi baris pertama cetakan
 2382	Paskan halaman

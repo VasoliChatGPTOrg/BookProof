@@ -110,7 +110,7 @@
 1610	Kiểu có tên không thể quyết định {0} trong {1} vì có quy tắc mạnh hơn của tác giả. Không có thay đổi nào được áp dụng.
 1611	Chỉ chọn các thuộc tính có trong bản xem trước định dạng cục bộ.
 1612	Chọn các đoạn văn đều dùng kiểu có tên đích trước khi cập nhật kiểu đó.
-1613	{0} là lớp trong biểu định kiểu của chính sách; hãy đổi tên lớp trong mã nguồn.
+1613	{0} là lớp trong các biểu định kiểu riêng của sách; hãy đổi tên lớp trong mã nguồn.
 1614	Chỉ có thể xóa các kiểu không dùng được tạo trong BookProof. Hãy nhân đôi kiểu đã nhập để quản lý một bản sao riêng.
 1615	Kiểu này vẫn được dùng trong sách. Áp dụng kiểu khác cho các đoạn văn đó trước khi xóa.
 1616	Không thể xác minh nơi dùng kiểu khi tập lệnh hoặc XML không đọc được có thể tham chiếu đến kiểu đó.
@@ -296,5 +296,5 @@
 1796	{0} · {1} · khớp trong nguồn {2}:{3}
 1797	Sách đã thay đổi kể từ lần tìm trong văn bản hiển thị. Hãy chạy Tìm lại.
 1798	Nguồn đã thay đổi kể từ lần tìm kiếm này. Hãy chạy Tìm lại.
-1799	Enter chạy lệnh đã chọn · Esc để đóng
+1799	Enter để chạy lệnh đã chọn · Esc để đóng
 1800	Lệnh khớp

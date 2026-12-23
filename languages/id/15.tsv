@@ -198,7 +198,7 @@
 4398	Impor {0} dibatalkan; ruang kerja tersimpan tidak berubah.
 4399	{0} tidak diimpor: {1}
 4400	Ruang kerja {0} diimpor dari {1}. Buka dari pemilih ruang kerja.
-4401	Ruang kerja {0} diimpor. {1} perintah tidak dikenal di sini dan tetap ada dalam definisi tanpa teridentifikasi: {2}.
+4401	Ruang kerja {0} diimpor. {1} perintah tidak dikenal di sini dan tetap ada dalam definisi sebagai perintah yang belum teridentifikasi: {2}.
 4402	Ruang kerja {0} disimpan dan terbuka. Draf, riwayat, dan posisi baca tidak berubah.
 4403	Tata letak tersimpan di {1} diimpor sebagai ruang kerja {0}.
 4404	Ruang kerja {0} dibuka. Draf, riwayat, dan posisi baca tidak berubah.
@@ -274,7 +274,7 @@
 4474	Urungkan transaksi revisi yang diterapkan
 4475	Salinan kompatibilitas
 4476	Simpan salinan kompatibilitas dengan nama file yang berbeda. Pengaturan proyek asli dilindungi agar tidak tertimpa.
-4477	Terapkan draf yang valid, validasi, dan ekspor salinan EPUB tertinjau yang terpisah. Tindakan ini tidak menyimpan proyek.
+4477	Terapkan draf yang valid, lakukan validasi, dan ekspor salinan terpisah dari EPUB yang ditinjau. Tindakan ini tidak menyimpan proyek.
 4478	Mengekspor…
 4479	Upaya terakhir gagal: {0} Coba lagi bila sudah siap.
 4480	Proyek memiliki {0} draf tertunda, termasuk {1} dengan kesalahan sintaksis. Buka Draf tertunda untuk memeriksa atau menelusurinya. Terapkan mengonfirmasi perubahan sumber; Simpan menulis proyek.

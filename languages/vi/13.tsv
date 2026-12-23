@@ -42,7 +42,7 @@
 3642	“{0}” cho kết quả trống với kiểu này vì thiếu siêu dữ liệu.
 3643	Không có tệp ngôn ngữ trích dẫn nào khớp với ngôn ngữ: {0}.
 3644	Không có tệp ngôn ngữ trích dẫn nào định nghĩa thuật ngữ “{0}”; thuật ngữ này không cho ra văn bản.
-3645	Một trích dẫn dẫn “{0}”, vốn không có trong dữ liệu thư mục; mục này bị bỏ qua.
+3645	Một trích dẫn tham chiếu đến “{0}”, vốn không có trong dữ liệu thư mục; mục này bị bỏ qua.
 3646	Dòng {1}: thuộc tính kiểu “{0}” không được hỗ trợ và không có tác dụng.
 3647	Dòng {1}: phần tử kiểu “{0}” không được hỗ trợ và không cho ra văn bản.
 3648	Dòng {1}: thiết lập kiểu “{0}” không được hỗ trợ; giá trị mặc định được dùng.
@@ -78,7 +78,7 @@
 3678	Đã gỡ bỏ quan hệ song song giữa {0} và {1}. Hoàn tác sẽ khôi phục.
 3679	{0} · đoạn song song với {1} trong {2}: {3}
 3680	{0} = {1} (cùng vị trí)
-3681	Các nhãn này không còn ở cùng một vị trí, hoặc tương ứng đã được ghi nhận.
+3681	Các nhãn này không còn ở cùng một vị trí, hoặc quan hệ tương ứng đã được ghi nhận.
 3682	Cả hai nhãn ở cùng một vị trí trong văn bản.
 3683	đã ghi hình chữ nhật trên trang quét
 3684	OCR đã đọc {0} trang không có lớp văn bản; {1} trang không đọc được.
@@ -105,9 +105,9 @@
 3705	Văn bản của một tọa độ tham chiếu không còn khớp với bản hiệu đính. Hãy chọn lại.
 3706	Áp dụng hoặc bỏ các chỉnh sửa trong tài liệu chứa tọa độ tham chiếu trước khi thay đổi điểm neo của nó.
 3707	So sánh từ một đến {0} bản văn khác nhau.
-3708	Tương ứng này đã được ghi nhận.
-3709	Tương ứng nối các ấn bản của cùng một tác phẩm. Hãy chọn vị trí trích trong một lược đồ của cùng tác phẩm.
-3710	Tương ứng nối vị trí trích của hai lược đồ khác nhau. Trong cùng một lược đồ, các nhãn giống nhau vốn đã chỉ cùng một đoạn.
+3708	Quan hệ tương ứng này đã được ghi nhận.
+3709	Quan hệ tương ứng nối các ấn bản của cùng một tác phẩm. Hãy chọn vị trí trích trong một lược đồ của cùng tác phẩm.
+3710	Quan hệ tương ứng nối vị trí trích của hai lược đồ khác nhau. Trong cùng một lược đồ, các nhãn giống nhau vốn đã chỉ cùng một đoạn.
 3711	Chọn tệp BibTeX (.bib), RIS (.ris) hoặc CSL JSON (.json).
 3712	Danh mục tham khảo chứa dữ liệu sai cú pháp hoặc không được mã hóa bằng UTF-8.
 3713	Không thể viết nhãn này trong lược đồ tham chiếu này.
@@ -119,7 +119,7 @@
 3719	Chọn văn bản trích dẫn trong một đoạn văn, không cắt ngang thẻ.
 3720	Chọn văn bản cần trích trong một tài liệu của bản hiệu đính thuộc thứ tự đọc, không cắt ngang thẻ.
 3721	Hệ thống tham chiếu của dự án dùng phiên bản định dạng {0}; bản BookProof này đọc phiên bản {1}. Hãy mở dự án bằng BookProof mới hơn.
-3722	Quan hệ song song nối các đoạn của hai tác phẩm khác nhau. Với hai lược đồ của cùng một tác phẩm, hãy xác nhận tương ứng.
+3722	Quan hệ song song nối các đoạn của hai tác phẩm khác nhau. Với hai lược đồ của cùng một tác phẩm, hãy xác nhận quan hệ tương ứng.
 3723	Loạt duyệt đã chấp thuận đã thay đổi. Hãy xem trước lại phạm vi hiện tại của nó.
 3724	Chọn một tệp nguồn cho loạt duyệt này.
 3725	Mở Bản gốc và Bản hiệu đính trước khi duyệt thay đổi.
@@ -291,7 +291,7 @@
 3891	{0}: {1}
 3892	So sánh nội dung đã áp dụng · chưa định vị bản nháp của bản hiệu đính
 3893	Thay đổi {0} · {1} · Đã áp dụng
-3894	Giữ văn bản của bản hiệu đính và đánh dấu thay đổi là đã duyệt; không sao chép gì theo cả hai chiều.
+3894	Giữ văn bản của bản hiệu đính và đánh dấu thay đổi là đã duyệt; không sao chép gì theo chiều nào.
 3895	Áp dụng & tiếp
 3896	Ghi văn bản đã sửa vào bản hiệu đính và chọn thay đổi tiếp theo (nội dung sửa → Bản hiệu đính); Bản gốc không bao giờ thay đổi.
 3897	{0}/{1}

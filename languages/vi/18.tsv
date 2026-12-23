@@ -75,7 +75,7 @@
 5175	Đăng ký menu ứng dụng cho {0} không hợp lệ hoặc bị trùng.
 5176	Đăng ký dải băng cho {0} không hợp lệ hoặc bị trùng.
 5177	Đăng ký không gian làm việc cho {0} bị thiếu, bị trùng hoặc không hợp lệ.
-5178	Đã giữ một không gian làm việc có tên {0} hoặc cùng danh tính. Thay thế nó, hay giữ cả hai với tên có đánh số?
+5178	Đã giữ một không gian làm việc có tên {0} hoặc cùng mã định danh. Thay thế nó, hay giữ cả hai với tên có đánh số?
 5179	Thay thế
 5180	Giữ cả hai
 5181	Gợi ý tên, thuộc tính, lớp, ID và liên kết XHTML khi gõ thẻ. Không chèn gì cho đến khi bạn chọn một gợi ý; {0}+Space luôn yêu cầu gợi ý.
@@ -89,7 +89,7 @@
 5189	Phông chữ
 5190	Căn chỉnh
 5191	Khoảng cách
-5192	Dòng văn bản
+5192	Luồng văn bản
 5193	CSS và kiểu
 5194	Văn bản
 5195	Phỏng đoán

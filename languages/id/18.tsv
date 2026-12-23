@@ -100,7 +100,7 @@
 5200	Daftar isi dan indeks
 5201	Header dan footer
 5202	Keluaran
-5203	Lembar dan jilid
+5203	Lembar dan penjilidan
 5204	Rentang keluaran
 5205	Pemeriksaan pracetak
 5206	Cetak
@@ -186,12 +186,12 @@
 5286	SEBELUM\n{0}\n\nSESUDAH\n{1}
 5287	Seluruh buku
 5288	Profil tidak valid.
-5289	Profil validasi aktif tidak mengizinkan tanda sebaris yang disalin.
+5289	Profil validasi aktif tidak mengizinkan pemformatan sebaris yang disalin.
 5290	{0} dan {1} lainnya
 5291	Profil validasi aktif tidak mengizinkan {0}. Edit draf atau ubah profil secara eksplisit; draf dipertahankan.
 5292	Menerapkan draf ini akan menimbulkan {0}. Perbaiki draf; draf dipertahankan dan buku tidak berubah.
 5293	Profil validasi tidak memiliki {0}.
-5294	Pemformatan sebaris yang disalin memuat tanda yang tidak didukung.
+5294	Pemformatan sebaris yang disalin memuat format yang tidak didukung.
 5295	Setiap baris penggantian memerlukan tepat tiga kolom yang dipisahkan tab.
 5296	Kata {0} memiliki pengganti yang saling bertentangan untuk {1}.
 5297	Gambarlah di atas paragraf untuk menambah tinta.
@@ -201,7 +201,7 @@
 5301	Pengaturan koreksi tipografi tidak valid.
 5302	Masukkan pola harfiah yang tidak kosong dan pengganti yang valid dengan bentuk lama => baru.
 5303	Temuan ini tidak menawarkan pengganti tersebut.
-5304	Pilih teks yang akan dianotasi terlebih dahulu.
+5304	Pilih dahulu teks yang akan dianotasi.
 5305	Pilih setidaknya satu koreksi eksplisit sebelum melihat pratinjau.
 5306	Pilih tag bahasa yang valid untuk koreksi tanda kutip, pengikatan kata, atau OCR.
 5307	Penyimpanan kredensial sistem menolak atau gagal memproses permintaan.

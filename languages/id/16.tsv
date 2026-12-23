@@ -24,7 +24,7 @@
 4524	Tambatkan, apungkan, sematkan, atau sembunyikan alat ruang kerja
 4525	Mode edit
 4526	Panel Temukan di EPUB
-4527	Lompat ke kesalahan yang menghalangi Simpan atau Ekspor
+4527	Buka kesalahan yang menghalangi Simpan atau Ekspor
 4528	Sembunyikan Inspektur
 4529	Panel Inspektur
 4530	Muat tata letak tersimpan ruang kerja Bandingkan
@@ -211,7 +211,7 @@
 4711	Tag bahasa
 4712	Kesalahan validasi bahasa
 4713	Nilai
-4714	tidak ada yang dideklarasikan
+4714	tidak dideklarasikan
 4715	Pratinjau Bersihkan HTML
 4716	{0} editan diusulkan · simpul teks tidak berubah · tidak ada elemen yang dihapus atau diurutkan ulang. Atribut class dan tag penekanan dapat mengubah pencocokan CSS, semantik aksesibilitas, dan penampilan. Tinjau sumber persisnya di bawah. EPUB yang diterapkan tidak berubah sampai Terapkan draf dijalankan.
 4717	Sumber XHTML yang diusulkan
@@ -244,7 +244,7 @@
 4744	Salin sumber terpilih
 4745	Luaskan lipatan sumber
 4746	Pelipatan
-4747	Lompat ke tag XML pasangan
+4747	Buka tag XML pasangan
 4748	 · hanya baca
 4749	Pilih sumber dari sumber daya
 4750	Pelipatan/pencocokan sumber tidak tersedia: {0}
@@ -256,8 +256,8 @@
 4756	Temukan di sumber saat ini…
 4757	{0} · {1}: {2}
 4758	Format atribut sumber
-4759	Lompat ke baris dan kolom…
-4760	Lompat ke kurung CSS pasangan
+4759	Buka baris dan kolom…
+4760	Buka kurung CSS pasangan
 4761	Buka referensi lokal
 4762	{0} · {1} · ikhtisar sumber · {2} baris · baris kursor {3}
 4763	Ganti nama elemen yang melingkupi…

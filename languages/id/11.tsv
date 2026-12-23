@@ -92,8 +92,8 @@
 3092	Tidak ada kamus ejaan untuk {0}. Tempatkan file .bookproofdict untuk bahasa itu di {1}.
 3093	Kamus
 3094	Tipografi
-3095	Saring temuan
-3096	Hanya menampilkan temuan yang teks, bukti, file, atau sarannya memuat teks ini; sebelumnya dan berikutnya mengikuti daftar yang disaring.
+3095	Filter temuan
+3096	Hanya menampilkan temuan yang teks, bukti, file, atau sarannya memuat teks ini; “Sebelumnya” dan “Berikutnya” mengikuti daftar yang difilter.
 3097	Temuan ini tidak memiliki pengganti otomatis.
 3098	{0} ({1})
 3099	{0} · karakter {1}
@@ -102,7 +102,7 @@
 3102	{0} · {1} · Bahasa {2}\n{3}\nSaran: {4}
 3103	baris {0}, kolom {1}
 3104	{0} · pemeriksaan bahasa satu buku berdasarkan kamus dan aturan; buku rujukan tidak diperlukan.
-3105	Jalankan Periksa untuk mengisi masalah bahasa pada revisi saat ini.
+3105	Jalankan “Periksa” untuk mengisi daftar masalah bahasa pada revisi saat ini.
 3106	Diterima
 3107	Diabaikan
 3108	Saran
@@ -138,7 +138,7 @@
 3138	“{0}” tidak ada dalam kamus ejaan yang terpasang.
 3139	Spasi ganda
 3140	{0}: “{1}” → “{2}”
-3141	Spasi tak terpisah sebelum tanda baca hilang
+3141	Tidak ada spasi tanpa putus sebelum tanda baca
 3142	Spasi sebelum tanda baca
 3143	Tidak ada temuan bahasa yang cocok dengan filter ini.
 3144	Kemunculan ini diabaikan untuk sesi ini.
@@ -227,12 +227,12 @@
 3227	Tinta pada “{0}” dibuka.
 3228	Pena
 3229	Pensil
-3230	Tinta pada “{0}” dihapus; Urungkan mengembalikannya.
+3230	Tinta pada “{0}” dihapus; gunakan “Urungkan” untuk mengembalikannya.
 3231	Teks di bawah tinta
 3232	Pengaturan pena dan spidol
 3233	Lebar garis
 3234	Ganti nama bookmark
-3235	Bookmark tetap di tempatnya di {0}. Nama kosong mengembalikan teks yang ditandai.
+3235	Bookmark tetap di tempatnya di {0}. Jika nama dikosongkan, teks yang ditandai digunakan lagi.
 3236	Tambah catatan
 3237	Tinta
 3238	Label halaman
@@ -240,7 +240,7 @@
 3240	Buku tidak memiliki daftar halaman; halaman diambil dari penanda halamannya.
 3241	Halaman diambil dari daftar halaman buku.
 3242	{0} entri daftar halaman tidak mengarah ke mana pun dan tidak dicantumkan.
-3243	Saring bookmark
+3243	Filter bookmark
 3244	Bookmark
 3245	“{0}” diberi anotasi; buku tidak berubah.
 3246	Teks beranotasi muncul beberapa kali; kemunculan terdekat dipilih.
@@ -259,7 +259,7 @@
 3259	dipindahkan
 3260	Bookmark dihapus: {0}
 3261	Nama bookmark diganti: {0}
-3262	Teks yang ditandai “{0}” tidak ada lagi di {1}.
+3262	Teks yang ditandai bookmark “{0}” tidak ada lagi di {1}.
 3263	{0}%
 3264	Kemajuan membaca: {0}% dari buku · {1}
 3265	Kemajuan membaca: buka dokumen dalam urutan baca

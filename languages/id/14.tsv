@@ -29,7 +29,7 @@
 3929	Pilih tujuan .json untuk laporan tinjauan perbandingan.
 3930	Laporan tinjauan perbandingan harus memakai jalur yang berbeda dari buku asli, revisi, PDF, atau proyek masukan.
 3931	Perbandingan berubah saat tujuan dipilih; ekspor lagi laporan tinjauan.
-3932	Laporan tinjauan diekspor: {0} perbedaan ({1} belum terselesaikan, {2} ditinjau, {3} dilewati, {4} dipulihkan).
+3932	Laporan tinjauan diekspor: {0} perbedaan ({1} belum selesai, {2} ditinjau, {3} dilewati, {4} dipulihkan).
 3933	{0} file sumber berbeda.
 3934	Sumber XHTML dan CSS identik.
 3935	Perubahan 1 dari 24 · Koreksi OCR
@@ -57,7 +57,7 @@
 3957	Pilih perubahan terlihat yang memiliki file sumber sebelum melihat pratinjau cakupan ini.
 3958	Terapkan koreksi tertunda atau pulihkan teks revisinya sebelum menerima kumpulan.
 3959	Perbandingan atau cakupan kumpulan berubah. Buka kembali pratinjau kumpulan.
-3960	Kehalusan teks
+3960	Granularitas teks
 3961	Konfirmasi perubahan
 3962	Edit manual
 3963	Lewati perubahan
@@ -67,7 +67,7 @@
 3967	Laporan tinjauan perbandingan
 3968	Perubahan {0} dilewati; perubahan itu tetap belum ditinjau dan kedua buku tidak berubah.
 3969	Perubahan terpilih tidak memiliki keputusan untuk dihapus.
-3970	Perubahan {0} kembali belum terselesaikan; kedua buku mempertahankan setiap editan.
+3970	Perubahan {0} kembali berstatus belum selesai; kedua buku mempertahankan setiap editan.
 3971	Pilih satu atau beberapa perubahan dalam daftar Perubahan; Ctrl atau Shift menambah pilihan.
 3972	Buka kedua buku dan tunggu perbandingan selesai sebelum mengekspor laporan tinjauan.
 3973	Tipografi seragam
@@ -77,7 +77,7 @@
 3977	File ruang kerja tidak dapat dibaca.
 3978	File ruang kerja lebih besar dari {0} karakter.
 3979	File ruang kerja harus memakai jalur yang berbeda dari sumber yang terbuka.
-3980	Tidak lebih dari {0} ruang kerja kustom dapat disimpan.
+3980	Paling banyak {0} ruang kerja kustom yang dapat disimpan.
 3981	File ruang kerja versi {0} tidak didukung.
 3982	Ruang kerja menyebut {0} lebih dari sekali.
 3983	Entri ruang kerja “{0}” tidak valid.
@@ -87,7 +87,7 @@
 3987	Ruang kerja, tab pita, atau grup memerlukan nama paling banyak {0} karakter.
 3988	Terapkan draf
 3989	Bersihkan HTML
-3990	Kontinu
+3990	Bersambung
 3991	Kertas dokumen gelap
 3992	Buang draf
 3993	Seluruh EPUB
@@ -123,7 +123,7 @@
 4023	Ekspor laporan
 4024	Cakupan periksa
 4025	Pemeriksaan
-4026	Bahasa pilihan
+4026	Bahasa teks terpilih
 4027	Tambah kata
 4028	Abaikan
 4029	Daftar penggantian…
@@ -167,7 +167,7 @@
 4067	Ganti gambar
 4068	Teks alternatif
 4069	Tata letak
-4070	Lompat ke referensi
+4070	Buka referensi
 4071	Nomori ulang
 4072	Edit referensi
 4073	Edit tautan
@@ -223,7 +223,7 @@
 4123	Label tautan balik
 4124	Teks catatan kaki
 4125	Buat atau edit referensi catatan, isi, dan tautan balik secara bersamaan. Draf tertunda yang valid diterapkan terlebih dahulu sebagai langkah Urungkan terpisah. Pemformatan sebaris dan ID yang ada dipertahankan.
-4126	Nomor mengikuti urutan baca spine; catatan yang dirujuk beberapa kali tetap memiliki satu nomor dan tautan baliknya menampilkan nomor itu. Hapus centang baris untuk mempertahankan labelnya. Simbol tanpa angka tidak pernah diubah.
+4126	Nomor mengikuti urutan baca (spine); catatan yang dirujuk beberapa kali tetap memiliki satu nomor dan tautan baliknya menampilkan nomor itu. Hapus centang baris untuk mempertahankan labelnya. Simbol tanpa angka tidak pernah diubah.
 4127	{0}: {1} → {2} ({3} tautan balik)
 4128	{0} referensi bernomor dalam urutan baca; {1} label berubah.
 4129	Label referensi
@@ -285,7 +285,7 @@
 4185	Indeks dibuat ulang: {0} entri di {1}.
 4186	Indeks di {1} akan memuat {0} entri. {2} kemunculan bertanda ditambahkan dan {3} penunjuk lokasi tanpa kemunculan dihapus.
 4187	{0}  ({1})
-4188	Lompat ke lokasi
+4188	Buka lokasi
 4189	Entri ini tidak menunjuk ke lokasi bertanda. Entri dipertahankan sebagaimana ditulis.
 4190	Indeks
 4191	Lokasi ini tidak dapat ditemukan dalam draf {0} saat ini. Perbaiki atau terapkan draf itu.

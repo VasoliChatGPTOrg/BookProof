@@ -58,7 +58,7 @@
 58	Sumber dengan perubahan yang diterima
 59	Sumber sebelumnya
 60	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}.
-61	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}. Perubahan ini membaca teks yang ditulis oleh perubahan {4}, sehingga hanya diterima bersama perubahan itu dan ditampilkan di tempat teks semulanya.
+61	Perubahan {0} dari aturan “{1}” di {2} berstatus {3}. Perubahan ini membaca teks yang ditulis oleh perubahan {4}, sehingga hanya diterima bersama perubahan itu dan ditampilkan di tempat teks asalnya berada.
 62	Pilih perubahan untuk membandingkan sumbernya sebelum dan sesudah.
 63	Sumber apa adanya
 64	Simulasi
@@ -120,15 +120,15 @@
 120	Menulis huruf berdiakritik dalam ASCII, misalnya đ menjadi dj dan ß menjadi ss. Setiap perubahan menghilangkan informasi dan disertai peringatan; kata tanpa ejaan ASCII, misalnya kata Kiril, dibiarkan apa adanya.
 121	{0} ⚠
 122	Kiril Serbia ke Latin
-123	Menormalkan teks penulis di semua dokumen isi revisi, tidak pernah markup, atribut, komentar, kode, atau alamatnya. Pratinjau membaca salinan revisi dan drafnya yang valid; tinjau setiap perubahan dan terapkan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
+123	Menormalkan teks penulis di semua dokumen isi revisi tanpa pernah mengubah markup, atribut, komentar, kode, atau alamatnya. Pratinjau membaca salinan revisi dan drafnya yang valid; tinjau setiap perubahan dan terapkan yang diterima sebagai satu langkah yang dapat dibatalkan dengan Urungkan. Teks asli tidak pernah diubah.
 124	Normalisasi
 125	Latin Serbia ke Kiril
 126	Perubahan ini mengikuti aturan yang terdokumentasi tanpa keraguan.
 127	Menulis setiap tanda kutip, elipsis, dan tanda pisah dalam ASCII, untuk sistem yang tidak menerima selain itu.
 128	Tanda baca polos
-129	Mengonversi kata utuh dari teks yang berbahasa Serbia. Teks dalam bahasa lain, kata asing, angka Romawi, kode, dan alamat tetap apa adanya; lj, nj, atau dž yang ambigu atau yang mungkin angka Romawi dikonversi dengan peringatan.
+129	Mengonversi kata utuh dari teks yang berbahasa Serbia. Teks dalam bahasa lain, kata asing, angka Romawi, kode, dan alamat tetap apa adanya; lj, nj, atau dž yang ambigu serta huruf yang mungkin merupakan angka Romawi dikonversi dengan peringatan.
 130	Menulis tanda kutip, apostrof, tanda pisah, dan elipsis sesuai kebiasaan bahasa setiap teks: „…“ dalam bahasa Serbia, “…” dalam bahasa Inggris. Teks tanpa bahasa mengikuti bahasa buku; tanda tanpa pasangan dibiarkan apa adanya.
-131	Tanda baca tipografis
+131	Tanda baca cerdas
 132	Konversi juga teks yang tidak menyatakan bahasa
 133	Perubahan {0} ({1}) di {2} berstatus {3}. {4}
 134	{0} · {1}
@@ -141,7 +141,7 @@
 141	Perubahan yang diusulkan: {0}. Dokumen yang berubah: {1}. Tempat yang dibiarkan apa adanya: {2}.
 142	Simpan pengaturan
 143	tanpa hentian
-144	hentian halaman sebelumnya
+144	didahului hentian halaman
 145	dimulai di halaman kanan
 146	dimulai di halaman kiri
 147	 / 
@@ -184,7 +184,7 @@
 184	Edit aturan
 185	Ekspor rencana
 186	Impor rencana
-187	Pindahkan
+187	Pemindahan
 188	Hapus tahap
 189	{0}. {1}: perubahan {2}, dokumen {3}
 190	{0}. {1}: ditolak — {2}
@@ -245,7 +245,7 @@
 245	Letakkan kursor di teks paragraf atau judul untuk menyisipkan jangkar.
 246	Letakkan kursor di dalam elemen XHTML atau pilih isinya.
 247	Letakkan kursor di dalam elemen atau tag XML.
-248	Letakkan kursor di tempat jeda tematik akan disisipkan, tanpa pilihan.
+248	Letakkan kursor di tempat jeda tematik akan disisipkan, tanpa memilih teks.
 249	Profil validasi yang aktif tidak mengizinkan struktur yang ditempelkan.
 250	Ganti nama tag penutup
 251	Ganti nama tag pembuka
@@ -253,7 +253,7 @@
 253	Letakkan kursor di sebuah elemen dalam body dokumen untuk mengedit atributnya.
 254	Pilih paragraf yang berdekatan atau item dalam satu daftar XHTML.
 255	Pilih item daftar untuk menambah atau mengurangi indentasi.
-256	Pilih isi sumber yang akan dibungkus dahulu.
+256	Pilih dahulu isi sumber yang akan dibungkus.
 257	{0} tercantum dua kali.
 258	{0} bukan nama atau nilai atribut yang valid.
 259	Elemen berubah sebelum atributnya diterapkan. Buka Atribut lagi.
@@ -282,7 +282,7 @@
 282	Jalur paket EPUB tidak ada.
 283	Sumber EPUB harus memiliki akar html dalam namespace XHTML.
 284	Ekspor EPUB memerlukan EPUB revisi.
-285	Ekspor harus membuat salinan tinjauan yang terpisah. Pilih jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
+285	Ekspor harus membuat salinan terpisah yang sudah ditinjau. Pilih jalur yang berbeda dari file asli, revisi, PDF, atau input proyek.
 286	File melebihi batas input 512 MiB.
 287	Jalur absolut EPUB tidak valid.
 288	Sintaks CSS tidak valid.

@@ -4,7 +4,7 @@
 3304	Chương
 3305	Màn hình gọn
 3306	Vẽ
-3307	Dòng chảy
+3307	Dàn văn bản
 3308	Tô sáng
 3309	Lề
 3310	Điều hướng
@@ -94,7 +94,7 @@
 3394	Thay đổi: {0}; tài liệu: {1}.
 3395	Các trích dẫn và danh mục tham khảo đã tạo đã khớp với kiểu của dự án và thứ tự đọc của sách.
 3396	Trích dẫn {0} · {1}#{2}
-3397	Mục danh mục tham khảo {0} · {1}#{2}
+3397	Mục {0} trong danh mục tham khảo · {1}#{2}
 3398	Ngôn ngữ danh mục tham khảo · {0}#{1}
 3399	Đề mục danh mục tham khảo · {0}#{1}
 3400	Số ghi chú của trích dẫn {0} · {1}#{2}
@@ -113,7 +113,7 @@
 3413	Danh mục tham khảo đã tạo tại {0}#{1} không bắt đầu bằng đề mục văn bản thuần, nên đề mục “{2}” của nó giữ như đã viết thay vì “{3}” đã lưu.
 3414	Cước chú của trích dẫn đã tạo tại {0}#{1} chứa nhiều hơn trích dẫn “{2}” và giữ như đã viết; kiểu kết xuất “{3}” trong văn bản.
 3415	Áp dụng làm mới
-3416	Trích dẫn và mục danh mục tham khảo đã làm mới: {0}; tài liệu: {1}.
+3416	Trích dẫn và mục trong danh mục tham khảo đã làm mới: {0}; tài liệu: {1}.
 3417	Làm mới sẽ thay đổi Bản hiệu đính. Chọn một tài liệu của Bản hiệu đính; Bản gốc và PDF chỉ đọc.
 3418	Chức năng nhập thư viện tài liệu tham khảo có trong ứng dụng máy tính.
 3419	Thư viện trên máy
@@ -156,7 +156,7 @@
 3456	Chuyển xuống
 3457	Gỡ bỏ
 3458	Thêm
-3459	Tại vùng chọn không có đúng một trích dẫn đã liên kết. Chọn trích dẫn đó, hoặc liên kết văn bản bằng Liên kết có sẵn.
+3459	Tại vùng chọn không có đúng một trích dẫn đã liên kết. Chọn trích dẫn đó, hoặc liên kết văn bản bằng “Liên kết trích dẫn”.
 3460	Đã cập nhật “{0}” để trích dẫn {1} tài liệu tham khảo; văn bản không thay đổi.
 3461	Tại con trỏ trong {0}. Trích dẫn được kết xuất bằng ngôn ngữ “{1}” của văn bản tại đó.
 3462	Văn bản đã chọn: “{0}”

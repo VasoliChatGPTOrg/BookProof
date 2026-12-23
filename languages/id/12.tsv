@@ -47,17 +47,17 @@
 3347	Pada kursor
 3348	Di akhir buku
 3349	Dalam dokumen tersendiri
-3350	Pengaturan ini disimpan bersama proyek. Gunakan Segarkan sitasi untuk menerapkan perubahan pada daftar pustaka buatan yang ada dan memperbarui sitasinya dalam langkah yang sama.
+3350	Pengaturan ini disimpan bersama proyek. Gunakan “Segarkan sitasi” untuk menerapkan perubahan pada daftar pustaka buatan otomatis yang ada dan memperbarui sitasinya dalam langkah yang sama.
 3351	Sertakan juga rekaman ini meski tidak disitasi
 3352	Tautkan sitasi atau pilih rekaman di pengaturan daftar pustaka dahulu.
 3353	Tempatkan kursor di bab yang termasuk urutan baca buku, atau pilih penempatan lain di pengaturan daftar pustaka.
-3354	Format sitasi: {0}. {1} Gaya proyek {2} menentukan hal ini; pilih gaya lain di Gaya sitasi untuk mengubahnya.
+3354	Format sitasi: {0}. {1} Gaya proyek {2} menentukan hal ini; pilih gaya lain di “Gaya sitasi” untuk mengubahnya.
 3355	Sitasi masuk ke catatan kaki.
 3356	Sitasi tetap di dalam teks.
-3357	{0} tidak mendefinisikan daftar pustaka, sehingga Sisipkan daftar pustaka ditolak selama gaya itu menjadi gaya proyek.
+3357	{0} tidak mendefinisikan daftar pustaka, sehingga “Sisipkan daftar pustaka” ditolak selama gaya itu menjadi gaya proyek.
 3358	Penempatan: {0}
 3359	Gunakan pengaturan
-3360	Pengaturan daftar pustaka disimpan dalam proyek. Buku tidak berubah sampai Sisipkan daftar pustaka atau Segarkan menggunakannya.
+3360	Pengaturan daftar pustaka disimpan dalam proyek. Buku tidak berubah sampai “Sisipkan daftar pustaka” atau “Segarkan” menggunakannya.
 3361	Cari gaya
 3362	Gaya sitasi
 3363	Tidak ada gaya yang cocok dengan pencarian.
@@ -90,9 +90,9 @@
 3390	Pratinjau tidak dapat dirender: {0}
 3391	Gunakan gaya
 3392	Gaya sitasi proyek sekarang {0}. Teks sitasi dalam buku tidak berubah.
-3393	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
+3393	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan otomatis yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
 3394	Perubahan: {0}; dokumen: {1}.
-3395	Sitasi dan daftar pustaka buatan sudah sesuai dengan gaya proyek dan urutan baca buku.
+3395	Sitasi dan daftar pustaka buatan otomatis sudah sesuai dengan gaya proyek dan urutan baca buku.
 3396	Sitasi {0} · {1}#{2}
 3397	Entri daftar pustaka {0} · {1}#{2}
 3398	Bahasa daftar pustaka · {0}#{1}
@@ -104,17 +104,17 @@
 3404	Sesudah: {0}
 3405	(tidak ada)
 3406	Dipertahankan seperti tertulis
-3407	Setiap sitasi buatan dan daftar pustaka dapat disegarkan.
+3407	Setiap sitasi buatan otomatis dan daftar pustaka dapat disegarkan.
 3408	Teks tertaut di {0}#{1} tetap “{2}”; gaya merender “{3}”.
-3409	Sitasi buatan di {0}#{1} telah diedit menjadi “{2}” dan dipertahankan; gaya merender “{3}”.
-3410	Sitasi buatan di {0}#{1} berada di dalam teks sitasi tertaut dan tetap “{2}”; gaya merender “{3}”.
+3409	Sitasi buatan otomatis di {0}#{1} telah diedit menjadi “{2}” dan dipertahankan; gaya merender “{3}”.
+3410	Sitasi buatan otomatis di {0}#{1} berada di dalam teks sitasi tertaut dan tetap “{2}”; gaya merender “{3}”.
 3411	Gaya tidak merender teks untuk {0}#{1}, yang tetap seperti tertulis.
-3412	Daftar pustaka buatan di {0}#{1} memuat konten selain entri buatannya dan tetap seperti tertulis.
-3413	Daftar pustaka buatan di {0}#{1} tidak diawali judul berupa teks biasa, sehingga judulnya “{2}” tetap seperti tertulis dan tidak diganti dengan “{3}” yang tersimpan.
-3414	Catatan kaki sitasi buatan di {0}#{1} memuat lebih dari sitasi “{2}” dan tetap seperti tertulis; gaya merender “{3}” dalam teks.
+3412	Daftar pustaka buatan otomatis di {0}#{1} memuat konten selain entri yang dibuat otomatis dan tetap seperti tertulis.
+3413	Daftar pustaka buatan otomatis di {0}#{1} tidak diawali judul berupa teks biasa, sehingga judulnya “{2}” tetap seperti tertulis dan tidak diganti dengan “{3}” yang tersimpan.
+3414	Catatan kaki sitasi buatan otomatis di {0}#{1} memuat lebih dari sitasi “{2}” dan tetap seperti tertulis; gaya merender “{3}” dalam teks.
 3415	Terapkan penyegaran
 3416	Sitasi dan entri daftar pustaka yang disegarkan: {0}; dokumen: {1}.
-3417	Segarkan mengubah revisi. Pilih dokumen revisi; teks asli dan PDF hanya baca.
+3417	“Segarkan” mengubah revisi. Pilih dokumen revisi; teks asli dan PDF hanya baca.
 3418	Impor pustaka bibliografi tersedia di aplikasi desktop.
 3419	Pustaka lokal
 3420	Pustaka proyek
@@ -156,8 +156,8 @@
 3456	Pindah ke bawah
 3457	Hapus
 3458	Tambah
-3459	Tidak ada satu sitasi tertaut pada pilihan. Pilih sitasinya, atau tautkan teks dengan Tautkan yang ada.
-3460	“{0}” diperbarui sehingga merujuk {1} rekaman; teks tidak berubah.
+3459	Pilihan tidak menunjuk tepat satu sitasi tertaut. Pilih sitasinya, atau tautkan teks dengan “Tautkan yang ada”.
+3460	“{0}” diperbarui sehingga menyitasi {1} rekaman; teks tidak berubah.
 3461	Pada kursor di {0}. Sitasi dirender dalam bahasa teksnya, “{1}”.
 3462	Teks terpilih: “{0}”
 3463	Teks terpilih
@@ -192,8 +192,8 @@
 3492	Edit sitasi…
 3493	Menghapus tautan antara sitasi dan sumbernya. Teks buku tetap sama.
 3494	Daftar pustaka
-3495	Daftar pustaka buatan ada di {0}.
-3496	Buku tidak memiliki daftar pustaka buatan.
+3495	Daftar pustaka buatan otomatis ada di {0}.
+3496	Buku tidak memiliki daftar pustaka buatan otomatis.
 3497	Buka daftar pustaka
 3498	Daftar pustaka di {0} dibuka.
 3499	Ambil penanda rujukan dari lapisan teks pindaian, bandingkan masing-masing dengan halaman pindaiannya, lalu verifikasi atau koreksi. Label yang teramati dan yang disimpulkan tetap belum dikonfirmasi sampai Anda memverifikasinya; pindaian itu sendiri hanya dibaca.
@@ -283,8 +283,8 @@
 3583	{0} tepat, {1} ambigu, {2} tidak lengkap, {3} belum ditempatkan, {4} hilang, {5} bertentangan.
 3584	Satu penunjuk lokasi berpadanan dengan beberapa di: {0}; pilih tempatnya.
 3585	“{0}” bukan penunjuk lokasi dari skema terpilih.
-3586	Dicatat: {0} berpadanan dengan {1}. Urungkan menghapusnya.
-3587	Padanan {0} = {1} dihapus. Urungkan memulihkannya.
+3586	Dicatat: {0} berpadanan dengan {1}. Gunakan “Urungkan” untuk menghapusnya.
+3587	Padanan {0} = {1} dihapus. Gunakan “Urungkan” untuk memulihkannya.
 3588	{0} ({1})
 3589	label sama
 3590	padanan yang dikonfirmasi: {0}

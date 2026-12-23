@@ -1,6 +1,6 @@
 2401	Giữ liền với đoạn sau
 2402	Chiều cao dòng khi in
-2403	Đường dẫn lề
+2403	Đường gióng lề
 2404	Lề
 2405	Đánh dấu liên kết PDF
 2406	Ghi đè siêu dữ liệu
@@ -33,8 +33,8 @@
 2433	Cài đặt tờ giấy
 2434	Khổ tờ giấy
 2435	Giữ kiểu của nguồn
-2436	Khoảng cách sau khi in
-2437	Khoảng cách trước khi in
+2436	Khoảng cách sau đoạn khi in
+2437	Khoảng cách trước đoạn khi in
 2438	Phát hiện mục lục
 2439	Vị trí mục lục
 2440	Chuyển tự
@@ -85,7 +85,7 @@
 2485	Dấu câu
 2486	Mẫu
 2487	Phần
-2488	Hướng
+2488	Hướng giấy
 2489	Kiểu nguồn
 2490	Văn bản
 2491	Phát hiện
@@ -226,7 +226,7 @@
 2626	Việc nhúng tùy thuộc vào giấy phép của phông chữ.
 2627	Bảng mã ký tự của nguồn
 2628	Dùng khi nhập nguồn; văn bản của EPUB đang mở không bao giờ được giải mã lại.
-2629	Thay thụt lề bằng thực thể bằng CSS
+2629	Thay thụt lề tạo từ thực thể bằng CSS
 2630	Chiều cao dòng chính xác (0 = tự động)
 2631	Mở rộng CSS viết gọn trong đầu ra trung gian
 2632	CSS bổ sung (chỉ để in)

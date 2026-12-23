@@ -57,7 +57,7 @@
 957	Isi {0} ditambahkan ke akhir {1}, dan setiap tautan ke sana ikut disesuaikan. Urungkan memisahkannya lagi.
 958	Edit daftar isi
 959	Nama file
-960	Gunakan huruf, angka, tanda hubung, garis bawah, dan titik. File yang diganti nama tetap di foldernya dan mempertahankan ekstensinya, dan setiap tautan ke file itu diperbarui dalam langkah yang sama.
+960	Gunakan huruf, angka, tanda hubung, garis bawah, dan titik. File yang diganti namanya tetap di foldernya dan mempertahankan ekstensinya, dan setiap tautan ke file itu diperbarui dalam langkah yang sama.
 961	Impor file gambar…
 962	Tambah indentasi
 963	Edit ID, jenis media, dan properti. ID yang diubah diganti di spine dan referensi paket lainnya; ganti nama sumber daya untuk mengubah href-nya.
@@ -187,7 +187,7 @@
 1087	Pilih file revisi di Buku dahulu.
 1088	Hentian bagian
 1089	Temukan referensi ke file yang dipilih
-1090	Temuan menyebutkan apa yang kurang dan di mana; tidak ada deskripsi yang dibuat-buat. Kontras diperiksa untuk warna yang dinyatakan buku; teks tanpa warna dianggap hitam, halaman dianggap putih. Periksa sendiri teks di atas gambar dan teks berwarna tembus pandang.
+1090	Temuan menyebutkan apa yang kurang dan di mana; tidak ada deskripsi yang dibuat-buat. Kontras diperiksa untuk warna yang dinyatakan buku; teks tanpa warna dianggap hitam, halaman dianggap putih. Periksa secara visual teks di atas gambar dan teks berwarna tembus pandang.
 1091	Audit aksesibilitas: {0} kesalahan, {1} peringatan.
 1092	Judul berulang pada tingkat yang sama
 1093	Judul kosong
@@ -203,7 +203,7 @@
 1103	Semua kategori
 1104	Semua tingkat keparahan
 1105	Izinkan atribut gaya sebaris
-1106	Izinkan kelas gaya buatan yang terverifikasi
+1106	Izinkan kelas gaya buatan otomatis yang terverifikasi
 1107	Atribut
 1108	Kelas
 1109	Properti CSS

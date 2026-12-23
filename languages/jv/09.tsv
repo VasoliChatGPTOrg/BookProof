@@ -1,0 +1,300 @@
+2401	Jaga bareng sabanjure
+2402	Dhuwur baris cetak
+2403	Garis pandhu margin
+2404	Margin
+2405	Tandhani link PDF
+2406	Pangganti metadata
+2407	Kaca metadata
+2408	Kaca cetak sabanjure
+2409	Normalisasi teks buku
+2410	Orientasi
+2411	Aturan pamedhot kaca
+2412	Panomeran kaca
+2413	Geseran kaca
+2414	Rentang kaca
+2415	Setelan kaca lanjutan
+2416	Ukuran kertas
+2417	Setelan paragraf cetak
+2418	Format PDF
+2419	Opsi PDF
+2420	Priksa pracetak
+2421	Kaca cetak sadurunge
+2422	Kalibrasi printer
+2423	Profil cetak
+2424	Duplikat profil cetak
+2425	Ekspor profil cetak
+2426	Profil cetak anyar
+2427	Simpen profil cetak
+2428	Normalisasi tandha waca
+2429	Reset opsi konversi
+2430	Cithakan header lan footer
+2431	Pamedhot bab lan bagean
+2432	Orientasi lembar
+2433	Setelan lembar
+2434	Ukuran lembar
+2435	Jaga gaya sumber
+2436	Jarak cetak sawise
+2437	Jarak cetak sadurunge
+2438	Deteksi daptar isi
+2439	Panggonan daptar isi
+2440	Transliterasi
+2441	Sambung baris pedhot
+2442	Kaca adhep-adhepan
+2443	Kaca logis
+2444	Pirang-pirang kaca
+2445	Pratinjau lembar
+2446	Siji kaca
+2447	Kontrol baris randha lan lola
+2448	Sawise: Revisi
+2449	Sadurunge: {0}
+2450	Kaca sing beda: {0} saka {1}
+2451	Ora ana ing cetakan iki
+2452	ora ana kaca sing beda
+2453	kaca sing ditampilake beda
+2454	kaca sing ditampilake padha
+2455	{0}, beda
+2456	Sampul sing ditempelake · {0}
+2457	Pratinjau sampul pangganti
+2458	{0} × {1} px, {2}
+2459	Tambah aturan
+2460	Pinggir
+2461	Bandhingake owahan
+2462	Daptar isi
+2463	Sampul
+2464	CSS
+2465	Copot tandha hubung
+2466	Bab
+2467	Irah-irahan
+2468	Inden
+2469	Font
+2470	Opsi font
+2471	Ukuran
+2472	Footer
+2473	Header
+2474	Heuristik
+2475	Aktifake
+2476	HTML
+2477	Pamedhotan tembung
+2478	Inspektur
+2479	Bareng sabanjure
+2480	Dhuwur baris
+2481	Metadata
+2482	Pamedhot
+2483	Geseran
+2484	Ukuran
+2485	Tandha waca
+2486	Cithakan
+2487	Bagean
+2488	Orientasi
+2489	Gaya sumber
+2490	Teks
+2491	Deteksi
+2492	Panggonan
+2493	Transliterasi
+2494	Sambung baris
+2495	Buku · ringkes
+2496	Buku · longgar
+2497	Tanpa pinggir
+2498	Ngisor
+2499	Sangangan klasik
+2500	Khusus
+2501	Margin khusus…
+2502	Margin khusus ambane paling akeh {0:0.###} {1}. Pilih prasetel liyane kanggo ngedit pinggire.
+2503	Ndhuwur {0:0.###} · tengen {1:0.###} · ngisor {2:0.###} · kiwa {3:0.###} {4}
+2504	{0:0.###} {1} ing saben sisih
+2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
+2506	Ndhuwur {0}/{4} · njaba {1}/{4} · ngisor {2}/{4} · njero {3}/{4} saka kaca
+2507	Ndhuwur {0:0.###} · njaba {1:0.###} · ngisor {2:0.###} · njero {3:0.###} {4}
+2508	Njero
+2509	Kiwa
+2510	{0} · {1}
+2511	{0} mm
+2512	Cerminake ing kaca adhep-adhepan
+2513	Buku cermin
+2514	Sedheng
+2515	Ciut
+2516	Normal
+2517	Ndhuwur / tengen utawa njaba / ngisor / kiwa utawa njero. Pakulinan kanthi jeneng, dudu standar kertas: enem sing pisanan padha karo galeri margin Word.
+2518	Office 2003
+2519	Njaba
+2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} saka kaca
+2521	Prasetel margin
+2522	Tengen
+2523	Skripsi · dijilid
+2524	Ndhuwur
+2525	Amba
+2526	Dicerminake
+2527	Diekspor menyang {1}: kaca {0}.
+2528	Diekspor menyang {1}: lembar {0}.
+2529	PDF ora ditulis: {0}
+2530	Ngalangi output: {0}
+2531	Blok buku sing diowahi kanggo cetakan: {0} (teks {1}, struktur {2}, gaya {3}).
+2532	Ora ana sing ngalangi cetakan iki.
+2533	Temuan priksa pracetak
+2534	Isi cetakan revisi iki nganggo profil saiki, lan apa sing ora bisa dicetak kaya sing disebut buku lan profil. Ora ana sing diowahi.
+2535	Sertakake teks buku ing diagnostik
+2536	Cathetan: {0}
+2537	Ekspor PDF nulis kaca buku.
+2538	Ekspor PDF nulis sisih lembar sing wis diimposisi.
+2539	Kaca sing ditulis: {0} ({1} saka {2}).
+2540	Simpen diagnostik…
+2541	Simpen laporan…
+2542	Lembar sing ditulis: {0} ({1} saka {2}).
+2543	Profil {0}: {1} kaca ing {2} lembar ({3} sisih lembar).
+2544	Priksa pracetak cetakan
+2545	Pepeling: {0}
+2546	Ukuran nyata nganggep layar nyebut kapadhetane kanthi bener.
+2547	mburi
+2548	Tata letak duwe temuan: {0}.
+2549	Lembar sing ditekuk mbutuhake loro sisihe, nanging profil mung nyetak siji sisih.
+2550	ngarep
+2551	Cetakan ora duwe kaca.
+2552	Margin printer ora nyisakake area cetak ing lembar.
+2553	Margin printer, geseran printer lan tandha kethok ora nyisakake papan kanggo kaca ing lembar iki. Pilih lembar sing luwih gedhe utawa margin sing luwih cilik.
+2554	Margin ora nyisakake area kanggo teks.
+2555	Geseran printer mindhah kaca lan luwihan kethoke menyang margin printer ing lembar: nganggo geseran iku kaca mbutuhake {0} × {1} mm, nanging area cetake {2} × {3} mm. Suda geseran utawa margin printer, utawa setel kaca supaya pas karo lembar; ing ukuran nyata ora ana sing diskala.
+2556	Kaca {0} saka {1}
+2557	Ana kaca sing bareng luwihan kethoke metu saka area cetak lembar.
+2558	Lembar ora bisa ngemot kaca iki ing ukuran asline: kaca ing siji sisih mbutuhake {0} × {1} mm bareng luwihan kethoke, nanging area cetak lembar {2} × {3} mm. Pilih lembar sing luwih gedhe, kaca saben sisih sing luwih sithik, margin printer sing luwih cilik utawa luwihan kethok sing luwih sithik, utawa setel kaca supaya pas karo lembar; ing ukuran nyata ora ana sing diskala.
+2559	Nyiapake pratinjau cetak…
+2560	{0} %
+2561	Sisih lembar ora bisa ditampilake: kaca ing siji sisih mbutuhake {0} × {1} mm bareng luwihan kethoke, nanging lembar nyetak {2} × {3} mm.
+2562	Lembar {0} saka {1}, {2}
+2563	Kateren {0} kaca ora bisa digawe saka lembar tekuk wutuh sing saben siji isi patang kaca. Pilih kelipatan papat.
+2564	Teks tekan pinggir sing ora bisa dicetak printer, yen kaca dicetak ing kertas ukurane dhewe. Pilih margin sing luwih amba utawa lembar sing luwih gedhe.
+2565	Geseran ganjil/genep mindhah area teks ngliwati pinggir kaca.
+2566	Kaca cetakan
+2567	Pratinjau sebagean · Nyiapake buku wutuh…
+2568	{0}, ora ana ing output
+2569	nganyari…
+2570	output: kaca {0}
+2571	output: lembar {0}
+2572	output: kaca iki
+2573	output: lembar iki
+2574	Profil buku
+2575	Impor metadata saka file OPF…
+2576	Metadata cetak diimpor saka {0}: {1}.
+2577	Cetakan ora bisa nggunakake nilai saka: {0}.
+2578	Perataan
+2579	Isi teks alternatif sing ilang saka metadata gambar
+2580	Geseran mburi mendatar
+2581	Kalibrasi printer kanggo sisih mburi: cetak lembar uji, ukur sepira geseran sisih mburi saka sisih ngarep, banjur lebokake jarak kosok baline. Nilai positif mindhah nengen lan mudhun miturut cetakan sisih mburi.
+2582	Geseran mburi mudhun
+2583	Pinggir jilidan
+2584	Sisipake baris kosong ing antarane paragraf
+2585	Dhuwur baris kosong
+2586	Copot paragraf kosong sing ora perlu
+2587	Luwihan kethok
+2588	Sisipake pamedhot sadurunge (XPath)
+2589	Jlajahi…
+2590	Pilih file kanggo {0}
+2591	Pamisah bab
+2592	Deteksi bab (XPath)
+2593	Jarak kolom
+2594	Kolom
+2595	Ing cetakan: baris kosong {0} em ing antarane paragraf
+2596	Ing cetakan: dhuwur baris saka buku dhewe, {0} × ukuran font
+2597	Ing cetakan: jarak baris persis {0} pt
+2598	Ing cetakan: dhuwur baris {0} × ukuran font, diunggahake nganti minimal
+2599	Ing cetakan: tanpa jarak ing antarane paragraf
+2600	Ing cetakan: dhuwur baris {0} × ukuran font
+2601	Deklarasi singkatan ing buku sing tetep duwe werna, amarga cetakan ora misahake: {0}
+2602	Dhuwur baris ing buku sing ora dibandhingake karo minimal, amarga ora relatif marang ukuran font: {0}
+2603	Dhuwur baris saka aturan lan gaya buku dhewe sing diunggahake nganti minimal: {0}; ing buku tetep
+2604	Ing cetakan: jarak sadurunge lan sawise saben paragraf
+2605	Atribut gaya ing buku sing ora disertakake ing cetakan: {0}; ing buku tetep
+2606	Ora digunakake ing cetakan nalika {0} urip
+2607	Salinan
+2608	Jaga rasio aspek sampul
+2609	Ngepasake gambar pangganti ing area teks kanthi proporsine; yen mati, gambar ngebaki area. Kaca sampul buku dhewe dicetak miturut gaya buku.
+2610	Gambar sampul pangganti
+2611	File PNG, JPEG, GIF utawa WebP ing komputer iki, mung digunakake ing cetakan: profil nyimpen jalure, lan gambar ora disalin menyang proyek utawa EPUB. Sampul buku ing ruang kerja Penerbitan ngowahi sampul buku dhewe.
+2612	Sampul
+2613	Geseran saben lembar
+2614	Tandha kethok lan tekuk
+2615	Tandhani link ing pratinjau
+2616	Simpen tahap konversi antarane
+2617	PDF tanpa kompresi
+2618	Dandani tandha hubung OCR ing pungkasan baris
+2619	Nggabung tembung sing dipedhot tandha hubung ing pungkasan baris.
+2620	Deteksi irah-irahan tanpa format
+2621	Gunakake margin @page dokumen
+2622	Margin @page buku dhewe sing menang; margin profil dadi cadangan.
+2623	Bolak-balik
+2624	Tempelake kabeh font sing dirujuk
+2625	Tempelake kulawarga font sing disebut
+2626	Panempelan gumantung lisensi font.
+2627	Enkoding karakter sumber
+2628	Digunakake nalika sumber diimpor; teks EPUB sing kabukak ora tau didekode maneh.
+2629	Ganti inden entitas nganggo CSS
+2630	Dhuwur baris persis (0 = otomatis)
+2631	Jabarake singkatan CSS ing output antarane
+2632	CSS tambahan (mung cetak)
+2633	Mung ditrapake ing output cetak; lembar gaya buku ora diowahi.
+2634	Copot margin palsu sing mbaleni
+2635	Kulawarga umum default
+2636	Saring werna
+2637	Saring float
+2638	Saring deklarasi font
+2639	Saring margin
+2640	Saring padding
+2641	Font teks isi
+2642	Ligatur pambentukan font
+2643	Prasetel footer
+2644	Jarak footer
+2645	Cithakan footer
+2646	Panomeran cathetan sikil
+2647	Cathetan sikil
+2648	Irah-irahan cathetan
+2649	Geseran ngarep mendatar
+2650	Kalibrasi printer: mindhah sisih ngarep saben lembar nalika dicetak, kanggo ngimbangi panggonan sing dipilih printer. Nilai positif mindhah nengen lan mudhun.
+2651	Geseran ngarep mudhun
+2652	Angka Romawi ing bagean ngarep
+2653	Kaca mendatar
+2654	Digunakake imposisi N kaca: pira kaca sing jejer ing saben sisih lembar.
+2655	Kaca mudhun
+2656	Digunakake imposisi N kaca: pira larik kaca ing saben sisih lembar.
+2657	Pinggir jilid
+2658	Posisi pinggir jilid
+2659	Ing ndhuwur nambahake pinggir jilid menyang margin ndhuwur saben kaca, kanggo buku utawa blok sing dijilid ing pinggir ndhuwur.
+2660	Margin mati printer
+2661	Prasetel header
+2662	Jarak header
+2663	Cithakan header
+2664	Aktifake pangolahan heuristik
+2665	Pamedhotan tembung miturut basa
+2666	Imposisi
+2667	Inden baris pisanan
+2668	Irah-irahan indeks
+2669	Irah-irahan indeks cetak sing ora duwe bagean indeks dhewe ing buku lan ana ing mburi dokumen pungkasan. Indeks ing bagean buku njaga irah-irahan bagean iku. Yen ora disetel, irah-irahane yaiku tembung kanggo indeks ing basa output. Yen kosong, ora ana irah-irahan sing dicetak.
+2670	{0} saka CSS buku
+2671	default {0}
+2672	{0} saka piranti output
+2673	Profil piranti input
+2674	Carane satuan sumber sing relatif marang piranti ditafsirake.
+2675	Kenali pola miring
+2676	Jaga ligatur Unicode
+2677	Jaga irah-irahan bareng paragraf sabanjure
+2678	Jaga paragraf tetep wutuh
+2679	Jarak baris
+2680	Linearake tabel tata letak
+2681	Tabel data ora tau diratakake tanpa pilihan eksplisit.
+2682	Pedhot tembung dawa
+2683	Prasetel margin
+2684	Prasetel iku pakulinan, dudu standar kertas. Ngedit pinggir ndadekake margin khusus. Pinggir jilid ditambahake ing pinggir njero, utawa ing ndhuwur yen posisine nyebut mangkono.
+2685	Pangganti panulis
+2686	Yen kosong, manut metadata buku.
+2687	Pangganti urutan panulis
+2688	Yen kosong, manut metadata buku.
+2689	Pangganti katrangan
+2690	Yen kosong, manut metadata buku.
+2691	Pangganti ISBN
+2692	Yen kosong, manut metadata buku.
+2693	Pangganti basa
+2694	Yen kosong, manut metadata buku. Nyebut basa PDF lan kaca judhul gaweyan; teks buku ditata lan dipedhot tembunge miturut basane dhewe.
+2695	Sisipake kaca metadata
+2696	Pangganti produsen
+2697	Yen kosong, manut metadata buku.
+2698	Pangganti tanggal terbit
+2699	Yen kosong, manut metadata buku. Tanggal kaya 2026-05-01, 2026-05 utawa 2026, sing disebut PDF minangka tanggal digawe.
+2700	Pangganti panerbit

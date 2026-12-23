@@ -3,7 +3,7 @@
 1803	Loại tìm kiếm
 1804	Tìm lệnh
 1805	Tìm khắp nơi
-1806	Enter mở kết quả đã chọn · dải loại thu hẹp kết quả · Esc đóng
+1806	Enter mở kết quả đã chọn · dải phân loại dùng để thu hẹp kết quả · Esc đóng
 1807	Không có kết quả phù hợp
 1808	Tìm văn bản, lệnh, đề mục, tệp và thay đổi…
 1809	Kết quả tìm kiếm
@@ -235,7 +235,7 @@
 2035	Dòng kết thúc bằng gạch nối trong {0}.
 2036	Khối đầu đạt {0:P0} độ dài khối trung vị; hệ số nối dòng là {1:P0}.
 2037	Khối tiếp theo nối tiếp câu ({0}).
-2038	Một chữ số Ả Rập đứng riêng cũng có thể là số trang mà OCR để sót trong văn bản.
+2038	Một số viết bằng chữ số Ả Rập đứng riêng cũng có thể là số trang mà OCR để sót trong văn bản.
 2039	Dấu mốc không nằm giữa hai đoạn văn bản.
 2040	Khối này đứng sau văn bản có câu chưa kết thúc.
 2041	Khối đầu kết thúc khi câu chưa trọn ({0}).
