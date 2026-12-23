@@ -711,7 +711,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
     public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => RenderAsyncOverride?.Invoke( snapshot, cancellationToken ) ?? Task.FromResult( Render!( snapshot ) );
 
     /// <summary>Answers for a part of a print (#418).</summary>
-    public Func<PrintOutputPart, Task<ImmutableArray<byte>>>? Take { get; set; }
+    public Func<PrintOutputPart, Task<ImmutableArray<byte>>>? Take { get; init; }
 
     public Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
         Take?.Invoke( part ) ?? throw new NotSupportedException();
@@ -743,7 +743,7 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
 
     public Task WriteProfileAsync( PrintProfile profile, string path ) => throw new NotSupportedException();
 
-    public Func<Task<string?>>? PickOutput { get; set; }
+    public Func<Task<string?>>? PickOutput { get; init; }
 
     public Task<string?> SavePathAsync( PrintDestination destination ) => PickOutput?.Invoke() ?? throw new NotSupportedException();
 
