@@ -31,7 +31,7 @@ public sealed partial class EpubNavigationSuite
         var move = await session.MergeWithNextAsync( First, ct: TestContext.Current.CancellationToken );
 
         var merged = Source( session, First );
-        const string Expected = """
+        const string expected = """
             <html xmlns:epub="http://www.idpf.org/2007/ops" xmlns='http://www.w3.org/1999/xhtml'><head><title>Chapter</title><link rel='stylesheet' href='../style.css'/></head><body>
             <section id='ch1'>
             <h1 id='title'>One</h1>
@@ -43,7 +43,7 @@ public sealed partial class EpubNavigationSuite
             </section>
             </body></html>
             """;
-        Assert.Equal( Expected.ReplaceLineEndings( "\n" ), merged );
+        Assert.Equal( expected.ReplaceLineEndings( "\n" ), merged );
         Assert.Equal( [ First, Third ], session.Project.After!.Documents.Select( document => document.Path ) );
         Assert.Equal( [ "text/one.xhtml", "text/one.xhtml#chapter-1", "text/one.xhtml#note", "three.xhtml" ], Links( session, "nav.xhtml" ) );
         Assert.Equal( [ "text/one.xhtml#note", "text/one.xhtml#chapter-1" ], Links( session, Third ).Where( link => link.EndsWith( "xhtml", StringComparison.Ordinal ) || link.Contains( '#' ) ) );

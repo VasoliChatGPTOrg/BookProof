@@ -182,6 +182,28 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
+    internal void WorkspacePane( int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, host, studio ) =>
+    {
+        // The demo opens with its findings below the text. The default layout closes them, so the pane opens in a region without a height.
+        Wait( () => studio.ExecuteAsync( "layout-reset" ) );
+        Settle( view );
+        Assert.False( studio.BottomHost.IsVisible, "The default layout opens the tools below the text" );
+        Wait( () => studio.ExecuteAsync( "workspace-structure" ) );
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
+        Settle( view );
+        var ( pane, room ) = ( studio.BottomHost.Bounds.Height, studio.DocumentHost.Bounds.Height );
+        Assert.True( studio.ToolDock!.IsSelected( "module-structure" ) && pane >= WorkspaceToolLayout.DefaultBottomHeight && pane <= room / 2, $"The pane takes {pane} of {room} DIP" );
+        CheckTouchLayout( view, host, studio, width, height, true );
+        report?.Add( view, "single-view-structure-workspace-" + width, "single-view", "light" );
+    } );
+    }
+
     internal void PhoneStatus()
     {
         TouchTest( 390,

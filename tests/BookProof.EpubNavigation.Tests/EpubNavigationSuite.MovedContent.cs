@@ -11,26 +11,26 @@ public sealed partial class EpubNavigationSuite
     [ Fact( DisplayName = "Bookmarks, annotations and ink go with a moved block, also where its links were rewritten, and follow Undo and Redo" ) ]
     public async Task MarksGoWithBlocks()
     {
-        const string Block = "<p id='p2'>Marked <a href='#p1'>link</a> text</p>";
-        const string Moved = "<p id='p2'>Marked <a href='one.xhtml#p1'>link</a> text</p>";
-        var session = await NovelSession( Chapter( "<p id='p1'>Kept words</p>\n" + Block + "\n<p>Last</p>" ), Chapter( "<p>Two</p>" ) );
+        const string marked = "<p id='p2'>Marked <a href='#p1'>link</a> text</p>";
+        const string rewritten = "<p id='p2'>Marked <a href='one.xhtml#p1'>link</a> text</p>";
+        var session = await NovelSession( Chapter( "<p id='p1'>Kept words</p>\n" + marked + "\n<p>Last</p>" ), Chapter( "<p>Two</p>" ) );
         var source = Source( session, First );
-        var start = OffsetOf( source, Block );
+        var start = OffsetOf( source, marked );
         session.ChangeAnnotations( [],
             [
                 ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", BookSide.Revision, First, source, OffsetOf( source, "Kept" ), OffsetOf( source, " words" ), null, null ),
                 ReadingAnnotations.Create( AnnotationKind.Note, "blue", BookSide.Revision, First, source, OffsetOf( source, "Marked" ), OffsetOf( source, " text" ), "Compare", null )
             ] );
         session.ChangeInk( [],
-            [ ReadingInk.Create( InkTool.Pen, "#112233", 2, BookSide.Revision, First, source, start, start + Block.Length, [ new( 0.5, 0.5 ) ], null ) ] );
+            [ ReadingInk.Create( InkTool.Pen, "#112233", 2, BookSide.Revision, First, source, start, start + marked.Length, [ new( 0.5, 0.5 ) ], null ) ] );
         session.Workspace.Bookmarks.Add( new( "caret", BookSide.Revision, First, OffsetOf( source, " text" ), 0, "Text", " text</p>\n<p>Last" ) );
 
         await session.MoveBlocksAsync( First, source, start, start, 1, ct: TestContext.Current.CancellationToken );
-        CheckMarks( Second, Moved, " text</p>" );
+        CheckMarks( Second, rewritten, " text</p>" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        CheckMarks( First, Block, " text</p>" );
+        CheckMarks( First, marked, " text</p>" );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        CheckMarks( Second, Moved, " text</p>" );
+        CheckMarks( Second, rewritten, " text</p>" );
         return;
 
         void CheckMarks( string path, string block, string text )

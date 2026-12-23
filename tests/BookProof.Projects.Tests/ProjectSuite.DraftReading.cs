@@ -42,11 +42,11 @@ public sealed partial class ProjectSuite
         var token = TestContext.Current.CancellationToken;
         var session = await TwoDocuments();
         var revision = session.Project.After!;
-        const string Second = "<itemref idref='c1'/>";
-        ReplaceRevisionDraftText( session, revision.PackagePath!, "<itemref idref='c0'/>" + Second, Second );
+        const string second = "<itemref idref='c1'/>";
+        ReplaceRevisionDraftText( session, revision.PackagePath!, "<itemref idref='c0'/>" + second, second );
         Assert.Equal( [ "two.xhtml" ], ( await session.ReadRevisionAsync( ct: token ) ).Documents.Select( document => document.Path ) );
 
-        ReplaceRevisionDraftText( session, revision.PackagePath!, Second, "" );
+        ReplaceRevisionDraftText( session, revision.PackagePath!, second, "" );
         await Assert.ThrowsAsync<InvalidDataException>( () => session.ReadRevisionAsync( ct: token ) );
         Assert.Equal( [ "one.xhtml", "two.xhtml" ], revision.Documents.Select( document => document.Path ) );
         Assert.Equal( ProjectsErrors.OpenARevisionEPUBFirst, ( await Assert.ThrowsAsync<BookOperationRefusedException>( () => new EditingSession( new() ).ReadRevisionAsync( ct: token ) ) ).Message );

@@ -447,7 +447,8 @@ public sealed class RibbonTests
         // #647 and #650. An explicit module slot extends the persisted order without licensing arbitrary unknown IDs.
         PanelDefinition glossary = new( "module-glossary", () => "Glossary" )
         {
-            DefaultRegion = ToolDockRegion.Bottom, MinimumHeight = "GlossaryPane.MinimumHeight"
+            DefaultRegion = ToolDockRegion.Bottom,
+            MinimumHeight = "GlossaryPane.MinimumHeight"
         };
         PanelDefinition indexPane = new( "module-index", () => "Index" )
         {

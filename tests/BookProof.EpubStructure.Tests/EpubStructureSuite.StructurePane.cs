@@ -98,7 +98,7 @@ public sealed partial class EpubStructureSuite
             set => _files.Session = value;
         }
 
-        public StructurePlace? Caret { get; set; }
+        public StructurePlace? Caret { get; private set; }
 
         public EventWork Events { get; }
 

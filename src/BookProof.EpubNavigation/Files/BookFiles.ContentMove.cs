@@ -1,5 +1,6 @@
 using System.Security;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Vipl.BookProof.EpubNavigation.Localization;
 
@@ -135,8 +136,6 @@ public static partial class BookFiles
             };
         }
 
-        private static int NameEnd( SourceElement element ) => element.NameStart + element.Name.Length;
-
         private static IEnumerable<string> Statements( XElement item ) => ( ( string? ) item.Attribute( MarkupAttributes.Properties ) ?? "" ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries );
 
         private void Put( string path, string source ) => _book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( XmlSyntax.NormalizeEncoding( source ) ) ];
@@ -243,18 +242,19 @@ public static partial class BookFiles
         /// <summary>The value of an attribute in the document its element is in now; null when nothing is left of it.</summary>
         private string? Value( SourceAttribute attribute, string from, string to )
         {
-            if ( IsReference( attribute ) )
-                return Follow( from, to, attribute.Value );
-            if ( attribute.Namespace.Length == 0 && attribute.Local == MarkupAttributes.Id )
-                return _holders.TryGetValue( ( from, attribute.Value ), out var holder ) && holder.Path == to ? holder.Id : attribute.Value;
-            if ( attribute.Namespace.Length == 0 && HtmlGrammar.IdListAttributes.Contains( attribute.Local ) )
-                return FollowIds( from, to, attribute.Value );
-            return CssUrl().Replace( attribute.Value,
-                url =>
+            return attribute switch
+            {
+                _ when IsReference( attribute ) => Follow( from, to, attribute.Value ),
+                { Namespace: "", Local: MarkupAttributes.Id } => _holders.TryGetValue( ( from, attribute.Value ), out var holder ) && holder.Path == to ? holder.Id : attribute.Value,
+                { Namespace: "" } when HtmlGrammar.IdListAttributes.Contains( attribute.Local ) => FollowIds( from, to, attribute.Value ),
+                _ => CssUrl().Replace( attribute.Value, FollowUrl )
+            };
+
+            string FollowUrl( Match url )
             {
                 var target = url.Groups[ "value" ].Value;
                 return url.Value.Replace( target, Follow( from, to, target ), StringComparison.Ordinal );
-            } );
+            }
         }
 
         /// <summary>A list of IDs, which can name only elements of its own document; null when it names none any more.</summary>
@@ -293,7 +293,7 @@ public static partial class BookFiles
                 return holder;
             if ( path != _removed )
                 return ( path, id );
-            var broken = id is not null && !_origins[ path ].Elements.Any( element => element.Id == id ) && !_holders.ContainsValue( ( _heir, id ) );
+            var broken = id is not null && _origins[ path ].Elements.All( element => element.Id != id ) && !_holders.ContainsValue( ( _heir, id ) );
             return ( _heir, broken ? id : _beginning.Value );
         }
 
@@ -307,13 +307,13 @@ public static partial class BookFiles
         {
             var elements = SourceXml.ReadWellFormed( source );
             var origins = document.Runs.Select( run => run.Path ).ToHashSet( StringComparer.Ordinal );
-            var stated = StatedContent
+            string[] stated = [ .. StatedContent
                 .Where( content => origins.Any( origin => _statements[ origin ].Contains( content.Property ) &&
                     ( elements.Any( content.Shows ) || !_origins[ origin ].Elements.Any( content.Shows ) ) ) )
-                .Select( content => content.Property );
+                .Select( content => content.Property ) ];
             foreach ( var item in ManifestItems( _book, _package, document.Path ) )
             {
-                string[] properties = [ .. Statements( item ).Where( property => !StatedContent.Any( content => content.Property == property ) ), .. stated ];
+                string[] properties = [ .. Statements( item ).Where( property => StatedContent.All( content => content.Property != property ) ), .. stated ];
                 if ( !properties.ToHashSet( StringComparer.Ordinal ).SetEquals( Statements( item ) ) )
                 {
                     item.SetAttributeValue( MarkupAttributes.Properties, properties.Length == 0 ? null : string.Join( ' ', properties ) );

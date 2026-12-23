@@ -94,6 +94,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( "module-style-inventory", 1280, 800 ) ]
     public void ModulePane( string pane, int width, int height ) => _suite.ModulePane( pane, width, height );
 
+    // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
+    [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]
+    [ InlineData( 390, 844 ) ]
+    [ InlineData( 844, 390 ) ]
+    [ InlineData( 1280, 800 ) ]
+    public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
+
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
     [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
     public void PhoneStatus() => _suite.PhoneStatus();

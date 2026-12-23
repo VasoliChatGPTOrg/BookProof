@@ -47,14 +47,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (`file-rename:<path>`, `file-merge-next:<path>`), so the pane, the ribbon menu and the command search do the same.
 - **Drafts.** The pane reads the revision with its valid drafts. Staging a copy of the whole book took up to 0.9 s for a large one at each pause of
   the typing, so `ReadRevisionAsync` shares the documents that no draft changes, and the references of an unchanged file are not read again.
-- **Workspace.** The Structure workspace opens with the pane below the text. A module pane can say how much height it needs there.
+- **Workspace.** The Structure workspace opens with the pane below the text. A module pane can say how much height it needs there, and a small
+  screen gives it half of the room, so the text stays in sight on a phone.
 - **Found by the checks.** A row that is chosen from elsewhere moved the whole pane instead of its own list. The region below the text stayed closed
   after *Reset layout*, because its pane was only selected. A side panel of an upright phone cut the text (see #573 below).
 - *Test changes (traceability).* The checks of 2c2a4b08 and ed19c85b keep their assertions and read the lists of the pane where they answered the
   dialog, because #463 asks for linked views of the live session. The checks of the split (b6505f194) and of the renamed bookmarks (#437) stay as
   they were.
 - **Module graph.** EpubStructure references the ribbon contracts for its pane. The generated matrix stays the same.
-- **Checks, all local.** @CHECKS463@
+- **Checks, all local, on the final tree of this stack.** Release build of the solution with 0 messages. All 69 module suites and contracts with
+  2,898 cases, where only `MainPushAndExplicitDispatchEnableIntegration` fails, which also fails on the base and is corrected on main. The GUI suite in
+  its three parts: 878 passed, 10 skipped without the Kant corpus. 579 GUI captures with all 17 approved baselines unchanged. The single-view suite
+  (40) and the editions without Publishing, Lexicon, References and Zotero. Style, clones, catalogs and the 238 policy checks. InspectCode on the 93
+  changed files and with the solution-wide rules for the 17 changed modules with 0 findings.
 - **Open.** A person approves the look of the pane (`structure-*` in light, dark, graphite and warmlight). Its entries stand in the closed *Reading
   order* menu, in the command search and in the panel switch, so no approved picture changes.
 
@@ -134,9 +139,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   types in the text. A wider view gives it its side and its saved width back.
 - **Seen and left.** A phone in landscape keeps a strip of about 18 DIP of the document above the bottom tools while no keyboard is shown, as before.
   Text in the text boxes of a dialog without a scroll area stands about 3 px high on the desktop (#431).
-- **Checks, all local.** The single-view suite with its touch, keyboard and form factor checks (28), the GUI suite (870 passed, 10 skipped
-  without the Kant corpus), 547 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode with the
-  solution-wide rules for the changed modules (no finding).
+- **Checks, all local, on the final tree of this stack.** The single-view suite with its touch, keyboard and form factor checks (40), the GUI suite
+  (878 passed, 10 skipped without the Kant corpus), 579 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode
+  with the solution-wide rules for the changed modules (no finding).
 - **Not verified here.** A real finger, the keyboard of a device and its animation. The container has no Android SDK, and an iPhone needs a hosted Mac.
 
 ## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)

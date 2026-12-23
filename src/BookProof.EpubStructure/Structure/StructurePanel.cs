@@ -261,12 +261,10 @@ public sealed class StructurePanel : DockedPane, IDisposable
     private async Task ReadBlocksAsync( string path, string source, LatestOperation.Ticket ticket )
     {
         var content = await Task.Run( Read, ticket.Token );
-        if ( ticket.IsCurrent )
-        {
-            _content = content;
-            ShowPlace();
-        }
-
+        if ( !ticket.IsCurrent )
+            return;
+        _content = content;
+        ShowPlace();
         return;
 
         // A document that is not well-formed has no blocks to work with.
@@ -289,7 +287,7 @@ public sealed class StructurePanel : DockedPane, IDisposable
         ShowNodes();
         var place = _offset ?? ( _node is { ElementId: { } id } ? _content?.OffsetOf( id ) : null );
         var block = place is { } offset ? _content?.BlocksAt( offset, offset ).FirstOrDefault() : null;
-        StructureRow[] blocks = _content is null ? [] : StructureRows.Blocks( _content );
+        var blocks = _content is null ? [] : StructureRows.Blocks( _content );
         Show( _blocks, blocks, block is null ? Kept( _blocks, blocks ) : _content!.Blocks.IndexOf( block ) );
         _details.Text = _read is null || _path is null ? "" : StructureRows.Details( _read, _path, _content );
         ShowAvailability();
@@ -433,13 +431,11 @@ public sealed class StructurePanel : DockedPane, IDisposable
                 Margin = new( row.Depth * StudioLayout.Number( "StructurePane.LevelIndent" ), 0, 0, 0 ),
                 Children = { WrappedText( row.Text ) }
             };
-            if ( row.Problem is not null )
-            {
-                var problem = WrappedText( row.Problem );
-                problem.Classes.Add( StudioClasses.FileError );
-                view.Children.Add( problem );
-            }
-
+            if ( row.Problem is null )
+                return view;
+            var problem = WrappedText( row.Problem );
+            problem.Classes.Add( StudioClasses.FileError );
+            view.Children.Add( problem );
             return view;
         }
     }

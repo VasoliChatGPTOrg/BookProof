@@ -12,6 +12,7 @@ using Vipl.BookProof.Core;
 #if !BOOKPROOF_WITHOUT_REFERENCES
 using Vipl.BookProof.References;
 #endif
+using Vipl.BookProof.Shell.Localization;
 
 namespace Vipl.BookProof.SingleView.Tests;
 
