@@ -42,19 +42,34 @@ public static partial class ScanMarkerPlacements
     /// <summary>Matching a context is bounded so a pathological text cannot stall capture.</summary>
     private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
 
+    /// <summary>Joins the parts of a context word that the scan breaks at the end of a line (#428).</summary>
+    internal const char WordBreak = '\u00AD';
+
+    /// <summary>Whatever may stand between two words of the revision.</summary>
+    private const string Separator = @"[^\p{L}\p{N}]";
+
     [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
     internal static partial Regex Word();
+
+    /// <summary>A word of a scan marker's context, whole although the scan breaks it.</summary>
+    [ GeneratedRegex( @"[\p{L}\p{N}]+(\u00AD[\p{L}\p{N}]+)*" ) ]
+    internal static partial Regex ContextWord();
 
     /// <summary>Places one marker; reads the whole revision, so an import of many markers places them through one index instead.</summary>
     public static ScanMarkerPlacement Place( Book revision, string context, CancellationToken ct = default ) => new ScanMarkerIndex( revision, ct ).Place( context, ct );
 
-    /// <summary>The pattern the words of a context are matched by, or null when the context has too few words to be placed.</summary>
+    /// <summary>
+    /// The pattern the words of a context are matched by, or null when the context has too few words to be placed. A word broken at the end of
+    /// a line matches with and without its hyphen, because the scan does not say whether the hyphen belongs to the word.
+    /// </summary>
     internal static Regex? Pattern( string context )
     {
         ArgumentNullException.ThrowIfNull( context );
-        string[] words = [ .. Word().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
+        string[] words = [ .. ContextWord().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
         return words.Length < MinimumWords ? null
-            : new( string.Join( @"[^\p{L}\p{N}]+", words.Select( Regex.Escape ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
+            : new( string.Join( Separator + "+", words.Select( word => string.Join( Separator + "*", word.Split( WordBreak ).Select( Regex.Escape ) ) ) ),
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+                MatchTimeout );
     }
 }
 
