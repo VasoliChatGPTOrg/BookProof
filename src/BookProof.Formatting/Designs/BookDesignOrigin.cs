@@ -12,7 +12,6 @@ namespace Vipl.BookProof.Formatting;
 public static partial class BookDesignOrigin
 {
     private const string SnapshotFormat = "BookProof design origin v1";
-    private const string Stem = "Styles/bookproof-design-origin";
     private const string ManifestIdStem = "bookproof-design-origin";
 
     private sealed record Snapshot( string Format, string? ManagedPath, string? Managed, ImmutableArray<string> LinkedDocuments, string? PalettePath, string? Palette );
@@ -37,9 +36,7 @@ public static partial class BookDesignOrigin
             [ .. linked ],
             palette,
             palette is null ? null : Convert.ToBase64String( book.Resources[ palette ].AsSpan() ) );
-        var path = BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot, OriginJson.Default.Snapshot ) ];
-        BookAssets.Register( book, path, EpubFormat.Json, ManifestIdStem );
+        BookDesignResources.Write( book, null, ManifestIdStem, snapshot, OriginJson.Default.Snapshot );
     }
 
     /// <summary>Puts the recorded named-styles and palette stylesheets back and forgets the record.</summary>
@@ -78,7 +75,7 @@ public static partial class BookDesignOrigin
 
     private static ( string Path, string ManagedPath, Snapshot Snapshot )? Read( Book book )
     {
-        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + SnapshotFormat + "\"," ) )
+        foreach ( var ( path, bytes ) in BookDesignResources.OfFormat( book, SnapshotFormat ) )
         {
             try
             {

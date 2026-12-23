@@ -286,6 +286,51 @@ public sealed partial class FormattingSuite
         Assert.True( BookPalette.Read( designs.Book ) is not null, "Undo did not restore the palette" );
     }
 
+    [ Fact( DisplayName = "Built-in palette keys stay usable when saved custom palettes cannot be read" ) ]
+    public async Task BuiltInPaletteIgnoresDamagedCatalog()
+    {
+        var designs = await DesignsAsync();
+        await SaveTestPaletteAsync( designs, "House" );
+        var path = designs.Book.Resources.Keys.Single( entry => entry.EndsWith( "bookproof-palettes.json", StringComparison.Ordinal ) );
+        designs.Book.Resources[ path ] = [ .. "{\"Format\":\"BookProof palettes v1\",\"Palettes\":["u8 ];
+
+        var preset = BookColorPresets.All[ 1 ];
+        await designs.Workflows.ApplyColorsAsync( preset.Key );
+        Assert.Equal( preset.Name, BookPalette.Read( designs.Book )?.Name );
+        var history = designs.Session.HistoryCount;
+        await designs.Workflows.ApplyColorsAsync( "unknown" );
+        await Assert.ThrowsAsync<InvalidDataException>( () => designs.Workflows.ApplyColorsAsync( "custom:House" ) );
+        Assert.Equal( history, designs.Session.HistoryCount );
+    }
+
+    [ Fact( DisplayName = "The EPUB keeps separately registered design, origin and palette JSON resources" ) ]
+    public async Task RegistersDesignResources()
+    {
+        var designs = await DesignsAsync();
+        var theme = BookThemes.Capture( designs.Book, "House design" );
+        await designs.Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, theme ), TestContext.Current.CancellationToken );
+        await designs.Workflows.ApplyAsync( theme.Id );
+        await SaveTestPaletteAsync( designs, "House palette" );
+
+        ( string Id, string Format )[] resources = [
+            ( "bookproof-themes", "BookProof book themes v1" ),
+            ( "bookproof-design-origin", "BookProof design origin v1" ),
+            ( "bookproof-palettes", "BookProof palettes v1" )
+        ];
+        foreach ( var ( id, format ) in resources )
+        {
+            var path = designs.Book.Resources.Keys.Single( entry => entry.EndsWith( $"Styles/{id}.json", StringComparison.Ordinal ) );
+            Assert.True( BookAssets.IsRegistered( designs.Book, path ) );
+            Assert.StartsWith( $"{{\"Format\":\"{format}\",", Book.Decode( designs.Book.Resources[ path ] ), StringComparison.Ordinal );
+        }
+    }
+
+    private static Task SaveTestPaletteAsync( DesignCase designs, string name )
+    {
+        designs.Dialogs.CustomPalette = ( _, _ ) => new( name, BookColorPresets.All[ 0 ].Colors );
+        return designs.Workflows.SaveCustomColorsAsync();
+    }
+
     // #256 (d3df3b68): a custom palette starts from the book's colors, may not take a name already offered, is saved
     // and applied in one step and is offered again for reuse.
     [ Fact( DisplayName = "The book colors save a named custom palette in one step, offer it for reuse and change nothing on cancel" ) ]

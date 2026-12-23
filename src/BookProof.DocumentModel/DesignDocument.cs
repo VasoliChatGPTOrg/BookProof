@@ -373,20 +373,9 @@ public sealed partial class DesignDocument : IDisposable
     {
         var nodes = TextNodes( element ).Where( node => include?.Invoke( node ) != false ).ToArray();
         var original = string.Concat( nodes.Select( n => n.Data ) );
-        var prefix = 0;
-        while ( prefix < original.Length && prefix < value.Length && original[ prefix ] == value[ prefix ] )
-        {
-            prefix ++;
-        }
-
-        var suffix = 0;
-        while ( suffix < original.Length - prefix && suffix < value.Length - prefix && original[ ^ ( suffix + 1 ) ] == value[ ^ ( suffix + 1 ) ] )
-        {
-            suffix ++;
-        }
-
-        var removed = original.Length - prefix - suffix;
-        var inserted = value.Substring( prefix, value.Length - prefix - suffix );
+        var ( prefix, insertedLength ) = SourceText.ChangedRange( original, value );
+        var removed = original.Length - value.Length + insertedLength;
+        var inserted = value.Substring( prefix, insertedLength );
         if ( removed == 0 && inserted.Length == 0 )
             return;
         if ( !CanEditBlock( element ) )

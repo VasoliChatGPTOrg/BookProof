@@ -6,14 +6,13 @@ namespace Vipl.BookProof.Formatting;
 internal static partial class BookThemeStore
 {
     private const string CatalogFormat = "BookProof book themes v1";
-    private const string Stem = "Styles/bookproof-themes";
-    private const string HeaderText = "{\"Format\":\"" + CatalogFormat + "\",";
+    private const string CatalogId = "bookproof-themes";
 
     internal sealed record Catalog( string Format, ImmutableArray<BookTheme> Themes );
 
     internal static ( string? Path, ImmutableArray<BookTheme> Themes ) Read( Book book )
     {
-        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, HeaderText ) )
+        foreach ( var ( path, bytes ) in BookDesignResources.OfFormat( book, CatalogFormat ) )
         {
             try
             {
@@ -60,10 +59,8 @@ internal static partial class BookThemeStore
 
     private static void Write( Book book, string? path, ImmutableArray<BookTheme> themes )
     {
-        path ??= BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
         var data = new Catalog( CatalogFormat, [ .. themes.OrderBy( theme => theme.Id, StringComparer.Ordinal ) ] );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( data, ThemeJson.Default.Catalog ) ];
-        BookAssets.Register( book, path, EpubFormat.Json, "bookproof-themes" );
+        BookDesignResources.Write( book, path, CatalogId, data, ThemeJson.Default.Catalog );
     }
 
     [ JsonSerializable( typeof( Catalog ) ) ]
