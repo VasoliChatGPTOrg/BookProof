@@ -48,10 +48,10 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
 
     public Rect? DropPreviewBounds => _dropPreview.IsVisible ? new( _dropPreview.Margin.Left, _dropPreview.Margin.Top, _dropPreview.Width, _dropPreview.Height ) : null;
 
-    private void ShowDropPreview( Point point )
+    private void ShowDropPreview( Point? place )
     {
         var size = _grid.Bounds.Size;
-        if ( !new Rect( size ).Contains( point ) )
+        if ( place is not { } point || !new Rect( size ).Contains( point ) )
         {
             HideDropPreview();
             return;
@@ -302,6 +302,7 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
             Classes = { StudioClasses.DockTitle }
         };
         ToolTip.SetTip( label, ShellText.DragToMoveThisTabDragOutsideTheWorkspace );
+        EnableDrag( label, pane );
         var menuButton = new Button
         {
             Content = Glyph( "more" ),
@@ -329,62 +330,41 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
         return header;
     }
 
-    private void EnableDrag( Control handle, Pane pane )
+    /// <summary>Drags a panel by its tab or, while it floats, by the header of its window.</summary>
+    private void EnableDrag( Control handle, Pane pane ) => new HeaderDrag( _grid )
     {
-        Point? start = null;
-        var moved = false;
-        handle.PointerPressed += ( _, e ) =>
+        Cover = () => pane.Floating,
+        Pressed = () =>
         {
-            if ( !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
-                return;
-            start = e.GetPosition( _grid );
-            moved = false;
-            e.Pointer.Capture( handle );
             if ( pane.Tab is not null )
             {
                 _regions[ pane.Region ].SelectedItem = pane.Tab;
             }
-
-            e.Handled = true;
-        };
-        handle.PointerMoved += ( _, e ) =>
+        },
+        Moved = point =>
         {
-            if ( start is not { } p )
-                return;
-            var current = e.GetPosition( _grid );
-            moved |= ExceedsDragThreshold( p, current );
-            if ( !moved )
-                return;
             _grid.Opacity = DraggingOpacity;
-            ShowDropPreview( current );
-        };
-        handle.PointerReleased += ( _, e ) =>
+            ShowDropPreview( point );
+        },
+        Ended = () =>
         {
-            var wasDragging = start is not null && moved;
-            start = null;
-            moved = false;
             _grid.Opacity = 1;
             HideDropPreview();
-            e.Pointer.Capture( null );
-            if ( !wasDragging )
-                return;
-            var point = e.GetPosition( _grid );
-            if ( !new Rect( _grid.Bounds.Size ).Contains( point ) )
-            {
-                Float( pane );
-                return;
-            }
-            var region = DockDropTargets.RegionAt( point, _grid.Bounds.Size, VisibleStrips() );
-            Dock( pane, region, DockDropTargets.InsertionIndex( point.X, HeaderBounds( _regions[ region ] ) ) );
-            e.Handled = true;
-        };
-        handle.PointerCaptureLost += ( _, _ ) =>
+        },
+        Dropped = point => Drop( pane, point )
+    }.Attach( handle );
+
+    /// <summary>Docks the panel where it was dropped. Outside the workspace it floats.</summary>
+    private void Drop( Pane pane, Point? place )
+    {
+        if ( place is not { } point || !new Rect( _grid.Bounds.Size ).Contains( point ) )
         {
-            start = null;
-            moved = false;
-            _grid.Opacity = 1;
-            HideDropPreview();
-        };
+            Float( pane );
+            return;
+        }
+
+        var region = DockDropTargets.RegionAt( point, _grid.Bounds.Size, VisibleStrips() );
+        Dock( pane, region, DockDropTargets.InsertionIndex( point.X, HeaderBounds( _regions[ region ] ) ) );
     }
 
     /// <summary>Bounds of each visible tab strip in workspace coordinates.</summary>

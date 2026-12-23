@@ -1,8 +1,11 @@
 namespace Vipl.BookProof.DocumentSurfaces;
 
-/// <summary>Split and floating views share the active document and its draft. The host owns native windows.</summary>
+/// <summary>
+/// Split and floating views share the active document and its draft. The host owns native windows. Every command captures the places of the open views before it changes them, so the refresh must not capture them again.
+/// </summary>
+/// <param name="returnWindow">Gives the pane the caret and the place of the floating document and closes its window.</param>
 public sealed class DocumentPaneCommands( Func<DocumentSurfacesSession?> current, Func<bool> pdfFocused, Action capture,
-    Action closeWindow, Action<BookSide, string> activate, Func<Task> refresh, Action<string> report )
+    Action returnWindow, Action<BookSide, string> activate, Func<Task> refresh, Action<string> report )
 {
     private const string Right = "split-document-right";
     private const string Down = "split-document-down";
@@ -47,8 +50,7 @@ public sealed class DocumentPaneCommands( Func<DocumentSurfacesSession?> current
         }
         else
         {
-            state.Unsplit( tab.Side, tab.Path );
-            state.FloatingDocument = new( tab.Side, tab.Path );
+            state.Float( tab.Side, tab.Path );
         }
         var message = split is null ? DocumentSurfacesText.DocumentFloated : DocumentSurfacesText.DocumentSplitShown;
         await PublishAsync( session, ControlsText.Format( message, Path.GetFileName( tab.Path ) ) );
@@ -69,21 +71,16 @@ public sealed class DocumentPaneCommands( Func<DocumentSurfacesSession?> current
     {
         if ( current()?.Editing is not { } session || session.Workspace.FloatingDocument is not { } floating )
             return;
-        closeWindow();
+        capture();
+        returnWindow();
         session.Workspace.FloatingDocument = null;
-        session.Touch();
         activate( floating.Side, floating.Path );
-        await RefreshAsync( session, ControlsText.Format( DocumentSurfacesText.DocumentRedocked, Path.GetFileName( floating.Path ) ) );
+        await PublishAsync( session, ControlsText.Format( DocumentSurfacesText.DocumentRedocked, Path.GetFileName( floating.Path ) ) );
     }
 
-    private Task PublishAsync( EditingSession session, string message )
+    private async Task PublishAsync( EditingSession session, string message )
     {
         session.Touch();
-        return RefreshAsync( session, message );
-    }
-
-    private async Task RefreshAsync( EditingSession session, string message )
-    {
         await refresh();
         if ( ReferenceEquals( current()?.Editing, session ) )
         {
