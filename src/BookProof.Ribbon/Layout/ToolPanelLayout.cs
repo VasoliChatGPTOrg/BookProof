@@ -54,6 +54,8 @@ public sealed class ToolPanelLayout
 
     public string? Title( string id ) => _panels.GetValueOrDefault( id )?.Title();
 
+    public string? MinimumHeight( string id ) => _panels.GetValueOrDefault( id )?.MinimumHeight;
+
     public IEnumerable<PanelPlacement> Actions( string id ) => _actions[ id ];
 }
 

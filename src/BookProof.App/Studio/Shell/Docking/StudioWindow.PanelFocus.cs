@@ -36,6 +36,9 @@ public sealed partial class StudioWindow
             case ValidationPane when _problems.HasAccessibilityFindings:
                 EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
                 break;
+            default:
+                EnsureModulePaneSpace( pane );
+                break;
         }
 
         GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );
