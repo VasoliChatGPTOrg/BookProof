@@ -262,7 +262,7 @@
 562	Kaynak değişti. Hiçbir şey değiştirilmedi; yeniden önizleyin: {0}
 563	Kaynak aramadan sonra değişti. Bul’u yeniden çalıştırın: {0}
 564	Görüntülenen metindeki bu eşleşme, üretilmiş bir ayırıcı veya desteklenmeyen ya da kısmi bir metin sınırı içeriyor. Tek dosya içinde tam metin seçip yeniden deneyin.
-565	Etkin kaynak.
+565	Etkin kaynak. 
 566	{0} · {1} · {2} · {3}
 567	Dikey noktalı çizgiler karşılığı olmayan içeriği gösterir. Yatay noktalı çizgiler, eşleşen metni hizalamak için eklenen boşluğu gösterir.
 568	Kitap resmi
@@ -274,7 +274,7 @@
 574	Paragrafın metni
 575	{0} doğrudan biçimlendirme aralığı
 576	CSS pikseli cinsinden belge görünümü cetveli
-577	Uygulanmamış taslak.
+577	Uygulanmamış taslak. 
 578	Yazmak istediğiniz yere tıklayın veya seçili metni düzenlemek için F2 tuşuna basın.
 579	Bu resmi seçin, ardından kaynağını ve erişilebilir açıklamasını değiştirmek için Resim ekle veya düzenle komutunu kullanın.
 580	{0} · kalınlık {1} · genişlik {2} · {3} · {4:N0} glif
@@ -282,7 +282,7 @@
 582	eğik
 583	dik
 584	{0} × {1} piksel
-585	Geçersiz uygulanmamış taslak.
+585	Geçersiz uygulanmamış taslak. 
 586	Bu tür dosya için önizleme yok.
 587	Kod’da aç
 588	Metni seçip kopyalayın. Bu kaynak değiştirilemez.

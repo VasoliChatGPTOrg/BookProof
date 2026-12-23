@@ -94,7 +94,7 @@
 694	{0} · Önizleme, son geçerli XHTML’i gösteriyor. Tasarım düzenlemesini sürdürmek için kaynak hatalarını düzeltin.
 695	Salt okunur orijinal · {0}. {1} veya bağlam menüsüyle kopyalamak için metin seçin. Kitap içeriği burada düzenlenemez.
 696	Paragraf seç
-697	Etkin belge.
+697	Etkin belge. 
 698	{0} · {1}
 699	Kapat: {0}
 700	Belgeyi kapat
@@ -109,7 +109,7 @@
 709	Sekmeyi sola taşı
 710	Sekmeyi sağa taşı
 711	{0} şu sekmeye taşındı: {1} · taslaklar korundu
-712	Sabitlendi.
+712	Sabitlendi. 
 713	Salt okunur. Metni seçip kopyalayın.
 714	Kitap dosyalarında göster
 715	Aşağıya böl
@@ -139,7 +139,7 @@
 739	{0} dosya sınırı: {1}
 740	revizyon
 741	 · Kaynak belge
-742	Etkin görünüm.
+742	Etkin görünüm. 
 743	 (etkin)
 744	Mevcut dosyayı kaynak kodu olarak göster.
 745	Kitabı desteklenen tipografi ve renklerle önizleyin. Tam XHTML ve CSS için Kod veya Bölünmüş görünümü açın. Kitabın betikleri Tasarım görünümünde çalışmaz.

@@ -112,8 +112,8 @@
 112	orta güven
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Revizyonun tüm içerik belgelerinde OCR metni için onarımlar önerir. Her kural, siz açana kadar kapalıdır ve yalnızca kanıtların desteklediği yerde değişiklik önerir. Notlar, bağlantılar ve anlam taşıyan boş işaretler korunur. Önizleme, Revizyonun ve geçerli taslaklarının kopyalarını okur. Her öneriyi kanıtıyla birlikte inceleyin, ardından kabul edilenleri Geri al ile geri alınabilen tek adımda uygulayın. Orijinal hiçbir zaman değiştirilmez.
 119	ASCII yazımı (kayıplı)
@@ -144,7 +144,7 @@
 144	önce sayfa sonu
 145	sağ sayfada başlar
 146	sol sayfada başlar
-147	 /
+147	 / 
 148	Eşleşme {0}: {1}, {2}, satır {3}, sütun {4}, <{5}> öğesi, #{6} çapası. Kaynak yazıldığı gibi gösterilir; kitap değiştirilmez.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Ayarların neyle eşleştiğini görmek için önizleyin. Önizleme hiçbir şeyi değiştirmez.
@@ -168,7 +168,7 @@
 168	{0} (reddedilen bir değişikliğe dayanıyor)
 169	{0} (yeni)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Planın değiştirdiği belgeler
 173	Önerilen değişiklikler
 174	Önceki bir retten sonra artık önerilmeyenler: {0}

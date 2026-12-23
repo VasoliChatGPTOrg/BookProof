@@ -128,7 +128,7 @@
 1928	PDF onayı temizlendi
 1929	 {0}.
 1930	PDF yüklenmedi. Salt okunur başvuru için kaynak taramayı açın.
-1931	Salt okunur PDF önizlemesi · fiziksel sayfa {0} / {1}. {2}.
+1931	Salt okunur PDF önizlemesi · fiziksel sayfa {0} / {1}. {2}. 
 1932	Başvuru dikdörtgeni yok.
 1933	El ile ayarlanan başvuru dikdörtgeni; inceleme onayı kaydedilmedi.
 1934	{0} · PDF sayfası {1} / {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Kesikli dikdörtgen, gösterilen başvuru etiketinin okunduğu yeri belirtir.
 1939	El ile ayarlanan başvuru dikdörtgeni. Hiçbir değişikliği onaylanmış saymaz.
 1940	PDF’nin metin katmanı okunamadı; tarama yalnızca kalibre edilmiş sayfa işaretlerine göre eşitlenir.
-1941	Salt okunur PDF sayfası {0}.
+1941	Salt okunur PDF sayfası {0}. 
 1942	PDF değişti veya dikdörtgen geçersiz. Başvuru bölgesini yeniden seçin.
 1943	Seçili değişikliği PDF ile onayla
 1944	{0} açık çapa. Ayarlamak veya kaldırmak için bir satır seçin.
