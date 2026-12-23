@@ -103,7 +103,9 @@ refuses to give it is reported and nothing is sent.
 `PlatformCredentialStores.Create()` chooses to keep, replace and remove a secret, reads it with a second store as after a
 restart, and checks that another account keeps its own. It works under two accounts with random names and removes both.
 A system without a store skips it and names the reason. In the test jobs on Linux that is `SecretServiceMissing`, because
-no keyring is installed there. On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private
+no keyring is installed in the module job. The Linux x64 packaging job runs the same check on a private D-Bus session
+with an isolated GNOME Keyring and requires one passing result before publishing the executable.
+On 23 December 2026 it passed on Ubuntu 24.04 against GNOME Keyring 46.1 on a private
 session bus, with the keyring and `secret-tool` unpacked into a scratch folder.
 
 Everything around the store is specified without a system: the process handling of the Secret Service store against a

@@ -15,19 +15,32 @@ public sealed partial class WorkflowTests
     private static IEnumerable<YamlNode> DesktopSteps() =>
         Steps( ReadYaml( Path.Combine( Repository.Root, ".github", "actions", "desktop-package", "action.yml" ) )[ "runs" ] );
 
-    // #687 and #675. A missing Windows store can skip the test locally but cannot certify the package.
-    [ Fact ]
-    public void WindowsPackageRequiresNativeStoreEvidence()
+    // #687 and #675. Linux skipped the native round trip in 2596. A skipped check must not certify either package.
+    [ Theory ]
+    [ InlineData( "Windows", "win-x64", "$counts.total -ne '1' -or $counts.passed -ne '1'" ) ]
+    [ InlineData( "Linux", "linux-x64", "@total=\"1\" and @passed=\"1\"" ) ]
+    public void PackageRequiresNativeStoreEvidence( string system, string runtime, string counters )
     {
         var steps = DesktopSteps().ToList();
-        var check = Assert.Single( steps, step => Field( step, "name" ) == "Verify the Windows credential store" );
+        var check = Assert.Single( steps, step => Field( step, "name" ) == $"Verify the {system} credential store" );
         var publish = Assert.Single( steps, step => Field( step, "name" ) == "Publish self-contained app" );
         Assert.True( steps.IndexOf( check ) < steps.IndexOf( publish ) );
-        Assert.Equal( "inputs.rid == 'win-x64' && inputs.modules == 'true'", Field( check, "if" ) );
+        Assert.Equal( $"inputs.rid == '{runtime}' && inputs.modules == 'true'", Field( check, "if" ) );
         var command = Field( check, "run" );
         Assert.Contains( "-p:BookProofUsePrebuiltModules=true", command );
         Assert.Contains( "DesktopStoreSuite.StoreOfThisSystem", command );
-        Assert.Contains( "$counts.total -ne '1' -or $counts.passed -ne '1'", command );
+        Assert.Contains( counters, command );
+    }
+
+    // #687. The Linux job must not touch the runner's own keyring.
+    [ Fact ]
+    public void LinuxPackageRequiresPrivateKeyring()
+    {
+        var check = Assert.Single( DesktopSteps(), step => Field( step, "name" ) == "Verify the Linux credential store" );
+        var command = Field( check, "run" );
+        Assert.Contains( "dbus-run-session", command );
+        Assert.Contains( "gnome-keyring-daemon --unlock", command );
+        Assert.Contains( "XDG_DATA_HOME=", command );
     }
 
     // #664 and #675. Every host must verify its own restore, including each published desktop runtime.
