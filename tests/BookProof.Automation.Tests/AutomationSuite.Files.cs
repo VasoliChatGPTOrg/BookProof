@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
 using Vipl.BookProof.Preparation.Localization;
@@ -68,7 +70,8 @@ public sealed partial class AutomationSuite
             Assert.True( await pending is null );
             var failure = new IOException( "writer failure" );
             var refused = await editor.ExportPlanAsync( PickPlan, ( _, _ ) => Task.FromException( failure ) );
-            Assert.True( refused?.Refusal == failure.Message );
+            // #521: a reason that no catalog knows stands whole behind words of the interface.
+            Assert.Equal( ErrorText.Format( BookModelErrors.SystemReason, failure.Message ), refused?.Refusal );
             var retired = await editor.ExportPlanAsync( PickPlan,
                 ( plan, path ) =>
             {
