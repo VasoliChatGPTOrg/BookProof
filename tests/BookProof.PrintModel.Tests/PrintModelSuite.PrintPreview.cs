@@ -206,7 +206,7 @@ public sealed partial class PrintModelSuite
         var past = PrintPreviewGuides.ForPage( PrintProfileStating( ( "margin", "narrow" ), ( "oddEven", 15m ) ), 0, PrintA5Width, PrintA5Height );
         Assert.True( back.Text == new PrintBox( 25_000, 18_000, 105_000, 170_000 )
             && past.Problems.SequenceEqual( [ PrintGuideProblem.TextAreaOutsideTrim ] )
-            && PrintSettingRegistry.Find( "oddEven" ) is { NotAppliedIssue: null, Printed: true },
+            && PrintSettingRegistry.Find( "oddEven" ) is { Printed: true },
             "A negative shift did not move odd pages left, or a shift past the trim was not named: " + back.Text );
     }
 

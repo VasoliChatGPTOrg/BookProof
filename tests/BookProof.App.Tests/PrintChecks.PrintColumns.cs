@@ -22,9 +22,8 @@ public sealed partial class PrintChecks
         foreach ( var ( id, key ) in new[] { ( "print-columns", "columns" ), ( "print-column-gap", "columnGap" ) } )
         {
             var definition = PrintSettingRegistry.Find( key )!;
-            Assert.True( definition is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( definition ) is null
-                   && ToolTip.GetTip( PrintColumnField( studio, id ) ) is string tip && !tip.Contains( UiText.Format( PrintSetupText.PrintSettingStateNotApplied, 588 ), StringComparison.Ordinal ),
-                $"The {key} field still says that the print does not apply it" );
+            Assert.True( definition is { Printed: true } && PrintSettingText.Effect( definition ) is null && ToolTip.GetTip( PrintColumnField( studio, id ) ) is string,
+                $"The {key} field says that the print does not use it" );
         }
 
         SetPrintColumnExample( studio );

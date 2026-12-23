@@ -280,4 +280,16 @@ These files hold the print settings, the checks of the written PDF, its fonts, p
   <data name="CustomMarginRange" xml:space="preserve">
     <value>Each custom margin must be between 0 and {0} micrometers.</value>
   </data>
+  <data name="NoPrinterService" xml:space="preserve">
+    <value>This computer has no printer service.</value>
+  </data>
+  <data name="PrinterRefusedJob" xml:space="preserve">
+    <value>The printer did not accept the print: {0}</value>
+  </data>
+  <data name="PrinterDoesNotAnswer" xml:space="preserve">
+    <value>It does not answer.</value>
+  </data>
+  <data name="BrowserDoesNotPrint" xml:space="preserve">
+    <value>The browser did not show the print. Allow this page to open tabs, or use Export PDF and print the file.</value>
+  </data>
 </root>

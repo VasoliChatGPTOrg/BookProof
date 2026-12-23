@@ -23,6 +23,8 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
     private ListBox? _automationFiles;
     private TextBlock? _automationState;
     private SelectableTextBlock? _automationComparison;
+    private AutomationPreview? _listedPreview;
+    private readonly SuppressionScope _showingPreview = new();
     private Control[] _automationStageButtons = [];
     private Button? _automationCancel;
 
@@ -40,6 +42,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
     public StackPanel Build()
     {
+        _listedPreview = null;
         _automationStages = RegisterControl( names, "StudioAutomationStages", RowList() );
         Describe( _automationStages, AutomationText.AutomationStages );
         _automationStages.SelectionChanged += ( _, _ ) => Refresh();
@@ -74,7 +77,13 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         _automationResults.SelectionChanged += ( _, _ ) => host.UpdateCommands();
         _automationFiles = RegisterControl( names, "StudioAutomationFiles", RowList() );
         Describe( _automationFiles, AutomationText.AutomationChangedDocuments );
-        _automationFiles.SelectionChanged += ( _, _ ) => ShowAutomationComparison();
+        _automationFiles.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_showingPreview.Suppressed )
+            {
+                ShowAutomationComparison();
+            }
+        };
         _automationComparison = RegisterControl( names, "StudioAutomationComparison", new SelectableTextBlock
         {
             FontFamily = Mono,
@@ -132,7 +141,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         var stages = AutomationPlan.Stages;
         if ( !stages.Select( AutomationStageRow ).SequenceEqual( _automationStages.Items.OfType<ViewChoice<int>>() ) )
         {
-            _automationStages.ItemsSource = stages.Select( ( stage, index ) => new ViewChoice<int>( index, AutomationStageRow( stage, index ).Caption ) ).ToArray();
+            _automationStages.ItemsSource = stages.Select( AutomationStageRow ).ToArray();
             _automationStages.SelectedIndex = Math.Min( chosen, stages.Length - 1 );
         }
 
@@ -147,22 +156,24 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
         _automationCancel!.IsEnabled = running;
         ShowAutomationScope( selected >= 0 ? stages[ selected ] : null );
-        var preview = ShownAutomationPreview;
-        var results = preview?.Stages.Select( stage => new ViewChoice<int>( stage.Number, AutomationResultRow( stage ) ) ).ToArray() ?? [];
-        if ( !results.SequenceEqual( _automationResults.Items.OfType<ViewChoice<int>>() ) )
-        {
-            _automationResults.ItemsSource = results;
-            foreach ( var row in results.Where( row => preview!.Stages[ row.Value - 1 ] is { Ran: true, Changes: > 0 } ) )
-            {
-                _automationResults.Selection.Select( row.Value - 1 );
-            }
-
-            ShowAutomationFiles( preview );
-        }
-
-        ShowAutomationChanges( preview );
-        ShowAutomationComparison();
+        ShowPreview( ShownAutomationPreview );
         host.UpdateCommands();
+    }
+
+    private void ShowAutomationResults( AutomationPreview? preview )
+    {
+        var list = _automationResults!;
+        var results = preview?.Stages.Select( stage => new ViewChoice<int>( stage.Number, AutomationResultRow( stage ) ) ).ToArray() ?? [];
+        if ( results.SequenceEqual( list.Items.OfType<ViewChoice<int>>() ) )
+            return;
+        list.ItemsSource = results;
+        foreach ( var stage in preview?.Stages ?? [] )
+        {
+            if ( stage is { Ran: true, Changes: > 0 } )
+            {
+                list.Selection.Select( stage.Number - 1 );
+            }
+        }
     }
 
     private static ViewChoice<int> AutomationStageRow( AutomationStage stage, int index ) => new( index,

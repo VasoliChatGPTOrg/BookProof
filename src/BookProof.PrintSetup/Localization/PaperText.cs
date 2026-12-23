@@ -12,6 +12,15 @@ public static class PaperText
 
     public static string Size( PaperFormat format, PaperUnit unit ) => Size( format.WidthMicrometers, format.HeightMicrometers, unit );
 
+    public static string Size( PrinterMediaSize paper, PaperUnit unit ) => Size( paper.WidthMicrometers, paper.HeightMicrometers, unit );
+
+    /// <summary>A paper of a printer (#418): its name in the catalog, or the one its driver uses, and its dimensions.</summary>
+    public static string Printer( PrinterPaper paper, PaperUnit unit )
+    {
+        var format = PaperCatalog.All.FirstOrDefault( format => paper.Holds( PrinterMediaSize.Of( format.WidthMicrometers, format.HeightMicrometers ) ) );
+        return ControlsText.Format( ControlsText.TwoPartDetail, format?.Name ?? paper.Name, Size( paper.Size, unit ) );
+    }
+
     private static string Size( long widthMicrometers, long heightMicrometers, PaperUnit unit ) => ControlsText.Format( PrintSetupText.PaperSize,
         PaperUnits.FromMicrometers( widthMicrometers, unit ),
         PaperUnits.FromMicrometers( heightMicrometers, unit ),

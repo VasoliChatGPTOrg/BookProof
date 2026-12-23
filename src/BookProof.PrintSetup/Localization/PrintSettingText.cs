@@ -41,8 +41,8 @@ public static class PrintSettingText
     /// book for its binding edge (#618), the output device, a value the profile sets, or an explicit zero or empty text; and
     /// when a hand-over toggle keeps the profile's value from applying.
     /// A value the profile file wrote that this version refused is named first, as written, since the field inherits instead.
-    /// Issue #443 (contextual dependencies, engine-not-applied status): what else keeps the value from the print follows: a
-    /// toggle it conflicts with, a toggle or a value of another choice it waits for, and a print that does not apply the setting yet.
+    /// Issue #443 (contextual dependencies): what else keeps the value from the print follows: a
+    /// toggle it conflicts with, and a toggle or a value of another choice it waits for.
     /// </summary>
     public static string Status( PrintSettingStatus status )
     {
@@ -50,21 +50,12 @@ public static class PrintSettingText
         return Notes( status ).Aggregate( resolved, ( text, note ) => ControlsText.Format( ControlsText.TwoPartDetail, text, note ) );
     }
 
-    /// <summary>
-    /// Issue #443 (engine-not-applied status, no fake effect): that the print does not apply the setting yet and which issue
-    /// builds it, or that the setting changes only the interface; null for a setting the print applies.
-    /// </summary>
-    public static string? Effect( PrintSettingDefinition definition ) => definition.NotAppliedIssue is { } issue ? ControlsText.Format( PrintSetupText.PrintSettingStateNotApplied, issue )
-        : definition.InterfaceOnly ? PrintSetupText.PrintSettingStateInterfaceOnly
-        : null;
+    /// <summary>Issue #443 (no fake effect): that the setting changes only the interface; null for one that changes the print.</summary>
+    public static string? Effect( PrintSettingDefinition definition ) => definition.InterfaceOnly ? PrintSetupText.PrintSettingStateInterfaceOnly : null;
 
-    /// <summary>
-    /// What a command that stated a value says: the setting and its value as stored, and whether the print uses it or which
-    /// issue it waits for. No print command states a setting that changes only the interface.
-    /// </summary>
-    public static string Stored( PrintSettingDefinition definition, PrintSettingValue value ) => definition.NotAppliedIssue is { } issue
-        ? ControlsText.Format( PrintSetupText.PrintSettingStoredNotApplied, Label( definition ), Value( definition, value ), issue )
-        : ControlsText.Format( PrintSetupText.PrintSettingStored, Label( definition ), Value( definition, value ) );
+    /// <summary>What a command that stated a value says: the setting and its value as stored.</summary>
+    public static string Stored( PrintSettingDefinition definition, PrintSettingValue value ) =>
+        ControlsText.Format( PrintSetupText.PrintSettingStored, Label( definition ), Value( definition, value ) );
 
     /// <summary>
     /// Issue #587 (effective computed preview): what the print does with the setting's value together with the others,
