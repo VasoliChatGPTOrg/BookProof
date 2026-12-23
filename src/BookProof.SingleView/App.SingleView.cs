@@ -64,6 +64,15 @@ public partial class App
     internal static Control? KeyboardBeside( Window owner ) => TopLevel.GetTopLevel( owner )?.FocusManager?.GetFocusedElement() is Control focused &&
         focused.FindAncestorOfType<Window>( true ) is { } window && !ReferenceEquals( window, owner ) ? focused : null;
 
+    /// <summary>Gives the keyboard to a control that lost it while its floating window waited, if nothing else has it.</summary>
+    internal static void ReturnKeyboard( Control control )
+    {
+        if ( TopLevel.GetTopLevel( control )?.FocusManager?.GetFocusedElement() is null )
+        {
+            control.Focus();
+        }
+    }
+
     /// <summary>A window returns the keyboard by itself here as it closes.</summary>
     internal static readonly Action<Window, Window> LeaveKeyboardToOwner = static ( _, _ ) =>
     {

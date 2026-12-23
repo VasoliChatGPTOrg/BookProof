@@ -1,4 +1,6 @@
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App;
 
@@ -7,6 +9,16 @@ public partial class App
 {
     /// <summary>The control in a floating window that takes the keyboard back once the window with this property has it again after a dialog.</summary>
     private static readonly AttachedProperty<Control?> KeyboardReturnProperty = AvaloniaProperty.RegisterAttached<App, Window, Control?>( "KeyboardReturn" );
+
+    static App()
+    {
+        InputElement.KeyDownEvent.AddClassHandler<Window>( KeepKeyboard, RoutingStrategies.Tunnel );
+        InputElement.PointerPressedEvent.AddClassHandler<Window>( KeepKeyboard, RoutingStrategies.Tunnel );
+        return;
+
+        // The reader already works in the window itself.
+        static void KeepKeyboard( Window window, RoutedEventArgs e ) => window.ClearValue( KeyboardReturnProperty );
+    }
 
     /// <summary>Whether the workspace draws its own title bar and window buttons; macOS keeps its native ones.</summary>
     internal static bool DrawsWindowChrome => !OperatingSystem.IsMacOS();
@@ -81,15 +93,28 @@ public partial class App
         // One system activates the owner before the answer arrives, another only once the command has gone on with it, perhaps to the next question.
         void Return( object? sender, EventArgs e )
         {
-            owner.Activated -= Return;
-            before.Activated -= Return;
-            if ( !ReferenceEquals( owner.GetValue( KeyboardReturnProperty ), control ) )
-                return;
-            owner.ClearValue( KeyboardReturnProperty );
-            if ( ReferenceEquals( sender, owner ) && !owner.IsKeyboardFocusWithin )
+            var returning = ReferenceEquals( owner.GetValue( KeyboardReturnProperty ), control );
+            if ( returning && ReferenceEquals( sender, owner ) && !owner.IsKeyboardFocusWithin )
             {
                 before.Activate();
+                return;
             }
+
+            owner.Activated -= Return;
+            before.Activated -= Return;
+            if ( returning )
+            {
+                owner.ClearValue( KeyboardReturnProperty );
+            }
+        }
+    }
+
+    /// <summary>Gives the keyboard to a control that lost it while its floating window waited, if that window is still the active one.</summary>
+    internal static void ReturnKeyboard( Control control )
+    {
+        if ( TopLevel.GetTopLevel( control ) is Window { IsActive: true } )
+        {
+            control.Focus();
         }
     }
 

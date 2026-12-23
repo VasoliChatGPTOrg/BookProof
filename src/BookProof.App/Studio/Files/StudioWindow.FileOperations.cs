@@ -112,10 +112,7 @@ public sealed partial class StudioWindow
         if ( waiting || _keyboardBeside is not { } control )
             return;
         _keyboardBeside = null;
-        if ( TopLevel.GetTopLevel( this )?.FocusManager?.GetFocusedElement() is null )
-        {
-            control.Focus();
-        }
+        App.ReturnKeyboard( control );
     }
 
     private void UpdateFileCommands()
