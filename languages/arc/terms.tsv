@@ -259,22 +259,22 @@ Bold	תקיף
 Italic	רכין
 Underline	קו תחתי
 ! Commands	Imperative, singular masculine, like the orders of the Elephantine letters and Ezra 5:15: פתח, נטר, הקים, החוי, השכח. Never the infinitive on a button. Dialog titles that name an action also take the imperative
-! Address	Singular: אנת, ־ך (ספרך). Prohibition: אל + imperfect (אל תסגר). Prayer: no "please"
+! Address	Singular: אנת, ־ך (ספרך). Prohibition: אל + imperfect (אל תסגר).
 ! Orthography	Ezra and Daniel without points: די (not זי, not ד־), דנה / דא / אלה (after the noun), דך / אלך, הוא, היא, המו, איתי, לא איתי, הן, הן לא, כען, תנה (here), תמה (there), כדי (when), כל קבל די (because), בתר, מן קדמת (before), בלא (without), אף (also), עוד (still), בלחוד (only), תנינות (again), אחרן / אחרה / אחרנין. Plural in ין / ן, emphatic יא / תא. Causative with ה: החוי, יהחוא, מהחוא. The verb to be in the imperfect is להוה, plural להון (Ezra), not יהוה
 ! State	Nouns as captions, titles and definite things stand in the emphatic state (ספרא, דפא). Before {0}, after a numeral, after לא איתי and כל = every: absolute (דף {0}, לא איתי גלמין). Chains: construct + noun (רשם דפא) or די
 ! Numbers	The noun in the emphatic plural before the number with a colon: דפיא: {0}, שנויא: {0}. X of Y: {0} מן {1}
 ! Quotation marks	״…״ ; comma , ; colon : ; full stop . ; ellipsis …
 ! Foreign words	EPUB, HTML, CSS, PDF, OCR, Zotero stay in Latin letters without ending; prefixes take a maqqef: ב־EPUB, ל־PDF, מן HTML. Construct with די: מגלת EPUB, ספר EPUB
-! Passive	States by the passive participle: פתיח, נטיר, כתיב, עביד, לא נטיר; events by the perfect: נטרת (you), אתנטר → התנטר
-! Could not X	לא יכל BookProof ל + infinitive (למפתח, למקרא, למנטר, למכתב, להנפקה, להנעלה, לחתמה → למחתם); Cannot: לא יכל
-! Plurals	שנוין/שנוייא is written שנוין, emphatic שנויא; גלמין גלמיא; נשתונין נשתוניא; מגלן מגלתא; נכסין נכסיא; דפין דפיא; מלין מליא; שטין שטיא; אתין אתיא; קטרין קטריא; צלמין צלמיא; פשרין פשריא; דתין דתיא; שלון שלותא; זהירון זהירותא; עטן עטתא; שחיתן שחיתתא; כוין כויא; צורן צורתא; פסקן פסקתא; שהדון שהדותא
+! Passive	States by the passive participle: פתיח, נטיר, כתיב, עביד, לא נטיר; events by the perfect, often the impersonal third plural: הנפקו דתיא (rules were exported), השתני (it was changed)
+! Could not X	לא יכל BookProof ל + infinitive (למפתח, למקרא, למנטר, למכתב, להנפקה, להנעלה, למחתם); Cannot: לא יכל
+! Plurals	שנוין שנויא; גלמין גלמיא; נשתונין נשתוניא; מגלן מגלתא; נכסין נכסיא; דפין דפיא; מלין מליא; שטין שטיא; אתין אתיא; קטרין קטריא; צלמין צלמיא; פשרין פשריא; דתין דתיא; שלון שלותא; זהירון זהירותא; עטן עטתא; שחיתן שחיתתא; כוין כויא; צורן צורתא; פסקן פסקתא; שהדון שהדותא
 ! Gender	Feminine: מגלה, מלה, שטה, רשימה, פסקה, פלגה, דת, שלו, זהירו, עטה, שחיתה, צורה, שהדו, כוה, עבידה, יריעה, בחינה, משחה, רוח
 ! Check	בחן (verb), בחינתא (noun). Search is בקר, find is השכח, review is עין / עיון
 ! Change	השני (verb, also Edit), שנויא (noun)
 ! Difference	פרשא, פרשין, פרשיא
 ! Ignore, skip, leave	שבק
 ! Move	היבל (carry), go to: אזל ל
-! Turn on / off	הדלק is not used: פתח / סגר for functions, or להוה / לא להוה
+! Turn on / off	פתח / סגר; as a state: פתיח / סגיר
 ! Reading, place, name	מקרא, אתרא, שמא
 ! Tools	מאניא
 ! Compare	שוי
@@ -294,3 +294,8 @@ Underline	קו תחתי
 ! Screen reader	קרוי מסכא
 ! Screen	מסכא
 ! Left, right, top, bottom	שמאלא, ימינא, עלא, תחתא; adjectives עלי, תחתי
+! More nouns (emphatic; absolute)	stage, step, level דרגא (דרג, דרגין) ; plan סדרא ; clipboard כיסא ; pane כתלא ; package תבתא (תבה) ; navigation document נשתון ארחתא ; reference in code דכרא (דכר, דכרין) ; definition פרושא ; declaration שימתא (שימה, שימן) ; severity תקפא ; category זנא ; status מעמדא ; scope תחומא ; evidence שהדותא ; palette צרור גוניא ; gallery בית חזוא ; width פתיא, height רומא, length ארכא (Ezra 6:3) ; weight תקפא ; browser מאן רשתא ; whitespace רוחתא ; nonbreaking space רוח אסירה ; draft not applied גלם לא מהקם
+! More adjectives	active, current די כען ; proposed יעיט ; inherited ירית ; unused לא חשיח ; generated עביד מן נפשה ; direct ישיר ; supported ידיע ל־BookProof ; unsupported לא ידיע ל־BookProof ; permitted שליט, not permitted לא שליט (Ezra 7:24) ; duplicate כפיל ; checked (a box) רשים ; stale עתיק מן זמנה ; required חשיח
+! More verbs	need חשח ל ; allow השלט ; wrap עטף, unwrap גלי ; convert החלף ; override שלט על ; use עבד ב ; apply הקים, inf. להקמה ; send שלח ; look up בקר ; receive קבל
+! Fixed sentences	as one step that Undo reverses: בעבידה חדה, ו״הפך״ יבטלנה ; Undo restores it: ״הפך״ יהתיבנה ; The Original is never changed: עתיקא לא ישתנא לעלם ; Open X first: לקדמין פתח X ; choose again: בחר תנינות ; try again: נסי תנינות ; Nothing was changed: לא השתני מנדעם ; X is not in Y: X לא איתי ב־Y
+! Matches	שוין, emphatic שויא

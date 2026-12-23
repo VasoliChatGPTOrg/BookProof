@@ -129,7 +129,7 @@
 3129	Oturum · {0} · {1}, konum {2}
 3130	Yazılan sözcüğü düzelt
 3131	.bookproofdict ile biten bir hedef seçin.
-3132	“{0}” içinde özne–yüklem uyumu. Önerilen yüklem: “{1}”.
+3132	“{0}” içinde özne–yüklem uyumu. Önerilen fiil: “{1}”.
 3133	Desteklenen bir BookProof sözlük dosyası seçin.
 3134	Projeden ve girdilerinden farklı bir sözlük hedefi seçin.
 3135	Sözlük dosyası boş veya boyut sınırını aşıyor.
@@ -227,7 +227,7 @@
 3227	“{0}” üzerindeki mürekkep açıldı.
 3228	Dolma kalem
 3229	Kurşun kalem
-3230	“{0}” üzerindeki mürekkep kaldırıldı; Geri al onu geri getirir.
+3230	“{0}” üzerindeki mürekkep kaldırıldı; Geri al komutu onu geri getirir.
 3231	Mürekkebin altındaki metin
 3232	Dolma kalem ve işaret kalemi ayarları
 3233	Çizgi genişliği
@@ -255,7 +255,7 @@
 3255	{0}, kaynak: {1}
 3256	{0} — {1} · {2}
 3257	{0} — {1}
-3258	metin eksik
+3258	metin bulunamıyor
 3259	taşındı
 3260	Yer işareti kaldırıldı: {0}
 3261	Yer işareti yeniden adlandırıldı: {0}
@@ -282,7 +282,7 @@
 3282	Sütunlar
 3283	Otomatik sütunlar
 3284	{0} sütun
-3285	Bir sütun
+3285	Tek sütun
 3286	Sütunları kaynak sayfalarda böl
 3287	Önce birden çok sütun veya otomatik sütunlar seçin.
 3288	İçindekilerde geri

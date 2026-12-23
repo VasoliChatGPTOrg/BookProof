@@ -22,8 +22,8 @@
 3322	Bir yer işareti seçin.
 3323	Bir ek açıklama seçin.
 3324	Önce ek açıklama eklenecek metni seçin.
-3325	Kitapta daha sonra kaynak sayfa yok.
-3326	Kitapta daha önce kaynak sayfa yok.
+3325	Kitapta bundan sonra kaynak sayfa yok.
+3326	Kitapta bundan önce kaynak sayfa yok.
 3327	Bu kitapta sayfa listesi ve sayfa işareti yok.
 3328	{0} sayfanın etiketi {1}
 3329	Kaynak sayfa {0} · {1} / {2}
@@ -54,7 +54,7 @@
 3354	Atıf biçimi: {0}. {1} Bunu projenin {2} stili belirler; değiştirmek için Atıf stili altında başka bir stil seçin.
 3355	Atıflar dipnotlara yazılır.
 3356	Atıflar metinde kalır.
-3357	{0} kaynakça tanımlamıyor; proje stili olduğu sürece Kaynakça ekle komutu reddedilir.
+3357	{0} kaynakça tanımlamıyor; proje stili olduğu sürece Kaynakça ekle komutu kullanılamaz.
 3358	Yerleşim: {0}
 3359	Ayarları kullan
 3360	Kaynakça ayarları projeye kaydedildi. Kaynakça ekle veya Yenile bunları kullanana kadar kitap değişmez.
@@ -283,8 +283,8 @@
 3583	{0} tam, {1} belirsiz, {2} tamamlanmamış, {3} yerleştirilmemiş, {4} eksik, {5} çelişen.
 3584	Bir yer belirtecinin birden çok karşılığı var: {0}; yeri seçin.
 3585	“{0}” seçilen şemanın bir yer belirteci değil.
-3586	Kaydedildi: {0} ile {1} birbirinin karşılığı. Geri al bunu kaldırır.
-3587	{0} = {1} karşılığı kaldırıldı. Geri al onu geri yükler.
+3586	Kaydedildi: {0} ile {1} birbirinin karşılığı. Geri al komutu bunu kaldırır.
+3587	{0} = {1} karşılığı kaldırıldı. Geri al komutu onu geri yükler.
 3588	{0} ({1})
 3589	aynı etiket
 3590	onaylanan karşılık: {0}

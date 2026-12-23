@@ -37,8 +37,8 @@
 1837	Okuma {0}
 1838	Metin seçin veya desteklenen bir paragrafa gidin.
 1839	Kaynak taslağı geçersiz. Basılı sayfa konumları son geçerli önizlemeden tahmin edilmez.
-1840	Bu kitapta daha sonra not başvurusu yok.
-1841	Bu kitapta daha önce not başvurusu yok.
+1840	Bu kitapta bundan sonra not başvurusu yok.
+1841	Bu kitapta bundan önce not başvurusu yok.
 1842	Not başvurusu {0} / {1}
 1843	notu kitapta yok
 1844	Sonraki not
@@ -141,10 +141,10 @@
 1941	Salt okunur PDF sayfası {0}. 
 1942	PDF değişti veya dikdörtgen geçersiz. Başvuru bölgesini yeniden seçin.
 1943	Seçili değişikliği PDF ile onayla
-1944	{0} açık çapa. Ayarlamak veya kaldırmak için bir satır seçin.
+1944	{0} tanımlanmış çapa. Ayarlamak veya kaldırmak için bir satır seçin.
 1945	Sayısal EPUB etiketleri için yedek kaydırma
 1946	Orijinal işaret eksik veya belirsiz · {0}
-1947	Açık çapa yok. Sayısal etiketler yedek kaydırmayı kullanır.
+1947	Tanımlanmış çapa yok. Sayısal etiketler yedek kaydırmayı kullanır.
 1948	Bu konumda veya değişiklikte kaynak sayfa işareti yok. Bir orijinal EPUB işareti seçin.
 1949	PDF görüntülenemedi: {0}
 1950	Orijinaldeki mevcut konumdan / seçili değişiklikten
@@ -152,8 +152,8 @@
 1952	 · belirsiz işaret
 1953	 · eksik işaret
 1954	 · PDF dışında
-1955	Bu açık kalibrasyonu kaldırın; yedek eşleme uygulanabilir.
-1956	Tüm açık kalibrasyonları kaldırın; sayısal yedek kaydırma korunur.
+1955	Tanımlanmış bu kalibrasyonu kaldırın; yedek eşleme uygulanabilir.
+1956	Tanımlanmış tüm kalibrasyonları kaldırın; sayısal yedek kaydırma korunur.
 1957	Seçili EPUB işaretini mevcut fiziksel PDF sayfasına bağlayın.
 1958	Dayanak: EPUB s. {0} · {1} → PDF {2}.
 1959	Doğrudan kalibre edilmiş çapa.
@@ -163,7 +163,7 @@
 1963	Kalibre edilmiş çapadan sonra işaret sırasıyla devam eder; basılı etiketler sayısal değil.
 1964	 · yüklü PDF’nin dışında
 1965	→ Fiziksel PDF sayfası {0}
-1966	Kesin bir geçerli eşleme yok.
+1966	Kesin ve etkin bir eşleme yok.
 1967	EPUB s. {0} · {1}
 1968	Eksik işaret · {0}
 1969	Kalibrasyon için fiziksel PDF sayfası
@@ -182,7 +182,7 @@
 1982	PDF sayfa çapasını kalibre et
 1983	PDF başvuru dikdörtgenini temizle
 1984	PDF’yi genişliğe sığdır
-1985	Sıfırlanacak açık çapa yok.
+1985	Sıfırlanacak tanımlanmış çapa yok.
 1986	Önce orijinal bir PDF açın.
 1987	PDF sayfa çapasını kaldır
 1988	Bu PDF sayfasını yeniden görüntüle
@@ -194,7 +194,7 @@
 1994	Önce orijinal PDF’yi üçlü karşılaştırmada gösterin.
 1995	Önce seçili değişikliğin fiziksel PDF sayfasını gösterin veya sayfa çapasını kalibre edin.
 1996	Başvuru dikdörtgenini ayarlamak veya temizlemek için PDF’yi tek sayfa görünümüne geçirin.
-1997	Bu işaretin açık çapası yok.
+1997	Bu işaret için tanımlanmış çapa yok.
 1998	Seçili değişikliğin PDF ile el ile onayını aç/kapat
 1999	PDF gece renklerini aç/kapat (yalnızca görüntü)
 2000	Seçili PDF sayfasının görüntülenmesini bekleyin.
@@ -235,7 +235,7 @@
 2035	Satır, {0} içindeki tireyle bitiyor.
 2036	İlk blok, ortanca blok uzunluğunun {0:P0} kadarına ulaşıyor; satır birleştirme katsayısı {1:P0}.
 2037	Sonraki blok cümleyi sürdürüyor ({0}).
-2038	Tek başına bir Arap rakamı, OCR’nin metinde bıraktığı bir sayfa numarası da olabilir.
+2038	Arap rakamlarıyla yazılmış, tek başına duran bir sayı, OCR’nin metinde bıraktığı bir sayfa numarası da olabilir.
 2039	İşaret, iki metin paragrafının arasında değil.
 2040	Blok, cümlesi henüz bitmemiş bir metinden sonra geliyor.
 2041	İlk blok, cümlesi kapanmadan bitiyor ({0}).

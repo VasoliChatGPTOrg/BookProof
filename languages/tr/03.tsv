@@ -43,7 +43,7 @@
 643	Okuma ayarları
 644	Okuma yakınlaştırması (%)
 645	Kâğıdı bölme genişliğine göre yeniden akıt
-646	Yeniden akıtma, metni bölmenin içinde kaydırır. Sabit kâğıt genişliği yatay kaydırmaya olanak verir. Kod ve PDF kendi düzenlerini korur.
+646	Yeniden akıtma, metni bölmenin genişliğine göre alt satıra geçirir. Sabit kâğıt genişliği yatay kaydırmaya olanak verir. Kod ve PDF kendi düzenlerini korur.
 647	Kâğıdı ve yakınlaştırmayı sıfırla
 648	Okuma stili
 649	Sans
@@ -62,7 +62,7 @@
 662	Girintilerken boşluk kullan
 663	Görünüm pikselleri
 664	{0} görünüm tercihi
-665	Kaynak satırlarını kaydır
+665	Kaynak satırlarını alta kaydır
 666	Yakınlaştırma
 667	Bu seçim tek bir XHTML dosyasının içinde kalmalıdır.
 668	Çizim açık: Tasarım görünümünde sayfanın herhangi bir yerine çizin. Metni her zamanki gibi seçmek için aracı yeniden seçin.
@@ -103,8 +103,8 @@
 703	Belge kapatılamadı: {0}
 704	Diğerlerini kapat
 705	{0} kapatıldı · EPUB dosyası korundu
-706	Ayrı pencere
-707	Geçersiz uygulanmamış taslak. Uygula, Kaydet veya Dışa aktar komutundan önce kaynağı düzeltin.
+706	Pencereye al
+707	Geçersiz, uygulanmamış taslak. Uygula, Kaydet veya Dışa aktar komutundan önce kaynağı düzeltin.
 708	Düzenleyiciyi büyüt
 709	Sekmeyi sola taşı
 710	Sekmeyi sağa taşı
@@ -114,7 +114,7 @@
 714	Kitap dosyalarında göster
 715	Aşağıya böl
 716	Sağa böl
-717	{0} sekmelerinin başına sabitlendi
+717	Sekmelerin başına sabitlendi: {0}
 718	{0} artık sabit değil
 719	Kapatma sorusu açıkken belge değişti. Kapatma iptal edildi.
 720	Proje tam olarak kaydedilemedi. Belge açık kalıyor.
@@ -145,7 +145,7 @@
 745	Kitabı desteklenen tipografi ve renklerle önizleyin. Tam XHTML ve CSS için Kod veya Bölünmüş görünümü açın. Kitabın betikleri Tasarım görünümünde çalışmaz.
 746	 Önce bir HTML dosyası seçin.
 747	Mevcut HTML için birbirine bağlı Kod ve Tasarım’ı göster.
-748	{0} görünümü{1}
+748	Görünüm: {0}{1}
 749	{0}{1} Görünüm değişiklikleri taslakları korur.{2}
 750	{0}: HTML kaynağı kullanılamıyor ({1})
 751	{0}: en yakın eşleşen metin sınırı
@@ -239,7 +239,7 @@
 839	Tanımlar
 840	Benzerleri birleştir
 841	Değiştir
-842	Kullanılmayanı kaldır
+842	Kullanılmayanları kaldır
 843	Stil kullanımı
 844	İyileştirme
 845	Kitaplık
@@ -284,7 +284,7 @@
 884	{0}: “{1}” başlığının bağlanılacak bir kimliği yok
 885	{0} bir içerik belgesi değil.
 886	{0} spine içinde olmadığı için okuyucular okuma sırasında ona ulaşamaz.
-887	{0} spine içinde daha ileri taşınamaz.
+887	{0} spine içinde daha fazla taşınamaz.
 888	{0} belgesinin içeriğini sesli okuyan bir medya katmanı var; bu yüzden içeriği, bu katmanın bulunmadığı bir belgeye taşınamaz.
 889	{0} belgesinde içerik alabilecek bir gövde yok.
 890	{0} spine içinde değil.

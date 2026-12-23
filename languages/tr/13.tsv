@@ -15,7 +15,7 @@
 3615	{0} gösterilmiyor; eşleşmeyi görmek için bölmesini gösterin.
 3616	{0} kaynağında bu yerde bekleyen bir taslak var; önce taslağı uygulayın veya atın.
 3617	Gösterilen yer: {0}, kaynak: {1}.
-3618	Etkin doğrulama profili, bir atıf için gereken span öğesine ve ID özniteliğine izin vermiyor.
+3618	Etkin doğrulama profili, bir atıf için gereken span öğesine ve kimlik özniteliğine izin vermiyor.
 3619	Etkin doğrulama profili, not stilindeki bir atıf için gereken not işaretlemesine izin vermiyor: a, aside, p ve span öğeleri ile id, href, epub:type, role ve xmlns:epub öznitelikleri.
 3620	Kitapta oluşturulmuş kaynakça zaten var: {0}. Bir kitapta tek kaynakça bulunur. Yenisini oluşturmadan önce onu düzenleyin veya kaldırın.
 3621	Bu belgede oluşturulmuş kaynakça zaten var ve bir kitapta tek kaynakça bulunur. Yenisini oluşturmadan önce onu düzenleyin veya kaldırın.
@@ -33,12 +33,12 @@
 3633	Kitabın okuma sırasında atıf ve oluşturulmuş kaynakça yok, bu yüzden yenilenecek bir şey yok. Önce atıf ekleyin veya bağlayın.
 3634	Yenileme önizlendikten sonra kitap veya atıfları değişti. Mevcut değişiklikleri incelemek için yeniden yenileyin.
 3635	Atıf stili bu kayıtlar için metin üretmiyor. Başka kayıtlar seçin veya meta verilerini ekleyin.
-3636	Yalnızca tek bir paragraf içindeki, ID’si olmayan bütün satır içi öğeleri kapsayan ve atıf metni içermeyen bir seçim değiştirilebilir. Bunun yerine atfı imlecin yerine ekleyin.
+3636	Yalnızca tek bir paragraf içindeki, satır içi öğeleri bölmeyen, kimlik ve atıf metni içermeyen bir seçim değiştirilebilir. Bunun yerine atfı imlecin bulunduğu yere ekleyin.
 3637	Projenin “{0}” atıf stili bu BookProof’ta yok. Başka bir stil seçin; kitaptaki atıf metni değişmedi.
 3638	Projenin içe aktarılan “{0}” atıf stili okunamıyor: {1} Başka bir stil seçin; kitaptaki atıf metni değişmedi.
-3639	Atıfları birbirinden ayırt etmek için {0} sınırından fazla atıf görüntülemesi gerekiyor.
-3640	Atıf stilinde veya yerel ayarında {0} sınırından fazla öğe var ya da öğeler {1} düzeyden daha derine iniyor.
-3641	Bibliyografik veriler “{0}” öğe ID’sini birden fazla kez içeriyor.
+3639	Atıfları birbirinden ayırt etmek için {0} atıf görüntülemesinden fazlası gerekiyor.
+3640	Atıf stilinde veya yerel ayarında {0} öğeden fazlası var ya da öğeler {1} düzeyden daha derin iç içe geçiyor.
+3641	Bibliyografik veriler “{0}” öğe kimliğini birden fazla kez içeriyor.
 3642	Meta verileri eksik olduğu için “{0}” bu stille boş görüntüleniyor.
 3643	Dille eşleşen atıf yerel ayarı yok: {0}.
 3644	Hiçbir atıf yerel ayarı “{0}” terimini tanımlamıyor; bu terim için metin üretilmiyor.
@@ -47,11 +47,11 @@
 3647	Satır {1}: “{0}” stil öğesi desteklenmiyor ve metin üretmiyor.
 3648	Satır {1}: “{0}” stil ayarı desteklenmiyor; varsayılan geçerli.
 3649	{0} atıf bulgusu daha var, listelenmedi.
-3650	Bibliyografik veriler geçerli CSL JSON değil veya bir öğenin ID’si yok.
+3650	Bibliyografik veriler geçerli CSL JSON değil veya bir öğenin kimliği yok.
 3651	Bibliyografik veriler {0} bayttan büyük.
 3652	Atıf yerel ayarı, doğru biçimlendirilmiş bir CSL yerel ayar dosyası değil.
 3653	Atıf yerel ayarı {0} karakterden büyük.
-3654	Atıf stili, bir atıf veya girdi için {0} sınırından fazla görüntüleme adımı gerektiriyor.
+3654	Atıf stili, bir atıf veya girdi için {0} görüntüleme adımından fazlasını gerektiriyor.
 3655	Bu, bağımlı bir atıf stili. Üst stilini ({0}) yükleyip onu seçin.
 3656	Atıf stili makroları özyinelemeli olarak veya {0} düzeyden daha derin çağırıyor.
 3657	Atıf stili, doğru biçimlendirilmiş bir CSL 1.0 stili değil.
@@ -60,22 +60,22 @@
 3660	CSL “{0}” sürümü desteklenmiyor; bir CSL 1.0 stili seçin.
 3661	Aynı anda en fazla {0} atıf öğesi görüntülenebilir.
 3662	Aynı anda en fazla {0} bibliyografik öğe görüntülenebilir.
-3663	{0}, PDF sayfası {2} üzerinde “{1}” yerine eklendi.
+3663	{0}, PDF sayfası {2} üzerinde “{1}” metninin bulunduğu yere eklendi.
 3664	Kitabın işaretlerinden içe aktarıldı. Eklenen: {0}, zaten kayıtlı: {1}, var olan yerlerle uyuşan: {2}, onlarla çakışan: {3}, yerleştirilemeyen: {4}, şemanın etiketi olmayan: {5}.
 3665	{0} aralık, çapa bağlanamayan bitiş yeri olmadan eklendi.
 3666	{0} başvuru işareti başka şemaları gösteriyor ({1}).
 3667	Bu metin yüklü değil.
 3668	İmleci okuma sırasındaki bir belgenin metnine koyun, etiket içine değil.
 3669	Bu belgede imleçten sonra metin yok.
-3670	İmleçten sonraki metin, ID’si olan bir öğe içinde değil; önce paragrafa bir ID verin.
-3671	İmlecin bulunduğu öğenin ID’si yineleniyor, bu yüzden yere çapa bağlanamıyor.
+3670	İmleçten sonraki metin, kimliği olan bir öğe içinde değil; önce paragrafa bir kimlik verin.
+3671	İmlecin bulunduğu öğenin kimliği yineleniyor, bu yüzden yere çapa bağlanamıyor.
 3672	Aynı yerdeki etiketler
 3673	Seçili çifti onayla
 3674	Bu yerde başka etiket yok
 3675	Eserler arası paraleli onayla
 3676	Paraleli kaldır
 3677	Kaydedildi: {0}, başka bir eserdeki {1} ile paralel. Geri al bunu kaldırır.
-3678	{0} ile {1} arasındaki paralel kaldırıldı. Geri al bunu geri yükler.
+3678	{0} ile {1} arasındaki paralel kaldırıldı. Geri al onu geri getirir.
 3679	{0} · {1} için {2} içindeki paralel pasaj: {3}
 3680	{0} = {1} (aynı yer)
 3681	Bu etiketler artık aynı yerde değil veya denklik zaten kayıtlı.
@@ -87,7 +87,7 @@
 3687	“{0}”, deu+lat gibi bir Tesseract dil kodu listesi değil; hiçbir şey içe aktarılmadı.
 3688	Tesseract’ta şu OCR dilleri için eğitilmiş veri yok: {0}. Verileri yükleyin veya OCR dillerini değiştirin ya da silin; hiçbir şey içe aktarılmadı.
 3689	OCR dili belirtilmedi, bu yüzden metin katmanı olmayan sayfalar okunmadı.
-3690	İmlecin yerine ekle
+3690	İmleç konumuna ekle
 3691	Revizyonun işaretlerini içe aktar
 3692	Orijinalin işaretlerini içe aktar
 3693	İmleci Kod veya Tasarım görünümünde bir belgenin metnine koyun, sonra kaynak koordinatlarını yeniden açın.
@@ -174,7 +174,7 @@
 3774	Değişikliklere genel bakış. {0}
 3775	Bir değişikliğin yerini bulmak için bir işaret seçin.
 3776	Genel bakışta görünür değişiklik yok.
-3777	Üstte: Orijinal. Altta: Revizyon. Dolu işaretler değişen metni kapsar; içi boş işaretler ekleme veya silme çapalarıdır. Dış çizgiler seçili değişikliği birleştirir. Çapraz çizgili işaretler incelenmiştir. En yakın görünür değişikliği seçmek için bir şeride tıklayın. Ok tuşları karşılaştırma sırasında ilerler; Home/End ilk/son değişikliğe gider; Enter seçili değişikliğe döner. Sık işaretler üst üste binebilir; klavye her görünür değişikliğe uğrar. Bekleyen taslaklar kapsam dışıdır.
+3777	Üstte: Orijinal. Altta: Revizyon. Dolu işaretler değişen metni kapsar; içi boş işaretler ekleme veya silme çapalarıdır. Çerçeve çizgileri seçili değişikliğin iki tarafını birbirine bağlar. Çapraz çizgili işaretler incelenmiştir. En yakın görünür değişikliği seçmek için bir şeride tıklayın. Ok tuşları karşılaştırma sırasında ilerler; Home/End ilk/son değişikliğe gider; Enter seçili değişikliğe döner. Sık işaretler üst üste binebilir; klavye her görünür değişikliğe uğrar. Bekleyen taslaklar kapsam dışıdır.
 3778	{0} / {1} · {2}
 3779	Değişiklik {0} / {1}: {2}; {3}.\nOrijinal: {4}\nRevizyon: {5}
 3780	 · sayfa {0}
@@ -229,7 +229,7 @@
 3829	Kapsam: {0} dosyasına bağlı görünür parçalar. Revizyon korunur.
 3830	Toplu revizyon kararlarını önizle
 3831	Kapsam: listelenen dosyalarda mevcut filtrelere uyan Değişiklikler kuyruğu.
-3832	Tüm kitabı inceleme
+3832	Tüm kitabın incelenmesi
 3833	İnceleme filtresi
 3834	İncelendi
 3835	{0} incelendi

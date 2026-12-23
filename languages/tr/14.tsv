@@ -27,7 +27,7 @@
 3927	Eşitlenen bölmeler, öncü bölmenin pasajını hemen gösterir.
 3928	{0} / {1} incelendi
 3929	Karşılaştırma inceleme raporu için bir .json hedefi seçin.
-3930	Karşılaştırma inceleme raporu orijinal, revizyon, PDF veya proje girişinden farklı bir yol kullanmalı.
+3930	Karşılaştırma inceleme raporu orijinal, revizyon, PDF veya proje dosyasından farklı bir yol kullanmalı.
 3931	Hedef seçilirken karşılaştırma değişti; inceleme raporunu yeniden dışa aktarın.
 3932	İnceleme raporu dışa aktarıldı: {0} fark ({1} çözülmedi, {2} incelendi, {3} atlandı, {4} geri yüklendi).
 3933	{0} kaynak dosyası farklı.
@@ -152,7 +152,7 @@
 4052	Diğer paneller
 4053	Düzenleme
 4054	Kaynak düzenleme
-4055	Metin düzeltme
+4055	Dil denetimi
 4056	Tam karşılaştırma
 4057	Hazır düzen
 4058	Satır ekle
@@ -204,8 +204,8 @@
 4104	Öncesine sütun ekle
 4105	Üste satır ekle
 4106	Alta satır ekle
-4107	Çapa, {0} içinde bir bağlantı hedefi olur. ID’si bu belgede benzersiz olmalı; çevredeki metin ve ID’ler değişmez.
-4108	Çapa ID’si
+4107	Çapa, {0} içinde bir bağlantı hedefi olur. Kimliği bu belgede benzersiz olmalı; çevredeki metin ve kimlikler değişmez.
+4108	Çapa kimliği
 4109	Dipnotu uygula
 4110	Resmi uygula
 4111	Sayfa işaretini uygula
@@ -222,7 +222,7 @@
 4122	Tablo açıklama yazısını düzenle
 4123	Geri bağlantı etiketi
 4124	Dipnot metni
-4125	Not göndermesini, gövdesini ve karşılıklı geri bağlantıları birlikte oluşturun veya düzenleyin. Bekleyen geçerli taslaklar önce ayrı bir Geri al adımı olarak uygulanır. Var olan satır içi biçimlendirme ve ID’ler korunur.
+4125	Not göndermesini, gövdesini ve karşılıklı geri bağlantıları birlikte oluşturun veya düzenleyin. Bekleyen geçerli taslaklar önce ayrı bir Geri al adımı olarak uygulanır. Var olan satır içi biçimlendirme ve kimlikler korunur.
 4126	Numaralar okuma sırasını (spine) izler; birden çok gönderme alan bir not tek numara taşır ve geri bağlantıları bunu gösterir. Etiketini korumak için satırın işaretini kaldırın. Rakam içermeyen simgeler hiçbir zaman değişmez.
 4127	{0}: {1} → {2} ({3} geri bağlantı)
 4128	Okuma sırasında {0} numaralı gönderme; {1} etiket değişecek.
@@ -245,9 +245,9 @@
 4145	Resim ekle veya düzenle
 4146	Sayfa işareti ekle veya düzenle
 4147	Tablo ekle veya düzenle
-4148	Kitapta benzersiz ID’si olan başlık, şekil, tablo veya çapa yok.
-4149	Boşluk veya görünür metin eklemeden boş bir anlamsal işaret ekleyin. Basılı etiketini ve benzersiz XML ID’sini düzenleyin. Yeniden adlandırılan yerel XML bağlantıları birlikte güncellenir; geçerli taslaklar ayrı bir Geri al adımı oluşturur.
-4150	İşaret ID’si (XML adı)
+4148	Kitapta benzersiz kimliği olan başlık, şekil, tablo veya çapa yok.
+4149	Boşluk veya görünür metin eklemeden boş bir anlamsal işaret ekleyin. Basılı etiketini ve benzersiz XML kimliğini düzenleyin. Yeniden adlandırılan yerel XML bağlantıları birlikte güncellenir; geçerli taslaklar ayrı bir Geri al adımı oluşturur.
+4150	İşaret kimliği (XML adı)
 4151	Basılı sayfa etiketi
 4152	Etkin doğrulama profili bu dipnot için gereken öğelere veya özniteliklere izin vermiyor.
 4153	Etkin doğrulama profili, kaynak ve alternatif metin öznitelikleri olan resim öğelerine izin vermiyor.
@@ -265,15 +265,15 @@
 4165	Sütunlar
 4166	Satırlar, sütunlar, başlıklar ve açıklama yazıları ortak taslağın Geri al geçmişini kullanır. Hücreler kaldığı sürece birleştirilmiş hücre içeriği, satır grupları ve başlık ilişkileri korunur. Bir satırı veya sütunu silmek, yalnızca ona ait hücreleri kaldırır. Desteklenmeyen yapılar Kod görünümünde kullanılabilir.
 4167	İlk satırı sütun başlıkları olarak kullan
-4168	İmleci bir paragrafa veya başlığa koyun. Yeni bir anlamsal XHTML tablosu onun arkasına eklenir.
+4168	İmleci bir paragrafa veya başlığa koyun. Yeni bir anlamsal XHTML tablosu ondan sonra eklenir.
 4169	Tablo işlemi
 4170	Satırlar
 4171	{0} satırlı, {1} sütunlu tablo; seçili hücrenin başlangıcı: satır {2}, sütun {3}.
 4172	Tablo başlık sütununu aç/kapat
 4173	Tablo başlık satırını aç/kapat
-4174	Mevcut taslaklardaki var olan ID hedefleri
+4174	Mevcut taslaklardaki var olan kimlik hedefleri
 4175	Bağlantı ekle veya düzenle
-4176	Var olan bir ID seçin ya da yerel bir kitap başvurusu veya http, https, mailto ya da tel URL’si girin. İç hedefler mevcut taslaklara göre doğrulanır. Değişiklikler ortak taslağı ve Geri al geçmişini kullanır.
+4176	Var olan bir kimlik seçin ya da yerel bir kitap başvurusu veya http, https, mailto ya da tel URL’si girin. İç hedefler mevcut taslaklara göre doğrulanır. Değişiklikler ortak taslağı ve Geri al geçmişini kullanır.
 4177	Bağlantı başvurusu
 4178	#var-olan-id, bolum.xhtml#var-olan-id veya https://example.com
 4179	Etkin doğrulama profili yeni veya değiştirilmiş bağlantılara izin vermiyor. Var olan bir bağlantıyı, metnini ve yazar özniteliklerini koruyarak kaldırabilirsiniz.

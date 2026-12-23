@@ -35,7 +35,7 @@
 2135	Sayfa haritası, satır {0}: “{1}” bir hizalama değil; center, outside veya inside yazın.
 2136	Sayfa haritası, satır {0}: “{1}” bir ilk sayfa etiketi değil: none, en fazla {2} olan bir sayı veya en fazla {3} olan bir Romen rakamı yazın; başına önek koyabilirsiniz. Romen rakamından önceki önek harfle bitemez.
 2137	Sayfa haritası, satır {0}: “{1}” bir sayfa aralığı değil: fiziksel sayfalar 1 ile {2} arasında sayılır ve bir aralık başlangıcından önce bitemez.
-2138	Sayfa haritası, satır {0}: {1} sayfaları daha önceki bir satırda numaralandırılmış; bu aralık uygulanmaz.
+2138	Sayfa haritası, satır {0}: şu sayfalar daha önceki bir satırda numaralandırılmış: {1}; bu aralık uygulanmaz.
 2139	Sayfa haritası, satır {0}: “{1}” bir sayfa aralığı, üst veya alt bilgi çeşidi ya da hizalama değil; uygulanmaz.
 2140	Sayfa haritası, satır {0}: “{1}” önceki bir satırda belirtileni yineliyor; uygulanmaz.
 2141	Sayfa haritasında {0} sınırından fazla ifade var; sınırdan sonraki ifadeler uygulanmaz.
@@ -46,7 +46,7 @@
 2146	Dosya {0} uyumluluğu bildiriyor. Bu bildirim yazdırma motoruna aittir ve burada yalnızca yukarıdaki gerekler için denetlendi; veraPDF gibi bağımsız bir doğrulayıcı bu dosyayı denetlemedi.
 2147	Etiketli dosyada alternatif metni olmayan şekiller: {0}; kitaptaki resimlere onları betimleyen bir alternatif metin gerekir.
 2148	{0} yazı tipi dosyaya gömülü değil; görüntüleyici veya yazıcı onun yerine kendi yazı tipini kullanır.
-2149	Dosyadaki yazı tipleri: {0}, gömülü: {1}, alt küme olarak: {2}: {3}.
+2149	Dosyadaki yazı tipleri: {0} (gömülü: {1}, alt küme olarak: {2}): {3}.
 2150	Etiketli dosyada düzey atlayan başlıklar: {0}.
 2151	Sayfa {0} üzerindeki bir resim {1} ppi ile yazdırılıyor ({4} × {5} mm alanda {2} × {3} px); bu, profilde belirtilen {6} ppi değerinin altında: kitaptaki resmin piksel sayısı yetersiz.
 2152	Dosyadaki resim yerleşimleri: {0}; en düşük çözünürlük {1} ppi; piksellerinden küçük çizilen resimlerin yeniden örnekleme hedefi: {2}.
@@ -173,14 +173,14 @@
 2273	Gerçek boyut
 2274	Tüm sayfalar
 2275	ASCII (kayıplı)
-2276	Kaynak yerinde
+2276	Geçtiği yerde
 2277	Başlangıç
 2278	Cilt kenarında
 2279	Kitap başlığı
 2280	Kitapçık
 2281	Her ikisi
 2282	Sayfanın altı
-2283	Ortala
+2283	Orta
 2284	Bölüm başlığı
 2285	cicero
 2286	cm
@@ -226,7 +226,7 @@
 2326	pt
 2327	Ön yüz
 2328	Sağ
-2329	Kural
+2329	Çizgi
 2330	Seçim
 2331	Sıralı
 2332	Sırp Kirili → Latin
@@ -285,10 +285,10 @@
 2385	Yazı tipi ölçeği, aileler ve gömme
 2386	Yazdırma yazı tipini küçült
 2387	Yazdırma yazı tipi boyutu
-2388	Sayfa alt başlığı
-2389	Dipnotları yazdır
+2388	Sayfa alt bilgisi
+2389	Yazdırılan dipnotlar
 2390	Cilt payı
-2391	Sayfa üst başlığı
+2391	Sayfa üst bilgisi
 2392	Sezgisel işleme
 2393	Sezgisel işlemeyi etkinleştir
 2394	Heceleme

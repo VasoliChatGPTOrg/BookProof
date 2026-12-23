@@ -241,7 +241,7 @@
 1441	Kitapta sınıf yok.
 1442	Örnekleri bul…
 1443	İlk kullanıma git
-1444	Kitabın tüm sınıfları: nereden geldikleri, onları anan kurallar, ne sıklıkla kullanıldıkları ve ilk kullanımlarında ne yaptıkları.
+1444	Kitabın tüm sınıfları: nereden geldikleri, hangi kurallarda geçtikleri, ne sıklıkla kullanıldıkları ve ilk kullanımlarında ne yaptıkları.
 1445	Tanımı değiştir…
 1446	Kitabın hiçbir stil sayfası bu sınıfı tanımlamıyor.
 1447	Stil kataloğunda bu sınıf için stil yok; bu yüzden stil sayfasında düzenlenir.
@@ -254,15 +254,15 @@
 1454	{0} · kullanımlar: {1} · belgeler: {2}
 1455	{0} · {1}:{2}
 1456	{0} · {1}:{2} · {3} içinde
-1457	Sınıfı anan kurallar
+1457	Sınıfın geçtiği kurallar
 1458	Dışa aktar
 1459	İşaretli tanımlar; seçicileri, birimleri ve CSS değerleriyle birlikte, diğer kitapların içe aktarabileceği sürümlü bir kitaplığa yazılır. Kitap değişmez.
 1460	{0} stil tanımı şuraya dışa aktarıldı: {1}.
 1461	Birleştir
 1462	Aynı etiketi aynı özelliklerle tanımlayan stiller başlangıçta işaretlidir. Başlıklar, alıntılar ve diğer roller, siz işaretlemedikçe ayrı kalır.
 1463	Onunla birleştirilecek stiller
-1464	{0} başvuru, kalan stile taşınır; {1} tanım katalogdan çıkar.
-1465	Kalan stil
+1464	{0} başvuru, korunacak stile taşınır; {1} tanım katalogdan çıkar.
+1465	Korunacak stil
 1466	Ad
 1467	Bu kitapta henüz kullanılmıyor.
 1468	Kitap CSS’si
@@ -296,5 +296,5 @@
 1496	{0} stil {1} stilinde birleştirildi; {2} başvuru taşındı, Geri al bunları geri yükler.
 1497	Beğeni yargısı\nAdlandırılmış stil, kitabınızı tutarlı kılar.
 1498	{0} → {1} · {2}
-1499	Değişiklikler yalnızca Önizleme ve Uygula’dan sonra çalışır. Tırnaklar, sözcük bağlama ve OCR kuralları için bir dil seçin; başka dille etiketlenmiş metinler olduğu gibi kalır. Etiketsiz metin seçilen dili kullanır. İngilizce, Sırpça, Almanca ve Fransızcanın varsayılan tırnak kuralları vardır. Kod, başvurular ve işaretleme korunur.
+1499	Değişiklikler yalnızca Önizleme ve Uygula’dan sonra yapılır. Tırnaklar, sözcük bağlama ve OCR kuralları için bir dil seçin; başka dille etiketlenmiş metinler olduğu gibi kalır. Etiketsiz metin seçilen dili kullanır. İngilizce, Sırpça, Almanca ve Fransızcanın varsayılan tırnak kuralları vardır. Kod, başvurular ve işaretleme korunur.
 1500	Dil etiketi

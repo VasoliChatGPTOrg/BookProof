@@ -63,7 +63,7 @@ Bleed	Taşma payı
 Crop marks	Kesim işaretleri
 Gutter	Cilt payı
 Creep per sheet	Yaprak başına kayma
-Running header	Sayfa üst başlığı
+Running header	Sayfa üst bilgisi
 Duplex	Çift taraflı
 Booklet	Kitapçık
 Hyphenation	Heceleme
@@ -276,3 +276,6 @@ Underline	Altı çizili
 ! Contents	Table of contents and Contents are İçindekiler; the content of a file is içerik.
 ! Hyphen and dash	Hyphen is tire, dash is çizgi (en dash orta çizgi, em dash uzun çizgi).
 ! Other words	stage aşama, plan plan, scope kapsam, entry girdi, proposed önerilen, override geçersiz kıl, declaration bildirim, definition tanım, caret imleç, pointer işaretçi, clipboard pano, rendered text görüntülenen metin, raw source ham kaynak, literal birebir, whitespace boşluklar, nonbreaking space bölünmez boşluk, screen reader ekran okuyucu, stylesheet stil sayfası, folder klasör, spine spine (okuma sırası).
+! ID	ID (XML, HTML, module) is kimlik: kimliği yok, yinelenen kimlik. Identifier (of the book) stays tanımlayıcı.
+! Float	Float (a tab or panel into its own window) is Pencereye al, dock is yerleştir.
+! Proofreading	Proofreading is Dil denetimi, like Proofing; rendered proofreading text is görüntülenen denetim metni.

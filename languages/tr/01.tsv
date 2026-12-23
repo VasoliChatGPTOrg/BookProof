@@ -56,7 +56,7 @@
 56	reddedildi
 57	Önerilen değişiklikler
 58	Kabul edilen değişikliklerle kaynak
-59	Önceki kaynak
+59	Kaynağın önceki hâli
 60	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}.
 61	{2} içinde “{1}” kuralının {0} numaralı değişikliği: {3}. Bu değişiklik, {4} numaralı değişikliklerin yazdığı metni okur; bu yüzden yalnızca onlarla birlikte kabul edilir ve özgün metinlerinin bulunduğu yerde gösterilir.
 62	Kaynağını önceki ve sonraki hâliyle karşılaştırmak için bir değişiklik seçin.
@@ -141,7 +141,7 @@
 141	Önerilen değişiklikler: {0}. Değişen belgeler: {1}. Olduğu gibi bırakılan yerler: {2}.
 142	Ayarları sakla
 143	sayfa sonu yok
-144	önce sayfa sonu
+144	öncesinde sayfa sonu
 145	sağ sayfada başlar
 146	sol sayfada başlar
 147	 / 
@@ -228,7 +228,7 @@
 228	Çapa adı geçerli bir XML kimliği olmalıdır: bir harf veya alt çizgi, ardından harfler, rakamlar, tireler, noktalar veya alt çizgiler.
 229	Sarmasını kaldırmak için boş olmayan, desteklenen bir satır içi öğe seçin.
 230	Desteklenen bir satır içi sarmalayıcı seçin.
-231	Düz metin, desteklenen biçimlendirme veya hedef stille eşleştirme seçeneğini seçin.
+231	Düz metin, desteklenen biçimlendirme veya hedef stille eşleştirme seçeneklerinden birini seçin.
 232	Panodaki metin, XHTML’de saklanamayan karakterler içeriyor.
 233	Pano içeriği yapıştırma sınırını aşıyor. Daha küçük bir seçimi yapıştırın.
 234	Panoda yapıştırılabilecek desteklenen bir metin yok.

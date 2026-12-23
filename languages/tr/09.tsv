@@ -33,8 +33,8 @@
 2433	Yaprak ayarları
 2434	Yaprak boyutu
 2435	Kaynak stillerini koru
-2436	Yazdırmada sonraki aralık
-2437	Yazdırmada önceki aralık
+2436	Yazdırmada paragraf sonrası
+2437	Yazdırmada paragraf öncesi
 2438	İçindekileri algılama
 2439	İçindekilerin yeri
 2440	Harf çevirisi
@@ -124,8 +124,8 @@
 2524	Üst
 2525	Geniş
 2526	Yansıtılmış
-2527	{1} dosyasına aktarıldı: {0} sayfaları.
-2528	{1} dosyasına aktarıldı: {0} yaprakları.
+2527	{1} dosyasına aktarıldı, sayfalar: {0}.
+2528	{1} dosyasına aktarıldı, yapraklar: {0}.
 2529	PDF yazılmadı: {0}
 2530	Çıktıyı engelliyor: {0}
 2531	Kitabın yazdırma için değiştirilen blokları: {0} (metin {1}, yapı {2}, stil {3}).
@@ -134,8 +134,8 @@
 2534	Bu revizyonun mevcut profille hazırlanan çıktısının içeriği ve kitapta ve profilde belirtildiği gibi yazdırılamayanlar. Hiçbir şey değiştirilmez.
 2535	Kitabın metnini tanılamalara ekle
 2536	Not: {0}
-2537	PDF’yi dışa aktar, kitabın sayfalarını yazar.
-2538	PDF’yi dışa aktar, montajı yapılmış yaprak yüzlerini yazar.
+2537	PDF’yi dışa aktar komutu kitabın sayfalarını yazar.
+2538	PDF’yi dışa aktar komutu montajı yapılmış yaprak yüzlerini yazar.
 2539	Yazılan sayfalar: {0} ({1} / {2}).
 2540	Tanılamaları kaydet…
 2541	Raporu kaydet…
@@ -167,8 +167,8 @@
 2567	Kısmi önizleme · Kitabın tamamı hazırlanıyor…
 2568	{0}, çıktıda yok
 2569	güncelleniyor…
-2570	çıktı: {0} sayfaları
-2571	çıktı: {0} yaprakları
+2570	çıktıdaki sayfalar: {0}
+2571	çıktıdaki yapraklar: {0}
 2572	çıktı: bu sayfa
 2573	çıktı: bu yaprak
 2574	Kitap profili
@@ -198,11 +198,11 @@
 2598	Çıktıda: satır yüksekliği yazı tipi boyutunun {0} katı, en az değere yükseltildi
 2599	Çıktıda: paragraflar arasında aralık yok
 2600	Çıktıda: satır yüksekliği yazı tipi boyutunun {0} katı
-2601	Yazdırmada bölünmediği için rengini koruyan kitap kısa yazım bildirimleri: {0}
-2602	Yazı tipi boyutuna göre belirtilmediği için en az değerle karşılaştırılmayan kitap satır yükseklikleri: {0}
+2601	Kitabın, yazdırmada bölünmediği için rengini koruyan kısa yazım bildirimleri: {0}
+2602	Kitabın, yazı tipi boyutuna göre belirtilmediği için en az değerle karşılaştırılmayan satır yükseklikleri: {0}
 2603	Kitabın kendi kurallarında ve stillerinde en az değere yükseltilen satır yükseklikleri: {0}; kitap bunları korur
 2604	Çıktıda: her paragraftan önceki ve sonraki aralık
-2605	Yazdırmada dışarıda bırakılan kitap style öznitelikleri: {0}; kitap bunları korur
+2605	Kitabın, yazdırmada dışarıda bırakılan style öznitelikleri: {0}; kitap bunları korur
 2606	{0} ayarı açıkken yazdırmada kullanılmaz
 2607	Kopya sayısı
 2608	Kapağın en boy oranını koru

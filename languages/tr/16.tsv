@@ -1,4 +1,4 @@
-4501	Ekran
+4501	Görüntüleme
 4502	Sayfa işaretleri
 4503	Değiştirilmiş taslak yok.
 4504	Doğrulama hataları dışa aktarmayı engelledi. Uygulanmış revizyonu incelemek için Doğrulama’yı açın.
@@ -21,7 +21,7 @@
 4521	Karşılaştırma modu
 4522	Düzeltme paneli
 4523	Etkin taslağı at
-4524	Çalışma alanı araçlarını yerleştir, yüzdür, sabitle veya gizle
+4524	Çalışma alanı araçlarını yerleştir, pencereye al, sabitle veya gizle
 4525	Düzenleme modu
 4526	EPUB’da bul paneli
 4527	Kaydetmeyi veya dışa aktarmayı engelleyen hataya git
@@ -124,21 +124,21 @@
 4624	{0} · bu cihazda bu yazı sistemi için yazı tipi yok
 4625	Bu adda kullanılabilir bir dil yok.
 4626	Değişiklik hemen uygulanır. Kitap, kitabın dili ve taslaklarınız olduğu gibi kalır.
-4627	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya bölümü gösteriyor.
+4627	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya parçayı gösteriyor.
 4628	Kırık bağlantı
 4629	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.
 4630	Bir XHTML öğesini veya mevcut XHTML belgesini seçin.
 4631	Etiket, Devral veya Bilinmeyen dil seçeneğini belirleyin.
 4632	Temizleme metin içeriğini değiştirecekti; kaynak korundu.
 4633	CSS denetimi
-4634	“{0}” ID’si bu belgede zaten kullanılıyor.
-4635	Yinelenen ID
-4636	CSS güvenli biçimde düzenlenemedi. Kaynak korundu.
+4634	“{0}” kimliği bu belgede zaten kullanılıyor.
+4635	Yinelenen kimlik
+4636	CSS güvenle biçimlendirilemedi. Kaynak korundu.
 4637	Biçimlendirme XML içeriğini değiştirecekti; kaynak korundu.
 4638	Dili devral
 4639	Dil düzenleme için tek bir XHTML belge kökü gerekir.
 4640	{0}, kaynak konumu {1}
-4641	Desteklenen tek bir paragraf içinde metin seçin. Var olan sayfa işaretlerini, not bağlantılarını ve ID taşıyan bütün öğeleri değiştirilecek aralığın dışında bırakın.
+4641	Desteklenen tek bir paragraf içinde metin seçin. Var olan sayfa işaretlerini, not bağlantılarını ve kimlik taşıyan bütün öğeleri değiştirilecek aralığın dışında bırakın.
 4642	Boş sınıf özniteliğini kaldır (öznitelik seçicileri değişebilir)
 4643	Yinelenen sınıf adlarını kaldır (tam değer seçicileri değişebilir)
 4644	{0} etiketini {1} olarak yeniden adlandır (anlamsal vurgu; CSS seçicileri değişebilir)
@@ -154,10 +154,10 @@
 4654	{0} değeri
 4655	Etkin profildeki, kitaptaki veya stil sayfasındaki sınıf
 4656	Kapanış etiketi
-4657	At kuralı
-4658	CSS at kuralı; koşulunu ve bloğunu kendiniz tamamlayın
+4657	@ kuralı
+4658	CSS @ kuralı; koşulunu ve bloğunu kendiniz tamamlayın
 4659	Etkin profilin izin verdiği öğe
-4660	Kitapta kullanılan ID
+4660	Kitapta kullanılan kimlik
 4661	CSS özelliği
 4662	CSS özelliği veya özel özellik; değerini kendiniz girin
 4663	Yerel dosya
@@ -167,9 +167,9 @@
 4667	Kitabın stil sayfalarında bildirilen özel özellik
 4668	XHTML etiket adı; etiketin kalan söz dizimini kendiniz tamamlayın
 4669	Öğe adı
-4670	Mevcut dosyadaki ID
-4671	Yerel EPUB dosyası veya bölüm hedefi
-4672	Mevcut dosyada kullanılmayan ID
+4670	Mevcut dosyadaki kimlik
+4671	Yerel EPUB dosyası veya parça hedefi
+4672	Mevcut dosyada kullanılmayan kimlik
 4673	Bu biçimin öğe için tanımladığı öznitelik; değerini kendiniz girin
 4674	Bu biçimin burada izin verdiği öğe; etiketin kalan söz dizimini kendiniz tamamlayın
 4675	Bu biçimin öznitelik için tanımladığı değer
@@ -179,7 +179,7 @@
 4679	Öznitelikleri uygula
 4680	Dili hedefe uygula
 4681	Hedefe uygula
-4682	Etkin profilin izin verdiği öznitelikleri değiştirin, kaldırın veya ekleyin. Değişen bir ID, ona giden her bağlantıda ve ID başvurusunda güncellenir; hâlâ kullanılan bir ID kaldırılamaz ve ID’ler benzersiz kalır. Uygulama, bekleyen taslakları bu değişiklikle birlikte Geri al’ın geri çevireceği tek adım olarak uygular.
+4682	Etkin profilin izin verdiği öznitelikleri değiştirin, kaldırın veya ekleyin. Değişen bir kimlik, ona giden her bağlantıda ve kimlik başvurusunda güncellenir; hâlâ kullanılan bir kimlik kaldırılamaz ve kimlikler benzersiz kalır. Uyguladığınızda, bekleyen taslaklar da bu değişiklikle birlikte, Geri al ile geri çevrilebilen tek bir adım olarak uygulanır.
 4683	<{0}> öznitelikleri
 4684	BCP 47 dil etiketi
 4685	Bir dil ayarı seçin.
@@ -213,7 +213,7 @@
 4713	Değer
 4714	bildirilmemiş
 4715	HTML temizlemeyi önizle
-4716	{0} önerilen düzenleme · metin düğümleri değişmez · hiçbir öğe kaldırılmaz veya yeri değişmez. Sınıf öznitelikleri ve vurgu etiketleri CSS eşleşmesini, erişilebilirlik anlamını ve görünüşü değiştirebilir. Aşağıdaki tam kaynağı inceleyin. Uygulanmış EPUB, Taslakları uygula komutuna kadar değişmez.
+4716	{0} önerilen düzenleme · metin düğümleri değişmez · hiçbir öğe kaldırılmaz, hiçbirinin yeri değişmez. Sınıf öznitelikleri ve vurgu etiketleri CSS eşleşmesini, erişilebilirlik anlamını ve görünüşü değiştirebilir. Aşağıdaki tam kaynağı inceleyin. Uygulanmış EPUB, Taslakları uygula komutuna kadar değişmez.
 4717	Önerilen XHTML kaynağı
 4718	Kaldır
 4719	Boş sınıf özniteliklerini kaldır
@@ -224,7 +224,7 @@
 4724	Dili algıla
 4725	Sırpça (Kiril)
 4726	Sırpça (Latin)
-4727	Bu hedefte hem lang hem xml:lang ayarla. Dil etiketinin büyük/küçük harfleri normalleştirilir.
+4727	Bu hedefte hem lang hem de xml:lang özniteliğini ayarla. Dil etiketinin büyük/küçük harfleri normalleştirilir.
 4728	İki dil özniteliğini de boş yaparak bu hedefin dilini açıkça bilinmiyor olarak işaretle.
 4729	{0}{1} · kaynak {2}:{3}
 4730	Uygulamadan önce değişiklikleri inceleyin. Yazar stilleri olan belgelerdeki düz yazı ve boşluğa duyarlı diğer içerik olduğu gibi kalır.
@@ -238,7 +238,7 @@
 4738	bilinmiyor
 4739	Bilinmeyen dil (boş öznitelikler)
 4740	Önizlemeyi taslak olarak kullan
-4741	Birlikte gelen kaynak dil bilgisi dosyası eksik: {0}
+4741	Birlikte gelen kaynak söz dizimi dosyası eksik: {0}
 4742	Bir kaynak satırını seçmek için tıklayın. Yukarı/Aşağı, Page Up/Page Down, Home ve End satırlar arasında gezinir. Harita, basılı sayfa veya PDF haritası değildir.
 4743	Kaynak katlarını daralt
 4744	Seçili kaynağı kopyala
@@ -271,13 +271,13 @@
 4771	Yapıştırma modu
 4772	Düz metin
 4773	Pano metni önizlemesi
-4774	Düz metin, paragrafın stilini kullanır. Desteklenen biçimlendirme, anlamsal vurguyu ve güvenli dış bağlantıları korur. Hedefe uydurma, mevcut satır içi stili korur. Betikler, olaylar, gömülü nesneler, panodaki ID’ler ve içe aktarılan CSS kaldırılır. Tek bir paragrafa yapıştırın; var olan sayfa işaretleri, not bağlantıları ve ID’ler korunur.
+4774	Düz metin, paragrafın stilini kullanır. Desteklenen biçimlendirme, anlamsal vurguyu ve güvenli dış bağlantıları korur. Hedefe uydurma, mevcut satır içi stili korur. Betikler, olaylar, gömülü nesneler, panodaki kimlikler ve içe aktarılan CSS kaldırılır. Tek bir paragrafa yapıştırın; var olan sayfa işaretleri, not bağlantıları ve kimlikler korunur.
 4775	Desteklenen biçimlendirme
 4776	Öğeyi yeniden adlandır
-4777	Kaynak seçimini içeren öğeyi yeniden adlandırın. Satır içi etiketler desteklenen diğer satır içi etiketlere, paragraflar ve başlıklar diğer paragraf/başlık etiketlerine dönüşebilir. ID’ler ve tüm öznitelikler korunur. CSS eşleşmesi ve anlam değişebilir.
+4777	Kaynak seçimini içeren öğeyi yeniden adlandırın. Satır içi etiketler desteklenen diğer satır içi etiketlere, paragraflar ve başlıklar diğer paragraf/başlık etiketlerine dönüşebilir. Kimlikler ve tüm öznitelikler korunur. CSS eşleşmesi ve anlam değişebilir.
 4778	Kaynak öğeyi yeniden adlandır
 4779	Seçimi sar
-4780	XHTML gövdesindeki bütün satır içi içeriği sarın. Metin ve var olan işaretleme korunur. Yeni anlamsal etiket stili değiştirebilir.
+4780	XHTML gövdesinde, öğeleri bölmeden satır içi içeriği sarın. Metin ve var olan işaretleme korunur. Yeni anlamsal etiket stili değiştirebilir.
 4781	Kaynak seçimini sar
 4782	XHTML etiketi
 4783	Sonra

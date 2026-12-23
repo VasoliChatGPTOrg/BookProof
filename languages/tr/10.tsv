@@ -55,7 +55,7 @@
 2755	Yaprak yönü
 2756	Fiziksel yaprak
 2757	Yapraktaki sayfa boyutu
-2758	Yaprağa sığdır, sayfaları yazıcının yazdırabildiği alanı dolduracak biçimde eşit oranda büyütür veya küçültür. Ölçek, yaprak görünümünde ve ön denetimde belirtilir. Gerçek boyutta hiçbir şey ölçeklenmez.
+2758	Yaprağa sığdır seçeneği, sayfaları yazıcının yazdırabildiği alanı dolduracak biçimde eşit oranda büyütür veya küçültür. Ölçek, yaprak görünümünde ve ön denetimde belirtilir. Gerçek boyutta hiçbir şey ölçeklenmez.
 2759	Forma başına sayfa
 2760	Özel formada kullanılır: her katlanmış yaprak dört sayfa taşıdığından dördün katı olmalıdır.
 2761	Temel boyut
@@ -88,7 +88,7 @@
 2788	{0}: {1}. Yazdırma profilinde saklandı; revizyon yazdırılırken kullanılır.
 2789	Gömülü yazı tiplerini alt kümele
 2790	Algılanan bölümleri ekle
-2791	Yinelenen etiketlere izin ver, farklı hedefler
+2791	Farklı hedefli yinelenen etiketlere izin ver
 2792	Başlıkları dışla (düzenli ifade)
 2793	Düzey 1 XPath
 2794	Düzey 2 XPath
@@ -147,7 +147,7 @@
 2847	Sayfa bulunmayan konumlar: {0}.
 2848	Sayfalar, yaprağa sığmaları için boyutlarının %{0} oranında yazdırılır.
 2849	Son formadaki sayfalar: {0} / {1}.
-2850	Kitap bölümleri
+2850	Kitap öğeleri
 2851	Sayfa düzeni
 2852	Hazırlık
 2853	Yazdırma çıktısı
@@ -192,12 +192,12 @@
 2892	Ölçekleme
 2893	Kâğıda sığdır
 2894	Yazdır
-2895	Burada kullanılabilir yazıcı yok. PDF’yi dışa aktar, aynı çıktıyı herhangi bir programla yazdırılabilecek bir dosyaya kaydeder.
+2895	Burada kullanılabilir yazıcı yok. PDF’yi dışa aktar komutu, aynı çıktıyı herhangi bir programla yazdırılabilecek bir dosyaya kaydeder.
 2896	Yazıcının sundukları soruluyor…
 2897	Tek yüz
 2898	İki yüz, uzun kenardan çevrilir
 2899	İki yüz, kısa kenardan çevrilir
-2900	Sayfalar gibi, {0}
+2900	Sayfa boyutunda, {0}
 2901	Yazıcıdaki kâğıt
 2902	Sayfalar ({0}) kâğıttan büyük ve gerçek boyutta kenarları kesilir.
 2903	Sayfalar ({0}) kâğıttan küçük ve kâğıdın ortasına yazdırılır.
@@ -222,7 +222,7 @@
 2922	{0}, {1} olarak okunamıyor; kendi bildirdiği kodlamayla yazdırılır.
 2923	Profil, yazı tipi gömmeyi veya alt kümelemeyi kapatıyor. PDF yine de kullandığı yazı tiplerinin alt kümelerini gömer.
 2924	Yazı tipi boyutu ölçeğinde, küçükten büyüğe punto olarak {0} boyut bulunmalıdır. Varsayılan ölçek kullanılıyor.
-2925	{1} içindeki “{0}” dipnotu, sayfanın dipnot alanından uzun; yazdırmada bölünemediği için çıktıda yer almıyor. Dipnotları bölümün sonuna, kitabın sonuna veya kaynak yerine koyun.
+2925	{1} içindeki “{0}” dipnotu, sayfanın dipnot alanından uzun; yazdırmada bölünemediği için çıktıda yer almıyor. Dipnotları bölümün sonuna, kitabın sonuna veya geçtikleri yere koyun.
 2926	{1} içindeki “{0}” dipnotu PDF sayfası {2} üzerinde yazdırıldı. İlk başvurusu PDF sayfası {3} üzerinde.
 2927	Heceleme açık, ancak metnin bir bölümünün dili bildirilmemiş. Bu sözcükler yalnızca metinde yumuşak tire bulunan yerlerden bölünür.
 2928	Otomatik heceleme, {0} dili için örneklenen sözcüklerde bölme noktası bulamadı.
@@ -244,7 +244,7 @@
 2944	Yazdırma profilindeki CSS kuralları için satır içi stillerin korunması gerekir.
 2945	Sezgisel işleme {0} belgesini okuyamadı; belge olduğu gibi yazdırılır.
 2946	CSS girintileri ayarlanamadığından yazılmış girintiler çıktıda olduğu gibi kalır: {0}
-2947	{0} sezgisel öneri, yazdırmada gözetimsiz uygulanacak kadar güçlü değil; bunları Sezgisel işleme ile inceleyin.
+2947	{0} sezgisel öneri, yazdırmada gözetimsiz uygulanacak kadar güçlü değil; bunları Sezgisel işleme komutuyla inceleyin.
 2948	Yazdırma profilinde yalnızca metin kuralları düzenli ifadeleri destekler.
 2949	Yazdırma kuralı {0}
 2950	Yazdırma kuralı {0} uygulanmadı. {1}
@@ -279,7 +279,7 @@
 2979	Başvurusu olmayan not {0}
 2980	Korunan bir proje eki, mevcut bir girdiyle çakışıyor: {0}
 2981	Ek açıklamalar bu arada değişti; yeniden deneyin.
-2982	Bir kitabı değiştirmeden önce taslakları uygulayın veya atın.
+2982	Kitabı başka bir kitapla değiştirmeden önce taslakları uygulayın veya atın.
 2983	Uygulanmış değişiklikleri geri almadan veya yinelemeden önce {0} belgesinin taslaklarını uygulayın veya atın.
 2984	Arabellek başka bir oturuma ait.
 2985	Farklı bir dosya adıyla uyumluluk kopyası kaydedin. Orijinal projenin üzerine yazılması engellendi.

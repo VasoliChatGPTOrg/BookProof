@@ -97,7 +97,7 @@
 1597	Sürüm {0} kitap tasarımı dosyaları desteklenmiyor.
 1598	Yeni stil olarak başka bir sınıfı olan bir stil seçin.
 1599	Stil kitaplığı için bir .bpstyles hedefi seçin.
-1600	Kalan stil dışında, birleştirilecek en az bir stil seçin.
+1600	Korunacak stil dışında, birleştirilecek en az bir stil seçin.
 1601	{0} ({1})
 1602	Seçilen kapsamda yeni stili alabilecek öğe yok.
 1603	İçe aktarılacak en az bir stil seçin.
@@ -151,7 +151,7 @@
 1651	Yazı tipini büyüt
 1652	Küçük büyük harfler
 1653	Onaylanan yinelenen paragraf desenini stile dönüştür
-1654	{0} eşleşen paragraf
+1654	Eşleşen paragraflar: {0}
 1655	İyileştirilmiş stil
 1656	Bu kapsamda güvenle stile dönüştürülebilecek yinelenen paragraf deseni yok.
 1657	Geçerli bir iyileştirme kapsamı ve kipi seçin.
@@ -206,10 +206,10 @@
 1706	Revizyon EPUB’u
 1707	{0} · {1} · {2} · Unicode, normalleştirme yok
 1708	 · {0}
-1709	 · {0} atlanan dosya
+1709	 · {0} dosya atlandı
 1710	 · {0} eşleşme dosya sınırlarını veya üretilen sınırları aşıyor ya da güvenilir kaynak aralığından yoksun
-1711	 · {0} okunamayan dosya
-1712	Büyük/küçük harf yok say
+1711	 · {0} dosya okunamadı
+1712	Büyük/küçük harfi yok say
 1713	Birebir
 1714	Büyük/küçük harf eşleştir
 1715	Sonraki sonuç
@@ -239,7 +239,7 @@
 1739	Kaynak satırı
 1740	Tüm notlar
 1741	Yardımcı · 
-1742	{0} kitap {1}{2}
+1742	Kitap ({0}): {1}{2}
 1743	Başlıklardan — kitapta içindekiler listesi yok
 1744	{0} (hedef eksik)
 1745	Eşleşen başlık yok.

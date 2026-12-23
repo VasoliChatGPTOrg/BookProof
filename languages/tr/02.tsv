@@ -68,7 +68,7 @@
 368	Geçersiz grup adı: Grup adları bir sözcük karakteriyle başlamalıdır.
 369	Tanınmayan gruplandırma yapısı.
 370	Düzenli ifade motoru, bir deseni girdi dizesiyle eşleştirmeye çalışırken zaman aşımına uğradı. Bunun çok büyük girdiler ya da iç içe niceleyicilerin, geri başvuruların ve başka etkenlerin yol açtığı aşırı geri izleme gibi birçok nedeni olabilir.
-371	{1} dizinindeki {0} baytları, belirtilen kod sayfasından Unicode’a çevrilemiyor.
+371	{1} konumundaki {0} baytları, belirtilen kod sayfasından Unicode’a çevrilemiyor.
 372	Sistemin bildirdiği: {0}
 373	Merkezi dizin bozuk.
 374	Merkezi dizin sonu kaydında beklenen girdi sayısı, merkezi dizindeki girdi sayısıyla uyuşmuyor.
@@ -135,7 +135,7 @@
 435	Mevcut kısım
 436	Tüm kitap
 437	Dışa aktar…
-438	{0} önerilen değişiklik
+438	{0} değişiklik önerildi
 439	Seçim
 440	Ortala
 441	Sola hizala
@@ -223,7 +223,7 @@
 523	tam
 524	farklı büyük/küçük harf
 525	sözcük biçimi
-526	diğer yazı
+526	başka yazı sistemi
 527	{0} · {1} · madde başları: {2}
 528	{0} — okunamıyor: {1}
 529	“{0}” sözlüğü eklendi (madde başları: {1}).
@@ -282,7 +282,7 @@
 582	eğik
 583	dik
 584	{0} × {1} piksel
-585	Geçersiz uygulanmamış taslak. 
+585	Geçersiz, uygulanmamış taslak. 
 586	Bu tür dosya için önizleme yok.
 587	Kod’da aç
 588	Metni seçip kopyalayın. Bu kaynak değiştirilemez.

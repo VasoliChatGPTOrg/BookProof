@@ -3,7 +3,7 @@
 5103	BookProof simgesinin vektör yolu yok.
 5104	BookProof simgesi, standart 24 birimlik görünüm kutusunu kullanmalı.
 5105	Bu derlemede Sırpça arayüz kataloğu eksik.
-5106	{0} · {1}\n\nBu belgenin uygulanmamış bir taslağı var. Projeyi kaydet tüm açık taslakları içerir. At yalnızca bu taslağı etkiler. Kapatmak dosyayı EPUB’dan hiçbir zaman kaldırmaz.
+5106	{0} · {1}\n\nBu belgenin uygulanmamış bir taslağı var. Projeyi kaydet tüm açık taslakları içerir. At seçeneği yalnızca bu taslağı etkiler. Kapatmak dosyayı EPUB’dan hiçbir zaman kaldırmaz.
 5107	Bu bulgu uygulanmış içeriği gösteriyor; kaynağında bekleyen bir taslak var. O taslağı uygulayıp veya atıp Doğrulama’yı çalıştırın ya da mevcut kaynağın söz dizimi tanılamasını kullanın.
 5108	İşlenmeyen, Exception olmayan nesne: {0}
 5109	UTF-8
@@ -24,7 +24,7 @@
 5124	Metin yazı tipi
 5125	Açılıyor…
 5126	İptal edildi · bir sonraki yenilemeye kadar çalışma alanında yeni sonuç yok
-5127	Karşılaştırılıyor ve düzenleniyor…
+5127	Karşılaştırılıyor, sayfa düzeni oluşturuluyor…
 5128	Doğrulanıyor…
 5129	PDF sayfası görüntüleniyor…
 5130	Aranıyor…
@@ -78,7 +78,7 @@
 5178	{0} adında veya aynı kimlikte bir çalışma alanı zaten saklanıyor. Değiştirilsin mi, yoksa numaralı bir adla ikisi de mi saklansın?
 5179	Değiştir
 5180	İkisini de sakla
-5181	Bir etiket yazılırken XHTML adları, öznitelikleri, sınıfları, ID’leri ve bağlantıları öner. Siz bir öneri seçene kadar hiçbir şey eklenmez; {0}+Boşluk her zaman öneri ister.
+5181	Bir etiket yazılırken XHTML adları, öznitelikleri, sınıfları, kimlikleri ve bağlantıları öner. Siz bir öneri seçene kadar hiçbir şey eklenmez; {0}+Boşluk her zaman öneri ister.
 5182	macOS’ta ilk başlatma: BookProof.sh dosyasını Terminal’de çalıştırın. Bu derlemede Apple Developer ID imzası yok ve Apple tarafından onaylanmamış. macOS, indirilen imzasız bir uygulamayı hasarlı olarak tanımlayabilir. Başlatıcı, paketteki tüm uygulama dosyalarını denetler, sonra yalnızca bu BookProof.app için karantinayı kaldırmadan önce sorar. Yalnızca kaynağına güvendiğiniz bir indirmeyi onaylayın. Onaydan sonra BookProof.app normal şekilde açılabilir.
 5183	Profil
 5184	Sayfa yapısı
@@ -105,7 +105,7 @@
 5205	Baskı ön denetimi
 5206	Yazdır
 5207	Yerine geçecek kapak resmini seç
-5208	Baskı önizleme
+5208	Yazdırma önizlemesi
 5209	Bu sürümde başvuru araçları bulunmuyor.
 5210	Bu sürümde Zotero bulunmuyor.
 5211	Geçersiz veya yinelenen panel kaydı: {0}.
@@ -119,10 +119,10 @@
 5219	Zotero bağlantısı
 5220	Zotero web API bağlantısı
 5221	{0} arayüz kataloğunda şu dilde metin yok: {1}
-5222	EPUB 2, spine’ın manifestteki bir NCX öğesini göstermesini gerektirir.
+5222	EPUB 2, okuma sırasının (spine) manifestteki bir NCX öğesini göstermesini gerektirir.
 5223	EPUB 2 NCX dosyası, en az bir girdisi olan bir gezinme haritası içermeli.
 5224	EPUB 2 şu XHTML öğelerini desteklemiyor: {0}.
-5225	EPUB 3, nav özelliği olan tam bir manifest öğesi gerektirir.
+5225	EPUB 3, nav özelliği olan tek bir manifest öğesi gerektirir.
 5226	EPUB 3 gezinme belgesi, toc türünde bir gezinme öğesi içermeli.
 5227	Bu EPUB kuralları için geçerli bir OPF paketi gerekir.
 5228	Seçili kurallar {0} paket sürümünü gerektiriyor. Bulunan: {1}.
@@ -133,19 +133,19 @@
 5233	Değişti
 5234	Bu göndermeye geri bağlantı yok.
 5235	Eksik href
-5236	(ID yok)
-5237	Sayfaya ID ile bağlantı verilemez.
+5236	(kimlik yok)
+5237	Sayfaya kimlikle bağlantı verilemez.
 5238	Sayfa işaretine aria-label veya title ekleyin.
 5239	ORİJİNAL NOT\n{0}\n\nREVİZYON NOTU\n{1}
 5240	Paket meta verileri
 5241	{0} · işaretin yerini doğrulayın
-5242	{0}: {1} işaret. Belge ve ID ile ayırt edilir.
+5242	{0}: {1} işaret. Belge ve kimlikle ayırt edilir.
 5243	Kırık dipnot göndermesi
 5244	Kırık iç bağlantı
 5245	CSS içeriği gizliyor
 5246	CSS içe aktarma
 5247	CSS ayrıştırma
-5248	Yinelenen ID
+5248	Yinelenen kimlik
 5249	EPUB içerik uyumluluğu
 5250	EPUB gezinmesi
 5251	EPUB paket sürümü
@@ -165,12 +165,12 @@
 5265	Dipnot metni değişti
 5266	Oluşturulan CSS içeriği
 5267	Gizli içerik
-5268	İçe aktar
+5268	İçe aktarma
 5269	Satır içi stil
 5270	Eksik dipnot geri bağlantısı
 5271	Eksik stil sayfası
 5272	Sayfa bağlamı değişti
-5273	Sayfa ID’si eksik
+5273	Sayfa kimliği eksik
 5274	Sayfa etiketi değişti
 5275	Sayfa etiketi eksik
 5276	Sayfa listesinin hedefi sayfa işareti değil

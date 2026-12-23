@@ -37,7 +37,7 @@
 4837	Yerel kaynak başvurusu çözümleniyor…
 4838	Kaynak veya imleç değişti; Satıra git’i mevcut düzenleyiciden yeniden deneyin.
 4839	{0} · {1} · kaynak {2}:{3}
-4840	CSS ayraçlarının dizinlenmesi bölge sınırına ulaştı. Açık kaynak koordinatları kullanın.
+4840	CSS ayraçlarının dizinlenmesi bölge sınırına ulaştı. Kaynak satırını ve sütununu kendiniz belirtin.
 4841	İmleci eşi olan bir CSS ayırıcısının üzerine koyun.
 4842	Eşleşen CSS ayracı
 4843	Kaynak veya imleç değişti; eşleşen kaynağa gidilmedi.
@@ -45,13 +45,13 @@
 4845	Eşleşen XML etiketi · {0}
 4846	Kaynak veya imleç değişti; başvuruya gidilmedi.
 4847	{0} · {1} · salt okunur dosya meta verileri
-4848	Hedef kaynakta geçersiz bir taslak var. Bir bölüme gitmeden önce onu düzeltin.
+4848	Hedef kaynakta geçersiz bir taslak var. Bir parçaya gitmeden önce onu düzeltin.
 4849	Kaynak veya hedef değişti; başvuruya gidilmedi.
 4850	{0} · {1}{2} · yerel başvuru açıldı
 4851	Önce dönüştürülecek kaynak aralığını seçin.
 4852	Biçimlendirmeden sonra hâlâ {1} sütundan uzun olan satırlar: {0}.
 4853	Kaynak satır sınırını biçimlendir.
-4854	Öznitelikler, yeniden adlandırılan ID’nin tüm başvurularıyla birlikte değişti. Geri al değişikliği geri çevirir.
+4854	Öznitelikler, yeniden adlandırılan kimliğin tüm başvurularıyla birlikte değişti. Geri al değişikliği geri çevirir.
 4855	Öznitelikler uygulanmadan önce seçim değişti.
 4856	Öznitelikler değiştirilemedi: {0}
 4857	Öznitelikler değişmedi.
@@ -67,7 +67,7 @@
 4867	Seçili bloklar düzenlendi.
 4868	Seçili öğenin özniteliklerini düzenle
 4869	{0} içinde kaynak tanılaması yok.
-4870	XHTML adlarını, sınıflarını, ID’lerini, bağlantılarını ve dosyalarını tamamla
+4870	XHTML adlarını, sınıflarını, kimliklerini, bağlantılarını ve dosyalarını tamamla
 4871	Bu XML/CSS dosyası için Kod ve Bölünmüş görünüm tercihlerinde katlamayı etkinleştirin.
 4872	Mevcut ham kaynakta bul
 4873	Dilini değiştirmeden önce etkin XHTML taslağını düzeltin.
@@ -150,7 +150,7 @@
 4950	Bir XHTML paragrafı seçin.
 4951	Değeri olan en az bir desteklenen doğrudan biçimlendirme özelliği seçin.
 4952	{0} adında başka bir stil zaten var.
-4953	Bir stil için en fazla {0} karakterlik bir ad ve kalıcı bir ID gerekir.
+4953	Bir stil için en fazla {0} karakterlik bir ad ve kalıcı bir kimlik gerekir.
 4954	Desteklenen CSS modeli, yerel geçersiz kılmaları temizlerken görünüşün eşdeğer kalacağını belirleyemedi. Hiçbir değişiklik uygulanmadı.
 4955	Güncelleme hazırlanırken seçili içerik veya adlandırılmış stil değişti. Mevcut seçimi yeniden önizleyin.
 4956	Alt başlık
@@ -287,7 +287,7 @@
 5087	REVİZE EPUB
 5088	Farklı kaydet
 5089	Projeyi kaydet, sonra kapat
-5090	Devam etmeden önce mevcut proje kaydedilsin mi? Kaydet tüm kaynak taslaklarını içerir. At, açık ve etkin olmayan dosyalardaki uygulanmamış tüm kaynak taslaklarını atar. İptal mevcut oturumu korur.
+5090	Devam etmeden önce mevcut proje kaydedilsin mi? Kaydet tüm kaynak taslaklarını içerir. At seçeneği, açık ve etkin olmayan dosyalardaki uygulanmamış tüm kaynak taslaklarını atar. İptal mevcut oturumu korur.
 5091	PDF’yi değiştirmeden önce mevcut proje kaydedilsin mi? Kaydetmeden değiştir, tüm kitap taslaklarını korur ama yeni tarama için kalibrasyonu ve PDF doğrulamasını sıfırlar.
 5092	Kitabı kendi sayfa işaretlerinden basılı sayfalarına böl; işareti olmayan kitap tek yaprak kalır
 5093	İsteğe bağlı cetveli göster

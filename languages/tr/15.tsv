@@ -9,12 +9,12 @@
 4209	Resim boyutları pozitif tam piksel sayısı olmalı veya otomatik boyut için boş bırakılmalı.
 4210	İçe aktarılan resim 64 MiB dosya sınırını aşmamalı.
 4211	Bir PNG, JPEG, GIF veya WebP resmi seçin.
-4212	İmleci bir gövde paragrafına veya başlığa koyun. Yeni tablo o bloğun arkasına eklenir.
+4212	İmleci bir gövde paragrafına veya başlığa koyun. Yeni tablo o bloktan sonra eklenir.
 4213	Düzenlemek için var olan tek bir bağlantıyı seçin veya bağlantısız satır içi içerik seçin. İç içe ve üst üste binen bağlantılar desteklenmez.
 4214	İmleci seçim yapmadan gövde metnine koyun veya var olan bir sayfa işaretini seçin.
 4215	Sayfa işareti hazırlanırken revizyon veya taslakları değişti. Mevcut kaynakla yeniden deneyin.
-4216	İşaret ID’si, XHTML belgesi içinde benzersiz olmalı.
-4217	İşaret ID’si için boşluk içermeyen geçerli bir XML adı girin.
+4216	İşaret kimliği, XHTML belgesi içinde benzersiz olmalı.
+4217	İşaret kimliği için boşluk içermeyen geçerli bir XML adı girin.
 4218	Basılı sayfa etiketini girin.
 4219	Etkin doğrulama profili bu sayfa işareti düzenlemesine izin vermiyor.
 4220	Açıklama yazısını düzenlemek için bir şekil veya tablo seçin.
@@ -24,7 +24,7 @@
 4224	Birleştirmek için bir tablonun iki veya daha fazla hücresini kapsayan metni seçin.
 4225	Desteklenen satır, sütun ve hücre sınırları içinde pozitif tablo boyutları belirtin; ekleme yerinde seçim olmamalı.
 4226	Seçili hücrelerin başlık türü, kapsamı veya başlık başvuruları farklı; tablo değiştirilmedi.
-4227	Birleştirme için tek bir satır grubu içinde bütün hücrelerden oluşan bir dikdörtgen gerekir; tablo değiştirilmedi.
+4227	Birleştirme için tek bir satır grubu içinde, bölünmemiş hücrelerden oluşan bir dikdörtgen gerekir; tablo değiştirilmedi.
 4228	Bir tabloda en az bir satır ve bir sütun kalmalı.
 4229	Bu tablonun satır, sütun veya yayılma yapısı desteklenmiyor ya da eksik. Tablo komutlarını kullanmadan önce Kod görünümünde düzenleyin.
 4230	Kitapta açıklama yazısı olan şekil yok.
@@ -81,14 +81,14 @@
 4281	Sola yerleştir
 4282	Sağa yerleştir
 4283	Yerleştirilen araçlar denetim içeriği gerektirir.
-4284	Bu sekmeyi taşımak için sürükleyin; ayrı pencere yapmak için çalışma alanının dışına sürükleyin.
-4285	Ayrı pencerede yüzdür
+4284	Bu sekmeyi taşımak için sürükleyin; ayrı pencereye almak için çalışma alanının dışına sürükleyin.
+4285	Ayrı pencereye al
 4286	Paneli gizle
 4287	Paneli gizle (Görünüm’den yeniden açılır)
 4288	DOM
 4289	Geçersiz veya yinelenen durum öğesi: {0}.
 4290	Yerel işleme
-4291	Paneli taşı, yüzdür veya gizle
+4291	Paneli taşı, pencereye al veya gizle
 4292	Seçili değişiklik yok.
 4293	Seçenekler ▾
 4294	Panel seçenekleri: {0}
@@ -138,7 +138,7 @@
 4338	söz dizimi hatası olmayan taslak
 4339	Düzen adı
 4340	Düzen; panelleri, boyutları ve kaynak görünümlerini saklar. Tercihlerinizle birlikte kaydedilir ve her projede kullanılabilir.
-4341	Bu adda kaydedilmiş bir düzen var. Kaydetmek onun yerine geçer.
+4341	Bu adda kaydedilmiş bir düzen var. Kaydederseniz onun yerini alır.
 4342	Bu, yerleşik bir düzenin adı. Başka bir ad seçin.
 4343	Kaydedilmiş başka bir düzen bu adı taşıyor.
 4344	Ad çok uzun.
@@ -189,7 +189,7 @@
 4389	Gizli
 4390	Boş başla
 4391	Sekmeleri sıfırla
-4392	Sekmeleri sıfırla, yerleşik çalışma alanının sekmelerini yeniden gösterir. Boş başla tüm sekmeleri kaldırır. İkisi de kendi sekmelerinizi kaldırır; Geri al onları geri getirir.
+4392	Sekmeleri sıfırla, yerleşik çalışma alanının sekmelerini yeniden gösterir. Boş başla tüm sekmeleri kaldırır. İki komut da kendi eklediğiniz sekmeleri siler; Geri al onları geri getirir.
 4393	Seçili sekmenin şerit önizlemesi
 4394	{0:g} tarihli sürüm kurtarıldı · kaydedilmedi · Kaydet, projeyi istediğinizde yazar
 4395	Kurtarma sürümleri atıldı
@@ -202,7 +202,7 @@
 4402	{0} çalışma alanı saklandı ve açık. Taslaklar, geçmiş ve okuma konumları değişmedi.
 4403	{1} içindeki kayıtlı düzen, {0} çalışma alanı olarak içe aktarıldı.
 4404	{0} çalışma alanı açıldı. Taslaklar, geçmiş ve okuma konumları değişmedi.
-4405	Yüzdür
+4405	Pencereye al
 4406	Gizle
 4407	{0} paneli · {1}
 4408	Panel seçenekleri
@@ -231,7 +231,7 @@
 4431	Shift+
 4432	{0} yakınlaştırması · {1}
 4433	Yakınlaştırmak için bir kitap veya PDF seçin.
-4434	Mevcut oturum değiştiği veya bir dosya yazma işlemi başladığı için girişin açılması iptal edildi.
+4434	Mevcut oturum değiştiği veya bir dosya yazma işlemi başladığı için dosyanın açılması iptal edildi.
 4435	PDF değişimi onaylanırken proje değişti. Yeniden açın.
 4436	Revizyon bir EPUB olmalı. Mevcut oturum değiştirilmedi.
 4437	Başka bir proje açmadan önce dosya yazma işleminin bitmesini bekleyin.
