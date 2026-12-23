@@ -10,7 +10,6 @@ public sealed partial class StudioWindow
     private RibbonTabHeader TabHeader => field ??= new( Ribbon,
         _ribbon.DocumentTitle,
         _ribbon.Save,
-        App.DrawsWindowChrome,
         () => ClientSize.Width > 0 ? ClientSize.Width : Width,
         () => ActiveWorkspace,
         tab => CustomTabs.Contains( tab ),
