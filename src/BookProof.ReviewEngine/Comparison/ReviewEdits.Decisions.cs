@@ -4,9 +4,6 @@ public static partial class ReviewEdits
 {
     extension( EditingSession session )
     {
-        public Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
-            => session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
-
         public void MarkReviewed( TextChange change, bool reviewed ) =>
             session.MarkReviewedFingerprint( change.Fingerprint, reviewed );
 

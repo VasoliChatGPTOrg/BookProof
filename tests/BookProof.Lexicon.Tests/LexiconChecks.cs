@@ -437,13 +437,13 @@ public sealed partial class LexiconChecks
                 "The word at an offset is not the Unicode word with its inner apostrophe or hyphen" );
             // In markup the caret or selection gives the word, never a tag or attribute name.
             const string markup = "<p class='note'>Prva <em>ljubav</em>, друга.</p>";
-            Assert.True( LexicalLookup.WordInMarkup( markup, In( "Prva" ), In( "Prva" ) ) == "Prva"
-                && LexicalLookup.WordInMarkup( markup, In( "</em>" ), In( "</em>" ) ) == "ljubav"
-                && LexicalLookup.WordInMarkup( markup, In( "class" ) + 2, In( "class" ) + 2 ) is null
-                && LexicalLookup.WordInMarkup( markup, In( "<em>" ), In( "</p>" ) ) == "ljubav"
-                && LexicalLookup.WordInMarkup( markup, In( "</p>" ), In( ", " ) ) == "друга"
-                && LexicalLookup.WordInMarkup( markup, 0, In( "Prva" ) ) is null
-                && LexicalLookup.WordInMarkup( markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
+            Assert.True( WordInMarkup( markup, In( "Prva" ), In( "Prva" ) ) == "Prva"
+                && WordInMarkup( markup, In( "</em>" ), In( "</em>" ) ) == "ljubav"
+                && WordInMarkup( markup, In( "class" ) + 2, In( "class" ) + 2 ) is null
+                && WordInMarkup( markup, In( "<em>" ), In( "</p>" ) ) == "ljubav"
+                && WordInMarkup( markup, In( "</p>" ), In( ", " ) ) == "друга"
+                && WordInMarkup( markup, 0, In( "Prva" ) ) is null
+                && WordInMarkup( markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
                 "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
             // Issues #440 and #653: inline formatting is zero-width, while a line or paragraph break still separates words.
             const string styled = "<p>co<x:span xmlns:x='http://www.w3.org/1999/xhtml' class='style'><em>oper</em></x:span>ate<br/>later</p><p>next</p>";
@@ -451,10 +451,10 @@ public sealed partial class LexiconChecks
             var tagAttribute = styled.IndexOf( "class", StringComparison.Ordinal );
             var afterBreak = styled.IndexOf( "later", StringComparison.Ordinal );
             var afterParagraph = styled.IndexOf( "next", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.LocateInMarkup( styled, formattedText, formattedText + 4 ) == ( "cooperate", 3 )
-                && LexicalLookup.LocateInMarkup( styled, tagAttribute, tagAttribute ) is null
-                && LexicalLookup.LocateInMarkup( styled, afterBreak, afterBreak ) == ( "later", afterBreak )
-                && LexicalLookup.LocateInMarkup( styled, afterParagraph, afterParagraph ) == ( "next", afterParagraph ),
+            Assert.True( LocateInMarkup( styled, formattedText, formattedText + 4 ) == ( "cooperate", 3 )
+                && LocateInMarkup( styled, tagAttribute, tagAttribute ) is null
+                && LocateInMarkup( styled, afterBreak, afterBreak ) == ( "later", afterBreak )
+                && LocateInMarkup( styled, afterParagraph, afterParagraph ) == ( "next", afterParagraph ),
                 "Inline formatting split the visible word or a line or paragraph boundary disappeared" );
             // #440 and #653: a closing bracket in an attribute, processing instruction or comment is not visible text.
             const string hidden = "<?author before > instruction?><p title='before > attribute'><!-- before > comment -->visible.</p>";
@@ -463,8 +463,8 @@ public sealed partial class LexiconChecks
             )
             {
                 var offset = hidden.IndexOf( word, StringComparison.Ordinal );
-                Assert.True( LexicalLookup.WordInMarkup( hidden, offset, offset ) is null
-                    && LexicalLookup.WordInMarkup( hidden, offset, hidden.Length ) == "visible", "The lookup included text hidden inside markup" );
+                Assert.True( WordInMarkup( hidden, offset, offset ) is null
+                    && WordInMarkup( hidden, offset, hidden.Length ) == "visible", "The lookup included text hidden inside markup" );
             }
 
             // #440 and #653: comments and processing instructions contribute no characters to a visible word.
@@ -473,28 +473,28 @@ public sealed partial class LexiconChecks
             var middle = interrupted.IndexOf( "erat", StringComparison.Ordinal );
             var instruction = interrupted.IndexOf( "metadata", StringComparison.Ordinal );
             var following = interrupted.IndexOf( "next", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.LocateInMarkup( interrupted, middle, middle ) == ( "cooperate", wordStart )
-                && LexicalLookup.LocateInMarkup( interrupted, middle, middle + 3 ) == ( "cooperate", wordStart )
-                && LexicalLookup.LocateInMarkup( interrupted, instruction, instruction ) is null
-                && LexicalLookup.LocateInMarkup( interrupted, following, following ) == ( "next", following ),
+            Assert.True( LocateInMarkup( interrupted, middle, middle ) == ( "cooperate", wordStart )
+                && LocateInMarkup( interrupted, middle, middle + 3 ) == ( "cooperate", wordStart )
+                && LocateInMarkup( interrupted, instruction, instruction ) is null
+                && LocateInMarkup( interrupted, following, following ) == ( "next", following ),
                 "Invisible nodes split a visible word, exposed markup or changed a source offset" );
             // #440 and #653: the internal subset of a document type is markup even after an internal closing bracket.
             const string declaration = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><!ENTITY note 'not yet closed'";
             const string declared = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><?author ] > instruction?><!ENTITY note 'hidden ] > content'>]><p>visible.</p>";
             var declarationWord = declared.IndexOf( "ENTITY", StringComparison.Ordinal );
             var visibleWord = declared.IndexOf( "visible", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.WordInMarkup( declared, declarationWord, declarationWord ) is null
-                && LexicalLookup.LocateInMarkup( declared, 0, declared.Length ) == ( "visible", visibleWord )
-                && LexicalLookup.WordInMarkup( declaration, 0, declaration.Length ) is null,
+            Assert.True( WordInMarkup( declared, declarationWord, declarationWord ) is null
+                && LocateInMarkup( declared, 0, declared.Length ) == ( "visible", visibleWord )
+                && WordInMarkup( declaration, 0, declaration.Length ) is null,
                 "The lookup exposed document type declarations or lost the first real word after them" );
             // #440 and #653: the native source offsets may point into the spelling of a visible character.
             const string encoded = "<p>caf&eacute; &amp; na&#239;ve encore</p>";
             var named = encoded.IndexOf( "eacute", StringComparison.Ordinal );
             var numeric = encoded.IndexOf( "239", StringComparison.Ordinal );
             var afterReferences = encoded.IndexOf( "encore", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.WordInMarkup( encoded, named, named ) == "café"
-                && LexicalLookup.WordInMarkup( encoded, numeric, numeric ) == "naïve"
-                && LexicalLookup.WordInMarkup( encoded, numeric + 1, numeric ) == "naïve",
+            Assert.True( WordInMarkup( encoded, named, named ) == "café"
+                && WordInMarkup( encoded, numeric, numeric ) == "naïve"
+                && WordInMarkup( encoded, numeric + 1, numeric ) == "naïve",
                 "Lookup treated a character reference as source punctuation or part of its literal spelling" );
             // Issues #440 and #653: supplementary Unicode letters are whole word characters at native UTF-16 offsets.
             const string deseret = "\U00010400-\U00010429";
@@ -503,13 +503,13 @@ public sealed partial class LexiconChecks
             var supplementary = await Load( "supplementary", null, [ ( deseret, Text( "a Deseret entry" ) ) ] );
             Assert.True( LexicalLookup.WordAt( deseret, 1 ) == deseret
                 && LexicalLookup.WordAt( deseret, 2 ) == deseret
-                && LexicalLookup.WordInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == deseret
+                && WordInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == deseret
                 && Find( [ supplementary ], deseret, null, cancellationToken: TestContext.Current.CancellationToken ) is { Status: LexicalLookupStatus.Found, Matches: [ { Entry.Headword: deseret } ] },
                 "A supplementary letter was split or rejected by lexical lookup" );
             // Issue #653 (source capability): a lookup retains the source location that supplies the word's language.
-            Assert.True( LexicalLookup.LocateInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == ( deseret, deseretSource.IndexOf( '&' ) )
-                && LexicalLookup.LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) )
-                && LexicalLookup.LocateInMarkup( encoded, afterReferences + 1, afterReferences + 1 ) == ( "encore", afterReferences ),
+            Assert.True( LocateInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == ( deseret, deseretSource.IndexOf( '&' ) )
+                && LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) )
+                && LocateInMarkup( encoded, afterReferences + 1, afterReferences + 1 ) == ( "encore", afterReferences ),
                 "The lookup lost the source offset after decoding a character reference" );
             // Issues #440 and #653: CDATA is text, with literal angle brackets and ampersands rather than XML markup or references.
             const string cdata = "<p>&#160;<![CDATA[růže < květ &amp;]]> na&#239;ve</p>";
@@ -517,20 +517,20 @@ public sealed partial class LexiconChecks
             var literalEntity = cdata.IndexOf( "amp", StringComparison.Ordinal );
             var followingWord = cdata.IndexOf( "na&", StringComparison.Ordinal );
             var delimiter = cdata.IndexOf( "CDATA", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.LocateInMarkup( cdata, literalWord, literalWord + 2 ) == ( "květ", literalWord )
-                && LexicalLookup.WordInMarkup( cdata, literalEntity, literalEntity ) == "amp"
-                && LexicalLookup.LocateInMarkup( cdata, followingWord + 1, followingWord + 1 ) == ( "naïve", followingWord )
-                && LexicalLookup.WordInMarkup( cdata, delimiter, delimiter ) is null,
+            Assert.True( LocateInMarkup( cdata, literalWord, literalWord + 2 ) == ( "květ", literalWord )
+                && WordInMarkup( cdata, literalEntity, literalEntity ) == "amp"
+                && LocateInMarkup( cdata, followingWord + 1, followingWord + 1 ) == ( "naïve", followingWord )
+                && WordInMarkup( cdata, delimiter, delimiter ) is null,
                 "Lookup treated CDATA text as markup or decoded a literal reference" );
             // Issue #653: CDATA delimiters do not split a single word in the visible text.
             const string joinedCdata = "<p>co<![CDATA[oper]]>ate later.</p>";
             var insideCdata = joinedCdata.IndexOf( "oper", StringComparison.Ordinal );
             var afterCdata = joinedCdata.IndexOf( "ate", StringComparison.Ordinal );
             var afterWord = joinedCdata.IndexOf( "later", StringComparison.Ordinal );
-            Assert.True( LexicalLookup.LocateInMarkup( joinedCdata, insideCdata, afterCdata + 1 ) == ( "cooperate", 3 )
-                && LexicalLookup.LocateInMarkup( joinedCdata, afterCdata + 1, afterCdata + 1 ) == ( "cooperate", 3 )
-                && LexicalLookup.LocateInMarkup( joinedCdata, afterWord + 1, afterWord + 1 ) == ( "later", afterWord )
-                && LexicalLookup.WordInMarkup( joinedCdata, afterCdata - 1, afterCdata - 1 ) is null,
+            Assert.True( LocateInMarkup( joinedCdata, insideCdata, afterCdata + 1 ) == ( "cooperate", 3 )
+                && LocateInMarkup( joinedCdata, afterCdata + 1, afterCdata + 1 ) == ( "cooperate", 3 )
+                && LocateInMarkup( joinedCdata, afterWord + 1, afterWord + 1 ) == ( "later", afterWord )
+                && WordInMarkup( joinedCdata, afterCdata - 1, afterCdata - 1 ) is null,
                 "CDATA delimiters split a word, became selectable or shifted a following word" );
             // The same spelling is a different word in each language; only the dictionaries of the language answer.
             var serbian = Find( all, "sat", "sr-Latn-RS", cancellationToken: TestContext.Current.CancellationToken );
@@ -742,6 +742,13 @@ public sealed partial class LexiconChecks
             return true;
         }
     }
+
+    // Issue #440: the word and its place as LexicalLookup.LocateWord gives them to the dictionary commands. Issue #611 removed two
+    // shorter forms of it from the application, which only these checks called.
+    private static string? WordInMarkup( string source, int anchor, int active ) => LexicalLookup.LocateWord( source, anchor, active, TestContext.Current.CancellationToken )?.Word;
+
+    private static ( string Word, int SourceOffset )? LocateInMarkup( string source, int anchor, int active ) =>
+        LexicalLookup.LocateWord( source, anchor, active, TestContext.Current.CancellationToken ) is { } word ? ( word.Word, word.Start ) : null;
 
     // Only these inputs need a second spelling in the fixture. The application
     // supplies Core's SerbianScript, exercised together with lookup by the GUI suite.
