@@ -79,6 +79,8 @@ Transferred senses of biblical words:
 | Password | שבלת | the word that let a man pass (Judg 12:6) |
 | Backup | משמרת | what is kept (Exod 16:23) |
 | Recovery | פליטה | what has escaped |
+| Browser | צופה | watchman, one who looks out (Isa 21:6) |
+| Hexadecimal | מספר שש עשרה | "number of sixteen" |
 | Byte | גרה | the smallest weight (Exod 30:13) |
 | Pixel, point | נקדה | stud (Song 1:11) |
 | Module, dependency | קרש, משענת | board of the tabernacle; support |

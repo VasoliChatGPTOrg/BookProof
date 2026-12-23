@@ -13,7 +13,7 @@ AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename
 AutomationText.CssRuleSelector	انتخابگر
 AutomationText.CssRulesDryRunSummary	تغییرات پیشنهادی: {0}. عناصر انتخاب‌شده: {1}. سندهای تغییریافته: {2}. تغییراتی که شیوه‌نامه بر آن‌ها غلبه دارد: {3}.
 AutomationText.CssRulesHelp	قاعده‌ها به ترتیب فهرست اجرا می‌شوند. هر قاعده صفت style عناصری را که انتخابگرش در سندهای محتوای متن ویراسته برمی‌گزیند تغییر می‌دهد؛ هیچ شیوه‌نامه‌ای ویرایش نمی‌شود و چیزی بارگیری یا اجرا نمی‌شود. اجرای آزمایشی چیزی را تغییر نمی‌دهد؛ «اعمال» تغییرات پذیرفته را در یک گام می‌نویسد که «واگرد» آن را برمی‌گرداند. متن اصلی هرگز تغییر نمی‌کند.
-AutomationText.CssRulesInlineStylesRefused	پروفایل اعتبارسنجی فعال سبک‌های درون‌خطی را مجاز نمی‌داند و «اعمال» رد خواهد شد؛ نخست آن‌ها را در پروفایل اعتبارسنجی مجاز کنید.
+AutomationText.CssRulesInlineStylesRefused	پروفایل اعتبارسنجی فعال سبک‌های درون‌خطی را مجاز نمی‌داند و «اعمال» رد خواهد شد؛ ابتدا آن‌ها را در پروفایل اعتبارسنجی مجاز کنید.
 AutomationText.CssSourceStyleAttribute	صفت style
 AutomationText.CssValueNone	اعلان‌نشده
 AutomationText.HtmlChangeAccepted	پذیرفته · {0}. {1} · {2} · {3}: {4} ← {5}
@@ -222,7 +222,7 @@ AutomationText.RibbonAutomationPlan	برنامه
 AutomationText.RibbonAutomationRun	اجرا
 AutomationText.AutomationPlanEmpty	برنامهٔ خودکارسازی هنوز مرحله‌ای ندارد.
 AutomationText.AutomationDryRunRunning	اجرای آزمایشی برنامه در جریان است.
-AutomationText.AutomationDryRunFirst	نخست برنامه را به صورت آزمایشی اجرا کنید.
+AutomationText.AutomationDryRunFirst	ابتدا برنامه را به صورت آزمایشی اجرا کنید.
 AutomationText.AutomationNoStageChosen	دست‌کم یک مرحلهٔ اجراشده را انتخاب کنید.
 BlockEditingErrors.AnchorIdAlreadyUsed	شناسهٔ {0} از پیش در این سند استفاده شده است.
 BlockEditingErrors.AnchorIdInvalid	نام لنگر باید شناسهٔ XML معتبر باشد: یک حرف یا زیرخط و پس از آن حروف، ارقام، خط‌های پیوند، نقطه‌ها یا زیرخط‌ها.
@@ -253,7 +253,7 @@ BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	تغ�
 BlockEditingErrors.SelectABodyElementToEditItsAttributes	برای ویرایش صفت‌های یک عنصر، مکان‌نما را در عنصری از بدنهٔ سند بگذارید.
 BlockEditingErrors.SelectAdjacentParagraphsOrListItems	پاراگراف‌های مجاور یا موارد مجاور یک فهرست XHTML را انتخاب کنید.
 BlockEditingErrors.SelectListItemsToChangeNesting	برای تغییر تورفتگی، موارد فهرست را انتخاب کنید.
-BlockEditingErrors.SelectSourceContentToWrapFirst	نخست محتوایی از کد منبع را که باید درون عنصر قرار گیرد انتخاب کنید.
+BlockEditingErrors.SelectSourceContentToWrapFirst	ابتدا محتوایی از کد منبع را که باید درون عنصر قرار گیرد انتخاب کنید.
 BlockEditingErrors.TheAttributeIsListedTwice	{0} دو بار فهرست شده است.
 BlockEditingErrors.TheAttributeIsNotValidXml	{0} نام یا مقدار معتبری برای صفت نیست.
 BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	عنصر پیش از اعمال صفت‌هایش تغییر کرد. «صفت‌ها» را دوباره باز کنید.
@@ -263,7 +263,7 @@ BlockEditingErrors.TheIDIsStillReferenced	هنوز {1} پیوند یا ارجا�
 BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	جداکنندهٔ موضوعی در متن پاراگراف یا میان بلوک‌های بدنه یا یک بخش قرار می‌گیرد، نه درون سرعنوان‌ها، فهرست‌ها، جدول‌ها یا قالب‌بندی درون‌خطی.
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	این عنصر محتوای بلوکی یا پشتیبانی‌نشده دارد؛ نام آن را به صورت صریح در کد منبع تغییر دهید.
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	عنصر دربرگیرنده را فقط از محتوای درون‌خطی پشتیبانی‌شده در والدی سازگار بردارید.
-BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	برداشتن عنصر دربرگیرنده صفت‌هایی مانند شناسه‌ها، زبان، کلاس‌ها یا ارجاع‌ها را حذف می‌کند. نخست این‌ها را به صورت صریح در کد منبع ویرایش کنید.
+BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	برداشتن عنصر دربرگیرنده صفت‌هایی مانند شناسه‌ها، زبان، کلاس‌ها یا ارجاع‌ها را حذف می‌کند. ابتدا این‌ها را به صورت صریح در کد منبع ویرایش کنید.
 BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	فقط محتوای درون‌خطی کامل را در بدنهٔ XHTML درون عنصر قرار دهید؛ عناصر بلوکی یا پشتیبانی‌نشده نیاز به ویرایش صریح کد منبع دارند.
 BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	سند محتوای EPUB باید ریشهٔ html در فضای نام XHTML داشته باشد.
 BookModelErrors.AnXMLTagIsIncomplete	یک تگ XML ناقص است.
@@ -442,7 +442,7 @@ ControlsText.AlignLeft	چپ‌چین
 ControlsText.AlignRight	راست‌چین
 ControlsText.ApplyToDrafts	اعمال بر پیش‌نویس‌ها
 ControlsText.ExportEPUB	صادر کردن EPUB
-ControlsText.OpenARevisionEPUBFirst	نخست یک EPUB ویراسته باز کنید.
+ControlsText.OpenARevisionEPUBFirst	ابتدا یک EPUB ویراسته باز کنید.
 ControlsText.RibbonRename	تغییر نام
 ControlsText.Validation	اعتبارسنجی
 ControlsText.Alignment	تراز
@@ -549,14 +549,14 @@ DocumentModelErrors.TheSelectedParagraphNoLongerExists	پاراگراف انتخ
 DocumentNavigationErrors.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach	جایگزینی نمی‌تواند از مرز فایل‌های XHTML بگذرد. در هر فایل جداگانه جایگزین کنید.
 DocumentNavigationErrors.EpubPageLandmark	صفحهٔ {0} در EPUB
 DocumentNavigationErrors.LandmarkIdSuffix	 · #{0}
-DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst	نخست یک EPUB ویراستهٔ قابل ویرایش باز کنید.
+DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst	ابتدا یک EPUB ویراستهٔ قابل ویرایش باز کنید.
 DocumentNavigationErrors.OverlappingOrInvalidReplacementRangesIn	محدوده‌های جایگزینی هم‌پوشان یا نامعتبر در {0}
 DocumentNavigationErrors.OverlappingRenderedTextRangesIn	محدوده‌های هم‌پوشان متن نمایشی در {0}
 DocumentNavigationErrors.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement	جانشینی‌های گیراندازی یا بافت Regex در متن جایگزین پشتیبانی نمی‌شوند. از متن جایگزین عین‌به‌عین و بدون $1، ${{name}}، $&، $$ یا نحو جانشینی مشابه استفاده کنید.
 DocumentNavigationErrors.RenderedSearchSource	جستجو در متن نمایشی
 DocumentNavigationErrors.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex	جایگزینی نمی‌تواند یک مقدار عددی Unicode را بشکند. Regex را طوری تنظیم کنید که با نویسه‌های کامل مطابقت یابد.
 DocumentNavigationErrors.ReplacementIsAvailableOnlyForEditableRevisionContent	جایگزینی فقط برای محتوای قابل ویرایش متن ویراسته در دسترس است.
-DocumentNavigationErrors.SelectARevisionSearchResultFirst	نخست یک نتیجهٔ جستجو از متن ویراسته انتخاب کنید.
+DocumentNavigationErrors.SelectARevisionSearchResultFirst	ابتدا یک نتیجهٔ جستجو از متن ویراسته انتخاب کنید.
 DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	محدودهٔ متن نمایشی با اطمینان نگاشته نشده است. «یافتن» را دوباره اجرا کنید.
 DocumentNavigationErrors.TheRevisionChangedPreviewReplacementAgain	متن ویراسته تغییر کرد. دوباره از جایگزینی پیش‌نمایش بگیرید.
 DocumentNavigationErrors.TheSourceChangedNothingWasReplacedPreviewAgain	کد منبع تغییر کرد. چیزی جایگزین نشد؛ دوباره پیش‌نمایش بگیرید: {0}
@@ -743,7 +743,7 @@ DocumentSurfacesText.ActiveViewPrefix	نمای فعال.
 DocumentSurfacesText.ActiveViewSuffix	 (فعال)
 DocumentSurfacesText.CodeViewHelp	نمایش منبع فعلی به صورت کد منبع.
 DocumentSurfacesText.DesignViewHelp	پیش‌نمایش کتاب با حروف‌نگاری و رنگ‌های پشتیبانی‌شده. برای XHTML و CSS کامل، «کد» یا «دوبخشی» را باز کنید. اسکریپت‌های کتاب در «طراحی» اجرا نمی‌شوند.
-DocumentSurfacesText.SelectHtmlResourceFirstSuffix	 نخست یک منبع HTML انتخاب کنید.
+DocumentSurfacesText.SelectHtmlResourceFirstSuffix	 ابتدا یک منبع HTML انتخاب کنید.
 DocumentSurfacesText.SplitViewHelp	نمایش همگام کد و طراحی برای HTML فعلی.
 DocumentSurfacesText.View2	نمای {0}{1}
 DocumentSurfacesText.ViewChangesPreserveDrafts	{0}{1} تغییر نما پیش‌نویس‌ها را حفظ می‌کند.{2}
@@ -780,11 +780,11 @@ DocumentSurfacesText.PagesAreAvailableInDesignOrSplitViewCode	صفحه‌ها د
 DocumentSurfacesText.PinTab	سنجاق کردن زبانه
 DocumentSurfacesText.PreviousDocumentTab	زبانهٔ سند قبلی
 DocumentSurfacesText.ResetDocumentPaperAndZoom	بازنشانی کاغذ و بزرگ‌نمایی سند
-DocumentSurfacesText.SelectABookSourceFirst	نخست یک متن منبع کتاب انتخاب کنید.
-DocumentSurfacesText.SelectATextualBookResourceFirst	نخست یک منبع متنی کتاب انتخاب کنید.
+DocumentSurfacesText.SelectABookSourceFirst	ابتدا یک متن منبع کتاب انتخاب کنید.
+DocumentSurfacesText.SelectATextualBookResourceFirst	ابتدا یک منبع متنی کتاب انتخاب کنید.
 DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr	برای تغییر ویرایشگر یا نمایش سند، یک متن منبع EPUB انتخاب کنید. PDF کنترل‌های صفحهٔ خود را دارد.
-DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst	نخست یک سند HTML/XHTML کتاب انتخاب کنید.
-DocumentSurfacesText.SelectAnHTMLXHTMLBookSourceFirst	نخست یک متن منبع HTML/XHTML کتاب انتخاب کنید.
+DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst	ابتدا یک سند HTML/XHTML کتاب انتخاب کنید.
+DocumentSurfacesText.SelectAnHTMLXHTMLBookSourceFirst	ابتدا یک متن منبع HTML/XHTML کتاب انتخاب کنید.
 DocumentSurfacesText.SelectAnOpenBookDocumentToClose	برای بستن، یک سند باز کتاب را انتخاب کنید.
 DocumentSurfacesText.SelectAnOpenBookDocumentToReorder	برای تغییر ترتیب، یک سند باز کتاب را انتخاب کنید.
 DocumentSurfacesText.SourceWordWrapCommand	شکستن سطرها
@@ -890,11 +890,11 @@ EpubNavigationErrors.TheDocumentHasNoBody	{0} بدنه‌ای برای نگهد�
 EpubNavigationErrors.TheDocumentIsNotInTheSpine	{0} در ترتیب خواندن نیست.
 EpubNavigationErrors.TheDocumentIsTheFirst	{0} نخستین سند در ترتیب خواندن است.
 EpubNavigationErrors.TheDocumentIsTheLast	{0} آخرین سند در ترتیب خواندن است.
-EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0} از {1} استفاده نمی‌کند، در حالی که محتوای {2} برای حفظ ظاهر و کارکرد خود به آن نیاز دارد. نخست آن را به آنجا بیفزایید.
+EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0} از {1} استفاده نمی‌کند، در حالی که محتوای {2} برای حفظ ظاهر و کارکرد خود به آن نیاز دارد. ابتدا آن را به آنجا بیفزایید.
 EpubNavigationErrors.TheDocumentNeedsABlock	{0} باید دست‌کم یک بلوک داشته باشد. برای انتقال همهٔ بلوک‌ها، سندها را ادغام کنید.
 EpubNavigationErrors.TheDocumentsUseAPrefixDifferently	پیشوند {0} در {1} معنای دیگری دارد، بنابراین این محتوا نمی‌تواند به آنجا منتقل شود.
 EpubNavigationErrors.TheFileBelongsToTheContainer	{0} به ظرف EPUB تعلق دارد و نمی‌توان نام آن را تغییر داد یا آن را برداشت.
-EpubNavigationErrors.TheFileIsStillReferenced	هنوز {1} ارجاع به {0} وجود دارد، برای نمونه از {2}. نخست آن ارجاع‌ها را تغییر دهید یا بردارید.
+EpubNavigationErrors.TheFileIsStillReferenced	هنوز {1} ارجاع به {0} وجود دارد، برای نمونه از {2}. ابتدا آن ارجاع‌ها را تغییر دهید یا بردارید.
 EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied	فایل‌های کتاب پیش از اعمال عملیات تغییر کردند. دوباره تلاش کنید.
 EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved	{0} سند پیمایش است که کتاب EPUB 3 به آن نیاز دارد.
 EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents	سند پیمایش عنصر nav از نوع toc با فهرستی از مدخل‌ها ندارد.
@@ -1084,7 +1084,7 @@ EpubStructureText.RemoveTheSelectedFile	برداشتن فایل انتخاب‌�
 EpubStructureText.MoveTheSelectedDocumentEarlier	جلوتر بردن سند انتخاب‌شده
 EpubStructureText.MoveTheSelectedDocumentLater	عقب‌تر بردن سند انتخاب‌شده
 EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles	برای افزودن، تغییر نام، برداشتن یا تغییر ترتیب فایل‌ها، یک EPUB ویراسته باز کنید.
-EpubStructureText.SelectARevisionFileInBook	نخست فایلی از متن ویراسته را در «کتاب» انتخاب کنید.
+EpubStructureText.SelectARevisionFileInBook	ابتدا فایلی از متن ویراسته را در «کتاب» انتخاب کنید.
 EpubStructureText.RibbonSectionBreak	شکست بخش
 EpubStructureText.FindReferencesToTheSelectedFile	یافتن ارجاع‌ها به فایل انتخاب‌شده
 FindingsText.AccessibilityAuditLimits	یافته‌ها می‌گویند چه چیزی کم است و کجا؛ هیچ توضیحی ساخته نمی‌شود. کنتراست برای رنگ‌هایی بررسی می‌شود که کتاب مشخص کرده است؛ متن بدون رنگ سیاه و صفحه سفید به شمار می‌آید. متن روی تصویر و متن با رنگ‌های نیمه‌شفاف را با چشم بررسی کنید.
@@ -1179,7 +1179,7 @@ FindingsText.CouldNotOpenValidationProblemMessage	باز کردن مشکل اع�
 FindingsText.ThisIsABookWideFindingWithoutOneSource	این یافته مربوط به کل کتاب است و محل یگانه‌ای در کد منبع ندارد. قاعده و جزئیات آن را بازبینی کنید.
 FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	مشکل اعتبارسنجی قدیمی است؛ اعتبارسنجی را اجرا کنید و یافتهٔ فعلی را انتخاب کنید.
 FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	کد منبع اعتبارسنجی‌شده تغییر کرده است؛ پیش از رفتن به این یافته، اعتبارسنجی را اجرا کنید.
-FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	تصویر لحظه‌ای اعتبارسنجی در دسترس نیست. نخست اعتبارسنجی را اجرا کنید.
+FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	تصویر لحظه‌ای اعتبارسنجی در دسترس نیست. ابتدا اعتبارسنجی را اجرا کنید.
 FindingsText.ReportExcludedDraftsSuffix	 · بدون پیش‌نویس‌ها
 FindingsText.ReportStaleResultsSuffix	 · نتایج ثبت‌شدهٔ قدیمی مشخص شده‌اند
 FindingsText.ValidationHtmlReportExported	گزارش اعتبارسنجی به صورت HTML صادر شد
@@ -1224,7 +1224,7 @@ FormattingText.Bold	پررنگ
 FormattingText.BookThemes	پوسته‌های کتاب
 FormattingText.ClearInlineFormatting	پاک کردن قالب‌بندی درون‌خطی مستقیم
 FormattingText.CopyInlineFormatting	کپی قالب‌بندی درون‌خطی
-FormattingText.CopyInlineFormattingFirst	نخست قالب‌بندی درون‌خطی را از محل مکان‌نما یا متن انتخاب‌شده کپی کنید.
+FormattingText.CopyInlineFormattingFirst	ابتدا قالب‌بندی درون‌خطی را از محل مکان‌نما یا متن انتخاب‌شده کپی کنید.
 FormattingText.CreateNamedStyle	ایجاد سبک نام‌دار
 FormattingText.DeleteStyle	حذف سبک
 FormattingText.InsertNonbreakingSpace	درج فاصلهٔ نشکن
@@ -1243,8 +1243,8 @@ FormattingText.RibbonSpecialCharacter	نویسهٔ ویژه
 FormattingText.RibbonSubscript	زیرنویس
 FormattingText.RibbonSuperscript	بالانویس
 FormattingText.RibbonUppercase	حروف بزرگ
-FormattingText.SelectAWritableRevisionParagraphFirst	نخست یک پاراگراف قابل ویرایش از متن ویراسته انتخاب کنید.
-FormattingText.SelectTextForInlineFormatting	نخست متنی را برای قالب‌بندی انتخاب کنید.
+FormattingText.SelectAWritableRevisionParagraphFirst	ابتدا یک پاراگراف قابل ویرایش از متن ویراسته انتخاب کنید.
+FormattingText.SelectTextForInlineFormatting	ابتدا متنی را برای قالب‌بندی انتخاب کنید.
 FormattingText.SoftHyphenInserted	خط پیوند نرم اختیاری در پیش‌نویس درج شد.
 FormattingText.Strikethrough	خط‌خورده
 FormattingText.TypographyCorrections	تصحیح‌های حروف‌نگاری
@@ -1417,7 +1417,7 @@ FormattingText.SaveDesignAsTheme	ذخیرهٔ طرح فعلی به عنوان پ
 FormattingText.SaveStyle	ذخیرهٔ سبک
 FormattingText.SavedStyleReusableCSS	سبک ذخیره شد: {0} · {1} · CSS قابل استفادهٔ مجدد
 FormattingText.SelectAParagraphInDesignOrPlaceTheCode	پاراگرافی را در «طراحی» انتخاب کنید یا مکان‌نمای «کد» را درون آن بگذارید.
-FormattingText.SelectAParagraphInTheActiveSourceFirst	نخست پاراگرافی را در کد منبع فعال انتخاب کنید.
+FormattingText.SelectAParagraphInTheActiveSourceFirst	ابتدا پاراگرافی را در کد منبع فعال انتخاب کنید.
 FormattingText.SelectedParagraphSummary	{0} · پاراگراف {1}{2}{3}
 FormattingText.SelectedParagraphsSummary	{0} · پاراگراف‌های انتخاب‌شده: {1}
 FormattingText.SelectedText	متن انتخاب‌شده
@@ -1497,7 +1497,7 @@ FormattingText.StylesMerged	{0} سبک در {1} ادغام شد؛ {2} ارجاع
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	حکم ذوقی\nسبک نام‌دار کتاب را یکدست نگه می‌دارد.
 FormattingText.TypographyChangeRow	{0} ← {1} · {2}
 FormattingText.TypographyCorrectionsHelp	تغییرات فقط پس از «پیش‌نمایش» و «اعمال» انجام می‌شوند. زبانی برای علامت‌های نقل قول، چسباندن واژه‌ها و قاعده‌های OCR انتخاب کنید؛ متن‌هایی که زبان دیگری برایشان مشخص شده دست‌نخورده می‌مانند. متن بدون برچسب از زبان انتخابی پیروی می‌کند. انگلیسی، صربی، آلمانی و فرانسوی رسم نقل قول پیش‌فرض دارند. کد، ارجاع‌ها و نشانه‌گذاری محافظت می‌شوند.
-FormattingText.TypographyLanguage	برچسب زبان
+FormattingText.TypographyLanguage	تگ زبان
 FormattingText.TypographyPreview	پیش‌نمایش تصحیح
 FormattingText.TypographyPreviewCount	تصحیح‌های پیشنهادی: {0}
 FormattingText.TypographyPreviewDoesNotMatchDraft	پیش‌نمایش تصحیح با پیش‌نویس فعلی کد منبع مطابقت ندارد.
@@ -1606,7 +1606,7 @@ FormattingText.StyleReplacementBlockedByDrafts	پیش از جایگزینی سب
 FormattingText.TheStyleLibraryCannotBeRead	کتابخانهٔ سبک خوانده نمی‌شود: به تعریف‌هایی با شناسهٔ یکتا و CSS پشتیبانی‌شده نیاز دارد.
 FormattingText.TheStyleLibraryMustUseADifferentPath	کتابخانهٔ سبک باید مسیری متفاوت با متن اصلی، متن ویراسته، PDF یا ورودی پروژه داشته باشد.
 FormattingText.UnsupportedStyleLibraryVersion	این BookProof نسخهٔ 1 کتابخانهٔ سبک را می‌خواند، نه نسخهٔ {0} را.
-FormattingText.NoLocalStyleChangesToPromote	متن انتخاب‌شده تغییر سبک محلی تولیدشده‌ای برای انتقال به سبک ندارد. نخست قالب‌بندی محلی را اعمال کنید.
+FormattingText.NoLocalStyleChangesToPromote	متن انتخاب‌شده تغییر سبک محلی تولیدشده‌ای برای انتقال به سبک ندارد. ابتدا قالب‌بندی محلی را اعمال کنید.
 FormattingText.StyleUpdateCascadeConflict	سبک نام‌دار نمی‌تواند {0} را در {1} تعیین کند، زیرا قاعدهٔ قوی‌تری از نویسنده اعمال می‌شود. هیچ تغییری ثبت نشد.
 FormattingText.StyleUpdateChooseOfferedProperties	فقط ویژگی‌هایی را انتخاب کنید که پیش‌نمایش قالب‌بندی محلی ارائه می‌کند.
 FormattingText.StyleUpdateRequiresMatchingParagraphs	پیش از به‌روزرسانی سبک نام‌دار مقصد، پاراگراف‌هایی را انتخاب کنید که همگی از آن استفاده می‌کنند.
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	سفارشی کردن رنگ‌ها
 FormattingText.RibbonUseDesignColors	استفاده از رنگ‌های طرح
 FormattingText.RibbonConfusableCharacters	نویسه‌های مشابه
 FormattingText.RibbonCyrillicLatin	سیریلیک ← لاتین
-FormattingText.RibbonDehyphenate	حذف واژه‌شکنی
+FormattingText.RibbonDehyphenate	برداشتن خط پیوند
 FormattingText.RibbonLatinCyrillic	لاتین ← سیریلیک
 FormattingText.RibbonLigatures	لیگاتورها
 FormattingText.RibbonQuotes	علامت‌های نقل قول
@@ -1783,7 +1783,7 @@ NavigationText.SourceLine3	{0}\n{1} · سطر کد منبع {2}
 NavigationText.StyleResources	سبک‌ها
 NavigationText.TextResources	متن
 NavigationText.FindChangeExcerptRepresentation	گزیدهٔ تغییر ثبت‌شده
-NavigationText.FindChangesNeedComparison	تغییرات · نخست برای مقایسه یک متن اصلی و یک متن ویراسته باز کنید.
+NavigationText.FindChangesNeedComparison	تغییرات · ابتدا برای مقایسه یک متن اصلی و یک متن ویراسته باز کنید.
 NavigationText.FindChangesStatus	تغییرات · فیلتر {0} · نتایج: {1} · گزیده‌هایی از مقایسهٔ ثبت‌شده
 NavigationText.FindCurrentDocumentTarget	سند فعلی · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · متن را وارد کنید. جستجوی {1} · {2}
@@ -2159,7 +2159,7 @@ PrintModelText.PrintPdfMissingOutputIntent	مقصود خروجی (output intent)
 PrintModelText.PrintPdfMissingStructureTree	درخت ساختار ندارد.
 PrintModelText.PrintPdfMissingXmp	فرادادهٔ XMP ندارد.
 PrintModelText.PrintPdfNoBleedBox	در پروفایل {0} میلی‌متر اضافهٔ برش تعیین شده است، اما فایل کادر اضافهٔ برش ندارد: صفحه‌های آن در خط برش پایان می‌یابند.
-PrintModelText.PrintPdfNoBox	هیچ
+PrintModelText.PrintPdfNoBox	ندارد
 PrintModelText.PrintPdfNoClaim	بدون انطباق
 PrintModelText.PrintPdfNotTagged	پروفایل PDF تگ‌دار می‌خواهد، اما فایل درخت ساختار ندارد.
 PrintModelText.PrintPdfPageBoxes	صفحه‌های فایل: {0}؛ کادر رسانه {1}، کادر برش {2}، کادر اضافهٔ برش {3}.
@@ -2638,7 +2638,7 @@ PrintSetupText.PrintSettingFilterFloats	فیلتر عنصرهای شناور
 PrintSetupText.PrintSettingFilterFonts	فیلتر اعلان‌های قلم
 PrintSetupText.PrintSettingFilterMargins	فیلتر حاشیه‌ها
 PrintSetupText.PrintSettingFilterPadding	فیلتر فاصلهٔ درونی
-PrintSetupText.PrintSettingFont	قلم متن
+PrintSetupText.PrintSettingFont	قلم متن بدنه
 PrintSetupText.PrintSettingFontLigatures	حروف پیوستهٔ قلم
 PrintSetupText.PrintSettingFooter	پاصفحهٔ آماده
 PrintSetupText.PrintSettingFooterOffset	فاصلهٔ پاصفحه
@@ -3818,8 +3818,8 @@ ReviewText.PreviewPunctuation	نشانه‌گذاری
 ReviewText.PreviousChange	تغییر قبلی
 ReviewText.PreviousFile	فایل قبلی
 ReviewText.RemovedLineMarker	− 
-ReviewText.RestoredChangesCount	{0} تغییر به متن اصلی بازگردانده شد؛ دیگر تفاوتی ندارند
-ReviewText.RestoredChangesFilter	بازگردانده‌شده
+ReviewText.RestoredChangesCount	متن اصلی برای {0} تغییر بازیابی شد؛ دیگر تفاوتی ندارند
+ReviewText.RestoredChangesFilter	بازیابی‌شده
 ReviewText.ReviewBatchCounts	تکه‌های نمایان: {0}؛ تصمیم‌های جدید: {1}؛ از پیش بازبینی‌شده: {2}؛ فایل‌ها: {3}؛ تکه‌های کنارگذاشته: {4}.
 ReviewText.ReviewBatchDrafts	پیش‌نویس‌های در انتظارِ کنارگذاشته: {0}. «واگرد» از قاعدهٔ تاریخچهٔ مشترک پیش‌نویس و متن ویراسته پیروی می‌کند.
 ReviewText.ReviewBatchFile	{0} · تکه‌های نمایان: {1} · تصمیم‌های جدید: {2}
@@ -3844,7 +3844,7 @@ ReviewText.SourceComparisonFileLabel	فایل تغییریافته
 ReviewText.SourceComparisonNoChanges	این فایل سطر تغییریافته‌ای ندارد.
 ReviewText.SourceComparisonTitle	مقایسهٔ کد منبع
 ReviewText.SourceFileAdded	{0} (فقط در متن ویراسته)
-ReviewText.SourceFilePaired	{0} → {1}
+ReviewText.SourceFilePaired	{0} ← {1}
 ReviewText.SourceFileRemoved	{0} (فقط در متن اصلی)
 ReviewText.VisibleChangeCount	{0} از {1} تغییر{2}
 ReviewText.FindChangeLocation	تغییر {0} · {1} · {2}
@@ -3877,7 +3877,7 @@ ReviewText.TextContent	محتوای متن
 ReviewText.ChangeTypesUnavailable	برای بررسی انواع تغییر، متن اصلی و متن ویراسته را باز کنید.
 ReviewText.CorrectionApplied	تصحیح در متن ویراسته اعمال شد.
 ReviewText.CorrectionUnchanged	تصحیح با متن ویراسته یکسان است؛ کتاب تغییری نکرد.
-ReviewText.OriginalTextRestored	متن این تکه از متن اصلی به متن ویراسته بازگردانده شد.
+ReviewText.OriginalTextRestored	متن اصلی این تکه در متن ویراسته بازیابی شد.
 ReviewText.ProcessingReviewAction	در حال انجام عمل انتخاب‌شدهٔ بازبینی…
 ReviewText.ReviewBatchAccepted	تصمیم‌های ثبت‌شده برای متن ویراسته: {0}؛ از پیش بازبینی‌شده: {1}. یک «واگرد» همهٔ تصمیم‌های دسته را برمی‌گرداند.
 ReviewText.ReviewBatchAlreadyReviewed	تکه‌های پیش‌نمایش‌شده از پیش بازبینی شده‌اند. گام واگرد جدیدی اضافه نشد.
@@ -3893,7 +3893,7 @@ ReviewText.CommittedChangeDraftsExcluded	مقایسهٔ ثبت‌شده · مح�
 ReviewText.CommittedChangeHeader	تغییر {0} · {1} · ثبت‌شده
 ReviewText.AcceptKeepsTheRevision	متن ویراسته را نگه می‌دارد و تغییر را بازبینی‌شده علامت می‌زند؛ در هیچ جهتی چیزی کپی نمی‌شود.
 ReviewText.ApplyNext	اعمال و بعدی
-ReviewText.ApplyWritesTheCorrectionIntoTheRevision	متن تصحیح‌شده را در متن ویراسته می‌نویسد و تغییر بعدی را انتخاب می‌کند (تصحیح → متن ویراسته)؛ متن اصلی هرگز تغییر نمی‌کند.
+ReviewText.ApplyWritesTheCorrectionIntoTheRevision	متن تصحیح‌شده را در متن ویراسته می‌نویسد و تغییر بعدی را انتخاب می‌کند (تصحیح ← متن ویراسته)؛ متن اصلی هرگز تغییر نمی‌کند.
 ReviewText.ChangeIndexTotal	{0} از {1}
 ReviewText.ChangeOf	تغییر {0} از {1} · {2} · {3} · {4}
 ReviewText.MarkPending	علامت در انتظار
@@ -3903,8 +3903,8 @@ ReviewText.NextVisibleChange	تغییر نمایان بعدی ({0})
 ReviewText.NoSelectedChange2	تغییری انتخاب نشده
 ReviewText.Pending	در انتظار
 ReviewText.PreviousVisibleChange	تغییر نمایان قبلی ({0})
-ReviewText.RestoreCopiesTheOriginalIntoTheRevision	متن اصلی را در متن ویراسته کپی می‌کند (متن اصلی → متن ویراسته)؛ متن اصلی هرگز تغییر نمی‌کند.
-ReviewText.RestoreOriginal	بازگرداندن متن اصلی
+ReviewText.RestoreCopiesTheOriginalIntoTheRevision	متن اصلی را در متن ویراسته کپی می‌کند (متن اصلی ← متن ویراسته)؛ متن اصلی هرگز تغییر نمی‌کند.
+ReviewText.RestoreOriginal	بازیابی متن اصلی
 ReviewText.Reviewed	بازبینی‌شده
 ReviewText.LinkCodeAndDesignScrolling	پیوند دادن پیمایش کد و طراحی
 ReviewText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains	نماهای درون این متن را به هم پیوند می‌دهد. تغییر این ترجیح هر دو موقعیت را حفظ می‌کند.
@@ -3929,7 +3929,7 @@ ReviewText.StatusReviewedOfTotal	{0} / {1} بازبینی‌شده
 ReviewText.ChooseComparisonReviewReportDestination	یک مقصد .json برای گزارش بازبینی مقایسه انتخاب کنید.
 ReviewText.TheComparisonReviewReportMustUseADifferentPath	مسیر گزارش بازبینی مقایسه باید با مسیر متن اصلی، متن ویراسته، PDF و پروژهٔ ورودی متفاوت باشد.
 ReviewText.ReviewReportComparisonChanged	هنگام انتخاب مقصد، مقایسه تغییر کرد؛ گزارش بازبینی را دوباره صادر کنید.
-ReviewText.ReviewReportExported	گزارش بازبینی صادر شد: {0} تفاوت (حل‌نشده: {1}، بازبینی‌شده: {2}، صرف‌نظرشده: {3}، بازگردانده‌شده: {4}).
+ReviewText.ReviewReportExported	گزارش بازبینی صادر شد: {0} تفاوت (حل‌نشده: {1}، بازبینی‌شده: {2}، صرف‌نظرشده: {3}، بازیابی‌شده: {4}).
 ReviewText.SourceFilesDiffer	{0} فایل کد منبع متفاوت است.
 ReviewText.TheSourcesAreIdentical	کدهای منبع XHTML و CSS یکسان‌اند.
 ReviewText.Change1Of24OCRCorrection	تغییر 1 از 24 · تصحیح OCR
@@ -3942,7 +3942,7 @@ ReviewText.FirstVisibleChange	اولین تغییر نمایان
 ReviewText.LastVisibleChange	آخرین تغییر نمایان
 ReviewText.NoChangesMatchTheCurrentFilters	تغییری با فیلترهای فعلی مطابقت ندارد.
 ReviewText.OpenAnOriginalAndRevisionToCompareContent	برای مقایسهٔ محتوا، متن اصلی و متن ویراسته را باز کنید.
-ReviewText.RestoreOriginalTextForSelectedChange	بازگرداندن متن اصلی برای تغییر انتخاب‌شده
+ReviewText.RestoreOriginalTextForSelectedChange	بازیابی متن اصلی برای تغییر انتخاب‌شده
 ReviewText.SelectAVisibleChangeFirst	ابتدا یک تغییر نمایان را انتخاب کنید.
 ReviewText.ToggleChangesGroupingByFile	روشن/خاموش کردن گروه‌بندی تغییرات بر پایهٔ فایل
 ReviewText.ToggleIgnoringSoftHyphensInComparison	روشن/خاموش کردن نادیده گرفتن خط پیوند نرم در مقایسه
@@ -3955,7 +3955,7 @@ ReviewText.AcceptSelectedRevision	پذیرش متن ویراسته برای تغ
 ReviewText.AcceptVisibleInFile	پذیرش تکه‌های نمایان در فایل انتخاب‌شده…
 ReviewText.AcceptVisibleQueue	پذیرش صف نمایان تغییرات…
 ReviewText.ReviewBatchSelectFile	پیش از پیش‌نمایش این دامنه، تغییری نمایان با فایل کد منبع انتخاب کنید.
-ReviewText.ReviewBatchPendingCorrection	پیش از پذیرش دسته، تصحیح در انتظار را اعمال کنید یا متن ویراستهٔ آن را بازگردانید.
+ReviewText.ReviewBatchPendingCorrection	پیش از پذیرش دسته، تصحیح در انتظار را اعمال کنید یا متن ویراستهٔ آن را بازیابی کنید.
 ReviewText.ReviewBatchChanged	مقایسه یا دامنهٔ دسته تغییر کرده است. پیش‌نمایش دسته را دوباره باز کنید.
 ReviewText.RibbonTextGranularity	ریزدانگی متن
 ReviewText.RibbonConfirmChange	تأیید تغییر
@@ -4124,7 +4124,7 @@ RichContentText.FootnoteBacklinkLabel	برچسب پیوند بازگشت
 RichContentText.FootnoteBodyText	متن پانویس
 RichContentText.FootnoteEditingHelp	ارجاع یادداشت، متن و پیوندهای بازگشت متقابل را با هم ایجاد یا ویرایش کنید. ابتدا پیش‌نویس‌های معتبرِ در انتظار در یک گام جداگانهٔ واگرد اعمال می‌شوند. قالب‌بندی درون‌خطی و شناسه‌های موجود حفظ می‌شوند.
 RichContentText.FootnoteNumberingHelp	شماره‌ها از ترتیب خواندن (spine) پیروی می‌کنند؛ یادداشتی که چند بار به آن ارجاع شده یک شماره دارد و پیوندهای بازگشت آن همان را نشان می‌دهند. برای حفظ برچسب یک ردیف، علامت آن را بردارید. نمادهای بدون رقم هرگز تغییر نمی‌کنند.
-RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (پیوندهای بازگشت: {3})
+RichContentText.FootnoteNumberingRow	{0}: {1} ← {2} (پیوندهای بازگشت: {3})
 RichContentText.FootnoteNumberingSummary	ارجاع‌های شماره‌دار به ترتیب خواندن: {0}؛ برچسب‌هایی که تغییر می‌کنند: {1}.
 RichContentText.FootnoteReferenceLabel	برچسب ارجاع
 RichContentText.FootnoteTargetContext	ارجاع: {0} · یادداشت: {1} · ارجاع‌های ورودی: {2}
@@ -4784,7 +4784,7 @@ SourceEditingText.After	بعد
 SourceEditingText.After2	بعد · {0}
 SourceEditingText.Before	قبل
 SourceEditingText.Before2	قبل · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} مورد یافت‌شده · {1} فایل · قبل / بعد · متن جایگزین عینی (بدون جایگزینی regex)\nتغییرات پیش‌نویس کد منبع می‌مانند. «واگرد جایگزینی» کل این دسته را برمی‌گرداند؛ «اعمال پیش‌نویس‌ها» آن را ثبت می‌کند.
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} مورد یافت‌شده · {1} فایل · قبل / بعد · متن جایگزین عین‌به‌عین (بدون جایگزینی regex)\nتغییرات پیش‌نویس کد منبع می‌مانند. «واگرد جایگزینی» کل این دسته را برمی‌گرداند؛ «اعمال پیش‌نویس‌ها» آن را ثبت می‌کند.
 SourceEditingText.PreviewReplacement	پیش‌نمایش جایگزینی
 SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	«جایگزینی همه» به نتیجه‌های کامل نیاز دارد، بدون کوتاه‌شدن، منابع کنارگذاشته یا موردهای میان‌فایلی یا بدون محل. جستجو را محدودتر کنید و دوباره تلاش کنید.
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	{0} مورد در {1} فایل پیش‌نویس ویراسته جایگزین شد · «واگرد جایگزینی» دسته را برمی‌گرداند
@@ -5000,8 +5000,8 @@ TypographyErrors.ConfusableScriptChange	{0} · {1} به {2}
 TypographyErrors.ExpandPresentationLigature	باز کردن لیگاتور نمایشی
 TypographyErrors.JoinOcrLineWrap	پیوستن شکست سطر احتمالی OCR
 TypographyErrors.PlaceCaretForAuthorCharacter	برای درج این نویسه، یک مکان‌نمای تکی در متن بدنهٔ XHTML قرار دهید.
-TypographyErrors.PlainPunctuationChange	نشانه‌گذاری ساده
-TypographyErrors.PunctuationUnknownQuoteConvention	بدون تغییر ماند: علامت نقل قول زبان این متن شناخته نیست. زبان را اعلان کنید یا نشانه‌گذاری ساده را انتخاب کنید.
+TypographyErrors.PlainPunctuationChange	نشانه‌های سجاوندی ساده
+TypographyErrors.PunctuationUnknownQuoteConvention	بدون تغییر ماند: علامت نقل قول زبان این متن شناخته نیست. زبان را اعلان کنید یا نشانه‌های سجاوندی ساده را انتخاب کنید.
 TypographyErrors.PunctuationUnpairedQuote	بدون تغییر ماند: این علامت نقل قول جفتی ندارد یا می‌تواند هم آغازگر و هم پایان‌دهندهٔ نقل قول باشد.
 TypographyErrors.RemoveDiscretionaryHyphen	برداشتن خط پیوند اختیاری
 TypographyErrors.SelectQuoteConvention	برای این زبان یک شیوهٔ صریح نقل قول انتخاب کنید.
@@ -5145,7 +5145,7 @@ UiText.ListOnlyValidationCategory	فهرست مشکلات اعتبارسنجی �
 UiText.ValidationCanceled	اعتبارسنجی لغو شد · آخرین نتیجهٔ کامل حفظ شد
 UiText.RibbonDraftCount	پیش‌نویس‌ها ({0})
 UiText.WindowMinimize	کوچک کردن پنجره
-UiText.WindowMaximizeRestore	بزرگ کردن یا بازگرداندن پنجره
+UiText.WindowMaximizeRestore	بزرگ کردن یا بازیابی پنجره
 UiText.WindowClose	بستن پنجره
 UiText.StatusProofLanguage	زبان {0}
 UiText.Ribbon	نوار ابزار اصلی
@@ -5299,7 +5299,7 @@ WorkspaceModelErrors.InvalidAutocorrectRule	زبانی معتبر، یک واژ�
 WorkspaceModelErrors.InvalidNonbreakingWord	واژه‌های چسبان باید غیرخالی و بدون فاصله باشند.
 WorkspaceModelErrors.InvalidProofingTerm	اصطلاحی غیرخالی و دارای حرف وارد کنید.
 WorkspaceModelErrors.InvalidTypographyOptions	تنظیمات تصحیح حروف‌نگاری نامعتبر است.
-WorkspaceModelErrors.InvalidTypographySubstitution	الگوی عینی غیرخالی و جایگزینی معتبر به شکل old => new وارد کنید.
+WorkspaceModelErrors.InvalidTypographySubstitution	الگوی عین‌به‌عین غیرخالی و جایگزینی معتبر به شکل old => new وارد کنید.
 WorkspaceModelErrors.ProofingReplacementNotOffered	این یافته چنین جایگزینی را پیشنهاد نمی‌کند.
 WorkspaceModelErrors.SelectTextToAnnotate	ابتدا متنی را برای حاشیه‌نویسی انتخاب کنید.
 WorkspaceModelErrors.SelectTypographyCorrections	پیش از پیش‌نمایش، دست‌کم یک تصحیح مشخص انتخاب کنید.
