@@ -12,7 +12,7 @@ public sealed partial class StudioWindow : IAnchoredContentCommandHost
 
     Task<T> IContentCommandHost.ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( this, view );
 
-    Task<string?> IContentCommandHost.PickAsync( string title, string[] patterns ) => _runtime.Storage.PickAsync( StorageProvider, title, patterns );
+    Task<string?> IContentCommandHost.PickAsync( string title, string[] patterns ) => PickLiveAsync( title, patterns );
 
     Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
 

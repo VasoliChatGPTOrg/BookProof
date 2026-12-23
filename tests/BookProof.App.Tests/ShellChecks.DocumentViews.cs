@@ -284,12 +284,9 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "In the window of a floating document Undo steps its own draft beside another chapter, and text that is found is shown and formatted there" ) ]
     public void FloatingDocumentKeepsItsKeys()
     {
-        var studio = OpenLongDocument();
+        var studio = OpenLongDocumentBesideSecond();
         var draft = studio.Session.Open( BookSide.Revision, LongDocument );
         var original = draft.Draft;
-        Execute( studio, "view-code", "float-document" );
-        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-        Pump( studio.RefreshLiveAsync() );
         Execute( studio, "view-code" );
         Settle( studio );
         var window = studio.FloatingDocumentWindow!;
@@ -312,6 +309,119 @@ public sealed partial class ShellChecks
         Settle( studio );
         Assert.True( draft.Draft == original.Replace( "Paragraph 70.", "<b>Paragraph 70.</b>", StringComparison.Ordinal ), "Bold did not act on the text that is selected in the window" );
         studio.CloseTestSession();
+    }
+
+    // #63 ("Exercise core workflows with keyboard", "floating-window behavior on Windows, Linux, and macOS"): in a real window system Ctrl+S did nothing in the window of a document (#579),
+    // which had no key of the main window but Undo and paste. A key that belongs to no document leaves the pane at its chapter. One for a document acts on the document in the window.
+    [ AvaloniaFact( DisplayName = "The window of a floating document takes the shortcuts of the workspace, and those for a document act on the one in the window" ) ]
+    public void FloatingDocumentTakesShortcuts()
+    {
+        var studio = OpenLongDocument();
+        var draft = studio.Session.Open( BookSide.Revision, LongDocument );
+        var original = draft.Draft;
+        Execute( studio, "float-document" );
+        var window = studio.FloatingDocumentWindow!;
+        var view = studio.FloatingDocumentView!;
+        ShowOtherChapter();
+
+        var file = Path.Combine( TempDirectory, "from-the-window.bookproof" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( file );
+        Press( Key.S, PhysicalKey.S, "s" );
+        Assert.True( File.Exists( file ) && studio.State.ActivePath == "second.xhtml", "Save did not write the project from the window: " + studio.GlobalStatus.Text );
+        File.Delete( file );
+        KeyStroke( window, Key.K, CommandKey, PhysicalKey.K, "k" );
+        var palette = studio.ActiveCommandPalette;
+        Assert.NotNull( palette );
+
+        // The window waits for a dialog as the main window does, also when the reader clicks on it. The answer gives it the keyboard back.
+        window.Activate();
+        Dispatcher.UIThread.RunJobs();
+        view.TextArea.Focus();
+        window.KeyTextInput( "x" );
+        KeyStroke( window, Key.S, CommandKey, PhysicalKey.S, "s" );
+        KeyStroke( window, Key.K, CommandKey, PhysicalKey.K, "k" );
+        Assert.True( draft.Draft == original && !File.Exists( file ) && ReferenceEquals( palette, studio.ActiveCommandPalette ), "The window took a key while a dialog was open" );
+        SendKey( palette, Key.Escape );
+        Pump( studio.WhenIdleAsync() );
+        Settle( studio );
+        Assert.True( studio.ActiveCommandPalette is null && view.TextArea.IsKeyboardFocusWithin, "The closed dialog did not give the keyboard back to the window" );
+
+        // Paragraph 70 is the 71st line.
+        studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 71, 1 ) );
+        Press( Key.G, PhysicalKey.G, "g" );
+        Assert.Equal( ( 70, LongDocument ), ( CaretParagraph( view ), studio.State.ActivePath ) );
+
+        ShowOtherChapter();
+        PlaceCaret( view, 12 );
+        view.SelectionLength = "Paragraph".Length;
+        Press( Key.B, PhysicalKey.B, "b" );
+        Assert.Equal( original.Replace( "Paragraph 12.", "<b>Paragraph</b> 12.", StringComparison.Ordinal ), draft.Draft );
+        Assert.True( studio.Session.FindBuffer( BookSide.Revision, "second.xhtml" ) is not { Modified: true } && ReferenceEquals( view, studio.FloatingDocumentView ), "Bold reached the chapter of the pane" );
+
+        ShowOtherChapter();
+        List<string> asked = [];
+        studio.Answers.CloseDocument = document =>
+        {
+            asked.Add( document.Path );
+            return Task.FromResult( ConfirmationChoice.Discard );
+        };
+        // The window goes with this key, so nothing is left to release it in.
+        window.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
+        Pump( studio.WhenIdleAsync() );
+        Settle( studio );
+        Assert.Equal( [ LongDocument ], asked );
+        Assert.True( studio.FloatingDocumentWindow is null && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( [ "second.xhtml" ] ),
+            "Close did not close the document of the window: " + string.Join( ", ", studio.State.OpenDocuments[ BookSide.Revision ] ) );
+        studio.CloseTestSession();
+        return;
+
+        void ShowOtherChapter()
+        {
+            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+            Pump( studio.RefreshLiveAsync() );
+            Settle( studio );
+            view.TextArea.Focus();
+        }
+
+        void Press( Key key, PhysicalKey physical, string text )
+        {
+            KeyStroke( window, key, CommandKey, physical, text );
+            Pump( studio.WhenIdleAsync() );
+            Settle( studio );
+            Assert.True( studio.FloatingDocumentWindow is null || view.TextArea.IsKeyboardFocusWithin, $"The window lost the keyboard after {key}: " + studio.GlobalStatus.Text );
+        }
+    }
+
+    // #63 ("Exercise core workflows with keyboard", "floating-window behavior on Windows, Linux, and macOS"): only the panels in their own windows waited for a running save, see
+    // FloatingToolFileWriteLocksBlockLayoutMutations. Text typed meanwhile in the window of a document was in no file, although Ctrl+S followed it, because that save joins the running one.
+    // A window that waits loses the keyboard, and the pane took it, so the next letters would have gone into the book.
+    [ AvaloniaTheory( DisplayName = "A floating window waits for a running save as the pane does, and what is typed afterwards goes on in it" ) ]
+    [ InlineData( false ) ]
+    [ InlineData( true ) ]
+    public void FloatingWindowWaitsForSave( bool panel )
+    {
+        var studio = OpenLongDocumentBesideSecond();
+        var draft = studio.Session.Open( BookSide.Revision, LongDocument );
+        var original = draft.Draft;
+        Pump( studio.ChangeToolDockAsync( "float", "find" ) );
+        var find = Find<TextBox>( studio, "StudioFind" );
+        Control field = panel ? find : studio.FloatingDocumentView!.TextArea;
+        var window = panel ? studio.ToolDock!.FloatingWindow( "find" )! : studio.FloatingDocumentWindow!;
+        Settle( studio );
+        field.Focus();
+
+        var gate = studio.Files.HoldSaves();
+        var saving = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "typing-waits.bookproof" ) );
+        window.KeyTextInput( "x" );
+        Assert.True( !window.IsEnabled && draft.Draft == original && find.Text is null or "", "The window took text while the project was being saved" );
+        gate.SetResult();
+        Pump( saving );
+        Settle( studio );
+        Assert.True( window.IsEnabled && field.IsKeyboardFocusWithin, "The save did not give the keyboard back to the window" );
+        window.KeyTextInput( "x" );
+        Settle( studio );
+        Assert.Equal( panel ? ( "x", original ) : ( "", "x" + original ), ( find.Text ?? "", draft.Draft ) );
+        Assert.True( studio.Session.FindBuffer( BookSide.Revision, "second.xhtml" ) is not { Modified: true }, "The text went into the pane" );
     }
 
     // #623 ("Verify … compare/read-only boundaries"), as #583 drew them: a comparison shows the two books in its panes and nothing beside them. The original is read only and takes neither a second view
@@ -349,6 +459,14 @@ public sealed partial class ShellChecks
                 "The document stands in the pane beside its window: " + ShowsPane( BookSide.Revision ) );
         }
 
+        // #63: the commands act in the two panes of a comparison, so a key in the window formats nothing there.
+        Execute( studio, "mode-compare" );
+        Settle( studio );
+        studio.FloatingDocumentView!.TextArea.Focus();
+        KeyStroke( window!, Key.B, CommandKey, PhysicalKey.B, "b" );
+        Pump( studio.WhenIdleAsync() );
+        Assert.False( studio.Session.Open( BookSide.Revision, LongDocument ).Modified );
+
         studio.CloseTestSession();
         return;
 
@@ -364,6 +482,16 @@ public sealed partial class ShellChecks
 
         static string Document( int paragraphs ) => "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Long</title></head><body>\n" +
             string.Concat( Enumerable.Range( 1, paragraphs ).Select( number => string.Create( CultureInfo.InvariantCulture, $"<p>Paragraph {number}. The reader follows this sentence.</p>\n" ) ) ) + "</body></html>";
+    }
+
+    /// <summary>The long document in a window of its own, beside the second chapter in the pane.</summary>
+    private StudioWindow OpenLongDocumentBesideSecond()
+    {
+        var studio = OpenLongDocument();
+        Execute( studio, "view-code", "float-document" );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Pump( studio.RefreshLiveAsync() );
+        return studio;
     }
 
     private static NativeCodeEditor FirstCode( StudioWindow studio ) => studio.Views[ BookSide.Revision ].Editors[ LongDocument ];

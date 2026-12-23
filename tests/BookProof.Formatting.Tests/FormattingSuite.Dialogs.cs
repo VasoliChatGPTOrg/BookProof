@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.UI.Controls;
@@ -190,6 +191,27 @@ public sealed partial class FormattingSuite
         Named<CheckBox>( uncertain, "UnusedStyle-" + spare.Id ).IsChecked = true;
         Click( remove );
         Assert.True( accepted is [ UnusedStyleRemoval { AcceptUncertain: true, Ids.Length: 1 } ], "An explicit choice did not record the accepted uncertainty" );
+    }
+
+    // Issue #249 (88eed3be3, "Merge look-alike styles into a surviving style") and #63: the command ended with an error report in a
+    // book whose styles all differ. The dialog lets the user check any other style, so it opens without a proposal.
+    [ AvaloniaFact( DisplayName = "The merge dialog of a book without look-alike styles proposes none and merges what the user checks" ) ]
+    public async Task MergeWithoutProposal()
+    {
+        Application.Current!.Styles.Add( new FormattingModule().CreateStyles() );
+        var library = await LibraryAsync();
+        StyleMergeDialog view = new( new( library.Catalog, library.Lead.Id ), [], library.Session.PreviewStyleMerge );
+        var closed = Results( view );
+        var merge = Named<Button>( view, "StyleMergeMerge" );
+        var others = view.GetLogicalDescendants().OfType<CheckBox>().ToArray();
+        Assert.True( others.Length == library.Catalog.Count - 1
+            && others.All( other => other.IsChecked == false )
+            && !merge.IsEnabled, "A style that looks like no other was proposed for the merge" );
+        others.Single( other => Equals( other.Tag, library.Lead.Id ) ).IsChecked = true;
+        Click( merge );
+        Assert.True( closed is [ StyleMergeChoice choice ]
+            && choice.SurvivorId == library.Catalog[ 0 ].Id
+            && choice.MergedIds.SequenceEqual( [ library.Lead.Id ] ), "The dialog did not close with the checked style" );
     }
 
     // Issues #252 (c7d01f66, "Count and locate every use of each style") and #248 (c3c748a3, "Find and open the

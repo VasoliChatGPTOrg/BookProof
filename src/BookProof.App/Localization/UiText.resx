@@ -201,6 +201,9 @@
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
   </data>
+  <data name="SaveFileTitle" xml:space="preserve">
+    <value>Save as</value>
+  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Save project, then close</value>
   </data>

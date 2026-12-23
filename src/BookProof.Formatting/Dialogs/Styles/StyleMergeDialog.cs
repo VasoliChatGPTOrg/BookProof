@@ -16,7 +16,7 @@ public sealed class StyleMergeDialog : StyleCatalogDialog
         Classes.Add( StudioClasses.StyleMergeDialog );
         var options = StyleOptions( catalog );
         var initial = styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId && candidates.Any( group => group.Any( member => member.Id == style.Id ) ) )
-            ?? candidates.FirstOrDefault().FirstOrDefault() ?? styles[ 0 ];
+            ?? candidates.SelectMany( group => group ).FirstOrDefault() ?? styles[ 0 ];
         var survivor = Forms.ChoiceField( "StyleMergeSurvivor", options, initial, FormattingText.StyleMergeSurvivor );
         var merged = new StackPanel
         {
