@@ -1,0 +1,300 @@
+2701	Vakua heredas la metadonaji dil libro.
+2702	Dominacanta evaluo
+2703	Vakua heredas la Calibre-evaluo dil libro. Steli de 0 til 5, exemple 4.5.
+2704	Dominacanta serio
+2705	Vakua heredas la metadonaji dil libro.
+2706	Dominacanta numero en serio
+2707	Vakua heredas la metadonaji dil libro.
+2708	Dominacanta klefovorti
+2709	Vakua heredas la metadonaji dil libro.
+2710	Dominacanta titolo
+2711	Vakua heredas la metadonaji dil libro.
+2712	Dominacanta titolo por ordinado
+2713	Vakua heredas la metadonaji dil libro.
+2714	Minima lineo-alteso
+2715	Egallarja familio
+2716	Egallarja grandeso
+2717	Forigar paragrafo-interspaco
+2718	Unesma imprimita numero
+2719	Deplaso nepara / para
+2720	Pozitiva valori movas nepara pagini adextre e para pagini adsinistre.
+2721	neaktiva
+2722	aktiva
+2723	Orientizo
+2724	Minimo di orfana linei
+2725	Altra CSS-propraji forigenda
+2726	Profilo dil skopo-aparato
+2727	Detaloza mapo di pagino-numeri
+2728	Un indiko en singla lineo od inter punto-komi; # komencas komento. Numerizo segun fizikala pagino: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varianti: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Spegulizo: align = outside, inside o center. Modeli povas anke nomar {{physical}} e {{historical}}. Nulo en la mapo exekutesas.
+2729	Trancho-formato
+2730	Kompresar produkturo
+2731	Konformeso dil produkturo
+2732	Skopo-DPI di imaji (0 = originala)
+2733	JPEG-qualeso di rispecimenigita imaji
+2734	Retenar ligili
+2735	PDF-skemo / libromarki
+2736	Lektebla mezala markizuro
+2737	Balizizita PDF
+2738	Preferar kovrilo-imajo dil fonto
+2739	Se aktiva, la remplasanta imajo imprimesas nur por libro sen propra kovrilo-pagino; se neaktiva, ol okupas la plaso dil kovrilo-pagino dil libro.
+2740	Retenar tipo-grandesi dil fonto
+2741	Genitar imprimita indexo
+2742	Uzar dimensioni dil skopo-aparato
+2743	Por PDF destinita ad aparato, ne a fizikala imprimo.
+2744	Puntizado
+2745	Pagino-intervalo
+2746	Personala pagino-intervalo
+2747	La pagini di selekto quale la prevido kontas oli, de 1. 5-9, 12 skribas la pagini de 5 til 9 e la pagino 12, 20- skribas la pagino 20 ed omno pos ol, e -4 skribas la unesma quar pagini.
+2748	Quon Exportacar PDF skribas: omna pagini, la pagino quan la prevido montras, o la pagini nomizita en la personala pagino-intervalo. La aranjo e la pagino-numeri restas ti dil tota imprimuro. Sur folii la produkturo esas singla folio qua portas un ek la pagini, kun amba sua lateri.
+2749	Forigar unesma imajo
+2750	Reparar sucedanta rubriko-niveli
+2751	Senserifa familio
+2752	Normaligar ceno-rupti
+2753	Remplaso di ceno-rupto
+2754	Serifa familio
+2755	Orientizo dil folio
+2756	Fizikala folio
+2757	Pagino-grandeso sur la folio
+2758	Adaptar al folio skalas la pagini egale, adsupre od adinfre, por plenigar la areo quan la imprimilo povas imprimar. La folio-vidajo e la antekontrolo indikas la skalo. Ye reala grandeso nulo skalesas.
+2759	Pagini po kayero
+2760	Uzata da la personala kayero: multoplo di quar, pro ke singla faldita folio portas quar pagini.
+2761	Baza grandeso
+2762	Skalo di tipo-grandesi
+2763	Grandesi ad qui la logikala tiparo-gradi korespondas.
+2764	Nenumerizita komenco-pagini
+2765	Retenar interna stili dil fonto
+2766	@page-regulo
+2767	regulo por p
+2768	regulo por html o body
+2769	Paragrafo pose
+2770	Paragrafo avane
+2771	Komencala lekto-loko (XPath)
+2772	Chanjita de {0}
+2773	Exkluzas {0}, qua anke esas aktiva: la imprimuro aplikas nek l’una nek l’altra
+2774	Explicite vakua o zero en la profilo; remplasas {0}
+2775	De la CSS dil libro ({1}): {0}
+2776	De la skopo-aparato: {0}
+2777	De la pagino-direciono dil libro: {0}
+2778	Heredita (normala {0})
+2779	Chanjas nur quale la interfacio montras valori; la imprimuro ne uzas ol
+2780	Fixigita en la profilo; remplasas {0} de la CSS dil libro
+2781	Fixigita en la profilo; remplasas {0} de la pagino-direciono dil libro
+2782	La valoro {0} dil profilo ne esas aceptita e havas nula efekto. {1}
+2783	Fixigita en la profilo
+2784	Efikas nur dum ke {0} esas aktiva
+2785	Efikas nur dum ke {0} esas “{1}”
+2786	De la CSS dil libro: {0}, pro ke “{1}” esas aktiva. {2} dil profilo ne aplikesas.
+2787	De la skopo-aparato: {0}, pro ke “{1}” esas aktiva. {2} dil profilo ne aplikesas.
+2788	{0}: {1}. Konservita en la imprimo-profilo; la imprimuro dil revizuro uzas ol.
+2789	Inkluzar nur uzita signi di tipari
+2790	Inkluzar detektita chapitri
+2791	Permisar sama etiketi kun diferanta skopi
+2792	Exkluzar titoli (regex)
+2793	XPath di nivelo 1
+2794	XPath di nivelo 2
+2795	XPath di nivelo 3
+2796	Maximo di rezerva kontenajo-ligili
+2797	Fonto dil kontenajo
+2798	Imprimebla kontenajo
+2799	Solio di rezerva ligili
+2800	Rubriko dil kontenajo
+2801	Translitero
+2802	Montrata unaji
+2803	Juntar ruptita linei
+2804	Faktoro di lineo-juntado
+2805	Nivelo di protokolo
+2806	Minimo di vidva linei
+2807	La CSS dil libro indikas nula ek ca imprimo-ajusti.
+2808	La CSS dil libro indikas {0}. Ajusto quan la profilo ne fixigas heredas ol.
+2809	Stilfolii plu longa kam {1} signi ne partoprenas: {0}.
+2810	Kontenajo ed indexo
+2811	Kovrilo e metadonaji
+2812	CSS e stili
+2813	Diagnozo
+2814	Tipari
+2815	Heuristiki
+2816	Kategorio di imprimo-ajusti
+2817	Pagino-aranjo
+2818	Paragrafi
+2819	PDF-ajusti
+2820	Kuranta elementi
+2821	Folio e bindo
+2822	Strukturo-detekto
+2823	Texto-normaligo
+2824	Transformo-reguli
+2825	Chanjar {0}
+2826	{0} ({1}): la valoro {2} ne esas aceptita, do la feldo heredas
+2827	{0}: ajusto ne suportata, retenata sen chanjo
+2828	Ca feldi havas nula efekto hike e riskribesas sen chanjo dum exportaco. Selektez refuzita valoro por montrar lua feldo; Enter iras ad ol.
+2829	Trovaji dil profilo ({0})
+2830	Grupo di imprimo-ajusti
+2831	Retenar ca kategorio kande altra imprimo-rubando apertesas
+2832	Nur chanjita ajusti
+2833	Nula libro esas apertita, do la ajusti heredas nur de la aparato e de la normala valori.
+2834	Nula imprimo-ajusto koincidas.
+2835	La pagini dil libro iras de dextre a sinistre, do ol bindesas ye sua dextra bordo, ecepte se la profilo fixigas la bordo.
+2836	Rifacar chanjo di imprimo-ajusto
+2837	Rifacar chanjo di imprimo-ajusto: {0}
+2838	Ristablisar kategorio
+2839	Ristablisar {0}
+2840	Ristablisar grupo
+2841	Transformo-reguli konservita en la profilo: {0}. Oli redaktesas per la komandi pri texto-, CSS- e HTML-reguli (issues #454–#456).
+2842	Trovar imprimo-ajusto
+2843	Konservita en la imprimo-profilo “{0}”. La imprimuro dil revizuro aranjesas per ca ajusti, ecepte ti di qui la feldo dicas ke la imprimuro ankore ne aplikas oli.
+2844	Desfacar chanjo di imprimo-ajusto
+2845	Desfacar chanjo di imprimo-ajusto: {0}
+2846	{0}: ne suportata, retenata sen chanjo
+2847	Plasi sen pagino: {0}.
+2848	La pagini imprimesas ye {0} % di lia grandeso por adaptar oli al folio.
+2849	La lasta kayero kontenas {0} de {1} pagini.
+2850	Libro-elementi
+2851	Pagino-aranjo
+2852	Preparo
+2853	Imprimo-produkturo
+2854	Tipografio
+2855	Texto-normaligo, heuristiki e strukturo-detekto itere heredas.
+2856	La projeto uzas la retenita imprimo-profilo “{0}”.
+2857	La imprimo-profilo ne povis konservesar.
+2858	La imprimo-profilo “{0}” esas kopio dil antea.
+2859	La imprimo-profilo “{0}” retenesas inter vua pre-ajusti.
+2860	Imprimo-profilo
+2861	Nova imprimo-profilo “{0}”: omna ajusti heredas.
+2862	{0} ne chanjesis: {1}
+2863	{0} esas en la inspektilo dil imprimo-ajusti.
+2864	Uzar profilo “{0}”
+2865	Ante: Originalo
+2866	Ante: profilo ante “{0}”
+2867	La imprimuro por la komparo ne povis facesar: {0}
+2868	{0} bezonas la Originalo, od imprimo-ajusto chanjita en ca projeto, por komparar la imprimuro.
+2869	Ne esas irgo por komparar kun la imprimuro: la projeto havas nek Originalo nek antea profilo.
+2870	La imprimo-diagnozo konservesis en {0}.
+2871	La imprimo-diagnozo ne konservesis: {0}
+2872	Aranjo dil imprimuro…
+2873	La libro, la kladi, la imprimo-profilo o la imprimo-vidajo chanjesis. Riprobez.
+2874	Averti listigita dal antekontrolo: {0}.
+2875	La PDF exportacesis (pagini: {0}) a {1}.
+2876	La PDF exportacesis (folio-lateri: {0}) a {1}.
+2877	La imprimo-prevido ne povis facesar: {0}
+2878	Imprimar bezonas la programo por komputero; ca versiono havas nula imprimo-motoro.
+2879	La imprimo-raporto konservesis en {0}.
+2880	La imprimo-raporto ne konservesis: {0}
+2881	{0} inkluzesis en la imprimo-profilo.
+2882	La kovrilo ne povis inkluzesar. {0}
+2883	Inkluzar kovrilo de arkivo…
+2884	La imprimo-profilo “{0}” exportacesis a {1}.
+2885	Importacar profilo-arkivo…
+2886	La imprimo-profilo “{0}” importacesis de {1}.
+2887	{0} ne povis importacesar: {1}
+2888	La imprimuro aplikas la PDF- e diagnozo-ajusti quin la profilo indikas: {0}.
+2889	Imprimilo
+2890	Lateri dil papero
+2891	Papero
+2892	Skalo
+2893	Adaptar al papero
+2894	Imprimar
+2895	Nula imprimilo esas disponebla hike. Exportacar PDF konservas la sama imprimuro en arkivo, quan irga programo povas imprimar.
+2896	Demando al imprimilo quon ol ofras…
+2897	Un latero
+2898	Amba lateri, turnita ye la longa bordo
+2899	Amba lateri, turnita ye la kurta bordo
+2900	Quale la pagini, {0}
+2901	La papero en la imprimilo
+2902	La pagini, {0}, esas plu granda kam la papero e perdas sua bordi ye reala grandeso.
+2903	La pagini, {0}, esas plu mikra kam la papero ed imprimesas en lua mezo.
+2904	Ca imprimilo lasas {0} {2} vakua alonge la bordi, plu kam la {1} {2} quin la profilo expektas.
+2905	Ca imprimilo ne turnas la papero ipsa, do ol imprimas sur un latero.
+2906	La antea imprimuro ankore sendesas al imprimilo.
+2907	Ne imprimita: {0}
+2908	La imprimuro sendesis a {0}.
+2909	La imprimuro transdonesis al imprimo-dialogo di ca aparato.
+2910	Aranjo dil imprimuro…
+2911	Sendo dil imprimuro…
+2912	La aranjo dil imprimuro haltigesis. Ol rikomencos ye la sequanta chanjo dil libro o dil profilo.
+2913	Nula tiparo havas glifo por “{0}” (U+{1}); la pagino montras vakua buxo en lua plaso.
+2914	La profilo indikas PDF/UA-1, qua bezonas la linguo dil texto, e nek la libro nek la profilo indikas ol; la arkivo esas balizizita ma ne asertas PDF/UA-1.
+2915	{0} La imprimuro ne uzas ca tiparo-arkivo dil libro e montras lua texto per rezerva tiparo.
+2916	La tiparo-arkivo “{0}” dil libro ne povas uzesar: ol esas domajita, chifrita, o di speco quan BookProof ne suportas. La imprimuro montras lua texto per rezerva tiparo.
+2917	La tiparo-arkivo “{0}” dil libro indikas nula inkluzo-yuri quin BookProof povas lektar. La imprimuro uzas ol sen konfirmar ke lua licenco permisas inkluzo.
+2918	La kontenajo-enskriburo “{0}” duktas a nula loko en la imprimita libro; ol havas nula pagino.
+2919	La kontenajo-filtrilo “{0}” ne esas uzebla reguloza expresuro; nula enskriburo omisesis.
+2920	La pagino-etiketi dil imprimita kontenajo ne stabileskis: la pagini quin ula enskriburi nomas povas diferar de la pagini a qui oli duktas.
+2921	{0} ja esas Unicode-texto; la enira signo-kodo {1} ne aplikesas ad ol.
+2922	{0} ne povas lektesar kom {1}; ol imprimesas segun sua propra deklaro.
+2923	La profilo desaktivigas la inkluzo di tipari o di subensembli. La PDF tamen inkluzas subensembli dil tipari quin ol uzas.
+2924	La skalo di tipo-grandesi devas listigar {0} grandesi en punti, la maxim mikra unesme. La normala skalo uzesas.
+2925	La pednoto “{0}” di {1} esas plu alta kam la pedo di pagino, quan la imprimuro ne povas dividar, do ol mankas en la imprimuro. Pozez la pednoti dop la chapitro, dop la libro od ye lia fonto.
+2926	La pednoto “{0}” en {1} imprimesis sur la PDF-pagino {2}. Lua unesma refero esas sur la PDF-pagino {3}.
+2927	Vorto-divido esas aktiva, ma ula texto havas nula deklarita linguo. Ta vorti dividesas nur ube la texto kontenas mola streketi.
+2928	Automatala vorto-divido trovis nula divido-punti en la probita vorti por la linguo {0}.
+2929	La indexo listigas la vorto “{0}” en {1} enskriburi; la imprimita indexo unionas lia pagini sub un enskriburo.
+2930	La imprimita indexo esas aktivigita, ma la libro markizas nula indexo-vorto; nula indexo imprimesas.
+2931	La indexo-enskriburo “{0}” nomas loko qua ne esas en la imprimita libro; ol havas nula pagino ibe.
+2932	La indexo-enskriburo “{0}” indikas itere {1}, quan antea lokizilo ja nomas; la imprimita indexo nomas ta pagino unfoye.
+2933	La indexo-enskriburo “{0}” indikas {1}, ube la libro markizas nula indexo-vorto; la imprimita indexo omisas ta pagino.
+2934	La pagino-etiketi dil imprimita indexo ne stabileskis: la pagini quin ula enskriburi nomas povas diferar de la pagini di lia vorti.
+2935	La libro havas nula indexo-seciono; la imprimita indexo stacas en propra dokumento dop la lasta, sub la indexo-rubriko dil profilo.
+2936	{0} La imprimuro uzas ca instalita tiparo por texto, e la motoro ne povas omisar de la PDF tiparo per qua ol desegnas. Elektez altra tiparo ante distributar la PDF.
+2937	PDF indikas XMP-metadonaji nur kun publikigo-dato, do ca produkturo-feldi ne skribesas en la PDF: {0}.
+2938	PDF/A permisas nur la metadonaj-skemi quin ol deklaras, do ca produkturo-feldi ne skribesas en la PDF: {0}.
+2939	La noto-refero “{0}” en {1} duktas a nula noto dil imprimita libro; lua ligilo duktas a nula loko.
+2940	La noto-refero “{0}” en {1} duktas ad ID quan {2} elementi di lua dokumento portas; la imprimuro ligas ol al unesma ek oli.
+2941	La linguo dil produkturo en la profilo ne esas linguo-kodo quale “sr-Latn”. La linguo dil libro uzesas.
+2942	La profilo aktivigas e “nula paragrafo-interspaco” e “vakua lineo inter paragrafi”. Oli exkluzas su reciproke, do nek l’una nek l’altra aplikesas.
+2943	La imprimuro ne aplikas la ajusto “{0}” quale la profilo indikas ol: ca versiono ne povas facar lo.
+2944	CSS-reguli en la imprimo-profilo postulas retenar interna stili.
+2945	La heuristiki ne povis lektar {0}; ol imprimesas quale skribita.
+2946	La tipita indenti restas quale skribita en la imprimuro, pro ke lia CSS-indento ne povis fixigesar: {0}
+2947	Heuristika propozi ne sat forta por aplikesar al imprimuro sen kontrolo: {0}; examenez oli per Heuristika traktado.
+2948	Nur texto-reguli en la imprimo-profilo suportas reguloza expresuri.
+2949	Imprimo-regulo {0}
+2950	La imprimo-regulo {0} ne aplikesis. {1}
+2951	La paginokapo o paginopedo ne konvenas: la marjino havas nula spaco por ol ye lua disto, o lua texto esas plu larja kam la texto-areo.
+2952	La paginokapo o paginopedo nomas “{0}”, qua ne esas variablo; ol imprimesas quale skribita.
+2953	Abreviita deklari en {1} retenita quale skribita: {0}, pro ke lia valoro ne povas dividesar kun certeso.
+2954	Lineo-altesi en {1} qui ne povis komparesar kun la minima lineo-alteso e retenesis quale skribita: {0}.
+2955	Abreviita deklari en {1} qui retenas sua koloro: {0}, pro ke la kolor-filtrilo ne forigas kolori de abreviuri quin ol ne expansas.
+2956	{0}, linei {1}
+2957	{0} ne ligas a la sama stilfolii kam la unesma dokumento; en la imprimo-aranjo singla stilfolio aplikesas al tota libro.
+2958	La imprimo-aranjo ne povas desegnar la imajo {0}.
+2959	La imprimo-aranjo ne povas charjar {0}; to quo referas ol imprimesas sen ol.
+2960	{0} ne povas dekodigesar per la signo-kodo quan ol deklaras; ol ne imprimesas.
+2961	{1} havas kontenajo quan la imprimuro ne povas montrar quale la libro intencas: <{0}>, {2}×. Komparez la imprimita pagini kun la libro.
+2962	Formulo en {0} esas plu larja kam sua pagino, qua tranchas ol.
+2963	La texto “{0}” esas tranchita da la buxo qua kontenas ol.
+2964	La imprimo-aranjo ne aplikas la atributi {1} dil radiko-elemento o body-elemento di {0}.
+2965	La lekto-ordino listigas {0}, quan la libro ne kontenas; ol ne imprimesas.
+2966	La marjino-pre-ajusto “{0}” ne esas konocata; la pagini uzas la marjini “{1}”.
+2967	La deplaso nepara/para movas la texto {0:0.#} pt trans la trancho; ta marjino imprimesas kom zero.
+2968	Kontenajo
+2969	Indexo
+2970	Noti
+2971	La expresuro por la lekto-komenco “{0}” selektas nula elemento; la PDF apertesas ye sua unesma pagino.
+2972	La identeso dil kalibrigo-ankro esas ambigua.
+2973	Pednoto {0}
+2974	Neciferala imprimita etiketo bezonas kalibrigo.
+2975	La korespondo ne donas pozitiva fizikala PDF-indexo.
+2976	Trairar la projeto bezonas dokumento.
+2977	La identeso dil fonto-markilo esas ambigua.
+2978	Fonto-markilo mankas.
+2979	Nereferata noto {0}
+2980	Retenita projeto-atachuro konfliktas kun nuna enskriburo: {0}
+2981	La anotaji chanjesis intertempe; riprobez.
+2982	Aplikez od abandonez la kladi ante remplasar libro.
+2983	Aplikez od abandonez la kladi di {0} ante Desfacar o Rifacar aplikita chanji.
+2984	La bufro apartenas ad altra sesiono.
+2985	Konservez kompatibla kopio kun altra arkivo-nomo. La originala projeto esas protektata kontre surskribo.
+2986	Korektigez nevalida fonto-kladi ante redaktar ca kontenajo.
+2987	Klado-konflikto en {0}; richarjez od abandonez la klado.
+2988	La klado-historio ne plus koincidas kun la fonto.
+2989	{0} havas nevalida klado. Korektigez od abandonez ol ante ke la Revizuro chanjesas; valida kladi aplikesas kun la chanjo.
+2990	La inko chanjesis intertempe; riprobez.
+2991	Nevalida projeto-manifesto.
+2992	Nevalida ajusti dil laboreyo; normala vidaji restauresis.
+2993	Mankanta libro: {0}
+2994	Ne esas libro forigenda ye ta latero.
+2995	Ne esas BookProof-projeto.
+2996	Unesme apertez libro.
+2997	Unesme apertez EPUB-revizuro.
+2998	Unesme apertez revizuro.
+2999	La revizuro, la kladi o la profilo chanjesis. Previdez itere la optimigo.
+3000	La komparo-domeno dil projeto ne esas suportata. La projeto ne apertesis e ne chanjesis.

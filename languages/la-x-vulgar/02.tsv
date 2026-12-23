@@ -47,8 +47,8 @@
 347	Non se potet legere depost illa fine de illu flumine.
 348	Una testa locale de carta est corrupta.
 349	Illu registru End of Central Directory non fuit tropatu.
-350	Illa summa CRC32 de illos datos estractos non concordat con illu valore attesu de illu archivu.
-351	Illa voce de illu archivu fuit compressa con unu metodu non sustentu.
+350	Illa summa CRC32 de illos datos estractos non concordat con illu valore attesu de illu arcivu.
+351	Illa voce de illu arcivu fuit compressa con unu metodu non sustentu.
 352	Forma non valida «{0}» in positione {1}. {2}
 353	Mancant parenteses ).
 354	Abet nimis parenteses ).
@@ -73,7 +73,7 @@
 373	Central Directory corruptu.
 374	Illu numeru de voces attesu in End Of Central Directory non concordat con illu numeru de voces in Central Directory.
 375	Illa positione de Central Directory non capet in unu Int64.
-376	Archivos divisos in partes non sunt sustentos.
+376	Arcivos divisos in partes non sunt sustentos.
 377	Pro voces cifratas abet opus de una parabola secreta.
 378	Comparatione
 379	Tornare ad emendatore

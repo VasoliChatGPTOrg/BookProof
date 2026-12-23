@@ -75,13 +75,13 @@
 1875	Non abet satis memoria pro illa imagine de mostrare illu PDF.
 1876	Illa imagine de illa pagina PDF non se potet decodificare.
 1877	Elige unu segnu EPUB impressu sine movere nullu documentu. Ponere / renovare ligat illu ad illa pagina fisica PDF presente.
-1878	Ancoras de aiustatura PDF presentes
+1878	Ancoras de calibratione PDF presentes
 1879	Distantia de reserva
 1880	Includere PDF in motu pare
 1881	Nullu PDF carricatu.
 1882	Nulla pagina de fonte selecta
 1883	Previsione optionale, solu pro lectura, de illa pagina fisica PDF presente. Estende illa pro una referentia curta, aut usa De tres pro illa colomna integra de fonte.
-1884	Segnu de illu EPUB originale pro aiustatura PDF
+1884	Segnu de illu EPUB originale pro calibratione PDF
 1885	Fonte PDF
 1886	Previsione de fonte PDF
 1887	Pagina fisica PDF
@@ -137,7 +137,7 @@
 1937	Colores originales de imagine
 1938	 Illu rectanglu con lineas ruptas mostrat ubi fuit lectu illu pittaciu de referentia mostratu.
 1939	Rectanglu manuale de referentia. Istu non segnat nulla mutatione como verificata.
-1940	Illu testu intus in illu PDF non se potet legere; illas imagines se movent in pare solu con illos segnos de pagina aiustatos.
+1940	Illu testu intus in illu PDF non se potet legere; illas imagines se movent in pare solu con illos segnos de pagina calibratos.
 1941	Pagina PDF {0}, solu pro lectura. 
 1942	Illu PDF fuit mutatu aut illu rectanglu non est validu. Selige de novo illa regione de referentia.
 1943	Verificare mutatione selecta contra PDF
@@ -152,34 +152,34 @@
 1952	 · segnu ambiguu
 1953	 · segnu mancante
 1954	 · foras de PDF
-1955	Tollere ista aiustatura esplicita; postea potet valere illa correspondentia de reserva.
-1956	Tollere totas illas aiustaturas esplicitas; conservare illa distantia numerica de reserva.
+1955	Tollere ista calibratione esplicita; postea potet valere illa correspondentia de reserva.
+1956	Tollere totas illas calibrationes esplicitas; conservare illa distantia numerica de reserva.
 1957	Ligare illu segnu EPUB selectu con illa pagina fisica PDF presente.
 1958	Secundu EPUB p. {0} · {1} → PDF {2}.
-1959	Ancora aiustata directa.
-1960	→ abet opus de aiustatura
-1961	Differentia de pittaciu numericu de illa ancora aiustata.
+1959	Ancora calibrata directa.
+1960	→ abet opus de calibratione
+1961	Differentia de pittaciu numericu de illa ancora calibrata.
 1962	Pittaciu EPUB numericu + distantia de reserva {0:+0;-0;0}.
-1963	Continuatione de illu ordine de segnos de illa ancora aiustata; illos pittacios impressos non sunt numericos.
+1963	Continuatione de illu ordine de segnos de illa ancora calibrata; illos pittacios impressos non sunt numericos.
 1964	 · foras de illu PDF carricatu
 1965	→ Pagina fisica PDF {0}
 1966	Nulla correspondentia clara et valente.
 1967	EPUB p. {0} · {1}
 1968	Segnu mancante · {0}
-1969	Pagina fisica PDF pro aiustatura
+1969	Pagina fisica PDF pro calibratione
 1970	Illu PDF est plus grande de illu limite de {0} MiB.
 1971	Illu PDF non abet paginas que se potent legere.
 1972	Aperire PDF
-1973	PDF cambiatu · aiustatura reposita pro illas imagines novas
+1973	PDF cambiatu · calibratione reposita pro illas imagines novas
 1974	Illu PDF de imagines fuit tollitu de illu proiectu; salva per conservare ista mutatione.
 1975	Tollere ancora
-1976	Illas imagines, sua aiustatura de paginas, suos rectanglos et suas verificationes exeunt de illu proiectu, et illa comparatione tornat ad duos libros. Ambos illos libros et illa carta PDF in illu discu non se mutant.
+1976	Illas imagines, sua calibratione de paginas, suos rectanglos et suas verificationes exeunt de illu proiectu, et illa comparatione tornat ad duos libros. Ambos illos libros et illa carta PDF in illu discu non se mutant.
 1977	Reponere ancoras
 1978	Ponere / renovare ancora
 1979	Verificare mutatione selecta
 1980	Attende que illa carta siat iscripta ante de cambiare illu PDF de fonte.
 1981	Applica aut iecta illas minutas de revisione ante de registrare illa verificatione PDF.
-1982	Aiustare ancora de pagina PDF
+1982	Calibrare ancora de pagina PDF
 1983	Tollere rectanglu de referentia PDF
 1984	Capere largura PDF
 1985	Non abet ancoras esplicitas de reponere.
@@ -192,7 +192,7 @@
 1992	Primu selige unu segnu de pagina originale non ambiguu.
 1993	Ponere rectanglu de referentia PDF
 1994	Primu mostra illu PDF originale in Comparare de tres.
-1995	Mostra illa pagina fisica PDF tropata pro illa mutatione selecta, aut primu aiusta sua ancora de pagina.
+1995	Mostra illa pagina fisica PDF tropata pro illa mutatione selecta, aut primu calibra sua ancora de pagina.
 1996	Pone illu PDF in vista de una pagina per ponere aut tollere unu rectanglu de referentia.
 1997	Istu segnu non abet ancora esplicita.
 1998	Ponere aut tollere verificatione manuale de illa mutatione selecta contra PDF

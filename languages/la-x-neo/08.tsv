@@ -178,7 +178,7 @@
 2278	Ad marginem ligaturae
 2279	Titulus libri
 2280	Libellus
-2281	Uterque
+2281	Utrumque
 2282	In calce paginae
 2283	Medium
 2284	Titulus capitis
@@ -201,16 +201,16 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Utrimque aequa
+2304	Exaequa
 2305	Transversa
-2306	Sinistrorsum
+2306	Ad sinistram
 2307	Latus longum
 2308	Manuale
 2309	mm
 2310	Plures paginae
 2311	Nihil
 2312	Normale
-2313	Exstinctum
+2313	Non valet
 2314	Omitte
 2315	Divisio paginae
 2316	Numerus paginae
@@ -225,7 +225,7 @@
 2325	Retine
 2326	pt
 2327	Recto
-2328	Dextrorsum
+2328	Ad dextram
 2329	Linea
 2330	Selectio
 2331	Continuata
@@ -250,9 +250,9 @@
 2350	Adde regulam transformationis
 2351	Constituta PDF ampliora
 2352	Directio impressionis: medium
-2353	Directio impressionis: utrimque aequa
-2354	Directio impressionis: sinistrorsum
-2355	Directio impressionis: dextrorsum
+2353	Directio impressionis: exaequa
+2354	Directio impressionis: ad sinistram
+2355	Directio impressionis: ad dextram
 2356	Omnes regulae transformationis
 2357	Margo ligaturae
 2358	Excessus marginis et margines praeli

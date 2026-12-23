@@ -1,0 +1,300 @@
+3001	Illu proiectu continet una voce de archivu duplicata: {0}
+3002	Illu proiectu continet una via de archivu non canonica: {0}
+3003	Illu proiectu apertu est plus grande de illu limite de mesura.
+3004	Illu manifestu de illu proiectu continet unu campu duplicatu: {0}
+3005	Illu manifestu de illu proiectu non est compatibile aut est male formatu in {0}. Illu proiectu non fuit apertu et non fuit mutatu.
+3006	Illa correspondentia de paginas de illu proiectu continet una ancora de calibratione nulla. Illu proiectu non fuit apertu et non fuit mutatu.
+3007	Illu istatu de revisione de illu proiectu mancat aut non est validu (Options, Profile, Mapping aut Reviewed). Illu proiectu non fuit apertu et non fuit mutatu.
+3008	Illu profilu de validatione de illu proiectu non est validu: {0} Illu proiectu non fuit apertu et non fuit mutatu.
+3009	Illa versione de illu proiectu mancat aut non est valida. BookProof sustenet proiectos de versione 1 et 2.
+3010	Illa versione de proiectu {0} non est sustenta. Istu BookProof sustenet illas versiones 1 et 2. Aperi illu con una versione compatibile de BookProof; illa carta et illa officina presente non sunt mutatas.
+3011	Illa fonte fuit mutata depost illa previsione. Aperi una previsione nova ante de applicare emendationes.
+3012	Illu originale est solu pro lectura.
+3013	Illu manifestu de illu proiectu debet essere unu obiectu JSON.
+3014	Illa revisione fuit mutata dum illas minutas se applicabant; tenta de novo con illu libru presente.
+3015	Illa revisione debet essere unu EPUB.
+3016	Illa sessione fuit mutata dum illa istoria se restaurabat. Tuu labore presente est conservatu.
+3017	Ordinationes de panellos non sustentas; illos ferramentos fuerunt restauratos in modu solitu et securu. Salva una copia compatibile.
+3018	Dispositione de officina salvata non sustenta; pro ista dispositione fuerunt restauratos valores solitos et securos.
+3019	Versione non sustenta de ordinationes de officina; illas vistas solitas fuerunt restauratas.
+3020	Illas ordinationes de officina non se potent restaurare totas. Salva una copia compatibile con altru nome de carta; illu proiectu originale debet remanere como est.
+3021	Activare autocorrectione pro parabolas iscriptas
+3022	Corrigere et ante puntuatione iscripta
+3023	Iscribe una regla in cata linea: lingua, parabola de fonte et cambiu, separatos con tabulatores.
+3024	Istas ordinationes valent pro istu proiectu et pro sua lista esplicita de cambios.
+3025	Conservare letteras grandes quando una parabola concordat
+3026	Diagnostica OCR interna
+3027	Illu servitiu de grammatica non est paratu pro {0}.
+3028	Revide cata consiliu in suu contestu ante de emendare nomes aut vocablos non cognitos.
+3029	Nulla parabola con iscripturas mistas fuit tropata.
+3030	Nullu possibile errore OCR fuit tropatu in istu ambitu.
+3031	Non abet causas ignoratas, nec salvatas nec temporarias.
+3032	{0} · {1} · {2} · {3}
+3033	Revide istos possibiles errores OCR in suu contestu de fonte.
+3034	Activa illu servitiu OCR in Optiones de proba de lingua per facere illas probas OCR.
+3035	Possibile ruptura de linea OCR
+3036	Possibiles letteras similes de altra iscriptura
+3037	Possibile testu duplicatu
+3038	Probas inclusas in unu cursu de proba de lingua
+3039	Ambitu solitu de proba
+3040	Istu glossariu ia continet istu vocablu pro illa lingua selecta.
+3041	Voces de esportare: {0}.
+3042	Istu glossariu non abet voces de esportare.
+3043	Duplicatas in carta: {0}. Voces presentes: {1}. Voces novas: {2}.
+3044	Lingua {0} · {1} · voces: {2}
+3045	Nova voce
+3046	Tollere voce
+3047	Ambitu de glossariu
+3048	Vocablu
+3049	Salvare voce
+3050	Selige una causa ignorata per tropare sua fonte aut tollere illa.
+3051	{0} · Voces de proiectu: {1} · Voces personales: {2}
+3052	Selige illas tesseras de lingua de includere in illa proba automatica pro istu proiectu.
+3053	Ligaturas de presentatione
+3054	Servitiu OCR
+3055	Ortografia et grammatica sunt saltatas quando suos servitios non sunt paratos.
+3056	Illos glossarios de servitiu sunt solu pro lectura.
+3057	Non activu
+3058	{0} · {1}\n{2} → {3}
+3059	Totas linguas
+3060	Elige quales reglas de diagnostica currunt pro totas illas linguas aut pro una lingua in istu proiectu.
+3061	Possibiles errores: {0}.
+3062	Illu ambitu selectu se probat
+3063	Istas preferentias sunt salvatas con illu proiectu.
+3064	Tollere totas causas ignoratas
+3065	Tollere causa ignorata selecta
+3066	Possibiles passos repetitos ({0})
+3067	Iectare observatione
+3068	{0} · Prima positione {1} · Positione repetita {2}
+3069	Vadere ad primu locu
+3070	Vadere ad passu repetitu
+3071	Nulla observatione de duplicatos remanet
+3072	Optiones de autocorrectione
+3073	Listas de cambios de autocorrectione
+3074	Probare
+3075	Corrigere ligaturas in ambitu
+3076	Grammatica
+3077	Ordinare glossarios
+3078	Ordinare causas ignoratas
+3079	Ordinare linguas
+3080	Alfabetos mistos
+3081	Probas OCR
+3082	Errores OCR
+3083	Glossariu personale
+3084	Glossariu de proiectu
+3085	Optiones de proba de lingua
+3086	Reglas de proba de lingua
+3087	Testu repetitu
+3088	Cambiare totas observationes concordantes
+3089	Ortografia
+3090	{0} · Iscripturas {1} · Consiliu {2} · Positione in fonte {3}
+3091	Nullu cambiu certu
+3092	Non abet glossariu de ortografia pro {0}. Pone una carta .bookproofdict pro ista lingua in {1}.
+3093	Glossarios
+3094	Tipografia
+3095	Cribrare observationes
+3096	Mostrat solu illas observationes de que testu, proba, carta aut consiliu continet istu testu; precedente et sequente sequent illa lista cribrata.
+3097	Ista observatione non abet cambiu automaticu.
+3098	{0} ({1})
+3099	{0} · caractere {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lingua {2}\n{3}\nConsiliu: {4}
+3103	linea {0}, colomna {1}
+3104	{0} · proba de unu solu libru contra glossarios et reglas; non abet opus de libru de referentia.
+3105	Curre Probare per implere illa lista de observationes pro illa revisione presente.
+3106	Acceptatu
+3107	Ignoratu
+3108	Consilios
+3109	Elige illu cambiu de applicare ad illa observatione selecta et ad illas observationes que concordant con illa.
+3110	Nullu consiliu de proba selectu
+3111	Panellu de observationes de lingua
+3112	Non solutu
+3113	Illu glossariu personale fuit mutatu. Aperi illu de novo ante de salvare emendationes.
+3114	Observationes
+3115	Cambios de proba de lingua applicatos: {0}.
+3116	Acceptare totos consilios de lista
+3117	Applicare consiliu de proba
+3118	Contestu de fonte
+3119	Testu selectu
+3120	Illa lista de cambios importata debet essere UTF-8.
+3121	Tollere totas illas causas ignoratas de illa lista?
+3122	Tollere ista causa ignorata? {0}
+3123	Pro ista causa ignorata non fuit tropatu unu locu presente in illa fonte.
+3124	Glossariu esportatu ad {0}.
+3125	Voces de glossariu importatas: {0}.
+3126	Vocablu adiuntu ad illu glossariu.
+3127	Illas observationes tollitas potent tornare in illa proba sequente.
+3128	{0} · {1} · {2} · {3}
+3129	Sessione · {0} · {1} in {2}
+3130	Corrigere una parabola iscripta
+3131	Elige una meta que finit con .bookproofdict.
+3132	Concordantia inter subiectu et verbu in «{0}». Verbu propositu «{1}».
+3133	Elige una carta de glossariu BookProof sustenta.
+3134	Elige pro illu glossariu una meta altra de illu proiectu et de suas fontes.
+3135	Illa carta de glossariu est vacua aut est plus grande de illu limite.
+3136	{0} → {1}
+3137	Selige unu solu vocablu intus in una sola lingua.
+3138	«{0}» mancat in illu glossariu de ortografia installatu.
+3139	Ispatiu duplu
+3140	{0}: «{1}» → «{2}»
+3141	Mancat unu ispatiu non rumpente ante puntuatione
+3142	Ispatiu ante puntuatione
+3143	Nulla observatione de lingua concordat con istu cribru.
+3144	Istu locu fuit ignoratu pro ista sessione.
+3145	Ignorare illas observationes concordantes pro «{0}» in {1}, ambitu {2}?
+3146	Illa regla de ignorare fuit salvata in istu proiectu.
+3147	Proba viva de illa fonte mutata
+3148	Escludere istu tractu de probas
+3149	Istu tractu est esclusu de illa proba de lingua in istu proiectu.
+3150	Istu tractu sequet de novo illa proba ereditata.
+3151	Restaurare proba ereditata
+3152	Escludere selectione de proba de lingua
+3153	Illa proba viva est arrestata, per que illa minuta non est valida.
+3154	Se attendet testu validu de revisione per probare.
+3155	Ista observatione ia est acceptata aut ignorata.
+3156	Illu originale et illu PDF sunt solu pro lectura. Vade ad illa observatione in illa revisione per corrigere aut ignorare illa.
+3157	Ignorare totos
+3158	Ignorare una vice
+3159	Primu selige una observatione de lingua.
+3160	Proba viva
+3161	Observatione precedente
+3162	Observatione sequente
+3163	Probas de tipografia
+3164	Percurrere observationes de lingua
+3165	Tabla de contentu
+3166	Coperta
+3167	Autore
+3168	Minutas
+3169	Identificatore
+3170	Revisione
+3171	Titlu
+3172	minutas non validas: {0}; corrige aut iecta illas
+3173	est in illu documentu de navigatione
+3174	mancante
+3175	cata mutatione est applicata
+3176	minutas mutatas: {0}; esportare illas applicat
+3177	illos resultatos describunt illa revisione confirmata, non illas minutas mutatas: {0}
+3178	errores que serrant illa esportatione: {0}
+3179	presente, sine errores et monitos
+3180	errores: {0}; illu profilu permittet illa esportatione
+3181	abet fallitu: {0}
+3182	aduc non abet cursu
+3183	vecla; curre illa de novo
+3184	presente, monitos: {0}
+3185	Attentione
+3186	Serrat esportatione
+3187	Paratu
+3188	Illa esportatione est possibile. Causas que demandant attentione: {0}.
+3189	Illa esportatione est serrata. Causas que illa serrant: {0}.
+3190	Probas de publicatione
+3191	Paratu pro publicare
+3192	Que abet illa revisione et de que aduc abet opus illa sua esportatione. Illas causas que serrant arrestant illa esportatione EPUB; illas altras meritant unu visu ante de publicare. Ic nulla re se mutat.
+3193	Illa publicatione est parata pro esportare.
+3194	{0} · {1}: {2}
+3195	Solvere selectu
+3196	Panellu de publicatione
+3197	{0} · {1} · capitlos: {2}. Se mostrat illa revisione confirmata; minutas pendentes: {3}. {4}
+3198	Paratu pro publicare: {0}
+3199	Publicatione
+3200	Publicare
+3201	Proba ante impressione
+3202	EPUBCheck
+3203	Impremere / PDF
+3204	Esportare
+3205	Colore
+3206	Venetu
+3207	Virde
+3208	Rosa
+3209	Galbinu
+3210	Testu annotatu: «{0}»
+3211	Nota
+3212	Nome de segnaclu
+3213	Exire de tela munda
+3214	Ferramentos de lectura
+3215	Vadere ad pagina de fonte
+3216	Iscribe unu colore como #RRGGBB et una largura de {0} ad {1}.
+3217	Illu colore et illa largura non se potent salvare.
+3218	Incaustu sucinu
+3219	Incaustu venetu
+3220	Colore como #RRGGBB
+3221	Incaustu virde
+3222	Incaustu russu
+3223	Ferramentu
+3224	Incaustu ({0})
+3225	Pinnellu
+3226	imagine
+3227	Illu incaustu super «{0}» fuit apertu.
+3228	Pinna
+3229	Grafiu
+3230	Illu incaustu super «{0}» fuit tollitu; Disfacere illu tornat.
+3231	Testu suttu illu incaustu
+3232	Ordinationes de pinna et de pinnellu
+3233	Largura de linea
+3234	Renominare segnaclu
+3235	Illu segnaclu conservat suu locu in {0}. Unu nome vacuu tornat ad illu testu segnatu.
+3236	Adiungere nota
+3237	Incaustu
+3238	Pittaciu de pagina
+3239	Paginas de fonte
+3240	Illu libru non abet lista de paginas; illas paginas venent de suos segnos de pagina.
+3241	Illas paginas venent de illa lista de paginas de illu libru.
+3242	Voces de lista de paginas que non ducent ad nullu locu et non se mostrant: {0}.
+3243	Cribrare segnaclos
+3244	Segnaclos
+3245	«{0}» fuit annotatu; illu libru non est mutatu.
+3246	Illu testu annotatu est in plus locos; illu plus vicinu est selectu.
+3247	Illa annotatione super «{0}» fuit renovata.
+3248	Circare annotationes
+3249	Illa annotatione super «{0}» fuit aperta.
+3250	Illa annotatione super «{0}» fuit tollita.
+3251	Illu testu annotatu «{0}» non est plus in {1}.
+3252	Segnaclu adiuntu: {0}
+3253	plus concordantias
+3254	Plus locos in {1} concordant con «{0}»; illu plus vicinu est selectu et illu segnaclu non est mutatu.
+3255	{0}, de {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	testu mancante
+3259	motu
+3260	Segnaclu tollitu: {0}
+3261	Segnaclu renominatu: {0}
+3262	Illu testu de illu segnaclu «{0}» non est plus in {1}.
+3263	{0} %
+3264	Progressu de lectura: {0} % de illu libru · {1}
+3265	Progressu de lectura: aperi unu documentu de illu ordine de lectura
+3266	Adiungere segnaclu
+3267	Annotationes
+3268	Emendare annotatione
+3269	Vadere ad annotatione
+3270	Vadere ad segnaclu
+3271	Tollere annotatione
+3272	Tollere segnaclu
+3273	Mostrare annotationes
+3274	Illa officina se mostrat de novo.
+3275	Tela munda: move illa sagitta ad illu limbu de susu pro illa fascia; Escape restaurat illa officina.
+3276	Notas in ambas illas margines
+3277	Notas in illa margine sinistra
+3278	Nulla margine de notas
+3279	Notas in illa margine destra
+3280	Margines de notas
+3281	Largura de margine de notas
+3282	Colomnas
+3283	Colomnas automaticas
+3284	Colomnas: {0}
+3285	Una colomna
+3286	Rumpere colomnas ad paginas de fonte
+3287	Primu elige plus colomnas aut colomnas automaticas.
+3288	Ad retro in contentu
+3289	Avante in contentu
+3290	Cancellare tractos de incaustu
+3291	Designare con pinnellu
+3292	Designare con pinna
+3293	Designare con grafiu
+3294	Pagina de fonte sequente
+3295	Pagina de fonte precedente
+3296	Initiu de libru
+3297	Fine de libru
+3298	Capitlu sequente
+3299	Rubrica sequente
+3300	Tela sequente

@@ -62,7 +62,7 @@
 2462	Conspectus
 2463	Involucrum
 2464	CSS
-2465	Tolle hyphen
+2465	Tolle divisiones vocum
 2466	Capita
 2467	Rubricae
 2468	Recessus
@@ -97,7 +97,7 @@
 2497	Sine marginibus
 2498	Imus
 2499	Nonae classicae
-2500	Arbitrarium
+2500	Arbitrarii
 2501	Margines arbitrarii…
 2502	Margines arbitrarii non latiores esse possunt quam {0:0.###} {1}. Elige alios praefinitos, ut latera eorum redigas.
 2503	Summus {0:0.###} · dexter {1:0.###} · imus {2:0.###} · sinister {3:0.###} {4}
@@ -113,7 +113,7 @@
 2513	Liber paginis adversis
 2514	Modici
 2515	Angusti
-2516	Normale
+2516	Normales
 2517	Summus / dexter vel exterior / imus / sinister vel interior. Nomina usu recepta, non canones chartae: sex priores ii sunt, quos Word in marginibus suis offert.
 2518	Office 2003
 2519	Exterior
@@ -238,7 +238,7 @@
 2638	Filtra declarationes typorum
 2639	Filtra margines
 2640	Filtra interstitia interiora
-2641	Typi textus
+2641	Typi corporis
 2642	Ligaturae typorum
 2643	Calx paginae praefinita
 2644	Distantia calcis paginae

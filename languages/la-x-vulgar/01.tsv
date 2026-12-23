@@ -115,7 +115,7 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Proponet correctiones de testu OCR in cata documentu de contentu de illa Revisione. Cata regla dormit usque ad quando tu illa activas, et proponet una mutatione solu ubi illas probas illa sustinent. Notas, ligames et segnos vacuos con sensu se conservant. Una previsione leget copias de illa Revisione et de suas minutas validas. Revide cata proposta con suas probas, et postea applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+118	Proponet correctiones de testu OCR in cata documentu de contentu de illa Revisione. Cata regla dormit usque ad quando tu illa activas, et proponet una mutatione solu ubi illas probas illa sustinent. Notas, ligames et segnos vacuos con significatu se conservant. Una previsione leget copias de illa Revisione et de suas minutas validas. Revide cata proposta con suas probas, et postea applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
 119	Iscriptura ASCII (con perdita)
 120	Iscribet in ASCII illas letteras con segnos, como đ per dj et ß per ss. Cata mutatione perdet informatione et portat unu monitu; una parabola sine iscriptura ASCII, como una parabola cirillica, remanet como est iscripta.
 121	{0} ⚠
@@ -127,7 +127,7 @@
 127	Iscribet in ASCII cata virguletta, cata segnu … et cata lineola, pro sistemas que non acceptant altra re.
 128	Puntuatione simplice
 129	Convertet parabolas integras de testu in lingua serbica. Testu in altra lingua, parabolas esternas, numeros romanos, codice et indiritios remanent como sunt iscriptos; unu lj, nj aut dž dubiosu aut unu possibile numeru romanu se convertet con unu monitu.
-130	Iscribet virgulettas, apostrofos, lineolas et puntos suspensos como illos iscribet illa lingua de cata testu: „…“ in serbicu, “…” in anglicu. Testu sine lingua sequit illa lingua de illu libru; unu segnu sine suu pariu remanet como est iscriptu.
+130	Iscribet virgulettas, apostrofos, lineolas et puntos suspesos como illos iscribet illa lingua de cata testu: „…“ in serbicu, “…” in anglicu. Testu sine lingua sequit illa lingua de illu libru; unu segnu sine suu pariu remanet como est iscriptu.
 131	Puntuatione docta
 132	Convertere et testu sine lingua declarata
 133	Illa mutatione {0} ({1}) in {2} est {3}. {4}

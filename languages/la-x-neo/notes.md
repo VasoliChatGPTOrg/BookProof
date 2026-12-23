@@ -75,3 +75,24 @@ The Latin of scholars and printers from 1500 to 1900. No expert has reviewed the
 | Lineae viduae, orphanae | Widows, orphans | The image of French and English printers |
 | Habitus, Ornatus libri | Theme, Book design | Outward appearance |
 | Fiat | OK | Approval, as *imprimatur* |
+
+## Doubtful words of blocks 07 to 12
+
+| Word | For | How it is formed |
+| --- | --- | --- |
+| Rectificatio, rectificare | Calibration | The word of astronomers for adjusting an instrument; *calibratio* is modern |
+| Comprobatio, comprobare | Verification, verify | Classical word; *confirmatus* is kept for what is committed |
+| Heuristica | Heuristics | *ars heuristica* of the logicians. Doubtful for a program |
+| Distantia vicaria | Fallback offset | As *textus vicarius*, *typi vicarii* (fallback font) |
+| Typi aequilati | Monospace | From *aequus* and *latus*, letters of equal width. Doubtful |
+| Typi antiqui, grotesci | Serif, sans-serif | The *Antiqua* and *Grotesk* of German foundries, made into Latin adjectives |
+| Linea resecandi, forma libri resecti | Trim, trim size | From *resecare*, as *signa resecandi* |
+| Paginae adversae | Facing pages | Used of leaves that face each other |
+| Exemplar capitis paginae | Header template | *exemplar*, model; in the plural also the copies printed |
+| Praetermissio, praetermittere | Ignore (proofing) | The corrector passes over a place |
+| Autocorrectio | AutoCorrect | Greek *auto* and Latin *correctio*, a modern hybrid. Doubtful |
+| Penicillus, plumbago | Marker, pencil | Brush of the painter; graphite in the naturalists |
+| Ratio locorum | Reference scheme | The method by which places are counted. Doubtful |
+| Respondentia | Correspondence (of locators) | Scholastic noun from *respondere* |
+| Phototypum, textus latens | Scan, text layer | The text hidden behind the image |
+| Computatrum | Computer | Modern formation from *computare*; no word of the period exists |

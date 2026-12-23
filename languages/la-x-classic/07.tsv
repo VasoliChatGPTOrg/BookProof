@@ -128,7 +128,7 @@
 1928	Comprobatio PDF sublata est
 1929	 {0}.
 1930	Nullum PDF apertum est. Aperi imagines exemplaris, ut eas conferas; tantum leguntur.
-1931	Prospectus PDF tantum legendus · ipsa pagina {0} ex {1}. {2}.
+1931	Prospectus PDF tantum legendus · ipsa pagina {0} ex {1}. {2}. 
 1932	Nullum quadrum conferendi.
 1933	Quadrum conferendi tua manu positum; nulla comprobatio relata.
 1934	{0} · pagina PDF {1} ex {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Quadrum lineolis cinctum locum notat, ubi numerus editionis ostensus lectus est.
 1939	Quadrum conferendi tua manu positum. Nulla mutatio eo comprobatur.
 1940	Scriptum PDF legi non potuit; imagines solis signis paginarum accommodatis cum libro moventur.
-1941	Pagina PDF {0}, tantum legenda.
+1941	Pagina PDF {0}, tantum legenda. 
 1942	PDF mutatum aut quadrum vitiosum est. Elige iterum quadrum conferendi.
 1943	Comproba mutationem electam ad PDF
 1944	Ancorae positae: {0}. Elige ordinem, ut ancoram moveas aut tollas.

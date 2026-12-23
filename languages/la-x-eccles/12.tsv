@@ -1,0 +1,300 @@
+3301	Caput præcedens
+3302	Inscriptio præcedens
+3303	Quadrum præcedens
+3304	Capita
+3305	Quadrum purum
+3306	Delinea
+3307	Fluxus
+3308	Signum coloris
+3309	Margines
+3310	Navigatio
+3311	Lectio
+3312	Examen
+3313	Paginæ fontis
+3314	Signa textus
+3315	Sublineatum
+3316	Coarta marginem notarum
+3317	Dilata marginem notarum
+3318	Aperi subsidium textus, ut signaculum addas.
+3319	Hoc est primum caput libri.
+3320	Hoc est ultimum caput libri.
+3321	Prius aperi conspectum lectionis documenti.
+3322	Selige signaculum.
+3323	Selige annotationem.
+3324	Prius selige textum annotandum.
+3325	In libro pagina fontis posterior non est.
+3326	In libro pagina fontis prior non est.
+3327	Hic liber nec elenchum paginarum nec signa paginarum habet.
+3328	Paginæ cum pittacio {1}: {0}
+3329	Pagina fontis {0} · {1} ex {2}
+3330	Paginæ fontis mutatæ sunt; iterum elige paginam.
+3331	Bibliographia
+3332	Inscriptio
+3333	Notitias citatas et expresse inclusas, in {0} redditas, ad cursorem in {1} inserit uno actu, qui revocari potest.
+3334	Articuli: {0} · citationes nexæ: {1}
+3335	Citationes nexæ omissæ, quia textus earum jam non est in ordine lectionis (spina) libri: {0}.
+3336	Articuli
+3337	… et alii articuli: {0}.
+3338	Insere bibliographiam
+3339	Bibliographia in schemate inserta est; articuli: {0}.
+3340	Documentum vel cursor mutatus est dum colloquium bibliographiæ apertum est; ideo nihil insertum est.
+3341	Notitias citatas et expresse inclusas, in {0} redditas, post ultimum segmentum documenti {1} inserit uno actu, qui revocari potest.
+3342	Notitias citatas et expresse inclusas, in {0} redditas, in novo documento post {1} inserit uno actu, qui revocari potest.
+3343	Bibliographia in {1} inserta est; articuli: {0}.
+3344	Gradus inscriptionis
+3345	Inscriptio {0}
+3346	Locus
+3347	Ad cursorem
+3348	In fine libri
+3349	In proprio documento
+3350	Hæc statuta cum incepto servantur. Adhibe «Renova citationes», ut mutationes bibliographiæ generatæ exsistenti applicentur et citationes ejus eodem actu renoventur.
+3351	Include etiam has notitias, cum citatæ non sunt
+3352	Prius necte citationem vel selige notitias in statutis bibliographiæ.
+3353	Pone cursorem in capite quod est in ordine lectionis libri, vel elige alium locum in statutis bibliographiæ.
+3354	Forma citationum: {0}. {1} Ratio citandi incepti {2} hoc determinat; elige aliam in «Ratio citandi», ut id mutes.
+3355	Citationes in notas in calce ponuntur.
+3356	Citationes in textu manent.
+3357	{0} nullam bibliographiam definit; ideo «Insere bibliographiam» recusatur, dum hæc est ratio citandi incepti.
+3358	Locus: {0}
+3359	Adhibe statuta
+3360	Statuta bibliographiæ in incepto servata sunt. Liber non mutatur, donec «Insere bibliographiam» vel «Renova» ea adhibeat.
+3361	Quære rationes citandi
+3362	Rationes citandi
+3363	Nulla ratio citandi quæsitioni congruit.
+3364	Importa fasciculum CSL…
+3365	Fasciculus rationis citandi adhiberi non potest: {0}
+3366	{0} (importata)
+3367	{0} · ratio citandi incepti
+3368	Lingua citationum
+3369	Ut ratio citandi statuit
+3370	Anglica (Civitates Fœderatæ)
+3371	Serbica (Latina)
+3372	Serbica (Cyrillica)
+3373	{0} · {1} · renovata {2}
+3374	Ratio citandi insita
+3375	Ex fasciculo locali importata et in incepto servata
+3376	auctor et annus
+3377	auctor
+3378	numeri
+3379	pittacium
+3380	notæ
+3381	forma citationum non declarata
+3382	Ratio citandi insita mutata est postquam inceptum eam elegit (versio servata {0}). Si iterum adhibetur, versio præsens servatur.
+3383	Prævisio omnes partes rationis citandi reddit, quas adhibet.
+3384	Res quas prævisio non reddit: {0}.
+3385	Elige rationem citandi, ut citationes et bibliographiam prævideas.
+3386	Citationes in libro (primæ {0} ex {1})
+3387	Liber nondum citationes nexas habet; bibliographia primas notitias bibliothecæ ostendit.
+3388	Inceptum nullos fontes citatos habet, qui prævideantur.
+3389	Hæc ratio citandi nullam bibliographiam definit.
+3390	Prævisio reddi non potuit: {0}
+3391	Adhibe rationem
+3392	Ratio citandi incepti nunc est {0}. Textus citationum in libro non est mutatus.
+3393	Citationes quas BookProof generavit et bibliographiam generatam iterum reddit in {0} ({1}), secundum ordinem lectionis libri præsentem, ita ut numeri, loci et suffixa annorum librum sequantur. Textus citationum nexarum et citationes generatæ quas recensuisti manent ut scripta sunt. Nihil mutatur antequam renovationem applicas, quæ uno actu fit et revocari potest.
+3394	Mutationes: {0}; documenta: {1}.
+3395	Citationes et bibliographia generatæ jam cum ratione citandi incepti et cum ordine lectionis libri congruunt.
+3396	Citatio {0} · {1}#{2}
+3397	Articulus bibliographiæ {0} · {1}#{2}
+3398	Lingua bibliographiæ · {0}#{1}
+3399	Inscriptio bibliographiæ · {0}#{1}
+3400	Numerus notæ citationis {0} · {1}#{2}
+3401	Citatio {0} in notam in calce movetur · {1}#{2}
+3402	Citatio {0} ex nota in calce in textum movetur · {1}#{2}
+3403	Antea: {0}
+3404	Postea: {0}
+3405	(nihil)
+3406	Servata ut scripta sunt
+3407	Omnes citationes generatæ et bibliographia renovari possunt.
+3408	Textus nexus in {0}#{1} manet «{2}»; ratio citandi reddit «{3}».
+3409	Citatio generata in {0}#{1} in «{2}» recensita est et manet; ratio citandi reddit «{3}».
+3410	Citatio generata in {0}#{1} intra textum citationis nexæ est et manet «{2}»; ratio citandi reddit «{3}».
+3411	Ratio citandi nullum textum pro {0}#{1} reddit; manet ut scriptum est.
+3412	Bibliographia generata in {0}#{1} aliud contentum præter articulos generatos habet et manet ut scripta est.
+3413	Bibliographia generata in {0}#{1} non incipit ab inscriptione textus simplicis; ideo inscriptio ejus «{2}» manet ut scripta est, non «{3}» quæ servata est.
+3414	Nota in calce citationis generatæ in {0}#{1} plus continet quam citationem «{2}» et manet ut scripta est; ratio citandi «{3}» in textu reddit.
+3415	Applica renovationem
+3416	Citationes et articuli bibliographiæ renovati: {0}; documenta: {1}.
+3417	«Renova» Recognitionem mutat. Selige documentum Recognitionis; Originale et PDF tantum legenda sunt.
+3418	Bibliothecæ bibliographicæ importari possunt in programmate computatri mensalis.
+3419	Bibliotheca localis
+3420	Bibliotheca incepti
+3421	Elige destinationem
+3422	Destinatio importationis
+3423	Notitiæ: {0} · Importandæ: {1} · Duplicatæ: {2} · Conflictus: {3} · Invalidæ: {4}. Solæ notitiæ novæ importabuntur.
+3424	Notitiæ bibliographicæ importatæ: {0}.
+3425	Bibliotheca localis mutata est dum importatio aperta est. Iterum incipe importationem, ut notitias præsentes videas.
+3426	Bibliotheca bibliographica localis legi non potuit.
+3427	Prius importa bibliothecam bibliographicam in inceptum.
+3428	«{0}» nexum est, textu non mutato; notitiæ: {1}.
+3429	Inveni notitiam
+3430	Notitiæ bibliographicæ
+3431	Sine loco
+3432	Locus
+3433	Valor loci
+3434	Pagina
+3435	Caput
+3436	Sectio
+3437	Paragraphus
+3438	Volumen
+3439	Necte
+3440	Textus citationis «{0}» in {1}. Textus non rescribitur.
+3441	editio {0}
+3442	In hoc incepto nullæ citationes nexæ sunt.
+3443	Solve nexum
+3444	Citationes in selectione
+3445	Citationes in hoc documento
+3446	Omnes citationes in libro
+3447	Solve nexum
+3448	Soli nexus ad notitias bibliothecæ amoventur. Textus citationum, bibliographia, notæ, ID et notitiæ manent ut sunt.
+3449	Nexus citationum amovendi: {0}.
+3450	Nexus citationum amoti: {0}; textus non est mutatus.
+3451	Notitiæ citatæ, ex ordine
+3452	Præfixum
+3453	Suffixum
+3454	Omitte auctorem
+3455	Move sursum
+3456	Move deorsum
+3457	Amove
+3458	Adde
+3459	In selectione non est una citatio nexa. Selige eam, vel necte textum per «Necte exsistentem».
+3460	«{0}» renovatum est; notitiæ citatæ: {1}; textus non est mutatus.
+3461	Ad cursorem in {0}. Citatio in lingua textus sui «{1}» redditur.
+3462	Textus selectus: «{0}»
+3463	Textus selectus
+3464	Serva eum et adde citationem ad cursorem
+3465	Substitue eum citatione
+3466	Adde notitiam, ut citationem videas.
+3467	Insere
+3468	Cursor, schema vel bibliotheca mutata sunt dum citatio componitur. Nihil insertum est; iterum adde eam.
+3469	Selectio, schema vel bibliotheca mutata sunt. Iterum selige citationem, ut eam nectas.
+3470	Citatio «{0}» in {1} inserta est.
+3471	Notitiæ propriæ bibliothecæ hujus incepti. Nihil ex bibliotheca interretiali legitur. Bis premere ad locum ducit, qui notitiam citat.
+3472	Notitiæ: {0} · citatæ: {1} · non citatæ: {2} · citationes: {3} · loci non inventi: {4}
+3473	Fontes
+3474	Loci qui fontem citant
+3475	{0}. {1} — «{2}»
+3476	{0} · {1} {2}
+3477	{0} — «{1}» — {2}
+3478	textus citatus jam non est in libro
+3479	textus citatus jam ab eodem textu vicino distingui non potest
+3480	textus citatus mutatus est
+3481	Vade ad citationem
+3482	Citatio in {0} aperta est.
+3483	Citatio in textu præsenti inveniri non potuit. Examina fontem et mutationes pendentes.
+3484	Hic fons in Recognitione non citatur.
+3485	Quære fontes
+3486	Ex {0}, bibliotheca {1}
+3487	Citationes: {0}
+3488	Non citatus
+3489	Fontes incepti leguntur…
+3490	Nullus fons quæsitioni congruit.
+3491	Cita hunc fontem…
+3492	Recense citationem…
+3493	Nexum inter citationem et fontem ejus amovet. Textus libri idem manet.
+3494	Bibliographia
+3495	Bibliographia generata est in {0}.
+3496	Liber nullam bibliographiam generatam habet.
+3497	Vade ad bibliographiam
+3498	Bibliographia in {0} aperta est.
+3499	Cape signa remissionum ex strato textus imaginis scansæ, confer quodque cum pagina scansa sua, deinde comproba vel corrige id. Pittacia observata et conjecta non confirmata manent, donec ea comprobes; ipsa imago scansa tantum legitur.
+3500	Systema remissionum
+3501	Prius defini systema pro imagine scansa: nomen et præfixum ante numeros impressum (A, B), vel nullum præfixum pro numeris paginarum in editione impressis.
+3502	Nomen systematis
+3503	Præfixum signorum
+3504	Defini systema
+3505	Importa ex imagine scansa
+3506	Comproba
+3507	Corrige pittacium
+3508	Adde in hac pagina scansa
+3509	Pittacium
+3510	Ostende in imagine scansa et in textu
+3511	Coordinatæ
+3512	Coordinata selecta
+3513	Coordinatæ: {0}; observatæ: {1}, conjectæ: {2}, comprobatæ: {3}, sine origine: {4} · incertæ: {5} · sine loco: {6}
+3514	observata
+3515	conjecta
+3516	comprobata
+3517	sine origine
+3518	pagina PDF {0}
+3519	impressa {0}
+3520	nulla pagina impressa lecta
+3521	nulla pagina scansa
+3522	ex alia imagine scansa
+3523	lecta ut «{0}»
+3524	etiam lecta ut {0}
+3525	pittacium repetitum
+3526	{0}: «{1}»
+3527	sine loco in textu
+3528	locus in textu amissus
+3529	Ex {0} importatæ: additæ {1}, jam captæ {2}, cum locis exsistentibus congruentes {3}, cum eis pugnantes {4}, sine loco {5}.
+3530	Pittacia hujus systematis a numeris communibus in imagine scansa distingui non possunt; adde ea in pagina scansa sua.
+3531	Imago scansa nullum stratum textus habet, ex quo signa legantur; adde pittacia in pagina scansa eorum.
+3532	{0} cum imagine scansa comprobatum est.
+3533	{0} correctum et comprobatum est.
+3534	{0} in pagina PDF {1} additum est.
+3535	Systema {0} definitum est.
+3536	«{0}» non est pittacium hujus systematis.
+3537	{0} in pagina PDF {1} ostenditur.
+3538	Liber, imago scansa vel systemata remissionum mutata sunt; nihil ostensum est.
+3539	Inveni remissionem canonicam, ut A51, B75, 514a vel A51–53, in systematibus remissionum hujus incepti. Loci ex solo textu sumuntur: refusio, typi, amplificatio, conspectus lectionis et norma imprimendi eos non mutant, et nec signa paginarum fontis libri sunt nec numeri paginarum pro impressione generati. Exscribe verba selecta cum loco suo, vel exporta exemplar EPUB, quod remissiones unius systematis ostendit.
+3540	Systema
+3541	Omnia systemata
+3542	Locus
+3543	Inveni
+3544	Exitus
+3545	Ostende in textu
+3546	Verba citata
+3547	Exscribe verba citata
+3548	Ostende remissiones ad cursorem in linea status
+3549	Electio pro linea status servata non est: hoc inceptum statuta remissionum ex recentiore versione BookProof continet.
+3550	Ostende pittacia remissionum juxta textum in Codice et Forma
+3551	Electio ostendendi pittacia juxta textum servata non est: hoc inceptum statuta remissionum ex recentiore versione BookProof continet.
+3552	Scribe systema etiam ut elenchum paginarum EPUB (solum si est paginatio unius editionis fontis)
+3553	Exporta EPUB cum remissionibus…
+3554	Nullum systema remissionum electum «{0}» ut pittacium vel intervallum legit.
+3555	Inventi: {0}, ambigui: {1}, incompleti: {2}, sine loco in textu: {3}, absentes: {4}.
+3556	{0} · {1} · inventum apud «{2}» in {3}
+3557	{0} · {1} · ambiguum: {2} apud «{3}» in {4}
+3558	{0} · {1} · intervallum incompletum: {2} apud «{3}» in {4}
+3559	{0} · {1} · notum, sed sine loco in textu ({2})
+3560	{0} · {1} · nulla coordinata hoc pittacium habet
+3561	In selectione: {0}
+3562	Nulla coordinata remissionis selectionem continet.
+3563	Prius defini systema remissionum in «Coordinatæ fontis».
+3564	Liber vel systemata remissionum ejus mutata sunt dum loci remissionum aperti sunt. Iterum aperi eos.
+3565	{0} in {1} ostenditur.
+3566	«{0}» ({1})
+3567	Selige textum in Recognitione antequam locos remissionum aperias, ut eum cum loco suo cites.
+3568	{0} in systemate suo repetitum vel incertum est; examina id antequam cites.
+3569	Nulla coordinata systematis {0} selectionem continet.
+3570	Nullum systema electum coordinatam habet, quæ selectionem contineat; ideo nullus locus est qui exscribatur.
+3571	Exscriptum: {0}
+3572	Exemplar EPUB exportatum est; signa remissionum: {0}, systema: {1}, in elencho paginarum: {2}. Inceptum et Recognitio ejus non sunt mutata.
+3573	Signa quæ liber jam habet, servata nec iterum scripta: {0}.
+3574	Coordinatæ sine loco in textu omissæ: {0}; pittacia repetita vel incerta sine significatione paginæ: {1}; signa in initio elementi sui posita: {2}.
+3575	Liber jam elenchum paginarum vel signa paginarum habet, quæ servata sunt; remissiones sunt solum signa legibilia.
+3576	{0} operi ipsi canonicum est, non paginatio unius editionis; ideo nullus elenchus paginarum scriptus est.
+3577	Liber nullum documentum navigationis habet; ideo nullus elenchus paginarum scriptus est.
+3578	Confer remissionem canonicam, ut 1094a1 vel A19, in Recognitione, Originali et imagine scansa. Pittacia æqualia unius systematis directe congruunt; ad aliud systema solum per congruentias a te confirmatas pervenitur, numquam per textum similem. Concordantiæ quæ desunt, repetitæ, incertæ, ad plures ductæ et inter se pugnantes enumerantur, non conjiciuntur. Cum concordantia ostenditur, solum quadrum fontis ejus movetur.
+3579	Fontes conferendi
+3580	Imago scansa
+3581	Confer
+3582	Elige saltem unum fontem conferendum.
+3583	Exacti: {0}, ambigui: {1}, incompleti: {2}, sine loco in textu: {3}, absentes: {4}, pugnantes: {5}.
+3584	Uni loco plures respondent in: {0}; elige locum.
+3585	«{0}» non est locus systematis electi.
+3586	Notatum est: {0} congruit cum {1}. «Revoca» id amovet.
+3587	Congruentia {0} = {1} amota est. «Revoca» eam restituit.
+3588	{0} ({1})
+3589	idem pittacium
+3590	congruentia confirmata: {0}
+3591	nulla ratio declarata
+3592	(plus vel minus continet quam locus collatus)
+3593	apud «{0}» in {1}
+3594	in paginis scansis {0}–{1}
+3595	in pagina scansa {0}
+3596	exactum {0}
+3597	cum loco collato pugnat, inventum est {0}
+3598	ambiguum: loci {0}, nullus electus
+3599	incompletum: unus finis intervalli locum in textu non habet
+3600	notum, sed in hoc fonte sine loco

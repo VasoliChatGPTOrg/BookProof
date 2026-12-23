@@ -7,7 +7,7 @@
 2407	Pagina de notitias
 2408	Pagina impressa sequente
 2409	Normalizare testu de libru
-2410	Versu de pagina
+2410	Versu
 2411	Reglas de ruptura de pagina
 2412	Numeratione de paginas
 2413	Motos de pagina
@@ -19,7 +19,7 @@
 2419	Optiones PDF
 2420	Proba ante impressione
 2421	Pagina impressa precedente
-2422	Aiustatura de impressore
+2422	Calibratione de impressore
 2423	Profilu de impressione
 2424	Duplicare profilu de impressione
 2425	Esportare profilu de impressione
@@ -90,7 +90,7 @@
 2490	Testu
 2491	Tropare
 2492	Locu
-2493	Traslettere
+2493	Trasletterare
 2494	Iungere
 2495	Libru · strictu
 2496	Libru · largu
@@ -130,7 +130,7 @@
 2530	Serrat illu exitu: {0}
 2531	Massas de illu libru mutatas pro illa impressione: {0} (testu {1}, istructura {2}, istilu {3}).
 2532	Nulla re impedit ista impressione.
-2533	Observationes de illa proba ante impressione
+2533	Observationes de proba
 2534	Que continet illa impressione de ista revisione con illu profilu presente, et que non se potet impremere como illu libru et illu profilu illu dicent. Nulla re se mutat.
 2535	Includere illu testu de illu libru in illa diagnostica
 2536	Nota: {0}
@@ -178,7 +178,7 @@
 2578	Aliniatura
 2579	Implere testos alternos mancantes de illas notitias de imagine
 2580	Motu de retro in largu
-2581	Aiustatura de illu impressore pro illu retro: impreme una folia de proba, mesura quantu illu retro istat foras de illu ante et iscribe illa distantia contraria. Valores positivos movent ad destra et iosu, como illu retro se impremet.
+2581	Calibratione de illu impressore pro illu retro: impreme una folia de proba, mesura quantu illu retro istat foras de illu ante et iscribe illa distantia contraria. Valores positivos movent ad destra et iosu, como illu retro se impremet.
 2582	Motu de retro in iosu
 2583	Limbu de ligatura
 2584	Insertare linea vacua inter paragrafos
@@ -234,7 +234,7 @@
 2634	Tollere margines falsas repetitas
 2635	Familia generica solita
 2636	Cribrare colores
-2637	Cribrare elementos flottantes
+2637	Cribrare flottantes
 2638	Cribrare declarationes de tipu
 2639	Cribrare margines
 2640	Cribrare ispatios internos
@@ -247,7 +247,7 @@
 2647	Notas de pede
 2648	Rubrica de notas
 2649	Motu de ante in largu
-2650	Aiustatura de impressore: movet illu ante de cata folia como se impremet, per compensare illu locu ubi illu impressore illu ponet. Valores positivos movent ad destra et iosu.
+2650	Calibratione de impressore: movet illu ante de cata folia como se impremet, per compensare illu locu ubi illu impressore illu ponet. Valores positivos movent ad destra et iosu.
 2651	Motu de ante in iosu
 2652	Paginas de ante con numeros romanos
 2653	Paginas in largu
@@ -277,7 +277,7 @@
 2677	Tenere rubricas con paragrafu sequente
 2678	Tenere paragrafos integros
 2679	Ispatiu inter lineas
-2680	Mutare tablas de dispositione in testu continuu
+2680	Disfacere tablas de dispositione
 2681	Tablas de datos numquam se mutant in testu continuu sine una electione esplicita.
 2682	Rumpere parabolas longas
 2683	Margines paratas

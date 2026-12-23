@@ -1,0 +1,300 @@
+3001	La projeto kontenas duopla arkiv-enskriburo: {0}
+3002	La projeto kontenas nekanonala arkivo-voyo: {0}
+3003	La projeto ecedas la limito di deskompresita grandeso.
+3004	La projeto-manifesto kontenas duopla feldo: {0}
+3005	La projeto-manifesto esas nekompatibla o misformacita ye {0}. La projeto ne apertesis e ne chanjesis.
+3006	La pagino-korespondo dil projeto kontenas nula-valora kalibrigo-ankro. La projeto ne apertesis e ne chanjesis.
+3007	La exameno-stando dil projeto mankas od esas nevalida (Options, Profile, Mapping o Reviewed). La projeto ne apertesis e ne chanjesis.
+3008	La validigo-profilo dil projeto esas nevalida: {0} La projeto ne apertesis e ne chanjesis.
+3009	La projeto-versiono mankas od esas nevalida. BookProof suportas la projeto-versioni 1 e 2.
+3010	La projeto-versiono {0} ne esas suportata. Ca BookProof suportas la versioni 1 e 2. Apertez ol per kompatibla versiono di BookProof; la arkivo e la nuna laboreyo ne chanjesis.
+3011	La fonto chanjesis pos la prevido. Apertez nova prevido ante aplikar redakti.
+3012	La originalo esas nur lektebla.
+3013	La projeto-manifesto devas esar JSON-objekto.
+3014	La revizuro chanjesis dum la apliko di kladi; riprobez kun la nuna libro.
+3015	La revizuro devas esar EPUB.
+3016	La sesiono chanjesis dum la restauro dil historio. Vua nuna laboro retenesas.
+3017	Nesuportata dokizo-ajusti; sekura normala utensilo-ajusti restauresis. Konservez kompatibla kopio.
+3018	Nesuportata konservita laboreyo-aranjo; sekura normala ajusti restauresis por ta aranjo.
+3019	Nesuportata versiono di laboreyo-ajusti; normala vidaji restauresis.
+3020	La laboreyo-ajusti ne povis tote restauresar. Konservez kompatibla kopio kun altra arkivo-nomo; la originala projeto devas restar sen chanjo.
+3021	Aktivigar autokorektigo di tipita vorti
+3022	Korektigar anke avan tipita puntizado
+3023	Enskribez un regulo en singla lineo: linguo, fonto-vorto e remplaso, separita per tabuli.
+3024	Ca ajusti aplikesas a ca projeto ed a lua explicita remplaso-listo.
+3025	Retenar mayuskuli kande vorto koincidas
+3026	Interna OCR-diagnozo
+3027	La furnisilo di gramatiko ne esas disponebla por {0}.
+3028	Examenez singla sugesto en kuntexto ante redaktar nekustumata nomi o termini.
+3029	Nula vorti kun mixita skribo-sistemi trovita.
+3030	Nula posibla OCR-erori trovita en ca domeno.
+3031	Esas nula konservita o provizora ignori di linguo-kontrolo.
+3032	{0} · {1} · {2} · {3}
+3033	Examenez ca posibla OCR-erori en lia fonto-kuntexto.
+3034	Aktivigez la OCR-furnisilo en la opcioni di linguo-kontrolo por exekutar OCR-kontroli.
+3035	Posibla OCR-lineo-rupto
+3036	Posibla simila signo de altra skribo-sistemo
+3037	Posibla duopligita texto
+3038	Kontroli inkluzita en linguo-kontrolo
+3039	Normala kontrolo-domeno
+3040	Ca dicionario ja kontenas ta vorto por la selektita linguo.
+3041	Enskriburi exportacenda: {0}.
+3042	Ca dicionario havas nula enskriburi exportacenda.
+3043	Duopli en arkivo: {0}. Existanta enskriburi: {1}. Nova enskriburi: {2}.
+3044	Linguo {0} · {1} · enskriburi: {2}
+3045	Nova enskriburo
+3046	Forigar enskriburo
+3047	Domeno dil dicionario
+3048	Vorto
+3049	Konservar enskriburo
+3050	Selektez ignoro por trovar lua fonto o forigar ol.
+3051	{0} · Projeto-enskriburi: {1} · Personala enskriburi: {2}
+3052	Selektez la linguo-kodi inkluzenda en automatala linguo-kontrolo di ca projeto.
+3053	Prezento-ligaturi
+3054	OCR-furnisilo
+3055	Ortografio e gramatiko saltesas kande lia furnisili ne esas disponebla.
+3056	La dicionarii dil furnisilo esas nur lektebla.
+3057	Desaktivigita
+3058	{0} · {1}\n{2} → {3}
+3059	Omna lingui
+3060	Elektez qua diagnozo-reguli exekutesas por omna lingui o por specala linguo en ca projeto.
+3061	Posibla trovaji: {0}.
+3062	Kontrolo dil selektita domeno
+3063	Ca preferaji konservesas kun la projeto.
+3064	Forigar omna ignori
+3065	Forigar selektita ignoro
+3066	Posibla repetita pasaji ({0})
+3067	Abandonar trovajo
+3068	{0} · Unesma poziciono {1} · Repetita poziciono {2}
+3069	Irar al unesma aparo
+3070	Irar al repetita pasajo
+3071	Nula restanta trovaji di duopli
+3072	Autokorektigo-opcioni
+3073	Autokorektigo-listi di remplasi
+3074	Kontrolar
+3075	Netigar ligaturi en domeno
+3076	Gramatiko
+3077	Administrar dicionarii
+3078	Administrar ignoro-listo
+3079	Administrar lingui
+3080	Mixita alfabeti
+3081	OCR-kontroli
+3082	OCR-erori
+3083	Personala dicionario
+3084	Projeto-dicionario
+3085	Opcioni di linguo-kontrolo
+3086	Reguli di linguo-kontrolo
+3087	Repetita texto
+3088	Remplasar omna koincidanta trovaji
+3089	Ortografio
+3090	{0} · Skribo-sistemi {1} · Sugesto {2} · Fonto-poziciono {3}
+3091	Nula certa remplaso
+3092	Nula ortografio-dicionario por {0}. Pozez .bookproofdict-arkivo por ta linguo en {1}.
+3093	Dicionarii
+3094	Tipografio
+3095	Filtrar trovaji
+3096	Montras nur la trovaji di qui la texto, pruvajo, arkivo o sugesto kontenas ca texto; antea e sequanta sequas la filtrita listo.
+3097	Ca trovajo havas nula automatala remplaso.
+3098	{0} ({1})
+3099	{0} · signo {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Linguo {2}\n{3}\nSugesto: {4}
+3103	lineo {0}, kolumno {1}
+3104	{0} · linguo-kontrolo di un libro segun dicionarii e reguli; nula refero-libro bezonesas.
+3105	Exekutez Kontrolar por plenigar la listo di linguo-trovaji dil nuna revizuro.
+3106	Aceptita
+3107	Ignorita
+3108	Sugesti
+3109	Elektez la remplaso aplikenda al selektita trovajo ed al trovaji qui koincidas kun ol.
+3110	Nula linguo-sugesto selektita
+3111	Panelo di linguo-trovaji
+3112	Nesolvita
+3113	La personala dicionario chanjesis. Riapertez ol ante konservar redakti.
+3114	Trovaji
+3115	Aplikita linguo-remplasi: {0}.
+3116	Aceptar omna listigita sugesti
+3117	Remplasar segun linguo-sugesto
+3118	Fonto-kuntexto
+3119	Selektita texto
+3120	La importacita remplaso-listo devas esar UTF-8.
+3121	Ka forigar omna listigita ignori di linguo-kontrolo?
+3122	Ka forigar ca ignoro di linguo-kontrolo? {0}
+3123	Nuna fonto-loko ne povis trovesar por ca ignoro.
+3124	Dicionario exportacesis a {0}.
+3125	Importacita dicionario-enskriburi: {0}.
+3126	Vorto adjuntesis al dicionario.
+3127	La forigita trovaji povas riaparar ye la sequanta kontrolo.
+3128	{0} · {1} · {2} · {3}
+3129	Sesiono · {0} · {1} ye {2}
+3130	Korektigar tipita vorto
+3131	Elektez destineyo qua finas per .bookproofdict.
+3132	Akordo di subjekto e verbo en “{0}”. Sugestita verbo “{1}”.
+3133	Elektez suportata BookProof-dicionario-arkivo.
+3134	Elektez destineyo por la dicionario diferanta de la projeto e lua eniri.
+3135	La dicionario-arkivo esas vakua od ecedas la grandeso-limito.
+3136	{0} → {1}
+3137	Selektez un vorto en un sola linguo.
+3138	“{0}” mankas en la instalita ortografio-dicionario.
+3139	Duopla spaco
+3140	{0}: “{1}” → “{2}”
+3141	Mankanta neruptebla spaco avan puntizado
+3142	Spaco avan puntizado
+3143	Nula linguo-trovaji koincidas kun ca filtrilo.
+3144	Ca aparo ignoresis por ca sesiono.
+3145	Ka ignorar koincidanta trovaji por “{0}” en {1} interne di {2}?
+3146	La ignoro-regulo konservesis en ca projeto.
+3147	Vivanta kontrolo dil chanjita fonto
+3148	Exkluzar ca intervalo de kontroli
+3149	Ca intervalo esas exkluzita de linguo-kontrolo en ca projeto.
+3150	Ca intervalo itere sequas la heredita linguo-kontrolo.
+3151	Restaurar heredita linguo-kontrolo
+3152	Exkluzar selekto de linguo-kontrolo
+3153	La vivanta kontrolo pauzas, pro ke la klado esas nevalida.
+3154	Varto di valida revizuro-texto kontrolenda.
+3155	Ca trovajo ja esas aceptita od ignorita.
+3156	La originalo e la PDF esas nur lektebla. Irez al trovajo en la revizuro por korektigar od ignorar ol.
+3157	Ignorar omna
+3158	Ignorar unfoye
+3159	Unesme selektez linguo-trovajo.
+3160	Vivanta kontrolo
+3161	Antea trovajo
+3162	Sequanta trovajo
+3163	Tipografio-kontroli
+3164	Navigar inter linguo-trovaji
+3165	Tabelo di kontenajo
+3166	Kovrilo
+3167	Autoro
+3168	Kladi
+3169	Identigilo
+3170	Revizuro
+3171	Titolo
+3172	nevalida kladi: {0}; korektigez od abandonez oli
+3173	listigita en la navigo-dokumento
+3174	mankanta
+3175	omna chanjo esas aplikita
+3176	chanjita kladi: {0}; la exportaco aplikas oli
+3177	la rezulti deskriptas la aplikita revizuro, ne la chanjita kladi: {0}
+3178	erori qui blokusas la exportaco: {0}
+3179	aktuala, sen erori od averti
+3180	erori: {0}; la profilo permisas la exportaco
+3181	faliis: {0}
+3182	ankore ne exekutita
+3183	obsoleta; riexekutez ol
+3184	aktuala, averti: {0}
+3185	Atencez
+3186	Blokusas exportaco
+3187	Pronta
+3188	La exportaco esas posibla. Punti qui bezonas atenco: {0}.
+3189	La exportaco esas blokusita. Blokusanta punti: {0}.
+3190	Publikigo-kontroli
+3191	Pronteso por publikigo
+3192	Quon la revizuro havas e quon lua exportaco ankore bezonas. Blokusanta punti haltigas la EPUB-exportaco; la ceteri meritas regardo ante publikigar. Nulo chanjesas hike.
+3193	La publikajo esas pronta por exportaco.
+3194	{0} · {1}: {2}
+3195	Solvar selektita
+3196	Publikajo-panelo
+3197	{0} · {1} · chapitri: {2}. Montrita segun la aplikita revizuro; vartanta kladi: {3}. {4}
+3198	Pronteso por publikigo: {0}
+3199	Publikajo
+3200	Publikigo
+3201	Antekontrolo
+3202	EPUBCheck
+3203	Imprimar / PDF
+3204	Exportaco
+3205	Koloro
+3206	Blua
+3207	Verda
+3208	Rozea
+3209	Flava
+3210	Anotita texto: “{0}”
+3211	Noto
+3212	Nomo di libromarko
+3213	Ekirar neta skreno
+3214	Lekto-utensili
+3215	Irar a fonto-pagino
+3216	Enskribez koloro kom #RRGGBB e larjeso de {0} til {1}.
+3217	La koloro e la larjeso ne povis konservesar.
+3218	Ambrea inko
+3219	Blua inko
+3220	Koloro kom #RRGGBB
+3221	Verda inko
+3222	Reda inko
+3223	Utensilo
+3224	Inko ({0})
+3225	Markizilo
+3226	imajo
+3227	La inko sur “{0}” apertesis.
+3228	Plumo
+3229	Krayono
+3230	La inko sur “{0}” forigesis; Desfacar restauras ol.
+3231	Texto sub la inko
+3232	Ajusti di plumo e markizilo
+3233	Lineo-larjeso
+3234	Rinomizar libromarko
+3235	La libromarko retenas sua loko en {0}. Vakua nomo restauras la markizita texto.
+3236	Adjuntar noto
+3237	Inko
+3238	Pagino-etiketo
+3239	Fonto-pagini
+3240	La libro havas nula pagino-listo; la pagini venas de lua pagino-markili.
+3241	La pagini venas de la pagino-listo dil libro.
+3242	Enskriburi dil pagino-listo qui duktas a nula loko e ne listigesas: {0}.
+3243	Filtrar libromarki
+3244	Libromarki
+3245	“{0}” anotesis; la libro ne chanjesis.
+3246	La anotita texto trovesas plurfoye; la maxim proxima aparo esas selektita.
+3247	La anotajo sur “{0}” aktualigesis.
+3248	Serchar anotaji
+3249	La anotajo sur “{0}” apertesis.
+3250	La anotajo sur “{0}” forigesis.
+3251	La anotita texto “{0}” ne plus esas en {1}.
+3252	Libromarko adjuntita: {0}
+3253	plura koincidi
+3254	Plura loki en {1} koincidas kun “{0}”; la maxim proxima esas selektita e la libromarko ne chanjesis.
+3255	{0}, de {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	texto mankas
+3259	movita
+3260	Libromarko forigita: {0}
+3261	Libromarko rinomizita: {0}
+3262	La markizita texto di “{0}” ne plus esas en {1}.
+3263	{0}%
+3264	Lekto-progreso: {0}% dil libro · {1}
+3265	Lekto-progreso: apertez dokumento dil lekto-ordino
+3266	Adjuntar libromarko
+3267	Anotaji
+3268	Redaktar anotajo
+3269	Irar ad anotajo
+3270	Irar a libromarko
+3271	Forigar anotajo
+3272	Forigar libromarko
+3273	Montrar anotaji
+3274	La laboreyo montresas itere.
+3275	Neta skreno: movez la indikilo al supra bordo por la rubando; Escape restauras la laboreyo.
+3276	Noti en amba marjini
+3277	Noti en la sinistra marjino
+3278	Nula noto-marjino
+3279	Noti en la dextra marjino
+3280	Noto-marjini
+3281	Larjeso dil noto-marjino
+3282	Kolumni
+3283	Automatala kolumni
+3284	Kolumni: {0}
+3285	Un kolumno
+3286	Ruptar kolumni ye fonto-pagini
+3287	Unesme elektez plura kolumni od automatala kolumni.
+3288	Retro en kontenajo
+3289	Avane en kontenajo
+3290	Efacar inko-streki
+3291	Desegnar per markizilo
+3292	Desegnar per plumo
+3293	Desegnar per krayono
+3294	Sequanta fonto-pagino
+3295	Antea fonto-pagino
+3296	Komenco dil libro
+3297	Fino dil libro
+3298	Sequanta chapitro
+3299	Sequanta rubriko
+3300	Sequanta skreno

@@ -1,0 +1,300 @@
+5101	Linguo dil selektita elemento…
+5102	Apertez EPUB por komencar
+5103	La marko di BookProof havas nula vektoro-voyo.
+5104	La marko di BookProof devas uzar sua normala vido-buxo de 24 unaji.
+5105	La Serba interfaco-katalogo mankas en ca versiono.
+5106	{0} · {1}\n\nCa dokumento havas neaplikita klado. Konservar projeto inkluzas omna apertita kladi. Abandonar koncernas nur ca klado. Klozar nulatempe forigas la rezurso del EPUB.
+5107	Ca trovajo deskriptas aplikita kontenajo; lua fonto havas vartanta klado. Aplikez od abandonez ta klado ed exekutez Validigo, od uzez lua nuna diagnozi di fonto-sintaxo.
+5108	Netraktita objekto qua ne esas Exception: {0}
+5109	UTF-8
+5110	UTF-8 ye Aplikar
+5111	Validigo-profilo chanjita · validigo ed Exportacar uzas ol · konservez la projeto por retenar ol
+5112	Validigo: {0}
+5113	Vartez til la fino dil nuna operaco di utensilo o dokumento.
+5114	XHTML
+5115	La sistemo-klemtabulo ne esas disponebla.
+5116	Ca komando ne esas disponebla por la selektita fonto.
+5117	Remplasar…
+5118	La imajo ne povas dekodizesar.
+5119	Helpo-marki nur en la vidajo: · spaco, → tabulo, ° neruptebla spaco, ¬ mola streketo, ↵ lineo-rupto, ¶ fino di paragrafo. Kopiar ed exportacar retenas la originala texto.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Interfaco-linguo: {0} · la apertita laboreyo nun uzas ol · la libro-linguo ne chanjesis
+5123	Chanjar balizo
+5124	Texto-tiparo
+5125	Apertas…
+5126	Nuligita · la laboreyo havas nula nova rezulti til la sequanta rifreshigo
+5127	Komparas ed aranjas…
+5128	Validigas…
+5129	Montras la PDF-pagino…
+5130	Serchas…
+5131	la interfaco-ago
+5132	Serchar omnaloke (dufoye Shift); nur komandi: {0}
+5133	Desegnas la propra imprimita pagino-markili dil libro (doc-pagebreak) kun lia pagino-etiketi. BookProof nulatempe inventas pagino-rupti: libro sen markili montras nula.
+5134	macOS pozis ca nesignatita kopio di BookProof en quaranteno. Se vu fidas a lua fonto, ka permisar nur a ca kopio apertesar? [y/N]
+5135	Exekutez BookProof.sh en Terminal por examenar e permisar ca deskargita kopio ante apertar ol.
+5136	Lanso di BookProof nuligita.
+5137	macOS ne povis permisar ca kopio di BookProof. Kontrolez ka vu povas modifikar lua arkivuyo, lore itere exekutez BookProof.sh.
+5138	La pako di BookProof ne sucesis en la kontrolo di arkivo-integreso. Kontrolez la supra detali, lore deskargez ed extraktez nova kopio del oficala publikigo sur GitHub.
+5139	Programo-temo
+5140	Kategorio
+5141	{0} {1}
+5142	Validigo-trovaji segun kategorio: {0}
+5143	Listigar validigo-problemi di omna kategorii
+5144	Listigar nur validigo-problemi di {0}
+5145	Validigo nuligita · la lasta finita rezulto retenesas
+5146	Kladi ({0})
+5147	Minimigar fenestro
+5148	Maximigar o restaurar fenestro
+5149	Klozar fenestro
+5150	Linguo {0}
+5151	Rubando
+5152	Nula selektita texto
+5153	Sublineizas texto formatizita direte, per style-atributo o genitita formatizo-klaso, aparte de texto qua nur heredas nomizita stili. La marki nulatempe eniras la libro.
+5154	Markizas la texto qua diferas inter la komparata libri. Desaktivigar la marki retenas la komparo, lua filtrili e la selektita chanjo; la marki nulatempe eniras la libro.
+5155	Ka forigar {0} del projeto?
+5156	Aktualigar registraji de Zotero
+5157	Lineo-alteso
+5158	Elektez originala libro o PDF por komparar ol kun la revizuro
+5159	Redaktar
+5160	Komparar
+5161	Lekto
+5162	Imprimo / Komposto
+5163	Strukturo
+5164	Exameno / Linguo-kontrolo
+5165	Publikigo
+5166	Stili / Tipografio
+5167	Referi / Exploro
+5168	Acesebleso
+5169	Automatigo
+5170	Laboreyo-desegnilo
+5171	Laboreyo {0}
+5172	La laboreyo {0} ja esas apertita.
+5173	Trovar listigas loki ube la revizuro nomizas {0}: {1}.
+5174	Nevalida o duopla sercho-kategorio {0}.
+5175	Nevalida o duopla registrago en la programo-menuo por {0}.
+5176	Nevalida o duopla rubando-registrago por {0}.
+5177	La laboreyo-registrago por {0} mankas, esas duopla o nevalida.
+5178	Laboreyo nomizita {0}, o kun la sama identeso, ja retenesas. Ka remplasar ol, o retenar amba sub numerizita nomo?
+5179	Remplasar
+5180	Retenar amba
+5181	Ofras XHTML-nomi, atributi, klasi, ID e ligili dum tippar balizo. Nulo insertesas til ke vu elektas sugesto; {0}+Space sempre demandas sugesti.
+5182	Unesma lanso en macOS: exekutez BookProof.sh en Terminal. Ca versiono havas nula signaturo Apple Developer ID e ne esas notariizita. macOS forsan deskriptas nesignatita deskargita programo kom domajita. La lansilo kontrolas omna programo-arkivi en la pako, lore questionas ante forigar la quaranteno de nur ca BookProof.app. Aprobez nur deskargajo di qua vu fidas la fonto. Pos aprobo, BookProof.app povas apertesar normale.
+5183	Profilo
+5184	Pagino-aranjo
+5185	Bindo
+5186	Kolumni
+5187	Previdar
+5188	Ajusti
+5189	Tipari
+5190	Alineo
+5191	Interspaco
+5192	Texto-fluo
+5193	CSS e stili
+5194	Texto
+5195	Heuristiki
+5196	Strukturo
+5197	Transformar
+5198	Examenar
+5199	Kovrilo
+5200	Kontenajo ed indexo
+5201	Kuranta titoli
+5202	Produkto
+5203	Folio e bindo
+5204	Imprimenda intervalo
+5205	Antekontrolo
+5206	Imprimar
+5207	Elektar remplasanta kovrilo-imajo
+5208	Imprimo-prevido
+5209	Ca versiono ne inkluzas refero-utensili.
+5210	Ca versiono ne inkluzas Zotero.
+5211	Nevalida o duopla panelo-registrago por {0}.
+5212	Ca panelo ne esas instalita en ca versiono.
+5213	Komparar edituri
+5214	Importacar bibliografiala biblioteko
+5215	Refero-lokizili
+5216	Uzita fonti
+5217	Rifreshigar citaji e bibliografio
+5218	Fonto-koordinati
+5219	Konekto a Zotero
+5220	Konekto al ret-API di Zotero
+5221	La interfaco-katalogo {0} havas nula texto en {1}
+5222	EPUB 2 postulas ke la spino indikez NCX-artiklo dil manifesto.
+5223	La NCX di EPUB 2 devas kontenar navigado-mapo kun adminime un enskriburo.
+5224	EPUB 2 ne suportas ca XHTML-elementi: {0}.
+5225	EPUB 3 postulas exakte un manifesto-artiklo kun la proprajo nav.
+5226	La navigado-dokumento di EPUB 3 devas kontenar toc-navigado-elemento.
+5227	Valida OPF-pako esas necesa por ca EPUB-reguli.
+5228	La selektita reguli postulas pako-versiono {0}. Trovita: {1}.
+5229	Importacita stilfolii esas explicite examenenda; inkastrita rezursi ne queresas.
+5230	CSS-URL indikas loko exter la libro.
+5231	{0}: inspektez content- e counter-reguli aparte del lexikala difero.
+5232	Metadonaji: {0}
+5233	Chanjita
+5234	Nula retroligilo a ca refero.
+5235	Mankanta href
+5236	(nula ID)
+5237	La pagino ne povas ligesar per ID.
+5238	Adjuntez aria-label o title al pagino-markilo.
+5239	NOTO DIL ORIGINALO\n{0}\n\nNOTO DIL REVIZURO\n{1}
+5240	Pako-metadonaji
+5241	{0} · verifikez la poziciono dil markilo
+5242	{0}: markili: {1}. Distingita per dokumento ed ID.
+5243	Ruptita pednoto-refero
+5244	Ruptita interna ligilo
+5245	CSS celas kontenajo
+5246	CSS-importaco
+5247	CSS-analizo
+5248	Duopla ID
+5249	Konciliebleso di EPUB-kontenajo
+5250	EPUB-navigado
+5251	Versiono dil EPUB-pako
+5252	Evento-traktilo
+5253	Exekutebla URL
+5254	Extera CSS-rezurso
+5255	Extera rezurso
+5256	Pednoto adjuntita
+5257	Kuntexto dil pednoto-ankro chanjita
+5258	Pednoto-texti
+5259	Pednoto-etiketo chanjita
+5260	Pednoto movita
+5261	Pednoto movita aden la kuranta texto
+5262	Pednoto movita ek la kuranta texto
+5263	Pednoto-referi
+5264	Pednoto forigita
+5265	Texto di pednoto chanjita
+5266	Genitita CSS-kontenajo
+5267	Celita kontenajo
+5268	Importacar
+5269	Interna stilo
+5270	Mankanta retroligilo di pednoto
+5271	Mankanta stilfolio
+5272	Pagino-kuntexto chanjita
+5273	Pagino-ID mankas
+5274	Pagino-etiketo chanjita
+5275	Pagino-etiketo mankas
+5276	Skopo dil pagino-listo ne esas pagino-markilo
+5277	Pagino-markilo adjuntita
+5278	Pagino-markilo forigita
+5279	Repetita pagino-etiketo
+5280	Neaprobita atributo
+5281	Neaprobita klaso
+5282	Neaprobita CSS-proprajo
+5283	Neaprobita elemento
+5284	Neaprobita metadonaji
+5285	Nereferita pednoto
+5286	ANTEE\n{0}\n\nPOSE\n{1}
+5287	Tota libro
+5288	Nevalida profilo.
+5289	La aktiva validigo-profilo ne permisas la kopiita interna formatizo.
+5290	{0} e plusa: {1}
+5291	La aktiva validigo-profilo ne permisas {0}. Redaktez la kladi od explicite chanjez la profilo; la kladi retenesas.
+5292	Aplikar ca kladi enduktus {0}. Korektigez la kladi; oli retenesas e la libro ne chanjesis.
+5293	En la validigo-profilo mankas {0}.
+5294	La kopiita interna formatizo kontenas nesuportata marko.
+5295	Singla remplaso-rango bezonas exakte tri kolumni separita per tabuli.
+5296	La vorto {0} havas konfliktanta remplasi por {1}.
+5297	Desegnez sur paragrafo por adjuntar inko.
+5298	Enskribez valida linguo, un fonto-vorto ed uzebla remplaso.
+5299	Ligenda vorti devas esar nevakua, sen blankaji.
+5300	Enskribez nevakua termino qua kontenas literi.
+5301	La ajusti di tipografiala korektigo esas nevalida.
+5302	Enskribez nevakua segunlitera modelo e valida remplaso en la formo olda => nova.
+5303	La trovajo ne ofras ca remplaso.
+5304	Unesme selektez la anotenda texto.
+5305	Selektez adminime un explicita korektigo ante previdar.
+5306	Elektez valida linguo-kodo por korektigi di citosigni, vorto-ligo od OCR.
+5307	La sekreta konserveyo dil sistemo refuzis la demando o ne povis exekutar ol.
+5308	La sekreta konserveyo dil sistemo ne respondis ye justa tempo.
+5309	Nomo di aceso-donaji konsistas ek 1 til 64 ASCII-literi, cifri, streketi, sublinei o punti.
+5310	Ca sistemo ofras nula sekura konserveyo por aceso-donaji, do la sekretajo ne retenesis.
+5311	La refero-biblioteko respondis en formo quan BookProof ne lektas.
+5312	La refero-biblioteko dil labortabla programo lektesas nur de ca komputero.
+5313	La programo dil refero-biblioteko ne respondas en ca komputero.
+5314	Mea biblioteko
+5315	Ta refero-biblioteko ne esas un de ti quin ca provizero ofras.
+5316	La API-klefo di Zotero ne havas permiso lektar irga biblioteko.
+5317	API-klefo di Zotero konsistas nur ek literi e cifri.
+5318	Zotero refuzis la API-klefo. Ol ne itere sendesas til ke vu konektas per valida klefo.
+5319	Zotero demandis ke BookProof vartez ante itere questionar. Riprobez pos kelka minuti.
+5320	La ret-API di Zotero ne povas atingesar. Kontrolez la interreto-konekto.
+5321	Konektar
+5322	Deskonektar
+5323	Itere kontrolar
+5324	Serchas Zotero en ca komputero…
+5325	Zotero funcionas e lua biblioteko povas lektesar.
+5326	Zotero ne funcionas en ca komputero.
+5327	Startez Zotero 7 o plu nova, lore itere kontrolez.
+5328	Zotero funcionas, ma ne permisas ad altra programi lektar lua biblioteko.
+5329	En Zotero, apertez Settings, elektez Advanced ed aktivigez “Allow other applications on this computer to communicate with Zotero”, lore itere kontrolez.
+5330	Ca versiono di Zotero respondas en maniero quan BookProof ne lektas.
+5331	Aktualigez Zotero o BookProof, lore itere kontrolez.
+5332	Ulo altra respondis ibe ube Zotero askoltas.
+5333	Klozez la programo qua uzas la portuo 23119 o ristartez Zotero, lore itere kontrolez.
+5334	BookProof nur lektas de Zotero en ca komputero e nulatempe chanjas vua biblioteko. Deskonektar retenas omna registrajo e citajo qua ja esas en projeto.
+5335	Zotero esas konektita.
+5336	Zotero esas deskonektita; konservita citaji ne chanjesis.
+5337	Zotero Desktop povas konektesar nur en la labortabla programo.
+5338	Biblioteko
+5339	Kolektajo
+5340	Omna artikli
+5341	Serchar titolo, kreinto, yaro od identigilo
+5342	Charjar plusa
+5343	Adjuntar al projeto
+5344	Adjuntar {0} al projeto
+5345	Montrita registraji: {0} de {1}.
+5346	Zotero ne respondas. Montrita registraji lektita antee: {0} de {1}.
+5347	Zotero ne respondas, e nula antee lektita registrajo koincidas.
+5348	Nula registrajo koincidas.
+5349	{0} · en projeto
+5350	Unesme konektez Zotero.
+5351	Zotero ne respondas e lua biblioteki ankore ne lektesis. Kontrolez la konekto.
+5352	Registraji adjuntita al projeto: {0}; ja ibe: {1}; chanjita en Zotero e lasita por Aktualigar de Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero en la reto
+5355	{0} ({1})
+5356	Zotero refuzis la klefo. Montrita registraji lektita antee: {0} de {1}.
+5357	Zotero demandis ke BookProof vartez. Montrita registraji lektita antee: {0} de {1}.
+5358	Zotero ne povas lektesar nun, e nula antee lektita registrajo koincidas.
+5359	Kreez en zotero.org/settings/keys klefo qua darfas lektar vua biblioteko e la grupi de qui vu citas, lore glutinez ol hike. Skribo-permiso ne esas necesa.
+5360	API-klefo di Zotero
+5361	API-klefo di Zotero konsistas nur ek literi e cifri.
+5362	Questionas Zotero, quon ca klefo darfas lektar…
+5363	La ret-API di Zotero esas konektita kom {0}.
+5364	Zotero refuzis ca klefo: ol esas nekorekta, revokita o darfas lektar nula biblioteko. Ol ne itere sendesas; konektez per valida klefo.
+5365	Zotero demandis ke BookProof vartez ante itere questionar. Antee lektita registraji restas disponebla; rifreshigez pos kelka minuti.
+5366	La ret-API di Zotero ne povas atingesar. Antee lektita registraji restas disponebla; rifreshigez kande la konekto rivenos.
+5367	La ret-API di Zotero respondis en maniero quan BookProof ne lektas.
+5368	La ret-API di Zotero ne esas konektita.
+5369	Memorar la klefo en ca aparato
+5370	Ca aparato ofras a BookProof nula sekura konserveyo por aceso-donaji, do la klefo ne memoresos: ol retenesas nur til ke BookProof klozesas e nulatempe skribesas sur disko.
+5371	Memorita klefo retenesas en la sekura konserveyo di ca sistemo (Credential Manager, Keychain o Secret Service) til ke vu deskonektas, e sendesas a Zotero nur kande vu rifreshigas. Altrakaze la klefo retenesas nur til ke BookProof klozesas.
+5372	Nula Secret Service (exemple GNOME Keyring o KWallet) respondas per secret-tool en ca seciono di laboro, do la klefo ne memoresos: ol retenesas nur til ke BookProof klozesas e nulatempe skribesas sur disko.
+5373	BookProof nur lektas vua biblioteki di Zotero. Ol nulatempe sendas libro-texto e nulatempe chanjas vua biblioteko. Deskonektar forigas la klefo e retenas omna registrajo e citajo qua ja esas en projeto.
+5374	Klefo dil ret-API di Zotero esas memorita en ca aparato. Rifreshigez por konektar per ol.
+5375	La klefo memoresas en ca aparato til ke vu deskonektas.
+5376	La sekreta konserveyo dil sistemo refuzis retenar la klefo, do ol ne memoresos e duras nur til ke BookProof klozesas.
+5377	La sekreta konserveyo dil sistemo refuzis donar la memorita klefo, do nulo sendesis a Zotero. Permisez la aceso ed itere rifreshigez, o konektez per klefo.
+5378	La ret-API di Zotero esas deskonektita, ma la sekreta konserveyo dil sistemo refuzis forigar la klefo. BookProof ne itere uzos ol; forigez ibe la enskriburo “{0}”.
+5379	La ret-API di Zotero esas deskonektita e lua klefo forigita; konservita citaji ne chanjesis.
+5380	Nula klefo dil ret-API di Zotero esas konservita. Konektez per klefo.
+5381	Unesme konektez la ret-API di Zotero.
+5382	La ret-API di Zotero povas konektesar nur en la labortabla programo.
+5383	La projeto havas nula registraji lektita de Zotero.
+5384	Chanjita en Zotero: {0}; ne chanjita: {1}; ne plus en lia biblioteko: {2}; ne lektita: {3}. Aktualigar remplasas nur la chanjita registraji, kom un pazo di Desfacar, e retenas la ceteri quale konservita.
+5385	Registraji dil projeto
+5386	Aktualigar
+5387	Aktualigar {0}
+5388	chanjita en Zotero: {0}
+5389	ne chanjita
+5390	ne plus en sua Zotero-biblioteko; la konservita registrajo restas
+5391	ne lektita, pro ke lua biblioteko ne povis lektesar; la konservita registrajo restas
+5392	Registraji aktualigita de Zotero: {0}; ne plus ibe: {1}, ne lektita: {2}, amba retenita quale konservita. Rifreshigar riproduktas la citaji.
+5393	tipo
+5394	titolo
+5395	dato
+5396	edituro
+5397	linguo
+5398	kontenanto
+5399	kreinti
+5400	versiono

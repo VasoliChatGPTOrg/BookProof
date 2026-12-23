@@ -1,0 +1,300 @@
+3301	Caput prius
+3302	Inscriptio prior
+3303	Conspectus prior
+3304	Capita
+3305	Conspectus purus
+3306	Pinge
+3307	Fluxus
+3308	Cerula
+3309	Margines
+3310	Itinera
+3311	Lectio
+3312	Iudicium
+3313	Paginae fontis
+3314	Notae scripti
+3315	Linea subducta
+3316	Margo notarum angustior
+3317	Margo notarum latior
+3318	Aperi rem scriptam, ut locum notes.
+3319	Hoc primum caput libri est.
+3320	Hoc postremum caput libri est.
+3321	Prius aperi aspectum legendi alicuius documenti.
+3322	Elige locum notatum.
+3323	Elige adnotationem.
+3324	Prius elige scriptum, quod adnotes.
+3325	In libro nulla pagina fontis sequitur.
+3326	In libro nulla pagina fontis antecedit.
+3327	Hic liber nec indicem paginarum nec signa paginarum habet.
+3328	Paginae numeri {1}: {0}
+3329	Pagina fontis {0} · {1} ex {2}
+3330	Paginae fontis mutatae sunt; delige paginam iterum.
+3331	Index operum
+3332	Inscriptio
+3333	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta loco scribendi in {1} inserit; una actio est, quam rescindere potes.
+3334	Opera: {0} · testimonia coniuncta: {1}
+3335	Testimonia coniuncta, quae omittuntur, quia verba eorum in ordine legendi (spina) iam non sunt: {0}.
+3336	Opera
+3337	… et alia opera: {0}.
+3338	Insere indicem operum
+3339	Index operum in adversaria insertus est (opera: {0}).
+3340	Dum colloquium indicis operum apertum est, documentum aut locus scribendi mutatus est; itaque nihil insertum est.
+3341	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta post ultimum membrum documenti {1} inserit; una mutatio est, quam rescindere potes.
+3342	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta in novo documento post {1} inserit; una mutatio est, quam rescindere potes.
+3343	Index operum in {1} insertus est (opera: {0}).
+3344	Gradus inscriptionis
+3345	Inscriptio {0}
+3346	Sedes
+3347	Loco scribendi
+3348	In fine libri
+3349	In documento suo
+3350	Haec constituta cum incepto servantur. Iusso “Redintegra testimonia” utere, ut mutationes in indice operum iam confecto adhibeas et testimonia eius simul renoves.
+3351	Adde has notationes, etiamsi non laudantur
+3352	Prius coniunge testimonium aut elige notationes in constitutis indicis operum.
+3353	Pone locum scribendi in capite, quod in ordine legendi libri sit, aut delige aliam sedem in constitutis indicis operum.
+3354	Forma testimoniorum: {0}. {1} Ratio incepti {2} hoc constituit; ut id mutes, aliam rationem delige sub “Ratio testimoniorum”.
+3355	Testimonia in notis imis ponuntur.
+3356	Testimonia in scripto manent.
+3357	{0} indicem operum non definit; itaque, dum haec ratio incepti est, index operum inseri non potest.
+3358	Sedes: {0}
+3359	Utere constitutis
+3360	Constituta indicis operum in incepto servata sunt. Liber idem manet, donec index operum inseratur aut redintegretur.
+3361	Quaere rationes
+3362	Rationes testimoniorum
+3363	Nulla ratio congruit.
+3364	Importa fasciculum CSL…
+3365	Fasciculus rationis adhiberi non potest: {0}
+3366	{0} (importata)
+3367	{0} · ratio incepti
+3368	Lingua testimoniorum
+3369	Usitata rationis
+3370	Anglica (Civitates Foederatae)
+3371	Serbica (litterae Latinae)
+3372	Serbica (litterae Cyrillicae)
+3373	{0} · {1} · renovata {2}
+3374	Ratio cum BookProof data
+3375	E fasciculo huius machinae importata et in incepto servata
+3376	auctor et annus
+3377	auctor
+3378	numeri
+3379	appellatio
+3380	notae
+3381	forma testimoniorum non declarata
+3382	Ratio cum BookProof data mutata est, ex quo inceptum eam delegit (forma servata {0}). Si ea iterum uteris, forma praesens servatur.
+3383	Prospectus omnes partes rationis, quibus utitur, ostendit.
+3384	In prospectu non ostenduntur (numerus: {0}):
+3385	Delige rationem, ut testimonia et indicem operum prospicias.
+3386	Testimonia in libro (prima {0} ex {1})
+3387	Liber nondum testimonia coniuncta habet; index operum primas notationes bibliothecae ostendit.
+3388	Inceptum nulla opera laudata habet, quae prospiciantur.
+3389	Haec ratio indicem operum non definit.
+3390	Prospectus parari non potuit: {0}
+3391	Utere ratione
+3392	Ratio testimoniorum incepti iam est {0}. Verba testimoniorum in libro eadem manent.
+3393	Testimonia et indicem operum a BookProof confecta iterum scribit ratione {0} ({1}), ordine legendi libri praesenti, ut numeri, loci, litterae annis additae librum sequantur. Scripta coniuncta et testimonia a te mutata manent, ut scripta sunt. Nihil mutatur, donec redintegrationem adhibeas; una actio est, quam rescindere potes.
+3394	Mutationes: {0}; documenta: {1}.
+3395	Testimonia et index operum confecta iam rationi incepti et ordini legendi libri respondent.
+3396	Testimonium {0} · {1}#{2}
+3397	Opus indicis {0} · {1}#{2}
+3398	Lingua indicis operum · {0}#{1}
+3399	Inscriptio indicis operum · {0}#{1}
+3400	Numerus notae testimonii {0} · {1}#{2}
+3401	Testimonium {0} in notam imam transit · {1}#{2}
+3402	Testimonium {0} e nota ima in scriptum transit · {1}#{2}
+3403	Ante: {0}
+3404	Post: {0}
+3405	(nihil)
+3406	Manent, ut scripta sunt
+3407	Omnia testimonia confecta et index operum redintegrari possunt.
+3408	Scriptum coniunctum in {0}#{1} manet “{2}”; ratio scribit “{3}”.
+3409	Testimonium confectum in {0}#{1} a te in “{2}” mutatum est et manet; ratio scribit “{3}”.
+3410	Testimonium confectum in {0}#{1} intra scriptum testimonii coniuncti est et manet “{2}”; ratio scribit “{3}”.
+3411	Ratio pro {0}#{1} nihil scribit; itaque manet, ut scriptum est.
+3412	Index operum confectus in {0}#{1} alia praeter opera confecta continet et manet, ut scriptus est.
+3413	Index operum confectus in {0}#{1} ab inscriptione simplici non incipit; itaque inscriptio “{2}” manet, ut scripta est, neque “{3}” servata substituitur.
+3414	Nota ima testimonii confecti in {0}#{1} plura quam testimonium “{2}” continet et manet, ut scripta est; ratio in scripto “{3}” scribit.
+3415	Adhibe redintegrationem
+3416	Testimonia et opera indicis redintegrata: {0}; documenta: {1}.
+3417	Redintegrando recognitio mutatur. Elige documentum recognitionis; exemplar et PDF tantum legenda sunt.
+3418	Bibliotheca operum in BookProof in mensa tua posito importari potest.
+3419	Bibliotheca huius machinae
+3420	Bibliotheca incepti
+3421	Delige, quo importes
+3422	Quo importetur
+3423	Notationes: {0} · Importandae: {1} · Bis positae: {2} · Pugnantes: {3} · Vitiosae: {4}. Solae novae notationes importantur.
+3424	Notationes operum importatae: {0}.
+3425	Dum importas, bibliotheca huius machinae mutata est. Importa iterum, ut notationes praesentes videas.
+3426	Bibliotheca operum huius machinae legi non potuit.
+3427	Prius importa bibliothecam operum in inceptum.
+3428	“{0}” verbis non mutatis coniunctum est (notationes: {1}).
+3429	Reperi notationem
+3430	Notationes operum
+3431	Sine loco operis
+3432	Locus operis
+3433	Numerus loci operis
+3434	Pagina
+3435	Caput
+3436	Pars
+3437	Particula
+3438	Volumen
+3439	Coniunge
+3440	Scriptum testimonii “{0}” in {1}. Verba eius non mutantur.
+3441	editio {0}
+3442	In hoc incepto nulla testimonia coniuncta sunt.
+3443	Quae disiungantur
+3444	Testimonia in parte electa
+3445	Testimonia in hoc documento
+3446	Omnia testimonia libri
+3447	Disiunge
+3448	Sola vincula ad notationes bibliothecae tolluntur. Verba testimoniorum, index operum, notae, ID, notationes eadem manent.
+3449	Vincula testimoniorum tollenda: {0}.
+3450	Vincula testimoniorum sublata: {0}; scriptum idem manet.
+3451	Notationes laudatae, ordine suo
+3452	Verba antecedentia
+3453	Verba sequentia
+3454	Omitte auctorem
+3455	Move sursum
+3456	Move deorsum
+3457	Tolle
+3458	Adde
+3459	In parte electa non est unum testimonium coniunctum. Elige id aut scriptum iusso “Coniunge, quod exstat” coniunge.
+3460	“{0}” renovatum est (notationes laudatae: {1}); scriptum idem manet.
+3461	Loco scribendi in {0}. Testimonium lingua scripti sui “{1}” scribitur.
+3462	Scriptum electum: “{0}”
+3463	Scriptum electum
+3464	Serva id et testimonium loco scribendi adde
+3465	Substitue pro eo testimonium
+3466	Adde notationem, ut testimonium videas.
+3467	Insere
+3468	Dum testimonium componitur, locus scribendi aut adversaria aut bibliotheca mutata est. Nihil insertum est; adde id iterum.
+3469	Pars electa aut adversaria aut bibliotheca mutata est. Elige testimonium iterum, ut id coniungas.
+3470	Testimonium “{0}” in {1} insertum est.
+3471	Notationes ipsius incepti. Nihil e bibliotheca in rete posita legitur. Bis premendo locum adis, qui notationem laudat.
+3472	Notationes: {0} · laudatae: {1} · non laudatae: {2} · testimonia: {3} · loci non reperti: {4}
+3473	Opera
+3474	Loci, qui opus laudant
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	scriptum laudans in libro iam non est
+3479	scriptum laudans ab eodem scripto vicino iam discerni non potest
+3480	scriptum laudans mutatum est
+3481	Adi testimonium
+3482	Testimonium in {0} apertum est.
+3483	Testimonium in scripto praesenti reperiri non potuit. Inspice fontem et mutationes suspensas.
+3484	Hoc opus in recognitione non laudatur.
+3485	Quaere opera
+3486	Ex {0}, bibliotheca {1}
+3487	Testimonia: {0}
+3488	Non laudatum
+3489	Opera incepti leguntur…
+3490	Nullum opus congruit.
+3491	Lauda hoc opus…
+3492	Muta testimonium…
+3493	Vinculum inter testimonium et opus eius tollit. Scriptum libri idem manet.
+3494	Index operum
+3495	Index operum confectus in {0} est.
+3496	Liber indicem operum confectum non habet.
+3497	Adi indicem operum
+3498	Index operum in {0} apertus est.
+3499	Sume numeros editionis e scripto imaginum, compara singulos cum pagina imaginis sua, tum comproba aut corrige. Numeri visi et coniecti incerti manent, donec eos comprobes; imagines ipsae tantum leguntur.
+3500	Ratio numerorum
+3501	Prius defini rationem numerorum imaginum: nomen et praefixum, quod ante numeros impressum est (A, B), aut nullum praefixum, si numeri paginarum editionis sunt.
+3502	Nomen rationis
+3503	Praefixum numerorum
+3504	Defini rationem
+3505	Importa ex imaginibus
+3506	Comproba
+3507	Corrige numerum
+3508	Adde in hac pagina imaginis
+3509	Appellatio
+3510	Ostende in imagine et scripto
+3511	Numeri editionis
+3512	Numerus electus
+3513	Numeri editionis: {0}; visi {1}, coniecti {2}, comprobati {3}, sine origine {4} · incerti {5} · sine loco {6}
+3514	visus
+3515	coniectus
+3516	comprobatus
+3517	sine origine
+3518	Pagina PDF {0}
+3519	impressa {0}
+3520	numerus paginae impressus non lectus
+3521	sine pagina imaginis
+3522	ex aliis imaginibus
+3523	lectum “{0}”
+3524	lectum etiam {0}
+3525	numerus iteratus
+3526	{0}: “{1}”
+3527	in scripto non positus
+3528	locus in scripto amissus
+3529	Importatum ex {0}: additi {1}, iam sumpti {2}, cum locis notis congruentes {3}, pugnantes {4}, sine loco {5}.
+3530	Numeri huius rationis a numeris communibus in imaginibus discerni non possunt; adde eos in pagina imaginis sua.
+3531	Imagines scriptum non habent, e quo numeri legantur; adde eos in pagina imaginis sua.
+3532	{0} ad imaginem comprobatus est.
+3533	{0} correctus et comprobatus est.
+3534	{0} in pagina PDF {1} additus est.
+3535	Ratio {0} definita est.
+3536	“{0}” numerus huius rationis non est.
+3537	{0} in pagina PDF {1} ostenditur.
+3538	Liber aut imagines aut rationes numerorum mutatae sunt; nihil ostensum est.
+3539	Reperi numerum traditum, velut A51, B75, 514a aut A51–53, in rationibus numerorum huius incepti. Loci operis ex solo scripto ducuntur: nec fluxu novo nec formis litterarum nec amplitudine nec aspectu legendi nec norma imprimendi mutantur, neque iidem sunt ac signa paginarum libri aut numeri paginarum in imprimendo facti. Exscribe verba electa cum loco eorum, aut exporta exemplum EPUB, quod numeros unius rationis ostendat.
+3540	Ratio
+3541	Omnes rationes
+3542	Locus operis
+3543	Reperi
+3544	Eventus
+3545	Ostende in scripto
+3546	Verba laudata
+3547	Exscribe verba laudata
+3548	Ostende in versu nuntiorum numeros loci scribendi
+3549	Quod de versu nuntiorum delegisti, servatum non est: hoc inceptum constituta numerorum a recentiore forma BookProof habet.
+3550	Ostende numeros iuxta scriptum in fonte et specie
+3551	Quod de numeris iuxta scriptum ostendendis delegisti, servatum non est: hoc inceptum constituta numerorum a recentiore forma BookProof habet.
+3552	Scribe rationem etiam ut indicem paginarum EPUB (solum si paginas unius editionis numerat)
+3553	Exporta EPUB cum numeris…
+3554	Nulla ratio delecta “{0}” ut numerum aut tractum legit.
+3555	Reperti {0}, ambigui {1}, non integri {2}, sine loco {3}, absentes {4}.
+3556	{0} · {1} · repertus ad “{2}” in {3}
+3557	{0} · {1} · ambiguus: {2} ad “{3}” in {4}
+3558	{0} · {1} · tractus non integer: {2} ad “{3}” in {4}
+3559	{0} · {1} · notus, sed in scripto non positus ({2})
+3560	{0} · {1} · nullus numerus editionis ita appellatur
+3561	In parte electa: {0}
+3562	Nullus numerus editionis partem electam continet.
+3563	Prius defini rationem numerorum in “Numeri editionis”.
+3564	Dum loci operis aperti sunt, liber aut rationes numerorum mutatae sunt. Aperi eos iterum.
+3565	{0} in {1} ostenditur.
+3566	“{0}” ({1})
+3567	Elige scriptum in recognitione, priusquam locos operis aperias, ut id cum loco suo laudes.
+3568	{0} in ratione sua iteratus aut incertus est; inspice eum, priusquam laudes.
+3569	Nullus numerus rationis {0} partem electam continet.
+3570	Nulla ratio delecta numerum habet, qui partem electam contineat; itaque nullus locus operis est, qui exscribatur.
+3571	Exscriptum: {0}
+3572	Exemplum EPUB cum signis numerorum rationis {1} exportatum est (signa: {0}; in indice paginarum: {2}). Inceptum et recognitio eius eadem manent.
+3573	Signa, quae liber iam habet, servata nec iterum scripta: {0}.
+3574	Numeri sine loco in scripto, qui omissi sunt: {0}; numeri iterati aut incerti, qui paginas non significant: {1}; signa in initio elementi sui posita: {2}.
+3575	Liber iam indicem paginarum aut signa paginarum habet, quae servata sunt; numeri signa tantum sunt, quae legi possint.
+3576	{0} numeri operis ipsius traditi sunt potius quam paginae unius editionis; itaque index paginarum scriptus non est.
+3577	Liber documentum viarum non habet; itaque index paginarum scriptus non est.
+3578	Compara numerum traditum, velut 1094a1 aut A19, in recognitione, exemplari, imaginibus. Iidem numeri unius rationis statim congruunt; ad aliam rationem non nisi per congruentias a te confirmatas pervenitur, numquam per scripta similia. Numeri absentes, iterati, incerti, pluribus respondentes, pugnantes enumerantur, non coniectantur. Cum locus ostenditur, sola area exempli eius movetur.
+3579	Exempla comparanda
+3580	Imago paginae
+3581	Compara
+3582	Delige saltem unum exemplum, quod compares.
+3583	Certi {0}, ambigui {1}, non integri {2}, sine loco {3}, absentes {4}, pugnantes {5}.
+3584	Unus locus operis pluribus respondet in: {0}; delige locum.
+3585	“{0}” non est locus operis rationis delectae.
+3586	Relatum est: {0} respondet {1}. Iusso “Rescinde” tollitur.
+3587	Congruentia {0} = {1} sublata est. Iusso “Rescinde” restituitur.
+3588	{0} ({1})
+3589	idem numerus
+3590	congruentia confirmata: {0}
+3591	nihil, quo nitatur, declaratum est
+3592	(plus aut minus continet quam locus operis comparatus)
+3593	ad “{0}” in {1}
+3594	in paginis imaginum {0}–{1}
+3595	in pagina imaginis {0}
+3596	certus {0}
+3597	cum loco operis comparato pugnat, repertus {0}
+3598	ambiguus: loci {0}, nullus delectus
+3599	non integer: finis tractus positus non est
+3600	notus, sed in hoc exemplo non positus

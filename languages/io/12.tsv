@@ -1,0 +1,300 @@
+3301	Antea chapitro
+3302	Antea rubriko
+3303	Antea skreno
+3304	Chapitri
+3305	Neta skreno
+3306	Desegnar
+3307	Fluo
+3308	Kolormarko
+3309	Marjini
+3310	Navigo
+3311	Lektado
+3312	Exameno
+3313	Fonto-pagini
+3314	Texto-marki
+3315	Sublineizar
+3316	Plu streta noto-marjino
+3317	Plu larja noto-marjino
+3318	Apertez texto-rezurso por adjuntar libromarko.
+3319	To esas la unesma chapitro dil libro.
+3320	To esas la lasta chapitro dil libro.
+3321	Unesme apertez la lekto-vidajo di dokumento.
+3322	Selektez libromarko.
+3323	Selektez anotajo.
+3324	Unesme selektez la texto anotenda.
+3325	Ne esas plu posa fonto-pagino en la libro.
+3326	Ne esas plu antea fonto-pagino en la libro.
+3327	Ca libro havas nula pagino-listo e nula pagino-markili.
+3328	Pagini kun la etiketo {1}: {0}
+3329	Fonto-pagino {0} · {1} de {2}
+3330	La fonto-pagini chanjesis; elektez itere la pagino.
+3331	Bibliografio
+3332	Rubriko
+3333	Insertas la citita ed explicite inkluzita registraji, formatizita segun {0}, ye la kursoro en {1} kom un desfacebla redakto.
+3334	Enskriburi: {0} · ligita citaji: {1}
+3335	Ligita citaji omisita, pro ke lia texto ne plus esas en la lekto-ordino (spino) dil libro: {0}.
+3336	Enskriburi
+3337	… e plusa enskriburi: {0}.
+3338	Insertar bibliografio
+3339	La bibliografio insertesis en la klado; enskriburi: {0}.
+3340	La dokumento o la kursoro chanjesis dum ke la bibliografio-dialogo esis apertita, do nulo insertesis.
+3341	Insertas la citita ed explicite inkluzita registraji, formatizita segun {0}, dop la lasta bloko di {1} kom un desfacebla chanjo.
+3342	Insertas la citita ed explicite inkluzita registraji, formatizita segun {0}, en nova dokumento dop {1} kom un desfacebla chanjo.
+3343	La bibliografio insertesis en {1}; enskriburi: {0}.
+3344	Rubriko-nivelo
+3345	Rubriko {0}
+3346	Plaso
+3347	Ye la kursoro
+3348	Ye la fino dil libro
+3349	En propra dokumento
+3350	Ca ajusti konservesas kun la projeto. Uzez Rifreshigar citaji por aplikar chanji al existanta genitita bibliografio ed aktualigar lua citaji en la sama pazo.
+3351	Inkluzar anke ca registraji kande oli ne citesas
+3352	Unesme ligez citajo o selektez registraji en la bibliografio-ajusti.
+3353	Pozez la kursoro en chapitro dil lekto-ordino dil libro, od elektez altra plaso en la bibliografio-ajusti.
+3354	Citajo-formato: {0}. {1} La projeto-stilo {2} decidas lo; elektez altra stilo sub Cito-stilo por chanjar ol.
+3355	Citaji iras en pednoti.
+3356	Citaji restas en la texto.
+3357	{0} definas nula bibliografio, do Insertar bibliografio refuzesas tam longe kam ol esas la projeto-stilo.
+3358	Plaso: {0}
+3359	Uzar ajusti
+3360	La bibliografio-ajusti esas konservita en la projeto. La libro ne chanjesas til ke Insertar bibliografio o Rifreshigar uzas oli.
+3361	Serchar stili
+3362	Cito-stili
+3363	Nula stilo koincidas kun la sercho.
+3364	Importacar CSL-arkivo…
+3365	La stilo-arkivo ne povas uzesar: {0}
+3366	{0} (importacita)
+3367	{0} · projeto-stilo
+3368	Linguo di citaji
+3369	Normala linguo dil stilo
+3370	Angla (Usa)
+3371	Serbiana (Latina)
+3372	Serbiana (Cirila)
+3373	{0} · {1} · aktualigita {2}
+3374	Kunfurnisita stilo
+3375	Importacita de lokala arkivo e retenita en la projeto
+3376	autoro-dato
+3377	autoro
+3378	ciferala
+3379	etiketo
+3380	noti
+3381	citajo-formato ne indikita
+3382	La kunfurnisita stilo chanjesis depos ke la projeto elektis ol (konservita versiono {0}). Riuzar ol konservas la nuna versiono.
+3383	La prevido montras omna parti dil stilo quin ol uzas.
+3384	Kozi quin la prevido ne montras: {0}
+3385	Elektez stilo por previdar la citaji e la bibliografio.
+3386	Citaji en la libro (unesma {0} de {1})
+3387	La libro ankore havas nula ligita citaji; la bibliografio montras la unesma registraji dil biblioteko.
+3388	La projeto havas nula referi previdenda.
+3389	Ca stilo definas nula bibliografio.
+3390	La prevido ne povis facesar: {0}
+3391	Uzar stilo
+3392	La cito-stilo dil projeto nun esas {0}. La citajo-texto en la libro ne chanjesis.
+3393	Riformatizas la citaji genitita da BookProof e la genitita bibliografio segun {0} ({1}), en la nuna lekto-ordino dil libro, por ke lia numeri, pozicioni e yaro-sufixi sequez la libro. La texto di ligita citaji e genitita citaji quin vu redaktis restas quale skribita. Nulo chanjesas ante ke vu aplikas la rifreshigo, qua esas un desfacebla redakto.
+3394	Chanji: {0}; dokumenti: {1}.
+3395	La genitita citaji e bibliografio ja koincidas kun la projeto-stilo e la lekto-ordino dil libro.
+3396	Citajo {0} · {1}#{2}
+3397	Bibliografio-enskriburo {0} · {1}#{2}
+3398	Linguo dil bibliografio · {0}#{1}
+3399	Rubriko dil bibliografio · {0}#{1}
+3400	Noto-numero dil citajo {0} · {1}#{2}
+3401	La citajo {0} movesas aden pednoto · {1}#{2}
+3402	La citajo {0} movesas de sua pednoto aden la texto · {1}#{2}
+3403	Ante: {0}
+3404	Pos: {0}
+3405	(nula)
+3406	Retenita quale skribita
+3407	Omna genitita citaji e la bibliografio povas rifreshigesar.
+3408	La ligita texto ye {0}#{1} restas “{2}”; la stilo donas “{3}”.
+3409	La genitita citajo ye {0}#{1} redaktesis a “{2}” e restas; la stilo donas “{3}”.
+3410	La genitita citajo ye {0}#{1} jacas en ligita citajo-texto e restas “{2}”; la stilo donas “{3}”.
+3411	La stilo donas nula texto por {0}#{1}, qua restas quale skribita.
+3412	La genitita bibliografio ye {0}#{1} kontenas altro kam sua genitita enskriburi e restas quale skribita.
+3413	La genitita bibliografio ye {0}#{1} ne komencas per rubriko di simpla texto, do lua rubriko “{2}” restas quale skribita vice la konservita “{3}”.
+3414	La pednoto dil genitita citajo ye {0}#{1} kontenas plu kam la citajo “{2}” e restas quale skribita; la stilo donas “{3}” en la texto.
+3415	Aplikar rifreshigo
+3416	Rifreshigita citaji e bibliografio-enskriburi: {0}; dokumenti: {1}.
+3417	Rifreshigar chanjas la Revizuro. Selektez dokumento dil Revizuro; la Originalo e la PDF esas nur lektebla.
+3418	Importacar bibliografiala biblioteko esas disponebla en la programo por komputero.
+3419	Lokala biblioteko
+3420	Projeto-biblioteko
+3421	Elektez destineyo
+3422	Destineyo dil importaco
+3423	Registraji: {0} · Importacenda: {1} · Duopli: {2} · Konflikti: {3} · Nevalida: {4}. Nur nova registraji importacesos.
+3424	Importacita bibliografiala registraji: {0}.
+3425	La lokala biblioteko chanjesis dum ke la importaco esis apertita. Rikomencez la importaco por vidar la nuna registraji.
+3426	La lokala bibliografiala biblioteko ne povis lektesar.
+3427	Unesme importacez bibliografiala biblioteko aden la projeto.
+3428	“{0}” ligesis sen chanjar lua texto; registraji: {1}.
+3429	Trovar registrajo
+3430	Bibliografiala registraji
+3431	Nula lokizilo
+3432	Lokizilo
+3433	Valoro dil lokizilo
+3434	Pagino
+3435	Chapitro
+3436	Seciono
+3437	Paragrafo
+3438	Volumo
+3439	Ligar
+3440	Citajo-texto “{0}” en {1}. La texto ne riskribesas.
+3441	edituro {0}
+3442	Nula citaji esas ligita en ca projeto.
+3443	Desligar
+3444	Citaji ye la selekto
+3445	Citaji en ca dokumento
+3446	Omna citaji en la libro
+3447	Desligar
+3448	Nur la ligili a registraji dil biblioteko forigesas. La citajo-texto, bibliografio, noti, ID e registraji restas quale oli esas.
+3449	Citajo-ligili forigota: {0}.
+3450	Forigita citajo-ligili: {0}; la texto ne chanjesis.
+3451	Citita registraji, segun ordino
+3452	Prefixo
+3453	Sufixo
+3454	Omisar autoro
+3455	Movar adsupre
+3456	Movar adinfre
+3457	Forigar
+3458	Adjuntar
+3459	Ne esas unika ligita citajo ye la selekto. Selektez ol, o ligez la texto per Ligar existanta.
+3460	“{0}” aktualigesis; citita registraji: {1}; la texto ne chanjesis.
+3461	Ye la kursoro en {0}. La citajo formatizesas en la linguo “{1}” di sua texto.
+3462	Selektita texto: “{0}”
+3463	Selektita texto
+3464	Retenar ol ed adjuntar la citajo ye la kursoro
+3465	Remplasar ol per la citajo
+3466	Adjuntez registrajo por vidar la citajo.
+3467	Insertar
+3468	La kursoro, la klado o la biblioteko chanjesis dum la kompozo dil citajo. Nulo insertesis; adjuntez ol itere.
+3469	La selekto, la klado o la biblioteko chanjesis. Selektez itere la citajo por ligar ol.
+3470	La citajo “{0}” insertesis en {1}.
+3471	La registraji dil propra biblioteko di ca projeto. Nulo lektesas de reto-biblioteko. Dufoya kliko iras al loko qua citas la registrajo.
+3472	Registraji: {0} · citita: {1} · ne citita: {2} · citaji: {3} · loki ne trovita: {4}
+3473	Fonti
+3474	Loki qui citas la fonto
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	la citita texto ne plus esas en la libro
+3479	la citita texto ne plus povas distingesar de la sama texto proxime
+3480	la citita texto chanjesis
+3481	Irar a citajo
+3482	La citajo apertesis en {0}.
+3483	La citajo ne povis trovesar en la nuna texto. Kontrolez la fonto e vartanta redakti.
+3484	Ca fonto ne citesas en la revizuro.
+3485	Serchar la fonti
+3486	De {0}, biblioteko {1}
+3487	Citaji: {0}
+3488	Ne citita
+3489	Lektado dil fonti dil projeto…
+3490	Nula fonto koincidas kun la sercho.
+3491	Citar ca fonto…
+3492	Redaktar citajo…
+3493	Forigas la ligilo inter la citajo e lua fonto. La texto dil libro restas sama.
+3494	Bibliografio
+3495	La genitita bibliografio esas en {0}.
+3496	La libro havas nula genitita bibliografio.
+3497	Irar a bibliografio
+3498	La bibliografio apertesis en {0}.
+3499	Kaptez refero-markili de la texto-strato dil skanuro, komparez singla kun lua skanita pagino, pose verifikez o korektigez ol. Observita e deduktita etiketi restas nekonfirmita til ke vu verifikas oli; la skanuro ipsa nur lektesas.
+3500	Refero-sistemo
+3501	Unesme definez sistemo por la skanuro: nomo e la prefixo imprimita avan lua nombri (A, B), o nula prefixo por la imprimita pagino-numeri dil edituro.
+3502	Nomo dil sistemo
+3503	Prefixo dil markilo
+3504	Definar sistemo
+3505	Importacar de skanuro
+3506	Verifikar
+3507	Korektigar etiketo
+3508	Adjuntar sur ca skanita pagino
+3509	Etiketo
+3510	Montrar en skanuro e texto
+3511	Koordinati
+3512	Selektita koordinato
+3513	Koordinati: {0}: observita {1}, deduktita {2}, verifikita {3}, sen origino {4} · necerta {5} · ne lokizita {6}
+3514	observita
+3515	deduktita
+3516	verifikita
+3517	sen origino
+3518	PDF-pagino {0}
+3519	imprimita {0}
+3520	nula imprimita pagino lektita
+3521	nula skanita pagino
+3522	de altra skanuro
+3523	lektita kom “{0}”
+3524	anke lektita kom {0}
+3525	etiketo repetita
+3526	{0}: “{1}”
+3527	ne lokizita en la texto
+3528	loko perdita en la texto
+3529	Importacita de {0}: adjuntita {1}, ja kaptita {2}, konkordanta kun existanta loki {3}, konfliktanta kun oli {4}, ne lokizita {5}.
+3530	Etiketi di ca sistemo ne povas distingesar de ordinara nombri en la skanuro; adjuntez oli sur lia skanita pagino.
+3531	La skanuro havas nula texto-strato de qua markili povus lektesar; adjuntez etiketi sur lia skanita pagino.
+3532	{0} esas verifikita kompare kun la skanuro.
+3533	{0} esas korektigita e verifikita.
+3534	{0} adjuntesis sur la PDF-pagino {1}.
+3535	La sistemo {0} esas definita.
+3536	“{0}” ne esas etiketo di ca sistemo.
+3537	{0} montresas sur la PDF-pagino {1}.
+3538	La libro, la skanuro o la refero-sistemi chanjesis; nulo montresis.
+3539	Trovez kanonala refero quale A51, B75, 514a od A51–53 en la refero-sistemi di ca projeto. Lokizili venas nur de la texto: rifluigo, tipari, zoomo, la lekto-vidajo e la imprimo-profilo ne chanjas oli, ed oli esas nek la fonto-pagino-markili dil libro nek genitita imprimo-pagino-numeri. Kopiez la selektita citita texto kun lua lokizilo, od exportacez EPUB-kopio qua montras la referi di un sistemo.
+3540	Sistemo
+3541	Omna sistemi
+3542	Lokizilo
+3543	Trovar
+3544	Rezulti
+3545	Montrar en texto
+3546	Citita texto
+3547	Kopiar citita texto
+3548	Montrar la referi ye la kursoro en la stando-strio
+3549	La elekto pri la stando-strio ne retenesis: ca projeto kontenas refero-vidajo-ajusti de plu nova versiono di BookProof.
+3550	Montrar la refero-etiketi apud la texto en Kodo ed Aspekto
+3551	La elekto montrar etiketi apud la texto ne retenesis: ca projeto kontenas refero-vidajo-ajusti de plu nova versiono di BookProof.
+3552	Skribar la sistemo anke kom la EPUB-pagino-listo (nur pagini di un fonto-edituro)
+3553	Exportacar EPUB kun referi…
+3554	Nula elektita refero-sistemo lektas “{0}” kom etiketo od intervalo.
+3555	Trovita {0}, ambigua {1}, nekompleta {2}, ne lokizita {3}, mankanta {4}.
+3556	{0} · {1} · trovita ye “{2}” en {3}
+3557	{0} · {1} · ambigua: {2} ye “{3}” en {4}
+3558	{0} · {1} · nekompleta intervalo: {2} ye “{3}” en {4}
+3559	{0} · {1} · konocata, ma ne lokizita en la texto ({2})
+3560	{0} · {1} · nula koordinato havas ca etiketo
+3561	Ye la selekto: {0}
+3562	Nula refero-koordinato kontenas la selekto.
+3563	Unesme definez refero-sistemo en Fonto-koordinati.
+3564	La libro o lua refero-sistemi chanjesis dum ke la refero-lokizili esis apertita. Riapertez oli.
+3565	{0} montresas en {1}.
+3566	“{0}” ({1})
+3567	Selektez texto en la revizuro ante apertar la refero-lokizili por citar ol kun lua lokizilo.
+3568	{0} esas repetita o necerta en sua sistemo; kontrolez ol ante citar.
+3569	Nula koordinato di {0} kontenas la selekto.
+3570	Nula elektita sistemo havas koordinato qua kontenas la selekto, do ne esas lokizilo kopienda.
+3571	{0} kopiesis
+3572	EPUB-kopio exportacesis; refero-markili di {1}: {0}, de qui en la pagino-listo: {2}. La projeto e lua revizuro ne chanjesis.
+3573	Markili quin la libro ja portas, retenita e ne riskribita: {0}.
+3574	Omisita koordinati sen loko en la texto: {0}; repetita o necerta etiketi sen pagino-semantiko: {1}; markili ye la komenco di sua elemento: {2}.
+3575	La libro ja havas pagino-listo o pagino-markili, qui retenesis; la referi esas nur lektebla markili.
+3576	{0} esas kanonala por la verko, ne la pagini di un edituro, do nula pagino-listo skribesis.
+3577	La libro havas nula navigo-dokumento, do nula pagino-listo skribesis.
+3578	Komparez kanonala refero quale 1094a1 od A19 en la revizuro, la originalo e la skanuro. Egala etiketi di un sistemo korespondas direte; altra sistemo atingesas nur per korespondi quin vu konfirmis, nulatempe per simila texto. Mankanta, repetita, necerta, un-a-multa e konfliktanta korespondi listigesas, ne divinesas. Montrar korespondo movas nur la panelo di lua fonto.
+3579	Fonti komparenda
+3580	Skanuro
+3581	Komparar
+3582	Elektez adminime un fonto komparenda.
+3583	Exakta {0}, ambigua {1}, nekompleta {2}, ne lokizita {3}, mankanta {4}, konfliktanta {5}.
+3584	Un lokizilo korespondas a plura en: {0}; elektez la loko.
+3585	“{0}” ne esas lokizilo dil elektita sistemo.
+3586	Registragita: {0} korespondas a {1}. Desfacar forigas ol.
+3587	La korespondo {0} = {1} forigesis. Desfacar restauras ol.
+3588	{0} ({1})
+3589	sama etiketo
+3590	konfirmita korespondo: {0}
+3591	nula bazo indikita
+3592	(kovras plu o min kam la komparita lokizilo)
+3593	ye “{0}” en {1}
+3594	sur la skanita pagini {0}–{1}
+3595	sur la skanita pagino {0}
+3596	exakta {0}
+3597	konfliktas kun la komparita lokizilo, trovita {0}
+3598	ambigua: loki {0}, nula elektita
+3599	nekompleta: limito dil intervalo ne esas lokizita
+3600	konocata, ma ne lokizita en ca fonto

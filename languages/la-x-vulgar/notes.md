@@ -16,7 +16,7 @@ The base is what late inscriptions and the Appendix Probi show, made regular. Th
 | h is not written | abere, ora, istoria | A: Appendix Probi (*hostiae non ostiae*) |
 | ae, oe are e | seclu, pena | A: inscriptions |
 | i- before s + consonant at the beginning | istilu, iscribere, ispatiu | A: inscriptions (*iscripta, ispiritus*) |
-| ns is s, but in- and con- keep n | mesura, mostrare; inspectore | A: *mesa, cosul* |
+| ns is s, but in- and con- keep n | mesura, mostrare; inspectore | A: *mesa, cosul*; *asconsu* keeps the attested n |
 | Short vowel falls before l | tabla, titlu, veclu, articlu | A: *tabla, veclus, articlus*; capitlu, segnaclu R |
 | nct is nt | puntu, iuntu | A: *santus*; elsewhere R |
 | x before a consonant is s | testu, estra, esportare | A: *sestus*; elsewhere R |
@@ -141,3 +141,14 @@ Short i and u otherwise stay as they were (titlu, not tetlu), except menus, segn
 | virgulettas curvas, directas, acutas | curly, straight, angle quotes | R |
 | validatione, normalizatione, automatione, trasletteratione | the same | L, formed with -tione |
 | ortografia, grammatica, bibliografia, tipografia, tema, sintaxe | the same | L, Greek |
+| cribru, cribrare | filter | A: sieve |
+| gumma, tractu | eraser, ink stroke | A-sense: gum, a drawn line |
+| mappa, guida, iscala | map, guide, scale | A-sense, R, A-sense: ladder |
+| plicare, estendere | collapse, expand | A-sense: fold, stretch |
+| crescere, minuere | increase, decrease | A; *crescere* with an object R |
+| mundare, mundatura | clean up | A; R |
+| involvere, disvolvere, involucru | wrap, unwrap, wrapper | A; R; A |
+| fixare, disfixare, disligare, religare | pin, unpin, float, redock | R; *religare* A |
+| esecutore, capacitate | handler, capability | L |
+| arcivu; machina | archive; device | A; *machina* keeps ch, because *macina* would read "mill" |
+| segnu de iure de autore, segnu de marca | copyright sign, trademark sign | paraphrase |

@@ -238,7 +238,7 @@
 2638	Filtrar declarationes de typo
 2639	Filtrar margines
 2640	Filtrar spatio interior
-2641	Typo del texto principal
+2641	Typo del texto
 2642	Ligaturas del typo
 2643	Pede de pagina predefinite
 2644	Distantia del pede
@@ -255,7 +255,7 @@
 2655	Paginas in altor
 2656	Usate per le grillia de N paginas: quante filas de paginas sta super cata latere de un folio.
 2657	Margine de ligatura
-2658	Position del margine de ligatura
+2658	Position del ligatura
 2659	In alto adde le margine de ligatura al margine superior de cata pagina, pro un libro o bloco ligate al bordo superior.
 2660	Margine non imprimibile del imprimitor
 2661	Capite de pagina predefinite
@@ -276,7 +276,7 @@
 2676	Conservar ligaturas Unicode
 2677	Mantener titulos con le paragrapho sequente
 2678	Mantener paragraphos integre
-2679	Interlinea
+2679	Spatio inter lineas
 2680	Linearisar tabellas de disposition
 2681	Tabellas de datos nunquam es applattate sin un decision explicite.
 2682	Divider parolas longe
@@ -284,7 +284,7 @@
 2684	Le predefinitiones es conventiones, non normas de papiro. Modificar un bordo rende le margines personalisate. Le margine de ligatura es addite al bordo interior, o al superior ubi su position lo dice.
 2685	Autor substitutive
 2686	Si vacue, usa le metadatos del libro.
-2687	Clave de ordination del autor substitutive
+2687	Ordination de autor substitutive
 2688	Si vacue, usa le metadatos del libro.
 2689	Description substitutive
 2690	Si vacue, usa le metadatos del libro.

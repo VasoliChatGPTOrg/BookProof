@@ -13,8 +13,8 @@
 613	Codice iuxta Figura
 614	Mesura de tipu in Codice
 615	Mesura de tipu in Codice · materia activa
-616	Scala de Codice (%) · multiplicat illa grandore de illu documentu
-617	Percentu de scala de Codice
+616	Iscala de Codice (%) · multiplicat illa grandore de illu documentu
+617	Percentu de iscala de Codice
 618	Colore CSS (#RRGGBB)
 619	Preferentias de vista de documentu
 620	Cata margine debet essere ad plus 30% de sua mesura de papiru.
@@ -292,7 +292,7 @@
 892	{0} est illu ultimu documentu in illu ordine de lectura.
 893	{0} non usat {1}, de que illu contentu de {2} abet opus per remanere illu ipsu. Primu adiunge illu ibi.
 894	{0} debet conservare ad menus una massa. Aduna illos documentos per movere totas.
-895	Illu prefixu {0} abet altru sensu in {1}: istu contentu non se potet movere ibi.
+895	Illu prefixu {0} abet altru significatu in {1}: istu contentu non se potet movere ibi.
 896	{0} est de illu contenitore EPUB et non se potet renominare aut tollere.
 897	Referentias que aduc nominant {0}: {1}, per exemplu de {2}. Primu muta aut tolle illas.
 898	Illas cartas de illu libru fuerunt mutatas ante que illa operatione erat applicata. Tenta de novo.

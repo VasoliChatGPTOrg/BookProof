@@ -18,14 +18,14 @@
 2718	Primus numerus impressus
 2719	Motus imparium / parium
 2720	Valores positivi paginas impares dextrorsum, pares sinistrorsum movent.
-2721	exstinctum
-2722	accensum
+2721	non valet
+2722	valet
 2723	Positio chartae
 2724	Lineae orphanae (minimum)
 2725	Aliae proprietates CSS tollendae
 2726	Norma instrumenti editionis
 2727	Tabula numerorum paginarum amplior
-2728	Singula praecepta in singulis lineis vel punctis et virgulis (;) separata; # commentarium incipit. Numeratio secundum paginas physicas: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varietates: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Paginae adversae: align = outside, inside vel center. Exemplaria etiam {{physical}} et {{historical}} nominare possunt. Nihil in tabula exequitur.
+2728	Singula praecepta in singulis lineis vel punctis et virgulis (;) separata; # commentarium incipit. Numeratio secundum paginas physicas: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varietates: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Paginae adversae: align = outside, inside vel center. Exemplaria etiam {{physical}} et {{historical}} nominare possunt. Nihil in tabula ut programma agitur.
 2729	Forma libri resecti
 2730	Comprime editionem
 2731	Conformitas editionis
@@ -48,10 +48,10 @@
 2748	Quid “Exporta PDF” scribat: omnes paginas, paginam in specimine ostensam, vel paginas in intervallo arbitrario nominatas. Dispositio et numeri paginarum totius impressionis manent. In plagulis omnis plagula editur quae aliquam ex his paginis fert, cum utroque latere.
 2749	Tolle primam imaginem
 2750	Refice ordinem graduum rubricarum
-2751	Familia typorum sine apiculis
+2751	Familia typorum grotescorum
 2752	Redige divisiones scenarum ad normam
 2753	Substitutum divisionis scenae
-2754	Familia typorum cum apiculis
+2754	Familia typorum antiquorum
 2755	Positio plagulae
 2756	Plagula physica
 2757	Magnitudo paginarum in plagula
@@ -70,7 +70,7 @@
 2770	Ante paragraphum
 2771	Locus unde legi incipitur (XPath)
 2772	Mutatum; antea {0}
-2773	Excludit {0}, quod etiam accensum est: impressio neutrum applicat
+2773	Excludit {0}, quod etiam valet: impressio neutrum applicat
 2774	In norma diserte vacuum vel zero; substituitur pro {0}
 2775	Ex CSS libri ({1}): {0}
 2776	Ex instrumento editionis: {0}
@@ -81,10 +81,10 @@
 2781	In norma constitutum; substituitur pro {0} ex directione paginarum libri
 2782	Valor normae {0} non admittitur et nihil efficit. {1}
 2783	In norma constitutum
-2784	Valet tantum, dum {0} accensum est
-2785	Valet tantum, dum {0} est “{1}”
-2786	Ex CSS libri: {0}, quia “{1}” accensum est. Valor normae {2} non applicatur.
-2787	Ex instrumento editionis: {0}, quia “{1}” accensum est. Valor normae {2} non applicatur.
+2784	Vim habet tantum, dum {0} valet
+2785	Vim habet tantum, dum {0} est “{1}”
+2786	Ex CSS libri: {0}, quia “{1}” valet. Valor normae {2} non applicatur.
+2787	Ex instrumento editionis: {0}, quia “{1}” valet. Valor normae {2} non applicatur.
 2788	{0}: {1}. In norma imprimendi servatum; impressio Recensionis eo utitur.
 2789	Include typos ex parte tantum
 2790	Adde capita agnita
@@ -119,7 +119,7 @@
 2819	Constituta PDF
 2820	Tituli currentes
 2821	Plagula et ligatura
-2822	Structura agnoscenda
+2822	Investigatio structurae
 2823	Textus ad normam redigendus
 2824	Regulae transformationis
 2825	Muta {0}
@@ -152,7 +152,7 @@
 2852	Praeparatio
 2853	Editio impressa
 2854	Typographia
-2855	Textus ad normam redigendus, heuristica et structura agnoscenda iterum valores hereditarios sumunt.
+2855	Textus ad normam redigendus, heuristica et investigatio structurae iterum valores hereditarios sumunt.
 2856	Opus utitur norma imprimendi servata “{0}”.
 2857	Norma imprimendi servari non potuit.
 2858	Norma imprimendi “{0}” apographum prioris est.

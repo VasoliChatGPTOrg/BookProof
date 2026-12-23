@@ -1,0 +1,300 @@
+3301	Capitulo precedente
+3302	Titulo precedente
+3303	Schermo precedente
+3304	Capitulos
+3305	Schermo nette
+3306	Designar
+3307	Fluxo
+3308	Evidentiar
+3309	Margines
+3310	Navigation
+3311	Lectura
+3312	Examine
+3313	Paginas del fonte
+3314	Marcas de texto
+3315	Sublinear
+3316	Margine de notas plus stricte
+3317	Margine de notas plus large
+3318	Aperi un ressource de texto pro adder un marcapagina.
+3319	Isto es le prime capitulo del libro.
+3320	Isto es le ultime capitulo del libro.
+3321	Aperi primo le vista de lectura de un documento.
+3322	Selige un marcapagina.
+3323	Selige un annotation.
+3324	Selige primo le texto a annotar.
+3325	Il non ha un pagina del fonte posterior in le libro.
+3326	Il non ha un pagina del fonte anterior in le libro.
+3327	Iste libro ha ni lista de paginas ni marcatores de pagina.
+3328	Paginas con le etiquetta {1}: {0}
+3329	Pagina del fonte {0} · {1} de {2}
+3330	Le paginas del fonte ha cambiate; elige de novo le pagina.
+3331	Bibliographia
+3332	Titulo
+3333	Insere le registros citate e explicitemente includite, rendite in {0}, al cursor in {1} como un sol modification que Disfacer annulla.
+3334	Entratas: {0} · citationes ligate: {1}
+3335	Citationes ligate omittite perque lor texto non es plus in le ordine de lectura (spina) del libro: {0}.
+3336	Entratas
+3337	… e plus entratas: {0}.
+3338	Inserer bibliographia
+3339	Bibliographia inserite in le schizzo. Entratas: {0}.
+3340	Le documento o le cursor ha cambiate durante que le dialogo del bibliographia esseva aperte, dunque nihil ha essite inserite.
+3341	Insere le registros citate e explicitemente includite, rendite in {0}, post le ultime bloco de {1} como un sol cambiamento que Disfacer annulla.
+3342	Insere le registros citate e explicitemente includite, rendite in {0}, in un nove documento post {1} como un sol cambiamento que Disfacer annulla.
+3343	Bibliographia inserite in {1}. Entratas: {0}.
+3344	Nivello del titulo
+3345	Titulo {0}
+3346	Placiamento
+3347	Al cursor
+3348	Al fin del libro
+3349	In su proprie documento
+3350	Iste parametros es salvate con le projecto. Usa Refrescar citationes pro applicar cambiamentos al bibliographia generate existente e actualisar su citationes in le mesme passo.
+3351	Includer anque iste registros si non citate
+3352	Liga primo un citation o selige registros in Parametros del bibliographia.
+3353	Placia le cursor in un capitulo del ordine de lectura del libro, o elige un altere placiamento in Parametros del bibliographia.
+3354	Formato de citation: {0}. {1} Le stilo del projecto {2} lo decide; elige un altere stilo sub Stilo de citation pro cambiar lo.
+3355	Le citationes va in notas al pede.
+3356	Le citationes remane in le texto.
+3357	{0} non defini un bibliographia, dunque Inserer bibliographia es refusate durante que illo es le stilo del projecto.
+3358	Placiamento: {0}
+3359	Usar parametros
+3360	Le parametros del bibliographia es salvate in le projecto. Le libro non cambia ante que Inserer bibliographia o Refrescar los usa.
+3361	Cercar stilos
+3362	Stilos de citation
+3363	Nulle stilo corresponde al recerca.
+3364	Importar file CSL…
+3365	Le file de stilo non pote esser usate: {0}
+3366	{0} (importate)
+3367	{0} · stilo del projecto
+3368	Lingua del citationes
+3369	Predefinite del stilo
+3370	Anglese (Statos Unite)
+3371	Serbo (latin)
+3372	Serbo (cyrillic)
+3373	{0} · {1} · actualisate {2}
+3374	Stilo integrate
+3375	Importate ab un file local e conservate in le projecto
+3376	autor-data
+3377	autor
+3378	numeric
+3379	etiquetta
+3380	notas
+3381	formato de citation non indicate
+3382	Le stilo integrate ha cambiate depost que le projecto lo ha eligite (version salvate {0}). Usar lo de novo salva le version actual.
+3383	Le previsualisation rende omne partes del stilo que illo usa.
+3384	Partes que le previsualisation non rende: {0}.
+3385	Elige un stilo pro previsualisar le citationes e le bibliographia.
+3386	Citationes in le libro (prime {0} de {1})
+3387	Le libro non ha adhuc citationes ligate; le bibliographia monstra le prime registros del bibliotheca.
+3388	Le projecto non ha referentias a previsualisar.
+3389	Iste stilo non defini un bibliographia.
+3390	Le previsualisation non poteva esser rendite: {0}
+3391	Usar stilo
+3392	Le stilo de citation del projecto es ora {0}. Le texto del citationes in le libro non ha cambiate.
+3393	Rende de novo in {0} ({1}) le citationes que BookProof ha generate e le bibliographia generate, in le ordine de lectura actual del libro, assi que lor numeros, positiones e suffixos de anno seque le libro. Le texto de citationes ligate e le citationes generate que vos ha modificate remane como scribite. Nihil cambia ante que vos applica le refrescamento, que es un sol modification que Disfacer annulla.
+3394	Cambiamentos: {0}; documentos: {1}.
+3395	Le citationes e le bibliographia generate jam corresponde al stilo del projecto e al ordine de lectura del libro.
+3396	Citation {0} · {1}#{2}
+3397	Entrata del bibliographia {0} · {1}#{2}
+3398	Lingua del bibliographia · {0}#{1}
+3399	Titulo del bibliographia · {0}#{1}
+3400	Numero de nota del citation {0} · {1}#{2}
+3401	Le citation {0} passa in un nota al pede · {1}#{2}
+3402	Le citation {0} passa de su nota al pede in le texto · {1}#{2}
+3403	Ante: {0}
+3404	Post: {0}
+3405	(nulle)
+3406	Conservate como scribite
+3407	Omne citationes generate e le bibliographia pote esser refrescate.
+3408	Le texto ligate in {0}#{1} remane “{2}”; le stilo rende “{3}”.
+3409	Le citation generate in {0}#{1} ha essite modificate a “{2}” e remane; le stilo rende “{3}”.
+3410	Le citation generate in {0}#{1} sta intra le texto de un citation ligate e remane “{2}”; le stilo rende “{3}”.
+3411	Le stilo rende nulle texto pro {0}#{1}, que remane como scribite.
+3412	Le bibliographia generate in {0}#{1} contine altere contento que su entratas generate e remane como scribite.
+3413	Le bibliographia generate in {0}#{1} non comencia con un titulo de texto simple, dunque su titulo “{2}” remane como scribite in loco del titulo salvate “{3}”.
+3414	Le nota al pede del citation generate in {0}#{1} contine plus que le citation “{2}” e remane como scribite; le stilo rende “{3}” in le texto.
+3415	Applicar refrescamento
+3416	Citationes e entratas del bibliographia refrescate: {0}; documentos: {1}.
+3417	Refrescar cambia le Revision. Selige un documento del Revision; le Original e le PDF es in sol lectura.
+3418	Le importation de bibliothecas bibliographic es disponibile in le application de scriptorio.
+3419	Bibliotheca local
+3420	Bibliotheca del projecto
+3421	Eliger un destination
+3422	Destination del importation
+3423	Registros: {0} · A importar: {1} · Duplicatos: {2} · Conflictos: {3} · Invalide: {4}. Solmente nove registros essera importate.
+3424	Registros bibliographic importate: {0}.
+3425	Le bibliotheca local ha cambiate durante que le importation esseva aperte. Comencia de novo le importation pro vider le registros actual.
+3426	Le bibliotheca bibliographic local non poteva esser legite.
+3427	Importa primo un bibliotheca bibliographic in le projecto.
+3428	“{0}” ligate sin cambiar su texto. Registros: {1}.
+3429	Trovar un registro
+3430	Registros bibliographic
+3431	Nulle localisator
+3432	Localisator
+3433	Valor del localisator
+3434	Pagina
+3435	Capitulo
+3436	Section
+3437	Paragrapho
+3438	Volumine
+3439	Ligar
+3440	Texto del citation “{0}” in {1}. Le texto non es rescribite.
+3441	edition {0}
+3442	Nulle citation es ligate in iste projecto.
+3443	Disligar
+3444	Citationes in le selection
+3445	Citationes in iste documento
+3446	Omne citationes in le libro
+3447	Disligar
+3448	Solmente le ligamines al registros del bibliotheca es removite. Le texto del citationes, le bibliographia, notas, IDs e registros remane como illos es.
+3449	Ligamines de citation a remover: {0}.
+3450	Ligamines de citation removite: {0}; le texto non ha cambiate.
+3451	Registros citate, in ordine
+3452	Prefixo
+3453	Suffixo
+3454	Supprimer autor
+3455	Mover in alto
+3456	Mover a basso
+3457	Remover
+3458	Adder
+3459	Nulle citation ligate unic es in le selection. Selige lo, o liga le texto con Ligar existente.
+3460	“{0}” actualisate; le texto non ha cambiate. Registros citate: {1}.
+3461	Al cursor in {0}. Le citation es rendite in le lingua “{1}” de su texto.
+3462	Texto seligite: “{0}”
+3463	Texto seligite
+3464	Conservar lo e adder le citation al cursor
+3465	Reimplaciar lo con le citation
+3466	Adde un registro pro vider le citation.
+3467	Inserer
+3468	Le cursor, le schizzo o le bibliotheca ha cambiate durante le composition del citation. Nihil ha essite inserite; adde lo de novo.
+3469	Le selection, le schizzo o le bibliotheca ha cambiate. Selige de novo le citation pro ligar lo.
+3470	Citation “{0}” inserite in {1}.
+3471	Le registros del proprie bibliotheca de iste projecto. Nihil es legite ab un bibliotheca in linea. Un duple clic va al loco que cita le registro.
+3472	Registros: {0} · citate: {1} · non citate: {2} · citationes: {3} · locos non trovate: {4}
+3473	Fontes
+3474	Locos que cita le fonte
+3475	{0}. {1} — “{2}”
+3476	{0} · {1} {2}
+3477	{0} — “{1}” — {2}
+3478	le texto citate non es plus in le libro
+3479	le texto citate non pote plus esser distinguite del mesme texto vicin
+3480	le texto citate ha essite cambiate
+3481	Ir al citation
+3482	Citation aperite in {0}.
+3483	Le citation non poteva esser localisate in le texto actual. Controla le fonte e le modificationes pendente.
+3484	Iste fonte non es citate in le revision.
+3485	Cercar in le fontes
+3486	Ab {0}, bibliotheca {1}
+3487	Citationes: {0}
+3488	Non citate
+3489	Lectura del fontes del projecto…
+3490	Nulle fonte corresponde al recerca.
+3491	Citar iste fonte…
+3492	Modificar citation…
+3493	Remove le ligamine inter le citation e su fonte. Le texto del libro remane le mesme.
+3494	Bibliographia
+3495	Le bibliographia generate es in {0}.
+3496	Le libro non ha un bibliographia generate.
+3497	Ir al bibliographia
+3498	Bibliographia aperite in {0}.
+3499	Captura marcatores de referentia ab le strato de texto del scannage, compara cata un con su pagina del scannage, e postea verifica o corrige lo. Etiquettas observate e deducite remane non confirmate usque vos los verifica; le scannage mesme es solmente legite.
+3500	Systema de referentia
+3501	Defini primo un systema pro le scannage: un nomine e le prefixo imprimite ante su numeros (A, B), o nulle prefixo pro le numeros de pagina imprimite del edition.
+3502	Nomine del systema
+3503	Prefixo del marcatores
+3504	Definir systema
+3505	Importar ab scannage
+3506	Verificar
+3507	Corriger etiquetta
+3508	Adder in iste pagina del scannage
+3509	Etiquetta
+3510	Monstrar in scannage e texto
+3511	Coordinatas
+3512	Coordinata seligite
+3513	Coordinatas: {0}; observate: {1}, deducite: {2}, verificate: {3}, sin provenientia: {4} · incerte: {5} · non placiate: {6}
+3514	observate
+3515	deducite
+3516	verificate
+3517	sin provenientia
+3518	Pagina PDF {0}
+3519	imprimite {0}
+3520	nulle pagina imprimite legite
+3521	nulle pagina del scannage
+3522	ab un altere scannage
+3523	legite como “{0}”
+3524	legite anque como {0}
+3525	etiquetta repetite
+3526	{0}: “{1}”
+3527	non placiate in le texto
+3528	loco perdite in le texto
+3529	Importate ab {0}. Addite: {1}; jam capturate: {2}; concordante con locos existente: {3}; in conflicto con illos: {4}; non placiate: {5}.
+3530	Etiquettas de iste systema non pote esser distinguite de numeros ordinari in le scannage; adde los in lor pagina del scannage.
+3531	Le scannage non ha un strato de texto ab le qual leger marcatores; adde etiquettas in lor pagina del scannage.
+3532	{0} es verificate con le scannage.
+3533	{0} es corrigite e verificate.
+3534	{0} es addite in le pagina PDF {1}.
+3535	Le systema {0} es definite.
+3536	“{0}” non es un etiquetta de iste systema.
+3537	{0} es monstrate in le pagina PDF {1}.
+3538	Le libro, le scannage o le systemas de referentia ha cambiate; nihil ha essite monstrate.
+3539	Trova un referentia canonic como A51, B75, 514a o A51–53 in le systemas de referentia de iste projecto. Le localisatores veni solmente del texto: refluxo, typos, zoom, le vista de lectura e le profilo de impression non los cambia, e illos es ni le marcatores de pagina del fonte in le libro ni numeros generate de paginas de impression. Copia le passage seligite con su localisator, o exporta un copia EPUB que monstra le referentias de un systema.
+3540	Systema
+3541	Omne systemas
+3542	Localisator
+3543	Trovar
+3544	Resultatos
+3545	Monstrar in texto
+3546	Passage citate
+3547	Copiar passage
+3548	Monstrar le referentias al cursor in le barra de stato
+3549	Le option del barra de stato non ha essite conservate: iste projecto contine parametros del vista de referentias ab un version plus nove de BookProof.
+3550	Monstrar le etiquettas de referentia juxta le texto in Codice e Designo
+3551	Le option de monstrar etiquettas juxta le texto non ha essite conservate: iste projecto contine parametros del vista de referentias ab un version plus nove de BookProof.
+3552	Scriber le systema anque como lista de paginas EPUB (solmente le pagination de un sol edition fonte)
+3553	Exportar EPUB con referentias…
+3554	Nulle systema de referentia eligite lege “{0}” como un etiquetta o intervallo.
+3555	Trovate: {0}, ambigue: {1}, incomplete: {2}, non placiate: {3}, mancante: {4}.
+3556	{0} · {1} · trovate a “{2}” in {3}
+3557	{0} · {1} · ambigue: {2} a “{3}” in {4}
+3558	{0} · {1} · intervallo incomplete: {2} a “{3}” in {4}
+3559	{0} · {1} · cognoscite, ma non placiate in le texto ({2})
+3560	{0} · {1} · nulle coordinata ha iste etiquetta
+3561	Al selection: {0}
+3562	Nulle coordinata de referentia contine le selection.
+3563	Defini primo un systema de referentia in Coordinatas del fonte.
+3564	Le libro o su systemas de referentia ha cambiate durante que le localisatores de referentia esseva aperte. Aperi los de novo.
+3565	{0} es monstrate in {1}.
+3566	“{0}” ({1})
+3567	Selige texto in le revision ante aperir le localisatores de referentia pro citar lo con su localisator.
+3568	{0} es repetite o incerte in su systema; controla lo ante citar.
+3569	Nulle coordinata de {0} contine le selection.
+3570	Nulle systema eligite ha un coordinata que contine le selection, dunque il ha nulle localisator a copiar.
+3571	{0} copiate
+3572	Copia EPUB exportate. Marcatores de referentia de {1}: {0}; in le lista de paginas: {2}. Le projecto e su revision non ha cambiate.
+3573	Marcatores jam presente in le libro, conservate e non scribite de novo: {0}.
+3574	Coordinatas sin loco in le texto, omittite: {0}; etiquettas repetite o incerte sin semantica de pagina: {1}; marcatores al initio de lor elemento: {2}.
+3575	Le libro jam ha un lista de paginas o marcatores de pagina, que ha essite conservate; le referentias es solmente marcatores legibile.
+3576	{0} es canonic pro le obra e non le pagination de un edition, dunque nulle lista de paginas ha essite scribite.
+3577	Le libro non ha un documento de navigation, dunque nulle lista de paginas ha essite scribite.
+3578	Compara un referentia canonic como 1094a1 o A19 inter le revision, le original e le scannage. Etiquettas equal de un systema corresponde directemente; un altere systema es attingite solmente per correspondentias que vos ha confirmate, nunquam per texto simile. Correspondentias mancante, repetite, incerte, de un a plures e in conflicto es listate, non divinate. Monstrar un correspondentia move solmente le pannello de su fonte.
+3579	Fontes a comparar
+3580	Scannage
+3581	Comparar
+3582	Elige al minus un fonte a comparar.
+3583	Exacte: {0}, ambigue: {1}, incomplete: {2}, non placiate: {3}, mancante: {4}, in conflicto: {5}.
+3584	Un localisator corresponde a plures in: {0}; elige le loco.
+3585	“{0}” non es un localisator del systema eligite.
+3586	Registrate: {0} corresponde a {1}. Disfacer lo remove.
+3587	Correspondentia {0} = {1} removite. Disfacer lo restaura.
+3588	{0} ({1})
+3589	mesme etiquetta
+3590	correspondentia confirmate: {0}
+3591	nulle base indicate
+3592	(coperi plus o minus que le localisator comparate)
+3593	a “{0}” in {1}
+3594	in le paginas {0}–{1} del scannage
+3595	in le pagina {0} del scannage
+3596	exacte {0}
+3597	in conflicto con le localisator comparate, trovate {0}
+3598	ambigue: locos {0}, nulle eligite
+3599	incomplete: un limite del intervallo non es placiate
+3600	cognoscite, ma non placiate in iste fonte

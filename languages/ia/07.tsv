@@ -128,7 +128,7 @@
 1928	Verification PDF radite
 1929	 {0}.
 1930	Nulle PDF cargate. Aperi le scannage del fonte como referentia in sol lectura.
-1931	Previsualisation PDF in sol lectura · pagina physic {0} de {1}. {2}.
+1931	Previsualisation PDF in sol lectura · pagina physic {0} de {1}. {2}. 
 1932	Nulle rectangulo de referentia.
 1933	Rectangulo de referentia manual; nulle verification registrate.
 1934	{0} · pagina PDF {1} de {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Le rectangulo a tractos marca ubi le etiquetta de referentia monstrate ha essite legite.
 1939	Rectangulo de referentia manual. Isto non marca alcun cambiamento como verificate.
 1940	Le strato de texto del PDF non poteva esser legite; le scannage se synchronisa solmente per marcatores de pagina calibrate.
-1941	Pagina PDF {0} in sol lectura.
+1941	Pagina PDF {0} in sol lectura. 
 1942	Le PDF ha cambiate o le rectangulo es invalide. Selige de novo le region de referentia.
 1943	Verificar le cambiamento seligite con le PDF
 1944	Ancoras explicite: {0}. Selige un fila pro adjustar o remover lo.
@@ -219,7 +219,7 @@
 2019	Le bloco es componite in majusculas.
 2020	{0} es un prefixo que usualmente conserva su tracto de union.
 2021	Le paragrapho vacue comencia o fini su section.
-2022	Nulle titulo de iste genere es ancora marcate, dunque le nivello es {0}.
+2022	Nulle titulo de iste genere es adhuc marcate, dunque le nivello es {0}.
 2023	Le bloco sequente comencia con un cifra ({0}), que pote anque aperir un lista o un nove phrase.
 2024	Le paragrapho non monstra texto o altere contento.
 2025	Le bloco nomina un titulo: {0}.
@@ -237,7 +237,7 @@
 2037	Le bloco sequente continua le phrase ({0}).
 2038	Un sol numero arabe pote anque esser un numero de pagina que le OCR ha lassate in le texto.
 2039	Le marcator non sta inter duo paragraphos de texto.
-2040	Le bloco seque un texto cuje phrase es ancora aperte.
+2040	Le bloco seque un texto cuje phrase es adhuc aperte.
 2041	Le prime bloco fini sin clauder su phrase ({0}).
 2042	Le paragrapho vacue sta juxta un altere paragrapho vacue.
 2043	Paragraphos que le documento indenta per {0} in iste maniera: {1}.

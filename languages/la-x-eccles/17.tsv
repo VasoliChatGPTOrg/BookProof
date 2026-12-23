@@ -1,0 +1,300 @@
+4801	In hoc contextu fontis nullæ completiones XHTML locales sunt
+4802	Destinatio linguæ legitur…
+4803	Attributa fontis jam conformata sunt
+4804	 ex {0}; scribe plura, ut elenchum coarctes
+4805	Contextus fontis mutatus est; iterum pete completionem.
+4806	Fons vel contextus mutatus est dum prævisio purgationis aperta erat; genera novam prævisionem.
+4807	Fons vel selectio mutata est; iterum tenta mandatum structuræ ex selectione præsenti.
+4808	Fons, norma vel selectio mutata est; recensio linguæ applicata non est.
+4809	Structura fontis mutata non est
+4810	Structura fontis in schemate activo renovata est · {0} hanc mutationem revocat
+4811	Attributa indiciorum fontis conformata sunt · spatia vacua textus servata sunt · {0} hanc mutationem revocat
+4812	Lingua destinationis mutata non est.
+4813	Norma validationis activa non permittit: {0}. Muta normam expresse, ut hoc addas.
+4814	Prævisio purgationis cum hoc schemate non congruit.
+4815	Paragraphus selecta nullam destinationem exactam in fonte habet.
+4816	Contentum selectum mutatum non est.
+4817	Schema mutabile
+4818	Fons tantum legendus. Selige et exscribe textum; contentum libri hic recenseri non potest. 
+4819	Codex fontis {0} · {1} · {2}
+4820	{0} · {1} · linea fontis {2} · navigatio per summarium
+4821	Fons ratus
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnosis syntaxis fontis
+4825	Errores et monita fontis · selige, ut intervallum exactum aperias. Pittacia «schema» et «ratum» textum examinatum indicant; examina normæ separata manent.
+4826	Schemata
+4827	Recense HTML
+4828	Scriptorium fontis
+4829	Præferentiæ Codicis et Divisionis…
+4830	Color syntaxis fontis deest: {0}
+4831	URL in CSS per signa effugii scripta postulant ut subsidium expresse in «Libro» quæras.
+4832	Pone cursorem intra integram remissionem CSS url(...) vel @import inter signa citationis.
+4833	Pone cursorem intra integrum valorem attributi href, src, poster vel data.
+4834	Pone cursorem intra integrum valorem remissionis ad subsidium locale.
+4835	Attributum remissionis duplicatum est; adhibe remissionem non ambiguam.
+4836	Indicium vel uncus compar in fonte quæritur…
+4837	Remissio localis fontis solvitur…
+4838	Fons vel cursor mutatus est; iterum tenta «Vade ad lineam» ex scriptorio præsenti.
+4839	{0} · {1} · fons {2}:{3}
+4840	Index uncorum CSS limitem regionum attigit. Adhibe expressas coordinatas fontis.
+4841	Pone cursorem ad signum CSS quod compar habet.
+4842	Uncus CSS compar
+4843	Fons vel cursor mutatus est; navigatio ad signum compar facta non est.
+4844	Indicium per se clausum · sine indicio claudente separato
+4845	Indicium XML compar · {0}
+4846	Fons vel cursor mutatus est; navigatio per remissionem facta non est.
+4847	{0} · {1} · metadata subsidii tantum legenda
+4848	Fons destinationis schema invalidum habet. Corrige id antequam ad fragmentum eas.
+4849	Fons vel destinatio mutata est; navigatio per remissionem facta non est.
+4850	{0} · {1}{2} · remissio localis aperta est
+4851	Prius selige intervallum fontis transformandum.
+4852	Lineæ quæ post conformationem adhuc longiores sunt quam columnæ {1}: {0}.
+4853	Conforma finem lineæ fontis.
+4854	Attributa mutata sunt cum omnibus remissionibus ad ID mutatum. «Revoca» mutationem rescindit.
+4855	Selectio mutata est antequam attributa applicata sunt.
+4856	Attributa mutari non potuerunt: {0}
+4857	Attributa mutata non sunt.
+4858	Lingua intervallo selecto applicata est.
+4859	Liber mutatus est. Iterum aperi inventarium linguarum, ut ad locum eas.
+4860	Diagnosis fontis aperiri non potuit: {0}
+4861	Diagnosis fontis obsoleta est; selige errorem præsentem.
+4862	{0} · {1} · error fontis {2}:{3}
+4863	Navigatio fontis non præsto est: {0}
+4864	Finis paragraphi insertus est.
+4865	Paragraphi conjunctæ sunt.
+4866	Interruptio lineæ inserta est.
+4867	Segmenta selecta recensita sunt.
+4868	Recense attributa elementi selecti
+4869	In {0} nullæ diagnoses fontis sunt.
+4870	Comple nomina, classes, ID, nexus et subsidia XHTML
+4871	Permitte plicationem pro hoc subsidio XML/CSS in præferentiis Codicis et Divisionis.
+4872	Inveni in fonte crudo præsenti
+4873	Corrige schema XHTML activum antequam linguam ejus mutes.
+4874	Corrige schema fontis invalidum antequam structuram mutes.
+4875	Corrige schema fontis invalidum antequam illud transformes.
+4876	Conforma fontem
+4877	Conforma attributa XHTML sine mutatione textus
+4878	Vade ad indicium XML vel uncum CSS congruentem
+4879	Vade ad lineam et columnam fontis
+4880	Concordantia indiciorum fontem XML vel XHTML requirit.
+4881	Aperi remissionem localem fontis
+4882	Aperi fontem folii stilorum
+4883	Prævide transformationes purgationis HTML
+4884	Muta nomen indicii continentis in fonte
+4885	Substitue in fonte crudo præsenti
+4886	Prius selige paragraphum Recognitionis in Forma vel Codice.
+4887	Selige paragraphum Recognitionis in Forma, vel pone cursorem Codicis in elemento.
+4888	Prius selige subsidium XHTML Recognitionis mutabile.
+4889	Prius selige XHTML Recognitionis mutabile in Codice vel Divisione.
+4890	Statue linguam documenti HTML præsentis
+4891	Statue linguam elementi XHTML selecti
+4892	Plicatio fontis reficitur; mox iterum tenta.
+4893	Hæc Recognitio nullum folium stilorum habet.
+4894	Hic fons nullas partes integras plurium linearum habet, quæ plicari possint.
+4895	Hic fons tantum legendus est. Adhibe «Inveni», ut eum inspicias; substitutio XHTML Recognitionis mutabile requirit.
+4896	Contrahe vel expande plicam fontis præsentem
+4897	Evolve elementum internum continens in fonte
+4898	Prius adhibe Codicem vel Divisionem in subsidio textuali libri.
+4899	Involve selectionem fontis indicio interno
+4900	Fons vel selectio mutata est dum optiones agglutinandi apertæ erant. Mutationes tuæ recentiores servatæ sunt.
+4901	Contentum receptaculi schemati Recognitionis additum est.
+4902	Selige paragraphum XHTML in Forma, Codice vel Divisione.
+4903	Valida fontem
+4904	Ambitus operationis in fonte
+4905	Comple inter scribendum
+4906	Completio offertur dum indicia et attributa scribuntur.
+4907	Completio solum rogata offertur.
+4908	Activa vel inactiva conformationem internam
+4909	Selige textum principalem XHTML admissum, ita ut notatio non scindatur.
+4910	Selectio remissionem characteris XML scindit. Selige integrum characterem.
+4911	Scribe indicium linguæ BCP 47 recte formatum, ut sr-Latn, sr-Cyrl vel en-GB. Adhibe «Heredita» vel «Lingua ignota» pro statuto linguæ vacuo.
+4912	Indicia linguæ characteres non plures quam {0} habere possunt.
+4913	Normaliza classes conformationis generatas
+4914	Amove indicium claudens
+4915	Amove indicium aperiens
+4916	Prius selige textum conformandum.
+4917	Selectio characterem Unicode scindit.
+4918	Selectio fontis obsoleta est.
+4919	Hic fons URI fundamentalem declarat. Adhibe «Librum», ut ad subsidia ejus eas; solutio relativa non præsumitur.
+4920	Fasciculus StarDict {0} deest.
+4921	Fasciculus StarDict {0} major est quam {1} MB, qui admittuntur.
+4922	Fasciculus StarDict {0} corruptus est.
+4923	Elige fasciculum .ifo lexici StarDict.
+4924	{0} non est fasciculus notitiarum lexici StarDict.
+4925	Versio StarDict «{0}» non admittitur.
+4926	Semita exportationis inveniri non potest: {0}
+4927	Fasciculus corruptus est: longitudo {0} non est ea quam archivum indicat.
+4928	Stilus unum nomen classis validum requirit.
+4929	Alius stilus nominatus hanc classem jam possidet.
+4930	Textus principalis
+4931	{0} in {1} applicari non potest: declaratio in {2} ({3}) contentum selectum regit. Muta illam regulam vel elige alium valorem.
+4932	Conformatio directa EPUB Recognitionis mutabile requirit.
+4933	Valor petitus pro {0} in {1} secundum regulas CSS admissas solvi non potest. Nihil mutatum est.
+4934	Folium stilorum generatum conformationis directæ «{0}» extra mandata conformationis mutatum est. CSS ejus exsistens servatum est.
+4935	Folium stilorum generatum conformationis directæ «{0}» corruptum est. Repara id in Codice vel restitue antequam aliam conformationem directam applicas.
+4936	Conjunge folium stilorum conformationis directæ post ceteros stilos libri in head.
+4937	Corrige schema XHTML antequam stilum paragraphi applicas.
+4938	Inscriptio {0}
+4939	Recognitio mutata est dum imago importabatur. Liber præsens et schemata tua retenta sunt.
+4940	Stili nominati solum EPUB Recognitionis mutare possunt.
+4941	{0} elemento head XHTML indiget pro nexu ad folium stilorum suum.
+4942	Omissæ sunt transformationes, quarum species computata servari non potuit.
+4943	Conjunge elementa span generata, quæ contigua et æquivalentia sunt
+4944	Amove elementum span generatum et supervacaneum
+4945	Regulæ non adhibitæ retentæ sunt, quia scripta vel XML non legibile ad classes generatas remittere possunt.
+4946	Omissum est: notatio fontis, selectores auctoris, regulæ condicionales vel CSS non admissum impediunt, ne species certo probetur.
+4947	Fac basim generatam communem cum notatione visuali crassa vel cursiva
+4948	Pone cursorem in textu principali, ut imaginem inseras, vel selige imaginem exsistentem, ut attributa ejus recenseas.
+4949	Citatio
+4950	Selige paragraphum XHTML.
+4951	Selige saltem unam proprietatem conformationis directæ admissam cum valore.
+4952	Alius stilus jam nominatur {0}.
+4953	Stilus nomen, cujus characteres non plures sint quam {0}, et ID stabile habere debet.
+4954	Secundum regulas CSS admissas probari non potuit quod species post purgationem valorum localium eadem maneret. Nullæ mutationes ratæ factæ sunt.
+4955	Contentum selectum vel stilus nominatus mutatus est dum renovatio ejus parabatur. Iterum prævide selectionem præsentem.
+4956	Subtitulus
+4957	Documentum mutatum est dum stilus applicabatur. Schemata tua retenta sunt; selige paragraphum et iterum tenta.
+4958	Folium stilorum nominatorum generatum extra scriptorium stilorum mutatum est; serva et inspice id in fonte antequam stilos recenseas: {0}
+4959	Stilus nominatus non jam exsistit.
+4960	Catalogus stilorum nominatorum corruptus est: {0}
+4961	Selectio paragraphi obsoleta est; iterum eam selige.
+4962	Textus mutatus est antequam conformatio characterum applicata est. Iterum eum selige.
+4963	Indicium stili paragraphi non admittitur.
+4964	Valor pro {0} non admittitur: {1}
+4965	Schema fontis activi invalidum est; corrige id antequam ex Codice collinees.
+4966	Synchronizatio conjuncta: navigationem sequere
+4967	Synchronizatio manualis: locos independentes serva
+4968	In documento activo nullus locus semanticus est. Selige textum vel volve ad paragraphum.
+4969	Aperi documentum in quoque fonte libri selecto antequam synchronizes.
+4970	Fontes selecti collineati sunt · conjunctio PDF ancoris paginarum utitur
+4971	Ostende et onera saltem duos fontes selectos, ut synchronizes.
+4972	PDF + Originale + Recognitio
+4973	Originale + Recognitio
+4974	Cœtus synchronizationis: Originale + Recognitio
+4975	Cœtus synchronizationis: PDF + Originale
+4976	Cœtus synchronizationis: PDF + Originale + Recognitio
+4977	Cœtus synchronizationis: PDF + Recognitio
+4978	Conjuncta — navigationem sequere
+4979	Manualis — collinea cum petitur
+4980	PDF: calibratio paginarum necessaria est
+4981	PDF: fons signum paginæ non habet
+4982	Originale: nulla ancora textus vel paginæ non ambigua
+4983	Recognitio: nulla ancora textus vel paginæ non ambigua
+4984	Synchroniza nunc secundum fontem activum
+4985	PDF + Originale
+4986	PDF + Recognitio
+4987	Synchronizatio horum librorum paratur…
+4988	PDF: nulla pagina textus scansi cum hoc loco congruit
+4989	Volutatio synchronizata lenis
+4990	Volutatio synchronizata
+4991	Synchronizatio
+4992	Synchronizatio perfici non potuit: {0}
+4993	Quadrum activum extra cœtum synchronizationis visibilem est.
+4994	Applica correctionem typographicam examinatam
+4995	Scriptio ASCII
+4996	Cum detrimento: scriptio ASCII signa vel litteras omittit, quæ ex ea restitui non possunt.
+4997	Relictum ut scriptum est: verbum litteras habet, quæ in ASCII scribi non possunt.
+4998	Normalizatio canonica Unicode
+4999	{0} · ex {1} in {2}
+5000	Resolve ligaturam præsentationis
+5001	Conjunge lineas quas OCR probabiliter divisit
+5002	Pone cursorem sine selectione in textu principali XHTML, ut hunc characterem inseras.
+5003	Interpunctio simplex
+5004	Relictum ut scriptum est: signa citationis linguæ hujus textus nota non sunt. Declara linguam vel elige interpunctionem simplicem.
+5005	Relictum ut scriptum est: hoc signum citationis compar non habet, vel citationem tam aperire quam claudere potest.
+5006	Amove hyphen discretionale
+5007	Elige expressam consuetudinem signorum citationis pro hac lingua.
+5008	Selige textum auctoris vel elige subsidium HTML præsens ut ambitum correctionis.
+5009	Transliteratio Serbica
+5010	Mutatio litterarum majorum et minorum
+5011	Textus mutari non potest, quia XHTML in linea {0}, columna {1} recte formatum non est. Nihil mutatum est.
+5012	Relictum ut scriptum est: mutatio notationem intra hunc textum movere deberet.
+5013	Inspice hoc verbum: præfixum fortasse intra lj, nj vel dž finitur, quod ut una littera lectum est.
+5014	Relictum ut scriptum est: verbum characteres extra alphabetum Serbicum habet, ut verbum peregrinum, formula vel nomen cum cifris.
+5015	Inspice hoc verbum: numerus Romanus esse potest, qui litteris Latinis scriptus manet.
+5016	Prævisio limitem correctionum excedit. Selige intervallum minus.
+5017	Hyphen pro lineola adhibitum
+5018	Apostrophus rectus
+5019	Signum citationis rectum
+5020	Tria puncta
+5021	Elige spatium indivisibile vel hyphen molle discretionale.
+5022	Normaliza spatia vacua
+5023	Licentia adjuncta deest.
+5024	Species: {0} · in hoc instrumento
+5025	BookProof
+5026	Præsto est in conspectu Formæ vel Divisionis; codex fontis continuus est.
+5027	Liber
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Libri adjuncti differentias editoriales exspectatas non dederunt.
+5032	Ad mutationem iri non potuit: {0}
+5033	 · fons examinatus selectus est
+5034	Conspectus fontis crudi. Mutationes semanticæ inter mutationes nominantur; adhibe Formam vel Divisionem, ut signa differentiarum videas.
+5035	Cursus continuus scriptorii numerum folii redditi non habet.
+5036	Subsidium aperiri non potuit: {0}
+5037	Exemplum
+5038	Exemplum onerari non potuit: {0}
+5039	Exemplum oneratum est · in hoc instrumento
+5040	Forma et Divisio pro documentis HTML/XHTML præsto sunt. Hoc subsidium Codice utitur.
+5041	In Forma textus Originalis amotus linea transfigitur et textus Recognitionis insertus sublineatur. Color est signum additum. «Mutationes» quoque textum additum, amotum vel mutatum nominant.
+5042	Abjice
+5043	Abjice hoc schema
+5044	Ostende chartam documenti obscuram sine mutatione colorum libri vel imaginis scansæ PDF.
+5045	{0} · {1}
+5046	Documenta
+5047	Hoc quadrum recensitum schema suum vel ultimam prævisionem validam ostendit sine signis differentiarum ratarum. Collatio et mutationes fontibus ratis utuntur.
+5048	Mutabile · schema commune
+5049	Typi
+5050	Auxilium
+5051	FONS HTML
+5052	Imagines
+5053	Inspector
+5054	Inspector absconditus est · «Quadra» vel «Quære mandata» eum iterum ostendere possunt
+5055	Lingua programmatis: {0} · valet cum BookProof iterum incipit · lingua libri non mutatur
+5056	Configuratio Studio invalida est. Mensuræ fenestræ, moræ operationum et limites reddendi et condendi PDF debent esse valores validi et positivi; moræ exspectationis nihil esse possunt.
+5057	Lingua…
+5058	Licentiæ et monita de operibus aliorum
+5059	Charta documenti clara
+5060	Prævisio conjuncta · mutabilis
+5061	Subsidium adjunctum deest: {0}
+5062	Comprobatio nativa PDF, imaginum et typorum non successit.
+5063	Comprobatio nativa redditionis SVG non successit.
+5064	Comprobatio nativa formandi textus non successit.
+5065	Sine PDF
+5066	Scriptorium EPUB
+5067	Aperi folium stilorum
+5068	Apertum: {0}
+5069	PDF Originale
+5070	PDF
+5071	Collineatio PDF
+5072	Amplificatio PDF
+5073	package.opf
+5074	PDF · {0} · Tantum legendum · Pagina PDF {1} ex {2} · {3}
+5075	Tres fontes cum PDF
+5076	BookProof · Prævisio Formæ
+5077	Imago incepti servata est; mutationes recentiores nondum servatæ sunt
+5078	Originale tantum legendum
+5079	Versio recuperanda scribi non potuit: {0}
+5080	Versio recuperanda restitui non potuit: {0}
+5081	Folium scriptorii {0}/{1}
+5082	Folium scriptorii redditum: {0} ex {1}; hæc divisio in paginas ad solum conspectum pertinet.
+5083	Substitue sine servatione
+5084	Substitue PDF fontis
+5085	Muta magnitudinem fontium visibilium sine substitutione scriptoriorum eorum.
+5086	 · subsidium apertum est; nullum intervallum exactum indicatum est
+5087	EPUB RECOGNITUM
+5088	Serva ut
+5089	Serva inceptum, deinde claude
+5090	Visne inceptum præsens servare antequam pergas? «Serva» omnia schemata fontium includit. «Abjice» omnia schemata fontium non applicata in fasciculis apertis et inactivis abjicit. «Desiste» sessionem præsentem retinet.
+5091	Visne inceptum præsens servare antequam PDF substituas? «Substitue sine servatione» omnia schemata libri retinet, sed calibrationem et comprobationem PDF pro nova imagine scansa reponit.
+5092	Divide librum in paginas impressas secundum signa paginarum ejus; liber sine signis unum folium manet
+5093	Ostende calamum mensuræ, si vis
+5094	 · plicatio vel concordantia non præsto est
+5095	Columnæ fontium exæquatæ sunt
+5096	 · regiones non plures quam {0}
+5097	Plicatio fontis renovata est · textus libri et historia schematum non mutata sunt{0}
+5098	{0} · {1} · Fons {2}:{3}
+5099	\nPlicæ et paria indiciorum vel uncorum in indicem referuntur usque ad {0}.
+5100	 · limes plicarum et regionum coloratarum attactus est

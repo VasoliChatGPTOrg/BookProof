@@ -1,0 +1,300 @@
+5101	Lingua del elemento seligite…
+5102	Aperi un EPUB pro comenciar
+5103	Le marca BookProof non ha un tracto vectorial.
+5104	Le marca BookProof debe usar su view box canonic de 24 unitates.
+5105	Le catalogo serbe del interfacie manca in iste version.
+5106	{0} · {1}\n\nIste documento ha un schizzo non applicate. Salvar projecto include omne schizzos aperte. Abandonar concerne solmente iste schizzo. Clauder nunquam remove le ressource del EPUB.
+5107	Iste constatation describe contento applicate; su fonte ha un schizzo pendente. Applica o abandona ille schizzo e executa Validation, o usa le actual diagnosticos de syntaxe de su fonte.
+5108	Objecto non tractate que non es un Exception: {0}
+5109	UTF-8
+5110	UTF-8 al Applicar
+5111	Profilo de validation cambiate · validation e Exportar lo usa · salva le projecto pro conservar lo
+5112	Validation: {0}
+5113	Attende le fin del operation actual de instrumento o documento.
+5114	XHTML
+5115	Le area de transferentia del systema non es disponibile.
+5116	Iste commando non es disponibile pro le fonte seligite.
+5117	Reimplaciar…
+5118	Le imagine non pote esser decodificate.
+5119	Guidas solmente pro le vista: · spatio, → tabulation, ° spatio insecabile, ¬ tracto de union conditional, ↵ salto de linea, ¶ fin de paragrapho. Copiar e exportar conserva le texto original.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Lingua del interfacie: {0} · le spatio de labor aperte ora lo usa · le lingua del libro non ha cambiate
+5123	Cambiar tag
+5124	Typo del texto
+5125	Apertura…
+5126	Cancellate · le spatio de labor non ha nove resultatos usque al proxime refrescamento
+5127	Comparation e disposition…
+5128	Validation in curso…
+5129	Rendition del pagina PDF…
+5130	Cerca in curso…
+5131	le action del interfacie
+5132	Cercar ubique (duple Shift); solmente commandos: {0}
+5133	Designa le marcatores de pagina imprimite proprie del libro (doc-pagebreak) con lor etiquettas de pagina. BookProof nunquam inventa saltos de pagina: un libro sin marcatores monstra nulle.
+5134	macOS ha ponite in quarantena iste copia non signate de BookProof. Si vos ha fide in su fonte, permitter solmente a iste copia de aperir se? [y/N]
+5135	Executa BookProof.sh in Terminal pro examinar e permitter iste copia discargate ante aperir lo.
+5136	Lanceamento de BookProof cancellate.
+5137	macOS non poteva permitter iste copia de BookProof. Controla que vos pote modificar su dossier, postea executa de novo BookProof.sh.
+5138	Le controlo de integritate del files del pacchetto BookProof ha fallite. Controla le detalios supra, postea discarga e extrahe un nove copia ab le publication official in GitHub.
+5139	Thema del application
+5140	Categoria
+5141	{0} {1}
+5142	Constatationes de validation per categoria: {0}
+5143	Listar problemas de validation de omne categorias
+5144	Listar solmente problemas de validation in {0}
+5145	Validation cancellate · le ultime resultato complete es conservate
+5146	Schizzos ({0})
+5147	Minimisar fenestra
+5148	Maximisar o restaurar fenestra
+5149	Clauder fenestra
+5150	Lingua {0}
+5151	Banda
+5152	Nulle texto seligite
+5153	Sublinea texto formatate directemente, per un attributo style o un classe de formatation generate, a parte le texto que solmente heredita stilos nominate. Le marcas nunquam entra in le libro.
+5154	Marca le texto que differe inter le libros comparate. Disactivar le marcas conserva le comparation, su filtros e le cambiamento seligite; le marcas nunquam entra in le libro.
+5155	Remover {0} del projecto?
+5156	Actualisar registros ab Zotero
+5157	Altor de linea
+5158	Elige un libro original o PDF con que comparar le revision
+5159	Modification
+5160	Comparation
+5161	Lectura
+5162	Impression / Composition
+5163	Structura
+5164	Examine / Verification
+5165	Publication
+5166	Stilos / Typographia
+5167	Referentias / Recerca
+5168	Accessibilitate
+5169	Automation
+5170	Designator de spatios de labor
+5171	Spatio de labor {0}
+5172	Le spatio de labor {0} es jam aperte.
+5173	Trovar lista locos ubi le Revision nomina {0}: {1}.
+5174	Categoria de cerca {0} invalide o duplicate.
+5175	Registration invalide o duplicate del menu del application pro {0}.
+5176	Registration invalide o duplicate del banda pro {0}.
+5177	Le registration del spatio de labor pro {0} manca, es duplicate o invalide.
+5178	Un spatio de labor nominate {0}, o con le mesme identitate, es jam conservate. Reimplaciar lo, o conservar ambes sub un nomine numerate?
+5179	Reimplaciar
+5180	Conservar ambes
+5181	Offerer nomines, attributos, classes, IDs e ligamines XHTML durante le scriptura de un tag. Nihil es inserite ante que vos elige un suggestion; {0}+Space sempre demanda suggestiones.
+5182	Prime lanceamento in macOS: executa BookProof.sh in Terminal. Iste version non ha un signatura Apple Developer ID e non es notarisate. macOS pote describer un application discargate non signate como damnificate. Le lanceator controla omne files del application in le pacchetto, postea demanda ante remover le quarantena solmente de iste BookProof.app. Approba solmente un discarga in cuje fonte vos ha fide. Post le approbation, BookProof.app pote esser aperite normalmente.
+5183	Profilo
+5184	Configuration del pagina
+5185	Ligatura
+5186	Columnas
+5187	Previsualisation
+5188	Parametros
+5189	Typos
+5190	Alineamento
+5191	Spatiamento
+5192	Fluxo del texto
+5193	CSS e stilos
+5194	Texto
+5195	Heuristicas
+5196	Structura
+5197	Transformar
+5198	Examine
+5199	Copertura
+5200	Contento e indice
+5201	Titulos currente
+5202	Output
+5203	Folio e ligatura
+5204	Intervallo de output
+5205	Controlo preliminar
+5206	Imprimer
+5207	Elige un altere imagine de copertura
+5208	Previsualisation del impression
+5209	Iste edition non include instrumentos de referentia.
+5210	Iste edition non include Zotero.
+5211	Registration invalide o duplicate del pannello pro {0}.
+5212	Iste pannello non es installate in iste edition.
+5213	Comparar editiones
+5214	Importar bibliotheca bibliographic
+5215	Localisatores de referentia
+5216	Fontes usate
+5217	Refrescar citationes e bibliographia
+5218	Coordinatas del fonte
+5219	Connexion a Zotero
+5220	Connexion al API web de Zotero
+5221	Le catalogo del interfacie {0} non ha texto in {1}
+5222	EPUB 2 require que le spina indica un articulo NCX del manifesto.
+5223	Le NCX de EPUB 2 debe continer un mappa de navigation con al minus un entrata.
+5224	EPUB 2 non supporta iste elementos XHTML: {0}.
+5225	EPUB 3 require exactemente un articulo del manifesto con le proprietate nav.
+5226	Le documento de navigation de EPUB 3 debe continer un elemento de navigation toc.
+5227	Un pacchetto OPF valide es necessari pro iste regulas EPUB.
+5228	Le regulas seligite require le version de pacchetto {0}. Trovate: {1}.
+5229	Folios de stilo importate debe esser examinate explicitemente; ressources imbricate non es cargate del rete.
+5230	Un URL CSS indica foras del libro.
+5231	{0}: inspecta le regulas content/counter separatemente del comparation lexical.
+5232	Metadatos: {0}
+5233	Cambiate
+5234	Nulle ligamine de retorno a iste referentia.
+5235	href mancante
+5236	(sin ID)
+5237	Le pagina non pote esser ligate per ID.
+5238	Adde aria-label o title al marcator de pagina.
+5239	NOTA DEL ORIGINAL\n{0}\n\nNOTA DEL REVISION\n{1}
+5240	Metadatos del pacchetto
+5241	{0} · verifica le position del marcator
+5242	{0}: marcatores: {1}. Distinguite per documento e ID.
+5243	Referentia rupte a nota al pede
+5244	Ligamine interne rupte
+5245	CSS cela contento
+5246	Importation CSS
+5247	Analyse de CSS
+5248	ID duplicate
+5249	Compatibilitate del contento EPUB
+5250	Navigation EPUB
+5251	Version del pacchetto EPUB
+5252	Gestor de evento
+5253	URL executabile
+5254	Ressource CSS externe
+5255	Ressource externe
+5256	Nota al pede addite
+5257	Contexto del ancora del nota al pede cambiate
+5258	Corpores de notas al pede
+5259	Etiquetta del nota al pede cambiate
+5260	Nota al pede movite
+5261	Nota al pede movite in le texto currente
+5262	Nota al pede movite foras del texto currente
+5263	Referentias a notas al pede
+5264	Nota al pede removite
+5265	Texto del nota al pede cambiate
+5266	Contento CSS generate
+5267	Contento celate
+5268	Importation
+5269	Stilo in linea
+5270	Ligamine de retorno del nota al pede mancante
+5271	Folio de stilo mancante
+5272	Contexto del pagina cambiate
+5273	ID del pagina mancante
+5274	Etiquetta del pagina cambiate
+5275	Etiquetta del pagina mancante
+5276	Le destination del lista de paginas non es un marcator de pagina
+5277	Marcator de pagina addite
+5278	Marcator de pagina removite
+5279	Etiquetta de pagina repetite
+5280	Attributo non approbate
+5281	Classe non approbate
+5282	Proprietate CSS non approbate
+5283	Elemento non approbate
+5284	Metadatos non approbate
+5285	Nota al pede sin referentia
+5286	ANTE\n{0}\n\nPOST\n{1}
+5287	Libro integre
+5288	Profilo invalide.
+5289	Le profilo de validation active non permitte le marcas in linea copiate.
+5290	{0} e alteres: {1}
+5291	Le profilo de validation active non permitte {0}. Modifica le schizzos o cambia explicitemente le profilo; le schizzos es conservate.
+5292	Applicar iste schizzos introducerea {0}. Corrige le schizzos; illos es conservate e le libro non ha cambiate.
+5293	In le profilo de validation manca {0}.
+5294	Le formatation in linea copiate contine un marca non supportate.
+5295	Cata fila de reimplaciamento require exactemente tres columnas separate per tabulationes.
+5296	Le parola {0} ha reimplaciamentos in conflicto pro {1}.
+5297	Designa sur un paragrapho pro adder tinta.
+5298	Scribe un lingua valide, un parola fonte e un reimplaciamento usabile.
+5299	Parolas a ligar debe esser non vacue e sin spatios blanc.
+5300	Scribe un termino non vacue que contine litteras.
+5301	Le parametros de correction typographic es invalide.
+5302	Scribe un patrono litteral non vacue e un reimplaciamento valide in le forma ancian => nove.
+5303	Le constatation non offere iste reimplaciamento.
+5304	Selige primo le texto a annotar.
+5305	Selige al minus un correction explicite ante previsualisar.
+5306	Elige un etiquetta de lingua valide pro correctiones de virgulettas, ligation de parolas o OCR.
+5307	Le magazin de contrasignos del systema ha refusate le demanda o ha fallite.
+5308	Le magazin de contrasignos del systema non ha respondite a tempore.
+5309	Le nomine de un datos de accesso consiste de 1 a 64 litteras ASCII, cifras, tractos de union, sublineas o punctos.
+5310	Iste systema non offere un magazin secur de contrasignos, dunque le secreto non ha essite conservate.
+5311	Le bibliotheca de referentias ha respondite in un forma que BookProof non lege.
+5312	Le bibliotheca de referentias del scriptorio es legite solmente ab iste computator.
+5313	Le application del bibliotheca de referentias non responde in iste computator.
+5314	Mi bibliotheca
+5315	Iste fornitor non offere ille bibliotheca de referentias.
+5316	Le clave API de Zotero non ha le permission de leger alcun bibliotheca.
+5317	Un clave API de Zotero consiste solmente de litteras e cifras.
+5318	Zotero ha refusate le clave API. Illo non es inviate de novo usque vos vos connecte con un clave valide.
+5319	Zotero ha demandate que BookProof attende ante demandar de novo. Retenta in alcun minutas.
+5320	Le API web de Zotero non pote esser attingite. Controla le connexion a Internet.
+5321	Connecter
+5322	Disconnecter
+5323	Controlar de novo
+5324	Cerca de Zotero in iste computator…
+5325	Zotero es in execution e su bibliotheca pote esser legite.
+5326	Zotero non es in execution in iste computator.
+5327	Lancea Zotero 7 o posterior, postea controla de novo.
+5328	Zotero es in execution ma non permitte a altere applicationes de leger su bibliotheca.
+5329	In Zotero, aperi Settings, elige Advanced e activa “Allow other applications on this computer to communicate with Zotero”, postea controla de novo.
+5330	Iste version de Zotero responde in un maniera que BookProof non lege.
+5331	Actualisa Zotero o BookProof, postea controla de novo.
+5332	Un altere programma ha respondite ubi Zotero ascolta.
+5333	Claude le programma que usa le porto 23119 o relancea Zotero, postea controla de novo.
+5334	BookProof solmente lege de Zotero in iste computator e nunquam cambia vostre bibliotheca. Disconnecter conserva omne registro e citation jam in un projecto.
+5335	Zotero es connectite.
+5336	Zotero es disconnectite; le citationes salvate non ha cambiate.
+5337	Zotero Desktop pote esser connectite solmente in le application de scriptorio.
+5338	Bibliotheca
+5339	Collection
+5340	Omne articulos
+5341	Cercar titulo, creator, anno o identificator
+5342	Cargar plus
+5343	Adder al projecto
+5344	Adder al projecto: {0}
+5345	Registros monstrate: {0} de {1}.
+5346	Zotero non responde. Registros legite previemente e monstrate: {0} de {1}.
+5347	Zotero non responde, e nulle registro legite previemente corresponde.
+5348	Nulle registro corresponde.
+5349	{0} · in le projecto
+5350	Connecte primo Zotero.
+5351	Zotero non responde e su bibliothecas non ha ancora essite legite. Controla le connexion.
+5352	Registros addite al projecto: {0}; jam presente: {1}; cambiate in Zotero e lassate pro Actualisar ab Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero ha refusate le clave. Registros legite previemente e monstrate: {0} de {1}.
+5357	Zotero ha demandate que BookProof attende. Registros legite previemente e monstrate: {0} de {1}.
+5358	Zotero non pote esser legite ora, e nulle registro legite previemente corresponde.
+5359	Crea a zotero.org/settings/keys un clave que pote leger vostre bibliotheca e le gruppos ab que vos cita, postea colla lo hic. Accesso de scriptura non es necessari.
+5360	Clave API de Zotero
+5361	Un clave API de Zotero consiste solmente de litteras e cifras.
+5362	Demanda a Zotero que iste clave pote leger…
+5363	Le API web de Zotero es connectite como {0}.
+5364	Zotero ha refusate iste clave: illo es incorrecte, revocate o non pote leger alcun bibliotheca. Illo non es inviate de novo; connecte con un clave valide.
+5365	Zotero ha demandate que BookProof attende ante demandar de novo. Registros legite previemente resta disponibile; refresca in alcun minutas.
+5366	Le API web de Zotero non pote esser attingite. Registros legite previemente resta disponibile; refresca quando le connexion es restaurate.
+5367	Le API web de Zotero ha respondite in un maniera que BookProof non lege.
+5368	Le API web de Zotero non es connectite.
+5369	Memorar le clave in iste apparato
+5370	Iste apparato non offere a BookProof un magazin secur de contrasignos, dunque le clave non essera memorate: illo es conservate solmente usque BookProof se claude e nunquam es scribite in le disco.
+5371	Un clave memorate es conservate in le magazin secur de contrasignos de iste systema (Credential Manager, Keychain o Secret Service) usque vos disconnecte, e es inviate a Zotero solmente quando vos refresca. Alteremente le clave es conservate solmente usque BookProof se claude.
+5372	Nulle Secret Service (como GNOME Keyring o KWallet) responde per secret-tool in iste session, dunque le clave non essera memorate: illo es conservate solmente usque BookProof se claude e nunquam es scribite in le disco.
+5373	BookProof solmente lege vostre bibliothecas de Zotero. Illo nunquam invia texto del libro e nunquam cambia vostre bibliotheca. Disconnecter remove le clave e conserva omne registro e citation jam in un projecto.
+5374	Un clave del API web de Zotero es memorate in iste apparato. Refresca pro connecter con illo.
+5375	Le clave es memorate in iste apparato usque vos disconnecte.
+5376	Le magazin de contrasignos del systema ha refusate conservar le clave, dunque illo non essera memorate e dura solmente usque BookProof se claude.
+5377	Le magazin de contrasignos del systema ha refusate dar le clave memorate, dunque nihil ha essite inviate a Zotero. Permitte le accesso e refresca de novo, o connecte con un clave.
+5378	Le API web de Zotero es disconnectite, ma le magazin de contrasignos del systema ha refusate remover le clave. BookProof non lo usara de novo; remove ibi le entrata “{0}”.
+5379	Le API web de Zotero es disconnectite e su clave removite; le citationes salvate non ha cambiate.
+5380	Nulle clave del API web de Zotero es conservate. Connecte con un clave.
+5381	Connecte primo le API web de Zotero.
+5382	Le API web de Zotero pote esser connectite solmente in le application de scriptorio.
+5383	Le projecto non ha registros legite de Zotero.
+5384	Cambiate in Zotero: {0}; non cambiate: {1}; non plus in lor bibliotheca: {2}; non legite: {3}. Actualisar reimplacia solmente le registros cambiate, como un sol passo de Disfacer, e conserva le alteres como salvate.
+5385	Registros del projecto
+5386	Actualisar
+5387	Actualisar: {0}
+5388	cambiate in Zotero: {0}
+5389	non cambiate
+5390	non plus in su bibliotheca de Zotero; le registro salvate resta
+5391	non legite proque su bibliotheca non poteva esser legite; le registro salvate resta
+5392	Registros actualisate ab Zotero: {0}; non plus presente: {1}, non legite: {2}, ambes conservate como salvate. Refrescar rende de novo le citationes.
+5393	genere
+5394	titulo
+5395	data
+5396	edition
+5397	lingua
+5398	contentor
+5399	creatores
+5400	version

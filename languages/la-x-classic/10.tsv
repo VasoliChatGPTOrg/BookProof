@@ -1,0 +1,300 @@
+2701	Si vacuum est, notitia libri valet.
+2702	Aestimatio substituta
+2703	Si vacuum est, aestimatio Calibre libri valet. Stellae a 0 ad 5, velut 4.5.
+2704	Series substituta
+2705	Si vacuum est, notitia libri valet.
+2706	Numerus in serie substitutus
+2707	Si vacuum est, notitia libri valet.
+2708	Verba notantia substituta
+2709	Si vacuum est, notitia libri valet.
+2710	Titulus substitutus
+2711	Si vacuum est, notitia libri valet.
+2712	Titulus substitutus ad ordinandum
+2713	Si vacuum est, notitia libri valet.
+2714	Altitudo versuum minima
+2715	Genus aequa latitudine
+2716	Magnitudo aequa latitudine
+2717	Tolle spatium inter particulas
+2718	Primus numerus impressus
+2719	Declinatio imparium / parium
+2720	Numeri maiores quam 0 paginas impares dextrorsum, pares sinistrorsum movent.
+2721	non valet
+2722	valet
+2723	Positio paginae
+2724	Versus primi relicti (minimum)
+2725	Aliae proprietates CSS tollendae
+2726	Norma instrumenti impressionis
+2727	Tabula numerorum paginarum
+2728	Singula praecepta in singulis versibus aut semicolo separata; a signo # commentarius incipit. Numeri secundum ipsas paginas: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varietates: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Paginae adversae: align = outside, inside aut center. In formulis etiam {{physical}} et {{historical}} scribere potes. Nihil in tabula ut mandatum peragitur.
+2729	Magnitudo paginae resectae
+2730	Comprime PDF
+2731	Norma, cui PDF respondeat
+2732	DPI imaginum (0 = ut in exemplari)
+2733	Qualitas JPEG imaginum redactarum
+2734	Serva vincula
+2735	Adumbratio PDF / loca notata
+2736	Tesserae mediae lectu faciles
+2737	PDF tesseris instructum
+2738	Praefer involucrum fontis
+2739	Si valet, imago substituta in eo tantum libro imprimitur, qui paginam involucri suam non habet; si non valet, in locum paginae involucri libri succedit.
+2740	Serva magnitudines litterarum fontis
+2741	Confice indicem verborum impressum
+2742	Utere mensuris instrumenti
+2743	Ad PDF, quod instrumento destinatur, non ad impressionem in charta.
+2744	Interpunctio
+2745	Tractus paginarum
+2746	Tractus paginarum proprius
+2747	Paginae electae, ut in prospectu ab 1 numerantur. 5-9, 12 paginas a 5 ad 9 et paginam 12 scribit, 20- paginam 20 et omnia, quae sequuntur, -4 primas quattuor paginas.
+2748	Quid iussum “Exporta PDF” scribat: omnes paginas aut paginam in prospectu ostensam aut paginas in tractu proprio nominatas. Dispositio et numeri paginarum totius impressionis manent. In scidis scribitur quaeque scida, in qua est una ex his paginis, utroque latere.
+2749	Tolle primam imaginem
+2750	Refice ordinem graduum inscriptionum
+2751	Genus sine apicibus
+2752	Exaequa divisiones scaenarum
+2753	Signum scaenae divisae substituendum
+2754	Genus cum apicibus
+2755	Positio scidae
+2756	Ipsa scida
+2757	Magnitudo paginae in scida
+2758	“Aequa scidae” paginas aequabiliter auget aut minuit, ut spatium impleant, quod machina imprimere potest. Aspectus scidarum et exploratio rationem indicant. In vera magnitudine nihil augetur nec minuitur.
+2759	Paginae in fasce
+2760	Ad fascem proprium pertinet: numerus, qui per quattuor dividitur, quia quaeque scida plicata quattuor paginas habet.
+2761	Magnitudo communis
+2762	Gradus magnitudinis litterarum
+2763	Magnitudines, quae gradibus litterarum respondent.
+2764	Paginae primae sine numeris
+2765	Serva figuras in elementis fontis scriptas
+2766	regula @page
+2767	regula p
+2768	regula html aut body
+2769	Post particulam
+2770	Ante particulam
+2771	Initium legendi (XPath)
+2772	Mutatum ex {0}
+2773	Excludit {0}, quod item valet: in impressione neutrum adhibetur
+2774	In norma diserte vacuum aut nihil; substituitur pro {0}
+2775	Ex CSS libri ({1}): {0}
+2776	Ex instrumento: {0}
+2777	Ex ordine paginarum libri: {0}
+2778	Hereditarium (usitatum {0})
+2779	Solum mutat, quomodo pretia in aspectu ostendantur; in impressione non adhibetur
+2780	In norma constitutum; substituitur pro {0} ex CSS libri
+2781	In norma constitutum; substituitur pro {0} ex ordine paginarum libri
+2782	Pretium normae {0} non accipitur nec quicquam efficit. {1}
+2783	In norma constitutum
+2784	Tum demum valet, cum valet {0}
+2785	Tum demum valet, cum {0} est “{1}”
+2786	Ex CSS libri: {0}, quia “{1}” valet. {2} normae non adhibetur.
+2787	Ex instrumento: {0}, quia “{1}” valet. {2} normae non adhibetur.
+2788	{0}: {1}. In norma imprimendi servatum est; impressio recognitionis eo utitur.
+2789	Include formas litterarum ex parte
+2790	Adde capita investigando reperta
+2791	Permitte appellationes pares, metas diversas
+2792	Exclude titulos (formula quaerendi)
+2793	XPath gradus 1
+2794	XPath gradus 2
+2795	XPath gradus 3
+2796	Vincula indicis subsidiaria (maximum)
+2797	Fons indicis capitum
+2798	Index capitum imprimendus
+2799	Vincula subsidiaria (minimum)
+2800	Inscriptio indicis capitum
+2801	Commutatio litterarum
+2802	Mensurae ostensae
+2803	Coniunge versus divisos
+2804	Ratio versuum coniungendorum
+2805	Copia actorum
+2806	Versus extremi relicti (minimum)
+2807	CSS libri nullum ex his constitutis imprimendi declarat.
+2808	CSS libri haec declarat: {0}. Quod in norma constitutum non est, inde hereditate accipitur.
+2809	Tabulae figurarum nimis longae (litterae: plus quam {1}) non adhibentur: {0}.
+2810	Index capitum et verborum
+2811	Involucrum et notitia
+2812	CSS et figurae
+2813	Indicia
+2814	Formae litterarum
+2815	Coniecturae
+2816	Genus constitutorum imprimendi
+2817	Constituta paginae
+2818	Particulae
+2819	Constituta PDF
+2820	Pars summa et ima
+2821	Scida et ligatura
+2822	Investigatio structurae
+2823	Aequatio scripti
+2824	Regulae mutandi
+2825	Muta: {0}
+2826	{0} ({1}): pretium {2} non accipitur; itaque hereditarium valet
+2827	{0}: constitutum non admittitur, idem servatur
+2828	Hi campi hic nihil efficiunt et in exportando iidem rescribuntur. Elige pretium recusatum, ut campum eius ostendas; clave Enter eum adis.
+2829	Reperta normae ({0})
+2830	Grex constitutorum imprimendi
+2831	Serva hoc genus, cum alia fascia imprimendi aperitur
+2832	Sola constituta mutata
+2833	Nullus liber apertus est; itaque constituta solum ab instrumento et usitatis hereditatem accipiunt.
+2834	Nullum constitutum imprimendi congruit.
+2835	Paginae libri a dextra ad sinistram procedunt; itaque latere dextro ligatur, nisi norma latus constituit.
+2836	Repete mutationem constituti imprimendi
+2837	Repete mutationem constituti imprimendi: {0}
+2838	Revoca genus
+2839	Revoca: {0}
+2840	Revoca gregem
+2841	Regulae mutandi in norma servatae: {0}. Iussis regularum scripti, CSS, HTML mutantur (issues #454–#456).
+2842	Reperi constitutum imprimendi
+2843	In norma imprimendi “{0}” servatum est. Recognitio his constitutis imprimitur, exceptis iis, de quibus campus ipse dicit ea nondum adhiberi.
+2844	Rescinde mutationem constituti imprimendi
+2845	Rescinde mutationem constituti imprimendi: {0}
+2846	{0}: non admittitur, idem servatur
+2847	Loci sine pagina: {0}.
+2848	Paginae, ut scidae aequentur, ad {0} % magnitudinis suae imprimuntur.
+2849	Fascis ultimus paginas {0} ex {1} habet.
+2850	Partes libri
+2851	Dispositio paginae
+2852	Praeparatio
+2853	Impressio
+2854	Ars typographica
+2855	Aequatio scripti, coniecturae, investigatio structurae iterum hereditatem accipiunt.
+2856	Inceptum norma imprimendi servata “{0}” utitur.
+2857	Norma imprimendi servari non potuit.
+2858	Norma imprimendi “{0}” exemplum prioris est.
+2859	Norma imprimendi “{0}” inter normas tuas servata est.
+2860	Norma imprimendi
+2861	Nova norma imprimendi “{0}”: omnia constituta hereditaria sunt.
+2862	{0} mutatum non est: {1}
+2863	{0} in speculatore constitutorum imprimendi est.
+2864	Utere norma “{0}”
+2865	Ante: exemplar
+2866	Ante: norma ante “{0}”
+2867	Impressio, quacum haec comparetur, parari non potuit: {0}
+2868	{0}: opus est exemplari aut constituto imprimendi in hoc incepto mutato, quocum impressio comparetur.
+2869	Nihil est, quocum impressio comparetur: inceptum nec exemplar nec normam priorem habet.
+2870	Indicia impressionis servata sunt in {0}.
+2871	Indicia impressionis servata non sunt: {0}
+2872	Impressio disponitur…
+2873	Liber, adversaria, norma aut aspectus impressionis mutatus est. Tempta iterum.
+2874	Monita explorationis: {0}.
+2875	PDF exportatum est in {1} (paginae: {0}).
+2876	PDF exportatum est in {1} (latera scidarum: {0}).
+2877	Prospectus impressionis parari non potuit: {0}
+2878	Ad imprimendum BookProof in mensa tua positum requiritur; haec forma instrumentum imprimendi non habet.
+2879	Renuntiatio impressionis servata est in {0}.
+2880	Renuntiatio impressionis servata non est: {0}
+2881	{0} in norma imprimendi inclusum est.
+2882	Involucrum includi non potuit. {0}
+2883	Include involucrum e fasciculo…
+2884	Norma imprimendi “{0}” in {1} exportata est.
+2885	Importa fasciculum normae…
+2886	Norma imprimendi “{0}” ex {1} importata est.
+2887	{0} importari non potuit: {1}
+2888	Constituta PDF et indiciorum, quae norma declarat, in impressione adhibentur: {0}.
+2889	Machina imprimendi
+2890	Latera chartae
+2891	Charta
+2892	Ratio magnitudinis
+2893	Aequa chartae
+2894	Imprime
+2895	Hic nulla machina imprimendi praesto est. Iusso “Exporta PDF” eadem impressio in fasciculo servatur, quem quodvis instrumentum imprimere potest.
+2896	Machina imprimendi rogatur, quid praebeat…
+2897	Unum latus
+2898	Utrumque latus, per latus longius versum
+2899	Utrumque latus, per latus brevius versum
+2900	Ut paginae, {0}
+2901	Charta, quae in machina est
+2902	Paginae, {0}, maiores sunt quam charta et in vera magnitudine oras amittunt.
+2903	Paginae, {0}, minores sunt quam charta et in media imprimuntur.
+2904	Haec machina ad oras {0} {2} vacua relinquit, plus quam {1} {2}, quae norma ponit.
+2905	Haec machina chartam ipsa non vertit; itaque unum latus imprimit.
+2906	Prior impressio etiam nunc ad machinam imprimendi mittitur.
+2907	Impressum non est: {0}
+2908	Impressio ad {0} missa est.
+2909	Impressio colloquio imprimendi huius instrumenti tradita est.
+2910	Impressio disponitur…
+2911	Impressio mittitur…
+2912	Dispositio impressionis interrupta est. Proxima mutatione libri aut normae iterum incipiet.
+2913	Nulla forma litterarum signum “{0}” (U+{1}) habet; in pagina quadrum vacuum pro eo ostenditur.
+2914	Norma PDF/UA-1 poscit, ad quod lingua scripti declaranda est; at nec liber nec norma linguam declarat. Fasciculus tesseris instructus est, sed se PDF/UA-1 esse non profitetur.
+2915	{0} In impressione hic fasciculus formae litterarum non adhibetur, et scriptum eius forma subsidiaria ponitur.
+2916	Fasciculus formae litterarum “{0}” in libro adhiberi non potest: aut corruptus est aut litteris occultis scriptus aut generis, quod BookProof non admittit. Scriptum eius in impressione forma subsidiaria ponitur.
+2917	Fasciculus formae litterarum “{0}” in libro de iure includendi nihil declarat, quod BookProof legere possit. In impressione adhibetur, etsi non constat licentiam eius id sinere.
+2918	Res indicis capitum “{0}” ad nullum locum libri impressi ducit; paginam non habet.
+2919	Formula excludendi indicis capitum “{0}” formula quaerendi utilis non est; nulla res omissa est.
+2920	Numeri paginarum in indice capitum impresso constare non potuerunt: paginae, quas quaedam res nominant, ab iis, ad quas ducunt, fortasse differunt.
+2921	{0} iam Unicode scriptum est; ratio litterarum {1} in eo non adhibetur.
+2922	{0} ut {1} legi non potest; imprimitur, ut ipsum se declarat.
+2923	Norma formas litterarum includi aut ex parte includi vetat. PDF tamen partes formarum includit, quibus utitur.
+2924	Gradus magnitudinis litterarum enumerare debent magnitudines in pt, a minima incipientes (numerus: {0}). Gradus usitati adhibentur.
+2925	Nota ima “{0}” in {1} altior est quam pars ima paginae neque in impressione dividi potest; itaque deest. Pone notas imas post caput aut post librum aut apud fontem.
+2926	Nota ima “{0}” in {1} in pagina PDF {2} impressa est. Prima mentio eius in pagina PDF {3} est.
+2927	Divisio verborum valet, sed quaedam scripta linguam declaratam non habent. Ea verba ibi tantum dividuntur, ubi virgulas latentes continent.
+2928	In verbis exempli causa sumptis linguae {0} nullus locus dividendi sua sponte repertus est.
+2929	Index verborum “{0}” pluribus locis habet (numerus: {1}); in indice impresso paginae eorum in unum coniunguntur.
+2930	Index verborum impressus valet, sed in libro nullum verbum indicis notatum est; index non imprimitur.
+2931	Res indicis verborum “{0}” locum nominat, qui in libro impresso non est; ibi paginam non habet.
+2932	Res indicis verborum “{0}” iterum ad {1} ducit, quod iam prius nominatum est; in indice impresso ea pagina semel nominatur.
+2933	Res indicis verborum “{0}” ad {1} ducit, ubi in libro nullum verbum indicis notatum est; in indice impresso ea pagina omittitur.
+2934	Numeri paginarum in indice verborum impresso constare non potuerunt: paginae, quas quaedam res nominant, a paginis verborum suorum fortasse differunt.
+2935	Liber partem indicis verborum non habet; index impressus in documento suo post ultimum stat sub inscriptione, quam norma declarat.
+2936	{0} In impressione scriptum hac forma machinae ponitur, neque instrumentum formam, qua utitur, e PDF omittere potest. Delige aliam, priusquam PDF divulges.
+2937	PDF notitiam XMP non nisi cum die edendi declarat; itaque hi campi in PDF non scribuntur: {0}.
+2938	PDF/A eam solam notitiam permittit, cuius formam ipsum declarat; itaque hi campi in PDF non scribuntur: {0}.
+2939	Mentio notae “{0}” in {1} ad nullam notam libri impressi ducit; vinculum eius nusquam pertinet.
+2940	Mentio notae “{0}” in {1} ad ID ducit, quod plura elementa documenti sui habent (numerus: {2}); in impressione ad primum eorum ducit.
+2941	Lingua impressionis in norma non est signum linguae tale, quale “sr-Latn”. Lingua libri adhibetur.
+2942	Norma et “nullum spatium inter particulas” et “versum vacuum inter particulas” poscit. Haec inter se excludunt; itaque neutrum adhibetur.
+2943	Constitutum “{0}” in impressione non ita adhibetur, ut norma declarat: haec forma BookProof id facere non potest.
+2944	Ut regulae CSS in norma imprimendi valeant, figurae in elementis scriptae servandae sunt.
+2945	Coniecturae de {0} fieri non potuerunt; imprimitur, ut scriptum est.
+2946	Recessus spatiis scripti in impressione manent, quia recessus CSS constitui non potuit: {0}
+2947	Coniecturae infirmiores, quam ut te inscio in impressione adhibeantur: {0}; inspice eas iusso “Coniecturae”.
+2948	Solae regulae scripti in norma imprimendi formulas quaerendi admittunt.
+2949	Regula imprimendi {0}
+2950	Regula imprimendi {0} adhibita non est. {1}
+2951	Pars summa aut ima locum non habet: aut margo ea distantia eam non capit, aut verba eius latiora sunt quam spatium scripti.
+2952	Pars summa aut ima “{0}” nominat, quod signum notum non est; imprimitur, ut scriptum est.
+2953	Declarationes contractae in {1}, quae manserunt, ut scriptae sunt, quia pretium earum certo dividi non potest: {0}.
+2954	Altitudines versuum in {1}, quae cum minimo comparari non potuerunt et manserunt, ut scriptae sunt: {0}.
+2955	Declarationes contractae in {1}, quae colorem servant, quia colores e contractis non explicatis non tolluntur: {0}.
+2956	{0}, versus {1}
+2957	{0} non easdem tabulas figurarum habet atque primum documentum; in dispositione impressionis quaeque tabula figurarum ad totum librum pertinet.
+2958	In dispositione impressionis imago {0} pingi non potest.
+2959	In dispositione impressionis {0} aperiri non potest; quod ad id spectat, sine eo imprimitur.
+2960	{0} ratione litterarum, quam declarat, legi non potest; non imprimitur.
+2961	In {1} sunt, quae ita imprimi non possunt, ut liber vult: <{0}>, {2}×. Compara paginas impressas cum libro.
+2962	Formula mathematica in {0} latior est quam pagina sua et ab ea praeciditur.
+2963	Scriptum “{0}” quadro, quo continetur, praeciditur.
+2964	In dispositione impressionis attributa {1} elementi radicis aut body in {0} non adhibentur.
+2965	Ordo legendi {0} enumerat, quod in libro non est; non imprimitur.
+2966	Margines parati “{0}” noti non sunt; paginae marginibus “{1}” utuntur.
+2967	Declinatione paginarum imparium et parium scriptum {0:0.#} pt ultra lineam resecandi movetur; is margo nullus imprimitur.
+2968	Index capitum
+2969	Index verborum
+2970	Notae
+2971	Formula initii legendi “{0}” nullum elementum eligit; PDF in prima pagina aperitur.
+2972	Signum proprium ancorae paginarum ambiguum est.
+2973	Nota ima {0}
+2974	Si pagina impressa numero notata non est, ancora ponenda est.
+2975	Ratio paginarum numerum paginae PDF maiorem quam 0 non efficit.
+2976	Ut scriptum percurratur, documento opus est.
+2977	Signum fontis ambiguum est.
+2978	Signum fontis deest.
+2979	Nota {0} sine mentione
+2980	Res incepto adiuncta et servata cum re praesenti pugnat: {0}
+2981	Adnotationes interea mutatae sunt; tempta iterum.
+2982	Adhibe aut abice adversaria, priusquam librum substituas.
+2983	Adhibe aut abice adversaria documenti {0}, priusquam mutationes receptas rescindas aut repetas.
+2984	Hoc scriptum ad aliam sessionem pertinet.
+2985	Serva exemplum congruens alio nomine. Inceptum pristinum custoditur, ne quid ei superscribatur.
+2986	Corrige adversaria fontis vitiosa, priusquam haec mutes.
+2987	Adversaria pugnant in {0}; aperi ea iterum aut abice.
+2988	Acta adversariorum fonti iam non respondent.
+2989	{0} adversaria vitiosa habet. Corrige aut abice ea, priusquam recognitio mutetur; adversaria recta cum mutatione recipiuntur.
+2990	Atramentum interea mutatum est; tempta iterum.
+2991	Census incepti vitiosus est.
+2992	Constituta officinae vitiosa sunt; aspectus usitati restituti sunt.
+2993	Liber deest: {0}
+2994	In ea parte nullus liber est, qui tollatur.
+2995	Hoc non est inceptum BookProof.
+2996	Prius aperi librum.
+2997	Prius aperi recognitionem EPUB.
+2998	Prius aperi recognitionem.
+2999	Recognitio aut adversaria aut norma mutata est. Prospice iterum, quid minui possit.
+3000	Fines comparationis in incepto non admittuntur. Inceptum nec apertum nec mutatum est.

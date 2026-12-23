@@ -11,7 +11,7 @@
 1811	Plura quam unum signum EPUB Archetypi ad hanc paginam physicam referuntur; locus fontis unicus non affirmatur.
 1812	Fons ({0}): {1}. {2}
 1813	Loc. {0}
-1814	Loci canonici hic obvii (a paginis fontis et typis impressis non pendentes): {0}
+1814	Loci canonici hic obvii (a paginis fontis et impressionis non pendentes): {0}
 1815	{0} · p. EPUB quaeritur
 1816	Locus EPUB praesto non est · Formulae invalidae
 1817	Locus EPUB ignotus
@@ -49,7 +49,7 @@
 1849	Haec rubrica in scheda praesenti mutata vel ambigua est. Adumbratio libri relecta est; rubricam praesentem iterum selige.
 1850	Haec varians inter Variantes jam non recensetur; iterum quaere.
 1851	Hoc resultatum jam praesto non est; iterum quaere.
-1852	Quaerere non licuit: {0}
+1852	Quaesitio irrita fuit: {0}
 1853	Documentum praesens · prius selige fontem libri in Archetypo vel Recensione. In PDF textus non quaeritur.
 1854	Haec editio programmatis mandatum “Inveni” non continet.
 1855	EPUB Recensionis · {0}
@@ -91,7 +91,7 @@
 1891	Quadrangulum collationis · pagina PDF {0}
 1892	Altitudo
 1893	{0} (%)
-1894	{0} partes centesimae imaginis PDF
+1894	{0}, in partibus centesimis imaginis PDF
 1895	Latitudo
 1896	X
 1897	Y
@@ -128,7 +128,7 @@
 1928	Comprobatio PDF sublata
 1929	 {0}.
 1930	Nullum PDF apertum. Aperi phototypum fontis, ut sine mutatione conferas.
-1931	Specimen PDF non mutandum · pagina physica {0} ex {1}. {2}.
+1931	Specimen PDF non mutandum · pagina physica {0} ex {1}. {2}. 
 1932	Nullum quadrangulum collationis.
 1933	Quadrangulum collationis manu positum; comprobatio nulla notata.
 1934	{0} · pagina PDF {1} ex {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Quadrangulum lineolis descriptum locum notat, ubi inscriptio ostensa lecta est.
 1939	Quadrangulum collationis manu positum. Nullam variantem comprobatam notat.
 1940	Textus in PDF latens legi non potuit; phototypum signis tantum paginarum rectificatis synchronum fit.
-1941	Pagina PDF non mutanda {0}.
+1941	Pagina PDF non mutanda {0}. 
 1942	PDF mutatum est vel quadrangulum invalidum. Aream collationis iterum selige.
 1943	Comproba variantem selectam ad PDF
 1944	Ancorae expressae: {0}. Selige seriem, ut ancoram corrigas vel tollas.
@@ -262,7 +262,7 @@
 2062	Tolle paragraphum vacuam
 2063	Fac {0} rubricam gradus {1}
 2064	Substitue recessui spatiis scripto recessum CSS {0}
-2065	Substitue divisionem scenae {0}
+2065	Substitue aliud divisioni scenae {0}
 2066	Substitutum divisionis scenae non plures characteres habere potest quam {0}, neque characteres regentes.
 2067	Motus inscribi non potest: documentum eum recusat, vel nihil moveretur.
 2068	Mutatio {0} auferret “{1}”, ad quod nexus in {2} ducit. Prius nexum muta vel hanc mutationem omitte.
@@ -290,7 +290,7 @@
 2090	Regula “{0}” aut ad omnia documenta contenti pertinere aut vias subsidiorum inter se diversas enumerare debet.
 2091	Regula “{0}” characterem Unicode in {1} divideret. Fac ut schema integris characteribus congruat.
 2092	Schema et substitutio regulae “{0}” singula non plures characteres habere possunt quam {1}.
-2093	Regula “{0}” in {1} nimis diu mansit et interrupta est. Expressionem ejus regularem simpliciorem fac.
+2093	Regula “{0}” in {1} nimis diu cucurrit et interrupta est. Expressionem ejus regularem simpliciorem fac.
 2094	Regula “{0}” saepius congruit quam {1}. Schema vel ambitum ejus coarcta.
 2095	Substitutio regulae “{0}” utitur “{1}”, quod suppleri non potest. Scribe $1 vel ${{name}} pro syntagmate schematis, $0 pro toto loco congruenti et $$ pro signo dollari.
 2096	Fasciculus propositi automatismi redactionis {0} est, quam hoc programma non legit.

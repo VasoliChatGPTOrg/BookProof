@@ -1,0 +1,300 @@
+3001	Inceptum eandem rem arcae bis continet: {0}
+3002	Inceptum viam in arca non recte scriptam continet: {0}
+3003	Inceptum explicatum maius est, quam licet.
+3004	Census incepti eundem campum bis continet: {0}
+3005	Census incepti in {0} non congruit aut male formatus est. Inceptum nec apertum nec mutatum est.
+3006	Ratio paginarum incepti ancoram nullam pro ancora continet. Inceptum nec apertum nec mutatum est.
+3007	Status iudicii in incepto deest aut vitiosus est (Options, Profile, Mapping aut Reviewed). Inceptum nec apertum nec mutatum est.
+3008	Norma probationis incepti vitiosa est: {0} Inceptum nec apertum nec mutatum est.
+3009	Forma incepti deest aut vitiosa est. BookProof incepta formae 1 et 2 legit.
+3010	Forma incepti {0} non admittitur. Hic BookProof formas 1 et 2 legit. Aperi id forma BookProof congruenti; fasciculus et officina praesens eadem manent.
+3011	Fons post prospectum mutatus est. Aperi novum prospectum, priusquam mutationes adhibeas.
+3012	Exemplar tantum legendum est.
+3013	Census incepti obiectum JSON esse debet.
+3014	Dum adversaria adhibentur, recognitio mutata est; tempta iterum cum libro praesenti.
+3015	Recognitio EPUB esse debet.
+3016	Dum acta restituuntur, sessio mutata est. Opus tuum praesens servatur.
+3017	Constituta abacorum religandorum non admittuntur; loca usitata et tuta restituta sunt. Serva exemplum congruens.
+3018	Dispositio officinae servata non admittitur; pro ea usitata et tuta restituta est.
+3019	Forma constitutorum officinae non admittitur; aspectus usitati restituti sunt.
+3020	Constituta officinae non tota restitui potuerunt. Serva exemplum congruens alio nomine; inceptum pristinum mutari non debet.
+3021	Corrige sua sponte verba, dum scribuntur
+3022	Corrige etiam ante interpunctionem scriptam
+3023	Scribe singulas regulas in singulis versibus: linguam, verbum fontis, verbum substituendum, signo Tab separata.
+3024	Haec constituta ad hoc inceptum et ad indicem substitutionum eius pertinent.
+3025	Serva litteras capitales verbi congruentis
+3026	Indicia OCR ipsius BookProof
+3027	Praebitor grammaticae linguae {0} non praesto est.
+3028	Inspice quodque consilium suo loco, priusquam nomina aut verba inusitata mutes.
+3029	Nulla verba litteris mixtis scripta reperta sunt.
+3030	Intra hos fines nulla menda OCR suspecta reperta sunt.
+3031	Nihil est, quod in emendando aut in perpetuum aut ad tempus neglegatur.
+3032	{0} · {1} · {2} · {3}
+3033	Inspice haec menda OCR suspecta suo loco in fonte.
+3034	Permitte praebitorem OCR in optionibus emendandi, ut cognitionem OCR peragas.
+3035	Versus ab OCR divisus, ut videtur
+3036	Littera similis ex aliis litteris, ut videtur
+3037	Scriptum bis positum, ut videtur
+3038	Quid in emendando cognoscatur
+3039	Fines cognoscendi usitati
+3040	Hic thesaurus id verbum in lingua electa iam habet.
+3041	Verba exportanda: {0}.
+3042	Hic thesaurus nulla verba habet, quae exportentur.
+3043	Bis in fasciculo: {0}. Iam in thesauro: {1}. Nova: {2}.
+3044	Lingua {0} · {1} · verba: {2}
+3045	Novum verbum
+3046	Tolle verbum
+3047	Fines thesauri
+3048	Verbum
+3049	Serva verbum
+3050	Elige rem neglectam, ut fontem eius reperias aut eam tollas.
+3051	{0} · Verba incepti: {1} · Verba tua: {2}
+3052	Elige signa linguarum, quae in hoc incepto sua sponte emendentur.
+3053	Litterae iunctae ad speciem factae
+3054	Praebitor OCR
+3055	Ratio scribendi et grammatica praetermittuntur, cum praebitores earum non praesto sunt.
+3056	Thesauri praebitorum tantum legendi sunt.
+3057	Non valet
+3058	{0} · {1}\n{2} → {3}
+3059	Omnes linguae
+3060	Delige, quae regulae in hoc incepto in omnibus linguis aut in certa lingua valeant.
+3061	Suspecta: {0}.
+3062	Fines electi cognoscuntur
+3063	Haec optata cum incepto servantur.
+3064	Tolle omnia neglecta
+3065	Tolle neglectum electum
+3066	Loci fortasse iterati ({0})
+3067	Dimitte repertum
+3068	{0} · Primus locus a littera {1} · Iteratus a littera {2}
+3069	Adi primum locum
+3070	Adi locum iteratum
+3071	Nulli iam loci iterati restant
+3072	Optiones sponte corrigendi
+3073	Indices sponte corrigendi
+3074	Cognosce
+3075	Exaequa litteras iunctas intra fines
+3076	Grammatica
+3077	Administra thesauros
+3078	Administra neglecta
+3079	Administra linguas
+3080	Litterae mixtae
+3081	Cognitio OCR
+3082	Menda OCR
+3083	Thesaurus tuus
+3084	Thesaurus incepti
+3085	Optiones emendandi
+3086	Regulae emendandi
+3087	Scriptum iteratum
+3088	Substitue in omnibus repertis congruentibus
+3089	Ratio scribendi
+3090	{0} · Litterae {1} · Consilium {2} · A littera fontis {3}
+3091	Nihil certi substitui potest
+3092	Linguae {0} nullus thesaurus scribendi est. Pone fasciculum .bookproofdict eius linguae in {1}.
+3093	Thesauri
+3094	Ars typographica
+3095	Secerne reperta
+3096	Ea sola reperta ostendit, quorum scriptum, argumenta, fasciculus, consilium haec verba continent; “Prius” et “Proximum” indicem secretum sequuntur.
+3097	Huic reperto nihil sua sponte substitui potest.
+3098	{0} ({1})
+3099	{0} · littera {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lingua {2}\n{3}\nConsilium: {4}
+3103	versus {0}, columna {1}
+3104	{0} · unus liber ad thesauros et regulas emendatur; alio libro, quocum comparetur, opus non est.
+3105	Iusso “Cognosce” utere, ut vitia recognitionis praesentis enumerentur.
+3106	Acceptum
+3107	Neglectum
+3108	Consilia
+3109	Delige, quid in reperto electo et in repertis congruentibus substituatur.
+3110	Nullum consilium emendandi electum est
+3111	Abacus vitiorum
+3112	Nondum iudicata
+3113	Thesaurus tuus mutatus est. Aperi eum iterum, priusquam mutationes serves.
+3114	Vitia
+3115	In emendando substituta: {0}.
+3116	Accipe omnia consilia enumerata
+3117	Substitue consilium emendandi
+3118	Locus in fonte
+3119	Scriptum electum
+3120	Index substitutionum importandus UTF-8 esse debet.
+3121	Tollisne omnia neglecta enumerata?
+3122	Tollisne hoc neglectum? {0}
+3123	Locus fontis praesens huic neglecto reperiri non potuit.
+3124	Thesaurus in {0} exportatus est.
+3125	Verba in thesaurum importata: {0}.
+3126	Verbum thesauro additum est.
+3127	Reperta sublata in proxima cognitione redire possunt.
+3128	{0} · {1} · {2} · {3}
+3129	Haec sessio · {0} · {1} ad {2}
+3130	Corrige verbum scriptum
+3131	Delige fasciculum, cuius nomen in .bookproofdict desinat.
+3132	In “{0}” verbum cum subiecto non congruit. Consilium: “{1}”.
+3133	Delige fasciculum thesauri, quem BookProof admittat.
+3134	Delige thesauro locum alium atque inceptum et fasciculi eius.
+3135	Fasciculus thesauri vacuus est aut maior, quam licet.
+3136	{0} → {1}
+3137	Elige unum verbum unius linguae.
+3138	“{0}” in thesauro scribendi, qui praesto est, non invenitur.
+3139	Spatium duplex
+3140	{0}: “{1}” → “{2}”
+3141	Deest spatium individuum ante interpunctionem
+3142	Spatium ante interpunctionem
+3143	Nulla reperta huic formulae congruunt.
+3144	Hic locus in hac sessione neglectus est.
+3145	Neglegisne reperta congruentia “{0}” in {1} intra {2}?
+3146	Regula neglegendi in hoc incepto servata est.
+3147	Cognitio continua fontis mutati
+3148	Exclude hunc tractum a cognitione
+3149	Hic tractus in hoc incepto ab emendatione exclusus est.
+3150	Hic tractus iterum emendationem hereditariam sequitur.
+3151	Restitue emendationem hereditariam
+3152	Exclude electa ab emendatione
+3153	Cognitio continua intermissa est, quia adversaria vitiosa sunt.
+3154	Exspectatur scriptum recognitionis rectum, quod cognoscatur.
+3155	Hoc repertum iam acceptum aut neglectum est.
+3156	Exemplar et PDF tantum legenda sunt. Adi repertum in recognitione, ut id corrigas aut neglegas.
+3157	Neglege omnia
+3158	Neglege semel
+3159	Prius elige repertum emendationis.
+3160	Cognitio continua
+3161	Vitium prius
+3162	Vitium proximum
+3163	Cognitio artis typographicae
+3164	Adi vitia ordine
+3165	Index capitum
+3166	Involucrum
+3167	Auctor
+3168	Adversaria
+3169	Signum proprium
+3170	Recognitio
+3171	Titulus
+3172	adversaria vitiosa: {0}; corrige aut abice ea
+3173	in documento viarum enumeratus
+3174	deest
+3175	omnes mutationes adhibitae sunt
+3176	adversaria mutata: {0}; in exportando adhibentur
+3177	eventus ad recognitionem receptam pertinent, non ad adversaria mutata: {0}
+3178	menda, quae exportationi obstant: {0}
+3179	recens, sine mendis et monitis
+3180	menda: {0}; norma exportari sinit
+3181	non successit: {0}
+3182	nondum peracta
+3183	obsoleta; perage iterum
+3184	recens, monita: {0}
+3185	Cura
+3186	Obstat
+3187	Paratum
+3188	Exportari potest. Quae curam poscunt: {0}.
+3189	Exportari non potest. Quae obstant: {0}.
+3190	Cognitio libri edendi
+3191	Liber ad edendum paratus
+3192	Quid recognitio habeat et quid ad exportandum adhuc desit. Quae obstant, EPUB exportari non sinunt; cetera inspicienda sunt, priusquam liber edatur. Nihil hic mutatur.
+3193	Liber ad exportandum paratus est.
+3194	{0} · {1}: {2}
+3195	Expedi electum
+3196	Abacus libri edendi
+3197	{0} · {1} · capita: {2}. Ex recognitione recepta ostenditur; adversaria suspensa: {3}. {4}
+3198	Liber edendus: {0}
+3199	Liber edendus
+3200	Edendo libro
+3201	Exploratio
+3202	EPUBCheck
+3203	Impressio / PDF
+3204	Exporta
+3205	Color
+3206	Caeruleus
+3207	Viridis
+3208	Roseus
+3209	Flavus
+3210	Scriptum adnotatum: “{0}”
+3211	Nota
+3212	Nomen loci notati
+3213	Exi e conspectu puro
+3214	Instrumenta legendi
+3215	Adi paginam fontis
+3216	Scribe colorem ut #RRGGBB et latitudinem a {0} ad {1}.
+3217	Color et latitudo servari non potuerunt.
+3218	Atramentum fulvum
+3219	Atramentum caeruleum
+3220	Color ut #RRGGBB
+3221	Atramentum viride
+3222	Atramentum rubrum
+3223	Instrumentum
+3224	Atramentum ({0})
+3225	Penicillus
+3226	imago
+3227	Atramentum in “{0}” apertum est.
+3228	Calamus
+3229	Stilus
+3230	Atramentum in “{0}” sublatum est; iusso “Rescinde” restituitur.
+3231	Scriptum sub atramento
+3232	Constituta calami et penicilli
+3233	Latitudo lineae
+3234	Muta nomen loci notati
+3235	Locus notatus in {0} sedem suam servat. Si nomen vacuum est, scriptum ipsum notatum nomen fit.
+3236	Adde notam
+3237	Atramentum
+3238	Numerus paginae
+3239	Paginae fontis
+3240	Liber indicem paginarum non habet; paginae e signis earum sumuntur.
+3241	Paginae ex indice paginarum libri sumuntur.
+3242	Res indicis paginarum, quae nusquam ducunt nec enumerantur: {0}.
+3243	Secerne loca notata
+3244	Loca notata
+3245	“{0}” adnotatum est; liber idem manet.
+3246	Scriptum adnotatum saepius invenitur; proximus locus electus est.
+3247	Adnotatio ad “{0}” renovata est.
+3248	Quaere adnotationes
+3249	Adnotatio ad “{0}” aperta est.
+3250	Adnotatio ad “{0}” sublata est.
+3251	Scriptum adnotatum “{0}” in {1} iam non est.
+3252	Locus notatus additus est: {0}
+3253	plures loci congruentes
+3254	Plures loci in {1} “{0}” congruunt; proximus electus est, locus notatus idem manet.
+3255	{0}, ex {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	scriptum deest
+3259	motus
+3260	Locus notatus sublatus est: {0}
+3261	Locus notatus iam appellatur: {0}
+3262	Scriptum loci notati “{0}” in {1} iam non est.
+3263	{0}%
+3264	Lectum: {0}% libri · {1}
+3265	Quantum lectum sit: aperi documentum ordinis legendi
+3266	Nota locum
+3267	Adnotationes
+3268	Muta adnotationem
+3269	Adi adnotationem
+3270	Adi locum notatum
+3271	Tolle adnotationem
+3272	Tolle locum notatum
+3273	Ostende adnotationes
+3274	Officina iterum ostenditur.
+3275	Conspectus purus: ut fasciam videas, ad latus summum indicem move; clave Escape officina restituitur.
+3276	Notae in utroque margine
+3277	Notae in margine sinistro
+3278	Sine margine notarum
+3279	Notae in margine dextro
+3280	Margines notarum
+3281	Latitudo marginis notarum
+3282	Columnae
+3283	Columnae sua sponte
+3284	Columnae: {0}
+3285	Una columna
+3286	Divide columnas ad paginas fontis
+3287	Prius delige plures columnas aut columnas sua sponte factas.
+3288	Redi in indice capitum
+3289	Procede in indice capitum
+3290	Dele lineas atramenti
+3291	Pinge penicillo
+3292	Pinge calamo
+3293	Pinge stilo
+3294	Proxima pagina fontis
+3295	Prior pagina fontis
+3296	Initium libri
+3297	Finis libri
+3298	Caput proximum
+3299	Inscriptio proxima
+3300	Conspectus proximus

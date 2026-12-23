@@ -1,0 +1,300 @@
+3001	Inceptum articulum archivi duplicatum continet: {0}
+3002	Inceptum semitam archivi non canonicam continet: {0}
+3003	Inceptum limitem magnitudinis explicatæ excedit.
+3004	Inventarium incepti campum duplicatum continet: {0}
+3005	Inventarium incepti in {0} incompatibile vel male formatum est. Inceptum nec apertum nec mutatum est.
+3006	Relatio paginarum incepti ancoram adæquationis nullam (null) continet. Inceptum nec apertum nec mutatum est.
+3007	Status examinis incepti deest vel invalidus est (Options, Profile, Mapping vel Reviewed). Inceptum nec apertum nec mutatum est.
+3008	Norma validationis incepti invalida est: {0} Inceptum nec apertum nec mutatum est.
+3009	Versio incepti deest vel invalida est. BookProof versiones inceptorum 1 et 2 admittit.
+3010	Versio incepti {0} non admittitur. Hoc BookProof versiones 1 et 2 admittit. Aperi illud cum versione BookProof compatibili; fasciculus et spatium operis præsens non sunt mutata.
+3011	Fons post prævisionem mutatus est. Aperi novam prævisionem antequam mutationes applices.
+3012	Originale tantum legendum est.
+3013	Inventarium incepti objectum JSON esse debet.
+3014	Recognitio mutata est dum schemata applicantur; iterum tenta cum libro præsenti.
+3015	Recognitio EPUB esse debet.
+3016	Sessio mutata est dum historia restituitur. Opus tuum præsens servatur.
+3017	Statuta affigendi quadra non admittuntur; valores tuti prædefiniti restituti sunt. Serva exemplar compatibile.
+3018	Dispositio spatii operis servata non admittitur; valores tuti prædefiniti pro ea restituti sunt.
+3019	Versio statutorum spatii operis non admittitur; conspectus prædefiniti restituti sunt.
+3020	Statuta spatii operis non omnino restitui potuerunt. Serva exemplar compatibile cum alio nomine fasciculi; inceptum originale mutari non debet.
+3021	Accende correctionem automaticam verborum quæ scribuntur
+3022	Corrige etiam ante interpunctionem scriptam
+3023	Scribe unam regulam in quaque linea: linguam, verbum fontis et substitutionem, characteribus tab separata.
+3024	Hæc statuta ad hoc inceptum et ad expressum elenchum substitutionum ejus pertinent.
+3025	Serva majusculas cum verbum congruit
+3026	Diagnostica OCR insita
+3027	Provisor grammaticæ non præsto est pro {0}.
+3028	Examina quodque consilium in contextu antequam nomina vel vocabula ignota mutes.
+3029	Nulla verba mixtæ scripturæ inventa sunt.
+3030	In hoc ambitu nulli errores OCR possibiles inventi sunt.
+3031	Nullæ exceptiones examinis servatæ vel temporariæ sunt.
+3032	{0} · {1} · {2} · {3}
+3033	Examina hos errores OCR possibiles in contextu fontis eorum.
+3034	Accende provisorem OCR in optionibus examinis textus, ut examina OCR exsequaris.
+3035	Fortasse interruptio lineæ ab OCR facta
+3036	Fortasse character similis ex alia scriptura
+3037	Fortasse textus duplicatus
+3038	Examina quæ in exsecutione includuntur
+3039	Ambitus examinis prædefinitus
+3040	Hoc lexicon illud vocabulum pro lingua selecta jam continet.
+3041	Articuli exportandi: {0}.
+3042	Hoc lexicon nullos articulos exportandos habet.
+3043	Duplicata in fasciculo: {0}. Articuli exsistentes: {1}. Articuli novi: {2}.
+3044	Lingua {0} · {1} · articuli: {2}
+3045	Novus articulus
+3046	Amove articulum
+3047	Ambitus lexici
+3048	Vocabulum
+3049	Serva articulum
+3050	Selige exceptionem, ut fontem ejus invenias vel eam amoveas.
+3051	{0} · Articuli incepti: {1} · Articuli proprii: {2}
+3052	Selige indicia linguarum, quæ pro hoc incepto in examine automatico textus includantur.
+3053	Ligaturæ formarum
+3054	Provisor OCR
+3055	Orthographia et grammatica omittuntur cum provisores earum non præsto sunt.
+3056	Lexica provisorum tantum legenda sunt.
+3057	Inactivus
+3058	{0} · {1}\n{2} → {3}
+3059	Omnes linguæ
+3060	Elige quæ regulæ diagnosticæ in hoc incepto pro omnibus linguis vel pro una lingua exsequendæ sint.
+3061	Reperta diagnostica possibilia: {0}.
+3062	Ambitus selectus examinatur
+3063	Hæ præferentiæ cum incepto servantur.
+3064	Amove omnes exceptiones
+3065	Amove exceptionem selectam
+3066	Loci fortasse repetiti ({0})
+3067	Dimitte repertum
+3068	{0} · Distantia prima {1} · Distantia repetita {2}
+3069	Vade ad primum locum
+3070	Vade ad locum repetitum
+3071	Nulla reperta duplicata supersunt
+3072	Optiones correctionis automaticæ
+3073	Elenchi substitutionum automaticarum
+3074	Examina
+3075	Purga ligaturas in ambitu
+3076	Grammatica
+3077	Administra lexica
+3078	Administra exceptiones
+3079	Administra linguas
+3080	Alphabeta mixta
+3081	Examina OCR
+3082	Errores OCR
+3083	Lexicon proprium
+3084	Lexicon incepti
+3085	Optiones examinis textus
+3086	Regulæ examinis textus
+3087	Textus repetitus
+3088	Substitue omnia reperta congruentia
+3089	Orthographia
+3090	{0} · Scripturæ {1} · Consilium {2} · Distantia in fonte {3}
+3091	Nulla substitutio certa
+3092	Nullum lexicon orthographicum pro {0}. Pone fasciculum .bookproofdict pro illa lingua in {1}.
+3093	Lexica
+3094	Typographia
+3095	Filtra reperta
+3096	Solum reperta ostendit quorum textus, indicia, fasciculus vel consilium hunc textum continet; «præcedens» et «sequens» elenchum filtratum sequuntur.
+3097	Hoc repertum nullam substitutionem automaticam habet.
+3098	{0} ({1})
+3099	{0} · character {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lingua {2}\n{3}\nConsilium: {4}
+3103	linea {0}, columna {1}
+3104	{0} · examen unius libri secundum lexica et regulas; nullus liber comparandus requiritur.
+3105	Exsequere «Examina», ut problemata textus pro Recognitione præsenti colligantur.
+3106	Acceptum
+3107	Neglectum
+3108	Consilia
+3109	Elige substitutionem, quæ reperto selecto et repertis cum eo congruentibus applicetur.
+3110	Nullum consilium examinis selectum
+3111	Quadrum problematum textus
+3112	Non soluta
+3113	Lexicon proprium mutatum est. Iterum aperi illud antequam mutationes serves.
+3114	Problemata
+3115	Substitutiones examinis applicatæ: {0}.
+3116	Accipe omnia consilia enumerata
+3117	Substitue consilium examinis
+3118	Contextus fontis
+3119	Textus selectus
+3120	Elenchus substitutionum importatus in UTF-8 esse debet.
+3121	Visne omnes exceptiones examinis enumeratas amovere?
+3122	Visne hanc exceptionem examinis amovere? {0}
+3123	Pro hac exceptione locus præsens in fonte inveniri non potuit.
+3124	Lexicon in {0} exportatum est.
+3125	Articuli lexici importati: {0}.
+3126	Vocabulum lexico additum est.
+3127	Reperta amota in proximo examine iterum apparere possunt.
+3128	{0} · {1} · {2} · {3}
+3129	Sessio · {0} · {1}, locus {2}
+3130	Corrige verbum scriptum
+3131	Elige destinationem quæ in .bookproofdict desinit.
+3132	Concordia subjecti et verbi in «{0}». Verbum propositum: «{1}».
+3133	Elige fasciculum lexici BookProof admissum.
+3134	Elige destinationem lexici diversam ab incepto et a fontibus ejus.
+3135	Fasciculus lexici vacuus est vel limitem magnitudinis excedit.
+3136	{0} → {1}
+3137	Selige unum vocabulum in una lingua.
+3138	«{0}» in lexico orthographico installato deest.
+3139	Duplex spatium
+3140	{0}: «{1}» → «{2}»
+3141	Spatium indivisibile ante interpunctionem deest
+3142	Spatium ante interpunctionem
+3143	Nulla reperta examinis huic filtro congruunt.
+3144	Hic locus pro hac sessione neglectus est.
+3145	Visne reperta congruentia pro «{0}» in {1} intra {2} neglegere?
+3146	Regula neglegendi in hoc incepto servata est.
+3147	Examen continuum fontis mutati
+3148	Exclude hoc intervallum ab examinibus
+3149	Hoc intervallum in hoc incepto ab examine textus exclusum est.
+3150	Hoc intervallum iterum examen hereditarium sequitur.
+3151	Restitue examen hereditarium
+3152	Exclude selectionem ab examine textus
+3153	Examen continuum suspensum est, quia schema invalidum est.
+3154	Exspectatur textus validus Recognitionis, qui examinetur.
+3155	Hoc repertum jam acceptum vel neglectum est.
+3156	Originale et PDF tantum legenda sunt. Vade ad repertum in Recognitione, ut id corrigas vel neglegas.
+3157	Neglege omnia
+3158	Neglege semel
+3159	Prius selige repertum examinis textus.
+3160	Examen continuum
+3161	Problema præcedens
+3162	Problema sequens
+3163	Examina typographiæ
+3164	Perlustra problemata textus
+3165	Index capitum
+3166	Tegumentum
+3167	Auctor
+3168	Schemata
+3169	Identificator
+3170	Recognitio
+3171	Titulus
+3172	schemata invalida: {0}; corrige vel abjice ea
+3173	in documento navigationis enumeratum
+3174	deest
+3175	omnes mutationes applicatæ sunt
+3176	schemata mutata: {0}; exportatio ea applicat
+3177	exitus Recognitionem ratam describunt, non schemata mutata: {0}
+3178	errores qui exportationem impediunt: {0}
+3179	præsens, sine erroribus vel monitis
+3180	errores: {0}; norma exportationem permittit
+3181	non successit: {0}
+3182	nondum facta
+3183	obsoleta; iterum exsequere eam
+3184	præsens, monita: {0}
+3185	Attende
+3186	Exportationem impedit
+3187	Paratum
+3188	Exportatio fieri potest. Articuli qui curam requirunt: {0}.
+3189	Exportatio impedita est. Articuli qui impediunt: {0}.
+3190	Examina publicationis
+3191	Status publicationis
+3192	Quid Recognitio habeat et quid exportationi ejus adhuc desit. Articuli impedientes exportationem EPUB sistunt; ceteri ante publicationem inspici debent. Hic nihil mutatur.
+3193	Publicatio parata est ut exportetur.
+3194	{0} · {1}: {2}
+3195	Cura selectum
+3196	Quadrum publicationis
+3197	{0} · {1} · capita: {2}. Ex Recognitione rata ostenditur; schemata pendentia: {3}. {4}
+3198	Status publicationis: {0}
+3199	Publicatio
+3200	Publicatio
+3201	Examen prævium
+3202	EPUBCheck
+3203	Impressio / PDF
+3204	Exportatio
+3205	Color
+3206	Cæruleum
+3207	Viride
+3208	Roseum
+3209	Flavum
+3210	Textus annotatus: «{0}»
+3211	Nota
+3212	Nomen signaculi
+3213	Relinque quadrum purum
+3214	Instrumenta lectionis
+3215	Vade ad paginam fontis
+3216	Scribe colorem ut #RRGGBB et latitudinem a {0} ad {1}.
+3217	Color et latitudo servari non potuerunt.
+3218	Atramentum sucineum
+3219	Atramentum cæruleum
+3220	Color ut #RRGGBB
+3221	Atramentum viride
+3222	Atramentum rubrum
+3223	Instrumentum
+3224	Atramentum ({0})
+3225	Penna signatoria
+3226	pictura
+3227	Atramentum in «{0}» apertum est.
+3228	Penna
+3229	Graphium
+3230	Atramentum in «{0}» amotum est; «Revoca» illud restituit.
+3231	Textus sub atramento
+3232	Statuta pennarum
+3233	Latitudo lineæ
+3234	Muta nomen signaculi
+3235	Signaculum locum suum in {0} servat. Nomen vacuum ad textum signatum redit.
+3236	Adde notam
+3237	Atramentum
+3238	Pittacium paginæ
+3239	Paginæ fontis
+3240	Liber nullum elenchum paginarum habet; paginæ ex signis paginarum ejus sumuntur.
+3241	Paginæ ex elencho paginarum libri sumuntur.
+3242	Articuli elenchi paginarum, qui nusquam ducunt et non enumerantur: {0}.
+3243	Filtra signacula
+3244	Signacula
+3245	«{0}» annotatum est; liber non est mutatus.
+3246	Textus annotatus pluries invenitur; proximus locus selectus est.
+3247	Annotatio in «{0}» renovata est.
+3248	Quære annotationes
+3249	Annotatio in «{0}» aperta est.
+3250	Annotatio in «{0}» amota est.
+3251	Textus annotatus «{0}» jam non est in {1}.
+3252	Signaculum additum: {0}
+3253	plures concordantiæ
+3254	Plures loci in {1} cum «{0}» congruunt; proximus selectus est, et signaculum non est mutatum.
+3255	{0}, ex {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	textus deest
+3259	motum
+3260	Signaculum amotum: {0}
+3261	Nomen signaculi mutatum: {0}
+3262	Textus signaculi «{0}» jam non est in {1}.
+3263	{0}%
+3264	Progressus lectionis: {0}% libri · {1}
+3265	Progressus lectionis: aperi documentum ordinis lectionis
+3266	Adde signaculum
+3267	Annotationes
+3268	Recense annotationem
+3269	Vade ad annotationem
+3270	Vade ad signaculum
+3271	Amove annotationem
+3272	Amove signaculum
+3273	Ostende annotationes
+3274	Spatium operis iterum ostenditur.
+3275	Quadrum purum: move indicem ad latus superius, ut tænia appareat; Escape spatium operis restituit.
+3276	Notæ in utroque margine
+3277	Notæ in margine sinistro
+3278	Sine margine notarum
+3279	Notæ in margine dextro
+3280	Margines notarum
+3281	Latitudo marginis notarum
+3282	Columnæ
+3283	Columnæ automaticæ
+3284	Columnæ: {0}
+3285	Una columna
+3286	Interrumpe columnas ad paginas fontis
+3287	Prius elige plures columnas vel columnas automaticas.
+3288	Retro in indice capitum
+3289	Porro in indice capitum
+3290	Dele ductus atramenti
+3291	Delinea penna signatoria
+3292	Delinea penna
+3293	Delinea graphio
+3294	Pagina fontis sequens
+3295	Pagina fontis præcedens
+3296	Initium libri
+3297	Finis libri
+3298	Caput sequens
+3299	Inscriptio sequens
+3300	Quadrum sequens

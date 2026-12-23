@@ -128,7 +128,7 @@
 1928	PDF-verifiko forigita
 1929	 {0}.
 1930	Nula PDF charjita. Apertez la fontala skanuro kom nur lektebla refero.
-1931	Nur lektebla PDF-prevido · fizikala pagino {0} de {1}. {2}.
+1931	Nur lektebla PDF-prevido · fizikala pagino {0} de {1}. {2}. 
 1932	Nula refero-rektangulo.
 1933	Manuala refero-rektangulo; nula verifiko registragita.
 1934	{0} · PDF-pagino {1} de {2} · {3}
@@ -138,7 +138,7 @@
 1938	 La interruptita rektangulo markizas ube la montrita refero-etiketo lektesis.
 1939	Manuala refero-rektangulo. To ne markizas irga chanjo kom verifikita.
 1940	La texto-strato dil PDF ne povis lektesar; la skanuro sinkronigesas nur per kalibrigita pagino-markili.
-1941	Nur lektebla PDF-pagino {0}.
+1941	Nur lektebla PDF-pagino {0}. 
 1942	La PDF chanjesis o la rektangulo esas nevalida. Selektez itere la refero-regiono.
 1943	Verifikar la selektita chanjo kompare kun PDF
 1944	Explicita ankri: {0}. Selektez rango por regular o forigar ol.
@@ -233,7 +233,7 @@
 2033	La juntita vorto {0} trovesas altraloke en la libro (foyi: {1}).
 2034	La juntita vorto {0} ne trovesas altraloke en la libro.
 2035	La lineo finas per la streketo en {0}.
-2036	La unesma bloko atingas {0:P0} dil mediana bloko-longeso; la faktoro di lineo-unionado esas {1:P0}.
+2036	La unesma bloko atingas {0:P0} dil mediana bloko-longeso; la faktoro di lineo-juntado esas {1:P0}.
 2037	La sequanta bloko durigas la frazo ({0}).
 2038	Sola Araba nombro povas anke esar pagino-numero quan OCR lasis en la texto.
 2039	La markilo ne stacas inter du texto-paragrafi.
@@ -243,7 +243,7 @@
 2043	La dokumento tale indentas per {0} plura paragrafi: {1}.
 2044	La libro tale markizas per {0} plura frazeti: {1}.
 2045	La paragrafo kontenas nur la markilo di ceno-rupto {0}.
-2046	La unesma bloko atingas nur {0:P0} dil mediana bloko-longeso, min kam la faktoro di lineo-unionado {1:P0}.
+2046	La unesma bloko atingas nur {0:P0} dil mediana bloko-longeso, min kam la faktoro di lineo-juntado {1:P0}.
 2047	Nur ca paragrafo esas indentita per {0}, quo povas esar intencita alineo.
 2048	Nur ca frazeto esas markizita per {0}, qua povas esar segunlitera signo.
 2049	La rubriko sub qua ol jacas esas en altra dokumento, qua povas havar propra numerizo.

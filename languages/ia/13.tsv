@@ -128,7 +128,7 @@
 3728	Iste cambiamento es obsolete; compara de novo.
 3729	Iste cambiamento concerne solmente separatores de blocos generate. Modifica in loco de isto le texto circumstante.
 3730	Acceptar iste decisiones del Revision
-3731	+
+3731	+ 
 3732	Omne generes
 3733	Omnes
 3734	Addite
@@ -217,7 +217,7 @@
 3817	Punctuation
 3818	Cambiamento precedente
 3819	File precedente
-3820	−
+3820	− 
 3821	Restaurate al texto original: {0}; illos non differe plus
 3822	Restaurate
 3823	Segmentos visibile: {0}; nove decisiones: {1}; jam examinate: {2}; files: {3}; segmentos excludite: {4}.

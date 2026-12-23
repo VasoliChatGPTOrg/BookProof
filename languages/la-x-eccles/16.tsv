@@ -1,0 +1,300 @@
+4501	Conspectus textus
+4502	Signa paginarum
+4503	Nulla schemata mutata sunt.
+4504	Exportatio propter errores validationis impedita est. Aperi «Validatio», ut Recognitionem ratam inspicias.
+4505	Validatio perfici non potuit. Corrige normam vel fontem, deinde exsequere «Validatio»: {0}
+4506	Conspectus
+4507	Exspecta donec præsens scriptio fasciculi finiatur.
+4508	Exspecta donec exportatio EPUB finiatur.
+4509	Exspecta donec inceptum servatum sit.
+4510	Exspecta donec exportatio relationis finiatur.
+4511	Exspecta donec exportatio bibliothecæ stilorum finiatur.
+4512	Hæc editio programmatis illud spatium operis non includit.
+4513	Inceptum mutatum est dum confirmatio aperta erat. Itera operationem.
+4514	Dispositio automatica quadrorum
+4515	Dispositio automatica quadrorum restituta est · adhibe «Quadra» vel «Quære mandata», ut instrumentum ostendas
+4516	Exæqua columnas fontium
+4517	Quadrum libri
+4518	Summarium libri ex schematibus præsentibus refectum est
+4519	Quadrum mutationum
+4520	Contrahe vel expande tæniam
+4521	Modus conferendi
+4522	Quadrum correctionis
+4523	Abjice schema activum
+4524	Religa, solve, fige vel absconde instrumenta spatii operis
+4525	Modus recensendi
+4526	Quadrum «Inveni in EPUB»
+4527	Vade ad errorem qui servationem vel exportationem impedit
+4528	Absconde inspectorem
+4529	Quadrum inspectoris
+4530	Onera dispositionem servatam spatii operis «Confer»
+4531	Onera dispositionem servatam spatii operis «Recense»
+4532	Onera dispositionem servatam trium fontium cum PDF
+4533	Nulla mutatio schematis activi iterari potest; applica vel abjice schemata antequam transactionem ratam iteres.
+4534	Nulla mutatio schematis activi revocari potest; applica vel abjice schemata antequam transactionem ratam revoces.
+4535	Aperi fontem libri antequam dispositionem spatii operis adhibeas vel serves.
+4536	Aperi EPUB, ut dispositionem «Recense» adhibeas.
+4537	Aperi Originale, Recognitionem et PDF pro dispositione trium fontium.
+4538	Quadrum collineationis PDF
+4539	Itera schema activum vel transactionem ratam
+4540	Refice summarium libri
+4541	Repone dispositionem spatii operis ad prædefinitam
+4542	Muta latitudinem columnarum fontium clavibus
+4543	Amove fontem EPUB præsentem
+4544	Amove Originale (fontem OCR)
+4545	Serva dispositionem spatii operis in hoc incepto
+4546	Prius ostende saltem duas columnas fontium.
+4547	Subsidium activum nullum schema habet, quod abjici possit.
+4548	Collatio trium fontium cum PDF
+4549	Collatio duorum fontium
+4550	Revoca schema activum vel transactionem ratam
+4551	Quadrum validationis
+4552	Dispositio prædefinita {0} restituta est · dispositiones servatæ retentæ sunt
+4553	 prædefinita
+4554	Dispositio {0}{1} onerata est · schemata et loci lectionis retenti sunt
+4555	Dispositio {0} in hoc incepto condita est · serva inceptum, ut permaneat
+4556	Dispositio «{0}» onerata est; schemata et loci lectionis retenti sunt
+4557	 servata
+4558	Dispositiones in præferentiis tuis scribi non potuerunt; nihil mutatum est
+4559	Dispositio «{0}» non jam servata est
+4560	Dispositio «{0}» cum præferentiis tuis servata est
+4561	Dispositiones servatæ renovatæ sunt: {0}
+4562	Spatia operis tua renovata sunt: {0}
+4563	Scriptio fasciculi ante clausuram finitur…
+4564	Fasciculus nunc scribitur. Mutationes novæ non servatæ manent.
+4565	Exspecta donec mutatio documenti finiatur.
+4566	Refice summarium
+4567	Ex incepto amotum est: {0}; serva, ut mutatio permaneat.
+4568	Originale cum calibratione paginarum ex incepto discedit, et collatio cum judiciis suis non jam valet. Recognitio et fasciculus Originalis in disco non mutantur.
+4569	Recognitio cum historia mutationum ex incepto discedit, et collatio cum judiciis suis non jam valet. Originale et fasciculus EPUB in disco non mutantur; prius exporta vel serva, ut mutationes retineas.
+4570	Schemata Recognitionis non applicata quæ abjiciuntur: {0}.
+4571	Exspecta donec scriptio fasciculi finiatur, antequam librum substituas.
+4572	EPUB recensetur · in hoc instrumento
+4573	Index programmatis
+4574	Prius serva vel aperi inceptum.
+4575	Historia mutata est dum summarium ejus apertum erat. Iterum id aperi antequam actum eligas.
+4576	Versio recuperanda corrupta est et restitui non potest.
+4577	Thema clarum
+4578	Thema obscurum
+4579	Graphites
+4580	Clarum calidum
+4581	Thema systematis
+4582	Activa vel inactiva chartam obscuram documenti
+4583	Lingua programmatis: Systema
+4584	Lingua programmatis: English
+4585	Lingua programmatis: Srpski (latinica)
+4586	Lingua programmatis: Српски (ћирилица)
+4587	{0}: mutatio schematis {1} · historia Codici et Formæ communis · liber ratus non mutatus est
+4588	Iterata
+4589	Revocata
+4590	Contrahe tæniam
+4591	{0} ({1})
+4592	Expande tæniam
+4593	Perfici non potuit: {0}: {1}
+4594	Error inexspectatus interrupit: {0}. Relatio diagnostica servata est in {1}.
+4595	Error inexspectatus interrupit: {0}. Relatio diagnostica servari non potuit.
+4596	Repone dispositionem
+4597	Administra dispositiones…
+4598	Administra spatia operis…
+4599	Serva dispositionem præsentem…
+4600	Importa spatium operis…
+4601	Exporta spatium operis…
+4602	Accommoda spatium operis et tæniam…
+4603	Schemata mutata sunt dum elenchus apertus erat. Iterum eum aperi antequam actionem eligas.
+4604	Omitte operationes currentes
+4605	Operationes currentes omissæ sunt · spatium operis exitus ostensos servat
+4606	{0} (+{1})
+4607	Licentiæ et monita BookProof
+4608	Spatium operis meum
+4609	Spatium operis {0} exportatum est; destinatio: {1}.
+4610	Illud spatium operis non jam servatum est.
+4611	Confer
+4612	Exscribe
+4613	Excide
+4614	EPUB
+4615	Recense
+4616	Fasciculus
+4617	Selige omnia
+4618	Fons
+4619	Spatium operis
+4620	Elige linguam programmatis…
+4621	Quære per nomen proprium vel Anglicum
+4622	Systema ({0})
+4623	{0} · programma lingua {1} ostendit, non translatione propria
+4624	{0} · hoc instrumentum nullum typum pro hac scriptura habet
+4625	Nulla lingua præsto hoc nomen habet.
+4626	Mutatio statim valet. Liber, lingua ejus et schemata tua manent sicut sunt.
+4627	Nexus «{0}» subsidium vel fragmentum nominat, quod in libro non est.
+4628	Nexus ruptus
+4629	Exactum indicium fontis inveniri non potest; purgatio omissa est.
+4630	Elige elementum XHTML vel documentum XHTML præsens.
+4631	Elige «Indicium linguæ», «Heredita» vel «Lingua ignota».
+4632	Purgatio contentum textus mutaret; fons retentus est.
+4633	Examen CSS
+4634	ID «{0}» in hoc documento jam adhibetur.
+4635	ID duplicatum
+4636	CSS tuto conformari non potuit. Fons retentus est.
+4637	Conformatio contentum XML mutaret; fons retentus est.
+4638	Heredita linguam
+4639	Ut lingua recenseatur, opus est una radice documenti XHTML.
+4640	{0} ad locum fontis {1}
+4641	Selige textum intra unam paragraphum admissam. Relinque signa paginarum, nexus notarum et integra elementa cum ID extra intervallum substituendum.
+4642	Amove attributum class vacuum (selectores attributorum mutari possunt)
+4643	Amove nomina classium repetita (selectores valoris exacti mutari possunt)
+4644	Muta nomen {0} in {1} (emphasis semantica; selectores CSS mutari possunt)
+4645	Statue linguam
+4646	Conforma attributa indicii
+4647	Norma activa utrumque attributum linguæ in hoc elemento non permittit. «Heredita» attributa linguæ exsistentia amovere potest.
+4648	Destinatio linguæ documenti obsoleta est.
+4649	Destinatio linguæ non jam præsto est.
+4650	Fons mutatus est. Iterum aperi colloquium linguæ pro destinatione præsenti.
+4651	Proprietas CSS ignota: «{0}».
+4652	Attributum a norma activa permissum; scribe expresse valorem ejus
+4653	Nomen attributi
+4654	Valor: {0}
+4655	Classis ex norma activa, libro vel folio stilorum
+4656	Indicium claudens
+4657	Regula cum @
+4658	Regula CSS cum @; comple expresse caput et segmentum ejus
+4659	Elementum a norma activa permissum
+4660	ID in libro adhibitum
+4661	Proprietas CSS
+4662	Proprietas CSS vel proprietas propria; scribe expresse valorem ejus
+4663	Subsidium locale
+4664	Selector
+4665	Vocabulum quod hæc proprietas accipit
+4666	Proprietas propria
+4667	Proprietas propria in foliis stilorum libri declarata
+4668	Nomen indicii XHTML; comple expresse reliquam syntaxim indicii
+4669	Nomen elementi
+4670	ID in subsidio præsenti
+4671	Subsidium locale EPUB vel fragmentum ut destinatio
+4672	ID in subsidio præsenti non adhibitum
+4673	Attributum quod hæc forma pro elemento definit; scribe expresse valorem ejus
+4674	Elementum quod hæc forma hic permittit; comple expresse reliquam syntaxim indicii
+4675	Valor quem hæc forma pro attributo definit
+4676	Segmentum CSS
+4677	Adde attributum
+4678	Valet pro hac destinatione et pro omnibus quæ in hoc fasciculo sub ea sunt. Lingua involucri EPUB et ceteri fasciculi non mutantur.
+4679	Applica attributa
+4680	Applica linguam destinationi
+4681	Applica destinationi
+4682	Muta, amove vel adde attributa quæ norma activa permittit. ID mutatum in omni nexu et in omni remissione ad illud renovatur; ID quod adhuc adhibetur amoveri non potest, et ID unica manent. Applicatio schemata pendentia cum hac mutatione rata facit ut unum actum, quem «Revoca» rescindit.
+4683	Attributa elementi <{0}>
+4684	Indicium linguæ BCP 47
+4685	Elige statutum linguæ.
+4686	Purga HTML · inspice antequam schema mutes
+4687	Converte b/i in strong/em semantica
+4688	Lingua documenti HTML præsentis
+4689	Fasciculus HTML præsens
+4690	Fons XHTML præsens
+4691	Argumenta non sufficiunt, ut lingua proponatur.
+4692	{0} ({1}) · {2}
+4693	Selige textum longiorem, ut lingua cognoscatur.
+4694	Selectio plures scripturas continet.
+4695	Modica fiducia
+4696	Magna fiducia
+4697	Attributa elementi
+4698	 #{0}
+4699	Lingua elementi
+4700	Elementum <{0}>
+4701	Attributa lang et xml:lang exsistentia inter se non consentiunt; si indicium applicas, utrumque valorem electum accipit.
+4702	Heredita ab elemento superiore
+4703	Lingua XHTML hereditata: {0}
+4704	Linguæ contenti
+4705	{0} · intervalla textus: {1}
+4706	In elemento declarata
+4707	Contentum pluribus linguis utitur.
+4708	Metadata involucri EPUB · {0}
+4709	{0} · Locus fontis {1} · Longitudo {2} · {3}
+4710	Statutum linguæ
+4711	Indicium linguæ
+4712	Error validationis linguæ
+4713	Valor
+4714	nulla declarata
+4715	Prævide purgationem HTML
+4716	Mutationes propositæ: {0} · nodi textus non mutantur · nulla elementa amoventur nec ordinem mutant. Attributa class et indicia emphasis concordantiam CSS, semanticam accessibilitatis et speciem mutare possunt. Inspice infra fontem exactum. EPUB ratum non mutatur donec «Applica schemata» eligas.
+4717	Fons XHTML propositus
+4718	Amove
+4719	Amove attributa class vacua
+4720	Amove {0}
+4721	Amove nomina classium repetita
+4722	Amove attributa linguæ hujus destinationis et adhibe linguam ejus hereditatam.
+4723	Linguæ libri
+4724	Cognosce linguam
+4725	Serbica (Cyrillica)
+4726	Serbica (Latina)
+4727	Statue in hac destinatione et lang et xml:lang. Litteræ majores et minores indicii linguæ normalizantur.
+4728	Fac utrumque attributum linguæ vacuum, ita ut lingua hujus destinationis expresse ut ignota notetur.
+4729	{0}{1} · fons {2}:{3}
+4730	Inspice mutationes antequam eas applicas. Prosa in documentis cum stilis auctoris et aliud contentum in quo spatia vacua valent integra manent.
+4731	Optiones conformationis fontis
+4732	Divide lineas fontis longas
+4733	Fac recessum tabulatoribus
+4734	Latitudo lineæ optata in columnis
+4735	{0} (mutationes: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Norma activa attributa linguæ hic non permittit. «Heredita» ea amovere potest.
+4738	ignota
+4739	Lingua ignota (attributa vacua)
+4740	Adhibe prævisionem ut schema
+4741	Grammatica fontis adjuncta deest: {0}
+4742	Preme, ut lineam fontis seligas. Sagittæ superior et inferior, Page Up/Page Down, Home et End per lineas ducunt. Hæc tabula nec paginas impressas nec PDF ostendit.
+4743	Contrahe plicas fontis
+4744	Exscribe fontem selectum
+4745	Expande plicas fontis
+4746	Plicatio
+4747	Vade ad indicium XML congruens
+4748	 · tantum legendum
+4749	Selige fontem subsidii
+4750	Plicatio vel concordantia fontis non præsto est: {0}
+4751	Attributa…
+4752	Prævide purgationem HTML…
+4753	Comple XHTML…
+4754	Lingua documenti HTML præsentis…
+4755	Lingua elementi…
+4756	Inveni in fonte præsenti…
+4757	{0} · {1}: {2}
+4758	Conforma attributa fontis
+4759	Vade ad lineam et columnam…
+4760	Vade ad uncum CSS congruentem
+4761	Aperi remissionem localem
+4762	{0} · {1} · summarium fontis · lineæ: {2} · linea cursoris {3}
+4763	Muta nomen elementi continentis…
+4764	Substitue in fonte præsenti…
+4765	Contrahe vel expande plicam præsentem
+4766	Evolve elementum internum continens
+4767	Involve selectionem…
+4768	 · error syntaxis in linea {0}
+4769	Agglutina
+4770	Stilo destinationis congruens
+4771	Modus agglutinandi
+4772	Textus simplex
+4773	Prævisio textus receptaculi
+4774	Textus simplex stilo paragraphi utitur. Conformatio admissa emphasim semanticam et nexus externos tutos servat. Congruentia cum destinatione stilum internum præsentem retinet. Scripta, eventus, objecta inclusa, ID receptaculi et CSS importatum amoventur. Agglutina in unam paragraphum; signa paginarum, nexus notarum et ID exsistentia protecta manent.
+4775	Conformatio admissa
+4776	Muta nomen elementi
+4777	Muta nomen elementi quod selectionem fontis continet. Indicia interna in alia indicia interna admissa mutari possunt; paragraphi et inscriptiones in alia indicia paragraphi vel inscriptionis. ID et omnia attributa retinentur. Concordantia CSS et semantica mutari possunt.
+4778	Muta nomen elementi fontis
+4779	Involve selectionem
+4780	Involve integrum contentum internum intra corpus XHTML. Textus et notatio exsistens retinentur. Novum indicium semanticum stilum mutare potest.
+4781	Involve selectionem fontis
+4782	Indicium XHTML
+4783	Postea
+4784	Postea · {0}
+4785	Antea
+4786	Antea · {0}
+4787	Concordantiæ: {0} · fasciculi: {1} · Antea / Postea · textus substitutionis ad litteram (sine expressionibus regularibus)\nMutationes schemata fontis manent. «Revoca substitutionem» totum hunc cumulum restituit; «Applica schemata» eum ratum facit.
+4788	Prævide substitutionem
+4789	Ut omnia substituantur, exitus debent esse completi: nihil abscissum, nulla subsidia omissa, nullæ concordantiæ quæ per plures fasciculos extenduntur vel locum in fonte non habent. Coarcta quæsitionem et iterum tenta.
+4790	Concordantiæ substitutæ: {0}; fasciculi schematum Recognitionis: {1} · «Revoca substitutionem» cumulum restituit
+4791	Cumulus substitutionum revocatus est · cetera schemata retenta sunt
+4792	Exsequere «Inveni» in sessione præsenti antequam substituas.
+4793	Mutationes purgationis in schemate activo positæ: {0} · {1} hanc mutationem revocat
+4794	Consilia XHTML localia colliguntur…
+4795	Documentum HTML præsens
+4796	Recensio linguæ omissa est.
+4797	Destinatio linguæ mutata est; selige destinationem præsentem et iterum tenta.
+4798	Lingua in schemate activo renovata est: {0} · «Revoca» eam restituit
+4799	{0} · consilia localia: {1}{2} · Enter/Tab inserit, Escape desistit
+4800	Nullæ mutationes purgationis selectæ

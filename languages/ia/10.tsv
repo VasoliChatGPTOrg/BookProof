@@ -9,7 +9,7 @@
 2709	Si vacue, usa le metadatos del libro.
 2710	Titulo substitutive
 2711	Si vacue, usa le metadatos del libro.
-2712	Clave de ordination del titulo substitutive
+2712	Ordination de titulo substitutive
 2713	Si vacue, usa le metadatos del libro.
 2714	Altor de linea minime
 2715	Familia monospatiate
@@ -140,7 +140,7 @@
 2840	Reinitialisar gruppo
 2841	Regulas de transformation salvate in le profilo: {0}. Illos es modificate con le commandos de regulas de texto, CSS e HTML (issues #454–#456).
 2842	Trovar parametro de impression
-2843	Salvate in le profilo de impression “{0}”. Le impression del revision es disponite con iste parametros, excepte illos cuje campo dice que le impression non los applica ancora.
+2843	Salvate in le profilo de impression “{0}”. Le impression del revision es disponite con iste parametros, excepte illos cuje campo dice que le impression non los applica adhuc.
 2844	Disfacer cambiamento de parametro de impression
 2845	Disfacer cambiamento de parametro de impression: {0}
 2846	{0}: non supportate, conservate sin cambiamento
@@ -203,7 +203,7 @@
 2903	Le paginas, {0}, es plus parve que le papiro e es imprimite in su medio.
 2904	Iste imprimitor lassa {0} {2} blanc al bordos, plus que le {1} {2} que le profilo suppone.
 2905	Iste imprimitor non torna le papiro automaticamente, dunque illo imprime super un sol latere.
-2906	Le impression precedente es ancora in curso de invio al imprimitor.
+2906	Le impression precedente es adhuc in curso de invio al imprimitor.
 2907	Non imprimite: {0}
 2908	Le impression ha essite inviate a {0}.
 2909	Le impression ha essite passate al dialogo de impression de iste apparato.

@@ -1,0 +1,300 @@
+4501	Presentation
+4502	Marcatores de pagina
+4503	Il non ha schizzos modificate.
+4504	Exportation blocate per errores de validation. Aperi Validation pro examinar le revision applicate.
+4505	Le validation ha fallite. Executa Validation post corriger le profilo o le entrata: {0}
+4506	Vista
+4507	Attende le fin del scriptura del file actual.
+4508	Attende le fin del exportation EPUB.
+4509	Attende le fin del salvamento del projecto.
+4510	Attende le fin del exportation del reporto.
+4511	Attende le fin del exportation del bibliotheca de stilos.
+4512	Iste edition non include ille spatio de labor.
+4513	Le projecto ha cambiate durante que le confirmation esseva aperte. Repete le operation.
+4514	Disposition automatic del pannellos
+4515	Disposition automatic del pannellos restaurate · usa Pannellos o Cercar commandos pro revelar un instrumento
+4516	Equilibrar columnas de fonte
+4517	Pannello del explorator del libro
+4518	Schema del libro refrescate ab le schizzos actual
+4519	Pannello Cambiamentos
+4520	Plicar o displicar le banda
+4521	Modo de comparation
+4522	Pannello Correction
+4523	Abandonar schizzo active
+4524	Attachar distachar fixar o celar instrumentos del spatio de labor
+4525	Modo de modification
+4526	Pannello Trovar in EPUB
+4527	Ir al error que bloca Salvar o Exportar
+4528	Celar Inspector
+4529	Pannello Inspector
+4530	Cargar disposition salvate del spatio de labor Comparation
+4531	Cargar disposition salvate del spatio de labor Modification
+4532	Cargar disposition salvate del spatio de labor PDF a 3 vias
+4533	Nulle modification del schizzo active a refacer; applica o abandona le schizzos ante refacer un transaction applicate.
+4534	Nulle modification del schizzo active a disfacer; applica o abandona le schizzos ante disfacer un transaction applicate.
+4535	Aperi un libro fonte ante usar o salvar un disposition del spatio de labor.
+4536	Aperi un EPUB pro usar le disposition Modification.
+4537	Aperi le fontes original, revision e PDF pro le disposition PDF a 3 vias.
+4538	Pannello de alineamento PDF
+4539	Refacer schizzo active o transaction applicate
+4540	Refrescar schema del libro
+4541	Reinitialisar le disposition del spatio de labor actual
+4542	Redimensionar columnas de fonte con le claviero
+4543	Remover fonte EPUB actual
+4544	Remover fonte OCR original
+4545	Salvar disposition del spatio de labor actual in iste projecto
+4546	Monstra primo al minus duo columnas de fonte.
+4547	Le ressource active non ha un schizzo a abandonar.
+4548	Comparation PDF a tres vias
+4549	Comparation a duo vias
+4550	Disfacer schizzo active o transaction applicate
+4551	Pannello Validation
+4552	Disposition predefinite {0} restaurate · dispositiones salvate conservate
+4553	 predefinite
+4554	Disposition {0}{1} cargate · schizzos e positiones de lectura conservate
+4555	Disposition {0} registrate in iste projecto · usa Salvar projecto pro conservar lo
+4556	Disposition “{0}” cargate; schizzos e positiones de lectura conservate
+4557	 salvate
+4558	Le dispositiones non poteva esser scribite in vostre preferentias; nihil ha cambiate
+4559	Le disposition “{0}” non es plus salvate
+4560	Disposition “{0}” salvate con vostre preferentias
+4561	Dispositiones salvate actualisate: {0}
+4562	Proprie spatios de labor actualisate: {0}
+4563	Completion del scriptura del file ante clauder…
+4564	Le scriptura de un file es in curso. Nove modificationes resta non salvate.
+4565	Attende le fin del cambiamento del documento.
+4566	Refrescar schema
+4567	{0} removite del projecto; salva pro conservar le cambiamento.
+4568	Le original quita le projecto con su calibration de paginas, e le comparation e su decisiones examinate non es plus valide. Le revision e le file original in le disco non cambia.
+4569	Le revision quita le projecto con su chronologia de modification, e le comparation e su decisiones examinate non es plus valide. Le original e le file EPUB in le disco non cambia; exporta o salva primo pro conservar le modificationes.
+4570	Schizzos del revision non applicate que es abandonate: {0}.
+4571	Attende le fin del scriptura del file ante reimplaciar un libro.
+4572	Modification de EPUB · processamento local
+4573	Menu del application
+4574	Salva o aperi primo un projecto.
+4575	Le chronologia ha cambiate durante que su panorama esseva aperte. Reaperi lo ante eliger un passo.
+4576	Le version de recuperation es damnificate e non pote esser restaurate.
+4577	Thema clar
+4578	Thema obscur
+4579	Graphite
+4580	Clar calide
+4581	Thema del systema
+4582	Alternar papiro obscur del documento
+4583	Lingua del interfacie: Systema
+4584	Lingua del interfacie: English
+4585	Lingua del interfacie: Srpski (latinica)
+4586	Lingua del interfacie: Српски (ћирилица)
+4587	{0}: modification del schizzo {1} · chronologia commun de Codice/Designo · libro applicate non cambiate
+4588	Refacite
+4589	Disfacite
+4590	Plicar banda
+4591	{0} ({1})
+4592	Displicar banda
+4593	Non poteva completar {0}: {1}
+4594	Un error impreviste ha interrumpite {0}. Un reporto diagnostic ha essite salvate in {1}.
+4595	Un error impreviste ha interrumpite {0}. Le reporto diagnostic non poteva esser salvate.
+4596	Reinitialisar disposition
+4597	Gerer dispositiones…
+4598	Gerer spatios de labor…
+4599	Salvar disposition actual…
+4600	Importar spatio de labor…
+4601	Exportar spatio de labor…
+4602	Personalisar spatio de labor e banda…
+4603	Le schizzos ha cambiate durante que le lista esseva aperte. Reaperi lo ante eliger un action.
+4604	Cancellar le operationes in curso
+4605	Operationes in curso cancellate · le spatio de labor conserva le resultatos que illo monstra
+4606	{0} (+{1})
+4607	Licentias e avisos de BookProof
+4608	Mi spatio de labor
+4609	Spatio de labor {0} exportate a {1}.
+4610	Ille spatio de labor non es plus conservate.
+4611	Comparar
+4612	Copiar
+4613	Taliar
+4614	EPUB
+4615	Modificar
+4616	File
+4617	Seliger toto
+4618	Fonte
+4619	Spatio de labor
+4620	Eliger lingua del interfacie…
+4621	Cercar per nomine proprie o anglese
+4622	Systema ({0})
+4623	{0} · monstra le interfacie in {1}, non in un proprie traduction
+4624	{0} · iste apparato non ha un typo de character pro iste scriptura
+4625	Nulle lingua disponibile ha iste nomine.
+4626	Le cambiamento es applicate immediatemente. Le libro, su lingua e vostre schizzos resta como illos es.
+4627	Le ligamine “{0}” nomina un ressource o fragmento que non es in le libro.
+4628	Ligamine rupte
+4629	Le tag exacte del fonte non pote esser localisate; le nettation ha essite cancellate.
+4630	Elige un elemento XHTML o le documento XHTML actual.
+4631	Elige Tag, Hereditar o Lingua incognite.
+4632	Le nettation cambiarea le contento de texto; le fonte ha essite conservate.
+4633	Lint CSS
+4634	Le ID “{0}” es jam usate in iste documento.
+4635	ID duplicate
+4636	Le CSS non poteva esser formatate con securitate. Le fonte ha essite conservate.
+4637	Le formatation cambiarea le contento XML; le fonte ha essite conservate.
+4638	Hereditar lingua
+4639	Modificar le lingua require un sol radice de documento XHTML.
+4640	{0} al position {1} del fonte
+4641	Selige texto intra un sol paragrapho supportate. Lassa foras del intervallo reimplaciate le marcatores de pagina, le ligamines de notas e le integre elementos con ID existente.
+4642	Remover attributo class vacue (selectores de attributo pote cambiar)
+4643	Remover nomines de classe repetite (selectores de valor exacte pote cambiar)
+4644	Renominar {0} a {1} (emphase semantic; selectores CSS pote cambiar)
+4645	Definir lingua
+4646	Formatar attributos del tag
+4647	Le profilo active non permitte ambe attributos de lingua in iste elemento. Hereditar pote remover attributos de lingua existente.
+4648	Le destination del lingua del documento es obsolete.
+4649	Le destination del lingua non es plus disponibile.
+4650	Le fonte ha cambiate. Reaperi le dialogo de lingua pro le destination actual.
+4651	Proprietate CSS incognite “{0}”.
+4652	Attributo permittite per le profilo active; scribe su valor explicitemente
+4653	Nomine del attributo
+4654	Valor de {0}
+4655	Classe del profilo active, del libro o de un folio de stilo
+4656	Tag de clausura
+4657	Regula @
+4658	Regula @ de CSS; completa su preludio e bloco explicitemente
+4659	Elemento permittite per le profilo active
+4660	ID usate in le libro
+4661	Proprietate CSS
+4662	Proprietate CSS o proprietate personalisate; scribe su valor explicitemente
+4663	Ressource local
+4664	Selector
+4665	Parola clave que iste proprietate accepta
+4666	Proprietate personalisate
+4667	Proprietate personalisate declarate in le folios de stilo del libro
+4668	Nomine de tag XHTML; completa le resto del syntaxe del tag explicitemente
+4669	Nomine del elemento
+4670	ID in le ressource actual
+4671	Ressource EPUB local o fragmento de destination
+4672	ID non usate in le ressource actual
+4673	Attributo que iste formato defini pro le elemento; scribe su valor explicitemente
+4674	Elemento que iste formato permitte hic; completa le resto del syntaxe del tag explicitemente
+4675	Valor que iste formato defini pro le attributo
+4676	Bloco CSS
+4677	Adder attributo
+4678	Es applicate a iste destination e su descendentes in iste file. Le lingua del pacchetto EPUB e altere files non cambia.
+4679	Applicar attributos
+4680	Applicar lingua al destination
+4681	Applicar al destination
+4682	Cambia, remove o adde attributos que le profilo active permitte. Un ID cambiate es actualisate in omne ligamine e referentia a illo; un ID ancora in uso non pote esser removite, e omne ID resta unic. Applicar confirma schizzos pendente con iste cambiamento como un sol passo que Disfacer annulla.
+4683	Attributos de <{0}>
+4684	Etiquetta de lingua BCP 47
+4685	Elige un parametro de lingua.
+4686	Nettar HTML · examina ante cambiar le schizzo
+4687	Converter b/i a strong/em semantic
+4688	Lingua del documento HTML actual
+4689	File HTML actual
+4690	Fonte XHTML actual
+4691	Le evidentia non suffice pro suggerer un lingua.
+4692	{0} ({1}) · {2}
+4693	Selige un passage plus longe pro identificar un lingua.
+4694	Le selection contine plus de un systema de scriptura.
+4695	Confidentia moderate
+4696	Confidentia alte
+4697	Attributos del elemento
+4698	 #{0}
+4699	Lingua del elemento
+4700	Elemento <{0}>
+4701	Le attributos existente lang e xml:lang differe; applicar un etiquetta da a ambes le valor eligite.
+4702	Hereditar del genitor
+4703	Lingua XHTML hereditate: {0}
+4704	Linguas del contento
+4705	{0} · intervallos de texto: {1}
+4706	Declarate in elemento
+4707	Le contento usa plure linguas.
+4708	Metadatos del pacchetto EPUB · {0}
+4709	{0} · Position in fonte {1} · Longitude {2} · {3}
+4710	Parametro de lingua
+4711	Etiquetta de lingua
+4712	Error de validation de lingua
+4713	Valor
+4714	nulle declarate
+4715	Previsualisar Nettar HTML
+4716	Modificationes proponite: {0} · nodos de texto non cambiate · nulle elemento removite o reordinate. Attributos class e tags de emphase pote cambiar le correspondentia CSS, le semantica de accessibilitate e le apparentia. Examina le fonte exacte infra. Le EPUB applicate non cambia usque a Applicar schizzos.
+4717	Fonte XHTML proponite
+4718	Remover
+4719	Remover attributos class vacue
+4720	Remover {0}
+4721	Remover nomines de classe repetite
+4722	Remover le attributos de lingua de iste destination e usar su lingua hereditate.
+4723	Linguas del libro
+4724	Deteger lingua
+4725	Serbo (cyrillic)
+4726	Serbo (latin)
+4727	Definir ambe lang e xml:lang in iste destination. Le majusculas del etiquetta de lingua es normalisate.
+4728	Render vacue ambe attributos de lingua e marcar assi explicitemente le lingua de iste destination como incognite.
+4729	{0}{1} · fonte {2}:{3}
+4730	Examina le cambiamentos ante applicar. Prosa in documentos con stilos de autor e altere contento sensibile a spatios blanc resta intacte.
+4731	Optiones de formatation del fonte
+4732	Rumper longe lineas de fonte
+4733	Indentar con tabulationes
+4734	Largor preferite del linea in columnas
+4735	{0} (modificationes: {1})
+4736	sr-Latn, sr-Cyrl, en-GB, …
+4737	Le profilo active non permitte attributos de lingua hic. Hereditar pote remover los.
+4738	incognite
+4739	Lingua incognite (attributos vacue)
+4740	Usar previsualisation como schizzo
+4741	Le grammatica de fonte includite manca: {0}
+4742	Clicca pro seliger un linea del fonte. In alto/A basso, Pagina in alto/Pagina a basso, Home e End naviga inter lineas. Le mappa non es un mappa de paginas imprimite o del PDF.
+4743	Plicar blocos del fonte
+4744	Copiar fonte seligite
+4745	Displicar blocos del fonte
+4746	Plicamento
+4747	Ir al tag XML correspondente
+4748	 · sol lectura
+4749	Seliger fonte de ressource
+4750	Plicamento/correspondentia del fonte non disponibile: {0}
+4751	Attributos…
+4752	Previsualisar Nettar HTML…
+4753	Completar XHTML…
+4754	Lingua del documento HTML actual…
+4755	Lingua del elemento…
+4756	Trovar in fonte actual…
+4757	{0} · {1}: {2}
+4758	Formatar attributos del fonte
+4759	Ir a linea e columna…
+4760	Ir al parenthese CSS correspondente
+4761	Aperir referentia local
+4762	{0} · {1} · panorama del fonte · lineas: {2} · linea del cursor: {3}
+4763	Renominar elemento continente…
+4764	Reimplaciar in fonte actual…
+4765	Plicar o displicar bloco actual
+4766	Disveloppar elemento in linea continente
+4767	Inveloppar selection…
+4768	 · error de syntaxe al linea {0}
+4769	Collar
+4770	Adaptar al stilo del destination
+4771	Modo de collar
+4772	Texto simple
+4773	Previsualisation del texto del area de transferentia
+4774	Texto simple usa le stilo del paragrapho. Formatation supportate conserva emphase semantic e ligamines externe secur. Adaptar al destination conserva le actual stilo in linea. Scripts, eventos, objectos incorporate, IDs del area de transferentia e CSS importate es removite. Colla in un sol paragrapho; marcatores de pagina, ligamines de notas e IDs existente resta protegite.
+4775	Formatation supportate
+4776	Renominar elemento
+4777	Renominar le elemento que contine le selection del fonte. Tags in linea pote devenir altere tags in linea supportate; paragraphos e titulos pote devenir altere tags de paragrapho o titulo. IDs e omne attributos es conservate. Le correspondentia CSS e le semantica pote cambiar.
+4778	Renominar elemento del fonte
+4779	Inveloppar selection
+4780	Inveloppar contento in linea complete intra le corpore XHTML. Texto e marcation existente es conservate. Le nove tag semantic pote cambiar le stilo.
+4781	Inveloppar selection del fonte
+4782	Tag XHTML
+4783	Post
+4784	Post · {0}
+4785	Ante
+4786	Ante · {0}
+4787	Correspondentias: {0} · files: {1} · Ante / Post · texto de reimplaciamento litteral (sin substitution regex)\nLe cambiamentos resta schizzos de fonte. Disfacer reimplaciamento restaura iste lot integre; Applicar schizzos lo confirma.
+4788	Previsualisar reimplaciamento
+4789	Reimplaciar omnes require resultatos complete sin truncamento, ressources saltate o correspondentias trans files o sin loco in le fonte. Restringe le cerca e retenta.
+4790	Correspondentias reimplaciate: {0}; files del schizzo del revision: {1} · Disfacer reimplaciamento restaura le lot
+4791	Lot de reimplaciamento disfacite · altere schizzos conservate
+4792	Executa Trovar in le session actual ante reimplaciar.
+4793	Modificationes de nettation placiate in le schizzo active: {0} · {1} disface iste modification
+4794	Collection de suggestiones XHTML local…
+4795	Documento HTML actual
+4796	Modification del lingua cancellate.
+4797	Le destination del lingua ha cambiate; selige le destination actual e retenta.
+4798	Lingua de {0} actualisate in le schizzo active · Disfacer lo restaura
+4799	{0} · suggestiones local: {1}{2} · Enter/Tab insere, Escape cancella
+4800	Nulle cambiamento de nettation seligite

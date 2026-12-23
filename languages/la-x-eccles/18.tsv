@@ -1,0 +1,300 @@
+5101	Lingua elementi selecti…
+5102	Aperi EPUB, ut incipias
+5103	Signum BookProof nullam semitam vectorialem habet.
+5104	Signum BookProof debet uti area canonica 24 unitatum.
+5105	Catalogus Serbicus programmatis in hac editione deest.
+5106	{0} · {1}\n\nHoc documentum schema non applicatum habet. «Serva inceptum» omnia schemata aperta includit. «Abjice» ad solum hoc schema pertinet. Clausura numquam subsidium ex EPUB amovet.
+5107	Hoc repertum contentum ratum describit; fons ejus schema pendens habet. Applica vel abjice illud schema et exsequere «Validatio», vel adhibe diagnosim syntaxis fontis præsentem.
+5108	Objectum non tractatum, quod non est Exception: {0}
+5109	UTF-8
+5110	UTF-8 cum applicatur
+5111	Norma validationis mutata est · validatio et exportatio ea utuntur · serva inceptum, ut eam retineas
+5112	Validatio: {0}
+5113	Exspecta donec præsens operatio instrumenti vel documenti finiatur.
+5114	XHTML
+5115	Receptaculum systematis non præsto est.
+5116	Hoc mandatum pro fonte selecto non præsto est.
+5117	Substitue…
+5118	Imago decodificari non potest.
+5119	Signa quæ solum in conspectu apparent: · spatium, → tabulator, ° spatium indivisibile, ¬ hyphen molle, ↵ interruptio lineæ, ¶ finis paragraphi. Exscriptio et exportatio textum originalem retinent.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Lingua programmatis: {0} · spatium operis apertum nunc ea utitur · lingua libri non mutatur
+5123	Muta indicium
+5124	Typus textus
+5125	Aperitur…
+5126	Omissum · spatium operis novos exitus non habet donec iterum reficias
+5127	Confertur et disponitur…
+5128	Validatur…
+5129	Pagina PDF redditur…
+5130	Quæritur…
+5131	actio programmatis
+5132	Quære ubique (Shift bis); sola mandata: {0}
+5133	Delineat signa paginarum impressarum ipsius libri (doc-pagebreak) cum pittaciis eorum. BookProof numquam interruptiones paginarum fingit: liber sine signis nullas ostendit.
+5134	macOS hoc exemplar BookProof non subsignatum in quarantenam misit. Si origini ejus confidis, visne ut hoc solum exemplar aperiri possit? [y/N]
+5135	Exsequere BookProof.sh in Terminal, ut hoc exemplar ex interreti acceptum inspicias et permittas antequam id aperis.
+5136	Initium BookProof omissum est.
+5137	macOS hoc exemplar BookProof permittere non potuit. Vide utrum scrinium ejus mutare possis, deinde iterum exsequere BookProof.sh.
+5138	Examen integritatis fasciculorum involucri BookProof non successit. Inspice singula supra scripta, deinde accipe et explica novum exemplar ex editione publica officiali in GitHub.
+5139	Thema programmatis
+5140	Categoria
+5141	{0} {1}
+5142	Reperta validationis per categorias: {0}
+5143	Enumera problemata validationis omnium categoriarum
+5144	Enumera sola problemata validationis in {0}
+5145	Validatio omissa est · ultimus exitus perfectus retinetur
+5146	Schemata ({0})
+5147	Minue fenestram
+5148	Maximam fac vel restitue fenestram
+5149	Claude fenestram
+5150	Lingua {0}
+5151	Tænia
+5152	Nullus textus selectus
+5153	Sublineat textum directe conformatum, per attributum style vel per classem conformationis generatam, non autem textum qui solos stilos nominatos hereditat. Signa numquam in librum intrant.
+5154	Notat textum qui inter libros collatos differt. Si signa inactivas, collatio, filtra ejus et mutatio selecta servantur; signa numquam in librum intrant.
+5155	Visne ex incepto amovere: {0}?
+5156	Renova notitias ex Zotero
+5157	Altitudo lineæ
+5158	Elige librum Originalem vel PDF, cum quo Recognitio conferatur
+5159	Recense
+5160	Confer
+5161	Lectio
+5162	Impressio / Compositio
+5163	Structura
+5164	Examen / Examen textus
+5165	Publicatio
+5166	Stili / Typographia
+5167	Fontes citati / Investigatio
+5168	Accessibilitas
+5169	Automatio
+5170	Formator spatii operis
+5171	Spatium operis: {0}
+5172	Spatium operis {0} jam apertum est.
+5173	«Inveni» locos enumerat, ubi Recognitio nominat {0}: {1}.
+5174	Categoria quæsitionis invalida vel duplicata: {0}.
+5175	Inscriptio indicis programmatis invalida vel duplicata: {0}.
+5176	Inscriptio tæniæ invalida vel duplicata: {0}.
+5177	Inscriptio spatii operis {0} deest, duplicata vel invalida est.
+5178	Spatium operis nomine {0}, vel cum eadem identitate, jam servatur. Visne illud substituere, an utrumque sub nomine numerato servare?
+5179	Substitue
+5180	Serva utrumque
+5181	Offert nomina, attributa, classes, ID et nexus XHTML dum indicium scribis. Nihil inseritur donec consilium eligas; {0}+Space semper consilia petit.
+5182	Prima apertura in macOS: exsequere BookProof.sh in Terminal. Hæc editio subsignationem Apple Developer ID non habet nec ab Apple comprobata est. macOS dicere potest quod programma non subsignatum ex interreti acceptum corruptum est. Scriptum initiale omnes fasciculos programmatis in involucro examinat, deinde interrogat antequam quarantenam ex hoc solo BookProof.app amovet. Approba solum exemplar cujus origini confidis. Post approbationem BookProof.app more solito aperiri potest.
+5183	Norma
+5184	Forma paginæ
+5185	Ligatura
+5186	Columnæ
+5187	Prævisio
+5188	Statuta
+5189	Typi
+5190	Collineatio
+5191	Spatia
+5192	Cursus textus
+5193	CSS et stili
+5194	Textus
+5195	Heuristica
+5196	Structura
+5197	Transforma
+5198	Examen
+5199	Tegumentum
+5200	Index capitum et rerum
+5201	Tituli currentes
+5202	Editio operis
+5203	Folium et ligatura
+5204	Intervallum paginarum
+5205	Examen prævium
+5206	Impressio
+5207	Elige imaginem tegumenti substituendam
+5208	Prævisio impressionis
+5209	Hæc editio programmatis instrumenta fontium citatorum non includit.
+5210	Hæc editio programmatis Zotero non includit.
+5211	Inscriptio quadri invalida vel duplicata: {0}.
+5212	Hoc quadrum in hac editione programmatis installatum non est.
+5213	Confer editiones
+5214	Importa bibliothecam bibliographicam
+5215	Loci remissionum
+5216	Fontes adhibiti
+5217	Refice citationes et bibliographiam
+5218	Coordinatæ fontis
+5219	Connexio cum Zotero
+5220	Connexio cum API interretiali Zotero
+5221	Catalogus programmatis {0} hac lingua textum non habet: {1}
+5222	EPUB 2 requirit ut spina ad articulum NCX inventarii remittat.
+5223	NCX in EPUB 2 tabulam navigationis cum saltem uno articulo continere debet.
+5224	EPUB 2 hæc elementa XHTML non admittit: {0}.
+5225	EPUB 3 requirit unum tantum articulum inventarii cum proprietate nav.
+5226	Documentum navigationis EPUB 3 elementum navigationis toc continere debet.
+5227	Pro his regulis EPUB necessarium est involucrum OPF validum.
+5228	Regulæ selectæ versionem involucri {0} requirunt. Inventa est {1}.
+5229	Folia stilorum importata expresse examinanda sunt; subsidia inserta ex interreti non petuntur.
+5230	URL in CSS extra librum ducit.
+5231	{0}: inspice regulas contenti et numerorum separatim a differentia textuali.
+5232	Metadata: {0}
+5233	Mutata
+5234	Nullus nexus ad hanc remissionem redit.
+5235	href deest
+5236	(sine ID)
+5237	Pagina per ID nexu attingi non potest.
+5238	Adde aria-label vel title signo paginæ.
+5239	NOTA ORIGINALIS\n{0}\n\nNOTA RECOGNITIONIS\n{1}
+5240	Metadata involucri
+5241	{0} · comproba locum signi
+5242	{0}: signa {1}. Per documentum et ID distinguuntur.
+5243	Remissio notæ in calce rupta
+5244	Nexus internus ruptus
+5245	CSS contentum abscondit
+5246	Importatio CSS
+5247	Lectio CSS
+5248	ID duplicatum
+5249	Compatibilitas contenti EPUB
+5250	Navigatio EPUB
+5251	Versio involucri EPUB
+5252	Tractatio eventus
+5253	URL exsecutiva
+5254	Subsidium CSS externum
+5255	Subsidium externum
+5256	Nota in calce addita
+5257	Contextus ancoræ notæ in calce mutatus
+5258	Corpora notarum in calce
+5259	Pittacium notæ in calce mutatum
+5260	Nota in calce mota
+5261	Nota in calce in textum currentem mota
+5262	Nota in calce ex textu currente mota
+5263	Remissiones notarum in calce
+5264	Nota in calce amota
+5265	Textus notæ in calce mutatus
+5266	Contentum CSS generatum
+5267	Contentum absconditum
+5268	Importatio
+5269	Stilus in elemento
+5270	Nexus reditus notæ in calce deest
+5271	Folium stilorum deest
+5272	Contextus paginæ mutatus
+5273	ID paginæ deest
+5274	Pittacium paginæ mutatum
+5275	Pittacium paginæ deest
+5276	Destinatio elenchi paginarum non est signum paginæ
+5277	Signum paginæ additum
+5278	Signum paginæ amotum
+5279	Pittacium paginæ repetitum
+5280	Attributum non approbatum
+5281	Classis non approbata
+5282	Proprietas CSS non approbata
+5283	Elementum non approbatum
+5284	Metadata non approbata
+5285	Nota in calce sine remissione
+5286	ANTEA\n{0}\n\nPOSTEA\n{1}
+5287	Totus liber
+5288	Norma invalida.
+5289	Norma validationis activa signa interna exscripta non permittit.
+5290	{0}; alia: {1}
+5291	Norma validationis activa non permittit: {0}. Recense schemata vel muta normam expresse; schemata retenta sunt.
+5292	Si hæc schemata applicarentur, in librum intrarent: {0}. Corrige schemata; ea retenta sunt et liber mutatus non est.
+5293	In norma validationis deest: {0}.
+5294	Conformatio interna exscripta signum non admissum continet.
+5295	Quisque versus substitutionum tres columnas tabulatoribus separatas habere debet.
+5296	Verbum {0} substitutiones inter se pugnantes habet pro {1}.
+5297	Delinea in paragrapho, ut atramentum addas.
+5298	Scribe linguam validam, unum verbum fontis et substitutionem idoneam.
+5299	Verba conjungenda debent esse partes non vacuæ sine spatiis.
+5300	Scribe vocabulum non vacuum, quod litteras contineat.
+5301	Statuta correctionis typographicæ invalida sunt.
+5302	Scribe formulam litteralem non vacuam et substitutionem validam hoc modo: vetus => novum.
+5303	Repertum hanc substitutionem non offert.
+5304	Prius selige textum annotandum.
+5305	Selige saltem unam correctionem expressam antequam prævideas.
+5306	Elige indicium linguæ validum pro correctionibus signorum citationis, verborum conjungendorum vel OCR.
+5307	Thesaurus tutus systematis petitionem recusavit vel perficere non potuit.
+5308	Thesaurus tutus systematis tempore debito non respondit.
+5309	Nomen tesseræ constat ex 1 ad 64 litteris ASCII, cifris, hyphen, lineolis subscriptis vel punctis.
+5310	Hoc systema nullum thesaurum tutum tesserarum offert; ideo secretum servatum non est.
+5311	Bibliotheca fontium respondit forma, quam BookProof non legit.
+5312	Bibliotheca fontium in computatro collocata ex hoc solo computatro legitur.
+5313	Programma bibliothecæ fontium in hoc computatro non respondet.
+5314	Bibliotheca mea
+5315	Illa bibliotheca fontium inter eas non est, quas hic provisor offert.
+5316	Clavis API Zotero nullam bibliothecam legere potest.
+5317	Clavis API Zotero ex solis litteris et cifris constat.
+5318	Zotero clavem API recusavit. Non iterum mittitur donec cum clave valida connectas.
+5319	Zotero rogavit ut BookProof exspectet antequam iterum petat. Iterum tenta post aliquot minuta.
+5320	API interretiale Zotero attingi non potest. Inspice connexionem interretis.
+5321	Connecte
+5322	Disjunge
+5323	Iterum inspice
+5324	Zotero in hoc computatro quæritur…
+5325	Zotero currit et bibliotheca ejus legi potest.
+5326	Zotero in hoc computatro non currit.
+5327	Incipe Zotero 7 vel recentius, deinde iterum inspice.
+5328	Zotero currit, sed aliis programmatibus bibliothecam suam legere non permittit.
+5329	In Zotero aperi Settings, elige Advanced et activa «Allow other applications on this computer to communicate with Zotero», deinde iterum inspice.
+5330	Hæc versio Zotero respondet modo, quem BookProof non legit.
+5331	Renova Zotero vel BookProof, deinde iterum inspice.
+5332	Aliquid aliud respondit ubi Zotero auscultat.
+5333	Claude programma quod porta 23119 utitur vel iterum incipe Zotero, deinde iterum inspice.
+5334	BookProof ex Zotero in hoc computatro solum legit et bibliothecam tuam numquam mutat. Cum disjungis, omnes notitiæ et citationes quæ jam in incepto sunt servantur.
+5335	Zotero connexum est.
+5336	Zotero disjunctum est; citationes servatæ non mutatæ sunt.
+5337	Zotero Desktop solum in programmate computatri mensalis connecti potest.
+5338	Bibliotheca
+5339	Collectio
+5340	Omnes articuli
+5341	Quære titulum, auctorem, annum vel identificatorem
+5342	Onera plura
+5343	Adde incepto
+5344	Adde incepto: {0}
+5345	Notitiæ ostensæ: {0} ex {1}.
+5346	Zotero non respondet. Notitiæ antea lectæ quæ ostenduntur: {0} ex {1}.
+5347	Zotero non respondet, et nulla notitia antea lecta congruit.
+5348	Nulla notitia congruit.
+5349	{0} · in incepto
+5350	Prius connecte Zotero.
+5351	Zotero non respondet et bibliothecæ ejus nondum lectæ sunt. Inspice connexionem.
+5352	Notitiæ incepto additæ: {0}; jam ibi: {1}; in Zotero mutatæ et mandato «Renova notitias ex Zotero» relictæ: {2}.
+5353	Zotero Desktop
+5354	Zotero in interreti
+5355	{0} ({1})
+5356	Zotero clavem recusavit. Notitiæ antea lectæ quæ ostenduntur: {0} ex {1}.
+5357	Zotero rogavit ut BookProof exspectet. Notitiæ antea lectæ quæ ostenduntur: {0} ex {1}.
+5358	Zotero nunc legi non potest, et nulla notitia antea lecta congruit.
+5359	Crea in zotero.org/settings/keys clavem, quæ bibliothecam tuam et cœtus ex quibus citas legere possit, deinde eam hic agglutina. Facultas scribendi necessaria non est.
+5360	Clavis API Zotero
+5361	Clavis API Zotero ex solis litteris et cifris constat.
+5362	Zotero interrogatur quid hæc clavis legere possit…
+5363	API interretiale Zotero connexum est; usor: {0}.
+5364	Zotero hanc clavem recusavit: falsa vel revocata est, vel nullam bibliothecam legere potest. Non iterum mittitur; connecte cum clave valida.
+5365	Zotero rogavit ut BookProof exspectet antequam iterum petat. Notitiæ antea lectæ præsto manent; refice post aliquot minuta.
+5366	API interretiale Zotero attingi non potest. Notitiæ antea lectæ præsto manent; refice cum connexio redierit.
+5367	API interretiale Zotero respondit modo, quem BookProof non legit.
+5368	API interretiale Zotero connexum non est.
+5369	Memento clavis in hoc instrumento
+5370	Hoc instrumentum nullum thesaurum tutum tesserarum offert; ideo clavis memoriæ non mandabitur: retinetur solum donec BookProof claudatur et numquam in disco scribitur.
+5371	Clavis memoriæ mandata in thesauro tuto hujus systematis (Credential Manager, Keychain vel Secret Service) retinetur donec disjungas, et ad Zotero solum mittitur cum reficis. Aliter clavis retinetur solum donec BookProof claudatur.
+5372	Nullum Secret Service (ut GNOME Keyring vel KWallet) in hac sessione per secret-tool respondet; ideo clavis memoriæ non mandabitur: retinetur solum donec BookProof claudatur et numquam in disco scribitur.
+5373	BookProof bibliothecas tuas Zotero solum legit. Numquam textum libri mittit et numquam bibliothecam tuam mutat. Cum disjungis, clavis amovetur, et omnes notitiæ et citationes quæ jam in incepto sunt servantur.
+5374	Clavis API interretialis Zotero in hoc instrumento memoriæ mandata est. Refice, ut cum ea connectas.
+5375	Clavis in hoc instrumento retinetur donec disjungas.
+5376	Thesaurus tutus systematis clavem servare recusavit; ideo memoriæ non mandabitur et manet solum donec BookProof claudatur.
+5377	Thesaurus tutus systematis clavem memoriæ mandatam dare recusavit; ideo nihil ad Zotero missum est. Permitte accessum et iterum refice, vel connecte cum clave.
+5378	API interretiale Zotero disjunctum est, sed thesaurus tutus systematis clavem amovere recusavit. BookProof ea non jam utetur; amove ibi articulum «{0}».
+5379	API interretiale Zotero disjunctum est et clavis ejus amota est; citationes servatæ non mutatæ sunt.
+5380	Nulla clavis API interretialis Zotero condita est. Connecte cum clave.
+5381	Prius connecte API interretiale Zotero.
+5382	API interretiale Zotero solum in programmate computatri mensalis connecti potest.
+5383	Inceptum nullas notitias ex Zotero lectas habet.
+5384	In Zotero mutatæ: {0}; non mutatæ: {1}; non jam in bibliotheca sua: {2}; non lectæ: {3}. «Renova» solas notitias mutatas substituit, ut unum actum historiæ, et ceteras servat ut servatæ sunt.
+5385	Notitiæ incepti
+5386	Renova
+5387	Renova {0}
+5388	in Zotero mutata: {0}
+5389	non mutata
+5390	non jam in bibliotheca sua Zotero; notitia servata manet
+5391	non lecta, quia bibliotheca ejus legi non potuit; notitia servata manet
+5392	Notitiæ ex Zotero renovatæ: {0}; non jam ibi: {1}; non lectæ: {2}; hæ omnes manent ut servatæ sunt. «Refice» citationes iterum reddit.
+5393	genus
+5394	titulus
+5395	dies
+5396	editio
+5397	lingua
+5398	opus continens
+5399	auctores
+5400	versio

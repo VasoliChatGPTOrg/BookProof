@@ -1,0 +1,300 @@
+4801	Nulle completion XHTML local in iste contexto del fonte
+4802	Lectura del destination del lingua…
+4803	Le attributos del fonte es jam formatate
+4804	 de {0}; scribe plus pro restringer
+4805	Le contexto del fonte ha cambiate; demanda de novo le completion.
+4806	Le fonte o contexto ha cambiate durante que le previsualisation del nettation esseva aperte; genera un nove previsualisation.
+4807	Le fonte o selection ha cambiate; retenta le commando structural ab le selection actual.
+4808	Le fonte, profilo o selection ha cambiate; le modification del lingua non ha essite applicate.
+4809	Le structura del fonte non ha cambiate
+4810	Structura del fonte actualisate in le schizzo active · {0} disface iste modification
+4811	Attributos de tags del fonte formatate · spatios blanc del texto preservate · {0} disface iste modification
+4812	Le lingua del destination non ha cambiate.
+4813	Le profilo de validation active non permitte {0}. Cambia explicitemente le profilo pro adder lo.
+4814	Le previsualisation del nettation non corresponde a iste schizzo.
+4815	Le paragrapho seligite non ha un destination exacte in le fonte.
+4816	Le contento seligite non ha cambiate.
+4817	Schizzo modificabile
+4818	Fonte de sol lectura. Selige e copia texto; le contento del libro non pote esser modificate hic. 
+4819	Codice fonte de {0} · {1} · {2}
+4820	{0} · {1} · linea del fonte {2} · navigation per panorama
+4821	Fonte applicate
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnosticos de syntaxe del fonte
+4825	Errores e advertimentos del fonte · selige un pro aperir le intervallo exacte. Le etiquettas schizzo/applicate identifica le texto controlate; le controlos del profilo resta separate.
+4826	Schizzos
+4827	Modificar HTML
+4828	Editor de fonte
+4829	Preferentias de Codice e Dividite…
+4830	Color de syntaxe del fonte mancante: {0}
+4831	URLs con characteres de escappamento CSS require navigation explicite al ressource in Libro.
+4832	Placia le cursor intra un url(...) CSS complete o un referentia @import inter virgulettas.
+4833	Placia le cursor intra un valor complete de attributo href, src, poster o data.
+4834	Placia le cursor intra un valor complete de referentia a un ressource local.
+4835	Le attributo de referentia es duplicate; usa un referentia sin ambiguitate.
+4836	Cerca del tag o parenthese correspondente in le fonte…
+4837	Resolution de un referentia local del fonte…
+4838	Le fonte o cursor ha cambiate; retenta Ir al linea ab le editor actual.
+4839	{0} · {1} · fonte {2}:{3}
+4840	Le indexation del parentheses CSS ha attingite su limite de regiones. Usa coordinatas explicite del fonte.
+4841	Placia le cursor sur un delimitator CSS appareate.
+4842	Parenthese CSS appareate
+4843	Le fonte o cursor ha cambiate; le navigation al elemento appareate non ha essite applicate.
+4844	Tag autoclaudente · nulle tag de clausura separate
+4845	Tag XML appareate · {0}
+4846	Le fonte o cursor ha cambiate; le navigation al referentia non ha essite applicate.
+4847	{0} · {1} · metadatos del ressource de sol lectura
+4848	Le fonte de destination ha un schizzo invalide. Corrige lo ante navigar a un fragmento.
+4849	Le fonte o destination ha cambiate; le navigation al referentia non ha essite applicate.
+4850	{0} · {1}{2} · referentia local aperite
+4851	Selige primo le intervallo del fonte a transformar.
+4852	Lineas ancora plus longe que {1} columnas post le formatation: {0}.
+4853	Formatar limite de linea del fonte.
+4854	Attributos cambiate, con omne referentia a un ID renominate. Disfacer annulla le cambiamento.
+4855	Le selection ha cambiate ante le application del attributos.
+4856	Le attributos non poteva esser cambiate: {0}
+4857	Attributos non cambiate.
+4858	Lingua applicate al intervallo seligite.
+4859	Le libro ha cambiate. Reaperi le inventario de linguas pro navigar.
+4860	Non poteva aperir le diagnostico del fonte: {0}
+4861	Le diagnostico del fonte es obsolete; selige le error actual.
+4862	{0} · {1} · error del fonte {2}:{3}
+4863	Navigation del fonte non disponibile: {0}
+4864	Salto de paragrapho inserite.
+4865	Paragraphos fusionate.
+4866	Salto de linea inserite.
+4867	Le blocos seligite ha essite modificate.
+4868	Modificar attributos del elemento seligite
+4869	Nulle diagnosticos del fonte in {0}.
+4870	Completar nomines classes IDs ligamines e ressources XHTML
+4871	Activa le plicamento in le preferentias de Codice e Dividite pro iste ressource XML/CSS.
+4872	Trovar in fonte brute actual
+4873	Corrige le schizzo XHTML active ante cambiar su lingua.
+4874	Corrige le schizzo de fonte invalide ante cambiar le structura.
+4875	Corrige le schizzo de fonte invalide ante transformar lo.
+4876	Formatar fonte
+4877	Formatar attributos XHTML sin cambiar texto
+4878	Ir al tag XML o parenthese CSS correspondente
+4879	Ir a linea e columna del fonte
+4880	Le correspondentia de tags require un fonte XML o XHTML.
+4881	Aperir referentia local del fonte
+4882	Aperir fonte del folio de stilo
+4883	Previsualisar transformationes de Nettar HTML
+4884	Renominar tag continente del fonte
+4885	Reimplaciar in fonte brute actual
+4886	Selige primo un paragrapho del revision in Designo o Codice.
+4887	Selige un paragrapho del revision in Designo, o placia le cursor de Codice in un elemento.
+4888	Selige primo un ressource XHTML modificabile del revision.
+4889	Selige primo XHTML modificabile del revision in Codice o Dividite.
+4890	Definir lingua del documento HTML actual
+4891	Definir lingua del elemento XHTML seligite
+4892	Le plicamento del fonte es refrescate ora; retenta in un momento.
+4893	Iste revision non ha un folio de stilo.
+4894	Iste fonte non ha regiones complete de plure lineas a plicar.
+4895	Iste fonte es de sol lectura. Usa Trovar pro inspectar lo; reimplaciar require XHTML modificabile del revision.
+4896	Plicar o displicar bloco actual del fonte
+4897	Disveloppar elemento in linea continente del fonte
+4898	Usa primo Codice o Dividite in un ressource textual del libro.
+4899	Inveloppar selection del fonte in un tag in linea
+4900	Le fonte o selection ha cambiate durante que le optiones de collar esseva aperte. Vostre modificationes plus recente ha essite preservate.
+4901	Contento del area de transferentia addite al schizzo del Revision.
+4902	Selige un paragrapho XHTML in Designo, Codice o Dividite.
+4903	Validar fonte
+4904	Ambito del operation de fonte
+4905	Completar durante le scriptura
+4906	Le completion es offerite durante le scriptura de tags e attributos.
+4907	Le completion es offerite solmente a demanda.
+4908	Activar o disactivar formatation in linea
+4909	Selige texto supportate del corpore XHTML sin taliar trans marcation.
+4910	Le selection divide un referentia de character XML. Selige le character complete.
+4911	Scribe un etiquetta de lingua BCP 47 ben formate, como sr-Latn, sr-Cyrl o en-GB. Usa Hereditar o Incognite pro un parametro de lingua vacue.
+4912	Etiquettas de lingua ha un limite de characteres: {0}.
+4913	Normalisar classes de formatation generate
+4914	Remover tag de clausura
+4915	Remover tag de apertura
+4916	Selige primo le texto a formatar.
+4917	Le selection divide un character Unicode.
+4918	Le selection del fonte es obsolete.
+4919	Iste fonte declara un URI de base. Usa Libro pro navigar a su ressources; le resolution relative non es supponite.
+4920	Le file StarDict {0} manca.
+4921	Le file StarDict {0} excede le limite supportate de {1} MB.
+4922	Le file StarDict {0} es damnificate.
+4923	Elige le file .ifo de un dictionario StarDict.
+4924	{0} non es un file de information de un dictionario StarDict.
+4925	Le version “{0}” de StarDict non es supportate.
+4926	Le percurso de exportation non pote esser resolvite: {0}
+4927	Le file es damnificate: {0} non ha le longitude que le archivo indica.
+4928	Un stilo require un sol nomine de classe valide.
+4929	Un altere stilo nominate jam possede iste classe.
+4930	Texto del corpore
+4931	{0} non pote esser applicate in {1}: le declaration in {2} ({3}) determina le contento seligite. Adjusta ille regula o elige un altere valor.
+4932	Formatation directe require un EPUB del Revision modificabile.
+4933	Le valor demandate pro {0} in {1} non pote esser resolvite in le modello CSS supportate. Nihil ha cambiate.
+4934	Le folio de stilo generate pro formatation directe “{0}” ha essite cambiate foras del commandos de formatation. Su CSS existente ha essite preservate.
+4935	Le folio de stilo generate pro formatation directe “{0}” es damnificate. Repara lo in Codice o restaura lo ante applicar altere formatation directe.
+4936	Ligar le folio de stilo de formatation directe post le altere stilos in le head del libro.
+4937	Corrige le schizzo XHTML ante applicar un stilo de paragrapho.
+4938	Titulo {0}
+4939	Le Revision ha cambiate durante le importation de un imagine. Vostre libro e schizzos actual ha essite conservate.
+4940	Stilos nominate pote cambiar solmente le EPUB del revision.
+4941	{0} require un head XHTML pro su ligamine al folio de stilo.
+4942	Transformationes saltate proque lor apparentia calculate non poteva esser preservate.
+4943	Fusionar spans generate adjacente equivalente
+4944	Remover un span generate redundante
+4945	Regulas non usate ha essite conservate proque scripts o XML illegibile pote referer se a classes generate.
+4946	Saltate: marcation del fonte, selectores de autor, regulas conditional o CSS non supportate impedi un prova fidibile del apparentia.
+4947	Usar un base generate commun con marcation visual grasse o italic
+4948	Placia le cursor in le texto del corpore pro inserer un imagine, o selige un imagine existente pro modificar su attributos.
+4949	Citation
+4950	Selige un paragrapho XHTML.
+4951	Selige al minus un proprietate supportate de formatation directe con un valor.
+4952	Un altere stilo jam ha le nomine {0}.
+4953	Un stilo require un nomine de al maximo {0} characteres e un ID stabile.
+4954	Le modello CSS supportate non poteva demonstrar un apparentia equivalente pro le nettation del formatation local. Nulle cambiamentos ha essite applicate.
+4955	Le contento seligite o le stilo nominate ha cambiate durante le preparation de su actualisation. Previsualisa de novo le selection actual.
+4956	Subtitulo
+4957	Le documento ha cambiate durante le application del stilo. Vostre schizzos es conservate; selige le paragrapho e retenta.
+4958	Le folio generate de stilos nominate ha essite cambiate foras del editor de stilos; preserva e examina lo in le fonte ante modificar stilos: {0}
+4959	Le stilo nominate non existe plus.
+4960	Le catalogo de stilos nominate es damnificate: {0}
+4961	Le selection del paragrapho es obsolete; selige lo de novo.
+4962	Le texto ha cambiate ante le application de su formatation de characteres. Selige lo de novo.
+4963	Tag de stilo de paragrapho non supportate.
+4964	Valor de {0} non supportate: {1}
+4965	Le schizzo del fonte active es invalide; corrige lo ante alinear ab Codice.
+4966	Synchronisation blocate: sequer navigation
+4967	Synchronisation manual: conservar positiones independente
+4968	Nulle loco semantic in le documento active. Selige texto o rola a un paragrapho.
+4969	Aperi un documento in cata libro fonte seligite ante synchronisar.
+4970	Fontes seligite alineate · le ligation con le PDF usa ancoras de pagina
+4971	Monstra e carga al minus duo fontes seligite pro synchronisar.
+4972	PDF + Original + Revision
+4973	Original + Revision
+4974	Gruppo de sync: Original + Revision
+4975	Gruppo de sync: PDF + Original
+4976	Gruppo de sync: PDF + Original + Revision
+4977	Gruppo de sync: PDF + Revision
+4978	Blocate — sequer navigation
+4979	Manual — alinear a demanda
+4980	PDF: calibration de paginas necessari
+4981	PDF: nulle marcator de pagina in le fonte
+4982	Original: nulle ancora de texto/pagina sin ambiguitate
+4983	Revision: nulle ancora de texto/pagina sin ambiguitate
+4984	Synchronisar ora ab le fonte active
+4985	PDF + Original
+4986	PDF + Revision
+4987	Preparation del synchronisation pro iste libros…
+4988	PDF: nulle pagina del texto del scannage corresponde a iste passage
+4989	Rolamento synchronisate fluide
+4990	Synchronisar rolamento
+4991	Synchronisation
+4992	Le synchronisation ha fallite: {0}
+4993	Le pannello active es foras del gruppo de synchronisation visibile.
+4994	Applicar correction typographic examinate
+4995	Orthographia ASCII
+4996	Con perdita: le orthographia ASCII supprime signos o litteras que non pote esser restaurate ab illo.
+4997	Lassate como scribite: le parola ha litteras sin orthographia ASCII.
+4998	Normalisation canonic de Unicode
+4999	{0} · {1} a {2}
+5000	Expander ligatura de presentation
+5001	Unir probabile ruptura de linea OCR
+5002	Placia un sol cursor in le texto del corpore XHTML pro inserer iste character.
+5003	Punctuation simple
+5004	Lassate como scribite: le virgulettas del lingua de iste texto non es cognoscite. Declara le lingua o elige punctuation simple.
+5005	Lassate como scribite: iste virguletta non ha un par, o illo pote aperir o clauder un citation.
+5006	Remover tracto de union conditional
+5007	Elige un convention explicite de virgulettas pro iste lingua.
+5008	Selige texto del autor o elige le ressource HTML actual como ambito del correction.
+5009	Transliteration serbe
+5010	Cambiamento de majusculas/minusculas
+5011	Le texto non pote esser cambiate proque le XHTML non es ben formate al linea {0}, columna {1}. Nihil ha cambiate.
+5012	Lassate como scribite: le cambiamento moverea marcation intra iste texto.
+5013	Controla iste parola: un prefixo pote finir intra su lj, nj o dž, que ha essite legite como un sol littera.
+5014	Lassate como scribite: le parola ha characteres foras del alphabeto serbe, como un parola estranier, un formula o un nomine con cifras.
+5015	Controla iste parola: illo pote esser un numero roman, que resta in litteras latin.
+5016	Le previsualisation excede le limite de correctiones. Selige un intervallo plus parve.
+5017	Tracto de union usate como tracto
+5018	Apostropho recte
+5019	Virguletta recte
+5020	Tres punctos
+5021	Elige un spatio insecabile o un tracto de union conditional.
+5022	Normalisar spatios blanc
+5023	Un licentia includite manca.
+5024	Apparentia: {0} · processamento local
+5025	BookProof
+5026	Disponibile in le vista Designo o Dividite; le codice fonte es continue.
+5027	Libro
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	Le libros includite non ha producite le differentias editorial expectate.
+5032	Le navigation al cambiamento ha fallite: {0}
+5033	 · fonte controlate seligite
+5034	Vista del fonte brute. Cambiamentos semantic es nominate in Cambiamentos; usa Designo o Dividite pro marcas visual de differentia.
+5035	Le fluxo continue del editor non ha un numero de folio rendite.
+5036	Le ressource non poteva esser aperite: {0}
+5037	Demo
+5038	Le demo non poteva esser cargate: {0}
+5039	Demo cargate · processamento local
+5040	Designo e Dividite es disponibile pro documentos HTML/XHTML. Iste ressource usa Codice.
+5041	In Designo, le texto removite del Original es cancellate per un linea e le texto inserite del Revision es sublineate. Color es un indicio additional. Cambiamentos anque nomina texto Addite, Removite o Cambiate.
+5042	Abandonar
+5043	Abandonar iste schizzo
+5044	Monstrar papiro obscur del documento sin cambiar le colores del libro o le scannage PDF.
+5045	{0} · {1}
+5046	Documentos
+5047	Iste pannello modificate monstra su schizzo o ultime previsualisation valide sin marcas de differentia applicate. Comparation e Cambiamentos usa fontes applicate.
+5048	Modificabile · schizzo commun
+5049	Typos
+5050	Adjuta
+5051	FONTE HTML
+5052	Imagines
+5053	Inspector
+5054	Inspector celate · Pannellos o Cercar commandos pote monstrar lo de novo
+5055	Lingua del interfacie: {0} · applicate quando BookProof comencia de novo · le lingua del libro non ha cambiate
+5056	Configuration de Studio invalide. Dimensiones de fenestra, moras de operation e limites de rendition/cache PDF debe esser valores positive valide; moras de debounce pote esser zero.
+5057	Lingua…
+5058	Licentias e avisos de tertie partes
+5059	Papiro clar del documento
+5060	Previsualisation ligate · modificabile
+5061	Ressource includite mancante: {0}
+5062	Le verification native de PDF/imagines/typos ha fallite.
+5063	Le verification native del rendition SVG ha fallite.
+5064	Le verification native del composition de texto ha fallite.
+5065	Nulle PDF
+5066	Editor EPUB
+5067	Aperir folio de stilo
+5068	{0} aperite
+5069	PDF original
+5070	PDF
+5071	Alineamento PDF
+5072	Zoom del PDF
+5073	package.opf
+5074	PDF · {0} · Sol lectura · Pagina PDF {1} de {2} · {3}
+5075	PDF a 3 vias
+5076	BookProof · Previsualisation del designo
+5077	Instantaneo del projecto salvate; cambiamentos plus recente resta non salvate
+5078	Original de sol lectura
+5079	Le version de recuperation non poteva esser scribite: {0}
+5080	Le version de recuperation non poteva esser restaurate: {0}
+5081	Folio del editor {0}/{1}
+5082	Folio rendite del editor: {0} de {1}; isto es un pagination solmente pro le vista.
+5083	Reimplaciar sin salvar
+5084	Reimplaciar PDF fonte
+5085	Redimensionar le fontes visibile sin reimplaciar lor editores.
+5086	 · ressource aperite; nulle intervallo exacte reportate
+5087	EPUB DEL REVISION
+5088	Salvar como
+5089	Salvar projecto e clauder
+5090	Salvar le projecto actual ante continuar? Salvar include omne schizzos de fonte. Abandonar abandona omne schizzos de fonte non applicate in files aperte e inactive. Cancellar conserva le session actual.
+5091	Salvar le projecto actual ante reimplaciar le PDF? Reimplaciar sin salvar conserva omne schizzos del libro, ma reinitialisa le calibration e le verification PDF pro le nove scannage.
+5092	Divider le libro in su paginas imprimite a su proprie marcatores de pagina; un libro sin marcatores resta un sol folio
+5093	Monstrar le regula graduate optional
+5094	 · plicamento/correspondentia non disponibile
+5095	Columnas de fonte equilibrate
+5096	 · limitate a {0} regiones
+5097	Plicamento del fonte actualisate · texto del libro e chronologia de schizzo non cambiate{0}
+5098	{0} · {1} · Fonte {2}:{3}
+5099	\nAl maximo {0} regiones plicabile e pares de tags/parentheses es indexate.
+5100	 · limite de regiones de plicamento/evidentiation attingite

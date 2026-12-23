@@ -1,0 +1,300 @@
+4801	Nula lokala XHTML-kompletigi en ca fonto-kuntexto
+4802	Lektas la linguo-skopo…
+4803	La fonto-atributi ja esas formatizita
+4804	 de {0}; tippez plu por restriktar
+4805	La fonto-kuntexto chanjesis; itere demandez kompletigo.
+4806	La fonto o la kuntexto chanjesis dum ke la netigo-prevido esis apertita; genitez nova prevido.
+4807	La fonto o la selekto chanjesis; riprobez la strukturala komando de la nuna selekto.
+4808	La fonto, la profilo o la selekto chanjesis; la linguo-redakto ne aplikesis.
+4809	La fonto-strukturo ne chanjesis
+4810	Fonto-strukturo aktualigita en la aktiva klado · {0} desfacas ca redakto
+4811	Atributi dil fonto-balizo formatizita · blankaji dil texto retenita · {0} desfacas ca redakto
+4812	La linguo dil skopo ne chanjesis.
+4813	La aktiva validigo-profilo ne permisas {0}. Explicite chanjez la profilo por adjuntar ol.
+4814	La netigo-prevido ne koincidas kun ca klado.
+4815	La selektita paragrafo havas nula exakta fonto-skopo.
+4816	La selektita kontenajo ne chanjesis.
+4817	Redaktebla klado
+4818	Nur lektebla fonto. Selektez e kopiez texto; la libro-kontenajo ne povas redaktesar hike. 
+4819	Fonto-kodo {0} · {1} · {2}
+4820	{0} · {1} · fonto-lineo {2} · navigado per superregardo
+4821	Aplikita fonto
+4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	{0} · {1}
+4824	Diagnozi di fonto-sintaxo
+4825	Fonto-erori ed -averti · selektez por apertar la exakta intervalo. Etiketi Klado/Aplikita indikas la kontrolita texto; profilo-kontroli restas aparta.
+4826	Kladi
+4827	Redaktar HTML
+4828	Fonto-redaktilo
+4829	Preferaji di Kodo e Dividita…
+4830	Mankanta koloro di fonto-sintaxo: {0}
+4831	URL kun CSS-eskapi postulas explicita rezurso-navigado en Libro.
+4832	Pozez la kursoro en kompleta CSS-refero url(...) od @import kun citosigni.
+4833	Pozez la kursoro en kompleta valoro di atributo href, src, poster o data.
+4834	Pozez la kursoro en kompleta valoro di lokala rezurso-refero.
+4835	La refero-atributo esas duopla; uzez neambigua refero.
+4836	Serchas la parigita fonto-balizo o krampono…
+4837	Solvas lokala fonto-refero…
+4838	La fonto o la kursoro chanjesis; riprobez Irar a lineo en la nuna redaktilo.
+4839	{0} · {1} · fonto {2}:{3}
+4840	La indexizo di CSS-kramponi atingis sua limito di regioni. Uzez explicita fonto-koordinati.
+4841	Pozez la kursoro sur parigita CSS-limitizilo.
+4842	Parigita CSS-krampono
+4843	La fonto o la kursoro chanjesis; la navigado al paro ne exekutesis.
+4844	Su-klozanta balizo · nula aparta fino-balizo
+4845	Parigita XML-balizo · {0}
+4846	La fonto o la kursoro chanjesis; la navigado al refero ne exekutesis.
+4847	{0} · {1} · nur lektebla rezurso-metadonaji
+4848	La skopo-fonto havas nevalida klado. Korektigez ol ante irar a fragmento.
+4849	La fonto o la skopo chanjesis; la navigado al refero ne exekutesis.
+4850	{0} · {1}{2} · lokala refero apertita
+4851	Unesme selektez la transformenda fonto-intervalo.
+4852	Linei ankore plu longa kam {1} kolumni pos formatizo: {0}.
+4853	Formatizar limito di fonto-lineo.
+4854	Atributi chanjita, kun omna refero a rinomizita ID. Desfacar inversigas la chanjo.
+4855	La selekto chanjesis ante ke la atributi aplikesis.
+4856	La atributi ne povis chanjesar: {0}
+4857	Atributi ne chanjita.
+4858	Linguo aplikita al selektita intervalo.
+4859	La libro chanjesis. Riapertez la linguo-inventario por navigar.
+4860	La fonto-diagnozo ne povis apertesar: {0}
+4861	La fonto-diagnozo esas obsoleta; selektez la nuna eroro.
+4862	{0} · {1} · fonto-eroro {2}:{3}
+4863	Fonto-navigado nedisponebla: {0}
+4864	Paragrafo-limito insertita.
+4865	Paragrafi unionita.
+4866	Lineo-rupto insertita.
+4867	La selektita bloki redaktesis.
+4868	Redaktar atributi dil selektita elemento
+4869	Nula fonto-diagnozi en {0}.
+4870	Kompletigar XHTML-nomi klasi ID ligili e rezursi
+4871	Aktivigez faldo en la preferaji di Kodo e Dividita por ca XML/CSS-rezurso.
+4872	Trovar en nuna kruda fonto
+4873	Korektigez la aktiva XHTML-klado ante chanjar lua linguo.
+4874	Korektigez la nevalida fonto-klado ante chanjar la strukturo.
+4875	Korektigez la nevalida fonto-klado ante transformar ol.
+4876	Formatizar fonto
+4877	Formatizar XHTML-atributi sen chanjar texto
+4878	Irar al korespondanta XML-balizo o CSS-krampono
+4879	Irar a fonto-lineo e kolumno
+4880	Serchar korespondanta balizi postulas XML- o XHTML-fonto.
+4881	Apertar lokala fonto-refero
+4882	Apertar stilfolio-fonto
+4883	Previdar transformi di Netigar HTML
+4884	Rinomizar kontenanta fonto-balizo
+4885	Remplasar en nuna kruda fonto
+4886	Unesme selektez paragrafo dil revizuro en Aspekto o Kodo.
+4887	Selektez paragrafo dil revizuro en Aspekto, o pozez la kursoro di Kodo en elemento.
+4888	Unesme selektez skribebla XHTML-rezurso dil revizuro.
+4889	Unesme selektez skribebla XHTML dil revizuro en Kodo o Dividita.
+4890	Ajustar linguo dil nuna HTML-dokumento
+4891	Ajustar linguo dil selektita XHTML-elemento
+4892	La fonto-faldo rifreshigesas; balde riprobez.
+4893	Ca revizuro havas nula stilfolio-rezurso.
+4894	Ca fonto havas nula kompleta plurlinea faldebla regioni.
+4895	Ca fonto esas nur lektebla. Uzez Trovar por inspektar ol; remplaso postulas skribebla XHTML dil revizuro.
+4896	Faldar o desfaldar en nuna fonto
+4897	Desenvelopar kontenanta interna elemento dil fonto
+4898	Unesme uzez Kodo o Dividita en textala libro-rezurso.
+4899	Envelopar fonto-selekto en interna balizo
+4900	La fonto o la selekto chanjesis dum ke la glutino-opcioni esis apertita. Vua plu nova redakti retenesis.
+4901	Kontenajo dil klemtabulo adjuntita al klado dil revizuro.
+4902	Selektez XHTML-paragrafo en Aspekto, Kodo o Dividita.
+4903	Validigar fonto
+4904	Domeno dil fonto-operaco
+4905	Kompletigar dum tippar
+4906	Kompletigo ofresas dum tippar balizi ed atributi.
+4907	Kompletigo ofresas nur segun demando.
+4908	Aktivigar o desaktivigar interna formatizo
+4909	Selektez suportata texto dil XHTML-korpo sen tranchar balizi.
+4910	La selekto tranchas XML-signo-refero. Selektez la kompleta signo.
+4911	Enskribez bone formacita BCP 47-linguo-kodo, exemple sr-Latn, sr-Cyrl od en-GB. Uzez Heredar o Nekonocata por vakua linguo-ajusto.
+4912	Linguo-kodi darfas havar maxime {0} signi.
+4913	Normaligar genitita formatizo-klasi
+4914	Forigar fino-balizo
+4915	Forigar komenco-balizo
+4916	Unesme selektez texto por formatizar.
+4917	La selekto tranchas Unicode-signo.
+4918	La fonto-selekto esas obsoleta.
+4919	Ca fonto deklaras baza URI. Uzez Libro por irar a lua rezursi; relativa solvo ne supozesas.
+4920	La StarDict-arkivo {0} mankas.
+4921	La StarDict-arkivo {0} esas plu granda kam la suportata {1} MB.
+4922	La StarDict-arkivo {0} esas domajita.
+4923	Elektez la .ifo-arkivo di StarDict-dicionario.
+4924	{0} ne esas informo-arkivo di StarDict-dicionario.
+4925	StarDict-versiono “{0}” ne esas suportata.
+4926	La exportaco-voyo ne povas solvesar: {0}
+4927	La arkivo esas domajita: {0} ne havas la longeso quan la pako-arkivo indikas.
+4928	Stilo bezonas un sola valida klaso-nomo.
+4929	Altra nomizita stilo ja posedas ca klaso.
+4930	Chefa texto
+4931	{0} ne povas aplikesar en {1}: la deklaro en {2} ({3}) regulas la selektita kontenajo. Chanjez ta regulo od elektez altra valoro.
+4932	Direta formatizo postulas redaktebla EPUB dil revizuro.
+4933	La demandita valoro por {0} en {1} ne povas solvesar en la suportata CSS-modelo. Nulo chanjesis.
+4934	La genitita stilfolio “{0}” di direta formatizo chanjesis exter la formatizo-komandi. Lua existanta CSS retenesis.
+4935	La genitita stilfolio “{0}” di direta formatizo esas domajita. Reparez ol en Kodo o restaurez ol ante aplikar plusa direta formatizo.
+4936	Ligar la stilfolio di direta formatizo dop la altra stili en la kapo dil libro.
+4937	Korektigez la XHTML-klado ante aplikar paragrafo-stilo.
+4938	Rubriko {0}
+4939	La revizuro chanjesis dum importacar imajo. Vua nuna libro e kladi retenesis.
+4940	Nomizita stili povas chanjar nur la EPUB dil revizuro.
+4941	{0} bezonas XHTML-kapo por sua stilfolio-ligilo.
+4942	Omisita transformi di qui la kalkulita aspekto ne povis retenesar.
+4943	Unionar equivalanta apuda genitita span-elementi
+4944	Forigar superflua genitita span-elemento
+4945	Neuzata reguli retenesis, pro ke skripti o nelektebla XML forsan referas genitita klasi.
+4946	Omisita: fonto-balizi, selektili dil autoro, kondicionala reguli o nesuportata CSS impedas fidinda pruvo dil aspekto.
+4947	Partigar genitita bazo kun vidala grasa o kursiva balizi
+4948	Pozez la kursoro en la texto por insertar imajo, o selektez existanta imajo por redaktar lua atributi.
+4949	Citajo
+4950	Selektez XHTML-paragrafo.
+4951	Selektez adminime un suportata proprajo di direta formatizo kun valoro.
+4952	Altra stilo ja nomesas {0}.
+4953	Stilo bezonas nomo kun maxime {0} signi e stabila ID.
+4954	La suportata CSS-modelo ne povis pruvar equivalanta aspekto por la netigo di lokala chanji. Nulo skribesis.
+4955	La selektita kontenajo o la nomizita stilo chanjesis dum la preparo di lua aktualigo. Itere previdez la nuna selekto.
+4956	Subtitolo
+4957	La dokumento chanjesis dum aplikar la stilo. Vua kladi retenesas; selektez la paragrafo e riprobez.
+4958	La genitita stilfolio di nomizita stili chanjesis exter la stilo-redaktilo; retenez ed examenez ol en la fonto ante redaktar stili: {0}
+4959	La nomizita stilo ne plus existas.
+4960	La katalogo di nomizita stili esas domajita: {0}
+4961	La paragrafo-selekto esas obsoleta; itere selektez ol.
+4962	La texto chanjesis ante ke lua signo-formatizo aplikesis. Itere selektez ol.
+4963	Nesuportata balizo di paragrafo-stilo.
+4964	Nesuportata valoro di {0}: {1}
+4965	La klado dil aktiva fonto esas nevalida; korektigez ol ante alinear segun Kodo.
+4966	Ligita sinkronigo: sequar navigado
+4967	Manuala sinkronigo: retenar nedependanta pozicioni
+4968	Nula semantikala loko en la aktiva dokumento. Selektez texto o rulez a paragrafo.
+4969	Apertez dokumento en singla selektita libro-fonto ante sinkronigar.
+4970	Selektita fonti alineita · la ligo al PDF uzas pagino-ankri
+4971	Montrez e charjez adminime du selektita fonti por sinkronigar.
+4972	PDF + Originalo + Revizuro
+4973	Originalo + Revizuro
+4974	Sinkronigo-grupo: Originalo + Revizuro
+4975	Sinkronigo-grupo: PDF + Originalo
+4976	Sinkronigo-grupo: PDF + Originalo + Revizuro
+4977	Sinkronigo-grupo: PDF + Revizuro
+4978	Ligita — sequar navigado
+4979	Manuala — alinear segun demando
+4980	PDF: pagino-kalibrigo esas necesa
+4981	PDF: nula pagino-markilo en la fonto
+4982	Originalo: nula neambigua texto- o pagino-ankro
+4983	Revizuro: nula neambigua texto- o pagino-ankro
+4984	Sinkronigar nun segun la aktiva fonto
+4985	PDF + Originalo
+4986	PDF + Revizuro
+4987	Preparas sinkronigo por ca libri…
+4988	PDF: nula pagino dil skanita texto koincidas kun ca texto-parto
+4989	Glata sinkronigita rulado
+4990	Sinkronigar rulado
+4991	Sinkronigo
+4992	Sinkronigo faliis: {0}
+4993	La aktiva panelo esas exter la videbla sinkronigo-grupo.
+4994	Aplikar examenita tipografiala korektigo
+4995	ASCII-skribo
+4996	Kun perdo: la ASCII-skribo forigas signi o literi qui ne povas restauresar de ol.
+4997	Lasita quale skribita: la vorto havas literi sen ASCII-skribo.
+4998	Kanonala Unicode-normaligo
+4999	{0} · {1} a {2}
+5000	Dissolvar prizento-ligaturo
+5001	Juntar probabla OCR-lineo-divido
+5002	Pozez nur la kursoro en la texto dil XHTML-korpo por insertar ca signo.
+5003	Simpla puntizado
+5004	Lasita quale skribita: la citosigni dil linguo di ca texto ne esas konocata. Deklarez la linguo od elektez simpla puntizado.
+5005	Lasita quale skribita: ca citosigno havas nula paro, o povus sive apertar sive klozar citajo.
+5006	Forigar libervola streketo
+5007	Elektez explicita citosigno-konvenciono por ca linguo.
+5008	Selektez texto dil autoro od elektez la nuna HTML-rezurso kom domeno dil korektigo.
+5009	Serba translitero
+5010	Chanjo di mayuskuli/minuskuli
+5011	La texto ne povas chanjesar, pro ke la XHTML ne esas bone formacita ye lineo {0}, kolumno {1}. Nulo chanjesis.
+5012	Lasita quale skribita: la chanjo devus movar balizi en ca texto.
+5013	Kontrolez ca vorto: prefixo forsan finas en lua lj, nj o dž, qua lektesis kom un litero.
+5014	Lasita quale skribita: la vorto havas signi exter la Serba alfabeto, exemple stranjera vorto, formulo o nomo kun cifri.
+5015	Kontrolez ca vorto: ol forsan esas Romana numero, qua restas en Latina literi.
+5016	La prevido superiras la korektigo-limito. Selektez plu mikra intervalo.
+5017	Streketo uzata kom streko
+5018	Rekta apostrofo
+5019	Rekta citosigno
+5020	Tri punti
+5021	Elektez neruptebla spaco o libervola mola streketo.
+5022	Normaligar blankaji
+5023	Integrita licenco mankas.
+5024	Aspekto: {0} · lokala traktado
+5025	BookProof
+5026	Disponebla en la vidajo Aspekto o Dividita; fonto-kodo esas kontinua.
+5027	Libro
+5028	book.css
+5029	{0} · {1} · {2} · {3} · {4}
+5030	{0} · BookProof
+5031	La integrita libri ne produktis sua expektita redaktala diferi.
+5032	Navigado a chanjo faliis: {0}
+5033	 · kontrolita fonto selektita
+5034	Vidajo di kruda fonto. Semantikala chanji nomizesas en Chanji; uzez Aspekto o Dividita por vidala difero-marki.
+5035	Kontinua redaktilo-fluo havas nula folio-numero.
+5036	La rezurso ne povis apertesar: {0}
+5037	Demonstro
+5038	La demonstro ne povis charjesar: {0}
+5039	Demonstro charjita · lokala traktado
+5040	Aspekto e Dividita esas disponebla por HTML/XHTML-dokumenti. Ca rezurso uzas Kodo.
+5041	En Aspekto, forigita texto dil originalo esas trastrekizita ed insertita texto dil revizuro esas sublineizita. Koloro esas plusa indiko. Anke Chanji nomizas texto kom Adjuntita, Forigita o Chanjita.
+5042	Abandonar
+5043	Abandonar ca klado
+5044	Montras obskura dokumento-papero sen chanjar la kolori dil libro o la PDF-skanuro.
+5045	{0} · {1}
+5046	Dokumenti
+5047	Ca redaktita panelo montras sua klado o lasta valida prevido sen aplikita difero-marki. Komparo e Chanji uzas aplikita fonti.
+5048	Redaktebla · komuna klado
+5049	Tipari
+5050	Helpo
+5051	HTML-FONTO
+5052	Imaji
+5053	Inspektilo
+5054	Inspektilo celita · Paneli o Serchar komandi povas itere montrar ol
+5055	Interfaco-linguo: {0} · valoros kande BookProof itere komencos · la libro-linguo ne chanjesis
+5056	Nevalida konfigurado di Studio. Fenestro-dimensioni, operaco-ajorni e limiti di PDF-montro e tempa memorajo devas esar valida pozitiva valori; anti-repeta ajorni darfas esar zero.
+5057	Linguo…
+5058	Licenci ed avizi di triesmi
+5059	Klara dokumento-papero
+5060	Ligita prevido · redaktebla
+5061	Mankanta integrita rezurso: {0}
+5062	La denaska verifiko di PDF, imaji e tipari faliis.
+5063	La denaska verifiko di SVG-montro faliis.
+5064	La denaska verifiko di texto-formaco faliis.
+5065	Nula PDF
+5066	EPUB-redaktilo
+5067	Apertar stilfolio
+5068	{0} apertita
+5069	Originala PDF
+5070	PDF
+5071	PDF-alineo
+5072	PDF-zoomo
+5073	package.opf
+5074	PDF · {0} · Nur lektebla · PDF-pagino {1} de {2} · {3}
+5075	Tripla PDF
+5076	BookProof · Prevido di Aspekto
+5077	Momentala kopio dil projeto konservita; plu nova chanji restas nekonservita
+5078	Nur lektebla originalo
+5079	La restauro-versiono ne povis skribesar: {0}
+5080	La restauro-versiono ne povis restauresar: {0}
+5081	Redaktilo-folio {0}/{1}
+5082	Montrita redaktilo-folio: {0} de {1}; ca paginizo esas nur por la vidajo.
+5083	Remplasar sen konservar
+5084	Remplasar fonto-PDF
+5085	Chanjas la grandeso dil videbla fonti sen remplasar lia redaktili.
+5086	 · rezurso apertita; nula exakta intervalo raportita
+5087	REVIZITA EPUB
+5088	Konservar kom
+5089	Konservar projeto, lore klozar
+5090	Ka konservar la nuna projeto ante durigar? Konservar inkluzas omna fonto-kladi. Abandonar abandonas omna neaplikita fonto-kladi en apertita e neaktiva arkivi. Nuligar retenas la nuna seciono di laboro.
+5091	Ka konservar la nuna projeto ante remplasar la PDF? Remplasar sen konservar retenas omna libro-kladi, ma ristablisas la kalibrigo e la PDF-verifiko por la nova skanuro.
+5092	Dividas la libro aden lua imprimita pagini ye lua propra pagino-markili; libro sen markili restas un folio
+5093	Montrar la neobligata linealo
+5094	 · faldo/parigo nedisponebla
+5095	Fonto-kolumni egaligita
+5096	 · limitizita a {0} regioni
+5097	Fonto-faldo aktualigita · libro-texto e klado-historio ne chanjita{0}
+5098	{0} · {1} · Fonto {2}:{3}
+5099	\nMaxima nombro di indexizita faldo-regioni e pari di balizi/kramponi: {0}.
+5100	 · limito di regioni por faldo/kolormarko atingita

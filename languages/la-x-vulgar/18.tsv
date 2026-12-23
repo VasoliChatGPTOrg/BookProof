@@ -1,0 +1,300 @@
+5101	Lingua de elementu selectu…
+5102	Aperi unu EPUB per comintiare
+5103	Illu segnu de BookProof non abet una via vectoriale.
+5104	Illu segnu de BookProof debet usare suu quadru canonicu de 24 unitates.
+5105	Illu catalogu serbicu de illu programma mancat in ista versione.
+5106	{0} · {1}\n\nIstu documentu abet una minuta non applicata. Salvare proiectu includet totas illas minutas apertas. Iectare tocat solu ista minuta. Cludere numquam tollet illa materia de illu EPUB.
+5107	Ista observatione describet contentu applicatu; sua fonte abet una minuta pendente. Applica aut iecta illa minuta et fac illa Validatione, aut usa sua diagnosi presente de sintaxe de fonte.
+5108	Obiectu non tractatu, altru de Exception: {0}
+5109	UTF-8
+5110	UTF-8 quando se applicat
+5111	Profilu de validatione mutatu · validatione et Esportare illu usant · salva illu proiectu per conservare illu
+5112	Validatione: {0}
+5113	Aspecta illa fine de illa operatione presente de illu ferramentu aut de illu documentu.
+5114	XHTML
+5115	Illa memoria de copias de illu sistema non est parata.
+5116	Istu commandu non est paratu pro illa fonte selecta.
+5117	Cambiare…
+5118	Illa imagine non se potet legere.
+5119	Segnos solu de illa vista: · ispatiu, → tabulatore, ° ispatiu que non se rumpet, ¬ lineola asconsa, ↵ ruptura de linea, ¶ fine de paragrafu. Copiare et esportare conservant illu testu originale.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	Lingua de programma: {0} · illa officina aperta ora illa usat · illa lingua de illu libru non est mutata
+5123	Mutare tessera
+5124	Tipu de testu
+5125	Se aperit…
+5126	Annullatu · illa officina non abet resultatos novos usque ad illa relectura sequente
+5127	Se comparat et se disponet…
+5128	Se validat…
+5129	Illa pagina PDF se parat…
+5130	Se circat…
+5131	illa actione de illu programma
+5132	Circare in totos locos (Shift duas vices); solu commandos: {0}
+5133	Mostrat illos segnos de pagina impressa de illu libru ipsu (doc-pagebreak) con suos pittacios. BookProof numquam inventat rupturas de pagina: unu libru sine segnos non mostrat nulla.
+5134	macOS abet positu in quarantena ista copia de BookProof sine signatura. Si tu abes fiducia in sua fonte, permittere solu ad ista copia de se aperire? [y/N]
+5135	Curre BookProof.sh in Terminal per videre et permittere ista copia discarricata ante de aperire illa.
+5136	Apertura de BookProof annullata.
+5137	macOS non potuit permittere ista copia de BookProof. Proba que potes mutare sua teca, et curre de novo BookProof.sh.
+5138	Illa sarcina de BookProof non abet passatu illa proba de integritate de cartas. Vide illos detalios ic susu, et discarrica et estrae una copia nova de illa publicatione officiale in GitHub.
+5139	Tema de programma
+5140	Categoria
+5141	{0} {1}
+5142	Observationes de validatione per categoria: {0}
+5143	Mostrare problemas de validatione de cata categoria
+5144	Mostrare solu problemas de validatione in {0}
+5145	Validatione annullata · illu ultimu resultatu completu est conservatu
+5146	Minutas ({0})
+5147	Minuere fenestra
+5148	Ingrandire aut restaurare fenestra
+5149	Cludere fenestra
+5150	Lingua {0}
+5151	Fascia
+5152	Nullu testu selectu
+5153	Sublineat illu testu formatu directamente, per unu attributu de istilu aut una classe generata de formatura, ad parte de illu testu que solu ereditat istilos con nome. Istos segnos numquam intrant in illu libru.
+5154	Segnat illu testu que differet inter illos libros comparatos. Si disactivas illos segnos, illa comparatione, suos cribros et illa mutatione selecta remanent; istos segnos numquam intrant in illu libru.
+5155	Tollere {0} de illu proiectu?
+5156	Renovare registros de Zotero
+5157	Altura de linea
+5158	Elige unu libru originale aut unu PDF per comparare con illu illa revisione
+5159	Emendare
+5160	Comparare
+5161	Lectura
+5162	Impressione / Compositione
+5163	Istructura
+5164	Revisione / Proba de lingua
+5165	Publicatione
+5166	Istilos / Tipografia
+5167	Referentias / Istudiu
+5168	Accessu pro totos
+5169	Automatione
+5170	Architectu de officinas
+5171	Officina {0}
+5172	Illa officina {0} est ia aperta.
+5173	Locos ubi illa Revisione nominat {0}, in illa lista de Tropare: {1}.
+5174	Categoria de circare non valida aut duplicata: {0}.
+5175	Registratione de lista de commandos non valida aut duplicata pro {0}.
+5176	Registratione de fascia non valida aut duplicata pro {0}.
+5177	Illa registratione de officina pro {0} mancat, est duplicata aut non est valida.
+5178	Una officina con illu nome {0}, aut con illu ipsu identificatore, est ia conservata. Cambiare illa, aut conservare ambas con unu numeru in illu nome?
+5179	Cambiare
+5180	Conservare ambas
+5181	Proponet nomes, attributos, classes, ID et ligames XHTML dum tu iscribes una tessera. Nulla re se insertat ante que eliges unu consiliu; {0}+Space demandat semper consilios.
+5182	Prima apertura in macOS: curre BookProof.sh in Terminal. Ista versione non abet una signatura Apple Developer ID et non est confirmata per Apple. macOS potet dicere que unu programma discarricatu sine signatura est guastu. Illu programma de apertura probat totas illas cartas de illa sarcina, et postea demandat ante de tollere illa quarantena solu de istu BookProof.app. Approba solu una copia discarricata de una fonte in que abes fiducia. Depost istu, BookProof.app se potet aperire como semper.
+5183	Profilu
+5184	Ordinatione de pagina
+5185	Ligatura
+5186	Colomnas
+5187	Previsione
+5188	Ordinationes
+5189	Tipos
+5190	Aliniatura
+5191	Ispatiu
+5192	Cursu de testu
+5193	CSS et istilos
+5194	Testu
+5195	Euristica
+5196	Istructura
+5197	Trasformare
+5198	Revidere
+5199	Coperta
+5200	Contentu et indice
+5201	Testas et pedes
+5202	Exitu
+5203	Folia et ligatura
+5204	Paginas de exitu
+5205	Proba ante impressione
+5206	Impremere
+5207	Eligere altra imagine de coperta
+5208	Previsione de impressione
+5209	Ista editione non continet ferramentos de referentias.
+5210	Ista editione non continet Zotero.
+5211	Registratione de panellu non valida aut duplicata pro {0}.
+5212	Istu panellu non est installatu in ista editione.
+5213	Comparare editiones
+5214	Importare biblioteca bibliografica
+5215	Locos citatos de referentia
+5216	Fontes usatas
+5217	Relegere citationes et bibliografia
+5218	Locos de fonte
+5219	Iuntura con Zotero
+5220	Iuntura con API de rete Zotero
+5221	Illu catalogu de illu programma {0} non abet testu in {1}
+5222	EPUB 2 volet que illa ispina ducat ad una causa NCX de illu manifestu.
+5223	Illu NCX de EPUB 2 debet continere una mappa de navigatione con ad minus unu articlu.
+5224	EPUB 2 non admittet istos elementos XHTML: {0}.
+5225	EPUB 3 volet exactamente una causa de illu manifestu con illa proprietate nav.
+5226	Illu documentu de navigatione de EPUB 3 debet continere unu elementu de navigatione toc.
+5227	Istas reglas EPUB volent una sarcina OPF valida.
+5228	Illas reglas selectas volent illa versione de sarcina {0}. Fuit tropata {1}.
+5229	Illas folias de istilos importatas debent essere revisas ad parte; illas materias intus in illas non se discarricant.
+5230	Una URL CSS ducet foras de illu libru.
+5231	{0}: vide illas reglas content/counter ad parte de illa differentia de testu.
+5232	Notitias: {0}
+5233	Mutatu
+5234	Nullu ligame de tornu ad ista referentia.
+5235	href mancante
+5236	(nullu ID)
+5237	Illa pagina non se potet ligare per ID.
+5238	Adiunge aria-label aut title ad illu segnu de pagina.
+5239	NOTA DE ORIGINALE\n{0}\n\nNOTA DE REVISIONE\n{1}
+5240	Notitias de sarcina
+5241	{0} · proba illa positione de illu segnu
+5242	{0}: segnos: {1}. Distintos per documentu et ID.
+5243	Referentia rupta de nota de pede
+5244	Ligame internu ruptu
+5245	CSS ascondet contentu
+5246	Importatione CSS
+5247	Lectura de CSS
+5248	ID duplicatu
+5249	Compatibilitate de contentu EPUB
+5250	Navigatione EPUB
+5251	Versione de sarcina EPUB
+5252	Programma de eventu
+5253	URL que curret codice
+5254	Materia CSS esterna
+5255	Materia esterna
+5256	Nota de pede adiunta
+5257	Contestu de ancora de nota mutatu
+5258	Corpos de notas de pede
+5259	Pittaciu de nota de pede mutatu
+5260	Nota de pede mota
+5261	Nota de pede mota in testu currente
+5262	Nota de pede mota foras de testu currente
+5263	Referentias de notas de pede
+5264	Nota de pede tollita
+5265	Testu de nota de pede mutatu
+5266	Contentu CSS generatu
+5267	Contentu asconsu
+5268	Importare
+5269	Istilu in linea
+5270	Ligame de tornu mancante
+5271	Folia de istilos mancante
+5272	Contestu de pagina mutatu
+5273	ID de pagina mancante
+5274	Pittaciu de pagina mutatu
+5275	Pittaciu de pagina mancante
+5276	Illa meta in illa lista de paginas non est unu segnu de pagina
+5277	Segnu de pagina adiuntu
+5278	Segnu de pagina tollitu
+5279	Pittaciu de pagina repetitu
+5280	Attributu non approbatu
+5281	Classe non approbata
+5282	Proprietate CSS non approbata
+5283	Elementu non approbatu
+5284	Notitias non approbatas
+5285	Nota de pede sine referentia
+5286	ANTE\n{0}\n\nDEPOST\n{1}
+5287	Libru integru
+5288	Profilu non validu.
+5289	Illu profilu activu de validatione non permittet illas tesseras in linea copiatas.
+5290	{0}, et altros: {1}
+5291	Illu profilu activu de validatione non permittet {0}. Emenda illas minutas aut muta tu ipsu illu profilu; illas minutas sunt conservatas.
+5292	Applicare istas minutas portare abet {0}. Corrige illas minutas; illas sunt conservatas et illu libru non est mutatu.
+5293	In illu profilu de validatione mancat {0}.
+5294	Illa formatura in linea copiata continet una tessera non admissa.
+5295	Cata fila de cambiu volet exactamente tres colomnas divisas per tabulatores.
+5296	Illa parabola {0} abet cambios contrarios pro {1}.
+5297	Iscribe super unu paragrafu per adiungere incaustu.
+5298	Iscribe una lingua valida, una parabola de fonte et unu cambiu que se potet usare.
+5299	Illas parabolas de ligare debent essere non vacuas et sine ispatios.
+5300	Iscribe unu vocablu non vacuu que continet letteras.
+5301	Illas ordinationes de correctione tipografica non sunt validas.
+5302	Iscribe una forma exacta non vacua et unu cambiu validu, con old => new.
+5303	Ista observatione non proponet istu cambiu.
+5304	Primu selige illu testu de annotare.
+5305	Selige ad minus una correctione ante de illa previsione.
+5306	Elige una tessera de lingua valida pro correctiones de virgulettas, de parabolas ligatas aut de OCR.
+5307	Illu locu de claves de illu sistema abet refutatu illa demanda aut abet fallitu.
+5308	Illu locu de claves de illu sistema non abet respostu in tempu.
+5309	Unu nome de clave abet de 1 ad 64 letteras ASCII, cifras, lineolas, lineolas bassas aut puntos.
+5310	Istu sistema non abet unu locu securu de claves, et illu secretu non fuit conservatu.
+5311	Illa biblioteca de referentias abet respostu in una forma que BookProof non leget.
+5312	Illa biblioteca de referentias de illu computatore se leget solu de istu computatore.
+5313	Illu programma de illa biblioteca de referentias non respondet in istu computatore.
+5314	Mea biblioteca
+5315	Illa biblioteca de referentias non est una de istu servitiu.
+5316	Illa clave API de Zotero non potet legere nulla biblioteca.
+5317	Una clave API de Zotero abet solu letteras et cifras.
+5318	Zotero abet refutata illa clave API. Illa non se mittet de novo ante que te iunges con una clave valida.
+5319	Zotero abet demandatu ad BookProof de aspectare. Tenta de novo depost paucos minutos.
+5320	Illa API de rete Zotero non respondet. Proba illa iuntura con internet.
+5321	Iungere
+5322	Disiungere
+5323	Probare de novo
+5324	Zotero se circat in istu computatore…
+5325	Zotero curret et sua biblioteca se potet legere.
+5326	Zotero non curret in istu computatore.
+5327	Aperi Zotero 7 aut plus novu, et proba de novo.
+5328	Zotero curret, mais non laxat altros programmas legere sua biblioteca.
+5329	In Zotero, aperi Settings, elige Advanced et activa «Allow other applications on this computer to communicate with Zotero», et proba de novo.
+5330	Ista versione de Zotero respondet in unu modu que BookProof non leget.
+5331	Renova Zotero aut BookProof, et proba de novo.
+5332	Una altra causa abet respostu ubi Zotero ascultat.
+5333	Clude illu programma que usat illu portu 23119 aut aperi de novo Zotero, et proba de novo.
+5334	BookProof solu leget de Zotero in istu computatore et numquam mutat tua biblioteca. Disiungere conservat cata registru et citatione ia in unu proiectu.
+5335	Zotero est iuntu.
+5336	Zotero est disiuntu; illas citationes salvatas non sunt mutatas.
+5337	Zotero Desktop se potet iungere solu in illu programma de computatore.
+5338	Biblioteca
+5339	Collectione
+5340	Totas illas causas
+5341	Circa titlu, autore, annu aut identificatore
+5342	Carricare plus
+5343	Adiungere ad proiectu
+5344	Adiungere ad proiectu: {0}
+5345	Registros mostratos: {0} de {1}.
+5346	Zotero non respondet. Registros lectos ante, mostratos: {0} de {1}.
+5347	Zotero non respondet, et nullu registru lectu ante concordat.
+5348	Nullu registru concordat.
+5349	{0} · in proiectu
+5350	Primu iunge Zotero.
+5351	Zotero non respondet et suas bibliotecas non fuerunt aduc lectas. Proba illa iuntura.
+5352	Registros adiuntos ad illu proiectu: {0}; ia ic: {1}; mutatos in Zotero et laxatos pro Renovare registros de Zotero: {2}.
+5353	Zotero Desktop
+5354	Zotero de rete
+5355	{0} ({1})
+5356	Zotero abet refutata illa clave. Registros lectos ante, mostratos: {0} de {1}.
+5357	Zotero abet demandatu ad BookProof de aspectare. Registros lectos ante, mostratos: {0} de {1}.
+5358	Zotero non se potet legere ora, et nullu registru lectu ante concordat.
+5359	Crea in zotero.org/settings/keys una clave que potet legere tua biblioteca et illos gruppos que citas, et incolla illa ic. Non abet opus de permissu de iscribere.
+5360	Clave API de Zotero
+5361	Una clave API de Zotero abet solu letteras et cifras.
+5362	Se demandat ad Zotero que ista clave potet legere…
+5363	Illa API de rete Zotero est iunta como {0}.
+5364	Zotero abet refutata ista clave: illa est falsa, revocata aut non potet legere nulla biblioteca. Non se mittet de novo; iunge te con una clave valida.
+5365	Zotero abet demandatu ad BookProof de aspectare. Illos registros lectos ante remanent paratos; relege depost paucos minutos.
+5366	Illa API de rete Zotero non respondet. Illos registros lectos ante remanent paratos; relege quando illa iuntura est tornata.
+5367	Illa API de rete Zotero abet respostu in unu modu que BookProof non leget.
+5368	Illa API de rete Zotero non est iunta.
+5369	Conservare illa clave in ista machina
+5370	Ista machina non dat ad BookProof unu locu securu de claves, et illa clave non essere abet conservata: remanet solu usque ad quando BookProof se cludet et numquam se iscribet in discu.
+5371	Una clave conservata remanet in illu locu securu de claves de istu sistema (Credential Manager, Keychain aut Secret Service) usque ad quando te disiunges, et se mittet ad Zotero solu quando relegis. Si non, illa clave remanet solu usque ad quando BookProof se cludet.
+5372	Nullu Secret Service (como GNOME Keyring aut KWallet) respondet per secret-tool in ista sessione, et illa clave non essere abet conservata: remanet solu usque ad quando BookProof se cludet et numquam se iscribet in discu.
+5373	BookProof solu leget tuas bibliotecas de Zotero. Numquam mittet testu de libru et numquam mutat tua biblioteca. Disiungere tollet illa clave et conservat cata registru et citatione ia in unu proiectu.
+5374	Una clave API de rete Zotero est conservata in ista machina. Relege per iungere te con illa.
+5375	Illa clave est conservata in ista machina usque ad quando te disiunges.
+5376	Illu locu de claves de illu sistema abet refutatu de conservare illa clave, et illa remanet solu usque ad quando BookProof se cludet.
+5377	Illu locu de claves de illu sistema abet refutatu de dare illa clave conservata, et nulla re fuit missa ad Zotero. Permitte illu accessu et relege de novo, aut iunge te con una clave.
+5378	Illa API de rete Zotero est disiunta, mais illu locu de claves de illu sistema abet refutatu de tollere illa clave. BookProof non illa usare abet plus; tolle ic illu articlu «{0}».
+5379	Illa API de rete Zotero est disiunta et sua clave tollita; illas citationes salvatas non sunt mutatas.
+5380	Nulla clave API de rete Zotero est conservata. Iunge te con una clave.
+5381	Primu iunge illa API de rete Zotero.
+5382	Illa API de rete Zotero se potet iungere solu in illu programma de computatore.
+5383	Illu proiectu non abet registros lectos de Zotero.
+5384	Mutatos in Zotero: {0}; non mutatos: {1}; non plus in sua biblioteca: {2}; non lectos: {3}. Renovare cambiat solu illos registros mutatos, in unu passu de Disfacere, et conservat illos altros como sunt salvatos.
+5385	Registros de proiectu
+5386	Renovare
+5387	Renovare: {0}
+5388	mutatu in Zotero: {0}
+5389	non mutatu
+5390	non plus in sua biblioteca de Zotero; illu registru salvatu remanet
+5391	non lectu, per que sua biblioteca non se potuit legere; illu registru salvatu remanet
+5392	Registros renovatos de Zotero: {0}; non plus ibi: {1}, non lectos: {2}, conservatos como erant salvatos. Relegere componet de novo illas citationes.
+5393	genere
+5394	titlu
+5395	data
+5396	editione
+5397	lingua
+5398	opera que continet
+5399	autores
+5400	versione

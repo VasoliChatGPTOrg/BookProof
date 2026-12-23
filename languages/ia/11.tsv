@@ -1,0 +1,300 @@
+3001	Le projecto contine un entrata duplicate in le archivo: {0}
+3002	Le projecto contine un percurso non canonic in le archivo: {0}
+3003	Le projecto excede le limite de dimension discomprimite.
+3004	Le manifesto del projecto contine un campo duplicate: {0}
+3005	Le manifesto del projecto es incompatibile o mal formate in {0}. Le projecto non ha essite aperite o cambiate.
+3006	Le correspondentia de paginas del projecto contine un ancora de calibration null. Le projecto non ha essite aperite o cambiate.
+3007	Le stato de examine del projecto manca o es invalide (Options, Profile, Mapping o Reviewed). Le projecto non ha essite aperite o cambiate.
+3008	Le profilo de validation del projecto es invalide: {0} Le projecto non ha essite aperite o cambiate.
+3009	Le version del projecto manca o es invalide. BookProof supporta le versiones de projecto 1 e 2.
+3010	Le version de projecto {0} non es supportate. Iste BookProof supporta le versiones 1 e 2. Aperi lo con un version compatibile de BookProof; le file e le spatio de labor actual non ha cambiate.
+3011	Le fonte ha cambiate post le previsualisation. Aperi un nove previsualisation ante applicar modificationes.
+3012	Le original es in sol lectura.
+3013	Le manifesto del projecto debe esser un objecto JSON.
+3014	Le revision ha cambiate durante le application del schizzos; retenta con le libro actual.
+3015	Le revision debe esser un EPUB.
+3016	Le session ha cambiate durante le restauration del chronologia. Vostre labor actual es conservate.
+3017	Parametros de attachamento non supportate; le instrumentos predefinite secur ha essite restaurate. Salva un copia de compatibilitate.
+3018	Disposition salvate del spatio de labor non supportate; valores predefinite secur ha essite restaurate pro ille disposition.
+3019	Version non supportate del parametros del spatio de labor; le vistas predefinite ha essite restaurate.
+3020	Le parametros del spatio de labor non poteva esser completemente restaurate. Salva un copia de compatibilitate con un altere nomine de file; le projecto original debe remaner sin cambiamento.
+3021	Activar correction automatic pro parolas scribite
+3022	Corriger anque ante punctuation scribite
+3023	Scribe un regula per linea con lingua, parola original e reimplaciamento separate per tabulationes.
+3024	Iste parametros se applica a iste projecto e a su lista explicite de reimplaciamentos.
+3025	Conservar majusculas quando un parola corresponde
+3026	Diagnostico OCR integrate
+3027	Le fornitor de grammatica non es disponibile pro {0}.
+3028	Examina cata suggestion in su contexto ante modificar nomines o terminos non familiar.
+3029	Nulle parola con alphabetos miscite trovate.
+3030	Nulle candidato OCR ha essite trovate in iste ambito.
+3031	Il ha nulle exceptiones de verification salvate o temporari.
+3032	{0} · {1} · {2} · {3}
+3033	Examina iste possibile errores de OCR in lor contexto del fonte.
+3034	Activa le fornitor OCR in Optiones de verification pro executar controlos OCR.
+3035	Possibile salto de linea de OCR
+3036	Possibile character simile de altere alphabeto
+3037	Possibile texto duplicate
+3038	Controlos includite in un verification
+3039	Ambito de controlo predefinite
+3040	Iste dictionario jam contine ille termino pro le lingua seligite.
+3041	Entratas a exportar: {0}.
+3042	Iste dictionario non ha entratas a exportar.
+3043	Duplicatos in le file: {0}. Entratas existente: {1}. Nove entratas: {2}.
+3044	Lingua {0} · {1} · entratas: {2}
+3045	Nove entrata
+3046	Remover entrata
+3047	Ambito del dictionario
+3048	Termino
+3049	Salvar entrata
+3050	Selige un exception pro trovar su fonte o remover lo.
+3051	{0} · Entratas del projecto: {1} · Entratas personal: {2}
+3052	Selige le tags de lingua a includer in le verification automatic de iste projecto.
+3053	Ligaturas de presentation
+3054	Fornitor OCR
+3055	Orthographia e grammatica es omittite quando lor fornitores non es disponibile.
+3056	Le dictionarios del fornitores es in sol lectura.
+3057	Inactive
+3058	{0} · {1}\n{2} → {3}
+3059	Omne linguas
+3060	Elige qual regulas de diagnostico es executate pro omne linguas o pro un lingua specific in iste projecto.
+3061	Candidatos de diagnostico: {0}.
+3062	Controlo del ambito seligite
+3063	Iste preferentias es salvate con le projecto.
+3064	Remover omne exceptiones
+3065	Remover exception seligite
+3066	Possibile passages repetite ({0})
+3067	Ignorar constatation
+3068	{0} · Prime displaciamento {1} · Displaciamento repetite {2}
+3069	Ir al prime occurrentia
+3070	Ir al passage repetite
+3071	Nulle constatationes de duplicatos restante
+3072	Optiones de correction automatic
+3073	Listas de correction automatic
+3074	Controlar
+3075	Rectificar ligaturas in le ambito
+3076	Grammatica
+3077	Gerer dictionarios
+3078	Gerer lista de exceptiones
+3079	Gerer linguas
+3080	Alphabetos miscite
+3081	Controlos OCR
+3082	Errores OCR
+3083	Dictionario personal
+3084	Dictionario del projecto
+3085	Optiones de verification
+3086	Regulas de verification
+3087	Texto repetite
+3088	Reimplaciar omne constatationes correspondente
+3089	Orthographia
+3090	{0} · Alphabetos {1} · Suggestion {2} · Displaciamento in le fonte {3}
+3091	Nulle reimplaciamento secur
+3092	Nulle dictionario orthographic pro {0}. Placia un file .bookproofdict pro ille lingua in {1}.
+3093	Dictionarios
+3094	Typographia
+3095	Filtrar constatationes
+3096	Monstra solmente le constatationes cuje texto, evidentia, file o suggestion contine iste texto; precedente e sequente seque le lista filtrate.
+3097	Iste constatation non ha un reimplaciamento automatic.
+3098	{0} ({1})
+3099	{0} · character {1}
+3100	{0} · {1}
+3101	…{0}[{1}]{2}…
+3102	{0} · {1} · Lingua {2}\n{3}\nSuggestion: {4}
+3103	linea {0}, columna {1}
+3104	{0} · verification de un sol libro con dictionarios e regulas; nulle libro de referentia es necessari.
+3105	Executa Controlar pro plenar le lista de problemas de verification del revision actual.
+3106	Acceptate
+3107	Ignorate
+3108	Suggestiones
+3109	Elige le reimplaciamento a applicar al constatation seligite e al constatationes correspondente.
+3110	Nulle suggestion de verification seligite
+3111	Pannello de problemas de verification
+3112	Non resolvite
+3113	Le dictionario personal ha cambiate. Reaperi lo ante salvar modificationes.
+3114	Problemas
+3115	Reimplaciamentos de verification applicate: {0}.
+3116	Acceptar omne suggestiones listate
+3117	Reimplaciar per le suggestion de verification
+3118	Contexto del fonte
+3119	Texto seligite
+3120	Le lista de reimplaciamentos importate debe esser in UTF-8.
+3121	Remover omne exceptiones de verification listate?
+3122	Remover iste exception de verification? {0}
+3123	Nulle loco actual in le fonte poteva esser trovate pro iste exception.
+3124	Dictionario exportate a {0}.
+3125	Entratas de dictionario importate: {0}.
+3126	Termino addite al dictionario.
+3127	Le constatationes removite pote reapparer al sequente controlo.
+3128	{0} · {1} · {2} · {3}
+3129	Session · {0} · {1} a {2}
+3130	Corriger un parola scribite
+3131	Elige un destination que fini in .bookproofdict.
+3132	Accordo de subjecto e verbo in “{0}”. Verbo suggerite: “{1}”.
+3133	Elige un file de dictionario de BookProof supportate.
+3134	Elige pro le dictionario un destination differente del projecto e de su fontes.
+3135	Le file de dictionario es vacue o excede le limite de dimension.
+3136	{0} → {1}
+3137	Selige un termino in un sol lingua.
+3138	“{0}” manca in le dictionario orthographic installate.
+3139	Spatio duple
+3140	{0}: “{1}” → “{2}”
+3141	Spatio insecabile mancante ante punctuation
+3142	Spatio ante punctuation
+3143	Nulle constatation de verification corresponde a iste filtro.
+3144	Iste occurrentia es ignorate pro iste session.
+3145	Ignorar le constatationes correspondente pro “{0}” in {1} intra {2}?
+3146	Le regula de exception ha essite salvate in iste projecto.
+3147	Controlo in directo del fonte cambiate
+3148	Excluder iste intervallo del controlos
+3149	Iste intervallo es excludite del verification in iste projecto.
+3150	Iste intervallo seque de novo le verification hereditate.
+3151	Restaurar verification hereditate
+3152	Excluder selection del verification
+3153	Le controlo in directo es pausate perque le schizzo es invalide.
+3154	Attende texto valide del revision a controlar.
+3155	Iste constatation es jam acceptate o ignorate.
+3156	Le original e le PDF es in sol lectura. Va al constatation in le revision pro corriger o ignorar lo.
+3157	Ignorar omnes
+3158	Ignorar un vice
+3159	Selige primo un constatation de verification.
+3160	Controlo in directo
+3161	Problema precedente
+3162	Problema sequente
+3163	Controlos typographic
+3164	Navigar inter problemas de verification
+3165	Tabula de contento
+3166	Copertura
+3167	Autor
+3168	Schizzos
+3169	Identificator
+3170	Revision
+3171	Titulo
+3172	schizzos invalide: {0}; corrige o abandona los
+3173	listate in le documento de navigation
+3174	mancante
+3175	omne cambiamento es applicate
+3176	schizzos modificate: {0}; le exportation los applica
+3177	le resultatos describe le revision applicate, non le schizzos modificate: {0}
+3178	errores que bloca le exportation: {0}
+3179	actual, sin errores o advertimentos
+3180	errores: {0}; le profilo permitte le exportation
+3181	fallite: {0}
+3182	adhuc non executate
+3183	obsolete; executa lo de novo
+3184	actual, advertimentos: {0}
+3185	Attention
+3186	Bloca le exportation
+3187	Preste
+3188	Le exportation es possibile. Punctos que require attention: {0}.
+3189	Le exportation es blocate. Punctos que lo bloca: {0}.
+3190	Controlos de publication
+3191	Preparation al publication
+3192	Lo que le revision ha e lo que su exportation adhuc require. Punctos blocante impedi le exportation EPUB; le alteres merita un reguardo ante publicar. Nihil es cambiate hic.
+3193	Le publication es preste pro exportar.
+3194	{0} · {1}: {2}
+3195	Resolver seligite
+3196	Pannello de publication
+3197	{0} · {1} · capitulos: {2}. Monstrate ab le revision applicate; schizzos pendente: {3}. {4}
+3198	Preparation al publication: {0}
+3199	Publication
+3200	Publication
+3201	Controlo preliminar
+3202	EPUBCheck
+3203	Imprimer / PDF
+3204	Exportar
+3205	Color
+3206	Blau
+3207	Verde
+3208	Rosate
+3209	Jalne
+3210	Texto annotate: “{0}”
+3211	Nota
+3212	Nomine del marcapagina
+3213	Quitar le schermo nette
+3214	Instrumentos de lectura
+3215	Ir al pagina del fonte
+3216	Scribe un color como #RRGGBB e un largor de {0} a {1}.
+3217	Le color e le largor non poteva esser salvate.
+3218	Tinta ambra
+3219	Tinta blau
+3220	Color como #RRGGBB
+3221	Tinta verde
+3222	Tinta rubie
+3223	Instrumento
+3224	Tinta ({0})
+3225	Marcator
+3226	imagine
+3227	Tinta super “{0}” aperite.
+3228	Penna
+3229	Graphite
+3230	Tinta super “{0}” removite; Disfacer lo restaura.
+3231	Texto sub le tinta
+3232	Parametros de penna e marcator
+3233	Largor de linea
+3234	Renominar marcapagina
+3235	Le marcapagina conserva su loco in {0}. Un nomine vacue retorna al texto marcate.
+3236	Adder nota
+3237	Tinta
+3238	Etiquetta del pagina
+3239	Paginas del fonte
+3240	Le libro non ha un lista de paginas; le paginas veni de su marcatores de pagina.
+3241	Le paginas veni del lista de paginas del libro.
+3242	Entratas del lista de paginas que duce a nulle loco e non es listate: {0}.
+3243	Filtrar marcapaginas
+3244	Marcapaginas
+3245	“{0}” annotate; le libro non ha cambiate.
+3246	Le texto annotate se trova plure vices; le occurrentia le plus proxime es seligite.
+3247	Annotation super “{0}” actualisate.
+3248	Cercar annotationes
+3249	Annotation super “{0}” aperite.
+3250	Annotation super “{0}” removite.
+3251	Le texto annotate “{0}” non es plus in {1}.
+3252	Marcapagina addite: {0}
+3253	plure correspondentias
+3254	Plure locos in {1} corresponde a “{0}”; le plus proxime es seligite e le marcapagina non ha cambiate.
+3255	{0}, ab {1}
+3256	{0} — {1} · {2}
+3257	{0} — {1}
+3258	texto mancante
+3259	movite
+3260	Marcapagina removite: {0}
+3261	Marcapagina renominate: {0}
+3262	Le texto marcate de “{0}” non es plus in {1}.
+3263	{0}%
+3264	Progresso del lectura: {0}% del libro · {1}
+3265	Progresso del lectura: aperi un documento del ordine de lectura
+3266	Adder marcapagina
+3267	Annotationes
+3268	Modificar annotation
+3269	Ir al annotation
+3270	Ir al marcapagina
+3271	Remover annotation
+3272	Remover marcapagina
+3273	Monstrar annotationes
+3274	Le spatio de labor es de novo monstrate.
+3275	Schermo nette: move le punctator al bordo superior pro le banda; Escape restaura le spatio de labor.
+3276	Notas in ambe margines
+3277	Notas in le margine sinistre
+3278	Nulle margine de notas
+3279	Notas in le margine dextre
+3280	Margines de notas
+3281	Largor del margine de notas
+3282	Columnas
+3283	Columnas automatic
+3284	Columnas: {0}
+3285	Un columna
+3286	Rumper columnas al paginas del fonte
+3287	Elige primo plure columnas o columnas automatic.
+3288	Retro in le contento
+3289	Avante in le contento
+3290	Rader tractos de tinta
+3291	Designar con marcator
+3292	Designar con penna
+3293	Designar con graphite
+3294	Pagina del fonte sequente
+3295	Pagina del fonte precedente
+3296	Initio del libro
+3297	Fin del libro
+3298	Capitulo sequente
+3299	Titulo sequente
+3300	Schermo sequente
