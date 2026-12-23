@@ -27,6 +27,7 @@
     <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <Compile Include="../BookProof.App.Tests/GuiCaptureReport.cs" Link="GuiCaptureReport.cs" />
+    <Compile Include="../BookProof.App.Tests/StatusTexts.cs" Link="StatusTexts.cs" />
     <Compile Include="../BookProof.App.Tests/WorkspacePickerProbe.cs" Link="WorkspacePickerProbe.cs" />
     <Using Include="Xunit" />
     <Using Include="Avalonia" />

@@ -147,14 +147,16 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( 390, "sr-Cyrl" ) ]
     [ InlineData( 320, "sr-Latn" ) ]
     [ InlineData( 320, "sr-Cyrl" ) ]
-    public void PhoneTabCaptions( int width, string language )
+    public void PhoneTabCaptions( int width, string language ) => InLanguage( language, () => _suite.PhoneTabCaptions( width ) );
+
+    private static void InLanguage( string language, Action check )
     {
         // The application passes the language on to the threads that it starts.
         var ( previous, previousDefault ) = ( CultureInfo.CurrentUICulture, CultureInfo.DefaultThreadCurrentUICulture );
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
         try
         {
-            _suite.PhoneTabCaptions( width );
+            check();
         }
         finally
         {
@@ -164,8 +166,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     }
 
     // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
-    [ AvaloniaFact( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
-    public void PhoneStatus() => _suite.PhoneStatus();
+    // The Serbian counts are longer than the English ones and ran past the edge at 390 DIP.
+    [ AvaloniaTheory( DisplayName = "The phone status bar shows its segments without overlapping text" ) ]
+    [ MemberData( nameof( PhoneLanguages ) ) ]
+    public void PhoneStatus( int width, string language ) => InLanguage( language, () => _suite.PhoneStatus( width ) );
+
+    /// <summary>The widths of an ordinary and a small phone with each interface language.</summary>
+    public static MatrixTheoryData<int, string> PhoneLanguages => new( [ 390, 320 ], [ "en", "sr-Latn", "sr-Cyrl" ] );
 
     // Issue #573, criterion 1: a browser tablet starts with the desktop layout and changes to the touch layout at the
     // first touch, through the same metrics and without rebuilding the workspace.

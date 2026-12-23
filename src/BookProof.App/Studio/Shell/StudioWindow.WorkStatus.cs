@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     /// <summary>The long operations of this window that the status bar reports and cancels.</summary>
-    private WorkProgress Work { get; } = new();
+    internal WorkProgress Work { get; } = new();
 
     /// <summary>What a wait for this window covers (TD-87, #640). Each feature registers its own background work here.</summary>
     private WorkspaceActivity Activity => field ??= new( Work, Events, () => CommandTask );
