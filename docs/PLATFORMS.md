@@ -110,6 +110,32 @@ Everything around the store is specified without a system: the process handling 
 fake `secret-tool` (`DesktopStoreSuite`), and what the connection does with a store that is available, missing or refuses
 against an in-memory one (`ReferenceChecks.ZoteroWebCredentials`).
 
+## Printing (#418)
+
+Print sends a printer the PDF that Export PDF would write: the pages or sheet sides the preview shows, or the part of them
+that the output range names. Every platform prints that one PDF, so a printer never gets another layout than the preview.
+
+| Platform | Through | What is asked where |
+| --- | --- | --- |
+| Linux, macOS | The CUPS programs `lp`, `lpstat` and `lpoptions` in `/usr/bin`, without a shell; the PDF goes to standard input, so no copy of the book stays on the disk | BookProof's print dialog |
+| Windows | The Windows spooler and the printer's driver; PDFium draws each page on the printer's own drawing surface | BookProof's print dialog |
+| Browser | The browser's PDF viewer and its print dialog, or a new tab with the PDF where a page cannot print it | The browser's print dialog |
+| Android, iOS | None: these builds have no print engine | — |
+
+The dialog offers what the driver of the chosen printer reports: its papers, whether it takes any size and whether it turns
+the paper. It starts with the profile's copies and duplex, and says when the pages are larger or smaller than the paper, when the
+printer leaves a wider edge blank than the profile's printer margin counts on, and when the paper has to be turned by hand. CUPS does
+not report the blank edge, so the dialog says nothing of it there. Where no printer is installed the dialog leads to Export PDF.
+
+While a job is laid out or sent, the status line names it and offers to cancel it. A job that a spooler has accepted is canceled
+in the system's print queue.
+
+**What is verified.** No printer was available where this was developed. The CUPS route is specified against stand-ins for its
+programs (`PrintModelSuite.Printing`): the listed printers and papers, the exact arguments, the bytes of the PDF, a refusal, and a
+queue that does not answer. The Windows route is specified up to the driver (`PrintingTests`): the place, size and turn of a page on the
+paper, the driver settings and the order of the pages; the calls into the spooler and the driver have not run on Windows with a
+printer. The browser route is checked by the browser smoke test up to the PDF that the browser receives.
+
 ## Browser, Android and iOS
 
 The same workspace runs where there are no native windows. `src/BookProof.SingleView` compiles the
@@ -141,7 +167,8 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   A browser exposes no installed fonts, so the head bundles DejaVu Serif and hands it to the engine: CSS generic
   families and the engine's default family fall back to it. The engine adds about 10.5 MB of WebAssembly
   (about 4.6 MB Brotli) and passes the fully trimmed publish. Android and iOS keep the print inspector without
-  the engine (#700, #647) and say that print needs the desktop.
+  the engine (#700, #647) and say that print needs the desktop. Print hands the PDF to the browser, see
+  [Printing](#printing-418).
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Safe area (#651).** The view reaches behind the status bar, a camera cutout and the home indicator, and

@@ -204,25 +204,26 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
             Classes = { StudioClasses.DialogPair }
         };
 
-        row.Children.Add( Label( left, leftControl ) );
-        Place( row, Label( right, rightControl ), 0, 1 );
+        row.Children.Add( Field( left, leftControl ) );
+        Place( row, Field( right, rightControl ), 0, 1 );
         return row;
+    }
 
-        Control Label( string text, Control field )
+    /// <summary>One field under its label, as wide as the form and labeled as the fields of a pair are.</summary>
+    public static Control Field( string label, Control field )
+    {
+        NameField( field, label );
+        return new StackPanel
         {
-            NameField( field, text );
-            return new StackPanel
+            Classes = { StudioClasses.DialogPairField },
+            Children =
             {
-                Classes = { StudioClasses.DialogPairField },
-                Children =
+                new TextBlock
                 {
-                    new TextBlock
-                    {
-                        Text = text
-                    },
-                    field
-                }
-            };
-        }
+                    Text = label
+                },
+                field
+            }
+        };
     }
 }

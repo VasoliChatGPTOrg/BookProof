@@ -36,11 +36,8 @@ public enum PrintRibbonAction
     /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides, place or before and after comparison.</summary>
     Preview,
 
-    /// <summary>Writes or checks the print the preview shows, never the profile or the book: its PDF, its preflight or its report.</summary>
-    Output,
-
-    /// <summary>Waits for a part of the application that does not exist yet; it is unavailable and says which part and issue.</summary>
-    Unavailable
+    /// <summary>Prints, writes or checks the print the preview shows, never the profile or the book.</summary>
+    Output
 }
 
 /// <summary>
@@ -52,16 +49,10 @@ public enum PrintPreviewCommand
     Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets, Compare, Changes
 }
 
-/// <summary>What a print output command does with the print (#418, #461), and the dialog of what preparing it changed (#427).</summary>
+/// <summary>What a print output command does with the print (#418, #461): print it, write its PDF, check it or report on it; and the dialog of what preparing it changed (#427).</summary>
 public enum PrintOutputCommand
 {
-    ExportPdf, Preflight, Report, Changes
-}
-
-/// <summary>What an unavailable print command waits for: sending a print to a printer.</summary>
-public enum PrintRibbonPrerequisite
-{
-    None, Printer
+    Print, ExportPdf, Preflight, Report, Changes
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -79,7 +70,7 @@ public enum PrintRibbonSection
 
 /// <summary>
 /// A print ribbon command by its stable ID and owning issue: the setting it edits, states, flips or reveals, the category it
-/// opens, or the prerequisite it waits for. The interface adds its title and icon.
+/// opens, or what it does with the preview or the output. The interface adds its title and icon.
 /// </summary>
 public sealed record PrintRibbonBinding( string Id,
     int Issue,
@@ -87,7 +78,6 @@ public sealed record PrintRibbonBinding( string Id,
     string? Key = null,
     string? Choice = null,
     PrintSettingCategory? Category = null,
-    PrintRibbonPrerequisite Prerequisite = PrintRibbonPrerequisite.None,
     PrintPreviewCommand? Preview = null,
     PrintOutputCommand? Output = null )
 {
@@ -219,7 +209,7 @@ public static class PrintRibbons
         Reveal( "print-running-templates", RunningIssue, "headerText" ),
         Reveal( "print-page-numbering", RunningIssue, "numberStart" ),
         Reveal( "print-footnotes", NotesIssue, "footnotePlacement" ),
-        Waits( "print-document", OutputIssue, PrintRibbonPrerequisite.Printer ),
+        Writes( "print-document", OutputIssue, PrintOutputCommand.Print ),
         Writes( "print-export-pdf", OutputIssue, PrintOutputCommand.ExportPdf ),
         Edit( "print-pdf-format", PdfIssue, "pdfFormat" ),
         Open( "print-pdf-options", PdfIssue, PrintSettingCategory.PdfSettings ),
@@ -336,9 +326,6 @@ public static class PrintRibbons
     private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
 
     private static PrintRibbonBinding Writes( string id, int issue, PrintOutputCommand output ) => new( id, issue, PrintRibbonAction.Output, Output: output );
-
-    private static PrintRibbonBinding Waits( string id, int issue, PrintRibbonPrerequisite prerequisite ) =>
-        new( id, issue, PrintRibbonAction.Unavailable, Prerequisite: prerequisite );
 
     private static PrintRibbonGroupLayout Section( PrintRibbonSection section, int priority, PrintRibbonPlacement[] large, params PrintRibbonPlacement[][] rows ) =>
         new( section, priority, [ .. large ], [ .. rows.Select( row => row.ToImmutableArray() ) ] );

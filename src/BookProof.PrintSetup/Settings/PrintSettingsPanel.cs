@@ -545,12 +545,6 @@ public sealed class PrintSettingsPanel
     private void ShowStatus()
     {
         Status.Text = ControlsText.Format( PrintSetupText.PrintSettingsStored, Profile.Name );
-        string[] notApplied = [ .. PrintSettingRegistry.All.Where( definition => !definition.Printed && PrintProfiles.States( Profile, definition.Key ) ).Select( PrintSettingText.Label ) ];
-        if ( notApplied.Length > 0 )
-        {
-            Status.Text += " " + ControlsText.Format( PrintSetupText.PrintSettingsStatesNotApplied, notApplied.Length, string.Join( ", ", notApplied ) );
-        }
-
         string[] fromBook = [ .. PrintSettingStatuses.StatedByBookCss( _bookStyle ).Select( PrintSettingText.Label ) ];
         BookStyle.Text = !_bookOpen ? PrintSetupText.PrintSettingsNoBook
             : fromBook.Length == 0 ? PrintSetupText.PrintSettingsBookCssNone

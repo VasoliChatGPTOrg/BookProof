@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
     internal void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null ) => PrintSettings.Change( profile, description, mergeKey );
 
     /// <summary>Shows the profile in the print ribbons: the toggles and choices checked, and each field's resolved value.</summary>
-    private void ShowPrintRibbonState() => PrintRibbon.Refresh( Printing, Commands, ShowCommandToggle );
+    private void ShowPrintRibbonState() => PrintRibbon.Refresh( Printing, Commands, ( id, shown ) => ShowCommandToggle( id, shown ) );
 
     private bool? PrintCommandState( string id ) => PrintRibbon.Commands.TryGetValue( id, out var command ) ? Printing.CommandState( command ) : null;
 
