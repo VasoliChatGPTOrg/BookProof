@@ -316,6 +316,9 @@
   <data name="WorkOpening" xml:space="preserve">
     <value>Отварање…</value>
   </data>
+  <data name="RefreshCanceled" xml:space="preserve">
+    <value>Отказано · радни простор нема нове резултате до следећег освежавања</value>
+  </data>
   <data name="WorkRefreshing" xml:space="preserve">
     <value>Поређење и распоређивање…</value>
   </data>

@@ -315,6 +315,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WorkOpening" xml:space="preserve">
     <value>Opening…</value>
   </data>
+  <data name="RefreshCanceled" xml:space="preserve">
+    <value>Canceled · the workspace has no new results until the next refresh</value>
+  </data>
   <data name="WorkRefreshing" xml:space="preserve">
     <value>Comparing and laying out…</value>
   </data>
