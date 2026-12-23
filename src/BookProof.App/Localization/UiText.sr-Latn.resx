@@ -201,9 +201,6 @@
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVIDIRANI EPUB</value>
   </data>
-  <data name="SaveFileTitle" xml:space="preserve">
-    <value>Sačuvaj kao</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Sačuvaj projekat, pa zatvori</value>
   </data>
@@ -317,9 +314,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="WorkOpening" xml:space="preserve">
     <value>Otvaranje…</value>
-  </data>
-  <data name="RefreshCanceled" xml:space="preserve">
-    <value>Otkazano · radni prostor nema nove rezultate do sledećeg osvežavanja</value>
   </data>
   <data name="WorkRefreshing" xml:space="preserve">
     <value>Poređenje i raspoređivanje…</value>

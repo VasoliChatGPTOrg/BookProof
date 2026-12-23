@@ -172,7 +172,7 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
         {
             if ( !_listing.Suppressed )
             {
-                ShowComparison();
+                RefreshReview( selectionChanged: true );
             }
         };
         var top = new DockPanel
@@ -255,7 +255,7 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
             if ( !operation.IsCurrent )
                 return;
             Selection = selection;
-            ListChanges();
+            RefreshReview( previewChanged: true );
         }
         catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
         {
@@ -263,48 +263,41 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
                 return;
             Selection = null;
             _refusal = ControlsText.Format( AutomationText.TransformDryRunRefused, refused.Message );
-            ListChanges();
+            RefreshReview( previewChanged: true );
         }
     }
 
-    /// <summary>Lists the changes of the current dry run, or none, and selects the first so that its comparison shows.</summary>
-    private void ListChanges()
+    /// <summary>Lists the changes of the current dry run, or none, and selects the first change.</summary>
+    private void ListChanges( int count )
     {
-        using ( _listing.Enter() )
+        using var listing = _listing.Enter();
+        _changeRows.Clear();
+        for ( var number = 1; number <= count; number ++ )
         {
-            _changeRows.Clear();
-            for ( var number = 1; number <= ( Selection?.ChangeCount ?? 0 ); number ++ )
-            {
-                _changeRows.Add( new( number, ChangeCaption( number ) ) );
-            }
-
-            _changes.SelectedIndex = _changeRows.Count > 0 ? 0 : - 1;
+            _changeRows.Add( new( number, ChangeCaption( number ) ) );
         }
 
-        ShowComparison();
+        _changes.SelectedIndex = count > 0 ? 0 : - 1;
     }
 
     /// <summary>
     /// States what the review holds: a dry run to make, a refusal, a dry run the rules no longer match, or the changes of the
     /// current one and how many are accepted. Apply is offered only for accepted changes of a current dry run.
     /// </summary>
-    protected void ShowReview()
+    protected void ShowReview() => RefreshReview();
+
+    private void RefreshReview( bool previewChanged = false, bool selectionChanged = false )
     {
         var current = Selection is not null && PreviewCurrent;
-        var count = Selection?.ChangeCount ?? 0;
-        if ( Selection is not null && !current && _changeRows.Count > 0 )
+        var count = current ? Selection!.ChangeCount : 0;
+        var replaceRows = previewChanged || _changeRows.Count != count;
+        if ( replaceRows )
         {
-            // An edited rule makes the listed changes those of other rules, so they leave the list rather than be accepted.
-            using ( _listing.Enter() )
-            {
-                _changeRows.Clear();
-            }
-
-            ShowComparison();
+            ListChanges( count );
         }
-        else if ( current && _changeRows.Count == 0 && count > 0 )
+        if ( replaceRows || selectionChanged )
         {
-            ListChanges();
+            ShowComparison();
         }
 
         _status.Text = Operation.IsRunning ? PreviewRunning
@@ -346,7 +339,7 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
             _changes.SelectedIndex = selected;
         }
 
-        ShowComparison();
+        RefreshReview( selectionChanged: true );
     }
 
     /// <summary>Shows the selected change in its source before any change and as the accepted changes leave it.</summary>
@@ -357,7 +350,6 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
             _compareNote.Text = _changeRows.Count == 0 ? "" : AutomationText.TransformCompareNone;
             Show( _before, null, "" );
             Show( _after, null, "" );
-            ShowReview();
             return;
         }
 
@@ -366,7 +358,6 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
         _compareNote.Text = note;
         Show( _before, comparison.BeforeChange, comparison.Before, ReviewsChanges ? StudioClasses.TransformRemoved : StudioClasses.TransformKept );
         Show( _after, comparison.AfterChange, comparison.After, comparison.Accepted ? StudioClasses.TransformAdded : StudioClasses.TransformKept );
-        ShowReview();
     }
 
     /// <summary>Shows a stretch of source with the changed range marked.</summary>

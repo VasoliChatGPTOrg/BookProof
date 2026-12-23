@@ -50,22 +50,18 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
     {
-        var picked = await storage.SaveFilePickerAsync( SaveOptions( name, pattern ) );
+        var picked = await storage.SaveFilePickerAsync( new FilePickerSaveOptions
+        {
+            SuggestedFileName = name,
+            DefaultExtension = FilePatterns.Extension( pattern ).TrimStart( '.' ),
+            ShowOverwritePrompt = true,
+            FileTypeChoices = [ new( pattern )
+            {
+                Patterns = [ pattern ]
+            } ]
+        } );
         return picked?.TryGetLocalPath() is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : null;
     }
-
-    /// <summary>The save dialog for a path. A dialog without a title of its own shows the name of the running program on Linux.</summary>
-    internal static FilePickerSaveOptions SaveOptions( string name, string pattern ) => new()
-    {
-        Title = UiText.SaveFileTitle,
-        SuggestedFileName = name,
-        DefaultExtension = FilePatterns.Extension( pattern ).TrimStart( '.' ),
-        ShowOverwritePrompt = true,
-        FileTypeChoices = [ new( pattern )
-        {
-            Patterns = [ pattern ]
-        } ]
-    };
 
     public bool SavesToPaths => !OperatingSystem.IsBrowser();
 
@@ -73,7 +69,6 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
     {
         var picked = await storage.SaveFilePickerAsync( new FilePickerSaveOptions
         {
-            Title = ControlsText.ExportEPUB,
             SuggestedFileName = name,
             DefaultExtension = EpubFormat.Extension.TrimStart( '.' ),
             ShowOverwritePrompt = true,

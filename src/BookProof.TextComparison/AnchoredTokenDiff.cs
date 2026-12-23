@@ -7,29 +7,22 @@ internal readonly record struct TokenRegion( int Before, int BeforeCount, int Af
 {
     internal int Size => BeforeCount + AfterCount;
 
-    /// <summary>The region as one hunk: all its earlier tokens give way to all its later ones.</summary>
-    internal TokenHunk Replaced => new( Before, BeforeCount, After, AfterCount );
-
     internal static TokenRegion Whole( int beforeCount, int afterCount ) => new( 0, beforeCount, 0, afterCount );
 }
 
 /// <summary>
 /// Diffs two token sequences by their keys. Regions with up to <see cref="ExactDiffMaximumTokens"/> tokens on both sides together
 /// are diffed exactly. A larger region is first divided at its common anchors, so a book-length comparison with many differences
-/// takes seconds instead of a quadratic search. What has no anchor and differs too much for an exact diff was replaced.
+/// takes seconds instead of a quadratic search.
 /// </summary>
 internal static class AnchoredTokenDiff
 {
     private const int ExactDiffMaximumTokens = 4000;
 
-    /// <summary>The time of an exact diff grows with the square of the tokens it removes and adds. This many take less than a second.</summary>
-    private const int ExactDiffMaximumEdits = 10_000;
-
     /// <summary>
     /// The hunks of a token region in order. Regions above <see cref="ExactDiffMaximumTokens"/> are split at tokens that occur
     /// exactly once on each side, keeping the longest sequence of such tokens in the same order on both sides (the patience
-    /// diff anchors); the parts between anchors are split again or diffed exactly. A region without anchors is diffed exactly
-    /// when <see cref="EndsSoon"/> allows it and is one hunk otherwise.
+    /// diff anchors); the parts between anchors are split again or diffed exactly. A region without anchors is diffed exactly.
     /// </summary>
     /// <param name="left">The keys of the earlier token sequence.</param>
     /// <param name="right">The keys of the later token sequence.</param>
@@ -52,14 +45,14 @@ internal static class AnchoredTokenDiff
                 continue;
             if ( trimmed.BeforeCount == 0 || trimmed.AfterCount == 0 )
             {
-                hunks.Add( trimmed.Replaced );
+                hunks.Add( new( trimmed.Before, trimmed.BeforeCount, trimmed.After, trimmed.AfterCount ) );
                 continue;
             }
 
             var anchors = trimmed.Size > ExactDiffMaximumTokens ? CommonOrderAnchors( left, right, trimmed, ct ) : [];
             if ( anchors.Count == 0 )
             {
-                hunks.AddRange( EndsSoon( left, right, trimmed, ct ) ? exact( trimmed ) : [ trimmed.Replaced ] );
+                hunks.AddRange( exact( trimmed ) );
                 continue;
             }
 
@@ -73,47 +66,11 @@ internal static class AnchoredTokenDiff
         return hunks;
     }
 
-    /// <summary>
-    /// Whether an exact diff of the region ends soon: the region is small, or at most <see cref="ExactDiffMaximumEdits"/> of its
-    /// tokens are removed and added. The greedy search of Myers counts them; it keeps no path, and a cancellation stops it.
-    /// </summary>
-    internal static bool EndsSoon( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region, CancellationToken ct )
-    {
-        if ( region.Size <= ExactDiffMaximumTokens )
-            return true;
-        if ( Math.Abs( region.BeforeCount - region.AfterCount ) > ExactDiffMaximumEdits )
-            return false;
-        // How far into the earlier tokens a path with the counted edits comes on each diagonal. A diagonal is the lead over the later tokens.
-        var furthest = new int[ 2 * ExactDiffMaximumEdits + 3 ];
-        for ( var edits = 0; edits <= ExactDiffMaximumEdits; edits ++ )
-        {
-            ct.ThrowIfCancellationRequested();
-            for ( var diagonal = - edits; diagonal <= edits; diagonal += 2 )
-            {
-                var slot = ExactDiffMaximumEdits + 1 + diagonal;
-                var adds = diagonal == - edits || diagonal != edits && furthest[ slot - 1 ] < furthest[ slot + 1 ];
-                var before = adds ? furthest[ slot + 1 ] : furthest[ slot - 1 ] + 1;
-                var after = before - diagonal;
-                while ( before < region.BeforeCount && after < region.AfterCount && left[ region.Before + before ] == right[ region.After + after ] )
-                {
-                    before ++;
-                    after ++;
-                }
-
-                if ( before >= region.BeforeCount && after >= region.AfterCount )
-                    return true;
-                furthest[ slot ] = before;
-            }
-        }
-
-        return false;
-    }
-
     /// <summary>The exact (Myers) diff of a region of two key sequences, for keys without line breaks.</summary>
     internal static IEnumerable<TokenHunk> ExactKeys( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region )
     {
         if ( region.BeforeCount == 0 || region.AfterCount == 0 )
-            return region.Size == 0 ? [] : [ region.Replaced ];
+            return region.Size == 0 ? [] : [ new( region.Before, region.BeforeCount, region.After, region.AfterCount ) ];
         var diff = new Differ().CreateCustomDiffs( Joined( left, region.Before, region.BeforeCount ), Joined( right, region.After, region.AfterCount ), false, text => text.Split( '\n' ) );
         return diff.DiffBlocks.Select( block => new TokenHunk( region.Before + block.DeleteStartA, block.DeleteCountA, region.After + block.InsertStartB, block.InsertCountB ) );
         string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );

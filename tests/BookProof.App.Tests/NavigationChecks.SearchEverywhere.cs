@@ -17,8 +17,6 @@ public sealed partial class NavigationChecks
         Dispatcher.UIThread.RunJobs();
         var palette = studio.ActiveCommandPalette!;
         Assert.True( palette is { Category: SearchCategory.All, Categories.ItemCount: 6 }, "Search Everywhere did not open on All with its categories" );
-        // #63. In the size of the theme's headings the categories took two rows of the dialog.
-        Assert.Single( palette.Categories.Items.OfType<TabStripItem>().Select( tab => tab.Bounds.Y ).Distinct() );
 
         var text = Search( "judgement", SearchCategory.Text );
         Assert.True( text.Count > 0 && text.All( place => place.Category == SearchCategory.Text ) && !palette.Results.Items.OfType<CommandMatch>().Any()

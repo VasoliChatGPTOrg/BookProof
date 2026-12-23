@@ -68,8 +68,7 @@ public sealed partial class ReviewWorkflow
     /// <summary>States how many changes the list shows and whether the comparison still describes the book.</summary>
     public void ShowCurrency()
     {
-        var comparable = Comparison is not null || host.Session.Project is { Before: not null, After: not null };
-        host.Changes.ShowCurrency( Comparison?.Changes.Count ?? 0, DraftsPending, comparable && !Current, host.DraftSummary );
+        host.Changes.ShowCurrency( Comparison?.Changes.Count ?? 0, DraftsPending, Comparison is not null && !Current, host.DraftSummary );
         RefreshAvailability();
     }
 
