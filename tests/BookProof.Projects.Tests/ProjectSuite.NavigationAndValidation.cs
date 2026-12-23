@@ -333,6 +333,50 @@ public sealed partial class ProjectSuite
             TestContext.Current.CancellationToken );
     }
 
+    // #434 ("Preserve semantic anchor, reading direction, progress and viewport across resize, font, zoom, orientation, transitions"): reading columns return with the
+    // whole band of the place, or exactly where the reader scrolled to between two bands. A project that says neither has only whole bands.
+    [ Fact( DisplayName = "The place in reading columns returns from a project as a whole band or as the reader scrolled it" ) ]
+    public async Task ColumnReadingPlace()
+    {
+        var book = await Html( "<p>One</p><p>Two</p><p>Three</p>" );
+        var path = book.Documents[ 0 ].Path;
+        var workspace = new WorkspaceState
+        {
+            Presentations =
+            {
+                [ BookSide.Revision ] = new()
+                {
+                    Columns = DocumentPresentation.MaximumColumns,
+                    ColumnsBreakAtPages = true
+                }
+            }
+        };
+        var place = new ReadingPosition( new( BookSide.Revision, path )
+        {
+            BlockIndex = 1
+        }, .25 );
+        foreach ( var scrolled in new[] { true, false } )
+        {
+            workspace.ViewFor( BookSide.Revision, path ).Reading = place with
+            {
+                OffBand = scrolled
+            };
+            await WithReopenedProjectAsync( new ReviewProject
+            {
+                After = book,
+                Workspace = workspace
+            },
+                loaded =>
+            {
+                Assert.True( loaded.Workspace.PresentationFor( BookSide.Revision ) is { Columns: DocumentPresentation.MaximumColumns, ColumnsBreakAtPages: true } );
+                Assert.True( loaded.Workspace.PresentationFor( BookSide.Original ) is { Columns: 1, ColumnsBreakAtPages: false } );
+                var restored = loaded.Workspace.ViewFor( BookSide.Revision, path ).Reading;
+                Assert.True( restored is { Fraction: .25, Location.BlockIndex: 1 } && restored.OffBand == scrolled );
+            },
+                TestContext.Current.CancellationToken );
+        }
+    }
+
     [ Fact( DisplayName = "Code appearance and Split orientation persist independently of reading zoom" ) ]
     public async Task CodeAppearance()
     {

@@ -35,4 +35,13 @@ public sealed record DocumentSelection( DocumentLocation Anchor, DocumentLocatio
     }
 }
 
-public sealed record ReadingPosition( DocumentLocation Location, double Fraction = 0 );
+/// <summary>What a viewport shows first: a block and the share of it above the viewport.</summary>
+public sealed record ReadingPosition( DocumentLocation Location, double Fraction = 0 )
+{
+    /// <summary>
+    /// Whether the reader scrolled reading columns away from the bands they turn through (#434). Then the place is shown at the top of the viewport again, and
+    /// otherwise with the whole band that holds it.
+    /// </summary>
+    [ JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingDefault ) ]
+    public bool OffBand { get; init; }
+}

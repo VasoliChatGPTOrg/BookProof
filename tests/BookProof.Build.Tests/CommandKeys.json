@@ -799,6 +799,7 @@
         "ReadOpenDesignFirst",
         "ReadPreviousChapter",
         "ReadPreviousScreen",
+        "ReadingBreakAtPages",
         "RenameBookmark",
         "RibbonAddBookmark",
         "RibbonAnnotationNote",

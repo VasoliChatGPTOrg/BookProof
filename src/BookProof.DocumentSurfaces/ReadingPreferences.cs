@@ -16,7 +16,8 @@ public sealed record ReadingPreferences( ReadingScheme Scheme = ReadingScheme.Bo
     double? Width = null,
     double? Margin = null,
     TextAlignment? Alignment = null,
-    int? Columns = null )
+    int? Columns = null,
+    bool BreakAtPages = false )
 {
     /// <summary>The line height a book gets when its CSS names none, shown while the reading preferences follow the book.</summary>
     public const double BookLeading = 1.5;
@@ -36,6 +37,7 @@ public sealed record ReadingPreferences( ReadingScheme Scheme = ReadingScheme.Bo
         if ( Columns is { } columns )
         {
             paper.Columns = columns;
+            paper.ColumnsBreakAtPages = BreakAtPages;
         }
         if ( Margin is { } margin )
         {

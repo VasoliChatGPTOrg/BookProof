@@ -21,7 +21,7 @@ internal sealed partial class SingleViewSuite
         Await( studio.ExecuteAsync( "reading-clean" ) );
         Settle( view );
         CheckReport( view );
-        CheckTargets( Bar() );
+        CheckTargets( CleanReadingBarOf( studio ) );
         Press( "ink-pen" );
         Assert.True( Page().TakesInk, "A tap on the pen of the clean screen did not turn it on" );
 
@@ -69,8 +69,6 @@ internal sealed partial class SingleViewSuite
         Assert.True( studio.State.Ink.Length == 2, "Undo on the clean screen did not bring the stroke back" );
         return;
 
-        Border Bar() => studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( StudioClasses.CleanReadingBar ) );
-
         ScrollViewer Scroll() => studio.Views[ BookSide.Revision ].DesignScroll!;
 
         InkLayer Page() => studio.Views[ BookSide.Revision ].DesignFlow!.InkLayer;
@@ -96,14 +94,7 @@ internal sealed partial class SingleViewSuite
             Assert.True( Point.Distance( at, middle ) < 3, $"The ink stands at {middle} and its word at {at}" );
         }
 
-        void Press( string id )
-        {
-            var tool = studio.Commands[ id ].OfType<Button>().Single( Bar().IsVisualAncestorOf );
-            Assert.True( tool.IsEffectivelyVisible, $"The bar does not show {id}" );
-            Tap( view, OnScreen( tool ).Center );
-            Await( studio.WhenIdleAsync() );
-            Settle( view );
-        }
+        void Press( string id ) => PressOnBar( view, studio, id );
     } );
     }
 }

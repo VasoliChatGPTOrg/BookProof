@@ -63,12 +63,31 @@ public abstract partial class GuiSuite
             }
         }
 
+        /// <summary>The blocks in reading order. The chapters of the test books, book.xhtml and second.xhtml, stand in the order of their names.</summary>
         internal List<Control> Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks
             .Where( entry => entry.Value.GetVisualAncestors().Contains( Flow ) )
-            .OrderBy( entry => entry.Key.Index )
+            .OrderBy( entry => entry.Key.Path, StringComparer.Ordinal )
+            .ThenBy( entry => entry.Key.Index )
             .Select( entry => entry.Value ) ];
 
         internal Rect Placed( Control block ) => new( block.TranslatePoint( default, Flow ) ?? default, block.Bounds.Size );
+
+        /// <summary>The numbers of the blocks that the viewport shows whole, in reading order.</summary>
+        internal int[] Whole() => [ .. Numbered().Where( block => block.Top >= Top - 1 && block.Bottom <= Bottom + 1 ).Select( block => block.Number ) ];
+
+        /// <summary>The numbers of the blocks that an edge of the viewport cuts.</summary>
+        internal int[] Cut() => [ .. Numbered().Where( block => Crosses( block.Top, block.Bottom ) ).Select( block => block.Number ) ];
+
+        /// <summary>The lines of text of all blocks, from the top of each one to its bottom.</summary>
+        internal ( double Top, double Bottom )[] Lines() => [ .. Blocks().SelectMany( block => block.GetSelfAndVisualDescendants().OfType<TextBlock>() ).SelectMany( text => TextLines.Of( text, Flow ) ) ];
+
+        internal bool Crosses( double top, double bottom ) => top < Top - 1 && bottom > Top + 1 || top < Bottom - 1 && bottom > Bottom + 1;
+
+        internal double Top => Scroll.Offset.Y;
+
+        internal double Bottom => Top + Scroll.Viewport.Height;
+
+        private IEnumerable<( int Number, double Top, double Bottom )> Numbered() => Blocks().Select( Placed ).Select( ( bounds, number ) => ( number, bounds.Top, bounds.Bottom ) );
 
         internal double[] Columns() => [ .. Blocks().Select( block => Math.Round( Placed( block ).Left ) ).Distinct() ];
 

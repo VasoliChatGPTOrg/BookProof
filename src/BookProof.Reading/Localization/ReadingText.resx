@@ -249,6 +249,12 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>One column</value>
   </data>
+  <data name="ReadingBreakAtPages" xml:space="preserve">
+    <value>Break columns at source pages</value>
+  </data>
+  <data name="ReadingBreaksNeedColumns" xml:space="preserve">
+    <value>Choose several columns or automatic columns first.</value>
+  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Back in contents</value>
   </data>

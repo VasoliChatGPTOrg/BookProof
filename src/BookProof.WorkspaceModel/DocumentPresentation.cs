@@ -55,7 +55,7 @@ public sealed class DocumentPresentation
     public const int AutomaticColumns = 0;
 
     /// <summary>The most text columns the continuous reading flow sets side by side.</summary>
-    public const int MaximumColumns = 4;
+    public const int MaximumColumns = 6;
 
     public double Width { get; set; } = DefaultWidth;
     public double Height { get; init; } = DefaultHeight;
@@ -70,6 +70,9 @@ public sealed class DocumentPresentation
     /// <summary>Text columns of the continuous reading flow: one, a fixed count, or <see cref="AutomaticColumns"/>.</summary>
     public int Columns { get; set; } = 1;
 
+    /// <summary>Whether text that begins a printed page of the source also begins a column, when there is more than one (#434).</summary>
+    public bool ColumnsBreakAtPages { get; set; }
+
     public static DocumentPresentation Normalize( DocumentPresentation? value )
     {
         var width = Number( value?.Width, MinimumDimension, MaximumWidth, DefaultWidth );
@@ -82,6 +85,7 @@ public sealed class DocumentPresentation
             Typography = value is not null && Enum.IsDefined( value.Typography ) ? value.Typography : DocumentTypography.Book,
             Font = value is not null && Enum.IsDefined( value.Font ) ? value.Font : ReadingFont.Book,
             Columns = Math.Clamp( value?.Columns ?? 1, AutomaticColumns, MaximumColumns ),
+            ColumnsBreakAtPages = value?.ColumnsBreakAtPages ?? false,
             Top = Number( value?.Top, 0, height * MaximumMarginFraction, DefaultMargin ),
             Bottom = Number( value?.Bottom, 0, height * MaximumMarginFraction, DefaultMargin ),
             Left = Number( value?.Left, 0, width * MaximumMarginFraction, DefaultMargin ),

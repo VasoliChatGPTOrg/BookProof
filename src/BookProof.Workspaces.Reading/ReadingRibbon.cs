@@ -52,7 +52,8 @@ internal static class ReadingRibbon
             new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
                 new RibbonRow( Icon( "source-page-previous", text( "PreviousSourcePage" ), "previous" ),
                     Icon( "source-page-go", text( "GoToSourcePage" ), "page-anchor" ),
-                    Icon( "source-page-next", text( "NextSourcePage" ), "next" ) ) ) );
+                    Icon( "source-page-next", text( "NextSourcePage" ), "next" ),
+                    Toggle( "reading-break-at-pages", text( "ReadingBreakAtPages" ), "page-break" ) ) ) );
     }
 
     internal static WorkspaceRibbon Annotations( Func<string, string> text )

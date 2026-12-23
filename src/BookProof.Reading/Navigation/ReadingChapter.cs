@@ -70,7 +70,7 @@ public sealed class ReadingChapter : IDisposable
         if ( !IsCurrent || location.Side != buffer.Side || location.Path != buffer.Path || location.BlockIndex is not { } index ||
              _scroll is not { Bounds.Height: > 0 } || !double.IsFinite( position.Fraction ) )
             return false;
-        return _document.ScrollDesignBlock( _scroll, index, position.Fraction ) is not null;
+        return _document.ScrollDesignBlock( _scroll, index, position.Fraction, position.OffBand ) is not null;
     }
 
     public void Dispose()

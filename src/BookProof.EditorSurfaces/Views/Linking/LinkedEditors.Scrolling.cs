@@ -154,7 +154,7 @@ public sealed partial class LinkedEditors
 
         if ( index is { } block )
         {
-            host.Views[ side ].ScrollDesignBlock( location.Path, block, reading.Fraction );
+            host.Views[ side ].ScrollDesignBlock( location.Path, block, reading.Fraction, reading.OffBand );
         }
     }
 }
