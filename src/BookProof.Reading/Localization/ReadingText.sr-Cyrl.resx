@@ -31,8 +31,68 @@
   <data name="BookmarkName" xml:space="preserve">
     <value>Назив обележивача</value>
   </data>
+  <data name="CleanReadingLeave" xml:space="preserve">
+    <value>Затвори чист екран</value>
+  </data>
+  <data name="CleanReadingTools" xml:space="preserve">
+    <value>Алати за читање</value>
+  </data>
   <data name="GoToSourcePage" xml:space="preserve">
     <value>Иди на изворну страну</value>
+  </data>
+  <data name="InkBrushInvalid" xml:space="preserve">
+    <value>Унесите боју као #RRGGBB и дебљину од {0} до {1}.</value>
+  </data>
+  <data name="InkBrushNotSaved" xml:space="preserve">
+    <value>Боја и дебљина нису могле да се сачувају.</value>
+  </data>
+  <data name="InkColorAmber" xml:space="preserve">
+    <value>Златножуто мастило</value>
+  </data>
+  <data name="InkColorBlue" xml:space="preserve">
+    <value>Плаво мастило</value>
+  </data>
+  <data name="InkColorCode" xml:space="preserve">
+    <value>Боја као #RRGGBB</value>
+  </data>
+  <data name="InkColorGreen" xml:space="preserve">
+    <value>Зелено мастило</value>
+  </data>
+  <data name="InkColorRed" xml:space="preserve">
+    <value>Црвено мастило</value>
+  </data>
+  <data name="InkInstrument" xml:space="preserve">
+    <value>Алат</value>
+  </data>
+  <data name="InkListEntry" xml:space="preserve">
+    <value>Мастило ({0})</value>
+  </data>
+  <data name="InkMarker" xml:space="preserve">
+    <value>Маркер</value>
+  </data>
+  <data name="InkOnPicture" xml:space="preserve">
+    <value>слика</value>
+  </data>
+  <data name="InkOpened" xml:space="preserve">
+    <value>Отворено је мастило на „{0}“.</value>
+  </data>
+  <data name="InkPen" xml:space="preserve">
+    <value>Оловка за мастило</value>
+  </data>
+  <data name="InkPencil" xml:space="preserve">
+    <value>Графитна оловка</value>
+  </data>
+  <data name="InkRemoved" xml:space="preserve">
+    <value>Уклоњено је мастило на „{0}“; поништавање га враћа.</value>
+  </data>
+  <data name="InkSampleText" xml:space="preserve">
+    <value>Текст испод мастила</value>
+  </data>
+  <data name="InkSettings" xml:space="preserve">
+    <value>Подешавања оловке и маркера</value>
+  </data>
+  <data name="InkWidth" xml:space="preserve">
+    <value>Дебљина линије</value>
   </data>
   <data name="RenameBookmark" xml:space="preserve">
     <value>Преименуј обележивач</value>
@@ -42,6 +102,9 @@
   </data>
   <data name="RibbonAnnotationNote" xml:space="preserve">
     <value>Додај белешку</value>
+  </data>
+  <data name="RibbonInk" xml:space="preserve">
+    <value>Мастило</value>
   </data>
   <data name="SourcePageLabel" xml:space="preserve">
     <value>Ознака стране</value>

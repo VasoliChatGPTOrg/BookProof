@@ -70,9 +70,15 @@ public sealed partial class DocumentFlowPanel : Panel
     [ StyledProperty ]
     public partial bool ShowBlockBoundaries { get; set; }
 
-    private const int DecoratorCount = 2;
+    private const int DecoratorCount = 3;
     private readonly PageBackdrop _backdrop;
     private readonly BlockBoundaryOverlay _boundaries;
+
+    /// <summary>The reader's ink over the whole page (#439).</summary>
+    public InkLayer InkLayer { get; } = new()
+    {
+        ZIndex = 2
+    };
 
     public IEnumerable<Rect> BlockBoundaries => Children
         .Skip( DecoratorCount )
@@ -93,6 +99,7 @@ public sealed partial class DocumentFlowPanel : Panel
         };
         Children.Add( _backdrop );
         Children.Add( _boundaries );
+        Children.Add( InkLayer );
     }
 
     private readonly List<Rect> _papers = [];
@@ -358,11 +365,13 @@ public sealed partial class DocumentFlowPanel : Panel
     {
         _backdrop.Arrange( new Rect( finalSize ) );
         _boundaries.Arrange( new Rect( finalSize ) );
+        InkLayer.Arrange( new Rect( finalSize ) );
         for ( var i = 0; i < _positions.Count; i ++ )
         {
             Children[ i + DecoratorCount ].Arrange( _positions[ i ] );
         }
         _boundaries.InvalidateVisual();
+        InkLayer.InvalidateVisual();
 
         _backdrop.InvalidateVisual();
         if ( _pendingAnchor is not null )

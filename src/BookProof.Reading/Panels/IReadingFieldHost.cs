@@ -9,6 +9,9 @@ public interface IReadingFieldHost
     ReadingPreferences Preferences { get; }
     INameScope Names { get; }
 
+    /// <summary>The brush that the ink fields show and change.</summary>
+    InkBrushCommands Ink { get; }
+
     void RegisterRefresh( Action refresh );
 
     ScrollViewer? Scroll( BookSide side );

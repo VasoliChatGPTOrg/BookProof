@@ -45,6 +45,7 @@ public static class StudioClasses
     public const string CitationStyleDialog = "studio-citation-style-dialog";
     public const string CitationStyleList = "studio-citation-style-list";
     public const string CleanReading = "studio-clean-reading";
+    public const string CleanReadingBar = "studio-clean-reading-bar";
     public const string CloseDocumentDialog = "studio-close-document-dialog";
     public const string CodeSurface = "studio-code-surface";
     public const string Collapsed = "collapsed";
@@ -158,6 +159,7 @@ public static class StudioClasses
     public const string HistoryDrafts = "studio-history-drafts";
     public const string Icon = "studio-icon";
     public const string IconCommand = "studio-icon-command";
+    public const string InkSample = "studio-ink-sample";
     public const string InlineRow = "studio-inline-row";
     public const string InspectorContent = "studio-inspector-content";
     public const string InspectorCss = "studio-inspector-css";

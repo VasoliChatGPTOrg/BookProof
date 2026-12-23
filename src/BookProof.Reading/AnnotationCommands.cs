@@ -1,7 +1,8 @@
 namespace Vipl.BookProof.Reading;
 
 /// <summary>The palette keeps the ink tools between creating a mark and working with an existing one.</summary>
-public sealed class AnnotationCommands( Func<AnnotationSession?> current, Func<ReadingAnnotation?> selected, Func<bool> hasSource, Func<string, string> text )
+public sealed class AnnotationCommands( Func<AnnotationSession?> current, Func<ReadingAnnotation?> selected, Func<BlockInk?> selectedInk, Func<bool> hasSource,
+    Func<string, string> text )
 {
     private readonly ReadingAvailability<AnnotationSession> _availability = new( current, text );
 
@@ -31,11 +32,16 @@ public sealed class AnnotationCommands( Func<AnnotationSession?> current, Func<R
         router.Register( Underline, () => create( AnnotationKind.Underline ), SourceUnavailable );
         router.Register( Note, () => create( AnnotationKind.Note ), SourceUnavailable );
         router.Register( Edit, edit, SelectionUnavailable );
-        router.Register( Remove, remove, SelectionUnavailable );
-        router.Register( Go, go, SelectionUnavailable );
+        router.Register( Remove, remove, MarkUnavailable );
+        router.Register( Go, go, MarkUnavailable );
     } );
 
     private string? SourceUnavailable() => _availability.Require( _ => hasSource(), "SelectTextToAnnotate" );
 
-    private string? SelectionUnavailable() => _availability.Require( view => selected() is { } mark && view.Owns( mark ), "SelectAnAnnotation" );
+    private string? SelectionUnavailable() => _availability.Require( HasAnnotation, "SelectAnAnnotation" );
+
+    /// <summary>The ink of a block stands in the same list and is opened and removed there as well. It has no note to edit.</summary>
+    private string? MarkUnavailable() => _availability.Require( view => HasAnnotation( view ) || selectedInk() is { } ink && view.Owns( ink ), "SelectAnAnnotation" );
+
+    private bool HasAnnotation( AnnotationSession view ) => selected() is { } mark && view.Owns( mark );
 }

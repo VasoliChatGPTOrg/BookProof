@@ -1,3 +1,4 @@
+using Avalonia;
 using Vipl.BookProof.Core;
 using Xunit;
 
@@ -19,29 +20,32 @@ public sealed partial class DocumentSurfacesSuite
         session.ChangeInk( session.Workspace.Ink, [ underline, margin, dot ] );
         // The eraser removes the whole stroke it touches, the same at any block size, and the one drawn last where two cross.
         var inSecond = ReadingInk.In( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null ).Where( stroke => stroke.Offset == second ).ToArray();
-        foreach ( var ( width, height ) in new[]
+        Rect[] blocks = [ new( 0, 0, 400, 40 ), new( 0, 0, 1200, 20 ), new( 0, 0, 40, 400 ) ];
+        foreach ( var block in blocks )
         {
-            ( 400.0, 40.0 ),
-            ( 1200.0, 20.0 ),
-            ( 40.0, 400.0 )
-        }
-
-        )
-        {
-            Assert.True( InkEraser.Hits( underline, new( 0.3, 0.9 ), width, height, 4 )
-                && InkEraser.Hits( underline, new( 0.9, 0.9 ), width, height, 0 )
-                && !InkEraser.Hits( underline, new( 0.3, 0.9 - 8 / height ), width, height, 4 )
-                && !InkEraser.Hits( underline, new( 0.9 + 8 / width, 0.9 ), width, height, 4 ),
+            var ( width, height ) = ( block.Width, block.Height );
+            Assert.True( Hits( underline, new( 0.3, 0.9 ), block, 4 )
+                && Hits( underline, new( 0.9, 0.9 ), block, 0 )
+                && !Hits( underline, new( 0.3, 0.9 - 8 / height ), block, 4 )
+                && !Hits( underline, new( 0.9 + 8 / width, 0.9 ), block, 4 ),
                 $"The eraser does not hit the line within its tolerance in a {width} by {height} block" );
-            Assert.True( InkEraser.Hit( inSecond, new( 0.5, 0.5 ), width, height, 4 ) == dot
-                && InkEraser.Hit( inSecond, new( - 0.5, 0.5 ), width, height, 4 ) == margin
-                && InkEraser.Hit( inSecond, new( 0.5, 0.5 + 60 / height ), width, height, 4 ) is null,
+            Assert.True( Hit( inSecond, new( 0.5, 0.5 ), block ) == dot
+                && Hit( inSecond, new( - 0.5, 0.5 ), block ) == margin
+                && Hit( inSecond, new( 0.5, 0.5 + 60 / height ), block ) is null,
                 $"The eraser does not choose the stroke it touches in a {width} by {height} block" );
         }
 
         var crossing = Stroke( second, InkTool.Pen, 2, new( 0.5, 0 ), new( 0.5, 1 ) );
-        Assert.True( InkEraser.Hit( [ .. inSecond, crossing ], new( 0.5, 0.5 ), 400, 40, 4 ) == crossing, "Where strokes cross the eraser did not take the one drawn last" );
+        Assert.True( Hit( [ .. inSecond, crossing ], new( 0.5, 0.5 ), new( 0, 0, 400, 40 ) ) == crossing, "Where strokes cross the eraser did not take the one drawn last" );
         return;
+
+        static bool Hits( InkStroke stroke, Point place, Rect block, double reach ) =>
+            InkEraser.Hits( new( stroke, block, 1 ), In( block, place ), In( block, place ), reach );
+
+        static InkStroke? Hit( IEnumerable<InkStroke> strokes, Point place, Rect block ) =>
+            InkEraser.Touched( strokes.Select( stroke => new DrawnInk( stroke, block, 1 ) ), In( block, place ), In( block, place ), 4 ).SingleOrDefault();
+
+        static Point In( Rect block, Point place ) => new( place.X * block.Width, place.Y * block.Height );
 
         InkStroke Stroke( int start, InkTool tool, double width, params InkPoint[] points ) => ReadingInk.Create( tool, "#000000", width, BookSide.Revision, "a.xhtml", source, start == 0 ? second : source.Length, start, points, null );
     }

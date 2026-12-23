@@ -247,6 +247,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             .Concat( AnnotationDisplayCommands.Visibility.Select( command => command.TitleKey ) )
             .Concat( SourcePageCommands.Definitions.Select( command => command.TitleKey ) )
             .Concat( InkCommands.Definitions.Select( command => command.TitleKey ) )
+            .Concat( InkBrushCommands.Definitions.Select( command => command.TitleKey ) )
             .Concat( DocumentFlowCommands.Layout.Select( command => command.TitleKey ) );
         foreach ( var key in titles )
         {

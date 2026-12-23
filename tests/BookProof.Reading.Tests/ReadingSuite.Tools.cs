@@ -41,7 +41,7 @@ public sealed partial class ReadingSuite
         Assert.Equal( 1, host.Redraws );
     }
 
-    private sealed class ReaderHost( EditingSession session, SessionScope<EditingSession> scope, ReadingSelection selection ) : IReadingToolsHost
+    private class ReaderHost( EditingSession session, SessionScope<EditingSession> scope, ReadingSelection selection ) : IReadingToolsHost
     {
         public EditingSession Session => session;
 
@@ -53,7 +53,7 @@ public sealed partial class ReadingSuite
 
         public bool UsesCode => false;
 
-        public INameScope Names => throw new InvalidOperationException();
+        public virtual INameScope Names => throw new InvalidOperationException();
 
         public int Redraws { get; private set; }
 
@@ -65,14 +65,14 @@ public sealed partial class ReadingSuite
 
         public void RedrawAnnotations() => Redraws ++;
 
-        public void ShowStatus( string message ) => Assert.False( string.IsNullOrWhiteSpace( message ) );
+        public virtual void ShowStatus( string message ) => Assert.False( string.IsNullOrWhiteSpace( message ) );
 
         public void UpdateContentCommands()
         {
             // This reader has no command controls.
         }
 
-        public Button Command( string id, string caption, string icon ) => throw new InvalidOperationException();
+        public virtual Button Command( string id, string caption, string icon ) => throw new InvalidOperationException();
 
         public void StartCommand( string id ) => throw new InvalidOperationException();
 
@@ -80,10 +80,10 @@ public sealed partial class ReadingSuite
 
         public Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) => throw new InvalidOperationException();
 
-        public Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) => throw new InvalidOperationException();
+        public virtual Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current ) => throw new InvalidOperationException();
 
         public void UpdateAnnotationToggles() => throw new InvalidOperationException();
 
-        public Control InkTools() => throw new InvalidOperationException();
+        public virtual Control InkTools() => throw new InvalidOperationException();
     }
 }

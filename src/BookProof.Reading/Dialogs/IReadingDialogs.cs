@@ -6,6 +6,10 @@ public interface IReadingDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<AnnotationNoteChoice?> AnnotationNoteAsync( TOwner owner, string excerpt, string? note, string color ) =>
         ShowAsync<AnnotationNoteChoice?>( owner, new AnnotationNoteDialog( excerpt, note, color ) );
 
+    /// <summary>The brushes of the drawing tools as the reader has changed them, or null when cancelled.</summary>
+    Task<InkBrushes?> InkBrushesAsync( TOwner owner, InkBrushes brushes, InkTool tool ) =>
+        ShowAsync<InkBrushes?>( owner, new InkBrushDialog( brushes, tool ) );
+
     Task<string?> BookmarkNameAsync( TOwner owner, BookBookmark bookmark ) =>
         ShowAsync<string?>( owner, new BookmarkNameDialog( bookmark ) );
 
