@@ -47,7 +47,7 @@ public interface IStudioChoiceCommand
     void Choose( string id );
 }
 
-/// <summary>Window-independent access to the active host's presentation, picker, browser and other commands.</summary>
+/// <summary>Window-independent access to the active host's modal presentation, picker and browser.</summary>
 public interface IContentCommandHost
 {
     Task<T> ShowAsync<T>( DialogView view );
@@ -55,7 +55,11 @@ public interface IContentCommandHost
     Task<string?> PickAsync( string title, string[] patterns );
 
     Task<bool> OpenAsync( Uri address );
+}
 
+/// <summary>Optional support for commands beside the text. Existing hosts can keep their modal interface (#668).</summary>
+public interface IAnchoredContentCommandHost : IContentCommandHost
+{
     /// <summary>
     /// Shows a view beside a range of the source, in place of the one shown before. The window stays usable. The view closes when the reader leaves it
     /// and when the source, its document or the workspace changes.

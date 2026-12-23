@@ -28,7 +28,7 @@ public sealed record DictionaryPopupRequest( string Word, string? Language, Lexi
 public sealed class DictionaryPopupView : DialogView
 {
     private readonly DictionaryPopupRequest _request;
-    private readonly IContentCommandHost _host;
+    private readonly IAnchoredContentCommandHost _host;
     private readonly TextBox _word;
     private readonly TextBlock _status;
     private readonly StackPanel _articles;
@@ -43,7 +43,7 @@ public sealed class DictionaryPopupView : DialogView
     /// <param name="request">What the reader asked for.</param>
     /// <param name="host">Runs the commands and opens the online page the popup offers.</param>
     /// <param name="publishStatus">Tells the reader what became of the online page after the popup has closed.</param>
-    public DictionaryPopupView( DictionaryPopupRequest request, IContentCommandHost host, Action<string> publishStatus )
+    public DictionaryPopupView( DictionaryPopupRequest request, IAnchoredContentCommandHost host, Action<string> publishStatus )
     {
         ( _request, _host ) = ( request, host );
         Title = DictionaryUiText.DictionaryPopupTitle;

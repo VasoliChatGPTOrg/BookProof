@@ -29,7 +29,7 @@ public sealed partial class LexiconChecks
     /// The window of a reader with the module as the hosts compose it, over a folder that keeps its settings. The log keeps what the popup starts and
     /// opens, in order.
     /// </summary>
-    private sealed class ReadingWindow : IContentCommandHost, IDisposable
+    private sealed class ReadingWindow : IAnchoredContentCommandHost, IDisposable
     {
         private readonly ServiceProvider _services;
         private DialogView? _view;

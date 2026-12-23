@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Modules;
@@ -12,9 +13,29 @@ namespace Vipl.BookProof.Command.Contracts;
 public sealed class CommandContractSuite
 {
     private const string Lookup = "dictionary-lookup";
+
+    // #668. Bind the exact public signatures consumed by the 601363880 host. Source calls alone would still compile
+    // after adding an optional argument, even though an existing binary could no longer bind.
+    [ Fact( DisplayName = "The command packages retain the invocation and resolution ABI of the first verified application" ) ]
+    public void BinarySignatures()
+    {
+        const BindingFlags exact = BindingFlags.Public | BindingFlags.Instance | BindingFlags.ExactBinding;
+        Assert.NotNull( typeof( ContentCommandInvocation ).GetConstructor( exact,
+            null,
+            [ typeof( IContentCommandHost ), typeof( string ), typeof( int ), typeof( int ), typeof( Func<bool> ), typeof( Action<string> ), typeof( CancellationToken ) ],
+            null ) );
+        var resolve = typeof( ContentCommandRegistry<IStudioContentCommand> ).GetMethod( "Resolve", exact, null,
+            [ typeof( string ), typeof( ContentCommandScope ) ], null );
+        Assert.NotNull( resolve );
+        Assert.Equal( typeof( IStudioContentCommand ), resolve.ReturnType );
+    }
+
     // #668, #653 and #440. The compiled provider must consume Shell's invocation and Typography's XHTML language range.
-    [ Fact( DisplayName = "Reading and editing route the selected word through the installed dictionary package" ) ]
-    public async Task LookupAsync()
+    // The popup introduced in 0277986e3 must also work on a host with only the 601363880 modal API.
+    [ Theory( DisplayName = "Reading and editing route the selected word through the installed dictionary package" ) ]
+    [ InlineData( Lookup ) ]
+    [ InlineData( "dictionary-popup" ) ]
+    public async Task LookupAsync( string command )
     {
         var directory = Directory.CreateTempSubdirectory( "bookproof-command" );
         try
@@ -34,10 +55,16 @@ public sealed class CommandContractSuite
             var start = source.IndexOf( "livre", StringComparison.Ordinal );
             foreach ( var scope in new[] { ContentCommandScope.ReadOnly, ContentCommandScope.Writable } )
             {
-                var handler = handlers.Resolve( Lookup, scope )!;
+                var handler = handlers.Resolve( command, scope )!;
                 var current = true;
                 ContentCommandInvocation invocation = new( host, source, start + 5, start, () => current, _ => throw new InvalidOperationException(), TestContext.Current.CancellationToken );
                 host.Request = null;
+                if ( command == "dictionary-popup" )
+                {
+                    var click = Assert.IsAssignableFrom<ITextClickCommand>( handler );
+                    await click.AnswerClickAsync( invocation );
+                    Assert.Null( host.Request );
+                }
                 await handler.ExecuteAsync( invocation );
                 Assert.True( host.Request is { Word: "livre", Language: "fr" } );
                 current = false;
@@ -83,11 +110,5 @@ public sealed class CommandContractSuite
         public Task<string?> PickAsync( string title, string[] patterns ) => throw new InvalidOperationException();
 
         public Task<bool> OpenAsync( Uri address ) => throw new InvalidOperationException();
-
-        public void ShowBeside( DialogView view, ( int Start, int End ) range ) => throw new InvalidOperationException();
-
-        public bool Offers( string command ) => throw new InvalidOperationException();
-
-        public void Start( string command, ( int Start, int End )? range ) => throw new InvalidOperationException();
     }
 }

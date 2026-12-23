@@ -40,7 +40,8 @@ public sealed class DictionaryModule : IBookProofModule, IStudioCommandModule, I
         services.AddSingleton<ILexicalDictionarySourceStore, DictionaryPreferenceFile>();
         services.AddSingleton( provider => new LexicalDictionaryLibrary( provider.GetRequiredService<ILexicalDictionarySourceStore>(), LanguageTag.Normalize ) );
         services.AddSingleton<IDictionaryLookupDialogs, DictionaryLookupDialogs>();
-        services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();
+        services.AddSingleton<DictionaryLookupCommand>();
+        services.AddSingleton<IStudioContentCommand>( provider => provider.GetRequiredService<DictionaryLookupCommand>() );
         services.AddSingleton<DictionaryReading>();
         services.AddSingleton<IStudioContentCommand, DictionaryPopupCommand>();
         services.AddSingleton<IStudioChoiceCommand, DictionaryClickChoice>();
