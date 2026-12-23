@@ -172,6 +172,27 @@
   <data name="ContentsMissingAnchor" xml:space="preserve">
     <value>{0} (одредиште недостаје)</value>
   </data>
+  <data name="NoMatchingContents" xml:space="preserve">
+    <value>Нема наслова који одговарају.</value>
+  </data>
+  <data name="ExpandAllContents" xml:space="preserve">
+    <value>Прошири све</value>
+  </data>
+  <data name="CollapseAllContents" xml:space="preserve">
+    <value>Скупи све</value>
+  </data>
+  <data name="ExpandContentsEntry" xml:space="preserve">
+    <value>Прошири {0}</value>
+  </data>
+  <data name="CollapseContentsEntry" xml:space="preserve">
+    <value>Скупи {0}</value>
+  </data>
+  <data name="RevealCurrentContents" xml:space="preserve">
+    <value>Прикажи тренутно поглавље</value>
+  </data>
+  <data name="GoToContentsEntry" xml:space="preserve">
+    <value>Иди на поглавље или одељак</value>
+  </data>
   <data name="EditableRevision" xml:space="preserve">
     <value>Ревизија која се може уређивати</value>
   </data>
@@ -198,6 +219,18 @@
   </data>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>Нема каснијег места у историји садржаја.</value>
+  </data>
+  <data name="ReadPreviousHeading" xml:space="preserve">
+    <value>Претходни наслов</value>
+  </data>
+  <data name="ReadNextHeading" xml:space="preserve">
+    <value>Следећи наслов</value>
+  </data>
+  <data name="NoPreviousHeading" xml:space="preserve">
+    <value>У књизи нема ранијег наслова.</value>
+  </data>
+  <data name="NoNextHeading" xml:space="preserve">
+    <value>У књизи нема каснијег наслова.</value>
   </data>
   <data name="NoteProblemMissing" xml:space="preserve">
     <value>Напомена није у књизи</value>

@@ -263,7 +263,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     {
         var ( side, path ) = ( location.Side, location.Path );
         var named = location.ElementId is not null || location.SourceOffset is not null;
-        if ( named && Linked.SourceLocationModel( buffer ).ReadingBlock( location ) is { } index )
+        if ( named && Linked.SourceLocationModel( buffer ).BlockToRead( location ) is { } index )
         {
             Show( location, buffer, index, place => Views[ side ].ScrollDesignBlock( path, index, ShareAbove( place ), offBand: false ) is not null );
             return;
@@ -279,6 +279,15 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             Views[ side ].ScrollDesignBlock( path, 0, 0, offBand: false );
         } );
         Arrive( named ? location : beginning, beginning, !named );
+    }
+
+    /// <summary>The viewport of a side as it stands, for <see cref="Return"/>.</summary>
+    public ReadingPosition? Viewport( BookSide side )
+    {
+        CaptureWorkspaceReading();
+        if ( Session.BookFor( side ) is not { } book || State.ResourceFor( side, book ) is not { } path )
+            return null;
+        return DocumentViewport.Restore( State, side, book, path, Linked.ReadingInput( side ) ) ?? new( new( side, path ) );
     }
 
     /// <summary>Brings back the exact viewport that the reader left (#414). The reading goes on from there with the next scroll.</summary>

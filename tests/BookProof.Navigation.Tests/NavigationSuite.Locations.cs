@@ -70,5 +70,5 @@ public sealed partial class NavigationSuite
         },
             ( _, offset ) => Target( offset ),
             refresh,
-            ( location, _ ) => visits.Add( location ) );
+            new( ( location, _ ) => visits.Add( location ), ( location, _ ) => visits.Add( location ), _ => throw new InvalidOperationException() ) );
 }

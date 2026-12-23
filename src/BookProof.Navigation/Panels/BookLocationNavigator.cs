@@ -17,10 +17,11 @@ public sealed class BookLocationNavigator(
 {
     private long _request;
 
+    /// <summary>Opens a place, and tells whether the view shows it then. A newer request, another book and an edit of the document end an earlier one.</summary>
     /// <param name="selected">A document, a place in it, a heading of the outline or the viewport that a reader left.</param>
     /// <param name="mayRestore">Whether the request still holds when the document is open.</param>
     /// <param name="goes">Whether the reader goes there to read (#414), so that the place, or the beginning of a chapter, stands at the top of the view.</param>
-    public async Task OpenAsync( object? selected, Func<bool>? mayRestore = null, bool goes = false )
+    public async Task<bool> OpenAsync( object? selected, Func<bool>? mayRestore = null, bool goes = false )
     {
         var viewport = selected as ReadingPosition;
         var location = selected switch
@@ -30,7 +31,7 @@ public sealed class BookLocationNavigator(
             _ => viewport?.Location
         };
         if ( location is null || current() is not { } session )
-            return;
+            return false;
         var request = ++ _request;
         var state = session.Workspace;
         var buffer = session.Open( location.Side, location.Path );
@@ -60,10 +61,10 @@ public sealed class BookLocationNavigator(
         var revision = buffer.Revision;
         capture();
         if ( !Current() )
-            return;
+            return false;
         activate( location.Side, location.Path );
         if ( !Current() )
-            return;
+            return false;
         if ( viewport is null && location.SourceOffset is { } offset )
         {
             var target = sourceLocation( buffer, offset );
@@ -73,7 +74,7 @@ public sealed class BookLocationNavigator(
         }
         await refresh();
         if ( !Current() || state.ActiveSide != location.Side || state.ActivePath != location.Path || mayRestore?.Invoke() == false )
-            return;
+            return false;
         if ( viewport is not null )
         {
             place.Return( viewport );
@@ -95,7 +96,7 @@ public sealed class BookLocationNavigator(
             } ) );
         }
 
-        return;
+        return true;
 
         bool Current() => request == _request && ReferenceEquals( current(), session ) && buffer.Revision == revision &&
             ReferenceEquals( session.FindBuffer( location.Side, location.Path ), buffer );

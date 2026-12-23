@@ -209,7 +209,7 @@ public sealed partial class DesignDocument : IDisposable
     /// The block where a reader finds a place (#414): the first one when the place names nothing in the chapter, the one that holds the named element or offset, or
     /// the text that follows an anchor between two blocks. Null when the chapter has no such element, or no text.
     /// </summary>
-    public int? ReadingBlock( DocumentLocation place )
+    public int? BlockToRead( DocumentLocation place )
     {
         if ( Blocks.Count == 0 )
             return null;
