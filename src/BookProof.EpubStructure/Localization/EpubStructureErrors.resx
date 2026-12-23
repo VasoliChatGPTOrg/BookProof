@@ -42,6 +42,9 @@
   <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
     <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced; {0} is {1}.</value>
   </data>
+  <data name="StructureElementMissing" xml:space="preserve">
+    <value>The file {0} has no element with the ID “{1}”.</value>
+  </data>
   <data name="StructureFileMissing" xml:space="preserve">
     <value>The file {0} is not in the book.</value>
   </data>

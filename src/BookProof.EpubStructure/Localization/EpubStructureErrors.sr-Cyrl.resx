@@ -43,6 +43,9 @@
   <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
     <value>Могу да се замене само PNG, JPEG, GIF и WebP слике и TrueType, OpenType, WOFF и WOFF2 фонтови; {0} је {1}.</value>
   </data>
+  <data name="StructureElementMissing" xml:space="preserve">
+    <value>Датотека {0} нема елемент са ID-ом „{1}“.</value>
+  </data>
   <data name="StructureFileMissing" xml:space="preserve">
     <value>Датотека {0} није у књизи.</value>
   </data>

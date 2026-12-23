@@ -343,8 +343,7 @@ public static class StudioClasses
     public const string StatusZoom = "studio-status-zoom";
     public const string StatusZoomStep = "studio-status-zoom-step";
     public const string Strong = "studio-strong";
-    public const string StructureOverview = "studio-structure-overview";
-    public const string StructureOverviewDialog = "studio-structure-overview-dialog";
+    public const string StructureList = "studio-structure-list";
     public const string Studio = "studio";
     public const string StyleCard = "studio-style-card";
     public const string StyleCardContent = "studio-style-card-content";

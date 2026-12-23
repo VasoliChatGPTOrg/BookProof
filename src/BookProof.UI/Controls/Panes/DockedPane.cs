@@ -98,6 +98,9 @@ public abstract class DockedPane
                 chosen?.Invoke();
             }
         };
+
+        // A chosen row is shown in its list. The pane around it stays where the reader has it, unless the reader walks through the list.
+        list.AddHandler( Control.RequestBringIntoViewEvent, ( _, args ) => args.Handled |= !list.IsKeyboardFocusWithin );
         list.DoubleTapped += ( _, args ) =>
         {
             if ( ( args.Source as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true ) is not null )

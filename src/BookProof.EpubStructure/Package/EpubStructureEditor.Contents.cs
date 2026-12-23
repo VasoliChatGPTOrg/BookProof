@@ -4,38 +4,27 @@ namespace Vipl.BookProof.EpubStructure;
 
 public sealed partial class EpubStructureEditor<TOwner>
 {
-    public void RegisterContents<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
+    /// <param name="router">The commands of the window.</param>
+    /// <param name="showStructure">Brings the Structure pane to the front.</param>
+    public void RegisterContents<T>( CommandRegistry<T> router, Func<Task> showStructure ) where T : ICommandDeclaration
     {
-        ContentsCommands contents = new( ContentsUnavailable, package.Unavailable );
-        contents.Register( router, new( () => EditTableOfContentsAsync( null ), GenerateTableOfContentsAsync, EditPageListAsync, ShowStructureOverviewAsync ) );
+        ContentsCommands contents = new( ContentsUnavailable, () => Session.Project.After is { IsEpub: true } ? null : EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles );
+        contents.Register( router, new( () => EditTableOfContentsAsync( null ), GenerateTableOfContentsAsync, EditPageListAsync, showStructure ) );
     }
 
-    /// <summary>
-    /// Shows the contents, spine and manifest of the committed revision as linked lists (#463), opened on the active
-    /// document, and then opens the chosen node's exact place or runs the existing command that edits a structure.
-    /// A node is opened only while the book it was read from is still the revision; drafts stay as they are.
-    /// </summary>
-    private async Task ShowStructureOverviewAsync()
+    /// <summary>Opens a place that the Structure pane shows (#463): a text in the editors, and any other file in the inspector.</summary>
+    public async Task OpenAsync( DocumentLocation location )
     {
-        var session = Session;
-        var book = session.Project.After!;
-        var documents = book.Documents.Concat( book.AuxiliaryDocuments ).Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        var active = session.Workspace.ActiveSide == BookSide.Revision ? session.Workspace.ActivePath : null;
-        if ( await host.Dialogs.StructureOverviewAsync( host.Owner, new( BookStructure.Read( book ), documents, active ) ) is not { } choice || host.Closed )
-            return;
-        if ( choice.Command is { } command )
+        if ( Session.BookFor( location.Side )?.FindResource( location.Path ) is { IsText: false } )
         {
-            host.FollowUp( command );
-            return;
+            InspectResource( location );
         }
-        if ( choice.Node is not { Path: { } path } node || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !documents.Contains( path ) )
+        else
         {
-            host.Status = EpubStructureText.StructureOverviewContextChanged;
-            return;
+            await host.OpenAsync( location );
         }
 
-        await host.OpenAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) );
-        host.Status = ControlsText.Format( EpubStructureText.StructureOverviewOpened, path );
+        host.Status = ControlsText.Format( EpubStructureText.StructureOpened, location.Path );
     }
 
     /// <summary>

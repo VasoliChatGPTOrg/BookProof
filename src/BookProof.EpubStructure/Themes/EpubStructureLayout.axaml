@@ -13,13 +13,18 @@
     <x:Double x:Key="Studio.Layout.MetadataDialog.MinHeight">440</x:Double>
     <x:Double x:Key="Studio.Layout.MetadataDialog.MinWidth">480</x:Double>
     <x:Double x:Key="Studio.Layout.MetadataDialog.Width">620</x:Double>
-    <x:String x:Key="Studio.Layout.StructureOverview.Columns">4*,3*,4*</x:String>
-    <x:Double x:Key="Studio.Layout.StructureOverview.Gap">8</x:Double>
-    <x:Double x:Key="Studio.Layout.StructureOverview.Height">660</x:Double>
-    <x:Double x:Key="Studio.Layout.StructureOverview.MinHeight">420</x:Double>
-    <x:Double x:Key="Studio.Layout.StructureOverview.MinWidth">720</x:Double>
-    <x:Double x:Key="Studio.Layout.StructureOverview.Width">1120</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.ColumnGap">12</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.ColumnWidth">200</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.LevelIndent">14</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.ListHeight">156</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.MinimumHeight">340</x:Double>
+    <x:Double x:Key="Studio.Layout.StructurePane.RowHeight">26</x:Double>
+    <Thickness x:Key="Studio.Layout.StructurePane.RowPadding">8,3</Thickness>
     <Thickness x:Key="Studio.Layout.Inspector.BreadcrumbPadding">4,1</Thickness>
+    <!-- The touch layouts replace the metrics above with these (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:Double x:Key="Studio.Layout.StructurePane.RowHeight">40</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio Button.studio-breadcrumb-item">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Inspector.BreadcrumbPadding}" />
@@ -45,14 +50,9 @@
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FileNameDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.FileNameDialog.Height}" />
   </Style>
-  <Style Selector="Window.studio-structure-overview-dialog">
-    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StructureOverview.Width}" />
-    <Setter Property="Height" Value="{DynamicResource Studio.Layout.StructureOverview.Height}" />
-    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StructureOverview.MinWidth}" />
-    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StructureOverview.MinHeight}" />
-  </Style>
-  <Style Selector="Grid.studio-structure-overview">
-    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.StructureOverview.Gap}" />
-    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.StructureOverview.Gap}" />
+  <!-- #463: the lists of the Structure pane show many short rows. -->
+  <Style Selector="Window.studio ListBox.studio-structure-list ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StructurePane.RowHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StructurePane.RowPadding}" />
   </Style>
 </Styles>
