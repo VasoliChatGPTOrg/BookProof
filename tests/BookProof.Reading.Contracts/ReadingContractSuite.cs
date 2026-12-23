@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
@@ -346,6 +347,38 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             Check( !files.Contains( excluded + ".dll" ), excluded );
         }
         Check( files.All( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) != true ) );
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Beside the .NET runtime of a self-contained output, a reader delivers only the libraries that shape and draw text.</summary>
+    internal static Task CheckNativeLibraries()
+    {
+        string[] drawing = [ "libHarfBuzzSharp", "libSkiaSharp" ];
+        string[] runtime = [ "libSystem.", "libclr", "libcoreclr", "libhostfxr", "libhostpolicy", "libmscor" ];
+        var native = Path.DirectorySeparatorChar + "native" + Path.DirectorySeparatorChar;
+        var delivered = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
+            .Where( file => Path.GetExtension( file ) is ".so" or ".dylib" || file.Contains( native, StringComparison.Ordinal ) )
+            .Select( file => Path.GetFileNameWithoutExtension( file ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
+        Check( delivered.Contains( drawing[ 0 ] ) );
+        string[] others = [ .. delivered.Except( drawing ).Where( name => !runtime.Any( prefix => name.StartsWith( prefix, StringComparison.Ordinal ) ) ) ];
+        Check( others.Length == 0, string.Join( ", ", others ) );
+        return Task.CompletedTask;
+    }
+
+    internal static Task CheckFonts()
+    {
+        using var resources = typeof( ControlsText ).Assembly.GetManifestResourceStream( "!AvaloniaResources" )!;
+        var content = new byte[ resources.Length ];
+        resources.ReadExactly( content );
+        foreach ( var font in new[]
+        {
+            "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic", "DejaVuSansMono"
+        } )
+        {
+            Check( content.AsSpan().IndexOf( Encoding.UTF8.GetBytes( $"/Assets/Fonts/{font}.ttf" ) ) >= 0, font );
+        }
         return Task.CompletedTask;
     }
 }
