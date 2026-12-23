@@ -96,12 +96,15 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
     /// <summary>Turns to the next screen, which after the last one of a chapter is the beginning of the next chapter, or back in the same way.</summary>
     private Task TurnAsync( ReadingActions actions, int direction )
     {
-        var turn = actions.TurnScreen( current()!.Workspace.ActiveSide, direction );
-        if ( turn == ScreenTurn.AtEnd )
-            return AdjacentAsync( actions, direction, turning: true );
-        if ( turn == ScreenTurn.NotReading )
+        switch ( actions.TurnScreen( current()!.Workspace.ActiveSide, direction ) )
         {
-            actions.Report( text( "ReadOpenDesignFirst" ) );
+            case ScreenTurn.AtEnd:
+                return AdjacentAsync( actions, direction, turning: true );
+            case ScreenTurn.NotReading:
+                actions.Report( text( "ReadOpenDesignFirst" ) );
+                break;
+            case ScreenTurn.Turned:
+                break;
         }
 
         return Task.CompletedTask;
