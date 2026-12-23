@@ -32,6 +32,15 @@ public sealed partial class PreparationChecks
         try
         {
             var changes = Find<ListBox>( studio, "StudioAutomationChanges" );
+            var files = Find<ListBox>( studio, "StudioAutomationFiles" );
+            var fileLists = 0;
+            files.PropertyChanged += ( _, change ) =>
+            {
+                if ( change.Property == ItemsControl.ItemsSourceProperty )
+                {
+                    fileLists ++;
+                }
+            };
             var rows = changes.Items.OfType<ViewChoice<AutomationChange>>().ToArray();
             Assert.True( rows.Length == 3 && changes.SelectedItems?.Count == 3, "The dry run did not list its three changes checked: " + string.Join( " | ", rows.Select( row => row.Caption ) ) );
 
@@ -42,6 +51,9 @@ public sealed partial class PreparationChecks
             Assert.True( preview.NoLongerProposed is [ { Before: "Gamma", After: "Delta" } ] && Find<TextBlock>( studio, "StudioAutomationNoLongerProposed" ).IsVisible
                 && changes.Items.Count == 2 && changes.SelectedItems!.Count == 1,
                 "The reconsidered run did not drop the later change or list it: " + Find<TextBlock>( studio, "StudioAutomationNoLongerProposed" ).Text );
+            Assert.Equal( 1, fileLists );
+            Assert.True( files.SelectedItem is ViewChoice<int> { Caption: "book.xhtml" }
+                && Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text?.Contains( "<p>Zeta two</p>", StringComparison.Ordinal ) == true );
 
             Execute( studio, "automation-apply" );
             Settle( studio );
@@ -204,7 +216,7 @@ public sealed partial class PreparationChecks
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
-        string[] names = [ UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
+        string[] names = [ UiText.Format( ControlsText.NumberedName, ControlsText.Text, 1 ), UiText.Format( ControlsText.NumberedName, ControlsText.Text, 2 ) ];
         Assert.True( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The stage editors did not keep two stages, or they changed the book" );
@@ -240,7 +252,7 @@ public sealed partial class PreparationChecks
         ClickNamed( studio, "StudioAutomationUp" );
         ClickNamed( studio, "StudioAutomationToggle" );
         Assert.True( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
-            && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
+            && Rows( stages )[ 0 ] == UiText.Format( AutomationText.AutomationStageRowOff, 1, names[ 1 ], ControlsText.Text, 1 )
             && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst,
             "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
 

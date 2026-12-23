@@ -175,6 +175,10 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         Assert.False( File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Print.dll" ) ), "The single-view host ships the desktop print engine" );
         Assert.True( studio.PrintSettings.Profile.Name.Length > 0, "The inspector cannot open without a print engine" );
         var included = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace.print" );
+#if BOOKPROOF_WITHOUT_PRINT_WORKSPACE
+        // #658. Matching tabs and binaries alone also pass if the host ignores the exclusion.
+        Assert.False( included, "The reduced edition registered the Print workspace" );
+#endif
         var binary = Path.Combine( AppContext.BaseDirectory, "BookProof.Workspaces.Print.dll" );
         Assert.True( File.Exists( binary ) == included, "The Print workspace binary does not match the edition" );
         StudioRibbonTab[] tabs = [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput ];

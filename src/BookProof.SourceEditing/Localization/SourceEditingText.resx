@@ -442,9 +442,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="LanguageEditCanceled" xml:space="preserve">
     <value>Language edit canceled.</value>
   </data>
-  <data name="LanguageElementTarget" xml:space="preserve">
-    <value>Element &lt;{0}&gt;</value>
-  </data>
   <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
     <value>Language target changed; select the current target and retry.</value>
   </data>

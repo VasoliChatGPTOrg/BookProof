@@ -101,8 +101,8 @@ public sealed class SourcesPanel : DockedPane, IDisposable
             row => WrappedText( row.Caption ) );
         _goTo = Action( "GoTo", ReferenceUiText.ReferenceUsageGoTo, () => Start( GoTo ) );
         _edit = Action( "Edit", ReferenceUiText.ReferenceUsageEdit, () => Start( Edit ) );
-        _unlink = Action( "Unlink", ReferenceUiText.ReferenceUsageUnlink, () => Start( Unlink ) );
-        Describe( _unlink, ReferenceUiText.ReferenceUsageUnlink, ReferenceUiText.ReferenceUsageUnlinkHelp );
+        _unlink = Action( "Unlink", ReferenceUiText.UnlinkCitations, () => Start( Unlink ) );
+        Describe( _unlink, ReferenceUiText.UnlinkCitations, ReferenceUiText.ReferenceUsageUnlinkHelp );
         _bibliography = Named( "Bibliography", Muted( "" ) );
         _goToBibliography = Action( "GoToBibliography", ReferenceUiText.ReferenceUsageGoToBibliography, () => Start( GoToBibliography ) );
         _details = new()
@@ -128,7 +128,7 @@ public sealed class SourcesPanel : DockedPane, IDisposable
                 _noMatch,
                 _sources,
                 _details,
-                Heading( ReferenceUiText.ReferenceUsageBibliography ),
+                Heading( ReferenceUiText.BibliographyLabel ),
                 _bibliography,
                 Wrap( _goToBibliography )
             }

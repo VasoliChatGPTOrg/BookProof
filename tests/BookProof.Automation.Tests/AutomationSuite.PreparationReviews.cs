@@ -72,6 +72,41 @@ public sealed partial class AutomationSuite
         Assert.True( host.Library.Text == host.Session.Workspace.TextTransformRules );
     }
 
+    [ Fact( DisplayName = "Each rule editor prefers the project's file and tolerates only damaged user files" ) ]
+    public async Task ReadsProjectRulesBeforeUserRules()
+    {
+        using ReviewHost host = new( await RevisionSessionAsync() );
+        var state = host.Session.Workspace;
+        var reviews = host.Reviews();
+        var text = ReviewRules( "flavour" );
+        var css = new CssTransformRuleSet( [ CssTransformRule.Create( "Color paragraphs", "p", CssStyleOperations.Parse( "color: red", out _ )!.Value ) ] );
+        var html = new HtmlTransformRuleSet( [ HtmlTransformRule.Create( "Make headings", "p", HtmlElementOperations.Parse( "h2" ) ) ] );
+        host.KeepRules( _ => new( TransformRuleFile.Serialize( text ), CssTransformRuleFile.Serialize( css ), HtmlTransformRuleFile.Serialize( html ) ) );
+        AssertRules();
+
+        ( state.TextTransformRules, state.CssTransformRules, state.HtmlTransformRules ) = ( host.Library.Text, host.Library.Css, host.Library.Html );
+        host.KeepRules( _ => new( "broken", "broken", "broken" ) );
+        AssertRules();
+
+        ( state.TextTransformRules, state.CssTransformRules, state.HtmlTransformRules ) = ( null, null, null );
+        Assert.Empty( reviews.TransformRules.Rules );
+        Assert.Empty( reviews.CssTransformRules.Rules );
+        Assert.Empty( reviews.HtmlTransformRules.Rules );
+
+        ( state.TextTransformRules, state.CssTransformRules, state.HtmlTransformRules ) = ( "broken", "broken", "broken" );
+        Assert.Throws<InvalidDataException>( () => reviews.TransformRules );
+        Assert.Throws<InvalidDataException>( () => reviews.CssTransformRules );
+        Assert.Throws<InvalidDataException>( () => reviews.HtmlTransformRules );
+        return;
+
+        void AssertRules()
+        {
+            Assert.Equal( text, reviews.TransformRules );
+            Assert.Equal( css.Rules.Single(), reviews.CssTransformRules.Rules.Single() );
+            Assert.Equal( html.Rules.Single(), reviews.HtmlTransformRules.Rules.Single() );
+        }
+    }
+
     // #682, #454. A new draft in the same project prevents Apply but does not discard the confirmed rules.
     [ Fact( DisplayName = "A stale text preview preserves the changed draft and the confirmed rule library" ) ]
     public async Task PreservesChangedDraft()

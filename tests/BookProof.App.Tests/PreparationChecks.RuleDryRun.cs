@@ -47,8 +47,12 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         var revision = Snapshot( studio.Session.Project.After! );
         var ( text, textClosing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
-        Assert.True( Find<ToggleButton>( text, "TransformRuleKindText" ).IsChecked == true && Find<ToggleButton>( text, "TransformRuleKindCss" ).IsChecked == false,
+        var textTab = Find<ToggleButton>( text, "TransformRuleKindText" );
+        var cssTab = Find<ToggleButton>( text, "TransformRuleKindCss" );
+        Assert.True( textTab.IsChecked == true && cssTab.IsChecked == false,
             "The text editor does not show its own tab chosen" );
+        Assert.Equal( ControlsText.Text, textTab.Content );
+        Assert.Equal( ControlsText.Css, cssTab.Content );
         EnterTransformRule( text, "First", "Alpha", "Gamma" );
         ClickToggle( text, "TransformRuleKindCss" );
         WaitForUi( () => ViewWindows<CssRulesDialog>( studio ).Any(),

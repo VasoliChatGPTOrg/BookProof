@@ -68,10 +68,10 @@ public sealed class CitationStyleDialog : DialogView
         var preview = new ScrollViewer
         {
             Classes = { StudioClasses.DialogScroll },
-            Content = FormFields( DialogTitle( ReferenceUiText.CitationStylePreview ), _citationsHeading, _citationText,
+            Content = FormFields( DialogTitle( ReferenceUiText.Preview ), _citationsHeading, _citationText,
                 new TextBlock
                 {
-                    Text = ReferenceUiText.CitationStylePreviewBibliography,
+                    Text = ReferenceUiText.BibliographyLabel,
                     Classes = { StudioClasses.DialogTitle }
                 },
                 _bibliographyText,

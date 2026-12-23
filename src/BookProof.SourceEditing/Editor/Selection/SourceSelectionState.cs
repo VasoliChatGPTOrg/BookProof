@@ -70,9 +70,11 @@ public sealed class SourceSelectionState( ISourceSelectionHost host )
     {
         var book = Session.BookFor( State.ActiveSide )!;
         var buffer = Session.Open( State.ActiveSide, State.ActivePath! );
-        var editor = host.EditorFor( buffer );
-        return new( Session, book, buffer, editor, buffer.Draft, buffer.Revision, editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
+        return ReadCode( buffer, host.EditorFor( buffer ), book );
     }
+
+    internal SourceContext ReadCode( SourceBuffer buffer, NativeCodeEditor editor, Book book ) =>
+        new( Session, book, buffer, editor, buffer.Draft, buffer.Revision, editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
 
     /// <summary>Whether the window is open, no file write runs, and the snapshot's session and book are still loaded.</summary>
     public bool IsLive( SourceSnapshot snapshot ) => host.CanApply && ReferenceEquals( Session, snapshot.Session ) &&

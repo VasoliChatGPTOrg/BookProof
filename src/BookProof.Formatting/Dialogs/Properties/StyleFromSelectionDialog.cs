@@ -10,7 +10,7 @@ public sealed record StyleFromSelectionChoice( string Name, ImmutableDictionary<
 public sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) : CssPropertyDialog(
     FormattingText.RibbonCreateStyleFromSelection,
     ControlsText.Format( FormattingText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
-    FormattingText.CreateStyleAction,
+    FormattingText.CreateStyle,
     [ .. seed.Properties.Select( property => new ParagraphFormatField( property.Property, Label( property ), property.Mixed ? null : property.Values[ 0 ], property.Mixed ) ) ],
     Row( Text( FormattingText.StyleName ), name ) )
 {

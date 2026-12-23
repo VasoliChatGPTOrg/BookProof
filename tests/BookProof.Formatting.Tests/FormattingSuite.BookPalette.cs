@@ -67,6 +67,10 @@ public sealed partial class FormattingSuite
             },
             custom with
             {
+                Name = " Ｈouse "
+            },
+            custom with
+            {
                 Name = "Office"
             },
             new BookDesignPalette( "Other", [ "#fff", "#111", "#222", "#333", "red" ] )

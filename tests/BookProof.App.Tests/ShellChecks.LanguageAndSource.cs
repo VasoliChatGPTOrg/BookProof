@@ -175,11 +175,18 @@ public sealed partial class ShellChecks
         Execute( studio, "view-code" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
-        foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
+        foreach ( var change in new[]
+        {
+            "caret", "direction", "profile", "source", "resource"
+        } )
         {
             var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
             editor.Text = source;
             editor.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
+            if ( change == "direction" )
+            {
+                SelectBackward( editor, "text" );
+            }
             var pending = new TaskCompletionSource<LanguageSetting?>();
             var entered = new TaskCompletionSource();
             studio.DialogAnswers.Language = _ =>
@@ -194,6 +201,10 @@ public sealed partial class ShellChecks
             {
                 case "caret":
                     editor.CaretOffset ++;
+                    break;
+                case "direction":
+                    new SourceSelection( editor.SelectionStart, editor.SelectionStart + editor.SelectionLength ).Restore( editor );
+                    Assert.Equal( "text", editor.SelectedText );
                     break;
                 case "profile":
                     AllowAttribute( studio, "data-language-test" );

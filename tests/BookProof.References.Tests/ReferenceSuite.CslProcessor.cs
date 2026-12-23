@@ -116,6 +116,21 @@ public sealed partial class ReferenceSuite
 
     private static void SameTexts( IEnumerable<string> actual, params string[] expected ) => SameText( string.Join( " | ", actual ), string.Join( " | ", expected ) );
 
+    [ Theory( DisplayName = "CSL name and locator labels share explicit plural overrides and retain their own contextual rules" ) ]
+    [ InlineData( "always", "[editors] [pages]" ) ]
+    [ InlineData( "never", "[editor] [page]" ) ]
+    [ InlineData( "contextual", "[editors] [page]" ) ]
+    public void PluralLabels( string plural, string ending )
+    {
+        const string items = """[{"id":"a","type":"book","editor":[{"family":"Alpha"},{"family":"Beta"}]}]""";
+        var style = CslStyle.Parse( CslStyleSource( $"""
+            <names variable="editor"><name form="short"/><label plural="{plural}" prefix=" [" suffix="]"/></names>
+            <label variable="locator" plural="{plural}" prefix=" [" suffix="]"/>
+            """ ), ct: TestContext.Current.CancellationToken );
+        var cite = RenderCsl( style, [ CslClusterOf( "first", new CslCite( "a", "4" ) ) ], language: "en-US", json: items );
+        Assert.EndsWith( ending, Assert.Single( cite.Citations ).Text, StringComparison.Ordinal );
+    }
+
     private static void CslRefused( Action operation, string expectedMessage )
     {
         try

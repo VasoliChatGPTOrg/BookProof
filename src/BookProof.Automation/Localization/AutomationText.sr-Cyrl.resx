@@ -7,14 +7,8 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="AutomationKindCss" xml:space="preserve">
-    <value>CSS</value>
-  </data>
   <data name="AutomationKindHtml" xml:space="preserve">
     <value>HTML</value>
-  </data>
-  <data name="AutomationKindText" xml:space="preserve">
-    <value>Текст</value>
   </data>
   <data name="AutomationLineAdded" xml:space="preserve">
     <value>+ {0}  {1}</value>
@@ -135,9 +129,6 @@
   </data>
   <data name="MovePreview" xml:space="preserve">
     <value>Планирана премештања</value>
-  </data>
-  <data name="MovePreviewRun" xml:space="preserve">
-    <value>Преглед</value>
   </data>
   <data name="MoveReady" xml:space="preserve">
     <value>Елемената за премештање: {0}, у докумената: {1}.</value>

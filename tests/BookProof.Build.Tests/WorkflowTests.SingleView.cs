@@ -18,7 +18,7 @@ public sealed partial class WorkflowTests
         Assert.Null( Field( step, "continue-on-error" ) );
     }
 
-    // #491, #653, #659 and #667. SingleView stays outside the solution and each edition reports its own test results.
+    // #491, #653, #658, #659 and #667. SingleView stays outside the solution and each edition reports its own test results.
     [ Fact ]
     public void LinuxBuildsAndTestsEverySingleViewEdition()
     {
@@ -28,6 +28,6 @@ public sealed partial class WorkflowTests
         var editions = steps.Where( step => Field( step, "uses" ) == "./.github/actions/integration-tests"
                 && Field( step[ "with" ], "project" ) == Path.GetFileName( project ) )
             .Select( step => Field( step[ "with" ], "omit" ) ?? string.Empty );
-        Assert.Equal( [ string.Empty, "Lexicon", "Publishing", "References", "Zotero" ], editions.Order( StringComparer.Ordinal ) );
+        Assert.Equal( [ string.Empty, "Lexicon", "PrintWorkspace", "Publishing", "References", "Zotero" ], editions.Order( StringComparer.Ordinal ) );
     }
 }
