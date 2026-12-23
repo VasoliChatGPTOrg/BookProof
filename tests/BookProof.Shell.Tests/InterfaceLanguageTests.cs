@@ -50,13 +50,16 @@ public sealed class InterfaceLanguageTests : IDisposable
     [ Fact ]
     public void LanguageWithoutTextIsRefused()
     {
-        Assert.Equal( [ "en", "sr-Cyrl", "sr-Latn" ], InterfaceLanguageSetting.Available.Select( locale => locale.Tag ) );
+        // The check names no language, so that it holds while translations arrive.
+        var available = InterfaceLanguageSetting.Available.Select( locale => locale.Tag ).ToArray();
+        Assert.Superset( new HashSet<string> { "en", "sr-Cyrl", "sr-Latn" }, available.ToHashSet() );
+        var absent = InterfaceLocales.All.First( locale => !available.Contains( locale.Tag ) );
         InterfaceLanguageSetting setting = new( SettingsPath );
-        Assert.Throws<ArgumentOutOfRangeException>( () => setting.Choose( InterfaceLanguage.Tagged( "it" ) ) );
+        Assert.Throws<ArgumentOutOfRangeException>( () => setting.Choose( InterfaceLanguage.Tagged( absent.Tag ) ) );
         Assert.False( File.Exists( SettingsPath ) );
-        File.WriteAllText( SettingsPath, "\"ar\"" );
-        Assert.Equal( ( "ar", "en" ), ( setting.Saved.Locale?.Tag, setting.ShownLocale.Tag ) );
-        Assert.Equal( InterfaceLocales.English, InterfaceLanguageSetting.Shown( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "ar-EG" ) ) );
+        File.WriteAllText( SettingsPath, $"\"{absent.Tag}\"" );
+        Assert.Equal( ( absent.Tag, "en" ), ( setting.Saved.Locale?.Tag, setting.ShownLocale.Tag ) );
+        Assert.Equal( InterfaceLocales.English, InterfaceLanguageSetting.Shown( InterfaceLanguage.System, absent.InterfaceCulture ) );
     }
 
     // #60 and #521. System shows Serbian in the script its culture means, whichever name the operating system uses.

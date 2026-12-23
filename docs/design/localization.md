@@ -94,8 +94,8 @@ missing entry.
 The host still receives keys by name: a command table gives a title key, and a ribbon in another module places a
 command under a caption key. A module that implements `ILocalizedModule` gives the host its `ResourceManager`,
 and `UiText.Lookup` reads the application's catalog first and then the catalogs of the installed modules. An
-entry therefore has one owner: `tests/ci/test_localization.py` fails when a key is in the application's catalog
-and a module's, or in two modules'. Text that several features use (for example *Duplicate*) stays in `UiText`,
+entry therefore has one owner: `CatalogTests.InterfaceKeysHaveExactlyOneOwner` (tests/BookProof.Build.Tests) fails when a key is in the
+application's catalog and a module's, or in two modules'. Text that several features use (for example *Duplicate*) stays in `UiText`,
 and the module names it by its key. A reason that belongs to the shell, such as a file write in progress, is
 passed to the module by the window instead of being looked up there.
 
