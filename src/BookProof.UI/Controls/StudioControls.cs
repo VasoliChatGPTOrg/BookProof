@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -257,6 +258,28 @@ public static class StudioControls
             panel.Children.Add( control );
         }
         return panel;
+    }
+
+    /// <summary>
+    /// Opens a menu below a control that stands for it, such as the button of a command. Avalonia opens a context menu only at a control it
+    /// belongs to, so the menu of another control belongs to <paramref name="anchor"/> until it closes (#63).
+    /// </summary>
+    public static void OpenMenu( ContextMenu menu, Control anchor )
+    {
+        if ( menu.IsOpen )
+            return;
+        var own = anchor.ContextMenu;
+        anchor.ContextMenu = menu;
+        menu.Closed += GiveBack;
+        // The request of the menu key, which lets the menu read its state first and which has no place of a pointer.
+        anchor.RaiseEvent( new ContextRequestedEventArgs() );
+        return;
+
+        void GiveBack( object? sender, RoutedEventArgs e )
+        {
+            menu.Closed -= GiveBack;
+            anchor.ContextMenu = own;
+        }
     }
 
     /// <summary>

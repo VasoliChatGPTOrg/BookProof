@@ -87,6 +87,20 @@ public sealed partial class EpubStructureSuite
         TextBox? Field( string name ) => view.FindControl<TextBox>( name );
     }
 
+    // Issue #275 (8c5cbcf39, "Choose or import the EPUB cover image") and #63: the command ended with an error report in a book
+    // without an image, although the import of one is all that such a book needs.
+    [ AvaloniaFact( DisplayName = "The cover dialog of a book without an image offers only the import of one" ) ]
+    public void ImportsFirstCover()
+    {
+        using BookCoverDialog view = new( new( null, [] ) );
+        Assert.True( view.FindControl<ComboBox>( "BookCoverImage" ) is { IsEnabled: false, SelectedItem: null }, "The dialog offers a choice among no images" );
+        Assert.False( view.FindControl<Button>( "BookCoverApply" )!.IsEnabled );
+        object? result = null;
+        view.CloseRequested += chosen => result = chosen;
+        view.FindControl<Button>( "BookCoverImport" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Assert.Equal( new BookCoverChoice( null, true ), result );
+    }
+
     // Issue #39 (EPUB-03, fe7d0cf76) and #679. Rename keeps to the file name, while Add also requests a document title.
     [ AvaloniaFact( DisplayName = "The file name dialog asks for a name, and for a new document also its title" ) ]
     public void AsksForFileName()
