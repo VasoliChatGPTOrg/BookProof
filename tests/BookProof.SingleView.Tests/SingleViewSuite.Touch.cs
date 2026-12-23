@@ -232,6 +232,15 @@ internal sealed partial class SingleViewSuite
             Assert.True( studio.DocumentHost.IsEffectivelyVisible, "The text is gone" );
             report?.Add( view, "single-view-" + workspace + "-workspace-" + width, "single-view", "light" );
             CheckTouchLayout( view, host, studio, width, height, true );
+            if ( studio.InspectorHost.IsVisible )
+                continue;
+
+            // Without room beside the text, the panel waits behind its command, as it does in a narrow window (#467).
+            Wait( () => studio.ExecuteAsync( "panel-" + pane ) );
+            Settle( view );
+            Assert.True( studio.InspectorHost.IsVisible && studio.ToolDock.IsSelected( pane ), "The command does not show the " + pane + " panel" );
+            report?.Add( view, "single-view-" + workspace + "-panel-" + width, "single-view", "light" );
+            CheckTouchLayout( view, host, studio, width, height, true );
         }
     } );
     }

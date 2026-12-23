@@ -3,6 +3,7 @@ using Vipl.BookProof.EpubStructure.Localization;
 using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Publishing;
+using Vipl.BookProof.Reading.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -41,15 +42,22 @@ public sealed partial class ProofingChecks
         Execute( studio, "workspace-review", "toggle-panel:annotations" );
         studio.UpdateLayout();
         var add = studio.Commands[ "annotate-note" ].OfType<Button>().Single( button => studio.InspectorHost.IsVisualAncestorOf( button ) );
-        Assert.False( add.IsEnabled, "A comment is offered without a selection" );
+        Press();
+        Assert.True( studio.State.Annotations.IsEmpty && studio.GlobalStatus.Text == ReadingText.SelectTextToAnnotate, "Without a selection: " + studio.GlobalStatus.Text );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "stands", 0 );
         code.Select( code.CaretOffset, "stands".Length );
         Dispatcher.UIThread.RunJobs();
         studio.DialogAnswers.AnnotationNote = ( _, _, _ ) => Task.FromResult<AnnotationNoteChoice?>( new( "Check the verb", "green" ) );
-        add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        PumpCommand( studio );
+        Press();
         Assert.True( studio.State.Annotations.Single() is { Excerpt: "stands", Note: "Check the verb" } && !studio.Session.HasDrafts, studio.GlobalStatus.Text ?? "" );
         studio.CloseTestSession();
+        return;
+
+        void Press()
+        {
+            add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            PumpCommand( studio );
+        }
     }
 
     // Issue #420 ("Each workflow must work with one editing session and protect drafts/originals"; "Test workspace-specific availability, normal
@@ -109,11 +117,11 @@ public sealed partial class ProofingChecks
         var exported = Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
         Assert.True( Preserved( exported, Snapshot( session.Project.After! ) ), "The exported book differs from the revision" );
 
-        while ( session.HistoryCount > history )
+        for ( var step = session.HistoryCount; step > history; step -- )
         {
             Execute( studio, "undo" );
         }
-        Assert.True( Preserved( session.Project.After!, committed ), "Undo does not lead back to the opened book" );
+        Assert.True( !session.CanUndo && Preserved( session.Project.After!, committed ), "Undo does not lead back to the opened book" );
         studio.CloseTestSession();
         return;
 

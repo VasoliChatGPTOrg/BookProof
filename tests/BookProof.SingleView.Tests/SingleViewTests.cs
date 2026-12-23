@@ -102,8 +102,8 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void WorkspacePane( int width, int height ) => _suite.WorkspacePane( width, height );
 
-    // Issue #420 ("actual screenshots") and #573, criteria 1, 2 and 4: Review and Publishing open on a phone and a tablet with their own panel in
-    // front, at most one panel on a phone, targets for a finger and no cut, overlapping or unnamed control.
+    // Issue #420 ("actual screenshots") and #573, criteria 1, 2 and 4: Review and Publishing open on a phone and a tablet with their own panel
+    // ready, at most one panel on a phone, targets for a finger and no cut, overlapping or unnamed control.
     [ AvaloniaTheory( DisplayName = "Review and Publishing open on a small screen with their own panel, targets for a finger and nothing cut off" ) ]
     [ MemberData( nameof( SmallScreens ) ) ]
     public void PurposeWorkspaces( int width, int height ) => _suite.PurposeWorkspaces( width, height );
