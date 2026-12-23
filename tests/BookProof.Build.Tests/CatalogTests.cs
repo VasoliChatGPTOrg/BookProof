@@ -38,7 +38,8 @@ public sealed partial class CatalogTests
         var expected = Catalogs.Values.Select( path => path + ".resx" ).ToHashSet();
         foreach ( var culture in Cultures )
         {
-            Assert.Matches( @"^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-x(?:-[a-z0-9]{1,8})+)?$", culture );
+            // #521: .NET drops a private-use part, so la-x-classic would load as la; its catalogs carry the variant la-CLASSIC.
+            Assert.Matches( @"^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-[A-Z0-9]{5,8})?$", culture );
             var files = Catalogs.Values.Select( path => $"{path}.{culture}.resx" ).ToArray();
             expected.UnionWith( files );
             var generated = Assert.Single( files.Select( Generated ).Distinct() );

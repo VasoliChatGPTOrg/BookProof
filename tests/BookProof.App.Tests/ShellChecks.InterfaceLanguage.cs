@@ -188,7 +188,7 @@ public sealed partial class ShellChecks
             var setting = studio.UiLanguage;
             var ( session, draft ) = ( studio.Session, buffer.Draft );
             var translated = HandOver( studio, "interface-language-serbian-cyrillic" );
-            var home = ( string ) translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+            var home = HomeCaption( translated );
             Assert.True( setting.Saved == InterfaceLanguage.SerbianCyrillic && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianCyrillicTag
                 && home == EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
                 "The open workspace did not switch to Serbian Cyrillic: " + home );
@@ -242,8 +242,6 @@ public sealed partial class ShellChecks
         Assert.True( InterfaceLanguageSetting.Culture( InterfaceLanguage.SerbianCyrillic, english ).Name == InterfaceLanguageSetting.SerbianCyrillicTag );
         Assert.Equal( "de-DE", InterfaceLanguageSetting.Culture( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "de-DE" ) ).Name );
 
-        var interfaceCulture = CultureInfo.CurrentUICulture;
-        var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
         var studio = OpenStudio();
         var setting = studio.UiLanguage;
         Assert.True( setting.SettingsPath == Path.Combine( TempDirectory, "interface-language.json" ) && setting.Saved == InterfaceLanguage.System );
@@ -252,7 +250,7 @@ public sealed partial class ShellChecks
         Assert.True( setting.Saved == InterfaceLanguage.System, "A damaged language setting did not fall back to System" );
         setting.Choose( InterfaceLanguage.Serbian );
 
-        try
+        WithInterfaceLanguageRestored( () =>
         {
             setting.Apply();
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
@@ -274,11 +272,6 @@ public sealed partial class ShellChecks
             Assert.True( Preserved( revision, bytes ) && Encoding.UTF8.GetString( package.Value.AsSpan() ).Contains( "<dc:language>en</dc:language>", StringComparison.Ordinal ),
                 "The Serbian interface changed the book's language or bytes" );
             translated.CloseTestSession();
-        }
-        finally
-        {
-            CultureInfo.CurrentUICulture = interfaceCulture;
-            CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
-        }
+        } );
     }
 }

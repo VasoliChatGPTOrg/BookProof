@@ -36,13 +36,7 @@ internal static partial class UiText
     };
 
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
-    private static string Caption( InterfaceLanguage language ) => language switch
-    {
-        InterfaceLanguage.English => ShellText.EnglishLanguageName,
-        InterfaceLanguage.Serbian => ShellText.SerbianLanguageName,
-        InterfaceLanguage.SerbianCyrillic => ShellText.SerbianCyrillicLanguageName,
-        _ => ShellText.System
-    };
+    private static string Caption( InterfaceLanguage language ) => language.Locale?.Name ?? ShellText.System;
 
     private static object? Present( object? argument ) => argument switch
     {

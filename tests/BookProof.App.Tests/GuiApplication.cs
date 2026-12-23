@@ -15,10 +15,14 @@ namespace Vipl.BookProof.App.Tests;
 /// <summary>Configures the application on the headless platform with real Skia drawing.</summary>
 internal static class GuiApplication
 {
-    public static AppBuilder BuildAvaloniaApp() => App.ConfigureFonts( AppBuilder.Configure<App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
+    public static AppBuilder BuildAvaloniaApp()
     {
-        UseHeadlessDrawing = false
-    } ).UseSkia() );
+        PseudoLanguage.Install();
+        return App.ConfigureFonts( AppBuilder.Configure<App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
+        {
+            UseHeadlessDrawing = false
+        } ).UseSkia() );
+    }
 }
 
 /// <summary>The private data folder of a run. It exists before the application starts and is removed after the last check.</summary>

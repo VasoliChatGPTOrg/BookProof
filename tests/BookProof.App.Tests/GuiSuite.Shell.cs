@@ -8,11 +8,15 @@ namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite
 {
-    /// <summary>Runs a check that changes the interface language, then restores the thread cultures and removes the saved choice.</summary>
+    /// <summary>
+    /// Runs a check that changes the interface language, then restores the cultures of text and formats (#521), the direction
+    /// and font of the application, and removes the saved choice.
+    /// </summary>
     private protected void WithInterfaceLanguageRestored( Action check )
     {
         var interfaceCulture = CultureInfo.CurrentUICulture;
         var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
+        var ( formatting, defaultFormatting ) = ( CultureInfo.CurrentCulture, CultureInfo.DefaultThreadCurrentCulture );
         try
         {
             check();
@@ -21,6 +25,8 @@ public abstract partial class GuiSuite
         {
             CultureInfo.CurrentUICulture = interfaceCulture;
             CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
+            ( CultureInfo.CurrentCulture, CultureInfo.DefaultThreadCurrentCulture ) = ( formatting, defaultFormatting );
+            InterfacePresentation.Apply( Application.Current!, InterfaceLocales.English );
             File.Delete( Path.Combine( TempDirectory, "interface-language.json" ) );
         }
     }

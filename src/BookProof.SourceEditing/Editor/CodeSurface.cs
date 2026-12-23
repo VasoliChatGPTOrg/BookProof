@@ -163,6 +163,8 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
         host.OnDetach( overview.Dispose );
         return new Grid
         {
+            // The overview keeps its place beside the scroll bar of the source in every direction of the interface (#521).
+            FlowDirection = FlowDirection.LeftToRight,
             ColumnDefinitions = new( "*,Auto" ),
             Children = { editor, AtOverview( overview ) }
         };

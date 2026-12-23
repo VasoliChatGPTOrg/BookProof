@@ -40,8 +40,10 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
 
     public ScrollViewer CreateScrollViewer()
     {
+        // The pages lie as the book's own directions state, in every direction of the interface (#521).
         var scroll = new ScrollViewer
         {
+            FlowDirection = FlowDirection.LeftToRight,
             Content = flow,
             HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
         };

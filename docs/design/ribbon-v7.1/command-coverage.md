@@ -57,6 +57,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Project and sources / Settings submenu | `settings` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Recent project by path | `recent:{kind}:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Recent original, revision or PDF by role and path | `recent:{kind}:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Settings / Choose interface language | `interface-language` | Window open | `AppearanceCommands`, `InterfaceLanguageDialog` | Implemented (#521) |
 | Settings / Follow system language | `interface-language-system` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / English | `interface-language-english` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Serbian Latin | `interface-language-serbian` | Window open | `StudioWindow.CommandMenus` | Implemented |

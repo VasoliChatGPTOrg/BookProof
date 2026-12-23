@@ -21,6 +21,20 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-23: #521, the foundation for 73 interface languages (runner Opus-5)
+
+- **Assignment.** Everything a language needs apart from its text, so that a language is only data. No translation was started.
+- **New.** `InterfaceLocales` registers the 73 languages and the Italian alias. The selector finds a language by its own or its
+  English name and offers only languages with text. The interface mirrors for right-to-left languages, while the book, its
+  source, scans and sketches do not. `InterfaceFonts` names the fonts of each script. `tools/BookProof.Catalogs` has `status`,
+  `missing`, `problems`, `export` and `import`. The macOS launcher takes its messages from every `UiText` catalog, and
+  `--language <tag> --capture-gui <folder>` renders the pictures in a language.
+- **Found and corrected.** After a live language change, later events read their text in the previous language, because the
+  culture was set only on the flow of the command. A change's kind stood in English in the correction panel.
+- **Limits.** .NET drops the private part of `la-x-…` and `bo-x-classic`, so their catalogs carry a variant (`la-CLASSIC`).
+  MSBuild needs one more target for 23 languages, which the design document holds. A browser has no system fonts. No expert
+  reviewed the names and scripts of the historical languages. Details: [localization](design/localization.md).
+
 ## Archive checkpoint — 2026-12-09
 
 All handover entries through the recorded 9 December snapshot have been transferred into their tracked GitHub issues. Verbatim archives: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641) (through 8 December) and [#685](https://github.com/VasoliChatGPTOrg/BookProof/issues/685) (9 December). Owner accepted the closure list; 28 delivered issues were closed, and residual acceptance is tracked in #686–#691 and existing open issues. Original snapshots remain in Git history.

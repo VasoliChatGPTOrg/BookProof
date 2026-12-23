@@ -816,6 +816,7 @@
   "src/BookProof.Shell/Routing/AppearanceCommands.cs": [
     "Register -> foreach choice in Languages router.Register(choice.Id)",
     "Register -> foreach theme in StudioThemes.Choices router.Register(theme.Command)",
+    "Register -> router.Register(InterfaceLanguages)",
     "Register -> router.Register(Paper)"
   ],
   "src/BookProof.Shell/Routing/WorkspaceManagementMenu.cs": [

@@ -180,6 +180,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
     {
         var scroll = new ScrollViewer
         {
+            FlowDirection = FlowDirection.LeftToRight,
             Content = image,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
