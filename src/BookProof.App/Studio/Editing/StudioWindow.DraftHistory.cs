@@ -4,7 +4,10 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer => DraftCommands.ActiveDraft( Session, PdfFocused );
+    /// <summary>The draft that Undo and Redo step: that of the window in which the reader works, whatever the pane shows (#623), otherwise the active one.</summary>
+    private SourceBuffer? ActiveDraftBuffer =>
+        // The window of the last project stays open until the first pane of the next one is built.
+        FloatingDocument.EditedDraft is { } edited && Session.Buffers.Contains( edited ) ? edited : DraftCommands.ActiveDraft( Session, PdfFocused );
 
     private HistoryControls DraftHistory => field ??= new( () => Session, Events, ActivateRenderedSubview, ExecuteAsync, message => GlobalStatus.Text = message );
 

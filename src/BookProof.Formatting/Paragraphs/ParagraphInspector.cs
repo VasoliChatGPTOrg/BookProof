@@ -103,7 +103,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
             return;
         }
         var model = host.Linked.SourceLocationModel( buffer );
-        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+        var selection = State.ViewInUse( buffer.Side, buffer.Path ).Selection;
         var indices = model.SelectedBlockIndices( selection );
         var index = model.BlockAtSourceOffset( offset );
         if ( indices.Length > 0 )
@@ -176,7 +176,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
     /// <summary>The element at the selection's source position when it lies inside the paragraph; otherwise the paragraph.</summary>
     private IElement InspectedElement( DesignDocument model, ParagraphSelection selection, IElement element )
     {
-        var view = State.ViewFor( selection.Side, selection.Path );
+        var view = State.ViewInUse( selection.Side, selection.Path );
         var location = view.Position;
         var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, view.Selection?.Direction == SelectionDirection.Forward );
         if ( view.Selection is { } range && range.Anchor != range.Active &&
@@ -246,7 +246,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
 
     private int UpdateParagraphFormatting( DesignDocument model, ParagraphSelection selection, IElement inspected )
     {
-        var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
+        var formatting = ParagraphFormatting.Read( model, State.ViewInUse( selection.Side, selection.Path ).Selection, selection.Index );
         // One paragraph has one cascade to explain; several only say where their values differ.
         var cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
         var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;

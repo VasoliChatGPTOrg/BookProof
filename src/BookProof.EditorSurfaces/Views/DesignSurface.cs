@@ -21,9 +21,21 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     /// <summary>The buffer whose own synchronous notification should not rebuild the paragraph being typed into.</summary>
     public SourceBuffer? Changing { get; private set; }
 
-    /// <summary>Uses the same reading preferences as the main Design view for a split pane.</summary>
-    public DesignTextRenderer RendererFor( BookSide side ) =>
-        NewDesignRenderer( side, host.Reading.ApplyTo( State.PresentationFor( side ) ), null );
+    /// <summary>
+    /// The pages of a document for reading and copying in the second view of its split (#623), with the paper, fonts and zoom of the pane. They take no part in the selection, the
+    /// synchronization and the comparison of the pane. The caller owns the document and the viewport of its deferred paragraphs.
+    /// </summary>
+    public ( ScrollViewer Design, IDisposable? Viewport ) RenderForReading( RenderedDesignDocument document )
+    {
+        var buffer = document.Buffer;
+        var presentation = host.Reading.ApplyTo( State.PresentationFor( buffer.Side ) );
+        var renderer = NewDesignRenderer( buffer.Side, presentation, null );
+        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( buffer.Side ), presentation, renderer, host.Theme );
+        DocumentFlowRenderer pages = new( flow, renderer, host.Events );
+        pages.Append( document, State.ViewFor( buffer.Side, buffer.Path ).Zoom, document.Model.Blocks.Count >= host.Options.VirtualizationThreshold );
+        var scroll = pages.CreateScrollViewer();
+        return ( scroll, flow.DeferredBlocks.Count > 0 ? new DesignViewport( flow, scroll, host.Options.OverscanViewports ) : null );
+    }
 
     /// <summary>The renderer of a side's Design blocks in the window's paper, reading scheme and fonts.</summary>
     private DesignTextRenderer NewDesignRenderer( BookSide side, DocumentPresentation presentation, UniformComparison? uniform ) => new( host.Theme,
@@ -208,6 +220,8 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         view.Position = location;
         view.Selection = new( location, location );
         view.SelectionStart = view.SelectionEnd = offset;
+        // An image takes no keyboard, so the press alone says that the reader goes on here (#623).
+        host.Linked.WorkInPane();
         host.UpdateDocumentStatus();
     }
 
