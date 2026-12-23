@@ -11,6 +11,26 @@ public sealed partial class LinkedEditors
         RevealCodeCaret( hit.Document.Side, editor );
     }
 
+    /// <summary>Selects the marked text of a document like a rendered match, while its page stays where a jump has put it (#414).</summary>
+    public void SelectOnPage( SourceBuffer buffer )
+    {
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        if ( view.Selection is not { } selection )
+            return;
+        var pane = host.Views[ buffer.Side ];
+        var page = pane.DesignScroll?.Offset;
+        using ( host.Restoring.Enter() )
+        {
+            SelectRenderedMatch( buffer, selection, view );
+            // The focus scrolls its whole paragraph into sight.
+            host.UpdateLayout();
+            if ( page is not { } kept )
+                return;
+            pane.DesignScroll!.Offset = kept;
+            host.UpdateLayout();
+        }
+    }
+
     public void SelectRenderedMatch( SourceBuffer buffer, DocumentSelection selection, DocumentViewState view )
     {
         var side = buffer.Side;

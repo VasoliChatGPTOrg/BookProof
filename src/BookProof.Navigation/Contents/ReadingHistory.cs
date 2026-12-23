@@ -185,6 +185,6 @@ public sealed class ReadingHistory( IBookNavigationHost host )
             _ => null
         };
         var reached = state.ActivePath is { } path ? state.ViewFor( state.ActiveSide, path ).Position : null;
-        return target is not null && !host.Reading( state.ActiveSide ) && Reaches( target, reached ) ? _places.Current : host.Viewport( state.ActiveSide );
+        return target is not null && !host.IsReading( state.ActiveSide ) && Reaches( target, reached ) ? _places.Current : host.Viewport( state.ActiveSide );
     }
 }

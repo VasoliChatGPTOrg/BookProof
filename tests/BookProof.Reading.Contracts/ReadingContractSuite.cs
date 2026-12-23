@@ -289,7 +289,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var text = new EditionText( () => ReadingStudioModules.Modules );
         string? status = null;
         List<DocumentLocation> opened = [];
-        var pages = new SourcePageCommands( () => session, () => 0, _ => Task.FromResult<int?>( 0 ), OpenAsync, message => status = message );
+        var pages = new SourcePageCommands( () => session, () => ( session.ActiveBuffer!, 0 ), _ => Task.FromResult<int?>( 0 ), OpenAsync, message => status = message );
         var router = ReaderRouter( text, SourcePageCommands.Definitions, registry => pages.Register( registry, () => null ) );
 
         // #435. A shared viewport offset and identical labels must not lose the exact marker or wrap at the end.

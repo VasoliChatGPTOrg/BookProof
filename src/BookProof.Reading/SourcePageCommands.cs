@@ -3,8 +3,13 @@ using Vipl.BookProof.EpubNavigation;
 namespace Vipl.BookProof.Reading;
 
 /// <summary>Follow the printed page list or markers in the active EPUB, including valid draft previews.</summary>
+/// <param name="current">The session that is being read.</param>
+/// <param name="place">The document that is being read and the source offset in it (#414).</param>
+/// <param name="choose">Asks for one of the pages.</param>
+/// <param name="open">Goes to the beginning of a page while the request holds.</param>
+/// <param name="report">Tells the reader where a move led.</param>
 public sealed class SourcePageCommands( Func<EditingSession?> current,
-    Func<int?> readingOffset,
+    Func<( SourceBuffer Buffer, int Offset )?> place,
     Func<SourcePageRequest, Task<int?>> choose,
     Func<DocumentLocation, Func<bool>, Task> open,
     Action<string> report )
@@ -80,10 +85,10 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
         }, StillCurrent );
         if ( !StillCurrent() || session.ActiveBuffer is not { } reached || reached.Side != side || reached.Path != page.Path )
             return;
-        _reached = new( new( reached ), page, readingOffset() );
-        var place = ControlsText.Format( ReadingText.SourcePagePlace, page.Label, index + 1, set.Pages.Length );
+        _reached = new( new( reached ), page, place()?.Offset );
+        var status = ControlsText.Format( ReadingText.SourcePagePlace, page.Label, index + 1, set.Pages.Length );
         var same = SourcePages.Find( set.Pages, page.Label ).Length;
-        report( same > 1 ? ControlsText.Format( ControlsText.TwoPartDetail, place, ControlsText.Format( ReadingText.SourcePageLabelShared, same, page.Label ) ) : place );
+        report( same > 1 ? ControlsText.Format( ControlsText.TwoPartDetail, status, ControlsText.Format( ReadingText.SourcePageLabelShared, same, page.Label ) ) : status );
         return;
 
         bool StillCurrent() => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( side ), book );
@@ -92,9 +97,9 @@ public sealed class SourcePageCommands( Func<EditingSession?> current,
     }
 
     /// <summary>Keep the exact marker until the reader moves. Several markers can share a viewport offset.</summary>
-    private ( int Document, int Offset ) Place( Book book, SourceBuffer buffer )
+    private ( int Document, int Offset ) Place( Book book, SourceBuffer active )
     {
-        var offset = readingOffset() ?? 0;
+        var ( buffer, offset ) = place() ?? ( active, 0 );
         if ( _reached is { } reached && reached.Buffer.TryGetTarget( out var target ) && ReferenceEquals( target, buffer ) && reached.Seen == offset )
             return ( reached.Page.Document, reached.Page.Offset );
         var document = book.Documents.Select( item => item.Path ).ToList().IndexOf( buffer.Path );

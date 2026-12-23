@@ -67,44 +67,42 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         return detail is null ? ControlsText.Format( ReadingText.BookmarkListEntry, bookmark.Label, path ) : ControlsText.Format( ReadingText.BookmarkListDetail, bookmark.Label, path, detail );
     }
 
-    /// <summary>Shows how far the active reading position is through its book, measured in the book's own documents.</summary>
-    private void ShowReadingProgress()
-    {
-        if ( _bookmarksPanel is null )
-            return;
-        var progress = ReadingPlace() is { } place ? ActiveBookmarks?.Progress( place.Buffer.Side, place.Buffer.Path, place.Offset ) : null;
-        _bookmarksPanel.ShowProgress( progress is { } fraction
-            ? ControlsText.Format( ReadingText.ReadingProgressStatus, ReadingProgress.Percent( fraction ), ActiveBuffer!.Path )
-            : ReadingText.ReadingProgressUnknown );
-    }
+    /// <summary>Shows how far the place that is being read is through its book.</summary>
+    public void ShowReadingProgress() => _bookmarksPanel?.ShowProgress( Progress() is { } progress
+        ? ControlsText.Format( ReadingText.ReadingProgressStatus, progress.Percent, progress.Path )
+        : ReadingText.ReadingProgressUnknown );
 
-    /// <summary>The active resource and the source offset being read in it, or null while there is no caret or position to read.</summary>
-    public ( SourceBuffer Buffer, int Offset )? ReadingPlace()
-    {
-        // A source editor that is still being built has no caret to measure from.
-        if ( !HasReadingPosition() || host.UsesCode && !host.HasEditor( ActiveBuffer! ) )
-            return null;
-        var input = host.Peek();
-        return ( input.Buffer, input.Active );
-    }
+    /// <summary>
+    /// How far the reader is through the book, measured in the book's own documents, and the document of that place (#437). The page cannot go beyond the last lines of the book, so there the
+    /// whole of it is read.
+    /// </summary>
+    public ( int Percent, string Path )? Progress() =>
+        host.Place is { } place && ActiveBookmarks?.Progress( place.Buffer.Side, place.Buffer.Path, place.Offset ) is { } fraction
+            ? ( ReadingProgress.Percent( host.ShowsEnd ? 1 : fraction ), place.Buffer.Path )
+            : null;
 
-    private bool HasReadingPosition()
-    {
-        if ( ActiveBuffer is not { } buffer )
-            return false;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        return host.UsesCode || view.Selection is not null || view.Position is not null;
-    }
-
-    /// <summary>Bookmarks the selection, or the caret, of the active resource without changing its source or selection.</summary>
+    /// <summary>
+    /// Bookmarks the text that is selected on the screen, or the caret of an editor there, without changing the source or the selection. Without one the bookmark keeps the place that is being
+    /// read, as a mark in a printed book keeps its page (#414).
+    /// </summary>
     private void AddBookmark()
     {
-        var input = host.Peek();
-        if ( ActiveBookmarks?.Add( input.Buffer, input.Text, input.Anchor, input.Active ) is not { } bookmark )
+        if ( ( Marked() ?? Read() ) is not { } input || ActiveBookmarks?.Add( input.Buffer, input.Text, input.Anchor, input.Active ) is not { } bookmark )
             return;
         RefreshBookmarks( bookmark.Id );
         host.ShowStatus( ControlsText.Format( ReadingText.BookmarkAdded, bookmark.Label ) );
     }
+
+    private ReadingSelection? Marked()
+    {
+        // A source editor that is still being built has no selection to read.
+        if ( ActiveBuffer is not { } buffer || !( host.UsesCode ? host.HasEditor( buffer ) : State.ViewFor( buffer.Side, buffer.Path ).Selection is not null ) )
+            return null;
+        var marked = host.Peek();
+        return host.Shows( marked ) ? marked : null;
+    }
+
+    private ReadingSelection? Read() => host.Place is { } place ? new( place.Buffer, place.Buffer.Draft, place.Offset, place.Offset ) : null;
 
     private void RemoveSelectedBookmark()
     {

@@ -220,7 +220,7 @@ public sealed class ReadingContents
             return _chosen;
         if ( _book is null || Side != state.ActiveSide )
             return - 1;
-        var ( path, place, _ ) = DocumentPosition.Resolve( state, Side, state.ActivePath, _host.Reading( Side ) );
+        var ( path, place, _ ) = DocumentPosition.Resolve( state, Side, state.ActivePath, _host.IsReading( Side ) );
         if ( path is null )
             return - 1;
         if ( _chosen >= 0 && ReadingHistory.Reaches( Targets[ _chosen ].Location, place ) )
