@@ -66,10 +66,10 @@ internal static class CitationNotes
     internal static bool HoldsOnly( string source, IReadOnlyList<SourceElement> elements, CitationNote note, SourceElement citation )
     {
         var children = elements.Where( element => element.Depth == note.Note.Depth + 1 && Inside( note.Note, element ) ).ToArray();
-        var outside = children.Aggregate( CitationLinks.Visible( source, note.Note.OpenEnd, note.Note.CloseStart ),
-            ( text, child ) => text.Replace( CitationLinks.Visible( source, child.Start, child.End ), "", StringComparison.Ordinal ) );
+        var outside = children.Aggregate( SourceText.Visible( source, note.Note.OpenEnd, note.Note.CloseStart ),
+            ( text, child ) => text.Replace( SourceText.Visible( source, child.Start, child.End ), "", StringComparison.Ordinal ) );
         return children.All( child => child == note.Paragraph || child.IsNoteBacklink ) && string.IsNullOrWhiteSpace( outside ) &&
-            CitationLinks.Visible( source, note.Paragraph.OpenEnd, note.Paragraph.CloseStart ) == CitationLinks.Visible( source, citation.OpenEnd, citation.CloseStart );
+            SourceText.Visible( source, note.Paragraph.OpenEnd, note.Paragraph.CloseStart ) == SourceText.Visible( source, citation.OpenEnd, citation.CloseStart );
     }
 
     /// <summary>Whether the profile allows the note reference, the note, its paragraph, the citation element and their attributes.</summary>

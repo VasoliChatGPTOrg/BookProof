@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 using Vipl.BookProof.BookModel.Localization;
@@ -8,9 +10,12 @@ namespace Vipl.BookProof.BookModel;
 
 public sealed record SourceTextRange( int Offset, int Length );
 
-public static class SourceText
+public static partial class SourceText
 {
     private const int CancellationPollMask = 4095;
+
+    [ GeneratedRegex( "<[^>]*>" ) ]
+    private static partial Regex Tags();
 
     /// <summary>Source length and rendered UTF-16 width of one entity, CRLF pair or character within the range.</summary>
     public static ( int Length, int Characters ) TextUnitAt( string source, int index, int end )
@@ -68,6 +73,9 @@ public static class SourceText
             offset += unit.Length;
         }
     }
+
+    /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>
+    public static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
 
     public static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
         && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );

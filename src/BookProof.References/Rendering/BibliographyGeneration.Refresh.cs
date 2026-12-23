@@ -81,7 +81,7 @@ public static partial class BibliographyGeneration
         for ( var index = 0; index < paragraphs.Length; index ++ )
         {
             var ( id, entry, _ ) = paragraphs[ index ];
-            var text = CitationLinks.Visible( entry.Xhtml, 0, entry.Xhtml.Length );
+            var text = SourceText.Visible( entry.Xhtml, 0, entry.Xhtml.Length );
             if ( !before.TryGetValue( id, out var previous ) )
             {
                 changes.Add( new( CitationRefreshTarget.BibliographyEntry, path, id, index + 1, "", text ) );

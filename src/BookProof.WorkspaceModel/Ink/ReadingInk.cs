@@ -25,9 +25,18 @@ public readonly record struct InkPoint( double X, double Y, double Pressure = In
 /// and annotations do. Width is in device-independent pixels at normal zoom; Color is #RRGGBB.
 /// </summary>
 public sealed record InkStroke( string Id, InkTool Tool, string Color, double Width, BookSide Side, string Path, int Offset, int Length, string Excerpt, ImmutableArray<InkPoint> Points )
+    : ISourceMark<InkStroke>
 {
     /// <summary>The name of the book the stroke was drawn in; it is shown only while that book is open.</summary>
     public string? Book { get; init; }
+
+    public InkStroke At( string path, int offset, int length, string excerpt ) => this with
+    {
+        Path = path,
+        Offset = offset,
+        Length = length,
+        Excerpt = excerpt
+    };
 }
 
 /// <summary>Creates, finds, erases and maintains ink strokes without touching the book.</summary>
@@ -86,13 +95,6 @@ public static class ReadingInk
 
     /// <summary>The strokes without the one erased; erasing removes a whole stroke, never a part of one.</summary>
     public static ImmutableArray<InkStroke> Erase( ImmutableArray<InkStroke> strokes, string id ) => strokes.RemoveAll( stroke => stroke.Id == id );
-
-    /// <summary>Points the strokes of a renamed resource at its new path.</summary>
-    public static ImmutableArray<InkStroke> Rename( ImmutableArray<InkStroke> strokes, BookSide side, string from, string to ) =>
-        [ .. strokes.Select( stroke => stroke.Side == side && stroke.Path == from ? stroke with
-        {
-            Path = to
-        } : stroke ) ];
 
     internal static ImmutableArray<InkStroke> Restore( IEnumerable<InkStroke>? saved ) =>
         [ .. saved?

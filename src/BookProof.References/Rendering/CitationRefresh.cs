@@ -133,7 +133,7 @@ internal sealed class RefreshedDocument( string path, string source, Cancellatio
 
     internal SourceElement? Element( string id ) => Elements.FirstOrDefault( element => element.Id == id );
 
-    internal string Text( SourceElement element ) => element.Empty ? "" : CitationLinks.Visible( Source, element.OpenEnd, element.CloseStart );
+    internal string Text( SourceElement element ) => element.Empty ? "" : SourceText.Visible( Source, element.OpenEnd, element.CloseStart );
 
     internal string Content( SourceElement element ) => element.Empty ? "" : Source[ element.OpenEnd .. element.CloseStart ];
 
@@ -172,7 +172,7 @@ public static partial class CitationRefresh
     {
         internal CitationAnchor Anchor => Citation.Occurrence.Anchor;
 
-        internal string RenderedText => CitationLinks.Visible( Rendering.Xhtml, 0, Rendering.Xhtml.Length );
+        internal string RenderedText => SourceText.Visible( Rendering.Xhtml, 0, Rendering.Xhtml.Length );
 
         internal string Label => CitationNotes.Label( Position );
     }
@@ -412,7 +412,7 @@ public static partial class CitationRefresh
             if ( citation.Index == generated.Index || anchor.Path != document.Path || document.Element( anchor.ElementId ) is not { } container ||
                 !RefreshedDocument.Contains( container, element ) )
                 continue;
-            yield return ( citation, CitationLinks.Visible( document.Source, container.OpenEnd, element.OpenEnd ).Length );
+            yield return ( citation, SourceText.Visible( document.Source, container.OpenEnd, element.OpenEnd ).Length );
         }
     }
 }

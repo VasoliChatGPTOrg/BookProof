@@ -73,14 +73,21 @@ public sealed partial class EditingSession
         var decisions = CaptureReviewDecisions( ct, previous.Reviewed );
         var inputs = decisions.Inputs;
         var book = previous.Book;
-        var staged = await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct );
+        var source = previous.Move is { Renames: false } move ? after.GetResourceSource( move.From.Path ) : "";
+        var ( staged, content ) = await Task.Run( async () =>
+        {
+            var restored = await RestoreReviewedHistoryAsync( book, inputs, ct ).ConfigureAwait( false );
+            return ( restored, MovedContent.Read( previous.Move, source, restored.Book, ct ) );
+        },
+            ct );
         ct.ThrowIfCancellationRequested();
         RequireCurrentHistory( revision, version, decisions, previous.PreserveUnselectedDrafts );
 
         _history.Move( Capture( after, ct ) with
         {
             Sections = previous.Sections is null ? null : Project.Sections,
-            PreserveUnselectedDrafts = previous.PreserveUnselectedDrafts
+            PreserveUnselectedDrafts = previous.PreserveUnselectedDrafts,
+            Move = previous.Move?.Reversed
         },
             redo );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
@@ -90,8 +97,10 @@ public sealed partial class EditingSession
             Project.Sections = sections;
         }
 
+        FollowContent( content );
         Touch( SessionChangeKind.HistoryChanged );
         RefreshCleanBuffers();
+        ReleaseMissingBuffers();
     }
 
     private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
@@ -116,6 +125,9 @@ public sealed partial class EditingSession
         internal ImmutableArray<InkStroke>? Ink { get; init; }
         internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
         internal bool PreserveUnselectedDrafts { get; init; }
+
+        /// <summary>The way that content which moved between resources goes when this state comes back (#463).</summary>
+        internal ResourceMove? Move { get; init; }
     }
 
     private async Task RestoreReviewFlagsAsync( Snapshot previous, Book after, bool redo, CancellationToken ct )

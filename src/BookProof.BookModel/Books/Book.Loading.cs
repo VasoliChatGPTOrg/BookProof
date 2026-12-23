@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Xml.Linq;
 using Vipl.BookProof.BookModel.Localization;
 
@@ -65,7 +66,7 @@ public sealed partial class Book
         if ( book.IsEpub )
         {
             await book.ReadArchiveAsync( ct ).ConfigureAwait( false );
-            await book.LoadPackageAsync( ct ).ConfigureAwait( false );
+            await book.LoadPackageAsync( null, ct ).ConfigureAwait( false );
         }
         else
         {
@@ -122,7 +123,8 @@ public sealed partial class Book
         }
     }
 
-    private async Task LoadPackageAsync( CancellationToken ct )
+    /// <summary>Reads the package and its documents; a document that <paramref name="known"/> holds is taken over rather than parsed.</summary>
+    private async Task LoadPackageAsync( IReadOnlyDictionary<string, ContentDocument>? known, CancellationToken ct )
     {
         if ( !Resources.TryGetValue( EpubFormat.ContainerPath, out var container ) )
         {
@@ -157,7 +159,7 @@ public sealed partial class Book
             }
             if ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
                 continue;
-            await AddDocumentAsync( path, Decode( content ), ct ).ConfigureAwait( false );
+            await AddAsync( path, content, true ).ConfigureAwait( false );
         }
         if ( Documents.Count == 0 )
         {
@@ -172,8 +174,55 @@ public sealed partial class Book
             var path = ResolvePath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
             if ( !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )
                 continue;
-            await AddDocumentAsync( path, Decode( content ), ct, false ).ConfigureAwait( false );
+            await AddAsync( path, content, false ).ConfigureAwait( false );
         }
+
+        return;
+
+        async Task AddAsync( string path, ImmutableArray<byte> content, bool inSpine )
+        {
+            if ( known?.TryGetValue( path, out var document ) == true )
+            {
+                AddParsedDocument( document, inSpine );
+                return;
+            }
+
+            await AddDocumentAsync( path, Decode( content ), ct, inSpine ).ConfigureAwait( false );
+        }
+    }
+
+    /// <summary>
+    /// The book as it reads with other text in some of its files (#463). It shares every document that stays the same with this book, so the result
+    /// is only read and never edited.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The text of the package names no readable document.</exception>
+    public async Task<Book> ReadWithAsync( IReadOnlyDictionary<string, string> sources, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( sources );
+        var documents = AllDocuments.ToDictionary( document => document.Path, StringComparer.Ordinal );
+        foreach ( var ( path, source ) in sources.Where( entry => documents.ContainsKey( entry.Key ) ) )
+        {
+            documents[ path ] = await ParseContentAsync( path, source, ct ).ConfigureAwait( false );
+        }
+
+        var book = new Book
+        {
+            Name = Name,
+            SourcePath = SourcePath,
+            IsEpub = IsEpub,
+            Resources = ResourceMap.Restore( Resources.Snapshot().SetItems( sources.Select( entry =>
+                KeyValuePair.Create( entry.Key, ImmutableCollectionsMarshal.AsImmutableArray( Encoding.UTF8.GetBytes( XmlSyntax.NormalizeEncoding( entry.Value ) ) ) ) ) ) )
+        };
+        if ( IsEpub )
+        {
+            await book.LoadPackageAsync( documents, ct ).ConfigureAwait( false );
+        }
+        else
+        {
+            book.AddParsedDocument( documents[ Documents[ 0 ].Path ], true );
+        }
+
+        return book;
     }
 
     /// <summary>Derives <see cref="Metadata"/> from the package document, after loading and after every metadata edit.</summary>
@@ -209,7 +258,7 @@ public sealed partial class Book
         };
         if ( epub )
         {
-            await book.LoadPackageAsync( ct ).ConfigureAwait( false );
+            await book.LoadPackageAsync( null, ct ).ConfigureAwait( false );
         }
         else
         {
