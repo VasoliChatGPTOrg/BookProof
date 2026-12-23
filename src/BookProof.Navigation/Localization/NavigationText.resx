@@ -219,12 +219,6 @@
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>There is no later place in the contents history.</value>
   </data>
-  <data name="ReadPreviousHeading" xml:space="preserve">
-    <value>Previous heading</value>
-  </data>
-  <data name="ReadNextHeading" xml:space="preserve">
-    <value>Next heading</value>
-  </data>
   <data name="NoPreviousHeading" xml:space="preserve">
     <value>There is no earlier heading in this book.</value>
   </data>

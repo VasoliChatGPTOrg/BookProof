@@ -4,11 +4,15 @@ namespace Vipl.BookProof.Navigation;
 
 /// <summary>Navigate note references with the active renderer's position model, independently of editing.</summary>
 /// <param name="current">The session that is being read.</param>
+/// <param name="place">The document that is being read and the source offset in it (#414).</param>
 /// <param name="source">The paragraphs of a document in its current revision.</param>
 /// <param name="open">Opens a place while the request holds. The last argument says whether it goes to the top of the view, as the target of a link does.</param>
 /// <param name="report">Tells the reader where a move led.</param>
-public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
-    Func<DocumentLocation, Func<bool>, bool, Task> open, Action<string> report )
+public sealed class NoteNavigator( Func<EditingSession?> current,
+    Func<( SourceBuffer Buffer, int Offset )?> place,
+    Func<SourceBuffer, DesignDocument> source,
+    Func<DocumentLocation, Func<bool>, bool, Task> open,
+    Action<string> report )
 {
     private ( EditingSession Session, SourceBuffer Buffer, Book Book )? ActiveDocument() =>
         current() is { ActiveBuffer: { } buffer } session && session.BookFor( buffer.Side ) is { } book ? ( session, buffer, book ) : null;
@@ -47,29 +51,21 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
     }
 
     /// <summary>
-    /// Moves to the next or previous note reference of the active book, in reading order across its documents. It reads the
-    /// current DOM only and changes neither a draft nor the history.
+    /// Moves to the note reference of the active book that follows or precedes the place being read, in reading order across its documents. It reads the current DOM only and changes neither
+    /// a draft nor the history.
     /// </summary>
     public async Task MoveAsync( bool forward )
     {
         if ( ActiveDocument() is not { } active )
             return;
-        var ( session, buffer, book ) = active;
+        var ( session, opened, book ) = active;
+        var ( buffer, offset ) = place() ?? ( opened, 0 );
         var model = source( buffer );
-        var view = session.Workspace.ViewFor( buffer.Side, buffer.Path );
-        var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null )
-            .Select( reference => ( Reference: reference, Offset: model.CurrentSourceOffset( reference ) ) )
-            .Where( entry => entry.Offset is not null )
-            .OrderBy( entry => entry.Offset )
-            .ToArray();
-        // After a move the reading position names the reference itself; otherwise the caret or selection decides.
-        var reached = here.FirstOrDefault( entry => view.Position?.ElementId is { Length: > 0 } id && entry.Reference.Id == id );
-        var position = view.Selection?.Active ?? view.Position;
-        var caret = reached.Reference is not null ? reached.Offset
-            : position is null ? 0 : position.SourceOffset ?? model.SourceOffsetAtLocation( position ) ?? 0;
+        // A place inside a reference, such as the one that a move has reached, is neither before it nor after it.
+        var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null ).Select( reference => ( Reference: reference, Range: model.CurrentSourceRange( reference ) ) );
         var inDocument = forward
-            ? here.FirstOrDefault( entry => entry.Offset > caret ).Reference
-            : here.LastOrDefault( entry => entry.Offset < caret ).Reference;
+            ? here.FirstOrDefault( entry => entry.Range?.Start > offset ).Reference
+            : here.LastOrDefault( entry => entry.Range?.End <= offset ).Reference;
         if ( inDocument is not null )
         {
             await GoToNoteAsync( session, book, buffer.Side, buffer.Path, inDocument );

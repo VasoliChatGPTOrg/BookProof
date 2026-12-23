@@ -219,12 +219,6 @@
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
   </data>
-  <data name="ReadPreviousHeading" xml:space="preserve">
-    <value>Prethodni naslov</value>
-  </data>
-  <data name="ReadNextHeading" xml:space="preserve">
-    <value>Sledeći naslov</value>
-  </data>
   <data name="NoPreviousHeading" xml:space="preserve">
     <value>U knjizi nema ranijeg naslova.</value>
   </data>

@@ -1,5 +1,4 @@
 using Avalonia.Input;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.DocumentSurfaces;

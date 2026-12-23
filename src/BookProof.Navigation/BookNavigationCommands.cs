@@ -21,8 +21,8 @@ public sealed class BookNavigationCommands( ReadingHistory history, HeadingNavig
     ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Headings { get; } = [
-        ( PreviousHeading, nameof( NavigationText.ReadPreviousHeading ), "chevron-left" ),
-        ( NextHeading, nameof( NavigationText.ReadNextHeading ), "chevron-right" )
+        ( PreviousHeading, "ReadPreviousHeading", "chevron-left" ),
+        ( NextHeading, "ReadNextHeading", "chevron-right" )
     ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> References { get; } = [
