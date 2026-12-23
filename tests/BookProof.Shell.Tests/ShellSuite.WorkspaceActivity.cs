@@ -122,7 +122,7 @@ public sealed partial class ShellSuite
         WorkProgress progress = new();
         NameScope names = new();
         StatusPanel status = new( names, new( [], _ => "" ), "", new TextBlock(), new TextBlock(), progress );
-        var report = names.Find<StackPanel>( "StudioWork" )!;
+        var report = names.Find<DockPanel>( "StudioWork" )!;
         var label = names.Find<TextBlock>( "StudioWorkLabel" )!;
         Assert.False( report.IsVisible );
         var canceled = 0;

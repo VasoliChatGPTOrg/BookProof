@@ -1,3 +1,5 @@
+using System.Globalization;
+using Vipl.BookProof.Shell.Status;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.GestureRecognizers;
@@ -280,26 +282,37 @@ internal sealed partial class SingleViewSuite
     } );
     }
 
-    internal void PhoneStatus()
+    internal void PhoneStatus( int width )
     {
-        TouchTest( 390,
+        TouchTest( width,
             844,
             true,
             ( view, _, studio ) =>
     {
+        // A workspace that opens over the text shows the reading position as well.
+        Wait( () => studio.ExecuteAsync( "workspace-styles" ) );
+        WaitForState( () => studio.PositionStatus is { IsEffectivelyVisible: true, Text.Length: > 0 }, () => "The status bar has no reading position" );
+        Settle( view );
         var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( StudioClasses.Status ) );
-        var texts = status.GetVisualDescendants()
-            .OfType<TextBlock>()
-            .Where( text => text is { IsEffectivelyVisible: true, Text.Length: > 0, Bounds: { Width: > 0, Height: > 0 } } )
-            .Select( text => ( text.Text, Bounds: new Rect( text.TranslatePoint( default, view )!.Value, text.Bounds.Size ) ) )
-            .ToArray();
-        var overlaps = texts.SelectMany( ( first, index ) => texts
-            .Skip( index + 1 )
-            .Where( second => first.Bounds.Intersect( second.Bounds ) is { Width: > TargetTolerance, Height: > TargetTolerance } )
-            .Select( second => first.Text + " / " + second.Text ) )
-            .ToArray();
-        Assert.True( overlaps.Length == 0, "Status texts overlap: " + string.Join( "; ", overlaps ) );
-        Assert.True( texts.All( text => text.Bounds.Right <= 390 + TargetTolerance ), "A status text runs past the phone's edge" );
+        StatusTexts.Check( view, status, "At rest", ( TextBlock ) studio.ValidationStatus.Content! );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}", "single-view", "light" );
+        using var work = studio.Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, () =>
+        {
+        } );
+        Settle( view );
+        StatusTexts.Check( view,
+            status,
+            "With running work",
+            ( TextBlock ) studio.ValidationStatus.Content!,
+            ( TextBlock ) studio.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "StudioWorkCancel" ).Content! );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-work", "single-view", "light" );
+        // A comparison adds the reviewed count, which a sweep of all commands found past the edge at 390 DIP.
+        Wait( () => studio.ExecuteAsync( "two-way" ) );
+        var reviewed = studio.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Name == "StudioStatusReviewed" );
+        WaitForState( () => reviewed is { IsVisible: true, Text.Length: > 0 }, () => "The comparison shows no reviewed count" );
+        Settle( view );
+        StatusTexts.Check( view, status, "In a comparison", ( TextBlock ) studio.ValidationStatus.Content!, reviewed );
+        report?.Add( view, $"single-view-status-{width}-{CultureInfo.CurrentUICulture.Name}-compare", "single-view", "light" );
     } );
     }
 
@@ -371,14 +384,20 @@ internal sealed partial class SingleViewSuite
     /// <summary>Waits until the active document has taken the zoom of the status slider, which applies it in the background.</summary>
     private static void WaitForActiveZoom( Avalonia.Controls.Window view, StudioWindow studio )
     {
+        WaitForState( () => Math.Abs( studio.State.ViewFor( studio.State.ActiveSide, studio.State.ActivePath! ).Zoom * DocumentViewState.PercentScale - studio.ZoomSlider.Value ) < 1,
+            () => "The active document did not take the zoom " + studio.ZoomSlider.Value + "%" );
+        Settle( view );
+    }
+
+    private static void WaitForState( Func<bool> reached, Func<string> missing )
+    {
         var deadline = DateTime.UtcNow.AddSeconds( 30 );
-        while ( Math.Abs( studio.State.ViewFor( studio.State.ActiveSide, studio.State.ActivePath! ).Zoom * DocumentViewState.PercentScale - studio.ZoomSlider.Value ) >= 1 )
+        while ( !reached() )
         {
-            Assert.True( DateTime.UtcNow < deadline, "The active document did not take the zoom " + studio.ZoomSlider.Value + "%" );
+            Assert.True( DateTime.UtcNow < deadline, missing() );
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );
         }
-        Settle( view );
     }
 
     private static void CheckTouchScrolling( Control surface )
