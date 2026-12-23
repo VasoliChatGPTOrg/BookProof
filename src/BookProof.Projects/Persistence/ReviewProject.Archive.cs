@@ -197,9 +197,7 @@ public sealed partial class ReviewProject
 
             _consumed.Add( name );
             await using var stream = await entry.OpenAsync( cancellationToken ).ConfigureAwait( false );
-            using var memory = new MemoryStream();
-            await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
-            return memory.ToArray();
+            return await DeclaredContent.ReadAsync( stream, entry.Length, name, cancellationToken ).ConfigureAwait( false );
         }
 
         internal async Task ReadAttachmentsAsync( Dictionary<string, ImmutableArray<byte>> attachments )
