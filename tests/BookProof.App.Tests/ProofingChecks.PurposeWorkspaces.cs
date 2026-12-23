@@ -33,7 +33,7 @@ public sealed partial class ProofingChecks
             {
                 studio.UpdateLayout();
                 var dock = studio.ToolDock!;
-                Assert.Empty( panes.Where( dock.IsHidden ) );
+                Assert.DoesNotContain( panes, dock.IsHidden );
                 Assert.True( dock.IsSelected( front ) && studio.InspectorHost.IsVisible && studio.DocumentHost.IsEffectivelyVisible, workspace + " does not show its panel beside the text" );
             }
         }
