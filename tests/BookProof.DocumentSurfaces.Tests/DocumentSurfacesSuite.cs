@@ -67,6 +67,29 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
         } ), "The declared book fonts were wrong: " + string.Join( "; ", declared ) );
     }
 
+    // #438 ("Re-anchor after reflow/document edits with ambiguous resolution"). A mark is found in the draft, but a Design page knew its blocks only by their
+    // place in the text that was opened, so typing earlier in the chapter moved every later mark by the length of what was typed.
+    [ Fact( DisplayName = "Design spans stay on their words when text is typed or deleted before them" ) ]
+    public void AnnotationSpansFollowTyping()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>First</p><p>Next words</p></body></html>";
+        var start = source.IndexOf( "words", StringComparison.Ordinal );
+        EditingSession session = new();
+        session.ChangeAnnotations( session.Workspace.Annotations,
+            [ ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", Side, First.Path, source, start, start + "words".Length, null, null ) ] );
+        SourceBuffer buffer = new( Side, First.Path, source, false );
+        using var document = new RenderedDesignDocument( buffer, null );
+        Assert.True( document.AnnotationSpans( session ) is [ { BlockIndex: 1, Start: 5, End: 10 } ] );
+        string[] typed = [ "First, and more text than before", "1", "First" ];
+        foreach ( var text in typed )
+        {
+            document.Model.ReplaceEditingText( document.Model.Blocks[ 0 ], text );
+            buffer.Update( document.Model.Source, false );
+            document.AcceptRevision();
+            Assert.True( document.AnnotationSpans( session ) is [ { BlockIndex: 1, Start: 5, End: 10 } ], $"The mark left its words after “{text}” was typed before them" );
+        }
+    }
+
     // #654 and #667. Preserve the ReviewSuite marker offsets and absence of synthetic pages.
     [ Fact( DisplayName = "Printed page breaks come only from the book's markers and stand at the text before them in their block" ) ]
     public void HonorsPrintedPageBreaks()

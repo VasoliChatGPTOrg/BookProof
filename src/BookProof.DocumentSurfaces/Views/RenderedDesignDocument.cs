@@ -88,7 +88,7 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         if ( _projection is { } cached && cached.Annotations == workspace.Annotations && cached.BookName == name )
             return cached.Spans;
         var marks = ReadingAnnotations.In( workspace.Annotations, Buffer.Side, Buffer.Path, name );
-        _projection = new( workspace.Annotations, name, [ .. AnnotationSpan.Project( Model, Buffer.Side, Buffer.Path, marks ) ] );
+        _projection = new( workspace.Annotations, name, [ .. AnnotationSpan.Project( Model, marks ) ] );
         return _projection.Spans;
     }
 
