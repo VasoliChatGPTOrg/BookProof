@@ -93,6 +93,17 @@ public sealed class SemanticImpactTests
                 item => item.Id.Contains( "M:A.Value", StringComparison.Ordinal ) );
     }
 
+    // #675 and #703. A dialog setter restricted to initialization changes the binary contract of derived views.
+    [ Fact ]
+    public void InitOnlySetterInvalidatesConsumers()
+    {
+        var mutable = Index( "public class View { public bool Resize { get; protected set; } }" );
+        var initial = Index( "public class View { public bool Resize { get; protected init; } }" );
+        var before = Assert.Single( mutable.Symbols, symbol => symbol.Id.EndsWith( "P:View.Resize", StringComparison.Ordinal ) );
+        var after = Assert.Single( initial.Symbols, symbol => symbol.Id == before.Id );
+        Assert.NotEqual( before.Contract, after.Contract );
+    }
+
     // #703. A newly applicable overload or an extension method can change binding without editing the caller.
     [ Fact ]
     public void IndexIncludesOverloadCandidatesAndReducedExtensionOrigin()
