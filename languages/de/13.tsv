@@ -11,7 +11,7 @@
 3611	In jeder Quelle anzeigen
 3612	Wählen Sie zuerst eine Zeile des Vergleichs aus.
 3613	Das Projekt wurde geändert, während der Ausgabenvergleich geöffnet war. Öffnen Sie ihn erneut.
-3614	{0} wurde seit dem Vergleich geändert und blieb unverändert stehen.
+3614	{0} wurde seit dem Vergleich geändert und wurde nicht angetastet.
 3615	{0} wird nicht angezeigt; blenden Sie den Bereich ein, um den Treffer zu sehen.
 3616	{0} hat dort einen ausstehenden Entwurf; wenden Sie ihn zuerst an oder verwerfen Sie ihn.
 3617	{0} wird in {1} angezeigt.
@@ -31,7 +31,7 @@
 3631	Dieses Dokument gehört nicht zur Lesereihenfolge (Spine) des Buches, daher würde eine Zitation darin weder nummeriert noch im Literaturverzeichnis aufgeführt. Fügen Sie die Zitation in einem Spine-Dokument hinzu.
 3632	Wenden Sie den Entwurf von {0} an oder verwerfen Sie ihn, bevor Sie die Zitationen aktualisieren; die Aktualisierung schreibt dieses Dokument neu.
 3633	Das Buch hat keine Zitationen in der Lesereihenfolge und kein erzeugtes Literaturverzeichnis, daher gibt es nichts zu aktualisieren. Fügen Sie zuerst Zitationen hinzu oder verknüpfen Sie sie.
-3634	Das Buch oder seine Zitationen wurden nach der Vorschau der Aktualisierung geändert. Aktualisieren Sie erneut, um die jetzigen Änderungen zu prüfen.
+3634	Das Buch oder seine Zitationen wurden nach der Vorschau der Aktualisierung geändert. Aktualisieren Sie erneut, um die aktuellen Änderungen zu prüfen.
 3635	Der Zitierstil gibt für diese Datensätze keinen Text aus. Wählen Sie andere Datensätze oder ergänzen Sie deren Metadaten.
 3636	Nur eine Auswahl innerhalb eines Absatzes, die ganze Inline-Elemente ohne IDs und keinen Zitationstext enthält, kann ersetzt werden. Fügen Sie die Zitation stattdessen am Textcursor hinzu.
 3637	Der Zitierstil „{0}“ des Projekts ist in diesem BookProof nicht verfügbar. Wählen Sie einen anderen Stil; der Zitationstext im Buch ist unverändert.
@@ -60,7 +60,7 @@
 3660	Die CSL-Version „{0}“ wird nicht unterstützt; wählen Sie einen CSL-1.0-Stil.
 3661	Mehr als {0} zitierte Einträge können nicht auf einmal ausgegeben werden.
 3662	Mehr als {0} bibliografische Einträge können nicht auf einmal ausgegeben werden.
-3663	{0} wird bei „{1}“ auf der PDF-Seite {2} hinzugefügt.
+3663	{0} wird bei „{1}“ auf PDF-Seite {2} hinzugefügt.
 3664	Aus den Marken des Buches importiert: hinzugefügt: {0}, bereits erfasst: {1}, stimmen mit vorhandenen Stellen überein: {2}, widersprechen ihnen: {3}, nicht zugeordnet: {4}, keine Bezeichnungen des Schemas: {5}.
 3665	Bereiche, die ohne ihr Ende hinzugefügt wurden, weil es nicht verankert werden konnte: {0}.
 3666	Verweismarken, die andere Schemas nennen ({1}): {0}.
@@ -120,15 +120,15 @@
 3720	Wählen Sie den zu zitierenden Text in einem Revisionsdokument der Lesereihenfolge aus, ohne ein Tag zu zerteilen.
 3721	Die Referenzsysteme des Projekts verwenden die Formatversion {0}; dieses BookProof liest Version {1}. Öffnen Sie das Projekt in einem neueren BookProof.
 3722	Eine Parallelstelle verbindet Textstellen zweier verschiedener Werke. Bestätigen Sie für zwei Schemas eines Werks stattdessen eine Entsprechung.
-3723	Der bestätigte Prüfstapel wurde geändert. Rufen Sie die Vorschau seines jetzigen Umfangs erneut auf.
+3723	Der bestätigte Prüfstapel wurde geändert. Rufen Sie die Vorschau seines aktuellen Umfangs erneut auf.
 3724	Wählen Sie eine Quelltextdatei für diesen Prüfstapel aus.
 3725	Öffnen Sie ein Original und eine Revision, bevor Sie eine Änderung prüfen.
-3726	Die Sitzung wurde während der Korrektur des Unterschieds geändert. Ihre jetzige Arbeit bleibt erhalten; vergleichen Sie erneut.
+3726	Die Sitzung wurde während der Korrektur des Unterschieds geändert. Ihre aktuelle Arbeit bleibt erhalten; vergleichen Sie erneut.
 3727	Diese Änderung reicht über XHTML-Dokumentgrenzen hinweg. Bearbeiten Sie die betroffenen Dokumente einzeln.
 3728	Diese Änderung ist veraltet; vergleichen Sie erneut.
 3729	Diese Änderung betrifft nur erzeugte Blocktrenner. Bearbeiten Sie stattdessen den umgebenden Text.
 3730	Diese Revisionsentscheidungen annehmen
-3731	+
+3731	+ 
 3732	Alle Arten
 3733	Alle
 3734	Hinzugefügt
@@ -138,7 +138,7 @@
 3738	Absatzstruktur
 3739	Zeichensetzung
 3740	Semantische Struktur
-3741	Stil
+3741	Formatierung
 3742	Text
 3743	Geändert
 3744	Der zugeordnete Text hat verschiedene Block-Tags. Die semantische Rolle wurde geändert; die Absicht des Autors muss noch geprüft werden.
@@ -190,7 +190,7 @@
 3790	Schreibgeschützte Übersicht der Belege aus den übernommenen Quelltexten. Möglicherweise fehlende Wörter müssen geprüft werden. Änderungen an Inline-Formatierung und CSS-Quelltext belegen keinen sichtbaren Fehler. Absatzbelege lassen Dateigrenzen außer Acht. Text und Struktur folgen dem ausgewählten Vergleichsumfang; Befunde zu Seiten, Anmerkungen und Metadaten sind ebenfalls enthalten. Ausstehende Entwürfe sind ausgeschlossen.
 3791	Beobachtungen: {0} · Textumfang: {1}
 3792	Unbekannte Ressource
-3793	Der Vergleich beschreibt die jetzigen übernommenen Quelltexte.
+3793	Der Vergleich beschreibt die aktuellen übernommenen Quelltexte.
 3794	Der Vergleich beschreibt übernommene Quelltexte; Entwürfe der Revision stehen aus und wurden nicht verglichen.
 3795	 · übernommen / Entwürfe ausstehend
 3796	Der übernommene Quelltext wurde geändert. Der Vergleich ändert sich beim Aktualisieren.
@@ -217,18 +217,18 @@
 3817	Zeichensetzung
 3818	Vorherige Änderung
 3819	Vorherige Datei
-3820	−
+3820	− 
 3821	Auf den Originaltext zurückgesetzt: {0}; dort gibt es keinen Unterschied mehr
 3822	Wiederhergestellt
 3823	Sichtbare Änderungsblöcke: {0}; neue Entscheidungen: {1}; bereits geprüft: {2}; Dateien: {3}; ausgeschlossene Änderungsblöcke: {4}.
 3824	Ausgeschlossene ausstehende Quelltextentwürfe: {0}. „Rückgängig“ folgt den Regeln des gemeinsamen Verlaufs von Entwürfen und Revision.
 3825	{0} · sichtbare Änderungsblöcke: {1} · neue Entscheidungen: {2}
 3826	Dateien in diesem Stapel
-3827	Nur Änderungsblöcke in den aufgeführten Dateien, die den jetzigen Filtern der Änderungen entsprechen, sind enthalten. Dieser Umfang hängt nicht vom sichtbaren Ausschnitt des Editors ab. „Annehmen“ behält den Text der Revision und erfasst die Entscheidungen, ohne Quelltext zu kopieren. Der ganze Stapel ist ein übernommener Schritt; „Rückgängig“ nimmt nur dessen Entscheidungen zurück und lässt spätere Entscheidungen außerhalb des Stapels bestehen.
-3828	Umfang: nur die in der Liste „Änderungen“ ausgewählten Änderungen, die die jetzigen Filter anzeigen.
+3827	Nur Änderungsblöcke in den aufgeführten Dateien, die den aktuellen Filtern der Änderungen entsprechen, sind enthalten. Dieser Umfang hängt nicht vom sichtbaren Ausschnitt des Editors ab. „Annehmen“ behält den Text der Revision und erfasst die Entscheidungen, ohne Quelltext zu kopieren. Der ganze Stapel ist ein übernommener Schritt; „Rückgängig“ nimmt nur dessen Entscheidungen zurück und lässt spätere Entscheidungen außerhalb des Stapels bestehen.
+3828	Umfang: nur die in der Liste „Änderungen“ ausgewählten Änderungen, die die aktuellen Filter anzeigen.
 3829	Umfang: sichtbare Änderungsblöcke, die in {0} verankert sind. Die Revision bleibt erhalten.
 3830	Vorschau der Revisionsentscheidungen im Stapel
-3831	Umfang: die Liste „Änderungen“ nach den jetzigen Filtern, über alle aufgeführten Dateien.
+3831	Umfang: die Liste „Änderungen“ nach den aktuellen Filtern, über alle aufgeführten Dateien.
 3832	Prüfung des ganzen Buches
 3833	Prüffilter
 3834	Geprüft
@@ -283,10 +283,10 @@
 3883	Die Änderungsblöcke der Vorschau sind bereits geprüft. Es wurde kein neuer Rückgängig-Schritt hinzugefügt.
 3884	Prüffilter: {0}; Suche: {1}; Textumfang: {2}.
 3885	keine
-3886	Vergleichsinhalt: {0}. Änderungen in der jetzigen Liste: {1}. Dieser Stapel enthält auch Änderungen, die die Filter der Liste ausblenden.
+3886	Vergleichsinhalt: {0}. Änderungen in der aktuellen Liste: {1}. Dieser Stapel enthält auch Änderungen, die die Filter der Liste ausblenden.
 3887	Revision beibehalten; die Prüfentscheidung ist erfasst.
 3888	Diese Änderung der Revision ist bereits geprüft.
-3889	Manuell mit der PDF-Seite {0} abgeglichen · {1:yyyy-MM-dd HH:mm} UTC
+3889	Manuell mit PDF-Seite {0} abgeglichen · {1:yyyy-MM-dd HH:mm} UTC
 3890	Der frühere PDF-Abgleich ist für diese Änderung oder ihren Kontext veraltet. Gleichen Sie nach einem Blick auf den Scan erneut ab.
 3891	{0}: {1}
 3892	Vergleich der übernommenen Quelltexte · Entwürfe der Revision nicht zugeordnet

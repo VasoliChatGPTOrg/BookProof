@@ -262,7 +262,7 @@
 562	Kildekoden er endret. Ingenting ble erstattet. Forhåndsvis på nytt: {0}
 563	Kildekoden er endret siden søket. Kjør Finn på nytt: {0}
 564	Dette treffet i vist tekst omfatter et generert skilletegn eller en tekstgrense som er ufullstendig eller ikke støttes. Merk hel tekst innenfor én fil, og prøv på nytt.
-565	Aktiv kilde.
+565	Aktiv kilde. 
 566	{0} · {1} · {2} · {3}
 567	Loddrette prikkede linjer markerer innhold uten motstykke. Vannrette prikkede linjer markerer mellomrom som er lagt til for å stille samsvarende tekst på linje.
 568	Bokbilde
@@ -274,7 +274,7 @@
 574	Teksten i avsnittet
 575	Områder med direkte formatering: {0}
 576	Linjal i dokumentvisningen, i CSS-piksler
-577	Utkast som ikke er tatt i bruk.
+577	Utkast som ikke er tatt i bruk. 
 578	Klikk der du vil skrive, eller trykk F2 for å redigere den merkede teksten.
 579	Velg dette bildet, og bruk deretter Sett inn eller rediger bilde for å endre kilden og den tilgjengelige beskrivelsen.
 580	{0} · tykkelse {1} · bredde {2} · {3} · glyfer: {4:N0}
@@ -282,7 +282,7 @@
 582	skrå
 583	rett
 584	{0} × {1} piksler
-585	Ugyldig utkast som ikke er tatt i bruk.
+585	Ugyldig utkast som ikke er tatt i bruk. 
 586	Ingen forhåndsvisning for denne typen ressurs.
 587	Åpne i Kode
 588	Merk og kopier tekst. Denne kilden kan ikke endres.

@@ -94,7 +94,7 @@
 694	{0} · Forhåndsvisningen viser den seneste gyldige XHTML. Ret fejlene i kildeteksten for at fortsætte i Design.
 695	Skrivebeskyttet original · {0}. Markér tekst for at kopiere med {1} eller genvejsmenuen. Bogens indhold kan ikke redigeres her.
 696	Markér afsnit
-697	Aktivt dokument.
+697	Aktivt dokument. 
 698	{0} · {1}
 699	Luk {0}
 700	Luk dokument
@@ -109,7 +109,7 @@
 709	Flyt fane til venstre
 710	Flyt fane til højre
 711	{0} er flyttet til fane {1} · kladder er bevaret
-712	Fastgjort.
+712	Fastgjort. 
 713	Skrivebeskyttet. Markér og kopier tekst.
 714	Vis i Ressourcer
 715	Del nedad
@@ -139,7 +139,7 @@
 739	Ressourcegrænse i {0}: {1}
 740	revision
 741	 · Kildedokument
-742	Aktiv visning.
+742	Aktiv visning. 
 743	 (aktiv)
 744	Vis den aktuelle ressource som kildetekst.
 745	Vis bogen med understøttet typografi og farver. Åbn Kode eller Delt for at se al XHTML og CSS. Bogens scripts køres ikke i Design.

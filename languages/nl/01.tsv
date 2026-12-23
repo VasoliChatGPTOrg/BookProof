@@ -56,7 +56,7 @@
 56	afgewezen
 57	Voorgestelde wijzigingen
 58	Bron met de geaccepteerde wijzigingen
-59	Bron ervoor
+59	Bron vóór de wijzigingen
 60	Wijziging {0} van regel “{1}” in {2} is {3}.
 61	Wijziging {0} van regel “{1}” in {2} is {3}. De wijziging leest tekst die door de wijzigingen {4} wordt geschreven. Daarom wordt ze alleen samen met die wijzigingen geaccepteerd en weergegeven op de plaats van hun oorspronkelijke tekst.
 62	Selecteer een wijziging om de bron ervoor en erna te vergelijken.
@@ -112,8 +112,8 @@
 112	gemiddelde zekerheid
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Stelt reparaties van OCR-tekst voor in alle inhoudsdocumenten van de Revisie. Elke regel is uit totdat u die inschakelt, en stelt alleen een wijziging voor waar de aanwijzingen dat rechtvaardigen. Noten, koppelingen en lege markeringstekens met een betekenis blijven behouden. Een voorbeeld leest kopieën van de Revisie en de geldige concepten. Beoordeel elk voorstel met de aanwijzingen en pas daarna de geaccepteerde voorstellen toe als één stap, die u met Ongedaan maken terugdraait. Het Origineel wordt nooit gewijzigd.
 119	ASCII-spelling (met verlies)
@@ -140,11 +140,11 @@
 140	De opties zijn na het voorbeeld gewijzigd. Geef het voorbeeld opnieuw weer om de wijzigingen met deze opties te zien.
 141	Voorgestelde wijzigingen: {0}. Gewijzigde documenten: {1}. Ongewijzigd gelaten plaatsen: {2}.
 142	Instellingen vastleggen
-143	geen einde
+143	geen pagina-einde
 144	pagina-einde ervoor
 145	begint op een rechterpagina
 146	begint op een linkerpagina
-147	 /
+147	 / 
 148	Overeenkomst {0}: {1} in {2}, regel {3}, kolom {4}, element <{5}>, anker #{6}. De bron wordt weergegeven zoals geschreven; het boek wordt niet gewijzigd.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Geef het voorbeeld weer om te zien wat met de instellingen overeenkomt. Een voorbeeld wijzigt niets.
@@ -168,7 +168,7 @@
 168	{0} (bouwt voort op een afgewezen wijziging)
 169	{0} (nieuw)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Documenten die het plan wijzigt
 173	Voorgestelde wijzigingen
 174	Niet meer voorgesteld na een eerdere afwijzing: {0}
@@ -273,7 +273,7 @@
 273	Kies een .epub-bestemming voor de beoordeelde kopie.
 274	CSS-syntaxis
 275	Het document overschrijdt de limiet van 64 MiB.
-276	Dubbel EPUB-bestand: {0}
+276	Dubbel boekbestand in de EPUB: {0}
 277	Dubbel boekbestand: {0}
 278	De EPUB overschrijdt de limiet voor de uitgepakte grootte.
 279	De EPUB heeft geen leesbare XHTML-documenten in de leesvolgorde.

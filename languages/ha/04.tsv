@@ -1,0 +1,300 @@
+901	{0} ita ce kaɗai takarda a jerin karatu.
+902	Takardar fakiti ba ta da ɓangaren {0}.
+903	Takardar kewayawa ta canza kafin a aiwatar da jerin shafuka; sake buɗe jerin shafuka.
+904	Kewayawar page-list ba ta da jeri mai lamba da za a gyara.
+905	Takardar kewayawa ta canza kafin a aiwatar da jadawalin abubuwan ciki. Sake buɗe Abubuwan ciki.
+906	Wannan EPUB ba shi da takardar kewayawa ta EPUB 3 da za a gyara.
+907	Shigar da shaidar ganewa; EPUB yana buƙatar ɗaya.
+908	Shigar da take; EPUB yana buƙatar ɗaya.
+909	“{0}” ba ingantaccen ID na XML ba ne.
+910	Abu fiye da ɗaya yana amfani da ID {0}.
+911	Ba za a iya aiwatar da {0} ba: {1}
+912	“{0}” ba nauʼin kafofi ba ne.
+913	Abu na XHTML kaɗai zai iya zama takardar kewayawa.
+914	Abu ɗaya kaɗai zai iya zama takardar kewayawa.
+915	{0} ba shi da ƙima ɗaya da za a gyara; an bar shi yadda yake.
+916	{0} ba zai iya zama wofi ba; BookProof yana riƙe da bayanan meta da ke akwai maimakon cire su.
+917	{0} yana ɗauke da haruffan da XML ba zai iya riƙewa ba.
+918	Hotunan PNG, JPEG, GIF da WebP da fontocin TrueType, OpenType, WOFF da WOFF2 kaɗai za a iya maye gurbinsu; {0} nauʼin {1} ne.
+919	Fayil ɗin {0} ba shi da ɓangare mai ID “{1}”.
+920	Fayil ɗin {0} ba ya cikin littafin.
+921	Manifest bai jera wannan fayil ba.
+922	Abin jerin karatu {0} ba takardar XHTML mai karantuwa ba ne.
+923	Jerin karatu ya ambaci abu “{0}”, wanda manifest bai jera ba.
+924	Jerin karatu ya ambaci {0} fiye da sau ɗaya.
+925	Furofayil ɗin tantancewa mai aiki bai yarda da bayanan meta na {0} ba.
+926	Fakitin ya canza kafin a aiwatar da gyaran manifest; sake buɗe manifest.
+927	Bayanan meta na fakiti sun canza kafin a aiwatar da gyaran. Sake buɗe Bayanan meta.
+928	Takardar fakiti ba ta da ɓangaren metadata.
+929	Dole madadi kada ya wuce iyakar fayil ta 64 MiB.
+930	Madadin nauʼin {0} ne, amma {1} nauʼin {2} ne. Zaɓi fayil na nauʼi ɗaya don isharorinsa da shigarwarsa a manifest su kasance daidai.
+931	Madadin yana da baitoci iri ɗaya da {0}; ba a canza komai ba.
+932	Zaɓi hoton PNG, JPEG, GIF ko WebP, ko font na TrueType, OpenType, WOFF ko WOFF2 a matsayin madadi.
+933	Gyararre ya canza kafin a maye gurbin {0}. Sake zaɓar madadin.
+934	Ƙara shigarwa
+935	Ƙara shafi
+936	Aiwatar
+937	Aiwatar da manifest
+938	Aiwatar da bayanan meta
+939	Aiwatar da jerin shafuka
+940	Aiwatar da abubuwan ciki
+941	An matsar da abun cikin zuwa {0} tare da mahaɗansa. Warware yana mayar da shi.
+942	Hoton da aka zaɓa zai sami halayyar bango ta EPUB; sauran wuraren amfaninsa a rubutu da baitocinsa ba za su canza ba.
+943	Hoton bango
+944	Littafin bai ambaci hoton bango ba.
+945	Bayanan meta na littafi
+946	Gina daga alamomin shafi
+947	Lakabi
+948	Shigarwa {0}: {1}
+949	Makoma
+950	(babu lakabi)
+951	{0}, matsayi {1}, {2}. {3}
+952	{0} · kafin shigarwar baya a jerin karatu
+953	{0}
+954	{0} · jerin karatu {1}
+955	Bangon yanzu: {0}
+956	Take
+957	An ƙara abun cikin {0} a ƙarshen {1}, kuma kowane mahaɗi zuwa gare shi yana biye. Warware yana sake raba su.
+958	Gyara jadawalin abubuwan ciki
+959	Sunan fayil
+960	Yi amfani da haruffa, lambobi, karan ɗori, alamar _ da ɗigo. Fayil da aka sake wa suna yana zama a foldarsa kuma yana riƙe da ƙarshen sunansa, ana kuma sabunta kowane mahaɗi zuwa gare shi a tafi ɗaya.
+961	Shigo da fayil ɗin hoto…
+962	Tura ciki
+963	Gyara ID, nauʼoʼin kafofi da halaye. Ana maye gurbin ID da aka canza a jerin karatu da sauran isharorin fakiti; sake sunan fayil don canza href ɗinsa.
+964	ID
+965	Nauʼin kafofi
+966	Halaye
+967	Abubuwa: {0}; masu matsala: {1}.
+968	Haɗa takardar da aka zaɓa da ta gaba
+969	Haɗa da takarda ta gaba
+970	Marubuci
+971	Ana rubuta ƙimomin da suka canza a fakiti a tafi ɗaya, wanda Warware ke mayarwa. Ana riƙe kowane sauran ɓangaren bayanan meta, siffa da ƙarin bayani, kuma ba a cire komai.
+972	Shaidar ganewa
+973	An bari yadda yake: {0}
+974	Harshe (BCP 47)
+975	Take
+976	Matsar zuwa takarda ta gaba
+977	Matsar zuwa takarda ta baya
+978	Matsa ƙasa
+979	Matsa sama
+980	Matsar da yankunan da aka zaɓa zuwa takarda ta gaba
+981	Matsar da yankunan da aka zaɓa zuwa takarda ta baya
+982	Sauran bayanan meta
+983	Fito waje
+984	Kowane jere yana ambaton shafin da aka buga sau ɗaya kuma yana haɗa shi da alamar shafinsa bisa jerin karatu. Ba a canza jadawalin abubuwan ciki da jerin karatu ba.
+985	Lakabin shafi
+986	Shafuka: {0}; masu matsala: {1}.
+987	Mahaɗin alamar shafi
+988	Cire
+989	Cire
+990	Bangon littafi
+991	Ƙirƙiri jadawali
+992	Manifest
+993	Jerin shafuka
+994	Raba kafin wannan yanki
+995	Raba {0} kafin yankin da aka zaɓa zuwa sabuwar takarda
+996	Yankunan takardar
+997	karyayyun mahaɗai: {0}
+998	Daftarin {0} yana da kuskure. Ana nuna rubutunsa na ƙarshe mai inganci.
+999	Ba za a iya karanta daftarin fakiti ba, don haka ana nuna tsarin da aka aiwatar: {0}
+1000	harshe {0}
+1001	{0} a cikin {1}
+1002	Mahaɗan fayil ɗin
+1003	Matsala ta gaba
+1004	Zaɓi takarda don ganin yankunanta.
+1005	Littafin ba shi da jadawalin abubuwan ciki.
+1006	Babu mahaɗin da ya haɗa wannan fayil da wani.
+1007	a wajen babban jerin karatu
+1008	An buɗe {0}.
+1009	Taƙaitaccen tsarin littafi
+1010	Jadawalin abubuwan ciki
+1011	Gyara manifest
+1012	Gyararre ba shi da abubuwan tsari.
+1013	Je zuwa
+1014	Fayiloli (manifest)
+1015	{0} — matsala: {1}
+1016	Jerin karatu (spine)
+1017	{0}. {1}
+1018	Shigarwar abubuwan ciki: {0}; takardu a jerin karatu: {1}; fayiloli: {2}; matsaloli: {3}.
+1019	Tsari
+1020	{0} ya canza tun da aka karanta shi, don haka ba a buɗe komai ba.
+1021	Ana karanta tsarin littafin…
+1022	take “{0}”
+1023	{0} yana amfani da shi ({1})
+1024	Yana amfani da {0} ({1})
+1025	Jadawalin abubuwan ciki
+1026	Kowace shigarwa tana kaiwa takardar jerin karatu ko ɗaya daga cikin kanun rubutunta. Shigarwa za ta iya zurfafa da matsayi ɗaya kawai fiye da wadda ke gabanta, kuma ana yi wa shigarwar da ta riga ta bayanta a jerin karatu alama. Jerin toc kaɗai ake sake rubutawa, a tafi ɗaya, wanda Warware ke mayarwa.
+1027	Haɗa da kanun rubutu
+1028	Shigarwa suna fitowa daga kanun rubutu bisa jerin karatu, kuma suna buɗewa a editan jadawalin abubuwan ciki don bita. Lakabin shigarwar da ke akwai da ingantattun shigarwar hannu suna zama; ba a rubuta komai sai kun aiwatar.
+1029	Kanun rubutu 1 zuwa {0}
+1030	Yi amfani a matsayin bango
+1031	›
+1032	Ƙarin ɓangarori: {0}
+1033	Zaɓi {0}
+1034	Aiwatar ko yi watsi da daftarin takardar kewayawa kafin gyara jadawalin abubuwan ciki.
+1035	An saita bango zuwa {0}.
+1036	Gyararre ya canza yayin zaɓar bangon; sake zaɓarsa.
+1037	Ba a iya canza bangon ba.
+1038	An sabunta manifest; abubuwan da suka canza: {0}.
+1039	Ba a iya canza manifest ba.
+1040	Manifest bai canza ba.
+1041	Bayanan meta
+1042	An canza bayanan meta. Warware yana mayar da canjin, Ajiye kuma yana adana shi a aikin.
+1043	Ba a iya canza bayanan meta ba: {0}
+1044	Bayanan meta ba su canza ba.
+1045	Buɗe EPUB na Gyararre mai takardar kewayawa don gyara jadawalin abubuwan cikinsa.
+1046	An aiwatar da jerin shafuka; shafuka: {0}.
+1047	Ba a iya canza jerin shafuka ba.
+1048	Jerin shafuka bai canza ba.
+1049	An canza jadawalin abubuwan ciki. Warware yana mayar da canjin, Ajiye kuma yana adana shi a aikin.
+1050	Ba a iya canza jadawalin abubuwan ciki ba: {0}
+1051	Jadawalin abubuwan ciki bai canza ba.
+1052	{0} Kanun rubutu marasa ID da aka tsallake: {1}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nTabbatattun baitoci: {5:N0}\n\n{6}
+1054	Hotunan PNG, JPEG, GIF da WebP da fontocin TrueType, OpenType, WOFF da WOFF2 kaɗai za a iya maye gurbinsu.
+1055	Fayilolin littafin Asali karatu kawai ne.
+1056	Maye gurbin {0}
+1057	Maye gurbi yana riƙe da wannan hanya, isharorinta da shigarwarta a manifest; Warware yana maido da baitocin baya.
+1058	Ba a iya maye gurbin fayil ɗin littafin ba: {0}
+1059	{0} · {1} · bayanan meta na fayil a Mai dubawa
+1060	An maye gurbin {0} da baitoci {1:N0}; hanyarsa, isharorinsa da shigarwarsa a manifest ba su canza ba. Warware yana maido da baitocin baya.
+1061	Zaɓi hoto ko font na Gyararre a Littafi don maye gurbinsa.
+1062	Ƙara takarda
+1063	Nemo isharori
+1064	Matsar gaba a jerin karatu
+1065	Matsar baya a jerin karatu
+1066	Cire fayil
+1067	Sake sunan fayil
+1068	An ƙara {0}. Warware yana sake cire ta.
+1069	An matsar da {0} a jerin karatu. Warware yana mayar da ita.
+1070	Ba a aiwatar da aikin fayil ba: {0}
+1071	An cire {0} tare da shigarwarsa a manifest. Warware yana maido da shi.
+1072	An sake sunan {0} zuwa {1} tare da kowane mahaɗi zuwa gare shi. Warware yana maido da tsohon suna.
+1073	Sabuwar takarda
+1074	Raba {0} a siginar rubutu zuwa sabuwar takarda
+1075	An raba {0}; sauran yana ci gaba a {1}, wadda ke biye da ita a jerin karatu, kuma mahaɗai zuwa ID da aka matsar suna biye.
+1076	Tushen ko siginar rubutu ya canza yayin ba sabuwar takardar suna; ba a raba komai ba.
+1077	Maye gurbin hoto ko font da aka zaɓa
+1078	Buɗe EPUB na Gyararre don gyara bayanan meta na fakitinsa.
+1079	Aiwatar ko yi watsi da daftarin takardar fakiti kafin gyara bayanan meta.
+1080	Gyara bayanan meta na littafi
+1081	Ƙara takarda bayan wadda aka zaɓa
+1082	Sake sunan fayil ɗin da aka zaɓa
+1083	Cire fayil ɗin da aka zaɓa
+1084	Matsar da takardar da aka zaɓa gaba a jeri
+1085	Matsar da takardar da aka zaɓa baya a jeri
+1086	Buɗe EPUB na Gyararre don ƙara, sake suna, cire ko sake jera fayilolinsa.
+1087	Da farko zaɓi fayil na Gyararre a Littafi.
+1088	Yankan sashe
+1089	Nemo isharori zuwa fayil ɗin da aka zaɓa
+1090	Abin da aka gano yana faɗin abin da ya ɓace da inda yake; ba a ƙirƙirar bayani. Ana duba bambancin haske ga launukan da littafin ya bayyana; rubutu mara launi ana ɗaukarsa baƙi, shafi kuma fari. Ku duba rubutun da ke kan hotuna da launuka masu gani-har-ciki da ido.
+1091	Binciken samun dama: kurakurai {0}, gargaɗi {1}.
+1092	Kan rubutu da ya maimaitu a matsayi ɗaya
+1093	Kan rubutu wofi
+1094	{0} · {1} · {2} · {3}
+1095	Hoto mara madadin rubutu
+1096	Mahaɗi mara rubutu
+1097	Rubutu mai ƙarancin bambancin haske
+1098	Fakitin bai bayyana harshen littafin ba
+1099	Takardar ba ta bayyana harshe ba
+1100	Kan rubutu ya tsallake matsayi
+1101	SVG mara take ko lakabi
+1102	Tebur mara akwatunan kai
+1103	Duk rukunoni
+1104	Duk matakan tsanani
+1105	Ba da izinin siffofin style a cikin layi
+1106	Ba da izinin azuzuwan salon da aka ƙirƙira kuma aka tabbatar
+1107	Siffofi
+1108	Azuzuwa
+1109	Halayen CSS
+1110	Ɓangarori
+1111	Bayanan meta
+1112	Halayen bayanan meta
+1113	Aiwatar da furofayil
+1114	Toshe fitarwa yayin da tantancewa ke nuna kurakurai
+1115	Tabbataccen Gyararre
+1116	Tabbataccen Gyararre + binciken maʼana da na Asali
+1117	Cikakkun bayanai
+1118	Nazarin daftari bai yi nasara ba. {0}
+1119	Samfotin daftari · canje-canje {0} · kurakurai {1} · gargaɗi {2}
+1120	Samfotin daftari · kurakurai {0} · gargaɗi {1}
+1121	Kuskure
+1122	Kurakurai
+1123	Tace matsalolin tantancewa bisa rukuni
+1124	Tace matsalolin tantancewa bisa tsanani
+1125	Na yanzu
+1126	Ya tsufa
+1127	Rukuni
+1128	Tsanani
+1129	Hali
+1130	 · Gwaje-gwajen cikin BookProof · ba a gudanar da EPUBCheck ba
+1131	Ba a gano matsalar samun dama a XHTML na littafin ba.
+1132	Ba a tantance Gyararre ba.
+1133	Ba a tantance Gyararre ba
+1134	Buɗe Gyararre don tantance shi.
+1135	Buɗe tushen matsalar da aka zaɓa
+1136	Buɗe tushe
+1137	“{0}” a cikin {1} yana ɗauke da tazara; rubuta suna ɗaya a kowane layi.
+1138	Ba a tantance Gyararre ba tukuna.
+1139	Binciken samun dama
+1140	Bincika matsaloli
+1141	Tace teburin bisa rubutun abin da aka gano, ƙaʼida, tsanani, rukuni, hali ko wurin tushe.
+1142	Shawara
+1143	Shawarwari
+1144	{0}. Danna don tantance tabbataccen abun ciki da buɗe Tantancewa. Ana riƙe daftarorin da ke jira kuma ba a haɗa da su a wannan bincike.
+1145	{0} · ya shafi littafin gaba ɗaya
+1146	{0} · sigar aiki {1} · kurakurai {2} · gargaɗi {3}
+1147	Kurakurai {0} · gargaɗi {1}
+1148	Ba a tantance daftarori ba · binciken ƙarshe na tabbataccen abun ciki: {0}
+1149	Ba a tantance daftarori ba
+1150	Tantancewa ba ta yi nasara ba
+1151	Tantancewa ba ta yi nasara ba · babu sakamako · {0}
+1152	Tantancewa ba ta yi nasara ba · babu sakamako
+1153	CSS
+1154	Mahaɗai da ID
+1155	Tambura
+1156	Bayanan kula
+1157	Binciken Asali
+1158	Sauran
+1159	Fakiti
+1160	Shafuka
+1161	 · Ba a tantance daftarori ba (masu jira: {0}, marasa inganci: {1})
+1162	Tantancewa: babu Gyararre
+1163	Ana jiran tantancewa
+1164	 · Ba a tantance daftarori ba (masu jira: {0})
+1165	Kurakurai {0} · gargaɗi {1} · shawarwari {2}
+1166	Matsalolin tantancewa
+1167	Kurakurai, gargaɗi da shawarwari daga tabbataccen abun ciki. Danna Enter ko danna sau biyu don buɗe tushen da aka bincika. Ana riƙe daftarorin da ke jira.
+1168	Furofayil ɗin tantancewa
+1169	Tantancewa da Fitarwa suna duba Gyararre bisa wannan furofayil. Aiwatar da canji ana rubuta shi a wannan aiki kuma ana ajiye shi tare da shi; suna ɗaya a kowane layi.
+1170	Ƙaʼida: {0}
+1171	Tantancewa ta tsufa
+1172	 · Sakamakon ya tsufa; gudanar da Tantancewa
+1173	Sakamakon ya tsufa · gudanar da Tantancewa
+1174	Ba da izinin azuzuwa daga takardun salo na salailai masu suna da na tsarawa kai-tsaye da BookProof ya ƙirƙira kuma ba a canza su ba. Dole bayanansu su yi amfani da halayen CSS da wannan furofayil ya yarda da su. Farkon sunan aji kaɗai ba ya ba da izini.
+1175	Gargaɗi
+1176	Gargaɗi
+1177	Littafin ya canza bayan binciken; sake gudanar da shi.
+1178	Ba a iya buɗe matsalar tantancewa ba: {0}
+1179	Wannan ya shafi littafin gaba ɗaya, ba shi da wurin tushe ɗaya. Ku duba ƙaʼidarsa da cikakkun bayanansa.
+1180	Matsalar tantancewa ta tsufa; gudanar da Tantancewa kuma zaɓi abin da aka gano na yanzu.
+1181	Tushen tantancewa ya canza; gudanar da Tantancewa kafin zuwa wannan abin da aka gano.
+1182	Babu sakamakon tantancewa da aka ɗauka. Da farko gudanar da Tantancewa.
+1183	 · an ware daftarori
+1184	 · an nuna tsofaffin sakamakon tabbataccen abun ciki
+1185	An fitar da rahoton tantancewa a matsayin HTML
+1186	An fitar da rahoton tantancewa na JSON · {0} · sigar aikin da aka ɗauka {1}{2}{3}
+1187	Tushe ko sakamakon tantancewa ya canza yayin zaɓar makoma. Sake fitar da rahoton.
+1188	An fitar da rahoton tantancewa a matsayin rubutu
+1189	{0} {1}. Ba a rubuta wani fayil ba.
+1190	{0} {1}. Ba a rubuta wani fayil ba; duk daftarori suna nan suna jira.
+1191	{0} Ku duba matsalar tantancewa da aka zaɓa wadda ta shafi littafin gaba ɗaya. Ba a rubuta wani fayil ba.
+1192	Daftarin ya canza yayin buɗe kuskurensa. Sake gwada Ajiye ko Fitarwa da tushe na yanzu.
+1193	Fitar da rahoton tantancewa na HTML
+1194	Fitar da rahoton tantancewa na rubutu
+1195	Fitar da sakamakon tantancewa da aka ɗauka a matsayin JSON; ana bayyana faɗin aiki, siga, wurare, tsufa da daftarorin da aka ware. Wannan ba ya aiwatar da daftarori ko ajiye aikin.
+1196	Fitar da rahoto bai yi nasara ba: {0} Sake gwadawa idan kun shirya.
+1197	Fitar da rahoton tantancewa na JSON
+1198	Zaɓi makomar JSON, HTML ko rubutu don rahoton tantancewa.
+1199	Dole rahoton ya yi amfani da hanya dabam da ta Asali, Gyararre, PDF ko fayil ɗin aikin.
+1200	Tsanani|Ƙaʼida|Wuri|Saƙo|Cikakkun bayanai

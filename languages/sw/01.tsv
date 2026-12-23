@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Mistari mingine iliyobadilika ambayo haionyeshwi: {0}.
+5	Tumia katika awamu
+6	Limekubaliwa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Limekataliwa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	Badiliko {0} la kanuni “{1}” katika {2} {3}. Thamani halisi ya {4} kabla: {5}; baada: {6}.
+9	Badiliko {0} la kanuni “{1}” katika {2} {3}. Thamani halisi ya {4} kabla: {5}; baada: {6}. Tamko la laha ya mitindo lenye alama ya important linashinda tamko jipya.
+10	{0} ({1})
+11	Operesheni za mtindo
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Kichaguzi
+14	Mabadiliko yaliyopendekezwa: {0}. Vipengele vilivyochaguliwa: {1}. Hati zilizobadilishwa: {2}. Mabadiliko yanayoshindwa na laha ya mitindo: {3}.
+15	Kanuni huendeshwa kwa mfuatano wa orodha. Kila kanuni hubadilisha atributi ya style ya vipengele vinavyochaguliwa na kichaguzi chake katika hati za maudhui za Marekebisho; hakuna laha ya mitindo inayohaririwa na hakuna kinachopakiwa au kuendeshwa. Jaribio halibadilishi chochote; Tekeleza huandika mabadiliko yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+16	Wasifu wa uthibitishaji unaotumika hauruhusu mitindo ya ndani ya mstari, kwa hiyo Tekeleza itakataliwa; iruhusu kwanza katika wasifu wa uthibitishaji.
+17	atributi ya style
+18	haijatamkwa
+19	Limekubaliwa · {0}. {1} · {2} · {3}: {4} → {5}
+20	Haliwezi kukubaliwa · {0}. {1} · {2} · {3}: kiungo katika {5} kinaelekeza kwenye “{4}”
+21	Limekataliwa · {0}. {1} · {2} · {3}: {4} → {5}
+22	Operesheni
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Kichaguzi au XPath
+25	Mabadiliko yaliyopendekezwa: {0}. Vipengele vilivyochaguliwa: {1}. Hati zilizobadilishwa: {2}. Mabadiliko ambayo yangevunja kiungo: {3}.
+26	Kanuni huendeshwa kwa mfuatano wa orodha. Kila kanuni huchagua vipengele katika mwili wa hati za maudhui za Marekebisho, kwa kichaguzi cha CSS au kwa usemi wa XPath unaoanza na mkwaju (majina ya vipengele huchukua kiambishi awali h:), kisha huvibadilisha jina, huvifunga, huvifungua au huviondoa, au hubadilisha atributi moja. Vichaguzi husoma hati jinsi zilivyo kabla ya kanuni yoyote kuendeshwa. Skripti, vishughulikia matukio, maudhui yaliyopachikwa na marejeleo ya mbali hukataliwa, na badiliko ambalo lingevunja kiungo haliwezi kukubaliwa. Jaribio halibadilishi chochote; Tekeleza huandika mabadiliko yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+27	(imeondolewa)
+28	Lengwa
+29	Hamisha vipengele vinavyochaguliwa na kichaguzi cha chanzo kabla ya, baada ya au ndani ya kipengele kimoja kinachochaguliwa na kichaguzi cha lengwa katika hati hiyo hiyo. Kichaguzi cha CSS au usemi wa XPath unaoanza na / au ( unakubaliwa. Jaribio halibadilishi chochote; ID huhama pamoja na vipengele vyake, kwa hiyo viungo vinaendelea kufanya kazi.
+30	{0}: {1} haiwezi kuhamishwa: {2}
+31	{0}: {1} → {2}; ID zinazohama: {3}
+32	Mistari ambayo uhamishaji unachukua na inapoingiza
+33	hakuna
+34	Endesha Hakikisho ili uone kitakachohamishwa.
+35	Kichaguzi cha vipengele vya kuhamisha hakichagui chochote katika kitabu.
+36	Mahali
+37	Baada ya lengwa
+38	Kabla ya lengwa
+39	Mwanzoni mwa lengwa
+40	Mwishoni mwa lengwa
+41	Uhamishaji uliopangwa
+42	Vipengele vinavyohamishwa: {0}. Hati: {1}.
+43	kichaguzi cha lengwa kinachagua zaidi ya kipengele kimoja
+44	lengwa liko ndani ya kipengele kinachohamishwa
+45	lengwa halipo katika hati hii
+46	lengwa haliruhusu vipengele hivi mahali hapo
+47	Hati moja inakataa uhamishaji; hakuna kinachoweza kuandikwa.
+48	Vipengele vya kuhamisha
+49	Kubali
+50	Kubali yote
+51	Yaliyokubaliwa: {0} kati ya {1}.
+52	Tekeleza mabadiliko yaliyokubaliwa
+53	Limekubaliwa · {0}. {1} · {2}: “{3}” → “{4}”
+54	Limekataliwa · {0}. {1} · {2}: “{3}” → “{4}”
+55	limekubaliwa
+56	limekataliwa
+57	Mabadiliko yaliyopendekezwa
+58	Chanzo chenye mabadiliko yaliyokubaliwa
+59	Chanzo cha awali
+60	Badiliko {0} la kanuni “{1}” katika {2} {3}.
+61	Badiliko {0} la kanuni “{1}” katika {2} {3}. Linasoma maandishi yanayoandikwa na mabadiliko {4}, kwa hiyo linakubaliwa pamoja nayo tu na linaonyeshwa mahali yalipo maandishi yake ya awali.
+62	Chagua badiliko ili ulinganishe chanzo chake kabla na baada.
+63	Chanzo kama kilivyoandikwa
+64	Jaribio
+65	{0} {1}
+66	Jaribio limekataliwa: {0}
+67	Endesha jaribio ili kuorodhesha mabadiliko ambayo kanuni zingefanya. Hakuna kinachobadilika hadi uyatekeleze.
+68	Inaendesha kanuni kwenye nakala za Marekebisho…
+69	“{0}” pekee ndiyo iliyoendeshwa; Tekeleza huandika mabadiliko yake yaliyokubaliwa peke yake.
+70	Jaribu kanuni iliyochaguliwa
+71	Kanuni zimebadilika baada ya jaribio. Liendeshe tena ili kuorodhesha mabadiliko ya kanuni hizi.
+72	Mabadiliko yaliyopendekezwa: {0}. Ulinganifu: {1}. Hati zilizobadilishwa: {2}. Ulinganifu mtupu ulioachwa: {3}.
+73	↵
+74	Kataa
+75	Kataa yote
+76	Ongeza kanuni
+77	Kanuni {0}
+78	Hati zinazosomwa na kanuni
+79	Kanuni imewashwa
+80	Ulinganifu
+81	Kanuni
+82	Maandishi halisi
+83	Zingatia herufi kubwa/ndogo
+84	Sogeza chini
+85	Sogeza juu
+86	Jina
+87	Bado hakuna kanuni. Ongeza kanuni ili uanze.
+88	Tafuta
+89	Usemi wa kawaida
+90	Ondoa kanuni
+91	Badilisha na
+92	{0}. {1}
+93	{0} · mabadiliko: {1}, ulinganifu: {2}
+94	{0} (imezimwa)
+95	{0} (haiwezi kuendeshwa)
+96	Upeo
+97	Kila hati ya maudhui
+98	Hati zilizochaguliwa
+99	Maneno kamili tu
+100	Safirisha kanuni
+101	Kanuni zilizosafirishwa kwenda {1}: {0}.
+102	Kanuni huendeshwa kwa mfuatano wa orodha juu ya maandishi ya hati za maudhui za Marekebisho, kamwe si juu ya msimbo wake wa tagi. Jaribio halibadilishi chochote; Tekeleza huandika mabadiliko yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+103	Leta kanuni
+104	Kanuni zilizoletwa kutoka {1}: {0}; endesha jaribio tena.
+105	Kanuni hazikusafirishwa: {0}
+106	Kanuni hazikuletwa: {0}
+107	⇥
+108	{0}. Ushahidi: {1}
+109	{0} · {1}
+110	uhakika wa juu
+111	uhakika wa chini
+112	uhakika wa wastani
+113	− {0}
+114	+ {0}
+115
+116	;
+117	{0}: {1}
+118	Hupendekeza marekebisho ya maandishi ya OCR katika kila hati ya maudhui ya Marekebisho. Kila kanuni imezimwa hadi uiwashe, na hupendekeza badiliko pale tu ushahidi unapoliunga mkono. Madokezo, viungo na alama tupu zenye maana hubaki. Hakikisho husoma nakala za Marekebisho na rasimu zake halali. Kagua kila pendekezo pamoja na ushahidi wake, kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+119	Tahajia ya ASCII (hupoteza taarifa)
+120	Huandika herufi zenye alama kwa ASCII, kama vile đ kuwa dj na ß kuwa ss. Kila badiliko hupoteza taarifa na huwa na onyo; neno lisilo na tahajia ya ASCII, kama vile neno la Kisirili, huachwa kama lilivyoandikwa.
+121	{0} ⚠
+122	Kisirili cha Kiserbia kuwa Kilatini
+123	Husawazisha maandishi ya mwandishi katika kila hati ya maudhui ya Marekebisho, kamwe si msimbo wa tagi, atributi, maoni, msimbo au anwani zake. Hakikisho husoma nakala za Marekebisho na rasimu zake halali; kagua kila badiliko kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+124	Usanifishaji
+125	Kilatini cha Kiserbia kuwa Kisirili
+126	Linafuata kanuni zilizoandikwa bila shaka yoyote.
+127	Huandika kila alama ya kunukuu, nukta za kuachia na kistari kwa ASCII, kwa mifumo isiyokubali kitu kingine.
+128	Uakifishaji sahili
+129	Hugeuza maneno kamili ya maandishi ambayo lugha yake ni Kiserbia. Maandishi ya lugha nyingine, maneno ya kigeni, nambari za Kirumi, msimbo na anwani hubaki kama yalivyoandikwa; lj, nj au dž yenye utata au kile kinachoweza kuwa nambari ya Kirumi hugeuzwa kwa onyo.
+130	Huandika alama za kunukuu, apostrofi, vistari na nukta za kuachia jinsi lugha ya kila maandishi inavyoziandika: „…“ kwa Kiserbia, “…” kwa Kiingereza. Maandishi yasiyo na lugha hufuata lugha ya kitabu; alama isiyo na mwenzake huachwa kama ilivyoandikwa.
+131	Uakifishaji mahiri
+132	Geuza pia maandishi yasiyotaja lugha
+133	Badiliko {0} ({1}) katika {2} {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Yaliyoachwa kama yalivyo
+137	Hakikisho
+138	Hakiki mabadiliko ili kuyaorodhesha. Hakuna kinachobadilika hadi utekeleze yaliyokubaliwa.
+139	Inasoma nakala za Marekebisho…
+140	Chaguo zimebadilika baada ya hakikisho. Hakiki tena ili kuorodhesha mabadiliko ya chaguo hizi.
+141	Mabadiliko yaliyopendekezwa: {0}. Hati zilizobadilishwa: {1}. Mahali palipoachwa kama palivyo: {2}.
+142	Hifadhi mipangilio
+143	hakuna kigawa
+144	kigawa ukurasa kabla
+145	huanza kwenye ukurasa wa kulia
+146	huanza kwenye ukurasa wa kushoto
+147	 /
+148	Ulinganifu {0}: {1} katika {2}, mstari {3}, safu wima {4}, kipengele <{5}>, nanga #{6}. Chanzo kinaonyeshwa kama kilivyoandikwa; kitabu hakibadilishwi.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Hakiki mipangilio ili uone inalingana na nini. Hakikisho halibadilishi chochote.
+151	Mipangilio imebadilika baada ya hakikisho. Hakiki tena ili uone mipangilio hii inalingana na nini.
+152	Huhakiki mahali ambapo tokeo la uchapaji hupata mianzo ya sura, vigawa ukurasa, mwanzo wa usomaji, picha ya kwanza na maingizo ya yaliyomo katika kila hati ya mfuatano wa usomaji wa Marekebisho. Hakikisho husoma nakala za Marekebisho na rasimu zake halali na huorodhesha kila ulinganifu pamoja na hati, mstari, safu wima na kipengele chake. Hakuna kinachobadilika katika kitabu: Hifadhi mipangilio huweka mipangilio hii katika wasifu wa uchapaji kama hatua moja inayotenduliwa na Tendua ya kikaguzi. Asilia haibadilishwi kamwe.
+153	Utambuzi wa muundo
+154	Mwanzo wa sura ({0})
+155	Kiwango cha yaliyomo {0}
+156	Kanuni ya kigawa ({0})
+157	Picha ya kwanza, imeachwa nje ya uchapaji: {0}
+158	Usomaji unaanzia hapa
+159	mstari wa juu, {0}
+160	Mianzo ya sura: {0}. Vigawa ukurasa: {1}. Maingizo ya yaliyomo kwa kiwango: {2}. Hati ambazo hazikusomwa: {3}.
+161	Hati ambazo hazikusomwa
+162	Ongeza awamu ya CSS
+163	Ongeza awamu ya HTML
+164	Ongeza awamu ya kuhamisha
+165	Ongeza awamu ya maandishi
+166	Awamu za mpango zilizotekelezwa: {0}, hati: {1}, kama hatua moja.
+167	Tekeleza awamu zilizochaguliwa
+168	{0} (linategemea badiliko lililokataliwa)
+169	{0} (jipya)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	;
+172	Hati zinazobadilishwa na mpango
+173	Mabadiliko yaliyopendekezwa
+174	Hayapendekezwi tena baada ya kukataliwa kwa awali: {0}
+175	Mpango umeendeshwa tena. Mabadiliko yaliyoandikwa: {0}, yaliyokataliwa: {1}, yasiyopendekezwa tena: {2}.
+176	Mistari iliyobadilika ya hati iliyochaguliwa
+177	Jaribu mpango
+178	Jaribio limeghairiwa; hakuna kilichobadilika.
+179	Mpango hauwezi kutekelezwa: {0}
+180	Mpango umebadilika; uendeshe kama jaribio kabla ya kuutekeleza.
+181	Awamu {0} kati ya {1}: {2}
+182	Inaanza jaribio…
+183	Jaribio: awamu zilizoendeshwa: {0}, mabadiliko: {1}, hati: {2}. Bado hakuna kilichotekelezwa.
+184	Hariri kanuni
+185	Safirisha mpango
+186	Leta mpango
+187	Hamisha
+188	Ondoa awamu
+189	{0}. {1}: mabadiliko {2}, hati {3}
+190	{0}. {1}: imekataliwa — {2}
+191	{0}. {1}: haikuendeshwa
+192	Jaribio kwa kila awamu
+193	Awamu {0} inaendeshwa kwenye kila hati ya maudhui.
+194	Kanuni za awamu {0} zimehifadhiwa; endesha mpango tena.
+195	Awamu {0} sasa inaendeshwa kama awamu {1}.
+196	Awamu {0} imezimwa.
+197	Awamu {0} inaendeshwa tena.
+198	Awamu {0} imeondolewa kwenye mpango.
+199	Kilichofanywa na kila awamu; awamu zilizochaguliwa hutekelezwa
+200	{0}. {1} · {2} · kanuni: {3}
+201	{0}. {1} · {2} · kanuni: {3} · imezimwa
+202	Hati ambazo awamu iliyochaguliwa inaendeshwa (isipochaguliwa yoyote: kila hati ya maudhui)
+203	Awamu {0} inaendeshwa kwenye hati zilizochaguliwa: {1}.
+204	Awamu za mpango
+205	Washa au zima
+206	Mabadiliko yaliyokubaliwa yanaacha kila hati kama ilivyokuwa, kwa hiyo hakuna kilichoandikwa.
+207	Mabadiliko ya CSS yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
+208	Mapendekezo ya kiheuristiki yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
+209	Mabadiliko ya HTML yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
+210	Vipengele vilivyohamishwa: {0}. Hati: {1}.
+211	Mabadiliko ya usanifishaji yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
+212	Mradi umebadilika wakati ukaguzi wa muundo ulipokuwa wazi, kwa hiyo mipangilio yake haikuhifadhiwa.
+213	Mipangilio ya muundo imehifadhiwa katika wasifu wa uchapaji; Tendua ya kikaguzi huirudisha. Kitabu hakikubadilishwa.
+214	Wasifu wa uchapaji tayari una mipangilio hii ya muundo, kwa hiyo hakuna kilichohifadhiwa.
+215	Mabadiliko ya kanuni za ugeuzaji yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
+216	Mpango wa otomatiki
+217	Awamu zilizosafirishwa kwenda {1}: {0}.
+218	Awamu zilizoletwa kutoka {1}: {0}.
+219	{0} haikuletwa: {1}
+220	Otomatiki
+221	Mpango
+222	Endesha
+223	Mpango wa otomatiki bado hauna awamu.
+224	Jaribio la mpango linaendeshwa.
+225	Kwanza endesha mpango kama jaribio.
+226	Chagua angalau awamu moja iliyoendeshwa.
+227	ID {0} tayari inatumika katika hati hii.
+228	Jina la nanga lazima liwe ID halali ya XML: herufi au mstari chini, ikifuatwa na herufi, tarakimu, vistariungio, nukta au mistari chini.
+229	Chagua kipengele cha ndani ya mstari kinachotumika na kisicho tupu ili ukifungue.
+230	Chagua kifungio cha ndani ya mstari kinachotumika.
+231	Chagua maandishi matupu, umbizo linalotumika au kulinganisha na mtindo wa lengwa.
+232	Maandishi ya ubao wa kunakili yana herufi zisizoweza kuhifadhiwa katika XHTML.
+233	Maudhui ya ubao wa kunakili yanazidi kikomo cha kubandika. Bandika uteuzi mdogo zaidi.
+234	Ubao wa kunakili hauna maandishi yanayotumika ya kubandika.
+235	Msimbo wa tagi wa ubao wa kunakili una viwango vingi mno vya ndani. Badala yake bandika maandishi matupu.
+236	Bloku hizi zilizochaguliwa haziwezi kuhaririwa pamoja bila kupoteza muundo au utambulisho wake.
+237	Uteuzi huu hauwezi kugawanywa au kupewa kigawa mstari katika Usanifu.
+238	Bloku hizi haziwezi kuunganishwa bila kupoteza muundo au atributi zake.
+239	Kipengee cha kwanza kinahitaji kipengee cha orodha kinachokitangulia kabla ya kujongezwa.
+240	Lengwa la kipande lazima litaje ID iliyopo katika rasilimali ya XML.
+241	Viungo vinaweza kutumia rasilimali za ndani ya kitabu au URL wazi za http, https, mailto na tel. Miundo ya URL inayoendesha programu na mingine imezuiwa.
+242	Weka rejeleo la kiungo lisilo na nafasi mwanzoni au mwishoni wala herufi za udhibiti.
+243	Orodha hii ina vitu vya ndani visivyo vipengee vya orodha. Kagua muundo wake katika Msimbo.
+244	Kupunguza ujongezaji kunahitaji orodha ya ndani iwe maudhui ya mwisho katika kipengee chake mzazi. Kagua maudhui yanayofuata katika Msimbo.
+245	Weka kiteuzi katika maandishi ya aya au kichwa ili uingize nanga.
+246	Weka kiteuzi ndani ya kipengele cha XHTML au uchague maudhui yake.
+247	Weka kiteuzi ndani ya kipengele au tagi ya XML.
+248	Weka kiteuzi mahali pa kutenganisha mada, bila uteuzi.
+249	Wasifu wa uthibitishaji unaotumika hauruhusu muundo uliobandikwa.
+250	Badilisha jina la tagi ya kufunga
+251	Badilisha jina la tagi ya kufungua
+252	Badilisha jina ndani ya tagi zinazotumika za ndani ya mstari au ndani ya tagi za aya/kichwa. Vyombo vya muundo na vipengele vya kigeni vinahitaji kuhaririwa moja kwa moja katika chanzo.
+253	Weka kiteuzi katika kipengele cha mwili wa hati ili uhariri atributi zake.
+254	Chagua aya zinazopakana au vipengee katika orodha moja ya XHTML.
+255	Chagua vipengee vya orodha ili uongeze au upunguze ujongezaji.
+256	Kwanza chagua maudhui ya chanzo ya kufunga.
+257	{0} imeorodheshwa mara mbili.
+258	{0} si jina au thamani halali ya atributi.
+259	Kipengele kimebadilika kabla ya atributi zake kutekelezwa. Fungua Atributi tena.
+260	ID {0} tayari inatumika katika hati hii.
+261	{0} si ID halali; ID ni jina la XML lisilo na nafasi wala nukta mbili.
+262	{0} bado inarejelewa. Viungo au marejeleo ya ID: {1}; yabadilishe au badala yake ubadilishe jina la ID.
+263	Kitenganisha mada huwekwa katika maandishi ya aya au kati ya bloku za mwili au sehemu, si ndani ya vichwa, orodha, majedwali au umbizo la ndani ya mstari.
+264	Kipengele hiki kina bloku au maudhui yasiyotumika; kibadilishe jina moja kwa moja katika chanzo.
+265	Fungua tu maudhui ya ndani ya mstari yanayotumika katika mzazi anayeendana.
+266	Kufungua kungeondoa atributi kama vile ID, lugha, klasi au marejeleo. Kwanza zihariri moja kwa moja katika chanzo.
+267	Funga tu maudhui kamili ya ndani ya mstari yaliyo ndani ya mwili wa XHTML; bloku au vipengele visivyotumika vinahitaji kuhaririwa moja kwa moja katika chanzo.
+268	Hati ya maudhui ya EPUB lazima iwe na mzizi wa html katika nafasi ya majina ya XHTML.
+269	Tagi ya XML haijakamilika.
+270	Chagua safu wima iliyo ndani ya mstari wa chanzo uliochaguliwa.
+271	Chagua mstari ulio ndani ya chanzo cha sasa.
+272	Chagua faili ya EPUB, HTML au XHTML.
+273	Chagua mahali pa kuhifadhi faili ya .epub ya nakala iliyokaguliwa.
+274	Sintaksia ya CSS
+275	Hati inazidi kikomo cha MiB 64.
+276	Rasilimali ya EPUB imerudiwa: {0}
+277	Rasilimali imerudiwa: {0}
+278	EPUB inazidi kikomo cha ukubwa baada ya kufumuliwa.
+279	EPUB haina hati za XHTML zinazosomeka katika mfuatano wake wa usomaji.
+280	EPUB haina META-INF/container.xml.
+281	Faili ya kifurushi cha EPUB haipo.
+282	Njia ya kifurushi cha EPUB haipo.
+283	Chanzo cha EPUB kinahitaji mzizi wa html katika nafasi ya majina ya XHTML.
+284	Safirisha EPUB inahitaji EPUB ya Marekebisho.
+285	Usafirishaji lazima uunde nakala tofauti iliyokaguliwa. Chagua njia tofauti na ya Asilia, Marekebisho, PDF au faili za mradi.
+286	Faili inazidi kikomo cha MiB 512 cha faili ya kuingiza.
+287	Njia kamili ya EPUB ni batili.
+288	Sintaksia ya CSS ni batili.
+289	Mstari {0}, safu wima {1}: {2}
+290	{0}: {1}
+291	Hati ya mfuatano wa usomaji haipo: {0}
+292	Hati za maudhui za HTML/XHTML pekee ndizo zinazoweza kuhaririwa.
+293	Marejeleo ya rasilimali za kitabu hiki kilichopakiwa pekee ndiyo yanayoweza kufunguliwa hapa.
+294	Lengwa la rejeleo si rasilimali ya kitabu hiki kilichopakiwa: {0}
+295	Rasilimali hii haiwezi kusajiliwa katika manifesti ya EPUB ya Marekebisho.
+296	Maudhui ya rasilimali lazima yaanzishwe.
+297	Manifesti ina usajili unaokinzana wa rasilimali hii. Utatue katika Msimbo kabla ya kuihariri.
+298	Rasilimali haipo tena: {0}
+299	Njia ya rasilimali inatoka nje ya kitabu.
+300	Chagua hati ya maudhui ya HTML/XHTML.

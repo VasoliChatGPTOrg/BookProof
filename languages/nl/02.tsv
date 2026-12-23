@@ -204,7 +204,7 @@
 504	Klik op een woord om het op te zoeken of druk op F2 om de tekst te bewerken.
 505	Bij klikken
 506	Taal van woordenboek
-507	Auto
+507	Automatisch
 508	Woord opzoeken in woordenboek
 509	Zoekt het woord op in de woordenboeken die voor de taal ervan zijn geïmporteerd. Alleen die bestanden worden gelezen; het woord wordt alleen naar wiktionary.org verzonden als u op Openen in Wiktionary klikt. Een woord dat in een woordenboek ontbreekt, is geen fout. Een woordenboek dat u toevoegt, krijgt de taal uit het veld Taal.
 510	Woord
@@ -262,7 +262,7 @@
 562	De bron is gewijzigd. Er is niets vervangen; geef het voorbeeld opnieuw weer: {0}
 563	De bron is sinds het zoeken gewijzigd. Voer Zoeken opnieuw uit: {0}
 564	Deze overeenkomst in de weergegeven tekst bevat een gegenereerd scheidingsteken of een niet-ondersteunde of gedeeltelijke tekstgrens. Selecteer volledige tekst binnen één bestand en probeer het opnieuw.
-565	Actieve bron.
+565	Actieve bron. 
 566	{0} · {1} · {2} · {3}
 567	Verticale stippellijnen geven inhoud zonder tegenhanger aan. Horizontale stippellijnen geven ruimte aan die is toegevoegd om overeenkomende tekst uit te lijnen.
 568	Boekafbeelding
@@ -274,7 +274,7 @@
 574	Tekst van de alinea
 575	Bereiken met directe opmaak: {0}
 576	Liniaal van de documentweergave in CSS-pixels
-577	Niet-toegepast concept.
+577	Niet-toegepast concept. 
 578	Klik op de plaats waar u wilt typen of druk op F2 om de geselecteerde tekst te bewerken.
 579	Selecteer deze afbeelding en gebruik daarna Afbeelding invoegen of bewerken om de bron en de toegankelijke beschrijving te wijzigen.
 580	{0} · dikte {1} · breedte {2} · {3} · glyphs: {4:N0}
@@ -282,7 +282,7 @@
 582	schuin
 583	rechtop
 584	{0} × {1} pixels
-585	Ongeldig niet-toegepast concept.
+585	Ongeldig niet-toegepast concept. 
 586	Geen voorbeeld voor dit soort boekbestand.
 587	Openen in Code
 588	Selecteer en kopieer tekst. Deze bron kan niet worden gewijzigd.

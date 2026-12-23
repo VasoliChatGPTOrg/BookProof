@@ -262,7 +262,7 @@
 562	Di source don change. We no replace anytin; see am first again: {0}
 563	Di source don change since you search. Run Find again: {0}
 564	Dis rendered match get generated separator inside, or text boundary wey we no support or wey no complete. Select complete text inside one file and try again.
-565	Source wey dey active.
+565	Source wey dey active. 
 566	{0} · {1} · {2} · {3}
 567	Dotted line wey stand up dey mark content wey no get partner. Dotted line wey sleep dey mark space wey we add so dat matching text go line up.
 568	Book image
@@ -274,7 +274,7 @@
 574	Text of di paragraph
 575	{0} direct formatting range
 576	Ruler of di document view for CSS pixels
-577	Draft wey you neva apply.
+577	Draft wey you neva apply. 
 578	Click wia you wan type, or press F2 to edit di text wey you select.
 579	Select dis image, den use Insert or edit image to change im source and im accessible description.
 580	{0} · weight {1} · width {2} · {3} · {4:N0} glyph
@@ -282,7 +282,7 @@
 582	oblique
 583	upright
 584	{0} × {1} pixel
-585	Draft wey no correct and wey you neva apply.
+585	Draft wey no correct and wey you neva apply. 
 586	Preview no dey for dis kind resource.
 587	Open for Code
 588	Select and copy text. You no fit change dis source.

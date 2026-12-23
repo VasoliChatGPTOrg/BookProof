@@ -128,7 +128,7 @@
 1928	PDF-verificering ryddet
 1929	 {0}.
 1930	Ingen PDF indlæst. Åbn kildescanningen som skrivebeskyttet reference.
-1931	Skrivebeskyttet PDF-forhåndsvisning · fysisk side {0} af {1}. {2}.
+1931	Skrivebeskyttet PDF-forhåndsvisning · fysisk side {0} af {1}. {2}. 
 1932	Intet referencerektangel.
 1933	Manuelt referencerektangel; ingen verificering registreret.
 1934	{0} · PDF-side {1} af {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Det stiplede rektangel viser, hvor den viste referencebetegnelse blev læst.
 1939	Manuelt referencerektangel. Det markerer ikke nogen ændring som verificeret.
 1940	PDF'ens tekstlag kunne ikke læses; scanningen synkroniseres kun efter kalibrerede sidemærker.
-1941	Skrivebeskyttet PDF-side {0}.
+1941	Skrivebeskyttet PDF-side {0}. 
 1942	PDF'en er ændret, eller rektanglet er ugyldigt. Vælg referenceområdet igen.
 1943	Verificer den valgte ændring mod PDF
 1944	Udtrykkelige ankre: {0}. Vælg en række for at justere eller fjerne ankeret.

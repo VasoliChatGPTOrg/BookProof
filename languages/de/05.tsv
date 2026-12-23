@@ -156,7 +156,7 @@
 1356	Vorsichtige Bereinigung
 1357	Erzeugte Formatierung konsolidieren
 1358	Gesamtes EPUB
-1359	Zeigt eine Vorschau der Bereinigung erzeugter Formate im gewählten Umfang. Autorenformate, Semantik und Text bleiben erhalten. Unsichere Fälle werden übersprungen. Der Modus „Umgestaltung“ schlägt benannte Formate vor und fragt immer nach Ihrer Zustimmung.
+1359	Zeigt eine Vorschau der Bereinigung erzeugter Formate im gewählten Umfang. Autorenformate, Semantik und Text bleiben erhalten. Unsichere Fälle werden übersprungen. Der Modus „Vorschläge zur Umgestaltung“ schlägt benannte Formate vor und fragt immer nach Ihrer Zustimmung.
 1360	Optimierungsmodus
 1361	Vorschau der Formatoptimierung wird vorbereitet…
 1362	Prüfen Sie die genauen vorgeschlagenen Quelltextänderungen. „Abbrechen“ lässt die Revision unverändert. „Anwenden“ übernimmt alles in einem Schritt; „Rückgängig“ stellt die vorherige Revision wieder her.
@@ -165,7 +165,7 @@
 1365	Umfang
 1366	Name des bestätigten Formats
 1367	Entfernte Eigenschaften: {0} · Entfernte span-Elemente: {1} · Zusammengeführte span-Elemente: {2} · Entfernte nicht verwendete Regeln: {3} · Konsolidierte Muster: {4} · Übersprungen: {5}
-1368	Die ausgewählten Absätze beginnen in seitenweise anzeigenden Leseprogrammen jetzt eine neue Seite; „Rückgängig“ entfernt den Umbruch.
+1368	Die ausgewählten Absätze beginnen in Leseprogrammen mit Seitenansicht jetzt eine neue Seite; „Rückgängig“ entfernt den Umbruch.
 1369	Ausgewählte Absätze mit einer wiederverwendbaren CSS-Klasse ausgerichtet · „Rückgängig“ stellt sie wieder her
 1370	Die Absatzänderung konnte nicht angewendet werden: {0}
 1371	Absatzformat angewendet · wiederverwendbares CSS · „Rückgängig“ möglich
@@ -190,7 +190,7 @@
 1390	Gerade, doppelt
 1391	Gerade, einfach
 1392	Konvention der Sprache verwenden
-1393	Bedingte Trennstellen entfernen
+1393	Bedingte Trennzeichen entfernen
 1394	Bedingte Trennzeichen entfernen
 1395	Entfernen
 1396	Design umbenennen

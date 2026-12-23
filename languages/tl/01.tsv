@@ -112,8 +112,8 @@
 112	katamtamang kumpiyansa
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Nagmumungkahi ng mga pag-aayos sa tekstong OCR sa bawat dokumento ng nilalaman ng Rebisyon. Naka-off ang bawat panuntunan hanggang i-on mo ito, at nagmumungkahi lang ito ng pagbabago kung saan sinusuportahan ito ng ebidensya. Pinapanatili ang mga tala, link at makabuluhang marker na walang laman. Binabasa ng preview ang mga kopya ng Rebisyon at ng mga valid na draft nito. Suriin ang bawat mungkahi kasama ang ebidensya nito, saka ilapat ang mga tinanggap bilang isang hakbang na mababawi ng I-undo. Hindi kailanman binabago ang Orihinal.
 119	Baybay na ASCII (may nawawala)
@@ -144,7 +144,7 @@
 144	page break bago nito
 145	nagsisimula sa kanang pahina
 146	nagsisimula sa kaliwang pahina
-147	 /
+147	 / 
 148	Tugma {0}: {1} sa {2}, linya {3}, column {4}, element <{5}>, anchor #{6}. Ipinapakita ang source ayon sa pagkakasulat; hindi binabago ang aklat.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	I-preview ang mga setting para makita kung ano ang tumutugma sa mga ito. Walang binabago ang preview.
@@ -168,7 +168,7 @@
 168	{0} (nakabatay sa tinanggihang pagbabago)
 169	{0} (bago)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Mga dokumentong binabago ng plano
 173	Mga iminumungkahing pagbabago
 174	Hindi na iminumungkahi pagkatapos ng naunang pagtanggi: {0}

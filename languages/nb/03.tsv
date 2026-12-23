@@ -94,7 +94,7 @@
 694	{0} · Forhåndsvisningen viser siste gyldige XHTML. Rett feilene i kildekoden for å fortsette redigeringen i Utforming.
 695	Skrivebeskyttet original · {0}. Merk tekst for å kopiere den med {1} eller hurtigmenyen. Bokinnholdet kan ikke redigeres her.
 696	Merk avsnitt
-697	Aktivt dokument.
+697	Aktivt dokument. 
 698	{0} · {1}
 699	Lukk {0}
 700	Lukk dokument
@@ -109,7 +109,7 @@
 709	Flytt fane til venstre
 710	Flytt fane til høyre
 711	Flyttet {0} til fane {1} · utkast er beholdt
-712	Festet.
+712	Festet. 
 713	Skrivebeskyttet. Merk og kopier tekst.
 714	Vis i Ressurser
 715	Del nedover
@@ -139,7 +139,7 @@
 739	Ressursgrense, {0}: {1}
 740	revisjon
 741	 · Kildedokument
-742	Aktiv visning.
+742	Aktiv visning. 
 743	 (aktiv)
 744	Vis gjeldende ressurs som kildekode.
 745	Forhåndsvis boken med støttet typografi og støttede farger. Åpne Kode eller Delt for fullstendig XHTML og CSS. Skript i boken kjøres ikke i Utforming.

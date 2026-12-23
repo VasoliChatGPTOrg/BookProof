@@ -262,7 +262,7 @@
 562	Kildeteksten er ændret. Intet blev erstattet; forhåndsvis igen: {0}
 563	Kildeteksten er ændret siden søgningen. Kør Find igen: {0}
 564	Denne forekomst i gengivet tekst omfatter en genereret adskiller eller en tekstgrænse, der er ufuldstændig eller ikke understøttes. Markér hel tekst i én fil, og prøv igen.
-565	Aktiv kilde.
+565	Aktiv kilde. 
 566	{0} · {1} · {2} · {3}
 567	Lodrette prikkede linjer markerer indhold uden modstykke. Vandrette prikkede linjer markerer plads, der er tilføjet for at stille ens tekst ud for hinanden.
 568	Billede i bogen
@@ -274,7 +274,7 @@
 574	Afsnittets tekst
 575	Områder med direkte formatering: {0}
 576	Dokumentvisningens lineal i CSS-pixel
-577	Ikke-anvendt kladde.
+577	Ikke-anvendt kladde. 
 578	Klik, hvor du vil skrive, eller tryk på F2 for at redigere den markerede tekst.
 579	Vælg dette billede, og brug derefter Indsæt eller rediger billede for at ændre dets kilde og alternative tekst.
 580	{0} · vægt {1} · bredde {2} · {3} · glyffer: {4:N0}
@@ -282,7 +282,7 @@
 582	skråtstillet
 583	opretstående
 584	{0} × {1} pixel
-585	Ugyldig ikke-anvendt kladde.
+585	Ugyldig ikke-anvendt kladde. 
 586	Denne type ressource kan ikke forhåndsvises.
 587	Åbn i Kode
 588	Markér og kopier tekst. Denne kilde kan ikke ændres.

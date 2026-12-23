@@ -112,8 +112,8 @@
 112	meza certeco
 113	− {0}
 114	+ {0}
-115	 ·
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Proponas riparojn de OCR-teksto en ĉiu enhavdokumento de la Revizio. Ĉiu regulo estas malŝaltita, ĝis vi ŝaltas ĝin, kaj ĝi proponas ŝanĝon nur tie, kie la indicoj subtenas ĝin. Notoj, ligiloj kaj signifohavaj malplenaj markiloj restas. La antaŭrigardo legas kopiojn de la Revizio kaj de ĝiaj validaj malnetoj. Trarigardu ĉiun proponon kun ĝiaj indicoj, poste apliku la akceptitajn kiel unu paŝon, kiun Malfari nuligas. La Originalo neniam ŝanĝiĝas.
 119	ASCII-skribo (kun perdo)
@@ -144,7 +144,7 @@
 144	paĝosalto antaŭe
 145	komenciĝas sur dekstra paĝo
 146	komenciĝas sur maldekstra paĝo
-147	 /
+147	 / 
 148	Kongruo {0}: {1} en {2}, linio {3}, kolumno {4}, elemento <{5}>, ankro #{6}. La fonto estas montrata kiel skribita; la libro ne ŝanĝiĝas.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Antaŭrigardu la agordojn por vidi, kion ili trafas. Antaŭrigardo ŝanĝas nenion.
@@ -168,7 +168,7 @@
 168	{0} (baziĝas sur malakceptita ŝanĝo)
 169	{0} (nova)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Dokumentoj, kiujn la plano ŝanĝas
 173	Proponitaj ŝanĝoj
 174	Ne plu proponataj post pli frua malakcepto: {0}

@@ -12,7 +12,7 @@
 4212	Setzen Sie den Textcursor in einen Textabsatz oder eine Überschrift. Die neue Tabelle wird nach diesem Block eingefügt.
 4213	Wählen Sie einen vorhandenen Link aus, um ihn zu bearbeiten, oder Inline-Inhalt ohne Link. Verschachtelte und sich überschneidende Links werden nicht unterstützt.
 4214	Setzen Sie einen einzelnen Textcursor in den Fließtext, oder wählen Sie eine vorhandene Seitenmarke aus.
-4215	Die Revision oder ihre Entwürfe wurden geändert, während die Seitenmarke vorbereitet wurde. Versuchen Sie es mit dem jetzigen Quelltext erneut.
+4215	Die Revision oder ihre Entwürfe wurden geändert, während die Seitenmarke vorbereitet wurde. Versuchen Sie es mit dem aktuellen Quelltext erneut.
 4216	Die Marken-ID muss innerhalb ihres XHTML-Dokuments eindeutig sein.
 4217	Geben Sie als Marken-ID einen gültigen XML-Namen ohne Leerzeichen ein.
 4218	Geben Sie die gedruckte Seitenbezeichnung ein.
@@ -30,13 +30,13 @@
 4230	Das Buch hat keine Abbildung mit Beschriftung.
 4231	Bild im Quelltext aktualisieren
 4232	Link im Quelltext aktualisieren
-4233	Quelltext, Auswahl, Zielentwürfe oder Profil wurden geändert. Öffnen Sie den Linkeditor für den jetzigen Inhalt erneut.
+4233	Quelltext, Auswahl, Zielentwürfe oder Profil wurden geändert. Öffnen Sie den Linkeditor für den aktuellen Inhalt erneut.
 4234	Link im aktiven Entwurf aktualisiert. „Rückgängig“ stellt die vorherige Auszeichnung wieder her.
-4235	Quelltext, Auswahl, Ressourcen oder Validierungsprofil wurden geändert. Öffnen Sie den Bildeditor für den jetzigen Inhalt erneut.
+4235	Quelltext, Auswahl, Ressourcen oder Validierungsprofil wurden geändert. Öffnen Sie den Bildeditor für den aktuellen Inhalt erneut.
 4236	Bild und Manifest in einer Transaktion aktualisiert. „Rückgängig“ stellt den vorhergehenden Stand des Quelltexts wieder her.
 4237	Bildattribute im aktiven Entwurf aktualisiert. „Rückgängig“ stellt die vorherige Auszeichnung wieder her.
 4238	Tabelle im aktiven Entwurf aktualisiert. „Rückgängig“ stellt ihren vorherigen Inhalt und Aufbau wieder her.
-4239	Quelltext, Auswahl oder Validierungsprofil wurden geändert. Öffnen Sie den Tabelleneditor für den jetzigen Inhalt erneut.
+4239	Quelltext, Auswahl oder Validierungsprofil wurden geändert. Öffnen Sie den Tabelleneditor für den aktuellen Inhalt erneut.
 4240	Bildausrichtung angewendet.
 4241	Querverweis auf {0} zum Entwurf hinzugefügt.
 4242	Beschriftung angewendet.

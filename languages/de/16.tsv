@@ -15,7 +15,7 @@
 4515	Automatisches Bedienfeldlayout wiederhergestellt · über „Bedienfelder“ oder „Befehle suchen“ lässt sich ein Werkzeug einblenden
 4516	Quellspalten angleichen
 4517	Bedienfeld „Buch-Explorer“
-4518	Buchgliederung aus den jetzigen Entwürfen aktualisiert
+4518	Buchgliederung aus den aktuellen Entwürfen aktualisiert
 4519	Bedienfeld „Änderungen“
 4520	Menüband ein- oder ausklappen
 4521	Vergleichsmodus
@@ -147,7 +147,7 @@
 4647	Das aktive Profil lässt nicht beide Sprachattribute an diesem Element zu. „Erben“ kann vorhandene Sprachattribute entfernen.
 4648	Das Ziel der Dokumentsprache ist veraltet.
 4649	Das Sprachziel ist nicht mehr verfügbar.
-4650	Der Quelltext wurde geändert. Öffnen Sie das Dialogfeld „Sprache“ für das jetzige Ziel erneut.
+4650	Der Quelltext wurde geändert. Öffnen Sie das Dialogfeld „Sprache“ für das aktuelle Ziel erneut.
 4651	Unbekannte CSS-Eigenschaft „{0}“.
 4652	Im aktiven Profil zugelassenes Attribut; geben Sie den Wert selbst ein
 4653	Attributname
@@ -271,7 +271,7 @@
 4771	Einfügemodus
 4772	Nur Text
 4773	Textvorschau der Zwischenablage
-4774	„Nur Text“ verwendet das Absatzformat. „Unterstützte Formatierung“ behält semantische Hervorhebung und sichere externe Links. „An Zielformat anpassen“ behält den jetzigen Inline-Stil. Skripte, Ereignisse, eingebettete Objekte, IDs aus der Zwischenablage und importiertes CSS werden entfernt. Fügen Sie in einen Absatz ein; vorhandene Seitenmarken, Anmerkungslinks und IDs bleiben geschützt.
+4774	„Nur Text“ verwendet das Absatzformat. „Unterstützte Formatierung“ behält semantische Hervorhebung und sichere externe Links. „An Zielformat anpassen“ behält den aktuellen Inline-Stil. Skripte, Ereignisse, eingebettete Objekte, IDs aus der Zwischenablage und importiertes CSS werden entfernt. Fügen Sie in einen Absatz ein; vorhandene Seitenmarken, Anmerkungslinks und IDs bleiben geschützt.
 4775	Unterstützte Formatierung
 4776	Element umbenennen
 4777	Benennt das Element um, das die Quelltextauswahl umschließt. Inline-Tags können zu anderen unterstützten Inline-Tags werden, Absätze und Überschriften zu anderen Absatz- oder Überschriften-Tags. IDs und alle Attribute bleiben erhalten. CSS-Zuordnung und Semantik können sich ändern.
@@ -294,7 +294,7 @@
 4794	Lokale XHTML-Vorschläge werden gesammelt…
 4795	Aktuelles HTML-Dokument
 4796	Bearbeitung der Sprache abgebrochen.
-4797	Das Sprachziel wurde geändert; wählen Sie das jetzige Ziel aus und versuchen Sie es erneut.
+4797	Das Sprachziel wurde geändert; wählen Sie das aktuelle Ziel aus und versuchen Sie es erneut.
 4798	Sprache im aktiven Entwurf aktualisiert: {0} · „Rückgängig“ stellt sie wieder her
 4799	{0} · Lokale Vorschläge: {1}{2} · Eingabe/Tab fügt ein, Esc bricht ab
 4800	Keine Bereinigung ausgewählt

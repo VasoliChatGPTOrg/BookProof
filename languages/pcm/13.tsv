@@ -128,7 +128,7 @@
 3728	Dis change don old; compare again.
 3729	Dis change touch only block separator dem wey we generate. Edit di text wey dey around am instead.
 3730	Accept dis Revision decision dem
-3731	+
+3731	+ 
 3732	All type
 3733	All of dem
 3734	Dem add am
@@ -217,7 +217,7 @@
 3817	Punctuation
 3818	Change wey dey bifor
 3819	File wey dey bifor
-3820	−
+3820	− 
 3821	We don bring {0} back to di Original text; dem no dey different again
 3822	Don bring am back
 3823	Part wey dey show: {0}; new decision: {1}; wey don already get review: {2}; file: {3}; part wey no dey inside: {4}.

@@ -15,7 +15,7 @@
 4815	Det valgte avsnittet har ikke noe nøyaktig mål i kildekoden.
 4816	Det valgte innholdet er uendret.
 4817	Redigerbart utkast
-4818	Skrivebeskyttet kildekode. Merk og kopier tekst. Innholdet i boken kan ikke redigeres her.
+4818	Skrivebeskyttet kildekode. Merk og kopier tekst. Innholdet i boken kan ikke redigeres her. 
 4819	Kildekode for {0} · {1} · {2}
 4820	{0} · {1} · kildelinje {2} · navigering i oversikten
 4821	Kildekode uten utkast
@@ -41,7 +41,7 @@
 4841	Sett skrivemerket på et CSS-skilletegn som hører til et par.
 4842	Tilhørende CSS-parentes
 4843	Kildekoden eller skrivemerket er endret. Navigeringen til det tilhørende stedet ble ikke utført.
-4844	Selvlukkende tagg · ingen egen slutttagg
+4844	Selvlukkende tagg · ingen egen sluttagg
 4845	Tilhørende XML-tagg · {0}
 4846	Kildekoden eller skrivemerket er endret. Navigeringen til referansen ble ikke utført.
 4847	{0} · {1} · skrivebeskyttede ressursmetadata
@@ -106,12 +106,12 @@
 4906	Fullføring tilbys mens du skriver tagger og attributter.
 4907	Fullføring tilbys bare når du ber om det.
 4908	Slå inline-formatering av/på
-4909	Merk støttet brødtekst i XHTML uten å skjære gjennom koden.
+4909	Merk støttet brødtekst i XHTML uten å dele en tagg.
 4910	Utvalget deler en XML-tegnreferanse. Merk hele tegnet.
 4911	Skriv inn en velformet BCP 47-språktagg, for eksempel sr-Latn, sr-Cyrl eller en-GB. Bruk Arv eller Ukjent for en tom språkinnstilling.
 4912	Språktagger kan ha høyst {0} tegn.
 4913	Normaliser genererte formateringsklasser
-4914	Fjern slutttagg
+4914	Fjern sluttagg
 4915	Fjern starttagg
 4916	Merk teksten som skal formateres, først.
 4917	Utvalget deler et Unicode-tegn.
@@ -133,7 +133,7 @@
 4933	Verdien for {0} i {1} kan ikke beregnes i den støttede CSS-modellen. Ingenting ble endret.
 4934	Det genererte stilarket for direkte formatering, «{0}», er endret utenfor formateringskommandoene. CSS-koden i det er beholdt.
 4935	Det genererte stilarket for direkte formatering, «{0}», er skadet. Reparer det i Kode, eller gjenopprett det før du bruker mer direkte formatering.
-4936	Lenke til stilarket for direkte formatering etter de andre stilene i bokens head.
+4936	Lenk til stilarket for direkte formatering etter de andre stilene i bokens head.
 4937	Rett XHTML-utkastet før du bruker en avsnittsstil.
 4938	Overskrift {0}
 4939	Revisjonen ble endret mens et bilde ble importert. Den gjeldende boken og utkastene er beholdt.

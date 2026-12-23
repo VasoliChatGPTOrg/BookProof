@@ -1,0 +1,300 @@
+1801	Neniuj kongruaj komandoj
+1802	Serĉi laŭ komando, panelo aŭ stilo…
+1803	Kategorioj de serĉo
+1804	Serĉi komandojn
+1805	Serĉi ĉie
+1806	Enter malfermas la elektitan rezulton · la strio de kategorioj limigas la rezultojn · Esc fermas
+1807	Neniuj kongruaj rezultoj
+1808	Serĉi tekston, komandojn, intertitolojn, dosierojn kaj ŝanĝojn…
+1809	Serĉrezultoj
+1810	Serĉado…
+1811	Pli ol unu markilo de la originala EPUB kondukas al ĉi tiu fizika paĝo; neniu unusola fontoloko estas asertata.
+1812	Fonto de {0}: {1}. {2}
+1813	Ref. {0}
+1814	Kanonaj referencoj ĉi tie (sendepende de la fontaj kaj presitaj paĝoj): {0}
+1815	{0} · EPUB-p. serĉata
+1816	EPUB-pozicio nedisponebla · nevalida Kodo
+1817	EPUB-pozicio nekonata
+1818	La pozicio priskribas la laste validan antaŭrigardon de Dezajno; ĝia malneto de Kodo estas nevalida.
+1819	Elektita fizika PDF-paĝo: {0} el {1}; en la mana reĝimo ĝi povas resti sendependa.
+1820	Neniu markilo de la originala EPUB kondukas al ĉi tiu fizika paĝo.
+1821	Neniu markilo de presita EPUB-paĝo en ĉi tiu loko.
+1822	Neniu pozicio en libro.
+1823	Malfermu referencan PDF.
+1824	Presita etikedo de la originala EPUB: {0}; fonto: {1}; markilo: {2}
+1825	Fonto de la originalo: {0}; subtenata alineo/bloko: {1}.
+1826	¶{0}
+1827	Alineo nekonata
+1828	EPUB-p. plursenca
+1829	PDF ne ŝargita
+1830	EPUB-p. sen rilato
+1831	PDF-paĝo {0}/{1}
+1832	Fizika PDF-paĝnumero: {0} el {1}. {2}
+1833	La serĉo de la pozicio malsukcesis: {0}
+1834	Pozicio nedisponebla
+1835	nekonata
+1836	Presita EPUB-etikedo: {0}; markilo: {1}.
+1837	Legado: {0}
+1838	Elektu tekston aŭ iru al subtenata alineo.
+1839	La malneto de la fonto estas nevalida. La pozicioj de presitaj paĝoj ne estas divenataj el ĝia laste valida antaŭrigardo.
+1840	Ne estas posta nota referenco en ĉi tiu libro.
+1841	Ne estas antaŭa nota referenco en ĉi tiu libro.
+1842	Nota referenco {0} el {1}
+1843	ĝia noto ne estas en la libro
+1844	Sekva noto
+1845	Antaŭa noto
+1846	Montri notojn
+1847	Enhavo de libro
+1848	Korektu aŭ forĵetu la nevalidan malneton de la fonto, antaŭ ol iri al intertitolo. La skemo priskribas la laste validan antaŭrigardon.
+1849	Ĉi tiu intertitolo ŝanĝiĝis aŭ estas plursenca en la aktuala malneto. La skemo de la libro estis refreŝigita; elektu denove la aktualan intertitolon.
+1850	La ŝanĝo ne plu estas listigita en Ŝanĝoj; serĉu denove.
+1851	Tiu rezulto ne plu disponeblas; serĉu denove.
+1852	La serĉo malsukcesis: {0}
+1853	Aktuala dokumento · unue elektu libran fonton de la originalo aŭ la revizio. En PDF ne eblas serĉi tekston.
+1854	Ĉi tiu eldono ne inkluzivas la komandon Trovi.
+1855	Reviziita EPUB · {0}
+1856	{0}: {1}
+1857	Nevalida malneto de la fonto; la serĉo en bildigita teksto ne disponeblas.
+1858	La serĉo en bildigita teksto bezonas enhavon HTML/XHTML.
+1859	Reviziita EPUB · unue malfermu revizion.
+1860	En ĉi tiu vido estas neniu anstataŭigo por malfari.
+1861	{0} · {1} · linio {2}
+1862	ŝargitaj libroj
+1863	La aktiva profilo de validokontrolo ne permesas ĉi tiun strukturon de piednoto.
+1864	La aktiva profilo de validokontrolo ne permesas la elementojn, kiujn indeksa ero bezonas.
+1865	Por enmeti piednoton, metu unuopan kursoron en la tekston de alineo, ekster ekzistanta ligilo.
+1866	La Revizio aŭ ĝiaj malnetoj ŝanĝiĝis, dum la piednoto estis preparata. Reprovu kun la aktuala fonto.
+1867	Al ĉi tiu noto kondukas neniu referenco. Unue aldonu validan notan referencon en Kodo.
+1868	Elektu validan notan referencon, korpon de piednoto aŭ reciprokan retroligilon.
+1869	Ligilo al piednoto devas celi unikan identigilon en loka XHTML-rimedo.
+1870	Enigu etikedon de referenco, tekston de piednoto kaj etikedon de retroligilo.
+1871	La revizio havas neniujn numeritajn notajn referencojn por renumeri.
+1872	Elektu la terminon por indeksi.
+1873	La libro havas neniun markitan indeksan terminon.
+1874	Neniu PDF estas ligita al la bildigilo.
+1875	Ne eblas asigni memoron por la montrata PDF-bildo.
+1876	Ne eblas malkodi la bildon de la PDF-paĝo.
+1877	Elektu presitan EPUB-markilon sen movi iun ajn dokumenton. Meti / ĝisdatigi ankras ĝin al la aktuala fizika PDF-paĝo.
+1878	Ekzistantaj ankroj de PDF-kalibro
+1879	Rezerva deŝovo
+1880	Inkluzivi PDF en la sinkroniga grupo
+1881	Neniu PDF estas ŝargita.
+1882	Neniu fonta paĝo elektita
+1883	Nedeviga nurlega antaŭrigardo de la aktuala fizika PDF-paĝo. Malfaldu ĝin por kompakta referenco aŭ uzu la triopan komparon por la plena fonta kolumno.
+1884	Originala EPUB-markilo por PDF-kalibro
+1885	PDF-fonto
+1886	Antaŭrigardo de PDF-fonto
+1887	Fizika PDF-paĝo
+1888	Elektu ekzistantan ankron por ĝustigi aŭ forigi ĝin. La elekto konservas ĉiujn poziciojn en la dokumentoj.
+1889	Enigu procentojn de la skanita paĝo, mezuratajn de ĝia supra maldekstra angulo. Ĉi tio estas mana referenco, ne OCR nek pruvo de teksta egaleco.
+1890	Referenca regiono en PDF
+1891	Referenca ortangulo · PDF-paĝo {0}
+1892	Alto
+1893	{0} (%)
+1894	{0}, procento de la PDF-bildo
+1895	Larĝo
+1896	X
+1897	Y
+1898	Meti referencan ortangulon
+1899	Uzu nemalplenan ortangulon, kiu tute situas en la paĝo.
+1900	Forviŝi referencan ortangulon
+1901	Kontinua PDF-vido
+1902	Adapti PDF-paĝon
+1903	Sekva PDF-paĝo
+1904	Neniu PDF ŝargita
+1905	Malfermu la originalan skanitan PDF por kompari ĉiujn tri fontojn.
+1906	PDF-paĝo
+1907	La PDF-paĝoj estas montrataj en unu kontinua kolumno.
+1908	Noktaj koloroj (nur por montrado)
+1909	/ {0}
+1910	Ne eblis bildigi la PDF-paĝon {0}. Uzu Rebildigi ĉi tiun PDF-paĝon por reprovi.\n{1}
+1911	La PDF estas montrata po unu paĝo.
+1912	Antaŭa PDF-paĝo
+1913	Bildigado de PDF-paĝo {0}…
+1914	Reprovi paĝon
+1915	Meti referencan ortangulon…
+1916	Pligrandigi PDF
+1917	Malpligrandigi PDF
+1918	Forviŝi PDF-kontrolon
+1919	Forigi la manan kontrolon kontraŭ la PDF-paĝo {0}.
+1920	Eksplicite registri vian manan komparon de ĉi tiu aplikita ŝanĝo kun la videbla skanita paĝo. Tio ne akceptas la revizion.
+1921	Adapti paĝon
+1922	Mana referenca ortangulo en PDF metita · neniu kontrolo registrita
+1923	Mana PDF-kontrolo registrita por ŝanĝo {0} · fizika PDF-paĝo {1}
+1924	Neniu referenca regiono kun koordinatoj.
+1925	Unue malfermu PDF.
+1926	Noktaj koloroj de PDF · nur por montrado · originala PDF senŝanĝa
+1927	Originalaj koloroj de PDF restaŭritaj · originala PDF senŝanĝa
+1928	PDF-kontrolo forviŝita
+1929	 {0}.
+1930	Neniu PDF estas ŝargita. Malfermu la fontan skanaĵon kiel nurlegan referencon.
+1931	Nurlega PDF-antaŭrigardo · fizika paĝo {0} el {1}. {2}.
+1932	Neniu referenca ortangulo.
+1933	Mana referenca ortangulo; neniu kontrolo registrita.
+1934	{0} · PDF-paĝo {1} el {2} · {3}
+1935	Neniu PDF-antaŭrigardo disponeblas.
+1936	Noktaj koloroj (nur por montrado; malŝaltu por vidi la originalajn kolorojn de la skanaĵo)
+1937	Originalaj koloroj de skanaĵo
+1938	 La streklinia ortangulo markas la lokon, kie la montrata referenca etikedo estis legita.
+1939	Mana referenca ortangulo. Ĝi markas neniun ŝanĝon kiel kontrolitan.
+1940	Ne eblis legi la tekstotavolon de la PDF; la skanaĵo sinkroniĝas nur per kalibritaj paĝomarkiloj.
+1941	Nurlega PDF-paĝo {0}.
+1942	La PDF ŝanĝiĝis aŭ la ortangulo estas nevalida. Elektu la referencan regionon denove.
+1943	Kontroli elektitan ŝanĝon kontraŭ PDF
+1944	Eksplicitaj ankroj: {0}. Elektu vicon por ĝustigi aŭ forigi ankron.
+1945	Rezerva deŝovo por numeraj EPUB-etikedoj
+1946	Mankanta aŭ plursenca originala markilo · {0}
+1947	Neniuj eksplicitaj ankroj. Numeraj etikedoj uzas la rezervan deŝovon.
+1948	Neniu markilo de fonta paĝo ĉe ĉi tiu loko aŭ ŝanĝo. Elektu originalan EPUB-markilon.
+1949	La bildigo de la PDF malsukcesis: {0}
+1950	De la aktuala loko en la originalo / elektita ŝanĝo
+1951	EPUB-p. {0} → PDF {1} · {2}{3}
+1952	 · plursenca markilo
+1953	 · mankanta markilo
+1954	 · ekster la PDF
+1955	Forigi ĉi tiun eksplicitan kalibron; la rezerva rilatigo povas ekvalidi.
+1956	Forigi ĉiujn eksplicitajn kalibrojn; konservi la rezervan numeran deŝovon.
+1957	Ligi la elektitan EPUB-markilon al la aktuala fizika PDF-paĝo.
+1958	Laŭ EPUB-p. {0} · {1} → PDF {2}.
+1959	Rekta kalibrita ankro.
+1960	→ necesas kalibro
+1961	Numera diferenco de etikedoj ekde kalibrita ankro.
+1962	Numera EPUB-etikedo + rezerva deŝovo {0:+0;-0;0}.
+1963	Daŭrigo laŭ la ordo de markiloj ekde kalibrita ankro; la presitaj etikedoj ne estas numeraj.
+1964	 · ekster la ŝargita PDF
+1965	→ Fizika PDF-paĝo {0}
+1966	Neniu unusenca valida rilato.
+1967	EPUB-p. {0} · {1}
+1968	Mankanta markilo · {0}
+1969	Fizika PDF-paĝo por kalibro
+1970	La PDF superas la limon de {0} MiB.
+1971	La PDF havas neniujn legeblajn paĝojn.
+1972	Malfermi PDF
+1973	PDF anstataŭigita · kalibro restarigita por la nova skanaĵo
+1974	La skanita PDF estis forigita el la projekto; konservu por fiksi la ŝanĝon.
+1975	Forigi ankron
+1976	La skanaĵo, ĝia paĝokalibro, la ortanguloj kaj la kontroloj forlasas la projekton, kaj la komparo revenas al du libroj. Ambaŭ libroj kaj la PDF-dosiero sur la disko restas senŝanĝaj.
+1977	Forviŝi ankrojn
+1978	Meti / ĝisdatigi ankron
+1979	Kontroli elektitan ŝanĝon
+1980	Atendu, ĝis la dosiero estos skribita, antaŭ ol anstataŭigi la fontan PDF.
+1981	Apliku aŭ forĵetu la malnetojn de la revizio, antaŭ ol registri PDF-kontrolon.
+1982	Kalibri paĝankron de PDF
+1983	Forviŝi referencan ortangulon en PDF
+1984	Adapti al larĝo de PDF
+1985	Neniuj eksplicitaj ankroj por forviŝi.
+1986	Unue malfermu originalan PDF.
+1987	Forigi paĝankron de PDF
+1988	Rebildigi ĉi tiun PDF-paĝon
+1989	Forviŝi paĝankrojn de PDF
+1990	Unue elektu aplikitan ŝanĝon.
+1991	Unue elektu originalan paĝomarkilon aŭ ŝanĝon kun konata fonta paĝo.
+1992	Unue elektu unusencan originalan paĝomarkilon.
+1993	Meti referencan ortangulon en PDF
+1994	Unue montru la originalan PDF en triopa komparo.
+1995	Montru la trovitan fizikan PDF-paĝon de la elektita ŝanĝo, aŭ unue kalibru ĝian paĝankron.
+1996	Ŝaltu la PDF al la unupaĝa vido por meti aŭ forviŝi referencan ortangulon.
+1997	Ĉi tiu markilo havas neniun eksplicitan ankron.
+1998	Ŝalti aŭ malŝalti manan kontrolon de elektita ŝanĝo kontraŭ PDF
+1999	Ŝalti aŭ malŝalti noktajn kolorojn de PDF (nur por montrado)
+2000	Atendu, ĝis la elektita PDF-paĝo estos sukcese bildigita.
+2001	Forigi skanitan PDF
+2002	La movo de la etapo “{0}” estas rifuzita en {1}; kontrolu ĝiajn selektilojn kaj pozicion.
+2003	Plano de aŭtomatigo povas enhavi maksimume jenan nombron da etapoj: {0}.
+2004	La etapo “{0}” estas limigita al “{1}”, kiu ne estas enhavdokumento de la libro.
+2005	Elektu dosieron .bpautomation por la plano de aŭtomatigo.
+2006	Elektu dosieron .bprules por la reguloj.
+2007	La stila ŝanĝo {0} baziĝas sur la ŝanĝo {1}, kiu ne estas akceptita.
+2008	La regulo “{0}” havas neniun stilan operacion.
+2009	La regulo “{0}” havas neniun selektilon.
+2010	La regulo “{0}” havas operacion pri “{1}”, kiu ne povas ruliĝi: nomo de eco ne estas valida, aŭ valoro estas malplena, neekvilibra, fora aŭ rulebla.
+2011	La regulo “{0}” havas selektilon, kiu ne legeblas: {1}
+2012	La regulo “{0}” elektas pseŭdoelementon, kiu havas neniun atributon style por ŝanĝi.
+2013	La dokumento ne estas ĝuste formita XHTML, do neniu heŭristiko legis ĝin kaj ĝi restas kiel skribita.
+2014	La markilo {0} estas mallonga kaj povas esti ankaŭ ordinara teksto.
+2015	Asteriskoj markas ankaŭ notojn kaj ornamojn.
+2016	La markilo staras inter du tekstaj alineoj.
+2017	Malplenaj alineoj apartigas {0:P0} de la najbaraj alineoj en ĉi tiu dokumento.
+2018	Ĉefa teksto sekvas la blokon.
+2019	La bloko estas kompostita per majuskloj.
+2020	{0} estas prefikso, kiu kutime konservas sian streketon.
+2021	La malplena alineo komencas aŭ finas sian sekcion.
+2022	Neniu tia intertitolo jam estas markita, do la nivelo estas {0}.
+2023	La sekva bloko komenciĝas per cifero ({0}), kiu povas ankaŭ komenci liston aŭ novan frazon.
+2024	La alineo montras nek tekston nek alian enhavon.
+2025	La bloko nomas intertitolon: {0}.
+2026	Tiaj intertitoloj jam uzas la nivelon {0} en la libro.
+2027	La bloko enhavas nur ĉapitran numeron ({0}).
+2028	La formo kun streketo {0} aperas aliloke en la libro (aperoj: {1}).
+2029	La formo kun streketo {0} ne aperas aliloke en la libro.
+2030	La alineo enhavas liniosaltojn kaj povas esti versaĵo ĝisrandigita per spacetoj.
+2031	La bloko staras aparte de la teksto antaŭ ĝi.
+2032	La vortoj {0} staras inter du kursivaj markiloj en simpla teksto.
+2033	La kunigita vorto {0} aperas aliloke en la libro (aperoj: {1}).
+2034	La kunigita vorto {0} ne aperas aliloke en la libro.
+2035	La linio finiĝas per la streketo en {0}.
+2036	La unua bloko atingas {0:P0} de la mediana bloklongo; la faktoro de liniokunigo estas {1:P0}.
+2037	La sekva bloko daŭrigas la frazon ({0}).
+2038	Nura araba nombro povas ankaŭ esti paĝnumero, kiun OCR lasis en la teksto.
+2039	La markilo ne staras inter du tekstaj alineoj.
+2040	La bloko sekvas tekston, kies frazo ankoraŭ ne finiĝis.
+2041	La unua bloko finiĝas, sed ne ĝia frazo ({0}).
+2042	La malplena alineo staras apud alia malplena alineo.
+2043	La dokumento tiel deŝovas alineojn per {0}; ilia nombro: {1}.
+2044	La libro tiel markas frazerojn per {0}; ilia nombro: {1}.
+2045	La alineo enhavas nur la markilon de scenŝanĝo {0}.
+2046	La unua bloko atingas nur {0:P0} de la mediana bloklongo, malpli ol la faktoro de liniokunigo {1:P0}.
+2047	Nur ĉi tiu alineo estas deŝovita per {0}, kio povas esti intenca aranĝo.
+2048	Nur ĉi tiu frazero estas markita per {0}, kio povas esti laŭlitera signo.
+2049	La supera intertitolo estas en alia dokumento, kiu eble havas propran numeradon.
+2050	La intertitolo de nivelo {0} staras sub intertitolo de nivelo {1} kaj transsaltas nivelon.
+2051	Unuopa malplena alineo inter teksto povas marki scenŝanĝon.
+2052	La malplena alineo havas propran formatigon ({0}) kaj povas esti intenca interspaco.
+2053	La alineo komenciĝas per spacetoj ({0}), kiuj kune larĝas {1}.
+2054	Estas tro malmultaj blokoj por kompari liniolongojn.
+2055	La unua bloko finiĝas per dupunkto, kiu povas ankaŭ enkonduki novan blokon.
+2056	Kursivigi {0} sen ĝiaj markiloj
+2057	Kunigi alineojn disigitajn de OCR: {0}
+2058	Kunigi la disigitan vorton {0}
+2059	Konservi la streketon en {0} kaj kunigi la partojn
+2060	Marki {0} kiel intertitolon de nivelo {1}
+2061	La akceptitaj heŭristikaj proponoj interkovras sin. Rulu la heŭristikojn denove.
+2062	Forigi malplenan alineon
+2063	Fari el {0} intertitolon de nivelo {1}
+2064	Anstataŭigi la tajpitan deŝovon per la CSS-deŝovo {0}
+2065	Anstataŭigi la scenŝanĝon {0}
+2066	Anstataŭaĵo de scenŝanĝo povas havi maksimume {0} signojn kaj neniujn regsignojn.
+2067	Ne eblas skribi la movon: dokumento rifuzas ĝin aŭ nenio moviĝus.
+2068	La ŝanĝo {0} forigus “{1}”, al kiu montras ligilo en {2}. Unue ŝanĝu la ligilon aŭ ne inkluzivu ĉi tiun ŝanĝon.
+2069	La ŝanĝo {0} ŝanĝas elementon, kiun unue ŝanĝas la ŝanĝo {1}; akceptu ankaŭ la ŝanĝon {1}.
+2070	La regulo “{0}” havas neniun ruleblan operacion. Skribu nomon de elemento aŭ “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” aŭ “unset NAME”; skriptoj, eventotraktiloj, enkorpigita enhavo kaj foraj referencoj estas rifuzataj.
+2071	Post la akceptitaj ŝanĝoj {0} ne plu estus ĝuste formita: {1}
+2072	Ne eblas legi la navigan rimedon {0}. Riparu ĝin, antaŭ ol apliki HTML-regulojn.
+2073	Transformoj de elementoj ne povas ŝanĝi la navigan dokumenton {0}.
+2074	Ne eblis prepari {0}: {1}
+2075	Ne eblas legi la dosieron de la plano de aŭtomatigo.
+2076	La plano de aŭtomatigo devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.
+2077	La dosiero ne estas dosiero de transformaj reguloj de BookProof.
+2078	La dosiero de transformaj reguloj estas pli granda ol {0} signoj.
+2079	La reguloj devas esti konservitaj en alian dosieron ol malfermita libro aŭ fonto.
+2080	La ŝanĝo {0} legas tekston, kiun skribas la ŝanĝo {1}. Akceptu ankaŭ la ŝanĝon {1}, aŭ ne inkluzivu la ŝanĝon {0}.
+2081	Ĉiu dokumento bezonas propran vojon.
+2082	Ĉiu transforma regulo bezonas propran identigilon el maksimume {0} literoj, ciferoj, streketoj aŭ substrekoj.
+2083	Neniu regulo havas la identigilon {0}
+2084	La regula esprimo de la regulo “{0}” ne estas valida proksime al la signo {1}.
+2085	La regulo “{0}” validas nur por listigitaj rimedoj, sed listigas neniujn.
+2086	Transforma regulo bezonas nomon kun maksimume {0} signoj.
+2087	La regulo “{0}” havas neniun tekston por trovi.
+2088	La anstataŭaĵo de la regulo “{0}” enhavas signon, kiun XHTML-teksto ne povas teni.
+2089	La regulo “{0}” listigas {1}, kiu ne estas unu el la XHTML-enhavdokumentoj, kiujn ĝi povas ŝanĝi.
+2090	La regulo “{0}” devas aŭ validi por ĉiu enhavdokumento aŭ listigi malsamajn vojojn de rimedoj.
+2091	La regulo “{0}” dividus Unikodan signon en {1}. Ŝanĝu la ŝablonon tiel, ke ĝi trafu tutajn signojn.
+2092	La ŝablono kaj la anstataŭaĵo de la regulo “{0}” povas havi po maksimume {1} signojn.
+2093	La regulo “{0}” daŭris tro longe ĉe {1} kaj estis haltigita. Simpligu ĝian regulan esprimon.
+2094	La regulo “{0}” havas pli ol {1} kongruojn. Limigu ĝian ŝablonon aŭ ĝian amplekson.
+2095	La anstataŭaĵo de la regulo “{0}” uzas “{1}”, kiun ĝi ne povas plenigi. Uzu $1 aŭ ${{name}} por grupo de la ŝablono, $0 por la tuta kongruo kaj $$ por dolarsigno.
+2096	La dosiero de la plano de aŭtomatigo havas la version {0}, kiun ĉi tiu aplikaĵo ne legas.
+2097	Ĉi tiu versio de BookProof ne subtenas transformajn regulojn de la speco “{0}”.
+2098	Dosieroj de transformaj reguloj de la versio {0} ne estas subtenataj.
+2099	“{0}” ne estas ĝuste formita XHTML kaj ne estis traserĉita. Linio {1}, kolumno {2}: {3}
+2100	La XPath-esprimo “{0}” haltis en “{1}”: ĝi ruliĝis pli ol {2} ms en unu dokumento. Limigu ĝin, antaŭ ol la eligo uzos ĝin.

@@ -192,7 +192,7 @@
 492	Hell
 493	Inhalt
 494	kein Buch ausgewählt
-495	Breite anpassen
+495	An Breite anpassen
 496	Auf den Revisionsentwurf angewendete Korrekturen: {0}.
 497	Quelltext, Auswahl oder Profil wurden geändert, während die Korrekturen geöffnet waren. Ihre neueren Änderungen sind erhalten geblieben.
 498	Wählen Sie das entsprechende Objekt im Dokument aus.
@@ -214,7 +214,7 @@
 514	Wörterbuch hinzufügen…
 515	Wörterbuch entfernen
 516	Gefundene Artikel zu „{1}“: {0}.
-517	Kein importiertes Wörterbuch dieser Sprache enthält „{0}“. Das Wort ist deshalb nicht falsch.
+517	Kein importiertes Wörterbuch dieser Sprache enthält „{0}“. Das bedeutet nicht, dass das Wort falsch ist.
 518	Es konnten nicht alle Wörterbücher durchsucht werden.
 519	Für diese Sprache ({0}) ist kein Wörterbuch importiert. Fügen Sie ein StarDict-Wörterbuch hinzu, um Wörter nachzuschlagen.
 520	Sprache nicht festgelegt
@@ -262,19 +262,19 @@
 562	Der Quelltext wurde geändert. Es wurde nichts ersetzt; zeigen Sie die Vorschau erneut an: {0}
 563	Der Quelltext wurde seit der Suche geändert. Führen Sie „Suchen“ erneut aus: {0}
 564	Dieser Treffer im dargestellten Text enthält ein erzeugtes Trennzeichen oder eine nicht unterstützte oder unvollständige Textgrenze. Wählen Sie vollständigen Text innerhalb einer Datei aus und versuchen Sie es erneut.
-565	Aktive Quelle.
+565	Aktive Quelle. 
 566	{0} · {1} · {2} · {3}
 567	Senkrechte gepunktete Linien kennzeichnen Inhalt ohne Gegenstück. Waagerechte gepunktete Linien kennzeichnen Leerraum, der zum Ausrichten übereinstimmenden Textes hinzugefügt wurde.
 568	Buchbild
 569	Den Bildverweis für {0} finden Sie in Code.
-570	Diese Seite enthält weder Text noch Bild, worauf Freihandstriche stehen könnten.
+570	Auf dieser Seite gibt es weder Text noch Bild, an dem Freihandstriche verankert werden könnten.
 571	Freihand auf der Seite
 572	{0} kann nicht angezeigt werden.
 573	Öffnen Sie das Element <{0}> in Code, um seinen Inhalt anzuzeigen.
 574	Text des Absatzes
 575	Direkt formatierte Bereiche: {0}
 576	Lineal der Dokumentansicht in CSS-Pixeln
-577	Nicht angewendeter Entwurf.
+577	Nicht angewendeter Entwurf. 
 578	Klicken Sie auf die Stelle, an der Sie schreiben möchten, oder drücken Sie F2, um den ausgewählten Text zu bearbeiten.
 579	Wählen Sie dieses Bild aus und verwenden Sie dann „Bild einfügen oder bearbeiten“, um seine Quelle und seine barrierefreie Beschreibung zu ändern.
 580	{0} · Stärke {1} · Breite {2} · {3} · Glyphen: {4:N0}
@@ -282,7 +282,7 @@
 582	schräg
 583	aufrecht
 584	{0} × {1} Pixel
-585	Ungültiger, nicht angewendeter Entwurf.
+585	Ungültiger, nicht angewendeter Entwurf. 
 586	Keine Vorschau für diese Art von Ressource.
 587	In Code öffnen
 588	Sie können Text auswählen und kopieren. Diese Quelle kann nicht geändert werden.

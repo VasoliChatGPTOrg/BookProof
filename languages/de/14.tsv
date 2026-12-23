@@ -40,7 +40,7 @@
 3940	Haupttext und Fußnoten vergleichen
 3941	Erste sichtbare Änderung
 3942	Letzte sichtbare Änderung
-3943	Keine Änderung entspricht den jetzigen Filtern.
+3943	Keine Änderung entspricht den aktuellen Filtern.
 3944	Öffnen Sie ein Original und eine Revision, um den Inhalt zu vergleichen.
 3945	Originaltext der ausgewählten Änderung wiederherstellen
 3946	Wählen Sie zuerst eine sichtbare Änderung aus.
@@ -271,9 +271,9 @@
 4171	Tabelle, Zeilen: {0}, Spalten: {1}; ausgewählte Zelle beginnt in Zeile {2}, Spalte {3}.
 4172	Überschriftenspalte der Tabelle umschalten
 4173	Kopfzeile der Tabelle umschalten
-4174	Vorhandene ID-Ziele in den jetzigen Entwürfen
+4174	Vorhandene ID-Ziele in den aktuellen Entwürfen
 4175	Link einfügen oder bearbeiten
-4176	Wählen Sie eine vorhandene ID, oder geben Sie einen lokalen Buchverweis oder eine URL mit http, https, mailto oder tel ein. Interne Ziele werden anhand der jetzigen Entwürfe validiert. Änderungen nutzen den gemeinsamen Entwurfs- und Rückgängig-Verlauf.
+4176	Wählen Sie eine vorhandene ID, oder geben Sie einen lokalen Buchverweis oder eine URL mit http, https, mailto oder tel ein. Interne Ziele werden anhand der aktuellen Entwürfe validiert. Änderungen nutzen den gemeinsamen Entwurfs- und Rückgängig-Verlauf.
 4177	Linkverweis
 4178	#vorhandene-id, kapitel.xhtml#vorhandene-id oder https://example.com
 4179	Das aktive Validierungsprofil lässt keine neuen oder geänderten Links zu. Sie können einen vorhandenen Link entfernen; Text und Attribute des Autors bleiben dabei erhalten.
@@ -288,7 +288,7 @@
 4188	Zur Stelle gehen
 4189	Dieser Eintrag verweist auf keine festgelegte Stelle. Er bleibt so, wie er geschrieben ist.
 4190	Register
-4191	Diese Stelle ist im jetzigen Entwurf von {0} nicht zu finden. Korrigieren Sie den Entwurf oder wenden Sie ihn an.
+4191	Diese Stelle ist im aktuellen Entwurf von {0} nicht zu finden. Korrigieren Sie den Entwurf oder wenden Sie ihn an.
 4192	Festgelegte Stellen
 4193	Register wird gelesen…
 4194	Das Register in {1} ist aktuell; Einträge: {0}.

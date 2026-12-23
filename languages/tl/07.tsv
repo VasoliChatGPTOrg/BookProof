@@ -128,7 +128,7 @@
 1928	Na-clear ang beripikasyon sa PDF
 1929	 {0}.
 1930	Walang na-load na PDF. Buksan ang scan ng source bilang read-only na sanggunian.
-1931	Read-only na preview ng PDF · pisikal na pahina {0} ng {1}. {2}.
+1931	Read-only na preview ng PDF · pisikal na pahina {0} ng {1}. {2}. 
 1932	Walang parihabang sanggunian.
 1933	Manu-manong parihabang sanggunian; walang naitalang beripikasyon ng pagsusuri.
 1934	{0} · pahina ng PDF {1} ng {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Minamarkahan ng parihabang putol-putol ang guhit kung saan nabasa ang ipinapakitang label ng sanggunian.
 1939	Manu-manong parihabang sanggunian. Hindi nito minamarkahang na-verify ang anumang pagbabago.
 1940	Hindi mabasa ang text layer ng PDF; sa mga na-calibrate na marker ng pahina lang nagsi-sync ang scan.
-1941	Read-only na pahina ng PDF {0}.
+1941	Read-only na pahina ng PDF {0}. 
 1942	Nagbago ang PDF o hindi valid ang parihaba. Piliin muli ang bahaging sanggunian.
 1943	I-verify ang napiling pagbabago sa PDF
 1944	Mga tahasang anchor: {0}. Pumili ng row para ayusin o alisin ito.

@@ -48,12 +48,12 @@
 1548	Die eigene Palette des Buches wurde entfernt; die Farben folgen dem angewendeten Design.
 1549	Benutzerdefinierte Palette
 1550	Gespeichertes Design löschen
-1551	Schriftart des Fließtextes
+1551	Fließtextschrift
 1552	Fließtext: {0}
 1553	Seitenlayout
 1554	Papierfarbe
 1555	Teile des Designs
-1556	Wählen Sie einen Teil des Buches aus und legen Sie eigene Werte dafür fest. Ein leeres Feld überlässt die Eigenschaft dem Buch; beim Speichern wird das Design gesichert, ohne es anzuwenden.
+1556	Wählen Sie einen Teil des Buches aus und legen Sie eigene Werte dafür fest. Ein leeres Feld überlässt die Eigenschaft dem Buch; „Speichern“ legt das Design ab, ohne es anzuwenden.
 1557	Erstzeileneinzug
 1558	Beispielabsatz
 1559	Kapitel I
@@ -113,7 +113,7 @@
 1613	{0} ist eine Klasse aus den eigenen Stylesheets des Buches; benennen Sie die Klasse stattdessen im Quelltext um.
 1614	Nur nicht verwendete, in BookProof erstellte Formate können gelöscht werden. Duplizieren Sie ein importiertes Format, um eine eigene Kopie zu verwalten.
 1615	Dieses Format wird im Buch noch verwendet. Wenden Sie auf diese Absätze ein anderes Format an, bevor Sie es löschen.
-1616	Die Formatverwendung kann nicht geprüft werden, solange Skripte oder nicht lesbares XML möglicherweise darauf verweisen.
+1616	Die Formatverwendung kann nicht geprüft werden, solange Skripte oder nicht lesbares XML möglicherweise auf das Format verweisen.
 1617	{0}: {1}
 1618	{0} geerbt von {1}
 1619	{0} angegeben
@@ -238,7 +238,7 @@
 1738	Quelltextspalte
 1739	Quelltextzeile
 1740	Alle Anmerkungen
-1741	Zusätzlich ·
+1741	Zusätzlich · 
 1742	Buch {1} ({0}){2}
 1743	Aus Überschriften – das Buch hat kein Inhaltsverzeichnis
 1744	{0} (Ziel fehlt)

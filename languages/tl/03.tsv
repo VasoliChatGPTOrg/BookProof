@@ -94,7 +94,7 @@
 694	{0} · Ipinapakita ng preview ang huling valid na XHTML. Ayusin ang mga error sa source para ipagpatuloy ang pag-edit sa Disenyo.
 695	Read-only na orihinal · {0}. Pumili ng teksto para kopyahin gamit ang {1} o ang context menu. Hindi mae-edit dito ang nilalaman ng aklat.
 696	Piliin ang talata
-697	Aktibong dokumento.
+697	Aktibong dokumento. 
 698	{0} · {1}
 699	Isara ang {0}
 700	Isara ang dokumento
@@ -109,7 +109,7 @@
 709	Ilipat ang tab pakaliwa
 710	Ilipat ang tab pakanan
 711	Inilipat ang {0} sa tab {1} · pinanatili ang mga draft
-712	Naka-pin.
+712	Naka-pin. 
 713	Read-only. Pumili at kumopya ng teksto.
 714	Ipakita sa Mga resource
 715	Hatiin pababa
@@ -139,7 +139,7 @@
 739	Hangganan ng resource na {0}: {1}
 740	rebisyon
 741	 · Pinagmulang dokumento
-742	Aktibong view.
+742	Aktibong view. 
 743	 (aktibo)
 744	Ipakita ang kasalukuyang resource bilang source code.
 745	I-preview ang aklat na may sinusuportahang tipograpiya at mga kulay. Buksan ang Code o Hati para sa buong XHTML at CSS. Hindi gumagana ang mga script ng aklat sa Disenyo.

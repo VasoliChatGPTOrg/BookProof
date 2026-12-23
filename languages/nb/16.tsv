@@ -77,7 +77,7 @@
 4577	Lyst tema
 4578	Mørkt tema
 4579	Grafitt
-4580	Varm lys
+4580	Varmt lys
 4581	Systemtema
 4582	Slå mørkt dokumentpapir av/på
 4583	Språk i grensesnittet: System
@@ -118,7 +118,7 @@
 4618	Kilde
 4619	Arbeidsområde
 4620	Velg språk i grensesnittet…
-4621	Søk etter eget eller engelsk navn
+4621	Søk på språkets eget eller engelske navn
 4622	System ({0})
 4623	{0} · viser grensesnittet på {1}, ikke i en egen oversettelse
 4624	{0} · denne enheten har ingen skrift for dette skriftsystemet
@@ -153,7 +153,7 @@
 4653	Attributtnavn
 4654	Verdi for {0}
 4655	Klasse fra den aktive profilen, boken eller stilarket
-4656	Slutttagg
+4656	Sluttagg
 4657	At-regel
 4658	CSS-at-regel. Skriv innledningen og blokken selv
 4659	Element som den aktive profilen tillater

@@ -18,14 +18,14 @@
 618	CSS-kleur (#RRGGBB)
 619	Voorkeuren voor documentweergave
 620	Elke marge mag hoogstens 30% van de bijbehorende papierafmeting zijn.
-621	XML/CSS-code samenvouwen inschakelen
+621	Samenvouwen van XML/CSS inschakelen
 622	CSS van boek volgen
 623	Lettertype
 624	Overeenkomende XML-tags / CSS-haakjes markeren
 625	Kolommen per inspringing · Tab / Shift+Tab bewerkt het concept
 626	Uitvullen
 627	Vaste breedte
-628	Neutrale taalcontrole
+628	Neutraal (taalcontrole)
 629	Optioneel regeloverzicht voor dit boekbestand. Klik of gebruik de pijltoetsen om door de bronregels te navigeren zonder tekst te wijzigen.
 630	Papierhoogte
 631	Papierbreedte
@@ -33,13 +33,13 @@
 633	Leeslettertype
 634	Leesmarges
 635	Vaste breedte
-636	Een lezer kiest de grootte, de afstand en de breedte van de tekst zonder één byte van het boek te veranderen.
+636	Een lezer kiest de grootte, de tussenruimte en de breedte van de tekst zonder één byte van het boek te veranderen.
 637	1 Een voetnoot is kleiner gezet dan de hoofdtekst.
 638	Een tweede alinea toont de ruimte tussen alinea’s en hoe de regels bij de gekozen breedte en uitlijning worden afgebroken.
 639	De maat van een pagina
 640	Schreefloos
 641	Sepia
-642	Schreef
+642	Met schreef
 643	Leesinstellingen
 644	Leeszoom (%)
 645	Papier aanpassen aan breedte van deelvenster
@@ -47,7 +47,7 @@
 647	Papier en zoom resetten
 648	Leesstijl
 649	Schreefloos
-650	Schreef
+650	Met schreef
 651	Inspringlijnen weergeven
 652	Bronoverzicht weergeven
 653	Bronoverzicht (regeloverzicht) weergeven
@@ -94,7 +94,7 @@
 694	{0} · Het voorbeeld toont de laatste geldige XHTML. Herstel de bronfouten om verder te werken in Ontwerp.
 695	Origineel, alleen-lezen · {0}. Selecteer tekst om die te kopiëren met {1} of het contextmenu. De inhoud van het boek kan hier niet worden bewerkt.
 696	Alinea selecteren
-697	Actief document.
+697	Actief document. 
 698	{0} · {1}
 699	{0} sluiten
 700	Document sluiten
@@ -109,11 +109,11 @@
 709	Tabblad naar links verplaatsen
 710	Tabblad naar rechts verplaatsen
 711	{0} verplaatst naar tabblad {1} · concepten behouden
-712	Vastgezet.
+712	Vastgezet. 
 713	Alleen-lezen. Selecteer en kopieer tekst.
 714	Tonen in Boekbestanden
-715	Onder splitsen
-716	Rechts splitsen
+715	Omlaag splitsen
+716	Naar rechts splitsen
 717	{0} vastgezet aan het begin van de tabbladen
 718	{0} is niet meer vastgezet
 719	Het document is gewijzigd terwijl de vraag om te sluiten open was. Sluiten geannuleerd.
@@ -139,7 +139,7 @@
 739	{0}: grens van boekbestand: {1}
 740	revisie
 741	 · Brondocument
-742	Actieve weergave.
+742	Actieve weergave. 
 743	 (actief)
 744	Toont het huidige boekbestand als broncode.
 745	Bekijk een voorbeeld van het boek met ondersteunde typografie en kleuren. Open Code of Gesplitst voor de volledige XHTML en CSS. Scripts van het boek blijven in Ontwerp inactief.

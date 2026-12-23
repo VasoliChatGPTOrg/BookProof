@@ -112,8 +112,8 @@
 112	medelhög säkerhet
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Föreslår reparationer av OCR-text i alla innehållsdokument i revisionen. Varje regel är av tills du slår på den, och den föreslår en ändring bara där beläggen stöder den. Noter, länkar och tomma märken som har en betydelse behålls. En förhandsgranskning läser kopior av revisionen och dess giltiga utkast. Granska varje förslag med dess belägg och tillämpa sedan de accepterade i ett enda steg som Ångra tar tillbaka. Originalet ändras aldrig.
 119	ASCII-stavning (med förlust)
@@ -144,7 +144,7 @@
 144	sidbrytning före
 145	börjar på en högersida
 146	börjar på en vänstersida
-147	 /
+147	 / 
 148	Träff {0}: {1} i {2}, rad {3}, kolumn {4}, element <{5}>, ankare #{6}. Källkoden visas som den är skriven. Boken ändras inte.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Förhandsgranska inställningarna för att se vad de träffar. En förhandsgranskning ändrar ingenting.
@@ -168,7 +168,7 @@
 168	{0} (bygger på en avvisad ändring)
 169	{0} (ny)
 170	{0}. {1} · {2}: ”{3}” → ”{4}”
-171	;
+171	; 
 172	Dokument som planen ändrar
 173	Föreslagna ändringar
 174	Föreslås inte längre efter en tidigare avvisning: {0}

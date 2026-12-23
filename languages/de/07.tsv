@@ -128,7 +128,7 @@
 1928	PDF-Bestätigung gelöscht
 1929	 {0}.
 1930	Kein PDF geladen. Öffnen Sie den Quellscan als schreibgeschützte Vergleichsquelle.
-1931	Schreibgeschützte PDF-Vorschau · physische Seite {0} von {1}. {2}.
+1931	Schreibgeschützte PDF-Vorschau · physische Seite {0} von {1}. {2}. 
 1932	Kein Referenzrechteck.
 1933	Manuelles Referenzrechteck; keine Bestätigung der Prüfung vermerkt.
 1934	{0} · PDF-Seite {1} von {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Das gestrichelte Rechteck zeigt, wo die angezeigte Referenzbezeichnung gelesen wurde.
 1939	Manuelles Referenzrechteck. Es kennzeichnet keine Änderung als bestätigt.
 1940	Die Textebene des PDF konnte nicht gelesen werden; der Scan wird nur über kalibrierte Seitenmarken synchronisiert.
-1941	Schreibgeschützte PDF-Seite {0}.
+1941	Schreibgeschützte PDF-Seite {0}. 
 1942	Das PDF wurde geändert oder das Rechteck ist ungültig. Wählen Sie den Referenzbereich erneut aus.
 1943	Ausgewählte Änderung am PDF bestätigen
 1944	Explizite Anker: {0}. Wählen Sie eine Zeile aus, um den Anker anzupassen oder zu entfernen.

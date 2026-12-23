@@ -262,7 +262,7 @@
 562	Nagbago ang source. Walang pinalitan; mag-preview muli: {0}
 563	Nagbago ang source mula nang maghanap. Patakbuhing muli ang Hanapin: {0}
 564	May kasamang nabuong separator o hindi sinusuportahan/bahagyang hangganan ng teksto ang tugmang na-render na ito. Pumili ng buong teksto sa loob ng isang file at subukan muli.
-565	Aktibong source.
+565	Aktibong source. 
 566	{0} · {1} · {2} · {3}
 567	Minamarkahan ng mga patayong tuldok-tuldok na linya ang nilalamang walang kapares. Minamarkahan ng mga pahalang na tuldok-tuldok na linya ang espasyong idinagdag para ihanay ang tumutugmang teksto.
 568	Larawan sa aklat
@@ -274,7 +274,7 @@
 574	Teksto ng talata
 575	Mga range ng direktang pag-format: {0}
 576	Ruler ng view ng dokumento sa mga CSS pixel
-577	Draft na hindi pa nailalapat.
+577	Draft na hindi pa nailalapat. 
 578	Mag-click kung saan mo gustong mag-type, o pindutin ang F2 para i-edit ang napiling teksto.
 579	Piliin ang larawang ito, saka gamitin ang Ipasok o i-edit ang larawan para baguhin ang source at accessible na paglalarawan nito.
 580	{0} · weight {1} · lapad {2} · {3} · mga glyph: {4:N0}
@@ -282,7 +282,7 @@
 582	oblique
 583	patayo
 584	{0} × {1} pixel
-585	Hindi valid na draft na hindi pa nailalapat.
+585	Hindi valid na draft na hindi pa nailalapat. 
 586	Walang preview para sa ganitong uri ng resource.
 587	Buksan sa Code
 588	Pumili at kumopya ng teksto. Hindi mababago ang source na ito.

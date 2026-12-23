@@ -112,8 +112,8 @@
 112	middel sikkerhed
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Foreslår reparationer af OCR-tekst i alle revisionens indholdsdokumenter. Hver regel er slået fra, indtil du slår den til, og den foreslår kun en ændring, hvor der er belæg for den. Noter, links og meningsbærende tomme mærker bevares. En forhåndsvisning læser kopier af revisionen og dens gyldige kladder. Gennemgå hvert forslag med dets belæg, og anvend derefter de accepterede som ét trin, der kan fortrydes. Originalen ændres aldrig.
 119	ASCII-stavning (med tab)
@@ -144,7 +144,7 @@
 144	sideskift før
 145	begynder på en højreside
 146	begynder på en venstreside
-147	 /
+147	 / 
 148	Forekomst {0}: {1} i {2}, linje {3}, kolonne {4}, element <{5}>, anker #{6}. Kildeteksten vises, som den er skrevet; bogen ændres ikke.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Forhåndsvis indstillingerne for at se, hvad de finder. En forhåndsvisning ændrer ingenting.
@@ -168,7 +168,7 @@
 168	{0} (bygger på en afvist ændring)
 169	{0} (ny)
 170	{0}. {1} · {2}: ”{3}” → ”{4}”
-171	;
+171	; 
 172	Dokumenter, som planen ændrer
 173	Foreslåede ændringer
 174	Ikke længere foreslået efter en tidligere afvisning: {0}

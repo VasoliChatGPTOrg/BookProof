@@ -128,7 +128,7 @@
 3728	Ändringen är inaktuell. Jämför igen.
 3729	Ändringen berör bara genererade blockavgränsare. Redigera den omgivande texten i stället.
 3730	Acceptera dessa revisionsbeslut
-3731	+
+3731	+ 
 3732	Alla typer
 3733	Alla
 3734	Tillagd
@@ -217,7 +217,7 @@
 3817	Interpunktion
 3818	Föregående ändring
 3819	Föregående fil
-3820	−
+3820	− 
 3821	Återställt till originaltexten, skiljer sig inte längre: {0}
 3822	Återställd
 3823	Synliga ändringsblock: {0}; nya beslut: {1}; redan granskade: {2}; filer: {3}; undantagna ändringsblock: {4}.

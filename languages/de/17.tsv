@@ -4,7 +4,7 @@
 4804	 von {0}; zum Eingrenzen weitertippen
 4805	Der Quelltextkontext wurde geändert; fordern Sie die Vervollständigung erneut an.
 4806	Quelltext oder Kontext wurde geändert, während die Bereinigungsvorschau geöffnet war; erzeugen Sie eine neue Vorschau.
-4807	Quelltext oder Auswahl wurde geändert; führen Sie den Strukturbefehl mit der jetzigen Auswahl erneut aus.
+4807	Quelltext oder Auswahl wurde geändert; führen Sie den Strukturbefehl mit der aktuellen Auswahl erneut aus.
 4808	Quelltext, Profil oder Auswahl wurde geändert; die Bearbeitung der Sprache wurde nicht angewendet.
 4809	Die Quelltextstruktur ist unverändert
 4810	Quelltextstruktur im aktiven Entwurf aktualisiert · {0} nimmt diese Bearbeitung zurück
@@ -15,7 +15,7 @@
 4815	Der ausgewählte Absatz hat kein genaues Ziel im Quelltext.
 4816	Der ausgewählte Inhalt ist unverändert.
 4817	Bearbeitbarer Entwurf
-4818	Schreibgeschützter Quelltext. Sie können Text auswählen und kopieren; der Buchinhalt kann hier nicht bearbeitet werden.
+4818	Schreibgeschützter Quelltext. Sie können Text auswählen und kopieren; der Buchinhalt kann hier nicht bearbeitet werden. 
 4819	Quelltext {0} · {1} · {2}
 4820	{0} · {1} · Quelltextzeile {2} · Navigation in der Übersicht
 4821	Übernommener Quelltext
@@ -35,7 +35,7 @@
 4835	Das Verweisattribut ist doppelt vorhanden; verwenden Sie einen eindeutigen Verweis.
 4836	Zugehöriges Tag oder zugehörige Klammer im Quelltext wird gesucht…
 4837	Lokaler Quelltextverweis wird aufgelöst…
-4838	Quelltext oder Textcursor wurde geändert; führen Sie „Zu Zeile gehen“ im jetzigen Editor erneut aus.
+4838	Quelltext oder Textcursor wurde geändert; führen Sie „Zu Zeile gehen“ im aktuellen Editor erneut aus.
 4839	{0} · {1} · Quelltext {2}:{3}
 4840	Die Indizierung der CSS-Klammern hat ihre Bereichsgrenze erreicht. Verwenden Sie ausdrückliche Quelltextkoordinaten.
 4841	Setzen Sie den Textcursor auf ein paariges CSS-Begrenzungszeichen.
@@ -58,7 +58,7 @@
 4858	Sprache auf den ausgewählten Bereich angewendet.
 4859	Das Buch wurde geändert. Öffnen Sie die Sprachenübersicht erneut, um zu navigieren.
 4860	Die Quelltextdiagnose konnte nicht geöffnet werden: {0}
-4861	Die Quelltextdiagnose ist veraltet; wählen Sie den jetzigen Fehler aus.
+4861	Die Quelltextdiagnose ist veraltet; wählen Sie den aktuellen Fehler aus.
 4862	{0} · {1} · Quelltextfehler {2}:{3}
 4863	Navigation im Quelltext nicht verfügbar: {0}
 4864	Absatzumbruch eingefügt.
@@ -136,7 +136,7 @@
 4936	Das Stylesheet für direkte Formatierung nach den anderen Stilen im head des Buches verknüpfen.
 4937	Korrigieren Sie den XHTML-Entwurf, bevor Sie ein Absatzformat anwenden.
 4938	Überschrift {0}
-4939	Die Revision wurde während des Imports eines Bildes geändert. Ihr jetziges Buch und Ihre Entwürfe bleiben erhalten.
+4939	Die Revision wurde während des Imports eines Bildes geändert. Ihr aktuelles Buch und Ihre Entwürfe bleiben erhalten.
 4940	Benannte Formate können nur das Revisions-EPUB ändern.
 4941	{0} benötigt ein XHTML-head-Element für den Stylesheet-Link.
 4942	Umwandlungen, deren berechnetes Aussehen nicht erhalten werden konnte, wurden übersprungen.
@@ -152,7 +152,7 @@
 4952	Ein anderes Format heißt bereits {0}.
 4953	Ein Format benötigt einen Namen mit höchstens {0} Zeichen und eine beständige ID.
 4954	Das unterstützte CSS-Modell konnte für die Bereinigung der lokalen Abweichungen kein gleichwertiges Aussehen nachweisen. Es wurden keine Änderungen übernommen.
-4955	Der ausgewählte Inhalt oder das benannte Format wurde geändert, während die Aktualisierung vorbereitet wurde. Rufen Sie die Vorschau für die jetzige Auswahl erneut auf.
+4955	Der ausgewählte Inhalt oder das benannte Format wurde geändert, während die Aktualisierung vorbereitet wurde. Rufen Sie die Vorschau für die aktuelle Auswahl erneut auf.
 4956	Untertitel
 4957	Das Dokument wurde beim Anwenden des Formats geändert. Ihre Entwürfe bleiben erhalten; wählen Sie den Absatz aus und versuchen Sie es erneut.
 4958	Das erzeugte Stylesheet der benannten Formate wurde außerhalb des Formateditors geändert; bewahren und prüfen Sie es im Quelltext, bevor Sie Formate bearbeiten: {0}

@@ -7,7 +7,7 @@
 3607	Grunnlag (konkordans, utgave, side)
 3608	Bekreft samsvar
 3609	Fjern samsvar
-3610	Vis i egen rute
+3610	Vis i tilhørende rute
 3611	Vis i hver kilde
 3612	Velg først en rad i sammenligningen.
 3613	Prosjektet ble endret mens utgavesammenligningen var åpen. Åpne den på nytt.
@@ -127,8 +127,8 @@
 3727	Denne endringen går over grensen mellom XHTML-dokumenter. Rediger dokumentene hver for seg.
 3728	Denne endringen er utdatert. Sammenlign på nytt.
 3729	Denne endringen gjelder bare genererte blokkskiller. Rediger teksten rundt i stedet.
-3730	Godta disse revisjonsbeslutningene
-3731	+
+3730	Godta disse beslutningene om revisjonen
+3731	+ 
 3732	Alle typer
 3733	Alle
 3734	Lagt til
@@ -195,7 +195,7 @@
 3795	 · uten utkast / utkast venter
 3796	Kilden er endret. Sammenligningen blir ny når du oppdaterer.
 3797	 · utdatert
-3798	Inline
+3798	I teksten
 3799	24 endringer
 3800	8 av 24 gjennomgått
 3801	8 gjennomgått
@@ -217,7 +217,7 @@
 3817	Tegnsetting
 3818	Forrige endring
 3819	Forrige fil
-3820	−
+3820	− 
 3821	Gjenopprettet til originalteksten og ikke lenger forskjellig: {0}
 3822	Gjenopprettet
 3823	Synlige endringsblokker: {0}; nye beslutninger: {1}; allerede gjennomgått: {2}; filer: {3}; utelatte endringsblokker: {4}.
@@ -279,7 +279,7 @@
 3879	Rettelsen er lik revisjonen. Boken er uendret.
 3880	Originalteksten i endringsblokken er gjenopprettet i revisjonen.
 3881	Utfører den valgte gjennomgangshandlingen…
-3882	Registrerte revisjonsbeslutninger: {0}; allerede gjennomgått: {1}. Ett Angre-steg opphever beslutningene i bunken.
+3882	Registrerte beslutninger om revisjonen: {0}; allerede gjennomgått: {1}. Ett Angre-steg opphever beslutningene i bunken.
 3883	De forhåndsviste endringsblokkene er allerede gjennomgått. Ikke noe nytt Angre-steg ble lagt til.
 3884	Gjennomgangsfilter: {0}; søk: {1}; tekstomfang: {2}.
 3885	ingen

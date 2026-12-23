@@ -262,7 +262,7 @@
 562	Källkoden ändrades. Inget ersattes. Förhandsgranska igen: {0}
 563	Källkoden har ändrats sedan sökningen. Sök igen: {0}
 564	Träffen i den återgivna texten innehåller en genererad avgränsare eller en textgräns som är ofullständig eller inte stöds. Markera fullständig text i en fil och försök igen.
-565	Aktiv källa.
+565	Aktiv källa. 
 566	{0} · {1} · {2} · {3}
 567	Lodräta prickade linjer visar innehåll utan motsvarighet. Vågräta prickade linjer visar utrymme som lagts till för att passa in motsvarande text.
 568	Bild i boken
@@ -274,7 +274,7 @@
 574	Styckets text
 575	Områden med direktformatering: {0}
 576	Linjal för dokumentvyn i CSS-pixlar
-577	Utkast som inte tillämpats.
+577	Utkast som inte tillämpats. 
 578	Klicka där du vill skriva, eller tryck på F2 för att redigera den markerade texten.
 579	Markera bilden och använd sedan Infoga eller redigera bild för att ändra dess källa och tillgängliga beskrivning.
 580	{0} · vikt {1} · bredd {2} · {3} · glyfer: {4:N0}
@@ -282,7 +282,7 @@
 582	lutande
 583	rak
 584	{0} × {1} pixlar
-585	Ogiltigt utkast som inte tillämpats.
+585	Ogiltigt utkast som inte tillämpats. 
 586	Ingen förhandsgranskning för den här typen av resurs.
 587	Öppna i Kod
 588	Markera och kopiera text. Den här källan kan inte ändras.

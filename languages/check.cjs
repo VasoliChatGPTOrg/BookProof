@@ -25,7 +25,7 @@ for ( const block of wanted.length ? wanted.map( name => name.padStart( 2, '0' )
         if ( at < 1 || !entry ) { wrong( 'this line has no number of this block' ); continue; }
         if ( seen.has( number ) ) { wrong( 'repeated number' ); continue; }
         seen.add( number );
-        if ( text.trim() === '' ) { wrong( 'empty' ); continue; }
+        if ( text.trim() === '' && entry.english.trim() !== '' ) { wrong( 'empty' ); continue; }
         done ++;
         const { key, english } = entry;
         if ( items( text ) !== items( english ) ) wrong( `arguments differ, English has ${items( english ) || 'none'}` );

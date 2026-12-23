@@ -128,7 +128,7 @@
 1928	PDF-verifieringen har rensats
 1929	 {0}.
 1930	Ingen PDF inläst. Öppna källans skanning som skrivskyddad referens.
-1931	Skrivskyddad PDF-förhandsgranskning · fysisk sida {0} av {1}. {2}.
+1931	Skrivskyddad PDF-förhandsgranskning · fysisk sida {0} av {1}. {2}. 
 1932	Ingen referensrektangel.
 1933	Manuell referensrektangel; ingen verifiering registrerad.
 1934	{0} · PDF-sida {1} av {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Den streckade rektangeln visar var den visade referensetiketten lästes.
 1939	Manuell referensrektangel. Den markerar ingen ändring som verifierad.
 1940	PDF:ens textlager gick inte att läsa; skanningen synkroniseras bara via kalibrerade sidmärken.
-1941	Skrivskyddad PDF-sida {0}.
+1941	Skrivskyddad PDF-sida {0}. 
 1942	PDF:en har ändrats eller rektangeln är ogiltig. Markera referensområdet igen.
 1943	Verifiera vald ändring mot PDF
 1944	Uttryckliga ankare: {0}. Välj en rad för att justera eller ta bort ankaret.

@@ -112,8 +112,8 @@
 112	we sure small
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	E dey propose how to repair OCR text for evri content document of di Revision. Each rule dey off until you on am, and e dey propose change only wia di evidence support am. E dey keep note, link and empty marker wey get meaning. Di preview dey read copy of di Revision and im draft dem wey correct. Review each proposal wit im evidence, den apply di ones wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
 119	ASCII spelling (sometin dey lost)
@@ -144,7 +144,7 @@
 144	page break bifor
 145	dey start for right-hand page
 146	dey start for left-hand page
-147	 /
+147	 / 
 148	Match {0}: {1} for {2}, line {3}, column {4}, element <{5}>, anchor #{6}. Di source dey show as dem write am; di book no change.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Preview di setting dem to see wetin dem match. Preview no dey change anytin.
@@ -168,7 +168,7 @@
 168	{0} (e stand ontop change wey you reject)
 169	{0} (new)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Document dem wey di plan dey change
 173	Change dem wey e propose
 174	E no dey propose dis ones again afta di one wey you reject bifor: {0}

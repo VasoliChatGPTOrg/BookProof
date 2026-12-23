@@ -94,7 +94,7 @@
 694	{0} · Die Vorschau zeigt das letzte gültige XHTML. Beheben Sie die Quelltextfehler, um in Design weiterzuarbeiten.
 695	Schreibgeschütztes Original · {0}. Wählen Sie Text aus, um ihn mit {1} oder über das Kontextmenü zu kopieren. Der Buchinhalt kann hier nicht bearbeitet werden.
 696	Absatz auswählen
-697	Aktives Dokument.
+697	Aktives Dokument. 
 698	{0} · {1}
 699	{0} schließen
 700	Dokument schließen
@@ -109,7 +109,7 @@
 709	Tab nach links verschieben
 710	Tab nach rechts verschieben
 711	{0} wurde zu Tab {1} verschoben · Entwürfe bleiben erhalten
-712	Angeheftet.
+712	Angeheftet. 
 713	Schreibgeschützt. Sie können Text auswählen und kopieren.
 714	In Ressourcen anzeigen
 715	Nach unten teilen
@@ -139,7 +139,7 @@
 739	Ressourcengrenze ({0}): {1}
 740	Revision
 741	 · Quelldokument
-742	Aktive Ansicht.
+742	Aktive Ansicht. 
 743	 (aktiv)
 744	Die aktuelle Ressource als Quelltext anzeigen.
 745	Vorschau des Buches mit unterstützter Typografie und unterstützten Farben. Öffnen Sie Code oder „Geteilt“ für das vollständige XHTML und CSS. Skripte des Buches bleiben in Design inaktiv.

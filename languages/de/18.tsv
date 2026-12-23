@@ -4,7 +4,7 @@
 5104	Das BookProof-Zeichen muss seine kanonische ViewBox mit 24 Einheiten verwenden.
 5105	Der serbische Oberflächenkatalog fehlt in diesem Build.
 5106	{0} · {1}\n\nDieses Dokument hat einen nicht angewendeten Entwurf. „Projekt speichern“ schließt alle offenen Entwürfe ein. „Verwerfen“ betrifft nur diesen Entwurf. Das Schließen entfernt die Ressource nie aus dem EPUB.
-5107	Dieser Befund beschreibt übernommenen Inhalt; sein Quelltext hat einen ausstehenden Entwurf. Wenden Sie den Entwurf an oder verwerfen Sie ihn und führen Sie die Validierung aus, oder nutzen Sie die Syntaxdiagnose des jetzigen Quelltexts.
+5107	Dieser Befund beschreibt übernommenen Inhalt; sein Quelltext hat einen ausstehenden Entwurf. Wenden Sie den Entwurf an oder verwerfen Sie ihn und führen Sie die Validierung aus, oder nutzen Sie die Syntaxdiagnose des aktuellen Quelltexts.
 5108	Nicht behandeltes Objekt, das keine Exception ist: {0}
 5109	UTF-8
 5110	UTF-8 beim Anwenden

@@ -94,7 +94,7 @@
 694	{0} · Förhandsgranskningen visar senaste giltiga XHTML. Åtgärda felen i källkoden för att fortsätta redigera i Design.
 695	Skrivskyddat original · {0}. Markera text för att kopiera med {1} eller snabbmenyn. Bokens innehåll kan inte redigeras här.
 696	Markera stycke
-697	Aktivt dokument.
+697	Aktivt dokument. 
 698	{0} · {1}
 699	Stäng {0}
 700	Stäng dokument
@@ -109,7 +109,7 @@
 709	Flytta flik åt vänster
 710	Flytta flik åt höger
 711	{0} flyttades till flik {1} · utkasten behålls
-712	Fäst.
+712	Fäst. 
 713	Skrivskyddad. Markera och kopiera text.
 714	Visa i Resurser
 715	Dela nedåt
@@ -139,7 +139,7 @@
 739	{0} resursgräns: {1}
 740	revision
 741	 · Källdokument
-742	Aktiv vy.
+742	Aktiv vy. 
 743	 (aktiv)
 744	Visa den aktuella resursen som källkod.
 745	Förhandsgranska boken med typografi och färger som stöds. Öppna Kod eller Delad för fullständig XHTML och CSS. Bokens skript körs inte i Design.

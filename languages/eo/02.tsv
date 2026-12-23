@@ -262,7 +262,7 @@
 562	La fonto ŝanĝiĝis. Nenio estis anstataŭigita; antaŭrigardu denove: {0}
 563	La fonto ŝanĝiĝis post la serĉo. Rulu Trovi denove: {0}
 564	Ĉi tiu kongruo en bildigita teksto enhavas generitan apartigilon aŭ nesubtenatan/partan tekstlimon. Elektu kompletan tekston en unu dosiero kaj reprovu.
-565	Aktiva fonto.
+565	Aktiva fonto. 
 566	{0} · {1} · {2} · {3}
 567	Vertikalaj punktitaj linioj markas enhavon sen paro. Horizontalaj punktitaj linioj markas spacon aldonitan por vicigi kongruan tekston.
 568	Bildo de libro
@@ -274,7 +274,7 @@
 574	Teksto de la alineo
 575	Intervaloj de rekta formatigo: {0}
 576	Mezurilo de la dokumentvido en CSS-rastrumeroj
-577	Neaplikita malneto.
+577	Neaplikita malneto. 
 578	Klaku tien, kie vi volas tajpi, aŭ premu F2 por redakti la elektitan tekston.
 579	Elektu ĉi tiun bildon, poste uzu Enmeti aŭ redakti bildon por ŝanĝi ĝian fonton kaj alireblan priskribon.
 580	{0} · dikeco {1} · larĝo {2} · {3} · glifoj: {4:N0}
@@ -282,7 +282,7 @@
 582	oblikva
 583	rekta
 584	{0} × {1} rastrumeroj
-585	Nevalida neaplikita malneto.
+585	Nevalida neaplikita malneto. 
 586	Neniu antaŭrigardo por ĉi tiu speco de rimedo.
 587	Malfermi en Kodo
 588	Elektu kaj kopiu tekston. Ĉi tiu fonto ne povas esti ŝanĝita.

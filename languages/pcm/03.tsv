@@ -94,7 +94,7 @@
 694	{0} · Di preview dey show di last correct XHTML. Repair di source error dem to continue to edit for Design.
 695	Original wey be only to read · {0}. Select text to copy am wit {1} or di context menu. You no fit edit book content here.
 696	Select paragraph
-697	Document wey dey active.
+697	Document wey dey active. 
 698	{0} · {1}
 699	Close {0}
 700	Close document
@@ -109,7 +109,7 @@
 709	Carry tab go left
 710	Carry tab go right
 711	We don carry {0} go tab {1} · draft dem still dey
-712	Don pin.
+712	Don pin. 
 713	Only to read. Select and copy text.
 714	Show for Resources
 715	Split go down
@@ -139,7 +139,7 @@
 739	{0} resource boundary: {1}
 740	revision
 741	 · Source document
-742	View wey dey active.
+742	View wey dey active. 
 743	 (dey active)
 744	Show dis resource as source code.
 745	See di book first wit di typography and color wey we support. Open Code or Split for di complete XHTML and CSS. Book script no dey run for Design.

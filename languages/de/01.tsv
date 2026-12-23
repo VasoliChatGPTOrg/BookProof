@@ -5,8 +5,8 @@
 5	In Stufe verwenden
 6	Angenommen · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 7	Abgelehnt · {0}. {1} · {2} · {3} · {4}: {5} → {6}
-8	Änderung {0} der Regel „{1}“ in {2} ist {3}. {4} wirksam vorher: {5}; nachher: {6}.
-9	Änderung {0} der Regel „{1}“ in {2} ist {3}. {4} wirksam vorher: {5}; nachher: {6}. Eine als „important“ gekennzeichnete Stylesheet-Deklaration setzt die neue Deklaration außer Kraft.
+8	Änderung {0} der Regel „{1}“ in {2} ist {3}. Wirksamer Wert von {4} vorher: {5}; nachher: {6}.
+9	Änderung {0} der Regel „{1}“ in {2} ist {3}. Wirksamer Wert von {4} vorher: {5}; nachher: {6}. Eine als „important“ gekennzeichnete Stylesheet-Deklaration setzt die neue Deklaration außer Kraft.
 10	{0} ({1})
 11	Formatoperationen
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
@@ -112,8 +112,8 @@
 112	mittlere Sicherheit
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Schlägt Reparaturen des OCR-Textes in allen Inhaltsdokumenten der Revision vor. Jede Regel ist inaktiv, bis Sie sie einschalten, und schlägt eine Änderung nur dort vor, wo die Anhaltspunkte sie stützen. Anmerkungen, Links und bedeutungstragende leere Marken bleiben erhalten. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe. Prüfen Sie jeden Vorschlag mit seinen Anhaltspunkten und wenden Sie dann die angenommenen in einem Schritt an, den „Rückgängig“ zurücknimmt. Das Original wird nie geändert.
 119	ASCII-Schreibung (verlustbehaftet)
@@ -139,17 +139,17 @@
 139	Kopien der Revision werden gelesen…
 140	Die Optionen wurden nach der Vorschau geändert. Zeigen Sie die Vorschau erneut an, um die Änderungen dieser Optionen aufzulisten.
 141	Vorgeschlagene Änderungen: {0}. Geänderte Dokumente: {1}. Unverändert gelassene Stellen: {2}.
-142	Einstellungen sichern
+142	Einstellungen speichern
 143	kein Umbruch
 144	Seitenumbruch davor
 145	beginnt auf einer rechten Seite
 146	beginnt auf einer linken Seite
-147	 /
+147	 / 
 148	Treffer {0}: {1} in {2}, Zeile {3}, Spalte {4}, Element <{5}>, Anker #{6}. Der Quelltext wird wie geschrieben angezeigt; das Buch wird nicht geändert.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Zeigen Sie eine Vorschau der Einstellungen an, um zu sehen, worauf sie zutreffen. Eine Vorschau ändert nichts.
 151	Die Einstellungen wurden nach der Vorschau geändert. Zeigen Sie die Vorschau erneut an, um zu sehen, worauf diese Einstellungen zutreffen.
-152	Zeigt in einer Vorschau, wo die Druckausgabe in den Spine-Dokumenten der Revision Kapitelanfänge, Seitenumbrüche, den Lesebeginn, das erste Bild und die Einträge des Inhaltsverzeichnisses findet. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe und führt jeden Treffer mit Dokument, Zeile, Spalte und Element auf. Im Buch ändert sich nichts: „Einstellungen sichern“ übernimmt diese Einstellungen in einem Schritt in das Druckprofil, den „Rückgängig“ im Inspektor zurücknimmt. Das Original wird nie geändert.
+152	Zeigt in einer Vorschau, wo die Druckausgabe in den Spine-Dokumenten der Revision Kapitelanfänge, Seitenumbrüche, den Lesebeginn, das erste Bild und die Einträge des Inhaltsverzeichnisses findet. Eine Vorschau liest Kopien der Revision und ihrer gültigen Entwürfe und führt jeden Treffer mit Dokument, Zeile, Spalte und Element auf. Im Buch ändert sich nichts: „Einstellungen speichern“ übernimmt diese Einstellungen in einem Schritt in das Druckprofil, den „Rückgängig“ im Inspektor zurücknimmt. Das Original wird nie geändert.
 153	Strukturerkennung
 154	Kapitelanfang ({0})
 155	Inhaltsebene {0}
@@ -168,7 +168,7 @@
 168	{0} (baut auf einer abgelehnten Änderung auf)
 169	{0} (neu)
 170	{0}. {1} · {2}: „{3}“ → „{4}“
-171	;
+171	; 
 172	Dokumente, die der Plan ändert
 173	Vorgeschlagene Änderungen
 174	Nach einer früheren Ablehnung nicht mehr vorgeschlagen: {0}
@@ -209,9 +209,9 @@
 209	Die angenommenen HTML-Änderungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
 210	Verschobene Elemente: {0}; Dokumente: {1}.
 211	Die angenommenen Normalisierungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
-212	Das Projekt wurde geändert, während die Strukturprüfung geöffnet war; die Einstellungen wurden daher nicht gesichert.
-213	Die Struktureinstellungen wurden im Druckprofil gesichert; „Rückgängig“ im Inspektor nimmt dies zurück. Das Buch wurde nicht geändert.
-214	Das Druckprofil enthält diese Struktureinstellungen bereits, daher wurde nichts gesichert.
+212	Das Projekt wurde geändert, während die Strukturprüfung geöffnet war; die Einstellungen wurden daher nicht gespeichert.
+213	Die Struktureinstellungen wurden im Druckprofil gespeichert; „Rückgängig“ im Inspektor nimmt dies zurück. Das Buch wurde nicht geändert.
+214	Das Druckprofil enthält diese Struktureinstellungen bereits, daher wurde nichts gespeichert.
 215	Die angenommenen Umwandlungen ({0}) wurden in einem Schritt auf die Dokumente der Revision ({1}) angewendet; „Rückgängig“ nimmt ihn zurück.
 216	Automatisierungsplan
 217	Exportierte Stufen: {0}; Ziel: {1}.
@@ -262,9 +262,9 @@
 262	Auf {0} wird noch verwiesen (Links oder ID-Verweise: {1}); ändern Sie diese oder benennen Sie die ID stattdessen um.
 263	Eine thematische Trennung gehört in Absatztext oder zwischen Blöcke des Textkörpers oder eines Abschnitts, nicht in Überschriften, Listen, Tabellen oder Zeichenformatierungen.
 264	Dieses Element enthält Blockinhalt oder nicht unterstützten Inhalt; benennen Sie es ausdrücklich im Quelltext um.
-265	Lösen Sie nur die Umschließung von unterstütztem Fließinhalt in einem kompatiblen übergeordneten Element auf.
+265	Lösen Sie nur die Umschließung von unterstütztem Phrasing-Inhalt in einem kompatiblen übergeordneten Element auf.
 266	Beim Auflösen der Umschließung gingen Attribute wie IDs, Sprache, Klassen oder Verweise verloren. Bearbeiten Sie diese zuerst ausdrücklich im Quelltext.
-267	Umschließen Sie nur vollständigen Fließinhalt innerhalb des XHTML-Textkörpers; Blockelemente und nicht unterstützte Elemente müssen ausdrücklich im Quelltext bearbeitet werden.
+267	Umschließen Sie nur vollständigen Phrasing-Inhalt innerhalb des XHTML-Textkörpers; Blockelemente und nicht unterstützte Elemente müssen ausdrücklich im Quelltext bearbeitet werden.
 268	Ein EPUB-Inhaltsdokument muss ein html-Wurzelelement im XHTML-Namensraum haben.
 269	Ein XML-Tag ist unvollständig.
 270	Wählen Sie eine Spalte innerhalb der ausgewählten Quelltextzeile.

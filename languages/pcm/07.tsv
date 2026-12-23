@@ -128,7 +128,7 @@
 1928	PDF verification don clear
 1929	 {0}.
 1930	No PDF don load. Open di source scan as reference wey dey only to read.
-1931	PDF preview only to read · real page {0} of {1}. {2}.
+1931	PDF preview only to read · real page {0} of {1}. {2}. 
 1932	No reference rectangle.
 1933	Reference rectangle wey you make by hand; no review verification don record.
 1934	{0} · PDF page {1} of {2} · {3}
@@ -138,7 +138,7 @@
 1938	 Di rectangle wit broken line dey show wia we read di reference label wey dey show.
 1939	Reference rectangle wey you make by hand. E no mark any change as verified.
 1940	We no fit read di text layer of di PDF; di scan go waka together only by page marker wey don calibrate.
-1941	PDF page {0}, only to read.
+1941	PDF page {0}, only to read. 
 1942	Di PDF don change or di rectangle no correct. Select di reference area again.
 1943	Verify di change wey you select against PDF
 1944	{0} anchor wey you set. Select one row to adjust am or comot am.
