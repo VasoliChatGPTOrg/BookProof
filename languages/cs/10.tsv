@@ -138,7 +138,7 @@
 2838	Resetovat kategorii
 2839	Resetovat {0}
 2840	Resetovat skupinu
-2841	Transformační pravidla uložená v profilu: {0}. Upravují se příkazy pro pravidla textu, CSS a HTML (issues #454–#456).
+2841	Transformační pravidla uložená v profilu: {0}. Upravují se příkazy pro pravidla textu, CSS a HTML (úkoly #454–#456).
 2842	Najít nastavení tisku
 2843	Uloženo v tiskovém profilu „{0}“. Tisk revize se rozvrhuje podle těchto nastavení kromě těch, u jejichž pole je uvedeno, že je tisk zatím nepoužívá.
 2844	Vrátit změnu nastavení tisku
@@ -165,7 +165,7 @@
 2865	Před: Originál
 2866	Před: profil před „{0}“
 2867	Tisk k porovnání se nepodařilo vytvořit: {0}
-2868	{0} potřebuje k porovnání tisku originál, nebo nastavení tisku změněné v tomto projektu.
+2868	Příkaz {0} potřebuje k porovnání tisku originál, nebo nastavení tisku změněné v tomto projektu.
 2869	Tisk není s čím porovnat: projekt nemá originál ani dřívější profil.
 2870	Diagnostika tisku uložena do {0}.
 2871	Diagnostika tisku nebyla uložena: {0}
@@ -192,7 +192,7 @@
 2892	Změna velikosti
 2893	Přizpůsobit papíru
 2894	Vytisknout
-2895	Není zde dostupná žádná tiskárna. Exportovat PDF uloží stejný tisk do souboru, který vytiskne kterýkoli program.
+2895	Není zde dostupná žádná tiskárna. Příkaz Exportovat PDF uloží stejný tisk do souboru, který vytiskne kterýkoli program.
 2896	Zjišťuje se, co tiskárna nabízí…
 2897	Jedna strana
 2898	Obě strany, otočit podél delší strany
@@ -213,7 +213,7 @@
 2913	Žádné písmo nemá glyf pro „{0}“ (U+{1}); na stránce je místo něj prázdný rámeček.
 2914	Profil uvádí PDF/UA-1, které vyžaduje jazyk textu, ale neuvádí jej kniha ani profil; soubor je tagovaný, ale k PDF/UA-1 se nehlásí.
 2915	{0} Tisk tento soubor písma z knihy nepoužije a jeho text vysází náhradním písmem.
-2916	Soubor písma „{0}“ z knihy nelze použít: je poškozený, šifrovaný nebo druhu, který BookProof nepodporuje. Tisk jeho text vysází náhradním písmem.
+2916	Soubor písma „{0}“ z knihy nelze použít: je poškozený, šifrovaný nebo je druhu, který BookProof nepodporuje. Tisk jeho text vysází náhradním písmem.
 2917	Soubor písma „{0}“ z knihy neuvádí práva k vložení, která by BookProof dokázal přečíst. Tisk jej použije bez potvrzení, že licence vložení dovoluje.
 2918	Položka obsahu „{0}“ nevede na žádné místo v tištěné knize; nemá stránku.
 2919	Filtr obsahu „{0}“ není použitelný regulární výraz; žádná položka nebyla vynechána.

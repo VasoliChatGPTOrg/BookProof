@@ -104,7 +104,7 @@
 4304	Szemantika
 4305	Tervelőnézet · nincsenek könyvműveletek · helyi feldolgozás
 4306	{0} piszkozat
-4307	{0} hiba
+4307	{0} probléma
 4308	Nagyítás
 4309	Kicsinyítés
 4310	Csoport hozzáadása
@@ -119,7 +119,7 @@
 4319	Döntés később
 4320	Összes verzió elvetése
 4321	A piszkozatjelölő azt jelenti, hogy a forrás szerkesztései még nincsenek alkalmazva. Az Alkalmazás validálás után a Revízió minden függő piszkozatát véglegesíti, a CSS-t és az inaktív lapokat is. A Mentés a projektet írja ki, az Exportálás a Revízió másolatát. A piszkozat alkalmazása nem menti a projektet.
-4322	Revízió forrásainak megnyitása
+4322	Revízió megnyitott forrásai
 4323	szintaktikai hibák
 4324	nincs szintaktikai hiba
 4325	Duplikálás
@@ -179,7 +179,7 @@
 4379	Lap vagy csoport neve
 4380	Munkaterület neve
 4381	Egy másik megőrzött munkaterületnek már ez a neve.
-4382	Megnyitás ezzel
+4382	Nyitó lap
 4383	Saját lapok, csoportok és parancsok
 4384	Saját lapok
 4385	Beépített lapok
@@ -200,7 +200,7 @@
 4400	{0} munkaterület importálva innen: {1}. A munkaterület-választóból nyithatja meg.
 4401	{0} munkaterület importálva. {1} parancs itt ismeretlen, és feloldatlanul a definícióban marad: {2}.
 4402	A(z) {0} munkaterület megőrizve és megnyitva. A piszkozatok, az előzmények és az olvasási pozíciók nem változtak.
-4403	Az itt mentett elrendezés: {1} a(z) {0} munkaterületként lett importálva.
+4403	A mentett elrendezés (forrás: {1}) {0} munkaterületként lett importálva.
 4404	{0} munkaterület megnyitva. A piszkozatok, az előzmények és az olvasási pozíciók nem változtak.
 4405	Lebegtetés
 4406	Elrejtés

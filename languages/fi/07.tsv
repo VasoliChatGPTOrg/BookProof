@@ -1,0 +1,300 @@
+1801	Ei vastaavia komentoja
+1802	Hae komennolla, paneelilla tai tyylillä…
+1803	Haun luokat
+1804	Hae komentoja
+1805	Hae kaikkialta
+1806	Enter avaa valitun tuloksen · luokkarivi rajaa tuloksia · Esc sulkee
+1807	Ei osumia
+1808	Hae tekstiä, komentoja, otsikoita, tiedostoja ja muutoksia…
+1809	Hakutulokset
+1810	Haetaan…
+1811	Tähän fyysiseen sivuun osuu useampi kuin yksi alkuperäisen EPUB:n merkki, joten yksiselitteistä kohtaa lähteessä ei ilmoiteta.
+1812	Lähde ({0}): {1}. {2}
+1813	Viittaus {0}
+1814	Kanoniset viittaukset tässä kohdassa (lähteen ja tulosteen sivuista riippumatta): {0}
+1815	{0} · EPUB-sivua määritetään
+1816	EPUB-sijainti ei käytettävissä · virheellinen koodi
+1817	EPUB-sijainti tuntematon
+1818	Sijainti kuvaa viimeisintä kelvollista Taitto-esikatselua; sen koodiluonnos on virheellinen.
+1819	Valittu fyysinen PDF-sivu: {0}/{1}; se voi pysyä itsenäisenä manuaalisessa tilassa.
+1820	Mikään alkuperäisen EPUB:n merkki ei osu tähän fyysiseen sivuun.
+1821	Tässä kohdassa ei ole EPUB:n painetun sivun merkkiä.
+1822	Ei sijaintia kirjassa.
+1823	Avaa vertailtava PDF.
+1824	Alkuperäisen EPUB:n painettu sivunimiö: {0}; lähde: {1}; merkki: {2}
+1825	Alkuperäinen lähde: {0}; tuettu kappale/lohko: {1}.
+1826	¶{0}
+1827	Kappale tuntematon
+1828	EPUB-sivu monitulkintainen
+1829	PDF:ää ei ole ladattu
+1830	EPUB-sivua ei ole kohdistettu
+1831	PDF-sivu {0}/{1}
+1832	Fyysisen PDF-sivun järjestysnumero: {0}/{1}. {2}
+1833	Sijainnin haku epäonnistui: {0}
+1834	Sijainti ei käytettävissä
+1835	tuntematon
+1836	EPUB:n painettu sivunimiö: {0}; merkki: {1}.
+1837	Luetaan: {0}
+1838	Valitse tekstiä tai siirry tuettuun kappaleeseen.
+1839	Lähdekoodin luonnos on virheellinen. Painettujen sivujen sijainteja ei arvata sen viimeisimmästä kelvollisesta esikatselusta.
+1840	Tässä kirjassa ei ole enää myöhempiä viittauksia viitteisiin.
+1841	Tässä kirjassa ei ole aiempia viittauksia viitteisiin.
+1842	Viittaus viitteeseen {0}/{1}
+1843	viitettä ei ole kirjassa
+1844	Seuraava viite
+1845	Edellinen viite
+1846	Näytä viitteet
+1847	Kirjan sisällys
+1848	Korjaa tai hylkää virheellinen lähdekoodin luonnos ennen otsikkoon siirtymistä. Jäsennys kuvaa viimeisintä kelvollista esikatselua.
+1849	Tämä otsikko on muuttunut tai on monitulkintainen nykyisessä luonnoksessa. Kirjan jäsennys päivitettiin; valitse nykyinen otsikko uudelleen.
+1850	Muutosta ei enää ole Muutokset-luettelossa; hae uudelleen.
+1851	Tämä tulos ei ole enää käytettävissä; hae uudelleen.
+1852	Haku epäonnistui: {0}
+1853	Nykyinen asiakirja · valitse ensin alkuperäisen tai revision lähdetiedosto. PDF:stä ei voi hakea tekstiä.
+1854	Tässä versiossa ei ole Etsi-toimintoa.
+1855	Revision EPUB-kirja · {0}
+1856	{0}: {1}
+1857	Lähdekoodin luonnos on virheellinen; muotoillun tekstin haku ei ole käytettävissä.
+1858	Muotoillun tekstin haku edellyttää HTML- tai XHTML-sisältöä.
+1859	Revision EPUB-kirja · avaa ensin revisio.
+1860	Tässä näkymässä ei ole kumottavaa korvausta.
+1861	{0} · {1} · rivi {2}
+1862	ladatut kirjat
+1863	Käytössä oleva validointiprofiili ei salli tätä alaviiterakennetta.
+1864	Käytössä oleva validointiprofiili ei salli hakemistomerkinnän tarvitsemia elementtejä.
+1865	Lisää alaviite sijoittamalla kohdistin kappaleen tekstiin olemassa olevan linkin ulkopuolelle ilman valintaa.
+1866	Revisio tai sen luonnokset muuttuivat alaviitettä valmisteltaessa. Yritä uudelleen nykyisellä lähdekoodilla.
+1867	Mikään viittaus ei johda tähän viitteeseen. Lisää ensin kelvollinen viittaus Koodi-näkymässä.
+1868	Valitse kelvollinen viittaus viitteeseen, alaviitteen teksti tai paluulinkki.
+1869	Alaviitteen linkin on osoitettava yksilölliseen tunnukseen paikallisessa XHTML-resurssissa.
+1870	Anna viittauksen nimiö, alaviitteen teksti ja paluulinkin nimiö.
+1871	Revisiossa ei ole numeroituja viittauksia viitteisiin, jotka voisi numeroida uudelleen.
+1872	Valitse hakemistoon lisättävä termi.
+1873	Kirjassa ei ole merkittyjä hakemistotermejä.
+1874	Näyttömoduuliin ei ole liitetty PDF:ää.
+1875	PDF:n näyttökuvalle ei voi varata muistia.
+1876	PDF-sivun kuvaa ei voi purkaa.
+1877	Valitse painetun sivun EPUB-merkki siirtämättä mitään asiakirjaa. Aseta/päivitä ankkuroi sen nykyiseen fyysiseen PDF-sivuun.
+1878	Nykyiset PDF:n kalibrointiankkurit
+1879	Varasiirtymä
+1880	Ota PDF mukaan synkronointiryhmään
+1881	PDF:ää ei ole ladattu.
+1882	Lähdesivua ei ole valittu
+1883	Valinnainen, vain luettava esikatselu nykyisestä fyysisestä PDF-sivusta. Laajenna, jos tarvitset tiiviin vertailukohdan, tai käytä kolmen lähteen vertailua, jossa lähteellä on oma täysi palstansa.
+1884	Alkuperäisen EPUB:n merkki PDF:n kalibrointiin
+1885	PDF-lähde
+1886	PDF-lähteen esikatselu
+1887	Fyysinen PDF-sivu
+1888	Valitse olemassa oleva ankkuri, jos haluat muuttaa sitä tai poistaa sen. Valinta säilyttää kaikkien asiakirjojen sijainnit.
+1889	Anna prosenttiosuudet skannatusta sivusta sen vasemmasta yläkulmasta mitattuina. Tämä on käsin tehty vertailumerkintä, ei OCR-tulos eikä todiste tekstien vastaavuudesta.
+1890	PDF:n vertailualue
+1891	Vertailualue · PDF-sivu {0}
+1892	Korkeus
+1893	{0} (%)
+1894	{0}, prosenttia PDF-kuvasta
+1895	Leveys
+1896	X
+1897	Y
+1898	Aseta vertailualue
+1899	Käytä suorakulmiota, joka ei ole tyhjä ja on kokonaan sivun sisällä.
+1900	Tyhjennä vertailualue
+1901	Jatkuva PDF-näkymä
+1902	Sovita PDF-sivu
+1903	Seuraava PDF-sivu
+1904	PDF:ää ei ole ladattu
+1905	Avaa alkuperäinen skannattu PDF, niin voit verrata kaikkia kolmea lähdettä.
+1906	PDF-sivu
+1907	PDF-sivut näytetään yhtenä jatkuvana jonona.
+1908	Yövärit (vain näytöllä)
+1909	/ {0}
+1910	PDF-sivua {0} ei voitu piirtää. Yritä uudelleen komennolla Piirrä tämä PDF-sivu uudelleen.\n{1}
+1911	PDF näytetään sivu kerrallaan.
+1912	Edellinen PDF-sivu
+1913	Piirretään PDF-sivua {0}…
+1914	Yritä sivua uudelleen
+1915	Aseta vertailualue…
+1916	Lähennä PDF:ää
+1917	Loitonna PDF:ää
+1918	Poista PDF-varmennus
+1919	Poista käsin tehty varmennus PDF-sivua {0} vasten.
+1920	Kirjaa nimenomaisesti, että olet itse verrannut tätä vahvistettua muutosta näkyvään skannattuun sivuun. Tämä ei hyväksy revisiota.
+1921	Sovita sivu
+1922	PDF:n vertailualue asetettu käsin · tarkastuksen varmennusta ei kirjattu
+1923	PDF-varmennus kirjattu käsin muutokselle {0} · fyysinen PDF-sivu {1}
+1924	Ei koordinaatteihin perustuvaa vertailualuetta.
+1925	Avaa ensin PDF.
+1926	PDF:n yövärit · vain näytöllä · alkuperäinen PDF ei muutu
+1927	PDF:n alkuperäiset värit palautettu · alkuperäinen PDF ei muuttunut
+1928	PDF-varmennus poistettu
+1929	 {0}.
+1930	PDF:ää ei ole ladattu. Avaa lähteen skannaus vain luettavaksi vertailukohdaksi.
+1931	Vain luettava PDF-esikatselu · fyysinen sivu {0}/{1}. {2}.
+1932	Ei vertailualuetta.
+1933	Käsin asetettu vertailualue; tarkastuksen varmennusta ei ole kirjattu.
+1934	{0} · PDF-sivu {1}/{2} · {3}
+1935	PDF-esikatselua ei ole saatavilla.
+1936	Yövärit (vain näytöllä; poista käytöstä, kun haluat tarkastella skannauksen alkuperäisiä värejä)
+1937	Skannauksen alkuperäiset värit
+1938	 Katkoviivalla piirretty suorakulmio osoittaa, mistä näytetty viittausnimiö luettiin.
+1939	Käsin asetettu vertailualue. Se ei merkitse mitään muutosta varmennetuksi.
+1940	PDF:n tekstikerrosta ei voitu lukea; skannaus synkronoituu vain kalibroitujen sivumerkkien mukaan.
+1941	Vain luettava PDF-sivu {0}.
+1942	PDF on muuttunut tai suorakulmio on virheellinen. Valitse vertailualue uudelleen.
+1943	Varmenna valittu muutos PDF:ää vasten
+1944	Erikseen asetettuja ankkureita: {0}. Valitse rivi, jos haluat muuttaa ankkuria tai poistaa sen.
+1945	Numeeristen EPUB-nimiöiden varasiirtymä
+1946	Alkuperäinen merkki puuttuu tai on monitulkintainen · {0}
+1947	Ei erikseen asetettuja ankkureita. Numeeriset nimiöt käyttävät varasiirtymää.
+1948	Tässä kohdassa tai muutoksessa ei ole lähdesivun merkkiä. Valitse alkuperäisen EPUB:n merkki.
+1949	PDF:n piirtäminen epäonnistui: {0}
+1950	Nykyisestä alkuperäisen kohdasta / valitusta muutoksesta
+1951	EPUB-sivu {0} → PDF {1} · {2}{3}
+1952	 · monitulkintainen merkki
+1953	 · merkki puuttuu
+1954	 · PDF:n ulkopuolella
+1955	Poista tämä erikseen asetettu kalibrointi; varakohdistus voi tulla käyttöön.
+1956	Poista kaikki erikseen asetetut kalibroinnit; numeerinen varasiirtymä säilyy.
+1957	Linkitä valittu EPUB-merkki nykyiseen fyysiseen PDF-sivuun.
+1958	Perusteena EPUB-sivu {0} · {1} → PDF {2}.
+1959	Suoraan kalibroitu ankkuri.
+1960	→ kalibrointi tarvitaan
+1961	Numeerisen nimiön ero kalibroidusta ankkurista.
+1962	Numeerinen EPUB-nimiö + varasiirtymä {0:+0;-0;0}.
+1963	Jatkuu merkkien järjestyksessä kalibroidusta ankkurista; painetut nimiöt eivät ole numeerisia.
+1964	 · ladatun PDF:n ulkopuolella
+1965	→ Fyysinen PDF-sivu {0}
+1966	Ei yksiselitteistä voimassa olevaa kohdistusta.
+1967	EPUB-sivu {0} · {1}
+1968	Merkki puuttuu · {0}
+1969	Fyysinen PDF-sivu kalibrointiin
+1970	PDF ylittää {0} MiB:n rajan.
+1971	PDF:ssä ei ole luettavia sivuja.
+1972	Avaa PDF
+1973	PDF korvattu · kalibrointi nollattu uutta skannausta varten
+1974	Skannattu PDF poistettiin projektista; säilytä muutos tallentamalla.
+1975	Poista ankkuri
+1976	Skannaus, sen sivukalibrointi, vertailualueet ja varmennukset poistuvat projektista, ja vertailu palaa kahteen kirjaan. Kumpikaan kirja ja levyllä oleva PDF-tiedosto eivät muutu.
+1977	Nollaa ankkurit
+1978	Aseta/päivitä ankkuri
+1979	Varmenna valittu muutos
+1980	Odota tiedoston kirjoittamisen valmistumista ennen lähde-PDF:n korvaamista.
+1981	Ota revision luonnokset käyttöön tai hylkää ne ennen PDF-varmennuksen kirjaamista.
+1982	Kalibroi PDF-sivun ankkuri
+1983	Tyhjennä PDF:n vertailualue
+1984	Sovita PDF:n leveys
+1985	Ei nollattavia, erikseen asetettuja ankkureita.
+1986	Avaa ensin alkuperäinen PDF.
+1987	Poista PDF-sivun ankkuri
+1988	Piirrä tämä PDF-sivu uudelleen
+1989	Nollaa PDF-sivujen ankkurit
+1990	Valitse ensin vahvistettu muutos.
+1991	Valitse ensin alkuperäisen sivumerkki tai muutos, jonka lähdesivu tunnetaan.
+1992	Valitse ensin yksiselitteinen alkuperäisen sivumerkki.
+1993	Aseta PDF:n vertailualue
+1994	Näytä alkuperäinen PDF ensin kolmen lähteen vertailussa.
+1995	Näytä valitulle muutokselle määritetty fyysinen PDF-sivu tai kalibroi ensin sen sivuankkuri.
+1996	Vaihda PDF yhden sivun näkymään, kun haluat asettaa tai tyhjentää vertailualueen.
+1997	Tällä merkillä ei ole erikseen asetettua ankkuria.
+1998	Vaihda valitun muutoksen käsin tehtyä varmennusta PDF:ää vasten
+1999	Vaihda PDF:n yövärit (vain näytöllä)
+2000	Odota, että valittu PDF-sivu on piirretty onnistuneesti.
+2001	Poista skannattu PDF
+2002	Vaiheen ”{0}” siirto hylättiin tiedostossa {1}; tarkista sen valitsimet ja sijainti.
+2003	Automaatiosuunnitelmassa voi olla vaiheita enintään {0}.
+2004	Vaihe ”{0}” on rajattu kohteeseen ”{1}”, joka ei ole kirjan sisältöasiakirja.
+2005	Valitse automaatiosuunnitelmalle .bpautomation-tiedosto.
+2006	Valitse säännöille .bprules-tiedosto.
+2007	Tyylimuutos {0} perustuu muutokseen {1}, jota ei ole hyväksytty.
+2008	Säännössä ”{0}” ei ole tyylitoimintoa.
+2009	Säännössä ”{0}” ei ole valitsinta.
+2010	Säännön ”{0}” toimintoa kohteelle ”{1}” ei voi suorittaa: ominaisuuden nimi on virheellinen tai arvo on tyhjä, sulkematon, etäviittaus tai suoritettava.
+2011	Säännön ”{0}” valitsinta ei voi lukea: {1}
+2012	Sääntö ”{0}” valitsee pseudoelementin, jolla ei ole muutettavaa style-määritettä.
+2013	Asiakirja ei ole hyvinmuodostettua XHTML:ää, joten heuristiikka ei lukenut sitä ja se säilyy ennallaan.
+2014	Merkki {0} on lyhyt ja voi olla myös tavallista tekstiä.
+2015	Tähdet merkitsevät myös viitteitä ja koristeita.
+2016	Merkki on kahden tekstikappaleen välissä.
+2017	Tyhjät kappaleet erottavat {0:P0} tämän asiakirjan vierekkäisistä kappaleista.
+2018	Lohkoa seuraa leipäteksti.
+2019	Lohko on kirjoitettu suuraakkosin.
+2020	{0} on etuliite, joka yleensä säilyttää yhdysmerkkinsä.
+2021	Tyhjä kappale aloittaa tai päättää osansa.
+2022	Tällaisia otsikoita ei ole vielä merkitty, joten taso on {0}.
+2023	Seuraava lohko alkaa numerolla ({0}), joka voi aloittaa myös luettelon tai uuden virkkeen.
+2024	Kappaleessa ei näy tekstiä eikä muuta sisältöä.
+2025	Lohkossa on otsikkoon viittaava sana: {0}.
+2026	Tällaiset otsikot käyttävät kirjassa jo tasoa {0}.
+2027	Lohkossa on vain luvun numero ({0}).
+2028	Yhdysmerkillinen muoto {0} esiintyy muualla kirjassa (esiintymiä: {1}).
+2029	Yhdysmerkillinen muoto {0} ei esiinny muualla kirjassa.
+2030	Kappaleessa on rivinvaihtoja, ja se voi olla välilyönneillä aseteltu runo.
+2031	Lohko on erillään sitä edeltävästä tekstistä.
+2032	Sanat {0} ovat kahden pelkän tekstin kursivointimerkin välissä.
+2033	Yhteen kirjoitettu sana {0} esiintyy muualla kirjassa (esiintymiä: {1}).
+2034	Yhteen kirjoitettu sana {0} ei esiinny muualla kirjassa.
+2035	Rivi päättyy tavuviivaan kohdassa {0}.
+2036	Ensimmäisen lohkon pituus on {0:P0} lohkojen mediaanipituudesta; rivien yhdistämiskerroin on {1:P0}.
+2037	Seuraava lohko jatkaa virkettä ({0}).
+2038	Pelkkä arabialainen numero voi olla myös sivunumero, jonka OCR jätti tekstiin.
+2039	Merkki ei ole kahden tekstikappaleen välissä.
+2040	Lohkoa edeltävän tekstin virke on vielä kesken.
+2041	Ensimmäinen lohko päättyy virkkeen ollessa kesken ({0}).
+2042	Tyhjä kappale on toisen tyhjän kappaleen vieressä.
+2043	Näin sisennettyjä kappaleita asiakirjassa: {1}; sisennys {0}.
+2044	Merkillä {0} näin merkittyjä ilmauksia kirjassa: {1}.
+2045	Kappaleessa on vain kohtauksenvaihdon merkki {0}.
+2046	Ensimmäisen lohkon pituus on vain {0:P0} lohkojen mediaanipituudesta eli alle rivien yhdistämiskertoimen {1:P0}.
+2047	Vain tällä kappaleella on sisennys {0}, joka voi olla tarkoituksellinen asettelu.
+2048	Vain tässä ilmauksessa on merkki {0}, joka voi olla tavallinen kirjoitusmerkki.
+2049	Otsikko, jonka alle se kuuluu, on toisessa asiakirjassa, jonka numerointi voi olla itsenäinen.
+2050	Tason {0} otsikko on tason {1} otsikon alla, joten väliin jää taso.
+2051	Yksittäinen tyhjä kappale tekstin välissä voi merkitä kohtauksenvaihtoa.
+2052	Tyhjällä kappaleella on oma muotoilu ({0}), ja se voi olla tarkoituksellinen väli.
+2053	Välilyöntimerkkejä kappaleen alussa: {0}; niiden leveys on {1}.
+2054	Lohkoja on liian vähän rivinpituuksien vertailuun.
+2055	Ensimmäinen lohko päättyy kaksoispisteeseen, joka voi myös aloittaa uuden lohkon.
+2056	Kursivoi teksti {0} ilman sen merkkejä
+2057	Yhdistä OCR:n katkaisemat kappaleet: {0}
+2058	Yhdistä katkennut sana {0}
+2059	Säilytä yhdysmerkki sanassa {0} ja yhdistä katkos
+2060	Merkitse {0} tason {1} otsikoksi
+2061	Hyväksytyt heuristiikan ehdotukset ovat päällekkäisiä. Suorita heuristiikka uudelleen.
+2062	Poista tyhjä kappale
+2063	Muuta {0} tason {1} otsikoksi
+2064	Korvaa näppäilty sisennys CSS-sisennyksellä {0}
+2065	Korvaa kohtauksenvaihto {0}
+2066	Kohtauksenvaihdon korvaavassa tekstissä saa olla enintään {0} merkkiä eikä lainkaan ohjausmerkkejä.
+2067	Siirtoa ei voi kirjoittaa: jokin asiakirja estää sen tai mikään ei siirtyisi.
+2068	Muutos {0} poistaisi kohteen ”{1}”, johon tiedostossa {2} oleva linkki osoittaa. Muuta ensin linkkiä tai jätä tämä muutos pois.
+2069	Muutos {0} koskee elementtiä, jota muutos {1} muuttaa ensin; hyväksy myös muutos {1}.
+2070	Säännössä ”{0}” ei ole toimintoa, jonka voisi suorittaa. Kirjoita elementin nimi tai ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” tai ”unset NAME”; komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset hylätään.
+2071	Hyväksyttyjen muutosten jälkeen tiedosto {0} ei olisi hyvinmuodostettu: {1}
+2072	Navigointiresurssia {0} ei voi lukea. Korjaa se ennen HTML-sääntöjen käyttöönottoa.
+2073	Elementtimuunnokset eivät voi muuttaa navigointiasiakirjaa {0}.
+2074	Tiedostoa {0} ei voitu valmistella: {1}
+2075	Automaatiosuunnitelman tiedostoa ei voi lukea.
+2076	Automaatiosuunnitelma on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2077	Tiedosto ei ole BookProofin muunnossääntötiedosto.
+2078	Muunnossääntötiedostossa on enemmän kuin {0} merkkiä.
+2079	Säännöt on tallennettava eri tiedostoon kuin avoin kirja tai lähde.
+2080	Muutos {0} lukee tekstiä, jonka muutos {1} kirjoittaa. Hyväksy myös muutos {1} tai jätä muutos {0} pois.
+2081	Jokaisella asiakirjalla on oltava oma polku.
+2082	Jokaisella muunnossäännöllä on oltava oma tunnus, jossa on enintään {0} kirjainta, numeroa, yhdysmerkkiä tai alaviivaa.
+2083	Millään säännöllä ei ole tunnusta {0}
+2084	Säännön ”{0}” säännöllinen lauseke on virheellinen merkin {1} lähellä.
+2085	Sääntö ”{0}” koskee vain lueteltuja resursseja, mutta yhtään ei ole lueteltu.
+2086	Muunnossäännöllä on oltava nimi, jossa on enintään {0} merkkiä.
+2087	Säännössä ”{0}” ei ole etsittävää tekstiä.
+2088	Säännön ”{0}” korvauksessa on merkki, jota XHTML-tekstissä ei voi olla.
+2089	Säännössä ”{0}” lueteltu {1} ei ole mikään niistä XHTML-sisältöasiakirjoista, joita sääntö voi muuttaa.
+2090	Säännön ”{0}” on joko koskettava kaikkia sisältöasiakirjoja tai lueteltava resurssipolut, kukin vain kerran.
+2091	Sääntö ”{0}” katkaisisi Unicode-merkin tiedostossa {1}. Muuta mallia niin, että se vastaa kokonaisia merkkejä.
+2092	Säännön ”{0}” mallissa ja korvauksessa saa kummassakin olla enintään {1} merkkiä.
+2093	Säännön ”{0}” suoritus kesti liian kauan tiedostossa {1} ja pysäytettiin. Yksinkertaista sen säännöllistä lauseketta.
+2094	Säännöllä ”{0}” on enemmän kuin {1} osumaa. Rajaa sen mallia tai laajuutta.
+2095	Säännön ”{0}” korvauksessa on ”{1}”, jota ei voi täyttää. Mallin ryhmä merkitään $1 tai ${{name}}, koko osuma $0 ja dollarimerkki $$.
+2096	Automaatiosuunnitelman tiedoston versio on {0}, jota tämä sovellus ei lue.
+2097	Tämä BookProofin versio ei tue muunnossääntöjä, joiden laji on ”{0}”.
+2098	Muunnossääntötiedostojen versiota {0} ei tueta.
+2099	”{0}” ei ole hyvinmuodostettua XHTML:ää, eikä siitä haettu. Rivi {1}, sarake {2}: {3}
+2100	XPath-lauseke ”{0}” pysäytettiin tiedostossa ”{1}”: sen suoritus kesti yhdessä asiakirjassa yli {2} ms. Rajaa sitä, ennen kuin tuloste käyttää sitä.

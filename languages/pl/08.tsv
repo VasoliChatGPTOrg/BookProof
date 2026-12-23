@@ -41,17 +41,17 @@
 2141	Mapa stron zawiera zbyt wiele zapisów (limit: {0}); nadmiarowych zapisów nie zastosowano.
 2142	Profil wymaga PDF/UA-1, ale plik nie deklaruje tej zgodności.
 2143	{0} × {1} mm
-2144	Plik deklaruje {0}, ale jej przeczy: {1}
+2144	Plik deklaruje {0}, ale sam temu przeczy: {1}
 2145	Profil wymaga {0}, ale plik deklaruje {1}.
 2146	Plik deklaruje {0}. Deklaracja pochodzi od silnika wydruku i sprawdzono ją tu tylko pod kątem wymagań wymienionych powyżej; pliku nie sprawdził niezależny walidator, taki jak veraPDF.
 2147	Ilustracje bez tekstu alternatywnego w tagowanym pliku: {0}; obrazy w książce wymagają atrybutu alt z opisem.
-2148	Czcionka {0} nie jest osadzona w pliku; przeglądarka lub drukarka zastąpi ją własną czcionką.
-2149	Czcionki w pliku: {0}, osadzone: {1}, jako podzbiory: {2}: {3}.
+2148	Czcionka {0} nie jest osadzona w pliku; przeglądarka PDF lub drukarka zastąpi ją własną czcionką.
+2149	Czcionki w pliku: {0} (osadzone: {1}, jako podzbiory: {2}): {3}.
 2150	Nagłówki pomijające poziomy w tagowanym pliku: {0}.
 2151	Obraz na stronie {0} ma w wydruku {1} ppi ({2} × {3} px na {4} × {5} mm), poniżej {6} ppi z profilu: obraz w książce ma za mało pikseli.
-2152	Miejsca użycia obrazów w pliku: {0}; najniższa rozdzielczość to {1} ppi; obrazy pomniejszone względem liczby pikseli przepróbkowano do: {2}.
+2152	Miejsca użycia obrazów w pliku: {0}; najniższa rozdzielczość to {1} ppi; obrazy pomniejszone względem liczby pikseli – przepróbkowanie: {2}.
 2153	brak zmian: pozostają takie jak w książce
-2154	nie wymaga, aby przeglądarki pokazywały jego tytuł.
+2154	nie wymaga, aby przeglądarki PDF pokazywały jego tytuł.
 2155	nie wszystkie czcionki są osadzone.
 2156	nie podaje języka.
 2157	nie informuje, że jego treść jest oznaczona.
@@ -65,7 +65,7 @@
 2165	Strony w pliku: {0}; ramka nośnika {1}, ramka cięcia {2}, ramka spadu {3}.
 2166	Strona {0} pliku ma wymiary {1}; profil podaje {2} × {3} mm.
 2167	Tabele bez komórek nagłówka w tagowanym pliku: {0}.
-2168	Plik jest tagowany: elementy struktury: {0} ({1}).
+2168	Plik jest tagowany. Elementy struktury: {0} ({1}).
 2169	Osadzona okładka wymaga prawidłowej nazwy pliku i obsługiwanego obrazu o rozmiarze do 1 MiB.
 2170	Data publikacji „{0}” nie jest datą taką jak 2026-05-01. W pliku PDF nie podano daty publikacji.
 2171	Nie podano wybranych stron. Wpisz je we własnym zakresie stron, na przykład 5-9, 12 lub 20-, albo wybierz wszystkie strony.
@@ -89,7 +89,7 @@
 2189	Diagnostykę wydruku trzeba zapisać w innym pliku niż otwarta książka lub źródło.
 2190	Wydruk nie ma stron do zapisania.
 2191	Nie można ponownie odczytać zapisanego pliku PDF, aby sprawdzić jego zawartość.
-2192	Plik PDF trzeba zapisać w innym pliku niż otwarta książka lub źródło.
+2192	Dokument PDF trzeba zapisać w innym pliku niż otwarta książka lub źródło.
 2193	Ten plik nie jest profilem drukowania BookProof.
 2194	Plik profilu drukowania jest za duży (maks. liczba znaków: {0}).
 2195	Profil drukowania trzeba zapisać w innym pliku niż otwarta książka lub źródło.
@@ -169,7 +169,7 @@
 2269	Bloki książki zmienione na potrzeby wydruku: {0}. EPUB pozostaje bez zmian.
 2270	Tekst
 2271	Zmiany przy przygotowaniu
-2272	2 na stronie
+2272	2 na arkuszu
 2273	Rozmiar rzeczywisty
 2274	Wszystkie strony
 2275	ASCII (stratnie)
@@ -236,7 +236,7 @@
 2336	Własna składka
 2337	Interpunkcja drukarska
 2338	Jak w książce
-2339	Źródło / istniejące
+2339	Źródłowa / istniejąca
 2340	U góry
 2341	Śledzenie
 2342	Użyj istniejącego
@@ -285,7 +285,7 @@
 2385	Skala, rodziny i osadzanie czcionek
 2386	Zmniejsz czcionkę wydruku
 2387	Rozmiar czcionki wydruku
-2388	Bieżąca stopka
+2388	Żywa pagina dolna
 2389	Przypisy dolne w wydruku
 2390	Margines na oprawę
 2391	Żywa pagina

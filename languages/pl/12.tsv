@@ -51,7 +51,7 @@
 3351	Dołącz także te pozycje, jeśli nie są cytowane
 3352	Najpierw połącz cytowanie lub wybierz pozycje w ustawieniach bibliografii.
 3353	Umieść kursor w rozdziale należącym do kolejności czytania książki albo wybierz inne położenie w ustawieniach bibliografii.
-3354	Format cytowań: {0}. {1} Decyduje o tym styl projektu {2}; aby go zmienić, wybierz inny w „Styl cytowania”.
+3354	Format cytowań: {0}. {1} Decyduje o tym styl projektu {2}; aby go zmienić, wybierz inny za pomocą polecenia „Styl cytowania”.
 3355	Cytowania trafiają do przypisów dolnych.
 3356	Cytowania pozostają w tekście.
 3357	Styl {0} nie definiuje bibliografii, więc polecenie „Wstaw bibliografię” nie działa, dopóki jest on stylem projektu.
@@ -60,7 +60,7 @@
 3360	Zapisano ustawienia bibliografii w projekcie. Książka pozostaje bez zmian, dopóki nie użyje ich polecenie „Wstaw bibliografię” lub „Odśwież”.
 3361	Szukaj stylów
 3362	Style cytowania
-3363	Do wyszukiwania nie pasuje żaden styl.
+3363	Żaden styl nie pasuje do wyszukiwanego tekstu.
 3364	Importuj plik CSL…
 3365	Nie można użyć pliku stylu: {0}
 3366	{0} (zaimportowany)
@@ -187,7 +187,7 @@
 3487	Cytowania: {0}
 3488	Niecytowane
 3489	Odczytywanie źródeł projektu…
-3490	Do wyszukiwania nie pasuje żadne źródło.
+3490	Żadne źródło nie pasuje do wyszukiwanego tekstu.
 3491	Cytuj to źródło…
 3492	Edytuj cytowanie…
 3493	Usuwa połączenie między cytowaniem a jego źródłem. Tekst książki pozostaje bez zmian.
@@ -210,7 +210,7 @@
 3510	Pokaż w skanie i tekście
 3511	Współrzędne
 3512	Wybrana współrzędna
-3513	Współrzędne: {0}: odczytane: {1}, wywnioskowane: {2}, zweryfikowane: {3}, bez pochodzenia: {4} · niepewne: {5} · nieumieszczone: {6}
+3513	Współrzędne: {0}; odczytane: {1}, wywnioskowane: {2}, zweryfikowane: {3}, bez pochodzenia: {4} · niepewne: {5} · nieumieszczone: {6}
 3514	odczytana
 3515	wywnioskowana
 3516	zweryfikowana
@@ -259,14 +259,14 @@
 3559	{0} · {1} · znane, ale nieumieszczone w tekście ({2})
 3560	{0} · {1} · żadna współrzędna nie ma tej etykiety
 3561	W zaznaczeniu: {0}
-3562	Zaznaczenie nie leży w żadnej współrzędnej odwołań.
+3562	Zaznaczenia nie obejmuje żadna współrzędna odwołań.
 3563	Najpierw zdefiniuj schemat odwołań w panelu „Współrzędne źródłowe”.
 3564	Książka lub jej systemy odwołań zmieniły się, gdy lokalizatory odwołań były otwarte. Otwórz je ponownie.
 3565	Pokazano {0} w {1}.
 3566	„{0}” ({1})
 3567	Aby zacytować tekst z lokalizatorem, zaznacz go w wersji poprawionej przed otwarciem lokalizatorów odwołań.
 3568	Etykieta {0} jest w swoim schemacie powtórzona lub niepewna; sprawdź ją przed cytowaniem.
-3569	Zaznaczenie nie leży w żadnej współrzędnej schematu {0}.
+3569	Zaznaczenia nie obejmuje żadna współrzędna schematu {0}.
 3570	Żaden wybrany schemat nie ma współrzędnej obejmującej zaznaczenie, więc nie ma lokalizatora do skopiowania.
 3571	Skopiowano {0}
 3572	Wyeksportowano kopię EPUB. Znaczniki odwołań schematu {1}: {0}, w tym na liście stron: {2}. Projekt i jego wersja poprawiona pozostają bez zmian.
@@ -295,6 +295,6 @@
 3595	na stronie skanu {0}
 3596	dokładne {0}
 3597	sprzeczne z porównywanym lokalizatorem, znaleziono {0}
-3598	niejednoznaczne: miejsca: {0}, żadnego nie wybrano
+3598	niejednoznaczne (miejsca: {0}), żadnego nie wybrano
 3599	niepełne: granica zakresu nie jest umieszczona
 3600	znane, ale nieumieszczone w tym źródle

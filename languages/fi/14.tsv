@@ -1,0 +1,300 @@
+3901	{0}: {1}
+3902	Seuraava näkyvä muutos ({0})
+3903	Ei valittua muutosta
+3904	Odottaa
+3905	Edellinen näkyvä muutos ({0})
+3906	Kopioi alkuperäisen tekstin revisioon (alkuperäinen → revisio); alkuperäinen ei koskaan muutu.
+3907	Palauta alkuperäinen
+3908	Tarkastettu
+3909	Linkitä Koodin ja Taiton vieritys
+3910	Linkitä näkymät tämän lähteen sisällä. Asetuksen muuttaminen säilyttää molemmat kohdat.
+3911	Synkronointi
+3912	{0} · {1}. {2}
+3913	Synkronoi nyt kohdistaa aktiivisen ruudun mukaan. Pois jätetyt ruudut pysyvät itsenäisinä.
+3914	Lukittu
+3915	Manuaalinen
+3916	Synkronoi nyt
+3917	Kohdista valitut lähteet aktiivisen ruudun mukaan.
+3918	Synkronoinnin valinnat
+3919	A=A
+3920	Muutoksia: {0} · käsitellään paikallisesti
+3921	Valitulla muutoksella ei enää ole yksiselitteistä ankkuria alkuperäisessä. Valitse ajantasainen muutos.
+3922	Muut seuraavat automaattisesti, kun valitussa lähteessä siirrytään.
+3923	Kohdat pysyvät itsenäisinä, kunnes valitset Synkronoi nyt.
+3924	Synkronointi: {0} · {1}
+3925	Synkronointiryhmä: {0} · pois jätetyt ruudut pysyvät itsenäisinä
+3926	Synkronoidut ruudut liukuvat johtavan ruudun tekstikohtaan.
+3927	Synkronoidut ruudut näyttävät johtavan ruudun tekstikohdan heti.
+3928	Tarkastettu {0}/{1}
+3929	Valitse vertailun tarkastusraportille .json-kohdetiedosto.
+3930	Vertailun tarkastusraportilla on oltava eri polku kuin alkuperäisellä, revisiolla, PDF:llä ja projektilla.
+3931	Vertailu muuttui kohdetta valittaessa. Vie tarkastusraportti uudelleen.
+3932	Tarkastusraportti viety. Eroja: {0} (ratkaisematta {1}, tarkastettu {2}, ohitettu {3}, palautettu {4}).
+3933	Lähdekooditiedostoja, joissa on eroja: {0}.
+3934	XHTML- ja CSS-lähdekoodit ovat samat.
+3935	Muutos 1/24 · OCR-korjaus
+3936	Vaihda tekstiruutujen paikkaa
+3937	Käytä korjausta ja siirry seuraavaan
+3938	Vertaa ala- ja loppuviitteitä
+3939	Vertaa leipätekstiä
+3940	Vertaa leipätekstiä ja alaviitteitä
+3941	Ensimmäinen näkyvä muutos
+3942	Viimeinen näkyvä muutos
+3943	Mikään muutos ei vastaa nykyisiä suodattimia.
+3944	Vertaa sisältöä avaamalla alkuperäinen ja revisio.
+3945	Palauta valitun muutoksen alkuperäinen teksti
+3946	Valitse ensin näkyvä muutos.
+3947	Ryhmittele muutokset tiedostoittain tai poista ryhmittely
+3948	Ohita tai huomioi tavutusvihjeet vertailussa
+3949	Ohita tai huomioi tyhjätila vertailussa
+3950	Sisällytä piilotettu teksti vertailuun tai jätä se pois
+3951	Vaihda tarkastettu-tilaa
+3952	Vertaa XHTML- ja CSS-lähdekoodeja
+3953	Vertaa lähdekoodeja avaamalla alkuperäinen ja revisio.
+3954	Hyväksy revisio valitussa muutoksessa
+3955	Hyväksy valitun tiedoston näkyvät muutoskohdat…
+3956	Hyväksy näkyvä Muutokset-jono…
+3957	Valitse näkyvä muutos, jolla on lähdetiedosto, ennen tämän laajuuden esikatselua.
+3958	Ota odottava korjaus käyttöön tai palauta sen revision teksti ennen joukon hyväksymistä.
+3959	Vertailu tai joukon laajuus muuttui. Avaa joukon esikatselu uudelleen.
+3960	Tekstin tarkkuus
+3961	Vahvista muutos
+3962	Muokkaa käsin
+3963	Ohita muutos
+3964	Merkitse avoimeksi
+3965	Valitut muutokset
+3966	Tarkasta valitut muutokset
+3967	Vertailun tarkastusraportti
+3968	Muutos {0} ohitettiin; se jää tarkastamatta, eivätkä kirjat muuttuneet.
+3969	Valitulla muutoksella ei ole poistettavaa päätöstä.
+3970	Muutos {0} on taas ratkaisematta; kirjojen kaikki muokkaukset säilyivät.
+3971	Valitse yksi tai useampi muutos Muutokset-luettelosta. Ctrl- tai Shift-näppäin lisää valintaan.
+3972	Avaa molemmat kirjat ja anna vertailun valmistua ennen tarkastusraportin vientiä.
+3973	Yhtenäinen typografia
+3974	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertaa.
+3975	Valitse työtilalle .bpworkspace-tiedosto.
+3976	{0} ({1})
+3977	Työtilatiedostoa ei voi lukea.
+3978	Työtilatiedosto on liian suuri (merkkejä enintään {0}).
+3979	Työtilatiedostolla on oltava eri polku kuin avoimilla lähteillä.
+3980	Mukautettuja työtiloja voi säilyttää enintään {0}.
+3981	Työtilatiedostojen versiota {0} ei tueta.
+3982	Työtilassa mainitaan {0} useammin kuin kerran.
+3983	Työtilan kohta ”{0}” ei kelpaa.
+3984	Työtila ei näytä yhtään valintanauhan välilehteä.
+3985	Työtila avautuu välilehteen ”{0}”, jota se ei näytä.
+3986	Työtilan asettelu ei kuulu sen työlajiin.
+3987	Työtilalla, valintanauhan välilehdellä ja ryhmällä on oltava nimi, jossa on enintään {0} merkkiä.
+3988	Käytä luonnoksia
+3989	Siivoa HTML
+3990	Jatkuva
+3991	Tumma asiakirjan paperi
+3992	Hylkää luonnos
+3993	Koko EPUB
+3994	Alaviite
+3995	HTML
+3996	Kuva
+3997	Linkki
+3998	Esitystapa
+3999	Oikoluku
+4000	Muuta lähdepalstojen kokoa…
+4001	Viivain
+4002	Koko
+4003	Rakenne
+4004	Taulukko
+4005	Profiili
+4006	Sisällyksen kohta
+4007	Lähdetiedot
+4008	Hyperlinkki
+4009	Muokkaa CSS:ää
+4010	Koko kirja
+4011	Lähteen laajuus
+4012	Käytä valittuja
+4013	Käytä kaikkia
+4014	Muokkaa sisällystä
+4015	Lukemisjärjestys
+4016	Kirjan kieli
+4017	Kansi
+4018	Tunnisteet
+4019	Paketti
+4020	EPUB 3
+4021	EPUB 2
+4022	JSON
+4023	Vie raportti
+4024	Tarkistuksen laajuus
+4025	Tarkistukset
+4026	Valinnan kieli
+4027	Lisää sana
+4028	Ohita
+4029	Korvausluettelot…
+4030	Automaattinen korjaus
+4031	Korjaa OCR-virheet
+4032	Yhtenäistä typografia
+4033	Siivous
+4034	Valinnat…
+4035	Tekstin siivous
+4036	Edellinen ongelma
+4037	Seuraava ongelma
+4038	Havainnot
+4039	Ongelmat
+4040	Vakavuus
+4041	Profiilit
+4042	EPUBCheck
+4043	Kaikki ongelmat
+4044	OCR
+4045	Ongelmasuodatin
+4046	Sivutettu
+4047	Lohkojen rajat
+4048	Suora muotoilu
+4049	OCR-erot
+4050	Hakupaneeli
+4051	Hae
+4052	Lisää paneeleja
+4053	Muokkaus
+4054	Lähdekoodin muokkaus
+4055	Oikoluku
+4056	Koko vertailu
+4057	Valmis asettelu
+4058	Lisää rivi
+4059	Poista rivi
+4060	Lisää sarake
+4061	Poista sarake
+4062	Rivit ja sarakkeet
+4063	Solun ominaisuudet
+4064	Solut
+4065	Otsikkorivi
+4066	Taulukon ominaisuudet
+4067	Korvaa kuva
+4068	Vaihtoehtoinen teksti
+4069	Asettelu
+4070	Siirry viittaukseen
+4071	Numeroi uudelleen
+4072	Muokkaa viittausta
+4073	Muokkaa linkkiä
+4074	Avaa kohde
+4075	Käytä luonnosta
+4076	Etsi lähdekoodista
+4077	Lähdeviittaukset
+4078	Päivitä
+4079	Kuvatekstit ja hakemisto
+4080	Merkitse hakemistoon
+4081	Zotero
+4082	Yhdistä
+4083	Päivitä tietueet
+4084	Verkko-API
+4085	Päivitä Zoteron verkko-API
+4086	Katkaise Zoteron verkko-API-yhteys
+4087	Aloita vertailu
+4088	Työtila-asettelut
+4089	{0} · nykyinen
+4090	Kolmisuuntainen vertailu
+4091	Työtilat
+4092	{0} · nykyinen
+4093	Työtila: {0}. Asettelu: {1}.
+4094	Lisää lähdeviittaus
+4095	Lähdeluettelo
+4096	Lähdeluettelon asetukset
+4097	Viittaustyyli
+4098	Muokkaa lähdeviittausta
+4099	Linkitä olemassa oleva
+4100	Poista viittauslinkit
+4101	Zotero-kirjasto
+4102	Lisää hakemistoon
+4103	Lisää sarake jälkeen
+4104	Lisää sarake eteen
+4105	Lisää rivi yläpuolelle
+4106	Lisää rivi alapuolelle
+4107	Ankkurista tulee linkin kohde tiedostossa {0}. Sen tunnuksen on oltava yksilöllinen tässä asiakirjassa. Ympäröivä teksti ja tunnukset eivät muutu.
+4108	Ankkurin tunnus
+4109	Käytä alaviitettä
+4110	Käytä kuvaa
+4111	Käytä sivumerkkiä
+4112	Valitse kuva tästä kirjasta
+4113	Ensimmäinen rivi: {0}
+4114	Käytä ensimmäistä riviä sarakeotsikoina
+4115	Rivejä {0} × sarakkeita {1}
+4116	Valittu teksti linkittää valittuun kohteeseen suhteellisella sisäisellä viittauksella; itse teksti ei muutu.
+4117	Kohde
+4118	{0} – {1}
+4119	Poista taulukon sarake
+4120	Poista taulukon rivi
+4121	Muokkaa kuvatekstiä
+4122	Muokkaa taulukkotekstiä
+4123	Paluulinkin nimiö
+4124	Alaviitteen teksti
+4125	Luo tai muokkaa viitteen viittausta, tekstiä ja molemminsuuntaisia paluulinkkejä yhdessä. Kelvolliset odottavat luonnokset otetaan ensin käyttöön erikseen kumottavana toimintona. Olemassa oleva tekstinsisäinen muotoilu ja tunnukset säilyvät.
+4126	Numerot noudattavat kirjan lukemisjärjestystä. Viite, johon viitataan useasti, pitää yhden numeron, ja sen paluulinkit näyttävät sen. Jos haluat säilyttää nimiön, poista rivin valinta. Symboleja, joissa ei ole numeroita, ei koskaan muuteta.
+4127	{0}: {1} → {2} (paluulinkkejä {3})
+4128	Numeroituja viittauksia lukemisjärjestyksessä: {0}; muuttuvia nimiöitä: {1}.
+4129	Viittauksen nimiö
+4130	Viittaus: {0} · Viite: {1} · Saapuvia viittauksia: {2}
+4131	Vaihtoehtoinen teksti (tyhjä, jos kuva on koristeellinen)
+4132	Kuvaus (title)
+4133	Valitse olemassa oleva kuva tai tuo PNG-, JPEG-, GIF- tai WebP-tiedosto. Anna vaihtoehtoinen teksti, halutessasi mitat ja title-kuvaus. Jo kirjassa olevien kuvien muokkaus käyttää yhteistä luonnosta ja kumoamishistoriaa.
+4134	Korkeus pikseleinä (tyhjä = automaattinen)
+4135	Kuvan tuominen tai rekisteröinti päivittää EPUB:n manifestin ja ottaa kelvolliset odottavat luonnokset käyttöön erikseen kumottavana vaiheena. Virheelliset luonnokset estävät tuonnin ja säilyvät ennallaan.
+4136	Leveys pikseleinä (tyhjä = automaattinen)
+4137	Tuo kuvatiedosto
+4138	Tiedoston {0} hakemistossa on jo tämä termi (paikkoja: {1}). Tästä esiintymästä tulee seuraava.
+4139	Tälle termille lisätään uusi kohta tiedoston {0} hakemistoon.
+4140	Hakemiston termi
+4141	Lisää
+4142	Lisää taulukko
+4143	Lisää viittaus
+4144	Lisää alaviite tai muokkaa sitä
+4145	Lisää kuva tai muokkaa sitä
+4146	Lisää sivumerkki tai muokkaa sitä
+4147	Lisää taulukko tai muokkaa sitä
+4148	Kirjassa ei ole otsikoita, kuvia, taulukoita eikä ankkureita, joilla on yksilöllinen tunnus.
+4149	Lisää tyhjä semanttinen merkki ilman välilyöntejä tai näkyvää tekstiä. Muokkaa sen painettua nimiötä ja yksilöllistä XML-tunnusta. Paikalliset XML-linkit päivittyvät, kun tunnus vaihtuu; kelvolliset luonnokset ovat erikseen kumottava toiminto.
+4150	Merkin tunnus (XML-nimi)
+4151	Painetun sivun nimiö
+4152	Käytössä oleva validointiprofiili ei salli tämän alaviitteen tarvitsemia elementtejä tai määritteitä.
+4153	Käytössä oleva validointiprofiili ei salli kuvaelementtejä, joissa on lähteen ja vaihtoehtoisen tekstin määritteet.
+4154	Käytössä oleva profiili ei salli tämän sivumerkin tarvitsemia elementtejä tai määritteitä.
+4155	Numeroi uudelleen
+4156	Ankkuri
+4157	Ristiviittaus
+4158	Kuvan tasaus
+4159	Hakemiston kohta
+4160	Yhdistä solut
+4161	Numeroi alaviitteet uudelleen
+4162	Jaa solu
+4163	Taulukko leikepöydältä
+4164	Taulukkoteksti
+4165	Sarakkeet
+4166	Rivit, sarakkeet, otsikot ja taulukkotekstit käyttävät yhteistä luonnosten kumoamishistoriaa. Yhdistettyjen solujen sisältö, riviryhmät ja otsikoiden kytkennät säilyvät niiltä osin kuin soluja jää jäljelle. Rivin tai sarakkeen poistaminen poistaa sen solut, joita muut eivät käytä. Rakenteita, joita ei tueta, voi muokata Koodissa.
+4167	Käytä ensimmäistä riviä sarakeotsikoina
+4168	Vie kohdistin kappaleeseen tai otsikkoon. Uusi semanttinen XHTML-taulukko lisätään sen perään.
+4169	Taulukkotoiminto
+4170	Rivit
+4171	Taulukossa rivejä {0} ja sarakkeita {1}; valittu solu alkaa riviltä {2}, sarakkeesta {3}.
+4172	Ota taulukon otsikkosarake käyttöön tai pois käytöstä
+4173	Ota taulukon otsikkorivi käyttöön tai pois käytöstä
+4174	Nykyisten luonnosten kohdetunnukset
+4175	Lisää linkki tai muokkaa sitä
+4176	Valitse olemassa oleva tunnus tai anna kirjan sisäinen viittaus tai http-, https-, mailto- tai tel-osoite. Sisäiset kohteet tarkistetaan nykyisistä luonnoksista. Muutokset käyttävät yhteistä luonnosta ja kumoamishistoriaa.
+4177	Linkin viittaus
+4178	#olemassa-oleva-tunnus, luku.xhtml#olemassa-oleva-tunnus tai https://example.com
+4179	Käytössä oleva validointiprofiili ei salli uusia tai muutettuja linkkejä. Olemassa olevan linkin voi poistaa niin, että sen teksti ja tekijän määritteet säilyvät.
+4180	Poista linkki
+4181	Loppuviite lisätty; sen teksti on tiedostossa {0}.
+4182	Alaviitteen ympäristö muuttui editorin ollessa auki. Uudemmat muokkaukset säilytettiin.
+4183	Alaviitteen viittaus, teksti ja paluulinkit päivitetty.
+4184	”{0}” lisättiin tiedoston {1} hakemistoon.
+4185	Hakemisto luotiin uudelleen tiedostoon {1}. Kohtia: {0}.
+4186	Tiedoston {1} hakemistoon tulee kohtia: {0}. Lisättäviä merkittyjä esiintymiä: {2}; poistettavia paikkoja, joilla ei ole esiintymää: {3}.
+4187	{0}  ({1})
+4188	Siirry paikkaan
+4189	Tämä kohta ei osoita mihinkään merkittyyn paikkaan. Se säilytetään sellaisena kuin se on kirjoitettu.
+4190	Hakemisto
+4191	Tätä paikkaa ei löydy tiedoston {0} nykyisestä luonnoksesta. Korjaa luonnos tai ota se käyttöön.
+4192	Merkityt paikat
+4193	Luetaan hakemistoa…
+4194	Tiedoston {1} hakemisto on ajan tasalla. Kohtia: {0}.
+4195	Hakemiston kohdat
+4196	Kirjassa ei ole merkittyjä hakemistotermejä. Merkitse ensin termejä komennolla Merkitse hakemistoon.
+4197	Poistetaanko viittaus {0}? Se on viitteen viimeinen viittaus, joten myös viitteen teksti tiedostosta {1} poistetaan: ”{2}”. Kumoa palauttaa molemmat.
+4198	Poistetaanko viittaus {0} ja sen paluulinkki? Viitteen teksti säilyy muita viittauksia varten (niitä on {1}).
+4199	Lisää hakemisto
+4200	Käytössä oleva validointiprofiili ei salli pyydettyä kuvaelementtiä tai sen määritteitä.

@@ -7,7 +7,7 @@
 3007	Stav kontroly projektu chybí nebo je neplatný (Options, Profile, Mapping nebo Reviewed). Projekt nebyl otevřen ani změněn.
 3008	Validační profil projektu je neplatný: {0} Projekt nebyl otevřen ani změněn.
 3009	Verze projektu chybí nebo je neplatná. BookProof podporuje projekty verze 1 a 2.
-3010	Verze projektu {0} není podporována. Tento BookProof podporuje verze 1 a 2. Otevřete projekt v kompatibilní verzi BookProof; soubor i aktuální pracovní prostor zůstávají beze změny.
+3010	Verze projektu {0} není podporována. Tato verze BookProof podporuje verze 1 a 2. Otevřete projekt v kompatibilní verzi BookProof; soubor i aktuální pracovní prostor zůstávají beze změny.
 3011	Zdroj se po vytvoření náhledu změnil. Než úpravy použijete, otevřete nový náhled.
 3012	Originál je jen pro čtení.
 3013	Manifest projektu musí být objekt JSON.
@@ -64,7 +64,7 @@
 3064	Odebrat všechny výjimky
 3065	Odebrat vybranou výjimku
 3066	Možné opakované pasáže ({0})
-3067	Zavřít nález
+3067	Skrýt nález
 3068	{0} · První pozice {1} · Opakovaná pozice {2}
 3069	Přejít na první výskyt
 3070	Přejít na opakovanou pasáž
@@ -142,7 +142,7 @@
 3142	Mezera před interpunkcí
 3143	Filtru neodpovídají žádné nálezy korektury.
 3144	Tento výskyt se v této relaci ignoruje.
-3145	Ignorovat nálezy odpovídající „{0}“ v {1} v rozsahu {2}?
+3145	Ignorovat nálezy odpovídající „{0}“ (jazyk: {1}) v rozsahu {2}?
 3146	Pravidlo výjimky bylo uloženo do tohoto projektu.
 3147	Průběžná kontrola změněného zdroje
 3148	Vyloučit tento rozsah z kontrol

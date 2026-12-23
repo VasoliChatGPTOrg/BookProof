@@ -164,7 +164,7 @@
 3764	Az egyező szövegben eltérnek az osztályok vagy a szövegközi stílusok forrásdeklarációi. A számított vizuális hatásuk ettől még azonos lehet.
 3765	A CSS forrásszövege eltér. A számított vizuális hatása ettől még azonos lehet.
 3766	A szöveg eltér. Az okát és a helyességét át kell nézni.
-3767	Egyes szavak csak az egyik oldalon fordulnak elő. A lehetséges kihagyás automatikus javaslat; szándékos hozzáadás vagy törlés is lehet.
+3767	Egyes szavak csak az egyik könyvben fordulnak elő. A lehetséges kihagyás automatikus javaslat; szándékos hozzáadás vagy törlés is lehet.
 3768	{0} · {1}
 3769	{0} · {1} változás
 3770	{0} · {1} változás
@@ -205,8 +205,8 @@
 3805	Következő fájl
 3806	Nincs szöveghorgony
 3807	Ebben a típusban nincs megfigyelés.
-3808	Eredeti hivatkozás megnyitása
-3809	Eredeti forrás megnyitása
+3808	Eredeti hivatkozásának megnyitása
+3809	Eredeti forrásának megnyitása
 3810	Revízió hivatkozásának megnyitása
 3811	Revízió forrásának megnyitása
 3812	Függőben
@@ -228,7 +228,7 @@
 3828	Hatókör: csak a Változások listában kijelölt, az aktuális szűrőkkel látható változások.
 3829	Hatókör: az itt lehorgonyzott látható szövegrészek: {0}. A Revízió megmarad.
 3830	Revízióra vonatkozó kötegelt döntések előnézete
-3831	Hatókör: az aktuális szűrőknek megfelelő Változások várólista a felsorolt fájlokban.
+3831	Hatókör: a Változások várólistájának az aktuális szűrőknek megfelelő része, a felsorolt fájlokban.
 3832	Teljes könyv átnézése
 3833	Átnézési szűrő
 3834	Átnézve
@@ -238,7 +238,7 @@
 3838	Egymás mellett
 3839	Kihagyva
 3840	Változás: {0} / {1} · fájl: {2} / {3}
-3841	A véglegesített XHTML- és CSS-forrásokat soronként, a szövegek összehasonlításától külön hasonlítja össze. A fájlok párosítása elérési út szerint történik, az eltérő nevű dokumentumoké az olvasási sorrend szerint. A sorszámok az egyes oldalakra vonatkoznak.
+3841	A véglegesített XHTML- és CSS-forrásokat soronként, a szövegek összehasonlításától külön hasonlítja össze. A fájlok párosítása elérési út szerint történik, az eltérő nevű dokumentumoké az olvasási sorrend szerint. A sorok számozása az Eredetiben és a Revízióban egymástól független.
 3842	{0} · {1} változás
 3843	Módosult fájl
 3844	Ebben a fájlban nincs módosult sor.
@@ -265,7 +265,7 @@
 3865	Feltételes elválasztójelek mellőzése
 3866	A szöveg összehasonlításakor figyelmen kívül hagyja az U+00AD feltételes elválasztójeleket. A szokásos kötőjelek továbbra is számítanak. A forrás feltételes elválasztójelei megmaradnak.
 3867	Térközkarakterek mellőzése
-3868	A szemantikai szövegegységeket térközök nélkül hasonlítja össze. A szóhatárok, a kis- és nagybetűk, az írásjelek és a számok továbbra is számítanak. A könyv szövege és az exportált térközök nem változnak.
+3868	A szemantikai szövegegységeket térközkarakterek nélkül hasonlítja össze. A szóhatárok, a kis- és nagybetűk, az írásjelek és a számok továbbra is számítanak. A könyv szövege és az exportált térközkarakterek nem változnak.
 3869	Rejtett szöveggel együtt
 3870	A támogatott CSS- és HTML-láthatósági szabályokkal elrejtett szöveget is figyelembe veszi. A parancsfájlok és a stíluskód továbbra is kimaradnak; az erőforrások soha nem futnak le és nem töltődnek le.
 3871	Belefoglalva
@@ -289,7 +289,7 @@
 3889	Kézzel ellenőrizve a PDF alapján, {0}. oldal · {1:yyyy-MM-dd HH:mm} UTC
 3890	A korábbi PDF-ellenőrzés ennél a változásnál/környezetnél elavult. A szkennelt kép megtekintése után ellenőrizze újra.
 3891	{0}: {1}
-3892	Véglegesített összehasonlítás · a revízió piszkozatai nincsenek behatárolva
+3892	Véglegesített összehasonlítás · a revízió piszkozatai nélkül
 3893	{0}. változás · {1} · Véglegesített
 3894	Megtartja a revízió szövegét, és átnézettként jelöli meg a változást; egyik irányban sem történik másolás.
 3895	Alkalmazás és tovább

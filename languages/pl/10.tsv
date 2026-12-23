@@ -16,7 +16,7 @@
 2716	Rozmiar czcionki o stałej szerokości
 2717	Usuń odstępy między akapitami
 2718	Pierwszy drukowany numer
-2719	Przesunięcie nieparzyste / parzyste
+2719	Przesunięcie nieparz. / parz.
 2720	Wartości dodatnie przesuwają strony nieparzyste w prawo, a parzyste w lewo.
 2721	wył.
 2722	wł.
@@ -45,7 +45,7 @@
 2745	Zakres stron
 2746	Własny zakres stron
 2747	Wybrane strony według numerów w podglądzie, od 1. Zapis 5-9, 12 oznacza strony od 5 do 9 i stronę 12, 20- oznacza stronę 20 i wszystkie następne, a -4 oznacza pierwsze cztery strony.
-2748	Co zapisuje polecenie „Eksportuj PDF”: wszystkie strony, stronę pokazaną w podglądzie lub strony z własnego zakresu. Układ i numery stron pozostają takie jak w całym wydruku. Przy druku na arkuszach zapisywany jest każdy arkusz z jedną z tych stron, z obu stron.
+2748	Co zapisuje polecenie „Eksportuj PDF”: wszystkie strony, stronę pokazaną w podglądzie lub strony z własnego zakresu. Układ i numery stron pozostają takie jak w całym wydruku. Przy druku na arkuszach zapisywany jest w całości, z przodem i tyłem, każdy arkusz, na którym jest któraś z tych stron.
 2749	Usuń pierwszy obraz
 2750	Napraw kolejność poziomów nagłówków
 2751	Rodzina bezszeryfowa
@@ -145,7 +145,7 @@
 2845	Cofnij zmianę ustawienia wydruku: {0}
 2846	{0}: nieobsługiwane, zachowane bez zmian
 2847	Miejsca bez strony: {0}.
-2848	Strony są drukowane w skali {0} %, aby zmieściły się na arkuszu.
+2848	Strony są drukowane w skali {0}%, aby zmieściły się na arkuszu.
 2849	Zapełnienie ostatniej składki – strony: {0} z {1}.
 2850	Części książki
 2851	Układ strony
@@ -269,18 +269,18 @@
 2969	Indeks
 2970	Przypisy
 2971	Wyrażenie początku czytania „{0}” nie wybiera żadnego elementu; plik PDF otwiera się na pierwszej stronie.
-2972	Tożsamość kotwicy kalibracji jest niejednoznaczna.
+2972	Kotwica kalibracji jest niejednoznaczna.
 2973	Przypis dolny {0}
 2974	Drukowana etykieta, która nie jest liczbą, wymaga kalibracji.
 2975	Mapowanie nie daje dodatniego fizycznego numeru strony PDF.
 2976	Przejście przez projekcję wymaga dokumentu.
-2977	Tożsamość znacznika źródłowego jest niejednoznaczna.
+2977	Znacznik źródłowy jest niejednoznaczny.
 2978	Brakuje znacznika źródłowego.
 2979	Przypis bez odwołania {0}
 2980	Zachowany załącznik projektu koliduje z bieżącym wpisem: {0}
 2981	W międzyczasie zmieniły się adnotacje; spróbuj ponownie.
 2982	Zastosuj lub porzuć szkice, zanim zastąpisz książkę.
-2983	Zastosuj lub porzuć szkice {0}, zanim cofniesz lub ponowisz zatwierdzone zmiany.
+2983	Zastosuj lub porzuć szkice ({0}), zanim cofniesz lub ponowisz zatwierdzone zmiany.
 2984	Bufor należy do innej sesji.
 2985	Zapisz kopię zgodności pod inną nazwą pliku. Oryginalny projekt jest chroniony przed zastąpieniem.
 2986	Popraw nieprawidłowe szkice kodu źródłowego, zanim zaczniesz edytować tę treść.

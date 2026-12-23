@@ -9,9 +9,9 @@
 1809	Výsledky hledání
 1810	Hledání…
 1811	Této fyzické stránce odpovídá více značek původního souboru EPUB; jednoznačné místo ve zdroji nelze určit.
-1812	Zdroj {0}: {1}. {2}
+1812	{0}, zdroj: {1}. {2}
 1813	Odk. {0}
-1814	Kanonické odkazy na tomto místě (nezávislé na zdrojových a tiskových stránkách): {0}
+1814	Kanonické odkazy na tomto místě (nezávislé na zdrojových a tištěných stránkách): {0}
 1815	{0} · určuje se s. EPUB
 1816	Pozice v EPUB není dostupná · neplatný Kód
 1817	Pozice v EPUB není známa
@@ -86,12 +86,12 @@
 1886	Náhled zdroje PDF
 1887	Fyzická stránka PDF
 1888	Vyberte existující kotvu, kterou chcete upravit nebo odebrat. Výběr zachová pozice všech dokumentů.
-1889	Zadejte procenta naskenované stránky měřená od jejího levého horního rohu. Jde o ruční odkaz, nikoli o OCR ani důkaz shody textu.
+1889	Zadejte procenta naskenované stránky měřená od jejího levého horního rohu. Oblast slouží jen k ručnímu porovnání, nejde o OCR ani o důkaz shody textu.
 1890	Referenční oblast PDF
 1891	Referenční obdélník · stránka PDF {0}
 1892	Výška
 1893	{0} (%)
-1894	{0} procent obrázku PDF
+1894	{0} v procentech obrázku PDF
 1895	Šířka
 1896	X
 1897	Y
@@ -228,7 +228,7 @@
 2028	Tvar se spojovníkem {0} se vyskytuje i jinde v knize (výskyty: {1}).
 2029	Tvar se spojovníkem {0} se jinde v knize nevyskytuje.
 2030	Odstavec obsahuje zalomení řádků a může jít o verše zarovnané mezerami.
-2031	Blok je oddělen od textu před sebou.
+2031	Blok je oddělen od předchozího textu.
 2032	Slova {0} stojí mezi dvěma značkami kurzívy zapsanými prostým textem.
 2033	Spojené slovo {0} se vyskytuje i jinde v knize (výskyty: {1}).
 2034	Spojené slovo {0} se jinde v knize nevyskytuje.
@@ -240,8 +240,8 @@
 2040	Blok následuje po textu, jehož věta ještě není uzavřena.
 2041	První blok končí, aniž uzavírá svou větu ({0}).
 2042	Prázdný odstavec stojí vedle dalšího prázdného odstavce.
-2043	Takové odsazení o {0} má v dokumentu více odstavců, počet: {1}.
-2044	Takto označených výrazů pomocí {0} je v knize více, počet: {1}.
+2043	Počet odstavců v dokumentu, které jsou takto odsazeny o {0}: {1}.
+2044	Počet výrazů, které jsou v knize takto označeny pomocí {0}: {1}.
 2045	Odstavec obsahuje jen značku předělu scény {0}.
 2046	První blok dosahuje jen {0:P0} mediánu délky bloků, tedy méně než faktor spojování řádků {1:P0}.
 2047	O {0} je odsazen jen tento odstavec, může tedy jít o záměrné zarovnání.
@@ -256,7 +256,7 @@
 2056	Vysázet {0} kurzívou bez značek
 2057	Spojit odstavce rozdělené při OCR: {0}
 2058	Spojit rozdělené slovo {0}
-2059	Ponechat spojovník ve tvaru {0} a spojit rozdělení
+2059	Ponechat spojovník ve tvaru {0} a spojit rozdělené slovo
 2060	Označit {0} jako nadpis úrovně {1}
 2061	Přijaté navržené změny heuristiky se překrývají. Spusťte heuristiku znovu.
 2062	Odebrat prázdný odstavec
@@ -281,7 +281,7 @@
 2081	Každý dokument potřebuje vlastní cestu.
 2082	Každé transformační pravidlo potřebuje vlastní id z písmen, číslic, spojovníků nebo podtržítek; nejvyšší počet znaků: {0}.
 2083	Žádné pravidlo nemá id {0}
-2084	Regulární výraz pravidla „{0}“ není platný poblízku znaku {1}.
+2084	Regulární výraz pravidla „{0}“ není platný poblíž znaku {1}.
 2085	Pravidlo „{0}“ platí jen pro uvedené prostředky, žádné však neuvádí.
 2086	Transformační pravidlo potřebuje název; nejvyšší počet znaků: {0}.
 2087	Pravidlo „{0}“ nemá text, který by se měl hledat.

@@ -47,17 +47,17 @@
 3347	Na místo kurzoru
 3348	Na konec knihy
 3349	Do vlastního dokumentu
-3350	Tato nastavení se ukládají s projektem. Příkaz Aktualizovat citace použije změny na existující vytvořenou bibliografii a v témže kroku aktualizuje její citace.
+3350	Tato nastavení se ukládají s projektem. Příkaz Obnovit citace a bibliografii použije změny na existující vytvořenou bibliografii a v témže kroku aktualizuje její citace.
 3351	Zahrnout i tyto necitované záznamy
 3352	Nejprve propojte citaci nebo vyberte záznamy v nastavení bibliografie.
 3353	Umístěte kurzor do kapitoly v pořadí čtení knihy, nebo zvolte jiné umístění v nastavení bibliografie.
 3354	Formát citací: {0}. {1} Určuje jej styl projektu {2}; chcete-li jej změnit, zvolte jiný styl v části Citační styl.
 3355	Citace se zapisují do poznámek pod čarou.
 3356	Citace zůstávají v textu.
-3357	Styl {0} nedefinuje bibliografii, proto se příkaz Vložit bibliografii odmítá, dokud je stylem projektu.
+3357	Styl {0} nedefinuje bibliografii, proto příkaz Vložit bibliografii nelze použít, dokud je tento styl stylem projektu.
 3358	Umístění: {0}
 3359	Použít nastavení
-3360	Nastavení bibliografie jsou uložena v projektu. Kniha zůstává beze změny, dokud je nepoužije příkaz Vložit bibliografii nebo aktualizace citací.
+3360	Nastavení bibliografie jsou uložena v projektu. Kniha zůstává beze změny, dokud je nepoužije příkaz Vložit bibliografii nebo Obnovit.
 3361	Hledat styly
 3362	Citační styly
 3363	Hledání neodpovídá žádný styl.
@@ -81,7 +81,7 @@
 3381	formát citací není uveden
 3382	Dodávaný styl se od zvolení v projektu změnil (uložená verze {0}). Opětovným použitím se uloží aktuální verze.
 3383	Náhled vykresluje všechny části stylu, které používá.
-3384	Co náhled podle svého hlášení nevykresluje (počet: {0}):
+3384	Náhled hlásí, že nevykresluje tyto části (počet: {0}):
 3385	Chcete-li zobrazit náhled citací a bibliografie, zvolte styl.
 3386	Citace v knize (prvních {0} z {1})
 3387	Kniha zatím nemá propojené citace; bibliografie zobrazuje první záznamy knihovny.
@@ -90,7 +90,7 @@
 3390	Náhled se nepodařilo vykreslit: {0}
 3391	Použít styl
 3392	Citační styl projektu je nyní {0}. Text citací v knize je beze změny.
-3393	Znovu vykreslí citace a bibliografii vytvořené programem BookProof ve stylu {0} ({1}) podle aktuálního pořadí čtení knihy, takže jejich čísla, pozice a přípony roků odpovídají knize. Text propojených citací a vytvořené citace, které jste upravili, zůstávají, jak jsou zapsány. Dokud aktualizaci nepoužijete, nic se nezmění; jde o jednu úpravu, kterou lze vrátit.
+3393	Znovu vykreslí citace a bibliografii vytvořené programem BookProof ve stylu {0} ({1}) podle aktuálního pořadí čtení knihy, takže jejich čísla, pozice a přípony roků odpovídají knize. Text propojených citací a vytvořené citace, které jste upravili, zůstávají, jak jsou zapsány. Dokud obnovení nepoužijete, nic se nezmění; jde o jednu úpravu, kterou lze vrátit.
 3394	Změny: {0}; dokumenty: {1}.
 3395	Vytvořené citace a bibliografie už odpovídají stylu projektu a pořadí čtení knihy.
 3396	Citace {0} · {1}#{2}
@@ -104,7 +104,7 @@
 3404	Po: {0}
 3405	(žádné)
 3406	Ponecháno, jak je zapsáno
-3407	Všechny vytvořené citace i bibliografii lze aktualizovat.
+3407	Všechny vytvořené citace i bibliografii lze obnovit.
 3408	Propojený text v {0}#{1} zůstává „{2}“; styl dává „{3}“.
 3409	Vytvořená citace v {0}#{1} byla upravena na „{2}“ a zůstává; styl dává „{3}“.
 3410	Vytvořená citace v {0}#{1} leží uvnitř textu propojené citace a zůstává „{2}“; styl dává „{3}“.
@@ -112,9 +112,9 @@
 3412	Vytvořená bibliografie v {0}#{1} obsahuje kromě vytvořených položek i jiný obsah a zůstává, jak je zapsána.
 3413	Vytvořená bibliografie v {0}#{1} nezačíná nadpisem z prostého textu, proto její nadpis „{2}“ zůstává, jak je zapsán, místo uloženého „{3}“.
 3414	Poznámka pod čarou s vytvořenou citací v {0}#{1} obsahuje více než citaci „{2}“ a zůstává, jak je zapsána; styl dává v textu „{3}“.
-3415	Použít aktualizaci
-3416	Aktualizované citace a položky bibliografie: {0}; dokumenty: {1}.
-3417	Aktualizace mění revizi. Vyberte dokument revize; originál a PDF jsou jen pro čtení.
+3415	Použít obnovení
+3416	Obnovené citace a položky bibliografie: {0}; dokumenty: {1}.
+3417	Obnovení mění revizi. Vyberte dokument revize; originál a PDF jsou jen pro čtení.
 3418	Import bibliografické knihovny je dostupný v aplikaci pro počítač.
 3419	Místní knihovna
 3420	Knihovna projektu
@@ -156,7 +156,7 @@
 3456	Přesunout dolů
 3457	Odebrat
 3458	Přidat
-3459	Ve výběru není právě jedna propojená citace. Vyberte ji, nebo text propojte příkazem Propojit existující.
+3459	Ve výběru není právě jedna propojená citace. Vyberte ji, nebo text propojte příkazem Propojit stávající.
 3460	Citace „{0}“ aktualizována; text je beze změny. Počet citovaných záznamů: {1}.
 3461	Na místě kurzoru v dokumentu {0}. Citace se vykreslí v jazyce svého textu, „{1}“.
 3462	Vybraný text: „{0}“
@@ -275,7 +275,7 @@
 3575	Kniha už má seznam stránek nebo značky stránek, které zůstaly; odkazy jsou jen čitelné značky.
 3576	Schéma {0} je kanonické pro dílo, nikoli stránkování jednoho vydání, proto se seznam stránek nezapsal.
 3577	Kniha nemá navigační dokument, proto se seznam stránek nezapsal.
-3578	Porovnejte kanonický odkaz, například 1094a1 nebo A19, v revizi, originálu a skenu. Stejná označení jednoho schématu si odpovídají přímo; k jinému schématu vedou jen vámi potvrzené korespondence, nikdy podobnost textu. Chybějící, opakované, nejisté, vícenásobné a konfliktní shody se vypíší, neodhadují se. Zobrazení shody posune jen panel jejího zdroje.
+3578	Porovnejte kanonický odkaz, například 1094a1 nebo A19, v revizi, originálu a skenu. Stejná označení jednoho schématu si odpovídají přímo; k jinému schématu vedou jen vámi potvrzené souvztažnosti, nikdy podobnost textu. Chybějící, opakované, nejisté, vícenásobné a konfliktní shody se vypíší, neodhadují se. Zobrazení shody posune jen panel jejího zdroje.
 3579	Zdroje k porovnání
 3580	Sken
 3581	Porovnat
@@ -283,11 +283,11 @@
 3583	Přesné: {0}, nejednoznačné: {1}, neúplné: {2}, neumístěné: {3}, chybějící: {4}, konfliktní: {5}.
 3584	Jednomu lokátoru odpovídá více lokátorů ve zdroji: {0}; zvolte místo.
 3585	„{0}“ není lokátor zvoleného schématu.
-3586	Zaznamenáno: {0} odpovídá {1}. Příkaz Zpět to odebere.
-3587	Korespondence {0} = {1} odebrána. Příkaz Zpět ji obnoví.
+3586	Zaznamenáno: {0} odpovídá {1}. Příkaz Zpět záznam odebere.
+3587	Souvztažnost {0} = {1} odebrána. Příkaz Zpět ji obnoví.
 3588	{0} ({1})
 3589	stejné označení
-3590	potvrzená korespondence: {0}
+3590	potvrzená souvztažnost: {0}
 3591	základ není uveden
 3592	(zahrnuje více nebo méně než porovnávaný lokátor)
 3593	u „{0}“ v dokumentu {1}

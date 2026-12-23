@@ -10,7 +10,7 @@
 3910	Összekapcsolja a látható területeket ezen a forráson belül. A beállítás módosítása mindkét pozíciót megőrzi.
 3911	Szinkron
 3912	{0} · {1}. {2}
-3913	A Szinkronizálás most az aktív ablaktáblához igazít. A kizárt ablaktáblák függetlenek maradnak.
+3913	A „Szinkronizálás most” az aktív ablaktáblához igazít. A kizárt ablaktáblák függetlenek maradnak.
 3914	Zárolt
 3915	Kézi
 3916	Szinkronizálás most
@@ -20,7 +20,7 @@
 3920	{0} változás · helyi feldolgozás
 3921	A kijelölt változásnak már nincs egyértelmű horgonya az eredetiben. Jelöljön ki egy aktuális változást.
 3922	A többi automatikusan követi a kiválasztott forrásban végzett navigálást.
-3923	A pozíciók függetlenek maradnak a Szinkronizálás most parancsig.
+3923	A pozíciók függetlenek maradnak a „Szinkronizálás most” parancsig.
 3924	{0} szinkronizálás · {1}
 3925	Szinkroncsoport: {0} · a kizárt ablaktáblák függetlenek maradnak
 3926	A szinkronizált ablaktáblák finoman a vezető ablaktábla szövegrészéhez gördülnek.
@@ -140,9 +140,9 @@
 4040	Súlyosság
 4041	Profilok
 4042	EPUBCheck
-4043	Összes hiba
+4043	Összes probléma
 4044	OCR
-4045	Hibaszűrő
+4045	Problémaszűrő
 4046	Oldalakra tördelt
 4047	Blokkhatárok
 4048	Közvetlen formázás
@@ -235,7 +235,7 @@
 4135	A kép importálása vagy regisztrálása frissíti az EPUB manifestjét, és külön visszavonási ellenőrzőpontként alkalmazza az érvényes függő piszkozatokat. Az érvénytelen piszkozatok megakadályozzák az importálást, és érintetlenek maradnak.
 4136	Szélesség képpontban (üresen automatikus)
 4137	Képfájl importálása
-4138	A mutató itt: {0} már {1} helymegjelöléssel sorolja fel ezt a kifejezést; ez az előfordulás lesz a következő.
+4138	A mutató ({0}) már {1} helymegjelöléssel sorolja fel ezt a kifejezést; ez az előfordulás lesz a következő.
 4139	A kifejezés új tételként kerül be a mutatóba itt: {0}.
 4140	Mutatókifejezés
 4141	Beszúrás
@@ -283,7 +283,7 @@
 4183	A lábjegyzet hivatkozása, szövege és visszamutató linkjei frissítve.
 4184	„{0}” felvéve a mutatóba itt: {1}.
 4185	Mutató újra létrehozva: {0} tétel itt: {1}.
-4186	A mutató itt: {1} {0} tételt fog tartalmazni. Hozzáadott jelölt előfordulások: {2}; eltávolított, előfordulás nélküli helymegjelölések: {3}.
+4186	A mutató ({1}) {0} tételt fog tartalmazni. Hozzáadott jelölt előfordulások: {2}; eltávolított, előfordulás nélküli helymegjelölések: {3}.
 4187	{0}  ({1})
 4188	Ugrás a helyre
 4189	Ez a tétel nem mutat jelölt helyre. Úgy marad, ahogy le van írva.
@@ -291,7 +291,7 @@
 4191	Ez a hely nem található a(z) {0} aktuális piszkozatában. Javítsa vagy alkalmazza a piszkozatot.
 4192	Jelölt helyek
 4193	Mutató beolvasása…
-4194	A mutató itt: {1} naprakész, és {0} tételt tartalmaz.
+4194	A mutató ({1}) naprakész, és {0} tételt tartalmaz.
 4195	Mutatótételek
 4196	A könyvben nincs jelölt mutatókifejezés. Előbb jelöljön meg kifejezéseket a Mutatótétel jelölése paranccsal.
 4197	Eltávolítja a(z) {0} hivatkozást? Ez a jegyzet utolsó hivatkozása, ezért a jegyzet szövege is törlődik itt: {1}: „{2}”. A Visszavonás mindkettőt visszaállítja.

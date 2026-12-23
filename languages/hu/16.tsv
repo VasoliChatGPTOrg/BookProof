@@ -90,7 +90,7 @@
 4590	Menüszalag összecsukása
 4591	{0} ({1})
 4592	Menüszalag kibontása
-4593	Nem hajtható végre: {0}: {1}
+4593	Nem hajtható végre ({0}): {1}
 4594	Váratlan hiba szakította meg ezt: {0}. A diagnosztikai jelentés mentve ide: {1}.
 4595	Váratlan hiba szakította meg ezt: {0}. A diagnosztikai jelentést nem sikerült menteni.
 4596	Elrendezés alaphelyzetbe
@@ -227,7 +227,7 @@
 4727	A lang és az xml:lang attribútumot is beállítja ezen a célon. A nyelvi címke kis- és nagybetűi egységes alakot kapnak.
 4728	Mindkét nyelvi attribútumot üresre állítja, ezzel kifejezetten ismeretlennek jelöli a cél nyelvét.
 4729	{0}{1} · forrás: {2}:{3}
-4730	Alkalmazás előtt nézze át a változásokat. A szerzői stílusokat használó dokumentumok folyó szövege és más, térközökre érzékeny tartalom érintetlen marad.
+4730	Alkalmazás előtt nézze át a változásokat. A szerzői stílusokat használó dokumentumok folyó szövege és más, térközkarakterekre érzékeny tartalom érintetlen marad.
 4731	Forrásformázás beállításai
 4732	Hosszú forrássorok tördelése
 4733	Behúzás tabulátorral
@@ -263,7 +263,7 @@
 4763	Tartalmazó elem átnevezése…
 4764	Csere az aktuális forrásban…
 4765	Aktuális blokk összecsukása/kibontása
-4766	Tartalmazó szövegközi elem kibontása
+4766	Szövegközi elem tagjeinek eltávolítása
 4767	Kijelölés közrefogása…
 4768	 · szintaktikai hiba: {0}. sor
 4769	Beillesztés
@@ -284,9 +284,9 @@
 4784	Utána · {0}
 4785	Előtte
 4786	Előtte · {0}
-4787	{0} egyezés · {1} fájl · Előtte / Utána · szó szerinti csereszöveg (reguláris behelyettesítés nélkül)\nA változások forráspiszkozatok maradnak. A csere visszavonása az egész köteget visszaállítja; a Piszkozatok alkalmazása véglegesíti.
+4787	{0} egyezés · {1} fájl · Előtte / Utána · szó szerinti csereszöveg (reguláris kifejezések behelyettesítése nélkül)\nA változások forráspiszkozatok maradnak. A csere visszavonása az egész köteget visszaállítja; a Piszkozatok alkalmazása véglegesíti.
 4788	Csere előnézete
-4789	Az összes cseréjéhez teljes eredménylista kell, levágás, kihagyott erőforrások, több fájlon átívelő vagy hozzárendelés nélküli egyezések nélkül. Szűkítse a keresést, és próbálja újra.
+4789	Az összes cseréjéhez teljes eredménylista szükséges: nem lehet csonkolt, és nem lehet benne kihagyott erőforrás, illetve több fájlon átívelő vagy hozzárendelés nélküli egyezés. Szűkítse a keresést, és próbálja újra.
 4790	{0} egyezés cserélve a revízió {1} piszkozatfájljában · A csere visszavonása visszaállítja a köteget
 4791	A csereköteg visszavonva · a többi piszkozat megmaradt
 4792	Csere előtt futtassa a Keresést az aktuális munkamenetben.

@@ -42,15 +42,15 @@
 2142	Profil uvádí PDF/UA-1, ale soubor se k němu nehlásí.
 2143	{0} × {1} mm
 2144	Soubor se hlásí k {0}, ale odporuje tomu: {1}
-2145	Profil uvádí {0}, ale soubor se hlásí k {1}.
+2145	Shoda uvedená v profilu: {0}; shoda, ke které se hlásí soubor: {1}.
 2146	Soubor se hlásí k {0}. Toto prohlášení pochází z tiskového modulu a zde bylo ověřeno jen podle výše uvedených požadavků; žádný nezávislý validátor, například veraPDF, soubor nekontroloval.
 2147	Obrázky tagovaného souboru bez alternativního textu: {0}; obrázky v knize potřebují alternativní text, který je popisuje.
 2148	Písmo {0} není do souboru vloženo; prohlížeč nebo tiskárna je nahradí vlastním písmem.
-2149	Písma v souboru: {0}, vložená: {1}, jako podmnožiny: {2}: {3}.
+2149	Písma v souboru: {0} (vložená: {1}, jako podmnožiny: {2}): {3}.
 2150	Nadpisy tagovaného souboru, které přeskakují úroveň: {0}.
 2151	Obrázek na stránce {0} se vytiskne v rozlišení {1} ppi ({2} × {3} px na ploše {4} × {5} mm), což je méně než {6} ppi uvedených v profilu: obrázek v knize má příliš málo pixelů.
-2152	Umístění obrázků v souboru: {0}; nejnižší rozlišení je {1} ppi; obrázky vykreslené menší, než odpovídá jejich pixelům, se převzorkují na: {2}.
-2153	nic, zůstávají tak, jak jsou v knize
+2152	Umístění obrázků v souboru: {0}; nejnižší rozlišení je {1} ppi; převzorkování obrázků vykreslených menších, než odpovídá jejich pixelům: {2}.
+2153	žádné, zůstávají tak, jak jsou v knize
 2154	nežádá prohlížeče, aby zobrazily jeho název.
 2155	některá písma nejsou vložena.
 2156	neuvádí jazyk.
@@ -60,7 +60,7 @@
 2160	nemá metadata XMP.
 2161	Profil uvádí spadávku {0} mm, ale soubor nemá rámeček spadávky: jeho stránky končí na ořezu.
 2162	žádný
-2163	žádná shoda
+2163	žádná
 2164	Profil požaduje tagované PDF, ale soubor nemá strom struktury.
 2165	Stránky v souboru: {0}; rámeček média {1}, rámeček ořezu {2}, rámeček spadávky {3}.
 2166	Stránka {0} v souboru má rozměr {1}; profil uvádí {2} × {3} mm.
@@ -102,7 +102,7 @@
 2202	Tento počítač nemá tiskovou službu.
 2203	Tiskárna tisk nepřijala: {0}
 2204	Neodpovídá.
-2205	Prohlížeč tisk nezobrazil. Povolte této stránce otevírat karty, nebo použijte Exportovat PDF a soubor vytiskněte.
+2205	Prohlížeč tisk nezobrazil. Povolte této stránce otevírat karty, nebo použijte příkaz Exportovat PDF a soubor vytiskněte.
 2206	{0} · {1} × {2} px při {3:0.###} ppi
 2207	{0} · {1:0.###} ppi, bez pevné obrazovky
 2208	{0} ({1})

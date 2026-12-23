@@ -33,8 +33,8 @@
 2433	Ustawienia arkusza
 2434	Rozmiar arkusza
 2435	Zachowaj style źródłowe
-2436	Odstęp po w wydruku
-2437	Odstęp przed w wydruku
+2436	Odstęp po akapicie w wydruku
+2437	Odstęp przed akapitem w wydruku
 2438	Wykrywanie spisu treści
 2439	Położenie spisu treści
 2440	Transliteracja
@@ -109,12 +109,12 @@
 2509	Lewy
 2510	{0} · {1}
 2511	{0} mm
-2512	Odbicie na stronach sąsiadujących
-2513	Książka z odbiciem
+2512	Lustrzane na stronach sąsiadujących
+2513	Książka · lustrzane
 2514	Umiarkowane
 2515	Wąskie
 2516	Normalne
-2517	Górny / prawy lub zewnętrzny / dolny / lewy lub wewnętrzny. To nazwane zwyczaje, a nie normy papieru: pierwszych sześć pochodzi z galerii marginesów programu Word.
+2517	Górny / prawy lub zewnętrzny / dolny / lewy lub wewnętrzny. To zwyczajowe układy, a nie normy papieru: pierwszych sześć pochodzi z galerii marginesów programu Word.
 2518	Office 2003
 2519	Zewnętrzny
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} strony
@@ -157,7 +157,7 @@
 2557	Strona ze spadem wykracza poza obszar arkusza do zadruku.
 2558	Te strony w swoim rozmiarze nie mieszczą się na arkuszu: strony po jednej stronie arkusza wymagają ze spadem {0} × {1} mm, a obszar arkusza do zadruku ma {2} × {3} mm. Wybierz większy arkusz, mniej stron na jednej stronie arkusza, mniejsze marginesy drukarki lub mniejszy spad albo dopasuj strony do arkusza; przy rozmiarze rzeczywistym nic nie jest skalowane.
 2559	Przygotowywanie podglądu wydruku…
-2560	{0} %
+2560	{0}%
 2561	Nie można pokazać stron arkuszy: strony po jednej stronie arkusza wymagają ze spadem {0} × {1} mm, a obszar zadruku arkusza ma {2} × {3} mm.
 2562	Arkusz {0} z {1}, {2}
 2563	Składki o liczbie stron {0} nie można złożyć z całych arkuszy po cztery strony. Wybierz wielokrotność czterech.
@@ -173,12 +173,12 @@
 2573	do zapisu: ten arkusz
 2574	Profil książki
 2575	Importuj metadane z pliku OPF…
-2576	Zaimportowano metadane wydruku z {0}: {1}.
+2576	Zaimportowano metadane wydruku z pliku {0}: {1}.
 2577	Wydruk nie może użyć wartości: {0}.
 2578	Wyrównanie
 2579	Uzupełnij brakujący alt z metadanych obrazu
 2580	Przesunięcie tyłu w poziomie
-2581	Kalibracja druku tyłu: wydrukuj arkusz testowy, zmierz, o ile tył jest przesunięty względem przodu, i wpisz odległość przeciwną. Wartości dodatnie przesuwają w prawo i w dół, patrząc na drukowany tył.
+2581	Kalibracja druku tyłu: wydrukuj arkusz testowy, zmierz, o ile tył jest przesunięty względem przodu, i wpisz tę odległość z przeciwnym znakiem. Wartości dodatnie przesuwają w prawo i w dół, patrząc na drukowany tył.
 2582	Przesunięcie tyłu w pionie
 2583	Krawędź oprawy
 2584	Wstaw pusty wiersz między akapitami

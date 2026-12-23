@@ -134,8 +134,8 @@
 2534	Co obsahuje tisk této revize s aktuálním profilem a co nebylo možné vytisknout tak, jak to uvádí kniha a profil. Nic se nemění.
 2535	Zahrnout do diagnostiky text knihy
 2536	Poznámka: {0}
-2537	Exportovat PDF zapíše stránky knihy.
-2538	Exportovat PDF zapíše strany archů s vyřazenými stránkami.
+2537	Příkaz Exportovat PDF zapíše stránky knihy.
+2538	Příkaz Exportovat PDF zapíše strany archů s vyřazenými stránkami.
 2539	Zapsané stránky: {0} ({1} z {2}).
 2540	Uložit diagnostiku…
 2541	Uložit protokol…
@@ -174,7 +174,7 @@
 2574	Profil knihy
 2575	Importovat metadata ze souboru OPF…
 2576	Metadata tisku importována ze souboru {0}: {1}.
-2577	Tisk nemůže použít hodnotu: {0}.
+2577	Tisk nemůže použít hodnoty těchto polí: {0}.
 2578	Zarovnání
 2579	Doplnit chybějící alt z metadat obrázku
 2580	Posun rubu vodorovně
@@ -206,7 +206,7 @@
 2606	V tisku se nepoužije, dokud je zapnuto nastavení {0}
 2607	Kopie
 2608	Zachovat poměr stran obálky
-2609	Vejde náhradní obrázek do oblasti textu se zachovanými proporcemi; je-li vypnuto, obrázek oblast vyplní. Vlastní stránka s obálkou se tiskne podle stylů knihy.
+2609	Přizpůsobí náhradní obrázek oblasti textu a zachová jeho proporce; je-li vypnuto, obrázek oblast vyplní. Vlastní stránka s obálkou se tiskne podle stylů knihy.
 2610	Náhradní obrázek obálky
 2611	Soubor PNG, JPEG, GIF nebo WebP v tomto počítači, který se použije jen v tisku: profil si pamatuje jeho cestu a obrázek se nekopíruje ani do projektu, ani do souboru EPUB. Vlastní obálku knihy změníte příkazem Obálka knihy v pracovním prostoru Publikování.
 2612	Obálka
@@ -226,7 +226,7 @@
 2626	Vložení závisí na licenci písma.
 2627	Kódování znaků zdroje
 2628	Použije se při importu zdroje; text otevřeného souboru EPUB se už znovu nedekóduje.
-2629	Nahradit odsazení entitami pomocí CSS
+2629	Nahradit odsazení z entit odsazením CSS
 2630	Přesná výška řádku (0 = automaticky)
 2631	Rozepsat zkrácené zápisy CSS v mezivýstupu
 2632	Další CSS (jen tisk)

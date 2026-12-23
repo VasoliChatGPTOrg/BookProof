@@ -3,7 +3,7 @@
 5103	A BookProof emblémájának nincs vektoros útvonala.
 5104	A BookProof emblémájának a saját, 24 egységes nézetdobozát kell használnia.
 5105	A szerb felületi katalógus hiányzik ebből a buildből.
-5106	{0} · {1}\n\nEnnek a dokumentumnak nem alkalmazott piszkozata van. A Projekt mentése minden megnyitott piszkozatot tartalmaz. Az Elvetés csak ezt a piszkozatot érinti. A bezárás soha nem távolítja el az erőforrást az EPUB-ból.
+5106	{0} · {1}\n\nEnnek a dokumentumnak nem alkalmazott piszkozata van. A Projekt mentése minden megnyitott piszkozatra kiterjed. Az Elvetés csak ezt a piszkozatot érinti. A bezárás soha nem távolítja el az erőforrást az EPUB-ból.
 5107	Ez az észrevétel a véglegesített tartalomra vonatkozik; a forrásának függő piszkozata van. Alkalmazza vagy vesse el a piszkozatot, és futtassa a Validálást, vagy használja a forrás aktuális szintaktikai diagnosztikáját.
 5108	Kezeletlen, nem Exception típusú objektum: {0}
 5109	UTF-8
