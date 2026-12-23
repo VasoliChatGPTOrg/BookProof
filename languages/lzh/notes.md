@@ -57,3 +57,14 @@
 | 匣 | archive (ZIP) | box in which files are packed |
 | 存照 | snapshot | the copy kept as evidence, on deeds |
 | 校事 | project | the business of collation |
+| 導覽篇 | navigation document | the document that leads the reader through the book |
+| 書裝, 色譜 | book design, palette | the dress of a book; register of colours |
+| 顯文, 底文原字 | rendered text, raw source | the text that shows; the characters of the source themselves |
+| 精簡, 改構 | optimization of styles, refactoring | "refine and reduce"; "change the structure" |
+| 體式庫, 體式諸樣 | style library, style gallery | storehouse of styles; samples of styles |
+| 類目 | class inventory | list of classes |
+| 浮, 還附 | float a document, redock | "drift" from the desk; "return and attach" |
+| 拭具 | eraser | tool for wiping |
+| 襯線, 等寬 | serif, monospace | the line that lines the stroke; equal width |
+| 長橫線, 短橫線, 尖引號 | em dash, en dash, guillemets | long line; short line; pointed quotation marks |
+| 副名 | file extension | the secondary name after the dot |

@@ -234,7 +234,7 @@ Publisher	出版社
 Year	年份
 Language	语言
 Library	库
-Collection	集合
+Collection	分类
 Record	记录
 Item	条目
 Identifier	标识符
@@ -283,3 +283,7 @@ Underline	下划线
 ! Markup	标记; markup element tag = 标签
 ! Alternative text	替代文本
 ! User-made vs imported	内置, 自定义, 导入的
+! Inline	内联 for HTML and CSS (内联元素, 内联样式); 行内 only for the Inline comparison view; phrasing content = 短语内容
+! Rendered text	呈现的文本
+! Confirmation questions	With 是否: 是否删除所选表格？
+! First	An instruction to do something first begins with 请先

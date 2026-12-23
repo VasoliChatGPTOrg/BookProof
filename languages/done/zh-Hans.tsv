@@ -125,7 +125,7 @@ AutomationText.NormalizationKind	规范化
 AutomationText.NormalizationLatinToCyrillic	塞尔维亚语拉丁字母转西里尔字母
 AutomationText.NormalizationNoWarning	此更改完全符合文档所载规则，没有疑问。
 AutomationText.NormalizationPlainHelp	用 ASCII 书写所有引号、省略号和破折号，供只接受 ASCII 的系统使用。
-AutomationText.NormalizationPlainPunctuation	纯文本标点
+AutomationText.NormalizationPlainPunctuation	普通标点
 AutomationText.NormalizationScriptHelp	转换语言为塞尔维亚语的文本中的整个单词。其他语言的文本、外来词、罗马数字、代码和地址保持原样；有歧义的 lj、nj 或 dž，以及可能的罗马数字，会在转换时附带警告。
 AutomationText.NormalizationSmartHelp	按各段文本所用语言的习惯书写引号、撇号、破折号和省略号：塞尔维亚语用 „…“，英语用 “…”。未标明语言的文本采用本书的语言；不成对的符号保持原样。
 AutomationText.NormalizationSmartPunctuation	智能标点
@@ -551,17 +551,17 @@ DocumentNavigationErrors.EpubPageLandmark	EPUB 第 {0} 页
 DocumentNavigationErrors.LandmarkIdSuffix	 · #{0}
 DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst	请先打开可编辑的修订版 EPUB。
 DocumentNavigationErrors.OverlappingOrInvalidReplacementRangesIn	{0} 中的替换范围重叠或无效
-DocumentNavigationErrors.OverlappingRenderedTextRangesIn	{0} 中的呈现文本范围重叠
+DocumentNavigationErrors.OverlappingRenderedTextRangesIn	{0} 中呈现的文本范围重叠
 DocumentNavigationErrors.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement	替换文本不支持正则表达式的捕获或上下文替换。请使用字面替换文本，不要包含 $1、${{name}}、$&、$$ 或相关替换语法。
-DocumentNavigationErrors.RenderedSearchSource	呈现文本搜索
+DocumentNavigationErrors.RenderedSearchSource	在呈现的文本中搜索
 DocumentNavigationErrors.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex	替换不能拆分 Unicode 标量。请调整正则表达式，使其匹配完整字符。
 DocumentNavigationErrors.ReplacementIsAvailableOnlyForEditableRevisionContent	只能替换可编辑的修订版内容。
 DocumentNavigationErrors.SelectARevisionSearchResultFirst	请先选择一个修订版搜索结果。
-DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	呈现文本范围未能可靠映射。请重新运行“查找”。
+DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	呈现的文本范围未能可靠映射。请重新运行“查找”。
 DocumentNavigationErrors.TheRevisionChangedPreviewReplacementAgain	修订版已更改。请重新预览替换。
 DocumentNavigationErrors.TheSourceChangedNothingWasReplacedPreviewAgain	源代码已更改。未替换任何内容；请重新预览：{0}
 DocumentNavigationErrors.TheSourceChangedSinceSearchRunFindAgain	源代码在搜索后已更改。请重新运行“查找”：{0}
-DocumentNavigationErrors.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn	此呈现匹配项包含生成的分隔符，或者不受支持或不完整的文本边界。请选择一个文件内的完整文本，然后重试。
+DocumentNavigationErrors.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn	此呈现的文本匹配项包含生成的分隔符，或者不受支持或不完整的文本边界。请选择一个文件内的完整文本，然后重试。
 DocumentSurfacesText.ActiveSourceHelpPrefix	活动来源。 
 DocumentSurfacesText.BookSourceIdentity	{0} · {1} · {2} · {3}
 DocumentSurfacesText.CompareAlignmentHelp	垂直虚线标出没有对应项的内容。水平虚线标出为对齐匹配文本而添加的空白。
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	自定义颜色
 FormattingText.RibbonUseDesignColors	使用设计的颜色
 FormattingText.RibbonConfusableCharacters	易混淆字符
 FormattingText.RibbonCyrillicLatin	西里尔字母 → 拉丁字母
-FormattingText.RibbonDehyphenate	去除断字
+FormattingText.RibbonDehyphenate	去连字符
 FormattingText.RibbonLatinCyrillic	拉丁字母 → 西里尔字母
 FormattingText.RibbonLigatures	连字
 FormattingText.RibbonQuotes	引号
@@ -1699,8 +1699,8 @@ NavigationText.FindOptions	查找选项
 NavigationText.FindOptionsHelp	字面匹配保留精确的 Unicode 字符。全字匹配将 Unicode 字母、附加符号、数字和下划线视为单词字符。正则表达式使用与区域性无关的 .NET UTF-16 匹配，采用多行锚点，点号默认不匹配换行符，超时为 {0} 毫秒。不会去除重音符号，也不进行规范化。“更改”使用自己的摘录筛选，不区分大小写。
 NavigationText.FindRawResultMode	包括草稿的原始源代码 · 在“代码”中打开
 NavigationText.FindRawSource	原始源代码
-NavigationText.FindRenderedResultMode	来自有效源代码/草稿的呈现的校对文本 · 在活动编辑器中打开（代码范围可能包含标记）
-NavigationText.FindRenderedText	呈现文本
+NavigationText.FindRenderedResultMode	有效源代码/草稿中呈现的校对文本 · 在活动编辑器中打开（代码范围可能包含标记）
+NavigationText.FindRenderedText	呈现的文本
 NavigationText.FindResults	查找结果
 NavigationText.FindResultsStatus	{0} · {1}{2} 个结果 · {3}
 NavigationText.FindRevisionEpub	修订版 EPUB
@@ -1716,10 +1716,10 @@ NavigationText.NextResult	下一个结果
 NavigationText.PreviewReplace	预览替换
 NavigationText.PreviewReplaceAll	预览全部替换
 NavigationText.PreviousResult	上一个结果
-NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“原始源代码”搜索标签、属性和精确的源代码字符。“呈现文本”搜索可见的校对文本，不包括隐藏文本、标签、脚本以及页码和引用标签；在源代码中导航时可能包含其间的标记。
+NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“原始源代码”搜索标签、属性和精确的源代码字符。“呈现的文本”搜索可见的校对文本，不包括隐藏文本、标签、脚本以及页码和引用标签；在源代码中导航时可能包含其间的标记。
 NavigationText.RegularExpressionDotNet	正则表达式 (.NET)
 NavigationText.Replace	替换…
-NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	替换内容为字面文本。不支持正则表达式的捕获或上下文替换。替换呈现文本时会保留内联结构，并对插入的文本进行转义；原始源代码必须仍为有效的 XHTML。
+NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	替换内容为字面文本。不支持正则表达式的捕获或上下文替换。替换呈现的文本时会保留内联结构，并对插入的文本进行转义；原始源代码必须仍为有效的 XHTML。
 NavigationText.ReplacementTools	替换工具
 NavigationText.RevisionSource	修订版源代码
 NavigationText.SearchActions	操作
@@ -1753,7 +1753,7 @@ NavigationText.EditableRevision	可编辑的修订版
 NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · 已提交 {4:N0} 字节
 NavigationText.FilterContents	筛选目录
 NavigationText.FontResources	字体
-NavigationText.GoToNoteReference	转到引用处
+NavigationText.GoToNoteReference	转到引用
 NavigationText.GoToNoteText	转到注释
 NavigationText.ImageResources	图片
 NavigationText.NoEarlierContentsPlace	目录历史记录中没有更早的位置。
@@ -1792,9 +1792,9 @@ NavigationText.FindRenderedRepresentation	呈现的校对文本
 NavigationText.RevisionEpubTarget	修订版 EPUB
 NavigationText.SearchResultsChangedRunFindAgain	搜索结果已更改；请重新运行“查找”。
 NavigationText.SearchingLocalProcessing	正在搜索… · 本地处理
-NavigationText.RenderedTextMatchSource	{0} · {1} · 呈现文本匹配项 · {2} · 源代码 {3}:{4}
+NavigationText.RenderedTextMatchSource	{0} · {1} · 呈现的文本匹配项 · {2} · 源代码 {3}:{4}
 NavigationText.SourceMatch	{0} · {1} · 源代码匹配项 {2}:{3}
-NavigationText.TheBookChangedSinceRenderedSearchRunFindAgain	书籍在搜索呈现文本后已更改。请重新运行“查找”。
+NavigationText.TheBookChangedSinceRenderedSearchRunFindAgain	书籍在搜索呈现的文本后已更改。请重新运行“查找”。
 NavigationText.TheSourceChangedSinceThisSearchRunFindAgain	源代码在此次搜索后已更改。请重新运行“查找”。
 NavigationText.EnterRunsTheSelectedCommandEscCloses	Enter 运行所选命令 · Esc 关闭
 NavigationText.MatchingCommands	匹配的命令
@@ -1864,7 +1864,7 @@ NotesErrors.ActiveProfileDisallowsFootnote	当前验证配置不允许这种脚�
 NotesErrors.ActiveProfileDisallowsIndexEntries	当前验证配置不允许使用索引项所需的元素。
 NotesErrors.FootnoteCaretRequired	要插入脚注，将单个光标置于段落文本内、现有链接之外。
 NotesErrors.FootnoteContextChanged	准备脚注期间，修订版或其草稿已更改。使用当前源代码重试。
-NotesErrors.FootnoteReferenceRequired	没有指向此注释的引用。先在代码中添加有效的注释引用。
+NotesErrors.FootnoteReferenceRequired	没有指向此注释的引用。请先在代码中添加有效的注释引用。
 NotesErrors.FootnoteTargetInvalid	选择有效的注释引用、脚注正文或对应的返回链接。
 NotesErrors.FootnoteTargetRequiresContentId	脚注链接必须指向本地 XHTML 资源中的唯一 ID。
 NotesErrors.FootnoteTextRequired	输入引用标签、脚注文本和返回链接标签。
@@ -1922,7 +1922,7 @@ PdfEvidenceText.FitPage	适合页面
 PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	已设置手动 PDF 参考矩形 · 未记录审阅核对
 PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	已记录更改 {0} 的手动 PDF 核对 · PDF 物理页面 {1}
 PdfEvidenceText.NoPdfRegionHelp	没有带坐标的参考区域。
-PdfEvidenceText.OpenAPDFFirst	先打开 PDF。
+PdfEvidenceText.OpenAPDFFirst	请先打开 PDF。
 PdfEvidenceText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged	PDF 夜间颜色 · 仅影响显示 · 原始 PDF 保持不变
 PdfEvidenceText.PDFOriginalColorsRestoredOriginalPDFUnchanged	已恢复 PDF 原始颜色 · 原始 PDF 保持不变
 PdfEvidenceText.PDFVerificationCleared	已清除 PDF 核对记录
@@ -1983,16 +1983,16 @@ PdfEvidenceText.CalibratePDFPageAnchor	校准 PDF 页面锚点
 PdfEvidenceText.ClearPDFReferenceRectangle	清除 PDF 参考矩形
 PdfEvidenceText.FitPDFWidth	使 PDF 适合宽度
 PdfEvidenceText.NoExplicitAnchorsToReset	没有可重置的明确锚点。
-PdfEvidenceText.OpenAnOriginalPDFFirst	先打开原版 PDF。
+PdfEvidenceText.OpenAnOriginalPDFFirst	请先打开原版 PDF。
 PdfEvidenceText.RemovePDFPageAnchor	移除 PDF 页面锚点
 PdfEvidenceText.RenderThisPDFPageAgain	重新渲染此 PDF 页面
 PdfEvidenceText.ResetPDFPageAnchors	重置 PDF 页面锚点
-PdfEvidenceText.SelectACommittedChangeFirst	先选择已提交的更改。
-PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	先选择原版页码标记，或来源页已知的更改。
-PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	先选择明确的原版页码标记。
+PdfEvidenceText.SelectACommittedChangeFirst	请先选择已提交的更改。
+PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	请先选择原版页码标记，或来源页已知的更改。
+PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	请先选择明确的原版页码标记。
 PdfEvidenceText.SetPDFReferenceRectangle	设置 PDF 参考矩形
-PdfEvidenceText.ShowTheOriginalPDFInThreeWayCompareFirst	先在三方比较中显示原版 PDF。
-PdfEvidenceText.ShowTheSelectedChangeSResolvedPhysicalPDFPage	先显示所选更改对应的 PDF 物理页面，或校准其页面锚点。
+PdfEvidenceText.ShowTheOriginalPDFInThreeWayCompareFirst	请先在三方比较中显示原版 PDF。
+PdfEvidenceText.ShowTheSelectedChangeSResolvedPhysicalPDFPage	请先显示所选更改对应的 PDF 物理页面，或校准其页面锚点。
 PdfEvidenceText.PdfRegionNeedsSinglePage	将 PDF 切换到单页视图，以设置或清除参考矩形。
 PdfEvidenceText.ThisMarkerHasNoExplicitAnchor	此标记没有明确设置的锚点。
 PdfEvidenceText.ToggleManualVerificationOfSelectedChangeAgainstPDF	切换所选更改与 PDF 的手动核对状态
@@ -2065,7 +2065,7 @@ PreparationText.HeuristicReplaceEntityIndent	将键入的缩进替换为 CSS 缩
 PreparationText.HeuristicReplaceSceneBreak	替换场景分隔 {0}
 PreparationText.HeuristicSceneReplacementInvalid	场景分隔的替换内容最多可有 {0} 个字符，且不能包含控制字符。
 PreparationText.HtmlMoveRefused	无法写入移动结果：文档拒绝移动，或没有可移动的内容。
-PreparationText.HtmlRuleChangeBreaksLink	更改 {0} 会移除“{1}”，而 {2} 中有链接指向它。先更改该链接，或不采用此更改。
+PreparationText.HtmlRuleChangeBreaksLink	更改 {0} 会移除“{1}”，而 {2} 中有链接指向它。请先更改该链接，或不采用此更改。
 PreparationText.HtmlRuleChangeNeedsEarlierChange	更改 {0} 所更改的元素先由更改 {1} 更改；同时接受更改 {1}。
 PreparationText.HtmlRuleOperationNotValid	规则“{0}”没有可运行的操作。输入元素名称，或“rename to NAME”“wrap in NAME”“unwrap”“remove”“set NAME=VALUE”“unset NAME”；脚本、事件处理程序、嵌入内容和远程引用会被拒绝。
 PreparationText.HtmlRuleResultNotWellFormed	已接受的更改会使 {0} 的格式不正确：{1}
@@ -2310,7 +2310,7 @@ PrintSetupText.PrintChoiceMm	mm
 PrintSetupText.PrintChoiceNUp	N 合 1 网格
 PrintSetupText.PrintChoiceNone	无
 PrintSetupText.PrintChoiceNormal	常规
-PrintSetupText.PrintChoiceOff	关闭
+PrintSetupText.PrintChoiceOff	关
 PrintSetupText.PrintChoiceOmit	省略
 PrintSetupText.PrintChoicePageBreak	分页符
 PrintSetupText.PrintChoicePageNumber	页码
@@ -2471,7 +2471,7 @@ PrintSetupText.PrintLabelFontOptions	字体选项
 PrintSetupText.PrintLabelFontSize	大小
 PrintSetupText.PrintLabelFooter	页脚
 PrintSetupText.PrintLabelHeader	页眉
-PrintSetupText.PrintLabelHeuristics	启发式
+PrintSetupText.PrintLabelHeuristics	启发式处理
 PrintSetupText.PrintLabelHeuristicsEnable	启用
 PrintSetupText.PrintLabelHtmlRules	HTML
 PrintSetupText.PrintLabelHyphenation	断字
@@ -2812,7 +2812,7 @@ PrintSetupText.PrintSettingsCategoryCoverAndMetadata	封面和元数据
 PrintSetupText.PrintSettingsCategoryCss	CSS 和样式
 PrintSetupText.PrintSettingsCategoryDiagnostics	诊断信息
 PrintSetupText.PrintSettingsCategoryFonts	字体
-PrintSetupText.PrintSettingsCategoryHeuristics	启发式
+PrintSetupText.PrintSettingsCategoryHeuristics	启发式处理
 PrintSetupText.PrintSettingsCategoryLabel	打印设置类别
 PrintSetupText.PrintSettingsCategoryPageSetup	页面设置
 PrintSetupText.PrintSettingsCategoryParagraphs	段落
@@ -2852,7 +2852,7 @@ PrintSetupText.PrintTabPageLayout	页面布局
 PrintSetupText.PrintTabPreparation	准备
 PrintSetupText.PrintTabPrintOutput	打印输出
 PrintSetupText.PrintTabTypesetting	排版
-PrintSetupText.PrintPreparationReset	文本规范化、启发式和结构检测已恢复为继承。
+PrintSetupText.PrintPreparationReset	文本规范化、启发式处理和结构检测已恢复为继承。
 PrintSetupText.PrintProfileApplied	项目使用已保留的打印配置“{0}”。
 PrintSetupText.PrintProfileCouldNotBeStored	无法保存打印配置。
 PrintSetupText.PrintProfileDuplicated	打印配置“{0}”是上一个配置的副本。
@@ -2928,9 +2928,9 @@ PrintText.PrintHyphenationNeedsTheBookLanguage	断字已开启，但部分文本
 PrintText.PrintHyphenationPatternsMissing	自动断字在语言 {0} 的抽样单词中未找到断点。
 PrintText.PrintIndexEntryDuplicated	索引在 {1} 个条目中列出术语“{0}”；打印索引将其页码合并到一个条目下。
 PrintText.PrintIndexHasNoTerms	打印索引已开启，但书中没有标记索引术语；不打印索引。
-PrintText.PrintIndexLocatorLeadsNowhere	索引条目“{0}”指定的位置不在打印书籍中，因此没有页码。
-PrintText.PrintIndexLocatorRepeated	索引条目“{0}”再次指向 {1}，而前面的定位符已指定该位置；打印索引只列出该页一次。
-PrintText.PrintIndexLocatorUnresolved	索引条目“{0}”指向 {1}，但书中该处没有标记索引术语；打印索引省略该页。
+PrintText.PrintIndexLocatorLeadsNowhere	索引项“{0}”指定的位置不在打印书籍中，因此没有页码。
+PrintText.PrintIndexLocatorRepeated	索引项“{0}”再次指向 {1}，而前面的定位符已指定该位置；打印索引只列出该页一次。
+PrintText.PrintIndexLocatorUnresolved	索引项“{0}”指向 {1}，但书中该处没有标记索引术语；打印索引省略该页。
 PrintText.PrintIndexPageLabelsUnsettled	打印索引的页码未能稳定：某些条目标注的页码可能与其术语所在的页面不同。
 PrintText.PrintIndexSectionMissing	书中没有索引节；打印索引位于最后一个文档之后的单独文档中，使用配置中的索引标题。
 PrintText.PrintInstalledFontAgainstLicense	{0} 打印使用此已安装的字体排印文本，而引擎无法将所用字体排除在 PDF 之外。分发 PDF 之前选择其他字体。
@@ -2993,9 +2993,9 @@ ProjectsErrors.InvalidWorkspaceSettings	工作区设置无效；已还原默认�
 ProjectsErrors.MissingBook	缺少书籍：{0}
 ProjectsErrors.NoBookToRemove	这一方没有可移除的书籍。
 ProjectsErrors.NotABookProofProject	不是 BookProof 项目。
-ProjectsErrors.OpenABookFirst	先打开书籍。
-ProjectsErrors.OpenARevisionEPUBFirst	先打开修订版 EPUB。
-ProjectsErrors.OpenARevisionFirst	先打开修订版。
+ProjectsErrors.OpenABookFirst	请先打开书籍。
+ProjectsErrors.OpenARevisionEPUBFirst	请先打开修订版 EPUB。
+ProjectsErrors.OpenARevisionFirst	请先打开修订版。
 ProjectsErrors.OptimizationTargetChanged	修订版、草稿或配置已更改。重新预览优化。
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	不支持该项目的比较范围。项目未打开，也未更改。
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	项目包含重复的存档条目：{0}
@@ -3156,7 +3156,7 @@ ProofingText.ProofingFindingResolved	此检查结果已被接受或忽略。
 ProofingText.ProofingReadOnlyPane	原版和 PDF 为只读。转到修订版中的检查结果以更正或忽略。
 ProofingText.RibbonIgnoreAll	全部忽略
 ProofingText.RibbonIgnoreOnce	忽略一次
-ProofingText.SelectProofingIssueFirst	先选择校对结果。
+ProofingText.SelectProofingIssueFirst	请先选择校对结果。
 ProofingText.RibbonLiveCheck	实时检查
 ProofingText.RibbonPreviousIssue	上一个问题
 ProofingText.RibbonNextIssue	下一个问题
@@ -3284,7 +3284,7 @@ ReadingText.ReadingColumnsAutomatic	自动分栏
 ReadingText.ReadingColumnsCount	{0} 栏
 ReadingText.ReadingOneColumn	单栏
 ReadingText.ReadingBreakAtPages	在来源页处分栏
-ReadingText.ReadingBreaksNeedColumns	先选择多栏或自动分栏。
+ReadingText.ReadingBreaksNeedColumns	请先选择多栏或自动分栏。
 ReadingText.ContentsBack	在目录中后退
 ReadingText.ContentsForward	在目录中前进
 ReadingText.InkEraserCommandTitle	擦除墨迹笔画
@@ -3293,8 +3293,8 @@ ReadingText.InkPenCommandTitle	用钢笔绘制
 ReadingText.InkPencilCommandTitle	用铅笔绘制
 ReadingText.NextSourcePage	下一个来源页
 ReadingText.PreviousSourcePage	上一个来源页
-ReadingText.ReadFirst	书籍开头
-ReadingText.ReadLast	书籍末尾
+ReadingText.ReadFirst	书首
+ReadingText.ReadLast	书末
 ReadingText.ReadNextChapter	下一章
 ReadingText.ReadNextHeading	下一个标题
 ReadingText.ReadNextScreen	下一屏
@@ -3318,10 +3318,10 @@ ReadingText.AnnotationMarginWider	加宽注释页边
 ReadingText.OpenATextResourceToAddABookmark	打开文本资源以添加书签。
 ReadingText.ReadAtFirstChapter	这是本书的第一章。
 ReadingText.ReadAtLastChapter	这是本书的最后一章。
-ReadingText.ReadOpenDesignFirst	先打开文档的阅读视图。
+ReadingText.ReadOpenDesignFirst	请先打开文档的阅读视图。
 ReadingText.SelectABookmark	选择书签。
 ReadingText.SelectAnAnnotation	选择批注。
-ReadingText.SelectTextToAnnotate	先选择要批注的文本。
+ReadingText.SelectTextToAnnotate	请先选择要批注的文本。
 ReadingText.NoNextSourcePage	书中后面没有其他来源页。
 ReadingText.NoPreviousSourcePage	书中前面没有其他来源页。
 ReadingText.NoSourcePages	本书没有页码列表，也没有页码标记。
@@ -3349,7 +3349,7 @@ ReferenceUiText.BibliographyPlacementEndOfBook	在书末
 ReferenceUiText.BibliographyPlacementOwnDocument	在单独的文档中
 ReferenceUiText.BibliographySettingsIntro	这些设置随项目保存。使用“刷新引文”可将更改应用于现有的已生成参考文献表，并同时更新其引文。
 ReferenceUiText.BibliographyAdditionalItems	未引用时也包含这些记录
-ReferenceUiText.BibliographyNeedsRecords	先链接引文，或在参考文献表设置中选择记录。
+ReferenceUiText.BibliographyNeedsRecords	请先链接引文，或在参考文献表设置中选择记录。
 ReferenceUiText.BibliographyNeedsReadingOrder	将光标置于书籍阅读顺序中的某一章，或在参考文献表设置中选择其他位置。
 ReferenceUiText.BibliographySettingsCitationFormat	引文格式：{0}。{1} 这由项目样式 {2} 决定；要更改，在“引文样式”下选择其他样式。
 ReferenceUiText.BibliographySettingsNoteStyle	引文放在脚注中。
@@ -3424,7 +3424,7 @@ ReferenceUiText.ReferenceImportSummary	记录：{0} · 要导入：{1} · 重复
 ReferenceUiText.ReferenceImportCompleted	已导入的参考文献记录：{0}。
 ReferenceUiText.LocalReferenceLibraryChanged	导入打开期间本地库已更改。重新开始导入以查看当前记录。
 ReferenceUiText.LocalReferenceLibraryInvalid	无法读取本地参考文献库。
-ReferenceUiText.ImportABibliographicLibraryFirst	先将参考文献库导入项目。
+ReferenceUiText.ImportABibliographicLibraryFirst	请先将参考文献库导入项目。
 ReferenceUiText.CitationLinked	已将“{0}”链接到 {1} 条记录，未更改其文本。
 ReferenceUiText.CitationLinkFilter	查找记录
 ReferenceUiText.CitationLinkRecords	参考文献记录
@@ -3498,7 +3498,7 @@ ReferenceUiText.ReferenceUsageGoToBibliography	转到参考文献表
 ReferenceUiText.ReferenceUsageBibliographyOpened	已打开 {0} 中的参考文献表。
 ReferenceUiText.SourceCoordinatesHelp	从扫描件的文本层采集引用标记，逐一与扫描页比较，然后核对或更正。读取到的和推断的标签在核对之前均为未确认；扫描件本身只供读取。
 ReferenceUiText.SourceCoordinatesScheme	引用方案
-ReferenceUiText.SourceCoordinatesNoScheme	先为扫描件定义方案：名称和印在编号前的前缀（A、B）；若使用该版本的印刷页码，则不加前缀。
+ReferenceUiText.SourceCoordinatesNoScheme	请先为扫描件定义方案：名称和印在编号前的前缀（A、B）；若使用该版本的印刷页码，则不加前缀。
 ReferenceUiText.SourceCoordinatesSchemeName	方案名称
 ReferenceUiText.SourceCoordinatesSchemePrefix	标记前缀
 ReferenceUiText.SourceCoordinatesDefine	定义方案
@@ -3560,9 +3560,9 @@ ReferenceUiText.ReferenceLocatorUnresolved	{0} · {1} · 已知，但未在文�
 ReferenceUiText.ReferenceLocatorMissing	{0} · {1} · 没有坐标使用此标签
 ReferenceUiText.ReferenceLocatorAtSelection	所选内容处：{0}
 ReferenceUiText.ReferenceLocatorAtNothing	没有引用坐标包含所选内容。
-ReferenceUiText.ReferenceLocatorsNoSchemes	先在“来源坐标”中定义引用方案。
+ReferenceUiText.ReferenceLocatorsNoSchemes	请先在“来源坐标”中定义引用方案。
 ReferenceUiText.ReferenceLocatorsContextChanged	引用定位符打开期间，书籍或其引用体系已更改。重新打开。
-ReferenceUiText.ReferenceLocatorShown	正在显示 {1} 中的 {0}。
+ReferenceUiText.ReferenceLocatorShown	正在 {1} 中显示 {0}。
 ReferenceUiText.ReferenceQuotationFormat	“{0}”（{1}）
 ReferenceUiText.ReferenceQuotationNoSelection	打开引用定位符之前，先在修订版中选择文本，以便连同定位符一起引用。
 ReferenceUiText.ReferenceQuotationAmbiguous	{0} 在其方案中重复或不确定；引用前先检查。
@@ -3609,17 +3609,17 @@ ReferenceUiText.EditionComparisonConfirm	确认对应关系
 ReferenceUiText.EditionComparisonRemove	移除对应关系
 ReferenceUiText.EditionComparisonShow	在其窗格中显示
 ReferenceUiText.EditionComparisonShowAll	在每个来源中显示
-ReferenceUiText.EditionComparisonChooseRow	先选择比较中的一行。
+ReferenceUiText.EditionComparisonChooseRow	请先选择比较中的一行。
 ReferenceUiText.EditionComparisonContextChanged	版本比较打开期间项目已更改。重新打开版本比较。
 ReferenceUiText.EditionComparisonSourceChanged	{0} 在比较之后已更改，因此保持原样。
 ReferenceUiText.EditionComparisonSourceHidden	{0} 未显示；显示其窗格即可查看匹配项。
-ReferenceUiText.EditionComparisonSourceDraft	{0} 在该处有待处理的草稿；先应用或放弃该草稿。
+ReferenceUiText.EditionComparisonSourceDraft	{0} 在该处有待处理的草稿；请先应用或放弃该草稿。
 ReferenceUiText.EditionComparisonShown	正在 {1} 中显示 {0}。
 ReferenceUiText.ActiveProfileDisallowsCitation	当前验证配置不允许引文所需的 span 元素和 ID 属性。
 ReferenceUiText.ActiveProfileDisallowsCitationNote	当前验证配置不允许注释样式的引文所需的注释标记：a、aside、p 和 span 元素，以及 id、href、epub:type、role 和 xmlns:epub 属性。
-ReferenceUiText.BibliographyAlreadyGenerated	书籍的 {0} 中已有生成的参考文献表，而一本书只能有一个。先编辑或移除它，再生成新的。
-ReferenceUiText.BibliographyAlreadyInDocument	此文档中已有生成的参考文献表，而一本书只能有一个。先编辑或移除它，再生成新的。
-ReferenceUiText.BibliographyBelongsBetweenBlocks	参考文献表应放在块之间或段落边界处，不能放在标题、列表、表格或行内元素中。
+ReferenceUiText.BibliographyAlreadyGenerated	书籍的 {0} 中已有生成的参考文献表，而一本书只能有一个。请先编辑或移除它，再生成新的。
+ReferenceUiText.BibliographyAlreadyInDocument	此文档中已有生成的参考文献表，而一本书只能有一个。请先编辑或移除它，再生成新的。
+ReferenceUiText.BibliographyBelongsBetweenBlocks	参考文献表应放在块之间或段落边界处，不能放在标题、列表、表格或内联元素中。
 ReferenceUiText.BibliographyHasNoCitations	书籍中没有已解析的引文，也没有明确包含的记录。链接一条引文，或在参考文献表设置中选择记录。
 ReferenceUiText.BibliographyIsEmpty	该样式将所有被引记录都呈现为空条目，因此未插入参考文献表。补全记录的元数据或选择其他样式。
 ReferenceUiText.BibliographyNeedsCaret	将光标置于要放参考文献表的位置，不要选择文本。
@@ -3630,10 +3630,10 @@ ReferenceUiText.CitationCaretRequired	要添加引文，将光标置于段落或
 ReferenceUiText.CitationInsideCitation	光标位于另一条引文的文本中。将光标置于该引文之前或之后。
 ReferenceUiText.CitationOutsideReadingOrder	此文档不在书籍的阅读顺序（spine）中，因此其中的引文既不会编号，也不会列入参考文献表。在阅读顺序内的文档中添加引文。
 ReferenceUiText.CitationRefreshDraftPending	刷新引文前，先应用或放弃 {0} 的草稿；刷新会重写该文档。
-ReferenceUiText.CitationRefreshHasNothing	书籍的阅读顺序中没有引文，也没有生成的参考文献表，因此没有可刷新的内容。先添加或链接引文。
+ReferenceUiText.CitationRefreshHasNothing	书籍的阅读顺序中没有引文，也没有生成的参考文献表，因此没有可刷新的内容。请先添加或链接引文。
 ReferenceUiText.CitationRefreshOutOfDate	预览刷新后，书籍或其引文已更改。再次刷新以检查当前更改。
 ReferenceUiText.CitationRendersNoText	引文样式未为这些记录呈现任何文本。选择其他记录或补充其元数据。
-ReferenceUiText.CitationReplacementRefused	只有当所选内容位于一个段落内、包含完整且不带 ID 的行内元素且不含引文文本时，才能替换。改为在光标处添加引文。
+ReferenceUiText.CitationReplacementRefused	只有当所选内容位于一个段落内、包含完整且不带 ID 的内联元素且不含引文文本时，才能替换。改为在光标处添加引文。
 ReferenceUiText.CitationStyleUnavailable	此 BookProof 中没有项目的引文样式“{0}”。选择其他样式；书籍中的引文文本保持不变。
 ReferenceUiText.CitationStyleUnreadable	无法读取项目导入的引文样式“{0}”：{1} 选择其他样式；书籍中的引文文本保持不变。
 ReferenceUiText.CslDisambiguationBudgetExceeded	消除引文歧义所需的引文呈现次数超过 {0} 次。
@@ -3667,7 +3667,7 @@ ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	{0} 个引用标记指明了
 ReferenceUiText.SourceCoordinatesNoSideText	此文本未加载。
 ReferenceUiText.SourceCoordinatesCaretInsideMarkup	将光标置于阅读顺序内某个文档的文本中，不要置于标签内。
 ReferenceUiText.SourceCoordinatesCaretNoText	此文档中光标之后没有文本。
-ReferenceUiText.SourceCoordinatesCaretNoElementId	光标之后的文本不在任何带 ID 的元素中；先为该段落指定 ID。
+ReferenceUiText.SourceCoordinatesCaretNoElementId	光标之后的文本不在任何带 ID 的元素中；请先为该段落指定 ID。
 ReferenceUiText.SourceCoordinatesCaretAmbiguous	光标处元素的 ID 重复，因此无法锚定该位置。
 ReferenceUiText.EditionComparisonColocated	同一位置的标签
 ReferenceUiText.EditionComparisonConfirmColocated	确认所选的一对
@@ -3761,7 +3761,7 @@ ReviewText.ChangeEvidenceParagraphMerged	段落已合并：匹配的文本在修
 ReviewText.ChangeEvidenceParagraphSplit	段落已拆分：匹配的文本在原版的一个段落内跨越了修订版的分段处。仅由资源边界造成的情况不计入。
 ReviewText.ChangeEvidencePunctuation	此文本差异块中仅标点不同。这不能说明哪个版本正确。
 ReviewText.ChangeEvidenceSemantic	注释或元数据检查发现了差异。自动匹配及其重要性需要审阅。
-ReviewText.ChangeEvidenceStyleDeclarations	匹配文本中的类或行内样式源代码声明不同。其计算后的视觉效果可能相同。
+ReviewText.ChangeEvidenceStyleDeclarations	匹配文本中的类或内联样式源代码声明不同。其计算后的视觉效果可能相同。
 ReviewText.ChangeEvidenceStylesheet	CSS 源代码文本不同。其计算后的视觉效果可能相同。
 ReviewText.ChangeEvidenceText	文本不同。其原因和正确性需要审阅。
 ReviewText.ChangeEvidenceWords	单词仅出现在一方。“可能遗漏”是自动建议；也可能是有意的添加或删除。
@@ -3787,7 +3787,7 @@ ReviewText.ChangeTypeFilter	更改类型
 ReviewText.ChangeTypeObserved	观察到的差异
 ReviewText.ChangeTypeSuggestion	建议 — 需要审阅
 ReviewText.ChangeTypes	更改类型和依据
-ReviewText.ChangeTypesHelp	已提交内容的依据的只读概览。可能缺失的单词需要审阅。行内格式和 CSS 源代码的更改并不说明存在视觉错误。段落依据忽略文件边界。文本和结构遵循所选的比较范围；也包括页面、注释和元数据的检查结果。不包括待处理的草稿。
+ReviewText.ChangeTypesHelp	已提交内容的依据的只读概览。可能缺失的单词需要审阅。内联格式和 CSS 源代码的更改并不说明存在视觉错误。段落依据忽略文件边界。文本和结构遵循所选的比较范围；也包括页面、注释和元数据的检查结果。不包括待处理的草稿。
 ReviewText.ChangeTypesSummary	{0} 项观察结果 · 文本范围：{1}
 ReviewText.ChangeUnknownResource	未知资源
 ReviewText.ComparisonCurrentHelp	比较反映当前已提交的源代码。
@@ -3943,7 +3943,7 @@ ReviewText.LastVisibleChange	最后一处可见更改
 ReviewText.NoChangesMatchTheCurrentFilters	没有符合当前筛选条件的更改。
 ReviewText.OpenAnOriginalAndRevisionToCompareContent	打开原版和修订版以比较内容。
 ReviewText.RestoreOriginalTextForSelectedChange	为所选更改还原原版文本
-ReviewText.SelectAVisibleChangeFirst	先选择一处可见更改。
+ReviewText.SelectAVisibleChangeFirst	请先选择一处可见更改。
 ReviewText.ToggleChangesGroupingByFile	切换“按文件对更改分组”
 ReviewText.ToggleIgnoringSoftHyphensInComparison	切换比较时忽略软连字符
 ReviewText.ToggleIgnoringWhitespaceInComparison	切换比较时忽略空白
@@ -4037,7 +4037,7 @@ RibbonText.RibbonPreviousProblem	上一个问题
 RibbonText.RibbonNextProblem	下一个问题
 RibbonText.RibbonFindings	检查结果
 RibbonText.RibbonProblems	问题
-RibbonText.RibbonProblemSeverity	严重程度
+RibbonText.RibbonProblemSeverity	严重性
 RibbonText.RibbonValidationProfiles	配置
 RibbonText.RibbonEpubCheck	EPUBCheck
 RibbonText.RibbonAllIssues	所有问题
@@ -4122,7 +4122,7 @@ RichContentText.EditFigureCaption	编辑图题注
 RichContentText.EditTableCaption	编辑表格题注
 RichContentText.FootnoteBacklinkLabel	返回链接标签
 RichContentText.FootnoteBodyText	脚注文本
-RichContentText.FootnoteEditingHelp	同时创建或编辑注释引用、注释正文和双向返回链接。有效的待处理草稿会先作为单独的撤销步骤应用。现有的行内格式和 ID 会保留。
+RichContentText.FootnoteEditingHelp	同时创建或编辑注释引用、注释正文和双向返回链接。有效的待处理草稿会先作为单独的撤销步骤应用。现有的内联格式和 ID 会保留。
 RichContentText.FootnoteNumberingHelp	编号遵循阅读顺序；多次引用的注释保持同一编号，其返回链接会显示该编号。清除某行即可保留其标签。不含数字的符号始终不变。
 RichContentText.FootnoteNumberingRow	{0}：{1} → {2}（{3} 个返回链接）
 RichContentText.FootnoteNumberingSummary	按阅读顺序有 {0} 个编号引用；{1} 个标签将更改。
@@ -4193,9 +4193,9 @@ RichContentText.IndexPlaces	已标记的位置
 RichContentText.IndexReading	正在读取索引…
 RichContentText.IndexSummary	{1} 中的索引是最新的，包含 {0} 个索引项。
 RichContentText.IndexTerms	索引项
-RichContentText.NoIndexTerms	书籍中没有已标记的索引术语。先用“标记索引项”标记术语。
-RichContentText.RemoveFootnoteAndBody	移除引用 {0}？这是其注释的最后一个引用，因此 {1} 中的注释正文也会删除：“{2}”。撤销可将两者还原。
-RichContentText.RemoveFootnoteReferenceOnly	移除引用 {0} 及其返回链接？注释正文会为其余 {1} 个引用保留。
+RichContentText.NoIndexTerms	书籍中没有已标记的索引术语。请先用“标记索引项”标记术语。
+RichContentText.RemoveFootnoteAndBody	是否移除引用 {0}？这是其注释的最后一个引用，因此 {1} 中的注释正文也会删除：“{2}”。撤销可将两者还原。
+RichContentText.RemoveFootnoteReferenceOnly	是否移除引用 {0} 及其返回链接？注释正文会为其余 {1} 个引用保留。
 RichContentText.RibbonInsertIndex	插入索引
 RichContentText.ActiveProfileDisallowsImage	当前验证配置不允许所请求的图片元素或属性。
 RichContentText.ActiveProfileDisallowsLinks	当前验证配置不允许 a 元素和 href 属性。
@@ -4210,7 +4210,7 @@ RichContentText.ImageDimensionsMustBePositive	图片尺寸必须是正整数像�
 RichContentText.ImageExceedsResourceLimit	导入的图片不得超过 64 MiB 的资源限制。
 RichContentText.ImageFormatNotSupported	选择 PNG、JPEG、GIF 或 WebP 图片。
 RichContentText.InsertTableAfterParagraph	将光标置于正文段落或标题中。新表格将插入该块之后。
-RichContentText.LinkSelectionOverlapsAnchor	选择一个现有链接进行编辑，或选择未链接的行内内容。不支持嵌套和重叠的链接。
+RichContentText.LinkSelectionOverlapsAnchor	选择一个现有链接进行编辑，或选择未链接的短语内容。不支持嵌套和重叠的链接。
 RichContentText.PageMarkerCaretRequired	将单个光标置于正文中，或选择现有的页码标记。
 RichContentText.PageMarkerContextChanged	准备页码标记期间修订版或其草稿已更改。用当前源代码重试。
 RichContentText.PageMarkerIdDuplicate	标记 ID 在其 XHTML 文档中必须唯一。
@@ -4220,7 +4220,7 @@ RichContentText.ProfileDisallowsPageMarker	当前验证配置不允许此页码�
 RichContentText.SelectFigureOrTableForCaption	选择图或表格以编辑其题注。
 RichContentText.SelectLinkTextOrExistingAnchor	选择要链接的文本，或将光标置于现有链接内。
 RichContentText.SelectSpanningTableCell	要拆分单元格，将光标置于跨多行或多列的单元格中。
-RichContentText.SelectTableCellFirst	先将光标置于一个表格单元格内。
+RichContentText.SelectTableCellFirst	请先将光标置于一个表格单元格内。
 RichContentText.SelectTableCellsToMerge	要合并单元格，选择同一表格中两个或更多单元格的文本。
 RichContentText.TableCreationRangeInvalid	在支持的行数、列数和单元格数限制内选择正数的表格尺寸，并且插入光标处不要选择文本。
 RichContentText.TableMergeHeadersConflict	所选单元格的标题类型、作用域或标题引用不同；表格未更改。
@@ -4252,12 +4252,12 @@ RichContentText.AnchorInserted	已在草稿中插入锚点 {0}；现在链接可
 RichContentText.FootnoteRemoved	脚注引用已移除。
 RichContentText.FootnotesRenumbered	已在 {0} 个文档中重新编号脚注。
 RichContentText.RibbonRemoveFootnote	移除脚注
-RichContentText.DeleteSelectedTableConfirmation	删除所选表格，包括其各行和题注？
+RichContentText.DeleteSelectedTableConfirmation	是否删除所选表格，包括其各行和题注？
 RichContentText.ListStructureUpdatedDraft	列表结构已在共享草稿中更新。可以撤销；应用即可提交。
 RichContentText.PageFromPdfRequiresScan	将 PDF 页面用于标记前，先打开扫描的 PDF 并校准其页面。
-RichContentText.PdfPageHasNoPrintedLabel	PDF 第 {0} 页没有已校准的印刷页码；先校准该页，再据此插入标记。
+RichContentText.PdfPageHasNoPrintedLabel	PDF 第 {0} 页没有已校准的印刷页码；请先校准该页，再据此插入标记。
 RichContentText.PdfPageLabelAmbiguous	多个印刷页码对应 PDF 第 {0} 页；改为在标记编辑器中选择页码。
-RichContentText.RemoveSelectedImageConfirmation	从此文档中移除所选图片？图片文件将保留在书籍中。
+RichContentText.RemoveSelectedImageConfirmation	是否从此文档中移除所选图片？图片文件将保留在书籍中。
 RichContentText.RibbonDeleteTable	删除表格
 RichContentText.RibbonInsertCaption	插入题注
 RichContentText.RibbonListOfFigures	图目录
@@ -4396,7 +4396,7 @@ ShellText.RecoveryVersionsDiscarded	恢复版本已放弃
 ShellText.CustomWorkspaceOpenedUnresolved	工作区 {0} 已打开。其中 {1} 个命令在此处未知，显示为禁用。
 ShellText.WorkspaceCouldNotBeStored	无法将工作区与首选项一起存储。
 ShellText.WorkspaceImportCancelled	已取消导入 {0}；保留的工作区保持不变。
-ShellText.WorkspaceImportRefused	未导入 {0}：{1}
+ShellText.WorkspaceImportRefused	{0} 未导入：{1}
 ShellText.WorkspaceImported	已从 {1} 导入工作区 {0}。可从工作区选择器中打开。
 ShellText.WorkspaceImportedUnresolved	工作区 {0} 已导入。{1} 个命令在此处未知，在定义中保持未解析：{2}。
 ShellText.WorkspaceKept	工作区 {0} 已保留并打开。草稿、历史记录和阅读位置保持不变。
@@ -4493,7 +4493,7 @@ ShellText.BeforeExportingFragment	导出。
 ShellText.BeforeSavingFragment	保存。
 ShellText.Document	文档
 ShellText.FindInEPUB	在 EPUB 中查找
-ShellText.FixOrDiscardTheInvalidDraftInBefore	先修复或放弃 {0} 中的无效草稿，再{1}
+ShellText.FixOrDiscardTheInvalidDraftInBefore	请先修复或放弃 {0} 中的无效草稿，再{1}
 ShellText.NoBlockingSourceOrValidationErrorIsAvailable	没有造成阻止的源代码错误或验证错误。
 ShellText.OpenABookOrSourcePDFBeforeSavingA	保存项目前，先打开书籍或来源 PDF。
 ShellText.OpenARevisionAndRunValidationBeforeExportingIts	导出报告前，先打开修订版并运行验证。
@@ -4543,7 +4543,7 @@ ShellText.ResizeSourceColumnsWithKeyboard	用键盘调整来源列宽
 ShellText.RibbonRemoveCurrentEpubSource	移除当前 EPUB 来源
 ShellText.RibbonRemoveOriginalOcrSource	移除原版 OCR 来源
 ShellText.SaveCurrentWorkspaceLayoutInThisProject	将当前工作区布局保存在此项目中
-ShellText.ShowAtLeastTwoSourceColumnsFirst	先显示至少两个来源列。
+ShellText.ShowAtLeastTwoSourceColumnsFirst	请先显示至少两个来源列。
 ShellText.TheActiveResourceHasNoDraftToDiscard	活动资源没有可放弃的草稿。
 ShellText.ThreeWayPDFComparison	PDF 三方比较
 ShellText.TwoWayComparison	两方比较
@@ -4571,7 +4571,7 @@ ShellText.RemoveRevisionDiscardsDrafts	将放弃 {0} 个未应用的修订版草
 ShellText.WaitForTheFileWriteBeforeReplacingABook	替换书籍前等待文件写入完成。
 ShellText.EditingEpubLocalProcessing	正在编辑 EPUB · 本地处理
 ShellText.ApplicationMenu	应用程序菜单
-ShellText.NoSavedProject	先保存或打开一个项目。
+ShellText.NoSavedProject	请先保存或打开一个项目。
 ShellText.HistoryContextChanged	概览打开期间历史记录已更改。重新打开概览后再选择步骤。
 ShellText.TheRecoveryVersionIsDamaged	恢复版本已损坏，无法还原。
 ShellText.LightTheme	浅色主题
@@ -4722,8 +4722,8 @@ SourceEditingText.RemoveRepeatedClassTokens	移除重复的类名
 SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	移除此目标的语言属性，并使用其继承的语言。
 SourceEditingText.RibbonBookLanguages	书籍语言
 SourceEditingText.RibbonDetectLanguage	检测语言
-SourceEditingText.SerbianCyrillic	塞尔维亚语（西里尔文）
-SourceEditingText.SerbianLatin	塞尔维亚语（拉丁文）
+SourceEditingText.SerbianCyrillic	塞尔维亚语（西里尔字母）
+SourceEditingText.SerbianLatin	塞尔维亚语（拉丁字母）
 SourceEditingText.SetBothLangAndXmlLangOnThisTarget	在此目标上同时设置 lang 和 xml:lang。语言标签的大小写会规范化。
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	将两个语言属性都设为空，明确标记此目标的语言为未知。
 SourceEditingText.Source3	{0}{1} · 源代码 {2}:{3}
@@ -4763,7 +4763,7 @@ SourceEditingText.SourceOverviewDescription	{0} · {1} · 源代码概览 · {2}
 SourceEditingText.SourceRenameMenu	重命名所在元素…
 SourceEditingText.SourceReplaceMenu	在当前源代码中替换…
 SourceEditingText.SourceToggleFoldMenu	切换当前折叠
-SourceEditingText.SourceUnwrapMenu	解除所在行内元素的包裹
+SourceEditingText.SourceUnwrapMenu	取消包裹所在内联元素
 SourceEditingText.SourceWrapMenu	包裹所选内容…
 SourceEditingText.SyntaxErrorAtLineSuffix	 · 第 {0} 行有语法错误
 SourceEditingText.Paste	粘贴
@@ -4771,20 +4771,20 @@ SourceEditingText.PasteMatchTargetStyle	匹配目标样式
 SourceEditingText.PasteMode	粘贴模式
 SourceEditingText.PastePlainText	纯文本
 SourceEditingText.PastePreview	剪贴板文本预览
-SourceEditingText.PasteSanitizationHelp	纯文本使用段落样式。支持的格式保留语义强调和安全的外部链接。匹配目标则保留当前行内样式。脚本、事件、嵌入对象、剪贴板 ID 和导入的 CSS 会被移除。粘贴到一个段落中；现有的页码标记、注释链接和 ID 受到保护。
+SourceEditingText.PasteSanitizationHelp	纯文本使用段落样式。支持的格式保留语义强调和安全的外部链接。匹配目标则保留当前内联样式。脚本、事件、嵌入对象、剪贴板 ID 和导入的 CSS 会被移除。粘贴到一个段落中；现有的页码标记、注释链接和 ID 受到保护。
 SourceEditingText.PasteSupportedFormatting	支持的格式
 SourceEditingText.RenameElement	重命名元素
-SourceEditingText.RenameElementHelp	重命名包含源代码所选内容的元素。行内标签可以改为其他受支持的行内标签；段落和标题可以改为其他段落/标题标签。ID 和所有属性都会保留。CSS 匹配和语义可能改变。
+SourceEditingText.RenameElementHelp	重命名包含源代码所选内容的元素。内联标签可以改为其他受支持的内联标签；段落和标题可以改为其他段落/标题标签。ID 和所有属性都会保留。CSS 匹配和语义可能改变。
 SourceEditingText.RenameSourceElement	重命名源代码元素
 SourceEditingText.WrapSelection	包裹所选内容
-SourceEditingText.WrapSelectionHelp	包裹 XHTML 正文中完整的行内内容。文本和现有标记会保留。新的语义标签可能改变样式。
+SourceEditingText.WrapSelectionHelp	包裹 XHTML 正文中完整的短语内容。文本和现有标记会保留。新的语义标签可能改变样式。
 SourceEditingText.WrapSourceSelection	包裹源代码所选内容
 SourceEditingText.XHTMLTag	XHTML 标签
-SourceEditingText.After	之后
-SourceEditingText.After2	之后 · {0}
-SourceEditingText.Before	之前
-SourceEditingText.Before2	之前 · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} 个匹配项 · {1} 个文件 · 之前/之后 · 按字面替换文本（无正则表达式替换）\n更改仍为源代码草稿。“撤销替换”可还原整个批次；“应用草稿”将其提交。
+SourceEditingText.After	更改后
+SourceEditingText.After2	更改后 · {0}
+SourceEditingText.Before	更改前
+SourceEditingText.Before2	更改前 · {0}
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	{0} 个匹配项 · {1} 个文件 · 更改前/更改后 · 按字面替换文本（无正则表达式替换）\n更改仍为源代码草稿。“撤销替换”可还原整个批次；“应用草稿”将其提交。
 SourceEditingText.PreviewReplacement	预览替换
 SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	全部替换需要完整的结果，不能有截断、跳过的资源或跨文件/未映射的匹配项。缩小搜索范围后重试。
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	已在 {1} 个修订版草稿文件中替换 {0} 个匹配项 · “撤销替换”可还原该批次
@@ -4848,7 +4848,7 @@ SourceEditingText.ReadOnlyResourceMetadata	{0} · {1} · 只读资源元数据
 SourceEditingText.TheTargetSourceHasAnInvalidDraftFixIt	目标源代码有无效草稿。导航到片段前先修复它。
 SourceEditingText.SourceOrTargetChangedReferenceNavigationWasNotApplied	源代码或目标已更改；未执行引用导航。
 SourceEditingText.LocalReferenceOpened	{0} · {1}{2} · 已打开本地引用
-SourceEditingText.SelectSourceRangeFirst	先选择要转换的源代码范围。
+SourceEditingText.SelectSourceRangeFirst	请先选择要转换的源代码范围。
 SourceEditingText.SourceFormattingLongLines	设置格式后仍超过 {1} 列的行：{0}。
 SourceEditingText.SourceLineFormattingChange	设置源代码行边界的格式。
 SourceEditingText.AttributesChanged	属性已更改，指向已重命名 ID 的所有引用也已更改。撤销可还原此更改。
@@ -4883,10 +4883,10 @@ SourceEditingText.OpenStylesheetSource	打开样式表源代码
 SourceEditingText.PreviewCleanHTMLTransformations	预览清理 HTML 的转换
 SourceEditingText.RenameContainingSourceTag	重命名所在的源代码标签
 SourceEditingText.ReplaceInCurrentRawSource	在当前原始源代码中替换
-SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	先在设计或代码视图中选择修订版段落。
+SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	请先在设计或代码视图中选择修订版段落。
 SourceEditingText.SelectARevisionParagraphInDesignOrPlaceThe	在设计视图中选择修订版段落，或将代码视图的光标置于元素中。
-SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	先选择可写的修订版 XHTML 资源。
-SourceEditingText.SelectWritableRevisionXHTMLInCodeOrSplitFirst	先在代码或拆分视图中选择可写的修订版 XHTML。
+SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	请先选择可写的修订版 XHTML 资源。
+SourceEditingText.SelectWritableRevisionXHTMLInCodeOrSplitFirst	请先在代码或拆分视图中选择可写的修订版 XHTML。
 SourceEditingText.SetCurrentHTMLDocumentLanguage	设置当前 HTML 文档语言
 SourceEditingText.SetSelectedXHTMLElementLanguage	设置所选 XHTML 元素语言
 SourceEditingText.SourceFoldingIsRefreshingRetryShortly	正在刷新源代码折叠；稍后重试。
@@ -4894,9 +4894,9 @@ SourceEditingText.ThisRevisionHasNoStylesheetResource	此修订版没有样式�
 SourceEditingText.ThisSourceHasNoCompleteMultilineFoldableRegions	此源代码没有完整的多行可折叠区域。
 SourceEditingText.ThisSourceIsReadOnlyUseFindToInspect	此源代码为只读。使用“查找”检查它；替换需要可写的修订版 XHTML。
 SourceEditingText.ToggleCurrentSourceFolding	切换当前源代码折叠
-SourceEditingText.UnwrapContainingSourceInlineElement	解除所在源代码行内元素的包裹
-SourceEditingText.UseCodeOrSplitInATextualBookResource	先在书籍的文本资源中使用代码或拆分视图。
-SourceEditingText.WrapSourceSelectionInAnInlineTag	用行内标签包裹源代码所选内容
+SourceEditingText.UnwrapContainingSourceInlineElement	取消包裹源代码中所在的内联元素
+SourceEditingText.UseCodeOrSplitInATextualBookResource	请先在书籍的文本资源中使用代码或拆分视图。
+SourceEditingText.WrapSourceSelectionInAnInlineTag	用内联标签包裹源代码所选内容
 SourceEditingText.PasteContextChanged	粘贴选项打开期间源代码或所选内容已更改。您较新的编辑已保留。
 SourceEditingText.PasteAddedToDraft	剪贴板内容已添加到修订版草稿。
 SourceEditingText.SelectXhtmlForFormatting	在设计、代码或拆分视图中选择一个 XHTML 段落。
@@ -4905,7 +4905,7 @@ SourceEditingText.RibbonSourceOperationScope	源代码操作范围
 SourceEditingText.CompleteWhileTypingCommand	键入时补全
 SourceEditingText.CompletionOfferedWhileTyping	键入标签和属性时提供补全。
 SourceEditingText.CompletionOnRequestOnly	仅在请求时提供补全。
-SourceModelErrors.InlineFormattingChange	切换行内格式
+SourceModelErrors.InlineFormattingChange	切换内联格式
 SourceModelErrors.InlineFormattingRequiresBodyText	选择受支持的 XHTML 正文文本，不要截断标记。
 SourceModelErrors.InlineFormattingSplitsAnEntity	所选内容拆开了 XML 字符引用。选择完整的字符。
 SourceModelErrors.InvalidLanguageTag	输入格式正确的 BCP 47 语言标签，例如 sr-Latn、sr-Cyrl 或 en-GB。要将语言设置留空，使用“继承”或“未知”。
@@ -4913,7 +4913,7 @@ SourceModelErrors.LanguageTagLengthLimit	语言标签不得超过 {0} 个字符�
 SourceModelErrors.OptimizationNormalizeClasses	规范化生成的格式类
 SourceModelErrors.RemoveClosingTag	移除结束标签
 SourceModelErrors.RemoveOpeningTag	移除开始标签
-SourceModelErrors.SelectTextForInlineFormatting	先选择要设置格式的文本。
+SourceModelErrors.SelectTextForInlineFormatting	请先选择要设置格式的文本。
 SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	所选内容拆开了一个 Unicode 字符。
 SourceModelErrors.TheSourceSelectionIsOutOfDate	源代码所选内容已过期。
 SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	此源代码声明了基准 URI。使用“书籍”导航到其资源；不会假定相对路径的解析方式。
@@ -5087,8 +5087,8 @@ UiText.ResourceOpenedWithoutRangeSuffix	 · 资源已打开；未报告确切范
 UiText.RevisedEpubSourceHeader	修订后的 EPUB
 UiText.SaveFileTitle	另存为
 UiText.SaveProjectThenClose	保存项目后关闭
-UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	继续前保存当前项目？“保存”包括所有源代码草稿。“放弃”会放弃已打开和非活动文件中所有未应用的源代码草稿。“取消”会保留当前会话。
-UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	替换 PDF 前保存当前项目？“替换而不保存”会保留所有书籍草稿，但会针对新扫描件重置校准和 PDF 核对。
+UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	继续前是否保存当前项目？“保存”包括所有源代码草稿。“放弃”会放弃已打开和非活动文件中所有未应用的源代码草稿。“取消”会保留当前会话。
+UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	替换 PDF 前是否保存当前项目？“替换而不保存”会保留所有书籍草稿，但会针对新扫描件重置校准和 PDF 核对。
 UiText.ShowDocumentPages	按书籍自身的页码标记将其拆分为印刷页面；没有标记的书籍保持为一整页
 UiText.ShowTheOptionalRuler	显示可选标尺
 UiText.SourceAnalysisUnavailableSuffix	 · 折叠/匹配不可用
@@ -5131,7 +5131,7 @@ UiText.WorkSearching	正在搜索…
 UiText.InterfaceEventOperation	界面操作
 UiText.SearchEverywhereWithShortcuts	随处搜索（按两次 Shift）；仅命令：{0}
 UiText.PageBreaksHelp	绘制书籍自身的印刷页码标记（doc-pagebreak）及其页码。BookProof 绝不自行添加分页符：没有标记的书籍不显示任何分页符。
-UiText.MacLaunchPermissionPrompt	macOS 已隔离此未签名的 BookProof 副本。如果您信任其来源，是否仅允许打开此副本？ [y/N]
+UiText.MacLaunchPermissionPrompt	macOS 已隔离此未签名的 BookProof 副本。如果您信任其来源，是否仅允许打开此副本？[y/N]
 UiText.MacLaunchNeedsTerminal	打开这个下载的副本前，在“终端”中运行 BookProof.sh 以检查并允许它。
 UiText.MacLaunchCanceled	已取消启动 BookProof。
 UiText.MacLaunchPreparationFailed	macOS 无法允许此 BookProof 副本。确认您可以修改其文件夹，然后重新运行 BookProof.sh。
@@ -5152,7 +5152,7 @@ UiText.Ribbon	功能区
 UiText.NoSelectedText	没有所选文本
 UiText.DirectFormattingHelp	为通过 style 属性或生成的格式类直接设置格式的文本加下划线，与仅继承命名样式的文本相区别。这些标记绝不会写入书籍。
 UiText.OcrDifferencesHelp	标记所比较的书籍之间不同的文本。关闭标记会保留比较、其筛选条件和所选更改；这些标记绝不会写入书籍。
-UiText.RemoveSourceTitle	从项目中移除{0}？
+UiText.RemoveSourceTitle	是否从项目中移除{0}？
 UiText.ZoteroUpdateRecordsTitle	从 Zotero 更新记录
 UiText.LineHeight	行高
 UiText.ComparisonNeedsAnOriginal	选择要与修订版比较的原版书籍或 PDF
@@ -5175,7 +5175,7 @@ UiText.InvalidSearchRegistration	搜索类别 {0} 无效或重复。
 UiText.InvalidMenuRegistration	{0} 的应用程序菜单注册无效或重复。
 UiText.InvalidRibbonRegistration	{0} 的功能区注册无效或重复。
 UiText.WorkspaceRegistrationInvalid	{0} 的工作区注册缺失、重复或无效。
-UiText.WorkspaceCollisionQuestion	已保留一个名为 {0} 或具有相同标识的工作区。替换它，还是以编号名称保留两者？
+UiText.WorkspaceCollisionQuestion	已保留一个名为 {0} 或具有相同标识的工作区。是替换它，还是以编号名称保留两者？
 UiText.ReplaceWorkspace	替换
 UiText.KeepBothWorkspaces	保留两者
 UiText.CompleteWhileTypingHelp	键入标签时提供 XHTML 名称、属性、类、ID 和链接。在您选择建议之前不会插入任何内容；{0}+空格键始终可请求建议。
@@ -5192,7 +5192,7 @@ UiText.PrintGroupSpacing	间距
 UiText.PrintGroupTextFlow	文本流
 UiText.PrintGroupCss	CSS 和样式
 UiText.PrintGroupText	文本
-UiText.PrintGroupHeuristics	启发式规则
+UiText.PrintGroupHeuristics	启发式处理
 UiText.PrintGroupStructure	结构
 UiText.PrintGroupTransform	转换
 UiText.PrintGroupReview	检查
@@ -5266,7 +5266,7 @@ ValidationErrors.InspectionRuleFootnoteTextChanged	脚注文本已更改
 ValidationErrors.InspectionRuleGeneratedCssContent	CSS 生成的内容
 ValidationErrors.InspectionRuleHiddenContent	隐藏内容
 ValidationErrors.InspectionRuleImport	导入
-ValidationErrors.InspectionRuleInlineStyle	行内样式
+ValidationErrors.InspectionRuleInlineStyle	内联样式
 ValidationErrors.InspectionRuleMissingFootnoteBacklink	缺少脚注返回链接
 ValidationErrors.InspectionRuleMissingStylesheet	缺少样式表
 ValidationErrors.InspectionRulePageContextChanged	页面上下文已更改
@@ -5286,12 +5286,12 @@ ValidationErrors.InspectionRuleUnreferencedFootnote	未被引用的脚注
 ValidationErrors.InspectionSideBySideContext	之前\n{0}\n\n之后\n{1}
 ValidationErrors.InspectionWholeBookLocation	整本书
 ValidationErrors.InvalidProfile	配置无效。
-ValidationErrors.ProfileDisallowsInlineFormatting	当前验证配置不允许所复制的行内标记。
+ValidationErrors.ProfileDisallowsInlineFormatting	当前验证配置不允许所复制的内联标记。
 ValidationErrors.ProfileFindingsAndMore	{0} 以及另外 {1} 项
 ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	当前验证配置不允许 {0}。编辑草稿或明确更改配置；草稿已保留。
 ValidationErrors.TheDraftsWouldBreakTheBook	应用这些草稿会引入 {0}。修复草稿；草稿已保留，书籍保持不变。
 ValidationErrors.TheValidationProfileIsMissing	验证配置缺少 {0}。
-ValidationErrors.UnknownInlineFormatting	所复制的行内格式包含不受支持的标记。
+ValidationErrors.UnknownInlineFormatting	所复制的内联格式包含不受支持的标记。
 WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	每个替换行必须恰好有三个由制表符分隔的列。
 WorkspaceModelErrors.ConflictingAutocorrectRule	在 {1} 中，单词 {0} 的替换内容有冲突。
 WorkspaceModelErrors.DrawOnTextToAddInk	在段落上绘制以添加墨迹。
@@ -5301,7 +5301,7 @@ WorkspaceModelErrors.InvalidProofingTerm	输入包含字母的非空术语。
 WorkspaceModelErrors.InvalidTypographyOptions	排版更正设置无效。
 WorkspaceModelErrors.InvalidTypographySubstitution	使用 old => new 的形式输入非空的字面模式和有效的替换内容。
 WorkspaceModelErrors.ProofingReplacementNotOffered	该检查结果未提供此替换内容。
-WorkspaceModelErrors.SelectTextToAnnotate	先选择要批注的文本。
+WorkspaceModelErrors.SelectTextToAnnotate	请先选择要批注的文本。
 WorkspaceModelErrors.SelectTypographyCorrections	预览前至少明确选择一项更正。
 WorkspaceModelErrors.TypographyLanguageRequired	为引号、单词绑定或 OCR 更正选择有效的语言标签。
 ZoteroDesktopErrors.CredentialStoreRefused	系统凭据存储拒绝了请求或请求失败。
@@ -5336,7 +5336,7 @@ ZoteroUiText.ZoteroConnected	Zotero 已连接。
 ZoteroUiText.ZoteroDisconnected	Zotero 已断开连接；已保存的引文保持不变。
 ZoteroUiText.ZoteroDesktopOnly	只能在桌面应用程序中连接 Zotero 桌面版。
 ZoteroUiText.ZoteroLibraryScope	库
-ZoteroUiText.ZoteroLibraryCollection	集合
+ZoteroUiText.ZoteroLibraryCollection	分类
 ZoteroUiText.ZoteroAllItems	所有条目
 ZoteroUiText.ZoteroLibrarySearch	搜索标题、创建者、年份或标识符
 ZoteroUiText.ZoteroLoadMore	加载更多
@@ -5347,7 +5347,7 @@ ZoteroUiText.ZoteroLibraryOffline	Zotero 没有响应。正在显示先前读取
 ZoteroUiText.ZoteroLibraryOfflineEmpty	Zotero 没有响应，先前读取的记录中也没有匹配项。
 ZoteroUiText.ZoteroLibraryEmpty	没有匹配的记录。
 ZoteroUiText.ZoteroRecordInProject	{0} · 已在项目中
-ZoteroUiText.ZoteroConnectFirst	先连接 Zotero。
+ZoteroUiText.ZoteroConnectFirst	请先连接 Zotero。
 ZoteroUiText.ZoteroLibraryUnreachable	Zotero 没有响应，且尚未读取其库。检查连接。
 ZoteroUiText.ZoteroRecordsAdded	已将 {0} 条记录添加到项目；{1} 条已存在，{2} 条在 Zotero 中已更改，留待“从 Zotero 更新”处理。
 ZoteroUiText.ZoteroDesktopSource	Zotero 桌面版
@@ -5378,7 +5378,7 @@ ZoteroUiText.ZoteroWebKeyUnreadable	系统凭据存储拒绝提供记住的密�
 ZoteroUiText.ZoteroWebKeyNotRemoved	Zotero Web API 已断开连接，但系统凭据存储拒绝移除密钥。BookProof 不会再使用它；在凭据存储中移除条目“{0}”。
 ZoteroUiText.ZoteroWebDisconnected	Zotero Web API 已断开连接，其密钥已移除；已保存的引文保持不变。
 ZoteroUiText.ZoteroWebNoStoredKey	未存储 Zotero Web API 密钥。使用密钥连接。
-ZoteroUiText.ZoteroWebConnectFirst	先连接 Zotero Web API。
+ZoteroUiText.ZoteroWebConnectFirst	请先连接 Zotero Web API。
 ZoteroUiText.ZoteroWebDesktopOnly	只能在桌面应用程序中连接 Zotero Web API。
 ZoteroUiText.ZoteroMetadataNoRecords	项目中没有从 Zotero 读取的记录。
 ZoteroUiText.ZoteroMetadataSummary	在 Zotero 中已更改：{0}；未更改：{1}；已不在其库中：{2}；未读取：{3}。更新仅替换已更改的记录，作为一个撤销步骤，其余记录保持保存时的状态。
