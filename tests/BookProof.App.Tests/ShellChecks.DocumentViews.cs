@@ -284,12 +284,9 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "In the window of a floating document Undo steps its own draft beside another chapter, and text that is found is shown and formatted there" ) ]
     public void FloatingDocumentKeepsItsKeys()
     {
-        var studio = OpenLongDocument();
+        var studio = OpenLongDocumentBesideSecond();
         var draft = studio.Session.Open( BookSide.Revision, LongDocument );
         var original = draft.Draft;
-        Execute( studio, "view-code", "float-document" );
-        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-        Pump( studio.RefreshLiveAsync() );
         Execute( studio, "view-code" );
         Settle( studio );
         var window = studio.FloatingDocumentWindow!;
@@ -403,12 +400,9 @@ public sealed partial class ShellChecks
     [ InlineData( true ) ]
     public void FloatingWindowWaitsForSave( bool panel )
     {
-        var studio = OpenLongDocument();
+        var studio = OpenLongDocumentBesideSecond();
         var draft = studio.Session.Open( BookSide.Revision, LongDocument );
         var original = draft.Draft;
-        Execute( studio, "view-code", "float-document" );
-        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-        Pump( studio.RefreshLiveAsync() );
         Pump( studio.ChangeToolDockAsync( "float", "find" ) );
         var find = Find<TextBox>( studio, "StudioFind" );
         Control field = panel ? find : studio.FloatingDocumentView!.TextArea;
@@ -416,12 +410,7 @@ public sealed partial class ShellChecks
         Settle( studio );
         field.Focus();
 
-        var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-        studio.Files.SaveProject = async ( project, path ) =>
-        {
-            await gate.Task;
-            await project.SaveAsync( path );
-        };
+        var gate = studio.Files.HoldSaves();
         var saving = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "typing-waits.bookproof" ) );
         window.KeyTextInput( "x" );
         Assert.True( !window.IsEnabled && draft.Draft == original && find.Text is null or "", "The window took text while the project was being saved" );
@@ -493,6 +482,16 @@ public sealed partial class ShellChecks
 
         static string Document( int paragraphs ) => "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Long</title></head><body>\n" +
             string.Concat( Enumerable.Range( 1, paragraphs ).Select( number => string.Create( CultureInfo.InvariantCulture, $"<p>Paragraph {number}. The reader follows this sentence.</p>\n" ) ) ) + "</body></html>";
+    }
+
+    /// <summary>The long document in a window of its own, beside the second chapter in the pane.</summary>
+    private StudioWindow OpenLongDocumentBesideSecond()
+    {
+        var studio = OpenLongDocument();
+        Execute( studio, "view-code", "float-document" );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Pump( studio.RefreshLiveAsync() );
+        return studio;
     }
 
     private static NativeCodeEditor FirstCode( StudioWindow studio ) => studio.Views[ BookSide.Revision ].Editors[ LongDocument ];

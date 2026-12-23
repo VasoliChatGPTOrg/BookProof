@@ -608,18 +608,15 @@ public sealed partial class ShellChecks
         Assert.True( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window is { IsVisible: true, IsEnabled: true } && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
     }
 
+    // Since the import commit 5c2a070c9, moved to xUnit by 227165f83 (#667): a panel in its own window belongs to the workspace that a save captures. While the save runs, the window takes no
+    // input, and neither a dock command nor closing the window changes the layout.
     [ AvaloniaFact( DisplayName = "Floating tool file-write locks block layout mutations and redocking close until the snapshot finishes" ) ]
     public void FloatingToolFileWriteLocksBlockLayoutMutations()
     {
         var studio = OpenRevision( NavigationBook() );
         Pump( studio.ChangeToolDockAsync( "float", "find" ) );
         var window = studio.ToolDock!.FloatingWindow( "find" )!;
-        var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-        studio.Files.SaveProject = async ( project, path ) =>
-                {
-                    await gate.Task;
-                    await project.SaveAsync( path );
-                };
+        var gate = studio.Files.HoldSaves();
         var task = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "floating-input-lock.bookproof" ) );
         Assert.False( window.IsEnabled );
         Pump( studio.ChangeToolDockAsync( "hide", "find" ) );

@@ -86,8 +86,9 @@ public sealed partial class ShellChecks
             Dispatcher.UIThread.RunJobs();
             var dialog = studio.OwnedWindows.OfType<DialogViewWindow>().Single();
             var ( _, buttons ) = ShellActions( dialog );
-            Assert.All( buttons, button => Assert.True( area.Contains( button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) ) ),
-                $"{view.Title}: {button.Content} ends at {button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) )} on a screen with {area}" ) );
+            Assert.All( buttons,
+                button => Assert.True( area.Contains( button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) ) ),
+                    $"{view.Title}: {button.Content} ends at {button.PointToScreen( new( button.Bounds.Width, button.Bounds.Height ) )} on a screen with {area}" ) );
             dialog.Close();
             Pump( shown );
         }

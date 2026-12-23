@@ -182,10 +182,10 @@ public sealed partial class StudioWindow
     }
 
     private Task<string?> PickLiveAsync( string title, string[] patterns )
-        => App.AskAsync( this, () => Storage.PickAsync( StorageProvider, title, patterns ) );
+        => App.AskAsync( this, window => Storage.PickAsync( window.StorageProvider, title, patterns ) );
 
     private Task<string?> SaveLivePathAsync( string name, string pattern )
-        => App.AskAsync( this, () => Storage.SavePathAsync( StorageProvider, name, pattern ) );
+        => App.AskAsync( this, window => Storage.SavePathAsync( window.StorageProvider, name, pattern ) );
 
     private async Task SaveLiveAsync()
     {
