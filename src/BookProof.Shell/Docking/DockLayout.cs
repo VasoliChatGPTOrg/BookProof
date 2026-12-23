@@ -230,7 +230,7 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
     }
 
     /// <summary>Opens a panel's docking options at a control other than its tab, such as the region header.</summary>
-    public void OpenPaneMenu( string id, Control anchor ) => _panes[ id ].OriginalTab.ContextMenu?.Open( anchor );
+    public void OpenPaneMenu( string id, Control anchor ) => OpenMenu( _panes[ id ].OriginalTab.ContextMenu!, anchor );
 
     private ContextMenu PaneContextMenu( Pane pane )
     {
@@ -451,6 +451,13 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
         window.KeyDown += ( sender, e ) => FloatingKeyDown?.Invoke( sender, e );
         window.Place( pane.Bounds );
         window.ShowTool();
+        // The menu or palette that asked for the window returns the keyboard to the workspace as it closes, so the window manager may leave
+        // the new window inactive (#63). A saved layout opens its windows beside the workspace, which keeps the keyboard.
+        if ( !_restoringProjectLayout.Suppressed )
+        {
+            window.Activate();
+        }
+
         UpdateRegions();
     }
 

@@ -1,3 +1,5 @@
+using Avalonia.Interactivity;
+
 namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>A tool pane's own window: the themed pane header above the pane content, which it releases intact for redocking.</summary>
@@ -23,6 +25,20 @@ public sealed class FloatingToolWindow : Window, IFloatingTool
         _panel.Children.Add( chrome );
         _panel.Children.Add( content );
         Content = _panel;
+        AddHandler( KeyDownEvent, WaitForDialog, RoutingStrategies.Tunnel );
+        AddHandler( TextInputEvent, WaitForDialog, RoutingStrategies.Tunnel );
+        AddHandler( PointerPressedEvent, WaitForDialog, RoutingStrategies.Tunnel );
+        AddHandler( ContextRequestedEvent, WaitForDialog, RoutingStrategies.Tunnel );
+        App.LeaveKeyboardToOwner( this, owner );
+    }
+
+    /// <summary>A dialog blocks the workspace window until it is answered. Its floating windows wait too, instead of changing what the dialog asks about (#63).</summary>
+    private void WaitForDialog( object? sender, RoutedEventArgs e )
+    {
+        if ( App.DialogAbove( _owner ) is not { } dialog )
+            return;
+        e.Handled = true;
+        dialog.Activate();
     }
 
     public void ShowTool() => Show( _owner );

@@ -54,7 +54,14 @@ public sealed partial class StudioWindow
             DescribeCodeInput( editor );
             Window.AttachSourceContextMenu( editor, buffer, syntax );
             Window.Completion.AttachSourceCompletion( editor, buffer );
-            Views.Own( Window.Shortcuts.AttachSource( editor, () => Window.ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ) ) );
+            Views.Own( Window.Shortcuts.AttachSource( editor, Enter ) );
+            return;
+
+            bool Enter()
+            {
+                Activate( buffer );
+                return true;
+            }
         }
 
         public void Register( TextEditor editor, SourceBuffer buffer, DocumentViewState state )

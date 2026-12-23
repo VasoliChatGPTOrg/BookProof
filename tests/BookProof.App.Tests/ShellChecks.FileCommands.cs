@@ -116,6 +116,17 @@ public sealed partial class ShellChecks
             "An unconfirmed existing project would have been replaced" );
     }
 
+    // #63. The system shows the name of the running program in a save dialog that has no title.
+    [ AvaloniaFact ]
+    public void SaveDialogHasTitle()
+    {
+        var options = WorkspaceStorage.SaveOptions( "Reviewed book.bookproof", FilePatterns.Project );
+        Assert.Equal( UiText.SaveFileTitle, options.Title );
+        Assert.Equal( "Reviewed book.bookproof", options.SuggestedFileName );
+        Assert.Equal( FilePatterns.Project, options.FileTypeChoices!.Single().Patterns!.Single() );
+        Assert.True( options.ShowOverwritePrompt );
+    }
+
     [ AvaloniaFact( DisplayName = "Command search opens by keyboard and explains unavailable commands" ) ]
     public void CommandSearchOpensByKeyboard()
     {
