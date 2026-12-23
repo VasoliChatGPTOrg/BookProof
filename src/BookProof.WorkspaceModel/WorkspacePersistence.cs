@@ -102,6 +102,7 @@ public sealed partial class WorkspaceState
         ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
         PrintPreviewPaneWeights = NormalizePaneWeights( saved?.PrintPreviewPaneWeights, 2 ),
         Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
+        FloatingDocumentBounds = saved?.FloatingDocumentBounds is null ? null : WorkspaceDockingState.NormalizeBounds( saved.FloatingDocumentBounds ),
         ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
         LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
         RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? WorkspaceTabs.NormalizeRibbon( saved.RibbonTab ) : WorkspaceTabs.DefaultRibbon( fallbackMode )
@@ -205,10 +206,12 @@ public sealed partial class WorkspaceState
             if ( split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal ) && Enum.IsDefined( split.Orientation )
                 && SplitOf( side, splitPath ) is null )
             {
-                // A second view this version cannot show is shown as Code.
-                DocumentSplits.Add( split.View is EditorView.Code or EditorView.Design ? split : split with
+                DocumentSplits.Add( split with
                 {
-                    View = EditorView.Code
+                    // A second view this version cannot show is shown as Code.
+                    View = Known( split.View, EditorView.Code ),
+                    Ratio = DocumentViewState.NormalizeSplit( split.Ratio ),
+                    Second = split.Second is { } second ? RestoreDocumentView( second, side, book, splitPath ) : new()
                 } );
             }
         }
@@ -217,7 +220,8 @@ public sealed partial class WorkspaceState
         {
             FloatingDocument = floating with
             {
-                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds )
+                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds ),
+                View = floating.View is { } view ? RestoreDocumentView( view, side, book, floatingPath ) : new()
             };
         }
     }

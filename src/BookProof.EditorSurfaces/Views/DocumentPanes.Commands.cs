@@ -25,28 +25,23 @@ public sealed partial class DocumentPanes
         foreach ( var ( command, titleKey, icon ) in DocumentViewCommands.Editors )
         {
             var view = DocumentViewCommands.EditorFor( command );
-            var choice = new ToggleButton
+            var choice = EditorChoice( $"Studio{side}Mode{view}",
+                host.Caption( titleKey ),
+                icon,
+                view,
+                path is not null && view == current,
+                () => host.Events.Start( ChooseAsync ) );
+            choice.IsEnabled = path is not null && ( designable || view == EditorView.Code );
+            row.Children.Add( choice );
+            continue;
+
+            async Task ChooseAsync()
             {
-                Name = $"Studio{side}Mode{view}",
-                Content = Glyph( icon ),
-                IsChecked = path is not null && view == current,
-                IsEnabled = path is not null && ( designable || view == EditorView.Code ),
-                Classes =
-                {
-                    StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.PaneMode
-                }
-            };
-            Describe( choice, host.Caption( titleKey ), EditorViewHelp( view ) );
-            choice.Click += ( _, _ ) => host.Events.Start( async () =>
-            {
-                // The toggle shows the pane's state; the command decides it and the pane is rebuilt with the result.
-                choice.IsChecked = view == current;
                 if ( host.Closed || path is null )
                     return;
                 host.ActivateBookSource( side, path );
                 await host.ExecuteAsync( command );
-            } );
-            row.Children.Add( choice );
+            }
         }
 
         // Comparison panes are narrow and keep their whole identity; the editing pane has room for its own maximize.
@@ -55,6 +50,28 @@ public sealed partial class DocumentPanes
             row.Children.Add( PaneCommand( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document" ) );
         }
         return row;
+    }
+
+    /// <summary>One of the choices between Code, Split and Design in the header of a view. It shows the state of the view, which is built again with the choice.</summary>
+    internal static ToggleButton EditorChoice( string name, string title, string icon, EditorView view, bool shown, Action choose )
+    {
+        var choice = new ToggleButton
+        {
+            Name = name,
+            Content = Glyph( icon ),
+            IsChecked = shown,
+            Classes =
+            {
+                StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.PaneMode
+            }
+        };
+        Describe( choice, title, EditorViewHelp( view ) );
+        choice.Click += ( _, _ ) =>
+        {
+            choice.IsChecked = shown;
+            choose();
+        };
+        return choice;
     }
 
     /// <summary>

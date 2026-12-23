@@ -5,7 +5,8 @@ public sealed partial class LinkedEditors
 {
     public void SelectCodeMatch( SourceSearchMatch hit )
     {
-        var editor = host.Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
+        if ( Session.FindBuffer( hit.Document.Side, hit.Document.Path ) is not { } buffer || host.Views.CodeInUse( State, buffer ) is not { } editor )
+            return;
         editor.Select( hit.Offset, hit.Length );
         editor.TextArea.Focus();
         RevealCodeCaret( hit.Document.Side, editor );

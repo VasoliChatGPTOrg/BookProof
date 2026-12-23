@@ -9,7 +9,7 @@ public static class SecondaryCodeView
     /// <summary>
     /// A Code view of the document's draft that is not its first view, released with the owner <paramref name="releaseWith"/>
     /// registers it with: it writes every edit to the shared draft and follows the
-    /// draft when the other view or a command changes it, keeping its own caret where the text allows.
+    /// draft when the other view or a command changes it, keeping its own caret at its text.
     /// </summary>
     public static NativeCodeEditor Create( EditingSession session,
         SourceBuffer buffer,
@@ -39,9 +39,9 @@ public static class SecondaryCodeView
         {
             if ( view.Text == buffer.Draft )
                 return;
-            var selection = SourceSelection.Capture( view );
+            var selection = SourceSelection.Capture( view ).Through( view.Text, buffer.Draft );
             view.Text = buffer.Draft;
-            selection.Clamp( view.Document.TextLength ).Restore( view );
+            selection.Restore( view );
         }
     }
 }

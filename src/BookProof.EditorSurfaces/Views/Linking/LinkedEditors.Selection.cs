@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Avalonia.VisualTree;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -117,7 +118,7 @@ public sealed partial class LinkedEditors
     /// <summary>Puts the caret at a place in the Code editor of its resource; false when no Code editor shows it.</summary>
     public bool RevealInCode( DocumentLocation location )
     {
-        if ( !host.Views[ location.Side ].Editors.TryGetValue( location.Path, out var code ) )
+        if ( Session.FindBuffer( location.Side, location.Path ) is not { } buffer || host.Views.CodeInUse( State, buffer ) is not { } code )
             return false;
         if ( location.SourceOffset is { } offset )
         {
@@ -134,7 +135,8 @@ public sealed partial class LinkedEditors
     {
         host.Reveal( code );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
-        if ( host.Views[ side ].CodeScroll is not { Content: Control content } outer )
+        // An editor beside the pane scrolls by itself.
+        if ( host.Views[ side ].CodeScroll is not { Content: Control content } outer || !content.IsVisualAncestorOf( code ) )
             return;
         host.UpdateLayout();
         var textView = code.TextArea.TextView;

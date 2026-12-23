@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 
     private sealed class SelectionHost( StudioWindow window ) : FeatureHost( window ), ISourceSelectionHost, ISourceEditHost, ISourceNavigationHost
     {
-        public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path );
+        public NativeCodeEditor? FindEditor( SourceBuffer buffer ) => Window.Views.CodeInUse( State, buffer );
 
         public bool CanEdit => Window.ContentEditingUnavailable() is null;
 
@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
             {
                 await Window.SetActiveEditorAsync( EditorView.Code );
             }
-            return Selections.UsesCode ? Views[ location.Side ].Editors.GetValueOrDefault( location.Path ) : null;
+            return Selections.UsesCode && Session.FindBuffer( location.Side, location.Path ) is { } buffer ? FindEditor( buffer ) : null;
         }
 
         public ImmutableArray<SourceDiagnostic> Findings( SourceBuffer buffer ) => Window.CurrentFindings( buffer );
@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             Window.CancelChangeNavigation();
         }
 
-        public NativeCodeEditor EditorFor( SourceBuffer buffer ) => Window.Views[ buffer.Side ].Editors[ buffer.Path ];
+        public NativeCodeEditor EditorFor( SourceBuffer buffer ) => FindEditor( buffer ) ?? throw new KeyNotFoundException( buffer.Path );
 
         public int Offset( SourceBuffer buffer, DocumentLocation location ) => Window.Linked.ResolveSourceOffset( buffer, location, 0 );
     }

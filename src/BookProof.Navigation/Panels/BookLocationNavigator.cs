@@ -63,6 +63,8 @@ public sealed class BookLocationNavigator(
         if ( !Current() )
             return false;
         activate( location.Side, location.Path );
+        // The pane goes there, so the reader works in it again (#623).
+        state.WorkIn( null );
         if ( !Current() )
             return false;
         if ( viewport is null && location.SourceOffset is { } offset )

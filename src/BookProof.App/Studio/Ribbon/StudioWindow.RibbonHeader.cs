@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
             return null;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
+        var view = State.ViewInUse( buffer.Side, buffer.Path );
         var range = view.Selection ?? ( view.Position is { } caret ? new DocumentSelection( caret, caret ) : null );
         return range is null ? null : ( Linked.SourceLocationModel( buffer ), range );
     }
