@@ -84,7 +84,7 @@ internal static class PrintUnsupportedContent
             {
                 yield return element.LocalName;
             }
-            else if ( element.NamespaceUri == XmlNamespaces.MathMl && element.LocalName == Math )
+            else if ( element is { NamespaceUri: XmlNamespaces.MathMl, LocalName: Math } )
             {
                 foreach ( var name in UnsupportedMath( element ) )
                 {
@@ -107,7 +107,7 @@ internal static class PrintUnsupportedContent
 
     /// <summary>The outermost elements of a formula the engine does not lay out. Annotations describe the formula and are not part of what it shows.</summary>
     private static IEnumerable<string> UnsupportedMath( IElement parent ) => parent.Children
-        .Where( child => child.NamespaceUri == XmlNamespaces.MathMl && child.LocalName is not ( Annotation or AnnotationXml ) )
+        .Where( child => child is { NamespaceUri: XmlNamespaces.MathMl, LocalName: not ( Annotation or AnnotationXml ) } )
         .SelectMany( child => SupportedMath.Contains( child.LocalName ) ? UnsupportedMath( child ) : [ child.LocalName ] );
 }
 
