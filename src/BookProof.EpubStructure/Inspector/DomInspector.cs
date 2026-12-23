@@ -12,13 +12,17 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
     private ( string Source, ImmutableArray<DomNode> Nodes )? _domOutline;
     private ( BookSide Side, string Path, DomNode Node )? _domInspected;
     private readonly SuppressionScope _showingDom = new();
+    private readonly ShownContent _shown = new( tree );
     private bool _domTreeAttached;
 
     /// <summary>
     /// Shows the inspected element's path from body as a breadcrumb and as a DOM tree of that path, each level with
     /// its child elements. Choosing a breadcrumb item or tree node selects that element in Code and Design.
+    /// The inspector follows every key, and the tree of a long chapter costs more than the key itself, so a hidden tree waits (#63).
     /// </summary>
-    public void Show( BookSide side, string path, DesignDocument model, IElement inspected )
+    public void Show( BookSide side, string path, DesignDocument model, IElement inspected ) => _shown.Show( () => ShowPath( side, path, model, inspected ) );
+
+    private void ShowPath( BookSide side, string path, DesignDocument model, IElement inspected )
     {
         if ( model.CurrentSourceOffset( inspected ) is not { } offset )
         {
@@ -128,6 +132,7 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
 
     public void Clear()
     {
+        _shown.Forget();
         _domInspected = null;
         breadcrumb.Children.Clear();
         tree.Items.Clear();
