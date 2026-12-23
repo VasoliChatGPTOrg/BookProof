@@ -34,13 +34,13 @@ public sealed partial class PrintChecks
     // Issue #600 (dashboard pane in the Publishing workspace, refreshed after commands, committed versus pending package metadata
     // shown explicitly, cover preview; no second export engine), following #465's dashboard dialog: the Publication panel reads
     // the same readiness of the committed revision, says how many drafts are pending, previews the committed cover, refreshes
-    // after commands and settles a check or exports through the existing commands only.
+    // after commands and settles a check or exports through the existing commands only. Since #420 the workspace opens with the panel.
     [ AvaloniaFact( DisplayName = "The Publication panel shows the committed revision's readiness, cover and pending drafts, refreshes after commands and settles checks through the existing commands" ) ]
     public void PublicationPanel()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
         var revision = Snapshot( studio.Session.Project.After! );
-        Execute( studio, "workspace-publishing", "panel-publication" );
+        Execute( studio, "workspace-publishing" );
         Settle( studio );
         var checks = Find<ListBox>( studio, "StudioPublicationChecks" );
         var readiness = studio.ShownPublicationReadiness!;
@@ -78,7 +78,7 @@ public sealed partial class PrintChecks
     public void PublicationRoundTrip()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        Execute( studio, "validation", "workspace-publishing", "panel-publication" );
+        Execute( studio, "validation", "workspace-publishing" );
         Settle( studio );
         var shown = studio.ShownPublicationReadiness!;
         var directory = Directory.CreateTempSubdirectory( "bookproof-publication-" ).FullName;
@@ -102,7 +102,7 @@ public sealed partial class PrintChecks
             "The exported book did not reopen with what the panel showed" );
 
         ReopenProject( studio, "publication-round-trip.bookproof" );
-        Execute( studio, "workspace-publishing", "panel-publication" );
+        Execute( studio, "workspace-publishing" );
         Settle( studio );
         Assert.True( Find<TextBlock>( studio, "StudioPublicationTitle" ).Text == shown.Checks.Single( check => check.Kind == PublicationCheckKind.Title ).Value,
             "The reopened project's panel does not show the same title" );
