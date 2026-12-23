@@ -6,13 +6,10 @@ public static class ReferenceUsageText
     public static string Summary( ReferenceUsage usage ) => ReferenceUiText.Format( ReferenceUiText.ReferenceUsageSummary,
         usage.References.Length, usage.Used, usage.Unused, usage.Citations, usage.NotFound );
 
-    public static string Row( UsedReference reference )
-    {
-        var record = CitationRecordText.Describe( reference.Item );
-        return reference.Locations.IsEmpty
-            ? ReferenceUiText.Format( ReferenceUiText.ReferenceUsageUnusedRow, record )
-            : ReferenceUiText.Format( ReferenceUiText.ReferenceUsageSourceRow, record, reference.Locations.Length );
-    }
+    /// <summary>How often the revision cites a record.</summary>
+    public static string Uses( UsedReference reference ) => reference.Locations.IsEmpty
+        ? ReferenceUiText.ReferenceUsageNotCited
+        : ReferenceUiText.Format( ReferenceUiText.ReferenceUsageCitations, reference.Locations.Length );
 
     /// <summary>A found place with its position in reading order and its own locator, or a lost place with what happened to its text.</summary>
     public static string Row( ReferenceLocation location )

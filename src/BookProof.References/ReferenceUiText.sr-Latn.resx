@@ -442,7 +442,7 @@
     <value>Umetnut je citat „{0}“ u {1}.</value>
   </data>
   <data name="ReferenceUsageHelp" xml:space="preserve">
-    <value>Prikazuje zapise iz biblioteke ovog projekta i svako mesto revizije koje ih citira. Ništa se ne čita iz mrežne biblioteke i ništa se ne menja.</value>
+    <value>Zapisi iz biblioteke ovog projekta. Ništa se ne čita iz mrežne biblioteke. Dvostruki klik vodi na mesto koje citira zapis.</value>
   </data>
   <data name="ReferenceUsageSummary" xml:space="preserve">
     <value>Zapisa: {0} · citirano: {1} · necitirano: {2} · citata: {3} · nepronađenih mesta: {4}</value>
@@ -452,12 +452,6 @@
   </data>
   <data name="ReferenceUsageLocations" xml:space="preserve">
     <value>Mesta koja citiraju izvor</value>
-  </data>
-  <data name="ReferenceUsageSourceRow" xml:space="preserve">
-    <value>{0} · citata: {1}</value>
-  </data>
-  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
-    <value>{0} · nije citiran</value>
   </data>
   <data name="ReferenceUsageLocationRow" xml:space="preserve">
     <value>{0}. {1} — „{2}”</value>
@@ -494,6 +488,45 @@
   </data>
   <data name="ReferenceUsageOrigin" xml:space="preserve">
     <value>Iz {0}, biblioteka {1}</value>
+  </data>
+  <data name="ReferenceUsageCitations" xml:space="preserve">
+    <value>Broj citata: {0}</value>
+  </data>
+  <data name="ReferenceUsageNotCited" xml:space="preserve">
+    <value>Nije citirano</value>
+  </data>
+  <data name="ReferenceUsageReading" xml:space="preserve">
+    <value>Čitam izvore projekta…</value>
+  </data>
+  <data name="ReferenceUsageNoMatch" xml:space="preserve">
+    <value>Nijedan izvor ne odgovara pretrazi.</value>
+  </data>
+  <data name="ReferenceUsageCite" xml:space="preserve">
+    <value>Citiraj ovaj izvor…</value>
+  </data>
+  <data name="ReferenceUsageEdit" xml:space="preserve">
+    <value>Uredi citat…</value>
+  </data>
+  <data name="ReferenceUsageUnlink" xml:space="preserve">
+    <value>Raskini vezu</value>
+  </data>
+  <data name="ReferenceUsageUnlinkHelp" xml:space="preserve">
+    <value>Uklanja vezu citata sa izvorom. Tekst knjige ostaje isti.</value>
+  </data>
+  <data name="ReferenceUsageBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="ReferenceUsageBibliographyIn" xml:space="preserve">
+    <value>Generisana bibliografija je u {0}.</value>
+  </data>
+  <data name="ReferenceUsageNoBibliography" xml:space="preserve">
+    <value>Knjiga nema generisanu bibliografiju.</value>
+  </data>
+  <data name="ReferenceUsageGoToBibliography" xml:space="preserve">
+    <value>Idi na bibliografiju</value>
+  </data>
+  <data name="ReferenceUsageBibliographyOpened" xml:space="preserve">
+    <value>Otvorena je bibliografija u {0}.</value>
   </data>
   <data name="SourceCoordinatesHelp" xml:space="preserve">
     <value>Preuzmite referentne oznake iz tekstualnog sloja skena, uporedite svaku sa njenom stranom skena, pa je potvrdite ili ispravite. Uočene i izvedene oznake ostaju nepotvrđene dok ih ne potvrdite; sam sken se samo čita.</value>

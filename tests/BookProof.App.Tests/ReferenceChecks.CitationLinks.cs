@@ -30,12 +30,13 @@ public sealed partial class ReferenceChecks
         return opened;
     }
 
-    /// <summary>Puts both Kant editions into the project library as a saved state, as an import followed by Save leaves it.</summary>
-    private static void GiveCitationRecords( StudioWindow studio )
+    /// <summary>Puts both Kant editions and these linked citations into the project library as a saved state, as an import followed by Save leaves it.</summary>
+    private static void GiveCitationRecords( StudioWindow studio, params CitationOccurrence[] citations )
     {
         studio.Session.ChangeCitations( studio.Session.Project.Citations, new()
         {
-            Items = [ .. CitationLinkRecords ]
+            Items = [ .. CitationLinkRecords ],
+            Occurrences = [ .. citations ]
         } );
         studio.Session.MarkSaved();
     }

@@ -57,9 +57,9 @@ current layout stores a project preset; Reset restores that mode's defaults whil
 retaining saved slots. Floating windows are kept within current monitor work areas
 and DPI bounds after reopening or monitor changes.
 
-A workspace can open with panes of its own. The References workspace shows Notes on
-its first visit and after Reset, where the window has room for the region beside the
-text. Every later visit restores what the reader left there.
+A workspace can open with panes of its own. The References workspace shows Notes,
+Index and Sources on its first visit and after Reset, where the window has room for
+the region beside the text. Every later visit restores what the reader left there.
 
 Inspector auto-hides below 1280 client pixels and the navigator below 1080; the
 supported minimum is 980. Explicit reveal/pin overrides automatic hiding until
