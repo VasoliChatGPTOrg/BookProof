@@ -32,7 +32,7 @@ public sealed class RevisionIdentityTests : BookFixtureSuite
         Assert.True( session.Project.After.SourcePath == path );
         var comparison = ComparisonEngine.Compare( session.Project.Before!, session.Project.After, new CompareOptions(), ct: TestContext.Current.CancellationToken );
         var change = comparison.Changes.First();
-        await session.ReplaceChangeAsync( comparison, change, change.BeforeText, ct: TestContext.Current.CancellationToken );
+        await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, change.BeforeText, ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After.SourcePath == path );
     }
 }

@@ -219,8 +219,6 @@ public sealed partial class EpubStructureSuite
 
         public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => Task.FromResult<ImmutableArray<byte>>( [ .. Read() ] );
 
-        public void FollowUp( string command ) => throw new InvalidOperationException();
-
         /// <summary>Logs the text at the place up to the next tag, so a check sees that it is the exact one.</summary>
         public Task OpenAsync( DocumentLocation location )
         {
