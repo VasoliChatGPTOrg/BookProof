@@ -21,6 +21,15 @@ public sealed partial class LinkedEditors
 
     public void CaptureCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
+        RememberSelection( buffer, editor, state );
+        if ( !editor.IsKeyboardFocusWithin )
+            return;
+        LinkCodeSelection( buffer );
+        host.Moved( buffer.Side, true );
+    }
+
+    private void RememberSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
+    {
         var ( anchor, captured ) = host.Capture( editor );
         var active = Math.Clamp( captured, 0, buffer.Draft.Length );
         var start = editor.SelectionStart;
@@ -29,10 +38,6 @@ public sealed partial class LinkedEditors
         state.SelectionEnd = end;
         state.Selection = new( SourceLocation( buffer, anchor ), SourceLocation( buffer, active ) );
         state.Position = state.Selection.Active;
-        if ( !editor.IsKeyboardFocusWithin )
-            return;
-        LinkCodeSelection( buffer );
-        host.Moved( buffer.Side, true );
     }
 
     public int ResolveSourceOffset( SourceBuffer buffer, DocumentLocation? location, int fallback )

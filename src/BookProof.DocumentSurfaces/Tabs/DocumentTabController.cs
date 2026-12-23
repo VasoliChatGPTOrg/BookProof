@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
@@ -8,6 +9,11 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Owns tab presentation, keyboard and pointer input, reordering and draft-safe close decisions.</summary>
 public sealed class DocumentTabController( IDocumentTabHost host )
 {
+    private readonly Border _dropMark = new()
+    {
+        Classes = { StudioClasses.TabDropMark }
+    };
+
     private bool CanChangeTabs => host is { Writing: false, Closing.Suppressed: false };
 
     private TabControl DocumentTabs => host.Tabs;
@@ -361,64 +367,92 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     private const string PinMenuItem = "pin";
 
-    /// <summary>A click opens the tab; a drag past the threshold that ends inside the tab strip reorders it.</summary>
-    private void AttachDocumentTabDrag( TabItem tab, DocumentLocation location, Control handle )
-    {
-        Point? start = null;
-        var dragging = false;
-        handle.PointerPressed += ( _, e ) =>
-        {
-            if ( !CanChangeTabs || !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
-                return;
-            start = e.GetPosition( DocumentTabs );
-            dragging = false;
-            e.Pointer.Capture( handle );
-            e.Handled = true;
-        };
-        handle.PointerMoved += ( _, e ) =>
-        {
-            if ( start is not { } origin )
-                return;
-            var point = e.GetPosition( DocumentTabs );
-            dragging |= ExceedsDragThreshold( origin, point );
-            tab.Classes.Set( StudioClasses.TabDragging, dragging );
-        };
-        handle.PointerReleased += ( _, e ) => Events.Start( async () =>
-        {
-            if ( start is null )
-                return;
-            var moved = dragging;
-            var point = e.GetPosition( DocumentTabs );
-            EndDrag();
-            e.Pointer.Capture( null );
-            e.Handled = true;
-            if ( !moved )
-            {
-                await OpenDocumentTabAsync( location );
-                return;
-            }
-            if ( !new Rect( DocumentTabs.Bounds.Size ).Contains( point ) )
-                return;
-            await ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
-        } );
-        handle.PointerCaptureLost += ( _, _ ) => EndDrag();
-        return;
+    /// <summary>A click opens the tab; a drag that ends inside the tab strip reorders it.</summary>
+    private void AttachDocumentTabDrag( TabItem tab, DocumentLocation location, Control handle ) => AttachDrag( handle,
+        () => tab,
+        point => ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) ),
+        () => Events.Start( () => OpenDocumentTabAsync( location ) ) );
 
-        void EndDrag()
+    /// <summary>
+    /// The name of a document in its own window, which drags the document back to the strip (#623): its tab then stands where it was dropped, and the document returns to the pane. While two books
+    /// are compared the strip has no tab for the document, so only its window closes.
+    /// </summary>
+    public Control RedockHandle( DocumentLocation location, Func<Visual?> window, Func<Task> redock )
+    {
+        // Without a background only the letters of the name would take the pointer.
+        Border handle = new()
         {
-            start = null;
-            dragging = false;
-            tab.Classes.Remove( StudioClasses.TabDragging );
+            Background = Brushes.Transparent,
+            Cursor = new( StandardCursorType.SizeAll ),
+            Child = Row( Glyph( "document" ), Text( location.Path, StudioClasses.Strong ) )
+        };
+        Describe( handle, location.Path, DocumentSurfacesText.DragToRedock );
+        AttachDrag( handle, Tab, RedockAsync, window: window );
+        return handle;
+
+        TabItem? Tab() => DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( tab => location.Equals( tab.Tag ) );
+
+        async Task RedockAsync( Point point )
+        {
+            if ( Tab() is { } tab )
+            {
+                await ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
+            }
+
+            await redock();
         }
     }
+
+    private void AttachDrag( Control handle, Func<TabItem?> tab, Func<Point, Task> drop, Action? click = null, Func<Visual?>? window = null )
+    {
+        new HeaderDrag( DocumentTabs )
+        {
+            CanStart = () => CanChangeTabs,
+            Cover = window,
+            Clicked = click,
+            Moved = point =>
+            {
+                tab()?.Classes.Set( StudioClasses.TabDragging, true );
+                MarkDrop( InStrip( point ) );
+            },
+            Ended = () =>
+            {
+                tab()?.Classes.Set( StudioClasses.TabDragging, false );
+                MarkDrop( null );
+            },
+            Dropped = point =>
+            {
+                if ( InStrip( point ) is { } place )
+                {
+                    Events.Start( () => drop( place ) );
+                }
+            }
+        }.Attach( handle );
+    }
+
+    private Point? InStrip( Point? point ) => point is { } place && new Rect( DocumentTabs.Bounds.Size ).Contains( place ) ? place : null;
+
+    /// <summary>Shows between which tabs a dropped tab will stand, or takes the mark away.</summary>
+    private void MarkDrop( Point? point )
+    {
+        AdornerLayer.SetAdorner( DocumentTabs, point is null ? null : _dropMark );
+        if ( point is not { } place || DocumentTabs.Items.OfType<TabItem>().ToArray() is not { Length: > 0 } tabs )
+            return;
+        var before = TabsBefore( tabs, place );
+        var edge = before < tabs.Length ? tabs[ before ].TranslatePoint( default, DocumentTabs ) : tabs[ ^ 1 ].TranslatePoint( new( tabs[ ^ 1 ].Bounds.Width, 0 ), DocumentTabs );
+        _dropMark.Margin = new( edge?.X ?? 0, 0, 0, 0 );
+    }
+
+    /// <summary>The number of tabs whose center lies left of the pointer.</summary>
+    private int TabsBefore( IEnumerable<TabItem> tabs, Point point ) =>
+        tabs.TakeWhile( item => item.TranslatePoint( new( item.Bounds.Width / 2, 0 ), DocumentTabs ) is not { } center || point.X > center.X ).Count();
 
     /// <summary>The drop lands before the first tab whose center lies right of the pointer, not counting the dragged tab.</summary>
     private int DocumentTabDropIndex( TabItem tab, Point point )
     {
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
-        var old = Array.IndexOf( tabs, tab );
-        var insertion = tabs.TakeWhile( item => item.TranslatePoint( new( item.Bounds.Width / 2, 0 ), DocumentTabs ) is not { } center || point.X > center.X ).Count();
-        if ( insertion > old )
+        var insertion = TabsBefore( tabs, point );
+        if ( insertion > Array.IndexOf( tabs, tab ) )
         {
             insertion --;
         }

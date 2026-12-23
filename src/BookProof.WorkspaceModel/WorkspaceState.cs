@@ -106,6 +106,25 @@ public sealed class DocumentViewState
     public ReadingPosition? DesignReading { get; set; }
     public double SourceHorizontalOffset { get; set; }
     public EditorView ActiveSubview { get; set; } = EditorView.Design;
+
+    /// <summary>The state for another view of the document, which starts with the caret and the place of this one.</summary>
+    internal DocumentViewState Copy() => ( DocumentViewState ) MemberwiseClone();
+
+    /// <summary>Goes on with the caret, the selection and the line on the screen of a view that showed the document's Code.</summary>
+    internal void GoOnWith( DocumentViewState code )
+    {
+        ( SelectionStart, SelectionEnd, Selection, Position ) = ( code.SelectionStart, code.SelectionEnd, code.Selection, code.Position );
+        ( CodeReading, SourceHorizontalOffset ) = ( code.CodeReading, code.SourceHorizontalOffset );
+        // Code counts the share of a line above the screen and Design the share of a paragraph, so the pane begins with the whole line.
+        Reading = DesignReading = code.CodeReading is { } place ? place with
+        {
+            Fraction = 0
+        } : code.Reading;
+        if ( Editor == EditorView.Split )
+        {
+            ActiveSubview = EditorView.Code;
+        }
+    }
 }
 
 /// <summary>Independent axes: changing a renderer must not change mode, scope or content.</summary>
@@ -272,7 +291,7 @@ public sealed partial class WorkspaceState
     public Dictionary<BookSide, List<string>> PinnedDocuments { get; init; } = [];
 
     /// <summary>
-    /// The open documents each shown in a second Code view beside or below its first, which shares its draft and history (#578,
+    /// The open documents each shown in a second view beside or below its first, which shares its draft and history (#578,
     /// #583); any number of open documents may be split, each at most once (#623).
     /// </summary>
     [ JsonConverter( typeof( SavedEntryList<DocumentSplitView> ) ) ]
@@ -285,22 +304,45 @@ public sealed partial class WorkspaceState
     /// <summary>The split of an open document, or null when it is not split.</summary>
     public DocumentSplitView? SplitOf( BookSide side, string path ) => DocumentSplits.FirstOrDefault( split => split.Side == side && split.Path == path );
 
-    /// <summary>Splits a document in the orientation, replacing its earlier split.</summary>
+    /// <summary>
+    /// Splits a document in the orientation. A document that is split already has its second view moved there, which otherwise stays as it is. A new second view starts where the first one stands (#623).
+    /// </summary>
     public void Split( BookSide side, string path, DocumentSplitOrientation orientation )
     {
-        Unsplit( side, path );
-        DocumentSplits.Add( new( side, path, orientation ) );
+        var moved = Change( side, path, split => split with
+        {
+            Orientation = orientation
+        } );
+        if ( !moved )
+        {
+            DocumentSplits.Add( new( side, path, orientation )
+            {
+                Second = ViewFor( side, path ).Copy()
+            } );
+        }
     }
 
-    /// <summary>Shows the split document's second view as Code or Design; a split it does not have, or another view, changes nothing.</summary>
-    public bool ShowSecondView( BookSide side, string path, EditorView view )
-    {
-        if ( view is not ( EditorView.Code or EditorView.Design ) || SplitOf( side, path ) is not { } split || split.View == view )
-            return false;
-        DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
+    /// <summary>Shows the split document's second view as Code, Design or both; a split it does not have, or the view it shows, changes nothing.</summary>
+    public bool ShowSecondView( BookSide side, string path, EditorView view ) => Enum.IsDefined( view ) && SplitOf( side, path )?.View != view && Change( side,
+        path,
+        split => split with
         {
             View = view
-        };
+        } );
+
+    /// <summary>Remembers how a split document's pane is divided between its two views.</summary>
+    public void DivideSplit( BookSide side, string path, double ratio ) => Change( side,
+        path,
+        split => split with
+        {
+            Ratio = DocumentViewState.NormalizeSplit( ratio )
+        } );
+
+    private bool Change( BookSide side, string path, Func<DocumentSplitView, DocumentSplitView> change )
+    {
+        if ( SplitOf( side, path ) is not { } split )
+            return false;
+        DocumentSplits[ DocumentSplits.IndexOf( split ) ] = change( split );
         return true;
     }
 
@@ -309,6 +351,60 @@ public sealed partial class WorkspaceState
 
     /// <summary>The open document shown in its own window instead of the document pane, with that window's bounds (#579).</summary>
     public FloatingDocumentView? FloatingDocument { get; set; }
+
+    /// <summary>Where the window of the last floating document stood, so that the next one opens there (#623).</summary>
+    public FloatingToolBounds? FloatingDocumentBounds { get; set; }
+
+    /// <summary>
+    /// Shows a document in its own window, which starts with the caret and the place of the pane and opens where the last such window stood. The document that floated until now returns to
+    /// the pane.
+    /// </summary>
+    public void Float( BookSide side, string path )
+    {
+        Redock();
+        Unsplit( side, path );
+        FloatingDocument = new( side, path )
+        {
+            Bounds = FloatingDocumentBounds,
+            View = ViewFor( side, path ).Copy()
+        };
+    }
+
+    /// <summary>Returns the floating document to the pane, which goes on where its window was left.</summary>
+    public void Redock()
+    {
+        if ( FloatingDocument is not { } floating )
+            return;
+        ViewFor( floating.Side, floating.Path ).GoOnWith( floating.View );
+        foreach ( var resources in new[] { ReadingResources, CodeReadingResources, DesignReadingResources } )
+        {
+            resources[ floating.Side ] = floating.Path;
+        }
+
+        FloatingDocumentBounds = floating.Bounds;
+        FloatingDocument = null;
+    }
+
+    // Where the reader works is a matter of the moment. A project that is opened again begins in its pane.
+    private DocumentViewState? _beside;
+
+    /// <summary>
+    /// The Code view of a document beside its pane in which the reader works (#623): the second view of a split, or the window of a floating document, once it had the keyboard last. None
+    /// while the reader works in the pane.
+    /// </summary>
+    public DocumentViewState? ViewBeside( BookSide side, string path )
+    {
+        var beside = FloatingDocument is { } floating && ( floating.Side, floating.Path ) == ( side, path ) ? floating.View :
+            SplitOf( side, path ) is { View: not EditorView.Design } split ? split.Second : null;
+        return Mode == WorkMode.Edit && beside is not null && ReferenceEquals( beside, _beside ) ? beside : null;
+    }
+
+    /// <summary>The view of a document in which the reader works, whose caret and selection the commands act on.</summary>
+    public DocumentViewState ViewInUse( BookSide side, string path ) => ViewBeside( side, path ) ?? ViewFor( side, path );
+
+    /// <summary>The reader goes on in a view beside the pane, or in the pane when there is none.</summary>
+    public void WorkIn( DocumentViewState? beside ) => _beside = beside;
+
     public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
     public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
     public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];
@@ -358,12 +454,21 @@ public enum DocumentSplitOrientation
 /// <summary>A document shown in two views of the same draft, and where the second view stands.</summary>
 public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation )
 {
-    /// <summary>What the second view shows (#623): the editable Code view, or a Design view of the same draft that follows it.</summary>
+    /// <summary>What the second view shows (#623): the editable Code view, a Design view of the same draft that follows it, or both.</summary>
     public EditorView View { get; init; } = EditorView.Code;
+
+    /// <summary>The share of the pane that the first view takes.</summary>
+    public double Ratio { get; init; } = DocumentViewState.BalancedSplitRatio;
+
+    /// <summary>The caret, the selection and the place of the second view, and how it is divided between Code and Design.</summary>
+    public DocumentViewState Second { get; init; } = new();
 }
 
 /// <summary>A document floated into its own window, and where that window stood when it last moved.</summary>
 public sealed record FloatingDocumentView( BookSide Side, string Path )
 {
     public FloatingToolBounds? Bounds { get; init; }
+
+    /// <summary>The caret, the selection and the place of the window's view.</summary>
+    public DocumentViewState View { get; init; } = new();
 }

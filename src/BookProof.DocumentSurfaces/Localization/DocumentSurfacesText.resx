@@ -84,6 +84,9 @@
   <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
     <value>Resize Code and Design panes</value>
   </data>
+  <data name="ResizeDocumentViews" xml:space="preserve">
+    <value>Resize the two views of the document</value>
+  </data>
   <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
     <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.</value>
   </data>
@@ -350,6 +353,9 @@
   </data>
   <data name="SecondViewDesign" xml:space="preserve">
     <value>Design</value>
+  </data>
+  <data name="SecondViewShows" xml:space="preserve">
+    <value>Second view: {0}</value>
   </data>
   <data name="SecondViewIdentity" xml:space="preserve">
     <value>Second view: {0} {1}, same draft</value>
@@ -719,6 +725,9 @@
   </data>
   <data name="RedockDocument" xml:space="preserve">
     <value>Redock</value>
+  </data>
+  <data name="DragToRedock" xml:space="preserve">
+    <value>Drag onto the document tabs to return the document to the pane</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Select an open book document to float.</value>

@@ -213,7 +213,7 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
         };
     }
 
-    private static TextBlock SourceHeaderLabel( string value, string role )
+    internal static TextBlock SourceHeaderLabel( string value, string role )
     {
         var label = ChromeText( value, StudioClasses.Muted );
         label.Classes.Add( role );
