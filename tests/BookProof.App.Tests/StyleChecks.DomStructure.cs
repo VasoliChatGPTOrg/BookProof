@@ -4,10 +4,13 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class StyleChecks
 {
+    // EPUB-05 (23da398ee): "the Inspector's Structure tab shows the element at the Code or Design selection as a breadcrumb from body and as a
+    // DOM tree of that path". The tab is opened first, as a reader does: while it is hidden it waits (#63, HiddenInspectorTabsWait).
     [ AvaloniaFact( DisplayName = "Structure shows the breadcrumb and DOM path of the element at the selection, and a chosen breadcrumb item or tree node selects that element in Code and Design" ) ]
     public void StructureShowsBreadcrumbAndDomPathOfElement()
     {
         var studio = OpenNavigationRevisionAt( "second.xhtml", "view-split" );
+        Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex = ( int ) InspectorTab.Structure;
         var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
         var view = studio.State.ViewFor( BookSide.Revision, "second.xhtml" );
         code.TextArea.Focus();
@@ -36,7 +39,7 @@ public sealed partial class StyleChecks
 
         // Shared by the breadcrumb and DOM tree steps of this test: one owner for choosing an element, waiting for the
         // structure and checking that Code, Design and the breadcrumb follow it, required by the duplicate-code gate
-        // (scripts/check_clones.py); owner request 2026-12-06 to refactor instead of extending the test clone list.
+        // (tools/BookProof.CodeMetrics); owner request 2026-12-06 to refactor instead of extending the test clone list.
         void ChoosingSelects( Action choose, string start, string end, string[] path, string chosen )
         {
             choose();

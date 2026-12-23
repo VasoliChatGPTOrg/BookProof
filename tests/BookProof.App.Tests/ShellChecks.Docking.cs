@@ -401,6 +401,81 @@ public sealed partial class ShellChecks
         menu.Close();
     }
 
+    // #63 (the core workflows with the mouse and the keyboard), #651 (the header of a side region offers the options of its panel): the button
+    // opened the menu of the panel's tab at itself. The library refuses a control that the menu does not belong to, and the refusal ended the
+    // program on every click. Found in the window system; until now no check pressed the button.
+    [ AvaloniaFact( DisplayName = "The options of a side panel's header open its docking menu under the button, and the menu pins, moves and floats the panel" ) ]
+    public void DockHeaderOptions()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        var dock = studio.ToolDock!;
+        Execute( studio, "focus-book" );
+        var left = dock.SelectedId( DockRegion.Left )!;
+        var pinned = dock.IsPinned( left );
+
+        Choose( DockRegion.Left, ShellText.PinPanel );
+        Assert.True( dock.IsPinned( left ) != pinned, "The options did not change the pin of the panel" );
+        Assert.True( Entry( DockRegion.Left, ShellText.PinPanel ).IsChecked != pinned, "The options did not show the pin that they had changed" );
+        Choose( DockRegion.Left, ShellText.DockRight );
+        Assert.True( dock.RegionFor( left ) == DockRegion.Right && dock.SelectedId( DockRegion.Right ) == left, "The options did not move the panel" );
+        Choose( DockRegion.Right, ShellText.FloatInSeparateWindow );
+        Assert.True( dock.IsFloating( left ) && dock.SelectedId( DockRegion.Right ) == "inspector", "The options did not float the panel" );
+        Choose( DockRegion.Right, ShellText.HidePanel );
+        Assert.True( dock.IsHidden( "inspector" ), "The options did not follow the panel that the region shows" );
+        return;
+
+        void Choose( DockRegion region, string entry )
+        {
+            Entry( region, entry ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        // Opens the menu with the button, takes one of its entries and closes it, so that the button is left without a menu of its own.
+        MenuItem Entry( DockRegion region, string entry )
+        {
+            var options = Find<Grid>( studio, $"Studio{region}DockHeader" ).GetVisualDescendants().OfType<Button>()
+                .Single( button => AutomationProperties.GetName( button ) == ShellText.PanelOptions );
+            options.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            var menu = options.ContextMenu;
+            Assert.True( menu is { IsOpen: true }, $"The options of the {region} header did not open" );
+            menu.Close();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null( options.ContextMenu );
+            return menu.Items.OfType<MenuItem>().Single( item => item.Header as string == entry );
+        }
+    }
+
+    // #63, #604: Search Everywhere runs a command whose button stands on a ribbon tab that is not shown. The menu opens under the application
+    // button then; the library refused that control as long as the menu belonged to the hidden button.
+    [ AvaloniaFact( DisplayName = "A command with a menu opens it under the application button while its own button stands on another ribbon tab" ) ]
+    public void CommandMenuOfHiddenTab()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
+        var application = Find<Button>( studio, "StudioApplicationMenu" );
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        var button = studio.Commands[ "line-spacing" ].OfType<Button>().First( candidate => candidate.IsEffectivelyVisible );
+        Open( button );
+
+        SelectRibbonPage( studio, StudioRibbonTab.View );
+        Open( application );
+        Assert.Null( application.ContextMenu );
+
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        Open( button );
+        return;
+
+        void Open( Button place )
+        {
+            Execute( studio, "line-spacing" );
+            Dispatcher.UIThread.RunJobs();
+            Assert.True( place.ContextMenu is { IsOpen: true, ItemCount: > 1 }, $"The menu did not open at {AutomationProperties.GetName( place )}: {studio.GlobalStatus.Text}" );
+            place.ContextMenu.Close();
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging" ) ]
     public void CanceledOwnerClosingKeepsFloatingToolRedockingActive()
     {
@@ -533,18 +608,15 @@ public sealed partial class ShellChecks
         Assert.True( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window is { IsVisible: true, IsEnabled: true } && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
     }
 
+    // Since the import commit 5c2a070c9, moved to xUnit by 227165f83 (#667): a panel in its own window belongs to the workspace that a save captures. While the save runs, the window takes no
+    // input, and neither a dock command nor closing the window changes the layout.
     [ AvaloniaFact( DisplayName = "Floating tool file-write locks block layout mutations and redocking close until the snapshot finishes" ) ]
     public void FloatingToolFileWriteLocksBlockLayoutMutations()
     {
         var studio = OpenRevision( NavigationBook() );
         Pump( studio.ChangeToolDockAsync( "float", "find" ) );
         var window = studio.ToolDock!.FloatingWindow( "find" )!;
-        var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-        studio.Files.SaveProject = async ( project, path ) =>
-                {
-                    await gate.Task;
-                    await project.SaveAsync( path );
-                };
+        var gate = studio.Files.HoldSaves();
         var task = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "floating-input-lock.bookproof" ) );
         Assert.False( window.IsEnabled );
         Pump( studio.ChangeToolDockAsync( "hide", "find" ) );

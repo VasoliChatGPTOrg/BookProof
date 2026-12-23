@@ -15,6 +15,19 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     internal Func<string, string, Task<string?>>? SavePath { get; set; }
     internal Func<ReviewProject, string, Task>? SaveProject { get; set; }
+
+    /// <summary>Every save of a project waits from now on until the returned source has its result.</summary>
+    internal TaskCompletionSource HoldSaves()
+    {
+        TaskCompletionSource gate = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        SaveProject = async ( project, path ) =>
+        {
+            await gate.Task;
+            await project.SaveAsync( path );
+        };
+        return gate;
+    }
+
     internal Func<Book, string, IEnumerable<string?>, Task>? WriteRevision { get; set; }
     internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? WriteReport { get; set; }
 

@@ -43,7 +43,7 @@ public sealed partial class PreparationChecks
         var path = Path.Combine( TempDirectory, "damaged-rules.bookproof" );
         Pump( studio.Session.Project.SaveAsync( path ) );
 
-        var read = new WorkspaceFiles( new StudioOptions().Pdf ).ReadProjectAsync( path, CancellationToken.None );
+        var read = new WorkspaceFiles( new StudioOptions().Pdf ).ReadProjectAsync( path, null, CancellationToken.None );
         Pump( read );
         Assert.True( read.Result.Project.Workspace is { CssTransformRules: null } workspace && workspace.TextTransformRules == kept,
             "A damaged rules file reached the workspace, or a readable one was dropped" );

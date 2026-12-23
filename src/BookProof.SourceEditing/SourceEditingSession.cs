@@ -37,8 +37,10 @@ public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
     }
 
     internal static bool HasMarkupEditor( EditingSession session, Func<BookSide, string, bool> hasEditor ) =>
-        session.Workspace is { ActivePath: { } path } state && ( state.Editor != EditorView.Design || state.ViewBeside( BookSide.Revision, path ) is not null ) &&
-        RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
+        session.Workspace is { ActivePath: { } path } state && ShowsCode( state, BookSide.Revision, path ) && RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
+
+    /// <summary>Whether a document shows its Code where the reader works: in the pane, or beside it (#623).</summary>
+    private static bool ShowsCode( WorkspaceState state, BookSide side, string path ) => state.Editor != EditorView.Design || state.ViewBeside( side, path ) is not null;
 
     internal static bool RevisionXhtml( EditingSession session ) => session.Workspace.ActiveSide == BookSide.Revision &&
         session.Project.After?.FindDocument( session.Workspace.ActivePath ) is not null;
@@ -68,7 +70,7 @@ public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
             return text( "WorkspaceNotIncluded" );
         var state = session.Workspace;
         var side = state.ActiveSide;
-        if ( state.Editor == EditorView.Design || state.ActivePath is not { } path || !hasEditor( side, path ) ||
+        if ( state.ActivePath is not { } path || !ShowsCode( state, side, path ) || !hasEditor( side, path ) ||
             ActiveResource( session.BookFor( side ), path ) is not { } resource )
             return text( "UseCodeOrSplitInATextualBookResource" );
         if ( command.ChangesFolds )

@@ -8,7 +8,7 @@ public sealed partial class ReviewWorkflow
 
     public CorrectionPanel Correction { get; } = new( names,
         host.State.Mode == WorkMode.Compare,
-        Row( host.Command( ReviewCommands.Restore, ReviewText.RestoreOriginal, "restore", false ),
+        WrappingRow( host.Command( ReviewCommands.Restore, ReviewText.RestoreOriginal, "restore", false ),
             host.Command( ReviewCommands.Apply, ReviewText.ApplyNext, "apply-next", true ),
             host.Command( ChangeQueueCommands.Reviewed, ReviewText.MarkReviewed, "reviewed", false ) ) );
 
@@ -68,7 +68,8 @@ public sealed partial class ReviewWorkflow
     /// <summary>States how many changes the list shows and whether the comparison still describes the book.</summary>
     public void ShowCurrency()
     {
-        host.Changes.ShowCurrency( Comparison?.Changes.Count ?? 0, DraftsPending, Comparison is not null && !Current, host.DraftSummary );
+        var comparable = Comparison is not null || host.Session.Project is { Before: not null, After: not null };
+        host.Changes.ShowCurrency( Comparison?.Changes.Count ?? 0, DraftsPending, comparable && !Current, host.DraftSummary );
         RefreshAvailability();
     }
 

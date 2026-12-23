@@ -11,7 +11,8 @@ public interface IProjectInputHost<TScan> where TScan : class
     EditingSession Session { get; }
     bool Closed { get; }
 
-    Task<( ReviewProject Project, TScan? Pdf )> ReadProjectAsync( string path, CancellationToken ct );
+    /// <summary>Reads a project. The file <paramref name="scan"/> holds the scan of a recovered project and is null when the project holds its scan itself.</summary>
+    Task<( ReviewProject Project, TScan? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct );
 
     Task<ConfirmationChoice> UnsavedProjectAsync();
 
@@ -146,7 +147,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
 
         var currentSession = Session;
-        var ( project, pdf ) = await host.ReadProjectAsync( path, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+        var ( project, pdf ) = await host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
         if ( confirmReplacement && !await ConfirmReplacementAsync( request ) || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )

@@ -111,7 +111,6 @@ public static partial class SourceIndex
             elements.Where( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, type ) );
     }
 
-    /// <summary>Where a new entry goes: the end of the index's entry list, else the end of the index section, else the end of the body.</summary>
     /// <summary>The index section of a document and its entry list, either of which may be absent.</summary>
     private static ( SourceElement? Section, SourceElement? List ) IndexParts( string source, CancellationToken ct )
     {
@@ -121,6 +120,7 @@ public static partial class SourceIndex
         return ( section, list );
     }
 
+    /// <summary>Where a new entry goes: the end of the index's entry list, else the end of the index section, else the end of the body.</summary>
     private static int Container( string source, CancellationToken ct )
     {
         var ( section, list ) = IndexParts( source, ct );

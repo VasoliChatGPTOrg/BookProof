@@ -20,7 +20,13 @@ publishing decisions are unchanged.
    so adding an overload invalidates inspection even when old edges did not mention it.
 4. Only the analysis fingerprint normalizes the reference MVID and the SDK informational version's exact Git suffix.
    Files, assembly versions, NuGet provenance and verification receipts retain their original values. Missing compiler
-   inputs, failed binding, detected reflection or dynamic dispatch, extra files, XAML and generated source prevent reuse.
+   inputs, failed binding, detected reflection or dynamic dispatch, XAML and unrecognized generated or additional files prevent reuse.
+   Local RESX files require the verified catalog generator and exactly one expected accessor per catalog.
+   The only permitted companion output is RegexGenerator.g.cs under the SDK generator directory. The compiler
+   must reference exactly one matching analyzer from the current .NET reference pack. The context includes
+   the analyzer, RESX and generated source bytes. A missing accessor, extra generator output or an analyzer
+   with the same filename outside that pack forces fresh inspection. Runs 2596 and 2606 recorded fallback for
+   this combination. Those records cannot supply a hit. The first new index requires fresh analysis.
    The syntax graph alone cannot authorize a hit. Only the current module is loaded for analysis.
 5. The trusted main worker saves an index and a zero-finding SARIF result after successful package promotion. The
    Actions key binds the exact record bytes to the module. A restored record needs the matched key, the expected owner,

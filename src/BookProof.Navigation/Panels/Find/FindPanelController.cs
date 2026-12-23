@@ -84,11 +84,10 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         bool Current() => !host.Closed && ReferenceEquals( ActiveFind, find ) && ReferenceEquals( Session.Project.After, book );
     }
 
-    /// <summary>Follows the panel and the queue of changes. F3 moves through the results wherever the focus is in the workspace.</summary>
-    public void Attach( Control workspace, ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
+    /// <summary>Follows the panel and the queue of changes.</summary>
+    public void Attach( ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
     {
         panel.Attach( () => Queue( true ), execute );
-        workspace.AddHandler( InputElement.KeyDownEvent, MoveThroughResults, RoutingStrategies.Tunnel, true );
         changeFilter.SelectionChanged += ( _, _ ) =>
         {
             if ( panel.Scope == FindScope.Changes )
@@ -104,6 +103,12 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
                 panel.Query = text;
             }
         };
+    }
+
+    /// <summary>F3 moves through the results wherever the focus is in a window of the workspace.</summary>
+    public void AttachKeys( Control window, Action<string> execute )
+    {
+        window.AddHandler( InputElement.KeyDownEvent, MoveThroughResults, RoutingStrategies.Tunnel, true );
         return;
 
         void MoveThroughResults( object? sender, KeyEventArgs e )

@@ -25,6 +25,8 @@ public sealed class PageListDialog : DialogView
     {
         _request = request;
         _entries = [ .. request.Entries ];
+        CanResize = true;
+        Classes.Add( StudioClasses.PackageListDialog );
         Title = EpubStructureText.RibbonPageList;
         _summary = Forms.Register( "PageListSummary", WrappedText( string.Empty ) );
         _apply = Forms.Register( "PageListApply", Forms.PrimaryButton( EpubStructureText.ApplyPageList, () => _entries.ToImmutableArray() ) );
@@ -69,7 +71,7 @@ public sealed class PageListDialog : DialogView
                 _entries.RemoveAt( position );
                 Rebuild();
             } );
-            _rows.Children.Add( Row( label, target, remove ) );
+            _rows.Children.Add( InColumns( "PageList.Columns", StudioClasses.InlineRow, label, target, remove ) );
             if ( rows[ index ].Problem is { } problem )
             {
                 _rows.Children.Add( Forms.Register( "PageListProblem-" + index, WrappedText( problem ) ) );

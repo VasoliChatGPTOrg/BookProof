@@ -1,3 +1,6 @@
+using System.Buffers.Binary;
+using System.IO.Compression;
+
 namespace Vipl.BookProof.TestFixtures;
 
 // #643. Shared document-only inputs deliberately have no project or workspace dependencies.
@@ -29,4 +32,37 @@ public abstract class DocumentFixtures
     protected static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );
 
     protected static string[] ElementIds( XContainer xml ) => [ .. xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ) ];
+
+    /// <summary>
+    /// An archive of the entries in memory. Where a length is given, the directory of the archive declares it instead of the real one, as a damaged
+    /// or malicious file does (#513).
+    /// </summary>
+    protected static async Task<byte[]> ArchiveAsync( params ( string Name, byte[] Content, uint? Declared )[] entries )
+    {
+        const int declaredLength = 24;
+        using var stream = new MemoryStream();
+        await using ( var zip = new ZipArchive( stream, ZipArchiveMode.Create, true ) )
+        {
+            foreach ( var ( name, content, _ ) in entries )
+            {
+                await using var entry = await zip.CreateEntry( name, CompressionLevel.Fastest ).OpenAsync();
+                await entry.WriteAsync( content );
+            }
+        }
+
+        var archive = stream.ToArray();
+        var record = 0;
+        foreach ( var ( _, _, declared ) in entries )
+        {
+            record += archive.AsSpan( record ).IndexOf( "PK\u0001\u0002"u8 );
+            if ( declared is { } length )
+            {
+                BinaryPrimitives.WriteUInt32LittleEndian( archive.AsSpan( record + declaredLength ), length );
+            }
+
+            record ++;
+        }
+
+        return archive;
+    }
 }

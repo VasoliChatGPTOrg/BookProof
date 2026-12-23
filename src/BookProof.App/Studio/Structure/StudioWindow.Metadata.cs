@@ -60,8 +60,6 @@ public sealed partial class StudioWindow
 
         public void Report( Exception failure, string operation, string context ) => Window.ShowOperationFailure( failure, operation, context );
 
-        public void FollowUp( string command ) => Window.Activity.Track( Window.RunAfterCurrentCommandAsync( command ) );
-
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
             if ( !choice.Import )
@@ -69,7 +67,7 @@ public sealed partial class StudioWindow
                 return () => session.SetCoverAsync( choice.Path, null );
             }
 
-            var file = await Window.Storage.PickAsync( Window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
+            var file = await Window.PickLiveAsync( EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
             if ( file is null )
                 return null;
             var asset = await Window.Storage.ReadImageAsync( file, CancellationToken.None );

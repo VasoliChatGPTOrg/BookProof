@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -221,10 +222,10 @@ public static class StudioControls
         };
     }
 
-    /// <summary>The caption of a group of property rows.</summary>
     /// <summary>A caption in the capitals of the interface language, as section and source headings show it.</summary>
     public static string Capitals( string caption ) => caption.ToUpper( CultureInfo.CurrentUICulture );
 
+    /// <summary>The caption of a group of property rows.</summary>
     public static TextBlock PropertySection( string caption ) => Text( Capitals( caption ), StudioClasses.PropertySection );
 
     public static Control Labeled( string label, Control control )
@@ -261,6 +262,28 @@ public static class StudioControls
     }
 
     /// <summary>
+    /// Opens a menu below a control that stands for it, such as the button of a command. Avalonia opens a context menu only at a control it
+    /// belongs to, so the menu of another control belongs to <paramref name="anchor"/> until it closes (#63).
+    /// </summary>
+    public static void OpenMenu( ContextMenu menu, Control anchor )
+    {
+        if ( menu.IsOpen )
+            return;
+        var own = anchor.ContextMenu;
+        anchor.ContextMenu = menu;
+        menu.Closed += GiveBack;
+        // The request of the menu key, which lets the menu read its state first and which has no place of a pointer.
+        anchor.RaiseEvent( new ContextRequestedEventArgs() );
+        return;
+
+        void GiveBack( object? sender, RoutedEventArgs e )
+        {
+            menu.Closed -= GiveBack;
+            anchor.ContextMenu = own;
+        }
+    }
+
+    /// <summary>
     /// A horizontal row of the controls in order. The row only reads them, so an array of buttons or another derived control
     /// type is passed as the sequence it is, without a covariant conversion to an array of controls.
     /// </summary>
@@ -278,6 +301,37 @@ public static class StudioControls
         }
 
         return s;
+    }
+
+    /// <summary>A row with the spacing of <see cref="Row"/> that goes on below where the controls do not fit beside each other (#471).</summary>
+    public static WrapPanel WrappingRow( params IEnumerable<Control> controls )
+    {
+        var row = new WrapPanel
+        {
+            Classes = { StudioClasses.WrappingRow },
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        row.Children.AddRange( controls );
+        return row;
+    }
+
+    /// <summary>
+    /// The controls in order, one in each column that the layout metric <paramref name="columns"/> states, so a long value is cut in its
+    /// own column and moves no control after it out of the window. <paramref name="style"/> gives the space between the columns.
+    /// </summary>
+    public static Grid InColumns( string columns, string style, params Control[] controls )
+    {
+        Grid row = new()
+        {
+            ColumnDefinitions = StudioLayout.Columns( columns ),
+            Classes = { style }
+        };
+        for ( var column = 0; column < controls.Length; column ++ )
+        {
+            Place( row, controls[ column ], 0, column );
+        }
+
+        return row;
     }
 
     /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>

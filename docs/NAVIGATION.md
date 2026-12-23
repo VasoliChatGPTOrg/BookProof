@@ -39,7 +39,11 @@ it over. Off, followers show their target at once.
 
 Book comparisons diff regions of up to 4,000 tokens exactly. Larger regions are
 first split at words that occur once in each book, in their common order, so a
-whole-book comparison with many differences stays within seconds.
+whole-book comparison with many differences stays within seconds. A region without
+such a word is diffed exactly while at most 10,000 of its tokens differ. Beyond
+that it is one replaced passage: two texts with only common words in common have no
+alignment worth reading, and the time of an exact diff grows with the square of
+what differs (#63).
 
 Book-to-book alignment uses unique semantic IDs/text context and conservative
 range mapping. Code/Design use source-linked blocks and text, not proportional
@@ -67,6 +71,8 @@ The selected Changes item links Code/Design ranges, Correction, Inspector and th
 calibrated PDF page, honoring Manual/Locked groups. Queries, file grouping and
 review filters define the visible queue; Alt+Up/Down moves within it. Unapplied
 drafts keep committed comparisons visibly stale, without guessed range selection.
+Cancel ends a running comparison. A book that was just opened is shown then, and its
+change list stays empty and stale until the next refresh (#63).
 Comparison updates reuse unchanged hunks or recompute uniquely bounded regions,
 falling back to a full diff when repeats/options/baselines make reuse ambiguous.
 

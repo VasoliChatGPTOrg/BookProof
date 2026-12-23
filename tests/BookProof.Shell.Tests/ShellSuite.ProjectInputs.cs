@@ -62,10 +62,8 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "A superseded confirmation cannot discard a draft in the same project" ) ]
     public async Task StaleConfirmation()
     {
-        var host = new InputHost();
-        var reader = new ProjectInputs<string>( host, new FileWriteState() );
+        var ( host, reader, draft, pending ) = await ReaderWithDraftAsync();
         var session = host.Session;
-        var ( draft, pending ) = await AddPendingDraftAsync( session );
         using var operation = new LatestOperation();
         using var first = operation.Begin();
         var waiting = reader.ConfirmReplacementAsync( first );
@@ -75,6 +73,29 @@ public sealed partial class ShellSuite
         Assert.True( !await waiting && session.Dirty && draft.Modified && draft.Draft == pending );
         Assert.True( await reader.ConfirmReplacementAsync( next ) );
         Assert.True( !session.Dirty && !draft.Modified );
+    }
+
+    private static async Task<( InputHost Host, ProjectInputs<string> Reader, SourceBuffer Draft, string Pending )> ReaderWithDraftAsync()
+    {
+        var host = new InputHost();
+        var ( draft, pending ) = await AddPendingDraftAsync( host.Session );
+        return ( host, new( host, new FileWriteState() ), draft, pending );
+    }
+
+    // #513, and AGENTS.md ("Preserve originals ... valid and invalid drafts"): a book that is refused while it is read must not touch the open one.
+    [ AvaloniaFact( DisplayName = "A book that is refused while it is read leaves the open book and its draft as they are" ) ]
+    public async Task RefusedBookRead()
+    {
+        var ( host, reader, draft, pending ) = await ReaderWithDraftAsync();
+        var session = host.Session;
+        var book = session.Project.After;
+        using var operation = new LatestOperation();
+        using var request = operation.Begin();
+        var refusal = await Assert.ThrowsAsync<InvalidDataException>( () =>
+            reader.OpenBookAsync( BookSide.Revision, token => Book.LoadBytesAsync( "damaged.epub", [ 1, 2, 3 ], ct: token ), "damaged.epub", request ) );
+        Assert.NotEmpty( refusal.Message );
+        Assert.True( ReferenceEquals( session, host.Session ) && ReferenceEquals( book, session.Project.After ) && draft.Modified && draft.Draft == pending );
+        Assert.True( host is { Prompts: 0, Recent: null } );
     }
 
     // #651 and #648: loading a book can finish after a session switch or a more recent file picker request.
@@ -119,7 +140,7 @@ public sealed partial class ShellSuite
 
         public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
 
-        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
+        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct ) => throw new NotSupportedException();
 
         internal List<Func<bool>> Closures { get; } = [];
         internal int Prompts { get; private set; }

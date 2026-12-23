@@ -49,7 +49,14 @@ left/right/bottom, float, hide or pin. Context menus, View and command search ex
 keyboard alternatives. Floating windows keep the same live controls; closing one
 returns it to its original slot. Layout mutations preserve editors, valid/invalid
 drafts, directional selection, reading context and command ownership. File writes
-lock floating tools as well as docked inputs.
+lock floating windows as well as docked inputs.
+
+The window of a document or a panel takes the shortcuts of the workspace, and a
+command acts on the document in that window. While a dialog of the program asks, all
+its windows wait. The answer gives the keyboard back to the window that had it,
+also when one question follows another or the project was saved in between. A
+window that is floated gets the keyboard, and one that closes leaves it to the
+workspace.
 
 Edit/Compare/three-way layout slots store tool placement, visibility, selected tabs,
 floating bounds, panel/source widths, ribbon and nested Split proportions. Save

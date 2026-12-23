@@ -9,8 +9,7 @@ internal static class CrashReporting
     private static int _installed, _dispatcherInstalled;
 
     internal static string ApplicationDirectory { get; set; } = FindApplicationDirectory();
-    internal static string FallbackDirectory { get; set; } = Path.Combine(
-        Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "CrashReports" );
+    internal static string FallbackDirectory { get; set; } = Path.Combine( UserData.Folder, "BookProof", "CrashReports" );
 
     internal static DiagnosticReports Reports { get; } = new( () => ApplicationVersion,
         () => [ ApplicationDirectory, FallbackDirectory, Path.Combine( Path.GetTempPath(), "BookProof", "CrashReports" ) ] );

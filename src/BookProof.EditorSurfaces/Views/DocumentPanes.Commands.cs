@@ -52,6 +52,19 @@ public sealed partial class DocumentPanes
         return row;
     }
 
+    /// <summary>
+    /// A header too narrow for all its commands, as half of a phone is, keeps the choices of its view (#471). The comparison and the
+    /// maximized editor are on the ribbon as well.
+    /// </summary>
+    private void FitModes( StackPanel modes, double width )
+    {
+        var wide = width >= StudioLayout.Number( "SourcePane.AllModesFrom", host.Theme );
+        foreach ( var command in modes.Children.Where( item => item is not ToggleButton ) )
+        {
+            command.IsVisible = wide;
+        }
+    }
+
     /// <summary>One of the choices between Code, Split and Design in the header of a view. It shows the state of the view, which is built again with the choice.</summary>
     internal static ToggleButton EditorChoice( string name, string title, string icon, EditorView view, bool shown, Action choose )
     {

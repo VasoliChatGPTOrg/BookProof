@@ -173,7 +173,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton<IExternalLinks, ExternalLinks>();
         services.AddSingleton( _ => PlatformPrinters.Create() );
-        FullStudioModules.Manifest.RegisterPreferences( services, Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
+        FullStudioModules.Manifest.RegisterPreferences( services, UserData.Folder );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         foreach ( var register in FullStudioModules.HostRegistrations )
         {

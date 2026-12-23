@@ -61,7 +61,7 @@ public sealed class ChangesPanel : ToolPanel
         Children.Add( _count = Named( "StudioChangeCount", Heading( ControlsText.Changes ) ) );
         Place( this, Query = Named( "StudioChangeSearch", Field( ReviewText.SearchChanges ) ), 1 );
         Place( this,
-            Row( glyph( "filter" ),
+            WrappingRow( glyph( "filter" ),
                 Filter = Named( "StudioReviewFilter",
                     Choice( ReviewText.ReviewFilter,
                         new ViewChoice<ChangeFilter>( ChangeFilter.All, ReviewText.AllChangesFilter ),

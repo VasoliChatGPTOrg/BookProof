@@ -6,10 +6,10 @@ namespace Vipl.BookProof.Formatting;
 /// <summary>A named color palette carried beside a design: paper, text, heading, accent and link colors.</summary>
 public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colors );
 
-/// <summary>A portable book design: the definition's name and styles, and an independent optional palette.</summary>
 /// <summary>What importing a design file adds: the definition under a name that collides with nothing, and the name it replaced if any.</summary>
 public sealed record BookDesignImport( BookTheme Design, BookDesignPalette? Palette, string? CollidedName );
 
+/// <summary>A portable book design: the definition's name and styles, and an independent optional palette.</summary>
 public sealed record BookDesignDocument( string Format, int Version, string Name, ImmutableArray<NamedStyleSnapshot> Styles, BookDesignPalette? Palette = null );
 
 /// <summary>

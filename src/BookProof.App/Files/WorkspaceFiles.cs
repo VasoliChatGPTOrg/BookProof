@@ -7,12 +7,12 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
     internal static Task<Book> ReadBookAsync( string path, CancellationToken cancellationToken )
         => Task.Run( () => Book.LoadAsync( path, cancellationToken ), cancellationToken );
 
-    internal async Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken cancellationToken )
+    internal async Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken cancellationToken )
     {
 #if BOOKPROOF_REFERENCES
-        var project = await Task.Run( () => ReferenceProject.LoadAsync( path, cancellationToken ), cancellationToken );
+        var project = await Task.Run( () => ReferenceProject.LoadAsync( path, scan, cancellationToken ), cancellationToken );
 #else
-        var project = await Task.Run( () => ReviewProject.LoadAsync( path, cancellationToken ), cancellationToken );
+        var project = await Task.Run( () => ReviewProject.LoadAsync( path, scan, cancellationToken ), cancellationToken );
 #endif
 
         // Core carries the saved rules files and automation plan as text; their owner drops one that no longer reads (#585, #598).

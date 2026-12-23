@@ -16,15 +16,22 @@ public sealed partial class ReviewProject
 
     private sealed record BookEntries( string Content, string Assets );
 
-    public Task SaveAsync( string path, CancellationToken cancellationToken = default )
+    public Task SaveAsync( string path, CancellationToken cancellationToken = default ) => SaveAsync( path, PdfContent, cancellationToken );
+
+    /// <summary>
+    /// Saves the project without the bytes of its scan, for a caller that keeps them in a file of their own.
+    /// <see cref="LoadAsync(string, string?, CancellationToken)"/> joins the two again.
+    /// </summary>
+    public Task SaveWithoutScanAsync( string path, CancellationToken cancellationToken = default ) => SaveAsync( path, default, cancellationToken );
+
+    private Task SaveAsync( string path, ImmutableArray<byte> pdf, CancellationToken cancellationToken )
     {
         cancellationToken.ThrowIfCancellationRequested();
         path = ValidateSaveDestination( path );
 
         var before = Before is { } original ? BookSnapshot.Capture( original, cancellationToken ) : null;
         var after = After is { } revision ? BookSnapshot.Capture( revision, cancellationToken ) : null;
-        var pdf = PdfContent;
-        var workspace = WorkspaceState.Restore( Workspace, Before, After, !pdf.IsDefault );
+        var workspace = WorkspaceState.Restore( Workspace, Before, After, !PdfContent.IsDefault );
         var manifest = new ProjectManifest( CurrentVersion,
             Before?.Name,
             After?.Name,
@@ -74,7 +81,10 @@ public sealed partial class ReviewProject
             cancellationToken );
     }
 
-    public static async Task<ReviewProject> LoadAsync( string path, CancellationToken cancellationToken = default )
+    public static Task<ReviewProject> LoadAsync( string path, CancellationToken cancellationToken = default ) => LoadAsync( path, null, cancellationToken );
+
+    /// <summary>Loads a project whose scan is in the file <paramref name="scan"/> when <see cref="SaveWithoutScanAsync"/> wrote it, or in the project when that is null.</summary>
+    public static async Task<ReviewProject> LoadAsync( string path, string? scan, CancellationToken cancellationToken )
     {
         cancellationToken.ThrowIfCancellationRequested();
         await using var archive = await ZipFile.OpenReadAsync( path, cancellationToken ).ConfigureAwait( false );
@@ -95,7 +105,9 @@ public sealed partial class ReviewProject
             _additionalSettings = manifest.AdditionalSettings,
             Before = await reader.ReadBookAsync( manifest.BeforeName, OriginalEntries, manifest.Version ).ConfigureAwait( false ),
             After = await reader.ReadBookAsync( manifest.AfterName, RevisionEntries, manifest.Version ).ConfigureAwait( false ),
-            PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
+            PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( scan is null
+                ? await reader.ReadAsync( PdfEntry ).ConfigureAwait( false )
+                : await File.ReadAllBytesAsync( scan, cancellationToken ).ConfigureAwait( false ) )
         };
         RestoreWorkspace( project, path, manifest.Workspace );
         await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
@@ -197,9 +209,7 @@ public sealed partial class ReviewProject
 
             _consumed.Add( name );
             await using var stream = await entry.OpenAsync( cancellationToken ).ConfigureAwait( false );
-            using var memory = new MemoryStream();
-            await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
-            return memory.ToArray();
+            return await DeclaredContent.ReadAsync( stream, entry.Length, name, cancellationToken ).ConfigureAwait( false );
         }
 
         internal async Task ReadAttachmentsAsync( Dictionary<string, ImmutableArray<byte>> attachments )
