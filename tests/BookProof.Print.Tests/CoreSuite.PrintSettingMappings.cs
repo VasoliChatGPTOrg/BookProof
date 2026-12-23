@@ -23,6 +23,8 @@ public sealed partial class CoreSuite
     // removeFirstImage and altFromMetadata, and PrintOutputFakeMargins fakeMargins, to the output copy; startXpath waited for
     // #453 until #690 applied it too (PrintOutputStructure marks the reading start, the PDF opens there), so its check now
     // expects it applied. PrintInputEncoding applies the encoding override (#451) to the output copy.
+    // Issue #418 ("print ranges"): an output writes the pages PrintOutputRange reads from range and rangeCustom, so both are
+    // applied and their notices are gone.
     [ Fact( DisplayName = "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue" ) ]
     public void SettingCoverage()
     {
@@ -46,7 +48,8 @@ public sealed partial class CoreSuite
             PrintNoteSettings.SettingKeys,
             PrintRunningSettings.SettingKeys,
             PrintPdfSettings.SettingKeys,
-            PrintImpositionSettings.SettingKeys ];
+            PrintImpositionSettings.SettingKeys,
+            PrintOutputRange.SettingKeys ];
         var applied = mappings.SelectMany( keys => keys ).Except( PrintPdfSettings.UnappliedKeys, StringComparer.Ordinal ).ToHashSet( StringComparer.Ordinal );
         // A toggle that hands an applied setting to the book or the device takes effect through the resolver.
         applied.UnionWith( PrintSettingRegistry.All.Where( definition => applied.Contains( definition.Key ) ).SelectMany( definition => new[] { definition.YieldsToDocumentWhen, definition.YieldsToDeviceWhen } ).OfType<string>() );

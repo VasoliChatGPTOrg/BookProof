@@ -57,6 +57,9 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
 
     private ( PrintBeforeSource Source, PrintArtifacts Print )? _laidOutBefore;
 
+    /// <summary>The project's profile read last and the part of it that a print is laid out from; none where there is no readable one.</summary>
+    private ( string? Stored, string? Layout ) _laidOutProfile;
+
     /// <summary>What the print compared with depends on: what it is, the book it prints with its versions and drafts, and the profile it is laid out with.</summary>
     private readonly record struct PrintBeforeSource( EditingSession Session, PrintComparisonBasis Basis, Book Book, long Resources, long Documents, int Drafts, string Profile );
 
@@ -134,6 +137,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             return;
         }
 
+        PrintPreview.ShowRange( PrintOutputRange.Read( PrintSettings.Profile ) );
         var session = Session;
         var source = PrintSourceStamp();
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
@@ -302,18 +306,18 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         if ( session.Project.After is null )
             return null;
 
-        var earlier = PrintSettings.LastChange;
+        var earlier = PrintSettings.LastLayoutChange;
         switch ( PrintComparison.BasisFor( session.Project.Before is not null, earlier is not null ) )
         {
             case PrintComparisonBasis.Original:
                 var original = session.Project.Before!;
                 return new( new( session, PrintComparisonBasis.Original, original, original.Resources.Revision, original.AllDocuments.Sum( document => document.Revision ), 0,
-                    PrintProfileFile.Serialize( PrintSettings.Profile ) ),
+                    LayoutOf( PrintSettings.Profile ) ),
                     PrintSettings.Profile,
                     PrintSetupText.PrintCompareBeforeOriginal );
             case PrintComparisonBasis.EarlierProfile:
                 var ( _, book, resources, documents, drafts, _ ) = PrintSourceStamp();
-                return new( new( session, PrintComparisonBasis.EarlierProfile, book!, resources, documents, drafts, PrintProfileFile.Serialize( earlier!.Before ) ),
+                return new( new( session, PrintComparisonBasis.EarlierProfile, book!, resources, documents, drafts, LayoutOf( earlier!.Before ) ),
                     earlier.Before,
                     ControlsText.Format( PrintSetupText.PrintCompareBeforeProfile, earlier.Description ) );
             default:
@@ -321,15 +325,35 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         }
     }
 
-    /// <summary>What a print of the revision depends on, as it stands now: the book, its resources, documents and drafts, and the profile.</summary>
+    /// <summary>
+    /// What a print of the revision depends on, as it stands now: the book, its resources, documents and drafts, and the profile
+    /// without the range of pages an output writes, which the layout does not read (#418).
+    /// </summary>
     private ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) PrintSourceStamp()
     {
         var session = Session;
         if ( session.Project.After is not { } book )
             return default;
         var drafts = session.Buffers.Where( buffer => buffer.Modified ).Aggregate( 0, ( stamp, buffer ) => HashCode.Combine( stamp, buffer.Path, buffer.Revision ) );
-        return ( session, book, book.Resources.Revision, book.AllDocuments.Sum( document => document.Revision ), drafts, session.Workspace.PrintProfile );
+        return ( session, book, book.Resources.Revision, book.AllDocuments.Sum( document => document.Revision ), drafts, LayoutOf( session.Workspace.PrintProfile ) );
     }
+
+    /// <summary>
+    /// The part of the project's profile that a print is laid out from, read again only when that profile changed. A project without
+    /// one is laid out with the profile the inspector shows, which it keeps with the first setting that is stated: when that
+    /// is the range, the print is still the same.
+    /// </summary>
+    private string LayoutOf( string? stored )
+    {
+        if ( stored != _laidOutProfile.Stored )
+        {
+            _laidOutProfile = ( stored, PrintProfileFile.Restore( stored ) is { } profile ? LayoutOf( profile ) : null );
+        }
+
+        return _laidOutProfile.Layout ?? LayoutOf( PrintSettings.Profile );
+    }
+
+    private static string LayoutOf( PrintProfile profile ) => PrintProfileFile.Serialize( PrintOutputRange.Without( profile ) );
 
     /// <summary>Changes what the preview shows; the profile, the book and the print stay as they are.</summary>
     public void RunPrintPreviewCommand( PrintPreviewCommand command )

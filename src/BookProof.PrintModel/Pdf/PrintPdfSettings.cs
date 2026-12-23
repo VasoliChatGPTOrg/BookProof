@@ -30,6 +30,13 @@ public enum PrintDiagnosticsDetail
 }
 
 /// <summary>
+/// What the PDFs of one print say of themselves and how they are written: the document information of the output and the PDF settings of
+/// its profile. The sheets imposed from the pages (#688) and a part taken out of either (#418) follow the pages in this, so all of them
+/// say the same.
+/// </summary>
+public sealed record PrintPdfIdentity( PrintOutputMetadata Metadata, PrintPdfSettings Settings );
+
+/// <summary>
 /// The PDF settings of a print profile (#461, #596) as this version applies them: the format, whether links are written,
 /// whether the page contents are compressed, whether the file is tagged, the resolution and JPEG quality of images drawn
 /// smaller than their pixels, whether the stages of the conversion are kept for the diagnostics and how much those hold.

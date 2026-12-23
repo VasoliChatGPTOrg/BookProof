@@ -32,13 +32,12 @@ public sealed partial class StudioWindow
 
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
     {
-        var editors = Views[ buffer.Side ].Editors;
-        if ( !editors.ContainsKey( buffer.Path ) )
+        if ( Views.CodeInUse( State, buffer ) is null )
         {
             await SetActiveEditorAsync( EditorView.Code );
         }
 
-        SourceSelection.Replace( editors[ buffer.Path ], text, map );
+        SourceSelection.Replace( SourceSelectionHost.EditorFor( buffer ), text, map );
     }
 
     private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
@@ -103,7 +102,10 @@ public sealed partial class StudioWindow
 
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && Selections.ActiveHtml;
 
-    private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path );
+    /// <summary>The Code editor of the active source in which the reader works.</summary>
+    private NativeEditor? ActiveCode => ActiveBuffer is { } buffer ? Views.CodeInUse( State, buffer ) : null;
+
+    private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Session.FindBuffer( side, path ) is { } buffer && Views.CodeInUse( State, buffer ) is not null;
 
     private sealed class SourceCommandHost( StudioWindow window ) : FeatureHost( window ), ISourceCommandHost
     {
@@ -136,7 +138,7 @@ public sealed partial class StudioWindow
 
         public void UpdateStyleInspector() => Window.UpdateStyleInspector();
 
-        public NativeEditor? RevisionEditor( string path ) => Window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
+        public NativeEditor? RevisionEditor( string path ) => Session.FindBuffer( BookSide.Revision, path ) is { } buffer ? Window.Views.CodeInUse( State, buffer ) : null;
 
         public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => Window.Views.IsCurrent( buffer, editor );
 

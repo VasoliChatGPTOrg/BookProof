@@ -39,6 +39,12 @@ public sealed partial class StudioWindow
             Window.UpdateDocumentStatus();
         }
 
+        public void FollowCaret( SourceBuffer buffer, int offset )
+        {
+            Window.StyleInspector.SelectCodeParagraph( buffer, offset );
+            Window.UpdateDocumentStatus();
+        }
+
         public void Moved( BookSide side, bool code )
         {
             if ( code )

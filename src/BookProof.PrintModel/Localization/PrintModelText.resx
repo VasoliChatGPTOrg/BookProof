@@ -187,6 +187,18 @@ These files hold the print settings, the checks of the written PDF, its fonts, p
   <data name="PrintPublicationDateNotValid" xml:space="preserve">
     <value>The publication date “{0}” is not a date such as 2026-05-01. The PDF states no publication date.</value>
   </data>
+  <data name="PrintRangeEmpty" xml:space="preserve">
+    <value>The selected pages are not stated. Name them in the custom page range, such as 5-9, 12 or 20-, or choose all pages.</value>
+  </data>
+  <data name="PrintRangeNotReadable" xml:space="preserve">
+    <value>“{0}” in the custom page range names no pages. State page numbers and ranges, such as 5-9, 12 or 20-.</value>
+  </data>
+  <data name="PrintRangeOutsidePrint" xml:space="preserve">
+    <value>The custom page range “{0}” names no page of this print. Its last page is {1}.</value>
+  </data>
+  <data name="PrintRangePastEnd" xml:space="preserve">
+    <value>The custom page range “{0}” goes past the last page, {1}. The output ends with that page.</value>
+  </data>
   <data name="PrintRatingNotValid" xml:space="preserve">
     <value>The rating “{0}” is not a number of stars from 0 to {1}. The PDF states no rating.</value>
   </data>

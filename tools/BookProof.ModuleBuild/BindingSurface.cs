@@ -38,7 +38,7 @@ internal sealed record BindingSurface( string Configuration, Dictionary<string, 
             files.Add( name, PackageVerifier.Hash( path ) );
             var tree = CSharpSyntaxTree.ParseText( File.ReadAllText( path ) );
             var root = tree.GetCompilationUnitRoot();
-            if ( !root.ContainsDirectives && root.Members is [ BaseNamespaceDeclarationSyntax declaration ] )
+            if ( root is { ContainsDirectives: false, Members: [ BaseNamespaceDeclarationSyntax declaration ] } )
             {
                 namespaces.Add( name, declaration.Name.ToString() );
             }

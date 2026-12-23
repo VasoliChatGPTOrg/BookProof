@@ -326,22 +326,39 @@ public sealed partial class ShellChecks
         var find = Find<TextBox>( studio, "StudioFind" );
         Execute( studio, "tool:float:find" );
         var window = dock.FloatingWindow( "find" )!;
-        ( window.Width, window.Height ) = ( window.MinWidth, window.MinHeight );
-        window.UpdateLayout();
+        PlaceWindow( window, studio.PointToScreen( new( 60, studio.Bounds.Height / 2 ) ) );
         var name = window.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( StudioClasses.DockTitle ) );
-        foreach ( var aside in new Point[] { new( window.Bounds.Width - 10, window.Bounds.Height - 10 ), new( studio.Bounds.Width + 100, 300 ) } )
+        foreach ( var aside in new[] { window.PointToScreen( new( window.Bounds.Width - 10, window.Bounds.Height - 10 ) ), studio.PointToScreen( new( studio.Bounds.Width + 100, 300 ) ) } )
         {
             Drag( window, name, aside, () => Assert.Null( dock.DropPreviewRegion ) );
             Assert.True( ReferenceEquals( window, dock.FloatingWindow( "find" ) ), $"A drop at {aside} took the panel out of its window" );
         }
 
-        Drag( window, name, new( studio.Bounds.Width - 30, studio.Bounds.Height / 2 ), () => Assert.Equal( DockRegion.Right, dock.DropPreviewRegion ) );
+        var stood = window.CaptureBounds();
+        Drag( window, name, studio.PointToScreen( new( studio.Bounds.Width - 30, studio.Bounds.Height / 2 ) ), () => Assert.Equal( DockRegion.Right, dock.DropPreviewRegion ) );
         Assert.True( !dock.IsFloating( "find" ) && dock.RegionFor( "find" ) == DockRegion.Right && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ), "The panel did not return to the side" );
+        Execute( studio, "tool:float:find" );
+        StandsAt( stood, dock.FloatingWindow( "find" )! );
     }
 
-    /// <summary>Drags something by its middle. All windows of the headless platform begin at one point of the screen, so a point of the workspace is the same point of its other windows.</summary>
-    private static void Drag( Window window, Control handle, Point to, Action over )
+    /// <summary>Gives a window its smallest size at a place of the screen.</summary>
+    private static void PlaceWindow( Window window, PixelPoint place )
     {
+        ( window.Width, window.Height, window.Position ) = ( window.MinWidth, window.MinHeight, place );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void StandsAt( FloatingToolBounds expected, FloatingToolWindow window )
+    {
+        Dispatcher.UIThread.RunJobs();
+        var actual = window.CaptureBounds();
+        Assert.Equal( ( expected.X, expected.Y, expected.Width, expected.Height ), ( actual.X, actual.Y, actual.Width, actual.Height ) );
+    }
+
+    /// <summary>Drags something in a window by its middle to a place of the screen.</summary>
+    private static void Drag( Window window, Control handle, PixelPoint place, Action over )
+    {
+        var to = window.PointToClient( place );
         window.MouseDown( handle.TranslatePoint( new( handle.Bounds.Width / 2, handle.Bounds.Height / 2 ), window )!.Value, MouseButton.Left );
         window.MouseMove( to );
         Dispatcher.UIThread.RunJobs();

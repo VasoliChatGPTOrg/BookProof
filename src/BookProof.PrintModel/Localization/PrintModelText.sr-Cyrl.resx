@@ -188,6 +188,18 @@
   <data name="PrintPublicationDateNotValid" xml:space="preserve">
     <value>Датум издања „{0}“ није датум као што је 2026-05-01. PDF не наводи датум издања.</value>
   </data>
+  <data name="PrintRangeEmpty" xml:space="preserve">
+    <value>Изабране стране нису наведене. Наведите их у прилагођеном опсегу страна, на пример 5-9, 12 или 20-, или изаберите све стране.</value>
+  </data>
+  <data name="PrintRangeNotReadable" xml:space="preserve">
+    <value>„{0}“ у прилагођеном опсегу страна не наводи стране. Наведите бројеве страна и опсеге, на пример 5-9, 12 или 20-.</value>
+  </data>
+  <data name="PrintRangeOutsidePrint" xml:space="preserve">
+    <value>Прилагођени опсег страна „{0}“ не наводи ниједну страну ове штампе. Последња страна је {1}.</value>
+  </data>
+  <data name="PrintRangePastEnd" xml:space="preserve">
+    <value>Прилагођени опсег страна „{0}“ прелази последњу страну, {1}. Излаз се завршава том страном.</value>
+  </data>
   <data name="PrintRatingNotValid" xml:space="preserve">
     <value>Оцена „{0}“ није број звездица од 0 до {1}. PDF не наводи оцену.</value>
   </data>

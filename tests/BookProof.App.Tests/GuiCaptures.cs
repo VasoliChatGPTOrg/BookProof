@@ -4,9 +4,11 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed class GuiCaptures
 {
     private readonly GuiCaptureReport _report;
+    private readonly string? _only;
+    private int _passed;
     private int _failed;
 
-    private GuiCaptures( string output ) => _report = new( output );
+    private GuiCaptures( string output, string? only = null ) => ( _report, _only ) = ( new( output ), only );
 
     /// <summary>Renders the ribbon, its galleries and the definition editors.</summary>
     internal static int RenderRibbon( string output )
@@ -16,10 +18,13 @@ internal sealed class GuiCaptures
         return captures.Complete();
     }
 
-    /// <summary>Renders the documented surfaces and every ribbon tab with a manifest and control reports.</summary>
-    internal static int RenderAll( string output )
+    /// <summary>
+    /// Renders the documented surfaces and every ribbon tab with a manifest and control reports; with <paramref name="only"/>, for a look
+    /// at one surface while it is worked on, just the captures whose description holds that text.
+    /// </summary>
+    internal static int RenderAll( string output, string? only = null )
     {
-        GuiCaptures captures = new( output );
+        GuiCaptures captures = new( output, only );
         captures.RibbonSurfaces();
         captures.Capture<ShellChecks>( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme", ( checks, report ) => checks.CaptureRibbonTabs( report ) );
         captures.Capture<ReferenceChecks>( "The reference import preview renders at the documented workspace widths and themes", ( checks, report ) => checks.CaptureReferenceImport( report ) );
@@ -53,6 +58,7 @@ internal sealed class GuiCaptures
         captures.Capture<PrintChecks>( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width", ( checks, report ) => checks.CapturePrintComparison( report ) );
         captures.Capture<PrintChecks>( "What preparing a print changed is listed below its pages and in its dialog in each application theme and width", ( checks, report ) => checks.CapturePrintChanges( report ) );
         captures.Capture<PrintChecks>( "The facing pages of a right-to-left book render beside its binding edge in each application theme", ( checks, report ) => checks.CapturePrintRightToLeft( report ) );
+        captures.Capture<PrintChecks>( "The print preview marks the pages outside the output range beside the inspector's fields for it in each application theme", ( checks, report ) => checks.CapturePrintOutputRange( report ) );
         captures.Capture<ProofingChecks>( "The proofing findings panel with statuses and suggestion choices renders in each application theme", ( checks, report ) => checks.CaptureProofingFindings( report ) );
         captures.Capture<ProofingChecks>( "The shared Problems table renders accessibility and validation rows across themes and widths", ( checks, report ) => checks.CaptureAccessibilityProblems( report ) );
         captures.Capture<ReferenceChecks>( "The citation style dialog with a note style preview and its findings renders in each application theme", ( checks, report ) => checks.CaptureCitationStyle( report ) );
@@ -69,12 +75,16 @@ internal sealed class GuiCaptures
 
     private void Capture<TChecks>( string description, Action<TChecks, GuiCaptureReport> render ) where TChecks : GuiSuite, new()
     {
+        if ( _only is not null && !description.Contains( _only, StringComparison.OrdinalIgnoreCase ) )
+            return;
+
         try
         {
             using ( TChecks checks = new() )
             {
                 render( checks, _report );
             }
+            _passed ++;
             Console.WriteLine( "PASS " + description );
         }
         catch ( Exception error )
@@ -87,6 +97,11 @@ internal sealed class GuiCaptures
     private int Complete()
     {
         _report.Save();
-        return _failed == 0 ? 0 : 1;
+        if ( _passed + _failed == 0 )
+        {
+            Console.WriteLine( "No capture is described with: " + _only );
+        }
+
+        return _failed == 0 && _passed > 0 ? 0 : 1;
     }
 }

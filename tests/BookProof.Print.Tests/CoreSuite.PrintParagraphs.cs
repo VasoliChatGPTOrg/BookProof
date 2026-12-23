@@ -169,7 +169,9 @@ public sealed partial class CoreSuite
     // laid-out page are the line height the settings decide, in points, against a book that states its own.
     private static Task<PrintOutput> PrintParagraphBook( Book source, PrintProfile profile ) => PrintOnA6( source, PrintProfiles.Set( profile, "sourceCss", PrintSettingValue.Of( true ) ) );
     /// <summary>The print of a book on A6 paper with the profile's other settings.</summary>
-    private static Task<PrintOutput> PrintOnA6( Book source, PrintProfile profile ) => BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ), cancellationToken: TestContext.Current.CancellationToken );
+    private static Task<PrintOutput> PrintOnA6( Book source, PrintProfile profile, params ImmutableArray<PrintBundledFont> fonts ) =>
+        BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ), fonts,
+            TestContext.Current.CancellationToken );
     /// <summary>The print of a book on A6 paper with one stated line height and no space between paragraphs, so that lines can be counted and measured.</summary>
     private static Task<PrintOutput> PrintLinesOnA6( Book source, ( string Key, object Value ) lineHeight, ( string Key, object Value )[] settings ) => PrintOnA6( source, PrintProfileStating( [ lineHeight, ( "noParaSpace", true ), .. settings ] ) );
     /// <summary>Whether the registry defines every one of the settings a style reads.</summary>

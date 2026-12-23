@@ -69,7 +69,7 @@ internal static class CompilerIndex
             context.Append( '\0' ).Append( path ).Append( '\0' ).Append( PackageVerifier.Hash( path ) );
         }
         var generated = Path.Combine( directory, "generated" );
-        string[] files = Directory.Exists( generated ) ? Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories ) : [];
+        var files = Directory.Exists( generated ) ? Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories ) : [];
         var catalogs = hasCatalogGenerator && OnlyCatalogs( project, generated, arguments.AdditionalFiles.Select( file => file.Path ), files );
         if ( arguments.AdditionalFiles.Length > 0 && !catalogs || Directory.EnumerateFiles( project, "*.axaml", SearchOption.AllDirectories ).Any()
             || Directory.EnumerateFiles( project, "*.xaml", SearchOption.AllDirectories ).Any() )

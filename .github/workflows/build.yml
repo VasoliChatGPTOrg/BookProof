@@ -941,21 +941,21 @@ jobs:
           REUSE: ${{ !inputs.rebuild_modules && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         with:
           script: |
-            const {nativeEnvironment, nativePlan} = require('./.github/actions/verification-summary/contracts.cjs');
+            const {nativeEnvironment, nativePlan, nativeBatches} = require('./.github/actions/verification-summary/contracts.cjs');
             const {modules} = require('./.bookproof/modules/composition.lock.json');
             const suites = JSON.parse(process.env.SUITES);
             const list = key => github.paginate('GET /repos/{owner}/{repo}/actions/caches',
               {...context.repo, ref: 'refs/heads/main', key, per_page: 100});
             const pending = await nativePlan(suites, modules, await nativeEnvironment(exec),
               process.env.REUSE === 'true' ? list : null, () => core.info('Cache inventory unavailable. Scheduling every suite.'));
-            core.setOutput('matrix', pending);
+            core.setOutput('matrix', nativeBatches(pending));
             core.setOutput('pending', pending.length > 0);
             await core.summary.addHeading('macOS module tests', 3)
               .addTable([['Module', 'Verification'].map(data => ({data, header: true})),
                 ...suites.map(suite => [suite.module, pending.includes(suite) ? 'Scheduled' : 'Verified on this image'])]).write();
 
   module-macos:
-    name: Module package tests (macOS · ${{ matrix.module }})
+    name: Module package tests (macOS · ${{ matrix.label }})
     needs: [prepare, module-builds, native-plan]
     # The same explicit guard as the inter-module tests: skipped module waves must not skip this job (#696, run 2370).
     if: ${{ !cancelled() && (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.prepare.result == 'success' && needs.prepare.outputs.has_macos_module_tests == 'true' && needs.module-builds.result == 'success' && needs.native-plan.result == 'success' && needs.native-plan.outputs.pending == 'true' }}
@@ -975,61 +975,31 @@ jobs:
         with:
           dotnet-version: '11.0.100'
       - uses: ./.github/actions/restore-module-composition
-      - name: Identify the native test environment
-        id: native
-        env:
-          SUITE: ${{ toJSON(matrix) }}
-        uses: actions/github-script@v9
+        id: packages
+      - name: Test ${{ matrix.suites[0].module }}
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && matrix.suites[0].module != '' }}
+        uses: ./.github/actions/native-suite
         with:
-          script: |
-            const {nativeEnvironment, nativeReceipt} = require('./.github/actions/verification-summary/contracts.cjs');
-            const {modules} = require('./.bookproof/modules/composition.lock.json');
-            core.setOutput('key', nativeReceipt(await nativeEnvironment(exec), JSON.parse(process.env.SUITE), modules));
-      - name: Restore verified native module test evidence
-        id: evidence
-        if: ${{ !inputs.rebuild_modules }}
-        uses: actions/cache/restore@v5
+          suite: ${{ toJSON(matrix.suites[0]) }}
+          reuse: ${{ !inputs.rebuild_modules }}
+      - name: Test ${{ matrix.suites[1].module }}
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && matrix.suites[1].module != '' }}
+        uses: ./.github/actions/native-suite
         with:
-          path: .bookproof/module-macos.pass
-          key: ${{ steps.native.outputs.key }}
-      - name: Prepare native test inputs
-        id: native-inputs
-        if: steps.evidence.outputs.cache-hit != 'true'
-        uses: actions/github-script@v9
-        env:
-          MODULE_ID: ${{ matrix.module }}
-          TEST_PROJECT: ${{ matrix.project }}
-          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
+          suite: ${{ toJSON(matrix.suites[1]) }}
+          reuse: ${{ !inputs.rebuild_modules }}
+      - name: Test ${{ matrix.suites[2].module }}
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && matrix.suites[2].module != '' }}
+        uses: ./.github/actions/native-suite
         with:
-          script: |
-            const owner = require('./build/modules.json').modules.find(item => item.id === process.env.MODULE_ID);
-            const suite = owner.tests.find(item => item.macos && item.project === process.env.TEST_PROJECT);
-            if (suite?.kind !== 'test') throw new Error('Unknown native test project');
-            const paths = JSON.parse(process.env.MODULE_SUBMODULES);
-            if (paths.length) await exec.exec('git', ['submodule', 'update', '--init', '--recursive', '--', ...paths]);
-      - name: Test the exact module package
-        if: steps.evidence.outputs.cache-hit != 'true'
-        env:
-          BookProofBuildingModule: ${{ matrix.module }}
-          TEST_PROJECT: ${{ matrix.project }}
-          BookProofModulePackageTest: 'true'
-        run: |
-          dotnet test "$TEST_PROJECT" -c Release
-          touch .bookproof/module-macos.pass
-      - name: Retain native test results
-        if: ${{ !cancelled() && steps.native-inputs.outcome == 'success' }}
-        uses: actions/upload-artifact@v7
+          suite: ${{ toJSON(matrix.suites[2]) }}
+          reuse: ${{ !inputs.rebuild_modules }}
+      - name: Test ${{ matrix.suites[3].module }}
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' && matrix.suites[3].module != '' }}
+        uses: ./.github/actions/native-suite
         with:
-          name: native-tests-${{ matrix.module }}
-          path: .bookproof/module-reports/${{ matrix.module }}/tests/
-          include-hidden-files: true
-          if-no-files-found: error
-      - name: Save verified native module test evidence
-        if: steps.evidence.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
-        with:
-          path: .bookproof/module-macos.pass
-          key: ${{ steps.native.outputs.key }}
+          suite: ${{ toJSON(matrix.suites[3]) }}
+          reuse: ${{ !inputs.rebuild_modules }}
 
   # Production platform builds may start only after the composition and all
   # required integrated/global source quality checks succeed.

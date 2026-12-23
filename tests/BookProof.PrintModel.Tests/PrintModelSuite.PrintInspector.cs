@@ -55,6 +55,8 @@ public sealed partial class PrintModelSuite
     // one spacing mode on switches the other off in the same change, so a person never asks the print for both; a profile
     // file that states both keeps them and both fields report the conflict the print itself reports. A setting that takes
     // effect only under a toggle says which toggle holds it back, matching what the engine mappings read.
+    // Issue #418 (V17 "Custom page range"), extending #443's contextual dependencies: a setting may also wait for one value of a
+    // choice, as the custom page range waits for the selection; that value must be one the choice has.
     [ Fact( DisplayName = "Switching on one paragraph spacing mode switches the other off in one edit, a profile stating both reports the print's conflict, and a setting names the toggle it waits for" ) ]
     public void SwitchesSpacingModes()
     {
@@ -81,8 +83,10 @@ public sealed partial class PrintModelSuite
         Assert.True( PrintSettingRegistry.All.Where( definition => definition.Excludes is not null ).All( definition => definition.Kind == PrintSettingKind.Toggle
             && PrintSettingRegistry.Find( definition.Excludes! ) is { Kind: PrintSettingKind.Toggle } other
             && other.Excludes == definition.Key )
-            && PrintSettingRegistry.All.Where( definition => definition.AppliesWhen is not null ).All( definition => PrintSettingRegistry.Find( definition.AppliesWhen! ) is { Kind: PrintSettingKind.Toggle } ),
-            "An exclusion is not mutual between toggles, or a setting waits for something that is no toggle" );
+            && PrintSettingRegistry.All.Where( definition => definition.AppliesWhen is not null ).All( definition => PrintSettingRegistry.Find( definition.AppliesWhen! ) is { } condition
+            && ( definition.AppliesWhenChoice is { } choice ? condition.Choices.Contains( choice ) : condition.Kind == PrintSettingKind.Toggle ) )
+            && PrintSettingRegistry.All.All( definition => definition.AppliesWhenChoice is null || definition.AppliesWhen is not null ),
+            "An exclusion is not mutual between toggles, or a setting waits for something that is no toggle and no value of a choice" );
         // The blank line size takes effect only with the blank line, as the paragraph mapping reads it.
         Assert.True( Status( empty, "blankLineSize" ).WaitingFor?.Key == "blankLine"
             && Status( blank, "blankLineSize" ).WaitingFor is null

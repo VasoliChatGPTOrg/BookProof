@@ -9,7 +9,10 @@ namespace Vipl.BookProof.Shell;
 public sealed class HistoryControls( Func<EditingSession> current, EventWork events, Action<BookSide, string, EditorView> activate,
     Func<string, Task> execute, Action<string> status )
 {
-    public void Attach( Control control, SourceBuffer buffer, EditorView renderer )
+    /// <param name="control">The editor whose keys step the history.</param>
+    /// <param name="buffer">The draft that the editor shows.</param>
+    /// <param name="renderer">Which view of the pane the editor is. None for a view beside the pane, which stays as it is (#623).</param>
+    public void Attach( Control control, SourceBuffer buffer, EditorView? renderer )
     {
         control.AddHandler( InputElement.KeyDownEvent,
             ( _, e ) => events.Start( async () =>
@@ -24,7 +27,11 @@ public sealed class HistoryControls( Func<EditingSession> current, EventWork eve
                 status( ShellText.TheOriginalIsReadOnlyItHasNoEditable );
                 return;
             }
-            activate( buffer.Side, buffer.Path, renderer );
+            if ( renderer is { } shown )
+            {
+                activate( buffer.Side, buffer.Path, shown );
+            }
+
             await execute( redo ? "redo" : "undo" );
         } ),
             RoutingStrategies.Tunnel,

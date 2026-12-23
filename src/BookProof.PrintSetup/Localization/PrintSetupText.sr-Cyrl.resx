@@ -973,6 +973,12 @@
   <data name="PrintMarginWordMirrored" xml:space="preserve">
     <value>Огледалне</value>
   </data>
+  <data name="PrintPdfExportedPageRange" xml:space="preserve">
+    <value>Извезено у {1}: стране {0}.</value>
+  </data>
+  <data name="PrintPdfExportedSheetRange" xml:space="preserve">
+    <value>Извезено у {1}: табаци {0}.</value>
+  </data>
   <data name="PrintPdfNotExported" xml:space="preserve">
     <value>PDF није уписан: {0}</value>
   </data>
@@ -1003,11 +1009,17 @@
   <data name="PrintPreflightOutputSheets" xml:space="preserve">
     <value>„Извези PDF“ уписује монтиране стране табака.</value>
   </data>
+  <data name="PrintPreflightPageRange" xml:space="preserve">
+    <value>Уписују се стране: {0} ({1} од {2}).</value>
+  </data>
   <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
     <value>Сачувај дијагностику…</value>
   </data>
   <data name="PrintPreflightSaveReport" xml:space="preserve">
     <value>Сачувај извештај…</value>
+  </data>
+  <data name="PrintPreflightSheetRange" xml:space="preserve">
+    <value>Уписују се табаци: {0} ({1} од {2}).</value>
   </data>
   <data name="PrintPreflightSummary" xml:space="preserve">
     <value>Профил {0}: {1} страна на {2} табака ({3} страна табака).</value>
@@ -1087,8 +1099,23 @@
   <data name="PrintPreviewPartial" xml:space="preserve">
     <value>Делимичан преглед · Припрема се цела књига…</value>
   </data>
+  <data name="PrintPreviewUnitNotWritten" xml:space="preserve">
+    <value>{0}, није у излазу</value>
+  </data>
   <data name="PrintPreviewUpdating" xml:space="preserve">
     <value>освежава се…</value>
+  </data>
+  <data name="PrintPreviewWritesPages" xml:space="preserve">
+    <value>излаз: стране {0}</value>
+  </data>
+  <data name="PrintPreviewWritesSheets" xml:space="preserve">
+    <value>излаз: табаци {0}</value>
+  </data>
+  <data name="PrintPreviewWritesShownPage" xml:space="preserve">
+    <value>излаз: ова страна</value>
+  </data>
+  <data name="PrintPreviewWritesShownSheet" xml:space="preserve">
+    <value>излаз: овај табак</value>
   </data>
   <data name="PrintProfileDefaultName" xml:space="preserve">
     <value>Профил књиге</value>
@@ -1609,6 +1636,12 @@
   <data name="PrintSettingRangeCustom" xml:space="preserve">
     <value>Прилагођен опсег страна</value>
   </data>
+  <data name="PrintSettingRangeCustomHelp" xml:space="preserve">
+    <value>Стране избора како их броји преглед, од 1. 5-9, 12 уписује стране од 5 до 9 и страну 12, 20- уписује страну 20 и све после ње, а -4 прве четири стране.</value>
+  </data>
+  <data name="PrintSettingRangeHelp" xml:space="preserve">
+    <value>Шта уписује „Извези PDF“: све стране, страну коју показује преглед или стране наведене у прилагођеном опсегу страна. Распоред и бројеви страна остају они из целе штампе. На табацима је излаз сваки табак који носи неку од тих страна, са обе своје стране.</value>
+  </data>
   <data name="PrintSettingRemoveFirstImage" xml:space="preserve">
     <value>Уклони прву слику</value>
   </data>
@@ -1719,6 +1752,9 @@
   </data>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Делује само док је „{0}“ укључено</value>
+  </data>
+  <data name="PrintSettingStateWaitsForChoice" xml:space="preserve">
+    <value>Делује само док је „{0}“ подешено на „{1}“</value>
   </data>
   <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
     <value>Из CSS-а књиге: {0}, јер је укључено „{1}”. Вредност {2} из профила се не примењује.</value>

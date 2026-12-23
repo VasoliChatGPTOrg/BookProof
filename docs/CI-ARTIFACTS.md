@@ -96,13 +96,19 @@ compares each suite with successful main-branch cache entries on its runner
 image. The exact key includes the architecture, image version, test project
 fingerprint and the hashes of the package and its tested dependencies.
 The **Select macOS module tests** summary lists every decision. A missing
-entry schedules the ordinary worker. If GitHub cannot list caches, the
-workflow schedules all workers. Each worker checks its own environment
-before reuse. A manual rebuild bypasses both lookups. The quality gate
+entry schedules that suite. If GitHub cannot list caches, the workflow
+schedules every suite. Up to four suites share a checkout and restore on each
+Mac. Three jobs can run in parallel. Each suite checks its own environment
+before reuse and saves its own pass marker. A failure leaves later suites
+eligible to run on the same Mac. A manual rebuild bypasses both lookups. The quality gate
 requires a successful plan even when the matrix has no work.
 After a macOS cache miss the workflow runs the same registered project via `dotnet test`.
 VSTest results survive test failures in `native-tests-<module ID>`.
 A cache hit reuses the previous pass without producing new results.
+
+The Windows x64 desktop job exercises the native credential store against
+the locked Zotero packages before publishing the application. Its job summary
+records the single passing test. A missing or skipped test blocks packaging.
 
 In Actions, these tests report passed, failed and skipped cases through
 GitHubActionsTestLogger. The integration source checks retain their TRX in

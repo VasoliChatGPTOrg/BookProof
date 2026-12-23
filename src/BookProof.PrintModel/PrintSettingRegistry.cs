@@ -52,6 +52,7 @@ public static class PrintSettingRegistry
             Flag( row, "interfaceOnly" ),
             Text( row, "excludes" ),
             Text( row, "appliesWhen" ),
+            Text( row, "appliesWhenChoice" ),
             Flag( row, "openChoices" ) );
     }
 

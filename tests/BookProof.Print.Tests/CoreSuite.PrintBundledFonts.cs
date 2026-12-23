@@ -18,9 +18,9 @@ public sealed partial class CoreSuite
         var styled = await PrintBodyBook( $"body {{ font-family: '{PrintBundledFamily}' }}", "", "<p>" + PrintLatinParagraph + "</p>" );
         var generic = await PrintBodyBook( "body { font-family: serif }", "", "<p>" + PrintLatinParagraph + "</p>" );
         var before = ResourceBytes( styled );
-        var withBundle = await PrintBundled( styled, PrintProfileStating(), [ bundled ] );
-        var mapped = await PrintBundled( generic, PrintProfileStating( ( "serif", PrintBundledFamily ) ), [ bundled ] );
-        var withoutBundle = await PrintBundled( generic, PrintProfileStating( ( "serif", PrintBundledFamily ) ), [] );
+        var withBundle = await PrintOnA6( styled, PrintProfileStating(), bundled );
+        var mapped = await PrintOnA6( generic, PrintProfileStating( ( "serif", PrintBundledFamily ) ), bundled );
+        var withoutBundle = await PrintOnA6( generic, PrintProfileStating( ( "serif", PrintBundledFamily ) ) );
         foreach ( var output in new[] { withBundle, mapped } )
         {
             Assert.True( UsesTestFont( output )
@@ -34,11 +34,6 @@ public sealed partial class CoreSuite
             && withoutBundle.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.FontNotAvailable ),
             "Without the bundle the family was used or not reported: " + Faces( withoutBundle ) );
         Assert.True( SameResources( styled, before ), "Printing with a bundled font changed the book" );
-        return;
-
-        static Task<PrintOutput> PrintBundled( Book source, PrintProfile profile, ImmutableArray<PrintBundledFont> fonts ) =>
-            BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ), fonts,
-                TestContext.Current.CancellationToken );
     }
 
     // Issue #567 (browser print): the WebAssembly runtime throws for compatibility normalization (FormKC), which footnote

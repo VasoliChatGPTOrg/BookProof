@@ -59,4 +59,15 @@ async function nativePlan(matrix, modules, image, list, onMiss = () => {}) {
   return matrix.filter((_, index) => !passed.has(keys[index]));
 }
 
-module.exports = {evidenceKey, nativeKey, checkoutFixtures, nativeEnvironment, nativeReceipt, nativePlan};
+// #675. Share the hosted runner and restore, keeping one independent receipt per suite.
+function nativeBatches(pending) {
+  const count = Math.max(Math.min(3, pending.length), Math.ceil(pending.length / 4));
+  const groups = Array.from({length: count}, () => []);
+  pending.forEach((suite, index) => groups[index % count].push(suite));
+  return groups.map(suites => ({
+    label: suites.map(suite => suite.module.replace('BookProof.Module.', '')).join(', '),
+    suites
+  }));
+}
+
+module.exports = {nativeBatches, evidenceKey, nativeKey, checkoutFixtures, nativeEnvironment, nativeReceipt, nativePlan};

@@ -30,6 +30,9 @@ public sealed partial class StudioWindow
         public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) =>
             PrintEngine.RenderAsync( snapshot, profile, cancellationToken );
 
+        public Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken ) =>
+            PrintEngine.TakeAsync( print, part, cancellationToken );
+
         public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => Window.Dialogs.PrintPreflightAsync( Window, report );
 
         public Task<PrintChangesChoice?> InspectChangesAsync( PrintArtifacts print ) => Window.Dialogs.PrintChangesAsync( Window, print );

@@ -94,13 +94,7 @@ public sealed partial class StudioWindow
 
         public IReadOnlyList<CommandMatch> SearchCommands( string query ) => Window.SearchCommandsFor( query );
 
-        public void FocusSource()
-        {
-            if ( State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
-            {
-                editor.TextArea.Focus();
-            }
-        }
+        public void FocusSource() => Window.ActiveCode?.TextArea.Focus();
     }
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )

@@ -42,7 +42,7 @@ public static class PrintSettingText
     /// when a hand-over toggle keeps the profile's value from applying.
     /// A value the profile file wrote that this version refused is named first, as written, since the field inherits instead.
     /// Issue #443 (contextual dependencies, engine-not-applied status): what else keeps the value from the print follows: a
-    /// toggle it conflicts with, a toggle it waits for, and a print that does not apply the setting yet.
+    /// toggle it conflicts with, a toggle or a value of another choice it waits for, and a print that does not apply the setting yet.
     /// </summary>
     public static string Status( PrintSettingStatus status )
     {
@@ -144,9 +144,11 @@ public static class PrintSettingText
             yield return ControlsText.Format( PrintSetupText.PrintSettingStateConflict, Label( conflict ) );
         }
 
-        if ( status.WaitingFor is { } toggle )
+        if ( status.WaitingFor is { } needed )
         {
-            yield return ControlsText.Format( PrintSetupText.PrintSettingStateWaitsFor, Label( toggle ) );
+            yield return status.WaitingForChoice is { } choice
+                ? ControlsText.Format( PrintSetupText.PrintSettingStateWaitsForChoice, Label( needed ), Choice( needed, choice ) )
+                : ControlsText.Format( PrintSetupText.PrintSettingStateWaitsFor, Label( needed ) );
         }
 
         if ( Effect( status.Definition ) is { } effect )

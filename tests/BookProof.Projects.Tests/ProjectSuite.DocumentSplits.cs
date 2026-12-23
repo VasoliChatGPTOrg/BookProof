@@ -129,6 +129,45 @@ public sealed partial class ProjectSuite
         static bool Stood( FloatingToolBounds? bounds ) => bounds is { HasPosition: true, X: 40, Y: 60, Width: 520, Height: 360 };
     }
 
+    // Issue #623 ("Verify independent selection/scroll, Undo across views, … compare/read-only boundaries"): the commands of a document act in the view that the reader works in. That is a matter of
+    // the moment: the page of the second view is for reading, a comparison shows the pane alone, and a project that is opened again begins in its pane.
+    [ Fact( DisplayName = "A view beside the pane is in use while the reader works in its Code, and the pane is in use otherwise and after opening the project again" ) ]
+    public async Task ViewInUse()
+    {
+        const string other = "b.xhtml";
+        var book = await ChapterBook( ( SplitChapter, "<p>One</p><p>Two</p>" ), ( other, "<p>B</p>" ) );
+        WorkspaceState workspace = new()
+        {
+            Mode = WorkMode.Edit
+        };
+        var pane = workspace.ViewFor( BookSide.Revision, SplitChapter );
+        workspace.Split( BookSide.Revision, SplitChapter, DocumentSplitOrientation.Right );
+        var second = SplitOf( workspace ).Second;
+        Assert.True( InUse( pane ), "The second view was in use before the reader went there" );
+        workspace.WorkIn( second );
+        Assert.True( InUse( second ) && ReferenceEquals( workspace.ViewInUse( BookSide.Revision, other ), workspace.ViewFor( BookSide.Revision, other ) ) );
+        workspace.ShowSecondView( BookSide.Revision, SplitChapter, EditorView.Design );
+        Assert.True( InUse( pane ), "The page of the second view takes no commands" );
+        workspace.ShowSecondView( BookSide.Revision, SplitChapter, EditorView.Split );
+        workspace.Mode = WorkMode.Compare;
+        Assert.True( InUse( pane ), "A comparison shows no second view" );
+        workspace.Mode = WorkMode.Edit;
+        Assert.True( InUse( second ) );
+        Assert.Null( WorkspaceState.Restore( workspace, null, book, false ).ViewBeside( BookSide.Revision, SplitChapter ) );
+        workspace.WorkIn( null );
+        Assert.True( InUse( pane ) );
+
+        workspace.Float( BookSide.Revision, SplitChapter );
+        var window = workspace.FloatingDocument!.View;
+        workspace.WorkIn( window );
+        Assert.True( InUse( window ) );
+        workspace.Redock();
+        Assert.True( InUse( pane ), "The window was still in use after it had closed" );
+        return;
+
+        bool InUse( DocumentViewState view ) => ReferenceEquals( view, workspace.ViewInUse( BookSide.Revision, SplitChapter ) );
+    }
+
     private const string SplitChapter = "a.xhtml";
 
     private static DocumentSplitView SplitOf( WorkspaceState state ) => Assert.Single( state.DocumentSplits );

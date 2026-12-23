@@ -1176,7 +1176,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         }
     }
 
-    private static DraftCommands Commands( SessionScope<EditingSession> scope, FileWriteState writes, Func<bool> pdfFocused ) => new( scope.Find<ShellSession>, writes, () => new(), new( Translate, ( template, _ ) => template ), pdfFocused, () => null, Translate );
+    private static DraftCommands Commands( SessionScope<EditingSession> scope, FileWriteState writes, Func<bool> pdfFocused ) => new( scope.Find<ShellSession>, writes, () => new(), new( Translate, ( template, _ ) => template ),
+        session => DraftCommands.ActiveDraft( session, pdfFocused() ), () => null, Translate );
 
     private static string Translate( string key ) => "sr " + key;
 

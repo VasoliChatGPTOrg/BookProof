@@ -87,7 +87,8 @@ public readonly record struct PrintSettingValue
 /// Issue #443 (engine-not-applied status, contextual dependencies, no fake effect): a setting the print does not apply
 /// yet names the issue that builds it (<see cref="NotAppliedIssue"/>), and one that only changes how the interface shows
 /// values says so (<see cref="InterfaceOnly"/>). A toggle may exclude another toggle (<see cref="Excludes"/>), and a
-/// setting may take effect only while a toggle is on (<see cref="AppliesWhen"/>).
+/// setting may take effect only while a toggle is on (<see cref="AppliesWhen"/>), or while another choice has one stated
+/// value (<see cref="AppliesWhenChoice"/>), as the custom page range does (#418).
 /// Issue #592 (installed-font selection): a choice of names may be open (<see cref="OpenChoices"/>), accepting any name
 /// besides its listed choices, such as a font family installed on the system that prints.
 /// </summary>
@@ -109,6 +110,7 @@ public sealed record PrintSettingDefinition( string Key,
     bool InterfaceOnly = false,
     string? Excludes = null,
     string? AppliesWhen = null,
+    string? AppliesWhenChoice = null,
     bool OpenChoices = false )
 {
     /// <summary>The longest text a profile holds in one setting; a stylesheet or a description fits, a pasted book does not.</summary>

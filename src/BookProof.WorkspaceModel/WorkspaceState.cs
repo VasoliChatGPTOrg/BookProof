@@ -385,6 +385,26 @@ public sealed partial class WorkspaceState
         FloatingDocument = null;
     }
 
+    // Where the reader works is a matter of the moment. A project that is opened again begins in its pane.
+    private DocumentViewState? _beside;
+
+    /// <summary>
+    /// The Code view of a document beside its pane in which the reader works (#623): the second view of a split, or the window of a floating document, once it had the keyboard last. None
+    /// while the reader works in the pane.
+    /// </summary>
+    public DocumentViewState? ViewBeside( BookSide side, string path )
+    {
+        var beside = FloatingDocument is { } floating && ( floating.Side, floating.Path ) == ( side, path ) ? floating.View :
+            SplitOf( side, path ) is { View: not EditorView.Design } split ? split.Second : null;
+        return Mode == WorkMode.Edit && beside is not null && ReferenceEquals( beside, _beside ) ? beside : null;
+    }
+
+    /// <summary>The view of a document in which the reader works, whose caret and selection the commands act on.</summary>
+    public DocumentViewState ViewInUse( BookSide side, string path ) => ViewBeside( side, path ) ?? ViewFor( side, path );
+
+    /// <summary>The reader goes on in a view beside the pane, or in the pane when there is none.</summary>
+    public void WorkIn( DocumentViewState? beside ) => _beside = beside;
+
     public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
     public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
     public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];

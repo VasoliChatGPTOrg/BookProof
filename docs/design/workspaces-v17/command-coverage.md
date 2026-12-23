@@ -382,7 +382,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Sheet and binding | `print-duplex` | Duplex | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-orientation` | Sheet orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-settings` | Sheet settings | Opens the category in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
-| Print Output / Output range | `print-page-range` | Page range | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)), as its inspector field, tooltip and status say | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Output range | `print-page-range` | Page range | Compact field: shows the resolved value and edits it in the project print profile; Selection leads to its pages in the Print inspector until they are stated. Export PDF, Preflight and the report take only the named pages, or the sheets that carry them; see [Output range](#output-range) | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461), [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output range | `print-copies` | Copies | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)), as its inspector field, tooltip and status say | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output range | `print-crop-marks` | Crop marks | Stores the toggle in the project print profile; shown checked | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Output range | `print-bleed` | Bleed and printer margins | Reveals and focuses the setting in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
@@ -415,6 +415,31 @@ checks the registry marks against the engine mappings, the spacing-mode exclusio
 problems; `PrintChecks.PrintSettings` "…say which settings the print does not apply yet…", "…switches off the excluded
 spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons. `CoreSuite.PrintLineHeights` checks the minimum for the book's own line heights (on the page and in the PDF), escaped names, colour shorthands and the computed status; `PrintChecks.PrintSettingPreview` "…shows the print's computed line height…" checks the computed lines through the inspector and ribbon fields.
 
+### Output range
+
+`range` and `rangeCustom` say what an output writes ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418); `PrintOutputRange`
+and `PrintOutputPart` in PrintModel). All pages writes the finished PDF as it is. Current page writes the page or the
+sheet the preview shows, and from a workspace without the preview the page with the reader's place in the Revision.
+Selection writes the pages that the custom range names, counted from 1 as the preview counts them: `5-9, 12`, `20-` to the
+last page, `-4` from the first. A text that names no page of the print refuses the output with its reason, and a range past the
+last page ends there with a warning. In the sheet view an output holds both sides of every sheet that carries one of
+the pages.
+
+A part is taken out of the finished print (`PrintPdfPart`), so its pages look and read as in the whole print and a viewer
+numbers them the same way. A link or a bookmark leads to its page where that page is taken and is left out where it is not;
+the headings above a kept bookmark stay. The part states the document information, the PDF/A level and the sheet options
+of the whole print. It holds no structure tree, so a part of a tagged print is not tagged and claims no PDF/UA, which
+Preflight says.
+
+The layout does not read the range. Changing it lays nothing out again, leaves the preview current and is no earlier
+profile for the comparison of prints. The preview's status line names what is written, and the pages that are not are
+listed pale and called "not in the output" to assistive technology. An export whose range, profile or source changed
+before the file was written writes nothing.
+
+Regression: `PrintModelSuite.PrintOutputRange` (what a range names on pages and sheets), `CoreSuite.PrintOutputRange` (the
+part against the whole print), `PrintOutputRangeTests` of PrintSetup (preview, export, current page, changes in between,
+preflight and ribbon) and `PrintChecks.PrintOutputRange` (the application with the real engine).
+
 ### Print settings inspector
 
 The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the settings of the
@@ -429,9 +454,8 @@ changes, and the panel says that the print of the revision is laid out with thes
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)) except those whose field says otherwise.
 
 Each registry row says what the print does with it ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)):
-`notApplied` names the issue that builds a setting the print stores but does not apply yet (page offsets, input
-device, text normalization, heuristics, structure detection, cover and metadata, contents detection, the printed index,
-range and copies, the advanced and debugging PDF options, page maps), and `interfaceOnly` marks the measurement unit,
+`notApplied` names the issue that builds a setting the print stores but does not apply yet (the number of copies), and
+`interfaceOnly` marks the measurement unit,
 which changes only how the interface shows lengths. A Core test keeps these marks equal to the settings the engine
 mappings (`SettingKeys` of `PrintPageSizes`, `PrintMargins`, `PrintStylePolicy` and the others) read. The field, the
 ribbon command's tooltip, the status after a command stores the setting and the inspector status (which lists the
@@ -440,7 +464,8 @@ blank line between paragraphs mutually exclusive ([#448](https://github.com/Vaso
 switching one on switches the other off in the same undo step (`PrintProfiles.Edit`, used by the inspector and the
 ribbon), and
 a profile file stating both reports the conflict at both fields. `appliesWhen` notes that a field takes effect only
-while its toggle is on (the blank line size, the heuristic options), and a field whose value another field decides,
+while its toggle is on (the blank line size, the heuristic options) or, with `appliesWhenChoice`, while that field has
+one choice (the custom page range), and a field whose value another field decides,
 such as the paper of a device-sized document, shows its new value at once with the focus kept. The print-only CSS and
 the further property names list what the print takes no part of under their fields, as they are typed
 ([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)). Below its status, each line-height and paragraph-spacing field shows

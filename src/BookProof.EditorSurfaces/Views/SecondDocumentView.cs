@@ -36,6 +36,9 @@ internal sealed class SecondDocumentView : IDisposable
         if ( split.View != EditorView.Design )
         {
             Code = host.CreateCodeView( buffer, _release.Add );
+            // In the whole book the reader can have gone on in another document meanwhile.
+            Code.TextArea.GotFocus += ( _, _ ) => host.ActivateBookSource( buffer.Side, buffer.Path );
+            host.Linked.WorkBeside( buffer, Code, Place, _release.Add );
             Code.TextArea.TextView.ScrollOffsetChanged += ( _, _ ) => Follow( EditorView.Code );
             Lead( Code, EditorView.Code );
         }
@@ -155,6 +158,8 @@ internal sealed class SecondDocumentView : IDisposable
     {
         half.AddHandler( InputElement.PointerPressedEvent, Take, RoutingStrategies.Tunnel, true );
         half.AddHandler( InputElement.PointerWheelChangedEvent, Take, RoutingStrategies.Tunnel, true );
+        // The wheel over the other half leaves the keyboard here.
+        half.AddHandler( InputElement.KeyDownEvent, Take, RoutingStrategies.Tunnel, true );
         half.AddHandler( InputElement.GotFocusEvent, Take, RoutingStrategies.Bubble, true );
         return;
 

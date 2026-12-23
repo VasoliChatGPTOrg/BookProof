@@ -103,9 +103,12 @@ public sealed partial class CoreSuite
     {
         const string body = "<h1>Uvod</h1><h2>Prvi deo</h2><p>Tekst <span id='i1' epub:type='index-term'>Kant</span><a id='r1' href='#n1' epub:type='noteref'>1</a></p><aside id='n1' epub:type='footnote'><p>Napomena</p></aside>";
         var book = await PrintBodyBook( "", "", body, language, " xmlns:epub='http://www.idpf.org/2007/ops'", bodyAttributes );
+        // #675, #618. Measure the generated edges with the same glyph advances on every host.
+        var face = new PrintBundledFont( PrintBundledFamily, [ .. PrintTestFont( "SourceSans3-Regular.ttf" ) ] );
         var output = await PrintOnA6( book,
             PrintProfileStating( ( "margin", "metric-10" ),
                 ( "gutter", 0m ),
+                ( "font", PrintBundledFamily ),
                 ( "size", 10m ),
                 ( "coverMode", "generated-title-page" ),
                 ( "tocPlacement", "beginning" ),
@@ -113,7 +116,9 @@ public sealed partial class CoreSuite
                 ( "footnotePlacement", "end-of-book" ),
                 ( "printIndex", true ),
                 ( "footer", "custom" ),
-                ( "debugStages", true ) ) );
+                ( "debugStages", true ) ),
+            face );
+        Assert.True( UsesTestFont( output ), Faces( output ) );
         Assert.Equal( 5, output.Layout.PageCount );
         return output;
     }

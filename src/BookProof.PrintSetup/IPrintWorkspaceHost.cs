@@ -37,6 +37,9 @@ public interface IPrintWorkspaceHost
 
     Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken );
 
+    /// <summary>The PDF of a part of a print (#418), taken out of the print as it is.</summary>
+    Task<ImmutableArray<byte>> TakeAsync( PrintArtifacts print, PrintOutputPart part, CancellationToken cancellationToken );
+
     Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report );
 
     /// <summary>Shows what preparing a print changed in the book (#427); null when it is closed without going on beside the pages.</summary>

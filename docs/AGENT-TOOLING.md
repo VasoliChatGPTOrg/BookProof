@@ -132,6 +132,9 @@ on Linux, Windows and macOS. Output in `artifacts/gui-captures/`:
 - `manifest.json` listing every capture with its theme, pixel and logical size, render scaling and the
   number of clipped and unnamed interactive controls.
 
+While one surface is worked on, `--capture-gui <directory> "<part of a description>"` renders only the captures whose
+`PASS` line holds that text, in seconds instead of minutes. The evidence of a change is still the whole set.
+
 The GUI suite applies the same report as a regression: every ribbon tab at the three widths, both
 comparison layouts and the style editor must have no control clipped by a fixed ancestor and no
 command or input without an accessible name. A synthetic fixture proves that the report flags a

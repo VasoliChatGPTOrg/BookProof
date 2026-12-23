@@ -91,3 +91,20 @@ test('Reading composition evidence has a separate cache key from legacy contract
   assert.equal(evidenceKey({...contract, id: 'document-design'}, []), original);
   assert.notEqual(evidenceKey({...contract, id: 'reading-edition'}, []), original);
 });
+
+// #675. A cold run previously requested 44 hosted runners. A partial rerun must never lose a suite.
+test('macOS batches preserve every miss, individual inputs and up to three parallel lanes', () => {
+  const {nativeBatches} = require('./contracts.cjs');
+  for (const [size, expected] of [[0, 0], [1, 1], [2, 2], [3, 3], [4, 3], [7, 3], [12, 3], [13, 4], [44, 11], [45, 12]]) {
+    const pending = Array.from({length: size}, (_, i) => ({module: 'BookProof.Module.M' + i, key: 'k' + i}));
+    const batches = nativeBatches(pending);
+    assert.equal(batches.length, expected);
+    const scheduled = batches.flatMap(batch => batch.suites);
+    assert.equal(scheduled.length, size);
+    for (const suite of pending) assert.ok(scheduled.includes(suite));
+    for (const {label, suites} of batches) {
+      assert.ok(suites.length >= 1 && suites.length <= 4);
+      assert.equal(label, suites.map(s => s.module.split('.').at(-1)).join(', '));
+    }
+  }
+});

@@ -75,6 +75,9 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     /// <summary>What preparing the printed copy changed in the content documents, in reading order (#427); the book itself stays as it is.</summary>
     public ImmutableArray<PrintPreparationChange> PreparationChanges { get; init; } = [];
 
+    /// <summary>What the PDFs of the print say of themselves, which a part taken out of them says too (#418); null where a print does not say it.</summary>
+    public PrintPdfIdentity? PdfIdentity { get; init; }
+
     /// <summary>The paper the pages were asked for, which the book's CSS may state (#427); null where a print does not say it.</summary>
     public PrintPageSize? Paper { get; init; }
 

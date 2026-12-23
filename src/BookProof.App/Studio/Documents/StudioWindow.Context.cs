@@ -57,8 +57,7 @@ public sealed partial class StudioWindow
     private void UpdateSourcePositionStatus( string? path, SourceBuffer? buffer )
     {
         SourcePositionStatus.IsVisible = false;
-        if ( PdfFocused || State.Editor is not ( EditorView.Code or EditorView.Split ) || path is null ||
-            !Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) || Session.BookFor( State.ActiveSide ) is not { } book )
+        if ( PdfFocused || path is null || ActiveCode is not { } editor || Session.BookFor( State.ActiveSide ) is not { } book )
             return;
 
         var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;

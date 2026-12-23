@@ -23,6 +23,9 @@ internal sealed class FloatingDocument( Window owner,
     /// <summary>The window's view of the draft.</summary>
     internal NativeCodeEditor? View => _open?.View;
 
+    /// <summary>The draft in the window while the reader works there.</summary>
+    internal SourceBuffer? EditedDraft => _open is { View.IsKeyboardFocusWithin: true, Buffer: { ReadOnly: false } buffer } ? buffer : null;
+
     /// <summary>
     /// Whether the document of the pane floats. Its window then opens or comes forward, and it closes once no document of the workspace
     /// floats.
@@ -38,6 +41,8 @@ internal sealed class FloatingDocument( Window owner,
         if ( floating is null || state().Mode != WorkMode.Edit || buffers is not [ var buffer ] || floating.Side != buffer.Side || floating.Path != buffer.Path )
             return false;
         Open( buffer, floating );
+        // The pane shows no view of the document, so its commands act in the window.
+        state().WorkIn( floating.View );
         return true;
     }
 
@@ -53,6 +58,7 @@ internal sealed class FloatingDocument( Window owner,
         Close();
         List<Action> release = [];
         var view = createView( buffer, release.Add );
+        linked().WorkBeside( buffer, view, floating.View, release.Add );
         FloatingToolWindow window = new( owner, buffer.Path, header( new( buffer.Side, buffer.Path ) ), view );
         window.Place( floating.Bounds );
         window.Closing += ( _, _ ) =>
