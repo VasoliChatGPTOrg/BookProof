@@ -57,6 +57,23 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         _generation ++;
         _previewReset ++;
+        Forget();
+    }
+
+    /// <summary>
+    /// Forgets the results of books that the project no longer holds, for a workspace that is shown before it has new ones.
+    /// The results of an earlier state of its books stay and are outdated until the next preparation.
+    /// </summary>
+    public void ForgetOtherBooks( ReviewProject project )
+    {
+        if ( !ReferenceEquals( _original?.Book, project.Before ) || !ReferenceEquals( _revision?.Book, project.After ) )
+        {
+            Forget();
+        }
+    }
+
+    private void Forget()
+    {
         Comparison = null;
         Validation = new();
         OriginalPages = [];
