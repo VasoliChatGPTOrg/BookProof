@@ -1336,7 +1336,8 @@ jobs:
     name: GUI tests (macOS ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
-    runs-on: macos-15
+    # #675. Both ARM64 GUI jobs expired before acquiring a runner in build 2500. Keep ARM64 in macos-checks.
+    runs-on: macos-15-intel
     timeout-minutes: 90
     strategy:
       fail-fast: false
