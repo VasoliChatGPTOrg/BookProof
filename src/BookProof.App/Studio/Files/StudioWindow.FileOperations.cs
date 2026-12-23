@@ -215,8 +215,8 @@ public sealed partial class StudioWindow
             }
         } );
 
-        public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
-            Window._files.ReadProjectAsync( path, ct );
+        public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct ) =>
+            Window._files.ReadProjectAsync( path, scan, ct );
 
         public Task<ConfirmationChoice> UnsavedProjectAsync() => Window.Choices.UnsavedProjectAsync( Window );
 

@@ -164,6 +164,24 @@
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.TabPadding}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
   </Style>
+  <!-- The strip is one row high: tabs that do not fit scroll instead of wrapping into a row that is not shown (#471). -->
+  <Style Selector="Window.studio TabControl.studio-documents">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel>
+          <ScrollViewer DockPanel.Dock="Top" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+          </ScrollViewer>
+          <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
   <Style Selector="Window.studio TabControl.studio-documents TabItem">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="Padding" Value="14,2" />

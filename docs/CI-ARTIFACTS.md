@@ -69,6 +69,8 @@ and uncheck deletion. A normal manual run applies the policy immediately.
 
 ## Test and analysis results
 
+See the [toolchain inventory](TOOLCHAIN.md) for script ownership, runner entry points and migration checks.
+
 The prepare job runs the GitHub reporting tests with Node's test runner.
 The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.

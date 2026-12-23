@@ -303,6 +303,18 @@ public static class StudioControls
         return s;
     }
 
+    /// <summary>A row with the spacing of <see cref="Row"/> that goes on below where the controls do not fit beside each other (#471).</summary>
+    public static WrapPanel WrappingRow( params IEnumerable<Control> controls )
+    {
+        var row = new WrapPanel
+        {
+            Classes = { StudioClasses.WrappingRow },
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        row.Children.AddRange( controls );
+        return row;
+    }
+
     /// <summary>
     /// The controls in order, one in each column that the layout metric <paramref name="columns"/> states, so a long value is cut in its
     /// own column and moves no control after it out of the window. <paramref name="style"/> gives the space between the columns.

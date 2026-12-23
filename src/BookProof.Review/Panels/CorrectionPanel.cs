@@ -39,6 +39,7 @@ public sealed class CorrectionPanel
             Children = { ProofingStatus, actions }
         };
         Place( correction, tools, 1, 2 );
+        correction.SizeChanged += ( _, size ) => Arrange( correction, tools, size.NewSize.Width );
         Tab = RegisterControl( names, "StudioCorrectionTab", new TabItem
         {
             Header = ReviewText.Correction,
@@ -46,6 +47,15 @@ public sealed class CorrectionPanel
             Content = correction,
             IsVisible = visible
         } );
+    }
+
+    /// <summary>In a narrow pane the actions stand under the two texts, which they would otherwise leave no width (#471).</summary>
+    private static void Arrange( Grid correction, Control tools, double width )
+    {
+        var stacked = width < StudioLayout.Number( "Correction.StackedBelow", correction );
+        Grid.SetRow( tools, stacked ? 2 : 1 );
+        Grid.SetColumn( tools, stacked ? 0 : 2 );
+        Grid.SetColumnSpan( tools, stacked ? 3 : 1 );
     }
 
     /// <summary>Shows the fixed correction of a preview, which has no comparison behind it.</summary>

@@ -127,6 +127,7 @@ public sealed class WorkspaceRecovery( string root,
     {
         if ( _closed )
             return;
+        RecoverySession.RemoveUnfinished( root );
         var versions = RecoverySession.FindAbandoned( root );
         if ( versions.Count == 0 )
             return;

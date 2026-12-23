@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;

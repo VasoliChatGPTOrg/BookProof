@@ -1,0 +1,190 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace Vipl.BookProof.App.Tests;
+
+// Issue #471 ("V17 new groups and panels at width/scale/theme/locale ..., verify no overlap and no hidden-target mutations"; "Exercise session
+// transitions"; "Reading/Print independent state and output-only invariants"; screenshot fixtures): the twelve built-in workspaces together. The
+// checks of each workspace's own issue open one workspace, mostly in English; a control that fits there can be cut off in the next or in Cyrillic.
+public sealed partial class ShellChecks
+{
+    private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
+    private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
+    // Issue #399 lists two overlaps of the Home tab by their English captions. Here the same two rows are known in every language and scale.
+    private static readonly ImmutableHashSet<string> KnownRows = [ .. GuiCaptureReport.KnownRibbonFaults.Select( RibbonRow ) ];
+
+    [ AvaloniaTheory( DisplayName = "Every ribbon of all twelve workspaces shows its controls whole, named and apart at every width, and the walk keeps the books and both drafts" ) ]
+    [ InlineData( null ) ]
+    [ InlineData( "interface-language-serbian" ) ]
+    [ InlineData( "interface-language-serbian-cyrillic" ) ]
+    [ InlineData( "Modern Hebrew" ) ]
+    public void EveryWorkspaceFitsAtEveryWidth( string? language ) => WithInterfaceLanguageRestored( () =>
+    {
+        const string first = "<h1>Glava</h1><p>Prvi pasus.</p>", second = "<h1 id='target-heading'>Druga</h1><p>Drugi pasus.</p>";
+        var studio = OpenBooks( TwoChapterBook( first, second ), TwoChapterBook( first, second ) );
+        if ( language is not null )
+        {
+            studio = language.StartsWith( "interface-", StringComparison.Ordinal ) ? HandOver( studio, language ) : ChooseLanguage( studio, language );
+        }
+        var session = studio.Session;
+        var valid = session.Open( BookSide.Revision, "book.xhtml" );
+        var invalid = session.Open( BookSide.Revision, "second.xhtml" );
+        session.UpdateDraft( valid, valid.Draft.Replace( "</body>", "<p>Nacrt.</p></body>", StringComparison.Ordinal ) );
+        session.UpdateDraft( invalid, invalid.Draft.Replace( "</body>", "<p></body>", StringComparison.Ordinal ) );
+        var ( original, revision ) = SnapshotBooks( studio );
+        var ( kept, broken, history ) = ( valid.Draft, invalid.Draft, session.HistoryCount );
+        var faults = new List<string>();
+        var themes = StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ).Select( choice => choice.Command ).ToArray();
+
+        foreach ( var ( index, kind ) in Enum.GetValues<WorkspaceKind>().Index() )
+        {
+            // The themes take turns, and so do the scales of the screen, which round every width differently.
+            studio.SetRenderScaling( WorkspaceScales[ index % WorkspaceScales.Length ] );
+            Execute( studio, themes[ index % themes.Length ], WorkspaceCommand( kind ) );
+            Assert.True( studio.State.ActiveWorkspace == kind, $"{kind} did not open: {studio.GlobalStatus.Text}" );
+            foreach ( var width in WorkspaceWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                foreach ( var tab in ShowEachRibbonTab( studio, width ) )
+                {
+                    faults.AddRange( GuiCaptureReport.Faults( studio )
+                        .Where( fault => tab != StudioRibbonTab.Home || !KnownRows.Contains( RibbonRow( fault ) ) )
+                        .Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
+                }
+            }
+
+            Assert.True( Preserved( session.Project.Before!, original ) && Preserved( session.Project.After!, revision ) && valid.Draft == kept && invalid.Draft == broken && session.HistoryCount == history,
+                $"Showing the ribbons of {kind} changed a book, a draft or the history" );
+        }
+
+        // One control that does not fit is cut off on every ribbon, so the message names each control once.
+        var controls = faults.GroupBy( fault => fault[ ( fault.IndexOf( ": ", StringComparison.Ordinal ) + 2 ) .. ].Split( " [" )[ 0 ] )
+            .Select( group => $"{group.Count()} × {group.First()}" );
+        Assert.True( faults.Count == 0, $"{faults.Count} faults: " + string.Join( "; ", controls ) );
+        studio.CloseTestSession();
+    } );
+
+    // Issue #471: the matrix above found these at the smallest window. Tabs that did not fit wrapped into a row the strip does not show, and the
+    // actions of the Correction pane left its two texts no width at all, which no control report calls a fault.
+    [ AvaloniaFact( DisplayName = "In the smallest window every document tab can be reached and both texts of a correction can be read" ) ]
+    public void TheSmallestWindowKeepsTabsAndCorrection()
+    {
+        const string first = "<h1>First</h1><p>One.</p>", second = "<h1 id='target-heading'>Second</h1><p>Two.</p>";
+        var studio = OpenBooks( TwoChapterBook( first, second ), TwoChapterBook( first, second ) );
+        Execute( studio, "workspace-compare" );
+        ResizeStudio( studio, WorkspaceWidths[ 0 ] );
+        Settle( studio );
+        Assert.All( [ "StudioBeforeChange", "StudioAfterChange" ], name => Assert.InRange( Find<TextBox>( studio, name ).Bounds.Width, 150, WorkspaceWidths[ 0 ] ) );
+
+        Execute( studio, "workspace-review" );
+        ResizeStudio( studio, WorkspaceWidths[ 0 ] );
+        Settle( studio );
+        var tabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
+        Assert.Equal( 2, tabs.Length );
+        studio.DocumentTabs.SelectedIndex = 1;
+        Settle( studio );
+        Assert.True( Shown( tabs[ 1 ] ) && !Shown( tabs[ 0 ] ), "The tab of the chosen document is not in view" );
+
+        // The wheel over the strip brings the other tab in, and it stays although it is not the chosen one.
+        studio.MouseWheel( tabs[ 1 ].TranslatePoint( new( tabs[ 1 ].Bounds.Width / 2, 10 ), studio )!.Value, new( 0, 5 ) );
+        Settle( studio );
+        Assert.True( Shown( tabs[ 0 ] ) && studio.DocumentTabs.SelectedIndex == 1, "The wheel did not bring the first tab in" );
+        studio.CloseTestSession();
+        return;
+
+        bool Shown( TabItem tab ) => LayoutValue.Unchanged( ShownBounds( studio, tab ).Width, tab.Bounds.Width );
+    }
+
+    [ AvaloniaFact( DisplayName = "Reading settings and print settings do not reach each other, and neither reaches the exported book" ) ]
+    public void ReadingAndPrintStateAreIndependent()
+    {
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Knjiga</title></head><body><h1>Glava</h1><p>Prvi pasus.</p></body></html>" );
+        var committed = Snapshot( studio.Session.Project.After! );
+        var ( exported, printed ) = ( Exported( "before.epub" ), Printed( "before.pdf" ) );
+
+        Execute( studio, "workspace-reading" );
+        ResizeStudio( studio, 1440 );
+        Find<ComboBox>( studio, "ReadingFontField" ).SelectedIndex = 1;
+        Find<NumericUpDown>( studio, "ReadingScaleField" ).Value = 150;
+        Execute( studio, "reading-justify", "paper-theme" );
+        Dispatcher.UIThread.RunJobs();
+        var reading = studio.Reading;
+        Assert.True( reading is { Font: ReadingFont.Serif, Scale: 1.5 }, "The reading fields did not set the reading preferences: " + reading );
+        Assert.True( Printed( "reading.pdf" ).SequenceEqual( printed ), "A reading setting changed the print" );
+
+        Execute( studio, "workspace-print" );
+        studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "columns", PrintSettingValue.Of( 2m ) ), "columns" );
+        Dispatcher.UIThread.RunJobs();
+        Assert.False( Printed( "columns.pdf" ).SequenceEqual( printed ), "The print setting did not reach the print" );
+        Execute( studio, "workspace-reading" );
+        Assert.True( studio.Reading == reading && Find<NumericUpDown>( studio, "ReadingScaleField" ).Value == 150, "A print setting changed the reading preferences" );
+        Assert.True( PrintProfiles.Value( studio.PrintSettings.Profile, "columns" ).Number == 2m, "Returning to Reading lost the print setting" );
+
+        Assert.True( Preserved( studio.Session.Project.After!, committed ) && Exported( "after.epub" ).All( resource => exported[ resource.Key ].SequenceEqual( resource.Value ) ),
+            "Reading or print settings are part of the exported book" );
+        studio.CloseTestSession();
+        return;
+
+        Dictionary<string, byte[]> Exported( string name )
+        {
+            var path = Path.Combine( TempDirectory, name );
+            Pump( studio.ExportRevisionToAsync( path ) );
+            return Snapshot( Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult() );
+        }
+
+        byte[] Printed( string name )
+        {
+            var path = Path.Combine( TempDirectory, name );
+            Pump( studio.ExportPrintPdfToAsync( path ) );
+            return File.ReadAllBytes( path );
+        }
+    }
+
+    /// <summary>Each built-in workspace as it opens, for a person to compare with the V17 reference: at the normal width in every theme and narrow in the light one.</summary>
+    internal void CaptureWorkspaces( GuiCaptureReport report )
+    {
+        var studio = OpenDemoDesign();
+        foreach ( var ( theme, preference ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths.Where( item => item.Name == "normal" || item.Name == "narrow" && preference == AppearancePreference.Light ) )
+            {
+                foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
+                {
+                    Execute( studio, WorkspaceCommand( kind ) );
+                    ResizeStudio( studio, width );
+                    SettlePrintPreview( studio );
+                    studio.UpdateLayout();
+                    report.Add( studio, $"workspace-{kind.ToString().ToLowerInvariant()}-{theme}-{size}", "workspace", theme );
+                }
+            }
+        }
+
+        studio.CloseTestSession();
+    }
+
+    /// <summary>The row and the height of a control that lies over another one, in whole DIP; any other fault is its own text.</summary>
+    private static string RibbonRow( string fault )
+    {
+        var place = OverlapPlace().Match( fault );
+        return place.Success ? $"{Whole( 1 )} {Whole( 2 )}" : fault;
+
+        double Whole( int group ) => Math.Round( double.Parse( place.Groups[ group ].ValueSpan, CultureInfo.InvariantCulture ) );
+    }
+
+    [ GeneratedRegex( @"\[[^,]+,([^,]+),[^,]+,([^,\]]+)\] overlaps " ) ]
+    private static partial Regex OverlapPlace();
+
+    private static string WorkspaceCommand( WorkspaceKind kind ) => "workspace-" + kind.ToString().ToLowerInvariant();
+
+    /// <summary>The part of a control that its clipping ancestors leave on the screen.</summary>
+    private static Rect ShownBounds( StudioWindow studio, Control control )
+    {
+        return control.GetVisualAncestors()
+            .OfType<Control>()
+            .Where( ancestor => ancestor.ClipToBounds )
+            .Aggregate( Placed( control ), ( bounds, clip ) => bounds.Intersect( Placed( clip ) ) );
+
+        Rect Placed( Control shown ) => shown.TransformToVisual( studio ) is { } place ? new Rect( shown.Bounds.Size ).TransformToAABB( place ) : default;
+    }
+}

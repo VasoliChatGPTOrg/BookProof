@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -6,7 +7,14 @@ using Vipl.BookProof.Core;
 namespace Vipl.BookProof.Shell;
 
 /// <summary>One recovery version: when it was written, which project it belongs to and how many drafts it holds.</summary>
-public sealed record RecoveryVersion( string Directory, DateTimeOffset Created, string? ProjectPath, string? RevisionName, int Drafts, int InvalidDrafts );
+public sealed record RecoveryVersion( string Directory, DateTimeOffset Created, string? ProjectPath, string? RevisionName, int Drafts, int InvalidDrafts )
+{
+    /// <summary>The file beside the versions that holds the scan, which they share. Null without a scan and in a version whose project holds it.</summary>
+    public string? Scan { get; init; }
+
+    [ JsonIgnore ]
+    public string? ScanPath => Scan is null ? null : Path.Combine( Path.GetDirectoryName( Directory )!, Scan );
+}
 
 /// <summary>A source draft as it was when a recovery version was written, whether or not it was valid.</summary>
 public sealed record RecoveredDraft( BookSide Side, string Path, string Source );
@@ -29,12 +37,16 @@ public sealed partial class RecoverySession : IDisposable
     private const string LockFile = "session.lock";
     private const string ProjectFile = "project.bookproof";
     private const string DraftsFile = "drafts.json";
+    private const string ScanExtension = ".pdf";
 
     // Written last, so a version without it was interrupted and is never offered.
     private const string VersionFile = "version.json";
     private const string VersionNameFormat = "yyyyMMdd'T'HHmmssfffffff'Z'";
 
     private readonly FileStream _lock;
+
+    // By far the largest part of a project. It does not change while the reader edits, so one copy serves every version (#63).
+    private ( ImmutableArray<byte> Content, string File ) _scan;
     private bool _disposed;
 
     private RecoverySession( string directory, FileStream lockStream )
@@ -71,8 +83,12 @@ public sealed partial class RecoverySession : IDisposable
             drafts.Length,
             modified.Count( buffer => buffer.Error is not null ) );
         System.IO.Directory.CreateDirectory( version.Directory );
-        var project = session.Project.SaveAsync( Path.Combine( version.Directory, ProjectFile ), cancellationToken );
-        await project.ConfigureAwait( false );
+        var scan = session.Project.PdfContent;
+        await session.Project.SaveWithoutScanAsync( ProjectArchive( version ), cancellationToken ).ConfigureAwait( false );
+        version = version with
+        {
+            Scan = await KeepScanAsync( scan, version, cancellationToken ).ConfigureAwait( false )
+        };
         await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false );
         await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), version with
         {
@@ -97,7 +113,7 @@ public sealed partial class RecoverySession : IDisposable
     /// <summary>Reads a version's committed project and drafts.</summary>
     public static async Task<RecoveredWorkspace> LoadAsync( RecoveryVersion version, CancellationToken cancellationToken = default )
     {
-        var project = await ReviewProject.LoadAsync( ProjectArchive( version ), cancellationToken ).ConfigureAwait( false );
+        var project = await ReviewProject.LoadAsync( ProjectArchive( version ), version.ScanPath, cancellationToken ).ConfigureAwait( false );
         return new( project, await LoadDraftsAsync( version, cancellationToken ).ConfigureAwait( false ), version.ProjectPath );
     }
 
@@ -127,6 +143,9 @@ public sealed partial class RecoverySession : IDisposable
         {
             System.IO.Directory.Delete( version, true );
         }
+
+        RemoveUnusedScans();
+        _scan = default;
     }
 
     /// <summary>Removes the folders of abandoned workspaces whose versions were restored or discarded.</summary>
@@ -140,6 +159,30 @@ public sealed partial class RecoverySession : IDisposable
             }
         }
     }
+
+    /// <summary>
+    /// Removes the folders of abandoned workspaces that hold no version. Nothing in them can be restored, and what the interrupted write left can
+    /// be as large as a scan. A folder without a lock file may belong to a workspace that is just starting.
+    /// </summary>
+    public static void RemoveUnfinished( string root )
+    {
+        if ( !System.IO.Directory.Exists( root ) )
+            return;
+        foreach ( var directory in System.IO.Directory.EnumerateDirectories( root ).Where( IsUnfinished ).ToArray() )
+        {
+            try
+            {
+                System.IO.Directory.Delete( directory, true );
+            }
+            catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException )
+            {
+                // Another program removes it at the same time, or still reads it. The next start tries again.
+            }
+        }
+    }
+
+    private static bool IsUnfinished( string directory ) => File.Exists( Path.Combine( directory, LockFile ) ) && IsAbandoned( directory )
+        && !System.IO.Directory.EnumerateDirectories( directory ).Any( version => File.Exists( Path.Combine( version, VersionFile ) ) );
 
     /// <summary>Stops recording without removing the versions, as a process that ends unexpectedly leaves them.</summary>
     public void Abandon()
@@ -166,6 +209,32 @@ public sealed partial class RecoverySession : IDisposable
         foreach ( var stale in complete.Skip( RetainedVersions ).Select( version => version.Directory ).Concat( interrupted ).ToArray() )
         {
             System.IO.Directory.Delete( stale, true );
+        }
+
+        RemoveUnusedScans();
+    }
+
+    /// <summary>Writes the scan unless the version before it already did, and returns the name of its file.</summary>
+    private async Task<string?> KeepScanAsync( ImmutableArray<byte> scan, RecoveryVersion version, CancellationToken cancellationToken )
+    {
+        if ( scan.IsDefault )
+            return null;
+        if ( scan == _scan.Content )
+            return _scan.File;
+        var file = Path.GetFileName( version.Directory ) + ScanExtension;
+        await OutputFile.WriteAsync( Path.Combine( Directory, file ), output => output.WriteAsync( scan.AsMemory(), cancellationToken ).AsTask(), () =>
+        {
+        }, cancellationToken ).ConfigureAwait( false );
+        _scan = ( scan, file );
+        return file;
+    }
+
+    private void RemoveUnusedScans()
+    {
+        var used = CompleteVersions( Directory ).Select( version => version.Scan ).ToHashSet();
+        foreach ( var scan in System.IO.Directory.EnumerateFiles( Directory, "*" + ScanExtension ).Where( scan => !used.Contains( Path.GetFileName( scan ) ) ).ToArray() )
+        {
+            File.Delete( scan );
         }
     }
 

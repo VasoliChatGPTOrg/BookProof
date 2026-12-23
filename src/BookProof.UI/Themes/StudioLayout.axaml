@@ -292,6 +292,10 @@
   <Style Selector="Window.studio StackPanel.studio-inline-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
   </Style>
+  <Style Selector="Window.studio WrapPanel.studio-wrapping-row">
+    <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
+    <Setter Property="LineSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
+  </Style>
   <Style Selector="Window.studio Grid.studio-inline-row">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
   </Style>
