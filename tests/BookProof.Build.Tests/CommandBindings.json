@@ -524,14 +524,12 @@
     "Register -> router.Register(ReplaceListed)"
   ],
   "src/BookProof.Proofing/ProofingScanCommands.cs": [
+    "Register -> foreach check in DirectChecks router.Register(check.Id)",
     "Register -> router.Register(Check)",
-    "Register -> router.Register(Grammar)",
     "Register -> router.Register(Ligatures)",
     "Register -> router.Register(MixedScripts)",
     "Register -> router.Register(Ocr)",
-    "Register -> router.Register(RepeatedPassages)",
-    "Register -> router.Register(Spelling)",
-    "Register -> router.Register(Typography)"
+    "Register -> router.Register(RepeatedPassages)"
   ],
   "src/BookProof.Proofing/ProofingScopeCommands.cs": [
     "Register -> router.Register([\"proof-scope-book\", \"proof-scope-section\", \"proof-scope-selection\"])"
@@ -793,13 +791,11 @@
     "Register -> router.RegisterContentGroup(lambda)"
   ],
   "src/BookProof.SourceEditing/SourceTransformCommands.cs": [
+    "Register -> foreach tag in TagCommands router.Register(tag.Id)",
     "Register -> router.Register(Clean)",
     "Register -> router.Register(Configure)",
     "Register -> router.Register(Format)",
-    "Register -> router.Register(Rename)",
     "Register -> router.Register(Scope)",
-    "Register -> router.Register(Unwrap)",
-    "Register -> router.Register(Wrap)",
     "Register -> router.Register([Chapter, Book, Selection])"
   ],
   "src/BookProof.Synchronization/SyncCommands.cs": [

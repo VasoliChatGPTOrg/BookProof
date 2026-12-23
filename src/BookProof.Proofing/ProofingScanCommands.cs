@@ -10,10 +10,13 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
     public const string MixedScripts = "cleanup-mixed";
     public const string RepeatedPassages = "cleanup-repeated";
     public const string Ocr = "proof-ocr";
-    private const string Spelling = "proof-spelling";
-    private const string Grammar = "proof-grammar";
-    private const string Typography = "proof-typography";
     private const string Check = "proof-check";
+
+    private static ImmutableArray<( string Id, string TitleKey, string Icon, ProofingDiagnosticKind Kind )> DirectChecks { get; } = [
+        ( "proof-spelling", "RibbonSpelling", "spelling", ProofingDiagnosticKind.Spelling ),
+        ( "proof-grammar", "RibbonGrammar", "grammar", ProofingDiagnosticKind.Grammar ),
+        ( "proof-typography", "RibbonTypographyChecks", "change-case", ProofingDiagnosticKind.Typography )
+    ];
 
     public static ImmutableArray<ScanEntry> Cleanup { get; } = [
         ( Ligatures, "RibbonCleanUpLigaturesInScope", "typography" )
@@ -21,9 +24,7 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
 
     public static ImmutableArray<ScanEntry> Providers { get; } = [
         ( Ocr, "RibbonOcrChecks", "eye" ),
-        ( Spelling, "RibbonSpelling", "spelling" ),
-        ( Grammar, "RibbonGrammar", "grammar" ),
-        ( Typography, "RibbonTypographyChecks", "change-case" )
+        .. DirectChecks.Select( check => ( check.Id, check.TitleKey, check.Icon ) )
     ];
 
     public static ImmutableArray<ScanEntry> Combined { get; } = [
@@ -34,9 +35,10 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
         Func<Task> findMixedScripts, Func<Task> findRepeatedPassages ) where T : ICommandDeclaration
     {
         router.Register( Check, () => run( Check ), ScopeUnavailable );
-        router.Register( Spelling, () => run( Spelling ), ScopeUnavailable );
-        router.Register( Grammar, () => run( Grammar ), ScopeUnavailable );
-        router.Register( Typography, () => run( Typography ), ScopeUnavailable );
+        foreach ( var check in DirectChecks )
+        {
+            router.Register( check.Id, () => run( check.Id ), ScopeUnavailable );
+        }
         router.Register( Ocr, inspectOcr, OcrUnavailable );
         router.Register( Ligatures, previewLigatures, ScopeUnavailable );
         router.Register( MixedScripts, findMixedScripts, sectionUnavailable );
@@ -61,16 +63,21 @@ public sealed class ProofingScanCommands( Func<ProofingSession?> current, Func<P
         };
     }
 
-    public static ProofingSettings Settings( string command, ProofingSettings preferences ) => command switch
+    public static ProofingSettings Settings( string command, ProofingSettings preferences )
     {
-        Check => preferences,
-        Spelling or Grammar or Typography => preferences with
+        if ( command == Check )
+            return preferences;
+        var check = DirectChecks.FirstOrDefault( candidate => candidate.Id == command );
+        if ( check.Id is null )
+        {
+            throw new ArgumentOutOfRangeException( nameof( command ) );
+        }
+        return preferences with
         {
             CheckOcr = false,
-            CheckSpelling = command == Spelling,
-            CheckGrammar = command == Grammar,
-            CheckTypography = command == Typography
-        },
-        _ => throw new ArgumentOutOfRangeException( nameof( command ) )
-    };
+            CheckSpelling = check.Kind == ProofingDiagnosticKind.Spelling,
+            CheckGrammar = check.Kind == ProofingDiagnosticKind.Grammar,
+            CheckTypography = check.Kind == ProofingDiagnosticKind.Typography
+        };
+    }
 }
