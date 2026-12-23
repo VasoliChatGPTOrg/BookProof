@@ -47,7 +47,10 @@ public sealed partial class EditingSession
         if ( previous.Annotations is { } annotations )
         {
             ct.ThrowIfCancellationRequested();
-            _history.Move( CaptureAnnotations( after, ct ), redo );
+            _history.Move( CaptureAnnotations( after, ct ) with
+            {
+                Order = previous.Order
+            }, redo );
             Workspace.Annotations = annotations;
             Touch( SessionChangeKind.HistoryChanged );
             return;
@@ -56,7 +59,10 @@ public sealed partial class EditingSession
         if ( previous.Ink is { } ink )
         {
             ct.ThrowIfCancellationRequested();
-            _history.Move( CaptureInk( after, ct ), redo );
+            _history.Move( CaptureInk( after, ct ) with
+            {
+                Order = previous.Order
+            }, redo );
             Workspace.Ink = ink;
             Touch( SessionChangeKind.HistoryChanged );
             return;
@@ -123,6 +129,9 @@ public sealed partial class EditingSession
 
         /// <summary>The ink before an ink-only change; such a snapshot restores nothing else.</summary>
         internal ImmutableArray<InkStroke>? Ink { get; init; }
+
+        /// <summary>When a change of the annotations or the ink was made; other steps wait for the drafts.</summary>
+        internal long Order { get; init; }
         internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
         internal bool PreserveUnselectedDrafts { get; init; }
 

@@ -124,4 +124,48 @@ public sealed partial class ProjectSuite
 
         InkStroke Draw( InkTool tool, string color, double width, ( int Start, int End ) block, params InkPoint[] points ) => ReadingInk.Create( tool, color, width, BookSide.Revision, "a.xhtml", source, block.End, block.Start, points, null );
     }
+
+    // Issue #439 ("undo/erase by stroke") and issue #438, whose highlights and notes are Undo steps as well. A draft keeps a history of its own, and Undo took the
+    // typed text back first, however much later a stroke was drawn. docs/EDITING.md states the rule.
+    [ Fact( DisplayName = "Undo and Redo take ink, highlights and typed text in the order in which they were made" ) ]
+    public async Task MarksAndTypingInOrder()
+    {
+        const string text = "<p>Kant writes about the beautiful.</p>";
+        const string path = "a.xhtml";
+        var book = await ChapterBook( ( path, text ) );
+        EditingSession session = new( new ReviewProject
+        {
+            After = book
+        } );
+        var buffer = session.Open( BookSide.Revision, path );
+        List<( string Draft, int Strokes, int Highlights )> states = [ State() ];
+        Type( "Critique. " );
+        Made();
+        var drawn = buffer.Draft;
+        session.ChangeInk( [], [ ReadingInk.Create( InkTool.Pen, "#1A73E8", 2, BookSide.Revision, path, drawn, OffsetOf( drawn, "<p>" ), OffsetOf( drawn, "</p>" ) + 4, [ new( 0, 1 ), new( 1, 1 ) ], null ) ] );
+        Made();
+        var word = OffsetOf( buffer.Draft, "beautiful" );
+        session.ChangeAnnotations( [], [ ReadingAnnotations.Create( AnnotationKind.Highlight, "yellow", BookSide.Revision, path, buffer.Draft, word, word + 9, null, null ) ] );
+        Made();
+        Type( "Judgment. " );
+        Made();
+
+        for ( var step = states.Count - 2; step >= 0; step -- )
+        {
+            await session.StepHistoryAsync( buffer, false, TestContext.Current.CancellationToken );
+            Assert.Equal( states[ step ], State() );
+        }
+        foreach ( var state in states.Skip( 1 ) )
+        {
+            await session.StepHistoryAsync( buffer, true, TestContext.Current.CancellationToken );
+            Assert.Equal( state, State() );
+        }
+        return;
+
+        void Type( string typed ) => session.UpdateDraft( buffer, buffer.Draft.Replace( "Kant", typed + "Kant", StringComparison.Ordinal ) );
+
+        void Made() => states.Add( State() );
+
+        ( string Draft, int Strokes, int Highlights ) State() => ( buffer.Draft, session.Workspace.Ink.Length, session.Workspace.Annotations.Length );
+    }
 }
