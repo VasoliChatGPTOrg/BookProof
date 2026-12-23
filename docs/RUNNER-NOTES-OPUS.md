@@ -36,8 +36,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   tall, pictures) and `PrintArtifactSuite.cs` in the contracts (one layout for every output, exact revision and profile,
   invalid drafts).
 - **New page.** [PRINT-CAPABILITIES.md](design/PRINT-CAPABILITIES.md) states what the engine sets and its limits.
-- **Limits.** Some content is lost without a finding (`iframe`, `canvas`, parts of MathML, `epub:switch`), and the anchor of
-  a cell in a table without a `tbody` names one. The page lists them; the correction belongs to the owner of the print code.
+- **Corrected.** Content the engine cannot set (`iframe`, `canvas`, parts of MathML, `epub:switch`) and a formula past the
+  edge of its page are findings now (`PrintUnsupportedContent.cs`). The anchor of a cell names no `tbody` the source lacks.
+- **Limits.** The page lists them. A `display: none` around such an element is not seen, so it is reported too.
 - **Not verified.** Windows, macOS and a real printer.
 
 ## 2026-12-23 — the key in the real store, and citations beside an edition (#687)

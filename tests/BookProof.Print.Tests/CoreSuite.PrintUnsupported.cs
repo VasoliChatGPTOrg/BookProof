@@ -1,3 +1,4 @@
+using Vipl.BookProof.Print;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -17,11 +18,25 @@ public sealed partial class CoreSuite
     [ InlineData( "apply", MathStart + "<apply><plus/><ci>x</ci><cn>41</cn></apply>" + MathEnd ) ]
     [ InlineData( "mstack", MathStart + "<mstack><mn>424</mn><msrow><mo>+</mo><mn>33</mn></msrow><msline/></mstack>" + MathEnd ) ]
     [ InlineData( "mlongdiv", MathStart + "<mlongdiv><mn>5</mn><mn>25</mn></mlongdiv>" + MathEnd ) ]
+    [ InlineData( "menclose", MathStart + "<menclose notation='box'><mn>93</mn></menclose>" + MathEnd ) ]
     [ InlineData( "epub:switch", "<epub:switch><epub:case required-namespace='http://www.w3.org/1998/Math/MathML'><p>slučaj</p></epub:case><epub:default><p>podrazumevano</p></epub:default></epub:switch>" ) ]
     public async Task UnsupportedContent( string element, string body )
     {
         var findings = ( await PrintCapability( body ) ).Layout.Findings;
         Assert.Contains( findings, finding => finding.DocumentPath == PrintStyleChapter && finding.Message.Contains( element, StringComparison.Ordinal ) );
+    }
+
+    // Issue #417 ("overflow"; "never drop unsupported content silently"): the engine reports words the page cuts off, but
+    // not the signs of a formula. A formula that is wider than its page is found by its laid-out width; one that fits is not.
+    [ Theory( DisplayName = "A formula that runs past the edge of its page is reported with its document, and one that fits is not" ) ]
+    [ InlineData( 28, true ) ]
+    [ InlineData( 11, false ) ]
+    [ InlineData( 3, false ) ]
+    public async Task WideFormula( int digits, bool cut )
+    {
+        var number = $"<mn>{new string( '7', digits )}</mn>";
+        var findings = ( await PrintCapability( $"{MathStart}<mrow>{number}<mo>+</mo>{number}<mo>+</mo>{number}</mrow>{MathEnd}" ) ).Layout.Findings;
+        Assert.Equal( cut ? [ ( PrintFindingKind.ContentCutOff, PrintStyleChapter ) ] : [], findings.Select( finding => ( finding.Kind, finding.DocumentPath ) ) );
     }
 
     // Issue #417 ("source anchors"): the HTML reader adds a tbody the source of a table does not have. The anchor of a cell
