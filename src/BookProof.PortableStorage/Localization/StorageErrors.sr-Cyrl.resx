@@ -10,4 +10,7 @@
   <data name="CannotResolveTheExportPath" xml:space="preserve">
     <value>Путања извоза не може да се разреши: {0}</value>
   </data>
+  <data name="ArchiveEntryLengthDiffers" xml:space="preserve">
+    <value>Датотека је оштећена: {0} нема дужину коју архива наводи.</value>
+  </data>
 </root>
