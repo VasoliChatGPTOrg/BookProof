@@ -332,7 +332,11 @@ async function main() {
   await closed(answered);
   await ready();
   await system.key(system.save);
-  await until('opened book in the project', () => saved().some(file => file.equals(readFileSync(epub))) && !saved().some(file => file.includes(Typed)));
+  const book = unpacked(readFileSync(epub));
+  await until('opened book in the project', () => {
+    const files = saved();
+    return book.every(part => files.some(file => file.equals(part))) && !files.some(file => file.includes(Typed));
+  });
   await picture('8-opened');
   check(true, 'An EPUB opened through the dialog of the system replaces the book in the saved project');
   await ready();
