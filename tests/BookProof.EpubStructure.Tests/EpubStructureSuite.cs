@@ -12,24 +12,25 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     private const string First = "first.xhtml";
     private const string Last = "last.xhtml";
     private const string Extra = "appendix.xhtml";
-    // #646, #471 and #632. Contents and the page list follow the navigation document. The structure overview (#463)
-    // follows the package rule instead, so a book without a navigation document can still show its structure.
-    [ Fact( DisplayName = "Contents commands follow the navigation document and the overview follows the package" ) ]
+    // #646, #471 and #632. Contents and the page list follow the navigation document. The structure (#463) has a rule of its own
+    // instead, so a book without a navigation document can still show it. The rule was that of the package while a dialog showed only
+    // the applied package. The pane that replaces it shows the drafts too ("draft preservation"), so it needs only a revision.
+    [ Fact( DisplayName = "Contents commands follow the navigation document and the structure follows a rule of its own" ) ]
     public async Task RoutesNavigationCommands()
     {
         var navigation = "no navigation document";
-        string? package = null;
+        string? structure = null;
         string? action = null;
-        ContentsCommands commands = new( () => navigation, () => package );
+        ContentsCommands commands = new( () => navigation, () => structure );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         string[] contents = [ "toc", "generate-toc", "page-list" ];
         commands.Register( router, new( Record( contents[ 0 ] ), Record( contents[ 1 ] ), Record( contents[ 2 ] ), Record( ContentsCommands.Overview ) ) );
         Assert.True( contents.All( id => router.Unavailable( id ) == navigation ) );
         Assert.True( await router.ExecuteAsync( "toc" ) == navigation && action is null );
         Assert.True( await router.ExecuteAsync( "structure-overview" ) is null && action == "structure-overview" );
-        package = "package draft";
+        structure = "no revision";
         navigation = null;
-        Assert.True( router.Unavailable( "structure-overview" ) == package );
+        Assert.True( router.Unavailable( "structure-overview" ) == structure );
         foreach ( var id in contents )
         {
             Assert.True( await router.ExecuteAsync( id ) is null && action == id );
@@ -172,6 +173,8 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
     }
 
     // #646, #471 and #632. The insertion command also checks text editing, while find references needs a tree item.
+    // #463 ("Reorder/split/merge/rename/reparent"). A document is merged like the other file commands, and blocks are moved like a section break
+    // is inserted. A command that names its file needs no tree item.
     [ Fact( DisplayName = "File and insert actions use exact bindings and localized current refusals" ) ]
     public async Task BindsLocalizedCommands()
     {
@@ -181,13 +184,14 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
             var blocked = "read-only";
             string? found = null;
             var splits = 0;
-            List<EpubFileAction> actions = [];
+            List<( EpubFileAction Action, string? File )> actions = [];
+            List<int> moves = [];
             EpubFileCommands commands = new( () => view, () => selected, key => "sr " + key );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             commands.Register( router,
-                action =>
+                ( action, file ) =>
             {
-                actions.Add( action );
+                actions.Add( ( action, file() ) );
                 return Task.CompletedTask;
             },
                 path =>
@@ -200,10 +204,15 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
                 splits ++;
                 return Task.CompletedTask;
             },
+                direction =>
+            {
+                moves.Add( direction );
+                return Task.CompletedTask;
+            },
                 () => blocked );
             // #679. The explorer has its own short captions and order, with no text-only section break.
             var menu = EpubFileCommands.ExplorerMenu().ToArray();
-            Assert.True( menu.Select( entry => entry.Id ).SequenceEqual( [ "file-add-document", "file-rename", "file-remove", "file-references", "file-move-up", "file-move-down" ] ) );
+            Assert.True( menu.Select( entry => entry.Id ).SequenceEqual( [ "file-add-document", "file-rename", "file-remove", "file-references", "file-move-up", "file-move-down", "file-merge-next" ] ) );
             Assert.True( menu.All( entry => router.HasHandler( entry.Id ) && !string.IsNullOrWhiteSpace( entry.Title ) ) );
             foreach ( var entry in EpubFileCommands.Files.Concat( EpubFileCommands.Insert ) )
             {
@@ -211,22 +220,34 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
             }
 
             Assert.True( await router.ExecuteAsync( "insert-section-break" ) == blocked && splits == 0 );
+            Assert.True( await router.ExecuteAsync( "move-blocks-next" ) == blocked && moves is [] );
+            Assert.True( await router.ExecuteAsync( "file-merge-next:" + First ) is null && actions is [ ( EpubFileAction.MergeNext, First ) ] );
+            actions.Clear();
             Assert.True( await router.ExecuteAsync( "file-references" ) == "sr SelectARevisionFileInBook" && found is null );
             Assert.True( await router.ExecuteAsync( "file-add-document" ) is null );
             selected = Last;
             blocked = null;
             Assert.True( await router.ExecuteAsync( "file-references" ) is null && found == Last );
             Assert.True( await router.ExecuteAsync( "insert-section-break" ) is null && splits == 1 );
-            foreach ( var id in new[] { "file-rename", "file-remove", "file-move-up", "file-move-down" }
-
-            )
+            foreach ( var id in new[]
+            {
+                "file-rename", "file-remove", "file-move-up", "file-move-down", "file-merge-next", "move-blocks-previous", "move-blocks-next"
+            } )
             {
                 Assert.True( await router.ExecuteAsync( id ) is null );
             }
 
-            Assert.True( actions is [ EpubFileAction.Add, EpubFileAction.Rename, EpubFileAction.Remove, EpubFileAction.MoveUp, EpubFileAction.MoveDown ] );
+            Assert.Equal( [ ( EpubFileAction.Add, null ),
+                ( EpubFileAction.Rename, Last ),
+                ( EpubFileAction.Remove, Last ),
+                ( EpubFileAction.MoveUp, Last ),
+                ( EpubFileAction.MoveDown, Last ),
+                ( EpubFileAction.MergeNext, Last ) ],
+                actions );
+            Assert.Equal( [ - 1, 1 ], moves );
             view.Dispose();
             Assert.Equal( "sr OpenAnEPUBRevisionToChangeItsFiles", await router.ExecuteAsync( "file-add-document" ) );
+            Assert.Equal( "sr OpenAnEPUBRevisionToChangeItsFiles", await router.ExecuteAsync( "file-rename:" + First ) );
         } );
     }
 

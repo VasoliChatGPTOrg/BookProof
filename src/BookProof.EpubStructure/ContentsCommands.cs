@@ -6,13 +6,13 @@ public sealed record ContentsActions( Func<Task> Edit, Func<Task> Generate, Func
 
 /// <summary>
 /// The table of contents and the page list live in the navigation document, so those commands need one.
-/// The structure overview reads the package and follows the rule for editable package metadata.
+/// The Structure pane shows a revision with its drafts, so it needs only the revision (#463).
 /// </summary>
-public sealed class ContentsCommands( Func<string?> navigationUnavailable, Func<string?> packageUnavailable )
+public sealed class ContentsCommands( Func<string?> navigationUnavailable, Func<string?> structureUnavailable )
 {
-    private const string Edit = "toc";
-    private const string Generate = "generate-toc";
-    private const string PageList = "page-list";
+    internal const string Edit = "toc";
+    internal const string Generate = "generate-toc";
+    internal const string PageList = "page-list";
     public const string Overview = "structure-overview";
 
     public static ImmutableArray<ContentsEntry> Pages { get; } = [
@@ -36,6 +36,6 @@ public sealed class ContentsCommands( Func<string?> navigationUnavailable, Func<
         router.Register( Edit, actions.Edit, navigationUnavailable );
         router.Register( Generate, actions.Generate, navigationUnavailable );
         router.Register( PageList, actions.PageList, navigationUnavailable );
-        router.Register( Overview, actions.Overview, packageUnavailable );
+        router.Register( Overview, actions.Overview, structureUnavailable );
     }
 }

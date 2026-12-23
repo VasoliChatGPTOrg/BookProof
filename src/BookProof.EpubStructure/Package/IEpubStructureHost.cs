@@ -14,9 +14,6 @@ public interface IEpubStructureHost<TOwner> : IContentEditHost
     string? Status { get; set; }
     string BookTitle { get; }
 
-    /// <summary>The revision file selected in the book tree, or the document of a selected heading.</summary>
-    string? SelectedFile();
-
     /// <summary>Makes a new document the active one. The refresh that follows shows it.</summary>
     void SelectDocument( string path );
 

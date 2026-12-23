@@ -79,13 +79,14 @@ public sealed class DockedPaneTests
         }
     }
 
-    private static ( Workspace Host, LinesPane Pane, PaneWindow Window ) Open()
+    /// <summary>Opens the pane in a window, inside the control that <paramref name="around"/> makes of it.</summary>
+    private static ( Workspace Host, LinesPane Pane, PaneWindow Window ) Open( Func<Control, Control>? around = null )
     {
         Application.Current!.Styles.Add( new FluentTheme() );
         Workspace host = new();
         NameScope names = new();
         LinesPane pane = new( host, names );
-        return ( host, pane, new( pane.Content, names, "Probe", host.Events.WhenIdle ) );
+        return ( host, pane, new( around?.Invoke( pane.Content ) ?? pane.Content, names, "Probe", host.Events.WhenIdle ) );
     }
 
     [ AvaloniaFact( DisplayName = "A docked pane reads only while it is shown and only a source that has changed, and leaves an unchanged list as it is" ) ]
@@ -130,6 +131,33 @@ public sealed class DockedPaneTests
         Assert.Equal( "frffrfrfr", pane.Steps );
         window.Dispose();
         Assert.Empty( host.Failures );
+    }
+
+    // #463 ("synchronize selection"). The caret and the other lists of a pane choose rows as well. The reader keeps the part of the pane they read.
+    [ AvaloniaFact( DisplayName = "A row that is chosen from elsewhere is shown in its list without moving the pane, and the keyboard brings its row into view" ) ]
+    public async Task KeepsThePaneInPlace()
+    {
+        var pane = new ScrollViewer
+        {
+            Height = 100
+        };
+        var ( host, lines, window ) = Open( content =>
+        {
+            pane.Content = content;
+            return pane;
+        } );
+        await host.Events.WhenIdle();
+        lines.Book = [ .. Enumerable.Range( 1, 40 ).Select( line => "line " + line ) ];
+        lines.Refresh();
+        await host.Events.WhenIdle();
+        var list = window.Find<ListBox>( "Lines" );
+        await window.ChooseAsync( "Lines", "line 30" );
+        pane.UpdateLayout();
+        Assert.True( list.Scroll!.Offset.Y > 0 && pane.Offset.Y == 0, $"The list is at {list.Scroll.Offset.Y} and the pane at {pane.Offset.Y}" );
+        Assert.True( list.ContainerFromIndex( 29 )!.Focus( NavigationMethod.Tab ) );
+        pane.UpdateLayout();
+        Assert.True( pane.Offset.Y > 0, "The focused row is out of sight" );
+        window.Dispose();
     }
 
     [ AvaloniaFact( DisplayName = "A docked pane offers a command only for a chosen row that allows it, and a double click on that row starts it" ) ]
