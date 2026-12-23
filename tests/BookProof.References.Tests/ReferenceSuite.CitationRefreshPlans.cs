@@ -89,6 +89,11 @@ public sealed partial class ReferenceSuite
             && ReferenceEquals( session.Project.Citations, library )
             && SameSources( revision, sources ), "Previewing the refresh changed the book, the library or the history" );
         var generated = library.Occurrences.Single( occurrence => occurrence.Items[ 0 ].Key == keys[ 1 ] );
+        var duplicated = library with
+        {
+            Occurrences = library.Occurrences.Add( generated )
+        };
+        Assert.Throws<InvalidOperationException>( () => CitationRefresh.Prepare( duplicated, revision, ct: TestContext.Current.CancellationToken ) );
         var citation = plan.Changes.Single( change => change.Target == CitationRefreshTarget.Citation );
         Assert.True( citation == new CitationRefreshChange( CitationRefreshTarget.Citation, RefreshLater, generated.Anchor.ElementId, 3, "[2]", "[3]" ), "The renumbered citation was not previewed with its location: " + citation );
         var entries = plan.Changes.Where( change => change.Target == CitationRefreshTarget.BibliographyEntry ).ToArray();
