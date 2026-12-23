@@ -151,9 +151,9 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 - **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
   assemblies included and none rooted by hand: JSON goes through generated serializer contexts,
   `StudioOptions` through the configuration binding generator and AXAML bindings are compiled.
-  With warnings as errors, any trim warning fails the publish. Android trims only the platform's
-  assemblies (`TrimMode=partial`) and the iOS simulator build is not linked; both wait for a
-  fully trimmed build that has actually been run on the device or simulator.
+  With warnings as errors, any trim warning fails the publish. Android and Release iOS simulator
+  builds trim assemblies that opt in (`TrimMode=partial`). The iOS simulator keeps all assemblies
+  outside Release (`TrimMode=copy`). Neither mobile head has verified full trimming.
 - **Touch layouts (#573).** The view chooses a form factor from its size and input
   (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
   screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.
@@ -214,6 +214,30 @@ Each launches with `--demo`, checks that the app remains running, and publishes 
 and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simulator-smoke-iPad`.
 Both must pass. The devices' edit and export workflow,
 document pickers, restart persistence and signed device builds remain open in #575.
+
+### Mobile baseline and browser PDF verification (#691)
+
+[Run 2501](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475) on
+`601363880` predates partial trimming on the iOS simulator. Compare like-for-like GitHub
+artifact ZIP sizes. These include compression and packaging overhead. They do not measure
+installed size or performance on a physical device.
+
+| Target | Archive bytes | Startup evidence |
+|---|---:|---|
+| [Android APK](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17616561722), partial | 202,953,549 | [Android 12 AOSP](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17617511245) cold display 7.855 s, process start to demo loaded 10.032 s |
+| [iOS simulator tar](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17616889112), untrimmed | 126,076,279 | [iPhone](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17622181949) and [iPad](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17622410615) passed. The intervals from the first process log to the screenshot were approximately 12 s and 60 s, respectively. They include the smoke test's wait. |
+
+For a repeat measurement, use the same artifact names and read `size_in_bytes` from the
+run's artifacts API. Compare Android's `launch.log` and `logcat.txt` and the iOS
+`simulator.log` timestamps against the ZIP timestamps of `demo.png` (two-second precision).
+Check the Release build for trim warnings and both simulator jobs for startup failures.
+The [iOS SDK](https://learn.microsoft.com/en-us/dotnet/ios/building-apps/build-properties#trimmode)
+maps the old `SdkOnly` mode to `partial`. Device defaults remain unchanged.
+
+The [browser job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/job/158254695041)
+passed the three-way comparison and text-layer workflow from #572. Firefox opened the
+120-page, 200 dpi scan in 6.446 s and WebKit in 5.090 s. Both downloaded the 18,643-byte
+`revision.pdf` in the print test, resolving the failure seen in run 2464.
 
 The browser smoke test serves the site under `/BookProof/app/`, as GitHub Pages does, and fails on
 runtime errors, failed or cross-origin requests, a blank canvas or an unresponsive application menu.
@@ -344,7 +368,7 @@ by hand; every choice below is the SDK default unless the table names the projec
 | Desktop (`src/BookProof.App`) | CoreCLR | JIT with tiered compilation; no ReadyToRun or Native AOT | None | `dotnet publish -r <rid> --self-contained true` (build.yml, `scripts/publish.sh`); Windows is one compressed single-file executable that extracts its native libraries, Linux and macOS a folder |
 | Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `build/Browser.proj`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
 | Android (`src/BookProof.Android`) | CoreCLR (`_AndroidRuntime=CoreCLR`), the .NET 11 Android default | Composite partial ReadyToRun (`PublishReadyToRun=true` because the Release publish is trimmed); the JIT compiles the rest | `TrimMode=partial` (project setting) | APK (`AndroidPackageFormat=apk`), `android-arm64` and `android-x64`, zip alignment 16 KB |
-| iOS (`src/BookProof.iOS`) | CoreCLR, per the .NET 11 documentation: Mono is no longer supported for `net11.0-ios` | Per the same documentation, composite ReadyToRun plus the CoreCLR interpreter, since Apple platforms forbid a JIT. **Unverified** for this app: the build log does not name the runtime or code generation | Simulator build not linked (`MtouchLink=None`, project setting); device build unknown | Unsigned `iossimulator-arm64` app only; no device build |
+| iOS (`src/BookProof.iOS`) | CoreCLR, per the .NET 11 documentation: Mono is no longer supported for `net11.0-ios` | Per the same documentation, composite ReadyToRun plus the CoreCLR interpreter, since Apple platforms forbid a JIT. **Unverified** for this app: the build log does not name the runtime or code generation | Simulator uses `partial` for Release and `copy` otherwise. Device build unknown. | Unsigned `iossimulator-arm64` app only; no device build |
 
 Consequences:
 
@@ -352,11 +376,9 @@ Consequences:
   interprets IL, which is the slowest start and steady state of the four and is why work that would leave the UI
   thread on the desktop holds the page. Android starts from precompiled ReadyToRun code where the profile covers it.
   No startup time has been measured on any head for this comparison.
-- **Reflection and trim warnings.** The browser is the only fully trimmed head, so it is where reflection that the
-  trimmer cannot see would break; the trim, single-file and AOT analyzers (TD-75) keep it at zero warnings. Android
-  trims only the platform assemblies and the iOS simulator nothing, so reflection-dependent code that works there can
-  still fail in the browser or in a future fully trimmed mobile build. Neither mobile head is covered by those
-  analyzers yet. No head uses Native AOT.
+- **Reflection and trim warnings.** The browser uses full trimming and the trim, single-file and AOT
+  analyzers (TD-75). Partial trimming can also expose reflection defects in opted-in libraries on
+  mobile. Neither mobile head is covered by all those analyzers yet. No head uses Native AOT.
 - **Changing a choice.** WebAssembly AOT, a fully trimmed Android or iOS build, and Native AOT on any head each need
   their own measured build and run before they replace the defaults above.
 

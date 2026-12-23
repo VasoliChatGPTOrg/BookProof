@@ -107,8 +107,6 @@ public sealed class ReadingNavigationCommands( Func<EditingSession?> current, Fu
             case ScreenTurn.NotReading:
                 actions.Report( text( "ReadOpenDesignFirst" ) );
                 break;
-            case ScreenTurn.Turned:
-                break;
         }
 
         return Task.CompletedTask;

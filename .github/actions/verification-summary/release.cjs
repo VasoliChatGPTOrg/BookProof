@@ -20,12 +20,9 @@ function components(manifests, version, commit) {
     if (!item) throw new Error(`Missing platform manifest: ${key}`);
     if (item.schema !== 1 || item.edition !== 'Full' || item.platform !== platform ||
         item.version !== version || item.commit !== commit) throw new Error(`Wrong product or source for ${key}`);
-    if ((platform === 'App' || platform === 'iOS') && Object.keys(item.targets).some(target => target.split('/')[1] !== key)) {
-      throw new Error(`Wrong runtime for ${key}`);
-    }
     lock ??= item.composition_sha256;
     if (!sha256.test(lock) || item.composition_sha256 !== lock) throw new Error(`Inconsistent composition lock for ${key}`);
-    verifyEdition(platform, item.targets, registry);
+    verifyEdition(platform, item.targets, registry, key);
     const selected = new Set(Object.values(item.targets).flat());
     const supplied = new Set(item.modules.map(entry => entry.id));
     if (!selected.has('BookProof.Module.Core') || supplied.size !== item.modules.length || !isDeepStrictEqual(selected, supplied)) {

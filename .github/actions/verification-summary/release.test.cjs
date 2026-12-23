@@ -15,13 +15,19 @@ const original = 'a'.repeat(40);
 
 function targets() {
   const manifests = new Map();
+  // #671. Real NuGet target names from the Full manifests of 2501.
+  const portable = {
+    Android: ['net11.0-android', 'net11.0-android/android-arm64', 'net11.0-android/android-x64'],
+    Browser: ['net11.0-browser', 'net11.0-browser/browser-wasm'],
+    iOS: ['net11.0-ios/iossimulator-arm64']
+  };
   for (const key of [...runtimes, 'Android', 'Browser', 'iossimulator-arm64']) {
     const platform = runtimes.includes(key) ? 'App' : key === 'iossimulator-arm64' ? 'iOS' : key;
     const excluded = registry.platform_exclusions[platform] ?? [];
     const names = registry.modules.map(item => item.id).filter(id => !excluded.includes(id));
     manifests.set(key, {
       schema: 1, edition: 'Full', version, commit, platform, composition_sha256: 'c'.repeat(64),
-      targets: {['net11.0/' + key]: names},
+      targets: Object.fromEntries((portable[platform] ?? ['net11.0/' + key]).map(target => [target, names])),
       modules: names.map(id => ({id, version: '1.0.0-ci.haa', sha256: 'd'.repeat(64), source_commit: original}))
     });
   }
@@ -70,4 +76,21 @@ test('mismatched evidence prevents promotion', () => {
   assert.throws(validate, /Missing platform/);
   manifests.set('win-x64', manifests.get('win-x86'));
   assert.throws(validate, /Wrong runtime/);
+});
+
+// #671. A complete package list for one RID cannot substitute for a missing sibling RID.
+test('Full requires every declared restore target and rejects extra runtimes', () => {
+  for (const key of ['Android', 'Browser', 'iossimulator-arm64', 'win-x64']) {
+    const manifests = targets();
+    const item = manifests.get(key);
+    const validate = () => components(manifests, version, commit);
+    const original = item.targets;
+    for (const target of Object.keys(original)) {
+      item.targets = {...original};
+      delete item.targets[target];
+      assert.throws(validate, /Wrong runtime/);
+    }
+    item.targets = {...original, 'net11.0/linux-x86': Object.values(original)[0]};
+    assert.throws(validate, /Wrong runtime/);
+  }
 });

@@ -1,6 +1,6 @@
 namespace Vipl.BookProof.App;
 
-public sealed partial class StudioWindow : IContentCommandHost
+public sealed partial class StudioWindow : IAnchoredContentCommandHost
 {
     /// <summary>What a content command shows beside the text, one view at a time (#440).</summary>
     internal AnchoredView BesideText => field ??= new( this, ReportEventFailure );
@@ -16,7 +16,7 @@ public sealed partial class StudioWindow : IContentCommandHost
 
     Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
 
-    void IContentCommandHost.ShowBeside( DialogView view, ( int Start, int End ) range )
+    void IAnchoredContentCommandHost.ShowBeside( DialogView view, ( int Start, int End ) range )
     {
         var ( buffer, workspace ) = ( ActiveBuffer!, ActiveWorkspace.Kind );
         var text = buffer.Draft;
@@ -26,9 +26,9 @@ public sealed partial class StudioWindow : IContentCommandHost
         BesideText.Show( view, target, area, () => ReferenceEquals( ActiveBuffer, buffer ) && buffer.Draft == text && ActiveWorkspace.Kind == workspace );
     }
 
-    bool IContentCommandHost.Offers( string command ) => HandlesCommand( command ) && CommandUnavailable( command ) is null;
+    bool IAnchoredContentCommandHost.Offers( string command ) => HandlesCommand( command ) && CommandUnavailable( command ) is null;
 
-    void IContentCommandHost.Start( string command, ( int Start, int End )? range )
+    void IAnchoredContentCommandHost.Start( string command, ( int Start, int End )? range )
     {
         if ( range is { } place )
         {

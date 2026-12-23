@@ -7,6 +7,17 @@ namespace Vipl.BookProof.Build.Tests;
 // #481, 1ed46af9, #667. Keep the shared mobile display version contract from tests/ci/test_build_version.py.
 public sealed partial class MobileVersionTests
 {
+    // #691, transferred from #576. The iPhone and iPad smoke jobs consume the Release simulator app.
+    [ Theory ]
+    [ InlineData( "Release", "iossimulator-arm64", "partial" ) ]
+    [ InlineData( "Debug", "iossimulator-x64", "copy" ) ]
+    public async Task SimulatorTrimmingFollowsConfiguration( string configuration, string runtime, string expected )
+    {
+        var mode = await RunAsync( Root, 0, "dotnet", "msbuild", "src/BookProof.iOS", "-nologo", "-getProperty:TrimMode",
+            $"-p:Configuration={configuration}", $"-p:RuntimeIdentifier={runtime}" );
+        Assert.Equal( expected, mode.Trim() );
+    }
+
     [ Fact ]
     public void MobileHeadsInheritTheSharedDisplayVersion()
     {

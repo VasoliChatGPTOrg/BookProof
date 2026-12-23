@@ -4,6 +4,17 @@ const {createHash, hash} = require('node:crypto');
 const {createReadStream} = require('node:fs');
 const {mkdir, readFile, writeFile} = require('node:fs/promises');
 const {basename, dirname, join} = require('node:path');
+const {isDeepStrictEqual} = require('node:util');
+const desktops = require('../../../build/desktop-runtimes.json');
+
+// #671. Browser and Android restore generic targets alongside their runtime-specific targets.
+// The other hosts select one runtime when they read project.assets.json.
+const targetSets = new Map([
+  ['Android', ['net11.0-android', 'net11.0-android/android-arm64', 'net11.0-android/android-x64']],
+  ['Browser', ['net11.0-browser', 'net11.0-browser/browser-wasm']],
+  ['iOS', ['net11.0-ios/iossimulator-arm64']],
+  ['Reading.Contracts', ['net11.0/linux-x64']]
+]);
 
 async function verifyArchive(feed, entry, library) {
   if (basename(entry.package) !== entry.package) throw new Error('Invalid archive name');
@@ -61,7 +72,12 @@ function editionModules(platform, registry) {
 }
 
 // #675. A complete RID must not mask missing or additional packages in another target.
-function verifyEdition(platform, targets, registry) {
+function verifyEdition(platform, targets, registry, runtime) {
+  const required = platform === 'App' && desktops.includes(runtime) ? ['net11.0/' + runtime] : targetSets.get(platform);
+  const actualTargets = Object.keys(targets).sort();
+  if (!isDeepStrictEqual(actualTargets, required)) {
+    throw Error(`Wrong runtime for ${platform}: expected ${required ?? runtime}, got ${actualTargets}`);
+  }
   const expected = editionModules(platform, registry);
   for (const [target, names] of Object.entries(targets)) {
     const actual = new Set(names);
@@ -78,7 +94,7 @@ function verifyEdition(platform, targets, registry) {
 // lock digest, but require every restored Reading package to match the current verified feed.
 function verifyReadingReceipt(receipt, modules, registry) {
   if (receipt.schema !== 1 || receipt.edition !== 'Reading' || receipt.platform !== 'Reading.Contracts' ||
-      !receipt.commit || !receipt.version || !Object.keys(receipt.targets).some(name => name.endsWith('/linux-x64'))) {
+      !receipt.commit || !receipt.version) {
     throw Error('Invalid Reading contract evidence');
   }
   verifyEdition(receipt.platform, receipt.targets, registry);
@@ -107,7 +123,7 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
   const path = join(reading ? 'tests' : 'src', 'BookProof.' + platform, 'obj/project.assets.json');
   const assets = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
   const {targets, modules} = await resolve(assets, JSON.parse(lock), registry, join(root, 'feed'), runtime);
-  verifyEdition(platform, targets, registry);
+  verifyEdition(platform, targets, registry, runtime);
   const manifest = {
     schema: 1, edition: reading ? 'Reading' : 'Full', platform, version,
     commit: (await exec.getExecOutput('git', ['rev-parse', 'HEAD'])).stdout.trim(),
