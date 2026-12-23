@@ -98,11 +98,15 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Keyboard.** A docked keyboard takes its height from the workspace, not from the scale. Android and the browser had to stop resizing the view as
   well, or the same height went twice. Avalonia reads the keyboard of a browser only from `navigator.virtualKeyboard`, which only Chromium has.
 - **Colours.** A text box showed selected text at a contrast of about 2.5:1 in the light theme. It has the selection colours of Code now, in every theme.
+- **A side panel of an upright phone stands under the text.** Contents, the Inspector or a pane docked at a side left the text a strip of 134 px, whose
+  tab and header buttons were cut. In a view narrower than 600 px the panel takes the whole width under the text now, and it folds while the reader
+  types in the text. A wider view gives it its side and its saved width back.
 - **Seen and left.** A phone in landscape keeps a strip of about 18 DIP of the document above the bottom tools while no keyboard is shown, as before.
   Text in the text boxes of a dialog without a scroll area stands about 3 px high on the desktop (#431).
-- **Checks, all local.** The single-view suite with its touch, keyboard and form factor checks (28), the GUI suite (870 passed, 10 skipped
-  without the Kant corpus), 547 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode with the
-  solution-wide rules for the changed modules (no finding).
+- **Checks, all local, on the final tree of this stack.** The single-view suite with its touch, keyboard and form factor checks (40), the GUI suite
+  (878 passed, 10 skipped without the Kant corpus), 579 GUI captures with all 17 approved baselines unchanged, the module suites, and InspectCode
+  with the solution-wide rules for the changed modules (no finding). On a busy machine the first move of a simulated swipe once came later than the
+  platform's time for a hold, and the swipe selected a word. The helper says now that such a finger is not held, so the check does not depend on the clock.
 - **Not verified here.** A real finger, the keyboard of a device and its animation. The container has no Android SDK, and an iPhone needs a hosted Mac.
 
 ## 2026-12-22 — kept workspaces are managed, the designer orders the built-in tabs (#412)

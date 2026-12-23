@@ -146,8 +146,39 @@ internal sealed partial class SingleViewSuite
                 _ => studio.BottomHost.Bounds.Height > 0
             },
                 "The focused " + pane + " panel is not the one shown" );
+            Assert.True( Math.Abs( studio.DocumentHost.Bounds.Width - 390 ) < 1, "The " + pane + " panel leaves the text " + studio.DocumentHost.Bounds.Width + " DIP" );
+            CheckReport( view );
+            report?.Add( view, "single-view-phone-" + pane, "single-view", "light" );
         }
         Assert.True( studio.BottomHost.IsVisible && studio.State.ToolLayout?.BottomVisible != false, "Folding the bottom tools closed them" );
+    } );
+    }
+
+    internal void ModulePane( string pane, int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, host, studio ) =>
+    {
+        Wait( () => studio.ExecuteAsync( "toggle-panel:" + pane ) );
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
+        Settle( view );
+        Control region = studio.ToolDock!.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost : studio.InspectorHost;
+        var scroll = region.GetVisualDescendants().OfType<ScrollViewer>().First( candidate => candidate is { IsEffectivelyVisible: true, Content: StackPanel } );
+        Assert.True( studio.ToolDock.IsSelected( pane ) && scroll.Viewport.Height > 0, "The " + pane + " panel is not the one shown" );
+        Assert.True( scroll.Extent.Width <= scroll.Viewport.Width, "The " + pane + " panel is wider than its " + scroll.Viewport.Width + " DIP" );
+        report?.Add( view, "single-view-" + pane + "-" + width, "single-view", "light" );
+        while ( true )
+        {
+            CheckTouchLayout( view, host, studio, width, height, true );
+            var last = scroll.Offset;
+            scroll.PageDown();
+            Settle( view );
+            if ( scroll.Offset == last )
+                break;
+        }
     } );
     }
 
