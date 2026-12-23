@@ -50,4 +50,46 @@ public sealed partial class PrintChecks
 
         string Value() => PrintProfiles.Value( panel.Profile, "font" ).Text;
     }
+
+    // Issue #688, from #592 ("installed-font selection"): the ribbon's font field offers the same families as the inspector's. It shows a family
+    // the profile states although its own list does not name it, offers the installed ones when its list opens, without stating anything, and
+    // keeps its width, so that a long name does not move the ribbon.
+    [ AvaloniaFact( DisplayName = "The print ribbon's font field offers the installed families the inspector offers and shows any family the profile states" ) ]
+    public void PrintRibbonFontField()
+    {
+        const string unlisted = "Porodica sa veoma dugačkim imenom koje nijedan spisak ne navodi";
+        var ( studio, booksPreserved, _, draft ) = OpenWithoutPreference( PrintProfileStore.SettingsFileName );
+        var panel = studio.PrintSettings;
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-print" );
+        SelectRibbonPage( studio, StudioRibbonTab.PageLayout );
+        Dispatcher.UIThread.RunJobs();
+        var field = studio.Commands[ "print-font-family" ].OfType<ComboBox>().Single();
+        var width = field.Bounds.Width;
+        var listed = PrintSettingRegistry.Find( "font" )!.Choices;
+        Assert.Equal( listed, Offered() );
+
+        Execute( studio, "print-font-options" );
+        panel.Change( PrintProfiles.Edit( panel.Profile, "font", PrintSettingValue.Of( unlisted ) ), "Font" );
+        Assert.Equal( unlisted, ( field.SelectedItem as ViewChoice<string> )?.Value );
+        var profile = panel.Profile;
+        field.IsDropDownOpen = true;
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        var inspector = ( ( ComboBox ) panel.Editor( "font" )! ).Items.OfType<ViewChoice<string>>().Select( option => option.Value ).ToHashSet( StringComparer.Ordinal );
+        Assert.NotEmpty( PrintEngine.InstalledFonts.Families );
+        Assert.Equal( inspector.Order( StringComparer.Ordinal ), Offered().Order( StringComparer.Ordinal ) );
+        Assert.Equal( unlisted, ( field.SelectedItem as ViewChoice<string> )?.Value );
+        Assert.Equal( width, field.Bounds.Width );
+        Assert.Same( profile, panel.Profile );
+
+        var installed = PrintEngine.InstalledFonts.Families.First( family => !listed.Contains( family ) );
+        SetPrintField( studio, "print-font-family", PrintSettingValue.Of( installed ) );
+        Assert.Equal( installed, PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), "font" ).Text );
+        field.IsDropDownOpen = false;
+        ClosePrintSession( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ), "The font field" );
+        return;
+
+        IEnumerable<string> Offered() => field.Items.OfType<ViewChoice<string>>().Select( option => option.Value );
+    }
 }

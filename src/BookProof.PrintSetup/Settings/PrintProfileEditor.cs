@@ -7,6 +7,8 @@ public sealed class PrintProfileEditor( PrintSettingsPanel settings, Action<stri
 
     internal PrintSettingStatus StatusOf( string key ) => settings.StatusOf( key );
 
+    internal IEnumerable<ViewChoice<string>> InstalledChoices( PrintSettingDefinition definition ) => settings.InstalledChoices( definition );
+
     internal PaperChoice PaperOf( string key ) => settings.PaperOf( key );
 
     internal PrintPageSize Page => settings.Page;
