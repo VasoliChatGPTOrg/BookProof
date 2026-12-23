@@ -191,6 +191,12 @@
   <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
     <Setter Property="FontSize" Value="12" />
   </Style>
+  <!-- Two rows of commands and the gap between them fill the command row of a group exactly. A taller list pushes the second row
+       into the caption below (#399). -->
+  <Style Selector="Grid.studio-ribbon-content ComboBox">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+  </Style>
   <!-- The expand button keeps a full target; the two paging arrows share the rest of the strip height and are
        equivalent to scrolling the expanded gallery. -->
   <Style Selector="Button.studio-gallery-arrow">

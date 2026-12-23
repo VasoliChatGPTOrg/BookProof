@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -10,8 +8,6 @@ public sealed partial class ShellChecks
 {
     private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
     private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
-    // Issue #399 lists two overlaps of the Home tab by their English captions. Here the same two rows are known in every language and scale.
-    private static readonly ImmutableHashSet<string> KnownRows = [ .. GuiCaptureReport.KnownRibbonFaults.Select( RibbonRow ) ];
 
     [ AvaloniaTheory( DisplayName = "Every ribbon of all twelve workspaces shows its controls whole, named and apart at every width, and the walk keeps the books and both drafts" ) ]
     [ InlineData( null ) ]
@@ -48,9 +44,7 @@ public sealed partial class ShellChecks
                 Dispatcher.UIThread.RunJobs();
                 foreach ( var tab in ShowEachRibbonTab( studio, width ) )
                 {
-                    faults.AddRange( GuiCaptureReport.Faults( studio )
-                        .Where( fault => tab != StudioRibbonTab.Home || !KnownRows.Contains( RibbonRow( fault ) ) )
-                        .Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
+                    faults.AddRange( GuiCaptureReport.Faults( studio ).Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
                 }
             }
 
@@ -162,18 +156,6 @@ public sealed partial class ShellChecks
 
         studio.CloseTestSession();
     }
-
-    /// <summary>The row and the height of a control that lies over another one, in whole DIP; any other fault is its own text.</summary>
-    private static string RibbonRow( string fault )
-    {
-        var place = OverlapPlace().Match( fault );
-        return place.Success ? $"{Whole( 1 )} {Whole( 2 )}" : fault;
-
-        double Whole( int group ) => Math.Round( double.Parse( place.Groups[ group ].ValueSpan, CultureInfo.InvariantCulture ) );
-    }
-
-    [ GeneratedRegex( @"\[[^,]+,([^,]+),[^,]+,([^,\]]+)\] overlaps " ) ]
-    private static partial Regex OverlapPlace();
 
     private static string WorkspaceCommand( WorkspaceKind kind ) => "workspace-" + kind.ToString().ToLowerInvariant();
 
