@@ -105,6 +105,19 @@ public static class SourceXml
             .OrderBy( element => element.End - element.Start ).FirstOrDefault();
     }
 
+    /// <summary>The elements of a source that may be of another kind; none when it is not well-formed XML.</summary>
+    public static SourceElement[] ReadWellFormed( string source, CancellationToken ct = default )
+    {
+        try
+        {
+            return [ .. Read( source, ct ) ];
+        }
+        catch ( XmlException )
+        {
+            return [];
+        }
+    }
+
     public static IEnumerable<SourceElement> Read( string source, CancellationToken ct = default )
     {
         var lines = SourceText.LineStarts( source, ct );

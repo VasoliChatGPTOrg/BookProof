@@ -89,7 +89,7 @@ public static partial class BookNotes
         return ( mark == 0 ? from : Book.ResolvePath( from, href ), Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) );
     }
 
-    private static string Excerpt( string text )
+    internal static string Excerpt( string text )
     {
         var plain = Whitespace().Replace( text, " " ).Trim();
         return plain.Length <= ExcerptLength ? plain : plain[ .. ExcerptLength ].TrimEnd() + "…";

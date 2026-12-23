@@ -24,7 +24,7 @@ public sealed partial class EditingSession
     }
 
     private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
-        ( string From, string To )? ResourceMove = null, Func<ProjectSections, Book, ProjectSections>? Update = null );
+        ResourceMove? Move = null, Func<ProjectSections, Book, ProjectSections>? Update = null );
 
     /// <summary>
     /// Refuses an edit of content that is not an open, writable document of the revision, or whose draft is invalid.
@@ -163,11 +163,12 @@ public sealed partial class EditingSession
                 }
 
                 var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-                var relocatedSections = edited.Update is not null ? edited.Update( sections, committed ) : edited.ResourceMove is { } moved && CitationAnchors.Relocation( committed, moved.From, moved.To ) is { } relocation
+                var source = edited.Move is { } moved && committed.FindDocument( moved.To.Path ) is not null ? Book.Decode( sourceInputs[ moved.From.Path ] ) : "";
+                var relocatedSections = edited.Update is not null ? edited.Update( sections, committed ) : edited.Move is { } move && CitationAnchors.Relocation( committed, move, source, ct ) is { } relocation
                     ? sections.Update( section => section.Relocate( relocation ) )
                     : null;
                 return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
-                    Checkpoint: checkpoint, Transformations: transformations, Sections: relocatedSections );
+                    Checkpoint: checkpoint, Transformations: transformations, Sections: relocatedSections, Content: MovedContent.Read( edited.Move, source, committed, ct ) );
             },
             ct );
         ct.ThrowIfCancellationRequested();
@@ -195,6 +196,7 @@ public sealed partial class EditingSession
             }
         },
             prepared.Transformations,
-            prepared.Sections );
+            prepared.Sections,
+            prepared.Content );
     }
 }
