@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Ribbon;
 
@@ -96,7 +97,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
         }
         catch ( Exception error ) when ( error is ArgumentException or DecoderFallbackException or InvalidDataException )
         {
-            _skipped.Add( text( "FindSkippedResource", path, error.Message ) );
+            _skipped.Add( text( "FindSkippedResource", path, FailureReason.Of( error ) ) );
         }
     }
 }

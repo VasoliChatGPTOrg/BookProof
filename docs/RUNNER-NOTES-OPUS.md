@@ -22,6 +22,34 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-23, evening: decisions of the owner, and what comes next
+
+- **Decisions** (21:20 UTC, given in the session of the Opus runner):
+  - #571 (HarmonyOS) is closed as deferred until .NET and Avalonia support that system.
+  - #575 and #518 close when opening, editing, export, the file pickers and a restart pass on the Android emulator and on
+    the iPhone and iPad simulators. Real devices and signing move to a ticket of their own.
+  - #399: the corrected toolbar is approved, with nine changed pictures. Unavailable buttons turn grey, and the captions
+    *Font* and *Structure* keep their distance from the buttons.
+  - #521: all 73 languages. The estimate is 6 to 12 million output tokens without a second reading.
+- **Before 26 December, 01:00 UTC,** when the weekly limit of the account resets, the Opus runners only finish what is
+  ready, each as one commit on its branch:
+
+  | Runner | Branch | Commit for main |
+  | --- | --- | --- |
+  | Opus-2 | `claude/opus-2-421-workspaces` | Dialogs that were cut on a phone (#573), the whole reason of a failure in the status bar |
+  | Opus-4 | `claude/opus-4-417-print` | Headers and footers of a long book in less time (#417) |
+  | Opus-5 | `claude/opus-5-521-languages` | Reasons of failures in the interface language (#521) |
+  | Opus-6 | `claude/opus-6-399-tooling` | The packaged workflow of #575, then the toolbar of #399. Both follow the commit of Opus-5 |
+
+- **After that:**
+  - #521 starts with the way a language is stored, one compact file each instead of 51 catalogs, and with a pilot of two
+    languages that measures the real cost.
+  - #575 still needs the file pickers of the system, and recovery and preferences after a restart.
+  - #63 waits until the check of the desktop has passed on Windows and macOS. The jobs call it since 60f452ee8 (Codex).
+    A first failure there can be the script itself: its parts for these systems have run only against stand-ins.
+  - #687 waits for the native key store on macOS and Windows.
+  - The evidence of the tickets closed on 23 December gets the result of the next complete run.
+
 ## 2026-12-23 — the document workflow inside the packaged mobile apps (#575)
 
 - **Assignment.** Acceptance 1 and 2 of #575: the installed Android and iOS application itself opens the demo, edits, exports,

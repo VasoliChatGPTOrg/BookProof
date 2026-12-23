@@ -26,13 +26,17 @@ internal static class PrintRunningOverlay
     internal static bool Fits( PrintPageStyle page, double offsetPoints, bool header ) => new[] { page.OddPage, page.EvenPage }
         .All( margins => PrintPageStyle.Points( header ? margins.Top - page.TopGutterMicrometers : margins.Bottom ) >= offsetPoints + LinePoints );
 
-    /// <summary>The style of the layer: a sheet without margins, each page a positioned box that starts a new sheet.</summary>
+    /// <summary>
+    /// The style of the layer: a sheet without margins, each page a box that starts a new sheet. The lines stand in the flow of their page, at
+    /// margins of their own: with a single positioned box in the document the engine looks at every page again for each page it breaks, which
+    /// makes the layer of a long book take minutes (#417).
+    /// </summary>
     internal static string Style( PrintPageStyle page ) => string.Create( CultureInfo.InvariantCulture,
         $"@page {{ size: {page.WidthPoints:0.####}pt {page.HeightPoints:0.####}pt; margin: 0 }} html, body {{ margin: 0; padding: 0 }} " )
-        + string.Create( CultureInfo.InvariantCulture, $".{PageClass} {{ position: relative; height: {page.HeightPoints - SheetSlackPoints:0.####}pt; overflow: hidden }} " )
+        + string.Create( CultureInfo.InvariantCulture, $".{PageClass} {{ height: {page.HeightPoints - SheetSlackPoints:0.####}pt; overflow: hidden }} " )
         + $".{PageClass} + .{PageClass} {{ break-before: page }} "
         + string.Create( CultureInfo.InvariantCulture,
-            $".{HeaderClass}, .{FooterClass} {{ position: absolute; margin: 0; font-size: {FontSizePoints}pt; line-height: {LineHeight}; text-align: center; text-indent: 0; white-space: nowrap; overflow: hidden }}" );
+            $".{HeaderClass}, .{FooterClass} {{ height: {LinePoints:0.####}pt; font-size: {FontSizePoints}pt; line-height: {LineHeight}; text-align: center; text-indent: 0; white-space: nowrap; overflow: hidden }}" );
 
     /// <summary>The layer as an XHTML document, in the language of the book and the direction it is written in (#618): one page for each of the given pages of the book, which are the ones that carry a header or a footer.</summary>
     /// <param name="pages">What the pages of the book carry, by physical position.</param>
@@ -57,20 +61,24 @@ internal static class PrintRunningOverlay
         {
             // The engine numbers pages from one, and its odd pages are the right-hand ones.
             var margins = index % 2 == 0 ? page.OddPage : page.EvenPage;
-            var sides = string.Create( CultureInfo.InvariantCulture,
-                $"left: {PrintPageStyle.Points( margins.Left ):0.####}pt; right: {PrintPageStyle.Points( margins.Right ):0.####}pt; text-align: {Alignment( settings, index )}" );
+            var ( header, footer ) = ( pages[ index ].Header, pages[ index ].Footer );
+            var headerTop = PrintPageStyle.Points( margins.Top ) - settings.HeaderOffsetPoints - LinePoints;
+            var footerTop = page.HeightPoints - PrintPageStyle.Points( margins.Bottom ) + settings.FooterOffsetPoints;
             markup.Append( CultureInfo.InvariantCulture, $"<div class=\"{PageClass}\">" );
-            Append( markup,
-                HeaderClass,
-                pages[ index ].Header,
-                string.Create( CultureInfo.InvariantCulture,
-                    $"{sides}; top: {PrintPageStyle.Points( margins.Top ) - settings.HeaderOffsetPoints - LinePoints:0.####}pt" ) );
-            Append( markup,
-                FooterClass,
-                pages[ index ].Footer,
-                string.Create( CultureInfo.InvariantCulture,
-                    $"{sides}; top: {page.HeightPoints - PrintPageStyle.Points( margins.Bottom ) + settings.FooterOffsetPoints:0.####}pt" ) );
+            Append( HeaderClass, header, headerTop );
+            Append( FooterClass, footer, header.Length > 0 ? footerTop - headerTop - LinePoints : footerTop );
             markup.Append( "</div>" );
+            continue;
+
+            // A line at its distance from what stands above it on the page: the edge of the sheet, or the header for a footer below one.
+            void Append( string className, string text, double distance )
+            {
+                if ( text.Length > 0 )
+                {
+                    markup.Append( CultureInfo.InvariantCulture,
+                        $"<p class=\"{className}\" style=\"margin: {distance:0.####}pt {PrintPageStyle.Points( margins.Right ):0.####}pt 0 {PrintPageStyle.Points( margins.Left ):0.####}pt; text-align: {Alignment( settings, index )}\">{WebUtility.HtmlEncode( text )}</p>" );
+                }
+            }
         }
 
         return markup.Append( "</body></html>" ).ToString();
@@ -89,13 +97,5 @@ internal static class PrintRunningOverlay
             PrintRunningAlignment.Inside => rightHand ? "left" : "right",
             _ => "center"
         };
-    }
-
-    private static void Append( StringBuilder markup, string className, string text, string style )
-    {
-        if ( text.Length > 0 )
-        {
-            markup.Append( CultureInfo.InvariantCulture, $"<p class=\"{className}\" style=\"{style}\">{WebUtility.HtmlEncode( text )}</p>" );
-        }
     }
 }

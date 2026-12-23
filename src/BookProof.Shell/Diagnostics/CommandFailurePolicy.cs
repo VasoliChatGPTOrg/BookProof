@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
+using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell.Diagnostics;
@@ -23,7 +24,7 @@ public sealed class CommandFailurePolicy( ICrashReports reports )
             return null;
         if ( IsExpected( error ) )
         {
-            return expectedContext is null ? ControlsText.Format( ShellText.CommandFailedMessage, operation, error.Message ) : ControlsText.Format( expectedContext, error.Message );
+            return expectedContext is null ? ControlsText.Format( ShellText.CommandFailedMessage, operation, FailureReason.Of( error ) ) : ControlsText.Format( expectedContext, FailureReason.Of( error ) );
         }
 
         var report = reports.Record( error, "Workspace operation: " + operation );

@@ -121,7 +121,7 @@ public static class HtmlMovePipeline
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, document.Path, error.Message ), error );
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, document.Path, FailureReason.Of( error ) ), error );
         }
 
         var byStart = elements.ToDictionary( element => element.Start );

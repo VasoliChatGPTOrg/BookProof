@@ -149,6 +149,11 @@ reads nothing from the operating system. A language is data: its row, and its sa
 - **Alphabetical order.** A list of captions stands in the order of the interface language (`InterfaceOrder.Captions`): command
   search, the command list of the workspace designer and the styles of a design. Paths, CSS classes, identifiers, fonts,
   printers and the words of a proofing dictionary are data and keep the order they had.
+- **Reasons of failures.** `FailureReason` (src/BookProof.BookModel) words what .NET reports about files, archives, XML and
+  patterns. .NET states these reasons in English on every system. The English entry repeats that wording and so recognizes it;
+  a translator therefore must not correct the English text of these entries. A reason no entry recognizes is shown as the
+  system states it, after words that say so. A dialog or a status line shows `FailureReason.Of( error )`, never `error.Message`
+  of a foreign exception.
 - **Live change.** The language becomes the default culture of the process. A culture set on the current thread ends with the
   command that set it, and the next click would read the previous language again.
 

@@ -5,6 +5,32 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
+    // #670 and #675. BookProof.slnx omits the three platform heads and the SingleView test project and its host.
+    [ Fact ]
+    public void PeriodicCodeQlTracesEveryPlatformFromSource()
+    {
+        var job = Load( "code-quality-review.yml" )[ "jobs" ][ "global-codeql" ];
+        var strategy = job[ "strategy" ];
+        Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+        var targets = ( ( YamlSequenceNode ) strategy[ "matrix" ][ "include" ] ).Children;
+        var workloads = targets.ToDictionary( target => Field( target, "project" )!, target => Field( target, "workload" ) );
+        Assert.Null( workloads[ "BookProof.slnx" ] );
+        Assert.Null( workloads[ "tests/BookProof.SingleView.Tests" ] );
+        Assert.Equal( "wasm-tools", workloads[ "src/BookProof.Browser" ] );
+        Assert.Equal( "android", workloads[ "src/BookProof.Android" ] );
+        Assert.Equal( "ios", workloads[ "src/BookProof.iOS" ] );
+        Assert.Distinct( targets.Select( target => Field( target, "category" ) ) );
+        foreach ( var key in new[] { "BOOKPROOF_WORKLOAD_VERSION", "BOOKPROOF_XCODE" } )
+        {
+            Assert.Equal( Field( Workflow[ "env" ], key ), Field( job[ "env" ], key ) );
+        }
+        Assert.Contains( "dotnet build \"$PROJECT\"", Commands( job ) );
+        Assert.Contains( "iossimulator-arm64", Commands( job ) );
+        Assert.DoesNotContain( Steps( job ), step => Field( step, "uses" ) == RestoreComposition );
+        var analyze = Assert.Single( Steps( job ), step => Field( step, "uses" ) == "github/codeql-action/analyze@v4" );
+        Assert.Equal( "${{ matrix.category }}", Field( analyze[ "with" ], "category" ) );
+    }
+
     // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
     [ Fact ]
     public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()

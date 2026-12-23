@@ -2,6 +2,7 @@ using Avalonia.Threading;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
+using Vipl.BookProof.BookModel.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing;
@@ -175,7 +176,7 @@ public sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
             if ( !_disposed && operation.IsCurrent && _current() )
             {
                 _analysis = null;
-                AnalysisError = ControlsText.Format( SourceEditingText.SourceAnalysisFailed, ex.Message );
+                AnalysisError = ControlsText.Format( SourceEditingText.SourceAnalysisFailed, FailureReason.Of( ex ) );
                 Manager?.Clear();
                 Invalidate();
                 _updated();

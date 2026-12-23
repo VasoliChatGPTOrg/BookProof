@@ -199,7 +199,8 @@ result and draft are current.
 
 | Requirement | Evidence |
 | --- | --- |
-| Every command with its handler, placements, tests and documents | [Command matrix](command-matrix.md), held by `ShellChecks.CommandMatrix`; no command is without a test or a description (#604) |
+| Every command with its handler, owner, placements, tests, documents, document states and editions | [Command matrix](command-matrix.md), held by `ShellChecks.CommandMatrix` and `CommandMatrixTests`; no command is without a test or a description (#604) |
+| Ribbon, menu, search and shortcut agree for EPUB, Code and PDF | `ShellChecks.CommandMatrix`: “Content commands follow both books, PDF focus and the return to editing” and “The states of the command matrix tell an empty project, Design, Code and a scan apart”; every surface asks the same router |
 | A refused command changes nothing | `ShellChecks.CommandMatrix`: “Every catalog command is found by the command search under its title, and a command that is unavailable changes nothing when it is invoked” |
 | No control cut off, unnamed or covered by another | `ShellChecks.WorkspaceMatrix`: every workspace with every ribbon it shows at 480, 800, 1040, 1440 and 1920 DIP in English, both Serbian scripts and Hebrew, which mirrors the window; the four themes and the scales of 100, 150 and 200 percent take turns |
 | Session transitions keep drafts and books | The same walk with a valid and an invalid draft; `ShellChecks.Workspaces`; `ProofingChecks.PurposeWorkspaces` for one session through Structure, Review and Publishing up to the exported book |
@@ -488,13 +489,9 @@ project's workspace state as a `.bpprint` profile file (`WorkspaceState.PrintPro
 changes, and the panel says that the print of the revision is laid out with these settings
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)) except those whose field says otherwise.
 
-Each registry row says what the print does with it ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)):
-`notApplied` names the issue that builds a setting the print stores but does not apply yet (the number of copies), and
-`interfaceOnly` marks the measurement unit,
-which changes only how the interface shows lengths. A Core test keeps these marks equal to the settings the engine
-mappings (`SettingKeys` of `PrintPageSizes`, `PrintMargins`, `PrintStylePolicy` and the others) read. The field, the
-ribbon command's tooltip, the status after a command stores the setting and the inspector status (which lists the
-stated settings the print does not apply yet) all say so with the issue. `excludes` makes no paragraph spacing and the
+The print applies every setting of the registry except the measurement unit
+([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). Its row is marked `interfaceOnly`, because it changes only
+how the interface shows lengths, and its field says so. `excludes` makes no paragraph spacing and the
 blank line between paragraphs mutually exclusive ([#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448)):
 switching one on switches the other off in the same undo step (`PrintProfiles.Edit`, used by the inspector and the
 ribbon), and
@@ -550,9 +547,8 @@ operation written as a line (`h2` or `rename to h2`, `wrap in div`, `unwrap`, `r
 It rewrites only the tags it changes, so every other character of the source stays as written; it never creates a script,
 an event handler, embedded content or a remote reference; a change that would take away an id a link in any content
 document points to is listed as one that cannot be accepted; and a result that is not well-formed is refused whole. All
-three editors keep their rules in the open window.
-Project persistence, rule file import and export in the editor (Core reads and writes both kinds of rules file), and the
-HTML editor (#456) are still separate work.
+three editors keep their rules in the project and in the user data settings, from which a project without rules starts, and
+import and export rules files (#585, `PreparationReviews`, `PreparationChecks.RuleFiles`).
 
 ### Footnote placement policy
 
@@ -600,7 +596,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented; the print runs the enabled rules in their order on its output copy (`PrintProfileTransforms`) |
 | What the preparation of the output copy changed (rules, normalization, heuristics, structure marks), block by block, each with its place in the book's source and the page of the print it is on | `PrintPreparationChanges`, `PrintPreparationChange`, `PrintChangesTable` | Implemented (#427); read from the print the preview, the export and the preflight share |
-| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | The inspector resolves the book's CSS and displays its origin (#443). Print output integration is tracked in #417 |
+| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | The inspector resolves the book's CSS and displays its origin (#443). The print uses the same resolved values (#417, #427) |
 | The book's author CSS as the document step: `size` of `@page` rules for every page (paper and orientation), and font, size, leading, alignment, indent, hyphenation, widows, orphans, columns and column gap from document-level `html`, `:root` and `body` rules, by the cascade, for print media, only where a value converts exactly | `PrintAuthorStyle`, `PrintPageSizes.Trim( profile, author )` | Implemented in Core; margins, paragraph spacing and per-element styles are read by the engine (#416, #417, #448) |
 | The binding edge of a book whose spine states `page-progression-direction="rtl"` is the right one until the profile states an edge. Facing pages, margins, running texts and sheets follow it, and the PDF tells its viewer to show two pages from the right. The pages the print writes itself read in the direction of the output language; a document of the book keeps the direction it states | `PrintMargins.ForBook`, `PrintAuthorStyle` (`PrintAuthorSource.PageProgression`), `TextDirection`, `PrintPdfSettings.ReadsRightToLeft` | Implemented ([#618](https://github.com/VasoliChatGPTOrg/BookProof/issues/618)). The book's own `@page :left`, `@page :right` and `break-before: left` or `right` still name the sides of a book bound on the left |
 | Versioned `.bpprint` file with a validated envelope. Unknown fields and invalid known values are preserved as raw JSON. A refused value inherits until it is corrected or reset explicitly | `PrintProfileFile.Findings`, `PrintProfileFindings` | The inspector shows each finding and lets the user reveal, repair or reset a refused known setting |

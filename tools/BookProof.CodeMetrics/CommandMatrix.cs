@@ -2,6 +2,9 @@ using System.Text.Json;
 
 namespace Vipl.BookProof.CodeMetrics;
 
+/// <summary>A command of the running Full host with the document states in which it is offered.</summary>
+internal sealed record CatalogCommand( string Category, string WorksWith );
+
 internal static class CommandMatrix
 {
     internal const string Snapshot = "docs/design/workspaces-v17/command-matrix.md";
@@ -15,7 +18,7 @@ internal static class CommandMatrix
         }
         var catalog = JsonElement.Parse( File.ReadAllBytes( args[ 0 ] ) );
         var root = Directory.GetCurrentDirectory();
-        var rendered = Render( ReadCatalog( catalog ), new( root ), new( root ) );
+        var rendered = Render( ReadCatalog( catalog ), new( root ), new( root ), new( root ) );
         if ( args.Length == 1 )
         {
             File.WriteAllText( Snapshot, rendered );
@@ -27,14 +30,14 @@ internal static class CommandMatrix
         return 1;
     }
 
-    internal static Dictionary<string, string> ReadCatalog( JsonElement catalog )
+    internal static Dictionary<string, CatalogCommand> ReadCatalog( JsonElement catalog )
     {
-        var entries = new Dictionary<string, string>( StringComparer.Ordinal );
+        var entries = new Dictionary<string, CatalogCommand>( StringComparer.Ordinal );
         foreach ( var item in catalog.EnumerateArray() )
         {
             var id = item.GetProperty( "Id" ).GetString();
             var category = item.GetProperty( "Category" ).GetString();
-            if ( string.IsNullOrWhiteSpace( id ) || string.IsNullOrWhiteSpace( category ) || !entries.TryAdd( id, category ) )
+            if ( string.IsNullOrWhiteSpace( id ) || string.IsNullOrWhiteSpace( category ) || !entries.TryAdd( id, new( category, ReadStates( item ) ) ) )
             {
                 throw new InvalidDataException( $"Invalid or repeated command '{id}'." );
             }
@@ -50,13 +53,19 @@ internal static class CommandMatrix
         return entries;
     }
 
+    private static string ReadStates( JsonElement item )
+    {
+        var states = item.GetProperty( "WorksWith" ).EnumerateArray().Select( state => state.GetString() ).ToArray();
+        return states.Length == 0 ? "more" : string.Join( ", ", states );
+    }
+
     private static string Files( IEnumerable<string> names ) => string.Join( "<br>", names.Select( name => $"`{name}`" ) );
 
-    internal static string Render( Dictionary<string, string> commands, CommandSources sources, CommandEvidence evidence )
+    internal static string Render( Dictionary<string, CatalogCommand> commands, CommandSources sources, CommandEvidence evidence, CommandEditions editions )
     {
         var rows = new List<string>();
         var unplaced = 0;
-        foreach ( var ( id, category ) in commands )
+        foreach ( var ( id, command ) in commands )
         {
             var handlers = sources.Handlers( id ).ToArray();
             var tests = Files( evidence.Tests( id ) );
@@ -71,7 +80,8 @@ internal static class CommandMatrix
                 placements = "—";
                 unplaced ++;
             }
-            rows.Add( $"| `{id}` | {category} | {Files( handlers )} | {placements} | {tests} | {documents} |" );
+            var owner = sources.Project( handlers[ 0 ] );
+            rows.Add( $"| `{id}` | {command.Category} | {Files( handlers )} | {placements} | {tests} | {documents} | {owner} | {command.WorksWith} | {editions.Of( owner )} |" );
         }
         var header = $"""
             # Command matrix
@@ -97,8 +107,13 @@ internal static class CommandMatrix
 
             ## Matrix
 
-            | Command | Category | Handler | Placement | Tests | Coverage |
-            | --- | --- | --- | --- | --- | --- |
+            Owner is the project that holds the handler. Editions names where that project is installed ([editions](../EDITION-MATRIX-671.md));
+            Reading registers only the commands of its own three tabs. Works with lists the states in which Full offers the command:
+            `none` is an empty project, `design` and `code` are an EPUB revision with a marked word, `pdf` is a scan in focus beside both books.
+            `more` stands for a command that needs something else, such as a table, a chosen finding or a citation at the caret.
+
+            | Command | Category | Handler | Placement | Tests | Coverage | Owner | Works with | Editions |
+            | --- | --- | --- | --- | --- | --- | --- | --- | --- |
             """;
         return header.ReplaceLineEndings( "\n" ) + "\n" + string.Join( '\n', rows ) + "\n";
     }

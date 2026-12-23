@@ -82,6 +82,15 @@ public sealed class AnalyzerTests
         static bool IsMobile( XElement import ) => ( ( string? ) import.Attribute( "Project" ) )?.EndsWith( "build/Mobile.props", StringComparison.Ordinal ) == true;
     }
 
+    // #521: "no ... silent English fallback for supported UI text". The SDKs of the trimmed heads replace the messages of .NET by
+    // their keys, which no catalog recognizes, so a phone or a browser gave Xml_TagMismatchEx as the reason of a wrong tag.
+    [ Theory ]
+    [ InlineData( "Android" ) ]
+    [ InlineData( "iOS" ) ]
+    [ InlineData( "Browser" ) ]
+    public async Task TrimmedHeadsKeepTheMessagesOfTheRuntime( string head ) =>
+        Assert.Equal( "false", ( await RunAsync( Root, 0, "dotnet", "msbuild", "src/BookProof." + head, "-nologo", "-p:Configuration=Release", "-getProperty:UseSystemResourceKeys" ) ).Trim() );
+
     // #621. Check project overrides even when an edition isn't built in this job.
     [ Fact ]
     public void NoProjectDisablesAnalysis()

@@ -31,7 +31,7 @@ Serbian Cyrillic is generated. Edit `*.sr-Latn.resx` and run the catalog program
   that English shows in quotation marks because a file or another program writes them so.
 - **Shortcuts.** Never write Ctrl, Cmd or Alt with a key. The interface adds the shortcut of the system.
 - **Plural.** The catalogs have no plural forms, because one entry serves every number. Write a form that is right for 0, 1, 2, 5
-  and 21, such as a noun before the number (*Drafts: {0}*). The Serbian catalog does this.
+  and 21, such as a noun before the number: *Drafts: {0}* instead of *{0} drafts*. The Serbian catalog does this.
 - **Length.** A caption of a button, tab or ribbon group should stay within about a third more than the English length, which the layout was looked at with; the interface
   shortens longer ones with an ellipsis. Help texts and messages wrap and have no limit.
 - **Capitals.** The interface makes headings upper case by the rules of the language. Write them in normal case.
