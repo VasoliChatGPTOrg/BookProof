@@ -74,11 +74,11 @@ internal sealed class MacBundle( string root, string staging )
     /// <summary>The catalogs with launch messages, English last, because its branch takes every other locale.</summary>
     private static string[] Languages( string root )
     {
-        const string Neutral = "UiText", Extension = ".resx";
+        const string neutral = "UiText", extension = ".resx";
         return
         [
-            .. Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App/Localization" ), Neutral + ".*" + Extension )
-                .Select( file => Path.GetFileName( file )[ Neutral.Length .. ^ Extension.Length ] )
+            .. Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App/Localization" ), neutral + ".*" + extension )
+                .Select( file => Path.GetFileName( file )[ neutral.Length .. ^ extension.Length ] )
                 .Where( suffix => suffix.Length > 0 )
                 .Order( StringComparer.Ordinal ),
             ""

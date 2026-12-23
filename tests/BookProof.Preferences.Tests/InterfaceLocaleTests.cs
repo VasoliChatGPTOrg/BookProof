@@ -1,5 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.Preferences;
 using Xunit;
 
 namespace Vipl.BookProof.Preferences.Tests;

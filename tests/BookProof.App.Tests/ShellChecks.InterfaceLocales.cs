@@ -1,6 +1,8 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using Avalonia.Automation;
 using Avalonia.Media;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -83,7 +85,7 @@ public sealed partial class ShellChecks
         {
             Execute( translated, "mode-" + mode, "view-split" );
             Dispatcher.UIThread.RunJobs();
-            var surfaces = translated.GetVisualDescendants().OfType<Control>().Where( control => control is AvaloniaEdit.TextEditor or DocumentFlowPanel or SourceOverview ).ToArray();
+            var surfaces = translated.GetVisualDescendants().OfType<Control>().Where( control => control is TextEditor or DocumentFlowPanel or SourceOverview ).ToArray();
             Assert.NotEmpty( surfaces );
             Assert.All( surfaces, surface => Assert.Equal( FlowDirection.LeftToRight, surface.FlowDirection ) );
             Assert.Equal( FlowDirection.RightToLeft, translated.Ribbon.FlowDirection );
@@ -107,6 +109,52 @@ public sealed partial class ShellChecks
         LanguageCaptures.Add( dialog, "rtl-languages" );
         dialog.Close();
         Pump( command );
+        translated.CloseTestSession();
+    } );
+
+    /// <summary>What a reader sees of the book, its source and its scan, and where: drawn pixels, text, selection and scroll offsets.</summary>
+    private static string[] ShownEvidence( StudioWindow studio )
+    {
+        Pump( studio.WhenIdleAsync() );
+        // A blinking caret and the application's own caption of a chapter boundary are no part of the page.
+        Find<Button>( studio, "StudioApplicationMenu" ).Focus();
+        foreach ( var caption in studio.GetVisualDescendants().OfType<TextBlock>().Where( text => text.Classes.Contains( StudioClasses.DesignResourceBoundary ) ) )
+        {
+            caption.Opacity = 0;
+        }
+        studio.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+        return
+        [
+            .. studio.GetVisualDescendants().OfType<Control>().Where( control => control.IsEffectivelyVisible ).Select( control => control switch
+            {
+                TextEditor code => $"code {code.SelectionStart} {code.SelectionLength} {code.CaretOffset} {code.VerticalOffset} {code.HorizontalOffset} {code.Text}",
+                DocumentFlowPanel flow => "page " + Drawn( flow ) + " at " + flow.FindAncestorOfType<ScrollViewer>()!.Offset,
+                PdfReferenceImage scan => "scan " + Drawn( scan ) + " at " + scan.FindAncestorOfType<ScrollViewer>()!.Offset,
+                _ => ""
+            } ).Where( shown => shown.Length > 0 ).Order( StringComparer.Ordinal )
+        ];
+
+        static string Drawn( Control surface ) => surface.Bounds.Size + " " + Convert.ToHexString( SHA256.HashData( RenderPixels( surface, 1, out _ ) ) );
+    }
+
+    // #521: "without ... changing ... selection, draft content, reading position or workspace state" and "do not blindly mirror
+    // document content ... or editing panes": the page, the source and the scan look the same and stand at the same place.
+    [ AvaloniaFact( DisplayName = "Switching to a right-to-left interface changes neither the page, the source, the scan nor the reading place" ) ]
+    public void RightToLeftInterfaceKeepsPageSourceAndScan() => WithInterfaceLanguageRestored( () =>
+    {
+        var studio = OpenComposedStudio( _ => { } );
+        Execute( studio, "three-way", "view-split" );
+        var code = studio.GetVisualDescendants().OfType<TextEditor>().Last( editor => editor.IsEffectivelyVisible );
+        code.Select( 40, 25 );
+        code.ScrollToVerticalOffset( 30 );
+        var before = ShownEvidence( studio );
+        Assert.All( new[] { "code ", "page ", "scan " }, surface => Assert.Contains( before, shown => shown.StartsWith( surface, StringComparison.Ordinal ) ) );
+        var page = studio.State.PdfView.Page;
+        var translated = ChooseLanguage( studio, "hebrew" );
+        Assert.Equal( before, ShownEvidence( translated ) );
+        Assert.Equal( page, translated.State.PdfView.Page );
+        LanguageCaptures.Add( translated, "rtl-three-way" );
         translated.CloseTestSession();
     } );
 
@@ -139,11 +187,10 @@ internal static class LanguageCaptures
 {
     internal static void Add( TopLevel surface, string name )
     {
-        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } output )
-        {
-            GuiCaptureReport report = new( Path.Combine( output, "languages", name ) );
-            report.Add( surface, name, "language", "light" );
-            report.Save();
-        }
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } output )
+            return;
+        GuiCaptureReport report = new( Path.Combine( output, "languages", name ) );
+        report.Add( surface, name, "language", "light" );
+        report.Save();
     }
 }

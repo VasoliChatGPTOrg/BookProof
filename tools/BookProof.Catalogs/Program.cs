@@ -10,7 +10,7 @@ using Vipl.BookProof.Preferences;
 //     dotnet run --project tools/BookProof.Catalogs -c Release -- problems <tag>        what is wrong with its text; exit 1 when anything is
 //     dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list
 //     dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into the catalogs
-const int TagColumn = 14, NameColumn = 32;
+const int tagColumn = 14, nameColumn = 32;
 
 var root = Directory.GetCurrentDirectory();
 
@@ -64,7 +64,7 @@ int Status()
     {
         var missing = catalogs.Sum( catalog => CatalogRules.Missing( catalog, locale ).Length );
         var state = missing == 0 ? "complete" : missing == total ? "none" : $"{missing} of {total} entries missing";
-        Console.WriteLine( locale.Tag.PadRight( TagColumn ) + locale.EnglishName.PadRight( NameColumn ) + state );
+        Console.WriteLine( locale.Tag.PadRight( tagColumn ) + locale.EnglishName.PadRight( nameColumn ) + state );
     }
     return 0;
 }
