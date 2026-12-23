@@ -1,0 +1,32 @@
+[
+  {
+    "path": "tests/BookProof.BlockEditing.Tests/BlockEditingSuite.ListEditing.cs",
+    "tokens": 44,
+    "code": ") ; var original = book . Resources . ToDictionary ( item => item . Key , item => item . Value ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var"
+  },
+  {
+    "path": "tests/BookProof.EpubNavigation.Tests/EpubNavigationSuite.Contents.cs",
+    "tokens": 51,
+    "code": ". Entries . Select ( entry => ( entry . Label , entry . Href , entry . Depth ) ) . SequenceEqual ( new [ ] { ( L , L , L ) , ( L , L , L ) , ( L , L , L )"
+  },
+  {
+    "path": "tests/BookProof.EpubNavigation.Tests/EpubNavigationSuite.Contents.cs",
+    "tokens": 51,
+    "code": ". Entries . Select ( entry => ( entry . Label , entry . Href , entry . Depth ) ) . SequenceEqual ( new [ ] { ( L , L , L ) , ( L , L , L ) , ( L , L , L )"
+  },
+  {
+    "path": "tests/BookProof.Notes.Tests/NotesSuite.FootnoteEditing.cs",
+    "tokens": 75,
+    "code": "; var buffer = session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ; session . UpdateDraft ( buffer , source + L ) ; var pending = buffer . Draft ; var other = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( other , other . Draft + L ) ; var otherDraft = other . Draft ; var"
+  },
+  {
+    "path": "tests/BookProof.ReviewEngine.Tests/ReviewEngineSuite.SemanticAnalysis.cs",
+    "tokens": 44,
+    "code": ") ; var original = book . Resources . ToDictionary ( item => item . Key , item => item . Value ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var"
+  },
+  {
+    "path": "tests/BookProof.RichContent.Tests/RichContentSuite.ImageEditing.cs",
+    "tokens": 75,
+    "code": "; var buffer = session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ; session . UpdateDraft ( buffer , source + L ) ; var pending = buffer . Draft ; var other = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( other , other . Draft + L ) ; var otherDraft = other . Draft ; var"
+  }
+]

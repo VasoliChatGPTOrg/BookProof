@@ -1,0 +1,14 @@
+{
+  "scripts/module-plan.cjs": {
+    "blob": "ffe3a231e28e7c00c456ba313ffa2b93ca2cf8d4",
+    "previous": "1480791bd15392b69e0e9f0806b69b8b325869e5"
+  },
+  "scripts/semantic-impact.cjs": {
+    "blob": "7f384b57ede14ad9632d2ccbb79e21e97bed5f36",
+    "previous": "7b67c4e04d626a67293b8de2e3a24162b6034dcd"
+  },
+  "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
+    "blob": "4ba8fb9b30c7c52c94cc9192aa07637421acfe67",
+    "previous": "71db1700fb98c9555fae8d340dc8832d65b3d9cc"
+  }
+}

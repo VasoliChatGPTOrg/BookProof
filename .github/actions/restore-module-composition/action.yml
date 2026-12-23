@@ -1,0 +1,21 @@
+name: Restore immutable module composition
+description: Verify downloaded packages before generating local MSBuild inputs with the pinned SDK
+inputs:
+  run:
+    description: Source workflow run for cross-run package verification
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v7
+      with:
+        github-token: ${{ inputs.run && github.token || '' }}
+        run-id: ${{ inputs.run || github.run_id }}
+        name: bookproof-module-composition
+        path: .bookproof/incoming
+    - name: Verify package contents and regenerate references
+      shell: bash
+      run: node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- verify
+    - uses: actions/github-script@v9
+      with:
+        script: require('./scripts/cleanup.cjs').writeIntegrationFiles(process.cwd());

@@ -1,0 +1,137 @@
+name: Open code quality review
+on:
+  schedule:
+    - cron: '41 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: code-quality-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Opens nothing while the previous review is open; the issue checklist lists what to inspect.
+      - name: Open this month's review
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const review = await require('./.github/actions/verification-summary/review.cjs')({github, context});
+            await core.summary.addLink(review.title, review.html_url).write();
+
+  # The monthly freshness and security report of every restored package, pin, action and browser check package.
+  # It fails for a vulnerable or deprecated package; newer releases are listed for the review to decide on.
+  dependencies:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Report dependency freshness and findings
+        run: |
+          node scripts/dependency-report.cjs --output dependency-report.md --fail-on-findings || status=$?
+          cat dependency-report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: dependency-report
+          path: dependency-report.md
+
+  # Full source coverage is a periodic check, not repeated in every modular integration.
+  global-qodana:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/qodana.yml
+    with:
+      periodic: true
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    secrets: inherit
+
+  global-inspectcode:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Inspect the complete source solution and its public API usage
+        run: |
+          dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+          dotnet build BookProof.slnx -c Debug -m:1
+          mkdir -p artifacts/inspectcode-global
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode-global/inspectcode.sarif
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: InspectCode
+          report: artifacts/inspectcode-global/inspectcode.sarif
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: inspectcode-global
+          path: artifacts/inspectcode-global/
+          if-no-files-found: error
+
+  global-codeql:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - uses: github/codeql-action/init@v4
+        # Manual C# compilation requires the full database. Skip the incompatible overlay probe.
+        env:
+          CODEQL_OVERLAY_DATABASE_MODE: none
+        with:
+          languages: csharp
+          build-mode: manual
+      - run: dotnet build BookProof.slnx -c Release -m:1 -t:Rebuild
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: codeql-csharp-global
+          output: artifacts/codeql-global
+          upload: always
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: CodeQL
+          report: artifacts/codeql-global/*.sarif

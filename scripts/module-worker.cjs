@@ -1,0 +1,133 @@
+'use strict';
+
+// #666. Each Actions job owns exactly one package. Fail closed before submitting evidence to the cache.
+const {execFileSync} = require('node:child_process');
+const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {snapshot, digest} = require('./module-plan.cjs');
+const {stage, gate, analyze, inputs, config, pinnedImage} = require('./scoped-quality.cjs');
+const {impact} = require('./semantic-impact.cjs');
+
+const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
+const tool = 'tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll';
+
+function worker(root, owner, plan, env, execute = execFileSync) {
+  const entry = plan.modules.find(item => item.id === owner);
+  if (!entry) throw new Error('Unknown module ' + owner);
+  const input = JSON.stringify(plan);
+  const store = (mode, ...args) => execute('dotnet', [tool, mode, owner, ...args],
+    {cwd: root, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit']}).trim();
+  const report = join(root, '.bookproof/module-reports', owner);
+  const work = join(root, '.bookproof/modules');
+  const runWith = properties => (file, ...args) => execute(file, args,
+    {cwd: root, env: {...env, ...properties}, stdio: 'inherit'});
+  const run = runWith({});
+  const time = (part, name, action) => stage({owner, part}, name, action, env);
+  const jb = join(env.RUNNER_TEMP, 'resharper/jb');
+  const analysis = impact(root, entry, env, jb, () => store('index', env.GITHUB_SHA), plan.modules);
+  let inspectionTime;
+
+  function inspect(part) {
+    const solution = '.bookproof/modules/Inspect.' + part + '.slnx';
+    const properties = {BookProofBuildingModule: owner};
+    if (part === 'tests') properties.BookProofModulePackageTest = 'true';
+    const scoped = runWith(properties);
+    const source = part === 'source' && analysis;
+    const cleanup = source ? runWith({...properties, ...source.capture}) : scoped;
+    const patch = join(report, part + '.patch');
+    time(part, 'Cleanup and Debug build', () => {
+      cleanup(process.execPath, 'scripts/cleanup.cjs', '--jb', jb, '--patch', patch,
+        '--solution', solution, '--owner', owner, '--part', part);
+      if (statSync(patch).size) {
+        writeFileSync(join(report, part + '.ready'), 'verified\n');
+        throw new Error('Apply verified module cleanup patch: ' + patch);
+      }
+      rmSync(patch);
+    });
+    if (source) time(part, 'Semantic index and evidence', source.prepare);
+    const started = performance.now();
+    const output = join(report, part + '.sarif');
+    function inspectCode() {
+      rmSync(output, {force: true});
+      // #670. Cleanup already built the Debug model. Only the global workflow can see downstream callers.
+      run(jb, 'inspectcode', join(root, solution), '--no-build', '--no-swea', '--severity=HINT',
+        '--exclude=**/external/**;**/bin/**;**/obj/**',
+        '--properties=' + Object.entries(properties).map(pair => pair.join('=')).join(';'),
+        '--caches-home=' + join(work, 'inspect-cache-' + part), '--format=Sarif', '--output=' + output);
+      gate(output);
+    }
+    time(part, 'InspectCode', () => {
+      if (source && source.restore(output)) return gate(output);
+      inspectCode();
+    });
+    if (source) inspectionTime = performance.now() - started;
+    analyze(root, {owner, part, solution, output: join(report, part), codeql: env.CODEQL}, scoped, env, source);
+  }
+
+  function build() {
+    if (!env.CODEQL) throw new Error('Missing CodeQL executable');
+    const commit = execute('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
+    if (commit !== env.GITHUB_SHA) throw new Error('The checkout does not match the workflow commit');
+    store('prepare');
+    mkdirSync(report, {recursive: true});
+    if (entry.submodules.length) run('git', 'submodule', 'update', '--init', '--recursive', '--', ...entry.submodules);
+    if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, [
+      '### ' + owner + ' timings', '', 'Each phase runs on one runner. Setup and cache operations are excluded.', '',
+      '| Scope | Phase | Seconds | Runner minutes | Outcome |', '| --- | --- | ---: | ---: | --- |', ''
+    ].join('\n'));
+    const reused = store('retest') || analysis?.bind(store, () => {
+      const data = inputs(root);
+      return {image: pinnedImage(data.image), policy: config(data, {owner, part: 'source', solution: '.bookproof/modules/Inspect.source.slnx'})};
+    });
+    const flags = ['-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + owner];
+    let hash;
+    if (reused) {
+      if (!/^[a-f0-9]{40}$/.test(reused)) throw new Error('Invalid package source revision');
+      time('source', 'Verify cached binary', () => {
+        hash = store('candidate', reused);
+      });
+      if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, 'retested_source=' + reused + '\n');
+    } else {
+      inspect('source');
+      time('source', 'Release build', () => run('dotnet', 'build', entry.project, ...flags));
+      time('source', 'Pack and verify', () => {
+        run('dotnet', 'pack', entry.project, '--no-build', '-p:BuildProjectReferences=false',
+        '-p:RepositoryUrl=' + repository, '-p:RepositoryType=git', '-p:RepositoryCommit=' + commit,
+        '-o', join(work, 'feed'), ...flags);
+        hash = store('candidate', commit);
+      });
+    }
+    inspect('tests');
+    for (const [index, test] of entry.tests.entries()) {
+      const scope = 'test project ' + (index + 1);
+      const packageTest = '-p:BookProofModulePackageTest=true';
+      time(scope, 'Release build', () => run('dotnet', 'build', test.project, ...flags, packageTest));
+      time(scope, 'Run tests', () => run('dotnet', 'test', test.project, '-c', 'Release', '--no-build', flags.at(-1), packageTest));
+    }
+    store('promote', reused || commit, hash);
+    if (!reused && analysis) analysis.finish(join(report, 'source.sarif'), hash, inspectionTime);
+  }
+
+  function key(core) {
+    const upstream = JSON.parse(store('upstream'));
+    core.setOutput('filename', entry.id + '.' + entry.version + '.nupkg');
+    core.setOutput('key', digest({binary: entry.binary, upstream}));
+  }
+
+  async function status(core) {
+    const verified = store('status');
+    if (!['true', 'false'].includes(verified)) throw new Error('Invalid verification result');
+    core.setOutput('verified', verified);
+    if (verified === 'true') await core.summary.addHeading(owner + ' timings', 3)
+      .addRaw('Reused a verified package. No fresh inspections, builds or tests ran.', true).write();
+  }
+
+  return {build, key, status};
+}
+
+function current() {
+  return worker(process.cwd(), process.env.MODULE_ID, snapshot(process.cwd()), process.env);
+}
+
+module.exports = {worker, current};
+if (require.main === module) current().build();

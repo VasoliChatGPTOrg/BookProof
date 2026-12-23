@@ -1,0 +1,28 @@
+name: Static analysis results
+description: Require complete SARIF evidence and publish the zero-finding gate
+inputs:
+  report:
+    description: SARIF file or glob for an integrated analysis
+    default: ''
+  analyzer:
+    description: Analyzer name for an integrated analysis
+    default: ''
+  retested-source:
+    description: Previously verified source commit for a test-only change
+    default: ''
+  module:
+    description: Module with separate source and test analyses
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/github-script@v9
+      env:
+        REPORT: ${{ inputs.report }}
+        ANALYZER: ${{ inputs.analyzer }}
+        RETESTED_SOURCE: ${{ inputs.retested-source }}
+        PACKAGE_ID: ${{ inputs.module }}
+      with:
+        script: |
+          const sarif = require('./.github/actions/verification-summary/sarif.cjs');
+          await sarif.publish(core, process.env);

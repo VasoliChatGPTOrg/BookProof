@@ -1,0 +1,108 @@
+'use strict';
+
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {tmpdir} = require('node:os');
+const {devices, running, smoke} = require('../../../scripts/smoke-ios.cjs');
+
+const target = {app: 'BookProof.app', bundle: 'dev.bookproof', executable: 'BookProof'};
+const make = (name, udid, state = 'Shutdown') => ({name, udid, state, isAvailable: true});
+const inventory = {devices: {
+  'com.apple.CoreSimulator.SimRuntime.iOS-9-3': [make('iPhone 6', 'old')],
+  'com.apple.CoreSimulator.SimRuntime.iOS-27-1': [make('iPad Air', 'tablet')],
+  'com.apple.CoreSimulator.SimRuntime.iOS-27-2': [make('iPhone 18', 'new'), make('iPhone 17', 'ready', 'Booted'),
+    {...make('iPad Pro', 'missing'), isAvailable: false}],
+  'com.apple.CoreSimulator.SimRuntime.tvOS-28': [make('iPhone', 'other')]
+}};
+
+// #575. Prefer an already booted device on the latest available runtime per family.
+test('simulator selection is numeric, family-specific and restricted to iOS', () => {
+  assert.deepEqual(devices(inventory, 'iPhone').map(device => device.identifier), ['ready', 'old']);
+  assert.deepEqual(devices(inventory, 'iPad').map(device => device.identifier), ['tablet']);
+  assert.throws(() => devices({devices: {}}, 'iPad'), /No available/);
+});
+
+// #575, run 2387. Air and Pro 13-inch were selected by descending name on a cold runner.
+test('cold boots prefer compact models on the same runtime without displacing a booted device', () => {
+  const phones = [make('iPhone Air', 'air'), make('iPhone 17e', 'compact')];
+  const list = [...phones, make('iPad Pro 13-inch', 'pro'), make('iPad mini (A20 Pro)', 'mini')];
+  const cold = {devices: {'com.apple.CoreSimulator.SimRuntime.iOS-27-2': list}};
+  assert.equal(devices(cold, 'iPhone')[0].identifier, 'compact');
+  assert.equal(devices(cold, 'iPad')[0].identifier, 'mini');
+  list.push(make('iPhone 18', 'running', 'Booted'));
+  assert.equal(devices(cold, 'iPhone')[0].identifier, 'running');
+});
+
+test('the application must match both PID and exact bundle', () => {
+  const services = '78 0 UIKitApplication:dev.bookproof[foo]';
+  assert.ok(running(services, target.bundle, '78'));
+  assert.ok(!running(services, target.bundle, '7'));
+  assert.ok(!running(services, 'dev.book', '78'));
+});
+
+function fixture(t, failure) {
+  const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
+  t.after(() => rmSync(output, {recursive: true, force: true}));
+  const calls = [];
+  let now = 0;
+  function run(...args) {
+    calls.push(args);
+    if (args[0] === failure && args.includes('ready')) {
+      throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
+    }
+    if (args[0] === 'get_app_container') return failure === 'missing-bundle' ? '' : '/device/BookProof.app\n';
+    if (args[0] === 'launch') return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
+    if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
+    if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
+    return 'logs';
+  }
+  return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => { now += ms; })};
+}
+
+test('launch demo, keep evidence and preserve an already running simulator', async t => {
+  const {start, output, calls} = fixture(t);
+  await start();
+  assert.deepEqual(calls[1], ['install', 'ready', target.app]);
+  assert.deepEqual(calls[2], ['get_app_container', 'ready', target.bundle, 'app']);
+  assert.deepEqual(calls[3], ['launch', '--terminate-running-process', 'ready', target.bundle, '--demo']);
+  assert.equal(calls.filter(call => call[2] === 'launchctl').length, 11);
+  assert.ok(!calls.some(call => call[0] === 'shutdown'));
+  for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log']) assert.ok(existsSync(join(output, 'attempt-1', file)));
+});
+
+// #575, run 2390. A failed install lookup must not be mistaken for a successful launch.
+test('do not launch or retry an unregistered application', async t => {
+  const {start, calls} = fixture(t, 'missing-bundle');
+  await assert.rejects(start(), /No installed application/);
+  assert.ok(!calls.some(call => call[0] === 'launch'));
+  assert.equal(calls.filter(call => call[0] === 'install').length, 1);
+});
+
+for (const failure of ['install', 'bootstatus', 'get_app_container']) {
+  test('retry on a different runtime after timeout at ' + failure, async t => {
+    const {start, output, calls} = fixture(t, failure);
+    assert.equal((await start()).identifier, 'old');
+    // #575, run 2387. A bare xcrun timeout did not identify the failed operation.
+    assert.equal(readFileSync(join(output, 'attempt-1/failure.txt'), 'utf8'), failure + ': timed out');
+    assert.equal(readFileSync(join(output, 'attempt-1/setup.log'), 'utf8'), 'setup progress');
+    assert.equal(existsSync(join(output, 'attempt-1/simulator.log')), failure !== 'bootstatus');
+    assert.ok(existsSync(join(output, 'attempt-2/demo.png')));
+    assert.deepEqual(calls.at(-1), ['shutdown', 'old']);
+  });
+}
+
+for (const failure of ['launch', 'exit', 'missing', 'invalid', 'pid']) {
+  test('retain diagnostic evidence and reject stale captures after ' + failure, async t => {
+    const {start, output, calls} = fixture(t, failure);
+    const first = join(output, 'attempt-1');
+    mkdirSync(first);
+    writeFileSync(join(first, 'demo.png'), 'old');
+    await assert.rejects(start());
+    assert.equal(calls.filter(call => call[0] === 'bootstatus').length, 1);
+    assert.ok(!existsSync(join(first, 'demo.png')));
+    assert.ok(existsSync(join(first, 'simulator.log')));
+    assert.ok(existsSync(join(output, 'failure.txt')));
+  });
+}

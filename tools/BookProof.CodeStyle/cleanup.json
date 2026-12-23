@@ -1,0 +1,7 @@
+{
+  "sharedExceptions": [
+    "StudioWindow.UniformComparison.cs", "StudioWindow.CommandMenus.cs",
+    "StudioWindow.WorkspaceLayout.cs", "GlobalUsings.cs"
+  ],
+  "generatedSuffixes": [".g.cs", ".g.i.cs", ".generated.cs", ".designer.cs"]
+}

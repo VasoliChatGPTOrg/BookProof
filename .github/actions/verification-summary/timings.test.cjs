@@ -1,0 +1,132 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {mkdtempSync, rmSync, writeFileSync} = require('node:fs');
+const {tmpdir} = require('node:os');
+const {join} = require('node:path');
+const {complete, measure, events, report} = require('../../../scripts/module-timings.cjs');
+const {suffix} = require('./modules.cjs');
+
+const time = seconds => new Date(1700000000000 + seconds * 1000).toISOString();
+const owner = id => 'BookProof.Module.M' + id;
+const page = (...jobs) => [{total_count: jobs.length, jobs}];
+const job = (id, start = 0, end = 20) => ({
+  id, name: owner(id) + suffix, run_id: 7, run_attempt: 1, head_sha: 'a'.repeat(40),
+  started_at: time(start), completed_at: time(end), conclusion: 'success',
+  steps: [{name: 'Clean, inspect, build and test the module', conclusion: 'success'},
+    {name: 'Verify cached package and its tested dependencies', conclusion: 'success'},
+    {name: 'Publish verified package for dependent modules', conclusion: 'success'}]
+});
+function reused(id) {
+  const result = job(id);
+  result.steps[0].conclusion = 'skipped';
+  return result;
+}
+
+// #670. Compare only the attempt and registry that produced the jobs. No skipped or incomplete cache evidence.
+test('owner evidence distinguishes historical registry, missing jobs and unpublished packages', () => {
+  const registry = {modules: [1, 2, 3, 4].map(id => ({id: owner(id)})),
+    functional_owners: {Editor: [owner(1), owner(2)], Reader: [owner(3)], Empty: []}};
+  const incomplete = reused(3);
+  incomplete.steps.pop();
+  const jobs = page(job(1), reused(2), incomplete);
+  const summary = report(jobs, {owners: true}, sha => {
+    assert.equal(sha, 'a'.repeat(40));
+    return registry;
+  });
+  assert.match(summary, /Verified packages 2\/4 .* green 1\/3/);
+  assert.match(summary, /passed for Editor\./);
+  assert.match(summary, /No verification job reported for BookProof.Module.M4/);
+  assert.match(summary, /1 built, 1 reused, 1 unknown/);
+  assert.throws(() => report(page(job(5)), {owners: true}, () => registry), /Unregistered/);
+  assert.throws(() => report(page({...job(1), head_sha: 'main'}), {owners: true}), /full commit/);
+});
+
+// #670. Overlap contributes once to elapsed activity and twice to runner cost. Ignore enclosing and unrelated timers.
+test('phase attribution, failure and incomplete log warnings use only the recorded leaf timers', t => {
+  const logs = mkdtempSync(join(tmpdir(), 'bp-times-'));
+  t.after(() => rmSync(logs, {recursive: true, force: true}));
+  writeFileSync(join(logs, '1.log'), [
+    time(10) + ' ' + owner(1) + ': finished source Qodana in 10.00s',
+    time(20) + ' ' + owner(1) + ': finished source quality in 20.00s',
+    time(20) + ' ' + owner(1) + ': finished test project 1 Run tests in 5.00s'
+  ].join('\n'));
+  writeFileSync(join(logs, '2.log'), time(15) + ' ' + owner(2) + ': failed tests Qodana after 10.00s');
+  const pages = page(job(1), {...job(2, 5, 25), conclusion: 'failure'}, reused(3));
+  const summary = report(pages, {logs});
+  assert.match(summary, /25.0 seconds and used 1.00 runner minutes/);
+  assert.ok(summary.includes('| Qodana | 15.00 | 0.333 | 1 |'));
+  assert.ok(summary.includes('| tests Qodana (failed) | 10.00 |'));
+  assert.ok(summary.includes('Missing or partial phase data for BookProof.Module.M1.'));
+  assert.ok(!summary.includes('source quality'));
+  const split = report(pages, {logs, 'split-scopes': true});
+  assert.ok(split.includes('| test project 1 Run tests | 5.00 | 0.083 | 0 |'));
+  assert.ok(split.includes('| source Qodana | 10.00 | 0.167 | 0 |'));
+  assert.equal(events(time(10) + ' ' + owner(2) + ': finished tests Qodana in 3.00s', owner(1)).length, 0);
+  assert.throws(() => report(page(job(1, 4)), {logs}), /outside/);
+});
+
+// #670. The source inspection cannot supply a missing test inspection or stand in for another project.
+test('complete phase sets require a build and test for every contiguous host', () => {
+  const stages = ['Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis'];
+  const rows = ['source', 'tests'].flatMap(scope => stages.map(phase => ({scope, phase})));
+  rows.push({scope: 'source', phase: 'Release build'}, {scope: 'source', phase: 'Pack and verify'});
+  assert.equal(complete(rows), false);
+  for (const id of [1, 2]) {
+    rows.push({scope: 'test project ' + id, phase: 'Run tests'});
+    assert.equal(complete(rows), false);
+    rows.push({scope: 'test project ' + id, phase: 'Release build'});
+    assert.equal(complete(rows), true);
+  }
+  assert.equal(complete([...rows, rows[0]]), false);
+  assert.equal(complete(rows.slice(1)), false);
+  // #670. Test-only runs require explicit source verification and all test phases.
+  const tests = rows.filter(row => row.scope !== 'source');
+  assert.equal(complete(tests), false);
+  const check = {scope: 'source', phase: 'Verify cached binary'};
+  assert.equal(complete([check, ...tests]), true);
+  assert.equal(complete([check, ...tests.slice(1)]), false);
+  assert.equal(complete([check, ...rows]), false);
+  assert.equal(complete(rows.filter(row => row.scope !== 'test project 1')), false);
+});
+
+// #670. Jobs from other attempts and missing pages must never inflate the verified count.
+test('invalid pages and durations fail, while unmeasured jobs have no fabricated runner time', () => {
+  assert.throws(() => report(page()), /No module/);
+  assert.throws(() => report(page(job(1), job(1))), /exactly once/);
+  assert.throws(() => report([{total_count: 2, jobs: [job(1)]}]), /exactly once/);
+  assert.throws(() => report(page(job(1), {...job(2), run_attempt: 2})), /single run/);
+  assert.throws(() => report(page(job(1, 15, 10))), /interval/);
+  assert.throws(() => measure([{start: 2, end: 1}]), /Negative/);
+  const summary = report(page({...job(1), conclusion: 'cancelled', started_at: null}, {...job(2), conclusion: null}));
+  assert.ok(summary.includes('1 cancelled, 1 unfinished'));
+  assert.ok(summary.includes('No job duration for BookProof.Module.M1'));
+  assert.ok(!summary.includes('runner minutes'));
+  assert.ok(report(page(job(3))).includes('| built | 20.0 | — | — |'));
+});
+
+// #675. Preparation verifies archived receipts before shrinking the matrix.
+// The resulting owner counts must match the GitHub summary even with no workers.
+test('verified preparation has no synthetic worker time and never covers blocked consumers', () => {
+  const prepare = {...job(9), name: 'prepare', steps: [
+    {name: 'Select modules requiring verification', conclusion: 'success'},
+    {name: 'Share verified packages and isolated retest candidates', conclusion: 'success'}
+  ]};
+  const registry = () => ({modules: [1, 2, 3].map(id => ({id: owner(id)})),
+    functional_owners: {Editing: [owner(1), owner(2)], Publishing: [owner(3)]}});
+  const evidence = (prepared, ...jobs) => [{...page(...jobs)[0], prepared}];
+  const show = data => report(data, {owners: true}, registry);
+  const partial = show(evidence([owner(1)], prepare, job(2)));
+  assert.match(partial, /1 built, 1 verified in preparation/);
+  assert.match(partial, /Verified packages 2\/3.*green 1\/2/);
+  assert.match(partial, /No verification job reported for BookProof.Module.M3\./);
+  assert.match(partial, /0.33 runner minutes/);
+  const all = show(evidence([owner(1), owner(2), owner(3)], prepare));
+  assert.match(all, /Verified packages 3\/3.*green 2\/2/);
+  assert.doesNotMatch(all, /runner minutes|No verification job/);
+  assert.throws(() => show(evidence([owner(1)], prepare, job(1))), /Duplicate/);
+  assert.throws(() => show(evidence([owner(1)], prepare, {...job(2), run_attempt: 2})), /inconsistent/);
+  assert.throws(() => show(evidence([owner(1)], {...prepare, steps: prepare.steps.slice(0, 1)})), /Missing/);
+  assert.throws(() => show(evidence([owner(1)], {...prepare, conclusion: 'failure'})), /Missing/);
+  assert.throws(() => show(evidence([owner(4)], prepare)), /Unregistered/);
+  assert.throws(() => show(evidence([owner(1), owner(1)], prepare)), /self-contained/);
+});
