@@ -82,6 +82,15 @@ jobs:
       checks: write
     secrets: inherit
 
+  # #675. The periodic allowance is not release approval. A missing count also fails closed.
+  release-evidence:
+    needs: [dependencies, global-qodana, global-inspectcode, global-codeql]
+    if: github.ref == 'refs/heads/main' && needs.global-qodana.outputs.findings == '0'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "Full-source checks passed for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
   global-inspectcode:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

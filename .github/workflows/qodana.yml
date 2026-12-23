@@ -9,6 +9,10 @@ name: Qodana
 
 on:
   workflow_call:
+    outputs:
+      findings:
+        description: Full-source finding count for release eligibility
+        value: ${{ jobs.qodana.outputs.findings }}
     inputs:
       has_modules:
         type: boolean
@@ -29,6 +33,8 @@ permissions:
 # Serialize baseline writers; other refs observe without moving the baseline.
 jobs:
   qodana:
+    outputs:
+      findings: ${{ steps.baseline.outputs.count }}
     concurrency:
       group: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'qodana-baseline' || format('qodana-observe-{0}', github.ref) }}
       cancel-in-progress: false

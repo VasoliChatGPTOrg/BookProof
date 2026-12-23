@@ -335,7 +335,15 @@ The job checks the Reading package set, versions and hashes against the current
 feed before uploading the evidence again. Unrelated Full packages may differ.
 The job summary identifies which commit actually ran the contract.
 
-Main pushes integrate automatically. An authorized maintainer can run
+Main pushes integrate automatically. Before publishing from main or a version tag,
+run `gh workflow run code-quality-review.yml --ref main` at the candidate commit.
+The latest main review for that exact SHA must succeed, including the
+`release-evidence` job in its current attempt. This requires dependency review,
+InspectCode, all CodeQL targets and zero full-source Qodana findings. A periodic
+review within its allowance can still skip this job. A missing or skipped result
+blocks draft creation. Ordinary pushes and verification-only runs do not need it.
+
+An authorized maintainer can run
 the integration and distribution stages for the current main with
 `gh workflow run build.yml --ref main -f run_integration=true -f verify_only=false`. The dispatch is
 eligible to publish when all gates pass. A newer push can replace a pending

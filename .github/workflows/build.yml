@@ -1802,6 +1802,7 @@ jobs:
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && !inputs.verify_only && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:
       contents: write
+      actions: read
     runs-on: &linux-runner ubuntu-latest
     outputs:
       release_id: ${{ steps.draft.outputs.release_id }}
