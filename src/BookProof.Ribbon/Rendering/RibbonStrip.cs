@@ -302,11 +302,11 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         if ( size == Size )
             return;
         Size = size;
-        if ( _flyout.IsOpen )
+        if ( CommandsOpen )
         {
             _flyout.Hide();
         }
         _full.Classes.Set( StudioClasses.RibbonCompact, size == RibbonGroupSize.Compact );
-        Child = size == RibbonGroupSize.Collapsed || _flyout.IsOpen ? _button : _full;
+        Child = size == RibbonGroupSize.Collapsed || CommandsOpen ? _button : _full;
     }
 }
