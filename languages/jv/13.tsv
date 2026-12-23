@@ -1,0 +1,300 @@
+3601	ora ana sing cocok ing sumber iki
+3602	{0} · {1} · {2}: {3}
+3603	Korespondensi
+3604	Konfirmasi yen lokator sing dibandhingake ing larik sing dipilih nuduhake bagean teks sing padha karo lokator skema liya saka karya iki, kanthi dhasar sing wis dipriksa. Lokator saka skema karya liya dicathet minangka paralel lan didaptar kapisah.
+3605	Skema sing cocog
+3606	Lokator sing cocog
+3607	Dhasar (konkordansi, edisi, kaca)
+3608	Konfirmasi korespondensi
+3609	Copot korespondensi
+3610	Tampilake ing panele
+3611	Tampilake ing saben sumber
+3612	Pilih larik bandhingan dhisik.
+3613	Proyek owah nalika bandhingan edisi kabukak. Bukak maneh.
+3614	{0} owah sawise dibandhingake, mula ditinggal apa anane.
+3615	{0} ora ditampilake; tampilake panele kanggo ndeleng sing cocok.
+3616	{0} nduweni draf sing ngenteni ing kono; trapake utawa buwang dhisik.
+3617	Nampilake {0} ing {1}.
+3618	Profil validasi aktif ora ngidini elemen span lan atribut ID sing dibutuhake sitasi.
+3619	Profil validasi aktif ora ngidini markup cathetan sing dibutuhake sitasi kanthi gaya cathetan: elemen a, aside, p lan span kanthi atribut id, href, epub:type, role lan xmlns:epub.
+3620	Buku iki wis ngemot daptar pustaka sing digawe otomatis ing {0}, lan siji buku mung ngemot siji. Edit utawa copot dhisik sadurunge nggawe liyane.
+3621	Dokumen iki wis ngemot daptar pustaka sing digawe otomatis, lan siji buku mung ngemot siji. Edit utawa copot dhisik sadurunge nggawe liyane.
+3622	Panggonane daptar pustaka ana ing antarane blok utawa ing wates paragraf, dudu ing njero irah-irahan, daptar, tabel utawa elemen inline.
+3623	Buku iki ora nduweni sitasi sing wis kasambung utawa rekaman sing dilebokake kanthi eksplisit. Sambungake sitasi utawa pilih rekaman ing setelan Daptar pustaka.
+3624	Gaya iki ngasilake entri kosong kanggo kabeh rekaman sing disitasi, mula ora ana daptar pustaka sing disisipake. Jangkepi metadata rekaman utawa pilih gaya liya.
+3625	Selehake kursor ing panggonan daptar pustaka, aja milih teks.
+3626	Dokumen iki nulis XHTML nganggo ater-ater namespace; daptar pustaka mung bisa disisipake ing dokumen sing nganggo namespace XHTML default.
+3627	Buku iki ora nduweni dokumen spine sing bisa diedit kanggo ngemot daptar pustaka.
+3628	Gaya sitasi “{0}” ora netepake daptar pustaka. Pilih gaya sing nduweni daptar pustaka.
+3629	Selehake kursor ing teks paragraf utawa blok teks liyane, ing njaba tag utawa link, kanggo nambah sitasi.
+3630	Kursor ana ing njero teks sitasi liya. Selehake sadurunge utawa sawise sitasi kuwi.
+3631	Dokumen iki ora kalebu urutan maca (spine) buku, mula sitasi ing kene ora bakal dinomeri utawa didaptar ing daptar pustaka. Tambah sitasi ing dokumen spine.
+3632	Trapake utawa buwang draf {0} sadurunge nyegerake sitasi; panyegeran nulis ulang dokumen kuwi.
+3633	Buku iki ora nduweni sitasi ing urutan maca lan ora nduweni daptar pustaka sing digawe otomatis, mula ora ana sing perlu disegerake. Tambah utawa sambungake sitasi dhisik.
+3634	Buku utawa sitasine owah sawise panyegeran dipratinjau. Segerake maneh kanggo ninjau owahan saiki.
+3635	Gaya sitasi iki ora ngasilake teks kanggo rekaman iki. Pilih rekaman liya utawa tambah metadatane.
+3636	Sing bisa diganti mung pilihan ing njero siji paragraf sing ngemot elemen inline wutuh tanpa ID lan tanpa teks sitasi. Luwih becik tambah sitasi ing kursor.
+3637	Gaya sitasi proyek “{0}” ora kasedhiya ing BookProof iki. Pilih gaya liya; teks sitasi ing buku ora owah.
+3638	Gaya sitasi impor proyek “{0}” ora bisa diwaca: {1} Pilih gaya liya; teks sitasi ing buku ora owah.
+3639	Mbedakake sitasi mbutuhake luwih saka {0} rendheran sitasi.
+3640	Gaya utawa lokal sitasi iki nduweni luwih saka {0} elemen utawa susunane luwih jero saka {1} tingkat.
+3641	Data bibliografi ngemot ID item “{0}” luwih saka sepisan.
+3642	“{0}” dadi kosong nganggo gaya iki, amarga metadatane ora ana.
+3643	Ora ana lokal sitasi sing cocok karo basa: {0}.
+3644	Ora ana lokal sitasi sing netepake istilah “{0}”; istilah iki ora ngasilake apa-apa.
+3645	Ana sitasi sing nyebut “{0}”, sing ora ana ing data bibliografi; sitasi iki ora dilebokake.
+3646	Baris {1}: atribut gaya “{0}” ora didhukung lan ora ana efeke.
+3647	Baris {1}: elemen gaya “{0}” ora didhukung lan ora ngasilake apa-apa.
+3648	Baris {1}: setelan gaya “{0}” ora didhukung; nilai default sing dienggo.
+3649	Temuan sitasi liyane sing ora didaptar: {0}.
+3650	Data bibliografi dudu CSL JSON sing valid, utawa ana item sing ora nduweni ID.
+3651	Data bibliografi luwih gedhe saka {0} bita.
+3652	Lokal sitasi iki dudu file lokal CSL sing wujude bener.
+3653	Lokal sitasi iki luwih dawa saka {0} karakter.
+3654	Gaya sitasi iki mbutuhake luwih saka {0} langkah rendher kanggo siji sitasi utawa entri.
+3655	Iki gaya sitasi turunan. Pasang gaya induke ({0}) lan pilih gaya kuwi.
+3656	Gaya sitasi iki nyeluk makro kanthi rekursif utawa luwih jero saka {0} tingkat.
+3657	Gaya sitasi iki dudu gaya CSL 1.0 sing wujude bener.
+3658	Gaya sitasi iki luwih dawa saka {0} karakter.
+3659	Gaya sitasi iki nyeluk makro “{0}”, sing ora ditetepake ing njerone.
+3660	CSL versi “{0}” ora didhukung; pilih gaya CSL 1.0.
+3661	Item sing disitasi luwih saka {0} ora bisa direndher bebarengan.
+3662	Item bibliografi luwih saka {0} ora bisa direndher bebarengan.
+3663	{0} ditambahake ing “{1}” ing kaca PDF {2}.
+3664	Diimpor saka tetenger buku: {0} ditambahake, {1} wis kacathet, {2} cocok karo panggonan sing wis ana, {3} bentrok, {4} ora dipanggonake, {5} dudu label skema iki.
+3665	Rentang sing ditambahake tanpa pungkasan amarga pungkasane ora bisa dijangkarake: {0}.
+3666	Tetenger referensi sing nyebut skema liya: {0} ({1}).
+3667	Teks iki durung dimuat.
+3668	Selehake kursor ing teks dokumen sing kalebu urutan maca, dudu ing njero tag.
+3669	Ora ana teks sawise kursor ing dokumen iki.
+3670	Teks sawise kursor ora ana ing elemen sing nduweni ID; wenehana ID kanggo paragraf iki dhisik.
+3671	ID elemen ing kursor dobel, mula panggonane ora bisa dijangkarake.
+3672	Label ing panggonan sing padha
+3673	Konfirmasi pasangan sing dipilih
+3674	Ora ana label liya ing panggonan iki
+3675	Konfirmasi paralel antarane karya
+3676	Copot paralel
+3677	Dicathet: {0} paralel karo {1} ing karya liya. “Wurungake” bakal nyopot cathetan iki.
+3678	Paralel antarane {0} lan {1} wis dicopot. “Wurungake” bakal mulihake.
+3679	{0} · bagean teks paralel saka {1} ing {2}: {3}
+3680	{0} = {1} (panggonan padha)
+3681	Label-label iki wis ora ana ing panggonan sing padha, utawa korespondensine wis dicathet.
+3682	Label loro-lorone ana ing panggonan sing padha ing teks.
+3683	kothak ing kaca pindaian wis dicathet
+3684	Kaca tanpa lapisan teks sing diwaca OCR: {0}; sing ora bisa diwaca: {1}.
+3685	OCR Tesseract durung dipasang, mula kaca tanpa lapisan teks ora bisa diwaca.
+3686	Basa OCR kanggo kaca tanpa lapisan teks (kode Tesseract, kayata deu+lat)
+3687	“{0}” dudu daptar kode basa Tesseract kayata deu+lat; ora ana sing diimpor.
+3688	Tesseract ora nduweni data latihan kanggo basa OCR iki: {0}. Pasang datane, utawa ganti utawa kosongake basa OCR; ora ana sing diimpor.
+3689	Ora ana basa OCR sing diwenehake, mula kaca tanpa lapisan teks ora diwaca.
+3690	Tambah ing kursor
+3691	Impor tetenger revisi
+3692	Impor tetenger asli
+3693	Selehake kursor ing teks dokumen ing Kode utawa Desain, banjur bukak maneh koordinat sumber.
+3694	ing asli
+3695	Ketik irah-irahan daptar pustaka paling dawa {0} karakter.
+3696	Irah-irahan daptar pustaka ora kena ngemot karakter sing ora valid ing XHTML.
+3697	Pilih paling ora siji rekaman saka pustaka bibliografi proyek.
+3698	Teks iki wis kasambung karo rekaman sing padha.
+3699	Rentang sitasi sing dipilih wis ora cocok karo revisi. Pilih maneh.
+3700	Trapake utawa buwang suntingan ing dokumen sitasi iki sadurunge ngowahi jangkare.
+3701	Pustaka sitasi owah. Bukak maneh lan coba maneh.
+3702	Pustaka sitasi ngemot rekaman utawa jangkar sing ora valid utawa ora didhukung.
+3703	Sistem referensi ngemot karya, sumber, skema, label utawa koordinat sing ora valid utawa ora didhukung.
+3704	Sistem referensi proyek wujude ora bener ing {0}.
+3705	Teks koordinat referensi wis ora cocok karo revisi. Pilih maneh.
+3706	Trapake utawa buwang suntingan ing dokumen koordinat referensi iki sadurunge ngowahi jangkare.
+3707	Bandhingake siji nganti {0} saksi teks sing beda.
+3708	Korespondensi iki wis dicathet.
+3709	Korespondensi nyambungake edisi saka siji karya. Pilih lokator saka skema karya sing padha.
+3710	Korespondensi nyambungake lokator saka rong skema sing beda. Label ing siji skema wis nuduhake bagean teks sing padha yen labele padha.
+3711	Pilih file BibTeX (.bib), RIS (.ris) utawa CSL JSON (.json).
+3712	Bibliografi iki ngemot data sing wujude ora bener utawa ora dienkode minangka UTF-8.
+3713	Label iki ora bisa ditulis ing skema referensi iki.
+3714	Dokumen sing dipilih nduweni draf sing ngenteni. Trapake utawa buwang sadurunge ngutip, supaya lokator nuduhake teks sing disitasi.
+3715	Skema iki ora bisa ditetepake: jenenge kudu teks biasa lan ater-atere kudu njaga supaya labele tetep bisa diwaca.
+3716	Skema referensi iki wis ora ana. Bukak maneh koordinat sumber lan coba maneh.
+3717	Skema referensi iki wis ora ana ing proyek iki.
+3718	Sistem referensi owah. Bukak maneh lan coba maneh.
+3719	Pilih teks sitasi ing njero siji paragraf, tanpa medhot tag.
+3720	Pilih teks sing arep dikutip ing dokumen revisi sing kalebu urutan maca, tanpa medhot tag.
+3721	Sistem referensi proyek nganggo format versi {0}; BookProof iki maca versi {1}. Bukak proyek ing BookProof sing luwih anyar.
+3722	Paralel nyambungake bagean teks saka rong karya sing beda. Kanggo rong skema saka siji karya, konfirmasi korespondensi wae.
+3723	Rombongan tinjauan sing wis disarujuki owah. Pratinjau maneh cakupane saiki.
+3724	Pilih file sumber kanggo rombongan tinjauan iki.
+3725	Bukak Asli lan Revisi sadurunge ninjau owahan.
+3726	Sesi owah nalika mbenerake bedane. Garapan saiki tetep disimpen; bandhingake maneh.
+3727	Owahan iki nglangkahi wates dokumen XHTML. Edit dokumen sing kena owahan siji-siji.
+3728	Owahan iki kadaluwarsa; bandhingake maneh.
+3729	Owahan iki mung ngenani pamisah blok sing digawe otomatis. Edit teks ing sakiwa-tengene wae.
+3730	Tampa kaputusan Revisi iki
+3731	+
+3732	Kabeh jinis
+3733	Kabeh
+3734	Ditambah
+3735	Cathetan sikil
+3736	Tembung sing mbokmenawa ilang
+3737	Pamedhot kaca cetak
+3738	Struktur paragraf
+3739	Tandha wacan
+3740	Struktur semantik
+3741	Gaya
+3742	Teks
+3743	Diowahi
+3744	Teks sing cocok nduweni tag blok sing beda. Peran semantike owah; karepe panulis isih perlu ditinjau.
+3745	Sumber CSS sing disematake beda ing sumber daya sing padha. Efek visual asil etungane bisa uga padha.
+3746	Ana cathetan sikil Revisi sing ora nduweni pasangan ing cathetan utawa teks utama Asli. Pamasangan otomatis perlu ditinjau.
+3747	Ana cathetan sikil Asli sing ora nduweni pasangan ing cathetan utawa teks utama Revisi. Pamasangan otomatis perlu ditinjau.
+3748	Ana cathetan sikil sing pindhah ing njero file utawa menyang file liya; pasangane ditemokake saka teks lan referensine, lan owahan teks ing njerone ditampilake ing kene. Pamasangan otomatis perlu ditinjau.
+3749	Cathetan sikil Asli ana ing teks utama Revisi. Pamasangan otomatis perlu ditinjau.
+3750	Teks utama Asli dadi cathetan sikil ing Revisi. Pamasangan otomatis perlu ditinjau.
+3751	Referensi menyang cathetan sikil sing nduweni pasangan ana ing teks sing beda.
+3752	Referensi menyang cathetan sikil sing nduweni pasangan nganggo nomer utawa label sing beda.
+3753	Teks cathetan sikil sing nduweni pasangan beda.
+3754	Tag semantik, basa, peran utawa target link beda ing teks sing cocok. Korespondensi lan wigatine perlu ditinjau.
+3755	Cakupan kandel, miring, superskrip utawa subskrip beda ing teks cocok sing persis padha.
+3756	Revisi nduweni pamedhot kaca cetak sing ora ana padhane ing Asli. Pancocogan otomatis perlu ditinjau.
+3757	Pamedhot kaca cetak ing Asli ora ana padhane ing Revisi. Pancocogan otomatis perlu ditinjau.
+3758	Pamedhot kaca cetak sing cocok ana ing teks sing beda: pamedhote pindhah.
+3759	Pamedhot kaca cetak sing cocok nduweni label kaca sing beda.
+3760	Paragraf digabung: teks sing cocok nglangkahi pamedhot paragraf asli ing njero siji paragraf revisi. Wates sumber daya wae ora dietung.
+3761	Paragraf dipisah: teks sing cocok nglangkahi pamedhot paragraf revisi ing njero siji paragraf asli. Wates sumber daya wae ora dietung.
+3762	Ing potongan teks iki sing beda mung tandha wacan. Iki ora mbuktekake versi endi sing bener.
+3763	Audit cathetan utawa metadata nemokake beda. Pancocogan otomatis lan wigatine perlu ditinjau.
+3764	Kelas utawa deklarasi sumber gaya inline beda ing teks sing cocok. Efek visual asil etungane bisa uga padha.
+3765	Teks sumber CSS beda. Efek visual asil etungane bisa uga padha.
+3766	Teks beda. Sebab lan benere perlu ditinjau.
+3767	Ana tembung sing mung ana ing siji sisih. Kemungkinan ana sing kliwat iku saran otomatis; bisa uga pancen sengaja ditambah utawa dibusak.
+3768	{0} · {1}
+3769	{0} · owahan: {1}
+3770	{0} · owahan: {1}
+3771	 · baris {0}
+3772	{0} · {1}\n{2}\n{3}
+3773	Asli: {0}\nRevisi: {1}
+3774	Ringkesan owahan. {0}
+3775	Pilih tandha kanggo nemokake owahan.
+3776	Ora ana owahan sing katon ing ringkesan.
+3777	Ndhuwur: Asli. Ngisor: Revisi. Tandha isi nutupi teks sing owah; tandha kothong iku jangkar sisipan utawa busakan. Garis njaba nyambungake owahan sing dipilih. Tandha miring tegese wis ditinjau. Klik jalur kanggo milih owahan katon sing paling cedhak. Tombol panah pindhah miturut urutan bandhingan; Home/End mlumpat menyang owahan pisanan/pungkasan; Enter bali menyang owahan sing dipilih. Tandha sing rapet bisa tumpang tindhih; keyboard ngliwati saben owahan sing katon. Draf sing ngenteni ora dilebokake.
+3778	{0} / {1} · {2}
+3779	Owahan {0} saka {1}: {2}; {3}.\nAsli: {4}\nRevisi: {5}
+3780	 · kaca {0}
+3781	{0} · {1} ¶ {2}
+3782	Ngenteni ditinjau
+3783	Dicopot
+3784	Wis ditinjau
+3785	Dilewati
+3786	Jinis owahan
+3787	Beda sing katemokake
+3788	Saran — perlu ditinjau
+3789	Jinis owahan lan bukti
+3790	Ringkesan mung diwaca saka bukti sing wis ditetepake. Tembung sing mbokmenawa ilang perlu ditinjau. Owahan format inline lan sumber CSS ora mbuktekake kesalahan visual. Bukti paragraf ora nggatekake wates file. Teks lan struktur manut cakupan bandhingan sing dipilih; temuan kaca, cathetan lan metadata uga dilebokake. Draf sing ngenteni ora dilebokake.
+3791	Temuan: {0} · cakupan teks: {1}
+3792	Sumber daya ora dingerteni
+3793	Bandhingan iki nggambarake sumber sing wis ditetepake saiki.
+3794	Bandhingan iki nggambarake sumber sing wis ditetepake; ana draf revisi sing ngenteni lan durung dibandhingake.
+3795	 · ditetepake / draf ngenteni
+3796	Sumber sing ditetepake wis owah. Bandhingan bakal dianyari nalika disegerake.
+3797	 · kadaluwarsa
+3798	Inline
+3799	Owahan: 24
+3800	8 saka 24 wis ditinjau
+3801	Wis ditinjau: 8
+3802	Teks utama
+3803	Teks utama + cathetan sikil
+3804	Owahan sabanjure
+3805	File sabanjure
+3806	Ora ana jangkar teks
+3807	Ora ana temuan ing jinis iki.
+3808	Bukak referensi Asli
+3809	Bukak sumber Asli
+3810	Bukak referensi Revisi
+3811	Bukak sumber Revisi
+3812	Ngenteni
+3813	Gaya miring
+3814	Tembung ilang
+3815	Koreksi OCR
+3816	Pamedhot paragraf
+3817	Tandha wacan
+3818	Owahan sadurunge
+3819	File sadurunge
+3820	−
+3821	Dipulihake menyang teks asli: {0}; wis ora ana bedane
+3822	Dipulihake
+3823	Potongan sing katon: {0}; kaputusan anyar: {1}; wis ditinjau: {2}; file: {3}; potongan sing ora dilebokake: {4}.
+3824	Draf sumber ngenteni sing ora dilebokake: {0}. “Wurungake” manut kawicaksanan riwayat draf/Revisi bebarengan.
+3825	{0} · potongan sing katon: {1} · kaputusan anyar: {2}
+3826	File ing rombongan iki
+3827	Sing dilebokake mung potongan ing file sing didaptar sing cocok karo saringan Owahan saiki. Cakupan iki ora gumantung marang area sing katon ing editor. “Tampa” njaga teks Revisi lan nyathet kaputusan tanpa nyalin isi sumber. Kabeh rombongan dadi siji langkah sing ditetepake lan bisa diwurungake; “Wurungake” mung mulihake kaputusane rombongan iki lan njaga kaputusan sabanjure ing njaba rombongan.
+3828	Cakupan: mung owahan sing dipilih ing daptar Owahan lan ditampilake saringan saiki.
+3829	Cakupan: potongan katon sing dijangkarake ing {0}. Revisi tetep disimpen.
+3830	Pratinjau kaputusan Revisi rombongan
+3831	Cakupan: antrean Owahan sing cocok karo saringan saiki, ing kabeh file sing didaptar.
+3832	Tinjauan sabuku wutuh
+3833	Saringan tinjauan
+3834	Wis ditinjau
+3835	Wis ditinjau: {0}
+3836	{0} saka {1} wis ditinjau
+3837	Telusuri owahan…
+3838	Jejer
+3839	Dilewati
+3840	Owahan {0} saka {1} · file {2} saka {3}
+3841	Mbandhingake sumber XHTML lan CSS sing wis ditetepake baris mbaka baris, kapisah saka bandhingan teks. File dipasangake miturut jalur, lan dokumen sing jenenge beda manut urutan maca. Nomer baris duweke saben sisih dhewe-dhewe.
+3842	{0} · owahan: {1}
+3843	File sing owah
+3844	File iki ora nduweni baris sing owah.
+3845	Bandhingan sumber
+3846	{0} (mung ing revisi)
+3847	{0} → {1}
+3848	{0} (mung ing Asli)
+3849	Owahan: {0} saka {1}{2}
+3850	Owahan {0} · {1} · {2}
+3851	Koreksi
+3852	Nganalisis jinis owahan sing wis ditetepake…
+3853	Bandhingan owah. Bukak maneh jinis owahan sadurunge navigasi.
+3854	Isi bandhingan: {0} · sumber sing wis ditetepake
+3855	Opsi bandhingan
+3856	Isi bandhingan: {0}. Lirwakake spasi: {1}. Lirwakake tandha hubung alus: {2}. Teks sing didhelikake: {3}. Sumber sing wis ditetepake; draf sing ngenteni ora dibandhingake. HTML saiki / Kabeh EPUB mung ngatur tampilan dokumen.
+3857	Opsi bandhingan dianyari · sumber sing wis ditetepake · draf tetep disimpen
+3858	 · Khusus
+3859	Beda teks saiki mbandhingake {0}; sumber sing wis ditetepake lan draf tetep disimpen.
+3860	karakter
+3861	tembung
+3862	Ora dilebokake
+3863	Cathetan sikil/pungkasan
+3864	Klompokake owahan miturut file
+3865	Lirwakake tandha hubung alus
+3866	Lirwakake tandha hubung alus U+00AD nalika mbandhingake teks. Tandha hubung biasa tetep dietung. Tandha hubung alus ing sumber tetep dijaga.
+3867	Lirwakake spasi
+3868	Bandhingake token teks semantik tanpa token spasi. Wates tembung, huruf gedhe-cilik, tandha wacan lan angka tetep dietung. Teks buku lan spasi ing asil ekspor ora owah.
+3869	Lebokake teks sing didhelikake
+3870	Lebokake teks sing didhelikake dening aturan visibilitas CSS lan HTML sing didhukung. Skrip lan kode gaya tetep ora dilebokake; sumber daya ora tau dilakokake utawa dijupuk.
+3871	Dilebokake
+3872	Opsi · Kabeh teks
+3873	Opsi · Cathetan
+3874	Teks semantik
+3875	Beda sumber
+3876	Isi teks
+3877	Bukak Asli lan Revisi kanggo mriksa jinis owahan.
+3878	Koreksi wis ditrapake ing Revisi.
+3879	Koreksi padha karo Revisi; buku ora owah.
+3880	Teks potongan Asli wis dipulihake menyang Revisi.
+3881	Ngolah tindakan tinjauan sing dipilih…
+3882	Kaputusan Revisi sing dicathet: {0}; wis ditinjau: {1}. Sepisan “Wurungake” mulihake kaputusan rombongan iki.
+3883	Potongan sing dipratinjau wis ditinjau. Ora ana langkah anyar sing bisa diwurungake.
+3884	Saringan tinjauan: {0}; telusuran: {1}; cakupan teks: {2}.
+3885	ora ana
+3886	Isi bandhingan: {0}. Owahan sing ditampilake antrean saiki: {1}. Rombongan iki kalebu owahan sing didhelikake saringan antrean.
+3887	Revisi tetep disimpen; kaputusan tinjauan wis dicathet.
+3888	Owahan Revisi iki wis ditinjau.
+3889	Diverifikasi manual karo kaca PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3890	Verifikasi PDF sadurunge wis kadaluwarsa kanggo owahan/konteks iki. Verifikasi maneh sawise mriksa pindaian.
+3891	{0}: {1}
+3892	Bandhingan sing wis ditetepake · draf revisi ora digoleki panggonane
+3893	Owahan {0} · {1} · Ditetepake
+3894	Njaga teks revisi lan nandhani owahan wis ditinjau; ora ana sing disalin menyang arah endi wae.
+3895	Trapake & lanjut
+3896	Nulis teks sing dikoreksi menyang revisi lan milih owahan sabanjure (koreksi → Revisi); Asli ora tau owah.
+3897	{0} saka {1}
+3898	Owahan {0} saka {1} · {2} · {3} · {4}
+3899	Tandhani ngenteni
+3900	Tandhani wis ditinjau
