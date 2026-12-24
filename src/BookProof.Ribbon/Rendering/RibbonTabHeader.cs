@@ -39,11 +39,10 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
     // tab has its template, even when the next layout moves it into More tabs.
     private void TabSizeChanged( object? sender, SizeChangedEventArgs args )
     {
-        if ( sender is TabItem tab && args.WidthChanged && args.NewSize.Width > _tabWidths.GetValueOrDefault( tab ) )
-        {
-            _tabWidths[ tab ] = Math.Ceiling( args.NewSize.Width );
-            Fit();
-        }
+        if ( sender is not TabItem tab || !args.WidthChanged || args.NewSize.Width <= _tabWidths.GetValueOrDefault( tab ) )
+            return;
+        _tabWidths[ tab ] = Math.Ceiling( args.NewSize.Width );
+        Fit();
     }
 
     public void Attach( TabItem[] contextual, Control identity, Control actions )
