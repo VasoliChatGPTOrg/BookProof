@@ -234,8 +234,32 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.doesNotMatch(prompt, /verified package|"skip"/);
   const result = () => JSON.parse(readFileSync(evidence));
   assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
+  // #675. A reused package may predate multiple superseded pushes. Use its own receipt.
+  const cache = join(root, '.bookproof/module-cache');
+  mkdirSync(cache, {recursive: true});
+  const receipt = join(cache, consumer.id + '.1.0.0-ci.h' + '1'.repeat(32) + '.nupkg.json');
+  const origin = 'c'.repeat(40);
+  writeFileSync(receipt, JSON.stringify({source_commit: origin}));
+  let compared;
+  api.github.rest.repos.compareCommitsWithBasehead = ({basehead}) => {
+    compared = basehead;
+    return {data: {files: []}};
+  };
   await review(api, async () => ({ok: false, status: 403}), root);
+  assert.equal(compared, origin + '...' + context.sha);
+  assert.equal(result().impactReview.checks[0].base, origin);
+  assert.equal(result().impactReview.unavailable, 'GitHub Models HTTP 403');
   assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
+  writeFileSync(receipt, 'invalid');
+  await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
+  assert.equal(compared, context.payload.before + '...' + context.sha);
+  assert.equal(result().impactReview.unavailable, 'GitHub Models response');
+  api.github.rest.repos.compareCommitsWithBasehead = () => {
+    throw Object.assign(new Error('private response'), {status: 404});
+  };
+  await review(api, async () => assert.fail('No model call after a comparison failure'), root);
+  assert.equal(result().impactReview.unavailable, 'GitHub compare HTTP 404');
+  assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
   assert.deepEqual(result().prepared, [consumer.id]);
 });
 
