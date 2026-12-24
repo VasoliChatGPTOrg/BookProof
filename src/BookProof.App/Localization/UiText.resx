@@ -78,6 +78,9 @@
   <data name="Documents" xml:space="preserve">
     <value>Documents</value>
   </data>
+  <data name="DocumentAccessLost" xml:space="preserve">
+    <value>BookProof can no longer save to {0}. Choose where to save it.</value>
+  </data>
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.</value>
   </data>
