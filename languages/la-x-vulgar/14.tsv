@@ -7,14 +7,14 @@
 3907	Restaurare originale
 3908	Revisu
 3909	Movere Codice et Figura insembla
-3910	Move insembla illos quadros de ista fonte. Si mutas ista preferentia, ambas illas positiones sunt conservatas.
+3910	Movet insembla illos quadros de ista fonte. Si mutas ista preferentia, ambas illas positiones sunt conservatas.
 3911	In pare
 3912	{0} · {1}. {2}
 3913	Mettere in pare sequet illu quadru activu. Illos quadros esclusos remanent liberos.
 3914	Ligatu
 3915	Ad manu
 3916	Mettere in pare
-3917	Mette in pare illas fontes selectas con illu quadru activu.
+3917	Mettet in pare illas fontes selectas con illu quadru activu.
 3918	Optiones de motu pare
 3919	A=A
 3920	Mutationes: {0} · labore in ista machina
@@ -23,14 +23,14 @@
 3923	Illas positiones remanent liberas usque ad Mettere in pare.
 3924	Motu pare: {0} · {1}
 3925	Gruppu de motu pare: {0} · illos quadros esclusos remanent liberos
-3926	Illos quadros in pare currunt lene ad illu passu de illu quadru que ducet.
-3927	Illos quadros in pare mostrant ad subitu illu passu de illu quadru que ducet.
+3926	Illos quadros in pare currunt lene ad illu passu de illu quadru qui ducet.
+3927	Illos quadros in pare mostrant ad subitu illu passu de illu quadru qui ducet.
 3928	Revisas: {0} / {1}
 3929	Elige una meta .json pro illa relatione de revisione de illa comparatione.
 3930	Illa relatione de revisione de illa comparatione debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
 3931	Illa comparatione fuit mutata dum tu eligis illa meta; esporta de novo illa relatione de revisione.
 3932	Relatione de revisione esportata. Differentias: {0} (non resolutas {1}, revisas {2}, saltatas {3}, restauratas {4}).
-3933	Cartas de fonte que differunt: {0}.
+3933	Cartas de fonte qui differunt: {0}.
 3934	Illas fontes XHTML et CSS sunt pares.
 3935	Mutatione 1 de 24 · Correctione OCR
 3936	Cambiare locos de quadros de testu
@@ -77,10 +77,10 @@
 3977	Illa carta de illa officina non se potet legere.
 3978	Illa carta de illa officina abet plus de {0} caracteres.
 3979	Illa carta de illa officina debet usare una via altra de illas fontes apertas.
-3980	Numeru maximu de officinas proprias que se potent conservare: {0}.
-3981	Cartas de officina de illa versione {0} non sunt admissas.
+3980	Numeru maximu de officinas proprias qui se potent conservare: {0}.
+3981	Cartas de officina de illa versione {0} non sunt sustentas.
 3982	Illa officina nominat {0} plus de una vice.
-3983	Illa causa "{0}" de illa officina non est valida.
+3983	Illa voce "{0}" de illa officina non est valida.
 3984	Illa officina non mostrat nulla isceda de illa fascia.
 3985	Illa officina se aperit con illa isceda "{0}", que illa non mostrat.
 3986	Illa dispositione de illa officina non pertinet ad suu genere de labore.
@@ -98,12 +98,12 @@
 3998	Presentatione
 3999	Proba de lingua
 4000	Mutare mesura de colomnas…
-4001	Regla de mesura
+4001	Regla mesurata
 4002	Mesura
 4003	Istructura
 4004	Tabla
 4005	Profilu
-4006	Articlu de contentu
+4006	Voce de contentu
 4007	Referentias
 4008	Ligame de rete
 4009	Emendare CSS
@@ -130,9 +130,9 @@
 4030	Autocorrectione
 4031	Corrigere errores OCR
 4032	Normalizare tipografia
-4033	Munditia
+4033	Mundatura
 4034	Optiones…
-4035	Munditia de testu
+4035	Mundatura de testu
 4036	Problema precedente
 4037	Problema sequente
 4038	Observationes
@@ -177,7 +177,7 @@
 4077	Citationes
 4078	Relegere
 4079	Iscriptiones et indice
-4080	Segnare articlu de indice
+4080	Segnare voce de indice
 4081	Zotero
 4082	Iungere
 4083	Renovare registros
@@ -223,20 +223,20 @@
 4123	Pittaciu de ligame de tornu
 4124	Testu de nota de pede
 4125	Crea aut emenda insembla illa referentia de illa nota, suu corpu et illos ligames de tornu. Illas minutas validas pendentes se applicant ante, in unu passu de Disfacere ad parte. Illa formatura in linea et illos ID presentes sunt conservatos.
-4126	Illos numeros sequunt illu ordine de lectura de illa ispina; una nota con plus referentias conservat unu numeru et suos ligames de tornu illu mostrant. Tolle illu segnu de una fila per conservare suu pittaciu. Segnos sine cifras numquam se mutant.
+4126	Illos numeros sequunt illu ordine de lectura de illa ispina; una nota con plus referentias conservat unu numeru et suos ligames de tornu illu mostrant. Tolle illu segnu de una fila per conservare suu pittaciu. Segnos sine numeros numquam se mutant.
 4127	{0}: {1} → {2} (ligames de tornu: {3})
-4128	Referentias con numeru in ordine de lectura: {0}; pittacios que se mutant: {1}.
+4128	Referentias con numeru in ordine de lectura: {0}; pittacios qui se mutant: {1}.
 4129	Pittaciu de referentia
-4130	Referentia: {0} · Nota: {1} · Referentias que venent: {2}
+4130	Referentia: {0} · Nota: {1} · Referentias qui venent: {2}
 4131	Testu alternu (vacuu pro una imagine de ornamentu)
 4132	Descriptione (titlu)
 4133	Elige una imagine presente aut importa una carta PNG, JPEG, GIF aut WebP. Da testu alternu, mesuras si voles, et una descriptione de titlu. Illas imagines ia registratas usant illa minuta commune et illa istoria de Disfacere.
 4134	Altura in puntos de tela (vacuu = automatica)
-4135	Importare aut registrare una imagine renovat illu manifestu EPUB et applicat illas minutas validas pendentes in unu puntu de Disfacere ad parte. Minutas non validas arrestant illa importatione et remanent integras.
+4135	Importare aut registrare una imagine renovat illu manifestu EPUB et applicat illas minutas validas pendentes in unu puntu de Disfacere ad parte. Minutas non validas serrant illa importatione et remanent integras.
 4136	Largura in puntos de tela (vacuu = automatica)
 4137	Importare carta de imagine
-4138	Illu indice in {0} continet ia istu vocablu. Locos citatos: {1}; istu locu se adiunget como illu sequente.
-4139	Unu articlu novu pro istu vocablu se adiunget ad illu indice in {0}.
+4138	Illu indice in {0} continet ia istu vocablu. Locos citatos: {1}; istu locu se adiunget depost illos.
+4139	Una voce nova pro istu vocablu se adiunget ad illu indice in {0}.
 4140	Vocablu de indice
 4141	Insertare
 4142	Insertare tabla
@@ -246,24 +246,24 @@
 4146	Insertare aut emendare segnu de pagina
 4147	Insertare aut emendare tabla
 4148	Illu libru non abet rubricas, figuras, tablas aut ancoras con unu ID solu suu.
-4149	Inserta unu segnu vacuu con sensu, sine adiungere ispatios aut testu visibile. Emenda suu pittaciu impressu et suu ID XML, que debet essere unu solu. Illos ligames XML locales ad unu segnu renominatu se renovant insembla; illas minutas validas facent unu passu de Disfacere ad parte.
+4149	Inserta unu segnu vacuu con sensu, sine adiungere ispatios aut testu visibile. Emenda suu pittaciu impressu et suu ID XML, qui debet essere unu solu. Illos ligames XML locales ad unu segnu renominatu se renovant insembla; illas minutas validas facent unu passu de Disfacere ad parte.
 4150	ID de segnu (nome XML)
 4151	Pittaciu de pagina impressa
-4152	Illu profilu activu de validatione non permittet illos elementos aut attributos que ista nota de pede volet.
+4152	Illu profilu activu de validatione non permittet illos elementos aut attributos de que ista nota de pede abet opus.
 4153	Illu profilu activu de validatione non permittet elementos de imagine con attributos de fonte et de testu alternu.
-4154	Illu profilu activu non permittet illos elementos aut attributos que istu segnu de pagina volet.
+4154	Illu profilu activu non permittet illos elementos aut attributos de que istu segnu de pagina abet opus.
 4155	Renumerare
 4156	Ancora
 4157	Referentia interna
 4158	Aliniatura de imagine
-4159	Articlu de indice
+4159	Voce de indice
 4160	Adunare cellas
 4161	Renumerare notas de pede
 4162	Dividere cella
 4163	Tabla de memoria de copias
 4164	Iscriptione
 4165	Colomnas
-4166	Filas, colomnas, testas et iscriptiones usant illa istoria commune de Disfacere de illas minutas. Contentu de cellas adunatas, gruppos de filas et ligames de testas sunt conservatos ubi cellas remanent. Cancellare una fila aut una colomna tollet illas cellas que solu illa abet. Istructuras non admissas remanent in Codice.
+4166	Filas, colomnas, testas et iscriptiones usant illa istoria commune de Disfacere de illas minutas. Contentu de cellas adunatas, gruppos de filas et ligames de testas sunt conservatos ubi cellas remanent. Cancellare una fila aut una colomna tollet illas cellas que solu illa abet. Istructuras non sustentas remanent in Codice.
 4167	Usare prima fila como testas de colomnas
 4168	Pone illu cursore in unu paragrafu aut una rubrica. Una tabla XHTML nova con sensu se insertat depost illu.
 4169	Operatione de tabla
@@ -282,18 +282,18 @@
 4182	Illu contestu de illa nota de pede fuit mutatu dum illu emendatore era apertu. Tuas emendationes plus novas fuerunt conservatas.
 4183	Referentia, corpu et ligames de tornu de illa nota de pede renovatos.
 4184	«{0}» adiuntu ad illu indice in {1}.
-4185	Indice generatu de novo. Articlos in {1}: {0}.
-4186	Articlos que illu indice in {1} abere abet: {0}. Locos segnatos que se adiungunt: {2}; locos citatos sine segnu in illu testu que se tollent: {3}.
+4185	Indice generatu de novo. Voces in {1}: {0}.
+4186	Voces que illu indice in {1} abere abet: {0}. Locos segnatos qui se adiungunt: {2}; locos citatos sine segnu in illu testu qui se tollent: {3}.
 4187	{0}  ({1})
 4188	Vadere ad locu
-4189	Istu articlu non ducet ad nullu locu segnatu. Illu est conservatu como est iscriptu.
+4189	Ista voce non ducet ad nullu locu segnatu. Illa est conservata como est iscripta.
 4190	Indice
 4191	Istu locu non se potet tropare in illa minuta presente de {0}. Corrige aut applica illa minuta.
 4192	Locos segnatos
 4193	Illu indice se leget…
-4194	Illu indice in {1} est renovatu. Articlos: {0}.
-4195	Articlos de indice
-4196	Illu libru non abet vocablos segnatos pro illu indice. Primu segna vocablos con Segnare articlu de indice.
+4194	Illu indice in {1} est renovatu. Voces: {0}.
+4195	Voces de indice
+4196	Illu libru non abet vocablos segnatos pro illu indice. Primu segna vocablos con Segnare voce de indice.
 4197	Tollere illa referentia {0}? Est illa ultima referentia ad sua nota, et per istu illu corpu de illa nota in {1} se cancellat et: «{2}». Disfacere restaurat ambos.
 4198	Tollere illa referentia {0} et suu ligame de tornu? Illu corpu de illa nota remanet pro illas altras referentias: {1}.
 4199	Insertare indice

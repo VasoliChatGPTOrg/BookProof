@@ -33,12 +33,12 @@
 2133	Nur-imprima CSS, lineo {0}: “{1}” ne uzesas, pro ke ol povus exekutar skripto o celas sua valoro dop eskapo-signo.
 2134	La nur-imprima CSS esas plu longa kam {0} signi; nulo ek ol uzesas.
 2135	Pagino-mapo, lineo {0}: “{1}” ne esas alineo; skribez center, outside od inside.
-2136	Pagino-mapo, lineo {0}: “{1}” ne esas la etiketo di unesma pagino: skribez none, nombro til {2} o Romana nombro til {3}, segunvole pos prefixo; prefixo avan Romana nombro finas per altra signo kam litero.
+2136	Pagino-mapo, lineo {0}: “{1}” ne esas la etiketo di unesma pagino: skribez none, nombro til {2} o Romana nombro til {3}, segunvole dop prefixo; prefixo avan Romana nombro finas per altra signo kam litero.
 2137	Pagino-mapo, lineo {0}: “{1}” ne esas pagino-intervalo: fizikala pagini kontesas de 1 til {2}, ed intervalo ne povas finar ante komencar.
 2138	Pagino-mapo, lineo {0}: la pagini {1} ja numerizesas da antea lineo; ca intervalo ne aplikesas.
 2139	Pagino-mapo, lineo {0}: “{1}” ne esas pagino-intervalo, varianto di paginokapo o paginopedo od alineo; ol ne aplikesas.
 2140	Pagino-mapo, lineo {0}: “{1}” repetas to quon antea lineo indikas; ol ne aplikesas.
-2141	La pagino-mapo kontenas plu kam {0} indiki; la indiki pos oli ne aplikesas.
+2141	La pagino-mapo kontenas plu kam {0} indiki; la indiki dop oli ne aplikesas.
 2142	La profilo indikas PDF/UA-1, ma la arkivo ne asertas ol.
 2143	{0} × {1} mm
 2144	La arkivo asertas {0}, ma kontredicas ol: {1}
@@ -49,7 +49,7 @@
 2149	Tipari en la arkivo: {0}, inkluzita {1}, kom subensembli {2}: {3}.
 2150	Rubriki qui saltas nivelo en la balizizita arkivo: {0}.
 2151	Imajo sur la pagino {0} imprimesas ye {1} ppi ({2} × {3} px sur {4} × {5} mm), min kam la {6} ppi quin la profilo indikas: la imajo dil libro havas tro poka pixeli.
-2152	Imajo-pozi en la arkivo: {0}; la maxim basa rezolvo esas {1} ppi; imaji desegnita plu mikra kam lia pixeli rispecimenigesas a {2}.
+2152	Imajo-pozi en la arkivo: {0}; la maxim basa denseso esas {1} ppi; imaji desegnita plu mikra kam lia pixeli rikalkulesas a {2}.
 2153	nulo: oli retenesas quale la libro havas oli
 2154	ol ne demandas ke lektili montrez lua titolo.
 2155	ne omna tiparo esas inkluzita.
@@ -65,7 +65,7 @@
 2165	Pagini en la arkivo: {0}; medio-buxo {1}, trancho-buxo {2}, ecedo-buxo {3}.
 2166	La pagino {0} dil arkivo esas {1}; la profilo indikas {2} × {3} mm.
 2167	Tabeli sen kapo-celulo en la balizizita arkivo: {0}.
-2168	La arkivo esas balizizita: struktur-elementi: {0} ({1}).
+2168	La arkivo esas balizizita; struktur-elementi: {0} ({1}).
 2169	La inkluzita kovrilo bezonas valida arkivo-nomo e suportata imajo di maxime 1 MiB.
 2170	La publikigo-dato “{0}” ne esas dato quale 2026-05-01. La PDF indikas nula publikigo-dato.
 2171	La selektita pagini ne esas indikita. Nomez oli en la personala pagino-intervalo, exemple 5-9, 12 o 20-, od elektez omna pagini.
@@ -109,7 +109,7 @@
 2209	Movar
 2210	Anke nomata {0}.
 2211	La lateri di vua propra formato povas esar longa de {0:0.###} til {1:0.###} {2}.
-2212	Nula paper-formato koincidas kun “{0}”. Lua dimensioni povas tipesar infre.
+2212	Nula paper-formato koincidas kun “{0}”. Lua dimensioni povas enskribesar infre.
 2213	Serchar A5, JIS, ANSI, kuverto, dimensioni…
 2214	{0} · katalogo
 2215	Personala {0}
@@ -219,7 +219,7 @@
 2319	PDF/A-2b
 2320	PDF/A-2u
 2321	PDF/UA-1
-2322	Rikomencar po chapitro
+2322	Rikomencar ye singla chapitro
 2323	Simpla puntizado
 2324	Vertikala
 2325	Retenar
@@ -229,7 +229,7 @@
 2329	Streko
 2330	Selekto
 2331	Sucedanta
-2332	Serbiana Cirila → Latina
+2332	Serba Cirila → Latina
 2333	Kurta bordo
 2334	Kayero 16
 2335	Kayero 32
@@ -238,7 +238,7 @@
 2338	Quale en la libro
 2339	Fonto / existanta
 2340	Supre
-2341	Detalega sequo
+2341	Tre detaloza
 2342	Uzar existanta
 2343	UTF-16
 2344	UTF-8

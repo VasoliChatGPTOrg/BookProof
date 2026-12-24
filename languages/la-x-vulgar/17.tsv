@@ -3,7 +3,7 @@
 4803	Illos attributos de illa fonte sunt ia formatos
 4804	 de {0}; iscribe plus per restringere
 4805	Illu contestu de illa fonte fuit mutatu; demanda de novo illu complementu.
-4806	Illa fonte aut suu contestu fuit mutatu dum illa previsione de munditia era aperta; genera una previsione nova.
+4806	Illa fonte aut suu contestu fuit mutatu dum illa previsione de mundatura era aperta; genera una previsione nova.
 4807	Illa fonte aut illa selectione fuit mutata; tenta de novo illu commandu de istructura de illa selectione presente.
 4808	Illa fonte, illu profilu aut illa selectione fuit mutata; illa emendatione de lingua non fuit applicata.
 4809	Illa istructura de illa fonte non est mutata
@@ -11,18 +11,18 @@
 4811	Attributos de tessera formatos · ispatios de testu conservatos · {0} disfacet ista emendatione
 4812	Illa lingua de illa meta non est mutata.
 4813	Illu profilu activu de validatione non permittet {0}. Muta tu ipsu illu profilu per adiungere illu.
-4814	Illa previsione de munditia non concordat con ista minuta.
+4814	Illa previsione de mundatura non concordat con ista minuta.
 4815	Illu paragrafu selectu non abet una meta exacta in illa fonte.
 4816	Illu contentu selectu non est mutatu.
-4817	Minuta que se potet emendare
+4817	Minuta qui se potet emendare
 4818	Fonte de solu lectura. Selige et copia testu; illu contentu de illu libru non se potet emendare ic. 
 4819	Codice de fonte {0} · {1} · {2}
 4820	{0} · {1} · linea de fonte {2} · navigatione in vista
-4821	Fonte applicata
+4821	Fonte confirmata
 4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 4823	{0} · {1}
-4824	Diagnosi de sintaxe de fonte
-4825	Errores et monitos de illa fonte · selige per aperire illu tractu exactu. Illos pittacios minuta/applicatu dicunt quale testu fuit probatu; illas probas de profilu remanent ad parte.
+4824	Diagnostica de sintaxe de fonte
+4825	Errores et monitos de illa fonte · selige per aperire illu tractu exactu. Illos pittacios minuta/confirmatu dicunt quale testu fuit probatu; illas probas de profilu remanent ad parte.
 4826	Minutas
 4827	Emendare HTML
 4828	Emendatore de fonte
@@ -33,16 +33,16 @@
 4833	Pone illu cursore intus in unu valore completu de unu attributu href, src, poster aut data.
 4834	Pone illu cursore intus in unu valore completu de referentia ad una materia locale.
 4835	Illu attributu de referentia est duplicatu; usa una referentia clara.
-4836	Illa tessera aut parentesi de pare se circat…
+4836	Illa tessera aut parentesi de pariu se circat…
 4837	Una referentia locale de fonte se resolvet…
 4838	Illa fonte aut illu cursore fuit mutatu; tenta de novo Vadere ad linea de illu emendatore presente.
 4839	{0} · {1} · fonte {2}:{3}
 4840	Illu indice de parentesis CSS est ad suu limite de tractos. Usa locos exactos de fonte.
-4841	Pone illu cursore super unu segnu CSS que abet pare.
-4842	Parentesi CSS de pare
-4843	Illa fonte aut illu cursore fuit mutatu; illa navigatione ad illu pare non fuit applicata.
-4844	Tessera que se cludet sola · nulla tessera de fine separata
-4845	Tessera XML de pare · {0}
+4841	Pone illu cursore super unu segnu CSS qui abet pariu.
+4842	Parentesi CSS de pariu
+4843	Illa fonte aut illu cursore fuit mutatu; illa navigatione ad illu pariu non fuit applicata.
+4844	Tessera qui se cludet sola · nulla tessera de fine separata
+4845	Tessera XML de pariu · {0}
 4846	Illa fonte aut illu cursore fuit mutatu; illa navigatione de referentia non fuit applicata.
 4847	{0} · {1} · notitias de materia de solu lectura
 4848	Illa fonte de illa meta abet una minuta non valida. Corrige illa ante de vadere ad unu fragmentu.
@@ -57,8 +57,8 @@
 4857	Attributos non mutatos.
 4858	Lingua applicata ad illu tractu selectu.
 4859	Illu libru fuit mutatu. Aperi de novo illa lista de linguas per navigare.
-4860	Illa diagnosi de fonte non se potuit aperire: {0}
-4861	Illa diagnosi de fonte est vecla; selige illu errore presente.
+4860	Illa diagnostica de fonte non se potuit aperire: {0}
+4861	Illa diagnostica de fonte est vecla; selige illu errore presente.
 4862	{0} · {1} · errore de fonte {2}:{3}
 4863	Navigatione de fonte non parata: {0}
 4864	Ruptura de paragrafu insertata.
@@ -66,7 +66,7 @@
 4866	Ruptura de linea insertata.
 4867	Illas massas selectas fuerunt emendatas.
 4868	Emendare attributos de elementu selectu
-4869	Nulla diagnosi de fonte in {0}.
+4869	Nulla diagnostica de fonte in {0}.
 4870	Complere nomes classes ID ligames et materias XHTML
 4871	Activa illa plicatura in illas preferentias de Codice et Divisu pro ista materia XML/CSS.
 4872	Tropare in fonte presente
@@ -75,26 +75,26 @@
 4875	Corrige illa minuta de fonte non valida ante de trasformare illa.
 4876	Formare fonte
 4877	Formare attributos XHTML sine mutare testu
-4878	Vadere ad tessera XML aut parentesi CSS de pare
+4878	Vadere ad tessera XML aut parentesi CSS de pariu
 4879	Vadere ad linea et colomna de fonte
-4880	Tesseras de pare volent una fonte XML aut XHTML.
+4880	Tesseras de pariu abent opus de una fonte XML aut XHTML.
 4881	Aperire referentia locale de fonte
 4882	Aperire fonte de folia de istilos
 4883	Previsione de trasformationes de Mundare HTML
-4884	Renominare tessera de fonte que continet
+4884	Renominare tessera de fonte qui continet
 4885	Cambiare in fonte presente
 4886	Primu selige unu paragrafu de illa revisione in Figura aut Codice.
 4887	Selige unu paragrafu de illa revisione in Figura, aut pone illu cursore de Codice in unu elementu.
-4888	Primu selige una materia XHTML de illa revisione que se potet emendare.
-4889	Primu selige in Codice aut Divisu unu XHTML de illa revisione que se potet emendare.
+4888	Primu selige una materia XHTML de illa revisione qui se potet emendare.
+4889	Primu selige in Codice aut Divisu unu XHTML de illa revisione qui se potet emendare.
 4890	Dare lingua ad documentu HTML presente
 4891	Dare lingua ad elementu XHTML selectu
-4892	Illa plicatura de illa fonte se relegit; tenta de novo inter paucu.
+4892	Illa plicatura de illa fonte se relegit; tenta de novo depost paucu tempu.
 4893	Ista revisione non abet folias de istilos.
-4894	Ista fonte non abet tractos completos de plus lineas que se potent plicare.
-4895	Ista fonte est solu lectura. Usa Tropare per videre illa; cambiare volet unu XHTML de illa revisione que se potet emendare.
+4894	Ista fonte non abet tractos completos de plus lineas qui se potent plicare.
+4895	Ista fonte est solu lectura. Usa Tropare per videre illa; per cambiare abet opus de unu XHTML de illa revisione qui se potet emendare.
 4896	Plicare aut estendere fonte presente
-4897	Disvolvere elementu de fonte in linea que continet
+4897	Disvolvere elementu de fonte in linea qui continet
 4898	Primu usa Codice aut Divisu in una materia de testu de illu libru.
 4899	Involvere selectione de fonte in una tessera in linea
 4900	Illa fonte aut illa selectione fuit mutata dum illas optiones de incollare erant apertas. Tuas emendationes plus novas fuerunt conservatas.
@@ -106,7 +106,7 @@
 4906	Illos complementos se mostrant dum iscribes tesseras et attributos.
 4907	Illos complementos se mostrant solu quando illos demandas.
 4908	Activare aut disactivare formatura in linea
-4909	Selige testu XHTML admissu de illu corpu sine taliare tesseras.
+4909	Selige testu XHTML sustentu de illu corpu sine taliare tesseras.
 4910	Illa selectione dividet una referentia XML de caractere. Selige illu caractere integru.
 4911	Iscribe una tessera de lingua BCP 47 bene formata, como sr-Latn, sr-Cyrl aut en-GB. Usa Ereditare aut Incognita pro una ordinatione de lingua vacua.
 4912	Una tessera de lingua potet abere {0} caracteres aut menus.
@@ -119,49 +119,49 @@
 4919	Ista fonte declarat una URI de base. Usa Libru per navigare in suas materias; illas vias relativas non se resolvent ic.
 4920	Illa carta StarDict {0} mancat.
 4921	Illa carta StarDict {0} est plus grande de illu limite de {1} MB.
-4922	Illa carta StarDict {0} est guasta.
+4922	Illa carta StarDict {0} est corrupta.
 4923	Elige illa carta .ifo de unu glossariu StarDict.
 4924	{0} non est una carta de informatione de unu glossariu StarDict.
-4925	Illa versione StarDict «{0}» non est admissa.
+4925	Illa versione StarDict «{0}» non est sustenta.
 4926	Illa via de illa esportatione non se potet resolvere: {0}
-4927	Illa carta est guasta: {0} non abet illa longura que illu archivu dicet.
-4928	Unu istilu volet unu solu nome de classe validu.
+4927	Illa carta est corrupta: {0} non abet illa longura que illu arcivu dicet.
+4928	Unu istilu abet opus de unu solu nome de classe validu.
 4929	Unu altru istilu con nome abet ia ista classe.
 4930	Testu de corpu
 4931	{0} non se potet applicare in {1}: illa declaratione in {2} ({3}) regit illu contentu selectu. Muta illa regla aut elige unu altru valore.
-4932	Illa formatura directa volet unu EPUB de Revisione que se potet emendare.
-4933	Illu valore que voles pro {0} in {1} non se potet resolvere in illu modellu CSS admissu. Nulla re fuit mutata.
+4932	Illa formatura directa abet opus de unu EPUB de Revisione qui se potet emendare.
+4933	Illu valore que voles pro {0} in {1} non se potet resolvere in illu modellu CSS sustentu. Nulla re fuit mutata.
 4934	Illa folia de istilos generata pro formatura directa '{0}' fuit mutata foras de illos commandos de formatura. Suu CSS presente est conservatu.
-4935	Illa folia de istilos generata pro formatura directa '{0}' est guasta. Repara illa in Codice aut restaura illa ante de applicare altra formatura directa.
+4935	Illa folia de istilos generata pro formatura directa '{0}' est corrupta. Repara illa in Codice aut restaura illa ante de applicare altra formatura directa.
 4936	Liga illa folia de istilos de formatura directa depost illos altros istilos in illa testa de illu libru.
 4937	Corrige illa minuta XHTML ante de applicare unu istilu de paragrafu.
 4938	Rubrica {0}
 4939	Illa Revisione fuit mutata dum una imagine se importabat. Tuu libru presente et tuas minutas sunt conservatos.
 4940	Illos istilos con nome potent mutare solu illu EPUB de illa revisione.
-4941	{0} volet una testa XHTML pro suu ligame ad illa folia de istilos.
-4942	Fuerunt saltatas trasformationes que non potebant conservare illu aspectu computatu.
+4941	{0} abet opus de una testa XHTML pro suu ligame ad illa folia de istilos.
+4942	Fuerunt saltatas trasformationes qui non potebant conservare illu aspectu computatu.
 4943	Adunare elementos span generatos vicinos et pares
-4944	Tollere unu elementu span generatu que non servit
-4945	Illas reglas non usatas fuerunt conservatas, per que programmas aut XML que non se potet legere potent nominare classes generatas.
-4946	Saltatu: tesseras de fonte, selectores de autore, reglas con conditione aut CSS non admissu non permittunt una proba secura de illu aspectu.
+4944	Tollere unu elementu span generatu qui non servit
+4945	Illas reglas non usatas fuerunt conservatas, per que programmas aut XML qui non se potet legere potent nominare classes generatas.
+4946	Saltatu: tesseras de fonte, selectores de autore, reglas con conditione aut CSS non sustentu non permittunt una proba secura de illu aspectu.
 4947	Usare una base generata commune con tesseras visibiles de grassu aut italicu
 4948	Pone illu cursore in illu testu per insertare una imagine, aut selige una imagine presente per emendare suos attributos.
 4949	Citatu
 4950	Selige unu paragrafu XHTML.
-4951	Selige ad minus una proprietate admissa de formatura directa con unu valore.
+4951	Selige ad minus una proprietate sustenta de formatura directa con unu valore.
 4952	Unu altru istilu abet ia illu nome {0}.
-4953	Unu istilu volet unu nome de {0} caracteres aut menus et unu ID que non se mutat.
-4954	Illu modellu CSS admissu non potuit probare unu aspectu pare pro illa munditia de illos istilos locales. Nulla mutatione fuit applicata.
+4953	Unu istilu abet opus de unu nome de {0} caracteres aut menus et unu ID qui non se mutat.
+4954	Illu modellu CSS sustentu non potuit probare unu aspectu pare pro illa mundatura de illos istilos locales. Nulla mutatione fuit confirmata.
 4955	Illu contentu selectu aut illu istilu con nome fuit mutatu dum sua renovatione se parabat. Fac de novo illa previsione de illa selectione presente.
 4956	Suttutitlu
 4957	Illu documentu fuit mutatu dum illu istilu se applicabat. Tuas minutas sunt conservatas; selige illu paragrafu et tenta de novo.
 4958	Illa folia generata de istilos con nome fuit mutata foras de illu emendatore de istilos; conserva et revide illa in illa fonte ante de emendare istilos: {0}
 4959	Illu istilu con nome non est plus ic.
-4960	Illu catalogu de istilos con nome est guastu: {0}
+4960	Illu catalogu de istilos con nome est corruptu: {0}
 4961	Illa selectione de paragrafu est vecla; selige illu de novo.
 4962	Illu testu fuit mutatu ante que sua formatura de caracteres fuit applicata. Selige illu de novo.
-4963	Tessera de istilu de paragrafu non admissa.
-4964	Valore non admissu de {0}: {1}
+4963	Tessera de istilu de paragrafu non sustenta.
+4964	Valore non sustentu de {0}: {1}
 4965	Illa minuta de illa fonte activa non est valida; corrige illa ante de mettere in pare de Codice.
 4966	Motu pare ligatu: sequire navigatione
 4967	Motu pare ad manu: conservare positiones liberas
@@ -193,16 +193,16 @@
 4993	Illu quadru activu est foras de illu gruppu visibile de motu pare.
 4994	Applicare correctione tipografica revisa
 4995	Iscriptura ASCII
-4996	Con perdita: illa iscriptura ASCII tollet segnos aut letteras que non se potent restaurare de illa.
+4996	Con perdita: illa iscriptura ASCII tollet segnos aut letteras qui non se potent restaurare de illa.
 4997	Laxatu como iscriptu: illa parabola abet letteras sine iscriptura ASCII.
 4998	Normalizatione canonica Unicode
 4999	{0} · {1} ad {2}
 5000	Dividere letteras ligatas
-5001	Adunare probabile ruptura de linea OCR
+5001	Adunare ruptura probabile de linea OCR
 5002	Pone unu solu cursore in illu testu XHTML per insertare istu caractere.
 5003	Puntuatione simpla
 5004	Laxatu como iscriptu: illas virgulettas de illa lingua de istu testu non sunt cognitas. Declara illa lingua aut elige puntuatione simpla.
-5005	Laxatu como iscriptu: ista virguletta non abet pare, aut potet et aperire et cludere unu citatu.
+5005	Laxatu como iscriptu: ista virguletta non abet pariu, aut potet et aperire et cludere unu citatu.
 5006	Tollere lineola asconsa
 5007	Elige unu modu de virgulettas pro ista lingua.
 5008	Selige testu de autore aut elige illa materia HTML presente como ambitu de illa correctione.
@@ -210,15 +210,15 @@
 5010	Mutatione de letteras grandes et pittinnas
 5011	Illu testu non se potet mutare, per que illu XHTML non est bene formatu in linea {0}, colomna {1}. Nulla re fuit mutata.
 5012	Laxatu como iscriptu: illa mutatione debet movere tesseras intus in istu testu.
-5013	Proba ista parabola: unu prefixu potet finire intus in suu lj, nj aut dž, que fuit lectu como una lettera.
-5014	Laxatu como iscriptu: illa parabola abet caracteres foras de illu alfabetu serbicu, como una parabola estrania, una formula aut unu nome con cifras.
-5015	Proba ista parabola: potet essere unu numeru romanu, que remanet in letteras latinas.
+5013	Proba ista parabola: unu prefixu potet finire intus in suu lj, nj aut dž, qui fuit lectu como una lettera.
+5014	Laxatu como iscriptu: illa parabola abet caracteres foras de illu alfabetu serbicu, como una parabola estrania, una formula aut unu nome con numeros.
+5015	Proba ista parabola: potet essere unu numeru romanu, qui remanet in letteras latinas.
 5016	Illa previsione passat illu limite de correctiones. Selige unu tractu plus pittinnu.
 5017	Lineola usata como lineola longa
 5018	Apostrofu directu
 5019	Virguletta directa
 5020	Tres puntos
-5021	Elige unu ispatiu que non se rumpet aut una lineola asconsa.
+5021	Elige unu ispatiu non rumpente aut una lineola asconsa.
 5022	Normalizare ispatios
 5023	Una licentia de illu programma mancat.
 5024	Aspectu: {0} · labore in ista machina
@@ -228,7 +228,7 @@
 5028	book.css
 5029	{0} · {1} · {2} · {3} · {4}
 5030	{0} · BookProof
-5031	Illos libros de illu programma non abent datas illas differentias de editione aspectatas.
+5031	Illos libros de illu programma non abent datas illas differentias de editione attesas.
 5032	Illa navigatione inter mutationes abet fallitu: {0}
 5033	 · fonte probata selecta
 5034	Vista de fonte simpla. Illas mutationes de sensu abent nome in Mutationes; usa Figura aut Divisu per videre illos segnos de differentia.
@@ -244,7 +244,7 @@
 5044	Mostrat papiru oscuru de documentu sine mutare illos colores de illu libru aut illas imagines de illu PDF.
 5045	{0} · {1}
 5046	Documentos
-5047	Istu quadru emendatu mostrat sua minuta aut sua ultima previsione valida sine segnos de differentias applicatas. Comparatione et Mutationes usant illas fontes applicatas.
+5047	Istu quadru emendatu mostrat sua minuta aut sua ultima previsione valida sine segnos de differentias confirmatas. Comparatione et Mutationes usant illas fontes confirmatas.
 5048	Se potet emendare · minuta commune
 5049	Tipos
 5050	Adiutu
@@ -253,7 +253,7 @@
 5053	Inspectore
 5054	Inspectore asconsu · Panellos aut Circare commandos illu potent mostrare de novo
 5055	Lingua de programma: {0} · valet quando BookProof comintiat de novo · illa lingua de illu libru non est mutata
-5056	Illas ordinationes de Studio non sunt validas. Illas mesuras de fenestra, illas moras de operationes et illos limites de illu PDF et de sua memoria debent essere valores positivos validos; illas moras de iscriptura potent essere nulla.
+5056	Illas ordinationes de Studio non sunt validas. Illas mesuras de fenestra, illas moras de operationes et illos limites de illu PDF et de sua memoria debent essere valores positivos validos; illas moras de iscriptura potent essere 0.
 5057	Lingua…
 5058	Licentias et avisos de altros
 5059	Papiru claru de documentu
@@ -288,13 +288,13 @@
 5088	Salvare como
 5089	Salvare proiectu et cludere
 5090	Salvare illu proiectu presente ante de continuare? Salvare includet totas illas minutas de fonte. Iectare tollet totas illas minutas non applicatas, in cartas apertas et non activas. Annullare conservat illa sessione presente.
-5091	Salvare illu proiectu presente ante de cambiare illu PDF? Cambiare sine salvare conservat totas illas minutas de illu libru, mais tollet illa calibratione et illas probas con PDF pro illas imagines novas.
+5091	Salvare illu proiectu presente ante de cambiare illu PDF? Cambiare sine salvare conservat totas illas minutas de illu libru, magis tollet illa calibratione et illas probas con PDF pro illas imagines novas.
 5092	Dividet illu libru in suas paginas impressas ad suos segnos de pagina proprios; unu libru sine segnos remanet una folia
-5093	Mostrat illa regla de mesura
+5093	Mostrat illa regla mesurata
 5094	 · plicatura et copla non paratas
-5095	Colomnas de fonte facte pares
+5095	Colomnas de fonte factas pares
 5096	 · limite de tractos: {0}
 5097	Plicatura de fonte renovata · testu de libru et istoria de minutas non mutatos{0}
 5098	{0} · {1} · Fonte {2}:{3}
 5099	\nNumeru maximu de tractos de plicatura et de coplas de tesseras/parentesis in illu indice: {0}.
-5100	 · limite de tractos de plicatura et colore passatu
+5100	 · ad limite de tractos de plicatura et colore

@@ -43,3 +43,5 @@ imperative (*-ez*). Compounds are joined with a hyphen where this is easier to r
 | evento-traktilo | event handler | *evento* + *traktar* “to handle” + *-ilo* |
 | blankaji | whitespace | *blanka* + *-ajo* |
 | skripto | script (program code) | international root; a writing system is *skribo-sistemo* |
+| tabulatoro | tab character | international root; *tabulo* means “board” |
+| projekto | projection of a text | *projektar* “to project”; *projeto* means “project” |

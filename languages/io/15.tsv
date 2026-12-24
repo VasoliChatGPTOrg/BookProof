@@ -4,7 +4,7 @@
 4204	Ca figuro o tabelo havas plura legendi. Korektigez lua XHTML ante redaktar la legendo.
 4205	Elektez imajo-rezurso en ca charjita libro.
 4206	La klemtabulo kontenas nula tabelo o texto separita per tabuli.
-4207	La kopiita tabelo havas unionita celuli; kopiez tabelo sen celuli qui extensas tra plura rangi o kolumni.
+4207	La kopiita tabelo havas unionita celuli; kopiez tabelo sen celuli qui extensesas tra plura rangi o kolumni.
 4208	Redaktar metadonaji di pagino-markilo
 4209	Imajo-dimensioni devas esar pozitiva integra nombri di pixeli, o vakua por automatala grandeso.
 4210	Importacita imajo ne darfas superirar la rezurso-limito di 64 MiB.
@@ -19,7 +19,7 @@
 4219	La aktiva validigo-profilo ne permisas ca redakto dil pagino-markilo.
 4220	Selektez figuro o tabelo por redaktar lua legendo.
 4221	Selektez texto por ligar, o pozez la kursoro en existanta ligilo.
-4222	Pozez la kursoro en celulo qua extensas tra plura rangi o kolumni por dividar ol.
+4222	Pozez la kursoro en celulo qua extensesas tra plura rangi o kolumni por dividar ol.
 4223	Unesme pozez la kursoro en un tabelo-celulo.
 4224	Selektez texto tra du o plura celuli di un tabelo por unionar oli.
 4225	Elektez pozitiva tabelo-dimensioni en la suportata limiti di rangi, kolumni e celuli, kun kursoro sen selekto.
@@ -48,7 +48,7 @@
 4248	La kuntexto dil pagino-markilo chanjesis dum ke la redaktilo esis apertita. Vua plu nova redakti retenesis.
 4249	Pagino-markilo aktualigita; texto e spaci inter vorti retenita.
 4250	La fonto o la kursoro chanjesis dum la nomizo dil ankro; nulo insertesis.
-4251	La ankro {0} insertesis en la klado; ligili nun povas skopar ol.
+4251	La ankro {0} insertesis en la klado; ligili nun povas indikar ol.
 4252	Pednoto-refero forigita.
 4253	Pednoti rinumerizita; dokumenti: {0}.
 4254	Forigar pednoto
@@ -102,7 +102,7 @@
 4302	Selektez paragrafo por inspektar lua strukturo.
 4303	Selektez paragrafo por inspektar o stilizar ol.
 4304	Semantiko
-4305	Prevido di Aspekto · nula libro-agi · lokala traktado
+4305	Prevido dil desegno · nula libro-agi · lokala traktado
 4306	Kladi: {0}
 4307	Problemi: {0}
 4308	Pligrandigar
@@ -115,7 +115,7 @@
 4315	Nur ikono
 4316	Granda
 4317	Mikra
-4318	Personigar laboreyo e rubando
+4318	Personaligar laboreyo e rubando
 4319	Decidar plu tarde
 4320	Abandonar omna versioni
 4321	Klado-marko signifikas ke fonto-redakti ankore ne aplikesis. Aplikar skribas omna vartanta klado dil revizuro, inkluzite CSS e neaktiva langeti, pos validigo. Konservar skribas la projeto; Exportacar skribas kopio dil revizuro. Aplikar klado ne konservas la projeto.
@@ -152,7 +152,7 @@
 4352	Nova langeto
 4353	Nula vartanta kladi. Aplikita projeto-chanji forsan ankore bezonas Konservar.
 4354	Ankore ne esas konservita aranji. Uzez Konservar nuna aranjo por adjuntar un.
-4355	Ankore ne esas propra laboreyi. Uzez Personigar laboreyo e rubando por krear un.
+4355	Ankore ne esas propra laboreyi. Uzez Personaligar laboreyo e rubando por krear un.
 4356	Nula sintaxo-erori trovita. Ca klado ankore bezonas Aplikar, e la aktiva validigo-profilo devas permisar ol.
 4357	Apertar selektita klado
 4358	{0} · {1} · {2}:{3}

@@ -1,5 +1,5 @@
-3001	Opus idem membrum thecae bis continet: {0}
-3002	Opus viam thecae non canonicam continet: {0}
+3001	Opus idem membrum archivi bis continet: {0}
+3002	Opus viam archivi non canonicam continet: {0}
 3003	Opus modum magnitudinis explicatae excedit.
 3004	Inventarium operis eundem campum bis continet: {0}
 3005	Inventarium operis non congruit vel male formatum est in {0}. Opus neque apertum neque mutatum est.
@@ -8,7 +8,7 @@
 3008	Norma examinis operis invalida est: {0} Opus neque apertum neque mutatum est.
 3009	Redactio operis desideratur vel invalida est. BookProof operum redactiones 1 et 2 admittit.
 3010	Operis redactio {0} non admittitur. Hoc BookProof redactiones 1 et 2 admittit. Aperi id redactione BookProof congruenti; fasciculus et officina praesens immutata sunt.
-3011	Fons post specimen mutatus est. Aperi novum specimen, antequam mutationes applices.
+3011	Fons post specimen mutatus est. Novum specimen posce, antequam mutationes applices.
 3012	Archetypum mutari non potest.
 3013	Inventarium operis objectum JSON esse debet.
 3014	Recensio mutata est, dum schedae applicabantur; cum libro praesenti iterum tenta.
@@ -27,10 +27,10 @@
 3027	Minister grammaticae pro {0} praesto non est.
 3028	Recognosce singulas suggestiones suo loco, antequam nomina vel voces ignotas redigas.
 3029	Nullae voces ex scripturis mixtis inventae.
-3030	Nulla vitia OCR suspecta in hoc ambitu inventa sunt.
+3030	Nulla errata OCR suspecta in hoc ambitu inventa sunt.
 3031	Nullae praetermissiones correcturae servatae vel temporariae sunt.
 3032	{0} · {1} · {2} · {3}
-3033	Recognosce haec vitia OCR suspecta suo loco in fonte.
+3033	Recognosce haec errata OCR suspecta suo loco in fonte.
 3034	Admitte ministrum OCR in optionibus correcturae, ut probationes OCR exequaris.
 3035	Divisio lineae ab OCR suspecta
 3036	Character similis ex alia scriptura suspectus
@@ -50,11 +50,11 @@
 3050	Selige praetermissionem, ut fontem ejus invenias vel eam tollas.
 3051	{0} · Membra operis: {1} · Membra propria: {2}
 3052	Selige tesseras linguarum, quae in hoc opere automatice corrigantur.
-3053	Ligaturae in characteres conflatae
+3053	Ligaturae uno charactere scriptae
 3054	Minister OCR
 3055	Orthographia et grammatica omittuntur, si ministri earum praesto non sunt.
 3056	Lexica ministrorum mutari non possunt.
-3057	Exstinctum
+3057	Non valet
 3058	{0} · {1}\n{2} → {3}
 3059	Omnes linguae
 3060	Elige quae regulae diagnosticae in hoc opere pro omnibus linguis vel pro certa lingua valeant.
@@ -65,7 +65,7 @@
 3065	Tolle praetermissionem selectam
 3066	Loci fortasse repetiti ({0})
 3067	Dimitte observationem
-3068	{0} · Prima distantia {1} · Distantia loci repetiti {2}
+3068	{0} · Positio loci primi {1} · Positio loci repetiti {2}
 3069	Transi ad locum primum
 3070	Transi ad locum repetitum
 3071	Nullae jam observationes de textu repetito
@@ -79,7 +79,7 @@
 3079	Administra linguas
 3080	Alphabeta mixta
 3081	Probationes OCR
-3082	Vitia OCR
+3082	Errata OCR
 3083	Lexicon proprium
 3084	Lexicon operis
 3085	Optiones correcturae
@@ -87,7 +87,7 @@
 3087	Textus repetitus
 3088	Substitue in omnibus congruentibus
 3089	Orthographia
-3090	{0} · Scripturae {1} · Suggestio {2} · Distantia in fonte {3}
+3090	{0} · Scripturae {1} · Suggestio {2} · Positio in fonte {3}
 3091	Nulla substitutio certa
 3092	Nullum lexicon orthographicum pro {0}. Pone fasciculum .bookproofdict illius linguae in {1}.
 3093	Lexica
@@ -188,16 +188,16 @@
 3188	Exportare licet. Membra attendenda: {0}.
 3189	Exportare non licet. Membra quae impediunt: {0}.
 3190	Probationes ante editionem
-3191	Liber edendus paratusne sit
+3191	Num liber edi possit
 3192	Quid Recensio habeat et quid ad exportandum adhuc desideretur. Membra impedientia exportationem EPUB prohibent; caetera ante editionem inspici merentur. Nihil hic mutatur.
 3193	Liber ad exportandum paratus est.
 3194	{0} · {1}: {2}
 3195	Expedi selectum
 3196	Pluteus editionis
 3197	{0} · {1} · capita: {2}. Ex Recensione confirmata ostenditur; schedae pendentes: {3}. {4}
-3198	Num liber paratus sit: {0}
+3198	Num liber edi possit: {0}
 3199	Editio
-3200	Res edendae
+3200	Publicatio
 3201	Examen praeli
 3202	EPUBCheck
 3203	Imprime / PDF
@@ -235,7 +235,7 @@
 3235	Signaculum locum suum in {0} servat. Nomine vacuo textus signatus redit.
 3236	Adde notam
 3237	Atramentum
-3238	Inscriptio paginae
+3238	Nota paginae
 3239	Paginae fontis
 3240	Liber elenchum paginarum non habet; paginae ex signis paginarum sumuntur.
 3241	Paginae ex elencho paginarum libri sumuntur.

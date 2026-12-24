@@ -33,7 +33,7 @@
 2133	CSS impressioni proprium, linea {0}: “{1}” non adhibetur, quia scriptum exequi posset vel valorem suum charactere evasionis celat.
 2134	CSS impressioni proprium plures characteres habet quam {0}; nihil ejus adhibetur.
 2135	Tabula paginarum, linea {0}: “{1}” directio non est; scribe center, outside vel inside.
-2136	Tabula paginarum, linea {0}: “{1}” inscriptio primae paginae non est: scribe none, numerum usque ad {2} vel numerum Romanum usque ad {3}, etiam post praefixum; praefixum ante numerum Romanum ne in literam desinat.
+2136	Tabula paginarum, linea {0}: “{1}” nota primae paginae non est: scribe none, numerum usque ad {2} vel numerum Romanum usque ad {3}, etiam post praefixum; praefixum ante numerum Romanum ne in literam desinat.
 2137	Tabula paginarum, linea {0}: “{1}” intervallum paginarum non est: paginae physicae ab 1 ad {2} numerantur, neque intervallum ante initium suum finiri potest.
 2138	Tabula paginarum, linea {0}: paginae {1} linea priore jam numeratae sunt; hoc intervallum non applicatur.
 2139	Tabula paginarum, linea {0}: “{1}” neque intervallum paginarum est neque varietas capitis vel calcis neque directio; non applicatur.
@@ -48,7 +48,7 @@
 2148	Typi {0} in fasciculo non inclusi sunt; lector vel praelum suos pro iis substituit.
 2149	Typi in fasciculo: {0}, inclusi {1}, ex parte {2}: {3}.
 2150	Rubricae fasciculi tesseris instructi quae gradum praetermittunt: {0}.
-2151	Imago in pagina {0} imprimitur {1} ppi ({2} × {3} px in {4} × {5} mm), infra {6} ppi quae norma postulat: imago libri pauciora punctula habet.
+2151	Imago in pagina {0} densitate {1} ppi imprimitur ({2} × {3} px in {4} × {5} mm), infra {6} ppi quae norma postulat: imago libri pauciora punctula habet.
 2152	Loca imaginum in fasciculo: {0}; minima densitas {1} ppi; imagines minores depictae quam punctula earum rediguntur ad {2}.
 2153	nihil: manent quales in libro sunt
 2154	lectorem non rogat, ut titulum ostendat.
@@ -74,7 +74,7 @@
 2174	Intervallum paginarum arbitrarium “{0}” ultimam paginam, {1}, excedit. Editio in illa pagina finitur.
 2175	Aestimatio “{0}” numerus stellarum a 0 ad {1} non est. PDF nullam aestimationem declarat.
 2176	Norma involucrum omittit; imago involucri substituta igitur non imprimitur.
-2177	Liber propriam paginam involucri habet et norma eam praefert; imago involucri substituta igitur non imprimitur. Exstingue “Praefer imaginem involucri ex fonte”, ut substituta imprimatur.
+2177	Liber propriam paginam involucri habet et norma eam praefert; imago involucri substituta igitur non imprimitur. Suspende “Praefer imaginem involucri ex fonte”, ut substituta imprimatur.
 2178	Norma paginam tituli loco involucri conficit; imago involucri substituta igitur non imprimitur.
 2179	Constitutum imprimendi ignotum: {0}
 2180	Constitutum imprimendi “{0}” valorem {1} non admittit.
@@ -94,12 +94,12 @@
 2194	Fasciculus normae imprimendi plures characteres habet quam {0}.
 2195	Norma imprimendi in alio fasciculo servanda est quam in libro vel fonte aperto.
 2196	Normae imprimendi nomen necessarium est, cujus characteres ne sint plures quam {0}.
-2197	Regulae transformationis normae imprimendi validae non sunt.
+2197	Regulae mutandi in norma imprimendi contentae validae non sunt.
 2198	Relatio imprimendi in alio fasciculo servanda est quam in libro vel fonte aperto.
 2199	Non plures normae imprimendi servari possunt quam {0}.
 2200	Fasciculi normae imprimendi redactionis {0} non admittuntur.
 2201	Unusquisque margo arbitrarius inter 0 et {0} micrometra esse debet.
-2202	Hoc computatrum ministerium praelorum non habet.
+2202	Haec machina ministerium praelorum non habet.
 2203	Praelum impressionem non accepit: {0}
 2204	Non respondet.
 2205	Navigator impressionem non ostendit. Permitte huic paginae lingulas aperire, vel mandato “Exporta PDF” utere et fasciculum imprime.
@@ -149,7 +149,7 @@
 2249	{0}, canon nunc valens.
 2250	{0}, canon abrogatus.
 2251	Involucrum epistolae, non pagina libri.
-2252	Charta non resecta, quae post impressionem ad minorem formam caeditur.
+2252	Charta non resecta, quae post impressionem ad minorem formam resecatur.
 2253	Impressioni addita
 2254	Editio praeparata
 2255	Fons
@@ -175,7 +175,7 @@
 2275	ASCII (cum jactura)
 2276	Suo loco in fonte
 2277	Initium
-2278	Ad marginem ligaturae
+2278	Ad marginem compacturae
 2279	Titulus libri
 2280	Libellus
 2281	Utrumque
@@ -247,14 +247,14 @@
 2347	Windows-1251
 2348	Windows-1252
 2349	Magnitudo vera
-2350	Adde regulam transformationis
+2350	Adde regulam mutandi
 2351	Constituta PDF ampliora
 2352	Directio impressionis: medium
 2353	Directio impressionis: exaequa
 2354	Directio impressionis: ad sinistram
 2355	Directio impressionis: ad dextram
-2356	Omnes regulae transformationis
-2357	Margo ligaturae
+2356	Omnes regulae mutandi
+2357	Margo compacturae
 2358	Excessus marginis et margines praeli
 2359	Divide voces longas
 2360	Spatium inter columnas

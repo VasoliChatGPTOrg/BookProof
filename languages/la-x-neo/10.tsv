@@ -36,7 +36,7 @@
 2736	Formulae intermediae lectu faciles
 2737	PDF tesseris instructum
 2738	Praefer imaginem involucri ex fonte
-2739	Si accensum est, imago substituta tantum pro libro sine propria pagina involucri imprimitur; si exstinctum, locum paginae involucri libri occupat.
+2739	Si valet, imago substituta tantum pro libro sine propria pagina involucri imprimitur; si non valet, locum paginae involucri libri occupat.
 2740	Retine magnitudines typorum fontis
 2741	Confice indicem impressum
 2742	Utere mensuris instrumenti editionis
@@ -114,14 +114,14 @@
 2814	Typi
 2815	Heuristica
 2816	Categoria constitutorum imprimendi
-2817	Dispositio paginae
+2817	Forma paginae
 2818	Paragraphi
 2819	Constituta PDF
 2820	Tituli currentes
-2821	Plagula et ligatura
+2821	Plagula et compactura
 2822	Investigatio structurae
-2823	Textus ad normam redigendus
-2824	Regulae transformationis
+2823	Normalisatio textus
+2824	Regulae mutandi
 2825	Muta {0}
 2826	{0} ({1}): valor {2} non admittitur; itaque campus valorem hereditarium sumit
 2827	{0}: constitutum non admissum, immutatum servatur
@@ -132,13 +132,13 @@
 2832	Constituta mutata tantum
 2833	Nullus liber apertus est; constituta igitur ab instrumento et ab usitatis tantum sumuntur.
 2834	Nullum constitutum imprimendi congruit.
-2835	Paginae libri a dextra ad sinistram currunt; itaque in latere dextro ligatur, nisi norma latus definit.
+2835	Paginae libri a dextra ad sinistram currunt; itaque in latere dextro compingitur, nisi norma latus definit.
 2836	Repete mutationem constituti imprimendi
 2837	Repete mutationem constituti imprimendi: {0}
 2838	Repone categoriam
 2839	Repone {0}
 2840	Repone gregem
-2841	Regulae transformationis in norma servatae: {0}. Mandatis regularum textus, CSS et HTML rediguntur (issues #454–#456).
+2841	Regulae mutandi in norma servatae: {0}. Mandatis regularum textus, CSS et HTML rediguntur (issues #454–#456).
 2842	Inveni constitutum imprimendi
 2843	In norma imprimendi “{0}” servatum. Impressio Recensionis his constitutis disponitur, iis exceptis quorum campus dicit ea in impressione nondum applicari.
 2844	Revoca mutationem constituti imprimendi
@@ -152,7 +152,7 @@
 2852	Praeparatio
 2853	Editio impressa
 2854	Typographia
-2855	Textus ad normam redigendus, heuristica et investigatio structurae iterum valores hereditarios sumunt.
+2855	Normalisatio textus, heuristica et investigatio structurae iterum valores hereditarios sumunt.
 2856	Opus utitur norma imprimendi servata “{0}”.
 2857	Norma imprimendi servari non potuit.
 2858	Norma imprimendi “{0}” apographum prioris est.
@@ -175,7 +175,7 @@
 2875	PDF exportatum in {1}; paginae: {0}.
 2876	PDF exportatum in {1}; latera plagularum: {0}.
 2877	Specimen impressionis confici non potuit: {0}
-2878	Ad imprimendum programma computatri mensalis necessarium est; haec editio machinam imprimendi non habet.
+2878	Ad imprimendum programma machinae domesticae necessarium est; huic editioni machina imprimendi deest.
 2879	Relatio imprimendi servata est in {0}.
 2880	Relatio imprimendi servata non est: {0}
 2881	{0} in norma imprimendi inclusum est.
@@ -220,14 +220,14 @@
 2920	Numeri paginarum conspectus impressi constare non potuerunt: paginae in quibusdam membris nominatae a paginis ad quas ducunt differre possunt.
 2921	{0} jam textus Unicode est; codificatio fontis {1} ei non applicatur.
 2922	{0} ut {1} legi non potest; imprimitur, ut ipse se declarat.
-2923	Norma inclusionem typorum vel inclusionem ex parte exstinguit. PDF tamen typos adhibitos ex parte includit.
+2923	Norma inclusionem typorum vel inclusionem ex parte suspendit. PDF tamen typos adhibitos ex parte includit.
 2924	Scala magnitudinum typorum magnitudines in punctis enumerare debet (numero {0}), a minima incipiens. Scala usitata adhibetur.
 2925	Nota subjecta “{0}” in {1} altior est quam calx paginae, neque in impressione dividi potest; ideo in ea desideratur. Pone notas post caput, post librum vel suo loco in fonte.
 2926	Nota subjecta “{0}” in {1} in pagina PDF {2} impressa est. Prima ejus remissio in pagina PDF {3} est.
-2927	Syllabicatio accensa est, sed lingua alicujus textus non declaratur. Voces ejus ibi tantum dividuntur, ubi textus hyphen latens continet.
+2927	Syllabicatio valet, sed lingua alicujus textus non declaratur. Voces ejus ibi tantum dividuntur, ubi textus hyphen latens continet.
 2928	Syllabicatio automatica in vocibus tentatis linguae {0} nullum locum dividendi invenit.
 2929	Index vocem “{0}” pluries enumerat (membra: {1}); index impressus paginas eorum sub uno membro conjungit.
-2930	Index impressus accensus est, sed nulla vox indicis in libro notata est; nullus index imprimitur.
+2930	Index impressus valet, sed nulla vox indicis in libro notata est; nullus index imprimitur.
 2931	Membrum indicis “{0}” locum nominat qui in libro impresso non est; ibi paginam non habet.
 2932	Membrum indicis “{0}” iterum ad {1} remittit, quod locus prior jam nominat; index impressus illam paginam semel nominat.
 2933	Membrum indicis “{0}” ad {1} remittit, ubi nulla vox indicis in libro notata est; index impressus illam paginam omittit.
@@ -237,9 +237,9 @@
 2937	PDF metadata XMP non declarat nisi cum die editionis; itaque hi campi editionis in PDF non scribuntur: {0}.
 2938	PDF/A sola schemata metadatorum admittit quae ipsum declarat; itaque hi campi editionis in PDF non scribuntur: {0}.
 2939	Remissio ad notam “{0}” in {1} ad nullam libri impressi notam ducit; nexus ejus nusquam ducit.
-2940	Remissio ad notam “{0}” in {1} ad ID ducit, quod plura documenti elementa ferunt (numero {2}); impressio eam cum primo conjungit.
+2940	Remissio ad notam “{0}” in {1} ad identificatorem ducit, quem plura documenti elementa ferunt (numero {2}); impressio eam cum primo conjungit.
 2941	Lingua editionis in norma tessera linguae, ut “sr-Latn”, non est. Lingua libri adhibetur.
-2942	Norma et “Tolle interstitia paragraphorum” et “Insere lineam vacuam inter paragraphos” accendit. Alterum alterum excludit; itaque neutrum applicatur.
+2942	Norma et “Tolle interstitia paragraphorum” et “Insere lineam vacuam inter paragraphos” excitat. Alterum alterum excludit; itaque neutrum applicatur.
 2943	Impressio constitutum “{0}” non applicat, ut norma postulat: haec redactio id facere non potest.
 2944	Regulae CSS in norma imprimendi postulant, ut styli in linea retineantur.
 2945	Heuristica {0} legere non potuit; imprimitur ut scriptum est.
@@ -271,7 +271,7 @@
 2971	Expressio loci unde legi incipitur “{0}” nullum elementum eligit; PDF in prima pagina aperitur.
 2972	Identitas ancorae rectificationis ambigua est.
 2973	Nota subjecta {0}
-2974	Inscriptioni impressae non numericae rectificatio necessaria est.
+2974	Notae paginae impressae non numericae rectificatio necessaria est.
 2975	Assignatio numerum physicum paginae PDF positivum non praebet.
 2976	Ad projectionem percurrendam documentum necessarium est.
 2977	Identitas signi fontis ambigua est.
@@ -282,7 +282,7 @@
 2982	Applica vel abjice schedas, antequam librum substituas.
 2983	Applica vel abjice schedas in {0}, antequam mutationes confirmatas revoces vel repetas.
 2984	Memoria textus ad aliam sessionem pertinet.
-2985	Serva apographum congruens sub alio nomine fasciculi. Opus primigenium ne superscribatur tuetur programma.
+2985	Serva apographum congruens sub alio nomine fasciculi. Opus primigenium defenditur, ne superscribatur.
 2986	Corrige schedas fontis invalidas, antequam hoc contentum redigas.
 2987	Discrepantia schedae in {0}; relege schedam vel abjice.
 2988	Historia schedae cum fonte jam non congruit.
@@ -296,5 +296,5 @@
 2996	Prius librum aperi.
 2997	Prius EPUB Recensionis aperi.
 2998	Prius Recensionem aperi.
-2999	Recensio, schedae vel norma mutatae sunt. Specimen optimi status iterum posce.
+2999	Recensio, schedae vel norma mutatae sunt. Specimen optimationis iterum posce.
 3000	Ambitus collationis operis non admittitur. Opus neque apertum neque mutatum est.

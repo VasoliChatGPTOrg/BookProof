@@ -1,7 +1,7 @@
 4801	Nula lokala XHTML-kompletigi en ca fonto-kuntexto
 4802	Lektas la linguo-skopo…
 4803	La fonto-atributi ja esas formatizita
-4804	 de {0}; tippez plu por restriktar
+4804	 de {0}; skribez plu por limitizar
 4805	La fonto-kuntexto chanjesis; itere demandez kompletigo.
 4806	La fonto o la kuntexto chanjesis dum ke la netigo-prevido esis apertita; genitez nova prevido.
 4807	La fonto o la selekto chanjesis; riprobez la strukturala komando de la nuna selekto.
@@ -61,7 +61,7 @@
 4861	La fonto-diagnozo esas obsoleta; selektez la nuna eroro.
 4862	{0} · {1} · fonto-eroro {2}:{3}
 4863	Fonto-navigado nedisponebla: {0}
-4864	Paragrafo-limito insertita.
+4864	Paragrafo-rupto insertita.
 4865	Paragrafi unionita.
 4866	Lineo-rupto insertita.
 4867	La selektita bloki redaktesis.
@@ -102,8 +102,8 @@
 4902	Selektez XHTML-paragrafo en Aspekto, Kodo o Dividita.
 4903	Validigar fonto
 4904	Domeno dil fonto-operaco
-4905	Kompletigar dum tippar
-4906	Kompletigo ofresas dum tippar balizi ed atributi.
+4905	Kompletigar dum skribar
+4906	Kompletigo ofresas dum skribar balizi ed atributi.
 4907	Kompletigo ofresas nur segun demando.
 4908	Aktivigar o desaktivigar interna formatizo
 4909	Selektez suportata texto dil XHTML-korpo sen tranchar balizi.
@@ -193,7 +193,7 @@
 4993	La aktiva panelo esas exter la videbla sinkronigo-grupo.
 4994	Aplikar examenita tipografiala korektigo
 4995	ASCII-skribo
-4996	Kun perdo: la ASCII-skribo forigas signi o literi qui ne povas restauresar de ol.
+4996	Kun perdo: la ASCII-skribo forigas diakritika signi o literi qui ne povas restauresar de ol.
 4997	Lasita quale skribita: la vorto havas literi sen ASCII-skribo.
 4998	Kanonala Unicode-normaligo
 4999	{0} · {1} a {2}
@@ -259,9 +259,9 @@
 5059	Klara dokumento-papero
 5060	Ligita prevido · redaktebla
 5061	Mankanta integrita rezurso: {0}
-5062	La denaska verifiko di PDF, imaji e tipari faliis.
-5063	La denaska verifiko di SVG-montro faliis.
-5064	La denaska verifiko di texto-formaco faliis.
+5062	La nativa verifiko di PDF, imaji e tipari faliis.
+5063	La nativa verifiko di SVG-montro faliis.
+5064	La nativa verifiko di texto-formaco faliis.
 5065	Nula PDF
 5066	EPUB-redaktilo
 5067	Apertar stilfolio
@@ -273,7 +273,7 @@
 5073	package.opf
 5074	PDF · {0} · Nur lektebla · PDF-pagino {1} de {2} · {3}
 5075	Tripla PDF
-5076	BookProof · Prevido di Aspekto
+5076	BookProof · Prevido dil desegno
 5077	Momentala kopio dil projeto konservita; plu nova chanji restas nekonservita
 5078	Nur lektebla originalo
 5079	La restauro-versiono ne povis skribesar: {0}

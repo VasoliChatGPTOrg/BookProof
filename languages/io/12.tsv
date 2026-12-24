@@ -52,7 +52,7 @@
 3352	Unesme ligez citajo o selektez registraji en la bibliografio-ajusti.
 3353	Pozez la kursoro en chapitro dil lekto-ordino dil libro, od elektez altra plaso en la bibliografio-ajusti.
 3354	Citajo-formato: {0}. {1} La projeto-stilo {2} decidas lo; elektez altra stilo sub Cito-stilo por chanjar ol.
-3355	Citaji iras en pednoti.
+3355	Citaji iras aden pednoti.
 3356	Citaji restas en la texto.
 3357	{0} definas nula bibliografio, do Insertar bibliografio refuzesas tam longe kam ol esas la projeto-stilo.
 3358	Plaso: {0}
@@ -68,8 +68,8 @@
 3368	Linguo di citaji
 3369	Normala linguo dil stilo
 3370	Angla (Usa)
-3371	Serbiana (Latina)
-3372	Serbiana (Cirila)
+3371	Serba (Latina)
+3372	Serba (Cirila)
 3373	{0} · {1} · aktualigita {2}
 3374	Kunfurnisita stilo
 3375	Importacita de lokala arkivo e retenita en la projeto
@@ -210,7 +210,7 @@
 3510	Montrar en skanuro e texto
 3511	Koordinati
 3512	Selektita koordinato
-3513	Koordinati: {0}: observita {1}, deduktita {2}, verifikita {3}, sen origino {4} · necerta {5} · ne lokizita {6}
+3513	Koordinati: {0} · observita {1}, deduktita {2}, verifikita {3}, sen origino {4} · necerta {5} · ne lokizita {6}
 3514	observita
 3515	deduktita
 3516	verifikita

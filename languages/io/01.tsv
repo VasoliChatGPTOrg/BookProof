@@ -119,16 +119,16 @@
 119	ASCII-skribo (kun perdo)
 120	Skribas literi kun diakritika signi per ASCII, exemple đ kom dj e ß kom ss. Singla chanjo perdas informo e portas averto; vorto sen ASCII-skribo, exemple Cirilika vorto, restas quale skribita.
 121	{0} ⚠
-122	Serbiana Cirilika a Latina
+122	Serba Cirilika a Latina
 123	Normaligas la texto dil autoro en omna kontenajo-dokumenti di la Revizuro, nulatempe lua markizuro, atributi, komenti, kodo od adresi. Previdar lektas kopii di la Revizuro e lua valida kladi; examenez singla chanjo ed aplikez la aceptiti kom un pazo, quan Desfacar nuligas. La Originalo nulatempe chanjesas.
 124	Normaligo
-125	Serbiana Latina a Cirilika
+125	Serba Latina a Cirilika
 126	Ol sequas la dokumentizita reguli sen dubito.
 127	Skribas omna citosigni, tripunti e streki per ASCII, por sistemi qui aceptas nulo altra.
 128	Simpla puntizado
-129	Konvertas tota vorti di texto di qua la linguo esas la Serbiana. Texto en altra linguo, stranjera vorti, Romana nombri, kodo ed adresi restas quale skribita; ambigua lj, nj o dž o posibla Romana nombro konvertesas kun averto.
-130	Skribas citosigni, apostrofi, streki e tripunti segun la uzado dil linguo di singla texto: „…“ en la Serbiana, “…” en la Angla. Texto sen linguo sequas la linguo dil libro; signo sen partenero restas quale skribita.
-131	Inteligenta puntizado
+129	Konvertas tota vorti di texto di qua la linguo esas la Serba. Texto en altra linguo, stranjera vorti, Romana nombri, kodo ed adresi restas quale skribita; ambigua lj, nj o dž o posibla Romana nombro konvertesas kun averto.
+130	Skribas citosigni, apostrofi, streki e tripunti segun la uzado dil linguo di singla texto: „…“ en la Serba, “…” en la Angla. Texto sen linguo sequas la linguo dil libro; signo sen partenero restas quale skribita.
+131	Tipografiala puntizado
 132	Konvertar anke texto qua deklaras nula linguo
 133	Chanjo {0} ({1}) en {2} esas {3}. {4}
 134	{0} · {1}

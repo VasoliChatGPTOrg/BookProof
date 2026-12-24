@@ -95,4 +95,9 @@ The Latin of scholars and printers from 1500 to 1900. No expert has reviewed the
 | Ratio locorum | Reference scheme | The method by which places are counted. Doubtful |
 | Respondentia | Correspondence (of locators) | Scholastic noun from *respondere* |
 | Phototypum, textus latens | Scan, text layer | The text hidden behind the image |
-| Computatrum | Computer | Modern formation from *computare*; no word of the period exists |
+| Machina, programma machinae domesticae | Computer, desktop application | *machina*, as in the *machina arithmetica* of the 17th century; *computatrum* belongs to the Latin of today. Doubtful |
+| Compactura, margo compacturae | Binding, binding edge | The word of bookbinders (*compactor librorum*); *ligatura* is kept for joined letters |
+| Nota paginae | Page label | The printed sign of a page; *inscriptio* is the label of other things |
+| Regulae mutandi | Transform rules | As in blocks 01 to 06 |
+| Editio, editio impressa | Output of the print | *edere*, to give out. Doubtful beside *editio*, edition |
+| Paginae juxta positae, Impositio plurium paginarum | Pages across, N-up | Paraphrase. Doubtful |

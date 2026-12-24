@@ -11,11 +11,11 @@
 4211	Elige imaginem PNG, JPEG, GIF vel WebP.
 4212	Pone cursorem in paragrapho vel rubrica textus. Nova tabula post id segmentum inseritur.
 4213	Selige unum nexum exstantem, ut eum redigas, vel textum in linea sine nexu. Nexus alii aliis inserti vel se tegentes non admittuntur.
-4214	Pone cursorem unicum in textu vel selige signum paginae exstans.
+4214	Pone cursorem unicum in ipso textu vel selige signum paginae exstans.
 4215	Recensio vel schedae ejus mutatae sunt, dum signum paginae parabatur. Iterum tenta cum fonte praesenti.
 4216	ID signi in documento suo XHTML unicum esse debet.
 4217	Scribe nomen XML validum pro ID signi, sine spatiis.
-4218	Scribe inscriptionem paginae impressae.
+4218	Scribe notam paginae impressae.
 4219	Norma examinis vigens hanc mutationem signi paginae non admittit.
 4220	Selige figuram vel tabulam, ut subscriptionem ejus redigas.
 4221	Selige textum nectendum, vel pone cursorem intra nexum exstantem.
@@ -54,8 +54,8 @@
 4254	Tolle notam subjectam
 4255	Tabulamne selectam cum seriebus et subscriptione deles?
 4256	Structura elenchi in scheda communi renovata est. Revocari potest; applica, ut confirmes.
-4257	Aperi PDF phototypum et paginas ejus calibra, antequam pagina PDF pro signo utaris.
-4258	Pagina PDF {0} inscriptionem impressam calibratam non habet; calibra eam, antequam signum ex ea inseras.
+4257	Aperi PDF phototypum et paginas ejus rectifica, antequam pagina PDF pro signo utaris.
+4258	Pagina PDF {0} inscriptionem impressam rectificatam non habet; rectifica eam, antequam signum ex ea inseras.
 4259	Plures inscriptiones impressae ad paginam PDF {0} pertinent; elige inscriptionem in editore signorum.
 4260	Imaginemne selectam ex hoc documento tollis? Fasciculus imaginis in libro manebit.
 4261	Dele tabulam
@@ -67,14 +67,14 @@
 4267	Divisio thematica in schedam inserta est; Revoca eam cum divisione paragraphi, si qua facta est, tollit.
 4268	Elenchus punctatus
 4269	Elenchus numeratus
-4270	Recede membra elenchi
-4271	Reduc membra elenchi
+4270	Auge recessum membrorum
+4271	Minue recessum membrorum
 4272	Nota ad calcem
 4273	Divisio thematica
 4274	Auge paginam impressam automatice
 4275	Utere pagina PDF pro signo
 4276	Amplificatio fontis activi
-4277	Materia libri in hac machina tractatur
+4277	Materia libri in hoc instrumento tractatur
 4278	Specimen computatum
 4279	Cascata
 4280	Fige infra
@@ -95,7 +95,7 @@
 4295	CSS auctoris computatum pro selectione, antequam typi et amplificatio legendi superponantur. Mixtum significat paragraphos selectas valores diversos habere.
 4296	Fige pluteum
 4297	Imprime
-4298	Lectio, redactio, collatio, examen et redditio PDF materiam libri in hac machina tractant.
+4298	Lectio, redactio, collatio, examen et redditio PDF materiam libri in hoc instrumento tractant.
 4299	Repone amplificationem
 4300	✓ Servatum
 4301	Selige paragraphum
@@ -146,8 +146,8 @@
 4346	Administra dispositiones
 4347	Administra officinas
 4348	Nomina officinarum tuarum muta, vel ipsas exscribe aut dele. Officinae insitae mutari non possunt.
-4349	Move prius
-4350	Move posterius
+4349	Praepone
+4350	Postpone
 4351	Grex novus
 4352	Lingula nova
 4353	Nullae schedae pendentes. Mutationes operis confirmatae fortasse adhuc servandae sunt.
@@ -193,7 +193,7 @@
 4393	Specimen taeniae lingulae selectae
 4394	Redactio de {0:g} recuperata · non servata · Serva opus scribit, quum voles
 4395	Redactiones recuperandae abjectae sunt
-4396	Officina {0} aperta est. Mandata ejus hic ignota et ideo iners ostensa: {1}.
+4396	Officina {0} aperta est. Mandata ejus hic ignota ideoque inactiva: {1}.
 4397	Officina cum praeoptatis servari non potuit.
 4398	Importatio {0} cancellata est; officinae servatae non mutatae sunt.
 4399	Non importatum est {0}: {1}

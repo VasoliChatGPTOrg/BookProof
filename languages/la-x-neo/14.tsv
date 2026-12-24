@@ -6,8 +6,8 @@
 3906	Textum Archetypi in recensionem exscribit (Archetypum → Recensio); Archetypum nunquam mutatur.
 3907	Restitue archetypum
 3908	Recognita
-3909	Necte volutationem Formularum et Compositionis
-3910	Necte partes visibiles intra hunc fontem. Hoc praeoptatum mutatum utramque positionem retinet.
+3909	Necte motum Formularum et Compositionis
+3910	Necte partes visibiles intra hunc fontem. Hoc praeoptato mutato utraque positio retinetur.
 3911	Synchr.
 3912	{0} · {1}. {2}
 3913	Synchroniza nunc ad aream activam accommodat. Areae exclusae sui juris manent.
@@ -54,11 +54,11 @@
 3954	Recipe Recensionem in variante selecta
 3955	Recipe locos visibiles fasciculi selecti…
 3956	Recipe seriem visibilem Variantium…
-3957	Selige variantem visibilem, quae fasciculum fontis habet, antequam specimen hujus ambitus inspicias.
+3957	Selige variantem visibilem, quae fasciculum fontis habet, antequam specimen hujus ambitus poscas.
 3958	Applica emendationem pendentem vel textum Recensionis ejus restitue, antequam cumulum recipias.
 3959	Collatio vel ambitus cumuli mutatus est. Aperi denuo specimen cumuli.
 3960	Unitas textus
-3961	Confirma variantem
+3961	Comproba variantem
 3962	Redige manu
 3963	Praeteri variantem
 3964	Nota non dijudicatam
@@ -90,7 +90,7 @@
 3990	Continuus
 3991	Charta obscura documenti
 3992	Abjice schedam
-3993	Totus EPUB
+3993	Totum EPUB
 3994	Nota subjecta
 3995	HTML
 3996	Imago
@@ -125,11 +125,11 @@
 4025	Examina
 4026	Lingua selectionis
 4027	Adde vocem
-4028	Neglige
+4028	Praetermitte
 4029	Elenchi substitutionum…
 4030	Autocorrectio
 4031	Emenda errata OCR
-4032	Normaliza typographiam
+4032	Normalisa typographiam
 4033	Purgatio
 4034	Optiones…
 4035	Purgatio textus
@@ -220,11 +220,11 @@
 4120	Dele seriem tabulae
 4121	Redige subscriptionem figurae
 4122	Redige subscriptionem tabulae
-4123	Inscriptio nexus reducentis
+4123	Inscriptio nexus redeuntis
 4124	Textus notae subjectae
-4125	Crea vel redige simul remissionem notae, textum ejus et nexus reducentes. Schedae pendentes validae prius applicantur, gradu revocandi separato. Conformatio in linea et ID exstantia retinentur.
-4126	Numeri ordinem legendi spinae sequuntur; nota saepius citata unum numerum servat, quem nexus reducentes ostendunt. Tolle signum seriei, ut inscriptionem ejus retineas. Signa sine cifris nunquam mutantur.
-4127	{0}: {1} → {2} (nexus reducentes: {3})
+4125	Crea vel redige simul remissionem notae, textum ejus et nexus redeuntes. Schedae pendentes validae prius applicantur, gradu revocandi separato. Conformatio in linea et ID exstantia retinentur.
+4126	Numeri ordinem legendi spinae sequuntur; nota saepius citata unum numerum servat, quem nexus redeuntes ostendunt. Tolle signum seriei, ut inscriptionem ejus retineas. Signa sine cifris nunquam mutantur.
+4127	{0}: {1} → {2} (nexus redeuntes: {3})
 4128	Remissiones numeratae ordine legendi: {0}; inscriptiones mutandae: {1}.
 4129	Inscriptio remissionis
 4130	Remissio: {0} · Nota: {1} · Remissiones advenientes: {2}
@@ -248,7 +248,7 @@
 4148	Liber nullas rubricas, figuras, tabulas vel ancoras cum ID unico habet.
 4149	Insere signum semanticum vacuum, sine spatiis vel textu visibili. Redige inscriptionem impressam et ID XML unicum. Nexus XML locales ad nomen mutatum simul renovantur; schedae validae gradum revocandi separatum efficiunt.
 4150	ID signi (nomen XML)
-4151	Inscriptio paginae impressae
+4151	Nota paginae impressae
 4152	Norma examinis vigens elementa vel attributa huic notae subjectae necessaria non admittit.
 4153	Norma examinis vigens elementa imaginum cum attributis fontis et textus vicarii non admittit.
 4154	Norma vigens elementa vel attributa huic signo paginae necessaria non admittit.
@@ -273,14 +273,14 @@
 4173	Commuta seriem capitum tabulae
 4174	Scopi ID exstantes in schedis praesentibus
 4175	Insere vel redige nexum
-4176	Elige ID exstans vel scribe remissionem localem libri aut URL http, https, mailto vel tel. Scopi interni ex schedis praesentibus examinantur. Mutationes communi scheda et historia revocandi utuntur.
+4176	Elige ID exstans vel scribe remissionem localem libri aut inscriptionem URL http, https, mailto vel tel. Scopi interni ex schedis praesentibus examinantur. Mutationes communi scheda et historia revocandi utuntur.
 4177	Remissio nexus
 4178	#existing-id, chapter.xhtml#existing-id vel https://example.com
 4179	Norma examinis vigens nexus novos vel mutatos non admittit. Nexum exstantem tollere potes, textu et attributis auctoris retentis.
 4180	Tolle nexum
 4181	Nota ad calcem inserta est; textus ejus in {0} stat.
 4182	Contextus notae subjectae mutatus est, dum editor apertus erat. Mutationes tuae recentiores retentae sunt.
-4183	Remissio, textus et nexus reducentes notae subjectae renovati sunt.
+4183	Remissio, textus et nexus redeuntes notae subjectae renovati sunt.
 4184	“{0}” indici in {1} additum est.
 4185	Index denuo generatus est. Membra: {0}, in {1}.
 4186	Index in {1} membra continebit: {0}. Loci notati addendi: {2}; indicationes sine loco tollendae: {3}.
@@ -295,6 +295,6 @@
 4195	Membra indicis
 4196	Liber nullum lemma indicis notatum habet. Nota prius lemmata mandato Nota lemma indicis.
 4197	Remissionemne {0} tollis? Ultima est ad notam suam; itaque textus quoque notae in {1} deletur: “{2}”. Revoca utrumque restituit.
-4198	Remissionemne {0} et nexum ejus reducentem tollis? Textus notae manet propter caeteras remissiones (numero {1}).
+4198	Remissionemne {0} et nexum ejus redeuntem tollis? Textus notae manet propter caeteras remissiones (numero {1}).
 4199	Insere indicem
 4200	Norma examinis vigens elementum vel attributa imaginis petita non admittit.

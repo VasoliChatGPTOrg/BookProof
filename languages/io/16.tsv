@@ -99,7 +99,7 @@
 4599	Konservar nuna aranjo…
 4600	Importacar laboreyo…
 4601	Exportacar laboreyo…
-4602	Personigar laboreyo e rubando…
+4602	Personaligar laboreyo e rubando…
 4603	La kladi chanjesis dum ke la listo esis apertita. Riapertez ol ante elektar ago.
 4604	Nuligar la exekutata operaci
 4605	Exekutata operaci nuligita · la laboreyo retenas la rezulti quin ol montras
@@ -128,7 +128,7 @@
 4628	Ruptita ligilo
 4629	La exakta fonto-balizo ne povas trovesar; la netigo nuligesis.
 4630	Elektez XHTML-elemento o la nuna XHTML-dokumento.
-4631	Elektez Kodo, Heredar o Nekonocata linguo.
+4631	Elektez Linguo-kodo, Heredar o Nekonocata linguo.
 4632	Netigo chanjus la texto-kontenajo; la fonto retenesis.
 4633	CSS-kontrolo
 4634	La ID “{0}” ja uzesas en ca dokumento.
@@ -139,9 +139,9 @@
 4639	Linguo-redakto postulas un XHTML-dokumento-radiko.
 4640	{0} ye fonto-poziciono {1}
 4641	Selektez texto en un suportata paragrafo. Lasez existanta pagino-markili, noto-ligili e tota elementi kun ID exter la remplasata intervalo.
-4642	Forigar vakua class-atributo (atributo-selektili povas chanjar)
-4643	Forigar repetita klaso-nomi (selektili di exakta valoro povas chanjar)
-4644	Rinomizar {0} a {1} (semantikala emfazo; CSS-selektili povas chanjar)
+4642	Forigar vakua class-atributo (atributo-selektili povas chanjesar)
+4643	Forigar repetita klaso-nomi (selektili di exakta valoro povas chanjesar)
+4644	Rinomizar {0} a {1} (semantikala emfazo; CSS-selektili povas chanjesar)
 4645	Ajustar linguo
 4646	Formatizar balizo-atributi
 4647	La aktiva profilo ne permisas amba linguo-atributi an ca elemento. Heredar povas forigar existanta linguo-atributi.
@@ -219,12 +219,12 @@
 4719	Forigar vakua class-atributi
 4720	Forigar {0}
 4721	Forigar repetita klaso-nomi
-4722	Forigar la linguo-atributi di ca skopo ed uzar lua heredita linguo.
+4722	Forigas la linguo-atributi di ca skopo ed uzas lua heredita linguo.
 4723	Libro-lingui
 4724	Detektar linguo
 4725	Serba (Cirila)
 4726	Serba (Latina)
-4727	Donas sive lang sive xml:lang a ca skopo. La mayuskuli dil linguo-kodo normaligesas.
+4727	Donas a ca skopo amba atributi, lang e xml:lang. La mayuskuli dil linguo-kodo normaligesas.
 4728	Vakuigas amba linguo-atributi, por explicite markizar la linguo di ca skopo kom nekonocata.
 4729	{0}{1} · fonto {2}:{3}
 4730	Examenez la chanji ante aplikar. Prozo en dokumenti kun stili dil autoro ed altra kontenajo por qua blankaji importas restas netushita.
@@ -239,7 +239,7 @@
 4739	Nekonocata linguo (vakua atributi)
 4740	Uzar prevido kom klado
 4741	Integrita fonto-gramatiko mankas: {0}
-4742	Klikez por selektar fonto-lineo. Up/Down, Page Up/Page Down, Home ed End movas tra la linei. La mapo ne esas mapo di imprimita pagini o di PDF.
+4742	Klikez por selektar fonto-lineo. Up/Down, Page Up/Page Down, Home ed End iras tra la linei. La mapo ne esas mapo di imprimita pagini o di PDF.
 4743	Faldar fonto-faldi
 4744	Kopiar selektita fonto
 4745	Desfaldar fonto-faldi
@@ -274,7 +274,7 @@
 4774	Simpla texto uzas la paragrafo-stilo. Suportata formatizo retenas semantikala emfazo e sekura extera ligili. Adapto al skopo retenas la nuna interna stilo. Skripti, eventi, inkorporita objekti, ID dil klemtabulo ed importacita CSS forigesas. Glutinez aden un paragrafo; existanta pagino-markili, noto-ligili ed ID restas protektita.
 4775	Suportata formatizo
 4776	Rinomizar elemento
-4777	Rinomizas la elemento qua kontenas la fonto-selekto. Interna balizi povas divenar altra suportata interna balizi; paragrafi e rubriki povas divenar altra balizi di paragrafo o rubriko. ID ed omna atributi retenesas. CSS-koincidi e semantiko povas chanjar.
+4777	Rinomizas la elemento qua kontenas la fonto-selekto. Interna balizi povas divenar altra suportata interna balizi; paragrafi e rubriki povas divenar altra balizi di paragrafo o rubriko. ID ed omna atributi retenesas. CSS-koincidi e semantiko povas chanjesar.
 4778	Rinomizar fonto-elemento
 4779	Envelopar selekto
 4780	Envelopas kompleta frazala kontenajo en la XHTML-korpo. Texto ed existanta balizi retenesas. La nova semantikala balizo povas chanjar la stilo.
@@ -286,7 +286,7 @@
 4786	Antee · {0}
 4787	Koincidi: {0} · arkivi: {1} · Antee / Pose · segunlitera remplaso-texto (sen substituco di reguloza expresuro)\nLa chanji restas fonto-kladi. Desfacar remplaso restauras ca tota serio; Aplikar kladi skribas ol.
 4788	Previdar remplaso
-4789	Remplasar omno postulas kompleta rezulti sen tranchi, omisita rezursi o koincidi qui transiras arkivi o ne esas lokizebla. Streteskigez la sercho e riprobez.
+4789	Remplasar omno postulas kompleta rezulti sen tranchi, omisita rezursi o koincidi qui transiras arkivi o ne esas lokizebla. Limitizez la sercho e riprobez.
 4790	Remplasita koincidi: {0} en klado-arkivi dil revizuro: {1} · Desfacar remplaso restauras la serio
 4791	Remplaso-serio desfacita · altra kladi retenita
 4792	Exekutez Trovar en la nuna seciono di laboro ante remplasar.
@@ -295,6 +295,6 @@
 4795	Nuna HTML-dokumento
 4796	Linguo-redakto nuligita.
 4797	La linguo-skopo chanjesis; selektez la nuna skopo e riprobez.
-4798	Linguo {0} aktualigita en la aktiva klado · Desfacar restauras ol
+4798	Linguo aktualigita en la aktiva klado: {0} · Desfacar restauras ol
 4799	{0} · lokala sugesti: {1}{2} · Enter/Tab insertas, Escape nuligas
 4800	Nula netigo-chanji selektita

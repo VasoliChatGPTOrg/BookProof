@@ -1,14 +1,14 @@
 4501	Mostra
 4502	Segnos de pagina
 4503	Non abet minutas mutatas.
-4504	Illa esportatione est arrestata per errores de validatione. Aperi Validatione per revidere illa revisione applicata.
+4504	Illa esportatione est serrata de errores de validatione. Aperi Validatione per revidere illa revisione confirmata.
 4505	Illa validatione abet fallitu. Fac illa Validatione depost que abes correctu illu profilu aut illa carta: {0}
 4506	Vista
-4507	Aspecta illa fine de illa iscriptura presente de illa carta.
-4508	Aspecta illa fine de illa esportatione de EPUB.
-4509	Aspecta que illu proiectu siat salvatu.
-4510	Aspecta illa fine de illa esportatione de illa relatione.
-4511	Aspecta illa fine de illa esportatione de illa biblioteca de istilos.
+4507	Attende illa fine de illa iscriptura presente de illa carta.
+4508	Attende illa fine de illa esportatione de EPUB.
+4509	Attende que illu proiectu siat salvatu.
+4510	Attende illa fine de illa esportatione de illa relatione.
+4511	Attende illa fine de illa esportatione de illa biblioteca de istilos.
 4512	Ista editione non continet illa officina.
 4513	Illu proiectu fuit mutatu dum illa confirmatione era aperta. Fac de novo illa operatione.
 4514	Dispositione automatica de panellos
@@ -21,22 +21,22 @@
 4521	Modu de comparare
 4522	Panellu de correctione
 4523	Iectare minuta activa
-4524	Ligare liberare fixare aut ascondere ferramentos de officina
+4524	Ligare disligare fixare aut ascondere ferramentos de officina
 4525	Modu de emendare
 4526	Panellu de Tropare in EPUB
-4527	Vadere ad errore que arrestat Salvare aut Esportare
+4527	Vadere ad errore qui serrat Salvare aut Esportare
 4528	Ascondere Inspectore
 4529	Panellu Inspectore
 4530	Carricare dispositione salvata de Comparare
 4531	Carricare dispositione salvata de Emendare
 4532	Carricare dispositione salvata de PDF ad tres
-4533	Nulla emendatione de minuta activa de refacere; applica aut iecta illas minutas ante de refacere una transactione applicata.
-4534	Nulla emendatione de minuta activa de disfacere; applica aut iecta illas minutas ante de disfacere una transactione applicata.
+4533	Nulla emendatione de minuta activa de refacere; applica aut iecta illas minutas ante de refacere una trasactione confirmata.
+4534	Nulla emendatione de minuta activa de disfacere; applica aut iecta illas minutas ante de disfacere una trasactione confirmata.
 4535	Aperi una fonte de libru ante de usare aut salvare una dispositione de officina.
 4536	Aperi unu EPUB per usare illa dispositione Emendare.
 4537	Aperi originale, revisione et PDF pro illa dispositione PDF ad tres.
 4538	Panellu de aliniatura PDF
-4539	Refacere minuta activa aut transactione applicata
+4539	Refacere minuta activa aut trasactione confirmata
 4540	Relegere summariu de libru
 4541	Reponere dispositione presente ad illa solita
 4542	Mutare mesura de colomnas de fonte con illa tabla de claves
@@ -47,12 +47,12 @@
 4547	Illa materia activa non abet minuta de iectare.
 4548	Comparatione PDF ad tres
 4549	Comparatione ad duos
-4550	Disfacere minuta activa aut transactione applicata
+4550	Disfacere minuta activa aut trasactione confirmata
 4551	Panellu de validatione
 4552	Dispositione solita {0} restaurata · illas salvatas sunt conservatas
 4553	 solita
 4554	Dispositione {0}{1} carricata · minutas et positiones de lectura conservatas
-4555	Dispositione {0} posita in istu proiectu · Salvare proiectu per conservare illa
+4555	Dispositione {0} posita in istu proiectu · salva illu proiectu per conservare illa
 4556	Dispositione "{0}" carricata; minutas et positiones de lectura conservatas
 4557	 salvata
 4558	Illas dispositiones non se potuerunt iscribere in tuas preferentias; nulla re fuit mutata
@@ -62,18 +62,18 @@
 4562	Officinas proprias renovatas: {0}
 4563	Illa carta se iscribet usque ad fine ante de cludere…
 4564	Una carta se iscribet ora. Illas emendationes novas remanent non salvatas.
-4565	Aspecta illa fine de illa mutatione de illu documentu.
+4565	Attende illa fine de illa mutatione de illu documentu.
 4566	Relegere summariu
 4567	{0}: tollitu de illu proiectu; salva per conservare ista mutatione.
 4568	Illu originale exit de illu proiectu con sua calibratione de paginas, et illa comparatione et suas decisiones revisas non valent plus. Illa revisione et illa carta originale in discu non se mutant.
 4569	Illa revisione exit de illu proiectu con sua istoria de emendationes, et illa comparatione et suas decisiones revisas non valent plus. Illu originale et illa carta EPUB in discu non se mutant; primu esporta aut salva per conservare illas emendationes.
-4570	Minutas de revisione non applicatas que se iectant: {0}.
-4571	Aspecta illa fine de illa iscriptura de illa carta ante de cambiare unu libru.
+4570	Minutas de revisione non applicatas qui se iectant: {0}.
+4571	Attende illa fine de illa iscriptura de illa carta ante de cambiare unu libru.
 4572	Emendatione de EPUB · labore in ista machina
 4573	Lista de commandos de programma
 4574	Primu salva aut aperi unu proiectu.
 4575	Illa istoria fuit mutata dum sua vista era aperta. Aperi illa de novo ante de eligere unu passu.
-4576	Illa versione de recuperatione est guasta et non se potet restaurare.
+4576	Illa versione de recuperatione est corrupta et non se potet restaurare.
 4577	Tema claru
 4578	Tema oscuru
 4579	Grafite
@@ -84,15 +84,15 @@
 4584	Lingua de programma: English
 4585	Lingua de programma: Srpski (latinica)
 4586	Lingua de programma: Српски (ћирилица)
-4587	{0}: emendatione de minuta {1} · istoria commune de Codice/Figura · libru applicatu non mutatu
-4588	Refactu
-4589	Disfactu
+4587	{0}: emendatione de minuta {1} · istoria commune de Codice/Figura · libru confirmatu non mutatu
+4588	Refacta
+4589	Disfacta
 4590	Plicare fascia
 4591	{0} ({1})
 4592	Estendere fascia
 4593	{0} non se potuit complere: {1}
-4594	Unu errore non aspectatu abet ruptu {0}. Una relatione de diagnosi fuit salvata in {1}.
-4595	Unu errore non aspectatu abet ruptu {0}. Illa relatione de diagnosi non se potuit salvare.
+4594	Unu errore non attesu abet ruptu {0}. Una relatione de diagnostica fuit salvata in {1}.
+4595	Unu errore non aspectatu abet ruptu {0}. Illa relatione de diagnostica non se potuit salvare.
 4596	Reponere dispositione
 4597	Regere dispositiones…
 4598	Regere officinas…
@@ -101,8 +101,8 @@
 4601	Esportare officina…
 4602	Adaptare officina et fascia…
 4603	Illas minutas fuerunt mutatas dum illa lista era aperta. Aperi illa de novo ante de eligere una actione.
-4604	Annullare operationes que currunt
-4605	Operationes que currebant annullatas · illa officina conservat illos resultatos que mostrat
+4604	Annullare operationes qui currunt
+4605	Operationes qui currebant annullatas · illa officina conservat illos resultatos que mostrat
 4606	{0} (+{1})
 4607	Licentias et avisos de BookProof
 4608	Mea officina
@@ -118,27 +118,27 @@
 4618	Fonte
 4619	Officina
 4620	Eligere lingua de programma…
-4621	Circa per nome propriu aut inglese
+4621	Circa per nome propriu aut anglicu
 4622	Sistema ({0})
 4623	{0} · mostrat illu programma in {1}, non in una traductione sua propria
 4624	{0} · ista machina non abet unu tipu pro ista iscriptura
 4625	Nulla lingua parata abet istu nome.
 4626	Illa mutatione valet ad subitu. Illu libru, sua lingua et tuas minutas remanent como sunt.
-4627	Illu ligame «{0}» nominat una materia aut unu fragmentu que non est in illu libru.
+4627	Illu ligame «{0}» nominat una materia aut unu fragmentu qui non est in illu libru.
 4628	Ligame ruptu
-4629	Illa tessera exacta de illa fonte non se potet tropare; illa munditia fuit annullata.
+4629	Illa tessera exacta de illa fonte non se potet tropare; illa mundatura fuit annullata.
 4630	Elige unu elementu XHTML aut illu documentu XHTML presente.
 4631	Elige Tessera, Ereditare aut Lingua incognita.
-4632	Illa munditia mutare abet illu testu; illa fonte fuit conservata.
+4632	Illa mundatura mutare abet illu testu; illa fonte fuit conservata.
 4633	Proba CSS
 4634	Illu ID «{0}» est ia usatu in istu documentu.
 4635	ID duplicatu
 4636	Illu CSS non se potuit formare sine periclu. Illa fonte fuit conservata.
 4637	Illa formatura mutare abet illu contentu XML; illa fonte fuit conservata.
 4638	Ereditare lingua
-4639	Emendare illa lingua volet una sola radice de documentu XHTML.
+4639	Emendare illa lingua abet opus de una sola radice de documentu XHTML.
 4640	{0} ad positione {1} de illa fonte
-4641	Selige testu intus in unu paragrafu admissu. Laxa segnos de pagina, ligames de notas et elementos integros con ID foras de illu tractu cambiatu.
+4641	Selige testu intus in unu paragrafu sustentu. Laxa segnos de pagina, ligames de notas et elementos integros con ID foras de illu tractu cambiatu.
 4642	Tollere attributu class vacuu (selectores de attributu se potent mutare)
 4643	Tollere nomes de classe repetitos (selectores de valore exactu se potent mutare)
 4644	Renominare {0} ad {1} (enfasi con sensu; selectores CSS se potent mutare)
@@ -179,7 +179,7 @@
 4679	Applicare attributos
 4680	Applicare lingua ad meta
 4681	Applicare ad meta
-4682	Muta, tolle aut adiunge attributos que illu profilu activu permittet. Unu ID mutatu se renovat in cata ligame et referentia ad illu; unu ID aduc usatu non se potet tollere, et cata ID remanet unu solu. Applicare iscribet illas minutas pendentes con ista mutatione in unu passu, que Disfacere tollet.
+4682	Muta, tolle aut adiunge attributos que illu profilu activu permittet. Unu ID mutatu se renovat in cata ligame et referentia ad illu; unu ID aduc usatu non se potet tollere, et cata ID remanet unu solu. Applicare confirmat illas minutas pendentes con ista mutatione in unu passu, que Disfacere tollet.
 4683	Attributos de <{0}>
 4684	Tessera de lingua BCP 47
 4685	Elige una ordinatione de lingua.
@@ -213,7 +213,7 @@
 4713	Valore
 4714	nulla declarata
 4715	Previsione de Mundare HTML
-4716	Emendationes propositas: {0} · testu non mutatu · nullu elementu tollitu aut motu. Attributos de classe et tesseras de enfasi potent mutare illas concordantias CSS, illu sensu pro accessu et illu aspectu. Revide illa fonte exacta ic iosu. Illu EPUB applicatu non se mutat usque ad Applicare minutas.
+4716	Emendationes propositas: {0} · testu non mutatu · nullu elementu tollitu aut motu. Attributos de classe et tesseras de enfasi potent mutare illas concordantias CSS, illu sensu pro accessu et illu aspectu. Revide illa fonte exacta ic iosu. Illu EPUB confirmatu non se mutat usque ad Applicare minutas.
 4717	Fonte XHTML proposita
 4718	Tollere
 4719	Tollere attributos de classe vacuos
@@ -244,7 +244,7 @@
 4744	Copiare fonte selecta
 4745	Estendere fonte
 4746	Plicatura
-4747	Vadere ad tessera XML de pare
+4747	Vadere ad tessera XML de pariu
 4748	 · solu lectura
 4749	Seligere fonte de materia
 4750	Plicatura et copla de fonte non paratas: {0}
@@ -257,13 +257,13 @@
 4757	{0} · {1}: {2}
 4758	Formare attributos de fonte
 4759	Vadere ad linea et colomna…
-4760	Vadere ad parentesi CSS de pare
+4760	Vadere ad parentesi CSS de pariu
 4761	Aperire referentia locale
 4762	{0} · {1} · vista de fonte · lineas: {2} · cursore in linea {3}
-4763	Renominare elementu que continet…
+4763	Renominare elementu qui continet…
 4764	Cambiare in fonte presente…
 4765	Plicare aut estendere presente
-4766	Disvolvere elementu in linea que continet
+4766	Disvolvere elementu in linea qui continet
 4767	Involvere selectione…
 4768	 · errore de sintaxe in linea {0}
 4769	Incollare
@@ -271,10 +271,10 @@
 4771	Modu de incollare
 4772	Testu simplu
 4773	Previsione de testu copiatu
-4774	Testu simplu usat illu istilu de illu paragrafu. Formatura admissa conservat illa enfasi con sensu et illos ligames esternos securos. Prendere istilu de meta conservat illu istilu in linea presente. Programmas, eventos, obiectos incorporatos, ID copiatos et CSS importatu se tollent. Incolla in unu solu paragrafu; illos segnos de pagina, ligames de notas et ID presentes remanent protectos.
-4775	Formatura admissa
+4774	Testu simplu usat illu istilu de illu paragrafu. Formatura sustenta conservat illa enfasi con sensu et illos ligames esternos securos. Prendere istilu de meta conservat illu istilu in linea presente. Programmas, eventos, obiectos incorporatos, ID copiatos et CSS importatu se tollent. Incolla in unu solu paragrafu; illos segnos de pagina, ligames de notas et ID presentes remanent protectos.
+4775	Formatura sustenta
 4776	Renominare elementu
-4777	Renomina illu elementu que continet illa selectione de fonte. Tesseras in linea se potent facere altras tesseras in linea admissas; paragrafos et rubricas se potent facere altras tesseras de paragrafu aut rubrica. Illos ID et totos illos attributos sunt conservatos. Illas concordantias CSS et illu sensu se potent mutare.
+4777	Renomina illu elementu qui continet illa selectione de fonte. Tesseras in linea se potent facere altras tesseras in linea sustentas; paragrafos et rubricas se potent facere altras tesseras de paragrafu aut rubrica. Illos ID et totos illos attributos sunt conservatos. Illas concordantias CSS et illu sensu se potent mutare.
 4778	Renominare elementu de fonte
 4779	Involvere selectione
 4780	Involve contentu in linea integru intus in illu corpu XHTML. Illu testu et illas tesseras presentes sunt conservatos. Illa tessera nova con sensu potet mutare illu istilu.
@@ -284,17 +284,17 @@
 4784	Depost · {0}
 4785	Ante
 4786	Ante · {0}
-4787	Concordantias: {0} · cartas: {1} · Ante / Depost · testu de cambiu exactu (sine espressione regulare)\nIllas mutationes remanent minutas de fonte. Disfacere cambiu restaurat totu istu cumulu; Applicare minutas iscribet illu.
+4787	Concordantias: {0} · cartas: {1} · Ante / Depost · testu de cambiu exactu (sine espressione regulare)\nIllas mutationes remanent minutas de fonte. Disfacere cambiu restaurat totu istu cumulu; Applicare minutas confirmat illu.
 4788	Previsione de cambiu
-4789	Cambiare totos volet resultatos completos, non taliatos, sine materias saltatas aut concordantias inter plus cartas aut sine locu. Restringe illu circatu et tenta de novo.
+4789	Cambiare totas abet opus de resultatos completos, non taliatos, sine materias saltatas aut concordantias inter plus cartas aut sine locu. Restringe illu circatu et tenta de novo.
 4790	Concordantias cambiatas: {0} · cartas de minuta de revisione: {1} · Disfacere cambiu restaurat illu cumulu
 4791	Cumulu de cambios disfactu · altras minutas conservatas
 4792	Curre Tropare in illa sessione presente ante de cambiare.
-4793	Emendationes de munditia positas in illa minuta activa: {0} · {1} disfacet ista emendatione
+4793	Emendationes de mundatura positas in illa minuta activa: {0} · {1} disfacet ista emendatione
 4794	Illos consilios XHTML locales se colligunt…
 4795	Documentu HTML presente
 4796	Emendatione de lingua annullata.
 4797	Illa meta de illa lingua fuit mutata; selige illa meta presente et tenta de novo.
 4798	Lingua de {0} renovata in illa minuta activa · Disfacere illa restaurat
 4799	{0} · consilios locales: {1}{2} · Enter/Tab insertat, Escape annullat
-4800	Nulla mutatione de munditia selecta
+4800	Nulla mutatione de mundatura selecta

@@ -1,12 +1,12 @@
 3601	in hoc fonte nullus locus congruens
 3602	{0} · {1} · {2}: {3}
-3603	Congruentia
-3604	Confirma locum collatum seriei selectae eundem textum designare atque locum alterius numerationis ejusdem operis, addito fundamento quod inspexisti. Locus numerationis alius operis ut locus parallelus seorsum notatur.
-3605	Numeratio respondens
+3603	Respondentia
+3604	Comproba locum collatum seriei selectae eundem textum designare atque locum alterius rationis ejusdem operis, addito fundamento quod inspexisti. Locus rationis alterius operis ut locus parallelus seorsum notatur.
+3605	Ratio respondens
 3606	Locus respondens
 3607	Fundamentum (concordantia, editio, pagina)
-3608	Confirma congruentiam
-3609	Tolle congruentiam
+3608	Comproba respondentiam
+3609	Tolle respondentiam
 3610	Ostende in area sua
 3611	Ostende in singulis fontibus
 3612	Elige prius seriem collationis.
@@ -14,7 +14,7 @@
 3614	{0}: post collationem mutatum est et intactum relictum.
 3615	{0}: non ostenditur; ostende aream ejus, ut locum congruentem videas.
 3616	{0}: ibi scheda pendet; applica eam prius vel abjice.
-3617	Ostenditur {0} in {1}.
+3617	{0} in {1} ostenditur.
 3618	Norma examinis vigens elementum span et attributum ID, quibus citatio eget, non admittit.
 3619	Norma examinis vigens notationem non admittit, qua citatio in notis eget: elementa a, aside, p et span cum attributis id, href, epub:type, role et xmlns:epub.
 3620	Liber jam bibliographiam generatam in {0} continet, neque plures una continere potest. Redige eam vel tolle, antequam aliam generes.
@@ -27,17 +27,17 @@
 3627	Liber nullum documentum mutabile in spina habet, quod bibliographiam continere possit.
 3628	Stylus citandi “{0}” bibliographiam non definit. Elige stylum cum bibliographia.
 3629	Ut citationem addas, pone cursorem in textu paragraphi aliusve segmenti, extra tesseram et nexum.
-3630	Cursor intra textum alius citationis stat. Pone eum ante vel post eam citationem.
+3630	Cursor intra textum alterius citationis stat. Pone eum ante vel post eam citationem.
 3631	Hoc documentum in ordine legendi (spina) libri non est; citatio igitur in eo neque numeraretur neque in bibliographia recenseretur. Adde citationem in documento spinae.
-3632	Applica vel abjice schedam {0}, antequam citationes renoves; renovatio enim id documentum rescribit.
+3632	Applica vel abjice schedam {0}, antequam citationes relegas; renovatio enim id documentum rescribit.
 3633	Liber in ordine legendi nullas citationes nec bibliographiam generatam habet; nihil igitur renovandum est. Adde prius vel necte citationes.
-3634	Liber vel citationes ejus post specimen renovationis mutatae sunt. Renova denuo, ut mutationes praesentes recognoscas.
+3634	Liber vel citationes ejus post specimen renovationis mutatae sunt. Relege denuo, ut mutationes praesentes recognoscas.
 3635	Stylus citandi ex his notitiis nullum textum reddit. Elige alias notitias vel metadata earum adde.
 3636	Substitui potest tantum selectio intra unam paragraphum, quae elementa in linea integra sine ID et sine textu citationis continet. Adde potius citationem ad cursorem.
 3637	Stylus citandi operis “{0}” in hoc BookProof praesto non est. Elige alium stylum; textus citationum in libro non mutatus est.
 3638	Stylus citandi importatus operis “{0}” legi non potest: {1} Elige alium stylum; textus citationum in libro non mutatus est.
 3639	Ut citationes inter se distinguantur, plus quam {0} redditiones citationum requiruntur.
-3640	Stylus vel lingua citandi plus quam {0} elementa habet vel ea ultra {1} gradus alia aliis inserit.
+3640	Stylus vel forma citandi linguae plus quam {0} elementa habet vel ea ultra {1} gradus alia aliis inserit.
 3641	Data bibliographica ID membri “{0}” plus semel continent.
 3642	“{0}” hoc stylo vacuum redditur, quia metadata desiderantur.
 3643	Nulla forma citandi linguae respondet: {0}.
@@ -52,7 +52,7 @@
 3652	Forma citandi linguae non est fasciculus CSL rite formatus.
 3653	Forma citandi linguae modum excedit (characteres: {0}).
 3654	Stylus citandi plus quam {0} gradus reddendi in una citatione vel notitia requirit.
-3655	Hic stylus citandi ab alio pendet. Instrue stylum primarium ({0}) et illum elige.
+3655	Hic stylus citandi ab alio pendet. Installa stylum primarium ({0}) et illum elige.
 3656	Stylus citandi macra recursive vel ultra {0} gradus vocat.
 3657	Stylus citandi non est stylus CSL 1.0 rite formatus.
 3658	Stylus citandi modum excedit (characteres: {0}).
@@ -61,32 +61,32 @@
 3661	Plus quam {0} membra citata simul reddi non possunt.
 3662	Plus quam {0} membra bibliographica simul reddi non possunt.
 3663	{0} ad “{1}” in pagina PDF {2} additum est.
-3664	Ex signis libri importata: addita {0}, jam excerpta {1}, cum locis exstantibus consentientia {2}, iis repugnantia {3}, non collocata {4}, a numeratione aliena {5}.
-3665	Intervalla sine fine addita, quia finis ancora figi non potuit: {0}.
-3666	Signa remissionis, quae alias numerationes nominant: {0} ({1}).
+3664	Ex signis libri importata: addita {0}, jam excerpta {1}, cum locis exstantibus consentientia {2}, iis repugnantia {3}, non collocata {4}, quae inscriptiones hujus rationis non sunt {5}.
+3665	Intervalla addita, quorum finis ancora figi non potuit: {0}.
+3666	Signa remissionis, quae alias rationes locorum nominant: {0} ({1}).
 3667	Hic textus lectus non est.
 3668	Pone cursorem in textu documenti ordinis legendi, non intra tesseram.
 3669	In hoc documento nullus textus cursorem sequitur.
 3670	Textus post cursorem in nullo elemento cum ID stat; da prius paragrapho ID.
 3671	ID elementi ad cursorem repetitum est; locus igitur ancora figi non potest.
 3672	Inscriptiones ejusdem loci
-3673	Confirma par selectum
+3673	Comproba par selectum
 3674	Nulla alia inscriptio hoc loco stat
-3675	Confirma locum parallelum inter opera
+3675	Comproba locum parallelum inter opera
 3676	Tolle locum parallelum
-3677	Notatum est: {0} loco {1} alius operis parallelus est. Revoca id tollit.
+3677	Notatum est: {0} loco {1} alterius operis parallelus est. Revoca id tollit.
 3678	Parallelismus inter {0} et {1} sublatus est. Revoca eum restituit.
 3679	{0} · locus parallelus ad {1} in {2}: {3}
 3680	{0} = {1} (eodem loco)
-3681	Hae inscriptiones non jam uno loco stant, vel congruentia jam notata est.
+3681	Hae inscriptiones non jam uno loco stant, vel respondentia jam notata est.
 3682	Utraque inscriptio eodem loco textus stat.
 3683	rectangulum in phototypo paginae notatum
-3684	Paginae sine strato textus per OCR lectae: {0}; legi non potuerunt: {1}.
-3685	Tesseract OCR instructum non est; paginae igitur sine strato textus legi non possunt.
-3686	Linguae OCR paginarum sine strato textus (codices Tesseract, velut deu+lat)
-3687	“{0}” non est series codicum linguarum Tesseract, velut deu+lat; nihil importatum est.
-3688	Tesseract his linguis OCR data exercitata non habet: {0}. Instrue data, vel linguas OCR muta aut dele; nihil importatum est.
-3689	Linguae OCR datae non sunt; paginae igitur sine strato textus lectae non sunt.
+3684	Paginae sine textu latente per OCR lectae: {0}; legi non potuerunt: {1}.
+3685	Tesseract OCR installatum non est; paginae igitur sine textu latente legi non possunt.
+3686	Linguae OCR paginarum sine textu latente (sigla Tesseract, velut deu+lat)
+3687	“{0}” non est series siglorum linguarum Tesseract, velut deu+lat; nihil importatum est.
+3688	Tesseract his linguis OCR data exercitata non habet: {0}. Installa data, vel linguas OCR muta aut dele; nihil importatum est.
+3689	Linguae OCR datae non sunt; paginae igitur sine textu latente lectae non sunt.
 3690	Adde ad cursorem
 3691	Importa signa recensionis
 3692	Importa signa archetypi
@@ -100,27 +100,27 @@
 3700	Applica vel abjice mutationes documenti citationis, antequam ancoram ejus mutes.
 3701	Bibliotheca citationum mutata est. Aperi eam denuo et iterum tenta.
 3702	Bibliotheca citationum notitias vel ancoras invalidas aut non admissas continet.
-3703	Systemata locorum opera, fontes, numerationes, inscriptiones vel locos invalidos aut non admissos continent.
+3703	Systemata locorum opera, fontes, rationes, inscriptiones vel locos invalidos aut non admissos continent.
 3704	Systemata locorum operis male formata sunt ad {0}.
 3705	Textus loci editionis recensioni non jam respondet. Selige eum denuo.
 3706	Applica vel abjice mutationes documenti loci editionis, antequam ancoram ejus mutes.
 3707	Confer testes diversos, ab uno usque ad {0}.
-3708	Haec congruentia jam notata est.
-3709	Congruentia editiones unius operis conjungit. Elige locum numerationis ejusdem operis.
-3710	Congruentia locos duarum numerationum diversarum conjungit. Inscriptiones unius numerationis, si aequales sunt, jam eundem locum designant.
+3708	Haec respondentia jam notata est.
+3709	Respondentia editiones unius operis conjungit. Elige locum rationis ejusdem operis.
+3710	Respondentia locos duarum rationum diversarum conjungit. Inscriptiones unius rationis, si aequales sunt, jam eundem locum designant.
 3711	Elige fasciculum BibTeX (.bib), RIS (.ris) vel CSL JSON (.json).
 3712	Bibliographia data male formata continet vel per UTF-8 codificata non est.
-3713	Inscriptio in hac numeratione scribi non potest.
+3713	Inscriptio in hac ratione locorum scribi non potest.
 3714	Documentum selectum schedam pendentem habet. Applica eam vel abjice, antequam locum afferas, ut locus indicatus textui citato respondeat.
-3715	Numeratio definiri non potest: nomen ejus textus simplex esse debet, et praefixum inscriptiones legibiles relinquere.
-3716	Numeratio non jam definita est. Aperi denuo locos editionis et iterum tenta.
-3717	Numeratio in hoc opere non jam definita est.
+3715	Ratio locorum definiri non potest: nomen ejus textus simplex esse debet, et praefixum inscriptiones legibiles relinquere.
+3716	Ratio locorum non jam definita est. Aperi denuo locos editionis et iterum tenta.
+3717	Ratio locorum in hoc opere non jam definita est.
 3718	Systemata locorum mutata sunt. Aperi ea denuo et iterum tenta.
 3719	Selige textum citationis intra unam paragraphum, nulla tessera dissecta.
 3720	Selige textum afferendum in documento recensionis, quod in ordine legendi est, nulla tessera dissecta.
 3721	Systemata locorum operis redactione formati {0} utuntur; hoc BookProof redactionem {1} legit. Aperi opus in recentiore BookProof.
-3722	Parallelismus locos duorum operum diversorum conjungit. Pro duabus numerationibus unius operis congruentiam confirma.
-3723	Cumulus recognitionis probatus mutatus est. Inspice denuo specimen ambitus praesentis.
+3722	Parallelismus locos duorum operum diversorum conjungit. Pro duabus rationibus unius operis respondentiam comproba.
+3723	Cumulus recognitionis probatus mutatus est. Posce denuo specimen ambitus praesentis.
 3724	Selige fasciculum fontis huic cumulo recognitionis.
 3725	Aperi Archetypum et Recensionem, antequam variantem recognoscas.
 3726	Sessio mutata est, dum varians emendabatur. Labor tuus retentus est; confer denuo.
@@ -156,7 +156,7 @@
 3756	Recensio divisionem paginae impressae habet, cui in Archetypo nulla respondet. Conjunctio automatica recognoscenda est.
 3757	Divisioni paginae impressae Archetypi in Recensione nulla respondet. Conjunctio automatica recognoscenda est.
 3758	Divisio paginae impressae conjuncta in alio textu stat: translata est.
-3759	Divisio paginae impressae conjuncta aliam inscriptionem paginae habet.
+3759	Divisio paginae impressae conjuncta aliam notam paginae habet.
 3760	Paragraphi conjunctae sunt: textus congruens divisionem paragraphorum archetypi intra unam paragraphum recensionis transit. Solus limes subsidiorum non numeratur.
 3761	Paragraphus divisa est: textus congruens divisionem paragraphorum recensionis intra unam paragraphum archetypi transit. Solus limes subsidiorum non numeratur.
 3762	Hoc loco sola interpunctio differt. Utra lectio recta sit, inde non constat.
@@ -186,8 +186,8 @@
 3786	Genus variantis
 3787	Discrepantia observata
 3788	Suggestio — recognoscenda
-3789	Genera variantium et indicia
-3790	Synopsis indiciorum confirmatorum, non mutanda. Voces fortasse omissae recognoscendae sunt. Mutationes conformationis in linea et fontis CSS erratum visibile non probant. Indicia paragraphorum limites fasciculorum negligunt. Textus et structura ambitum collationis selectum sequuntur; observationes de paginis, notis et metadatis quoque adduntur. Schedae pendentes excluduntur.
+3789	Genera variantium et testimonia
+3790	Synopsis testimoniorum confirmatorum, non mutanda. Voces fortasse omissae recognoscendae sunt. Mutationes conformationis in linea et fontis CSS erratum visibile non probant. Testimonia paragraphorum limites fasciculorum negligunt. Textus et structura ambitum collationis selectum sequuntur; observationes de paginis, notis et metadatis quoque adduntur. Schedae pendentes excluduntur.
 3791	Observationes: {0} · ambitus textus: {1}
 3792	Subsidium ignotum
 3793	Collatio fontes confirmatos praesentes describit.
@@ -238,7 +238,7 @@
 3838	Juxta posita
 3839	Praeteritae
 3840	Varians {0} ex {1} · fasciculus {2} ex {3}
-3841	Fontes XHTML et CSS confirmatos per lineas confert, seorsum a collatione textus. Fasciculi secundum viam conjunguntur; documenta diversis nominibus ordinem legendi sequuntur. Numeri linearum ad suam quisque partem pertinent.
+3841	Fontes XHTML et CSS confirmatos per lineas confert, seorsum a collatione textus. Fasciculi secundum viam conjunguntur; documenta diversis nominibus ordinem legendi sequuntur. Utraque pars suos numeros linearum habet.
 3842	{0} · variantes: {1}
 3843	Fasciculus mutatus
 3844	Hic fasciculus nullas lineas mutatas habet.
@@ -253,9 +253,9 @@
 3853	Collatio mutata est. Aperi denuo genera variantium, antequam locos adeas.
 3854	Materia collationis: {0} · fontes confirmati
 3855	Optiones collationis
-3856	Materia collationis: {0}. Spatia negliguntur: {1}. Hyphen latentia negliguntur: {2}. Textus occultus: {3}. Fontes confirmati; schedae pendentes non conferuntur. HTML praesens / Totus EPUB solum aspectum documenti regit.
+3856	Materia collationis: {0}. Spatia negliguntur: {1}. Hyphen latentia negliguntur: {2}. Textus occultus: {3}. Fontes confirmati; schedae pendentes non conferuntur. HTML praesens / Totum EPUB solum aspectum documenti regit.
 3857	Optiones collationis renovatae · fontes confirmati · schedae retentae
-3858	 · Arbitrarium
+3858	 · Arbitrariae
 3859	Discrepantiae textus nunc per {0} conferuntur; fontes confirmati et schedae retinentur.
 3860	characteres
 3861	voces
@@ -267,7 +267,7 @@
 3867	Neglige spatia
 3868	Confer particulas textus semanticas sine spatiis. Limites vocum, literae majusculae et minusculae, interpunctio et numeri momentum retinent. Textus libri et spatia exportata non mutantur.
 3869	Include textum occultum
-3870	Include textum, quem regulae visibilitatis CSS et HTML admissae occultant. Scripta et formulae stylorum exclusa manent; subsidia nunquam aut exequimur aut arcessimus.
+3870	Include textum, quem regulae visibilitatis CSS et HTML admissae occultant. Scripta et formulae stylorum exclusa manent; subsidia nunquam aut ad effectum adducuntur aut arcessuntur.
 3871	Inclusum
 3872	Optiones · Totus textus
 3873	Optiones · Notae
@@ -286,7 +286,7 @@
 3886	Materia collationis: {0}. Variantes in serie praesenti: {1}. Hic cumulus etiam variantes filtris occultatas includit.
 3887	Recensio retenta est; judicium recognitionis notatum est.
 3888	Haec varians Recensionis jam recognita est.
-3889	Manu comprobata cum pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3889	Manu comprobata ad paginam PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
 3890	Comprobatio prior ex PDF huic varianti vel contextui obsoleta est. Inspecto phototypo comproba denuo.
 3891	{0}: {1}
 3892	Collatio confirmata · schedae recensionis non inventae

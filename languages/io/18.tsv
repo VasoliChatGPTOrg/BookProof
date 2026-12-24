@@ -27,7 +27,7 @@
 5127	Komparas ed aranjas…
 5128	Validigas…
 5129	Montras la PDF-pagino…
-5130	Serchas…
+5130	Serchado…
 5131	la interfaco-ago
 5132	Serchar omnaloke (dufoye Shift); nur komandi: {0}
 5133	Desegnas la propra imprimita pagino-markili dil libro (doc-pagebreak) kun lia pagino-etiketi. BookProof nulatempe inventas pagino-rupti: libro sen markili montras nula.
@@ -78,8 +78,8 @@
 5178	Laboreyo nomizita {0}, o kun la sama identeso, ja retenesas. Ka remplasar ol, o retenar amba sub numerizita nomo?
 5179	Remplasar
 5180	Retenar amba
-5181	Ofras XHTML-nomi, atributi, klasi, ID e ligili dum tippar balizo. Nulo insertesas til ke vu elektas sugesto; {0}+Space sempre demandas sugesti.
-5182	Unesma lanso en macOS: exekutez BookProof.sh en Terminal. Ca versiono havas nula signaturo Apple Developer ID e ne esas notariizita. macOS forsan deskriptas nesignatita deskargita programo kom domajita. La lansilo kontrolas omna programo-arkivi en la pako, lore questionas ante forigar la quaranteno de nur ca BookProof.app. Aprobez nur deskargajo di qua vu fidas la fonto. Pos aprobo, BookProof.app povas apertesar normale.
+5181	Ofras XHTML-nomi, atributi, klasi, ID e ligili dum skribar balizo. Nulo insertesas til ke vu elektas sugesto; {0}+Space sempre demandas sugesti.
+5182	Unesma lanso en macOS: exekutez BookProof.sh en Terminal. Ca versiono havas nula signaturo Apple Developer ID e ne esas notariizita. macOS forsan deskriptas nesignatita deskargita programo kom domajita. La lansilo kontrolas omna programo-arkivi en la pako, lore questionas ante forigar la quaranteno de nur ca BookProof.app. Aprobez nur deskargajo ek fonto a qua vu fidas. Pos aprobo, BookProof.app povas apertesar normale.
 5183	Profilo
 5184	Pagino-aranjo
 5185	Bindo
@@ -165,7 +165,7 @@
 5265	Texto di pednoto chanjita
 5266	Genitita CSS-kontenajo
 5267	Celita kontenajo
-5268	Importacar
+5268	Importaco
 5269	Interna stilo
 5270	Mankanta retroligilo di pednoto
 5271	Mankanta stilfolio
@@ -201,7 +201,7 @@
 5301	La ajusti di tipografiala korektigo esas nevalida.
 5302	Enskribez nevakua segunlitera modelo e valida remplaso en la formo olda => nova.
 5303	La trovajo ne ofras ca remplaso.
-5304	Unesme selektez la anotenda texto.
+5304	Unesme selektez la texto anotenda.
 5305	Selektez adminime un explicita korektigo ante previdar.
 5306	Elektez valida linguo-kodo por korektigi di citosigni, vorto-ligo od OCR.
 5307	La sekreta konserveyo dil sistemo refuzis la demando o ne povis exekutar ol.

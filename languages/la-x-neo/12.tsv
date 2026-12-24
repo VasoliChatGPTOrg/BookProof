@@ -25,7 +25,7 @@
 3325	Nulla pagina fontis in libro sequitur.
 3326	Nulla pagina fontis in libro praecedit.
 3327	Hic liber neque elenchum paginarum neque signa paginarum habet.
-3328	Paginae inscriptae {1}: {0}
+3328	Paginae nota {1} signatae: {0}
 3329	Pagina fontis {0} · {1} ex {2}
 3330	Paginae fontis mutatae sunt; paginam iterum elige.
 3331	Bibliographia
@@ -115,7 +115,7 @@
 3415	Applica renovationem
 3416	Citationes et membra bibliographiae renovata: {0}; documenta: {1}.
 3417	“Relege” Recensionem mutat. Selige documentum Recensionis; Archetypum et PDF mutari non possunt.
-3418	Bibliotheca bibliographica in programmate computatri mensalis tantum importari potest.
+3418	Bibliotheca bibliographica in programmate machinae domesticae tantum importari potest.
 3419	Bibliotheca localis
 3420	Bibliotheca operis
 3421	Elige locum destinatum
@@ -145,7 +145,7 @@
 3445	Citationes in hoc documento
 3446	Omnes citationes in libro
 3447	Solve nexus
-3448	Nexus tantum ad notitias bibliothecae tolluntur. Textus citationum, bibliographia, notae, ID et notitiae manent ut sunt.
+3448	Nexus tantum ad notitias bibliothecae tolluntur. Textus citationum, bibliographia, notae, identificatores et notitiae manent ut sunt.
 3449	Nexus citationum tollendi: {0}.
 3450	Nexus citationum sublati: {0}; textus immutatus est.
 3451	Notitiae citatae, ex ordine
@@ -270,9 +270,9 @@
 3570	Nulla ratio electa locum habet qui selectionem contineat; itaque nullus locus est qui exscribatur.
 3571	Exscriptum est {0}
 3572	Apographum EPUB exportatum est; signa locorum rationis {1}: {0}, in elencho paginarum: {2}. Opus et Recensio ejus immutata sunt.
-3573	Signa quae liber jam habet, servata neque iterum scripta: {0}.
+3573	Signa quae liber jam habebat, servata neque iterum scripta sunt: {0}.
 3574	Loci in textu non collocati, qui omissi sunt: {0}; inscriptiones repetitae vel incertae sine significatione paginae: {1}; signa in initio elementi sui posita: {2}.
-3575	Liber jam elenchum paginarum vel signa paginarum habet, quae servata sunt; loci signa tantum legenda sunt.
+3575	Liber jam elenchum paginarum vel signa paginarum habet, quae servata sunt; loci nihil nisi signa legibilia sunt.
 3576	{0} operi ipsi canonicum est, non numeratio paginarum unius editionis; itaque elenchus paginarum scriptus non est.
 3577	Liber documentum navigationis non habet; itaque elenchus paginarum scriptus non est.
 3578	Confer locum canonicum, ut 1094a1 vel A19, in Recensione, Archetypo et phototypo. Inscriptiones pares ejusdem rationis directe congruunt; ad aliam rationem nonnisi per respondentias a te comprobatas pervenitur, nunquam per similitudinem textus. Congruentiae quae desiderantur, repetitae, incertae, multiplices et pugnantes enumerantur, non conjectantur. Quum locus congruens ostenditur, area tantum fontis ejus movetur.

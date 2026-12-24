@@ -34,7 +34,7 @@
 3934	La XHTML- e CSS-fonti esas identa.
 3935	Chanjo 1 de 24 · OCR-korektigo
 3936	Interchanjar texto-paneli
-3937	Aplikar korektigo e sequar
+3937	Aplikar korektigo e sequanta
 3938	Komparar pednoti e finnoti
 3939	Komparar chefa texto
 3940	Komparar chefa texto e pednoti
@@ -57,7 +57,7 @@
 3957	Selektez videbla chanjo kun fonto-arkivo ante previdar ca domeno.
 3958	Aplikez la vartanta korektigo o restaurez lua texto dil revizuro ante aceptar serio.
 3959	La komparo o la domeno dil serio chanjesis. Riapertez la prevido dil serio.
-3960	Detalo dil komparo
+3960	Nivelo di detali
 3961	Konfirmar chanjo
 3962	Redaktar manuale
 3963	Omisar chanjo
@@ -103,7 +103,7 @@
 4003	Strukturo
 4004	Tabelo
 4005	Profilo
-4006	Enskriburo di kontenajo
+4006	Kontenajo-enskriburo
 4007	Referi
 4008	Hiperligilo
 4009	Redaktar CSS
@@ -200,8 +200,8 @@
 4100	Desligar citaji
 4101	Zotero-biblioteko
 4102	Adjuntar al indexo
-4103	Adjuntar kolumno dextre
-4104	Adjuntar kolumno sinistre
+4103	Adjuntar kolumno dope
+4104	Adjuntar kolumno avane
 4105	Adjuntar rango supre
 4106	Adjuntar rango infre
 4107	La ankro divenas ligilo-skopo en {0}. Lua ID devas esar unika en ca dokumento; la cirkondanta texto e la ID ne chanjesas.

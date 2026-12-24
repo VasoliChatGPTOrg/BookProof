@@ -65,7 +65,7 @@
 4565	Exspecta, donec mutatio documenti absolvatur.
 4566	Relege adumbrationem
 4567	Ex opere sublatum: {0}; serva, ut mutatio maneat.
-4568	Archetypum cum calibratione paginarum ex opere tollitur; collatio et judicia ejus non jam valent. Recensio et fasciculus archetypi in disco non mutantur.
+4568	Archetypum cum rectificatione paginarum ex opere tollitur; collatio et judicia ejus non jam valent. Recensio et fasciculus archetypi in disco non mutantur.
 4569	Recensio cum historia mutationum ex opere tollitur; collatio et judicia ejus non jam valent. Archetypum et fasciculus EPUB in disco non mutantur; exporta vel serva prius, ut mutationes retineas.
 4570	Schedae recensionis nondum applicatae, quae abjiciuntur: {0}.
 4571	Exspecta, donec fasciculus scribatur, antequam librum substituas.
@@ -101,8 +101,8 @@
 4601	Exporta officinam…
 4602	Accommoda officinam et taeniam…
 4603	Schedae mutatae sunt, dum elenchus apertus erat. Aperi eum denuo, antequam actionem eligas.
-4604	Cancella operationes currentes
-4605	Operationes currentes cancellatae sunt · officina resultata ostensa retinet
+4604	Cancella operationes inceptas
+4605	Operationes inceptae cancellatae sunt · officina resultata ostensa retinet
 4606	{0} (+{1})
 4607	Licentiae et monita BookProof
 4608	Officina mea
@@ -188,12 +188,12 @@
 4688	Lingua documenti HTML praesentis
 4689	Fasciculus HTML praesens
 4690	Fons XHTML praesens
-4691	Indicia ad linguam suggerendam non sufficiunt.
+4691	Testimonia ad linguam suggerendam non sufficiunt.
 4692	{0} ({1}) · {2}
 4693	Selige locum longiorem, ut lingua agnoscatur.
 4694	Selectio plus quam unam scripturam continet.
-4695	Fiducia mediocris
-4696	Fiducia magna
+4695	Fides mediocris
+4696	Fides magna
 4697	Attributa elementi
 4698	 #{0}
 4699	Lingua elementi
@@ -224,13 +224,13 @@
 4724	Agnosce linguam
 4725	Serbica (literis Cyrillicis)
 4726	Serbica (literis Latinis)
-4727	Constitue lang et xml:lang in hoc scopo. Majusculae et minusculae tesserae linguae normalizantur.
+4727	Constitue lang et xml:lang in hoc scopo. Majusculae et minusculae tesserae linguae normalisantur.
 4728	Constitue utrumque attributum linguae vacuum, quo lingua hujus scopi expresse ignota notatur.
 4729	{0}{1} · fons {2}:{3}
 4730	Recognosce mutationes, antequam applices. Prosa in documentis cum stylis auctoris et caetera, in quibus spatia momentum habent, intacta manent.
 4731	Optiones conformandi fontis
 4732	Divide lineas fontis longas
-4733	Recede characteribus tab
+4733	Fac recessus characteribus tab
 4734	Latitudo lineae optata in columnis
 4735	{0} (mutationes: {1})
 4736	sr-Latn, sr-Cyrl, en-GB, …

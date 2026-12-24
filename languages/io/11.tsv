@@ -18,9 +18,9 @@
 3018	Nesuportata konservita laboreyo-aranjo; sekura normala ajusti restauresis por ta aranjo.
 3019	Nesuportata versiono di laboreyo-ajusti; normala vidaji restauresis.
 3020	La laboreyo-ajusti ne povis tote restauresar. Konservez kompatibla kopio kun altra arkivo-nomo; la originala projeto devas restar sen chanjo.
-3021	Aktivigar autokorektigo di tipita vorti
-3022	Korektigar anke avan tipita puntizado
-3023	Enskribez un regulo en singla lineo: linguo, fonto-vorto e remplaso, separita per tabuli.
+3021	Aktivigar autokorektigo di enskribita vorti
+3022	Korektigar anke avan enskribita puntizado
+3023	Enskribez un regulo en singla lineo: linguo, fonto-vorto e remplaso, separita per tabulatori.
 3024	Ca ajusti aplikesas a ca projeto ed a lua explicita remplaso-listo.
 3025	Retenar mayuskuli kande vorto koincidas
 3026	Interna OCR-diagnozo
@@ -127,11 +127,11 @@
 3127	La forigita trovaji povas riaparar ye la sequanta kontrolo.
 3128	{0} · {1} · {2} · {3}
 3129	Sesiono · {0} · {1} ye {2}
-3130	Korektigar tipita vorto
+3130	Korektigar enskribita vorto
 3131	Elektez destineyo qua finas per .bookproofdict.
 3132	Akordo di subjekto e verbo en “{0}”. Sugestita verbo “{1}”.
 3133	Elektez suportata BookProof-dicionario-arkivo.
-3134	Elektez destineyo por la dicionario diferanta de la projeto e lua eniri.
+3134	Elektez por la dicionario destineyo diferanta de la projeto e lua eniri.
 3135	La dicionario-arkivo esas vakua od ecedas la grandeso-limito.
 3136	{0} → {1}
 3137	Selektez un vorto en un sola linguo.
@@ -286,7 +286,7 @@
 3286	Ruptar kolumni ye fonto-pagini
 3287	Unesme elektez plura kolumni od automatala kolumni.
 3288	Retro en kontenajo
-3289	Avane en kontenajo
+3289	Adavane en kontenajo
 3290	Efacar inko-streki
 3291	Desegnar per markizilo
 3292	Desegnar per plumo

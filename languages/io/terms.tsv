@@ -281,7 +281,7 @@ Underline	Sublineizar
 ! Whitespace	Blankaji; a single space = spaco; nonbreaking space = neruptebla spaco
 ! Pin / Float / Redock	Pinglagar / Flotacigar / Ridokizar
 ! Side	latero; left = sinistra; right = dextra
-! Override	dominacar
+! Override	dominacar (CSS rules); a value that takes the place of the metadata of the book in print = remplasanta
 ! Stage (automation)	stadio; plan = plano
 ! Supported	suportata; unsupported = nesuportata
 ! Rendered text / Raw source	Montrita texto / Kruda fonto

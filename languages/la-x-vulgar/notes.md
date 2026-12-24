@@ -194,3 +194,19 @@ Short i and u otherwise stay as they were (titlu, not tetlu), except menus, segn
 | causa ignorata | proofing ignore | paraphrase |
 | tela munda | clean screen | paraphrase |
 | ia factu | existing, already made | paraphrase |
+| ligame de tornu | backlink | paraphrase: *tornare* A-sense (turn on a lathe), "return" late; the noun R |
+| coda | queue | A as *coda* beside *cauda*; A-sense: tail |
+| pecia | hunk of text | M; the word behind it is Gaulish |
+| copla | pairing, matching | A as *copula*, syncope R |
+| pariu | pair | R from *par*, as Italian *paio* |
+| misclatu | mixed | R: *misculare* ?, syncope as in *veclu* |
+| trasactione | transaction of the edit history | L, *transactio* A; ns is s |
+| funtione | role, function | L, *functio* A; nct is nt |
+| plicatura | code folding | A: a fold |
+| tabulatore | tab character | R, formed with -tore |
+| iuntura | connection | A-sense: joint |
+| locu securu de claves | credential storage | paraphrase, "safe place of keys" |
+| attendere | wait | A-sense: pay heed; "wait" R |
+| ispissu | dense | A as *spissus*, i- before s R here |
+| sensu | semantic (con sensu, de sensu) | A; keeps n as a learned word |
+| arcitectu | designer | A as *architectus* |

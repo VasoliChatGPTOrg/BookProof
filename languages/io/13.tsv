@@ -52,7 +52,7 @@
 3652	La linguo-arkivo di citaji ne esas bone formacita CSL-arkivo.
 3653	La linguo-arkivo di citaji esas plu granda kam {0} signi.
 3654	La cito-stilo bezonas plu multa kam {0} produkto-pazi por un citajo od enskriburo.
-3655	Ca cito-stilo esas dependanta. Instalez lua patrala stilo ({0}) ed elektez ta stilo.
+3655	Ca cito-stilo esas dependanta. Instalez lua genitora stilo ({0}) ed elektez ta stilo.
 3656	La cito-stilo vokas makroi rikursive o plu profunde kam {0} niveli.
 3657	La cito-stilo ne esas bone formacita CSL 1.0-stilo.
 3658	La cito-stilo esas plu granda kam {0} signi.
@@ -157,8 +157,8 @@
 3757	Imprimita pagino-rupto dil originalo havas nula koincido en la revizuro. Automatala parigo esas examenenda.
 3758	Parigita imprimita pagino-rupto esas en diferanta texto: la rupto movesis.
 3759	Parigita imprimita pagino-rupto havas diferanta pagino-etiketo.
-3760	Paragrafi unionesis: koincidanta texto transiras paragrafo-limito dil originalo en un paragrafo dil revizuro. Nura limito di rezurso ne kontesas.
-3761	Paragrafo dividesis: koincidanta texto transiras paragrafo-limito dil revizuro en un paragrafo dil originalo. Nura limito di rezurso ne kontesas.
+3760	Paragrafi unionesis: koincidanta texto transiras paragrafo-rupto dil originalo en un paragrafo dil revizuro. Nura limito di rezurso ne kontesas.
+3761	Paragrafo dividesis: koincidanta texto transiras paragrafo-rupto dil revizuro en un paragrafo dil originalo. Nura limito di rezurso ne kontesas.
 3762	Nur la puntizado diferas en ca texto-fragmento. To ne pruvas qua versiono esas korekta.
 3763	La kontrolo di noti o metadonaji trovis difero. Automatala parigo e lua signifiko esas examenenda.
 3764	Klasi o fonto-deklari di interna stilo diferas en koincidanta texto. Lia kalkulita vidala efekto povas esar equivalanta.
@@ -174,7 +174,7 @@
 3774	Superregardo di chanji. {0}
 3775	Elektez marko por trovar chanjo.
 3776	Nula videbla chanji en la superregardo.
-3777	Supre: originalo. Infre: revizuro. Plena marki kovras chanjita texto; kava marki esas ankri di inserto od efaco. Konturi ligas la selektita chanjo. Diagonala marki esas examenita. Klikez strio por selektar la maxim proxima videbla chanjo. Flecho-klavi movas segun la ordino dil komparo; Home/End iras al unesma/lasta chanjo; Enter retroiras al selektita chanjo. Densa marki povas interkovrar; la klavaro vizitas singla videbla chanjo. Vartanta kladi esas exkluzita.
+3777	Supre: originalo. Infre: revizuro. Plena marki kovras chanjita texto; kava marki esas ankri di inserto od efaco. Konturi ligas la selektita chanjo. Diagonala marki esas examenita. Klikez strio por selektar la maxim proxima videbla chanjo. Flecho-klavi iras de chanjo a chanjo segun la ordino dil komparo; Home/End iras al unesma/lasta chanjo; Enter retroiras al selektita chanjo. Densa marki povas interkovrar; la klavaro vizitas singla videbla chanjo. Vartanta kladi esas exkluzita.
 3778	{0} / {1} · {2}
 3779	Chanjo {0} de {1}: {2}; {3}.\nOriginalo: {4}\nRevizuro: {5}
 3780	 · pagino {0}
@@ -213,7 +213,7 @@
 3813	Kursiva stilo
 3814	Mankanta vorto
 3815	OCR-korektigo
-3816	Paragrafo-limito
+3816	Paragrafo-rupto
 3817	Puntizado
 3818	Antea chanjo
 3819	Antea arkivo
@@ -221,7 +221,7 @@
 3821	Restaurita al originala texto: {0}; oli ne plus diferas
 3822	Restaurita
 3823	Videbla fragmenti: {0}; nova decidi: {1}; ja examenita: {2}; arkivi: {3}; exkluzita fragmenti: {4}.
-3824	Exkluzita vartanta fonto-kladi: {0}. Desfacar sequas la komuna politiko di historio por kladi e revizuro.
+3824	Exkluzita vartanta fonto-kladi: {0}. Desfacar sequas la komuna historio-reguli por kladi e revizuro.
 3825	{0} · videbla fragmenti: {1} · nova decidi: {2}
 3826	Arkivi en ca serio
 3827	Nur fragmenti en la listigita arkivi qui koincidas kun la nuna filtrili di Chanji esas inkluzita. Ca domeno ne dependas del videbla parto dil redaktilo. Aceptar retenas la texto dil revizuro e registragas decidi sen kopiar fonto-kontenajo. La tota serio havas un aplikita pazo di Desfacar; Desfacar restauras nur lua decidi e retenas plu tarda decidi exter la serio.
@@ -235,7 +235,7 @@
 3835	Examenita: {0}
 3836	Examenita: {0} de {1}
 3837	Serchar chanji…
-3838	Latere
+3838	Latero an latero
 3839	Omisita
 3840	Chanjo {0} de {1} · arkivo {2} de {3}
 3841	Komparas la aplikita XHTML- e CSS-fonti lineo pos lineo, aparte del texto-komparo. Arkivi parigesas segun voyo, e dokumenti kun diferanta nomi segun la lekto-ordino. Lineo-numeri apartenas a singla latero.
@@ -292,7 +292,7 @@
 3892	Aplikita komparo · kladi dil revizuro ne lokizita
 3893	Chanjo {0} · {1} · Aplikita
 3894	Retenas la texto dil revizuro e markizas la chanjo kom examenita; nulo kopiesas en irga direciono.
-3895	Aplikar e sequar
+3895	Aplikar e sequanta
 3896	Skribas la korektigita texto aden la revizuro e selektas la sequanta chanjo (korektigo → revizuro); la originalo nulatempe chanjesas.
 3897	{0} de {1}
 3898	Chanjo {0} de {1} · {2} · {3} · {4}

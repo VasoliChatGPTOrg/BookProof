@@ -80,7 +80,7 @@
 1880	Inkluzar PDF en la sinkroniga grupo
 1881	Nula PDF charjita.
 1882	Nula fonto-pagino selektita
-1883	Neobligala nur lektebla prevido dil nuna fizikala PDF-pagino. Desfaldez ol por kompakta refero od uzez tri-opla vidajo por la kompleta fonto-kolumno.
+1883	Neobligata nur lektebla prevido dil nuna fizikala PDF-pagino. Desfaldez ol por kompakta refero od uzez tripla vidajo por la kompleta fonto-kolumno.
 1884	EPUB-markilo dil originalo por la kalibrigo dil PDF
 1885	PDF-fonto
 1886	Prevido dil PDF-fonto
@@ -108,13 +108,13 @@
 1908	Noktala kolori (nur por la skreno)
 1909	/ {0}
 1910	La PDF-pagino {0} ne povis montresar. Uzez Rimontrar ca PDF-pagino por riprobar.\n{1}
-1911	La PDF montresas po un pagino.
+1911	La pagini dil PDF montresas unope.
 1912	Antea PDF-pagino
 1913	Preparo dil PDF-pagino {0}…
 1914	Riprobar pagino
 1915	Fixigar refero-rektangulo…
-1916	Grandigar PDF
-1917	Mikrigar PDF
+1916	Pligrandigar PDF
+1917	Plumikrigar PDF
 1918	Forigar PDF-verifiko
 1919	Forigar la manuala verifiko kompare kun la PDF-pagino {0}.
 1920	Explicite registragar vua manuala komparo di ca aplikita chanjo kun la videbla skanita pagino. To ne aceptas la revizuro.
@@ -135,7 +135,7 @@
 1935	Nula PDF-prevido disponebla.
 1936	Noktala kolori (nur por la skreno; desaktivigez oli por vidar la originala kolori dil skanuro)
 1937	Originala skanuro-kolori
-1938	 La interruptita rektangulo markizas ube la montrita refero-etiketo lektesis.
+1938	 La rektangulo ek streketi markizas ube la montrita refero-etiketo lektesis.
 1939	Manuala refero-rektangulo. To ne markizas irga chanjo kom verifikita.
 1940	La texto-strato dil PDF ne povis lektesar; la skanuro sinkronigesas nur per kalibrigita pagino-markili.
 1941	Nur lektebla PDF-pagino {0}. 
@@ -191,7 +191,7 @@
 1991	Unesme selektez pagino-markilo dil originalo o chanjo kun konocata fonto-pagino.
 1992	Unesme selektez neambigua pagino-markilo dil originalo.
 1993	Fixigar refero-rektangulo dil PDF
-1994	Unesme montrez la originala PDF en la tri-opla komparo.
+1994	Unesme montrez la originala PDF en la tripla komparo.
 1995	Montrez la fizikala PDF-pagino trovita por la selektita chanjo, od unesme kalibrigez lua pagino-ankro.
 1996	Chanjez la PDF a la vidajo di un pagino por fixigar o forigar refero-rektangulo.
 1997	Ca markilo havas nula explicita ankro.
@@ -261,7 +261,7 @@
 2061	La aceptita heuristika propozi intersekas. Riexekutez la heuristiki.
 2062	Forigar vakua paragrafo
 2063	Chanjar {0} a rubriko di nivelo {1}
-2064	Remplasar la tipita indento per la CSS-indento {0}
+2064	Remplasar la enskribita indento per la CSS-indento {0}
 2065	Remplasar la ceno-rupto {0}
 2066	Remplaso di ceno-rupto povas havar maxime {0} signi e nula kontrol-signi.
 2067	La movo ne povas skribesar: dokumento refuzas ol o nulo movesus.
@@ -289,7 +289,7 @@
 2089	La regulo “{0}” listigas {1}, qua ne esas un ek la XHTML-kontenajo-dokumenti quin ol povas chanjar.
 2090	La regulo “{0}” devas sive aplikesar ad omna kontenajo-dokumenti, sive listigar diferanta rezurso-voyi.
 2091	La regulo “{0}” dividus Unicode-signo en {1}. Chanjez la modelo tale ke ol koincidas kun tota signi.
-2092	La modelo e la remplaso dil regulo “{0}” povas havar singla maxime {1} signi.
+2092	La modelo e la remplaso dil regulo “{0}” povas single havar maxime {1} signi.
 2093	La regulo “{0}” duris tro longe en {1} ed esis haltigita. Simpligez lua reguloza expresuro.
 2094	La regulo “{0}” koincidas plu kam {1} foyi. Limitizez lua modelo o domeno.
 2095	La remplaso dil regulo “{0}” uzas “{1}”, quan ol ne povas plenigar. Uzez $1 o ${{name}} por grupo dil modelo, $0 por la tota koincido e $$ por dolar-signo.

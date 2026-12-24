@@ -8,7 +8,7 @@
 1808	Quaere textum, mandata, rubricas, fasciculos et variantes…
 1809	Resultata quaerendi
 1810	Quaeritur…
-1811	Plura quam unum signum EPUB Archetypi ad hanc paginam physicam referuntur; locus fontis unicus non affirmatur.
+1811	Plura signa EPUB Archetypi ad hanc paginam physicam referuntur; locus fontis unicus non affirmatur.
 1812	Fons ({0}): {1}. {2}
 1813	Loc. {0}
 1814	Loci canonici hic obvii (a paginis fontis et impressionis non pendentes): {0}
@@ -21,7 +21,7 @@
 1821	Nullum signum paginae impressae EPUB hoc loco.
 1822	Nullus locus libri.
 1823	Aperi PDF ad conferendum.
-1824	Inscriptio impressa EPUB Archetypi: {0}; fons: {1}; signum: {2}
+1824	Nota paginae EPUB Archetypi impressa: {0}; fons: {1}; signum: {2}
 1825	Fons Archetypi: {0}; paragraphus vel segmentum agnitum: {1}.
 1826	¶{0}
 1827	Paragraphus ignota
@@ -33,7 +33,7 @@
 1833	Locus inveniri non potuit: {0}
 1834	Locus praesto non est
 1835	ignota
-1836	Inscriptio impressa EPUB: {0}; signum: {1}.
+1836	Nota paginae EPUB impressa: {0}; signum: {1}.
 1837	Lectio {0}
 1838	Selige textum vel transi ad paragraphum agnitam.
 1839	Scheda fontis invalida est. Loci paginarum impressarum ex ultimo ejus specimine valido non conjectantur.
@@ -66,7 +66,7 @@
 1866	Recensio vel schedae ejus mutatae sunt, dum nota subjecta parabatur. Cum fonte praesenti iterum tenta.
 1867	Ad hanc notam nulla remissio ducit. Prius remissionem validam in Formulis adde.
 1868	Selige validam remissionem ad notam, corpus notae subjectae vel nexum mutuum redeuntem.
-1869	Nexus notae subjectae ad ID unicum in subsidio XHTML ejusdem libri ducere debet.
+1869	Nexus notae subjectae ad identificatorem unicum in subsidio XHTML ejusdem libri ducere debet.
 1870	Inscribe signum remissionis, textum notae subjectae et inscriptionem nexus redeuntis.
 1871	Recensio nullas remissiones numeratas habet, quae denuo numerentur.
 1872	Selige vocem in indicem referendam.
@@ -117,7 +117,7 @@
 1917	Minue PDF
 1918	Tolle comprobationem PDF
 1919	Tolle comprobationem manualem ad paginam PDF {0} factam.
-1920	Diserte nota, te hanc variantem confirmatam cum pagina phototypi conspicua ipsum contulisse. Recensio inde non recipitur.
+1920	Diserte nota collationem hujus variantis confirmatae cum pagina phototypi conspicua manu factam. Recensio inde non recipitur.
 1921	Accommoda paginam
 1922	Quadrangulum collationis PDF manu positum · comprobatio nulla notata
 1923	Comprobatio PDF manualis notata: varians {0} · pagina physica PDF {1}
@@ -133,18 +133,18 @@
 1933	Quadrangulum collationis manu positum; comprobatio nulla notata.
 1934	{0} · pagina PDF {1} ex {2} · {3}
 1935	Nullum specimen PDF praesto est.
-1936	Colores nocturni (tantum in aspectu; exstingue, ut colores genuinos phototypi inspicias)
+1936	Colores nocturni (tantum in aspectu; suspende eos, ut colores genuinos phototypi inspicias)
 1937	Colores phototypi genuini
-1938	 Quadrangulum lineolis descriptum locum notat, ubi inscriptio ostensa lecta est.
+1938	 Quadrangulum lineolis descriptum locum notat, ubi nota paginae ostensa lecta est.
 1939	Quadrangulum collationis manu positum. Nullam variantem comprobatam notat.
 1940	Textus in PDF latens legi non potuit; phototypum signis tantum paginarum rectificatis synchronum fit.
 1941	Pagina PDF non mutanda {0}. 
 1942	PDF mutatum est vel quadrangulum invalidum. Aream collationis iterum selige.
 1943	Comproba variantem selectam ad PDF
 1944	Ancorae expressae: {0}. Selige seriem, ut ancoram corrigas vel tollas.
-1945	Distantia vicaria inscriptionum numericarum EPUB
+1945	Distantia vicaria notarum numericarum paginae EPUB
 1946	Signum Archetypi desideratur vel ambiguum est · {0}
-1947	Nullae ancorae expressae. Inscriptiones numericae distantia vicaria utuntur.
+1947	Nullae ancorae expressae. Notae paginarum numericae distantia vicaria utuntur.
 1948	Nullum signum paginae fontis hoc loco vel ad hanc variantem. Elige signum EPUB Archetypi.
 1949	PDF pingi non potuit: {0}
 1950	Ex loco praesenti Archetypi vel variante selecta
@@ -159,8 +159,8 @@
 1959	Ancora rectificata directa.
 1960	→ rectificatione opus est
 1961	Differentia numerica ab ancora rectificata.
-1962	Inscriptio numerica EPUB + distantia vicaria {0:+0;-0;0}.
-1963	Continuatio ab ancora rectificata secundum ordinem signorum; inscriptiones impressae numericae non sunt.
+1962	Nota paginae EPUB numerica + distantia vicaria {0:+0;-0;0}.
+1963	Continuatio ab ancora rectificata secundum ordinem signorum; notae paginarum impressae numericae non sunt.
 1964	 · extra PDF apertum
 1965	→ Pagina physica PDF {0}
 1966	Nulla assignatio certa et efficax.
@@ -195,13 +195,13 @@
 1995	Ostende paginam physicam PDF varianti selectae assignatam, vel prius ancoram paginae ejus rectifica.
 1996	Transi in PDF ad aspectum singularum paginarum, ut quadrangulum collationis ponas vel tollas.
 1997	Hoc signum nullam ancoram expressam habet.
-1998	Verte comprobationem manualem variantis selectae ad PDF
-1999	Verte colores nocturnos PDF (tantum in aspectu)
+1998	Nota vel tolle comprobationem manualem variantis selectae ad PDF
+1999	Ostende vel occulta colores nocturnos PDF (tantum in aspectu)
 2000	Exspecta dum pagina PDF selecta feliciter pingatur.
 2001	Tolle PDF phototypicum
 2002	Motus gradus “{0}” in {1} recusatur; selectores ejus et positionem inspice.
 2003	Propositum automatismi non plures gradus continere potest quam {0}.
-2004	Gradus “{0}” ad “{1}” restringitur, quod documentum contenti hujus libri non est.
+2004	Gradus “{0}” ad “{1}” restringitur, quod inter documenta textus hujus libri non est.
 2005	Elige fasciculum .bpautomation pro proposito automatismi.
 2006	Elige fasciculum .bprules pro regulis.
 2007	Mutatio styli {0} mutatione {1} nititur, quae recepta non est.
@@ -210,7 +210,7 @@
 2010	Regula “{0}” operationem in “{1}” habet quae fieri non potest: nomen proprietatis invalidum est, aut valor vacuus, male clausus, externus vel exequendus.
 2011	Regula “{0}” selectorem habet qui legi non potest: {1}
 2012	Regula “{0}” pseudoelementum eligit, quod attributum style mutandum non habet.
-2013	Documentum XHTML bene formatum non est; itaque a nulla heuristica lectum est et manet ut scriptum est.
+2013	Documentum XHTML rite formatum non est; itaque a nulla heuristica lectum est et manet ut scriptum est.
 2014	Signum {0} breve est et textus vulgaris quoque esse potest.
 2015	Asterisci etiam notas et ornamenta signant.
 2016	Signum inter duas paragraphos textus stat.
@@ -220,7 +220,7 @@
 2020	{0} praefixum est quod hyphen suum plerumque retinet.
 2021	Paragraphus vacua sectionem suam incipit vel finit.
 2022	Nulla rubrica hujus generis adhuc notata est; gradus igitur est {0}.
-2023	Segmentum sequens a numero incipit ({0}), quo etiam elenchus vel nova periodus incipere potest.
+2023	Segmentum sequens a cifra incipit ({0}), qua etiam elenchus vel nova periodus incipere potest.
 2024	Paragraphus neque textum neque aliud contentum ostendit.
 2025	Segmentum rubricam nominat: {0}.
 2026	Rubricae hujus generis in libro jam gradu {0} utuntur.
@@ -232,7 +232,7 @@
 2032	Voces {0} inter duo signa cursivorum in textu simplici stant.
 2033	Vox conjuncta {0} alibi in libro occurrit (quoties: {1}).
 2034	Vox conjuncta {0} alibi in libro non occurrit.
-2035	Linea hyphen in {0} finitur.
+2035	Linea in hyphen vocis {0} desinit.
 2036	Segmentum prius {0:P0} longitudinis mediae segmentorum attingit; factor linearum conjungendarum est {1:P0}.
 2037	Segmentum sequens periodum continuat ({0}).
 2038	Nudus numerus Arabicus etiam numerus paginae esse potest ab OCR in textu relictus.
@@ -263,38 +263,38 @@
 2063	Fac {0} rubricam gradus {1}
 2064	Substitue recessui spatiis scripto recessum CSS {0}
 2065	Substitue aliud divisioni scenae {0}
-2066	Substitutum divisionis scenae non plures characteres habere potest quam {0}, neque characteres regentes.
+2066	Substitutum divisionis scenae non plures characteres habere potest quam {0}, neque characteres regiminis.
 2067	Motus inscribi non potest: documentum eum recusat, vel nihil moveretur.
 2068	Mutatio {0} auferret “{1}”, ad quod nexus in {2} ducit. Prius nexum muta vel hanc mutationem omitte.
 2069	Mutatio {0} elementum mutat, quod mutatio {1} prius mutat; recipe etiam mutationem {1}.
 2070	Regula “{0}” nullam operationem habet quam exequi possit. Scribe nomen elementi vel “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” vel “unset NAME”; scripta exequenda, ministri eventuum, contenta inserta et remissiones externae recusantur.
-2071	Mutationes receptae {0} non bene formatum relinquerent: {1}
+2071	Mutationes receptae {0} non rite formatum relinquerent: {1}
 2072	Subsidium navigationis {0} legi non potest. Refice id, antequam regulas HTML applices.
-2073	Transformationes elementorum documentum navigationis {0} mutare non possunt.
+2073	Regulae elementorum mutandorum documentum navigationis {0} mutare non possunt.
 2074	{0} praeparari non potuit: {1}
 2075	Fasciculus propositi automatismi legi non potest.
 2076	Propositum automatismi in alio fasciculo servandum est quam in libro vel fonte aperto.
-2077	Hic fasciculus non est fasciculus regularum transformationis BookProof.
-2078	Fasciculus regularum transformationis plures characteres habet quam {0}.
+2077	Hic fasciculus non est fasciculus regularum mutandi BookProof.
+2078	Fasciculus regularum mutandi plures characteres habet quam {0}.
 2079	Regulae in alio fasciculo servandae sunt quam in libro vel fonte aperto.
 2080	Mutatio {0} textum legit quem mutatio {1} scribit. Recipe etiam mutationem {1}, vel mutationem {0} omitte.
 2081	Unicuique documento sua via necessaria est.
-2082	Unicuique regulae transformationis suum id necessarium est, ex literis, numeris, hyphen vel lineolis inferioribus (ad summum {0}).
-2083	Nulla regula id {0} habet
+2082	Unicuique regulae mutandi suus identificator necessarius est, ex literis, cifris, hyphen vel lineolis infimis (ad summum {0}).
+2083	Nulla regula identificatorem {0} habet
 2084	Expressio regularis regulae “{0}” prope characterem {1} invalida est.
 2085	Regula “{0}” ad sola subsidia enumerata pertinet, sed nullum enumerat.
-2086	Regulae transformationis nomen necessarium est, cujus characteres ne sint plures quam {0}.
+2086	Regulae mutandi nomen necessarium est, cujus characteres ne sint plures quam {0}.
 2087	Regula “{0}” nullum textum quaerendum habet.
 2088	Substitutio regulae “{0}” characterem continet, quem textus XHTML non admittit.
-2089	Regula “{0}” enumerat {1}, quod non est inter documenta contenti XHTML quae mutare potest.
-2090	Regula “{0}” aut ad omnia documenta contenti pertinere aut vias subsidiorum inter se diversas enumerare debet.
+2089	Regula “{0}” enumerat {1}, quod non est inter documenta textus XHTML quae mutare potest.
+2090	Regula “{0}” aut ad omnia documenta textus pertinere aut vias subsidiorum inter se diversas enumerare debet.
 2091	Regula “{0}” characterem Unicode in {1} divideret. Fac ut schema integris characteribus congruat.
 2092	Schema et substitutio regulae “{0}” singula non plures characteres habere possunt quam {1}.
 2093	Regula “{0}” in {1} nimis diu cucurrit et interrupta est. Expressionem ejus regularem simpliciorem fac.
-2094	Regula “{0}” saepius congruit quam {1}. Schema vel ambitum ejus coarcta.
+2094	Loci cum regula “{0}” congruentes plures sunt quam {1}. Schema vel ambitum ejus coarcta.
 2095	Substitutio regulae “{0}” utitur “{1}”, quod suppleri non potest. Scribe $1 vel ${{name}} pro syntagmate schematis, $0 pro toto loco congruenti et $$ pro signo dollari.
 2096	Fasciculus propositi automatismi redactionis {0} est, quam hoc programma non legit.
-2097	Haec redactio BookProof regulas transformationis generis “{0}” non admittit.
-2098	Fasciculi regularum transformationis redactionis {0} non admittuntur.
-2099	“{0}” XHTML bene formatum non est, neque in eo quaesitum est. Linea {1}, columna {2}: {3}
+2097	Haec redactio BookProof regulas mutandi generis “{0}” non admittit.
+2098	Fasciculi regularum mutandi redactionis {0} non admittuntur.
+2099	“{0}” XHTML rite formatum non est, neque in eo quaesitum est. Linea {1}, columna {2}: {3}
 2100	Expressio XPath “{0}” in “{1}” interrupta est: in uno documento diutius cucurrit quam {2} ms. Coarcta eam, antequam in editione impressa adhibeatur.

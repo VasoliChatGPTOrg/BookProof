@@ -30,7 +30,7 @@
 5130	Quaeritur…
 5131	actio programmatis
 5132	Quaere ubique (bis Shift); mandata tantum: {0}
-5133	Signa paginarum impressarum ipsius libri (doc-pagebreak) cum inscriptionibus paginarum pingit. BookProof divisiones paginarum nunquam fingit: liber sine signis nullas ostendit.
+5133	Signa paginarum impressarum ipsius libri (doc-pagebreak) cum notis paginarum pingit. BookProof divisiones paginarum nunquam fingit: liber sine signis nullas ostendit.
 5134	macOS hoc apographum BookProof non subscriptum in quarantena posuit. Si origini ejus fidem habes, solumne hoc apographum aperiri sinis? [y/N]
 5135	Exequere BookProof.sh in Terminal, ut hoc apographum ex rete allatum recognoscas et admittas, antequam aperias.
 5136	Initium BookProof cancellatum est.
@@ -62,7 +62,7 @@
 5162	Impressio / Compositio
 5163	Structura
 5164	Recognitio / Correctura
-5165	Publicatio
+5165	Res edendae
 5166	Styli / Typographia
 5167	Opera citata / Studia
 5168	Accessibilitas
@@ -81,8 +81,8 @@
 5181	Offer nomina, attributa, classes, ID et nexus XHTML, dum tessera scribitur. Nihil inseritur, antequam suggestionem eligas; {0}+Space suggestiones semper petit.
 5182	Primum initium in macOS: exequere BookProof.sh in Terminal. Haec editio subscriptione Apple Developer ID caret nec ab Apple comprobata est. macOS programma non subscriptum ex rete allatum corruptum dicere potest. Hoc scriptum omnes fasciculos programmatis in fasci examinat, deinde rogat, antequam quarantenam ex hoc solo BookProof.app tollat. Proba tantum, cujus origini fidem habes. Post approbationem BookProof.app more solito aperiri potest.
 5183	Norma
-5184	Forma paginae
-5185	Compactura
+5184	Dispositio paginae
+5185	Ligatura
 5186	Columnae
 5187	Specimen
 5188	Constituta
@@ -100,7 +100,7 @@
 5200	Conspectus et index
 5201	Tituli currentes
 5202	Editum
-5203	Plagula et compactura
+5203	Plagula et ligatura
 5204	Paginae edendae
 5205	Examen praeli
 5206	Imprime
@@ -109,12 +109,12 @@
 5209	Haec editio instrumenta operum citatorum non continet.
 5210	Haec editio Zotero non continet.
 5211	Inscriptio plutei pro {0} invalida vel geminata est.
-5212	Hic pluteus in hac editione instructus non est.
+5212	Hic pluteus in hac editione installatus non est.
 5213	Confer editiones
 5214	Importa bibliothecam bibliographicam
 5215	Loci operum citatorum
 5216	Fontes adhibiti
-5217	Renova citationes et bibliographiam
+5217	Relege citationes et bibliographiam
 5218	Loci editionis
 5219	Connexio cum Zotero
 5220	Connexio cum API Web Zotero
@@ -127,7 +127,7 @@
 5227	His regulis EPUB fascis OPF validus requiritur.
 5228	Regulae selectae redactionem fascis {0} requirunt. Inventa est {1}.
 5229	Folia stylorum importata expresse recognoscenda sunt; subsidia in iis inserta non arcessuntur.
-5230	URL in CSS extra librum spectat.
+5230	Inscriptio URL in CSS extra librum spectat.
 5231	{0}: inspice regulas content/counter seorsum a discrepantiis lexicalibus.
 5232	Metadata: {0}
 5233	Mutata
@@ -150,7 +150,7 @@
 5250	Navigatio EPUB
 5251	Redactio fascis EPUB
 5252	Tractator eventus
-5253	URL exequibilis
+5253	Inscriptio URL exequenda
 5254	Subsidium CSS externum
 5255	Subsidium externum
 5256	Nota subjecta addita
@@ -167,16 +167,16 @@
 5267	Materia occulta
 5268	Importatio
 5269	Stylus in linea
-5270	Nexus reducens notae subjectae desideratur
+5270	Nexus rediens notae subjectae desideratur
 5271	Folium stylorum desideratur
 5272	Contextus paginae mutatus
 5273	ID paginae desideratur
-5274	Inscriptio paginae mutata
-5275	Inscriptio paginae desideratur
+5274	Nota paginae mutata
+5275	Nota paginae desideratur
 5276	Scopus elenchi paginarum signum paginae non est
 5277	Signum paginae additum
 5278	Signum paginae sublatum
-5279	Inscriptio paginae repetita
+5279	Nota paginae repetita
 5280	Attributum non probatum
 5281	Classis non probata
 5282	Proprietas CSS non probata
@@ -202,15 +202,15 @@
 5302	Scribe schema literale non vacuum et substitutionem validam hac forma: old => new.
 5303	Observatio hanc substitutionem non offert.
 5304	Selige prius textum annotandum.
-5305	Selige saltem unam emendationem expressam, antequam specimen inspicias.
+5305	Selige saltem unam emendationem expressam, antequam specimen poscas.
 5306	Elige tesseram linguae validam ad emendationes signorum citationis, vocum nectendarum vel OCR.
 5307	Repositorium clavium systematis petitionem recusavit vel perficere non potuit.
 5308	Repositorium clavium systematis in tempore non respondit.
-5309	Nomen clavis constat ex literis ASCII, cifris, lineolis, lineis subscriptis vel punctis, ab 1 ad 64.
+5309	Nomen clavis constat ex literis ASCII, cifris, hyphen, lineolis infimis vel punctis, ab 1 ad 64.
 5310	Hoc systema repositorium clavium tutum non offert; secretum igitur servatum non est.
 5311	Bibliotheca operum citatorum forma respondit, quam BookProof non legit.
-5312	Bibliotheca operum citatorum in hac sola machina legitur.
-5313	Programma bibliothecae operum citatorum in hac machina non respondet.
+5312	Bibliotheca operum citatorum in hoc solo computatro legitur.
+5313	Programma bibliothecae operum citatorum in hoc computatro non respondet.
 5314	Bibliotheca mea
 5315	Ea bibliotheca operum citatorum inter oblatas non est.
 5316	Clavi API Zotero nullam bibliothecam legere licet.
@@ -221,20 +221,20 @@
 5321	Connecte
 5322	Disjunge
 5323	Inspice denuo
-5324	Zotero in hac machina quaeritur…
-5325	Zotero currit, et bibliotheca ejus legi potest.
-5326	Zotero in hac machina non currit.
-5327	Incipe Zotero 7 vel recentius, deinde inspice denuo.
-5328	Zotero currit, sed alia programmata bibliothecam suam legere non sinit.
+5324	Zotero in hoc computatro quaeritur…
+5325	Zotero apertum est, et bibliotheca ejus legi potest.
+5326	Zotero in hoc computatro apertum non est.
+5327	Aperi Zotero 7 vel recentius, deinde inspice denuo.
+5328	Zotero apertum est, sed alia programmata bibliothecam suam legere non sinit.
 5329	In Zotero aperi Settings, elige Advanced et admitte “Allow other applications on this computer to communicate with Zotero”, deinde inspice denuo.
 5330	Haec redactio Zotero modo respondet, quem BookProof non legit.
 5331	Renova Zotero vel BookProof, deinde inspice denuo.
 5332	Aliud quiddam respondit, ubi Zotero auscultat.
-5333	Claude programma, quod portu 23119 utitur, vel Zotero denuo incipe, deinde inspice denuo.
-5334	BookProof ex Zotero in hac machina tantum legit nec bibliothecam tuam unquam mutat. Zotero disjuncto, omnes notitiae et citationes, quae jam in opere sunt, manent.
+5333	Claude programma, quod portu 23119 utitur, vel Zotero denuo aperi, deinde inspice denuo.
+5334	BookProof ex Zotero in hoc computatro tantum legit nec bibliothecam tuam unquam mutat. Zotero disjuncto, omnes notitiae et citationes, quae jam in opere sunt, manent.
 5335	Zotero connexum est.
 5336	Zotero disjunctum est; citationes servatae non mutatae sunt.
-5337	Zotero Desktop tantum in programmate machinae domesticae connecti potest.
+5337	Zotero Desktop tantum in programmate computatri mensalis connecti potest.
 5338	Bibliotheca
 5339	Collectio
 5340	Omnia membra
@@ -279,7 +279,7 @@
 5379	API Web Zotero disjunctum et clavis ejus sublata est; citationes servatae non mutatae sunt.
 5380	Nulla clavis API Web Zotero servata est. Connecte clave.
 5381	Connecte prius API Web Zotero.
-5382	API Web Zotero tantum in programmate machinae domesticae connecti potest.
+5382	API Web Zotero tantum in programmate computatri mensalis connecti potest.
 5383	Opus nullas notitias ex Zotero lectas habet.
 5384	In Zotero mutatae: {0}; non mutatae: {1}; in bibliotheca sua non jam exstantes: {2}; non lectae: {3}. Renova solas notitias mutatas uno actu, quem Revoca rescindit, substituit et caeteras, ut servatae sunt, retinet.
 5385	Notitiae operis

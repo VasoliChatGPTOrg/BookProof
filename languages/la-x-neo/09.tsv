@@ -12,7 +12,7 @@
 2412	Numeratio paginarum
 2413	Motus paginarum
 2414	Intervallum paginarum
-2415	Dispositio paginae amplior
+2415	Forma paginae amplior
 2416	Magnitudo chartae
 2417	Constituta paragraphorum imprimendarum
 2418	Forma PDF
@@ -25,7 +25,7 @@
 2425	Exporta normam imprimendi
 2426	Nova norma imprimendi
 2427	Serva normam imprimendi
-2428	Interpunctio ad normam redacta
+2428	Normalisatio interpunctionis
 2429	Repone optiones conversionis
 2430	Exemplaria capitis et calcis paginae
 2431	Divisiones capitum et sectionum
@@ -120,7 +120,7 @@
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} paginae
 2521	Margines praefiniti
 2522	Dexter
-2523	Dissertatio · ligata
+2523	Dissertatio · compacta
 2524	Summus
 2525	Lati
 2526	Inversi
@@ -143,7 +143,7 @@
 2543	Norma {0}; paginae: {1}, plagulae: {2} (latera plagularum: {3}).
 2544	Examen praeli
 2545	Monitum: {0}
-2546	Magnitudo vera ponit, quadrum densitatem suam recte indicare.
+2546	Magnitudo vera ponit quadrum densitatem suam recte indicare.
 2547	verso
 2548	Dispositio observationes habet: {0}.
 2549	Plagulis plicatis utrumque latus necessarium est, sed norma unum tantum latus imprimit.
@@ -180,7 +180,7 @@
 2580	Motus versi transversus
 2581	Rectificatio praeli pro verso: plagulam probatoriam imprime, metire quantum versum a recto distet, et distantiam contrariam inscribe. Valores positivi dextrorsum et deorsum movent, prout versum imprimitur.
 2582	Motus versi deorsum
-2583	Margo ligaturae
+2583	Margo compacturae
 2584	Insere lineam vacuam inter paragraphos
 2585	Altitudo lineae vacuae
 2586	Tolle paragraphos vacuas supervacaneas
@@ -206,9 +206,9 @@
 2606	In impressione non adhibetur, dum {0} valet
 2607	Exemplaria
 2608	Retine proportionem involucri
-2609	Imaginem substitutam areae textus salva proportione accommodat; si exstinctum est, imago aream implet. Propria libri pagina involucri ita imprimitur, ut liber eam conformat.
+2609	Imaginem substitutam areae textus salva proportione accommodat; si non valet, imago aream implet. Propria libri pagina involucri ita imprimitur, ut liber eam conformat.
 2610	Imago involucri substituta
-2611	Fasciculus PNG, JPEG, GIF vel WebP in hoc computatro, qui in sola impressione adhibetur: norma viam ejus servat, et imago neque in opus neque in EPUB exscribitur. “Involucrum libri” in officina edendi proprium libri involucrum mutat.
+2611	Fasciculus PNG, JPEG, GIF vel WebP in hac machina, qui in sola impressione adhibetur: norma viam ejus servat, et imago neque in opus neque in EPUB exscribitur. “Involucrum libri” in officina “Publicatio” proprium libri involucrum mutat.
 2612	Involucrum
 2613	Progressio per plagulam
 2614	Signa resecandi et plicandi
@@ -254,9 +254,9 @@
 2654	In impositione plurium paginarum adhibetur: quot paginae in utroque latere plagulae juxta se stent.
 2655	Series paginarum
 2656	In impositione plurium paginarum adhibetur: quot series paginarum in utroque latere plagulae stent.
-2657	Margo interior ligaturae
+2657	Margo interior compacturae
 2658	Locus marginis interioris
-2659	“In summo” marginem ligaturae margini summo cujusque paginae addit, pro libro vel pugillaribus in latere superiore ligatis.
+2659	“In summo” marginem compacturae margini summo cujusque paginae addit, pro libro vel pugillaribus in latere superiore compactis.
 2660	Margo praeli non imprimendus
 2661	Caput paginae praefinitum
 2662	Distantia capitis paginae
@@ -281,7 +281,7 @@
 2681	Tabulae datorum nunquam sine diserta electione dissolvuntur.
 2682	Divide voces longas
 2683	Margines praefiniti
-2684	Praefiniti usu recepti sunt, non canones chartae. Si latus redigitur, margines arbitrarii fiunt. Margo ligaturae lateri interiori additur, vel summo, si locus ejus ita constitutus est.
+2684	Praefiniti usu recepti sunt, non canones chartae. Si latus redigitur, margines arbitrarii fiunt. Margo compacturae lateri interiori additur, vel summo, si locus ejus ita constitutus est.
 2685	Auctor substitutus
 2686	Si vacuum est, metadata libri valent.
 2687	Auctor substitutus (ordo)

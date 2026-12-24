@@ -113,7 +113,7 @@
 1613	{0} classis est ex ipsius libri foliis stylorum; muta potius nomen classis in fonte.
 1614	Soli styli inusitati in BookProof creati deleri possunt. Duplica stylum importatum, ut apographum separatum administres.
 1615	Hic stylus in libro adhuc adhibetur. Applica illis paragraphis alium stylum, antequam eum deleas.
-1616	Usus stylorum verificari non potest, dum scripta exequenda vel XML illegibile ad eos remittere possunt.
+1616	Usus stylorum comprobari non potest, dum scripta exequenda vel XML illegibile ad eos remittere possunt.
 1617	{0}: {1}
 1618	{0} hereditarium a {1}
 1619	{0} declaratum
@@ -291,7 +291,7 @@
 1791	Textus ostensus ad correcturam
 1792	EPUB Recensionis
 1793	Inventa mutata sunt; repete “Inveni”.
-1794	Quaeritur… · in hoc computatro
+1794	Quaeritur… · in hac machina
 1795	{0} · {1} · locus congruens textus ostensi · {2} · fons {3}:{4}
 1796	{0} · {1} · locus congruens fontis {2}:{3}
 1797	Liber post investigationem textus ostensi mutatus est. Repete “Inveni”.
