@@ -4173,7 +4173,7 @@ RichContentText.ToggleTableHeaderColumn	పట్టిక హెడర్ న�
 RichContentText.ToggleTableHeaderRow	పట్టిక హెడర్ అడ్డు వరుసను ఆన్/ఆఫ్ చేయి
 RichContentText.ExistingLinkTargets	ప్రస్తుత డ్రాఫ్ట్‌లలో ఉన్న ID గమ్యాలు
 RichContentText.InsertOrEditLink	లింక్‌ను చొప్పించు లేదా సవరించు
-RichContentText.LinkEditingHelp	ఉన్న IDని ఎంచుకోండి, లేదా పుస్తకంలోని స్థానిక రిఫరెన్స్‌ను గానీ http, https, mailto లేదా tel URLను గానీ నమోదు చేయండి. అంతర్గత గమ్యాలను ప్రస్తుత డ్రాఫ్ట్‌లతో సరిచూస్తుంది. మార్పులు ఉమ్మడి డ్రాఫ్ట్, చర్యరద్దు చరిత్రను వాడతాయి.
+RichContentText.LinkEditingHelp	ఉన్న IDని ఎంచుకోండి, లేదా పుస్తకంలోని స్థానిక రిఫరెన్స్‌ను గానీ http, https, mailto లేదా tel URLను గానీ నమోదు చేయండి. అంతర్గత గమ్యాలను ప్రస్తుత డ్రాఫ్ట్‌ల ప్రకారం ధ్రువీకరిస్తుంది. మార్పులు ఉమ్మడి డ్రాఫ్ట్, చర్యరద్దు చరిత్రను వాడతాయి.
 RichContentText.LinkReference	లింక్ రిఫరెన్స్
 RichContentText.LinkReferencePlaceholder	#existing-id, chapter.xhtml#existing-id లేదా https://example.com
 RichContentText.ProfileDisallowsLinksHelp	కొత్త లేదా మార్చిన లింక్‌లను సక్రియ ధ్రువీకరణ ప్రొఫైల్ అనుమతించదు. ఉన్న లింక్‌ను, దాని టెక్స్ట్‌ను, రచయిత ఆట్రిబ్యూట్‌లను అలాగే ఉంచి తీసివేయవచ్చు.
