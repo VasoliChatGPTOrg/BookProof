@@ -2,7 +2,7 @@
 602	{0} — ebben a könyvben
 603	{0} — általános CSS-betűcsalád
 604	{0} — nincs telepítve
-605	Csak az aktív könyvforrás. A nézetképpontok az olvasási geometriát szabályozzák, nem a nyomtatott oldalszámokat vagy az exportált CSS-t.
+605	Csak az aktív könyvforrás. A nézetképpontok az olvasási geometriát szabályozzák, nem a nyomtatott oldalcímkéket vagy az exportált CSS-t.
 606	Nézet alkalmazása
 607	Könyv betűtípusa
 608	EPUB-tipográfia
@@ -265,7 +265,7 @@
 865	A borító a könyvben lévő JPEG-, PNG-, GIF-, WebP- vagy SVG-kép lehet.
 866	Adjon címet az új dokumentumnak.
 867	Adjon meg egy fájlnevet mappa nélkül, betűkkel, számjegyekkel, kötőjelekkel, aláhúzásjelekkel és pontokkal.
-868	Adja meg a nyomtatott oldalszámot.
+868	Adja meg a nyomtatott oldal címkéjét.
 869	Adjon címkét a bejegyzésnek.
 870	Válassza ki azt a dokumentumot vagy töredéket, amelyre a bejegyzés mutat.
 871	Hagyja meg a(z) {0} kiterjesztést, hogy a fájl megőrizze a típusát.

@@ -127,9 +127,9 @@
 4927	A fájl sérült: a(z) {0} hossza nem egyezik az archívumban megadottal.
 4928	A stílushoz egyetlen érvényes osztálynév szükséges.
 4929	Ez az osztály már egy másik elnevezett stílushoz tartozik.
-4930	Szövegtörzs
+4930	Törzsszöveg
 4931	Nem alkalmazható ({0}, itt: {1}): a kijelölt tartalmat ez a deklaráció szabályozza: {2} ({3}). Módosítsa azt a szabályt, vagy válasszon másik értéket.
-4932	A közvetlen formázáshoz szerkeszthető Revízió-EPUB szükséges.
+4932	A közvetlen formázáshoz szerkeszthető EPUB-revízió szükséges.
 4933	A kért érték ({0}, itt: {1}) nem oldható fel a támogatott CSS-modellben. Semmi sem változott.
 4934	A közvetlen formázás létrehozott stíluslapja („{0}”) a formázási parancsokon kívül módosult. A meglévő CSS-tartalma megmaradt.
 4935	A közvetlen formázás létrehozott stíluslapja („{0}”) sérült. További közvetlen formázás előtt javítsa a Kód nézetben, vagy állítsa vissza.
@@ -137,7 +137,7 @@
 4937	Bekezdésstílus alkalmazása előtt javítsa az XHTML-piszkozatot.
 4938	{0}. szintű címsor
 4939	A Revízió megváltozott a kép importálása közben. Az aktuális könyv és a piszkozatok megmaradtak.
-4940	Az elnevezett stílusok csak a revízió EPUB-ját módosíthatják.
+4940	Az elnevezett stílusok csak az EPUB-revíziót módosíthatják.
 4941	A(z) {0} dokumentumban XHTML head elem szükséges a stíluslap linkjéhez.
 4942	Kihagyva azok az átalakítások, amelyeknél a számított megjelenés nem lett volna megőrizhető.
 4943	Egyenértékű, szomszédos létrehozott span elemek egyesítése
