@@ -23,7 +23,7 @@
 2423	Profilu de impressione
 2424	Duplicare profilu de impressione
 2425	Esportare profilu de impressione
-2426	Novu profilu de impressione
+2426	Profilu de impressione novu
 2427	Salvare profilu de impressione
 2428	Normalizatione de puntuatione
 2429	Reponere optiones de conversione
@@ -92,7 +92,7 @@
 2492	Locu
 2493	Trasletterare
 2494	Iungere
-2495	Libru · strictu
+2495	Libru · istrictu
 2496	Libru · largu
 2497	Sine margines
 2498	Iosu
@@ -112,7 +112,7 @@
 2512	Ispeclare in paginas iuntas
 2513	Libru ispeclatu
 2514	Moderatu
-2515	Strictu
+2515	Istrictu
 2516	Normale
 2517	Susu / destra aut foras / iosu / sinistra aut intus. Sunt usos con nome, non normas de papiru: illos sex primos sunt illos de illa mostra de margines de Word.
 2518	Office 2003
@@ -143,22 +143,22 @@
 2543	Profilu {0}: paginas {1}, folias {2} (facies de folia {3}).
 2544	Proba ante impressione
 2545	Monitu: {0}
-2546	Illa mesura vera est iusta solu si illa tela dicet illu veru de sua densitate.
+2546	Illa mesura vera est iusta solu si illa tela dicet illu veru de sua desitate.
 2547	retro
 2548	Illa dispositione abet observationes: {0}.
-2549	Folias plicatas abent opus de ambas illas facies, sed illu profilu impremet solu una.
+2549	Folias plicatas abent opus de ambas illas facies, magis illu profilu impremet solu una.
 2550	ante
 2551	Illa impressione non abet paginas.
-2552	Illas margines de illu impressore non laxant in illa folia locu que se potet impremere.
+2552	Illas margines de illu impressore non laxant in illa folia locu qui se potet impremere.
 2553	Illas margines et illos motos de illu impressore et illos segnos de taliu non laxant locu pro illas paginas in ista folia. Elige una folia plus grande aut margines plus pittinnas.
 2554	Illas margines non laxant locu pro illu testu.
-2555	Illos motos de illu impressore portant illas paginas et suu estra taliu in illa margine de impressore de illa folia: con illos motos illas paginas abent opus de {0} × {1} mm, sed illu locu que se potet impremere est {2} × {3} mm. Fac plus pittinnos illos motos aut illas margines de impressore, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
+2555	Illos motos de illu impressore portant illas paginas et suu estra taliu in illa margine de impressore de illa folia: con illos motos illas paginas abent opus de {0} × {1} mm, magis illu locu qui se potet impremere est {2} × {3} mm. Fac plus pittinnos illos motos aut illas margines de impressore, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
 2556	Pagina {0} de {1}
-2557	Una pagina con suu estra taliu exit foras de illu locu que se potet impremere in illa folia.
-2558	Illa folia non potet portare istas paginas in sua mesura propria: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, sed illu locu que se potet impremere in illa folia est {2} × {3} mm. Elige una folia plus grande, menus paginas per facie, margines de impressore plus pittinnas aut menus estra taliu, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
+2557	Una pagina con suu estra taliu exit foras de illu locu qui se potet impremere in illa folia.
+2558	Illa folia non potet portare istas paginas in sua mesura propria: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, magis illu locu qui se potet impremere in illa folia est {2} × {3} mm. Elige una folia plus grande, menus paginas per facie, margines de impressore plus pittinnas aut menus estra taliu, aut fac capere illas paginas in illa folia; in mesura vera nulla re cambiat iscala.
 2559	Previsione de impressione se parat…
 2560	{0} %
-2561	Illas facies de folia non se potent mostrare: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, sed illa folia impremet {2} × {3} mm.
+2561	Illas facies de folia non se potent mostrare: illas paginas de una facie abent opus de {0} × {1} mm con suu estra taliu, magis illa folia impremet {2} × {3} mm.
 2562	Folia {0} de {1}, {2}
 2563	De unu quaternu de {0} paginas non se potent facere folias plicatas integras de quattor paginas. Elige unu multiplu de quattor.
 2564	Illu testu intrat in illu limbu que illu impressore non potet impremere, si illas paginas sunt impressas in papiru de sua mesura. Elige margines plus largas aut una folia plus grande.
@@ -198,7 +198,7 @@
 2598	In illa impressione: altura de linea {0} × illa mesura de tipu, altiata usque ad illu minimu
 2599	In illa impressione: nullu ispatiu inter paragrafos
 2600	In illa impressione: altura de linea {0} × illa mesura de tipu
-2601	Declarationes curtas de illu libru que conservant suu colore, per que illa impressione non illas dividet: {0}
+2601	Declarationes curtas de illu libru qui conservant suu colore, per que illa impressione non illas dividet: {0}
 2602	Alturas de linea de illu libru non comparatas con illu minimu, per que non pendent de illa mesura de tipu: {0}
 2603	Alturas de linea de illas reglas et istilos de illu libru altiatas usque ad illu minimu: {0}; illu libru illas conservat
 2604	In illa impressione: illu ispatiu ante et depost cata paragrafu
@@ -234,7 +234,7 @@
 2634	Tollere margines falsas repetitas
 2635	Familia generica solita
 2636	Cribrare colores
-2637	Cribrare flottantes
+2637	Cribrare natantes
 2638	Cribrare declarationes de tipu
 2639	Cribrare margines
 2640	Cribrare ispatios internos
@@ -247,13 +247,13 @@
 2647	Notas de pede
 2648	Rubrica de notas
 2649	Motu de ante in largu
-2650	Calibratione de impressore: movet illu ante de cata folia como se impremet, per compensare illu locu ubi illu impressore illu ponet. Valores positivos movent ad destra et iosu.
+2650	Calibratione de impressore: movet illu ante de cata folia como se impremet, per compesare illu locu ubi illu impressore illu ponet. Valores positivos movent ad destra et iosu.
 2651	Motu de ante in iosu
 2652	Paginas de ante con numeros romanos
 2653	Paginas in largu
-2654	Usatu per illa impositione in reticlu: quantas paginas istant una iuxta altra in cata facie de una folia.
+2654	Usatu de illa impositione in reticlu: quantas paginas istant una iusta altra in cata facie de una folia.
 2655	Paginas in altu
-2656	Usatu per illa impositione in reticlu: quantas filas de paginas istant in cata facie de una folia.
+2656	Usatu de illa impositione in reticlu: quantas filas de paginas istant in cata facie de una folia.
 2657	Margine de ligatura
 2658	Locu de margine de ligatura
 2659	Susu adiunget illa margine de ligatura ad illa margine de susu de cata pagina, pro unu libru aut unu cumulu de folias ligatu in suu limbu altu.
@@ -271,7 +271,7 @@
 2671	solitu {0}
 2672	{0} de illa machina de exitu
 2673	Profilu de machina de intrata
-2674	Como se legunt illas unitates de illa fonte que pendent de illa machina.
+2674	Como se legunt illas unitates de illa fonte qui pendent de illa machina.
 2675	Cognoscere formas de italicu
 2676	Conservare ligaturas Unicode
 2677	Tenere rubricas con paragrafu sequente

@@ -1,14 +1,14 @@
 3601	in hoc exemplo nihil congruit
 3602	{0} · {1} · {2}: {3}
 3603	Congruentia
-3604	Confirma locum operis comparatum ordinis electi eandem sententiam significare atque locum alterius rationis numerandi eiusdem operis, et adde argumentum, quod inspexisti. Locus ex ratione alius operis ut locus similis refertur et separatim enumeratur.
+3604	Confirma locum operis comparatum ordinis electi eundem scripti locum significare atque locum alterius rationis numerandi eiusdem operis, et adde argumentum, quod inspexisti. Locus ex ratione alterius operis ut locus similis refertur et separatim enumeratur.
 3605	Ratio congruens
 3606	Locus congruens
 3607	Argumentum (concordantia, editio, pagina)
 3608	Confirma congruentiam
 3609	Tolle congruentiam
 3610	Ostende in sua area
-3611	Ostende in quoque exemplo
+3611	Ostende in singulis exemplis
 3612	Prius elige ordinem comparationis.
 3613	Dum comparatio editionum aperta est, inceptum mutatum est. Aperi eam iterum.
 3614	{0} post comparationem mutatum est; itaque nihil in eo actum est.
@@ -26,7 +26,7 @@
 3626	Hoc documentum XHTML cum praenomine spatii nominum scribit; index operum in eo solo documento inseri potest, quod spatio nominum XHTML usitato utitur.
 3627	Nullum documentum ordinis legendi, quod mutari possit, liber habet, ubi index operum ponatur.
 3628	Ratio testimoniorum “{0}” indicem operum non definit. Delige rationem, quae eum habeat.
-3629	Pone locum scribendi in scripto particulae aut alius membri, extra tesseram et vinculum, ut testimonium addas.
+3629	Pone locum scribendi in scripto particulae aut alterius membri, extra tesseram et vinculum, ut testimonium addas.
 3630	Locus scribendi intra aliud testimonium est. Pone eum ante id aut post id.
 3631	Hoc documentum in ordine legendi (spina) non est; itaque testimonium in eo positum neque numerum acciperet neque in indice operum esset. Adde testimonium in documento ordinis legendi.
 3632	Adhibe aut abice adversaria documenti {0}, priusquam testimonia redintegres; nam id documentum ita rescribitur.
@@ -38,7 +38,7 @@
 3638	Ratio testimoniorum “{0}” in inceptum importata legi non potest: {1} Delige aliam; testimonia in libro eadem manent.
 3639	Ut testimonia inter se distinguantur, saepius scribenda sunt, quam licet (numerus summus: {0}).
 3640	Ratio testimoniorum aut fasciculus linguae eius plura elementa habet, quam licet (numerus summus: {0}), aut altius alia in aliis ponit (gradus summus: {1}).
-3641	Notitia operum ID “{0}” plus semel continet.
+3641	Notitia operum ID “{0}” plus quam semel continet.
 3642	“{0}” hac ratione vacuum scribitur, quia notitia eius deest.
 3643	Nullus fasciculus linguae testimoniorum huic linguae respondet: {0}.
 3644	Nullus fasciculus linguae testimoniorum vocabulum “{0}” definit; nihil pro eo scribitur.
@@ -72,7 +72,7 @@
 3672	Appellationes eiusdem loci
 3673	Confirma par electum
 3674	Nulla alia appellatio hoc loco est
-3675	Confirma locum similem alius operis
+3675	Confirma locum similem alterius operis
 3676	Tolle locum similem
 3677	Relatum est: {0} loco {1} in alio opere simile est. Iusso “Rescinde” tollitur.
 3678	Similitudo locorum {0} et {1} sublata est. Iusso “Rescinde” restituitur.
@@ -85,7 +85,7 @@
 3685	Tesseract OCR in hac machina non est; itaque paginae sine scripto legi non possunt.
 3686	Linguae OCR ad paginas sine scripto legendas (notae Tesseract, velut deu+lat)
 3687	“{0}” non est enumeratio notarum Tesseract, qualis est deu+lat; nihil importatum est.
-3688	Tesseract has linguas OCR non didicit: {0}. Adde quae desunt, aut linguas OCR muta vel dele; nihil importatum est.
+3688	Tesseract has linguas OCR non didicit: {0}. Adde, quae desunt, aut linguas OCR muta vel dele; nihil importatum est.
 3689	Nullae linguae OCR datae sunt; itaque paginae sine scripto lectae non sunt.
 3690	Adde in loco scribendi
 3691	Importa signa recognitionis
@@ -137,12 +137,12 @@
 3737	Divisiones paginarum impressarum
 3738	Structura particularum
 3739	Interpunctio
-3740	Structura sententiae
+3740	Structura significandi
 3741	Figura
 3742	Scriptum
 3743	Mutatum
 3744	Scriptum congruens diversas tesseras membrorum habet. Munus eius mutatum est; quid auctor voluerit, etiam nunc iudicandum est.
-3745	Fons CSS insertus in eadem re differt. Fieri potest, ut quod oculis apparet idem sit.
+3745	Fons CSS insertus in eadem re differt. Fieri potest, ut quod oculis apparet, idem sit.
 3746	Nota ima recognitionis neque in notis neque in scripto continuo exemplaris parem habet. Coniunctio sua sponte facta iudicanda est.
 3747	Nota ima exemplaris neque in notis neque in scripto continuo recognitionis parem habet. Coniunctio sua sponte facta iudicanda est.
 3748	Nota ima intra fasciculum suum aut in alium fasciculum mota est; par eius ex scripto et mentione invenitur, et si quid in ea mutatum est, hic ostenditur. Coniunctio sua sponte facta iudicanda est.
@@ -151,7 +151,7 @@
 3751	Mentio notae imae coniunctae in alio scripto est.
 3752	Mentio notae imae coniunctae alium numerum aut aliam appellationem habet.
 3753	Scriptum notae imae coniunctae differt.
-3754	Tesserae sententiae, lingua, munera, metae vinculorum in scripto congruenti differunt. Iudicandum est, num inter se respondeant et quid valeant.
+3754	Tesserae significandi, lingua, munera, metae vinculorum in scripto congruenti differunt. Iudicandum est, num inter se respondeant et quid valeant.
 3755	In scripto eodem litterae crassae, inclinatae, supra aut infra scriptae non aeque patent.
 3756	Recognitio divisionem paginae impressae habet, cui nulla in exemplari respondet. Coniunctio sua sponte facta iudicanda est.
 3757	Divisioni paginae impressae in exemplari nulla in recognitione respondet. Coniunctio sua sponte facta iudicanda est.
@@ -161,9 +161,9 @@
 3761	Particula divisa est: scriptum congruens intra unam particulam exemplaris finem particulae recognitionis transit. Fines rei per se non numerantur.
 3762	Hoc loco sola interpunctio differt. Inde non apparet, utra forma recta sit.
 3763	In notis aut notitia libri cognoscendis discrepantia reperta est. Coniunctio sua sponte facta et quid ea valeat iudicandum est.
-3764	Classes aut declarationes figurarum intra versum in scripto congruenti differunt. Fieri potest, ut quod oculis apparet idem sit.
-3765	Fons CSS differt. Fieri potest, ut quod oculis apparet idem sit.
-3766	Scriptum differt. Cur differat et utrum rectum sit, iudicandum est.
+3764	Classes aut declarationes figurarum intra versum in scripto congruenti differunt. Fieri potest, ut quod oculis apparet, idem sit.
+3765	Fons CSS differt. Fieri potest, ut quod oculis apparet, idem sit.
+3766	Scriptum differt. Cur differat et num rectum sit, iudicandum est.
 3767	Verba in altero tantum libro sunt. BookProof ea omissa esse sua sponte suspicatur; fieri potest, ut consulto addita aut deleta sint.
 3768	{0} · {1}
 3769	{0} · mutationes: {1}
@@ -174,7 +174,7 @@
 3774	Conspectus mutationum. {0}
 3775	Delige signum, ut mutationem reperias.
 3776	In conspectu nulla mutatio ostenditur.
-3777	Supra: exemplar. Infra: recognitio. Signa plena scriptum mutatum tegunt; signa cava ancorae insertionum aut deletionum sunt. Lineae mutationem electam coniungunt. Signa obliqua iudicata sunt. Preme ordinem signorum, ut proximam mutationem conspicuam eligas. Sagittae ordine comparationis movent; Home/End ad primam et postremam mutationem ducunt; Enter ad electam redit. Signa densa alia alia tegere possunt; clavibus omnes mutationes conspicuas adire potes. Adversaria suspensa omittuntur.
+3777	Supra: exemplar. Infra: recognitio. Signa plena scriptum mutatum tegunt; signa cava ancorae insertionum aut deletionum sunt. Lineae mutationem electam coniungunt. Signa obliqua iudicata sunt. Preme ordinem signorum, ut proximam mutationem conspicuam eligas. Sagittis ordine comparationis moveris; Home/End ad primam et postremam mutationem ducunt; Enter ad electam redit. Signa densa alia alia tegere possunt; clavibus omnes mutationes conspicuas adire potes. Adversaria suspensa omittuntur.
 3778	{0} / {1} · {2}
 3779	Mutatio {0} ex {1}: {2}; {3}.\nExemplar: {4}\nRecognitio: {5}
 3780	 · pagina {0}
@@ -184,7 +184,7 @@
 3784	Iudicata
 3785	Praetermissa
 3786	Genus mutationis
-3787	Discrepantia inspecta
+3787	Discrepantia observata
 3788	Consilium — iudicandum est
 3789	Genera mutationum et argumenta
 3790	Conspectus argumentorum receptorum, qui legi tantum potest. Verba fortasse omissa iudicanda sunt. Mutationes conformationis intra versum et fontis CSS non demonstrant mendum oculis apparere. In particulis fines fasciculorum neglegentur. Scriptum et structura fines comparationis electos sequuntur; reperta de paginis, notis, notitia libri quoque insunt. Adversaria suspensa omittuntur.
@@ -271,7 +271,7 @@
 3871	Additum
 3872	Optiones · Totum scriptum
 3873	Optiones · Notae
-3874	Scriptum cum sententia
+3874	Scriptum cum significatione
 3875	Discrepantiae fontis
 3876	Verba scripti
 3877	Aperi exemplar et recognitionem, ut genera mutationum inspicias.

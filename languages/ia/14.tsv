@@ -3,7 +3,7 @@
 3903	Nulle cambiamento seligite
 3904	Pendente
 3905	Precedente cambiamento visibile ({0})
-3906	Copia le texto del Original in le revision (Original → Revision); le Original nunquam cambia.
+3906	Copia le texto del Original in le Revision (Original → Revision); le Original nunquam cambia.
 3907	Restaurar original
 3908	Examinate
 3909	Ligar le rolamento de Codice e Designo
@@ -18,7 +18,7 @@
 3918	Optiones de synchronisation
 3919	A=A
 3920	Cambiamentos: {0} · processamento local
-3921	Le cambiamento seligite non ha plus un ancora unic in le original. Selige un cambiamento actual.
+3921	Le cambiamento seligite non ha plus un ancora unic in le Original. Selige un cambiamento actual.
 3922	Le navigation in un fonte seligite es sequite automaticamente.
 3923	Le positiones resta independente usque a Synchronisar ora.
 3924	Sync {0} · {1}
@@ -27,14 +27,14 @@
 3927	Le pannellos synchronisate monstra immediatemente le passage del pannello directive.
 3928	Examinate: {0} / {1}
 3929	Elige un destination .json pro le reporto de examine del comparation.
-3930	Le reporto de examine del comparation debe usar un percurso differente de illos del original, del revision, del PDF e del projecto.
+3930	Le reporto de examine del comparation debe usar un percurso differente de illos del Original, del Revision, del PDF e del projecto.
 3931	Le comparation ha cambiate durante le selection del destination; exporta de novo le reporto de examine.
 3932	Reporto de examine exportate: differentias: {0} (non resolvite: {1}, examinate: {2}, saltate: {3}, restaurate: {4}).
 3933	Files fonte differente: {0}.
 3934	Le fontes XHTML e CSS es identic.
 3935	Cambiamento 1 de 24 · Correction OCR
 3936	Excambiar pannellos de texto
-3937	Applicar correction e sequer
+3937	Applicar correction e sequente
 3938	Comparar notas al pede e notas final
 3939	Comparar texto principal
 3940	Comparar texto principal e notas al pede
@@ -44,11 +44,11 @@
 3944	Aperi un original e un revision pro comparar le contento.
 3945	Restaurar le texto original del cambiamento seligite
 3946	Selige primo un cambiamento visibile.
-3947	Alternar gruppamento de Cambiamentos per file
-3948	Alternar ignorar tractos de union conditional in le comparation
-3949	Alternar ignorar spatios blanc in le comparation
-3950	Alternar includer texto celate in le comparation
-3951	Alternar stato examinate
+3947	Activar o disactivar gruppamento de Cambiamentos per file
+3948	Ignorar o considerar tractos de union conditional in le comparation
+3949	Ignorar o considerar spatios blanc in le comparation
+3950	Includer o excluder texto celate in le comparation
+3951	Marcar o dismarcar como examinate
 3952	Comparar fontes XHTML e CSS
 3953	Aperi un Original e un revision pro comparar lor fontes.
 3954	Acceptar le Revision pro le cambiamento seligite
@@ -66,7 +66,7 @@
 3966	Examinar cambiamentos seligite
 3967	Reporto de examine del comparation
 3968	Cambiamento {0} saltate; illo resta non examinate e le libros non ha cambiate.
-3969	Le cambiamento seligite non ha un decision a rader.
+3969	Le cambiamento seligite non ha un decision a remover.
 3970	Le cambiamento {0} es de novo non resolvite; le libros conserva omne modification.
 3971	Selige un o plure cambiamentos in le lista Cambiamentos; Ctrl o Shift adde al selection.
 3972	Aperi ambe libros e attende le fin del comparation ante exportar le reporto de examine.
@@ -220,7 +220,7 @@
 4120	Deler fila del tabella
 4121	Modificar legenda del figura
 4122	Modificar legenda del tabella
-4123	Etiquetta del ligamine de retorno
+4123	Etiquetta de retorno
 4124	Texto del nota al pede
 4125	Crea o modifica insimul le referentia, le corpore e le ligamines de retorno reciproc del nota. Schizzos pendente valide es primo applicate como un passo de Disfacer separate. Formatation in linea e IDs existente es preservate.
 4126	Le numeros seque le ordine de lectura del spina; un nota con plure referentias conserva un sol numero e su ligamines de retorno lo monstra. Dismarca un fila pro conservar su etiquetta. Symbolos sin cifras nunquam es cambiate.
@@ -269,8 +269,8 @@
 4169	Operation de tabella
 4170	Filas
 4171	Tabella con filas: {0}, columnas: {1}; le cellula seligite comencia al fila {2}, columna {3}.
-4172	Alternar columna de capite del tabella
-4173	Alternar fila de capite del tabella
+4172	Activar o disactivar columna de capite del tabella
+4173	Activar o disactivar fila de capite del tabella
 4174	Destinationes ID existente in le schizzos actual
 4175	Inserer o modificar ligamine
 4176	Elige un ID existente o scribe un referentia local del libro o un URL http, https, mailto o tel. Destinationes interne es validate contra le schizzos actual. Le cambiamentos usa le schizzo commun e le chronologia de Disfacer.

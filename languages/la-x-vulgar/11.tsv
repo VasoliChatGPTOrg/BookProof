@@ -1,6 +1,6 @@
-3001	Illu proiectu continet una voce de archivu duplicata: {0}
-3002	Illu proiectu continet una via de archivu non canonica: {0}
-3003	Illu proiectu apertu est plus grande de illu limite de mesura.
+3001	Illu proiectu continet una voce de arcivu duplicata: {0}
+3002	Illu proiectu continet una via de arcivu non canonica: {0}
+3003	Illu proiectu sine compressione est plus grande de illu limite de mesura.
 3004	Illu manifestu de illu proiectu continet unu campu duplicatu: {0}
 3005	Illu manifestu de illu proiectu non est compatibile aut est male formatu in {0}. Illu proiectu non fuit apertu et non fuit mutatu.
 3006	Illa correspondentia de paginas de illu proiectu continet una ancora de calibratione nulla. Illu proiectu non fuit apertu et non fuit mutatu.
@@ -40,9 +40,9 @@
 3040	Istu glossariu ia continet istu vocablu pro illa lingua selecta.
 3041	Voces de esportare: {0}.
 3042	Istu glossariu non abet voces de esportare.
-3043	Duplicatas in carta: {0}. Voces presentes: {1}. Voces novas: {2}.
+3043	Duplicatas in carta: {0}. Voces qui ia sunt: {1}. Voces novas: {2}.
 3044	Lingua {0} · {1} · voces: {2}
-3045	Nova voce
+3045	Voce nova
 3046	Tollere voce
 3047	Ambitu de glossariu
 3048	Vocablu
@@ -106,7 +106,7 @@
 3106	Acceptatu
 3107	Ignoratu
 3108	Consilios
-3109	Elige illu cambiu de applicare ad illa observatione selecta et ad illas observationes que concordant con illa.
+3109	Elige illu cambiu de applicare ad illa observatione selecta et ad illas observationes qui concordant con illa.
 3110	Nullu consiliu de proba selectu
 3111	Panellu de observationes de lingua
 3112	Non solutu
@@ -128,7 +128,7 @@
 3128	{0} · {1} · {2} · {3}
 3129	Sessione · {0} · {1} in {2}
 3130	Corrigere una parabola iscripta
-3131	Elige una meta que finit con .bookproofdict.
+3131	Elige una meta qui finit con .bookproofdict.
 3132	Concordantia inter subiectu et verbu in «{0}». Verbu propositu «{1}».
 3133	Elige una carta de glossariu BookProof sustenta.
 3134	Elige pro illu glossariu una meta altra de illu proiectu et de suas fontes.
@@ -154,7 +154,7 @@
 3154	Se attendet testu validu de revisione per probare.
 3155	Ista observatione ia est acceptata aut ignorata.
 3156	Illu originale et illu PDF sunt solu pro lectura. Vade ad illa observatione in illa revisione per corrigere aut ignorare illa.
-3157	Ignorare totos
+3157	Ignorare totas
 3158	Ignorare una vice
 3159	Primu selige una observatione de lingua.
 3160	Proba viva
@@ -175,21 +175,21 @@
 3175	cata mutatione est applicata
 3176	minutas mutatas: {0}; esportare illas applicat
 3177	illos resultatos describunt illa revisione confirmata, non illas minutas mutatas: {0}
-3178	errores que serrant illa esportatione: {0}
+3178	errores qui serrant illa esportatione: {0}
 3179	presente, sine errores et monitos
 3180	errores: {0}; illu profilu permittet illa esportatione
 3181	abet fallitu: {0}
-3182	aduc non abet cursu
+3182	non aduc abet cursu
 3183	vecla; curre illa de novo
 3184	presente, monitos: {0}
 3185	Attentione
 3186	Serrat esportatione
 3187	Paratu
-3188	Illa esportatione est possibile. Causas que demandant attentione: {0}.
-3189	Illa esportatione est serrata. Causas que illa serrant: {0}.
+3188	Illa esportatione est possibile. Causas qui demandant attentione: {0}.
+3189	Illa esportatione est serrata. Causas qui illa serrant: {0}.
 3190	Probas de publicatione
 3191	Paratu pro publicare
-3192	Que abet illa revisione et de que aduc abet opus illa sua esportatione. Illas causas que serrant arrestant illa esportatione EPUB; illas altras meritant unu visu ante de publicare. Ic nulla re se mutat.
+3192	Que abet illa revisione et de que aduc abet opus illa sua esportatione. Illas causas qui serrant arrestant illa esportatione EPUB; illas altras meritant unu visu ante de publicare. Ic nulla re se mutat.
 3193	Illa publicatione est parata pro esportare.
 3194	{0} · {1}: {2}
 3195	Solvere selectu
@@ -227,7 +227,7 @@
 3227	Illu incaustu super «{0}» fuit apertu.
 3228	Pinna
 3229	Grafiu
-3230	Illu incaustu super «{0}» fuit tollitu; Disfacere illu tornat.
+3230	Illu incaustu super «{0}» fuit tollitu; Disfacere illu restaurat.
 3231	Testu suttu illu incaustu
 3232	Ordinationes de pinna et de pinnellu
 3233	Largura de linea
@@ -237,9 +237,9 @@
 3237	Incaustu
 3238	Pittaciu de pagina
 3239	Paginas de fonte
-3240	Illu libru non abet lista de paginas; illas paginas venent de suos segnos de pagina.
-3241	Illas paginas venent de illa lista de paginas de illu libru.
-3242	Voces de lista de paginas que non ducent ad nullu locu et non se mostrant: {0}.
+3240	Illu libru non abet lista de paginas; illas paginas veniunt de suos segnos de pagina.
+3241	Illas paginas veniunt de illa lista de paginas de illu libru.
+3242	Voces de lista de paginas qui non ducent ad nullu locu et non se mostrant: {0}.
 3243	Cribrare segnaclos
 3244	Segnaclos
 3245	«{0}» fuit annotatu; illu libru non est mutatu.

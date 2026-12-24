@@ -17,7 +17,7 @@
 1217	Mostrare solu consilios de validatione
 1218	Currere EPUBCheck
 1219	EPUBCheck non est inclusu in ista versione. Illas probas internas de BookProof non sunt EPUBCheck et numquam dant suu resultatu; curre EPUBCheck separatamente ante de publicare.
-1220	Annullare illa validatione que curret
+1220	Annullare illa validatione qui curret
 1221	Nulla validatione curret.
 1222	Applicare formatura in linea copiata
 1223	Grassu
@@ -43,7 +43,7 @@
 1243	Letteras in bassu
 1244	Letteras in altu
 1245	LETTERAS GRANDES
-1246	Primu selige unu paragrafu de revisione que se potet iscribere.
+1246	Primu selige unu paragrafu de revisione qui se potet iscribere.
 1247	Primu selige illu testu de formare.
 1248	Lineola asconsa insertata in illa minuta.
 1249	Linea per mediu
@@ -105,7 +105,7 @@
 1305	Lineola longa (—)
 1306	Lineola media (–)
 1307	Virgulettas curvas anglicas
-1308	Illos istilos que ia sunt conservant sua tessera semantica. Fac unu istilu novu per eligere altra tessera.
+1308	Illos istilos qui ia sunt conservant sua tessera semantica. Fac unu istilu novu per eligere altra tessera.
 1309	Familia de tipu
 1310	Mesura (em, pt, px, %)
 1311	Passa de super per previdere · Pulsa per applicare
@@ -155,7 +155,7 @@
 1355	Ante
 1356	Mundatura prudente
 1357	Adunare formatura generata
-1358	Totu EPUB
+1358	EPUB integru
 1359	Previde illa mundatura de istilos generatos in illu ambitu electu. Istilos de autore, semantica et testu se conservant. Casos dubiosos se saltant. Illu modu de refactione proponet istilos con nome et semper demandat permissu.
 1360	Modu de melioratione
 1361	Illa previsione de melioratione se parat…
@@ -232,8 +232,8 @@
 1432	Adiungere
 1433	{0} — pugnat con {1}
 1434	Adiungere como copia
-1435	Cata definitione se validat ante que se mutat alicuna re. Illas definitiones que pugnant comintiant como copias con una classe nova, et illos istilos que ia sunt remanent; Cambiare conservat illa classe que ia est et suas referentias. Illa importatione est unu passu de Disfacere.
-1436	Cambiare illa definitione que ia est
+1435	Cata definitione se validat ante que se mutat alicuna re. Illas definitiones qui pugnant comintiant como copias con una classe nova, et illos istilos qui ia sunt remanent; Cambiare conservat illa classe qui ia est et suas referentias. Illa importatione est unu passu de Disfacere.
+1436	Cambiare illa definitione qui ia est
 1437	Saltare
 1438	Casos de {0}
 1439	Classes
@@ -241,7 +241,7 @@
 1441	Illu libru non abet classes.
 1442	Tropare casos…
 1443	Vadere ad primu usu
-1444	Cata classe de illu libru: de ubi venit, illas reglas que illa nominant, quantas vices est usata et que facet in suu primu usu.
+1444	Cata classe de illu libru: de ubi venit, illas reglas qui illa nominant, quantas vices est usata et que facet in suu primu usu.
 1445	Mutare definitione…
 1446	Nulla folia de istilos de illu libru definit ista classe.
 1447	Illu catalogu de istilos non abet istilu pro ista classe: se emendat in sua folia de istilos.
@@ -254,15 +254,15 @@
 1454	{0} · usos: {1} · documentos: {2}
 1455	{0} · {1}:{2}
 1456	{0} · {1}:{2} · intus in {3}
-1457	Reglas que nominant illa classe
+1457	Reglas qui nominant illa classe
 1458	Esportare
 1459	Illas definitiones segnatas se iscribunt con suos selectores, unitates et valores CSS in una biblioteca con versione, que altros libros potent importare. Illu libru non se mutat.
 1460	Definitiones de istilu esportatas ad {1}: {0}.
 1461	Adunare
-1462	Istilos que definiunt illa ipsa tessera con illas ipsas proprietates comintiant segnatos. Rubricas, citatos et altros officios remanent separatos si tu non illos segnas.
+1462	Istilos qui definiunt illa ipsa tessera con illas ipsas proprietates comintiant segnatos. Rubricas, citatos et altros officios remanent separatos si tu non illos segnas.
 1463	Istilos de adunare con illu
-1464	Referentias que vadunt ad illu istilu que remanet: {0}; definitiones que exeunt de illu catalogu: {1}.
-1465	Istilu que remanet
+1464	Referentias qui vadunt ad illu istilu qui remanet: {0}; definitiones qui exeunt de illu catalogu: {1}.
+1465	Istilu qui remanet
 1466	Nome
 1467	Aduc non usatu in istu libru.
 1468	CSS de libru
@@ -283,15 +283,15 @@
 1483	Referentias de cambiare: {0}; conservatas: {1}.
 1484	Con istilu
 1485	{0} (illu istilu presente usat {1})
-1486	Renova illu istilu comune {0} ({1}) de illos paragrafos selectos: {2}. Elementos que illu usant in totu illu libru: {3}. Vadunt in illu istilu solu illas proprietates locales segnatas; campos mistos abent opus de unu valore esplicitu. Valores locales independentes remanent. Annullare laxat illu libru como est.
+1486	Renova illu istilu comune {0} ({1}) de illos paragrafos selectos: {2}. Elementos qui illu usant in totu illu libru: {3}. Vadunt in illu istilu solu illas proprietates locales segnatas; campos mistos abent opus de unu valore esplicitu. Valores locales independentes remanent. Annullare laxat illu libru como est.
 1487	Illu libru fuit mutatu dum illu usu de istilu erat apertu; aperi Usu de istilu de novo.
-1488	{0} · paragrafos que illu usant: {1}
+1488	{0} · paragrafos qui illu usant: {1}
 1489	Contat cata elementu de illu libru confirmatu qui portat illa classe de cata istilu, con usos in linea et elementos con plus de una classe. Unu paragrafu sine classe de istilu usat illu istilu solitu de sua tessera.
 1490	Istu istilu non est usatu in illu libru.
 1491	{0} — usos: {1}
 1492	Usu de istilu apertu in {0}, paragrafu {1}.
 1493	{0} · paragrafu {1} · <{2}> {3}
-1494	Elementos que illu usant in istu libru: {0}; salvare illos mutat totos.
+1494	Elementos qui illu usant in istu libru: {0}; salvare illos mutat totos.
 1495	Definitiones de istilu importatas de {1}: {0}; Disfacere illas tollet.
 1496	Istilos adunatos in {1}: {0}; referentias motas: {2}. Disfacere totu restaurat.
 1497	Illu iudiciu de gustu\nUnu istilu con nome conservat tuu libru uniforme.

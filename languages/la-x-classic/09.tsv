@@ -33,8 +33,8 @@
 2433	Constituta scidae
 2434	Magnitudo scidae
 2435	Serva figuras fontis
-2436	Spatium post in impressione
-2437	Spatium ante in impressione
+2436	Spatium sequens in impressione
+2437	Spatium antecedens in impressione
 2438	Investigatio indicis capitum
 2439	Locus indicis capitum
 2440	Commutatio litterarum
@@ -97,7 +97,7 @@
 2497	Sine marginibus
 2498	Imus
 2499	Nonae partes antiquae
-2500	Proprium
+2500	Proprii
 2501	Margines proprii…
 2502	Margines proprii non latiores sunt quam {0:0.###} {1}. Delige alios margines paratos, ut latera eorum mutes.
 2503	Summus {0:0.###} · dexter {1:0.###} · imus {2:0.###} · sinister {3:0.###} {4}
@@ -110,7 +110,7 @@
 2510	{0} · {1}
 2511	{0} mm
 2512	Inverte in paginis adversis
-2513	Liber adversus
+2513	Liber · adversi
 2514	Modici
 2515	Angusti
 2516	Communes
@@ -131,7 +131,7 @@
 2531	Membra libri impressionis causa mutata: {0} (scriptum {1}, structura {2}, figura {3}).
 2532	Nihil huic impressioni obstat.
 2533	Reperta explorationis
-2534	Quid impressio huius recognitionis cum norma praesenti contineat et quid aliter imprimi debeat, atque liber et norma postulant. Nihil mutatur.
+2534	Quid impressio huius recognitionis cum norma praesenti contineat et quid non ita imprimi potuerit, ut liber et norma postulant. Nihil mutatur.
 2535	Adde indiciis scriptum libri
 2536	Nota: {0}
 2537	Iusso “Exporta PDF” paginae libri scribuntur.
@@ -144,10 +144,10 @@
 2544	Exploratio impressionis
 2545	Monitum: {0}
 2546	Vera magnitudo recta est, si tabula lucens densitatem suam vere indicat.
-2547	aversa
+2547	latus aversum
 2548	Dispositio reperta habet: {0}.
 2549	Scidae plicatae utroque latere egent, sed norma unum tantum latus imprimit.
-2550	prior
+2550	latus prius
 2551	Impressio nullas paginas habet.
 2552	Margines machinae nullum spatium imprimendum in scida relinquunt.
 2553	Margines et declinatio machinae et signa resecandi nullum locum paginis in hac scida relinquunt. Delige scidam maiorem aut margines minores.
@@ -266,7 +266,7 @@
 2666	Collocatio paginarum
 2667	Recessus primi versus
 2668	Inscriptio indicis verborum
-2669	Inscriptio indicis verborum impressi, qui in libro partem suam non habet et post ultimum documentum stat. Index in parte libri suam inscriptionem servat. Si nihil constitutum est, inscriptio est verbum lingua impressionis indicem significans. Vacuum nullam inscriptionem imprimit.
+2669	Inscriptio indicis verborum impressi, qui in libro partem suam non habet et post ultimum documentum stat. Index in parte libri suam inscriptionem servat. Si nihil constitutum est, inscriptio est verbum lingua impressionis indicem significans. Si vacuum est, nulla inscriptio imprimitur.
 2670	{0} ex CSS libri
 2671	usitatum {0}
 2672	{0} ex instrumento

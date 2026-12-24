@@ -55,7 +55,7 @@
 5155	Remover {0} del projecto?
 5156	Actualisar registros ab Zotero
 5157	Altor de linea
-5158	Elige un libro original o PDF con que comparar le revision
+5158	Elige un libro original o PDF con que comparar le Revision
 5159	Modification
 5160	Comparation
 5161	Lectura
@@ -194,7 +194,7 @@
 5294	Le formatation in linea copiate contine un marca non supportate.
 5295	Cata fila de reimplaciamento require exactemente tres columnas separate per tabulationes.
 5296	Le parola {0} ha reimplaciamentos in conflicto pro {1}.
-5297	Designa sur un paragrapho pro adder tinta.
+5297	Designa super un paragrapho pro adder tinta.
 5298	Scribe un lingua valide, un parola fonte e un reimplaciamento usabile.
 5299	Parolas a ligar debe esser non vacue e sin spatios blanc.
 5300	Scribe un termino non vacue que contine litteras.
@@ -206,7 +206,7 @@
 5306	Elige un etiquetta de lingua valide pro correctiones de virgulettas, ligation de parolas o OCR.
 5307	Le magazin de contrasignos del systema ha refusate le demanda o ha fallite.
 5308	Le magazin de contrasignos del systema non ha respondite a tempore.
-5309	Le nomine de un datos de accesso consiste de 1 a 64 litteras ASCII, cifras, tractos de union, sublineas o punctos.
+5309	Un nomine de datos de accesso consiste de 1 a 64 litteras ASCII, cifras, tractos de union, sublineas o punctos.
 5310	Iste systema non offere un magazin secur de contrasignos, dunque le secreto non ha essite conservate.
 5311	Le bibliotheca de referentias ha respondite in un forma que BookProof non lege.
 5312	Le bibliotheca de referentias del scriptorio es legite solmente ab iste computator.
@@ -215,7 +215,7 @@
 5315	Iste fornitor non offere ille bibliotheca de referentias.
 5316	Le clave API de Zotero non ha le permission de leger alcun bibliotheca.
 5317	Un clave API de Zotero consiste solmente de litteras e cifras.
-5318	Zotero ha refusate le clave API. Illo non es inviate de novo usque vos vos connecte con un clave valide.
+5318	Zotero ha refusate le clave API. Illo non es inviate de novo usque a que vos connecte con un clave valide.
 5319	Zotero ha demandate que BookProof attende ante demandar de novo. Retenta in alcun minutas.
 5320	Le API web de Zotero non pote esser attingite. Controla le connexion a Internet.
 5321	Connecter
@@ -248,7 +248,7 @@
 5348	Nulle registro corresponde.
 5349	{0} · in le projecto
 5350	Connecte primo Zotero.
-5351	Zotero non responde e su bibliothecas non ha ancora essite legite. Controla le connexion.
+5351	Zotero non responde e su bibliothecas non ha adhuc essite legite. Controla le connexion.
 5352	Registros addite al projecto: {0}; jam presente: {1}; cambiate in Zotero e lassate pro Actualisar ab Zotero: {2}.
 5353	Zotero Desktop
 5354	Zotero web
@@ -267,13 +267,13 @@
 5367	Le API web de Zotero ha respondite in un maniera que BookProof non lege.
 5368	Le API web de Zotero non es connectite.
 5369	Memorar le clave in iste apparato
-5370	Iste apparato non offere a BookProof un magazin secur de contrasignos, dunque le clave non essera memorate: illo es conservate solmente usque BookProof se claude e nunquam es scribite in le disco.
-5371	Un clave memorate es conservate in le magazin secur de contrasignos de iste systema (Credential Manager, Keychain o Secret Service) usque vos disconnecte, e es inviate a Zotero solmente quando vos refresca. Alteremente le clave es conservate solmente usque BookProof se claude.
-5372	Nulle Secret Service (como GNOME Keyring o KWallet) responde per secret-tool in iste session, dunque le clave non essera memorate: illo es conservate solmente usque BookProof se claude e nunquam es scribite in le disco.
+5370	Iste apparato non offere a BookProof un magazin secur de contrasignos, dunque le clave non essera memorate: illo es conservate solmente usque a que BookProof se claude e nunquam es scribite in le disco.
+5371	Un clave memorate es conservate in le magazin secur de contrasignos de iste systema (Credential Manager, Keychain o Secret Service) usque a que vos disconnecte, e es inviate a Zotero solmente quando vos refresca. Alteremente le clave es conservate solmente usque a que BookProof se claude.
+5372	Nulle Secret Service (como GNOME Keyring o KWallet) responde per secret-tool in iste session, dunque le clave non essera memorate: illo es conservate solmente usque a que BookProof se claude e nunquam es scribite in le disco.
 5373	BookProof solmente lege vostre bibliothecas de Zotero. Illo nunquam invia texto del libro e nunquam cambia vostre bibliotheca. Disconnecter remove le clave e conserva omne registro e citation jam in un projecto.
 5374	Un clave del API web de Zotero es memorate in iste apparato. Refresca pro connecter con illo.
-5375	Le clave es memorate in iste apparato usque vos disconnecte.
-5376	Le magazin de contrasignos del systema ha refusate conservar le clave, dunque illo non essera memorate e dura solmente usque BookProof se claude.
+5375	Le clave es memorate in iste apparato usque a que vos disconnecte.
+5376	Le magazin de contrasignos del systema ha refusate conservar le clave, dunque illo non essera memorate e dura solmente usque a que BookProof se claude.
 5377	Le magazin de contrasignos del systema ha refusate dar le clave memorate, dunque nihil ha essite inviate a Zotero. Permitte le accesso e refresca de novo, o connecte con un clave.
 5378	Le API web de Zotero es disconnectite, ma le magazin de contrasignos del systema ha refusate remover le clave. BookProof non lo usara de novo; remove ibi le entrata “{0}”.
 5379	Le API web de Zotero es disconnectite e su clave removite; le citationes salvate non ha cambiate.

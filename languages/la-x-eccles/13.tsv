@@ -8,10 +8,10 @@
 3608	Confirma correspondentiam
 3609	Amove correspondentiam
 3610	Ostende in quadro suo
-3611	Ostende in quoque fonte
+3611	Ostende in singulis fontibus
 3612	Prius elige versum collationis.
 3613	Inceptum mutatum est dum collatio editionum aperta erat. Iterum eam aperi.
-3614	{0}: hic fons post collationem mutatus est et relictus est sicut est.
+3614	{0}: hic fons post collationem mutatus est et relictus est sicut erat.
 3615	{0}: hic fons non ostenditur; ostende quadrum ejus, ut concordantiam videas.
 3616	{0}: hic fons ibi schema pendens habet; prius illud applica vel abjice.
 3617	Ostenditur {0} in {1}.
@@ -20,7 +20,7 @@
 3620	Liber jam habet bibliographiam generatam in {0}, et unus liber unam tantum habet. Recense vel amove eam antequam aliam generes.
 3621	Hoc documentum jam habet bibliographiam generatam, et unus liber unam tantum habet. Recense vel amove eam antequam aliam generes.
 3622	Bibliographia stat inter segmenta vel in fine paragraphi, non intra inscriptionem, elenchum, tabulam vel elementum internum.
-3623	Liber nullas citationes solutas nec notitias expresse inclusas habet. Conjunge citationem cum notitia vel selige notitias in statutis bibliographiæ.
+3623	Liber nullas citationes cum notitiis conjunctas nec notitias expresse inclusas habet. Conjunge citationem cum notitia vel selige notitias in statutis bibliographiæ.
 3624	Stilus omnem notitiam citatam ut articulum vacuum reddit; ideo nulla bibliographia inserta est. Comple metadata notitiarum vel elige alium stilum.
 3625	Pone cursorem ubi bibliographia stare debet; noli textum seligere.
 3626	Hoc documentum XHTML cum præfixo spatii nominum scribit; bibliographia inseri potest solum in documento quod spatio nominum XHTML prædefinito utitur.
@@ -31,7 +31,7 @@
 3631	Hoc documentum non est in ordine lectionis (spina); ideo citatio in eo nec numerum acciperet nec in bibliographia enumeraretur. Adde citationem in documento spinæ.
 3632	Applica vel abjice schema documenti {0} antequam citationes reficias; refectio enim illud documentum rescribit.
 3633	Liber nec citationes in ordine lectionis nec bibliographiam generatam habet; ideo nihil reficiendum est. Prius adde vel conjunge citationes.
-3634	Liber vel citationes ejus post prævisionem refectionis mutata sunt. Iterum refice, ut mutationes præsentes inspicias.
+3634	Post prævisionem refectionis liber vel citationes ejus mutatæ sunt. Iterum refice, ut mutationes præsentes inspicias.
 3635	Ratio citandi pro his notitiis nullum textum reddit. Elige alias notitias vel adde metadata earum.
 3636	Substitui potest solum selectio intra unam paragraphum, quæ integra elementa interna sine ID et sine textu citationis continet. Adde potius citationem ad cursorem.
 3637	Ratio citandi incepti «{0}» in hoc BookProof præsto non est. Elige aliam rationem; textus citationum in libro non mutatus est.
@@ -53,7 +53,7 @@
 3653	Fasciculus linguæ citationum longior est quam characteres {0}.
 3654	Ratio citandi pro una citatione vel uno articulo pluribus actibus reddendi indiget quam {0}.
 3655	Hæc ratio citandi ab alia pendet. Installa rationem principalem ({0}) et illam elige.
-3656	Ratio citandi macros recursive vocat vel altius quam {0} gradibus.
+3656	Ratio citandi macro recursive vocat vel altius quam {0} gradibus.
 3657	Ratio citandi non est stilus CSL 1.0 recte formatus.
 3658	Ratio citandi longior est quam characteres {0}.
 3659	Ratio citandi macro «{0}» vocat, quod non definit.
@@ -104,7 +104,7 @@
 3704	Apparatus remissionum incepti male formatus est ad {0}.
 3705	Textus coordinatæ remissionis non jam cum Recognitione congruit. Iterum eum selige.
 3706	Applica vel abjice mutationes documenti coordinatæ remissionis antequam ancoram ejus mutes.
-3707	Compara testes inter se diversos, ab uno usque ad {0}.
+3707	Confer testes inter se diversos, ab uno usque ad {0}.
 3708	Hæc correspondentia jam notata est.
 3709	Correspondentia editiones unius operis conjungit. Elige locum systematis ejusdem operis.
 3710	Correspondentia locos duorum systematum diversorum conjungit. Pittacia unius systematis, si æqualia sunt, jam eundem textum nominant.
@@ -127,7 +127,7 @@
 3727	Hæc mutatio fines documentorum XHTML transit. Recense singillatim documenta ad quæ pertinet.
 3728	Hæc mutatio obsoleta est; iterum confer.
 3729	Hæc mutatio sola separatoria generata segmentorum tangit. Recense potius textum circumstantem.
-3730	Accipe has mutationes Recognitionis
+3730	Accipe hæc judicia de Recognitione
 3731	+ 
 3732	Omnia genera
 3733	Omnes
@@ -174,7 +174,7 @@
 3774	Summarium mutationum. {0}
 3775	Elige signum, ut mutationem invenias.
 3776	Nullæ mutationes visibiles in summario.
-3777	Supra: Originale. Infra: Recognitio. Signa plena textum mutatum tegunt; signa cava sunt ancoræ insertionis vel deletionis. Lineæ circumductæ mutationem selectam conjungunt. Signa obliqua examinata sunt. Preme in serie, ut proximam mutationem visibilem seligas. Claves sagittarum secundum ordinem collationis movent; Home/End ad primam/ultimam mutationem ducunt; Enter ad mutationem selectam redit. Signa densa se invicem tegere possunt; clavibus omnes mutationes visibiles adeuntur. Schemata pendentia excluduntur.
+3777	Supra: Originale. Infra: Recognitio. Signa plena textum mutatum tegunt; signa cava sunt ancoræ insertionis vel deletionis. Lineæ circumductæ mutationem selectam conjungunt. Signa obliqua mutationes examinatas indicant. Preme in serie, ut proximam mutationem visibilem seligas. Claves sagittarum secundum ordinem collationis per mutationes ducunt; Home/End ad primam/ultimam mutationem ducunt; Enter ad mutationem selectam redit. Signa densa se invicem tegere possunt; clavibus omnes mutationes visibiles adeuntur. Schemata pendentia excluduntur.
 3778	{0} / {1} · {2}
 3779	Mutatio {0} ex {1}: {2}; {3}.\nOriginale: {4}\nRecognitio: {5}
 3780	 · pagina {0}
@@ -227,7 +227,7 @@
 3827	Includuntur solæ particulæ fasciculorum enumeratorum, quæ cum filtris mutationum præsentibus congruunt. Hic ambitus a parte visibili scriptorii non pendet. «Accipe» textum Recognitionis retinet et judicia notat, sed contentum fontis non exscribit. Totus cumulus unum actum ratum in historia habet; «Revoca» sola judicia ejus restituit et judicia posteriora extra cumulum servat.
 3828	Ambitus: solæ mutationes in elencho mutationum selectæ, quas filtra præsentia ostendunt.
 3829	Ambitus: particulæ visibiles, quarum ancora est in {0}. Recognitio retinetur.
-3830	Prævide cumulum judiciorum pro Recognitione
+3830	Prævide cumulum judiciorum de Recognitione
 3831	Ambitus: series mutationum quæ cum filtris præsentibus congruunt, per omnes fasciculos enumeratos.
 3832	Examen totius libri
 3833	Filtrum examinis
@@ -235,7 +235,7 @@
 3835	Examinatæ: {0}
 3836	Examinatæ: {0} ex {1}
 3837	Quære mutationes…
-3838	Juxta se
+3838	Juxta posita
 3839	Omissæ
 3840	Mutatio {0} ex {1} · fasciculus {2} ex {3}
 3841	Fontes ratos XHTML et CSS lineam per lineam confert, separatim a collatione textus. Fasciculi secundum semitam conjunguntur, et documenta quæ nomina diversa habent ordinem lectionis sequuntur. Numeri linearum ad utrumque librum proprie pertinent.
@@ -278,7 +278,7 @@
 3878	Correctio Recognitioni applicata est.
 3879	Correctio cum Recognitione congruit; liber mutatus non est.
 3880	Textus particulæ ex Originali in Recognitionem restitutus est.
-3881	Actio examinis selecta exsequitur…
+3881	Actio examinis selecta peragitur…
 3882	Judicia de Recognitione notata: {0}; jam examinatæ: {1}. Unum «Revoca» judicia cumuli restituit.
 3883	Particulæ prævisæ jam examinatæ sunt. Nullus novus actus historiæ additus est.
 3884	Filtrum examinis: {0}; quæsitio: {1}; ambitus textus: {2}.

@@ -18,7 +18,7 @@
 2118	Le imagine de copertura substitutive “{0}” non es un imagine PNG, JPEG, GIF o WebP. Le impression usa le copertura proprie del libro.
 2119	Le imagine de copertura substitutive “{0}” excede {1} MB. Le impression usa le copertura proprie del libro.
 2120	Le imagine de copertura substitutive “{0}” non pote esser legite. Le impression usa le copertura proprie del libro.
-2121	Diagnostico de impression de BookProof con le texto del libro.\nLe persona que ha salvate iste files ha eligite includer le texto del libro: le constatationes, le reporto e le etapes conservate contine lo que dice le libro. Divide los solmente ubi le libro pote esser dividite.\n
+2121	Diagnostico de impression de BookProof con le texto del libro.\nLe persona que ha salvate iste files ha eligite includer le texto del libro: le constatationes, le reporto e le etapes conservate contine lo que dice le libro. Distribue los solmente ubi le libro pote esser distribuite.\n
 2122	Diagnostico de impression de BookProof sin le texto del libro.\nIste files contine le parametros de impression, le controlos del PDF scribite, su typos, quadros de pagina e imagines, e le generes del constatationes. Parametros de texto libere, le explicationes del constatationes, le percursos de documentos e le texto e valores de attributos del etapes conservate es omittite o reimplaciate per lor longor inter parentheses.\n
 2123	Le familia de typos “{0}” non es installate e le libro non lo forni. Le impression usa un typo de reserva.
 2124	Le licentia del typo “{0}” non permitte le incorporation (OS/2 fsType {1}).
@@ -34,7 +34,7 @@
 2134	Le CSS solmente pro impression excede le maximo de characteres: {0}; nihil de illo es usate.
 2135	Mappa de paginas, linea {0}: “{1}” non es un alineamento; scribe center, outside o inside.
 2136	Mappa de paginas, linea {0}: “{1}” non es le etiquetta de un prime pagina: scribe none, un numero usque a {2} o un numero roman usque a {3}, optionalmente post un prefixo; un prefixo ante un numero roman non fini in un littera.
-2137	Mappa de paginas, linea {0}: “{1}” non es un intervallo de paginas: le paginas physic conta de 1 a {2}, e un intervallo non pote finir ante su initio.
+2137	Mappa de paginas, linea {0}: “{1}” non es un intervallo de paginas: le paginas physic es contate de 1 a {2}, e un intervallo non pote finir ante su initio.
 2138	Mappa de paginas, linea {0}: le paginas {1} es jam numerate per un linea anterior; iste intervallo non es applicate.
 2139	Mappa de paginas, linea {0}: “{1}” non es un intervallo de paginas, un variante de capite o pede, o un alineamento; illo non es applicate.
 2140	Mappa de paginas, linea {0}: “{1}” repete lo que un linea anterior dice; illo non es applicate.
@@ -238,7 +238,7 @@
 2338	Como in le libro
 2339	Fonte / existente
 2340	In alto
-2341	Traciar
+2341	Tracia
 2342	Usar existente
 2343	UTF-16
 2344	UTF-8

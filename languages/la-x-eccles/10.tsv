@@ -1,15 +1,15 @@
 2701	Si vacuum est, metadata libri hereditantur.
-2702	Æstimatio substituta
+2702	Æstimatio nova
 2703	Si vacuum est, æstimatio Calibre libri hereditatur. Stellæ a 0 ad 5, ut 4.5.
-2704	Series substituta
+2704	Series nova
 2705	Si vacuum est, metadata libri hereditantur.
-2706	Numerus seriei substitutus
+2706	Numerus seriei novus
 2707	Si vacuum est, metadata libri hereditantur.
-2708	Indicia substituta
+2708	Indicia nova
 2709	Si vacuum est, metadata libri hereditantur.
-2710	Titulus substitutus
+2710	Titulus novus
 2711	Si vacuum est, metadata libri hereditantur.
-2712	Titulus ad ordinandum substitutus
+2712	Titulus novus ad ordinandum
 2713	Si vacuum est, metadata libri hereditantur.
 2714	Minima altitudo lineæ
 2715	Familia æqualis latitudinis
@@ -36,7 +36,7 @@
 2736	Notatio intermedia legibilis
 2737	PDF indiciis instructum
 2738	Præfer imaginem tegumenti fontis
-2739	Si accensum est, imago substituta solum pro libro sine propria pagina tegumenti imprimitur; si exstinctum est, locum paginæ tegumenti libri occupat.
+2739	Si accensum est, nova imago solum pro libro sine propria pagina tegumenti imprimitur; si exstinctum est, locum paginæ tegumenti libri occupat.
 2740	Serva magnitudines typorum fontis
 2741	Genera indicem rerum impressum
 2742	Adhibe mensuras instrumenti producendi
@@ -71,7 +71,7 @@
 2771	Locus initialis lectionis (XPath)
 2772	Mutatum ex {0}
 2773	Excludit {0}, quod etiam accensum est: impressio neutrum applicat
-2774	In norma expresse vacuum vel nullum; substituit {0}
+2774	In norma expresse vacuum vel 0; substituit {0}
 2775	Ex CSS libri ({1}): {0}
 2776	Ex instrumento producendi: {0}
 2777	Ex directione paginarum libri: {0}
@@ -195,8 +195,8 @@
 2895	Nullum impressorium hic præsto est. «Exporta PDF» eandem impressionem in fasciculum servat, quem quodlibet programma imprimere potest.
 2896	Impressorium interrogatur quid præbeat…
 2897	Una facies
-2898	Utraque facies, latere longo versa
-2899	Utraque facies, latere brevi versa
+2898	Utraque facies, circa latus longum versa
+2899	Utraque facies, circa latus breve versa
 2900	Sicut paginæ, {0}
 2901	Charta quæ in impressorio est
 2902	Paginæ, {0}, majores sunt quam charta et in magnitudine vera oras suas amittunt.
@@ -218,7 +218,7 @@
 2918	Articulus indicis capitum «{0}» ad nullum locum libri impressi ducit; paginam non habet.
 2919	Filtrum indicis capitum «{0}» non est expressio regularis quæ adhiberi potest; nullus articulus omissus est.
 2920	Pittacia paginarum in indice capitum impresso stabilia non sunt facta: paginæ, quas aliqui articuli nominant, a paginis ad quas ducunt differre possunt.
-2921	{0} jam est textus Unicode; codificatio initialis {1} ei non applicatur.
+2921	{0} jam est textus Unicode; codificatio fontis {1} ei non applicatur.
 2922	{0} ut {1} legi non potest; imprimitur sicut se ipsum declarat.
 2923	Norma incorporationem typorum vel reductionem ad partes exstinguit. PDF tamen partes typorum incorporat, quibus utitur.
 2924	Scala magnitudinum typi magnitudines in punctis (pt), a minima incipiens, enumerare debet; numerus earum: {0}. Scala prædefinita adhibetur.

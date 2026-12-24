@@ -73,7 +73,7 @@
 1573	Pesu
 1574	Academicu
 1575	Una tabla de colores con istu nome ia est.
-1576	Unu tema de libru salvatu ia abet istu nome. Elige altru nome aut cancella tu illu gruppu salvatu ante.
+1576	Unu tema de libru salvatu ia abet istu nome. Elige altru nome aut cancella tu illu gruppu salvatu de ante.
 1577	Unu aspectu de programma ia usat istu nome.
 1578	Illos temas de libru de programma non se potent cancellare et non se potet iscribere super illos. Salva illos istilos presentes como tema novu.
 1579	Elige una meta .bpdesign pro illu aspectu de libru.
@@ -91,13 +91,13 @@
 1591	Illu libru fuit mutatu ante que suos colores erant applicatos; elige illos colores de novo.
 1592	Illa carta de aspectu de libru non se potet legere.
 1593	Illa carta de aspectu de libru debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
-1594	Illa tabla de colores de illu aspectu abet opus de unu nome et de quinque colores esadecimales.
+1594	Illa tabla de colores de illu aspectu abet opus de unu nome et de cinque colores esadecimales.
 1595	Nullu aspectu fuit applicatu depost que illu libru fuit apertu in BookProof: non abet aspectu originale de restaurare.
 1596	Illu libru ia usat illos colores de suu aspectu.
 1597	Cartas de aspectu de libru de versione {0} non sunt sustentas.
 1598	Elige unu istilu de cambiu con altra classe.
 1599	Elige una meta .bpstyles pro illa biblioteca de istilos.
-1600	Elige ad menus unu istilu de adunare, altru de illu istilu que remanet.
+1600	Elige ad menus unu istilu de adunare, altru de illu istilu qui remanet.
 1601	{0} ({1})
 1602	Nullu elementu in illu ambitu electu potet prendere illu istilu de cambiu.
 1603	Elige ad menus unu istilu de importare.
@@ -109,11 +109,11 @@
 1609	Illa selectione non abet mutationes locales generatas de portare in illu istilu. Primu applica formatura locale.
 1610	Illu istilu con nome non potet determinare {0} in {1}, per que una regla de autore plus forte illu vincet. Nulla mutatione fuit confirmata.
 1611	Elige solu proprietates que illa previsione de formatura locale offeret.
-1612	Selige paragrafos que totos usant illu istilu con nome de meta ante de renovare illu.
+1612	Selige paragrafos qui totos usant illu istilu con nome de meta ante de renovare illu.
 1613	{0} est una classe de illas folias de istilos de illu libru; renomina illa classe in illa fonte.
 1614	Se potent cancellare solu istilos non usatos factos in BookProof. Duplica unu istilu importatu per abere una copia separata.
 1615	Istu istilu aduc est usatu in illu libru. Applica altru istilu ad illos paragrafos ante de cancellare illu.
-1616	Illu usu de istilos non se potet verificare dum programmas aut XML que non se potet legere illos potent nominare.
+1616	Illu usu de istilos non se potet verificare dum programmas aut XML qui non se potet legere illos potent nominare.
 1617	{0}: {1}
 1618	{0} ereditatu de {1}
 1619	{0} declaratu
@@ -167,7 +167,7 @@
 1667	Illu numeru de ista lista passat illu tractu sustentu de numeros integros. Revide sua numeratione in Codice.
 1668	Abet opus de unu ID de modulu.
 1669	Illu modulu «{0}» est registratu duas vices.
-1670	Circulu de dependentias inter modulos: {0}.
+1670	Circlu de dependentias inter modulos: {0}.
 1671	Illu modulu «{0}» abet unu ID de dependentia vacuu aut repetitu.
 1672	Illu modulu «{0}» abet unu ID de capacitate vacuu aut repetitu.
 1673	Illu modulu «{0}» abet opus de illu modulu disactivatu «{1}».
@@ -175,7 +175,7 @@
 1675	Illu modulu «{0}» abet opus de illu modulu mancante «{1}».
 1676	Commandos sine esecutore: {0}
 1677	Commandu duplicatu: {0}
-1678	Locos pendentes de commandos que ia sunt factos aut non sunt plus positos: {0}
+1678	Locos pendentes de commandos qui ia sunt factos aut non sunt plus positos: {0}
 1679	Unu commandu de contentu debet abere unu identificatore.
 1680	Illu commandu de contentu «{0}» debet abere una definitione in illu catalogu de commandos.
 1681	Illu commandu de contentu «{0}» debet declarare una capacitate de fonte sustenta.
@@ -196,7 +196,7 @@
 1696	 · massa {0}, testu {1}
 1697	{0} · {1} · {2}:{3} · {4}
 1698	Optiones de tropare
-1699	Testu exactu conservat illos caracteres Unicode como sunt. Parabola integra contat como caracteres de parabola letteras, segnos et numeros Unicode et illa linea bassa. Regex usat illas concordantias .NET UTF-16 independentes de cultura, con ancoras pro cata linea, sine puntu qui passat illa fine de linea, et con unu limite de {0} ms. Accentos non se tollunt et testu non se normalizat. Mutationes usat suu cribru de citatos, que non distinguet grande et pittinnu.
+1699	Testu exactu conservat illos caracteres Unicode como sunt. Parabola integra contat como caracteres de parabola letteras, segnos et numeros Unicode et illa linea bassa. Regex usat illas concordantias .NET UTF-16 independentes de cultura, con ancoras pro cata linea, sine puntu qui passat illa fine de linea, et con unu limite de {0} ms. Accentos non se tollunt et testu non se normalizat. Mutationes usat suu cribru de citatos, qui non distinguet grande et pittinnu.
 1700	fonte cruda con minutas · aperit Codice
 1701	Fonte cruda
 1702	testu mostratu de proba de fontes et minutas validas · aperit illu emendatore activu (illu tractu de Codice potet includere tesseras)
@@ -207,8 +207,8 @@
 1707	{0} · {1} · {2} · Unicode, sine normalizatione
 1708	 · {0}
 1709	 · materias saltatas: {0}
-1710	 · concordantias que passant limites de carta aut de testu generatu, aut sine locu securu in fonte: {0}
-1711	 · materias que non se potent legere: {0}
+1710	 · concordantias qui passant limites de carta aut de testu generatu, aut sine locu securu in fonte: {0}
+1711	 · materias qui non se potent legere: {0}
 1712	Grande = pittinnu
 1713	Exactu
 1714	Grande ≠ pittinnu
@@ -249,7 +249,7 @@
 1749	Plicare {0}
 1750	Mostrare capitlu presente
 1751	Vadere ad capitlu aut sectione
-1752	Revisione que se potet emendare
+1752	Revisione qui se potet emendare
 1753	{0} · {1} · {2} · {3} · bytes confirmatos: {4:N0}
 1754	Cribrare contentu
 1755	Tipos

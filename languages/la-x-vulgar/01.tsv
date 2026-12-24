@@ -22,13 +22,13 @@
 22	Operatione
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selectore aut XPath
-25	Mutationes propositas: {0}. Elementos selectos: {1}. Documentos mutatos: {2}. Mutationes que rumpere abent unu ligame: {3}.
-26	Illas reglas currunt in ordine de illa lista. Cata regla seliget elementos in illu corpu de illos documentos de contentu de illa Revisione, con unu selectore CSS aut con una espressione XPath que comintiat con una barra (illos nomes de elementos prendunt illu prefixu h:), et illos renominat, involvet, disvolvet aut tollet, aut mutat unu attributu. Illos selectores legunt illos documentos como sunt ante cata regla. Programmas, attributos de eventu, contentu incorporatu et referentias ad foras sunt refutatos, et una mutatione que rumpere abet unu ligame non se potet acceptare. Unu cursu de proba non mutat nulla re; Applicare iscribet illas mutationes acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+25	Mutationes propositas: {0}. Elementos selectos: {1}. Documentos mutatos: {2}. Mutationes qui rumpere abent unu ligame: {3}.
+26	Illas reglas currunt in ordine de illa lista. Cata regla seliget elementos in illu corpu de illos documentos de contentu de illa Revisione, con unu selectore CSS aut con una espressione XPath qui comintiat con una barra (illos nomes de elementos prendunt illu prefixu h:), et illos renominat, involvet, disvolvet aut tollet, aut mutat unu attributu. Illos selectores legunt illos documentos como sunt ante illa prima regla. Programmas, attributos de eventu, contentu incorporatu et referentias ad foras sunt refutatos, et una mutatione qui rumpere abet unu ligame non se potet acceptare. Unu cursu de proba non mutat nulla re; Applicare iscribet illas mutationes acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
 27	(tollitu)
 28	Meta
-29	Move illos elementos que illu selectore de fonte eliget ante, depost aut intus in illu solu elementu que illu selectore de meta eliget in illu ipsu documentu. Unu selectore CSS aut una espressione XPath que comintiat con / aut ( est acceptatu. Illu cursu de proba non mutat nulla re; illos id se movent con illos elementos, et illos ligames remanent bonos.
+29	Move illos elementos que illu selectore de fonte eliget ante, depost aut intus in illu solu elementu que illu selectore de meta eliget in illu ipsu documentu. Unu selectore CSS aut una espressione XPath qui comintiat con / aut ( est acceptatu. Illu cursu de proba non mutat nulla re; illos ID se movent con illos elementos, et illos ligames remanent bonos.
 30	{0}: {1} non se potet movere: {2}
-31	{0}: {1} → {2}; id que se movent: {3}
+31	{0}: {1} → {2}; ID qui se movent: {3}
 32	Lineas de ubi illu motu prendet et ubi insertat
 33	nullu
 34	Curre Previsione per videre que se movere abet.
@@ -39,9 +39,9 @@
 39	Ad initiu de illa meta
 40	Ad fine de illa meta
 41	Motos in planu
-42	Elementos que se movent: {0}, in documentos: {1}.
+42	Elementos qui se movent: {0}, in documentos: {1}.
 43	illa meta eliget plus de unu elementu
-44	illa meta est intus in unu elementu que se movet
+44	illa meta est intus in unu elementu qui se movet
 45	illa meta non est in istu documentu
 46	illa meta non admittet istos elementos in illu locu
 47	Unu documentu refutat illu motu; nulla re se potet iscribere.
@@ -115,18 +115,18 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Proponet correctiones de testu OCR in cata documentu de contentu de illa Revisione. Cata regla dormit usque ad quando tu illa activas, et proponet una mutatione solu ubi illas probas illa sustinent. Notas, ligames et segnos vacuos con significatu se conservant. Una previsione leget copias de illa Revisione et de suas minutas validas. Revide cata proposta con suas probas, et postea applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+118	Proponet correctiones de testu OCR in cata documentu de contentu de illa Revisione. Cata regla non est activa ante que tu illa activas, et proponet una mutatione solu ubi illas probas illa sustinent. Notas, ligames et segnos vacuos con significatu se conservant. Una previsione leget copias de illa Revisione et de suas minutas validas. Revide cata proposta con suas probas, et postea applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
 119	Iscriptura ASCII (con perdita)
-120	Iscribet in ASCII illas letteras con segnos, como đ per dj et ß per ss. Cata mutatione perdet informatione et portat unu monitu; una parabola sine iscriptura ASCII, como una parabola cirillica, remanet como est iscripta.
+120	Iscribet in ASCII illas letteras con segnos, per exemplu đ como dj et ß como ss. Cata mutatione perdet informatione et portat unu monitu; una parabola sine iscriptura ASCII, como una parabola cirillica, remanet como est iscripta.
 121	{0} ⚠
 122	Serbicu: cirillicu ad latinu
-123	Normalizat illu testu de autore de cata documentu de contentu de illa Revisione, numquam suas tesseras, attributos, commentarios, codice aut indiritios. Una previsione leget copias de illa Revisione et de suas minutas validas; revide cata mutatione et applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
+123	Normalizat illu testu de autore de cata documentu de contentu de illa Revisione, numquam suas tesseras, attributos, commentarios, codice aut indirectios. Una previsione leget copias de illa Revisione et de suas minutas validas; revide cata mutatione et applica illas acceptatas in unu passu, que Disfacere tollet. Illu Originale numquam se mutat.
 124	Normalizatione
 125	Serbicu: latinu ad cirillicu
 126	Sequit illas reglas documentatas sine dubiu.
-127	Iscribet in ASCII cata virguletta, cata segnu … et cata lineola, pro sistemas que non acceptant altra re.
+127	Iscribet in ASCII cata virguletta, cata segnu … et cata lineola, pro sistemas qui non acceptant altra re.
 128	Puntuatione simplice
-129	Convertet parabolas integras de testu in lingua serbica. Testu in altra lingua, parabolas esternas, numeros romanos, codice et indiritios remanent como sunt iscriptos; unu lj, nj aut dž dubiosu aut unu possibile numeru romanu se convertet con unu monitu.
+129	Convertet parabolas integras de testu in lingua serbica. Testu in altra lingua, parabolas esternas, numeros romanos, codice et indirectios remanent como sunt iscriptos; unu lj, nj aut dž dubiosu aut unu numeru romanu possibile se convertet con unu monitu.
 130	Iscribet virgulettas, apostrofos, lineolas et puntos suspesos como illos iscribet illa lingua de cata testu: „…“ in serbicu, “…” in anglicu. Testu sine lingua sequit illa lingua de illu libru; unu segnu sine suu pariu remanet como est iscriptu.
 131	Puntuatione docta
 132	Convertere et testu sine lingua declarata
@@ -229,7 +229,7 @@
 229	Elige unu elementu in linea non vacuu et sustentu per disvolvere illu.
 230	Elige unu involucru in linea sustentu.
 231	Elige testu simplice, formatura sustenta aut illu istilu de illa meta.
-232	Illu testu in illa memoria de copias continet caracteres que non se potent conservare in XHTML.
+232	Illu testu in illa memoria de copias continet caracteres qui non se potent conservare in XHTML.
 233	Illu contentu de illa memoria de copias est plus grande de illu limite. Incolla una selectione plus pittinna.
 234	Illa memoria de copias non abet testu sustentu de incollare.
 235	Illas tesseras in illa memoria de copias sunt nimis profundas. Incolla testu simplice.
@@ -259,7 +259,7 @@
 259	Illu elementu fuit mutatu ante que suos attributos erant applicatos. Aperi Attributos de novo.
 260	Illu ID {0} ia est usatu in istu documentu.
 261	{0} non est unu ID validu; unu ID est unu nome XML sine ispatios et sine duos puntos.
-262	Ligames aut referentias de ID que aduc nominant {0}: {1}; muta illos, aut renomina illu ID.
+262	Ligames aut referentias de ID qui aduc nominant {0}: {1}; muta illos, aut renomina illu ID.
 263	Una ruptura de tema vadet in testu de paragrafu aut inter massas de illu corpu aut de una sectione, non intus in rubricas, listas, tablas aut formatura in linea.
 264	Istu elementu continet massas aut contentu non sustentu; renomina illu in illa fonte.
 265	Disvolve solu contentu de frase sustentu intus in unu elementu qui illu potet tenere.
@@ -276,7 +276,7 @@
 276	Materia EPUB duplicata: {0}
 277	Materia duplicata: {0}
 278	Illu EPUB apertu est plus grande de illu limite de mesura.
-279	Illu EPUB non abet in sua ispina documentos XHTML que se potent legere.
+279	Illu EPUB non abet in sua ispina documentos XHTML qui se potent legere.
 280	In illu EPUB mancat META-INF/container.xml.
 281	In illu EPUB mancat illa carta de sarcina.
 282	In illu EPUB mancat illa via de illa sarcina.

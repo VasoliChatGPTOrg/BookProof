@@ -128,7 +128,7 @@
 4628	Vinculum ruptum
 4629	Ipsa tessera fontis reperiri non potest; purgatio omissa est.
 4630	Delige elementum XHTML aut praesens documentum XHTML.
-4631	Delige notam linguae, hereditatem, linguam ignotam.
+4631	Delige notam linguae, hereditatem aut linguam ignotam.
 4632	Purgatio scriptum mutaret; fons servatus est.
 4633	Cognitio CSS
 4634	ID “{0}” in hoc documento iam in usu est.
@@ -141,7 +141,7 @@
 4641	Elige scriptum intra unam particulam permissam. Signa paginarum, vincula notarum, elementa ID ferentia extra tractum substituendum relinque.
 4642	Tolle attributum class vacuum (formulae ex attributo eligentes mutari possunt)
 4643	Tolle nomina classium iterata (formulae ex ipso pretio eligentes mutari possunt)
-4644	Muta nomen {0} in {1} (vis sententiae; formulae CSS mutari possunt)
+4644	Muta nomen {0} in {1} (vis significandi; formulae CSS mutari possunt)
 4645	Constitue linguam
 4646	Conforma attributa tesserae
 4647	Norma, quae nunc valet, in hoc elemento utrumque attributum linguae non admittit. Hereditate accipienda attributa linguae, quae exstant, tolli possunt.
@@ -179,12 +179,12 @@
 4679	Adhibe attributa
 4680	Adhibe linguam metae
 4681	Adhibe metae
-4682	Muta, tolle, adde attributa, quae norma, quae nunc valet, admittit. ID mutatum in omnibus vinculis et mentionibus eius renovatur; ID, quod adhuc in usu est, tolli non potest, et singula ID una manent. Adhibendo adversaria suspensa cum hac mutatione una actione recipiuntur, quam iusso “Rescinde” tollere potes.
+4682	Muta, tolle, adde attributa, quae norma, quae nunc valet, admittit. ID mutatum in omnibus vinculis et mentionibus eius renovatur; ID, quod adhuc in usu est, tolli non potest, et singula ID unica manent. Adhibendo adversaria suspensa cum hac mutatione una actione recipiuntur, quam iusso “Rescinde” tollere potes.
 4683	Attributa elementi <{0}>
 4684	Nota linguae BCP 47
 4685	Delige, quomodo lingua constituatur.
 4686	Purga HTML · inspice, priusquam adversaria mutes
-4687	Muta b/i in strong/em, quae vim sententiae habent
+4687	Muta b/i in strong/em, quae vim significandi habent
 4688	Lingua praesentis documenti HTML
 4689	Praesens fasciculus HTML
 4690	Praesens fons XHTML
@@ -213,7 +213,7 @@
 4713	Pretium
 4714	nulla declarata
 4715	Prospice purgationem HTML
-4716	Mutationes propositae: {0} · scriptum idem manet · nullum elementum tollitur aut alio loco ponitur. Attributa class et tesserae vim sententiae habentes mutare possunt, quae CSS eligat, quid lectores vocales nuntient, quae species sit. Inspice infra ipsum fontem. EPUB receptum idem manet, donec adversaria adhibeas.
+4716	Mutationes propositae: {0} · scriptum idem manet · nullum elementum tollitur aut alio loco ponitur. Attributa class et tesserae vim significandi habentes mutare possunt, quae CSS eligat, quid lectores vocales nuntient, quae species sit. Inspice infra ipsum fontem. EPUB receptum idem manet, donec adversaria adhibeas.
 4717	Fons XHTML propositus
 4718	Tolle
 4719	Tolle attributa class vacua
@@ -263,7 +263,7 @@
 4763	Muta nomen elementi continentis…
 4764	Substitue in praesenti fonte…
 4765	Complica aut explica hanc partem
-4766	Exue involucro elementum continens
+4766	Exue scriptum elemento continenti
 4767	Include partem electam…
 4768	 · mendum compositionis in versu {0}
 4769	Appone
@@ -271,7 +271,7 @@
 4771	Ratio apponendi
 4772	Scriptum simplex
 4773	Prospectus scripti ex pugillaribus
-4774	Scriptum simplex figura particulae utitur. Conformatio permissa vim sententiae et tuta vincula extra ducentia servat. Accommodatio ad metam praesentem figuram intra versum servat. Mandata, eventus, res insertae, ID ex pugillaribus, CSS importatum tolluntur. Appone in unam particulam; signa paginarum, vincula notarum, ID, quae exstant, custodiuntur.
+4774	Scriptum simplex figura particulae utitur. Conformatio permissa vim significandi et tuta vincula extra ducentia servat. Accommodatio ad metam praesentem figuram intra versum servat. Mandata, eventus, res insertae, ID ex pugillaribus, CSS importatum tolluntur. Appone in unam particulam; signa paginarum, vincula notarum, ID, quae exstant, custodiuntur.
 4775	Conformatio permissa
 4776	Muta nomen elementi
 4777	Muta nomen elementi, quod partem fontis electam continet. Tesserae intra versum in alias eiusdem generis permissas mutari possunt; particulae et inscriptiones in alias tesseras particularum et inscriptionum. ID et omnia attributa servantur. Mutari potest, quid CSS eligat et quid tessera significet.

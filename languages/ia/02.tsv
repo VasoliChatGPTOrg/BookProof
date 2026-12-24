@@ -42,8 +42,8 @@
 342	Le file ‘{0}’ jam existe.
 343	Le percurso ‘{0}’ es troppo longe, o un parte del percurso indicate es troppo longe.
 344	Systema de files de sol lectura: ‘{0}’
-345	Il non ha satis de spatio sur le disco pro ‘{0}’.
-346	Il non ha satis de spatio sur le disco.
+345	Il non ha satis de spatio super le disco pro ‘{0}’.
+346	Il non ha satis de spatio super le disco.
 347	Impossibile leger ultra le fin del fluxo.
 348	Un capite local de file es corrupte.
 349	Le registro End of Central Directory non ha essite trovate.
@@ -107,8 +107,8 @@
 407	Monstrar le referentia original
 408	Monstrar le referentia PDF scannate
 409	Lassa visibile al minus un fonte de referentia.
-410	Le original es celate. Illo remane attachate e le comparation non cambia.
-411	Le original es de novo visibile.
+410	Le Original es celate. Illo remane attachate e le comparation non cambia.
+411	Le Original es de novo visibile.
 412	Le PDF scannate es celate. Illo remane attachate con su alineamento.
 413	Le PDF scannate es visibile.
 414	Attacha un original ante monstrar lo.
@@ -258,7 +258,7 @@
 558	Le reimplaciamento es disponibile solmente pro contento modificabile del Revision.
 559	Selige primo un resultato de cerca in le Revision.
 560	Le intervallo de texto rendite non ha un correspondentia secur in le fonte. Executa Trovar de novo.
-561	Le revision ha cambiate. Previsualisa le reimplaciamento de novo.
+561	Le Revision ha cambiate. Previsualisa le reimplaciamento de novo.
 562	Le fonte ha cambiate. Nihil ha essite reimplaciate; previsualisa de novo: {0}
 563	Le fonte ha cambiate post le cerca. Executa Trovar de novo: {0}
 564	Iste correspondentia rendite include un separator generate o un limite de texto partial o non supportate. Selige texto complete intra un file e retenta.
@@ -268,7 +268,7 @@
 568	Imagine del libro
 569	Vide le referentia de imagine pro {0} in Codice.
 570	Iste pagina non ha texto o imagine super le qual le tinta pote star.
-571	Tinta sur le pagina
+571	Tinta super le pagina
 572	Impossibile monstrar {0}.
 573	Aperi le elemento <{0}> in Codice pro vider su contento.
 574	Texto del paragrapho

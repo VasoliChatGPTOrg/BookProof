@@ -120,13 +120,13 @@
 120	Literas signis instructas per ASCII scribit, ut đ per dj et ß per ss. Omni mutatione aliquid perit, ideoque monitum additur; vox quae per ASCII scribi nequit, velut Cyrillica, relinquitur ut scripta est.
 121	{0} ⚠
 122	Ex Serbica Cyrillica in Latinam
-123	Textum auctoris in omnibus documentis Recensionis ad normam redigit, nunquam tesseras, attributa, commentarios, formulas aut inscriptiones interretiales. Specimen apographa Recensionis et schedarum validarum legit; recognosce singulas mutationes et receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+123	Textum auctoris in omnibus documentis Recensionis ad normam redigit, nunquam tesseras, attributa, commentarios, formulas aut inscriptiones URL. Specimen apographa Recensionis et schedarum validarum legit; recognosce singulas mutationes et receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
 124	Normalisatio
 125	Ex Serbica Latina in Cyrillicam
 126	Regulas descriptas sine ulla dubitatione sequitur.
 127	Omnia signa citationis, puncta omissionis et lineolas per ASCII scribit, propter systemata quae nihil aliud admittunt.
 128	Interpunctio simplex
-129	Integras voces textus Serbici convertit. Textus alius linguae, voces peregrinae, numeri Romani, formulae et inscriptiones interretiales manent ut scripta sunt; ambigua lj, nj vel dž et quod numerus Romanus esse potest cum monito convertuntur.
+129	Integras voces textus Serbici convertit. Textus alius linguae, voces peregrinae, numeri Romani, formulae et inscriptiones URL manent ut scripta sunt; ambigua lj, nj vel dž et quod numerus Romanus esse potest cum monito convertuntur.
 130	Signa citationis, apostrophos, lineolas et puncta omissionis ita scribit, ut lingua cujusque textus postulat: „…“ Serbice, “…” Anglice. Textus sine lingua linguam libri sequitur; signum sine pari relinquitur ut scriptum est.
 131	Interpunctio typographica
 132	Converte etiam textum cujus lingua non declaratur
@@ -203,7 +203,7 @@
 203	Gradus {0} in documentis electis peragitur (numero {1}).
 204	Gradus propositi
 205	Excita vel suspende
-206	Mutationes receptae nullum documentum aliter quam erat reddunt; itaque nihil inscriptum est.
+206	Mutationes receptae omnia documenta qualia erant relinquunt; itaque nihil inscriptum est.
 207	Mutationes CSS receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
 208	Propositiones heuristicae receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.
 209	Mutationes HTML receptae ({0}) documentis Recensionis ({1}) uno actu applicatae sunt; “Revoca” id rescindit.

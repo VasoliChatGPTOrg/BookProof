@@ -23,7 +23,7 @@
 1523	Renova {0} secundum selectionem
 1524	Applica libro
 1525	Habitus libri qui praesto sunt
-1526	Color accentus
+1526	Color emphasis
 1527	Rubricae
 1528	Inscribe singulis partibus colorem hexadecimalem sex cifrarum.
 1529	Nexus
@@ -84,7 +84,7 @@
 1584	Habitus libri identitatem validam, saltem unum stylum et nomen requirit, cujus characteres numerum {0} non excedant.
 1585	Habitus libri definitiones stylorum nominatorum invalidas vel repetitas continet.
 1586	Literarius
-1587	Minimus
+1587	Simplex
 1588	Modernus
 1589	{0} ({1})
 1590	Technicus
@@ -131,7 +131,7 @@
 1631	Colores
 1632	Muta colores
 1633	Utere coloribus ornatus
-1634	Characteres confusibiles
+1634	Characteres similes
 1635	Cyrillica → Latina
 1636	Tolle divisiones vocum
 1637	Latina → Cyrillica
@@ -189,7 +189,7 @@
 1689	Plures ministri facultatem documenti “{0}” ad hoc mandatum sibi vindicant.
 1690	Quilibet textus
 1691	Structura libri
-1692	Expressio regularis .NET
+1692	Expr. regularis .NET
 1693	Inveni
 1694	Inveni…
 1695	Documentum praesens
@@ -202,7 +202,7 @@
 1702	textus ostensus ad correcturam ex fontibus et schedis validis · editorem activum aperit (intervallum in Formulis tesseras continere potest)
 1703	Textus ostensus
 1704	Inventa
-1705	{0} · {1}{2} inventa · {3}
+1705	{0} · inventa: {1}{2} · {3}
 1706	EPUB Recensionis
 1707	{0} · {1} · {2} · Unicode, sine normalisatione
 1708	 · {0}

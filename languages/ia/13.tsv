@@ -85,24 +85,24 @@
 3685	Tesseract OCR non es installate, dunque le paginas sin strato de texto non pote esser legite.
 3686	Linguas OCR pro paginas sin strato de texto (codices de Tesseract, como deu+lat)
 3687	“{0}” non es un lista de codices de lingua de Tesseract como deu+lat; nihil ha essite importate.
-3688	Tesseract non ha datos de apprentissage pro iste linguas OCR: {0}. Installa le datos, o cambia o rade le linguas OCR; nihil ha essite importate.
+3688	Tesseract non ha datos de apprentissage pro iste linguas OCR: {0}. Installa le datos, o cambia o remove le linguas OCR; nihil ha essite importate.
 3689	Nulle lingua OCR es indicate, dunque le paginas sin strato de texto non ha essite legite.
 3690	Adder al cursor
-3691	Importar le marcatores del revision
-3692	Importar le marcatores del original
+3691	Importar le marcatores del Revision
+3692	Importar le marcatores del Original
 3693	Placia le cursor in le texto de un documento in Codice o Designo, postea aperi de novo le coordinatas del fonte.
-3694	in le original
+3694	in le Original
 3695	Scribe un titulo del bibliographia de al maximo {0} characteres.
 3696	Un titulo del bibliographia non pote continer characteres invalide in XHTML.
 3697	Elige al minus un registro del bibliotheca bibliographic del projecto.
 3698	Iste texto es jam ligate al mesme registros.
-3699	Le intervallo de citation seligite non corresponde plus al revision. Selige lo de novo.
+3699	Le intervallo de citation seligite non corresponde plus al Revision. Selige lo de novo.
 3700	Applica o abandona le modificationes al documento del citation ante cambiar su ancora.
 3701	Le bibliotheca de citationes ha cambiate. Reaperi lo e proba de novo.
 3702	Le bibliotheca de citationes contine registros o ancoras invalide o non supportate.
 3703	Le systemas de referentia contine obras, fontes, schemas, etiquettas o coordinatas invalide o non supportate.
 3704	Le systemas de referentia del projecto es mal formate a {0}.
-3705	Le texto de un coordinata de referentia non corresponde plus al revision. Selige lo de novo.
+3705	Le texto de un coordinata de referentia non corresponde plus al Revision. Selige lo de novo.
 3706	Applica o abandona le modificationes al documento de un coordinata de referentia ante cambiar su ancora.
 3707	Compara differente testes textual: de 1 a {0}.
 3708	Iste correspondentia es jam registrate.
@@ -117,7 +117,7 @@
 3717	Le schema de referentia non es plus definite in iste projecto.
 3718	Le systemas de referentia ha cambiate. Reaperi los e proba de novo.
 3719	Selige le texto del citation intra un sol paragrapho, sin divider un tag.
-3720	Selige le texto a citar in un documento del revision in le ordine de lectura, sin divider un tag.
+3720	Selige le texto a citar in un documento del Revision in le ordine de lectura, sin divider un tag.
 3721	Le systemas de referentia del projecto usa le version de formato {0}; iste BookProof lege le version {1}. Aperi le projecto in un BookProof plus nove.
 3722	Un parallelo liga passages de duo obras differente. Pro duo schemas de un sol obra, confirma un correspondentia.
 3723	Le lot de examine approbate ha cambiate. Previsualisa de novo su ambito actual.
@@ -141,7 +141,7 @@
 3741	Stilo
 3742	Texto
 3743	Cambiate
-3744	Le texto correspondente ha differente tags de bloco. Le rolo semantic ha cambiate; le intention del autor debe ancora esser examinate.
+3744	Le texto correspondente ha differente tags de bloco. Le rolo semantic ha cambiate; le intention del autor debe adhuc esser examinate.
 3745	Le fonte CSS incorporate differe in le mesme ressource. Su effecto visual calculate pote esser equivalente.
 3746	Un nota al pede del Revision non ha un par in le notas o in le texto currente del Original. Le appareamento automatic debe esser examinate.
 3747	Un nota al pede del Original non ha un par in le notas o in le texto currente del Revision. Le appareamento automatic debe esser examinate.
@@ -157,8 +157,8 @@
 3757	Un salto de pagina imprimite del Original non ha un correspondentia in le Revision. Le correspondentia automatic debe esser examinate.
 3758	Un salto de pagina imprimite correspondente sta in un texto differente: le salto ha essite movite.
 3759	Un salto de pagina imprimite correspondente ha un etiquetta de pagina differente.
-3760	Paragraphos ha essite fusionate: le texto correspondente transversa un limite de paragraphos del original intra un sol paragrapho del revision. Un simple limite de ressources es excludite.
-3761	Un paragrapho ha essite dividite: le texto correspondente transversa un limite de paragraphos del revision intra un sol paragrapho del original. Un simple limite de ressources es excludite.
+3760	Paragraphos ha essite fusionate: le texto correspondente transversa un limite de paragraphos del Original intra un sol paragrapho del Revision. Un simple limite de ressources es excludite.
+3761	Un paragrapho ha essite dividite: le texto correspondente transversa un limite de paragraphos del Revision intra un sol paragrapho del Original. Un simple limite de ressources es excludite.
 3762	Solmente le punctuation differe in iste segmento de texto. Isto non determina qual version es correcte.
 3763	Le controlo de notas o metadatos ha trovate un differentia. Le correspondentia automatic e su signification debe esser examinate.
 3764	Classes o declarationes de stilo in linea in le fonte differe in le texto correspondente. Lor effecto visual calculate pote esser equivalente.
@@ -191,7 +191,7 @@
 3791	Observationes: {0} · ambito de texto: {1}
 3792	Ressource incognite
 3793	Le comparation describe le actual fontes applicate.
-3794	Le comparation describe fontes applicate; schizzos del revision es pendente e non ha essite comparate.
+3794	Le comparation describe fontes applicate; schizzos del Revision es pendente e non ha essite comparate.
 3795	 · applicate / schizzos pendente
 3796	Le fonte applicate ha cambiate. Le comparation essera actualisate al refrescamento.
 3797	 · obsolete
@@ -243,13 +243,13 @@
 3843	File cambiate
 3844	Iste file non ha lineas cambiate.
 3845	Comparation de fontes
-3846	{0} (solmente in le revision)
+3846	{0} (solmente in le Revision)
 3847	{0} → {1}
 3848	{0} (solmente in le Original)
 3849	Cambiamentos: {0} de {1}{2}
 3850	Cambiamento {0} · {1} · {2}
 3851	Correction
-3852	Analysa del generes de cambiamentos applicate…
+3852	Analyse del generes de cambiamentos applicate…
 3853	Le comparation ha cambiate. Reaperi le generes de cambiamento ante navigar.
 3854	Contento del comparation: {0} · fontes applicate
 3855	Optiones de comparation
@@ -289,11 +289,11 @@
 3889	Verificate manualmente con le pagina PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
 3890	Le previe verification con le PDF es obsolete pro iste cambiamento o contexto. Verifica de novo post controlar le scannage.
 3891	{0}: {1}
-3892	Comparation applicate · schizzos del revision non localisate
+3892	Comparation applicate · schizzos del Revision non localisate
 3893	Cambiamento {0} · {1} · Applicate
-3894	Conserva le texto del revision e marca le cambiamento como examinate; nihil es copiate in alcun direction.
-3895	Applicar e sequer
-3896	Scribe le texto corrigite in le revision e selige le cambiamento sequente (correction → Revision); le Original nunquam cambia.
+3894	Conserva le texto del Revision e marca le cambiamento como examinate; nihil es copiate in alcun direction.
+3895	Applicar e sequente
+3896	Scribe le texto corrigite in le Revision e selige le cambiamento sequente (correction → Revision); le Original nunquam cambia.
 3897	{0} de {1}
 3898	Cambiamento {0} de {1} · {2} · {3} · {4}
 3899	Marcar como pendente

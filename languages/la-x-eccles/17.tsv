@@ -34,7 +34,7 @@
 4834	Pone cursorem intra integrum valorem remissionis ad subsidium locale.
 4835	Attributum remissionis duplicatum est; adhibe remissionem non ambiguam.
 4836	Indicium vel uncus compar in fonte quæritur…
-4837	Remissio localis fontis solvitur…
+4837	Remissio localis fontis quæritur…
 4838	Fons vel cursor mutatus est; iterum tenta «Vade ad lineam» ex scriptorio præsenti.
 4839	{0} · {1} · fons {2}:{3}
 4840	Index uncorum CSS limitem regionum attigit. Adhibe expressas coordinatas fontis.
@@ -116,9 +116,9 @@
 4916	Prius selige textum conformandum.
 4917	Selectio characterem Unicode scindit.
 4918	Selectio fontis obsoleta est.
-4919	Hic fons URI fundamentalem declarat. Adhibe «Librum», ut ad subsidia ejus eas; solutio relativa non præsumitur.
+4919	Hic fons URI fundamentalem declarat. Adhibe «Librum», ut ad subsidia ejus eas; interpretatio semitarum relativarum non præsumitur.
 4920	Fasciculus StarDict {0} deest.
-4921	Fasciculus StarDict {0} major est quam {1} MB, qui admittuntur.
+4921	Fasciculus StarDict {0} mensuram admissam excedit ({1} MB).
 4922	Fasciculus StarDict {0} corruptus est.
 4923	Elige fasciculum .ifo lexici StarDict.
 4924	{0} non est fasciculus notitiarum lexici StarDict.
@@ -130,11 +130,11 @@
 4930	Textus principalis
 4931	{0} in {1} applicari non potest: declaratio in {2} ({3}) contentum selectum regit. Muta illam regulam vel elige alium valorem.
 4932	Conformatio directa EPUB Recognitionis mutabile requirit.
-4933	Valor petitus pro {0} in {1} secundum regulas CSS admissas solvi non potest. Nihil mutatum est.
+4933	Valor petitus pro {0} in {1} secundum regulas CSS admissas computari non potest. Nihil mutatum est.
 4934	Folium stilorum generatum conformationis directæ «{0}» extra mandata conformationis mutatum est. CSS ejus exsistens servatum est.
-4935	Folium stilorum generatum conformationis directæ «{0}» corruptum est. Repara id in Codice vel restitue antequam aliam conformationem directam applicas.
+4935	Folium stilorum generatum conformationis directæ «{0}» corruptum est. Repara id in Codice vel restitue antequam aliam conformationem directam applices.
 4936	Conjunge folium stilorum conformationis directæ post ceteros stilos libri in head.
-4937	Corrige schema XHTML antequam stilum paragraphi applicas.
+4937	Corrige schema XHTML antequam stilum paragraphi applices.
 4938	Inscriptio {0}
 4939	Recognitio mutata est dum imago importabatur. Liber præsens et schemata tua retenta sunt.
 4940	Stili nominati solum EPUB Recognitionis mutare possunt.
@@ -166,7 +166,7 @@
 4966	Synchronizatio conjuncta: navigationem sequere
 4967	Synchronizatio manualis: locos independentes serva
 4968	In documento activo nullus locus semanticus est. Selige textum vel volve ad paragraphum.
-4969	Aperi documentum in quoque fonte libri selecto antequam synchronizes.
+4969	Aperi documentum in singulis fontibus libri selectis antequam synchronizes.
 4970	Fontes selecti collineati sunt · conjunctio PDF ancoris paginarum utitur
 4971	Ostende et onera saltem duos fontes selectos, ut synchronizes.
 4972	PDF + Originale + Recognitio
@@ -177,7 +177,7 @@
 4977	Cœtus synchronizationis: PDF + Recognitio
 4978	Conjuncta — navigationem sequere
 4979	Manualis — collinea cum petitur
-4980	PDF: calibratio paginarum necessaria est
+4980	PDF: adæquatio paginarum necessaria est
 4981	PDF: fons signum paginæ non habet
 4982	Originale: nulla ancora textus vel paginæ non ambigua
 4983	Recognitio: nulla ancora textus vel paginæ non ambigua
@@ -274,7 +274,7 @@
 5074	PDF · {0} · Tantum legendum · Pagina PDF {1} ex {2} · {3}
 5075	Tres fontes cum PDF
 5076	BookProof · Prævisio Formæ
-5077	Imago incepti servata est; mutationes recentiores nondum servatæ sunt
+5077	Exemplar incepti servatum est; mutationes recentiores nondum servatæ sunt
 5078	Originale tantum legendum
 5079	Versio recuperanda scribi non potuit: {0}
 5080	Versio recuperanda restitui non potuit: {0}
@@ -288,7 +288,7 @@
 5088	Serva ut
 5089	Serva inceptum, deinde claude
 5090	Visne inceptum præsens servare antequam pergas? «Serva» omnia schemata fontium includit. «Abjice» omnia schemata fontium non applicata in fasciculis apertis et inactivis abjicit. «Desiste» sessionem præsentem retinet.
-5091	Visne inceptum præsens servare antequam PDF substituas? «Substitue sine servatione» omnia schemata libri retinet, sed calibrationem et comprobationem PDF pro nova imagine scansa reponit.
+5091	Visne inceptum præsens servare antequam PDF substituas? «Substitue sine servatione» omnia schemata libri retinet, sed adæquationem et comprobationem PDF pro nova imagine scansa reponit.
 5092	Divide librum in paginas impressas secundum signa paginarum ejus; liber sine signis unum folium manet
 5093	Ostende calamum mensuræ, si vis
 5094	 · plicatio vel concordantia non præsto est

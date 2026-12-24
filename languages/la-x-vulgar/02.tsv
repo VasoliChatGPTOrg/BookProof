@@ -58,10 +58,10 @@
 358	Tractu [x-y] in ordine reversu.
 359	Illa classe \\{0} non potet essere in unu tractu de caracteres.
 360	{{x,y}} non validu con x > y.
-361	Illos numeros de quantificatores et de gruppos debent essere menus aut equales ad Int32.MaxValue.
+361	Illos numeros de quantificatores et de gruppos non potent essere plus grandes de Int32.MaxValue.
 362	\\ non validu ad fine de illa forma.
-363	Serie de escape incognita \\{0}.
-364	Numeros esadecimales paucos aut non validos.
+363	Serie incognita \\{0}.
+364	Numeros esadecimales nimis paucos aut non validos.
 365	Proprietate incognita «{0}».
 366	Referentia ad unu numeru de gruppu non definitu {0}.
 367	Referentia ad unu nome de gruppu non definitu «{0}».
@@ -74,7 +74,7 @@
 374	Illu numeru de voces attesu in End Of Central Directory non concordat con illu numeru de voces in Central Directory.
 375	Illa positione de Central Directory non capet in unu Int64.
 376	Arcivos divisos in partes non sunt sustentos.
-377	Pro voces cifratas abet opus de una parabola secreta.
+377	Pro voces iscriptas in secretu abet opus de una parabola secreta.
 378	Comparatione
 379	Tornare ad emendatore
 380	De duos
@@ -89,7 +89,7 @@
 389	PDF de imagines
 390	Comparatione de istilos
 391	Istructura HTML
-392	Optiones de diff
+392	Optiones de differentia
 393	Prima mutatione
 394	Ultima mutatione
 395	Totas mutationes
@@ -133,7 +133,7 @@
 433	Lingua
 434	Non declaratu
 435	Sectione presente
-436	Totu illu libru
+436	Libru integru
 437	Esportare…
 438	Mutationes propositas: {0}
 439	Selectione
@@ -206,7 +206,7 @@
 506	Lingua de glossariu
 507	Auto
 508	Circare parabola in glossariu
-509	Circat illa parabola in illos glossarios importatos pro sua lingua. Solu istas cartas se legunt; illa parabola est missa ad wiktionary.org solu quando premes Aperire in Wiktionary. Una parabola que mancat in unu glossariu non est unu errore. Unu glossariu que adiunges prendet illa lingua de illu campu Lingua.
+509	Circat illa parabola in illos glossarios importatos pro sua lingua. Solu istas cartas se legunt; illa parabola est missa ad wiktionary.org solu quando premes Aperire in Wiktionary. Una parabola qui mancat in unu glossariu non est unu errore. Unu glossariu que adiunges prendet illa lingua de illu campu Lingua.
 510	Parabola
 511	Circare
 512	Articlos
@@ -221,7 +221,7 @@
 521	Iscribe una parabola, aut pone illu cursore in una parabola ante de circare.
 522	{0} — {1} ({2})\n{3}
 523	exacta
-524	altra grandetia de letteras
+524	grande ≠ pittinnu
 525	forma de parabola
 526	altra iscriptura
 527	{0} · {1} · parabolas: {2}
@@ -236,7 +236,7 @@
 536	Aperit illa pagina de illa parabola in wiktionary.org con tuu navigatore. Illa parabola est missa solu quando premes ista bulla.
 537	Illa pagina de illa parabola in {0} fuit aperta in illu navigatore.
 538	Illu navigatore non se potet aperire pro {0}; nulla re fuit missa.
-539	Circare parabola iuxta illu testu
+539	Circare parabola iusta illu testu
 540	Lumine
 541	Circare parabola
 542	Ordinationes de glossariu
@@ -249,13 +249,13 @@
 549	Unu cambiu non potet passare illos limites de una carta XHTML. Cambia in cata carta separatamente.
 550	Pagina EPUB {0}
 551	 · #{0}
-552	Primu aperi unu EPUB de revisione que se potet emendare.
+552	Primu aperi unu EPUB de revisione qui se potet emendare.
 553	Tractos de cambiu non validos aut unu super altru in {0}
 554	Tractos de testu mostratu unu super altru in {0}
 555	Substitutiones de captura aut de contestu Regex non sunt sustentas in illu testu de cambiu. Usa unu cambiu exactu sine $1, ${{name}}, $&, $$ et formas similes.
 556	Circare in testu mostratu
 557	Unu cambiu non potet dividere unu caractere Unicode. Muta illa espressione regulare per prendere caracteres integros.
-558	Illu cambiu est paratu solu pro contentu de revisione que se potet emendare.
+558	Illu cambiu est paratu solu pro contentu de revisione qui se potet emendare.
 559	Primu selige unu resultatu de illa revisione.
 560	Illu tractu de testu mostratu non abet unu locu securu in illa fonte. Curre Tropare de novo.
 561	Illa revisione fuit mutata. Previde illu cambiu de novo.
@@ -264,7 +264,7 @@
 564	Ista concordantia in illu testu mostratu includet unu separatore generatu aut unu limite de testu non sustentu aut partiale. Selige testu integru intus in una carta et tenta de novo.
 565	Fonte activa. 
 566	{0} · {1} · {2} · {3}
-567	Lineas de puntos altas mostrant contentu sine pariu. Lineas de puntos iacentes mostrant ispatiu adiuntu per aliniare illos testos qui concordant.
+567	Lineas de puntos verticales mostrant contentu sine pariu. Lineas de puntos iacentes mostrant ispatiu adiuntu per aliniare illos testos qui concordant.
 568	Imagine de libru
 569	Vide illa referentia de imagine pro {0} in Codice.
 570	Ista pagina non abet testu aut imagine ubi illu incaustu potet stare.
@@ -273,7 +273,7 @@
 573	Aperi illu elementu <{0}> in Codice per videre suu contentu.
 574	Testu de illu paragrafu
 575	Tractos con formatura directa: {0}
-576	Regla mesurata de documentu in pixel CSS
+576	Regla mesurata de documentu in puntos de tela CSS
 577	Minuta non applicata. 
 578	Pulsa ubi voles iscribere, aut preme F2 per emendare illu testu selectu.
 579	Selige ista imagine, et postea usa Insertare aut emendare imagine per mutare sua fonte et sua descriptione pro accessu.
@@ -293,8 +293,8 @@
 593	Trage aut usa illas sagittas susu et iosu per mutare illa mesura. Home aut duos pulsos facent illos quadros equales.
 594	Trage aut usa illas sagittas sinistra et destra per mutare illa mesura. Home aut duos pulsos facent totas illas colomnas de fonte equales.
 595	{0} · {1}
-596	Non abet previsione: istos bytes non sunt unu tipu que se potet legere.
-597	Non abet previsione: istos bytes non sunt una imagine que se potet legere.
+596	Non abet previsione: istos bytes non sunt unu tipu qui se potet legere.
+597	Non abet previsione: istos bytes non sunt una imagine qui se potet legere.
 598	Illas emendationes mutant illa minuta de revisione. Applicare, Salvare et Esportare numquam iscribunt super illa fonte originale.
 599	Minuta non valida
 600	Fonte non valida

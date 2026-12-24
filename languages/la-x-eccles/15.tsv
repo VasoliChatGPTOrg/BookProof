@@ -54,8 +54,8 @@
 4254	Amove notam in calce
 4255	Visne tabulam selectam cum versibus et didascalia delere?
 4256	Structura elenchi in schemate communi renovata est. «Revoca» præsto est; applica, ut rata fiat.
-4257	Aperi PDF scansum et calibra paginas ejus antequam pagina PDF pro signo utaris.
-4258	Pagina PDF {0} nullum pittacium impressum calibratum habet; calibra eam antequam signum ex ea inseras.
+4257	Aperi PDF scansum et adæqua paginas ejus antequam pagina PDF pro signo utaris.
+4258	Pagina PDF {0} nullum pittacium impressum adæquatum habet; adæqua eam antequam signum ex ea inseras.
 4259	Plura pittacia impressa ad paginam PDF {0} pertinent; elige potius pittacium in scriptorio signorum.
 4260	Visne imaginem selectam ex hoc documento amovere? Fasciculus imaginis in libro manebit.
 4261	Dele tabulam
@@ -129,8 +129,8 @@
 4329	Schema fontis activum: {0}
 4330	Nullus actus historiæ præsto est.
 4331	schema cum erroribus syntaxis
-4332	Historia rata propter schemata non soluta impeditur.
-4333	Codex et Forma communem historiam schematis pro fonte activo habent. Transactiones ratæ Recognitionis unam historiam limitatam «Revoca» et «Itera» habent pro correctionibus, substitutionibus et mutationibus structuræ. Solve omnia schemata pendentia antequam per historiam ratam eas.
+4332	Historia rata impeditur, donec schemata pendentia applices vel abjicias.
+4333	Codex et Forma communem historiam schematis pro fonte activo habent. Transactiones ratæ Recognitionis unam historiam limitatam «Revoca» et «Itera» habent pro correctionibus, substitutionibus et mutationibus structuræ. Applica vel abjice omnia schemata pendentia antequam per historiam ratam eas.
 4334	Transactio rata Recognitionis
 4335	præsto
 4336	non præsto
@@ -198,7 +198,7 @@
 4398	Importatio {0} omissa est; spatia operis servata non mutata sunt.
 4399	{0}: importatio non est facta: {1}
 4400	Spatium operis {0} ex {1} importatum est. Aperi id ex elencho spatiorum operis.
-4401	Spatium operis {0} importatum est. Mandata hic ignota, quæ in definitione non soluta manent: {1} ({2}).
+4401	Spatium operis {0} importatum est. Mandata hic ignota, quæ tamen in definitione manent: {1} ({2}).
 4402	Spatium operis {0} servatum et apertum est. Schemata, historia et loci lectionis non mutati sunt.
 4403	Dispositio servata in {1} ut spatium operis {0} importata est.
 4404	Spatium operis {0} apertum est. Schemata, historia et loci lectionis non mutati sunt.
@@ -210,12 +210,12 @@
 4410	Ostende
 4411	Refige
 4412	EPUB exportari non potuit: {0}
-4413	Exportatio impedita est: solve errores validationis vel expresse muta normam.
+4413	Exportatio impedita est: corrige errores validationis vel expresse muta normam.
 4414	Inceptum servari non potuit: {0}
 4415	Lexicon exportari non potuit.
 4416	Relatio exportari non potuit: {0}
 4417	EPUB examinatum exportatum est · inceptum separatim servandum est
-4418	Imago EPUB examinati exportata est; mutationes recentiores nondum servatæ sunt
+4418	Exemplar EPUB examinatum exportatum est; mutationes recentiores nondum servatæ sunt
 4419	Bibliotheca stilorum scripta non est; destinatio et liber non mutata sunt.
 4420	Validatio perfici non potuit: {0}
 4421	Exspecta donec præsens scriptio fasciculi finiatur, antequam exportes.
@@ -262,7 +262,7 @@
 4462	Fasciculi recentes
 4463	Incepta recentia
 4464	{0} quadrum: {1}
-4465	 Historia rata retenta: imagines {0}, {1} MiB; imagines vetustiores amotæ: {2}. Saltem una imago retinetur, etiam si nimis magna est.
+4465	 Historia rata retenta: exemplaria {0}, {1} MiB; exemplaria vetustiora amota: {2}. Saltem unum exemplar retinetur, etiam si nimis magnum est.
 4466	iterat ultimam transactionem libri ratam.
 4467	Itera mutationem schematis documenti
 4468	iterat mutationem schematis subsidii activi · una historia Codici et Formæ communis.

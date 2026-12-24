@@ -85,7 +85,7 @@
 2785	Ha effecto solmente durante que {0} es “{1}”
 2786	Ab le CSS del libro: {0}, perque “{1}” es active. {2} del profilo non se applica.
 2787	Ab le apparato de output: {0}, perque “{1}” es active. {2} del profilo non se applica.
-2788	{0}: {1}. Salvate in le profilo de impression; le impression del revision lo usa.
+2788	{0}: {1}. Salvate in le profilo de impression; le impression del Revision lo usa.
 2789	Incorporar solmente le characteres usate
 2790	Includer capitulos detegite
 2791	Permitter etiquettas duplicate con destinationes distincte
@@ -140,7 +140,7 @@
 2840	Reinitialisar gruppo
 2841	Regulas de transformation salvate in le profilo: {0}. Illos es modificate con le commandos de regulas de texto, CSS e HTML (issues #454–#456).
 2842	Trovar parametro de impression
-2843	Salvate in le profilo de impression “{0}”. Le impression del revision es disponite con iste parametros, excepte illos cuje campo dice que le impression non los applica adhuc.
+2843	Salvate in le profilo de impression “{0}”. Le impression del Revision es disponite con iste parametros, excepte illos cuje campo dice que le impression non los applica adhuc.
 2844	Disfacer cambiamento de parametro de impression
 2845	Disfacer cambiamento de parametro de impression: {0}
 2846	{0}: non supportate, conservate sin cambiamento
@@ -238,7 +238,7 @@
 2938	PDF/A permitte solmente le schemas de metadatos que illo declara, dunque iste campos non es scribite in le PDF: {0}.
 2939	Le referentia de nota “{0}” in {1} duce a nulle nota del libro imprimite; su ligamine duce a nulle loco.
 2940	Le referentia de nota “{0}” in {1} duce a un ID que plure elementos de su documento porta ({2}); le impression lo liga al prime de illos.
-2941	Le lingua de output del profilo non es un tag de lingua como “sr-Latn”. Le lingua del libro es usate.
+2941	Le lingua de output del profilo non es un etiquetta de lingua como “sr-Latn”. Le lingua del libro es usate.
 2942	Le profilo activa e “sin spatio inter paragraphos” e “linea blanc inter paragraphos”. Illos se exclude mutualmente, dunque nulle del duo se applica.
 2943	Le impression non applica le parametro “{0}” como le profilo lo indica: iste version non pote facer lo.
 2944	Regulas CSS in le profilo de impression require que le stilos in linea es conservate.
@@ -296,5 +296,5 @@
 2996	Aperi primo un libro.
 2997	Aperi primo un EPUB del Revision.
 2998	Aperi primo un revision.
-2999	Le revision, le schizzos o le profilo ha cambiate. Previsualisa de novo le optimisation.
+2999	Le Revision, le schizzos o le profilo ha cambiate. Previsualisa de novo le optimisation.
 3000	Le ambito de comparation del projecto non es supportate. Le projecto non ha essite aperite o cambiate.

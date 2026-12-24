@@ -126,7 +126,7 @@
 1026	Unumquodque membrum ad documentum spinae vel ad unam ex rubricis ejus spectat. Membrum uno tantum gradu inferius esse potest quam praecedens; membra quae in ordine legendi ante praecedens stant, notantur. Solus elenchus toc denuo scribitur, uno actu, quem “Revoca” rescindit.
 1027	Include rubricas
 1028	Membra ex rubricis ordine spinae sumuntur et in editore conspectus capitum recognoscenda aperiuntur. Inscriptiones membrorum exstantium et membra manu facta, si valida sunt, manent; nihil inscribitur, donec applices.
-1029	Rubricae 1 ad {0}
+1029	Rubricae 1 usque ad {0}
 1030	Utere pro involucro
 1031	›
 1032	Alia elementa: {0}
@@ -161,8 +161,8 @@
 1061	Selige in pluteo “Liber” imaginem vel typos Recensionis, pro quibus alia substituas.
 1062	Adde documentum
 1063	Inveni remissiones
-1064	Move in ordine legendi ante
-1065	Move in ordine legendi post
+1064	Praepone in ordine legendi
+1065	Postpone in ordine legendi
 1066	Tolle fasciculum
 1067	Muta nomen fasciculi
 1068	{0} additum est. “Revoca” id iterum tollit.
@@ -181,13 +181,13 @@
 1081	Adde documentum post selectum
 1082	Muta nomen fasciculi selecti
 1083	Tolle fasciculum selectum
-1084	Move documentum selectum ante
-1085	Move documentum selectum post
+1084	Praepone documentum selectum
+1085	Postpone documentum selectum
 1086	Aperi Recensionem EPUB, ut fasciculos ejus addas, tollas, aliter appelles vel ordines.
 1087	Selige prius fasciculum Recensionis in pluteo “Liber”.
 1088	Divisio sectionis
 1089	Inveni remissiones ad fasciculum selectum
-1090	Observationes indicant quid desit et ubi; nulla descriptio fingitur. Colores in libro declarati inter se conferuntur; textus sine colore pro nigro habetur, pagina pro alba. Textum imaginibus superpositum et colores pellucidos ipse oculis examina.
+1090	Observationes indicant quid desit et ubi; nulla descriptio fingitur. Distinctio colorum in libro declaratorum examinatur; textus sine colore pro nigro habetur, pagina pro alba. Textum imaginibus superpositum et colores pellucidos ipse oculis examina.
 1091	Censura accessibilitatis: errata: {0}, monita: {1}.
 1092	Rubrica ejusdem gradus repetita
 1093	Rubrica vacua

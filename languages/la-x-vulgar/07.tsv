@@ -68,14 +68,14 @@
 1868	Selige una referentia de nota valida, illu corpu de una nota de pede aut suu ligame de retornu.
 1869	Unu ligame de nota de pede debet ducere ad unu ID unicu in una materia XHTML locale.
 1870	Iscribe unu pittaciu de referentia, illu testu de illa nota de pede et unu pittaciu de illu ligame de retornu.
-1871	Illa revisione non abet referentias de nota con numeru que se potent renumerare.
+1871	Illa revisione non abet referentias de nota con numeru qui se potent renumerare.
 1872	Selige illu vocablu pro illu indice.
 1873	Illu libru non abet vocablu segnatu pro illu indice.
 1874	Nullu PDF est adligatu ad illu motore de imagine.
 1875	Non abet satis memoria pro illa imagine de mostrare illu PDF.
 1876	Illa imagine de illa pagina PDF non se potet decodificare.
 1877	Elige unu segnu EPUB impressu sine movere nullu documentu. Ponere / renovare ligat illu ad illa pagina fisica PDF presente.
-1878	Ancoras de calibratione PDF presentes
+1878	Ancoras de calibratione PDF qui ia sunt
 1879	Distantia de reserva
 1880	Includere PDF in motu pare
 1881	Nullu PDF carricatu.
@@ -85,7 +85,7 @@
 1885	Fonte PDF
 1886	Previsione de fonte PDF
 1887	Pagina fisica PDF
-1888	Selige una ancora presente per mutare aut tollere illa. Illa selectione conservat totas illas positiones de documentos.
+1888	Selige una ancora qui ia est per mutare aut tollere illa. Illa selectione conservat totas illas positiones de documentos.
 1889	Iscribe partes per centu de illa imagine de pagina, mesuratas de suu anglu altu sinistru. Ista est una referentia manuale, non OCR et non proba que illos testos sunt equales.
 1890	Regione de referentia PDF
 1891	Rectanglu de referentia · pagina PDF {0}
@@ -117,7 +117,7 @@
 1917	Facere PDF plus pittinnu
 1918	Tollere verificatione PDF
 1919	Tollere illa verificatione manuale contra illa pagina PDF {0}.
-1920	Registrat esplicitamente que tu abes comparatu con manu ista mutatione confirmata con illa imagine de pagina visibile. Istu non acceptat illa revisione.
+1920	Registrare esplicitamente tua comparatione manuale de ista mutatione confirmata con illa imagine de pagina visibile. Istu non acceptat illa revisione.
 1921	Capere pagina
 1922	Rectanglu manuale de referentia PDF positu · nulla verificatione registrata
 1923	Verificatione manuale PDF registrata pro illa mutatione {0} · pagina fisica PDF {1}
@@ -168,7 +168,7 @@
 1968	Segnu mancante · {0}
 1969	Pagina fisica PDF pro calibratione
 1970	Illu PDF est plus grande de illu limite de {0} MiB.
-1971	Illu PDF non abet paginas que se potent legere.
+1971	Illu PDF non abet paginas qui se potent legere.
 1972	Aperire PDF
 1973	PDF cambiatu · calibratione reposita pro illas imagines novas
 1974	Illu PDF de imagines fuit tollitu de illu proiectu; salva per conservare ista mutatione.
@@ -201,14 +201,14 @@
 2001	Tollere PDF de imagines
 2002	Illu motu de illu gradu «{0}» est refutatu in {1}; proba suos selectores et sua positione.
 2003	Unu planu de automatione potet abere ad plus {0} grados.
-2004	Illu gradu «{0}» est restrictu ad «{1}», que non est unu documentu de contentu de illu libru.
+2004	Illu gradu «{0}» est restrictu ad «{1}», qui non est unu documentu de contentu de illu libru.
 2005	Elige una carta .bpautomation pro illu planu de automatione.
 2006	Elige una carta .bprules pro illas reglas.
-2007	Illa mutatione de istilu {0} pendet de illa mutatione {1}, que non est acceptata.
+2007	Illa mutatione de istilu {0} pendet de illa mutatione {1}, qui non est acceptata.
 2008	Illa regla «{0}» non abet operatione de istilu.
 2009	Illa regla «{0}» non abet selectore.
-2010	Illa regla «{0}» abet super «{1}» una operatione que non potet currere: unu nome de proprietate non est validu, aut unu valore est vacuu, non equilibratu, de foras aut esecutabile.
-2011	Illa regla «{0}» abet unu selectore que non se potet legere: {1}
+2010	Illa regla «{0}» abet super «{1}» una operatione qui non potet currere: unu nome de proprietate non est validu, aut unu valore est vacuu, non equilibratu, de foras aut esecutabile.
+2011	Illa regla «{0}» abet unu selectore qui non se potet legere: {1}
 2012	Illa regla «{0}» eliget unu pseudoelementu, qui non abet attributu «style» de mutare.
 2013	Illu documentu non est XHTML bene formatu; per istu nulla euristica illu abet lectu et remanet como est iscriptu.
 2014	Illu segnu {0} est curtu et potet essere et testu ordinariu.
@@ -217,10 +217,10 @@
 2017	Paragrafos vacuos separant {0:P0} de illos paragrafos vicinos in istu documentu.
 2018	Depost illa massa venet testu de corpu.
 2019	Illa massa est in letteras grandes.
-2020	{0} est unu prefixu que solet conservare sua lineola.
+2020	{0} est unu prefixu qui solet conservare sua lineola.
 2021	Illu paragrafu vacuu comintiat aut finit sua sectione.
 2022	Aduc nulla rubrica de istu genere est segnata; per istu illu gradu est {0}.
-2023	Illa massa sequente comintiat con unu numeru ({0}), que potet aperire et una lista aut una sententia nova.
+2023	Illa massa sequente comintiat con unu numeru ({0}), qui potet aperire et una lista aut una sententia nova.
 2024	Illu paragrafu non mostrat testu aut altru contentu.
 2025	Illa massa nominat una rubrica: {0}.
 2026	Rubricas de istu genere ia usant illu gradu {0} in illu libru.
@@ -239,22 +239,22 @@
 2039	Illu segnu non istat inter duos paragrafos de testu.
 2040	Illa massa sequit testu de que illa sententia est aduc aperta.
 2041	Illa prima massa finit sine cludere sua sententia ({0}).
-2042	Illu paragrafu vacuu istat iuxta unu altru paragrafu vacuu.
+2042	Illu paragrafu vacuu istat iusta unu altru paragrafu vacuu.
 2043	Paragrafos que illu documentu retraget de {0} in istu modu: {1}.
 2044	Locutiones que illu libru segnat con {0} in istu modu: {1}.
-2045	Illu paragrafu continet solu illu segnu de ruptura de scena {0}.
+2045	Illu paragrafu continet solu illu segnu de ruptura de iscena {0}.
 2046	Illa prima massa attinget solu {0:P0} de illa longura mediana de massa, menus de illu factore de iuntura de {1:P0}.
 2047	Solu istu paragrafu est retractu de {0}; istu potet essere una aliniatura voluta.
-2048	Solu ista locutione est segnata con {0}, que potet essere unu caractere de illu testu.
-2049	Illa rubrica suttu que illa cadet est in unu altru documentu, que potet abere sua numeratione.
+2048	Solu ista locutione est segnata con {0}, qui potet essere unu caractere de illu testu.
+2049	Illa rubrica suttu que illa cadet est in unu altru documentu, qui potet abere sua numeratione.
 2050	Illa rubrica de gradu {0} cadet suttu una rubrica de gradu {1} et saltat unu gradu.
-2051	Unu solu paragrafu vacuu inter testu potet segnare una ruptura de scena.
+2051	Unu solu paragrafu vacuu inter testu potet segnare una ruptura de iscena.
 2052	Illu paragrafu vacuu abet sua formatura ({0}) et potet essere unu ispatiu volutu.
-2053	Illu paragrafu comintiat con caracteres de ispatiu ({0}) que abent illa largura de {1}.
+2053	Illu paragrafu comintiat con caracteres de ispatiu ({0}) qui abent illa largura de {1}.
 2054	Abet nimis paucas massas per comparare longuras de linea.
-2055	Illa prima massa finit con duos puntos, que potent et introducere una massa nova.
+2055	Illa prima massa finit con duos puntos, qui potent et introducere una massa nova.
 2056	Ponere {0} in italicu sine suos segnos
-2057	Adunare paragrafos divisos per OCR: {0}
+2057	Adunare paragrafos divisos de OCR: {0}
 2058	Adunare illa parabola divisa {0}
 2059	Conservare illa lineola in {0} et adunare illas partes
 2060	Segnare {0} como rubrica de gradu {1}
@@ -262,16 +262,16 @@
 2062	Tollere unu paragrafu vacuu
 2063	Facere de {0} una rubrica de gradu {1}
 2064	Cambiare illu retractu iscriptu con illu retractu CSS {0}
-2065	Cambiare illa ruptura de scena {0}
-2066	Unu cambiu de ruptura de scena potet abere ad plus {0} caracteres et nullu caractere de controllu.
+2065	Cambiare illa ruptura de iscena {0}
+2066	Unu cambiu de ruptura de iscena potet abere ad plus {0} caracteres et nullu caractere de controllu.
 2067	Illu motu non se potet iscribere: unu documentu illu refutat aut nulla re se movere abet.
 2068	Illa mutatione {0} tollere abet «{1}», ubi ducet unu ligame in {2}. Primu muta illu ligame aut laxa foras ista mutatione.
 2069	Illa mutatione {0} mutat unu elementu que illa mutatione {1} mutat ante; accepta et illa mutatione {1}.
-2070	Illa regla «{0}» non abet operatione que potet currere. Iscribe unu nome de elementu aut «rename to NAME», «wrap in NAME», «unwrap», «remove», «set NAME=VALUE» aut «unset NAME»; programmas, attributos de eventu, contentu incorporatu et referentias de foras sunt refutatos.
+2070	Illa regla «{0}» non abet operatione qui potet currere. Iscribe unu nome de elementu aut «rename to NAME», «wrap in NAME», «unwrap», «remove», «set NAME=VALUE» aut «unset NAME»; programmas, attributos de eventu, contentu incorporatu et referentias de foras sunt refutatos.
 2071	Illas mutationes acceptatas laxare abent {0} non bene formatu: {1}
 2072	Illa materia de navigatione {0} non se potet legere. Corrige illa ante de applicare reglas HTML.
 2073	Illas mutationes de elementos non potent mutare illu documentu de navigatione {0}.
-2074	{0} non fuit preparatu: {1}
+2074	{0} non se potet preparare: {1}
 2075	Illa carta de illu planu de automatione non se potet legere.
 2076	Illu planu de automatione debet essere salvatu in una carta altra de unu libru apertu aut de una fonte.
 2077	Illa carta non est una carta de reglas de mutatione de BookProof.
@@ -282,11 +282,11 @@
 2082	Cata regla de mutatione abet opus de suu id propriu, con ad plus {0} letteras, numeros, lineolas aut lineas bassas.
 2083	Nulla regla abet illu id {0}
 2084	Illa espressione regulare de illa regla «{0}» non est valida circa illu caractere {1}.
-2085	Illa regla «{0}» valet solu pro materias de una lista, sed illa lista est vacua.
+2085	Illa regla «{0}» valet solu pro materias de una lista, magis illa lista est vacua.
 2086	Una regla de mutatione abet opus de unu nome con ad plus {0} caracteres.
 2087	Illa regla «{0}» non abet testu de tropare.
 2088	Illu cambiu de illa regla «{0}» continet unu caractere que testu XHTML non potet tenere.
-2089	Illa regla «{0}» nominat {1}, que non est unu de illos documentos de contentu XHTML que illa potet mutare.
+2089	Illa regla «{0}» nominat {1}, qui non est unu de illos documentos de contentu XHTML que illa potet mutare.
 2090	Illa regla «{0}» debet valere pro cata documentu de contentu aut nominare vias de materias, cata una solu una vice.
 2091	Illa regla «{0}» dividere abet unu caractere Unicode in {1}. Fac que illa forma concordet con caracteres integros.
 2092	Illa forma et illu cambiu de illa regla «{0}» potent abere cata unu ad plus {1} caracteres.

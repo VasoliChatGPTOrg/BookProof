@@ -109,7 +109,7 @@
 3109	Elige substitutionem, quæ reperto selecto et repertis cum eo congruentibus applicetur.
 3110	Nullum consilium examinis selectum
 3111	Quadrum problematum textus
-3112	Non soluta
+3112	Indecisa
 3113	Lexicon proprium mutatum est. Iterum aperi illud antequam mutationes serves.
 3114	Problemata
 3115	Substitutiones examinis applicatæ: {0}.
@@ -210,7 +210,7 @@
 3210	Textus annotatus: «{0}»
 3211	Nota
 3212	Nomen signaculi
-3213	Relinque quadrum purum
+3213	Relinque conspectum purum
 3214	Instrumenta lectionis
 3215	Vade ad paginam fontis
 3216	Scribe colorem ut #RRGGBB et latitudinem a {0} ad {1}.
@@ -272,7 +272,7 @@
 3272	Amove signaculum
 3273	Ostende annotationes
 3274	Spatium operis iterum ostenditur.
-3275	Quadrum purum: move indicem ad latus superius, ut tænia appareat; Escape spatium operis restituit.
+3275	Conspectus purus: move indicem ad latus superius, ut tænia appareat; Escape spatium operis restituit.
 3276	Notæ in utroque margine
 3277	Notæ in margine sinistro
 3278	Sine margine notarum
@@ -297,4 +297,4 @@
 3297	Finis libri
 3298	Caput sequens
 3299	Inscriptio sequens
-3300	Quadrum sequens
+3300	Conspectus sequens

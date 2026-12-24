@@ -65,7 +65,7 @@
 4565	Exspecta donec mutatio documenti finiatur.
 4566	Refice summarium
 4567	Ex incepto amotum est: {0}; serva, ut mutatio permaneat.
-4568	Originale cum calibratione paginarum ex incepto discedit, et collatio cum judiciis suis non jam valet. Recognitio et fasciculus Originalis in disco non mutantur.
+4568	Originale cum adæquatione paginarum ex incepto discedit, et collatio cum judiciis suis non jam valet. Recognitio et fasciculus Originalis in disco non mutantur.
 4569	Recognitio cum historia mutationum ex incepto discedit, et collatio cum judiciis suis non jam valet. Originale et fasciculus EPUB in disco non mutantur; prius exporta vel serva, ut mutationes retineas.
 4570	Schemata Recognitionis non applicata quæ abjiciuntur: {0}.
 4571	Exspecta donec scriptio fasciculi finiatur, antequam librum substituas.
@@ -101,8 +101,8 @@
 4601	Exporta spatium operis…
 4602	Accommoda spatium operis et tæniam…
 4603	Schemata mutata sunt dum elenchus apertus erat. Iterum eum aperi antequam actionem eligas.
-4604	Omitte operationes currentes
-4605	Operationes currentes omissæ sunt · spatium operis exitus ostensos servat
+4604	Interrumpe operationes currentes
+4605	Operationes currentes interruptæ sunt · spatium operis exitus ostensos servat
 4606	{0} (+{1})
 4607	Licentiæ et monita BookProof
 4608	Spatium operis meum
@@ -227,7 +227,7 @@
 4727	Statue in hac destinatione et lang et xml:lang. Litteræ majores et minores indicii linguæ normalizantur.
 4728	Fac utrumque attributum linguæ vacuum, ita ut lingua hujus destinationis expresse ut ignota notetur.
 4729	{0}{1} · fons {2}:{3}
-4730	Inspice mutationes antequam eas applicas. Prosa in documentis cum stilis auctoris et aliud contentum in quo spatia vacua valent integra manent.
+4730	Inspice mutationes antequam eas applices. Prosa in documentis cum stilis auctoris et aliud contentum in quo spatia vacua valent integra manent.
 4731	Optiones conformationis fontis
 4732	Divide lineas fontis longas
 4733	Fac recessum tabulatoribus

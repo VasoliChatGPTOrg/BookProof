@@ -63,7 +63,7 @@
 5163	Structura
 5164	Iudicium / Emendatio
 5165	Editio libri
-5166	Figurae / Typographia
+5166	Figurae / Ordinatio litterarum
 5167	Opera laudata / Studia
 5168	Aditus facilis
 5169	Machinatio
@@ -86,7 +86,7 @@
 5186	Columnae
 5187	Prospectus
 5188	Constituta
-5189	Litterarum formae
+5189	Formae litterarum
 5190	Directio
 5191	Intervalla
 5192	Cursus scripti
@@ -94,7 +94,7 @@
 5194	Scriptum
 5195	Coniecturae
 5196	Structura
-5197	Transformatio
+5197	Mutatio
 5198	Iudicium
 5199	Involucrum
 5200	Index capitum et verborum
@@ -198,13 +198,13 @@
 5298	Scribe linguam rectam, unum verbum corrigendum, verba substituta idonea.
 5299	Verba coniungenda neque vacua esse neque spatia habere possunt.
 5300	Scribe vocabulum non vacuum, quod litteras habeat.
-5301	Constituta correctionum typographicarum vitiosa sunt.
+5301	Constituta correctionum litterarum vitiosa sunt.
 5302	Scribe formulam ad litteram non vacuam et verba substituta recta, hoc modo: vetus => novum.
 5303	Repertum haec verba substituta non proponit.
 5304	Prius elige scriptum, cui adnotationem addas.
 5305	Elige ipse saltem unam correctionem, priusquam prospicias.
 5306	Delige notam linguae rectam, ut signa orationis, verba coniuncta, menda OCR corrigas.
-5307	Custodia arcanorum machinae rogata recusavit aut non potuit.
+5307	Custodia arcanorum machinae rogata recusavit aut perficere non potuit.
 5308	Custodia arcanorum machinae ad tempus non respondit.
 5309	Nomen arcani ex litteris ASCII, numeris, virgulis, lineis imis, punctis constat, ab 1 ad 64.
 5310	Haec machina tutam custodiam arcanorum non praebet; itaque arcanum servatum non est.

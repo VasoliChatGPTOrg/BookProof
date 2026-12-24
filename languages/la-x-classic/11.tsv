@@ -3,11 +3,11 @@
 3003	Inceptum explicatum maius est, quam licet.
 3004	Census incepti eundem campum bis continet: {0}
 3005	Census incepti in {0} non congruit aut male formatus est. Inceptum nec apertum nec mutatum est.
-3006	Ratio paginarum incepti ancoram nullam pro ancora continet. Inceptum nec apertum nec mutatum est.
+3006	In ratione paginarum incepti pro ancora null positum est. Inceptum nec apertum nec mutatum est.
 3007	Status iudicii in incepto deest aut vitiosus est (Options, Profile, Mapping aut Reviewed). Inceptum nec apertum nec mutatum est.
 3008	Norma probationis incepti vitiosa est: {0} Inceptum nec apertum nec mutatum est.
 3009	Forma incepti deest aut vitiosa est. BookProof incepta formae 1 et 2 legit.
-3010	Forma incepti {0} non admittitur. Hic BookProof formas 1 et 2 legit. Aperi id forma BookProof congruenti; fasciculus et officina praesens eadem manent.
+3010	Forma incepti {0} non admittitur. Hoc BookProof formas 1 et 2 legit. Aperi id forma BookProof congruenti; fasciculus et officina praesens eadem manent.
 3011	Fons post prospectum mutatus est. Aperi novum prospectum, priusquam mutationes adhibeas.
 3012	Exemplar tantum legendum est.
 3013	Census incepti obiectum JSON esse debet.
@@ -91,7 +91,7 @@
 3091	Nihil certi substitui potest
 3092	Linguae {0} nullus thesaurus scribendi est. Pone fasciculum .bookproofdict eius linguae in {1}.
 3093	Thesauri
-3094	Ars typographica
+3094	Ordinatio litterarum
 3095	Secerne reperta
 3096	Ea sola reperta ostendit, quorum scriptum, argumenta, fasciculus, consilium haec verba continent; “Prius” et “Proximum” indicem secretum sequuntur.
 3097	Huic reperto nihil sua sponte substitui potest.
@@ -131,7 +131,7 @@
 3131	Delige fasciculum, cuius nomen in .bookproofdict desinat.
 3132	In “{0}” verbum cum subiecto non congruit. Consilium: “{1}”.
 3133	Delige fasciculum thesauri, quem BookProof admittat.
-3134	Delige thesauro locum alium atque inceptum et fasciculi eius.
+3134	Delige thesauro alium locum atque eum, in quo inceptum aut fasciculi eius sunt.
 3135	Fasciculus thesauri vacuus est aut maior, quam licet.
 3136	{0} → {1}
 3137	Elige unum verbum unius linguae.
@@ -160,7 +160,7 @@
 3160	Cognitio continua
 3161	Vitium prius
 3162	Vitium proximum
-3163	Cognitio artis typographicae
+3163	Cognitio ordinationis litterarum
 3164	Adi vitia ordine
 3165	Index capitum
 3166	Involucrum
@@ -197,7 +197,7 @@
 3197	{0} · {1} · capita: {2}. Ex recognitione recepta ostenditur; adversaria suspensa: {3}. {4}
 3198	Liber edendus: {0}
 3199	Liber edendus
-3200	Edendo libro
+3200	Editio libri
 3201	Exploratio
 3202	EPUBCheck
 3203	Impressio / PDF

@@ -279,7 +279,7 @@
 1179	Hoc repertum ad totum librum pertinet et unum locum fontis non habet. Inspice regulam ejus et singula.
 1180	Problema validationis obsoletum est; exsequere «Validatio» et selige repertum præsens.
 1181	Fons validationis mutatus est; exsequere «Validatio» antequam ad hoc repertum eas.
-1182	Nulla imago validationis præsto est. Prius exsequere «Validatio».
+1182	Nullum exemplar validationis præsto est. Prius exsequere «Validatio».
 1183	 · schemata exclusa
 1184	 · exitus rati obsoleti notati
 1185	Relatio validationis ut HTML exportata est
@@ -292,7 +292,7 @@
 1192	Schema mutatum est dum error ejus aperitur. Iterum tenta «Serva» vel «Exporta» cum fonte præsenti.
 1193	Exporta relationem validationis HTML
 1194	Exporta relationem validationis ut textum
-1195	Exporta imaginem validationis captam ut JSON; ambitus, versio, loca, status obsoletus et schemata exclusa expresse indicantur. Hoc nec schemata applicat nec inceptum servat.
+1195	Exporta exemplar validationis captum ut JSON; ambitus, versio, loca, status obsoletus et schemata exclusa expresse indicantur. Hoc nec schemata applicat nec inceptum servat.
 1196	Relatio exportari non potuit: {0} Iterum tenta cum paratus eris.
 1197	Exporta relationem validationis JSON
 1198	Elige destinationem JSON, HTML vel textus pro relatione validationis.

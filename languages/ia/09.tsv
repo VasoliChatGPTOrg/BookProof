@@ -109,7 +109,7 @@
 2509	Sinistre
 2510	{0} · {1}
 2511	{0} mm
-2512	In speculo sur paginas opposite
+2512	In speculo super paginas opposite
 2513	Libro in speculo
 2514	Moderate
 2515	Stricte
@@ -266,7 +266,7 @@
 2666	Imposition
 2667	Indentation del prime linea
 2668	Titulo del indice
-2669	Le titulo de un indice imprimite que non ha su proprie section de indice in le libro e sta post le ultime documento. Un indice in le section del libro conserva le titulo de ille section. Si non definite, le titulo es le parola pro indice in le lingua del output. Vacue imprime nulle titulo.
+2669	Le titulo de un indice imprimite que non ha su proprie section de indice in le libro e sta post le ultime documento. Un indice in le section del libro conserva le titulo de ille section. Si non definite, le titulo es le parola pro indice in le lingua del output. Si vacue, nulle titulo es imprimite.
 2670	{0} ab le CSS del libro
 2671	predefinite: {0}
 2672	{0} ab le apparato de output

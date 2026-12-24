@@ -13,7 +13,7 @@
 3313	Paginas de fonte
 3314	Segnos in testu
 3315	Sublineare
-3316	Margine de notas plus stricta
+3316	Margine de notas plus istricta
 3317	Margine de notas plus larga
 3318	Aperi una materia de testu per adiungere unu segnaclu.
 3319	Istu est illu primu capitlu de illu libru.
@@ -30,7 +30,7 @@
 3330	Illas paginas de fonte fuerunt mutatas; elige de novo illa pagina.
 3331	Bibliografia
 3332	Rubrica
-3333	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, ad illu cursore in {1}, como una sola emendatione que se potet disfacere.
+3333	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, ad illu cursore in {1}, como una sola emendatione qui se potet disfacere.
 3334	Voces: {0} · citationes ligatas: {1}
 3335	Citationes ligatas laxatas foras, per que suu testu non est plus in illu ordine de lectura (ispina) de illu libru: {0}.
 3336	Voces
@@ -38,8 +38,8 @@
 3338	Insertare bibliografia
 3339	Bibliografia insertata in illa minuta; voces: {0}.
 3340	Illu documentu aut illu cursore fuit mutatu dum illu dialogu de bibliografia erat apertu; per istu nulla re fuit insertata.
-3341	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, depost illa ultima massa de {1}, como una sola mutatione que se potet disfacere.
-3342	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, in unu documentu novu depost {1}, como una sola mutatione que se potet disfacere.
+3341	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, depost illa ultima massa de {1}, como una sola mutatione qui se potet disfacere.
+3342	Insertat illos registros citatos et illos inclusos esplicitamente, formatos in {0}, in unu documentu novu depost {1}, como una sola mutatione qui se potet disfacere.
 3343	Bibliografia insertata in {1}; voces: {0}.
 3344	Gradu de rubrica
 3345	Rubrica {0}
@@ -84,13 +84,13 @@
 3384	Causas que illa previsione non mostrat: {0}
 3385	Elige unu istilu per previdere illas citationes et illa bibliografia.
 3386	Citationes in illu libru (primas {0} de {1})
-3387	Illu libru aduc non abet citationes ligatas; illa bibliografia mostrat illos primos registros de illa biblioteca.
+3387	Illu libru non aduc abet citationes ligatas; illa bibliografia mostrat illos primos registros de illa biblioteca.
 3388	Illu proiectu non abet referentias de previdere.
 3389	Istu istilu non definit bibliografia.
 3390	Illa previsione non se potet facere: {0}
 3391	Usare istilu
 3392	Illu istilu de citatione de illu proiectu ora est {0}. Illu testu de illas citationes in illu libru non est mutatu.
-3393	Format de novo illas citationes que BookProof abet generatu et illa bibliografia generata in {0} ({1}), in illu ordine de lectura presente de illu libru; per istu suos numeros, suas positiones et suas letteras depost illu annu sequent illu libru. Illu testu de citationes ligatas et illas citationes generatas que tu abes emendatas remanent como sunt iscriptos. Nulla re se mutat ante que applicas illa relectura, que est una sola emendatione que se potet disfacere.
+3393	Format de novo illas citationes que BookProof abet generatas et illa bibliografia generata in {0} ({1}), in illu ordine de lectura presente de illu libru; per istu suos numeros, suas positiones et suas letteras depost illu annu sequent illu libru. Illu testu de citationes ligatas et illas citationes generatas que tu abes emendatas remanent como sunt iscriptos. Nulla re se mutat ante que applicas illa relectura, qui est una sola emendatione qui se potet disfacere.
 3394	Mutationes: {0}; documentos: {1}.
 3395	Illas citationes et illa bibliografia generatas ia concordant con illu istilu de illu proiectu et con illu ordine de lectura de illu libru.
 3396	Citatione {0} · {1}#{2}
@@ -108,7 +108,7 @@
 3408	Illu testu ligatu in {0}#{1} remanet «{2}»; illu istilu facet «{3}».
 3409	Illa citatione generata in {0}#{1} fuit emendata in «{2}» et remanet; illu istilu facet «{3}».
 3410	Illa citatione generata in {0}#{1} iacet intus in testu de citatione ligata et remanet «{2}»; illu istilu facet «{3}».
-3411	Illu istilu non facet testu pro {0}#{1}, que remanet como est iscriptu.
+3411	Illu istilu non facet testu pro {0}#{1}, qui remanet como est iscriptu.
 3412	Illa bibliografia generata in {0}#{1} continet altru contentu foras de suas voces generatas et remanet como est iscripta.
 3413	Illa bibliografia generata in {0}#{1} non comintiat con una rubrica de testu simplice; per istu sua rubrica «{2}» remanet como est iscripta in locu de illa salvata «{3}».
 3414	Illa nota de pede de illa citatione generata in {0}#{1} continet plus de illa citatione «{2}» et remanet como est iscripta; illu istilu facet «{3}» in illu testu.
@@ -226,7 +226,7 @@
 3526	{0}: «{1}»
 3527	non positu in illu testu
 3528	locu perditu in illu testu
-3529	Importatos de {0}: adiuntos {1}, ia presos {2}, concordantes con locos presentes {3}, in conflictu con illos {4}, non positos {5}.
+3529	Importatos de {0}: adiuntos {1}, ia presos {2}, concordantes con locos qui ia sunt {3}, in conflictu con illos {4}, non positos {5}.
 3530	Illos pittacios de istu ischema non se potent distinguere de numeros ordinarios in illas imagines; adiunge illos in sua imagine de pagina.
 3531	Illas imagines non abent testu de ubi legere segnos; adiunge pittacios in sua imagine de pagina.
 3532	{0} est verificatu contra illa imagine.
@@ -236,7 +236,7 @@
 3536	«{0}» non est unu pittaciu de istu ischema.
 3537	{0} se mostrat in illa pagina PDF {1}.
 3538	Illu libru, illas imagines aut illos sistemas de referentia fuerunt mutatos; nulla re fuit mostrata.
-3539	Tropa una referentia canonica como A51, B75, 514a aut A51–53 in illos ischemas de referentia de istu proiectu. Illos locos citatos venent solu de illu testu: dispositione nova, tipos, grandore, vista de lectura et profilu de impressione non illos mutant, et non sunt nec illos segnos de pagina de fonte de illu libru nec numeros de pagina factos pro illa impressione. Copia illu citatu selectu con suu locu citatu, aut esporta una copia EPUB que mostrat illas referentias de unu ischema.
+3539	Tropa una referentia canonica como A51, B75, 514a aut A51–53 in illos ischemas de referentia de istu proiectu. Illos locos citatos veniunt solu de illu testu: dispositione nova, tipos, grandore, vista de lectura et profilu de impressione non illos mutant, et non sunt nec illos segnos de pagina de fonte de illu libru nec numeros de pagina factos pro illa impressione. Copia illu citatu selectu con suu locu citatu, aut esporta una copia EPUB qui mostrat illas referentias de unu ischema.
 3540	Ischema
 3541	Totos ischemas
 3542	Locu citatu
@@ -247,8 +247,8 @@
 3547	Copiare citatu
 3548	Mostrare illas referentias ad illu cursore in illa barra de istatu
 3549	Illa electione pro illa barra de istatu non fuit conservata: istu proiectu continet ordinationes de vista de referentias de una versione plus nova de BookProof.
-3550	Mostrare illos pittacios de referentia iuxta illu testu in Codice et Figura
-3551	Illa electione de mostrare pittacios iuxta illu testu non fuit conservata: istu proiectu continet ordinationes de vista de referentias de una versione plus nova de BookProof.
+3550	Mostrare illos pittacios de referentia iusta illu testu in Codice et Figura
+3551	Illa electione de mostrare pittacios iusta illu testu non fuit conservata: istu proiectu continet ordinationes de vista de referentias de una versione plus nova de BookProof.
 3552	Iscribere illu ischema et como lista de paginas EPUB (solu numeratione de paginas de una editione de fonte)
 3553	Esportare EPUB con referentias…
 3554	Nullu ischema de referentia electu leget «{0}» como pittaciu aut tractu.
@@ -256,7 +256,7 @@
 3556	{0} · {1} · tropatu ad «{2}» in {3}
 3557	{0} · {1} · ambiguu: {2} ad «{3}» in {4}
 3558	{0} · {1} · tractu non completu: {2} ad «{3}» in {4}
-3559	{0} · {1} · cognitu, sed non positu in illu testu ({2})
+3559	{0} · {1} · cognitu, magis non positu in illu testu ({2})
 3560	{0} · {1} · nullu locu abet istu pittaciu
 3561	In illa selectione: {0}
 3562	Nullu locu de referentia continet illa selectione.
@@ -272,7 +272,7 @@
 3572	Copia EPUB esportata con segnos de referentia de {1}: {0}; de istos in illa lista de paginas: {2}. Illu proiectu et sua revisione non sunt mutatos.
 3573	Segnos que illu libru ia portat, conservatos et non iscriptos de novo: {0}.
 3574	Locos sine positione in illu testu, laxatos foras: {0}; pittacios repetitos aut incertos sine sensu de pagina: {1}; segnos ad illu initiu de suu elementu: {2}.
-3575	Illu libru ia abet una lista de paginas aut segnos de pagina, que fuerunt conservatos; illas referentias sunt solu segnos que se potent legere.
+3575	Illu libru ia abet una lista de paginas aut segnos de pagina, qui fuerunt conservatos; illas referentias sunt solu segnos qui se potent legere.
 3576	{0} est canonicu pro illa opera, non illa numeratione de paginas de una editione; per istu nulla lista de paginas fuit iscripta.
 3577	Illu libru non abet documentu de navigatione; per istu nulla lista de paginas fuit iscripta.
 3578	Compara una referentia canonica como 1094a1 aut A19 in illa revisione, in illu originale et in illas imagines. Pittacios equales de unu ischema concordant directamente; ad unu altru ischema se venet solu per correspondentias que tu abes confirmatas, numquam per testu simile. Concordantias mancantes, repetitas, incertas, de unu ad multos et in conflictu se mostrant in lista, non se divinant. Mostrare una concordantia movet solu illu quadru de sua fonte.
@@ -297,4 +297,4 @@
 3597	in conflictu con illu locu citatu comparatu, tropatu {0}
 3598	ambiguu: locos {0}, nullu electu
 3599	non completu: unu limite de illu tractu non est positu
-3600	cognitu, sed non positu in ista fonte
+3600	cognitu, magis non positu in ista fonte

@@ -196,7 +196,7 @@
 1996	Verte PDF in conspectum singularum paginarum, ut rectangulum comparandum ponas vel amoveas.
 1997	Hoc signum nullam ancoram expressam habet.
 1998	Pone vel amove comprobationem manualem mutationis selectæ cum PDF
-1999	Accende vel exstingue colores nocturnos PDF (tantum in conspectu)
+1999	Activa vel inactiva colores nocturnos PDF (tantum in conspectu)
 2000	Exspecta donec pagina PDF selecta recte reddita sit.
 2001	Amove PDF scansum
 2002	Motus gradus «{0}» in {1} recusatur; examina selectores et locum ejus.
@@ -207,7 +207,7 @@
 2007	Mutatio stili {0} mutatione {1} nititur, quæ accepta non est.
 2008	Regula «{0}» nullam operationem stili habet.
 2009	Regula «{0}» nullum selectorem habet.
-2010	Regula «{0}» operationem in «{1}» habet, quæ exsequi non potest: nomen proprietatis invalidum est, vel valor vacuus, non æquilibratus, remotus vel exsequibilis est.
+2010	Regula «{0}» operationem in «{1}» habet, quæ peragi non potest: nomen proprietatis invalidum est, vel valor vacuus, non æquilibratus, remotus vel exsequibilis est.
 2011	Regula «{0}» selectorem habet, qui legi non potest: {1}
 2012	Regula «{0}» pseudo-elementum seligit, quod nullum attributum style mutandum habet.
 2013	Documentum non est XHTML bene formatum; ideo nulla ratio heuristica illud legit, et manet ut scriptum est.
@@ -232,7 +232,7 @@
 2032	Verba {0} inter duo signa cursivi in textu simplici stant.
 2033	Verbum conjunctum {0} alibi in libro invenitur (quoties: {1}).
 2034	Verbum conjunctum {0} alibi in libro non invenitur.
-2035	Linea finitur hyphen quod est in {0}.
+2035	Linea in hyphen desinit, quod est in {0}.
 2036	Primum segmentum ad {0:P0} mediæ longitudinis segmentorum pervenit; index conjunctionis linearum est {1:P0}.
 2037	Segmentum sequens sententiam continuat ({0}).
 2038	Numerus Arabicus solus etiam numerus paginæ esse potest, quem OCR in textu reliquit.
@@ -240,8 +240,8 @@
 2040	Segmentum textum sequitur, cujus sententia nondum clausa est.
 2041	Primum segmentum finitur antequam sententia ejus clauditur ({0}).
 2042	Paragraphus vacua juxta aliam paragraphum vacuam stat.
-2043	Documentum paragraphis {1} recessum {0} hoc modo dat.
-2044	Liber locutiones {1} signo {0} hoc modo notat.
+2043	Paragraphi, quibus documentum recessum {0} hoc modo dat: {1}.
+2044	Locutiones, quas liber signo {0} hoc modo notat: {1}.
 2045	Paragraphus solum signum interruptionis scænæ {0} continet.
 2046	Primum segmentum solum ad {0:P0} mediæ longitudinis segmentorum pervenit, infra indicem conjunctionis linearum {1:P0}.
 2047	Hæc sola paragraphus recessum {0} habet, qui collineatio consulto facta esse potest.
@@ -258,7 +258,7 @@
 2058	Conjunge verbum divisum {0}
 2059	Retine hyphen in {0} et conjunge partes divisas
 2060	Signa {0} ut inscriptionem gradus {1}
-2061	Propositiones heuristicæ acceptæ sibi superponuntur. Iterum exsequere heuristica.
+2061	Propositiones heuristicæ acceptæ inter se superponuntur. Iterum exsequere rationes heuristicas.
 2062	Amove paragraphum vacuam
 2063	Fac {0} inscriptionem gradus {1}
 2064	Substitue recessum spatiis scriptum recessu CSS {0}
@@ -290,7 +290,7 @@
 2090	Regula «{0}» debet vel ad omnia documenta contenti pertinere vel semitas subsidiorum diversas enumerare.
 2091	Regula «{0}» characterem Unicode in {1} divideret. Fac ut formula characteribus integris congruat.
 2092	Formula et substitutio regulæ «{0}» singulæ non plures characteres habere possunt quam {1}.
-2093	Regula «{0}» in {1} nimis diu duravit et sistebatur. Fac expressionem regularem ejus simpliciorem.
+2093	Regula «{0}» in {1} nimis diu duravit et interrupta est. Fac expressionem regularem ejus simpliciorem.
 2094	Regula «{0}» plures concordantias habet quam {1}. Coarta formulam vel ambitum ejus.
 2095	Substitutio regulæ «{0}» utitur «{1}», quod implere non potest. Adhibe $1 vel ${{name}} pro grege formulæ, $0 pro tota concordantia et $$ pro signo dollarii.
 2096	Fasciculus propositi automationis versionem {0} habet, quam hoc programma non legit.

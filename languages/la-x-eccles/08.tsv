@@ -13,11 +13,11 @@
 2113	Elige fasciculum .pdf pro impressione.
 2114	Elige fasciculum .bpprint pro norma imprimendi.
 2115	Elige fasciculum .txt pro relatione impressionis.
-2116	Imago tegumenti substituta «{0}» non exsistit. Impressio proprium tegumentum libri adhibet.
-2117	Imago tegumenti substituta «{0}» semita absoluta nominata non est. Impressio proprium tegumentum libri adhibet.
-2118	Imago tegumenti substituta «{0}» non est imago PNG, JPEG, GIF vel WebP. Impressio proprium tegumentum libri adhibet.
-2119	Imago tegumenti substituta «{0}» major est quam {1} MB. Impressio proprium tegumentum libri adhibet.
-2120	Imago tegumenti substituta «{0}» legi non potest. Impressio proprium tegumentum libri adhibet.
+2116	Nova imago tegumenti «{0}» non exsistit. Impressio proprium tegumentum libri adhibet.
+2117	Nova imago tegumenti «{0}» semita absoluta nominata non est. Impressio proprium tegumentum libri adhibet.
+2118	Nova imago tegumenti «{0}» non est imago PNG, JPEG, GIF vel WebP. Impressio proprium tegumentum libri adhibet.
+2119	Nova imago tegumenti «{0}» major est quam {1} MB. Impressio proprium tegumentum libri adhibet.
+2120	Nova imago tegumenti «{0}» legi non potest. Impressio proprium tegumentum libri adhibet.
 2121	Diagnostica impressionis BookProof cum textu libri.\nQui hos fasciculos servavit, textum libri includere voluit: reperta, relatio et gradus retenti continent quæ liber dicit. Communica eos solum ubi librum communicare licet.\n
 2122	Diagnostica impressionis BookProof sine textu libri.\nHi fasciculi continent statuta impressionis, examina PDF scripti, typos ejus, areas paginarum et imagines, et genera repertorum. Statuta textu libero scripta, explicationes repertorum, semitæ documentorum, et textus et valores attributorum in gradibus retentis omissa sunt vel longitudine sua inter uncos substituta.\n
 2123	Familia typorum «{0}» installata non est, nec liber eam præbet. Impressio typum subsidiarium adhibet.
@@ -50,7 +50,7 @@
 2150	Inscriptiones fasciculi indiciis instructi, quæ gradum omittunt: {0}.
 2151	Imago in pagina {0} cum {1} ppi imprimitur ({2} × {3} px in {4} × {5} mm), infra {6} ppi quæ norma statuit: imago libri nimis pauca puncta habet.
 2152	Imagines in fasciculo positæ: {0}; minima resolutio est {1} ppi; imagines minores quam puncta sua depictæ ad hanc resolutionem rediguntur: {2}.
-2153	nihil: servantur ut in libro sunt
+2153	nulla; servantur ut in libro sunt
 2154	non petit ut lectoria titulum ejus ostendant.
 2155	non omnes typi incorporati sunt.
 2156	nullam linguam declarat.
@@ -73,9 +73,9 @@
 2173	Intervallum paginarum proprium «{0}» nullam paginam hujus impressionis nominat. Ultima pagina ejus est {1}.
 2174	Intervallum paginarum proprium «{0}» ultimam paginam, {1}, excedit. Productum in illa pagina finitur.
 2175	Æstimatio «{0}» non est numerus stellarum a 0 ad {1}. PDF nullam æstimationem declarat.
-2176	Norma tegumentum omittit; ideo imago tegumenti substituta non imprimitur.
-2177	Liber propriam paginam tegumenti habet et norma eam præfert; ideo imago tegumenti substituta non imprimitur. Exstingue «Præfer imaginem tegumenti fontis», ut substituta imprimatur.
-2178	Norma paginam tituli loco tegumenti generat; ideo imago tegumenti substituta non imprimitur.
+2176	Norma tegumentum omittit; ideo nova imago tegumenti non imprimitur.
+2177	Liber propriam paginam tegumenti habet et norma eam præfert; ideo nova imago tegumenti non imprimitur. Exstingue «Præfer imaginem tegumenti fontis», ut nova imprimatur.
+2178	Norma paginam tituli loco tegumenti generat; ideo nova imago tegumenti non imprimitur.
 2179	Statutum impressionis ignotum: {0}
 2180	Statutum impressionis «{0}» valorem {1} non accipit.
 2181	«{0}» in elencho proprietatum CSS amovendarum non est nomen proprietatis; neglegitur.
@@ -155,7 +155,7 @@
 2255	Fons
 2256	Confer in spatio operis
 2257	segmenta mutata: {0}
-2258	Mutatio selecta paginam suam ostendit. Enter vel bis premere fontem ejus in EPUB aperit.
+2258	Mutatio selecta paginam suam ostendit. Preme Enter vel bis preme, ut fontem ejus in EPUB aperias.
 2259	Mutatio
 2260	Ab impressione omissum
 2261	Nullum segmentum libri pro impressione mutatum est. Typographia et statuta paginæ in ipsis paginis apparent.
@@ -201,7 +201,7 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Utrimque æquatum
+2304	Justificatum
 2305	Transversa
 2306	Sinistrum
 2307	Latus longum
@@ -250,7 +250,7 @@
 2350	Adde regulam transformandi
 2351	Statuta PDF ulteriora
 2352	Collineatio impressionis: in medio
-2353	Collineatio impressionis: utrimque æquata
+2353	Collineatio impressionis: justificata
 2354	Collineatio impressionis: ad sinistram
 2355	Collineatio impressionis: ad dexteram
 2356	Omnes regulæ transformandi
@@ -294,7 +294,7 @@
 2394	Divisio verborum
 2395	Impositio paginarum
 2396	Index rerum impressus
-2397	Codificatio initialis
+2397	Codificatio fontis
 2398	Inspice mutationes præparationis
 2399	Inspector statutorum impressionis
 2400	Tene simul

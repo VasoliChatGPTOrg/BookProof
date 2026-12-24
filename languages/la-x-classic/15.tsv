@@ -7,13 +7,13 @@
 4207	Tabula exscripta cellas coniunctas habet; exscribe tabulam, cuius cellae per plures ordines aut columnas non pateant.
 4208	Muta notitiam signi paginae
 4209	Mensurae imaginis numeri integri punctorum et maiores quam nihil esse debent, aut vacuae, ut sua sponte constituantur.
-4210	Imago importata maior esse non potest quam 64 MiB, qui finis rerum est.
+4210	Imago importata finem rebus libri constitutum (64 MiB) excedere non potest.
 4211	Delige imaginem PNG, JPEG, GIF, WebP.
 4212	Pone locum scribendi in particula corporis aut in inscriptione. Nova tabula post id membrum inseritur.
 4213	Elige unum vinculum, quod exstat, ut id mutes, aut scriptum intra versum sine vinculo. Vincula alia in aliis posita aut alia alia tegentia non admittuntur.
 4214	Pone unum locum scribendi in scripto corporis aut elige signum paginae, quod exstat.
 4215	Dum signum paginae paratur, recognitio aut adversaria eius mutata sunt. Tempta iterum in praesenti fonte.
-4216	ID signi in documento suo XHTML unum esse debet.
+4216	ID signi in documento suo XHTML unicum esse debet.
 4217	Scribe nomen XML rectum ut ID signi, sine spatiis.
 4218	Scribe appellationem paginae impressae.
 4219	Norma probandi, quae nunc valet, hanc signi paginae mutationem non admittit.
@@ -44,7 +44,7 @@
 4244	Imagines cum subscriptione, quae ordine legendi enumerabuntur: {0}.
 4245	Imagines cum subscriptione, quae ordine legendi enumerabuntur: {0}. Ex his sine vinculo, quia proprio signo carent: {1}.
 4246	{0}. {1}  ({2})
-4247	Index imaginum factus est (numero {0}).
+4247	Index imaginum factus est (imagines: {0}).
 4248	Dum area scribendi aperta est, scriptum circa signum paginae mutatum est. Quae postea mutavisti, servata sunt.
 4249	Signum paginae renovatum est; scriptum et spatia inter verba servata sunt.
 4250	Dum ancora nominatur, fons aut locus scribendi mutatus est; nihil insertum est.
@@ -54,7 +54,7 @@
 4254	Tolle notam imam
 4255	Visne tabulam electam cum ordinibus et subscriptione delere?
 4256	Structura enumerationis in communibus adversariis renovata est. Rescindi potest; adhibe, ut recipiatur.
-4257	Aperi PDF imaginum et paginas eius ad numeros impressos accommoda, priusquam pagina PDF pro signo utaris.
+4257	Aperi PDF imaginum et paginas eius ad numeros impressos accommoda, priusquam pagina PDF ad signum ponendum utaris.
 4258	Pagina PDF {0} nondum ad appellationem impressam accommodata est; accommoda eam, priusquam signum ex ea inseras.
 4259	Plures appellationes impressae ad paginam PDF {0} pertinent; delige potius appellationem in area signi.
 4260	Visne imaginem electam ex hoc documento tollere? Fasciculus imaginis in libro manebit.
@@ -64,15 +64,15 @@
 4264	Tolle imaginem
 4265	Imago electa sublata est
 4266	Tabula electa deleta est
-4267	Intervallum argumenti in adversaria insertum est; iusso “Rescinde” cum divisione particulae, si qua facta est, tollitur.
+4267	Divisio scaenae in adversaria inserta est; iusso “Rescinde” cum divisione particulae, si qua facta est, tollitur.
 4268	Enumeratio punctis notata
 4269	Enumeratio numerata
 4270	Move res introrsum
 4271	Move res extrorsum
 4272	Nota extrema
-4273	Intervallum argumenti
-4274	Auge paginam impressam sua sponte
-4275	Utere pagina PDF pro signo
+4273	Divisio scaenae
+4274	Auge numerum paginae sua sponte
+4275	Utere pagina PDF ad signum
 4276	Amplitudo fontis in usu
 4277	Contenta libri in hac machina tractantur
 4278	Prospectus computatus
@@ -101,7 +101,7 @@
 4301	Elige particulam
 4302	Elige particulam, ut structuram eius inspicias.
 4303	Elige particulam, ut eam inspicias aut figuram ei des.
-4304	Sententia tesserarum
+4304	Significatio
 4305	Prospectus speciei · iussa libri absunt · opus in hac machina fit
 4306	Adversaria: {0}
 4307	Vitia: {0}
@@ -137,7 +137,7 @@
 4337	Actiones recognitionis: rescindi possunt {0}, repeti {1} · servantur {2:0.0} MiB · vetustiores resectae: {3}.
 4338	adversaria sine mendis compositionis
 4339	Nomen dispositionis
-4340	Dispositio abacos, magnitudines, aspectus fontium tenet. Cum optatis tuis servatur et in quoque incepto ea uti potes.
+4340	Dispositio abacos, magnitudines, aspectus fontium tenet. Cum optatis tuis servatur et in omnibus inceptis ea uti potes.
 4341	Dispositio servata hoc nomen habet. Si servas, illa substituitur.
 4342	Hoc nomen est dispositionis innatae. Delige aliud.
 4343	Alia dispositio servata hoc nomen habet.
@@ -216,7 +216,7 @@
 4416	Renuntiatio exportari non potuit: {0}
 4417	EPUB iudicatum exportatum est · inceptum separatim servatur
 4418	Imago EPUB iudicati exportata est; mutationes recentiores non servatae manent
-4419	Bibliotheca figurarum scripta non est; locus delectus et liber idem manent.
+4419	Bibliotheca figurarum scripta non est; locus delectus et liber iidem manent.
 4420	Probatio non successit: {0}
 4421	Exspecta, dum fasciculus, qui nunc scribitur, perficiatur, priusquam exportes.
 4422	Exspecta, dum EPUB exportetur, priusquam inceptum serves.
@@ -276,7 +276,7 @@
 4476	Serva exemplum formae prioris alio nomine fasciculi. Constituta incepti primi custodiuntur, ne quid superscribatur.
 4477	Adhibe adversaria recta, proba, exporta separatum exemplum EPUB iudicati. Ita inceptum non servatur.
 4478	Exportatur…
-4479	Postremum non successit: {0} Tempta iterum, cum paratus eris.
+4479	Postremum non successit: {0} Tempta iterum, cum voles.
 4480	Inceptum adversaria suspensa habet: {0}, ex his cum mendis compositionis: {1}. Aperi adversaria suspensa, ut ea inspicias aut adeas. Iusso “Adhibe” mutationes fontis confirmantur; iusso “Serva” inceptum scribitur.
 4481	{0} inceptum
 4482	Serva inceptum, quod tecum ferre possis, adversariis rectis adhibitis. Exportare alia actio est.

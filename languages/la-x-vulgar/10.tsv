@@ -45,19 +45,19 @@
 2745	Tractu de paginas
 2746	Tractu propriu de paginas
 2747	Illas paginas de una electione como illa previsione illas contat, de 1. 5-9, 12 iscribet illas paginas de 5 ad 9 et illa pagina 12, 20- iscribet illa pagina 20 et totas illas sequentes, et -4 iscribet illas primas quattor paginas.
-2748	Que iscribet Esportare PDF: totas illas paginas, illa pagina que illa previsione mostrat, aut illas paginas nominatas in illu tractu propriu de paginas. Illa dispositione et illos numeros de pagina remanent illos de tota illa impressione. In folias illu exitu est cata folia que portat una de istas paginas, con ambas suas facies.
+2748	Que iscribet Esportare PDF: totas illas paginas, illa pagina que illa previsione mostrat, aut illas paginas nominatas in illu tractu propriu de paginas. Illa dispositione et illos numeros de pagina remanent illos de tota illa impressione. In folias illu exitu est cata folia qui portat una de istas paginas, con ambas suas facies.
 2749	Tollere prima imagine
 2750	Corrigere serie de grados de rubrica
 2751	Familia sine gratias
-2752	Normalizare rupturas de scena
-2753	Cambiu de ruptura de scena
+2752	Normalizare rupturas de iscena
+2753	Cambiu de ruptura de iscena
 2754	Familia con gratias
 2755	Versu de folia
 2756	Folia fisica
 2757	Mesura de pagina in folia
 2758	Capere in folia mutat illa iscala de illas paginas in modu equale, plus grande aut plus pittinna, per implere illu locu que illu impressore potet impremere. Illa vista de folia et illa proba ante impressione dicent illa iscala. In mesura vera nulla re cambiat iscala.
 2759	Paginas per quaternu
-2760	Usatu per illu quaternu propriu: unu multiplu de quattor, per que cata folia plicata portat quattor paginas.
+2760	Usatu de illu quaternu propriu: unu multiplu de quattor, per que cata folia plicata portat quattor paginas.
 2761	Mesura de base
 2762	Iscala de mesuras de tipu
 2763	Mesuras pro illos grados logicos de tipu.
@@ -70,7 +70,7 @@
 2770	Ante paragrafu
 2771	Locu de initiu de lectura (XPath)
 2772	Mutatu de {0}
-2773	Escludet {0}, que est et activu: illa impressione non applicat nec unu nec altru
+2773	Escludet {0}, qui est et activu: illa impressione non applicat nec unu nec altru
 2774	Esplicitamente vacuu aut zero in illu profilu; prendet illu locu de {0}
 2775	De illu CSS de illu libru ({1}): {0}
 2776	De illa machina de exitu: {0}
@@ -140,7 +140,7 @@
 2840	Reponere gruppu
 2841	Reglas de mutatione conservatas in illu profilu: {0}. Se emendant con illos commandos de reglas de testu, CSS et HTML (issues #454–#456).
 2842	Tropare ordinatione de impressione
-2843	Conservatu in illu profilu de impressione «{0}». Illa impressione de illa revisione se disponet con istas ordinationes, foras de illas que in suu campu dicent que illa impressione aduc non illas applicat.
+2843	Conservatu in illu profilu de impressione «{0}». Illa impressione de illa revisione se disponet con istas ordinationes, foras de illas de que illu campu dicet que illa impressione non aduc illas applicat.
 2844	Disfacere mutatione de ordinatione de impressione
 2845	Disfacere mutatione de ordinatione de impressione: {0}
 2846	{0}: non sustentu, conservatu como est
@@ -158,7 +158,7 @@
 2858	Illu profilu de impressione «{0}» est una copia de illu precedente.
 2859	Illu profilu de impressione «{0}» est conservatu inter illos tuos profilos.
 2860	Profilu de impressione
-2861	Novu profilu de impressione «{0}»: cata ordinatione ereditat.
+2861	Profilu de impressione novu «{0}»: cata ordinatione ereditat.
 2862	{0} non fuit mutatu: {1}
 2863	{0} est in illu inspectore de ordinationes de impressione.
 2864	Usare profilu «{0}»
@@ -202,8 +202,8 @@
 2902	Illas paginas, {0}, sunt plus grandes de illu papiru et in mesura vera perdent suos limbos.
 2903	Illas paginas, {0}, sunt plus pittinnas de illu papiru et sunt impressas in suu mediu.
 2904	Istu impressore laxat vacuos {0} {2} ad illos limbos, plus de illos {1} {2} que illu profilu contat.
-2905	Istu impressore non tornat solu illu papiru; per istu impremet in una facie.
-2906	Illa impressione precedente aduc est missa ad illu impressore.
+2905	Istu impressore non tornat per se illu papiru; per istu impremet in una facie.
+2906	Illa impressione precedente aduc se mittet ad illu impressore.
 2907	Non impressu: {0}
 2908	Illa impressione fuit missa ad {0}.
 2909	Illa impressione fuit data ad illu dialogu de impressione de ista machina.
@@ -211,27 +211,27 @@
 2911	Impressione se mittet…
 2912	Illa dispositione de illa impressione fuit arrestata. Comintiat de novo con illa mutatione sequente de illu libru aut de illu profilu.
 2913	Nullu tipu abet una figura pro «{0}» (U+{1}); illa pagina mostrat una cassa vacua in suu locu.
-2914	Illu profilu dicet PDF/UA-1, que abet opus de illa lingua de illu testu, et nec illu libru nec illu profilu illa dicet; illa carta abet tesseras, sed non declarat PDF/UA-1.
+2914	Illu profilu dicet PDF/UA-1, qui abet opus de illa lingua de illu testu, et nec illu libru nec illu profilu illa dicet; illa carta abet tesseras, magis non declarat PDF/UA-1.
 2915	{0} Illa impressione non usat ista carta de tipu de illu libru et ponet suu testu in unu tipu de reserva.
-2916	Illa carta de tipu «{0}» de illu libru non se potet usare: est corrupta, cifrata aut de unu genere que BookProof non sustenet. Illa impressione ponet suu testu in unu tipu de reserva.
-2917	Illa carta de tipu «{0}» de illu libru non dicet nullu dirittu de incorporatione que BookProof potet legere. Illa impressione illa usat sine confirmare que sua licentia permittet de incorporare illa.
+2916	Illa carta de tipu «{0}» de illu libru non se potet usare: est corrupta, iscripta in secretu aut de unu genere que BookProof non sustenet. Illa impressione ponet suu testu in unu tipu de reserva.
+2917	Illa carta de tipu «{0}» de illu libru non dicet nullu iure de incorporatione que BookProof potet legere. Illa impressione illa usat sine confirmare que sua licentia permittet de incorporare illa.
 2918	Illa voce de contentu «{0}» non ducet ad nullu locu in illu libru impressu; non abet pagina.
-2919	Illu cribru de contentu «{0}» non est una espressione regulare que se potet usare; nulla voce fuit laxata foras.
-2920	Illos pittacios de pagina de illu contentu impressu non se abent firmatu: illas paginas nominatas de alicunas voces potent essere differentes de illas paginas ubi ducent.
+2919	Illu cribru de contentu «{0}» non est una espressione regulare qui se potet usare; nulla voce fuit laxata foras.
+2920	Illos pittacios de pagina de illu contentu impressu non se abent firmatos: illas paginas nominatas de alicunas voces potent essere differentes de illas paginas ubi ducent.
 2921	{0} ia est testu Unicode; illa codificatione de intrata {1} non est applicata.
 2922	{0} non se potet legere como {1}; se impremet como se declarat.
 2923	Illu profilu disactivat illa incorporatione de tipos aut illa sua restrictione ad una parte. Illu PDF aduc incorporat in parte illos tipos que usat.
 2924	Illa iscala de mesuras de tipu debet abere {0} mesuras in puntos, primu illa plus pittinna. Se usat illa iscala solita.
 2925	Illa nota de pede «{0}» de {1} est plus alta de illu pede de una pagina, que illa impressione non potet dividere; per istu mancat in illa impressione. Pone illas notas de pede depost illu capitlu, depost illu libru aut ad sua fonte.
 2926	Illa nota de pede «{0}» in {1} fuit impressa in illa pagina PDF {2}. Sua prima referentia est in illa pagina PDF {3}.
-2927	Illa divisione de parabolas est activa, sed alicunu testu non abet lingua declarata. Istas parabolas se dividunt solu ubi illu testu continet lineolas asconsas.
-2928	Illa divisione automatica non abet tropatu puntos de divisione in illas parabolas de proba pro illa lingua {0}.
+2927	Illa divisione de parabolas est activa, magis alicunu testu non abet lingua declarata. Istas parabolas se dividunt solu ubi illu testu continet lineolas asconsas.
+2928	Illa divisione automatica non abet tropatos puntos de divisione in illas parabolas de proba pro illa lingua {0}.
 2929	Voces de illu indice pro illu vocablu «{0}»: {1}; illu indice impressu adunat suas paginas in una sola voce.
-2930	Illu indice impressu est activu, sed illu libru non segnat vocablu de indice; nullu indice est impressu.
-2931	Illa voce de indice «{0}» nominat unu locu que non est in illu libru impressu; ibi non abet pagina.
+2930	Illu indice impressu est activu, magis illu libru non segnat vocablu de indice; nullu indice est impressu.
+2931	Illa voce de indice «{0}» nominat unu locu qui non est in illu libru impressu; ibi non abet pagina.
 2932	Illa voce de indice «{0}» ducet de novo ad {1}, que unu locu citatu precedente ia nominat; illu indice impressu nominat ista pagina una sola vice.
 2933	Illa voce de indice «{0}» ducet ad {1}, ubi illu libru non segnat vocablu de indice; illu indice impressu laxat foras ista pagina.
-2934	Illos pittacios de pagina de illu indice impressu non se abent firmatu: illas paginas nominatas de alicunas voces potent essere differentes de illas paginas de suos vocablos.
+2934	Illos pittacios de pagina de illu indice impressu non se abent firmatos: illas paginas nominatas de alicunas voces potent essere differentes de illas paginas de suos vocablos.
 2935	Illu libru non abet sectione de indice; illu indice impressu istat in unu documentu propriu depost illu ultimu, suttu illa rubrica de indice de illu profilu.
 2936	{0} Illa impressione ponet testu in istu tipu installatu, et illu motore non potet laxare foras de illu PDF unu tipu que usat. Elige altru tipu ante de dare ad altros illu PDF.
 2937	Unu PDF dicet notitias XMP solu con una data de publicatione; per istu istos campos de exitu non sunt iscriptos in illu PDF: {0}.
@@ -249,18 +249,18 @@
 2949	Regla de impressione {0}
 2950	Illa regla de impressione {0} non fuit applicata. {1}
 2951	Illa testa aut illu pede non capet: illa margine non abet locu pro illu in sua distantia, aut suu testu est plus largu de illu locu de testu.
-2952	Illa testa aut illu pede nominat «{0}», que non est unu segnu cognitu; est impressu como est iscriptu.
+2952	Illa testa aut illu pede nominat «{0}», qui non est unu segnu cognitu; est impressu como est iscriptu.
 2953	Declarationes curtas in {1} conservatas como iscriptas, per que suu valore non se potet dividere con certitudine: {0}.
-2954	Alturas de linea in {1} que non se potent comparare con illa altura minima et fuerunt conservatas como iscriptas: {0}.
-2955	Declarationes curtas in {1} que conservant suu colore, per que illu cribru de colores non tollet colores de declarationes que non estendet: {0}.
+2954	Alturas de linea in {1} qui non se potent comparare con illa altura minima et fuerunt conservatas como iscriptas: {0}.
+2955	Declarationes curtas in {1} qui conservant suu colore, per que illu cribru de colores non tollet colores de declarationes que non estendet: {0}.
 2956	{0}, lineas {1}
 2957	{0} non ligat illas ipsas folias de istilos como illu primu documentu; in illa dispositione de impressione cata folia de istilos valet pro totu illu libru.
 2958	Illa dispositione de impressione non potet depingere illa imagine {0}.
-2959	Illa dispositione de impressione non potet carricare {0}; illu que illu nominat est impressu sine illu.
+2959	Illa dispositione de impressione non potet carricare {0}; illu qui illu nominat est impressu sine illu.
 2960	{0} non se potet decodificare con illa codificatione que declarat; non est impressu.
 2961	{1} abet contentu que illa impressione non potet ponere como illu libru volet: <{0}>, {2}×. Compara illas paginas impressas con illu libru.
-2962	Una formula in {0} est plus larga de sua pagina, que illa taliat.
-2963	Illu testu «{0}» est taliatu per illa cassa que illu tenet.
+2962	Una formula in {0} est plus larga de sua pagina, qui illa taliat.
+2963	Illu testu «{0}» est taliatu de illa cassa qui illu tenet.
 2964	Illa dispositione de impressione non applicat illos attributos {1} de illu elementu de radice aut «body» de {0}.
 2965	Illu ordine de lectura nominat {0}, que illu libru non continet; non est impressu.
 2966	Illas margines paratas «{0}» non sunt cognitas; illas paginas usant illas margines «{1}».
@@ -296,5 +296,5 @@
 2996	Primu aperi unu libru.
 2997	Primu aperi unu EPUB de revisione.
 2998	Primu aperi una revisione.
-2999	Illa revisione, illas minutas aut illu profilu fuerunt mutatos. Previde de novo illa optimizatione.
+2999	Illa revisione, illas minutas aut illu profilu fuerunt mutatos. Previde de novo illa melioratione.
 3000	Illu ambitu de comparatione de illu proiectu non est sustentu. Illu proiectu non fuit apertu et non fuit mutatu.

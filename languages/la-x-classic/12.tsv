@@ -30,7 +30,7 @@
 3330	Paginae fontis mutatae sunt; delige paginam iterum.
 3331	Index operum
 3332	Inscriptio
-3333	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta loco scribendi in {1} inserit; una actio est, quam rescindere potes.
+3333	Opera laudata et ea, quae diserte adiecisti, ratione {0} scripta loco scribendi in {1} inserit; una actio est, quam rescindere potes.
 3334	Opera: {0} · testimonia coniuncta: {1}
 3335	Testimonia coniuncta, quae omittuntur, quia verba eorum in ordine legendi (spina) iam non sunt: {0}.
 3336	Opera
@@ -38,8 +38,8 @@
 3338	Insere indicem operum
 3339	Index operum in adversaria insertus est (opera: {0}).
 3340	Dum colloquium indicis operum apertum est, documentum aut locus scribendi mutatus est; itaque nihil insertum est.
-3341	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta post ultimum membrum documenti {1} inserit; una mutatio est, quam rescindere potes.
-3342	Opera laudata et ea, quae diserte adiecisti, lingua {0} scripta in novo documento post {1} inserit; una mutatio est, quam rescindere potes.
+3341	Opera laudata et ea, quae diserte adiecisti, ratione {0} scripta post ultimum membrum documenti {1} inserit; una mutatio est, quam rescindere potes.
+3342	Opera laudata et ea, quae diserte adiecisti, ratione {0} scripta in novo documento post {1} inserit; una mutatio est, quam rescindere potes.
 3343	Index operum in {1} insertus est (opera: {0}).
 3344	Gradus inscriptionis
 3345	Inscriptio {0}

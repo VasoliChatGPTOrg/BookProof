@@ -10,7 +10,7 @@
 3910	Coniunge areas intra hunc fontem. Cum hoc mutas, uterque locus servatur.
 3911	Move simul
 3912	{0} · {1}. {2}
-3913	Iusso “Move nunc” ceterae areae ad aream in usu diriguntur. Areae exceptae sua sponte manent.
+3913	Iusso “Move nunc” ceterae areae ad aream in usu diriguntur. Areae exceptae separatae manent.
 3914	Coniunctus
 3915	Manu
 3916	Move nunc
@@ -31,7 +31,7 @@
 3931	Dum locus deligitur, comparatio mutata est; exporta renuntiationem iterum.
 3932	Renuntiatio iudiciorum exportata est. Discrepantiae: {0} (non diiudicatae: {1}, iudicatae: {2}, praetermissae: {3}, restitutae: {4}).
 3933	Fasciculi fontis, qui differunt: {0}.
-3934	Fontes XHTML et CSS idem sunt.
+3934	Fontes XHTML et CSS iidem sunt.
 3935	Mutatio 1 ex 24 · Correctio OCR
 3936	Permuta areas scripti
 3937	Adhibe correctionem et perge
@@ -65,13 +65,13 @@
 3965	Mutationes electae
 3966	Iudica mutationes electas
 3967	Renuntiatio iudiciorum
-3968	Mutatio {0} praetermissa est; non iudicata manet, et libri idem sunt.
+3968	Mutatio {0} praetermissa est; non iudicata manet, et libri iidem sunt.
 3969	De mutatione electa nullum iudicium est, quod tollatur.
 3970	Mutatio {0} iterum non diiudicata est; quae in libris mutata sunt, manent.
 3971	Elige unam aut plures mutationes in enumeratione; clavibus Ctrl aut Shift alias electis addis.
 3972	Aperi utrumque librum et exspecta, dum comparatio perficiatur, priusquam renuntiationem iudiciorum exportes.
-3973	Litterae aequales
-3974	Aperi comparationem, ut litteris aequalibus in utraque area speciei utaris.
+3973	Litterae aequabiles
+3974	Aperi comparationem, ut litteris aequabilibus in utraque area speciei utaris.
 3975	Delige fasciculum .bpworkspace, in quem officina scribatur.
 3976	{0} ({1})
 3977	Fasciculus officinae legi non potest.
@@ -79,7 +79,7 @@
 3979	Fasciculus officinae aliam viam habere debet atque fontes aperti.
 3980	Plures officinae propriae servari non possunt (numerus summus: {0}).
 3981	Fasciculi officinae formae {0} legi non possunt.
-3982	Officina {0} plus semel nominat.
+3982	Officina {0} plus quam semel nominat.
 3983	Res officinae “{0}” recta non est.
 3984	Officina nullam tabellam fasciae ostendit.
 3985	Officina a tabella “{0}” incipit, quam ipsa non ostendit.
@@ -127,14 +127,14 @@
 4027	Adde verbum
 4028	Neglege
 4029	Verba substituenda…
-4030	Correctio prompta
+4030	Sponte corrige
 4031	Corrige menda OCR
-4032	Exaequa typographiam
+4032	Exaequa ordinationem litterarum
 4033	Purgatio
 4034	Optiones…
 4035	Purgatio scripti
 4036	Prius vitium
-4037	Proximum vitium
+4037	Vitium proximum
 4038	Reperta
 4039	Vitia
 4040	Gravitas
@@ -167,7 +167,7 @@
 4067	Substitue imaginem
 4068	Verba vicaria
 4069	Dispositio
-4070	I ad mentionem
+4070	Adi mentionem
 4071	Numera denuo
 4072	Muta mentionem
 4073	Muta vinculum
@@ -204,7 +204,7 @@
 4104	Adde columnam ante
 4105	Adde ordinem supra
 4106	Adde ordinem infra
-4107	Ancora in {0} meta vinculorum fit. ID eius in hoc documento unum esse debet; scriptum et ID, quae circa sunt, eadem manent.
+4107	Ancora in {0} meta vinculorum fit. ID eius in hoc documento unicum esse debet; scriptum et ID, quae circa sunt, eadem manent.
 4108	ID ancorae
 4109	Adhibe notam imam
 4110	Adhibe imaginem
@@ -245,8 +245,8 @@
 4145	Insere aut muta imaginem
 4146	Insere aut muta signum paginae
 4147	Insere aut muta tabulam
-4148	Liber nullas inscriptiones, imagines, tabulas, ancoras habet, quarum ID unum sit.
-4149	Insere signum vacuum, quod sententiam habet, sine spatiis et scripto conspicuo. Muta appellationem eius impressam et ID XML, quod unum esse debet. Vincula XML huius libri ad nomen mutatum simul renovantur; adversaria recta separata actione adhibentur, quae rescindi potest.
+4148	Liber nullas inscriptiones, imagines, tabulas, ancoras habet, quarum ID unicum sit.
+4149	Insere signum vacuum, quod significationem habet, sine spatiis et scripto conspicuo. Muta appellationem eius impressam et ID XML, quod unicum esse debet. Vincula XML huius libri ad nomen mutatum simul renovantur; adversaria recta separata actione adhibentur, quae rescindi potest.
 4150	ID signi (nomen XML)
 4151	Appellatio paginae impressae
 4152	Norma probandi, quae nunc valet, elementa aut attributa huic notae imae necessaria non admittit.
@@ -282,7 +282,7 @@
 4182	Dum area scribendi aperta est, scriptum circa notam imam mutatum est. Quae postea mutavisti, servata sunt.
 4183	Mentio notae imae, corpus, vincula redeuntia renovata sunt.
 4184	“{0}” indici in {1} additum est.
-4185	Index denuo factus est: res {0} in {1}.
+4185	Index in {1} denuo factus est (res: {0}).
 4186	Index in {1} res habebit (numero {0}). Loci notati, qui adduntur: {2}; mentiones sine loco notato, quae tolluntur: {3}.
 4187	{0}  ({1})
 4188	I ad locum

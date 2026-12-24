@@ -38,7 +38,7 @@
 4838	Le fonte o cursor ha cambiate; retenta Ir al linea ab le editor actual.
 4839	{0} · {1} · fonte {2}:{3}
 4840	Le indexation del parentheses CSS ha attingite su limite de regiones. Usa coordinatas explicite del fonte.
-4841	Placia le cursor sur un delimitator CSS appareate.
+4841	Placia le cursor super un delimitator CSS appareate.
 4842	Parenthese CSS appareate
 4843	Le fonte o cursor ha cambiate; le navigation al elemento appareate non ha essite applicate.
 4844	Tag autoclaudente · nulle tag de clausura separate
@@ -49,7 +49,7 @@
 4849	Le fonte o destination ha cambiate; le navigation al referentia non ha essite applicate.
 4850	{0} · {1}{2} · referentia local aperite
 4851	Selige primo le intervallo del fonte a transformar.
-4852	Lineas ancora plus longe que {1} columnas post le formatation: {0}.
+4852	Lineas adhuc plus longe que {1} columnas post le formatation: {0}.
 4853	Formatar limite de linea del fonte.
 4854	Attributos cambiate, con omne referentia a un ID renominate. Disfacer annulla le cambiamento.
 4855	Le selection ha cambiate ante le application del attributos.
@@ -57,7 +57,7 @@
 4857	Attributos non cambiate.
 4858	Lingua applicate al intervallo seligite.
 4859	Le libro ha cambiate. Reaperi le inventario de linguas pro navigar.
-4860	Non poteva aperir le diagnostico del fonte: {0}
+4860	Le diagnostico del fonte non poteva esser aperite: {0}
 4861	Le diagnostico del fonte es obsolete; selige le error actual.
 4862	{0} · {1} · error del fonte {2}:{3}
 4863	Navigation del fonte non disponibile: {0}
@@ -67,7 +67,7 @@
 4867	Le blocos seligite ha essite modificate.
 4868	Modificar attributos del elemento seligite
 4869	Nulle diagnosticos del fonte in {0}.
-4870	Completar nomines classes IDs ligamines e ressources XHTML
+4870	Completar nomines, classes, IDs, ligamines e ressources XHTML
 4871	Activa le plicamento in le preferentias de Codice e Dividite pro iste ressource XML/CSS.
 4872	Trovar in fonte brute actual
 4873	Corrige le schizzo XHTML active ante cambiar su lingua.
@@ -83,18 +83,18 @@
 4883	Previsualisar transformationes de Nettar HTML
 4884	Renominar tag continente del fonte
 4885	Reimplaciar in fonte brute actual
-4886	Selige primo un paragrapho del revision in Designo o Codice.
-4887	Selige un paragrapho del revision in Designo, o placia le cursor de Codice in un elemento.
-4888	Selige primo un ressource XHTML modificabile del revision.
-4889	Selige primo XHTML modificabile del revision in Codice o Dividite.
+4886	Selige primo un paragrapho del Revision in Designo o Codice.
+4887	Selige un paragrapho del Revision in Designo, o placia le cursor de Codice in un elemento.
+4888	Selige primo un ressource XHTML modificabile del Revision.
+4889	Selige primo XHTML modificabile del Revision in Codice o Dividite.
 4890	Definir lingua del documento HTML actual
 4891	Definir lingua del elemento XHTML seligite
 4892	Le plicamento del fonte es refrescate ora; retenta in un momento.
 4893	Iste revision non ha un folio de stilo.
 4894	Iste fonte non ha regiones complete de plure lineas a plicar.
-4895	Iste fonte es de sol lectura. Usa Trovar pro inspectar lo; reimplaciar require XHTML modificabile del revision.
+4895	Iste fonte es de sol lectura. Usa Trovar pro inspectar lo; reimplaciar require XHTML modificabile del Revision.
 4896	Plicar o displicar bloco actual del fonte
-4897	Disveloppar elemento in linea continente del fonte
+4897	Disinveloppar elemento in linea continente del fonte
 4898	Usa primo Codice o Dividite in un ressource textual del libro.
 4899	Inveloppar selection del fonte in un tag in linea
 4900	Le fonte o selection ha cambiate durante que le optiones de collar esseva aperte. Vostre modificationes plus recente ha essite preservate.
@@ -137,7 +137,7 @@
 4937	Corrige le schizzo XHTML ante applicar un stilo de paragrapho.
 4938	Titulo {0}
 4939	Le Revision ha cambiate durante le importation de un imagine. Vostre libro e schizzos actual ha essite conservate.
-4940	Stilos nominate pote cambiar solmente le EPUB del revision.
+4940	Stilos nominate pote cambiar solmente le EPUB del Revision.
 4941	{0} require un head XHTML pro su ligamine al folio de stilo.
 4942	Transformationes saltate proque lor apparentia calculate non poteva esser preservate.
 4943	Fusionar spans generate adjacente equivalente

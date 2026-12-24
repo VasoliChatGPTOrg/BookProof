@@ -37,7 +37,7 @@
 4837	Mentio huius libri quaeritur…
 4838	Fons aut locus scribendi mutatus est; ab area praesenti iterum i ad versum.
 4839	{0} · {1} · fons {2}:{3}
-4840	Unci CSS plures sunt, quam qui omnes numerentur. Scribe ipse versum et columnam fontis.
+4840	Unci CSS plures sunt, quam ut omnes numerari possint. Scribe ipse versum et columnam fontis.
 4841	Pone locum scribendi ad signum CSS, quod par habet.
 4842	Uncus CSS par
 4843	Fons aut locus scribendi mutatus est; ad parem itum non est.
@@ -72,7 +72,7 @@
 4872	Reperi in ipso fonte praesenti
 4873	Corrige adversaria XHTML in usu, priusquam linguam eorum mutes.
 4874	Corrige adversaria fontis vitiosa, priusquam structuram mutes.
-4875	Corrige adversaria fontis vitiosa, priusquam ea transformes.
+4875	Corrige adversaria fontis vitiosa, priusquam ea mutes.
 4876	Conforma fontem
 4877	Conforma attributa XHTML scripto non mutato
 4878	I ad tesseram XML aut uncum CSS parem
@@ -94,7 +94,7 @@
 4894	Hic fons nullas partes integras plurium versuum habet, quae complicari possint.
 4895	Hic fons legi tantum potest. Iusso “Reperi” eum perlustra; substitui in solo XHTML recognitionis, quod mutari possit, licet.
 4896	Complica aut explica praesentem fontem
-4897	Exue involucro elementum fontis continens
+4897	Exue scriptum fontis elemento continenti
 4898	Prius in re libri, quae scriptum continet, fonte aut utroque aspectu utere.
 4899	Include partem fontis electam in tesseram intra versum
 4900	Dum optiones apponendi apertae sunt, fons aut pars electa mutata est. Quae postea mutavisti, servata sunt.
@@ -165,8 +165,8 @@
 4965	Adversaria fontis in usu vitiosa sunt; corrige ea, priusquam ex fonte dirigas.
 4966	Motus coniunctus: areae iter sequuntur
 4967	Motus manu datus: loci separati manent
-4968	In documento, quod in usu est, nullus certus locus sententiae est. Elige scriptum aut move ad particulam.
-4969	Aperi documentum in quoque libro electo, priusquam simul moveas.
+4968	In documento, quod in usu est, nullus certus locus scripti reperitur. Elige scriptum aut move ad particulam.
+4969	Aperi documentum in singulis libris electis, priusquam simul moveas.
 4970	Fontes electi directi sunt · PDF per ancoras paginarum coniungitur
 4971	Ostende et aperi saltem duos fontes electos, ut simul moveantur.
 4972	PDF + Exemplar + Recognitio
@@ -191,7 +191,7 @@
 4991	Motus communis
 4992	Motus communis non successit: {0}
 4993	Area in usu extra areas conspicuas est, quae simul moventur.
-4994	Adhibe correctionem typographicam iudicatam
+4994	Adhibe correctionem litterarum iudicatam
 4995	Litterae ASCII
 4996	Cum damno: litteris ASCII signa aut litterae pereunt, quae ex eis restitui non possunt.
 4997	Relictum, ut scriptum est: verbum litteras habet, quae litteris ASCII scribi non possunt.
@@ -231,7 +231,7 @@
 5031	Libri additi discrepantias exspectatas non ediderunt.
 5032	Ad mutationem iri non potuit: {0}
 5033	 · fons inspectus electus est
-5034	Aspectus ipsius fontis. Mutationes sententiae in abaco mutationum nominantur; ut discrepantias oculis videas, specie aut utroque utere.
+5034	Aspectus ipsius fontis. Mutationes significationis in abaco mutationum nominantur; ut discrepantias oculis videas, specie aut utroque utere.
 5035	Scriptum continuum numerum scidae non habet.
 5036	Res aperiri non potuit: {0}
 5037	Exemplum

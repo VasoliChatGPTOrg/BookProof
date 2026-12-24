@@ -90,7 +90,7 @@
 1590	Technic
 1591	Le libro ha cambiate ante que su colores ha essite applicate; elige le colores de novo.
 1592	Le file de aspecto del libro non pote esser legite.
-1593	Le file de aspecto del libro debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1593	Le file de aspecto del libro debe usar un percurso differente de illos del Original, del Revision, del PDF e del file del projecto.
 1594	Le paletta del aspecto require un nomine e cinque colores hexadecimal.
 1595	Nulle aspecto ha essite applicate depost que le libro ha essite aperite in BookProof, dunque il non ha un aspecto original a restaurar.
 1596	Le libro jam usa le colores de su aspecto.
@@ -104,7 +104,7 @@
 1604	{0} non pote esser importate in iste maniera; adde un copia o salta lo.
 1605	Applica o abandona le schizzos de {0} ante reimplaciar le stilo ibi.
 1606	Le bibliotheca de stilos non pote esser legite: illo require definitiones con identificatores unic e CSS supportate.
-1607	Le bibliotheca de stilos debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1607	Le bibliotheca de stilos debe usar un percurso differente de illos del Original, del Revision, del PDF e del file del projecto.
 1608	Iste BookProof lege le version 1 de bibliothecas de stilos, non le version {0}.
 1609	Le selection non ha cambiamentos de stilo local generate a promover. Applica primo formatation local.
 1610	Le stilo nominate non pote determinar {0} in {1} perque un regula plus forte del autor ha prioritate. Nulle cambiamento ha essite applicate.

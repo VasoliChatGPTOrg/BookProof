@@ -13,7 +13,7 @@
 2713	Si vacuum est, notitia libri valet.
 2714	Altitudo versuum minima
 2715	Genus aequa latitudine
-2716	Magnitudo aequa latitudine
+2716	Magnitudo litterarum aequa latitudine
 2717	Tolle spatium inter particulas
 2718	Primus numerus impressus
 2719	Declinatio imparium / parium
@@ -25,7 +25,7 @@
 2725	Aliae proprietates CSS tollendae
 2726	Norma instrumenti impressionis
 2727	Tabula numerorum paginarum
-2728	Singula praecepta in singulis versibus aut semicolo separata; a signo # commentarius incipit. Numeri secundum ipsas paginas: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varietates: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Paginae adversae: align = outside, inside aut center. In formulis etiam {{physical}} et {{historical}} scribere potes. Nihil in tabula ut mandatum peragitur.
+2728	Singula praecepta in singulis versibus aut signo ; separata; a signo # commentarius incipit. Numeri secundum ipsas paginas: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varietates: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Paginae adversae: align = outside, inside aut center. In formulis etiam {{physical}} et {{historical}} scribere potes. Nihil in tabula ut mandatum peragitur.
 2729	Magnitudo paginae resectae
 2730	Comprime PDF
 2731	Norma, cui PDF respondeat
@@ -138,7 +138,7 @@
 2838	Revoca genus
 2839	Revoca: {0}
 2840	Revoca gregem
-2841	Regulae mutandi in norma servatae: {0}. Iussis regularum scripti, CSS, HTML mutantur (issues #454–#456).
+2841	Regulae mutandi in norma servatae: {0}. Iussis regularum scripti, CSS, HTML mutantur (quaestiones #454–#456).
 2842	Reperi constitutum imprimendi
 2843	In norma imprimendi “{0}” servatum est. Recognitio his constitutis imprimitur, exceptis iis, de quibus campus ipse dicit ea nondum adhiberi.
 2844	Rescinde mutationem constituti imprimendi
@@ -151,7 +151,7 @@
 2851	Dispositio paginae
 2852	Praeparatio
 2853	Impressio
-2854	Ars typographica
+2854	Ordinatio litterarum
 2855	Aequatio scripti, coniecturae, investigatio structurae iterum hereditatem accipiunt.
 2856	Inceptum norma imprimendi servata “{0}” utitur.
 2857	Norma imprimendi servari non potuit.

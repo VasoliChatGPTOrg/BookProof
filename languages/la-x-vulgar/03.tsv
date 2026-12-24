@@ -10,7 +10,7 @@
 610	Centru
 611	Codice super Figura
 612	Preferentias de Codice et Divisu
-613	Codice iuxta Figura
+613	Codice iusta Figura
 614	Mesura de tipu in Codice
 615	Mesura de tipu in Codice · materia activa
 616	Iscala de Codice (%) · multiplicat illa grandore de illu documentu
@@ -67,7 +67,7 @@
 667	Ista selectione debet remanere in una materia XHTML.
 668	Illu designu est activu: designa ubi voles super illa pagina in Figura. Elige illu ferramentu de novo per seligere testu como solitu.
 669	Illa gumma est activa: pulsa unu tractu in Figura aut trage super plus de unu per cancellare illos integros. Elige illa gumma de novo per finire.
-670	Illu designu non est activu; illu cursore seliget testu.
+670	Illu designu non est activu; illa sagitta seliget testu.
 671	Ic non abet tractu de incaustu de cancellare.
 672	Unu tractu de incaustu adiuntu; illu libru non fuit mutatu.
 673	Unu tractu de incaustu cancellatu.
@@ -105,7 +105,7 @@
 705	{0} clausu · materia EPUB conservata
 706	Disligare
 707	Minuta non valida, non applicata. Corrige illa fonte ante de Applicare, Salvare aut Esportare.
-708	Emendatore in totu
+708	Ingrandire emendatore
 709	Movere isceda ad sinistra
 710	Movere isceda ad destra
 711	{0} motu ad illa isceda {1} · minutas conservatas
@@ -136,13 +136,13 @@
 736	EPUB ORIGINALE
 737	OCR ORIGINALE
 738	originale
-739	{0} limite de materia: {1}
+739	{0}, limite de materia: {1}
 740	revisione
 741	 · Documentu de fonte
 742	Vista activa. 
 743	 (activa)
 744	Mostrare illa materia presente como codice de fonte.
-745	Previde illu libru con tipografia et colores sustentos. Aperi Codice aut Divisu pro totu XHTML et CSS. Illos programmas de illu libru non currunt in Figura.
+745	Previde illu libru con tipografia et colores sustentos. Aperi Codice aut Divisu pro totu illu XHTML et CSS. Illos programmas de illu libru non currunt in Figura.
 746	 Primu selige una materia HTML.
 747	Mostrare Codice et Figura ligatos pro illu HTML presente.
 748	Vista {0}{1}
@@ -161,7 +161,7 @@
 761	Vade ad Figura aut Divisu per mostrare formatura directa.
 762	Papiru et grandore de documentu repositos
 763	Preferentias de vista de documentu renovatas · contentu EPUB non mutatu
-764	Vista de totu EPUB
+764	Vista de EPUB integru
 765	Segnos de formatura
 766	Segnos de formatura asconsos; contentu de libru non mutatu.
 767	Segnos de formatura mostratos; contentu de libru non mutatu.
@@ -174,7 +174,7 @@
 774	Aperi unu altru documentu per mutare isceda.
 775	Ascondere rupturas de pagina
 776	Rupturas de pagina como lineas simplices
-777	Rupturas de pagina como lineas rumpitas
+777	Rupturas de pagina como lineas dentatas
 778	Paginas
 779	Illas paginas sunt paratas in vista Figura aut Divisu. Codice usat lineas de fonte continuas.
 780	Fixare isceda
@@ -190,7 +190,7 @@
 790	Plicare lineas
 791	Vista divisa: Codice et Figura
 792	Illa regla mesurata est parata in Figura aut Divisu.
-793	Mostrare aut ascondere regla de documentu
+793	Mostrare aut ascondere regla mesurata
 794	Usa Figura aut Divisu in una fonte de libru.
 795	Ispatios vacuos
 796	Ispatios vacuos asconsos; contentu de libru non mutatu.
@@ -294,7 +294,7 @@
 894	{0} debet conservare ad menus una massa. Aduna illos documentos per movere totas.
 895	Illu prefixu {0} abet altru significatu in {1}: istu contentu non se potet movere ibi.
 896	{0} est de illu contenitore EPUB et non se potet renominare aut tollere.
-897	Referentias que aduc nominant {0}: {1}, per exemplu de {2}. Primu muta aut tolle illas.
+897	Referentias qui aduc nominant {0}: {1}, per exemplu de {2}. Primu muta aut tolle illas.
 898	Illas cartas de illu libru fuerunt mutatas ante que illa operatione erat applicata. Tenta de novo.
 899	{0} est illu documentu de navigatione, de que unu libru EPUB 3 abet opus.
 900	Illu documentu de navigatione non abet unu nav toc con una lista de voces.

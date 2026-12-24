@@ -61,3 +61,5 @@
 | solve, religa | undock, redock | cast off and moor a ship |
 | rescinde | undo | to annul an act |
 | motus communis | synchronization | common movement |
+
+Typography is *ordinatio litterarum*, the ordering of the letters: *ars typographica* is a word of the printers after 1450 and is left to the Neo-Latin text.

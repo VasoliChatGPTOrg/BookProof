@@ -99,7 +99,7 @@
 1899	Pone quadrum non vacuum, quod totum intra paginam sit.
 1900	Tolle quadrum conferendi
 1901	Aspectus PDF continuus
-1902	Aequa paginam PDF fenestrae
+1902	Aequa PDF paginae
 1903	Proxima pagina PDF
 1904	Nullum PDF apertum
 1905	Aperi PDF imaginum exemplaris, ut tria exempla inter se compares.
@@ -117,7 +117,7 @@
 1917	Minue PDF
 1918	Tolle comprobationem PDF
 1919	Tolle comprobationem tua manu ad paginam PDF {0} factam.
-1920	Testare te hanc mutationem receptam cum pagina imaginis, quae in conspectu est, ipsum comparasse. Recognitio eo non accipitur.
+1920	Testare te hanc mutationem receptam cum pagina imaginis, quae in conspectu est, per te comparasse. Recognitio eo non accipitur.
 1921	Aequa paginae
 1922	Quadrum conferendi in PDF positum est · nulla comprobatio relata
 1923	Comprobatio ad PDF relata est: mutatio {0} · ipsa pagina PDF {1}
@@ -258,11 +258,11 @@
 2058	Coniunge verbum divisum {0}
 2059	Serva virgulam in {0} et partes coniunge
 2060	Nota {0} ut inscriptionem gradus {1}
-2061	Coniecturae acceptae inter se tegunt. Fac coniecturas iterum.
+2061	Coniecturarum acceptarum aliae alias tegunt. Fac coniecturas iterum.
 2062	Tolle particulam vacuam
 2063	Fac {0} inscriptionem gradus {1}
 2064	Substitue recessum CSS {0} pro spatiis scriptis
-2065	Substitue signum scaenae divisae {0}
+2065	Pro signo scaenae divisae {0} aliud substitue
 2066	Pro signo scaenae divisae substitui possunt litterae non plures quam {0}, nullae autem litterae moderantes.
 2067	Motus scribi non potest: aut documentum eum recusat aut nihil moveretur.
 2068	Mutatio {0} “{1}” tolleret, quo vinculum in {2} ducit. Prius muta vinculum aut hanc mutationem omitte.
@@ -273,10 +273,10 @@
 2073	Regulis elementorum documentum viarum {0} mutari non potest.
 2074	{0} parari non potuit: {1}
 2075	Fasciculus rationis machinationis legi non potest.
-2076	Ratio machinationis in alio fasciculo servanda est atque liber aut fons apertus.
+2076	Ratio machinationis in alio fasciculo servanda est atque in libro aut fonte aperto.
 2077	Fasciculus non continet regulas mutandi BookProof.
 2078	Fasciculus regularum mutandi nimis longus est (litterae: plus quam {0}).
-2079	Regulae in alio fasciculo servandae sunt atque liber aut fons apertus.
+2079	Regulae in alio fasciculo servandae sunt atque in libro aut fonte aperto.
 2080	Mutatio {0} scriptum legit, quod mutatione {1} scribitur. Accipe etiam mutationem {1} aut mutationem {0} omitte.
 2081	Quodque documentum viam suam habere debet.
 2082	Quaeque regula mutandi ID suum habere debet, litteris, numeris, virgulis, lineis subductis scriptum (numerus signorum: non plus quam {0}).

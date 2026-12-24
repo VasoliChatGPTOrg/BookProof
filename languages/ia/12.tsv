@@ -81,7 +81,7 @@
 3381	formato de citation non indicate
 3382	Le stilo integrate ha cambiate depost que le projecto lo ha eligite (version salvate {0}). Usar lo de novo salva le version actual.
 3383	Le previsualisation rende omne partes del stilo que illo usa.
-3384	Partes que le previsualisation non rende: {0}.
+3384	Partes que le previsualisation non rende ({0}):
 3385	Elige un stilo pro previsualisar le citationes e le bibliographia.
 3386	Citationes in le libro (prime {0} de {1})
 3387	Le libro non ha adhuc citationes ligate; le bibliographia monstra le prime registros del bibliotheca.
@@ -181,7 +181,7 @@
 3481	Ir al citation
 3482	Citation aperite in {0}.
 3483	Le citation non poteva esser localisate in le texto actual. Controla le fonte e le modificationes pendente.
-3484	Iste fonte non es citate in le revision.
+3484	Iste fonte non es citate in le Revision.
 3485	Cercar in le fontes
 3486	Ab {0}, bibliotheca {1}
 3487	Citationes: {0}
@@ -196,7 +196,7 @@
 3496	Le libro non ha un bibliographia generate.
 3497	Ir al bibliographia
 3498	Bibliographia aperite in {0}.
-3499	Captura marcatores de referentia ab le strato de texto del scannage, compara cata un con su pagina del scannage, e postea verifica o corrige lo. Etiquettas observate e deducite remane non confirmate usque vos los verifica; le scannage mesme es solmente legite.
+3499	Captura marcatores de referentia ab le strato de texto del scannage, compara cata un con su pagina del scannage, e postea verifica o corrige lo. Etiquettas observate e deducite remane non confirmate usque a que vos los verifica; le scannage mesme es solmente legite.
 3500	Systema de referentia
 3501	Defini primo un systema pro le scannage: un nomine e le prefixo imprimite ante su numeros (A, B), o nulle prefixo pro le numeros de pagina imprimite del edition.
 3502	Nomine del systema
@@ -264,7 +264,7 @@
 3564	Le libro o su systemas de referentia ha cambiate durante que le localisatores de referentia esseva aperte. Aperi los de novo.
 3565	{0} es monstrate in {1}.
 3566	“{0}” ({1})
-3567	Selige texto in le revision ante aperir le localisatores de referentia pro citar lo con su localisator.
+3567	Selige texto in le Revision ante aperir le localisatores de referentia pro citar lo con su localisator.
 3568	{0} es repetite o incerte in su systema; controla lo ante citar.
 3569	Nulle coordinata de {0} contine le selection.
 3570	Nulle systema eligite ha un coordinata que contine le selection, dunque il ha nulle localisator a copiar.
@@ -275,7 +275,7 @@
 3575	Le libro jam ha un lista de paginas o marcatores de pagina, que ha essite conservate; le referentias es solmente marcatores legibile.
 3576	{0} es canonic pro le obra e non le pagination de un edition, dunque nulle lista de paginas ha essite scribite.
 3577	Le libro non ha un documento de navigation, dunque nulle lista de paginas ha essite scribite.
-3578	Compara un referentia canonic como 1094a1 o A19 inter le revision, le original e le scannage. Etiquettas equal de un systema corresponde directemente; un altere systema es attingite solmente per correspondentias que vos ha confirmate, nunquam per texto simile. Correspondentias mancante, repetite, incerte, de un a plures e in conflicto es listate, non divinate. Monstrar un correspondentia move solmente le pannello de su fonte.
+3578	Compara un referentia canonic como 1094a1 o A19 inter le Revision, le Original e le scannage. Etiquettas equal de un systema corresponde directemente; un altere systema es attingite solmente per correspondentias que vos ha confirmate, nunquam per texto simile. Correspondentias mancante, repetite, incerte, de un a plures e in conflicto es listate, non divinate. Monstrar un correspondentia move solmente le pannello de su fonte.
 3579	Fontes a comparar
 3580	Scannage
 3581	Comparar

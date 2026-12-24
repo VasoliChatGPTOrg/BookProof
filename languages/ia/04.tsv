@@ -30,7 +30,7 @@
 930	Le reimplaciamento es {0}, ma {1} es {2}. Elige un file in le mesme formato, assi su referentias e su entrata in le manifesto remane correcte.
 931	Le reimplaciamento ha le mesme bytes que {0}; nihil ha essite cambiate.
 932	Elige un imagine PNG, JPEG, GIF o WebP o un typo de character TrueType, OpenType, WOFF o WOFF2 como reimplaciamento.
-933	Le revision ha cambiate ante que {0} ha essite reimplaciate. Elige le reimplaciamento de novo.
+933	Le Revision ha cambiate ante que {0} ha essite reimplaciate. Elige le reimplaciamento de novo.
 934	Adder entrata
 935	Adder pagina
 936	Applicar
@@ -109,7 +109,7 @@
 1009	Summario del structura
 1010	Tabula de contento
 1011	Modificar manifesto
-1012	Le revision non ha nodos de structura.
+1012	Le Revision non ha nodos de structura.
 1013	Ir a
 1014	Files (manifesto)
 1015	{0} — problema: {1}
@@ -133,7 +133,7 @@
 1033	Seliger {0}
 1034	Applica o abandona le schizzo del documento de navigation ante modificar le tabula de contento.
 1035	Copertura definite: {0}.
-1036	Le revision ha cambiate durante le election del copertura; elige lo de novo.
+1036	Le Revision ha cambiate durante le election del copertura; elige lo de novo.
 1037	Le copertura non poteva esser cambiate.
 1038	Manifesto actualisate. Articulos cambiate: {0}.
 1039	Le manifesto non poteva esser cambiate.
@@ -213,7 +213,7 @@
 1113	Applicar profilo
 1114	Blocar exportation si le validation signala errores
 1115	Revision applicate
-1116	Revision applicate + controlo semantic del original
+1116	Revision applicate + controlo semantic del Original
 1117	Detalios
 1118	Le analyse del schizzo ha fallite. {0}
 1119	Previsualisation del schizzo · cambiamentos: {0} · errores: {1} · advertimentos: {2}
@@ -254,7 +254,7 @@
 1154	Ligamines e IDs
 1155	Marcation
 1156	Notas
-1157	Controlo del original
+1157	Controlo del Original
 1158	Altere
 1159	Pacchetto
 1160	Paginas
@@ -266,7 +266,7 @@
 1166	Problemas de validation
 1167	Errores, advertimentos e suggestiones del contento applicate. Preme Enter o face duple clic pro aperir le fonte controlate. Schizzos pendente es conservate.
 1168	Profilo de validation
-1169	Validation e Exportar controla le revision con iste profilo. Applicar un cambiamento es registrate in iste projecto e salvate con illo; un nomine per linea.
+1169	Validation e Exportar controla le Revision con iste profilo. Applicar un cambiamento es registrate in iste projecto e salvate con illo; un nomine per linea.
 1170	Regula: {0}
 1171	Validation obsolete
 1172	 · Resultatos obsolete; executa Validation
@@ -296,5 +296,5 @@
 1196	Le exportation del reporto ha fallite: {0} Retenta quando preste.
 1197	Exportar reporto de validation JSON
 1198	Elige un destination JSON, HTML o de texto pro le reporto de validation.
-1199	Le reporto debe usar un percurso differente de illos del original, del revision, del PDF e del file del projecto.
+1199	Le reporto debe usar un percurso differente de illos del Original, del Revision, del PDF e del file del projecto.
 1200	Gravitate|Regula|Loco|Message|Detalios

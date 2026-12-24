@@ -13,14 +13,14 @@
 913	Solu una causa XHTML potet essere illu documentu de navigatione.
 914	Solu una causa potet essere illu documentu de navigatione.
 915	{0} non abet unu solu valore de emendare; remanet non mutatu.
-916	{0} non potet essere vacuu; BookProof conservat illas notitias que ia sunt et non illas tollet.
+916	{0} non potet essere vacuu; BookProof conservat illas notitias qui ia sunt et non illas tollet.
 917	{0} continet caracteres que XML non potet tenere.
 918	Se potent cambiare solu imagines PNG, JPEG, GIF et WebP et tipos TrueType, OpenType, WOFF et WOFF2; {0} est {1}.
 919	Illa carta {0} non abet elementu con illu ID «{1}».
 920	Illa carta {0} non est in illu libru.
 921	Illu manifestu non abet ista carta in sua lista.
-922	Illa causa de ispina {0} non est unu documentu XHTML que se potet legere.
-923	Illa ispina nominat illa causa «{0}», que mancat in illu manifestu.
+922	Illa causa de ispina {0} non est unu documentu XHTML qui se potet legere.
+923	Illa ispina nominat illa causa «{0}», qui mancat in illu manifestu.
 924	Illa ispina abet {0} plus de una vice.
 925	Illu profilu activu de validatione non permittet notitias {0}.
 926	Illa sarcina fuit mutata ante que illa emendatione de manifestu erat applicata; aperi illu manifestu de novo.
@@ -123,9 +123,9 @@
 1023	Usatu de {0} ({1})
 1024	Usat {0} ({1})
 1025	Tabla de contentu
-1026	Cata voce ducet ad unu documentu de ispina aut ad una sua rubrica. Una voce potet essere ad plus unu gradu plus profunda de illa voce ante illa, et illas voces que veniunt ante illa precedente in ordine de lectura abent unu segnu. Se iscribet de novo solu illa lista toc, in unu passu que Disfacere tollet.
+1026	Cata voce ducet ad unu documentu de ispina aut ad una sua rubrica. Una voce potet essere ad plus unu gradu plus profunda de illa voce ante illa, et illas voces qui veniunt ante illa precedente in ordine de lectura abent unu segnu. Se iscribet de novo solu illa lista toc, in unu passu que Disfacere tollet.
 1027	Includere rubricas
-1028	Illas voces veniunt de illas rubricas in ordine de ispina et se aperiunt in illu emendatore de tabla de contentu per revidere illas. Pittacios de voces que ia sunt et voces validas factas per manu remanent; nulla re se iscribet ante que applicas.
+1028	Illas voces veniunt de illas rubricas in ordine de ispina et se aperiunt in illu emendatore de tabla de contentu per revidere illas. Pittacios de voces qui ia sunt et voces validas factas per manu remanent; nulla re se iscribet ante que applicas.
 1029	Rubricas de 1 ad {0}
 1030	Usare como coperta
 1031	›

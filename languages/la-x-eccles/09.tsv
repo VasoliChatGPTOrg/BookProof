@@ -3,7 +3,7 @@
 2403	Lineæ marginum
 2404	Margines
 2405	Signa nexus PDF
-2406	Metadata substituta
+2406	Metadata nova
 2407	Pagina metadatorum
 2408	Pagina impressa sequens
 2409	Normaliza textum libri
@@ -33,8 +33,8 @@
 2433	Statuta folii
 2434	Magnitudo folii
 2435	Serva stilos fontis
-2436	Spatium post in impressione
-2437	Spatium ante in impressione
+2436	Spatium post paragraphum
+2437	Spatium ante paragraphum
 2438	Detectio indicis capitum
 2439	Locus indicis capitum
 2440	Transliteratio
@@ -44,7 +44,7 @@
 2444	Plures paginæ
 2445	Prævisio folii
 2446	Una pagina
-2447	Cura viduarum et orphanarum
+2447	Lineæ viduæ et orphanæ
 2448	Postea: Recognitio
 2449	Antea: {0}
 2450	Paginæ diversæ: {0} ex {1}
@@ -54,7 +54,7 @@
 2454	paginæ ostensæ eædem sunt
 2455	{0}, differt
 2456	Tegumentum incorporatum · {0}
-2457	Prævisio tegumenti substituti
+2457	Prævisio novi tegumenti
 2458	{0} × {1} px, {2}
 2459	Adde regulam
 2460	Latus
@@ -90,7 +90,7 @@
 2490	Textus
 2491	Detectio
 2492	Locus
-2493	Translittera
+2493	Translitera
 2494	Conjunge
 2495	Liber · angusti
 2496	Liber · ampli
@@ -158,7 +158,7 @@
 2558	Folium has paginas in propria magnitudine ferre non potest: paginæ unius faciei cum excessu suo {0} × {1} mm requirunt, sed area imprimenda folii est {2} × {3} mm. Elige folium majus, pauciores paginas in quaque facie, margines impressorii minores vel excessum minorem, vel paginas folio apta; in magnitudine vera nihil ad scalam mutatur.
 2559	Prævisio impressionis paratur…
 2560	{0} %
-2561	Facies foliorum ostendi non possunt: paginæ unius faciei cum excessu suo {0} × {1} mm requirunt, sed folium {2} × {3} mm imprimit.
+2561	Facies foliorum ostendi non possunt: paginæ unius faciei cum excessu suo {0} × {1} mm requirunt, sed area imprimenda folii est {2} × {3} mm.
 2562	Folium {0} ex {1}, {2}
 2563	Quaternus cum numero paginarum {0} ex integris foliis plicatis quaternarum paginarum fieri non potest. Elige numerum qui per quattuor dividi potest.
 2564	Textus ad oram pervenit, quam impressorium imprimere non potest, si paginæ in charta propriæ magnitudinis imprimuntur. Elige margines latiores vel folium majus.
@@ -206,8 +206,8 @@
 2606	In impressione non adhibetur dum {0} accensum est
 2607	Exemplaria
 2608	Serva proportionem tegumenti
-2609	Imaginem substitutam cum proportionibus suis areæ textus aptat; si exstinctum est, imago aream implet. Propria pagina tegumenti libri imprimitur ut liber eam conformat.
-2610	Imago tegumenti substituta
+2609	Novam imaginem cum proportionibus suis areæ textus aptat; si exstinctum est, imago aream implet. Propria pagina tegumenti libri imprimitur ut liber eam conformat.
+2610	Nova imago tegumenti
 2611	Fasciculus PNG, JPEG, GIF vel WebP in hoc computatro, solum in impressione adhibitus: norma semitam ejus servat, et imago nec in inceptum nec in EPUB exscribitur. «Tegumentum libri» in spatio operis «Publicatio» proprium tegumentum libri mutat.
 2612	Tegumentum
 2613	Protrusio per folium
@@ -270,7 +270,7 @@
 2670	{0} ex CSS libri
 2671	prædefinitum {0}
 2672	{0} ex instrumento producendi
-2673	Norma instrumenti initialis
+2673	Norma instrumenti fontis
 2674	Quomodo unitates fontis, quæ ab instrumento pendent, intellegantur.
 2675	Agnosce formulas cursivi
 2676	Serva ligaturas Unicode
@@ -282,19 +282,19 @@
 2682	Divide verba longa
 2683	Margines prompti
 2684	Margines prompti sunt consuetudines, non normæ chartæ. Cum latus mutatur, margines proprii fiunt. Margo ligaturæ lateri interiori additur, vel superiori ubi locus ejus hoc dicit.
-2685	Auctor substitutus
+2685	Auctor novus
 2686	Si vacuum est, metadata libri hereditantur.
-2687	Auctor ad ordinandum substitutus
+2687	Auctor novus ad ordinandum
 2688	Si vacuum est, metadata libri hereditantur.
-2689	Descriptio substituta
+2689	Descriptio nova
 2690	Si vacuum est, metadata libri hereditantur.
-2691	ISBN substitutum
+2691	ISBN novum
 2692	Si vacuum est, metadata libri hereditantur.
-2693	Lingua substituta
+2693	Lingua nova
 2694	Si vacuum est, metadata libri hereditantur. Linguam PDF et paginæ tituli generatæ nominat; textus libri in propria lingua disponitur et dividitur.
 2695	Insere paginam metadatorum
-2696	Productor substitutus
+2696	Productor novus
 2697	Si vacuum est, metadata libri hereditantur.
-2698	Dies publicationis substitutus
+2698	Dies publicationis novus
 2699	Si vacuum est, metadata libri hereditantur. Dies qualis 2026-05-01, 2026-05 vel 2026, quem PDF ut diem creationis suæ declarat.
-2700	Domus editoria substituta
+2700	Domus editoria nova

@@ -118,7 +118,7 @@
 4318	Personalisar spatio de labor e banda
 4319	Decider plus tarde
 4320	Abandonar omne versiones
-4321	Un marca de schizzo significa que modificationes del fonte non es ancora applicate. Applicar confirma omne schizzo pendente del Revision, con CSS e schedas inactive, post le validation. Salvar scribe le projecto; Exportar scribe un copia del Revision. Applicar un schizzo non salva le projecto.
+4321	Un marca de schizzo significa que modificationes del fonte non es adhuc applicate. Applicar confirma omne schizzo pendente del Revision, con CSS e schedas inactive, post le validation. Salvar scribe le projecto; Exportar scribe un copia del Revision. Applicar un schizzo non salva le projecto.
 4322	Aperir fontes del Revision
 4323	errores de syntaxe
 4324	nulle errores de syntaxe
@@ -146,14 +146,14 @@
 4346	Gerer dispositiones
 4347	Gerer spatios de labor
 4348	Renominar, copiar o deler vostre proprie spatios de labor. Spatios de labor integrate non pote esser cambiate.
-4349	Mover plus ante
-4350	Mover plus retro
+4349	Mover verso le initio
+4350	Mover verso le fin
 4351	Nove gruppo
 4352	Nove scheda
-4353	Nulle schizzos pendente. Cambiamentos applicate del projecto pote ancora requirer Salvar.
-4354	Il non ha ancora dispositiones salvate. Usa Salvar disposition actual pro adder un.
-4355	Vos non ha ancora proprie spatios de labor. Usa Personalisar spatio de labor e banda pro crear un.
-4356	Nulle errores de syntaxe trovate. Iste schizzo debe ancora esser applicate, e le profilo de validation active debe permitter lo.
+4353	Nulle schizzos pendente. Cambiamentos applicate del projecto pote adhuc requirer Salvar.
+4354	Il non ha adhuc dispositiones salvate. Usa Salvar disposition actual pro adder un.
+4355	Vos non ha adhuc proprie spatios de labor. Usa Personalisar spatio de labor e banda pro crear un.
+4356	Nulle errores de syntaxe trovate. Iste schizzo debe adhuc esser applicate, e le profilo de validation active debe permitter lo.
 4357	Aperir schizzo seligite
 4358	{0} · {1} · {2}:{3}
 4359	Schizzos pendente: {0} · con errores de syntaxe: {1}
@@ -233,7 +233,7 @@
 4433	Selige un libro o PDF pro usar zoom.
 4434	Apertura cancellate proque le session actual ha cambiate o le scriptura de un file ha comenciate.
 4435	Le projecto ha cambiate durante le confirmation del reimplaciamento del PDF. Aperi de novo.
-4436	Le revision debe esser un EPUB. Le session actual non ha cambiate.
+4436	Le Revision debe esser un EPUB. Le session actual non ha cambiate.
 4437	Attende le fin del scriptura del file ante aperir un altere projecto.
 4438	Clauder projecto
 4439	Preferentias del vista de documento…
@@ -262,12 +262,12 @@
 4462	Files recente
 4463	Projectos recente
 4464	{0} pannello {1}
-4465	 Chronologia applicate conservate: {0} instantaneos, {1} MiB; plus ancian instantaneos removite: {2}. Al minus un instantaneo es conservate, mesmo si illo excede le limite.
+4465	 Instantaneos conservate del chronologia applicate: {0} ({1} MiB); plus ancian instantaneos removite: {2}. Al minus un instantaneo es conservate, mesmo si illo excede le limite.
 4466	refacer le ultime transaction applicate del libro.
 4467	Refacer modification del schizzo del documento
 4468	refacer le modification del schizzo del ressource active · un chronologia commun a Codice e Designo.
 4469	Refacer transaction applicate del Revision
-4470	Le original es de sol lectura; illo non ha un chronologia de schizzo modificabile.
+4470	Le Original es de sol lectura; illo non ha un chronologia de schizzo modificabile.
 4471	disfacer le ultime transaction applicate del libro.
 4472	Disfacer modification del schizzo del documento
 4473	disfacer le modification del schizzo del ressource active · un chronologia commun a Codice e Designo.

@@ -23,7 +23,7 @@
 5123	Muta indicium
 5124	Typus textus
 5125	Aperitur…
-5126	Omissum · spatium operis novos exitus non habet donec iterum reficias
+5126	Interruptum · spatium operis novos exitus non habet donec iterum reficias
 5127	Confertur et disponitur…
 5128	Validatur…
 5129	Pagina PDF redditur…
@@ -32,7 +32,7 @@
 5132	Quære ubique (Shift bis); sola mandata: {0}
 5133	Delineat signa paginarum impressarum ipsius libri (doc-pagebreak) cum pittaciis eorum. BookProof numquam interruptiones paginarum fingit: liber sine signis nullas ostendit.
 5134	macOS hoc exemplar BookProof non subsignatum in quarantenam misit. Si origini ejus confidis, visne ut hoc solum exemplar aperiri possit? [y/N]
-5135	Exsequere BookProof.sh in Terminal, ut hoc exemplar ex interreti acceptum inspicias et permittas antequam id aperis.
+5135	Exsequere BookProof.sh in Terminal, ut hoc exemplar ex interreti acceptum inspicias et permittas antequam id aperias.
 5136	Initium BookProof omissum est.
 5137	macOS hoc exemplar BookProof permittere non potuit. Vide utrum scrinium ejus mutare possis, deinde iterum exsequere BookProof.sh.
 5138	Examen integritatis fasciculorum involucri BookProof non successit. Inspice singula supra scripta, deinde accipe et explica novum exemplar ex editione publica officiali in GitHub.
@@ -42,7 +42,7 @@
 5142	Reperta validationis per categorias: {0}
 5143	Enumera problemata validationis omnium categoriarum
 5144	Enumera sola problemata validationis in {0}
-5145	Validatio omissa est · ultimus exitus perfectus retinetur
+5145	Validatio interrupta est · ultimus exitus perfectus retinetur
 5146	Schemata ({0})
 5147	Minue fenestram
 5148	Maximam fac vel restitue fenestram
@@ -61,7 +61,7 @@
 5161	Lectio
 5162	Impressio / Compositio
 5163	Structura
-5164	Examen / Examen textus
+5164	Examen mutationum et textus
 5165	Publicatio
 5166	Stili / Typographia
 5167	Fontes citati / Investigatio
@@ -81,7 +81,7 @@
 5181	Offert nomina, attributa, classes, ID et nexus XHTML dum indicium scribis. Nihil inseritur donec consilium eligas; {0}+Space semper consilia petit.
 5182	Prima apertura in macOS: exsequere BookProof.sh in Terminal. Hæc editio subsignationem Apple Developer ID non habet nec ab Apple comprobata est. macOS dicere potest quod programma non subsignatum ex interreti acceptum corruptum est. Scriptum initiale omnes fasciculos programmatis in involucro examinat, deinde interrogat antequam quarantenam ex hoc solo BookProof.app amovet. Approba solum exemplar cujus origini confidis. Post approbationem BookProof.app more solito aperiri potest.
 5183	Norma
-5184	Forma paginæ
+5184	Dispositio paginæ
 5185	Ligatura
 5186	Columnæ
 5187	Prævisio
@@ -99,12 +99,12 @@
 5199	Tegumentum
 5200	Index capitum et rerum
 5201	Tituli currentes
-5202	Editio operis
+5202	Productum
 5203	Folium et ligatura
 5204	Intervallum paginarum
 5205	Examen prævium
 5206	Impressio
-5207	Elige imaginem tegumenti substituendam
+5207	Elige novam imaginem tegumenti
 5208	Prævisio impressionis
 5209	Hæc editio programmatis instrumenta fontium citatorum non includit.
 5210	Hæc editio programmatis Zotero non includit.
@@ -149,7 +149,7 @@
 5249	Compatibilitas contenti EPUB
 5250	Navigatio EPUB
 5251	Versio involucri EPUB
-5252	Tractatio eventus
+5252	Minister eventus
 5253	URL exsecutiva
 5254	Subsidium CSS externum
 5255	Subsidium externum
@@ -206,7 +206,7 @@
 5306	Elige indicium linguæ validum pro correctionibus signorum citationis, verborum conjungendorum vel OCR.
 5307	Thesaurus tutus systematis petitionem recusavit vel perficere non potuit.
 5308	Thesaurus tutus systematis tempore debito non respondit.
-5309	Nomen tesseræ constat ex 1 ad 64 litteris ASCII, cifris, hyphen, lineolis subscriptis vel punctis.
+5309	Nomen tesseræ constat ex characteribus 1 ad 64: litteris ASCII, cifris, hyphen, lineolis subscriptis vel punctis.
 5310	Hoc systema nullum thesaurum tutum tesserarum offert; ideo secretum servatum non est.
 5311	Bibliotheca fontium respondit forma, quam BookProof non legit.
 5312	Bibliotheca fontium in computatro collocata ex hoc solo computatro legitur.
@@ -284,7 +284,7 @@
 5384	In Zotero mutatæ: {0}; non mutatæ: {1}; non jam in bibliotheca sua: {2}; non lectæ: {3}. «Renova» solas notitias mutatas substituit, ut unum actum historiæ, et ceteras servat ut servatæ sunt.
 5385	Notitiæ incepti
 5386	Renova
-5387	Renova {0}
+5387	Renova: {0}
 5388	in Zotero mutata: {0}
 5389	non mutata
 5390	non jam in bibliotheca sua Zotero; notitia servata manet

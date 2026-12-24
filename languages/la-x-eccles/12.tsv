@@ -1,8 +1,8 @@
 3301	Caput præcedens
 3302	Inscriptio præcedens
-3303	Quadrum præcedens
+3303	Conspectus præcedens
 3304	Capita
-3305	Quadrum purum
+3305	Conspectus purus
 3306	Delinea
 3307	Fluxus
 3308	Signum coloris
@@ -168,7 +168,7 @@
 3468	Cursor, schema vel bibliotheca mutata sunt dum citatio componitur. Nihil insertum est; iterum adde eam.
 3469	Selectio, schema vel bibliotheca mutata sunt. Iterum selige citationem, ut eam nectas.
 3470	Citatio «{0}» in {1} inserta est.
-3471	Notitiæ propriæ bibliothecæ hujus incepti. Nihil ex bibliotheca interretiali legitur. Bis premere ad locum ducit, qui notitiam citat.
+3471	Notitiæ propriæ bibliothecæ hujus incepti. Nihil ex bibliotheca interretiali legitur. Bis preme, ut ad locum eas, qui notitiam citat.
 3472	Notitiæ: {0} · citatæ: {1} · non citatæ: {2} · citationes: {3} · loci non inventi: {4}
 3473	Fontes
 3474	Loci qui fontem citant
@@ -295,6 +295,6 @@
 3595	in pagina scansa {0}
 3596	exactum {0}
 3597	cum loco collato pugnat, inventum est {0}
-3598	ambiguum: loci {0}, nullus electus
+3598	ambiguum (loci: {0}), nullus electus
 3599	incompletum: unus finis intervalli locum in textu non habet
 3600	notum, sed in hoc fonte sine loco

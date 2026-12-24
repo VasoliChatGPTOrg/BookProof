@@ -68,7 +68,7 @@
 1868	Selige un referentia de nota valide, le texto de un nota al pede o su ligamine de retorno.
 1869	Un ligamine de nota al pede debe ducer a un ID unic in un ressource XHTML local.
 1870	Scribe le etiquetta del referentia, le texto del nota al pede e le etiquetta del ligamine de retorno.
-1871	Le revision non ha referentias de nota numerate a renumerar.
+1871	Le Revision non ha referentias de nota numerate a renumerar.
 1872	Selige le termino pro le indice.
 1873	Le libro non ha terminos marcate pro le indice.
 1874	Nulle PDF es ligate al motor de rendition.
@@ -80,7 +80,7 @@
 1880	Includer le PDF in le gruppo de synchronisation
 1881	Nulle PDF cargate.
 1882	Nulle pagina del fonte seligite
-1883	Previsualisation optional, in sol lectura, del pagina physic actual del PDF. Expande lo pro un referentia compacte o usa le comparation triple pro le columna complete del fonte.
+1883	Previsualisation optional, in sol lectura, del pagina physic actual del PDF. Expande lo pro un referentia compacte o usa 3 vias pro le columna complete del fonte.
 1884	Marcator del EPUB original pro le calibration del PDF
 1885	Fonte PDF
 1886	Previsualisation del fonte PDF
@@ -117,7 +117,7 @@
 1917	Diminuer PDF
 1918	Rader verification PDF
 1919	Remove le verification manual con le pagina PDF {0}.
-1920	Registra explicitemente vostre comparation manual de iste cambiamento applicate con le pagina visibile del scannage. Isto non accepta le revision.
+1920	Registra explicitemente vostre comparation manual de iste cambiamento applicate con le pagina visibile del scannage. Isto non accepta le Revision.
 1921	Adaptar al pagina
 1922	Rectangulo de referentia PDF manual definite · nulle verification registrate
 1923	Verification PDF manual registrate pro le cambiamento {0} · pagina physic del PDF {1}
@@ -191,7 +191,7 @@
 1991	Selige primo un marcator de pagina original o un cambiamento con un pagina del fonte cognoscite.
 1992	Selige primo un marcator de pagina original non ambigue.
 1993	Definir rectangulo de referentia PDF
-1994	Monstra primo le PDF original in le comparation triple.
+1994	Monstra primo le PDF original in le comparation a 3 vias.
 1995	Monstra le pagina physic del PDF determinate pro le cambiamento seligite, o calibra primo su ancora de pagina.
 1996	Passa le PDF al vista de un sol pagina pro definir o rader un rectangulo de referentia.
 1997	Iste marcator non ha un ancora explicite.

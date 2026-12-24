@@ -9,10 +9,10 @@
 3009	Le version del projecto manca o es invalide. BookProof supporta le versiones de projecto 1 e 2.
 3010	Le version de projecto {0} non es supportate. Iste BookProof supporta le versiones 1 e 2. Aperi lo con un version compatibile de BookProof; le file e le spatio de labor actual non ha cambiate.
 3011	Le fonte ha cambiate post le previsualisation. Aperi un nove previsualisation ante applicar modificationes.
-3012	Le original es in sol lectura.
+3012	Le Original es in sol lectura.
 3013	Le manifesto del projecto debe esser un objecto JSON.
-3014	Le revision ha cambiate durante le application del schizzos; retenta con le libro actual.
-3015	Le revision debe esser un EPUB.
+3014	Le Revision ha cambiate durante le application del schizzos; retenta con le libro actual.
+3015	Le Revision debe esser un EPUB.
 3016	Le session ha cambiate durante le restauration del chronologia. Vostre labor actual es conservate.
 3017	Parametros de attachamento non supportate; le instrumentos predefinite secur ha essite restaurate. Salva un copia de compatibilitate.
 3018	Disposition salvate del spatio de labor non supportate; valores predefinite secur ha essite restaurate pro ille disposition.
@@ -102,7 +102,7 @@
 3102	{0} · {1} · Lingua {2}\n{3}\nSuggestion: {4}
 3103	linea {0}, columna {1}
 3104	{0} · verification de un sol libro con dictionarios e regulas; nulle libro de referentia es necessari.
-3105	Executa Controlar pro plenar le lista de problemas de verification del revision actual.
+3105	Executa Controlar pro plenar le lista de problemas de verification del Revision actual.
 3106	Acceptate
 3107	Ignorate
 3108	Suggestiones
@@ -151,9 +151,9 @@
 3151	Restaurar verification hereditate
 3152	Excluder selection del verification
 3153	Le controlo in directo es pausate perque le schizzo es invalide.
-3154	Attende texto valide del revision a controlar.
+3154	Attende texto valide del Revision a controlar.
 3155	Iste constatation es jam acceptate o ignorate.
-3156	Le original e le PDF es in sol lectura. Va al constatation in le revision pro corriger o ignorar lo.
+3156	Le Original e le PDF es in sol lectura. Va al constatation in le Revision pro corriger o ignorar lo.
 3157	Ignorar omnes
 3158	Ignorar un vice
 3159	Selige primo un constatation de verification.
@@ -174,7 +174,7 @@
 3174	mancante
 3175	omne cambiamento es applicate
 3176	schizzos modificate: {0}; le exportation los applica
-3177	le resultatos describe le revision applicate, non le schizzos modificate: {0}
+3177	le resultatos describe le Revision applicate, non le schizzos modificate: {0}
 3178	errores que bloca le exportation: {0}
 3179	actual, sin errores o advertimentos
 3180	errores: {0}; le profilo permitte le exportation
@@ -189,12 +189,12 @@
 3189	Le exportation es blocate. Punctos que lo bloca: {0}.
 3190	Controlos de publication
 3191	Preparation al publication
-3192	Lo que le revision ha e lo que su exportation adhuc require. Punctos blocante impedi le exportation EPUB; le alteres merita un reguardo ante publicar. Nihil es cambiate hic.
+3192	Lo que le Revision ha e lo que su exportation adhuc require. Punctos blocante impedi le exportation EPUB; le alteres merita un reguardo ante publicar. Nihil es cambiate hic.
 3193	Le publication es preste pro exportar.
 3194	{0} · {1}: {2}
 3195	Resolver seligite
 3196	Pannello de publication
-3197	{0} · {1} · capitulos: {2}. Monstrate ab le revision applicate; schizzos pendente: {3}. {4}
+3197	{0} · {1} · capitulos: {2}. Monstrate ab le Revision applicate; schizzos pendente: {3}. {4}
 3198	Preparation al publication: {0}
 3199	Publication
 3200	Publication
@@ -232,7 +232,7 @@
 3232	Parametros de penna e marcator
 3233	Largor de linea
 3234	Renominar marcapagina
-3235	Le marcapagina conserva su loco in {0}. Un nomine vacue retorna al texto marcate.
+3235	Le marcapagina conserva su loco in {0}. Si le nomine es vacue, le texto marcate es usate de novo.
 3236	Adder nota
 3237	Tinta
 3238	Etiquetta del pagina
