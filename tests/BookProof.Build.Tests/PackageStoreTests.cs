@@ -27,7 +27,7 @@ public sealed class PackageStoreTests : IDisposable
     public PackageStoreTests()
     {
         Directory.CreateDirectory( Cache );
-        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json" ] ) )
+        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json", "BookProof.slnx.DotSettings" ] ) )
         {
             var destination = Path.Combine( _root.FullName, file );
             Directory.CreateDirectory( Path.GetDirectoryName( destination )! );
@@ -230,7 +230,6 @@ public sealed class PackageStoreTests : IDisposable
     private string PrepareUpstream()
     {
         PackagePair();
-        File.Copy( Path.Combine( Repository.Root, "BookProof.slnx.DotSettings" ), Path.Combine( _root.FullName, "BookProof.slnx.DotSettings" ) );
         var upstream = Path.Combine( _root.FullName, ".bookproof", "module-upstream" );
         Directory.Move( Cache, upstream );
         return upstream;
