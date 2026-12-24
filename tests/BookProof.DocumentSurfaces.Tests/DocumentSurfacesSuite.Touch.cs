@@ -30,6 +30,10 @@ public sealed partial class DocumentSurfacesSuite
             } );
             await HoldAsync( window, Middle( text, window, "more" ) );
             Assert.Equal( 0, clicks );
+            Assert.Equal( "more", text.SelectedText );
+            // Dismiss the Fluent copy menu so the following tap reaches the text.
+            text.ContextFlyout?.Hide();
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             Tap( window, Middle( text, window, "Two" ) );
             Assert.Equal( 1, clicks );
         }
