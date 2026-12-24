@@ -13,54 +13,54 @@
 3313	Kaca sumber
 3314	Tandha teks
 3315	Garis ngisor
-3316	Ciutake margin cathetan
+3316	Ciyutake margin cathetan
 3317	Ambakake margin cathetan
-3318	Buka sumber daya teks kanggo nambah bookmark.
+3318	Bukak sumber daya teks kanggo nambah bookmark.
 3319	Iki bab pisanan ing buku.
 3320	Iki bab pungkasan ing buku.
-3321	Buka dhisik tampilan maca dokumen.
+3321	Bukak dhisik tampilan maca dokumen.
 3322	Pilih bookmark.
 3323	Pilih anotasi.
-3324	Pilih dhisik teks sing arep dianotasi.
+3324	Pilih teks sing arep dianotasi dhisik.
 3325	Ora ana kaca sumber sabanjure ing buku.
 3326	Ora ana kaca sumber sadurunge ing buku.
-3327	Buku iki ora duwe daptar kaca lan tetenger kaca.
+3327	Buku iki ora duwe dhaptar kaca lan tetenger kaca.
 3328	Kaca kanthi label {1}: {0}
 3329	Kaca sumber {0} · {1} saka {2}
 3330	Kaca sumber owah; pilih maneh kacane.
-3331	Daptar pustaka
+3331	Dhaptar pustaka
 3332	Irah-irahan
-3333	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, ing kursor ing {1} minangka sawijining editan sing bisa diwurungake.
-3334	Entri: {0} · sitasi kanthi link: {1}
-3335	Sitasi kanthi link sing ora disertakake amarga tekse wis ora ana ing urutan maca (spine) buku: {0}.
+3333	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, ing kursor ing {1} minangka siji editan sing bisa diwurungake.
+3334	Entri: {0} · sitasi sing kasambung: {1}
+3335	Sitasi kasambung sing ora disertakake amarga tekse wis ora ana ing urutan maca (spine) buku: {0}.
 3336	Entri
 3337	… lan {0} entri liyane.
-3338	Sisipake daptar pustaka
-3339	Daptar pustaka disisipake ing draf; entri: {0}.
-3340	Dokumen utawa kursor owah nalika dialog daptar pustaka kabukak, mula ora ana sing disisipake.
-3341	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, sawise blok pungkasan {1} minangka sawijining owahan sing bisa diwurungake.
-3342	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, ing dokumen anyar sawise {1} minangka sawijining owahan sing bisa diwurungake.
-3343	Daptar pustaka disisipake ing {1}; entri: {0}.
+3338	Sisipake dhaptar pustaka
+3339	Dhaptar pustaka disisipake ing draf; entri: {0}.
+3340	Dokumen utawa kursor owah nalika dialog dhaptar pustaka kabukak, mula ora ana sing disisipake.
+3341	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, sawise blok pungkasan {1} minangka siji owahan sing bisa diwurungake.
+3342	Nyisipake rekaman sing disitasi lan sing disertakake kanthi eksplisit, dirender nganggo {0}, ing dokumen anyar sawise {1} minangka siji owahan sing bisa diwurungake.
+3343	Dhaptar pustaka disisipake ing {1}; entri: {0}.
 3344	Tingkat irah-irahan
 3345	Irah-irahan {0}
 3346	Panggonan
 3347	Ing kursor
 3348	Ing pungkasan buku
 3349	Ing dokumen dhewe
-3350	Setelan iki disimpen bareng proyek. Gunakake Segerake sitasi kanggo nrapake owahan ing daptar pustaka gaweyan sing wis ana lan nganyari sitasine ing langkah sing padha.
+3350	Setelan iki disimpen bareng proyek. Gunakake Segerake sitasi kanggo nrapake owahan ing dhaptar pustaka gaweyan sing wis ana lan nganyari sitasine ing langkah sing padha.
 3351	Sertakake uga rekaman iki sanajan ora disitasi
-3352	Sambungake sitasi utawa pilih rekaman ing Setelan daptar pustaka dhisik.
-3353	Selehake kursor ing bab sing ana ing urutan maca buku, utawa pilih panggonan liya ing Setelan daptar pustaka.
+3352	Sambungake sitasi utawa pilih rekaman ing Setelan dhaptar pustaka dhisik.
+3353	Selehake kursor ing bab sing ana ing urutan maca buku, utawa pilih panggonan liya ing Setelan dhaptar pustaka.
 3354	Format sitasi: {0}. {1} Iki ditemtokake gaya proyek {2}; pilih gaya liya ing Gaya sitasi kanggo ngowahi.
 3355	Sitasi mlebu ing cathetan sikil.
 3356	Sitasi tetep ing teks.
-3357	{0} ora nemtokake daptar pustaka, mula Sisipake daptar pustaka ditolak sasuwene iku dadi gaya proyek.
+3357	{0} ora nemtokake dhaptar pustaka, mula Sisipake dhaptar pustaka ditolak sasuwene iku dadi gaya proyek.
 3358	Panggonan: {0}
 3359	Gunakake setelan
-3360	Setelan daptar pustaka disimpen ing proyek. Buku ora owah nganti digunakake Sisipake daptar pustaka utawa Segerake.
+3360	Setelan dhaptar pustaka disimpen ing proyek. Buku ora owah nganti digunakake Sisipake dhaptar pustaka utawa Segerake.
 3361	Telusuri gaya
 3362	Gaya sitasi
-3363	Ora ana gaya sing cocok karo panelusuran.
+3363	Ora ana gaya sing cocog karo panelusuran.
 3364	Impor file CSL…
 3365	File gaya ora bisa digunakake: {0}
 3366	{0} (diimpor)
@@ -82,21 +82,21 @@
 3382	Gaya gawan wis owah wiwit dipilih proyek (versi sing disimpen {0}). Yen digunakake maneh, versi saiki sing disimpen.
 3383	Pratinjau ngrender saben bagean gaya sing digunakake.
 3384	Pratinjau nyebut bagean sing ora dirender ({0}):
-3385	Pilih gaya kanggo ndeleng pratinjau sitasi lan daptar pustaka.
+3385	Pilih gaya kanggo ndeleng pratinjau sitasi lan dhaptar pustaka.
 3386	Sitasi ing buku ({0} pisanan saka {1})
-3387	Buku durung duwe sitasi kanthi link; daptar pustaka nampilake rekaman pustaka sing pisanan.
+3387	Buku durung duwe sitasi sing kasambung; dhaptar pustaka nampilake rekaman pustaka sing pisanan.
 3388	Proyek ora duwe referensi kanggo pratinjau.
-3389	Gaya iki ora nemtokake daptar pustaka.
+3389	Gaya iki ora nemtokake dhaptar pustaka.
 3390	Pratinjau ora bisa dirender: {0}
 3391	Gunakake gaya
 3392	Gaya sitasi proyek saiki {0}. Teks sitasi ing buku ora owah.
-3393	Ngrender maneh sitasi sing digawe BookProof lan daptar pustaka gaweyan nganggo {0} ({1}), miturut urutan maca buku saiki, supaya nomer, posisi lan akhiran taune manut buku. Teks sitasi kanthi link lan sitasi gaweyan sing wis panjenengan edit tetep kaya sing ditulis. Ora ana sing owah nganti panyegeran ditrapake, minangka sawijining editan sing bisa diwurungake.
+3393	Ngrender maneh sitasi sing digawe BookProof lan dhaptar pustaka gaweyan nganggo {0} ({1}), miturut urutan maca buku saiki, supaya nomer, posisi lan akhiran taune manut buku. Teks sitasi sing kasambung lan sitasi gaweyan sing wis panjenengan edit tetep kaya sing ditulis. Ora ana sing owah nganti panyegeran ditrapake, minangka siji editan sing bisa diwurungake.
 3394	Owahan: {0}; dokumen: {1}.
-3395	Sitasi lan daptar pustaka gaweyan wis cocok karo gaya proyek lan urutan maca buku.
+3395	Sitasi lan dhaptar pustaka gaweyan wis cocog karo gaya proyek lan urutan maca buku.
 3396	Sitasi {0} · {1}#{2}
-3397	Entri daptar pustaka {0} · {1}#{2}
-3398	Basa daptar pustaka · {0}#{1}
-3399	Irah-irahan daptar pustaka · {0}#{1}
+3397	Entri dhaptar pustaka {0} · {1}#{2}
+3398	Basa dhaptar pustaka · {0}#{1}
+3399	Irah-irahan dhaptar pustaka · {0}#{1}
 3400	Nomer cathetan kanggo sitasi {0} · {1}#{2}
 3401	Sitasi {0} pindhah menyang cathetan sikil · {1}#{2}
 3402	Sitasi {0} pindhah saka cathetan sikil menyang teks · {1}#{2}
@@ -104,16 +104,16 @@
 3404	Sawise: {0}
 3405	(ora ana)
 3406	Dijaga kaya sing ditulis
-3407	Saben sitasi gaweyan lan daptar pustaka bisa disegerake.
-3408	Teks kanthi link ing {0}#{1} tetep “{2}”; gaya ngrender “{3}”.
+3407	Saben sitasi gaweyan lan dhaptar pustaka bisa disegerake.
+3408	Teks sing kasambung ing {0}#{1} tetep “{2}”; gaya ngrender “{3}”.
 3409	Sitasi gaweyan ing {0}#{1} wis diedit dadi “{2}” lan tetep; gaya ngrender “{3}”.
-3410	Sitasi gaweyan ing {0}#{1} ana ing njero teks sitasi kanthi link lan tetep “{2}”; gaya ngrender “{3}”.
+3410	Sitasi gaweyan ing {0}#{1} ana ing njero teks sitasi sing kasambung lan tetep “{2}”; gaya ngrender “{3}”.
 3411	Gaya ora ngrender teks kanggo {0}#{1}, sing tetep kaya sing ditulis.
-3412	Daptar pustaka gaweyan ing {0}#{1} ngemot konten liya saliyane entri gaweyane lan tetep kaya sing ditulis.
-3413	Daptar pustaka gaweyan ing {0}#{1} ora diwiwiti nganggo irah-irahan teks polos, mula irah-irahane “{2}” tetep kaya sing ditulis, dudu “{3}” sing disimpen.
+3412	Dhaptar pustaka gaweyan ing {0}#{1} ngemot konten liya saliyane entri gaweyane lan tetep kaya sing ditulis.
+3413	Dhaptar pustaka gaweyan ing {0}#{1} ora diwiwiti nganggo irah-irahan teks polos, mula irah-irahane “{2}” tetep kaya sing ditulis, dudu “{3}” sing disimpen.
 3414	Cathetan sikil saka sitasi gaweyan ing {0}#{1} ngemot luwih saka sitasi “{2}” lan tetep kaya sing ditulis; gaya ngrender “{3}” ing teks.
 3415	Trapake panyegeran
-3416	Sitasi lan entri daptar pustaka sing disegerake: {0}; dokumen: {1}.
+3416	Sitasi lan entri dhaptar pustaka sing disegerake: {0}; dokumen: {1}.
 3417	Segerake ngowahi Revisi. Pilih dokumen Revisi; Asli lan PDF mung diwaca.
 3418	Impor pustaka bibliografi kasedhiya ing aplikasi desktop.
 3419	Pustaka lokal
@@ -140,12 +140,12 @@
 3440	Teks sitasi “{0}” ing {1}. Teks ora ditulis maneh.
 3441	edisi {0}
 3442	Ora ana sitasi sing disambungake ing proyek iki.
-3443	Copot link
+3443	Copot sambungan
 3444	Sitasi ing pilihan
 3445	Sitasi ing dokumen iki
 3446	Kabeh sitasi ing buku
-3447	Copot link
-3448	Mung link menyang rekaman pustaka sing dicopot. Teks sitasi, daptar pustaka, cathetan, ID lan rekaman tetep kaya saiki.
+3447	Copot sambungan
+3448	Mung link menyang rekaman pustaka sing dicopot. Teks sitasi, dhaptar pustaka, cathetan, ID lan rekaman tetep kaya saiki.
 3449	Link sitasi sing bakal dicopot: {0}.
 3450	Link sitasi sing dicopot: {0}; teks ora owah.
 3451	Rekaman sing disitasi, miturut urutan
@@ -156,7 +156,7 @@
 3456	Pindhah mudhun
 3457	Copot
 3458	Tambah
-3459	Pilihan iki ora nuduhake siji sitasi kanthi link. Pilih sitasine, utawa sambungake teks nganggo Sambungake sing ana.
+3459	Pilihan iki ora nuduhake siji sitasi sing kasambung. Pilih sitasine, utawa sambungake teks nganggo Sambungake sing ana.
 3460	“{0}” dianyari; rekaman sing disitasi: {1}; teks ora owah.
 3461	Ing kursor ing {0}. Sitasi dirender nganggo basa “{1}” saka tekse.
 3462	Teks sing dipilih: “{0}”
@@ -187,15 +187,15 @@
 3487	Sitasi: {0}
 3488	Ora disitasi
 3489	Maca sumber proyek…
-3490	Ora ana sumber sing cocok karo panelusuran.
+3490	Ora ana sumber sing cocog karo panelusuran.
 3491	Sitasi sumber iki…
 3492	Edit sitasi…
 3493	Nyopot link antarane sitasi lan sumbere. Teks buku tetep padha.
-3494	Daptar pustaka
-3495	Daptar pustaka gaweyan ana ing {0}.
-3496	Buku ora duwe daptar pustaka gaweyan.
-3497	Menyang daptar pustaka
-3498	Daptar pustaka ing {0} dibukak.
+3494	Dhaptar pustaka
+3495	Dhaptar pustaka gaweyan ana ing {0}.
+3496	Buku ora duwe dhaptar pustaka gaweyan.
+3497	Menyang dhaptar pustaka
+3498	Dhaptar pustaka ing {0} dibukak.
 3499	Jupuk tetenger referensi saka lapisan teks pindaian, bandhingake saben siji karo kaca pindaiane, banjur verifikasi utawa koreksi. Label sing diamati lan disimpulake tetep durung dikonfirmasi nganti panjenengan verifikasi; pindaian dhewe mung diwaca.
 3500	Skema referensi
 3501	Temtokake dhisik skema kanggo pindaian: jeneng lan prefiks sing dicetak sadurunge angkane (A, B), utawa tanpa prefiks kanggo nomer kaca cetak edisi iku.
@@ -226,7 +226,7 @@
 3526	{0}: “{1}”
 3527	durung duwe panggonan ing teks
 3528	panggonane ing teks ilang
-3529	Diimpor saka {0}: ditambah {1}, wis dijupuk {2}, cocok karo panggonan sing wis ana {3}, konflik {4}, durung duwe panggonan {5}.
+3529	Diimpor saka {0}: ditambah {1}, wis dijupuk {2}, cocog karo panggonan sing wis ana {3}, konflik {4}, durung duwe panggonan {5}.
 3530	Label skema iki ora bisa dibedakake saka angka biasa ing pindaian; tambah ing kaca pindaiane.
 3531	Pindaian ora duwe lapisan teks kanggo maca tetenger; tambah label ing kaca pindaiane.
 3532	{0} wis diverifikasi karo pindaian.
@@ -249,7 +249,7 @@
 3549	Pilihan bilah status ora disimpen: proyek iki ngemot setelan tampilan referensi saka versi BookProof sing luwih anyar.
 3550	Tampilake label referensi ing sandhinge teks ing Kode lan Desain
 3551	Pilihan nampilake label ing sandhinge teks ora disimpen: proyek iki ngemot setelan tampilan referensi saka versi BookProof sing luwih anyar.
-3552	Tulis uga skema minangka daptar kaca EPUB (mung panomeran kaca saka siji edisi sumber)
+3552	Tulis uga skema minangka dhaptar kaca EPUB (mung panomeran kaca saka siji edisi sumber)
 3553	Ekspor EPUB nganggo referensi…
 3554	Ora ana skema referensi sing dipilih sing maca “{0}” minangka label utawa rentang.
 3555	Ketemu {0}, ambigu {1}, ora jangkep {2}, durung duwe panggonan {3}, ilang {4}.
@@ -261,7 +261,7 @@
 3561	Ing pilihan: {0}
 3562	Ora ana koordinat referensi sing ngemot pilihan.
 3563	Temtokake dhisik skema referensi ing Koordinat sumber.
-3564	Buku utawa sistem referensine owah nalika lokator referensi kabukak. Buka maneh.
+3564	Buku utawa sistem referensine owah nalika lokator referensi kabukak. Bukak maneh.
 3565	Nampilake {0} ing {1}.
 3566	“{0}” ({1})
 3567	Pilih teks ing revisi sadurunge mbukak lokator referensi kanggo ngutip bareng lokatore.
@@ -269,13 +269,13 @@
 3569	Ora ana koordinat {0} sing ngemot pilihan.
 3570	Ora ana skema sing dipilih sing duwe koordinat kanggo pilihan iki, mula ora ana lokator sing bisa disalin.
 3571	{0} disalin
-3572	Salinan EPUB diekspor; tetenger referensi {1}: {0}, ing daptar kaca: {2}. Proyek lan revisine ora owah.
+3572	Salinan EPUB diekspor; tetenger referensi {1}: {0}, ing dhaptar kaca: {2}. Proyek lan revisine ora owah.
 3573	Tetenger sing wis ana ing buku dijaga lan ora ditulis maneh: {0}.
 3574	Koordinat tanpa panggonan ing teks sing ora disertakake: {0}; label mbaleni utawa ora mesthi sing tanpa semantik kaca: {1}; tetenger ing wiwitan elemene: {2}.
-3575	Buku wis duwe daptar kaca utawa tetenger kaca, sing dijaga; referensi mung dadi tetenger sing bisa diwaca.
-3576	{0} iku kanonik kanggo karyane, dudu panomeran kaca saka siji edisi, mula ora ana daptar kaca sing ditulis.
-3577	Buku ora duwe dokumen navigasi, mula ora ana daptar kaca sing ditulis.
-3578	Bandhingake referensi kanonik kaya 1094a1 utawa A19 ing revisi, asli lan pindaian. Label sing padha saka siji skema cocok langsung; skema liya mung digayuh liwat padanan sing wis panjenengan konfirmasi, ora tau saka teks sing mirip. Cocokan sing ilang, mbaleni, ora mesthi, siji-menyang-akeh lan konflik didhaptar, ora dikira-kira. Nampilake cocokan mung mindhah panel sumbere.
+3575	Buku wis duwe dhaptar kaca utawa tetenger kaca, sing dijaga; referensi mung dadi tetenger sing bisa diwaca.
+3576	{0} iku kanonik kanggo karyane, dudu panomeran kaca saka siji edisi, mula ora ana dhaptar kaca sing ditulis.
+3577	Buku ora duwe dokumen navigasi, mula ora ana dhaptar kaca sing ditulis.
+3578	Bandhingake referensi kanonik kaya 1094a1 utawa A19 ing revisi, asli lan pindaian. Label sing padha saka siji skema cocog langsung; skema liya mung digayuh liwat padanan sing wis panjenengan konfirmasi, ora tau saka teks sing mirip. Cocogan sing ilang, mbaleni, ora mesthi, siji-menyang-akeh lan konflik didhaptar, ora dikira-kira. Nampilake cocogan mung mindhah panel sumbere.
 3579	Sumber sing dibandhingake
 3580	Pindaian
 3581	Bandhingake

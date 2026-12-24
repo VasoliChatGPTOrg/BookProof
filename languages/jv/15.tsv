@@ -37,14 +37,14 @@
 4237	Atribut gambar dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
 4238	Tabel dianyari ing draf aktif. “Wurungake” mulihake isi lan struktur sadurunge.
 4239	Sumber, pilihan utawa profil validasi owah. Bukak maneh editor tabel kanggo isi saiki.
-4240	Perataan gambar wis ditrapake.
+4240	Pangrataan gambar wis ditrapake.
 4241	Referensi silang menyang {0} ditambahake ing draf.
 4242	Katrangan wis ditrapake.
-4243	Buku iki ora nduweni gambar sing ana katrangane, mula ora ana sing bisa didaptar.
-4244	Gambar kanthi katrangan sing bakal didaptar miturut urutan maca: {0}.
-4245	Gambar kanthi katrangan sing bakal didaptar miturut urutan maca: {0}. Sing ora nduweni pengenal unik lan bakal didaptar tanpa link: {1}.
+4243	Buku iki ora nduweni gambar sing ana katrangane, mula ora ana sing bisa didhaptar.
+4244	Gambar kanthi katrangan sing bakal didhaptar miturut urutan maca: {0}.
+4245	Gambar kanthi katrangan sing bakal didhaptar miturut urutan maca: {0}. Sing ora nduweni pengenal unik lan bakal didhaptar tanpa link: {1}.
 4246	{0}. {1}  ({2})
-4247	Daptar gambar wis digawe. Gambar: {0}.
+4247	Dhaptar gambar wis digawe. Gambar: {0}.
 4248	Konteks tetenger kaca owah nalika editor kabukak. Suntingan sing luwih anyar tetep dijaga.
 4249	Tetenger kaca dianyari; teks lan spasi antarane tembung tetep dijaga.
 4250	Sumber utawa kursor owah nalika jangkar lagi dijenengi; ora ana sing disisipake.
@@ -53,22 +53,22 @@
 4253	Dokumen sing cathetan sikile dinomeri ulang: {0}.
 4254	Copot cathetan sikil
 4255	Busak tabel sing dipilih, kalebu larik lan katrangane?
-4256	Struktur daptar dianyari ing draf bebarengan. Bisa diwurungake; trapake kanggo netepake.
+4256	Struktur dhaptar dianyari ing draf bebarengan. Bisa diwurungake; trapake kanggo netepake.
 4257	Bukak PDF pindaian lan kalibrasi kacane sadurunge nggunakake kaca PDF kanggo tetenger.
 4258	Kaca PDF {0} ora nduweni label cetak sing wis dikalibrasi; kalibrasi dhisik sadurunge nyisipake tetenger saka kaca kuwi.
 4259	Ana sawetara label cetak sing nuduhake kaca PDF {0}; pilih labele ing editor tetenger wae.
 4260	Copot gambar sing dipilih saka dokumen iki? File gambar tetep ana ing buku.
 4261	Busak tabel
 4262	Sisipake katrangan
-4263	Daptar gambar
+4263	Dhaptar gambar
 4264	Copot gambar
 4265	Gambar sing dipilih wis dicopot
 4266	Tabel sing dipilih wis dibusak
 4267	Pamedhot tematik disisipake ing draf; “Wurungake” nyopot pamedhot iki bebarengan karo pamisahan paragraf yen ana.
-4268	Daptar poin
-4269	Daptar anomer
-4270	Tambah inden item daptar
-4271	Kurangi inden item daptar
+4268	Dhaptar poin
+4269	Dhaptar anomer
+4270	Tambah inden item dhaptar
+4271	Kurangi inden item dhaptar
 4272	Cathetan pungkasan
 4273	Pamedhot tematik
 4274	Tambah nomer kaca cetak kanthi otomatis
@@ -120,22 +120,22 @@
 4320	Buwang kabeh versi
 4321	Tandha draf tegese suntingan sumber durung ditrapake. “Trapake” netepake saben draf Revisi sing ngenteni, kalebu CSS lan tab sing ora aktif, sawise validasi. “Simpen” nulis proyek; “Ekspor” nulis salinan Revisi. Nrapake draf ora nyimpen proyek.
 4322	Bukak sumber Revisi
-4323	ana kesalahan sintaksis
-4324	ora ana kesalahan sintaksis
+4323	ana kaluputan sintaksis
+4324	ora ana kaluputan sintaksis
 4325	Duplikat
 4326	Riwayat
 4327	ora ana draf sing ngenteni
 4328	{0} · {1} · Wurungake: {2} · Baleni: {3}
 4329	Draf sumber aktif: {0}
 4330	Ora ana langkah riwayat sing kasedhiya.
-4331	draf kanthi kesalahan sintaksis
+4331	draf kanthi kaluputan sintaksis
 4332	Riwayat sing ditetepake dialangi draf sing durung diputusake.
-4333	Kode lan Desain nganggo siji riwayat draf sing padha kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
+4333	Kode lan Desain nganggo siji riwayat draf sing padha kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, pangganti lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
 4334	Transaksi Revisi sing ditetepake
 4335	kasedhiya
 4336	ora kasedhiya
 4337	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik simpenan lawas sing dibuwang: {3}.
-4338	draf tanpa kesalahan sintaksis
+4338	draf tanpa kaluputan sintaksis
 4339	Jeneng tata letak
 4340	Tata letak nyimpen panel, ukuran lan tampilan sumber. Tata letak disimpen bareng preferensi lan bisa dienggo ing saben proyek.
 4341	Wis ana tata letak kanthi jeneng iki. Nyimpen bakal ngganti tata letak kuwi.
@@ -153,10 +153,10 @@
 4353	Ora ana draf sing ngenteni. Owahan proyek sing wis ditetepake mbokmenawa isih perlu disimpen.
 4354	Durung ana tata letak sing disimpen. Gunakake “Simpen tata letak saiki” kanggo nambah.
 4355	Durung ana ruang kerja panjenengan dhewe. Gunakake “Setel ruang kerja lan pita” kanggo nggawe.
-4356	Ora ana kesalahan sintaksis sing ditemokake. Draf iki isih perlu ditrapake lan kudu diidini profil validasi aktif.
+4356	Ora ana kaluputan sintaksis sing ditemokake. Draf iki isih perlu ditrapake lan kudu diidini profil validasi aktif.
 4357	Bukak draf sing dipilih
 4358	{0} · {1} · {2}:{3}
-4359	Draf sing ngenteni: {0} · kanthi kesalahan sintaksis: {1}
+4359	Draf sing ngenteni: {0} · kanthi kaluputan sintaksis: {1}
 4360	Draf sing ngenteni
 4361	Selehake ing grup sing dipilih
 4362	Proyek wis disimpen
@@ -210,7 +210,7 @@
 4410	Tampilake
 4411	Copot sematan
 4412	Ekspor EPUB gagal: {0}
-4413	Ekspor dialangi: rampungake kesalahan validasi utawa ganti profil kanthi eksplisit.
+4413	Ekspor dialangi: rampungake kaluputan validasi utawa ganti profil kanthi eksplisit.
 4414	Nyimpen proyek gagal: {0}
 4415	Ekspor kamus gagal.
 4416	Ekspor laporan gagal: {0}
@@ -232,7 +232,7 @@
 4432	Zoom {0} · {1}
 4433	Pilih buku utawa PDF kanggo zoom.
 4434	Mbukak input dibatalake amarga sesi saiki owah utawa panulisan file diwiwiti.
-4435	Proyek owah nalika ngonfirmasi panggantian PDF. Bukak maneh.
+4435	Proyek owah nalika ngonfirmasi pangganti PDF. Bukak maneh.
 4436	Revisi kudu EPUB. Sesi saiki ora owah.
 4437	Entenana panulisan file sadurunge mbukak proyek liya.
 4438	Tutup proyek
@@ -277,7 +277,7 @@
 4477	Trapake draf sing valid, validasi, lan ekspor salinan EPUB sing wis ditinjau kanthi kapisah. Iki ora nyimpen proyek.
 4478	Ngekspor…
 4479	Upaya pungkasan gagal: {0} Coba maneh yen wis siyap.
-4480	Draf sing ngenteni ing proyek: {0}, kalebu sing nduweni kesalahan sintaksis: {1}. Bukak “Draf sing ngenteni” kanggo mriksa utawa nuju draf kuwi. “Trapake” ngonfirmasi owahan sumber; “Simpen” nulis proyek.
+4480	Draf sing ngenteni ing proyek: {0}, kalebu sing nduweni kaluputan sintaksis: {1}. Bukak “Draf sing ngenteni” kanggo mriksa utawa nuju draf kuwi. “Trapake” ngonfirmasi owahan sumber; “Simpen” nulis proyek.
 4481	{0} proyek
 4482	Simpen proyek portabel, kanthi nrapake draf sing valid. Ekspor iku tindakan kapisah.
 4483	Proyek iki ora nduweni owahan isi sing ngenteni.
@@ -294,7 +294,7 @@
 4494	Dokumen
 4495	Golek ing EPUB
 4496	Benerake utawa buwang draf sing ora valid ing {0} sadurunge {1}
-4497	Ora ana kesalahan sumber utawa validasi sing ngalangi.
+4497	Ora ana kaluputan sumber utawa validasi sing ngalangi.
 4498	Bukak buku utawa PDF sumber sadurunge nyimpen proyek.
 4499	Bukak revisi lan lakokake Validasi sadurunge ngekspor laporane.
 4500	Panel

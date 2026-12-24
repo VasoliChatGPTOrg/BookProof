@@ -55,7 +55,7 @@
 2755	Orientasi lembar
 2756	Lembar fisik
 2757	Ukuran kaca ing lembar
-2758	Paske karo lembar nggedhekake utawa nyilikake kaca kanthi rata nganti ngebaki area sing bisa dicetak printer. Tampilan lembar lan priksa pracetak nyebut skalane. Ing ukuran nyata ora ana sing diskala.
+2758	Pasake karo lembar nggedhekake utawa nyilikake kaca kanthi rata nganti ngebaki area sing bisa dicetak printer. Tampilan lembar lan priksa pracetak nyebut skalane. Ing ukuran nyata ora ana sing diskala.
 2759	Kaca saben kateren
 2760	Digunakake kateren khusus: cacah kaca sing bisa dipara papat, amarga saben lembar tekuk ngemot patang kaca.
 2761	Ukuran dhasar
@@ -93,11 +93,11 @@
 2793	XPath tingkat 1
 2794	XPath tingkat 2
 2795	XPath tingkat 3
-2796	Maksimal link cadangan daptar isi
-2797	Sumber daptar isi
-2798	Daptar isi sing dicetak
+2796	Maksimal link cadangan dhaptar isi
+2797	Sumber dhaptar isi
+2798	Dhaptar isi sing dicetak
 2799	Ambang link cadangan
-2800	Irah-irahan daptar isi
+2800	Irah-irahan dhaptar isi
 2801	Transliterasi
 2802	Satuan tampilan
 2803	Sambung baris sing pedhot
@@ -107,7 +107,7 @@
 2807	CSS buku ora nyebut setelan cetak iki.
 2808	CSS buku nyebut {0}. Setelan sing ora disetel profil manut nilai iku.
 2809	Lembar gaya sing luwih dawa tinimbang {1} karakter ora melu: {0}.
-2810	Daptar isi lan indeks
+2810	Dhaptar isi lan indeks
 2811	Sampul lan metadata
 2812	CSS lan gaya
 2813	Diagnostik
@@ -131,7 +131,7 @@
 2831	Jaga kategori iki nalika pita cetak liyane dibukak
 2832	Mung setelan sing diowahi
 2833	Ora ana buku sing kabukak, mula setelan mung manut piranti lan default.
-2834	Ora ana setelan cetak sing cocok.
+2834	Ora ana setelan cetak sing cocog.
 2835	Kaca buku lumaku saka tengen ngiwa, mula dijilid ing pinggir tengen, kajaba profil nyetel pinggire.
 2836	Baleni owahan setelan cetak
 2837	Baleni owahan setelan cetak: {0}
@@ -190,7 +190,7 @@
 2890	Sisih kertas
 2891	Kertas
 2892	Skala
-2893	Paske karo kertas
+2893	Pasake karo kertas
 2894	Cetak
 2895	Ora ana printer sing kasedhiya ing kene. Ekspor PDF nyimpen cetakan sing padha ing file, sing bisa dicetak program apa wae.
 2896	Takon printer apa sing ditawakake…
@@ -215,9 +215,9 @@
 2915	{0} Cetakan ora nggunakake file font buku iki lan nata tekse nganggo font cadangan.
 2916	File font “{0}” saka buku ora bisa digunakake: rusak, dienkripsi, utawa jinis sing ora didhukung BookProof. Cetakan nata tekse nganggo font cadangan.
 2917	File font “{0}” saka buku ora nyebut hak panempelan sing bisa diwaca BookProof. Cetakan nggunakake font iku tanpa mesthekake yen lisensine ngidini panempelan.
-2918	Entri daptar isi “{0}” ora nuju panggonan ing buku cetak; ora duwe kaca.
-2919	Saringan daptar isi “{0}” dudu ekspresi reguler sing bisa digunakake; ora ana entri sing disingkirake.
-2920	Label kaca ing daptar isi cetak ora bisa ajeg: kaca sing disebut sawetara entri bisa beda saka kaca sing dituju.
+2918	Entri dhaptar isi “{0}” ora nuju panggonan ing buku cetak; ora duwe kaca.
+2919	Saringan dhaptar isi “{0}” dudu ekspresi reguler sing bisa digunakake; ora ana entri sing disingkirake.
+2920	Label kaca ing dhaptar isi cetak ora bisa ajeg: kaca sing disebut sawetara entri bisa beda saka kaca sing dituju.
 2921	{0} wis teks Unicode; enkoding input {1} ora ditrapake.
 2922	{0} ora bisa diwaca minangka {1}; dicetak miturut deklarasine dhewe.
 2923	Profil mateni panempelan utawa subset font. PDF tetep nempelake subset font sing digunakake.
@@ -254,7 +254,7 @@
 2954	Dhuwur baris ing {1} sing ora bisa dibandhingake karo dhuwur baris minimal lan dijaga kaya sing ditulis: {0}.
 2955	Deklarasi singkatan ing {1} sing tetep duwe werna, amarga saringan werna ora njupuk werna saka singkatan sing ora dijabarake: {0}.
 2956	{0}, baris {1}
-2957	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing kabeh buku.
+2957	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing buku wutuh.
 2958	Tata letak cetak ora bisa nggambar gambar {0}.
 2959	{0} ora bisa dimuat ing tata letak cetak; sing ngrujuk mrana dicetak tanpa sumber daya iku.
 2960	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.
@@ -265,7 +265,7 @@
 2965	Urutan maca ndhaptar {0}, sing ora ana ing buku; ora dicetak.
 2966	Prasetel margin “{0}” ora dingerteni; kaca nggunakake margin “{1}”.
 2967	Geseran ganjil/genep mindhah teks {0:0.#} pt ngliwati garis kethokan; margin iku dicetak nol.
-2968	Daptar isi
+2968	Dhaptar isi
 2969	Indeks
 2970	Cathetan
 2971	Ekspresi wiwitan maca “{0}” ora milih elemen apa wae; PDF dibukak ing kaca pisanan.
@@ -285,7 +285,7 @@
 2985	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Proyek asli dilindhungi supaya ora ditimpa.
 2986	Dandani draf sumber sing ora valid sadurunge ngedit konten iki.
 2987	Konflik draf ing {0}; muat maneh utawa buwang draf.
-2988	Riwayat draf wis ora cocok karo sumber.
+2988	Riwayat draf wis ora cocog karo sumber.
 2989	{0} duwe draf sing ora valid. Dandani utawa buwang sadurunge Revisi diowahi; draf sing valid ditetepake bareng owahan iku.
 2990	Tinta wis owah; coba maneh.
 2991	Manifes proyek ora valid.
@@ -293,8 +293,8 @@
 2993	Buku ilang: {0}
 2994	Ora ana buku ing sisih iku sing bisa dicopot.
 2995	Dudu proyek BookProof.
-2996	Buka buku dhisik.
-2997	Buka EPUB revisi dhisik.
-2998	Buka revisi dhisik.
+2996	Bukak buku dhisik.
+2997	Bukak EPUB revisi dhisik.
+2998	Bukak revisi dhisik.
 2999	Revisi, draf utawa profil owah. Gawe pratinjau optimalisasi maneh.
 3000	Cakupan bandhingan proyek ora didhukung. Proyek ora dibukak lan ora diowahi.

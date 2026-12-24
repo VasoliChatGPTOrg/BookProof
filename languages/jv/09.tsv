@@ -35,8 +35,8 @@
 2435	Jaga gaya sumber
 2436	Jarak cetak sawise
 2437	Jarak cetak sadurunge
-2438	Deteksi daptar isi
-2439	Panggonan daptar isi
+2438	Deteksi dhaptar isi
+2439	Panggonan dhaptar isi
 2440	Transliterasi
 2441	Sambung baris pedhot
 2442	Kaca adhep-adhepan
@@ -59,10 +59,10 @@
 2459	Tambah aturan
 2460	Pinggir
 2461	Bandhingake owahan
-2462	Daptar isi
+2462	Dhaptar isi
 2463	Sampul
 2464	CSS
-2465	Copot tandha hubung
+2465	Sambung tembung pedhot
 2466	Bab
 2467	Irah-irahan
 2468	Inden
@@ -112,7 +112,7 @@
 2512	Cerminake ing kaca adhep-adhepan
 2513	Buku cermin
 2514	Sedheng
-2515	Ciut
+2515	Ciyut
 2516	Normal
 2517	Ndhuwur / tengen utawa njaba / ngisor / kiwa utawa njero. Pakulinan kanthi jeneng, dudu standar kertas: enem sing pisanan padha karo galeri margin Word.
 2518	Office 2003
@@ -175,7 +175,7 @@
 2575	Impor metadata saka file OPF…
 2576	Metadata cetak diimpor saka {0}: {1}.
 2577	Cetakan ora bisa nggunakake nilai saka: {0}.
-2578	Perataan
+2578	Pangrataan
 2579	Isi teks alternatif sing ilang saka metadata gambar
 2580	Geseran mburi nyamping
 2581	Kalibrasi printer kanggo sisih mburi: cetak lembar uji, ukur sepira geseran sisih mburi saka sisih ngarep, banjur lebokake jarak kosok baline. Nilai positif mindhah nengen lan mudhun miturut cetakan sisih mburi.

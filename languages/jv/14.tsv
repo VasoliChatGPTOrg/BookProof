@@ -6,8 +6,8 @@
 3906	Nyalin teks Asli menyang revisi (Asli → Revisi); Asli ora tau owah.
 3907	Pulihake teks asli
 3908	Wis ditinjau
-3909	Gandhengake gulungan Kode lan Desain
-3910	Gandhengake area tampilan ing njero sumber iki. Ngowahi preferensi iki njaga posisi loro-lorone.
+3909	Sambungake gulungan Kode lan Desain
+3910	Sambungake area tampilan ing njero sumber iki. Ngowahi preferensi iki njaga posisi loro-lorone.
 3911	Sinkron
 3912	{0} · {1}. {2}
 3913	“Sinkronake saiki” nglarasake saka panel aktif. Panel sing ora dilebokake tetep mandhiri.
@@ -40,7 +40,7 @@
 3940	Bandhingake teks utama lan cathetan sikil
 3941	Owahan katon pisanan
 3942	Owahan katon pungkasan
-3943	Ora ana owahan sing cocok karo saringan saiki.
+3943	Ora ana owahan sing cocog karo saringan saiki.
 3944	Bukak asli lan revisi kanggo mbandhingake isi.
 3945	Pulihake teks asli kanggo owahan sing dipilih
 3946	Pilih owahan sing katon dhisik.
@@ -68,7 +68,7 @@
 3968	Owahan {0} dilewati; tetep durung ditinjau lan buku ora owah.
 3969	Owahan sing dipilih ora nduweni kaputusan sing bisa dibusak.
 3970	Owahan {0} dadi durung diputusake maneh; buku njaga kabeh suntingan.
-3971	Pilih siji utawa luwih owahan ing daptar Owahan; Ctrl utawa Shift nambah pilihan.
+3971	Pilih siji utawa luwih owahan ing dhaptar Owahan; Ctrl utawa Shift nambah pilihan.
 3972	Bukak buku loro-lorone lan entenana nganti bandhingan rampung sadurunge ngekspor laporan tinjauan.
 3973	Tipografi seragam
 3974	Bukak Bandhingake kanggo nganggo tipografi seragam ing panel Desain loro-lorone.
@@ -83,7 +83,7 @@
 3983	Entri ruang kerja “{0}” ora valid.
 3984	Ruang kerja iki ora nampilake tab pita.
 3985	Ruang kerja iki kabukak ing tab “{0}”, sing ora ditampilake.
-3986	Tata letak ruang kerja iki ora cocok karo jinis garapane.
+3986	Tata letak ruang kerja iki ora cocog karo jinis garapane.
 3987	Ruang kerja, tab pita utawa grup mbutuhake jeneng paling dawa {0} karakter.
 3988	Trapake draf
 3989	Resiki HTML
@@ -103,7 +103,7 @@
 4003	Struktur
 4004	Tabel
 4005	Profil
-4006	Entri daptar isi
+4006	Entri dhaptar isi
 4007	Referensi
 4008	Hyperlink
 4009	Edit CSS
@@ -111,7 +111,7 @@
 4011	Cakupan sumber
 4012	Trapake sing dipilih
 4013	Trapake kabeh
-4014	Edit daptar isi
+4014	Edit dhaptar isi
 4015	Urutan spine
 4016	Basa buku
 4017	Sampul
@@ -126,9 +126,9 @@
 4026	Basa pilihan
 4027	Tambah tembung
 4028	Lirwakake
-4029	Daptar pangganti…
+4029	Dhaptar pangganti…
 4030	Koreksi otomatis
-4031	Benerake kesalahan OCR
+4031	Benerake kaluputan OCR
 4032	Normalake tipografi
 4033	Reresik
 4034	Opsi…
@@ -147,7 +147,7 @@
 4047	Wates blok
 4048	Format langsung
 4049	Beda OCR
-4050	Panel telusuran
+4050	Panel panelusuran
 4051	Telusuri
 4052	Panel liyane
 4053	Panyuntingan
@@ -192,8 +192,8 @@
 4092	{0} · saiki
 4093	Ruang kerja: {0}. Tata letak: {1}.
 4094	Tambah sitasi
-4095	Daptar pustaka
-4096	Setelan daptar pustaka
+4095	Dhaptar pustaka
+4096	Setelan dhaptar pustaka
 4097	Gaya sitasi
 4098	Edit sitasi
 4099	Sambungake sing ana
@@ -230,9 +230,9 @@
 4130	Referensi: {0} · Cathetan: {1} · Referensi mlebu: {2}
 4131	Teks alternatif (kosong kanggo gambar hiasan)
 4132	Deskripsi (title)
-4133	Pilih gambar sing wis ana utawa impor file PNG, JPEG, GIF utawa WebP. Setel teks alternatif, dimensi opsional lan deskripsi title. Gambar sing wis kadaptar nganggo draf lan riwayat “Wurungake” bebarengan.
+4133	Pilih gambar sing wis ana utawa impor file PNG, JPEG, GIF utawa WebP. Setel teks alternatif, dimensi opsional lan deskripsi title. Gambar sing wis kadhaptar nganggo draf lan riwayat “Wurungake” bebarengan.
 4134	Dhuwur ing piksel (kosong kanggo otomatis)
-4135	Ngimpor utawa ndaptar gambar nganyari manifes EPUB lan nrapake draf valid sing ngenteni minangka langkah kapisah sing bisa diwurungake. Draf sing ora valid ngalangi impor lan tetep wutuh.
+4135	Ngimpor utawa ndhaptar gambar nganyari manifes EPUB lan nrapake draf valid sing ngenteni minangka langkah kapisah sing bisa diwurungake. Draf sing ora valid ngalangi impor lan tetep wutuh.
 4136	Amba ing piksel (kosong kanggo otomatis)
 4137	Impor file gambar
 4138	Indeks ing {0} wis ngemot istilah iki kanthi cacah lokator {1}; panggonan iki dadi lokator sabanjure.
@@ -255,7 +255,7 @@
 4155	Nomeri ulang
 4156	Jangkar
 4157	Referensi silang
-4158	Perataan gambar
+4158	Pangrataan gambar
 4159	Entri indeks
 4160	Gabung sel
 4161	Nomeri ulang cathetan sikil

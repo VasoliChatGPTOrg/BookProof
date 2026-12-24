@@ -21,7 +21,7 @@
 621	Aktifake lempitan XML/CSS
 622	Manut CSS buku
 623	Font
-624	Soroti tag XML / kurung CSS sing cocok
+624	Soroti tag XML / kurung CSS sing cocog
 625	Kolom inden · Tab / Shift+Tab ngedit draf
 626	Rata kiwa-tengen
 627	Monospace
@@ -35,15 +35,15 @@
 635	Monospace
 636	Pamaca milih ukuran, jarak lan jembare teks tanpa ngowahi siji bita wae ing buku.
 637	1 Cathetan sikil dicetak luwih cilik tinimbang teks isi.
-638	Paragraf kapindho nuduhake jarak antarane paragraf lan carane baris pedhot ing jembar lan perataan sing dipilih.
+638	Paragraf kapindho nuduhake jarak antarane paragraf lan carane baris pedhot ing jembar lan pangrataan sing dipilih.
 639	Ukurane sawijining kaca
 640	Sans-serif
 641	Sepia
 642	Serif
 643	Setelan wacan
 644	Zoom wacan (%)
-645	Paske kertas karo jembare panel
-646	Mode mili mbungkus teks ing njero panel. Jembar kertas tetep ngidini nggulung mendatar. Kode lan PDF tetep nganggo tata letake dhewe.
+645	Pasake kertas karo jembare panel
+646	Mode mili mbungkus teks ing njero panel. Jembar kertas tetep ngidini nggulung ngiwa-nengen. Kode lan PDF tetep nganggo tata letake dhewe.
 647	Reset kertas lan zoom
 648	Gaya wacan
 649	Sans
@@ -55,7 +55,7 @@
 655	Tata letak pisah · sumber buku aktif
 656	Margin ndhuwur
 657	Jembar teks maksimal (px)
-658	Gunakake font, zoom lan jembar kolom sing padha ing loro panel Desain. Margin titik-titik nandhani isi tanpa pasangan. Jarak njajarake cocok sabanjure sing bisa dipercaya. Gaya buku lan PDF tetep nganggo setelane dhewe.
+658	Gunakake font, zoom lan jembar kolom sing padha ing loro panel Desain. Margin titik-titik nandhani isi tanpa pasangan. Jarak njajarake cocog sabanjure sing bisa dipercaya. Gaya buku lan PDF tetep nganggo setelane dhewe.
 659	Ukuran font (pt)
 660	Setelan tipografi seragam
 661	Satuan
@@ -90,8 +90,8 @@
 690	PDF: ora ana jangkar kaca sing ketemu kanggo owahan iki
 691	{0}: pilihan terus ngluwihi rentang sumber iki
 692	Salin teks sing dipilih
-693	Dokumen owah ing tampilan liya; buka maneh paragraf iki sadurunge ngedit.
-694	{0} · Pratinjau nampilake XHTML valid pungkasan. Dandani kesalahan sumber kanggo nerusake ngedit ing Desain.
+693	Dokumen owah ing tampilan liya; bukak maneh paragraf iki sadurunge ngedit.
+694	{0} · Pratinjau nampilake XHTML valid pungkasan. Dandani kaluputan sumber kanggo nerusake ngedit ing Desain.
 695	Asli mung diwaca · {0}. Pilih teks kanggo disalin nganggo {1} utawa menu konteks. Isi buku ora bisa diedit ing kene.
 696	Pilih paragraf
 697	Dokumen aktif. 
@@ -103,7 +103,7 @@
 703	Nutup dokumen gagal: {0}
 704	Tutup liyane
 705	{0} ditutup · sumber daya EPUB dijaga
-706	Ngambang
+706	Kambangake
 707	Draf ora valid, durung ditrapake. Dandani sumber sadurunge Trapake, Simpen utawa Ekspor.
 708	Gedhekake editor
 709	Pindhah tab mangiwa
@@ -132,7 +132,7 @@
 732	EPUB saiki
 733	Ora ana dokumen sing dibukak. Pilih sumber daya saka Buku.
 734	Ora ana {0} sing dimuat
-735	Buka {0}
+735	Bukak {0}
 736	EPUB ASLI
 737	OCR ASLI
 738	asli
@@ -142,13 +142,13 @@
 742	Tampilan aktif. 
 743	 (aktif)
 744	Tampilake sumber daya saiki minangka kode sumber.
-745	Pratinjau buku nganggo tipografi lan werna sing didhukung. Buka Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
+745	Pratinjau buku nganggo tipografi lan werna sing didhukung. Bukak Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
 746	 Pilih sumber daya HTML dhisik.
-747	Tampilake Kode lan Desain sing kagandheng kanggo HTML saiki.
+747	Tampilake Kode lan Desain sing kasambung kanggo HTML saiki.
 748	Tampilan {0}{1}
 749	{0}{1} Ganti tampilan tetep njaga draf.{2}
 750	{0}: sumber HTML ora kasedhiya ({1})
-751	{0}: wates teks cocok sing paling cedhak
+751	{0}: wates teks cocog sing paling cedhak
 752	{0}: draf Kode sing ora valid dijaga
 753	Pindhah menyang Desain utawa Pisah kanggo nampilake wates blok.
 754	Tutup tab dokumen saiki
@@ -171,7 +171,7 @@
 771	Tab dokumen sabanjure
 772	Tandha beda OCR nampilake bandhingan; pindhah menyang Bandhingake.
 773	Pindhah menyang Desain utawa Pisah kanggo nampilake tandha beda OCR.
-774	Buka dokumen liya kanggo ganti tab.
+774	Bukak dokumen liya kanggo ganti tab.
 775	Dhelikake pamedhot kaca
 776	Pamedhot kaca minangka garis biasa
 777	Pamedhot kaca minangka garis zigzag
@@ -190,7 +190,7 @@
 790	Bungkus tembung
 791	Tampilan pisah: Kode lan Desain
 792	Garisan kasedhiya ing Desain utawa Pisah.
-793	Aktifake/pateni garisan dokumen
+793	Uripake/pateni garisan dokumen
 794	Gunakake Desain utawa Pisah ing sumber buku.
 795	Spasi kosong
 796	Spasi kosong didhelikake; isi buku ora owah.
@@ -203,19 +203,19 @@
 803	Ora ana dokumen ing jendhelane dhewe.
 804	Balekake
 805	Seret menyang tab dokumen kanggo mbalekake dokumen menyang panel
-806	Pilih dokumen buku sing dibukak kanggo diambangake.
+806	Pilih dokumen buku sing dibukak kanggo dikambangake.
 807	{0} · {1}{2} · lokasi dipilih
 808	Elemen iki ora duwe blok Desain sing katon. Gunakake Kode kanggo mriksa sumbere.
-809	Aktifake/pateni gulungan Kode lan Desain sing kagandheng
-810	Gulungan Kode lan Desain kagandheng kanggo sumber iki
+809	Uripake/pateni gulungan Kode lan Desain sing kasambung
+810	Gulungan Kode lan Desain kasambung kanggo sumber iki
 811	Gulungan Kode lan Desain mlaku dhewe-dhewe kanggo sumber iki
-812	Gunakake Pisah ing sumber buku kanggo nggandheng tampilan Kode lan Desain.
+812	Gunakake Pisah ing sumber buku kanggo nyambungake tampilan Kode lan Desain.
 813	Kode
 814	Desain
 815	Ora ana dokumen sing dipilih
 816	Pisah
 817	Pilih teks ing Kode utawa Desain kanggo nyalin utawa ngethok.
-818	Buka paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
+818	Bukak paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
 819	Teks sing dipilih dikethok menyang papan klip.
 820	Teks sing dipilih disalin menyang papan klip.
 821	Papan klip
@@ -261,7 +261,7 @@
 861	Inventaris kelas
 862	{0} wis ana ing buku iki.
 863	Dokumen anyar mbutuhake ekstensi .xhtml.
-864	NCX kudu ngemot peta navigasi sadurunge bab daptar pustaka bisa digandheng saka kono.
+864	NCX kudu ngemot peta navigasi sadurunge bab dhaptar pustaka bisa disambungake saka kono.
 865	Sampul kudu gambar JPEG, PNG, GIF, WebP utawa SVG ing buku iki.
 866	Ketik judhul kanggo dokumen anyar.
 867	Ketik jeneng file tanpa folder, nganggo aksara, angka, tandha hubung, garis ngisor lan titik.
@@ -269,11 +269,11 @@
 869	Ketik label kanggo entri.
 870	Pilih dokumen utawa fragmen sing dituju link entri iki.
 871	Tetepake ekstensi {0} supaya jinis file ora owah.
-872	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
-873	Buka EPUB revisi kanggo ngedit metadata pakete.
-874	Nambah daptar kaca mbutuhake dokumen navigasi lan buku sing durung duwe nomer kaca.
+872	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+873	Bukak EPUB revisi kanggo ngedit metadata pakete.
+874	Nambah dhaptar kaca mbutuhake dokumen navigasi lan buku sing durung duwe nomer kaca.
 875	Kaca {0} ora bisa ditrapake: {1}
-876	Kaca {0} kadaptar luwih saka sepisan.
+876	Kaca {0} kadhaptar luwih saka sepisan.
 877	#{0} ing {1} dudu tetenger kaca.
 878	{0} dadi target luwih saka siji kaca.
 879	Pamedhot bagean dipasang ing antarane blok tingkat paling ndhuwur ing body, utawa ing wiwitan utawa pungkasane, lan kudu ana isi ing loro sisihe.
@@ -281,7 +281,7 @@
 881	Entri {0} ({1}): {2}
 882	Entri iki luwih saka siji tingkat luwih jero tinimbang entri sadurunge.
 883	{1} ora duwe elemen kanthi ID {0}.
-884	{0}: “{1}” ora duwe ID kanggo digandheng
+884	{0}: “{1}” ora duwe ID sing bisa disambungake
 885	{0} dudu dokumen konten.
 886	{0} ora ana ing spine, mula pamaca ora bisa tekan kono yen manut urutan maca.
 887	{0} ora bisa dipindhah luwih adoh ing spine.
@@ -297,4 +297,4 @@
 897	{0} isih dirujuk (cacahe: {1}), contone saka {2}. Owahi utawa copot dhisik referensi iku.
 898	File buku owah sadurunge operasi ditrapake. Coba maneh.
 899	{0} iku dokumen navigasi, sing dibutuhake buku EPUB 3.
-900	Dokumen navigasi ora duwe nav toc sing ngemot daptar entri.
+900	Dokumen navigasi ora duwe nav toc sing ngemot dhaptar entri.

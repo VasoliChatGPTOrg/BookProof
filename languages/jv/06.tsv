@@ -1,6 +1,6 @@
 1501	Pratinjau koreksi
 1502	Koreksi sing diusulake: {0}
-1503	Pratinjau koreksi ora cocok karo draf sumber saiki.
+1503	Pratinjau koreksi ora cocog karo draf sumber saiki.
 1504	Ora bisa nggawe pratinjau koreksi: {0}
 1505	Gawe pratinjau setelan saiki sadurunge nrapake.
 1506	Cakupan koreksi
@@ -15,7 +15,7 @@
 1515	Tandha bagean
 1516	Tandha merek dagang
 1517	{0} ({1})
-1518	Gaya pangguna iki ora dirujuk dening XHTML, SVG inline utawa lembar gaya sing ditempelake ing buku. Mung gaya sing dicenthang sing dicopot, minangka sawijining langkah sing bisa diwurungake.
+1518	Gaya pangguna iki ora dirujuk dening XHTML, SVG inline utawa lembar gaya sing ditempelake ing buku. Mung gaya sing dicenthang sing dicopot, minangka siji langkah sing bisa diwurungake.
 1519	Gaya nganggur sing dicopot: {0}; Wurungake mulihake.
 1520	Referensi ing {0} ora bisa diwaca lan bisa uga isih nggunakake gaya iki. Gaya iku dijaga kajaba dicenthang.
 1521	Anyari saben paragraf sing nggunakake gaya iki. Ekspor nggunakake kelas CSS sing bisa dienggo maneh.
@@ -115,7 +115,7 @@
 1615	Gaya iki isih digunakake ing buku. Trapake gaya liya ing paragraf iku sadurunge mbusak.
 1616	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca bisa uga ngrujuk gaya iki.
 1617	{0}: {1}
-1618	{0} diwarisake saka {1}
+1618	{0} warisan saka {1}
 1619	{0} ditemtokake
 1620	Format paragraf
 1621	Impor desain buku
@@ -133,7 +133,7 @@
 1633	Gunakake werna desain
 1634	Karakter sing mirip
 1635	Sirilik → Latin
-1636	Copot pedhotan
+1636	Sambung tembung pedhot
 1637	Latin → Sirilik
 1638	Ligatur
 1639	Tandha petik
@@ -143,7 +143,7 @@
 1643	ditrapake: {0} {{ {1} }} · {2}:{3}
 1644	dikalahake: {0} {{ {1} }} · {2}:{3}
 1645	{0}, diitung {1}, ditemtokake {2} {3}
-1646	Buka aturan: {0}
+1646	Bukak aturan: {0}
 1647	Owahi gaya…
 1648	Trapake werna
 1649	Trapake werna buku
@@ -151,7 +151,7 @@
 1651	Gedhekake ukuran font
 1652	Kapital cilik
 1653	Owahi pola paragraf mbaleni sing disetujoni dadi gaya
-1654	Paragraf sing cocok: {0}
+1654	Paragraf sing cocog: {0}
 1655	Gaya optimal
 1656	Ora ana pola paragraf mbaleni sing bisa didadekake gaya kanthi aman ing cakupan iki.
 1657	Pilih cakupan lan mode optimalisasi sing valid.
@@ -164,23 +164,23 @@
 1664	Ganti jeneng desain buku
 1665	Pulihake desain buku asli
 1666	Pamedhot kaca
-1667	Pancacah daptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
+1667	Pancacah dhaptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
 1668	ID modul dibutuhake.
-1669	Modul ‘{0}’ didaptar kaping pindho.
+1669	Modul “{0}” didhaptar ping pindho.
 1670	Gumantunge modul muter: {0}.
-1671	Modul ‘{0}’ duwe ID dependensi sing kosong utawa dobel.
-1672	Modul ‘{0}’ duwe ID kapabilitas sing kosong utawa dobel.
-1673	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing dipateni.
-1674	Daptarake saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
-1675	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing ora ana.
+1671	Modul “{0}” duwe ID dependensi sing kosong utawa dobel.
+1672	Modul “{0}” duwe ID kapabilitas sing kosong utawa dobel.
+1673	Modul “{0}” mbutuhake modul “{1}” sing dipateni.
+1674	Dhaptarake saben peserta kanggo “{0}” nganggo cakupan kapisah saben tampilan dokumen.
+1675	Modul “{0}” mbutuhake modul “{1}” sing ora ana.
 1676	Printah tanpa panangan: {0}
 1677	Printah dobel: {0}
 1678	Panggonan printah sing ngenteni wis diimplementasikake utawa ora dipasang maneh: {0}
 1679	Printah isi kudu duwe pengenal.
-1680	Printah isi ‘{0}’ kudu duwe definisi ing katalog printah.
+1680	Printah isi “{0}” kudu duwe definisi ing katalog printah.
 1681	Printah isi “{0}” kudu nyebutake kapabilitas sumber sing didhukung.
-1682	Printah isi ‘{0}’ ora duwe panangan kanggo kapabilitas sumber sing dibutuhake.
-1683	Ater-ater printah ‘{0}’ lan ‘{1}’ tumpang tindih.
+1682	Printah isi “{0}” ora duwe panangan kanggo kapabilitas sumber sing dibutuhake.
+1683	Ater-ater printah “{0}” lan “{1}” tumpang tindih.
 1684	Printah kudu duwe pengenal.
 1685	Definisi printah mbaleni ID utawa trabasan: {0}
 1686	Ana modul sing masang printah “{0}” ing “{1}”, nanging printah utawa panggonane ora dingerteni.
@@ -207,9 +207,9 @@
 1707	{0} · {1} · {2} · Unicode, tanpa normalisasi
 1708	 · {0}
 1709	 · sumber daya sing dilewati: {0}
-1710	 · cocok sing nglangkahi wates file/gawean program utawa tanpa rentang sumber sing bisa dipercaya: {0}
+1710	 · cocog sing nglangkahi wates file/gawean program utawa tanpa rentang sumber sing bisa dipercaya: {0}
 1711	 · sumber daya sing ora bisa diwaca: {0}
-1712	Ora mbedakake gedhe-cilik
+1712	Lirwakake gedhe-cilik
 1713	Harfiah
 1714	Cocogake gedhe-cilik
 1715	Asil sabanjure
@@ -219,8 +219,8 @@
 1719	Sumber mentah nelusuri tag, atribut lan karakter sumber sing pas. Teks sing dirender nelusuri teks pamriksan sing katon, ora kalebu teks sing didhelikake, tag, skrip lan label kaca/ref; navigasi sumber bisa ngemot markup ing antarane.
 1720	Ekspresi reguler (.NET)
 1721	Ganti…
-1722	Pangganti iku teks harfiah. Substitusi tangkapan/konteks regex ora didhukung. Panggantian ing teks sing dirender njaga struktur inline lan ngowahi karakter khusus ing teks sisipan dadi aman; sumber mentah kudu tetep XHTML sing valid.
-1723	Piranti panggantian
+1722	Pangganti iku teks harfiah. Substitusi tangkapan/konteks regex ora didhukung. Ngganti teks sing dirender njaga struktur inline lan ngowahi karakter khusus ing teks sisipan dadi aman; sumber mentah kudu tetep XHTML sing valid.
+1723	Piranti pangganti
 1724	Sumber revisi
 1725	Tindakan
 1726	Kabeh
@@ -228,7 +228,7 @@
 1728	Wujud teks sing ditelusuri
 1729	Target panelusuran
 1730	Pilih target panelusuran lan ketik teks.
-1731	Wurungake panggantian
+1731	Wurungake pangganti
 1732	Unicode · aksen ora dicopot, tanpa normalisasi
 1733	Tembung wutuh
 1734	Kolom
@@ -240,31 +240,31 @@
 1740	Kabeh cathetan
 1741	Tambahan · 
 1742	Buku {0} {1}{2}
-1743	Saka irah-irahan — buku ora duwe daptar isi
+1743	Saka irah-irahan — buku ora duwe dhaptar isi
 1744	{0} (target ilang)
-1745	Ora ana irah-irahan sing cocok.
+1745	Ora ana irah-irahan sing cocog.
 1746	Beberake kabeh
-1747	Ciutake kabeh
+1747	Lempit kabeh
 1748	Beberake {0}
-1749	Ciutake {0}
+1749	Lempit {0}
 1750	Tuduhake bab saiki
 1751	Menyang bab utawa bagean
 1752	Revisi sing bisa diedit
 1753	{0} · {1} · {2} · {3} · bita sing ditetepake: {4:N0}
-1754	Saring daptar isi
+1754	Saring dhaptar isi
 1755	Font
 1756	Menyang referensi
 1757	Menyang cathetan
 1758	Gambar
-1759	Ora ana panggonan sadurunge ing riwayat daptar isi.
-1760	Ora ana panggonan sabanjure ing riwayat daptar isi.
+1759	Ora ana panggonan sadurunge ing riwayat dhaptar isi.
+1760	Ora ana panggonan sabanjure ing riwayat dhaptar isi.
 1761	Ora ana irah-irahan sadurunge ing buku iki.
 1762	Ora ana irah-irahan sabanjure ing buku iki.
 1763	Cathetan ora ana ing buku
 1764	Referensi ora duwe pengenal
 1765	Ora ana referensi sing tumuju menyang cathetan iki
 1766	Cathetan tanpa referensi
-1767	draf sing durung ditrapake ora didaptar
+1767	draf sing durung ditrapake ora didhaptar
 1768	Cathetan sing ditampilake
 1769	Cathetan sing ditampilake: {0} saka {1} · ana masalah: {2}
 1770	Ana masalah
@@ -283,7 +283,7 @@
 1783	Gaya
 1784	Teks
 1785	Cuplikan owahan sing ditetepake
-1786	Owahan · buka asli lan revisi kanggo dibandhingake dhisik.
+1786	Owahan · bukak asli lan revisi kanggo dibandhingake dhisik.
 1787	Owahan · saringan {0} · asil: {1} · cuplikan saka bandhingan sing ditetepake
 1788	Dokumen saiki · {0} · {1}
 1789	{0} · ketik teks. Panelusuran {1} · {2}
@@ -292,9 +292,9 @@
 1792	EPUB revisi
 1793	Asil panelusuran owah; lakokake Golek maneh.
 1794	Nelusuri… · diproses lokal
-1795	{0} · {1} · cocok ing teks sing dirender · {2} · sumber {3}:{4}
-1796	{0} · {1} · cocok ing sumber {2}:{3}
+1795	{0} · {1} · cocog ing teks sing dirender · {2} · sumber {3}:{4}
+1796	{0} · {1} · cocog ing sumber {2}:{3}
 1797	Buku owah wiwit panelusuran teks render. Lakokake Golek maneh.
 1798	Sumber owah wiwit panelusuran iki. Lakokake Golek maneh.
 1799	Enter nglakokake printah sing dipilih · Esc nutup
-1800	Printah sing cocok
+1800	Printah sing cocog

@@ -70,8 +70,8 @@
 5170	Perancang ruang kerja
 5171	Ruang kerja {0}
 5172	Ruang kerja {0} wis kabukak.
-5173	Golek ndaptar panggonan ing Revisi sing nyebut {0}: {1}.
-5174	Kategori telusuran {0} ora valid utawa dobel.
+5173	Golek ndhaptar panggonan ing Revisi sing nyebut {0}: {1}.
+5174	Kategori panelusuran {0} ora valid utawa dobel.
 5175	Registrasi menu aplikasi kanggo {0} ora valid utawa dobel.
 5176	Registrasi pita kanggo {0} ora valid utawa dobel.
 5177	Registrasi ruang kerja kanggo {0} ora ana, dobel utawa ora valid.
@@ -87,7 +87,7 @@
 5187	Pratinjau
 5188	Setelan
 5189	Font
-5190	Perataan
+5190	Pangrataan
 5191	Jarak
 5192	Alur teks
 5193	CSS lan gaya
@@ -97,7 +97,7 @@
 5197	Transformasi
 5198	Tinjauan
 5199	Sampul
-5200	Daptar isi lan indeks
+5200	Dhaptar isi lan indeks
 5201	Header lan footer
 5202	Output
 5203	Lembar lan jilidan
@@ -114,7 +114,7 @@
 5214	Impor pustaka bibliografi
 5215	Lokator referensi
 5216	Sumber sing dienggo
-5217	Segerake sitasi lan daptar pustaka
+5217	Segerake sitasi lan dhaptar pustaka
 5218	Koordinat sumber
 5219	Sambungan Zotero
 5220	Sambungan API web Zotero
@@ -149,7 +149,7 @@
 5249	Kompatibilitas isi EPUB
 5250	Navigasi EPUB
 5251	Versi paket EPUB
-5252	Panangan acara
+5252	Panangan prastawa
 5253	URL sing bisa dilakokake
 5254	Sumber daya CSS eksternal
 5255	Sumber daya eksternal
@@ -173,7 +173,7 @@
 5273	ID kaca ora ana
 5274	Label kaca owah
 5275	Label kaca ora ana
-5276	Target daptar kaca dudu tetenger kaca
+5276	Target dhaptar kaca dudu tetenger kaca
 5277	Tetenger kaca ditambah
 5278	Tetenger kaca dicopot
 5279	Label kaca dobel
@@ -244,8 +244,8 @@
 5344	Tambah {0} menyang proyek
 5345	Nampilake {0} saka {1} rekaman.
 5346	Zotero ora mangsuli. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
-5347	Zotero ora mangsuli, lan ora ana rekaman sing wis diwaca sadurunge sing cocok.
-5348	Ora ana rekaman sing cocok.
+5347	Zotero ora mangsuli, lan ora ana rekaman sing wis diwaca sadurunge sing cocog.
+5348	Ora ana rekaman sing cocog.
 5349	{0} · ing proyek
 5350	Sambungake Zotero dhisik.
 5351	Zotero ora mangsuli lan pustakane durung tau diwaca. Priksa sambungan.
@@ -255,7 +255,7 @@
 5355	{0} ({1})
 5356	Zotero nolak kunci iki. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
 5357	Zotero njaluk BookProof ngenteni. Nampilake {0} saka {1} rekaman sing wis diwaca sadurunge.
-5358	Zotero ora bisa diwaca saiki, lan ora ana rekaman sing wis diwaca sadurunge sing cocok.
+5358	Zotero ora bisa diwaca saiki, lan ora ana rekaman sing wis diwaca sadurunge sing cocog.
 5359	Gawe kunci ing zotero.org/settings/keys sing oleh maca pustaka panjenengan lan grup sing disitasi, banjur tempel ing kene. Akses nulis ora dibutuhake.
 5360	Kunci API Zotero
 5361	Kunci API Zotero mung kasusun saka huruf lan angka.
@@ -281,7 +281,7 @@
 5381	Sambungake API web Zotero dhisik.
 5382	API web Zotero mung bisa disambungake ing aplikasi desktop.
 5383	Proyek iki ora nduweni rekaman sing diwaca saka Zotero.
-5384	Owah ing Zotero: {0}; ora owah: {1}; wis ora ana ing pustakane: {2}; ora diwaca: {3}. “Anyari” mung ngganti rekaman sing owah, minangka sawijining langkah sing bisa diwurungake, lan njaga liyane kaya sing disimpen.
+5384	Owah ing Zotero: {0}; ora owah: {1}; wis ora ana ing pustakane: {2}; ora diwaca: {3}. “Anyari” mung ngganti rekaman sing owah, minangka siji langkah sing bisa diwurungake, lan njaga liyane kaya sing disimpen.
 5385	Rekaman proyek
 5386	Anyari
 5387	Anyari {0}

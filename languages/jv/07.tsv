@@ -1,10 +1,10 @@
-1801	Ora ana printah sing cocok
+1801	Ora ana printah sing cocog
 1802	Telusuri printah, panel utawa gaya…
 1803	Telusuri kategori
 1804	Telusuri printah
 1805	Telusuri ing Endi Wae
 1806	Enter mbukak asil sing dipilih · bilah kategori nyaring asil · Esc nutup
-1807	Ora ana asil sing cocok
+1807	Ora ana asil sing cocog
 1808	Telusuri teks, printah, irah-irahan, file lan owahan…
 1809	Asil panelusuran
 1810	Nelusuri…
@@ -20,7 +20,7 @@
 1820	Ora ana tetenger EPUB asli sing nuju kaca fisik iki.
 1821	Ora ana tetenger kaca EPUB cetak ing lokasi iki.
 1822	Ora ana posisi buku.
-1823	Buka referensi PDF.
+1823	Bukak referensi PDF.
 1824	Label cetak EPUB asli: {0}; sumber: {1}; tetenger: {2}
 1825	Sumber asli: {0}; paragraf/blok sing didhukung: {1}.
 1826	¶{0}
@@ -44,10 +44,10 @@
 1844	Cathetan sabanjure
 1845	Cathetan sadurunge
 1846	Tampilake cathetan
-1847	Daptar isi buku
+1847	Dhaptar isi buku
 1848	Dandani utawa buwang draf sumber sing ora valid sadurunge pindhah menyang irah-irahan. Kerangka iki saka pratinjau valid sing pungkasan.
 1849	Irah-irahan iki wis owah utawa ambigu ing draf saiki. Kerangka buku wis disegerake; pilih maneh irah-irahan sing saiki.
-1850	Owahan iku wis ora ana ing daptar Owahan; telusuri maneh.
+1850	Owahan iku wis ora ana ing dhaptar Owahan; telusuri maneh.
 1851	Asil iku wis ora kasedhiya; telusuri maneh.
 1852	Panelusuran gagal: {0}
 1853	Dokumen saiki · pilih dhisik sumber buku asli/revisi. PDF ora bisa digunakake kanggo nelusuri teks.
@@ -56,8 +56,8 @@
 1856	{0}: {1}
 1857	Draf sumber ora valid; panelusuran teks render ora kasedhiya.
 1858	Panelusuran teks render mbutuhake konten HTML/XHTML.
-1859	EPUB revisi · buka revisi dhisik.
-1860	Ora ana panggantian sing bisa diwurungake ing tampilan iki.
+1859	EPUB revisi · bukak revisi dhisik.
+1860	Ora ana pangganti sing bisa diwurungake ing tampilan iki.
 1861	{0} · {1} · baris {2}
 1862	buku sing dimuat
 1863	Profil validasi sing aktif ora ngidini struktur cathetan sikil iki.
@@ -99,10 +99,10 @@
 1899	Gunakake kothak ora kosong sing kabeh ana ing njero kaca.
 1900	Busak kothak referensi
 1901	Tampilan PDF terus-terusan
-1902	Paske kaca PDF
+1902	Pasake kaca PDF
 1903	Kaca PDF sabanjure
 1904	Ora ana PDF sing dimuat
-1905	Buka PDF pindaian asli kanggo mbandhingake telung sumber.
+1905	Bukak PDF pindaian asli kanggo mbandhingake telung sumber.
 1906	Kaca PDF
 1907	Kaca PDF ditampilake ing siji kolom terus-terusan.
 1908	Werna wengi (mung tampilan)
@@ -118,16 +118,16 @@
 1918	Busak verifikasi PDF
 1919	Copot verifikasi manual marang kaca PDF {0}.
 1920	Catet kanthi eksplisit bandhingan manual antarane owahan sing ditetepake iki lan kaca pindaian sing katon. Iki ora ateges nampa revisi.
-1921	Paske kaca
+1921	Pasake kaca
 1922	Kothak referensi PDF manual disetel · ora ana verifikasi tinjauan sing dicathet
 1923	Verifikasi PDF manual dicathet kanggo owahan {0} · kaca PDF fisik {1}
 1924	Ora ana wilayah referensi sing duwe koordinat.
-1925	Buka PDF dhisik.
+1925	Bukak PDF dhisik.
 1926	Werna wengi PDF · mung tampilan · PDF asli ora owah
 1927	Werna asli PDF dipulihake · PDF asli ora owah
 1928	Verifikasi PDF dibusak
 1929	 {0}.
-1930	Ora ana PDF sing dimuat. Buka pindaian sumber minangka referensi mung diwaca.
+1930	Ora ana PDF sing dimuat. Bukak pindaian sumber minangka referensi mung diwaca.
 1931	Pratinjau PDF mung diwaca · kaca fisik {0} saka {1}. {2}. 
 1932	Ora ana kothak referensi.
 1933	Kothak referensi manual; ora ana verifikasi tinjauan sing dicathet.
@@ -169,7 +169,7 @@
 1969	Kaca PDF fisik kanggo kalibrasi
 1970	PDF ngluwihi wates {0} MiB.
 1971	PDF ora duwe kaca sing bisa diwaca.
-1972	Buka PDF
+1972	Bukak PDF
 1973	PDF diganti · kalibrasi direset kanggo pindaian anyar
 1974	PDF pindaian dicopot saka proyek; simpen supaya owahan iki tetep.
 1975	Copot jangkar
@@ -181,9 +181,9 @@
 1981	Trapake utawa buwang draf revisi sadurunge nyathet verifikasi PDF.
 1982	Kalibrasi jangkar kaca PDF
 1983	Busak kothak referensi PDF
-1984	Paske amba PDF
+1984	Pasake amba PDF
 1985	Ora ana jangkar eksplisit sing bisa direset.
-1986	Buka PDF asli dhisik.
+1986	Bukak PDF asli dhisik.
 1987	Copot jangkar kaca PDF
 1988	Render maneh kaca PDF iki
 1989	Reset jangkar kaca PDF
@@ -220,7 +220,7 @@
 2020	{0} iku ater-ater sing biasane njaga tandha hubunge.
 2021	Paragraf kosong miwiti utawa mungkasi bageane.
 2022	Durung ana irah-irahan jinis iki sing ditandhani, mula tingkate {0}.
-2023	Blok sabanjure diwiwiti nganggo angka ({0}), sing bisa uga mbukak daptar utawa ukara anyar.
+2023	Blok sabanjure diwiwiti nganggo angka ({0}), sing bisa uga mbukak dhaptar utawa ukara anyar.
 2024	Paragraf ora nampilake teks utawa konten liyane.
 2025	Blok nyebut irah-irahan: {0}.
 2026	Irah-irahan jinis iki wis nggunakake tingkat {0} ing buku.
@@ -244,7 +244,7 @@
 2044	Buku nandhani frasa nganggo {0} kanthi cara iki; cacahe frasa: {1}.
 2045	Paragraf mung ngemot tetenger pamedhot adegan {0}.
 2046	Blok pisanan mung nggayuh {0:P0} saka median dawane blok, kurang saka faktor panyambungan baris {1:P0}.
-2047	Mung paragraf iki sing diwenehi inden {0}, bisa uga perataan sing disengaja.
+2047	Mung paragraf iki sing diwenehi inden {0}, bisa uga pangrataan sing disengaja.
 2048	Mung frasa iki sing ditandhani nganggo {0}, bisa uga karakter harfiah.
 2049	Irah-irahan indhuke ana ing dokumen liya, sing bisa uga dinomeri dhewe.
 2050	Irah-irahan tingkat {0} ana ing ngisore irah-irahan tingkat {1} lan nglangkahi tingkat.
@@ -267,7 +267,7 @@
 2067	Pamindhahan ora bisa ditulis: ana dokumen sing nolak utawa ora ana sing bakal pindhah.
 2068	Owahan {0} bakal ngilangake “{1}”, sing dituju link ing {2}. Owahi link iku dhisik utawa ora usah nyertakake owahan iki.
 2069	Owahan {0} ngowahi elemen sing luwih dhisik diowahi owahan {1}; tampa uga owahan {1}.
-2070	Aturan “{0}” ora duwe operasi sing bisa dilakokake. Tulis jeneng elemen utawa “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” utawa “unset NAME”; skrip, panangan acara, konten sing ditempelake lan referensi adoh (remote) ditolak.
+2070	Aturan “{0}” ora duwe operasi sing bisa dilakokake. Tulis jeneng elemen utawa “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” utawa “unset NAME”; skrip, panangan prastawa, konten sing ditempelake lan referensi adoh (remote) ditolak.
 2071	Owahan sing ditampa bakal nggawe {0} ora kawangun apik: {1}
 2072	Sumber daya navigasi {0} ora bisa diwaca. Dandani sadurunge nrapake aturan HTML.
 2073	Transformasi elemen ora bisa ngowahi dokumen navigasi {0}.
@@ -282,19 +282,19 @@
 2082	Saben aturan transformasi mbutuhake ID dhewe sing dawane paling akeh {0} aksara, angka, tandha hubung utawa garis ngisor.
 2083	Ora ana aturan sing duwe ID {0}
 2084	Ekspresi reguler ing aturan “{0}” ora valid ing cedhak karakter {1}.
-2085	Aturan “{0}” mung ditrapake ing sumber daya sing didhaptar nanging daptare kosong.
+2085	Aturan “{0}” mung ditrapake ing sumber daya sing didhaptar nanging dhaptare kosong.
 2086	Aturan transformasi mbutuhake jeneng sing dawane paling akeh {0} karakter.
 2087	Aturan “{0}” ora duwe teks sing digoleki.
 2088	Pangganti ing aturan “{0}” ngemot karakter sing ora bisa ana ing teks XHTML.
 2089	Aturan “{0}” ndhaptar {1}, sing dudu dokumen konten XHTML sing bisa diowahi.
 2090	Aturan “{0}” kudu ditrapake ing saben dokumen konten utawa ndhaptar jalur sumber daya sing beda-beda.
-2091	Aturan “{0}” bakal medhot karakter Unicode ing {1}. Gawe polane cocok karo karakter wutuh.
+2091	Aturan “{0}” bakal medhot karakter Unicode ing {1}. Gawe polane cocog karo karakter wutuh.
 2092	Pola lan pangganti ing aturan “{0}” saben siji bisa paling akeh {1} karakter.
 2093	Aturan “{0}” kesuwen ing {1} lan diendhegake. Sederhanakake ekspresi regulere.
-2094	Aturan “{0}” cocok luwih saka {1} kali. Ciutake pola utawa cakupane.
-2095	Pangganti ing aturan “{0}” nggunakake “{1}”, sing ora bisa diisi. Gunakake $1 utawa ${{name}} kanggo grup ing pola, $0 kanggo kabeh sing cocok lan $$ kanggo tandha dolar.
+2094	Aturan “{0}” cocog luwih saka {1} kali. Ciyutake pola utawa cakupane.
+2095	Pangganti ing aturan “{0}” nggunakake “{1}”, sing ora bisa diisi. Gunakake $1 utawa ${{name}} kanggo grup ing pola, $0 kanggo kabeh sing cocog lan $$ kanggo tandha dolar.
 2096	File rencana otomatisasi versi {0} ora bisa diwaca aplikasi iki.
 2097	Versi BookProof iki ora ndhukung aturan transformasi “{0}”.
 2098	File aturan transformasi versi {0} ora didhukung.
 2099	“{0}” dudu XHTML sing kawangun apik lan ora ditelusuri. Baris {1}, kolom {2}: {3}
-2100	Ekspresi XPath “{0}” mandheg ing “{1}”: lumaku luwih saka {2} ms ing siji dokumen. Ciutake sadurunge digunakake kanggo output.
+2100	Ekspresi XPath “{0}” mandheg ing “{1}”: lumaku luwih saka {2} ms ing siji dokumen. Ciyutake sadurunge digunakake kanggo output.

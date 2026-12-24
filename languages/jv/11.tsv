@@ -7,8 +7,8 @@
 3007	Status tinjauan proyek ilang utawa ora valid (Options, Profile, Mapping utawa Reviewed). Proyek ora dibukak lan ora diowahi.
 3008	Profil validasi proyek ora valid: {0} Proyek ora dibukak lan ora diowahi.
 3009	Versi proyek ilang utawa ora valid. BookProof ndhukung proyek versi 1 lan 2.
-3010	Proyek versi {0} ora didhukung. BookProof iki ndhukung versi 1 lan 2. Buka nganggo versi BookProof sing kompatibel; file lan ruang kerja saiki ora owah.
-3011	Sumber owah sawise pratinjau. Buka pratinjau anyar sadurunge nrapake editan.
+3010	Proyek versi {0} ora didhukung. BookProof iki ndhukung versi 1 lan 2. Bukak nganggo versi BookProof sing kompatibel; file lan ruang kerja saiki ora owah.
+3011	Sumber owah sawise pratinjau. Bukak pratinjau anyar sadurunge nrapake editan.
 3012	Asli mung diwaca.
 3013	Manifes proyek kudu objek JSON.
 3014	Revisi owah nalika draf ditrapake; coba maneh nganggo buku saiki.
@@ -21,16 +21,16 @@
 3021	Aktifake koreksi otomatis kanggo tembung sing diketik
 3022	Uga koreksi sadurunge tandha waca sing diketik
 3023	Lebokake siji aturan saben baris: basa, tembung sumber lan pangganti dipisah nganggo tab.
-3024	Setelan iki ditrapake ing proyek iki lan ing daptar panggantine sing eksplisit.
+3024	Setelan iki ditrapake ing proyek iki lan ing dhaptar panggantine sing eksplisit.
 3025	Jaga aksara gedhe nalika nyocogake tembung
 3026	Diagnostik OCR gawan
 3027	Panyedhiya tata basa ora kasedhiya kanggo {0}.
 3028	Tinjau saben saran ing kontekse sadurunge ngedit jeneng utawa istilah sing ora dikenal.
 3029	Ora ana tembung kanthi aksara campuran.
-3030	Ora ana calon kesalahan OCR sing ditemokake ing cakupan iki.
-3031	Ora ana pangecualian pamriksan sing disimpen utawa sementara.
+3030	Ora ana calon kaluputan OCR sing ditemokake ing cakupan iki.
+3031	Ora ana temuan basa sing dilirwakake, disimpen utawa sementara.
 3032	{0} · {1} · {2} · {3}
-3033	Tinjau kamungkinan kesalahan OCR iki ing konteks sumbere.
+3033	Tinjau kamungkinan kaluputan OCR iki ing konteks sumbere.
 3034	Aktifake panyedhiya OCR ing Opsi pamriksan basa kanggo nglakokake pamriksan OCR.
 3035	Kamungkinan pedhotan baris OCR
 3036	Kamungkinan karakter mirip saka aksara liya
@@ -47,7 +47,7 @@
 3047	Cakupan kamus
 3048	Istilah
 3049	Simpen entri
-3050	Pilih pangecualian kanggo nggoleki sumbere utawa nyopot.
+3050	Pilih temuan sing dilirwakake kanggo nggoleki sumbere utawa nyopot.
 3051	{0} · Entri proyek: {1} · Entri pribadi: {2}
 3052	Pilih tag basa sing disertakake ing pamriksan basa otomatis kanggo proyek iki.
 3053	Ligatur presentasi
@@ -61,8 +61,8 @@
 3061	Calon diagnostik: {0}.
 3062	Mriksa cakupan sing dipilih
 3063	Preferensi iki disimpen bareng proyek.
-3064	Copot kabeh pangecualian
-3065	Copot pangecualian sing dipilih
+3064	Copot kabeh sing dilirwakake
+3065	Copot sing dipilih saka dhaptar
 3066	Kamungkinan cuplikan mbaleni ({0})
 3067	Singkirake temuan
 3068	{0} · Posisi pisanan {1} · Posisi mbaleni {2}
@@ -70,22 +70,22 @@
 3070	Menyang cuplikan sing mbaleni
 3071	Ora ana temuan dobel sing isih kari
 3072	Opsi Koreksi Otomatis
-3073	Daptar pangganti Koreksi Otomatis
+3073	Dhaptar pangganti Koreksi Otomatis
 3074	Priksa
 3075	Resiki ligatur ing cakupan
 3076	Tata basa
 3077	Atur kamus
-3078	Atur daptar pangecualian
+3078	Atur dhaptar sing dilirwakake
 3079	Atur basa
 3080	Aksara campuran
 3081	Pamriksan OCR
-3082	Kesalahan OCR
+3082	Kaluputan OCR
 3083	Kamus pribadi
 3084	Kamus proyek
 3085	Opsi pamriksan basa
 3086	Aturan pamriksan basa
 3087	Teks mbaleni
-3088	Ganti kabeh temuan sing cocok
+3088	Ganti kabeh temuan sing cocog
 3089	Ejaan
 3090	{0} · Aksara {1} · Saran {2} · Posisi sumber {3}
 3091	Ora ana pangganti sing bisa diandelake
@@ -93,7 +93,7 @@
 3093	Kamus
 3094	Tipografi
 3095	Saring temuan
-3096	Mung nampilake temuan sing teks, bukti, file utawa sarane ngemot teks iki; sadurunge lan sabanjure manut daptar sing disaring.
+3096	Mung nampilake temuan sing teks, bukti, file utawa sarane ngemot teks iki; sadurunge lan sabanjure manut dhaptar sing disaring.
 3097	Temuan iki ora duwe pangganti otomatis.
 3098	{0} ({1})
 3099	{0} · karakter {1}
@@ -106,21 +106,21 @@
 3106	Ditampa
 3107	Dilirwakake
 3108	Saran
-3109	Pilih pangganti sing ditrapake ing temuan sing dipilih lan temuan liyane sing cocok.
+3109	Pilih pangganti sing ditrapake ing temuan sing dipilih lan temuan liyane sing cocog.
 3110	Ora ana saran basa sing dipilih
 3111	Panel masalah basa
 3112	Durung rampung
-3113	Kamus pribadi owah. Buka maneh sadurunge nyimpen editan.
+3113	Kamus pribadi owah. Bukak maneh sadurunge nyimpen editan.
 3114	Masalah
-3115	Panggantian basa sing ditrapake: {0}.
-3116	Tampa kabeh saran ing daptar
+3115	Pangganti basa sing ditrapake: {0}.
+3116	Tampa kabeh saran ing dhaptar
 3117	Ganti nganggo saran basa
 3118	Konteks sumber
 3119	Teks sing dipilih
-3120	Daptar pangganti sing diimpor kudu UTF-8.
-3121	Copot kabeh pangecualian basa ing daptar?
-3122	Copot pangecualian basa iki? {0}
-3123	Lokasi sumber saiki kanggo pangecualian iki ora bisa ditemokake.
+3120	Dhaptar pangganti sing diimpor kudu UTF-8.
+3121	Copot kabeh temuan basa sing dilirwakake saka dhaptar?
+3122	Copot temuan basa sing dilirwakake iki? {0}
+3123	Lokasi sumber saiki kanggo temuan sing dilirwakake iki ora bisa ditemokake.
 3124	Kamus diekspor menyang {0}.
 3125	Entri kamus sing diimpor: {0}.
 3126	Istilah ditambahake ing kamus.
@@ -129,7 +129,7 @@
 3129	Sesi · {0} · {1} ing {2}
 3130	Koreksi tembung sing diketik
 3131	Pilih tujuan sing dipungkasi .bookproofdict.
-3132	Kecocokan jejer lan wasesa ing “{0}”. Kriya sing disaranake “{1}”.
+3132	Cocoge jejer lan wasesa ing “{0}”. Kriya sing disaranake “{1}”.
 3133	Pilih file kamus BookProof sing didhukung.
 3134	Pilih tujuan kamus sing beda saka proyek lan inpute.
 3135	File kamus kosong utawa ngluwihi wates ukuran.
@@ -140,10 +140,10 @@
 3140	{0}: “{1}” → “{2}”
 3141	Kurang spasi tanpa pedhot sadurunge tandha waca
 3142	Spasi sadurunge tandha waca
-3143	Ora ana temuan basa sing cocok karo saringan iki.
+3143	Ora ana temuan basa sing cocog karo saringan iki.
 3144	Temuan iki dilirwakake kanggo sesi iki.
-3145	Lirwakake temuan sing cocok kanggo “{0}” ing {1} sajrone {2}?
-3146	Aturan pangecualian disimpen ing proyek iki.
+3145	Lirwakake temuan sing cocog kanggo “{0}” ing {1} sajrone {2}?
+3146	Aturan nglirwakake disimpen ing proyek iki.
 3147	Pamriksan langsung sumber sing owah
 3148	Singkirake rentang iki saka pamriksan
 3149	Rentang iki disingkirake saka pamriksan basa ing proyek iki.
@@ -162,7 +162,7 @@
 3162	Masalah sabanjure
 3163	Pamriksan tipografi
 3164	Jlajahi masalah basa
-3165	Daptar isi
+3165	Dhaptar isi
 3166	Sampul
 3167	Panulis
 3168	Draf
@@ -175,9 +175,9 @@
 3175	saben owahan wis ditrapake
 3176	draf sing diowahi: {0}; ditrapake nalika ekspor
 3177	asil iki saka revisi sing wis ditetepake, dudu draf sing diowahi: {0}
-3178	kesalahan sing ngalangi ekspor: {0}
-3179	paling anyar, tanpa kesalahan utawa pepeling
-3180	kesalahan: {0}; profil ngidini ekspor
+3178	kaluputan sing ngalangi ekspor: {0}
+3179	paling anyar, tanpa kaluputan utawa pepeling
+3180	kaluputan: {0}; profil ngidini ekspor
 3181	gagal: {0}
 3182	durung dilakokake
 3183	kadaluwarsa; lakokake maneh
@@ -188,14 +188,14 @@
 3188	Ekspor bisa dilakokake. Item sing perlu digatekake: {0}.
 3189	Ekspor kaalangan. Item sing ngalangi: {0}.
 3190	Pamriksan terbitan
-3191	Kesiapan terbitan
+3191	Kasiyapan terbitan
 3192	Apa sing wis ana ing revisi lan apa sing isih dibutuhake kanggo ekspor. Item sing ngalangi ngendhegake ekspor EPUB; liyane becik dideleng sadurunge diterbitake. Ora ana sing diowahi ing kene.
 3193	Terbitan siap diekspor.
 3194	{0} · {1}: {2}
 3195	Rampungake sing dipilih
 3196	Panel terbitan
 3197	{0} · {1} · bab: {2}. Ditampilake saka revisi sing wis ditetepake; draf sing ngenteni: {3}. {4}
-3198	Kesiapan terbitan: {0}
+3198	Kasiyapan terbitan: {0}
 3199	Terbitan
 3200	Panerbitan
 3201	Priksa pracetak
@@ -213,8 +213,8 @@
 3213	Metu saka layar resik
 3214	Piranti maca
 3215	Menyang kaca sumber
-3216	Lebokake werna minangka #RRGGBB lan kekandelan saka {0} nganti {1}.
-3217	Werna lan kekandelan ora bisa disimpen.
+3216	Lebokake werna minangka #RRGGBB lan kandele garis saka {0} nganti {1}.
+3217	Werna lan kandele garis ora bisa disimpen.
 3218	Tinta kuning tuwa
 3219	Tinta biru
 3220	Werna minangka #RRGGBB
@@ -237,9 +237,9 @@
 3237	Tinta
 3238	Label kaca
 3239	Kaca sumber
-3240	Buku ora duwe daptar kaca; kaca dijupuk saka tetenger kacane.
-3241	Kaca dijupuk saka daptar kaca buku.
-3242	Entri daptar kaca sing ora nuju menyang endi-endi lan ora didhaptar: {0}.
+3240	Buku ora duwe dhaptar kaca; kaca dijupuk saka tetenger kacane.
+3241	Kaca dijupuk saka dhaptar kaca buku.
+3242	Entri dhaptar kaca sing ora nuju menyang endi-endi lan ora didhaptar: {0}.
 3243	Saring bookmark
 3244	Bookmark
 3245	“{0}” dianotasi; buku ora owah.
@@ -250,8 +250,8 @@
 3250	Anotasi ing “{0}” dicopot.
 3251	Teks sing dianotasi “{0}” wis ora ana ing {1}.
 3252	Bookmark ditambahake: {0}
-3253	luwih saka siji sing cocok
-3254	Pirang-pirang panggonan ing {1} cocok karo “{0}”; sing paling cedhak dipilih lan bookmark ora owah.
+3253	luwih saka siji sing cocog
+3254	Pirang-pirang panggonan ing {1} cocog karo “{0}”; sing paling cedhak dipilih lan bookmark ora owah.
 3255	{0}, saka {1}
 3256	{0} — {1} · {2}
 3257	{0} — {1}
@@ -261,8 +261,8 @@
 3261	Jeneng bookmark diganti: {0}
 3262	Teks sing ditandhani bookmark “{0}” wis ora ana ing {1}.
 3263	{0}%
-3264	Kemajuan maca: {0}% saka buku · {1}
-3265	Kemajuan maca: buka dokumen saka urutan maca
+3264	Kamajuan maca: {0}% saka buku · {1}
+3265	Kamajuan maca: bukak dokumen saka urutan maca
 3266	Tambah bookmark
 3267	Anotasi
 3268	Edit anotasi
@@ -285,8 +285,8 @@
 3285	Siji kolom
 3286	Pedhot kolom ing kaca sumber
 3287	Pilih dhisik pirang-pirang kolom utawa kolom otomatis.
-3288	Mundur ing daptar isi
-3289	Maju ing daptar isi
+3288	Mundur ing dhaptar isi
+3289	Maju ing dhaptar isi
 3290	Busak goresan tinta
 3291	Gambar nganggo spidol
 3292	Gambar nganggo pen

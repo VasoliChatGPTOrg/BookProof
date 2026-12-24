@@ -25,11 +25,11 @@ Dry run	Uji coba
 Accept	Tampa
 Reject	Tolak
 Soft hyphen	Tandha hubung alus
-Contents	Daptar isi
+Contents	Dhaptar isi
 Index	Indeks
 Manifest	Manifes
 Reading order (spine)	Urutan maca (spine)
-Page list	Daptar kaca
+Page list	Dhaptar kaca
 Page marker	Tetenger kaca
 Page break	Pamedhot kaca
 Metadata	Metadata
@@ -50,7 +50,7 @@ Validation	Validasi
 Findings	Temuan
 Problems	Masalah
 Citations	Sitasi
-Bibliography	Daptar pustaka
+Bibliography	Dhaptar pustaka
 References	Referensi
 Locator	Lokator
 Citation style	Gaya sitasi
@@ -157,7 +157,7 @@ Column	Kolom
 Row	Larik
 Cell	Sel
 Table	Tabel
-List	Daptar
+List	Dhaptar
 Image	Gambar
 Cover	Sampul
 Link	Link
@@ -184,7 +184,7 @@ Size	Ukuran
 Spacing	Jarak
 Margin	Margin
 Indent	Inden
-Alignment	Perataan
+Alignment	Pangrataan
 Colour	Werna
 Border	Garis pinggir
 Layout	Tata letak
@@ -204,7 +204,7 @@ Theme	Tema
 Light	Padhang
 Dark	Peteng
 High contrast	Kontras dhuwur
-Error	Kesalahan
+Error	Kaluputan
 Warning	Pepeling
 Message	Pesen
 Valid	Valid
@@ -244,7 +244,7 @@ Password	Sandhi
 Rule	Aturan
 Pattern	Pola
 Regular expression	Ekspresi reguler
-Match	Cocok
+Match	Cocog
 Replacement	Pangganti
 History	Riwayat
 Version	Versi
@@ -263,7 +263,7 @@ Underline	Garis ngisor
 ! Orthography	Latin script without accents on e (Google practice): dheweke, dhelikake; keep dh and th; ditrapake, diowahi
 ! Commands	Bare verb without nasal prefix: Bukak, Simpen, Pilih, Trapake, Tampilake, Owahi (Change), Goleki (Find + object), Tambah. Suffix -ake, not -na. In running text the verb after “kanggo”, “bisa” etc. has its nasal form: nyimpen, mbukak, ngowahi
 ! Passive	di- + verb: disimpen, dibukak, ditrapake, diganti, dicopot, diedit
-! Undo in sentences	“one step that Undo reverses” = “sawijining langkah sing bisa diwurungake”; the command itself is Wurungake
+! Undo in sentences	“one step that Undo reverses” = “siji langkah sing bisa diwurungake”; the command itself is Wurungake
 ! Quotation marks	“…”; inside them ‘…’
 ! Numbers	Noun and colon before the number: “Draf: {0}”. No plural marking
 ! Foreign words	EPUB, HTML, CSS, OCR, PDF, spine take no hyphenated ending; write “EPUB iki”, not “EPUB-e”
@@ -271,3 +271,17 @@ Underline	Garis ngisor
 ! committed	ditetepake (committed revision = revisi sing wis ditetepake)
 ! stale	kadaluwarsa
 ! Correlated terms	entry = entri; stage = tahap; plan = rencana; scope = cakupan; package = paket; content document = dokumen konten; proposal = usulan; proposed changes = owahan sing diusulake; built-in = gawan; severity = tingkat; pane = panel; section break = pamedhot bagean; nonbreaking space = spasi tanpa pedhot; stylesheet = lembar gaya; outdent = kurangi inden; review = tinjau; line of a table = larik
+! Spelling	Standard Javanese, not Indonesian: cocog (never cocok; nyocogake, pancocogan), dhaptar / ndhaptar / didhaptar (never daptar), bukak (never buka), ciyutake, pasake (Fit; never paske), tandha waca (Punctuation; never tandha wacan), prefixes pa- and ka- instead of pe- and ke-
+! Error	kaluputan (never kesalahan)
+! Alignment of text	pangrataan (never perataan); Align left = Rata kiwa. Aligning panes or a PDF with the text = larasake, panglarasan
+! Replacement	pangganti for the text and for the act (never panggantian); the verb is ngganti
+! As one step	minangka siji langkah sing bisa diwurungake; never “sawijining langkah”, which means “some step”
+! Entire, whole	after the noun: EPUB wutuh, buku wutuh; “kabeh buku” would mean all books
+! Fit, float	Fit = Pasake; Float = Kambangake
+! Dehyphenate	Sambung tembung pedhot (join words that were split at the end of a line)
+! Plain punctuation	Tandha waca prasaja; Smart punctuation = Tandha waca pinter
+! Ignore	Lirwakake, dilirwakake; an ignore = temuan sing dilirwakake
+! Link	noun: Link; verb: Sambungake, kasambung; Unlink = Copot sambungan; Remove link = Copot link
+! Inherit	Inherit = Warisi; Inherited = Warisan
+! Expand, collapse	Beberake, Lempit; Unwrap an element = Bukak bungkus; Unwrap lines = Sambung baris
+! More terms	cleanup = reresik; batch = klompok; embedded = ditempelake; preset = prasetel; search (noun) = panelusuran; continuous = terusan; notices = wara-wara; completion = saran panjangkep; script event = prastawa; Toggle … = Uripake/pateni …; Enable = Aktifake

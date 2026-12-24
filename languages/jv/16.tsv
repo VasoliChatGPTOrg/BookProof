@@ -1,7 +1,7 @@
 4501	Tampilan layar
 4502	Tetenger kaca
 4503	Ora ana draf sing diowahi.
-4504	Ekspor dialangi kesalahan validasi. Bukak Validasi kanggo ninjau revisi sing wis ditetepake.
+4504	Ekspor dialangi kaluputan validasi. Bukak Validasi kanggo ninjau revisi sing wis ditetepake.
 4505	Validasi gagal. Lakokake Validasi sawise mbenerake profil/input: {0}
 4506	Tampilan
 4507	Entenana nganti panulisan file saiki rampung.
@@ -17,14 +17,14 @@
 4517	Panel panjlajah buku
 4518	Kerangka buku disegerake saka draf saiki
 4519	Panel owahan
-4520	Lempit utawa bukak pita
+4520	Lempit utawa beberake pita
 4521	Mode Bandhingake
 4522	Panel koreksi
 4523	Buwang draf aktif
 4524	Pasang, kambangake, sematake utawa dhelikake piranti ruang kerja
 4525	Mode Edit
 4526	Panel golek ing EPUB
-4527	Menyang kesalahan sing ngalangi Simpen utawa Ekspor
+4527	Menyang kaluputan sing ngalangi Simpen utawa Ekspor
 4528	Dhelikake Inspektur
 4529	Panel inspektur
 4530	Muat tata letak ruang kerja Bandhingake sing disimpen
@@ -89,10 +89,10 @@
 4589	Diwurungake
 4590	Lempit pita
 4591	{0} ({1})
-4592	Bukak pita
+4592	Beberake pita
 4593	Ora bisa ngrampungake {0}: {1}
-4594	Kesalahan sing ora dinyana nyela {0}. Laporan diagnostik disimpen ing {1}.
-4595	Kesalahan sing ora dinyana nyela {0}. Laporan diagnostik ora bisa disimpen.
+4594	Kaluputan sing ora dinyana nyela {0}. Laporan diagnostik disimpen ing {1}.
+4595	Kaluputan sing ora dinyana nyela {0}. Laporan diagnostik ora bisa disimpen.
 4596	Reset tata letak
 4597	Atur tata letak…
 4598	Atur ruang kerja…
@@ -100,7 +100,7 @@
 4600	Impor ruang kerja…
 4601	Ekspor ruang kerja…
 4602	Setel ruang kerja lan pita…
-4603	Draf owah nalika daptar kabukak. Bukak maneh sadurunge milih tindakan.
+4603	Draf owah nalika dhaptar kabukak. Bukak maneh sadurunge milih tindakan.
 4604	Batalake operasi sing lagi mlaku
 4605	Operasi sing lagi mlaku wis dibatalake · ruang kerja njaga asil sing ditampilake
 4606	{0} (+{1})
@@ -179,7 +179,7 @@
 4679	Trapake atribut
 4680	Trapake basa ing target
 4681	Trapake ing target
-4682	Owahi, copot utawa tambah atribut sing diidini profil aktif. ID sing diowahi dianyari ing saben link lan referensi ID; ID sing isih dienggo ora bisa dicopot, lan ID tetep unik. Nalika ditrapake, draf sing ngenteni ditetepake bareng owahan iki minangka sawijining langkah sing bisa diwurungake.
+4682	Owahi, copot utawa tambah atribut sing diidini profil aktif. ID sing diowahi dianyari ing saben link lan referensi ID; ID sing isih dienggo ora bisa dicopot, lan ID tetep unik. Nalika ditrapake, draf sing ngenteni ditetepake bareng owahan iki minangka siji langkah sing bisa diwurungake.
 4683	Atribut <{0}>
 4684	Tag basa BCP 47
 4685	Pilih setelan basa.
@@ -209,11 +209,11 @@
 4709	{0} · Ofset sumber {1} · Dawa {2} · {3}
 4710	Setelan basa
 4711	Tag basa
-4712	Kesalahan validasi basa
+4712	Kaluputan validasi basa
 4713	Nilai
 4714	ora ana sing dideklarasikake
 4715	Pratinjau Resiki HTML
-4716	Suntingan sing diusulake: {0} · simpul teks ora owah · ora ana elemen sing dicopot utawa diurutake ulang. Atribut class lan tag panekanan bisa ngowahi pancocokan CSS, semantik aksesibilitas lan rupane. Tinjau sumber persis ing ngisor iki. EPUB sing ditetepake ora owah nganti “Trapake draf”.
+4716	Suntingan sing diusulake: {0} · simpul teks ora owah · ora ana elemen sing dicopot utawa diurutake ulang. Atribut class lan tag panekanan bisa ngowahi pancocogan CSS, semantik aksesibilitas lan rupane. Tinjau sumber persis ing ngisor iki. EPUB sing ditetepake ora owah nganti “Trapake draf”.
 4717	Sumber XHTML sing diusulake
 4718	Copot
 4719	Copot atribut class sing kosong
@@ -242,7 +242,7 @@
 4742	Klik kanggo milih baris sumber. Munggah/Mudhun, Page Up/Page Down, Home lan End kanggo pindhah baris. Peta iki dudu peta kaca cetak utawa PDF.
 4743	Lempit lempitan sumber
 4744	Salin sumber sing dipilih
-4745	Bukak lempitan sumber
+4745	Beberake lempitan sumber
 4746	Lempitan
 4747	Menyang tag XML pasangane
 4748	 · mung diwaca
@@ -263,18 +263,18 @@
 4763	Ganti jeneng elemen pambungkus…
 4764	Ganti ing sumber saiki…
 4765	Bukak/tutup lempitan saiki
-4766	Copot elemen inline pambungkus
+4766	Bukak bungkus elemen inline
 4767	Bungkus pilihan…
-4768	 · kesalahan sintaksis ing baris {0}
+4768	 · kaluputan sintaksis ing baris {0}
 4769	Tempel
-4770	Cocokake karo gaya target
+4770	Cocogake karo gaya target
 4771	Mode tempel
 4772	Teks biasa
 4773	Pratinjau teks papan klip
-4774	“Teks biasa” nganggo gaya paragraf. “Format sing didhukung” njaga panekanan semantik lan link eksternal sing aman. “Cocokake karo gaya target” njaga gaya inline saiki. Skrip, acara, objek sing ditempelake ing njerone, ID papan klip lan CSS sing diimpor dicopot. Tempel ing siji paragraf; tetenger kaca, link cathetan lan ID sing wis ana tetep dilindhungi.
+4774	“Teks biasa” nganggo gaya paragraf. “Format sing didhukung” njaga panekanan semantik lan link eksternal sing aman. “Cocogake karo gaya target” njaga gaya inline saiki. Skrip, prastawa, objek sing ditempelake ing njerone, ID papan klip lan CSS sing diimpor dicopot. Tempel ing siji paragraf; tetenger kaca, link cathetan lan ID sing wis ana tetep dilindhungi.
 4775	Format sing didhukung
 4776	Ganti jeneng elemen
-4777	Ganti jeneng elemen sing ngemot pilihan sumber. Tag inline bisa dadi tag inline liya sing didhukung; paragraf lan irah-irahan bisa dadi tag paragraf/irah-irahan liya. ID lan kabeh atribut tetep dijaga. Pancocokan CSS lan semantik bisa owah.
+4777	Ganti jeneng elemen sing ngemot pilihan sumber. Tag inline bisa dadi tag inline liya sing didhukung; paragraf lan irah-irahan bisa dadi tag paragraf/irah-irahan liya. ID lan kabeh atribut tetep dijaga. Pancocogan CSS lan semantik bisa owah.
 4778	Ganti jeneng elemen sumber
 4779	Bungkus pilihan
 4780	Bungkus isi frasa sing wutuh ing njero body XHTML. Teks lan markup sing wis ana tetep dijaga. Tag semantik anyar bisa ngowahi gaya.
@@ -284,11 +284,11 @@
 4784	Sawise · {0}
 4785	Sadurunge
 4786	Sadurunge · {0}
-4787	Cocok: {0} · file: {1} · Sadurunge / Sawise · teks pangganti harfiah (tanpa substitusi regex)\nOwahan tetep dadi draf sumber. “Wurungake panggantian” mulihake kabeh klompok iki; “Trapake draf” netepake.
-4788	Pratinjau panggantian
-4789	“Ganti kabeh” mbutuhake asil sing jangkep lan ora dikethok, tanpa sumber daya sing dilewati, lan tanpa cocokan sing nglangkahi file utawa ora dipetakake. Ciyutake telusuran lan coba maneh.
-4790	Cocok sing diganti: {0}, ing file draf revisi: {1} · “Wurungake panggantian” mulihake klompok
-4791	Klompok panggantian wis diwurungake · draf liyane tetep disimpen
+4787	Cocog: {0} · file: {1} · Sadurunge / Sawise · teks pangganti harfiah (tanpa substitusi regex)\nOwahan tetep dadi draf sumber. “Wurungake pangganti” mulihake kabeh klompok iki; “Trapake draf” netepake.
+4788	Pratinjau pangganti
+4789	“Ganti kabeh” mbutuhake asil sing jangkep lan ora dikethok, tanpa sumber daya sing dilewati, lan tanpa cocogan sing nglangkahi file utawa ora dipetakake. Ciyutake panelusuran lan coba maneh.
+4790	Cocog sing diganti: {0}, ing file draf revisi: {1} · “Wurungake pangganti” mulihake klompok
+4791	Klompok pangganti wis diwurungake · draf liyane tetep disimpen
 4792	Lakokake Golek ing sesi saiki sadurunge ngganti.
 4793	Suntingan reresik sing dilebokake ing draf aktif: {0} · {1} murungake suntingan iki
 4794	Nglumpukake saran XHTML lokal…

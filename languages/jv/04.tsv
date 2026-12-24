@@ -1,8 +1,8 @@
 901	{0} iku siji-sijine dokumen ing spine.
 902	Dokumen paket ora duwe elemen {0}.
-903	Dokumen navigasi owah sadurunge daptar kaca ditrapake; buka daptar kaca maneh.
-904	Navigasi page-list ora duwe daptar urut sing bisa diedit.
-905	Dokumen navigasi owah sadurunge daptar isi ditrapake. Buka Daptar isi maneh.
+903	Dokumen navigasi owah sadurunge dhaptar kaca ditrapake; bukak dhaptar kaca maneh.
+904	Navigasi page-list ora duwe dhaptar urut sing bisa diedit.
+905	Dokumen navigasi owah sadurunge dhaptar isi ditrapake. Bukak Dhaptar isi maneh.
 906	EPUB iki ora duwe dokumen navigasi EPUB 3 sing bisa diedit.
 907	Ketik pengenal; EPUB mbutuhake pengenal.
 908	Ketik judhul; EPUB mbutuhake judhul.
@@ -18,13 +18,13 @@
 918	Mung gambar PNG, JPEG, GIF lan WebP sarta font TrueType, OpenType, WOFF lan WOFF2 sing bisa diganti; {0} iku {1}.
 919	File {0} ora duwe elemen kanthi ID “{1}”.
 920	File {0} ora ana ing buku.
-921	Manifes ora ndaptar file iki.
+921	Manifes ora ndhaptar file iki.
 922	Item spine {0} dudu dokumen XHTML sing bisa diwaca.
-923	Spine nyebutake item “{0}”, sing ora kadaptar ing manifes.
-924	Spine ndaptar {0} luwih saka sepisan.
+923	Spine nyebutake item “{0}”, sing ora kadhaptar ing manifes.
+924	Spine ndhaptar {0} luwih saka sepisan.
 925	Profil validasi sing aktif ora ngidini metadata {0}.
-926	Paket owah sadurunge editan manifes ditrapake; buka manifes maneh.
-927	Metadata paket owah sadurunge editan ditrapake. Buka Metadata maneh.
+926	Paket owah sadurunge editan manifes ditrapake; bukak manifes maneh.
+927	Metadata paket owah sadurunge editan ditrapake. Bukak Metadata maneh.
 928	Dokumen paket ora duwe elemen metadata.
 929	Pangganti ora kena ngluwihi wates sumber daya 64 MiB.
 930	Panggantine {0}, nanging {1} iku {2}. Pilih file kanthi format sing padha supaya referensi lan entri manifese tetep bener.
@@ -36,8 +36,8 @@
 936	Trapake
 937	Trapake manifes
 938	Trapake metadata
-939	Trapake daptar kaca
-940	Trapake daptar isi
+939	Trapake dhaptar kaca
+940	Trapake dhaptar isi
 941	Isi dipindhah menyang {0} bareng link-linke. Wurungake bakal mbalekake.
 942	Gambar sing dipilih diwenehi properti sampul EPUB; panggunaan liyane ing teks lan bitane tetep ora owah.
 943	Gambar sampul
@@ -55,7 +55,7 @@
 955	Sampul saiki: {0}
 956	Judhul
 957	Isi {0} ditambahake ing pungkasan {1}, lan saben link menyang isi iku melu pindhah. Wurungake bakal misah maneh.
-958	Edit daptar isi
+958	Edit dhaptar isi
 959	Jeneng file
 960	Gunakake aksara, angka, tandha hubung, garis ngisor lan titik. File sing diganti jenenge tetep ana ing foldere lan njaga ekstensine, lan saben link menyang file iku dianyari ing langkah sing padha.
 961	Impor file gambar…
@@ -68,7 +68,7 @@
 968	Gabung dokumen sing dipilih karo sabanjure
 969	Gabung karo dokumen sabanjure
 970	Panulis
-971	Nilai sing diowahi ditulis ing paket minangka sawijining langkah sing bisa diwurungake. Saben elemen, atribut lan katrangan tambahan metadata liyane dijaga, lan ora ana sing dicopot.
+971	Nilai sing diowahi ditulis ing paket minangka siji langkah sing bisa diwurungake. Saben elemen, atribut lan katrangan tambahan metadata liyane dijaga, lan ora ana sing dicopot.
 972	Pengenal
 973	Tetep ora diowahi: {0}
 974	Basa (BCP 47)
@@ -81,33 +81,33 @@
 981	Pindhah blok sing dipilih menyang dokumen sadurunge
 982	Metadata liyane
 983	Kurangi inden
-984	Saben larik nyebutake siji kaca cetak sepisan lan nggandheng menyang tetenger kacane miturut urutan maca. Daptar isi lan urutan spine ora diowahi.
+984	Saben larik nyebutake siji kaca cetak sepisan lan nyambung menyang tetenger kacane miturut urutan maca. Dhaptar isi lan urutan spine ora diowahi.
 985	Label kaca
 986	Kaca: {0}; ana masalah: {1}.
 987	Link tetenger kaca
 988	Copot
 989	Copot
 990	Sampul buku
-991	Gawe daptar isi
+991	Gawe dhaptar isi
 992	Manifes
-993	Daptar kaca
+993	Dhaptar kaca
 994	Pisah sadurunge blok iki
 995	Pisah {0} sadurunge blok sing dipilih dadi dokumen anyar
 996	Blok dokumen
 997	link rusak: {0}
-998	Draf {0} ana kesalahane. Teks valid pungkasan sing ditampilake.
+998	Draf {0} ana kaluputane. Teks valid pungkasan sing ditampilake.
 999	Draf paket ora bisa diwaca, mula struktur sing wis ditrapake sing ditampilake: {0}
 1000	basa {0}
 1001	{0} ing {1}
 1002	Link file iki
 1003	Masalah sabanjure
 1004	Pilih dokumen kanggo ndeleng bloke.
-1005	Buku ora duwe daptar isi.
-1006	Ora ana link sing nggandheng file iki karo file liya.
+1005	Buku ora duwe dhaptar isi.
+1006	Ora ana link sing nyambungake file iki karo file liya.
 1007	ing sanjabane urutan maca linear
 1008	{0} dibukak.
 1009	Ringkesan struktur
-1010	Daptar isi
+1010	Dhaptar isi
 1011	Edit manifes
 1012	Revisi ora duwe simpul struktur.
 1013	Menyang
@@ -115,23 +115,23 @@
 1015	{0} — masalah: {1}
 1016	Urutan maca (spine)
 1017	{0}. {1}
-1018	Entri daptar isi: {0}; dokumen ing urutan maca: {1}; file: {2}; masalah: {3}.
+1018	Entri dhaptar isi: {0}; dokumen ing urutan maca: {1}; file: {2}; masalah: {3}.
 1019	Struktur
 1020	{0} wis owah wiwit diwaca, mula ora ana sing dibukak.
 1021	Maca struktur buku…
 1022	judhul “{0}”
 1023	Digunakake dening {0} ({1})
 1024	Nggunakake {0} ({1})
-1025	Daptar isi
-1026	Saben entri nggandheng menyang dokumen spine utawa salah siji irah-irahane. Entri paling akeh mung kena siji tingkat luwih jero tinimbang entri sadurunge, lan entri sing ing urutan maca ndhisiki entri sadurunge ditandhani. Mung daptar toc sing ditulis maneh, minangka sawijining langkah sing bisa diwurungake.
+1025	Dhaptar isi
+1026	Saben entri nyambung menyang dokumen spine utawa salah siji irah-irahane. Entri paling akeh mung kena siji tingkat luwih jero tinimbang entri sadurunge, lan entri sing ing urutan maca ndhisiki entri sadurunge ditandhani. Mung dhaptar toc sing ditulis maneh, minangka siji langkah sing bisa diwurungake.
 1027	Lebokake irah-irahan
-1028	Entri dijupuk saka irah-irahan miturut urutan spine lan dibukak ing editor daptar isi kanggo ditinjau. Label entri sing wis ana lan entri manual sing valid tetep; ora ana sing ditulis nganti ditrapake.
+1028	Entri dijupuk saka irah-irahan miturut urutan spine lan dibukak ing editor dhaptar isi kanggo ditinjau. Label entri sing wis ana lan entri manual sing valid tetep; ora ana sing ditulis nganti ditrapake.
 1029	Irah-irahan 1 nganti {0}
 1030	Dadekake sampul
 1031	›
 1032	Elemen liyane: {0}
 1033	Pilih {0}
-1034	Trapake utawa buwang draf dokumen navigasi sadurunge ngedit daptar isi.
+1034	Trapake utawa buwang draf dokumen navigasi sadurunge ngedit dhaptar isi.
 1035	Sampul disetel dadi {0}.
 1036	Revisi owah nalika milih sampul; pilih maneh.
 1037	Sampul ora bisa diowahi.
@@ -142,13 +142,13 @@
 1042	Metadata diowahi. Wurungake bisa mbalekake, lan Simpen njaga owahan ing proyek.
 1043	Metadata ora bisa diowahi: {0}
 1044	Metadata ora owah.
-1045	Buka EPUB revisi sing duwe dokumen navigasi kanggo ngedit daptar isine.
-1046	Daptar kaca ditrapake. Kaca: {0}.
-1047	Daptar kaca ora bisa diowahi.
-1048	Daptar kaca ora owah.
-1049	Daptar isi diowahi. Wurungake bisa mbalekake, lan Simpen njaga owahan ing proyek.
-1050	Daptar isi ora bisa diowahi: {0}
-1051	Daptar isi ora owah.
+1045	Bukak EPUB revisi sing duwe dokumen navigasi kanggo ngedit dhaptar isine.
+1046	Dhaptar kaca ditrapake. Kaca: {0}.
+1047	Dhaptar kaca ora bisa diowahi.
+1048	Dhaptar kaca ora owah.
+1049	Dhaptar isi diowahi. Wurungake bisa mbalekake, lan Simpen njaga owahan ing proyek.
+1050	Dhaptar isi ora bisa diowahi: {0}
+1051	Dhaptar isi ora owah.
 1052	{0} Irah-irahan tanpa ID sing dilewati: {1}
 1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nBita sing ditetepake: {5:N0}\n\n{6}
 1054	Mung gambar PNG, JPEG, GIF lan WebP sarta font TrueType, OpenType, WOFF lan WOFF2 sing bisa diganti.
@@ -175,7 +175,7 @@
 1075	{0} dipisah; terusane ana ing {1}, sawise dokumen iku ing urutan maca, lan link menyang ID sing dipindhah melu.
 1076	Sumber utawa kursor owah nalika dokumen anyar lagi dijenengi; ora ana sing dipisah.
 1077	Ganti gambar utawa font sing dipilih
-1078	Buka EPUB revisi kanggo ngedit metadata pakete.
+1078	Bukak EPUB revisi kanggo ngedit metadata pakete.
 1079	Trapake utawa buwang draf dokumen paket sadurunge ngedit metadata.
 1080	Edit metadata buku
 1081	Tambah dokumen sawise sing dipilih
@@ -183,12 +183,12 @@
 1083	Copot file sing dipilih
 1084	Majokake dokumen sing dipilih
 1085	Undurake dokumen sing dipilih
-1086	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+1086	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
 1087	Pilih file revisi ing Buku dhisik.
 1088	Pamedhot bagean
 1089	Goleki referensi menyang file sing dipilih
 1090	Temuan nyebutake apa sing kurang lan panggonane; ora ana katrangan sing digawe-gawe. Kontras dipriksa kanggo werna sing disebutake ing buku; teks tanpa werna dianggep ireng, kaca dianggep putih. Priksa nganggo mripat teks ing ndhuwur gambar lan teks nganggo werna transparan.
-1091	Audit aksesibilitas: kesalahan {0}, pepeling {1}.
+1091	Audit aksesibilitas: kaluputan {0}, pepeling {1}.
 1092	Irah-irahan dibaleni ing tingkat sing padha
 1093	Irah-irahan kosong
 1094	{0} · {1} · {2} · {3}
@@ -211,15 +211,15 @@
 1111	Metadata
 1112	Properti metadata
 1113	Trapake profil
-1114	Blokir ekspor yen validasi isih nglapurake kesalahan
+1114	Blokir ekspor yen validasi isih nglapurake kaluputan
 1115	Revisi sing ditetepake
 1116	Revisi sing ditetepake + audit semantik asli
 1117	Rincian
 1118	Analisis draf gagal. {0}
-1119	Pratinjau draf · owahan: {0} · kesalahan: {1} · pepeling: {2}
-1120	Pratinjau draf · kesalahan: {0} · pepeling: {1}
-1121	Kesalahan
-1122	Kesalahan
+1119	Pratinjau draf · owahan: {0} · kaluputan: {1} · pepeling: {2}
+1120	Pratinjau draf · kaluputan: {0} · pepeling: {1}
+1121	Kaluputan
+1122	Kaluputan
 1123	Saring masalah validasi miturut kategori
 1124	Saring masalah validasi miturut tingkat
 1125	Saiki
@@ -231,9 +231,9 @@
 1131	Ora ana temuan aksesibilitas ing XHTML buku.
 1132	Durung ana revisi sing divalidasi.
 1133	Durung ana revisi sing divalidasi
-1134	Buka revisi kanggo divalidasi.
-1135	Buka sumber masalah sing dipilih
-1136	Buka sumber
+1134	Bukak revisi kanggo divalidasi.
+1135	Bukak sumber masalah sing dipilih
+1136	Bukak sumber
 1137	“{0}” ing {1} ngemot spasi; tulis siji jeneng saben baris.
 1138	Revisi durung divalidasi.
 1139	Audit aksesibilitas
@@ -243,8 +243,8 @@
 1143	Saran
 1144	{0}. Aktifake kanggo validasi isi sing ditetepake lan mbukak Validasi. Draf sing ngenteni dijaga lan ora kalebu ing pamriksan iki.
 1145	{0} · temuan kanggo buku wutuh
-1146	{0} · versi proyek {1} · kesalahan: {2} · pepeling: {3}
-1147	Kesalahan: {0} · pepeling: {1}
+1146	{0} · versi proyek {1} · kaluputan: {2} · pepeling: {3}
+1147	Kaluputan: {0} · pepeling: {1}
 1148	Draf ora divalidasi · pamriksan pungkasan isi sing ditetepake: {0}
 1149	Draf durung divalidasi
 1150	Validasi gagal
@@ -262,9 +262,9 @@
 1162	Validasi: ora ana revisi
 1163	Validasi ngenteni
 1164	 · Draf ora divalidasi (ngenteni: {0})
-1165	Kesalahan: {0} · pepeling: {1} · saran: {2}
+1165	Kaluputan: {0} · pepeling: {1} · saran: {2}
 1166	Masalah validasi
-1167	Kesalahan, pepeling lan saran saka isi sing ditetepake. Pencet Enter utawa klik kaping pindho kanggo mbukak sumber sing dipriksa. Draf sing ngenteni dijaga.
+1167	Kaluputan, pepeling lan saran saka isi sing ditetepake. Pencet Enter utawa klik ping pindho kanggo mbukak sumber sing dipriksa. Draf sing ngenteni dijaga.
 1168	Profil validasi
 1169	Validasi lan Ekspor mriksa revisi miturut profil iki. Owahan sing ditrapake dicathet ing proyek iki lan melu disimpen; siji jeneng saben baris.
 1170	Aturan: {0}
@@ -289,7 +289,7 @@
 1189	{0} {1}. Ora ana file sing ditulis.
 1190	{0} {1}. Ora ana file sing ditulis; kabeh draf isih ngenteni.
 1191	{0} Tinjau masalah validasi buku wutuh sing dipilih. Ora ana file sing ditulis.
-1192	Draf owah nalika mbukak kesalahane. Baleni Simpen utawa Ekspor nganggo sumber saiki.
+1192	Draf owah nalika mbukak kaluputane. Baleni Simpen utawa Ekspor nganggo sumber saiki.
 1193	Ekspor laporan validasi HTML
 1194	Ekspor laporan validasi teks
 1195	Ekspor snapshot validasi sing direkam minangka JSON; cakupan, versi, lokasi, status kadaluwarsa lan draf sing ora kalebu disebutake kanthi cetha. Iki ora nrapake draf utawa nyimpen proyek.
