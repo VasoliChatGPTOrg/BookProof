@@ -27,7 +27,7 @@
 3927	Illos quadros in pare mostrant ad subitu illu passu de illu quadru qui ducet.
 3928	Revisas: {0} / {1}
 3929	Elige una meta .json pro illa relatione de revisione de illa comparatione.
-3930	Illa relatione de revisione de illa comparatione debet usare una via altra de illu originale, illa revisione, illu PDF et illu proiectu.
+3930	Illa relatione de revisione de illa comparatione debet usare una via altra de illu Originale, illa revisione, illu PDF et illu proiectu.
 3931	Illa comparatione fuit mutata dum tu eligis illa meta; esporta de novo illa relatione de revisione.
 3932	Relatione de revisione esportata. Differentias: {0} (non resolutas {1}, revisas {2}, saltatas {3}, restauratas {4}).
 3933	Cartas de fonte qui differunt: {0}.
@@ -196,7 +196,7 @@
 4096	Ordinationes de bibliografia
 4097	Istilu de citatione
 4098	Emendare citatione
-4099	Ligare presente
+4099	Ligare testu iscriptu
 4100	Disligare citationes
 4101	Biblioteca Zotero
 4102	Adiungere ad indice

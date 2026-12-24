@@ -101,3 +101,25 @@ The Latin of scholars and printers from 1500 to 1900. No expert has reviewed the
 | Regulae mutandi | Transform rules | As in blocks 01 to 06 |
 | Editio, editio impressa | Output of the print | *edere*, to give out. Doubtful beside *editio*, edition |
 | Paginae juxta positae, Impositio plurium paginarum | Pages across, N-up | Paraphrase. Doubtful |
+
+## Doubtful words of blocks 13 to 18
+
+| Word | For | How it is formed |
+| --- | --- | --- |
+| Siglum | Language code of Tesseract | The philologist's short sign for a witness; *codex* would be a manuscript |
+| Testimonia | Evidence (for a change or a language) | The *testimonia* of an apparatus |
+| Fides magna, mediocris | High, moderate confidence | As *fides codicis*, the trust a witness deserves |
+| Lemma indicis | Index term | The headword of lexicographers; the entry is *membrum indicis* |
+| Nexus rediens | Backlink | The link that returns to the reference |
+| Notatio | Markup | Marks written into the text; *tessera* is the single tag |
+| Macrum | Macro (citation style) | Greek *makros* as a neuter noun, modern. Doubtful |
+| Forma citandi linguae | Citation locale | The way of citing in one language. Doubtful |
+| Regula @, prooemium | At-rule and its prelude (CSS) | *prooemium* is the preface of a work |
+| Plica, plicatio | Fold, folding | From *plicare*, as a sheet is folded |
+| Effigies | Snapshot | A likeness taken at one moment. Doubtful |
+| Transactio | Transaction | A word of the jurists, here for one complete change |
+| Repositorium clavium | Credential storage | *repositorium*, a shelf or store of a library |
+| Quarantena | Quarantine (macOS) | From the Italian *quarantena* of the ports |
+| Configuratio | Configuration | Late Latin word for a shape. Doubtful |
+| Grex synchronismi, motus synchronus | Sync group, synchronized scrolling | Greek *synchronos*, as in chronology |
+| Typographia uniformis | Uniform typography | Late Latin adjective |

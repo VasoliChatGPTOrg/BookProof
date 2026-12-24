@@ -1,7 +1,7 @@
 2101	Illa espressione XPath «{0}» dat unu numeru, unu testu aut unu valore de veru et falsu, non elementos.
 2102	«{0}» non est una espressione XPath 1.0 valida.
 2103	Una espressione XPath potet abere ad plus {0} caracteres.
-2104	Illa espressione XPath «{0}» clamat «{1}», qui non est una functione de XPath 1.0.
+2104	Illa espressione XPath «{0}» clamat «{1}», qui non est una funtione de XPath 1.0.
 2105	Illa espressione XPath «{0}» concordat con plus de {1} elementos in unu documentu aut de {2} in illu libru. Restringe illa ante que illu exitu illa usat.
 2106	Illa espressione XPath «{0}» probat plus de {1} espressiones regulares differentes. Restringe illa ante que illu exitu illa usat.
 2107	Illa espressione XPath «{0}» dat ad re:test «{1}» con illos segnos «{2}», qui non est una espressione regulare con illos segnos g et i.

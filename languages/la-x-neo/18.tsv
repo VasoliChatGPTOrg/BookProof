@@ -62,7 +62,7 @@
 5162	Impressio / Compositio
 5163	Structura
 5164	Recognitio / Correctura
-5165	Res edendae
+5165	Publicatio
 5166	Styli / Typographia
 5167	Opera citata / Studia
 5168	Accessibilitas
@@ -81,8 +81,8 @@
 5181	Offer nomina, attributa, classes, ID et nexus XHTML, dum tessera scribitur. Nihil inseritur, antequam suggestionem eligas; {0}+Space suggestiones semper petit.
 5182	Primum initium in macOS: exequere BookProof.sh in Terminal. Haec editio subscriptione Apple Developer ID caret nec ab Apple comprobata est. macOS programma non subscriptum ex rete allatum corruptum dicere potest. Hoc scriptum omnes fasciculos programmatis in fasci examinat, deinde rogat, antequam quarantenam ex hoc solo BookProof.app tollat. Proba tantum, cujus origini fidem habes. Post approbationem BookProof.app more solito aperiri potest.
 5183	Norma
-5184	Dispositio paginae
-5185	Ligatura
+5184	Forma paginae
+5185	Compactura
 5186	Columnae
 5187	Specimen
 5188	Constituta
@@ -100,7 +100,7 @@
 5200	Conspectus et index
 5201	Tituli currentes
 5202	Editum
-5203	Plagula et ligatura
+5203	Plagula et compactura
 5204	Paginae edendae
 5205	Examen praeli
 5206	Imprime
@@ -209,8 +209,8 @@
 5309	Nomen clavis constat ex literis ASCII, cifris, hyphen, lineolis infimis vel punctis, ab 1 ad 64.
 5310	Hoc systema repositorium clavium tutum non offert; secretum igitur servatum non est.
 5311	Bibliotheca operum citatorum forma respondit, quam BookProof non legit.
-5312	Bibliotheca operum citatorum in hoc solo computatro legitur.
-5313	Programma bibliothecae operum citatorum in hoc computatro non respondet.
+5312	Bibliotheca operum citatorum in hac sola machina legitur.
+5313	Programma bibliothecae operum citatorum in hac machina non respondet.
 5314	Bibliotheca mea
 5315	Ea bibliotheca operum citatorum inter oblatas non est.
 5316	Clavi API Zotero nullam bibliothecam legere licet.
@@ -221,20 +221,20 @@
 5321	Connecte
 5322	Disjunge
 5323	Inspice denuo
-5324	Zotero in hoc computatro quaeritur…
+5324	Zotero in hac machina quaeritur…
 5325	Zotero apertum est, et bibliotheca ejus legi potest.
-5326	Zotero in hoc computatro apertum non est.
+5326	Zotero in hac machina apertum non est.
 5327	Aperi Zotero 7 vel recentius, deinde inspice denuo.
 5328	Zotero apertum est, sed alia programmata bibliothecam suam legere non sinit.
-5329	In Zotero aperi Settings, elige Advanced et admitte “Allow other applications on this computer to communicate with Zotero”, deinde inspice denuo.
+5329	In Zotero aperi Settings, elige Advanced et fac, ut “Allow other applications on this computer to communicate with Zotero” valeat, deinde inspice denuo.
 5330	Haec redactio Zotero modo respondet, quem BookProof non legit.
 5331	Renova Zotero vel BookProof, deinde inspice denuo.
 5332	Aliud quiddam respondit, ubi Zotero auscultat.
 5333	Claude programma, quod portu 23119 utitur, vel Zotero denuo aperi, deinde inspice denuo.
-5334	BookProof ex Zotero in hoc computatro tantum legit nec bibliothecam tuam unquam mutat. Zotero disjuncto, omnes notitiae et citationes, quae jam in opere sunt, manent.
+5334	BookProof ex Zotero in hac machina tantum legit nec bibliothecam tuam unquam mutat. Zotero disjuncto, omnes notitiae et citationes, quae jam in opere sunt, manent.
 5335	Zotero connexum est.
 5336	Zotero disjunctum est; citationes servatae non mutatae sunt.
-5337	Zotero Desktop tantum in programmate computatri mensalis connecti potest.
+5337	Zotero Desktop tantum in programmate machinae domesticae connecti potest.
 5338	Bibliotheca
 5339	Collectio
 5340	Omnia membra
@@ -279,7 +279,7 @@
 5379	API Web Zotero disjunctum et clavis ejus sublata est; citationes servatae non mutatae sunt.
 5380	Nulla clavis API Web Zotero servata est. Connecte clave.
 5381	Connecte prius API Web Zotero.
-5382	API Web Zotero tantum in programmate computatri mensalis connecti potest.
+5382	API Web Zotero tantum in programmate machinae domesticae connecti potest.
 5383	Opus nullas notitias ex Zotero lectas habet.
 5384	In Zotero mutatae: {0}; non mutatae: {1}; in bibliotheca sua non jam exstantes: {2}; non lectae: {3}. Renova solas notitias mutatas uno actu, quem Revoca rescindit, substituit et caeteras, ut servatae sunt, retinet.
 5385	Notitiae operis
