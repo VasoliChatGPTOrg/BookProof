@@ -179,3 +179,19 @@
 | ལམ་སྟོན | navigation (EPUB) | "showing the way" |
 | འབྲེལ་ཡིག, བསྡུས་རྟགས, ཚེག་ཤད | ligature, apostrophe, punctuation | "joined letter", "sign of contraction", the two Tibetan marks for all |
 | སྐབས་དཔེ | snapshot | "copy of the moment" |
+| མེད་ཚབ | fallback | "in place of what is absent" |
+| སྤོ་ཚད | offset, shift | "measure of moving" |
+| ཟླ་སྦྱོར | mapping of pages | "joining in pairs" |
+| ར་སྤྲོད | verification against the scan | the old word for giving proof; the command is ར་སྤྲད |
+| ཁས་ལེན | claim of conformance in a PDF | "to assert", as in a debate |
+| བཏགས་པའི་ཆ་ཤས | pseudo-element | "component that exists by designation" |
+| སྐར་རྟགས, ཉིས་ཚེག | asterisk, colon | "star sign", "two dots" |
+| སྐབས་མཚམས | scene break | "boundary of an episode" |
+| ཡིག་ཤུབས | envelope | "sheath of a letter" |
+| འཕྲེད་ཤོག, གཞུང་ཤོག | landscape, portrait | "crosswise leaf", "lengthwise leaf" |
+| མ་ཕྱི | template | "mould" |
+| ཁ་སྤྲོད་ཤོག་ངོས | facing pages | "pages face to face" |
+| སྐུལ་ཡིག | script (program code) | "writing that sets in motion" |
+| བཟོ་ལྟ | design of a book | "look of the workmanship"; དབྱིབས is only the view Design |
+| ཚོན་ཕོར | palette | "bowl of colours" |
+| བསྐྱུར་རྟགས | ellipsis | "sign of what is left out" |

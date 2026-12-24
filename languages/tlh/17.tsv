@@ -17,7 +17,7 @@
 4817	ghItlhHom; DachoHlaH
 4818	Hal laDlu' neH. mu'mey tIwIv 'ej velqa' yItlhap; naDev paq mu'mey DachoHlaHbe'. 
 4819	{0} Hal ngoq · {1} · {2}
-4820	{0} · {1} · Hal tlhegh {2} · nab chIjmeH mIw
+4820	{0} · {1} · Hal tlhegh {2} · pu'jIn chIjmeH mIw
 4821	Hal lo'lu'pu'bogh
 4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 4823	{0} · {1}
@@ -94,21 +94,21 @@
 4894	SoQmoHlaHbogh BookProof 'ay' naQ ghajbe' Halvam.
 4895	Halvam laDlu' neH. DanuDmeH, yInej; bItammeH, paq chu' XHTML DachoHlaHbogh poQlu'.
 4896	DaH Hal 'ay' yISoQmoH pagh yIpoSmoH
-4897	ngaSbogh Hal tlhegh Doch yIteq
+4897	ngaSbogh Hal tlhegh Doch yIvelHa'
 4898	wa'DIch mu'mey ngaSbogh paq jo yIwIv, 'ej ngoq jIH, jIH wavlu'bogh ghap yIlo'.
-4899	tlhegh Doch perDaq Hal wIv yIlan
+4899	tlhegh Doch per lo'taHvIS Hal wIv yIvel
 4900	velqa' lanmeH DuHmey Qorwagh poStaHvIS choH Hal wIv ghap. choHmeylIj chu' pollu'pu'.
 4901	paq chu' ghItlhHomDaq velqa' buq mu'mey chellu'pu'.
 4902	HaSta jIHDaq, ngoq jIHDaq, jIH wavlu'boghDaq ghap XHTML mu'tlhegh ghom yIwIv.
 4903	Hal yI'ol
-4904	Hal Qu' chuq
+4904	Hal Qu' yoS
 4905	bIghItlhtaHvIS yInaQmoH
 4906	Doch per Doch De' ghap DaghItlhtaHvIS, qeSmey 'ang BookProof.
 4907	bIpoQDI' neH, qeSmey 'ang BookProof.
 4908	tlhegh ngutlh tIgh yIchoH
 4909	ngaqlu'bogh XHTML mu'mey tIwIv; Doch per yIwavQo'.
 4910	XML ngutlh ngoq wav wIv. ngutlh naQ yIwIv.
-4911	BCP 47 Hol per lugh yIghItlh; sr-Latn, sr-Cyrl, en-GB ghap rur. Hol DuH chImvaD, “mung Hol yIlo'” “Hol Sovbe'lu'bogh” ghap yIwIv.
+4911	BCP 47 Hol per lugh yIghItlh; sr-Latn, sr-Cyrl, en-GB ghap rur. Hol DuH chImvaD, “SoSvo' Hol yISuq” “Hol Sovbe'lu'bogh” ghap yIwIv.
 4912	Hol per 'aqroS: {0} ngutlh.
 4913	tIgh buv lIngpu'bogh BookProof yImotlhmoH
 4914	SoQmoHbogh Doch per yIteq
@@ -131,7 +131,7 @@
 4931	{1} DaqDaq {0} lo'laHbe' BookProof: mu'mey luwIvlu'pu'bogh SeH {2} ({3}). chutvetlh yIchoH pagh latlh lo'laHghach yIwIv.
 4932	ngutlh tIgh mob Dalo'meH, paq chu' EPUB DachoHlaHbogh poQlu'.
 4933	CSS nab ngaqbogh BookProof lo'lu'chugh, {0} lo'laHghach DaneHbogh ({1}) SImlaHbe' BookProof. pagh choHlu'pu'.
-4934	ngutlh tIgh mob tetlh “{0}” lIngpu' BookProof, 'ach choHpu' latlh. DaH CSSDaj pollu'pu'.
+4934	ngutlh tIgh mob tetlh “{0}” lIngpu' BookProof, 'ach choHpu' latlh. DaH CSS tIghmeyDaj pollu'pu'.
 4935	QIHlu'pu' ngutlh tIgh mob tetlh “{0}” lIngpu'bogh BookProof. latlh ngutlh tIgh mob Dalo'pa', ngoq jIHDaq yItI' pagh yIcheghmoH.
 4936	ngutlh tIgh mob tetlh yIrar; paq head latlh tIgh 'emDaq yIlan.
 4937	mu'tlhegh ghom tIgh Dalo'pa', XHTML ghItlhHom yIlughmoH.
@@ -176,7 +176,7 @@
 4976	tay'taHghach ghom: PDF + mung paq + paq chu'
 4977	tay'taHghach ghom: PDF + paq chu'
 4978	ngaQ — chIjmeH mIw tlha'
-4979	DIch SeH — bIpoQDI' tay'moH
+4979	SoH DaSeH — bIpoQDI' tay'moH
 4980	PDF: tenwal mI'mey Dangu'nIS
 4981	PDF: Hal tenwal Degh tu'lu'be'
 4982	mung paq: mu'mey tenwal ghap Daq pong mob tu'lu'be'
@@ -187,7 +187,7 @@
 4987	paqmeyvamvaD tay'taHghach qeqtaH BookProof…
 4988	PDF: 'ay'vam rurbogh tenwal mIllogh mu'mey tu'lu'be'
 4989	QIt tay'taHvIS vIH
-4990	vIHghach yItay'moH
+4990	vIHtaHghach yItay'moH
 4991	tay'taHghach
 4992	luj tay'taHghach: {0}
 4993	tay'taHghach ghom leghlu'boghDaq DaH Qorwagh 'ay' tu'lu'be'.
@@ -218,7 +218,7 @@
 5018	apostrophe motlh
 5019	jatlhmeH Degh motlh
 5020	wej Degh mach
-5021	Daq chIm wavbe'bogh, tlheghHom So'lu'bogh ghap yIwIv.
+5021	ngutlh chIm rarbogh, tlheghHom So'lu'bogh ghap yIwIv.
 5022	Daq chIm yImotlhmoH
 5023	Dach BookProof chaw' ta.
 5024	HaSta tIgh: {0} · naDev vum De'wI'

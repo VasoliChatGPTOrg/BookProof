@@ -189,3 +189,68 @@ EPUB, HTML, CSS, OCR, PDF, ID and names stay as they are and take endings with a
 | si-tuku, si nu-tuku | serif, sans | with horns, without horns |
 | ᵍᵉˢ̌kišib₃-ra | printer | wood that seals |
 | ᵍᵉˢ̌ĝal₂-taka₄ | key | wood that opens |
+| dub-ulutim₂ | style sheet | tablet of the forms |
+| gal-tur | upper and lower case | large and small |
+| nam-gu₂-sum | typography | craft of the signs |
+| nam-sa₆-ga | optimization | being made good |
+| gu₂-ĝar-ra gun₃ | palette | gathering of colours |
+| dub ĝiri₃-ĝen-na, dub pisan-na | navigation document, package document | tablet of the way, of the basket |
+| inim-pad₃-da | definition, declaration | word that is named |
+| inim-bur₂-ra | dictionary article | explained word |
+| inim-saĝ-ĝa₂ | headword | word of the head |
+| igi-niĝin-na | browser | eye that goes round |
+| niĝ₂-šu-ur₃-ra | eraser | thing that wipes |
+| ĝiskim-sar | symbol | written sign |
+| šid-gi₄ | quantifier | returning count |
+| mu-ki, saĝ-mu | namespace, prefix | name of the place, head of the name |
+| lu₂-kiĝ₂, a₂-ĝal₂ | handler, capability | worker, one with strength |
+| ĝiskim-ti, ĝalga | confidence, heuristic | trust, counsel (old words, widened) |
+| gi-diš-ninda | ruler | measuring reed (old word, widened) |
+| gurum, bad | collapse, expand | to bend, to open wide (old words, widened) |
+| a-ab-ba, tir, ĝeštin, e₂-dub-ba-a | palettes Ocean, Forest, Burgundy, Office | sea, wood, wine, school |
+| im-gid₂-da im-ma | physical page | page of the clay |
+| gi-ninda, gi-ninda ra | calibration, to calibrate | measuring reed |
+| niĝ₂-su₃ | offset, distance | thing far away |
+| a₂-taḫ | fallback | helper |
+| nam-sa₂-sa₂ | page mapping | state of being matched |
+| us₂-saĝ | rectangle | long side and front |
+| a-šag₄ | region | area |
+| zid-bi pad₃, niĝ₂-zid-pad₃ | to verify, verification | to find its truth |
+| ki-nu₂ sar-ra | text layer | bed of the writing |
+| šag₄ min₃-a | ambiguous | of two hearts |
+| niĝ₂-umuš | heuristics | thing of discernment |
+| niĝ₂-igi-ĝar | proposal | thing set in front |
+| ĝarza bala | transform rule | rule that turns over |
+| saĝ-daḫ, eĝer-daḫ | prefix, suffix | added at the head, behind |
+| inim-šu-bar-ra | license | word of release |
+| šag₄-ĝar, šag₄-ga ĝar | embedding, to embed | to set inside |
+| ḫa-la šu-gu₂-sum | font subset | share of the font |
+| inim ĝar | to claim (conformance) | to lay a claim, a term of the law |
+| nam-ĝarza | conformance | being by the rule |
+| nam-sig | resolution | fineness |
+| niĝ₂-a-zu | diagnostics | matter of the physician |
+| ĝeš-kiĝ₂, ĝeš-kiĝ₂-ti | device, engine | tool of work, of the craftsman |
+| ĝeš-šita₅ | computer, desktop | tool of accounting |
+| nam-ibila | inheritance of settings | state of an heir |
+| ᵍᵉˢ̌u₃-šub | template | brick mould |
+| gu₂, gu₂ keše₂-da | edge, binding edge | bank, tied bank |
+| igi-ĝar, sukud-ra, daĝal-la | orientation, portrait, landscape | set face, tall, wide |
+| igi, murgu₂ | front, back of a sheet | face, back |
+| us₂-sa eš₂-gar₃ | series | following of books |
+| sa₁₀ mul-la | rating | value in stars |
+| im-keše₂ | envelope | tied clay |
+| ĝarza im-ma, ĝarza dam-gar₃ | paper standard, trade convention | rule of clay, of the merchant |
+| kud dal-ba-na | scene break | cut between |
+| gu₂-sum keše₂-da | ligature | tied signs |
+| ĝiskim inim-ma | punctuation | signs of the word |
+| dim₂-ma sar-ra | typography | shaping of the writing |
+| si-sa₂ ni₂-ba | autocorrect | straightening by itself |
+| gu₂ šub, niĝ₂-gu₂-šub | to ignore, ignored finding | to neglect |
+| lu₂-šum₂-ma | provider | one who gives |
+| u₄-kiĝ₂ | session | day of work |
+| niĝ₂-pa-e₃, nam-šu-du₇ | publication, readiness | thing made to shine, perfection |
+| ab-gal | screen | great window |
+| gi-a-ge₆, gi-ge₆, gi-dadag | pen, pencil, marker | ink reed, black reed, bright reed |
+| gi-na | canonical | firm, standard |
+| umuš-ta | inferred | from reasoning |
+| im-la₂ | volume of a cited work | bound clay |

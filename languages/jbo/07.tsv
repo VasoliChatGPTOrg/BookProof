@@ -147,7 +147,7 @@
 1947	no steci matygau stuzi .i lo namcu tcita cu pilno lo basti frica
 1948	no krasi papri sinxa cu zvati lo vi stuzi ja nuncne .i ko cuxna lo papri sinxa pe lo kracku
 1949	pu fliba lo nu jarco la'o gy. PDF .gy. .i {0}
-1950	fi lo cabna stuzi be lo kracku ja lo se cuxna nuncne
+1950	fi lo cabna stuzi be lo kracku .a lo se cuxna nuncne
 1951	EPUB papri {0} → PDF {1} · {2}{3}
 1952	 · na'e pamei sinxa
 1953	 · sinxa na zvati
@@ -188,7 +188,7 @@
 1988	krefu jarco lo vi PDF papri
 1989	krasi xruti lo PDF papri stuzi
 1990	ko pamoi cuxna lo se pilno nuncne
-1991	ko pamoi cuxna lo papri sinxa pe lo kracku ja lo nuncne poi lo krasi papri be ke'a cu se djuno
+1991	ko pamoi cuxna lo papri sinxa pe lo kracku .a lo nuncne poi lo krasi papri be ke'a cu se djuno
 1992	ko pamoi cuxna lo pamei papri sinxa pe lo kracku
 1993	zbasu lo sitna kurfa pe lo PDF
 1994	ko pamoi jarco lo krasi poi me la'o gy. PDF .gy. ne'i lo cimei nu karbi
@@ -291,7 +291,7 @@
 2091	lo javni be la'o gy. {0} .gy. ba fendi pa lerfu pe la'o gy. Unicode .gy. ne'i la'o gy. {1} .gy. .i ko gasnu lo nu lo morna cu mapti lo mulno lerfu
 2092	lo morna .e lo basti pe lo javni be la'o gy. {0} .gy. ka'e vasru su'e {1} lerfu
 2093	lo javni be la'o gy. {0} .gy. pu dukse temci tu'a la'o gy. {1} .gy. gi'e se sisti .i ko sampu gasnu lo javni morna
-2094	lo javni be la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna ja lo kuspe be ri
+2094	lo javni be la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be ri
 2095	lo basti pe lo javni be la'o gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na ka'e se basti .i ko pilno zoi gy. $1 .gy. .a zoi gy. ${{name}} .gy. tu'a lo girzu be lo morna .i ko pilno zoi gy. $0 .gy. tu'a lo mulno mapti .i ko pilno zoi gy. $$ .gy. tu'a lo rupnu sinxa
 2096	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu ri
 2097	lo vi farvi be la'o gy. BookProof .gy. na kakne lo nu pilno lo galfi javni pe la'o gy. {0} .gy.

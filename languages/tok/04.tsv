@@ -39,7 +39,7 @@
 939	kepeken linja pi lipu lili
 940	kepeken linja kipisi
 941	ijo li tawa {0} lon poka pi linja tawa ona. “pali monsi” li pana sin e ona tawa ma open.
-942	sitelen wile li kama sinpin lipu “EPUB”. ona li awen lon ma ante pi toki. nanpa “byte” ona li ante ala.
+942	sitelen wile li kama sinpin lipu “EPUB”. ona li awen lon ma toki ante. nanpa “byte” ona li ante ala.
 943	sitelen pi sinpin lipu
 944	lipu suli li jo ala e sitelen pi sinpin lipu.
 945	sona lipu
@@ -103,7 +103,7 @@
 1003	ike kama
 1004	o wile e lipu. ni la sina lukin e leko ona.
 1005	lipu suli li jo ala e linja kipisi.
-1006	linja tawa ala li lon meso pi lipu ilo ni pi lipu ilo ante.
+1006	linja tawa ala li wan e lipu ilo ni e lipu ilo ante.
 1007	lon ala nasin lukin suli
 1008	{0} li open.
 1009	lukin pi nasin lipu
@@ -120,14 +120,14 @@
 1020	ilo li lukin e {0}. ni li pini la ona li ante. ni la ala li open.
 1021	ilo li lukin e nasin pi lipu suli…
 1022	nimi lipu “{0}”
-1023	{0} li kepeken e ni ({1})
+1023	{0} li kepeken ni ({1})
 1024	ni li kepeken {0} ({1})
 1025	linja kipisi
 1026	linja tawa pi ijo ale li tawa lipu pi nasin lukin anu nimi suli ona. ijo li ken anpa wan taso tan ijo sewi ona. ijo li lon sinpin pi ijo monsi lon nasin lukin la sitelen sona li lon ona. linja “toc” taso li ante. ni li pali wan. “pali monsi” li weka e ona.
 1027	nimi suli kin
 1028	ijo li kama tan nimi suli lon nasin lukin, li open lon lupa pi linja kipisi tawa lukin pona sina. nimi pi ijo lon en ijo pona pi pali jan li awen. sina kepeken ala ona la ala li ante.
 1029	nimi suli 1 tawa {0}
-1030	kepeken sinpin lipu
+1030	kepeken tawa sinpin lipu
 1031	›
 1032	ijo ilo ante: {0}
 1033	wile e {0}
@@ -187,7 +187,7 @@
 1087	o wile e lipu ilo pi lipu pona lon “lipu suli”.
 1088	kipisi sin
 1089	alasa e linja tawa lipu ilo wile
-1090	ijo alasa li toki e ni: seme li weka? ona li weka lon seme? ilo li pali ala e toki sin. ilo li lukin e ante kule pi kule lon lipu suli. kule li lon ala la toki li pimeja, lipu lili li walo. toki li lon sewi sitelen, anu kule li sama telo la o lukin e ona kepeken oko sina.
+1090	ijo alasa li toki e ni: seme li weka? ona li weka lon seme? ilo li pali ala e toki sin. ilo li lukin e ante kule kepeken kule lon pi lipu suli. kule li lon ala la toki li pimeja, lipu lili li walo. toki li lon sewi sitelen, anu kule li sama telo la o lukin e ona kepeken oko sina.
 1091	alasa pi ken pi jan ale: pakala {0}, ken pakala {1}.
 1092	nimi suli li lon tenpo mute lon anpa sama
 1093	nimi suli li jo ala
@@ -256,7 +256,7 @@
 1156	toki lili
 1157	alasa pi lipu mama
 1158	ante
-1159	poki “EPUB”
+1159	lipu lawa
 1160	lipu lili
 1161	 · alasa pakala li lon ala toki pali (tenpo kama {0}, pakala {1})
 1162	alasa pakala: lipu pona ala

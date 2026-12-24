@@ -8,8 +8,8 @@
 4508	rInpa' EPUB labmeH mIw yIloS.
 4509	rInpa' jInmol choqmeH mIw yIloS.
 4510	rInpa' ja'meH QIn labmeH mIw yIloS.
-4511	rInpa' tIgh ghom labmeH mIw yIloS.
-4512	vummeH pa'vetlh ngaSbe' BookProofvam.
+4511	rInpa' tIgh tetlh labmeH mIw yIloS.
+4512	vummeH pa'vetlh ngaSbe' BookProof.
 4513	'olmeH Qorwagh poStaHvIS choH jInmol. Qu' yIta'qa'.
 4514	nIteb SeHlaw nab
 4515	nIteb SeHlaw nab cheghmoHlu'pu' · jan Da'angmeH, SeHlawmey tetlh pagh ra'meH mu'mey nejmeH Daq yIlo'
@@ -21,7 +21,7 @@
 4521	nuDmeH mIw
 4522	lughmoHghach SeHlaw
 4523	DaH ghItlhHom yIwoD
-4524	vummeH pa' janmey tIrar, tItlhabmoH, tIngaQmoH, tISo' ghap
+4524	vummeH pa' janmey tIrar, tItlhabmoH, tIngaDmoH, tISo' ghap
 4525	choHmeH mIw
 4526	EPUB paqDaq nejmeH SeHlaw
 4527	choqmeH labmeH ghap botbogh QaghDaq yIjaH
@@ -128,14 +128,14 @@
 4628	rarwI' ghorlu'pu'bogh
 4629	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.
 4630	XHTML Doch, XHTML ghItlhvam ghap yIwIv.
-4631	per, mung Hol, Hol Sovbe'lu'bogh ghap yIwIv.
+4631	per, SoSvo' Hol, Hol Sovbe'lu'bogh ghap yIwIv.
 4632	mu'mey choH Say'moHghach; Hal pollu'pu'.
 4633	CSS nuDmeH mIw
 4634	ghItlhvamDaq ID “{0}” lo'lu'pu'.
 4635	cha'logh lo'lu'bogh ID
 4636	CSS nab motlhmoHlaHbe' BookProof: Qob. Hal pollu'pu'.
 4637	XML mu'mey choH nab motlhmoHghach; Hal pollu'pu'.
-4638	mung Hol yIlo'
+4638	SoSvo' Hol yISuq
 4639	Hol DachoHmeH, wa' XHTML ghItlh 'aw' Doch poQlu'.
 4640	{0}; Hal Daq {1}
 4641	wa' mu'tlhegh ghom ngaqbogh BookProof qoDDaq mu'mey tIwIv. tenwal Deghmey, QInHom rarwI'mey, ID ghajbogh Dochmey naQ je tIwIvQo'.
@@ -144,7 +144,7 @@
 4644	{0} pong yIchoH: {1} (qech potlh; chaq choH CSS wIvwI'mey)
 4645	Hol yIwIv
 4646	Doch per Doch De' nab yImotlhmoH
-4647	DochvamDaq cha' Hol Doch De' chaw'be' DuH ghomvam. Hol Doch De' teqlaH “mung Hol yIlo'”.
+4647	DochvamDaq cha' Hol Doch De' chaw'be' DuH ghomvam. Hol Doch De' teqlaH “SoSvo' Hol yISuq”.
 4648	ngo' ghItlh Hol DoS.
 4649	tu'lu'be'choH Hol DoS.
 4650	choH Hal. DaH DoSvaD Hol Qorwagh yIpoSmoHqa'.
@@ -199,8 +199,8 @@
 4699	Doch Hol
 4700	Doch <{0}>
 4701	pIm lang, xml:lang je; per Dalo'DI', lo'laHghach DawIvpu'bogh ghaj cha'.
-4702	ngaSbogh Doch Hol yIlo'
-4703	XHTML mung Hol: {0}
+4702	SoSvo' yISuq
+4703	XHTML Hol; SoSvo' Suqlu'pu': {0}
 4704	mu'mey Holmey
 4705	{0} · {1} mu'mey chuq
 4706	DochDaq maqlu'pu'
@@ -219,7 +219,7 @@
 4719	class Doch De' chIm yIteq
 4720	{0} yIteq
 4721	class mu'mey cha'logh lo'lu'bogh tIteq
-4722	DoSvam Hol Doch De' yIteq 'ej mung HolDaj yIlo'.
+4722	DoSvam Hol Doch De' yIteq; vaj SoSvo' Hol Suq.
 4723	paq Holmey
 4724	Hol yIngu'
 4725	srpski Hol (ćirilica)
@@ -234,7 +234,7 @@
 4734	tlhegh chuq DaneHbogh (tutmey)
 4735	{0} ({1} choH)
 4736	sr-Latn, sr-Cyrl, en-GB, …
-4737	naDev Hol Doch De' chaw'be' DuH ghomvam. teqlaH “mung Hol yIlo'”.
+4737	naDev Hol Doch De' chaw'be' DuH ghomvam. teqlaH “SoSvo' Hol yISuq”.
 4738	Sovbe'lu'
 4739	Hol Sovbe'lu'bogh (Doch De' chIm)
 4740	nungbogh jIH yIlo'; ghItlhHom moj
@@ -259,12 +259,12 @@
 4759	tlheghDaq tutDaq je yIjaH…
 4760	CSS Degh rarlu'boghDaq yIjaH
 4761	paq rarwI' DoS yIpoSmoH
-4762	{0} · {1} · Hal nab · {2} tlhegh · ghItlhmeH Degh tlhegh {3}
+4762	{0} · {1} · Hal pu'jIn · {2} tlhegh · ghItlhmeH Degh tlhegh {3}
 4763	ngaSbogh Doch pong yIchoH…
 4764	HalvamDaq yItam…
 4765	DaH 'ay' yISoQmoH pagh yIpoSmoH
-4766	ngaSbogh tlhegh Doch yIteq
-4767	wIv yIngaSmoH…
+4766	ngaSbogh tlhegh Doch yIvelHa'
+4767	wIv yIvel…
 4768	 · pab Qagh; tlhegh {0}
 4769	velqa' yIlan
 4770	DoS tIgh yIlo'
@@ -276,9 +276,9 @@
 4776	Doch pong yIchoH
 4777	Hal wIv ngaSbogh Doch pong yIchoH. latlh tlhegh Doch per ngaqlu'bogh mojlaH tlhegh Doch per; latlh mu'tlhegh ghom 'ay' pong ghap Doch per mojlaH mu'tlhegh ghom 'ay' pong ghap. IDmey, Hoch Doch De' je pollu'. chaq choH CSS wIvwI'mey qech je.
 4778	Hal Doch pong yIchoH
-4779	wIv yIngaSmoH
-4780	XHTML body qoDDaq tlhegh Dochmey naQ ngaSmoH Doch per chu'. mu'mey, Doch permey je pollu'. chaq tIgh choH Doch per chu'.
-4781	Hal wIv yIngaSmoH
+4779	wIv yIvel
+4780	XHTML body qoDDaq tlhegh Dochmey naQ vel Doch per chu'. mu'mey, Doch permey je pollu'. chaq tIgh choH Doch per chu'.
+4781	Hal wIv yIvel
 4782	XHTML Doch per
 4783	choHlu'pu'DI'
 4784	choHlu'pu'DI' · {0}

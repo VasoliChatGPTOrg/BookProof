@@ -1,7 +1,7 @@
 4201	a Dochmey, href Doch De' je chaw'be' 'olmeH DuH ghomvam.
 4202	ra'vam poQbogh De' 'echlet Dochmey Doch De' ghap chaw'be' 'olmeH DuH ghomvam.
 4203	QIjmeH tlhegh Dochvam chaw'be' 'olmeH DuH ghomvam.
-4204	QIjmeH tlhegh law' ghaj mIlloghvam De' 'echletvam ghap. QIjmeH tlhegh DachoHpa', XHTMLDaj yIlughmoH.
+4204	QIjmeH tlhegh law' ghaj mIlloghvam De' 'echletvam ghap. QIjmeH tlhegh DachoHpa', XHTML ngoqDaj yIlughmoH.
 4205	paqvam poSmoHlu'pu'boghDaq mIllogh jo yIwIv.
 4206	De' 'echlet, tab wavbogh mu'mey ghap ngaSbe' velqa' buq.
 4207	pa'Hommey tay'moHlu'pu'bogh ngaS De' 'echlet velqa'; mIr law' tut law' ghap 'elbogh pa'Hom ghajbe'bogh De' 'echlet velqa' yItlhap.
@@ -93,7 +93,7 @@
 4293	DuHmey ▾
 4294	{0} SeHlaw DuHmey
 4295	wIvvaD qonwI' CSS SImlu'pu'bogh; laDmeH ngutlh Segh, tInmoHmeH mI' je wej qellu'. DuDlu'pu'chugh, lo'laHghachmey pIm ghaj mu'tlhegh ghommey luwIvlu'pu'bogh.
-4296	SeHlaw yIngaQmoH
+4296	SeHlaw yIngaDmoH
 4297	navDaq yIghItlh
 4298	laDlu'DI', choHlu'DI', cha' paq nuDlu'DI', 'ollu'DI', PDF 'anglu'DI' je, naDev neH paq mu'mey vummoH De'wI'.
 4299	tInmoHmeH mI' yItaghqa'moH
@@ -206,9 +206,9 @@
 4406	yISo'
 4407	{0} SeHlaw · {1}
 4408	SeHlaw DuHmey
-4409	yIngaQmoH
+4409	yIngaDmoH
 4410	yI'ang
-4411	yIngaQHa'moH
+4411	yIngaDHa'moH
 4412	EPUB lablaHbe'pu' BookProof: {0}
 4413	bIlablaHbe': 'olwI' Qaghmey tIlughmoH, pagh DuH ghom yIchoH.
 4414	jInmol choqlaHbe'pu' BookProof: {0}
@@ -216,7 +216,7 @@
 4416	ja'meH QIn lablaHbe'pu' BookProof: {0}
 4417	EPUB nuDlu'pu'bogh lablu'pu' · jInmol choqmeH mIw pIm
 4418	EPUB nuDlu'pu'bogh velqa' lablu'pu'; wej choqlu' choHmey chu'
-4419	tIgh ghom ghItlhlu'be'pu'; ghoch paq je choHlu'be'pu'.
+4419	tIgh tetlh ghItlhlu'be'pu'; ghoch paq je choHlu'be'pu'.
 4420	luj 'olmeH mIw: {0}
 4421	bIlabpa', rInpa' ta ghItlhmeH mIw yIloS.
 4422	jInmol Dachoqpa', rInpa' EPUB labmeH mIw yIloS.

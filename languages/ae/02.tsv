@@ -7,7 +7,7 @@
 307	XHTML rāštiš
 308	XML rāštiš
 309	{0} Karšō {1}, gātuš {2}.
-310	Vīšātəm upadaxštəm '{0}' karše {1}, gātuuō {2}, nōiṱ haδa bastə̄m upadaxšta '{3}' haṇjasaiti.
+310	Vīšātəm upadaxštəm '{0}' karše {1}, gātuuō {2}, nōiṱ haδa basta upadaxšta '{3}' haṇjasaiti.
 311	Darəzahe karanō parō zrū jasaṱ. Imā haṇdāmąn nōiṱ basta həṇti: {0}.
 312	Darəzahe karanō parō zrū jasaṱ yaδa {0} framairiieite.
 313	Baxəδrəm '{0}' iδa nōiṱ x́iiāṱ. Imaṱ x́iiāṱ: '{1}' vā '{2}'.
@@ -186,15 +186,15 @@
 486	{0} · {1}
 487	EPUB var. {0}
 488	Aiβiuuaēna
-489	Vīspa HTML gaēθa xᵛaēpaiθīm vīrāstārəm upakarštəm ca dāraiieiti. Gərəptəm, nipixštiš, nibərətiš uta vacastaštinąm vīrāštiš aṇtarə auuaom darəzəm hištəṇti. EPUB darəzanąm hąmraēθβitiš vībaxtiš vā aniiąm hąmstāitōiš sāsnąm isaiti uta iδa nōiṱ upastāta asti.
-490	Aniia duuarąn
+489	Vīspa HTML gaēθa xᵛaēpaiθīm vīrāstārəm upakarštəm ca dāraiieiti. Gərəptəm, nipixštiš, nibərətiš uta vacastaštinąm vīrāštiš aṇtarə aom darəzəm hištəṇti. EPUB darəzanąm hąmraēθβitiš vībaxtiš vā aniiąm hąmstāitōiš sāsnąm isaiti uta iδa nōiṱ upastāta asti.
+490	Aniia duuara
 491	Tąθriiō
 492	Raoxšnō
 493	Hāiti.hąmārō
 494	naēciš naskō gərəptō
 495	Fraθō fraskəmbahe
 496	Ərəš.kərətaiiō auui Vīrāstahe upakarštəm varəštā̊: {0}.
-497	Ciθrəm, gərəptəm nidāitiš vā uruuaēšta yaδa ərəš.kərətaiiō vīšātā̊ ā̊ŋharə. Tauua nauua vīrāštaiiō dərətā̊.
+497	Ciθrəm, gərəptəm nidāitiš vā uruuaēšta yaδa ərəš.kərətaiiō vīšātā̊ ā̊ŋharə. Tauua nauuā̊ vīrāštaiiō dərətā̊.
 498	Hacimnəm haṇdāma aṇtarə nipixštəm gəuruuaiia.
 499	Nūrəm XHTML
 500	Yuxtəm
@@ -272,7 +272,7 @@
 572	{0} nōiṱ tauuaiti daēsaiiatə̄e.
 573	Haṇdāma <{0}> aṇtarə Dātəm vīšāiia, yaθa hē mąθrəm vaēnāhi.
 574	Vacastaštōiš mąθrō
-575	Aṇtarə.gātauuō ərəzuuō frapixštōiš: {0}
+575	Aṇtarə.gātauuō ərəzaoš frapixštōiš: {0}
 576	Nipixštahe darəsō vīmānəm CSS paēsō.baγābīš
 577	Auuarəštəm upakarštəm. 
 578	Aiβijana yaθra nipaēsaiiāhi, aŋguštīm F2 vā yaθa gərəptəm mąθrəm vīrāδaiiāhi.
@@ -289,9 +289,9 @@
 589	Masō ciθrahe stūnanąm {0} uta {1} uruuaēsaiia
 590	Masō Dātahe Taštōiš ca fraskəmbanąm uruuaēsaiia
 591	Masō duuaiiā̊ nipixštahe darəsaiiā̊ uruuaēsaiia
-592	Θaṇjaiia, haoiiąm dašinąm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
-593	Θaṇjaiia, uparąm aδarąm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
-594	Θaṇjaiia, haoiiąm dašinąm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, vīspā̊ ciθrahe stūnā̊ hamā̊ kərənaoiti.
+592	Θaṇjaiia, haoīm dašinəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
+593	Θaṇjaiia, uparəm aδarəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
+594	Θaṇjaiia, haoīm dašinəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, vīspā̊ ciθrahe stūnā̊ hamā̊ kərənaoiti.
 595	{0} · {1}
 596	Naēciš parō.darəštiš: imā̊ aštō.baγā̊ nōiṱ θβarštəm həṇti yaṱ tauuaiti framərətə̄e.
 597	Naēciš parō.darəštiš: imā̊ aštō.baγā̊ nōiṱ kərəfš həṇti yā tauuaiti framərətə̄e.

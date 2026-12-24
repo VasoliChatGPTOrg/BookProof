@@ -140,3 +140,19 @@
 - `nasin ilo` settings: the ways of the program. `wile sina` preferences. `nasin open` default: the way at the start. `nasin sina` custom. `tan ilo` automatic.
 - `tan tenpo pini` stale: from past time. `tenpo kama` pending.
 - `wan ilo` module: a part of the program.
+- `ma sama` correspondence: the same place. `toki poka` parallel passage; surrounding text.
+- `nasin nanpa` scheme of labels, reference system. `nanpa ma` coordinate: the number of a place.
+- `leko ante` hunk: a block of difference. `ma pali` scope: the area of work. `kulupu` batch.
+- `wile pi lukin pona` review decision. `lukin ala` skipped. `pini ala` unresolved.
+- `toki ilo awen` committed source: source that was kept. `ante awen` committed transaction.
+- `pi len ala` visible: not hidden. `supa lukin` pane: a surface to look at.
+- `sitelen pi kalama ala` punctuation: signs without sound. `nasin insa` structure: the inner way.
+- `toki suli` main text, running text, body text. `linja monsi` backlink: the line back.
+- `pakala nasin` syntax error. `nimi ken` completion: a possible word. `len leko` folding: hiding blocks.
+- `jo tan mama` inherit: have from the parent. `sitelen poki` bracket: a sign that contains.
+- `tawa wan` locked synchronization; `tan sina` manual.
+- `open anu pini: …` toggle: on or off.
+- `lipu tu wan` three-way comparison: three documents. `tenpo pali` session.
+- `kama wan`, `kama weka` connect, disconnect. `poki len` credential storage. `ilo suli` computer, system.
+- `wan lipu` binding. `lipu pi lukin taso` demo: a document only to look at.
+- `walo seli` Warm Light, `kiwen pimeja` Graphite: names of themes.

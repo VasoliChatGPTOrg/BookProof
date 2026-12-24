@@ -122,3 +122,54 @@ No native or specialist reader has reviewed this text.
 | paraṣ miḫṣāti | encoding | "rule of signs" |
 | Šum almatti, šum ekî | widow, orphan line | line of the widow, of the orphan |
 | Kirillītu, Latinītu, Serbītu, Anglītu, Germanītu, Frankītu | names of scripts and languages | relational adjective in -ītu, like akkadītu; Greek is the attested stem Jaman- |
+| kanīku | print (the output) | sealed document; from kanāku |
+| tirṣu; tarāṣu | calibration; to calibrate | straight extent; set straight |
+| nesûtu | offset, shift | distance, from nesû "be distant" |
+| mitḫartu | rectangle | geometrical square of the mathematical texts; widened |
+| burru; būr | verification; verified | bâru D "establish, prove" |
+| siḫip šiṭri | text layer | "cover of writing" |
+| ḫasīsu; šipir ḫasīsi | heuristics; heuristic processing | understanding; "work of understanding" |
+| ḫīp alakti | scene break | "break of the course" |
+| ṭuppi alakti | navigation document | "tablet of the way" |
+| sakikkû | diagnostics | symptoms, as in the diagnostic series |
+| tersītu; šutērsû | preparation, conversion; to prepare | preparation, equipment |
+| uḫḫuzu | to embed | mount, inlay |
+| zittu | subset | share |
+| zakûtu | licence of a font | exemption, privilege |
+| tēlītu | output (also result) | yield |
+| unūtu; unūt tēlīti | device, tool; output device | equipment |
+| nalbantu, pl. nalbanātu | template | brick mould |
+| niksu | trim | cut |
+| kasû; ita kasê | to bind; binding edge | bind; "side of binding" |
+| simmiltu | level, scale | ladder |
+| manzāzu | orientation | standing position |
+| arku; rapšu | portrait; landscape | long; wide |
+| pūḫ X | override of X | "substitute of X" |
+| miḫṣātu ṣamdātu | ligatures | "yoked signs" |
+| qinnu ša qarnī; balu qarnī; mitḫāru | serif; sans-serif; monospace family | "with horns"; "without horns"; "equal" |
+| uddû | detection | edû D "make known" |
+| šimāt parāsi | punctuation | "marks of separating" |
+| muššuru, muššurtu | ignore; an ignore entry | let go |
+| nādinu | provider | giver |
+| birītu dannatu; b. eṣiptu | hard space; double space | "strong gap"; "doubled gap" |
+| mušālu; mušālu ellu | screen; clean screen | mirror; "clear mirror" |
+| mūšabu | session | sitting place |
+| qan ṣulmi; qan abāri; qan namirti | pen; pencil; marker | reed of ink; of lead; of brightness |
+| elmēšu, uqnû, ḫurāṣu, sāmu peṣû | amber, blue, yellow, pink | amber, lapis lazuli, gold, "white red" |
+| sidir ḫissāti | reference scheme | "row of references" |
+| kammu | volume | literary tablet |
+| bašmu; raksu | generated; linked | fashioned; bound |
+| nēpeš paššūri | desktop application | "implement of the table" |
+| erimmu | envelope | covering; the least certain word |
+| ṭuppi alakti | navigation document | "tablet of the way" |
+| zittu, pl. zittātu | module, part | share, part |
+| ḫišiḫtu; leʾûtu; ēpišu | dependency; capability; handler | need; ability; doer |
+| puḫur šinâti | palette | "collection of colours" |
+| itti appī / balu appī; rupšu ištēn | serif / sans-serif; monospace | "with tips / without tips"; "one width" |
+| qan middati | ruler | measuring rod |
+| ina mēti | percent | "in the hundred" |
+| mīn 16 | hexadecimal | "number of sixteen" |
+| zikir pūḫi | entity (XML) | "name of substitution" |
+| pisannu, kapāṣu | archive; compress, fold, collapse | tablet box; bend, curl in |
+| karānu, qištu, tâmtu, bāṣu, abnu | palettes Burgundy, Forest, Ocean, Sandstone, Slate | wine, forest, sea, sand, stone |
+| uqnû, arqu, ḫurāṣu, sāmu, tikmēnu | blue, green, yellow, red, gray | lapis lazuli, green, gold, red, ash |

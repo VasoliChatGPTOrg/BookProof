@@ -9,7 +9,7 @@
 609	ma selo anpa
 610	insa
 611	toki ilo lon sewi pi lukin lipu
-612	wile sina pi toki ilo pi lukin tu
+612	wile sina pi toki ilo en lukin tu
 613	toki ilo lon poka pi lukin lipu
 614	suli sitelen pi toki ilo
 615	suli sitelen pi toki ilo · ijo lipu ni
@@ -101,9 +101,9 @@
 701	pini e lipu {0} {1}
 702	lipu li pini ala.
 703	lipu li ken ala pini: {0}
-704	pini e ante
+704	pini e nena ante
 705	{0} li pini · ijo lipu “EPUB” li awen
-706	lupa ona
+706	weka tan kulupu
 707	toki pali pakala pi kepeken ala. o pona e toki ilo. ni li pini la “kepeken” en “awen” en “pana weka” li ken.
 708	suli e ilo sitelen
 709	tawa e nena tawa poka pilin
@@ -117,7 +117,7 @@
 717	{0} li awen lon open pi nena ona
 718	{0} li awen ala lon open
 719	lupa pini li open la lipu li ante. ni la lipu li pini ala.
-720	poki pali li awen ala ale. lipu li awen open.
+720	wan pi poki pali li awen ala. lipu li awen open.
 721	toki pali pi kepeken ala. “kepeken” li ante e lipu suli. “awen” li awen e poki pali kin.
 722	awen ala lon open
 723	pali pi lipu ni li lon. o awen tawa pini ona.
@@ -152,11 +152,11 @@
 752	{0}: toki pali pakala pi toki ilo li awen
 753	o tawa “lukin lipu” anu “lukin tu”. ni la sina ken lukin e selo leko.
 754	pini e nena pi lipu ni
-755	wile sina pi toki ilo pi lukin tu li sin
+755	wile sina pi toki ilo en lukin tu li sin
 756	toki ilo: “HTML” “XML” “CSS”
 757	“lukin poka” li lukin e lipu suli ale, li lukin ala e selo pi lipu “XHTML”. sina wile lukin e ijo lipu “HTML” ni taso la o tawa “ante”.
 758	nasin leko pi kipisi ala
-759	lipu “HTML” ni
+759	lipu ilo “HTML” ni
 760	lukin lipu · lukin lili “XHTML”
 761	o tawa “lukin lipu” anu “lukin tu”. ni la sina ken lukin e selo pi nasin ala.
 762	lipu walo en suli lukin li tawa open
@@ -167,13 +167,13 @@
 767	sitelen pi selo toki li lon lukin. lipu suli li ante ala.
 768	tawa e nena pi lipu ni tawa poka pilin
 769	tawa e nena pi lipu ni tawa poka wawa
-770	nena li ken tawa lon poka pi nena pi awen ala taso.
+770	nena li ken tawa ma pi awen ala taso.
 771	nena pi lipu kama
 772	sitelen pi ante “OCR” li pana e lukin poka. o tawa “lukin poka”.
 773	o tawa “lukin lipu” anu “lukin tu”. ni la sina ken lukin e sitelen pi ante “OCR”.
 774	o open e lipu ante. ni la sina ken tawa nena ante.
 775	len e lipu lili sin
-776	lipu lili sin li linja lili
+776	lipu lili sin li linja taso
 777	lipu lili sin li linja nena
 778	lipu lili
 779	lipu lili li ken lon “lukin lipu” lon “lukin tu”. toki ilo la linja li kipisi ala.
@@ -204,7 +204,7 @@
 804	kama kulupu
 805	o tawa e ni tawa nena lipu. ni la lipu li kama sin lon ma lukin
 806	o wile e lipu open. ni la ona li ken jo e lupa ona.
-807	{0} · {1}{2} · ma li wile
+807	{0} · {1}{2} · ma wile
 808	ijo ilo ni li jo ala e leko lon “lukin lipu”. o lukin e ona lon “toki ilo”.
 809	tawa sama pi toki ilo en lukin lipu: open anu pini
 810	toki ilo en lukin lipu li tawa sama
@@ -212,7 +212,7 @@
 812	o kepeken “lukin tu” lon lipu suli. ni la toki ilo en lukin lipu li ken tawa sama.
 813	toki ilo
 814	lukin lipu
-815	lipu ala li wile
+815	sina wile ala e lipu
 816	lukin tu
 817	o wile e toki lon “toki ilo” anu “lukin lipu”. ni la sina ken jo sama e ona, li ken jo weka e ona.
 818	sina wile jo weka e toki la o open e leko toki, anu o kepeken “toki ilo”.
@@ -239,7 +239,7 @@
 839	toki nasin
 840	wan e sama
 841	esun
-842	weka e pi kepeken ala
+842	weka e ijo pi kepeken ala
 843	kepeken pi nasin sitelen
 844	pona lili
 845	tomo lipu
@@ -289,7 +289,7 @@
 889	{0} li jo ala e ma tawa insa lipu.
 890	{0} li lon ala nasin lukin.
 891	{0} li lipu nanpa wan lon nasin lukin.
-892	{0} li lipu pini lon nasin lukin.
+892	{0} li lipu nanpa pini lon nasin lukin.
 893	{0} li kepeken ala {1}. taso ijo tan {2} li wile e ona. ona li lon ala la lukin ona en pali ona li ante. o pana e ona tawa lipu ni.
 894	{0} o awen e leko wan. sina wile tawa e leko ale la o wan e lipu.
 895	nimi open {0} li jo e kon ante lon {1}. ni la ijo ni li ken ala tawa ona.

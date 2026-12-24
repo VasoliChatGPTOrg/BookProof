@@ -80,6 +80,12 @@
 | vlajo'e | valsi jorne | hyphen |
 | samselpla | skami se platu | program, script |
 | bivmei | bi mei | byte, eight bits |
+| cfagau | cfari gasnu | x1 starts x2 |
+| tolgacri | to'e gacri | x1 no longer covers x2; unwrap |
+| bragau, cmagau | barda / cmalu gasnu | x1 enlarges / compresses x2 |
+| xagzengau | xamgu zenba gasnu | x1 improves, optimizes x2 |
+| tolpolje | to'e polje | x1 is unfolded; expand, against `polje` collapse |
+| milsnidu | milti snidu | x1 lasts x2 milliseconds |
 | ricfoi | tricu foldi | forest |
 | labyxu'e | blabi xunre | pink |
 
@@ -91,6 +97,7 @@
 - *Dry run* is `cipra gasnu`, *validation* `drani cipra`. *Stage* is `ve pruce`; the automation *plan* is `pruce liste`.
 - *Resource* is `cukta datnyvei`, *manifest* `datnyvei liste`, *spine* `tcidu porsi`.
 - *Tab* is `karda`, *window* `canko`, *ribbon* `dasri`, *panel* `tanbo`.
+- *Typography* is `lerfu tadji`, *nonbreaking* `na'e porpi`, *hexadecimal* `paxamei ciste`, *encoding* `lerfu mifra`, *paste target* `te fukse'a`, *destination* `te muvgau` / `te barbei`.
 - *OK* is the acknowledgement `je'e`, *Yes* `go'i`, *No* `na go'i`.
 - *Applied* and *committed* are `se pilno`; *Undo* is `tolgau`, *Restore* `xruti`.
 

@@ -150,19 +150,19 @@
 2550	crane
 2551	lo prina cu claxu ro papri
 2552	lo korcanlu pe lo prina minji cu curmi no prina stuzi ne'i lo spisa pelji
-2553	lo minji korcanlu .e lo minji muvdu .e lo katna sinxa cu curmi no canlu lo papri ne'i lo vi spisa pelji .i ko cuxna lo zmadu spisa pelji ja lo mleca korcanlu
+2553	lo minji korcanlu .e lo minji muvdu .e lo katna sinxa cu curmi no canlu lo papri ne'i lo vi spisa pelji .i ko cuxna lo zmadu spisa pelji .a lo mleca korcanlu
 2554	lo korcanlu cu curmi no canlu lo lerpoi
-2555	lo minji muvdu cu benji lo papri .e lo bartu prina be ri lo minji korcanlu pe lo spisa pelji .i lo papri .e lo muvdu cu nitcu la'o gy. {0} × {1} mm .gy. .i ku'i lo prina stuzi cu du la'o gy. {2} × {3} mm .gy. .i ko jdikygau lo muvdu ja lo minji korcanlu .i ja ko cuxna lo nu lo papri cu mapti lo spisa pelji .i ca lo fatci nilbra no da se nilbra galfi
+2555	lo minji muvdu cu benji lo papri .e lo bartu prina be ri lo minji korcanlu pe lo spisa pelji .i lo papri .e lo muvdu cu nitcu la'o gy. {0} × {1} mm .gy. .i ku'i lo prina stuzi cu du la'o gy. {2} × {3} mm .gy. .i ko jdikygau lo muvdu .a lo minji korcanlu .i ja ko cuxna lo nu lo papri cu mapti lo spisa pelji .i ca lo fatci nilbra no da se nilbra galfi
 2556	lo {0} moi be lo {1} papri
 2557	lo papri .e lo bartu prina be ri cu bancu lo prina stuzi be lo spisa pelji
-2558	lo spisa pelji na ka'e vasru lo vi papri ca lo fatci nilbra .i lo papri be pa sefta be'o .e lo bartu prina cu nitcu la'o gy. {0} × {1} mm .gy. .i ku'i lo prina stuzi be lo spisa pelji cu du la'o gy. {2} × {3} mm .gy. .i ko cuxna lo zmadu spisa pelji ja lo mleca be fi lo ni papri ja lo mleca minji korcanlu ja lo mleca bartu prina .i ja ko cuxna lo nu lo papri cu mapti lo spisa pelji .i ca lo fatci nilbra no da se nilbra galfi
+2558	lo spisa pelji na ka'e vasru lo vi papri ca lo fatci nilbra .i lo papri be pa sefta be'o .e lo bartu prina cu nitcu la'o gy. {0} × {1} mm .gy. .i ku'i lo prina stuzi be lo spisa pelji cu du la'o gy. {2} × {3} mm .gy. .i ko cuxna lo zmadu spisa pelji .a lo mleca be fi lo ni papri .a lo mleca minji korcanlu .a lo mleca bartu prina .i ja ko cuxna lo nu lo papri cu mapti lo spisa pelji .i ca lo fatci nilbra no da se nilbra galfi
 2559	ca'o purja'o lo prina…
 2560	{0} %
 2561	na ka'e jarco lo pelji sefta .i lo papri be pa sefta be'o .e lo bartu prina cu nitcu la'o gy. {0} × {1} mm .gy. .i ku'i lo spisa pelji cu prina la'o gy. {2} × {3} mm .gy.
 2562	lo {0} moi be lo {1} spisa pelji · {2}
 2563	lo bakfu be {0} papri na ka'e se zbasu fi lo mulno se polje spisa pelji poi vasru vo papri .i ko cuxna lo namcu poi se pilji li vo
-2564	va'o lo nu lo papri cu se prina lo pelji poi dunli ri lo ni barda kei lo lerpoi cu nenri lo korbi poi lo prina minji na ka'e prina .i ko cuxna lo zmadu korcanlu ja lo zmadu spisa pelji
-2565	lo muvdu be lo toltu'i ja lo tolci'e papri cu benji lo lerpoi stuzi lo bartu be lo papri korbi
+2564	va'o lo nu lo papri cu se prina lo pelji poi dunli ri lo ni barda kei lo lerpoi cu nenri lo korbi poi lo prina minji na ka'e prina .i ko cuxna lo zmadu korcanlu .a lo zmadu spisa pelji
+2565	lo muvdu be lo crane ja trixe papri cu benji lo lerpoi stuzi lo bartu be lo papri korbi
 2566	papri be lo prina
 2567	na'e mulno purja'o · ca'o bregau lo mulno cukta…
 2568	{0} · na nenri lo jalge
@@ -178,7 +178,7 @@
 2578	nu sirgau
 2579	setca lo basti lerpoi fi lo pixra datni
 2580	trixe pinta muvdu
-2581	matygau lo trixe .i ko prigau lo cipra spisa pelji .i ba bo ko merli lo ni lo trixe cu darno lo crane .i ba bo ko ciska lo dukti namcu .i lo zmadu be li no cu muvgau fi lo pritu .e lo cnita fi'o jvinu lo nu lo trixe cu se prina
+2581	matygau lo trixe .i ko prigau lo cipra spisa pelji .i ba bo ko merli lo ni lo trixe cu darno lo crane .i ba bo ko ciska lo dukti namcu .i lo zmadu be li no cu muvgau fi lo pritu .e lo cnita ca lo nu lo trixe cu se prina
 2582	trixe sraji muvdu
 2583	lasna korbi
 2584	setca lo kunti linji lo jbini be lo jufpoi
@@ -193,7 +193,7 @@
 2593	kamju sepli
 2594	kamju
 2595	ne'i lo prina .i lo kunti linji cu sraji la'o gy. {0} em .gy. gi'e jbini lo jufpoi
-2596	ne'i lo prina .i lo ni linji sraji pe lo cukta cu du li {0} pi'i lo lertai nilbra
+2596	ne'i lo prina .i lo ni linji sraji pe lo cukta cu du la'o gy. {0} × .gy. lo lertai nilbra
 2597	ne'i lo prina .i lo ni lo linji cu sepli cu satci cu du la'o gy. {0} pt .gy.
 2598	ne'i lo prina .i lo ni linji sraji cu du la'o gy. {0} × .gy. lo lertai nilbra .i ri pu zenba fi lo traji cmalu
 2599	ne'i lo prina .i no canlu cu jbini lo jufpoi
@@ -251,9 +251,9 @@
 2651	crane sraji muvdu
 2652	latmo namcu fi lo cfari papri
 2653	pinta papri
-2654	lo so'imei papri morna cu pilno .i xo kau papri cu lamji ne'i lo pinta linji be ro pelji sefta
+2654	lo so'imei papri morna cu pilno ti .i ti namcu tu'a lo papri poi lamji ne'i lo pinta linji be ro pelji sefta
 2655	sraji papri
-2656	lo so'imei papri morna cu pilno .i xo kau pinta linji be lo papri cu zvati ro pelji sefta
+2656	lo so'imei papri morna cu pilno ti .i ti namcu tu'a lo pinta linji be lo papri be'o poi zvati ro pelji sefta
 2657	lasna korcanlu
 2658	nenri korcanlu stuzi
 2659	la'o gy. bu'u lo gapru .gy. cu jmina lo lasna korcanlu lo gapru korcanlu be ro papri .i mapti lo cukta poi se lasna bu'u lo gapru korbi
@@ -281,7 +281,7 @@
 2681	lo datni cartu na se porsi gasnu secau lo nu do cuxna
 2682	fendi lo clani valsi
 2683	se bregau korcanlu
-2684	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina lo nenri korbi ja lo gapru korbi va'o lo nu lo stuzi cu cusku ri
+2684	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina lo nenri korbi .a lo gapru korbi va'o lo nu lo stuzi cu cusku ri
 2685	basti finti
 2686	va'o lo nu kunti kei pilno lo cukta datni
 2687	basti finti porsi cmene

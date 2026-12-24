@@ -18,7 +18,7 @@
 2718	tenwal mI' wa'DIch
 2719	nIH poS je tenwal vIHmoHmeH mI'
 2720	1, 3, 5 joq tenwalmey nIHDaq vIHmoH + mI'mey; 2, 4, 6 joq tenwalmey poSDaq vIHmoH.
-2721	Qapbe'
+2721	chu'Ha'
 2722	Qap
 2723	SaS / chong
 2724	bIng tlhegh mob rav
@@ -45,7 +45,7 @@
 2745	tenwal chuq
 2746	tenwal chuq le'
 2747	tenwalmey togh nungbogh jIH, mI' wa'DIch 'oH 1'e'. 5-9, 12: tenwal 5 – 9, tenwal 12 je ghItlhlu'; 20-: tenwal 20, Hoch tenwalmey veb je ghItlhlu'; -4: loS tenwal wa'DIch ghItlhlu'.
-2748	tamey ghItlhbogh “PDF yIlab”: Hoch tenwalmey, tenwal 'anglu'bogh, tenwal chuq le' tenwalmey ghap. choHbe' nav paq naQ nab tenwal mI'mey je. nav beQmey lo'lu'chugh, Hoch nav beQ tenwalvam ngaSbogh ghItlhlu', cha' DopDaj je.
+2748	tamey ghItlhbogh “PDF yIlab”: Hoch tenwalmey, tenwal 'anglu'bogh, tenwal chuq le' tenwalmey ghap. choHbe' nav paq naQ nab tenwal mI'mey je. nav beQmey lulo'lu'chugh, Hoch nav beQ tenwalvam ngaSbogh ghItlhlu', cha' DopDaj je.
 2749	mIllogh wa'DIch yIteq
 2750	'ay' pong patlh mIr yItI'
 2751	sans-serif ngutlh Seghmey
@@ -100,7 +100,7 @@
 2800	'ay' tetlh pong
 2801	ngutlh tammeH mIw
 2802	juvmeH Segh
-2803	tlheghmey wavlu'pu'bogh tIrar
+2803	tlheghmey luwavlu'pu'bogh tIrar
 2804	tlhegh rarmeH mI'
 2805	QIn patlh
 2806	Dung tlhegh mob rav
@@ -112,14 +112,14 @@
 2812	CSS, tIghmey je
 2813	nuDmeH De'
 2814	ngutlh Seghmey
-2815	loymeH mIwmey
+2815	loymeH chutmey
 2816	ghItlhmeH DuH Segh
 2817	tenwal nab
 2818	mu'tlhegh ghommey
 2819	PDF DuHmey
 2820	yor pIrmuS je tlheghmey
 2821	nav beQ, baghmeH mIw je
-2822	'ay' nab nejmeH mIw
+2822	paq 'ay'mey nejmeH mIw
 2823	mu'mey motlhmoHghach
 2824	choHmeH chutmey
 2825	{0} yIchoH
@@ -129,7 +129,7 @@
 2829	DuH ghom 'olwI' QInmey ({0})
 2830	ghItlhmeH DuH ghomHom
 2831	latlh Ha'quj poSlu'DI' Seghvam yIpol
-2832	DuHmey choHlu'pu'bogh neH
+2832	DuHmey luchoHlu'pu'bogh neH
 2833	paq poSbe', vaj laDmeH jan DuHmey motlh je neH lo'lu'.
 2834	ghItlhmeH DuH tu'be'lu'.
 2835	nIHvo' poSDaq ghoS paq tenwalmey, vaj nIH HeHDaq baghlu'; latlh HeH wIvlaH DuH ghom.
@@ -138,9 +138,9 @@
 2838	Segh yItaghqa'moH
 2839	{0} yItaghqa'moH
 2840	ghom yItaghqa'moH
-2841	DuH ghomDaq {0} choHmeH chut pollu'. choHlu'meH mu'mey, CSS, HTML je chut ra'meH mu'mey lo'lu' (#454–#456).
+2841	DuH ghomDaq {0} choHmeH chut pollu'. choHlu'meH mu'mey, CSS, HTML je chut ra'meH mu'mey lulo'lu' (#454–#456).
 2842	ghItlhmeH DuH yInej
-2843	ghItlhmeH DuH ghomDaq pollu': "{0}". DuHmeyvam lo'lu'taHvIS paq chu' nav paq nablu'; DuH lo'be'chugh nav paq, 'e' ja' De' DaqDaj.
+2843	ghItlhmeH DuH ghomDaq pollu': "{0}". DuHmeyvam lulo'lu'taHvIS paq chu' nav paq nablu'; DuH lo'be'chugh nav paq, 'e' ja' De' DaqDaj.
 2844	ghItlhmeH DuH choH yIta'Ha'
 2845	ghItlhmeH DuH choH yIta'Ha': {0}
 2846	{0}: lo'laHbe' BookProof; choHbe'lu'
@@ -151,8 +151,8 @@
 2851	tenwal nab
 2852	ghuHmoHmeH mIw
 2853	nav paq labmeH mIw
-2854	ngutlh nab
-2855	mu'mey motlhmoHghach, loymeH mIwmey, 'ay' nab nejmeH mIw je: motlh lo'qa'lu'.
+2854	ngutlh HaSta
+2855	mu'mey motlhmoHghach, loymeH chutmey, paq 'ay'mey nejmeH mIw je: motlh lo'qa'lu'.
 2856	ghItlhmeH DuH ghom pollu'pu'bogh "{0}" lo' jInmol.
 2857	ghItlhmeH DuH ghom pollaHbe' BookProof.
 2858	ghItlhmeH DuH ghom vorgh velqa' 'oH "{0}"'e'.
@@ -185,7 +185,7 @@
 2885	DuH ghom ta yIlI'…
 2886	{1} tavo' ghItlhmeH DuH ghom "{0}" lI'lu'pu'.
 2887	{0} lI'laHbe' BookProof: {1}
-2888	PDF DuHmey nuDmeH DuHmey je wIvlu'pu'bogh lo' nav paq: {0}.
+2888	PDF DuHmey nuDmeH DuHmey je luwIvlu'pu'bogh lo' nav paq: {0}.
 2889	ghItlhmeH jan
 2890	nav Dopmey
 2891	nav
@@ -224,7 +224,7 @@
 2924	{0} juvmeH mI' (pt) ngaSnIS ngutlh juvmeH mI' tetlh; wa'DIch 'oHnIS mI' machqu''e'. tetlh motlh lo'lu'.
 2925	{1} bIng QInHom "{0}" tIq law' tenwal pIrmuS tIq puS; wavlaHbe' nav paq, vaj Dach. paq 'ay' bertlhamDaq, paq bertlhamDaq, HalDaq ghap bIng QInHommey tIlan.
 2926	PDF tenwal {2}: {1} bIng QInHom "{0}" ghItlhlu'pu'. rarwI'Daj wa'DIch tenwal: PDF tenwal {3}.
-2927	Qap mu' wavmeH mIw, 'ach Hol Hutlh mu'mey 'op. tlheghHom So'lu'bogh ngaSchugh neH, mu'meyvam wavlu'.
+2927	Qap mu' wavmeH mIw, 'ach Hol Hutlh mu'mey 'op. tlheghHom So'lu'bogh ngaSchugh neH, mu'meyvam luwavlu'.
 2928	Hol {0}: chovnatlh mu'meyDaq wavmeH Daq tu'be'pu' mu' wavmeH mIw.
 2929	{1} DochDaq mu' "{0}" 'ang mu' tetlh; wa' DochDaq tenwalmeychaj tay'moH nav paq mu' tetlh.
 2930	Qap nav paq mu' tetlh DuH, 'ach mu' tetlh mu' Hutlh paq; mu' tetlh ghItlhbe'lu'.
@@ -241,10 +241,10 @@
 2941	Hol per lugh 'oHbe' DuH ghom Hol'e', “sr-Latn” rurbogh. paq Hol lo'lu'.
 2942	"mu'tlhegh ghom joj chuq yIteq" "mu'tlhegh ghom joj tlhegh chIm yIlan" je wIv DuH ghom. ghoH DuHmeyvam, vaj lo'be'lu'.
 2943	DuH "{0}" lo'be' nav paq; ta'laHbe' BookProofvam.
-2944	ghItlhmeH DuH ghomDaq CSS chutmey tu'lu'chugh, Hal Doch tIghmey polnISlu'.
-2945	{0} laDlaHbe'pu' loymeH mIwmey; choHbe'lu'taHvIS ghItlhlu'.
+2944	ghItlhmeH DuH ghomDaq CSS chutmey tu'lu'chugh, Hal Doch tIghmey lupolnISlu'.
+2945	{0} laDlaHbe'pu' loymeH chutmey; choHbe'lu'taHvIS ghItlhlu'.
 2946	CSS 'elmoHghach lanlaHbe' BookProof, vaj ngutlh chIm 'elmoHghach pol nav paq: {0}
-2947	{0} loymeH qeS HoSghajbe', vaj nIteb lo'be' nav paq; “loymeH mIwmey” yIlo'taHvIS tInuD.
+2947	{0} loymeH qeS HoSghajbe', vaj nIteb lo'be' nav paq; “loymeH chutmey” yIlo'taHvIS tInuD.
 2948	ghItlhmeH DuH ghomDaq mu'mey chutmey neH nejmeH nab lo'laH.
 2949	nav paq chut {0}
 2950	nav paq chut {0} lo'be'lu'pu'. {1}
@@ -254,7 +254,7 @@
 2954	{1} taDaq {0} tlhegh chuq choHbe'lu'pu': tlhegh chuq rav lo'taHvIS nuDlaHbe' BookProof.
 2955	{1} taDaq rItlhDaj pol {0} tIgh mu'tlhegh ngaj: wavbe'chugh BookProof, rItlh teqbe' rItlh teqmeH mIw.
 2956	{0}, tlheghmey {1}
-2957	tIgh tetlhmey rarbogh ghItlh wa'DIch rarbe' {0}; nav paq nabDaq paq naQvaD Hoch tIgh tetlhmey lo'lu'.
+2957	tIgh tetlhmey rarbogh ghItlh wa'DIch rarbe' {0}; nav paq nabDaq paq naQvaD Hoch tIgh tetlhmey lulo'lu'.
 2958	mIllogh {0} cha'laHbe' nav paq nab.
 2959	{0} poSmoHlaHbe' nav paq nab; Dachbogh jovam, ghItlhlu' rarwI'mey.
 2960	ngutlh ngoq maqbogh lo'taHvIS {0} laDlaHbe' BookProof; ghItlhbe'lu'.
@@ -278,9 +278,9 @@
 2978	Dach Hal Degh.
 2979	rarwI' Hutlhbogh QInHom {0}
 2980	ghoH jInmol ta pollu'pu'bogh Doch DaH tu'lu'bogh je: {0}
-2981	laDwI' QInmey choHlu'pu'; yInIDqa'.
+2981	laDwI' QInmey luchoHlu'pu'; yInIDqa'.
 2982	paq Datampa' ghItlhHommey tIlo' pagh tIwoD.
-2983	choHmey lo'lu'pu'bogh Data'Ha'pa' Data'qa'pa' ghap {0} ghItlhHommey tIlo' pagh tIwoD.
+2983	choHmey lulo'lu'pu'bogh Data'Ha'pa' Data'qa'pa' ghap {0} ghItlhHommey tIlo' pagh tIwoD.
 2984	latlh vummeH poHvaD qawHaq 'ay'vam.
 2985	Qapbogh velqa' yIchoq 'ej ta pong pIm yIlo'. mung jInmol QanlI' BookProof, vaj tamlaHbe'lu'.
 2986	Dochvam DachoHpa' Hal ghItlhHommey muj tIlughmoH.
@@ -289,7 +289,7 @@
 2989	muj {0} ghItlhHom. choHpa' paq chu' yIlughmoH pagh yIwoD; choH tlhej ghItlhHommey lugh 'ej lo'lu'.
 2990	ghItlhmeH rItlh choHlu'pu'; yInIDqa'.
 2991	muj jInmol tetlh.
-2992	muj vummeH pa' DuHmey; jIHmey motlh cheghmoHlu'pu'.
+2992	muj vummeH pa' DuHmey; jIHmey motlh lucheghmoHlu'pu'.
 2993	Dach paq: {0}
 2994	DopvetlhDaq paq Dateqbogh tu'be'lu'.
 2995	BookProof jInmol 'oHbe'.

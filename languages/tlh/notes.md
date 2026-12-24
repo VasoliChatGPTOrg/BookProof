@@ -163,3 +163,53 @@ Names of languages without a canon word stay in their own form: *srpski Hol*; it
 | Em dash / en dash | tlheghHom tIq / tlheghHom ngaj | long / short small line |
 | Nonbreaking space | ngutlh chIm rarbogh | empty character that connects |
 | Unused / selected | lo'be'lu'bogh / wIvlu'pu'bogh | |
+
+## More words, from blocks 07 to 12
+
+| English | Klingon | Parts |
+| --- | --- | --- |
+| Print, print output (noun) | nav paq | paper book |
+| Sheet side | nav Dop | side of the paper |
+| Print diagnostics | nuDmeH De' | data for examining |
+| Print engine, printer | ghItlhmeH jan | device for writing |
+| PDF calibration anchor / calibrate | tenwal rarwI' / rar | connector of pages / connect |
+| Reference rectangle | chovmeH meyrI' | square for assessing |
+| Manual verification | 'olta'ghach | having verified |
+| Fallback offset | chuq motlh | usual distance |
+| Ambiguous | DuH law' (ghaj) | has many possibilities |
+| Scene break | lut 'ay' wavwI' | divider of the parts of a story |
+| Page map | tenwal pu'jIn | map of the pages |
+| Duplicate, repeated passage | mu'mey qaSqa'bogh | words that occur again |
+| Override of metadata | … tamwI' | substitute (author, title and so on) |
+| Series | paq mIr | chain of books |
+| Envelope | QIn buq | bag for a message |
+| Trade convention | malja' tIgh | custom of business |
+| Conformance (PDF/A) | pab | follow the rules |
+| Script (writing) | ngutlh pat | system of letters |
+| Ignore | buSHa' | disregard |
+| Proofing provider | nuDwI' | examiner |
+| Publication readiness | maqmeH Dotlh | state for proclaiming |
+| Pencil / marker pen | ghItlhwI'Hom / wewmoHwI' | minor stylus / what makes glow |
+| Blue / green / pink / yellow / amber | chal rItlh / Sor rItlh / Doq 'ej wov / SuD 'ej wov / Doq 'ej SuD | sky pigment / tree pigment / light red / light yellow-green / red and yellow |
+| Pointer on the screen | jIH Degh | symbol on the screen |
+| Reading progress | laDmeH Ser | progress for reading |
+| Linked citation | Hal per rarlu'pu'bogh | citation that was connected |
+| Reference scheme / coordinate | Quv pat / Quv | system of coordinates / coordinate |
+| Observed / inferred / without provenance | leghlu'pu' / loylu'pu' / mung Sovbe'lu' | seen / guessed / the origin is unknown |
+| Not placed | Daq Hutlh | lacks a place |
+| Conflicting | ghoH | dispute |
+| Correspondence (same passage in two schemes) | 'ay' rap | same section |
+| Parallel (passage of another work) | rurbogh 'ay' | section that resembles |
+| Reference scheme / reference systems | Hal Daq pat / Hal Daq patmey | system of source places |
+| Decision (review) | wuqta'ghach | accomplished deciding (?) |
+| Semantic, meaning | qech | idea |
+| Punctuation | mu'tlhegh Deghmey | symbols of the sentence |
+| Punctuation mark, plain | mu'tlhegh Degh motlh | usual symbol of the sentence |
+| Backlink | cheghmeH rarwI' | connector for returning |
+| Source fold | 'ay' SoQmoHghach | closing of a section |
+| Limit | 'aqroS / rav | maximum / minimum |
+| Leading pane | Devbogh Qorwagh 'ay' | part of the window that leads |
+| Secure credential storage | pegh polmeH pat | system for keeping secrets |
+| Demo | chovnatlh | specimen |
+| Quarantine (macOS) | bot | block |
+| Targets | ray' | irregular plural of DoS |

@@ -12,7 +12,7 @@
 3912	{0} · {1}. {2}
 3913	DaH Qorwagh 'ay' chu'lu'pu'bogh pabmoH tay'taHghach. Qorwagh 'ay'mey qellu'be'bogh SeHbe'.
 3914	ngaQ
-3915	DIch SeH
+3915	SoH DaSeH
 3916	DaH yItay'moH
 3917	Qorwagh 'ay' chu'lu'pu'bogh pabmeH, Halmey luwIvlu'pu'bogh tItay'moH.
 3918	tay'taHghach DuHmey
@@ -108,7 +108,7 @@
 4008	rarwI'
 4009	CSS yIchoH
 4010	paq naQ
-4011	Hal 'ay'
+4011	Hal yoS
 4012	wIvlu'pu'bogh yIlo'
 4013	Hoch yIlo'
 4014	'ay' tetlh yIchoH
@@ -121,7 +121,7 @@
 4021	EPUB 2
 4022	JSON
 4023	ja'meH QIn yIlab
-4024	nuDlu'bogh 'ay'
+4024	nuDlu'bogh yoS
 4025	nuDmeH mIwmey
 4026	wIv Hol
 4027	mu' yIchel
@@ -271,9 +271,9 @@
 4171	De' 'echlet; mIrmey: {0}, tutmey: {1}; pa'Hom wIvlu'pu'bogh Daq: mIr {2}, tut {3}.
 4172	De' 'echlet pong tut yIchoH
 4173	De' 'echlet pong mIr yIchoH
-4174	DaH ghItlhHommeyDaq ID DoSmey
+4174	DaH ghItlhHommeyDaq ID ray'
 4175	rarwI' yIlan pagh yIchoH
-4176	ID yIwIv, pagh paq Daq http, https, mailto, tel ghap URL yIghItlh. DaH ghItlhHommey lo'taHvIS paq DoSmey 'ol BookProof. choHmeyvaD ghItlhHom qun motlh, ta'Ha'meH mIw motlh je lo'lu'.
+4176	ID yIwIv, pagh paq Daq http, https, mailto, tel ghap URL yIghItlh. DaH ghItlhHommey lo'taHvIS paq ray' 'ol BookProof. choHmeyvaD ghItlhHom qun motlh, ta'Ha'meH mIw motlh je lo'lu'.
 4177	rarwI' DoS
 4178	#existing-id, chapter.xhtml#existing-id, https://example.com ghap
 4179	rarwI' chu', rarwI' choHlu'pu'bogh ghap chaw'be' 'olmeH DuH ghomvam. rarwI' DateqlaH; mu'meyDaj, qonwI' Doch De' je pollu'.

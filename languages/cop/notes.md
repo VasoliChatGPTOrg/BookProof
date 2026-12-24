@@ -78,3 +78,13 @@ Built from Coptic or widened Coptic words:
 - ⲁⲓⲁⲓ Zoom: growth. ⲥⲕⲟⲣⲕⲣ Scroll: to roll.
 - ⲟⲩⲱⲧⲃ ⲙⲡⲧⲟϣ Bleed: passing the border. ⲧⲟⲡ ⲛϩⲟⲩⲛ Gutter: inner margin.
 - ⲭⲱⲣⲁ ⲛⲣⲁⲛ Namespace: region of names.
+
+Further words of blocks 01 to 03:
+
+- ⲥⲟⲟⲩϩⲥ Gallery: a gathering. ⲧⲁⲅⲙⲁ Group: a rank. ⲙⲓⲛⲉ Type, kind. ⲕⲱⲧ Structure: a building. ⲙⲟⲛⲁⲥ Unit.
+- ⲙⲛⲧⲣⲉ Evidence: witness. ⲱⲣϫ Confidence: certainty. ⲥⲧⲟⲭⲁⲥⲙⲟⲥ Heuristic: conjecture. ϭⲓⲛϯⲕⲁⲛⲱⲛ Normalization: giving a rule.
+- ⲙⲁⲉⲓⲛ ⲛⲥⲁⲃⲉ, ⲙⲁⲉⲓⲛ ⲛϩⲁⲡⲗⲟⲩⲥ Smart and plain punctuation: wise and simple signs. ϣⲟⲙⲧⲉ ⲛⲥⲧⲓⲅⲙⲏ Ellipsis: three points.
+- ⲕⲁϣ ⲛϣⲓ Ruler: measuring reed. ϣⲁϫⲉ ⲛⲁⲡⲉ Headword. ϩⲉⲣⲙⲏⲛⲓⲁ Dictionary article: interpretation. ⲣⲉϥϯⲏⲡⲉ Quantifier: giver of number.
+- ⲱϥⲧ Pin: to nail, stative ⲟϥⲧ. ⲡⲱⲣϫ ⲉⲃⲟⲗ Undock, float; ⲕⲧⲟ ⲉϩⲟⲩⲛ Redock. ⲣⲉϥϥⲱⲧⲉ Eraser: wiper. ⲕⲱⲗϫ Folding of code: to bend.
+- ⲥϩⲁⲓ ⲙⲛ ⲣⲁⲧϥ, ⲥϩⲁⲓ ⲁϫⲛ ⲣⲁⲧϥ Serif, sans-serif: letters with and without a foot. ⲟⲩⲱϣⲥ ⲛⲟⲩⲱⲧ Monospace: one width.
+- ⲉⲅⲅⲣⲁⲫⲟⲛ ⲛϫⲓⲙⲟⲉⲓⲧ Navigation document: the one that guides. ϩⲱⲃⲥ ⲛⲥⲙⲏ Media overlay: covering of voice.

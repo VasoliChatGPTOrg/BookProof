@@ -1,0 +1,300 @@
+5101	nasin toki pi ijo ilo wile…
+5102	o open e lipu “EPUB”. ni li open
+5103	sitelen pi ilo “BookProof” li jo ala e nasin linja.
+5104	sitelen pi ilo “BookProof” o kepeken leko lukin ona pi suli 24.
+5105	toki ilo pi toki Sopisi li weka tan ilo ni.
+5106	{0} · {1}\n\nlipu ni li jo e toki pali. “awen e poki pali” li jo e toki pali ale pi lipu open. “weka” li ante e toki pali ni taso. pini li weka ala e ijo lipu tan lipu “EPUB”.
+5107	ijo alasa ni li toki e toki awen. taso toki ilo ona li jo e toki pali. o kepeken toki pali anu o weka e ona, o alasa e pakala. anu o kepeken pakala nasin pi toki ilo ni.
+5108	pakala pi nasin ante: {0}
+5109	UTF-8
+5110	“UTF-8” lon tenpo “kepeken”
+5111	poki nasin pi alasa pakala li ante · alasa pakala en pana weka li kepeken ona · sina wile awen e ona la o awen e poki pali
+5112	alasa pakala: {0}
+5113	ilo anu lipu li pali. o awen. ona o pini.
+5114	XHTML
+5115	poki jo pi ilo suli li ken ala.
+5116	pali ni li ken ala tawa lipu wile.
+5117	esun…
+5118	ilo li ken ala lukin e sitelen.
+5119	sitelen sona ni li tawa lukin taso: · ma ala, → sitelen “Tab”, ° ma ala awen, ¬ kipisi len, ↵ linja sin, ¶ pini pi leko toki. jo sama en pana weka li awen e toki mama.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	nasin toki ilo: {0} · tomo pali open li kepeken ona lon tenpo ni · nasin toki pi lipu suli li ante ala
+5123	ante e nimi ilo
+5124	kulupu sitelen toki
+5125	ilo li open…
+5126	pali li pini · tomo pali li jo ala e kama sin. lukin sin li pana e ona
+5127	ilo li lukin poka, li pali e nasin leko…
+5128	ilo li alasa e pakala…
+5129	ilo li sitelen e lipu lili “PDF”…
+5130	ilo li alasa…
+5131	pali pi lukin ilo
+5132	alasa lon ale (nena “Shift” lon tenpo tu); pali taso: {0}
+5133	ni li sitelen e open pi lipu lili walo tan lipu suli (doc-pagebreak) e nimi ona. ilo “BookProof” li pali ala e lipu lili sin. lipu suli li jo ala e open la ala li lukin.
+5134	ilo “macOS” li awen e ilo “BookProof” ni: ona li jo ala e nimi pi jan pali. ma ona li pona tawa sina la, sina wile ala wile open e ilo ni taso? [y/N]
+5135	o open e lipu “BookProof.sh” lon ilo “Terminal”. ni la sina ken lukin pona e ilo ni, li ken toki e ni: ona li ken open.
+5136	open pi ilo “BookProof” li pali ala.
+5137	ilo “macOS” li ken ala open e ilo “BookProof” ni. o lukin e ni: sina ken ante e poki lipu ona. ni li pini la o open sin e lipu “BookProof.sh”.
+5138	lipu ilo pi ilo “BookProof” li pakala. o lukin e sona lon sewi. ni li pini la o kama jo e ilo sin tan ma “GitHub” pi ilo “BookProof”, o open e poki ona.
+5139	kule ilo
+5140	kulupu
+5141	{0} {1}
+5142	ijo alasa pi kulupu ni: {0}
+5143	lukin e ike pi kulupu ale
+5144	lukin e ike pi kulupu {0} taso
+5145	alasa pakala li pini · kama pini li awen
+5146	toki pali ({0})
+5147	lili e lupa
+5148	suli e lupa anu tawa e ona tawa suli open
+5149	pini e lupa
+5150	nasin toki {0}
+5151	linja ilo
+5152	toki wile ala
+5153	ni li pana e linja anpa tawa toki pi selo pi nasin ala: selo ni li tan sona ilo “style” anu nimi kulupu ilo. toki li kepeken nasin sitelen taso la linja li lon ala. sitelen sona ni li kama ala lon lipu suli.
+5154	ni li pana e sitelen sona tawa toki ante pi lipu suli tu. sina len e sitelen sona la lukin poka en alasa lili en ante wile li awen. sitelen sona ni li kama ala lon lipu suli.
+5155	sina wile ala wile weka e {0} tan poki pali?
+5156	sin e lipu sona tan ilo “Zotero”
+5157	suli linja
+5158	o wile e lipu mama anu lipu “PDF”. ni li pini la sina ken lukin poka e lipu pona
+5159	ante
+5160	lukin poka
+5161	lukin
+5162	lipu walo / nasin leko
+5163	nasin insa
+5164	lukin pona / pona toki
+5165	pana tawa jan ale
+5166	nasin sitelen / pona sitelen
+5167	lipu sona / alasa sona
+5168	ken pi jan ale
+5169	pali ilo
+5170	ilo pi tomo pali
+5171	tomo pali {0}
+5172	tomo pali {0} li open lon pini.
+5173	“alasa” li pana e ma {1}. ma ni la lipu pona li toki e {0}.
+5174	kulupu alasa {0} li pakala anu li lon tenpo mute.
+5175	pana {0} lon linja pali pi ilo ni li pakala anu li lon tenpo mute.
+5176	pana {0} lon linja ilo li pakala anu li lon tenpo mute.
+5177	pana pi tomo pali {0} li weka, anu li lon tenpo mute, anu li pakala.
+5178	tomo pali pi nimi {0} anu pi nimi nanpa sama li awen lon pini. sina wile esun e ona, anu wile awen e tu ni kepeken nanpa lon nimi?
+5179	esun
+5180	awen e tu ni
+5181	sina sitelen e nimi ilo la ilo li pana e nimi ken “XHTML”: nimi ilo, sona ilo, nimi kulupu, nimi “ID”, linja tawa. sina wile ala la ala li kama lon toki. {0}+Space li alasa e nimi ken lon tenpo ale.
+5182	open nanpa wan lon ilo “macOS”: o open e lipu “BookProof.sh” lon ilo “Terminal”. ilo ni li jo ala e nimi “Apple Developer ID”, li jo ala e lukin pona pi kulupu “Apple”. ken la ilo “macOS” li toki e ni: ilo li pakala. taso ni li tan nimi weka. lipu “BookProof.sh” li lukin e lipu ilo ale. ni li pini la ona li toki e wile, li weka e awen tan ilo “BookProof.app” ni taso. ma ona li pona tawa sina la taso o toki e “y”. ni li pini la ilo “BookProof.app” li open sama ilo ante.
+5183	poki nasin
+5184	nasin lipu
+5185	wan lipu
+5186	palisa
+5187	lukin lili
+5188	nasin ilo
+5189	kulupu sitelen
+5190	nasin poka
+5191	ma ala
+5192	tawa toki
+5193	toki “CSS” en nasin sitelen
+5194	toki
+5195	alasa ilo
+5196	nasin insa
+5197	ante
+5198	lukin pona
+5199	sinpin lipu
+5200	linja kipisi en linja pi nimi ale
+5201	sewi en anpa lipu
+5202	pana
+5203	supa lipu en wan lipu
+5204	lipu pi pana ni
+5205	alasa pakala pi lipu walo
+5206	pana lon lipu walo
+5207	o wile e sitelen sin tawa sinpin lipu
+5208	lukin lili pi lipu walo
+5209	ilo ni li jo ala e ilo pi lipu sona.
+5210	ilo ni li jo ala e ilo “Zotero”.
+5211	pana pi supa ilo {0} li pakala anu li lon tenpo mute.
+5212	supa ilo ni li lon ala ilo ni.
+5213	lukin poka e nanpa pana
+5214	kama jo e tomo pi lipu sona
+5215	ma lon lipu sona
+5216	lipu sona pi kepeken ni
+5217	lukin sin e nimi pi lipu sona e linja pi lipu sona
+5218	nanpa ma pi lipu sona
+5219	linja tawa ilo “Zotero”
+5220	linja tawa ilo “Zotero web API”
+5221	toki ilo {0} li jo ala e toki lon {1}
+5222	nasin “EPUB 2” la nasin lukin o tawa ijo “NCX” lon linja pi ijo lipu.
+5223	nasin “EPUB 2” la ijo “NCX” o jo e linja tawa. linja ni o jo e ijo wan anu mute.
+5224	nasin “EPUB 2” li ken ala e ijo ilo “XHTML” ni: {0}.
+5225	nasin “EPUB 3” la ijo wan taso lon linja pi ijo lipu o jo e sona ijo “nav”.
+5226	lipu tawa pi nasin “EPUB 3” o jo e ijo ilo “nav” pi nasin “toc”.
+5227	lawa “EPUB” ni li wile e lipu lawa “OPF” pona.
+5228	lawa wile li wile e nanpa ante {0} pi lipu lawa. taso nanpa ni li lon: {1}.
+5229	jan o lukin pona e lipu nasin pi kama jo. ilo li kama jo ala e ijo lon insa ona.
+5230	nimi “URL” lon toki “CSS” li tawa ma lon ala lipu suli.
+5231	{0}: o lukin e lawa “content” e lawa “counter” lon tenpo ante. ante toki li toki ala e ona.
+5232	sona lipu: {0}
+5233	ante
+5234	linja monsi li tawa ala sitelen toki ni.
+5235	sona ilo “href” li weka
+5236	(nimi “ID” ala)
+5237	linja tawa li ken ala tawa lipu lili ni: nimi “ID” li lon ala.
+5238	o pana sin e sona ilo “aria-label” anu “title” lon open pi lipu lili.
+5239	toki lili pi lipu mama\n{0}\n\ntoki lili pi lipu pona\n{1}
+5240	sona pi lipu lawa
+5241	{0} · o lukin e ma pi sitelen sona
+5242	{0}: sitelen sona {1}. lipu en nimi “ID” li ante e ona.
+5243	sitelen pakala pi toki anpa
+5244	linja tawa insa pakala
+5245	toki “CSS” li len e ijo
+5246	kama jo “CSS”
+5247	lukin “CSS”
+5248	nimi “ID” li lon tenpo mute
+5249	insa li ken lon nasin “EPUB”
+5250	lipu tawa “EPUB”
+5251	nanpa ante pi lipu lawa “EPUB”
+5252	pali kama
+5253	nimi “URL” pi pali ilo
+5254	ijo “CSS” tan ma ante
+5255	ijo tan ma ante
+5256	toki anpa li sin
+5257	toki poka pi ma toki anpa li ante
+5258	insa pi toki anpa
+5259	nimi pi toki anpa li ante
+5260	toki anpa li tawa
+5261	toki anpa li kama toki suli
+5262	toki suli li kama toki anpa
+5263	sitelen pi toki anpa
+5264	toki anpa li weka
+5265	toki pi toki anpa li ante
+5266	ijo sin tan “CSS”
+5267	ijo len
+5268	kama jo
+5269	nasin sitelen insa
+5270	linja monsi pi toki anpa li weka
+5271	lipu nasin li weka
+5272	toki poka pi lipu lili li ante
+5273	nimi “ID” pi lipu lili li weka
+5274	nimi pi lipu lili li ante
+5275	nimi pi lipu lili li weka
+5276	linja pi lipu lili li tawa ma ante. ma ni li open ala pi lipu lili
+5277	open pi lipu lili li sin
+5278	open pi lipu lili li weka
+5279	nimi pi lipu lili li lon tenpo mute
+5280	sona ilo pi ken ala
+5281	nimi kulupu pi ken ala
+5282	sona ijo “CSS” pi ken ala
+5283	ijo ilo pi ken ala
+5284	sona lipu pi ken ala
+5285	toki anpa pi sitelen ala
+5286	pini\n{0}\n\nkama\n{1}
+5287	lipu suli ale
+5288	poki nasin li pakala.
+5289	poki nasin pi tenpo ni li ken ala e selo nimi pi jo sama.
+5290	{0} en ijo ante {1}
+5291	poki nasin pi tenpo ni li ken ala e {0}. o ante e toki pali, anu o ante e poki nasin. toki pali li awen.
+5292	sina kepeken toki pali ni la pakala ni li kama: {0}. o pona e toki pali. ona li awen. lipu suli li ante ala.
+5293	poki nasin pi alasa pakala li jo ala e {0}.
+5294	selo nimi pi jo sama li jo e selo pi sona ala.
+5295	linja esun ale o jo e palisa tu wan. sitelen “Tab” o lon insa ona.
+5296	nimi {0} li jo e ijo esun ante tawa {1}. ona li utala.
+5297	sina wile pana sin e telo sitelen la o sitelen lon leko toki.
+5298	o pana e nasin toki pona e nimi wan e ijo esun pona.
+5299	nimi pi wan linja o jo e sitelen, o jo ala e ma ala.
+5300	o pana e nimi. ona o jo e sitelen lili toki.
+5301	nasin pi pona sitelen li pakala.
+5302	o pana e sitelen alasa e ijo esun pona, kepeken nasin ni: pini => sin.
+5303	ijo alasa ni li pana ala e ijo esun ni.
+5304	o wile e toki. ni li pini la sina ken pana e toki sina.
+5305	o wile e ante pona wan anu mute. ni li pini la sina ken lukin lili.
+5306	o wile e nimi pona pi nasin toki tawa ante pona pi sitelen toki, pi wan nimi, pi lukin “OCR”.
+5307	poki len pi ilo suli li ken ala anu li pakala.
+5308	poki len pi ilo suli li toki ala lon tenpo ken.
+5309	nimi pi ijo len li jo e sitelen “ASCII” tan 1 tawa 64. ni taso li ken: sitelen toki lili, nanpa, linja lili, linja anpa, sike lili.
+5310	ilo suli ni li jo ala e poki len pona. tan ni la ijo len li awen ala.
+5311	tomo pi lipu sona li toki kepeken nasin ante. ilo “BookProof” li sona ala e ona.
+5312	tomo pi lipu sona pi ilo suli li ken lukin taso, li ken tan ilo ni taso.
+5313	ilo pi lipu sona li toki ala lon ilo suli ni.
+5314	tomo lipu mi
+5315	ma ni li jo ala e tomo ni pi lipu sona.
+5316	nimi open “API” pi ilo “Zotero” li ken ala lukin e tomo lipu.
+5317	nimi open “API” pi ilo “Zotero” li jo e sitelen lili toki e nanpa taso.
+5318	ilo “Zotero” li weka e nimi open “API”. ilo “BookProof” li pana sin ala e ona. o kama wan kepeken nimi open pona.
+5319	ilo “Zotero” li wile e ni: ilo “BookProof” o awen. tenpo lili li pini la o pali sin.
+5320	ilo “Zotero web API” li ken ala kama. o lukin e linja sina tawa ilo ale.
+5321	kama wan
+5322	kama weka
+5323	lukin sin
+5324	ilo li alasa e ilo “Zotero” lon ilo suli ni…
+5325	ilo “Zotero” li pali. tomo lipu ona li ken lukin.
+5326	ilo “Zotero” li pali ala lon ilo suli ni.
+5327	o open e ilo “Zotero” 7 anu sin. ni li pini la o lukin sin.
+5328	ilo “Zotero” li pali. taso ona li ken ala e ni: ilo ante li lukin e tomo lipu ona.
+5329	o open e “Settings” lon ilo “Zotero”, o wile e “Advanced”, o open e “Allow other applications on this computer to communicate with Zotero”. ni li pini la o lukin sin.
+5330	ilo “Zotero” pi nanpa ante ni li toki kepeken nasin ante. ilo “BookProof” li sona ala e ona.
+5331	o sin e ilo “Zotero” anu ilo “BookProof”. ni li pini la o lukin sin.
+5332	ilo ante li toki lon ma pi ilo “Zotero”.
+5333	o pini e ilo pi lupa 23119, anu o open sin e ilo “Zotero”. ni li pini la o lukin sin.
+5334	ilo “BookProof” li lukin taso e ilo “Zotero” lon ilo suli ni, li ante ala e tomo lipu sina. sina kama weka la lipu sona en nimi pi lipu sona lon poki pali li awen.
+5335	ilo “Zotero” li wan.
+5336	ilo “Zotero” li weka. nimi awen pi lipu sona li ante ala.
+5337	ilo “Zotero Desktop” li ken kama wan lon ilo pi ilo suli taso.
+5338	tomo lipu
+5339	kulupu
+5340	ijo ale
+5341	o alasa kepeken nimi lipu, jan sitelen, tenpo sike, nimi nanpa
+5342	mute sin
+5343	pana lon poki pali
+5344	pana e {0} lon poki pali
+5345	lukin: lipu sona {0} tan {1}.
+5346	ilo “Zotero” li toki ala. lukin: lipu sona {0} tan {1} pi lukin pini.
+5347	ilo “Zotero” li toki ala. lipu sona ala pi lukin pini li sama.
+5348	lipu sona ala li sama.
+5349	{0} · lon poki pali
+5350	o kama wan tawa ilo “Zotero”. ni li nanpa wan.
+5351	ilo “Zotero” li toki ala. ilo li lukin ala e tomo lipu ona. o lukin e linja tawa ona.
+5352	lipu sona sin lon poki pali: {0}; lon pini: {1}; ante lon ilo “Zotero”: {2}. o kepeken pali pi lipu sona sin tawa ante ni.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	ilo “Zotero” li weka e nimi open. lukin: lipu sona {0} tan {1} pi lukin pini.
+5357	ilo “Zotero” li wile e ni: ilo “BookProof” o awen. lukin: lipu sona {0} tan {1} pi lukin pini.
+5358	ilo “Zotero” li ken ala lukin lon tenpo ni. lipu sona ala pi lukin pini li sama.
+5359	o pali e nimi open lon zotero.org/settings/keys. ona o ken lukin e tomo lipu sina e kulupu pi lipu sona sina. ni li pini la o pana jo e ona lon ni. ona o ken ala ante: ni li wile ala.
+5360	nimi open “API” pi ilo “Zotero”
+5361	nimi open “API” pi ilo “Zotero” li jo e sitelen lili toki e nanpa taso.
+5362	ilo li toki tawa ilo “Zotero”: nimi open ni li ken lukin e seme…
+5363	ilo “Zotero web API” li wan kepeken nimi {0}.
+5364	ilo “Zotero” li weka e nimi open ni: ona li pakala, anu li pini, anu li ken ala lukin e tomo lipu. ilo “BookProof” li pana sin ala e ona. o kama wan kepeken nimi open pona.
+5365	ilo “Zotero” li wile e ni: ilo “BookProof” o awen. lipu sona pi lukin pini li awen. tenpo lili li pini la o lukin sin.
+5366	ilo “Zotero web API” li ken ala kama. lipu sona pi lukin pini li awen. linja li lon sin la o lukin sin.
+5367	ilo “Zotero web API” li toki kepeken nasin ante. ilo “BookProof” li sona ala e ona.
+5368	ilo “Zotero web API” li wan ala.
+5369	awen e nimi open lon ilo suli ni
+5370	ilo suli ni li jo ala e poki len pona tawa ilo “BookProof”. tan ni la nimi open li awen ala: ona li lon tawa pini pi ilo “BookProof” taso, li kama ala lon lipu ilo.
+5371	nimi open awen li lon poki len pi ilo suli ni (“Credential Manager”, “Keychain”, “Secret Service”). sina kama weka la ona li weka. sina lukin sin la taso ilo li pana e ona tawa ilo “Zotero”. sina awen ala e nimi open la ona li lon tawa pini pi ilo “BookProof” taso.
+5372	ilo “Secret Service” ala (sama “GNOME Keyring” anu “KWallet”) li toki kepeken “secret-tool” lon tenpo pali ni. tan ni la nimi open li awen ala: ona li lon tawa pini pi ilo “BookProof” taso, li kama ala lon lipu ilo.
+5373	ilo “BookProof” li lukin taso e tomo lipu “Zotero” sina. ona li pana ala e toki pi lipu suli, li ante ala e tomo lipu sina. sina kama weka la nimi open li weka. lipu sona en nimi pi lipu sona lon poki pali li awen.
+5374	nimi open pi ilo “Zotero web API” li awen lon ilo suli ni. o lukin sin. ni la ona li kama wan.
+5375	nimi open li awen lon ilo suli ni. sina kama weka la ona li weka.
+5376	poki len pi ilo suli li ken ala awen e nimi open. tan ni la ona li lon tawa pini pi ilo “BookProof” taso.
+5377	poki len pi ilo suli li pana ala e nimi open awen. tan ni la ala li tawa ilo “Zotero”. o ken e poki ni, o lukin sin. anu o kama wan kepeken nimi open.
+5378	ilo “Zotero web API” li weka. taso poki len pi ilo suli li weka ala e nimi open. ilo “BookProof” li kepeken sin ala e ona. o weka e ijo “{0}” lon poki ni.
+5379	ilo “Zotero web API” li weka. nimi open ona li weka kin. nimi awen pi lipu sona li ante ala.
+5380	nimi open pi ilo “Zotero web API” li awen ala. o kama wan kepeken nimi open.
+5381	o kama wan tawa ilo “Zotero web API”. ni li nanpa wan.
+5382	ilo “Zotero web API” li ken kama wan lon ilo pi ilo suli taso.
+5383	poki pali li jo ala e lipu sona tan ilo “Zotero”.
+5384	ante lon ilo “Zotero”: {0}; ante ala: {1}; weka tan tomo lipu ona: {2}; lukin ala: {3}. “sin” li esun e lipu sona ante taso. ni li pali wan. “pali monsi” li weka e ona. lipu sona pi ante ala li awen.
+5385	lipu sona pi poki pali
+5386	sin
+5387	sin e {0}
+5388	ante lon ilo “Zotero”: {0}
+5389	ante ala
+5390	ona li weka tan tomo lipu “Zotero”. lipu sona awen li awen
+5391	ilo li lukin ala e ona: tomo lipu ona li ken ala lukin. lipu sona awen li awen
+5392	lipu sona sin tan ilo “Zotero”: {0}; weka: {1}; lukin ala: {2}. tu ni li awen. lukin sin li sitelen sin e nimi pi lipu sona.
+5393	nasin
+5394	nimi lipu
+5395	tenpo
+5396	nanpa pana
+5397	nasin toki
+5398	lipu poki
+5399	jan sitelen
+5400	nanpa ante

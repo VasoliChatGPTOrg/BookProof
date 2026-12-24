@@ -22,7 +22,7 @@
 4222	o pana e palisa sitelen lon leko lili pi linja mute anu pi palisa mute. ni la sina ken kipisi e ona.
 4223	o pana e palisa sitelen lon insa pi leko lili wan. ni li nanpa wan.
 4224	o wile e toki lon leko lili tu anu mute pi sitelen leko wan. ni la sina ken wan e ona.
-4225	suli pi sitelen leko o suli tan 0, o suli ala tan suli ken pi linja, pi palisa, pi leko lili. palisa sitelen o wan, toki wile o lon ala.
+4225	suli pi sitelen leko o suli tan 0, o suli ala tan suli ken linja, o suli ala tan suli ken palisa, o suli ala tan suli ken pi leko lili. palisa sitelen o wan, toki wile o lon ala.
 4226	leko lili wile li ante lon nasin nimi, anu lon ma nimi, anu lon linja nimi. sitelen leko li ante ala.
 4227	sina wile wan la leko lili ale o lon leko suli wan lon insa pi kulupu linja wan. sitelen leko li ante ala.
 4228	sitelen leko o jo e linja wan e palisa wan. ona li ken ala jo e lili.
@@ -34,10 +34,10 @@
 4234	linja tawa li sin lon toki pali pi tenpo ni. “pali monsi” li lon sin e toki ilo pini.
 4235	toki ilo anu ijo wile anu ijo lipu anu poki nasin li ante. o open sin e ilo sitelen pi sitelen ni.
 4236	sitelen en linja pi ijo lipu li sin lon pali wan. “pali monsi” li lon sin e toki ilo pini.
-4237	sona ilo pi sitelen li sin lon toki pali pi tenpo ni. “pali monsi” li lon sin e toki ilo pini.
+4237	sona ilo sitelen li sin lon toki pali pi tenpo ni. “pali monsi” li lon sin e toki ilo pini.
 4238	sitelen leko li sin lon toki pali pi tenpo ni. “pali monsi” li lon sin e insa ona e nasin ona.
 4239	toki ilo anu ijo wile anu poki nasin li ante. o open sin e ilo pi sitelen leko.
-4240	nasin poka pi sitelen li kepeken pini.
+4240	nasin poka sitelen li kepeken pini.
 4241	linja tawa {0} li kama lon toki pali.
 4242	nimi sitelen li kepeken pini.
 4243	lipu suli li jo ala e sitelen pi nimi sitelen. tan ni la linja li ken jo e ala.

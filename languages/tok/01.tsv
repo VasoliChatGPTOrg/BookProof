@@ -11,8 +11,8 @@
 11	pali pi nasin sitelen
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	nimi alasa
-14	ante ken: {0}. ijo ilo wile: {1}. lipu ante: {2}. ante anpa tan lipu nasin: {3}.
-15	lawa li pali lon nasin pi linja ijo. lawa wan li ante e sona ilo “style” pi ijo ilo. nimi alasa ona li wile e ijo ilo ni lon lipu pi lipu pona. lipu nasin li ante ala. ijo ante li kama ala, li pali ala. pali lukin li ante e ala. “kepeken” li pana e ante ken. ni li pali wan. “pali monsi” li weka e ona. lipu mama li ante ala.
+14	ante kama: {0}. ijo ilo wile: {1}. lipu ante: {2}. ante anpa tan lipu nasin: {3}.
+15	lawa li pali lon nasin pi linja ijo. lawa ale li ante e sona ilo “style” pi ijo ilo. nimi alasa ona li wile e ijo ilo ni lon lipu pi lipu pona. lipu nasin li ante ala. ijo ante li kama ala, li pali ala. pali lukin li ante e ala. “kepeken” li pana e ante ken. ni li pali wan. “pali monsi” li weka e ona. lipu mama li ante ala.
 16	poki nasin pi alasa pakala li ken ala e nasin sitelen lon ijo ilo. ni la “kepeken” li ken ala. o ken e ona lon poki nasin pi alasa pakala.
 17	sona ilo “style”
 18	toki ala
@@ -22,8 +22,8 @@
 22	pali
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	nimi alasa anu “XPath”
-25	ante ken: {0}. ijo ilo wile: {1}. lipu ante: {2}. ante ni li ken pakala e linja tawa: {3}.
-26	lawa li pali lon nasin pi linja ijo. lawa wan li wile e ijo ilo lon insa pi lipu pi lipu pona. ona li kepeken nimi alasa “CSS” anu toki “XPath”. toki “XPath” li open kepeken sitelen “/”, li jo e “h:” lon sinpin pi nimi pi ijo ilo. lawa li ken pana e nimi sin, li ken pana e selo, li ken weka e selo, li ken weka e ijo ilo, li ken ante e sona ilo wan. nimi alasa li lukin e lipu lon tenpo pi lawa ala. ilo lili en ijo insa en linja tawa pi ma ante li ken ala. ante li ken pakala e linja tawa la ona li ken ala. pali lukin li ante e ala. “kepeken” li pana e ante ken. ni li pali wan. “pali monsi” li weka e ona. lipu mama li ante ala.
+25	ante kama: {0}. ijo ilo wile: {1}. lipu ante: {2}. ante ni li ken pakala e linja tawa: {3}.
+26	lawa li pali lon nasin pi linja ijo. lawa ale li wile e ijo ilo lon insa pi lipu pi lipu pona. ona li kepeken nimi alasa “CSS” anu toki “XPath”. toki “XPath” li open kepeken sitelen “/”, li jo e “h:” lon sinpin pi nimi pi ijo ilo. lawa li ken pana e nimi sin, li ken pana e selo, li ken weka e selo, li ken weka e ijo ilo, li ken ante e sona ilo wan. nimi alasa li lukin e lipu lon tenpo pi lawa ala. ilo lili en ijo insa en linja tawa pi ma ante li ken ala. ante li ken pakala e linja tawa la ona li ken ala. pali lukin li ante e ala. “kepeken” li pana e ante ken. ni li pali wan. “pali monsi” li weka e ona. lipu mama li ante ala.
 27	(weka)
 28	ma tawa
 29	o tawa e ijo ilo tawa ijo ilo wan lon lipu sama. nimi alasa nanpa wan li wile e ijo tawa. nimi alasa pi ma tawa li wile e ijo ilo wan. ijo li ken tawa sinpin ona, li ken tawa monsi ona, li ken tawa insa ona. sina ken kepeken nimi alasa “CSS” anu toki “XPath” pi open “/” anu “(”. pali lukin li ante e ala. nimi “ID” li tawa lon poka pi ijo ilo ona. ni la linja tawa li awen pona.
@@ -125,10 +125,10 @@
 125	toki Sopisi: “Latin” → “Cyrillic”
 126	ona li lon nasin pi lipu sona. pakala li ken ala.
 127	sitelen toki ale en linja lili ale en sitelen “…” ale li kama sitelen “ASCII”. ilo li ken ala e sitelen ante la ni li pona.
-128	sitelen pi pona lili
+128	sitelen lili pi namako ala
 129	ilo li ante e nimi ale pi toki Sopisi. toki ante en nimi pi toki ante en nanpa “Roman” en toki ilo en nasin tawa li awen. sitelen lj anu nj anu dž li ken jo e nasin tu la, anu nimi li ken nanpa “Roman” la, ona li ante, li jo e ken pakala.
 130	sitelen toki en sitelen “'” en linja lili en sitelen “…” li kama lon nasin toki ona: „…“ lon toki Sopisi, “…” lon toki Inli. toki li jo ala e nasin toki la ilo li kepeken nasin toki pi lipu suli. sitelen toki li jo ala e poka la ona li awen.
-131	sitelen pi pona mute
+131	sitelen lili pona
 132	o ante kin e toki pi nasin toki ala
 133	ante nanpa {0} ({1}) lon lipu {2} li {3}. {4}
 134	{0} · {1}
@@ -140,7 +140,7 @@
 140	lukin lili li pini la nasin li ante. o lukin lili sin. ni la sina lukin e ante pi nasin ni.
 141	ante kama: {0}. lipu ante: {1}. ma awen: {2}.
 142	awen e nasin
-143	kipisi ala
+143	lipu lili sin ala
 144	lipu lili sin lon sinpin
 145	open lon lipu lili pi poka wawa
 146	open lon lipu lili pi poka pilin
@@ -153,7 +153,7 @@
 153	alasa pi nasin lipu
 154	open pi kipisi suli ({0})
 155	linja kipisi, anpa nanpa {0}
-156	lawa pi lipu sin ({0})
+156	lawa pi lipu lili sin ({0})
 157	sitelen nanpa wan li weka tan lipu walo: {0}
 158	lukin li open lon ni
 159	linja lon sewi, {0}
@@ -178,7 +178,7 @@
 178	pali lukin li pini tan sina. ala li ante.
 179	ilo li ken ala kepeken nasin pali: {0}
 180	nasin pali li ante. o open e pali lukin. ni li pini la o kepeken ona.
-181	leko pali {0} tan {1}: {2}
+181	leko pali nanpa {0} tan {1}: {2}
 182	pali lukin li open…
 183	pali lukin: leko pali {0} li pali. ante: {1}. lipu: {2}. ala li ante lon lipu pona.
 184	ante e lawa
@@ -223,7 +223,7 @@
 223	nasin pali li jo ala e leko pali.
 224	pali lukin pi nasin pali li lon.
 225	o open e pali lukin pi nasin pali.
-226	o wile e leko pali wan anu mute. leko li wile pali pini.
+226	o wile e leko pali wan anu mute. leko ni o pali lon tenpo pini.
 227	nimi “ID” {0} li lon lipu ni.
 228	ma nimi li wile e nimi “ID” pona pi toki “XML”. nimi li open kepeken sitelen lili pi toki jan anu sitelen “_”. ni li pini la sitelen lili ni li ken: sitelen pi toki jan, nanpa, “-”, “.”, “_”.
 229	o wile e ijo ilo lon linja toki. ona o jo e toki, o ken tawa ilo.
