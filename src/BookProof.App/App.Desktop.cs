@@ -128,13 +128,12 @@ public partial class App
 
             owner.Activated -= Return;
             before.Activated -= Return;
-            if ( returning )
+            if ( !returning )
+                return;
+            owner.ClearValue( KeyboardReturnProperty );
+            if ( ReferenceEquals( sender, before ) )
             {
-                owner.ClearValue( KeyboardReturnProperty );
-                if ( ReferenceEquals( sender, before ) )
-                {
-                    ReturnKeyboard( control );
-                }
+                ReturnKeyboard( control );
             }
         }
     }
