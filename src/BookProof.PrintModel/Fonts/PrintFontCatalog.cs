@@ -39,7 +39,7 @@ public sealed class PrintFontCatalog
     public ImmutableArray<string> Families { get; }
 
     /// <summary>The CSS generic families a profile can name, each of which the engine resolves to an installed family.</summary>
-    public static ImmutableArray<string> GenericFamilies { get; } = [ "serif", "sans-serif", "monospace" ];
+    private static ImmutableArray<string> GenericFamilies { get; } = [ "serif", "sans-serif", "monospace" ];
 
     /// <summary>Whether a print can set text in the family without a fallback: a generic family or an installed one.</summary>
     public bool IsAvailable( string family )

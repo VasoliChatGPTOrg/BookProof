@@ -81,12 +81,24 @@ runs:
       run: |
         $program = (Resolve-Path "artifacts/downloads/BookProof-$env:EXPECTED_VERSION-win-x64.exe").Path
         node scripts/native-desktop.cjs (Join-Path $env:RUNNER_TEMP 'native-desktop') samples/revision.epub $program --demo
+    # #675. A startup crash writes next to the executable, outside the screenshot directory.
+    - name: Collect Windows demo crash reports
+      if: ${{ failure() && steps.native.outcome == 'failure' }}
+      shell: pwsh
+      run: |
+        Get-ChildItem artifacts/downloads -Filter 'BookProof-crash-*.txt' -File | ForEach-Object {
+          Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $env:RUNNER_TEMP 'native-desktop')
+          Get-Content -LiteralPath $_.FullName | Select-String -Pattern 'Exception:|^\s+at ' |
+            Select-Object -First 30 | ForEach-Object { Write-Host "Demo crash | $($_.Line)" }
+        }
     - name: Retain native desktop evidence
       if: ${{ !cancelled() && (steps.native.outcome == 'success' || steps.native.outcome == 'failure') }}
       uses: actions/upload-artifact@v7
       with:
         name: native-desktop-win-x64
-        path: ${{ runner.temp }}/native-desktop/*.png
+        path: |
+          ${{ runner.temp }}/native-desktop/*.png
+          ${{ runner.temp }}/native-desktop/BookProof-crash-*.txt
         if-no-files-found: error
         retention-days: 7
     - name: Verify the standalone Windows executable

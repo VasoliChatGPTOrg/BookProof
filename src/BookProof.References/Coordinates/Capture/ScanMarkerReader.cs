@@ -47,7 +47,7 @@ public sealed record ScanMarkerReading( ScanMarkerMode Mode, ImmutableArray<Scan
 public static partial class ScanMarkerReader
 {
     /// <summary>The words after a marker that place it in the revision.</summary>
-    public const int ContextWords = 8;
+    private const int ContextWords = 8;
 
     /// <summary>A misread value expands to at most this many readings; the rest of an unreadable value is not enumerated.</summary>
     private const int MaximumReadings = 8;

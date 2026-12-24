@@ -12,11 +12,28 @@ function names(version, runtime) {
   return [archive, archive + '.sha256'];
 }
 
+// #670, #675. Only the current successful main review for this exact commit can authorize a draft.
+async function requireSourceReview(github, {repo, sha}) {
+  const api = github.rest.actions;
+  const {data: {workflow_runs: [review]}} = await api.listWorkflowRuns({
+    ...repo, workflow_id: 'code-quality-review.yml', branch: 'main', head_sha: sha, per_page: 1
+  });
+  if (review?.head_sha !== sha || review.head_branch !== 'main' || review.conclusion !== 'success' ||
+      !['schedule', 'workflow_dispatch'].includes(review.event))
+    throw Error('Run Open code quality review on main and wait for success at ' + sha);
+  const {data: {jobs}} = await api.listJobsForWorkflowRunAttempt({
+    ...repo, run_id: review.id, attempt_number: review.run_attempt, per_page: 100
+  });
+  if (!jobs.some(job => job.name === 'release-evidence' && job.conclusion === 'success' && job.head_sha === sha))
+    throw Error('Missing zero-finding release evidence in ' + review.html_url);
+}
+
 async function distribute(action, {github, context, core}, env = process.env, directory = 'artifacts/downloads') {
   const {repo, ref, sha, runId} = context;
   const api = github.rest.repos;
   const version = env.BUILD_VERSION;
   if (!/^\d+\.\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid desktop version');
+  if (action === 'prepare') await requireSourceReview(github, context);
   const preview = action === 'preview';
   const tag = preview ? 'windows-test-' + version : ref.startsWith('refs/tags/v') ? ref.slice('refs/tags/'.length) : 'build-' + version;
   const run = 'https://github.com/' + repo.owner + '/' + repo.repo + '/actions/runs/' + runId;

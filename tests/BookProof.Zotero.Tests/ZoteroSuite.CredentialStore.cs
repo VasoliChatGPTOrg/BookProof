@@ -34,12 +34,15 @@ public sealed partial class ZoteroSuite
     {
         var store = new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore );
         var key = new CredentialIdentity( "zotero-web-api", "api-key" );
-        Assert.True( await store.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.NoPlatformStore, "The store does not say why it keeps nothing" );
-        var write = store.WriteAsync( key, "FakeSecret0000000000001", CancellationToken.None );
-        Assert.True( write.Exception?.InnerException is CredentialStoreException refusal
-            && !refusal.Message.Contains( "FakeSecret", StringComparison.Ordinal ), "The secret was accepted, or the refusal names it" );
-        await store.DeleteAsync( key, CancellationToken.None );
-        Assert.True( await store.ReadAsync( key, CancellationToken.None ) is null, "The store kept a secret" );
+        // #675. A fallback has a reason but no native error code. Await even a delayed refusal.
+        var token = TestContext.Current.CancellationToken;
+        Assert.Equal( CredentialStoreAvailability.NoPlatformStore, store.Reason );
+        Assert.Equal( store.Reason, await store.AvailabilityAsync( token ) );
+        var refusal = await Assert.ThrowsAsync<CredentialStoreException>( () => store.WriteAsync( key, "FakeSecret0000000000001", token ) );
+        Assert.Null( refusal.PlatformCode );
+        Assert.DoesNotContain( "FakeSecret", refusal.Message, StringComparison.Ordinal );
+        await store.DeleteAsync( key, token );
+        Assert.Null( await store.ReadAsync( key, token ) );
         Assert.True( Throws<ArgumentOutOfRangeException>( () => _ = new UnavailableCredentialStore( CredentialStoreAvailability.Available ) ), "A store that keeps nothing claims to be available" );
     }
 }

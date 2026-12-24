@@ -4,7 +4,7 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class MetricsTests
 {
-    private async Task<string> Format( string source, bool preserveTokens = false )
+    private async Task<string> FormatSampleAsync( string source, bool preserveTokens = false )
     {
         File.Copy( Path.Combine( Repository.Root, ".editorconfig" ), Path.Combine( _root.FullName, ".editorconfig" ) );
         var path = Write( source );
@@ -15,19 +15,20 @@ public sealed partial class MetricsTests
         await Run( 1, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
         await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--write" );
         await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
+        var formatted = ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
         if ( !preserveTokens )
-            return ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
+            return formatted;
 
         var ( before, after ) = await Application();
         Assert.Equal( Number( before ), Number( after ) );
-        return ( await File.ReadAllTextAsync( path, TestContext.Current.CancellationToken ) ).ReplaceLineEndings( "\n" );
+        return formatted;
     }
 
     // #670. Preserve the formatter's original brace and increment rules.
     [ Fact ]
     public async Task FormatsControlFlow()
     {
-        var text = await Format( "class Sample{int Counter;int Read()=>Counter;void Work(){if(Counter>0)Counter++;if(Counter==0)return;}}" );
+        var text = await FormatSampleAsync( "class Sample{int Counter;int Read()=>Counter;void Work(){if(Counter>0)Counter++;if(Counter==0)return;}}" );
         Assert.Contains( "Read() => Counter", text );
         Assert.Contains( "Counter ++;", text );
         Assert.Matches( @"if \( Counter > 0 \)\s*\{", text );
@@ -38,7 +39,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task WrapsQueries()
     {
-        var text = await Format( "class Sample{void Read(){var groups=documents.SelectMany(d=>GetBlocks(d.Book))."
+        var text = await FormatSampleAsync( "class Sample{void Read(){var groups=documents.SelectMany(d=>GetBlocks(d.Book))."
             + "SelectMany(e=>e.Classes.Select(token=>(Token:token,Tag:e.Name)))."
             + "GroupBy(x=>x.Token,StringComparer.Ordinal).OrderBy(g=>g.Key,StringComparer.Ordinal);"
             + "var shortQuery=documents.Where(d=>d.Ready).Select(d=>d.Name).ToArray();}}" );
@@ -54,7 +55,7 @@ public sealed partial class MetricsTests
     public async Task PreservesLiterals()
     {
         var markup = Write( "<Panel><Caption>Literal text</Caption></Panel>", "src/Sample.axaml" );
-        var text = await Format( """class Sample{string Value="a+(b)=>c:[]{}";}""" );
+        var text = await FormatSampleAsync( """class Sample{string Value="a+(b)=>c:[]{}";}""" );
         Assert.Contains( "\"a+(b)=>c:[]{}\"", text );
         Assert.Contains( "<Caption>Literal text</Caption>", await File.ReadAllTextAsync( markup, TestContext.Current.CancellationToken ) );
     }
@@ -63,7 +64,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task AlignsNestedMembers()
     {
-        var text = await Format( """class Sample{void Build(){Add(new Box{Template=new Template((item,_)=>{var row=new Row{Caption="Title",Children={new Text{Value="Caption"}}};Place(row,new Text{Value="Shortcut",Classes={"muted"}},0,1);return row;})});}}""" );
+        var text = await FormatSampleAsync( """class Sample{void Build(){Add(new Box{Template=new Template((item,_)=>{var row=new Row{Caption="Title",Children={new Text{Value="Caption"}}};Place(row,new Text{Value="Shortcut",Classes={"muted"}},0,1);return row;})});}}""" );
         var lines = text.Split( '\n' );
         for ( var index = 0; index < lines.Length - 1; index ++ )
         {
@@ -81,7 +82,7 @@ public sealed partial class MetricsTests
     public async Task IndentsCollectionElements()
     {
         var elements = string.Join( ",", Enumerable.Range( 0, 16 ).Select( index => $"Names.Element{index}" ) );
-        var text = await Format( "class Sample{object First = new[]{" + elements + "};object[] Second = [" + elements + "];}", true );
+        var text = await FormatSampleAsync( "class Sample{object First = new[]{" + elements + "};object[] Second = [" + elements + "];}", true );
         var lines = text.Split( '\n' ).Where( line => line.Contains( "Names.Element" ) ).ToArray();
         Assert.True( lines.Length > 16 );
         Assert.All( lines[ 1 .. 16 ].Concat( lines[ 17 .. ] ), line => Assert.StartsWith( "        Names.Element", line ) );
@@ -91,7 +92,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task SeparatesArrows()
     {
-        var text = await Format( """
+        var text = await FormatSampleAsync( """
             class Sample {
             public object Value
             {
@@ -121,7 +122,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task SpacesConditionals()
     {
-        var text = await Format( """
+        var text = await FormatSampleAsync( """
             class Sample:Base {
             global::System.String Caption(bool original,bool invalid)=>original?invalid?"Read-only · Invalid source":"Read-only":"Editable";
             void Call(){Run(name: "value");}
@@ -139,7 +140,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task PreservesCollectionComments()
     {
-        var text = await Format( """
+        var text = await FormatSampleAsync( """
             class Sample {
             List<int> Lines = new List<int>
             {
@@ -165,7 +166,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task SeparatesMembers()
     {
-        var text = await Format( """
+        var text = await FormatSampleAsync( """
             class Sample {
             static object InkProperty;
             public object Ink {get=>GetValue(InkProperty);set=>SetValue(InkProperty,value);}
@@ -187,7 +188,7 @@ public sealed partial class MetricsTests
     [ Fact ]
     public async Task IndentsArguments()
     {
-        var text = await Format( """
+        var text = await FormatSampleAsync( """
             class Sample {
             void Work(
             int first,

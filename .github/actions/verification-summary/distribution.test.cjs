@@ -33,12 +33,44 @@ function fixture(t) {
       return {data: {state: 'uploaded', size: args.data.length, browser_download_url: 'download'}};
     }
   };
-  const github = {rest: {repos: api}, paginate: {async *iterator() { yield {data: []}; }}};
+  const review = {head_sha: context.sha, head_branch: 'main', id: 44, run_attempt: 2, conclusion: 'success', event: 'workflow_dispatch'};
+  const evidence = {name: 'release-evidence', conclusion: 'success', head_sha: context.sha};
+  const actions = {
+    async listWorkflowRuns(args) {
+      assert.deepEqual(args, {...context.repo, workflow_id: 'code-quality-review.yml', branch: 'main', head_sha: context.sha, per_page: 1});
+      return {data: {workflow_runs: [review]}};
+    },
+    async listJobsForWorkflowRunAttempt(args) {
+      assert.deepEqual(args, {...context.repo, run_id: 44, attempt_number: 2, per_page: 100});
+      return {data: {jobs: [evidence]}};
+    }
+  };
+  const github = {rest: {repos: api, actions}, paginate: {async *iterator() { yield {data: []}; }}};
   const core = {setOutput: (key, value) => calls.push([key, value]), summary: {
     addLink(label, url) { calls.push([label, url]); return this; }, async write() {}
   }};
-  return {run: action => distribute(action, {github, context, core}, env, directory), env, context, github, api, release, directory, calls};
+  return {run: action => distribute(action, {github, context, core}, env, directory), env, context, github, api, release, directory, calls, review, evidence};
 }
+
+// #675. Stale, skipped or unavailable analysis must never create or reuse a draft.
+test('release requires exact successful main review and zero findings in that attempt', async t => {
+  const {run, github, review, evidence, calls} = fixture(t);
+  for (const [target, field, value] of [
+    [review, 'head_sha', 'old'], [review, 'head_branch', 'feature'], [review, 'event', 'pull_request'],
+    [review, 'conclusion', 'failure'], [review, 'conclusion', null], [evidence, 'conclusion', 'skipped'],
+    [evidence, 'head_sha', 'old'], [evidence, 'name', 'global-inspectcode']
+  ]) {
+    const original = target[field];
+    target[field] = value;
+    await assert.rejects(run('prepare'), /review on main|release evidence/);
+    target[field] = original;
+  }
+  github.rest.actions.listWorkflowRuns = async () => ({data: {workflow_runs: []}});
+  await assert.rejects(run('prepare'), /review on main/);
+  github.rest.actions.listWorkflowRuns = async () => { throw failure(403); };
+  await assert.rejects(run('prepare'), {status: 403});
+  assert.deepEqual(calls, []);
+});
 
 // #673. Only a missing release permits creation. Preserve the GitHub refusal and the original target of every draft.
 test('prepare binds tags and existing drafts to the exact source', async t => {

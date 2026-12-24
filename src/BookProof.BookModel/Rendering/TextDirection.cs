@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml;
 using AngleSharp.Dom;
 
@@ -73,11 +74,16 @@ public static class TextDirection
     /// <summary>Whether the first character with a strong direction is right to left; text without one is left to right.</summary>
     public static bool FirstStrongIsRightToLeft( string text )
     {
-        foreach ( var character in text )
+        foreach ( var character in text.AsSpan() )
         {
-            if ( IsStrongRightToLeft( character ) )
+            // Arabic-Indic digits, separators and combining marks can precede either script.
+            // N'Ko digits, in contrast, have strong right-to-left direction.
+            if ( character is >= '\u0660' and <= '\u066C' or >= '\u06F0' and <= '\u06F9' or '\u060C'
+                || char.GetUnicodeCategory( character ) == UnicodeCategory.NonSpacingMark )
+                continue;
+            if ( character == '\u200F' || IsStrongRightToLeft( character ) )
                 return true;
-            if ( char.IsLetter( character ) )
+            if ( character == '\u200E' || char.IsLetter( character ) )
                 return false;
         }
 

@@ -61,7 +61,7 @@ public static class PrintMargins
     public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, GutterPositionKey, BindingKey, OddEvenShiftKey ];
 
     /// <summary>The prefix of a margin value that states its own edges rather than naming a preset (#416).</summary>
-    public const string CustomPrefix = "custom:";
+    private const string CustomPrefix = "custom:";
 
     /// <summary>The suffix of a custom margin value whose left and right edges are the inside and outside ones.</summary>
     private const string MirroredSuffix = "mirrored";

@@ -6,7 +6,7 @@ public sealed class BookmarkCommands( Func<BookmarkSession?> current, Func<BookB
     private readonly ReadingAvailability<BookmarkSession> _availability = new( current, text );
 
     public const string Add = "bookmark-add";
-    public const string Remove = "bookmark-remove";
+    private const string Remove = "bookmark-remove";
     public const string Go = "bookmark-go";
     public const string Rename = "bookmark-rename";
 

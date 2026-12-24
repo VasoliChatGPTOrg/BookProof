@@ -33,6 +33,6 @@ public static class PrintMatterHeadings
         };
 
     /// <summary>The catalog heading of the language, or the English one where the tag names no culture.</summary>
-    public static string Heading( string key, string? language ) =>
+    private static string Heading( string key, string? language ) =>
         PrintText.Resources.GetString( key, PrintOutputMetadata.Culture( language ) ) ?? throw new MissingManifestResourceException( key );
 }

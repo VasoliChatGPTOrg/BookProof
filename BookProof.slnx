@@ -68,6 +68,7 @@
   <Project Path="tests/BookProof.Build.Tests/BookProof.Build.Tests.csproj" />
   <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
+  <Project Path="tests/BookProof.Document.TestFixtures/BookProof.Document.TestFixtures.csproj" />
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
   <Project Path="tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj" />
@@ -85,6 +86,7 @@
   <Project Path="tests/BookProof.PdfEvidence.Tests/BookProof.PdfEvidence.Tests.csproj" />
   <Project Path="tests/BookProof.DocumentSurfaces.Tests/BookProof.DocumentSurfaces.Tests.csproj" />
   <Project Path="tests/BookProof.EditorSurfaces.Tests/BookProof.EditorSurfaces.Tests.csproj" />
+  <Project Path="tests/BookProof.SourceEditing.TestFixtures/BookProof.SourceEditing.TestFixtures.csproj" />
   <Project Path="tests/BookProof.SourceEditing.Tests/BookProof.SourceEditing.Tests.csproj" />
   <Project Path="tests/BookProof.Preferences.Tests/BookProof.Preferences.Tests.csproj" />
   <Project Path="tests/BookProof.Shell.Tests/BookProof.Shell.Tests.csproj" />
@@ -122,6 +124,7 @@
   <Project Path="tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj" />
   <Project Path="tests/BookProof.Preparation.Tests/BookProof.Preparation.Tests.csproj" />
   <Project Path="tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj" />
+  <Project Path="tests/BookProof.ReviewEngine.TestFixtures/BookProof.ReviewEngine.TestFixtures.csproj" />
   <Project Path="tests/BookProof.ReviewEngine.Tests/BookProof.ReviewEngine.Tests.csproj" />
   <Project Path="tests/BookProof.TextComparison.Tests/BookProof.TextComparison.Tests.csproj" />
   <Project Path="tests/BookProof.DocumentNavigation.Tests/BookProof.DocumentNavigation.Tests.csproj" />

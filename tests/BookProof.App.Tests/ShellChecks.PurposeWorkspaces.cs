@@ -27,7 +27,7 @@ public sealed partial class ShellChecks
             [ "accessibility-audit", "manage-languages" ]
         },
         {
-            "automation", [ "automation" ], [ "automation" ], [ "automation-dry-run", "automation-apply" ]
+            "automation", [ "automation" ], [ "automation" ], [ "automation-dry-run", "automation-apply", "automation-report" ]
         }
     };
 

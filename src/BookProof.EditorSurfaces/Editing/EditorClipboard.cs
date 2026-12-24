@@ -100,7 +100,7 @@ public sealed class EditorClipboard( IDesignRangeHost host,
         }
     }
 
-    public static ( string Text, int? Anchor, int? Active )? RangeText( DesignDocument model, DocumentSelection range )
+    private static ( string Text, int? Anchor, int? Active )? RangeText( DesignDocument model, DocumentSelection range )
     {
         var reverse = range.Direction == SelectionDirection.Backward;
         var first = reverse ? range.Active : range.Anchor;

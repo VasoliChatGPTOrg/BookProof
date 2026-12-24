@@ -38,7 +38,7 @@ internal static partial class HtmlNamedEntities
     }
 
     /// <summary>Internal subset that declares the used HTML names, or empty when the document needs none.</summary>
-    internal static string Declarations( string source )
+    private static string Declarations( string source )
     {
         if ( !source.Contains( '&' ) )
         {
@@ -71,7 +71,7 @@ internal static partial class HtmlNamedEntities
     }
 
     /// <summary>The source with its prolog DOCTYPE replaced by spaces of the same length, keeping line breaks.</summary>
-    internal static string WithoutDocumentType( string source )
+    private static string WithoutDocumentType( string source )
     {
         var start = DocumentTypeStart( source );
         if ( start < 0 )

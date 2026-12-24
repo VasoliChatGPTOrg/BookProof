@@ -232,7 +232,7 @@ public static class PrintSettingText
     /// The exact edges of margins in <paramref name="unit"/> (#416: "exact values"): inside and outside where they mirror, one
     /// length where all are equal, and the parts of the page of a proportional preset, which has no length of its own.
     /// </summary>
-    public static string MarginEdges( PrintMarginPreset margins, PaperUnit unit ) => margins.PageParts > 0
+    private static string MarginEdges( PrintMarginPreset margins, PaperUnit unit ) => margins.PageParts > 0
         ? Parts( margins, PrintSetupText.PrintMarginEdgesInParts )
         : Edges( margins, unit, margins.Mirrored ? PrintSetupText.PrintMarginEdgesMirrored : PrintSetupText.PrintMarginEdges );
 

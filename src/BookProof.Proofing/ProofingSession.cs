@@ -92,7 +92,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
 
     internal bool OcrDisabled => _session?.Workspace.Proofing.OcrProvider == OcrProofingProvider.Disabled;
 
-    internal bool HasRevision => _session?.Project.After is { IsEpub: true };
+    private bool HasRevision => _session?.Project.After is { IsEpub: true };
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
 

@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 
 namespace Vipl.BookProof.Review;
@@ -40,13 +41,20 @@ public sealed class CorrectionPanel
         };
         Place( correction, tools, 1, 2 );
         correction.SizeChanged += ( _, size ) => Arrange( correction, tools, size.NewSize.Width );
-        Tab = RegisterControl( names, "StudioCorrectionTab", new TabItem
-        {
-            Header = ReviewText.Correction,
-            Tag = WorkspaceDockingState.CorrectionPane,
-            Content = correction,
-            IsVisible = visible
-        } );
+        Tab = RegisterControl( names,
+            "StudioCorrectionTab",
+            new TabItem
+            {
+                Header = ReviewText.Correction,
+                Tag = WorkspaceDockingState.CorrectionPane,
+                Content = new ScrollViewer
+                {
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    Content = correction
+                },
+                IsVisible = visible
+            } );
     }
 
     /// <summary>In a narrow pane the actions stand under the two texts, which they would otherwise leave no width (#471).</summary>

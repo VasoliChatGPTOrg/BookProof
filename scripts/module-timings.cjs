@@ -6,7 +6,8 @@ const {parseArgs} = require('node:util');
 const {suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
 
 const quality = ['Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis'];
-const phases = new Set([...quality, 'Release build', 'Pack and verify', 'Verify cached binary', 'Run tests']);
+const indexPhase = 'Semantic index and evidence';
+const phases = new Set([...quality, indexPhase, 'Release build', 'Pack and verify', 'Verify cached binary', 'Run tests']);
 const stage = /^(\S+Z) (BookProof\.Module\.[\w.-]+): (finished|failed) (source|tests|test project \d+) (.+) (?:in|after) (\d+\.\d+)s$/;
 const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
 
@@ -23,9 +24,13 @@ function events(log, owner) {
   return result;
 }
 
+const verifiesBinary = records => records.some(row => row.scope === 'source' && row.phase === 'Verify cached binary');
+
 function complete(records) {
-  const retest = records.some(row => row.scope === 'source' && row.phase === 'Verify cached binary');
+  const retest = verifiesBinary(records);
   const required = new Set(retest ? ['source Verify cached binary'] : ['source Release build', 'source Pack and verify']);
+  // #675. Older jobs and workers without semantic analysis have no index timer.
+  if (!retest && records.some(row => row.phase === indexPhase)) required.add('source ' + indexPhase);
   for (const scope of retest ? ['tests'] : ['source', 'tests']) for (const phase of quality) required.add(scope + ' ' + phase);
   const projects = new Set(records.map(row => row.scope).filter(scope => scope.startsWith('test project ')));
   for (let i = 1; i <= projects.size; ++i) {
@@ -100,17 +105,18 @@ function report(pages, options = {}, load = historical) {
   if (cached.size) counts.set('verified in preparation', cached.size);
   const missing = [], incomplete = [], problems = [], modules = [];
   for (const [owner, job] of jobs) {
-    const state = job.conclusion ? states[outcome(job)] ?? job.conclusion : 'unfinished';
+    const outcomeName = job.conclusion ? states[outcome(job)] ?? job.conclusion : 'unfinished';
+    const file = options.logs && join(options.logs, job.id + '.log');
+    const records = !['reused', 'skipped', 'unfinished'].includes(outcomeName) && file && existsSync(file) ? events(read(file), owner) : [];
+    const state = outcomeName === 'built' && verifiesBinary(records) && complete(records) ? 'retested' : outcomeName;
     counts.set(state, (counts.get(state) ?? 0) + 1);
     const url = 'https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/' + job.run_id + '/job/' + job.id;
     const link = '[' + owner + '](' + url + ')';
-    if (!['built', 'reused', 'unfinished'].includes(state)) problems.push('- ' + link + ' (' + state + ')');
+    if (!['built', 'retested', 'reused', 'unfinished'].includes(state)) problems.push('- ' + link + ' (' + state + ')');
     if (['skipped', 'unfinished'].includes(state)) continue;
     if (!job.started_at || !job.completed_at) { missing.push(owner); continue; }
     const time = timing(job);
     if (!time) throw new Error('Invalid job interval for ' + owner);
-    const file = options.logs && join(options.logs, job.id + '.log');
-    const records = state !== 'reused' && file && existsSync(file) ? events(read(file), owner) : [];
     if (state !== 'reused' && (!records.length || (state === 'built' && !complete(records)))) incomplete.push(owner);
     let longest = -1, label = '—';
     for (const record of records) {

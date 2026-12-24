@@ -27,10 +27,10 @@ public class DialogView : ContentControl, IDisposable
     public string? Title { get; protected set; }
 
     /// <summary>How the window that shows the view fits its content; the theme gives the other dimensions.</summary>
-    public SizeToContent SizeToContent { get; protected set; }
+    public SizeToContent SizeToContent { get; protected init; }
 
     /// <summary>Whether the user may resize the window that shows the view.</summary>
-    public bool CanResize { get; protected set; }
+    public bool CanResize { get; protected init; }
 
     /// <summary>The names of the view's registered controls, which the window that shows it adopts.</summary>
     public NameScope Names => Forms.Names;

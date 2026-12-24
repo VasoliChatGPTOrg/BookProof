@@ -9,7 +9,7 @@ namespace Vipl.BookProof.PrintModel.Localization;
 /// <summary>The messages of print profiles, settings, paper, print styles, the page map and PDF inspection, read in the current interface language.</summary>
 public static partial class PrintModelText
 {
-    public static ResourceManager Resources { get; } = new( "Vipl.BookProof.PrintModel.Localization.PrintModelText", typeof( PrintModelText ).Assembly );
+    private static ResourceManager Resources { get; } = new( "Vipl.BookProof.PrintModel.Localization.PrintModelText", typeof( PrintModelText ).Assembly );
 
     private static string Get( [ CallerMemberName ] string key = "" ) =>
         Resources.GetString( key, CultureInfo.CurrentUICulture ) ?? throw new MissingManifestResourceException( key );

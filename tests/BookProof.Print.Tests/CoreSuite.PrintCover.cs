@@ -33,6 +33,7 @@ public sealed partial class CoreSuite
             var cover = PrintReplacementCover.Load( image, out var problem );
             Assert.True( problem is null
                 && cover is { MediaType: "image/png" }
+                && cover.Path == image
                 && cover.Bytes.AsSpan().SequenceEqual( Convert.FromBase64String( PrintCoverPng ) )
                 && cover.DataAddress == "data:image/png;base64," + PrintCoverPng
                 && PrintReplacementCover.Inspect( image ) is null,

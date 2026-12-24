@@ -51,7 +51,7 @@ public static class CitationLinks
     }
 
     /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
-    public static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
+    private static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
 
     /// <inheritdoc cref="EpubElementIds.Create"/>
     public static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source ) => EpubElementIds.Create( revision, source );

@@ -249,17 +249,15 @@ public sealed partial class ShellChecks
         var studio = OpenDemoDesign();
         studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
         var initial = Snapshot( studio.Session.Project.After! );
-        var known = new HashSet<string>();
 
         foreach ( var ( size, width ) in CaptureWidths )
         {
             foreach ( var kind in ShowEachRibbonTab( studio, width ) )
             {
-                Clean( studio, kind + " at the " + size + " width", kind == StudioRibbonTab.Home );
+                Clean( studio, kind + " at the " + size + " width" );
             }
         }
 
-        Assert.True( GuiCaptureReport.KnownRibbonFaults.SetEquals( known ), "These known faults are gone, so their entries must go: " + string.Join( "; ", GuiCaptureReport.KnownRibbonFaults.Except( known ) ) );
         ResizeStudio( studio, 1440 );
         Execute( studio, "two-way" );
         Clean( studio, "Two-way comparison" );
@@ -272,13 +270,11 @@ public sealed partial class ShellChecks
         Assert.True( Preserved( studio.Session.Project.After!, initial ) );
         return;
 
-        void Clean( TopLevel surface, string name, bool home = false )
+        static void Clean( TopLevel surface, string name )
         {
             Dispatcher.UIThread.RunJobs();
             surface.UpdateLayout();
-            var faults = GuiCaptureReport.Faults( surface ).ToLookup( fault => home && GuiCaptureReport.KnownRibbonFaults.Contains( GuiCaptureReport.Placeless( fault ) ) );
-            known.UnionWith( faults[ true ].Select( GuiCaptureReport.Placeless ) );
-            var findings = faults[ false ].ToArray();
+            var findings = GuiCaptureReport.Faults( surface );
             Assert.True( findings.Length == 0, name + " has clipped, unnamed, overlapping or empty controls: " + string.Join( "; ", findings ) );
         }
     }

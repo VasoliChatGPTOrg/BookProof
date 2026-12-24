@@ -14,7 +14,7 @@ public static class PrintInputEncoding
     public const string SettingKey = "encoding";
 
     /// <summary>The setting's value that reads each document as it declares itself.</summary>
-    public const string Declared = "declared-automatic";
+    private const string Declared = "declared-automatic";
 
     /// <summary>The output copy with the override applied, how many documents it read anew and the documents it kept.</summary>
     internal static ( BookSnapshot Book, int Changed, ImmutableArray<string> Refusals ) Apply( BookSnapshot book, PrintProfile profile, CancellationToken ct )

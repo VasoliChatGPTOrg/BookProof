@@ -80,6 +80,27 @@ function fixture(t) {
   return {env, read, output, cache: join(root, '.bookproof/semantic-cache/inspection.json')};
 }
 
+// #675, #703. Four workspace modules in 2621 reported zero changed symbols despite rerunning.
+test('inspection misses distinguish compiler context, local inputs, tool and declarations', t => {
+  const {env, read, output} = fixture(t);
+  const root = join(output, '..');
+  const receipt = join(root, '.bookproof/module-cache', consumer.id + '.impact.json');
+  delete env.GITHUB_OUTPUT;
+  const reason = step => {
+    step.finish(output, digest('archive'));
+    const decision = JSON.parse(readFileSync(receipt, 'utf8'));
+    assert.equal(decision.inspect, 'run');
+    assert.equal(decision.changedReferences, undefined);
+    return decision.reason;
+  };
+  assert.equal(reason(read({...index, context: digest('other compiler')})), 'Changed: compiler context');
+  assert.equal(JSON.parse(readFileSync(receipt, 'utf8')).changed, 0);
+  assert.equal(reason(read(index, modules('src/Consumer/C.cs')[1])), 'Changed: local inputs');
+  assert.equal(reason(read({...index, symbols: [symbol('Consumer.New')]})), 'Changed: declarations');
+  writeFileSync(join(root, 'jb'), 'updated inspector');
+  assert.equal(reason(read()), 'Changed: InspectCode tool');
+});
+
 // #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
 test('cached reports require the same inputs, supported model and trusted provenance', t => {
   const {env, read, output, cache} = fixture(t);
@@ -213,8 +234,41 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.doesNotMatch(prompt, /verified package|"skip"/);
   const result = () => JSON.parse(readFileSync(evidence));
   assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
+  // #675. A reused package may predate multiple superseded pushes. Use its own receipt.
+  const cache = join(root, '.bookproof/module-cache');
+  mkdirSync(cache, {recursive: true});
+  const receipt = join(cache, consumer.id + '.1.0.0-ci.h' + '1'.repeat(32) + '.nupkg.json');
+  const origin = 'c'.repeat(40);
+  writeFileSync(receipt, JSON.stringify({source_commit: origin}));
+  let compared;
+  api.github.rest.repos.compareCommitsWithBasehead = ({basehead}) => {
+    compared = basehead;
+    return {data: {files: []}};
+  };
   await review(api, async () => ({ok: false, status: 403}), root);
+  assert.equal(compared, origin + '...' + context.sha);
+  assert.equal(result().impactReview.checks[0].base, origin);
+  assert.equal(result().impactReview.unavailable, 'GitHub Models HTTP 403');
   assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
+  // #675. A worker cache hit after preparation uses the same receipt as a prepared package.
+  writeFileSync(evidence, JSON.stringify({prepared: []}));
+  writeFileSync(join(cache, consumer.id + '.impact.json'), JSON.stringify({
+    head: context.sha, owner: consumer.id, build: 'skip', inspect: 'skip', qodana: 'skip'
+  }));
+  compared = undefined;
+  await review(api, async () => ({ok: false, status: 403}), root);
+  assert.equal(compared, origin + '...' + context.sha);
+  writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
+  writeFileSync(receipt, 'invalid');
+  await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
+  assert.equal(compared, context.payload.before + '...' + context.sha);
+  assert.equal(result().impactReview.unavailable, 'GitHub Models response');
+  api.github.rest.repos.compareCommitsWithBasehead = () => {
+    throw Object.assign(new Error('private response'), {status: 404});
+  };
+  await review(api, async () => assert.fail('No model call after a comparison failure'), root);
+  assert.equal(result().impactReview.unavailable, 'GitHub compare HTTP 404');
+  assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
   assert.deepEqual(result().prepared, [consumer.id]);
 });
 
@@ -296,8 +350,20 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
   generatorReceipt('generator');
   assert.equal(bind(), env.GITHUB_SHA);
   assert.deepEqual(calls, [['bind', env.GITHUB_SHA, sha('binary')]]);
+  const decision = () => JSON.parse(readFileSync(join(folder, 'module-cache', consumer.id + '.impact.json'), 'utf8'));
+  assert.deepEqual(decision().changedReferences, []);
   upstream(next[0], 'third', digest('overload'));
-  assert.equal(bind(), undefined);
+  const miss = prepare(next);
+  assert.equal(miss.bind(() => assert.fail('reused a changed contract')), undefined);
+  env.GITHUB_STEP_SUMMARY = join(root, 'summary');
+  delete env.GITHUB_OUTPUT;
+  writeFileSync(join(folder, 'impact/index.json'), JSON.stringify({...index, context: digest('overload')}));
+  miss.prepare();
+  miss.finish(output, sha('candidate'));
+  assert.equal(decision().changed, 0);
+  assert.equal(decision().inspect, 'run');
+  assert.deepEqual(decision().changedReferences, [producer.id]);
+  assert.ok(readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8').includes('Changed upstream contracts: ' + producer.id));
   upstream(next[0], 'fourth', digest('api'));
   writeFileSync(join(folder, 'semantic-cache/binary.nupkg'), 'changed');
   assert.equal(bind(), undefined);

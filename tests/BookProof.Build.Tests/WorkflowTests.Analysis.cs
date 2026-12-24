@@ -31,6 +31,19 @@ public sealed partial class WorkflowTests
         Assert.Equal( "${{ matrix.category }}", Field( analyze[ "with" ], "category" ) );
     }
 
+    // #675. Run 51447963425 linked two HarfBuzz archives during the C# scan. Keep the native link in publish.
+    [ Fact ]
+    public void BrowserSourceScanCompilesManagedCodeAndIntegrationRunsTheLinkedSite()
+    {
+        var trace = Commands( Load( "code-quality-review.yml" )[ "jobs" ][ "global-codeql" ] );
+        Assert.Contains( "src/BookProof.Browser", trace );
+        Assert.Contains( "dotnet build \"$PROJECT\" -c Release -m:1 -t:Compile", trace );
+        Assert.Contains( "test -s \"$PROJECT/obj/Release/net11.0-browser/BookProof.Browser.dll\"", trace );
+        var browser = Commands( Jobs[ "browser" ] );
+        Assert.Contains( "dotnet publish src/BookProof.Browser", browser );
+        Assert.Contains( "node tests/browser/smoke.mjs", browser );
+    }
+
     // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
     [ Fact ]
     public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()
@@ -133,6 +146,23 @@ public sealed partial class WorkflowTests
             .ToArray();
         Assert.NotEmpty( paths );
         Assert.All( paths, path => Assert.True( Path.Exists( Path.Combine( Repository.Root, path ) ), path ) );
+    }
+
+    // #670 and #675. A periodic review within its allowance cannot authorize a release with outstanding findings.
+    [ Fact ]
+    public void ReleaseEvidenceRequiresAllSourceChecks()
+    {
+        var review = Load( "code-quality-review.yml" )[ "jobs" ];
+        var gate = review[ "release-evidence" ];
+        var dependencies = ( ( YamlSequenceNode ) gate[ "needs" ] ).Children;
+        Assert.Equal( [ "dependencies", "global-qodana", "global-inspectcode", "global-codeql" ], dependencies.Select( item => item.ToString() ) );
+        Assert.Equal( "github.ref == 'refs/heads/main' && needs.global-qodana.outputs.findings == '0'", Field( gate, "if" ) );
+        Assert.Equal( "./.github/workflows/qodana.yml", Field( review[ "global-qodana" ], "uses" ) );
+        Assert.Equal( "true", Field( review[ "global-qodana" ][ "with" ], "periodic" ) );
+        var scan = Load( "qodana.yml" );
+        Assert.Equal( "${{ jobs.qodana.outputs.findings }}", Field( scan[ "on" ][ "workflow_call" ][ "outputs" ][ "findings" ], "value" ) );
+        Assert.Equal( "${{ steps.baseline.outputs.count }}", Field( scan[ "jobs" ][ "qodana" ][ "outputs" ], "findings" ) );
+        Assert.Equal( "read", Field( Jobs[ "prepare-release" ][ "permissions" ], "actions" ) );
     }
 
     // #673, #675. An integration rehearsal must verify the release composition and keep packages without publishing them.

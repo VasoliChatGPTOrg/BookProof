@@ -3,7 +3,7 @@ namespace Vipl.BookProof.PrintSetup;
 public sealed partial class PrintWorkspace
 {
     /// <summary>Writes the project's profile as a portable versioned file. Neither the project nor a book changes.</summary>
-    public async Task ExportPrintProfileAsync()
+    private async Task ExportPrintProfileAsync()
     {
         var profile = PrintSettings.Profile;
         if ( await host.SaveProfilePathAsync( profile.Name ) is not { } path || host.Closed )

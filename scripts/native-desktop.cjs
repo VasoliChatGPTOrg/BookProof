@@ -351,9 +351,20 @@ async function main() {
   await closed(save);
   await hasKeyboard(page, 'The dialog of the system gives the keyboard back to the floating document');
   await ready();
+  // #675: on macOS the whole demo source is selected. Left moves inside </html>.
+  // The empty fifth line of samples/revision.epub's book.xhtml has only one column.
+  if (system === mac) {
+    const position = await openedBy(mac.line, 'position for a comment in the demo');
+    mac.key(['a']);
+    mac.type('5');
+    mac.key(mac.next);
+    mac.key(mac.enter);
+    await closed(position);
+    await hasKeyboard(page, 'Go to line returns to the floating document');
+  }
   await system.type(Typed);
   await system.key(system.save);
-  await until('text typed in the window of the document in the project', () => saved().some(file => file.includes(Typed)));
+  await until('text typed in the window of the document in the project', () => saved().some(file => file.includes(Typed) && file.includes('</html>')));
   await picture('5-document');
   check(true, 'What is typed in the window of a document is in the project that is saved there');
 

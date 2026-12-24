@@ -19,6 +19,9 @@
   <data name="ChooseAutomationPlanDestination" xml:space="preserve">
     <value>Изаберите .bpautomation датотеку за план аутоматизације.</value>
   </data>
+  <data name="ChooseAutomationReportDestination" xml:space="preserve">
+    <value>Изаберите .json датотеку за извештај пробног покретања.</value>
+  </data>
   <data name="ChooseTransformRulesDestination" xml:space="preserve">
     <value>Изаберите .bprules датотеку за правила.</value>
   </data>
@@ -237,6 +240,9 @@
   </data>
   <data name="TheTransformRulesFileIsTooLarge" xml:space="preserve">
     <value>Датотека правила трансформације је већа од {0} знакова.</value>
+  </data>
+  <data name="TheAutomationReportMustUseADifferentPath" xml:space="preserve">
+    <value>Извештај пробног покретања мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
   </data>
   <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
     <value>Правила морају да се сачувају у датотеку различиту од отворене књиге или извора.</value>

@@ -43,12 +43,13 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
                 RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ] );
     }
 
+    // #429: the V17 reference offers "Export report" beside the run, so the report stands under Apply.
     [ Fact ]
     public void DryRunIsPrimaryAndApplyIsSeparate()
     {
         Assert.True( SectionItems( 1, "RibbonAutomationRun" ) is [
                 RibbonButton { Id: "automation-dry-run", Size: RibbonCommandSize.Large, Primary: true },
-                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false } ] } ] );
+                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false }, RibbonButton { Id: "automation-report", Size: RibbonCommandSize.Small, Primary: false } ] } ] );
     }
 
     private WorkspaceRibbon CreateRibbon()

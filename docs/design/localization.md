@@ -233,6 +233,8 @@ The [translation guide](translation-guide.md) has the rules for the text itself,
     dotnet run --project tools/BookProof.Catalogs -c Release -- missing <tag>         the keys a language still lacks
     dotnet run --project tools/BookProof.Catalogs -c Release -- problems <tag>        what is wrong with its text
 
+On success, `import` prints just the number of entries written as an invariant decimal integer. A header-only answer prints `0`.
+
 The list holds a number, the key and the English text in each line. The answer keeps the first line, which identifies the
 list, and then needs only the number, a tab and the translation. An answer with a problem is refused as a whole. A list can be
 translated in parts: the next export holds what is still missing.

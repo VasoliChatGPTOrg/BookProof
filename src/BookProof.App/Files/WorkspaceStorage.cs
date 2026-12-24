@@ -114,6 +114,8 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => AutomationPlanFile.WriteAsync( plan, path, protectedPaths );
 
+    public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) => AutomationRunReports.WriteAsync( report, path, protectedPaths );
+
     public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => TransformRuleFile.WriteAsync( serialized, path, protectedPaths );
 
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => PrintProfileFile.WriteAsync( profile, path, protectedPaths );

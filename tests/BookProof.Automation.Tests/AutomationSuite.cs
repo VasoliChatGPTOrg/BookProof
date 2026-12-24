@@ -37,6 +37,8 @@ public sealed partial class AutomationSuite() : ModuleBookFixture<ServiceProvide
                 Text = "text"
             } ) );
             Assert.True( second.Read() == new UserRuleLibrary( "text", "css" ) );
+            Assert.True( File.Exists( path ) );
+            Assert.Equal( new UserRuleLibrary( "text", "css" ), new RuleLibraryStore( path ).Read() );
         }
         finally
         {

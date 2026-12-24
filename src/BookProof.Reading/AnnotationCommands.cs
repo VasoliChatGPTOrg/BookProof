@@ -7,7 +7,7 @@ public sealed class AnnotationCommands( Func<AnnotationSession?> current, Func<R
     private readonly ReadingAvailability<AnnotationSession> _availability = new( current, text );
 
     public const string Highlight = "annotate-highlight";
-    public const string Underline = "annotate-underline";
+    private const string Underline = "annotate-underline";
     public const string Note = "annotate-note";
     public const string Edit = "annotation-edit";
     public const string Remove = "annotation-remove";

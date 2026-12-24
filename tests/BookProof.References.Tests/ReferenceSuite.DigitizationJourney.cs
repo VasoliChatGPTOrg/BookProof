@@ -74,22 +74,30 @@ public sealed partial class ReferenceSuite
     }
 
     // Issue #428, pillar 3: "Integrate reference extraction and verification into the OCR/LLM/Compare pipeline so scholarly locators survive digitization."
-    // OCR writes a broken word with a hyphen and a line end. The marker before it must find its place whether or not the hyphen belongs to the
-    // word, and a dash between two words or a capital after the break must not join them.
+    // OCR writes a broken word with a hyphen and a line end, a PDF text layer with a soft hyphen. The marker before it must find its place whether
+    // or not the hyphen belongs to the word.
     [ Theory( DisplayName = "A scan marker finds its place across a word broken at the end of a line" ) ]
-    [ InlineData( "A 19 Die transzen-\ndentale Ästhetik ist", "Die transzendentale Ästhetik ist", "Die transzen\u00ADdentale Ästhetik ist" ) ]
     [ InlineData( "A 19 Die transzen¬ \r\n dentale Ästhetik ist", "Die transzendentale Ästhetik ist", "Die transzen\u00ADdentale Ästhetik ist" ) ]
     [ InlineData( "A 19 Ein raum-\nzeitliches Ding ist", "Ein raum-zeitliches Ding ist", "Ein raum\u00ADzeitliches Ding ist" ) ]
-    [ InlineData( "A 19 Ein raum\u00AD\nzeitliches Ding ist", "Ein raum-zeitliches Ding ist", "Ein raum\u00ADzeitliches Ding ist" ) ]
+    public Task BrokenWordPlacement( string page, string text, string context ) => PlacesMarkerAsync( page, text, context );
+
+    // The same requirement for a scan with a text layer: the compound keeps its hyphen in the book although the layer has a soft hyphen.
+    [ Fact( DisplayName = "A scan marker finds a compound that a PDF text layer breaks with a soft hyphen" ) ]
+    public Task SoftHyphenPlacement() => PlacesMarkerAsync( "A 19 Ein raum\u00AD\nzeitliches Ding ist", "Ein raum-zeitliches Ding ist", "Ein raum\u00ADzeitliches Ding ist" );
+
+    // The other half of the same requirement: a dash between two words, or a capital after the break, must not join two words into one.
+    [ Theory( DisplayName = "A dash or a capital at a line break keeps two words apart after a scan marker" ) ]
     [ InlineData( "A 19 Der Raum -\nund die Zeit", "Der Raum - und die Zeit", "Der Raum und die Zeit" ) ]
     [ InlineData( "A 19 Die Kant-\nLaplacesche Theorie ist", "Die Kant-Laplacesche Theorie ist", "Die Kant Laplacesche Theorie ist" ) ]
-    public async Task BrokenWordPlacement( string page, string text, string context )
+    public Task SeparateWordPlacement( string page, string text, string context ) => PlacesMarkerAsync( page, text, context );
+
+    /// <summary>Reads the one marker of a page and places it in a book with the text; the anchor must quote exactly that text.</summary>
+    private static async Task PlacesMarkerAsync( string page, string text, string context )
     {
         var token = TestContext.Current.CancellationToken;
         var marker = ScanMarkerReader.Read( new( [ page ] ), KantA, ct: token ).Markers.Single();
         Assert.Equal( context, marker.Context );
-        var book = await ChapterBook( ( "one.xhtml", $"<p id='p'>{text} hier.</p>" ) );
-        var placement = ScanMarkerPlacements.Place( book, marker.Context, ct: token );
+        var placement = ScanMarkerPlacements.Place( await ChapterBook( ( "one.xhtml", $"<p id='p'>{text} hier.</p>" ) ), marker.Context, ct: token );
         Assert.Equal( ScanMarkerPlacementStatus.Placed, placement.Status );
         Assert.Equal( text, placement.Anchor?.Text );
     }

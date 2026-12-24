@@ -22,7 +22,7 @@ public static partial class PrinterMedia
     /// How far a reported edge may lie from a catalog edge and still be the same size: IPP states sizes in hundredths of a
     /// millimeter, which puts an inch size up to 5 µm off. The two closest distinct catalog sizes lie further apart.
     /// </summary>
-    public const long SizeToleranceMicrometers = 5;
+    private const long SizeToleranceMicrometers = 5;
 
     private const int MicrometersPerHundredthMillimeter = 10;
 

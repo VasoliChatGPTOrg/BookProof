@@ -654,6 +654,12 @@
   <data name="AutomationPanel" xml:space="preserve">
     <value>Automation plan</value>
   </data>
+  <data name="AutomationReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="AutomationReportExported" xml:space="preserve">
+    <value>Exported the dry run report with {0} changes to {1}.</value>
+  </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Exported {0} stages to {1}.</value>
   </data>

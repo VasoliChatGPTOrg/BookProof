@@ -34,7 +34,7 @@ public sealed record ScanMarkerPlacement( ScanMarkerPlacementStatus Status, Cita
 public static partial class ScanMarkerPlacements
 {
     /// <summary>The words of the context that must match; fewer words would match too many places.</summary>
-    public const int MinimumWords = 3;
+    private const int MinimumWords = 3;
 
     /// <summary>The words of the context that are matched at most.</summary>
     public const int PlacementWords = 6;
@@ -67,7 +67,9 @@ public static partial class ScanMarkerPlacements
         ArgumentNullException.ThrowIfNull( context );
         string[] words = [ .. ContextWord().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
         return words.Length < MinimumWords ? null
-            : new( string.Join( Separator + "+", words.Select( word => string.Join( Separator + "*", word.Split( WordBreak ).Select( Regex.Escape ) ) ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
+            : new( string.Join( Separator + "+", words.Select( word => string.Join( Separator + "*", word.Split( WordBreak ).Select( Regex.Escape ) ) ) ),
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+                MatchTimeout );
     }
 }
 

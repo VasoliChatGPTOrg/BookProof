@@ -20,9 +20,13 @@ public sealed partial class FormattingSuite
         using var host = await CharacterHost.OpenAsync( "<p><strong>Alpha</strong> beta</p>" );
         var router = CharacterRouter( new( host ) );
         host.Select( "Alpha" );
+        var draft = host.Buffer.Draft;
+        var history = host.Session.HistoryCount;
         Assert.Equal( FormattingText.CopyInlineFormattingFirst, router.Unavailable( InlineFormattingCommands.Apply ) );
         Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Copy ) );
         Assert.Equal( [ FormattingText.InlineFormattingCopied, "commands" ], host.Shown() );
+        Assert.Equal( draft, host.Buffer.Draft );
+        Assert.Equal( history, host.Session.HistoryCount );
 
         host.Select( "beta" );
         Assert.Null( await router.ExecuteAsync( InlineFormattingCommands.Apply ) );
@@ -221,8 +225,6 @@ public sealed partial class FormattingSuite
         public bool IsExpected( Exception failure ) => failure is InvalidDataException;
 
         public void ReportFailure( Exception failure, string operation, string? message ) => _log.Add( message ?? operation );
-
-        public void ShowStatus( string message ) => _log.Add( message );
 
         public void Dispose() => _selection.Dispose();
     }
