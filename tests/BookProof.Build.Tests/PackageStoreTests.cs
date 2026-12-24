@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Xml.Linq;
 using Vipl.BookProof.ModuleBuild;
@@ -203,6 +204,29 @@ public sealed class PackageStoreTests : IDisposable
         Assert.True( _store.Cached( edited ) );
     }
 
+    // #675, #703. In builds 2651 and 2653 retesting an unchanged package dropped its compiler contract.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public void RetestKeepsOnlyTheMatchingReferenceProof( bool matches )
+    {
+        var implementation = Convert.ToHexStringLower( SHA256.HashData( [ 1 ] ) );
+        var proof = new ReferenceProof( "Library.dll", matches ? implementation : new string( '0', 64 ), new string( 'c', 64 ) );
+        var hash = Package( _producer, [], "", reference: proof );
+        var edited = _producer with
+        {
+            Fingerprint = "changed tests"
+        };
+        _store.Upstream( edited, true );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        _store.Promote( edited, Commit, hash );
+        var bytes = File.ReadAllBytes( Path.Combine( Cache, edited.FileName + ".json" ) );
+        var receipt = JsonSerializer.Deserialize( bytes, BuildJson.Default.Evidence );
+        Assert.NotNull( receipt );
+        Assert.Equal( edited.Fingerprint, receipt.Fingerprint );
+        Assert.Equal( matches ? proof : null, receipt.Reference );
+    }
+
     private string PrepareUpstream()
     {
         PackagePair();
@@ -323,7 +347,7 @@ public sealed class PackageStoreTests : IDisposable
         }, defect );
     }
 
-    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "" )
+    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "", ReferenceProof? reference = null )
     {
         var path = Path.Combine( Cache, module.FileName );
         using ( var zip = ZipFile.Open( path, ZipArchiveMode.Create ) )
@@ -363,7 +387,7 @@ public sealed class PackageStoreTests : IDisposable
             new XElement( "package", metadata ).Save( manifest );
         }
         var hash = PackageVerifier.Hash( path );
-        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary );
+        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary, reference );
         File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
         return hash;
     }

@@ -163,7 +163,8 @@ function plan(registry, files) {
 // without the reference set still falls back to fresh work. Match the reviewed files only.
 function policyInputs(files, policy) {
   const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs', 'tools/BookProof.ModuleBuild/CompilerIndex.cs',
-    'tools/BookProof.ModuleBuild/BindingSurface.cs', '.github/workflows/qodana.yml', 'scripts/module-worker.cjs'];
+    'tools/BookProof.ModuleBuild/BindingSurface.cs', '.github/workflows/qodana.yml', 'scripts/module-worker.cjs',
+    'tools/BookProof.ModuleBuild/PackageStore.Worker.cs'];
   if (!policy || Object.keys(policy).length !== paths.length || paths.some(path =>
     !policy[path] || files[path]?.[0] !== '100644' || files[path][1] !== policy[path].blob ||
     !/^[a-f0-9]{40}$/.test(policy[path].previous))) return files;
