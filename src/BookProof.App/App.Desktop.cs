@@ -100,12 +100,6 @@ public partial class App
         if ( control is null || TopLevel.GetTopLevel( control ) is not Window before )
             return await ask( owner );
         var answer = await ask( before );
-        // #675. A native sheet can reactivate the floating window before the answer reaches us.
-        if ( before.IsActive )
-        {
-            ReturnKeyboard( control );
-            return answer;
-        }
         owner.SetValue( KeyboardReturnProperty, control );
         owner.Activated += Return;
         before.Activated += Return;
@@ -128,12 +122,9 @@ public partial class App
 
             owner.Activated -= Return;
             before.Activated -= Return;
-            if ( !returning )
-                return;
-            owner.ClearValue( KeyboardReturnProperty );
-            if ( ReferenceEquals( sender, before ) )
+            if ( returning )
             {
-                ReturnKeyboard( control );
+                owner.ClearValue( KeyboardReturnProperty );
             }
         }
     }

@@ -351,11 +351,16 @@ async function main() {
   await closed(save);
   await hasKeyboard(page, 'The dialog of the system gives the keyboard back to the floating document');
   await ready();
-  // #675: macOS can select the entire source on focus. Collapse that selection at the
-  // start of the demo XHTML so typing inserts a comment instead of replacing the book.
+  // #675: on macOS the whole demo source is selected. Left moves inside </html>.
+  // The empty fifth line of samples/revision.epub's book.xhtml has only one column.
   if (system === mac) {
+    const position = await openedBy(mac.line, 'position for a comment in the demo');
     mac.key(['a']);
-    mac.key(123); // Left arrow
+    mac.type('5');
+    mac.key(mac.next);
+    mac.key(mac.enter);
+    await closed(position);
+    await hasKeyboard(page, 'Go to line returns to the floating document');
   }
   await system.type(Typed);
   await system.key(system.save);
