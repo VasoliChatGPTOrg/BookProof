@@ -208,6 +208,12 @@
     <Setter Property="Width" Value="12" />
     <Setter Property="Height" Value="12" />
   </Style>
+  <!-- A normal choice is 27 DIP tall. Two ribbon rows have 24 DIP each plus the gap before the caption. -->
+  <Style Selector="Grid.studio-ribbon-content StackPanel.studio-ribbon-stack ComboBox.studio-choice">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.ChoiceValuePadding}" />
+  </Style>
   <Style Selector="Grid.studio-ribbon-content NumericUpDown.studio-print-field-number, Grid.studio-ribbon-content ComboBox.studio-print-field-choice">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.PrintFieldHeight}" />

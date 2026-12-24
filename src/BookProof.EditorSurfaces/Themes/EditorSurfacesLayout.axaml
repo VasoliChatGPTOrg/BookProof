@@ -14,6 +14,7 @@
     <Thickness x:Key="Studio.Layout.PreviewState.Margin">8,4</Thickness>
     <x:String x:Key="Studio.Layout.SourcePane.HeaderColumns">Auto,*,Auto</x:String>
     <Thickness x:Key="Studio.Layout.ResourceBoundary.DesignInset">0,12,0,4</Thickness>
+    <x:Double x:Key="Studio.Layout.ResourceBoundary.DesignLineHeight">15</x:Double>
     <!-- The touch layouts replace the metrics above with these (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
       <x:String x:Key="Studio.Layout.SourcePane.Rows">48,*</x:String>
@@ -71,6 +72,8 @@
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-design-resource-boundary">
+    <!-- The translated chapter label must not move the book when the interface switches fallback fonts (#521). -->
+    <Setter Property="LineHeight" Value="{DynamicResource Studio.Layout.ResourceBoundary.DesignLineHeight}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ResourceBoundary.DesignInset}" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-resource-stack">

@@ -29,7 +29,22 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
 
     public IReadOnlyList<TabItem> ContextTabs => _contextTabs;
 
-    public void ForgetWidth( TabItem tab ) => _tabWidths.Remove( tab );
+    public void ForgetWidth( TabItem tab )
+    {
+        tab.SizeChanged -= TabSizeChanged;
+        _tabWidths.Remove( tab );
+    }
+
+    // A detached caption cannot predict every fallback font. Keep the larger measurement once the
+    // tab has its template, even when the next layout moves it into More tabs.
+    private void TabSizeChanged( object? sender, SizeChangedEventArgs args )
+    {
+        if ( sender is TabItem tab && args.WidthChanged && args.NewSize.Width > _tabWidths.GetValueOrDefault( tab ) )
+        {
+            _tabWidths[ tab ] = Math.Ceiling( args.NewSize.Width );
+            Fit();
+        }
+    }
 
     public void Attach( TabItem[] contextual, Control identity, Control actions )
     {
@@ -181,7 +196,10 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
             foreach ( var tab in tabs.Where( tab => !_tabWidths.ContainsKey( tab ) ) )
             {
                 var text = Text( ( string ) tab.Header! );
+                text.FontFamily = ribbon.FontFamily;
+                text.FlowDirection = ribbon.FlowDirection;
                 text.Measure( Size.Infinity );
+                tab.SizeChanged += TabSizeChanged;
                 _tabWidths[ tab ] = Math.Ceiling( text.DesiredSize.Width + StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ).Left * 2 + 5 );
             }
             bool Shown( TabItem tab ) => Placed( tab ) || ReferenceEquals( ribbon.SelectedItem, tab );
@@ -189,7 +207,7 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
             var overflow = total > budget || !tabs.All( Shown );
             if ( overflow )
             {
-                budget -= StudioLayout.Number( "Ribbon.CaptionWidth" );
+                budget -= Math.Max( _tabOverflow.DesiredSize.Width, StudioLayout.Number( "Ribbon.CaptionWidth" ) );
             }
             var limit = ActiveTabLimit( available, overflow );
             var used = ribbon.SelectedItem is TabItem selected ? _tabWidths.GetValueOrDefault( selected ) : 0;

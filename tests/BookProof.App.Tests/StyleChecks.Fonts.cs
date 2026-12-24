@@ -56,7 +56,11 @@ public sealed partial class StyleChecks
         var views = studio.Views[ BookSide.Revision ];
         Assert.True( Rendered( "a" ) == StudioControls.Serif && Rendered( "b" ) == StudioControls.Mono,
             "A family missing on this system did not fall back to the next family in its list" );
-        Assert.True( installed is null || Rendered( "c" ).Name == installed, "An installed family was not used to render its paragraph: " + Rendered( "c" ).Name );
+        if ( installed is not null )
+        {
+            Assert.Equal( installed, FontCatalog.Resolve( $"'{installed}', serif" ).Name );
+            Assert.Equal( installed, Rendered( "c" ).Name );
+        }
         foreach ( var ( id, name ) in new[] { ( "e", "Embedded Face" ), ( "o", "Obfuscated Face" ) } )
         {
             var embedded = Rendered( id );
