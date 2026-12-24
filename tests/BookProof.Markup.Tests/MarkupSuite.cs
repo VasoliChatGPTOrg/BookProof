@@ -9,7 +9,10 @@ public sealed class MarkupSuite
     [ Fact ]
     public void PageMarkerRoundTrip()
     {
-        var marker = XElement.Parse( new XElement( "span", PageSemantics.Attributes() ).ToString() );
+        var span = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ),
+            PageSemantics.Attributes(), new XAttribute( MarkupAttributes.AriaLabel, "93" ) );
+        var marker = XElement.Parse( span.ToString() );
+        Assert.Equal( "93", ( string? ) marker.Attribute( "aria-label" ) );
         var type = ( string? ) marker.Attribute( XName.Get( "type", "http://www.idpf.org/2007/ops" ) );
         var role = ( string? ) marker.Attribute( "role" );
         Assert.Equal( "pagebreak", type );
