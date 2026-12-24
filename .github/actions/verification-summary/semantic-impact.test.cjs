@@ -250,6 +250,15 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.equal(result().impactReview.checks[0].base, origin);
   assert.equal(result().impactReview.unavailable, 'GitHub Models HTTP 403');
   assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
+  // #675. A worker cache hit after preparation uses the same receipt as a prepared package.
+  writeFileSync(evidence, JSON.stringify({prepared: []}));
+  writeFileSync(join(cache, consumer.id + '.impact.json'), JSON.stringify({
+    head: context.sha, owner: consumer.id, build: 'skip', inspect: 'skip', qodana: 'skip'
+  }));
+  compared = undefined;
+  await review(api, async () => ({ok: false, status: 403}), root);
+  assert.equal(compared, origin + '...' + context.sha);
+  writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
   writeFileSync(receipt, 'invalid');
   await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
   assert.equal(compared, context.payload.before + '...' + context.sha);

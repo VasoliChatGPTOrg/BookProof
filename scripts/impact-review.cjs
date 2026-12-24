@@ -54,7 +54,10 @@ async function review({context, core, github, token}, infer = fetch, root = proc
       inspect: 'skip', qodana: 'skip', reason: 'verified package'});
     else if (existsSync(file)) {
       const record = JSON.parse(readFileSync(file));
-      if (record.head === context.sha && record.owner === id) rows.push(record);
+      if (record.head === context.sha && record.owner === id) {
+        if (record.build === 'skip' && !record.base) record.base = packageBase(folder, entry);
+        rows.push(record);
+      }
     }
   }
   const selected = sample(rows);
