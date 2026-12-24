@@ -123,7 +123,7 @@
 1023	{0} yana amfani da shi ({1})
 1024	Yana amfani da {0} ({1})
 1025	Jadawalin abubuwan ciki
-1026	Kowace shigarwa tana kaiwa takardar jerin karatu ko ɗaya daga cikin kanun rubutunta. Shigarwa za ta iya zurfafa da matsayi ɗaya kawai fiye da wadda ke gabanta, kuma ana yi wa shigarwar da ta riga ta bayanta a jerin karatu alama. Jerin toc kaɗai ake sake rubutawa, a tafi ɗaya, wanda Warware ke mayarwa.
+1026	Kowace shigarwa tana kaiwa takardar jerin karatu ko ɗaya daga cikin kanun rubutunta. Shigarwa za ta iya zurfafa da matsayi ɗaya kawai fiye da wadda ke gabanta, kuma ana yi wa shigarwar da ke kafin wadda ta gabace ta a jerin karatu alama. Jerin toc kaɗai ake sake rubutawa, a tafi ɗaya, wanda Warware ke mayarwa.
 1027	Haɗa da kanun rubutu
 1028	Shigarwa suna fitowa daga kanun rubutu bisa jerin karatu, kuma suna buɗewa a editan jadawalin abubuwan ciki don bita. Lakabin shigarwar da ke akwai da ingantattun shigarwar hannu suna zama; ba a rubuta komai sai kun aiwatar.
 1029	Kanun rubutu 1 zuwa {0}
@@ -161,8 +161,8 @@
 1061	Zaɓi hoto ko font na Gyararre a Littafi don maye gurbinsa.
 1062	Ƙara takarda
 1063	Nemo isharori
-1064	Matsar gaba a jerin karatu
-1065	Matsar baya a jerin karatu
+1064	Matsar sama a jerin karatu
+1065	Matsar ƙasa a jerin karatu
 1066	Cire fayil
 1067	Sake sunan fayil
 1068	An ƙara {0}. Warware yana sake cire ta.
@@ -173,7 +173,7 @@
 1073	Sabuwar takarda
 1074	Raba {0} a siginar rubutu zuwa sabuwar takarda
 1075	An raba {0}; sauran yana ci gaba a {1}, wadda ke biye da ita a jerin karatu, kuma mahaɗai zuwa ID da aka matsar suna biye.
-1076	Tushen ko siginar rubutu ya canza yayin ba sabuwar takardar suna; ba a raba komai ba.
+1076	Tushen ko siginar rubutu ya canza yayin da ake ba sabuwar takardar suna; ba a raba komai ba.
 1077	Maye gurbin hoto ko font da aka zaɓa
 1078	Buɗe EPUB na Gyararre don gyara bayanan meta na fakitinsa.
 1079	Aiwatar ko yi watsi da daftarin takardar fakiti kafin gyara bayanan meta.
@@ -181,8 +181,8 @@
 1081	Ƙara takarda bayan wadda aka zaɓa
 1082	Sake sunan fayil ɗin da aka zaɓa
 1083	Cire fayil ɗin da aka zaɓa
-1084	Matsar da takardar da aka zaɓa gaba a jeri
-1085	Matsar da takardar da aka zaɓa baya a jeri
+1084	Matsar da takardar da aka zaɓa sama a jeri
+1085	Matsar da takardar da aka zaɓa ƙasa a jeri
 1086	Buɗe EPUB na Gyararre don ƙara, sake suna, cire ko sake jera fayilolinsa.
 1087	Da farko zaɓi fayil na Gyararre a Littafi.
 1088	Yankan sashe
@@ -213,7 +213,7 @@
 1113	Aiwatar da furofayil
 1114	Toshe fitarwa yayin da tantancewa ke nuna kurakurai
 1115	Tabbataccen Gyararre
-1116	Tabbataccen Gyararre + binciken maʼana da na Asali
+1116	Tabbataccen Gyararre + binciken maʼana bisa Asali
 1117	Cikakkun bayanai
 1118	Nazarin daftari bai yi nasara ba. {0}
 1119	Samfotin daftari · canje-canje {0} · kurakurai {1} · gargaɗi {2}

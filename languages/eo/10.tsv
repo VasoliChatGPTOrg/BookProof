@@ -122,7 +122,7 @@
 2822	Rekono de strukturo
 2823	Normaligo de teksto
 2824	Transformaj reguloj
-2825	Ŝanĝi {0}
+2825	Ŝanĝi agordon {0}
 2826	{0} ({1}): la valoro {2} ne estas akceptata, do la kampo heredas
 2827	{0}: agordo ne subtenata, konservita senŝanĝe
 2828	Ĉi tiuj kampoj havas neniun efikon ĉi tie kaj estas reskribataj senŝanĝe ĉe eksporto. Elektu rifuzitan valoron por montri ĝian kampon; Enter movas al ĝi.
@@ -136,9 +136,9 @@
 2836	Refari ŝanĝon de presa agordo
 2837	Refari ŝanĝon de presa agordo: {0}
 2838	Restarigi kategorion
-2839	Restarigi {0}
+2839	Restarigi agordon {0}
 2840	Restarigi grupon
-2841	Transformaj reguloj konservitaj en la profilo: {0}. Oni redaktas ilin per la komandoj de reguloj por teksto, CSS kaj HTML (issues #454–#456).
+2841	Transformaj reguloj konservitaj en la profilo: {0}. Oni redaktas ilin per la komandoj de reguloj por teksto, CSS kaj HTML (vidu #454–#456).
 2842	Trovi presan agordon
 2843	Konservita en la presprofilo “{0}”. La presaĵo de la revizio estas enpaĝigata laŭ ĉi tiuj agordoj, krom tiuj, kies kampo diras, ke la presaĵo ankoraŭ ne aplikas ilin.
 2844	Malfari ŝanĝon de presa agordo
@@ -249,7 +249,7 @@
 2949	Presa regulo {0}
 2950	La presa regulo {0} ne estis aplikita. {1}
 2951	La paĝokapo aŭ paĝopiedo ne havas sufiĉan lokon: la marĝeno ne sufiĉas ĉe ĝia deŝovo, aŭ ĝia teksto estas pli larĝa ol la teksta areo.
-2952	La paĝokapo aŭ paĝopiedo nomas “{0}”, kiu ne estas ĵetono; ĝi estas presata kiel skribita.
+2952	La paĝokapo aŭ paĝopiedo nomas “{0}”, kiu ne estas konata variablo; ĝi estas presata kiel skribita.
 2953	Mallongigaj deklaroj en {1} konservitaj kiel skribitaj, ĉar ilia valoro ne estas certe disigebla: {0}.
 2954	Linialtoj en {1}, kiuj ne kompareblis kun la minimuma linialto kaj estis konservitaj kiel skribitaj: {0}.
 2955	Mallongigaj deklaroj en {1}, kiuj konservas sian koloron, ĉar la kolorfiltrilo ne forigas kolorojn el mallongigoj, kiujn ĝi ne disvolvas: {0}.
@@ -269,15 +269,15 @@
 2969	Indekso
 2970	Notoj
 2971	La esprimo de legokomenco “{0}” elektas neniun elementon; la PDF malfermiĝas ĉe sia unua paĝo.
-2972	La identeco de la kalibra ankro estas plursenca.
+2972	La identeco de la kalibrada ankro estas plursenca.
 2973	Piednoto {0}
-2974	Nenumera presita etikedo postulas kalibron.
+2974	Nenumera presita etikedo postulas kalibradon.
 2975	La rilatigo ne donas pozitivan fizikan PDF-paĝnumeron.
 2976	Trairo de projekcio bezonas dokumenton.
 2977	La identeco de la fonta markilo estas plursenca.
 2978	La fonta markilo mankas.
 2979	Nereferencata noto {0}
-2980	Konservita kunsendaĵo de la projekto konfliktas kun aktuala ero: {0}
+2980	Konservita aldonaĵo de la projekto konfliktas kun aktuala ero: {0}
 2981	La prinotoj intertempe ŝanĝiĝis; reprovu.
 2982	Apliku aŭ forĵetu la malnetojn, antaŭ ol anstataŭigi libron.
 2983	Apliku aŭ forĵetu la malnetojn de {0} antaŭ Malfari aŭ Refari de aplikitaj ŝanĝoj.

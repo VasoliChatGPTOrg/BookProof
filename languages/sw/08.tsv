@@ -1,9 +1,9 @@
 2101	Usemi wa XPath “{0}” hukokotoa nambari, maandishi au thamani ya kweli/si kweli badala ya kuchagua vipengele.
 2102	“{0}” si usemi halali wa XPath 1.0.
-2103	Usemi wa XPath unaweza kuwa na herufi {0} kwa wingi zaidi.
+2103	Usemi wa XPath unaweza kuwa na herufi zisizozidi {0}.
 2104	Usemi wa XPath “{0}” unaita “{1}”, ambayo si kitendaji cha XPath 1.0.
-2105	Usemi wa XPath “{0}” unalingana na vipengele zaidi ya {1} katika hati moja au {2} kitabuni. Upunguze kabla tokeo halijautumia.
-2106	Usemi wa XPath “{0}” unajaribu semi za kawaida tofauti zaidi ya {1}. Upunguze kabla tokeo halijautumia.
+2105	Usemi wa XPath “{0}” unalingana na vipengele zaidi ya {1} katika hati moja au {2} kitabuni. Upunguze kabla matokeo hayajautumia.
+2106	Usemi wa XPath “{0}” unajaribu semi za kawaida tofauti zaidi ya {1}. Upunguze kabla matokeo hayajautumia.
 2107	Usemi wa XPath “{0}” unapeleka “{1}” yenye bendera “{2}” kwa re:test, na huo si usemi wa kawaida wenye bendera g na i.
 2108	Usemi wa XPath “{0}” umesimama: usemi wa kawaida “{1}” umeendeshwa zaidi ya ms {2} kwenye maandishi mamoja.
 2109	Usemi wa XPath “{0}” unatumia kiambishi awali “{1}”, ambacho hakijafafanuliwa. Viambishi awali vilivyofafanuliwa ni {2}.
@@ -93,7 +93,7 @@
 2193	Faili hii si wasifu wa uchapaji wa BookProof.
 2194	Faili ya wasifu wa uchapaji inazidi herufi {0}.
 2195	Wasifu wa uchapaji lazima uhifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
-2196	Wasifu wa uchapaji unahitaji jina lenye herufi {0} kwa wingi zaidi.
+2196	Wasifu wa uchapaji unahitaji jina lenye herufi zisizozidi {0}.
 2197	Kanuni za ubadilishaji za wasifu wa uchapaji si halali.
 2198	Ripoti ya uchapaji lazima ihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
 2199	Wasifu za uchapaji zinazoweza kuwekwa hazizidi {0}.
@@ -104,7 +104,7 @@
 2204	Haijibu.
 2205	Kivinjari hakikuonyesha uchapaji. Ruhusu ukurasa huu kufungua vichupo, au tumia Safirisha PDF kisha uchape faili.
 2206	{0} · {1} × {2} px kwa ppi {3:0.###}
-2207	{0} · ppi {1:0.###}, bila skrini maalum
+2207	{0} · ppi {1:0.###}, bila ukubwa wa skrini uliowekwa
 2208	{0} ({1})
 2209	Hamisha
 2210	Pia huitwa {0}.

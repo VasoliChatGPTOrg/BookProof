@@ -117,7 +117,7 @@
 1917	Punguza PDF
 1918	Futa uthibitisho wa PDF
 1919	Ondoa uthibitisho wa mkono dhidi ya ukurasa wa PDF {0}.
-1920	Rekodi wazi kwamba umelinganisha mwenyewe badiliko hili lililotekelezwa na ukurasa wa skani unaoonekana. Hii haikubali badiliko.
+1920	Rekodi wazi kwamba umelinganisha mwenyewe badiliko hili lililotekelezwa na ukurasa wa skani unaoonekana. Kufanya hivi si kukubali badiliko.
 1921	Tosheza ukurasa
 1922	Mstatili wa rejeleo wa PDF umewekwa kwa mkono · hakuna uthibitisho uliorekodiwa
 1923	Uthibitisho wa mkono wa PDF umerekodiwa kwa badiliko {0} · ukurasa halisi wa PDF {1}
@@ -200,8 +200,8 @@
 2000	Subiri ukurasa wa PDF uliochaguliwa uonyeshwe kikamilifu.
 2001	Ondoa PDF iliyoskaniwa
 2002	Uhamishaji wa awamu “{0}” umekataliwa katika {1}; kagua vichaguzi vyake na mahali pake.
-2003	Mpango wa otomatiki unaweza kuwa na awamu {0} kwa wingi zaidi.
-2004	Awamu “{0}” imewekewa mpaka wa “{1}”, ambayo si hati ya maudhui ya kitabu.
+2003	Mpango wa otomatiki unaweza kuwa na awamu zisizozidi {0}.
+2004	Awamu “{0}” inahusu “{1}” tu, ambayo si hati ya maudhui ya kitabu.
 2005	Chagua faili ya .bpautomation ya mpango wa otomatiki.
 2006	Chagua faili ya .bprules ya kanuni.
 2007	Badiliko la mtindo {0} linategemea badiliko {1}, ambalo halijakubaliwa.
@@ -263,7 +263,7 @@
 2063	Fanya {0} kuwa kichwa cha kiwango cha {1}
 2064	Badilisha ujongezaji ulioandikwa kwa ujongezaji wa CSS {0}
 2065	Badilisha kigawa tukio {0}
-2066	Kibadala cha kigawa tukio kinaweza kuwa na herufi {0} kwa wingi zaidi, bila herufi za udhibiti.
+2066	Kibadala cha kigawa tukio kinaweza kuwa na herufi zisizozidi {0}, bila herufi za udhibiti.
 2067	Uhamishaji hauwezi kuandikwa: hati inaukataa au hakuna ambacho kingehama.
 2068	Badiliko {0} lingeondoa “{1}”, ambayo kiungo katika {2} kinaelekeza kwake. Badilisha kiungo kwanza au acha badiliko hili.
 2069	Badiliko {0} linabadilisha kipengele ambacho badiliko {1} hukibadilisha kwanza; kubali badiliko {1} pia.
@@ -279,22 +279,22 @@
 2079	Kanuni lazima zihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.
 2080	Badiliko {0} linasoma maandishi ambayo badiliko {1} huyaandika. Kubali badiliko {1} pia, au acha badiliko {0}.
 2081	Kila hati inahitaji njia yake yenyewe.
-2082	Kila kanuni ya ubadilishaji inahitaji id yake yenye herufi, tarakimu, vistariungio au mistari ya chini, {0} kwa wingi zaidi.
+2082	Kila kanuni ya ubadilishaji inahitaji id yake yenye herufi, tarakimu, vistariungio au mistari ya chini, jumla isiyozidi {0}.
 2083	Hakuna kanuni yenye id {0}
 2084	Usemi wa kawaida wa kanuni “{0}” si halali karibu na herufi ya {1}.
 2085	Kanuni “{0}” inatumika kwa rasilimali zilizoorodheshwa tu, lakini haijaorodhesha yoyote.
-2086	Kanuni ya ubadilishaji inahitaji jina lenye herufi {0} kwa wingi zaidi.
+2086	Kanuni ya ubadilishaji inahitaji jina lenye herufi zisizozidi {0}.
 2087	Kanuni “{0}” haina maandishi ya kutafuta.
 2088	Kibadala cha kanuni “{0}” kina herufi ambayo maandishi ya XHTML hayawezi kuwa nayo.
 2089	Kanuni “{0}” inaorodhesha {1}, ambayo si mojawapo ya hati za maudhui za XHTML inazoweza kubadilisha.
 2090	Kanuni “{0}” lazima itumike kwa kila hati ya maudhui au iorodheshe njia za rasilimali zisizorudiwa.
 2091	Kanuni “{0}” ingegawanya herufi ya Unicode katika {1}. Fanya ruwaza ilingane na herufi nzima.
-2092	Ruwaza na kibadala cha kanuni “{0}” kila kimoja kinaweza kuwa na herufi {1} kwa wingi zaidi.
+2092	Ruwaza na kibadala cha kanuni “{0}” kila kimoja kinaweza kuwa na herufi zisizozidi {1}.
 2093	Kanuni “{0}” ilichukua muda mrefu mno kwenye {1} na ikasimamishwa. Rahisisha usemi wake wa kawaida.
 2094	Kanuni “{0}” inalingana zaidi ya mara {1}. Punguza ruwaza yake au upeo wake.
 2095	Kibadala cha kanuni “{0}” kinatumia “{1}”, ambayo hakiwezi kuijaza. Tumia $1 au ${{name}} kwa kikundi cha ruwaza, $0 kwa ulinganifu wote na $$ kwa alama ya dola.
 2096	Faili ya mpango wa otomatiki ina toleo {0}, ambalo programu hii haisomi.
 2097	Toleo hili la BookProof halitumii kanuni za ubadilishaji za “{0}”.
 2098	Faili za kanuni za ubadilishaji za toleo {0} hazitumiki.
-2099	“{0}” si XHTML iliyoundwa sahihi na haikutafutwa. Mstari {1}, safu wima {2}: {3}
-2100	Usemi wa XPath “{0}” umesimama katika “{1}”: umeendeshwa zaidi ya ms {2} katika hati moja. Upunguze kabla tokeo halijautumia.
+2099	“{0}” si XHTML iliyoundwa sahihi, kwa hiyo hakukutafutwa ndani yake. Mstari {1}, safu wima {2}: {3}
+2100	Usemi wa XPath “{0}” umesimama katika “{1}”: umeendeshwa zaidi ya ms {2} katika hati moja. Upunguze kabla matokeo hayajautumia.

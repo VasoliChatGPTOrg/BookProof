@@ -3,7 +3,7 @@
 3003	La projekto superas la limon de maldensigita grando.
 3004	La manifesto de la projekto enhavas duoblan kampon: {0}
 3005	La manifesto de la projekto estas nekongrua aŭ misformita ĉe {0}. La projekto estis nek malfermita nek ŝanĝita.
-3006	La paĝorilatigo de la projekto enhavas nulan kalibran ankron. La projekto estis nek malfermita nek ŝanĝita.
+3006	La paĝorilatigo de la projekto enhavas malplenan kalibradan ankron. La projekto estis nek malfermita nek ŝanĝita.
 3007	La stato de trarigardo de la projekto mankas aŭ estas nevalida (Options, Profile, Mapping aŭ Reviewed). La projekto estis nek malfermita nek ŝanĝita.
 3008	La profilo de validokontrolo de la projekto estas nevalida: {0} La projekto estis nek malfermita nek ŝanĝita.
 3009	La versio de la projekto mankas aŭ estas nevalida. BookProof subtenas la projektversiojn 1 kaj 2.
@@ -211,7 +211,7 @@
 3211	Noto
 3212	Nomo de legosigno
 3213	Forlasi puran ekranon
-3214	Legiloj
+3214	Iloj por legado
 3215	Iri al fonta paĝo
 3216	Enigu koloron kiel #RRGGBB kaj larĝon de {0} ĝis {1}.
 3217	Ne eblis konservi la koloron kaj la larĝon.

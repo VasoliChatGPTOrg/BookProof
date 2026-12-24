@@ -160,10 +160,10 @@
 4060	Enmeti kolumnon
 4061	Forigi kolumnon
 4062	Vicoj kaj kolumnoj
-4063	Ĉelecoj
+4063	Ecoj de ĉelo
 4064	Ĉeloj
 4065	Kapa vico
-4066	Tabelecoj
+4066	Ecoj de tabelo
 4067	Anstataŭigi bildon
 4068	Alt. teksto
 4069	Aranĝo
@@ -255,7 +255,7 @@
 4155	Renumeri
 4156	Ankro
 4157	Krucreferenco
-4158	Bildorandigo
+4158	Ĝisrandigo de bildo
 4159	Indeksero
 4160	Kunfandi ĉelojn
 4161	Renumeri piednotojn
@@ -263,7 +263,7 @@
 4163	Tabelo el tondujo
 4164	Apudskribo
 4165	Kolumnoj
-4166	Vicoj, kolumnoj, kapoj kaj apudskriboj uzas la komunan malnetan historion de Malfari. La enhavo de kunfanditaj ĉeloj, vicogrupoj kaj kapaj asocioj estas retenataj, kie ĉeloj restas. Forigo de vico aŭ kolumno forigas ĝiajn nekomunajn ĉelojn. Nesubtenataj strukturoj restas disponeblaj en Kodo.
+4166	Vicoj, kolumnoj, kapaj ĉeloj kaj apudskriboj uzas la komunan malnetan historion de Malfari. La enhavo de kunfanditaj ĉeloj, vicogrupoj kaj la ligoj al kapaj ĉeloj estas retenataj, kie ĉeloj restas. Forigo de vico aŭ kolumno forigas ĝiajn nekomunajn ĉelojn. Nesubtenataj strukturoj restas disponeblaj en Kodo.
 4167	Uzi la unuan vicon kiel kolumnokapojn
 4168	Metu la kursoron en alineon aŭ intertitolon. Nova semantika XHTML-tabelo estos enmetita post ĝi.
 4169	Tabela operacio

@@ -23,13 +23,13 @@
 3623	Littafin ba shi da ambace-ambace da aka gano madogararsu ko rikodai da aka saka kai-tsaye. Haɗa ambato ko zaɓi rikodai a Saitunan manazarta.
 3624	Salon yana fitar da kowane rikodi da aka ambata babu komai a ciki, don haka ba a saka manazarta ba. Cika bayanan meta na rikodan ko zaɓi wani salo.
 3625	Sanya siginar rubutu inda manazarta za ta kasance maimakon zaɓar rubutu.
-3626	Wannan takarda tana rubuta XHTML da ɗafa-goshin namespace; ana iya saka manazarta ne kawai a takardar da ke amfani da tsohon namespace na XHTML.
+3626	Wannan takarda tana rubuta XHTML da ɗafa-goshin sararin suna; ana iya saka manazarta ne kawai a takardar da ke amfani da sararin suna na tsoho na XHTML.
 3627	Littafin ba shi da takardar jerin karatu da za a iya gyarawa wadda za ta ɗauki manazarta.
 3628	Salon ambato “{0}” bai ayyana manazarta ba. Zaɓi salo mai manazarta.
 3629	Sanya siginar rubutu a cikin rubutun sakin layi ko wani yankin rubutu, a wajen tambari ko mahaɗi, don ƙara ambato.
 3630	Siginar rubutu tana cikin rubutun wani ambato. Sanya ta kafin wannan ambato ko bayansa.
 3631	Wannan takarda ba ta cikin jerin karatun littafin, don haka ambato a cikinta ba zai sami lamba ba, kuma ba zai shiga manazarta ba. Ƙara ambaton a takardar jerin karatu.
-3632	Aiwatar da daftarin {0} ko yi watsi da shi kafin sake lodawar ambace-ambace; sake lodawar tana sake rubuta wannan takarda.
+3632	Aiwatar da daftarin {0} ko yi watsi da shi kafin sake loda ambace-ambace; sake lodawa tana sake rubuta wannan takarda.
 3633	Littafin ba shi da ambace-ambace a jerin karatunsa ko manazarta da aka samar, don haka babu abin da za a sake lodawa. Da farko ƙara ko haɗa ambace-ambace.
 3634	Littafin ko ambace-ambacensa sun canza bayan samfotin sake lodawar. Sake lodawa don duba canje-canjen yanzu.
 3635	Salon ambato ba ya fitar da rubutu ga waɗannan rikodai. Zaɓi wasu rikodai ko ƙara bayanan metansu.
@@ -45,7 +45,7 @@
 3645	Wani ambato yana ambaton “{0}”, wanda ba ya cikin bayanan manazarta; an bar shi.
 3646	Layi {1}: ba a goyon bayan siffar salo “{0}”, kuma ba ta da tasiri.
 3647	Layi {1}: ba a goyon bayan ɓangaren salo “{0}”, kuma ba ya nuna komai.
-3648	Layi {1}: ba a goyon bayan saitin salo “{0}”; ana amfani da tsohon saiti.
+3648	Layi {1}: ba a goyon bayan saitin salo “{0}”; ana amfani da saitin tsoho.
 3649	Sauran abubuwan da aka gano a ambato da ba a jera ba: {0}.
 3650	Bayanan manazarta ba ingantaccen CSL JSON ba ne, ko wani abu ba shi da ID.
 3651	Bayanan manazarta sun fi baiti {0} girma.
@@ -68,7 +68,7 @@
 3668	Sanya siginar rubutu a cikin rubutun takardar jerin karatu, ba a cikin tambari ba.
 3669	Babu rubutu bayan siginar rubutu a wannan takarda.
 3670	Rubutun da ke bayan siginar ba ya cikin wani ɓangare mai ID; da farko ba sakin layin ID.
-3671	An maimaita ID ɗin ɓangaren da siginar take, don haka ba za a iya ɗaure wurin da anga ba.
+3671	An maimaita ID ɗin ɓangaren da siginar take cikinsa, don haka ba za a iya ɗaure wurin da anga ba.
 3672	Lakubba a wuri ɗaya
 3673	Tabbatar da biyun da aka zaɓa
 3674	Babu wani lakabi a wannan wuri
@@ -80,8 +80,8 @@
 3680	{0} = {1} (wuri ɗaya)
 3681	Waɗannan lakubba ba sa wuri ɗaya yanzu, ko kuma an riga an yi rikodin daidaituwar.
 3682	Dukan lakubban biyu suna wuri ɗaya a rubutun.
-3683	an yi rikodin murabbaʼi a shafin sikan
-3684	Shafukan da OCR ya karanta marasa shimfiɗar rubutu: {0}; waɗanda ba a iya karantawa ba: {1}.
+3683	an yi rikodin firam a shafin sikan
+3684	Shafuka marasa rubutu a cikinsu da OCR ya karanta: {0}; waɗanda ba a iya karantawa ba: {1}.
 3685	Ba a shigar da Tesseract OCR ba, don haka ba za a iya karanta shafuka marasa shimfiɗar rubutu ba.
 3686	Harsunan OCR na shafuka marasa shimfiɗar rubutu (lambobin Tesseract, kamar deu+lat)
 3687	“{0}” ba jerin lambobin harshe na Tesseract ba ne, kamar deu+lat; ba a shigo da komai ba.

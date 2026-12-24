@@ -16,7 +16,7 @@
 3616	{0} havas tie neaplikitan malneton; unue apliku aŭ forĵetu ĝin.
 3617	Montrata: {0} en {1}.
 3618	La aktiva validokontrola profilo ne permesas la elementon span kaj la ID-atributon, kiujn cito bezonas.
-3619	La aktiva validokontrola profilo ne permesas la notan markadon, kiun cito en nota stilo bezonas: la elementojn a, aside, p kaj span kun la atributoj id, href, epub:type, role kaj xmlns:epub.
+3619	La aktiva validokontrola profilo ne permesas la markadon de noto, kiun bezonas cito en nota stilo: la elementojn a, aside, p kaj span kun la atributoj id, href, epub:type, role kaj xmlns:epub.
 3620	La libro jam enhavas la generitan bibliografion en {0}, kaj libro povas havi nur unu. Redaktu aŭ forigu ĝin, antaŭ ol generi alian.
 3621	Ĉi tiu dokumento jam enhavas la generitan bibliografion, kaj libro povas havi nur unu. Redaktu aŭ forigu ĝin, antaŭ ol generi alian.
 3622	Bibliografio staras inter blokoj aŭ ĉe limo de alineo, ne ene de intertitolo, listo, tabelo aŭ enlinia elemento.
@@ -38,7 +38,7 @@
 3638	Ne eblas legi la importitan citostilon “{0}” de la projekto: {1} Elektu alian stilon; la citoteksto en la libro estas neŝanĝita.
 3639	Por malambiguigi la citojn necesas pli ol {0} bildigoj de citoj.
 3640	La citostilo aŭ lokaĵaro havas pli ol {0} elementojn aŭ ingas ilin pli profunde ol {1} nivelojn.
-3641	La bibliografiaj datumoj enhavas la ero-ID “{0}” pli ol unufoje.
+3641	La bibliografiaj datumoj enhavas eron kun la ID “{0}” pli ol unufoje.
 3642	“{0}” estas malplena en ĉi tiu stilo, ĉar ĝiaj metadatumoj mankas.
 3643	Neniu cita lokaĵaro kongruas kun la lingvo: {0}.
 3644	Neniu cita lokaĵaro difinas la terminon “{0}”; ĝi bildigas nenion.
@@ -174,7 +174,7 @@
 3774	Superrigardo de ŝanĝoj. {0}
 3775	Elektu markon por trovi ŝanĝon.
 3776	Neniuj videblaj ŝanĝoj en la superrigardo.
-3777	Supre: Originalo. Malsupre: Revizio. Plenaj markoj kovras ŝanĝitan tekston; malplenaj markoj estas ankroj de enmeto aŭ forigo. Konturoj ligas la elektitan ŝanĝon. Diagonalaj markoj estas trarigarditaj. Klaku trakon por elekti la plej proksiman videblan ŝanĝon. La sagoklavoj movas laŭ la ordo de la komparo; Home/End saltas al la unua/lasta ŝanĝo; Enter revenas al la elektita ŝanĝo. Densaj markoj povas interkovriĝi; la klavaro vizitas ĉiun videblan ŝanĝon. Neaplikitaj malnetoj ne estas inkluzivitaj.
+3777	Supre: Originalo. Malsupre: Revizio. Plenaj markoj kovras ŝanĝitan tekston; malplenaj markoj estas ankroj de enmeto aŭ forigo. Konturoj ligas la elektitan ŝanĝon. Diagonalaj markoj estas trarigarditaj. Klaku trakon por elekti la plej proksiman videblan ŝanĝon. La sagoklavoj navigas laŭ la ordo de la komparo; Home/End saltas al la unua/lasta ŝanĝo; Enter revenas al la elektita ŝanĝo. Densaj markoj povas interkovriĝi; la klavaro vizitas ĉiun videblan ŝanĝon. Neaplikitaj malnetoj ne estas inkluzivitaj.
 3778	{0} / {1} · {2}
 3779	Ŝanĝo {0} el {1}: {2}; {3}.\nOriginalo: {4}\nRevizio: {5}
 3780	 · paĝo {0}
@@ -227,7 +227,7 @@
 3827	Inkluzivitaj estas nur ŝanĝeroj en la listigitaj dosieroj, kiuj kongruas kun la aktualaj filtriloj de Ŝanĝoj. Ĉi tiu amplekso ne dependas de la videbla parto de la redaktilo. Akcepti retenas la tekston de la Revizio kaj registras decidojn sen kopii fontan enhavon. La tuta aro havas unu aplikitan paŝon de Malfari; Malfari restaŭras nur ĝiajn decidojn kaj konservas postajn decidojn ekster la aro.
 3828	Amplekso: nur la ŝanĝoj elektitaj en la listo Ŝanĝoj, kiujn la aktualaj filtriloj montras.
 3829	Amplekso: videblaj ŝanĝeroj ankritaj en {0}. La Revizio estas retenata.
-3830	Antaŭrigardo de ara decido pri la Revizio
+3830	Antaŭrigardo de araj decidoj pri la Revizio
 3831	Amplekso: la vico de Ŝanĝoj, kiu kongruas kun la aktualaj filtriloj, tra la listigitaj dosieroj.
 3832	Trarigardo de la tuta libro
 3833	Trarigarda filtrilo
@@ -277,7 +277,7 @@
 3877	Malfermu Originalon kaj Revizion por esplori ŝanĝotipojn.
 3878	La korekto estas aplikita al la Revizio.
 3879	La korekto kongruas kun la Revizio; la libro estas neŝanĝita.
-3880	La Originala teksto de la ŝanĝero estas restaŭrita en la Revizio.
+3880	La originala teksto de la ŝanĝero estas restaŭrita en la Revizio.
 3881	Traktado de la elektita trarigarda ago…
 3882	Registritaj decidoj pri la Revizio: {0}; jam trarigarditaj: {1}. Unu Malfari restaŭras la decidojn de la aro.
 3883	La antaŭrigarditaj ŝanĝeroj jam estas trarigarditaj. Neniu nova paŝo de Malfari estis aldonita.
@@ -292,7 +292,7 @@
 3892	Aplikita komparo · malnetoj de la revizio ne lokalizitaj
 3893	Ŝanĝo {0} · {1} · Aplikita
 3894	Retenas la tekston de la revizio kaj markas la ŝanĝon kiel trarigarditan; nenio estas kopiata en iu ajn direkto.
-3895	Apliki kaj sekva
+3895	Apliki kaj pluiri
 3896	Skribas la korektitan tekston en la revizion kaj elektas la sekvan ŝanĝon (korekto → Revizio); la Originalo neniam ŝanĝiĝas.
 3897	{0} el {1}
 3898	Ŝanĝo {0} el {1} · {2} · {3} · {4}

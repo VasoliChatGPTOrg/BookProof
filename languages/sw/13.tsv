@@ -28,7 +28,7 @@
 3628	Mtindo wa manukuu “{0}” haufafanui bibliografia. Chagua mtindo wenye bibliografia.
 3629	Ili kuongeza nukuu, weka kiteuzi katika maandishi ya aya au bloku nyingine ya maandishi, nje ya tagi au kiungo.
 3630	Kiteuzi kiko ndani ya maandishi ya nukuu nyingine. Kiweke kabla au baada ya nukuu hiyo.
-3631	Hati hii haimo katika mfuatano wa usomaji wa kitabu, kwa hiyo nukuu ndani yake haingepewa namba wala kuorodheshwa katika bibliografia. Ongeza nukuu katika hati iliyomo katika mfuatano wa usomaji.
+3631	Hati hii haimo katika mfuatano wa usomaji wa kitabu, kwa hiyo nukuu ndani yake haingepewa nambari wala kuorodheshwa katika bibliografia. Ongeza nukuu katika hati iliyomo katika mfuatano wa usomaji.
 3632	Tekeleza au utupe rasimu ya {0} kabla ya kuonyesha upya manukuu; kufanya hivyo huandika upya hati hiyo.
 3633	Kitabu hakina manukuu katika mfuatano wake wa usomaji wala bibliografia iliyozalishwa, kwa hiyo hakuna cha kuonyesha upya. Ongeza au uunganishe manukuu kwanza.
 3634	Kitabu au manukuu yake yamebadilika baada ya hakikisho. Onyesha upya tena ili ukague mabadiliko ya sasa.
@@ -81,12 +81,12 @@
 3681	Lebo hizi haziko tena mahali pamoja, au ulandanifu umekwisha kurekodiwa.
 3682	Lebo zote mbili ziko mahali pamoja katika maandishi.
 3683	mstatili kwenye ukurasa wa skani umerekodiwa
-3684	Kurasa zisizo na safu ya maandishi zilizosomwa na OCR: {0}; zisizoweza kusomwa: {1}.
-3685	Tesseract OCR haijasakinishwa, kwa hiyo kurasa zisizo na safu ya maandishi haziwezi kusomwa.
-3686	Lugha za OCR kwa kurasa zisizo na safu ya maandishi (misimbo ya Tesseract, kama deu+lat)
+3684	Kurasa zisizo na tabaka la maandishi zilizosomwa na OCR: {0}; zisizoweza kusomwa: {1}.
+3685	Tesseract OCR haijasakinishwa, kwa hiyo kurasa zisizo na tabaka la maandishi haziwezi kusomwa.
+3686	Lugha za OCR kwa kurasa zisizo na tabaka la maandishi (misimbo ya Tesseract, kama deu+lat)
 3687	“{0}” si orodha ya misimbo ya lugha ya Tesseract kama deu+lat; hakuna kilicholetwa.
 3688	Tesseract haina data ya mafunzo kwa lugha hizi za OCR: {0}. Sakinisha data hiyo, au ubadilishe au ufute lugha za OCR; hakuna kilicholetwa.
-3689	Hakuna lugha za OCR zilizotajwa, kwa hiyo kurasa zisizo na safu ya maandishi hazikusomwa.
+3689	Hakuna lugha za OCR zilizotajwa, kwa hiyo kurasa zisizo na tabaka la maandishi hazikusomwa.
 3690	Ongeza kwenye kiteuzi
 3691	Leta alama za Marekebisho
 3692	Leta alama za Asilia
@@ -149,7 +149,7 @@
 3749	Tanbihi ya Asilia iko katika maandishi endelevu ya Marekebisho. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
 3750	Maandishi endelevu ya Asilia ni tanbihi katika Marekebisho. Upangaji wa jozi wa kiotomatiki unahitaji kukaguliwa.
 3751	Rejeleo la tanbihi yenye jozi liko katika maandishi tofauti.
-3752	Rejeleo la tanbihi yenye jozi lina namba au lebo tofauti.
+3752	Rejeleo la tanbihi yenye jozi lina nambari au lebo tofauti.
 3753	Maandishi ya tanbihi yenye jozi yanatofautiana.
 3754	Tagi za kisemantiki, lugha, majukumu au malengwa ya viungo yanatofautiana katika maandishi yanayolingana. Ulandanifu na umuhimu wake unahitaji kukaguliwa.
 3755	Eneo la herufi nzito, italiki, maandishi ya juu au ya chini linatofautiana katika maandishi yaliyo sawa kabisa.
@@ -163,7 +163,7 @@
 3763	Ukaguzi wa madokezo au metadata umepata tofauti. Ulinganishaji wa kiotomatiki na umuhimu wake unahitaji kukaguliwa.
 3764	Klasi au matamko ya mtindo wa ndani ya mstari katika chanzo yanatofautiana katika maandishi yanayolingana. Athari yake ya kuonekana iliyokokotolewa inaweza kuwa sawa.
 3765	Maandishi ya chanzo cha CSS yanatofautiana. Athari yake ya kuonekana iliyokokotolewa inaweza kuwa sawa.
-3766	Maandishi yanatofautiana. Sababu na usahihi wake unahitaji kukaguliwa.
+3766	Maandishi yanatofautiana. Sababu na usahihi wake vinahitaji kukaguliwa.
 3767	Maneno yako upande mmoja tu. Uwezekano wa kuachwa kwa maneno ni pendekezo la kiotomatiki; huenda pia yaliongezwa au kufutwa kwa makusudi.
 3768	{0} · {1}
 3769	{0} · mabadiliko: {1}
@@ -192,9 +192,9 @@
 3792	Rasilimali isiyojulikana
 3793	Ulinganisho unaeleza vyanzo vya sasa vilivyotekelezwa.
 3794	Ulinganisho unaeleza vyanzo vilivyotekelezwa; rasimu za Marekebisho zinasubiri na hazijalinganishwa.
-3795	 · iliyotekelezwa / rasimu zinasubiri
+3795	 · uliotekelezwa / rasimu zinasubiri
 3796	Chanzo kilichotekelezwa kimebadilika. Ulinganisho utasasishwa utakapoonyeshwa upya.
-3797	 · imepitwa na wakati
+3797	 · umepitwa na wakati
 3798	Ndani ya mstari
 3799	Mabadiliko 24
 3800	Yaliyokaguliwa: 8 kati ya 24
@@ -224,7 +224,7 @@
 3824	Rasimu za chanzo zinazosubiri zilizoachwa nje: {0}. Tendua hufuata sera ya pamoja ya historia ya rasimu/Marekebisho.
 3825	{0} · vipande vinavyoonekana: {1} · maamuzi mapya: {2}
 3826	Faili za kundi hili
-3827	Vinavyojumuishwa ni vipande tu vilivyo katika faili zilizoorodheshwa na vinavyolingana na vichujio vya sasa vya Mabadiliko. Mawanda haya hayategemei eneo linaloonekana la kihariri. Kubali huacha maandishi ya Marekebisho na kurekodi maamuzi bila kunakili maudhui ya chanzo. Kundi zima lina hatua moja ya Tendua iliyotekelezwa; Tendua hurejesha maamuzi ya kundi tu na huhifadhi maamuzi ya baadaye yaliyo nje ya kundi.
+3827	Vinavyojumuishwa ni vipande tu vilivyo katika faili zilizoorodheshwa na vinavyolingana na vichujio vya sasa vya Mabadiliko. Mawanda haya hayategemei eneo linaloonekana la kihariri. Kubali hubakisha maandishi ya Marekebisho na kurekodi maamuzi bila kunakili maudhui ya chanzo. Kundi zima lina hatua moja ya Tendua iliyotekelezwa; Tendua hurejesha maamuzi ya kundi tu na huhifadhi maamuzi ya baadaye yaliyo nje ya kundi.
 3828	Mawanda: mabadiliko tu yaliyochaguliwa katika orodha ya Mabadiliko ambayo vichujio vya sasa vinaonyesha.
 3829	Mawanda: vipande vinavyoonekana vyenye nanga katika {0}. Marekebisho yanahifadhiwa.
 3830	Hakiki maamuzi ya kundi ya Marekebisho
@@ -238,7 +238,7 @@
 3838	Bega kwa bega
 3839	Yaliyorukwa
 3840	Badiliko {0} kati ya {1} · faili {2} kati ya {3}
-3841	Hulinganisha vyanzo vya XHTML na CSS vilivyotekelezwa mstari kwa mstari, kando na ulinganisho wa maandishi. Faili hupangwa jozi kwa njia yake, na hati zenye majina tofauti hufuata mfuatano wa usomaji. Namba za mistari ni za kila upande.
+3841	Hulinganisha vyanzo vya XHTML na CSS vilivyotekelezwa mstari kwa mstari, kando na ulinganisho wa maandishi. Faili hupangwa jozi kwa njia yake, na hati zenye majina tofauti hufuata mfuatano wa usomaji. Nambari za mistari ni za kila upande.
 3842	{0} · mabadiliko: {1}
 3843	Faili iliyobadilika
 3844	Faili hii haina mistari iliyobadilika.
@@ -259,16 +259,16 @@
 3859	Tofauti za maandishi sasa hulinganisha {0}; vyanzo vilivyotekelezwa na rasimu vimehifadhiwa.
 3860	herufi
 3861	maneno
-3862	Haijajumuishwa
+3862	Hayajajumuishwa
 3863	Tanbihi za chini/za mwisho
 3864	Panga mabadiliko kwa faili
 3865	Puuza vistariungio laini
 3866	Puuza vistariungio vya hiari vya U+00AD unapolinganisha maandishi. Vistariungio vya kawaida bado huhesabiwa. Vistariungio laini vya chanzo huhifadhiwa.
 3867	Puuza nafasi tupu
-3868	Linganisha vipande vya maandishi ya kisemantiki bila vipande vya nafasi tupu. Mipaka ya maneno, herufi kubwa na ndogo, uakifishaji na namba bado huhesabiwa. Maandishi ya kitabu na nafasi tupu zinazosafirishwa hazibadiliki.
+3868	Linganisha vipande vya maandishi ya kisemantiki bila vipande vya nafasi tupu. Mipaka ya maneno, herufi kubwa na ndogo, uakifishaji na nambari bado huhesabiwa. Maandishi ya kitabu na nafasi tupu zinazosafirishwa hazibadiliki.
 3869	Jumuisha maandishi yaliyofichwa
 3870	Jumuisha maandishi yaliyofichwa na kanuni za mwonekano za CSS na HTML zinazotumika hapa. Skripti na msimbo wa mitindo hubaki nje; rasilimali kamwe haziendeshwi wala kupakuliwa.
-3871	Imejumuishwa
+3871	Yamejumuishwa
 3872	Chaguo · Maandishi yote
 3873	Chaguo · Madokezo
 3874	Maandishi ya kisemantiki
@@ -286,12 +286,12 @@
 3886	Maudhui ya ulinganisho: {0}. Mabadiliko katika foleni ya sasa: {1}. Kundi hili linajumuisha mabadiliko yaliyofichwa na vichujio vya foleni.
 3887	Marekebisho yamehifadhiwa; uamuzi wa ukaguzi umerekodiwa.
 3888	Badiliko hili la Marekebisho limekwisha kukaguliwa.
-3889	Limethibitishwa kwa mkono kwa ukurasa wa PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
+3889	Limethibitishwa kwa mkono dhidi ya ukurasa wa PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
 3890	Uthibitisho wa awali wa PDF umepitwa na wakati kwa badiliko/muktadha huu. Thibitisha tena baada ya kuangalia skani.
 3891	{0}: {1}
 3892	Ulinganisho uliotekelezwa · rasimu za Marekebisho hazijatafutiwa mahali
 3893	Badiliko {0} · {1} · Limetekelezwa
-3894	Huacha maandishi ya Marekebisho na kutia badiliko alama kuwa limekaguliwa; hakuna kinachonakiliwa upande wowote.
+3894	Hubakisha maandishi ya Marekebisho na kutia badiliko alama kuwa limekaguliwa; hakuna kinachonakiliwa upande wowote.
 3895	Tekeleza, endelea
 3896	Huandika maandishi yaliyosahihishwa katika Marekebisho na kuchagua badiliko linalofuata (sahihisho → Marekebisho); Asilia haibadiliki kamwe.
 3897	{0} kati ya {1}

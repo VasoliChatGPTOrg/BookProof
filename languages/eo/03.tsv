@@ -7,7 +7,7 @@
 607	Tiparo de libro
 608	EPUB-tipografio
 609	Malsupra marĝeno
-610	Centre
+610	Centrigi
 611	Kodo super Dezajno
 612	Preferoj de Kodo kaj Dividita
 613	Kodo apud Dezajno
@@ -66,7 +66,7 @@
 666	Zomo
 667	Ĉi tiu elektaĵo devas resti en unu XHTML-rimedo.
 668	Desegnado estas ŝaltita: desegnu ie ajn sur la paĝo en Dezajno. Elektu la ilon denove por elekti tekston kiel kutime.
-669	La skrapilo estas ŝaltita: klaku strekon en Dezajno aŭ ŝovu trans pluraj por tute forviŝi ilin. Elektu la skrapilon denove por ĉesi.
+669	La viŝilo estas ŝaltita: klaku strekon en Dezajno aŭ ŝovu trans pluraj por tute forviŝi ilin. Elektu la viŝilon denove por ĉesi.
 670	Desegnado estas malŝaltita; la musmontrilo elektas tekston.
 671	Ĉi tie estas neniu inkostreko por forviŝi.
 672	Unu inkostreko estis aldonita; la libro ne ŝanĝiĝis.
@@ -98,7 +98,7 @@
 698	{0} · {1}
 699	Fermi {0}
 700	Fermi dokumenton
-701	Fermi dokumenton {0} {1}
+701	Fermi dokumenton ({0}): {1}
 702	Fermo de dokumento nuligita.
 703	Fermo de dokumento malsukcesis: {0}
 704	Fermi aliajn
@@ -132,7 +132,7 @@
 732	Aktuala EPUB
 733	Neniu dokumento malfermita. Elektu rimedon el Libro.
 734	Ne ŝargita: {0}
-735	Malfermi {0}
+735	Malfermi: {0}
 736	ORIGINALA EPUB
 737	ORIGINALA OCR
 738	originalo

@@ -1,7 +1,7 @@
 3301	Babi na baya
 3302	Kan rubutu na baya
 3303	Allo na baya
-3304	Babi-babi
+3304	Babuka
 3305	Tsabtataccen allo
 3306	Zana
 3307	Gudanar rubutu
@@ -52,8 +52,8 @@
 3352	Fara haɗa ambato ko zaɓar rikodi a Saitunan manazarta.
 3353	Sanya siginar rubutu a babin da ke jerin karatu na littafin, ko zaɓi wani wuri a Saitunan manazarta.
 3354	Tsarin ambato: {0}. {1} Salon aikin {2} ne yake ƙayyade wannan; zaɓi wani salo a Salon ambato don canza shi.
-3355	Ambato suna shiga bayanan ƙasan shafi.
-3356	Ambato suna zama a cikin rubutu.
+3355	Ana saka ambato a bayanan ƙasan shafi.
+3356	Ambato yana zama a cikin rubutu.
 3357	{0} bai ayyana manazarta ba, don haka ana ƙin Saka manazarta yayin da shi ne salon aikin.
 3358	Wuri: {0}
 3359	Yi amfani da saituna
@@ -66,7 +66,7 @@
 3366	{0} (an shigo da shi)
 3367	{0} · salon aikin
 3368	Harshen ambato
-3369	Tsohon na salon
+3369	Na tsoho a salon
 3370	Turanci (Amurka)
 3371	Sabiyanci (Latin)
 3372	Sabiyanci (Sirilik)
@@ -81,7 +81,7 @@
 3381	ba a bayyana tsarin ambato ba
 3382	Salon da ke cikin shirin ya canza tun lokacin da aikin ya zaɓe shi (sigar da aka ajiye {0}). Sake amfani da shi yana ajiye sigar yanzu.
 3383	Samfotin yana nuna kowane ɓangaren salon da yake amfani da shi.
-3384	Abubuwan da samfoti ya ce ba ya nunawa: {0}:
+3384	Abubuwan da samfoti ya ce ba ya nunawa (yawa: {0}):
 3385	Zaɓi salo don ganin samfotin ambato da manazarta.
 3386	Ambato a littafin ({0} na farko cikin {1})
 3387	Littafin ba shi da ambaton da aka haɗa tukuna; manazarta tana nuna rikodin farko na laburare.
@@ -261,7 +261,7 @@
 3561	A wurin da aka zaɓa: {0}
 3562	Babu wurin ishara da ya ƙunshi abin da aka zaɓa.
 3563	Fara ayyana tsarin ishara a Wuraren tushe.
-3564	Littafin ko tsarukan isharar sa sun canza yayin da takamaiman wuraren ishara suke buɗe. Sake buɗe su.
+3564	Littafin ko tsarukan ishararsa sun canza yayin da takamaiman wuraren ishara suke buɗe. Sake buɗe su.
 3565	Ana nuna {0} a {1}.
 3566	“{0}” ({1})
 3567	Zaɓi rubutu a Gyararre kafin buɗe takamaiman wuraren ishara don ɗaukar zancensa tare da takamaiman wurinsa.
@@ -281,7 +281,7 @@
 3581	Kwatanta
 3582	Zaɓi aƙalla tushe ɗaya don kwatantawa.
 3583	Daidai: {0}, masu shakku: {1}, ba cikakku ba: {2}, ba a sanya ba: {3}, sun ɓace: {4}, masu saɓani: {5}.
-3584	Takamaiman wuri ɗaya ya dace da da yawa a: {0}; zaɓi wurin.
+3584	Takamaiman wuri ɗaya ya yi daidai da wurare da yawa a: {0}; zaɓi wurin.
 3585	“{0}” ba takamaiman wuri na tsarin da aka zaɓa ba ne.
 3586	An yi rikodi: {0} ya yi daidai da {1}. Warware yana cire shi.
 3587	An cire daidaiton {0} = {1}. Warware yana maido da shi.

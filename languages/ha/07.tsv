@@ -16,7 +16,7 @@
 1816	Babu wurin EPUB · Kod mara inganci
 1817	Ba a san wurin EPUB ba
 1818	Wurin yana bayyana samfotin Zane na ƙarshe mai inganci; daftarin Kod ɗinsa ba shi da inganci.
-1819	Shafin PDF na zahiri da aka zaɓa: {0} cikin {1}; zai iya zama shi kaɗai a yanayin Da hannu.
+1819	Shafin PDF na zahiri da aka zaɓa: {0} cikin {1}; zai iya ci gaba da zaman kansa a yanayin Da hannu.
 1820	Babu alamar EPUB na Asali da ta dace da wannan shafi na zahiri.
 1821	Babu alamar shafin EPUB na bugu a wannan wuri.
 1822	Babu wuri a littafin.
@@ -113,8 +113,8 @@
 1913	Ana nuna shafin PDF {0}…
 1914	Sake gwada shafi
 1915	Saita firam ɗin ishara…
-1916	Zuƙo PDF kusa
-1917	Zuƙe PDF nesa
+1916	Zuƙo PDF ciki
+1917	Zuƙo PDF waje
 1918	Share tabbatarwar PDF
 1919	Cire tabbatarwar hannu da shafin PDF {0}.
 1920	Yi rikodin kwatancin da kuka yi da hannu tsakanin wannan tabbataccen canji da shafin sikan da ake gani. Wannan ba ya karɓar canjin Gyararre.
@@ -241,11 +241,11 @@
 2041	Yanki na farko ya ƙare ba tare da rufe jimlarsa ba ({0}).
 2042	Sakin layi marar komai yana kusa da wani sakin layi marar komai.
 2043	Takardar tana shigar da layi da {0} ta wannan hanya a sakin layuka {1}.
-2044	Littafin yana yi wa jimloli {1} alama da {0} ta wannan hanya.
+2044	Littafin yana yi wa yankunan jimla {1} alama da {0} ta wannan hanya.
 2045	Sakin layin ya ƙunshi alamar yankan fage {0} kawai.
 2046	Yanki na farko ya kai {0:P0} kawai na matsakaicin tsawon yankuna, ƙasa da maʼaunin haɗa layuka na {1:P0}.
 2047	Wannan sakin layi kaɗai aka shigar da {0}, wanda yana iya zama daidaitawa ta gangan.
-2048	Wannan jimla kaɗai aka yi wa alama da {0}, wanda yana iya zama harafi na zahiri.
+2048	Wannan yankin jimla kaɗai aka yi wa alama da {0}, wanda yana iya zama harafi na zahiri.
 2049	Kan rubutun da yake ƙarƙashinsa yana wata takarda, wadda ana iya ƙidaya ta ita kaɗai.
 2050	Kan rubutu na mataki {0} yana ƙarƙashin kan rubutu na mataki {1} kuma ya tsallake mataki.
 2051	Sakin layi ɗaya marar komai tsakanin rubutu yana iya nuna yankan fage.
@@ -263,7 +263,7 @@
 2063	Mayar da {0} kan rubutu na mataki {1}
 2064	Maye gurbin shigar layi da aka buga da shigar layin CSS {0}
 2065	Maye gurbin yankan fage {0}
-2066	Madadin yankan fage zai iya zama da haruffa {0} kawai a mafi yawa, ba tare da haruffan sarrafawa ba.
+2066	Madadin yankan fage zai iya ƙunsar haruffa {0} a mafi yawa, ba tare da haruffan sarrafawa ba.
 2067	Ba za a iya rubuta matsarwar ba: wata takarda ta ƙi ta ko babu abin da zai matsa.
 2068	Canji {0} zai cire “{1}”, wanda wani mahaɗi a {2} yake nunawa. Fara canza mahaɗin ko bar wannan canji.
 2069	Canji {0} yana canza ɓangaren da canji {1} yake fara canzawa; karɓi canji {1} ma.
@@ -289,7 +289,7 @@
 2089	Ƙaʼidar “{0}” ta jera {1}, wanda ba ya cikin takardun abun cikin XHTML da za ta iya canzawa.
 2090	Dole ƙaʼidar “{0}” ta shafi kowace takardar abun ciki ko ta jera hanyoyin fayiloli mabambanta.
 2091	Ƙaʼidar “{0}” za ta raba harafin Unicode a {1}. Sa samfurin ya dace da cikakkun haruffa.
-2092	Samfuri da madadin ƙaʼidar “{0}” kowanne zai iya zama da haruffa {1} a mafi yawa.
+2092	Samfuri da madadin ƙaʼidar “{0}” kowanne zai iya ƙunsar haruffa {1} a mafi yawa.
 2093	Ƙaʼidar “{0}” ta daɗe da yawa a kan {1} kuma an dakatar da ita. Sauƙaƙa furucin regex ɗinta.
 2094	Ƙaʼidar “{0}” ta dace fiye da sau {1}. Taƙaita samfurinta ko faɗin aikinta.
 2095	Madadin ƙaʼidar “{0}” yana amfani da “{1}”, wanda ba zai iya cikewa ba. Yi amfani da $1 ko ${{name}} don rukunin samfurin, $0 don dacewar gaba ɗaya da $$ don alamar dala.

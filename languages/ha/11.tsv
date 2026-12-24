@@ -14,7 +14,7 @@
 3014	Gyararre ya canza yayin aiwatar da daftarori; sake gwadawa da littafin yanzu.
 3015	Dole Gyararre ya zama EPUB.
 3016	Zaman ya canza yayin maido da tarihi. An riƙe aikinku na yanzu.
-3017	Ba a tallafa wa saitunan tsayar da faneloli; an maido da tsoffin kayan aiki masu aminci. Ajiye kwafin dacewa.
+3017	Ba a tallafa wa saitunan tsayar da faneloli; an maido da tsoffin ƙimomin kayan aiki masu aminci. Ajiye kwafin dacewa.
 3018	Ba a tallafa wa shimfiɗar filin aiki da aka ajiye; an maido da tsoffin ƙimomi masu aminci don wannan shimfiɗa.
 3019	Ba a tallafa wa sigar saitunan filin aiki; an maido da nunin tsoho.
 3020	Ba a iya maido da saitunan filin aiki gaba ɗaya ba. Ajiye kwafin dacewa da wani sunan fayil; dole aikin na asali ya zauna yadda yake.
@@ -36,7 +36,7 @@
 3036	Mai yiwuwa kamannin gaurayen haruffa
 3037	Mai yiwuwa rubutu mai maimaituwa
 3038	Binciken da ke cikin gudanarwar duba rubutu
-3039	Tsohon faɗin bincike
+3039	Faɗin bincike na tsoho
 3040	Wannan ƙamus yana da wannan kalma tuni don harshen da aka zaɓa.
 3041	Shigarwar da za a fitar: {0}.
 3042	Wannan ƙamus ba shi da shigarwar da za a fitar.
@@ -141,7 +141,7 @@
 3141	Babu tazara marar yankewa kafin alamar rubutu
 3142	Tazara kafin alamar rubutu
 3143	Babu abin da aka gano da ya dace da wannan matata.
-3144	An yi watsi da wannan bayyana a wannan zama.
+3144	An yi watsi da wannan wuri a wannan zama.
 3145	A yi watsi da abubuwan da suka dace da “{0}” a {1} cikin {2}?
 3146	An ajiye ƙaʼidar watsi a wannan aiki.
 3147	Binciken nan take na tushen da ya canza
@@ -194,7 +194,7 @@
 3194	{0} · {1}: {2}
 3195	Magance wanda aka zaɓa
 3196	Fanel ɗin wallafa
-3197	{0} · {1} · babi-babi: {2}. An nuna daga tabbataccen Gyararre; daftarorin da ake jira: {3}. {4}
+3197	{0} · {1} · babuka: {2}. An nuna daga tabbataccen Gyararre; daftarorin da ake jira: {3}. {4}
 3198	Shirin wallafa: {0}
 3199	Wallafa
 3200	Wallafawa
@@ -210,7 +210,7 @@
 3210	Rubutun da aka yi wa bayani: “{0}”
 3211	Bayanin kula
 3212	Sunan alamar karatu
-3213	Bar tsabtataccen allo
+3213	Fita daga tsabtataccen allo
 3214	Kayan karatu
 3215	Je zuwa shafin tushe
 3216	Shigar da launi a siffar #RRGGBB da faɗi daga {0} zuwa {1}.

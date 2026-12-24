@@ -33,7 +33,7 @@
 1233	Rekebisha mtindo wenye jina
 1234	Nafasi isiyogawanyika imeingizwa katika rasimu.
 1235	Boresha mitindo
-1236	Badilisha herufi kubwa/ndogo
+1236	Herufi kubwa/ndogo
 1237	Kistari
 1238	Aina za vistari…
 1239	herufi ndogo
@@ -201,14 +201,14 @@
 1401	Jina jipya hubadilisha tu jinsi BookProof inavyoonyesha mtindo. Kichaguzi chake {0} na kila rejeleo lake katika kitabu havibadiliki.
 1402	Badilisha alama za kunukuu zilizonyooka
 1403	Usanifu wa kitabu
-1404	Sanifu za kitabu
+1404	Aina za usanifu
 1405	Unda mtindo kutoka uteuzi
 1406	Chaguomsingi
 1407	Safirisha maktaba ya mitindo
 1408	Leta maktaba ya mitindo
 1409	Unganisha mitindo inayofanana
 1410	Mitindo zaidi
-1411	Sanifu zaidi za kitabu
+1411	Aina zaidi za usanifu
 1412	Nyekundu
 1413	Ondoa mitindo isiyotumika
 1414	Badilisha mtindo
@@ -224,7 +224,7 @@
 1424	[kistariungio laini]
 1425	Nafasi baada
 1426	Nafasi kabla
-1427	Mtindo {0} umeundwa wenye kichaguzi {1}; utekeleze kutoka matunzio.
+1427	Mtindo {0} umeundwa kwa kichaguzi {1}; utekeleze kutoka matunzio.
 1428	Sifa zinazotamkwa na mtindo huu: {0}. Zilizorithiwa kutoka kitabu: {1}.
 1429	Mtindo mpya {0} unaanzia kwenye {1}. Tia alama sifa za mahali husika unazotaka mtindo uzifafanue; aya zilizochaguliwa na mitindo mingine havibadiliki.
 1430	Aina ya {0}
@@ -259,7 +259,7 @@
 1459	Ufafanuzi uliotiwa alama huandikwa pamoja na vichaguzi, vipimo na thamani zake za CSS katika maktaba yenye toleo ambayo vitabu vingine vinaweza kuileta. Kitabu hakibadiliki.
 1460	Ufafanuzi wa mitindo uliosafirishwa kwenda {1}: {0}.
 1461	Unganisha
-1462	Mitindo inayofafanua tagi ile ile yenye sifa zile zile huanza ikiwa imetiwa alama. Vichwa, dondoo na majukumu mengine hubaki kando isipokuwa ukiyatia alama.
+1462	Mitindo inayofafanua tagi ile ile yenye sifa zile zile huanza ikiwa imetiwa alama. Vichwa, dondoo na majukumu mengine hubaki tofauti isipokuwa ukiyatia alama.
 1463	Mitindo ya kuunganisha ndani yake
 1464	Marejeleo yanayohamia kwenye mtindo unaobaki: {0}; ufafanuzi unaoondoka kwenye katalogi: {1}.
 1465	Mtindo unaobaki
@@ -294,7 +294,7 @@
 1494	Vipengele vinavyoutumia katika kitabu hiki: {0}; kuhifadhi hubadilisha vyote.
 1495	Ufafanuzi wa mitindo ulioletwa kutoka {1}: {0}; Tendua huuondoa.
 1496	Mitindo iliyounganishwa ndani ya {1}: {0}; marejeleo yaliyohamishwa: {2}, na Tendua huirejesha.
-1497	Hukumu ya ladha\nMtindo wenye jina huweka kitabu chako katika hali moja.
+1497	Hukumu ya ladha\nMtindo wenye jina hukipa kitabu chako mwonekano mmoja.
 1498	{0} → {1} · {2}
 1499	Mabadiliko hufanyika tu baada ya Hakikisho na Tekeleza. Chagua lugha ya alama za kunukuu, ufungaji wa maneno na kanuni za OCR; lugha nyingine zilizotiwa tagi haziguswi. Maandishi yasiyotajiwa lugha hutumia lugha iliyochaguliwa. Kiingereza, Kiserbia, Kijerumani na Kifaransa zina kaida chaguomsingi za kunukuu. Msimbo, marejeleo na msimbo wa tagi hulindwa.
 1500	Tagi ya lugha

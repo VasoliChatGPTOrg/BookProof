@@ -75,13 +75,13 @@
 1875	Ne eblas asigni memoron por la montrata PDF-bildo.
 1876	Ne eblas malkodi la bildon de la PDF-paĝo.
 1877	Elektu presitan EPUB-markilon sen movi iun ajn dokumenton. Meti / ĝisdatigi ankras ĝin al la aktuala fizika PDF-paĝo.
-1878	Ekzistantaj ankroj de PDF-kalibro
+1878	Ekzistantaj ankroj de PDF-kalibrado
 1879	Rezerva deŝovo
 1880	Inkluzivi PDF en la sinkroniga grupo
 1881	Neniu PDF estas ŝargita.
 1882	Neniu fonta paĝo elektita
 1883	Nedeviga nurlega antaŭrigardo de la aktuala fizika PDF-paĝo. Malfaldu ĝin por kompakta referenco aŭ uzu la triopan komparon por la plena fonta kolumno.
-1884	Originala EPUB-markilo por PDF-kalibro
+1884	Originala EPUB-markilo por PDF-kalibrado
 1885	PDF-fonto
 1886	Antaŭrigardo de PDF-fonto
 1887	Fizika PDF-paĝo
@@ -116,7 +116,7 @@
 1916	Pligrandigi PDF
 1917	Malpligrandigi PDF
 1918	Forviŝi PDF-kontrolon
-1919	Forigi la manan kontrolon kontraŭ la PDF-paĝo {0}.
+1919	Forigi la manan kontrolon laŭ la PDF-paĝo {0}.
 1920	Eksplicite registri vian manan komparon de ĉi tiu aplikita ŝanĝo kun la videbla skanita paĝo. Tio ne akceptas la revizion.
 1921	Adapti paĝon
 1922	Mana referenca ortangulo en PDF metita · neniu kontrolo registrita
@@ -140,7 +140,7 @@
 1940	Ne eblis legi la tekstotavolon de la PDF; la skanaĵo sinkroniĝas nur per kalibritaj paĝomarkiloj.
 1941	Nurlega PDF-paĝo {0}. 
 1942	La PDF ŝanĝiĝis aŭ la ortangulo estas nevalida. Elektu la referencan regionon denove.
-1943	Kontroli elektitan ŝanĝon kontraŭ PDF
+1943	Kontroli elektitan ŝanĝon laŭ PDF
 1944	Eksplicitaj ankroj: {0}. Elektu vicon por ĝustigi aŭ forigi ankron.
 1945	Rezerva deŝovo por numeraj EPUB-etikedoj
 1946	Mankanta aŭ plursenca originala markilo · {0}
@@ -152,12 +152,12 @@
 1952	 · plursenca markilo
 1953	 · mankanta markilo
 1954	 · ekster la PDF
-1955	Forigi ĉi tiun eksplicitan kalibron; la rezerva rilatigo povas ekvalidi.
-1956	Forigi ĉiujn eksplicitajn kalibrojn; konservi la rezervan numeran deŝovon.
+1955	Forigi ĉi tiun eksplicitan kalibradon; la rezerva rilatigo povas ekvalidi.
+1956	Forigi ĉiujn eksplicitajn kalibradojn; konservi la rezervan numeran deŝovon.
 1957	Ligi la elektitan EPUB-markilon al la aktuala fizika PDF-paĝo.
 1958	Laŭ EPUB-p. {0} · {1} → PDF {2}.
 1959	Rekta kalibrita ankro.
-1960	→ necesas kalibro
+1960	→ necesas kalibrado
 1961	Numera diferenco de etikedoj ekde kalibrita ankro.
 1962	Numera EPUB-etikedo + rezerva deŝovo {0:+0;-0;0}.
 1963	Daŭrigo laŭ la ordo de markiloj ekde kalibrita ankro; la presitaj etikedoj ne estas numeraj.
@@ -166,14 +166,14 @@
 1966	Neniu unusenca valida rilato.
 1967	EPUB-p. {0} · {1}
 1968	Mankanta markilo · {0}
-1969	Fizika PDF-paĝo por kalibro
+1969	Fizika PDF-paĝo por kalibrado
 1970	La PDF superas la limon de {0} MiB.
 1971	La PDF havas neniujn legeblajn paĝojn.
 1972	Malfermi PDF
-1973	PDF anstataŭigita · kalibro restarigita por la nova skanaĵo
+1973	PDF anstataŭigita · kalibrado restarigita por la nova skanaĵo
 1974	La skanita PDF estis forigita el la projekto; konservu por fiksi la ŝanĝon.
 1975	Forigi ankron
-1976	La skanaĵo, ĝia paĝokalibro, la ortanguloj kaj la kontroloj forlasas la projekton, kaj la komparo revenas al du libroj. Ambaŭ libroj kaj la PDF-dosiero sur la disko restas senŝanĝaj.
+1976	La skanaĵo, ĝia paĝokalibrado, la ortanguloj kaj la kontroloj forlasas la projekton, kaj la komparo revenas al du libroj. Ambaŭ libroj kaj la PDF-dosiero sur la disko restas senŝanĝaj.
 1977	Forviŝi ankrojn
 1978	Meti / ĝisdatigi ankron
 1979	Kontroli elektitan ŝanĝon
@@ -195,7 +195,7 @@
 1995	Montru la trovitan fizikan PDF-paĝon de la elektita ŝanĝo, aŭ unue kalibru ĝian paĝankron.
 1996	Ŝaltu la PDF al la unupaĝa vido por meti aŭ forviŝi referencan ortangulon.
 1997	Ĉi tiu markilo havas neniun eksplicitan ankron.
-1998	Ŝalti aŭ malŝalti manan kontrolon de elektita ŝanĝo kontraŭ PDF
+1998	Ŝalti aŭ malŝalti manan kontrolon de elektita ŝanĝo laŭ PDF
 1999	Ŝalti aŭ malŝalti noktajn kolorojn de PDF (nur por montrado)
 2000	Atendu, ĝis la elektita PDF-paĝo estos sukcese bildigita.
 2001	Forigi skanitan PDF
@@ -254,7 +254,7 @@
 2054	Estas tro malmultaj blokoj por kompari liniolongojn.
 2055	La unua bloko finiĝas per dupunkto, kiu povas ankaŭ enkonduki novan blokon.
 2056	Kursivigi {0} sen ĝiaj markiloj
-2057	Kunigi alineojn disigitajn de OCR: {0}
+2057	Kunigi alineojn, kiujn disigis OCR: {0}
 2058	Kunigi la disigitan vorton {0}
 2059	Konservi la streketon en {0} kaj kunigi la partojn
 2060	Marki {0} kiel intertitolon de nivelo {1}
@@ -285,7 +285,7 @@
 2085	La regulo “{0}” validas nur por listigitaj rimedoj, sed listigas neniujn.
 2086	Transforma regulo bezonas nomon kun maksimume {0} signoj.
 2087	La regulo “{0}” havas neniun tekston por trovi.
-2088	La anstataŭaĵo de la regulo “{0}” enhavas signon, kiun XHTML-teksto ne povas teni.
+2088	La anstataŭaĵo de la regulo “{0}” enhavas signon, kiu ne povas aperi en XHTML-teksto.
 2089	La regulo “{0}” listigas {1}, kiu ne estas unu el la XHTML-enhavdokumentoj, kiujn ĝi povas ŝanĝi.
 2090	La regulo “{0}” devas aŭ validi por ĉiu enhavdokumento aŭ listigi malsamajn vojojn de rimedoj.
 2091	La regulo “{0}” dividus Unikodan signon en {1}. Ŝanĝu la ŝablonon tiel, ke ĝi trafu tutajn signojn.

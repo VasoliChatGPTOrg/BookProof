@@ -1,7 +1,7 @@
 301	ID na makoma yana da shakku a tushen makomar na yanzu: {0}
 302	ID na makoma ya ɓace a tushen makomar na yanzu: {0}
 303	Wannan fayil ɗin littafi karatu kawai ne: {0}
-304	Tushen ya bayyana tsarin haruffa “{0}”, wanda BookProof ba zai iya karantawa ba. Ku ajiye fayil ɗin a matsayin UTF-8 ko ku bayyana tsarin haruffa mai goyon baya. Ba a shigo da komai ba.
+304	Tushen ya bayyana lambar haruffa “{0}”, wadda BookProof ba zai iya karantawa ba. Ku ajiye fayil ɗin a matsayin UTF-8 ko ku bayyana lambar haruffa da ake goyon baya. Ba a shigo da komai ba.
 305	Yi amfani da cikakkiyar ishara ta cikin littafi, ba tare da tazara a farko ko ƙarshe ba.
 306	Tushen XHTML
 307	Nahawun XHTML
@@ -32,7 +32,7 @@
 332	Sharhin XML ba zai iya ƙunsar ‘--’ ba, kuma ‘-’ ba zai iya zama harafi na ƙarshe ba.
 333	Bayyanawar XML da ba a yi tsammani ba. Dole bayyanawar XML ta zama abu na farko a takardar, kuma ba a yarda da wata tazara kafin ta ba.
 334	Saboda tsaro an haramta DTD a wannan takardar XML. Don ba da damar sarrafa DTD, saita halayyar DtdProcessing ta XmlReaderSettings zuwa Parse, sannan a miƙa saitunan ga XmlReader.Create.
-335	Harafi mara inganci a tsarin haruffa da aka bayar.
+335	Harafi mara inganci a lambar haruffa da aka bayar.
 336	Bayyanawar sararin suna mara inganci.
 337	Lambar siga ‘{0}’ ba ta da inganci.
 338	Ba za a iya isa ga fayil ɗin ‘{0}’ ba domin wani shiri yana amfani da shi.
@@ -60,7 +60,7 @@
 360	{{x,y}} ba daidai ba ne idan x > y.
 361	Dole lambobin maimaitawa da na rukunin kamawa su zama ƙasa da ko daidai da Int32.MaxValue.
 362	\\ ba daidai ba ne a ƙarshen samfuri.
-363	Ba a san jerin gudun hijira \\{0} ba.
+363	Ba a san alamar gujewa \\{0} ba.
 364	Lambobin hexadecimal ba su isa ba ko ba su da inganci.
 365	Ba a san halayyar ‘{0}’ ba.
 366	Ishara zuwa lambar rukuni da ba a bayyana ba: {0}.
@@ -68,7 +68,7 @@
 368	Sunan rukuni mara inganci: dole sunayen rukuni su fara da harafin kalma.
 369	Ba a san wannan tsarin rukuni ba.
 370	Lokacin injin regex ya ƙare yayin neman abin da ya dace da samfurin a cikin rubutun. Hakan na iya faruwa saboda dalilai da yawa, har da rubutu mai girma sosai ko yawan komawa baya da maimaitawa cikin maimaitawa, isharar baya da sauran abubuwa ke haifarwa.
-371	Ba a iya juya baitoci {0} a wuri {1} daga tsarin haruffan da aka ƙayyade zuwa Unicode ba.
+371	Ba a iya juya baitoci {0} a wuri {1} daga lambar haruffan da aka ƙayyade zuwa Unicode ba.
 372	Rahoton tsarin kwamfuta: {0}
 373	Babban kundin rumbun ya lalace.
 374	Adadin fayilolin da ake tsammani a rikodin ƙarshen babban kundi bai dace da adadin da ke cikin babban kundin ba.
@@ -104,7 +104,7 @@
 404	Gama-gari
 405	Karatu layi-layi
 406	Tushen kwatance da ake gani
-407	Nuna asalin kwatance
+407	Nuna Asali na kwatance
 408	Nuna PDF na sikan na kwatance
 409	A bar aƙalla tushen kwatance ɗaya a bayyane.
 410	Ba a nuna Asali. Har yanzu yana haɗe kuma kwatantawar ba ta canza ba.

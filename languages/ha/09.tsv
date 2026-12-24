@@ -33,8 +33,8 @@
 2433	Saitunan falle
 2434	Girman falle
 2435	Riƙe salailan tushe
-2436	Tazara bayan a bugawa
-2437	Tazara kafin a bugawa
+2436	Tazara bayan sakin layi a bugawa
+2437	Tazara kafin sakin layi a bugawa
 2438	Gano abubuwan ciki
 2439	Wurin abubuwan ciki
 2440	Juyin haruffa
@@ -63,11 +63,11 @@
 2463	Bango
 2464	CSS
 2465	Cire karan ɗori
-2466	Babi-babi
+2466	Babuka
 2467	Kanun rubutu
 2468	Shigar layi
 2469	Font
-2470	Zaɓin font
+2470	Zaɓuɓɓukan font
 2471	Girma
 2472	Ƙasan shafi
 2473	Kan shafi
@@ -76,7 +76,7 @@
 2476	HTML
 2477	Raba kalmomi
 2478	Mai dubawa
-2479	Riƙe da gaba
+2479	Riƙe da na gaba
 2480	Tsayin layi
 2481	Bayanan meta
 2482	Yankan shafi
@@ -94,7 +94,7 @@
 2494	Haɗa layi
 2495	Littafi · matse
 2496	Littafi · mai faɗi
-2497	Ba gefe
+2497	Babu gefe
 2498	Ƙasa
 2499	Kashi tara na gargajiya
 2500	Na musamman
@@ -185,11 +185,11 @@
 2585	Tsayin layi marar komai
 2586	Cire sakin layuka marasa komai na ƙari
 2587	Rarar yanka
-2588	Saka yanka kafin (XPath)
+2588	Saka yankan shafi kafin (XPath)
 2589	Duba fayiloli…
 2590	Zaɓi fayil don {0}
 2591	Mai raba babi
-2592	Gano babi-babi (XPath)
+2592	Gano babuka (XPath)
 2593	Tazarar ginshiƙai
 2594	Ginshiƙai
 2595	A bugawa: layi marar komai na em {0} tsakanin sakin layuka
@@ -281,7 +281,7 @@
 2681	Ba a taɓa warware teburan bayanai ba sai an zaɓi haka.
 2682	Raba dogayen kalmomi
 2683	Shiryayyun gefuna
-2684	Shiryayyun saituna alʼadu ne, ba maʼaunan takarda ba. Gyara gefe yana mayar da gefuna na musamman. Ana ƙara ratar ɗinki a gefen ciki, ko a na sama idan wurinta ya faɗi haka.
+2684	Shiryayyun saituna alʼadu ne, ba maʼaunan takarda ba. Idan aka gyara wani gefe, gefunan suna zama na musamman. Ana ƙara ratar ɗinki a gefen ciki, ko a na sama idan wurinta ya faɗi haka.
 2685	Madadin marubuci
 2686	Idan babu komai, ana gadon bayanan meta na littafin.
 2687	Madadin jera marubuci

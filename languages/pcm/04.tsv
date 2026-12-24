@@ -31,23 +31,23 @@
 931	Di replacement get di same byte dem as {0}; nothing change.
 932	Choose PNG, JPEG, GIF or WebP image, or TrueType, OpenType, WOFF or WOFF2 font as di replacement.
 933	Di revision don change bifor we replace {0}. Choose di replacement again.
-934	Add entry
-935	Add page
+934	Add new entry
+935	Add new page
 936	Apply am
-937	Apply manifest
-938	Apply metadata
-939	Apply page list
-940	Apply contents list
+937	Apply di manifest
+938	Apply di metadata
+939	Apply di page list
+940	Apply di contents list
 941	We don carry di content go {0} wit im link dem. Undo go carry am back.
 942	Di image wey you choose go get di EPUB cover property; di oda place wia di text dey use am and im byte dem no go change.
-943	Cover image
+943	Image for cover
 944	Di book no name any cover image.
-945	Book metadata
+945	Metadata of book
 946	Build am from page marker dem
 947	Label
 948	Entry {0}: {1}
 949	Place e dey go
-950	(no label)
+950	(e no get label)
 951	{0}, level {1}, {2}. {3}
 952	{0} · e dey bifor di last entry for di order to read
 953	{0}
@@ -56,13 +56,13 @@
 956	Title
 957	We don add di content of {0} to di end of {1}, and evri link to am don follow. Undo go separate dem again.
 958	Edit di contents list
-959	File name
+959	Name of file
 960	Use letter, digit, hyphen, underscore and dot. File wey change name dey stay inside im folder and dey keep im extension, and evri link to am dey update for di same step.
-961	Import image file…
+961	Import one image file…
 962	Indent am
 963	Edit ID, media type and property dem. If you change ID, e go change too for di spine and oda package reference; change name of resource to change im href.
 964	ID
-965	Media type
+965	Type of media
 966	Property dem
 967	{0} item; {1} get problem.
 968	Join di document wey you select wit di next one
@@ -87,7 +87,7 @@
 987	Link to page marker
 988	Comot am
 989	Comot am
-990	Book cover
+990	Cover of book
 991	Make contents list
 992	Manifest
 993	Page list
@@ -97,7 +97,7 @@
 997	link wey don break: {0}
 998	Di draft of {0} get error. Na im last correct text dey show.
 999	We no fit read di draft of di package, so na di structure wey don apply dey show: {0}
-1000	language {0}
+1000	language na {0}
 1001	{0} for {1}
 1002	Link dem of di file
 1003	Next problem
@@ -106,20 +106,20 @@
 1006	No link join dis file wit anoda one.
 1007	no dey inside di linear order to read
 1008	We don open {0}.
-1009	Structure overview
+1009	Overview of structure
 1010	Contents list
-1011	Edit manifest
+1011	Edit di manifest
 1012	Di revision no get structure node.
 1013	Go there
 1014	File dem (manifest)
-1015	{0} — problem: {1}
+1015	{0} — e get problem: {1}
 1016	Order to read (spine)
 1017	{0}. {1}
 1018	Contents list entry: {0}; document for di order to read: {1}; file: {2}; problem: {3}.
 1019	Structure
 1020	{0} don change since we read am, so we no open anytin.
 1021	We dey read di structure of di book…
-1022	title “{0}”
+1022	title na “{0}”
 1023	{0} dey use am ({1})
 1024	E dey use {0} ({1})
 1025	Contents list
@@ -159,7 +159,7 @@
 1059	{0} · {1} · resource metadata dey for Inspector
 1060	We don replace {0} wit {1:N0} byte; im path, reference dem and manifest entry no change. Undo go bring di old byte dem back.
 1061	Select revision image or font for Book to replace am.
-1062	Add document
+1062	Add new document
 1063	Find reference dem
 1064	Carry go front for di order to read
 1065	Carry go back for di order to read
@@ -177,7 +177,7 @@
 1077	Replace di image or font wey you select
 1078	Open EPUB revision to edit im package metadata.
 1079	Apply di draft of di package document or throw am away bifor you edit metadata.
-1080	Edit book metadata
+1080	Edit metadata of book
 1081	Add document afta di one wey you select
 1082	Change name of di file wey you select
 1083	Comot di file wey you select
@@ -210,7 +210,7 @@
 1110	Element dem
 1111	Metadata
 1112	Metadata property dem
-1113	Apply profile
+1113	Apply dis profile
 1114	Block export as long as validation dey report error
 1115	Revision wey don apply
 1116	Revision wey don apply + original semantic audit
@@ -225,7 +225,7 @@
 1125	Still fresh
 1126	Don old
 1127	Category
-1128	Severity
+1128	How serious
 1129	Status
 1130	 · BookProof internal check · EPUBCheck no run
 1131	No accessibility finding dey for di XHTML of di book.
@@ -233,7 +233,7 @@
 1133	We neva validate any revision
 1134	Open revision to validate am.
 1135	Open source of di problem wey you select
-1136	Open source
+1136	Open di source
 1137	“{0}” for {1} get space inside; write one name for each line.
 1138	Revision neva validate yet.
 1139	Accessibility audit
@@ -254,12 +254,12 @@
 1154	Link and ID dem
 1155	Markup
 1156	Note dem
-1157	Original audit
+1157	Audit of Original
 1158	Oda ones
 1159	Package
 1160	Page dem
 1161	 · Draft dem neva validate ({0} dey wait, {1} no correct)
-1162	Validation: no revision
+1162	Validation: no revision dey
 1163	Validation dey wait
 1164	 · Draft dem neva validate ({0} dey wait)
 1165	{0} error · {1} warning · {2} suggestion
@@ -290,11 +290,11 @@
 1190	{0} {1}. We no write any file; all di draft dem still dey wait.
 1191	{0} Review di whole-book validation problem wey you select. We no write any file.
 1192	Di draft change while im error dey open. Try Save or Export again wit di source wey dey now.
-1193	Export HTML validation report
-1194	Export text validation report
+1193	Export validation report as HTML
+1194	Export validation report as text
 1195	Export di validation snapshot wey we capture as JSON; e dey show clear di scope, version, place dem, wetin don old and draft wey no dey inside. E no dey apply draft or save di project.
 1196	Report no fit export: {0} Try again wen you ready.
-1197	Export validation JSON report
+1197	Export validation report as JSON
 1198	Choose JSON, HTML or text file wia we go save di validation report.
 1199	Di report must use path wey different from di original, revision, PDF or project input.
-1200	Severity|Rule|Place|Message|Detail dem
+1200	How serious|Rule|Place|Message|Detail dem

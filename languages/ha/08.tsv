@@ -1,6 +1,6 @@
 2101	Furucin XPath “{0}” yana lissafa lamba, rubutu ko ƙimar gaskiya maimakon zaɓar ɓangarori.
 2102	“{0}” ba ingantaccen furucin XPath 1.0 ba ne.
-2103	Furucin XPath zai iya zama da haruffa {0} a mafi yawa.
+2103	Furucin XPath zai iya ƙunsar haruffa {0} a mafi yawa.
 2104	Furucin XPath “{0}” yana kiran “{1}”, wanda ba aikin XPath 1.0 ba ne.
 2105	Furucin XPath “{0}” ya dace da ɓangarori fiye da {1} a takarda ɗaya ko {2} a littafin. Taƙaita shi kafin fitarwa ta yi amfani da shi.
 2106	Furucin XPath “{0}” yana gwada furucin regex mabambanta fiye da {1}. Taƙaita shi kafin fitarwa ta yi amfani da shi.
@@ -8,7 +8,7 @@
 2108	Furucin XPath “{0}” ya tsaya: furucin regex “{1}” ya gudana fiye da ms {2} a kan rubutu ɗaya.
 2109	Furucin XPath “{0}” yana amfani da ɗafa-goshin “{1}”, wanda ba a ayyana ba. Ɗafa-goshin da aka ayyana su ne {2}.
 2110	Furucin XPath “{0}” yana zaɓar rubutu, siffofi ko wasu abubuwan da ba ɓangarori ba.
-2111	Furucin XPath “{0}” yana amfani da maɓallin ƙima “{1}”; gano tsari ba shi da maɓallan ƙima.
+2111	Furucin XPath “{0}” yana amfani da ƙima mai canzawa “{1}”; gano tsari ba shi da ƙimomi masu canzawa.
 2112	Zaɓi fayil na .zip don bayanan gano matsalar bugawa.
 2113	Zaɓi fayil na .pdf don bugawa.
 2114	Zaɓi fayil na .bpprint don furofayil ɗin bugawa.
@@ -30,7 +30,7 @@
 2130	CSS na bugawa kawai yana da yanki, rubutu, sharhi ko baka da ba a rufe ba; ba a yi amfani da shi ba ko kaɗan.
 2131	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin CSS na bugawa kawai ba ya kiran wani fayil.
 2132	CSS na bugawa kawai, layi {0}: ba a amfani da {1}. CSS na bugawa kawai yana karɓar ƙaʼidodin salo, @media, @supports da @page.
-2133	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin zai iya gudanar da skript ko yana ɓoye ƙimarsa a bayan alamar tserewa.
+2133	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin zai iya gudanar da skript ko yana ɓoye ƙimarsa a bayan jerin haruffan “escape”.
 2134	CSS na bugawa kawai ya wuce haruffa {0}; ba a yi amfani da shi ba ko kaɗan.
 2135	Taswirar shafuka, layi {0}: “{1}” ba daidaitawa ba ce; rubuta center, outside ko inside.
 2136	Taswirar shafuka, layi {0}: “{1}” ba lakabin shafin farko ba ne: rubuta none, lamba har zuwa {2} ko lambar Roma har zuwa {3}, ana iya sa ɗafa-goshi a gaba; ɗafa-goshin da ke gaban lambar Roma yana ƙarewa da abin da ba harafi ba.
@@ -73,7 +73,7 @@
 2173	Kewayon shafuka na musamman “{0}” bai ambaci shafin wannan bugawa ba. Shafinta na ƙarshe shi ne {1}.
 2174	Kewayon shafuka na musamman “{0}” ya wuce shafin ƙarshe, {1}. Fitarwar ta ƙare da wannan shafi.
 2175	Kimar “{0}” ba yawan taurari daga 0 zuwa {1} ba ce. PDF bai bayyana kima ba.
-2176	Furofayil ɗin ya bar bango, don haka ba a buga hoton madadin bango ba.
+2176	Furofayil ɗin bai haɗa da bango ba, don haka ba a buga hoton madadin bango ba.
 2177	Littafin yana da shafin bangonsa kuma furofayil ɗin ya fi son shi, don haka ba a buga hoton madadin bango ba. Kashe “Fifita hoton bangon tushe” don buga madadin.
 2178	Furofayil ɗin yana samar da shafin take a madadin bango, don haka ba a buga hoton madadin bango ba.
 2179	Saitin bugawa da ba a sani ba: {0}
@@ -109,8 +109,8 @@
 2209	Matsar
 2210	Ana kuma kiransa {0}.
 2211	Gefunan girman da kuka saita za su iya zama daga {0:0.###} zuwa {1:0.###} {2}.
-2212	Babu girman takarda da ya dace da “{0}”. Ana iya rubuta aunansa a ƙasa.
-2213	Bincika A5, JIS, ANSI, ambulan, auna…
+2212	Babu girman takarda da ya dace da “{0}”. Ana iya rubuta awonsa a ƙasa.
+2213	Bincika A5, JIS, ANSI, ambulan, awo…
 2214	{0} · kundi
 2215	{0} na musamman
 2216	Na zanen gine-gine (ARCH)
@@ -132,7 +132,7 @@
 2232	ambulan
 2233	na tarihi
 2234	ba a yanka ba
-2235	Auna na musamman…
+2235	Awo na musamman…
 2236	Ƙarin girman takarda…
 2237	Yi amfani da girma
 2238	×
@@ -143,15 +143,15 @@
 2243	Nemo takarda da suna, maʼauni ko girma
 2244	{0:0.###} × {1:0.###} {2}
 2245	{0}, {1}
-2246	Alʼadar sanaʼa ce, ba maʼauni ba: maɗabaʼu za su iya yanka ta da ɗan bambancin auna.
-2247	Aunan da kuka saita da kanku.
+2246	Alʼadar sanaʼa ce, ba maʼauni ba: maɗabaʼu za su iya yanka ta da ɗan bambancin awo.
+2247	Awon da kuka saita da kanku.
 2248	{0}, maʼaunin da aka janye. {1} har yanzu yana ƙayyade wannan girma.
 2249	{0}, maʼauni mai aiki.
 2250	{0}, maʼaunin da aka janye.
 2251	Ambulan ne, ba shafin littafi ba.
 2252	Takardar da ba a yanka ba, ana yanka ta zuwa ƙaramin girma bayan bugawa.
 2253	An ƙara don bugawa
-2254	Shiryayyen fitarwa
+2254	Shiryayyiyar fitarwa
 2255	Tushe
 2256	Kwatanta a filin aiki
 2257	yankunan da suka canza: {0}
@@ -162,14 +162,14 @@
 2262	A bugawa kawai; EPUB yana nan yadda yake
 2263	sh. {0}
 2264	Za a jera canje-canjen da zarar an gama shirya bugawar duka.
-2265	{0}. Tushe: {1} Shiryayyen fitarwa: {2}
+2265	{0}. Tushe: {1} Shiryayyiyar fitarwa: {2}
 2266	[tazarori marasa yankewa: {0}]
 2267	Tsari
 2268	Salo
 2269	Yankunan littafin da aka canza don bugawa: {0}. EPUB yana nan yadda yake.
 2270	Rubutu
 2271	Canje-canjen shiri
-2272	Shafi 2
+2272	Shafuka 2
 2273	Ainihin girma
 2274	Duk shafuka
 2275	ASCII (da asara)
@@ -211,7 +211,7 @@
 2311	Babu
 2312	Na yau da kullum
 2313	A kashe
-2314	Bari
+2314	Kada a saka
 2315	Yankan shafi
 2316	Lambar shafi
 2317	pc
@@ -238,8 +238,8 @@
 2338	Yadda yake a littafi
 2339	Tushe / wanda ake da shi
 2340	A sama
-2341	Cikakken bin sawu
-2342	Yi amfani da na yanzu
+2341	Bin sawu
+2342	Wanda ake da shi
 2343	UTF-16
 2344	UTF-8
 2345	Shafin hagu
@@ -269,7 +269,7 @@
 2369	Alamomin yanka
 2370	CSS na bugawa
 2371	Cire karan ɗorin ƙarshen layi
-2372	Gano babi-babi
+2372	Gano babuka
 2373	Gano kanun rubutu
 2374	Gano matsalar juyawa
 2375	Buga

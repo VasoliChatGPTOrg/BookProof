@@ -26,7 +26,7 @@
 26	Ƙaʼidodi suna aiki bisa jerin da aka rubuta su. Kowace ƙaʼida tana zaɓar ɓangarori a jikin takardun abun ciki na Gyararre, ta hanyar mai zaɓa na CSS ko furucin XPath da ya fara da alamar / (sunayen ɓangarori suna ɗaukar h: a gaba), sannan ta sake musu suna, ta naɗe su, ta kwance su, ta cire su ko ta canza siffa ɗaya. Masu zaɓa suna karanta takardun yadda suke kafin wata ƙaʼida ta yi aiki. Ana ƙin skript, masu sarrafa aukuwa, abun ciki da aka saka daga waje da isharar nesa, kuma ba za a iya karɓar canjin da zai karya mahaɗi ba. Gwaji ba ya canza komai; Aiwatar yana rubuta canje-canjen da aka karɓa a tafi ɗaya, wanda Warware ke mayarwa. Ba a taɓa canza Asali ba.
 27	(an cire)
 28	Makoma
-29	Matsar da ɓangarorin da mai zaɓar tushe ya zaɓa zuwa gaba, baya ko cikin ɓangare ɗaya da mai zaɓar makoma ya zaɓa a takarda ɗaya. Ana karɓar mai zaɓa na CSS ko furucin XPath da ya fara da / ko (. Gwaji ba ya canza komai; ID suna tafiya tare da ɓangarorinsu, don haka mahaɗai suna ci gaba da aiki.
+29	Matsar da ɓangarorin da mai zaɓar tushe ya zaɓa su koma kafin, bayan ko cikin ɓangare ɗaya da mai zaɓar makoma ya zaɓa a cikin wannan takardar. Ana karɓar mai zaɓa na CSS ko furucin XPath da ya fara da / ko (. Gwaji ba ya canza komai; ID suna tafiya tare da ɓangarorinsu, don haka mahaɗai suna ci gaba da aiki.
 30	{0}: ba za a iya matsar da {1} ba: {2}
 31	{0}: {1} → {2}; ID da za su matsa: {3}
 32	Layukan da matsarwar ke ɗauka daga gare su da inda take sakawa
@@ -126,8 +126,8 @@
 126	Yana bin rubutattun ƙaʼidodi ba tare da shakka ba.
 127	Yana rubuta kowace alamar zance, ɗigo uku da dogon kara da ASCII, don tsarin da ba ya karɓar wani abu dabam.
 128	Alamomin rubutu masu sauƙi
-129	Yana juya cikakkun kalmomin rubutun da harshensa Sabiyanci ne. Rubutun wani harshe, kalmomin aro, lambobin Roma, kod da adireshi suna zama yadda aka rubuta su; ana juya lj, nj ko dž mai shakku, ko abin da zai iya zama lambar Roma, tare da gargaɗi.
-130	Yana rubuta alamomin zance, alamun baba-a-ce, dogayen kara da ɗigo uku yadda harshen kowane rubutu yake rubuta su: „…“ a Sabiyanci, “…” a Turanci. Rubutun da ba a faɗi harshensa ba yana bin harshen littafin; alamar da ba ta da ʼyarʼuwa ana barinta yadda aka rubuta.
+129	Yana juya cikakkun kalmomin rubutun da harshensa Sabiyanci ne. Rubutun wani harshe, baƙin kalmomi, lambobin Roma, kod da adireshi suna zama yadda aka rubuta su; ana juya lj, nj ko dž mai shakku, ko abin da zai iya zama lambar Roma, tare da gargaɗi.
+130	Yana rubuta alamomin zance, waƙafin sama, dogayen kara da ɗigo uku yadda harshen kowane rubutu yake rubuta su: „…“ a Sabiyanci, “…” a Turanci. Rubutun da ba a faɗi harshensa ba yana bin harshen littafin; alamar da ba ta da ʼyarʼuwa ana barinta yadda aka rubuta.
 131	Alamomin rubutu na harshe
 132	Juya kuma rubutun da bai bayyana harshe ba
 133	Canji na {0} ({1}) a cikin {2}: {3}. {4}
@@ -141,7 +141,7 @@
 141	Canje-canjen da aka gabatar: {0}. Takardun da suka canza: {1}. Wuraren da aka bari yadda aka rubuta: {2}.
 142	Adana saituna
 143	babu yanka
-144	yankan shafi kafin
+144	yankan shafi kafin shi
 145	yana farawa a shafin dama
 146	yana farawa a shafin hagu
 147	 / 
@@ -154,7 +154,7 @@
 154	Farkon babi ({0})
 155	Abubuwan ciki, matsayi {0}
 156	Ƙaʼidar yanka ({0})
-157	Hoton farko, wanda aka bari a bugawa: {0}
+157	Hoton farko, wanda ba za a buga ba: {0}
 158	Karatu yana farawa a nan
 159	layi a sama, {0}
 160	Farkon babuka: {0}. Yankan shafi: {1}. Shigarwar abubuwan ciki bisa matsayi: {2}. Takardun da ba a karanta ba: {3}.
@@ -226,12 +226,12 @@
 226	Zaɓi aƙalla mataki ɗaya da ya yi aiki.
 227	An riga an yi amfani da ID {0} a wannan takarda.
 228	Dole sunan anga ya zama ingantaccen ID na XML: harafi ko alamar _ sannan haruffa, lambobi, karan ɗori, ɗigo ko alamar _.
-229	Zaɓi ɓangaren cikin layi mai goyon baya wanda ba wofi ba don kwancewa.
-230	Zaɓi ɓangaren naɗi na cikin layi mai goyon baya.
-231	Zaɓi rubutu kawai, tsara rubutu mai goyon baya ko daidaita da salon makoma.
+229	Zaɓi ɓangaren cikin layi da ake goyon baya, wanda ba wofi ba, don kwancewa.
+230	Zaɓi ɓangaren naɗi na cikin layi da ake goyon baya.
+231	Zaɓi rubutu kawai, tsara rubutu da ake goyon baya ko daidaita da salon makoma.
 232	Rubutun allon kwafi yana ɗauke da haruffan da ba za a iya adanawa a XHTML ba.
 233	Abun cikin allon kwafi ya wuce iyakar mannawa. Manna ɗan kaɗan.
-234	Allon kwafi ba shi da rubutu mai goyon baya da za a manna.
+234	Allon kwafi ba shi da rubutun da ake goyon baya da za a manna.
 235	Tamburan allon kwafi sun shiga cikin juna da zurfi sosai. A maimakon haka, manna rubutu kawai.
 236	Ba za a iya gyara waɗannan yankunan da aka zaɓa tare ba sai sun rasa tsarinsu ko ID ɗinsu.
 237	Ba za a iya raba wannan zaɓi ko a yanke layinsa a Zane ba.
@@ -249,7 +249,7 @@
 249	Furofayil ɗin tantancewa mai aiki bai yarda da tsarin da aka manna ba.
 250	Sake sunan tambarin rufewa
 251	Sake sunan tambarin buɗewa
-252	Sake suna tsakanin tamburan cikin layi masu goyon baya ko tsakanin tamburan sakin layi da kan rubutu. Ɓangarorin tsari da baƙin ɓangarori suna buƙatar gyara kai-tsaye a tushe.
+252	Sake suna tsakanin tamburan cikin layi da ake goyon baya ko tsakanin tamburan sakin layi da kan rubutu. Ɓangarorin tsari da baƙin ɓangarori suna buƙatar gyara kai-tsaye a tushe.
 253	Sanya siginar rubutu a wani ɓangare na jikin takardar don gyara siffofinsa.
 254	Zaɓi sakin layuka da ke maƙwabtaka ko abubuwan jeri ɗaya na XHTML.
 255	Zaɓi abubuwan jeri don tura su ciki ko fito da su waje.
@@ -262,7 +262,7 @@
 262	Har yanzu ana nuna {0} (mahaɗai ko isharar ID: {1}); ku canza su, ko ku sake sunan ID ɗin a maimakon haka.
 263	Layin raba jigo yana zama a rubutun sakin layi ko tsakanin yankunan jiki ko sashe, ba a cikin kanun rubutu, jerori, teburori ko tsarin cikin layi ba.
 264	Wannan ɓangare yana ɗauke da yanki ko abun ciki mara goyon baya; sake sunansa kai-tsaye a tushe.
-265	Kwance abun cikin layi mai goyon baya kaɗai a cikin uwa da ta dace.
+265	Kwance abun cikin layi da ake goyon baya kaɗai, a cikin uwa da ta dace.
 266	Kwancewa za ta cire siffofi kamar ID, harshe, azuzuwa ko isharori. Da farko ku gyara su kai-tsaye a tushe.
 267	Naɗe cikakken abun cikin layi kaɗai a cikin jikin XHTML; yankuna ko ɓangarori marasa goyon baya suna buƙatar gyara kai-tsaye a tushe.
 268	Dole takardar abun ciki ta EPUB ta kasance da tushen html a sararin suna na XHTML.

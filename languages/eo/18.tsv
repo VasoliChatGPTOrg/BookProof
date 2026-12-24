@@ -78,13 +78,13 @@
 5178	Laborspaco kun la nomo {0} aŭ kun la sama identeco jam estas konservita. Ĉu anstataŭigi ĝin aŭ konservi ambaŭ sub numerita nomo?
 5179	Anstataŭigi
 5180	Konservi ambaŭ
-5181	Proponi XHTML-nomojn, atributojn, klasojn, ID-ojn kaj ligilojn dum tajpado de marko. Nenio estas enmetata, ĝis vi elektas sugeston; {0}+Spaco ĉiam petas sugestojn.
+5181	Proponi XHTML-nomojn, atributojn, klasojn, ID-ojn kaj ligilojn dum tajpado de marko. Nenio estas enmetata, ĝis vi elektos sugeston; {0}+Spaco ĉiam petas sugestojn.
 5182	Unua lanĉo en macOS: rulu BookProof.sh en Terminal. Ĉi tiu versio havas neniun subskribon per Apple Developer ID kaj ne estas notarizita de Apple. macOS povas priskribi nesubskribitan elŝutitan aplikaĵon kiel difektitan. La lanĉilo kontrolas ĉiujn pakitajn dosierojn de la aplikaĵo, poste demandas, antaŭ ol forigi la kvarantenon nur de ĉi tiu BookProof.app. Aprobu nur elŝutaĵon, kies fonton vi fidas. Post la aprobo eblas malfermi BookProof.app normale.
 5183	Profilo
 5184	Paĝaranĝo
 5185	Bindado
 5186	Kolumnoj
-5187	Antaŭrigardi
+5187	Antaŭrigardo
 5188	Agordoj
 5189	Tiparoj
 5190	Ĝisrandigo
@@ -94,7 +94,7 @@
 5194	Teksto
 5195	Heŭristikoj
 5196	Strukturo
-5197	Transformi
+5197	Transformo
 5198	Trarigardo
 5199	Kovrilo
 5200	Enhavo kaj indekso
@@ -103,7 +103,7 @@
 5203	Folio kaj bindado
 5204	Eliga intervalo
 5205	Antaŭpresa kontrolo
-5206	Presi
+5206	Presado
 5207	Elektu anstataŭan kovrilbildon
 5208	Presa antaŭrigardo
 5209	Ĉi tiu eldono de BookProof ne inkluzivas referencajn ilojn.
@@ -165,7 +165,7 @@
 5265	Teksto de piednoto ŝanĝita
 5266	Generita CSS-enhavo
 5267	Kaŝita enhavo
-5268	Importi
+5268	Importo
 5269	Enlinia stilo
 5270	Mankanta retroligilo de piednoto
 5271	Mankanta stilfolio
@@ -183,7 +183,7 @@
 5283	Neaprobita elemento
 5284	Neaprobitaj metadatumoj
 5285	Nereferencata piednoto
-5286	ANTAŬ\n{0}\n\nPOST\n{1}
+5286	ANTAŬE\n{0}\n\nPOSTE\n{1}
 5287	Tuta libro
 5288	Nevalida profilo.
 5289	La aktiva validokontrola profilo ne permesas la kopiitajn enliniajn markojn.
@@ -215,7 +215,7 @@
 5315	Ĉi tiu provizanto ne ofertas tiun referencan bibliotekon.
 5316	La API-ŝlosilo de Zotero ne rajtas legi iun ajn bibliotekon.
 5317	API-ŝlosilo de Zotero konsistas nur el literoj kaj ciferoj.
-5318	Zotero rifuzis la API-ŝlosilon. Ĝi ne estos sendita denove, ĝis vi konektos per valida ŝlosilo.
+5318	Zotero rifuzis la API-ŝlosilon. Ĝi ne estos sendita denove, ĝis vi konektiĝos per valida ŝlosilo.
 5319	Zotero petis BookProof atendi antaŭ nova peto. Provu denove post kelkaj minutoj.
 5320	Ne eblas atingi la retan API de Zotero. Kontrolu la interretan konekton.
 5321	Konekti
@@ -261,23 +261,23 @@
 5361	API-ŝlosilo de Zotero konsistas nur el literoj kaj ciferoj.
 5362	Demandado al Zotero, kion ĉi tiu ŝlosilo rajtas legi…
 5363	La reta API de Zotero estas konektita kiel {0}.
-5364	Zotero rifuzis ĉi tiun ŝlosilon: ĝi estas malĝusta, nuligita aŭ ne rajtas legi iun ajn bibliotekon. Ĝi ne estos sendita denove; konektu per valida ŝlosilo.
+5364	Zotero rifuzis ĉi tiun ŝlosilon: ĝi estas malĝusta, nuligita aŭ ne rajtas legi iun ajn bibliotekon. Ĝi ne estos sendita denove; konektiĝu per valida ŝlosilo.
 5365	Zotero petis BookProof atendi antaŭ nova peto. Pli frue legitaj rikordoj restas disponeblaj; refreŝigu post kelkaj minutoj.
 5366	Ne eblas atingi la retan API de Zotero. Pli frue legitaj rikordoj restas disponeblaj; refreŝigu, kiam la konekto revenos.
 5367	La reta API de Zotero respondis en maniero, kiun BookProof ne legas.
 5368	La reta API de Zotero ne estas konektita.
 5369	Memori la ŝlosilon sur ĉi tiu aparato
 5370	Ĉi tiu aparato ne ofertas al BookProof sekuran konservejon de akreditaĵoj, tial la ŝlosilo ne estos memorata: ĝi restas nur ĝis BookProof fermiĝos kaj neniam estas skribata sur diskon.
-5371	Memorata ŝlosilo estas tenata en la sekura konservejo de akreditaĵoj de ĉi tiu sistemo (Credential Manager, Keychain aŭ Secret Service), ĝis vi malkonektos, kaj estas sendata al Zotero nur, kiam vi refreŝigas. Alie la ŝlosilo restas nur ĝis BookProof fermiĝos.
+5371	Memorata ŝlosilo estas tenata en la sekura konservejo de akreditaĵoj de ĉi tiu sistemo (Credential Manager, Keychain aŭ Secret Service), ĝis vi malkonektiĝos, kaj estas sendata al Zotero nur, kiam vi refreŝigas. Alie la ŝlosilo restas nur ĝis BookProof fermiĝos.
 5372	Neniu Secret Service (ekzemple GNOME Keyring aŭ KWallet) respondas per secret-tool en ĉi tiu seanco, tial la ŝlosilo ne estos memorata: ĝi restas nur ĝis BookProof fermiĝos kaj neniam estas skribata sur diskon.
 5373	BookProof nur legas viajn bibliotekojn de Zotero. Ĝi neniam sendas tekston de libro kaj neniam ŝanĝas vian bibliotekon. Malkonekto forigas la ŝlosilon kaj retenas ĉiun rikordon kaj citon, kiu jam estas en projekto.
-5374	Ŝlosilo de la reta API de Zotero estas memorata sur ĉi tiu aparato. Refreŝigu por konekti per ĝi.
-5375	La ŝlosilo estas memorata sur ĉi tiu aparato, ĝis vi malkonektos.
+5374	Ŝlosilo de la reta API de Zotero estas memorata sur ĉi tiu aparato. Refreŝigu por konektiĝi per ĝi.
+5375	La ŝlosilo estas memorata sur ĉi tiu aparato, ĝis vi malkonektiĝos.
 5376	La sistema konservejo de akreditaĵoj rifuzis konservi la ŝlosilon, tial ĝi ne estos memorata kaj daŭros nur ĝis BookProof fermiĝos.
-5377	La sistema konservejo de akreditaĵoj rifuzis doni la memoratan ŝlosilon, tial nenio estis sendita al Zotero. Permesu la aliron kaj refreŝigu denove, aŭ konektu per ŝlosilo.
+5377	La sistema konservejo de akreditaĵoj rifuzis doni la memoratan ŝlosilon, tial nenio estis sendita al Zotero. Permesu la aliron kaj refreŝigu denove, aŭ konektiĝu per ŝlosilo.
 5378	La reta API de Zotero estas malkonektita, sed la sistema konservejo de akreditaĵoj rifuzis forigi la ŝlosilon. BookProof ne uzos ĝin plu; forigu tie la eron “{0}”.
 5379	La reta API de Zotero estas malkonektita kaj ĝia ŝlosilo forigita; konservitaj citoj estas neŝanĝitaj.
-5380	Neniu ŝlosilo de la reta API de Zotero estas konservita. Konektu per ŝlosilo.
+5380	Neniu ŝlosilo de la reta API de Zotero estas konservita. Konektiĝu per ŝlosilo.
 5381	Unue konektu la retan API de Zotero.
 5382	Eblas konekti la retan API de Zotero nur en la surtabla aplikaĵo.
 5383	La projekto havas neniujn rikordojn legitajn el Zotero.

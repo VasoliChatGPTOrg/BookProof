@@ -43,15 +43,15 @@
 2143	{0} × {1} mm
 2144	La dosiero deklaras {0}, sed kontraŭdiras ĝin: {1}
 2145	La profilo postulas {0}, sed la dosiero deklaras {1}.
-2146	La dosiero deklaras {0}. La deklaro venas de la presmotoro kaj estas kontrolita ĉi tie nur pri la supre listigitaj postuloj; neniu sendependa validigilo kiel veraPDF kontrolis ĉi tiun dosieron.
+2146	La dosiero deklaras {0}. La deklaro venas de la presmotoro kaj estas kontrolita ĉi tie nur pri la supre listigitaj postuloj; neniu sendependa validokontrolilo kiel veraPDF kontrolis ĉi tiun dosieron.
 2147	Bildoj sen alternativa teksto en la dosiero kun strukturmarkoj: {0}; la bildoj de la libro bezonas alternativan tekston, kiu priskribas ilin.
-2148	La tiparo {0} ne estas enkorpigita en la dosiero; montrilo aŭ presilo anstataŭigas ĝin per propra tiparo.
+2148	La tiparo {0} ne estas enkorpigita en la dosiero; PDF-legilo aŭ presilo anstataŭigas ĝin per propra tiparo.
 2149	Tiparoj en la dosiero: {0}, enkorpigitaj {1}, kiel subaroj {2}: {3}.
 2150	Intertitoloj, kiuj transsaltas nivelon en la dosiero kun strukturmarkoj: {0}.
 2151	Bildo sur la paĝo {0} presiĝas je {1} ppi ({2} × {3} px sur {4} × {5} mm), malpli ol la {6} ppi, kiujn la profilo postulas: la bildo de la libro havas tro malmultajn bilderojn.
 2152	Lokigoj de bildoj en la dosiero: {0}; la plej malalta distingivo estas {1} ppi; bildoj montrataj pli malgrande ol iliaj bilderoj estas respecimenataj al: {2}.
 2153	nenio: ili restas tiaj, kiaj ili estas en la libro
-2154	ĝi ne petas montrilojn montri ĝian titolon.
+2154	ĝi ne petas, ke PDF-legiloj montru ĝian titolon.
 2155	ne ĉiu tiparo estas enkorpigita.
 2156	ĝi indikas neniun lingvon.
 2157	ĝi ne diras, ke ĝia enhavo estas markita.
@@ -201,7 +201,7 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Ĝisrandigi ambaŭflanke
+2304	Ambaŭflanke
 2305	Horizontala
 2306	Maldekstre
 2307	Longa rando

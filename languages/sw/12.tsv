@@ -47,17 +47,17 @@
 3347	Mahali pa kiteuzi
 3348	Mwisho wa kitabu
 3349	Katika hati yake yenyewe
-3350	Mipangilio hii huhifadhiwa pamoja na mradi. Tumia Onyesha upya manukuu ili kutekeleza mabadiliko kwa bibliografia iliyotengenezwa iliyopo na kusasisha manukuu yake katika hatua hiyohiyo.
+3350	Mipangilio hii huhifadhiwa pamoja na mradi. Tumia “Onyesha upya manukuu” ili kutekeleza mabadiliko kwa bibliografia iliyotengenezwa iliyopo na kusasisha manukuu yake katika hatua hiyohiyo.
 3351	Jumuisha pia rekodi hizi zisiponukuliwa
 3352	Unganisha kwanza nukuu au chagua rekodi katika mipangilio ya bibliografia.
 3353	Weka kiteuzi katika sura iliyo katika mfuatano wa usomaji wa kitabu, au chagua mahali pengine katika mipangilio ya bibliografia.
 3354	Umbizo la manukuu: {0}. {1} Mtindo wa mradi {2} ndio unaoamua hili; chagua mtindo mwingine chini ya Mtindo wa manukuu ili kulibadilisha.
 3355	Manukuu huwekwa katika tanbihi.
 3356	Manukuu hubaki katika maandishi.
-3357	{0} haifafanui bibliografia, kwa hiyo Ingiza bibliografia hukataliwa inapokuwa mtindo wa mradi.
+3357	{0} haifafanui bibliografia, kwa hiyo “Ingiza bibliografia” hukataliwa inapokuwa mtindo wa mradi.
 3358	Mahali: {0}
 3359	Tumia mipangilio
-3360	Mipangilio ya bibliografia imehifadhiwa katika mradi. Kitabu hakibadiliki hadi Ingiza bibliografia au Onyesha upya iitumie.
+3360	Mipangilio ya bibliografia imehifadhiwa katika mradi. Kitabu hakibadiliki hadi “Ingiza bibliografia” au “Onyesha upya” iitumie.
 3361	Tafuta mitindo
 3362	Mitindo ya manukuu
 3363	Hakuna mtindo unaolingana na utafutaji.
@@ -83,7 +83,7 @@
 3383	Hakikisho linaonyesha kila sehemu ya mtindo linayoitumia.
 3384	Mambo ambayo hakikisho haliyaonyeshi: {0}
 3385	Chagua mtindo ili kuhakiki manukuu na bibliografia.
-3386	Manukuu kitabuni ({0} ya kwanza kati ya {1})
+3386	Manukuu kitabuni (ya kwanza {0} kati ya {1})
 3387	Kitabu bado hakina manukuu yaliyounganishwa; bibliografia inaonyesha rekodi za kwanza za maktaba.
 3388	Mradi hauna marejeleo ya kuhakiki.
 3389	Mtindo huu haufafanui bibliografia.
@@ -103,7 +103,7 @@
 3403	Kabla: {0}
 3404	Baada: {0}
 3405	(hakuna)
-3406	Zimeachwa kama zilivyoandikwa
+3406	Yameachwa kama yalivyoandikwa
 3407	Kila nukuu iliyotengenezwa na bibliografia vinaweza kuonyeshwa upya.
 3408	Maandishi yaliyounganishwa katika {0}#{1} yanabaki “{2}”; mtindo unatoa “{3}”.
 3409	Nukuu iliyotengenezwa katika {0}#{1} ilihaririwa kuwa “{2}” na inabaki; mtindo unatoa “{3}”.
@@ -114,7 +114,7 @@
 3414	Tanbihi ya nukuu iliyotengenezwa katika {0}#{1} ina zaidi ya nukuu “{2}” na inabaki kama ilivyoandikwa; mtindo unatoa “{3}” katika maandishi.
 3415	Tekeleza upya
 3416	Manukuu na maingizo ya bibliografia yaliyoonyeshwa upya: {0}; hati: {1}.
-3417	Onyesha upya hubadilisha Marekebisho. Chagua hati ya Marekebisho; Asilia na PDF ni za kusoma tu.
+3417	“Onyesha upya” hubadilisha Marekebisho. Chagua hati ya Marekebisho; Asilia na PDF ni za kusoma tu.
 3418	Uletaji wa maktaba ya bibliografia unapatikana katika programu ya kompyuta ya mezani.
 3419	Maktaba ya kompyuta hii
 3420	Maktaba ya mradi
@@ -156,7 +156,7 @@
 3456	Sogeza chini
 3457	Ondoa
 3458	Ongeza
-3459	Hakuna nukuu moja iliyounganishwa kwenye uteuzi. Ichague, au unganisha maandishi kwa Unganisha iliyopo.
+3459	Hakuna nukuu moja iliyounganishwa kwenye uteuzi. Ichague, au unganisha maandishi kwa “Unganisha iliyopo”.
 3460	“{0}” imesasishwa; rekodi zinazonukuliwa: {1}; maandishi hayajabadilishwa.
 3461	Mahali pa kiteuzi katika {0}. Nukuu inaumbizwa katika lugha “{1}” ya maandishi yake.
 3462	Maandishi yaliyochaguliwa: “{0}”

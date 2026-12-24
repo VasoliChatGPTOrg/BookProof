@@ -39,7 +39,7 @@
 2739	Idan a kunne, ana buga hoton madadi kawai ga littafin da ba shi da shafin bango; idan a kashe, yana ɗaukar wurin shafin bangon littafin.
 2740	Riƙe girman font na tushe
 2741	Samar da fihirisar bugawa
-2742	Yi amfani da aunan naʼurar fitarwa
+2742	Yi amfani da awon naʼurar fitarwa
 2743	Don PDF da aka yi wa naʼura, ba don bugawa a takarda ba.
 2744	Alamomin rubutu
 2745	Kewayon shafuka
@@ -87,9 +87,9 @@
 2787	Daga naʼurar fitarwa: {0}, domin “{1}” a kunne yake. {2} na furofayil ɗin bai yi aiki ba.
 2788	{0}: {1}. An ajiye shi a furofayil ɗin bugawa; bugawar Gyararre tana amfani da shi.
 2789	Saka ɓangaren font da ake amfani da shi
-2790	Haɗa da babi-babin da aka gano
+2790	Haɗa da babukan da aka gano
 2791	Yarda da lakabobi iri ɗaya masu makoma daban
-2792	Ware taken da suka dace (regex)
+2792	Ware taken da ya dace (regex)
 2793	XPath na mataki 1
 2794	XPath na mataki 2
 2795	XPath na mataki 3
@@ -170,7 +170,7 @@
 2870	An ajiye bayanan gano matsalar bugawa a {0}.
 2871	Ba a ajiye bayanan gano matsalar bugawa ba: {0}
 2872	Ana shimfiɗa bugawar…
-2873	Littafin, daftarori, furofayil ɗin bugawa ko nunin bugawa ya canza. Ku sake gwadawa.
+2873	Littafin, daftarori, furofayil ɗin bugawa ko nunin bugawa ya canza. Sake gwadawa.
 2874	Gargaɗin da duba kafin bugawa ya jera: {0}.
 2875	An fitar da PDF mai shafuka {0} zuwa {1}.
 2876	An fitar da PDF mai fuskokin falle {0} zuwa {1}.
@@ -216,21 +216,21 @@
 2916	Ba za a iya amfani da fayil ɗin font “{0}” na littafin ba: ya lalace, an ɓoye shi, ko nauʼin da BookProof ba ya tallafawa ne. Bugawar tana rubuta rubutunsa da font na madadi.
 2917	Fayil ɗin font “{0}” na littafin bai bayyana haƙƙin sakawa da BookProof zai iya karantawa ba. Bugawar tana amfani da shi ba tare da tabbatar da cewa lasisinsa ya yarda a saka shi ba.
 2918	Shigarwar abubuwan ciki “{0}” ba ta kai koʼina ba a littafin da aka buga; ba ta da shafi.
-2919	Matatar abubuwan ciki “{0}” ba furucin regex da za a iya amfani da shi ba ne; ba a bar wata shigarwa ba.
+2919	Matatar abubuwan ciki “{0}” ba furucin regex da za a iya amfani da shi ba ne; ba a cire wata shigarwa ba.
 2920	Lakabobin shafi na abubuwan ciki da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan da suke kaiwa.
 2921	{0} rubutun Unicode ne tuni; ba a aiwatar da lambar haruffan shigarwa {1} a kansa ba.
 2922	Ba a iya karanta {0} a matsayin {1} ba; ana buga shi yadda ya ayyana kansa.
 2923	Furofayil ɗin ya kashe sakawar font ko saka ɓangarensa. Duk da haka PDF yana saka ɓangarorin fontocin da yake amfani da su.
 2924	Dole maʼaunin girman font ya jera girma {0} a pt, daga mafi ƙanƙanta. Ana amfani da maʼauni na tsoho.
 2925	Bayanin ƙasan shafi “{0}” na {1} ya fi ƙasan shafi tsayi, kuma bugawa ba za ta iya raba shi ba, don haka ba ya cikin bugawar. Sanya bayanan ƙasan shafi a bayan babi, a bayan littafi ko a wurin tushensu.
-2926	An buga bayanin ƙasan shafi “{0}” na {1} a shafin PDF {2}. Isharar sa ta farko tana shafin PDF {3}.
+2926	An buga bayanin ƙasan shafi “{0}” na {1} a shafin PDF {2}. Ishararsa ta farko tana shafin PDF {3}.
 2927	Raba kalmomi a kunne yake, amma wani rubutu ba shi da harshen da aka ayyana. Ana raba waɗannan kalmomi ne kawai inda rubutun yake da ɓoyayyen karan ɗori.
 2928	Raba kalmomi na atomatik bai samu wuraren rabawa ba a kalmomin da aka gwada na harshen {0}.
 2929	Fihirisar ta jera kalmar “{0}” a shigarwa {1}; fihirisar da ake bugawa tana haɗa shafukansu a shigarwa ɗaya.
 2930	An kunna fihirisar bugawa, amma littafin bai yi wa wata kalmar fihirisa alama ba; ba a buga fihirisa ba.
 2931	Shigarwar fihirisa “{0}” ta ambaci wurin da ba ya cikin littafin da aka buga; ba ta da shafi a can.
 2932	Shigarwar fihirisa “{0}” ta sake nuna {1}, wanda takamaiman wuri na baya ya riga ya ambata; fihirisar da ake bugawa tana ambaton shafin sau ɗaya.
-2933	Shigarwar fihirisa “{0}” tana nuna {1}, inda littafin bai yi wa wata kalmar fihirisa alama ba; fihirisar da ake bugawa ta bar wannan shafi.
+2933	Shigarwar fihirisa “{0}” tana nuna {1}, inda littafin bai yi wa wata kalmar fihirisa alama ba; fihirisar da ake bugawa ba ta saka wannan shafi ba.
 2934	Lakabobin shafi na fihirisar da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan kalmominsu.
 2935	Littafin ba shi da sashen fihirisa; fihirisar da ake bugawa tana cikin takardarta bayan ta ƙarshe, ƙarƙashin kan fihirisa na furofayil ɗin.
 2936	{0} Bugawar tana rubuta rubutu da wannan font da aka shigar, kuma injin ba zai iya barin font da yake zane da shi a wajen PDF ba. Zaɓi wani font kafin rarraba PDF ɗin.
@@ -278,7 +278,7 @@
 2978	Alamar tushe ta ɓace.
 2979	Bayani marar ishara {0}
 2980	Abin da aka haɗa da aikin kuma aka riƙe ya ci karo da shigarwar yanzu: {0}
-2981	Bayanan karatu sun canza a halin yanzu; ku sake gwadawa.
+2981	Bayanan karatu sun canza a tsakanin nan; sake gwadawa.
 2982	Aiwatar da daftarori ko yi watsi da su kafin maye gurbin littafi.
 2983	Aiwatar da daftarorin {0} ko yi watsi da su kafin Warware ko Sake yi na tabbatattun canje-canje.
 2984	Maʼajiyar gyara ta wani zama ce.
@@ -287,7 +287,7 @@
 2987	Akwai saɓanin daftari a {0}; sake loda daftarin ko yi watsi da shi.
 2988	Tarihin daftari bai dace da tushen ba yanzu.
 2989	{0} tana da daftari mara inganci. Gyara shi ko yi watsi da shi kafin Gyararre ya canza; ana tabbatar da ingantattun daftarori tare da canjin.
-2990	Tawadar ta canza a halin yanzu; ku sake gwadawa.
+2990	Tawadar ta canza a tsakanin nan; sake gwadawa.
 2991	Manifest na aiki mara inganci.
 2992	Saitunan filin aiki marasa inganci; an maido da nunin tsoho.
 2993	Littafin da ya ɓace: {0}

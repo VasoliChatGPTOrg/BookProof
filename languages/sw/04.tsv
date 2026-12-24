@@ -68,7 +68,7 @@
 968	Unganisha hati iliyochaguliwa na inayofuata
 969	Unganisha na hati inayofuata
 970	Mwandishi
-971	Thamani zilizobadilishwa huandikwa kwenye kifurushi kama hatua moja inayoweza kutenduliwa. Kila kipengele, atributi na uboreshaji mwingine wa metadata hubaki, na hakuna kinachoondolewa.
+971	Thamani zilizobadilishwa huandikwa kwenye kifurushi kama hatua moja inayoweza kutenduliwa. Kila kipengele, atributi na ufafanuzi mwingine wa metadata hubaki, na hakuna kinachoondolewa.
 972	Kitambulisho
 973	Zimebaki bila kubadilishwa: {0}
 974	Lugha (BCP 47)
@@ -161,8 +161,8 @@
 1061	Chagua picha au fonti ya Marekebisho katika Kitabu ili uibadilishe.
 1062	Ongeza hati
 1063	Tafuta marejeleo
-1064	Sogeza mbele katika mfuatano wa usomaji
-1065	Sogeza nyuma katika mfuatano wa usomaji
+1064	Sogeza juu katika mfuatano wa usomaji
+1065	Sogeza chini katika mfuatano wa usomaji
 1066	Ondoa faili
 1067	Badilisha jina la faili
 1068	{0} imeongezwa. Tendua huiondoa tena.
@@ -181,8 +181,8 @@
 1081	Ongeza hati baada ya iliyochaguliwa
 1082	Badilisha jina la faili iliyochaguliwa
 1083	Ondoa faili iliyochaguliwa
-1084	Sogeza hati iliyochaguliwa mbele
-1085	Sogeza hati iliyochaguliwa nyuma
+1084	Sogeza juu hati iliyochaguliwa
+1085	Sogeza chini hati iliyochaguliwa
 1086	Fungua Marekebisho ya EPUB ili uongeze, ubadilishe jina, uondoe au upange upya faili zake.
 1087	Kwanza chagua faili ya Marekebisho katika Kitabu.
 1088	Kigawa sehemu

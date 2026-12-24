@@ -19,7 +19,7 @@
 2419	PDF-opcioj
 2420	Antaŭpresa kontrolo
 2421	Antaŭa presita paĝo
-2422	Kalibro de presilo
+2422	Kalibrado de presilo
 2423	Presprofilo
 2424	Duobligi presprofilon
 2425	Eksporti presprofilon
@@ -178,7 +178,7 @@
 2578	Ĝisrandigo
 2579	Plenigi mankantan alternativan tekston el metadatumoj de bildo
 2580	Dorsa deŝovo horizontale
-2581	Kalibro de la dorsa flanko: presu provan folion, mezuru, kiom la dorsa flanko devias de la fronta, kaj enigu la kontraŭan distancon. Pozitivaj valoroj movas dekstren kaj malsupren, laŭ la presata dorsa flanko.
+2581	Kalibrado de la dorsa flanko: presu provan folion, mezuru, kiom la dorsa flanko devias de la fronta, kaj enigu la kontraŭan distancon. Pozitivaj valoroj movas dekstren kaj malsupren, laŭ la presata dorsa flanko.
 2582	Dorsa deŝovo vertikale
 2583	Bindorando
 2584	Enmeti malplenan linion inter alineoj
@@ -208,7 +208,7 @@
 2608	Konservi proporciojn de kovrilo
 2609	Adaptas la anstataŭan bildon al la teksta areo kun ĝiaj proporcioj; malŝaltite, la bildo plenigas la areon. La propra kovrilpaĝo de la libro presiĝas laŭ la stiloj de la libro.
 2610	Anstataŭa kovrilbildo
-2611	Dosiero PNG, JPEG, GIF aŭ WebP sur ĉi tiu komputilo, uzata nur en la presaĵo: la profilo konservas ĝian vojon, kaj la bildo estas kopiata nek en la projekton nek en la EPUB. Libra kovrilo en la laborspaco Publikigado ŝanĝas la propran kovrilon de la libro.
+2611	Dosiero PNG, JPEG, GIF aŭ WebP sur ĉi tiu komputilo, uzata nur en la presaĵo: la profilo konservas ĝian vojon, kaj la bildo estas kopiata nek en la projekton nek en la EPUB. Kovrilo de libro en la laborspaco Publikigado ŝanĝas la propran kovrilon de la libro.
 2612	Kovrilo
 2613	Ŝoviĝo por folio
 2614	Tranĉ- kaj faldmarkoj
@@ -247,7 +247,7 @@
 2647	Piednotoj
 2648	Intertitolo de notoj
 2649	Fronta deŝovo horizontale
-2650	Kalibro de presilo: movas la frontan flankon de ĉiu presata folio por kompensi la lokon, kien la presilo metas ĝin. Pozitivaj valoroj movas dekstren kaj malsupren.
+2650	Kalibrado de presilo: movas la frontan flankon de ĉiu presata folio por kompensi la lokon, kien la presilo metas ĝin. Pozitivaj valoroj movas dekstren kaj malsupren.
 2651	Fronta deŝovo vertikale
 2652	Romaj numeroj en la antaŭparto
 2653	Paĝoj horizontale

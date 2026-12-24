@@ -27,7 +27,7 @@
 1527	Kanun rubutu
 1528	Shigar da launin hexadecimal mai lambobi shida don kowane aiki.
 1529	Mahaɗai
-1530	Bayan shafi
+1530	Launin bayan shafi
 1531	Babban rubutu
 1532	An aiwatar da launukan littafi {0}; zane-zanen da za a aiwatar daga baya za su riƙe su.
 1533	An fitar da zane {0} zuwa {1}.
@@ -103,7 +103,7 @@
 1603	Zaɓi aƙalla salo ɗaya da za a shigo da shi.
 1604	Ba za a iya shigo da {0} ta wannan hanya ba; ƙara kwafi ko tsallake shi.
 1605	Aiwatar ko yi watsi da daftarorin {0} kafin maye gurbin salon a can.
-1606	Ba za a iya karanta laburaren salo ba: yana buƙatar maʼanoni masu ID na musamman da CSS mai goyon baya.
+1606	Ba za a iya karanta laburaren salo ba: yana buƙatar maʼanoni masu ID na musamman da CSS da ake goyon baya.
 1607	Dole laburaren salo ya yi amfani da hanya dabam da ta Asali, Gyararre, PDF ko fayil ɗin aikin.
 1608	Wannan BookProof yana karanta laburaren salo na siga 1, ba siga {0} ba.
 1609	Zaɓin ba shi da canje-canjen salon wuri da aka ƙirƙira da za a ɗaga. Da farko aiwatar da tsarin wuri.
@@ -127,7 +127,7 @@
 1627	Sabon jigo
 1628	Takardar salo
 1629	Haruffa na musamman…
-1630	Share tsara rubutu
+1630	Share tsarin rubutu
 1631	Launuka
 1632	Keɓance launuka
 1633	Yi amfani da launukan zane
@@ -178,7 +178,7 @@
 1678	An riga an cika wuraren umarnai masu jira ko ba a sanya su yanzu: {0}
 1679	Dole umarnin abun ciki ya kasance da shaidar ganewa.
 1680	Dole umarnin abun ciki ‘{0}’ ya kasance da maʼana a kundin umarnai.
-1681	Dole umarnin abun ciki “{0}” ya bayyana iyawar tushe mai goyon baya.
+1681	Dole umarnin abun ciki “{0}” ya bayyana iyawar tushe da ake goyon baya.
 1682	Umarnin abun ciki ‘{0}’ ba shi da mai sarrafawa don iyawar tushe da ake buƙata.
 1683	Farkon sunayen umarnai ‘{0}’ da ‘{1}’ sun hau kan juna.
 1684	Dole umarni ya kasance da shaidar ganewa.
@@ -265,7 +265,7 @@
 1765	Babu isharar da ke kaiwa wannan bayanin kula
 1766	Bayanin kula mara ishara
 1767	ba a jera daftarorin da ba a aiwatar ba
-1768	Bayanan kula da ake nunawa
+1768	Bayanan da ake nunawa
 1769	An nuna bayanan kula {0} cikin {1} · masu matsala: {2}
 1770	Masu matsala
 1771	Sauran

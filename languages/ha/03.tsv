@@ -23,7 +23,7 @@
 623	Font
 624	Haskaka tamburan XML / bakan CSS da suka dace
 625	Ginshiƙan shigar layi · Tab / Shift+Tab suna gyara daftari
-626	Daidaita gefe biyu
+626	Daidaita gefuna
 627	Monospace
 628	Duba rubutu mara salo
 629	Taswirar layuka ta zaɓi don wannan fayil. Danna ko yi amfani da maɓallan kibiya don zagayawa a layukan tushe ba tare da canza rubutu ba.
@@ -66,8 +66,8 @@
 666	Zuƙowa
 667	Dole wannan zaɓi ya kasance a cikin fayil ɗin XHTML ɗaya.
 668	Zanawa tana kunne: yi zane a koʼina a shafin da ke Zane. Sake zaɓar kayan aikin don zaɓar rubutu kamar yadda aka saba.
-669	Magogi yana kunne: danna wani zane a Zane ko ja a kan da yawa don goge su gaba ɗaya. Sake zaɓar magogin don tsayawa.
-670	Zanawa tana kashe; siginar tana zaɓar rubutu.
+669	Magogi yana kunne: danna wani zanen tawada a Zane ko ja a kan da yawa don goge su gaba ɗaya. Sake zaɓar magogin don tsayawa.
+670	Zanawa tana kashe; alamar linzami tana zaɓar rubutu.
 671	Babu zanen tawada a nan da za a goge.
 672	An ƙara zanen tawada ɗaya; littafin bai canza ba.
 673	An goge zanen tawada ɗaya.
@@ -142,7 +142,7 @@
 742	Nuni mai aiki. 
 743	 (mai aiki)
 744	Nuna fayil na yanzu a matsayin kod ɗin tushe.
-745	Yi samfotin littafin da tsarin haruffa da launuka masu goyon baya. Buɗe Kod ko Rabe don cikakken XHTML da CSS. Skript na littafin ba sa aiki a Zane.
+745	Yi samfotin littafin da tsarin haruffa da launukan da ake goyon baya. Buɗe Kod ko Rabe don cikakken XHTML da CSS. Skript na littafin ba sa aiki a Zane.
 746	 Da farko zaɓi fayil na HTML.
 747	Nuna Kod da Zane a haɗe don HTML na yanzu.
 748	Nunin {0}{1}
@@ -202,7 +202,7 @@
 802	An nuna {0} a tagarta. Mayar da ita yana dawo da ita nan.
 803	Babu takarda a tagarta dabam.
 804	Mayar da ita
-805	Ja zuwa kan tabobin takardu don mayar da takardar fanel
+805	Ja zuwa kan tabobin takardu don mayar da takardar zuwa fanel
 806	Zaɓi takardar littafi da ke buɗe don ware ta.
 807	{0} · {1}{2} · an zaɓi wurin
 808	Wannan ɓangare ba shi da yanki da ake gani a Zane. Yi amfani da Kod don duba tushensa.

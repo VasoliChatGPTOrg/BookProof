@@ -67,7 +67,7 @@
 3967	Ripoti ya ukaguzi wa ulinganisho
 3968	Badiliko {0} limerukwa; linabaki bila kukaguliwa na vitabu havijabadilika.
 3969	Badiliko lililochaguliwa halina uamuzi wa kufuta.
-3970	Badiliko {0} halijatatuliwa tena; vitabu vinahifadhi kila uhariri.
+3970	Badiliko {0} limerudi kuwa halijatatuliwa; vitabu vinahifadhi kila uhariri.
 3971	Chagua badiliko moja au zaidi katika orodha ya Mabadiliko; Ctrl au Shift huongeza kwenye uteuzi.
 3972	Fungua vitabu vyote viwili na uache ulinganisho umalizike kabla ya kusafirisha ripoti ya ukaguzi.
 3973	Taipografia sawa
@@ -109,7 +109,7 @@
 4009	Hariri CSS
 4010	Kitabu kizima
 4011	Mawanda ya chanzo
-4012	Tekeleza chaguo
+4012	Tekeleza teule
 4013	Tekeleza zote
 4014	Hariri Yaliyomo
 4015	Mfuatano wa usomaji
@@ -168,7 +168,7 @@
 4068	Maandishi mbadala
 4069	Mpangilio
 4070	Nenda kwenye rejeleo
-4071	Weka namba upya
+4071	Weka nambari upya
 4072	Hariri rejeleo
 4073	Hariri kiungo
 4074	Fungua lengwa
@@ -213,7 +213,7 @@
 4113	Safu mlalo ya kwanza: {0}
 4114	Tumia safu mlalo ya kwanza kama vichwa vya safu wima
 4115	Safu mlalo: {0} × safu wima: {1}
-4116	Maandishi yaliyochaguliwa huunganishwa na lengwa ulilochagua kwa rejeleo la ndani la kulinganisha njia; maandishi yenyewe hayabadiliki.
+4116	Maandishi yaliyochaguliwa huunganishwa na lengwa ulilochagua kwa rejeleo la ndani lenye njia husianifu; maandishi yenyewe hayabadiliki.
 4117	Lengwa
 4118	{0} — {1}
 4119	Futa safu wima ya jedwali
@@ -223,9 +223,9 @@
 4123	Lebo ya kiungo cha kurudi
 4124	Maandishi ya tanbihi
 4125	Unda au uhariri kwa pamoja rejeleo la dokezo, maandishi yake na viungo vyake vya kurudi. Rasimu halali zinazosubiri hutekelezwa kwanza kama hatua tofauti ya Tendua. Umbizo la ndani ya mstari na ID zilizopo huhifadhiwa.
-4126	Namba hufuata mfuatano wa usomaji; dokezo linalorejelewa mara kadhaa hubaki na namba moja na viungo vyake vya kurudi huionyesha. Ondoa alama ya safu mlalo ili uhifadhi lebo yake. Alama zisizo na tarakimu hazibadilishwi kamwe.
+4126	Nambari hufuata mfuatano wa usomaji; dokezo linalorejelewa mara kadhaa hubaki na nambari moja na viungo vyake vya kurudi huionyesha. Ondoa alama ya safu mlalo ili uhifadhi lebo yake. Alama zisizo na tarakimu hazibadilishwi kamwe.
 4127	{0}: {1} → {2} (viungo vya kurudi: {3})
-4128	Marejeleo yenye namba katika mfuatano wa usomaji: {0}; lebo zinazobadilika: {1}.
+4128	Marejeleo yenye nambari katika mfuatano wa usomaji: {0}; lebo zinazobadilika: {1}.
 4129	Lebo ya rejeleo
 4130	Rejeleo: {0} · Dokezo: {1} · Marejeleo yanayoingia: {2}
 4131	Maandishi mbadala (acha tupu kwa picha ya mapambo)
@@ -252,13 +252,13 @@
 4152	Wasifu wa uthibitishaji unaotumika hauruhusu vipengele au atributi zinazohitajika kwa tanbihi hii.
 4153	Wasifu wa uthibitishaji unaotumika hauruhusu vipengele vya picha vyenye atributi za chanzo na maandishi mbadala.
 4154	Wasifu unaotumika hauruhusu vipengele au atributi zinazohitajika kwa alama hii ya ukurasa.
-4155	Weka namba upya
+4155	Weka nambari upya
 4156	Nanga
 4157	Rejeleo mtambuko
 4158	Upangiliaji wa picha
 4159	Kiingizo cha faharasa
 4160	Unganisha seli
-4161	Weka namba upya za tanbihi
+4161	Weka upya nambari za tanbihi
 4162	Gawa seli
 4163	Jedwali kutoka ubao wa kunakili
 4164	Maelezo mafupi
@@ -291,7 +291,7 @@
 4191	Mahali hapa hapapatikani katika rasimu ya sasa ya {0}. Sahihisha au utekeleze rasimu.
 4192	Mahali penye alama
 4193	Inasoma faharasa…
-4194	Faharasa katika {1} ni ya kisasa. Viingizo: {0}.
+4194	Faharasa katika {1} imesasishwa. Viingizo: {0}.
 4195	Viingizo vya faharasa
 4196	Kitabu hakina istilahi ya faharasa yenye alama. Tia istilahi alama kwanza kwa Tia alama ya faharasa.
 4197	Ungependa kuondoa rejeleo {0}? Ndilo rejeleo la mwisho la dokezo lake, kwa hiyo maandishi ya dokezo katika {1} yatafutwa pia: “{2}”. Tendua hurejesha yote mawili.

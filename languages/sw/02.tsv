@@ -7,20 +7,20 @@
 307	Sintaksia ya XHTML
 308	Sintaksia ya XML
 309	{0} Mstari {1}, nafasi {2}.
-310	Tagi ya kufungua ‘{0}’ kwenye mstari {1} nafasi {2} hailingani na tagi ya kufunga ya ‘{3}’.
+310	Tagi ya kufungua “{0}” kwenye mstari {1} nafasi {2} hailingani na tagi ya kufunga ya “{3}”.
 311	Faili imeisha bila kutarajiwa. Vipengele vifuatavyo havijafungwa: {0}.
 312	Faili imeisha bila kutarajiwa wakati wa kuchanganua {0}.
-313	‘{0}’ ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni ‘{1}’ au ‘{2}’.
-314	‘{0}’ ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni ‘{1}’.
-315	‘{0}’ ni tokeni isiyotarajiwa. Nafasi tupu inatarajiwa.
-316	‘{0}’, thamani ya heksadesimali {1}, ni herufi batili ya atributi.
-317	‘{0}’, thamani ya heksadesimali {1}, ni herufi batili.
-318	Jina haliwezi kuanza na herufi ‘{0}’, thamani ya heksadesimali {1}.
-319	Herufi ‘{0}’, thamani ya heksadesimali {1}, haiwezi kuwemo katika jina.
-320	‘]]>’ hairuhusiwi katika data ya herufi.
-321	‘{0}’ ni jina la atributi lililorudiwa.
-322	‘{0}’ ni kiambishi awali kisichotamkwa.
-323	Rejeleo la huluki isiyotamkwa ‘{0}’.
+313	“{0}” ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni “{1}” au “{2}”.
+314	“{0}” ni tokeni isiyotarajiwa. Tokeni inayotarajiwa ni “{1}”.
+315	“{0}” ni tokeni isiyotarajiwa. Nafasi tupu inatarajiwa.
+316	“{0}”, thamani ya heksadesimali {1}, ni herufi batili ya atributi.
+317	“{0}”, thamani ya heksadesimali {1}, ni herufi batili.
+318	Jina haliwezi kuanza na herufi “{0}”, thamani ya heksadesimali {1}.
+319	Herufi “{0}”, thamani ya heksadesimali {1}, haiwezi kuwemo katika jina.
+320	“]]>” hairuhusiwi katika data ya herufi.
+321	“{0}” ni jina la atributi lililorudiwa.
+322	“{0}” ni kiambishi awali kisichotamkwa.
+323	Rejeleo la huluki isiyotamkwa “{0}”.
 324	Hitilafu imetokea wakati wa kuchanganua EntityName.
 325	Sintaksia batili ya rejeleo la huluki la nambari ya heksadesimali.
 326	Sintaksia batili ya rejeleo la huluki la nambari ya desimali.
@@ -29,31 +29,31 @@
 329	Data katika kiwango cha mzizi ni batili.
 330	Tagi ya kufunga isiyotarajiwa.
 331	Kuna mfuatano wa herufi usiofungwa.
-332	Maoni ya XML hayawezi kuwa na ‘--’, na ‘-’ haiwezi kuwa herufi ya mwisho.
+332	Maoni ya XML hayawezi kuwa na “--”, na “-” haiwezi kuwa herufi ya mwisho.
 333	Tamko la XML lisilotarajiwa. Tamko la XML lazima liwe nodi ya kwanza katika hati, na hakuna nafasi tupu inayoruhusiwa kabla yake.
 334	Kwa sababu za usalama DTD imepigwa marufuku katika hati hii ya XML. Ili kuwezesha uchakataji wa DTD, weka sifa DtdProcessing ya XmlReaderSettings kuwa Parse na upitishe mipangilio hiyo kwa mbinu XmlReader.Create.
 335	Herufi batili katika usimbaji uliotajwa.
 336	Tamko batili la nafasi ya majina.
-337	Nambari ya toleo ‘{0}’ ni batili.
-338	Programu haiwezi kufikia faili ‘{0}’ kwa sababu inatumiwa na programu nyingine.
-339	Faili ‘{0}’ haikupatikana.
-340	Sehemu ya njia ‘{0}’ haikupatikana.
-341	Ufikiaji wa njia ‘{0}’ umekataliwa.
-342	Faili ‘{0}’ tayari ipo.
-343	Njia ‘{0}’ ni ndefu mno, au sehemu ya njia iliyotajwa ni ndefu mno.
-344	Mfumo wa faili ni wa kusoma tu: ‘{0}’
-345	Hakuna nafasi ya kutosha kwenye diski kwa ajili ya ‘{0}’.
+337	Nambari ya toleo “{0}” ni batili.
+338	Programu haiwezi kufikia faili “{0}” kwa sababu inatumiwa na programu nyingine.
+339	Faili “{0}” haikupatikana.
+340	Sehemu ya njia “{0}” haikupatikana.
+341	Ufikiaji wa njia “{0}” umekataliwa.
+342	Faili “{0}” tayari ipo.
+343	Njia “{0}” ni ndefu mno, au sehemu ya njia iliyotajwa ni ndefu mno.
+344	Mfumo wa faili ni wa kusoma tu: “{0}”
+345	Hakuna nafasi ya kutosha kwenye diski kwa ajili ya “{0}”.
 346	Hakuna nafasi ya kutosha kwenye diski.
 347	Haiwezekani kusoma kupita mwisho wa mtiririko.
 348	Kijajuu cha faili ya ndani kimeharibika.
 349	Rekodi ya End of Central Directory haikupatikana.
 350	Jumla ya ukaguzi ya CRC32 ya data iliyotolewa hailingani na thamani inayotarajiwa kutoka kwenye kumbukumbu ya faili.
 351	Ingizo la kumbukumbu ya faili lilibanwa kwa mbinu ya ubanaji isiyotumika.
-352	Ruwaza batili ‘{0}’ kwenye nafasi {1}. {2}
+352	Ruwaza batili “{0}” kwenye nafasi {1}. {2}
 353	Alama za ) hazitoshi.
 354	Alama za ) ni nyingi mno.
-355	Kihesabishi ‘{0}’ hakifuati chochote.
-356	Kihesabishi cha ndani ‘{0}’.
+355	Kihesabishi “{0}” hakifuati chochote.
+356	Kihesabishi cha ndani “{0}”.
 357	Seti ya [] haijafungwa.
 358	Masafa [x-y] yako kwa mpangilio wa kinyume.
 359	Haiwezekani kujumuisha klasi \\{0} katika masafa ya herufi.
@@ -62,13 +62,13 @@
 362	\\ batili mwishoni mwa ruwaza.
 363	Mfuatano wa kuepuka \\{0} hautambuliki.
 364	Tarakimu za heksadesimali hazitoshi au ni batili.
-365	Sifa isiyojulikana ‘{0}’.
+365	Sifa isiyojulikana “{0}”.
 366	Rejeleo la nambari ya kikundi kisichofafanuliwa {0}.
-367	Rejeleo la jina la kikundi kisichofafanuliwa ‘{0}’.
+367	Rejeleo la jina la kikundi kisichofafanuliwa “{0}”.
 368	Jina batili la kikundi: majina ya vikundi lazima yaanze na herufi ya neno.
 369	Muundo wa kikundi hautambuliki.
 370	Injini ya Regex imeishiwa na muda ilipokuwa ikijaribu kulinganisha ruwaza na maandishi yaliyotolewa. Hili linaweza kutokea kwa sababu nyingi, zikiwemo maandishi makubwa sana au kurudi nyuma kupita kiasi kunakosababishwa na vihesabishi vya ndani, marejeleo ya nyuma na mambo mengine.
-371	Haiwezekani kutafsiri baiti {0} kwenye faharasa {1} kutoka ukurasa wa msimbo uliotajwa kwenda Unicode.
+371	Haiwezekani kutafsiri baiti {0} kwenye nafasi {1} kutoka ukurasa wa msimbo uliotajwa kwenda Unicode.
 372	Imeripotiwa na mfumo: {0}
 373	Central Directory imeharibika.
 374	Idadi ya maingizo inayotarajiwa katika End Of Central Directory hailingani na idadi ya maingizo katika Central Directory.
@@ -77,8 +77,8 @@
 377	Nenosiri linahitajika kwa maingizo yaliyosimbwa kwa njia fiche.
 378	Ulinganisho
 379	Rudi kwenye kihariri
-380	Njia 2
-381	Njia 3
+380	Pande 2
+381	Pande 3
 382	Vyanzo
 383	Ukaguzi wa mkupuo
 384	Chagua faili…
@@ -224,9 +224,9 @@
 524	herufi kubwa/ndogo tofauti
 525	umbo la neno
 526	herufi nyingine
-527	{0} · {1} · maneno makuu: {2}
+527	{0} · {1} · vidahizo: {2}
 528	{0} — haiwezi kusomwa: {1}
-529	Kamusi “{0}” imeongezwa (maneno makuu: {1}).
+529	Kamusi “{0}” imeongezwa (vidahizo: {1}).
 530	{0} imeondolewa kwenye orodha ya kamusi; faili zake hazikuguswa.
 531	Kamusi iliyochaguliwa imebadilika. Kagua orodha iliyosasishwa kisha ujaribu tena.
 532	Orodha ya kamusi haikuweza kuhifadhiwa.
@@ -269,7 +269,7 @@
 569	Tazama rejeleo la picha la {0} katika Msimbo.
 570	Ukurasa huu hauna maandishi au picha ya kuwekea wino.
 571	Wino kwenye ukurasa
-572	Haiwezi kuonyesha {0}.
+572	Haiwezekani kuonyesha {0}.
 573	Fungua kipengele cha <{0}> katika Msimbo ili uone maudhui yake.
 574	Maandishi ya aya
 575	Masafa ya umbizo la moja kwa moja: {0}

@@ -96,7 +96,7 @@
 1296	Nerompebla streketo
 1297	Nedeviga dividstreko
 1298	Ornamo
-1299	Malpliigi {0}
+1299	Malpliigi: {0}
 1300	Forigi {0}
 1301	Rekta formatigo aplikita al la elektitaj alineoj.
 1302	Elektitaj alineoj: {0}. Nur markitaj ecoj ŝanĝiĝas. Nemarkitaj ecoj kaj komunaj nomitaj stiloj retenas siajn valorojn. Enigu CSS-longojn kun unuoj, kie tio necesas.
@@ -108,7 +108,7 @@
 1308	Ekzistantaj stiloj retenas sian semantikan markon. Kreu novan stilon por elekti alian markon.
 1309	Tiparfamilio
 1310	Grando (em, pt, px, %)
-1311	Ŝvebu por antaŭrigardi · Klaku por apliki
+1311	Montru per la muso por antaŭrigardi · Klaku por apliki
 1312	Angulaj citiloj
 1313	Intertitolo
 1314	Kolormarko
@@ -118,7 +118,7 @@
 1318	Rozkolora
 1319	Flava
 1320	{0}\n\nIdentigilo: {1}\nKlaso: {2}
-1321	Pliigi {0}
+1321	Pliigi: {0}
 1322	Rekta enlinia formatigo forigita en la aktiva malneto.
 1323	Enlinia formatigo kopiita. Elektu la celan tekston kaj uzu Apliki kopiitan enlinian formatigon.
 1324	Enlinia formatigo ĝisdatigita en la komuna malneto. Malfari disponeblas; apliku por enskribi en la revizion.
@@ -141,7 +141,7 @@
 1341	{0} estis ĝisdatigita laŭ la elektaĵo. Sendependa loka formatigo restas. Malfari disponeblas.
 1342	 · neniu nomita klaso
 1343	Neniu alineo elektita.
-1344	La libro havas neniujn neuzatajn uzantajn stilojn.
+1344	La libro havas neniujn neuzatajn stilojn de la uzanto.
 1345	Ligendaj vortoj, apartigitaj per komoj
 1346	NFC · Kunmeti signojn
 1347	NFD · Malkunmeti signojn

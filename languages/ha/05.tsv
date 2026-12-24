@@ -108,7 +108,7 @@
 1308	Salailai da ke akwai suna riƙe da tambarinsu na maʼana. Ƙirƙiri sabon salo don zaɓar wani tambari.
 1309	Dangin font
 1310	Girma (em, pt, px, %)
-1311	Ɗora siginar don samfoti · Danna don aiwatarwa
+1311	Ɗora alamar linzami don samfoti · Danna don aiwatarwa
 1312	Alamomin zance « »
 1313	Kan rubutu
 1314	Haskakawa
@@ -142,7 +142,7 @@
 1342	 · babu aji mai suna
 1343	Ba a zaɓi sakin layi ba.
 1344	Littafin ba shi da salailan mai amfani da ba a amfani da su.
-1345	Kalmomin da za a haɗa, raba su da wakafi
+1345	Kalmomin da za a haɗa, raba su da waƙafi
 1346	NFC · Haɗa haruffa da alamominsu
 1347	NFD · Raba haruffa da alamominsu
 1348	Haɗa alamomin haruffa da suka rabu (NFC)
@@ -222,8 +222,8 @@
 1422	{0} · sakin layukan da aka zaɓa: {1}
 1423	Rubutun da aka zaɓa
 1424	[ɓoyayyen karan ɗori]
-1425	Tazara a baya
-1426	Tazara a gaba
+1425	Tazara bayan
+1426	Tazara kafin
 1427	An ƙirƙiri salo {0} mai zaɓa {1}; aiwatar da shi daga tarin.
 1428	Halayen da wannan salo ya bayyana: {0}. Waɗanda aka gada daga littafin: {1}.
 1429	Sabon salo {0} yana farawa daga {1}. Yi wa halayen wuri da zai ƙunsa alama; sakin layukan da aka zaɓa da sauran salailai ba su canza ba.
@@ -232,7 +232,7 @@
 1432	Ƙara
 1433	{0} — ya yi karo da {1}
 1434	Ƙara a matsayin kwafi
-1435	Ana tantance kowace maʼana kafin a canza komai. Maʼanonin da suka yi karo suna farawa a matsayin kwafi masu sabon aji, don haka salailai da ke akwai suna zama; Maye gurbi yana riƙe da ajin da ke akwai da isharorinsa. Shigowar mataki ɗaya ne na Warware.
+1435	Ana tantance kowace maʼana kafin a canza komai. Maʼanonin da suka yi karo suna farawa a matsayin kwafi masu sabon aji, don haka salailai da ke akwai suna zama; Maye gurbi yana riƙe da ajin da ke akwai da isharorinsa. Shigo da su mataki ɗaya ne na Warware.
 1436	Maye gurbin maʼanar da ke akwai
 1437	Tsallake
 1438	Wuraren amfani da {0}
@@ -286,7 +286,7 @@
 1486	Sabunta salon tarayya {0} ({1}) daga sakin layuka {2} da aka zaɓa. Yawan ɓangarorin littafin da ke amfani da shi: {3}. Halayen wuri da aka yi wa alama kaɗai ake ɗagawa zuwa salon; filaye gauraye suna buƙatar ƙima ta kai-tsaye. Sauye-sauyen wuri masu zaman kansu suna zama. Soke yana barin littafin yadda yake.
 1487	Littafin ya canza yayin da amfanin salo yake buɗe; sake buɗe Amfanin salo.
 1488	Sakin layukan da ke amfani da {0}: {1}
-1489	Yana ƙidaya kowane ɓangare na tabbataccen littafin da ke ɗauke da ajin kowane salo, har da amfani a cikin layi da ɓangarori masu azuzuwa da yawa. Sakin layi mara ajin salo yana amfani da tsohon salon tambarinsa.
+1489	Yana ƙidaya kowane ɓangare na tabbataccen littafin da ke ɗauke da ajin kowane salo, har da amfani a cikin layi da ɓangarori masu azuzuwa da yawa. Sakin layi mara ajin salo yana amfani da salon tambarinsa na tsoho.
 1490	Ba a amfani da wannan salo a littafin.
 1491	{0} — amfani: {1}
 1492	An buɗe wurin amfani da salon a {0}, sakin layi {1}.
@@ -296,5 +296,5 @@
 1496	An haɗa salailai {0} cikin {1}; isharorin da suka koma: {2}, kuma Warware yana maido da su.
 1497	Hukuncin ɗanɗano\nSalo mai suna yana sa littafinku ya kasance iri ɗaya.
 1498	{0} → {1} · {2}
-1499	Canje-canje suna aiki ne kawai bayan Samfoti da Aiwatar. Zaɓi harshe don alamomin zance, haɗa kalmomi da ƙaʼidodin OCR; rubutun da aka yi wa alamar wani harshe ba ya canzawa. Rubutu mara alama yana amfani da harshen da aka zaɓa. Turanci, Sabiyanci, Jamusanci da Faransanci suna da tsoffin alʼadun alamomin zance. Ana kare kod, isharori da tambura.
+1499	Canje-canje suna aiki ne kawai bayan Samfoti da Aiwatar. Zaɓi harshe don alamomin zance, haɗa kalmomi da ƙaʼidodin OCR; rubutun da aka yi wa alamar wani harshe ba ya canzawa. Rubutu mara alama yana amfani da harshen da aka zaɓa. Turanci, Sabiyanci, Jamusanci da Faransanci suna da alʼadun alamomin zance na tsoho. Ana kare kod, isharori da tambura.
 1500	Alamar harshe

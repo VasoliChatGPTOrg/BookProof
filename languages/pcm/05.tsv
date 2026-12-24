@@ -4,9 +4,9 @@
 1204	Validate for {0:u} · Project version wey we check {1} · Export from version {2}
 1205	Di validation result of wetin don apply don old.
 1206	Error: {0} · Warning: {1}
-1207	BookProof validation report
-1208	Validate EPUB
-1209	Edit validation profile…
+1207	Validation report of BookProof
+1208	Validate di EPUB
+1209	Edit di validation profile…
 1210	Open di validation problem wey dey bifor for di list
 1211	Open di next validation problem for di list
 1212	No validation problem dey di list. Run Validation or choose anoda severity or category.
@@ -22,11 +22,11 @@
 1222	Apply inline formatting wey you copy
 1223	Bold
 1224	Book theme dem
-1225	Clear direct inline formatting
-1226	Copy inline formatting
+1225	Clear di direct inline formatting
+1226	Copy di inline formatting
 1227	First copy inline formatting from text cursor or from wetin you select.
-1228	Create named style
-1229	Delete style
+1228	Create new named style
+1229	Delete dis style
 1230	Put nonbreaking space
 1231	Put optional soft hyphen
 1232	Italic
@@ -46,18 +46,18 @@
 1246	First select revision paragraph wey you fit edit.
 1247	First select text to format.
 1248	Optional soft hyphen don enta di draft.
-1249	Strikethrough
+1249	Line cross di text
 1250	Typography correction dem
 1251	Underline
 1252	Update style from wetin you select
 1253	Apply style: {0}
-1254	Apply optimization
+1254	Apply di optimization
 1255	Apply property: {0}
 1256	Apply to paragraph dem wey you select
 1257	Apply correction dem wey you don review
 1258	Use nonbreaking space hold di word dem wey you set to di next word
 1259	Field wey empty dey inherit from di book. Inline declaration wey don dey and !important rule fit override named style.
-1260	Design name
+1260	Name of design
 1261	Burgundy
 1262	Classic ink
 1263	Forest
@@ -84,7 +84,7 @@
 1284	Gray
 1285	Inline formatting wey you copy don apply to di draft text wey you select.
 1286	Create style
-1287	Create book design
+1287	Create design for book
 1288	Create style from wetin you select
 1289	Em dash
 1290	En dash
@@ -93,7 +93,7 @@
 1293	Hyphen
 1294	Hyphen-minus
 1295	Minus sign
-1296	Non-breaking hyphen
+1296	Hyphen wey no dey break
 1297	Soft hyphen
 1298	Decoration
 1299	Reduce {0}
@@ -107,18 +107,18 @@
 1307	English curly quotation mark
 1308	Style wey don dey go keep im semantic tag. Create new style to choose different tag.
 1309	Font family
-1310	Size (em, pt, px, %)
+1310	How big (em, pt, px, %)
 1311	Put mouse ontop to see am first · Click to apply am
 1312	Guillemet dem
 1313	Heading
 1314	Highlight
 1315	Blue
 1316	Green
-1317	No highlight
+1317	Without highlight
 1318	Pink
 1319	Yellow
 1320	{0}\n\nID: {1}\nClass: {2}
-1321	Increase {0}
+1321	Add to {0}
 1322	Direct inline formatting don clear for di draft wey dey active.
 1323	Inline formatting don copy. Select di oda text and choose Apply inline formatting wey you copy.
 1324	Inline formatting don update for di draft wey di view dem share. You fit Undo am; apply am make e enta di book.
@@ -127,19 +127,19 @@
 1327	[you no fit see am]
 1328	Join line wey be like say na OCR break am
 1329	Keep di tag wey dey
-1330	Left indent
+1330	Indent for left
 1331	We don change di space between line for di paragraph dem wey you select · Undo go bring am back
 1332	Double
 1333	Single
 1334	Low/high quotation mark
 1335	Manage style dem
-1336	Mixed
-1337	{0} — mixed: {1}
+1336	E mix
+1337	{0} — e mix: {1}
 1338	Change {0}…
 1339	Change style
 1340	We don delete di named style wey nobody dey use. You fit Undo am.
 1341	We don update {0} from wetin you select. Local formatting wey stand on im own still dey. You fit Undo am.
-1342	 · no named class
+1342	 · e no get named class
 1343	You no select any paragraph.
 1344	Di book no get user style wey nobody dey use.
 1345	Word dem to hold, put comma between dem
@@ -157,7 +157,7 @@
 1357	Join generated formatting together
 1358	Whole EPUB
 1359	See first how we go clean generated style for di scope wey you choose. We dey keep author style, meaning and text. We dey skip case wey we no sure of. Refactor mode dey propose named style and e must always ask make you approve.
-1360	Optimization mode
+1360	How to optimize
 1361	Style optimization preview dey prepare…
 1362	Review di exact source change dem wey we propose. If you cancel, di revision no go change. Apply dey write evritin one time; Undo go bring di revision wey dey bifor back.
 1363	Refactor suggestion dem
@@ -170,7 +170,7 @@
 1370	Di paragraph change no fit apply: {0}
 1371	Paragraph style don apply · CSS wey you fit use again · You fit Undo am
 1372	Paragraph style dem
-1373	Paragraph tag
+1373	Tag of paragraph
 1374	We don change di tag of di paragraph dem wey you select · Undo go bring am back
 1375	Correction preview dey prepare…
 1376	See correction dem first
@@ -180,15 +180,15 @@
 1380	{0} … {1}   {2}
 1381	Quotation mark dem don enta.
 1382	How to quote
-1383	English double
-1384	English single
+1383	Double for English
+1384	Single for English
 1385	Guillemet dem
 1386	Low-high (Central Europe)
 1387	Low-high (Serbian, German)
 1388	Guillemet dem wey turn
 1389	Single guillemet dem
-1390	Straight double
-1391	Straight single
+1390	Double wey straight
+1391	Single wey straight
 1392	Use as di language dey do am
 1393	Comot optional hyphen dem
 1394	Comot optional soft hyphen dem
@@ -204,17 +204,17 @@
 1404	Book design dem
 1405	Create style from wetin you select
 1406	Default
-1407	Export style library
-1408	Import style library
+1407	Export di style library
+1408	Import one style library
 1409	Join similar style dem
 1410	More style
 1411	More book design
 1412	Red
 1413	Comot unused style dem
-1414	Replace style
-1415	Right indent
+1414	Replace dis style
+1415	Indent for right
 1416	Save dis design as theme…
-1417	Save style
+1417	Save dis style
 1418	Style don save: {0} · {1} · CSS wey you fit use again
 1419	Select paragraph for Design or put di Code cursor inside one.
 1420	First select paragraph for di source wey dey active.
@@ -246,14 +246,14 @@
 1446	No stylesheet of di book define dis class.
 1447	Di style catalog no get style for dis class, so you go edit am for im stylesheet.
 1448	No element carry dis class, so e no get effect to show.
-1449	Open rule
+1449	Open di rule
 1450	We don open {0} from di list of class dem.
 1451	{0} get error or e don change since we read di class dem, so we no open anytin.
 1452	{0} · {1} · {2} · {3}:{4}
 1453	We dey read di class dem of di book…
 1454	{0} · use: {1} · document: {2}
 1455	{0} · {1}:{2}
-1456	{0} · {1}:{2} · inside {3}
+1456	{0} · {1}:{2} · e dey inside {3}
 1457	Rule dem wey name di class
 1458	Export am
 1459	Definition wey you tick dey write wit dia selector, unit and CSS value enta library wey get version and wey oda book fit import. Di book no dey change.
@@ -265,13 +265,13 @@
 1465	Style wey go remain
 1466	Name
 1467	Dis book neva use am.
-1468	Book CSS
+1468	CSS of book
 1469	Style wey come wit am
 1470	Direct formatting
 1471	Named style
 1472	Nobody define am
 1473	{0} ¶
-1474	Style preview
+1474	Preview of style
 1475	We don change name of di style to {0}; im selector {1} no change.
 1476	We don replace {0} reference of {1} wit {2}; Undo go bring dem back.
 1477	Replace am
@@ -279,7 +279,7 @@
 1479	Na only di class of di style wey you choose dey change for each element wey match. Oda class, inline style and local override go stay, and di replacement na one Undo step.
 1480	Element dem wey match
 1481	We keep am: {0} · paragraph {1} · <{2}> {3} (di replacement style need anoda tag)
-1482	Replace style
+1482	Replace dis style
 1483	{0} reference go change; {1} go stay.
 1484	Wit style
 1485	{0} (di style wey dey now dey use {1})

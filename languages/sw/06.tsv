@@ -7,7 +7,7 @@
 1507	Kitone
 1508	Nambari ya msimbo ya Unicode
 1509	Alama ya hakimiliki
-1510	Nukta za kuachia
+1510	Alama ya dukuduku
 1511	Omega kubwa ya Kigiriki
 1512	Alama ya aya
 1513	Mshale wa kulia
@@ -29,7 +29,7 @@
 1529	Viungo
 1530	Mandharinyuma ya ukurasa
 1531	Maandishi makuu
-1532	Rangi za kitabu {0} zimetekelezwa; sanifu zitakazotekelezwa baadaye zitaziacha.
+1532	Rangi za kitabu {0} zimetekelezwa; usanifu utakaotekelezwa baadaye hautazibadilisha.
 1533	Usanifu {0} umesafirishwa kwenda {1}.
 1534	“{0}” tayari inatumika, kwa hiyo usanifu unaletwa kama “{1}”.
 1535	Faili haina paleti.
@@ -131,9 +131,9 @@
 1631	Rangi
 1632	Geuza rangi kukufaa
 1633	Tumia rangi za usanifu
-1634	Herufi za kuchanganya
+1634	Herufi zinazochanganya
 1635	Kisirili → Kilatini
-1636	Ondoa ugawaji wa maneno
+1636	Ondoa vistariungio
 1637	Kilatini → Kisirili
 1638	Ligatura
 1639	Alama za kunukuu
@@ -166,21 +166,21 @@
 1666	Kigawa ukurasa
 1667	Kihesabu cha orodha hii kinazidi masafa ya nambari kamili yanayotumika. Kagua nambari zake katika Msimbo.
 1668	ID ya moduli inahitajika.
-1669	Moduli ‘{0}’ imesajiliwa mara mbili.
+1669	Moduli “{0}” imesajiliwa mara mbili.
 1670	Mzunguko wa utegemezi wa moduli: {0}.
-1671	Moduli ‘{0}’ ina ID ya utegemezi iliyo tupu au iliyorudiwa.
-1672	Moduli ‘{0}’ ina ID ya uwezo iliyo tupu au iliyorudiwa.
-1673	Moduli ‘{0}’ inahitaji moduli iliyozimwa ‘{1}’.
-1674	Sajili kila mshiriki wa ‘{0}’ kwa upeo tofauti kwa kila mwonekano wa hati.
-1675	Moduli ‘{0}’ inahitaji moduli isiyopo ‘{1}’.
+1671	Moduli “{0}” ina ID ya utegemezi iliyo tupu au iliyorudiwa.
+1672	Moduli “{0}” ina ID ya uwezo iliyo tupu au iliyorudiwa.
+1673	Moduli “{0}” inahitaji moduli iliyozimwa “{1}”.
+1674	Sajili kila mshiriki wa “{0}” kwa upeo tofauti kwa kila mwonekano wa hati.
+1675	Moduli “{0}” inahitaji moduli isiyopo “{1}”.
 1676	Amri hazina vishughulikiaji: {0}
 1677	Amri imerudiwa: {0}
-1678	Nafasi za amri zinazosubiri tayari zimetekelezwa au hazijawekwa tena: {0}
+1678	Nafasi za amri zinazosubiri tayari zimetekelezwa au hazipo tena: {0}
 1679	Amri ya maudhui lazima iwe na kitambulisho.
-1680	Amri ya maudhui ‘{0}’ lazima iwe na ufafanuzi katika katalogi ya amri.
+1680	Amri ya maudhui “{0}” lazima iwe na ufafanuzi katika katalogi ya amri.
 1681	Amri ya maudhui “{0}” lazima itaje uwezo wa chanzo unaotumika.
-1682	Amri ya maudhui ‘{0}’ haina kishughulikiaji cha uwezo wa chanzo unaohitajika.
-1683	Viambishi awali vya amri ‘{0}’ na ‘{1}’ vinapishana.
+1682	Amri ya maudhui “{0}” haina kishughulikiaji cha uwezo wa chanzo unaohitajika.
+1683	Viambishi awali vya amri “{0}” na “{1}” vinapishana.
 1684	Amri lazima iwe na kitambulisho.
 1685	Ufafanuzi wa amri unarudia ID au njia ya mkato: {0}
 1686	Moduli inaweka amri “{0}” kwenye “{1}”, lakini amri au eneo hilo halijulikani.
@@ -196,7 +196,7 @@
 1696	 · bloku {0}, maandishi {1}
 1697	{0} · {1} · {2}:{3} · {4}
 1698	Chaguo za utafutaji
-1699	Ulinganifu halisi huzingatia herufi kamili za Unicode. Neno zima huchukulia herufi, alama, nambari na mstari chini za Unicode kuwa herufi za neno. Regex hutumia ulinganifu wa .NET wa UTF-16 usiotegemea utamaduni, wenye nanga za mistari mingi, bila nukta kulingana na mistari mipya, na kikomo cha muda cha ms {0}. Hakuna uondoaji wa alama za herufi wala usanifishaji unaofanywa. Mabadiliko hutumia kichujio chake cha dondoo kisichozingatia herufi kubwa/ndogo.
+1699	Ulinganifu halisi huzingatia herufi kamili za Unicode. Neno zima huchukulia herufi, alama, nambari na mstari chini za Unicode kuwa herufi za neno. Regex hutumia ulinganifu wa .NET wa UTF-16 usiotegemea utamaduni, wenye nanga za mistari mingi, ambamo nukta hailingani na mstari mpya, na wenye kikomo cha muda cha ms {0}. Hakuna uondoaji wa alama za herufi wala usanifishaji unaofanywa. Mabadiliko hutumia kichujio chake cha dondoo kisichozingatia herufi kubwa/ndogo.
 1700	chanzo ghafi pamoja na rasimu · hufungua Msimbo
 1701	Chanzo ghafi
 1702	maandishi ya usahihishaji yaliyoonyeshwa kutoka vyanzo/rasimu halali · hufungua kihariri kinachotumika (masafa ya Msimbo yanaweza kujumuisha msimbo wa tagi)

@@ -6,7 +6,7 @@
 4206	Ubao wa kunakili hauna jedwali wala maandishi yaliyotenganishwa kwa vichupo.
 4207	Jedwali lililonakiliwa lina seli zilizounganishwa; nakili jedwali lisilo na muungano wa safu mlalo au safu wima.
 4208	Hariri metadata ya alama ya ukurasa
-4209	Vipimo vya picha lazima viwe idadi kamili chanya za pikseli, au tupu kwa ukubwa wa kiotomatiki.
+4209	Vipimo vya picha lazima viwe idadi kamili chanya za pikseli, au viachwe tupu kwa ukubwa wa kiotomatiki.
 4210	Picha inayoletwa haipaswi kuzidi kikomo cha rasilimali cha MiB 64.
 4211	Chagua picha ya PNG, JPEG, GIF au WebP.
 4212	Weka kiteuzi katika aya au kichwa cha maandishi makuu. Jedwali jipya huingizwa baada ya bloku hiyo.
@@ -50,12 +50,12 @@
 4250	Chanzo au kiteuzi kimebadilika wakati nanga ilikuwa ikipewa jina; hakuna kilichoingizwa.
 4251	Nanga {0} imeingizwa katika rasimu; sasa viungo vinaweza kuielekea.
 4252	Rejeleo la tanbihi limeondolewa.
-4253	Tanbihi zimewekwa namba upya. Hati: {0}.
+4253	Tanbihi zimewekwa nambari upya. Hati: {0}.
 4254	Ondoa tanbihi
 4255	Ungependa kufuta jedwali lililochaguliwa, pamoja na safu mlalo na maelezo yake mafupi?
 4256	Muundo wa orodha umesasishwa katika rasimu ya pamoja. Tendua inapatikana; tekeleza ili kuukamilisha.
-4257	Fungua PDF iliyoskaniwa na urekebishe kurasa zake kabla ya kutumia ukurasa wa PDF kwa alama.
-4258	Ukurasa wa PDF {0} hauna lebo iliyochapwa iliyorekebishwa; urekebishe kabla ya kuingiza alama kutoka kwake.
+4257	Fungua PDF iliyoskaniwa na ukalibrishe kurasa zake kabla ya kutumia ukurasa wa PDF kwa alama.
+4258	Ukurasa wa PDF {0} hauna lebo iliyochapwa iliyokalibrishwa; ukalibrishe kabla ya kuingiza alama kutoka kwake.
 4259	Lebo kadhaa zilizochapwa zinaelekeza kwenye ukurasa wa PDF {0}; badala yake, chagua lebo katika kihariri cha alama.
 4260	Ungependa kuondoa picha iliyochaguliwa kwenye hati hii? Faili ya picha itabaki katika kitabu.
 4261	Futa jedwali
@@ -66,12 +66,12 @@
 4266	Jedwali lililochaguliwa limefutwa
 4267	Kigawa mada kimeingizwa katika rasimu; Tendua hukiondoa pamoja na mgawanyo wowote wa aya.
 4268	Orodha ya vitone
-4269	Orodha ya namba
+4269	Orodha ya nambari
 4270	Jongeza vipengee vya orodha
 4271	Punguza ujongezaji wa vipengee vya orodha
 4272	Tanbihi ya mwisho
 4273	Kigawa mada
-4274	Ongeza kiotomatiki namba ya ukurasa uliochapwa
+4274	Ongeza kiotomatiki nambari ya ukurasa uliochapwa
 4275	Tumia ukurasa wa PDF kwa alama
 4276	Ukuzaji wa chanzo kinachotumika
 4277	Maudhui ya kitabu huchakatwa ndani ya kifaa hiki
@@ -81,14 +81,14 @@
 4281	Pachika kushoto
 4282	Pachika kulia
 4283	Zana zilizopachikwa zinahitaji maudhui ya kidhibiti.
-4284	Buruta ili kuhamisha kichupo hiki; buruta nje ya nafasi ya kazi ili kielee.
-4285	Elea katika dirisha tofauti
+4284	Buruta ili kuhamisha kichupo hiki; buruta nje ya nafasi ya kazi ili kukitenga dirishani.
+4285	Tenga katika dirisha tofauti
 4286	Ficha paneli
 4287	Ficha paneli (ifungue tena kutoka Mwonekano)
 4288	DOM
 4289	Kipengee cha hali {0} ni batili au kimerudiwa.
 4290	Uchakataji wa ndani ya kifaa
-4291	Hamisha, eleza au ufiche paneli
+4291	Hamisha, tenga au ufiche paneli
 4292	Hakuna badiliko lililochaguliwa.
 4293	Chaguo ▾
 4294	Chaguo za paneli ya {0}
@@ -162,7 +162,7 @@
 4362	Mradi umehifadhiwa
 4363	Mradi una mabadiliko ambayo hayajahifadhiwa.
 4364	Rejesha kazi ambayo haijahifadhiwa
-4365	BookProof iliisha bila kufunga kazi hii. Chagua toleo ili ulifungue kama kazi ambayo haijahifadhiwa; kurejesha hakuhifadhi mradi, na Hifadhi huuandika tu unapoamua.
+4365	BookProof ilizimika bila kufunga kazi hii. Chagua toleo ili ulifungue kama kazi ambayo haijahifadhiwa; kurejesha hakuhifadhi mradi, na Hifadhi huuandika tu unapoamua.
 4366	{0:g} · {1} · rasimu: {2} · batili: {3}
 4367	Matoleo ya urejeshaji
 4368	Rudia
@@ -202,7 +202,7 @@
 4402	Nafasi ya kazi {0} imehifadhiwa na iko wazi. Rasimu, historia na mahali pa kusoma hazijabadilika.
 4403	Mpangilio uliohifadhiwa katika {1} umeletwa kama nafasi ya kazi {0}.
 4404	Nafasi ya kazi {0} imefunguliwa. Rasimu, historia na mahali pa kusoma hazijabadilika.
-4405	Elea
+4405	Tenga dirishani
 4406	Ficha
 4407	Paneli ya {0} · {1}
 4408	Chaguo za paneli
@@ -277,7 +277,7 @@
 4477	Tekeleza rasimu halali, thibitisha, na usafirishe nakala tofauti ya EPUB iliyokaguliwa. Hili halihifadhi mradi.
 4478	Inasafirisha…
 4479	Jaribio la mwisho limeshindwa: {0} Jaribu tena ukiwa tayari.
-4480	Rasimu za mradi zinazosubiri: {0}, zikiwemo zenye hitilafu za sintaksia: {1}. Fungua Rasimu zinazosubiri ili uzichunguze au uende kwake. Tekeleza huthibitisha mabadiliko ya chanzo; Hifadhi huandika mradi.
+4480	Rasimu za mradi zinazosubiri: {0}, zikiwemo zenye hitilafu za sintaksia: {1}. Fungua Rasimu zinazosubiri ili uzichunguze au uende kwenye mojawapo. Tekeleza huthibitisha mabadiliko ya chanzo; Hifadhi huandika mradi.
 4481	{0} mradi
 4482	Hifadhi mradi unaobebeka, ukitekeleza rasimu halali. Safirisha ni kitendo tofauti.
 4483	Mradi hauna mabadiliko ya maudhui yanayosubiri.

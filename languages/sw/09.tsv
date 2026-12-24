@@ -99,7 +99,7 @@
 2499	Sehemu tisa za kale
 2500	Maalum
 2501	Pambizo maalum…
-2502	Pambizo maalum huwa na upana wa {0:0.###} {1} kwa wingi zaidi. Chagua mpangilio tayari mwingine ili kuhariri kingo zake.
+2502	Pambizo maalum huwa na upana usiozidi {0:0.###} {1}. Chagua mpangilio tayari mwingine ili kuhariri kingo zake.
 2503	Juu {0:0.###} · kulia {1:0.###} · chini {2:0.###} · kushoto {3:0.###} {4}
 2504	{0:0.###} {1} kila upande
 2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
@@ -208,7 +208,7 @@
 2608	Hifadhi uwiano wa vipimo vya jalada
 2609	Hutosheza picha mbadala ndani ya eneo la maandishi kwa uwiano wake; ikizimwa, picha hujaza eneo. Ukurasa wa jalada wa kitabu chenyewe huchapwa kwa mtindo wa kitabu.
 2610	Picha mbadala ya jalada
-2611	Faili ya PNG, JPEG, GIF au WebP kwenye kompyuta hii, inayotumiwa katika uchapaji tu: wasifu huhifadhi njia yake, na picha hainakiliwi katika mradi wala katika EPUB. Jalada la kitabu katika nafasi ya kazi ya Uchapishaji hubadilisha jalada la kitabu chenyewe.
+2611	Faili ya PNG, JPEG, GIF au WebP kwenye kompyuta hii, inayotumiwa katika uchapaji tu: wasifu huhifadhi njia yake, na picha hainakiliwi katika mradi wala katika EPUB. “Jalada la kitabu” katika nafasi ya kazi ya Uchapishaji hubadilisha jalada la kitabu chenyewe.
 2612	Jalada
 2613	Msogeo kwa kila laha
 2614	Alama za kukata na kukunja
@@ -256,7 +256,7 @@
 2656	Hutumiwa na upangaji wa kurasa N: ni safu mlalo ngapi za kurasa ziko kila upande wa laha.
 2657	Nafasi ya jalidi
 2658	Mahali pa nafasi ya jalidi
-2659	Juu huongeza nafasi ya jalidi kwenye pambizo ya juu ya kila ukurasa, kwa kitabu au daftari lenye jalidi kwenye ukingo wake wa juu.
+2659	“Juu” huongeza nafasi ya jalidi kwenye pambizo ya juu ya kila ukurasa, kwa kitabu au daftari lenye jalidi kwenye ukingo wake wa juu.
 2660	Pambizo ya lazima ya printa
 2661	Kijajuu tayari
 2662	Umbali wa kijajuu

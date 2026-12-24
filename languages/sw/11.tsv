@@ -1,5 +1,5 @@
-3001	Mradi una ingizo la kumbukumbu lililorudiwa: {0}
-3002	Mradi una njia ya kumbukumbu isiyo ya kikanuni: {0}
+3001	Kumbukumbu ya faili ya mradi ina ingizo lililorudiwa: {0}
+3002	Kumbukumbu ya faili ya mradi ina njia isiyo ya kikanuni: {0}
 3003	Mradi unazidi kikomo cha ukubwa baada ya kufunguliwa mbano.
 3004	Manifesti ya mradi ina uga uliorudiwa: {0}
 3005	Manifesti ya mradi haipatani au imeundwa vibaya katika {0}. Mradi haujafunguliwa wala kubadilishwa.
@@ -33,7 +33,7 @@
 3033	Kagua makosa haya yanayowezekana ya OCR katika muktadha wa chanzo chake.
 3034	Washa mtoa huduma wa OCR katika Chaguo za usahihishaji ili kuendesha ukaguzi wa OCR.
 3035	Huenda ni kigawa mstari cha OCR
-3036	Huenda ni herufi inayofanana ya mwandiko mwingine
+3036	Huenda ni herufi inayofanana ya alfabeti nyingine
 3037	Huenda ni maandishi yaliyorudiwa
 3038	Ukaguzi unaojumuishwa katika usahihishaji
 3039	Upeo wa chaguomsingi wa ukaguzi
@@ -144,13 +144,13 @@
 3144	Tukio hili limepuuzwa kwa kipindi hiki.
 3145	Ungependa kupuuza yaliyobainika yanayolingana na “{0}” kwa {1} ndani ya {2}?
 3146	Kanuni ya kupuuza imehifadhiwa katika mradi huu.
-3147	Ukaguzi wa moja kwa moja wa chanzo kilichobadilika
+3147	Ukaguzi wa papo hapo wa chanzo kilichobadilika
 3148	Ondoa masafa haya katika ukaguzi
 3149	Masafa haya hayajumuishwi katika usahihishaji wa mradi huu.
 3150	Masafa haya yanafuata tena usahihishaji uliorithiwa.
 3151	Rejesha usahihishaji uliorithiwa
 3152	Ondoa uteuzi katika usahihishaji
-3153	Ukaguzi wa moja kwa moja umesitishwa kwa sababu rasimu ni batili.
+3153	Ukaguzi wa papo hapo umesitishwa kwa sababu rasimu ni batili.
 3154	Inasubiri maandishi halali ya Marekebisho ili kuyakagua.
 3155	Jambo hili tayari limekubaliwa au limepuuzwa.
 3156	Asilia na PDF ni za kusoma tu. Nenda kwenye jambo hili katika Marekebisho ili kulisahihisha au kulipuuza.
@@ -176,12 +176,12 @@
 3176	rasimu zilizobadilishwa: {0}; usafirishaji huzitekeleza
 3177	matokeo yanaeleza Marekebisho yaliyotekelezwa, si rasimu zilizobadilishwa: {0}
 3178	hitilafu zinazozuia usafirishaji: {0}
-3179	ya sasa, bila hitilafu wala maonyo
+3179	wa sasa, bila hitilafu wala maonyo
 3180	hitilafu: {0}; wasifu unaruhusu usafirishaji
 3181	umeshindwa: {0}
 3182	bado haujaendeshwa
 3183	umepitwa na wakati; uendeshe tena
-3184	ya sasa, maonyo: {0}
+3184	wa sasa, maonyo: {0}
 3185	Tahadhari
 3186	Huzuia usafirishaji
 3187	Tayari
@@ -210,7 +210,7 @@
 3210	Maandishi yenye kidokezo: “{0}”
 3211	Dokezo
 3212	Jina la alamisho
-3213	Ondoka skrini safi
+3213	Ondoka kwenye skrini safi
 3214	Zana za kusoma
 3215	Nenda kwenye ukurasa wa chanzo
 3216	Andika rangi kama #RRGGBB na upana kutoka {0} hadi {1}.

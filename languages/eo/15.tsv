@@ -23,7 +23,7 @@
 4223	Unue metu la kursoron en unu ĉelon de tabelo.
 4224	Elektu tekston tra du aŭ pliaj ĉeloj de unu tabelo por kunfandi ilin.
 4225	Elektu pozitivajn tabelajn dimensiojn ene de la subtenataj limoj de vicoj, kolumnoj kaj ĉeloj, kun enmeta kursoro sen elektaĵo.
-4226	La elektitaj ĉeloj diferencas laŭ kapa speco, amplekso aŭ kapaj referencoj; la tabelo ne estis ŝanĝita.
+4226	La elektitaj ĉeloj diferencas laŭ speco de kapa ĉelo, amplekso aŭ kapaj referencoj; la tabelo ne estis ŝanĝita.
 4227	Kunfando bezonas rektangulon el tutaj ĉeloj ene de unu vicogrupo; la tabelo ne estis ŝanĝita.
 4228	Tabelo devas reteni almenaŭ unu vicon kaj unu kolumnon.
 4229	Ĉi tiu tabelo havas nesubtenatan aŭ nekompletan strukturon de vicoj, kolumnoj aŭ kunfanditaj ĉeloj. Redaktu ĝin en Kodo, antaŭ ol uzi tabelajn komandojn.
@@ -37,7 +37,7 @@
 4237	Bildaj atributoj ĝisdatigitaj en la aktiva malneto. Malfari restaŭras la antaŭan markadon.
 4238	Tabelo ĝisdatigita en la aktiva malneto. Malfari restaŭras ĝiajn antaŭajn enhavon kaj strukturon.
 4239	La fonto, la elektaĵo aŭ la validokontrola profilo ŝanĝiĝis. Remalfermu la tabelredaktilon por la aktuala enhavo.
-4240	Bildorandigo aplikita.
+4240	Ĝisrandigo de bildo aplikita.
 4241	Krucreferenco al {0} aldonita al la malneto.
 4242	Apudskribo aplikita.
 4243	La libro havas neniun figuron kun apudskribo, do estas nenio por listigi.
@@ -198,7 +198,7 @@
 4398	Importo de {0} estis nuligita; la konservitaj laborspacoj estas neŝanĝitaj.
 4399	{0} ne estis importita: {1}
 4400	Laborspaco {0} importita el {1}. Malfermu ĝin per la elektilo de laborspacoj.
-4401	Laborspaco {0} importita. Komandoj, kiuj estas nekonataj ĉi tie kaj restas nesolvitaj en la difino: {1}: {2}.
+4401	Laborspaco {0} importita. Komandoj, kiuj estas nekonataj ĉi tie kaj restas nesolvitaj en la difino ({1}): {2}.
 4402	Laborspaco {0} estas konservita kaj malfermita. Malnetoj, historio kaj legopozicioj estas neŝanĝitaj.
 4403	La konservita aranĝo en {1} estis importita kiel laborspaco {0}.
 4404	Laborspaco {0} malfermita. Malnetoj, historio kaj legopozicioj estas neŝanĝitaj.
@@ -247,7 +247,7 @@
 4447	Malfermi originalan PDF
 4448	Malfermi projekton
 4449	Projekto
-4450	Projektecoj
+4450	Ecoj de projekto
 4451	Reveni al konservita projekto
 4452	Konservi projekton
 4453	Konservi projekton kiel…

@@ -10,9 +10,9 @@
 310	La komenca marko ‘{0}’ en linio {1}, pozicio {2}, ne kongruas kun la fina marko de ‘{3}’.
 311	Neatendita fino de dosiero. La jenaj elementoj ne estas fermitaj: {0}.
 312	Neatendita fino de dosiero dum la analizo de {0}.
-313	‘{0}’ estas neatendita signaro. Atendita estas ‘{1}’ aŭ ‘{2}’.
-314	‘{0}’ estas neatendita signaro. Atendita estas ‘{1}’.
-315	‘{0}’ estas neatendita signaro. Atendita estas blankspaco.
+313	Neatendita ‘{0}’. Atendita estas ‘{1}’ aŭ ‘{2}’.
+314	Neatendita ‘{0}’. Atendita estas ‘{1}’.
+315	Neatendita ‘{0}’. Atendita estas blankspaco.
 316	‘{0}’, deksesuma valoro {1}, estas nevalida signo en atributo.
 317	‘{0}’, deksesuma valoro {1}, estas nevalida signo.
 318	Nomo ne povas komenciĝi per la signo ‘{0}’, deksesuma valoro {1}.
@@ -77,8 +77,8 @@
 377	Por ĉifritaj eroj necesas pasvorto.
 378	Komparo
 379	Reen al redaktilo
-380	Duobla
-381	Triobla
+380	Duopa
+381	Triopa
 382	Fontoj
 383	Amasa trarigardo
 384	Elekti dosieron…
@@ -220,7 +220,7 @@
 520	lingvo ne agordita
 521	Tajpu vorton, aŭ metu la kursoron en vorton antaŭ ol malfermi la serĉon.
 522	{0} — {1} ({2})\n{3}
-523	ĝusta
+523	ekzakta
 524	alia uskleco
 525	vortoformo
 526	alia skribo
@@ -295,6 +295,6 @@
 595	{0} · {1}
 596	Neniu antaŭrigardo: ĉi tiuj bajtoj ne estas legebla tiparo.
 597	Neniu antaŭrigardo: ĉi tiuj bajtoj ne estas legebla bildo.
-598	Redaktoj ŝanĝas la malneton de la revizio. Apliki, Konservi kaj Eksporti neniam anstataŭas la originalan fonton.
+598	Redaktoj ŝanĝas la malneton de la revizio. Apliki, Konservi kaj Eksporti neniam superskribas la originalan fonton.
 599	Nevalida malneto
 600	Nevalida fonto

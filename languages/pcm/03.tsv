@@ -45,15 +45,15 @@
 645	Make paper follow pane width
 646	Reflow dey wrap text inside di pane. If paper width dey fixed, you fit scroll from side to side. Code and PDF dey keep dia own layout.
 647	Set paper and zoom back
-648	Reading style
+648	Style to read
 649	Sans
 650	Serif
 651	Show indent guide dem
-652	Show source overview
-653	Show source overview (line map)
-654	Split layout
-655	Split layout · book source wey dey active
-656	Top margin
+652	Show overview of source
+653	Show overview of source (line map)
+654	Layout of Split
+655	Layout of Split · book source wey dey active
+656	Margin for top
 657	Widest text width (px)
 658	Use di same font, zoom and column width for di two Design pane dem. Dotted margin dey mark content wey no get partner. Space dey line up di next match wey sure. Book style dem and di PDF dey keep dia own setting.
 659	Font size (pt)
@@ -71,7 +71,7 @@
 671	No ink stroke dey here to clean.
 672	We don add one ink stroke; di book no change.
 673	We don clean one ink stroke.
-674	Close second view
+674	Close di second view
 675	Di second view don close.
 676	{0} dey show for second view of di same draft.
 677	No document dey split.
@@ -79,7 +79,7 @@
 679	Code
 680	Design
 681	Second view: {0}
-682	Second view: {0} {1}, same draft
+682	Second view: {0} {1}, di same draft
 683	Select book document wey dey open to split am.
 684	Preview dey load…
 685	Preview of {0}
@@ -93,17 +93,17 @@
 693	Di document don change for anoda view; open dis paragraph again bifor you edit am.
 694	{0} · Di preview dey show di last correct XHTML. Repair di source error dem to continue to edit for Design.
 695	Original wey be only to read · {0}. Select text to copy am wit {1} or di context menu. You no fit edit book content here.
-696	Select paragraph
+696	Select di paragraph
 697	Document wey dey active. 
 698	{0} · {1}
 699	Close {0}
-700	Close document
+700	Close dis document
 701	Close {0} document {1}
 702	You don cancel di close of di document.
 703	Di document no fit close: {0}
 704	Close oda ones
 705	{0} don close · di EPUB resource still dey
-706	Make e float
+706	Make am float
 707	Draft wey no correct and wey you neva apply. Repair di source bifor Apply, Save or Export.
 708	Make editor big
 709	Carry tab go left
@@ -126,17 +126,17 @@
 726	We don keep di draft wey no correct. Design no fit replace am; repair di Code or throw di draft away yourself.
 727	Design preview dey update…
 728	 · Extra HTML · no dey inside di spine
-729	 · Chapter boundary
+729	 · Wia chapter change
 730	Choose document
 731	EPUB WEY DEY NOW
 732	EPUB wey dey now
 733	No document dey open. Choose resource from Book.
 734	No {0} don load
 735	Open {0}
-736	ORIGINAL EPUB
-737	ORIGINAL OCR
+736	EPUB OF ORIGINAL
+737	OCR OF ORIGINAL
 738	original
-739	{0} resource boundary: {1}
+739	Wia {0} resource change: {1}
 740	revision
 741	 · Source document
 742	View wey dey active. 
@@ -153,11 +153,11 @@
 753	Go Design or Split to show block boundary dem.
 754	Close dis document tab
 755	Code and Split view don update as you want am
-756	Code view: HTML XML CSS
+756	View of Code: HTML XML CSS
 757	Compare dey read whole book, from one XHTML file enta anoda. Go Edit to see only dis HTML resource.
 758	Layout wey no break
 759	Dis HTML file
-760	Design view · XHTML preview
+760	View of Design · preview of XHTML
 761	Go Design or Split to show direct formatting.
 762	Document paper and zoom don set back
 763	Document view don update as you want am · EPUB content no change
@@ -168,7 +168,7 @@
 768	Carry dis document tab go left
 769	Carry dis document tab go right
 770	You fit carry tab only between position wey no dey pinned.
-771	Next document tab
+771	Di next document tab
 772	OCR difference mark dey show di compare; go Compare.
 773	Go Design or Split to show OCR difference mark dem.
 774	Open anoda document to change tab.
@@ -177,7 +177,7 @@
 777	Page break dem as zigzag line
 778	Page dem
 779	Page dem dey for Design or Split view. Code dey use source line wey no break.
-780	Pin tab
+780	Pin dis tab
 781	Document tab wey dey bifor
 782	Set document paper and zoom back
 783	First select book source.
@@ -188,7 +188,7 @@
 788	Select book document wey dey open to close am.
 789	Select book document wey dey open to change im position.
 790	Wrap line
-791	Split view: Code and Design
+791	View of Split: Code and Design
 792	Di ruler dey for Design or Split.
 793	On/off document ruler
 794	Use Design or Split for book source.
@@ -196,14 +196,14 @@
 796	Empty space don hide; book content no change.
 797	Empty space dey show; book content no change.
 798	Data of di preview book no dey.
-799	──── {0} · Chapter boundary ────
+799	──── {0} · Wia chapter change ────
 800	{0} dey show for im own window.
 801	{0} don come back to di document pane.
 802	{0} dey show for im own window. Redock go bring am back here.
 803	No document dey im own window.
 804	Put am back
 805	Drag am put ontop di document tab dem to bring di document back to di pane
-806	Select book document wey dey open to make am float.
+806	To make book document float, first select one wey dey open.
 807	{0} · {1}{2} · you don select di place
 808	Dis element no get block wey dey show for Design. Use Code to look im source.
 809	On/off make Code and Design scroll together
@@ -222,40 +222,40 @@
 822	Content
 823	Home
 824	Page marker
-825	Paste as plain text
+825	Paste only di text
 826	Special paste…
 827	Copy formatting
 828	Reduce indent
-829	Increase indent
+829	Add more indent
 830	Bifor…
 831	Afta…
 832	Space for paragraph
 833	Block property dem
 834	Update from wetin you select
 835	Style wey dey active
-836	Style gallery
+836	Gallery of style
 837	Change am
 838	Find wia e dey
 839	Definition dem
 840	Join di similar ones
 841	Replace am
-842	Comot unused
+842	Comot unused ones
 843	Wia style dey work
 844	Optimization
 845	Library
-846	Book theme gallery
-847	Apply theme
+846	Gallery of book theme
+847	Apply dis theme
 848	Theme property dem
 849	Theme definition dem
-850	Import theme
-851	Export theme
+850	Import one theme
+851	Export dis theme
 852	Put table…
-853	From clipboard
+853	Take am from clipboard
 854	Unicode…
 855	Symbol
 856	Put marker
 857	Dey count imsef
-858	Use PDF page…
+858	Use page of PDF…
 859	Link dem
 860	Style action dem
 861	List of class dem

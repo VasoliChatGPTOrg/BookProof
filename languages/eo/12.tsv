@@ -81,7 +81,7 @@
 3381	formo de citoj ne indikita
 3382	La kunliverita stilo ŝanĝiĝis, de kiam la projekto elektis ĝin (konservita versio {0}). Se vi uzos ĝin denove, la aktuala versio estos konservita.
 3383	La antaŭrigardo bildigas ĉiun parton de la stilo, kiun ĝi uzas.
-3384	Aferoj, kiujn la antaŭrigardo ne bildigas: {0}.
+3384	Aferoj, kiujn la antaŭrigardo ne bildigas ({0}):
 3385	Elektu stilon por antaŭrigardi la citojn kaj la bibliografion.
 3386	Citoj en la libro (unuaj {0} el {1})
 3387	La libro ankoraŭ havas neniujn ligitajn citojn; la bibliografio montras la unuajn rikordojn de la biblioteko.
@@ -229,7 +229,7 @@
 3529	Importita el {0}; aldonitaj: {1}, jam kolektitaj: {2}, kongruaj kun ekzistantaj lokoj: {3}, konfliktantaj kun ili: {4}, ne lokigitaj: {5}.
 3530	Etikedoj de ĉi tiu skemo ne distingeblas de ordinaraj nombroj en la skanaĵo; aldonu ilin sur ilia skanita paĝo.
 3531	La skanaĵo havas neniun tekstotavolon, el kiu legi markilojn; aldonu etikedojn sur ilia skanita paĝo.
-3532	{0} estas kontrolita kontraŭ la skanaĵo.
+3532	{0} estas kontrolita laŭ la skanaĵo.
 3533	{0} estas korektita kaj kontrolita.
 3534	{0} estas aldonita sur la PDF-paĝo {1}.
 3535	La skemo {0} estas difinita.

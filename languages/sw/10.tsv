@@ -138,7 +138,7 @@
 2838	Weka upya aina
 2839	Weka upya {0}
 2840	Weka upya kikundi
-2841	Kanuni za ubadilishaji zilizohifadhiwa katika wasifu: {0}. Zinahaririwa kwa amri za kanuni za Maandishi, CSS na HTML (issues #454–#456).
+2841	Kanuni za ubadilishaji zilizohifadhiwa katika wasifu: {0}. Zinahaririwa kwa amri za kanuni za Maandishi, CSS na HTML (masuala #454–#456).
 2842	Tafuta mpangilio wa uchapaji
 2843	Imehifadhiwa katika wasifu wa uchapaji “{0}”. Uchapaji wa Marekebisho hupangwa kwa mipangilio hii, isipokuwa ile ambayo uga wake unasema uchapaji bado hauitekelezi.
 2844	Tendua badiliko la mpangilio wa uchapaji
@@ -211,7 +211,7 @@
 2911	Inatuma uchapaji…
 2912	Upangaji wa uchapaji ulisimamishwa. Utaanza tena kwa badiliko lijalo la kitabu au la wasifu.
 2913	Hakuna fonti yenye umbo la “{0}” (U+{1}); ukurasa unaonyesha kisanduku kitupu mahali pake.
-2914	Wasifu unataja PDF/UA-1, ambayo inahitaji lugha ya maandishi, na kitabu wala wasifu havitaji lugha; faili ina tagi lakini haidai PDF/UA-1.
+2914	Wasifu unataja PDF/UA-1, ambayo inahitaji lugha ya maandishi, lakini si kitabu wala wasifu unaoitaja; faili ina tagi lakini haidai PDF/UA-1.
 2915	{0} Uchapaji hautumii faili hii ya fonti ya kitabu na unapanga maandishi yake kwa fonti ya akiba.
 2916	Faili ya fonti “{0}” ya kitabu haiwezi kutumika: imeharibika, imesimbwa kwa siri, au ni ya aina ambayo BookProof haiitumii. Uchapaji unapanga maandishi yake kwa fonti ya akiba.
 2917	Faili ya fonti “{0}” ya kitabu haitaji haki za upachikaji ambazo BookProof inaweza kuzisoma. Uchapaji unaitumia bila kuthibitisha kwamba leseni yake inaruhusu upachikaji.
@@ -254,7 +254,7 @@
 2954	Vimo vya mistari {0} katika {1} havikuweza kulinganishwa na kimo cha chini cha mstari na vimeachwa kama vilivyoandikwa.
 2955	Matamko ya mkato {0} katika {1} yanabaki na rangi yake, kwa sababu kichujio cha rangi hakiondoi rangi katika mikato kisiyoipanua.
 2956	{0}, mistari {1}
-2957	{0} haiunganishi laha zilezile za mitindo kama hati ya kwanza; katika mpangilio wa uchapaji kila laha ya mitindo hutumika kwa kitabu kizima.
+2957	{0} haiunganishi laha zilezile za mitindo zinazounganishwa na hati ya kwanza; katika mpangilio wa uchapaji kila laha ya mitindo hutumika kwa kitabu kizima.
 2958	Mpangilio wa uchapaji hauwezi kuchora picha {0}.
 2959	Mpangilio wa uchapaji hauwezi kupakia {0}; kinachoirejelea kinachapwa bila hiyo.
 2960	{0} haiwezi kusimbuliwa kwa usimbaji inaoutaja; haichapwi.

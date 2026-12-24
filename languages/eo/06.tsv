@@ -15,7 +15,7 @@
 1515	Paragrafa signo
 1516	Varmarka signo
 1517	{0} ({1})
-1518	Al ĉi tiuj uzantaj stiloj referencas neniu XHTML, enlinia SVG aŭ enkorpigita stilfolio de la libro. Nur la markitaj stiloj estas forigataj, en unu paŝo, kiun Malfari nuligas.
+1518	Al ĉi tiuj stiloj de la uzanto referencas neniu XHTML, enlinia SVG aŭ enkorpigita stilfolio de la libro. Nur la markitaj stiloj estas forigataj, en unu paŝo, kiun Malfari nuligas.
 1519	Forigitaj neuzataj stiloj: {0}; Malfari restaŭras ilin.
 1520	Referencoj en {0} ne legeblis kaj eble ankoraŭ uzas ĉi tiujn stilojn. Ili restas, krom se vi markas ilin.
 1521	Ĝisdatigi ĉiun alineon, kiu uzas ĉi tiun stilon. La eksporto uzas reuzeblan CSS-klason.
@@ -75,7 +75,7 @@
 1575	Paletro kun ĉi tiu nomo jam ekzistas.
 1576	Konservita libra etoso jam havas ĉi tiun nomon. Elektu alian nomon aŭ eksplicite forigu la pli fruan konservitan aron.
 1577	Enkonstruita dezajno jam uzas ĉi tiun nomon.
-1578	Enkonstruitaj libraj etosoj ne povas esti forigitaj aŭ anstataŭigitaj. Konservu anstataŭe la aktualajn stilojn kiel novan etoson.
+1578	Enkonstruitaj libraj etosoj ne povas esti forigitaj aŭ superskribitaj. Konservu anstataŭe la aktualajn stilojn kiel novan etoson.
 1579	Elektu celdosieron .bpdesign por la libra dezajno.
 1580	Klasika
 1581	La registro de la originala dezajno {0} estas difektita.
@@ -113,7 +113,7 @@
 1613	{0} estas klaso el la propraj stilfolioj de la libro; renomu la klason anstataŭe en la fonto.
 1614	Forigeblas nur neuzataj stiloj kreitaj en BookProof. Duobligu importitan stilon por administri apartan kopion.
 1615	Ĉi tiu stilo ankoraŭ estas uzata en la libro. Apliku alian stilon al tiuj alineoj antaŭ ol forigi ĝin.
-1616	La uzo de stiloj ne kontroleblas, dum skriptoj aŭ nelegebla XML eble referencas ilin.
+1616	La uzo de stiloj ne kontroleblas, dum skriptoj aŭ nelegebla XML eble referencas al ili.
 1617	{0}: {1}
 1618	{0} heredita de {1}
 1619	specifita: {0}
@@ -202,7 +202,7 @@
 1702	bildigita teksto por provlegado el validaj fontoj/malnetoj · malfermas la aktivan redaktilon (intervalo en Kodo povas enhavi markojn)
 1703	Bildigita teksto
 1704	Serĉrezultoj
-1705	{0} · {1}{2} rezultoj · {3}
+1705	{0} · rezultoj: {1}{2} · {3}
 1706	Reviziita EPUB
 1707	{0} · {1} · {2} · Unikodo, sen normaligo
 1708	 · {0}
@@ -239,7 +239,7 @@
 1739	Fontlinio
 1740	Ĉiuj notoj
 1741	Helpa · 
-1742	{0} libro {1}{2}
+1742	Libro ({0}): {1}{2}
 1743	El intertitoloj — la libro havas neniun enhavtabelon
 1744	{0} (celo mankas)
 1745	Neniuj kongruaj intertitoloj.

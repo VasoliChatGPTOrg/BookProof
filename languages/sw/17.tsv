@@ -108,7 +108,7 @@
 4908	Washa au uzime umbizo la ndani ya mstari
 4909	Chagua maandishi makuu ya XHTML yanayotumika hapa bila kukata msimbo wa tagi.
 4910	Uteuzi unagawa rejeleo la herufi la XML. Chagua herufi nzima.
-4911	Weka tagi ya lugha ya BCP 47 iliyoundwa sahihi, kama sr-Latn, sr-Cyrl au en-GB. Tumia Rithi au Haijulikani kwa mpangilio tupu wa lugha.
+4911	Weka tagi ya lugha ya BCP 47 iliyoundwa sahihi, kama sr-Latn, sr-Cyrl au en-GB. Tumia Rithi au Lugha isiyojulikana kwa mpangilio tupu wa lugha.
 4912	Tagi za lugha hazipaswi kuzidi herufi {0}.
 4913	Sanifisha klasi za umbizo zilizozalishwa
 4914	Ondoa tagi ya kufunga
@@ -116,7 +116,7 @@
 4916	Chagua kwanza maandishi ya kuumbiza.
 4917	Uteuzi unagawa herufi ya Unicode.
 4918	Uteuzi wa chanzo umepitwa na wakati.
-4919	Chanzo hiki kinatangaza URI ya msingi. Tumia Kitabu ili kwenda kwenye rasilimali zake; njia za kulinganisha hazikisiwi.
+4919	Chanzo hiki kinatangaza URI ya msingi. Tumia Kitabu ili kwenda kwenye rasilimali zake; njia husianifu hazikisiwi.
 4920	Faili ya StarDict {0} haipo.
 4921	Faili ya StarDict {0} ni kubwa kuliko MB {1} zinazoruhusiwa.
 4922	Faili ya StarDict {0} imeharibika.
@@ -131,8 +131,8 @@
 4931	{0} haiwezi kutekelezwa katika {1}: tamko katika {2} ({3}) linadhibiti maudhui yaliyochaguliwa. Rekebisha kanuni hiyo au uchague thamani nyingine.
 4932	Umbizo la moja kwa moja linahitaji EPUB ya Marekebisho inayoweza kuhaririwa.
 4933	Thamani iliyoombwa ya {0} katika {1} haiwezi kutatuliwa katika modeli ya CSS inayotumika hapa. Hakuna kilichobadilishwa.
-4934	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa ‘{0}’ ilibadilishwa nje ya amri za umbizo. CSS yake iliyopo imehifadhiwa.
-4935	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa ‘{0}’ imeharibika. Itengeneze katika Msimbo au uirejeshe kabla ya kutekeleza umbizo zaidi la moja kwa moja.
+4934	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa “{0}” ilibadilishwa nje ya amri za umbizo. CSS yake iliyopo imehifadhiwa.
+4935	Laha ya mitindo ya umbizo la moja kwa moja iliyozalishwa “{0}” imeharibika. Itengeneze katika Msimbo au uirejeshe kabla ya kutekeleza umbizo zaidi la moja kwa moja.
 4936	Unganisha laha ya mitindo ya umbizo la moja kwa moja baada ya mitindo mingine ya kitabu katika head.
 4937	Rekebisha rasimu ya XHTML kabla ya kutekeleza mtindo wa aya.
 4938	Kichwa {0}
@@ -144,7 +144,7 @@
 4944	Ondoa span iliyozalishwa isiyohitajika
 4945	Kanuni zisizotumika zimehifadhiwa kwa sababu skripti au XML isiyosomeka inaweza kurejelea klasi zilizozalishwa.
 4946	Imerukwa: msimbo wa tagi wa chanzo, vichaguzi vya mwandishi, kanuni za masharti au CSS isiyotumika hapa inazuia uthibitisho wa kuaminika wa mwonekano.
-4947	Shiriki msingi uliozalishwa na msimbo wa tagi wa herufi nzito au italiki za kuonekana
+4947	Tumia msingi mmoja uliozalishwa pamoja na msimbo wa tagi wa herufi nzito au italiki za kuonekana
 4948	Weka kiteuzi katika maandishi makuu ili uingize picha, au uchague picha iliyopo ili uhariri atributi zake.
 4949	Dondoo
 4950	Chagua aya ya XHTML.
@@ -177,7 +177,7 @@
 4977	Kundi la usawazishaji: PDF + Marekebisho
 4978	Imefungwa — fuata usogeaji
 4979	Kwa mkono — pangilia unapoombwa
-4980	PDF: urekebishaji wa kurasa unahitajika
+4980	PDF: kalibrisho la kurasa linahitajika
 4981	PDF: hakuna alama ya ukurasa katika chanzo
 4982	Asilia: hakuna nanga ya maandishi/ukurasa isiyo na utata
 4983	Marekebisho: hakuna nanga ya maandishi/ukurasa isiyo na utata
@@ -193,7 +193,7 @@
 4993	Paneli inayotumika iko nje ya kundi la usawazishaji linaloonekana.
 4994	Tekeleza sahihisho la taipografia lililokaguliwa
 4995	Tahajia ya ASCII
-4996	Kuna upotevu: tahajia ya ASCII huacha alama au herufi ambazo haziwezi kurejeshwa kutoka kwake.
+4996	Kuna upotevu: tahajia ya ASCII huondoa alama au herufi ambazo haziwezi kurejeshwa kutoka kwake.
 4997	Limeachwa lilivyoandikwa: neno lina herufi zisizo na tahajia ya ASCII.
 4998	Usanifishaji rasmi wa Unicode
 4999	{0} · {1} kuwa {2}
@@ -212,7 +212,7 @@
 5012	Yameachwa yalivyoandikwa: badiliko lingelazimika kuhamisha msimbo wa tagi ulio ndani ya maandishi haya.
 5013	Angalia neno hili: huenda kiambishi awali kinaishia ndani ya lj, nj au dž yake, ambayo imesomwa kama herufi moja.
 5014	Limeachwa lilivyoandikwa: neno lina herufi zilizo nje ya alfabeti ya Kiserbia, kama neno la kigeni, fomula au jina lenye tarakimu.
-5015	Angalia neno hili: huenda ni namba ya Kirumi, ambayo hubaki kwa herufi za Kilatini.
+5015	Angalia neno hili: huenda ni nambari ya Kirumi, ambayo hubaki kwa herufi za Kilatini.
 5016	Hakikisho limezidi kikomo cha masahihisho. Chagua masafa madogo zaidi.
 5017	Kistariungio kimetumika kama kistari
 5018	Apostrofi iliyonyooka

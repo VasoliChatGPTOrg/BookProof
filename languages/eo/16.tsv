@@ -65,7 +65,7 @@
 4565	Atendu, ĝis la ŝanĝo de la dokumento finiĝos.
 4566	Refreŝigi skemon
 4567	Forigita el la projekto: {0}; konservu por reteni la ŝanĝon.
-4568	La originalo forlasas la projekton kune kun sia paĝokalibro, kaj la komparo kaj ĝiaj trarigardaj decidoj ne plu validas. La revizio kaj la originala dosiero sur la disko restas neŝanĝitaj.
+4568	La originalo forlasas la projekton kune kun sia paĝokalibrado, kaj la komparo kaj ĝiaj trarigardaj decidoj ne plu validas. La revizio kaj la originala dosiero sur la disko restas neŝanĝitaj.
 4569	La revizio forlasas la projekton kune kun sia redakta historio, kaj la komparo kaj ĝiaj trarigardaj decidoj ne plu validas. La originalo kaj la EPUB-dosiero sur la disko restas neŝanĝitaj; unue eksportu aŭ konservu por reteni redaktojn.
 4570	Forĵetataj neaplikitaj malnetoj de la revizio: {0}.
 4571	Atendu la skribon de la dosiero, antaŭ ol anstataŭigi libron.
@@ -154,8 +154,8 @@
 4654	Valoro de {0}
 4655	Klaso el la aktiva profilo, libro aŭ stilfolio
 4656	Ferma marko
-4657	Regulo per @
-4658	CSS-regulo per @; kompletigu eksplicite ĝiajn enkondukon kaj blokon
+4657	@-regulo
+4658	@-regulo de CSS; kompletigu eksplicite ĝiajn enkondukon kaj blokon
 4659	Elemento permesata de la aktiva profilo
 4660	ID uzata en la libro
 4661	CSS-eco
@@ -280,11 +280,11 @@
 4780	Envolvu kompletan frazan enhavon ene de la XHTML-korpo. Teksto kaj ekzistanta markado estas retenataj. La nova semantika marko povas ŝanĝi la stilon.
 4781	Envolvi fontan elektaĵon
 4782	XHTML-marko
-4783	Post
-4784	Post · {0}
-4785	Antaŭ
-4786	Antaŭ · {0}
-4787	Kongruoj: {0} · dosieroj: {1} · Antaŭ / Post · laŭlitera anstataŭaĵo (sen anstataŭigo per regula esprimo)\nLa ŝanĝoj restas malnetoj de fontoj. Malfari anstataŭigon restaŭras ĉi tiun tutan aron; Apliki malnetojn aplikas ĝin.
+4783	Poste
+4784	Poste · {0}
+4785	Antaŭe
+4786	Antaŭe · {0}
+4787	Kongruoj: {0} · dosieroj: {1} · Antaŭe / Poste · laŭlitera anstataŭaĵo (sen anstataŭigo per regula esprimo)\nLa ŝanĝoj restas malnetoj de fontoj. Malfari anstataŭigon restaŭras ĉi tiun tutan aron; Apliki malnetojn aplikas ĝin.
 4788	Antaŭrigardi anstataŭigon
 4789	Anstataŭigi ĉiujn postulas kompletajn rezultojn sen tranĉo, preterlasitaj rimedoj kaj kongruoj, kiuj transiras dosierojn aŭ ne estas lokigeblaj. Malvastigu la serĉon kaj reprovu.
 4790	Anstataŭigitaj kongruoj: {0}, en malnetaj dosieroj de la revizio: {1} · Malfari anstataŭigon restaŭras la aron

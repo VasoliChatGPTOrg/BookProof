@@ -115,7 +115,7 @@
 715	Gawanya chini
 716	Gawanya kulia
 717	{0} imebanwa mwanzoni mwa vichupo vyake
-718	{0} haijabanwa tena
+718	{0} haibanwi tena
 719	Hati imebadilika wakati ombi la kufunga lilipokuwa wazi. Kufunga kumeghairiwa.
 720	Mradi haukuhifadhiwa kikamilifu. Hati inabaki wazi.
 721	Rasimu isiyotekelezwa. Tekeleza husasisha kitabu; Hifadhi huhifadhi mradi pia.
@@ -135,9 +135,9 @@
 735	Fungua {0}
 736	EPUB YA ASILIA
 737	OCR YA ASILIA
-738	asilia
+738	Asilia
 739	Mpaka wa rasilimali ya {0}: {1}
-740	marekebisho
+740	Marekebisho
 741	 · Hati ya chanzo
 742	Mwonekano unaotumika. 
 743	 (inatumika)
@@ -215,7 +215,7 @@
 815	Hakuna hati iliyochaguliwa
 816	Mgawanyo
 817	Chagua maandishi katika Msimbo au Usanifu ili uyanakili au uyakate.
-818	Fungua aya kwa kuhariri, au tumia Msimbo, ili ukate maandishi.
+818	Ili ukate maandishi, fungua aya uihariri au tumia Msimbo.
 819	Maandishi yaliyochaguliwa yamekatwa hadi kwenye ubao wa kunakili.
 820	Maandishi yaliyochaguliwa yamenakiliwa kwenye ubao wa kunakili.
 821	Ubao wa kunakili
@@ -267,7 +267,7 @@
 867	Weka jina la faili bila folda, ukitumia herufi, tarakimu, vistariungio, mistari chini na nukta.
 868	Weka lebo ya ukurasa uliochapwa.
 869	Weka lebo ya ingizo.
-870	Chagua hati au kipande ambacho ingizo linaunganisha.
+870	Chagua hati au kipande ambako ingizo linaelekeza.
 871	Acha kiendelezi {0} ili faili ibaki na aina yake.
 872	Fungua Marekebisho ya EPUB ili uongeze, ubadilishe jina, uondoe au upange upya faili zake.
 873	Fungua Marekebisho ya EPUB ili uhariri metadata ya kifurushi chake.

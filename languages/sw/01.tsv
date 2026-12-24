@@ -29,7 +29,7 @@
 29	Hamisha vipengele vinavyochaguliwa na kichaguzi cha chanzo kabla ya, baada ya au ndani ya kipengele kimoja kinachochaguliwa na kichaguzi cha lengwa katika hati hiyo hiyo. Kichaguzi cha CSS au usemi wa XPath unaoanza na / au ( unakubaliwa. Jaribio halibadilishi chochote; ID huhama pamoja na vipengele vyake, kwa hiyo viungo vinaendelea kufanya kazi.
 30	{0}: {1} haiwezi kuhamishwa: {2}
 31	{0}: {1} → {2}; ID zinazohama: {3}
-32	Mistari ambayo uhamishaji unachukua na inapoingiza
+32	Mistari ambako uhamishaji huchukua na huingiza
 33	hakuna
 34	Endesha Hakikisho ili uone kitakachohamishwa.
 35	Kichaguzi cha vipengele vya kuhamisha hakichagui chochote katika kitabu.
@@ -115,19 +115,19 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Hupendekeza marekebisho ya maandishi ya OCR katika kila hati ya maudhui ya Marekebisho. Kila kanuni imezimwa hadi uiwashe, na hupendekeza badiliko pale tu ushahidi unapoliunga mkono. Madokezo, viungo na alama tupu zenye maana hubaki. Hakikisho husoma nakala za Marekebisho na rasimu zake halali. Kagua kila pendekezo pamoja na ushahidi wake, kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+118	Hupendekeza urekebishaji wa maandishi ya OCR katika kila hati ya maudhui ya Marekebisho. Kila kanuni imezimwa hadi uiwashe, na hupendekeza badiliko pale tu ushahidi unapoliunga mkono. Madokezo, viungo na alama tupu zenye maana hubaki. Hakikisho husoma nakala za Marekebisho na rasimu zake halali. Kagua kila pendekezo pamoja na ushahidi wake, kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
 119	Tahajia ya ASCII (hupoteza taarifa)
 120	Huandika herufi zenye alama kwa ASCII, kama vile đ kuwa dj na ß kuwa ss. Kila badiliko hupoteza taarifa na huwa na onyo; neno lisilo na tahajia ya ASCII, kama vile neno la Kisirili, huachwa kama lilivyoandikwa.
 121	{0} ⚠
 122	Kisirili cha Kiserbia kuwa Kilatini
-123	Husawazisha maandishi ya mwandishi katika kila hati ya maudhui ya Marekebisho, kamwe si msimbo wa tagi, atributi, maoni, msimbo au anwani zake. Hakikisho husoma nakala za Marekebisho na rasimu zake halali; kagua kila badiliko kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
+123	Husanifisha maandishi ya mwandishi katika kila hati ya maudhui ya Marekebisho, kamwe si msimbo wa tagi, atributi, maoni, msimbo au anwani zake. Hakikisho husoma nakala za Marekebisho na rasimu zake halali; kagua kila badiliko kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
 124	Usanifishaji
 125	Kilatini cha Kiserbia kuwa Kisirili
 126	Linafuata kanuni zilizoandikwa bila shaka yoyote.
-127	Huandika kila alama ya kunukuu, nukta za kuachia na kistari kwa ASCII, kwa mifumo isiyokubali kitu kingine.
+127	Huandika kila alama ya kunukuu, alama ya dukuduku na kistari kwa ASCII, kwa mifumo isiyokubali kitu kingine.
 128	Uakifishaji sahili
 129	Hugeuza maneno kamili ya maandishi ambayo lugha yake ni Kiserbia. Maandishi ya lugha nyingine, maneno ya kigeni, nambari za Kirumi, msimbo na anwani hubaki kama yalivyoandikwa; lj, nj au dž yenye utata au kile kinachoweza kuwa nambari ya Kirumi hugeuzwa kwa onyo.
-130	Huandika alama za kunukuu, apostrofi, vistari na nukta za kuachia jinsi lugha ya kila maandishi inavyoziandika: „…“ kwa Kiserbia, “…” kwa Kiingereza. Maandishi yasiyo na lugha hufuata lugha ya kitabu; alama isiyo na mwenzake huachwa kama ilivyoandikwa.
+130	Huandika alama za kunukuu, apostrofi, vistari na alama za dukuduku jinsi lugha ya kila maandishi inavyoziandika: „…“ kwa Kiserbia, “…” kwa Kiingereza. Maandishi yasiyo na lugha hufuata lugha ya kitabu; alama isiyo na mwenzake huachwa kama ilivyoandikwa.
 131	Uakifishaji mahiri
 132	Geuza pia maandishi yasiyotaja lugha
 133	Badiliko {0} ({1}) katika {2} {3}. {4}
@@ -199,7 +199,7 @@
 199	Kilichofanywa na kila awamu; awamu zilizochaguliwa hutekelezwa
 200	{0}. {1} · {2} · kanuni: {3}
 201	{0}. {1} · {2} · kanuni: {3} · imezimwa
-202	Hati ambazo awamu iliyochaguliwa inaendeshwa (isipochaguliwa yoyote: kila hati ya maudhui)
+202	Hati ambamo awamu iliyochaguliwa inaendeshwa (isipochaguliwa yoyote: kila hati ya maudhui)
 203	Awamu {0} inaendeshwa kwenye hati zilizochaguliwa: {1}.
 204	Awamu za mpango
 205	Washa au zima
@@ -210,7 +210,7 @@
 210	Vipengele vilivyohamishwa: {0}. Hati: {1}.
 211	Mabadiliko ya usanifishaji yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
 212	Mradi umebadilika wakati ukaguzi wa muundo ulipokuwa wazi, kwa hiyo mipangilio yake haikuhifadhiwa.
-213	Mipangilio ya muundo imehifadhiwa katika wasifu wa uchapaji; Tendua ya kikaguzi huirudisha. Kitabu hakikubadilishwa.
+213	Mipangilio ya muundo imehifadhiwa katika wasifu wa uchapaji; inaweza kutenduliwa kwa Tendua ya kikaguzi. Kitabu hakikubadilishwa.
 214	Wasifu wa uchapaji tayari una mipangilio hii ya muundo, kwa hiyo hakuna kilichohifadhiwa.
 215	Mabadiliko ya kanuni za ugeuzaji yaliyokubaliwa ({0}) yametekelezwa kwenye hati za Marekebisho ({1}) kama hatua moja; inaweza kutenduliwa.
 216	Mpango wa otomatiki
