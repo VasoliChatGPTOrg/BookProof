@@ -209,7 +209,7 @@ public sealed partial class ReferenceSuite
     public void NotePositions()
     {
         // #675. Exercise the imported UTF-8 style through the same position checks as the text fixture.
-        var style = CslStyle.Parse( System.Text.Encoding.UTF8.GetBytes( CslNoteStyleFixture ), ct: TestContext.Current.CancellationToken );
+        var style = CslStyle.Parse( Encoding.UTF8.GetBytes( CslNoteStyleFixture ), ct: TestContext.Current.CancellationToken );
         Assert.Equal( "urn:bookproof:test:note", style.Id );
         var clusters = new CslCluster[]
         {

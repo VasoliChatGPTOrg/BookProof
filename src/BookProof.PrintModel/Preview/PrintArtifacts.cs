@@ -103,13 +103,7 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
             return true;
         if ( PageSources.IsDefault || other.IsDefault || PageSources.Length != other.Length )
             return false;
-        for ( var page = 0; page < PageSources.Length; page ++ )
-        {
-            if ( !ContentEquality.Same( PageSources[ page ], other[ page ] ) )
-                return false;
-        }
-
-        return true;
+        return Enumerable.Range( 0, PageSources.Length ).All( page => ContentEquality.Same( PageSources[ page ], other[ page ] ) );
     }
 
     public override int GetHashCode() => HashCode.Combine( PagesPdf, SheetsPdf, PageCount, PageWidthPoints, PageHeightPoints, PdfIdentity, Paper );

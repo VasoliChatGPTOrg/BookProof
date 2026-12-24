@@ -74,7 +74,7 @@ public static class TextDirection
     /// <summary>Whether the first character with a strong direction is right to left; text without one is left to right.</summary>
     public static bool FirstStrongIsRightToLeft( string text )
     {
-        foreach ( var character in text )
+        foreach ( var character in text.AsSpan() )
         {
             // Arabic-Indic digits, separators and combining marks can precede either script.
             // N'Ko digits, in contrast, have strong right-to-left direction.

@@ -25,6 +25,7 @@ public sealed class WorkspaceSuite
         {
             Optional = []
         } );
+        return;
 
         static WorkspaceDescriptor Register() =>
             new( WorkspaceKind.Edit, WorkMode.Edit, StudioRibbonTab.Home, [ StudioRibbonTab.Home, StudioRibbonTab.View ], [ StudioRibbonTab.Design ] )

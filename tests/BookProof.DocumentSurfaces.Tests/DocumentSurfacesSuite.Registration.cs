@@ -20,9 +20,10 @@ public sealed partial class DocumentSurfacesSuite
         var styles = Declaration( nameof( DesignParagraphTextBox.InlineStyles ) );
         Assert.NotNull( styles.DefaultMember );
         var member = editor.GetProperty( styles.DefaultMember, BindingFlags.NonPublic | BindingFlags.Static );
-        var expected = Assert.IsAssignableFrom<IReadOnlyList<DesignInlineSpan>>( member?.GetValue( null ) );
+        var expected = Assert.IsType<IReadOnlyList<DesignInlineSpan>>( member?.GetValue( null ), exactMatch: false );
         Assert.Empty( expected );
         Assert.Equal( expected, DesignParagraphTextBox.InlineStylesProperty.GetDefaultValue( editor ) );
+        return;
 
         StyledPropertyAttribute Declaration( string name ) =>
             Assert.IsType<StyledPropertyAttribute>( editor.GetProperty( name )?.GetCustomAttribute<StyledPropertyAttribute>() );
