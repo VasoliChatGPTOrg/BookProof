@@ -377,6 +377,7 @@ public static class StudioClasses
     public const string StyleEditorHelpers = "studio-style-editor-helpers";
     public const string StyleEditorOption = "studio-style-editor-option";
     public const string StyleEditorPalette = "studio-style-editor-palette";
+    public const string StyleEditorPanes = "studio-style-editor-panes";
     public const string StyleEditorPaperPreview = "studio-style-editor-paper-preview";
     public const string StyleEditorSwatch = "studio-style-editor-swatch";
     public const string StyleGallery = "studio-style-gallery";

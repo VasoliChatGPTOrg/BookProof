@@ -18,6 +18,11 @@
     <x:Double x:Key="Studio.Layout.TransformRulesDialog.MinWidth">900</x:Double>
     <x:Double x:Key="Studio.Layout.TransformRulesDialog.Width">1180</x:Double>
     <x:Double x:Key="Studio.Layout.Automation.ComparisonHeight">240</x:Double>
+    <!-- A phone shows these dialogs at full size (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
+      <x:Double x:Key="Studio.Layout.TransformRulesDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.TransformRulesDialog.MinWidth">296</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-move-elements-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.MoveElementsDialog.Width}" />

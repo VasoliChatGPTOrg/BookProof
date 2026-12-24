@@ -68,7 +68,7 @@ public sealed partial class DialogSections : ScrollViewer
             // Panes that know their height are short as soon as it does not fit. A list takes any height, so a metric or the content of the body says
             // when it is too short.
             var content = ( _body as Decorator )?.Child;
-            var own = content is DialogPanes panes && panes.HasOwnHeight( availableSize.Width );
+            var own = ( content as DialogPanes ?? ( content as Panel )?.Children.OfType<DialogPanes>().FirstOrDefault() )?.HasOwnHeight( availableSize.Width ) == true;
             var usable = Math.Max( BodyMinHeight, content?.MinHeight ?? 0 );
             if ( !own && rest >= usable )
                 return Total();

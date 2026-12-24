@@ -57,7 +57,7 @@ public sealed class SourceComparisonDialog : DialogView
                 DialogTitle( Title ),
                 WrappedText( ReviewText.SourceComparisonExplanation ),
                 _file,
-                Row( _sideBySide,
+                WrappingRow( _sideBySide,
                     inline,
                     Forms.ActionButton( "SourceComparisonPreviousFile", ReviewText.PreviousFile, () => MoveFile( - 1 ) ),
                     Forms.ActionButton( "SourceComparisonNextFile", ReviewText.NextFile, () => MoveFile( 1 ) ),

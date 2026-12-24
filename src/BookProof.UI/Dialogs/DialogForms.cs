@@ -38,6 +38,7 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     public static TextBlock DialogTitle( string text, bool large = false ) => new()
     {
         Text = text,
+        TextWrapping = TextWrapping.Wrap,
         Classes = { large ? StudioClasses.DialogTitleLarge : StudioClasses.DialogTitle }
     };
 
@@ -161,7 +162,7 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     /// </summary>
     public static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
     {
-        var grid = new DialogPanes( columns, false, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), pane.Pane ) ) ] );
+        var grid = new DialogPanes( columns, StackedPanes.ListsThenFields, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), pane.Pane ) ) ] );
         grid.Classes.Add( style );
         return grid;
     }
@@ -206,10 +207,7 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
             Classes = { StudioClasses.DialogPairField },
             Children =
             {
-                new TextBlock
-                {
-                    Text = label
-                },
+                WrappedText( label ),
                 field
             }
         };

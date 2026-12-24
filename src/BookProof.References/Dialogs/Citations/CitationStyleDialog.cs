@@ -78,7 +78,7 @@ public sealed class CitationStyleDialog : DialogView
                 _bibliographyText,
                 _findings )
         };
-        var columns = new DialogPanes( "CitationStyleDialog.Columns", true, ( null, choices ), ( null, preview ) )
+        var columns = new DialogPanes( "CitationStyleDialog.Columns", StackedPanes.OwnHeights, ( null, choices ), ( null, preview ) )
         {
             Classes = { StudioClasses.CitationStyleColumns }
         };

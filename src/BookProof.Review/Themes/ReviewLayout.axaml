@@ -47,6 +47,15 @@
     <Thickness x:Key="Studio.Layout.DividerSync.FrameBorder">1</Thickness>
     <CornerRadius x:Key="Studio.Layout.DividerSync.FrameRadius">15</CornerRadius>
     <CornerRadius x:Key="Studio.Layout.DividerSync.ButtonRadius">12</CornerRadius>
+    <!-- A phone shows these dialogs at full size (#573). -->
+    <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
+      <x:Double x:Key="Studio.Layout.ComparisonDetails.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.ComparisonDetails.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.ReviewBatch.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.ReviewBatch.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceComparisonDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceComparisonDialog.MinWidth">296</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio TextBlock.studio-status-reviewed">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />

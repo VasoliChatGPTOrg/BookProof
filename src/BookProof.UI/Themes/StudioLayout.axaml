@@ -150,6 +150,10 @@
       <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumWidth">320</x:Double>
       <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumHeight">560</x:Double>
       <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">600</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.PresentationDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.TypographyDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.TypographyDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-style-usage-dialog">
@@ -337,6 +341,13 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-dialog-pair">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.ColumnGap}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-dialog-pair &gt; StackPanel.studio-dialog-pair-field">
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+  <!-- A row that is longer than its list takes more lines (#573). -->
+  <Style Selector="Window.studio DockPanel.studio-dialog-panel ListBoxItem">
+    <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-dialog-pair-field">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.LabelGap}" />

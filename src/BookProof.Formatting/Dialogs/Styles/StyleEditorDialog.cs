@@ -146,20 +146,10 @@ public sealed class StyleEditorDialog : DialogView
                 }
             }
         };
-        var content = new Grid
+        var content = new DialogPanes( "StyleEditor.Columns", StackedPanes.FullHeight, ( null, Scrolling( form ) ), ( null, Scrolling( details ) ) )
         {
-            ColumnDefinitions = StudioLayout.Columns( "StyleEditor.Columns" )
+            Classes = { StudioClasses.StyleEditorPanes }
         };
-        content.Children.Add( new ScrollViewer
-        {
-            Content = form,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        } );
-        Place( content, new ScrollViewer
-        {
-            Content = details,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        }, 0, 2 );
         _error = Forms.Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -191,6 +181,13 @@ public sealed class StyleEditorDialog : DialogView
         }
 
         Refresh();
+        return;
+
+        static ScrollViewer Scrolling( Control pane ) => new()
+        {
+            Content = pane,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+        };
     }
 
     private TextBox Value( string property, string placeholder )
