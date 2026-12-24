@@ -99,3 +99,24 @@ New combinations or forms that the Bible does not have, and so the most doubtful
 - אות "character", as well as "sign".
 - ערך "value", from the valuations of Lev 27.
 - כתב קירילי, כתב רומי: names of peoples and scripts, formed as gentilics. Germany is אשכנז and France צרפת, as later Hebrew reads these biblical names.
+
+Words that blocks 07 to 12 add:
+
+| Meaning | Word | How it is formed |
+| --- | --- | --- |
+| Calibration, calibrate | מתכנת, תכן | measured proportion (Exod 30:32; Ezek 45:11) |
+| Manual verification, verify, verified | אמנה, קים, נאמן | a sure covenant (Neh 10:1); confirm (Ruth 4:7) |
+| Rectangle | רבוע | "square" (Exod 27:1) |
+| Preparation of the print | מערך | "arrangements" of the heart (Prov 16:1) |
+| Diagnostics | חקר | searching out |
+| Font licence | רשיון | grant (Ezra 3:7) |
+| Line height | קומת השורה | stature, height |
+| Reference scheme | משטר | order, rule (Job 38:33) |
+| Canonical reference | אזכרת עולם | "mention for ever" |
+| Correspondence | תאמים | the boards that are twinned (Exod 26:24) |
+| Session | מושב | a sitting (Ps 107:32) |
+| Ignored finding | נמצאת נעלמת | hidden from the eyes (Lev 5:2) |
+| Pencil | שרד | the carver's marking tool (Isa 44:13) |
+| Amber | חשמל | Ezek 1:4 |
+| Pink | אדמדם | reddish (Lev 13:19) |
+| Progress | מהלך | a journey (Jonah 3:3) |
