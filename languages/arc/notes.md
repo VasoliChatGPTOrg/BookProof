@@ -85,3 +85,5 @@ No native speaker has reviewed this text; there is none. It was written by Claud
 | תקון אתיא | normalization | "setting letters right" |
 | צורה | style | "form" |
 | פרוש | definition | "exact statement", compare מפרש, Ezra 4:18 |
+| כמחזי | mirrored (margins) | "like a mirror"; מחזי is the mirror of the Elephantine marriage contracts |
+| מדינתא מחברתא | United States | "the joined provinces" |

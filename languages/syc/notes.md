@@ -80,3 +80,4 @@ No native reader has reviewed them. Loans from Greek are used in the form that S
 | ܒܝܛܐ, ܦܝܟܣܠܐ | Byte, pixel | loans |
 | ܥܘܓܠܐ | Scrolling | rolling |
 | ܕܠܝܩ, ܕܥܝܟ | On, off | "lit", "put out" |
+| ܦܘܛܘܓܪܦܝܐ | Photography | from φωτογραφία, built like ܛܘܦܘܓܪܦܝܐ; ܢܘܗܪܐ, "light", already means an annotation |
