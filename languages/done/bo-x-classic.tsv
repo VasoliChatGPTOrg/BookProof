@@ -3793,7 +3793,7 @@ ReviewText.ChangeUnknownResource	མི་ཤེས་པའི་རྒྱུ�
 ReviewText.ComparisonCurrentHelp	དཔེ་བསྡུར་གྱིས་ད་ལྟའི་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྟོན་ནོ།
 ReviewText.ComparisonDraftsPendingHelp	དཔེ་བསྡུར་གྱིས་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྟོན་ནོ། ཞུས་དཔེའི་ཟིན་བྲིས་སྒུག་པས་མ་བསྡུར་རོ།
 ReviewText.ComparisonDraftsPendingSuffix	 · བསྒྲུབས་ཟིན / ཟིན་བྲིས་སྒུག་པ
-ReviewText.ComparisonStaleHelp	བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་གྱུར་ཏོ། གསར་བལྟའི་ཚེ་དཔེ་བསྡུར་གསར་དུ་གྱུར་ཏོ།
+ReviewText.ComparisonStaleHelp	བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་གྱུར་ཏོ། གསར་བལྟའི་ཚེ་དཔེ་བསྡུར་གསར་དུ་འགྱུར་རོ།
 ReviewText.ComparisonStaleSuffix	 · དུས་ཡོལ
 ReviewText.InlineView	ཕྲེང་ནང
 ReviewText.Label24Changes	འགྱུར་བ 24
@@ -3865,7 +3865,7 @@ ReviewText.GroupChangesByFile	འགྱུར་བ་ཡིག་ཆ་བཞ�
 ReviewText.IgnoreSoftHyphens	སྦས་པའི་འབྱེད་རྟགས་མི་རྩི
 ReviewText.IgnoreSoftHyphensHelp	ཡི་གེ་བསྡུར་བའི་ཚེ U+00AD སྦས་པའི་འབྱེད་རྟགས་མི་རྩིའོ། ཕལ་པའི་འབྱེད་རྟགས་ནི་རྩིའོ། གཞི་ཡིག་གི་སྦས་པའི་འབྱེད་རྟགས་སོར་གནས་སོ།
 ReviewText.IgnoreWhitespace	སྟོང་ཆ་མི་རྩི
-ReviewText.IgnoreWhitespaceHelp	སྟོང་ཆ་མ་བརྩིས་པར་ཡི་གེའི་ཚིག་ཁོ་ན་སྡུར་རོ། ཚིག་གི་མཚམས་དང་ཡི་གེ་ཆེ་ཆུང་དང་ཚེག་ཤད་དང་གྲངས་ནི་རྩིའོ། གླེགས་བམ་གྱི་ཡི་གེ་དང་ཕྱིར་བསྐྱལ་བའི་སྟོང་ཆ་མི་གྱུར་ཏོ།
+ReviewText.IgnoreWhitespaceHelp	སྟོང་ཆ་མ་བརྩིས་པར་ཡི་གེའི་ཚིག་ཁོ་ན་སྡུར་རོ། ཚིག་གི་མཚམས་དང་ཡི་གེ་ཆེ་ཆུང་དང་ཚེག་ཤད་དང་གྲངས་ནི་རྩིའོ། གླེགས་བམ་གྱི་ཡི་གེ་དང་ཕྱིར་བསྐྱལ་བའི་སྟོང་ཆ་མི་འགྱུར་རོ།
 ReviewText.IncludeHiddenText	སྦས་པའི་ཡི་གེ་བཅུག་སྟེ་བསྡུར
 ReviewText.IncludeHiddenTextHelp	ངོ་ཤེས་པའི CSS དང HTML བཅའ་ཚིག་གིས་སྦས་པའི་ཡི་གེའང་འཇུག་གོ། བསྐུལ་ཡིག་དང་ལུགས་ཀྱི་བརྡ་ཡིག་ནི་མི་འཇུག་གོ། རྒྱུ་ཆ་ནམ་ཡང་མི་སྐུལ་ཞིང་མི་ལེན་ནོ།
 ReviewText.Included	བཅུག་པ
@@ -3893,7 +3893,7 @@ ReviewText.CommittedChangeDraftsExcluded	བསྒྲུབས་ཟིན་པ
 ReviewText.CommittedChangeHeader	འགྱུར་བ {0} · {1} · བསྒྲུབས་ཟིན
 ReviewText.AcceptKeepsTheRevision	ཞུས་དཔེའི་ཡི་གེ་སོར་འཇོག་ཅིང་འགྱུར་བ་བརྟགས་པར་རྟགས་འདེབས་སོ། ཕྱོགས་གང་དུའང་ཅི་ཡང་མི་འཤུའོ།
 ReviewText.ApplyNext	བསྒྲུབ་ནས་ཕྱི་མ
-ReviewText.ApplyWritesTheCorrectionIntoTheRevision	དག་བཅོས་ཀྱི་ཡི་གེ་ཞུས་དཔེར་འབྲི་ཞིང་འགྱུར་བ་ཕྱི་མ་འདེམས་སོ (དག་བཅོས → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་གྱུར་ཏོ།
+ReviewText.ApplyWritesTheCorrectionIntoTheRevision	དག་བཅོས་ཀྱི་ཡི་གེ་ཞུས་དཔེར་འབྲི་ཞིང་འགྱུར་བ་ཕྱི་མ་འདེམས་སོ (དག་བཅོས → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་འགྱུར་རོ།
 ReviewText.ChangeIndexTotal	{0} / {1}
 ReviewText.ChangeOf	འགྱུར་བ {0} / {1} · {2} · {3} · {4}
 ReviewText.MarkPending	སྒུག་པར་རྟགས་གདབ
@@ -3903,7 +3903,7 @@ ReviewText.NextVisibleChange	མངོན་པའི་འགྱུར་བ་
 ReviewText.NoSelectedChange2	བདམས་པའི་འགྱུར་བ་མེད
 ReviewText.Pending	སྒུག་པ
 ReviewText.PreviousVisibleChange	མངོན་པའི་འགྱུར་བ་སྔ་མ ({0})
-ReviewText.RestoreCopiesTheOriginalIntoTheRevision	མ་དཔེའི་ཡི་གེ་ཞུས་དཔེར་འཤུའོ (མ་དཔེ → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་གྱུར་ཏོ།
+ReviewText.RestoreCopiesTheOriginalIntoTheRevision	མ་དཔེའི་ཡི་གེ་ཞུས་དཔེར་འཤུའོ (མ་དཔེ → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་འགྱུར་རོ།
 ReviewText.RestoreOriginal	མ་དཔེ་སླར་གསོ
 ReviewText.Reviewed	བརྟགས་པ
 ReviewText.LinkCodeAndDesignScrolling	བརྡ་ཡིག་དང་དབྱིབས་ཀྱི་འགྲོས་སྦྲེལ
@@ -4104,7 +4104,7 @@ RichContentText.AddTableColumnAfter	རྗེས་སུ་ཀེར་གྲ�
 RichContentText.AddTableColumnBefore	སྔོན་དུ་ཀེར་གྲལ་བསྣན
 RichContentText.AddTableRowAbove	སྟེང་དུ་འཕྲེད་གྲལ་བསྣན
 RichContentText.AddTableRowBelow	འོག་ཏུ་འཕྲེད་གྲལ་བསྣན
-RichContentText.AnchorHelp	འབྲེལ་གཟེར་འདི {0} ན་འབྲེལ་ཐག་གི་དམིགས་ཡུལ་དུ་གྱུར་ཏོ། དེའི ID ཡིག་ཚགས་འདི་ན་གཅིག་པུ་དགོས་སོ། ཉེ་འཁོར་གྱི་ཡི་གེ་དང ID མི་གྱུར་ཏོ།
+RichContentText.AnchorHelp	འབྲེལ་གཟེར་འདི {0} ན་འབྲེལ་ཐག་གི་དམིགས་ཡུལ་དུ་འགྱུར་རོ། དེའི ID ཡིག་ཚགས་འདི་ན་གཅིག་པུ་དགོས་སོ། ཉེ་འཁོར་གྱི་ཡི་གེ་དང ID མི་འགྱུར་རོ།
 RichContentText.AnchorId	འབྲེལ་གཟེར ID
 RichContentText.ApplyFootnote	ཞབས་མཆན་བསྒྲུབ
 RichContentText.ApplyImage	རི་མོ་བསྒྲུབ
@@ -4113,7 +4113,7 @@ RichContentText.ChooseBookImage	གླེགས་བམ་འདིའི་ར
 RichContentText.ClipboardTableFirstRow	འཕྲེད་གྲལ་དང་པོ: {0}
 RichContentText.ClipboardTableHeaderRow	འཕྲེད་གྲལ་དང་པོ་ཀེར་གྲལ་གྱི་འགོ་བྱང་དུ་སྤྱད
 RichContentText.ClipboardTableSize	འཕྲེད་གྲལ {0} × ཀེར་གྲལ {1}
-RichContentText.CrossReferenceHelp	བདམས་པའི་ཡི་གེ་བདམས་པའི་དམིགས་ཡུལ་དང་ལྟོས་བཅས་ཀྱི་ནང་གི་སྟོན་བྱེད་ཀྱིས་སྦྲེལ་ལོ། ཡི་གེ་ཉིད་མི་གྱུར་ཏོ།
+RichContentText.CrossReferenceHelp	བདམས་པའི་ཡི་གེ་བདམས་པའི་དམིགས་ཡུལ་དང་ལྟོས་བཅས་ཀྱི་ནང་གི་སྟོན་བྱེད་ཀྱིས་སྦྲེལ་ལོ། ཡི་གེ་ཉིད་མི་འགྱུར་རོ།
 RichContentText.CrossReferenceTarget	དམིགས་ཡུལ
 RichContentText.CrossReferenceTargetRow	{0} — {1}
 RichContentText.DeleteTableColumn	རེའུ་མིག་གི་ཀེར་གྲལ་བསུབ
@@ -4123,7 +4123,7 @@ RichContentText.EditTableCaption	རེའུ་མིག་གི་འགྲ�
 RichContentText.FootnoteBacklinkLabel	ཕྱིར་ལོག་འབྲེལ་ཐག་གི་ཁ་བྱང
 RichContentText.FootnoteBodyText	ཞབས་མཆན་གྱི་ཡི་གེ
 RichContentText.FootnoteEditingHelp	མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ཕན་ཚུན་གྱི་ཕྱིར་ལོག་འབྲེལ་ཐག་ལྷན་ཅིག་བསྐྲུན་པའམ་བཅོས་པར་བྱོས་ཤིག། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་ནི་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་ཐོག་མར་སྒྲུབ་བོ། ཡོད་པའི་ཕྲེང་ནང་གི་ཡིག་བཀོད་དང ID སོར་གནས་སོ།
-RichContentText.FootnoteNumberingHelp	གྲངས་ནི་ཀློག་རིམ་བཞིན་ནོ། ལན་མང་དུ་སྟོན་པའི་མཆན་གྱིས་གྲངས་གཅིག་འཛིན་ཞིང་དེའི་ཕྱིར་ལོག་འབྲེལ་ཐག་གིས་དེ་སྟོན་ནོ། ཁ་བྱང་སོར་བཞག་པའི་ཕྱིར་གྲལ་གྱི་རྟགས་སུབས་ཤིག། གྲངས་མེད་པའི་རྟགས་ནམ་ཡང་མི་གྱུར་ཏོ།
+RichContentText.FootnoteNumberingHelp	གྲངས་ནི་ཀློག་རིམ་བཞིན་ནོ། ལན་མང་དུ་སྟོན་པའི་མཆན་གྱིས་གྲངས་གཅིག་འཛིན་ཞིང་དེའི་ཕྱིར་ལོག་འབྲེལ་ཐག་གིས་དེ་སྟོན་ནོ། ཁ་བྱང་སོར་བཞག་པའི་ཕྱིར་གྲལ་གྱི་རྟགས་སུབས་ཤིག། གྲངས་མེད་པའི་རྟགས་ནམ་ཡང་མི་འགྱུར་རོ།
 RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (ཕྱིར་ལོག་འབྲེལ་ཐག: {3})
 RichContentText.FootnoteNumberingSummary	ཀློག་རིམ་ན་གྲངས་ཅན་གྱི་སྟོན་བྱེད: {0}; འགྱུར་བའི་ཁ་བྱང: {1}
 RichContentText.FootnoteReferenceLabel	སྟོན་བྱེད་ཀྱི་ཁ་བྱང
@@ -4135,7 +4135,7 @@ RichContentText.ImageHeightPixels	རིས་འབྲུའི་མཐོ་�
 RichContentText.ImageImportCheckpointHelp	རི་མོ་ནང་དུ་དྲང་བའམ་ཐོར་འགོད་པས EPUB ཡིག་ཆའི་ཐོ་གསར་དུ་བཅོས་ཤིང་། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་སྒྲུབ་བོ། མི་རུང་བའི་ཟིན་བྲིས་ཀྱིས་ནང་དུ་འདྲེན་པ་འགོག་ཅིང་ཉམས་པ་མེད་པར་གནས་སོ།
 RichContentText.ImageWidthPixels	རིས་འབྲུའི་ཞེང་ཚད (སྟོང་ན་རང་འགྲུབ)
 RichContentText.ImportImageFile	རི་མོའི་ཡིག་ཆ་ནང་དུ་དྲང
-RichContentText.IndexEntryExisting	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདི་གནས་སྟོན {1} དང་བཅས་ཏེ་ཡོད་ཟིན་ཏོ། འབྱུང་ས་འདི་དེའི་རྗེས་མར་གྱུར་ཏོ།
+RichContentText.IndexEntryExisting	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདི་གནས་སྟོན {1} དང་བཅས་ཏེ་ཡོད་ཟིན་ཏོ། འབྱུང་ས་འདི་དེའི་རྗེས་མར་འགྱུར་རོ།
 RichContentText.IndexEntryNew	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདིའི་ཐོ་ཚན་གསར་པ་ཞིག་སྣོན་ནོ།
 RichContentText.IndexTerm	ཚིག་ཐོའི་ཚིག
 RichContentText.InsertAnchorAction	གཞུག
@@ -4183,7 +4183,7 @@ RichContentText.FootnoteEditContextChanged	བཅོས་པའི་སྒེ�
 RichContentText.FootnoteUpdated	ཞབས་མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ཕྱིར་ལོག་འབྲེལ་ཐག་གསར་དུ་བཅོས་སོ།
 RichContentText.IndexEntryAdded	“{0}” ནི {1} ན་ཡོད་པའི་ཚིག་ཐོར་བསྣན་ནོ།
 RichContentText.IndexGenerated	ཚིག་ཐོ་སླར་བསྐྲུན་ནོ། {1} ན་ཐོ་ཚན: {0}
-RichContentText.IndexPreview	{1} ན་ཡོད་པའི་ཚིག་ཐོས་ཐོ་ཚན {0} འཛིན་པར་གྱུར་ཏོ། བསྣན་པའི་རྟགས་བཏབ་པའི་འབྱུང་ས: {2}; ཕྱུང་བའི་འབྱུང་ས་མེད་པའི་གནས་སྟོན: {3}
+RichContentText.IndexPreview	{1} ན་ཡོད་པའི་ཚིག་ཐོས་ཐོ་ཚན {0} འཛིན་པར་འགྱུར་རོ། བསྣན་པའི་རྟགས་བཏབ་པའི་འབྱུང་ས: {2}; ཕྱུང་བའི་འབྱུང་ས་མེད་པའི་གནས་སྟོན: {3}
 RichContentText.IndexPreviewLine	{0}  ({1})
 RichContentText.IndexGoTo	གནས་ལ་བགྲོད
 RichContentText.IndexNoPlaces	ཐོ་ཚན་འདིས་རྟགས་བཏབ་པའི་གནས་གང་ཡང་མི་སྟོན་ནོ། བྲིས་པ་བཞིན་སོར་གནས་སོ།
@@ -4338,7 +4338,7 @@ ShellText.HistoryTransactionSummary	ཞུས་དཔེའི་ལས་ཚ�
 ShellText.HistoryValidDraft	སྦྱོར་ཚུལ་ནོར་བ་མེད་པའི་ཟིན་བྲིས
 ShellText.LayoutName	འགོད་ལུགས་ཀྱི་མིང
 ShellText.LayoutNameHelp	འགོད་ལུགས་ཀྱིས་པང་ལེབ་དང་ཆེ་ཆུང་དང་གཞི་ཡིག་གི་བལྟ་ཚུལ་འཛིན་ནོ། དེ་འདོད་མོས་དང་ལྷན་ཅིག་འཇོག་ཅིང་ལས་གཞི་ཐམས་ཅད་དུ་སྤྱོད་རུང་ངོ་།
-ShellText.LayoutNameReplaces	བཞག་པའི་འགོད་ལུགས་ཤིག་ལ་མིང་འདི་ཡོད་དོ། གཞག་ན་དེ་བརྗེ་བར་གྱུར་ཏོ།
+ShellText.LayoutNameReplaces	བཞག་པའི་འགོད་ལུགས་ཤིག་ལ་མིང་འདི་ཡོད་དོ། གཞག་ན་དེ་བརྗེ་བར་འགྱུར་རོ།
 ShellText.LayoutNameReserved	འདི་ནི་གཉུག་མའི་འགོད་ལུགས་ཀྱི་མིང་ངོ་། མིང་གཞན་ཞིག་འདོམས་ཤིག།
 ShellText.LayoutNameTaken	བཞག་པའི་འགོད་ལུགས་གཞན་ཞིག་ལ་མིང་འདི་ཡོད་དོ།
 ShellText.LayoutNameTooLong	མིང་རིང་དྲགས་སོ།
@@ -4565,8 +4565,8 @@ ShellText.AFileWriteIsInProgressNewEditsRemain	ཡིག་ཆ་འབྲི་
 ShellText.WaitForTheDocumentChangeToFinish	ཡིག་ཚགས་སྒྱུར་བ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.RefreshOutline	ས་བཅད་གསར་བལྟ
 ShellText.BookSourceRemoved	{0} ལས་གཞི་ལས་ཕྱུང་ངོ་། འགྱུར་བ་བརྟན་པར་བྱ་བར་ཞོག་ཅིག།
-ShellText.RemoveOriginalConsequence	མ་དཔེ་དང་དེའི་ཤོག་ངོས་ཚད་སྒྲིག་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། ཞུས་དཔེ་དང་གསོག་སྡེར་གྱི་མ་དཔེའི་ཡིག་ཆ་མི་གྱུར་ཏོ།
-ShellText.RemoveRevisionConsequence	ཞུས་དཔེ་དང་དེའི་བཅོས་པའི་ལོ་རྒྱུས་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། མ་དཔེ་དང་གསོག་སྡེར་གྱི EPUB ཡིག་ཆ་མི་གྱུར་ཏོ། བཅོས་པ་སྲུང་བར་ཐོག་མར་ཕྱིར་སྐྱོལ་ཞིག་གམ་ཞོག་ཅིག།
+ShellText.RemoveOriginalConsequence	མ་དཔེ་དང་དེའི་ཤོག་ངོས་ཚད་སྒྲིག་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། ཞུས་དཔེ་དང་གསོག་སྡེར་གྱི་མ་དཔེའི་ཡིག་ཆ་མི་འགྱུར་རོ།
+ShellText.RemoveRevisionConsequence	ཞུས་དཔེ་དང་དེའི་བཅོས་པའི་ལོ་རྒྱུས་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། མ་དཔེ་དང་གསོག་སྡེར་གྱི EPUB ཡིག་ཆ་མི་འགྱུར་རོ། བཅོས་པ་སྲུང་བར་ཐོག་མར་ཕྱིར་སྐྱོལ་ཞིག་གམ་ཞོག་ཅིག།
 ShellText.RemoveRevisionDiscardsDrafts	ཞུས་དཔེའི་མ་བསྒྲུབས་པའི་ཟིན་བྲིས {0} འདོར་རོ།
 ShellText.WaitForTheFileWriteBeforeReplacingABook	གླེགས་བམ་བརྗེ་བའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.EditingEpubLocalProcessing	EPUB བཅོས་བཞིན་པ · རང་གནས་སུ་སྒྲུབ་པ
@@ -4675,7 +4675,7 @@ SourceEditingText.CompletionVocabularyElementHelp	རྣམ་གཞག་འད
 SourceEditingText.CompletionVocabularyValueHelp	རྣམ་གཞག་འདིས་ཁྱད་ཆོས་ལ་བཅས་པའི་རིན་ཐང
 SourceEditingText.CssBlockFold	CSS དུམ་བུ
 SourceEditingText.AddAttribute	ཁྱད་ཆོས་བསྣན
-SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	ཡིག་ཆ་འདིའི་དམིགས་ཡུལ་འདི་དང་དེའི་འོག་གི་ཆ་ཤས་ལ་འཇུག་གོ། EPUB ཐུམ་གྱི་སྐད་དང་ཡིག་ཆ་གཞན་མི་གྱུར་ཏོ།
+SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	ཡིག་ཆ་འདིའི་དམིགས་ཡུལ་འདི་དང་དེའི་འོག་གི་ཆ་ཤས་ལ་འཇུག་གོ། EPUB ཐུམ་གྱི་སྐད་དང་ཡིག་ཆ་གཞན་མི་འགྱུར་རོ།
 SourceEditingText.ApplyAttributes	ཁྱད་ཆོས་བསྒྲུབ
 SourceEditingText.ApplyLanguageToTarget	སྐད་དམིགས་ཡུལ་ལ་བསྒྲུབ
 SourceEditingText.ApplyToTarget	དམིགས་ཡུལ་ལ་བསྒྲུབ
@@ -4713,7 +4713,7 @@ SourceEditingText.LanguageValidationError	སྐད་རུང་མིན་�
 SourceEditingText.NewAttributeValue	རིན་ཐང
 SourceEditingText.NoLanguageDeclared	བསྒྲགས་པ་མེད
 SourceEditingText.PreviewCleanHTML	HTML བྱི་དོར་སྔོན་བལྟ
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	གྲོས་སུ་བཏབ་པའི་བཅོས་པ: {0} · ཡི་གེའི་ཆ་མ་གྱུར་པ · ཆ་ཤས་ཕྱུང་བའམ་གོ་རིམ་བསྒྱུར་བ་མེད་པ། class ཁྱད་ཆོས་དང་ནན་རྟགས་བྱང་བུས CSS མཐུན་པ་དང་ཀུན་སྤྱོད་རུང་གི་དོན་དང་སྣང་ཚུལ་བསྒྱུར་སྲིད་དོ། འོག་གི་གཞི་ཡིག་དངོས་ལ་རྟོགས་ཤིག། “ཟིན་བྲིས་བསྒྲུབ” མ་བྱས་བར་དུ་བསྒྲུབས་ཟིན་པའི EPUB མི་གྱུར་ཏོ།
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	གྲོས་སུ་བཏབ་པའི་བཅོས་པ: {0} · ཡི་གེའི་ཆ་མ་གྱུར་པ · ཆ་ཤས་ཕྱུང་བའམ་གོ་རིམ་བསྒྱུར་བ་མེད་པ། class ཁྱད་ཆོས་དང་ནན་རྟགས་བྱང་བུས CSS མཐུན་པ་དང་ཀུན་སྤྱོད་རུང་གི་དོན་དང་སྣང་ཚུལ་བསྒྱུར་སྲིད་དོ། འོག་གི་གཞི་ཡིག་དངོས་ལ་རྟོགས་ཤིག། “ཟིན་བྲིས་བསྒྲུབ” མ་བྱས་བར་དུ་བསྒྲུབས་ཟིན་པའི EPUB མི་འགྱུར་རོ།
 SourceEditingText.ProposedXhtmlSource	གྲོས་སུ་བཏབ་པའི XHTML གཞི་ཡིག
 SourceEditingText.RemoveAttribute	དབྱུང
 SourceEditingText.RemoveEmptyClassAttributes	སྟོང་པའི class ཁྱད་ཆོས་དབྱུང
@@ -5009,7 +5009,7 @@ TypographyErrors.SelectTypographyTextOrCurrentHtml	དག་བཅོས་ཀ�
 TypographyErrors.SerbianTransliterationChange	སེར་བི་ཡའི་ཡིག་རིགས་བསྒྱུར་བ
 TypographyErrors.TextCaseChange	ཡིག་འབྲུ་ཆེ་ཆུང་བསྒྱུར་བ
 TypographyErrors.TextChangeNeedsWellFormedXhtml	ཕྲེང {0} ཀེར་གྲལ {1} ལ XHTML སྦྱོར་ཚུལ་ལུགས་མི་མཐུན་པས་ཡི་གེ་སྒྱུར་མི་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
-TypographyErrors.TextChangeSplitByMarkup	བྲིས་པ་བཞིན་བཞག་གོ། འགྱུར་བ་འདིས་ཡི་གེའི་ནང་གི་བྱང་བུ་སྤོ་དགོས་པར་གྱུར་ཏོ།
+TypographyErrors.TextChangeSplitByMarkup	བྲིས་པ་བཞིན་བཞག་གོ། འགྱུར་བ་འདིས་ཡི་གེའི་ནང་གི་བྱང་བུ་སྤོ་དགོས་པར་འགྱུར་རོ།
 TypographyErrors.TransliterationAmbiguousDigraph	ཚིག་འདི་ལ་རྟོགས་ཤིག། ཡི་གེ་གཅིག་ཏུ་བཀླགས་པའི lj དང nj དང dž གང་རུང་གི་ནང་དུ་སྔོན་སྦྱོར་མཐར་ཐུག་སྲིད་དོ།
 TypographyErrors.TransliterationOutsideAlphabet	བྲིས་པ་བཞིན་བཞག་གོ། ཚིག་འདིར་སེར་བི་ཡའི་ཡི་གེའི་ཕྱི་རོལ་གྱི་ཡིག་འབྲུ་ཡོད་དོ། དཔེར་ན་གཞན་སྐད་ཀྱི་ཚིག་གམ་རྩིས་ཚིག་གམ་གྲངས་ཡིག་ཅན་གྱི་མིང་ངོ་།
 TypographyErrors.TransliterationPossibleRomanNumeral	ཚིག་འདི་ལ་རྟོགས་ཤིག། འདི་རོ་མའི་གྲངས་ཡིག་ཡིན་སྲིད་ཅིང་དེ་ནི་ལ་ཏིན་ཡི་གེར་གནས་སོ།
@@ -5154,7 +5154,7 @@ UiText.DirectFormattingHelp	style ཁྱད་ཆོས་སམ་བཟོས�
 UiText.OcrDifferencesHelp	བསྡུར་བའི་གླེགས་བམ་བར་གྱི་མི་མཐུན་པའི་ཡི་གེ་ལ་རྟགས་འདེབས་སོ། རྟགས་བཀག་ཀྱང་དཔེ་བསྡུར་དང་དེའི་བཙག་པ་དང་བདམས་པའི་འགྱུར་བ་རང་སོར་གནས་སོ། རྟགས་རྣམས་གླེགས་བམ་དུ་ནམ་ཡང་མི་འཇུག་གོ།
 UiText.RemoveSourceTitle	{0} ལས་གཞི་ལས་དབྱུང་ངམ།
 UiText.ZoteroUpdateRecordsTitle	Zotero ནས་ཁུངས་ཐོ་གསར་བཅོས
-UiText.LineHeight	ཕྲེང་གི་མཐོ་ཚད
+UiText.LineHeight	ཕྲེང་མཐོ
 UiText.ComparisonNeedsAnOriginal	ཞུས་དཔེ་དང་བསྡུར་རྒྱུའི་མ་དཔེའི་གླེགས་བམ་མམ PDF འདོམས་ཤིག
 UiText.WorkspaceEditTitle	བཅོས
 UiText.WorkspaceCompareTitle	བསྡུར

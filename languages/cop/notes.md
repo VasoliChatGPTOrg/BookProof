@@ -103,3 +103,12 @@ Further words of blocks 01 to 03:
 - ⲙⲁ ⲛϩⲁⲣⲉϩ ⲛⲛϣⲟϣⲧ Credential storage: place of keeping the keys.
 - ϣⲛⲏ Internet, web: net. ⲡⲩⲗⲏ Port: gate.
 - ⲙⲣⲣⲉ ⲛⲕⲧⲟ Backlink: bond of returning.
+- ⲕⲗⲏⲣⲟⲛⲟⲙⲉⲓ Inherit (a setting): to inherit, widened. ⲥⲧⲟⲭⲁⲥⲙⲟⲥ Heuristics: conjecture. ⲇⲓⲁⲅⲛⲱⲥⲓⲥ Diagnostics. ⲉⲫⲏⲙⲉⲣⲓⲥ Log: day-book.
+- ϩⲛⲁⲁⲩ Device, tool: thing, vessel. ⲙⲏⲭⲁⲛⲏ Engine. ⲡⲣⲟⲅⲣⲁⲙⲙⲁ ⲛⲧⲉⲧⲣⲁⲡⲉⲍⲁ Desktop application: program of the table.
+- ⲡⲁⲧⲣⲓⲁ Font family. ⲕⲉⲣⲁⲓⲁ Serif: small stroke of a letter. ⲙⲟⲣⲫⲏ Glyph: form. ⲕⲗⲓⲙⲁⲝ Scale of sizes: ladder. ⲡⲉⲣⲓⲥⲥⲟⲛ, ⲁⲣⲧⲓⲟⲛ odd, even.
+- ϭⲓⲛⲕⲱⲧⲉ Orientation: way of turning. ⲧⲥⲃⲕⲟ Compress: to make small. ⲙⲟⲩⲣ Binding. ⲥⲩⲥⲧⲁⲥⲓⲥ Structure. ⲧⲱϣ ⲉⲧⲥⲃⲧⲱⲧ Preset: prepared setting.
+- ϭⲓⲛϩⲙⲟⲟⲥ Session: sitting. ϯϣⲓ Calibration: to give measure. ⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲛⲥⲩⲙⲫⲱⲛⲓⲁ Compatibility copy: copy of agreement.
+- ⲭⲟⲣⲏⲅⲟⲥ Provider: one who supplies. ⲕⲁⲛⲱⲛ ⲛⲧⲙⲱⲡ Ignore rule: rule of not reckoning. ⲙⲁⲉⲓⲛ ⲛⲣⲏⲧⲟⲛ Punctuation: sign of the sentence. ⲥⲟⲟⲩⲧⲛ ⲛⲁⲩⲧⲟⲙⲁⲧⲟⲛ AutoCorrect.
+- ϩⲟⲧϩⲧ ⲉϥⲟⲛϩ Live check: living examination. ⲟⲑⲟⲛⲏ Screen: linen sheet, as in later Greek. ⲥⲟⲧⲉ Mouse pointer: arrow. ϩⲁⲧⲉ Flow.
+- ⲕⲁϣ Pen, ⲕⲁϣ ⲛⲧⲁϩⲧ Pencil: reed of lead, ⲕⲁϣ ⲛϫⲱϭⲉ Marker: reed of dyeing. ⲕⲩⲁⲛⲟⲛ blue, ⲟⲩⲣⲧ pink: rose, ⲕⲣⲟⲕⲟⲥ yellow: saffron, ⲏⲗⲉⲕⲧⲣⲟⲛ amber.
+- ⲧⲁⲩⲟ Cite: to utter, to mention. ϣⲁϫⲉ ⲙⲙⲛⲧⲙⲛⲧⲣⲉ Quotation. ⲥⲩⲙⲫⲱⲛⲓⲁ Correspondence. ⲁⲙⲫⲓⲃⲟⲗⲟⲥ ambiguous. ⲇⲓⲕⲧⲩⲟⲛ Network, online: net.
