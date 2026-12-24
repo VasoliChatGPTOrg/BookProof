@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using Vipl.BookProof.Catalogs;
 using Vipl.BookProof.Preferences;
 
@@ -84,7 +85,7 @@ int Import( InterfaceLocale locale, string file, string? list )
     var written = list is null
         ? CatalogExchange.Import( InterfaceCatalog.All( source ), locale, File.ReadAllText( file ) )
         : CatalogExchange.Import( InterfaceCatalog.All( source ), locale, File.ReadAllText( file ), File.ReadAllText( list ) );
-    Console.WriteLine( "{0} entries written", written );
+    Console.WriteLine( written.ToString( CultureInfo.InvariantCulture ) );
     return 0;
 }
 

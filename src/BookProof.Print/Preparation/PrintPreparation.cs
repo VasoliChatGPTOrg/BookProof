@@ -27,7 +27,7 @@ public sealed record PrintPreparationResult( BookSnapshot Book, int Applied, int
 public static class PrintPreparation
 {
     /// <summary>The weakest evidence a heuristic proposal may have to change the output copy without a review.</summary>
-    public const HeuristicConfidence AutomaticConfidence = HeuristicConfidence.High;
+    private const HeuristicConfidence AutomaticConfidence = HeuristicConfidence.High;
 
     private const string PunctuationKey = "punctuation";
     private const string TransliterateKey = "transliterate";

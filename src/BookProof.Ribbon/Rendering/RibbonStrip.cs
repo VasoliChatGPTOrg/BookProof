@@ -82,7 +82,13 @@ public sealed class RibbonStrip : Panel
                 {
                     Header = group.Label
                 };
-                item.Click += ( _, _ ) => group.OpenAt( button );
+                item.Click += ( _, _ ) =>
+                {
+                    if ( !group.CommandsOpen )
+                    {
+                        group.OpenAt( button );
+                    }
+                };
                 menu.Items.Add( item );
             }
         };

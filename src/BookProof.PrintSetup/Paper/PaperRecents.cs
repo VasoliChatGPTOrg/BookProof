@@ -18,7 +18,7 @@ public sealed class PaperRecents( string path ) : StoredPapers( path, Known ), I
     public const string SettingsFileName = "paper-recents.json";
 
     /// <summary>The sizes that fit in a paper menu beside the common formats.</summary>
-    public static int Limit => PaperCatalog.ShortListLimit - PaperCatalog.Common.Length;
+    private static int Limit => PaperCatalog.ShortListLimit - PaperCatalog.Common.Length;
 
     /// <summary>Puts a size first.</summary>
     public void Use( string id )

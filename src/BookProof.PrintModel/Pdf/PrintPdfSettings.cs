@@ -55,9 +55,6 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
     public static ImmutableArray<string> SettingKeys { get; } =
         [ FormatKey, LinksKey, TaggedKey, CompressKey, ImageDpiKey, ImageQualityKey, PrettyKey, DebugLinksKey, DebugStagesKey, UncompressedKey, VerboseKey ];
 
-    /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
-    public static ImmutableArray<string> UnappliedKeys { get; } = [];
-
     /// <summary>
     /// The print stylesheet rule of <c>debugLinks</c> (#596): an outline around every link, which is drawn outside its box, so
     /// the marks leave the layout of the pages as it is and show in the preview, which shows the written PDF, and in the file.
@@ -65,37 +62,37 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
     public const string LinkMarkStyle = "a[href] { outline: 0.5pt solid #d40000 !important; }";
 
     /// <summary>Whether the file carries a structure tree: stated by <c>pdfTagged</c>, or needed by PDF/UA-1.</summary>
-    public bool Tagged { get; init; }
+    public bool Tagged { get; private init; }
 
     /// <summary>
     /// The pixels per inch an image drawn smaller than its pixels is resampled to (<c>pdfImageDpi</c>); zero keeps every
     /// image as the book has it. An image is never enlarged.
     /// </summary>
-    public int ImageResolution { get; init; }
+    public int ImageResolution { get; private init; }
 
     /// <summary>The JPEG quality, from 1 to 100, of an image the resampling writes again as JPEG (<c>pdfImageQuality</c>).</summary>
-    public int ImageQuality { get; init; }
+    public int ImageQuality { get; private init; }
 
     /// <summary>Whether every link is marked with an outline (<c>debugLinks</c>), which <see cref="LinkMarkStyle"/> draws.</summary>
-    public bool MarksLinks { get; init; }
+    public bool MarksLinks { get; private init; }
 
     /// <summary>The print stylesheet the settings add to the profile's: <see cref="LinkMarkStyle"/> when links are marked.</summary>
     public string Style => MarksLinks ? LinkMarkStyle : "";
 
     /// <summary>Whether the prepared markup, the print stylesheet and the layout are kept for the diagnostics (<c>debugStages</c>).</summary>
-    public bool RetainsStages { get; init; }
+    public bool RetainsStages { get; private init; }
 
     /// <summary>Whether the retained prepared markup is indented to be read (<c>pdfPretty</c>); only with <see cref="RetainsStages"/>.</summary>
-    public bool IndentsStages { get; init; }
+    public bool IndentsStages { get; private init; }
 
     /// <summary>How much the diagnostics of the print hold (<c>verbose</c>).</summary>
-    public PrintDiagnosticsDetail Detail { get; init; }
+    public PrintDiagnosticsDetail Detail { get; private init; }
 
     /// <summary>
     /// Whether the file says that it is read from right to left (#618): the book is bound on its right edge, and a viewer that
     /// shows two pages at once then puts the earlier one on the right.
     /// </summary>
-    public bool ReadsRightToLeft { get; init; }
+    public bool ReadsRightToLeft { get; private init; }
 
     /// <summary>Whether the file claims a PDF/A level.</summary>
     public bool IsPdfA => Format is PrintPdfFormat.PdfA2B or PrintPdfFormat.PdfA2U;

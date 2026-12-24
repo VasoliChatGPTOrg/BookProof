@@ -16,6 +16,7 @@ public static class InterfaceLanguageFiles
 
     private static readonly ConcurrentDictionary<string, Lazy<Dictionary<string, string>>> Loaded = new( StringComparer.OrdinalIgnoreCase );
     private static Func<Stream>? _archive;
+    private static ( string Culture, string Catalog ) _shown = ( "", "" );
 
     /// <summary>The catalog cultures that the archive holds; none before <see cref="Install"/>.</summary>
     public static ImmutableHashSet<string> Cultures { get; private set; } = [];
@@ -32,6 +33,9 @@ public static class InterfaceLanguageFiles
         AppContext.SetData( TextsData, ( Func<CultureInfo, string, string, string?> ) Find );
     }
 
+    /// <summary>States which language an interface culture means where its name alone does not say so: zh-CN, or la for Classical Latin on Windows.</summary>
+    public static void Show( InterfaceLocale locale, CultureInfo culture ) => _shown = ( culture.Name, locale.Catalog );
+
     /// <summary>Whether a language of the archive has text for a catalog.</summary>
     public static bool Holds( string culture, string catalog ) => Cultures.Contains( culture ) && Texts( culture ).Keys.Any( key => key.StartsWith( catalog + ".", StringComparison.Ordinal ) );
 
@@ -40,7 +44,8 @@ public static class InterfaceLanguageFiles
     {
         for ( var parent = culture; parent.Name.Length > 0; parent = parent.Parent )
         {
-            if ( Cultures.Contains( parent.Name ) && Texts( parent.Name ).TryGetValue( $"{catalog}.{key}", out var text ) )
+            var language = parent.Name == _shown.Culture ? _shown.Catalog : parent.Name;
+            if ( Cultures.Contains( language ) && Texts( language ).TryGetValue( $"{catalog}.{key}", out var text ) )
                 return text;
         }
         return null;

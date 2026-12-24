@@ -1,10 +1,10 @@
 {
   "scripts/module-plan.cjs": {
-    "blob": "c42eedc39dfaf48193a88d6abe23b01d19acfa8d",
+    "blob": "c9b751f5995daaa8064c9bc9adc701b329608d5d",
     "previous": "1480791bd15392b69e0e9f0806b69b8b325869e5"
   },
   "scripts/semantic-impact.cjs": {
-    "blob": "57aca090af9baa680d516486aae819c74d23fd51",
+    "blob": "a302dda4b1e2d3ed52140bdbb3bf5db817f705bc",
     "previous": "7b67c4e04d626a67293b8de2e3a24162b6034dcd"
   },
   "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
@@ -16,7 +16,15 @@
     "previous": "7f91f2ee49101ac292660b298300a97b8822c35d"
   },
   ".github/workflows/qodana.yml": {
-    "blob": "b10aa8dcaafb1971d7340ee554655850b0990b87",
+    "blob": "25fbfde49494965e62f57f85dcc14bc85b294ec3",
     "previous": "3c34ab04735c8497316a617dc662901d92b660c2"
+  },
+  "scripts/module-worker.cjs": {
+    "blob": "e3c4cd3ccc22349d3b3c58575cb7677dae0f8abb",
+    "previous": "445c3724b3d6ce14d058de58038f4cbeeae96cdb"
+  },
+  "tools/BookProof.ModuleBuild/PackageStore.Worker.cs": {
+    "blob": "03a7f1ff71a38f0a4994fb8835bf4d752462a3d2",
+    "previous": "0b327a035b6dc57f576c6a351c3b4190555de174"
   }
 }

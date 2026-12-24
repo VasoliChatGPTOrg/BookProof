@@ -157,7 +157,7 @@ public sealed class UiTests
         List<object?> closed = [];
         view.CloseRequested += closed.Add;
         var buttons = view.Shell.Children.OfType<WrapPanel>().Single( panel => panel.Classes.Contains( StudioClasses.DialogShellActions ) ).Children.OfType<Button>().ToList();
-        Assert.True( view is { Title: "Probe", SizeToContent: SizeToContent.Height }
+        Assert.True( view is { Title: "Probe", SizeToContent: SizeToContent.Height, CanResize: true }
             && view.FindControl<TextBox>( "ProbeName" ) is { Text: "first" }
             && buttons is [ { IsCancel: true, Content: "Otkaži" }, { IsDefault: true, Content: "Apply" } ]
             && buttons[ 1 ].Classes.Contains( StudioClasses.Primary ),
@@ -221,6 +221,7 @@ internal sealed class ProbeView : OperationDialogView<ProbeOperation>
     {
         Title = "Probe";
         SizeToContent = SizeToContent.Height;
+        CanResize = true;
         var name = Forms.TextField( "ProbeName", "first", "Name" );
         Content = Shell = Forms.ScrollingForm( [ DialogForms.DialogTitle( "Probe" ) ], Forms.PrimaryButton( "Apply", () => name.Text ), DialogForms.FormFields( name ) );
     }

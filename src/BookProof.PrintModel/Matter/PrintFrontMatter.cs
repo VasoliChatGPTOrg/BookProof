@@ -64,7 +64,8 @@ public readonly record struct PrintCoverArrangement( bool PrintsSourceCover, boo
 /// </summary>
 public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFile, bool PrefersSourceCover, bool PreservesCoverAspect, ImmutableArray<PrintTitleLine> TitlePage )
 {
-    public const string CoverModeKey = "coverMode", CoverAspectKey = "coverAspect", PreferSourceCoverKey = "preferSourceCover", CoverFileKey = "coverFile", MetadataPageKey = "metaPage";
+    public const string CoverFileKey = "coverFile";
+    private const string CoverModeKey = "coverMode", CoverAspectKey = "coverAspect", PreferSourceCoverKey = "preferSourceCover", MetadataPageKey = "metaPage";
     private const string GeneratedTitlePage = "generated-title-page", Omit = "omit", IsbnPrefix = "ISBN ", SeriesSeparator = ", ";
 
     /// <summary>The language subtags of English and Serbian, the output languages whose labels the application has.</summary>
@@ -77,7 +78,7 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
     public static PrintFrontMatter None { get; } = new( PrintCoverMode.Source, "", true, true, [] );
 
     /// <summary>The language of the output, which the generated title page is written in while the book's documents keep theirs (#593).</summary>
-    public string TitlePageLanguage { get; init; } = "";
+    public string TitlePageLanguage { get; private init; } = "";
 
     /// <summary>The portable cover to use when the profile leaves the local-file path unstated.</summary>
     public PrintProfileCoverAsset? EmbeddedCover { get; private init; }

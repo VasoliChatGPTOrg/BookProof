@@ -22,6 +22,7 @@ public sealed partial class PrintModelSuite
         faults.AddRange( PrintRibbons.Commands.Select( command => command.Id ).Except( placed.Select( placement => placement.Command ) ).Select( id => id + " is not placed" ) );
         foreach ( var ribbon in PrintRibbons.Layouts )
         {
+            Assert.Same( ribbon, PrintRibbons.Of( ribbon.Group ) );
             var commands = ribbon.Placements.Select( placement => PrintRibbons.Find( placement.Command ) ).OfType<PrintRibbonBinding>().ToArray();
             faults.AddRange( ribbon.Sections.Where( section => section.Rows.Length is 0 or > PrintRibbons.MaximumRows
                 || section.Placements.GroupBy( placement => placement.Command ).Any( same => same.Count() > 1 ) ).Select( section => $"{ribbon.Group}/{section.Section} has no grid, more than two rows or a command twice" ) );

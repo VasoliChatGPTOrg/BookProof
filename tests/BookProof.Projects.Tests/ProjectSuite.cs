@@ -5,6 +5,15 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite : BookFixtureSuite
 {
+    // #654 and #675. The editor accepts XHTML entities but refuses a bare HTML root or an XHTML fragment.
+    [ Fact ]
+    public void RequiresXhtmlDocumentRoot()
+    {
+        SourceBuffer.ValidateXhtml( "<html xmlns='http://www.w3.org/1999/xhtml'><body>&nbsp;</body></html>" );
+        Assert.Throws<InvalidDataException>( () => SourceBuffer.ValidateXhtml( "<html><body/></html>" ) );
+        Assert.Throws<InvalidDataException>( () => SourceBuffer.ValidateXhtml( "<p xmlns='http://www.w3.org/1999/xhtml'/>" ) );
+    }
+
     // #654 and #667. Check both the history operation and the full source after each transition.
     private static void AssertDraftHistory( EditingSession session, SourceBuffer buffer, string before, string after )
     {

@@ -17,7 +17,7 @@ internal sealed class PrintPreviewImages( PrintPreviewOptions options ) : IDispo
     private int PreviewDpi => options.PreviewDpi;
 
     /// <summary>The PDF the images are rendered from.</summary>
-    internal ImmutableArray<byte> Bound { get; private set; }
+    private ImmutableArray<byte> Bound { get; set; }
 
     /// <summary>Renders from another PDF from now on; returns whether it was another one.</summary>
     internal bool Bind( ImmutableArray<byte> pdf )

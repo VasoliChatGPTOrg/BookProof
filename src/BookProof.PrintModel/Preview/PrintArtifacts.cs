@@ -87,6 +87,27 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     /// <summary>The paper the pages were asked for, which the book's CSS may state (#427); null where a print does not say it.</summary>
     public PrintPageSize? Paper { get; init; }
 
+    // Keep the identity of the two PDF buffers. Comparing preview state must never scan the PDF bytes.
+    public bool Equals( PrintArtifacts? other ) =>
+        ReferenceEquals( this, other ) || other is not null
+        && PagesPdf == other.PagesPdf && SheetsPdf == other.SheetsPdf
+        && PageCount == other.PageCount && PageWidthPoints.Equals( other.PageWidthPoints ) && PageHeightPoints.Equals( other.PageHeightPoints )
+        && Sheets == other.Sheets && Stages == other.Stages && PdfIdentity == other.PdfIdentity && Paper == other.Paper
+        && ContentEquality.Same( Findings, other.Findings ) && ContentEquality.Same( PageTexts, other.PageTexts )
+        && ContentEquality.Same( TextAreas, other.TextAreas ) && SameSources( other.PageSources )
+        && ContentEquality.Same( FindingRecords, other.FindingRecords ) && ContentEquality.Same( PreparationChanges, other.PreparationChanges );
+
+    private bool SameSources( ImmutableArray<ImmutableArray<PrintPosition>> other )
+    {
+        if ( PageSources == other )
+            return true;
+        if ( PageSources.IsDefault || other.IsDefault || PageSources.Length != other.Length )
+            return false;
+        return Enumerable.Range( 0, PageSources.Length ).All( page => ContentEquality.Same( PageSources[ page ], other[ page ] ) );
+    }
+
+    public override int GetHashCode() => HashCode.Combine( PagesPdf, SheetsPdf, PageCount, PageWidthPoints, PageHeightPoints, PdfIdentity, Paper );
+
     public long PageWidthMicrometers => ( long ) Math.Round( PageWidthPoints * MicrometersPerPoint );
 
     public long PageHeightMicrometers => ( long ) Math.Round( PageHeightPoints * MicrometersPerPoint );

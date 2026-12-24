@@ -11,7 +11,7 @@ namespace Vipl.BookProof.References;
 /// </summary>
 public sealed class TesseractOcr : IScanOcr
 {
-    internal const string ToolName = "tesseract";
+    private const string ToolName = "tesseract";
 
     private const string ListLanguages = "--list-langs", LanguageOption = "-l", StandardInput = "stdin", StandardOutput = "stdout", HocrOutput = "hocr";
 

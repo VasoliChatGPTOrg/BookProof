@@ -158,12 +158,13 @@ function plan(registry, files) {
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 
-// #703, #675. Indexer evidence and integration-only Qodana cache settings. This does
+// #703, #675. Advisory impact records, indexer evidence and integration-only Qodana cache settings. This does
 // not change any completed package, mandatory check or source fingerprint. An old receipt
 // without the reference set still falls back to fresh work. Match the reviewed files only.
 function policyInputs(files, policy) {
   const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs', 'tools/BookProof.ModuleBuild/CompilerIndex.cs',
-    'tools/BookProof.ModuleBuild/BindingSurface.cs', '.github/workflows/qodana.yml'];
+    'tools/BookProof.ModuleBuild/BindingSurface.cs', '.github/workflows/qodana.yml', 'scripts/module-worker.cjs',
+    'tools/BookProof.ModuleBuild/PackageStore.Worker.cs'];
   if (!policy || Object.keys(policy).length !== paths.length || paths.some(path =>
     !policy[path] || files[path]?.[0] !== '100644' || files[path][1] !== policy[path].blob ||
     !/^[a-f0-9]{40}$/.test(policy[path].previous))) return files;

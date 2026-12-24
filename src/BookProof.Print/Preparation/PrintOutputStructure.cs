@@ -16,7 +16,7 @@ public static class PrintOutputStructure
     public const string RectoBreakClass = "bookproof-break-recto";
 
     /// <summary>An element that starts the next left-hand page.</summary>
-    public const string VersoBreakClass = "bookproof-break-verso";
+    private const string VersoBreakClass = "bookproof-break-verso";
 
     /// <summary>A chapter start drawn below a horizontal rule.</summary>
     public const string ChapterRuleClass = "bookproof-chapter-rule";

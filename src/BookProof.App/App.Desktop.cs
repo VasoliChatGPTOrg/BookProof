@@ -39,6 +39,11 @@ public partial class App
     {
         window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         KeepOnScreen( window, window );
+        // #675. AppKit reports the native frame only after Show. Include its title bar once Avalonia has measured it.
+        if ( OperatingSystem.IsMacOS() )
+        {
+            window.Opened += ( _, _ ) => KeepOnScreen( window, window );
+        }
         return window;
     }
 

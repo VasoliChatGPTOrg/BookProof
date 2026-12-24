@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Preferences;
 public sealed record InterfaceLocale( string Tag, string Name, string EnglishName, InterfaceScript Script, string Formatting )
 {
     /// <summary>
-    /// The culture name of the satellite catalogs, <c>UiText.&lt;catalog&gt;.resx</c>. It is the tag, except where .NET would lose
+    /// The name of the language's file, <c>languages/&lt;catalog&gt;.txt</c>, and of its culture. It is the tag, except where .NET would lose
     /// a part of it: a culture drops a private-use subtag, so la-x-classic and la-x-vulgar would both load the catalog la.
     /// </summary>
     public string Catalog { get; init; } = Tag;
@@ -21,8 +21,25 @@ public sealed record InterfaceLocale( string Tag, string Name, string EnglishNam
     /// <summary>Whether the interface runs from right to left.</summary>
     public bool RightToLeft => Script is InterfaceScript.Arabic or InterfaceScript.Hebrew or InterfaceScript.Syriac;
 
-    /// <summary>The culture that selects this language's text, on every system and without a language pack.</summary>
-    public CultureInfo InterfaceCulture => CultureInfo.GetCultureInfo( Culture.Length > 0 ? Culture : Catalog );
+    /// <summary>
+    /// The culture the interface runs in for this language. Windows rejects a name such as la-CLASSIC, which other systems accept;
+    /// the interface then runs in the culture of the language without that part.
+    /// </summary>
+    public CultureInfo InterfaceCulture
+    {
+        get
+        {
+            var name = Culture.Length > 0 ? Culture : Catalog;
+            try
+            {
+                return CultureInfo.GetCultureInfo( name );
+            }
+            catch ( CultureNotFoundException ) when ( name.Contains( '-' ) )
+            {
+                return CultureInfo.GetCultureInfo( name[ .. name.IndexOf( '-' ) ] );
+            }
+        }
+    }
 
     /// <summary>
     /// The culture of numbers and dates: the system's own when it has the same language and script, so its regional settings stay

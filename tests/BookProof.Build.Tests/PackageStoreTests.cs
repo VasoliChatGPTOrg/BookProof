@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Xml.Linq;
 using Vipl.BookProof.ModuleBuild;
@@ -26,7 +27,7 @@ public sealed class PackageStoreTests : IDisposable
     public PackageStoreTests()
     {
         Directory.CreateDirectory( Cache );
-        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json" ] ) )
+        foreach ( var file in PackageVerifier.Documents.Concat( [ "Directory.Build.props", "Directory.Build.targets", "global.json", "BookProof.slnx.DotSettings" ] ) )
         {
             var destination = Path.Combine( _root.FullName, file );
             Directory.CreateDirectory( Path.GetDirectoryName( destination )! );
@@ -203,10 +204,32 @@ public sealed class PackageStoreTests : IDisposable
         Assert.True( _store.Cached( edited ) );
     }
 
+    // #675, #703. In builds 2651 and 2653 retesting an unchanged package dropped its compiler contract.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public void RetestKeepsOnlyTheMatchingReferenceProof( bool matches )
+    {
+        var implementation = Convert.ToHexStringLower( SHA256.HashData( [ 1 ] ) );
+        var proof = new ReferenceProof( "Library.dll", matches ? implementation : new string( '0', 64 ), new string( 'c', 64 ) );
+        var hash = Package( _producer, [], "", reference: proof );
+        var edited = _producer with
+        {
+            Fingerprint = "changed tests"
+        };
+        _store.Upstream( edited, true );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        _store.Promote( edited, Commit, hash );
+        var bytes = File.ReadAllBytes( Path.Combine( Cache, edited.FileName + ".json" ) );
+        var receipt = JsonSerializer.Deserialize( bytes, BuildJson.Default.Evidence );
+        Assert.NotNull( receipt );
+        Assert.Equal( edited.Fingerprint, receipt.Fingerprint );
+        Assert.Equal( matches ? proof : null, receipt.Reference );
+    }
+
     private string PrepareUpstream()
     {
         PackagePair();
-        File.Copy( Path.Combine( Repository.Root, "BookProof.slnx.DotSettings" ), Path.Combine( _root.FullName, "BookProof.slnx.DotSettings" ) );
         var upstream = Path.Combine( _root.FullName, ".bookproof", "module-upstream" );
         Directory.Move( Cache, upstream );
         return upstream;
@@ -323,7 +346,7 @@ public sealed class PackageStoreTests : IDisposable
         }, defect );
     }
 
-    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "" )
+    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "", ReferenceProof? reference = null )
     {
         var path = Path.Combine( Cache, module.FileName );
         using ( var zip = ZipFile.Open( path, ZipArchiveMode.Create ) )
@@ -363,7 +386,7 @@ public sealed class PackageStoreTests : IDisposable
             new XElement( "package", metadata ).Save( manifest );
         }
         var hash = PackageVerifier.Hash( path );
-        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary );
+        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary, reference );
         File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
         return hash;
     }

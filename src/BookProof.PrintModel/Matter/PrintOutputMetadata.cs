@@ -28,7 +28,8 @@ public sealed partial record PrintOutputMetadata( string Title,
     bool LanguageNotValid )
 {
     public const string TitleKey = "metaTitle", AuthorKey = "metaAuthor", PublisherKey = "metaPublisher", LanguageKey = "metaLanguage", IsbnKey = "metaISBN", SeriesKey = "metaSeries";
-    public const string SeriesIndexKey = "metaSeriesIndex", TagsKey = "metaTags", DateKey = "metaPublicationDate", ProducerKey = "metaProducer", DescriptionKey = "metaDescription";
+    public const string SeriesIndexKey = "metaSeriesIndex", TagsKey = "metaTags", DateKey = "metaPublicationDate", DescriptionKey = "metaDescription";
+    private const string ProducerKey = "metaProducer";
     public const string TitleSortKey = "metaTitleSort", AuthorSortKey = "metaAuthorSort", RatingKey = "metaRating";
 
     /// <summary>The Dublin Core element of the book's licence, which names the field where no setting does.</summary>
@@ -55,28 +56,39 @@ public sealed partial record PrintOutputMetadata( string Title,
     private static partial Regex LanguageTag();
 
     /// <summary>The sort form of the title, or empty where neither the profile nor the book states one (#593).</summary>
-    public string TitleSort { get; init; } = "";
+    public string TitleSort { get; private init; } = "";
 
     /// <summary>The sort form of the authors, or empty where neither the profile nor the book states one for every author (#593).</summary>
-    public string AuthorSort { get; init; } = "";
+    public string AuthorSort { get; private init; } = "";
 
     /// <summary>The book's licence or rights statement as it states it, or empty (#593).</summary>
     public string Rights { get; init; } = "";
 
     /// <summary>The rating in stars from 0 to 5 as the profile or the book states it, or empty (#593).</summary>
-    public string Rating { get; init; } = "";
+    public string Rating { get; private init; } = "";
 
     /// <summary>The publication date as a date, or null where none is stated or the stated one is no date (#593).</summary>
-    public PrintPublicationDate? Published { get; init; }
+    public PrintPublicationDate? Published { get; private init; }
 
     /// <summary>The publication date is stated but is no date; no PDF field states it.</summary>
-    public bool PublicationDateNotValid { get; init; }
+    public bool PublicationDateNotValid { get; private init; }
 
     /// <summary>The rating is stated but is no number of stars from 0 to <see cref="MaximumRating"/>; no PDF field states it.</summary>
-    public bool RatingNotValid { get; init; }
+    public bool RatingNotValid { get; private init; }
 
     /// <summary>The rating as a number of stars, or null where none is stated or the stated one is no rating.</summary>
     public decimal? Stars => !RatingNotValid && decimal.TryParse( Rating, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var stars ) ? stars : null;
+
+    public bool Equals( PrintOutputMetadata? other ) =>
+        other is not null && Title == other.Title && Author == other.Author && Publisher == other.Publisher
+        && Language == other.Language && Isbn == other.Isbn && Series == other.Series && SeriesIndex == other.SeriesIndex
+        && Tags == other.Tags && PublicationDate == other.PublicationDate && Producer == other.Producer && Description == other.Description
+        && TitleSort == other.TitleSort && AuthorSort == other.AuthorSort && Rights == other.Rights && Rating == other.Rating
+        && Published == other.Published && LanguageNotValid == other.LanguageNotValid && PublicationDateNotValid == other.PublicationDateNotValid
+        && RatingNotValid == other.RatingNotValid && ContentEquality.Same( Overridden, other.Overridden );
+
+    public override int GetHashCode() =>
+        HashCode.Combine( Title, Author, Publisher, Language, Isbn, PublicationDate, Rating, ContentEquality.Hash( Overridden ) );
 
     /// <summary>The output metadata of a profile for a book with the given metadata and name.</summary>
     public static PrintOutputMetadata Read( PrintProfile profile, ImmutableArray<MetadataItem> metadata, string bookName )

@@ -89,6 +89,17 @@ internal sealed partial class PackageStore
         if ( receipt is null )
             return null;
         File.Copy( path, Path.Combine( Feed, module.FileName ), true );
+        // #675, #703. A test-only run has no local reference build. Promotion checks the
+        // previous proof against the packed DLL just as it does for a dependency rebind.
+        var proof = Path.Combine( _work, "rebound.json" );
+        if ( receipt.Reference is { } reference )
+        {
+            File.WriteAllBytes( proof, JsonSerializer.SerializeToUtf8Bytes( reference, BuildJson.Default.ReferenceProof ) );
+        }
+        else
+        {
+            File.Delete( proof );
+        }
         return receipt.SourceCommit;
     }
 

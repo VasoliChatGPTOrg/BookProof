@@ -57,7 +57,7 @@ public sealed class PrintChangesTable : DockPanel
     }
 
     /// <summary>The names of the columns; hidden while no change is listed.</summary>
-    public Grid Header { get; }
+    private Grid Header { get; }
 
     /// <summary>The changes in reading order.</summary>
     public ListBox List { get; }
@@ -107,7 +107,7 @@ public sealed class PrintChangesTable : DockPanel
         }
     }
 
-    public static string KindText( PrintPreparationChangeKind kind ) => kind switch
+    private static string KindText( PrintPreparationChangeKind kind ) => kind switch
     {
         PrintPreparationChangeKind.Text => PrintSetupText.PrintChangesText,
         PrintPreparationChangeKind.Structure => PrintSetupText.PrintChangesStructure,

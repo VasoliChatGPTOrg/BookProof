@@ -5,6 +5,35 @@ namespace Vipl.BookProof.WorkspaceModel.Tests;
 
 public sealed class WorkspaceSuite
 {
+    // #675, #421 and #467. Identical workspace registrations agree across hosts, including which pane opens in front.
+    [ Fact ]
+    public void ComparesWorkspaceRegistrationsByContent()
+    {
+        var layout = Register();
+        var another = Register();
+        Assert.Equal( layout, another );
+        Assert.Equal( layout.GetHashCode(), another.GetHashCode() );
+        Assert.NotEqual( layout, another with
+        {
+            Panes = [ "notes", "outline" ]
+        } );
+        Assert.NotEqual( layout, another with
+        {
+            Tabs = [ StudioRibbonTab.Home ]
+        } );
+        Assert.NotEqual( layout, another with
+        {
+            Optional = []
+        } );
+        return;
+
+        static WorkspaceDescriptor Register() =>
+            new( WorkspaceKind.Edit, WorkMode.Edit, StudioRibbonTab.Home, [ StudioRibbonTab.Home, StudioRibbonTab.View ], [ StudioRibbonTab.Design ] )
+            {
+                Panes = [ "outline", "notes" ]
+            };
+    }
+
     // #647 and #675. An absent module keeps its saved slot. Invalid IDs cannot claim the next region.
     [ Fact ]
     public void RestoresOnlyPortableModulePanes()

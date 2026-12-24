@@ -141,6 +141,8 @@ public sealed partial record PrintPageMap( ImmutableArray<PrintPageNumbering> Nu
     public static PrintPageMap Parse( string text )
     {
         ArgumentNullException.ThrowIfNull( text );
+        if ( string.IsNullOrWhiteSpace( text ) )
+            return Empty;
         var reader = new Reader();
         var lines = text.ReplaceLineEndings( "\n" ).Split( '\n' );
         foreach ( var ( line, lineIndex ) in lines.Select( ( line, index ) => ( line, index ) ) )

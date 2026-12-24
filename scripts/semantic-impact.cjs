@@ -88,6 +88,12 @@ function trusted(bytes, matched, owner) {
   return record;
 }
 
+function writeDecision(root, decision) {
+  const folder = join(root, '.bookproof/module-cache');
+  mkdirSync(folder, {recursive: true});
+  writeFileSync(join(folder, decision.owner + '.impact.json'), JSON.stringify(decision));
+}
+
 function impact(root, entry, env, tool, compile, modules = [entry]) {
   if (!['observe', 'reuse'].includes(env.BOOKPROOF_IMPACT) || env.GITHUB_REF !== 'refs/heads/main' ||
       env.GITHUB_EVENT_NAME !== 'push' || !hex(entry.local)) return null;
@@ -124,9 +130,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       writeFileSync(join(root, '.bookproof/modules/rebound.json'), JSON.stringify(prior.reference));
       const decision = {owner, head: env.GITHUB_SHA, base: prior.commit, inspect: 'skip', qodana: 'skip',
         build: 'skip', changedReferences, reason: 'unchanged source and consumed compiler contracts'};
-      const folder = join(root, '.bookproof/module-cache');
-      mkdirSync(folder, {recursive: true});
-      writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decision));
+      writeDecision(root, decision);
       return prior.commit;
     } catch (error) {
       console.warn('Building from source: ' + error.message);
@@ -179,9 +183,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
   function finish(output, archive, elapsed) {
     const decisions = {owner, head: env.GITHUB_SHA, base: previous?.commit, inspect: report ? 'skip' : 'run',
       qodana: reusedQodana ? 'skip' : 'run', reason, changed, changedReferences};
-    const folder = join(root, '.bookproof/module-cache');
-    mkdirSync(folder, {recursive: true});
-    writeFileSync(join(folder, owner + '.impact.json'), JSON.stringify(decisions));
+    writeDecision(root, decisions);
     const message = ['### Scoped InspectCode', '', (report ? 'Restored' : 'Executed') + ' — ' + reason + '.',
       (index?.symbols?.length ?? 0) + ' declarations. ' + (changed === undefined ? 'No comparable index.' :
         changed + ' declarations changed or depend on changes.'),
@@ -198,7 +200,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     if (entry.dependencies?.length && modules.length > 1 && qodana) {
       upstream = references(root, entry, modules);
       if (upstream) {
-        const packagePath = join(folder, owner + '.' + entry.version + '.nupkg');
+        const packagePath = join(root, '.bookproof/module-cache', owner + '.' + entry.version + '.nupkg');
         reference = JSON.parse(readFileSync(packagePath + '.json')).reference;
         if (reference) copyFileSync(packagePath, binary);
       }
@@ -215,4 +217,4 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
   }};
 }
 
-module.exports = {affected, compatible, impact, keys, prefix, trusted};
+module.exports = {affected, compatible, impact, keys, prefix, trusted, writeDecision};

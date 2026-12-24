@@ -59,7 +59,7 @@ public enum ReferenceCoordinateStatus
 public sealed record ReferenceCoordinateState( ReferenceCoordinate Coordinate, ReferenceCoordinateStatus Status, CitationAnchorResolution? Start = null,
     CitationAnchorResolution? End = null )
 {
-    public bool Duplicate { get; init; }
+    public bool Duplicate { get; private init; }
 
     public bool Uncertain => !Coordinate.Alternatives.IsDefaultOrEmpty;
 

@@ -19,13 +19,13 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     public required PrintPageSize Paper { get; init; }
 
     /// <summary>The part of every top margin that a binding along the top takes (#416), where no running text can stand.</summary>
-    public long TopGutterMicrometers { get; init; }
+    public long TopGutterMicrometers { get; private init; }
 
     /// <summary>
     /// How far the background of the page is drawn past its trim (#688, from #596 "actual trim/media/bleed"), in points. It is the
     /// profile's alone, like the trim: a bleed or marks the book's <c>@page</c> rule states are not used.
     /// </summary>
-    public double BleedPoints { get; init; }
+    private double BleedPoints { get; init; }
 
     /// <summary>The named page of the replacement cover (#593), which always has the profile's margins of a right-hand page.</summary>
     private const string CoverPageName = "bookproof-cover";

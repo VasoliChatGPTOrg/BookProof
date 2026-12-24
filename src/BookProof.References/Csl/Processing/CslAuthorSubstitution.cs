@@ -15,7 +15,7 @@ namespace Vipl.BookProof.References;
 /// </summary>
 internal sealed class CslAuthorSubstitution( string substitute, string rule )
 {
-    internal const string CompleteAll = "complete-all", CompleteEach = "complete-each", PartialEach = "partial-each", PartialFirst = "partial-first";
+    private const string CompleteAll = "complete-all", CompleteEach = "complete-each", PartialEach = "partial-each", PartialFirst = "partial-first";
 
     internal static readonly string[] Rules = [ CompleteAll, CompleteEach, PartialEach, PartialFirst ];
 

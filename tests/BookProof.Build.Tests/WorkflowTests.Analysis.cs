@@ -148,6 +148,23 @@ public sealed partial class WorkflowTests
         Assert.All( paths, path => Assert.True( Path.Exists( Path.Combine( Repository.Root, path ) ), path ) );
     }
 
+    // #670 and #675. A periodic review within its allowance cannot authorize a release with outstanding findings.
+    [ Fact ]
+    public void ReleaseEvidenceRequiresAllSourceChecks()
+    {
+        var review = Load( "code-quality-review.yml" )[ "jobs" ];
+        var gate = review[ "release-evidence" ];
+        var dependencies = ( ( YamlSequenceNode ) gate[ "needs" ] ).Children;
+        Assert.Equal( [ "dependencies", "global-qodana", "global-inspectcode", "global-codeql" ], dependencies.Select( item => item.ToString() ) );
+        Assert.Equal( "github.ref == 'refs/heads/main' && needs.global-qodana.outputs.findings == '0'", Field( gate, "if" ) );
+        Assert.Equal( "./.github/workflows/qodana.yml", Field( review[ "global-qodana" ], "uses" ) );
+        Assert.Equal( "true", Field( review[ "global-qodana" ][ "with" ], "periodic" ) );
+        var scan = Load( "qodana.yml" );
+        Assert.Equal( "${{ jobs.qodana.outputs.findings }}", Field( scan[ "on" ][ "workflow_call" ][ "outputs" ][ "findings" ], "value" ) );
+        Assert.Equal( "${{ steps.baseline.outputs.count }}", Field( scan[ "jobs" ][ "qodana" ][ "outputs" ], "findings" ) );
+        Assert.Equal( "read", Field( Jobs[ "prepare-release" ][ "permissions" ], "actions" ) );
+    }
+
     // #673, #675. An integration rehearsal must verify the release composition and keep packages without publishing them.
     [ Fact ]
     public void VerificationOnlyKeepsPackagingAndSkipsPublication()

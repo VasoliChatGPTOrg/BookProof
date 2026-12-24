@@ -5,6 +5,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Themes.Fluent;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
@@ -30,6 +31,10 @@ public sealed partial class DocumentSurfacesSuite
             } );
             await HoldAsync( window, Middle( text, window, "more" ) );
             Assert.Equal( 0, clicks );
+            Assert.Equal( "more", text.SelectedText );
+            // Dismiss the Fluent copy menu so the following tap reaches the text.
+            text.ContextFlyout?.Hide();
+            Dispatcher.UIThread.RunJobs();
             Tap( window, Middle( text, window, "Two" ) );
             Assert.Equal( 1, clicks );
         }

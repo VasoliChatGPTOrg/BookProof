@@ -28,12 +28,9 @@ public sealed partial class Book
     /// <summary>The class references of the book as it stands now, uncommitted document edits included.</summary>
     public ClassUsage ReadClassUsage( CancellationToken ct )
     {
-        var references = ClassReferences( ct );
+        var references = _classReferences.Refresh( CaptureSourceResources( ct ), PackagePath, ClassDocumentPaths(), ct );
         return new( references.Counts, references.UncertainResources );
     }
-
-    internal ClassReferenceIndex.Snapshot ClassReferences( CancellationToken ct )
-        => _classReferences.Refresh( CaptureSourceResources( ct ), PackagePath, ClassDocumentPaths(), ct );
 
     internal ClassReferenceIndex.Snapshot? CaptureClassReferences( ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
         => _classReferences.Capture( resources, PackagePath, ClassDocumentPaths(), ct );

@@ -83,7 +83,7 @@ public sealed class PrintJobDialog : DialogView
     public NumericUpDown Copies { get; }
 
     /// <summary>One side, or both and the edge the paper turns over, as far as the printer turns it.</summary>
-    public ComboBox Sides { get; }
+    private ComboBox Sides { get; }
 
     /// <summary>The papers of the printer, the one of the pages first where the printer takes it only by its size.</summary>
     public ComboBox Paper { get; }
