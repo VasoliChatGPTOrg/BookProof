@@ -1351,9 +1351,12 @@ jobs:
       matrix:
         include:
           - shard: 1
-            checks: .ShellChecks.|.PrintChecks.|.ProofingChecks.|.ReferenceChecks.|.StyleChecks.
+            # #675. Group by macOS test duration in build 2501 (1292s, 1304s, 1305s).
+            checks: .ShellChecks.|.NavigationChecks.
           - shard: 2
-            checks: .EditingChecks.|.NavigationChecks.|.PreparationChecks.|.ReadingChecks.|.ReviewChecks.|.SynchronizationChecks.
+            checks: .EditingChecks.|.PreparationChecks.|.PrintChecks.|.ReferenceChecks.
+          - shard: 3
+            checks: .ProofingChecks.|.SynchronizationChecks.|.ReviewChecks.|.StyleChecks.|.ReadingChecks.
     steps:
       - uses: actions/checkout@v7
         with:
